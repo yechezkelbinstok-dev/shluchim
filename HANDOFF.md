@@ -90,6 +90,22 @@ site's picture), don't keep retrying with curl (the classifier also blocks that 
   schools (Beit Rivka 1958/1957, Beit Chana Jerusalem 1973/1974, Ohr Malka 1999/1998, Beit Chana Safed 1978/1976), late for
   yeshivas (Lod 1978/1948, Migdal HaEmek 1997/1973, Oholei Torah 1990/1973). 13 school listings entered, LOW, `how:
   directory`, only where one school clearly matched one record.
+- **Shturem's "ספר השלוחים און-ליין" (Dec 7, owner: "It might help for other stuff, you never know. Get the series
+  anyways").** A weekly Q&A with one shliach family (Feb-Dec 2016) in Shturem's magazine section; the answer to "מתי יצאתם
+  לשליחות?" is the shliach's own start date. The series' index page (id 90985, archived 21 Nov 2016) lists 30; Bangalore
+  (92592) came in Dec; Chabadpedia cites a Nigeria one (ישראל אוזן; id not found). 23 are in the Internet Archive (found
+  with the free `archive.org/wayback/available` API, fetched through Firecrawl as rawHtml so the page goes to a file):
+  `.cache/shturem-sefer-hashluchim/<id>.html`; `scripts/parse-shturem-sefer-hashluchim.py` writes
+  `data/sources/shturem-sefer-hashluchim.json` (family, place, "since", every Q&A); the index with archive links is
+  `data/sources/shturem-sefer-hashluchim-index.json`. Not archived: Barcelona, Aruba, Bariloche, Saône-et-Loire, Machane
+  Yehuda, Eilat, Debrecen, Bangalore. Applied (old -> new, all HIGH, the shliach's own words; the old note kept after
+  "Before:"): Be'er Sheva center 1990 -> 1991 (Shevat 5751), Kiryat Bialik Sabinia 1996 -> 1995 (5755), Rome Piazza
+  Bologna 2009 -> 2008 (Chanukah 5769), Golders Green Israeli Centre 2017 -> 2009 (Tishrei 5770), Sofia 2001 -> 2000
+  (7 Cheshvan 5761), Bangkok 1994 -> 1995 (18 Elul 5755); new: Kinshasa (Central Africa) 1991, Kherson 1993, Chabad
+  Panama 2012 (was fallback); same year, raised to HIGH: Kiryat Tivon 1983, Sderot 1987, Chengdu 2012, Taipei 2011,
+  Krakow 2006, Slovakia 1993. Notes only: Tallahassee stays 2000 (they went out Tishrei 5759; the center was established
+  2000), Brussels students (Hadad out 5753, centre start not said), Uzhgorod (Wilhelm out Tishrei 5773; TRI's 2003 now
+  LOW). Kowloon's profile (Eisenbach, Av 5770) has no listing of its own (Kowloon's listing is Lieberman's).
 
 ## ▶ Dec 7: France's association register (RNA) tested as a source of years: not good enough (nothing entered)
 - The national register of associations (data.gouv.fr, "Répertoire National des Associations": rna_import + rna_waldec

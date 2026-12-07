@@ -14139,7 +14139,7 @@
    "year": 2000,
    "how": "stated",
    "source": "https://www.wtxl.com/news/local-news/fire-destroys-tallahassee-jewish-center-rabbi-plans-to-rebuild",
-   "note": "Chabad-Lubavitch of the Panhandle 'was established in 2000' by Rabbi Schneur Zalman and Chanie Oirechman, for FSU students and Tallahassee (news of the May 2022 fire that destroyed its building; Lubavitch.com). Chabad.org (28 May 2014): at first they ran it 'from their five-bedroom home, using three of the bedrooms and the main living space for programs'; 'Nine years ago, the couple moved into a new building' (about 2005); in April 2014 they bought a 3-acre property (a church) on the edge of campus for a center four times larger. Panama City Beach, Destin and Pensacola grew from it.",
+   "note": "Chabad-Lubavitch of the Panhandle 'was established in 2000' by Rabbi Schneur Zalman and Chanie Oirechman, for FSU students and Tallahassee (news of the May 2022 fire that destroyed its building; Lubavitch.com). Chabad.org (28 May 2014): at first they ran it 'from their five-bedroom home, using three of the bedrooms and the main living space for programs'; 'Nine years ago, the couple moved into a new building' (about 2005); in April 2014 they bought a 3-acre property (a church) on the edge of campus for a center four times larger. Panama City Beach, Destin and Pensacola grew from it. Shturem's weekly 'ספר השלוחים און-ליין' (2016, the shluchim's own answers; archived copy, data/sources/shturem-sefer-hashluchim.json): the Oirechmans say they went out on shlichus 'בחודש החגים שנת תשנ\"ט' (Tishrei 5759, autumn 1998); the year here stays 2000, when Chabad of the Panhandle itself was established (http://web.archive.org/web/20160924031023/http://shturem.net:80/index.php?section=news&id=87618).",
    "confidence": "high",
    "earlier": [
     {
@@ -42140,11 +42140,11 @@
    "name": "Chabad Panama",
    "city": "Panama City",
    "shetach": "panama",
-   "year": null,
-   "how": "listing",
-   "source": "https://www.chabad.org/jewish-centers/2871262",
-   "note": "Its own site: 'Founded by Rabbi Mendi Karniel and Mrs. Braha Karniel' (chabadpanama.com/about, no year). 'the Shliach for the Israeli community in Panama City, Rabbi Mendy Karniel' (COLlive, 2 Apr 2021). Today an Israeli center in Paitilla (Calle Gil Colunge 9B) with a kosher restaurant and mikvah. Its chabad.org listing went up on 2015-02-24 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2015-02-24), for when the research is finished.",
-   "confidence": "fallback",
+   "year": 2012,
+   "how": "stated",
+   "source": "http://web.archive.org/web/20160924031234/http://shturem.net:80/index.php?section=news&id=86896",
+   "note": "Shturem's weekly 'ספר השלוחים און-ליין' (2016, the shluchim's own answers; archived copy, data/sources/shturem-sefer-hashluchim.json), profile of Rabbi Mendi Karniel (פנמה סיטי - פנמה): 'מתי יצאתם לשליחות? כמה ימים לאחר ג' תמוז, ה'תשע\"ב'. Before: Its own site: 'Founded by Rabbi Mendi Karniel and Mrs. Braha Karniel' (chabadpanama.com/about, no year). 'the Shliach for the Israeli community in Panama City, Rabbi Mendy Karniel' (COLlive, 2 Apr 2021). Today an Israeli center in Paitilla (Calle Gil Colunge 9B) with a kosher restaurant and mikvah. Its chabad.org listing went up on 2015-02-24 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2015-02-24), for when the research is finished.",
+   "confidence": "high",
    "people": [
     {
      "name": "Rabbi Mendi Karniel",
@@ -42156,7 +42156,8 @@
      "role": "founder"
     }
    ],
-   "listed": "2015-02-24"
+   "hebrewYear": 5772,
+   "date": "2012-06"
   },
   "3370507": {
    "name": "Chabad Boquete",
@@ -46166,7 +46167,7 @@
    "how": "list",
    "source": "https://therebbesimpact.com/",
    "confidence": "low",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad Center for Students - Maayan Hay' gives 2004 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. LOW (Dec 7): its records also have an earlier couple of the same surname there, 'Menahem & Batcheva Hadad' (1993): this site's years are often when the present couple came rather than the start (checked on 934 centers with a sourced year: off by two years or more 9% where the founders still run it, 33% where a successor does), so this year may be the present couple's.",
+   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad Center for Students - Maayan Hay' gives 2004 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. LOW (Dec 7): its records also have an earlier couple of the same surname there, 'Menahem & Batcheva Hadad' (1993): this site's years are often when the present couple came rather than the start (checked on 934 centers with a sourced year: off by two years or more 9% where the founders still run it, 33% where a successor does), so this year may be the present couple's. Shturem's weekly 'ספר השלוחים און-ליין' (2016, the shluchim's own answers; archived copy, data/sources/shturem-sefer-hashluchim.json): Rabbi Menachem and Bat-Sheva Hadad of Brussels went out on shlichus in 5753 (1992-93) (http://web.archive.org/web/20161118233029/http://www.shturem.net:80/index.php?section=news&id=92102); whether the student centre began then is not said.",
    "people": []
   },
   "6286416": {
@@ -47054,11 +47055,18 @@
    "city": "Bratislava",
    "shetach": "slovakia",
    "year": 1993,
-   "how": "list",
-   "source": "https://therebbesimpact.com/",
-   "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad of Slovakia' gives 1993 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
-   "people": []
+   "how": "stated",
+   "source": "http://web.archive.org/web/20161003130136/http://shturem.net:80/index.php?section=news&id=89629",
+   "confidence": "high",
+   "note": "Shturem's weekly 'ספר השלוחים און-ליין' (2016, the shluchim's own answers; archived copy, data/sources/shturem-sefer-hashluchim.json), profile of Rabbi Baruch Myers (ברטיסלבה - סלובקיה): 'מתי יצאתם לשליחות? בשנת תשנ\"ג'. Before: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad of Slovakia' gives 1993 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "people": [
+    {
+     "name": "Rabbi Baruch Myers",
+     "role": "founder",
+     "from": "1993"
+    }
+   ],
+   "hebrewYear": 5753
   },
   "117978": {
    "name": "Chabad Lubavitch of Lithuania",
@@ -47240,12 +47248,20 @@
    "name": "Chabad Center of Be'er Sheva",
    "city": "Be'er Sheva",
    "shetach": "israel",
-   "year": 1990,
-   "how": "list",
-   "source": "https://therebbesimpact.com/",
-   "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad Center of Be'er Sheva' gives 1990 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
-   "people": []
+   "year": 1991,
+   "how": "stated",
+   "source": "http://web.archive.org/web/20160924031034/http://www.shturem.net:80/index.php?section=news&id=89466",
+   "confidence": "high",
+   "note": "Shturem's weekly 'ספר השלוחים און-ליין' (2016, the shluchim's own answers; archived copy, data/sources/shturem-sefer-hashluchim.json), profile of Rabbi Zalman Gorelik (באר שבע - ארץ ישראל): 'מתי יצאתם לשליחות? בחודש שבט ה'תשנ\"א'. Before: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad Center of Be'er Sheva' gives 1990 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "people": [
+    {
+     "name": "Rabbi Zalman Gorelik",
+     "role": "founder",
+     "from": "1991"
+    }
+   ],
+   "hebrewYear": 5751,
+   "date": "1991-01"
   },
   "118038": {
    "name": "Chabad of Bet She'an",
@@ -48505,12 +48521,20 @@
    "name": "Chabad of Bangkok - Ohr Menachem",
    "city": "Bangkok",
    "shetach": "thailand",
-   "year": 1994,
-   "how": "list",
-   "source": "https://therebbesimpact.com/",
-   "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad of Bangkok - Ohr Menachem' gives 1994 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
-   "people": []
+   "year": 1995,
+   "how": "stated",
+   "source": "http://web.archive.org/web/20161121203056/http://www.shturem.net:80/index.php?section=news&id=90984",
+   "confidence": "high",
+   "note": "Shturem's weekly 'ספר השלוחים און-ליין' (2016, the shluchim's own answers; archived copy, data/sources/shturem-sefer-hashluchim.json), profile of Rabbi Nechemya Wilhelm (בנגקוק - תאילנד): 'מתי יצאתם לשליחות? ח\"י אלול תשנ\"ה - בדיוק לפני 21 שנים'. Before: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad of Bangkok - Ohr Menachem' gives 1994 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "people": [
+    {
+     "name": "Rabbi Nechemya Wilhelm",
+     "role": "founder",
+     "from": "1995"
+    }
+   ],
+   "hebrewYear": 5755,
+   "date": "1995-09"
   },
   "118415": {
    "name": "Chabad of Strathavon",
@@ -48648,12 +48672,20 @@
    "name": "The Rohr Chabad Jewish Community Center",
    "city": "Sofia",
    "shetach": "bulgaria",
-   "year": 2001,
-   "how": "list",
-   "source": "https://therebbesimpact.com/",
-   "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'The Rohr Chabad Jewish Community Center' gives 2001 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
-   "people": []
+   "year": 2000,
+   "how": "stated",
+   "source": "http://web.archive.org/web/20160924032128/http://www.shturem.net:80/index.php?section=news&id=89305",
+   "confidence": "high",
+   "note": "Shturem's weekly 'ספר השלוחים און-ליין' (2016, the shluchim's own answers; archived copy, data/sources/shturem-sefer-hashluchim.json), profile of Rabbi Yosef Salamon (סופיה - בולגריה): 'בז' מר חשוון ה'תשס\"א ... יצאנו 'איש וביתו' לבולגריה'. Before: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'The Rohr Chabad Jewish Community Center' gives 2001 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "people": [
+    {
+     "name": "Rabbi Yosef Salamon",
+     "role": "founder",
+     "from": "2000"
+    }
+   ],
+   "hebrewYear": 5761,
+   "date": "2000-11"
   },
   "118481": {
    "name": "Jewish Community of Ufa",
@@ -49066,12 +49098,19 @@
    "name": "Chabad House Sabinia Center - Kiryat Bialik",
    "city": "Kiryat Bialik",
    "shetach": "israel",
-   "year": 1996,
-   "how": "list",
-   "source": "https://therebbesimpact.com/",
-   "confidence": "low",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad House Sabinia Center - Kiryat Bialik' gives 1996 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. LOW (Dec 7): its records also have an earlier couple of the same surname there, 'Nachum & Avigail Itzchak' (1990): this site's years are often when the present couple came rather than the start (checked on 934 centers with a sourced year: off by two years or more 9% where the founders still run it, 33% where a successor does), so this year may be the present couple's.",
-   "people": []
+   "year": 1995,
+   "how": "stated",
+   "source": "http://web.archive.org/web/20160924031306/http://shturem.net:80/index.php?section=news&id=87951",
+   "confidence": "high",
+   "note": "Shturem's weekly 'ספר השלוחים און-ליין' (2016, the shluchim's own answers; archived copy, data/sources/shturem-sefer-hashluchim.json), profile of Rabbi Nachum Itzchak (קריית-ביאליק - ישראל): 'מתי יצאתם לשליחות? בשנת ה'תשנ\"ה'. Before: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad House Sabinia Center - Kiryat Bialik' gives 1996 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. LOW (Dec 7): its records also have an earlier couple of the same surname there, 'Nachum & Avigail Itzchak' (1990): this site's years are often when the present couple came rather than the start (checked on 934 centers with a sourced year: off by two years or more 9% where the founders still run it, 33% where a successor does), so this year may be the present couple's.",
+   "people": [
+    {
+     "name": "Rabbi Nachum Itzchak",
+     "role": "founder",
+     "from": "1995"
+    }
+   ],
+   "hebrewYear": 5755
   },
   "119488": {
    "name": "Open University for Judaic Studies in Hungary",
@@ -49509,8 +49548,8 @@
    "year": 2003,
    "how": "list",
    "source": "https://therebbesimpact.com/",
-   "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Jewish Community of Uzhgorod' gives 2003 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "confidence": "low",
+   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Jewish Community of Uzhgorod' gives 2003 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. Shturem's weekly 'ספר השלוחים און-ליין' (2016, the shluchim's own answers; archived copy, data/sources/shturem-sefer-hashluchim.json): Rabbi Mendel and Sarah Wilhelm went out on shlichus to Uzhhorod in Tishrei 5773 (autumn 2012) (http://web.archive.org/web/20160820102229/http://shturem.net:80/index.php?section=news&id=88657); whether there was Chabad work there in 2003 is not known, so the 2003 is now LOW.",
    "people": []
   },
   "251068": {
@@ -49815,11 +49854,19 @@
    "city": "Kraków",
    "shetach": "poland",
    "year": 2006,
-   "how": "list",
-   "source": "https://therebbesimpact.com/",
-   "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad-Lubavitch of Krakow' gives 2006 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
-   "people": []
+   "how": "stated",
+   "source": "http://web.archive.org/web/20160812155813/http://shturem.net:80/index.php?section=news&id=88523",
+   "confidence": "high",
+   "note": "Shturem's weekly 'ספר השלוחים און-ליין' (2016, the shluchim's own answers; archived copy, data/sources/shturem-sefer-hashluchim.json), profile of Rabbi Eliezer Gurary (קרקוב - פולין): 'מתי יצאתם לשליחות? חודש אב תשס\"ו'. Before: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad-Lubavitch of Krakow' gives 2006 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "people": [
+    {
+     "name": "Rabbi Eliezer Gurary",
+     "role": "founder",
+     "from": "2006"
+    }
+   ],
+   "hebrewYear": 5766,
+   "date": "2006-08"
   },
   "419507": {
    "name": "Chai Center Edegem",
@@ -51299,12 +51346,20 @@
    "name": "Chabad Piazza Bologna, Rome",
    "city": "Rome",
    "shetach": "italy",
-   "year": 2009,
-   "how": "list",
-   "source": "https://therebbesimpact.com/",
-   "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad Piazza Bologna, Rome' gives 2009 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
-   "people": []
+   "year": 2008,
+   "how": "stated",
+   "source": "http://web.archive.org/web/20160924031300/http://shturem.net:80/index.php?section=news&id=87833",
+   "confidence": "high",
+   "note": "Shturem's weekly 'ספר השלוחים און-ליין' (2016, the shluchim's own answers; archived copy, data/sources/shturem-sefer-hashluchim.json), profile of Rabbi Menachem Lazar (רומא - איטליה): 'מתי יצאתם לשליחות? בחג החנוכה, שנת ה'תשס\"ט'. Before: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad Piazza Bologna, Rome' gives 2009 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "people": [
+    {
+     "name": "Rabbi Menachem Lazar",
+     "role": "founder",
+     "from": "2008"
+    }
+   ],
+   "hebrewYear": 5769,
+   "date": "2008-12"
   },
   "855525": {
    "name": "Chabad Jerusalem - Pisgat Zeev Hamerkaz",
@@ -52378,11 +52433,19 @@
    "city": "Chengdu",
    "shetach": "china",
    "year": 2012,
-   "how": "list",
-   "source": "https://therebbesimpact.com/",
-   "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Shliach / Emissary' record (the director and his wife) 'Dovi & Sarale Henig' gives 2012 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
-   "people": []
+   "how": "stated",
+   "source": "http://web.archive.org/web/20160924031239/http://shturem.net:80/index.php?section=news&id=87034",
+   "confidence": "high",
+   "note": "Shturem's weekly 'ספר השלוחים און-ליין' (2016, the shluchim's own answers; archived copy, data/sources/shturem-sefer-hashluchim.json), profile of Rabbi Dovi Henig (צ'אנגדו - סין): 'מתי יצאתם לשליחות? חודש שבט ה'תשע\"ב'. Before: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Shliach / Emissary' record (the director and his wife) 'Dovi & Sarale Henig' gives 2012 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "people": [
+    {
+     "name": "Rabbi Dovi Henig",
+     "role": "founder",
+     "from": "2012"
+    }
+   ],
+   "hebrewYear": 5772,
+   "date": "2012-01"
   },
   "1806694": {
    "name": "Chabad Migdal Katmon - Shchunah Maaravit",
@@ -53060,11 +53123,19 @@
    "city": "Taipei City",
    "shetach": "taiwan",
    "year": 2011,
-   "how": "list",
-   "source": "https://therebbesimpact.com/",
-   "confidence": "low",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad Taipei' gives 2011 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. LOW (Dec 7): its records also have an earlier couple of the same surname there, 'Shlomi & Racheli Tabib' (2007): this site's years are often when the present couple came rather than the start (checked on 934 centers with a sourced year: off by two years or more 9% where the founders still run it, 33% where a successor does), so this year may be the present couple's.",
-   "people": []
+   "how": "stated",
+   "source": "http://web.archive.org/web/20161003125340/http://shturem.net:80/index.php?section=news&id=88336",
+   "confidence": "high",
+   "note": "Shturem's weekly 'ספר השלוחים און-ליין' (2016, the shluchim's own answers; archived copy, data/sources/shturem-sefer-hashluchim.json), profile of Rabbi Shlomi Tabib (טאיפיי - טאיוון): 'מתי יצאתם לשליחות? ג' תמוז תשע\"א'. Before: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad Taipei' gives 2011 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. LOW (Dec 7): its records also have an earlier couple of the same surname there, 'Shlomi & Racheli Tabib' (2007): this site's years are often when the present couple came rather than the start (checked on 934 centers with a sourced year: off by two years or more 9% where the founders still run it, 33% where a successor does), so this year may be the present couple's.",
+   "people": [
+    {
+     "name": "Rabbi Shlomi Tabib",
+     "role": "founder",
+     "from": "2011"
+    }
+   ],
+   "hebrewYear": 5771,
+   "date": "2011-07"
   },
   "2916833": {
    "name": "Mesivta Chabad Lubavitch Moscow",
@@ -53884,12 +53955,20 @@
    "name": "Chabad Israeli Centre Golders Green",
    "city": "London",
    "shetach": "united-kingdom",
-   "year": 2017,
-   "how": "list",
-   "source": "https://therebbesimpact.com/",
-   "confidence": "low",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad Israeli Centre Golders Green' gives 2017 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. LOW (Dec 7): its records also have an earlier couple of the same surname there, 'Shneor & Chana Glitsenstein' (2010): this site's years are often when the present couple came rather than the start (checked on 934 centers with a sourced year: off by two years or more 9% where the founders still run it, 33% where a successor does), so this year may be the present couple's.",
-   "people": []
+   "year": 2009,
+   "how": "stated",
+   "source": "http://web.archive.org/web/20160924031028/http://shturem.net:80/index.php?section=news&id=88168",
+   "confidence": "high",
+   "note": "Shturem's weekly 'ספר השלוחים און-ליין' (2016, the shluchim's own answers; archived copy, data/sources/shturem-sefer-hashluchim.json), profile of Rabbi Shneor Glitsenstein (לונדון - אנגליה): 'מתי יצאתם לשליחות? חודש תשרי ה'תש\"ע ... אנו פועלים בקרב הקהילה הישראלית באזור גולדרס-גרין'. Before: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad Israeli Centre Golders Green' gives 2017 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. LOW (Dec 7): its records also have an earlier couple of the same surname there, 'Shneor & Chana Glitsenstein' (2010): this site's years are often when the present couple came rather than the start (checked on 934 centers with a sourced year: off by two years or more 9% where the founders still run it, 33% where a successor does), so this year may be the present couple's.",
+   "people": [
+    {
+     "name": "Rabbi Shneor Glitsenstein",
+     "role": "founder",
+     "from": "2009"
+    }
+   ],
+   "hebrewYear": 5770,
+   "date": "2009-09"
   },
   "3849544": {
    "name": "Chabad of Iceland",
@@ -56729,11 +56808,11 @@
    "shetach": "israel",
    "year": 1983,
    "hebrewYear": 5743,
-   "date": "1983-09",
+   "date": "1983-08",
    "how": "stated",
-   "source": "https://chabadpedia.co.il/wiki/מנשה_אלטהויז_(קריית_טבעון)",
-   "confidence": "medium",
-   "note": "Chabadpedia (מנשה אלטהויז (קריית טבעון)): after his marriage he joined the shluchim in the Krayot in Elul 5742, and a year later, in Elul 5743 (Aug-Sep 1983), began as the Rebbe's shliach in Kiryat Tivon. Haaretz (30 Apr 2019) calls him Chabad's shliach in the town 'for 35 years'; in a 2022 interview (פרויקט השלוחים - 120 שנה, ep. 36) he says almost forty years. Medium: the wiki's date fits the press but none of them is from the time. The amutot register has חב\"ד קרית טבעון only from 30 May 2010.",
+   "source": "http://web.archive.org/web/20160924031013/http://shturem.net:80/index.php?section=news&id=85963",
+   "confidence": "high",
+   "note": "Shturem's weekly 'ספר השלוחים און-ליין' (2016, the shluchim's own answers; archived copy, data/sources/shturem-sefer-hashluchim.json), profile of Rabbi Menashe Althaus (קריית-טבעון - ישראל): 'בחודש אלול תשמ\"ב יצאנו לשליחות תחילה לקריות ולאחמ\"כ בחודש אלול תשמ\"ג הגענו לקרית טבעון'. Before: Chabadpedia (מנשה אלטהויז (קריית טבעון)): after his marriage he joined the shluchim in the Krayot in Elul 5742, and a year later, in Elul 5743 (Aug-Sep 1983), began as the Rebbe's shliach in Kiryat Tivon. Haaretz (30 Apr 2019) calls him Chabad's shliach in the town 'for 35 years'; in a 2022 interview (פרויקט השלוחים - 120 שנה, ep. 36) he says almost forty years. Medium: the wiki's date fits the press but none of them is from the time. The amutot register has חב\"ד קרית טבעון only from 30 May 2010.",
    "people": [
     {
      "name": "Rabbi Menashe Althaus",
@@ -57337,9 +57416,9 @@
    "year": 1987,
    "hebrewYear": 5747,
    "how": "stated",
-   "source": "https://chabadpedia.co.il/wiki/%D7%9E%D7%A9%D7%94_%D7%96%D7%90%D7%91_%D7%A4%D7%99%D7%96%D7%9D",
-   "confidence": "low",
-   "note": "Chabadpedia (משה זאב פיזם): the Rebbe's shliach and rabbi of the Chabad community in Sderot, 'הפועל בעיר משנת ה'תשמ\"ז' (working in the city since 5747, 1986-87). Low: Chabadpedia alone.",
+   "source": "http://web.archive.org/web/20161006023321/http://www.shturem.net:80/index.php?section=news&id=89718",
+   "confidence": "high",
+   "note": "Shturem's weekly 'ספר השלוחים און-ליין' (2016, the shluchim's own answers; archived copy, data/sources/shturem-sefer-hashluchim.json), profile of Rabbi Moshe Zeev Pizam (שדרות - ישראל): 'מתי יצאתם לשליחות? שנת תשמ\"ז'. Before: Chabadpedia (משה זאב פיזם): the Rebbe's shliach and rabbi of the Chabad community in Sderot, 'הפועל בעיר משנת ה'תשמ\"ז' (working in the city since 5747, 1986-87). Low: Chabadpedia alone.",
    "people": [
     {
      "name": "Rabbi Moshe Zeev Pizam",
@@ -57960,6 +58039,43 @@
    "confidence": "low",
    "note": "Israel's Education Ministry open data (מאפייני מוסדות חינוך, school 641241 'ישיבת אור מנחם', אשקלון): founding year (שנת יסוד) 2007, in its records 2011-2015. Low: the ministry's year is close for ordinary schools we could check (Beit Rivka 1958 vs 1957, Beit Chana Jerusalem 1973 vs 1974, Ohr Malka 1999 vs 1998) but years late for yeshivas (Lod's Tomchei Tmimim 1978 vs 1948).",
    "people": []
+  },
+  "117894": {
+   "name": "Chabad-Lubavitch of Central Africa",
+   "city": "Kinshasa",
+   "shetach": "central-africa",
+   "year": 1991,
+   "hebrewYear": 5751,
+   "date": "1991-01",
+   "how": "stated",
+   "source": "http://web.archive.org/web/20160924031259/http://shturem.net:80/index.php?section=news&id=87225",
+   "confidence": "high",
+   "note": "Shturem's weekly 'ספר השלוחים און-ליין' (2016, the shluchim's own answers; archived copy, data/sources/shturem-sefer-hashluchim.json), profile of Rabbi Shlomo Bentolila (קונגו - אפריקה המרכזית): 'מתי יצאתם לשליחות? ר\"ח שבט ה'תשנ\"א'.",
+   "people": [
+    {
+     "name": "Rabbi Shlomo Bentolila",
+     "role": "founder",
+     "from": "1991"
+    }
+   ]
+  },
+  "117987": {
+   "name": "The Jewish Community of Kherson - Chabad",
+   "city": "Kherson",
+   "shetach": "ukraine",
+   "year": 1993,
+   "hebrewYear": 5753,
+   "how": "stated",
+   "source": "http://web.archive.org/web/20160827022616/http://shturem.net:80/index.php?section=news&id=88803",
+   "confidence": "high",
+   "note": "Shturem's weekly 'ספר השלוחים און-ליין' (2016, the shluchim's own answers; archived copy, data/sources/shturem-sefer-hashluchim.json), profile of Rabbi Yosef Yitzchak Wolff (חרסון - אוקראינה): 'מתי יצאתם לשליחות? שנת תשנ\"ג'.",
+   "people": [
+    {
+     "name": "Rabbi Yosef Yitzchak Wolff",
+     "role": "founder",
+     "from": "1993"
+    }
+   ]
   }
  }
 }
