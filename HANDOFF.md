@@ -18,6 +18,19 @@ fucking firecrawl idiot for when web fetch doesn't work" — anash.org answers W
 a page, go to Firecrawl at once (its image search finds photos with their pages; a page screenshot shows a blocked
 site's picture), don't keep retrying with curl (the classifier also blocks that as bot-check circumvention).
 
+## ▶ Dec 7: France's association register (RNA) tested as a source of years: not good enough (nothing entered)
+- The national register of associations (data.gouv.fr, "Répertoire National des Associations": rna_import + rna_waldec
+  zips, unzipped in .cache/rna/, not committed) has 348 associations with Chabad / Habad / Loubavitch in the name or
+  purpose, with creation dates. 99 of France's 306 listings matched one by town and name.
+- Its date is usually when that particular association was registered, often a newer one: Lyon's Chabad (Rebbe's
+  Impact 1976) has an association from 2024, Nice's from 2023, Brunoy's yeshiva (1947) one from 1985; the Sceaux campus
+  opened in summer 2011 (CrownHeights.info, Nov 2011), its association is from 2013. Against the Rebbe's Impact years
+  (55): within a year 10, register 2+ years later 42. Later than the chabad.org listing in 44 of 73. So at most an
+  "existed by" bound, and the matching itself is shaky (a mikvah, a campus or an Israel students' group matched to the
+  town's main association). Owner wasn't asked yet whether to use any of it.
+- (Anash.org: a fetch was refused by the session's automatic safety check, not by the owner; the owner has never said
+  Anash is off limits.)
+
 ## ▶ Dec 7: Russia founding years, first pass (owner: "dig into Russia ... do the ones that we don't have from the Rebbe's Impact")
 - The Russia shetach had 121 listings with no year (Russia, occupied Ukraine, Belarus). **Best source: FEOR's city pages,
   `https://feor.ru/administrative-units/<city>/`** (136 of them; each has its rabbi's bio, often with the month and year
