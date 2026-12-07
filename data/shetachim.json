@@ -25,6 +25,29 @@
       }
     },
     {
+      "id": "southern-nevada",
+      "name": "Southern Nevada",
+      "short": [
+        "S. Nevada",
+        "S. NV"
+      ],
+      "headShliach": "Shea Harlig",
+      "territory": [
+        {
+          "counties": [
+            "32003",
+            "32023",
+            "32017",
+            "32009"
+          ],
+          "name": "Clark, Nye, Lincoln and Esmeralda counties"
+        }
+      ],
+      "capital": {
+        "centerId": "117662"
+      }
+    },
+    {
       "id": "alaska",
       "name": "Alaska",
       "headShliach": "Yosef Greenberg",
@@ -2388,6 +2411,12 @@
       "pennsylvania": [
         "Eastern Pennsylvania",
         "מזרח פנסילבניה"
+      ]
+    },
+    "US-NV": {
+      "west-coast": [
+        "Northern and central Nevada",
+        "צפון ומרכז נבדה"
       ]
     },
     "US-MA": {

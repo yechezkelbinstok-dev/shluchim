@@ -66,24 +66,6 @@
       ]
     },
     {
-      "id": "southern-nevada",
-      "parent": "west-coast",
-      "name": "Southern Nevada",
-      "nameHe": "דרום נבדה",
-      "head": "Shea Harlig",
-      "headHe": "שעיה הרליג",
-      "capital": "117662",
-      "source": "Chabad of Southern Nevada, founded in 1990 by Rabbi Shea and Dina Harlig, with its affiliated houses around Las Vegas (Summerlin, Green Valley, the East, Southwest, the Hebrew Center and UNLV: the Chabad Times, April 2000, in UNLV's special collections; a 2014 UNLV oral history: as its director he \"has helped establish seven Chabad locations throughout the community\"). Drawn round its houses in the Las Vegas valley, not all of Clark County. Outline: Clark County, the southern part of the state (owner, Nov 2: \"it looks better before how you had it as like that part of the state\").",
-      "membersIn": [
-        {
-          "counties": [
-            "32003"
-          ]
-        }
-      ],
-      "outline": "areas"
-    },
-    {
       "id": "northern-nevada",
       "parent": "west-coast",
       "name": "Northern Nevada",

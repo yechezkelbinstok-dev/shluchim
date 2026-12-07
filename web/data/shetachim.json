@@ -66,6 +66,12 @@
     "מזרח פנסילבניה"
    ]
   },
+  "US-NV": {
+   "west-coast": [
+    "Northern and central Nevada",
+    "צפון ומרכז נבדה"
+   ]
+  },
   "US-MA": {
    "connecticut": [
     "Western Massachusetts",
@@ -139,6 +145,31 @@
      "city": "Los Angeles",
      "lat": 34.06451,
      "lon": -118.44847
+    }
+   ]
+  },
+  {
+   "id": "southern-nevada",
+   "name": "Southern Nevada",
+   "short": [
+    "S. Nevada",
+    "S. NV"
+   ],
+   "headShliach": "Shea Harlig",
+   "capital": {
+    "centerId": "117662",
+    "name": "Chabad of Southern Nevada",
+    "city": "Las Vegas",
+    "lat": 36.15743,
+    "lon": -115.19877
+   },
+   "capitals": [
+    {
+     "centerId": "117662",
+     "name": "Chabad of Southern Nevada",
+     "city": "Las Vegas",
+     "lat": 36.15743,
+     "lon": -115.19877
     }
    ]
   },

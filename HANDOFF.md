@@ -18,6 +18,20 @@ fucking firecrawl idiot for when web fetch doesn't work" — anash.org answers W
 a page, go to Firecrawl at once (its image search finds photos with their pages; a page screenshot shows a blocked
 site's picture), don't keep retrying with curl (the classifier also blocks that as bot-check circumvention).
 
+## ▶ Dec 7: Southern Nevada a shetach of its own, Shea Harlig (LIVE)
+- Owner: "Shia harlig does not answer actually de facto to Cunin, but of course Northern does"; asked how to divide the
+  state, picked from a mock-up: Southern Nevada = Clark, Nye, Lincoln and Esmeralda counties (32003, 32023, 32017,
+  32009); the rest of Nevada stays West Coast (partNames US-NV: "Northern and central Nevada"), with Mendel Cunin's
+  Northern Nevada sub-shetach under it as before. The old southern-nevada sub-shetach (Clark County) is gone.
+- Why those counties: all 16 of Harlig's houses are in the Las Vegas valley; Nye, Lincoln and Esmeralda have none but
+  are hours nearer Vegas than Reno. Pahrump (Nye) is served from Vegas: Rabbi Levi Wilhelm of Chabad of Southwest Las
+  Vegas holds its Hanukkah events (Pahrump Valley Times, pvtimes.com/news/hanukkah-celebrated-at-pahrump-home-79447/;
+  its COVID-19 prayer service, .../pahrump-covid-19-prayer-service-offers-solace-and-hope-97312/). Fernley (Lyon) is
+  Reno's (Chabad of Northern Nevada's 12th annual menorah lighting there, City of Fernley calendar).
+- History: US-NV:southern-nevada is West Coast from 1965, then Southern Nevada with fromBound 1990 → 2026-12-07 (when it
+  went its own way isn't known, so the history page shows it from now); heads.southern-nevada Harlig, flagship Chabad
+  of Southern Nevada from 1990. No head photo yet.
+
 ## ▶ Dec 2: Zaltzman's Chabad Niagara (Niagara Falls, Ontario) kicked off, no longer a mushroom (LIVE)
 - Owner: "Zaltzman in Niagara kicked off". `extra-ca-niagara-falls`: `mushroom` → `formerly` (Kicked off Merkos).
 

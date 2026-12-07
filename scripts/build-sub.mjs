@@ -608,7 +608,7 @@ for (const s of data.subShetachim) {
   const landNear = [...lands.values()].flatMap((ps) => polygonClipping.intersection(ps, around));
   // its outline, chosen region by region (owner, Nov 2: "you just have to use your discretion every time ... when you draw
   // them each time individually you just have to think about it"): `outline: "areas"`, the areas its members are picked
-  // from, where those are the region (Southern Nevada is Clark County: "it looks better before how you had it as like
+  // from, where those are the region (Southern Nevada, while it was one, was Clark County: "it looks better before how you had it as like
   // that part of the state"; Long Island is Nassau and Suffolk; a region of a county's towns is those towns); "drawn"
   // (the default), drawn round its houses where no such lines fit (a network of houses in a city); "both", the two
   drawRegion.longest = 0;

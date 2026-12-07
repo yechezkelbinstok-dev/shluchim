@@ -907,6 +907,18 @@
     "note": "Sources on area US-CA:west-coast (its period from 1965), checked Nov 9: it names him as the one who began it then."
    }
   ],
+  "southern-nevada": [
+   {
+    "head": "Shea Harlig",
+    "from": null,
+    "fromBound": {
+     "after": "1990",
+     "by": "2026-12-07"
+    },
+    "how": "owner",
+    "note": "Owner, Dec 7 (see area US-NV:southern-nevada). Harlig has been in Las Vegas since 1990 (Chabad of Southern Nevada)."
+   }
+  ],
   "western-pennsylvania": [
    {
     "head": "Mordechai Dov Altein",
@@ -2319,6 +2331,24 @@
      }
     ],
     "note": "Owner, Nov 9: \"yes on cumin Nevada and utah from when he was first sent\" (Cunin, sent to the West Coast in 1965; no one else was near). Was: by about 1984 (the AFL map: Nevada covered from California). Nevada had no shliach before; it joined the West Coast with the Rebbe's answer (summer 1989), its first shliach (Chabad of Southern Nevada) from 1990. Earlier this file started Nevada at 1989 (the Rebbe's answer putting a Las Vegas Chabad House under Cunin's responsibility 'like all other matters there'); the map of about 1984 already has Nevada covered from a neighbour, and California is the only one that covered others. First resident shliach 1990 (Harlig)."
+   }
+  ],
+  "US-NV:southern-nevada": [
+   {
+    "shetach": "west-coast",
+    "from": "1965",
+    "how": "owner",
+    "note": "The West Coast's Nevada from 1965, as US-NV:west-coast (its sources there). Owner, Dec 7: Southern Nevada (Clark, Nye, Lincoln and Esmeralda counties) is a shetach of its own under Rabbi Shea Harlig, who \"does not answer actually de facto to Cunin\"; when that began is not known."
+   },
+   {
+    "shetach": "southern-nevada",
+    "from": null,
+    "fromBound": {
+     "after": "1990",
+     "by": "2026-12-07"
+    },
+    "how": "owner",
+    "note": "Owner, Dec 7: \"Shia harlig does not answer actually de facto to Cunin, but of course Northern does\". Its own shetach since some time after Harlig came to Las Vegas (1990); when is not known, so the history shows it from now."
    }
   ],
   "US-NY:eastern-new-york": [
@@ -4217,6 +4247,18 @@
     "city": "Los Angeles",
     "via": "data/founding-years.json, 117555",
     "note": "About 1984: 'West Coast Headquarters, 741 Gayley Avenue, Los Angeles' (AFL list). Moves within a city whose dates are not known are left out."
+   }
+  ],
+  "southern-nevada": [
+   {
+    "from": "1990",
+    "where": "Chabad of Southern Nevada, Las Vegas",
+    "centerId": "117662",
+    "lat": 36.15743,
+    "lon": -115.19877,
+    "name": "Chabad of Southern Nevada",
+    "city": "Las Vegas",
+    "via": "data/founding-years.json, 117662"
    }
   ],
   "wisconsin": [
