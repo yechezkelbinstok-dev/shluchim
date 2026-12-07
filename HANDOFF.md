@@ -106,6 +106,20 @@ site's picture), don't keep retrying with curl (the classifier also blocks that 
   Krakow 2006, Slovakia 1993. Notes only: Tallahassee stays 2000 (they went out Tishrei 5759; the center was established
   2000), Brussels students (Hadad out 5753, centre start not said), Uzhgorod (Wilhelm out Tishrei 5773; TRI's 2003 now
   LOW). Kowloon's profile (Eisenbach, Av 5770) has no listing of its own (Kowloon's listing is Lieberman's).
+- **Similar series checked (Dec 7, owner: "Check em now").** (1) Chabad Info's weekly "חיים שליחות" (Shishi Info,
+  Sept 2022 - Jan 2025, 46 interviews, all saved in `.cache/chabad-info-chaim-shlichus/`, fetched through Firecrawl):
+  free-form, so only about half say when they started. `scripts/parse-chabad-info-chaim-shlichus.py` writes
+  `data/sources/chabad-info-chaim-shlichus.json` (url, date, interviewee, the start sentences, and by hand which listing
+  each was used for, or why not). Applied (old -> new; old note kept after "Before:"): Kiryat Hayovel 2000 -> 1998
+  (5758, HIGH), Kiryat Ono 2003 -> 1982 (the son: his parents founded it in 5742, HIGH), JRCC @ Rockford 1987 -> 1988
+  (the JRCC's first Chabad house, 5748, HIGH), Neot Peres 2022 -> 2019 (MEDIUM); new: Shlomi 1991 (Chanukah 5752, after
+  a shliach of about a year, MEDIUM), El Nido 2022 (HIGH), San Pedro La Laguna 2012 (MEDIUM), Springfield IL 2013 (first
+  came as a bochur, MEDIUM); same year, better source: Hod Hasharon 1991, Old City Jerusalem 1991 (now HIGH), Telem 2015
+  (now HIGH); Cozumel's Hebrew year 5770 -> 5769 (Caplin: swine flu three months in). Notes only: Sderot, Morón (agree),
+  Kever David (a decade of activity, a fixed place only in 5784), Kiryat Gat, Nairobi (now LOW: his brother founded the
+  house over a decade earlier). Also fixed: Golders Green's date 2009-09 fell in 5769 (Tishrei 5770 began 19 Sept), date
+  dropped. (2) The YouTube "120 שנה" series: watch pages ask for a sign-in (bot check), left alone. (3) COL's radio corner:
+  no index found, skipped.
 
 ## ▶ Dec 7: France's association register (RNA) tested as a source of years: not good enough (nothing entered)
 - The national register of associations (data.gouv.fr, "Répertoire National des Associations": rna_import + rna_waldec

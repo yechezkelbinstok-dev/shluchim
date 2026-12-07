@@ -1,0 +1,499 @@
+{
+ "about": "Chabad Info (chabad.info), Shishi Info magazine, weekly column 'חיים שליחות' (Sept 2022 - Jan 2025): one shliach a week on how he came to his place and the early days. Free-form, so only some say when they started. Pages fetched through Firecrawl (the site refuses plain requests); full text kept in .cache only.",
+ "items": [
+  {
+   "id": "829073",
+   "url": "https://chabad.info/shishi-info-magazine/829073/",
+   "date": "2022-09-02",
+   "title": "מדור חדש: 'חיים שליחות' - עם השליח הרב יהודה ליפש",
+   "interviewee": "השליח הרב יהודה ליפש",
+   "start_lines": [],
+   "checked": "no start year for a house we list"
+  },
+  {
+   "id": "830642",
+   "url": "https://chabad.info/shishi-info-magazine/830642/",
+   "date": "2022-09-08",
+   "title": "מדור חדש: 'חיים שליחות' - עם השליח הרב יהודה גינזבורג",
+   "interviewee": "השליח הרב יהודה גינזבורג",
+   "start_lines": [
+    "ההורים שלי יצאו לשליחות בשנת תשמ\"ז, בברכת הרבי מלך המשיח שליט\"א לעיר חיפה, ופעלו (ועדיין פועלים) בה רבות בהפצת היהדות והמעיינות."
+   ],
+   "checked": "no start year for a house we list"
+  },
+  {
+   "id": "833045",
+   "url": "https://chabad.info/shishi-info-magazine/833045/",
+   "date": "2022-09-15",
+   "title": "חיים שליחות בספרינגפילד, אילינוי • השליח הרב מנדי טורין",
+   "interviewee": "השליח הרב מנדי טורין",
+   "start_lines": [
+    "אחרי חצי שנה של בירורים, בחודש אלול תשע\"ג, הגעתי למקום לראשונה בתור בחור."
+   ],
+   "listing": "extra-us-springfield-il-turen",
+   "used": "Springfield IL: new, 2013 (first came Elul 5773 as a bochur; MEDIUM)"
+  },
+  {
+   "id": "836689",
+   "url": "https://chabad.info/shishi-info-magazine/836689/",
+   "date": "2022-09-23",
+   "title": "חיים שליחות בפתח תקוה • השליח הרב לוי דורון",
+   "interviewee": "השליח הרב לוי דורון",
+   "start_lines": [],
+   "checked": "no start year for a house we list"
+  },
+  {
+   "id": "853898",
+   "url": "https://chabad.info/shishi-info-magazine/853898/",
+   "date": "2022-11-03",
+   "title": "\"5 שעות לפני הצום הגיע הגז לבית\": חיים שליחות בווליגמה",
+   "interviewee": null,
+   "start_lines": [],
+   "checked": "Weligama: came shortly before Yom Kippur; the year is not given"
+  },
+  {
+   "id": "855139",
+   "url": "https://chabad.info/shishi-info-magazine/855139/",
+   "date": "2022-11-11",
+   "title": "\"הכתובת היחידה בענייני יהדות\" • חיים שליחות בנאות פרס",
+   "interviewee": null,
+   "start_lines": [],
+   "listing": "5351378",
+   "used": "Neot Peres: 2022 -> 2019 (MEDIUM)"
+  },
+  {
+   "id": "863841",
+   "url": "https://chabad.info/shishi-info-magazine/863841/",
+   "date": "2022-11-24",
+   "title": "\"שליחות בקוזומל זה לחיות ב'תודעה גאולתית'\" • חיים שליחות",
+   "interviewee": "השליח הרב דודי כפלין מקוזומל מקסיקו,",
+   "start_lines": [
+    "אחרי תקופה של שליחות בת כמעט שמונה חודשים, מצאתי זוג שהגיע לשם והחליף אותי (הם בעצם קיבלו כבר בית חב\"ד מוכן) ומשם המשכתי לדרכי לשנת הקבוצה – קבוצה תשס\"ח."
+   ],
+   "listing": "6523329",
+   "used": "Cozumel: 2009 confirmed; Hebrew year 5770 -> 5769 (three months in, swine flu, spring 2009)"
+  },
+  {
+   "id": "865903",
+   "url": "https://chabad.info/shishi-info-magazine/865903/",
+   "date": "2022-12-02",
+   "title": "\"פרסום משיח? הכל תלוי במפרסם\" • 'חיים שליחות' בפלאיה",
+   "interviewee": "השליח הרב חיים ברוד מפלאיה דל כרמל מקסיקו,",
+   "start_lines": [],
+   "checked": "Playa del Carmen (Chaim Brod): rented the first place about 2009 (\"13 years ago\" in 2022); not one of our listings"
+  },
+  {
+   "id": "869510",
+   "url": "https://chabad.info/shishi-info-magazine/869510/",
+   "date": "2022-12-16",
+   "title": "\"השנה הגענו לפעילות שיא של כל הזמנים\" • 'חיים שליחות'",
+   "interviewee": "השליח הרב אהרון בוטבול מקרית גת,",
+   "start_lines": [
+    "ההורים שלי התחתנו בשנת תשמ\"ו ומאז החלו לפעול מיד בקרית גת בשליחות הרבי מלך המשיח, אני נולדתי שנה לאחר מכן בשנת תשמ\"ז, יוצא שאני 35 שנה כבר בתוך הפעילות…",
+    "אחרי שנת ה'קבוצה' ב770, יצאתי לשליחות בישיבה בקריות לשנה, ולאחמ\"כ בשנת תש\"ע חזרתי לקרית גת עד עצם היום הזה, בכל המעת לעת."
+   ],
+   "listing": "118148",
+   "used": "Kiryat Gat: note only (the Butbuls there since 5746; the house's own start not said)"
+  },
+  {
+   "id": "877745",
+   "url": "https://chabad.info/shishi-info-magazine/877745/",
+   "date": "2022-12-23",
+   "title": "הגוי שהכין כיסא למשיח ועידוד שמיימי מהרבי • חיים שליחות",
+   "interviewee": "השליח הרב יוסף יצחק לוי מפיליפינים,",
+   "start_lines": [
+    "ובאמת באותו רגע הבנו שאנחנו לא נשארים בקראון הייטס, כך שלמרות שבאותה תקופה לא היה לו שום מושג על המדינה הזו (הדבר היחיד שידעתי על פיליפינים הוא, שמדובר במדינה רחוקה שאלפים מתושביה עובדים בארץ ישראל בתפקידים סיעודיים…) אך היות והתשובה שהתקבלה הייתה חיובית, החלטנו – יוצאים לשליחות."
+   ],
+   "checked": "no start year for a house we list"
+  },
+  {
+   "id": "885047",
+   "url": "https://chabad.info/shishi-info-magazine/885047/",
+   "date": "2023-01-05",
+   "title": "הרבי כתב ללמוד והניסים התגלגלו • חיים שליחות בגואטמלה",
+   "interviewee": "השליח הרב אברמי מאירי מגאוטמלה,",
+   "start_lines": [
+    "החלק השני, זה מכתב מרגש ומדוייק מהרבי שהגיע לידי כשהיינו אחרי החתונה והתלבטנו האם לחזור ומתי לחזור, המכתב נכתב עבור \"אברהם\", ושם הרבי כותב לו \"אודות רבנות במדינת גואטמלה\" (ניתן לראות באגרות קודש כרך כ\"ב, ע' מ\"ה, מכתב מדהים) ומאז אנחנו כבר 12 שנה בגאוטמלה פועלים בשליחות של הרבי לקבלת פני משיח.",
+    "כתבנו מיד לרבי – המשלח – והרבי כותב \"לשבת ללמוד תורה…\" היינו אז בלימודי סמיכה, אז פשוט ישבתי עם חברי לפתיחת מקום השליחות הרב יעקב שץ (קבוצה תשס\"ז) ולמדנו תורה…",
+    "עוד סיפור מיוחד מתחילת השליחות… בפסח הראשון שהגענו לגואטמלה בשנת תשע\"ב, לא היה לנו שקל (ללא גוזמה..) ולא ידענו איך להתארגן."
+   ],
+   "listing": "extra-guatemala-san-pedro",
+   "used": "San Pedro La Laguna: new, 2012 (came in 5772 before Pesach; MEDIUM)"
+  },
+  {
+   "id": "886801",
+   "url": "https://chabad.info/shishi-info-magazine/886801/",
+   "date": "2023-01-12",
+   "title": "משחק הכיסאות שהוביל לגילוי הנשמה • חיים שליחות באתיופיה",
+   "interviewee": "השליח הרב אליהו חביב מאתיופיה,",
+   "start_lines": [
+    "תוך כדי השיחה החבר מזכיר לי, כי בזמנו כשכתבתי לרבי בנוגע לנסיעה לשליחות, התשובה שקיבלתי היתה בשפת האידיש ולכן ביקשתי מהחבר עזרה בתרגום, אך גם הוא שתרגם לי את המכתב, לא שם לב לכך שצויינה שם המילה 'אביסינה'."
+   ],
+   "checked": "no start year for a house we list"
+  },
+  {
+   "id": "888936",
+   "url": "https://chabad.info/shishi-info-magazine/888936/",
+   "date": "2023-01-20",
+   "title": "\"השגרירות של עם ישראל בהודו\" • חיים שליחות במנאלי",
+   "interviewee": "השליח הרב חגי מגן ממנאלי הודו,",
+   "start_lines": [
+    "בשנת תשע\"ח, הייתי בחור אחרי 'קבוצה' וחיפשתי מקום יציאה לשליחות, פנה אלי השליח דאז בבית חב\"ד מנאלי הרב חזי נפרסטק, והוא היה צריך תמימים שיבואו לתת יד ולסייע בבית חב\"ד.",
+    "שנה לאחמ\"כ, בשנת תשע\"ט הגעתי לכאן שוב."
+   ],
+   "checked": "Manali: a Chabad house there by 5778 (Rabbi Chezi Naparstek); no founding year"
+  },
+  {
+   "id": "892994",
+   "url": "https://chabad.info/shishi-info-magazine/892994/",
+   "date": "2023-01-27",
+   "title": "נקודת אור היהדות במקום היפה בעולם • חיים שליחות באל נידו",
+   "interviewee": "השליח הרב מוישי נוטיק מאל נידו בפיליפינים,",
+   "start_lines": [
+    "חודש וחצי לפני חג הפסח תשפ\"ב, חודשיים אחרי לידת בננו הבכור, חיפשנו מקום יציאה לשליחות לפתוח בית חב\"ד.",
+    "התשובה היא, שהגענו לזמן קצר מאוד!"
+   ],
+   "listing": "extra-philippines-el-nido",
+   "used": "El Nido: new, 2022 (two weeks before Pesach 5782, HIGH)"
+  },
+  {
+   "id": "900138",
+   "url": "https://chabad.info/shishi-info-magazine/900138/",
+   "date": "2023-02-10",
+   "title": "\"קרא לבית שמש ויזרח אור\" • חיים שליחות בבית שמש",
+   "interviewee": "השליח הרב מענדי ליפש מבית שמש,",
+   "start_lines": [],
+   "checked": "no start year for a house we list"
+  },
+  {
+   "id": "902757",
+   "url": "https://chabad.info/shishi-info-magazine/902757/",
+   "date": "2023-02-17",
+   "title": "\"הופכים מקורבים לשלוחים\" • חיים שליחות בתפן והסביבה",
+   "interviewee": "השליח הרב קותי מיודובניק מתפן,",
+   "start_lines": [],
+   "checked": "Tefen (Kuti Miodovnik): \"19 years\" in 2023; not one of our listings"
+  },
+  {
+   "id": "905042",
+   "url": "https://chabad.info/shishi-info-magazine/905042/",
+   "date": "2023-02-24",
+   "title": "\"להאזין לשני באהבת ישראל\" • חיים שליחות בקרית יובל",
+   "interviewee": "השליח הרב יוסי אלגזי מקרית יובל בירושלים,",
+   "start_lines": [
+    "בהשגחה פרטית, ממש לפני 25 שנה, בשנת תשנ\"ח התחילה השליחות שלנו בקרית יובל.",
+    "את הפעילות התחלנו בחדרון קטן באחד מבתי הכנסת בשכונה שקיבלנו בירושה מהרב יהוסף גדליה רלב\"ג ע\"ה שהיה הרב של השכונה עוד לפני שהגעתי ונפטר בשנת תשנ\"ד, ואת החדר הזה הקדישו לנו לטובת הבית חב\"ד ומשם כאמור התחלנו את הפעילות."
+   ],
+   "listing": "118326",
+   "used": "Kiryat Hayovel: 2000 -> 1998 (5758, HIGH)"
+  },
+  {
+   "id": "908070",
+   "url": "https://chabad.info/shishi-info-magazine/908070/",
+   "date": "2023-03-02",
+   "title": "\"כשעושים את רצון הרבי הכל מסתדר\" • חיים שליחות בג'ורג'ינה",
+   "interviewee": "השליח הרב יוסי וואראוויטש מג'ורג'ינה קנדה,",
+   "start_lines": [
+    "לפני 30 שנה, הרבי מלך המשיח שלח את משפחתנו לטורונטו שבקנדה לשליחות, ככה שזכיתי לגדול באווירה של שליחות, בבית חב\"ד פעיל לצד 'מקורבים' ואווירת שליחות ביום יום, תמיד ידעתי שיום אחד אני אהיה שליח של הרבי בעצמי."
+   ],
+   "checked": "no start year for a house we list"
+  },
+  {
+   "id": "915024",
+   "url": "https://chabad.info/shishi-info-magazine/915024/",
+   "date": "2023-03-17",
+   "title": "המשחק האמיתי • חיים שליחות במגרשי הספורט",
+   "interviewee": "השליח הרב גרשון פריד מצפת הפועל רבות בשליחות במגרשי הספורט בארץ הקודש, מתי הכל התחיל, כיצד הוא פועל",
+   "start_lines": [],
+   "checked": "Safed sports grounds (Gershon Fried): 5753; not one of our listings"
+  },
+  {
+   "id": "919772",
+   "url": "https://chabad.info/shishi-info-magazine/919772/",
+   "date": "2023-03-31",
+   "title": "\"הרבי דאג לביטוח אחרי השריפה\" • חיים שליחות בהוד השרון",
+   "interviewee": "השליח הרב שמשון טל מהוד השרון,",
+   "start_lines": [
+    "ומאז כבר 32 שנים שנה שאנחנו בשליחות כאן."
+   ],
+   "listing": "118058",
+   "used": "Hod Hasharon: 1991 confirmed (\"32 years\" in Nissan 5783); MEDIUM, a previous shliach is mentioned"
+  },
+  {
+   "id": "929033",
+   "url": "https://chabad.info/shishi-info-magazine/929033/",
+   "date": "2023-04-20",
+   "title": "לא להתפעל מה\"כביסה\" של החיים • חיים שליחות במבשרת ציון",
+   "interviewee": "השליח הרב מנחם דהן ממבשרת ציון,",
+   "start_lines": [],
+   "checked": "no start year for a house we list"
+  },
+  {
+   "id": "932678",
+   "url": "https://chabad.info/shishi-info-magazine/932678/",
+   "date": "2023-04-28",
+   "title": "השופט פסק: \"מה הבעיה בתמונות\"? • חיים שליחות ברעננה",
+   "interviewee": "השליח הרב משה כהן מרעננה",
+   "start_lines": [
+    "מר חיים ברוידא הקשיב ברוב עניין, אבל אמר ש'זה לא זה' ו'אין להשוות בין ברכה ישירה מפיו הקדוש של הרבי מלך המשיח למכתב שנכתב לפני הרבה שנים למישהו אחר ונפתח באקראי', כלשונו."
+   ],
+   "checked": "no start year for a house we list"
+  },
+  {
+   "id": "945882",
+   "url": "https://chabad.info/shishi-info-magazine/945882/",
+   "date": "2023-05-18",
+   "title": "\"מודעה שלנו החזיקה 5 דק' עד שנקרעה\" • חיים שליחות",
+   "interviewee": "השליח הרב מנשה שטרנפלד מטלז סטון",
+   "start_lines": [
+    "לפני כמה שנים במהלך לימוד עם אחת מהחברותות האישיות איתם אני לומד תניא, הגענו לפרק ל\"ו."
+   ],
+   "checked": "no start year for a house we list"
+  },
+  {
+   "id": "951667",
+   "url": "https://chabad.info/shishi-info-magazine/951667/",
+   "date": "2023-06-01",
+   "title": "\"השידוך שנסגר בזכות ההנחת תפילין\" • חיים שליחות בטורונטו",
+   "interviewee": "השליח הרב שמואל נפט מטורונטו",
+   "start_lines": [
+    "בשונה משלוחים רבים, אנחנו לא פתחנו כאן בית חב\"ד חדש, אלא הגענו לנהל את הבית חב״ד הראשון של ארגון JRCC (מרכז לדוברי רוסית) שפתח הרב יוסף יצחק זלצמן בשנת תשמ\"ח.",
+    "קצת זמן אחרי הכרתי את החבר הכי קרוב אליו, שגר בבנין שלי, בהמשך הבנתי שהם חברים שהוא יביא את הבחור הזה לאירועים שלנו בבית חב\"ד, אחרי כמעט שנה, בסוף הקיץ בשנת תשפ\"א, הוא הביא אותו לבית חב\"ד ומאז התחלנו להיות חברים טובים, הוא החל לבוא ומכיוון שהוא עובד כטבח אמר לי שהוא מוכן להכין את כל האוכל לאירועים שלנו עבור הצעירים."
+   ],
+   "listing": "559417",
+   "used": "JRCC @ Rockford: 1987 -> 1988 (the JRCC's first Chabad house, 5748, HIGH)"
+  },
+  {
+   "id": "955319",
+   "url": "https://chabad.info/shishi-info-magazine/955319/",
+   "date": "2023-06-09",
+   "title": "יש מחלה? מגבירים פעילות • חיים שליחות בחולון",
+   "interviewee": "השליח הרב מיכאל גוצל מחולון",
+   "start_lines": [
+    "לבנתיים לא היה לנו מקום מבנה ספציפי לפעילות שלנו, עד לפני 7 שנים לאור כמה וכמה ניסים הוראות וברכות מהרבי שליט\"א, פתחנו מקום במרכז הארץ – קרוב ונגיש לרוב המקורבים – בעיר חולון."
+   ],
+   "checked": "Holon (Michael Gutzel): \"7 years\" in 2023; not one of our listings"
+  },
+  {
+   "id": "957776",
+   "url": "https://chabad.info/shishi-info-magazine/957776/",
+   "date": "2023-06-16",
+   "title": "\"שעה לפני שבת הטבלנו את הכלים בגלים מטורפים\"",
+   "interviewee": "השליח הרב רוני ארד מסרי לנקה",
+   "start_lines": [
+    "האמת היא שבתחילה רצינו לצאת לשליחות בהודו, אך באותה תקופה לא היה מקומות בהודו שצריכים לפתוח בהם בית חב\"ד (לפני כשמונה שנים), והיה לנו סיפור השגחה פרטית מופלאה:",
+    "המון מכתבים שאנחנו כותבים לרבי אלו התשובות \"להמשיך לפתח עוד סניפים ועוד סניפים\" וברור לנו שזה הרצון של המשלח – הרבי מלך המשיח ומשתדלים לעשות כמיטב יכולתנו."
+   ],
+   "checked": "Sri Lanka (Roni Arad): started about 2015-16, two seasonal houses; not one of our listings"
+  },
+  {
+   "id": "963528",
+   "url": "https://chabad.info/shishi-info-magazine/963528/",
+   "date": "2023-06-29",
+   "title": "\"הרבי הורה להקים ישיבה והירושה הגיעה\" • חיים שליחות",
+   "interviewee": "השליח הרב דורון אורן מירושלים",
+   "start_lines": [],
+   "checked": "no start year for a house we list"
+  },
+  {
+   "id": "966701",
+   "url": "https://chabad.info/shishi-info-magazine/966701/",
+   "date": "2023-07-07",
+   "title": "בערב החג החלטנו: \"אנחנו מכאן לא מתפנים!\" • חיים שליחות",
+   "interviewee": "השליח הרב מענדי נאמן מזנזיבר",
+   "start_lines": [],
+   "checked": "Zanzibar: the Neemans came for Tishrei 5783 (Sept 2022); Rabbi Shneur Shmulevitz opened the first Chabad house there some years earlier (year not given)"
+  },
+  {
+   "id": "970953",
+   "url": "https://chabad.info/shishi-info-magazine/970953/",
+   "date": "2023-07-21",
+   "title": "הנער ש'נדלק' על הרבי והפך לשליח 'מהפכן' • חיים שליחות",
+   "interviewee": "השליח הרב שניאור פרסיקו מקרית אונו",
+   "start_lines": [
+    "לאחר החתונה (ה'תשס\"ה), גרנו בתחילה בצפת כמה שנים ואחרי זה עברנו לקריות, שם השתלבתי בישיבה ואשתי במוסדות החינוך וב\"ה התחברנו חזק מאוד לקהילה, אך לאחר זמן קצר נקראנו אל הדגל לשליחות בקרית אונו שהייתה זקוקה להתרחב באופן דחוף.",
+    "אומנם ניסו ללחוץ אותנו תמיד להגיע לקרית אונו בגלל הקשר האדוק, כיוון שההורים שלי הקימו כאן את הבית חב\"ד בשנת ה'תשמ\"ב (לפני ארבעים ואחת שנה!), ואכן לפועל כתבנו לרבי וביקשנו ברכה, שלאחריה החלטנו לעבור לקרית אונו."
+   ],
+   "listing": "118145",
+   "used": "Kiryat Ono: 2003 -> 1982 (his parents founded it in 5742, HIGH)"
+  },
+  {
+   "id": "980606",
+   "url": "https://chabad.info/shishi-info-magazine/980606/",
+   "date": "2023-08-04",
+   "title": "הניצול שואה שחגג בר מצווה בערב ראש השנה • חיים שליחות",
+   "interviewee": "השליח הרב יוסף יצחק קופצ'יק מבוליביה",
+   "start_lines": [],
+   "checked": "La Paz: the Kupchiks came about 2016 (\"7 years\") to a house already running; its start not given"
+  },
+  {
+   "id": "990564",
+   "url": "https://chabad.info/shishi-info-magazine/990564/",
+   "date": "2023-08-11",
+   "title": "מתחברים ליהדות דרך האבנים • חיים שליחות בין החומות",
+   "interviewee": "השליח הרב מנחם מענדל אזדאבא מירושלים",
+   "start_lines": [],
+   "listing": "118085",
+   "used": "Old City Jerusalem: 1991 confirmed (5751), raised to HIGH"
+  },
+  {
+   "id": "996129",
+   "url": "https://chabad.info/shishi-info-magazine/996129/",
+   "date": "2023-08-25",
+   "title": "\"אנשים מתחברים לרבי בצורה אותנטית\" • חיים שליחות בתלם",
+   "interviewee": "השליח הרב שמואל ששון מהר חברון",
+   "start_lines": [],
+   "listing": "4175189",
+   "used": "Telem: 2015 confirmed, raised to HIGH"
+  },
+  {
+   "id": "1093244",
+   "url": "https://chabad.info/shishi-info-magazine/1093244/",
+   "date": "2024-06-07",
+   "title": "\"ועלו מושיעים בהר ציון\" • חיים שליחות בקבר דוד המלך",
+   "interviewee": "השליח הרב אוריאל מימון לויזון שליח הרבי מלך המשיח ומנהל בית חב\"ד הר ציון וקבר דוד המלך",
+   "start_lines": [
+    "\"אנחנו כבר עשור בשליחות אך רק השנה קיבלנו מקום קבוע כאן, עד לשנה הזו היינו מדריכים קבוצות, עושים את כל הפעילויות בחגים, שבת מברכים וכל מה שקשור לדוד המלך, אבל בלי מקום."
+   ],
+   "listing": "6106357",
+   "used": "Kever David: note only (a decade of activity, a fixed place only in 5784); year left 2023"
+  },
+  {
+   "id": "1095326",
+   "url": "https://chabad.info/shishi-info-magazine/1095326/",
+   "date": "2024-06-14",
+   "title": "\"להיות חייל של הרבי בשטח האש\" • חיים שליחות בשדרות",
+   "interviewee": "השליח הרב אשר פיזם משדרות",
+   "start_lines": [
+    "לדוגמה, אם לפני כמה שנים החלטנו שבכל בית בשדרות ובקיבוצים יקבלו שלישית מצה שמורה, לפני כמה שנים כשהתחלנו את זה היה הדבר נראה לנו כמשהו גדול והיום אנחנו כבר עושים את זה כלאחר יד."
+   ],
+   "listing": "118167",
+   "used": "Sderot: 1987 agrees (\"close to forty years\"); note"
+  },
+  {
+   "id": "1096645",
+   "url": "https://chabad.info/shishi-info-magazine/1096645/",
+   "date": "2024-06-21",
+   "title": "כשפועלים בשליחות הרבי מקבלים כוחות • חיים שליחות",
+   "interviewee": "השליח הרב דוד עטר שליח הרבי מלך המשיח ומנהל בית חב\"ד ניקרגואה",
+   "start_lines": [
+    "אני זוכר שבנינו את המקווה הראשון שלנו, זה היה בשנת התשע\"ו אז התחיל העניין של הצרייד'י שהם היו הראשונים, ואנחנו היינו ממש בין הקמפיינים הראשונים שלהם שאז למי שזוכר הוכפלו בארבע, אז שיצאנו חיינו ממש בצימצום נוראי – \"שנות הצנע הקשות ביותר\", ועדיין המשכנו פה עם הפעילות, ומה שנתן לנו את הכוחות להמשיך בפעילות זו השמחה להיות שלוחים של הרבי\"."
+   ],
+   "checked": "no start year for a house we list"
+  },
+  {
+   "id": "1097669",
+   "url": "https://chabad.info/shishi-info-magazine/1097669/",
+   "date": "2024-06-28",
+   "title": "\"הרבי אמר לי האם לרדת למקלט או שלא\" • חיים שליחות",
+   "interviewee": "השליח הרב בני נחום שליח הרבי מלך המשיח ומנהל בית חב\"ד שלומי שבגבול הצפון",
+   "start_lines": [
+    "\"לשלומי הגענו בחג חנוכה תשנ\"ב, התברר שלאחר שהשליח הקודם בשלומי עזב.",
+    "מאז, אנחנו כאן כבר 32 שנה, הקמנו בית חב\"ד המתפרס על שתי דונם שטח אדמה אותו רכשנו בהוראת הרבי."
+   ],
+   "listing": "118256",
+   "used": "Shlomi: new, 1991 (Chanukah 5752, after a shliach of about a year; MEDIUM)"
+  },
+  {
+   "id": "1099482",
+   "url": "https://chabad.info/shishi-info-magazine/1099482/",
+   "date": "2024-07-05",
+   "title": "\"עושים פעילות קטנה והרבי מחזיר בגדול\" • חיים שליחות",
+   "interviewee": "השליח הרב טוביה גינזבורג שליח הרבי מלך המשיח ומנהל בית חב\"ד עין גנים, פתח תקווה",
+   "start_lines": [],
+   "checked": "no start year for a house we list"
+  },
+  {
+   "id": "1102422",
+   "url": "https://chabad.info/shishi-info-magazine/1102422/",
+   "date": "2024-07-12",
+   "title": "\"תשובות הרבי לא הותירו בי ספקות\" • חיים שליחות בארגנטינה",
+   "interviewee": "השליח הרב יוסי לודמן שליח הרבי מלך המשיח ומנהל בית חב\"ד מורון, אזור המערבי ארגנטינה",
+   "start_lines": [],
+   "listing": "118565",
+   "used": "Moron: 2001 agrees (first Torah two years in, 5763); note"
+  },
+  {
+   "id": "1104504",
+   "url": "https://chabad.info/shishi-info-magazine/1104504/",
+   "date": "2024-07-19",
+   "title": "נשמות מתעוררות בקניה • חיים שליחות בניירובי",
+   "interviewee": "השליח הרב לוי נוטיק שליח הרבי מלך המשיח ומנהל בית חב\"ד ניירובי, קניה",
+   "start_lines": [
+    "ההיכרות הראשונה שלי עם קניה הייתה מהזמן שאחי שמוליק הקים לפני למעלה מעשור את הבית חב\"ד, ובשנים האחרונות שאחי כבר לא היה שם, שהייתי מגיע לשם לשבתות בגלל העסק היינו עושים שם סעודות שבת, שיעורי תורה וראינו כיצד בניירובי יש קהילה יהודית המונה חמש-מאות משפחות (מלבד אלפי אנשי העסקים המגיעים בשנה) אבל אין להם מרכז יהודי פעיל, והבנו שאנחנו רוצים להגיע לקניה לשליחות.",
+    "התשובה של הרבי הספיקה לנו כדי לקבל את ההחלטה, יום לאחר מכן סיימה אשתי את העבודה במשרד החינוך ולמחרת יצאנו כבר לפתוח את הבית חב\"ד בקניה\"",
+    "לפני שיצאנו לשליחות, חשבנו לעצמנו שהסיפורים היפים שאנחנו קוראים על שלוחי הרבי במרכז החדשות החב\"די – חב\"ד אינפו, בשבועון בית משיח ובעיתונות זה כי השליח כבר עשרים שנה במקום אז וודאי הספיק לפעול משהו."
+   ],
+   "listing": "6651789",
+   "used": "Nairobi: note; lowered to LOW (his brother founded the Chabad house over a decade earlier)"
+  },
+  {
+   "id": "1110666",
+   "url": "https://chabad.info/shishi-info-magazine/1110666/",
+   "date": "2024-08-09",
+   "title": "\"החייל שנדלק\" • חיים שליחות בניצן ויישובי מגורשי גוש קטיף",
+   "interviewee": "השליח הרב יגאל קירשנזפט שליח הרבי מלך המשיח ליישוב ניצן ומגורשי גוש קטיף • מאת",
+   "start_lines": [],
+   "checked": "no start year for a house we list"
+  },
+  {
+   "id": "1120254",
+   "url": "https://chabad.info/shishi-info-magazine/1120254/",
+   "date": "2024-08-22",
+   "title": "האישה שהרבי התגלה בחלומה • חיים שליחות בצרופה",
+   "interviewee": "השליח הרב אליהו סקורי שליח הרבי מלך המשיח לצרופה",
+   "start_lines": [],
+   "checked": "no start year for a house we list"
+  },
+  {
+   "id": "1131818",
+   "url": "https://chabad.info/shishi-info-magazine/1131818/",
+   "date": "2024-09-12",
+   "title": "שליח מגיל אפס: \"נולדתי בזכות ברכת הרבי\" • חיים שליחות",
+   "interviewee": "השליח הרב מנחם מענדל לוי שליח הרבי מלך המשיח בבואנוס איירס",
+   "start_lines": [
+    "בהמלצת המשפחה שהמליצה לחזור לארגנטינה ולפעול שם בשליחות הרבי, חזרנו לארגנטינה בשנת תשס\"ג וככה החלה השליחות של הורי בארגנטינה."
+   ],
+   "checked": "no start year for a house we list"
+  },
+  {
+   "id": "1135703",
+   "url": "https://chabad.info/shishi-info-magazine/1135703/",
+   "date": "2024-09-26",
+   "title": "כשהטיל נפל מול בית הכנסת • חיים שליחות בראש פינה",
+   "interviewee": "השליח הרב יוסף שמחה גינזבורג שליח הרבי מלך המשיח בראש פינה • מאת",
+   "start_lines": [],
+   "checked": "no start year for a house we list"
+  },
+  {
+   "id": "1137868",
+   "url": "https://chabad.info/special/1137868/",
+   "date": "2024-10-23",
+   "title": "האתגרים והתובנות: שנה ראשונה בשדה השליחות • ראיון סוחף",
+   "interviewee": null,
+   "start_lines": [],
+   "checked": "Two first-year shluchim (Mendy Hillel, Kfar Saba; Mendy Mizrachi, Zanoach), out in 5784; not in our listings"
+  },
+  {
+   "id": "1149772",
+   "url": "https://chabad.info/special/1149772/",
+   "date": "2024-11-14",
+   "title": "טנקים ונגמ\"שים ברחוב: שליח הרבי נאלץ להימלט מאיום איראני",
+   "interviewee": null,
+   "start_lines": [],
+   "checked": "no start year for a house we list"
+  },
+  {
+   "id": "1175668",
+   "url": "https://chabad.info/shishi-info-magazine/1175668/",
+   "date": "2025-01-31",
+   "title": "השליח שצובע את העיר בצבע של גאולה • שליחות בגונסוויל",
+   "interviewee": "השליח הרב דוד חביב, שליח הרבי מלך המשיח ומנהל בית חב\"ד גונסוויל שבצרפת • מאת",
+   "start_lines": [
+    "ובי״ב תמוז תשס\"ז הגעתי לצרפת.",
+    "\"התוכנית שהגאולה באה תיכף ומיד ובאם חס ושלום היא תתאחר, היום אחרי 17 שנים של שליחות, ניסיתי לקנות בית חב״ד אבל לא הצלחתי."
+   ],
+   "checked": "Gonesse, France (David Haviv): in France from 12 Tammuz 5767; not one of our listings"
+  }
+ ]
+}
