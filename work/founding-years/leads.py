@@ -1,5 +1,7 @@
-# Leads for one shetach's listings from therebbesimpact.com's records (LEADS ONLY, never a year: owner, Nov 6, "a guess
-# is ridiculous"; tested in therebbesimpact-test.md: right about 3 times in 4).
+# Leads for one shetach's listings from therebbesimpact.com's records (tested in therebbesimpact-test.md: right about 3
+# times in 4). Since Dec 7 its center and shliach records count as Merkos's (the site names Merkos L'Inyonei Chinuch as
+# their source; owner: "use that when there isn't currently a better source"): a year where nothing better is found,
+# 'medium', when the record's own confidence is 'high' (work/founding-years/tools/tri-merkos/ does it).
 #   node work/founding-years/therebbesimpact-capture.mjs .cache/therebbesimpact   (once: saves the site's own responses)
 #   python3 work/founding-years/leads.py west-coast   -> .cache/therebbesimpact/leads-west-coast.json
 # For each blue dot's listing (no mushrooms) in the shetach: up to 3 'Chabad Center' / 'Shliach / Emissary' records
