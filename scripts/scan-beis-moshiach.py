@@ -51,7 +51,7 @@ USED = {  # article url: [(listing id, what was done)]
  'articles/from-middle-america-to-shlichus-in-central-israel.html': [('118260', 'note')],
  'articles/a-single-soldier-cant-do-it-alone.html': [('118156', 'note')],
  'articles/chabad-empire-in-kazakhstan.html': [('4936718', 'Almaty (Cohen): new, 1994 (Av 5754)')],
- 'articles/the-rebbetzin-gently-promised-the-bachur-i-will-speak-with-m.html': [('extra-us-cincinnati-yeshiva-gedolah', 'Yeshiva Gedolah Cincinnati: new, 1977 (5737)')],
+ 'articles/the-rebbetzin-gently-promised-the-bachur-i-will-speak-with-m.html': [('extra-us-cincinnati-yeshiva-gedolah', 'not used: that 5737 yeshiva closed a few years later (owner); today\'s is a later start')],
  'articles/russian-jewish-revival-in-the-center-of-german-enlightenment.html': [('118458', 'Kaliningrad 1998 confirmed, now HIGH')],
  'articles/seasonal-shluchim.html': [('extra-india-kasol', 'Kasol: new, 2004 (5764)')],
  'articles/jewish-revolution-in-volgograd.html': [('118456', 'Volgograd 1998 -> 1996 (5756), HIGH')],

@@ -128,12 +128,34 @@ site's picture), don't keep retrying with curl (the classifier also blocks that 
   London, Moscow, Montreal, Kfar Chabad, Crown Heights...). All 381 read; about 25 dated a house we list, checked by
   speaker. Applied (old note after "Before:"): Beit Mashiach Be'er Sheva 1976 -> 1975 (5 Teves 5736), Volgograd 1998 ->
   1996, Yiwu 2002 -> 2007 (MEDIUM); new: Yeshivas Chabad Be'er Sheva 2002, Herzliya 1984, Ramat Gan (Gal) 1983, Tomchei
-  Tmimim Kiryat Gat 1959, Kiryat Matersdorf shul ~1980 (LOW), Almaty (Cohen) 1994, Yeshiva Gedolah Cincinnati 1977,
-  Kasol 2004, Cheider Amsterdam 1974; same year, now HIGH: Dimona 1986, Beit Shemesh 1987, Kollel Tzemach Tzedek and
-  Kiryat Chabad Safed 1973, Kaliningrad 1998; Rosh Pina LOW -> MEDIUM; Bocas del Toro's earliest report 2020 -> 2019;
-  notes: Hebron, Kiryat Arba, Beit Dagan, Rishon. Not used: Kostroma (the article contradicts itself on 5753).
-  **Derher (A Chassidisher Derher):** derher.org refuses plain requests (Cloudflare) and the session's safety check refused
-  it through Firecrawl; not tried further.
+  Tmimim Kiryat Gat 1959, Kiryat Matersdorf shul ~1980 (LOW), Almaty (Cohen) 1994, Kasol 2004, Cheider Amsterdam 1974;
+  same year, now HIGH: Dimona 1986, Beit Shemesh 1987, Kollel Tzemach Tzedek and Kiryat Chabad Safed 1973, Kaliningrad
+  1998; Rosh Pina LOW -> MEDIUM; Bocas del Toro's earliest report 2020 -> 2019; notes: Hebron, Kiryat Arba, Beit Dagan,
+  Rishon. Not used: Kostroma (the article contradicts itself on 5753). **Cincinnati's Yeshiva Gedolah: 1977 was wrong,
+  undone (owner, Dec 7):** the 5737 yeshiva of T'mimim shluchim closed a few years later; today's is a later start, so it
+  is open again. **Lesson: a yeshiva or school "opened in X" is not today's one unless it ran without a break; check
+  before dating an institution from its first attempt.**
+- **▶ Hebrew dates (owner, Dec 7: "if it's a Hebrew year, you put the Hebrew year in the data ... if there's an exact date,
+  that is always included as well. If there's an exact month, that's also always included ... if you find the data,
+  there is no reason not to include the data").** New field `hebrewDate`: the Hebrew date as the source gives it ("5
+  Teves 5736", "Elul 5773", "Chanukah 5752"). `date` is then the exact day (converted with Intl's Hebrew calendar,
+  /tmp script was node `Intl.DateTimeFormat('en-u-ca-hebrew')` run day by day) or, for a month alone, the ordinary month
+  holding the 15th of that Hebrew month. `hebrewYear` only where the source says the Hebrew year (not worked out from "32
+  years"). Done Dec 7 for the 23 Shturem / Chabad Info / Beis Moshiach entries that had a Hebrew month or day (Kiryat
+  Chabad Safed's invented July dropped: the source says only "summer 5733"; Almaty's 20 Av 5754 is 28 July 1994, not
+  August). Cozumel: Caplin said "15 Shevat 5770" at the 5775 Kinus, but the swine flu three months later and a resident's
+  "January 2009" fit 15 Shevat 5769 (9 Feb 2009), kept with both in the note.
+- **Derher (A Chassidisher Derher), Dec 7, owner: "I'm sure they are frikin VITAL for me please try them".** First
+  refused by the safety check; tried again on the owner's word and it went through. derher.org refuses plain requests
+  (Cloudflare; archive.org isn't reachable from here either), so everything goes through Firecrawl. Every monthly issue
+  5772-5786 is a free PDF (archive pages /archive/archive-57xx/, 173 issues), but older issues are too big to come back
+  through Firecrawl as files (about 10 MB is the limit seen) and its PDF text costs a credit a page. The Magazine Index
+  (https://derher.org/articleindex/, 2,149 entries) links each article as its own small PDF: 73 picked
+  (`work/founding-years/derher-todo.json`: the "Shlichus around the world" interviews and "Pinpoints" pieces, Israel
+  founding stories, biographies of early shluchim); 4 fetched before the Firecrawl credits ran out (they refresh daily,
+  ~09:50 UTC), plus two whole issues (Tishrei 5780, Cheshvan 5782). PDFs in `.cache/derher/`. So far: Uruguay (7 Adar
+  5745, 28 Feb 1985, 'the first permanent presence of Chabad in Uruguay') and Alaska (Greenberg, 5751) added to existing
+  years. **Next: fetch the other 69 (`"fetched": false`), pdftotext them, read for dated starts.**
 
 ## ▶ Dec 7: France's association register (RNA) tested as a source of years: not good enough (nothing entered)
 - The national register of associations (data.gouv.fr, "Répertoire National des Associations": rna_import + rna_waldec
