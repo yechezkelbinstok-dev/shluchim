@@ -57817,6 +57817,149 @@
      "from": "2018"
     }
    ]
+  },
+  "118929": {
+   "name": "Beit Chana",
+   "city": "Kiryat Malachi",
+   "shetach": "israel",
+   "year": 1984,
+   "how": "directory",
+   "source": "https://data.gov.il/dataset/mosdot",
+   "confidence": "low",
+   "note": "Israel's Education Ministry open data (מאפייני מוסדות חינוך, school 640631 'מקיף דתי חבד בית חנה', קרית מלאכי): founding year (שנת יסוד) 1984, in its records 2011-2015. Low: the ministry's year is close for ordinary schools we could check (Beit Rivka 1958 vs 1957, Beit Chana Jerusalem 1973 vs 1974, Ohr Malka 1999 vs 1998) but years late for yeshivas (Lod's Tomchei Tmimim 1978 vs 1948).",
+   "people": []
+  },
+  "119207": {
+   "name": "Chabad School - Oholei Yosef Yitzchak",
+   "city": "Kiryat Malachi",
+   "shetach": "israel",
+   "year": 1979,
+   "how": "directory",
+   "source": "https://data.gov.il/dataset/mosdot",
+   "confidence": "low",
+   "note": "Israel's Education Ministry open data (מאפייני מוסדות חינוך, school 612994 'חב\"ד בנים', קרית מלאכי): founding year (שנת יסוד) 1979, in its records 2011-2015. The ministry has two Chabad schools in Kiryat Malachi, boys (1979) and girls (1950, its placeholder for old schools); chabad.org lists the girls' school separately (119311), so this listing is taken as the boys' school. Low: the ministry's year is close for ordinary schools we could check (Beit Rivka 1958 vs 1957, Beit Chana Jerusalem 1973 vs 1974, Ohr Malka 1999 vs 1998) but years late for yeshivas (Lod's Tomchei Tmimim 1978 vs 1948).",
+   "people": []
+  },
+  "119331": {
+   "name": "Beit Rivkah - Elementary School",
+   "city": "Kfar Chabad",
+   "shetach": "israel",
+   "year": 1958,
+   "how": "directory",
+   "source": "https://data.gov.il/dataset/mosdot",
+   "confidence": "low",
+   "note": "Israel's Education Ministry open data (מאפייני מוסדות חינוך, school 440214 'בית רבקה', כפר חב\"ד): founding year (שנת יסוד) 1958, in its records 2011-2015. Low: the ministry's year is close for ordinary schools we could check (Beit Rivka 1958 vs 1957, Beit Chana Jerusalem 1973 vs 1974, Ohr Malka 1999 vs 1998) but years late for yeshivas (Lod's Tomchei Tmimim 1978 vs 1948).",
+   "people": []
+  },
+  "119329": {
+   "name": "Ohr Menachem - Boys School",
+   "city": "Safed",
+   "shetach": "israel",
+   "year": 1978,
+   "how": "directory",
+   "source": "https://data.gov.il/dataset/mosdot",
+   "confidence": "low",
+   "note": "Israel's Education Ministry open data (מאפייני מוסדות חינוך, school 213561 'אור-מנחם חב\"ד בנים', צפת): founding year (שנת יסוד) 1978, in its records 2011-2015. Low: the ministry's year is close for ordinary schools we could check (Beit Rivka 1958 vs 1957, Beit Chana Jerusalem 1973 vs 1974, Ohr Malka 1999 vs 1998) but years late for yeshivas (Lod's Tomchei Tmimim 1978 vs 1948).",
+   "people": []
+  },
+  "119330": {
+   "name": "Ohr Menachem - Girls School",
+   "city": "Safed",
+   "shetach": "israel",
+   "year": 1991,
+   "how": "directory",
+   "source": "https://data.gov.il/dataset/mosdot",
+   "confidence": "low",
+   "note": "Israel's Education Ministry open data (מאפייני מוסדות חינוך, school 214114 'אור-מנחם חב\"ד בנות', צפת): founding year (שנת יסוד) 1991, in its records 2011-2015. Low: the ministry's year is close for ordinary schools we could check (Beit Rivka 1958 vs 1957, Beit Chana Jerusalem 1973 vs 1974, Ohr Malka 1999 vs 1998) but years late for yeshivas (Lod's Tomchei Tmimim 1978 vs 1948).",
+   "people": []
+  },
+  "119514": {
+   "name": "Beit Chana Schools",
+   "city": "Safed",
+   "shetach": "israel",
+   "year": 1978,
+   "how": "directory",
+   "source": "https://data.gov.il/dataset/mosdot",
+   "confidence": "low",
+   "note": "Israel's Education Ministry open data (מאפייני מוסדות חינוך, school 270801 'בית חנה', צפת): founding year (שנת יסוד) 1978, in its records 2011-2015. Low: the ministry's year is close for ordinary schools we could check (Beit Rivka 1958 vs 1957, Beit Chana Jerusalem 1973 vs 1974, Ohr Malka 1999 vs 1998) but years late for yeshivas (Lod's Tomchei Tmimim 1978 vs 1948).",
+   "people": []
+  },
+  "119335": {
+   "name": "Yeshivat Chasidei Chabad Beit Levi Yitzchak",
+   "city": "Safed",
+   "shetach": "israel",
+   "year": 2001,
+   "how": "directory",
+   "source": "https://data.gov.il/dataset/mosdot",
+   "confidence": "low",
+   "note": "Israel's Education Ministry open data (מאפייני מוסדות חינוך, school 240739 'בית לוי יצחק חב\"ד', צפת): founding year (שנת יסוד) 2001, in its records 2011-2015. Low: the ministry's year is close for ordinary schools we could check (Beit Rivka 1958 vs 1957, Beit Chana Jerusalem 1973 vs 1974, Ohr Malka 1999 vs 1998) but years late for yeshivas (Lod's Tomchei Tmimim 1978 vs 1948).",
+   "people": []
+  },
+  "118705": {
+   "name": "Chabad School",
+   "city": "Netivot",
+   "shetach": "israel",
+   "year": 1990,
+   "how": "directory",
+   "source": "https://data.gov.il/dataset/mosdot",
+   "confidence": "low",
+   "note": "Israel's Education Ministry open data (מאפייני מוסדות חינוך, school 613653 'חב\"ד', נתיבות): founding year (שנת יסוד) 1990, in its records 2011-2015. Low: the ministry's year is close for ordinary schools we could check (Beit Rivka 1958 vs 1957, Beit Chana Jerusalem 1973 vs 1974, Ohr Malka 1999 vs 1998) but years late for yeshivas (Lod's Tomchei Tmimim 1978 vs 1948).",
+   "people": []
+  },
+  "619758": {
+   "name": "Beis Chaya Girls High School",
+   "city": "Haifa",
+   "shetach": "israel",
+   "year": 1990,
+   "how": "directory",
+   "source": "https://data.gov.il/dataset/mosdot",
+   "confidence": "low",
+   "note": "Israel's Education Ministry open data (מאפייני מוסדות חינוך, school 344150 'בית חיה מושקא', חיפה): founding year (שנת יסוד) 1990, in its records 2011-2015. (the ministry names it בית חיה מושקא) Low: the ministry's year is close for ordinary schools we could check (Beit Rivka 1958 vs 1957, Beit Chana Jerusalem 1973 vs 1974, Ohr Malka 1999 vs 1998) but years late for yeshivas (Lod's Tomchei Tmimim 1978 vs 1948).",
+   "people": []
+  },
+  "119315": {
+   "name": "Chabad School",
+   "city": "Nof Hagalil",
+   "shetach": "israel",
+   "year": 1972,
+   "how": "directory",
+   "source": "https://data.gov.il/dataset/mosdot",
+   "confidence": "low",
+   "note": "Israel's Education Ministry open data (מאפייני מוסדות חינוך, school 213165 'חבד מד-נצרת עלית', נצרת עילית): founding year (שנת יסוד) 1972, in its records 2011-2015. Low: the ministry's year is close for ordinary schools we could check (Beit Rivka 1958 vs 1957, Beit Chana Jerusalem 1973 vs 1974, Ohr Malka 1999 vs 1998) but years late for yeshivas (Lod's Tomchei Tmimim 1978 vs 1948).",
+   "people": []
+  },
+  "326975": {
+   "name": "Beth Chaya Mushka",
+   "city": "Jerusalem",
+   "shetach": "israel",
+   "year": 2003,
+   "how": "directory",
+   "source": "https://data.gov.il/dataset/mosdot",
+   "confidence": "low",
+   "note": "Israel's Education Ministry open data (מאפייני מוסדות חינוך, school 190413 'בית חיה מושקא', ירושלים): founding year (שנת יסוד) 2003, in its records 2011-2013. (a second record with the same name begins 2013) Low: the ministry's year is close for ordinary schools we could check (Beit Rivka 1958 vs 1957, Beit Chana Jerusalem 1973 vs 1974, Ohr Malka 1999 vs 1998) but years late for yeshivas (Lod's Tomchei Tmimim 1978 vs 1948).",
+   "people": []
+  },
+  "119351": {
+   "name": "Cheder & Talmud Torah Chabad",
+   "city": "Migdal ha-Emek",
+   "shetach": "israel",
+   "year": 1992,
+   "how": "directory",
+   "source": "https://data.gov.il/dataset/mosdot",
+   "confidence": "low",
+   "note": "Israel's Education Ministry open data (מאפייני מוסדות חינוך, school 213900 'תת חב\"ד', מגדל העמק): founding year (שנת יסוד) 1992, in its records 2011-2015. Low: the ministry's year is close for ordinary schools we could check (Beit Rivka 1958 vs 1957, Beit Chana Jerusalem 1973 vs 1974, Ohr Malka 1999 vs 1998) but years late for yeshivas (Lod's Tomchei Tmimim 1978 vs 1948).",
+   "people": []
+  },
+  "607995": {
+   "name": "Or Menachem Yeshivah High School",
+   "city": "Ashkelon",
+   "shetach": "israel",
+   "year": 2007,
+   "how": "directory",
+   "source": "https://data.gov.il/dataset/mosdot",
+   "confidence": "low",
+   "note": "Israel's Education Ministry open data (מאפייני מוסדות חינוך, school 641241 'ישיבת אור מנחם', אשקלון): founding year (שנת יסוד) 2007, in its records 2011-2015. Low: the ministry's year is close for ordinary schools we could check (Beit Rivka 1958 vs 1957, Beit Chana Jerusalem 1973 vs 1974, Ohr Malka 1999 vs 1998) but years late for yeshivas (Lod's Tomchei Tmimim 1978 vs 1948).",
+   "people": []
   }
  }
 }

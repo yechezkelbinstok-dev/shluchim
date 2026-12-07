@@ -74,15 +74,22 @@ site's picture), don't keep retrying with curl (the classifier also blocks that 
   mikvahs, mostly departments). Not entered: Akko's "Shikun" house (COL has two new Akko houses, 2022 and Feb 2024; which
   is which unclear), the Baka welcome center (Chabad of Baka itself is 2008), Highway 6 (the 2013 ynet road synagogue was
   not Chabad's), Shlomi and Kiryat Ata (only their present directors' arrivals, 1991 and 1984, after predecessors).
-- **ISRAEL PARKED (Dec 7, owner: "I think we should just declare Israel a lost cause for now").** Reason: closure like
-  the US's is out of reach from public sources. US/Canada: 1,970 listings, 1,875 with a year (95%; 1,601 high or medium),
-  50 ranges, 39 no entry. Israel: 568 of 996 with a year (57%), and even after the 89 towns with no dated center (list:
-  any Israeli locality whose listings all lack a year) and the listing-date fallback (157 listings made 2005+; Israel's
-  test: 9 of 15 good years listed within a year, older houses listed decades late, e.g. Or Chaya 1989/2022), about 270
-  would stay open (236 first-day 2004 listings, 31 Tzach extras with no chabad.org listing). Owner on what closure means:
-  the US has barely any "by" years, and a range is generally not more than about 5 years. The one real fix: Tzach's own
-  branch list with opening years (as Merkos's records feed The Rebbe's Impact); the Kfar Chabad weekly is online at the
-  National Library only for 2017-2021 (nli.org.il/he/newspapers/kfarhabad). Don't resume Israel unless he asks.
+- **Israel: not parked (Dec 7).** The owner first said "declare Israel a lost cause for now", then: "I'm trying to go back
+  and forth with you to see if maybe it's possible to reach over 90%" and "Do what you can for now, but don't do based on
+  belongs to this, belongs to that" (no year from a parent house or a shared director). His bar for closure: the US has
+  barely any "by" years (US/Canada 1,875 of 1,970 with a year, 50 ranges) and a range is generally not more than about 5
+  years. Estimate given him: about 73% with the listing-date fallback (157 listings made 2005+), about 80% with the school
+  data below, about 82% with more digging; 236 listings from chabad.org's first day (July 2004; 205 of them shuls,
+  preschools, schools, kollels) are the wall. chabad.org's old directory number (mosad-id) does not track age in Israel
+  (Spearman 0.1 over 190 dated listings). The one full fix would be Tzach's own branch list; the Kfar Chabad weekly is
+  online at the National Library only for 2017-2021.
+- **Israel's Education Ministry data (data.gov.il package `mosdot`, resource 5548fd63-5868-4053-ad81-98caddc5e232,
+  "מאפייני מוסדות חינוך", 2011-2015, field `שנת יסוד`).** Searched for חב"ד/חבד/אהלי יוסף יצחק/בית חנה/בית רבקה/חיה מושקא/
+  אור מנחם/תומכי תמימים: 387 institutions (116 schools, 251 kindergartens named by teacher, so not matched). 1950 is a
+  placeholder for old schools (Lod, Kfar Saba, Yavniel all 1950): never used. Tested on dated schools: close for ordinary
+  schools (Beit Rivka 1958/1957, Beit Chana Jerusalem 1973/1974, Ohr Malka 1999/1998, Beit Chana Safed 1978/1976), late for
+  yeshivas (Lod 1978/1948, Migdal HaEmek 1997/1973, Oholei Torah 1990/1973). 13 school listings entered, LOW, `how:
+  directory`, only where one school clearly matched one record.
 
 ## ▶ Dec 7: France's association register (RNA) tested as a source of years: not good enough (nothing entered)
 - The national register of associations (data.gouv.fr, "Répertoire National des Associations": rna_import + rna_waldec
