@@ -56777,6 +56777,612 @@
      "from": "1987"
     }
    ]
+  },
+  "extra-il-netanya-russian": {
+   "name": "Chabad of Netanya for Russian Speakers",
+   "city": "Netanya",
+   "shetach": "israel",
+   "year": 2014,
+   "hebrewYear": 5774,
+   "how": "stated",
+   "source": "https://chabadpedia.co.il/wiki/%D7%9E%D7%A0%D7%97%D7%9D_%D7%9E%D7%A2%D7%A0%D7%93%D7%9C_%D7%98%D7%99%D7%99%D7%9B%D7%9E%D7%9F",
+   "confidence": "low",
+   "note": "Chabadpedia (מנחם מענדל טייכמן): since 5774 (2013-14) he has served as shliach to Russian speakers in Netanya under Tzach's aliyah and absorption department, and directs the Chabad house for Russian speakers there. Low: Chabadpedia alone, its sources not read yet.",
+   "people": [
+    {
+     "name": "Rabbi Menachem Mendel Teichman",
+     "role": "founder",
+     "from": "2014"
+    }
+   ]
+  },
+  "118124": {
+   "name": "Chabad of Natsrat Illit",
+   "city": "Nof Hagalil",
+   "shetach": "israel",
+   "year": 1985,
+   "hebrewYear": 5745,
+   "how": "stated",
+   "source": "https://chabadpedia.co.il/wiki/%D7%A9%D7%9E%D7%A9%D7%95%D7%9F_%D7%94%D7%9C%D7%A4%D7%A8%D7%99%D7%9F",
+   "confidence": "low",
+   "note": "Chabadpedia (שמשון הלפרין): in 5745 (1984-85), after an answer from the Rebbe, he began as the Rebbe's shliach in Nof HaGalil (then Natzrat Illit) and set up the city's Chabad house. Low: Chabadpedia alone, its sources not read yet.",
+   "people": [
+    {
+     "name": "Rabbi Shimshon Halperin",
+     "role": "founder",
+     "from": "1985"
+    }
+   ]
+  },
+  "117935": {
+   "name": "Merkaz Chabad Lubavitch - Tel Aviv",
+   "city": "Tel Aviv",
+   "shetach": "israel",
+   "year": 1981,
+   "hebrewYear": 5741,
+   "how": "stated",
+   "source": "https://chabadpedia.co.il/wiki/%D7%99%D7%95%D7%A1%D7%A3_%D7%A9%D7%9E%D7%95%D7%90%D7%9C_%D7%99%D7%94%D7%95%D7%A9%D7%A2_%D7%92%D7%A8%D7%9C%D7%99%D7%A6%D7%A7%D7%99",
+   "confidence": "low",
+   "note": "Chabadpedia (יוסף שמואל יהושע גרליצקי): in 5741 (1980-81) he received the Rebbe's blessing to set up Merkaz Chabad Lubavitch in Tel Aviv and to develop schools and Chabad houses across Tel Aviv-Jaffa. Low: Chabadpedia alone, its sources not read yet.",
+   "people": [
+    {
+     "name": "Rabbi Yossi Gerlitzky",
+     "role": "founder",
+     "from": "1981"
+    }
+   ]
+  },
+  "118027": {
+   "name": "Chabad of Ashdod",
+   "city": "Ashdod",
+   "shetach": "israel",
+   "year": 1981,
+   "hebrewYear": 5741,
+   "how": "stated",
+   "source": "https://chabadpedia.co.il/wiki/%D7%A9%D7%A0%D7%99%D7%90%D7%95%D7%A8_%D7%96%D7%9C%D7%9E%D7%9F_%D7%92%D7%95%D7%93%D7%9E%D7%9F",
+   "confidence": "low",
+   "note": "Chabadpedia (שניאור זלמן גודמן): in 5741 (1980-81) he began as the Rebbe's shliach in Ashdod and opened a Chabad house and a Chabad school there. Low: Chabadpedia alone, its sources not read yet.",
+   "people": [
+    {
+     "name": "Rabbi Schneur Zalman Goodman",
+     "role": "founder",
+     "from": "1981"
+    }
+   ]
+  },
+  "118031": {
+   "name": "Chabad Lubavitch of Ashkelon",
+   "city": "Ashkelon",
+   "shetach": "israel",
+   "year": 1979,
+   "hebrewYear": 5739,
+   "how": "stated",
+   "source": "https://chabadpedia.co.il/wiki/%D7%9E%D7%A0%D7%97%D7%9D_%D7%9E%D7%A2%D7%A0%D7%93%D7%9C_%D7%9C%D7%99%D7%91%D7%A8%D7%9E%D7%9F",
+   "confidence": "low",
+   "note": "Chabadpedia (מנחם מענדל ליברמן): after his wedding he set up the first Chabad house in Ashkelon in 5739 (1978-79). Low: Chabadpedia alone, its sources not read yet.",
+   "people": [
+    {
+     "name": "Rabbi Menachem Mendel Lieberman",
+     "role": "founder",
+     "from": "1979"
+    }
+   ]
+  },
+  "118036": {
+   "name": "Beit Mashiach Chabad Beer Sheva",
+   "city": "Be'er Sheva",
+   "shetach": "israel",
+   "year": 1976,
+   "hebrewYear": 5736,
+   "how": "stated",
+   "source": "https://chabadpedia.co.il/wiki/%D7%90%D7%91%D7%A8%D7%94%D7%9D_%D7%9E%D7%A0%D7%97%D7%9D_%D7%9B%D7%94%D7%9F",
+   "confidence": "low",
+   "note": "Chabadpedia (אברהם מנחם כהן): he was sent by the Rebbe in Tevet 5736 (Dec 1975 - Jan 1976) to work with the Russian community in Be'er Sheva, the Rebbe's first shliach in the city, and ran the Chabad house in Neighborhood 11 called \"Beit Moshiach\" (died Tevet 5778). The year is when his shlichus began; when the house itself opened is not said. Low: Chabadpedia alone, its sources not read yet.",
+   "people": [
+    {
+     "name": "Rabbi Avrohom Menachem Cohen",
+     "role": "founder",
+     "from": "1976"
+    }
+   ]
+  },
+  "118037": {
+   "name": "Chabad of Kfar Biriya",
+   "city": "Kfar Biriya",
+   "shetach": "israel",
+   "year": 1984,
+   "hebrewYear": 5744,
+   "how": "stated",
+   "source": "https://chabadpedia.co.il/wiki/%D7%90%D7%94%D7%95%D7%93_%D7%91%D7%A9%D7%90%D7%A8%D7%99",
+   "confidence": "low",
+   "note": "Chabadpedia (אהוד בשארי): in 5744 (1983-84) he went on shlichus to Kfar Biriya together with Rabbi Yosef Yitzchak Bronstein. Low: Chabadpedia alone, its sources not read yet.",
+   "people": [
+    {
+     "name": "Rabbi Ehud Bashari",
+     "role": "founder",
+     "from": "1984"
+    }
+   ]
+  },
+  "118076": {
+   "name": "Chabad of Yesod Hama'ala",
+   "city": "Yesod Hama'ala",
+   "shetach": "israel",
+   "year": 1981,
+   "hebrewYear": 5741,
+   "how": "stated",
+   "source": "https://chabadpedia.co.il/wiki/%D7%99%D7%A2%D7%A7%D7%91_%D7%A8%D7%99%D7%99%D7%A6%D7%A1",
+   "confidence": "low",
+   "note": "Chabadpedia (יעקב רייצס): one of the first group of the Rebbe's shluchim to Israel; in 5741 (1980-81), following the Rebbe's call to the group to take rabbinic posts, he ran for and became rabbi of Yesod HaMa'ala. Low: Chabadpedia alone, its sources not read yet.",
+   "people": [
+    {
+     "name": "Rabbi Yaakov Reitzes",
+     "role": "founder",
+     "from": "1981"
+    }
+   ]
+  },
+  "118083": {
+   "name": "Chabad of Gilo - Jerusalem",
+   "city": "Jerusalem",
+   "shetach": "israel",
+   "year": 1982,
+   "hebrewYear": 5742,
+   "date": "1982-07",
+   "how": "stated",
+   "source": "https://chabadpedia.co.il/wiki/%D7%94%D7%99%D7%A8%D7%A9_%D7%9C%D7%99%D7%99%D7%91_%D7%A4%D7%A8%D7%91%D7%A8",
+   "confidence": "low",
+   "note": "Chabadpedia (הירש לייב פרבר): he came to Israel in 5741 and after a short time in Lod moved to Gilo in Jerusalem, where on 12 Tammuz 5742 (3 July 1982) he laid the base of the Chabad institutions there. Low: Chabadpedia alone, its sources not read yet.",
+   "people": [
+    {
+     "name": "Rabbi Hirsh Leib Farber",
+     "role": "founder",
+     "from": "1982"
+    }
+   ]
+  },
+  "118133": {
+   "name": "Chabad of Akko",
+   "city": "Akko",
+   "shetach": "israel",
+   "year": 1980,
+   "hebrewYear": 5740,
+   "how": "stated",
+   "source": "https://chabadpedia.co.il/wiki/%D7%A0%D7%AA%D7%9F_%D7%99%D7%A6%D7%97%D7%A7_%D7%90%D7%95%D7%99%D7%A8%D7%9B%D7%9E%D7%9F",
+   "confidence": "low",
+   "note": "Chabadpedia (נתן יצחק אוירכמן): after some years running activities at Chabad of Haifa he moved to Akko in 5740 (1979-80) and opened a Chabad house there. Low: Chabadpedia alone, its sources not read yet.",
+   "people": [
+    {
+     "name": "Rabbi Natan Yitzchak Oirechman",
+     "role": "founder",
+     "from": "1980"
+    }
+   ]
+  },
+  "118142": {
+   "name": "Chabad of the Old City",
+   "city": "Safed",
+   "shetach": "israel",
+   "year": 1979,
+   "hebrewYear": 5739,
+   "how": "stated",
+   "source": "https://chabadpedia.co.il/wiki/%D7%92%D7%91%D7%A8%D7%99%D7%90%D7%9C_%D7%9E%D7%A8%D7%96%D7%9C",
+   "confidence": "low",
+   "note": "Chabadpedia (גבריאל מרזל): sent to Safed by the Rebbe in 5738 with the group of shluchim to Israel; from 5739 (1978-79) director and gabbai of the old Tzemach Tzedek synagogue in Safed's Old City. The year is when his work in the Old City began. Low: Chabadpedia alone, its sources not read yet.",
+   "people": [
+    {
+     "name": "Rabbi Gavriel Marzel",
+     "role": "founder",
+     "from": "1979"
+    }
+   ]
+  },
+  "118165": {
+   "name": "Chabad of Ramat Yishai",
+   "city": "Ramat Yishai",
+   "shetach": "israel",
+   "year": 1981,
+   "hebrewYear": 5741,
+   "how": "stated",
+   "source": "https://chabadpedia.co.il/wiki/%D7%99%D7%95%D7%A1%D7%A3_%D7%99%D7%A6%D7%97%D7%A7_%D7%95%D7%95%D7%9C%D7%95%D7%A1%D7%95%D7%91",
+   "confidence": "low",
+   "note": "Chabadpedia (יוסף יצחק וולוסוב): one of the group of shluchim to Israel; he moved to Ramat Yishai and in 5741 (1980-81) was chosen as its chief rabbi, serving as the Rebbe's shliach there. Low: Chabadpedia alone, its sources not read yet.",
+   "people": [
+    {
+     "name": "Rabbi Yosef Yitzchak Wolosov",
+     "role": "founder",
+     "from": "1981"
+    }
+   ]
+  },
+  "118175": {
+   "name": "Chabad of Tekoa",
+   "city": "Tekoa",
+   "shetach": "israel",
+   "year": 2000,
+   "hebrewYear": 5760,
+   "how": "stated",
+   "source": "https://chabadpedia.co.il/wiki/%D7%93%D7%95%D7%93_%D7%93%D7%94%D7%9F",
+   "confidence": "low",
+   "note": "Chabadpedia (דוד דהן): in 5760 (1999-2000) he settled in Tekoa and was appointed the Rebbe's shliach there. Low: Chabadpedia alone, its sources not read yet.",
+   "people": [
+    {
+     "name": "Rabbi Dovid Dahan",
+     "role": "founder",
+     "from": "2000"
+    }
+   ]
+  },
+  "119020": {
+   "name": "Beit Hakneset Chabad",
+   "city": "Bnei Brak",
+   "shetach": "israel",
+   "year": 2005,
+   "hebrewYear": 5765,
+   "how": "stated",
+   "source": "https://chabadpedia.co.il/wiki/%D7%97%D7%A0%D7%A0%D7%99%D7%94_%D7%A7%D7%95%D7%A8%D7%A7%D7%95%D7%A1",
+   "confidence": "low",
+   "note": "Chabadpedia (חנניה קורקוס): in 5765 (2004-05) he set up the Chabad house in Shikun Heh in Bnei Brak, which he founded and directs. Low: Chabadpedia alone, its sources not read yet.",
+   "people": [
+    {
+     "name": "Rabbi Chananya Kurkus",
+     "role": "founder",
+     "from": "2005"
+    }
+   ]
+  },
+  "764454": {
+   "name": "Chabad Emek Hamaayanot",
+   "city": "Beit She'an",
+   "shetach": "israel",
+   "year": 2004,
+   "hebrewYear": 5764,
+   "how": "stated",
+   "source": "https://chabadpedia.co.il/wiki/%D7%A8%D7%95%D7%A2%D7%99_%D7%AA%D7%95%D7%A8",
+   "confidence": "low",
+   "note": "Chabadpedia (רועי תור): after a time with the shluchim in Dharamsala he settled in Beit She'an and joined the shluchim there; in 5764 (2003-04) he began working in Emek HaMa'ayanot. Low: Chabadpedia alone, its sources not read yet.",
+   "people": [
+    {
+     "name": "Rabbi Royi Tor",
+     "role": "founder",
+     "from": "2004"
+    }
+   ]
+  },
+  "3514845": {
+   "name": "Chabad of Kiryat Ye'arim",
+   "city": "Kiryat Ye'arim",
+   "shetach": "israel",
+   "year": 2013,
+   "hebrewYear": 5773,
+   "date": "2013-02",
+   "how": "stated",
+   "source": "https://chabadpedia.co.il/wiki/%D7%9E%D7%A0%D7%A9%D7%94_%D7%A9%D7%98%D7%A8%D7%A0%D7%A4%D7%9C%D7%93",
+   "confidence": "low",
+   "note": "Chabadpedia (מנשה שטרנפלד): in Adar 5773 (Feb-Mar 2013) he went on shlichus to Kiryat Ye'arim (Telz Stone). Low: Chabadpedia alone, its sources not read yet.",
+   "people": [
+    {
+     "name": "Rabbi Menashe Shtrenfeld",
+     "role": "founder",
+     "from": "2013"
+    }
+   ]
+  },
+  "4165972": {
+   "name": "Chabad Mata",
+   "city": "Mata",
+   "shetach": "israel",
+   "year": 2012,
+   "hebrewYear": 5772,
+   "how": "stated",
+   "source": "https://chabadpedia.co.il/wiki/%D7%99%D7%95%D7%A0%D7%AA%D7%9F_%D7%A9%D7%A4%D7%99%D7%A6%D7%A8",
+   "confidence": "low",
+   "note": "Chabadpedia (יונתן שפיצר): after 11 years in a neighborhood, in 5772 (2011-12) he and his wife moved to Mata as the Rebbe's shluchim. Low: Chabadpedia alone, its sources not read yet.",
+   "people": [
+    {
+     "name": "Rabbi Yonatan Spitzer",
+     "role": "founder",
+     "from": "2012"
+    }
+   ]
+  },
+  "4175189": {
+   "name": "Chabad Telem",
+   "city": "Telem",
+   "shetach": "israel",
+   "year": 2015,
+   "hebrewYear": 5775,
+   "how": "stated",
+   "source": "https://chabadpedia.co.il/wiki/%D7%A9%D7%9E%D7%95%D7%90%D7%9C_%D7%A9%D7%A9%D7%95%D7%9F",
+   "confidence": "low",
+   "note": "Chabadpedia (שמואל ששון): in 5775 (2014-15) he founded Chabad of Telem. Low: Chabadpedia alone, its sources not read yet.",
+   "people": [
+    {
+     "name": "Rabbi Shmuel Sasson",
+     "role": "founder",
+     "from": "2015"
+    }
+   ]
+  },
+  "6563946": {
+   "name": "Beit Chabad Mishkan Moshe",
+   "city": "Eilat",
+   "shetach": "israel",
+   "year": 2008,
+   "hebrewYear": 5768,
+   "how": "stated",
+   "source": "https://chabadpedia.co.il/wiki/%D7%99%D7%94%D7%95%D7%93%D7%94_%D7%98%D7%99%D7%99%D7%9B%D7%98%D7%9C_%28%D7%90%D7%99%D7%9C%D7%AA%29",
+   "confidence": "low",
+   "note": "Chabadpedia (יהודה טייכטל (אילת)): in 5768 (2007-08) the Teichtels went on shlichus to Eilat. Low: Chabadpedia alone, its sources not read yet.",
+   "people": [
+    {
+     "name": "Rabbi Yehuda Teichtel",
+     "role": "founder",
+     "from": "2008"
+    }
+   ]
+  },
+  "6667444": {
+   "name": "Chabad Ramat Beit Shemesh 3",
+   "city": "Beit Shemesh",
+   "shetach": "israel",
+   "year": 2015,
+   "hebrewYear": 5775,
+   "how": "stated",
+   "source": "https://chabadpedia.co.il/wiki/%D7%91%D7%A0%D7%99%D7%9E%D7%99%D7%9F_%D7%9E%D7%A0%D7%93%D7%9C%D7%A1%D7%95%D7%9F",
+   "confidence": "low",
+   "note": "Chabadpedia (בנימין מנדלסון): when Rama G1 in Beit Shemesh began to be settled he moved there in 5775 (2014-15) and began founding a Chabad synagogue and community; he is its gabbai and founder. Low: Chabadpedia alone, its sources not read yet.",
+   "people": [
+    {
+     "name": "Binyamin Mendelson",
+     "role": "founder",
+     "from": "2015"
+    }
+   ]
+  },
+  "extra-il-holon-kiryat-avoda": {
+   "name": "Chabad of Holon – Kiryat Avoda",
+   "city": "Holon",
+   "shetach": "israel",
+   "year": 1994,
+   "hebrewYear": 5754,
+   "how": "stated",
+   "source": "https://chabadpedia.co.il/wiki/%D7%99%D7%97%D7%99%D7%90%D7%9C_%D7%9E%D7%90%D7%99%D7%A8_%D7%94%D7%9C%D7%A4%D7%A8%D7%99%D7%9F",
+   "confidence": "low",
+   "note": "Chabadpedia (יחיאל מאיר הלפרין): in 5754 (1993-94) he began as the Rebbe's shliach in Holon and settled in Kiryat Avoda; later he also became rabbi of the \"Zichron LiKdoshim\" congregation. Low: Chabadpedia alone, its sources not read yet.",
+   "people": [
+    {
+     "name": "Rabbi Yechiel Meir Halperin",
+     "role": "founder",
+     "from": "1994"
+    }
+   ]
+  },
+  "extra-il-holon-neve-remez": {
+   "name": "Chabad of Holon – Shikun Vatikim and Neve Remez",
+   "city": "Holon",
+   "shetach": "israel",
+   "year": 2010,
+   "hebrewYear": 5770,
+   "how": "stated",
+   "source": "https://chabadpedia.co.il/wiki/%D7%A9%D7%9E%D7%95%D7%90%D7%9C_%D7%A8%D7%A1%D7%A7%D7%99%D7%9F_%28%D7%97%D7%95%D7%9C%D7%95%D7%9F%29",
+   "confidence": "low",
+   "note": "Chabadpedia (שמואל רסקין (חולון)): in 5770 (2009-10) he began as the Rebbe's shliach in Holon and founded the Chabad house in Shikun Vatikim, later working in Neve Remez as well. Low: Chabadpedia alone, its sources not read yet.",
+   "people": [
+    {
+     "name": "Rabbi Shmuel Raskin",
+     "role": "founder",
+     "from": "2010"
+    }
+   ]
+  },
+  "extra-il-misgav": {
+   "name": "Chabad of Misgav",
+   "city": "Misgav",
+   "shetach": "israel",
+   "year": 2013,
+   "hebrewYear": 5773,
+   "how": "stated",
+   "source": "https://chabadpedia.co.il/wiki/%D7%A9%D7%9E%D7%95%D7%90%D7%9C_%D7%A9%D7%9C%D7%95%D7%9D_%D7%A8%D7%95%D7%96%D7%A0%D7%91%D7%A8%D7%92",
+   "confidence": "low",
+   "note": "Chabadpedia (שמואל שלום רוזנברג): at the end of 5773 (2013) he and his wife moved to the Misgav regional council as shluchim, living in Tzurit. Low: Chabadpedia alone, its sources not read yet.",
+   "people": [
+    {
+     "name": "Rabbi Shmuel Shalom Rosenberg",
+     "role": "founder",
+     "from": "2013"
+    }
+   ]
+  },
+  "extra-il-rishon-neve-hadarim": {
+   "name": "Chabad of Rishon Lezion – Neve Hadarim and Mishor HaNof",
+   "city": "Rishon Lezion",
+   "shetach": "israel",
+   "year": 2011,
+   "hebrewYear": 5771,
+   "how": "stated",
+   "source": "https://chabadpedia.co.il/wiki/%D7%99%D7%A0%D7%95%D7%9F_%D7%A9%D7%A9%D7%95%D7%9F",
+   "confidence": "low",
+   "note": "Chabadpedia (ינון ששון): in 5771 (2010-11) he went on shlichus to Rishon LeZion's Neve Hadarim and Mishor HaNof neighborhoods under head shliach Rabbi Yitzchak Gruzman. Low: Chabadpedia alone, its sources not read yet.",
+   "people": [
+    {
+     "name": "Rabbi Yinon Sasson",
+     "role": "founder",
+     "from": "2011"
+    }
+   ]
+  },
+  "4631865": {
+   "name": "Chabad of Efrat English Division",
+   "city": "Efrat",
+   "shetach": "israel",
+   "year": 2018,
+   "how": "stated",
+   "source": "https://www.chabadofefrat.com/templates/articlecco_cdo/aid/5184500/jewish/About-Us.htm",
+   "confidence": "high",
+   "note": "Its own site (About Us): 'Chabad of Efrat English Division was founded by Rabbi Shloime & Kiki Newman in 2018'.",
+   "people": [
+    {
+     "name": "Rabbi Shloime Newman",
+     "role": "founder",
+     "from": "2018"
+    }
+   ]
+  },
+  "118071": {
+   "name": "Chabad of Tirat Karmel",
+   "city": "Tirat HaKarmel",
+   "shetach": "israel",
+   "year": 1982,
+   "hebrewYear": 5742,
+   "how": "news",
+   "source": "https://col.org.il/news/174442",
+   "confidence": "high",
+   "note": "COL (on the Markowitzes' lifetime-achievement prize): 'בני הזוג מרקוביץ' הגיעו לטירת כרמל בשליחות הרבי מליובאוויטש בשנת תשמ\"ב - 1982' (the couple came to Tirat HaCarmel as the Rebbe's shluchim in 5742, 1982). Found by Firecrawl's research agent; the sentence read on the page.",
+   "people": [
+    {
+     "name": "Rabbi Yechezkel Markowitz",
+     "role": "founder",
+     "from": "1982"
+    }
+   ]
+  },
+  "118015": {
+   "name": "Chabad of Avital",
+   "city": "Avital",
+   "shetach": "israel",
+   "year": 1958,
+   "hebrewYear": 5718,
+   "how": "stated",
+   "source": "https://chabadpedia.co.il/wiki/%D7%99%D7%A6%D7%97%D7%A7_%D7%99%D7%93%D7%92%D7%A8",
+   "confidence": "low",
+   "note": "Chabadpedia (יצחק ידגר): Rabbi Yitzchak Yadgar (1937-2023) was the Rebbe's shliach to the Ta'anakh settlements from 5718 (1957-58) and director of the Chabad institutions in Avital, running the local school for decades. Low: Chabadpedia alone; the year is his shlichus in the region.",
+   "people": [
+    {
+     "name": "Rabbi Yitzchak Yadgar",
+     "role": "founder",
+     "from": "1958"
+    }
+   ]
+  },
+  "118026": {
+   "name": "Chabad of Ariel",
+   "city": "Ariel",
+   "shetach": "israel",
+   "year": 2005,
+   "hebrewYear": 5765,
+   "how": "stated",
+   "source": "https://chabadpedia.co.il/wiki/%D7%90%D7%A8%D7%99%D7%90%D7%9C",
+   "confidence": "low",
+   "note": "Chabadpedia (אריאל, the city's page): 'הרב אהרן מושקוביץ הגיע לאריאל בשנת תשס\"ה' (Rabbi Aharon Moshkovitz came to Ariel in 5765, 2004-05). Found by Firecrawl's research agent, not read here (Chabadpedia refuses this container). Low: Chabadpedia alone, and the year is the present director's arrival; an earlier Chabad presence is not ruled out.",
+   "people": [
+    {
+     "name": "Rabbi Aharon Moshkevich",
+     "role": "director",
+     "from": "2005"
+    }
+   ]
+  },
+  "117929": {
+   "name": "Children's Sefer Torah",
+   "city": "Kfar Chabad",
+   "shetach": "israel",
+   "year": 1981,
+   "hebrewYear": 5741,
+   "how": "stated",
+   "source": "https://chabadpedia.co.il/wiki/%D7%A1%D7%A4%D7%A8_%D7%94%D7%AA%D7%95%D7%A8%D7%94_%D7%94%D7%9B%D7%9C%D7%9C%D7%99_%D7%A9%D7%9C_%D7%99%D7%9C%D7%93%D7%99_%D7%99%D7%A9%D7%A8%D7%90%D7%9C",
+   "confidence": "medium",
+   "note": "The children's Sefer Torah campaign (letters bought by children worldwide), run from Kfar Chabad. Chabadpedia (ספר התורה הכללי של ילדי ישראל): on 11 Nisan 5741 (1981) the Rebbe asked to unite all Jewish children in one special Sefer Torah. Medium: the 1981 start of the campaign is well documented; when this office itself opened is not said.",
+   "people": []
+  },
+  "118146": {
+   "name": "Chabad of Kiryat Arba",
+   "city": "Hebron",
+   "shetach": "israel",
+   "year": 1986,
+   "hebrewYear": 5746,
+   "how": "news",
+   "source": "https://col.org.il/news/7890",
+   "confidence": "high",
+   "note": "COL ('ח\"י שנים לבית-חב\"ד קריית-ארבע-חברון', 18 years of the Chabad house): Rabbi Viktor Atia says the idea of shlichus there came at his engagement in Kiryat Arba and 'יצא לפועל בשנת תשמ\"ו' (came about in 5746, 1985-86). Found by Firecrawl's research agent; the sentence read on the page.",
+   "people": [
+    {
+     "name": "Rabbi Viktor Atia",
+     "role": "founder",
+     "from": "1986"
+    }
+   ]
+  },
+  "118582": {
+   "name": "Chabad of Hebron",
+   "city": "Hebron",
+   "shetach": "israel",
+   "year": 2002,
+   "how": "stated",
+   "source": "https://www.chabadhebron.com/about",
+   "confidence": "high",
+   "note": "Its own site (About): 'In 2002, Rabbi Danny and Batsheva Cohen ... joined the team, officially establishing a Chabad branch within the city limits of Hebron'. (Chabad of Kiryat Arba-Hebron, the Atias, is from 1986.)",
+   "people": [
+    {
+     "name": "Rabbi Danny Cohen",
+     "role": "founder",
+     "from": "2002"
+    }
+   ]
+  },
+  "118167": {
+   "name": "Chabad of Sderot",
+   "city": "Sderot",
+   "shetach": "israel",
+   "year": 1987,
+   "hebrewYear": 5747,
+   "how": "stated",
+   "source": "https://chabadpedia.co.il/wiki/%D7%9E%D7%A9%D7%94_%D7%96%D7%90%D7%91_%D7%A4%D7%99%D7%96%D7%9D",
+   "confidence": "low",
+   "note": "Chabadpedia (משה זאב פיזם): the Rebbe's shliach and rabbi of the Chabad community in Sderot, 'הפועל בעיר משנת ה'תשמ\"ז' (working in the city since 5747, 1986-87). Low: Chabadpedia alone.",
+   "people": [
+    {
+     "name": "Rabbi Moshe Zeev Pizam",
+     "role": "founder",
+     "from": "1987"
+    }
+   ]
+  },
+  "119200": {
+   "name": "Chabad of Givat Harkafot - Kiryat Bialik",
+   "city": "Kiryat Bialik",
+   "shetach": "israel",
+   "year": 2006,
+   "hebrewYear": 5766,
+   "how": "stated",
+   "source": "https://chabadpedia.co.il/wiki/%D7%A4%D7%A0%D7%97%D7%A1_%D7%9E%D7%A8%D7%98%D7%95%D7%9F",
+   "confidence": "low",
+   "note": "Chabadpedia (פנחס מרטון): after about a year teaching in Safed he went on shlichus to Givat HaRakafot in Kiryat Bialik under head shliach Rabbi Moshe Shmuel Oirechman in 5766 (the text shows תשס\"ו but links to תשס\"ה, so 2004-06). Low: Chabadpedia alone.",
+   "people": [
+    {
+     "name": "Rabbi Pinny Marton",
+     "role": "founder",
+     "from": "2006"
+    }
+   ]
+  },
+  "118723": {
+   "name": "Chabad of Kiryat Yam",
+   "city": "Kiryat Yam",
+   "shetach": "israel",
+   "year": null,
+   "how": "range",
+   "confidence": "range",
+   "by": 1978,
+   "source": "https://chabadpedia.co.il/wiki/%D7%9E%D7%A9%D7%94_%D7%A9%D7%9E%D7%95%D7%90%D7%9C_%D7%90%D7%95%D7%99%D7%A8%D7%9B%D7%9E%D7%9F",
+   "note": "No start year found yet. Chabadpedia (משה שמואל אוירכמן, its present director): in 5738 (1977-78) he already worked at the Chabad house in Kiryat Yam while studying in yeshiva, on the Rebbe's instruction; so it existed by 1978. Who opened it and when is not said.",
+   "people": [
+    {
+     "name": "Rabbi Moshe Shmuel Oirechman",
+     "role": "director",
+     "from": "1978"
+    }
+   ]
   }
  }
 }
