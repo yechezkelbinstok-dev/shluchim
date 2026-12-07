@@ -152,10 +152,16 @@ site's picture), don't keep retrying with curl (the classifier also blocks that 
   through Firecrawl as files (about 10 MB is the limit seen) and its PDF text costs a credit a page. The Magazine Index
   (https://derher.org/articleindex/, 2,149 entries) links each article as its own small PDF: 73 picked
   (`work/founding-years/derher-todo.json`: the "Shlichus around the world" interviews and "Pinpoints" pieces, Israel
-  founding stories, biographies of early shluchim); 4 fetched before the Firecrawl credits ran out (they refresh daily,
-  ~09:50 UTC), plus two whole issues (Tishrei 5780, Cheshvan 5782). PDFs in `.cache/derher/`. So far: Uruguay (7 Adar
-  5745, 28 Feb 1985, 'the first permanent presence of Chabad in Uruguay') and Alaska (Greenberg, 5751) added to existing
-  years. **Next: fetch the other 69 (`"fetched": false`), pdftotext them, read for dated starts.**
+  founding stories, biographies of early shluchim), all fetched Dec 7 (the owner switched to a second Firecrawl account),
+  plus two whole issues (Tishrei 5780, Cheshvan 5782). PDFs and texts in `.cache/derher/`; six are scans, read with
+  tesseract (installed with apt-get). Applied: Hong Kong 1986 now HIGH (Rosh Chodesh Elul 5746), Munich 1988 -> 1989
+  (winter 5749, the first shluchim to Germany), Ramat Yishai 1981 -> 1980 (elected rav 26 Av 5740; MEDIUM), Morocco 1950
+  now HIGH (Matusof, beginning of 5711), Lubavitch UK HQ new 1959 (Sudak left for England in 5719); Hebrew years added
+  where the article gives them and they agree: Lomita (Elul 5733), Buffalo 5731, Worcester 5702, Houston 5732, The Shul
+  5741, Camp Emunah 5713, Florida 5721, Oregon 5744, Seattle 5733, UCLA 5729, Berkeley 5732, Uruguay (7 Adar 5745), Alaska
+  5751; note on Kiryat Chabad Safed (groundbreaking Chol Hamoed Pesach 5735). Mostly the old, big houses, which already
+  had years: Derher confirms more than it adds. **Not yet:** the rest of the index (2,149 entries; only the shlichus and
+  history ones were picked).
 
 ## ▶ Dec 7: France's association register (RNA) tested as a source of years: not good enough (nothing entered)
 - The national register of associations (data.gouv.fr, "Répertoire National des Associations": rna_import + rna_waldec

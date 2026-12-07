@@ -5136,7 +5136,7 @@
    "how": "news",
    "confidence": "high",
    "source": "https://www.nli.org.il/he/newspapers/?a=d&d=bbh19721103-01.2.46&l=he",
-   "note": "B'nai B'rith Messenger, Nov 3 1972 ('Cal Chabad House Excites Northern California Rabbis'): Rabbi Shlomo Cunin announced the Northern California headquarters at 2340 Piedmont Ave; 'The doors of Chabad House-Berkeley opened on Sept. 1'. Wikipedia (Shlomo Cunin) also gives 1972; J. (June 2014) dates the purchase of the Piedmont Avenue frat house to 1973. lubavitch.com's center directory as archived Aug 29 2010 lists it at 2643 College Avenue, Berkeley; it is now at 1710 University Avenue, so it moved after Aug 2010 (dated below). Archived copies of its chabad.org listing (Wayback Machine) date the move: still at that address in Feb 2010; then at 2111B Vine Street, Berkeley (Feb 2015); then at 2942 Claremont Boulevard, Berkeley (Aug 2019); so it moved to the present address after Aug 2019. The listing was named Chabad of the East Bay in 2010-12 and Chabad Jewish Center Berkeley in 2013-19, under Rabbi Yehuda Ferris.",
+   "note": "B'nai B'rith Messenger, Nov 3 1972 ('Cal Chabad House Excites Northern California Rabbis'): Rabbi Shlomo Cunin announced the Northern California headquarters at 2340 Piedmont Ave; 'The doors of Chabad House-Berkeley opened on Sept. 1'. Wikipedia (Shlomo Cunin) also gives 1972; J. (June 2014) dates the purchase of the Piedmont Avenue frat house to 1973. lubavitch.com's center directory as archived Aug 29 2010 lists it at 2643 College Avenue, Berkeley; it is now at 1710 University Avenue, so it moved after Aug 2010 (dated below). Archived copies of its chabad.org listing (Wayback Machine) date the move: still at that address in Feb 2010; then at 2111B Vine Street, Berkeley (Feb 2015); then at 2942 Claremont Boulevard, Berkeley (Aug 2019); so it moved to the present address after Aug 2019. The listing was named Chabad of the East Bay in 2010-12 and Chabad Jewish Center Berkeley in 2013-19, under Rabbi Yehuda Ferris. Also A Chassidisher Derher (Kislev 5778, 'The Beis Chabad', https://derher.org/wp-content/uploads/63-Kislev-5778-05.pdf): the Rebbe's letter acknowledging the key to the Chabad House in Berkeley is dated 14 Tammuz 5732 (26 June 1972; agrees).",
    "date": "1972-09-01",
    "earlier": [
     {
@@ -5170,7 +5170,8 @@
      "role": "founder",
      "from": "1972"
     }
-   ]
+   ],
+   "hebrewYear": 5732
   },
   "118538": {
    "name": "Chabad At Stanford University",
@@ -9457,7 +9458,7 @@
    "how": "stated",
    "confidence": "high",
    "source": "https://en.wikipedia.org/wiki/Chabad_house",
-   "note": "Wikipedia ('Chabad house'): 'The first Chabad house for university students was opened in March 1969 at the University of California, Los Angeles by Cunin'; Lubavitch.com ('Chabad at UCLA Marks 40th Year') shows the 1969 announcement of the purchase. At 741 Gayley Avenue, also West Coast Chabad's headquarters. lubavitch.com's center directory as archived Aug 29 2010 lists it at 612 1/2 Midvale Avenue, Los Angeles; it is now at 741 Gayley Avenue (the West Coast headquarters building), so it moved after Aug 2010 (dated below). Archived copies of its chabad.org listing (Wayback Machine) date the move: still at that address in Sept 2015, Apr 2016, Dec 2019; so it moved to the present address after Dec 2019.",
+   "note": "Wikipedia ('Chabad house'): 'The first Chabad house for university students was opened in March 1969 at the University of California, Los Angeles by Cunin'; Lubavitch.com ('Chabad at UCLA Marks 40th Year') shows the 1969 announcement of the purchase. At 741 Gayley Avenue, also West Coast Chabad's headquarters. lubavitch.com's center directory as archived Aug 29 2010 lists it at 612 1/2 Midvale Avenue, Los Angeles; it is now at 741 Gayley Avenue (the West Coast headquarters building), so it moved after Aug 2010 (dated below). Archived copies of its chabad.org listing (Wayback Machine) date the move: still at that address in Sept 2015, Apr 2016, Dec 2019; so it moved to the present address after Dec 2019. Also A Chassidisher Derher (Kislev 5778, 'The Beis Chabad', https://derher.org/wp-content/uploads/63-Kislev-5778-05.pdf): the Rebbe's letter acknowledging the key to the Chabad House at UCLA is dated 19 Adar 5729 (9 Mar 1969; agrees).",
    "earlier": [
     {
      "where": "612 1/2 Midvale Avenue, Los Angeles (its address in lubavitch.com's center directory as archived Aug 29 2010)",
@@ -9472,7 +9473,8 @@
      "role": "founder",
      "from": "1969"
     }
-   ]
+   ],
+   "hebrewYear": 5729
   },
   "117555": {
    "name": "Chabad West Coast Headquarters",
@@ -10916,14 +10918,17 @@
    "how": "stated",
    "confidence": "high",
    "source": "https://www.chabadsb.org/templates/articlecco_cdo/aid/61321/jewish/About-Rabbi-Hecht.htm",
-   "note": "The center's own page on Rabbi Eli Hecht: 'In 1973 Rabbi Hecht moved from New York City to California. There he founded the Chabad of South Bay Center in Lomita'; Chabad.org (2026, welcoming new shluchim to Torrance): 'Chabad of South Bay, which was founded by Rabbi Eli Hecht in 1973'.",
+   "note": "The center's own page on Rabbi Eli Hecht: 'In 1973 Rabbi Hecht moved from New York City to California. There he founded the Chabad of South Bay Center in Lomita'; Chabad.org (2026, welcoming new shluchim to Torrance): 'Chabad of South Bay, which was founded by Rabbi Eli Hecht in 1973'. Also A Chassidisher Derher (Cheshvan 5779, 'Rabbi Eliyahu Hecht – Lomita, California', https://derher.org/wp-content/uploads/74-Cheshvan-5779-05.pdf): 'I was zoche to be sent by the Rebbe on shlichus to Lomita, California in Elul 5733. We arrived in Lomita in time for Rosh Hashana 5734' (late Sept 1973; agrees).",
    "people": [
     {
      "name": "Rabbi Eli Hecht",
      "role": "founder",
      "from": "1973"
     }
-   ]
+   ],
+   "hebrewYear": 5733,
+   "hebrewDate": "Elul 5733 (sent), arrived in time for Rosh Hashana 5734",
+   "date": "1973-09"
   },
   "7398257": {
    "name": "Chabad of Torrance",
@@ -13243,7 +13248,7 @@
    "year": 1981,
    "how": "stated",
    "source": "https://www.chabad.org/article.asp?aid=5175212",
-   "note": "Chabad.org: 'in 1981, at the direction of the Rebbe ... Rabbi Sholom and Chani Lipskar founded The Shul of Bal Harbour'. Wikipedia: it 'initially met in hotel rooms before moving to a storefront', 'moved to its current site in 1987', and the building 'was opened in 1994, in time for Rosh Hashanah'. (Rabbi Lipskar himself came to Miami Beach in 1969, to the Landow Yeshiva.)",
+   "note": "Chabad.org: 'in 1981, at the direction of the Rebbe ... Rabbi Sholom and Chani Lipskar founded The Shul of Bal Harbour'. Wikipedia: it 'initially met in hotel rooms before moving to a storefront', 'moved to its current site in 1987', and the building 'was opened in 1994, in time for Rosh Hashanah'. (Rabbi Lipskar himself came to Miami Beach in 1969, to the Landow Yeshiva.) Also A Chassidisher Derher (Sivan 5780, 'Ich Fohr Doch Mit Eich – Rabbi Sholom Ber Lipskar and his Shlichus to Miami', https://derher.org/wp-content/uploads/94-sivan-5780-interveiw-with-rabbi-berel-lipsker.pdf): 'The Shul's foundation began in the year 5741' (the Lipskars had moved to Miami in 5729; agrees).",
    "confidence": "high",
    "earlier": [
     {
@@ -13270,7 +13275,8 @@
      "role": "founder",
      "from": "1981"
     }
-   ]
+   ],
+   "hebrewYear": 5741
   },
   "117883": {
    "name": "The Aleph Institute",
@@ -13696,7 +13702,7 @@
    "date": "1960-11",
    "how": "news",
    "source": "https://www.chabad.org/article.asp?aid=6964797",
-   "note": "The Florida regional office of Merkos L'Inyonei Chinuch, now Chabad's headquarters at 1140 Alton Road. Chabad.org (17 July 2025, Rabbi Avraham Korf's obituary): the Miami Herald of 2 Dec 1960 reported that Merkos 'has opened a Florida regional branch' with Korf in charge; another Chabad.org piece gives his arrival as 14 Nov 1960 (Chabadpedia says 1961). Where the office first was is not said; Friends of Lubavitch of Florida (its later umbrella) has its IRS ruling from March 1983.",
+   "note": "The Florida regional office of Merkos L'Inyonei Chinuch, now Chabad's headquarters at 1140 Alton Road. Chabad.org (17 July 2025, Rabbi Avraham Korf's obituary): the Miami Herald of 2 Dec 1960 reported that Merkos 'has opened a Florida regional branch' with Korf in charge; another Chabad.org piece gives his arrival as 14 Nov 1960 (Chabadpedia says 1961). Where the office first was is not said; Friends of Lubavitch of Florida (its later umbrella) has its IRS ruling from March 1983. Also A Chassidisher Derher (Kislev 5778, 'The Beis Chabad – A permanent home for Jewish life', https://derher.org/wp-content/uploads/63-Kislev-5778-05.pdf): 'When Rabbi Avrohom Korf moved to Florida in 5721' (agrees with Nov 1960).",
    "confidence": "high",
    "people": [
     {
@@ -13704,7 +13710,8 @@
      "role": "founder",
      "from": "1960"
     }
-   ]
+   ],
+   "hebrewYear": 5721
   },
   "117594": {
    "name": "Chabad Lubavitch of Fort Lauderdale",
@@ -20884,7 +20891,7 @@
    "how": "stated",
    "confidence": "high",
    "source": "https://www.lubavitch.com/a-30th-b-day-for-chabad-of-the-lone-star-state/",
-   "note": "Lubavitch.com, 11 March 2003 ('A 30th B-day for Chabad of the Lone Star State'): Chabad Lubavitch of Texas 'celebrated 30 years in the state' on 9 March 2003; 'in 1972, when Rabbi Shimon and Chiena Lazaroff ... came to Houston'. The Jewish Herald-Voice's 2022 section on Chabad's 50 years in Texas (ChabadInfo, 'Chabad's 50-year Lone Star Journey'): 'When the Lazaroffs first arrived in Houston on May 10, 1972'; construction of the center on Fondren Road (the first Chabad center built from the ground up) began in 1977 and it opened for the High Holy Days in 1978 (CrownHeights.info, Jan 2007, says the center was founded in 1976); before that, an apartment.",
+   "note": "Lubavitch.com, 11 March 2003 ('A 30th B-day for Chabad of the Lone Star State'): Chabad Lubavitch of Texas 'celebrated 30 years in the state' on 9 March 2003; 'in 1972, when Rabbi Shimon and Chiena Lazaroff ... came to Houston'. The Jewish Herald-Voice's 2022 section on Chabad's 50 years in Texas (ChabadInfo, 'Chabad's 50-year Lone Star Journey'): 'When the Lazaroffs first arrived in Houston on May 10, 1972'; construction of the center on Fondren Road (the first Chabad center built from the ground up) began in 1977 and it opened for the High Holy Days in 1978 (CrownHeights.info, Jan 2007, says the center was founded in 1976); before that, an apartment. Also A Chassidisher Derher (Iyar 5777, 'The Desert Blooms – Rabbi Shimon Lazaroff and his Shlichus to Texas', https://derher.org/wp-content/uploads/56-Iyar-5777-09.pdf): 'Chabad in Texas began in 5732 with nothing' (agrees).",
    "date": "10 May 1972",
    "earlier": [
     {
@@ -20905,7 +20912,8 @@
      "role": "founder",
      "from": "1972"
     }
-   ]
+   ],
+   "hebrewYear": 5732
   },
   "117728": {
    "name": "Chabad of Dallas",
@@ -28973,7 +28981,7 @@
    "how": "stated",
    "confidence": "medium",
    "source": "https://collive.com/rabbi-hershel-fogelman-91-obm/",
-   "note": "COLlive (9 June 2013, Rabbi Hershel Fogelman's obituary): he 'has been living on Shlichus since 1942 when he was sent by the Frierdiker Rebbe to found the Yeshiva Achei Tmimim Academy in Worcester'; 'Under his leadership, Chabad has expended beyond Worcester with 6 additional Shluchim running Chabad centers in Westborough, Framingham, Natick, Milford, Sudberry and Wellesley.' Worcester Telegram (on CrownHeights.info, 5 Nov 2007): 'The Fogelmans came to Worcester from Brooklyn in 1942'. Rebbetzin Rivkah Hecht's obituary (CrownHeights.info, 15 July 2010): 'In 1942, he instructed them to move to Worcester, Mass.' (the Hechts, who opened the yeshiva and left for New Haven in 1946). Medium: Lubavitch.com's obituary of Rabbi Fogelman (on CrownHeights.info, 18 June 2013) has him in Buffalo from 1943 and 'Arriving to Worcester in 1946'; his wife's (Chabad.org, 5 Nov 2025) says the couple 'were married in 1947 and immediately dispatched to Worcester'. The year is the start of the Lubavitch yeshiva in Worcester, whose school is still at 22 Newton Avenue, the center's address.",
+   "note": "COLlive (9 June 2013, Rabbi Hershel Fogelman's obituary): he 'has been living on Shlichus since 1942 when he was sent by the Frierdiker Rebbe to found the Yeshiva Achei Tmimim Academy in Worcester'; 'Under his leadership, Chabad has expended beyond Worcester with 6 additional Shluchim running Chabad centers in Westborough, Framingham, Natick, Milford, Sudberry and Wellesley.' Worcester Telegram (on CrownHeights.info, 5 Nov 2007): 'The Fogelmans came to Worcester from Brooklyn in 1942'. Rebbetzin Rivkah Hecht's obituary (CrownHeights.info, 15 July 2010): 'In 1942, he instructed them to move to Worcester, Mass.' (the Hechts, who opened the yeshiva and left for New Haven in 1946). Medium: Lubavitch.com's obituary of Rabbi Fogelman (on CrownHeights.info, 18 June 2013) has him in Buffalo from 1943 and 'Arriving to Worcester in 1946'; his wife's (Chabad.org, 5 Nov 2025) says the couple 'were married in 1947 and immediately dispatched to Worcester'. The year is the start of the Lubavitch yeshiva in Worcester, whose school is still at 22 Newton Avenue, the center's address. Also A Chassidisher Derher (Tammuz 5785, 'Pinpoints – Worcester, MA', https://derher.org/wp-content/uploads/5785-11-10.pdf): 'the Yeshiva Achei Tmimim, founded in 5702 ... formally established on Yud-Beis Tammuz 5702' (27 June 1942; agrees).",
    "people": [
     {
      "name": "Rabbi Hershel Fogelman",
@@ -28981,7 +28989,8 @@
      "from": "1942",
      "note": "sent by the Frierdiker Rebbe to found Yeshiva Achei Tmimim in Worcester"
     }
-   ]
+   ],
+   "hebrewYear": 5702
   },
   "2659971": {
    "name": "Jewish Women's Circle",
@@ -33864,7 +33873,7 @@
    "how": "stated",
    "confidence": "high",
    "source": "https://crownheights.info/chabad-news/830927/portland-jewish-study-profiles-a-changing-jewish-community/",
-   "note": "CrownHeights.info, 8 Aug 2023: 'Chabad of Oregon was founded in 1984 when Rabbi Moshe and Devora Wilhelm moved to the city with two of their young children to establish Chabad-Lubavitch of Oregon.' CrownHeights.info, 5 Apr 2017, says the same: 'when the senior Wilhelms arrived in 1984'. Jewish Federation of Greater Portland (24 Jan 2020): 'Thirty-six years ago Rabbi Moshe Wilhelm and family arrived in Portland in January 1984 ... and Chabad of Oregon was founded' (the month kept).",
+   "note": "CrownHeights.info, 8 Aug 2023: 'Chabad of Oregon was founded in 1984 when Rabbi Moshe and Devora Wilhelm moved to the city with two of their young children to establish Chabad-Lubavitch of Oregon.' CrownHeights.info, 5 Apr 2017, says the same: 'when the senior Wilhelms arrived in 1984'. Jewish Federation of Greater Portland (24 Jan 2020): 'Thirty-six years ago Rabbi Moshe Wilhelm and family arrived in Portland in January 1984 ... and Chabad of Oregon was founded' (the month kept). Also A Chassidisher Derher (Teves 5779, 'Rabbi Moshe Wilhelm – Portland, Oregon', https://derher.org/wp-content/uploads/76-Teves-5779-Shichus-Rabbi-Moshe-Wilhelm.-Portland-Oregon.pdf) (scanned; read by OCR): 'merited to be sent as the Rebbe's shluchim to Portland, Oregon in the beginning of 5744' (5744 runs Sept 1983 - Sept 1984; agrees with the move in January 1984).",
    "date": "1984-01",
    "people": [
     {
@@ -33877,7 +33886,8 @@
      "role": "founder",
      "from": "1984"
     }
-   ]
+   ],
+   "hebrewYear": 5744
   },
   "118601": {
    "name": "Chabad Jewish Center of Southern Oregon",
@@ -34272,7 +34282,7 @@
    "how": "stated",
    "confidence": "high",
    "source": "https://jewishbuffalohistory.org/organizations/chabad-house-of-buffalo/",
-   "note": "Jewish Buffalo History: 'Chabad House of Buffalo began as an outreach program to college age students at the University at Buffalo campuses and Buffalo State College in the early 1970s'; 'In 1971 Rabbi Noson Gurary and his wife Miriam established the Chabad House at 3292 Main Street, after running small amounts of programming from their apartment on Amherst Manor Drive.' CrownHeights.info, 2 Oct 2025: 'Rabbi Noson Gurary established the Chabad House of Buffalo in 1971'. Moves (Chabad of Buffalo's history page): first at 3292 Main Street; as the university built its Amherst campus, a new center at 185 Maple in Amherst burned weeks after opening; 'In November of 1975 Chabad purchased the location at 2450 North Forest Road in Getzville. The Center reopened in 1976' (its present address).",
+   "note": "Jewish Buffalo History: 'Chabad House of Buffalo began as an outreach program to college age students at the University at Buffalo campuses and Buffalo State College in the early 1970s'; 'In 1971 Rabbi Noson Gurary and his wife Miriam established the Chabad House at 3292 Main Street, after running small amounts of programming from their apartment on Amherst Manor Drive.' CrownHeights.info, 2 Oct 2025: 'Rabbi Noson Gurary established the Chabad House of Buffalo in 1971'. Moves (Chabad of Buffalo's history page): first at 3292 Main Street; as the university built its Amherst campus, a new center at 185 Maple in Amherst burned weeks after opening; 'In November of 1975 Chabad purchased the location at 2450 North Forest Road in Getzville. The Center reopened in 1976' (its present address). Also A Chassidisher Derher (Shevat 5785, 'Pinpoints – Buffalo', https://derher.org/wp-content/uploads/5785-5-2.pdf): 'In 5731, Rabbi Nosson Gurary (along with his wife Miriam a\"h) moved to Buffalo to establish the Chabad House of Buffalo, one of the first campus Chabad houses' (agrees).",
    "earlier": [
     {
      "where": "3292 Main Street, Buffalo (near the university's original campus)",
@@ -34298,7 +34308,8 @@
      "role": "founder",
      "from": "1971"
     }
-   ]
+   ],
+   "hebrewYear": 5731
   },
   "159422": {
    "name": "Rohr Chabad House - Center for Jewish Life",
@@ -35744,7 +35755,7 @@
    "how": "stated",
    "confidence": "high",
    "source": "https://www.lubavitch.com/microsofts-new-neighbor/",
-   "note": "Lubavitch.com, 23 Jan 2003: Rabbi Sholom-Ber Levitin and his wife Chanie 'were serving as Chabad representatives since October of 1972' in Seattle. The heads' sources (shetach history) put his start in Kislev 5733 (7 Nov - 5 Dec 1972).",
+   "note": "Lubavitch.com, 23 Jan 2003: Rabbi Sholom-Ber Levitin and his wife Chanie 'were serving as Chabad representatives since October of 1972' in Seattle. The heads' sources (shetach history) put his start in Kislev 5733 (7 Nov - 5 Dec 1972). Also A Chassidisher Derher (Tishrei 5785, 'Pinpoints – Alaska', https://derher.org/wp-content/uploads/5785-1-10.pdf): 'Rabbi Sholom Ber Levitin, who traveled on shlichus to Seattle in 5733' (agrees).",
    "people": [
     {
      "name": "Rabbi Sholom-Ber Levitin",
@@ -37059,7 +37070,7 @@
    "how": "stated",
    "confidence": "high",
    "source": "https://crownheights.info/chabad-news/932250/helping-the-overlooked-camp-emunah-offers-a-special-scholarship-for-struggling-middle-income-families/",
-   "note": "CrownHeights.info, 26 Dec 2025: 'Camp Emunah, the pioneering Chabad girls' overnight camp, was founded in 1953 by Rabbi Yaakov Yehuda (JJ) Hecht and his wife, Rebbetzin Chave Hecht'. Where it was at first is not checked. CrownHeights.info, 14 Feb 2022, says the same: Rebbetzin Chave Hecht and Rabbi JJ Hecht 'founded Camp Emunah in 1953 with the Rebbe's brocha.'",
+   "note": "CrownHeights.info, 26 Dec 2025: 'Camp Emunah, the pioneering Chabad girls' overnight camp, was founded in 1953 by Rabbi Yaakov Yehuda (JJ) Hecht and his wife, Rebbetzin Chave Hecht'. Where it was at first is not checked. CrownHeights.info, 14 Feb 2022, says the same: Rebbetzin Chave Hecht and Rabbi JJ Hecht 'founded Camp Emunah in 1953 with the Rebbe's brocha.' Also A Chassidisher Derher (Teves 5778, 'A Staunch Soldier – Reb Yaakov Yehuda Hecht', https://derher.org/wp-content/uploads/64-Teves-5778-09.pdf): 'In 5713, Rabbi Hecht established Camp Emunah for girls as an outgrowth of Released Time' (agrees).",
    "people": [
     {
      "name": "Rabbi Yaakov Yehuda (JJ) Hecht",
@@ -37071,7 +37082,8 @@
      "role": "founder",
      "from": "1953"
     }
-   ]
+   ],
+   "hebrewYear": 5713
   },
   "119793": {
    "name": "Camp Gan Israel",
@@ -44976,7 +44988,7 @@
    "how": "stated",
    "source": "https://beismoshiach.org/articles/have-you-met-r-tanchum-yet.html",
    "confidence": "high",
-   "note": "Beis Moshiach (11 Dec 2018, 'Have You Met R’ Tanchum Yet?'): 'in the summer of 5733, the shliach, Rabbi Aryeh Leib Kaplan came to Tzfas' (and, Beis Moshiach 13 Sept 2016: 'The Rebbe assigned the founding of Kiryat Chabad to R' Aryeh Leib Kaplan'). Agrees with therebbesimpact.com (1973). Before: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Agudat Kiryat Chabad-Chabad of Safed' gives 1973 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "note": "Beis Moshiach (11 Dec 2018, 'Have You Met R’ Tanchum Yet?'): 'in the summer of 5733, the shliach, Rabbi Aryeh Leib Kaplan came to Tzfas' (and, Beis Moshiach 13 Sept 2016: 'The Rebbe assigned the founding of Kiryat Chabad to R' Aryeh Leib Kaplan'). Agrees with therebbesimpact.com (1973). Before: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Agudat Kiryat Chabad-Chabad of Safed' gives 1973 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. Also A Chassidisher Derher (Av 5780, 'Restoring the Crown – The Chabad community of Tzfas', https://derher.org/wp-content/uploads/96-av-5780-7.pdf): the Kiryat Chabad buildings: 'Rabbi Kaplan began working on the plan shortly after the Yom Kippur War in 5734 and ... by Chol Hamoed Pesach 5735, the groundbreaking was held' (the community itself from the summer of 5733).",
    "people": [
     {
      "name": "Rabbi Aryeh Leib Kaplan",
@@ -45856,11 +45868,19 @@
    "city": "Casablanca",
    "shetach": "morocco",
    "year": 1950,
-   "how": "list",
-   "source": "https://therebbesimpact.com/",
-   "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad Lubavitch au Maroc' gives 1950 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
-   "people": []
+   "how": "stated",
+   "source": "https://derher.org/wp-content/uploads/61-Tishrei-5778-05.pdf",
+   "confidence": "high",
+   "note": "A Chassidisher Derher (Tishrei 5778, 'The Building of an Empire – Chabad’s revolution in Morocco', https://derher.org/wp-content/uploads/61-Tishrei-5778-05.pdf): of the Rebbe's shluchim to Morocco, 'The first one was Rabbi Matusof, who arrived in the beginning of 5711' (autumn 1950). Agrees with therebbesimpact.com (1950). Before: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad Lubavitch au Maroc' gives 1950 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "people": [
+    {
+     "name": "Rabbi Shlomo Matusof",
+     "role": "founder",
+     "from": "1950"
+    }
+   ],
+   "hebrewYear": 5711,
+   "hebrewDate": "beginning of 5711"
   },
   "117872": {
    "name": "Lubavitch Foundation of Southern Africa",
@@ -46868,12 +46888,20 @@
    "name": "Chabad Lubawitsch Munich",
    "city": "Munich",
    "shetach": "germany",
-   "year": 1988,
-   "how": "list",
-   "source": "https://therebbesimpact.com/",
-   "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad Lubawitsch Munich' gives 1988 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
-   "people": []
+   "year": 1989,
+   "how": "stated",
+   "source": "https://derher.org/wp-content/uploads/5785-12-10.pdf",
+   "confidence": "high",
+   "note": "A Chassidisher Derher (Elul 5785, 'Pinpoints – Munich, Germany', https://derher.org/wp-content/uploads/5785-12-10.pdf): 'The Rebbe's blessing came in the winter of 5749, and the first shluchim ever sent to Germany were on their way'; 'Shortly after the Diskins arrived in Munich' they wrote to the Rebbe, whose answer is dated 7 Nissan 5749 (12 Apr 1989). So they came in early 1989. Was 1988 (therebbesimpact.com). Before: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad Lubawitsch Munich' gives 1988 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "people": [
+    {
+     "name": "Rabbi Yisroel Diskin",
+     "role": "founder",
+     "from": "1989"
+    }
+   ],
+   "hebrewYear": 5749,
+   "hebrewDate": "winter 5749 (before 7 Nissan 5749)"
   },
   "117854": {
    "name": "Lubavitch of the Netherlands",
@@ -46902,11 +46930,20 @@
    "city": "Hong Kong",
    "shetach": "china",
    "year": 1986,
-   "how": "list",
-   "source": "https://therebbesimpact.com/",
-   "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad of Hong Kong' gives 1986 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
-   "people": []
+   "how": "stated",
+   "source": "https://derher.org/wp-content/uploads/80-nissan-5779-rabbi-mordechai-avtzon-on-his-shlichus-to-hong-kong.pdf",
+   "confidence": "high",
+   "note": "A Chassidisher Derher (Nissan 5779, 'Rabbi Mordechai Avtzon – Hong Kong, China', https://derher.org/wp-content/uploads/80-nissan-5779-rabbi-mordechai-avtzon-on-his-shlichus-to-hong-kong.pdf): 'On Rosh Chodesh Elul that year (5746), we started \"Chabad of Hong Kong\" in a 100 square foot room at the Hilton Hotel' (the Avtzons had served in Hong Kong from 5745, within the community; the Rebbe then told them Chabad would open on its own). Agrees with therebbesimpact.com (1986). Before: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad of Hong Kong' gives 1986 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "people": [
+    {
+     "name": "Rabbi Mordechai Avtzon",
+     "role": "founder",
+     "from": "1986"
+    }
+   ],
+   "hebrewYear": 5746,
+   "hebrewDate": "Rosh Chodesh Elul 5746",
+   "date": "1986-09-05"
   },
   "117860": {
    "name": "Beit Chabad Milan",
@@ -57176,19 +57213,21 @@
    "name": "Chabad of Ramat Yishai",
    "city": "Ramat Yishai",
    "shetach": "israel",
-   "year": 1981,
-   "hebrewYear": 5741,
+   "year": 1980,
+   "hebrewYear": 5740,
    "how": "stated",
-   "source": "https://chabadpedia.co.il/wiki/%D7%99%D7%95%D7%A1%D7%A3_%D7%99%D7%A6%D7%97%D7%A7_%D7%95%D7%95%D7%9C%D7%95%D7%A1%D7%95%D7%91",
-   "confidence": "low",
-   "note": "Chabadpedia (יוסף יצחק וולוסוב): one of the group of shluchim to Israel; he moved to Ramat Yishai and in 5741 (1980-81) was chosen as its chief rabbi, serving as the Rebbe's shliach there. Low: Chabadpedia alone, its sources not read yet.",
+   "source": "https://derher.org/wp-content/uploads/82-sivan-5779-interveiw-rabbi-YY-volosov-in-Eretz-Yisroel.pdf",
+   "confidence": "medium",
+   "note": "A Chassidisher Derher (Sivan 5779, 'Rabbi Yosef Yitzchok Wolosow – Ramat Yishai, Eretz Yisroel', https://derher.org/wp-content/uploads/82-sivan-5779-interveiw-rabbi-YY-volosov-in-Eretz-Yisroel.pdf): after the Rebbe's letter of Rosh Chodesh Shevat 5739 and a year of preparing, 'On 26 Av 5740, a full year after I began the process, the local council of Ramat Yishai elected me as their rav' (8 Aug 1980). Medium: his appointment as the town's rav, the start of his shlichus there; when the Chabad house itself opened isn't said. Was 1981 (Chabadpedia's 5741). Before: Chabadpedia (יוסף יצחק וולוסוב): one of the group of shluchim to Israel; he moved to Ramat Yishai and in 5741 (1980-81) was chosen as its chief rabbi, serving as the Rebbe's shliach there. Low: Chabadpedia alone, its sources not read yet.",
    "people": [
     {
      "name": "Rabbi Yosef Yitzchak Wolosov",
      "role": "founder",
      "from": "1981"
     }
-   ]
+   ],
+   "hebrewDate": "26 Av 5740",
+   "date": "1980-08-08"
   },
   "118175": {
    "name": "Chabad of Tekoa",
@@ -58406,6 +58445,24 @@
    "how": "stated",
    "confidence": "high",
    "hebrewDate": "Tishrei 5735"
+  },
+  "117824": {
+   "note": "A Chassidisher Derher (Kislev 5778, 'The Beis Chabad – A permanent home for Jewish life', https://derher.org/wp-content/uploads/63-Kislev-5778-05.pdf): 'When Rabbi Nachman Sudak, a\"h, left for England in 5719, the Rebbe instructed him to establish a branch of Merkos' (1958-59).",
+   "source": "https://derher.org/wp-content/uploads/63-Kislev-5778-05.pdf",
+   "name": "Chabad Lubavitch UK Hdqts.",
+   "city": "London",
+   "shetach": "united-kingdom",
+   "year": 1959,
+   "hebrewYear": 5719,
+   "how": "stated",
+   "confidence": "high",
+   "people": [
+    {
+     "name": "Rabbi Nachman Sudak",
+     "role": "founder",
+     "from": "1959"
+    }
+   ]
   }
  }
 }
