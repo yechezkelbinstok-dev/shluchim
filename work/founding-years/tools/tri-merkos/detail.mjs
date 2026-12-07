@@ -17,7 +17,7 @@ for (const id of ids) {
     have[id] = await page.evaluate(async ([m, id]) => { const f = await import(m); const r = await f.o({ data: { id } }); return JSON.parse(JSON.stringify(r)); }, [mod, id]);
   } catch (e) { have[id] = { error: String(e).slice(0, 200) }; }
   if (++n % 25 === 0) { fs.writeFileSync(out, JSON.stringify(have)); console.log(n); }
-  await page.waitForTimeout(400);
+  await page.waitForTimeout(250);
 }
 fs.writeFileSync(out, JSON.stringify(have));
 await browser.close();
