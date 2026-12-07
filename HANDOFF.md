@@ -30,6 +30,19 @@ site's picture), don't keep retrying with curl (the classifier also blocks that 
   Rabbi Yisroel Butman there 30+ years at his death (2014), amuta 1983. Against the Rebbe's Impact years (96): within a
   year 33, register 2+ years later 52; 51 of the 129 were registered in 1985-94 (Tzach registering its branches). The
   register only starts in 1981. Earlier than the chabad.org listing in 80 of 129, so at best an "existed by" bound.
+- **Then with Chabadpedia (owner: "Chabadpedia has been accessed by u before with firecrawl").** Its MediaWiki API through
+  Firecrawl (`proxy: basic`, `formats: ["rawHtml"]`): `api.php?action=query&generator=categorymembers&gcmtitle=
+  קטגוריה:שלוחים_בישראל&gcmlimit=50&prop=revisions&rvprop=content&rvslots=main&format=json` (+ `gcmcontinue`), 6 calls
+  for all 277 pages (26 city sub-categories not read yet). Firecrawl sometimes leaves a raw `"` inside a Hebrew string
+  (חב"ד): fix with `re.sub(r'(?<=\\u05[0-9a-f]{2})"(?=\\u05)', r'\\"', s)` before json.loads. Directors matched to pages
+  through data/hebrew/first-names.json and last-names.json. 26 Chabad houses got a start year (Nahariya summer 5742,
+  Rosh Pina 5747, Arad 5738, Mitzpe Ramon 5757, Rosh HaAyin 5748, Ofakim Av 5744, Be'er Yaakov 5751, Beit Shemesh 5748,
+  Binyamina 5747, Givatayim 5751, Har Adar 5755, Yavne 5747, Yerucham 5751, Kfar Gidon 5748, Karmiel 5740, Ma'alot
+  5751, Atlit 5747, Kiryat Tivon Elul 5743, Ramat HaSharon 5753, Ra'anana Sivan 5746, Pardesiya 5760, Beit Aryeh 5769,
+  Modiin Illit 5762, Tsur Yitzhak 5771, Ramat HaGolan 5776; Kiryat Gat 5730 from Kikar). Register against them: within a
+  year 10, 2-5 years later 10, 6+ later 5 (up to 27), earlier 1. The Rebbe's Impact against them: within a year 17 of
+  18 (only Kiryat Gat off), so for Israel the site looks good. Not entered yet (Chabadpedia alone is LOW unless its
+  footnotes check out); the 7 with no year so far: Nahariya, Rosh Pina, Arad, Ofakim, Rosh HaAyin, Karmiel, Kiryat Tivon.
 
 ## ▶ Dec 7: France's association register (RNA) tested as a source of years: not good enough (nothing entered)
 - The national register of associations (data.gouv.fr, "Répertoire National des Associations": rna_import + rna_waldec
