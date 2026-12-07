@@ -74,6 +74,15 @@ site's picture), don't keep retrying with curl (the classifier also blocks that 
   mikvahs, mostly departments). Not entered: Akko's "Shikun" house (COL has two new Akko houses, 2022 and Feb 2024; which
   is which unclear), the Baka welcome center (Chabad of Baka itself is 2008), Highway 6 (the 2013 ynet road synagogue was
   not Chabad's), Shlomi and Kiryat Ata (only their present directors' arrivals, 1991 and 1984, after predecessors).
+- **ISRAEL PARKED (Dec 7, owner: "I think we should just declare Israel a lost cause for now").** Reason: closure like
+  the US's is out of reach from public sources. US/Canada: 1,970 listings, 1,875 with a year (95%; 1,601 high or medium),
+  50 ranges, 39 no entry. Israel: 568 of 996 with a year (57%), and even after the 89 towns with no dated center (list:
+  any Israeli locality whose listings all lack a year) and the listing-date fallback (157 listings made 2005+; Israel's
+  test: 9 of 15 good years listed within a year, older houses listed decades late, e.g. Or Chaya 1989/2022), about 270
+  would stay open (236 first-day 2004 listings, 31 Tzach extras with no chabad.org listing). Owner on what closure means:
+  the US has barely any "by" years, and a range is generally not more than about 5 years. The one real fix: Tzach's own
+  branch list with opening years (as Merkos's records feed The Rebbe's Impact); the Kfar Chabad weekly is online at the
+  National Library only for 2017-2021 (nli.org.il/he/newspapers/kfarhabad). Don't resume Israel unless he asks.
 
 ## ▶ Dec 7: France's association register (RNA) tested as a source of years: not good enough (nothing entered)
 - The national register of associations (data.gouv.fr, "Répertoire National des Associations": rna_import + rna_waldec
