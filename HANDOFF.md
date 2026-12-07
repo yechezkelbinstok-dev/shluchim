@@ -18,6 +18,19 @@ fucking firecrawl idiot for when web fetch doesn't work" — anash.org answers W
 a page, go to Firecrawl at once (its image search finds photos with their pages; a page screenshot shows a blocked
 site's picture), don't keep retrying with curl (the classifier also blocks that as bot-check circumvention).
 
+## ▶ Dec 7: Israel's registrar of amutot tested as a source of years: not good enough (nothing entered)
+- data.gov.il dataset `moj-amutot` ("עמותות רשומות", resource be5b7935-3922-45d4-9638-08871b17ec95): its CSV download is
+  blocked here (CloudFront 403), but the CKAN API answers (`/api/3/action/datastore_search?resource_id=...&q=חב"ד`):
+  76,247 amutot with registration date, name, town, goals. 1,154 mention Chabad (.cache/amutot/chabad-amutot.json, not
+  committed); most Chabad houses are registered as "בית חב"ד X שע"י צעירי אגודת חב"ד". 129 of Israel's 996 listings
+  matched one by exact Hebrew name (nativeName).
+- Real years found to test it (Hebrew news is thin; Chabadpedia and Hamichlol refuse automated reading): Kiryat Gat,
+  first shluchim 5727 (1967) and Rabbi Moshe Havlin from Iyar 5730 (1970) (Kikar HaShabbat, Nov 2017), amuta 1992;
+  Arad, the Lipskers appointed shluchim 1973 (lubavitch.com, Sep 2009) and in Arad by about 1978, amuta 1988; Nahariya,
+  Rabbi Yisroel Butman there 30+ years at his death (2014), amuta 1983. Against the Rebbe's Impact years (96): within a
+  year 33, register 2+ years later 52; 51 of the 129 were registered in 1985-94 (Tzach registering its branches). The
+  register only starts in 1981. Earlier than the chabad.org listing in 80 of 129, so at best an "existed by" bound.
+
 ## ▶ Dec 7: France's association register (RNA) tested as a source of years: not good enough (nothing entered)
 - The national register of associations (data.gouv.fr, "Répertoire National des Associations": rna_import + rna_waldec
   zips, unzipped in .cache/rna/, not committed) has 348 associations with Chabad / Habad / Loubavitch in the name or
