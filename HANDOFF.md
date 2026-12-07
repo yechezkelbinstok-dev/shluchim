@@ -52,6 +52,28 @@ site's picture), don't keep retrying with curl (the classifier also blocks that 
   "open by" date. Tzach (the Israeli Merkos) is the one holder of real dates; its public directory
   (`chabad.org.il/IsraeliBranchs/Branch.asp?ArticleID=...&CategoryID=60`, "בתי חב\"ד בארץ") gives address, director and a
   branch code (Kiryat Tivon "1-117") but no dates in the pages seen. Hebrew Wikipedia has pages on some founders too.
+- **Digging (Dec 7, owner: "start doing some digging ... we're dealing with hundreds").** Tools that worked:
+  - Chabadpedia: all 27 categories of Israeli shluchim (שלוחים_בישראל + its 26 city sub-categories such as
+    שלוחים_בירושלים, שלוחים_לדוברי_רוסית), 530 pages, one Firecrawl call per category (generator=categorymembers,
+    gcmlimit=50, rvprop=content); its search API and `incategory:` return nothing. Directors matched to page titles
+    through data/hebrew/first-names.json and last-names.json; start-year lines pulled by regex (Hebrew year + city +
+    שליחות/הקים/ייסד/נשלח...). Scripts in the session scratchpad (`ilwork/match.py`).
+  - Firecrawl's research agent (`firecrawl_agent`, effort medium, 25 houses a job, maxCredits 400, ~150-230 credits a
+    job): good for older and mid-size houses (about 1 in 4), nearly nothing for the 2020s neighborhood houses. Every
+    quote checked on its page before entry (COL and own sites by curl; chabad.org-hosted sites and Chabad Info refuse
+    curl, so Firecrawl).
+  - COL's own search works by plain curl: `https://col.org.il/search/news?q=<Hebrew>` (results have titles, snippets,
+    no year; the article's `datePublished` is in its page). Its "שלוחים חדשים ל..." announcements date the new houses.
+  - chabad.org's metadata API gave every remaining Israeli listing's first publication date (scratchpad `ilwork/api`),
+    kept for the end-of-research fallback only (owner, Nov 15: the fallback only once the research is done).
+  - Dead ends: Tzach's branch pages (no dates), Chabad Info's search (Cloudflare check), the amutot register (only an
+    "existed by"; used for one range, Barkan).
+  Result: 64 Israeli listings dated from our own research (21 high, 9 medium, 34 low) plus 2 sourced ranges (Kiryat Yam
+  by 1978, Barkan by 2012). Israel now 568 of 996 with a year (57%; 504 of them The Rebbe's Impact). Left: 428 (127
+  2020s neighborhood houses with no type, 56 Chabad houses, 66 synagogues, the rest schools, preschools, kollels and
+  mikvahs, mostly departments). Not entered: Akko's "Shikun" house (COL has two new Akko houses, 2022 and Feb 2024; which
+  is which unclear), the Baka welcome center (Chabad of Baka itself is 2008), Highway 6 (the 2013 ynet road synagogue was
+  not Chabad's), Shlomi and Kiryat Ata (only their present directors' arrivals, 1991 and 1984, after predecessors).
 
 ## ▶ Dec 7: France's association register (RNA) tested as a source of years: not good enough (nothing entered)
 - The national register of associations (data.gouv.fr, "Répertoire National des Associations": rna_import + rna_waldec

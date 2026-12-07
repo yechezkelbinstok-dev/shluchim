@@ -57633,6 +57633,190 @@
      "from": "2026"
     }
    ]
+  },
+  "117931": {
+   "name": "Ascent - Inner Dimensions of Jewish Life",
+   "city": "Safed",
+   "shetach": "israel",
+   "year": 1983,
+   "hebrewYear": 5743,
+   "how": "stated",
+   "source": "https://ascentofsafed.com/Ascent/Hospitality/history.html",
+   "confidence": "high",
+   "note": "Its own site (history): 'ASCENT began humbly in 5743/1983 when three young American olim couples became frustrated with not being able to answer the barrage of seekers in the streets of Tsfat'.",
+   "people": []
+  },
+  "extra-il-rechovot-holandit": {
+   "name": "Chabad of Rechovot – HaHolandit",
+   "city": "Rechovot",
+   "shetach": "israel",
+   "year": 2009,
+   "hebrewYear": 5769,
+   "date": "2009-01",
+   "how": "news",
+   "source": "https://www.chabad.org.il/News/NewsItem.asp?ArticleID=1590&CategoryID=11",
+   "confidence": "medium",
+   "note": "Tzach's news site (dated 5 Jan 2009): a new Chabad house was dedicated last Thursday in Rehovot's HaHolandit neighborhood under its new shliach Rabbi Moshe Tvardovich, working under Chabad of Rehovot (Rabbi Avraham Mordechai Kastel). Found by Firecrawl's research agent; the page refuses this container, so not read here.",
+   "people": [
+    {
+     "name": "Rabbi Moshe Tvardovich",
+     "role": "founder",
+     "from": "2009"
+    }
+   ]
+  },
+  "119048": {
+   "name": "Beit Menachem",
+   "city": "Kfar Chabad",
+   "shetach": "israel",
+   "year": 1978,
+   "hebrewYear": 5738,
+   "date": "1978-04",
+   "how": "stated",
+   "source": "https://chabadpedia.co.il/wiki/%D7%91%D7%99%D7%AA_%D7%9E%D7%A0%D7%97%D7%9D_(%D7%9B%D7%A4%D7%A8_%D7%97%D7%91%22%D7%93)",
+   "confidence": "low",
+   "note": "Chabadpedia (בית מנחם (כפר חב\"ד)): founded in Nisan 5738 (spring 1978), per its info box. Found by Firecrawl's research agent, not read here. Low: Chabadpedia alone.",
+   "people": []
+  },
+  "2258488": {
+   "name": "Chabad Neve Daniel",
+   "city": "Neve Daniel",
+   "shetach": "israel",
+   "year": 2013,
+   "hebrewYear": 5773,
+   "date": "2013-06",
+   "how": "news",
+   "source": "https://col.org.il/news/76551",
+   "confidence": "high",
+   "note": "COL, 30 June 2013 ('שלוחים חדשים בנווה דניאל: הרב ברוך פרבר ורעייתו'): Rabbi Baruch Farber and his wife went out to work in Neve Daniel in Gush Etzion (about 450 families). Found by a sweep of COL's search.",
+   "people": [
+    {
+     "name": "Rabbi Baruch Farber",
+     "role": "founder",
+     "from": "2013"
+    }
+   ]
+  },
+  "6712074": {
+   "name": "Chabad Shchunat HaZayit",
+   "city": "Efrat",
+   "shetach": "israel",
+   "year": 2024,
+   "hebrewYear": 5785,
+   "date": "2024-11",
+   "how": "news",
+   "source": "https://col.org.il/news/165856",
+   "confidence": "high",
+   "note": "COL, 10 Nov 2024 ('משפחת כהן מצטרפת לשלוחים באפרת ויפעלו בשכונת הזית'): Rabbi Gilad and Efrat Cohen of Jerusalem join Efrat's shluchim (head shliach Rabbi Nissan Nachshon) and will work in the HaZayit neighborhood. Found by a sweep of COL's search.",
+   "people": [
+    {
+     "name": "Rabbi Gilad Yaakov Cohen",
+     "role": "founder",
+     "from": "2024"
+    }
+   ]
+  },
+  "118119": {
+   "name": "Chabad of Mateh Binyamin",
+   "city": "Shvut Rachel",
+   "shetach": "israel",
+   "year": 1999,
+   "how": "anniversary",
+   "source": "https://col.org.il/news/118587",
+   "confidence": "medium",
+   "note": "COL, 27 May 2019 ('לרגל 20 שנה לבית חב\"ד מטה בנימין'): twenty Lag BaOmer parades marked twenty years of Chabad of Mateh Binyamin, so it began about 1999. Medium: an anniversary count. Found by a sweep of COL's search.",
+   "people": []
+  },
+  "7092878": {
+   "name": "Chabad of Ofakim Park",
+   "city": "Ofakim",
+   "shetach": "israel",
+   "year": 2025,
+   "hebrewYear": 5786,
+   "date": "2025-11",
+   "how": "news",
+   "source": "https://col.org.il/news/172764",
+   "confidence": "high",
+   "note": "COL, 11 Nov 2025 ('תנופה חדשה באופקים: שלוחים חדשים יוצאים לעיר הדרומית'): Rabbi Yosef and Devorah Leah Yisraeli go out to the Park neighborhood of Ofakim under head shliach Rabbi Hershkovitz. Found by a sweep of COL's search.",
+   "people": [
+    {
+     "name": "Rabbi Yosef Yisraeli",
+     "role": "founder",
+     "from": "2025"
+    }
+   ]
+  },
+  "7016851": {
+   "name": "Chabad of Bnei Zion Medical Center",
+   "city": "Haifa",
+   "shetach": "israel",
+   "year": 2025,
+   "hebrewYear": 5785,
+   "date": "2025-09",
+   "how": "news",
+   "source": "https://col.org.il/news/171610",
+   "confidence": "high",
+   "note": "COL, 3 Sep 2025 ('משפחת השלוחים ה-33 מצטרפת למערך לב חב\"ד בחיפה'): Rabbi Shneor and Devori Berkowitz go out to Haifa's Bnei Zion Medical Center for Lev Chabad, Tzach's medical arm. Found by a sweep of COL's search.",
+   "people": [
+    {
+     "name": "Rabbi Shneor Berkowitz",
+     "role": "founder",
+     "from": "2025"
+    }
+   ]
+  },
+  "extra-il-kiryat-yam-psagot-yam": {
+   "name": "Chabad of Kiryat Yam – Psagot Yam",
+   "city": "Kiryat Yam",
+   "shetach": "israel",
+   "year": 2012,
+   "how": "news",
+   "source": "https://col.org.il/news/71737",
+   "confidence": "medium",
+   "note": "COL, 21 Oct 2012 ('קריות: 4 שלוחים חדשים'): during the past year four shluchim joined in the Krayot, among them Rabbi Moshe and Chaya Bistritzky to Psagot Yam, a new neighborhood of Kiryat Yam. Medium: 'during the past year' (late 2011 or 2012). Found by a sweep of COL's search.",
+   "people": [
+    {
+     "name": "Rabbi Moshe Bistritzky",
+     "role": "founder",
+     "from": "2012"
+    }
+   ]
+  },
+  "extra-il-kiryat-chaim-west": {
+   "name": "Chabad of West Kiryat Chaim",
+   "city": "Kiryat Chaim",
+   "shetach": "israel",
+   "year": 2012,
+   "how": "news",
+   "source": "https://col.org.il/news/71737",
+   "confidence": "medium",
+   "note": "COL, 21 Oct 2012 ('קריות: 4 שלוחים חדשים'): during the past year four shluchim joined in the Krayot, among them Rabbi Yisrael and Mushka Kut to western Kiryat Chaim. Medium: 'during the past year' (late 2011 or 2012). Found by a sweep of COL's search.",
+   "people": [
+    {
+     "name": "Rabbi Yisrael Kut",
+     "role": "founder",
+     "from": "2012"
+    }
+   ]
+  },
+  "extra-il-netanya-center-west": {
+   "name": "Chabad of Netanya – Center-West",
+   "city": "Netanya",
+   "shetach": "israel",
+   "year": 2018,
+   "hebrewYear": 5778,
+   "date": "2018-08",
+   "how": "news",
+   "source": "https://col.org.il/news/112971",
+   "confidence": "high",
+   "note": "COL, 20 Aug 2018 ('שלוחים חדשים בנתניה: משפחת גלבשטיין'): Rabbi Mordechai (Moti) and Esti Gelbstein go out to central Netanya, under head shliach Rabbi Menachem Wolpe, and will set up a Chabad house there. Found by a sweep of COL's search.",
+   "people": [
+    {
+     "name": "Rabbi Mordechai Gelbstein",
+     "role": "founder",
+     "from": "2018"
+    }
+   ]
   }
  }
 }
