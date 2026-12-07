@@ -41,6 +41,15 @@ site's picture), don't keep retrying with curl (the classifier also blocks that 
   "no other source looked for yet". Outside the US, Canada and Israel: 114 of 1,405 listings had a year (8.1%), now
   682 (48.5%); dots 107 → 649 of 1,184 (9.0% → 54.8%). Israel got years too (not in that count). Low: Ukraine 18%,
   Morocco 8%. stats.py prints it.
+- **Then the owner doubted it ("I want you to actually find the root cause"); audit.py, same day.** The card's "Source:
+  Merkos L'Inyonei Chinuch" is hard-coded by category in the site's JS, and "Confidence: high" is on 1,203 of 1,205
+  records: neither checks a record; the data comes from two Google Sheets. Against 934 of our sourced years with an
+  exact-name record: exact 68%, within a year 87%, off 2+ 13% (founders still running it 9%; a successor 33%; before
+  1995 about 30%). Why it's off: the year the present couple came (26 of the 35 world misfits; Anshei Lubavitch 1909 →
+  2002), the chabad.org listing date (~30), an older body's date (Agudas Chassidei Chabad 1924), and 2026 = unknown
+  (132 center records 2026, none 2025). Reading: Merkos's records are of couples sent, not of centers' starts.
+  downgrade.py: the 387 TRI years with an earlier couple of the director's surname nearby (the successor pattern;
+  rough on common names) went medium → low with a note. TRI years now: 829 medium, 388 low.
 
 ## ▶ Dec 7: Southern Nevada a shetach of its own, Shea Harlig: Nevada south of 38.5°N (LIVE)
 - Owner: "Shia harlig does not answer actually de facto to Cunin, but of course Northern does". First built on county
