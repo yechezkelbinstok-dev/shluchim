@@ -18,6 +18,18 @@ fucking firecrawl idiot for when web fetch doesn't work" — anash.org answers W
 a page, go to Firecrawl at once (its image search finds photos with their pages; a page screenshot shows a blocked
 site's picture), don't keep retrying with curl (the classifier also blocks that as bot-check circumvention).
 
+## ▶ Dec 7: veyadata.org (וידעת) pulled into data/veyadata/ (not merged into our data yet)
+- The owner pointed to it for the pre-1940 part of the project ("that will probably be vital for the before 1940 part");
+  "Pull its data into our project ... crediting is fine ... you can fully scrape it now". A sourced research database
+  and map of Chabad history (the Frierdiker Rebbe's years first, events back to the Alter Rebbe): 4,855 events (two
+  thirds to the day, each with its sources and certainty), 837 places, 1,826 people, 5,077 who-was-where records, 32
+  routes, 111 Tomchei Tmimim branches, borders by year, 229 images. data/veyadata/README.md says what each file holds;
+  `bash scripts/fetch-veyadata.sh` refreshes it. Credit it wherever it's used.
+- **The project's aim (owner, Dec 7):** the data itself: a complete, sourced history of Lubavitch from the Alter Rebbe to
+  today (who, where, when, what); a YouTube-style map video of it year by year is one thing that can only come at the end
+  ("not necessarily the end goal"), interactive pages and more along the way. Not Tanya printings (that's only the
+  Rebbe's Impact's).
+
 ## ▶ Dec 7: therebbesimpact.com's years count as Merkos's where nothing better is found, US, Canada and the world (LIVE)
 - Owner: "therebbes impact is takeh sourced form merkoz when it says from merkoz high or whatever so use that when there
   isn't currently a better source". The site's record card names "Source: Merkos L'Inyonei Chinuch" for every 'Chabad
