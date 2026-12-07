@@ -29,7 +29,10 @@ for k, v in cands.items():
     if not v['cands']: continue
     w = words(v['name'])
     pick, why = None, ''
-    centers = [c for c in v['cands'] if c['kind'] == 'center' and words(c['title']) == w and w and (len(w) >= 2 or c['km'] < 3)]
+    TYPE = set('shul synagogue congregation cong beit bais beth mikvah mikveh camp school academy preschool yeshiva yeshivas mesivta kollel kolel colel teen cteen friendship student campus israeli russian'.split())
+    tw_ = lambda s: set(re.findall(r'[a-z]{3,}', (s or '').lower())) & TYPE
+    centers = [c for c in v['cands'] if c['kind'] == 'center' and words(c['title']) == w and w and (len(w) >= 2 or c['km'] < 3)
+               and tw_(c['title']) == tw_(v['name'])]
     centers = [c for c in centers if ok(c)[0]]
     if centers:
         ys = sorted({c['year'] for c in centers})
@@ -51,6 +54,8 @@ for k, v in cands.items():
     if not pick:
         res[k] = dict(v, decision='skip', why=why or 'no exact match'); continue
     y = pick['year']; e = fy[k]; t = v['target']
+    if why == 'shliach' and e.get('year') and e['year'] >= 2005 and y < e['year'] - 5:
+        res[k] = dict(v, decision='skip', why=f'couple year {y} long before the listing ({e["year"]}): may be their earlier post', rec=pick); continue
     if t == 'low-directory' and e.get('year') and y > e['year']:
         res[k] = dict(v, decision='conflict', why=f'TRI {y} after ours {e["year"]} (listing/IRS: existed by then)', rec=pick); continue
     if t == 'range':

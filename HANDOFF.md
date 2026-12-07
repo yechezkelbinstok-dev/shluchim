@@ -18,6 +18,22 @@ fucking firecrawl idiot for when web fetch doesn't work" — anash.org answers W
 a page, go to Firecrawl at once (its image search finds photos with their pages; a page screenshot shows a blocked
 site's picture), don't keep retrying with curl (the classifier also blocks that as bot-check circumvention).
 
+## ▶ Dec 7: therebbesimpact.com's years count as Merkos's where nothing better is found (LIVE)
+- Owner: "therebbes impact is takeh sourced form merkoz when it says from merkoz high or whatever so use that when there
+  isn't currently a better source". The site's record card names "Source: Merkos L'Inyonei Chinuch" for every 'Chabad
+  Center' and 'Shliach / Emissary' record (its JS: slug shluchim/shliach → Merkos, unless the dataset is "Chabad
+  RARA") and shows each record's own "Confidence" (all 491 read: high; 3 'country').
+- Done (work/founding-years/tools/tri-merkos/, its README): 432 listings with nothing better (LOW from the listing date
+  or IRS 339, ranges 71, the six interim TRI LOWs, open 7, fallback 9); 144 now take its year as `how: list`,
+  `confidence: medium`, the old note kept after "Before:": 80 the same year as before (now medium), 49 an earlier
+  year, 15 a year where there was none. Matching: a center record with the listing's distinctive name words (type words
+  like shul, camp, yeshiva must agree), or the director's own couple record (first name and surname) when he has one
+  center and the couple's year isn't long before a recent listing. Left alone: 28 where its year contradicts what we
+  have (after the year the listing or IRS record shows it existed, or outside a range), 58 with no sure match, and
+  every year with a real source (high, medium, the low ones from a paper or the center). Biggest moves: Congregation
+  Magen David, North Miami Beach 2021 → 1967 (likely the shul's own start; its dot takes it), Chabad of the East Side,
+  Milwaukee 2005 → 1973, Kolel Tiferet Zkanim, LA 2002 → 1975. The about text of data/founding-years.json says so.
+
 ## ▶ Dec 7: Southern Nevada a shetach of its own, Shea Harlig: Nevada south of 38.5°N (LIVE)
 - Owner: "Shia harlig does not answer actually de facto to Cunin, but of course Northern does". First built on county
   lines from a mock-up (Clark, Nye, Lincoln, Esmeralda); then (owner, same day) "I don't like the new border because
