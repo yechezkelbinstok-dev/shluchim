@@ -56255,6 +56255,394 @@
    "confidence": "medium",
    "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Beth Habad of Marseille' gives 1975 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
    "people": []
+  },
+  "118243": {
+   "name": "Jewish Community of Chelyabinsk",
+   "city": "Chelyabinsk",
+   "shetach": "russia",
+   "year": 1996,
+   "date": "1996-08",
+   "how": "stated",
+   "source": "https://feor.ru/administrative-units/chelyabinsk/",
+   "note": "FEOR (the Federation of Jewish Communities of Russia), Rabbi Meir Kirsh's bio: 'В августе 1996 года, как посланник Любавического Ребе, по приглашению еврейской общины и главного раввина России Берла Лазара, переехал с женой Деворой Леей и старшим сыном Менахемом Мендлом на постоянное жительство в Челябинск' (in August 1996, as the Rebbe's shliach, he moved to Chelyabinsk with his wife and eldest son).",
+   "confidence": "high",
+   "people": [
+    {
+     "name": "Rabbi Meir Kirsh",
+     "role": "rabbi",
+     "from": "1996-08"
+    }
+   ]
+  },
+  "118377": {
+   "name": "Jewish Community of Khabarovsk",
+   "city": "Khabarovsk",
+   "shetach": "russia",
+   "year": 2000,
+   "how": "stated",
+   "source": "https://feor.ru/administrative-units/habarovsk/",
+   "note": "FEOR, Rabbi Yakov Snetkov's bio: 'С 2000 года и по настоящее время является раввином Хабаровска' (rabbi of Khabarovsk since 2000); came at Rabbi Berel Lazar's invitation after serving as an assistant rabbi in Chicago in 1999.",
+   "confidence": "high",
+   "people": [
+    {
+     "name": "Rabbi Yaakov Snetkov",
+     "role": "rabbi",
+     "from": "2000"
+    }
+   ]
+  },
+  "118459": {
+   "name": "Jewish Community of Krasnoyarsk",
+   "city": "Krasnoyarsk",
+   "shetach": "russia",
+   "year": 1999,
+   "date": "1999-09",
+   "how": "stated",
+   "source": "https://feor.ru/administrative-units/krasnoyarsk/",
+   "note": "FEOR, Rabbi Binyomin Wagner's bio: 'С сентября 1999 г. занимает должность Главного раввина Красноярска и Красноярского края по назначению Главного раввина России Берла Лазара'. ChabadInfo (27 May 2025) marks 'the 25th anniversary of Rabbi Binyamin HaCohen Wagner's arrival in Krasnoyarsk' (5760, from September 1999).",
+   "confidence": "high",
+   "people": [
+    {
+     "name": "Rabbi Binyomin Wagner",
+     "role": "rabbi",
+     "from": "1999-09"
+    }
+   ]
+  },
+  "118304": {
+   "name": "Jewish Community of Novosibirsk",
+   "city": "Novosibirsk",
+   "shetach": "russia",
+   "year": 2000,
+   "date": "2000-01",
+   "how": "stated",
+   "source": "https://www.lubavitch.com/siberias-warming-trend/",
+   "note": "Lubavitch.com (24 Oct 2002): 'when Rabbi Shneur Zalman and Miriam Zaklos, both natives of Israel, settled here in January, 2000, Jewish activity began to thrive openly for the first time'. FEOR's bio: 'В 2000 г. Шнеур Залмен Заклос прибыл посланником Любавического Ребе в г. Новосибирск'; FJC (Feb 2025): '25 years of Jewish revival'. (A short first visit in 1998, Anash.)",
+   "confidence": "high",
+   "people": [
+    {
+     "name": "Rabbi Shneur Zalman Zaklos",
+     "role": "rabbi",
+     "from": "2000-01"
+    }
+   ]
+  },
+  "118305": {
+   "name": "Jewish Community of Orenburg",
+   "city": "Orenburg",
+   "shetach": "russia",
+   "year": 1998,
+   "how": "stated",
+   "source": "https://feor.ru/administrative-units/orenburg/",
+   "note": "FEOR, Rabbi Goel Meyers's bio: 'В 1998 году, в возрасте 24 лет приехал с семьей на постоянное место жительство в Оренбург ... в статусе главного раввина г. Оренбурга'.",
+   "confidence": "high",
+   "people": [
+    {
+     "name": "Rabbi Goel Meyers",
+     "role": "rabbi",
+     "from": "1998"
+    }
+   ]
+  },
+  "235922": {
+   "name": "Jewish Community of Perm",
+   "city": "Perm",
+   "shetach": "russia",
+   "year": 2001,
+   "how": "stated",
+   "source": "https://lubavitch.com/mining-treasures",
+   "note": "Lubavitch.com (16 Sep 2005): 'when Rabbi Zalman Deutsch and his wife Sara arrived from Israel in 2001'. FEOR's bio has him chief rabbi of Perm 'С 2000 года' (a year earlier; perhaps his appointment).",
+   "confidence": "medium",
+   "people": [
+    {
+     "name": "Rabbi Zalman Deutch",
+     "role": "rabbi",
+     "from": "2001"
+    }
+   ]
+  },
+  "237953": {
+   "name": "Jewish Community of Tomsk",
+   "city": "Tomsk",
+   "shetach": "russia",
+   "year": 2004,
+   "date": "2004-11",
+   "how": "stated",
+   "source": "https://feor.ru/administrative-units/tomsk/",
+   "note": "FEOR, Rabbi Levi Kamenitzky's bio: 'С ноября 2004 г. как посланник Любавичского Ребе работает раввином в Томской еврейской общине'.",
+   "confidence": "high",
+   "people": [
+    {
+     "name": "Rabbi Levi Kamenitzky",
+     "role": "rabbi",
+     "from": "2004-11"
+    }
+   ]
+  },
+  "3486283": {
+   "name": "Jewish Community of Kaluga",
+   "city": "Kaluga",
+   "shetach": "russia",
+   "year": 2016,
+   "how": "stated",
+   "source": "https://feor.ru/administrative-units/kaluga/",
+   "note": "FEOR, Rabbi Michoel Oishie's bio: 'В 2016 году по просьбе руководителей еврейской общины Калуги переехал в Калугу вместе с супругой на постоянное место жительства' and became chief rabbi of Kaluga at Rabbi Lazar's request.",
+   "confidence": "high",
+   "people": [
+    {
+     "name": "Rabbi Michoel Binyomin Oishie",
+     "role": "rabbi",
+     "from": "2016"
+    }
+   ]
+  },
+  "4163520": {
+   "name": "Chabad of Krasnodar",
+   "city": "Krasnodar",
+   "shetach": "russia",
+   "year": 2018,
+   "date": "2018-12",
+   "how": "stated",
+   "source": "https://feor.ru/administrative-units/krasnodar/",
+   "note": "FEOR, Rabbi Mendel Lazar's bio: 'С декабря 2018 года рав Мендел и ребецен Хана Цивья посланники Любавического Ребе в Краснодаре'.",
+   "confidence": "high",
+   "people": [
+    {
+     "name": "Rabbi Menachem Mendel Lazar",
+     "role": "rabbi",
+     "from": "2018-12"
+    }
+   ]
+  },
+  "2367194": {
+   "name": "Chabad of Oryol",
+   "city": "Oryol",
+   "shetach": "russia",
+   "year": 2013,
+   "how": "stated",
+   "source": "https://feor.ru/administrative-units/oryol/",
+   "note": "FEOR, Rabbi Avraham-Aleksandr Kotlyar's bio: 'В 2013 г. по распоряжению Главного раввина России Берла Лазара был направлен в г.Орел в общину ... и вступил в должность главного раввина Орловской области'.",
+   "confidence": "high",
+   "people": [
+    {
+     "name": "Rabbi Aleksandr Kotlyar",
+     "role": "rabbi",
+     "from": "2013"
+    }
+   ]
+  },
+  "249448": {
+   "name": "Jewish Community of Nalchik",
+   "city": "Nalchik",
+   "shetach": "russia",
+   "year": 2005,
+   "how": "stated",
+   "source": "https://feor.ru/administrative-units/nalchik/",
+   "note": "FEOR, Rabbi Levi Shabyev's bio: invited by Rabbi Lazar at the end of 2004 to head the North Caucasus community; 'С 2005 г. приступает к обязанностям главного Раввина КБР. С его приездом жизнь еврейской общины города забила ключом'.",
+   "confidence": "high",
+   "people": [
+    {
+     "name": "Rabbi Levi Shabyev",
+     "role": "rabbi",
+     "from": "2005"
+    }
+   ]
+  },
+  "249686": {
+   "name": "Jewish Community of Sevastopol",
+   "city": "Sevastopol",
+   "shetach": "russia",
+   "year": 2004,
+   "date": "2004-03",
+   "how": "stated",
+   "source": "https://feor.ru/administrative-units/sevastopol/",
+   "note": "FEOR, Rabbi Binyomin Wolff's bio: 'прибыл в Севастополь по приглашению Еврейской религиозной общины традиционного иудаизма в марте 2004 года'; named chief rabbi of Sevastopol on 1 March 2004.",
+   "confidence": "high",
+   "people": [
+    {
+     "name": "Rabbi Binyomin Wolff",
+     "role": "rabbi",
+     "from": "2004-03"
+    }
+   ]
+  },
+  "extra-russia-tula": {
+   "name": "Jewish Community of Tula",
+   "city": "Tula",
+   "shetach": "russia",
+   "year": 2015,
+   "date": "2015-11",
+   "how": "stated",
+   "source": "https://feor.ru/administrative-units/tula/",
+   "note": "FEOR, Rabbi Shimshon Romanovsky's bio: 'С ноября 2015 шлиах и раввин в г. Тула'.",
+   "confidence": "high",
+   "people": [
+    {
+     "name": "Rabbi Shimshon Romanovsky",
+     "role": "rabbi",
+     "from": "2015-11"
+    }
+   ]
+  },
+  "extra-russia-volzhsky": {
+   "name": "Jewish Community of Volzhsky",
+   "city": "Volzhsky",
+   "shetach": "russia",
+   "year": 2007,
+   "how": "stated",
+   "source": "https://feor.ru/administrative-units/volzhsky/",
+   "note": "FEOR, Rabbi Ariel Triger's bio: 'С 2007 года раввин г. Волжский' (rabbi of Ryazan 2005-07 before).",
+   "confidence": "high",
+   "people": [
+    {
+     "name": "Rabbi Ariel Triger",
+     "role": "rabbi",
+     "from": "2007"
+    }
+   ]
+  },
+  "117980": {
+   "name": "Jewish Community of St. Petersburg - Grand Choral Synagogue",
+   "city": "S. Petersburg",
+   "shetach": "russia",
+   "year": 1992,
+   "date": "1992-07",
+   "how": "stated",
+   "source": "https://feor.ru/administrative-units/sankt-peterburg/",
+   "note": "FEOR, Rabbi Mendel Pewzner's bio: 'С июля 1992г. – посланник Любавического Ребе в С.-Петербурге, глава С.-петербургского раввинского суда. С 1996 г. главный раввин С.-Петербурга'.",
+   "confidence": "high",
+   "people": [
+    {
+     "name": "Rabbi Mendel Pewzner",
+     "role": "rabbi",
+     "from": "1992-07"
+    }
+   ]
+  },
+  "251424": {
+   "name": "Kindergarten Ohr Avner",
+   "city": "Yekaterinburg",
+   "shetach": "russia",
+   "year": 2004,
+   "how": "stated",
+   "source": "https://feor.ru/administrative-units/ekaterinburg/",
+   "note": "FEOR's Yekaterinburg page: 'А в 2004 году был открыт детский сад и ясли «Ор Авнер» на четыре группы' (the Ohr Avner gymnasium opened in 1999; Rabbi Zelig Ashkenazi came in 1997).",
+   "confidence": "high",
+   "people": []
+  },
+  "118306": {
+   "name": "Jewish Community of Smolensk",
+   "city": "Smolensk",
+   "shetach": "russia",
+   "year": 2002,
+   "how": "stated",
+   "source": "https://feor.ru/administrative-units/smolensk/",
+   "note": "FEOR, Rabbi Levi Yitzchak Mondshine's bio: '2002 г. – назначен посланником Любавичского Ребе и главным раввином г. Смоленска и Смоленской области' (in Moscow from late 1997 for Ohr Avner and the rabbinate before).",
+   "confidence": "high",
+   "people": [
+    {
+     "name": "Rabbi Levi Yitzchak Mondshine",
+     "role": "rabbi",
+     "from": "2002"
+    }
+   ]
+  },
+  "118303": {
+   "name": "Jewish Community of Kostroma",
+   "city": "Kostroma",
+   "shetach": "russia",
+   "year": 2002,
+   "how": "anniversary",
+   "source": "https://fjc-fsu.org/kostromas-chief-rabbi-receives-an-award-for-20-years-of-contribution-to-society/",
+   "note": "FJC (8 June 2022): the Kostroma city council honored Chief Rabbi Nissan Ruppo for his work 'for the last 20 consecutive years'; counted back, 2002. (FEOR's bio: he came to Kostroma at Rabbi Lazar's invitation after a year at Moscow's Mesivta and a year heading a yeshiva ketana; no year.)",
+   "confidence": "medium",
+   "people": [
+    {
+     "name": "Rabbi Nison Mendl Ruppo",
+     "role": "rabbi",
+     "from": "2002"
+    }
+   ]
+  },
+  "249434": {
+   "name": "Federation of Jewish Communities of Russia",
+   "city": "Moscow",
+   "shetach": "russia",
+   "year": 1999,
+   "date": "1999-11-15",
+   "how": "stated",
+   "source": "https://feor.ru/administrative-units/zhukovka/",
+   "note": "FEOR's own site (Rabbi Alexander Boroda's bio): 'В 1999 году возникает крупнейшая в России централизованная структура еврейских общин – ФЕОР'. Its founding congress was on 15 November 1999 (Wikipedia, 'Federation of Jewish Communities of Russia').",
+   "confidence": "high",
+   "people": []
+  },
+  "249433": {
+   "name": "Chief Rabbinate of Russia",
+   "city": "Moscow",
+   "shetach": "russia",
+   "year": 2000,
+   "how": "stated",
+   "source": "https://en.wikipedia.org/wiki/Chief_Rabbi_of_Russia",
+   "note": "Wikipedia, 'Chief Rabbi of Russia': 'In 2000, Rabbi Lazar was appointed chief rabbi of Russia by the election of the Federation of Jewish Communities of Russia' (13 June 2000). Its infobox has him 'since 1999'.",
+   "confidence": "medium",
+   "people": [
+    {
+     "name": "Rabbi Berel Lazar",
+     "role": "chief rabbi",
+     "from": "2000"
+    }
+   ]
+  },
+  "118754": {
+   "name": "Magazine Lechaim",
+   "city": "Moscow",
+   "shetach": "russia",
+   "year": 1991,
+   "how": "stated",
+   "source": "https://en.wikipedia.org/wiki/Lechaim",
+   "note": "Wikipedia, 'Lechaim': 'Lechaim was founded in 1991'; the flagship monthly of the FJC, in Russian.",
+   "confidence": "medium",
+   "people": []
+  },
+  "507981": {
+   "name": "Jewish Culture Center",
+   "city": "Voronezh",
+   "shetach": "russia",
+   "year": 2006,
+   "date": "2006-12",
+   "how": "news",
+   "source": "https://crownheights.info/shlichus/6090/rabbi-aussie-wife-build-school-in-russia",
+   "note": "Australian Jewish News, via CrownHeights.info (22 Apr 2007): 'since December 2006, he has volunteered to live in the small city of Voronezh in Russia and establish a Jewish school where none exists' (Rabbi Levi Stiefel and his Australian wife, from Melbourne's kollel).",
+   "confidence": "high",
+   "people": [
+    {
+     "name": "Rabbi Levi Stiefel",
+     "role": "rabbi",
+     "from": "2006-12"
+    }
+   ]
+  },
+  "118266": {
+   "name": "Chabad Lubavitch of Donetsk",
+   "city": "Donetsk",
+   "shetach": "russia",
+   "year": 1993,
+   "how": "stated",
+   "source": "https://www.chabad.org/news/article_cdo/aid/2690382/jewish/Prominent-Member-of-Jewish-Community-Shot-and-Killed-in-Donetsk-Ukraine.htm",
+   "note": "Chabad.org (4 Sep 2014): 'Zylberbord was one of Vishedski's earliest friends and supporters when the rabbi first arrived in Donetsk, Ukraine, in 1993'. Rabbi Pinchas and Dina Vishedski left for Kiev in 2014 with the war.",
+   "confidence": "medium",
+   "people": [
+    {
+     "name": "Rabbi Pinchas Vishedski",
+     "role": "rabbi",
+     "from": "1993"
+    },
+    {
+     "name": "Nechama Dina Vishedski",
+     "role": "rebbetzin",
+     "from": "1993"
+    }
+   ]
   }
  }
 }

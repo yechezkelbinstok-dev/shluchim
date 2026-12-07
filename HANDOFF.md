@@ -18,6 +18,22 @@ fucking firecrawl idiot for when web fetch doesn't work" — anash.org answers W
 a page, go to Firecrawl at once (its image search finds photos with their pages; a page screenshot shows a blocked
 site's picture), don't keep retrying with curl (the classifier also blocks that as bot-check circumvention).
 
+## ▶ Dec 7: Russia founding years, first pass (owner: "dig into Russia ... do the ones that we don't have from the Rebbe's Impact")
+- The Russia shetach had 121 listings with no year (Russia, occupied Ukraine, Belarus). **Best source: FEOR's city pages,
+  `https://feor.ru/administrative-units/<city>/`** (136 of them; each has its rabbi's bio, often with the month and year
+  he came, and a history paragraph). FJC's `fjc-fsu.org/centers/<city>/` pages have no dates.
+- 23 entered (data/founding-years.json, `shetach: russia`): from FEOR bios Chelyabinsk 1996-08, Khabarovsk 2000,
+  Krasnoyarsk 1999-09, Orenburg 1998, Tomsk 2004-11, Kaluga 2016, Krasnodar 2018-12, Oryol 2013, Nalchik 2005,
+  Sevastopol 2004-03, Tula 2015-11, Volzhsky 2007, St. Petersburg (Grand Choral, Pewzner) 1992-07, Yekaterinburg's
+  Ohr Avner kindergarten 2004, Smolensk 2002, FEOR itself 1999-11; Novosibirsk 2000-01 (lubavitch.com 2002), Perm 2001
+  (lubavitch.com 2005; FEOR says 2000, medium), Kostroma 2002 (20 years in June 2022, medium), Voronezh 2006-12 (AJN
+  2007), Donetsk 1993 (Chabad.org 2014, medium), the Chief Rabbinate 2000 and Lechaim 1991 (Wikipedia, medium).
+- Left out on purpose: where the rabbi named came after the listing already existed (Bryansk's Zaklas 2006 on a 2004
+  listing; Ivanovo's Shalamov 2019 on a ~2013 listing), and schools and kindergartens with only "after the rabbi came".
+  Still open: most of Moscow's 29, the schools and kindergartens, Lugansk, Belarus, and the cities FEOR has no bio for
+  (Kursk, Lipetsk, Penza, Tyumen, Ulyanovsk, Kemerovo, Birobidzhan, Tver, Naberezhnye Chelny, Stavropol, Taganrog).
+  Outside the US, Canada and Israel: 705 of 1,405 listings now have a year (50.2%).
+
 ## ▶ Dec 7: veyadata.org (וידעת) pulled into data/veyadata/ (not merged into our data yet)
 - The owner pointed to it for the pre-1940 part of the project ("that will probably be vital for the before 1940 part");
   "Pull its data into our project ... crediting is fine ... you can fully scrape it now". A sourced research database
