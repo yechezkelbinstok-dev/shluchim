@@ -16,7 +16,7 @@ OWNER = "owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use th
 n = Counter(); late = []
 for k, r in res.items():
     if r['decision'] != 'use' or k in data['centers']: continue
-    rec = r['rec']; L = listed(k)
+    rec = r['rec']; L = listed(k) if k.isdigit() else 9999
     if rec['year'] > int(L) + 1:
         late.append((k, r['name'], r['country'], rec['year'], round(L, 1))); n['skipped: after its listing'] += 1; continue
     kind = "'Chabad Center' record" if rec['kind'] == 'center' else "'Shliach / Emissary' record (the director and his wife)"

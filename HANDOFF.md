@@ -18,7 +18,7 @@ fucking firecrawl idiot for when web fetch doesn't work" — anash.org answers W
 a page, go to Firecrawl at once (its image search finds photos with their pages; a page screenshot shows a blocked
 site's picture), don't keep retrying with curl (the classifier also blocks that as bot-check circumvention).
 
-## ▶ Dec 7: therebbesimpact.com's years count as Merkos's where nothing better is found (LIVE)
+## ▶ Dec 7: therebbesimpact.com's years count as Merkos's where nothing better is found, US, Canada and the world (LIVE)
 - Owner: "therebbes impact is takeh sourced form merkoz when it says from merkoz high or whatever so use that when there
   isn't currently a better source". The site's record card names "Source: Merkos L'Inyonei Chinuch" for every 'Chabad
   Center' and 'Shliach / Emissary' record (its JS: slug shluchim/shliach → Merkos, unless the dataset is "Chabad
@@ -33,6 +33,14 @@ site's picture), don't keep retrying with curl (the classifier also blocks that 
   every year with a real source (high, medium, the low ones from a paper or the center). Biggest moves: Congregation
   Magen David, North Miami Beach 2021 → 1967 (likely the shul's own start; its dot takes it), Chabad of the East Side,
   Milwaukee 2005 → 1973, Kolel Tiferet Zkanim, LA 2002 → 1975. The about text of data/founding-years.json says so.
+- **The rest of the world, same day (owner: "For the whole world data, you can do the same thing")**: outside the US and
+  Canada, 2,271 listings had no entry; 1,223 matched a record the same way (match_world.py, decide.py, apply_world.py in
+  tools/tri-merkos/); 151 of those left out because the record's year is after the center's chabad.org listing went up
+  (the listing year estimated from its number, which runs in order of creation: 535 known listing dates from the US
+  notes; most are 2026 records on 2004 listings, the year the record was entered); 1,072 entered, `list`, `medium`,
+  "no other source looked for yet". Outside the US, Canada and Israel: 114 of 1,405 listings had a year (8.1%), now
+  682 (48.5%); dots 107 → 649 of 1,184 (9.0% → 54.8%). Israel got years too (not in that count). Low: Ukraine 18%,
+  Morocco 8%. stats.py prints it.
 
 ## ▶ Dec 7: Southern Nevada a shetach of its own, Shea Harlig: Nevada south of 38.5°N (LIVE)
 - Owner: "Shia harlig does not answer actually de facto to Cunin, but of course Northern does". First built on county
