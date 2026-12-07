@@ -1,0 +1,39 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Southern Nevada",
+    "source": "Southern Nevada (owner, Dec 7: \"I don't like the new border because it's not a straight line. I feel like a straight line would be better\"): Nevada south of 38.5°N, halfway up the state (35°N to 42°N) and about where the county line before it ran (Clark, Nye, Lincoln and Esmeralda). Las Vegas, Pahrump, Tonopah, Goldfield, Beatty, Caliente, Pioche and Mesquite are south of it; Hawthorne, Ely, Fallon, Carson City, Reno and Lake Tahoe north. Chabad activity found outside the houses (Dec 7) is on the right side either way: Pahrump from Las Vegas (Rabbi Levi Wilhelm); Fernley, Fallon, Incline Village and the Carson Valley from Reno and Carson City. The shape runs on over California and Utah, which it never cuts: only Nevada's own land (US-NV) is."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -120.3,
+       38.5
+      ],
+      [
+       -120.3,
+       34.8
+      ],
+      [
+       -113.8,
+       34.8
+      ],
+      [
+       -113.8,
+       38.5
+      ],
+      [
+       -120.3,
+       38.5
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}

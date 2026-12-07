@@ -34,13 +34,9 @@
       "headShliach": "Shea Harlig",
       "territory": [
         {
-          "counties": [
-            "32003",
-            "32023",
-            "32017",
-            "32009"
-          ],
-          "name": "Clark, Nye, Lincoln and Esmeralda counties"
+          "state": "US-NV",
+          "shape": "southern-nevada",
+          "name": "Nevada south of 38.5°N (Las Vegas, Pahrump, Tonopah)"
         }
       ],
       "capital": {
@@ -2415,8 +2411,8 @@
     },
     "US-NV": {
       "west-coast": [
-        "Northern and central Nevada",
-        "צפון ומרכז נבדה"
+        "Northern half of Nevada",
+        "החצי הצפוני של נבדה"
       ]
     },
     "US-MA": {
