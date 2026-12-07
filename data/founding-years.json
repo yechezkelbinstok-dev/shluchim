@@ -57383,6 +57383,256 @@
      "from": "1978"
     }
    ]
+  },
+  "440053": {
+   "name": "Chabad of Tsoran",
+   "city": "Tsoran",
+   "shetach": "israel",
+   "year": 2004,
+   "hebrewYear": 5764,
+   "date": "2004-07",
+   "how": "news",
+   "source": "https://col.org.il/news/6106",
+   "confidence": "high",
+   "note": "COL, 21 July 2004 ('שלוחים חדשים לצורן: משפחת כהן'): in the coming days Rabbi Meir and Avishag Cohen, until then shluchim in Arad under Rabbi Ben Zion Lipsker, go on shlichus to Tzoran and will open a Chabad house there. Found by Firecrawl's research agent; read on the page.",
+   "people": [
+    {
+     "name": "Rabbi Meir Cohen",
+     "role": "founder",
+     "from": "2004"
+    }
+   ]
+  },
+  "1212633": {
+   "name": "Chabad of Nachlat Yehuda",
+   "city": "Rishon Lezion",
+   "shetach": "israel",
+   "year": 2004,
+   "hebrewYear": 5764,
+   "how": "stated",
+   "source": "https://6916116edb4cc.site123.me/",
+   "confidence": "high",
+   "note": "Its own site: 'הרב טל קפלן מנכ\"ל ומייסד הבית חב\"ד מאז שנת תשס\"ד (2004)' (Rabbi Tal Kaplan, director and founder of the Chabad house since 5764, 2004).",
+   "people": [
+    {
+     "name": "Rabbi Tal Kaplan",
+     "role": "founder",
+     "from": "2004"
+    }
+   ]
+  },
+  "2029783": {
+   "name": "Chabad Kochav Yair",
+   "city": "Kohav Ya'ir",
+   "shetach": "israel",
+   "year": 2011,
+   "hebrewYear": 5771,
+   "how": "stated",
+   "source": "https://chabadpedia.co.il/wiki/%D7%93%D7%95%D7%91_%D7%92%D7%A8%D7%99%D7%A0%D7%91%D7%A8%D7%92",
+   "confidence": "low",
+   "note": "Chabadpedia (דוב גרינברג): 'בשנת תשע\"א יצא לשליחות בישוב כוכב יאיר והקים שם בית חב\"ד' (in 5771, 2010-11, he went on shlichus to Kochav Yair and set up a Chabad house there). Low: Chabadpedia alone.",
+   "people": [
+    {
+     "name": "Rabbi Dov Greenberg",
+     "role": "founder",
+     "from": "2011"
+    }
+   ]
+  },
+  "3492128": {
+   "name": "Chabad Rova Tes",
+   "city": "Ashdod",
+   "shetach": "israel",
+   "year": 2012,
+   "hebrewYear": 5772,
+   "how": "stated",
+   "source": "https://www.chabadashdod.co.il/templates/articlecco_cdo/aid/6053836/jewish/page.htm",
+   "confidence": "high",
+   "note": "Chabad of Ashdod's site (page for Rova Tet): Rabbi Yossi and Elky Margaliyot, Chabad house of Rova Tet, 'מאז שנת תשע\"ב' (since 5772, 2011-12).",
+   "people": [
+    {
+     "name": "Rabbi Yosef Yitzchak Margaliyot",
+     "role": "founder",
+     "from": "2012"
+    }
+   ]
+  },
+  "7362743": {
+   "name": "Chabad of Neve Yehoshua",
+   "city": "Ramat Gan",
+   "shetach": "israel",
+   "year": 2024,
+   "hebrewYear": 5784,
+   "how": "stated",
+   "source": "https://chabadpedia.co.il/wiki/%D7%91%D7%A8%D7%95%D7%9A_%D7%99%D7%A2%D7%A7%D7%95%D7%91%D7%95%D7%91%D7%99%D7%A5%27",
+   "confidence": "low",
+   "note": "Chabadpedia (ברוך יעקובוביץ'): 'משנת תשפ\"ד משמש כשליח הרבי לשכונת נווה יהושע ברמת גן' (since 5784, 2023-24, the Rebbe's shliach to Neve Yehoshua in Ramat Gan). Found by Firecrawl's research agent, not read here (Chabadpedia refuses this container). Low: Chabadpedia alone.",
+   "people": [
+    {
+     "name": "Rabbi Baruch Yacobovitch",
+     "role": "founder",
+     "from": "2024"
+    }
+   ]
+  },
+  "6665050": {
+   "name": "Chabad Agrobank Holon",
+   "city": "Holon",
+   "shetach": "israel",
+   "year": 2024,
+   "date": "2024-11",
+   "how": "news",
+   "source": "https://col.org.il/news/166018",
+   "confidence": "high",
+   "note": "COL, 17 Nov 2024 ('חב\"ד חולון מתרחבת: השליח ה-40'): Rabbi Aharon and Michal Heber join the shluchim in Holon and will run the Chabad house in the Agrobank neighborhood. Found by Firecrawl's research agent; read on the page.",
+   "people": [
+    {
+     "name": "Rabbi Aharon Heber",
+     "role": "founder",
+     "from": "2024"
+    }
+   ]
+  },
+  "1514737": {
+   "name": "Chabad Barkan",
+   "city": "Barkan",
+   "shetach": "israel",
+   "year": null,
+   "how": "range",
+   "confidence": "range",
+   "by": 2012,
+   "source": "https://data.gov.il/dataset/moj-amutot",
+   "note": "No start year found yet. The amutot register has בית חב\"ד ברקן שע\"י צעירי אגודת חב\"ד (580556553) registered on 19 Mar 2012, so it existed by then (Israeli Chabad houses are often registered some years after they start).",
+   "people": []
+  },
+  "3474800": {
+   "name": "Chabad of Rechovot Hachadasha",
+   "city": "Rechovot",
+   "shetach": "israel",
+   "year": 2002,
+   "hebrewYear": 5762,
+   "how": "stated",
+   "source": "https://chabad-rn.org.il",
+   "confidence": "medium",
+   "note": "Its own site: 'אנו בחב\"ד רחובות החדשה פועלים מזה שנים רבות ... מאז שנת תשס\"ב (2002) עומד בראש הארגון הרב שניאור עקיבא ורעייתו מירב' (Rabbi Shneur and Merav Akiva have headed it since 5762, 2002); a 2017 association (נר להאיר) supports it. Medium: the house may be older than his start.",
+   "people": [
+    {
+     "name": "Rabbi Shneur Akiva",
+     "role": "founder",
+     "from": "2002"
+    }
+   ]
+  },
+  "5702662": {
+   "name": "Or Chaya",
+   "city": "Jerusalem",
+   "shetach": "israel",
+   "year": 1989,
+   "hebrewYear": 5749,
+   "how": "stated",
+   "source": "https://orchayalive.org.il/",
+   "confidence": "high",
+   "note": "Its own site (an interview from Chabad Info, 22 Shevat 5774, with Rabbi Yehuda Golan): 'בתשמ\"ט הרבי הורה לאמא שלי לפתוח מוסד לנשים בירושלים' (in 5749, 1988-89, the Rebbe told his mother to open an institution for women in Jerusalem), named for the Rebbetzin.",
+   "people": [
+    {
+     "name": "Rabbi Yehuda Golan",
+     "role": "director",
+     "from": "1989"
+    }
+   ]
+  },
+  "4941205": {
+   "name": "Chassidic Library - Green Park",
+   "city": "Modi'in Illit",
+   "shetach": "israel",
+   "year": 2020,
+   "hebrewYear": 5780,
+   "how": "stated",
+   "source": "https://www.chabad.org/jewish-centers/4941205/Modiin-Illit/Chassidic-Library-Green-Park",
+   "confidence": "medium",
+   "note": "Its chabad.org listing page: 'בתש\"פ הוקם בית חב\"ד בשכונת גרין פארק בה משמש כשליח הרב מנחם טרבניק' (the Chabad house in Green Park was set up in 5780, 2019-20). Found by Firecrawl's research agent; the page refuses this container, so not read here.",
+   "people": [
+    {
+     "name": "Rabbi Menachem Trebnik",
+     "role": "founder",
+     "from": "2020"
+    }
+   ]
+  },
+  "5620370": {
+   "name": "The Chassidic Library",
+   "city": "Modi''in Ilit",
+   "shetach": "israel",
+   "year": 2008,
+   "hebrewYear": 5768,
+   "how": "stated",
+   "source": "https://chtzizutybm.miraheze.org/wiki/%D7%9E%D7%95%D7%A2%D7%99%D7%A2%D7%99%D7%9F_%D7%A2%D7%99%D7%9C%D7%99%D7%AA",
+   "confidence": "low",
+   "note": "An old copy of Chabadpedia's Modi'in Illit page: 'בשנת תשס\"ח פתח את בית הכנסת חב\"ד הספריה החסידית' (in 5768, 2007-08, he opened the Chabad synagogue 'the Chassidic Library'). Found by Firecrawl's research agent. Low: a wiki copy alone.",
+   "people": [
+    {
+     "name": "Rabbi Menachem Mendel Gruzman",
+     "role": "founder",
+     "from": "2008"
+    }
+   ]
+  },
+  "7029175": {
+   "name": "Chabad of Choreshet Noach",
+   "city": "Ofakim",
+   "shetach": "israel",
+   "year": 2025,
+   "hebrewYear": 5785,
+   "date": "2025-09",
+   "how": "news",
+   "source": "https://col.org.il/news/171687",
+   "confidence": "high",
+   "note": "COL, 7 Sep 2025 (14 Elul 5785): 'הרב לוי יצחק הרטמן ורעייתו מצטרפים למערך השלוחים באופקים ויפעלו בשכונת חורשת נח החדשה' (Rabbi Levi Yitzchak Hartman and his wife join Ofakim's shluchim and will work in the new Choreshet Noach neighborhood). Found by Firecrawl's research agent; read on the page.",
+   "people": [
+    {
+     "name": "Rabbi Levi Yitzchak Hartman",
+     "role": "founder",
+     "from": "2025"
+    }
+   ]
+  },
+  "7341963": {
+   "name": "Chabad of Bar Yehuda and East Kiryat Aryeh",
+   "city": "Petach Tikva",
+   "shetach": "israel",
+   "year": 2026,
+   "hebrewYear": 5786,
+   "date": "2026-02",
+   "how": "news",
+   "source": "https://col.org.il/news/174843",
+   "confidence": "high",
+   "note": "COL, 24 Feb 2026 ('שלוחים חדשים לפתח תקווה'): Rabbi Menachem Mendel Segal and his wife go out to the Bar Yehuda neighborhood and the eastern part of the Kiryat Aryeh industrial zone. Found by Firecrawl's research agent; read on the page.",
+   "people": [
+    {
+     "name": "Rabbi Menachem Mendel Segal",
+     "role": "founder",
+     "from": "2026"
+    }
+   ]
+  },
+  "7437131": {
+   "name": "Chabad of Kfar Ganim B",
+   "city": "Petach Tikva",
+   "shetach": "israel",
+   "year": 2026,
+   "hebrewYear": 5786,
+   "date": "2026-04",
+   "how": "news",
+   "source": "https://col.org.il/news/175866",
+   "confidence": "high",
+   "note": "COL, 20 Apr 2026 ('שלוחים חדשים בפתח תקווה: משפחת פיזם תפעל בכפר גנים ב׳'): the new shluchim, Mendy Pizem and his wife, will work in Kfar Ganim B under the city's shliach Rabbi Asher Deitsch. Found by Firecrawl's research agent; read on the page.",
+   "people": [
+    {
+     "name": "Mendy Pizem",
+     "role": "founder",
+     "from": "2026"
+    }
+   ]
   }
  }
 }
