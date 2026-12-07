@@ -56643,6 +56643,140 @@
      "from": "1993"
     }
    ]
+  },
+  "118116": {
+   "name": "Chabad of Nahariya",
+   "city": "Nahariya",
+   "shetach": "israel",
+   "year": 1982,
+   "hebrewYear": 5742,
+   "date": "1982",
+   "how": "stated",
+   "source": "https://www.chabad.org/news/article_cdo/aid/2521148/jewish/Rabbi-Yisroel-Butman-55-Emissary-and-Educator-on-National-Level-in-Israel.htm",
+   "confidence": "high",
+   "note": "Chabad.org (Rabbi Yisroel Butman's obituary, 11 Mar 2014): shaliach to Nahariya 'since 1982'; he and his wife came during the First Lebanon War. Chabadpedia (ישראל ברוך בוטמן): he asked Tzach for a posting in winter 5742 and came to the city in summer 5742, citing his own account in Kfar Chabad weekly (11 Nisan 5746). The amutot register has חב\"ד נהריה from 9 Dec 1983.",
+   "people": [
+    {
+     "name": "Rabbi Yisroel Baruch Butman",
+     "role": "founder",
+     "from": "1982"
+    }
+   ]
+  },
+  "118136": {
+   "name": "Chabad of Arad",
+   "city": "Arad",
+   "shetach": "israel",
+   "year": 1978,
+   "hebrewYear": 5738,
+   "how": "stated",
+   "source": "https://he.wikipedia.org/wiki/בן_ציון_ליפסקר",
+   "confidence": "medium",
+   "note": "Hebrew Wikipedia and Chabadpedia (בן ציון ליפסקר): Rabbi Ben Zion Lipsker went to Arad as the Rebbe's shliach in 5738 (1977-78) and joined the city's rabbinate council; Wikipedia adds he held a bar mitzvah on Masada for Arad's children every year from 5738. Hitkashrut 1344 (Rabbi M. M. Laufer, 'האיש שלי בערד') prints the Rebbe's letter of 6 Tevet 5742 to Arad's mayor sent through him, and has him elected the city's Ashkenazi chief rabbi on 9 Nisan 5743 (Davar, 30 Nov 1983, on the inauguration). Medium: the 5738 itself is from the two wikis, not yet from a source of the time. The amutot register has חב\"ד ערד from 5 Sep 1988. His son-in-law Rabbi Yaakov Mendelsohn succeeded him in 2009.",
+   "people": [
+    {
+     "name": "Rabbi Ben Zion Lipsker",
+     "role": "founder",
+     "from": "1978"
+    },
+    {
+     "name": "Rabbi Yaakov Mendelsohn",
+     "role": "director",
+     "from": "2009"
+    }
+   ]
+  },
+  "118154": {
+   "name": "Chabad of Rosh ha-Ayin",
+   "city": "Rosh HaAyin",
+   "shetach": "israel",
+   "year": 1988,
+   "hebrewYear": 5748,
+   "how": "stated",
+   "source": "https://chabadrosh.com/",
+   "confidence": "high",
+   "note": "Its own site: 'בית חב\"ד ראש העין הוקם ב 1988 על ידי הרב בנימין עקיבא'. Chabadpedia (בנימין עקיבא): he began activity in Rosh HaAyin in 5746 (1985-86) while living in Petach Tikva, and after two years of occasional activity moved there as the Rebbe's shliach and set up the Chabad house in 5748. The amutot register has בית חבד ראש העין from 8 Mar 1992.",
+   "people": [
+    {
+     "name": "Rabbi Binyomin Akiva",
+     "role": "founder",
+     "from": "1988"
+    }
+   ]
+  },
+  "118018": {
+   "name": "Chabad of Ofakim",
+   "city": "Ofakim",
+   "shetach": "israel",
+   "year": 1984,
+   "hebrewYear": 5744,
+   "date": "1984-08",
+   "how": "stated",
+   "source": "https://www.chabadofaqim.org.il/%D7%90%D7%95%D7%93%D7%95%D7%AA/",
+   "confidence": "high",
+   "note": "Its own site ('אודות'): Rabbi Yisrael and Rebbetzin Sarah Hershkovitz came to Ofakim as the Rebbe's shluchim in 5744 (1984). Chabadpedia (ישראל הרשקוביץ): sent by the Rebbe to Ofakim in Menachem Av 5744 and founded the local Chabad community. The amutot register has חב\"ד אופקים from 20 Dec 1988.",
+   "people": [
+    {
+     "name": "Rabbi Yisrael Hershkovitz",
+     "role": "founder",
+     "from": "1984"
+    }
+   ]
+  },
+  "118149": {
+   "name": "Chabad of Kiryat Tivon",
+   "city": "Kiryat Tivon",
+   "shetach": "israel",
+   "year": 1983,
+   "hebrewYear": 5743,
+   "date": "1983-09",
+   "how": "stated",
+   "source": "https://chabadpedia.co.il/wiki/מנשה_אלטהויז_(קריית_טבעון)",
+   "confidence": "medium",
+   "note": "Chabadpedia (מנשה אלטהויז (קריית טבעון)): after his marriage he joined the shluchim in the Krayot in Elul 5742, and a year later, in Elul 5743 (Aug-Sep 1983), began as the Rebbe's shliach in Kiryat Tivon. Haaretz (30 Apr 2019) calls him Chabad's shliach in the town 'for 35 years'; in a 2022 interview (פרויקט השלוחים - 120 שנה, ep. 36) he says almost forty years. Medium: the wiki's date fits the press but none of them is from the time. The amutot register has חב\"ד קרית טבעון only from 30 May 2010.",
+   "people": [
+    {
+     "name": "Rabbi Menashe Althaus",
+     "role": "founder",
+     "from": "1983"
+    }
+   ]
+  },
+  "118098": {
+   "name": "Chabad of Karmiel",
+   "city": "Karmiel",
+   "shetach": "israel",
+   "year": 1980,
+   "hebrewYear": 5740,
+   "how": "stated",
+   "source": "https://chabadpedia.co.il/wiki/יוסף_יצחק_ריבקין",
+   "confidence": "low",
+   "note": "Chabadpedia (יוסף יצחק ריבקין): one of the Rebbe's 5738 group of shluchim to Israel, sent to Jerusalem; in 5740 (1979-80) he set up the Chabad house in Karmiel, at Rabbi Aryeh Leib Kaplan's suggestion and with the Rebbe's agreement. Low: Chabadpedia alone (its footnote there is an explanation, not a source). The amutot register has חב\"ד כרמיאל from 12 Jul 1983.",
+   "people": [
+    {
+     "name": "Rabbi Yosef Yitzchak Rivkin",
+     "role": "founder",
+     "from": "1980"
+    }
+   ]
+  },
+  "118155": {
+   "name": "Chabad of Rosh Pina",
+   "city": "Rosh Pina",
+   "shetach": "israel",
+   "year": 1987,
+   "hebrewYear": 5747,
+   "how": "stated",
+   "source": "https://chabadpedia.co.il/wiki/שלמה_זלמן_ברקוביץ'",
+   "confidence": "low",
+   "note": "Chabadpedia (שלמה זלמן ברקוביץ'): in 5747 (1986-87) he received the Rebbe's instruction to go as shliach to the moshava of Rosh Pina (one of several options he raised) and founded the local Chabad community. Low: Chabadpedia alone, no source given. The amutot register has חב\"ד ראש פינה only from 1 Mar 1999.",
+   "people": [
+    {
+     "name": "Rabbi Shlomo Zalman Berkowitz",
+     "role": "founder",
+     "from": "1987"
+    }
+   ]
   }
  }
 }

@@ -41,8 +41,17 @@ site's picture), don't keep retrying with curl (the classifier also blocks that 
   5751, Atlit 5747, Kiryat Tivon Elul 5743, Ramat HaSharon 5753, Ra'anana Sivan 5746, Pardesiya 5760, Beit Aryeh 5769,
   Modiin Illit 5762, Tsur Yitzhak 5771, Ramat HaGolan 5776; Kiryat Gat 5730 from Kikar). Register against them: within a
   year 10, 2-5 years later 10, 6+ later 5 (up to 27), earlier 1. The Rebbe's Impact against them: within a year 17 of
-  18 (only Kiryat Gat off), so for Israel the site looks good. Not entered yet (Chabadpedia alone is LOW unless its
-  footnotes check out); the 7 with no year so far: Nahariya, Rosh Pina, Arad, Ofakim, Rosh HaAyin, Karmiel, Kiryat Tivon.
+  18 (only Kiryat Gat off), so for Israel the site looks good. The 7 with no year were then entered after reading their
+  sources: Nahariya 1982 high (chabad.org obituary "since 1982"), Ofakim 1984 high and Rosh HaAyin 1988 high (their own
+  sites), Arad 5738 medium (he.wikipedia too; Hitkashrut 1344 has him there by 5742), Kiryat Tivon Elul 5743 medium
+  (Haaretz 2019 "35 years"), Karmiel 5740 and Rosh Pina 5747 low (Chabadpedia alone).
+- **Where Israel stands (Dec 7, owner: "is Israel a lost cause?").** 996 listings; 511 with a year (504 of them from The
+  Rebbe's Impact), 485 without. Of those, about 300 have chabad.org ids under 1M (listed by about 2004): the older
+  houses, findable through Chabadpedia pages on their founders, their own sites and Hebrew Chabad weeklies. About 100 were
+  listed from 2021 on. Small neighborhood houses with no page, no amuta of their own and no news will mostly get only an
+  "open by" date. Tzach (the Israeli Merkos) is the one holder of real dates; its public directory
+  (`chabad.org.il/IsraeliBranchs/Branch.asp?ArticleID=...&CategoryID=60`, "בתי חב\"ד בארץ") gives address, director and a
+  branch code (Kiryat Tivon "1-117") but no dates in the pages seen. Hebrew Wikipedia has pages on some founders too.
 
 ## ▶ Dec 7: France's association register (RNA) tested as a source of years: not good enough (nothing entered)
 - The national register of associations (data.gouv.fr, "Répertoire National des Associations": rna_import + rna_waldec
