@@ -120,6 +120,20 @@ site's picture), don't keep retrying with curl (the classifier also blocks that 
   house over a decade earlier). Also fixed: Golders Green's date 2009-09 fell in 5769 (Tishrei 5770 began 19 Sept), date
   dropped. (2) The YouTube "120 שנה" series: watch pages ask for a sign-in (bot check), left alone. (3) COL's radio corner:
   no index found, skipped.
+- **Beis Moshiach (English) archive (Dec 7, owner: "do a broader search now").** beismoshiach.org's own search page
+  carries the whole archive (3,544 articles, 2001-2026, full text) as one gzipped JSON payload; saved to
+  `.cache/beis-moshiach/search.html` (plain curl works). `scripts/scan-beis-moshiach.py` writes
+  `data/sources/beis-moshiach-candidates.json`: 381 sentences in 294 articles with a year or "N years" and a start word,
+  in an article naming the city of one of our listings (big cities with many listings left out: New York, Paris,
+  London, Moscow, Montreal, Kfar Chabad, Crown Heights...). All 381 read; about 25 dated a house we list, checked by
+  speaker. Applied (old note after "Before:"): Beit Mashiach Be'er Sheva 1976 -> 1975 (5 Teves 5736), Volgograd 1998 ->
+  1996, Yiwu 2002 -> 2007 (MEDIUM); new: Yeshivas Chabad Be'er Sheva 2002, Herzliya 1984, Ramat Gan (Gal) 1983, Tomchei
+  Tmimim Kiryat Gat 1959, Kiryat Matersdorf shul ~1980 (LOW), Almaty (Cohen) 1994, Yeshiva Gedolah Cincinnati 1977,
+  Kasol 2004, Cheider Amsterdam 1974; same year, now HIGH: Dimona 1986, Beit Shemesh 1987, Kollel Tzemach Tzedek and
+  Kiryat Chabad Safed 1973, Kaliningrad 1998; Rosh Pina LOW -> MEDIUM; Bocas del Toro's earliest report 2020 -> 2019;
+  notes: Hebron, Kiryat Arba, Beit Dagan, Rishon. Not used: Kostroma (the article contradicts itself on 5753).
+  **Derher (A Chassidisher Derher):** derher.org refuses plain requests (Cloudflare) and the session's safety check refused
+  it through Firecrawl; not tried further.
 
 ## ▶ Dec 7: France's association register (RNA) tested as a source of years: not good enough (nothing entered)
 - The national register of associations (data.gouv.fr, "Répertoire National des Associations": rna_import + rna_waldec

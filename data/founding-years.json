@@ -42263,10 +42263,10 @@
    "name": "Chabad of Bocas del Toro",
    "city": "Bocas del Toro",
    "shetach": "panama",
-   "year": 2020,
+   "year": 2019,
    "how": "first-mention",
    "source": "https://collive.com/sukkos-mivtzoim-in-bocas-del-toro-panama/",
-   "note": "The earliest report found: 'Sukkos Mivtzoim in Bocas del Toro, Panama' (COLlive, 16 Oct 2020, photos only). Its chabad.org listing was made in Sept-Oct 2021. Its own site: 'נוסד על ידי הרב מוטי כהן והרבנית שרית כהן' (founded by Rabbi Moti Cohen and Rebbetzin Sarit Cohen; chabadbocas.org, no year). Its chabad.org listing went up on 2021-10-11. Jüdische Allgemeine (12 May 2023): Rabbi Yariv Klein decided in 2013 ('Nach einem Jahr, 2013') to open a Chabad house in Central America himself, 'Das erste Chabad-Haus eröffnete er an der Karibikküste in Bocas del Toro' (his first was in Bocas del Toro; no year), and 'bis vor zehn Jahren' there was no Chabad for travelers in Panama, Colombia or Costa Rica: so it may be older than this first report, but not before 2013.",
+   "note": "The earliest report found: 'Sukkos Mivtzoim in Bocas del Toro, Panama' (COLlive, 16 Oct 2020, photos only). Its chabad.org listing was made in Sept-Oct 2021. Its own site: 'נוסד על ידי הרב מוטי כהן והרבנית שרית כהן' (founded by Rabbi Moti Cohen and Rebbetzin Sarit Cohen; chabadbocas.org, no year). Its chabad.org listing went up on 2021-10-11. Jüdische Allgemeine (12 May 2023): Rabbi Yariv Klein decided in 2013 ('Nach einem Jahr, 2013') to open a Chabad house in Central America himself, 'Das erste Chabad-Haus eröffnete er an der Karibikküste in Bocas del Toro' (his first was in Bocas del Toro; no year), and 'bis vor zehn Jahren' there was no Chabad for travelers in Panama, Colombia or Costa Rica: so it may be older than this first report, but not before 2013. Also Beis Moshiach (22 Aug 2019, 'The Clear Waters of the Caribbean Are Now Clearer'): (22 Aug 2019, an earlier report than COLlive's): Rabbis Yariv Klein and Motti Cohen 'started their shlichus in ... Bocas del Toro' and 'in less than 7 years' had a four-floor center. So it was running by 2019 and probably from about 2013; Klein's first shlichus was in Moscow in 5771-72. Earliest report moved to 2019.",
    "confidence": "medium",
    "people": [
     {
@@ -44966,11 +44966,19 @@
    "city": "Safed",
    "shetach": "israel",
    "year": 1973,
-   "how": "list",
-   "source": "https://therebbesimpact.com/",
-   "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Agudat Kiryat Chabad-Chabad of Safed' gives 1973 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
-   "people": []
+   "how": "stated",
+   "source": "https://beismoshiach.org/articles/have-you-met-r-tanchum-yet.html",
+   "confidence": "high",
+   "note": "Beis Moshiach (11 Dec 2018, 'Have You Met R’ Tanchum Yet?'): 'in the summer of 5733, the shliach, Rabbi Aryeh Leib Kaplan came to Tzfas' (and, Beis Moshiach 13 Sept 2016: 'The Rebbe assigned the founding of Kiryat Chabad to R' Aryeh Leib Kaplan'). Agrees with therebbesimpact.com (1973). Before: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Agudat Kiryat Chabad-Chabad of Safed' gives 1973 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "people": [
+    {
+     "name": "Rabbi Aryeh Leib Kaplan",
+     "role": "founder",
+     "from": "1973"
+    }
+   ],
+   "hebrewYear": 5733,
+   "date": "1973-07"
   },
   "118469": {
    "name": "Ganei Chabad-Tsfat",
@@ -45360,12 +45368,19 @@
    "name": "Jewish Community of Volgograd",
    "city": "Volgograd",
    "shetach": "russia",
-   "year": 1998,
-   "how": "list",
-   "source": "https://therebbesimpact.com/",
-   "confidence": "low",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Jewish Community of Volgograd' gives 1998 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. LOW (Dec 7): its records also have an earlier couple of the same surname there, 'Zalman & Yael Yoffe' (1996): this site's years are often when the present couple came rather than the start (checked on 934 centers with a sourced year: off by two years or more 9% where the founders still run it, 33% where a successor does), so this year may be the present couple's.",
-   "people": []
+   "year": 1996,
+   "how": "stated",
+   "source": "https://beismoshiach.org/articles/jewish-revolution-in-volgograd.html",
+   "confidence": "high",
+   "note": "Beis Moshiach (2 Oct 2013, 'Jewish Revolution in Volgograd'): Rabbi Zalman Yaffe (Yoffe): 'After receiving the Rebbe's bracha, we returned to Russia and arrived in Volgograd in 5756' (1995-96). Was 1998 (therebbesimpact.com). Before: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Jewish Community of Volgograd' gives 1998 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. LOW (Dec 7): its records also have an earlier couple of the same surname there, 'Zalman & Yael Yoffe' (1996): this site's years are often when the present couple came rather than the start (checked on 934 centers with a sourced year: off by two years or more 9% where the founders still run it, 33% where a successor does), so this year may be the present couple's.",
+   "people": [
+    {
+     "name": "Rabbi Zalman Yoffe",
+     "role": "founder",
+     "from": "1996"
+    }
+   ],
+   "hebrewYear": 5756
   },
   "4142233": {
    "name": "Chabad Youth",
@@ -45911,11 +45926,19 @@
    "city": "Dimona",
    "shetach": "israel",
    "year": 1986,
-   "how": "list",
-   "source": "https://therebbesimpact.com/",
-   "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad of Dimona' gives 1986 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
-   "people": []
+   "how": "stated",
+   "source": "https://beismoshiach.org/articles/and-i-return-in-peace-to-my-fathers-house-770.html",
+   "confidence": "high",
+   "note": "Beis Moshiach (18 Sep 2014, '“And I Return in Peace to My Father’s House” – 770'): the shliach in Dimona, R' Yisroel Gliss (Gellis): 'I married, and I went on shlichus to Dimona in Av 5746' (Aug 1986). Agrees with therebbesimpact.com (1986). Before: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad of Dimona' gives 1986 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "people": [
+    {
+     "name": "Rabbi Yisroel Gellis",
+     "role": "founder",
+     "from": "1986"
+    }
+   ],
+   "hebrewYear": 5746,
+   "date": "1986-08"
   },
   "118065": {
    "name": "Chabad of Holon",
@@ -46252,11 +46275,13 @@
    "city": "Safed",
    "shetach": "israel",
    "year": 1973,
-   "how": "list",
-   "source": "https://therebbesimpact.com/",
-   "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Kolel Avreichim - Tzemach tzedek' gives 1973 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
-   "people": []
+   "how": "stated",
+   "source": "https://beismoshiach.org/articles/the-six-stolen-sifrei-torah-were-returned.html",
+   "confidence": "high",
+   "note": "Beis Moshiach (22 May 2012, 'The Six Stolen Sifrei Torah Were Returned'): 'On Rosh Chodesh Elul of that year, 5733, the first Chabad kollel opened with the shluchim who went to Tzfas', first in the Ari shul, moving to the Tzemach Tzedek shul once it was renovated (Aug 1973). Agrees with therebbesimpact.com (1973). Before: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Kolel Avreichim - Tzemach tzedek' gives 1973 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "people": [],
+   "hebrewYear": 5733,
+   "date": "1973-08"
   },
   "164454": {
    "name": "Jewish Community of Chernovtzy",
@@ -47301,11 +47326,19 @@
    "city": "Beit Shemesh",
    "shetach": "israel",
    "year": 1987,
-   "how": "list",
-   "source": "https://therebbesimpact.com/",
-   "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad of Beit Shemesh' gives 1987 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
-   "people": []
+   "how": "stated",
+   "source": "https://beismoshiach.org/articles/the-extraordinary-growth-of-chabad-in-beit-shemesh.html",
+   "confidence": "high",
+   "note": "Beis Moshiach (5 Nov 2013, 'The Extraordinary Growth of Chabad in Beit Shemesh'): R' Eliezer Weiner: after half a year of work there from outside, 'we moved in for Simchas Torah 5748' (Oct 1987). Agrees with therebbesimpact.com (1987). Before: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad of Beit Shemesh' gives 1987 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "people": [
+    {
+     "name": "Rabbi Eliezer Weiner",
+     "role": "founder",
+     "from": "1987"
+    }
+   ],
+   "hebrewYear": 5748,
+   "date": "1987-10"
   },
   "118041": {
    "name": "Chabad of Bnei Brak",
@@ -47989,7 +48022,7 @@
    "how": "list",
    "source": "https://therebbesimpact.com/",
    "confidence": "low",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad Rishon Leziyon' gives 1987 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. LOW (Dec 7): its records also have an earlier couple of the same surname there, 'Menachem Mendel & Rochel Bayla Gluckowsky' (1976): this site's years are often when the present couple came rather than the start (checked on 934 centers with a sourced year: off by two years or more 9% where the founders still run it, 33% where a successor does), so this year may be the present couple's.",
+   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad Rishon Leziyon' gives 1987 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. LOW (Dec 7): its records also have an earlier couple of the same surname there, 'Menachem Mendel & Rochel Bayla Gluckowsky' (1976): this site's years are often when the present couple came rather than the start (checked on 934 centers with a sourced year: off by two years or more 9% where the founders still run it, 33% where a successor does), so this year may be the present couple's. Also Beis Moshiach (2 Mar 2015, 'A Single Soldier Can’t Do It Alone'): R' Yitzchok Gruzman 'has been in Rishon L'Tziyon for 26 years' (Mar 2015: about 1989, two years after therebbesimpact.com's 1987; year unchanged).",
    "people": []
   },
   "118157": {
@@ -48253,7 +48286,7 @@
    "how": "list",
    "source": "https://therebbesimpact.com/",
    "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad of Beit Dagan' gives 1986 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad of Beit Dagan' gives 1986 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. Also Beis Moshiach (14 Dec 2012, 'From Middle America to Shlichus in Central Israel'): the Grumachs ('R' Shmulik'): 'In 5761/2001, we moved to Beit Dagan', after years of his working in the yishuv from Kfar Chabad, so 2001 is the move, not the start; year unchanged.",
    "people": []
   },
   "118263": {
@@ -48672,11 +48705,18 @@
    "city": "Kaliningrad",
    "shetach": "russia",
    "year": 1998,
-   "how": "list",
-   "source": "https://therebbesimpact.com/",
-   "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Jewish Community of Kaliningrad' gives 1998 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
-   "people": []
+   "how": "stated",
+   "source": "https://beismoshiach.org/articles/russian-jewish-revival-in-the-center-of-german-enlightenment.html",
+   "confidence": "high",
+   "note": "Beis Moshiach (9 Dec 2013, 'Russian Jewish Revival in the Center of German Enlightenment'): '5758/1998 is when the Shvedik couple arrived in Kaliningrad'. Agrees with therebbesimpact.com (1998). Before: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Jewish Community of Kaliningrad' gives 1998 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "people": [
+    {
+     "name": "Rabbi David Shvedik",
+     "role": "founder",
+     "from": "1998"
+    }
+   ],
+   "hebrewYear": 5758
   },
   "118467": {
    "name": "Beth Loubavitch of Neuilly",
@@ -51125,12 +51165,24 @@
    "name": "Chabad of Yiwu",
    "city": "Yiwu",
    "shetach": "china",
-   "year": 2002,
-   "how": "list",
-   "source": "https://therebbesimpact.com/",
+   "year": 2007,
+   "how": "stated",
+   "source": "https://beismoshiach.org/articles/marketing-judaism-in-the-biggest-market-in-the-world.html",
    "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad of Yiwu' gives 2002 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
-   "people": []
+   "note": "Beis Moshiach (9 Oct 2013, 'Marketing Judaism in the Biggest Market in the World'): after half a year in Guangzhou, Yossi and Chani Goldstein met 'all the Jews who live in the city, twenty in all. A month later, in Elul, exactly six years ago, we moved there' (Elul 5767, Aug-Sep 2007). Medium: the article doesn't say 'first', but the community started from those twenty. Was 2002 (therebbesimpact.com). Before: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad of Yiwu' gives 2002 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "people": [
+    {
+     "name": "Rabbi Yossi Goldstein",
+     "role": "founder",
+     "from": "2007"
+    },
+    {
+     "name": "Rabbi Shalom Duber Vaisfiche",
+     "role": "director"
+    }
+   ],
+   "hebrewYear": 5767,
+   "date": "2007-08"
   },
   "765993": {
    "name": "Chabad of Nahalal",
@@ -56889,8 +56941,8 @@
    "hebrewYear": 5747,
    "how": "stated",
    "source": "https://chabadpedia.co.il/wiki/שלמה_זלמן_ברקוביץ'",
-   "confidence": "low",
-   "note": "Chabadpedia (שלמה זלמן ברקוביץ'): in 5747 (1986-87) he received the Rebbe's instruction to go as shliach to the moshava of Rosh Pina (one of several options he raised) and founded the local Chabad community. Low: Chabadpedia alone, no source given. The amutot register has חב\"ד ראש פינה only from 1 Mar 1999.",
+   "confidence": "medium",
+   "note": "Chabadpedia (שלמה זלמן ברקוביץ'): in 5747 (1986-87) he received the Rebbe's instruction to go as shliach to the moshava of Rosh Pina (one of several options he raised) and founded the local Chabad community. Low: Chabadpedia alone, no source given. The amutot register has חב\"ד ראש פינה only from 1 Mar 1999. Also Beis Moshiach (2 Oct 2014, 'By Divine Providence'): 'R' Shlomo Berkowitz went on shlichus over 25 years ago to Rosh Pina' (Oct 2014: before 1989). Fits Chabadpedia's 5747; raised from LOW.",
    "people": [
     {
      "name": "Rabbi Shlomo Zalman Berkowitz",
@@ -56993,19 +57045,20 @@
    "name": "Beit Mashiach Chabad Beer Sheva",
    "city": "Be'er Sheva",
    "shetach": "israel",
-   "year": 1976,
+   "year": 1975,
    "hebrewYear": 5736,
    "how": "stated",
-   "source": "https://chabadpedia.co.il/wiki/%D7%90%D7%91%D7%A8%D7%94%D7%9D_%D7%9E%D7%A0%D7%97%D7%9D_%D7%9B%D7%94%D7%9F",
-   "confidence": "low",
-   "note": "Chabadpedia (אברהם מנחם כהן): he was sent by the Rebbe in Tevet 5736 (Dec 1975 - Jan 1976) to work with the Russian community in Be'er Sheva, the Rebbe's first shliach in the city, and ran the Chabad house in Neighborhood 11 called \"Beit Moshiach\" (died Tevet 5778). The year is when his shlichus began; when the house itself opened is not said. Low: Chabadpedia alone, its sources not read yet.",
+   "source": "https://beismoshiach.org/articles/and-avrohom-went-to-beer-sheva.html",
+   "confidence": "medium",
+   "note": "Beis Moshiach (16 Jan 2018, 'And Avrohom Went to Beer Sheva'): R' Avrohom Cohen, 'the first shliach in the city': 'On 5 Teves 5736, the young couple arrived in Beer Sheva and began their work' (9 Dec 1975). Medium: the Chabadpedia date and this agree. Before: Chabadpedia (אברהם מנחם כהן): he was sent by the Rebbe in Tevet 5736 (Dec 1975 - Jan 1976) to work with the Russian community in Be'er Sheva, the Rebbe's first shliach in the city, and ran the Chabad house in Neighborhood 11 called \"Beit Moshiach\" (died Tevet 5778). The year is when his shlichus began; when the house itself opened is not said. Low: Chabadpedia alone, its sources not read yet.",
    "people": [
     {
      "name": "Rabbi Avrohom Menachem Cohen",
      "role": "founder",
      "from": "1976"
     }
-   ]
+   ],
+   "date": "1975-12"
   },
   "118037": {
    "name": "Chabad of Kfar Biriya",
@@ -57425,7 +57478,7 @@
    "how": "news",
    "source": "https://col.org.il/news/7890",
    "confidence": "high",
-   "note": "COL ('ח\"י שנים לבית-חב\"ד קריית-ארבע-חברון', 18 years of the Chabad house): Rabbi Viktor Atia says the idea of shlichus there came at his engagement in Kiryat Arba and 'יצא לפועל בשנת תשמ\"ו' (came about in 5746, 1985-86). Found by Firecrawl's research agent; the sentence read on the page.",
+   "note": "COL ('ח\"י שנים לבית-חב\"ד קריית-ארבע-חברון', 18 years of the Chabad house): Rabbi Viktor Atia says the idea of shlichus there came at his engagement in Kiryat Arba and 'יצא לפועל בשנת תשמ\"ו' (came about in 5746, 1985-86). Found by Firecrawl's research agent; the sentence read on the page. Also Beis Moshiach (15 Aug 2017, 'Chevron Is Ours'): 'In 5746, he [R' Victor Atia] started his shlichus in Kiryat Arba and Chevron' (agrees).",
    "people": [
     {
      "name": "Rabbi Viktor Atia",
@@ -57442,7 +57495,7 @@
    "how": "stated",
    "source": "https://www.chabadhebron.com/about",
    "confidence": "high",
-   "note": "Its own site (About): 'In 2002, Rabbi Danny and Batsheva Cohen ... joined the team, officially establishing a Chabad branch within the city limits of Hebron'. (Chabad of Kiryat Arba-Hebron, the Atias, is from 1986.)",
+   "note": "Its own site (About): 'In 2002, Rabbi Danny and Batsheva Cohen ... joined the team, officially establishing a Chabad branch within the city limits of Hebron'. (Chabad of Kiryat Arba-Hebron, the Atias, is from 1986.) Also Beis Moshiach (15 Aug 2017, 'Chevron Is Ours'): R' Victor Atia '17 years ago ... brought shliach, R' Danny Cohen to Chevron' (Aug 2017: about 2000, two years before the site's 'officially establishing' in 2002; year unchanged).",
    "people": [
     {
      "name": "Rabbi Danny Cohen",
@@ -58193,6 +58246,139 @@
      "from": "2013"
     }
    ]
+  },
+  "1330598": {
+   "note": "Beis Moshiach (13 Oct 2015, 'The Sound of Torah in Beer Sheva'): 'The Chabad yeshiva in Beer Sheva was founded in 5762' ('Thirteen years ago, in 5762, R' Kalifa wanted to do more ... opening a yeshiva').",
+   "source": "https://beismoshiach.org/articles/the-sound-of-torah-in-beer-sheva.html",
+   "name": "Yeshivas Chabad Beer Sheva",
+   "city": "Be'er Sheva",
+   "shetach": "israel",
+   "year": 2002,
+   "hebrewYear": 5762,
+   "how": "stated",
+   "confidence": "high",
+   "people": [
+    {
+     "name": "Rabbi Yirmiyahu Kalifa",
+     "role": "founder",
+     "from": "2002"
+    }
+   ]
+  },
+  "118060": {
+   "note": "Beis Moshiach (17 Oct 2017, 'Erroneous Citation'): the shliach of Hertzliya, Rabbi Yisroel Halperin (Alperin): 'We came here to Hertzliya on the Rebbe's shlichus 33 years ago' (Oct 2017, so about 1984).",
+   "source": "https://beismoshiach.org/articles/erroneous-citation.html",
+   "name": "Chabad of Herzliya",
+   "city": "Herzliya",
+   "shetach": "israel",
+   "year": 1984,
+   "how": "anniversary",
+   "confidence": "medium",
+   "people": [
+    {
+     "name": "Rabbi Yisroel Halperin",
+     "role": "founder",
+     "from": "1984"
+    }
+   ]
+  },
+  "118162": {
+   "note": "Beis Moshiach (22 Jun 2016, 'The Chassidic Revolution'): 'Rav Motti [Mordechai Gal], a baal t'shuva sent by the Rebbe himself to become the head shliach to Ramat Gan 33 years ago' (June 2016, so about 1983).",
+   "source": "https://beismoshiach.org/articles/the-chassidic-revolution.html",
+   "name": "Chabad of Ramat Gan",
+   "city": "Ramat Gan",
+   "shetach": "israel",
+   "year": 1983,
+   "how": "anniversary",
+   "confidence": "medium",
+   "people": [
+    {
+     "name": "Rabbi Mordechai Gal",
+     "role": "founder",
+     "from": "1983"
+    }
+   ]
+  },
+  "119334": {
+   "note": "Beis Moshiach (6 Feb 2014, 'The Youthful Elderly Chassid'): R' Peles 'founded Yeshivas Achei T'mimim in Rishon L'Tziyon. Then he began building Yeshivas Tomchei T'mimim in Kiryat Gat (in 5719)' (1958-59). Medium: when building began, not the opening.",
+   "source": "https://beismoshiach.org/articles/the-youthful-elderly-chassid.html",
+   "name": "Yeshivat Tomchei Tmimim",
+   "city": "Kiryat Gat",
+   "shetach": "israel",
+   "year": 1959,
+   "hebrewYear": 5719,
+   "how": "stated",
+   "confidence": "medium"
+  },
+  "119042": {
+   "note": "Beis Moshiach (29 Jul 2015, 'The Chassid Who Battled and Emerged Victorious'): 'About thirty-five years ago, he [R' Yaakov Noach Strasberg] started the Chabad shul in Mattersdorf in Yerushalayim together with R' Eliezer Perlstein' (July 2015, so about 1980). Low: 'about'.",
+   "source": "https://beismoshiach.org/articles/the-chassid-who-battled-and-emerged-victorious.html",
+   "name": "Chabad Synagogue Kiryat Matersdorf",
+   "city": "Jerusalem",
+   "shetach": "israel",
+   "year": 1980,
+   "how": "anniversary",
+   "confidence": "low"
+  },
+  "4936718": {
+   "note": "Beis Moshiach (31 Oct 2019, 'Chabad Empire in Kazakhstan'): R' Yeshaya Cohen: 'We arrived in Alma Ata exactly fifty years after the passing of R' Levi Yitzchok [20 Av 5704], so Av 5754 (Aug 1994); 'This year marks twenty-five years of \"open\" activity' (Oct 2019).",
+   "source": "https://beismoshiach.org/articles/chabad-empire-in-kazakhstan.html",
+   "name": "Jewish Center Chabad Lubavitch",
+   "city": "Almaty",
+   "shetach": "kazakhstan",
+   "year": 1994,
+   "hebrewYear": 5754,
+   "date": "1994-08",
+   "how": "stated",
+   "confidence": "high",
+   "people": [
+    {
+     "name": "Rabbi Yeshaya Elazar Cohen",
+     "role": "founder",
+     "from": "1994"
+    }
+   ]
+  },
+  "extra-us-cincinnati-yeshiva-gedolah": {
+   "note": "Beis Moshiach (1 Aug 2018, 'The Rebbetzin gently promised the bachur: “I WILL SPEAK WITH MY HUSBAND”'): on the yeshivos of T'mimim shluchim: 'In 5737, two more yeshivos were opened, one in Caracas, Venezuela and one in Cincinnati, Ohio' (1976-77).",
+   "source": "https://beismoshiach.org/articles/the-rebbetzin-gently-promised-the-bachur-i-will-speak-with-m.html",
+   "name": "Yeshiva Gedolah Lubavitch Cincinnati",
+   "city": "Cincinnati, OH",
+   "shetach": "southern-ohio",
+   "year": 1977,
+   "hebrewYear": 5737,
+   "how": "stated",
+   "confidence": "high"
+  },
+  "extra-india-kasol": {
+   "note": "Beis Moshiach (20 Mar 2016, 'Seasonal Shluchim'): 'R' Danny and his wife Rivka Hila Winderbaum arrived here in 5764 and opened a Chabad House' (2003-04; a 2018 piece speaks of 'his 15 years on shlichus in Kasol').",
+   "source": "https://beismoshiach.org/articles/seasonal-shluchim.html",
+   "name": "Chabad Kasol",
+   "city": "Kasol",
+   "shetach": "india",
+   "year": 2004,
+   "hebrewYear": 5764,
+   "how": "stated",
+   "confidence": "high",
+   "people": [
+    {
+     "name": "Rabbi Danny Winderbaum",
+     "role": "founder",
+     "from": "2004"
+    }
+   ]
+  },
+  "427615": {
+   "note": "Beis Moshiach (2 Aug 2016, 'The Rebbe’s Covert Operative'): after R' Mendel Futerfas's visit in Tishrei 5735, R' Uri (Gross) opened a school in two rooms of his home: 'Only a few days later, the school was up and running ... four students'; 'In Tishrei 5736, a formal school was opened and today it operates proudly in Amsterdam' (so autumn 1974; the formal school 1975).",
+   "source": "https://beismoshiach.org/articles/the-rebbes-covert-operative.html",
+   "name": "Cheider School Amsterdam",
+   "city": "Amsterdam",
+   "shetach": "netherlands",
+   "year": 1974,
+   "hebrewYear": 5735,
+   "date": "1974-10",
+   "how": "stated",
+   "confidence": "high"
   }
  }
 }
