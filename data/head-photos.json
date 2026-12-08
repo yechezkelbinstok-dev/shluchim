@@ -795,18 +795,15 @@
    "id": "france",
    "head": "Mendy Azimov",
    "file": "img/heads/france.jpg",
-   "page": "https://hassidout.org/le-rav-mendel-azimov-directeur-du-beth-loubavitch-au-palais-de-lelysee-dans-le-cadre-du-80e-anniversaire-du-crif/",
-   "image": "https://hassidout.org/wp-content/uploads/2024/03/000045645648678985456-1080x675.jpg",
-   "note": "Mar 2024, at the Élysée Palace for the CRIF's 80th anniversary (hassidout.org), beside President Macron: cropped to him, a man behind his shoulder painted out. The old one (2021) showed his beard still black; his 2026 videos show it grey like here",
+   "page": "https://media.col.org.il/files/",
+   "image": "owner's screenshot (Dec 8 2026) of a photo on media.col.org.il (COL, Chabad Online)",
+   "note": "chosen by the owner, Dec 8 2026 ('New pfp for azimov'): his phone screenshot of a COL (col.org.il) photo, the phone bars cut off; grey beard, black hat. Replaces the Mar 2024 Elysee photo (work/head-photos/candidates/eu/france/c2.jpg)",
    "crop": {
-    "cx": 0.407,
-    "cy": 0.225,
-    "side": 0.34
+    "cx": 0.5,
+    "cy": 0.37,
+    "side": 0.55
    },
-   "edit": "--fill 512,168,575,265",
-   "keep": true,
-   "studio": true,
-   "source": "work/head-photos/candidates/eu/france/c2.jpg"
+   "source": "work/head-photos/candidates/eu/france/c3.jpg"
   },
   {
    "id": "germany",
