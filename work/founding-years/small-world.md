@@ -11,7 +11,11 @@ included.
 - Every listing gets an entry.
 - An extra dot gets one only when a source dates or bounds it.
 
-## Result: 134 entries
+## Result
+
+34 got a real year (19 high, 15 medium) and 4 got a range. The other 96 entries have no year: 36 by-2004, 21 batch and
+39 fallback. They are kept in the data, but they are not progress (owner, Dec 8: "very much a nothing burger"). That
+makes 134 entries in all.
 
 **19 high:**
 - Martinique 2010
@@ -141,7 +145,9 @@ went from 161 to 28 (9 extra dots, the rest mikvaot).
 
 ## Next
 
-- Read the Caribbean story's years into the other Caribbean listings, and Chabadpedia for:
+- Done in batch cb-01 (`small-world/cb01.py`): the Caribbean story is now the source for Puerto Rico, and it raised
+  the Virgin Islands, the Dominican Republic, St. Maarten, Aruba and Grenada to high.
+- Read Chabadpedia for:
   - Rosenfeld (Zurich)
   - Gordon (Tasmania), and who ran it before 2011
   - Rozenberg (Guangzhou)

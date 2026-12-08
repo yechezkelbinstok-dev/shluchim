@@ -20,12 +20,29 @@ site's picture), don't keep retrying with curl (the classifier also blocks that 
 
 **No deploy checks after research pushes (owner, Dec 8: "I don't want you to be checking every time now. Page deploying ... I don't want that to become a new step of the research").** Push and report; don't poll GitHub Actions or Pages.
 
+**By-2004 and batch are not progress (owner, Dec 8):**
+- The owner's words: "by 2004 is honestly so stupid and so nonsensical. And I think the same is true of batches ... They
+  should be there in the data, but they're very much a nothing burger ... When you say, I've dated X amount, why are you
+  even including those? You can tell me them ... but you're acting as if it's anything."
+- Keep `by2004`, `batch` and `fallback` entries in the data. A by-2004 entry only says where to look: before 2004.
+- In every update, the count of what was dated is the listings that got a real year (high/medium/low). Mention by-2004,
+  batch and fallback separately, as "still no year", never as done.
+- The research map already shades by the share with a year only.
+
 ## ▶ Dec 8 (latest): the small territories, batch sm-01 (notes work/founding-years/small-world.md)
 - **Owner, Dec 8:** "go through all the small territories that have low research ... get some of the small hitters out
   of the way".
 - **Worklist:** `work/founding-years/small-world/list.json`, 143 dots with no entry in the small shetachim/countries
   (121 chabad.org listings, 22 extra dots).
-- **Applied:** 134 entries.
+- **Dated:** 34 listings and extra dots got a real year (19 high, 15 medium), and 4 got a range.
+- **Still no year** (kept in the data, not progress): 36 by-2004, 21 batch, 39 fallback.
+- **Caribbean batch cb-01 (owner: "The 2014 one is good. Why don't you use it?"):**
+  - Chabad.org's May 2014 Caribbean story (2598706) is now the source for Puerto Rico 1999 (stays medium).
+  - It raised five years to HIGH: Virgin Islands 2005, Dominican Republic 2008 and St. Maarten 2009 (each backed by a
+    listing of the same year and an earlier source), and Aruba (Dec 2013) and Grenada 2013 (written within months).
+  - It disagrees on Cancun: it says 2006, against the report of the time, 2007, which stays. Noted only.
+  - It agrees on Playa del Carmen 2010. Noted only.
+- **sm-01 entries in all:** 134.
   - 19 high, 15 medium, 4 range (years in the notes file).
   - 36 by2004 (Morocco's 14 branches, Tashkent's 7 departments, Riga, Kishinev, Bangkok, Geneva, Budapest's Chevra
     Shas, Tasmania, Zurich).
