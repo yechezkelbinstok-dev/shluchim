@@ -34,6 +34,9 @@ site's picture), don't keep retrying with curl (the classifier also blocks that 
   high 19, medium 47, low 5, none 84). Firecrawl: about 530 credits (3 agent runs); FEOR and the rest were free.
   Batch ru-03 researched the 70 still without a year: 19 dated, 1 range, 2 Novosibirsk schools corrected to 2001;
   51 left (26 batch, 11 by2004, 7 fallback, 5 range, 2 open). See russia.md.
+  **Batch ru-04 (Dec 8, this session): Lechaim's archive** (FJC's monthly, lechaim.ru/ARHIV 1999-2014, free, curl;
+  tools in work/founding-years/lechaim/): Khabarovsk school 2000 HIGH, Novosibirsk lyceum back to 2000 HIGH, St.
+  Petersburg yeshiva 1992 medium; see russia.md. Next: the same tool on Ukraine and the rest of the FSU.
   Batch ru-02 checked the years from the Rebbe's Impact against FEOR: Ufa 1999 and Samara 1997 to HIGH, notes on 10.
 - **Owner, Dec 8: "stop calling it merkoz it's the Rebbe's impact".** Call therebbesimpact.com's years "the Rebbe's
   Impact" when talking to him and in new notes (older notes keep their "from Merkos L'Inyonei Chinuch's records").
