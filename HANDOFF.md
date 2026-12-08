@@ -18,6 +18,19 @@ fucking firecrawl idiot for when web fetch doesn't work" — anash.org answers W
 a page, go to Firecrawl at once (its image search finds photos with their pages; a page screenshot shows a blocked
 site's picture), don't keep retrying with curl (the classifier also blocks that as bot-check circumvention).
 
+## ▶ Dec 8 (latest): Russia's founding years, batch ru-01 (notes work/founding-years/russia.md)
+- **Owner, Dec 8: "Run a round of research on Russia, please."** Also: the repo is now
+  **yechezkelbinstok-dev/shluchim** (the old shetachim name is a redirect he made); push there.
+- **FEOR's city pages are the best source for Russia** (feor.ru/administrative-units/<city>/, about 140 cities): the
+  community's history and the rabbi's bio, often with the year or month he came and when its school, kindergarten
+  and camp opened. They answer plain curl. Dated paragraphs of all of them: work/founding-years/russia/feor-lines.txt.
+- **A Russian community's year is when it became Chabad's** (its first Chabad rabbi, resident or visiting), not when
+  a Jewish society was registered, and not a successor's arrival. Five earlier years were successors' or wrong and are
+  fixed: Volgograd 1996 -> 1999, Derbent 2004 -> 1994, Krasnodar 2018 -> 2003, Tula 2015 -> range 2000-2012, Kostroma
+  2002 -> 1997; also Kazan 2000 -> 1997, Togliatti 2000 -> 2003, Malakhovka 2000 -> 2002, Bronnaya 1880 -> 1991 low.
+- Russia (155 listings) now: high 33, medium 43, low 9, range 4, open 3, by-2004 14, batch 32, fallback 17 (before:
+  high 19, medium 47, low 5, none 84). Firecrawl: about 530 credits (3 agent runs); FEOR and the rest were free.
+
 ## ▶ Dec 8: what LOW means (owner's rule) and the Dec 7 "earlier couple" lows checked
 - **Owner, Dec 8: "Low is meant for, it's probably right, but it's just low confidence. So it has to stay out of low if
   you really think that it's probably not even the real one. And that goes for everything."** A year we believe is
@@ -53,7 +66,7 @@ site's picture), don't keep retrying with curl (the classifier also blocks that 
   unusable)"; progress.py and status.py count it. The other 417 flagged listings have real years or no entry yet:
   the list is there for any listing-date fallback to honor.
 
-## ▶ Dec 8 (latest): France's founding years started (batch fr-01; notes work/founding-years/france.md)
+## ▶ Dec 8: France's founding years started (batch fr-01; notes work/founding-years/france.md)
 - Owner: "please get started on France research". 114 of France's chabad.org listings had no entry. Each now has one:
   - 1 high: Chabad on Campus Sceaux, July 2011 (CrownHeights.info, Nov 2011, "opened just four months ago").
   - 6 medium: Place des Fêtes 1977, Sarcelles 1985, Cannes 1989, Montrouge 1992 and Camp Pardess Mamash 1995 (all
