@@ -18,7 +18,25 @@ fucking firecrawl idiot for when web fetch doesn't work" — anash.org answers W
 a page, go to Firecrawl at once (its image search finds photos with their pages; a page screenshot shows a blocked
 site's picture), don't keep retrying with curl (the classifier also blocks that as bot-check circumvention).
 
-## ▶ Dec 8 (latest): "Listed by 2004 only" is its own category; France started
+## ▶ Dec 8 (latest): France's founding years started (batch fr-01; notes work/founding-years/france.md)
+- Owner: "please get started on France research". 114 of France's chabad.org listings had no entry. Each now has one:
+  - 1 high: Chabad on Campus Sceaux, July 2011 (CrownHeights.info, Nov 2011, "opened just four months ago").
+  - 6 medium: Place des Fêtes 1977, Sarcelles 1985, Cannes 1989, Montrouge 1992 and Camp Pardess Mamash 1995 (all
+    from Chabadpedia biographies), and Marseille 1979 (COLlive, "30 years ago").
+  - 1 low: Paris 16, 1993.
+  - 13 range: Grenoble by 1978, Strasbourg by 1985, Fontenay by 1986, Lille by 1989, Beth Haya Mouchka by 1989, and
+    others bounded below by a shliach's arrival.
+  - 25 by2004.
+  - 68 fallback (later listings, no source yet).
+- France now: high 9 of 296 listings, 153 listings without a year (60 fallback, 23 by-2004 only, 12 range, and the
+  extra dots that have no chabad.org listing date).
+- What worked: **Chabadpedia** biographies (category שלוחים בצרפת, about 40 people) through Firecrawl, with
+  percent-encoded URLs; the site's database sometimes fails with a 500, and a later retry with `maxAge: 0` works.
+  Also hassidout.org (French Chabad news, "Il y a 40 ans" posts), COLlive and chabad.org news through Firecrawl, and
+  CrownHeights.info with plain curl. Most own sites refuse curl.
+- Next: the Chabadpedia articles not yet read (listed in france.md), then the 128 Merkos-only years (80 medium, 48 low).
+
+## ▶ Dec 8: "Listed by 2004 only" is its own category
 - **Owner, Dec 8: "by 2004 for the listing situation is never, ever, ever, ever, ever considered enough to be finalized.
   Ever. It's not even low" / "the by 2004 should be its own category".** Confidence `by2004` (no year, `by: 2004`,
   `after` kept where there was one): the only bound is chabad.org listing it in 2004 (its first online directory went up

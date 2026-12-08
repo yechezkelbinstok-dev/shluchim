@@ -1,0 +1,1478 @@
+{
+ "117843": {
+  "name": "Beth Loubavitch Place Des Fetes",
+  "city": "Paris",
+  "shetach": "france",
+  "year": 1977,
+  "how": "stated",
+  "source": "https://chabadpedia.co.il/wiki/%D7%91%D7%A0%D7%99%D7%9E%D7%99%D7%9F_%D7%9E%D7%A8%D7%92%D7%99",
+  "confidence": "medium",
+  "note": "Chabadpedia (the Chabad wiki encyclopedia), the article on Rabbi Binyomin Mergui (read Dec 8 through Firecrawl, the quote checked on the page): after his match in Tammuz 5736 he settled at the Place des Fêtes (Paris 19); 'בתשרי תשל\"ח נסע לרבי וביקש ברכה להקמת בית הכנסת ובית חב\"ד, ובברכת הרבי הקים בחודש חשוון את בית הכנסת' (in Tishrei 5738 he went to the Rebbe and asked a blessing to set up the synagogue and Chabad house, and with the Rebbe's blessing he set up the synagogue in the month of Cheshvan), i.e. Cheshvan 5738, October-November 1977. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. MEDIUM (one secondary source, a wiki biography, with a month).",
+  "hebrewYear": 5738,
+  "season": "fall",
+  "people": [
+   {
+    "name": "Rabbi Binyomin Mergui",
+    "role": "founder",
+    "from": "1977"
+   }
+  ]
+ },
+ "117849": {
+  "name": "Beth Habad Loubavitch Sarcelles",
+  "city": "Sarcelles",
+  "shetach": "france",
+  "year": 1985,
+  "how": "stated",
+  "source": "https://chabadpedia.co.il/wiki/%D7%99%D7%A2%D7%A7%D7%91_%D7%91%D7%99%D7%98%D7%95%D7%9F",
+  "confidence": "medium",
+  "note": "Chabadpedia (the Chabad wiki encyclopedia), the article on Rabbi Yaakov Bitton (read Dec 8 through Firecrawl, the quote checked on the page): 'וב ל\"ג בעומר תשמ\"ה החל לפעול כשליח הרבי בסרסל שבפרברי פאריז, למסד את הפעילות שהחל במקום השליח הרב שמואל אזימוב' (on Lag BaOmer 5745 he began working as the Rebbe's emissary in Sarcelles, in the Paris suburbs, to put on a firm footing the activity that the emissary Rabbi Shmuel Azimov had begun there), i.e. 9 May 1985; some activity by Rabbi Azimov came before, with no date. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. MEDIUM (one secondary source, a wiki biography, with a day).",
+  "hebrewYear": 5745,
+  "date": "1985-05",
+  "people": [
+   {
+    "name": "Rabbi Yaakov Bitton",
+    "role": "founder",
+    "from": "1985"
+   }
+  ]
+ },
+ "117832": {
+  "name": "Chabad Lubavitch of Cannes",
+  "city": "Cannes",
+  "shetach": "france",
+  "year": 1989,
+  "how": "stated",
+  "source": "https://chabadpedia.co.il/wiki/%D7%99%D7%94%D7%95%D7%93%D7%94_%D7%9C%D7%99%D7%99%D7%91_%D7%9E%D7%98%D7%95%D7%A1%D7%95%D7%91",
+  "confidence": "medium",
+  "note": "Chabadpedia (the Chabad wiki encyclopedia), the article on Rabbi Yehuda Leib Matusof (read Dec 8 through Firecrawl, the quote checked on the page): 'בשנת תשמ\"ט עבר בהוראת הרבי לעיר קאן והקים בית חב\"ד מפואר ובית ספר' (in 5749 he moved to Cannes on the Rebbe's instruction and set up a splendid Chabad house and a school); 5749 is Sept 1988 to Sept 1989. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. MEDIUM (one secondary source, a wiki biography).",
+  "hebrewYear": 5749,
+  "people": [
+   {
+    "name": "Rabbi Yehuda Leib Matusof",
+    "role": "founder",
+    "from": "1989"
+   }
+  ]
+ },
+ "117990": {
+  "name": "Beth Loubavitch Montrouge",
+  "city": "Montrouge",
+  "shetach": "france",
+  "year": 1992,
+  "how": "stated",
+  "source": "https://chabadpedia.co.il/wiki/%D7%93%D7%95%D7%93_%D7%9E%D7%99%D7%9E%D7%95%D7%9F",
+  "confidence": "medium",
+  "note": "Chabadpedia (the Chabad wiki encyclopedia), the article on Rabbi David Mimoun (read Dec 8 through Firecrawl, the quote checked on the page): 'בשנת תשנ\"ב יצא בשליחותו של הרבי עצמו לעיר מונרוז'' (in 5752 he went out on the Rebbe's own mission to the town of Montrouge); before that he was in Strasbourg from 5748. 5752 is Sept 1991 to Sept 1992. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. MEDIUM (one secondary source, a wiki biography).",
+  "hebrewYear": 5752,
+  "people": [
+   {
+    "name": "Rabbi David Mimoun",
+    "role": "founder",
+    "from": "1992"
+   }
+  ]
+ },
+ "118360": {
+  "name": "Beth Loubavitch Paris 16",
+  "city": "Paris",
+  "shetach": "france",
+  "year": 1993,
+  "how": "stated",
+  "source": "https://chabadpedia.co.il/wiki/%D7%9E%D7%A0%D7%97%D7%9D_%D7%9E%D7%A2%D7%A0%D7%93%D7%9C_%D7%90%D7%96%D7%99%D7%9E%D7%95%D7%91",
+  "confidence": "low",
+  "note": "Chabadpedia (the Chabad wiki encyclopedia), the article on Rabbi Menachem Mendel Azimov (read Dec 8 through Firecrawl, the quote checked on the page): 'בשנת תשנ\"ג נישא ... ומייד לאחר מכן יצא לפעול בשליחות הרבי והצטרף לשלוחי הרבי בפריז ברובע ה-16' (in 5753 he married ... and right after went out on the Rebbe's mission and joined the Rebbe's emissaries in Paris in the 16th arrondissement). 'Joined' may mean the 16th already had emissaries, so this dates him, not surely the house. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. LOW (one secondary source, and it is not clear the house began with him).",
+  "hebrewYear": 5753,
+  "people": [
+   {
+    "name": "Rabbi Mendel Azimov",
+    "role": "director",
+    "from": "1993"
+   }
+  ]
+ },
+ "120226": {
+  "name": "Camp Pardess Mamash",
+  "city": "Toulouse",
+  "shetach": "france",
+  "year": 1995,
+  "how": "stated",
+  "source": "https://chabadpedia.co.il/wiki/%D7%99%D7%95%D7%A1%D7%A3_%D7%99%D7%A6%D7%97%D7%A7_%D7%9E%D7%98%D7%95%D7%A1%D7%95%D7%91",
+  "confidence": "medium",
+  "note": "Chabadpedia (the Chabad wiki encyclopedia), the article on Rabbi Yosef Yitzchak Matusof (read Dec 8 through Firecrawl, the quote checked on the page), who came to Toulouse in Nissan 5735 (spring 1975) and runs Jeunesse Lubavitch - Beth Habad Toulouse (117851, dated 1975). It says: 'בשנת תשנ\"ה הקים חתנו קעמפ לבנים שנקרא ... \"פרדס ממ\"ש\"' (in 5755 his son-in-law set up a boys' camp called ... 'Pardess Mamash'); a summer camp of 5755 is summer 1995. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. MEDIUM (one secondary source, a wiki biography).",
+  "hebrewYear": 5755,
+  "season": "summer",
+  "people": []
+ },
+ "117839": {
+  "name": "Beth Habad of Marseille",
+  "city": "Marseille",
+  "shetach": "france",
+  "year": 1979,
+  "how": "anniversary",
+  "source": "https://collive.com/french-award-chabad-chaplain/",
+  "confidence": "medium",
+  "note": "COLlive, 18 Oct 2009 (read Dec 8 through Firecrawl, the quote checked on the page), on the award to Rabbi Yosef Yitzchak Labkowski: 'Labkowski and his wife arrived 30 years ago to the 2nd most populous French city', so about 1979. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. MEDIUM (counted back from a report).",
+  "people": [
+   {
+    "name": "Rabbi Yosef Y. Labkowski",
+    "role": "founder",
+    "from": "1979"
+   }
+  ]
+ },
+ "117836": {
+  "name": "Beth Habad de Grenoble",
+  "city": "Grenoble",
+  "shetach": "france",
+  "year": null,
+  "how": "range",
+  "source": "https://hassidout.org/en-images-il-y-a-40-ans-le-beth-habad-de-grenoble-alpes-dirige-par-le-rav-yhia-lahiany-et-son-epouse/",
+  "confidence": "range",
+  "note": "No start year found. hassidout.org (French Chabad news), 20 July 2018 (read Dec 8 through Firecrawl, the quote checked on the page): 'EN IMAGES. Il y a 40 ans, le \"Beth Habad de Grenoble & Alpes\" dirigé par le Rav Yhia Lahiany et son épouse' (photos of the Beth Habad 40 years ago), so it was running by about 1978. Chabad.org News, July 2025 (https://www.chabad.org/news/article_cdo/aid/6971031/jewish/Remaining-Grateful-in-Grenoble-Even-After-Antisemitic-Firebomb-Destroyed-Rabbis-Home.htm) (read Dec 8 through Firecrawl, the quote checked on the page): 'Rabbi Yichya and Batsheva Lahiany—Chabad-Lubavitch emissaries in Grenoble, France, for more than 40 years'. No start year. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then.",
+  "by": 1978,
+  "people": [
+   {
+    "name": "Rabbi Yhia Lahiany",
+    "role": "founder"
+   },
+   {
+    "name": "Batsheva Lahiany",
+    "role": "founder"
+   }
+  ]
+ },
+ "117850": {
+  "name": "Beth Habad Strasbourg",
+  "city": "Strasbourg",
+  "shetach": "france",
+  "year": null,
+  "how": "range",
+  "source": "https://www.charidy.com/Jls2025/Simhachalom",
+  "confidence": "range",
+  "note": "No start year found. Its Charidy campaign of Sept 2025 (read Dec 8 through Firecrawl, the quote checked on the page): 'Depuis plus de 40 ans, la Jeunesse Loubavitch Strasbourg et ses structures éducatives portent haut la flamme de la transmission juive.' (for more than 40 years), so by about 1985. Chabadpedia's article on Rabbi David Mimoun has him in Strasbourg from 5748 (1987-88). Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then.",
+  "by": 1985,
+  "people": []
+ },
+ "117835": {
+  "name": "Beth Menahem",
+  "city": "Fontenay-Sous-Bois",
+  "shetach": "france",
+  "year": null,
+  "how": "range",
+  "source": "https://beth-menahem.fr/",
+  "confidence": "range",
+  "note": "No start year found. Its own site (2026, enrolment for 2026-2027 open) (read Dec 8 through Firecrawl, the quote checked on the page): 'Fondée il y a plus de 40 ans par le Dr Daniel Danan et Mme Betty Danan, sous l'impulsion du Rav Azimov du Beth Loubavitch, Chalia'h du Rabbi de Fontenay-sous-Bois, notre école n'a cessé de grandir.' (founded more than 40 years ago), so by about 1986. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then.",
+  "by": 1986,
+  "people": [
+   {
+    "name": "Dr. Daniel Danan",
+    "role": "founder"
+   },
+   {
+    "name": "Betty Danan",
+    "role": "founder"
+   }
+  ]
+ },
+ "117837": {
+  "name": "Beth Habad & Communauté Juive de Lille",
+  "city": "Lille",
+  "shetach": "france",
+  "year": null,
+  "how": "range",
+  "source": "https://hassidout.org/il-y-a-23-ans-interview-televise-du-rav-elie-dahan-chaliah-a-lille-a-loccasion-de-hanouccah/",
+  "confidence": "range",
+  "note": "No start year found. hassidout.org, 1 Jan 2012 (read Dec 8 through Firecrawl, the quote checked on the page): 'Il y a 23 ans, interview télévisé du Rav Elie Dahan, Chalia'h à Lille, à l'occasion de ‘Hanouka' (a TV interview 23 years before, at Chanukah), so Rabbi Dahan was the emissary in Lille by about Chanukah 1988; the post is only the videos, with no start year. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then.",
+  "by": 1989,
+  "people": [
+   {
+    "name": "Rabbi Eliahou Dahan",
+    "role": "director"
+   }
+  ]
+ },
+ "118983": {
+  "name": "Complexe Scolaire Beth Haya Moushka",
+  "city": "Paris",
+  "shetach": "france",
+  "year": null,
+  "how": "range",
+  "source": "https://chabadpedia.co.il/wiki/%D7%9E%D7%A1%D7%A2%D7%95%D7%93_%D7%98%D7%95%D7%91%D7%95%D7%9C",
+  "confidence": "range",
+  "note": "No start year found. Chabadpedia (the Chabad wiki encyclopedia), the article on Rabbi Messod Touboul (read Dec 8 through Firecrawl, the quote checked on the page): 'בשלהי שנות המ\"מים מונה על ידי הרב אזימוב לנהל את מוסדות החינוך המרכזיים לבנות בפריז – סמינר \"בית חנה\" ובית הספר \"בית חיה מושקא\"' (at the end of the 5740s he was named by Rabbi Azimov to run the main girls' schools in Paris, the Beth Chana seminary and the Beth Haya Mouchka school), so the school was running by about 1989. Chabadpedia (the Chabad wiki encyclopedia), the article on Rabbi Binyomin Mergui (read Dec 8 through Firecrawl, the quote checked on the page): 'בשנת תש\"ס נקבע מקומו של בית הספר בבניין \"בית חיה מושקא\" ברובע ה-19' (in 5760, 1999-2000, the school was settled in the Beth Haya Mouchka building in the 19th). Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then.",
+  "by": 1989,
+  "people": [
+   {
+    "name": "Rabbi Messod Touboul",
+    "role": "director",
+    "from": "late 1980s",
+    "until": "2020"
+   }
+  ]
+ },
+ "119001": {
+  "name": "Camp Pardess 'Hanna",
+  "city": "Toulouse",
+  "shetach": "france",
+  "year": null,
+  "how": "range",
+  "source": "https://chabadpedia.co.il/wiki/%D7%99%D7%95%D7%A1%D7%A3_%D7%99%D7%A6%D7%97%D7%A7_%D7%9E%D7%98%D7%95%D7%A1%D7%95%D7%91",
+  "confidence": "range",
+  "note": "No start year found. Chabadpedia (the Chabad wiki encyclopedia), the article on Rabbi Yosef Yitzchak Matusof (read Dec 8 through Firecrawl, the quote checked on the page), who came to Toulouse in Nissan 5735 (spring 1975) and runs Jeunesse Lubavitch - Beth Habad Toulouse (117851, dated 1975). It says: 'בשנים תשמ\"ג, תשד\"מ ... הרב מטוסוב הקים מחנה קיץ לבנות ובשנת תשמ\"ה ... בחר הרבי ... \"פרדס חנה\"' (in 5743 and 5744 Rabbi Matusof set up a girls' summer camp, and in 5745 the Rebbe chose the name 'Pardess Hanna'), so the first camp was in summer 1983 or 1984. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then.",
+  "after": 1983,
+  "by": 1984,
+  "people": []
+ },
+ "119000": {
+  "name": "Ecole Gan Rachi",
+  "city": "Toulouse",
+  "shetach": "france",
+  "year": null,
+  "how": "range",
+  "source": "https://chabadpedia.co.il/wiki/%D7%99%D7%95%D7%A1%D7%A3_%D7%99%D7%A6%D7%97%D7%A7_%D7%9E%D7%98%D7%95%D7%A1%D7%95%D7%91",
+  "confidence": "range",
+  "note": "No start year found. Chabadpedia (the Chabad wiki encyclopedia), the article on Rabbi Yosef Yitzchak Matusof (read Dec 8 through Firecrawl, the quote checked on the page), who came to Toulouse in Nissan 5735 (spring 1975) and runs Jeunesse Lubavitch - Beth Habad Toulouse (117851, dated 1975). It says only 'בהמשך הקים את בית הספר לבנות \"גן רש\"י\"' (later he set up the girls' school 'Gan Rashi'), with no year, so not before 1975. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then.",
+  "after": 1975,
+  "by": 2004,
+  "people": []
+ },
+ "118966": {
+  "name": "Ecole Juive de Cannes",
+  "city": "Cannes",
+  "shetach": "france",
+  "year": null,
+  "how": "range",
+  "source": "https://chabadpedia.co.il/wiki/%D7%99%D7%94%D7%95%D7%93%D7%94_%D7%9C%D7%99%D7%99%D7%91_%D7%9E%D7%98%D7%95%D7%A1%D7%95%D7%91",
+  "confidence": "range",
+  "note": "No start year found. Chabadpedia (the Chabad wiki encyclopedia), the article on Rabbi Yehuda Leib Matusof (read Dec 8 through Firecrawl, the quote checked on the page): 'בשנת תשמ\"ט עבר בהוראת הרבי לעיר קאן והקים בית חב\"ד מפואר ובית ספר' (in 5749, from Sept 1988, he moved to Cannes and set up a Chabad house and a school), with no year for the school, so not before 1988; 'בתשס\"ה הקימו בניין גדול לבית הספר בקאן' (in 5765 they put up a large building for the school) dates only the building. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then.",
+  "after": 1988,
+  "by": 2004,
+  "people": []
+ },
+ "118665": {
+  "name": "Beth Loubavitch Paris 5",
+  "city": "Paris",
+  "shetach": "france",
+  "year": null,
+  "how": "range",
+  "source": "https://chabadpedia.co.il/wiki/%D7%90%D7%9C%D7%97%D7%A0%D7%9F_%D7%93%D7%91_%D7%9E%D7%A8%D7%95%D7%96%D7%95%D7%91_(%D7%A4%D7%A8%D7%99%D7%96)",
+  "confidence": "range",
+  "note": "No start year found. Chabadpedia (the Chabad wiki encyclopedia), the article on Rabbi Elchonon Dov Marosow (read Dec 8 through Firecrawl, the quote checked on the page): married in 5755 (1994-95); 'לאחר חתונתו קבע את מושבו בפריז ... הוא מונה לשליח הרבי ברובע ה-5' (after his wedding he settled in Paris ... he was made the Rebbe's emissary in the 5th), with no year, so not before 1994. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then.",
+  "after": 1994,
+  "by": 2004,
+  "people": [
+   {
+    "name": "Rabbi Elchonon Marasow",
+    "role": "director"
+   }
+  ]
+ },
+ "119266": {
+  "name": "Creche Heikhal Menahem",
+  "city": "Paris",
+  "shetach": "france",
+  "year": null,
+  "how": "range",
+  "source": "https://chabadpedia.co.il/wiki/%D7%99%D7%95%D7%A1%D7%A3_%D7%99%D7%A6%D7%97%D7%A7_%D7%A4%D7%91%D7%96%D7%A0%D7%A8_(%D7%A6%D7%A8%D7%A4%D7%AA)",
+  "confidence": "range",
+  "note": "No start year found. Chabadpedia (the Chabad wiki encyclopedia), the article on Rabbi Yosef Yitzchak Pevzner (France) (read Dec 8 through Firecrawl, the quote checked on the page): 'בשנת תשמ\"א נשלח לפריז ... והקים בעיר את \"קריית החינוך סיני\" הכוללת את הקמפוסים \"סיני-ליובאוויטש\", \"היכל מנחם\" ו\"כיטוב\"' (in 5741 he was sent to Paris and set up the Sinai education complex, with the Sinai-Loubavitch, Heikhal Menahem and Kitov campuses), with no year for Heikhal Menahem, so not before 1980. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then.",
+  "after": 1980,
+  "by": 2004,
+  "people": []
+ },
+ "119267": {
+  "name": "Gan Ecole Maternelle Heikhal Menahem",
+  "city": "Paris",
+  "shetach": "france",
+  "year": null,
+  "how": "range",
+  "source": "https://chabadpedia.co.il/wiki/%D7%99%D7%95%D7%A1%D7%A3_%D7%99%D7%A6%D7%97%D7%A7_%D7%A4%D7%91%D7%96%D7%A0%D7%A8_(%D7%A6%D7%A8%D7%A4%D7%AA)",
+  "confidence": "range",
+  "note": "No start year found. Chabadpedia (the Chabad wiki encyclopedia), the article on Rabbi Yosef Yitzchak Pevzner (France) (read Dec 8 through Firecrawl, the quote checked on the page): 'בשנת תשמ\"א נשלח לפריז ... והקים בעיר את \"קריית החינוך סיני\" הכוללת את הקמפוסים \"סיני-ליובאוויטש\", \"היכל מנחם\" ו\"כיטוב\"' (in 5741 he was sent to Paris and set up the Sinai education complex, with the Sinai-Loubavitch, Heikhal Menahem and Kitov campuses), with no year for Heikhal Menahem, so not before 1980. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then.",
+  "after": 1980,
+  "by": 2004,
+  "people": [
+   {
+    "name": "Rabbi Yoseph Y. Pevzner",
+    "role": "founder"
+   }
+  ]
+ },
+ "118976": {
+  "name": "Kerem Menahem Habad",
+  "city": "Nice",
+  "shetach": "france",
+  "year": null,
+  "how": "range",
+  "source": "https://chabadpedia.co.il/wiki/%D7%99%D7%95%D7%A1%D7%A3_%D7%99%D7%A6%D7%97%D7%A7_%D7%A4%D7%99%D7%A0%D7%A1%D7%95%D7%9F",
+  "confidence": "range",
+  "note": "No start year found. Chabadpedia (the Chabad wiki encyclopedia), the article on Rabbi Yosef Yitzchak Pinson (read Dec 8 through Firecrawl, the quote checked on the page): 'בפורים קטן תשל\"ו ... נסע לשליחות לניס' (on Purim Katan 5736, Feb 1976, he went to Nice) and 'בית ספר \"כרם מנחם\" נפתח עם חמישה ילדים במרתף' (the Kerem Menahem school opened with five children in a basement), with no year for the school, so not before 1976. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then.",
+  "after": 1976,
+  "by": 2004,
+  "people": [
+   {
+    "name": "Rabbi Yossef Yitschok Pinson",
+    "role": "founder"
+   }
+  ]
+ },
+ "1182673": {
+  "name": "Mikve-Spa de la Seine-et-Marne",
+  "city": "Pontault-Combault",
+  "shetach": "france",
+  "year": null,
+  "how": "range",
+  "source": "https://chabadpedia.co.il/wiki/%D7%99%D7%95%D7%A1%D7%A3_%D7%99%D7%A6%D7%97%D7%A7_%D7%A2%D7%9E%D7%90%D7%A8",
+  "confidence": "range",
+  "note": "No start year found. Chabadpedia (the Chabad wiki encyclopedia), the article on Rabbi Yosef Yitzchak Amar (read Dec 8 through Firecrawl, the quote checked on the page): 'בשנת תשס\"ב יצא לפעול בשליחות הרבי והתיישב בעיר פונטו קומבו' (in 5762, 2001-02, he went out on the Rebbe's mission and settled in Pontault-Combault) and 'הקים מקווה טהרה מפואר' (he built a splendid mikveh), with no year for the mikveh, so not before 2001. Its chabad.org listing went up on Apr 15 2010 (chabad.org's own record), so it existed by then.",
+  "after": 2001,
+  "by": 2010,
+  "listed": "2010-04-15",
+  "people": [
+   {
+    "name": "Rabbi Yosef Yitzchok Amar",
+    "role": "founder"
+   }
+  ]
+ },
+ "118268": {
+  "name": "Beth Haya Mouchka",
+  "city": "Paris",
+  "shetach": "france",
+  "year": null,
+  "how": "range",
+  "source": "https://www.chabad.org/jewish-centers/118268",
+  "confidence": "by2004",
+  "note": "No start year found. The synagogue of the Beth Haya Mouchka school complex in the 19th (118983, which was running by about 1989); no year of its own. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+  "by": 2004,
+  "people": []
+ },
+ "118269": {
+  "name": "Gan Pardess Hanna",
+  "city": "Paris",
+  "shetach": "france",
+  "year": null,
+  "how": "range",
+  "source": "https://www.chabad.org/jewish-centers/118269",
+  "confidence": "by2004",
+  "note": "No start year found. The kindergarten of the Beth Haya Mouchka complex; Chabadpedia (the Chabad wiki encyclopedia), the article on Rabbi Shmuel Azimov (read Dec 8 through Firecrawl, the quote checked on the page) lists 'גן פרדס חנה' among the institutions he founded, with no year. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+  "by": 2004,
+  "people": []
+ },
+ "118981": {
+  "name": "Creche Loubavitch",
+  "city": "Paris",
+  "shetach": "france",
+  "year": null,
+  "how": "range",
+  "source": "https://www.chabad.org/jewish-centers/118981",
+  "confidence": "by2004",
+  "note": "No start year found. The crèche of the Beth Haya Mouchka complex (118983, running by about 1989); no year of its own. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+  "by": 2004,
+  "people": []
+ },
+ "118982": {
+  "name": "Mikvah Loubavitch - Flandre",
+  "city": "Paris",
+  "shetach": "france",
+  "year": null,
+  "how": "range",
+  "source": "https://www.chabad.org/jewish-centers/118982",
+  "confidence": "by2004",
+  "note": "No start year found. The mikveh of Beth Loubavitch Flandre (117845); no year of its own. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+  "by": 2004,
+  "people": []
+ },
+ "118977": {
+  "name": "Mikvah Loubavitch - Place des fetes",
+  "city": "Paris",
+  "shetach": "france",
+  "year": null,
+  "how": "range",
+  "source": "https://www.chabad.org/jewish-centers/118977",
+  "confidence": "by2004",
+  "note": "No start year found. The mikveh of Beth Loubavitch Place des Fêtes (117843, whose synagogue opened in Cheshvan 5738, 1977); no year of its own. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+  "by": 2004,
+  "people": []
+ },
+ "118996": {
+  "name": "Creche Haya Mouchka",
+  "city": "Sarcelles",
+  "shetach": "france",
+  "year": null,
+  "how": "range",
+  "source": "https://www.chabad.org/jewish-centers/118996",
+  "confidence": "by2004",
+  "note": "No start year found. The crèche of Beth Habad Loubavitch Sarcelles (117849, from Lag BaOmer 5745, 1985); no year of its own. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+  "by": 2004,
+  "people": []
+ },
+ "118969": {
+  "name": "Nursery Pardess 'Hanna",
+  "city": "Fontenay-Sous-Bois",
+  "shetach": "france",
+  "year": null,
+  "how": "range",
+  "source": "https://www.chabad.org/jewish-centers/118969",
+  "confidence": "by2004",
+  "note": "No start year found. The nursery of Beth Menahem, Fontenay-sous-Bois (117835, founded by about 1986); no year of its own. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+  "by": 2004,
+  "people": []
+ },
+ "119284": {
+  "name": "Rena-Malka-Habad Jardin D'enfants",
+  "city": "Nice",
+  "shetach": "france",
+  "year": null,
+  "how": "range",
+  "source": "https://www.chabad.org/jewish-centers/119284",
+  "confidence": "by2004",
+  "note": "No start year found. The kindergarten of Habad Loubavitch of Nice Côte d'Azur (117841, 1976); no year of its own. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+  "by": 2004,
+  "people": []
+ },
+ "118979": {
+  "name": "Ecole de Garcons Loubavitch",
+  "city": "Paris",
+  "shetach": "france",
+  "year": null,
+  "how": "range",
+  "source": "https://www.chabad.org/jewish-centers/118979",
+  "confidence": "by2004",
+  "note": "No start year found. The Loubavitch boys' school in Paris; Chabadpedia (the Chabad wiki encyclopedia), the article on Rabbi Shmuel Azimov (read Dec 8 through Firecrawl, the quote checked on the page) lists a boys' school among the institutions he founded, with no year. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+  "by": 2004,
+  "people": []
+ },
+ "118965": {
+  "name": "Heder Loubavitch",
+  "city": "Brunoy",
+  "shetach": "france",
+  "year": null,
+  "how": "range",
+  "source": "https://www.chabad.org/jewish-centers/118965",
+  "confidence": "by2004",
+  "note": "No start year found. The heder of the Brunoy yeshiva (117831); no year of its own. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+  "by": 2004,
+  "people": []
+ },
+ "119216": {
+  "name": "Ecole Primaire Garcons Beth Rivkah - Boys Heder Ohel Menahem",
+  "city": "Yerres",
+  "shetach": "france",
+  "year": null,
+  "how": "range",
+  "source": "https://www.chabad.org/jewish-centers/119216",
+  "confidence": "by2004",
+  "note": "No start year found. The boys' primary school of Beth Rivkah, Yerres (117956); no year of its own. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+  "by": 2004,
+  "people": []
+ },
+ "118221": {
+  "name": "Ezrat Menachem",
+  "city": "Paris",
+  "shetach": "france",
+  "year": null,
+  "how": "range",
+  "source": "https://www.chabad.org/jewish-centers/118221",
+  "confidence": "by2004",
+  "note": "No start year found. Social services in Paris (Rabbi Yaakov and Sarah Amar). Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+  "by": 2004,
+  "people": []
+ },
+ "119818": {
+  "name": "Beth Loubavitch Paris 4",
+  "city": "Paris",
+  "shetach": "france",
+  "year": null,
+  "how": "range",
+  "source": "https://www.chabad.org/jewish-centers/119818",
+  "confidence": "by2004",
+  "note": "No start year found. Beth Loubavitch of the 4th arrondissement, Paris, with Rabbi Shmuel Azimov first among its staff. Chabadpedia (the Chabad wiki encyclopedia), the article on Rabbi Shmuel Azimov (read Dec 8 through Firecrawl, the quote checked on the page): he was sent to Paris on 2 Iyar 5728 (1968) to run Tzeirei Agudas Chabad there; that dates the Paris headquarters (330228), not this house. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+  "by": 2004,
+  "people": []
+ },
+ "117833": {
+  "name": "Beth Loubavitch Choisy",
+  "city": "Choisy-le-Roi",
+  "shetach": "france",
+  "year": null,
+  "how": "range",
+  "source": "https://www.chabad.org/jewish-centers/117833",
+  "confidence": "by2004",
+  "note": "No start year found. Choisy-le-Roi (Rabbi Messod Bensoussan). Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+  "by": 2004,
+  "people": []
+ },
+ "117840": {
+  "name": "Beth Loubavitch Montpellier",
+  "city": "Montpellier",
+  "shetach": "france",
+  "year": null,
+  "how": "range",
+  "source": "https://www.chabad.org/jewish-centers/117840",
+  "confidence": "by2004",
+  "note": "No start year found. Montpellier (Rabbi Peretz Partouche); its own site did not load. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+  "by": 2004,
+  "people": []
+ },
+ "117844": {
+  "name": "Beth Loubavitch Paris 20",
+  "city": "Paris",
+  "shetach": "france",
+  "year": null,
+  "how": "range",
+  "source": "https://www.chabad.org/jewish-centers/117844",
+  "confidence": "by2004",
+  "note": "No start year found. Paris 20th (Rabbi Nissim Berdah). Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+  "by": 2004,
+  "people": []
+ },
+ "117954": {
+  "name": "Beth Habad Massy",
+  "city": "Massy",
+  "shetach": "france",
+  "year": null,
+  "how": "range",
+  "source": "https://www.chabad.org/jewish-centers/117954",
+  "confidence": "by2004",
+  "note": "No start year found. Massy (Rabbi David Cohen). Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+  "by": 2004,
+  "people": []
+ },
+ "118361": {
+  "name": "Beth Loubavitch Paris 13",
+  "city": "Paris",
+  "shetach": "france",
+  "year": null,
+  "how": "range",
+  "source": "https://www.chabad.org/jewish-centers/118361",
+  "confidence": "by2004",
+  "note": "No start year found. Paris 13th (Rabbi Meir Lachkar). Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+  "by": 2004,
+  "people": []
+ },
+ "119262": {
+  "name": "Beth Loubavitch Paris 13",
+  "city": "Paris",
+  "shetach": "france",
+  "year": null,
+  "how": "range",
+  "source": "https://www.chabad.org/jewish-centers/119262",
+  "confidence": "by2004",
+  "note": "No start year found. Paris 13th (Rabbi Elie Assouline). Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+  "by": 2004,
+  "people": []
+ },
+ "118463": {
+  "name": "Beth Habad D'epinay/Enghien",
+  "city": "Épinay-sur-Seine",
+  "shetach": "france",
+  "year": null,
+  "how": "range",
+  "source": "https://www.chabad.org/jewish-centers/118463",
+  "confidence": "by2004",
+  "note": "No start year found. Épinay-sur-Seine and Enghien (Rabbi Yossef Abrahami). Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+  "by": 2004,
+  "people": []
+ },
+ "118466": {
+  "name": "Beth Loubavitch Paris 18",
+  "city": "Paris",
+  "shetach": "france",
+  "year": null,
+  "how": "range",
+  "source": "https://www.chabad.org/jewish-centers/118466",
+  "confidence": "by2004",
+  "note": "No start year found. Paris 18th (Rabbi Schmuel Touboul). Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+  "by": 2004,
+  "people": []
+ },
+ "118468": {
+  "name": "Beth Loubavitch Paris 1",
+  "city": "Paris",
+  "shetach": "france",
+  "year": null,
+  "how": "range",
+  "source": "https://www.chabad.org/jewish-centers/118468",
+  "confidence": "by2004",
+  "note": "No start year found. Paris 1st (Rabbi Levi Itshak Asseraf). Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+  "by": 2004,
+  "people": []
+ },
+ "118968": {
+  "name": "Beth 'Habad",
+  "city": "Ecully",
+  "shetach": "france",
+  "year": null,
+  "how": "range",
+  "source": "https://www.chabad.org/jewish-centers/118968",
+  "confidence": "by2004",
+  "note": "No start year found. Écully, by Lyon (Rabbi Levy Yitzchok Gurewitz, a son of Rabbi Shmuel Gurevitch of Lyon, who came in 5736). Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+  "by": 2004,
+  "people": []
+ },
+ "118970": {
+  "name": "Beth Loubavitch",
+  "city": "Les Lilas",
+  "shetach": "france",
+  "year": null,
+  "how": "range",
+  "source": "https://www.chabad.org/jewish-centers/118970",
+  "confidence": "by2004",
+  "note": "No start year found. Les Lilas (Rabbi Moshe Sarfati). Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+  "by": 2004,
+  "people": []
+ },
+ "119817": {
+  "name": "Beth Loubavitch Noisy-le-Grand",
+  "city": "Noisy-le-Grand",
+  "shetach": "france",
+  "year": null,
+  "how": "range",
+  "source": "https://www.chabad.org/jewish-centers/119817",
+  "confidence": "by2004",
+  "note": "No start year found. Noisy-le-Grand (Rabbi David Benchetrit). Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+  "by": 2004,
+  "people": []
+ },
+ "464530": {
+  "name": "Beth Loubavitch of Sceaux",
+  "city": "Sceaux",
+  "shetach": "france",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/464530",
+  "confidence": "fallback",
+  "note": "CrownHeights.info, 9 Nov 2011, from Chabad.org (https://crownheights.info/shlichus/38897/welcoming-frances-very-first-chabad-on-campus/, read Dec 8, plain fetch): Rabbi Levi Mimoun 'first came with a friend for Chanukah four years ago' (Chanukah 2007, after this listing went up) and 'They were very happy that we came back'; the center the report is about is the campus house of 2011 (1564999). Chabadpedia (the Chabad wiki encyclopedia), the article on Rabbi Levi Yitzchak Mimoun (read Dec 8 through Firecrawl, the quote checked on the page) (an article with no sources) has him coming after his marriage in 5769 (2008-09). So this listing is older than the Mimouns' time, and no start was found for it. Its chabad.org listing went up on Jan 8 2007 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2007-01-08), for when the research is finished.",
+  "listed": "2007-01-08",
+  "people": []
+ },
+ "1564999": {
+  "name": "Chabad on Campus Sceaux",
+  "city": "Saclay",
+  "shetach": "france",
+  "year": 2011,
+  "how": "news",
+  "source": "https://crownheights.info/shlichus/38897/welcoming-frances-very-first-chabad-on-campus/",
+  "confidence": "high",
+  "note": "CrownHeights.info, 9 Nov 2011, 'Welcoming France's Very First Chabad on Campus' (by Karen Schwartz, Chabad.org; read Dec 8, plain fetch, the quote checked on the page): 'The new center, which Chabad-Lubavitch Rabbi Levi and Bracha Mimoun opened just four months ago in the southern Paris suburb of Sceaux, is enticing Jewish families to move into the area's university community.' So about July 2011; the Mimouns 'focus on four area universities'. Its chabad.org listing went up on Jul 11 2011 (chabad.org's own record), so it existed by then. HIGH (a report of the time, four months after the opening; the listing went up the same month). Chabadpedia (the Chabad wiki encyclopedia), the article on Rabbi Levi Yitzchak Mimoun (read Dec 8 through Firecrawl, the quote checked on the page) puts the start of his campus work in 5775 (2014-15), which this report contradicts. (A 2013 association in France's register was noted on Dec 7.)",
+  "date": "2011-07",
+  "people": [
+   {
+    "name": "Rabbi Levi Mimoun",
+    "role": "founder",
+    "from": "2011"
+   },
+   {
+    "name": "Bracha Mimoun",
+    "role": "founder",
+    "from": "2011"
+   }
+  ]
+ },
+ "6895262": {
+  "name": "Mikve",
+  "city": "Rouen",
+  "shetach": "france",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/6895262",
+  "confidence": "fallback",
+  "note": "The mikveh of Beth Loubavitch Rouen (431635); Chabadpedia (the Chabad wiki encyclopedia), the article on Rabbi Shmuel Lubecki (read Dec 8 through Firecrawl, the quote checked on the page): he went to Rouen in Menachem Av 5766 (2006), no year for the mikveh. Its chabad.org listing went up on May 20 2025 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2025-05-20), for when the research is finished.",
+  "listed": "2025-05-20",
+  "people": []
+ },
+ "627546": {
+  "name": "Nursery Haya Moussia",
+  "city": "Fontenay-Sous-Bois",
+  "shetach": "france",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/627546",
+  "confidence": "fallback",
+  "note": "A nursery of Beth Menahem, Fontenay-sous-Bois (117835, by about 1986). Its chabad.org listing went up on Jan 22 2008 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2008-01-22), for when the research is finished.",
+  "listed": "2008-01-22",
+  "people": []
+ },
+ "627550": {
+  "name": "Gan Pardess Hanna",
+  "city": "Fontenay-Sous-Bois",
+  "shetach": "france",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/627550",
+  "confidence": "fallback",
+  "note": "A kindergarten of Beth Menahem, Fontenay-sous-Bois (117835, by about 1986). Its chabad.org listing went up on Jan 22 2008 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2008-01-22), for when the research is finished.",
+  "listed": "2008-01-22",
+  "people": []
+ },
+ "7008948": {
+  "name": "Ecole Pardess Hannah",
+  "city": "Montrouge",
+  "shetach": "france",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/7008948",
+  "confidence": "fallback",
+  "note": "The school of Beth Loubavitch Montrouge (117990, 1992). Its chabad.org listing went up on Sep 1 2025 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2025-09-01), for when the research is finished.",
+  "listed": "2025-09-01",
+  "people": []
+ },
+ "289992": {
+  "name": "Beth Chabad Chateau Gombert",
+  "city": "Marseille",
+  "shetach": "france",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/289992",
+  "confidence": "fallback",
+  "note": "Its chabad.org listing went up on Jun 9 2005 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2005-06-09), for when the research is finished.",
+  "listed": "2005-06-09",
+  "people": []
+ },
+ "334144": {
+  "name": "Ecole Juive- Ohalei Mena'hem",
+  "city": "Dijon",
+  "shetach": "france",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/334144",
+  "confidence": "fallback",
+  "note": "Its chabad.org listing went up on Dec 7 2005 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2005-12-07), for when the research is finished.",
+  "listed": "2005-12-07",
+  "people": []
+ },
+ "359459": {
+  "name": "Beth Loubavitch Paris 2",
+  "city": "Paris",
+  "shetach": "france",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/359459",
+  "confidence": "fallback",
+  "note": "Its chabad.org listing went up on Feb 14 2006 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2006-02-14), for when the research is finished.",
+  "listed": "2006-02-14",
+  "people": []
+ },
+ "405638": {
+  "name": "The Mikvah",
+  "city": "Paris",
+  "shetach": "france",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/405638",
+  "confidence": "fallback",
+  "note": "Its chabad.org listing went up on Jul 20 2006 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2006-07-20), for when the research is finished.",
+  "listed": "2006-07-20",
+  "people": []
+ },
+ "405367": {
+  "name": "Mikvah",
+  "city": "Dijon",
+  "shetach": "france",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/405367",
+  "confidence": "fallback",
+  "note": "Its chabad.org listing went up on Jul 20 2006 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2006-07-20), for when the research is finished.",
+  "listed": "2006-07-20",
+  "people": []
+ },
+ "405383": {
+  "name": "Mikveh Mayim Hayim",
+  "city": "Nice",
+  "shetach": "france",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/405383",
+  "confidence": "fallback",
+  "note": "Its chabad.org listing went up on Jul 20 2006 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2006-07-20), for when the research is finished.",
+  "listed": "2006-07-20",
+  "people": []
+ },
+ "430314": {
+  "name": "Beth Loubavitch Paris 3",
+  "city": "Paris",
+  "shetach": "france",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/430314",
+  "confidence": "fallback",
+  "note": "Its chabad.org listing went up on Sep 26 2006 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2006-09-26), for when the research is finished.",
+  "listed": "2006-09-26",
+  "people": []
+ },
+ "430323": {
+  "name": "Beth Loubavitch Paris 7",
+  "city": "Paris",
+  "shetach": "france",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/430323",
+  "confidence": "fallback",
+  "note": "Its chabad.org listing went up on Sep 26 2006 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2006-09-26), for when the research is finished.",
+  "listed": "2006-09-26",
+  "people": []
+ },
+ "430337": {
+  "name": "Beth Loubavitch Paris 10",
+  "city": "Paris",
+  "shetach": "france",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/430337",
+  "confidence": "fallback",
+  "note": "Its chabad.org listing went up on Sep 26 2006 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2006-09-26), for when the research is finished.",
+  "listed": "2006-09-26",
+  "people": []
+ },
+ "430344": {
+  "name": "Beth Loubavitch Paris 12",
+  "city": "Paris",
+  "shetach": "france",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/430344",
+  "confidence": "fallback",
+  "note": "Its chabad.org listing went up on Sep 26 2006 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2006-09-26), for when the research is finished.",
+  "listed": "2006-09-26",
+  "people": []
+ },
+ "430347": {
+  "name": "Beth Loubavitch Paris 14",
+  "city": "Paris",
+  "shetach": "france",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/430347",
+  "confidence": "fallback",
+  "note": "Its chabad.org listing went up on Sep 26 2006 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2006-09-26), for when the research is finished.",
+  "listed": "2006-09-26",
+  "people": []
+ },
+ "430349": {
+  "name": "Beth Loubavitch Paris 15",
+  "city": "Paris",
+  "shetach": "france",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/430349",
+  "confidence": "fallback",
+  "note": "Its chabad.org listing went up on Sep 26 2006 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2006-09-26), for when the research is finished.",
+  "listed": "2006-09-26",
+  "people": []
+ },
+ "430353": {
+  "name": "Beth Loubavitch Paris 17",
+  "city": "Paris",
+  "shetach": "france",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/430353",
+  "confidence": "fallback",
+  "note": "Its chabad.org listing went up on Sep 26 2006 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2006-09-26), for when the research is finished.",
+  "listed": "2006-09-26",
+  "people": []
+ },
+ "430360": {
+  "name": "Beth Loubavitch Paris 19",
+  "city": "Paris",
+  "shetach": "france",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/430360",
+  "confidence": "fallback",
+  "note": "Its chabad.org listing went up on Sep 26 2006 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2006-09-26), for when the research is finished.",
+  "listed": "2006-09-26",
+  "people": []
+ },
+ "430608": {
+  "name": "Beth Loubavitch Paris 6",
+  "city": "Paris",
+  "shetach": "france",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/430608",
+  "confidence": "fallback",
+  "note": "Its chabad.org listing went up on Sep 27 2006 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2006-09-27), for when the research is finished.",
+  "listed": "2006-09-27",
+  "people": []
+ },
+ "431265": {
+  "name": "Beth Loubavitch St-Geneviève-des-Bois",
+  "city": "St-Geneviève-des-Bois",
+  "shetach": "france",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/431265",
+  "confidence": "fallback",
+  "note": "Its chabad.org listing went up on Sep 28 2006 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2006-09-28), for when the research is finished.",
+  "listed": "2006-09-28",
+  "people": []
+ },
+ "431269": {
+  "name": "Beth Loubavitch Clichy-la-Garenne",
+  "city": "Clichy",
+  "shetach": "france",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/431269",
+  "confidence": "fallback",
+  "note": "Its chabad.org listing went up on Sep 28 2006 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2006-09-28), for when the research is finished.",
+  "listed": "2006-09-28",
+  "people": []
+ },
+ "431274": {
+  "name": "Beth Loubavitch Levallois",
+  "city": "Levallois-Perret",
+  "shetach": "france",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/431274",
+  "confidence": "fallback",
+  "note": "Its chabad.org listing went up on Sep 29 2006 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2006-09-29), for when the research is finished.",
+  "listed": "2006-09-29",
+  "people": []
+ },
+ "588950": {
+  "name": "Beth 'Habad Montreuil",
+  "city": "Montreuil",
+  "shetach": "france",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/588950",
+  "confidence": "fallback",
+  "note": "Its chabad.org listing went up on Nov 1 2007 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2007-11-01), for when the research is finished.",
+  "listed": "2007-11-01",
+  "people": []
+ },
+ "589508": {
+  "name": "Beya'had",
+  "city": "Montreuil",
+  "shetach": "france",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/589508",
+  "confidence": "fallback",
+  "note": "Its chabad.org listing went up on Nov 20 2007 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2007-11-20), for when the research is finished.",
+  "listed": "2007-11-20",
+  "people": []
+ },
+ "1017875": {
+  "name": "Beth Habad Marseille 8ème",
+  "city": "Marseille",
+  "shetach": "france",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/1017875",
+  "confidence": "fallback",
+  "note": "Its chabad.org listing went up on Oct 26 2009 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2009-10-26), for when the research is finished.",
+  "listed": "2009-10-26",
+  "people": []
+ },
+ "1073844": {
+  "name": "Ohr Hanna",
+  "city": "Paris",
+  "shetach": "france",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/1073844",
+  "confidence": "fallback",
+  "note": "Its chabad.org listing went up on Dec 22 2009 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2009-12-22), for when the research is finished.",
+  "listed": "2009-12-22",
+  "people": []
+ },
+ "1076143": {
+  "name": "Camp Gan Israel",
+  "city": "Paris",
+  "shetach": "france",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/1076143",
+  "confidence": "fallback",
+  "note": "Its chabad.org listing went up on Dec 27 2009 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2009-12-27), for when the research is finished.",
+  "listed": "2009-12-27",
+  "people": []
+ },
+ "1076162": {
+  "name": "Talmoud Torah",
+  "city": "Paris",
+  "shetach": "france",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/1076162",
+  "confidence": "fallback",
+  "note": "Its chabad.org listing went up on Dec 27 2009 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2009-12-27), for when the research is finished.",
+  "listed": "2009-12-27",
+  "people": []
+ },
+ "1129156": {
+  "name": "Mikveh d'Antibes Juan les Pins",
+  "city": "Antibes",
+  "shetach": "france",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/1129156",
+  "confidence": "fallback",
+  "note": "Its chabad.org listing went up on Feb 19 2010 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2010-02-19), for when the research is finished.",
+  "listed": "2010-02-19",
+  "people": []
+ },
+ "1195621": {
+  "name": "Gan Israel 7-15",
+  "city": "Paris",
+  "shetach": "france",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/1195621",
+  "confidence": "fallback",
+  "note": "Its chabad.org listing went up on Apr 28 2010 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2010-04-28), for when the research is finished.",
+  "listed": "2010-04-28",
+  "people": []
+ },
+ "1196977": {
+  "name": "Irgoun Kesher",
+  "city": "Paris",
+  "shetach": "france",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/1196977",
+  "confidence": "fallback",
+  "note": "Its chabad.org listing went up on May 9 2010 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2010-05-09), for when the research is finished.",
+  "listed": "2010-05-09",
+  "people": []
+ },
+ "1221153": {
+  "name": "Beth Loubavitch de Cergy Pontoise",
+  "city": "S.-Ouen-l'Aumône",
+  "shetach": "france",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/1221153",
+  "confidence": "fallback",
+  "note": "Its chabad.org listing went up on May 31 2010 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2010-05-31), for when the research is finished.",
+  "listed": "2010-05-31",
+  "people": []
+ },
+ "1237652": {
+  "name": "Gan Israel Day Camp",
+  "city": "Lille",
+  "shetach": "france",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/1237652",
+  "confidence": "fallback",
+  "note": "Its chabad.org listing went up on Jun 29 2010 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2010-06-29), for when the research is finished.",
+  "listed": "2010-06-29",
+  "people": []
+ },
+ "1332991": {
+  "name": "Beth 'Habad Nîmes",
+  "city": "Nîmes",
+  "shetach": "france",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/1332991",
+  "confidence": "fallback",
+  "note": "Its chabad.org listing went up on Oct 21 2010 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2010-10-21), for when the research is finished.",
+  "listed": "2010-10-21",
+  "people": []
+ },
+ "1455634": {
+  "name": "Beth Loubavitch St Geneviève des Bois",
+  "city": "Ste Geneviève des Bois",
+  "shetach": "france",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/1455634",
+  "confidence": "fallback",
+  "note": "Its chabad.org listing went up on Mar 4 2011 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2011-03-04), for when the research is finished.",
+  "listed": "2011-03-04",
+  "people": []
+ },
+ "1574050": {
+  "name": "Habad Bayonne-Biarritz",
+  "city": "Biarritz",
+  "shetach": "france",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/1574050",
+  "confidence": "fallback",
+  "note": "Its chabad.org listing went up on Jul 20 2011 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2011-07-20), for when the research is finished.",
+  "listed": "2011-07-20",
+  "people": []
+ },
+ "1610326": {
+  "name": "Friendship Circle",
+  "city": "Marseille",
+  "shetach": "france",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/1610326",
+  "confidence": "fallback",
+  "note": "Its chabad.org listing went up on Sep 11 2011 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2011-09-11), for when the research is finished.",
+  "listed": "2011-09-11",
+  "people": []
+ },
+ "1848628": {
+  "name": "Beth Habad Marseille 9eme",
+  "city": "Marseille",
+  "shetach": "france",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/1848628",
+  "confidence": "fallback",
+  "note": "Its chabad.org listing went up on May 4 2012 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2012-05-04), for when the research is finished.",
+  "listed": "2012-05-04",
+  "people": []
+ },
+ "1952181": {
+  "name": "Synagogue de Lille",
+  "city": "Lille",
+  "shetach": "france",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/1952181",
+  "confidence": "fallback",
+  "note": "Its chabad.org listing went up on Sep 6 2012 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2012-09-06), for when the research is finished.",
+  "listed": "2012-09-06",
+  "people": []
+ },
+ "2435282": {
+  "name": "Chabad on Campus Paris",
+  "city": "Paris",
+  "shetach": "france",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/2435282",
+  "confidence": "fallback",
+  "note": "Its chabad.org listing went up on Jan 19 2014 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2014-01-19), for when the research is finished.",
+  "listed": "2014-01-19",
+  "people": []
+ },
+ "2675205": {
+  "name": "Yeshiva Tiferet Bachurim",
+  "city": "Sarcelles",
+  "shetach": "france",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/2675205",
+  "confidence": "fallback",
+  "note": "Its chabad.org listing went up on Aug 18 2014 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2014-08-18), for when the research is finished.",
+  "listed": "2014-08-18",
+  "people": []
+ },
+ "2977142": {
+  "name": "Magasin Épicerie Cacher à Fréjus",
+  "city": "Fréjus",
+  "shetach": "france",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/2977142",
+  "confidence": "fallback",
+  "note": "Its chabad.org listing went up on Sep 3 2015 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2015-09-03), for when the research is finished.",
+  "listed": "2015-09-03",
+  "people": []
+ },
+ "3103889": {
+  "name": "Beth Habad Marseille 5eme",
+  "city": "Marseille",
+  "shetach": "france",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/3103889",
+  "confidence": "fallback",
+  "note": "Its chabad.org listing went up on Jan 11 2016 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2016-01-11), for when the research is finished.",
+  "listed": "2016-01-11",
+  "people": []
+ },
+ "3329666": {
+  "name": "Kollel Torat Menachem",
+  "city": "Yerres",
+  "shetach": "france",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/3329666",
+  "confidence": "fallback",
+  "note": "Its chabad.org listing went up on May 24 2016 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2016-05-24), for when the research is finished.",
+  "listed": "2016-05-24",
+  "people": []
+ },
+ "3409050": {
+  "name": "Chabad of Corsica",
+  "city": "Ajaccio",
+  "shetach": "france",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/3409050",
+  "confidence": "fallback",
+  "note": "Its chabad.org listing went up on Sep 19 2016 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2016-09-19), for when the research is finished.",
+  "listed": "2016-09-19",
+  "people": []
+ },
+ "3818901": {
+  "name": "Beth Habad Marseille 6ème",
+  "city": "Marseille",
+  "shetach": "france",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/3818901",
+  "confidence": "fallback",
+  "note": "Its chabad.org listing went up on Oct 18 2017 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2017-10-18), for when the research is finished.",
+  "listed": "2017-10-18",
+  "people": []
+ },
+ "4092831": {
+  "name": "Birkat Rahel",
+  "city": "Tournefeuille",
+  "shetach": "france",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/4092831",
+  "confidence": "fallback",
+  "note": "Its chabad.org listing went up on Oct 18 2018 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2018-10-18), for when the research is finished.",
+  "listed": "2018-10-18",
+  "people": []
+ },
+ "4249078": {
+  "name": "Gan Menahem Levallois",
+  "city": "Levallois-Perret",
+  "shetach": "france",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/4249078",
+  "confidence": "fallback",
+  "note": "Its chabad.org listing went up on Jan 20 2019 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2019-01-20), for when the research is finished.",
+  "listed": "2019-01-20",
+  "people": []
+ },
+ "4535197": {
+  "name": "Mikveh Esther Safra",
+  "city": "Beausoleil",
+  "shetach": "france",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/4535197",
+  "confidence": "fallback",
+  "note": "Its chabad.org listing went up on Oct 31 2019 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2019-10-31), for when the research is finished.",
+  "listed": "2019-10-31",
+  "people": []
+ },
+ "4410802": {
+  "name": "Beth Habad Marseille 10eme",
+  "city": "Marseille",
+  "shetach": "france",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/4410802",
+  "confidence": "fallback",
+  "note": "Its chabad.org listing went up on Nov 8 2019 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2019-11-08), for when the research is finished.",
+  "listed": "2019-11-08",
+  "people": []
+ },
+ "4551757": {
+  "name": "Beth Habad Marseille 11eme",
+  "city": "Marseille",
+  "shetach": "france",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/4551757",
+  "confidence": "fallback",
+  "note": "Its chabad.org listing went up on Nov 14 2019 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2019-11-14), for when the research is finished.",
+  "listed": "2019-11-14",
+  "people": []
+ },
+ "4080686": {
+  "name": "Beth Habad Gournay",
+  "city": "Gournay-sur-Marne",
+  "shetach": "france",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/4080686",
+  "confidence": "fallback",
+  "note": "Its chabad.org listing went up on Nov 15 2022 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2022-11-15), for when the research is finished.",
+  "listed": "2022-11-15",
+  "people": []
+ },
+ "5715255": {
+  "name": "Beth Habad Marseille 1-2eme",
+  "city": "Marseille",
+  "shetach": "france",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/5715255",
+  "confidence": "fallback",
+  "note": "Its chabad.org listing went up on Jan 5 2023 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2023-01-05), for when the research is finished.",
+  "listed": "2023-01-05",
+  "people": []
+ },
+ "5776866": {
+  "name": "Beth Habad Montgolfier",
+  "city": "Saint-Maurice",
+  "shetach": "france",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/5776866",
+  "confidence": "fallback",
+  "note": "Its chabad.org listing went up on Jan 31 2023 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2023-01-31), for when the research is finished.",
+  "listed": "2023-01-31",
+  "people": []
+ },
+ "6518150": {
+  "name": "Chabad of Andorra",
+  "city": "Andorra la Vella",
+  "shetach": "france",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/6518150",
+  "confidence": "fallback",
+  "note": "Its chabad.org listing went up on Oct 1 2024 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2024-10-01), for when the research is finished.",
+  "listed": "2024-10-01",
+  "people": []
+ },
+ "6637583": {
+  "name": "Beth Habad Lyon 3 Part-D.ieu",
+  "city": "Lyon",
+  "shetach": "france",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/6637583",
+  "confidence": "fallback",
+  "note": "Its chabad.org listing went up on Nov 6 2024 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2024-11-06), for when the research is finished.",
+  "listed": "2024-11-06",
+  "people": []
+ },
+ "6519411": {
+  "name": "Beth Chabad Paris 12e Bercy",
+  "city": "Paris",
+  "shetach": "france",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/6519411",
+  "confidence": "fallback",
+  "note": "Its chabad.org listing went up on Dec 9 2024 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2024-12-09), for when the research is finished.",
+  "listed": "2024-12-09",
+  "people": []
+ },
+ "6624425": {
+  "name": "Gan Haya Mouchka",
+  "city": "Strasbourg",
+  "shetach": "france",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/6624425",
+  "confidence": "fallback",
+  "note": "Its chabad.org listing went up on Dec 12 2024 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2024-12-12), for when the research is finished.",
+  "listed": "2024-12-12",
+  "people": []
+ },
+ "6755051": {
+  "name": "Pardess Chana 12",
+  "city": "Paris",
+  "shetach": "france",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/6755051",
+  "confidence": "fallback",
+  "note": "Its chabad.org listing went up on Jan 30 2025 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2025-01-30), for when the research is finished.",
+  "listed": "2025-01-30",
+  "people": []
+ },
+ "7086672": {
+  "name": "Beth Loubavitch students",
+  "city": "Paris",
+  "shetach": "france",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/7086672",
+  "confidence": "fallback",
+  "note": "Its chabad.org listing went up on Nov 4 2025 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2025-11-04), for when the research is finished.",
+  "listed": "2025-11-04",
+  "people": []
+ },
+ "6490532": {
+  "name": "Beth Loubavitch Ile-de-France",
+  "city": "Paris",
+  "shetach": "france",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/6490532",
+  "confidence": "fallback",
+  "note": "Its chabad.org listing went up on Nov 4 2025 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2025-11-04), for when the research is finished.",
+  "listed": "2025-11-04",
+  "people": []
+ },
+ "7025746": {
+  "name": "Acci Rennes",
+  "city": "Rennes",
+  "shetach": "france",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/7025746",
+  "confidence": "fallback",
+  "note": "Its chabad.org listing went up on Nov 4 2025 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2025-11-04), for when the research is finished.",
+  "listed": "2025-11-04",
+  "people": []
+ },
+ "6965349": {
+  "name": "A.H.M Amis Habad",
+  "city": "Nice",
+  "shetach": "france",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/6965349",
+  "confidence": "fallback",
+  "note": "Its chabad.org listing went up on Mar 18 2026 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2026-03-18), for when the research is finished.",
+  "listed": "2026-03-18",
+  "people": []
+ },
+ "7224714": {
+  "name": "Beth Sarah",
+  "city": "Antibes",
+  "shetach": "france",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/7224714",
+  "confidence": "fallback",
+  "note": "Its chabad.org listing went up on Mar 18 2026 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2026-03-18), for when the research is finished.",
+  "listed": "2026-03-18",
+  "people": []
+ },
+ "6765818": {
+  "name": "Beth Sarah",
+  "city": "Juan-les-Pins",
+  "shetach": "france",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/6765818",
+  "confidence": "fallback",
+  "note": "Its chabad.org listing went up on Jul 9 2026 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2026-07-09), for when the research is finished.",
+  "listed": "2026-07-09",
+  "people": []
+ },
+ "7388818": {
+  "name": "Habad Loubavitch Menton",
+  "city": "Menton",
+  "shetach": "france",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/7388818",
+  "confidence": "fallback",
+  "note": "Its chabad.org listing went up on Jul 9 2026 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2026-07-09), for when the research is finished.",
+  "listed": "2026-07-09",
+  "people": []
+ },
+ "7464475": {
+  "name": "Association Loubavitch l'Union",
+  "city": "L'Union",
+  "shetach": "france",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/7464475",
+  "confidence": "fallback",
+  "note": "Its chabad.org listing went up on Sep 10 2026 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2026-09-10), for when the research is finished.",
+  "listed": "2026-09-10",
+  "people": []
+ }
+}
