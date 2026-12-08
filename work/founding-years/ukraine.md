@@ -141,7 +141,7 @@ fallbacks. No year: 6 by-2004 and 26 batch.
 - **The 2010 city pages** (page_cdo aids 1388xxx-1406xxx, found by searching `site:fjc.org.ua "Председатель общины"`):
   "История общины", "Образование", "Благотворительность". Kherson's (1394905) is a year-by-year timeline of the
   revival; the others are mostly prose.
-- Rabbis' pages (aid 12376xx-12376xx, e.g. Avraham Wolff 1237679) give arrival years.
+- Rabbis' pages (aid 12376xx, e.g. Avraham Wolff 1237679) give arrival years.
 
 **Read and no year:** Odessa (all its pages), Zaporozhye's kindergarten, social and activity pages, Kirovograd,
 Nikolayev's and Poltava's kindergarten and school pages, Kharkov's school, Ivano-Frankovsk's school, Lugansk's charity
