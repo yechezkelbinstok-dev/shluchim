@@ -135,6 +135,8 @@ const SRC = { tri: '#f28e2b', chabadnews: '#4e79a7', own: '#59a14f', press: '#76
 const HOW = { stated: 'Stated by the center or a paper', list: 'Published list', tri: 'therebbesimpact.com record', news: 'News report from the time',
   anniversary: '"N years ago", counted back', directory: 'Directory, IRS or state filing', 'first-mention': 'Earliest mention found',
   range: 'Bounded (by / after)', 'same-place': 'Same place as a dated one', 'not-found': 'Not found', listing: 'Listing date (fallback)', bio: 'Biography' };
+const withYear = (h) => h.high + h.medium + h.low; // the map shades by this: the share with a year, high + medium + low
+const hml = (h) => `H ${pc(h.high, h.n)}% · M ${pc(h.medium, h.n)}% · L ${pc(h.low, h.n)}%`;
 const RAMP = [[0, '#f3d6cf'], [10, '#f6e3b4'], [30, '#e4eab0'], [50, '#bfe0a8'], [70, '#86c98a'], [90, '#3f9a4a']]; // % with a year (high + medium + low)
 const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const col = (s) => css('--' + s);
@@ -179,8 +181,6 @@ fetch('data/research.json').then((x) => x.json()).then((d) => {
     r.hay = `${r.name} ${r.city} ${r.who} ${r.site} ${shName(r.sid)}`.toLowerCase();
   }
   for (const [sid, list] of group(ROWS)) { const c = (k) => list.filter((r) => r.status === k).length; HIGH.set(sid, { n: list.length, high: c('high'), medium: c('medium'), low: c('low') }); }
-const dated = (h) => h.high + h.medium + h.low; // the map shades by this: the share with a year, high + medium + low
-const hml = (h) => `H ${pc(h.high, h.n)}% · M ${pc(h.medium, h.n)}% · L ${pc(h.low, h.n)}%`;
   readHash();
   render();
   initMap();
@@ -290,7 +290,7 @@ function initMap() {
     for (const l of map.getStyle().layers) if (l.type === 'symbol') map.setLayerZoomRange(l.id, Math.max(l.minzoom || 0, 5), l.maxzoom || 24);
     map.addSource('sh', { type: 'geojson', data: SHAPES, promoteId: 'sid' });
     const colorOf = (v) => { let c = RAMP[0][1]; for (const [s, k] of RAMP) if (v >= s) c = k; return c; };
-    for (const f of SHAPES.features) { const h = HIGH.get(f.properties.sid); if (h) map.setFeatureState({ source: 'sh', id: f.properties.sid }, { c: colorOf(pc(dated(h), h.n)) }); }
+    for (const f of SHAPES.features) { const h = HIGH.get(f.properties.sid); if (h) map.setFeatureState({ source: 'sh', id: f.properties.sid }, { c: colorOf(pc(withYear(h), h.n)) }); }
     map.addLayer({ id: 'sh-fill', type: 'fill', source: 'sh', paint: { 'fill-color': ['coalesce', ['feature-state', 'c'], 'rgba(0,0,0,0)'],
       'fill-opacity': ['case', ['boolean', ['feature-state', 'dim'], false], 0.18, 0.62] } }, first);
     map.addLayer({ id: 'sh-line', type: 'line', source: 'sh', paint: { 'line-color': '#5b6670', 'line-width': ['interpolate', ['linear'], ['zoom'], 1, 0.3, 6, 1], 'line-opacity': 0.6 } }, first);
@@ -312,7 +312,7 @@ function initMap() {
       const tip = $('#hover');
       if (!d && !a) { tip.hidden = true; return; }
       if (d) { const r = ROWS.find((x) => x.id === d.properties.id); tip.innerHTML = `<b>${esc(r.name)}</b> · ${esc(yearText(r))} · ${esc(SLABEL[r.status])}`; }
-      else { const sid = a.properties.sid, h = HIGH.get(sid); tip.innerHTML = h ? `<b>${esc(shName(sid))}</b> · ${h.n} listings · with a year ${pc(dated(h), h.n)}%: high ${pc(h.high, h.n)}% (${h.high}), medium ${pc(h.medium, h.n)}% (${h.medium}), low ${pc(h.low, h.n)}% (${h.low})` : `<b>${esc(shName(sid))}</b>`; }
+      else { const sid = a.properties.sid, h = HIGH.get(sid); tip.innerHTML = h ? `<b>${esc(shName(sid))}</b> · ${h.n} listings · with a year ${pc(withYear(h), h.n)}%: high ${pc(h.high, h.n)}% (${h.high}), medium ${pc(h.medium, h.n)}% (${h.medium}), low ${pc(h.low, h.n)}% (${h.low})` : `<b>${esc(shName(sid))}</b>`; }
       tip.hidden = false;
       const w = $('#mapbox').clientWidth; tip.style.left = Math.min(e.point.x + 14, w - tip.offsetWidth - 6) + 'px'; tip.style.top = (e.point.y + 14) + 'px';
     });
