@@ -24,6 +24,11 @@ time").** Screenshot the shetach's card as the site draws it (copy web/ to a scr
 `  useCenters();\n` in a copy of index.html, serve it, call `__show('<id>')` in Playwright and screenshot `#card`)
 and send it to the owner.
 
+**Head photos re-cropped tighter (owner, Dec 8: "Why is it so damn zoomed out? ... Poland ... Turkey", Qatar left as
+it is for its blur):** 24 photos whose face filled under ~42% of the frame (OpenCV's face box; most are 45-55%) were
+cropped again from their sources with the face about 46% across and the hat in frame (`scripts/head-photos/tighten.py`;
+their head-photos.json entries now `keep: true` with the old crop in the note). Alabama's source is only 115 px.
+
 **No deploy checks after research pushes (owner, Dec 8: "I don't want you to be checking every time now. Page deploying ... I don't want that to become a new step of the research").** Push and report; don't poll GitHub Actions or Pages.
 
 **By-2004 and batch are not progress; fallback is a probable year, not nothing (owner, Dec 8):**
