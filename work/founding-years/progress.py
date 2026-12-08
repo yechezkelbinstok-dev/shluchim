@@ -44,6 +44,8 @@ for name, sids in groups.items():
             k['df'] += not any((fy.get(i) or {}).get('year') for i in ids) and any((fy.get(i) or {}).get('confidence') == 'fallback' for i in ids)
             # listed by 2004 and nothing more: its own category (owner, Dec 8)
             k['b'] += sum(1 for i in ids if (fy.get(i) or {}).get('confidence') == 'by2004')
+            # only a listing date that was a batch upload or a reset: its own category, never a year (owner, Dec 8)
+            k['bt'] += sum(1 for i in ids if (fy.get(i) or {}).get('confidence') == 'batch')
     T.update(k); lines.append(f"  {name}: high {k['h']} of {k['l']} listings ({100*k['h']/k['l']:.0f}%); {k['dl']} of {k['d']} dots left ({100*k['dl']/k['d']:.0f}%), {k['ll']} of {k['l']} listings")
 # The owner's metric (Nov 8): the share of listings that are HIGH ("the goal is 100% high. Or let's say like 90-95% high").
 y = T['l'] - T['ll']
@@ -51,4 +53,5 @@ print(f"HIGH: {T['h']} of {T['l']} listings ({100*T['h']/T['l']:.1f}%); {100*T['
 print(f"LEFT: {T['dl']} of {T['d']} dots ({100*T['dl']/T['d']:.1f}%), {T['ll']} of {T['l']} listings ({100*T['ll']/T['l']:.1f}%)")
 if T['f']: print(f"  of them FALLBACK (only the chabad.org listing date, kept apart until the research is done): {T['f']} listings, {T['df']} dots")
 if T['b']: print(f"  of them BY 2004 ONLY (nothing but chabad.org's 2004 listing): {T['b']} listings")
+if T['bt']: print(f"  of them BATCH-LISTED (only a listing date that was a batch upload or a reset, never to be used): {T['bt']} listings")
 if len(lines) > 1: print('\n'.join(lines))

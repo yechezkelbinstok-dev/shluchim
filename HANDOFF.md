@@ -18,6 +18,27 @@ fucking firecrawl idiot for when web fetch doesn't work" — anash.org answers W
 a page, go to Firecrawl at once (its image search finds photos with their pages; a page screenshot shows a blocked
 site's picture), don't keep retrying with curl (the classifier also blocks that as bot-check circumvention).
 
+## ▶ Dec 8: every chabad.org listing date saved; batch-uploaded dates in their own category, `batch` (LIVE)
+- `data/chabad-listing-dates.json`: `dates` = the day each of the 4,220 chabad.org listings went online
+  (`publicationDate` on `https://www.chabad.org/api/content/<id>/metadata?tid=7152`, free, 12 parallel curls, ~2 min).
+  **Use this file; don't fetch again.** Earlier sessions kept these only in scratch folders.
+- Owner, Dec 8: listing dates after 2004 are usually close, but some were batch uploads; "put them in their own category"
+  so a later "just use what you have" never takes them. `work/founding-years/listing_batches.py` writes `unusable`
+  (453 ids, with `kind` and `why`) into that file:
+  - `batch` (346): a day when 4+ listings of one country went up and most of the dated ones began 2+ years earlier, or
+    20+ that day (Jan 6 2005: 134 Russia/Ukraine/Uzbekistan/Belarus; Sept 26-29 2006: 38 France, Beth Loubavitch;
+    Feb 14 2007: Argentina + Israel; Sept 24 2012: Morocco; Nov 11 2020: Kazakhstan; several small Israeli days); and
+    2+ listings of one city on the same day (a center typing in its departments: 44 of 63 dated ones began 2+ years
+    earlier, against 342 of 1,451 listings put up alone).
+  - `republished` (26): the date is over a year later than the 10 listings numbered just before it (numbers run in
+    order of creation), so it was reset.
+  - `late2004` (81): Jul 23-Dec 31 2004, the backlog after the first online day.
+- `work/founding-years/apply_batch_category.py` moved the entries that rested on such a date to confidence **`batch`**
+  (no year, `listed` kept, old year in the note): 22 `fallback` (France's Beth Loubavitch network and others) and 14
+  LOW years from the Nov 11 listing-year fallback (US/Canada departments). Research page: "Batch-listed (date
+  unusable)"; progress.py and status.py count it. The other 417 flagged listings have real years or no entry yet:
+  the list is there for any listing-date fallback to honor.
+
 ## ▶ Dec 8 (latest): France's founding years started (batch fr-01; notes work/founding-years/france.md)
 - Owner: "please get started on France research". 114 of France's chabad.org listings had no entry. Each now has one:
   - 1 high: Chabad on Campus Sceaux, July 2011 (CrownHeights.info, Nov 2011, "opened just four months ago").

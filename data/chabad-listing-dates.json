@@ -4221,5 +4221,1820 @@
 "7504882": "2026-09-16",
 "7506279": "2026-09-10",
 "7523084": "2026-09-23"
+},
+"unusable_about": "Listing dates that are upload dates, not openings, so never to be used as a year, not even at the end (owner, Dec 8): 'batch' (a network's or a center's listings typed in together), 'republished' (date reset), 'late2004' (the backlog after the first online day). Built by work/founding-years/listing_batches.py.",
+"unusable": {
+"118512": {
+"kind": "late2004",
+"why": "listed 2004-12-01, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"155891": {
+"kind": "late2004",
+"why": "listed 2004-07-23, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"155894": {
+"kind": "late2004",
+"why": "listed 2004-07-23, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"157392": {
+"kind": "late2004",
+"why": "listed 2004-07-29, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"157624": {
+"kind": "late2004",
+"why": "listed 2004-07-30, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"157625": {
+"kind": "late2004",
+"why": "listed 2004-07-30, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"157731": {
+"kind": "late2004",
+"why": "listed 2004-08-02, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"157769": {
+"kind": "late2004",
+"why": "listed 2004-08-02, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"157824": {
+"kind": "late2004",
+"why": "listed 2004-08-02, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"157826": {
+"kind": "late2004",
+"why": "listed 2004-08-02, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"158055": {
+"kind": "late2004",
+"why": "listed 2004-08-02, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"158118": {
+"kind": "late2004",
+"why": "listed 2004-08-02, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"158198": {
+"kind": "late2004",
+"why": "listed 2004-08-02, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"158454": {
+"kind": "late2004",
+"why": "listed 2004-08-06, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"159405": {
+"kind": "late2004",
+"why": "listed 2004-08-09, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"159410": {
+"kind": "late2004",
+"why": "listed 2004-08-09, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"159422": {
+"kind": "late2004",
+"why": "listed 2004-08-10, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"159448": {
+"kind": "late2004",
+"why": "listed 2004-08-10, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"159647": {
+"kind": "late2004",
+"why": "listed 2004-08-11, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"159682": {
+"kind": "batch",
+"why": "2004-08-11: one of 4 US listings put up that day (5 that day in all); 4 of the 4 with known years began 2+ years earlier"
+},
+"159690": {
+"kind": "batch",
+"why": "2004-08-11: one of 4 US listings put up that day (5 that day in all); 4 of the 4 with known years began 2+ years earlier"
+},
+"159799": {
+"kind": "batch",
+"why": "2004-08-11: one of 4 US listings put up that day (5 that day in all); 4 of the 4 with known years began 2+ years earlier"
+},
+"160169": {
+"kind": "batch",
+"why": "2004-08-11: one of 4 US listings put up that day (5 that day in all); 4 of the 4 with known years began 2+ years earlier"
+},
+"160380": {
+"kind": "late2004",
+"why": "listed 2004-08-12, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"160382": {
+"kind": "late2004",
+"why": "listed 2004-08-12, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"160742": {
+"kind": "late2004",
+"why": "listed 2004-08-13, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"164086": {
+"kind": "late2004",
+"why": "listed 2004-08-24, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"164329": {
+"kind": "late2004",
+"why": "listed 2004-08-25, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"164331": {
+"kind": "late2004",
+"why": "listed 2004-08-25, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"164333": {
+"kind": "late2004",
+"why": "listed 2004-08-25, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"164342": {
+"kind": "late2004",
+"why": "listed 2004-08-25, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"164346": {
+"kind": "late2004",
+"why": "listed 2004-08-25, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"164454": {
+"kind": "late2004",
+"why": "listed 2004-08-25, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"169223": {
+"kind": "late2004",
+"why": "listed 2004-09-01, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"169254": {
+"kind": "late2004",
+"why": "listed 2004-09-01, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"169299": {
+"kind": "late2004",
+"why": "listed 2004-09-01, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"169346": {
+"kind": "late2004",
+"why": "listed 2004-09-01, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"170160": {
+"kind": "late2004",
+"why": "listed 2004-09-02, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"170214": {
+"kind": "late2004",
+"why": "listed 2004-09-02, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"170281": {
+"kind": "late2004",
+"why": "listed 2004-09-02, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"174119": {
+"kind": "late2004",
+"why": "listed 2004-09-08, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"174317": {
+"kind": "late2004",
+"why": "listed 2004-09-09, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"174540": {
+"kind": "late2004",
+"why": "listed 2004-09-09, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"174719": {
+"kind": "late2004",
+"why": "listed 2004-09-09, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"175402": {
+"kind": "late2004",
+"why": "listed 2004-09-12, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"176735": {
+"kind": "late2004",
+"why": "listed 2004-09-20, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"211696": {
+"kind": "late2004",
+"why": "listed 2004-10-10, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"211894": {
+"kind": "late2004",
+"why": "listed 2004-10-11, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"212289": {
+"kind": "late2004",
+"why": "listed 2004-10-12, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"212291": {
+"kind": "late2004",
+"why": "listed 2004-10-12, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"213095": {
+"kind": "late2004",
+"why": "listed 2004-10-14, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"213098": {
+"kind": "late2004",
+"why": "listed 2004-10-20, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"213099": {
+"kind": "late2004",
+"why": "listed 2004-10-20, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"213104": {
+"kind": "late2004",
+"why": "listed 2004-10-14, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"213962": {
+"kind": "late2004",
+"why": "listed 2004-10-20, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"214174": {
+"kind": "late2004",
+"why": "listed 2004-10-19, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"214924": {
+"kind": "late2004",
+"why": "listed 2004-10-21, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"215580": {
+"kind": "batch",
+"why": "2005-01-06: one of 1 ISR listings put up that day (134 that day in all)"
+},
+"216023": {
+"kind": "late2004",
+"why": "listed 2004-10-25, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"216339": {
+"kind": "late2004",
+"why": "listed 2004-10-26, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"216500": {
+"kind": "late2004",
+"why": "listed 2004-10-27, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"216555": {
+"kind": "late2004",
+"why": "listed 2004-10-28, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"217615": {
+"kind": "late2004",
+"why": "listed 2004-11-01, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"220820": {
+"kind": "late2004",
+"why": "listed 2004-11-15, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"221022": {
+"kind": "late2004",
+"why": "listed 2004-11-11, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"221038": {
+"kind": "late2004",
+"why": "listed 2004-11-11, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"221062": {
+"kind": "late2004",
+"why": "listed 2004-11-11, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"221084": {
+"kind": "late2004",
+"why": "listed 2004-11-11, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"221245": {
+"kind": "late2004",
+"why": "listed 2004-11-11, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"222091": {
+"kind": "late2004",
+"why": "listed 2004-11-15, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"222957": {
+"kind": "late2004",
+"why": "listed 2004-11-17, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"222991": {
+"kind": "late2004",
+"why": "listed 2004-11-17, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"223137": {
+"kind": "batch",
+"why": "2005-01-05: one of 2 listings in New York put up the same day (a center typing in several listings at once)"
+},
+"223146": {
+"kind": "batch",
+"why": "2005-01-05: one of 2 listings in New York put up the same day (a center typing in several listings at once)"
+},
+"223158": {
+"kind": "late2004",
+"why": "listed 2004-11-17, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"223658": {
+"kind": "late2004",
+"why": "listed 2004-11-18, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"224356": {
+"kind": "late2004",
+"why": "listed 2004-11-22, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"225488": {
+"kind": "late2004",
+"why": "listed 2004-11-23, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"225554": {
+"kind": "late2004",
+"why": "listed 2004-11-23, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"225816": {
+"kind": "late2004",
+"why": "listed 2004-11-24, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"225825": {
+"kind": "late2004",
+"why": "listed 2004-11-24, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"234347": {
+"kind": "late2004",
+"why": "listed 2004-11-30, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"234934": {
+"kind": "late2004",
+"why": "listed 2004-12-02, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"235922": {
+"kind": "batch",
+"why": "2004-12-06: one of 5 RUS listings put up that day (9 that day in all); 3 of the 4 with known years began 2+ years earlier"
+},
+"237912": {
+"kind": "late2004",
+"why": "listed 2004-12-06, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"237918": {
+"kind": "late2004",
+"why": "listed 2004-12-06, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"237922": {
+"kind": "late2004",
+"why": "listed 2004-12-06, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"237930": {
+"kind": "batch",
+"why": "2004-12-06: one of 5 RUS listings put up that day (9 that day in all); 3 of the 4 with known years began 2+ years earlier"
+},
+"237932": {
+"kind": "batch",
+"why": "2004-12-06: one of 5 RUS listings put up that day (9 that day in all); 3 of the 4 with known years began 2+ years earlier"
+},
+"237953": {
+"kind": "batch",
+"why": "2004-12-06: one of 5 RUS listings put up that day (9 that day in all); 3 of the 4 with known years began 2+ years earlier"
+},
+"237954": {
+"kind": "batch",
+"why": "2004-12-06: one of 5 RUS listings put up that day (9 that day in all); 3 of the 4 with known years began 2+ years earlier"
+},
+"237965": {
+"kind": "late2004",
+"why": "listed 2004-12-06, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"246082": {
+"kind": "late2004",
+"why": "listed 2004-12-28, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start)"
+},
+"249250": {
+"kind": "batch",
+"why": "2005-01-06: one of 60 RUS listings put up that day (134 that day in all); 12 of the 16 with known years began 2+ years earlier"
+},
+"249251": {
+"kind": "batch",
+"why": "2005-01-06: one of 60 RUS listings put up that day (134 that day in all); 12 of the 16 with known years began 2+ years earlier"
+},
+"249253": {
+"kind": "batch",
+"why": "2005-01-06: one of 60 RUS listings put up that day (134 that day in all); 12 of the 16 with known years began 2+ years earlier"
+},
+"249280": {
+"kind": "batch",
+"why": "2005-01-06: one of 3 KAZ listings put up that day (134 that day in all); 1 of the 1 with known years began 2+ years earlier"
+},
+"249283": {
+"kind": "batch",
+"why": "2005-01-06: one of 2 KGZ listings put up that day (134 that day in all); 1 of the 1 with known years began 2+ years earlier"
+},
+"249317": {
+"kind": "batch",
+"why": "2005-01-06: one of 7 UZB listings put up that day (134 that day in all)"
+},
+"249319": {
+"kind": "batch",
+"why": "2005-01-06: one of 7 UZB listings put up that day (134 that day in all)"
+},
+"249322": {
+"kind": "batch",
+"why": "2005-01-06: one of 1 EST listings put up that day (134 that day in all)"
+},
+"249329": {
+"kind": "batch",
+"why": "2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier"
+},
+"249344": {
+"kind": "batch",
+"why": "2005-01-06: one of 60 RUS listings put up that day (134 that day in all); 12 of the 16 with known years began 2+ years earlier"
+},
+"249347": {
+"kind": "batch",
+"why": "2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier"
+},
+"249349": {
+"kind": "batch",
+"why": "2005-01-06: one of 6 BLR listings put up that day (134 that day in all); 1 of the 1 with known years began 2+ years earlier"
+},
+"249350": {
+"kind": "batch",
+"why": "2005-01-06: one of 6 BLR listings put up that day (134 that day in all); 1 of the 1 with known years began 2+ years earlier"
+},
+"249351": {
+"kind": "batch",
+"why": "2005-01-06: one of 6 BLR listings put up that day (134 that day in all); 1 of the 1 with known years began 2+ years earlier"
+},
+"249353": {
+"kind": "batch",
+"why": "2005-01-06: one of 3 KAZ listings put up that day (134 that day in all); 1 of the 1 with known years began 2+ years earlier"
+},
+"249363": {
+"kind": "batch",
+"why": "2005-01-06: one of 2 KGZ listings put up that day (134 that day in all); 1 of the 1 with known years began 2+ years earlier"
+},
+"249372": {
+"kind": "batch",
+"why": "2005-01-06: one of 60 RUS listings put up that day (134 that day in all); 12 of the 16 with known years began 2+ years earlier"
+},
+"249394": {
+"kind": "batch",
+"why": "2005-01-06: one of 60 RUS listings put up that day (134 that day in all); 12 of the 16 with known years began 2+ years earlier"
+},
+"249409": {
+"kind": "batch",
+"why": "2005-01-06: one of 60 RUS listings put up that day (134 that day in all); 12 of the 16 with known years began 2+ years earlier"
+},
+"249421": {
+"kind": "batch",
+"why": "2005-01-06: one of 60 RUS listings put up that day (134 that day in all); 12 of the 16 with known years began 2+ years earlier"
+},
+"249424": {
+"kind": "batch",
+"why": "2005-01-06: one of 60 RUS listings put up that day (134 that day in all); 12 of the 16 with known years began 2+ years earlier"
+},
+"249430": {
+"kind": "batch",
+"why": "2005-01-06: one of 60 RUS listings put up that day (134 that day in all); 12 of the 16 with known years began 2+ years earlier"
+},
+"249431": {
+"kind": "batch",
+"why": "2005-01-06: one of 60 RUS listings put up that day (134 that day in all); 12 of the 16 with known years began 2+ years earlier"
+},
+"249432": {
+"kind": "batch",
+"why": "2005-01-06: one of 60 RUS listings put up that day (134 that day in all); 12 of the 16 with known years began 2+ years earlier"
+},
+"249433": {
+"kind": "batch",
+"why": "2005-01-06: one of 60 RUS listings put up that day (134 that day in all); 12 of the 16 with known years began 2+ years earlier"
+},
+"249434": {
+"kind": "batch",
+"why": "2005-01-06: one of 60 RUS listings put up that day (134 that day in all); 12 of the 16 with known years began 2+ years earlier"
+},
+"249435": {
+"kind": "batch",
+"why": "2005-01-06: one of 60 RUS listings put up that day (134 that day in all); 12 of the 16 with known years began 2+ years earlier"
+},
+"249436": {
+"kind": "batch",
+"why": "2005-01-06: one of 60 RUS listings put up that day (134 that day in all); 12 of the 16 with known years began 2+ years earlier"
+},
+"249438": {
+"kind": "batch",
+"why": "2005-01-06: one of 60 RUS listings put up that day (134 that day in all); 12 of the 16 with known years began 2+ years earlier"
+},
+"249439": {
+"kind": "batch",
+"why": "2005-01-06: one of 60 RUS listings put up that day (134 that day in all); 12 of the 16 with known years began 2+ years earlier"
+},
+"249442": {
+"kind": "batch",
+"why": "2005-01-06: one of 60 RUS listings put up that day (134 that day in all); 12 of the 16 with known years began 2+ years earlier"
+},
+"249448": {
+"kind": "batch",
+"why": "2005-01-06: one of 60 RUS listings put up that day (134 that day in all); 12 of the 16 with known years began 2+ years earlier"
+},
+"249460": {
+"kind": "batch",
+"why": "2005-01-06: one of 60 RUS listings put up that day (134 that day in all); 12 of the 16 with known years began 2+ years earlier"
+},
+"249466": {
+"kind": "batch",
+"why": "2005-01-06: one of 60 RUS listings put up that day (134 that day in all); 12 of the 16 with known years began 2+ years earlier"
+},
+"249485": {
+"kind": "batch",
+"why": "2005-01-06: one of 60 RUS listings put up that day (134 that day in all); 12 of the 16 with known years began 2+ years earlier"
+},
+"249510": {
+"kind": "batch",
+"why": "2005-01-06: one of 60 RUS listings put up that day (134 that day in all); 12 of the 16 with known years began 2+ years earlier"
+},
+"249523": {
+"kind": "batch",
+"why": "2005-01-06: one of 60 RUS listings put up that day (134 that day in all); 12 of the 16 with known years began 2+ years earlier"
+},
+"249524": {
+"kind": "batch",
+"why": "2005-01-06: one of 60 RUS listings put up that day (134 that day in all); 12 of the 16 with known years began 2+ years earlier"
+},
+"249533": {
+"kind": "batch",
+"why": "2005-01-06: one of 60 RUS listings put up that day (134 that day in all); 12 of the 16 with known years began 2+ years earlier"
+},
+"249549": {
+"kind": "batch",
+"why": "2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier"
+},
+"249551": {
+"kind": "batch",
+"why": "2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier"
+},
+"249552": {
+"kind": "batch",
+"why": "2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier"
+},
+"249565": {
+"kind": "batch",
+"why": "2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier"
+},
+"249566": {
+"kind": "batch",
+"why": "2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier"
+},
+"249572": {
+"kind": "batch",
+"why": "2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier"
+},
+"249574": {
+"kind": "batch",
+"why": "2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier"
+},
+"249594": {
+"kind": "batch",
+"why": "2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier"
+},
+"249596": {
+"kind": "batch",
+"why": "2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier"
+},
+"249597": {
+"kind": "batch",
+"why": "2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier"
+},
+"249614": {
+"kind": "batch",
+"why": "2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier"
+},
+"249615": {
+"kind": "batch",
+"why": "2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier"
+},
+"249617": {
+"kind": "batch",
+"why": "2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier"
+},
+"249618": {
+"kind": "batch",
+"why": "2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier"
+},
+"249625": {
+"kind": "batch",
+"why": "2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier"
+},
+"249634": {
+"kind": "batch",
+"why": "2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier"
+},
+"249636": {
+"kind": "batch",
+"why": "2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier"
+},
+"249639": {
+"kind": "batch",
+"why": "2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier"
+},
+"249645": {
+"kind": "batch",
+"why": "2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier"
+},
+"249647": {
+"kind": "batch",
+"why": "2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier"
+},
+"249653": {
+"kind": "batch",
+"why": "2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier"
+},
+"249682": {
+"kind": "batch",
+"why": "2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier"
+},
+"249686": {
+"kind": "batch",
+"why": "2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier"
+},
+"249713": {
+"kind": "batch",
+"why": "2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier"
+},
+"249716": {
+"kind": "batch",
+"why": "2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier"
+},
+"249724": {
+"kind": "batch",
+"why": "2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier"
+},
+"249726": {
+"kind": "batch",
+"why": "2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier"
+},
+"249732": {
+"kind": "batch",
+"why": "2005-01-06: one of 7 UZB listings put up that day (134 that day in all)"
+},
+"249734": {
+"kind": "batch",
+"why": "2005-01-06: one of 7 UZB listings put up that day (134 that day in all)"
+},
+"249758": {
+"kind": "batch",
+"why": "2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier"
+},
+"249762": {
+"kind": "batch",
+"why": "2005-01-06: one of 60 RUS listings put up that day (134 that day in all); 12 of the 16 with known years began 2+ years earlier"
+},
+"249763": {
+"kind": "batch",
+"why": "2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier"
+},
+"249764": {
+"kind": "batch",
+"why": "2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier"
+},
+"249766": {
+"kind": "batch",
+"why": "2005-01-06: one of 60 RUS listings put up that day (134 that day in all); 12 of the 16 with known years began 2+ years earlier"
+},
+"249774": {
+"kind": "batch",
+"why": "2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier"
+},
+"250770": {
+"kind": "batch",
+"why": "2005-01-06: one of 6 BLR listings put up that day (134 that day in all); 1 of the 1 with known years began 2+ years earlier"
+},
+"250771": {
+"kind": "batch",
+"why": "2005-01-06: one of 6 BLR listings put up that day (134 that day in all); 1 of the 1 with known years began 2+ years earlier"
+},
+"250809": {
+"kind": "batch",
+"why": "2005-01-06: one of 7 UZB listings put up that day (134 that day in all)"
+},
+"250826": {
+"kind": "batch",
+"why": "2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier"
+},
+"250830": {
+"kind": "batch",
+"why": "2005-01-06: one of 60 RUS listings put up that day (134 that day in all); 12 of the 16 with known years began 2+ years earlier"
+},
+"250838": {
+"kind": "batch",
+"why": "2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier"
+},
+"250895": {
+"kind": "batch",
+"why": "2005-01-06: one of 60 RUS listings put up that day (134 that day in all); 12 of the 16 with known years began 2+ years earlier"
+},
+"250897": {
+"kind": "batch",
+"why": "2005-01-06: one of 60 RUS listings put up that day (134 that day in all); 12 of the 16 with known years began 2+ years earlier"
+},
+"250901": {
+"kind": "batch",
+"why": "2005-01-06: one of 60 RUS listings put up that day (134 that day in all); 12 of the 16 with known years began 2+ years earlier"
+},
+"250918": {
+"kind": "batch",
+"why": "2005-01-06: one of 60 RUS listings put up that day (134 that day in all); 12 of the 16 with known years began 2+ years earlier"
+},
+"250966": {
+"kind": "batch",
+"why": "2005-01-06: one of 60 RUS listings put up that day (134 that day in all); 12 of the 16 with known years began 2+ years earlier"
+},
+"251063": {
+"kind": "batch",
+"why": "2005-01-06: one of 60 RUS listings put up that day (134 that day in all); 12 of the 16 with known years began 2+ years earlier"
+},
+"251068": {
+"kind": "batch",
+"why": "2005-01-06: one of 60 RUS listings put up that day (134 that day in all); 12 of the 16 with known years began 2+ years earlier"
+},
+"251069": {
+"kind": "batch",
+"why": "2005-01-06: one of 60 RUS listings put up that day (134 that day in all); 12 of the 16 with known years began 2+ years earlier"
+},
+"251070": {
+"kind": "batch",
+"why": "2005-01-06: one of 60 RUS listings put up that day (134 that day in all); 12 of the 16 with known years began 2+ years earlier"
+},
+"251071": {
+"kind": "batch",
+"why": "2005-01-06: one of 60 RUS listings put up that day (134 that day in all); 12 of the 16 with known years began 2+ years earlier"
+},
+"251072": {
+"kind": "batch",
+"why": "2005-01-06: one of 60 RUS listings put up that day (134 that day in all); 12 of the 16 with known years began 2+ years earlier"
+},
+"251073": {
+"kind": "batch",
+"why": "2005-01-06: one of 60 RUS listings put up that day (134 that day in all); 12 of the 16 with known years began 2+ years earlier"
+},
+"251078": {
+"kind": "batch",
+"why": "2005-01-06: one of 60 RUS listings put up that day (134 that day in all); 12 of the 16 with known years began 2+ years earlier"
+},
+"251086": {
+"kind": "batch",
+"why": "2005-01-06: one of 60 RUS listings put up that day (134 that day in all); 12 of the 16 with known years began 2+ years earlier"
+},
+"251128": {
+"kind": "batch",
+"why": "2005-01-06: one of 60 RUS listings put up that day (134 that day in all); 12 of the 16 with known years began 2+ years earlier"
+},
+"251161": {
+"kind": "batch",
+"why": "2005-01-06: one of 60 RUS listings put up that day (134 that day in all); 12 of the 16 with known years began 2+ years earlier"
+},
+"251184": {
+"kind": "batch",
+"why": "2005-01-06: one of 60 RUS listings put up that day (134 that day in all); 12 of the 16 with known years began 2+ years earlier"
+},
+"251237": {
+"kind": "batch",
+"why": "2005-01-06: one of 60 RUS listings put up that day (134 that day in all); 12 of the 16 with known years began 2+ years earlier"
+},
+"251256": {
+"kind": "batch",
+"why": "2005-01-06: one of 60 RUS listings put up that day (134 that day in all); 12 of the 16 with known years began 2+ years earlier"
+},
+"251257": {
+"kind": "batch",
+"why": "2005-01-06: one of 60 RUS listings put up that day (134 that day in all); 12 of the 16 with known years began 2+ years earlier"
+},
+"251268": {
+"kind": "batch",
+"why": "2005-01-06: one of 60 RUS listings put up that day (134 that day in all); 12 of the 16 with known years began 2+ years earlier"
+},
+"251344": {
+"kind": "batch",
+"why": "2005-01-06: one of 60 RUS listings put up that day (134 that day in all); 12 of the 16 with known years began 2+ years earlier"
+},
+"251393": {
+"kind": "batch",
+"why": "2005-01-06: one of 60 RUS listings put up that day (134 that day in all); 12 of the 16 with known years began 2+ years earlier"
+},
+"251397": {
+"kind": "batch",
+"why": "2005-01-06: one of 60 RUS listings put up that day (134 that day in all); 12 of the 16 with known years began 2+ years earlier"
+},
+"251424": {
+"kind": "batch",
+"why": "2005-01-06: one of 60 RUS listings put up that day (134 that day in all); 12 of the 16 with known years began 2+ years earlier"
+},
+"251459": {
+"kind": "batch",
+"why": "2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier"
+},
+"251504": {
+"kind": "batch",
+"why": "2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier"
+},
+"251522": {
+"kind": "batch",
+"why": "2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier"
+},
+"251535": {
+"kind": "batch",
+"why": "2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier"
+},
+"251538": {
+"kind": "batch",
+"why": "2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier"
+},
+"251539": {
+"kind": "batch",
+"why": "2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier"
+},
+"251540": {
+"kind": "batch",
+"why": "2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier"
+},
+"251541": {
+"kind": "batch",
+"why": "2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier"
+},
+"251542": {
+"kind": "batch",
+"why": "2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier"
+},
+"251548": {
+"kind": "batch",
+"why": "2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier"
+},
+"251553": {
+"kind": "batch",
+"why": "2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier"
+},
+"251554": {
+"kind": "batch",
+"why": "2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier"
+},
+"251555": {
+"kind": "batch",
+"why": "2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier"
+},
+"251568": {
+"kind": "batch",
+"why": "2005-01-06: one of 7 UZB listings put up that day (134 that day in all)"
+},
+"251596": {
+"kind": "batch",
+"why": "2005-01-06: one of 6 BLR listings put up that day (134 that day in all); 1 of the 1 with known years began 2+ years earlier"
+},
+"251606": {
+"kind": "batch",
+"why": "2005-01-06: one of 3 KAZ listings put up that day (134 that day in all); 1 of the 1 with known years began 2+ years earlier"
+},
+"251617": {
+"kind": "batch",
+"why": "2005-01-06: one of 60 RUS listings put up that day (134 that day in all); 12 of the 16 with known years began 2+ years earlier"
+},
+"251623": {
+"kind": "batch",
+"why": "2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier"
+},
+"251630": {
+"kind": "batch",
+"why": "2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier"
+},
+"251631": {
+"kind": "batch",
+"why": "2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier"
+},
+"251634": {
+"kind": "batch",
+"why": "2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier"
+},
+"251635": {
+"kind": "batch",
+"why": "2005-01-06: one of 60 RUS listings put up that day (134 that day in all); 12 of the 16 with known years began 2+ years earlier"
+},
+"251669": {
+"kind": "batch",
+"why": "2005-01-06: one of 60 RUS listings put up that day (134 that day in all); 12 of the 16 with known years began 2+ years earlier"
+},
+"251692": {
+"kind": "batch",
+"why": "2005-01-06: one of 60 RUS listings put up that day (134 that day in all); 12 of the 16 with known years began 2+ years earlier"
+},
+"251701": {
+"kind": "batch",
+"why": "2005-01-06: one of 60 RUS listings put up that day (134 that day in all); 12 of the 16 with known years began 2+ years earlier"
+},
+"251719": {
+"kind": "batch",
+"why": "2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier"
+},
+"251725": {
+"kind": "batch",
+"why": "2005-01-06: one of 7 UZB listings put up that day (134 that day in all)"
+},
+"251726": {
+"kind": "batch",
+"why": "2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier"
+},
+"315740": {
+"kind": "batch",
+"why": "2005-09-25: one of 3 listings in Ashkelon put up the same day (a center typing in several listings at once)"
+},
+"315742": {
+"kind": "batch",
+"why": "2005-09-25: one of 3 listings in Ashkelon put up the same day (a center typing in several listings at once)"
+},
+"315745": {
+"kind": "batch",
+"why": "2005-09-25: one of 3 listings in Ashkelon put up the same day (a center typing in several listings at once)"
+},
+"318216": {
+"kind": "batch",
+"why": "2005-10-07: one of 2 listings in Berlin put up the same day (a center typing in several listings at once)"
+},
+"318221": {
+"kind": "batch",
+"why": "2005-10-07: one of 2 listings in Berlin put up the same day (a center typing in several listings at once)"
+},
+"405381": {
+"kind": "batch",
+"why": "2006-07-20: one of 2 listings in Utrecht put up the same day (a center typing in several listings at once)"
+},
+"405398": {
+"kind": "batch",
+"why": "2006-07-20: one of 2 listings in Utrecht put up the same day (a center typing in several listings at once)"
+},
+"427615": {
+"kind": "batch",
+"why": "2006-09-19: one of 2 listings in Amsterdam put up the same day (a center typing in several listings at once)"
+},
+"427805": {
+"kind": "batch",
+"why": "2006-09-19: one of 2 listings in Amsterdam put up the same day (a center typing in several listings at once)"
+},
+"430314": {
+"kind": "batch",
+"why": "2006-09-26: one of 9 FRA listings put up that day (10 that day in all); 1 of the 1 with known years began 2+ years earlier"
+},
+"430323": {
+"kind": "batch",
+"why": "2006-09-26: one of 9 FRA listings put up that day (10 that day in all); 1 of the 1 with known years began 2+ years earlier"
+},
+"430337": {
+"kind": "batch",
+"why": "2006-09-26: one of 9 FRA listings put up that day (10 that day in all); 1 of the 1 with known years began 2+ years earlier"
+},
+"430344": {
+"kind": "batch",
+"why": "2006-09-26: one of 9 FRA listings put up that day (10 that day in all); 1 of the 1 with known years began 2+ years earlier"
+},
+"430347": {
+"kind": "batch",
+"why": "2006-09-26: one of 9 FRA listings put up that day (10 that day in all); 1 of the 1 with known years began 2+ years earlier"
+},
+"430349": {
+"kind": "batch",
+"why": "2006-09-26: one of 9 FRA listings put up that day (10 that day in all); 1 of the 1 with known years began 2+ years earlier"
+},
+"430353": {
+"kind": "batch",
+"why": "2006-09-26: one of 9 FRA listings put up that day (10 that day in all); 1 of the 1 with known years began 2+ years earlier"
+},
+"430356": {
+"kind": "batch",
+"why": "2006-09-26: one of 9 FRA listings put up that day (10 that day in all); 1 of the 1 with known years began 2+ years earlier"
+},
+"430360": {
+"kind": "batch",
+"why": "2006-09-26: one of 9 FRA listings put up that day (10 that day in all); 1 of the 1 with known years began 2+ years earlier"
+},
+"431219": {
+"kind": "batch",
+"why": "2006-09-28: one of 13 FRA listings put up that day (14 that day in all); 7 of the 9 with known years began 2+ years earlier"
+},
+"431224": {
+"kind": "batch",
+"why": "2006-09-28: one of 13 FRA listings put up that day (14 that day in all); 7 of the 9 with known years began 2+ years earlier"
+},
+"431225": {
+"kind": "batch",
+"why": "2006-09-28: one of 13 FRA listings put up that day (14 that day in all); 7 of the 9 with known years began 2+ years earlier"
+},
+"431226": {
+"kind": "batch",
+"why": "2006-09-28: one of 13 FRA listings put up that day (14 that day in all); 7 of the 9 with known years began 2+ years earlier"
+},
+"431228": {
+"kind": "batch",
+"why": "2006-09-28: one of 13 FRA listings put up that day (14 that day in all); 7 of the 9 with known years began 2+ years earlier"
+},
+"431263": {
+"kind": "batch",
+"why": "2006-09-28: one of 13 FRA listings put up that day (14 that day in all); 7 of the 9 with known years began 2+ years earlier"
+},
+"431264": {
+"kind": "batch",
+"why": "2006-09-28: one of 13 FRA listings put up that day (14 that day in all); 7 of the 9 with known years began 2+ years earlier"
+},
+"431265": {
+"kind": "batch",
+"why": "2006-09-28: one of 13 FRA listings put up that day (14 that day in all); 7 of the 9 with known years began 2+ years earlier"
+},
+"431266": {
+"kind": "batch",
+"why": "2006-09-28: one of 13 FRA listings put up that day (14 that day in all); 7 of the 9 with known years began 2+ years earlier"
+},
+"431267": {
+"kind": "batch",
+"why": "2006-09-28: one of 13 FRA listings put up that day (14 that day in all); 7 of the 9 with known years began 2+ years earlier"
+},
+"431268": {
+"kind": "batch",
+"why": "2006-09-28: one of 13 FRA listings put up that day (14 that day in all); 7 of the 9 with known years began 2+ years earlier"
+},
+"431269": {
+"kind": "batch",
+"why": "2006-09-28: one of 13 FRA listings put up that day (14 that day in all); 7 of the 9 with known years began 2+ years earlier"
+},
+"431270": {
+"kind": "batch",
+"why": "2006-09-28: one of 13 FRA listings put up that day (14 that day in all); 7 of the 9 with known years began 2+ years earlier"
+},
+"431272": {
+"kind": "batch",
+"why": "2006-09-29: one of 16 FRA listings put up that day; 4 of the 7 with known years began 2+ years earlier"
+},
+"431274": {
+"kind": "batch",
+"why": "2006-09-29: one of 16 FRA listings put up that day; 4 of the 7 with known years began 2+ years earlier"
+},
+"431275": {
+"kind": "batch",
+"why": "2006-09-29: one of 16 FRA listings put up that day; 4 of the 7 with known years began 2+ years earlier"
+},
+"431276": {
+"kind": "batch",
+"why": "2006-09-29: one of 16 FRA listings put up that day; 4 of the 7 with known years began 2+ years earlier"
+},
+"431277": {
+"kind": "batch",
+"why": "2006-09-29: one of 16 FRA listings put up that day; 4 of the 7 with known years began 2+ years earlier"
+},
+"431279": {
+"kind": "batch",
+"why": "2006-09-29: one of 16 FRA listings put up that day; 4 of the 7 with known years began 2+ years earlier"
+},
+"431629": {
+"kind": "batch",
+"why": "2006-09-29: one of 16 FRA listings put up that day; 4 of the 7 with known years began 2+ years earlier"
+},
+"431630": {
+"kind": "batch",
+"why": "2006-09-29: one of 16 FRA listings put up that day; 4 of the 7 with known years began 2+ years earlier"
+},
+"431631": {
+"kind": "batch",
+"why": "2006-09-29: one of 16 FRA listings put up that day; 4 of the 7 with known years began 2+ years earlier"
+},
+"431632": {
+"kind": "batch",
+"why": "2006-09-29: one of 16 FRA listings put up that day; 4 of the 7 with known years began 2+ years earlier"
+},
+"431633": {
+"kind": "batch",
+"why": "2006-09-29: one of 16 FRA listings put up that day; 4 of the 7 with known years began 2+ years earlier"
+},
+"431634": {
+"kind": "batch",
+"why": "2006-09-29: one of 16 FRA listings put up that day; 4 of the 7 with known years began 2+ years earlier"
+},
+"431635": {
+"kind": "batch",
+"why": "2006-09-29: one of 16 FRA listings put up that day; 4 of the 7 with known years began 2+ years earlier"
+},
+"431637": {
+"kind": "batch",
+"why": "2006-09-29: one of 16 FRA listings put up that day; 4 of the 7 with known years began 2+ years earlier"
+},
+"431638": {
+"kind": "batch",
+"why": "2006-09-29: one of 16 FRA listings put up that day; 4 of the 7 with known years began 2+ years earlier"
+},
+"431639": {
+"kind": "batch",
+"why": "2006-09-29: one of 16 FRA listings put up that day; 4 of the 7 with known years began 2+ years earlier"
+},
+"444425": {
+"kind": "batch",
+"why": "2006-11-13: one of 4 ISR listings put up that day (5 that day in all); 2 of the 3 with known years began 2+ years earlier"
+},
+"444436": {
+"kind": "batch",
+"why": "2006-11-13: one of 4 ISR listings put up that day (5 that day in all); 2 of the 3 with known years began 2+ years earlier"
+},
+"444446": {
+"kind": "batch",
+"why": "2006-11-13: one of 4 ISR listings put up that day (5 that day in all); 2 of the 3 with known years began 2+ years earlier"
+},
+"444449": {
+"kind": "batch",
+"why": "2006-11-13: one of 4 ISR listings put up that day (5 that day in all); 2 of the 3 with known years began 2+ years earlier"
+},
+"475745": {
+"kind": "batch",
+"why": "2007-02-14: one of 6 ISR listings put up that day (13 that day in all)"
+},
+"475746": {
+"kind": "batch",
+"why": "2007-02-14: one of 6 ISR listings put up that day (13 that day in all)"
+},
+"477065": {
+"kind": "batch",
+"why": "2007-02-14: one of 6 ISR listings put up that day (13 that day in all)"
+},
+"477066": {
+"kind": "batch",
+"why": "2007-02-14: one of 6 ISR listings put up that day (13 that day in all)"
+},
+"477067": {
+"kind": "batch",
+"why": "2007-02-14: one of 6 ISR listings put up that day (13 that day in all)"
+},
+"477068": {
+"kind": "batch",
+"why": "2007-02-14: one of 6 ISR listings put up that day (13 that day in all)"
+},
+"477074": {
+"kind": "batch",
+"why": "2007-02-14: one of 7 ARG listings put up that day (13 that day in all); 4 of the 6 with known years began 2+ years earlier"
+},
+"477080": {
+"kind": "batch",
+"why": "2007-02-14: one of 7 ARG listings put up that day (13 that day in all); 4 of the 6 with known years began 2+ years earlier"
+},
+"477093": {
+"kind": "batch",
+"why": "2007-02-14: one of 7 ARG listings put up that day (13 that day in all); 4 of the 6 with known years began 2+ years earlier"
+},
+"477125": {
+"kind": "batch",
+"why": "2007-02-14: one of 7 ARG listings put up that day (13 that day in all); 4 of the 6 with known years began 2+ years earlier"
+},
+"477132": {
+"kind": "batch",
+"why": "2007-02-14: one of 7 ARG listings put up that day (13 that day in all); 4 of the 6 with known years began 2+ years earlier"
+},
+"477149": {
+"kind": "batch",
+"why": "2007-02-14: one of 7 ARG listings put up that day (13 that day in all); 4 of the 6 with known years began 2+ years earlier"
+},
+"477152": {
+"kind": "batch",
+"why": "2007-02-14: one of 7 ARG listings put up that day (13 that day in all); 4 of the 6 with known years began 2+ years earlier"
+},
+"520208": {
+"kind": "batch",
+"why": "2007-05-15: one of 2 listings in Camarillo put up the same day (a center typing in several listings at once)"
+},
+"520265": {
+"kind": "batch",
+"why": "2007-05-15: one of 2 listings in Camarillo put up the same day (a center typing in several listings at once)"
+},
+"576927": {
+"kind": "batch",
+"why": "2007-10-08: one of 2 listings in Rishon Lezion put up the same day (a center typing in several listings at once)"
+},
+"576933": {
+"kind": "batch",
+"why": "2007-10-08: one of 2 listings in Rishon Lezion put up the same day (a center typing in several listings at once)"
+},
+"584775": {
+"kind": "batch",
+"why": "2007-10-23: one of 2 listings in Be'er Sheva put up the same day (a center typing in several listings at once)"
+},
+"584776": {
+"kind": "batch",
+"why": "2007-10-23: one of 2 listings in Be'er Sheva put up the same day (a center typing in several listings at once)"
+},
+"585126": {
+"kind": "batch",
+"why": "2007-10-24: one of 4 ISR listings put up that day (6 that day in all); 2 of the 3 with known years began 2+ years earlier"
+},
+"585133": {
+"kind": "batch",
+"why": "2007-10-24: one of 4 ISR listings put up that day (6 that day in all); 2 of the 3 with known years began 2+ years earlier"
+},
+"585137": {
+"kind": "batch",
+"why": "2007-10-24: one of 4 ISR listings put up that day (6 that day in all); 2 of the 3 with known years began 2+ years earlier"
+},
+"585153": {
+"kind": "batch",
+"why": "2007-10-24: one of 4 ISR listings put up that day (6 that day in all); 2 of the 3 with known years began 2+ years earlier"
+},
+"589525": {
+"kind": "batch",
+"why": "2007-11-04: one of 5 ISR listings put up that day (6 that day in all); 3 of the 3 with known years began 2+ years earlier"
+},
+"590062": {
+"kind": "batch",
+"why": "2007-11-04: one of 5 ISR listings put up that day (6 that day in all); 3 of the 3 with known years began 2+ years earlier"
+},
+"590086": {
+"kind": "batch",
+"why": "2007-11-04: one of 5 ISR listings put up that day (6 that day in all); 3 of the 3 with known years began 2+ years earlier"
+},
+"590142": {
+"kind": "batch",
+"why": "2007-11-04: one of 5 ISR listings put up that day (6 that day in all); 3 of the 3 with known years began 2+ years earlier"
+},
+"590176": {
+"kind": "batch",
+"why": "2007-11-04: one of 5 ISR listings put up that day (6 that day in all); 3 of the 3 with known years began 2+ years earlier"
+},
+"607995": {
+"kind": "batch",
+"why": "2007-12-11: one of 2 listings in Ashkelon put up the same day (a center typing in several listings at once)"
+},
+"608016": {
+"kind": "batch",
+"why": "2007-12-11: one of 2 listings in Ashkelon put up the same day (a center typing in several listings at once)"
+},
+"610133": {
+"kind": "batch",
+"why": "2008-05-07: one of 4 listings in Ramat Hasharon put up the same day (a center typing in several listings at once)"
+},
+"610139": {
+"kind": "batch",
+"why": "2008-05-07: one of 4 listings in Ramat Hasharon put up the same day (a center typing in several listings at once)"
+},
+"610143": {
+"kind": "batch",
+"why": "2008-05-07: one of 4 listings in Ramat Hasharon put up the same day (a center typing in several listings at once)"
+},
+"610154": {
+"kind": "batch",
+"why": "2008-05-07: one of 4 listings in Ramat Hasharon put up the same day (a center typing in several listings at once)"
+},
+"627546": {
+"kind": "batch",
+"why": "2008-01-22: one of 2 listings in Fontenay-Sous-Bois put up the same day (a center typing in several listings at once)"
+},
+"627550": {
+"kind": "batch",
+"why": "2008-01-22: one of 2 listings in Fontenay-Sous-Bois put up the same day (a center typing in several listings at once)"
+},
+"735367": {
+"kind": "batch",
+"why": "2008-09-15: one of 2 listings in Toronto put up the same day (a center typing in several listings at once)"
+},
+"735370": {
+"kind": "batch",
+"why": "2008-09-15: one of 2 listings in Toronto put up the same day (a center typing in several listings at once)"
+},
+"808601": {
+"kind": "batch",
+"why": "2009-01-12: one of 2 listings in Lyon put up the same day (a center typing in several listings at once)"
+},
+"808607": {
+"kind": "batch",
+"why": "2009-01-12: one of 2 listings in Lyon put up the same day (a center typing in several listings at once)"
+},
+"968732": {
+"kind": "batch",
+"why": "2009-08-31: one of 2 listings in Los Angeles put up the same day (a center typing in several listings at once)"
+},
+"972240": {
+"kind": "batch",
+"why": "2009-08-31: one of 2 listings in Los Angeles put up the same day (a center typing in several listings at once)"
+},
+"1017875": {
+"kind": "batch",
+"why": "2009-10-26: one of 2 listings in Marseille put up the same day (a center typing in several listings at once)"
+},
+"1017910": {
+"kind": "batch",
+"why": "2009-10-26: one of 2 listings in Marseille put up the same day (a center typing in several listings at once)"
+},
+"1075183": {
+"kind": "batch",
+"why": "2009-12-22: one of 3 listings in Kiryat Tivon put up the same day (a center typing in several listings at once)"
+},
+"1075186": {
+"kind": "batch",
+"why": "2009-12-22: one of 3 listings in Kiryat Tivon put up the same day (a center typing in several listings at once)"
+},
+"1075189": {
+"kind": "batch",
+"why": "2009-12-22: one of 3 listings in Kiryat Tivon put up the same day (a center typing in several listings at once)"
+},
+"1076143": {
+"kind": "batch",
+"why": "2009-12-27: one of 2 listings in Paris put up the same day (a center typing in several listings at once)"
+},
+"1076162": {
+"kind": "batch",
+"why": "2009-12-27: one of 2 listings in Paris put up the same day (a center typing in several listings at once)"
+},
+"1150876": {
+"kind": "batch",
+"why": "2010-03-05: one of 2 listings in Elad put up the same day (a center typing in several listings at once)"
+},
+"1150879": {
+"kind": "batch",
+"why": "2010-03-05: one of 2 listings in Elad put up the same day (a center typing in several listings at once)"
+},
+"1223445": {
+"kind": "batch",
+"why": "2010-06-03: one of 2 listings in East St. Kilda put up the same day (a center typing in several listings at once)"
+},
+"1223457": {
+"kind": "batch",
+"why": "2010-06-03: one of 2 listings in East St. Kilda put up the same day (a center typing in several listings at once)"
+},
+"1330594": {
+"kind": "batch",
+"why": "2010-10-27: one of 4 ISR listings put up that day (7 that day in all); 1 of the 2 with known years began 2+ years earlier"
+},
+"1330598": {
+"kind": "batch",
+"why": "2010-10-27: one of 4 ISR listings put up that day (7 that day in all); 1 of the 2 with known years began 2+ years earlier"
+},
+"1337805": {
+"kind": "batch",
+"why": "2010-10-27: one of 4 ISR listings put up that day (7 that day in all); 1 of the 2 with known years began 2+ years earlier"
+},
+"1337816": {
+"kind": "batch",
+"why": "2010-10-27: one of 4 ISR listings put up that day (7 that day in all); 1 of the 2 with known years began 2+ years earlier"
+},
+"1618143": {
+"kind": "batch",
+"why": "2011-09-19: one of 2 listings in Yardley put up the same day (a center typing in several listings at once)"
+},
+"1618146": {
+"kind": "batch",
+"why": "2011-09-19: one of 2 listings in Yardley put up the same day (a center typing in several listings at once)"
+},
+"1970544": {
+"kind": "batch",
+"why": "2012-09-24: one of 7 MAR listings put up that day (8 that day in all)"
+},
+"1970557": {
+"kind": "batch",
+"why": "2012-09-24: one of 7 MAR listings put up that day (8 that day in all)"
+},
+"1970569": {
+"kind": "batch",
+"why": "2012-09-24: one of 7 MAR listings put up that day (8 that day in all)"
+},
+"1970581": {
+"kind": "batch",
+"why": "2012-09-24: one of 7 MAR listings put up that day (8 that day in all)"
+},
+"1970585": {
+"kind": "batch",
+"why": "2012-09-24: one of 7 MAR listings put up that day (8 that day in all)"
+},
+"1970587": {
+"kind": "batch",
+"why": "2012-09-24: one of 7 MAR listings put up that day (8 that day in all)"
+},
+"1970588": {
+"kind": "batch",
+"why": "2012-09-24: one of 7 MAR listings put up that day (8 that day in all)"
+},
+"1990644": {
+"kind": "republished",
+"why": "listed 2015-10-14, but the listings numbered just before it went up around 2012-10-18: re-published, the date was reset"
+},
+"2021658": {
+"kind": "republished",
+"why": "listed 2013-10-29, but the listings numbered just before it went up around 2012-10-25: re-published, the date was reset"
+},
+"2129832": {
+"kind": "republished",
+"why": "listed 2014-02-11, but the listings numbered just before it went up around 2013-01-29: re-published, the date was reset"
+},
+"2327299": {
+"kind": "republished",
+"why": "listed 2014-10-21, but the listings numbered just before it went up around 2013-08-25: re-published, the date was reset"
+},
+"2352697": {
+"kind": "batch",
+"why": "2013-10-11: one of 2 listings in Dnepr put up the same day (a center typing in several listings at once)"
+},
+"2352717": {
+"kind": "batch",
+"why": "2013-10-11: one of 2 listings in Dnepr put up the same day (a center typing in several listings at once)"
+},
+"2386312": {
+"kind": "republished",
+"why": "listed 2015-08-03, but the listings numbered just before it went up around 2013-10-24: re-published, the date was reset"
+},
+"2452524": {
+"kind": "republished",
+"why": "listed 2020-01-20, but the listings numbered just before it went up around 2013-12-24: re-published, the date was reset"
+},
+"2455396": {
+"kind": "republished",
+"why": "listed 2015-10-14, but the listings numbered just before it went up around 2013-12-26: re-published, the date was reset"
+},
+"2739879": {
+"kind": "batch",
+"why": "2014-11-11: one of 5 ISR listings put up that day (6 that day in all); 2 of the 4 with known years began 2+ years earlier"
+},
+"2750454": {
+"kind": "batch",
+"why": "2014-11-11: one of 5 ISR listings put up that day (6 that day in all); 2 of the 4 with known years began 2+ years earlier"
+},
+"2758830": {
+"kind": "batch",
+"why": "2014-11-11: one of 5 ISR listings put up that day (6 that day in all); 2 of the 4 with known years began 2+ years earlier"
+},
+"2758990": {
+"kind": "batch",
+"why": "2014-11-11: one of 5 ISR listings put up that day (6 that day in all); 2 of the 4 with known years began 2+ years earlier"
+},
+"2759000": {
+"kind": "batch",
+"why": "2014-11-11: one of 5 ISR listings put up that day (6 that day in all); 2 of the 4 with known years began 2+ years earlier"
+},
+"2774530": {
+"kind": "republished",
+"why": "listed 2018-10-24, but the listings numbered just before it went up around 2014-11-13: re-published, the date was reset"
+},
+"2789476": {
+"kind": "republished",
+"why": "listed 2016-08-04, but the listings numbered just before it went up around 2014-12-01: re-published, the date was reset"
+},
+"2991533": {
+"kind": "batch",
+"why": "2015-06-29: one of 2 listings in Toronto put up the same day (a center typing in several listings at once)"
+},
+"2991535": {
+"kind": "batch",
+"why": "2015-06-29: one of 2 listings in Toronto put up the same day (a center typing in several listings at once)"
+},
+"3209374": {
+"kind": "batch",
+"why": "2016-01-27: one of 2 listings in Postville put up the same day (a center typing in several listings at once)"
+},
+"3209388": {
+"kind": "batch",
+"why": "2016-01-27: one of 2 listings in Postville put up the same day (a center typing in several listings at once)"
+},
+"3211203": {
+"kind": "batch",
+"why": "2016-03-29: one of 2 listings in Brooklyn put up the same day (a center typing in several listings at once)"
+},
+"3211263": {
+"kind": "batch",
+"why": "2016-03-29: one of 2 listings in Brooklyn put up the same day (a center typing in several listings at once)"
+},
+"3352056": {
+"kind": "batch",
+"why": "2016-11-22: one of 2 listings in Hadera put up the same day (a center typing in several listings at once)"
+},
+"3352057": {
+"kind": "batch",
+"why": "2016-11-22: one of 2 listings in Hadera put up the same day (a center typing in several listings at once)"
+},
+"3369127": {
+"kind": "republished",
+"why": "listed 2017-10-27, but the listings numbered just before it went up around 2016-07-20: re-published, the date was reset"
+},
+"3418334": {
+"kind": "republished",
+"why": "listed 2018-01-29, but the listings numbered just before it went up around 2016-08-24: re-published, the date was reset"
+},
+"3492128": {
+"kind": "batch",
+"why": "2017-10-19: one of 2 listings in Ashdod put up the same day (a center typing in several listings at once)"
+},
+"3496111": {
+"kind": "batch",
+"why": "2017-10-19: one of 2 listings in Ashdod put up the same day (a center typing in several listings at once)"
+},
+"3517460": {
+"kind": "batch",
+"why": "2017-01-30: one of 2 listings in London put up the same day (a center typing in several listings at once)"
+},
+"3518711": {
+"kind": "batch",
+"why": "2017-01-30: one of 2 listings in London put up the same day (a center typing in several listings at once)"
+},
+"3560110": {
+"kind": "batch",
+"why": "2017-01-17: one of 3 listings in Vienna put up the same day (a center typing in several listings at once)"
+},
+"3560113": {
+"kind": "batch",
+"why": "2017-01-17: one of 3 listings in Vienna put up the same day (a center typing in several listings at once)"
+},
+"3560115": {
+"kind": "batch",
+"why": "2017-01-17: one of 3 listings in Vienna put up the same day (a center typing in several listings at once)"
+},
+"3561680": {
+"kind": "batch",
+"why": "2017-01-18: one of 2 listings in St-Mandé put up the same day (a center typing in several listings at once)"
+},
+"3561695": {
+"kind": "batch",
+"why": "2017-01-18: one of 2 listings in St-Mandé put up the same day (a center typing in several listings at once)"
+},
+"3573862": {
+"kind": "republished",
+"why": "listed 2018-10-10, but the listings numbered just before it went up around 2017-01-18: re-published, the date was reset"
+},
+"3637163": {
+"kind": "republished",
+"why": "listed 2019-09-12, but the listings numbered just before it went up around 2017-04-03: re-published, the date was reset"
+},
+"3818901": {
+"kind": "batch",
+"why": "2017-10-18: one of 2 listings in Marseille put up the same day (a center typing in several listings at once)"
+},
+"3818913": {
+"kind": "batch",
+"why": "2017-10-18: one of 2 listings in Marseille put up the same day (a center typing in several listings at once)"
+},
+"3943442": {
+"kind": "batch",
+"why": "2018-10-16: one of 2 listings in London put up the same day (a center typing in several listings at once)"
+},
+"4080686": {
+"kind": "republished",
+"why": "listed 2022-11-15, but the listings numbered just before it went up around 2018-07-17: re-published, the date was reset"
+},
+"4154259": {
+"kind": "republished",
+"why": "listed 2021-02-02, but the listings numbered just before it went up around 2018-10-08: re-published, the date was reset"
+},
+"4160452": {
+"kind": "republished",
+"why": "listed 2020-11-09, but the listings numbered just before it went up around 2018-10-10: re-published, the date was reset"
+},
+"4165692": {
+"kind": "batch",
+"why": "2018-10-16: one of 2 listings in London put up the same day (a center typing in several listings at once)"
+},
+"4237756": {
+"kind": "batch",
+"why": "2018-12-31: one of 2 listings in Issaquah put up the same day (a center typing in several listings at once)"
+},
+"4237766": {
+"kind": "batch",
+"why": "2018-12-31: one of 2 listings in Issaquah put up the same day (a center typing in several listings at once)"
+},
+"4540021": {
+"kind": "batch",
+"why": "2019-11-14: one of 2 listings in Delray Beach put up the same day (a center typing in several listings at once)"
+},
+"4544860": {
+"kind": "batch",
+"why": "2019-11-14: one of 2 listings in Delray Beach put up the same day (a center typing in several listings at once)"
+},
+"4560870": {
+"kind": "republished",
+"why": "listed 2023-01-12, but the listings numbered just before it went up around 2019-11-20: re-published, the date was reset"
+},
+"4771277": {
+"kind": "republished",
+"why": "listed 2021-10-20, but the listings numbered just before it went up around 2020-06-10: re-published, the date was reset"
+},
+"4861143": {
+"kind": "batch",
+"why": "2020-10-18: one of 2 listings in New York put up the same day (a center typing in several listings at once)"
+},
+"4912499": {
+"kind": "batch",
+"why": "2020-10-18: one of 2 listings in New York put up the same day (a center typing in several listings at once)"
+},
+"4915600": {
+"kind": "batch",
+"why": "2020-10-21: one of 2 listings in Solihull put up the same day (a center typing in several listings at once)"
+},
+"4915608": {
+"kind": "batch",
+"why": "2020-10-21: one of 2 listings in Solihull put up the same day (a center typing in several listings at once)"
+},
+"4936718": {
+"kind": "batch",
+"why": "2020-11-11: one of 8 KAZ listings put up that day (15 that day in all); 3 of the 4 with known years began 2+ years earlier"
+},
+"4936722": {
+"kind": "batch",
+"why": "2020-11-11: one of 8 KAZ listings put up that day (15 that day in all); 3 of the 4 with known years began 2+ years earlier"
+},
+"4936723": {
+"kind": "batch",
+"why": "2020-11-11: one of 8 KAZ listings put up that day (15 that day in all); 3 of the 4 with known years began 2+ years earlier"
+},
+"4936725": {
+"kind": "batch",
+"why": "2020-11-11: one of 8 KAZ listings put up that day (15 that day in all); 3 of the 4 with known years began 2+ years earlier"
+},
+"4936727": {
+"kind": "batch",
+"why": "2020-11-11: one of 8 KAZ listings put up that day (15 that day in all); 3 of the 4 with known years began 2+ years earlier"
+},
+"4936729": {
+"kind": "batch",
+"why": "2020-11-11: one of 8 KAZ listings put up that day (15 that day in all); 3 of the 4 with known years began 2+ years earlier"
+},
+"4936731": {
+"kind": "batch",
+"why": "2020-11-11: one of 8 KAZ listings put up that day (15 that day in all); 3 of the 4 with known years began 2+ years earlier"
+},
+"4936734": {
+"kind": "batch",
+"why": "2020-11-11: one of 8 KAZ listings put up that day (15 that day in all); 3 of the 4 with known years began 2+ years earlier"
+},
+"4952330": {
+"kind": "batch",
+"why": "2021-01-05: one of 4 US listings put up that day; 2 of the 3 with known years began 2+ years earlier"
+},
+"4980862": {
+"kind": "batch",
+"why": "2021-02-24: one of 2 listings in London put up the same day (a center typing in several listings at once)"
+},
+"4999325": {
+"kind": "batch",
+"why": "2021-01-05: one of 4 US listings put up that day; 2 of the 3 with known years began 2+ years earlier"
+},
+"4999951": {
+"kind": "batch",
+"why": "2021-01-05: one of 4 US listings put up that day; 2 of the 3 with known years began 2+ years earlier"
+},
+"5000322": {
+"kind": "batch",
+"why": "2021-01-05: one of 4 US listings put up that day; 2 of the 3 with known years began 2+ years earlier"
+},
+"5044348": {
+"kind": "batch",
+"why": "2021-02-24: one of 2 listings in London put up the same day (a center typing in several listings at once)"
+},
+"5105754": {
+"kind": "republished",
+"why": "listed 2025-04-08, but the listings numbered just before it went up around 2021-04-27: re-published, the date was reset"
+},
+"5275428": {
+"kind": "republished",
+"why": "listed 2022-10-25, but the listings numbered just before it went up around 2021-10-21: re-published, the date was reset"
+},
+"5321982": {
+"kind": "batch",
+"why": "2022-06-19: one of 2 listings in New York put up the same day (a center typing in several listings at once)"
+},
+"5525492": {
+"kind": "batch",
+"why": "2022-06-19: one of 2 listings in New York put up the same day (a center typing in several listings at once)"
+},
+"5597418": {
+"kind": "batch",
+"why": "2022-10-25: one of 4 US listings put up that day (8 that day in all); 2 of the 3 with known years began 2+ years earlier"
+},
+"5607924": {
+"kind": "batch",
+"why": "2022-10-25: one of 4 US listings put up that day (8 that day in all); 2 of the 3 with known years began 2+ years earlier"
+},
+"5617397": {
+"kind": "republished",
+"why": "listed 2024-11-22, but the listings numbered just before it went up around 2022-10-24: re-published, the date was reset"
+},
+"5653140": {
+"kind": "batch",
+"why": "2022-10-25: one of 4 US listings put up that day (8 that day in all); 2 of the 3 with known years began 2+ years earlier"
+},
+"5653972": {
+"kind": "batch",
+"why": "2022-10-25: one of 4 US listings put up that day (8 that day in all); 2 of the 3 with known years began 2+ years earlier"
+},
+"5678310": {
+"kind": "batch",
+"why": "2022-10-24: one of 2 listings in Haifa put up the same day (a center typing in several listings at once)"
+},
+"5678482": {
+"kind": "batch",
+"why": "2022-10-24: one of 2 listings in Haifa put up the same day (a center typing in several listings at once)"
+},
+"5688526": {
+"kind": "batch",
+"why": "2022-11-02: one of 2 listings in São Paulo put up the same day (a center typing in several listings at once)"
+},
+"5688640": {
+"kind": "batch",
+"why": "2022-11-02: one of 2 listings in São Paulo put up the same day (a center typing in several listings at once)"
+},
+"5955485": {
+"kind": "batch",
+"why": "2023-05-15: one of 2 listings in Brooklyn put up the same day (a center typing in several listings at once)"
+},
+"5955538": {
+"kind": "batch",
+"why": "2023-05-15: one of 2 listings in Brooklyn put up the same day (a center typing in several listings at once)"
+},
+"5965187": {
+"kind": "republished",
+"why": "listed 2026-04-27, but the listings numbered just before it went up around 2023-05-22: re-published, the date was reset"
+},
+"6010288": {
+"kind": "republished",
+"why": "listed 2025-01-16, but the listings numbered just before it went up around 2023-07-03: re-published, the date was reset"
+},
+"6100758": {
+"kind": "batch",
+"why": "2023-10-31: one of 2 listings in Berlin put up the same day (a center typing in several listings at once)"
+},
+"6133495": {
+"kind": "batch",
+"why": "2023-10-31: one of 2 listings in Berlin put up the same day (a center typing in several listings at once)"
+},
+"6162604": {
+"kind": "batch",
+"why": "2023-11-08: one of 2 listings in Philadelphia put up the same day (a center typing in several listings at once)"
+},
+"6166219": {
+"kind": "batch",
+"why": "2023-11-08: one of 2 listings in Philadelphia put up the same day (a center typing in several listings at once)"
+},
+"6208864": {
+"kind": "batch",
+"why": "2023-12-05: one of 2 listings in Levallois-Perret put up the same day (a center typing in several listings at once)"
+},
+"6208881": {
+"kind": "batch",
+"why": "2023-12-05: one of 2 listings in Levallois-Perret put up the same day (a center typing in several listings at once)"
+},
+"6211984": {
+"kind": "republished",
+"why": "listed 2025-02-17, but the listings numbered just before it went up around 2023-12-05: re-published, the date was reset"
+},
+"6490532": {
+"kind": "batch",
+"why": "2025-11-04: one of 2 listings in Paris put up the same day (a center typing in several listings at once)"
+},
+"6563946": {
+"kind": "batch",
+"why": "2024-09-17: one of 2 listings in Eilat put up the same day (a center typing in several listings at once)"
+},
+"6563953": {
+"kind": "batch",
+"why": "2024-09-17: one of 2 listings in Eilat put up the same day (a center typing in several listings at once)"
+},
+"6620858": {
+"kind": "batch",
+"why": "2025-06-09: one of 2 listings in Buenos Aires put up the same day (a center typing in several listings at once)"
+},
+"6765818": {
+"kind": "republished",
+"why": "listed 2026-07-09, but the listings numbered just before it went up around 2025-02-10: re-published, the date was reset"
+},
+"6837101": {
+"kind": "batch",
+"why": "2025-07-22: one of 4 US listings put up that day; 2 of the 4 with known years began 2+ years earlier"
+},
+"6901949": {
+"kind": "batch",
+"why": "2025-06-09: one of 2 listings in Buenos Aires put up the same day (a center typing in several listings at once)"
+},
+"6902804": {
+"kind": "republished",
+"why": "listed 2026-09-16, but the listings numbered just before it went up around 2025-06-09: re-published, the date was reset"
+},
+"6933480": {
+"kind": "batch",
+"why": "2025-07-22: one of 4 US listings put up that day; 2 of the 4 with known years began 2+ years earlier"
+},
+"6940306": {
+"kind": "batch",
+"why": "2025-07-22: one of 4 US listings put up that day; 2 of the 4 with known years began 2+ years earlier"
+},
+"6941865": {
+"kind": "batch",
+"why": "2025-07-22: one of 4 US listings put up that day; 2 of the 4 with known years began 2+ years earlier"
+},
+"7007140": {
+"kind": "batch",
+"why": "2025-10-20: one of 2 listings in Netanya put up the same day (a center typing in several listings at once)"
+},
+"7021338": {
+"kind": "batch",
+"why": "2025-10-20: one of 2 listings in Netanya put up the same day (a center typing in several listings at once)"
+},
+"7086672": {
+"kind": "batch",
+"why": "2025-11-04: one of 2 listings in Paris put up the same day (a center typing in several listings at once)"
+},
+"7463712": {
+"kind": "batch",
+"why": "2026-08-13: one of 2 listings in Bratislava put up the same day (a center typing in several listings at once)"
+},
+"7463715": {
+"kind": "batch",
+"why": "2026-08-13: one of 2 listings in Bratislava put up the same day (a center typing in several listings at once)"
+},
+"7465212": {
+"kind": "batch",
+"why": "2026-09-10: one of 2 listings in Des Moines put up the same day (a center typing in several listings at once)"
+},
+"7465215": {
+"kind": "batch",
+"why": "2026-09-10: one of 2 listings in Des Moines put up the same day (a center typing in several listings at once)"
+}
 }
 }

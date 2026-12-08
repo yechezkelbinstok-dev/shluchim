@@ -7824,12 +7824,13 @@
    "name": "Camp Gan Israel",
    "city": "Camarillo",
    "shetach": "west-coast",
-   "year": 2007,
-   "how": "directory",
-   "confidence": "low",
+   "year": null,
+   "how": "listing",
+   "confidence": "batch",
    "source": "https://www.chabad.org/jewish-centers/520208",
-   "note": "No year found. Chabad of Camarillo's summer camp, hosted at Gan Camarillo (same dot); the listing number points to about 2007 (a lead). Its chabad.org listing went up on May 15 2007 (chabad.org's own record), so it existed by then. Fallback (owner, Nov 11: 'I guess they can be low but obviously it must be noted'; subsidiaries after the main centers): no source found for its own start (its dot is dated by the center beside it), so the year is the one its chabad.org listing went up (2007-05-15), entered as LOW. Checked first on the 685 centers that have a high-confidence year and a listing made after July 2004: 71% were listed the same year they began, 79% within a year.",
-   "people": []
+   "note": "Its chabad.org listing date (2007-05-15) is an upload date, not an opening: 2007-05-15: one of 2 listings in Camarillo put up the same day (a center typing in several listings at once). So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). Was: LOW 2007 from the listing date. Before: No year found. Chabad of Camarillo's summer camp, hosted at Gan Camarillo (same dot); the listing number points to about 2007 (a lead). Its chabad.org listing went up on May 15 2007 (chabad.org's own record), so it existed by then. Fallback (owner, Nov 11: 'I guess they can be low but obviously it must be noted'; subsidiaries after the main centers): no source found for its own start (its dot is dated by the center beside it), so the year is the one its chabad.org listing went up (2007-05-15), entered as LOW. Checked first on the 685 centers that have a high-confidence year and a listing made after July 2004: 71% were listed the same year they began, 79% within a year.",
+   "people": [],
+   "listed": "2007-05-15"
   },
   "5653972": {
    "name": "Sacramento Jewish Academy",
@@ -22549,11 +22550,11 @@
    "city": "Wayne",
    "shetach": "new-jersey",
    "after": 2018,
-   "year": 2022,
-   "how": "directory",
-   "confidence": "low",
+   "year": null,
+   "how": "listing",
+   "confidence": "batch",
    "source": "https://www.chabad.org/jewish-centers/5653140",
-   "note": "The Jewish Standard, 21 Nov 2018: Rabbi Mayer and Chanie Gurkov joined the Wayne-based Chabad Center of Passaic County; 'They will direct the future Chabad preschool, which is in development'. So it opened after Nov 2018 (a 2024 child-care listing names the Chabad Center of Passaic County Pre-School, 196 Ratzer Rd); its opening year not found. Lead: its chabad.org listing (5653140) is from about 2022. Fallback (owner, Nov 11: 'I guess they can be low but obviously it must be noted'; subsidiaries after the main centers): no source found for its start (the searches above), so the year is the one its chabad.org listing went up (2022-10-25), entered as LOW. Checked first on the 685 centers that have a high-confidence year and a listing made after July 2004: 71% were listed the same year they began, 79% within a year, 10% three or more years later.",
+   "note": "Its chabad.org listing date (2022-10-25) is an upload date, not an opening: 2022-10-25: one of 4 US listings put up that day (8 that day in all); 2 of the 3 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). Was: LOW 2022 from the listing date. Before: The Jewish Standard, 21 Nov 2018: Rabbi Mayer and Chanie Gurkov joined the Wayne-based Chabad Center of Passaic County; 'They will direct the future Chabad preschool, which is in development'. So it opened after Nov 2018 (a 2024 child-care listing names the Chabad Center of Passaic County Pre-School, 196 Ratzer Rd); its opening year not found. Lead: its chabad.org listing (5653140) is from about 2022. Fallback (owner, Nov 11: 'I guess they can be low but obviously it must be noted'; subsidiaries after the main centers): no source found for its start (the searches above), so the year is the one its chabad.org listing went up (2022-10-25), entered as LOW. Checked first on the 685 centers that have a high-confidence year and a listing made after July 2004: 71% were listed the same year they began, 79% within a year, 10% three or more years later.",
    "people": [
     {
      "name": "Rabbi Mayer Gurkov",
@@ -22563,7 +22564,8 @@
      "name": "Chanie Gurkov",
      "role": "director"
     }
-   ]
+   ],
+   "listed": "2022-10-25"
   },
   "6998028": {
    "name": "Chabad of Linden",
@@ -24324,11 +24326,11 @@
    "name": "Lubavitch of Northwest Philadelphia",
    "city": "Philadelphia",
    "shetach": "pennsylvania",
-   "year": 2003,
-   "how": "directory",
-   "confidence": "low",
+   "year": null,
+   "how": "listing",
+   "confidence": "batch",
    "source": "https://www.chabad.org/api/v2/chabadorg/centers/155891?format=jsonapi",
-   "note": "Rabbi Yitzchok and Pessy Gurevitz, 7334 Rural Lane, West Mt. Airy (its site chabadnwp.org, which in Oct 2026 asks people to call for its new Shabbat location). No dated source for its start found. Its chabad.org listing went up July 23 2004, so it existed by then. Pennsylvania Department of State record (data.pa.gov, 'Registered Businesses in PA Current by County'): 'Chabad Lubavitch of Northwest Philadelphia' (filing number 0014105993), created Feb 5 2025 at 7334 Rural Ln (the listing's address). So the filing is after the listing and is not taken as the year. Its site as archived Feb 14 2006: 'We are located at 7009 McCallum Street, #A, in West Mt. Airy, Philadelphia' (now 7334 Rural Lane). Its old-directory number (mosad-id 3818) points to an entry made in the first half of 2004 (a lead, not a year). Fallback (owner, Nov 12: 'If it's within a year that high, then I guess we can enter it as a low confidence, I suppose'): no source found for its start (the searches above), so the year is when its entry was added to chabad.org's old (pre-2004) directory, read from the entry's number: mosad-id 3818, in the run 3,250-4,030 that was numbered in order as entries were added from about 2001 to July 2004, so about 2003. Entered as LOW. Checked first on the 95 centers in that run with a high-confidence year: the right year 59%, within a year 84%; 15% were older centers added late (four or more years off), so VSL (by 1995) and Beth Hamedrash Lubavitch (by 1990) were left out.",
+   "note": "Its chabad.org listing date (2004-07-23) is an upload date, not an opening: listed 2004-07-23, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start). So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). Was: LOW 2003 from the listing date. Before: Rabbi Yitzchok and Pessy Gurevitz, 7334 Rural Lane, West Mt. Airy (its site chabadnwp.org, which in Oct 2026 asks people to call for its new Shabbat location). No dated source for its start found. Its chabad.org listing went up July 23 2004, so it existed by then. Pennsylvania Department of State record (data.pa.gov, 'Registered Businesses in PA Current by County'): 'Chabad Lubavitch of Northwest Philadelphia' (filing number 0014105993), created Feb 5 2025 at 7334 Rural Ln (the listing's address). So the filing is after the listing and is not taken as the year. Its site as archived Feb 14 2006: 'We are located at 7009 McCallum Street, #A, in West Mt. Airy, Philadelphia' (now 7334 Rural Lane). Its old-directory number (mosad-id 3818) points to an entry made in the first half of 2004 (a lead, not a year). Fallback (owner, Nov 12: 'If it's within a year that high, then I guess we can enter it as a low confidence, I suppose'): no source found for its start (the searches above), so the year is when its entry was added to chabad.org's old (pre-2004) directory, read from the entry's number: mosad-id 3818, in the run 3,250-4,030 that was numbered in order as entries were added from about 2001 to July 2004, so about 2003. Entered as LOW. Checked first on the 95 centers in that run with a high-confidence year: the right year 59%, within a year 84%; 15% were older centers added late (four or more years off), so VSL (by 1995) and Beth Hamedrash Lubavitch (by 1990) were left out.",
    "earlier": [
     {
      "where": "7009 McCallum Street #A, West Mt. Airy (its site as archived Feb 2006)",
@@ -24346,7 +24348,8 @@
      "name": "Pessy Gurevitz",
      "role": "director"
     }
-   ]
+   ],
+   "listed": "2004-07-23"
   },
   "5399392": {
    "name": "Chabad of Pocono Pines",
@@ -31288,12 +31291,13 @@
    "name": "JLI - F.R.E.E.",
    "city": "Brooklyn, NY",
    "shetach": "new-york-city",
-   "year": 2023,
-   "how": "directory",
-   "confidence": "low",
+   "year": null,
+   "how": "listing",
+   "confidence": "batch",
    "source": "https://www.chabad.org/jewish-centers/5955538",
-   "note": "No founding year found yet (Nov 9: CrownHeights.info and lubavitch.com searched by name and director, web search). Its chabad.org listing went up 2023-05-15, so it existed by then. Fallback (owner, Nov 11: 'I guess they can be low but obviously it must be noted'; subsidiaries after the main centers): no source found for its own start (its dot is dated by the center beside it), so the year is the one its chabad.org listing went up (2023-05-15), entered as LOW. Checked first on the 685 centers that have a high-confidence year and a listing made after July 2004: 71% were listed the same year they began, 79% within a year.",
-   "people": []
+   "note": "Its chabad.org listing date (2023-05-15) is an upload date, not an opening: 2023-05-15: one of 2 listings in Brooklyn put up the same day (a center typing in several listings at once). So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). Was: LOW 2023 from the listing date. Before: No founding year found yet (Nov 9: CrownHeights.info and lubavitch.com searched by name and director, web search). Its chabad.org listing went up 2023-05-15, so it existed by then. Fallback (owner, Nov 11: 'I guess they can be low but obviously it must be noted'; subsidiaries after the main centers): no source found for its own start (its dot is dated by the center beside it), so the year is the one its chabad.org listing went up (2023-05-15), entered as LOW. Checked first on the 685 centers that have a high-confidence year and a listing made after July 2004: 71% were listed the same year they began, 79% within a year.",
+   "people": [],
+   "listed": "2023-05-15"
   },
   "469333": {
    "name": "The Institute of American & Talmudic Law",
@@ -31332,12 +31336,13 @@
    "name": "Chabad at CUMC",
    "city": "New York, NY",
    "shetach": "new-york-city",
-   "year": 2020,
-   "how": "directory",
-   "confidence": "low",
+   "year": null,
+   "how": "listing",
+   "confidence": "batch",
    "source": "https://www.chabad.org/jewish-centers/4861143",
-   "note": "No founding year found yet (Nov 9: CrownHeights.info and lubavitch.com searched by name and director, web search). Its chabad.org listing went up 2020-10-18, so it existed by then. Director: Yudi Shmotkin. Fallback (owner, Nov 11: 'I guess they can be low but obviously it must be noted'; subsidiaries after the main centers): no source found for its own start (its dot is dated by the center beside it), so the year is the one its chabad.org listing went up (2020-10-18), entered as LOW. Checked first on the 685 centers that have a high-confidence year and a listing made after July 2004: 71% were listed the same year they began, 79% within a year.",
-   "people": []
+   "note": "Its chabad.org listing date (2020-10-18) is an upload date, not an opening: 2020-10-18: one of 2 listings in New York put up the same day (a center typing in several listings at once). So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). Was: LOW 2020 from the listing date. Before: No founding year found yet (Nov 9: CrownHeights.info and lubavitch.com searched by name and director, web search). Its chabad.org listing went up 2020-10-18, so it existed by then. Director: Yudi Shmotkin. Fallback (owner, Nov 11: 'I guess they can be low but obviously it must be noted'; subsidiaries after the main centers): no source found for its own start (its dot is dated by the center beside it), so the year is the one its chabad.org listing went up (2020-10-18), entered as LOW. Checked first on the 685 centers that have a high-confidence year and a listing made after July 2004: 71% were listed the same year they began, 79% within a year.",
+   "people": [],
+   "listed": "2020-10-18"
   },
   "3737215": {
    "name": "Chabad at Fordham",
@@ -32161,12 +32166,13 @@
    "name": "CYP - F.R.E.E.",
    "city": "Brooklyn, NY",
    "shetach": "new-york-city",
-   "year": 2023,
-   "how": "directory",
-   "confidence": "low",
+   "year": null,
+   "how": "listing",
+   "confidence": "batch",
    "source": "https://www.chabad.org/jewish-centers/5955485",
-   "note": "No founding year found yet (Nov 9: CrownHeights.info and lubavitch.com searched by name and director, web search). Its chabad.org listing went up 2023-05-15, so it existed by then. Director: Dovid Okonov. Fallback (owner, Nov 11: 'I guess they can be low but obviously it must be noted'; subsidiaries after the main centers): no source found for its own start (its dot is dated by the center beside it), so the year is the one its chabad.org listing went up (2023-05-15), entered as LOW. Checked first on the 685 centers that have a high-confidence year and a listing made after July 2004: 71% were listed the same year they began, 79% within a year.",
-   "people": []
+   "note": "Its chabad.org listing date (2023-05-15) is an upload date, not an opening: 2023-05-15: one of 2 listings in Brooklyn put up the same day (a center typing in several listings at once). So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). Was: LOW 2023 from the listing date. Before: No founding year found yet (Nov 9: CrownHeights.info and lubavitch.com searched by name and director, web search). Its chabad.org listing went up 2023-05-15, so it existed by then. Director: Dovid Okonov. Fallback (owner, Nov 11: 'I guess they can be low but obviously it must be noted'; subsidiaries after the main centers): no source found for its own start (its dot is dated by the center beside it), so the year is the one its chabad.org listing went up (2023-05-15), entered as LOW. Checked first on the 685 centers that have a high-confidence year and a listing made after July 2004: 71% were listed the same year they began, 79% within a year.",
+   "people": [],
+   "listed": "2023-05-15"
   },
   "636554": {
    "name": "Chabad of White Plains",
@@ -32653,12 +32659,13 @@
    "name": "Chabad Colleges Downtown Brooklyn",
    "city": "Brooklyn, NY",
    "shetach": "new-york-city",
-   "year": 2016,
-   "how": "directory",
-   "confidence": "low",
+   "year": null,
+   "how": "listing",
+   "confidence": "batch",
    "source": "https://www.chabad.org/jewish-centers/3211263",
-   "note": "No founding year found yet (Nov 9: CrownHeights.info and lubavitch.com searched by name and director, web search). Its chabad.org listing went up 2016-03-29, so it existed by then. Director: Eliyahu Raskin. Fallback (owner, Nov 11: 'I guess they can be low but obviously it must be noted'): no source found for its start (the searches above), so the year is the one its chabad.org listing went up (2016-03-29), entered as LOW. Checked first on the 685 centers that have a high-confidence year and a listing made after July 2004: 71% were listed the same year they began, 79% within a year, 10% three or more years later.",
-   "people": []
+   "note": "Its chabad.org listing date (2016-03-29) is an upload date, not an opening: 2016-03-29: one of 2 listings in Brooklyn put up the same day (a center typing in several listings at once). So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). Was: LOW 2016 from the listing date. Before: No founding year found yet (Nov 9: CrownHeights.info and lubavitch.com searched by name and director, web search). Its chabad.org listing went up 2016-03-29, so it existed by then. Director: Eliyahu Raskin. Fallback (owner, Nov 11: 'I guess they can be low but obviously it must be noted'): no source found for its start (the searches above), so the year is the one its chabad.org listing went up (2016-03-29), entered as LOW. Checked first on the 685 centers that have a high-confidence year and a listing made after July 2004: 71% were listed the same year they began, 79% within a year, 10% three or more years later.",
+   "people": [],
+   "listed": "2016-03-29"
   },
   "3502291": {
    "name": "Chabad of the Diamond District",
@@ -32778,12 +32785,13 @@
    "name": "Chabad of the West Side Annex",
    "city": "New York, NY",
    "shetach": "new-york-city",
-   "year": 2022,
-   "how": "directory",
-   "confidence": "low",
+   "year": null,
+   "how": "listing",
+   "confidence": "batch",
    "source": "https://www.chabad.org/jewish-centers/5321982",
-   "note": "No founding year found yet (Nov 9: CrownHeights.info and lubavitch.com searched by name and director, web search). Its chabad.org listing went up 2022-06-19, so it existed by then. Fallback (owner, Nov 11: 'I guess they can be low but obviously it must be noted'): no source found for its start (the searches above), so the year is the one its chabad.org listing went up (2022-06-19), entered as LOW. Checked first on the 685 centers that have a high-confidence year and a listing made after July 2004: 71% were listed the same year they began, 79% within a year, 10% three or more years later.",
-   "people": []
+   "note": "Its chabad.org listing date (2022-06-19) is an upload date, not an opening: 2022-06-19: one of 2 listings in New York put up the same day (a center typing in several listings at once). So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). Was: LOW 2022 from the listing date. Before: No founding year found yet (Nov 9: CrownHeights.info and lubavitch.com searched by name and director, web search). Its chabad.org listing went up 2022-06-19, so it existed by then. Fallback (owner, Nov 11: 'I guess they can be low but obviously it must be noted'): no source found for its start (the searches above), so the year is the one its chabad.org listing went up (2022-06-19), entered as LOW. Checked first on the 685 centers that have a high-confidence year and a listing made after July 2004: 71% were listed the same year they began, 79% within a year, 10% three or more years later.",
+   "people": [],
+   "listed": "2022-06-19"
   },
   "5487881": {
    "name": "Mifal Hafatza",
@@ -35911,12 +35919,13 @@
    "name": "Smile on Seniors",
    "city": "Issaquah, WA",
    "shetach": "washington",
-   "year": 2018,
-   "how": "directory",
-   "confidence": "low",
+   "year": null,
+   "how": "listing",
+   "confidence": "batch",
    "source": "https://www.chabad.org/jewish-centers/4237766",
-   "note": "No founding year found yet (Nov 9: first pass only: CrownHeights.info and lubavitch.com searched by name and director, and a web search for the older centres; not dug into yet). Its chabad.org listing went up 2018-12-31, so it existed by then. Director: Shalom Dovber Farkash. Fallback (owner, Nov 11: 'I guess they can be low but obviously it must be noted'; subsidiaries after the main centers): no source found for its start (the searches above), so the year is the one its chabad.org listing went up (2018-12-31), entered as LOW. Checked first on the 685 centers that have a high-confidence year and a listing made after July 2004: 71% were listed the same year they began, 79% within a year, 10% three or more years later.",
-   "people": []
+   "note": "Its chabad.org listing date (2018-12-31) is an upload date, not an opening: 2018-12-31: one of 2 listings in Issaquah put up the same day (a center typing in several listings at once). So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). Was: LOW 2018 from the listing date. Before: No founding year found yet (Nov 9: first pass only: CrownHeights.info and lubavitch.com searched by name and director, and a web search for the older centres; not dug into yet). Its chabad.org listing went up 2018-12-31, so it existed by then. Director: Shalom Dovber Farkash. Fallback (owner, Nov 11: 'I guess they can be low but obviously it must be noted'; subsidiaries after the main centers): no source found for its start (the searches above), so the year is the one its chabad.org listing went up (2018-12-31), entered as LOW. Checked first on the 685 centers that have a high-confidence year and a listing made after July 2004: 71% were listed the same year they began, 79% within a year, 10% three or more years later.",
+   "people": [],
+   "listed": "2018-12-31"
   },
   "118398": {
    "name": "Menachem Mendel Seattle Cheder Day School",
@@ -39130,24 +39139,26 @@
    "city": "Toronto, ON",
    "shetach": "ontario",
    "after": 2006,
-   "year": 2008,
-   "how": "directory",
-   "confidence": "low",
+   "year": null,
+   "how": "listing",
+   "confidence": "batch",
    "source": "https://www.chabad.org/jewish-centers/735367",
-   "note": "No founding year found yet (Nov 9: first pass only: CrownHeights.info and lubavitch.com searched by name and director, and a web search for the older centres; not dug into yet). Its chabad.org listing went up 2008-09-15, so it existed by then. Director: Menachem Gansburg. A program of the Gansburgs' Chabad on the Avenue (Ledbury Jewish Centre, listing 438211), which opened in 2006 (The Canadian Jewish News, Mar 2007), so it began in 2006 or later; Corporations Canada has 'Chabad on the Avenue' (corporation 446927-5, 157 Falkirk Street) incorporated Feb 20 2008. Fallback (owner, Nov 11: 'I guess they can be low but obviously it must be noted'; subsidiaries after the main centers): no source found for its start (the searches above), so the year is the one its chabad.org listing went up (2008-09-15), entered as LOW. Checked first on the 685 centers that have a high-confidence year and a listing made after July 2004: 71% were listed the same year they began, 79% within a year, 10% three or more years later.",
-   "people": []
+   "note": "Its chabad.org listing date (2008-09-15) is an upload date, not an opening: 2008-09-15: one of 2 listings in Toronto put up the same day (a center typing in several listings at once). So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). Was: LOW 2008 from the listing date. Before: No founding year found yet (Nov 9: first pass only: CrownHeights.info and lubavitch.com searched by name and director, and a web search for the older centres; not dug into yet). Its chabad.org listing went up 2008-09-15, so it existed by then. Director: Menachem Gansburg. A program of the Gansburgs' Chabad on the Avenue (Ledbury Jewish Centre, listing 438211), which opened in 2006 (The Canadian Jewish News, Mar 2007), so it began in 2006 or later; Corporations Canada has 'Chabad on the Avenue' (corporation 446927-5, 157 Falkirk Street) incorporated Feb 20 2008. Fallback (owner, Nov 11: 'I guess they can be low but obviously it must be noted'; subsidiaries after the main centers): no source found for its start (the searches above), so the year is the one its chabad.org listing went up (2008-09-15), entered as LOW. Checked first on the 685 centers that have a high-confidence year and a listing made after July 2004: 71% were listed the same year they began, 79% within a year, 10% three or more years later.",
+   "people": [],
+   "listed": "2008-09-15"
   },
   "735370": {
    "name": "The Jewish Women's Circle",
    "city": "Toronto, ON",
    "shetach": "ontario",
    "after": 2006,
-   "year": 2008,
-   "how": "directory",
-   "confidence": "low",
+   "year": null,
+   "how": "listing",
+   "confidence": "batch",
    "source": "https://www.chabad.org/jewish-centers/735370",
-   "note": "No founding year found yet (Nov 9: first pass only: CrownHeights.info and lubavitch.com searched by name and director, and a web search for the older centres; not dug into yet). Its chabad.org listing went up 2008-09-15, so it existed by then. Director: Chana S. Gansburg. A program of the Gansburgs' Chabad on the Avenue (Ledbury Jewish Centre, listing 438211), which opened in 2006 (The Canadian Jewish News, Mar 2007), so it began in 2006 or later; Corporations Canada has 'Chabad on the Avenue' (corporation 446927-5, 157 Falkirk Street) incorporated Feb 20 2008. Fallback (owner, Nov 11: 'I guess they can be low but obviously it must be noted'; subsidiaries after the main centers): no source found for its start (the searches above), so the year is the one its chabad.org listing went up (2008-09-15), entered as LOW. Checked first on the 685 centers that have a high-confidence year and a listing made after July 2004: 71% were listed the same year they began, 79% within a year, 10% three or more years later.",
-   "people": []
+   "note": "Its chabad.org listing date (2008-09-15) is an upload date, not an opening: 2008-09-15: one of 2 listings in Toronto put up the same day (a center typing in several listings at once). So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). Was: LOW 2008 from the listing date. Before: No founding year found yet (Nov 9: first pass only: CrownHeights.info and lubavitch.com searched by name and director, and a web search for the older centres; not dug into yet). Its chabad.org listing went up 2008-09-15, so it existed by then. Director: Chana S. Gansburg. A program of the Gansburgs' Chabad on the Avenue (Ledbury Jewish Centre, listing 438211), which opened in 2006 (The Canadian Jewish News, Mar 2007), so it began in 2006 or later; Corporations Canada has 'Chabad on the Avenue' (corporation 446927-5, 157 Falkirk Street) incorporated Feb 20 2008. Fallback (owner, Nov 11: 'I guess they can be low but obviously it must be noted'; subsidiaries after the main centers): no source found for its start (the searches above), so the year is the one its chabad.org listing went up (2008-09-15), entered as LOW. Checked first on the 685 centers that have a high-confidence year and a listing made after July 2004: 71% were listed the same year they began, 79% within a year, 10% three or more years later.",
+   "people": [],
+   "listed": "2008-09-15"
   },
   "117791": {
    "name": "Chabad Lubavitch Hamilton",
@@ -39584,23 +39595,25 @@
    "name": "Aleph Champ Hebrew School - Allenby",
    "city": "Toronto, ON",
    "shetach": "ontario",
-   "year": 2015,
-   "how": "directory",
-   "confidence": "low",
+   "year": null,
+   "how": "listing",
+   "confidence": "batch",
    "source": "https://www.chabad.org/jewish-centers/2991533",
-   "note": "No founding year found yet (Nov 9: first pass only: CrownHeights.info and lubavitch.com searched by name and director, and a web search for the older centres; not dug into yet). Its chabad.org listing went up 2015-06-29, so it existed by then. Fallback (owner, Nov 11: 'I guess they can be low but obviously it must be noted'; subsidiaries after the main centers): no source found for its start (the searches above), so the year is the one its chabad.org listing went up (2015-06-29), entered as LOW. Checked first on the 685 centers that have a high-confidence year and a listing made after July 2004: 71% were listed the same year they began, 79% within a year, 10% three or more years later.",
-   "people": []
+   "note": "Its chabad.org listing date (2015-06-29) is an upload date, not an opening: 2015-06-29: one of 2 listings in Toronto put up the same day (a center typing in several listings at once). So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). Was: LOW 2015 from the listing date. Before: No founding year found yet (Nov 9: first pass only: CrownHeights.info and lubavitch.com searched by name and director, and a web search for the older centres; not dug into yet). Its chabad.org listing went up 2015-06-29, so it existed by then. Fallback (owner, Nov 11: 'I guess they can be low but obviously it must be noted'; subsidiaries after the main centers): no source found for its start (the searches above), so the year is the one its chabad.org listing went up (2015-06-29), entered as LOW. Checked first on the 685 centers that have a high-confidence year and a listing made after July 2004: 71% were listed the same year they began, 79% within a year, 10% three or more years later.",
+   "people": [],
+   "listed": "2015-06-29"
   },
   "2991535": {
    "name": "Aleph Champ Hebrew School - Summit Heights",
    "city": "Toronto, ON",
    "shetach": "ontario",
-   "year": 2015,
-   "how": "directory",
-   "confidence": "low",
+   "year": null,
+   "how": "listing",
+   "confidence": "batch",
    "source": "https://www.chabad.org/jewish-centers/2991535",
-   "note": "No founding year found yet (Nov 9: first pass only: CrownHeights.info and lubavitch.com searched by name and director, and a web search for the older centres; not dug into yet). Its chabad.org listing went up 2015-06-29, so it existed by then. Fallback (owner, Nov 11: 'I guess they can be low but obviously it must be noted'; subsidiaries after the main centers): no source found for its start (the searches above), so the year is the one its chabad.org listing went up (2015-06-29), entered as LOW. Checked first on the 685 centers that have a high-confidence year and a listing made after July 2004: 71% were listed the same year they began, 79% within a year, 10% three or more years later.",
-   "people": []
+   "note": "Its chabad.org listing date (2015-06-29) is an upload date, not an opening: 2015-06-29: one of 2 listings in Toronto put up the same day (a center typing in several listings at once). So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). Was: LOW 2015 from the listing date. Before: No founding year found yet (Nov 9: first pass only: CrownHeights.info and lubavitch.com searched by name and director, and a web search for the older centres; not dug into yet). Its chabad.org listing went up 2015-06-29, so it existed by then. Fallback (owner, Nov 11: 'I guess they can be low but obviously it must be noted'; subsidiaries after the main centers): no source found for its start (the searches above), so the year is the one its chabad.org listing went up (2015-06-29), entered as LOW. Checked first on the 685 centers that have a high-confidence year and a listing made after July 2004: 71% were listed the same year they began, 79% within a year, 10% three or more years later.",
+   "people": [],
+   "listed": "2015-06-29"
   },
   "3108509": {
    "name": "Ohr Temimim",
@@ -41422,12 +41435,13 @@
    "name": "Friendship Garden",
    "city": "Houston, TX",
    "shetach": "texas",
-   "year": 2021,
-   "how": "directory",
-   "confidence": "low",
+   "year": null,
+   "how": "listing",
+   "confidence": "batch",
    "source": "https://www.chabad.org/jewish-centers/4952330",
-   "note": "Fallback (owner, Nov 11: 'I guess they can be low but obviously it must be noted'; subsidiaries after the main centers): no source found for its own start (its dot is dated by the center beside it), so the year is the one its chabad.org listing went up (2021-01-05), entered as LOW. Checked first on the 685 centers that have a high-confidence year and a listing made after July 2004: 71% were listed the same year they began, 79% within a year.",
-   "people": []
+   "note": "Its chabad.org listing date (2021-01-05) is an upload date, not an opening: 2021-01-05: one of 4 US listings put up that day; 2 of the 3 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). Was: LOW 2021 from the listing date. Before: Fallback (owner, Nov 11: 'I guess they can be low but obviously it must be noted'; subsidiaries after the main centers): no source found for its own start (its dot is dated by the center beside it), so the year is the one its chabad.org listing went up (2021-01-05), entered as LOW. Checked first on the 685 centers that have a high-confidence year and a listing made after July 2004: 71% were listed the same year they began, 79% within a year.",
+   "people": [],
+   "listed": "2021-01-05"
   },
   "118176": {
    "name": "Chabad Kesher Foundation",
@@ -59442,8 +59456,8 @@
    "year": null,
    "how": "listing",
    "source": "https://www.chabad.org/jewish-centers/3943442",
-   "confidence": "fallback",
-   "note": "Rabbi Getsel Itzinger, 8 Spring Villa Park, Edgware. Its site (anashuk.com, read Dec 8 through Firecrawl): 'Anash community projects was established to enhance community wide infrastructure and facilities', no year. Anash.org reports its London events (a Hakhel gathering, Mivtza Lulav) without a start. Its chabad.org listing went up on Oct 16 2018 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2018-10-16), for when the research is finished.",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2018-10-16) is an upload date, not an opening: 2018-10-16: one of 2 listings in London put up the same day (a center typing in several listings at once). So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). Was: fallback (no year). Before: Rabbi Getsel Itzinger, 8 Spring Villa Park, Edgware. Its site (anashuk.com, read Dec 8 through Firecrawl): 'Anash community projects was established to enhance community wide infrastructure and facilities', no year. Anash.org reports its London events (a Hakhel gathering, Mivtza Lulav) without a start. Its chabad.org listing went up on Oct 16 2018 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2018-10-16), for when the research is finished.",
    "listed": "2018-10-16",
    "people": [
     {
@@ -60160,8 +60174,8 @@
    "year": null,
    "how": "listing",
    "source": "https://www.chabad.org/jewish-centers/627546",
-   "confidence": "fallback",
-   "note": "A nursery of Beth Menahem, Fontenay-sous-Bois (117835, by about 1986). Its chabad.org listing went up on Jan 22 2008 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2008-01-22), for when the research is finished.",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2008-01-22) is an upload date, not an opening: 2008-01-22: one of 2 listings in Fontenay-Sous-Bois put up the same day (a center typing in several listings at once). So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). Was: fallback (no year). Before: A nursery of Beth Menahem, Fontenay-sous-Bois (117835, by about 1986). Its chabad.org listing went up on Jan 22 2008 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2008-01-22), for when the research is finished.",
    "listed": "2008-01-22",
    "people": []
   },
@@ -60172,8 +60186,8 @@
    "year": null,
    "how": "listing",
    "source": "https://www.chabad.org/jewish-centers/627550",
-   "confidence": "fallback",
-   "note": "A kindergarten of Beth Menahem, Fontenay-sous-Bois (117835, by about 1986). Its chabad.org listing went up on Jan 22 2008 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2008-01-22), for when the research is finished.",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2008-01-22) is an upload date, not an opening: 2008-01-22: one of 2 listings in Fontenay-Sous-Bois put up the same day (a center typing in several listings at once). So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). Was: fallback (no year). Before: A kindergarten of Beth Menahem, Fontenay-sous-Bois (117835, by about 1986). Its chabad.org listing went up on Jan 22 2008 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2008-01-22), for when the research is finished.",
    "listed": "2008-01-22",
    "people": []
   },
@@ -60268,8 +60282,8 @@
    "year": null,
    "how": "listing",
    "source": "https://www.chabad.org/jewish-centers/430314",
-   "confidence": "fallback",
-   "note": "Its chabad.org listing went up on Sep 26 2006 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2006-09-26), for when the research is finished.",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2006-09-26) is an upload date, not an opening: 2006-09-26: one of 9 FRA listings put up that day (10 that day in all); 1 of the 1 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). Was: fallback (no year). Before: Its chabad.org listing went up on Sep 26 2006 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2006-09-26), for when the research is finished.",
    "listed": "2006-09-26",
    "people": []
   },
@@ -60280,8 +60294,8 @@
    "year": null,
    "how": "listing",
    "source": "https://www.chabad.org/jewish-centers/430323",
-   "confidence": "fallback",
-   "note": "Its chabad.org listing went up on Sep 26 2006 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2006-09-26), for when the research is finished.",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2006-09-26) is an upload date, not an opening: 2006-09-26: one of 9 FRA listings put up that day (10 that day in all); 1 of the 1 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). Was: fallback (no year). Before: Its chabad.org listing went up on Sep 26 2006 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2006-09-26), for when the research is finished.",
    "listed": "2006-09-26",
    "people": []
   },
@@ -60292,8 +60306,8 @@
    "year": null,
    "how": "listing",
    "source": "https://www.chabad.org/jewish-centers/430337",
-   "confidence": "fallback",
-   "note": "Its chabad.org listing went up on Sep 26 2006 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2006-09-26), for when the research is finished.",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2006-09-26) is an upload date, not an opening: 2006-09-26: one of 9 FRA listings put up that day (10 that day in all); 1 of the 1 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). Was: fallback (no year). Before: Its chabad.org listing went up on Sep 26 2006 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2006-09-26), for when the research is finished.",
    "listed": "2006-09-26",
    "people": []
   },
@@ -60304,8 +60318,8 @@
    "year": null,
    "how": "listing",
    "source": "https://www.chabad.org/jewish-centers/430344",
-   "confidence": "fallback",
-   "note": "Its chabad.org listing went up on Sep 26 2006 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2006-09-26), for when the research is finished.",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2006-09-26) is an upload date, not an opening: 2006-09-26: one of 9 FRA listings put up that day (10 that day in all); 1 of the 1 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). Was: fallback (no year). Before: Its chabad.org listing went up on Sep 26 2006 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2006-09-26), for when the research is finished.",
    "listed": "2006-09-26",
    "people": []
   },
@@ -60316,8 +60330,8 @@
    "year": null,
    "how": "listing",
    "source": "https://www.chabad.org/jewish-centers/430347",
-   "confidence": "fallback",
-   "note": "Its chabad.org listing went up on Sep 26 2006 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2006-09-26), for when the research is finished.",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2006-09-26) is an upload date, not an opening: 2006-09-26: one of 9 FRA listings put up that day (10 that day in all); 1 of the 1 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). Was: fallback (no year). Before: Its chabad.org listing went up on Sep 26 2006 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2006-09-26), for when the research is finished.",
    "listed": "2006-09-26",
    "people": []
   },
@@ -60328,8 +60342,8 @@
    "year": null,
    "how": "listing",
    "source": "https://www.chabad.org/jewish-centers/430349",
-   "confidence": "fallback",
-   "note": "Its chabad.org listing went up on Sep 26 2006 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2006-09-26), for when the research is finished.",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2006-09-26) is an upload date, not an opening: 2006-09-26: one of 9 FRA listings put up that day (10 that day in all); 1 of the 1 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). Was: fallback (no year). Before: Its chabad.org listing went up on Sep 26 2006 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2006-09-26), for when the research is finished.",
    "listed": "2006-09-26",
    "people": []
   },
@@ -60340,8 +60354,8 @@
    "year": null,
    "how": "listing",
    "source": "https://www.chabad.org/jewish-centers/430353",
-   "confidence": "fallback",
-   "note": "Its chabad.org listing went up on Sep 26 2006 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2006-09-26), for when the research is finished.",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2006-09-26) is an upload date, not an opening: 2006-09-26: one of 9 FRA listings put up that day (10 that day in all); 1 of the 1 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). Was: fallback (no year). Before: Its chabad.org listing went up on Sep 26 2006 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2006-09-26), for when the research is finished.",
    "listed": "2006-09-26",
    "people": []
   },
@@ -60352,8 +60366,8 @@
    "year": null,
    "how": "listing",
    "source": "https://www.chabad.org/jewish-centers/430360",
-   "confidence": "fallback",
-   "note": "Its chabad.org listing went up on Sep 26 2006 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2006-09-26), for when the research is finished.",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2006-09-26) is an upload date, not an opening: 2006-09-26: one of 9 FRA listings put up that day (10 that day in all); 1 of the 1 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). Was: fallback (no year). Before: Its chabad.org listing went up on Sep 26 2006 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2006-09-26), for when the research is finished.",
    "listed": "2006-09-26",
    "people": []
   },
@@ -60376,8 +60390,8 @@
    "year": null,
    "how": "listing",
    "source": "https://www.chabad.org/jewish-centers/431265",
-   "confidence": "fallback",
-   "note": "Its chabad.org listing went up on Sep 28 2006 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2006-09-28), for when the research is finished.",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2006-09-28) is an upload date, not an opening: 2006-09-28: one of 13 FRA listings put up that day (14 that day in all); 7 of the 9 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). Was: fallback (no year). Before: Its chabad.org listing went up on Sep 28 2006 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2006-09-28), for when the research is finished.",
    "listed": "2006-09-28",
    "people": []
   },
@@ -60388,8 +60402,8 @@
    "year": null,
    "how": "listing",
    "source": "https://www.chabad.org/jewish-centers/431269",
-   "confidence": "fallback",
-   "note": "Its chabad.org listing went up on Sep 28 2006 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2006-09-28), for when the research is finished.",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2006-09-28) is an upload date, not an opening: 2006-09-28: one of 13 FRA listings put up that day (14 that day in all); 7 of the 9 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). Was: fallback (no year). Before: Its chabad.org listing went up on Sep 28 2006 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2006-09-28), for when the research is finished.",
    "listed": "2006-09-28",
    "people": []
   },
@@ -60400,8 +60414,8 @@
    "year": null,
    "how": "listing",
    "source": "https://www.chabad.org/jewish-centers/431274",
-   "confidence": "fallback",
-   "note": "Its chabad.org listing went up on Sep 29 2006 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2006-09-29), for when the research is finished.",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2006-09-29) is an upload date, not an opening: 2006-09-29: one of 16 FRA listings put up that day; 4 of the 7 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). Was: fallback (no year). Before: Its chabad.org listing went up on Sep 29 2006 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2006-09-29), for when the research is finished.",
    "listed": "2006-09-29",
    "people": []
   },
@@ -60436,8 +60450,8 @@
    "year": null,
    "how": "listing",
    "source": "https://www.chabad.org/jewish-centers/1017875",
-   "confidence": "fallback",
-   "note": "Its chabad.org listing went up on Oct 26 2009 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2009-10-26), for when the research is finished.",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2009-10-26) is an upload date, not an opening: 2009-10-26: one of 2 listings in Marseille put up the same day (a center typing in several listings at once). So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). Was: fallback (no year). Before: Its chabad.org listing went up on Oct 26 2009 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2009-10-26), for when the research is finished.",
    "listed": "2009-10-26",
    "people": []
   },
@@ -60460,8 +60474,8 @@
    "year": null,
    "how": "listing",
    "source": "https://www.chabad.org/jewish-centers/1076143",
-   "confidence": "fallback",
-   "note": "Its chabad.org listing went up on Dec 27 2009 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2009-12-27), for when the research is finished.",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2009-12-27) is an upload date, not an opening: 2009-12-27: one of 2 listings in Paris put up the same day (a center typing in several listings at once). So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). Was: fallback (no year). Before: Its chabad.org listing went up on Dec 27 2009 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2009-12-27), for when the research is finished.",
    "listed": "2009-12-27",
    "people": []
   },
@@ -60472,8 +60486,8 @@
    "year": null,
    "how": "listing",
    "source": "https://www.chabad.org/jewish-centers/1076162",
-   "confidence": "fallback",
-   "note": "Its chabad.org listing went up on Dec 27 2009 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2009-12-27), for when the research is finished.",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2009-12-27) is an upload date, not an opening: 2009-12-27: one of 2 listings in Paris put up the same day (a center typing in several listings at once). So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). Was: fallback (no year). Before: Its chabad.org listing went up on Dec 27 2009 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2009-12-27), for when the research is finished.",
    "listed": "2009-12-27",
    "people": []
   },
@@ -60688,8 +60702,8 @@
    "year": null,
    "how": "listing",
    "source": "https://www.chabad.org/jewish-centers/3818901",
-   "confidence": "fallback",
-   "note": "Its chabad.org listing went up on Oct 18 2017 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2017-10-18), for when the research is finished.",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2017-10-18) is an upload date, not an opening: 2017-10-18: one of 2 listings in Marseille put up the same day (a center typing in several listings at once). So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). Was: fallback (no year). Before: Its chabad.org listing went up on Oct 18 2017 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2017-10-18), for when the research is finished.",
    "listed": "2017-10-18",
    "people": []
   },
@@ -60760,8 +60774,8 @@
    "year": null,
    "how": "listing",
    "source": "https://www.chabad.org/jewish-centers/4080686",
-   "confidence": "fallback",
-   "note": "Its chabad.org listing went up on Nov 15 2022 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2022-11-15), for when the research is finished.",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2022-11-15) is an upload date, not an opening: listed 2022-11-15, but the listings numbered just before it went up around 2018-07-17: re-published, the date was reset. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). Was: fallback (no year). Before: Its chabad.org listing went up on Nov 15 2022 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2022-11-15), for when the research is finished.",
    "listed": "2022-11-15",
    "people": []
   },
@@ -60856,8 +60870,8 @@
    "year": null,
    "how": "listing",
    "source": "https://www.chabad.org/jewish-centers/7086672",
-   "confidence": "fallback",
-   "note": "Its chabad.org listing went up on Nov 4 2025 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2025-11-04), for when the research is finished.",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2025-11-04) is an upload date, not an opening: 2025-11-04: one of 2 listings in Paris put up the same day (a center typing in several listings at once). So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). Was: fallback (no year). Before: Its chabad.org listing went up on Nov 4 2025 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2025-11-04), for when the research is finished.",
    "listed": "2025-11-04",
    "people": []
   },
@@ -60868,8 +60882,8 @@
    "year": null,
    "how": "listing",
    "source": "https://www.chabad.org/jewish-centers/6490532",
-   "confidence": "fallback",
-   "note": "Its chabad.org listing went up on Nov 4 2025 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2025-11-04), for when the research is finished.",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2025-11-04) is an upload date, not an opening: 2025-11-04: one of 2 listings in Paris put up the same day (a center typing in several listings at once). So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). Was: fallback (no year). Before: Its chabad.org listing went up on Nov 4 2025 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2025-11-04), for when the research is finished.",
    "listed": "2025-11-04",
    "people": []
   },
@@ -60916,8 +60930,8 @@
    "year": null,
    "how": "listing",
    "source": "https://www.chabad.org/jewish-centers/6765818",
-   "confidence": "fallback",
-   "note": "Its chabad.org listing went up on Jul 9 2026 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2026-07-09), for when the research is finished.",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2026-07-09) is an upload date, not an opening: listed 2026-07-09, but the listings numbered just before it went up around 2025-02-10: re-published, the date was reset. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). Was: fallback (no year). Before: Its chabad.org listing went up on Jul 9 2026 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2026-07-09), for when the research is finished.",
    "listed": "2026-07-09",
    "people": []
   },
