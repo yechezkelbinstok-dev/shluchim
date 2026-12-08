@@ -1,0 +1,410 @@
+{
+ "5603217": {
+  "name": "Chabad of Worthing",
+  "city": "Worthing",
+  "shetach": "united-kingdom",
+  "year": 2022,
+  "how": "news",
+  "source": "https://collive.com/new-shluchim-to-worthing-england/",
+  "confidence": "high",
+  "note": "COLlive, 29 Dec 2022 (read Dec 8, plain fetch): at the menorah lighting at Worthing Town Hall on the third night of Chanukah (Tuesday 20 Dec 2022) Rabbi Shaya Gourarie said: 'Tonight we announce the opening of a “lighthouse” – Chabad House to bring the light of Judaism, the light of Torah to every Jewish home in Worthing. In a couple of weeks my family and I will be moving to Worthing and will open the first permanent Jewish centre.' Sent under Chabad Brighton (Rabbi Pesach and Penina Efune). JCR-UK (JewishGen's Jewish Communities and Records UK, updated 2026) (read Dec 8, plain fetch): 'In 2022, Chabad of Worthing was established'; the first activity was that Chanukah event; 'this Chabad branch was short-lived, the couple relocating to the United States following a final service on 6 April 2024.' Its chabad.org listing went up on Oct 24 2022 (chabad.org's own record), so it existed by then. HIGH (a report of the time; the family moved in early 2023). Closed April 2024.",
+  "date": "2022-12",
+  "people": [
+   {
+    "name": "Rabbi Shaya Gourarie",
+    "role": "founder",
+    "from": "2022",
+    "until": "2024"
+   },
+   {
+    "name": "Mushky Gourarie",
+    "role": "founder",
+    "from": "2022",
+    "until": "2024"
+   }
+  ]
+ },
+ "810230": {
+  "name": "Beis Gavriel - Chabad-Lubavitch",
+  "city": "London",
+  "shetach": "united-kingdom",
+  "year": 2008,
+  "how": "stated",
+  "source": "https://www.beisgavriel.com/templates/articlecco_cdo/aid/814761/jewish/About-Us.htm",
+  "confidence": "high",
+  "note": "Its own site ('About Us') (read Dec 8 through Firecrawl, the quote checked on the page): 'Our Shul was founded in October 2008.' JCR-UK (JewishGen's Jewish Communities and Records UK, updated 2026) (read Dec 8, plain fetch): 'Date Formed: October 2008' (from its site); named for Rabbi Gavriel and Rivka Holtzberg, killed in Mumbai (Nov 2008) 'shortly after the congregation was formed'; first in rented rooms at the Kisharon building, 54 Parsons Street, then Spectrum House, at 5 Sunningfields Road from late 2018. Companies House {C}: The Hendon Families Synagogue Limited (06778461), 'Incorporated on 22 December 2008'; charity 1129679 registered 18 May 2009 (JCR-UK). Its chabad.org listing went up on Jan 12 2009 (chabad.org's own record), so it existed by then. HIGH (the shul itself).",
+  "date": "2008-10",
+  "earlier": [
+   {
+    "where": "Kisharon building, 54 Parsons Street, Hendon (rented)",
+    "from": 2008,
+    "until": null,
+    "source": "https://www.jewishgen.org/jcr-uk/London/hendon_beis_gavriel/index.htm"
+   },
+   {
+    "where": "Spectrum House, 82-90 Hillview Gardens, Hendon (temporary)",
+    "from": null,
+    "until": 2018,
+    "source": "https://www.jewishgen.org/jcr-uk/London/hendon_beis_gavriel/index.htm"
+   }
+  ],
+  "people": [
+   {
+    "name": "Rabbi Menachem M. Junik",
+    "role": "founder",
+    "from": "2008"
+   },
+   {
+    "name": "Golda Junik",
+    "role": "founder",
+    "from": "2008"
+   }
+  ]
+ },
+ "6523623": {
+  "name": "Yeshivas Lubavitch Manchester",
+  "city": "Manchester",
+  "shetach": "united-kingdom",
+  "year": 1982,
+  "how": "stated",
+  "source": "https://web.archive.org/web/20190817203651/https://ylmanchester.com/",
+  "confidence": "high",
+  "note": "Its own site, ylmanchester.com (now gone; the Internet Archive's copy of 17 Aug 2019) (read Dec 8 through Firecrawl, the quote checked on the page): 'Yeshivas Lubavitch Manchester opened in 1982 under the expert leadership of Rabbi Akiva Cohen who was personally chosen by the Lubavitcher Rebbe to be Rosh Yeshiva.' (then at 62 Singleton Road). Anash.org, 25 July 2019 {F}: 'The yeshiva was founded in 5742/1982 by Rabbi Akiva Cohen and Rabbi Yitzchok Klyne.' The Charity Commission {C}: Yeshivas Lubavitch Manchester (513728), 'DECLARATION OF TRUST DATED 17 MARCH 1983', registered 8 April 1983. In July 2019 it might 'not re-open for the Elul zman' for want of students (Anash, same report); it reopened in September 2023 at Beis Menachem, Park Lane (Anash, 12 Sept 2023, 'Manchester Yeshiva Is Back on the Map'). Its chabad.org listing went up on Jan 1 2025 (chabad.org's own record), so it existed by then. HIGH (the yeshiva itself).",
+  "hebrewYear": 5742,
+  "earlier": [
+   {
+    "where": "62 Singleton Road, Salford",
+    "from": null,
+    "until": 2019,
+    "source": "https://web.archive.org/web/20190817203651/https://ylmanchester.com/"
+   }
+  ],
+  "people": [
+   {
+    "name": "Rabbi Akiva Cohen",
+    "role": "founder",
+    "from": "1982"
+   },
+   {
+    "name": "Rabbi Yitzchok Klyne",
+    "role": "founder",
+    "from": "1982"
+   }
+  ]
+ },
+ "2789476": {
+  "name": "Lubavitch Kollel",
+  "city": "London",
+  "shetach": "united-kingdom",
+  "year": 2015,
+  "how": "anniversary",
+  "source": "https://anash.org/london-kollel-aims-higher/",
+  "confidence": "medium",
+  "note": "Anash.org, 1 April 2019 (read Dec 8 through Firecrawl, the quote checked on the page): 'The Kollel was started four years ago in memory of Rabbi Nachman Sudak o\"h, the late Head Shliach to Great Britain.' (Rosh Kollel Dayan Levi Yitzchak Raskin), so about 2015. CrownHeights.info, 4 Dec 2014 (read Dec 8, plain fetch): 'a new Beis Medrash which will serve as a Kollel was dedicated' at 133 Clapton Common, the Kollel then recruiting. Its charity (1166002) was registered 11 March 2016 (the Charity Commission, read earlier on Dec 8). Its chabad.org listing went up on Aug 4 2016 (chabad.org's own record), so it existed by then. MEDIUM (counted back from 2019; the building dedicated in Dec 2014).",
+  "people": [
+   {
+    "name": "Dayan Levi Yitzchak Raskin",
+    "role": "rosh kollel",
+    "from": "2015"
+   }
+  ]
+ },
+ "605058": {
+  "name": "Beth Hamedrash Kingsley Way",
+  "city": "London",
+  "shetach": "united-kingdom",
+  "year": 1992,
+  "how": "first-mention",
+  "source": "https://www.jewishgen.org/jcr-uk/london/hampsteadgs_kingsley_ohc/index.htm",
+  "confidence": "medium",
+  "note": "JCR-UK (JewishGen's Jewish Communities and Records UK, updated 2026) (read Dec 8, plain fetch): 'Kingsley Way (Lubavitch) Beth Hamedrash', Lubavitch House, 3-5 Kingsley Way; 'Date Formed: About 1992', 'Based upon earliest appearance in Jewish Year Books'; associated with the Union of Orthodox Hebrew Congregations. The building held the Lubavitch senior boys' school from 1963 and Yeshiva Gedolah Lubavitch from October 1982 (listing 117825). Its chabad.org listing went up on Dec 5 2007 (chabad.org's own record), so it existed by then. MEDIUM (a first appearance in a yearbook, not a start).",
+  "people": []
+ },
+ "634165": {
+  "name": "Lubavitch Children's Centre",
+  "city": "London",
+  "shetach": "united-kingdom",
+  "year": 2008,
+  "how": "directory",
+  "source": "https://get-information-schools.service.gov.uk/Establishments/Establishment/Details/21876",
+  "confidence": "medium",
+  "note": "The Department for Education's register (Get Information about Schools, 21876) (read Dec 8, plain fetch): 'Lubavitch Children's Centre', at the Lubavitch Girls School, 1 Northfield Road, N16; 'Open date 15 February 2008'. Its own site's 'About Us' page went up on 6 Feb 2008 (read Dec 8 through Firecrawl, the quote checked on the page): 'We are the first UK Lubavitch Children's Centre (LCC) based in Stamford Hill.' Its purpose-built building was begun in March 2007 and opened 25 Sivan 5770 (7 June 2010) (CrownHeights.info). Its chabad.org listing went up on Feb 6 2008 (chabad.org's own record), so it existed by then. MEDIUM (a register's date, the same month its site went up).",
+  "date": "2008-02",
+  "people": []
+ },
+ "1179524": {
+  "name": "L'Chaim-Chabad",
+  "city": "Salford",
+  "shetach": "united-kingdom",
+  "year": 2004,
+  "how": "stated",
+  "source": "https://www.jewishgen.org/jcr-uk/Community/m92_l'chaim_chabad/index.htm",
+  "confidence": "medium",
+  "note": "JCR-UK (JewishGen's Jewish Communities and Records UK, updated 2026) (read Dec 8, plain fetch): 'Formation : Active by 2004.', from Rabbi Yisroel Cohen's LinkedIn page, which 'gives 2004 as his starting year with the organisation'; he and Chana Cohen co-directors 'from 2004 to present'. Its welfare and foodbank arm, Yad Veachisomoch L'Chaim (charity 1105231), registered 2 August 2004 (JCR-UK; the register's page would not load on Dec 8). Its own site (lchaim.org.uk) gives no year. A department of Chabad Lubavitch Institutions in Greater Manchester. Its chabad.org listing went up on Apr 15 2010 (chabad.org's own record), so it existed by then. MEDIUM (the director's own year, at second hand).",
+  "people": [
+   {
+    "name": "Rabbi Yisroel Cohen",
+    "role": "co-director",
+    "from": "2004"
+   },
+   {
+    "name": "Chana Cohen",
+    "role": "co-director",
+    "from": "2004"
+   }
+  ]
+ },
+ "5774505": {
+  "name": "Chabad in City Manchester",
+  "city": "Manchester",
+  "shetach": "united-kingdom",
+  "year": 2017,
+  "how": "first-mention",
+  "source": "https://www.thejc.com/news/video-rabbi-brings-refreshments-to-manchester-police-after-terror-attack-m5bgtch0",
+  "confidence": "medium",
+  "note": "Jewish Chronicle, 23 May 2017 (read Dec 8 through Firecrawl, the quote checked on the page): 'Rabbi Shneur Cohen, of Chabad Manchester City Centre, and his colleagues gave out hot drinks and food to the police.' after the Manchester Arena attack (also Chabad.org News, 'Acts of Gratitude and Comfort in Manchester', May 2017). JCR-UK (JewishGen's Jewish Communities and Records UK, updated 2026): 'active from at least 2017'. Its own site gives no year. Now at 36 John Dalton Street (the 'Shul in the City'). Its chabad.org listing went up on Jan 11 2023 (chabad.org's own record), so it existed by then. MEDIUM (the earliest mention found; it may be older).",
+  "people": [
+   {
+    "name": "Rabbi Shneur Cohen",
+    "role": "co-director",
+    "from": "2017"
+   },
+   {
+    "name": "Mushky Cohen",
+    "role": "co-director",
+    "from": "2017"
+   }
+  ]
+ },
+ "6782648": {
+  "name": "Chabad of Surrey",
+  "city": "West Byfleet",
+  "shetach": "united-kingdom",
+  "year": 2025,
+  "how": "stated",
+  "source": "https://www.jewishgen.org/jcr-uk/Community/surrey_chabad/index.htm",
+  "confidence": "medium",
+  "note": "JCR-UK (JewishGen's Jewish Communities and Records UK, updated 2026) (read Dec 8, plain fetch): 'Established in July 2025, functioning as a branch under the regional parental umbrella of Chabad of South London.' (a charidy.com campaign for a Chabad House between West Byfleet, Woking and Guildford). Its own site's About page (read Dec 8 through Firecrawl, the quote checked on the page) names Rabbi Yossi Moscowitz and 'a branch of Chabad of South London', no year. Its chabad.org listing went up on Feb 19 2025 (chabad.org's own record), so it existed by then. That is five months before JCR-UK's July, so it began by February 2025. MEDIUM (one secondary source; the year fits the listing).",
+  "people": [
+   {
+    "name": "Rabbi Yossi Moscowitz",
+    "role": "director",
+    "from": "2025"
+   },
+   {
+    "name": "Leah Zlata Moscowitz",
+    "role": "director",
+    "from": "2025"
+   }
+  ]
+ },
+ "5572568": {
+  "name": "Chabad of Newcastle",
+  "city": "Newcastle upon Tyne",
+  "shetach": "united-kingdom",
+  "year": 2011,
+  "how": "stated",
+  "source": "https://www.jewishgen.org/jcr-uk/Community/newcast_chabad/index.htm",
+  "confidence": "low",
+  "note": "JCR-UK (JewishGen's Jewish Communities and Records UK, updated 2026) (read Dec 8, plain fetch): 'Formed in about 2011'; 'Inactive since about 2025'; 'The organisation only appeared to be active during Rabbi Lipsey's term as minister of Newcastle United Hebrew Congregation.' (Rabbi Aaron and Miriam Lipsey, 'from about 2011 until about 2025'). So the year is JCR-UK's guess from the rabbi's term, not a report of the start. Its chabad.org listing went up on Jul 4 2022 (chabad.org's own record), so it existed by then. LOW (one weak source). Inactive by about 2025.",
+  "people": [
+   {
+    "name": "Rabbi Aaron Lipsey",
+    "role": "rabbi",
+    "from": "2011"
+   }
+  ]
+ },
+ "421156": {
+  "name": "OYY Boys School",
+  "city": "Salford",
+  "shetach": "united-kingdom",
+  "year": null,
+  "how": "range",
+  "source": "https://get-information-schools.service.gov.uk/Establishments/Establishment/Details/131199",
+  "confidence": "range",
+  "note": "No start year found. The Department for Education's register (read Dec 8, plain fetch): 'Oholei Yosef Yitzchok Lubavitch Boys' School' (131199), 101 Cavendish Road, Salford, ages 4-11, 'Open date 17 January 1984', closed 31 August 2004 (its boys then under the combined Oholei Yosef Yitzchok Lubavitch Schools, 106004, open 14 December 1994). An older 'Ohelei Yossef Yitzchok School' at 36 Water Park Road (105998) has no open date and closed 1 May 1996, so the boys' school may be older than its own registration. Now at 4 Upper Park Road (chabad.org); part of Beis Menachem (its site, bmcl.uk, has no year). Its chabad.org listing went up on Sep 11 2006 (chabad.org's own record), so it existed by then. So it existed by January 1984.",
+  "by": 1984,
+  "people": []
+ },
+ "409084": {
+  "name": "OYY Girls School",
+  "city": "Salford",
+  "shetach": "united-kingdom",
+  "year": null,
+  "how": "range",
+  "source": "https://get-information-schools.service.gov.uk/Establishments/Establishment/Details/106004",
+  "confidence": "range",
+  "note": "No start year found. The Department for Education's register (read Dec 8, plain fetch): 'Oholei Yosef Yitzchok Lubavitch Schools' (106004), 460 Bury New Road, Salford, ages 2-17, 'Open date 14 December 1994', still open; the girls' school is there (Beis Chaya Mushka, listing 3650965, is the same address). An older 'Ohelei Yossef Yitzchok School' (105998, 36 Water Park Road) has no open date and closed 1 May 1996. A school-review site's 'established 1997' is not used. Its chabad.org listing went up on Jul 31 2006 (chabad.org's own record), so it existed by then. So it existed by December 1994.",
+  "by": 1994,
+  "people": []
+ },
+ "3650965": {
+  "name": "Beis Chaya Mushka",
+  "city": "Salford",
+  "shetach": "united-kingdom",
+  "year": null,
+  "how": "range",
+  "source": "https://www.chabad.org/jewish-centers/3650965",
+  "confidence": "range",
+  "note": "No start year found. At 460 Bury New Road, the address of the Oholei Yosef Yitzchok Lubavitch Schools (open 14 December 1994, the Department for Education's register, 106004); L'Chaim's JLI courses meet there (myJLI). A department of Chabad Lubavitch Institutions in Greater Manchester, listed as a synagogue. Named for Rebbetzin Chaya Mushka Schneerson (died February 1988), so after 1988. Its chabad.org listing went up on May 29 2017 (chabad.org's own record), so it existed by then.",
+  "after": 1988,
+  "by": 2017,
+  "people": []
+ },
+ "117921": {
+  "name": "Chabad Lubavitch Institutions in Greater Manchester",
+  "city": "Manchester",
+  "shetach": "united-kingdom",
+  "year": null,
+  "how": "range",
+  "source": "https://www.chabadgreatermanchester.com/",
+  "confidence": "range",
+  "note": "No start year found. The umbrella of the Manchester Chabad institutions under Rabbi Akiva and Malchah Cohen (who came in 1982 to open the yeshiva): Beis Menachem, the OYY schools, the yeshivas, Chabad of Prestwich, Chabad in the City, CTeen and L'Chaim (its own site (read Dec 8 through Firecrawl, the quote checked on the page), no year). Registered as a charity, Chabad Lubavitch in Greater Manchester (1218026), only on 12 May 2026 (JCR-UK). Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then.",
+  "by": 2004,
+  "people": []
+ },
+ "118953": {
+  "name": "Chabad Student Program",
+  "city": "London",
+  "shetach": "united-kingdom",
+  "year": null,
+  "how": "range",
+  "source": "https://www.chabad.org/jewish-centers/118953",
+  "confidence": "range",
+  "note": "No start year found. At 37 Hallewelle Road, NW11, a department of Chabad Lubavitch UK (its listed site, lubavitchuk.com/farbrengen). Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then.",
+  "by": 2004,
+  "people": []
+ },
+ "6621652": {
+  "name": "Jewish Business Network of Greater Manchester",
+  "city": "Manchester",
+  "shetach": "united-kingdom",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/6621652",
+  "confidence": "fallback",
+  "note": "A program of Chabad in the City Manchester (Rabbi Shneur and Mushky Cohen, 36 John Dalton Street); its site (chabadmanchester.org) is titled 'Chabad in the City | Jewish Business Network | Young Jewish Manchester', no year. JCR-UK says the network 'is featured' in the Jewish Chronicle's report of 23 May 2017; that report (read Dec 8 through Firecrawl) names only 'Chabad Manchester City Centre', so it is not used. Its chabad.org listing went up on Dec 12 2024 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2024-12-12), for when the research is finished.",
+  "listed": "2024-12-12",
+  "people": [
+   {
+    "name": "Rabbi Shneur Cohen",
+    "role": "director"
+   }
+  ]
+ },
+ "7297946": {
+  "name": "Chabad of the NEC and Birmingham Airport",
+  "city": "Solihull",
+  "shetach": "united-kingdom",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/7297946",
+  "confidence": "fallback",
+  "note": "Rabbi Yehuda Pink of Chabad Lubavitch of Solihull (there since 1993). Jewish Chronicle, 26 June 2025 (read Dec 8 through Firecrawl): he and his wife were at Birmingham Airport to greet the first evacuee flight from Israel, at Solihull council's request; that names no airport Chabad. Its chabad.org listing went up on Apr 30 2026 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2026-04-30), for when the research is finished.",
+  "listed": "2026-04-30",
+  "people": [
+   {
+    "name": "Rabbi Yehuda Pink",
+    "role": "director"
+   }
+  ]
+ },
+ "7415385": {
+  "name": "C-teens of the schools",
+  "city": "London",
+  "shetach": "united-kingdom",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/7415385",
+  "confidence": "fallback",
+  "note": "Rabbi Mendy and Peshy Tiefenbrun. Its own site (cteenoftheschools.org, read Dec 8 through Firecrawl): 'We run weekly programs in Jewish schools across London' and are 'planning to open a CTeen House'; no year. Its chabad.org listing went up on Jul 22 2026 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2026-07-22), for when the research is finished.",
+  "listed": "2026-07-22",
+  "people": [
+   {
+    "name": "Rabbi Mendy Tiefenbrun",
+    "role": "director"
+   }
+  ]
+ },
+ "7439653": {
+  "name": "CTeen",
+  "city": "Birmingham",
+  "shetach": "united-kingdom",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/7439653",
+  "confidence": "fallback",
+  "note": "The CTeen chapter of Lubavitch in the Midlands, 11 St James Road, Birmingham; no site of its own found. Its chabad.org listing went up on Aug 12 2026 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2026-08-12), for when the research is finished.",
+  "listed": "2026-08-12",
+  "people": []
+ },
+ "5692670": {
+  "name": "CTeen of Greater Manchester",
+  "city": "Manchester",
+  "shetach": "united-kingdom",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/5692670",
+  "confidence": "fallback",
+  "note": "Rabbi Sholom and Mushky Cohen. Its own site (cteenmanchester.co.uk, read Dec 8 through Firecrawl) gives no year. Its chabad.org listing went up on Nov 7 2022 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2022-11-07), for when the research is finished.",
+  "listed": "2022-11-07",
+  "people": [
+   {
+    "name": "Rabbi Sholom Cohen",
+    "role": "director"
+   }
+  ]
+ },
+ "6753815": {
+  "name": "Ma'ayonei Hayeshuoh",
+  "city": "Gateshead",
+  "shetach": "united-kingdom",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/6753815",
+  "confidence": "fallback",
+  "note": "Rabbi Moshe and Rivkah Gurary, co-directors; nothing found beyond the directory listings (searched Dec 8). Its chabad.org listing went up on Feb 10 2025 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2025-02-10), for when the research is finished.",
+  "listed": "2025-02-10",
+  "people": [
+   {
+    "name": "Rabbi Moshe Gurary",
+    "role": "co-director"
+   }
+  ]
+ },
+ "3943442": {
+  "name": "Anash Community Programs",
+  "city": "London",
+  "shetach": "united-kingdom",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/3943442",
+  "confidence": "fallback",
+  "note": "Rabbi Getsel Itzinger, 8 Spring Villa Park, Edgware. Its site (anashuk.com, read Dec 8 through Firecrawl): 'Anash community projects was established to enhance community wide infrastructure and facilities', no year. Anash.org reports its London events (a Hakhel gathering, Mivtza Lulav) without a start. Its chabad.org listing went up on Oct 16 2018 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2018-10-16), for when the research is finished.",
+  "listed": "2018-10-16",
+  "people": [
+   {
+    "name": "Rabbi Getsel Itzinger",
+    "role": "director"
+   }
+  ]
+ },
+ "896685": {
+  "name": "Cambridge Hebrew School",
+  "city": "Cambridge",
+  "shetach": "united-kingdom",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/896685",
+  "confidence": "fallback",
+  "note": "Mrs. Rochel Leigh; a department of Chabad of Cambridge (from 2003). Its listed page (thelehrhaus.org/kids) is gone (404, Dec 8). Its chabad.org listing went up on May 18 2009 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2009-05-18), for when the research is finished.",
+  "listed": "2009-05-18",
+  "people": [
+   {
+    "name": "Rochel Leigh",
+    "role": "director"
+   }
+  ]
+ }
+}

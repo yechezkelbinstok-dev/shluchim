@@ -22,9 +22,15 @@ site's picture), don't keep retrying with curl (the classifier also blocks that 
 - Owner: "start on the Britain research". 104 listings in `united-kingdom`; before, 2 high, 59 from Merkos's records
   (therebbesimpact.com), 43 with none. **JCR-UK** (jewishgen.org/JCR-UK, a page per Chabad congregation with "When
   Formed" and sourced footnotes) answers curl; so do the Charity Commission and Companies House. Own sites on chabad.org's
-  platform refuse curl but the web-fetch agent reads them. Firecrawl isn't connected in this session.
-- Batch uk-01: 16 entered (5 high, 9 medium, 2 range); uk-02: 18 (13 high, 5 medium), mostly from their own pages.
-  UK now: high 20 of 104 listings (19%), 26 listings (17 of 88 dots) without a year. What's open is in uk.md.
+  platform refuse curl; Firecrawl reads them (connected later on Dec 8; owner: "Where web is bad use firecrawl"), and
+  anash.org, thejc.com and the Internet Archive too. The DfE's school register (GIAS) answers curl.
+- Batch uk-01: 16 entered (5 high, 9 medium, 2 range); uk-02: 18 (13 high, 5 medium), mostly from their own pages;
+  uk-03 (owner: "Now start research on the UK pls"): the 23 left, 3 high (Worthing Dec 2022, Beis Gavriel Oct 2008,
+  Yeshivas Lubavitch Manchester 1982 from its own archived site), 6 medium, 1 low, 5 range, 8 `fallback` (no source yet,
+  so no year: only the chabad.org listing date, per the owner's Nov 15 rule).
+  UK now: every listing has an entry; high 23 of 104 (22%), medium 46, low 19, range 8, fallback 8. What's open is in uk.md.
+- chabad.org's metadata endpoint (`/api/content/<id>/metadata?tid=7152`) now answers with an HTML page; the listing date
+  is still in it (`"publicationDate":"YYYY-MM-DD"` in the dataLayer push), plain curl.
 - **The repo was renamed shetachim → shluchim**: the site is now https://yechezkelbinstok-dev.github.io/shluchim/
   (the old /shetachim/ address gives 404); links below that say /shetachim/ are old.
   The old address forwards (Dec 8, LIVE): the owner made a public repo `shetachim` (Pages on, branch main) holding an

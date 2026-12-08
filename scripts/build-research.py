@@ -46,7 +46,7 @@ F = {
         'col.org.il', 'beismoshiach.org', 'derher.org', 'chabadnews.us', 'vinnews.com', 'jabad.tv', 'lchaimweekly.org', 'shluchim.org',
         'chabadlive.com', 'feor.ru', 'fjc-fsu.org', 'chinuchoffice.org', 'tzivoshashem.org', 'myjli.com', 'torahcafe.com', 'ncfje.org',
         'jabad.org.ar', 'chabad.org.il', 'judaismlive.com', 'kosherdelight.com', 'chabadworld.net', 'shturem.net'},
-    'press': {'jweekly.com', 'jewishaz.com', 'clevelandjewishnews.com', 'jta.org', 'jewishjournal.com', 'jewishchronicle.org', 'jewishlink.news',
+    'press': {'thejc.com', 'jweekly.com', 'jewishaz.com', 'clevelandjewishnews.com', 'jta.org', 'jewishjournal.com', 'jewishchronicle.org', 'jewishlink.news',
         'jewishindependent.ca', 'jewishexponent.com', 'washingtonjewishweek.com', 'kcjc.com', 'stljewishlight.org', 'tcjewfolk.com',
         'jewishledger.com', 'queensjewishlink.com', 'heritagefl.com', 'thecjn.ca', 'thechai.com', 'jns.org', 'jewishlouisville.org',
         'sdjewishworld.com', 'ijn.com', 'jewishstandard.timesofisrael.com', 'blogs.timesofisrael.com', 'itongadol.com', 'periodismokosher.com.ar',

@@ -14,7 +14,14 @@ Before: high 2, medium 36 and low 23 (all but two from therebbesimpact.com's Mer
   and **Companies House** (`find-and-update.company-information.service.gov.uk/company/<no>`): plain curl works. A
   registration or incorporation date is only a "by" bound (most UK houses registered years after they began).
 - chabad.org's centers API (`/api/v2/chabadorg/centers/<id>`) gives each listing's website and personnel.
-- Firecrawl is not connected in this session (Dec 8).
+- Firecrawl (connected later on Dec 8; owner: "Where web is bad use firecrawl") reads the chabad.org-platform sites,
+  anash.org, thejc.com and the Internet Archive (`web.archive.org/cdx/search/cdx?url=<site>&...`, then
+  `web.archive.org/web/<timestamp>id_/<url>`): a closed center's own old site, as for Yeshivas Lubavitch Manchester.
+- **GIAS** (the Department for Education's register, `get-information-schools.service.gov.uk/Establishments/Establishment/Details/<urn>`):
+  plain curl; an 'Open date' per school or children's centre (older schools often 'Not recorded').
+- chabad.org's listing dates: `https://www.chabad.org/api/content/<id>/metadata?tid=7152` now returns HTML; take
+  `"publicationDate":"YYYY-MM-DD"` from the dataLayer line (plain curl).
+- The Charity Commission's page failed ("Sorry, there was an issue displaying this content") for some charities on Dec 8.
 
 ## Batch uk-01 (Dec 8): 16 entered
 HIGH (own site): Leeds 1975, Edgware 1986, Belgravia Sep 2011, Hendon Oct 2004, Leeds Menorah School 1978.
@@ -49,7 +56,30 @@ MEDIUM: Ilford/Woodford Green 1975 (new; 1975 obituary vs 1976 COLlive; Aryeh Su
 1963 (was 1993: the Winebergs'; the day camp 1963, the Youth Centre opened April 1968, the Rebbe's letter of 28 Nissan
 5728), Lubavitch Boys School 1959 (the Lubavitch House schools), Yeshiva Ketana 5733 (1972), Trafford Dec 2021.
 
-## Still open (Dec 8)
+## Batch uk-03 (Dec 8): the 23 left
+Owner: "Now start research on the UK pls" / "Where web is bad use firecrawl".
+HIGH: Worthing Dec 2022 (COLlive, the opening announced at the Town Hall; closed April 2024 per JCR-UK), Beis Gavriel
+Oct 2008 (own site), Yeshivas Lubavitch Manchester 1982 (own site, now gone, read in the Internet Archive; Anash: 5742;
+trust deed March 1983; paused 2019, reopened Sept 2023 at Beis Menachem).
+MEDIUM: Lubavitch Kollel 2015 (Anash 2019 "started four years ago"; Beis Medrash dedicated Dec 2014), Kingsley Way Beth
+Hamedrash 1992 (JCR-UK, first in the Jewish Year Book), Lubavitch Children's Centre Feb 2008 (GIAS; its site the same
+month), L'Chaim 2004 (JCR-UK from the director's LinkedIn), Chabad in the City 2017 (first mention: JC, 23 May 2017),
+Surrey 2025 (JCR-UK's July 2025; but its listing went up 19 Feb 2025).
+LOW: Newcastle 2011 (JCR-UK's guess from Rabbi Lipsey's term at the UHC; inactive since about 2025).
+RANGE: OYY Boys by Jan 1984 (GIAS), OYY Girls by Dec 1994 (GIAS, 460 Bury New Road), Beis Chaya Mushka after 1988 / by
+2017, the Greater Manchester umbrella and the Student Program by 2004 (first online directory).
+FALLBACK (no year; listing date kept in `listed`): Jewish Business Network (JCR-UK's citation of the JC 2017 report is
+wrong: the report doesn't name it), NEC/Birmingham Airport, C-teens of the schools, CTeen Birmingham, CTeen Manchester,
+Ma'ayonei Hayeshuoh, Anash Community Programs, Cambridge Hebrew School.
+
+## Still open (Dec 8, after uk-03)
+- The 8 fallbacks and 8 ranges above; for the ranges, an older OYY school record (GIAS 105998, Water Park Road, no open
+  date, closed 1996) suggests the Manchester schools are older than their registrations.
+- 45 years still rest on therebbesimpact.com's Merkos records only (27 medium, 18 low); the JCR-UK years that
+  differ (listed under "Leads not yet entered") are the next step.
+- Airportrabbi.com (Ealing): "chaplain to Heathrow since 2000" unverified.
+
+## Earlier list (Dec 8, before uk-03)
 - No year: Chabad Student Program (Hallewelle Rd), C-teens of the schools, NEC/Birmingham Airport, Chabad in the City
   Manchester and the Jewish Business Network (by May 2017: find the JC report of 23 May 2017), Beth Hamedrash Kingsley
   Way, Yeshivas Lubavitch Manchester (Elul 5742 per Anash, which refuses fetching; trust deed 17 Mar 1983), Lubavitch
