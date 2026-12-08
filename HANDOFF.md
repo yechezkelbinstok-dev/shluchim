@@ -31,6 +31,13 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
 
 **No deploy checks after research pushes (owner, Dec 8: "I don't want you to be checking every time now. Page deploying ... I don't want that to become a new step of the research").** Push and report; don't poll GitHub Actions or Pages.
 
+## ▶ Dec 8 (latest): FSU outside Russia/Ukraine, batch fsu-01 (notes work/founding-years/fsu.md)
+- 70 listings (Central Asia, Belarus, Moldova, Baltics, Caucasus). Real year now 34 (8 high, 22 medium, 4 low), was ~25.
+- Sources: Lechaim archive (free), CrownHeights/ChabadInfo WordPress JSON (free), one Chabadpedia call, The Rebbe's Impact.
+- Open owner question: do pre-Soviet / Soviet-era emissaries set a year (Samarkand 1892, Tashkent 1941, Georgia 1916,
+  Almaty Liberow)? Notes only for now.
+- Re-run `work/founding-years/fsu/fsu01.py` *before* merging its batch if the data is re-taken from a conflict.
+
 ## ▶ Dec 8 (latest): earlier people, batch pr-01 (notes work/founding-years/predecessors.md)
 
 - The owner asked whether the research looks for earlier people (who ran a center before the couple we credit).
