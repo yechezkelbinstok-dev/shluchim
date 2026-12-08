@@ -1,0 +1,435 @@
+{
+ "2104600": {
+  "name": "Chabad of Ivanovo",
+  "city": "Ivanovo",
+  "shetach": "russia",
+  "year": 2007,
+  "how": "stated",
+  "source": "https://www.kommersant.ru/doc/999978",
+  "confidence": "low",
+  "note": "Kommersant, June 12, 2007 (read Dec 8, the quote checked on the page): Rabbi Tzvi Hershkovich has just come to Ivanovo, and 'Прежде у общины своего раввина не было' (before that the community had no rabbi of its own). Kavkaz-uzel (2009) calls him FEOR's rabbi. He moved on (Stavropol, by 2009); later Rabbi Ruppo of Kostroma served Ivanovo (FJC, 2015) and Rabbi Shalamov from Feb 2019. LOW: one press report, and nothing ties the current listing (up Jan 2013) to him directly. Was no year fallback. Earlier note: No start year found. FEOR (the Federation of Jewish Communities of Russia, Chabad's umbrella body there), its page for Ivanovo (read Dec 8, the quote checked on the page): 'С февраля 2019 года, семья Шаламовых являются посланниками главного раввина России Берл Лазара в городе Иваново' (the Shalamovs, now on this listing, are emissaries in Ivanovo from Feb 2019), after the listing went up; the community 'с 1999 года – религиозная община' (a religious community from 1999). Its chabad.org listing went up on Jan 13 2013 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2013-01-13), for when the research is finished.",
+  "listed": "2013-01-13",
+  "people": [
+   {
+    "name": "Rabbi Tzvi Hershkovich",
+    "role": "first rabbi",
+    "from": "2007"
+   }
+  ]
+ },
+ "1018094": {
+  "name": "Chabad-Lubavitch of Tyumen",
+  "city": "Tyumen",
+  "shetach": "russia",
+  "year": 2001,
+  "how": "stated",
+  "source": "https://chabadpedia.co.il/wiki/%D7%96%D7%9C%D7%9E%D7%9F_%D7%92%D7%95%D7%A8%D7%91%D7%99%D7%A5%27",
+  "confidence": "medium",
+  "note": "Chabadpedia, the article on Rabbi Gurevich: 'בשנת תשס\"א התמנה לשמש כרב הראשי של מערב סיביר והעיר טיומן' (in 5761 he was appointed chief rabbi of West Siberia and the city of Tyumen). Rabbi Gorelik (2011, FJC and STMEGI) was a successor. Chabadpedia alone, so MEDIUM. Was no year fallback. Earlier note: No start year found. Chabadpedia (the Chabad wiki encyclopedia), the article on Rabbi Yerachmiel Gorelik (read Dec 8, the quote checked on the page): he went to Tyumen in 5771 (2010-11); his interview with STMEGI, 17 Nov 2021 (https://stmegi.com/article/ravvin-tyumeni-sogrevat-evreyskie-serdtsa-v-sibiri) (read Dec 8 through Firecrawl's research agent, the quote re-checked on the page with a plain fetch): 'Когда мы приехали в Тюмень в 2011 году, мы начали с малого.' (when we came to Tyumen in 2011, we started small). Both are after this listing went up. Earlier, Rabbi Aharon Gurevich was 'רב הראשי של מערב סיביר והעיר טיומן' (chief rabbi of West Siberia and Tyumen) for about two years from 5761, 2000-01 (Chabadpedia (the Chabad wiki encyclopedia), the article on him). Its chabad.org listing went up on Oct 25 2009 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2009-10-25), for when the research is finished.",
+  "listed": "2009-10-25",
+  "people": [],
+  "hebrewYear": 5761
+ },
+ "436791": {
+  "name": "Jewish Community of Ulyanovsk",
+  "city": "Ulyanovsk",
+  "shetach": "russia",
+  "year": 2006,
+  "how": "stated",
+  "source": "https://fjc-fsu.org/news/ulyanovsk-rabbi-opens-house-heart-city-teenagers/",
+  "confidence": "high",
+  "note": "FJC (the Federation of Jewish Communities of the CIS, Chabad's umbrella body), news, July 6, 2016 (read Dec 8, the quote checked on the page): 'ten years ago, in 2006, without a rabbi and a synagogue ... That is when rabbi Yosef Morozov and his wife Suri came'. The listing went up Oct 18, 2006. Was no year fallback. Earlier note: No start year found. FEOR (the Federation of Jewish Communities of Russia, Chabad's umbrella body there), its page for Ulyanovsk (read Dec 8, the quote checked on the page): 'В 2009 силами Игоря Дабакарова, раввина Йосефа Марозова ... была открыта первая после 1932 года cинагога' (in 2009 the first synagogue since 1932 opened, with Rabbi Yosef Marozov). Chabadpedia (the Chabad wiki encyclopedia), the article on Rabbi Binyamin Kalman Markovitz (read Dec 8, the quote checked on the page), now on the listing: he came in 5783 (2022-23). Its chabad.org listing went up on Oct 18 2006 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2006-10-18), for when the research is finished.",
+  "listed": "2006-10-18",
+  "people": [
+   {
+    "name": "Rabbi Yosef Morozov",
+    "role": "founder",
+    "from": "2006"
+   }
+  ]
+ },
+ "6597990": {
+  "name": "Jewish Community of Naberezhny Chelny",
+  "city": "Naberezhny Chelny",
+  "shetach": "russia",
+  "year": 2024,
+  "how": "stated",
+  "source": "https://fjc-fsu.org/",
+  "confidence": "medium",
+  "note": "FJC (the Federation of Jewish Communities of the CIS, Chabad's umbrella body), news, Dec 3, 2024 (read Dec 8, the quote checked on the page): Rabbi Paer appointed to Naberezhnye Chelny; the listing went up Oct 30, 2024. FEOR has a community there since 2001 but names no earlier Chabad rabbi, so MEDIUM. Was no year fallback. Earlier note: No start year found. FEOR (the Federation of Jewish Communities of Russia, Chabad's umbrella body there), its page for Naberezhnye Chelny (read Dec 8, the quote checked on the page): 'Еврейская община существует с 2001 г.' (the Jewish community has existed since 2001), with no Chabad rabbi named or dated. Its chabad.org listing went up on Oct 30 2024 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2024-10-30), for when the research is finished.",
+  "listed": "2024-10-30",
+  "people": []
+ },
+ "6764367": {
+  "name": "\"Local Religious Organization of Orthodox Judaism \"Jews of Taganrog",
+  "city": "Taganrog",
+  "shetach": "russia",
+  "year": 2021,
+  "how": "stated",
+  "source": "https://fjc-fsu.org/",
+  "confidence": "medium",
+  "note": "FJC (the Federation of Jewish Communities of the CIS, Chabad's umbrella body), news, Nov 9, 2025 (read Dec 8, the quote checked on the page): 'Since arriving in 2021, Rabbi Tkach'. The community itself formed in 1996 (FEOR) with no earlier Chabad rabbi named, so MEDIUM. Was no year fallback. Earlier note: No start year found. FEOR (the Federation of Jewish Communities of Russia, Chabad's umbrella body there), its page for Taganrog (read Dec 8, the quote checked on the page): 'Еврейская община была образована в 1996 году на базе общества еврейской культуры «Лехаим».' (the community was formed in 1996 from the Lechaim cultural society); when a Chabad rabbi first served it is not said. Its chabad.org listing went up on Feb 10 2025 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2025-02-10), for when the research is finished.",
+  "listed": "2025-02-10",
+  "people": [
+   {
+    "name": "Rabbi Tkach",
+    "role": "rabbi",
+    "from": "2021"
+   }
+  ]
+ },
+ "7085241": {
+  "name": "Chabad of Zelenograd",
+  "city": "Moscow",
+  "shetach": "russia",
+  "year": 2024,
+  "how": "stated",
+  "source": "https://fjc-fsu.org/",
+  "confidence": "high",
+  "note": "FJC (the Federation of Jewish Communities of the CIS, Chabad's umbrella body), news, Jan 5, 2025 (read Dec 8, the quote checked on the page): the Chabad House opened on the 5th night of Chanukah 2024, and Rabbi Kleinberg was appointed 'to establish the new Chabad House'. Was no year fallback. Earlier note: No start year found. The Moscow community center's news (mjcc.ru, Jan 2025) reports a new synagogue building opened in Zelenograd at Chanukah; not its start. Its chabad.org listing went up on Oct 28 2025 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2025-10-28), for when the research is finished.",
+  "listed": "2025-10-28",
+  "people": [
+   {
+    "name": "Rabbi Kleinberg",
+    "role": "founder",
+    "from": "2024"
+   }
+  ],
+  "date": "2024-12"
+ },
+ "579606": {
+  "name": "Chabad-Lubavitch of Stavropol",
+  "city": "Stavropol",
+  "shetach": "russia",
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/579606",
+  "confidence": "fallback",
+  "note": "No start year found. Its chabad.org listing went up on Oct 18 2007 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2007-10-18), for when the research is finished. Research Dec 8 (ru-03): Rabbi Tzvi Hershkovich was FEOR's chief rabbi of Stavropol until he was expelled in March 2009 (he had been in Ivanovo in June 2007); Rabbi Nesterov later (chief rabbi by 2015; fond770, 2020). The listing went up Oct 2007. Not dated closely enough; left fallback.",
+  "listed": "2007-10-18",
+  "people": []
+ },
+ "5276354": {
+  "name": "Skolkovo JCC",
+  "city": "Moscow",
+  "shetach": "russia",
+  "year": 2021,
+  "how": "stated",
+  "source": "https://fond770.ru/about/blog/intervyu-s-ravvinami/",
+  "confidence": "high",
+  "note": "fond770.ru (Fund 770, Russian Chabad's site), its interview series with rabbis, Rabbi Boroda (read Dec 8, the quote checked on the page): 'В 2021 году мы открыли синагогу и воскресную школу' (in 2021 we opened the synagogue and Sunday school). The listing went up Oct 12, 2021; FJC (Jan 2024) says 'about two years ago'. Was no year fallback. Earlier note: No start year found. Its chabad.org listing went up on Oct 12 2021 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2021-10-12), for when the research is finished.",
+  "listed": "2021-10-12",
+  "people": [
+   {
+    "name": "Rabbi Boroda",
+    "role": "founder",
+    "from": "2021"
+   }
+  ]
+ },
+ "4935712": {
+  "name": "Chabad na Moskovskom",
+  "city": "S. Petersburg",
+  "shetach": "russia",
+  "year": 2010,
+  "how": "stated",
+  "source": "https://fjc-fsu.org/",
+  "confidence": "medium",
+  "note": "FJC (the Federation of Jewish Communities of the CIS, Chabad's umbrella body), news, July 19, 2021 (read Dec 8, the quote checked on the page): 'In 2010, the new Jewish community was established'; jeps.ru (23.03.2011) 'Пурим в новой синагоге в Московском районе' (Purim in the new synagogue in the Moskovsky district). Rabbi Chitrik himself came in 2012 (fond770, Apr 24, 2023), so the founding rabbi is not named; MEDIUM. Was no year fallback. Earlier note: No start year found. Its chabad.org listing went up on Nov 10 2020 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2020-11-10), for when the research is finished.",
+  "listed": "2020-11-10",
+  "people": []
+ },
+ "6671666": {
+  "name": "Vasilyevsky Synagogue",
+  "city": "S. Petersburg",
+  "shetach": "russia",
+  "year": null,
+  "how": "stated",
+  "source": "http://old.jeps.ru/modules.php?name=News&file=article&sid=7940",
+  "confidence": "range",
+  "note": "jeps.ru sid 7940 (24.04.2011) (read Dec 8, the quote checked on the page): the Seder at the community center on Vasilyevsky Island led by Rabbi Tolochinsky; jeps.ru sid 7402 (22.10.2010) still calls him only 'ректором петербургской ешивы' (rector of the St. Petersburg yeshiva). Rabbi Chitrik says the district branches began opening about 2011. So 2010-2011. The listing went up Dec 2024. Was no year fallback. Earlier note: No start year found. Its chabad.org listing went up on Dec 9 2024 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2024-12-09), for when the research is finished.",
+  "listed": "2024-12-09",
+  "people": [],
+  "after": 2010,
+  "by": 2011
+ },
+ "417748": {
+  "name": "Kindergarten-School Gan Menachem",
+  "city": "Nizhny Novgorod",
+  "shetach": "russia",
+  "year": 2000,
+  "how": "stated",
+  "source": "https://evreinn.tilda.ws/",
+  "confidence": "high",
+  "note": "The Nizhny Novgorod community's own site (read Dec 8, the quote checked on the page): 'Еврейский детский сад «Ган Менахем» Открыт с 2000 года' (open since 2000). Was no year fallback. Earlier note: No start year found. Its chabad.org listing went up on Aug 29 2006 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2006-08-29), for when the research is finished.",
+  "listed": "2006-08-29",
+  "people": []
+ },
+ "118864": {
+  "name": "Jewish Day School - Ohr Avner",
+  "city": "Nizhny Novgorod",
+  "shetach": "russia",
+  "year": 2000,
+  "how": "stated",
+  "source": "https://www.stmegi.com/",
+  "confidence": "high",
+  "note": "STMEGI and Lechaim news (read Dec 8, the quote checked on the page): 'Средняя школа «Ор Авнер» Нижнего Новгорода была открыта в 2000 году' (the Or Avner school of Nizhny Novgorod opened in 2000). Was no year by2004. Earlier note: No start year found. The Nizhny Novgorod community's school; the community's first Chabad emissary came in 1996 (118301), Rabbi Shimon Bergman at Purim 1999 (FEOR (the Federation of Jewish Communities of Russia, Chabad's umbrella body there), its page for Nizhny Novgorod). Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+  "by": 2004,
+  "people": []
+ },
+ "118865": {
+  "name": "Or Avner Day School",
+  "city": "Samara",
+  "shetach": "russia",
+  "year": 2002,
+  "how": "stated",
+  "source": "https://oravner63.com/?page_id=422",
+  "confidence": "medium",
+  "note": "The school's official information page (found Dec 8 through a Firecrawl search, the quote re-checked on the page with a plain fetch): 'Дата создания образовательной организации | 2002 г.' (founded 2002); the registry has 30.04.2002. A legal founding date, so MEDIUM. Was no year by2004. Earlier note: No start year found. Samara's school; Chabadpedia (the Chabad wiki encyclopedia), the article on Rabbi Shlomo Deutch (read Dec 8, the quote checked on the page): he came to Samara in 5757 (1996-97) at Rabbi Lazar's invitation, so probably not before then. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+  "by": 2004,
+  "people": []
+ },
+ "119572": {
+  "name": "Kindergarten Chaya Mushka",
+  "city": "S. Petersburg",
+  "shetach": "russia",
+  "year": 1991,
+  "how": "stated",
+  "source": "https://lechaim.ru/ARHIV/110/",
+  "confidence": "medium",
+  "note": "Lechaim (FEOR's magazine) no. 110, its 10th anniversary (read Dec 8, the quote checked on the page): 'В 1991 году ... Луиза Бреслер создала' (Luiza Bresler founded it in 1991); the ORT St. Petersburg page says she founded it 'при активном содействии «Ор Авнер Хабад Любавич»' (with Or Avner Chabad Lubavitch's active help). Rabbi Pewzner came only in 1992, so MEDIUM. Was no year by2004. Earlier note: No start year found. A kindergarten of the St. Petersburg community (117980, Rabbi Pewzner from July 1992). Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+  "by": 2004,
+  "people": [
+   {
+    "name": "Luiza Bresler",
+    "role": "founder",
+    "from": "1991"
+   }
+  ]
+ },
+ "118244": {
+  "name": "Jewish Community of Bryansk",
+  "city": "Bryansk",
+  "shetach": "russia",
+  "how": "range",
+  "source": "https://www.chabad.org/jewish-centers/118244",
+  "confidence": "by2004",
+  "note": "No start year found. FEOR (the Federation of Jewish Communities of Russia, Chabad's umbrella body there), its page for Bryansk (read Dec 8, the quote checked on the page): the community 'была официально зарегистрирована в 1992 г.' (was officially registered in 1992). Chabadpedia (the Chabad wiki encyclopedia), the article on Rabbi Menachem Mendel Zaklas (read Dec 8, the quote checked on the page): married in 5765 (2004-05), 'זמן קצר לאחר החתונה הם יצאו בשליחות הרבי לבריאנסק ... לפתוח שם בית חב\"ד' (shortly after the wedding they went to Bryansk to open a Chabad house), which is after this listing went up, so someone else, or FEOR, ran it before him. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up. Research Dec 8 (ru-03): Rabbi Yitzchak Roitman has been Bryansk's rabbi since 1992 (jewish.ru interview 10286, 2001; Lechaim no. 92 in FEOR's news); whether he came as Chabad's is not stated. Rabbi Zaklas came in 2006. Left by2004.",
+  "by": 2004,
+  "people": []
+ },
+ "6211984": {
+  "name": "Shnei Ohr",
+  "city": "Krasnagorsk",
+  "shetach": "russia",
+  "year": 2022,
+  "how": "stated",
+  "source": "https://krasnogorsk770.ru/",
+  "confidence": "high",
+  "note": "The community's own site (read Dec 8, the quote checked on the page): 'Община «Шней Ор» была основана 19 мая 2022 года' (founded May 19, 2022). Was no year batch. Earlier note: No start year found. Its chabad.org listing date (2025-02-17) is an upload date, not an opening: listed 2025-02-17, but the listings numbered just before it went up around 2023-12-05: re-published, the date was reset. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category).",
+  "listed": "2025-02-17",
+  "people": [],
+  "date": "2022-05-19"
+ },
+ "251393": {
+  "name": "Kindergarten Gan Geula",
+  "city": "Volgograd",
+  "shetach": "russia",
+  "year": 2001,
+  "how": "stated",
+  "source": "https://feor.ru/administrative-units/volgograd/",
+  "confidence": "high",
+  "note": "FEOR (the Federation of Jewish Communities of Russia, Chabad's umbrella body there), its page for Volgograd (read Dec 8, the quote checked on the page): 'С декабря 2001 года работает дошкольная группа «Ган Геула»' (the Gan Geula preschool group works since December 2001); Lechaim no. 128 says 'Около года работает' (working about a year). Was no year batch. Earlier note: No start year found. Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 60 RUS listings put up that day (134 that day in all); 12 of the 16 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category).",
+  "listed": "2005-01-06",
+  "people": [],
+  "date": "2001-12"
+ },
+ "251128": {
+  "name": "Yeshiva Ktana - Tomchei Tmimim Lubavich",
+  "city": "Nizhny Novgorod",
+  "shetach": "russia",
+  "year": 2001,
+  "how": "stated",
+  "source": "https://fond770.ru/about/blog/intervyu-s-ravvinami/",
+  "confidence": "high",
+  "note": "fond770.ru (Fund 770, Russian Chabad's site), its interview series with rabbis, Rabbi Meir Fischer (Feb 10, 2022) (read Dec 8, the quote checked on the page): 'В 2001 году мы приехали туда и открыли ешиву для подростков' (in 2001 we came there and opened a yeshiva for teenagers). Was no year batch. Earlier note: No start year found. Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 60 RUS listings put up that day (134 that day in all); 12 of the 16 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category).",
+  "listed": "2005-01-06",
+  "people": [
+   {
+    "name": "Rabbi Meir Fischer",
+    "role": "founder",
+    "from": "2001"
+   }
+  ]
+ },
+ "249466": {
+  "name": "Jewish Day School Ohr Avner Chabad",
+  "city": "Orenburg",
+  "shetach": "russia",
+  "year": 2000,
+  "how": "stated",
+  "source": "https://xn----8sbgm3bcof.xn--p1ai/doshkolnoe_otdelenie/",
+  "confidence": "high",
+  "note": "The Orenburg school's own site (read Dec 8, the quote checked on the page): 'Школа «ОР-АВНЕР» была создана в 2000 г. и начала свою деятельность 1 сентября 2000 г.' (founded 2000, opened Sept 1, 2000; license of Dec 15, 2000). FJC (Dec 2026) counts a 25th anniversary, which would mean 2001; the school's own date is kept. Was no year batch. Earlier note: No start year found. Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 60 RUS listings put up that day (134 that day in all); 12 of the 16 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category).",
+  "listed": "2005-01-06",
+  "people": [],
+  "date": "2000-09-01"
+ },
+ "251184": {
+  "name": "Kindergarten Ohr Avner",
+  "city": "Orenburg",
+  "shetach": "russia",
+  "year": 2000,
+  "how": "stated",
+  "source": "https://xn----8sbgm3bcof.xn--p1ai/doshkolnoe_otdelenie/",
+  "confidence": "high",
+  "note": "The Orenburg school's own site (read Dec 8, the quote checked on the page): 'Детский сад ОР-АВНЕР был открыт вместе со школой' (the kindergarten opened together with the school, 2000); jewish.ru 109984 (June 2007): 'Первых ребят приняли весной 2000 года' (the first children came in spring 2000). Was no year batch. Earlier note: No start year found. Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 60 RUS listings put up that day (134 that day in all); 12 of the 16 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category).",
+  "listed": "2005-01-06",
+  "people": []
+ },
+ "250918": {
+  "name": "Kindergarten Ohr Avner",
+  "city": "Bryansk",
+  "shetach": "russia",
+  "year": 1995,
+  "how": "stated",
+  "source": "https://oravner32.ru/index_osn_svedeniya.html",
+  "confidence": "low",
+  "note": "Its parent body, the Or Avner primary school of Bryansk (school plus preschool section) (read Dec 8, the quote checked on the page): 'Дата создания: 25 июля 1995 года' (founded July 25, 1995). The kindergarten's own start is not dated, so LOW. Was no year batch. Earlier note: No start year found. Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 60 RUS listings put up that day (134 that day in all); 12 of the 16 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category).",
+  "listed": "2005-01-06",
+  "people": []
+ },
+ "249424": {
+  "name": "Jewish Community of Lipetsk",
+  "city": "Lipetsk",
+  "shetach": "russia",
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/249424",
+  "confidence": "batch",
+  "note": "No start year found. FEOR (the Federation of Jewish Communities of Russia, Chabad's umbrella body there), its page for Lipetsk (read Dec 8, the quote checked on the page): 'С конца 1990-х в Липецке действует религиозная община.' (a religious community from the late 1990s) and 'В 2001 году создана молодежная еврейская организация. Открыта синагога.' (2001: a Jewish youth group set up; a synagogue opened). When a Chabad rabbi first served it is not said. Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 60 RUS listings put up that day (134 that day in all); 12 of the 16 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). Research Dec 8 (ru-03): Rabbi Stiefel came about 2012 (FJC, 2015: 'three years ago'; 'A rabbi in Lipetsk is still a pretty novel concept'), after the listing date. Left batch.",
+  "listed": "2005-01-06",
+  "people": []
+ },
+ "251070": {
+  "name": "Beit Chabad Sokolniki",
+  "city": "Moscow",
+  "shetach": "russia",
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/251070",
+  "confidence": "batch",
+  "note": "No start year found. Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 60 RUS listings put up that day (134 that day in all); 12 of the 16 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). Research Dec 8 (ru-03): Beit Chabad Sokolniki opened March 6, 2019 (FEOR, mos.ru), after the listing date; may be a re-opening. Left batch.",
+  "listed": "2005-01-06",
+  "people": []
+ },
+ "251073": {
+  "name": "Chabad House Chaverim",
+  "city": "Moscow",
+  "shetach": "russia",
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/251073",
+  "confidence": "batch",
+  "note": "No start year found. Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 60 RUS listings put up that day (134 that day in all); 12 of the 16 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). Research Dec 8 (ru-03): vsesinagogi gives 2012 and its VK group 2016, both after the listing date. Left batch.",
+  "listed": "2005-01-06",
+  "people": []
+ },
+ "251256": {
+  "name": "Beit Chabad",
+  "city": "S. Petersburg",
+  "shetach": "russia",
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/251256",
+  "confidence": "batch",
+  "note": "No start year found. Now listed under Rabbi Daniel Ash; Chabadpedia (the Chabad wiki encyclopedia), the article on him (read Dec 8, the quote checked on the page): he joined the St. Petersburg emissaries in 5767 (2006-07) and 'בשנת תשע\"א ייסד את בית חב\"ד ברובע פרומורסקי' (in 5771, 2010-11, founded the Chabad house in the Primorsky district). Both are after this listing went up, so the listing began under someone else (probably the city's Chabad house for Hebrew speakers, which he now runs). Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 60 RUS listings put up that day (134 that day in all); 12 of the 16 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). Research Dec 8 (ru-03): Rabbi Ash came in 2007 and opened the Primorsky center Oct 29, 2011 (jeps.ru sid 8298; Chabadpedia 5771). Which center this listing is isn't clear. Left batch.",
+  "listed": "2005-01-06",
+  "people": []
+ },
+ "249409": {
+  "name": "Jewish Day School Ohr Avner",
+  "city": "Khabarovsk",
+  "shetach": "russia",
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/249409",
+  "confidence": "batch",
+  "note": "No start year found. Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 60 RUS listings put up that day (134 that day in all); 12 of the 16 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). Research Dec 8 (ru-03): jewish.ru events/955 reports the Khabarovsk school's first bell on Sept 1, but its page date (11.05.2000) is unreliable. Left batch.",
+  "listed": "2005-01-06",
+  "people": []
+ },
+ "extra-moscow-chistye-prudy": {
+  "name": "Chabad Center on Chistye Prudy",
+  "city": "Moscow",
+  "shetach": "russia",
+  "year": 2020,
+  "how": "stated",
+  "source": "https://fond770.ru/about/blog/intervyu-s-ravvinami/",
+  "confidence": "high",
+  "note": "fond770.ru (Fund 770, Russian Chabad's site), its interview series with rabbis, Rabbi Kuperman (Oct 29, 2020) (read Dec 8, the quote checked on the page): 'Первая наша молитва прошла в Пурим ... через пару дней ... закрываться из-за пандемии коронавируса' (our first prayer was on Purim; a couple of days later we had to close for the pandemic), so Purim 2020. Was no year open. Earlier note: No dated source found yet (Dec 8). Chabadpedia (the Chabad wiki encyclopedia), the article on Rabbi Shmuel Kuperman (read Dec 8, the quote checked on the page), now its rabbi: 'בשנת תשס\"ד הוזמן ע\"י הרב בערל לאזאר לשמש כשליח במוסקבה' (in 5764, 2003-04, Rabbi Lazar invited him to Moscow) and he 'runs the synagogue and Chabad house at Chistye Prudy', with no year; chabad.org still lists him at the Michurinsky Prospekt house (251617, in its Jan 2005 batch upload). So not before 2003 if he began it. Firecrawl's agent found nothing dated.",
+  "after": 2003,
+  "people": [
+   {
+    "name": "Rabbi Kuperman",
+    "role": "founder",
+    "from": "2020"
+   }
+  ],
+  "date": "2020-03"
+ },
+ "extra-moscow-izmailovo": {
+  "name": "Tzemach Tzedek – Beit Chabad Izmailovo",
+  "city": "Moscow",
+  "shetach": "russia",
+  "how": "not-found",
+  "source": "https://feor.ru/moskva/",
+  "confidence": "open",
+  "note": "No dated source found yet (Dec 8): FEOR's Moscow page lists it with no year, and Firecrawl's agent found nothing dated. Research Dec 8 (ru-03): Rabbi Bar has been in Moscow about 20 years (2020 interview), but nothing dates Izmailovo. Left open.",
+  "people": []
+ },
+ "249460": {
+  "name": "Jewish High School Ohr Avner",
+  "city": "Novosibirsk",
+  "shetach": "russia",
+  "year": 2001,
+  "how": "stated",
+  "source": "https://fond770.ru/about/blog/intervyu-s-ravvinami/",
+  "confidence": "medium",
+  "note": "fond770.ru (Fund 770, Russian Chabad's site), its interview series with rabbis, Rabbi Zaklos of Novosibirsk (read Dec 8, the quote checked on the page): '1 сентября 2001 года приняли первых учеников' (the first pupils came Sept 1, 2001). Was 2000 medium. Earlier note: FEOR (the Federation of Jewish Communities of Russia, Chabad's umbrella body there), its page for Novosibirsk (read Dec 8, the quote checked on the page): 'С 2000 года при еврейской общине работает специализированный еврейский лицей «Ор Авнер» с дошкольной группой для детей 3-6 лет' (since 2000 the community has run the specialized Jewish lyceum 'Or Avner', with a preschool group for ages 3-6). MEDIUM: a lyceum is a high school, but FEOR names one school and chabad.org lists an elementary school, a high school and a kindergarten. Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 60 RUS listings put up that day (134 that day in all); 12 of the 16 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category).",
+  "people": []
+ },
+ "250830": {
+  "name": "Elementary School Ohr Avner",
+  "city": "Novosibirsk",
+  "shetach": "russia",
+  "year": 2001,
+  "how": "stated",
+  "source": "https://fond770.ru/about/blog/intervyu-s-ravvinami/",
+  "confidence": "medium",
+  "note": "fond770.ru (Fund 770, Russian Chabad's site), its interview series with rabbis, Rabbi Zaklos of Novosibirsk (read Dec 8, the quote checked on the page): '1 сентября 2001 года приняли первых учеников' (the first pupils came Sept 1, 2001). Was 2000 low. Earlier note: FEOR (the Federation of Jewish Communities of Russia, Chabad's umbrella body there), its page for Novosibirsk (read Dec 8, the quote checked on the page): 'С 2000 года при еврейской общине работает специализированный еврейский лицей «Ор Авнер» с дошкольной группой для детей 3-6 лет' (since 2000, the Or Avner lyceum with a preschool group). LOW: FEOR names one school; that this elementary school is part of it is likely but not stated. Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 60 RUS listings put up that day (134 that day in all); 12 of the 16 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category).",
+  "people": []
+ },
+ "251635": {
+  "name": "Kindergarten",
+  "city": "Novosibirsk",
+  "shetach": "russia",
+  "year": 2000,
+  "how": "stated",
+  "source": "https://feor.ru/administrative-units/novosibirsk/",
+  "confidence": "low",
+  "note": "FEOR (the Federation of Jewish Communities of Russia, Chabad's umbrella body there), its page for Novosibirsk (read Dec 8, the quote checked on the page): 'С 2000 года ... лицей «Ор Авнер» с дошкольной группой для детей 3-6 лет' (since 2000, the Or Avner lyceum with a preschool group for ages 3-6). LOW: that this kindergarten listing is that preschool group is likely but not stated. Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 60 RUS listings put up that day (134 that day in all); 12 of the 16 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). Research Dec 8 (ru-03): Rabbi Zaklos (fond770) dates the school's first pupils to Sept 1, 2001; the kindergarten is not dated there. Left as is.",
+  "people": []
+ },
+ "118481": {
+  "name": "Jewish Community of Ufa",
+  "city": "Ufa",
+  "shetach": "russia",
+  "year": 1999,
+  "how": "stated",
+  "source": "https://feor.ru/administrative-units/ufa/",
+  "confidence": "high",
+  "note": "FEOR (the Federation of Jewish Communities of Russia, Chabad's umbrella body there), its page for Ufa, Rabbi Dan Krichevsky's bio (read Dec 8, the quote checked on the page): 'С 1999 по настоящее время назначен и работает Главным раввином республики Башкортостан' (from 1999 to now, chief rabbi of Bashkortostan). The Rebbe's Impact also gives 1999. Was 1999 medium (the Rebbe's Impact). Earlier note: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Jewish Community of Ufa' gives 1999 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. Research Dec 8 (ru-03): vechufa.ru has Rabbi Krichevsky coming in Jan 2000; FEOR's bio says 1999. Left HIGH 1999.",
+  "people": [
+   {
+    "name": "Rabbi Dan Krichevsky",
+    "role": "founder",
+    "from": "1999"
+   }
+  ]
+ }
+}

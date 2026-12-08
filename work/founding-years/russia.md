@@ -62,6 +62,17 @@ that way before and are corrected).
 - **After:** high 33, medium 43, low 9, range 4, open 3, by-2004 14, batch 32, fallback 17 (155 listings; before: high
   19, medium 47, low 5, none 84).
 
+## Batch ru-03 (Dec 8): research on the 70 left without a year (ru03.py, batches/ru-03.json)
+- **19 got years, 1 a range:** Ulyanovsk 2006 HIGH (FJC), Zelenograd 2024 HIGH, Skolkovo 2021 HIGH (fond770),
+  NN Gan Menachem 2000 HIGH, NN Or Avner 2000 HIGH, Krasnogorsk 2022 HIGH, Volgograd Gan Geula 2001 HIGH, NN yeshiva
+  ktana 2001 HIGH, Orenburg school + kindergarten 2000 HIGH, Chistye Prudy 2020 HIGH; Tyumen 2001, Naberezhnye Chelny
+  2024, Taganrog 2021, SPb Moskovsky 2010, Samara Or Avner 2002, SPb Chaya Mushka 1991 MEDIUM; Ivanovo 2007 and Bryansk
+  kindergarten 1995 LOW; SPb Vasilyevsky range 2010-2011.
+- **Corrections:** Novosibirsk Or Avner high and elementary school 2000 -> 2001 (Zaklos: first pupils Sept 1, 2001).
+- **Notes only:** Stavropol, Bryansk (Roitman from 1992, Chabad unconfirmed), Lipetsk, Sokolniki, Chaverim, SPb Ash
+  center, Khabarovsk school, Izmailovo, Novosibirsk kindergarten, Ufa.
+- **Russia now:** 51 without a year (26 batch, 11 by2004, 7 fallback, 5 range, 2 open). About 62 Firecrawl credits.
+
 ## Still open (Dec 8, after ru-01)
 - **The years from the Rebbe's Impact, checked against FEOR (batch ru-02, Dec 8, free: the pages were already
   saved).** 34 Russian medium/low years rest on it. Upgraded to HIGH: Ufa 1999 (Rabbi Dan Krichevsky's bio) and
