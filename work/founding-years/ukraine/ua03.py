@@ -105,6 +105,15 @@ B = dict([
          "руководство Одесской объединенной еврейской общиной, Одесской еврейской религиозной общиной «Шомрей Шабос»' (in "
          "August 1998 he took over the leadership of Odessa's united Jewish community and its religious community Shomrei "
          "Shabbos)."),
+    keep('117994', f"Also (Dec 8): {FJC} on Nikolayev's community history (2011; {fjc(1402125)}) {F}: 'Новое развитие "
+         "община получила в 1995 году с приездом раввина Шолома Готтлиба и ребецн Дины' (the community developed anew in "
+         "1995 with the arrival of Rabbi Sholom and Rebbetzin Dina Gottlieb). His own '1996' (CrownHeights.info) is kept; "
+         "1995 is noted."),
+    keep('118455', f"Also (Dec 8): {FJC} on Lugansk's community history (2010; {fjc(1396063)}) {F}: 'Новая страница ... "
+         "открылась в 1998 году с приездом в наш город посланника Любавического Ребе – Главного раввина Луганского региона "
+         "Шалома Гопина и рабанит Ханы Гопин' (a new page opened in 1998 with the arrival of the Rebbe's emissary Sholom "
+         "Gopin and Rebbetzin Chana Gopin). Like Lechaim's 2004 '1998', it is later than the July 1999 report of the time, "
+         "which is kept."),
 ])
 for v in B.values():
     v['note'] = v['note'][:1].upper() + v['note'][1:]

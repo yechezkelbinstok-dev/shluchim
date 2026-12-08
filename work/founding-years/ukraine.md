@@ -112,3 +112,45 @@ fallbacks. No year: 7 by-2004 and 30 batch.
 - **Ivano-Frankovsk:** Kolesnik is a local rabbi (born 1957); no year found.
 - **Khmelnytskyi:** Raskin by 2003, Faingold 2013, Teitelbaum since 2018; the first year is not known.
 - **Departments:** most still need the federation's city pages (Odessa, Zaporozhye, Lugansk, Izmail, Kiev).
+
+## Round 3 (batch ua-03, Dec 8; `ukraine/ua03.py`)
+
+Owner, Dec 8, passing on the lead: fjc.org.ua "should date most of the remaining schools and kindergartens."
+
+**Result:** 65 of 109 listings have a real year (27 high, 34 medium, 4 low), up from 56. Also 6 ranges and 6
+fallbacks. No year: 6 by-2004 and 26 batch.
+
+**New years (all from the federation's own pages, read through Firecrawl):**
+- High: Zaporozhye's Ohr Avner school 2000, Zhitomir's Ohr Avner gymnasium (Sept 1 1997), Nikolayev's Ohr Menachem
+  1998, Cherkassy's school no. 770 (Sept 1 2003), Kherson's Chabad school 1993, Kherson's Ohr Chana kindergarten 1996
+  (its first group), Donetsk's Gan Menachem 1994 and Lugansk's Beit Menachem kindergarten 1999.
+- Medium: Kiev's Perlyna kindergarten 2001 (the year is the school-and-kindergarten complex's).
+- Kiev's Simcha School went from 1992 medium (the Rebbe's Impact) to 1991 high (its page: "created in 1991 on the
+  Rebbe's instruction").
+- Chabad of Kherson went from 1993 to 1992 high: the federation's timeline and Avraham Wolff's page both have him and
+  David Mondshine arriving in 1992.
+- Kherson's high school: range 1994-95 (classes 1-9 in 1994, first 11th-grade graduates in 1996).
+- Vinnitsa's day school stays batch: its page dates Ohr Menachem to 2011, built on the older Yad Ve'ezer school, which
+  is the one listed in 2005.
+
+**Where the years are on fjc.org.ua:**
+- **The schools list** (aid 2835188, 2015): a page per Ohr Avner school (Article.asp?AID=44xxxxx), most opening with
+  "С 19xx года ...". All 19 mapped in `ua03.py`'s notes; the Kiev ones are 299, 325 "Счастье" (Simcha), Мицва-613 and
+  Perlyna.
+- **The 2010 lists** of kindergartens (aid 1131908) and schools (aid 1131190): short pages, a few with a year.
+- **The 2010 city pages** (page_cdo aids 1388xxx-1406xxx, found by searching `site:fjc.org.ua "Председатель общины"`):
+  "История общины", "Образование", "Благотворительность". Kherson's (1394905) is a year-by-year timeline of the
+  revival; the others are mostly prose.
+- Rabbis' pages (aid 12376xx-12376xx, e.g. Avraham Wolff 1237679) give arrival years.
+
+**Read and no year:** Odessa (all its pages), Zaporozhye's kindergarten, social and activity pages, Kirovograd,
+Nikolayev's and Poltava's kindergarten and school pages, Kharkov's school, Ivano-Frankovsk's school, Lugansk's charity
+page (the Simcha boarding house, no year) and Sevastopol's charity page.
+
+**Noted, not changed:** Nikolayev's history page says the Gottliebs came in 1995 (his own 1996 kept); Lugansk's says
+1998 (the July 1999 report of the time kept).
+
+**Still open:** Odessa's six departments, Zaporozhye's charity, soup kitchen, kindergarten and women's club, the
+Lugansk orphanage and camp, Kharkov's high school, soup kitchen and Machon, Izmail's school and kindergarten, Kiev's
+Or-Avner (which of the four Kiev schools it is isn't known), Rovno, Ivano-Frankovsk, Sevastopol's charity and the
+Dnipro departments.
