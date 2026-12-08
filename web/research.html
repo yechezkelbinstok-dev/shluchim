@@ -34,7 +34,6 @@ header h1 { margin: 0; font-size: 16px; white-space: nowrap; }
 #crumbs button:hover { background: var(--soft); }
 #crumbs .cur { font-weight: 600; padding: 3px 4px; overflow: hidden; text-overflow: ellipsis; }
 #crumbs .f { color: var(--ink); background: var(--soft); border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; margin-left: 4px; }
-header .back { margin-left: auto; font-size: 13px; text-decoration: none; white-space: nowrap; }
 main { display: grid; grid-template-columns: minmax(0, 1fr) 460px; height: calc(100vh - 50px); }
 #mapbox { position: relative; min-height: 0; }
 #map { position: absolute; inset: 0; }
@@ -110,7 +109,6 @@ h3 .clear { text-transform: none; letter-spacing: 0; font-weight: 500; font-size
 <header>
   <h1>Founding years</h1>
   <nav id="crumbs"></nav>
-  <a class="back" href="./">← Main map</a>
 </header>
 <main>
   <div id="mapbox"><div id="map"></div><div id="hover" hidden></div><div id="key"></div></div>
