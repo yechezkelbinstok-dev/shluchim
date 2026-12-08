@@ -28,7 +28,7 @@ window.EARLY = (() => {
     }
     return files.get(url);
   };
-  ['data/geo.json', 'data/centers.geojson', 'data/shetachim.json', 'data/cities.json', 'data/outside-lo.json'].forEach(bytes);
+  ['data/geo.json', 'data/centers.geojson', 'data/shetachim.json', 'data/cities.json', 'data/outside-lo.json', 'data/roll-call.json'].forEach(bytes);
   if (document.documentElement.lang === 'he') bytes('data/he.json');
   const style = fetch('https://tiles.openfreemap.org/styles/liberty').then((r) => r.json());
   style.catch(() => {});
@@ -828,9 +828,9 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     for (let i = 0; i < t.length; i++) h = Math.imul(h ^ t.charCodeAt(i), 16777619);
     return (h >>> 0).toString(36);
   }
-  let topo, centersGeo, shetachFile, cityFile;
+  let topo, centersGeo, shetachFile, cityFile, rollFile;
   try {
-    [topo, centersGeo, shetachFile, cityFile] = await Promise.all([get('data/geo.json'), get('data/centers.geojson'), get('data/shetachim.json'), get('data/cities.json').catch(() => [])]);
+    [topo, centersGeo, shetachFile, cityFile, rollFile] = await Promise.all([get('data/geo.json'), get('data/centers.geojson'), get('data/shetachim.json'), get('data/cities.json').catch(() => []), get('data/roll-call.json').catch(() => ({ entries: [] }))]);
   } catch (err) {
     $('#panel').classList.remove('collapsed');
     $('#load-error').hidden = false;
@@ -1082,7 +1082,17 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     }
     return out;
   }
-  const shluchimInPieces = (gs) => { const all = new Set(); for (const g of gs) for (const k of shluchimIn.get(g.properties.id) || []) all.add(k); return all.size; };
+  // The Kinus HaShluchim 5787 roll call's number for a country (data/roll-call.json, scripts/build-rollcall.py; owner,
+  // Dec 8: "this is the new shluchim count", since the staff lists miss many): taken wherever a card covers all of that
+  // country's pieces (the United Kingdom is England + Scotland + Wales; occupied Ukraine keeps its staff-list count);
+  // the rest, and countries called "multiple", counted from the staff lists as before
+  const ROLL = ((rollFile && rollFile.entries) || []).map((e) => ({ ...e, pieces: e.pieces.filter((x) => pieceById.has(x)) })).filter((e) => e.pieces.length);
+  const shluchimInPieces = (gs) => {
+    const ids = new Set(gs.map((g) => g.properties.id)), done = new Set(), all = new Set(); let n = 0;
+    for (const e of ROLL) if (e.pieces.every((x) => ids.has(x))) { n += e.n; for (const x of e.pieces) done.add(x); }
+    for (const g of gs) if (!done.has(g.properties.id)) for (const k of shluchimIn.get(g.properties.id) || []) all.add(k);
+    return n + all.size;
+  };
   useCenters();
   const centersInShetach = (s) => d3.sum(s.pieces, (g) => centersIn.get(g.properties.id) || 0);
   const mushroomsInShetach = (s) => d3.sum(s.pieces, (g) => mushroomsIn.get(g.properties.id) || 0);
@@ -2606,7 +2616,9 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
       const polys = subPolys(s);
       let n = 0, m = 0, f = 0; const who = new Set();
       for (const d of dots) if (polys.some((poly) => insideRings(d.lon, d.lat, poly))) { n += d.centers.length; m += d.centers.filter((c) => c.mushroom).length; f += d.centers.filter((c) => c.formerly).length; for (const c of d.centers) if (!c.mushroom && !c.formerly) for (const x of shluchimOf(c)) who.add(x); }
-      SUB_COUNTS.set(k, [n, m, who.size, f]);
+      // a sub-shetach that is a whole roll-call country (Luxembourg, Slovenia): that country's number (data/roll-call.json)
+      const roll = rollFile && rollFile.subs && rollFile.subs[s.id];
+      SUB_COUNTS.set(k, [n, m, roll || who.size, f]);
     }
     return SUB_COUNTS.get(k);
   }

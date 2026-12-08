@@ -26,10 +26,10 @@ for sid, ids in listings.items():
         else: k[e.get('confidence') or 'open'] += 1
     k['dots'] = len(dots[sid]); k['dots missing'] = sum(1 for d in dots[sid] if not any((fy.get(i) or {}).get('year') for i in d))
     rows.append((sid, len(ids), k)); tot.update(k); tot['listings'] += len(ids)
-cols = ['high', 'medium', 'low', 'range', 'by2004', 'fallback', 'open', 'not researched']
+cols = ['high', 'medium', 'low', 'range', 'by2004', 'fallback', 'batch', 'open', 'not researched']
 out = ['# Founding years: where each shetach stands', '', 'Listings (blue dots, no mushrooms) per shetach; `high`/`medium`/`low` have a year; `range` only a bound',
        "('by 2012'); `by2004` only that chabad.org listed it by 2004 (its first online directory; owner, Dec 8: its own",
-       "category); `fallback` only a later chabad.org listing date; `open` researched with no real source yet; `not researched` not started. A dot (a map point) takes the earliest",
+       "category); `fallback` only a later chabad.org listing date; `batch` only a listing date that was a batch upload or a reset (never to be used); `open` researched with no real source yet; `not researched` not started. A dot (a map point) takes the earliest",
        "year of its listings, so `Dots missing` counts the points with no listing dated yet. Regenerate with `python3 work/founding-years/status.py`.", '',
        '| Shetach | Listings | ' + ' | '.join(cols) + ' | Missing a year | Dots | Dots missing |', '|' + '---|' * (len(cols) + 5)]
 started = [r for r in rows if r[1] - r[2]['not researched'] > 0]; rest = [r for r in rows if r[1] - r[2]['not researched'] == 0]

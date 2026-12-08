@@ -18,7 +18,83 @@ fucking firecrawl idiot for when web fetch doesn't work" — anash.org answers W
 a page, go to Firecrawl at once (its image search finds photos with their pages; a page screenshot shows a blocked
 site's picture), don't keep retrying with curl (the classifier also blocks that as bot-check circumvention).
 
-## ▶ Dec 8 (latest): France's founding years started (batch fr-01; notes work/founding-years/france.md)
+**No deploy checks after research pushes (owner, Dec 8: "I don't want you to be checking every time now. Page deploying ... I don't want that to become a new step of the research").** Push and report; don't poll GitHub Actions or Pages.
+
+## ▶ Dec 8 (latest): Russia's founding years, batch ru-01 (notes work/founding-years/russia.md)
+- **Owner, Dec 8: "Run a round of research on Russia, please."** Also: the repo is now
+  **yechezkelbinstok-dev/shluchim** (the old shetachim name is a redirect he made); push there.
+- **FEOR's city pages are the best source for Russia** (feor.ru/administrative-units/<city>/, about 140 cities): the
+  community's history and the rabbi's bio, often with the year or month he came and when its school, kindergarten
+  and camp opened. They answer plain curl. Dated paragraphs of all of them: work/founding-years/russia/feor-lines.txt.
+- **A Russian community's year is when it became Chabad's** (its first Chabad rabbi, resident or visiting), not when
+  a Jewish society was registered, and not a successor's arrival. Five earlier years were successors' or wrong and are
+  fixed: Volgograd 1996 -> 1999, Derbent 2004 -> 1994, Krasnodar 2018 -> 2003, Tula 2015 -> range 2000-2012, Kostroma
+  2002 -> 1997; also Kazan 2000 -> 1997, Togliatti 2000 -> 2003, Malakhovka 2000 -> 2002, Bronnaya 1880 -> 1991 low.
+- Russia (155 listings) now: high 35, medium 41, low 9, range 4, open 3, by-2004 14, batch 32, fallback 17 (before:
+  high 19, medium 47, low 5, none 84). Firecrawl: about 530 credits (3 agent runs); FEOR and the rest were free.
+  Batch ru-03 researched the 70 still without a year: 19 dated, 1 range, 2 Novosibirsk schools corrected to 2001;
+  51 left (26 batch, 11 by2004, 7 fallback, 5 range, 2 open). See russia.md.
+  **Batch ru-04 (Dec 8, this session): Lechaim's archive** (FJC's monthly, lechaim.ru/ARHIV 1999-2014, free, curl;
+  tools in work/founding-years/lechaim/): Khabarovsk school 2000 HIGH, Novosibirsk lyceum back to 2000 HIGH, St.
+  Petersburg yeshiva 1992 medium; see russia.md. Next: the same tool on Ukraine and the rest of the FSU.
+  Batch ru-02 checked the years from the Rebbe's Impact against FEOR: Ufa 1999 and Samara 1997 to HIGH, notes on 10.
+- **Owner, Dec 8: "stop calling it merkoz it's the Rebbe's impact".** Call therebbesimpact.com's years "the Rebbe's
+  Impact" when talking to him and in new notes (older notes keep their "from Merkos L'Inyonei Chinuch's records").
+
+## ▶ Dec 8: the Kinus 5787 roll call is the map's shluchim count (LIVE)
+- Owner, Dec 8, pasted an AI transcript of the Kinus HaShluchim (Nov 2026, 5787) roll call: per country the year
+  established (where called) and its number of shluchim, plus regional totals (Chabad houses, JLI, mikvaos, schools...).
+  Owner: "this is the new shluchim count" (the staff lists miss many); later, research the missing shluchim per mosad.
+  Saved as `data/sources/kinus-5787-roll-call.json` (113 countries, 94 with a number; "multiple" = null). Unchecked
+  against the video; Mexico's 15 looks low (the staff lists have 17).
+- `python3 -I scripts/build-rollcall.py` -> `web/data/roll-call.json`: each country with a number and the map pieces it
+  covers (United Kingdom = England 144 + Scotland 3 + Wales 1; China = CHN+HKG+MAC; St. Maarten = SXM+MAF; occupied
+  Ukraine, shown as Russia's, kept out of Ukraine's 143; Crimea and the Canary Islands have no piece), and `subs`, the
+  sub-shetachim drawn as whole countries (Luxembourg 1, Slovenia 1).
+- web/index.html, `shluchimInPieces`: any card covering all of a roll-call country's pieces takes its number; the rest
+  (and "multiple" countries) are counted from the staff lists as before. So a shetach of several countries adds them
+  (owner: "Luxembourg and Belgium being together, but also for the sub-territory separately for Luxembourg"): Belgium
+  21, Italy 47 (with Slovenia and Malta), Russia 245 (230 + occupied Ukraine's staff lists), Israel 1,608, France 465
+  (+ Monaco), US 2,563 and Canada 328 on the whole-country cards (states off); a US state or a US/Canadian shetach keeps
+  its staff-list count. 29 shetachim changed. Sub-shetach cards: `subCounts` takes `subs`.
+- Not done yet: the roll call's years established against our founding years.
+
+## ▶ Dec 8: what LOW means (owner's rule) and the Dec 7 "earlier couple" lows checked
+- **Owner, Dec 8: "Low is meant for, it's probably right, but it's just low confidence. So it has to stay out of low if
+  you really think that it's probably not even the real one. And that goes for everything."** A year we believe is
+  probably not the founding (a son's arrival at his father's house, a batch upload date...) is never LOW: it goes in
+  its own category with no year (as `batch` did). Applies to all past and future entries.
+- Checked the 359 LOW years from the Dec 7 rule ("an earlier couple of the same surname" within 15 km in
+  therebbesimpact.com's records): they are NOT son-took-over-father cases. 198 are the same rabbi who runs the listing
+  now (an earlier record of his own, usually his first house before he opened this one); 144 are a relative's house
+  1-14 km away (e.g. Champs-Élysées 2003 vs the Chiche couple's own house 10 km off); 17 within 1 km, nearly all
+  separate institutions (Friendship Circle, CTeen, a yeshiva). France's 48: 18 same rabbi, 30 a relative 1-14 km
+  away, none at the same house. So they stay LOW (probably right, weakly sourced); the Dec 7 test found 2 in 3 such
+  years within two years. Script: rerun the check from `work/founding-years/tools/tri-merkos/downgrade.py`'s logic with
+  the listing's own staff (`personnel` in web/data/centers.geojson) and the distance.
+
+## ▶ Dec 8: every chabad.org listing date saved; batch-uploaded dates in their own category, `batch` (LIVE)
+- `data/chabad-listing-dates.json`: `dates` = the day each of the 4,220 chabad.org listings went online
+  (`publicationDate` on `https://www.chabad.org/api/content/<id>/metadata?tid=7152`, free, 12 parallel curls, ~2 min).
+  **Use this file; don't fetch again.** Earlier sessions kept these only in scratch folders.
+- Owner, Dec 8: listing dates after 2004 are usually close, but some were batch uploads; "put them in their own category"
+  so a later "just use what you have" never takes them. `work/founding-years/listing_batches.py` writes `unusable`
+  (453 ids, with `kind` and `why`) into that file:
+  - `batch` (346): a day when 4+ listings of one country went up and most of the dated ones began 2+ years earlier, or
+    20+ that day (Jan 6 2005: 134 Russia/Ukraine/Uzbekistan/Belarus; Sept 26-29 2006: 38 France, Beth Loubavitch;
+    Feb 14 2007: Argentina + Israel; Sept 24 2012: Morocco; Nov 11 2020: Kazakhstan; several small Israeli days); and
+    2+ listings of one city on the same day (a center typing in its departments: 44 of 63 dated ones began 2+ years
+    earlier, against 342 of 1,451 listings put up alone).
+  - `republished` (26): the date is over a year later than the 10 listings numbered just before it (numbers run in
+    order of creation), so it was reset.
+  - `late2004` (81): Jul 23-Dec 31 2004, the backlog after the first online day.
+- `work/founding-years/apply_batch_category.py` moved the entries that rested on such a date to confidence **`batch`**
+  (no year, `listed` kept, old year in the note): 22 `fallback` (France's Beth Loubavitch network and others) and 14
+  LOW years from the Nov 11 listing-year fallback (US/Canada departments). Research page: "Batch-listed (date
+  unusable)"; progress.py and status.py count it. The other 417 flagged listings have real years or no entry yet:
+  the list is there for any listing-date fallback to honor.
+
+## ▶ Dec 8: France's founding years started (batch fr-01; notes work/founding-years/france.md)
 - Owner: "please get started on France research". 114 of France's chabad.org listings had no entry. Each now has one:
   - 1 high: Chabad on Campus Sceaux, July 2011 (CrownHeights.info, Nov 2011, "opened just four months ago").
   - 6 medium: Place des Fêtes 1977, Sarcelles 1985, Cannes 1989, Montrouge 1992 and Camp Pardess Mamash 1995 (all
