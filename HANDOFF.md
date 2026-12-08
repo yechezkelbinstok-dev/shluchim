@@ -18,6 +18,25 @@ fucking firecrawl idiot for when web fetch doesn't work" — anash.org answers W
 a page, go to Firecrawl at once (its image search finds photos with their pages; a page screenshot shows a blocked
 site's picture), don't keep retrying with curl (the classifier also blocks that as bot-check circumvention).
 
+## ▶ Dec 8: Igros Kodesh (the Rebbe's letters) + veyadata mined for founding dates, pass 1 (LIVE)
+- Owner, Dec 8: wants **mass dating** of the hundreds still undated/weak, and wants work **pushed often** because
+  usage limits cut sessions off mid-research (he can see a usage meter; Claude can't) — commit+push after every batch.
+- Source: the rebbesletters.com corpus (`.cache/rebbesletters/corpus/shard0-3.json`, 11,938 Hebrew/Yiddish letters
+  5705-5737, each with chabadlibrary.org id `i`; not committed) + `data/veyadata/data.json` (events/yeshivas/orgs from
+  the Frierdiker Rebbe's letters). Tools in `work/igros/`: `candidates.py` (institution/opening letters), `places.py` +
+  `byplace.py` (Hebrew spellings of places → letters), `grepl.py REGEX` (earliest letters matching), `multi.py` (many
+  regexes at once), `show.py` (print letters by `vol:number`), `apply1.py` (what was entered, with sources).
+- Entered (28 listings): Agudas Chasidei Chabad EY 1950→1941 (Tammuz 5701), Lod Tomchei Tmimim 1948→1949 (Shevat 5709),
+  Paris Lishka ×2 1947→1946 (15 Kislev 5707), SCHA New Haven 1945→1944 (R"Ch Tammuz 5704), Kfar Chabad vocational
+  school 1956→1954 (mid-5714), Beis Rivkah KC elementary 1958→1952 (first mention Sivan 5712), Melbourne Yeshivah
+  Centre 1952→1951 (10 Kislev 5712; earlier Shepparton), Nachalat Har Chabad yeshiva 1973→1972; dates/hebrew years and
+  confidence raised for Brunoy, NEHA Boston, Pittsburgh, Worcester, Montreal TT, 770, Tzach Israel (summer 5711),
+  Beth Rivkah France, Kiryat Gat; notes on Merkos, Kehot, Beis Menachem KC, Beis Chana Jerusalem, Montreal Beis Rivkah.
+- Measured (Dec 8): the letters can't mass-date — of 74 no-year and 651 low listings, only ~15 low (+3 no-year) are
+  before 1980, the letters' era; most weak ones are 2005+.
+- Volumes 30-31 (5738-5739) scans from Drive are being OCR'd to `.cache/igros-scans/ik-3x-*/p-NNN.txt`
+  (`ocr.sh`, 120 s cap per page); not mined yet. Volumes 32-42 (5740-5752) not online.
+
 ## ▶ Dec 7: Israel's registrar of amutot tested as a source of years: not good enough (nothing entered)
 - data.gov.il dataset `moj-amutot` ("עמותות רשומות", resource be5b7935-3922-45d4-9638-08871b17ec95): its CSV download is
   blocked here (CloudFront 403), but the CKAN API answers (`/api/3/action/datastore_search?resource_id=...&q=חב"ד`):

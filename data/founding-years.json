@@ -28981,7 +28981,7 @@
    "how": "stated",
    "confidence": "medium",
    "source": "https://collive.com/rabbi-hershel-fogelman-91-obm/",
-   "note": "COLlive (9 June 2013, Rabbi Hershel Fogelman's obituary): he 'has been living on Shlichus since 1942 when he was sent by the Frierdiker Rebbe to found the Yeshiva Achei Tmimim Academy in Worcester'; 'Under his leadership, Chabad has expended beyond Worcester with 6 additional Shluchim running Chabad centers in Westborough, Framingham, Natick, Milford, Sudberry and Wellesley.' Worcester Telegram (on CrownHeights.info, 5 Nov 2007): 'The Fogelmans came to Worcester from Brooklyn in 1942'. Rebbetzin Rivkah Hecht's obituary (CrownHeights.info, 15 July 2010): 'In 1942, he instructed them to move to Worcester, Mass.' (the Hechts, who opened the yeshiva and left for New Haven in 1946). Medium: Lubavitch.com's obituary of Rabbi Fogelman (on CrownHeights.info, 18 June 2013) has him in Buffalo from 1943 and 'Arriving to Worcester in 1946'; his wife's (Chabad.org, 5 Nov 2025) says the couple 'were married in 1947 and immediately dispatched to Worcester'. The year is the start of the Lubavitch yeshiva in Worcester, whose school is still at 22 Newton Avenue, the center's address. Also A Chassidisher Derher (Tammuz 5785, 'Pinpoints – Worcester, MA', https://derher.org/wp-content/uploads/5785-11-10.pdf): 'the Yeshiva Achei Tmimim, founded in 5702 ... formally established on Yud-Beis Tammuz 5702' (27 June 1942; agrees).",
+   "note": "COLlive (9 June 2013, Rabbi Hershel Fogelman's obituary): he 'has been living on Shlichus since 1942 when he was sent by the Frierdiker Rebbe to found the Yeshiva Achei Tmimim Academy in Worcester'; 'Under his leadership, Chabad has expended beyond Worcester with 6 additional Shluchim running Chabad centers in Westborough, Framingham, Natick, Milford, Sudberry and Wellesley.' Worcester Telegram (on CrownHeights.info, 5 Nov 2007): 'The Fogelmans came to Worcester from Brooklyn in 1942'. Rebbetzin Rivkah Hecht's obituary (CrownHeights.info, 15 July 2010): 'In 1942, he instructed them to move to Worcester, Mass.' (the Hechts, who opened the yeshiva and left for New Haven in 1946). Medium: Lubavitch.com's obituary of Rabbi Fogelman (on CrownHeights.info, 18 June 2013) has him in Buffalo from 1943 and 'Arriving to Worcester in 1946'; his wife's (Chabad.org, 5 Nov 2025) says the couple 'were married in 1947 and immediately dispatched to Worcester'. The year is the start of the Lubavitch yeshiva in Worcester, whose school is still at 22 Newton Avenue, the center's address. Also A Chassidisher Derher (Tammuz 5785, 'Pinpoints – Worcester, MA', https://derher.org/wp-content/uploads/5785-11-10.pdf): 'the Yeshiva Achei Tmimim, founded in 5702 ... formally established on Yud-Beis Tammuz 5702' (27 June 1942; agrees). veyadata.org (וידעת, built on the Frierdiker Rebbe's Igros Kodesh and Sefer HaSichos): 'נוסדת ישיבת \"אחי תמימים\" בוורססטר', 12 Tammuz 5702 by the yeshivos' booklet ('according to the letters it was founded before 9 Tammuz'; certainty high); on 21 Elul 5702 R' Moshe Yitzchok Hecht was sent to run it.",
    "people": [
     {
      "name": "Rabbi Hershel Fogelman",
@@ -28990,7 +28990,9 @@
      "note": "sent by the Frierdiker Rebbe to found Yeshiva Achei Tmimim in Worcester"
     }
    ],
-   "hebrewYear": 5702
+   "hebrewYear": 5702,
+   "hebrewDate": "י\"ב תמוז תש\"ב",
+   "date": "1942-06-27"
   },
   "2659971": {
    "name": "Jewish Women's Circle",
@@ -29238,18 +29240,21 @@
    "name": "Southern Connecticut Hebrew Academy",
    "city": "Orange, CT",
    "shetach": "new-haven",
-   "year": 1945,
-   "how": "list",
-   "confidence": "medium",
-   "source": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
-   "note": "The Chinuch Office directory of Chabad schools (2023-24): Southern Connecticut Hebrew Academy-Elementary, 261 Derby Ave., Orange, 'Elementary Founded: 1945' (its preschool 'Founded: 1950'). COLlive (10 March 2026): 'For nearly 80 years, Yeshivas Achei Temimim Lubavitch – Southern Connecticut Hebrew Academy has been more than a school'. New Haven Register (on CrownHeights.info, 24 Dec 2007): Rabbi Moshe Yitzchok Hecht 'founded the New Haven Hebrew Day School in the 1940s beginning with a few students'. Medium: Rebbetzin Rivkah Hecht 'arrived in New Haven in 1946 with her husband' (CrownHeights.info, 15 July 2010).",
+   "year": 1944,
+   "how": "stated",
+   "confidence": "high",
+   "source": "https://veyadata.org/",
+   "note": "veyadata.org (וידעת, built on the Frierdiker Rebbe's Igros Kodesh and Sefer HaSichos): 'נוסדת ישיבת \"אחי תמימים\" בניו הייבן', Thursday Rosh Chodesh Tammuz 5704 (June 22 1944; certainty high, from the Frierdiker Rebbe's letters). The school's own name today is 'Yeshivas Achei Temimim Lubavitch – Southern Connecticut Hebrew Academy'. High: a source from the time; the directory's 1945 is a year later. Before: The Chinuch Office directory of Chabad schools (2023-24): Southern Connecticut Hebrew Academy-Elementary, 261 Derby Ave., Orange, 'Elementary Founded: 1945' (its preschool 'Founded: 1950'). COLlive (10 March 2026): 'For nearly 80 years, Yeshivas Achei Temimim Lubavitch – Southern Connecticut Hebrew Academy has been more than a school'. New Haven Register (on CrownHeights.info, 24 Dec 2007): Rabbi Moshe Yitzchok Hecht 'founded the New Haven Hebrew Day School in the 1940s beginning with a few students'. Medium: Rebbetzin Rivkah Hecht 'arrived in New Haven in 1946 with her husband' (CrownHeights.info, 15 July 2010).",
    "people": [
     {
      "name": "Rabbi Moshe Yitzchok Hecht",
      "role": "founder",
      "from": "1945"
     }
-   ]
+   ],
+   "hebrewYear": 5704,
+   "hebrewDate": "ר\"ח תמוז תש\"ד",
+   "date": "1944-06-22"
   },
   "120114": {
    "name": "Camp Gan Israel",
@@ -33058,9 +33063,9 @@
    "shetach": "western-pennsylvania",
    "year": 1942,
    "how": "stated",
-   "confidence": "medium",
+   "confidence": "high",
    "source": "https://jewishchronicle.timesofisrael.com/a-postcard-from-the-early-days-of-yeshiva-schools/",
-   "note": "The Pittsburgh Jewish Chronicle (9 Jan 2020, 'A postcard from the early days of Yeshiva Schools'): on Dec 7 1941 the Frierdiker Rebbe sent Rabbi Mordechai Dov Altein to Pittsburgh; 'By summer, Rabbi Mordechai Dov Altein had started Yeshiva Achei T'mimim, the first Lubavitch yeshiva in America outside of New York', run from three places at once (2124 Murray Avenue, Anshe Lubovitz in the Hill District, Adath Israel in Oakland), then one school at Adath Israel; Rabbi Sholom Posner came in summer 1943 and the yeshiva 'soon moved into a house ... at 3329 Dawson Street in Oakland'. Yeshiva Schools' own history: 'In 1978, Rabbi Yisroel Rosenfeld became the dean'. Medium: only one source for 1942 so far, a 2020 history piece (Nov 9 audit).",
+   "note": "The Pittsburgh Jewish Chronicle (9 Jan 2020, 'A postcard from the early days of Yeshiva Schools'): on Dec 7 1941 the Frierdiker Rebbe sent Rabbi Mordechai Dov Altein to Pittsburgh; 'By summer, Rabbi Mordechai Dov Altein had started Yeshiva Achei T'mimim, the first Lubavitch yeshiva in America outside of New York', run from three places at once (2124 Murray Avenue, Anshe Lubovitz in the Hill District, Adath Israel in Oakland), then one school at Adath Israel; Rabbi Sholom Posner came in summer 1943 and the yeshiva 'soon moved into a house ... at 3329 Dawson Street in Oakland'. Yeshiva Schools' own history: 'In 1978, Rabbi Yisroel Rosenfeld became the dean'. Medium: only one source for 1942 so far, a 2020 history piece (Nov 9 audit). veyadata.org (וידעת, built on the Frierdiker Rebbe's Igros Kodesh and Sefer HaSichos): 'נוסדת ישיבת \"אחי תמימים\" בפיטסבורג, הראשונה ברשת': R' Altein was sent on 17 Kislev 5702 and the decision to found the yeshiva was made on 28 Shevat 5702 (certainty high). Agrees with 1942, so high.",
    "season": "summer",
    "earlier": [
     {
@@ -33088,7 +33093,10 @@
      "role": "founder",
      "from": "1942"
     }
-   ]
+   ],
+   "hebrewYear": 5702,
+   "hebrewDate": "כ\"ח שבט תש\"ב",
+   "date": "1942-02-15"
   },
   "117720": {
    "name": "Chabad House on Campus - Pittsburgh",
@@ -35350,7 +35358,7 @@
    "how": "news",
    "confidence": "medium",
    "source": "https://crownheights.info/chabad-news/630763/yud-shvat-at-lubavitcher-yeshiva-academy-in-longmeadow-ma/",
-   "note": "CrownHeights.info, 21 Jan 2019, on LYA: the Frierdiker Rebbe 'sent the first shliach, Rabbi Sholom Ber Gordon, to Springfield in 1945 to open a yeshiva'; in January 1950 Rabbi Dovid Edelman was asked to take over as principal of the yeshiva. Medium: the year he was sent, not a stated opening date.",
+   "note": "CrownHeights.info, 21 Jan 2019, on LYA: the Frierdiker Rebbe 'sent the first shliach, Rabbi Sholom Ber Gordon, to Springfield in 1945 to open a yeshiva'; in January 1950 Rabbi Dovid Edelman was asked to take over as principal of the yeshiva. Medium: the year he was sent, not a stated opening date. veyadata.org (וידעת, built on the Frierdiker Rebbe's Igros Kodesh and Sefer HaSichos): 'נוסדת ישיבת \"אחי תמימים\" בספרינגפילד', winter 5705 (certainty low). Agrees with 1945.",
    "people": [
     {
      "name": "Rabbi Sholom Ber Gordon",
@@ -35362,7 +35370,10 @@
      "role": "principal",
      "from": "1950"
     }
-   ]
+   ],
+   "hebrewYear": 5705,
+   "hebrewDate": "חורף תש\"ה",
+   "season": "winter"
   },
   "120140": {
    "name": "The Friendship Circle",
@@ -36579,10 +36590,13 @@
    "shetach": "eastern-massachusetts",
    "year": 1944,
    "how": "list",
-   "confidence": "medium",
+   "confidence": "high",
    "source": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
-   "note": "The Chabad Chinuch Office's Directory of Chabad Educational Institutions (2023-24): 'New England Hebrew Academy, 9 Prescott St. Brookline, MA. 02446 ... Founded: 1944' (its preschool and its elementary entries; the 2011-12 and 2012-13 editions also give 1944). A directory's year, so medium. Was 1947 (the IRS ruling, low), which came after. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. The IRS recognized 'New England Hebrew Academy' (Brookline, 9 Prescott St) from 1947-12 (ProPublica Nonprofit Explorer). Director: Chaim Ciment. IRS exempt-organization record (EO Business Master File, Nov 2026): 'NEW ENGLAND HEBREW ACADEMY' (EIN 04-2105882), 9 Prescott St, Brookline, ruling Dec 1947. A filing, a later bound.",
-   "people": []
+   "note": "The Chabad Chinuch Office's Directory of Chabad Educational Institutions (2023-24): 'New England Hebrew Academy, 9 Prescott St. Brookline, MA. 02446 ... Founded: 1944' (its preschool and its elementary entries; the 2011-12 and 2012-13 editions also give 1944). A directory's year, so medium. Was 1947 (the IRS ruling, low), which came after. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. The IRS recognized 'New England Hebrew Academy' (Brookline, 9 Prescott St) from 1947-12 (ProPublica Nonprofit Explorer). Director: Chaim Ciment. IRS exempt-organization record (EO Business Master File, Nov 2026): 'NEW ENGLAND HEBREW ACADEMY' (EIN 04-2105882), 9 Prescott St, Brookline, ruling Dec 1947. A filing, a later bound. veyadata.org (וידעת, built on the Frierdiker Rebbe's Igros Kodesh and Sefer HaSichos): 'נוסדת ישיבת \"אחי תמימים\" בבוסטון', 'שלהי חורף תש\"ג – יום ד' ט\"ו שבט תש\"ד' (certainty medium); on 3 Adar 5704 the Frierdiker Rebbe wrote to those founding it (certainty high). Agrees with the directory's 1944, so high.",
+   "people": [],
+   "hebrewYear": 5704,
+   "hebrewDate": "ט\"ו שבט תש\"ד",
+   "date": "1944-02-09"
   },
   "117627": {
    "name": "Chabad Center of Lexington",
@@ -39868,9 +39882,11 @@
    "how": "stated",
    "confidence": "high",
    "source": "https://crownheights.info/chabad-news/553123/montreal-yeshiva-celebrates-75-years/",
-   "note": "CrownHeights.info, 8 Nov 2016: 'Yeshivas Tomchei Tmimim Montreal - established in 1941 - was inviting its students to celebrate its 75th birthday.' (Nine students of the Otwock yeshiva reached Montreal in autumn 1941.) COLlive, 10 Oct 2021 ('Farbrengen Marks 80 Years of Tomchei Tmimim Montreal', https://collive.com/farbrengen-marks-80-years-of-tomchei-tmimim-montreal/): 'The Farbrengen marked 80 years since the establishment of Yeshivas Tomchei Tmimim in Montreal in 5702' (from Sept 1941). High: two sources that agree (raised Nov 9; it had been medium on one source).",
+   "note": "CrownHeights.info, 8 Nov 2016: 'Yeshivas Tomchei Tmimim Montreal - established in 1941 - was inviting its students to celebrate its 75th birthday.' (Nine students of the Otwock yeshiva reached Montreal in autumn 1941.) COLlive, 10 Oct 2021 ('Farbrengen Marks 80 Years of Tomchei Tmimim Montreal', https://collive.com/farbrengen-marks-80-years-of-tomchei-tmimim-montreal/): 'The Farbrengen marked 80 years since the establishment of Yeshivas Tomchei Tmimim in Montreal in 5702' (from Sept 1941). High: two sources that agree (raised Nov 9; it had been medium on one source). veyadata.org (וידעת, built on the Frierdiker Rebbe's Igros Kodesh and Sefer HaSichos): the nine students from Shanghai reached Montreal on Friday 3 Cheshvan 5702 and founded Tomchei Tmimim there (its yeshivas table: arrival 2 Cheshvan, decision to found 16 Cheshvan).",
    "season": "fall",
-   "people": []
+   "people": [],
+   "hebrewDate": "ג' מרחשון תש\"ב",
+   "date": "1941-10-24"
   },
   "117800": {
    "name": "Beth Rivkah Academy",
@@ -39881,7 +39897,7 @@
    "how": "stated",
    "confidence": "medium",
    "source": "https://crownheights.info/chabad-news/552394/beth-rivkah-montreal-ranked-3rd-highest-in-quebec/",
-   "note": "CrownHeights.info, 31 Oct 2016: 'Beth Rivkah of Montreal ... was established by the Lubavitcher Rebbe sixty years ago (5716 - 1956) with a handful of students.' Rabbi Yosef Minkowitz has been its principal since 1973. Medium: only one later source so far (Nov 9 audit: the file's rule rates one secondary source medium).",
+   "note": "CrownHeights.info, 31 Oct 2016: 'Beth Rivkah of Montreal ... was established by the Lubavitcher Rebbe sixty years ago (5716 - 1956) with a handful of students.' Rabbi Yosef Minkowitz has been its principal since 1973. Medium: only one later source so far (Nov 9 audit: the file's rule rates one secondary source medium). Igros Kodesh (the Rebbe): letters of 5703-5704 speak of founding a 'בית רבקה' in Montreal (14 Shevat 5704: 'קבלנו מכתב מהר' יוסף שי' ראדאל והר' מ\"א גרליצקי בענין \"בית רבקה\" במאנטרעאל', vol 1, https://chabadlibrary.org/books/1200750132); its continuity with the 1956 school is not known, so not used.",
    "people": [
     {
      "name": "the Lubavitcher Rebbe",
@@ -41104,7 +41120,7 @@
    "how": "stated",
    "confidence": "high",
    "source": "https://www.chabad.org/library/article_cdo/aid/1262/jewish/Timeline-Sketch.htm",
-   "note": "Chabad.org's timeline of the Rebbe: '5702 (1942): Appointed by his father-in-law as chairman of the Executive Committees of Machne Israel', Merkos and Kehot; Hamichlol: founded in 5702 (1942) by the Rebbe Rayatz; lubavitch.com: Kehot and Merkos Publications 'were established in 1942'. Wikipedia's infobox says 1943. (Crown Heights, owner Nov 10: do the 12 real mosdos; the year it began in America, not in Europe or Eretz Yisroel.)",
+   "note": "Chabad.org's timeline of the Rebbe: '5702 (1942): Appointed by his father-in-law as chairman of the Executive Committees of Machne Israel', Merkos and Kehot; Hamichlol: founded in 5702 (1942) by the Rebbe Rayatz; lubavitch.com: Kehot and Merkos Publications 'were established in 1942'. Wikipedia's infobox says 1943. (Crown Heights, owner Nov 10: do the 12 real mosdos; the year it began in America, not in Europe or Eretz Yisroel.) veyadata.org (וידעת, built on the Frierdiker Rebbe's Igros Kodesh and Sefer HaSichos) gives 'הרבי הריי\"צ מייסד את \"מרכז לעניני חינוך\"' in Tammuz 5701 (July 1941, certainty high), the summer the Rebbe reached New York; kept at 5702 from the sources above.",
    "people": [
     {
      "name": "the Previous Lubavitcher Rebbe",
@@ -41128,7 +41144,7 @@
    "how": "stated",
    "confidence": "medium",
    "source": "https://www.lubavitch.com/headquarters/merkos-linyonei-chinuch/kehot-publication-society",
-   "note": "lubavitch.com (Lubavitch headquarters' site): 'Kehot Publication Society and Merkos Publications, the publishing divisions of the Lubavitch movement were established in 1942 by the sixth Lubavitcher Rebbe'. Wikipedia: 'Kehot was established in 1941'. Medium: the two disagree by a year. (Crown Heights, owner Nov 10: do the 12 real mosdos; the year it began in America, not in Europe or Eretz Yisroel.)",
+   "note": "lubavitch.com (Lubavitch headquarters' site): 'Kehot Publication Society and Merkos Publications, the publishing divisions of the Lubavitch movement were established in 1942 by the sixth Lubavitcher Rebbe'. Wikipedia: 'Kehot was established in 1941'. Medium: the two disagree by a year. (Crown Heights, owner Nov 10: do the 12 real mosdos; the year it began in America, not in Europe or Eretz Yisroel.) veyadata.org (וידעת, built on the Frierdiker Rebbe's Igros Kodesh and Sefer HaSichos): Kehot was founded in 5702 (from the introduction to the Rebbe's Igros Kodesh vol 1), which ran from Sept 1941 to Sept 1942, so both 1941 and 1942 can be right.",
    "people": [
     {
      "name": "the Previous Lubavitcher Rebbe",
@@ -41142,7 +41158,8 @@
      "from": "1942",
      "note": "chairman of the Executive Committees of Machne Israel, Merkos and Kehot (chabad.org's timeline)"
     }
-   ]
+   ],
+   "hebrewYear": 5702
   },
   "1678406": {
    "name": "Central Yeshiva Tomchei Tmimim Lubavitch",
@@ -41152,7 +41169,7 @@
    "how": "stated",
    "confidence": "high",
    "source": "https://chabadpedia.com/index.php/Central_Yeshivas_Tomchei_Tmimim_-_770",
-   "note": "Chabadpedia: 'The first Tomchei Temimim yeshiva in the United States was founded on 9 Adar II 1940, the day the Previous Lubavitcher Rebbe arrived in America'; 'In Cheshvan 1941, the yeshiva moved to its new building - 770 Eastern Parkway.' (Founded in Lubavitch in 1897.) (Crown Heights, owner Nov 10: do the 12 real mosdos; the year it began in America, not in Europe or Eretz Yisroel.)",
+   "note": "Chabadpedia: 'The first Tomchei Temimim yeshiva in the United States was founded on 9 Adar II 1940, the day the Previous Lubavitcher Rebbe arrived in America'; 'In Cheshvan 1941, the yeshiva moved to its new building - 770 Eastern Parkway.' (Founded in Lubavitch in 1897.) (Crown Heights, owner Nov 10: do the 12 real mosdos; the year it began in America, not in Europe or Eretz Yisroel.) veyadata.org (וידעת, built on the Frierdiker Rebbe's Igros Kodesh and Sefer HaSichos): founding meeting 9 Adar II 5700, opened on Shushan Purim 5700 (or 10 Adar II; the sources differ).",
    "people": [
     {
      "name": "the Previous Lubavitcher Rebbe",
@@ -41160,7 +41177,10 @@
      "from": "1940",
      "note": "'founded on 9 Adar II 1940, the day the Previous Lubavitcher Rebbe arrived in America' (Chabadpedia)"
     }
-   ]
+   ],
+   "hebrewYear": 5700,
+   "hebrewDate": "ט' אדר ב' ת\"ש",
+   "date": "1940-03-19"
   },
   "117667": {
    "name": "Associated Beth Rivkah Schools",
@@ -44522,12 +44542,15 @@
    "name": "Yeshivat Tomchei Tmimim",
    "city": "Kiryat Malachi",
    "shetach": "israel",
-   "year": 1973,
-   "how": "list",
-   "source": "https://therebbesimpact.com/",
-   "confidence": "low",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Yeshivat Tomchei Tmimim' gives 1973 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. LOW (Dec 7): its records also have an earlier couple of the same surname there, 'Noson & Pnina Wolf' (1971): this site's years are often when the present couple came rather than the start (checked on 934 centers with a sourced year: off by two years or more 9% where the founders still run it, 33% where a successor does), so this year may be the present couple's.",
-   "people": []
+   "year": 1972,
+   "how": "first-mention",
+   "source": "https://chabadlibrary.org/books/1200710489",
+   "confidence": "medium",
+   "note": "Igros Kodesh (the Rebbe): in Elul 5732 (ימי הסליחות) the Rebbe wrote to 'תלמידי ישיבות תומכי תמימים אשר בנחלת הר חב\"ד' (vol 27, https://chabadlibrary.org/books/1200710489). The first mention found, so medium; Merkos's list has 1973. Before: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Yeshivat Tomchei Tmimim' gives 1973 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. LOW (Dec 7): its records also have an earlier couple of the same surname there, 'Noson & Pnina Wolf' (1971): this site's years are often when the present couple came rather than the start (checked on 934 centers with a sourced year: off by two years or more 9% where the founders still run it, 33% where a successor does), so this year may be the present couple's.",
+   "people": [],
+   "hebrewYear": 5732,
+   "hebrewDate": "ימי הסליחות תשל\"ב",
+   "season": "Selichos"
   },
   "119634": {
    "name": "Chamoh Organization for Russian Refugees",
@@ -44548,7 +44571,7 @@
    "how": "list",
    "source": "https://therebbesimpact.com/",
    "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Vaad Nachlat Har Chabad' gives 1972 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Vaad Nachlat Har Chabad' gives 1972 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. Igros Kodesh (the Rebbe): on Chanukah 5733 (Dec 1972) the Rebbe wrote to 'חברי ועד נחלת הר חב\"ד' (https://chabadlibrary.org/books/1200720065); Nachalat Har Chabad itself was settled from 5729.",
    "people": []
   },
   "5478895": {
@@ -44570,19 +44593,21 @@
    "how": "list",
    "source": "https://therebbesimpact.com/",
    "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Beit Rivkah' gives 1957 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Beit Rivkah' gives 1957 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. Igros Kodesh (the Rebbe): on 18 Tishrei 5716 the Rebbe wrote to Kfar Chabad's committee about 'בית ספר לבנות הכפר שגמרו לימודן בבית רבקה' (a school for the village girls who finished Beis Rivkah) and funds for it (vol 12, https://chabadlibrary.org/books/1200860024); the elementary Beis Rivkah is in the Kfar by Sivan 5712 (listing 119331).",
    "people": []
   },
   "117932": {
    "name": "Beit Sefer Lemelacha",
    "city": "Kfar Chabad",
    "shetach": "israel",
-   "year": 1956,
-   "how": "list",
-   "source": "https://therebbesimpact.com/",
+   "year": 1954,
+   "how": "stated",
+   "source": "https://chabadlibrary.org/books/1200820003",
    "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Beit Sefer Lemelacha' gives 1956 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
-   "people": []
+   "note": "Igros Kodesh (the Rebbe) vol 8, letter 2,247 (5 Tishrei 5714, to Kfar Chabad's committee, on where to build the agricultural school and the vocational school), the editor's note: 'המוסד הוקם באמצע שנת תשי\"ד שלפנינו' (it was set up in the middle of 5714); it had been discussed through 5712-5713 (in Sivan 5712 a loan was offered for 'בנין בית ספר מקצועי בהכפר'). On 6 Shevat 5716 the Rebbe wrote to 'הנהלת בתי ספר למלאכה ע\"י ישיבת חב\"ד ליובאוויטש'. Medium: 'the middle of 5714' is about early 1954; Merkos's list has 1956 (the year of the attack on its students). Before: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Beit Sefer Lemelacha' gives 1956 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "people": [],
+   "hebrewYear": 5714,
+   "hebrewDate": "אמצע שנת תשי\"ד"
   },
   "119339": {
    "name": "Ohr Simcha",
@@ -45823,12 +45848,24 @@
    "name": "Yeshivah Centre - Lubavitch",
    "city": "East St. Kilda",
    "shetach": "victoria",
-   "year": 1952,
-   "how": "list",
-   "source": "https://therebbesimpact.com/",
-   "confidence": "low",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Yeshivah Centre - Lubavitch' gives 1952 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. LOW (Dec 7): its records also have an earlier couple of the same surname there, 'Sholom Menachem Mendel & Zisel Kluwgant' (1950): this site's years are often when the present couple came rather than the start (checked on 934 centers with a sourced year: off by two years or more 9% where the founders still run it, 33% where a successor does), so this year may be the present couple's.",
-   "people": []
+   "year": 1951,
+   "how": "stated",
+   "source": "https://chabadlibrary.org/books/1200790059",
+   "confidence": "high",
+   "note": "Igros Kodesh (the Rebbe): the yeshiva Oholei Yosef Yitzchok moved from Shepparton to Melbourne: on 7 Kislev 5712 the Rebbe answered the committee 'המתעסק בסידור הישיבות בשפרטון ומלבורן' about the Melbourne meeting's decision to move it and blessed the dedication of its house set for 10 Kislev 5712 (vol 5 letter 1,280, https://chabadlibrary.org/books/1200790059); on 15 Shevat 5712 he asked for news of 'ישיבת אהל\"י במעלבורן ובפרט שזה חדשים הראשונים להוסדה' (https://chabadlibrary.org/books/1200790201). In Elul 5711 they had found a building for it. High: letters from the time; Merkos's list has 1952. Before: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Yeshivah Centre - Lubavitch' gives 1952 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. LOW (Dec 7): its records also have an earlier couple of the same surname there, 'Sholom Menachem Mendel & Zisel Kluwgant' (1950): this site's years are often when the present couple came rather than the start (checked on 934 centers with a sourced year: off by two years or more 9% where the founders still run it, 33% where a successor does), so this year may be the present couple's.",
+   "people": [],
+   "hebrewYear": 5712,
+   "hebrewDate": "י' כסלו תשי\"ב",
+   "date": "1951-12-09",
+   "earlier": [
+    {
+     "where": "Shepparton, Victoria",
+     "from": null,
+     "until": 1951,
+     "source": "https://chabadlibrary.org/books/1200770229",
+     "note": "the yeshiva at Shepparton existed by 15 Sivan 5710 (the Rebbe: 'הבשורה הטובה מקיומה של הישיבה בשעפערטאן')"
+    }
+   ]
   },
   "117825": {
    "name": "Yeshiva Gedolah Lubavitch",
@@ -46061,11 +46098,14 @@
    "city": "Kfar Chabad",
    "shetach": "israel",
    "year": 1951,
-   "how": "list",
-   "source": "https://therebbesimpact.com/",
-   "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Tzerei Agudat Chabad H.Q. Israel' gives 1951 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
-   "people": []
+   "how": "stated",
+   "source": "https://chabadlibrary.org/books/1200780421",
+   "confidence": "high",
+   "note": "Igros Kodesh (the Rebbe): on 24 Sivan 5711 the Rebbe wrote to the executive of Agudas Chasidei Chabad in Eretz Yisroel 'לדעתי באה העת לארגן מחלקה מיוחדת בין הצעירים מאנ\"ש' (vol 4 letter 1,064, https://chabadlibrary.org/books/1200780301), and on 9 Elul 5711 he answered the 'ועד צעירי אגודת חב\"ד' on the minutes of their meeting, 'אשר כבר עורכים תכנית לעבודה ממשית' (letter 1,184, https://chabadlibrary.org/books/1200780421). So it was organized in summer 5711. Agrees with Merkos's list (1951), so high. Before: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Tzerei Agudat Chabad H.Q. Israel' gives 1951 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "people": [],
+   "hebrewYear": 5711,
+   "hebrewDate": "קיץ תשי\"א (בין כ\"ד סיון לט' אלול)",
+   "season": "summer"
   },
   "118115": {
    "name": "Chabad of Mizpeh Ramon",
@@ -46306,7 +46346,7 @@
    "how": "stated",
    "source": "https://beismoshiach.org/articles/the-six-stolen-sifrei-torah-were-returned.html",
    "confidence": "high",
-   "note": "Beis Moshiach (22 May 2012, 'The Six Stolen Sifrei Torah Were Returned'): 'On Rosh Chodesh Elul of that year, 5733, the first Chabad kollel opened with the shluchim who went to Tzfas', first in the Ari shul, moving to the Tzemach Tzedek shul once it was renovated (Aug 1973). Agrees with therebbesimpact.com (1973). Before: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Kolel Avreichim - Tzemach tzedek' gives 1973 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "note": "Beis Moshiach (22 May 2012, 'The Six Stolen Sifrei Torah Were Returned'): 'On Rosh Chodesh Elul of that year, 5733, the first Chabad kollel opened with the shluchim who went to Tzfas', first in the Ari shul, moving to the Tzemach Tzedek shul once it was renovated (Aug 1973). Agrees with therebbesimpact.com (1973). Before: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Kolel Avreichim - Tzemach tzedek' gives 1973 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. Igros Kodesh (the Rebbe): on 18 Elul 5733 the Rebbe wrote to its members 'בנועם נתקבלה הידיעה על דבר יסוד הכולל בעיה\"ק צפת והתחלת הלימודים בו' (https://chabadlibrary.org/books/1200720352).",
    "people": [],
    "hebrewYear": 5733,
    "date": "1973-08-29",
@@ -46780,10 +46820,13 @@
    "shetach": "france",
    "year": 1947,
    "how": "list",
-   "source": "https://therebbesimpact.com/",
-   "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Yeshivas Tomchei Tmimim' gives 1947 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
-   "people": []
+   "source": "https://veyadata.org/",
+   "confidence": "high",
+   "note": "veyadata.org (וידעת, built on the Frierdiker Rebbe's Igros Kodesh and Sefer HaSichos): 'נוסד סניף תומכי תמימים בברינואה, והתלמידים מפריז עוברים אליו', Elul 5707 (the yeshiva had opened in Paris in Iyar-Sivan 5707 and moved to the 'Petit Château' in Brunoy). Agrees with Merkos's list (1947), so high. Before: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Yeshivas Tomchei Tmimim' gives 1947 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "people": [],
+   "hebrewYear": 5707,
+   "hebrewDate": "אלול תש\"ז",
+   "date": "1947-08"
   },
   "117834": {
    "name": "Beth Habad Loubavitch de Creteil",
@@ -46844,12 +46887,15 @@
    "name": "Lichka Lubavitch Paratsta",
    "city": "Paris",
    "shetach": "france",
-   "year": 1947,
-   "how": "list",
-   "source": "https://therebbesimpact.com/",
+   "year": 1946,
+   "how": "stated",
+   "source": "https://veyadata.org/",
    "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Lichka Lubavitch Paratsta' gives 1947 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
-   "people": []
+   "note": "veyadata.org (וידעת, built on the Frierdiker Rebbe's Igros Kodesh and Sefer HaSichos): on 15 Kislev 5707 (Dec 8 1946) the Frierdiker Rebbe announced the opening of the office for refugees in Paris ('הרבי הריי\"צ מודיע על פתיחת הלשכה לעזרת הפליטים בפריז', certainty high); he founded the 'לשכת עזרה לפליטים וסידורם' in 5706-5707. Medium: that the listing continues the Lishka of 1946 is from its name; Merkos's list has 1947. Before: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Lichka Lubavitch Paratsta' gives 1947 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "people": [],
+   "hebrewYear": 5707,
+   "hebrewDate": "ט\"ו כסלו תש\"ז",
+   "date": "1946-12-08"
   },
   "117847": {
    "name": "Beth Habad Champs Elysées",
@@ -47117,20 +47163,31 @@
    "year": 1946,
    "how": "list",
    "source": "https://therebbesimpact.com/",
-   "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Les Institutions Beth Rivkah' gives 1946 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
-   "people": []
+   "confidence": "high",
+   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Les Institutions Beth Rivkah' gives 1946 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. Igros Kodesh (the Rebbe): on 1 Chol HaMoed Sukkos 5707 (Oct 1946) the Rebbe sent a letter 'לועד הסניפי לבית רבקה' (for the refugees who came from Russia in summer 5706; vol 2 letter 253, https://chabadlibrary.org/books/1200760088), and on Rosh Chodesh Adar 5707 he wrote 'לועד בית הספר לנערות \"בית רבקה\" בפאריז' that by the Frierdiker Rebbe's order it had been registered in Merkos's network of schools (letter 266, https://chabadlibrary.org/books/1200760101). With Merkos's 1946, high.",
+   "people": [],
+   "earlier": [
+    {
+     "where": "Paris",
+     "from": 1946,
+     "until": null,
+     "source": "https://chabadlibrary.org/books/1200760101"
+    }
+   ]
   },
   "117958": {
    "name": "Central Yeshivat Tomchei Tmimim",
    "city": "Lod",
    "shetach": "israel",
-   "year": 1948,
-   "how": "list",
-   "source": "https://therebbesimpact.com/",
+   "year": 1949,
+   "how": "stated",
+   "source": "https://veyadata.org/",
    "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Central Yeshivat Tomchei Tmimim' gives 1948 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
-   "people": []
+   "note": "veyadata.org (וידעת, built on the Frierdiker Rebbe's Igros Kodesh and Sefer HaSichos): 'נוסדת ישיבת תומכי תמימים בלוד', Shevat 5709, founded by R' Zushe Wilimovsky (certainty medium); the first group of Anash from Paris sailed from Marseille 14-18 Shevat 5709. The Rebbe's letters address it as 'ישיבת עולי רוסיא בלוד' (opening of its buildings 18 Elul 5711, Igros Kodesh (the Rebbe) vol 4 letter 1,200, https://chabadlibrary.org/books/1200780437). Medium: Merkos's list has 1948 (5709 began in Sept 1948). Before: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Central Yeshivat Tomchei Tmimim' gives 1948 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "people": [],
+   "hebrewYear": 5709,
+   "hebrewDate": "שבט תש\"ט",
+   "date": "1949-02"
   },
   "117959": {
    "name": "Mayanot Institute of Jewish Studies",
@@ -49212,7 +49269,7 @@
    "how": "list",
    "source": "https://therebbesimpact.com/",
    "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'The Beit Chana High School' gives 1974 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'The Beit Chana High School' gives 1974 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. Igros Kodesh (the Rebbe): on 25 Tishrei 5732 the Rebbe wrote to 'הנהלת מוסדות החינוך ת\"ת, בית חנה, גני חנה וכו', אשר בירושלים' (https://chabadlibrary.org/books/1200710250), and on 17 Sivan 5733 to the graduates at 'סיום המחזור הראשון בית חנה – חב\"ד בירושלים' (https://chabadlibrary.org/books/1200720251). So a Beis Chana in Jerusalem existed by 1971; whether its first class (1973) was this high school's is not checked.",
    "people": []
   },
   "119338": {
@@ -49223,7 +49280,7 @@
    "how": "list",
    "source": "https://therebbesimpact.com/",
    "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Yeshivat Tomchei Tmimim' gives 1973 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Yeshivat Tomchei Tmimim' gives 1973 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. Igros Kodesh (the Rebbe): telegram for the cornerstone of 'ישיבת מגדל העמק' sent with a letter of 13 Menachem Av 5735 (vol 30, https://hebrewbooks.org/58801); in 5737 students were sent from Tomchei Tmimim Kfar Chabad to strengthen it.",
    "people": []
   },
   "119413": {
@@ -49314,12 +49371,15 @@
    "name": "Agudas Chasidei Chabad B'Eretz HaKodesh",
    "city": "Kfar Chabad",
    "shetach": "israel",
-   "year": 1950,
-   "how": "list",
-   "source": "https://therebbesimpact.com/",
+   "year": 1941,
+   "how": "stated",
+   "source": "https://veyadata.org/",
    "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Agudas Chasidei Chabad B'Eretz HaKodesh' gives 1950 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
-   "people": []
+   "note": "veyadata.org (וידעת, built on the Frierdiker Rebbe's Igros Kodesh and Sefer HaSichos): 'נוסדת אגודת חסידי חב\"ד בארץ ישראל', Tammuz 5701 (certainty high; on 19 Tammuz 5701 the Frierdiker Rebbe asked R' Chaim Yosef Rosenblum to join its founding committee, Igros Kodesh of the Frierdiker Rebbe vol 17; by Kislev 5702 the committee reported Agudos in ten places). The Rebbe wrote to its executive (ועד הפועל של אגודת חסידי חב\"ד בארה\"ק) on 24 Sivan 5711 (Igros Kodesh (the Rebbe) vol 4, letter 1,064, https://chabadlibrary.org/books/1200780301). Medium: the founding month is from the letters; the Merkos list's 1950 is later. Before: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Agudas Chasidei Chabad B'Eretz HaKodesh' gives 1950 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "people": [],
+   "hebrewYear": 5701,
+   "hebrewDate": "תמוז תש\"א",
+   "date": "1941-07"
   },
   "119870": {
    "name": "Or Avner Chabad Jewish Day School 224",
@@ -55741,12 +55801,15 @@
    "name": "Lishka - Bureau Lubavitch European",
    "city": "Paris",
    "shetach": "france",
-   "year": 1947,
-   "how": "list",
-   "source": "https://therebbesimpact.com/",
+   "year": 1946,
+   "how": "stated",
+   "source": "https://veyadata.org/",
    "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Lishka - Bureau Lubavitch European' gives 1947 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
-   "people": []
+   "note": "veyadata.org (וידעת, built on the Frierdiker Rebbe's Igros Kodesh and Sefer HaSichos): on 15 Kislev 5707 (Dec 8 1946) the Frierdiker Rebbe announced the opening of the office for refugees in Paris ('הרבי הריי\"צ מודיע על פתיחת הלשכה לעזרת הפליטים בפריז', certainty high); he founded the 'לשכת עזרה לפליטים וסידורם' in 5706-5707. Medium: that the listing continues the Lishka of 1946 is from its name; Merkos's list has 1947. Before: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Lishka - Bureau Lubavitch European' gives 1947 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "people": [],
+   "hebrewYear": 5707,
+   "hebrewDate": "ט\"ו כסלו תש\"ז",
+   "date": "1946-12-08"
   },
   "5611522": {
    "name": "Chabad of Ezra HaArgazim",
@@ -57909,7 +57972,7 @@
    "how": "stated",
    "source": "https://chabadpedia.co.il/wiki/%D7%91%D7%99%D7%AA_%D7%9E%D7%A0%D7%97%D7%9D_(%D7%9B%D7%A4%D7%A8_%D7%97%D7%91%22%D7%93)",
    "confidence": "low",
-   "note": "Chabadpedia (בית מנחם (כפר חב\"ד)): founded in Nisan 5738 (spring 1978), per its info box. Found by Firecrawl's research agent, not read here. Low: Chabadpedia alone.",
+   "note": "Chabadpedia (בית מנחם (כפר חב\"ד)): founded in Nisan 5738 (spring 1978), per its info box. Found by Firecrawl's research agent, not read here. Low: Chabadpedia alone. Igros Kodesh (the Rebbe): the cornerstone of Kfar Chabad's big shul ('בית הכנסת הגדול \"בית מנחם\"') was laid at Yud Shevat 5731; the Rebbe's message of 8 Shevat 5731 to the Kfar's committee (vol 27, https://chabadlibrary.org/books/1200710078).",
    "people": []
   },
   "2258488": {
@@ -58071,19 +58134,22 @@
    "how": "directory",
    "source": "https://data.gov.il/dataset/mosdot",
    "confidence": "low",
-   "note": "Israel's Education Ministry open data (מאפייני מוסדות חינוך, school 612994 'חב\"ד בנים', קרית מלאכי): founding year (שנת יסוד) 1979, in its records 2011-2015. The ministry has two Chabad schools in Kiryat Malachi, boys (1979) and girls (1950, its placeholder for old schools); chabad.org lists the girls' school separately (119311), so this listing is taken as the boys' school. Low: the ministry's year is close for ordinary schools we could check (Beit Rivka 1958 vs 1957, Beit Chana Jerusalem 1973 vs 1974, Ohr Malka 1999 vs 1998) but years late for yeshivas (Lod's Tomchei Tmimim 1978 vs 1948).",
+   "note": "Israel's Education Ministry open data (מאפייני מוסדות חינוך, school 612994 'חב\"ד בנים', קרית מלאכי): founding year (שנת יסוד) 1979, in its records 2011-2015. The ministry has two Chabad schools in Kiryat Malachi, boys (1979) and girls (1950, its placeholder for old schools); chabad.org lists the girls' school separately (119311), so this listing is taken as the boys' school. Low: the ministry's year is close for ordinary schools we could check (Beit Rivka 1958 vs 1957, Beit Chana Jerusalem 1973 vs 1974, Ohr Malka 1999 vs 1998) but years late for yeshivas (Lod's Tomchei Tmimim 1978 vs 1948). Igros Kodesh (the Rebbe): on 26 Shevat 5733 the Rebbe wrote 'אל תלמידות בית ספר חב\"ד בנחלת הר חב\"ד' (https://chabadlibrary.org/books/1200720127); whether that girls' school is this listing is not checked.",
    "people": []
   },
   "119331": {
    "name": "Beit Rivkah - Elementary School",
    "city": "Kfar Chabad",
    "shetach": "israel",
-   "year": 1958,
-   "how": "directory",
-   "source": "https://data.gov.il/dataset/mosdot",
-   "confidence": "low",
-   "note": "Israel's Education Ministry open data (מאפייני מוסדות חינוך, school 440214 'בית רבקה', כפר חב\"ד): founding year (שנת יסוד) 1958, in its records 2011-2015. Low: the ministry's year is close for ordinary schools we could check (Beit Rivka 1958 vs 1957, Beit Chana Jerusalem 1973 vs 1974, Ohr Malka 1999 vs 1998) but years late for yeshivas (Lod's Tomchei Tmimim 1978 vs 1948).",
-   "people": []
+   "year": 1952,
+   "how": "first-mention",
+   "source": "https://chabadlibrary.org/books/1200800118",
+   "confidence": "medium",
+   "note": "Igros Kodesh (the Rebbe): on 19 Sivan 5712 the Rebbe answered the teacher's letter 'ע\"ד עבודתה בבית רבקה אשר בכפר חב\"ד, ואשר ת\"ל עשתה פירות ומספר התלמידות הגיע ל-38' (vol 6 letter 1,645, https://chabadlibrary.org/books/1200800118); the same day he wrote to Kfar Chabad's committee 'שמחתי להודע, אשר בית הספר בית-רבקה בהכפר הולך ומתפתח', and on 1 Elul 5712 that it and the kindergarten 'הלכו והתפתחו במשך שנה העברה' (https://chabadlibrary.org/books/1200800294). The first mention found, so medium; it began by 5711-5712. Its continuity with today's school (ministry no. 440214) is from the name and place. Before: Israel's Education Ministry open data (מאפייני מוסדות חינוך, school 440214 'בית רבקה', כפר חב\"ד): founding year (שנת יסוד) 1958, in its records 2011-2015. Low: the ministry's year is close for ordinary schools we could check (Beit Rivka 1958 vs 1957, Beit Chana Jerusalem 1973 vs 1974, Ohr Malka 1999 vs 1998) but years late for yeshivas (Lod's Tomchei Tmimim 1978 vs 1948).",
+   "people": [],
+   "hebrewYear": 5712,
+   "hebrewDate": "י\"ט סיון תשי\"ב",
+   "date": "1952-06-12"
   },
   "119329": {
    "name": "Ohr Menachem - Boys School",
@@ -58364,7 +58430,7 @@
    ]
   },
   "119334": {
-   "note": "Beis Moshiach (6 Feb 2014, 'The Youthful Elderly Chassid'): R' Peles 'founded Yeshivas Achei T'mimim in Rishon L'Tziyon. Then he began building Yeshivas Tomchei T'mimim in Kiryat Gat (in 5719)' (1958-59). Medium: when building began, not the opening.",
+   "note": "Beis Moshiach (6 Feb 2014, 'The Youthful Elderly Chassid'): R' Peles 'founded Yeshivas Achei T'mimim in Rishon L'Tziyon. Then he began building Yeshivas Tomchei T'mimim in Kiryat Gat (in 5719)' (1958-59). Medium: when building began, not the opening. Igros Kodesh (the Rebbe): on 27 Adar II 5719 the Rebbe wrote to 'הנהלת ישיבת קרית גת מסונפת לישיבת תו\"ת דלוד' (vol 18, https://chabadlibrary.org/books/1200920285); later 'ישיבת קישינוב קרית גת', its building going up in 5721-5722. A letter from the time, so high.",
    "source": "https://beismoshiach.org/articles/the-youthful-elderly-chassid.html",
    "name": "Yeshivat Tomchei Tmimim",
    "city": "Kiryat Gat",
@@ -58372,7 +58438,7 @@
    "year": 1959,
    "hebrewYear": 5719,
    "how": "stated",
-   "confidence": "medium"
+   "confidence": "high"
   },
   "119042": {
    "note": "Beis Moshiach (29 Jul 2015, 'The Chassid Who Battled and Emerged Victorious'): 'About thirty-five years ago, he [R' Yaakov Noach Strasberg] started the Chabad shul in Mattersdorf in Yerushalayim together with R' Eliezer Perlstein' (July 2015, so about 1980). Low: 'about'.",
