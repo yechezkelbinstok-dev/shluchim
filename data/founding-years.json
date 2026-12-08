@@ -25633,12 +25633,11 @@
    "name": "Mazal Tov Gifts - Book Store",
    "city": "Scottsdale, AZ",
    "shetach": "arizona",
-   "year": null,
-   "how": "range",
-   "confidence": "range",
-   "by": 2004,
-   "source": "https://www.lubavitch.com/from-sinai-to-the-sonoran-desert/",
-   "note": "No year of its own: Chabad of Scottsdale's gift shop, a department of Chabad of Scottsdale (117912, 1992) on chabad.org. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then.",
+   "year": 1993,
+   "how": "stated",
+   "confidence": "medium",
+   "source": "https://collive.com/18-years-in-a-real-desert/",
+   "note": "Jewish AZ via COLlive, 10 Dec 2010 ('18 Years In a Real Desert'): 'At the end of 1993, Chabad opened Scottsdale Judaica World gift shop, now called Mazel Tov Gifts' (Chabad of Scottsdale itself from Sept 1992). MEDIUM (Dec 8, COLlive bulk pass): one secondary source, 17 years later. Earlier note: No year of its own: Chabad of Scottsdale's gift shop, a department of Chabad of Scottsdale (117912, 1992) on chabad.org. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then.",
    "people": []
   },
   "3012050": {
@@ -40721,11 +40720,12 @@
    "city": "Napierville, QC",
    "shetach": "quebec",
    "year": 2002,
-   "how": "directory",
-   "confidence": "low",
-   "source": "https://www.donneesquebec.ca/recherche/dataset/registre-des-entreprises",
-   "note": "No founding report found (Nov 9 first pass: CrownHeights.info and lubavitch.com searched by name and director, and a web search). Quebec enterprise register (Registraire des entreprises, open data 'Registre des entreprises', file of Nov 1 2026): 'SYNAGOGUE UN ARBRE DE VIE-OR MENACHEM' / 'SYNAGOGUE ETZ HAÏM-HI LAMACHAZIKIM BAH-OR MENACHEM' (NEQ 1162875190), constituted Mar 24 2005 (Part III, Companies Act), has its principal establishment at 23 Double Rang, Napierville ('religious home for youths') and a second at 1 Chemin du Panorama, Sainte-Agathe-des-Monts; it took over from the association 'SYNAGOGUE UN ARBRE DE VIE' / 'SYNAGOGUE ETZ HAIM-HI LAMACHAZIKIM BAH' (NEQ 3361165056), registered Nov 22 2002 from 4700 Kent Avenue, Montreal, which added the '-OR MENACHEM' names on July 8 2003. Entered as the year with low confidence (owner, Nov 10: 'Filing date is either low or medium confidence, but it's data and data is data'): the registration of the association; the record does not say when the Napierville yeshiva (at the listing address) opened. Its chabad.org listing went up 2003-01-01, so it existed by then. Director: Yehuda M. Dahan.",
-   "people": []
+   "how": "stated",
+   "confidence": "medium",
+   "source": "https://collive.com/new-safrus-program-at-or-menachem-napierville/",
+   "note": "COLlive, 8 July 2022 ('New Safrus Program at Or Menachem Napierville'): 'Yeshiva Or Menachem opened in 5763 by Rabbi Yehuda Meir Dahan' (5763 = Sept 2002 to Sept 2003; its association was registered Nov 22 2002 and its chabad.org listing went up Jan 1 2003, so the start of 5763, fall 2002). MEDIUM (Dec 8, COLlive bulk pass). Earlier note: No founding report found (Nov 9 first pass: CrownHeights.info and lubavitch.com searched by name and director, and a web search). Quebec enterprise register (Registraire des entreprises, open data 'Registre des entreprises', file of Nov 1 2026): 'SYNAGOGUE UN ARBRE DE VIE-OR MENACHEM' / 'SYNAGOGUE ETZ HAÏM-HI LAMACHAZIKIM BAH-OR MENACHEM' (NEQ 1162875190), constituted Mar 24 2005 (Part III, Companies Act), has its principal establishment at 23 Double Rang, Napierville ('religious home for youths') and a second at 1 Chemin du Panorama, Sainte-Agathe-des-Monts; it took over from the association 'SYNAGOGUE UN ARBRE DE VIE' / 'SYNAGOGUE ETZ HAIM-HI LAMACHAZIKIM BAH' (NEQ 3361165056), registered Nov 22 2002 from 4700 Kent Avenue, Montreal, which added the '-OR MENACHEM' names on July 8 2003. Entered as the year with low confidence (owner, Nov 10: 'Filing date is either low or medium confidence, but it's data and data is data'): the registration of the association; the record does not say when the Napierville yeshiva (at the listing address) opened. Its chabad.org listing went up 2003-01-01, so it existed by then. Director: Yehuda M. Dahan.",
+   "people": [],
+   "hebrewYear": 5763
   },
   "1341925": {
    "name": "Chabad of Nuns Island",
@@ -51033,11 +51033,11 @@
    "name": "Darkei Shalom",
    "city": "Moscow",
    "shetach": "russia",
-   "year": 2008,
-   "how": "list",
-   "source": "https://therebbesimpact.com/",
-   "confidence": "low",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Darkei Shalom' gives 2008 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. LOW (Dec 7): its records also have an earlier couple of the same surname there, 'Dovid & Shulamit Karpov' (1980): this site's years are often when the present couple came rather than the start (checked on 934 centers with a sourced year: off by two years or more 9% where the founders still run it, 33% where a successor does), so this year may be the present couple's.",
+   "year": 1996,
+   "how": "anniversary",
+   "source": "https://collive.com/shul-attack-caught-on-camera/",
+   "confidence": "medium",
+   "note": "COLlive, 12 July 2011 ('Shul Attack Caught on Camera', from Interfax): 'Chabad's Darkei Shalom synagogue in Moscow ... on Signalny Proyezd ... The shul was built 15 years ago and serves the many Jews living in South Moscow' (its rabbi Dovid Karpov), so about 1996. MEDIUM (Dec 8, COLlive bulk pass), against therebbesimpact.com's 2008 (low). Earlier note: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Darkei Shalom' gives 2008 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. LOW (Dec 7): its records also have an earlier couple of the same surname there, 'Dovid & Shulamit Karpov' (1980): this site's years are often when the present couple came rather than the start (checked on 934 centers with a sourced year: off by two years or more 9% where the founders still run it, 33% where a successor does), so this year may be the present couple's.",
    "people": []
   },
   "643114": {
@@ -52464,11 +52464,12 @@
    "city": "Budapest",
    "shetach": "hungary",
    "year": 2010,
-   "how": "list",
-   "source": "https://therebbesimpact.com/",
-   "confidence": "low",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Cong. Chabad of Ofen-Obuda' gives 2010 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. LOW (Dec 7): its records also have an earlier couple of the same surname there, 'Shlomo & Dvorah Leah Koves' (2002): this site's years are often when the present couple came rather than the start (checked on 934 centers with a sourced year: off by two years or more 9% where the founders still run it, 33% where a successor does), so this year may be the present couple's.",
-   "people": []
+   "how": "news",
+   "source": "https://collive.com/1500-reopen-historic-obuda-shul/",
+   "confidence": "high",
+   "note": "COLlive (from lubavitch.com), 7 Sept 2010 ('1500 Reopen Historic Obuda Shul'): 1,500 people at Sunday's dedication of the newly restored Obuda Synagogue, Budapest; Rabbi Koves expecting about 300 worshipers the first night of Rosh Hashana; COLlive, 16 Sept 2010: 'Obuda Shul Already in Use', 'Budapest's oldest synagogue was re-inaugurated'. HIGH (Dec 8, COLlive bulk pass): the congregation began in the restored shul in Sept 2010 (Rabbi Shlomo Koves was in Hungary from 2002). Earlier note: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Cong. Chabad of Ofen-Obuda' gives 2010 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. LOW (Dec 7): its records also have an earlier couple of the same surname there, 'Shlomo & Dvorah Leah Koves' (2002): this site's years are often when the present couple came rather than the start (checked on 934 centers with a sourced year: off by two years or more 9% where the founders still run it, 33% where a successor does), so this year may be the present couple's.",
+   "people": [],
+   "date": "2010-09-05"
   },
   "1617596": {
    "name": "Beth Loubavitch Paris 11- Republique",
@@ -56289,11 +56290,13 @@
    "city": "Vienna",
    "shetach": "austria",
    "year": 2022,
-   "how": "list",
-   "source": "https://therebbesimpact.com/",
-   "confidence": "low",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Tomchei Temimim Vienna' gives 2022 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. LOW (Dec 7): its records also have an earlier couple of the same surname there, 'Jacob & Edla Biderman' (1980): this site's years are often when the present couple came rather than the start (checked on 934 centers with a sourced year: off by two years or more 9% where the founders still run it, 33% where a successor does), so this year may be the present couple's.",
-   "people": []
+   "how": "news",
+   "source": "https://collive.com/new-mesivta-opens-in-vienna-austria/",
+   "confidence": "high",
+   "note": "COLlive, 11 Sept 2022 ('New Mesivta Opens in Vienna, Austria'): 'on Sunday, the 15th of Elul 5782 (2022), a new yeshiva has opened its doors in Vienna, Austria, with a class of 18 students in Shiur Alef'; COLlive, 28 Aug 2025: 'the yeshiva that was opened 3 years ago in Vienna by the head Shliach to Austria, Rabbi Yaakov Biderman' (now moved to a rural campus; Rosh Yeshiva Rabbi Chaim Fieldsteel). HIGH (Dec 8, COLlive bulk pass). Earlier note: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Tomchei Temimim Vienna' gives 2022 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. LOW (Dec 7): its records also have an earlier couple of the same surname there, 'Jacob & Edla Biderman' (1980): this site's years are often when the present couple came rather than the start (checked on 934 centers with a sourced year: off by two years or more 9% where the founders still run it, 33% where a successor does), so this year may be the present couple's.",
+   "people": [],
+   "date": "2022-09-11",
+   "hebrewYear": 5782
   },
   "6350334": {
    "name": "Chabad House for Israelis & Tourists",
