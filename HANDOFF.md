@@ -51,7 +51,15 @@ site's picture), don't keep retrying with curl (the classifier also blocks that 
   upper classes at Bedford and Dean (19 Grant Square) until Sept 1970, then Ocean Parkway. Part of the students were
   in the Chovevei Torah building 5732-5753. Sources: Chabadpedia, CrownHeights.info 2015, COLlive 2023. United
   Lubavitcher Yeshivoth, Ocean Parkway (119714): Bedford and Dean 1940-1970.
-- Next: the list of 120 entries with a year up to 1972 (Crown Heights mosdos, Montreal, Brunoy, Lod, Melbourne, London,
+- moves-02 (Chabadpedia, each quote in the entry's `earlier` note):
+  - Beth Rivkah (117667): a small apartment in Boro Park, then a small house in Brownsville.
+  - The Library (117986): 770's ground floor from the end of 5701 until 766 was bought in Cheshvan 5726 (1965).
+  - Brunoy (117831): the Rothschild synagogue in the Bois de Boulogne, Paris, in 1947.
+  - Lod (117958): 'HaPardes', in an orange grove, 1949-1970.
+  - Montreal (117808): the Nusach Ari shul on Du Parc (1941), then its own building (1943-1962), then 6405 Westbury.
+  - Looked at, nothing usable: Merkos (rooms in 770, now mostly 788 Eastern Parkway, no year for the move) and
+    Kehot (a shop opposite 770, now 291 Kingston, no years).
+- Next: the rest of the list of 120 entries with a year up to 1972 (Crown Heights mosdos, Montreal, Brunoy, Lod, Melbourne, London,
   Kfar Chabad, Casablanca...).
 
 ## ▶ Dec 8: the Kinus 5787 roll call is the map's shluchim count (LIVE)

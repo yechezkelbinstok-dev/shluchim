@@ -39902,11 +39902,27 @@
    "how": "stated",
    "confidence": "high",
    "source": "https://crownheights.info/chabad-news/553123/montreal-yeshiva-celebrates-75-years/",
-   "note": "CrownHeights.info, 8 Nov 2016: 'Yeshivas Tomchei Tmimim Montreal - established in 1941 - was inviting its students to celebrate its 75th birthday.' (Nine students of the Otwock yeshiva reached Montreal in autumn 1941.) COLlive, 10 Oct 2021 ('Farbrengen Marks 80 Years of Tomchei Tmimim Montreal', https://collive.com/farbrengen-marks-80-years-of-tomchei-tmimim-montreal/): 'The Farbrengen marked 80 years since the establishment of Yeshivas Tomchei Tmimim in Montreal in 5702' (from Sept 1941). High: two sources that agree (raised Nov 9; it had been medium on one source). veyadata.org (וידעת, built on the Frierdiker Rebbe's Igros Kodesh and Sefer HaSichos): the nine students from Shanghai reached Montreal on Friday 3 Cheshvan 5702 and founded Tomchei Tmimim there (its yeshivas table: arrival 2 Cheshvan, decision to found 16 Cheshvan).",
+   "note": "CrownHeights.info, 8 Nov 2016: 'Yeshivas Tomchei Tmimim Montreal - established in 1941 - was inviting its students to celebrate its 75th birthday.' (Nine students of the Otwock yeshiva reached Montreal in autumn 1941.) COLlive, 10 Oct 2021 ('Farbrengen Marks 80 Years of Tomchei Tmimim Montreal', https://collive.com/farbrengen-marks-80-years-of-tomchei-tmimim-montreal/): 'The Farbrengen marked 80 years since the establishment of Yeshivas Tomchei Tmimim in Montreal in 5702' (from Sept 1941). High: two sources that agree (raised Nov 9; it had been medium on one source). veyadata.org (וידעת, built on the Frierdiker Rebbe's Igros Kodesh and Sefer HaSichos): the nine students from Shanghai reached Montreal on Friday 3 Cheshvan 5702 and founded Tomchei Tmimim there (its yeshivas table: arrival 2 Cheshvan, decision to found 16 Cheshvan). Earlier places (Chabadpedia): its younger classes met for a time in the Chabad Nusach Ari shul on Du Parc street (1941); a building of its own was bought in summer 5703 and dedicated on 15 Kislev 5704 (1943); the new building at 6405 Westbury opened on 23 Iyar 5722 (1962), and the yeshiva gedola's zal moved into the new building at 6355 in Sivan 5767 (2007).",
    "season": "fall",
    "people": [],
    "hebrewDate": "ג' מרחשון תש\"ב",
-   "date": "1941-10-24"
+   "date": "1941-10-24",
+   "earlier": [
+    {
+     "where": "The Chabad Nusach Ari synagogue on 'Du Parc' street (Chabadpedia's 'רחוב דו פארק'), Montreal (the two 'Achei Tmimim' classes, for a time)",
+     "from": 1941,
+     "until": null,
+     "source": "https://chabadpedia.co.il/wiki/%D7%AA%D7%95%D7%9E%D7%9B%D7%99_%D7%AA%D7%9E%D7%99%D7%9E%D7%99%D7%9D_%D7%9E%D7%95%D7%A0%D7%98%D7%A8%D7%99%D7%90%D7%95%D7%9C",
+     "note": "Chabadpedia: 'באופן ארעי בבית הכנסת חב\"ד נוסח האר\"י ברחוב דו פארק'"
+    },
+    {
+     "where": "A large building bought in the summer of 5703 and dedicated on 15 Kislev 5704 (address not given), Montreal",
+     "from": 1943,
+     "until": 1962,
+     "source": "https://chabadpedia.co.il/wiki/%D7%AA%D7%95%D7%9E%D7%9B%D7%99_%D7%AA%D7%9E%D7%99%D7%9E%D7%99%D7%9D_%D7%9E%D7%95%D7%A0%D7%98%D7%A8%D7%99%D7%90%D7%95%D7%9C",
+     "note": "Chabadpedia: 'באמצע הקיץ של אותה שנה הצליחו לקנות בנין גדול ומתאים לישיבה. לכבוד חנוכת הבית שהתקיימה ביום ט\"ו כסלו תש\"ד'; 'וב כ\"ג אייר תשכ\"ב נחנך בנין חדש לישיבה ברחוב וועסטבערי 6405'"
+    }
+   ]
   },
   "117800": {
    "name": "Beth Rivkah Academy",
@@ -41129,8 +41145,17 @@
    "how": "stated",
    "confidence": "medium",
    "source": "https://en.wikipedia.org/wiki/Library_of_Agudas_Chassidei_Chabad",
-   "note": "Wikipedia's infobox: established 1940 (with the Rebbe Rayatz's move to 770); a visitor guide says 1941. Its reading room opened in 1992 and its exhibition hall in 1994. Medium: one encyclopedia year, one other source differs. (Crown Heights, owner Nov 10: do the 12 real mosdos; the year it began in America, not in Europe or Eretz Yisroel.)",
-   "people": []
+   "note": "Wikipedia's infobox: established 1940 (with the Rebbe Rayatz's move to 770); a visitor guide says 1941. Its reading room opened in 1992 and its exhibition hall in 1994. Medium: one encyclopedia year, one other source differs. (Crown Heights, owner Nov 10: do the 12 real mosdos; the year it began in America, not in Europe or Eretz Yisroel.) Earlier place (Chabadpedia): the ground floor of 770 from the end of 5701 (1941), until 766 Eastern Parkway, next door, was bought for it in Cheshvan 5726 (1965); in 5750 (1990) a bridge joined it to the exhibition hall on 770's top floor.",
+   "people": [],
+   "earlier": [
+    {
+     "where": "The ground floor of 770 Eastern Parkway, Brooklyn",
+     "from": 1941,
+     "until": 1965,
+     "source": "https://chabadpedia.co.il/wiki/%D7%A1%D7%A4%D7%A8%D7%99%D7%99%D7%AA_%D7%90%D7%92%D7%95%D7%93%D7%AA_%D7%97%D7%A1%D7%99%D7%93%D7%99_%D7%97%D7%91%22%D7%93",
+     "note": "Chabadpedia: the collection reached New York at the end of 5701, 'אז הוקדשה לספריה זו קומת הקרקע של מרכז חב\"ד החדש 770 איסטערן פארקוויי'; 'בחשוון תשכ\"ו נרכש על ידי אגודת חסידי חב\"ד בניין מספר 766 ... על מנת לאחסן במקום את ארכיון הספרייה'"
+    }
+   ]
   },
   "117670": {
    "name": "Merkos L'inyonei Chinuch",
@@ -41227,13 +41252,29 @@
    "how": "stated",
    "confidence": "high",
    "source": "https://www.bethrivkah.edu/about",
-   "note": "Its own About page: 'Founded in 1941 by the previous Lubavitcher Rebbe'; Wikipedia: 'The Beth Rivkah elementary school for girls was established by Rabbi Yosef Yitzchok Schneersohn in Brooklyn, New York, in 1941'. High school 1955, seminary 1960, Campus Chomesh 1995. (Crown Heights, owner Nov 10: do the 12 real mosdos; the year it began in America, not in Europe or Eretz Yisroel.)",
+   "note": "Its own About page: 'Founded in 1941 by the previous Lubavitcher Rebbe'; Wikipedia: 'The Beth Rivkah elementary school for girls was established by Rabbi Yosef Yitzchok Schneersohn in Brooklyn, New York, in 1941'. High school 1955, seminary 1960, Campus Chomesh 1995. (Crown Heights, owner Nov 10: do the 12 real mosdos; the year it began in America, not in Europe or Eretz Yisroel.) Earlier places (Chabadpedia, 'בית רבקה (ארצות הברית)'): it began in a small apartment in Boro Park and then moved to a small house in Brownsville, before Crown Heights; the land for Campus Chomesh (470 Lefferts Ave) was bought in 5748 (1988). Today: offices at 405 Lefferts Ave, the high school and seminary at 310 Crown St.",
    "people": [
     {
      "name": "the Previous Lubavitcher Rebbe",
      "role": "founder",
      "from": "1941",
      "note": "'Founded in 1941 by the previous Lubavitcher Rebbe'"
+    }
+   ],
+   "earlier": [
+    {
+     "where": "A small apartment in Boro Park, Brooklyn (30 girls, under Rabbi Eliyahu Simpson)",
+     "from": 1941,
+     "until": null,
+     "source": "https://chabadpedia.co.il/index.php/%D7%91%D7%99%D7%AA_%D7%A8%D7%91%D7%A7%D7%94_(%D7%A7%D7%A8%D7%90%D7%95%D7%9F_%D7%94%D7%99%D7%99%D7%98%D7%A1)",
+     "note": "Chabadpedia: 'בשלביו הראשונים פעל המוסד בדירה קטנה בשכונת בורו פארק ומנה 30 תלמידות בלבד, בהנהלת הרב אליהו סימפסון'"
+    },
+    {
+     "where": "A small house in Brownsville, Brooklyn (one class for each grade)",
+     "from": null,
+     "until": null,
+     "source": "https://chabadpedia.co.il/index.php/%D7%91%D7%99%D7%AA_%D7%A8%D7%91%D7%A7%D7%94_(%D7%A7%D7%A8%D7%90%D7%95%D7%9F_%D7%94%D7%99%D7%99%D7%98%D7%A1)",
+     "note": "Chabadpedia: 'בהמשך עבר המוסד לבית קטן בשכונת בראונזוויל, וכיתה אחת בלבד פעלה עבור כל שכבת גיל'"
     }
    ]
   },
@@ -46934,11 +46975,20 @@
    "how": "list",
    "source": "https://veyadata.org/",
    "confidence": "high",
-   "note": "veyadata.org (וידעת, built on the Frierdiker Rebbe's Igros Kodesh and Sefer HaSichos): 'נוסד סניף תומכי תמימים בברינואה, והתלמידים מפריז עוברים אליו', Elul 5707 (the yeshiva had opened in Paris in Iyar-Sivan 5707 and moved to the 'Petit Château' in Brunoy). Agrees with Merkos's list (1947), so high. Before: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Yeshivas Tomchei Tmimim' gives 1947 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "note": "veyadata.org (וידעת, built on the Frierdiker Rebbe's Igros Kodesh and Sefer HaSichos): 'נוסד סניף תומכי תמימים בברינואה, והתלמידים מפריז עוברים אליו', Elul 5707 (the yeshiva had opened in Paris in Iyar-Sivan 5707 and moved to the 'Petit Château' in Brunoy). Agrees with Merkos's list (1947), so high. Before: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Yeshivas Tomchei Tmimim' gives 1947 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. Earlier place (Chabadpedia): its first classes, from Iyar 5707 (1947), were in Rothschild's synagogue in the Bois de Boulogne in Paris; the Paris students joined the Brunoy branch after Av 5707.",
    "people": [],
    "hebrewYear": 5707,
    "hebrewDate": "אלול תש\"ז",
-   "date": "1947-08"
+   "date": "1947-08",
+   "earlier": [
+    {
+     "where": "Rothschild's synagogue in the Bois de Boulogne, Paris (the boys of the first group from Austria, in two classes)",
+     "from": 1947,
+     "until": 1947,
+     "source": "https://chabadpedia.co.il/wiki/%D7%AA%D7%95%D7%9E%D7%9B%D7%99_%D7%AA%D7%9E%D7%99%D7%9E%D7%99%D7%9D_%D7%91%D7%A8%D7%99%D7%A0%D7%95%D7%90%D7%94",
+     "note": "Chabadpedia: the first group reached Paris on 12 Iyar 5707; 'הנערים נשלחו ללמוד בבית הכנסת של רוטשילד ב\"בוא דבולון\"'; after a second group was housed in Brunoy at the end of Menachem Av 5707, 'גם תלמידי הסניף בפריז באו והתאחדו בסניף של ברינואה'"
+    }
+   ]
   },
   "117834": {
    "name": "Beth Habad Loubavitch de Creteil",
@@ -47295,11 +47345,20 @@
    "how": "stated",
    "source": "https://veyadata.org/",
    "confidence": "medium",
-   "note": "veyadata.org (וידעת, built on the Frierdiker Rebbe's Igros Kodesh and Sefer HaSichos): 'נוסדת ישיבת תומכי תמימים בלוד', Shevat 5709, founded by R' Zushe Wilimovsky (certainty medium); the first group of Anash from Paris sailed from Marseille 14-18 Shevat 5709. The Rebbe's letters address it as 'ישיבת עולי רוסיא בלוד' (opening of its buildings 18 Elul 5711, Igros Kodesh (the Rebbe) vol 4 letter 1,200, https://chabadlibrary.org/books/1200780437). Medium: Merkos's list has 1948 (5709 began in Sept 1948). Before: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Central Yeshivat Tomchei Tmimim' gives 1948 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "note": "veyadata.org (וידעת, built on the Frierdiker Rebbe's Igros Kodesh and Sefer HaSichos): 'נוסדת ישיבת תומכי תמימים בלוד', Shevat 5709, founded by R' Zushe Wilimovsky (certainty medium); the first group of Anash from Paris sailed from Marseille 14-18 Shevat 5709. The Rebbe's letters address it as 'ישיבת עולי רוסיא בלוד' (opening of its buildings 18 Elul 5711, Igros Kodesh (the Rebbe) vol 4 letter 1,200, https://chabadlibrary.org/books/1200780437). Medium: Merkos's list has 1948 (5709 began in Sept 1948). Before: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Central Yeshivat Tomchei Tmimim' gives 1948 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. Earlier place (Chabadpedia): 'HaPardes', an abandoned building in an orange grove in Lod, from Shevat 5709 (1949) until its new dormitory building was finished in 5730 (1970); Achei Tmimim Tel Aviv moved into it in summer 5711 (1951), and the yeshiva gedola moved to Kfar Chabad in 5723 (1963).",
    "people": [],
    "hebrewYear": 5709,
    "hebrewDate": "שבט תש\"ט",
-   "date": "1949-02"
+   "date": "1949-02",
+   "earlier": [
+    {
+     "where": "'HaPardes': an abandoned three-storey building, once a small hotel, in an orange grove west of the shikun, Lod",
+     "from": 1949,
+     "until": 1970,
+     "source": "https://chabadpedia.co.il/wiki/%D7%AA%D7%95%D7%9E%D7%9B%D7%99_%D7%AA%D7%9E%D7%99%D7%9E%D7%99%D7%9D_%D7%9C%D7%95%D7%93",
+     "note": "Chabadpedia: 'בניין נטוש בן שלוש קומות בפרדס ממערב לשיכון ששימש בעבר כבית מלון קטן'; 'הישיבה כונתה בשם \"הפרדס\"'; the new dormitory building was finished toward the end of 5730, 'עברו התלמידים אליו, לאחר עשרים שנים שבהן היו בפרדס'"
+    }
+   ]
   },
   "117959": {
    "name": "Mayanot Institute of Jewish Studies",
