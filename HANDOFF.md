@@ -18,6 +18,12 @@ fucking firecrawl idiot for when web fetch doesn't work" — anash.org answers W
 a page, go to Firecrawl at once (its image search finds photos with their pages; a page screenshot shows a blocked
 site's picture), don't keep retrying with curl (the classifier also blocks that as bot-check circumvention).
 
+**Show the card after every head-photo change (owner, Dec 8, after Qatar's new photo: "Show me the card now. Every
+time").** Screenshot the shetach's card as the site draws it (copy web/ to a scratch folder, inject
+`window.__show = (id) => showCard({ shetach: shetachById.get(id) }, { clientX: 700, clientY: 120 }, true);` after
+`  useCenters();\n` in a copy of index.html, serve it, call `__show('<id>')` in Playwright and screenshot `#card`)
+and send it to the owner.
+
 **No deploy checks after research pushes (owner, Dec 8: "I don't want you to be checking every time now. Page deploying ... I don't want that to become a new step of the research").** Push and report; don't poll GitHub Actions or Pages.
 
 **By-2004 and batch are not progress; fallback is a probable year, not nothing (owner, Dec 8):**
