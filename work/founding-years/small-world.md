@@ -13,9 +13,11 @@ included.
 
 ## Result
 
-34 got a real year (19 high, 15 medium) and 4 got a range. The other 96 entries have no year: 36 by-2004, 21 batch and
-39 fallback. They are kept in the data, but they are not progress (owner, Dec 8: "very much a nothing burger"). That
-makes 134 entries in all.
+34 got a real year (19 high, 15 medium) and 4 got a range. Of the others:
+- 39 are fallback: the listing year only, probably right (see HANDOFF).
+- 36 by-2004 and 21 batch have no year at all (owner, Dec 8: "very much a nothing burger").
+
+That makes 134 entries in all.
 
 **19 high:**
 - Martinique 2010

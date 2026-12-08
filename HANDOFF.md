@@ -20,14 +20,40 @@ site's picture), don't keep retrying with curl (the classifier also blocks that 
 
 **No deploy checks after research pushes (owner, Dec 8: "I don't want you to be checking every time now. Page deploying ... I don't want that to become a new step of the research").** Push and report; don't poll GitHub Actions or Pages.
 
-**By-2004 and batch are not progress (owner, Dec 8):**
-- The owner's words: "by 2004 is honestly so stupid and so nonsensical. And I think the same is true of batches ... They
-  should be there in the data, but they're very much a nothing burger ... When you say, I've dated X amount, why are you
-  even including those? You can tell me them ... but you're acting as if it's anything."
-- Keep `by2004`, `batch` and `fallback` entries in the data. A by-2004 entry only says where to look: before 2004.
-- In every update, the count of what was dated is the listings that got a real year (high/medium/low). Mention by-2004,
-  batch and fallback separately, as "still no year", never as done.
-- The research map already shades by the share with a year only.
+**By-2004 and batch are not progress; fallback is a probable year, not nothing (owner, Dec 8):**
+- By-2004 and batch, in the owner's words: "by 2004 is honestly so stupid and so nonsensical. And I think the same is
+  true of batches ... They should be there in the data, but they're very much a nothing burger ... When you say, I've
+  dated X amount, why are you even including those?"
+- Fallback is different: "I would not say fallbacks are as bad as 2004 or batch ... fallback's much better. Now
+  obviously fallback is not the end result, and it's still at the end of the day is a fallback and not necessarily a
+  low confidence result."
+- What this means in practice:
+  - Keep all three in the data.
+  - By-2004 and batch say almost nothing: by-2004 only means "look before 2004", and batch is an upload date.
+  - Fallback's listing year is usually right; it stays its own category, short of a researched year.
+- In updates, report three things separately:
+  - What got a real year (high/medium/low): this alone is "dated".
+  - Fallbacks, as "the listing year only, probably right".
+  - By-2004 and batch, as "no year".
+- The research map shades by the share with a real year only.
+- **How good a fallback is** (Dec 8, `work/founding-years/tools/listing_lag.py`). The test set: the 764 HIGH years from
+  real sources whose listing went up after July 22 2004 and is not an unusable (batch/republished/late-2004) date.
+  - Same year: 68.5%.
+  - One year late: 9.8%; one year early: 6.7%; so 85% are within a year either way.
+  - Two years late: 3.0%; two or more early: 0.8%.
+  - Three or more years late: 11.3% (86), broken down:
+    - 3-5 years: 27.
+    - 6-10 years: 23.
+    - 11-20 years: 19.
+    - 21 or more: 17.
+  - 38 of the 86 were founded before 2004: old shuls, yeshivas, mikvaot and camps that chabad.org added years later
+    (Anshei Lubavitch 1909, listed 2011).
+  - For centers founded 2005 or later: 74% same year, 91% within a year, only 6% three or more late.
+  - Late more often:
+    - Departments and programs: 15%, against 10% for main centers.
+    - Outside the US and Canada: 24% (Israel 25%, small sample), against 9-10% in the US and Canada.
+  - The listing year itself barely matters: 10-13% late in every period.
+  - The unusable dates, already kept out: 52% are three or more years late, which confirms that category.
 
 ## ▶ Dec 8 (latest): the small territories, batch sm-01 (notes work/founding-years/small-world.md)
 - **Owner, Dec 8:** "go through all the small territories that have low research ... get some of the small hitters out
@@ -35,7 +61,7 @@ site's picture), don't keep retrying with curl (the classifier also blocks that 
 - **Worklist:** `work/founding-years/small-world/list.json`, 143 dots with no entry in the small shetachim/countries
   (121 chabad.org listings, 22 extra dots).
 - **Dated:** 34 listings and extra dots got a real year (19 high, 15 medium), and 4 got a range.
-- **Still no year** (kept in the data, not progress): 36 by-2004, 21 batch, 39 fallback.
+- **Listing year only (fallback, probably right):** 39. **No year (by-2004 / batch, nothing):** 36 + 21.
 - **Caribbean batch cb-01 (owner: "The 2014 one is good. Why don't you use it?"):**
   - Chabad.org's May 2014 Caribbean story (2598706) is now the source for Puerto Rico 1999 (stays medium).
   - It raised five years to HIGH: Virgin Islands 2005, Dominican Republic 2008 and St. Maarten 2009 (each backed by a
