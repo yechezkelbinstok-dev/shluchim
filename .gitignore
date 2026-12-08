@@ -1,3 +1,5 @@
 node_modules/
 .cache/
 __pycache__/
+work/igros/candidates.json
+work/igros/byplace.json
