@@ -26,16 +26,17 @@ for sid, ids in listings.items():
         else: k[e.get('confidence') or 'open'] += 1
     k['dots'] = len(dots[sid]); k['dots missing'] = sum(1 for d in dots[sid] if not any((fy.get(i) or {}).get('year') for i in d))
     rows.append((sid, len(ids), k)); tot.update(k); tot['listings'] += len(ids)
-cols = ['high', 'medium', 'low', 'range', 'open', 'not researched']
+cols = ['high', 'medium', 'low', 'range', 'by2004', 'fallback', 'open', 'not researched']
 out = ['# Founding years: where each shetach stands', '', 'Listings (blue dots, no mushrooms) per shetach; `high`/`medium`/`low` have a year; `range` only a bound',
-       "('by 2012'); `open` researched with no real source yet; `not researched` not started. A dot (a map point) takes the earliest",
+       "('by 2012'); `by2004` only that chabad.org listed it by 2004 (its first online directory; owner, Dec 8: its own",
+       "category); `fallback` only a later chabad.org listing date; `open` researched with no real source yet; `not researched` not started. A dot (a map point) takes the earliest",
        "year of its listings, so `Dots missing` counts the points with no listing dated yet. Regenerate with `python3 work/founding-years/status.py`.", '',
        '| Shetach | Listings | ' + ' | '.join(cols) + ' | Missing a year | Dots | Dots missing |', '|' + '---|' * (len(cols) + 5)]
 started = [r for r in rows if r[1] - r[2]['not researched'] > 0]; rest = [r for r in rows if r[1] - r[2]['not researched'] == 0]
 for sid, n, k in sorted(started, key=lambda r: r[0]) + sorted(rest, key=lambda r: -r[1]):
-    miss = k['range'] + k['open'] + k['not researched']
+    miss = sum(k[c] for c in cols[3:])
     out.append(f'| {sid} | {n} | ' + ' | '.join(str(k[c] or '') for c in cols) + f' | {miss} | {k["dots"]} | {k["dots missing"]} |')
-miss = tot['range'] + tot['open'] + tot['not researched']
+miss = sum(tot[c] for c in cols[3:])
 out.append(f'| **all** | {tot["listings"]} | ' + ' | '.join(str(tot[c]) for c in cols) + f' | {miss} | {tot["dots"]} | {tot["dots missing"]} |')
 open('work/founding-years/STATUS.md', 'w').write('\n'.join(out) + '\n')
 print('\n'.join(out[:7 + len(started) + 1])); print(f'... all: {tot["listings"]} listings; with a year {tot["high"]+tot["medium"]+tot["low"]}; missing {miss}; dots {tot["dots"]}, missing {tot["dots missing"]}')

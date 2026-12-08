@@ -17,7 +17,7 @@
    Data: web/data/research.json and research-notes.json (scripts/build-research.py). */
 :root {
   --bg: #f4f2ee; --panel: #ffffff; --ink: #1d2a33; --muted: #66737c; --line: #e3e0da; --soft: #f5f3ef; --accent: #1d4f8f;
-  --high: #2e7d32; --medium: #1e88e5; --low: #e9a11a; --range: #8e44ad; --open: #d93a32; --fallback: #8d6e63; --none: #c9d1d6;
+  --high: #2e7d32; --medium: #1e88e5; --low: #e9a11a; --range: #8e44ad; --by2004: #5d7f9a; --open: #d93a32; --fallback: #8d6e63; --none: #c9d1d6;
 }
 @media (prefers-color-scheme: dark) {
   :root { --bg: #12171b; --panel: #1b2227; --ink: #e6ebee; --muted: #93a0a8; --line: #2c353b; --soft: #222a30; --accent: #8db5ee; --none: #44505a; }
@@ -122,6 +122,7 @@ const STATUS = [
   ['medium', 'Medium', 'Counted back, a first mention, one secondary source'],
   ['low', 'Low', 'One weak source (a filing, a listing date, a therebbesimpact.com record)'],
   ['range', 'Range only', 'No year: bounded by dated sources (by / after)'],
+  ['by2004', 'Listed by 2004 only', 'No year: all we have is chabad.org listing it by 2004 (its first online directory, July 2004)'],
   ['open', 'Open', 'Researched, no real source yet'],
   ['fallback', 'Listing-date fallback', 'Only the chabad.org listing date, for now'],
   ['none', 'Not researched', 'No entry yet'],

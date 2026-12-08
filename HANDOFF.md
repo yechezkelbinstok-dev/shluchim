@@ -18,7 +18,18 @@ fucking firecrawl idiot for when web fetch doesn't work" — anash.org answers W
 a page, go to Firecrawl at once (its image search finds photos with their pages; a page screenshot shows a blocked
 site's picture), don't keep retrying with curl (the classifier also blocks that as bot-check circumvention).
 
-## ▶ Dec 8 (latest): the United Kingdom's founding years started (LIVE once merged; notes work/founding-years/uk.md)
+## ▶ Dec 8 (latest): "Listed by 2004 only" is its own category; France started
+- **Owner, Dec 8: "by 2004 for the listing situation is never, ever, ever, ever, ever considered enough to be finalized.
+  Ever. It's not even low" / "the by 2004 should be its own category".** Confidence `by2004` (no year, `by: 2004`,
+  `after` kept where there was one): the only bound is chabad.org listing it in 2004 (its first online directory went up
+  July 22 2004). 40 entries moved there from `range` (US/Canada 24 counted, Latin America, the UK's Greater Manchester
+  umbrella and Student Program); three of them also had a 2005/2006 news report, but the listing was the tighter bound.
+  `range` now means a bound from something other than the listing. The research page shows it as "Listed by 2004 only";
+  progress.py and status.py count it apart (status.py now also shows `fallback`). Never give these a year, not even low.
+  Beis Chaya Mushka, Salford, whose 'by 2017' was only its listing date, went to `fallback`.
+- Not changed (asked, no answer yet): the 186 US/Canada LOW years from the Nov 11 listing-year fallback.
+
+## ▶ Dec 8: the United Kingdom's founding years started (LIVE once merged; notes work/founding-years/uk.md)
 - Owner: "start on the Britain research". 104 listings in `united-kingdom`; before, 2 high, 59 from Merkos's records
   (therebbesimpact.com), 43 with none. **JCR-UK** (jewishgen.org/JCR-UK, a page per Chabad congregation with "When
   Formed" and sourced footnotes) answers curl; so do the Charity Commission and Companies House. Own sites on chabad.org's

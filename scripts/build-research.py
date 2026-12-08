@@ -4,7 +4,7 @@ research at a glance (owner, Dec 8: "some sort of visualization to see, what's r
 ... What the source is, viewing the sources").
 
 Every listing of the main map (web/data/centers.geojson) but the mushrooms and the kicked-off, joined with its entry in
-data/founding-years.json. Its status is the entry's confidence (high, medium, low, range, open, fallback) or 'none' (no
+data/founding-years.json. Its status is the entry's confidence (high, medium, low, range, by2004, open, fallback) or 'none' (no
 entry yet). Left out of the counts, as in work/founding-years/progress.py, but still shown: mikvahs ('mikvah') and the
 Crown Heights listings the owner chose not to research ('skip'). Each source link gets its site (chabad.org's own
 center pages are 'chabad.org listing') and a kind of site (FAMILIES), for the page's "By source" statistics, and each note
