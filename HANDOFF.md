@@ -30,8 +30,11 @@ site's picture), don't keep retrying with curl (the classifier also blocks that 
   a Jewish society was registered, and not a successor's arrival. Five earlier years were successors' or wrong and are
   fixed: Volgograd 1996 -> 1999, Derbent 2004 -> 1994, Krasnodar 2018 -> 2003, Tula 2015 -> range 2000-2012, Kostroma
   2002 -> 1997; also Kazan 2000 -> 1997, Togliatti 2000 -> 2003, Malakhovka 2000 -> 2002, Bronnaya 1880 -> 1991 low.
-- Russia (155 listings) now: high 33, medium 43, low 9, range 4, open 3, by-2004 14, batch 32, fallback 17 (before:
+- Russia (155 listings) now: high 35, medium 41, low 9, range 4, open 3, by-2004 14, batch 32, fallback 17 (before:
   high 19, medium 47, low 5, none 84). Firecrawl: about 530 credits (3 agent runs); FEOR and the rest were free.
+  Batch ru-02 checked the years from the Rebbe's Impact against FEOR: Ufa 1999 and Samara 1997 to HIGH, notes on 10.
+- **Owner, Dec 8: "stop calling it merkoz it's the Rebbe's impact".** Call therebbesimpact.com's years "the Rebbe's
+  Impact" when talking to him and in new notes (older notes keep their "from Merkos L'Inyonei Chinuch's records").
 
 ## ▶ Dec 8: what LOW means (owner's rule) and the Dec 7 "earlier couple" lows checked
 - **Owner, Dec 8: "Low is meant for, it's probably right, but it's just low confidence. So it has to stay out of low if

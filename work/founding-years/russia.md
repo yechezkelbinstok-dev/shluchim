@@ -1,7 +1,7 @@
 # Russia founding years (from Dec 8)
 
 Owner, Dec 8: "Run a round of research on Russia, please." The `russia` shetach: 155 listings (152 chabad.org ids
-plus 3 extra dots). Before: high 19, medium 47 (nearly all from therebbesimpact.com's Merkos records), low 5, and 84
+plus 3 extra dots). Before: high 19, medium 47 (nearly all from the Rebbe's Impact, therebbesimpact.com), low 5, and 84
 with no entry. 60 of Russia's listings went up on Jan 6 2005 in one batch upload (Russia's network typed in at once),
 so those dates mean nothing.
 
@@ -63,13 +63,17 @@ that way before and are corrected).
   19, medium 47, low 5, none 84).
 
 ## Still open (Dec 8, after ru-01)
-- **The 43 MEDIUM from Merkos's records.** FEOR's pages could check most of them; done above only where a page plainly
-  disagreed or dated the rabbi. Not yet gone through: Astrakhan, Birobidzhan (FEOR: religious community 'Freid' July
-  1997; Merkos 2002), Dzerzhinsk (synagogue 2005), Novokuznetsk (FEOR member from 1999; Merkos 2019 is likely the
-  rabbi's arrival), Ufa, Vladivostok (FEOR member 1999), Veliky Novgorod (registered 2002), Sochi (Chabadpedia: Elul
-  5761), Rostov, Moscow's institutions.
+- **The years from the Rebbe's Impact, checked against FEOR (batch ru-02, Dec 8, free: the pages were already
+  saved).** 34 Russian medium/low years rest on it. Upgraded to HIGH: Ufa 1999 (Rabbi Dan Krichevsky's bio) and
+  Samara 1997 (Rabbi Shlomo Deutch's bio). Notes added, left MEDIUM: Dzerzhinsk (both listings; FEOR: synagogue opened
+  2005, but the listing was up in Jan 2005), Astrakhan (Melamed from 2010, no earlier rabbi dated), Birobidzhan
+  (religious community 'Freid' July 1997), Vladivostok (joined FEOR 1999), Veliky Novgorod (registered 2002),
+  Novokuznetsk (2019 is Rabbi Rabinovitz's arrival; the community joined FEOR in 1999), St. Petersburg's School 224
+  (1991, before Pewzner came in 1992), Rostov (Kaplun, no year). FEOR has nothing on the other 22: the 17 Moscow
+  institutions (FEOR's Moscow page lists communities only), Pushkino, Sochi, Malakhovka's yeshiva, Maor and Chabad of
+  Moscow City. Moscow's institutions need other sources (jewish.ru, lechaim.ru archives).
 - **Novosibirsk** stays HIGH 2000 (Lubavitch.com, 2002: "settled here in January, 2000"); FEOR's city page says 1999.
-- **Kollel Shaarei Menachem** (Merkos 2001): Chabadpedia has Rabbi Marzel coming to Moscow only in 5763 (2002-03).
+- **Kollel Shaarei Menachem** (the Rebbe's Impact: 2001): Chabadpedia has Rabbi Marzel coming to Moscow only in 5763 (2002-03).
 - The 17 fallbacks and 32 batch listings: FEOR's pages name no year for them; Russian news sites (jewish.ru,
   lechaim.ru archives) are the next place to look.
 

@@ -269,7 +269,7 @@ B = dict([
     batch('249524', f"No start year found. {FEOR}Volgograd {F}, written about 2004: 'с реставрацией синагоги намечается "
           "открытие благотворительной столовой' (a charity canteen is planned once the synagogue is restored)."),
     batch('251701', "No start year found. The rabbi.ru site of Rabbi Avraham Grozman's Global Jewish On-line Center "
-          "(249436, 2000 in Merkos's records)."),
+          "(249436, 2000 in the Rebbe's Impact)."),
     batch('251237', "No start year found. Rostov's community dates from the 1990s (117886); FEOR's Rostov page has "
           "Rabbi Chaim Friedman coming in 2003, not tied to this listing."),
     batch('6211984', "No start year found."),
@@ -356,7 +356,7 @@ B = dict([
       "and Kazan and moves there right after his wedding; chief rabbi from 1997). "
       f"{CP}Rabbi Nachum Yitzchak Gorelik {F}: 'בשנת תשנ\"ז יצא לשליחות בעיר קאזאן' (in 5757, 1996-97, he went to "
       "Kazan). FEOR's Kazan page: the religious community was registered in March 1990, before any Chabad rabbi. "
-      "Corrected Dec 8 (Merkos's records had 2000).",
+      "Corrected Dec 8 (the Rebbe's Impact had 2000).",
       [{'name': 'Rabbi Yitzchak Gorelik', 'role': 'founder', 'from': '1997'}], hebrewYear=5757),
     e('118554', 2001, 'stated', feor('omsk'), 'high',
       f"{FEOR}Omsk {F}: the old synagogue 'с сентября 2001 по ноябрь 2018 года здесь находилась резиденция Главного раввина "
@@ -368,33 +368,33 @@ B = dict([
       f"{FEOR}Togliatti, Rabbi Meier Fischer's bio {F}: 'Приехал в Тольятти в 2003 году. ... Раввин открыл общинный "
       "центр, школу и детский сад' (he came to Togliatti in 2003 and opened the community center, a school and a "
       "kindergarten; before that he helped in Nizhny Novgorod). The page also has the Or Avner school and kindergarten "
-      "opening in Sept 2004. Corrected Dec 8 (Merkos's records had 2000).",
+      "opening in Sept 2004. Corrected Dec 8 (the Rebbe's Impact had 2000).",
       [{'name': 'Rabbi Meier Fischer', 'role': 'founder', 'from': '2003'}]),
     e('118286', 1998, 'stated', KUBITSHEK, 'medium',
       f"{CP}Rabbi Yaakov Meir Kubitshek {F}: rabbi of Saratov 'החל משנת תשנ\"ח' (from 5758) and 'לקראת סוף שנת תשנ\"ח "
       "יצאו לשליחות בעיר סראטוב' (toward the end of 5758, summer 1998, they went to Saratov). vsesinagogi.ru "
       f"(https://vsesinagogi.ru/ravviny/saratov/kubitshek-yaakov-meir/) {FC}: 'В 1998 году ... занял должность Главного "
-      "раввина саратовской общины'. MEDIUM (two secondary sources that agree). Merkos's records had 1997.",
+      "раввина саратовской общины'. MEDIUM (two secondary sources that agree). the Rebbe's Impact had 1997.",
       [{'name': 'Rabbi Yaakov Meir Kubitshek', 'role': 'founder', 'from': '1998'}], hebrewYear=5758, season='summer'),
     e('249485', 2001, 'stated', feor('saratov'), 'medium',
       f"{FEOR}Saratov {F}: 'В 2001 году в Саратове открыты еврейская школа и еврейский детский сад.' (in 2001 a Jewish "
-      "school and kindergarten opened in Saratov). MEDIUM: Merkos's records give 2006 for this school (perhaps a later "
+      "school and kindergarten opened in Saratov). MEDIUM: the Rebbe's Impact give 2006 for this school (perhaps a later "
       "move or its Or Avner name); FEOR's year is the opening."),
     e('234347', 2003, 'stated', feor('irkutsk'), 'high',
       f"{FEOR}Irkutsk {F}: Rabbi Aharon Wagner 'с 2003 он является главным раввином Иркутской области' (from 2003 he is "
       f"chief rabbi of the Irkutsk region). {CP}him {F}: 'ובחודש תשרי תשס\"ד ייסדו בית חב\"ד באירקוצק' (in Tishrei 5764, "
-      "Sept-Oct 2003, they founded the Chabad house in Irkutsk). Merkos's records also give 2003.",
+      "Sept-Oct 2003, they founded the Chabad house in Irkutsk). the Rebbe's Impact also give 2003.",
       [{'name': 'Rabbi Aharon Wagner', 'role': 'founder', 'from': '2003'}], hebrewYear=5764, date='2003-10'),
     e('118302', 1997, 'stated', feor('ekaterinburg'), 'high',
       f"{FEOR}Yekaterinburg {F}: 'В сентябре 1997 г. Зелиг Ашкенази был назначен на должность Главного раввина г. "
       "Екатеринбурга' (in Sept 1997 Zelig Ashkenazi was appointed chief rabbi) and 'В 1997 г. по инициативе раввина "
       "Ашкенази был открыт «Екатеринбургский еврейский общинный центр «Синагога»' (in 1997 the community center opened "
-      "on his initiative). Chabadpedia (5757) and Merkos's records also give 1997.",
+      "on his initiative). Chabadpedia (5757) and the Rebbe's Impact also give 1997.",
       [{'name': 'Rabbi Zelig Ashkenazi', 'role': 'founder', 'from': '1997'}], date='1997-09'),
     e('249533', 1999, 'stated', feor('ekaterinburg'), 'high',
       f"{FEOR}Yekaterinburg {F}: 'В 1999 г. по инициативе раввина Ашкенази впервые в истории Урала открылся еврейский "
       "общеобразовательный комплекс по ул. Рассветная 13б, в который входят: гимназия, детский сад и ясли.' (in 1999 the "
-      "Jewish school complex opened: gymnasium, kindergarten and nursery). Merkos's records also give 1999."),
+      "Jewish school complex opened: gymnasium, kindergarten and nursery). the Rebbe's Impact also give 1999."),
     e('4163520', 2003, 'stated', feor('krasnodar'), 'high',
       f"{FEOR}Krasnodar {F}: 'В сентябре 2003 году в Краснодар – впервые в постреволюционной истории города – приехал "
       "раввин, чтобы осуществлять деятельность духовного лидера общины. Было арендовано здание, которое сегодня является "
