@@ -18,6 +18,15 @@ fucking firecrawl idiot for when web fetch doesn't work" — anash.org answers W
 a page, go to Firecrawl at once (its image search finds photos with their pages; a page screenshot shows a blocked
 site's picture), don't keep retrying with curl (the classifier also blocks that as bot-check circumvention).
 
+## ▶ Dec 8 (latest): the United Kingdom's founding years started (LIVE once merged; notes work/founding-years/uk.md)
+- Owner: "start on the Britain research". 104 listings in `united-kingdom`; before, 2 high, 59 from Merkos's records
+  (therebbesimpact.com), 43 with none. **JCR-UK** (jewishgen.org/JCR-UK, a page per Chabad congregation with "When
+  Formed" and sourced footnotes) answers curl; so do the Charity Commission and Companies House. Own sites on chabad.org's
+  platform refuse curl but the web-fetch agent reads them. Firecrawl isn't connected in this session.
+- Batch uk-01: 16 entered (5 high, 9 medium, 2 range). Leads for the next batches are in uk.md.
+- **The repo was renamed shetachim → shluchim**: the site is now https://yechezkelbinstok-dev.github.io/shluchim/
+  (the old /shetachim/ address gives 404); links below that say /shetachim/ are old.
+
 ## ▶ Dec 8: a research page, web/research.html (LIVE)
 - Owner: "some sort of visualization to see, what's researched, what's not, what has a date ... What the source is,
   viewing the sources". `web/research.html` (no link from the map yet): every listing but mushrooms and kicked-off, its

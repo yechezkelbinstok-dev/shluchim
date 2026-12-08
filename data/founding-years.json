@@ -58536,6 +58536,306 @@
      "from": "1959"
     }
    ]
+  },
+  "117820": {
+   "name": "Chabad Lubavitch Leeds",
+   "city": "Leeds",
+   "shetach": "united-kingdom",
+   "year": 1975,
+   "how": "stated",
+   "source": "https://www.judaismlive.com/templates/articlecco_cdo/aid/522248/jewish/A-Little-History.htm",
+   "confidence": "high",
+   "note": "Its own site ('A Little History', judaismlive.com, read Dec 8, the quote checked on the page): 'Chabad Lubavitch Leeds opened in 1975 with the arrival of Rabbi Yirmiyahu and Mrs Shoshana Angyalfi.' Its timeline, 1975: 'Rabbi Yirmiyahu and Mrs Shoshana Angyalfi arrive as the first full-time Shliach, establishing a permanent branch of the Lubavitch Foundation in Leeds.' JCR-UK (JewishGen's Jewish Communities and Records UK, page updated 2026) agrees (formed 1975; 168 Shadwell Lane acquired 1986). HIGH (the center itself).",
+   "people": [
+    {
+     "name": "Rabbi Yirmiyahu Angyalfi",
+     "role": "founder",
+     "from": "1975"
+    },
+    {
+     "name": "Shoshana Angyalfi",
+     "role": "founder",
+     "from": "1975"
+    }
+   ]
+  },
+  "117817": {
+   "name": "Lubavitch of Edgware",
+   "city": "Edgware",
+   "shetach": "united-kingdom",
+   "year": 1986,
+   "how": "stated",
+   "source": "https://www.lubavitchofedgware.com/349717",
+   "confidence": "high",
+   "note": "Its own site ('About Us', read Dec 8, the quote checked on the page): 'Established in 1986, Lubavitch of Edgware first opened as the “open home” of our directors, Rabbi Leivi and Mrs Feige Sudak' and 'Rabbi Leivi Sudak and his wife, Feige, have been Shluchim to Edgware since 1986.' JCR-UK (JewishGen's Jewish Communities and Records UK, page updated 2026) agrees ('Formed by Rabbi and Mrs. L. Sudak in 1986'; at 230 Hale Lane from 1990). HIGH (the center itself).",
+   "people": [
+    {
+     "name": "Rabbi Leivi Sudak",
+     "role": "founder",
+     "from": "1986"
+    },
+    {
+     "name": "Feige Sudak",
+     "role": "founder",
+     "from": "1986"
+    }
+   ]
+  },
+  "6788425": {
+   "name": "Chabad Belgravia",
+   "city": "London",
+   "shetach": "united-kingdom",
+   "year": 2011,
+   "how": "stated",
+   "source": "https://www.chabadbelgravia.com/about",
+   "confidence": "high",
+   "note": "Its own site ('About', read Dec 8, the quote checked on the page): 'In September of 2011, a group of local entrepreneurial Jews set out to create a Jewish community centre'. JCR-UK (JewishGen's Jewish Communities and Records UK, page updated 2026): founded 2011 ('Our Story' on its site), Rabbi Mendel and Chana Kalmenson founders and co-directors since 2011. HIGH (the center itself).",
+   "date": "2011-09",
+   "people": [
+    {
+     "name": "Rabbi Mendel Kalmenson",
+     "role": "founder",
+     "from": "2011"
+    },
+    {
+     "name": "Chana Kalmenson",
+     "role": "founder",
+     "from": "2011"
+    }
+   ]
+  },
+  "118239": {
+   "name": "Chabad House of Hendon",
+   "city": "London",
+   "shetach": "united-kingdom",
+   "year": 2004,
+   "how": "stated",
+   "source": "https://www.chabadlive.com/about/",
+   "confidence": "high",
+   "note": "Its own site ('About', read Dec 8, the quote checked on the page): 'Chabad House of Hendon opened its doors to the public in October 2004, as a centre for all Jews regardless of background or belief.' JCR-UK (JewishGen's Jewish Communities and Records UK, page updated 2026) agrees (founded October 2004; Rabbi Gershon Overlander from 2004). Rabbi Overlander had earlier founded the Oxford Chabad centre (1988). HIGH (the center itself).",
+   "date": "2004-10",
+   "people": [
+    {
+     "name": "Rabbi Gershon Overlander",
+     "role": "founder",
+     "from": "2004"
+    }
+   ]
+  },
+  "118949": {
+   "name": "Leeds Menorah School",
+   "city": "Leeds",
+   "shetach": "united-kingdom",
+   "year": 1978,
+   "how": "stated",
+   "source": "https://www.judaismlive.com/templates/articlecco_cdo/aid/522248/jewish/A-Little-History.htm",
+   "confidence": "high",
+   "note": "Chabad Lubavitch Leeds's own history ('A Little History', read Dec 8, the quote checked on the page): 'They open the Leeds Menorah School in 1978.' The school's own About page (leedsmenorahschool.org/about, read Dec 8): 'The Leeds Menorah School was founded over 45 years ago following a directive of the Lubavitcher Rebbe', by Dayan Yehuda Refson and his wife Ettie Refson. JCR-UK (JewishGen's Jewish Communities and Records UK, page updated 2026): established by them in September 1978 (from the two sites); the Leeds Menorah School Trust registered as a charity (517679) 18 June 1986. HIGH (the Chabad of Leeds itself, agreeing with the school).",
+   "people": [
+    {
+     "name": "Rabbi Yehuda Refson",
+     "role": "founder",
+     "from": "1978"
+    },
+    {
+     "name": "Ettie Refson",
+     "role": "founder",
+     "from": "1978"
+    }
+   ]
+  },
+  "4915608": {
+   "name": "Chabad Lubavitch of Solihull and Warwickshire",
+   "city": "Solihull",
+   "shetach": "united-kingdom",
+   "year": 1993,
+   "how": "stated",
+   "source": "https://chabadsolihull.org/templates/articlecco_cdo/aid/5867349/jewish/About-us.htm",
+   "confidence": "medium",
+   "note": "Its own site, two pages (read Dec 8, the quotes checked on the pages): About us: 'Rabbi Yehuda and Dinie Pink are the Co-Directors of Chabad Lubavitch of Solihull ... They moved to Solihull at the end of 1993.'; its homepage: 'Rabbi Yehuda & Dinie Pink moved to Solihull in 1994.' MEDIUM only because its two pages are a year apart (end of 1993 / 1994); the year is the more exact one.",
+   "season": "winter",
+   "people": [
+    {
+     "name": "Rabbi Yehuda Pink",
+     "role": "founder",
+     "from": "1993"
+    },
+    {
+     "name": "Dinie Pink",
+     "role": "founder",
+     "from": "1993"
+    }
+   ]
+  },
+  "6680986": {
+   "name": "Chabad of Colindale",
+   "city": "London",
+   "shetach": "united-kingdom",
+   "year": 2025,
+   "how": "list",
+   "source": "https://www.jewishgen.org/jcr-uk/London/colindale_chabad/index.htm",
+   "confidence": "medium",
+   "note": "JCR-UK (JewishGen's Jewish Communities and Records UK, page updated 2026): 'Founded in 2025'; Rabbi Yankel and Mushky Katzman founders and co-directors since 2025, among the 35 new couples given Merkos start-up grants in April 2025 (its source, a news report). Registered as a charity (CIO 1215586) on 31 October 2025. MEDIUM (one secondary source; the grant list itself not read yet).",
+   "people": [
+    {
+     "name": "Rabbi Yankel Katzman",
+     "role": "founder",
+     "from": "2025"
+    },
+    {
+     "name": "Mushky Katzman",
+     "role": "founder",
+     "from": "2025"
+    }
+   ]
+  },
+  "7375673": {
+   "name": "Chabad Lubavitch of Bromley",
+   "city": "Bromley",
+   "shetach": "united-kingdom",
+   "year": 2026,
+   "how": "list",
+   "source": "https://www.jewishgen.org/jcr-uk/London/bromley_chabad/index.htm",
+   "confidence": "medium",
+   "note": "JCR-UK (JewishGen's Jewish Communities and Records UK, page updated 2026): 'Founded in late summer 2026', Rabbi Mendy and Breina Blesofsky co-directors from 2026 (its source: the chabad.com article 'Chabad Brings Jewish Life Into the Open'); no charity registration yet (November 2026). MEDIUM (one secondary source).",
+   "season": "summer",
+   "people": [
+    {
+     "name": "Rabbi Mendy Blesofsky",
+     "role": "founder",
+     "from": "2026"
+    }
+   ]
+  },
+  "118531": {
+   "name": "The Shul in The Park",
+   "city": "Glasgow",
+   "shetach": "united-kingdom",
+   "year": 2001,
+   "how": "list",
+   "source": "https://www.jewishgen.org/jcr-uk/Community/glasgow24-lubavitch/index.htm",
+   "confidence": "medium",
+   "note": "JCR-UK (JewishGen's Jewish Communities and Records UK, page updated 2026) (Lubavitch of Scotland's page): the Shul in the Park 'Established in 2001 as the first Lubavitch synagogue in Scotland', Rabbi Mendel and Tzirl Jacobs its rabbinic couple from 2001 (its source: the chabadinfo.com article 'Forty Five Years of Lubavitch in Scotland', 2014); at 32 Burnfield Road (Burnfield Care Home, opened 2003) by 2008. The Lubavitch of Scotland site (lubofscot.co.uk) answered 503 on Dec 8. MEDIUM (one secondary source).",
+   "people": [
+    {
+     "name": "Rabbi Mendel Jacobs",
+     "role": "founder",
+     "from": "2001"
+    },
+    {
+     "name": "Tzirl Jacobs",
+     "role": "founder",
+     "from": "2001"
+    }
+   ]
+  },
+  "1023887": {
+   "name": "Slager Jewish Student Centre",
+   "city": "Oxford",
+   "shetach": "united-kingdom",
+   "year": 2006,
+   "how": "list",
+   "source": "https://www.jewishgen.org/jcr-uk/Community/oxford_chabad/index.htm",
+   "confidence": "medium",
+   "note": "JCR-UK (JewishGen's Jewish Communities and Records UK, page updated 2026) (Chabad of Oxford's page, from Chabad of Oxford's site): 'The David Slager Chabad Jewish Student Centre, opened by the Oxford Chabad Society in 2006', a 2,100 sq ft building at 61 George Street. A building of Chabad of Oxford (the Brackmans, from 2001). MEDIUM (one secondary source).",
+   "people": []
+  },
+  "5875335": {
+   "name": "Chabad Southend",
+   "city": "Southend-on-Sea",
+   "shetach": "united-kingdom",
+   "year": 2022,
+   "how": "list",
+   "source": "https://www.jewishgen.org/jcr-uk/Community/south5_chabad/index.htm",
+   "confidence": "medium",
+   "note": "JCR-UK (JewishGen's Jewish Communities and Records UK, page updated 2026) (from Chabad Southend's own site): 'Formed in 2022'; Rabbi Tzvi and Mushkie Birnhack co-directors from 2022; a branch of the Chabad Lubavitch Centres of North East London and Essex. Its own site could not be read on Dec 8 (empty page). MEDIUM (one secondary source).",
+   "people": [
+    {
+     "name": "Rabbi Tzvi Birnhack",
+     "role": "founder",
+     "from": "2022"
+    }
+   ]
+  },
+  "6539050": {
+   "name": "Chabad Lubavitch of Hatfield",
+   "city": "Hatfield",
+   "shetach": "united-kingdom",
+   "year": 2024,
+   "how": "list",
+   "source": "https://www.jewishgen.org/jcr-uk/Community/hatfield/index.htm",
+   "confidence": "medium",
+   "note": "JCR-UK (JewishGen's Jewish Communities and Records UK, page updated 2026): 'Formed in 2024', Rabbi Meni and Sheina Sofer from 2024. Its own About page (read Dec 8) says it was 'founded by Rabbi Meni and Sheina Sofer', with no year. MEDIUM (one secondary source).",
+   "people": [
+    {
+     "name": "Rabbi Meni Sofer",
+     "role": "founder",
+     "from": "2024"
+    },
+    {
+     "name": "Sheina Sofer",
+     "role": "founder",
+     "from": "2024"
+    }
+   ]
+  },
+  "6562876": {
+   "name": "Chabad of South Wales",
+   "city": "Cardiff",
+   "shetach": "united-kingdom",
+   "year": 2024,
+   "how": "list",
+   "source": "https://www.jewishgen.org/jcr-uk/Community/card7-chabad/index.htm",
+   "confidence": "medium",
+   "note": "JCR-UK (JewishGen's Jewish Communities and Records UK, page updated 2026) (from its own site): 'Established in 2024', Rabbi Michoel and Esther Rose co-directors from 2024; registered as a charity (1215881) on 21 November 2025. Its About page on chabad.org answered 404 on Dec 8. MEDIUM (one secondary source).",
+   "people": [
+    {
+     "name": "Rabbi Michoel Rose",
+     "role": "founder",
+     "from": "2024"
+    },
+    {
+     "name": "Esther Rose",
+     "role": "founder",
+     "from": "2024"
+    }
+   ]
+  },
+  "308001": {
+   "name": "Beis Menachem Chabad Lubavitch",
+   "city": "Salford",
+   "shetach": "united-kingdom",
+   "year": null,
+   "how": "range",
+   "source": "https://register-of-charities.charitycommission.gov.uk/en/charity-search/-/charity-details/1046309/full-print",
+   "confidence": "range",
+   "note": "No start year found. The Charity Commission (read Dec 8): Beis Menachem (charity 1046309), 'Declaration of trust dated 2 May 1995', registered 11 May 1995, at Park Lane, Salford; so it existed by then. JCR-UK (JewishGen's Jewish Communities and Records UK, page updated 2026): 'established by at least May 1995'; Rabbi Mendel Cohen its rabbi from at least the mid-2000s. Departments now: The Minyan, B'Ohr Chabad (about 2022), and the OYY boys' and girls' schools and yeshivas.",
+   "by": 1995,
+   "people": []
+  },
+  "5774417": {
+   "name": "Chabad of Prestwich",
+   "city": "Prestwich",
+   "shetach": "united-kingdom",
+   "year": null,
+   "how": "range",
+   "source": "https://find-and-update.company-information.service.gov.uk/company/11609114",
+   "confidence": "range",
+   "note": "No start year found. Companies House (read Dec 8): Chabad of Prestwich Ltd (11609114), 'Incorporated on 8 October 2018', registered office 42 Singleton Road, Salford; so it existed by then. JCR-UK (JewishGen's Jewish Communities and Records UK, page updated 2026): 'Formed by October 2018', Rabbi Levi and Shaina Cohen co-directors from at least 2018; a department of Chabad Lubavitch in Greater Manchester. (chabad.org lists it twice, 5774417 and 7403684.)",
+   "by": 2018,
+   "people": []
+  },
+  "7403684": {
+   "name": "Chabad of Prestwich",
+   "city": "Prestwich",
+   "shetach": "united-kingdom",
+   "year": null,
+   "how": "range",
+   "source": "https://find-and-update.company-information.service.gov.uk/company/11609114",
+   "confidence": "range",
+   "note": "No start year found. Companies House (read Dec 8): Chabad of Prestwich Ltd (11609114), 'Incorporated on 8 October 2018', registered office 42 Singleton Road, Salford; so it existed by then. JCR-UK (JewishGen's Jewish Communities and Records UK, page updated 2026): 'Formed by October 2018', Rabbi Levi and Shaina Cohen co-directors from at least 2018; a department of Chabad Lubavitch in Greater Manchester. (chabad.org lists it twice, 5774417 and 7403684.)",
+   "by": 2018,
+   "people": []
   }
  }
 }
