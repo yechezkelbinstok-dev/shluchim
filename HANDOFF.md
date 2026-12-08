@@ -18,6 +18,20 @@ fucking firecrawl idiot for when web fetch doesn't work" — anash.org answers W
 a page, go to Firecrawl at once (its image search finds photos with their pages; a page screenshot shows a blocked
 site's picture), don't keep retrying with curl (the classifier also blocks that as bot-check circumvention).
 
+## ▶ Dec 8: what LOW means (owner's rule) and the Dec 7 "earlier couple" lows checked
+- **Owner, Dec 8: "Low is meant for, it's probably right, but it's just low confidence. So it has to stay out of low if
+  you really think that it's probably not even the real one. And that goes for everything."** A year we believe is
+  probably not the founding (a son's arrival at his father's house, a batch upload date...) is never LOW: it goes in
+  its own category with no year (as `batch` did). Applies to all past and future entries.
+- Checked the 359 LOW years from the Dec 7 rule ("an earlier couple of the same surname" within 15 km in
+  therebbesimpact.com's records): they are NOT son-took-over-father cases. 198 are the same rabbi who runs the listing
+  now (an earlier record of his own, usually his first house before he opened this one); 144 are a relative's house
+  1-14 km away (e.g. Champs-Élysées 2003 vs the Chiche couple's own house 10 km off); 17 within 1 km, nearly all
+  separate institutions (Friendship Circle, CTeen, a yeshiva). France's 48: 18 same rabbi, 30 a relative 1-14 km
+  away, none at the same house. So they stay LOW (probably right, weakly sourced); the Dec 7 test found 2 in 3 such
+  years within two years. Script: rerun the check from `work/founding-years/tools/tri-merkos/downgrade.py`'s logic with
+  the listing's own staff (`personnel` in web/data/centers.geojson) and the distance.
+
 ## ▶ Dec 8: every chabad.org listing date saved; batch-uploaded dates in their own category, `batch` (LIVE)
 - `data/chabad-listing-dates.json`: `dates` = the day each of the 4,220 chabad.org listings went online
   (`publicationDate` on `https://www.chabad.org/api/content/<id>/metadata?tid=7152`, free, 12 parallel curls, ~2 min).
