@@ -20,7 +20,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'data', 'shapes', 'ukraine-occupied.geojson');
 const HELD = ['geoJSON.status.occupied', 'geoJSON.territories.ordlo', 'geoJSON.territories.crimea', 'geoJSON.territories.tuzla'];
 
-const r = await fetch('https://deepstatemap.live/api/history/last', { headers: { 'User-Agent': 'shetachim-map (github.com/yechezkelbinstok-dev/shetachim)' } });
+const r = await fetch('https://deepstatemap.live/api/history/last', { headers: { 'User-Agent': 'shetachim-map (github.com/yechezkelbinstok-dev/shluchim)' } });
 if (!r.ok) throw new Error(`DeepStateMap: HTTP ${r.status}`);
 const { id, map } = await r.json();
 const flat = (rings) => rings.map((ring) => ring.map(([x, y]) => [x, y])); // (its points carry a height, always 0)

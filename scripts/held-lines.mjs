@@ -42,7 +42,7 @@ const CLOSE_M = 60;
 const SLIVER_KM2 = 25;
 const THIN_M = 150; // strips of the rest narrower than 2·THIN_M are cut off as pieces of their own (see below)
 const KEEP = { Rmeish: [35.3679, 33.0752], 'Ain Ebel': [35.4031, 33.1093] };
-const UA = { 'User-Agent': 'shetachim-map (github.com/yechezkelbinstok-dev/shetachim)' };
+const UA = { 'User-Agent': 'shetachim-map (github.com/yechezkelbinstok-dev/shluchim)' };
 const fc = (features) => ({ type: 'FeatureCollection', features });
 const feature = (geometry, properties = {}) => ({ type: 'Feature', properties, geometry });
 

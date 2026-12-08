@@ -10,6 +10,11 @@ between two Claude accounts when usage limits run out; whichever session picks t
 Since Nov 5 it is also the repo's **default branch** (the owner changed it in GitHub's settings), so a new session
 starts on the latest code; the session is still handed its own branch name, so get the owner's OK once to push here.
 
+**Repo renamed (Dec 8): `shetachim` → `shluchim`** (the owner renamed it in GitHub's settings). The live site is now
+`https://yechezkelbinstok-dev.github.io/shluchim/`; GitHub doesn't forward the old Pages address. Git and github.com
+links to the old name still forward. The site itself only uses relative paths, so nothing in it changed; "shetachim"
+in file names, keys and text means the territories and stays.
+
 **Research tools (read first).** Plain WebSearch/WebFetch for every lookup; Firecrawl (paid credits) ONLY for a page
 those can't reach. On Nov 3 a session ran every search and page through Firecrawl (~25 searches, ~20 pages) and the
 owner was furious. The rule is also under "Notes for Claude" below. (Owner, Nov 3, the other way round: "you have
@@ -708,7 +713,7 @@ thirteen no better recent photo has been found yet (the list is there, with what
      from 2004 or earlier: same year 62%, within a year 81%. Not a general rule: those six only.
   Lists: `work/founding-years/UNDATED.md`; batches so far this round `sweep-01..04`, `last-01..08`. Push to
   `claude/bold-albattani-aqfnj9` (owner's OK given Nov 11).
-- **▶ The growth page (Nov 12): `web/growth.html`** (live: https://yechezkelbinstok-dev.github.io/shetachim/web/growth.html).
+- **▶ The growth page (Nov 12): `web/growth.html`** (live: https://yechezkelbinstok-dev.github.io/shluchim/web/growth.html).
   Owner: "No no this is a new thing ... we shouldn't build this fresh? Wdyt?" (built fresh, not on the history page);
   "the 16 don't show up for now at all"; "do this properly make this very nice". The US and Canada, 1940 to today: each
   center appears in its founding year (a gold ring as it comes), a running count ("1,705 centers · 58 of 60 states &
@@ -1449,7 +1454,7 @@ dated sections below have the detail. (When written. It all went live later on N
 owner's go-ahead for the card redesign (the live page, web/index.html, is unchanged since Nov 4).
 
 **See the new cards:** `web/preview-cards.html` (now only a redirect to web/index.html), a copy of the live page with them. Open it with `?lang=he` (the owner
-"use[s] Hebrew much more": show him Hebrew first): https://yechezkelbinstok-dev.github.io/shetachim/web/preview-cards.html?lang=he
+"use[s] Hebrew much more": show him Hebrew first): https://yechezkelbinstok-dev.github.io/shluchim/web/preview-cards.html?lang=he
 — tap a shetach. It is web/index.html (Nov 4) plus, in order (diff the two to port it; the scripts that made it are in
 scripts/card-preview/history/; make new changes in the page itself):
 1. the third card design, without the small map (owner, Nov 4: "Absolutely no reason to have that map situation");
@@ -2446,7 +2451,7 @@ fetching can't reach.
   runs failed: "Deployment request failed for <sha> due to in progress deployment. Please cancel <older sha> first or
   wait for it to complete." A deploy that already went live (its files served) stayed "in progress" in GitHub's API for
   about 45 minutes, and every deploy started meanwhile failed. It happened twice on Nov 1 (26ef6ab, then 5061502).
-- **Always check the live site after pushing**, e.g. `curl -sS https://yechezkelbinstok-dev.github.io/shetachim/web/data/sub.json`
+- **Always check the live site after pushing**, e.g. `curl -sS https://yechezkelbinstok-dev.github.io/shluchim/web/data/sub.json`
   (or a changed file's Last-Modified), and the newest run's conclusion (GitHub MCP `actions_list` →
   `list_workflow_runs`; `get_job_logs` with `failed_only` for the error).
 - **To get past it:** wait for the lock to clear, then start a fresh run by pushing a new commit (a real change).
@@ -4670,7 +4675,7 @@ The owner got very angry at the first version. The lessons:
     `data/report.md` ("To check"). All 57 are inside their shetachim now.
 - World: see "RIGHT NOW" above for everything outside the US and Canada (territory forms, sources, views).
 - Live site: GitHub Pages from `claude/bold-albattani-aqfnj9`, root folder:
-  `https://yechezkelbinstok-dev.github.io/shetachim/` (root `index.html` forwards to `web/`).
+  `https://yechezkelbinstok-dev.github.io/shluchim/` (root `index.html` forwards to `web/`).
 - Claude artifact preview (this account; private):
   https://claude.ai/artifact/E8pHqPjx5yGrxqogbi7G1s. The physical map can't load there. The artifact
   version is `web/index.html` minus its `<html>/<head>/<body>` wrapper (keep what's after

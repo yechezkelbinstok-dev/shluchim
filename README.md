@@ -31,5 +31,5 @@ python3 -m http.server   # then open http://localhost:8000/web/
 ## Publish
 
 GitHub Pages, from a branch (Settings → Pages → Deploy from a branch → the branch, `/ (root)`):
-`https://yechezkelbinstok-dev.github.io/shetachim/`. The physical map needs a real web host like
+`https://yechezkelbinstok-dev.github.io/shluchim/`. The physical map needs a real web host like
 this: its tiles come from openfreemap.org.
