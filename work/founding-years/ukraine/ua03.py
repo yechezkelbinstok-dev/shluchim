@@ -58,10 +58,6 @@ B = dict([
       "Виталий Авраамович и помогал ему раввин Херсона и Херсонской области ... Иосиф Ицхак Вольф' (the school was "
       "founded in 1993; Vitaly Bronshtein set it up and headed it for 17 years, 1993-2010, helped by Kherson's rabbi "
       "Yosef Yitzchak Wolff). It agrees with the Wolffs' arrival in 1993. HIGH (the federation's own page)."),
-    keep('119220', f"Also (Dec 8): {FJC} on Kherson's school complex ({SCH(4405676)}) {F} dates the school to 1993 and "
-         "names its preschool, but gives no year for the high school; the range stands."),
-    keep('119296', f"Also (Dec 8): {FJC} on Kherson's school complex ({SCH(4405676)}) {F} dates the school to 1993 and "
-         "calls its preschool 'прочным фундаментом' (the firm foundation) of the complex, with no year; the range stands."),
     e('119608', 1991, 'stated', SCH(4405092), 'high',
       f"{FJC}, 'г. Киев \"Специализированная школа II-III ступени №325 \"Счастье\"' ({SCH(4405092)}) {F}: "
       "'Государственный еврейский учебный комплекс «Симха-Хабад» созданный в 1991 году по указанию Любавичского Ребе "
@@ -73,6 +69,42 @@ B = dict([
                f"({SCH(4406270)}) {F}: 'основан в 2011 году на базе школы « Яд Веезер »' (founded in 2011 on the base of "
                "the 'Yad Ve'ezer' school). This listing went up Jan 6 2005, so it is the older Yad Ve'ezer school, whose "
                "year is not given: 2011 is a successor's and not used."),
+    e('118700', 1994, 'stated', fjc(1150159), 'high',
+      f"{FJC} on Donetsk's kindergarten, in its 2010 list of the Ohr Avner kindergartens ({fjc(1150159)}) {F}: "
+      "'Еврейский детский сад «Ган-Менахем» ... Национальный еврейский детский сад \"Ган Менахем\" был открыт в 1994 году' "
+      "(the national Jewish kindergarten Gan Menachem was opened in 1994). HIGH (the federation's own page)."),
+    e('251634', 1999, 'stated', fjc(1150162), 'high',
+      f"{FJC} on Lugansk's kindergarten, in its 2010 list of the Ohr Avner kindergartens ({fjc(1150162)}) {F}: "
+      "'Детский сад «Бейт Менахем» создан в 1999 году' (the Beit Menachem kindergarten was created in 1999). It is the "
+      "one Jewish kindergarten the federation lists for Lugansk, so this listing; the Gopins came to Lugansk in 1999. "
+      f"{BATCH} HIGH (the federation's own page)."),
+    e('119296', 1996, 'stated', fjc(1394905), 'high',
+      f"{FJC} on Kherson, its year-by-year history of the community's revival (2010; {fjc(1394905)}) {F}, under 1996: "
+      "'Набор первой группы детского сада «Ор - Хана»' (the first group of the Ohr Chana kindergarten enrolled). "
+      "Lechaim, July 1999, already has Rabbi Wolff saying 'У нас действуют детские сады'. HIGH (the federation's own "
+      "page, by name)."),
+    rng('119220', fjc(1394905),
+        f"{FJC} on Kherson, its year-by-year history (2010; {fjc(1394905)}) {F}: under 1994 'Получение школьного здания, "
+        "ремонт его, организация учебного процесса в режиме 1 – 9 классов' (the school building received and classes 1 to "
+        "9 organized), and under 1996 'Первый выпуск учащихся 11 класса общеобразовательной еврейской школы №59' (the "
+        "first 11th-grade graduates of Jewish school no. 59). So the upper classes began in 1994 or 1995. The federation's "
+        f"page on the school complex ({SCH(4405676)}) dates the school itself to 1993.", after=1994, by=1995),
+    e('117987', 1992, 'stated', fjc(1394905), 'high',
+      f"{FJC} on Kherson, its year-by-year history of the community's revival (2010; {fjc(1394905)}) {F}, under 1992: "
+      "'Приезд раввинов ХАБАДА Авроома Вольфа и Давида Мондшайна. Ремонт и обустройство синагоги. Организация бесплатного "
+      "питания для малоимущих' (the arrival of the Chabad rabbis Avraham Wolff and David Mondshine; the synagogue "
+      f"repaired and fitted out; free meals for the poor organized). {FJC} on Rabbi Avraham Wolff ({fjc(1237679)}) {F}: "
+      "'С 1992 г. по август 1998 г. осуществлял духовное руководство еврейской общиной Херсона' (from 1992 to August 1998 "
+      "he was the spiritual leader of Kherson's Jewish community). Rabbi Yosef Yitzchak Wolff, its rabbi since, answered "
+      "Shturem (2016) that he went out on shlichus in 5753 (Sept 1992 to Sept 1993), which fits. Chabadpedia has Avraham "
+      "Wolff and his wife going to Kherson on 5 Tammuz 5754 (June 1994), after their wedding; the work began before. "
+      "HIGH (the federation's own pages, two of them).",
+      [who('Rabbi Avraham Wolff', 'founder', 1992), who('Rabbi David Mondshine', 'founder', 1992),
+       who('Rabbi Yosef Yitzchak Wolff', 'director')]),
+    keep('117885', f"Also (Dec 8): {FJC} on Rabbi Avraham Wolff ({fjc(1237679)}) {F}: 'В августе 1998 года принял "
+         "руководство Одесской объединенной еврейской общиной, Одесской еврейской религиозной общиной «Шомрей Шабос»' (in "
+         "August 1998 he took over the leadership of Odessa's united Jewish community and its religious community Shomrei "
+         "Shabbos)."),
 ])
 for v in B.values():
     v['note'] = v['note'][:1].upper() + v['note'][1:]
