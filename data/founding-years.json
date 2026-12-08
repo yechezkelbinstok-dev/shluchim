@@ -31456,11 +31456,11 @@
    "name": "Chabad of Sheepshead Bay",
    "city": "Brooklyn, NY",
    "shetach": "new-york-city",
-   "year": 2000,
-   "how": "directory",
-   "confidence": "low",
-   "source": "https://projects.propublica.org/nonprofits/organizations/113144148",
-   "note": "No founding year found yet (Nov 9: CrownHeights.info and lubavitch.com searched by name and director, web search). Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. The IRS recognized 'Chabad-Lubavitch Of Sheepshead Bay' (Brooklyn, 1315 Avenue Y) from 2000-08 (ProPublica Nonprofit Explorer). Director: Shlomo Z. Cohen. IRS exempt-organization record (EO Business Master File, Nov 2026): 'CHABAD-LUBAVITCH OF SHEEPSHEAD BAY' (EIN 11-3144148), 1315 Avenue Y, Brooklyn, ruling Aug 2000. A filing, entered as the year with low confidence (owner, Nov 10: 'Filing date is either low or medium confidence, but it's data and data is data'); a ruling can come years after the start.",
+   "year": 1992,
+   "how": "stated",
+   "confidence": "high",
+   "source": "https://www.chabadsheepsheadbay.com/",
+   "note": "Its own site (chabadsheepsheadbay.com, home page 'About', read through Firecrawl Dec 8): 'In 1992, The Lubavitcher Rebbe sent Rabbi Shlomo & Tzippy Cohen to Sheepshead Bay as emissaries ... They founded Chabad of Sheepshead Bay.' HIGH (the center itself, nothing against it; the IRS ruling of 2000 came later). Was 2000 low. Earlier note: No founding year found yet (Nov 9: CrownHeights.info and lubavitch.com searched by name and director, web search). Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. The IRS recognized 'Chabad-Lubavitch Of Sheepshead Bay' (Brooklyn, 1315 Avenue Y) from 2000-08 (ProPublica Nonprofit Explorer). Director: Shlomo Z. Cohen. IRS exempt-organization record (EO Business Master File, Nov 2026): 'CHABAD-LUBAVITCH OF SHEEPSHEAD BAY' (EIN 11-3144148), 1315 Avenue Y, Brooklyn, ruling Aug 2000. A filing, entered as the year with low confidence (owner, Nov 10: 'Filing date is either low or medium confidence, but it's data and data is data'); a ruling can come years after the start.",
    "people": []
   },
   "117965": {
@@ -56358,10 +56358,10 @@
    "city": "Nairobi",
    "shetach": "central-africa",
    "year": 2023,
-   "how": "list",
-   "source": "https://therebbesimpact.com/",
-   "confidence": "low",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Shliach / Emissary' record (the director and his wife) 'Levi Yitzchak & Chaya Mushka Notik' gives 2023 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. LOW (Dec 7): Chabad Info's weekly 'חיים שליחות' (19 Jul 2024), interview with Rabbi Levi Notik: his brother Shmulik 'הקים לפני למעלה מעשור את הבית חב\"ד' (founded the Chabad house over a decade earlier, before 2014), which later had no resident shliach; Levi and his wife then came 'לפתוח את הבית חב\"ד בקניה' (year not given). So 2023 is the reopening; the first year isn't known yet.",
+   "how": "stated",
+   "source": "https://www.chabad-kenya.com/templates/articlecco_cdo/aid/6923010/jewish/About-Us.htm",
+   "confidence": "high",
+   "note": "Its own site (chabad-kenya.com, 'About Us', read through Firecrawl Dec 8): 'Chabad of Kenya, led by Rabbi Levi and Chaya Mushka Notik ... Our shlichus began in 2023, when we set out for Kenya with our one-year-old son'. HIGH (the center itself). Earlier note: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Shliach / Emissary' record (the director and his wife) 'Levi Yitzchak & Chaya Mushka Notik' gives 2023 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. LOW (Dec 7): Chabad Info's weekly 'חיים שליחות' (19 Jul 2024), interview with Rabbi Levi Notik: his brother Shmulik 'הקים לפני למעלה מעשור את הבית חב\"ד' (founded the Chabad house over a decade earlier, before 2014), which later had no resident shliach; Levi and his wife then came 'לפתוח את הבית חב\"ד בקניה' (year not given). So 2023 is the reopening; the first year isn't known yet.",
    "people": []
   },
   "6653923": {
