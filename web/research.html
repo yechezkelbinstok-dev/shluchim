@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Founding Years Research</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.css" rel="stylesheet">
+<style>
+/* The founding-years research at a glance (owner, Dec 8: "some sort of visualization to see, what's researched, what's
+   not, what has a date ... What the source is, viewing the sources"). Data: web/data/research.json (scripts/build-research.py). */
+:root {
+  --bg: #f4f2ee; --panel: #ffffff; --ink: #1d2a33; --muted: #66737c; --line: #e3e0da; --soft: #f7f5f1; --accent: #1d4f8f;
+  --high: #2e7d32; --medium: #1e88e5; --low: #e9a11a; --range: #8e44ad; --open: #d93a32; --fallback: #8d6e63; --none: #c9d1d6;
+  --shadow: 0 1px 2px rgba(0,0,0,.06), 0 4px 16px rgba(0,0,0,.05);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #12171b; --panel: #1b2227; --ink: #e6ebee; --muted: #93a0a8; --line: #2c353b; --soft: #20282e;
+    --accent: #8db5ee; --none: #44505a; --shadow: 0 1px 2px rgba(0,0,0,.3); }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font: 14px/1.45 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+a { color: var(--accent); }
+header { padding: 18px 16px 6px; max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+header h1 { margin: 0; font-size: 22px; letter-spacing: -.01em; }
+header .sub { color: var(--muted); font-size: 13px; }
+header .back { margin-inline-start: auto; font-size: 13px; text-decoration: none; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px 40px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); padding: 14px 16px; margin-top: 12px; }
+.scopes, .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.pill { border: 1px solid var(--line); background: var(--soft); color: var(--ink); border-radius: 999px; padding: 5px 12px; font: 500 13px Inter, sans-serif; cursor: pointer; }
+.pill.on { background: var(--ink); color: var(--panel); border-color: var(--ink); }
+.big { display: flex; flex-wrap: wrap; gap: 18px; margin: 12px 0 10px; }
+.big div b { display: block; font-size: 22px; font-weight: 700; letter-spacing: -.01em; }
+.big div span { color: var(--muted); font-size: 12px; }
+.bar { display: flex; height: 16px; border-radius: 8px; overflow: hidden; background: var(--soft); }
+.bar i { display: block; height: 100%; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--panel); border-radius: 999px;
+  padding: 4px 10px; font: 500 12.5px Inter, sans-serif; color: var(--ink); cursor: pointer; }
+.chip.off { opacity: .4; }
+.dot { width: 10px; height: 10px; border-radius: 50%; flex: none; display: inline-block; }
+.chip .n { color: var(--muted); font-weight: 400; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.filters input[type=search], .filters select { font: 14px Inter, sans-serif; color: var(--ink); background: var(--soft); border: 1px solid var(--line);
+  border-radius: 8px; padding: 7px 10px; min-width: 0; }
+.filters input[type=search] { flex: 1 1 220px; }
+.filters label { font-size: 13px; color: var(--muted); display: inline-flex; gap: 5px; align-items: center; }
+.tabs { margin-top: 14px; }
+section[hidden] { display: none; }
+table { width: 100%; border-collapse: collapse; }
+th { text-align: start; font: 600 11px Inter, sans-serif; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); padding: 6px 8px; border-bottom: 1px solid var(--line); cursor: pointer; white-space: nowrap; }
+td { padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+tr.click { cursor: pointer; }
+tr.click:hover td { background: var(--soft); }
+td.num { text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
+td .mini { width: 160px; height: 10px; border-radius: 5px; }
+.muted { color: var(--muted); }
+.list { display: flex; flex-direction: column; }
+.row { display: grid; grid-template-columns: 14px 1fr auto; gap: 4px 10px; align-items: start; padding: 9px 4px; border-bottom: 1px solid var(--line); cursor: pointer; }
+.row:hover { background: var(--soft); }
+.row .dot { margin-top: 5px; }
+.row .t { font-weight: 600; }
+.row .m { color: var(--muted); font-size: 12.5px; }
+.row .y { text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.row .y small { display: block; color: var(--muted); font-size: 11.5px; }
+.more { margin: 12px auto 0; display: block; }
+#map { height: 62vh; min-height: 380px; border-radius: 10px; overflow: hidden; }
+/* the opened listing */
+#detail { position: fixed; inset: 0 0 0 auto; width: min(460px, 100%); background: var(--panel); border-inline-start: 1px solid var(--line);
+  box-shadow: -8px 0 30px rgba(0,0,0,.15); transform: translateX(105%); transition: transform .2s ease; z-index: 20; display: flex; flex-direction: column; }
+#detail.open { transform: none; }
+#detail .head { padding: 14px 16px 10px; border-bottom: 1px solid var(--line); display: flex; gap: 10px; align-items: flex-start; }
+#detail .head h2 { margin: 0; font-size: 18px; line-height: 1.25; }
+#detail .head .x { margin-inline-start: auto; border: 0; background: none; font-size: 22px; line-height: 1; color: var(--muted); cursor: pointer; }
+#detail .body { padding: 12px 16px 24px; overflow: auto; }
+.kv { display: grid; grid-template-columns: 110px 1fr; gap: 6px 10px; font-size: 13.5px; }
+.kv dt { color: var(--muted); }
+.kv dd { margin: 0; }
+.badge { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 2px 10px; font: 600 12px Inter, sans-serif; color: #fff; }
+.note { margin-top: 14px; padding: 12px; background: var(--soft); border-radius: 8px; white-space: pre-wrap; font-size: 13px; line-height: 1.55; word-break: break-word; }
+.note a { word-break: break-all; }
+h3 { font: 600 11px Inter, sans-serif; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); margin: 16px 0 6px; }
+@media (max-width: 640px) {
+  header h1 { font-size: 19px; }
+  td .mini { width: 64px; }
+  td, th { padding-inline: 5px; }
+  .hide-sm { display: none; }
+  .kv { grid-template-columns: 92px 1fr; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Founding years: research</h1>
+  <span class="sub" id="gen"></span>
+  <a class="back" href="./">← Map</a>
+</header>
+<div class="wrap">
+  <div class="card">
+    <div class="scopes" id="scopes"></div>
+    <div class="big" id="big"></div>
+    <div class="bar" id="bar"></div>
+    <div class="legend" id="legend"></div>
+  </div>
+  <div class="card">
+    <div class="filters">
+      <input type="search" id="q" placeholder="Search a center, city, rabbi or source…" autocomplete="off">
+      <select id="sh"><option value="">All shetachim</option></select>
+      <select id="how"><option value="">Every kind of source</option></select>
+      <label><input type="checkbox" id="left"> Show mikvahs and skipped</label>
+    </div>
+    <div class="tabs" id="tabs"></div>
+    <section id="t-sh" style="margin-top:10px;overflow:auto"></section>
+    <section id="t-list" hidden style="margin-top:6px"></section>
+    <section id="t-map" hidden style="margin-top:10px"><div id="map"></div></section>
+  </div>
+</div>
+<aside id="detail" aria-hidden="true"><div class="head"><div id="dh"></div><button class="x" id="dx" aria-label="Close">×</button></div><div class="body" id="db"></div></aside>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js"></script>
+<script>
+const STATUS = [
+  ['high', 'High', 'A report from the time, or the center itself'],
+  ['medium', 'Medium', 'Counted back, a first mention, one secondary source'],
+  ['low', 'Low', 'One weak source (a filing, a listing date, a Merkos record)'],
+  ['range', 'Range only', 'No year: bounded by dated sources (by / after)'],
+  ['open', 'Open', 'Researched, no real source yet'],
+  ['fallback', 'Listing-date fallback', 'Only the chabad.org listing date, for now'],
+  ['none', 'Not researched', 'No entry yet'],
+];
+const HOW = { stated: 'Stated by the center or a paper', list: 'Published list / Merkos record', news: 'News report from the time',
+  anniversary: '"N years ago", counted back', directory: 'Directory, IRS or state filing', 'first-mention': 'Earliest mention found',
+  range: 'Bounded (by / after)', 'same-place': 'Same place as a dated one', 'not-found': 'Not found', listing: 'Listing date (fallback)', bio: 'Biography' };
+const SCOPES = [['all', 'Everywhere'], ['na', 'US & Canada'], ['il', 'Israel'], ['la', 'Latin America'], ['rest', 'Rest of the world']];
+const LATAM = new Set(['MEX','ARG','BRA','CHL','URY','VEN','COL','PER','CRI','PAN','GTM','ECU','BOL','PRY','DOM','CUB','PRI','SLV','HND','NIC','JAM','BHS','TTO','BRB','CUW','ABW','CYM']);
+const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const col = (s) => css('--' + s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const $ = (s) => document.querySelector(s);
+const st = { scope: 'all', on: new Set(STATUS.map((s) => s[0])), q: '', sh: '', how: '', left: false, tab: 'sh', shown: 150, sort: 'todo' };
+try { const h = new URLSearchParams(location.hash.slice(1)); for (const k of ['scope', 'sh', 'tab']) if (h.get(k)) st[k] = h.get(k); } catch (e) {}
+let D, ROWS, NOTES = null, map = null;
+const scopeOf = (c) => (c === 'US' || c === 'CA' ? 'na' : c === 'ISR' ? 'il' : LATAM.has(c) ? 'la' : 'rest');
+const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return ''; } };
+const yearText = (r) => r.year ? `${r.year}${r.hy ? ` · ${r.hy}` : ''}` : r.by ? `by ${r.by}` : r.after ? `after ${r.after}` : '—';
+
+fetch('data/research.json').then((x) => x.json()).then((d) => {
+  D = d;
+  ROWS = d.rows.map((a) => ({ id: a[0], name: a[1], city: a[2], sid: a[3], ctry: a[4], lat: a[5], lon: a[6], year: a[7], hy: a[8], date: a[9],
+    status: a[10], how: a[11], src: a[12], by: a[13], after: a[14], who: a[15], kind: a[16], type: a[17], scope: scopeOf(a[4]) }));
+  for (const r of ROWS) r.hay = `${r.name} ${r.city} ${r.who} ${r.src} ${(d.shetachim[r.sid] || {}).name || ''}`.toLowerCase();
+  $('#gen').textContent = `${ROWS.length.toLocaleString()} listings · data of ${d.generated}`;
+  const shs = [...new Set(ROWS.map((r) => r.sid))].filter(Boolean).sort((a, b) => (d.shetachim[a]?.name || a).localeCompare(d.shetachim[b]?.name || b));
+  $('#sh').insertAdjacentHTML('beforeend', shs.map((s) => `<option value="${esc(s)}">${esc(d.shetachim[s]?.name || s)}</option>`).join(''));
+  const hows = [...new Set(ROWS.map((r) => r.how).filter(Boolean))].sort();
+  $('#how').insertAdjacentHTML('beforeend', hows.map((h) => `<option value="${esc(h)}">${esc(HOW[h] || h)}</option>`).join(''));
+  $('#sh').value = st.sh;
+  render();
+});
+
+function base() { // the listings in scope, before the status filter (the summary counts these)
+  return ROWS.filter((r) => (st.left || !r.kind) && (st.scope === 'all' || r.scope === st.scope) && (!st.sh || r.sid === st.sh)
+    && (!st.how || r.how === st.how) && (!st.q || st.q.split(/\s+/).every((w) => r.hay.includes(w))));
+}
+function render() {
+  try { history.replaceState(null, '', '#' + new URLSearchParams({ scope: st.scope, sh: st.sh, tab: st.tab })); } catch (e) {}
+  $('#scopes').innerHTML = SCOPES.map(([k, l]) => `<button class="pill${st.scope === k ? ' on' : ''}" data-scope="${k}">${l}</button>`).join('');
+  const b = base(), n = b.length, cnt = Object.fromEntries(STATUS.map((s) => [s[0], 0]));
+  for (const r of b) cnt[r.status]++;
+  const dated = cnt.high + cnt.medium + cnt.low, pct = (x) => (n ? Math.round(x / n * 1000) / 10 : 0);
+  $('#big').innerHTML = [[n.toLocaleString(), 'listings'], [`${pct(dated)}%`, `with a year (${dated.toLocaleString()})`],
+    [`${pct(cnt.high)}%`, `high (${cnt.high.toLocaleString()})`], [cnt.none.toLocaleString(), 'not researched'],
+    [(cnt.range + cnt.open + cnt.fallback).toLocaleString(), 'researched, no year']].map(([a, l]) => `<div><b>${a}</b><span>${l}</span></div>`).join('');
+  $('#bar').innerHTML = STATUS.map(([k, l]) => cnt[k] ? `<i style="width:${cnt[k] / n * 100}%;background:${col(k)}" title="${l}: ${cnt[k]}"></i>` : '').join('');
+  $('#legend').innerHTML = STATUS.map(([k, l, t]) => `<button class="chip${st.on.has(k) ? '' : ' off'}" data-st="${k}" title="${esc(t)}"><span class="dot" style="background:${col(k)}"></span>${l} <span class="n">${cnt[k].toLocaleString()}</span></button>`).join('');
+  $('#tabs').innerHTML = [['sh', 'By shetach'], ['list', 'Listings'], ['map', 'Map']].map(([k, l]) => `<button class="pill${st.tab === k ? ' on' : ''}" data-tab="${k}">${l}</button>`).join('');
+  for (const t of ['sh', 'list', 'map']) $('#t-' + t).hidden = st.tab !== t;
+  const rows = b.filter((r) => st.on.has(r.status));
+  if (st.tab === 'sh') renderSh(b); else if (st.tab === 'list') renderList(rows); else renderMap(rows);
+}
+function renderSh(b) {
+  const g = new Map();
+  for (const r of b) { const k = r.sid || '—'; if (!g.has(k)) g.set(k, Object.fromEntries([...STATUS.map((s) => [s[0], 0]), ['n', 0]])); const c = g.get(k); c[r.status]++; c.n++; }
+  const rows = [...g.entries()].map(([k, c]) => ({ k, c, name: D.shetachim[k]?.name || k, todo: c.n - c.high - c.medium - c.low }));
+  const S = { todo: (a, b) => b.todo - a.todo || b.c.n - a.c.n, name: (a, b) => a.name.localeCompare(b.name), n: (a, b) => b.c.n - a.c.n,
+    high: (a, b) => b.c.high / b.c.n - a.c.high / a.c.n };
+  rows.sort(S[st.sort] || S.todo);
+  $('#t-sh').innerHTML = `<table><thead><tr><th data-sort="name">Shetach</th><th data-sort="n" class="hide-sm">Listings</th><th></th><th data-sort="high">High</th><th data-sort="todo">No year</th></tr></thead><tbody>${
+    rows.map(({ k, c, name, todo }) => `<tr class="click" data-sid="${esc(k)}"><td><b>${esc(name)}</b><div class="muted" style="font-size:12px">${esc(D.shetachim[k]?.head || '')}</div></td><td class="num hide-sm">${c.n}</td><td><div class="bar mini">${
+      STATUS.map(([s]) => c[s] ? `<i style="width:${c[s] / c.n * 100}%;background:${col(s)}"></i>` : '').join('')}</div></td><td class="num">${Math.round(c.high / c.n * 100)}%</td><td class="num">${todo || '<span class="muted">0</span>'}</td></tr>`).join('')
+  }</tbody></table><p class="muted" style="font-size:12px;margin:8px 2px 0">Tap a shetach to see its listings. "No year" = range, open, fallback and not researched.</p>`;
+}
+function renderList(rows) {
+  rows = rows.slice().sort((a, b) => (D.shetachim[a.sid]?.name || '').localeCompare(D.shetachim[b.sid]?.name || '') || a.name.localeCompare(b.name));
+  const part = rows.slice(0, st.shown);
+  $('#t-list').innerHTML = `<div class="muted" style="font-size:12.5px;margin:4px 2px 6px">${rows.length.toLocaleString()} listings</div><div class="list">${part.map((r) => `<div class="row" data-id="${esc(r.id)}"><span class="dot" style="background:${col(r.status)}"></span><div><div class="t">${esc(r.name)}</div><div class="m">${esc(r.city)} · ${esc(D.shetachim[r.sid]?.name || r.sid)}${r.who ? ` · ${esc(r.who)}` : ''}</div>${r.how ? `<div class="m">${esc(HOW[r.how] || r.how)}${host(r.src) ? ` · ${esc(host(r.src))}` : ''}</div>` : ''}</div><div class="y">${esc(yearText(r))}<small>${esc(STATUS.find((s) => s[0] === r.status)[1])}</small></div></div>`).join('')}</div>${
+    rows.length > part.length ? `<button class="pill more" id="more">Show ${Math.min(300, rows.length - part.length)} more</button>` : ''}`;
+}
+function renderMap(rows) {
+  const fc = { type: 'FeatureCollection', features: rows.map((r) => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [r.lon, r.lat] }, properties: { id: r.id, c: col(r.status) } })) };
+  if (!map) {
+    map = new maplibregl.Map({ container: 'map', style: 'https://tiles.openfreemap.org/styles/positron', center: [-40, 30], zoom: 1.4 });
+    map.addControl(new maplibregl.NavigationControl({ showCompass: false }));
+    map.on('load', () => {
+      map.addSource('r', { type: 'geojson', data: fc });
+      map.addLayer({ id: 'r', type: 'circle', source: 'r', paint: { 'circle-color': ['get', 'c'], 'circle-radius': ['interpolate', ['linear'], ['zoom'], 1, 3, 8, 6],
+        'circle-stroke-color': '#fff', 'circle-stroke-width': 0.8 } });
+      map.on('click', 'r', (e) => openDetail(e.features[0].properties.id));
+      map.on('mouseenter', 'r', () => (map.getCanvas().style.cursor = 'pointer'));
+      map.on('mouseleave', 'r', () => (map.getCanvas().style.cursor = ''));
+      fit(rows);
+    });
+  } else if (map.getSource('r')) { map.getSource('r').setData(fc); map.resize(); fit(rows); }
+}
+function fit(rows) {
+  if (!rows.length || (!st.sh && st.scope === 'all')) return;
+  const b = new maplibregl.LngLatBounds(); for (const r of rows) b.extend([r.lon, r.lat]);
+  map.fitBounds(b, { padding: 40, maxZoom: 9, duration: 0 });
+}
+async function openDetail(id) {
+  const r = ROWS.find((x) => x.id === id); if (!r) return;
+  const s = STATUS.find((x) => x[0] === r.status);
+  $('#dh').innerHTML = `<h2>${esc(r.name)}</h2><div class="muted" style="font-size:13px">${esc(r.city)} · ${esc(D.shetachim[r.sid]?.name || r.sid)}</div>`;
+  const link = /^\d+$/.test(r.id) ? `<a href="https://www.chabad.org/jewish-centers/${esc(r.id)}" target="_blank" rel="noopener">chabad.org listing ↗</a>` : '<span class="muted">added by hand (not on chabad.org)</span>';
+  $('#db').innerHTML = `<dl class="kv"><dt>Status</dt><dd><span class="badge" style="background:${col(r.status)}">${esc(s[1])}</span> <span class="muted" style="font-size:12px">${esc(s[2])}</span></dd>
+    <dt>Year</dt><dd><b>${esc(yearText(r))}</b>${r.date ? ` <span class="muted">(${esc(r.date)})</span>` : ''}</dd>
+    ${r.how ? `<dt>Kind of source</dt><dd>${esc(HOW[r.how] || r.how)}</dd>` : ''}
+    ${r.src ? `<dt>Source</dt><dd><a href="${esc(r.src)}" target="_blank" rel="noopener">${esc(host(r.src) || r.src)} ↗</a></dd>` : ''}
+    ${r.who ? `<dt>Listed</dt><dd>${esc(r.who)}</dd>` : ''}
+    <dt>Type</dt><dd>${esc(r.type || '—')}${r.kind === 'mikvah' ? ' <span class="muted">(mikvahs are left out of the counts)</span>' : r.kind === 'skip' ? ' <span class="muted">(Crown Heights: not researched by choice)</span>' : ''}</dd>
+    <dt>Listing</dt><dd>${link}</dd></dl><div id="dn"><h3>Research notes</h3><div class="note muted">Loading…</div></div>`;
+  $('#detail').classList.add('open'); $('#detail').setAttribute('aria-hidden', 'false');
+  if (!NOTES) NOTES = await fetch('data/research-notes.json').then((x) => x.json()).catch(() => ({}));
+  const n = NOTES[r.id];
+  const linkify = (t) => esc(t).replace(/https?:\/\/[^\s)'"<]+/g, (u) => `<a href="${u}" target="_blank" rel="noopener">${u}</a>`);
+  $('#dn').innerHTML = n ? `<h3>Research notes</h3><div class="note">${linkify(n.note)}</div>${n.earlier ? `<h3>Earlier places</h3><div class="note">${n.earlier.map((e) => `${linkify(e.where)}${e.from || e.until ? ` (${e.from || '?'}–${e.until || '?'})` : ''}${e.source ? ` · ${linkify(e.source)}` : ''}`).join('\n')}</div>` : ''}${n.lead ? `<h3>Lead (to check, not a year)</h3><div class="note">${linkify(typeof n.lead === 'string' ? n.lead : JSON.stringify(n.lead))}</div>` : ''}`
+    : '<h3>Research notes</h3><div class="note muted">Not researched yet.</div>';
+}
+function closeDetail() { $('#detail').classList.remove('open'); $('#detail').setAttribute('aria-hidden', 'true'); }
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('[data-scope],[data-st],[data-tab],[data-sid],[data-id],[data-sort],#more,#dx');
+  if (!t) return;
+  if (t.id === 'dx') return closeDetail();
+  if (t.id === 'more') { st.shown += 300; return render(); }
+  if (t.dataset.scope) { st.scope = t.dataset.scope; st.shown = 150; }
+  else if (t.dataset.st) { const k = t.dataset.st; if (st.on.has(k) && st.on.size === STATUS.length) { st.on = new Set([k]); } else if (st.on.has(k)) { st.on.delete(k); if (!st.on.size) st.on = new Set(STATUS.map((s) => s[0])); } else st.on.add(k); st.shown = 150; }
+  else if (t.dataset.tab) st.tab = t.dataset.tab;
+  else if (t.dataset.sort) st.sort = t.dataset.sort;
+  else if (t.dataset.sid) { st.sh = t.dataset.sid; $('#sh').value = st.sh; st.tab = 'list'; st.shown = 150; }
+  else if (t.dataset.id) return openDetail(t.dataset.id);
+  render();
+});
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDetail(); });
+let qt; $('#q').addEventListener('input', (e) => { clearTimeout(qt); qt = setTimeout(() => { st.q = e.target.value.trim().toLowerCase(); st.shown = 150; if (st.tab === 'sh' && st.q) st.tab = 'list'; render(); }, 150); });
+$('#sh').addEventListener('change', (e) => { st.sh = e.target.value; st.shown = 150; render(); });
+$('#how').addEventListener('change', (e) => { st.how = e.target.value; st.shown = 150; render(); });
+$('#left').addEventListener('change', (e) => { st.left = e.target.checked; render(); });
+</script>
+</body>
+</html>

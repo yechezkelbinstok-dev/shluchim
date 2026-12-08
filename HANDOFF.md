@@ -18,6 +18,16 @@ fucking firecrawl idiot for when web fetch doesn't work" — anash.org answers W
 a page, go to Firecrawl at once (its image search finds photos with their pages; a page screenshot shows a blocked
 site's picture), don't keep retrying with curl (the classifier also blocks that as bot-check circumvention).
 
+## ▶ Dec 8: a research page, web/research.html (LIVE)
+- Owner: "some sort of visualization to see, what's researched, what's not, what has a date ... What the source is,
+  viewing the sources". `web/research.html` (no link from the map yet): every listing but mushrooms and kicked-off, its
+  status (high, medium, low, range, open, fallback, not researched), scope pills (everywhere, US & Canada, Israel, Latin
+  America, rest), a stacked bar and status chips (tap to filter), tabs By shetach (bars, % high, how many without a year;
+  tap one for its listings), Listings (kind of source and source site per row) and Map (dots by status); a listing
+  opens with its year, kind of source, source link, chabad.org link and the full research note. Data:
+  `python3 -I scripts/build-research.py` → web/data/research.json (+ research-notes.json, loaded when a listing is
+  opened). **Rerun it after every change to data/founding-years.json** (as with build-growth.py).
+
 ## ▶ Dec 8 (later): two bulk passes for the weak years, measured (LIVE)
 - Owner: "is there really no way to Mass date". Tools kept in `work/founding-years/tools/bulk/` (run from a scratch dir).
 - **News by shliach name** (`search2.py HOST THREADS`, `verify.py`): WordPress phrase search of each weak/undated
