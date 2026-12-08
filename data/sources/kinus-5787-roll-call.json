@@ -1,0 +1,757 @@
+{
+ "about": "The roll call of countries at the International Conference of Shluchim (Kinus HaShluchim) of Nov 2026 (5787), as an AI transcript of the video the owner had made gives it (owner, Dec 8: 'this is the new shluchim count'): each country's year established (where called) and its number of shluchim; 'n' null where the roll call said 'multiple' or gave no number. Unchecked against the video. England, Scotland and Wales were called apart (the map's United Kingdom is their sum); Crimea and the Canary Islands apart from Ukraine and Spain.",
+ "regions": [
+  "Europe",
+  "Asia",
+  "Africa",
+  "North America & Caribbean"
+ ],
+ "regional": {
+  "Chabad Houses": [
+   424,
+   651,
+   45,
+   1669
+  ],
+  "JLI Chapters": [
+   212,
+   38,
+   18,
+   1410
+  ],
+  "Mikvaos": [
+   112,
+   108,
+   20,
+   347
+  ],
+  "Day Schools": [
+   43,
+   93,
+   6,
+   72
+  ],
+  "Food Kitchens": [
+   35,
+   88,
+   5,
+   47
+  ],
+  "CYP Chapters": [
+   21,
+   8,
+   4,
+   233
+  ],
+  "CTeen Chapters": [
+   227,
+   145,
+   10,
+   441
+  ],
+  "Hebrew Schools": [
+   147,
+   50,
+   11,
+   483
+  ],
+  "CKids Chapters": [
+   144,
+   11,
+   9,
+   477
+  ],
+  "Chabad on Call Programs": [
+   37,
+   9,
+   3,
+   406
+  ],
+  "Chabad on Campus Shluchim": [
+   299,
+   57,
+   4,
+   551
+  ]
+ },
+ "countries": [
+  {
+   "name": "Albania",
+   "region": "Europe",
+   "since": 2026,
+   "n": 1
+  },
+  {
+   "name": "Austria",
+   "region": "Europe",
+   "since": null,
+   "n": 39
+  },
+  {
+   "name": "Belarus",
+   "region": "Europe",
+   "since": null,
+   "n": 5
+  },
+  {
+   "name": "Belgium",
+   "region": "Europe",
+   "since": null,
+   "n": 20
+  },
+  {
+   "name": "Bulgaria",
+   "region": "Europe",
+   "since": null,
+   "n": null
+  },
+  {
+   "name": "Crimea",
+   "region": "Europe",
+   "since": null,
+   "n": null
+  },
+  {
+   "name": "Croatia",
+   "region": "Europe",
+   "since": null,
+   "n": null
+  },
+  {
+   "name": "Czech Republic",
+   "region": "Europe",
+   "since": null,
+   "n": null
+  },
+  {
+   "name": "Denmark",
+   "region": "Europe",
+   "since": 1996,
+   "n": 2
+  },
+  {
+   "name": "England",
+   "region": "Europe",
+   "since": 1949,
+   "n": 144
+  },
+  {
+   "name": "Estonia",
+   "region": "Europe",
+   "since": null,
+   "n": null
+  },
+  {
+   "name": "Finland",
+   "region": "Europe",
+   "since": 2003,
+   "n": 1
+  },
+  {
+   "name": "France",
+   "region": "Europe",
+   "since": null,
+   "n": 462
+  },
+  {
+   "name": "Germany",
+   "region": "Europe",
+   "since": null,
+   "n": 42
+  },
+  {
+   "name": "Greece",
+   "region": "Europe",
+   "since": null,
+   "n": 10
+  },
+  {
+   "name": "Hungary",
+   "region": "Europe",
+   "since": null,
+   "n": 28
+  },
+  {
+   "name": "Iceland",
+   "region": "Europe",
+   "since": null,
+   "n": 1
+  },
+  {
+   "name": "Ireland",
+   "region": "Europe",
+   "since": 2000,
+   "n": 1
+  },
+  {
+   "name": "Italy",
+   "region": "Europe",
+   "since": 1958,
+   "n": 46
+  },
+  {
+   "name": "Latvia",
+   "region": "Europe",
+   "since": 1992,
+   "n": 4
+  },
+  {
+   "name": "Lithuania",
+   "region": "Europe",
+   "since": 1994,
+   "n": 4
+  },
+  {
+   "name": "Luxembourg",
+   "region": "Europe",
+   "since": 2005,
+   "n": 1
+  },
+  {
+   "name": "Malta",
+   "region": "Europe",
+   "since": 2012,
+   "n": 1
+  },
+  {
+   "name": "Moldova",
+   "region": "Europe",
+   "since": null,
+   "n": null
+  },
+  {
+   "name": "Montenegro",
+   "region": "Europe",
+   "since": null,
+   "n": null
+  },
+  {
+   "name": "Netherlands",
+   "region": "Europe",
+   "since": null,
+   "n": 24
+  },
+  {
+   "name": "Norway",
+   "region": "Europe",
+   "since": null,
+   "n": 1
+  },
+  {
+   "name": "Poland",
+   "region": "Europe",
+   "since": 2005,
+   "n": 4
+  },
+  {
+   "name": "Portugal",
+   "region": "Europe",
+   "since": 2010,
+   "n": 4
+  },
+  {
+   "name": "Romania",
+   "region": "Europe",
+   "since": 1999,
+   "n": 3
+  },
+  {
+   "name": "Scotland",
+   "region": "Europe",
+   "since": null,
+   "n": 3
+  },
+  {
+   "name": "Serbia",
+   "region": "Europe",
+   "since": null,
+   "n": 1
+  },
+  {
+   "name": "Slovakia",
+   "region": "Europe",
+   "since": 1993,
+   "n": 3
+  },
+  {
+   "name": "Slovenia",
+   "region": "Europe",
+   "since": 2003,
+   "n": 1
+  },
+  {
+   "name": "Spain",
+   "region": "Europe",
+   "since": null,
+   "n": null
+  },
+  {
+   "name": "Sweden",
+   "region": "Europe",
+   "since": 1991,
+   "n": 4
+  },
+  {
+   "name": "Switzerland",
+   "region": "Europe",
+   "since": 1982,
+   "n": 11
+  },
+  {
+   "name": "Ukraine",
+   "region": "Europe",
+   "since": null,
+   "n": 143
+  },
+  {
+   "name": "Wales",
+   "region": "Europe",
+   "since": null,
+   "n": 1
+  },
+  {
+   "name": "Armenia",
+   "region": "Asia",
+   "since": 1992,
+   "n": 1
+  },
+  {
+   "name": "Azerbaijan",
+   "region": "Asia",
+   "since": 2003,
+   "n": 9
+  },
+  {
+   "name": "Cambodia",
+   "region": "Asia",
+   "since": 2009,
+   "n": 1
+  },
+  {
+   "name": "China",
+   "region": "Asia",
+   "since": 1986,
+   "n": 17
+  },
+  {
+   "name": "Cyprus",
+   "region": "Asia",
+   "since": 2003,
+   "n": 14
+  },
+  {
+   "name": "North Cyprus",
+   "region": "Asia",
+   "since": 2008,
+   "n": 1
+  },
+  {
+   "name": "Georgia",
+   "region": "Asia",
+   "since": 1988,
+   "n": 4
+  },
+  {
+   "name": "India",
+   "region": "Asia",
+   "since": 2001,
+   "n": 4
+  },
+  {
+   "name": "Israel",
+   "region": "Asia",
+   "since": 1788,
+   "n": 1608
+  },
+  {
+   "name": "Japan",
+   "region": "Asia",
+   "since": null,
+   "n": null
+  },
+  {
+   "name": "Kyrgyzstan",
+   "region": "Asia",
+   "since": null,
+   "n": 1
+  },
+  {
+   "name": "Laos",
+   "region": "Asia",
+   "since": 2006,
+   "n": 1
+  },
+  {
+   "name": "Myanmar",
+   "region": "Asia",
+   "since": 2018,
+   "n": 1
+  },
+  {
+   "name": "Nepal",
+   "region": "Asia",
+   "since": 1999,
+   "n": 1
+  },
+  {
+   "name": "Russia",
+   "region": "Asia",
+   "since": null,
+   "n": 230
+  },
+  {
+   "name": "Singapore",
+   "region": "Asia",
+   "since": 1994,
+   "n": 2
+  },
+  {
+   "name": "South Korea",
+   "region": "Asia",
+   "since": 2008,
+   "n": 1
+  },
+  {
+   "name": "Taiwan",
+   "region": "Asia",
+   "since": 2007,
+   "n": 2
+  },
+  {
+   "name": "Thailand",
+   "region": "Asia",
+   "since": 1993,
+   "n": 14
+  },
+  {
+   "name": "Turkey",
+   "region": "Asia",
+   "since": 2001,
+   "n": 1
+  },
+  {
+   "name": "Kazakhstan",
+   "region": "Asia",
+   "since": 1994,
+   "n": 12
+  },
+  {
+   "name": "United Arab Emirates",
+   "region": "Asia",
+   "since": 2020,
+   "n": 6
+  },
+  {
+   "name": "Uzbekistan",
+   "region": "Asia",
+   "since": null,
+   "n": null
+  },
+  {
+   "name": "Vietnam",
+   "region": "Asia",
+   "since": 2006,
+   "n": 6
+  },
+  {
+   "name": "Angola",
+   "region": "Africa",
+   "since": null,
+   "n": 1
+  },
+  {
+   "name": "Canary Islands",
+   "region": "Africa",
+   "since": null,
+   "n": 1
+  },
+  {
+   "name": "Democratic Republic of the Congo",
+   "region": "Africa",
+   "since": null,
+   "n": null
+  },
+  {
+   "name": "Ghana",
+   "region": "Africa",
+   "since": null,
+   "n": 1
+  },
+  {
+   "name": "Ivory Coast",
+   "region": "Africa",
+   "since": null,
+   "n": 1
+  },
+  {
+   "name": "Kenya",
+   "region": "Africa",
+   "since": null,
+   "n": 1
+  },
+  {
+   "name": "Mauritius",
+   "region": "Africa",
+   "since": 2016,
+   "n": 1
+  },
+  {
+   "name": "Morocco",
+   "region": "Africa",
+   "since": 1950,
+   "n": 4
+  },
+  {
+   "name": "Nigeria",
+   "region": "Africa",
+   "since": 2011,
+   "n": 2
+  },
+  {
+   "name": "Rwanda",
+   "region": "Africa",
+   "since": null,
+   "n": 1
+  },
+  {
+   "name": "South Africa",
+   "region": "Africa",
+   "since": null,
+   "n": 68
+  },
+  {
+   "name": "Tanzania",
+   "region": "Africa",
+   "since": null,
+   "n": 1
+  },
+  {
+   "name": "Tunisia",
+   "region": "Africa",
+   "since": null,
+   "n": 1
+  },
+  {
+   "name": "Uganda",
+   "region": "Africa",
+   "since": 2017,
+   "n": 1
+  },
+  {
+   "name": "Zambia",
+   "region": "Africa",
+   "since": 2022,
+   "n": 1
+  },
+  {
+   "name": "Australia",
+   "region": "Oceania",
+   "since": 1949,
+   "n": 162
+  },
+  {
+   "name": "New Caledonia",
+   "region": "Oceania",
+   "since": null,
+   "n": 1
+  },
+  {
+   "name": "New Zealand",
+   "region": "Oceania",
+   "since": null,
+   "n": null
+  },
+  {
+   "name": "Argentina",
+   "region": "South America",
+   "since": null,
+   "n": 141
+  },
+  {
+   "name": "Brazil",
+   "region": "South America",
+   "since": null,
+   "n": 113
+  },
+  {
+   "name": "Chile",
+   "region": "South America",
+   "since": null,
+   "n": null
+  },
+  {
+   "name": "Colombia",
+   "region": "South America",
+   "since": null,
+   "n": 10
+  },
+  {
+   "name": "Ecuador",
+   "region": "South America",
+   "since": null,
+   "n": null
+  },
+  {
+   "name": "Paraguay",
+   "region": "South America",
+   "since": null,
+   "n": null
+  },
+  {
+   "name": "Peru",
+   "region": "South America",
+   "since": null,
+   "n": null
+  },
+  {
+   "name": "Uruguay",
+   "region": "South America",
+   "since": 1985,
+   "n": 2
+  },
+  {
+   "name": "Venezuela",
+   "region": "South America",
+   "since": 1976,
+   "n": 6
+  },
+  {
+   "name": "Aruba",
+   "region": "North America",
+   "since": 2013,
+   "n": 2
+  },
+  {
+   "name": "Bahamas",
+   "region": "North America",
+   "since": 2017,
+   "n": 1
+  },
+  {
+   "name": "Barbados",
+   "region": "North America",
+   "since": 2017,
+   "n": 1
+  },
+  {
+   "name": "Bermuda",
+   "region": "North America",
+   "since": 2022,
+   "n": 1
+  },
+  {
+   "name": "Canada",
+   "region": "North America",
+   "since": 1942,
+   "n": 328
+  },
+  {
+   "name": "Cayman Islands",
+   "region": "North America",
+   "since": null,
+   "n": 1
+  },
+  {
+   "name": "Costa Rica",
+   "region": "North America",
+   "since": null,
+   "n": null
+  },
+  {
+   "name": "Curaçao",
+   "region": "North America",
+   "since": null,
+   "n": null
+  },
+  {
+   "name": "Dominican Republic",
+   "region": "North America",
+   "since": 2008,
+   "n": 2
+  },
+  {
+   "name": "Grenada",
+   "region": "North America",
+   "since": 2013,
+   "n": 1
+  },
+  {
+   "name": "Guatemala",
+   "region": "North America",
+   "since": 2000,
+   "n": 2
+  },
+  {
+   "name": "Jamaica",
+   "region": "North America",
+   "since": 2014,
+   "n": 1
+  },
+  {
+   "name": "Martinique",
+   "region": "North America",
+   "since": 2024,
+   "n": 1
+  },
+  {
+   "name": "Mexico",
+   "region": "North America",
+   "since": null,
+   "n": 15
+  },
+  {
+   "name": "Nicaragua",
+   "region": "North America",
+   "since": 2012,
+   "n": 1
+  },
+  {
+   "name": "Panama",
+   "region": "North America",
+   "since": 1994,
+   "n": 18
+  },
+  {
+   "name": "Puerto Rico",
+   "region": "North America",
+   "since": 1999,
+   "n": 2
+  },
+  {
+   "name": "St. Barts",
+   "region": "North America",
+   "since": null,
+   "n": null
+  },
+  {
+   "name": "St. Lucia",
+   "region": "North America",
+   "since": null,
+   "n": 1
+  },
+  {
+   "name": "St. Maarten / St. Martin",
+   "region": "North America",
+   "since": null,
+   "n": 1
+  },
+  {
+   "name": "Turks and Caicos",
+   "region": "North America",
+   "since": null,
+   "n": 1
+  },
+  {
+   "name": "Virgin Islands",
+   "region": "North America",
+   "since": 2005,
+   "n": 1
+  },
+  {
+   "name": "United States of America",
+   "region": "North America",
+   "since": 1940,
+   "n": 2563
+  }
+ ]
+}

@@ -41,6 +41,24 @@ site's picture), don't keep retrying with curl (the classifier also blocks that 
 - **Owner, Dec 8: "stop calling it merkoz it's the Rebbe's impact".** Call therebbesimpact.com's years "the Rebbe's
   Impact" when talking to him and in new notes (older notes keep their "from Merkos L'Inyonei Chinuch's records").
 
+## ▶ Dec 8: the Kinus 5787 roll call is the map's shluchim count (LIVE)
+- Owner, Dec 8, pasted an AI transcript of the Kinus HaShluchim (Nov 2026, 5787) roll call: per country the year
+  established (where called) and its number of shluchim, plus regional totals (Chabad houses, JLI, mikvaos, schools...).
+  Owner: "this is the new shluchim count" (the staff lists miss many); later, research the missing shluchim per mosad.
+  Saved as `data/sources/kinus-5787-roll-call.json` (113 countries, 94 with a number; "multiple" = null). Unchecked
+  against the video; Mexico's 15 looks low (the staff lists have 17).
+- `python3 -I scripts/build-rollcall.py` -> `web/data/roll-call.json`: each country with a number and the map pieces it
+  covers (United Kingdom = England 144 + Scotland 3 + Wales 1; China = CHN+HKG+MAC; St. Maarten = SXM+MAF; occupied
+  Ukraine, shown as Russia's, kept out of Ukraine's 143; Crimea and the Canary Islands have no piece), and `subs`, the
+  sub-shetachim drawn as whole countries (Luxembourg 1, Slovenia 1).
+- web/index.html, `shluchimInPieces`: any card covering all of a roll-call country's pieces takes its number; the rest
+  (and "multiple" countries) are counted from the staff lists as before. So a shetach of several countries adds them
+  (owner: "Luxembourg and Belgium being together, but also for the sub-territory separately for Luxembourg"): Belgium
+  21, Italy 47 (with Slovenia and Malta), Russia 245 (230 + occupied Ukraine's staff lists), Israel 1,608, France 465
+  (+ Monaco), US 2,563 and Canada 328 on the whole-country cards (states off); a US state or a US/Canadian shetach keeps
+  its staff-list count. 29 shetachim changed. Sub-shetach cards: `subCounts` takes `subs`.
+- Not done yet: the roll call's years established against our founding years.
+
 ## ▶ Dec 8: what LOW means (owner's rule) and the Dec 7 "earlier couple" lows checked
 - **Owner, Dec 8: "Low is meant for, it's probably right, but it's just low confidence. So it has to stay out of low if
   you really think that it's probably not even the real one. And that goes for everything."** A year we believe is
