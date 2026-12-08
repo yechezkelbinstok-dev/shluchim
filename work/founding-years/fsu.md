@@ -26,13 +26,13 @@ Changes: Almaty Or Avner 1999 high; Almaty camp 2001; Jewish Community of Almaty
 Pavlodar 2002; Orsha 2004 high (Ershko, Jan 2004); Bobruisk range by 2005; Mogilev 2004; Riga café 2002, preschool and
 school 1995, Chabad of Latvia 1992 high; Jurmala 2022 low (came summer 2023); Baku 2001 (Brook); Sumgait 2006 low.
 
-## Owner question (open)
-Pre-Soviet and Soviet-era Chabad emissaries: do they set a place's year?
+## Owner rule (Dec 8): earlier eras don't set the year
+Pre-Soviet and Soviet-era Chabad emissaries were separate periods, not necessarily continuous to today, like the
+shadarim (shluchei derabanan) sent to places in Ukraine. So they go in the notes and don't set a place's year:
 - Samarkand: the Rebbe Rashab's emissaries Eliezrov (by 1892) and Naeh (1911), the Rebbe Rayatz's Gorodetsky (1926).
 - Tashkent: the Chabad community from 1941 (Rabbi Shneur Zalman Garelik, its rav in WWII).
 - Georgia: Rabbi Shmuel Levitin to Kutaisi in 1916.
 - Almaty: R' Hillel Liberow, rav and shochet until 1983.
-For now they are in the notes only.
 
 ## Left
 - No entry yet: Bukhara mikvah; Mogilev school and Sunday school; Minsk kindergarten and school; Riga mikvah;

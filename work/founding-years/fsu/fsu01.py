@@ -194,7 +194,7 @@ B = dict([
         "shluchim began in 2025 or 2026; the listing (13 Apr 2026) stays the fallback. Earlier: a 'first community-wide "
         "Shabbaton' in Klaipeda in 2006 (CrownHeights.info, 3 Mar 2006), a visit."),
     add('4936718', "Earlier people: R' Hillel Liberow, a Chassid, was rav and shochet in Alma Ata until his passing in 5743 "
-        "(1983) (Beis Moshiach, 2019). Not used; question for the owner."),
+        "(1983) (Beis Moshiach, 2019). Not used. Owner, Dec 8: earlier eras like this were separate periods, not necessarily continuous to today, like the shadarim (shluchei derabanan) sent to places in Ukraine; so they don't set the year."),
 ])
 
 # keep the old people lists where none were given
