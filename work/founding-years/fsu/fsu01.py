@@ -74,10 +74,10 @@ B = dict([
       "Center Chabad Lubavitch listing, 4936718, high). Merkos's record for this listing gives 1999 (" + TRI + "), probably "
       "the community's own start as an organization. Earlier people: Beis Moshiach's 2019 interview with the Cohens (also "
       "on ChabadInfo.com, 'The Chabad Empire In Kazakhstan'): 'R' Hillel Liberow, was rav of the community and a shochet "
-      "in Alma Ata for many years. He remained on shlichus there until his passing in 5743' (1983). Whether Soviet-era "
+      "in Alma Ata for many years. He remained on shlichus there until his passing in 5743' (8 Cheshvan 5743, 25 Oct 1982, per Chabadpedia). Whether Soviet-era "
       "Chassidim like him set a year is a question for the owner; not used for now.",
       [P('Rabbi Yeshaya Elazar Cohen', 'founder', **{'from': '1994'}),
-       P('Rabbi Hillel Liberow', 'rav (Soviet era)', note='until his passing in 5743 (1983)')], how='same-place'),
+       P('Rabbi Hillel Liberow', 'rav (Soviet era)', note='until his passing on 8 Cheshvan 5743 (25 Oct 1982)')], how='same-place'),
     e('4936729', 2019, 'high', 'https://chabadinfo.com/news/75th-yahrtzeit-new-shluchim-to-kazakhstan/',
       "ChabadInfo.com, 20 Aug 2019 ('75th Yahrtzeit, New Shluchim to Kazakhstan'): 'Rabbi Mordechai and Shoshana Morosow "
       "with their three children, landed last night in Almaty, on their way to the city of their Shlichus ... This is the "
@@ -193,8 +193,8 @@ B = dict([
     add('7239104', "ChabadInfo.com, 26 Jan 2026: 'Shifra Pewnser, the newly appointed Chabad emissary to Klaipeda'. So the "
         "shluchim began in 2025 or 2026; the listing (13 Apr 2026) stays the fallback. Earlier: a 'first community-wide "
         "Shabbaton' in Klaipeda in 2006 (CrownHeights.info, 3 Mar 2006), a visit."),
-    add('4936718', "Earlier people: R' Hillel Liberow, a Chassid, was rav and shochet in Alma Ata until his passing in 5743 "
-        "(1983) (Beis Moshiach, 2019). Not used. Owner, Dec 8: earlier eras like this were separate periods, not necessarily continuous to today, like the shadarim (shluchei derabanan) sent to places in Ukraine; so they don't set the year."),
+    add('4936718', "Earlier people: R' Hillel Liberow, a Chassid, was rav and shochet in Alma Ata until his passing on 8 Cheshvan 5743 "
+        "(25 Oct 1982) (Beis Moshiach, 2019; Chabadpedia). Not used. Owner, Dec 8: earlier eras like this were separate periods, not necessarily continuous to today, like the shadarim (shluchei derabanan) sent to places in Ukraine; so they don't set the year."),
 ])
 
 # keep the old people lists where none were given

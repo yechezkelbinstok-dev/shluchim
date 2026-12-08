@@ -33,11 +33,16 @@ if there was no Hemshech till today." So each earlier era is its own record, `er
 today's center keeps its own year; "unknown": to check, and if it ran on unbroken the center's year goes back),
 sources, quote. The research page shows them under "Earlier eras".
 - Georgia (237922): Levitin's network from Kutaisi, 1916-1946 (the Rebbe Rashab, then the Rebbe Rayatz). Hemshech: no.
-- Samarkand (249317): the Rebbe Rashab's emissaries Eliezrov and Naeh (1911); the Rebbe Rayatz's Gorodetsky (1926 to
-  WWII); the refugee community and underground, 1941 to the early 1970s (hemshech unknown: Shimonov in the 1990s).
-- Tashkent (117887): the Chabad community 1941 to the early 1970s (hemshech unknown: Gurevitch 1990).
-- Almaty (4936718): a Chabad shul after WWII "until the 5750s", Nimotin's mikvah, Liberow until 1983 (hemshech
-  unknown: did the shul pass to Cohen in 1994?).
+- Tashkent (117887): the Chabad community 1941-1971/72. Checked: its rav Pevzner died in 1971 and its leaders left in
+  1971-72; Gurevitch came back from Crown Heights in 1990. Hemshech: no; 1990 stands.
+- Almaty (4936718): the post-war Chabad shul, Nimotin (left 1979), Liberow (rav, died 8 Cheshvan 5743, 25 Oct 1982).
+  Checked: when Cohen came in 1994 there was no shliach and the shul had only a gabbai. Hemshech: no; 1994 stands.
+- Samarkand (249317): four eras. The Ashkenazi refugee community (1941 to the early 1970s) and Gorodetsky (1926 to
+  WWII) ended. But Eliezrov's line among the Bukharan Jews may run on: Eliezrov (settled about 1890, the Rebbe
+  Rashab's shliach, to 1920), his students Kaikov (rav from 1920, died 1966) and Shakarov (yeshiva, underground from
+  1930 through the Soviet period), and Shimonov, taught in that underground, the Rebbe's shliach and city rabbi in
+  the 1990s (Chabadpedia; Queens Jewish Link, 2025). Hemshech: possible, owner to decide; 1997-2005 (before
+  Jacobson) still to check. If it counts, Samarkand's year is about 1890 (it has no year now).
 
 ## Left
 - No entry yet: Bukhara mikvah; Mogilev school and Sunday school; Minsk kindergarten and school; Riga mikvah;

@@ -44929,13 +44929,18 @@
      ],
      "sentBy": "",
      "from": "1941",
-     "until": "early 1970s",
-     "hemshech": "unknown",
+     "until": "1971-72",
+     "hemshech": "no",
      "sources": [
       "https://chabadpedia.co.il/wiki/%D7%98%D7%A9%D7%A7%D7%A0%D7%98",
-      "https://veyadata.org/ (data/veyadata, events: Tashkent 1941-1943)"
+      "https://veyadata.org/ (data/veyadata, events: Tashkent 1941-1943)",
+      "https://chabadpedia.co.il/wiki/%D7%99%D7%A2%D7%A7%D7%91_%D7%A9%D7%A0%D7%99%D7%90%D7%95%D7%A8_%D7%96%D7%9C%D7%9E%D7%9F_%D7%A4%D7%91%D7%96%D7%A0%D7%A8",
+      "https://chabadpedia.co.il/wiki/%D7%90%D7%91%D7%90_%D7%93%D7%95%D7%93_%D7%92%D7%95%D7%A8%D7%91%D7%99%D7%A5",
+      "https://chabadpedia.co.il/wiki/%D7%A9%D7%95%D7%90%D7%9C_%D7%9E%D7%A9%D7%94_%D7%A7%D7%9C%D7%99%D7%99%D7%9F",
+      "https://chabadpedia.co.il/wiki/%D7%9C%D7%95%D7%99_%D7%A4%D7%A8%D7%A1%D7%9E%D7%9F",
+      "https://chabadpedia.co.il/wiki/%D7%9E%D7%A8%D7%93%D7%9B%D7%99_%D7%A7%D7%95%D7%96%D7%9C%D7%99%D7%A0%D7%A8"
      ],
-     "quote": "'החסידים החלו להגיע לטשקנט בקיץ תש\"א' (the Chassidim began arriving in summer 5701); 'הקהילה המשיכה להתקיים עוד כחצי יובל שנים, עד שנות הלמ\"דים הראשונות, או אז רוב אנשי קהילת חב\"ד בעיר עלו לארץ הקודש' (it lasted about 25 more years, to the early 5730s, when most made aliyah). Gurevitch came in 1990; whether anyone carried on between was not found (to check)."
+     "quote": "'החסידים החלו להגיע לטשקנט בקיץ תש\"א' (the Chassidim began arriving in summer 5701); 'הקהילה המשיכה להתקיים עוד כחצי יובל שנים, עד שנות הלמ\"דים הראשונות, או אז רוב אנשי קהילת חב\"ד בעיר עלו לארץ הקודש' (it lasted about 25 more years, to the early 5730s, when most made aliyah). Checked Dec 8: its rav, Rabbi Pevzner, died in Tashkent on 13 Nisan 5731 (1971), and its leaders left in 1971-72 (Pressman and Gurevitch in 5731, Kozliner early 5732, Klein Kislev 5732). Gurevitch, 'one of its former sons', came back from Crown Heights on the Rebbe's shlichus in 5750 (1990). No one is known to have led a Chabad community there between, so no hemshech; today's year (1990) stands. Loose end: Rabbi Emanuel Shimonov (Queens Jewish Link, 5 Feb 2025) says he learned in Tashkent, apparently in the late 1970s, with 'Rabbi Moshe Aron Geisinsky', but the Chassid of that name left Russia in 1946 (CrownHeights.info, 15 Dec 2012), so who it was is unclear."
     }
    ]
   },
@@ -59077,7 +59082,7 @@
    "confidence": "low"
   },
   "4936718": {
-   "note": "Beis Moshiach (31 Oct 2019, 'Chabad Empire in Kazakhstan'): R' Yeshaya Cohen: 'We arrived in Alma Ata exactly fifty years after the passing of R' Levi Yitzchok [20 Av 5704], so Av 5754 (Aug 1994); 'This year marks twenty-five years of \"open\" activity' (Oct 2019). Kinus 5787 roll call: The Kinus HaShluchim roll call of Nov 2026 (5787), as the AI transcript of the video gives it (data/sources/kinus-5787-roll-call.json; unchecked against the video): Kazakhstan, established 1994, 12 shliachim. The same year. Checked Dec 8 (fsu-01): Earlier people: R' Hillel Liberow, a Chassid, was rav and shochet in Alma Ata until his passing in 5743 (1983) (Beis Moshiach, 2019). Not used. Owner, Dec 8: the Rebbeim's earlier shluchim are part of the full history, recorded as their own eras (start and end, in 'eras'); today's center takes its own year only where there was no continuity (hemshech) to today.",
+   "note": "Beis Moshiach (31 Oct 2019, 'Chabad Empire in Kazakhstan'): R' Yeshaya Cohen: 'We arrived in Alma Ata exactly fifty years after the passing of R' Levi Yitzchok [20 Av 5704], so Av 5754 (Aug 1994); 'This year marks twenty-five years of \"open\" activity' (Oct 2019). Kinus 5787 roll call: The Kinus HaShluchim roll call of Nov 2026 (5787), as the AI transcript of the video gives it (data/sources/kinus-5787-roll-call.json; unchecked against the video): Kazakhstan, established 1994, 12 shliachim. The same year. Checked Dec 8 (fsu-01): Earlier people: R' Hillel Liberow, a Chassid, was rav and shochet in Alma Ata until his passing on 8 Cheshvan 5743 (25 Oct 1982) (Beis Moshiach, 2019). Not used. Owner, Dec 8: the Rebbeim's earlier shluchim are part of the full history, recorded as their own eras (start and end, in 'eras'); today's center takes its own year only where there was no continuity (hemshech) to today.",
    "source": "https://beismoshiach.org/articles/chabad-empire-in-kazakhstan.html",
    "name": "Jewish Center Chabad Lubavitch",
    "city": "Almaty",
@@ -59100,18 +59105,20 @@
      "what": "Almaty's Chabad shul after WWII (refugees), Rabbi Yosef Nimotin's mikvah in his home (he kept the Ohel of Rabbi Levi Yitzchak), and R' Hillel Liberow, rav and shochet",
      "where": "Almaty",
      "people": [
-      "R' Hillel Liberow (until 1983)",
-      "Rabbi Yosef Nimotin"
+      "R' Hillel Liberow (died 8 Cheshvan 5743, Oct 1982)",
+      "Rabbi Yosef Nimotin (left the USSR in 5739, 1979)"
      ],
      "sentBy": "",
      "from": "after WWII",
-     "until": "1990s",
-     "hemshech": "unknown",
+     "until": "1982",
+     "hemshech": "no",
      "sources": [
       "https://chabadpedia.co.il/wiki/%D7%A7%D7%96%D7%97%D7%A1%D7%98%D7%9F",
+      "https://chabadpedia.co.il/wiki/%D7%94%D7%9C%D7%9C_%D7%9C%D7%99%D7%91%D7%A8%D7%95%D7%91",
+      "https://chabadpedia.co.il/wiki/%D7%99%D7%95%D7%A1%D7%A3_%D7%A0%D7%99%D7%9E%D7%95%D7%98%D7%99%D7%9F",
       "https://beismoshiach.org/articles/chabad-empire-in-kazakhstan.html"
      ],
-     "quote": "Chabadpedia: 'לאחר סיום מלחמת העולם השנייה ... הוקם בית כנסת חב\"די שפעל עד שנות הנו\"נים' (after WWII a Chabad shul was set up that ran until the 5750s, the 1990s). Beis Moshiach, 2019: R' Hillel Liberow 'was rav of the community and a shochet in Alma Ata for many years. He remained on shlichus there until his passing in 5743'. Cohen came in 1994 and said Kazakhstan had no shliach; whether that shul was still running and passed to him is to check."
+     "quote": "Chabadpedia: 'לאחר סיום מלחמת העולם השנייה ... הוקם בית כנסת חב\"די שפעל עד שנות הנו\"נים' (after WWII a Chabad shul was set up that ran until the 5750s, the 1990s). Beis Moshiach, 2019: R' Hillel Liberow 'was rav of the community and a shochet in Alma Ata for many years. He remained on shlichus there until his passing in 5743'. Checked Dec 8: Liberow, 'rav of the community and shochet in Alma Ata', stayed on the Rebbe's word and died there on 8 Cheshvan 5743 (25 Oct 1982); Nimotin, who kept the Ohel, left in 5739 (1979). When Cohen came in 1994 there was no shliach in Kazakhstan, and the shul he found opened only on Shabbos 10:00-12:00 with a gabbai, no rav (Beis Moshiach, 2019). So no hemshech: 12 years with no Chabad rav; today's year (1994) stands."
     }
    ]
   },
@@ -63823,7 +63830,7 @@
    "how": "same-place",
    "source": "https://beismoshiach.org/articles/chabad-empire-in-kazakhstan.html",
    "confidence": "medium",
-   "note": "A community's year is its first Chabad rabbi's: Rabbi Yeshaya Cohen came to Almaty in Av 5754 (1994; see the Jewish Center Chabad Lubavitch listing, 4936718, high). Merkos's record for this listing gives 1999 (The Rebbe's Impact (therebbesimpact.com, from Merkos L'Inyonei Chinuch's records)), probably the community's own start as an organization. Earlier people: Beis Moshiach's 2019 interview with the Cohens (also on ChabadInfo.com, 'The Chabad Empire In Kazakhstan'): 'R' Hillel Liberow, was rav of the community and a shochet in Alma Ata for many years. He remained on shlichus there until his passing in 5743' (1983). Owner, Dec 8: the Rebbeim's earlier shluchim are part of the full history, recorded as their own eras (start and end, in 'eras'); today's center takes its own year only where there was no continuity (hemshech) to today. Was no year batch. Earlier note: Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 3 KAZ listings put up that day (134 that day in all); 1 of the 1 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
+   "note": "A community's year is its first Chabad rabbi's: Rabbi Yeshaya Cohen came to Almaty in Av 5754 (1994; see the Jewish Center Chabad Lubavitch listing, 4936718, high). Merkos's record for this listing gives 1999 (The Rebbe's Impact (therebbesimpact.com, from Merkos L'Inyonei Chinuch's records)), probably the community's own start as an organization. Earlier people: Beis Moshiach's 2019 interview with the Cohens (also on ChabadInfo.com, 'The Chabad Empire In Kazakhstan'): 'R' Hillel Liberow, was rav of the community and a shochet in Alma Ata for many years. He remained on shlichus there until his passing in 5743' (8 Cheshvan 5743, 25 Oct 1982, per Chabadpedia). Owner, Dec 8: the Rebbeim's earlier shluchim are part of the full history, recorded as their own eras (start and end, in 'eras'); today's center takes its own year only where there was no continuity (hemshech) to today. Was no year batch. Earlier note: Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 3 KAZ listings put up that day (134 that day in all); 1 of the 1 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
    "listed": "2005-01-06",
    "people": [
     {
@@ -63834,7 +63841,7 @@
     {
      "name": "Rabbi Hillel Liberow",
      "role": "rav (Soviet era)",
-     "note": "until his passing in 5743 (1983)"
+     "note": "until his passing on 8 Cheshvan 5743 (25 Oct 1982)"
     }
    ]
   },
@@ -64197,20 +64204,42 @@
    "people": [],
    "eras": [
     {
-     "what": "The Rebbe Rashab's emissaries to Samarkand: Rabbi Shlomo Yehuda Leib Eliezrov (came often from Hebron, where he was rav), then his nephew Rabbi Avraham Chaim Naeh, who taught, fixed the shechita and printed 'Chinuch LaNaar' for the Bukharan Jews",
+     "what": "The Rebbe Rashab's emissaries to Samarkand: Rabbi Shlomo Yehuda Leib Eliezrov (sent from Hebron, rav of the city and of its Bukharan community, a beis din), then also his nephew Rabbi Avraham Chaim Naeh, who taught, fixed the shechita and printed 'Chinuch LaNaar' for the Bukharan Jews",
      "where": "Samarkand",
      "people": [
-      "Rabbi Shlomo Yehuda Leib Eliezrov",
+      "Rabbi Shlomo Yehuda Leib Eliezrov (about 1890-1920)",
       "Rabbi Avraham Chaim Naeh (from 1911)"
      ],
      "sentBy": "the Rebbe Rashab",
-     "from": "before 1911",
-     "until": "",
-     "hemshech": "no",
+     "from": "1890",
+     "until": "1920",
+     "hemshech": "possible",
      "sources": [
-      "https://chabadpedia.co.il/wiki/%D7%A1%D7%9E%D7%A8%D7%A7%D7%A0%D7%93"
+      "https://chabadpedia.co.il/wiki/%D7%90%D7%95%D7%96%D7%91%D7%A7%D7%99%D7%A1%D7%98%D7%9F",
+      "https://chabadpedia.co.il/wiki/%D7%A1%D7%9E%D7%A8%D7%A7%D7%A0%D7%93",
+      "https://chabadpedia.co.il/wiki/%D7%97%D7%96%D7%A7%D7%99%D7%94%D7%95_%D7%A7%D7%99%D7%99%D7%A7%D7%95%D7%91",
+      "https://www.queensjewishlink.com/index.php/local/20-community-corner/by-sergey-kadinsky/12106-rabbi-emanuel-shimonov-reflects-on-30-years-since-immigrating"
      ],
-     "quote": "'בשנת תרע\"א ... יצא הרב נאה בשליחות אדמו\"ר הרש\"ב, לעיר סמרקנד ... למלאות את מקום דודו הרב שלמה יהודה לייב אליעזרוב' (in 5671 Rabbi Naeh went on the Rebbe Rashab's shlichus to Samarkand, in his uncle Eliezrov's place)."
+     "quote": "Chabadpedia (Uzbekistan): Eliezrov 'נשלח בשנת תרנ\"ב (ואולי אף מספר שנים קודם) ... ובברכת רבו אדמו\"ר הרש\"ב, שם שימש כרב העיר והקהילה הבוכרית' (sent in 5652, 1892, perhaps a few years earlier, with the Rebbe Rashab's blessing; rav of the city and the Bukharan community); Queens Jewish Link (2025): 'Chabad shliach Rabbi Shlomo Leib Eliezrov, who settled in Samarkand in 1890'. Chabadpedia (Kaikov): 'בשנת תר\"פ כאשר הרב אליעזרוב השלים את שליחותו' (in 5680, 1920, he finished his shlichus). Hemshech: see the Bukharan line below."
+    },
+    {
+     "what": "The Bukharan rabbis Eliezrov taught, and their underground: Rabbi Chizkiyahu Kaikov, Eliezrov's student, whom Eliezrov sent back in 1920 to serve as rav, later chief rabbi of Samarkand and one of the heads of its Chabad group, given the shlichus of mikvaos by the Rebbe Rayatz in 5686 (died 1966); Rabbi Daniel Shakarov, Eliezrov's student, who ran a yeshiva and took it underground when it was closed in 1930, 'continuing to educate generations of Bukharian youths during the Soviet period' with a method Chabad made; and Rabbi Emanuel Shimonov (born 1961 in Samarkand, taught in that underground), whom Chabadpedia calls the Rebbe's shliach and the city's rabbi in the 1990s (his family left in 1994; he served in Uzbekistan about three more years)",
+     "where": "Samarkand",
+     "people": [
+      "Rabbi Chizkiyahu Kaikov (rav from 1920, died 10 Teves 5726, 1966)",
+      "Rabbi Daniel Shakarov",
+      "Rabbi Emanuel Shimonov (1990s)"
+     ],
+     "sentBy": "Eliezrov (the Rebbe Rashab's shliach); Kaikov also by the Rebbe Rayatz",
+     "from": "1920",
+     "until": "mid 1990s",
+     "hemshech": "possible",
+     "sources": [
+      "https://chabadpedia.co.il/wiki/%D7%97%D7%96%D7%A7%D7%99%D7%94%D7%95_%D7%A7%D7%99%D7%99%D7%A7%D7%95%D7%91",
+      "https://www.queensjewishlink.com/index.php/local/20-community-corner/by-sergey-kadinsky/12106-rabbi-emanuel-shimonov-reflects-on-30-years-since-immigrating",
+      "https://chabadpedia.co.il/wiki/%D7%90%D7%95%D7%96%D7%91%D7%A7%D7%99%D7%A1%D7%98%D7%9F"
+     ],
+     "quote": "Queens Jewish Link (5 Feb 2025), Shimonov: 'This underground cheder operated under a method created by Chabad ... Among his teachers was Rabbi Daniel Shakarov, a talmid of Chabad shliach Rabbi Shlomo Leib Eliezrov ... When it was closed by the government in 1930, he took the classes underground'. If this line counts as Chabad's, Samarkand runs unbroken from about 1890 to the mid 1990s. Still to check: 1997-2005, before Rabbi Yitzchak Jacobson (Merkos's record, 2005; 'Samarkand's chief Rabbi Isaac Jacobson', FJC, April 2007)."
     },
     {
      "what": "The Rebbe Rayatz's emissary Rabbi Simcha Gorodetsky: a large Talmud Torah and 'Tiferes Bachurim' (150 students at first, about a thousand later, 25 melamdim), until WWII",
@@ -64229,18 +64258,24 @@
      "quote": "'מיד עם בואו לסמרקנד בשנת תרפ\"ו יסד \"תלמוד תורה\" גדול' (as soon as he came to Samarkand in 5686 he founded a large Talmud Torah)."
     },
     {
-     "what": "The Chabad community of the war refugees and the Samarkand underground: Tomchei Tmimim Samarkand (reorganized Sept 1942, closed Dec 1945), then three minyanim and a yeshiva until most made aliyah",
+     "what": "The Chabad community of the war refugees and the Samarkand underground: Tomchei Tmimim Samarkand (reorganized Sept 1942, closed Dec 1945; refounded underground in the 1950s with ten students under Rabbi Michoel Mishulovin), three minyanim, and Rabbi Eliyahu Levin, rav of the Lubavitch community (died 1968)",
      "where": "Samarkand",
-     "people": [],
+     "people": [
+      "Rabbi Eliyahu Levin (died 2 Adar 5728, 1968)",
+      "Rabbi Michoel Mishulovin",
+      "Rabbi Hillel Zaltzman"
+     ],
      "sentBy": "",
      "from": "1941",
      "until": "early 1970s",
-     "hemshech": "unknown",
+     "hemshech": "no",
      "sources": [
       "https://chabadpedia.co.il/wiki/%D7%A1%D7%9E%D7%A8%D7%A7%D7%A0%D7%93",
+      "https://chabadpedia.co.il/wiki/%D7%90%D7%9C%D7%99%D7%94%D7%95_%D7%9C%D7%95%D7%99%D7%9F",
+      "https://chabadpedia.co.il/wiki/%D7%90%D7%95%D7%96%D7%91%D7%A7%D7%99%D7%A1%D7%98%D7%9F",
       "https://veyadata.org/ (data/veyadata, events 1941-10, 1942-09, 1945-12)"
      ],
-     "quote": "'עד התחלות שנות הלמ\"דים הראשונות, חסידי חב\"ד בסמרקנד החזיקו מדי שבת 3 מניינים' (until the early 5730s the Chassidim kept three minyanim every Shabbos); 'בשנות הלמ\"דים הראשונות עלו רוב מוחלט של אנ\"ש לארץ הקודש'. Then in the 1990s 'הרב עמנואל שמעונוב - שליח ורב העיר'. Whether anyone carried on between was not found (to check)."
+     "quote": "'עד התחלות שנות הלמ\"דים הראשונות, חסידי חב\"ד בסמרקנד החזיקו מדי שבת 3 מניינים' (until the early 5730s the Chassidim kept three minyanim every Shabbos); 'בשנות הלמ\"דים הראשונות עלו רוב מוחלט של אנ\"ש לארץ הקודש' (in the early 5730s nearly all made aliyah). The Bukharan line above carried on."
     }
    ]
   },

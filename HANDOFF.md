@@ -38,7 +38,8 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
   has to be done properly if there was no Hemshech till today." Earlier eras are their own records: `eras` on today's
   listing (what, where, people, sentBy, from, until, hemshech no/unknown, sources, quote; eras01.py), shown on the
   research page. Today's center keeps its own year only where there was no hemshech; "unknown" ones are to check
-  (Samarkand, Tashkent, Almaty). Done: Georgia 1916-1946, Samarkand (3 eras), Tashkent 1941-1970s, Almaty post-war.
+  (Samarkand, Tashkent, Almaty). Checked Dec 8: Tashkent and Almaty no hemshech (years stand); Samarkand
+  possible through Eliezrov's Bukharan students (Kaikov, Shakarov, Shimonov): owner to decide; if yes ~1890.
 - Re-run `work/founding-years/fsu/fsu01.py` *before* merging its batch if the data is re-taken from a conflict.
 
 ## ▶ Dec 8 (latest): earlier people, batch pr-01 (notes work/founding-years/predecessors.md)
