@@ -18,6 +18,17 @@ fucking firecrawl idiot for when web fetch doesn't work" — anash.org answers W
 a page, go to Firecrawl at once (its image search finds photos with their pages; a page screenshot shows a blocked
 site's picture), don't keep retrying with curl (the classifier also blocks that as bot-check circumvention).
 
+**Show the card after every head-photo change (owner, Dec 8, after Qatar's new photo: "Show me the card now. Every
+time").** Screenshot the shetach's card as the site draws it (copy web/ to a scratch folder, inject
+`window.__show = (id) => showCard({ shetach: shetachById.get(id) }, { clientX: 700, clientY: 120 }, true);` after
+`  useCenters();\n` in a copy of index.html, serve it, call `__show('<id>')` in Playwright and screenshot `#card`)
+and send it to the owner.
+
+**Head photos re-cropped tighter (owner, Dec 8: "Why is it so damn zoomed out? ... Poland ... Turkey", Qatar left as
+it is for its blur):** 24 photos whose face filled under ~42% of the frame (OpenCV's face box; most are 45-55%) were
+cropped again from their sources with the face about 46% across and the hat in frame (`scripts/head-photos/tighten.py`;
+their head-photos.json entries now `keep: true` with the old crop in the note). Alabama's source is only 115 px.
+
 **No deploy checks after research pushes (owner, Dec 8: "I don't want you to be checking every time now. Page deploying ... I don't want that to become a new step of the research").** Push and report; don't poll GitHub Actions or Pages.
 
 ## ▶ Dec 8 (latest): Italy's founding years, batch it-01 (notes work/founding-years/italy.md)
@@ -26,7 +37,100 @@ site's picture), don't keep retrying with curl (the classifier also blocks that 
 - Fixed: Merkos 770 Milan 1958 (not 1959), Enzo Modena 1980 (not 2004), Naar Israel 1996, Bologna 1975 (Bornstein; not
   the Brauns' 2025).
 - New HIGH: Rome 1976, Camp Gan Israel Milan 1959.
-- Italy now: 11 high, 11 medium, 2 low, 12 with no year.
+- Italy now (36 listings and dots): 24 with a real year (11 high, 11 medium, 2 low), 6 fallback, 1 range, 1 open,
+  and 4 by2004 or batch (no year).
+
+**By-2004 and batch are not progress; fallback is a probable year, not nothing (owner, Dec 8):**
+- By-2004 and batch, in the owner's words: "by 2004 is honestly so stupid and so nonsensical. And I think the same is
+  true of batches ... They should be there in the data, but they're very much a nothing burger ... When you say, I've
+  dated X amount, why are you even including those?"
+- Fallback is different: "I would not say fallbacks are as bad as 2004 or batch ... fallback's much better. Now
+  obviously fallback is not the end result, and it's still at the end of the day is a fallback and not necessarily a
+  low confidence result."
+- What this means in practice:
+  - Keep all three in the data.
+  - By-2004 and batch say almost nothing: by-2004 only means "look before 2004", and batch is an upload date.
+  - Fallback's listing year is usually right; it stays its own category, short of a researched year.
+- In updates, report three things separately:
+  - What got a real year (high/medium/low): this alone is "dated".
+  - Fallbacks, as "the listing year only, probably right".
+  - By-2004 and batch, as "no year".
+- The research map shades by the share with a real year only.
+- **How good a fallback is** (Dec 8, `work/founding-years/tools/listing_lag.py`). The test set: the 764 HIGH years from
+  real sources whose listing went up after July 22 2004 and is not an unusable (batch/republished/late-2004) date.
+  - Same year: 68.5%.
+  - One year late: 9.8%; one year early: 6.7%; so 85% are within a year either way.
+  - Two years late: 3.0%; two or more early: 0.8%.
+  - Three or more years late: 11.3% (86), broken down:
+    - 3-5 years: 27.
+    - 6-10 years: 23.
+    - 11-20 years: 19.
+    - 21 or more: 17.
+  - 38 of the 86 were founded before 2004: old shuls, yeshivas, mikvaot and camps that chabad.org added years later
+    (Anshei Lubavitch 1909, listed 2011).
+  - For centers founded 2005 or later: 74% same year, 91% within a year, only 6% three or more late.
+  - Late more often:
+    - Departments and programs: 15%, against 10% for main centers.
+    - Outside the US and Canada: 24% (Israel 25%, small sample), against 9-10% in the US and Canada.
+  - The listing year itself barely matters: 10-13% late in every period.
+  - The unusable dates, already kept out: 52% are three or more years late, which confirms that category.
+
+## ▶ Dec 8 (latest): Ukraine, batch ua-01 (notes work/founding-years/ukraine.md)
+- **Owner, Dec 8:** "everywhere else, You're telling me it's at 61%? That's low as crap. We need to start research on
+  some places." Ukraine was first.
+- **Worklist:** `work/founding-years/ukraine/list.json`, 114 listings (109 without mikvaot).
+- **Dated (a real year):** 44 of 109, up from 24.
+  - High: 2 → 11. Dnipro 1990, from the community's own site, djc.com.ua. Its school 1991. Zhitomir 1994. Lugansk
+    1999. Krivoy Rog 2002. Simferopol 2017.
+  - Medium: 18 → 30. Kharkov 1990, Zaporozhye 1997, Kremenchug 1998, Nikolayev 1996 and Donetsk 1993, most from
+    Chabadpedia and CrownHeights.info.
+  - Low: 4 → 3.
+- **Range:** 7. **Fallback:** 7. **No year (by-2004 / batch):** 9 + 42. The batch ones are mostly the 2005-01-06 upload
+  of schools and kindergartens.
+- **Sources that worked:**
+  - djc.com.ua (WordPress API).
+  - Lechaim's FJC news pages, which are reports of the time.
+  - Chabadpedia's שלוחים באוקראינה biographies.
+- **Round 2 (ua-02):** 56 of 109 now have a real year (18 high, 34 medium, 4 low).
+  - The federation's own city and rabbi pages on fjc.org.ua work through Firecrawl and are graded high.
+  - Lechaim's 2003-04 FEDE/<nn>.htm pages are a new source.
+  - Stopped partway (owner's usage). Open items are in ukraine.md under "Round 2".
+- **Round 3 (ua-03):** 70 of 109 now have a real year (32 high, 34 medium, 4 low), from fjc.org.ua's school pages
+  (aid 2835188), 2010 kindergarten and school lists and 2010 city pages. Details and what's still open: ukraine.md
+  "Round 3".
+- **Next:** the departments still open (ukraine.md, Round 3), then France, Russia's rest, Brazil and Australia.
+
+## ▶ Dec 8: the small territories, batch sm-01 (notes work/founding-years/small-world.md)
+- **Owner, Dec 8:** "go through all the small territories that have low research ... get some of the small hitters out
+  of the way".
+- **Worklist:** `work/founding-years/small-world/list.json`, 143 dots with no entry in the small shetachim/countries
+  (121 chabad.org listings, 22 extra dots).
+- **Dated:** 34 listings and extra dots got a real year (19 high, 15 medium), and 4 got a range.
+- **Listing year only (fallback, probably right):** 39. **No year (by-2004 / batch, nothing):** 36 + 21.
+- **Caribbean batch cb-01 (owner: "The 2014 one is good. Why don't you use it?"):**
+  - Chabad.org's May 2014 Caribbean story (2598706) is now the source for Puerto Rico 1999 (stays medium).
+  - It raised five years to HIGH: Virgin Islands 2005, Dominican Republic 2008 and St. Maarten 2009 (each backed by a
+    listing of the same year and an earlier source), and Aruba (Dec 2013) and Grenada 2013 (written within months).
+  - It disagrees on Cancun: it says 2006, against the report of the time, 2007, which stays. Noted only.
+  - It agrees on Playa del Carmen 2010. Noted only.
+- **sm-01 entries in all:** 134.
+  - 19 high, 15 medium, 4 range (years in the notes file).
+  - 36 by2004 (Morocco's 14 branches, Tashkent's 7 departments, Riga, Kishinev, Bangkok, Geneva, Budapest's Chevra
+    Shas, Tasmania, Zurich).
+  - 21 batch (FSU 2005-01-06, Kazakhstan 2020-11-11, Slovakia 2026-08-13, late-2004 backlog).
+  - 39 fallback.
+  - Nine extra dots have no source and no entry.
+- **Effect:** in those shetachim, high went from 12 to 30 listings and medium from 100 to 115; listings with no entry
+  went from 161 to 28 (the rest are mikvaot).
+- **Roll call:**
+  - Thailand's 1993 now agrees: Kantor's Jewish Community of Thailand, 14 Iyar 5753.
+  - Martinique: 2010 is applied. The roll call's 2024 is the Naparsteks.
+  - Albania: now a 2010–2026 range.
+  - India stays open: the roll call says 2001; Mumbai is 5764.
+- **Useful sources:**
+  - Chabad.org's May 2014 Caribbean story (2598706), which has a year for every Caribbean couple.
+  - The template Chabad-house sites' `/en/about/` pages ("Founded by ... in the year ...").
+  - CrownHeights.info's WP API for the shliach's earliest story.
 
 ## ▶ Dec 8: Russia's founding years, batch ru-01 (notes work/founding-years/russia.md)
 - **Owner, Dec 8: "Run a round of research on Russia, please."** Also: the repo is now
@@ -42,9 +146,70 @@ site's picture), don't keep retrying with curl (the classifier also blocks that 
   high 19, medium 47, low 5, none 84). Firecrawl: about 530 credits (3 agent runs); FEOR and the rest were free.
   Batch ru-03 researched the 70 still without a year: 19 dated, 1 range, 2 Novosibirsk schools corrected to 2001;
   51 left (26 batch, 11 by2004, 7 fallback, 5 range, 2 open). See russia.md.
+  **Batch ru-04 (Dec 8, this session): Lechaim's archive** (FJC's monthly, lechaim.ru/ARHIV 1999-2014, free, curl;
+  tools in work/founding-years/lechaim/): Khabarovsk school 2000 HIGH, Novosibirsk lyceum back to 2000 HIGH, St.
+  Petersburg yeshiva 1992 medium; see russia.md. Next: the same tool on Ukraine and the rest of the FSU.
   Batch ru-02 checked the years from the Rebbe's Impact against FEOR: Ufa 1999 and Samara 1997 to HIGH, notes on 10.
 - **Owner, Dec 8: "stop calling it merkoz it's the Rebbe's impact".** Call therebbesimpact.com's years "the Rebbe's
   Impact" when talking to him and in new notes (older notes keep their "from Merkos L'Inyonei Chinuch's records").
+
+## ▶ Dec 8: former locations (`earlier`) for the old institutions (started)
+- Owner, Dec 8: "do you have the many moves in your data for example obviously tomchei tmimim used to be on Bedford and
+  dean ... Yes, add it and do the sweep for moves." `earlier` is a list of {where, from, until, source[, note]}; the
+  research page's note panel shows it, the maps don't (no coordinates).
+- `python3 -I work/founding-years/moves/apply.py work/founding-years/moves/<batch>.json` adds `earlier` places (skips
+  ones already there) and appends a note sentence. Then rebuild research.
+- moves-01: Tomchei Tmimim 770 (1678406): a Brooklyn shul for nine months of 1940, then 770 from Cheshvan 5701; the
+  upper classes at Bedford and Dean (19 Grant Square) until Sept 1970, then Ocean Parkway. Part of the students were
+  in the Chovevei Torah building 5732-5753. Sources: Chabadpedia, CrownHeights.info 2015, COLlive 2023. United
+  Lubavitcher Yeshivoth, Ocean Parkway (119714): Bedford and Dean 1940-1970.
+- moves-02 (Chabadpedia, each quote in the entry's `earlier` note):
+  - Beth Rivkah (117667): a small apartment in Boro Park, then a small house in Brownsville.
+  - The Library (117986): 770's ground floor from the end of 5701 until 766 was bought in Cheshvan 5726 (1965).
+  - Brunoy (117831): the Rothschild synagogue in the Bois de Boulogne, Paris, in 1947.
+  - Lod (117958): 'HaPardes', in an orange grove, 1949-1970.
+  - Montreal (117808): the Nusach Ari shul on Du Parc (1941), then its own building (1943-1962), then 6405 Westbury.
+  - Looked at, nothing usable: Merkos (rooms in 770, now mostly 788 Eastern Parkway, no year for the move) and
+    Kehot (a shop opposite 770, now 291 Kingston, no years).
+- Next: the rest of the list of 120 entries with a year up to 1972 (Crown Heights mosdos, Montreal, Brunoy, Lod, Melbourne, London,
+  Kfar Chabad, Casablanca...).
+
+## ▶ Dec 8: the Kinus 5787 roll call is the map's shluchim count (LIVE)
+- Owner, Dec 8, pasted an AI transcript of the Kinus HaShluchim (Nov 2026, 5787) roll call: per country the year
+  established (where called) and its number of shluchim, plus regional totals (Chabad houses, JLI, mikvaos, schools...).
+  Owner: "this is the new shluchim count" (the staff lists miss many); later, research the missing shluchim per mosad.
+  Saved as `data/sources/kinus-5787-roll-call.json` (113 countries, 94 with a number; "multiple" = null). Unchecked
+  against the video; Mexico's 15 looks low (the staff lists have 17).
+- `python3 -I scripts/build-rollcall.py` -> `web/data/roll-call.json`: each country with a number and the map pieces it
+  covers (United Kingdom = England 144 + Scotland 3 + Wales 1; China = CHN+HKG+MAC; St. Maarten = SXM+MAF; occupied
+  Ukraine, shown as Russia's, kept out of Ukraine's 143; Crimea and the Canary Islands have no piece), and `subs`, the
+  sub-shetachim drawn as whole countries (Luxembourg 1, Slovenia 1).
+- web/index.html, `shluchimInPieces`: any card covering all of a roll-call country's pieces takes its number; the rest
+  (and "multiple" countries) are counted from the staff lists as before. So a shetach of several countries adds them
+  (owner: "Luxembourg and Belgium being together, but also for the sub-territory separately for Luxembourg"): Belgium
+  21, Italy 47 (with Slovenia and Malta), Russia 245 (230 + occupied Ukraine's staff lists), Israel 1,608, France 465
+  (+ Monaco), US 2,563 and Canada 328 on the whole-country cards (states off); a US state or a US/Canadian shetach keeps
+  its staff-list count. 29 shetachim changed. Sub-shetach cards: `subCounts` takes `subs`.
+- Dec 8, done: the roll call's years established against our founding years (`work/founding-years/rollcall/apply.py`,
+  owner: "if there's only one place in that country, logically apply it that's when it started"). Each entry touched
+  has a note starting "Kinus 5787 roll call:".
+  - **Applied, MEDIUM, how `list`:** 9 first centers that had no year. Armenia (Yerevan) 1992, Cambodia 2009, South
+    Korea 2008, Turkey (the Istanbul dot) 2001, Zambia 2022, the Bahamas 2017, the Virgin Islands 2005, Puerto Rico
+    (Carolina, the first of its three) 1999, and Poland (Warsaw, the national center) 2005. The chabad.org listing dates
+    agree where there is one.
+  - **Agree, note only:** 30 countries whose first year is the roll call's, e.g. Finland, Ireland, Luxembourg, Malta,
+    Morocco, Uruguay. Mauritius's one listing went from low to medium.
+  - **Conflict, note only, our year kept:** Slovenia (2026 vs 2003, maybe coverage from Trieste), Italy (1959 vs 1958),
+    Switzerland (1989 vs 1982), Georgia (1987 vs 1988), Nepal (2000 vs 1999), Singapore (1995 vs 1994), Taiwan (2011
+    high vs 2007), Thailand (1995 high vs 1993), the UAE (2015 vs 2020), Venezuela (1975 high vs 1976), Panama (1986
+    high vs 1994).
+  - **Left open:**
+    - Albania: the roll call says 2026, but the extra dot's own sources have a Chabad house in Tirana by May 2025, so no
+      year was applied.
+    - Martinique (1112440, coded FRA): the roll call says 2024, but the listing went up on 2 Feb 2010.
+    - India: the roll call says 2001; Mumbai (118651) has no entry, and our only Indian year is Bengaluru's 2022.
+    - Laos (2006) and Myanmar (2018) have no listing at all.
+    - US, Canada, Israel, England and Australia were not checked: they have too many centers for one year to say much.
 
 ## ▶ Dec 8: what LOW means (owner's rule) and the Dec 7 "earlier couple" lows checked
 - **Owner, Dec 8: "Low is meant for, it's probably right, but it's just low confidence. So it has to stay out of low if

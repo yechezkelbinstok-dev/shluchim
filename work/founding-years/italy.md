@@ -49,6 +49,9 @@ sub-shetach, done). Before: 1 HIGH (Piazza Bologna), 14 medium and 4 low, all fr
 - **For the owner:** Rabbi Yaakov Gansburg settled in Milan before 1950 at the Previous Rebbe's instruction. He was the
   community's shochet, called "the first emissary in the country", and is undated. Milan is kept at 1958.
 
+- The Kinus 5787 roll call (added upstream the same day) says Italy was 'established 1958', which agrees with the Milan
+  fix.
+
 ## Still open
 - Tuscany 2012, Garda 2015, Porta Romana 2018, Parioli 2021: only the Rebbe's Impact so far.
 - The six fallbacks (2023-2026 listings), Como's "newly opened" forum thread, and the Beth Halevi synagogue's own start.

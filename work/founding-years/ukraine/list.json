@@ -1,0 +1,914 @@
+[
+{
+"id": "117953",
+"name": "Chabad of Dnipro",
+"city": "Dnepr",
+"type": "Chabad House",
+"shetach": "ukraine",
+"listed": "2004-07-22"
+},
+{
+"id": "118877",
+"name": "Children's Organization Tzivos Hashem",
+"city": "Dnepr",
+"type": "Tzivos Hashem Chapter",
+"shetach": "ukraine",
+"listed": "2004-07-22"
+},
+{
+"id": "118878",
+"name": "Boarding House for Girls",
+"city": "Dnepr",
+"type": "Orphanage",
+"shetach": "ukraine",
+"listed": "2004-07-22"
+},
+{
+"id": "118882",
+"name": "Boarding House for Boys",
+"city": "Dnepr",
+"type": "Orphanage",
+"shetach": "ukraine",
+"listed": "2004-07-22"
+},
+{
+"id": "118883",
+"name": "Yeshiva Gdola Nachlas Levi",
+"city": "Dnepr",
+"type": "Yeshivah Gedolah",
+"shetach": "ukraine",
+"listed": "2004-07-22"
+},
+{
+"id": "119605",
+"name": "Women's Pedagogical College Beit Chana",
+"city": "Dnepr",
+"type": "Teachers' Seminary",
+"shetach": "ukraine",
+"listed": "2004-07-22"
+},
+{
+"id": "119607",
+"name": "Jewish Community of Dnipro",
+"city": "Dnepr",
+"type": "Synagogue",
+"shetach": "ukraine",
+"listed": "2004-07-22"
+},
+{
+"id": "249574",
+"name": "Federation of Jewish Communities of Ukraine",
+"city": "Dnepr",
+"type": null,
+"shetach": "ukraine",
+"listed": "2005-01-06"
+},
+{
+"id": "816033",
+"name": "Mikvah for Women",
+"city": "Dnepr",
+"type": "Mikveh",
+"shetach": "ukraine",
+"listed": "2009-01-26"
+},
+{
+"id": "2352697",
+"name": "Mikvah for Men",
+"city": "Dnepr",
+"type": "Mikveh (for men)",
+"shetach": "ukraine",
+"listed": "2013-10-11"
+},
+{
+"id": "2352717",
+"name": "Museum «Jewish Memory and Holocaust in Ukraine»",
+"city": "Dnepr",
+"type": "Adult Education",
+"shetach": "ukraine",
+"listed": "2013-10-11"
+},
+{
+"id": "7125662",
+"name": "Menorah Community",
+"city": "Dnepr",
+"type": "Kollel",
+"shetach": "ukraine",
+"listed": "2025-12-25"
+},
+{
+"id": "117885",
+"name": "Jewish Community of Odessa",
+"city": "Odessa",
+"type": "Jewish Community Center",
+"shetach": "ukraine",
+"listed": "2004-07-22"
+},
+{
+"id": "119883",
+"name": "Kindergarten Ohr Avner",
+"city": "Odessa",
+"type": "Day School",
+"shetach": "ukraine",
+"listed": "2004-07-22"
+},
+{
+"id": "251535",
+"name": "Jewish Library",
+"city": "Odessa",
+"type": "Library",
+"shetach": "ukraine",
+"listed": "2005-01-06"
+},
+{
+"id": "251540",
+"name": "Soup Kitchen Chasdei Menachem",
+"city": "Odessa",
+"type": "Soup Kitchen",
+"shetach": "ukraine",
+"listed": "2005-01-06"
+},
+{
+"id": "251541",
+"name": "Summer Camp Gan Israel",
+"city": "Odessa",
+"type": "Overnight Camp",
+"shetach": "ukraine",
+"listed": "2005-01-06"
+},
+{
+"id": "251542",
+"name": "TV Program Chabad",
+"city": "Odessa",
+"type": "TV / Radio Programs",
+"shetach": "ukraine",
+"listed": "2005-01-06"
+},
+{
+"id": "3423075",
+"name": "Mishpacha Orphanage",
+"city": "Odessa",
+"type": "Orphanage",
+"shetach": "ukraine",
+"listed": "2016-09-05"
+},
+{
+"id": "5358211",
+"name": "Jewish Chabad Center on Fountain",
+"city": "Odessa",
+"type": null,
+"shetach": "ukraine",
+"listed": "2022-11-07"
+},
+{
+"id": "118455",
+"name": "Jewish Community of Lugansk",
+"city": "Lugansk",
+"type": "Jewish Community Center",
+"shetach": "russia",
+"listed": "2004-07-22"
+},
+{
+"id": "249645",
+"name": "World of Jewish Woman Magazine",
+"city": "Lugansk",
+"type": "Publications",
+"shetach": "russia",
+"listed": "2005-01-06"
+},
+{
+"id": "249647",
+"name": "Jewish Day School Beit Menachem - Or Avner Chabad",
+"city": "Lugansk",
+"type": "Day School",
+"shetach": "russia",
+"listed": "2005-01-06"
+},
+{
+"id": "251522",
+"name": "Summer Camp Gan Isroel",
+"city": "Lugansk",
+"type": "Overnight Camp",
+"shetach": "russia",
+"listed": "2005-01-06"
+},
+{
+"id": "251623",
+"name": "Orphanage",
+"city": "Lugansk",
+"type": "Orphanage",
+"shetach": "russia",
+"listed": "2005-01-06"
+},
+{
+"id": "251634",
+"name": "Kindergarten",
+"city": "Lugansk",
+"type": "Preschool",
+"shetach": "russia",
+"listed": "2005-01-06"
+},
+{
+"id": "249724",
+"name": "Charity Center Ezras Menachem",
+"city": "Zaporozhye",
+"type": "Charitable Foundation",
+"shetach": "ukraine",
+"listed": "2005-01-06"
+},
+{
+"id": "249726",
+"name": "Jewish Day School",
+"city": "Zaporozhye",
+"type": "Day School",
+"shetach": "ukraine",
+"listed": "2005-01-06"
+},
+{
+"id": "251553",
+"name": "Kindergarten",
+"city": "Zaporozhye",
+"type": "Preschool",
+"shetach": "ukraine",
+"listed": "2005-01-06"
+},
+{
+"id": "251554",
+"name": "Soup Kitchen",
+"city": "Zaporozhye",
+"type": "Soup Kitchen",
+"shetach": "ukraine",
+"listed": "2005-01-06"
+},
+{
+"id": "251555",
+"name": "Women's Club",
+"city": "Zaporozhye",
+"type": "Women's Group",
+"shetach": "ukraine",
+"listed": "2005-01-06"
+},
+{
+"id": "251726",
+"name": "Mikvah",
+"city": "Zaporozhye",
+"type": "Mikveh",
+"shetach": "ukraine",
+"listed": "2005-01-06"
+},
+{
+"id": "117987",
+"name": "The Jewish Community of Kherson - Chabad",
+"city": "Kherson",
+"type": "Chabad House",
+"shetach": "ukraine",
+"listed": "2004-07-22"
+},
+{
+"id": "119220",
+"name": "Ohr Avner High School",
+"city": "Kherson",
+"type": "High School - Boys",
+"shetach": "ukraine",
+"listed": "2004-07-22"
+},
+{
+"id": "119296",
+"name": "Ohr Avner Chabad Jewish Kindergarten Ohr Chana",
+"city": "Kherson",
+"type": "Preschool",
+"shetach": "ukraine",
+"listed": "2004-07-22"
+},
+{
+"id": "119602",
+"name": "Ohr Avner Chabad Jewish Day School Ohr Menachem",
+"city": "Kherson",
+"type": "Chabad House",
+"shetach": "ukraine",
+"listed": "2004-07-22"
+},
+{
+"id": "221062",
+"name": "Chabad Lubavitch Cherkassy",
+"city": "Cherkassy",
+"type": "Jewish Community Center",
+"shetach": "ukraine",
+"listed": "2004-11-11"
+},
+{
+"id": "249764",
+"name": "Ohr Avner Chabad Jewish Day School",
+"city": "Cherkassy",
+"type": "Day School",
+"shetach": "ukraine",
+"listed": "2005-01-06"
+},
+{
+"id": "251459",
+"name": "Kindergarten",
+"city": "Cherkassy",
+"type": "Preschool",
+"shetach": "ukraine",
+"listed": "2005-01-06"
+},
+{
+"id": "770872",
+"name": "Mikvah Rama",
+"city": "Cherkassy",
+"type": "Mikveh",
+"shetach": "ukraine",
+"listed": "2008-11-26"
+},
+{
+"id": "117995",
+"name": "Jewish Community of Zhitomir",
+"city": "Zhitomir",
+"type": "Chabad House",
+"shetach": "ukraine",
+"listed": "2004-07-22"
+},
+{
+"id": "375584",
+"name": "Chabad-Lubavitch of Small Communities",
+"city": "Zhitomir",
+"type": "Russian Jewry Center",
+"shetach": "ukraine",
+"listed": "2006-04-04"
+},
+{
+"id": "6373086",
+"name": "Alumim Children Center",
+"city": "Zhitomir",
+"type": null,
+"shetach": "ukraine",
+"listed": "2024-03-21"
+},
+{
+"id": "118266",
+"name": "Chabad Lubavitch of Donetsk",
+"city": "Donetsk",
+"type": "Chabad House",
+"shetach": "russia",
+"listed": "2004-07-22"
+},
+{
+"id": "118700",
+"name": "Kindergarten Gan Menachem",
+"city": "Donetsk",
+"type": "Preschool",
+"shetach": "russia",
+"listed": "2004-07-22"
+},
+{
+"id": "118701",
+"name": "Jewish Day School Ohr-Menahem",
+"city": "Donetsk",
+"type": "Day School",
+"shetach": "russia",
+"listed": "2004-07-22"
+},
+{
+"id": "249596",
+"name": "Jewish Day School Ohr Avner",
+"city": "Izmail",
+"type": "Day School",
+"shetach": "ukraine",
+"listed": "2005-01-06"
+},
+{
+"id": "249597",
+"name": "Jewish Community of Izmail",
+"city": "Izmail",
+"type": "Synagogue",
+"shetach": "ukraine",
+"listed": "2005-01-06"
+},
+{
+"id": "251630",
+"name": "Kindergarten",
+"city": "Izmail",
+"type": "Preschool",
+"shetach": "ukraine",
+"listed": "2005-01-06"
+},
+{
+"id": "249614",
+"name": "Chief Rabbinate of Ukraine",
+"city": "Kiev",
+"type": "Rabbinic Council",
+"shetach": "ukraine",
+"listed": "2005-01-06"
+},
+{
+"id": "249615",
+"name": "Jewish Day School Or-Avner",
+"city": "Kiev",
+"type": "Day School",
+"shetach": "ukraine",
+"listed": "2005-01-06"
+},
+{
+"id": "251719",
+"name": "Jewish Kindergarten Perlina",
+"city": "Kiev",
+"type": "Preschool",
+"shetach": "ukraine",
+"listed": "2005-01-06"
+},
+{
+"id": "118637",
+"name": "Jewish Community of Dneprodzerzhinsk",
+"city": "Dneprodzerzhinsk",
+"type": "Chabad House",
+"shetach": "ukraine",
+"listed": "2004-07-22"
+},
+{
+"id": "249572",
+"name": "Jewish Day School Ohr Avner",
+"city": "Dneprodzerzhinsk",
+"type": "Day School",
+"shetach": "ukraine",
+"listed": "2005-01-06"
+},
+{
+"id": "118638",
+"name": "Jewish Community of Poltava",
+"city": "Poltava",
+"type": "Jewish Community Center",
+"shetach": "ukraine",
+"listed": "2004-07-22"
+},
+{
+"id": "249763",
+"name": "Ohr Avner Day School",
+"city": "Poltava",
+"type": "Day School",
+"shetach": "ukraine",
+"listed": "2005-01-06"
+},
+{
+"id": "119604",
+"name": "Ohr Avner Levi-Yitzhak Shneerson Day School",
+"city": "Dnepr",
+"type": "Day School",
+"shetach": "ukraine",
+"listed": "2004-07-22"
+},
+{
+"id": "250838",
+"name": "Pirchei Ukraina Boys Choir",
+"city": "Dnepr",
+"type": null,
+"shetach": "ukraine",
+"listed": "2005-01-06"
+},
+{
+"id": "164454",
+"name": "Jewish Community of Chernovtzy",
+"city": "Chernovtsy",
+"type": "Synagogue",
+"shetach": "ukraine",
+"listed": "2004-08-25"
+},
+{
+"id": "249566",
+"name": "Jewish Day School Ohr Avner",
+"city": "Chernovtsy",
+"type": "Day School",
+"shetach": "ukraine",
+"listed": "2005-01-06"
+},
+{
+"id": "249617",
+"name": "Jewish Day School Ohr Avner",
+"city": "Kirovograd",
+"type": "Day School",
+"shetach": "ukraine",
+"listed": "2005-01-06"
+},
+{
+"id": "251631",
+"name": "Kinderdarten",
+"city": "Kirovograd",
+"type": "Preschool",
+"shetach": "ukraine",
+"listed": "2005-01-06"
+},
+{
+"id": "249686",
+"name": "Jewish Community of Sevastopol",
+"city": "Sevastopol",
+"type": "Jewish Community Center",
+"shetach": "russia",
+"listed": "2005-01-06"
+},
+{
+"id": "251548",
+"name": "Charity Center Hesed Shachar",
+"city": "Sevastopol",
+"type": "Charitable Foundation",
+"shetach": "russia",
+"listed": "2005-01-06"
+},
+{
+"id": "250826",
+"name": "Soup Kitchen",
+"city": "Kharkov",
+"type": "Soup Kitchen",
+"shetach": "ukraine",
+"listed": "2005-01-06"
+},
+{
+"id": "251504",
+"name": "Machon",
+"city": "Kharkov",
+"type": "Yeshivah for Beginners - Women",
+"shetach": "ukraine",
+"listed": "2005-01-06"
+},
+{
+"id": "117888",
+"name": "Kharkov Jewish Community",
+"city": "Kharkov",
+"type": "Synagogue",
+"shetach": "ukraine",
+"listed": "2004-07-22"
+},
+{
+"id": "117952",
+"name": "Chabad-Lubavitch of Kyiv",
+"city": "Kiev",
+"type": "Chabad House",
+"shetach": "ukraine",
+"listed": "2004-07-22"
+},
+{
+"id": "117994",
+"name": "Jewish Community of Nikolayev",
+"city": "Nikolayev",
+"type": "Jewish Community Center",
+"shetach": "ukraine",
+"listed": "2004-07-22"
+},
+{
+"id": "118299",
+"name": "Jewish Community of Zaporozhye",
+"city": "Zaporozhye",
+"type": "Synagogue",
+"shetach": "ukraine",
+"listed": "2004-07-22"
+},
+{
+"id": "118460",
+"name": "Jewish Community of Kremenchug",
+"city": "Kremenchug",
+"type": "Chabad House",
+"shetach": "ukraine",
+"listed": "2004-07-22"
+},
+{
+"id": "118497",
+"name": "Jewish Community of Berdichev",
+"city": "Berdichev",
+"type": "Synagogue",
+"shetach": "ukraine",
+"listed": "2004-07-22"
+},
+{
+"id": "118549",
+"name": "Jewish Community of Khmelnytskyi",
+"city": "Proskurov",
+"type": "Synagogue",
+"shetach": "ukraine",
+"listed": "2004-07-22"
+},
+{
+"id": "118694",
+"name": "Jewish Community of Donetsk",
+"city": "Donetsk",
+"type": "Synagogue",
+"shetach": "ukraine",
+"listed": "2004-07-22"
+},
+{
+"id": "118880",
+"name": "Kindergarten Ilana",
+"city": "Dnepr",
+"type": "Preschool",
+"shetach": "ukraine",
+"listed": "2004-07-22"
+},
+{
+"id": "119599",
+"name": "Ohr Avner Chabad Jewish High School",
+"city": "Kharkov",
+"type": "High School - Boys",
+"shetach": "ukraine",
+"listed": "2004-07-22"
+},
+{
+"id": "119608",
+"name": "Simcha School",
+"city": "Kiev",
+"type": "Jewish Community Center",
+"shetach": "ukraine",
+"listed": "2004-07-22"
+},
+{
+"id": "119611",
+"name": "Kindergarten Chaya Mushka",
+"city": "Nikolayev",
+"type": "Preschool",
+"shetach": "ukraine",
+"listed": "2004-07-22"
+},
+{
+"id": "119612",
+"name": "Jewish Day School Ohr Menachem",
+"city": "Nikolayev",
+"type": "Day School",
+"shetach": "ukraine",
+"listed": "2004-07-22"
+},
+{
+"id": "119888",
+"name": "Yeshiva Ktana",
+"city": "Kharkov",
+"type": "Yeshivah Ketanah/Mesivtah",
+"shetach": "ukraine",
+"listed": "2004-07-22"
+},
+{
+"id": "157824",
+"name": "Educational Center",
+"city": "Zhitomir",
+"type": "Vocational School",
+"shetach": "ukraine",
+"listed": "2004-08-02"
+},
+{
+"id": "157826",
+"name": "Machon ‘Chaya Mushka’ College",
+"city": "Zhitomir",
+"type": "High School - Girls",
+"shetach": "ukraine",
+"listed": "2004-08-02"
+},
+{
+"id": "221084",
+"name": "Jewish Community of Pervomaisk",
+"city": "Pervomaisk",
+"type": "Chabad House",
+"shetach": "ukraine",
+"listed": "2004-11-11"
+},
+{
+"id": "237965",
+"name": "Jewish Community of Makeevka",
+"city": "Makeevka",
+"type": "Jewish Community Center",
+"shetach": "russia",
+"listed": "2004-12-06"
+},
+{
+"id": "249329",
+"name": "Ohr Avner Chabad Jewish Elementary School",
+"city": "Kharkov",
+"type": "Day School",
+"shetach": "ukraine",
+"listed": "2005-01-06"
+},
+{
+"id": "249347",
+"name": "Charity Center Hesed Menachem",
+"city": "Dnepr",
+"type": "Charitable Foundation",
+"shetach": "ukraine",
+"listed": "2005-01-06"
+},
+{
+"id": "249549",
+"name": "Jewish Community of Belaya Tserkov",
+"city": "Belaya Tserkov",
+"type": "Synagogue",
+"shetach": "ukraine",
+"listed": "2005-01-06"
+},
+{
+"id": "249551",
+"name": "Kindergarden",
+"city": "Belgorod-Dnestrovsky",
+"type": "Preschool",
+"shetach": "ukraine",
+"listed": "2005-01-06"
+},
+{
+"id": "249552",
+"name": "Jewish Community of Belgorod-Dnestrovsky",
+"city": "Belgorod-Dnestrovsky",
+"type": "Synagogue",
+"shetach": "ukraine",
+"listed": "2005-01-06"
+},
+{
+"id": "249565",
+"name": "Jewish Community of Chernigov",
+"city": "Chernigov",
+"type": "Synagogue",
+"shetach": "ukraine",
+"listed": "2005-01-06"
+},
+{
+"id": "249594",
+"name": "Jewish Community of Ivano-Frankovsk",
+"city": "Ivano-Frankovsk",
+"type": "Synagogue",
+"shetach": "ukraine",
+"listed": "2005-01-06"
+},
+{
+"id": "249618",
+"name": "Jewish Community of Kirovograd",
+"city": "Kirovograd",
+"type": "Synagogue",
+"shetach": "ukraine",
+"listed": "2005-01-06"
+},
+{
+"id": "249625",
+"name": "Jewish Community of Korosten",
+"city": "Korosten",
+"type": "Synagogue",
+"shetach": "ukraine",
+"listed": "2005-01-06"
+},
+{
+"id": "249634",
+"name": "Charity Center Hesed Chaim",
+"city": "Kremenchug",
+"type": "Charitable Foundation",
+"shetach": "ukraine",
+"listed": "2005-01-06"
+},
+{
+"id": "249636",
+"name": "Jewish Day School Ohalei Menachem Ohr Avner",
+"city": "Kremenchug",
+"type": "Day School",
+"shetach": "ukraine",
+"listed": "2005-01-06"
+},
+{
+"id": "249639",
+"name": "Jewish Community of Krivoy Rog",
+"city": "Krivoy Rog",
+"type": "Synagogue",
+"shetach": "ukraine",
+"listed": "2005-01-06"
+},
+{
+"id": "249653",
+"name": "Jewish Community of Mariupol",
+"city": "Mariupol",
+"type": "Jewish Community Center",
+"shetach": "russia",
+"listed": "2005-01-06"
+},
+{
+"id": "249682",
+"name": "Jewish Community of Rovno",
+"city": "Rovno",
+"type": "Jewish Community Center",
+"shetach": "ukraine",
+"listed": "2005-01-06"
+},
+{
+"id": "249713",
+"name": "Jewish Community of Uzhgorod",
+"city": "Uzhgorod",
+"type": "Jewish Community Center",
+"shetach": "ukraine",
+"listed": "2005-01-06"
+},
+{
+"id": "249716",
+"name": "Jewish Community of Vinnitza",
+"city": "Vinnitza",
+"type": "Chabad House",
+"shetach": "ukraine",
+"listed": "2005-01-06"
+},
+{
+"id": "249758",
+"name": "Jewish Day School",
+"city": "Vinnitza",
+"type": "Day School",
+"shetach": "ukraine",
+"listed": "2005-01-06"
+},
+{
+"id": "249774",
+"name": "Jewish Community of Sumy",
+"city": "Sumy",
+"type": "Synagogue",
+"shetach": "ukraine",
+"listed": "2005-01-06"
+},
+{
+"id": "251538",
+"name": "School-Kindergarten Ohr Avner",
+"city": "Odessa",
+"type": "Day School",
+"shetach": "ukraine",
+"listed": "2005-01-06"
+},
+{
+"id": "251539",
+"name": "School-Kindergarten Ohr Avner Kotovsky",
+"city": "Odessa",
+"type": "Day School",
+"shetach": "ukraine",
+"listed": "2005-01-06"
+},
+{
+"id": "534943",
+"name": "Kindergarten Beit Tzindlicht",
+"city": "Dnepr",
+"type": "Day School",
+"shetach": "ukraine",
+"listed": "2007-07-02"
+},
+{
+"id": "1125565",
+"name": "Or Avner Day School",
+"city": "Zhitomir",
+"type": "Day School",
+"shetach": "ukraine",
+"listed": "2010-02-15"
+},
+{
+"id": "1435020",
+"name": "Mikvah",
+"city": "Krivoy Rog",
+"type": "Mikveh",
+"shetach": "ukraine",
+"listed": "2011-02-21"
+},
+{
+"id": "2122346",
+"name": "Heichel Admur Hazaken",
+"city": "Haditch",
+"type": "Chabad House",
+"shetach": "ukraine",
+"listed": "2013-01-30"
+},
+{
+"id": "3231571",
+"name": "Chabad at Odessa University",
+"city": "Odessa",
+"type": "Campus Chabad House",
+"shetach": "ukraine",
+"listed": "2016-03-29"
+},
+{
+"id": "3816785",
+"name": "Jewish Community of Simferopol",
+"city": "Simferopol",
+"type": "Synagogue",
+"shetach": "russia",
+"listed": "2018-04-23"
+},
+{
+"id": "4647833",
+"name": "Rehabilitation Center for former Inmates",
+"city": "Dnepr",
+"type": "Synagogue",
+"shetach": "ukraine",
+"listed": "2020-02-28"
+},
+{
+"id": "5234260",
+"name": "Chabad of Lviv",
+"city": "Lvov",
+"type": "Chabad House",
+"shetach": "ukraine",
+"listed": "2021-10-11"
+},
+{
+"id": "5263761",
+"name": "Beis Chabad Levy Yitzchok",
+"city": "Dnepr",
+"type": null,
+"shetach": "ukraine",
+"listed": "2021-10-10"
+},
+{
+"id": "5410771",
+"name": "Melitopol Jewish Community",
+"city": "Melitopol",
+"type": null,
+"shetach": "russia",
+"listed": "2022-06-01"
+}
+]

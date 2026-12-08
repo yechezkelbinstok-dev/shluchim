@@ -92,3 +92,18 @@ that way before and are corrected).
 - `ru01.py` builds batches/ru-01.json (run from the repo root against data/founding-years.json *before* the batch is
   merged, or the notes get "Earlier note" doubled). `feor-lines.txt`: every dated paragraph from FEOR's 138 city pages
   and the Moscow page (Dec 8). `feor_text.py` extracts them from saved pages.
+
+## Batch ru-04 (Dec 8): Lechaim's archive (work/founding-years/russia/ru04.py, tools in work/founding-years/lechaim/)
+- **Lechaim** (FJC's monthly; lechaim.ru/ARHIV, issues 83-265, March 1999-May 2014, plain curl, free): its monthly
+  "Новости Федерации еврейских общин", "Возрождение" and "Хроника" pages report openings across the former USSR.
+  `lechaim/fetch.sh <dir>` saves 416 pages (20 MB); `scan.py` pulls 1,038 opening sentences naming our cities
+  (`cities.py`: Russian stems for all 127 FSU cities); `match.py <dir> undated|weak RUS,UKR,...` lists them per listing by
+  kind of place. Moscow is noise (every article mentions it).
+- Entered: Khabarovsk Or Avner school 2000-09-01 HIGH (Lechaim Sept 2000: first bell; the jewish.ru copy alone was
+  not trusted); Novosibirsk lyceum 2001 -> 2000 HIGH (Lechaim Jan 2001: Lazar opened its new building Dec 25 2000;
+  FEOR "since 2000"); St. Petersburg yeshiva (Tomchei Tmimim, "opened nine years ago", Aug 2001) 1992 MEDIUM, was by-2004.
+  Notes: Tula (center opened autumn 2001), Ivanovo (community set up ~2000), Kostroma (Tamarin at Purim 1999),
+  Novosibirsk elementary (keeps 2001).
+- Not a listing of ours but found: Perm's Or Avner school opened Sept 2002 (Lechaim Nov 2002).
+- **Next: the same tool for Ukraine (114 not high, most never researched), Belarus, Moldova, Kazakhstan, Uzbekistan, the
+  Baltics**: `python3 -I work/founding-years/lechaim/match.py <dir> undated UKR`.
