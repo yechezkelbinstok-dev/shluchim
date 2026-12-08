@@ -46425,7 +46425,7 @@
    "how": "list",
    "source": "https://therebbesimpact.com/",
    "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad Viale Libia' gives 2004 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad Viale Libia' gives 2004 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. Checked Dec 8 (it-01): Chabad Piazza Bologna's history of Chabad in Rome (https://chabadpbrome.com/about/) (read Dec 8, the quote checked on the page): Rabbi Ronnie Canarutto 'became the Rabbi of a synagogue in the Viale Libia area' in the 2000s. Chabadpedia: ordained in 2001, then a year of kollel in Paris; first rabbi of the via Garfagnana synagogue, and about 2010 of the new via Tripolitania synagogue (Viale Libia area). Consistent with 2004; left MEDIUM.",
    "people": []
   },
   "5418539": {
@@ -46436,7 +46436,7 @@
    "how": "list",
    "source": "https://therebbesimpact.com/",
    "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Shliach / Emissary' record (the director and his wife) 'Zalmen Shimon & Golda Springer' gives 2021 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Shliach / Emissary' record (the director and his wife) 'Zalmen Shimon & Golda Springer' gives 2021 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. Checked Dec 8 (it-01): Chabad Piazza Bologna's history of Chabad in Rome (https://chabadpbrome.com/about/) (read Dec 8, the quote checked on the page): 'In recent years also Rabbi Zalmen and Mrs. Springer joined the team of Chabad in Rome as Rabbi of the synagogue in the Parioli area', with no year. Left MEDIUM.",
    "people": []
   },
   "249280": {
@@ -47083,22 +47083,42 @@
    "city": "Milan",
    "shetach": "italy",
    "year": 1988,
-   "how": "list",
-   "source": "https://therebbesimpact.com/",
-   "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Beit Chabad Milan' gives 1988 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
-   "people": []
+   "how": "stated",
+   "source": "https://www.chabad.it/about",
+   "confidence": "high",
+   "note": "Chabad Italy's own history page (https://www.chabad.it/about, the site of Merkos L'Inyonei Chinuch Italia, Chabad's national body in Italy) (read Dec 8, the quote checked on the page): 'Nel 1983, fu il turno di Rav Shaikevitz ... Alla morte di Rebbetzin Chaya Mushka Schneerson [Feb 1988] ... fondò Beit Chabad Milano in via Luigi Soderini.' Chabadpedia (the Chabad wiki encyclopedia), the article on Rabbi Chaim Moshe Mordechai Shaikevitz: the couple began work in 5744 (1983-84), 'שהתמסדה באופן מלא בשנת תשמ\"ח עם הקמת הבית חב\"ד המרכזי בעיר' (made fully formal in 5748 with the founding of the central Beit Chabad, dedicated to Rebbetzin Chaya Mushka). The Rebbe's Impact also gives 1988. Was 1988 medium. Earlier note: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Beit Chabad Milan' gives 1988 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "people": [
+    {
+     "name": "Rabbi Moshe Shaikevitz",
+     "role": "founder",
+     "from": "1988"
+    }
+   ],
+   "hebrewYear": 5748
   },
   "117862": {
    "name": "Merkos L'inyonei Chinuch - 770",
    "city": "Milan",
    "shetach": "italy",
-   "year": 1959,
-   "how": "list",
-   "source": "https://therebbesimpact.com/",
-   "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Merkos L'inyonei Chinuch - 770' gives 1959 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
-   "people": []
+   "year": 1958,
+   "how": "stated",
+   "source": "https://www.chabad.org/news/article_cdo/aid/5045087",
+   "confidence": "high",
+   "note": "Chabad.org News, Rabbi Gershon Mendel Garelik's obituary, Feb 2021 (https://www.chabad.org/news/article_cdo/aid/5045087) (read Dec 8 through Firecrawl, the quote checked on the page): the Rebbe 'sent them to establish and direct Chabad-Lubavitch of Milan in December of 1958' and 'On Dec. 1, that year corresponding to the 19th of Kislev, ... the Gareliks arrived in Milan to begin their work.' The Merkos school's history page (scuoladelmerkos.it/la-storia) and Chabad Italy's own history agree: the first shluchim came 'nel dicembre del 1958'. Chabadpedia: he left New York on 11 Kislev 5719. The Rebbe's Impact had 1959, a year late. Earlier still, Rabbi Yaakov Gansburg, a shochet, settled in Milan at the Previous Rebbe's instruction after 1946 (before 1950) and is called 'the first emissary of our Rebbes in the country' (Chabadpedia, Chabad Italy), but he served as the community's shochet and no source dates him; 1958 is when Chabad of Milan itself was set up. Was 1959 medium. Earlier note: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Merkos L'inyonei Chinuch - 770' gives 1959 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "people": [
+    {
+     "name": "Rabbi Gershon Mendel Garelik",
+     "role": "founder",
+     "from": "1958"
+    },
+    {
+     "name": "Bassie Garelik",
+     "role": "founder",
+     "from": "1958"
+    }
+   ],
+   "date": "1958-12-01",
+   "hebrewYear": 5719
   },
   "117863": {
    "name": "Chabad Lubavitch di Monteverde",
@@ -47108,7 +47128,7 @@
    "how": "list",
    "source": "https://therebbesimpact.com/",
    "confidence": "low",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Shliach / Emissary' record (the director and his wife) 'Shalom & Chana Hazan' gives 2003 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. LOW (Dec 7): its records also have an earlier couple of the same surname there, 'Yitzchok & Sarah Hazan' (1976): this site's years are often when the present couple came rather than the start (checked on 934 centers with a sourced year: off by two years or more 9% where the founders still run it, 33% where a successor does), so this year may be the present couple's.",
+   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Shliach / Emissary' record (the director and his wife) 'Shalom & Chana Hazan' gives 2003 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. LOW (Dec 7): its records also have an earlier couple of the same surname there, 'Yitzchok & Sarah Hazan' (1976): this site's years are often when the present couple came rather than the start (checked on 934 centers with a sourced year: off by two years or more 9% where the founders still run it, 33% where a successor does), so this year may be the present couple's. Checked Dec 8 (it-01): Chabad Piazza Bologna's history of Chabad in Rome (https://chabadpbrome.com/about/) (read Dec 8, the quote checked on the page): 'In the 2000s, Rabbi Shalom and Mrs. Hazan founded Chabad Monteverde with a synagogue'. Chabad Italy's Italian page says 'Nel 2000' for both Monteverde and Canarutto's house, probably a rendering of 'in the 2000s'. Neither gives a year; left LOW.",
    "people": []
   },
   "117868": {
@@ -48334,7 +48354,7 @@
    "how": "list",
    "source": "https://therebbesimpact.com/",
    "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad of Venice' gives 1991 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad of Venice' gives 1991 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. Checked Dec 8 (it-01): Patrick Comerford's blog, Nov 2021 (patrickcomerford.com/2021/11/the-beit-chabad-stands-beside.html) (read Dec 8, the quote checked on the page): 'The Chabad of Venice is celebrating 30 years'; its own site (jewishvenice.org/chabad-of-venice) speaks of 'the past 30 years'; Chabad Italy's history: 'Nei primi anni ’90, si stabilirono a Venezia Rav Rami Banin e la Rebbetyzin Banin per fondare il Beit Chabad di Venezia' (in the early 1990s). These agree with 1991, but the same page also says Rabbi Avrohom Hazan 'nel 1995 fondò il Beit Chabad nel Ghetto di Venezia' (probably the Ghetto premises). Round anniversaries only; left MEDIUM.",
    "people": []
   },
   "118213": {
@@ -48439,7 +48459,7 @@
    "how": "list",
    "source": "https://therebbesimpact.com/",
    "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Beit Hatalmud - Heichal Menachem' gives 1997 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Beit Hatalmud - Heichal Menachem' gives 1997 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. Checked Dec 8 (it-01): Chabad Italy's history (chabad.it/about) says Rabbi Moshe Shaikevitz also 'Fondò inoltre una Yeshiva locale', and Chabadpedia lists the yeshiva and 'בית התלמוד' among his institutions, with no year. Left MEDIUM.",
    "people": []
   },
   "118257": {
@@ -48902,7 +48922,7 @@
    "how": "list",
    "source": "https://therebbesimpact.com/",
    "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad of Trieste and Slovenjia' gives 1991 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad of Trieste and Slovenjia' gives 1991 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. Checked Dec 8 (it-01): Chabad Italy's own history page (https://www.chabad.it/about, the site of Merkos L'Inyonei Chinuch Italia, Chabad's national body in Italy) (read Dec 8, the quote checked on the page): Rabbi Ariel Haddad 'fu nominato Shliach per Chabad Trieste dal Rebbe Menachem Mendel Schneerson' (named by the Rebbe, so by 1994) and became chief rabbi of Slovenia's Jewish community in 2003. No year for Trieste; left MEDIUM.",
    "people": []
   },
   "118458": {
@@ -49031,11 +49051,17 @@
    "city": "Milan",
    "shetach": "italy",
    "year": 1994,
-   "how": "list",
-   "source": "https://therebbesimpact.com/",
-   "confidence": "low",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Beit Menachem' gives 1994 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. LOW (Dec 7): its records also have an earlier couple of the same surname there, 'Avrohom & Rivkah Leah Hazan' (1979): this site's years are often when the present couple came rather than the start (checked on 934 centers with a sourced year: off by two years or more 9% where the founders still run it, 33% where a successor does), so this year may be the present couple's.",
-   "people": []
+   "how": "stated",
+   "source": "https://www.chabad.it/about",
+   "confidence": "high",
+   "note": "Chabad Italy's own history page (https://www.chabad.it/about, the site of Merkos L'Inyonei Chinuch Italia, Chabad's national body in Italy) (read Dec 8, the quote checked on the page): Rabbi Avrohom Hazan 'nel 1994 aprì il centro Beith Menachem' (opened the Beit Menachem center in 1994). The Rebbe's Impact also gives 1994. Was 1994 low. Earlier note: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Beit Menachem' gives 1994 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. LOW (Dec 7): its records also have an earlier couple of the same surname there, 'Avrohom & Rivkah Leah Hazan' (1979): this site's years are often when the present couple came rather than the start (checked on 934 centers with a sourced year: off by two years or more 9% where the founders still run it, 33% where a successor does), so this year may be the present couple's.",
+   "people": [
+    {
+     "name": "Rabbi Avrohom Hazan",
+     "role": "founder",
+     "from": "1994"
+    }
+   ]
   },
   "118523": {
    "name": "Chabad of Oxford",
@@ -49312,12 +49338,18 @@
    "name": "Chabad Central Station - Sinagoga E. Modena",
    "city": "Milan",
    "shetach": "italy",
-   "year": 2004,
-   "how": "list",
-   "source": "https://therebbesimpact.com/",
-   "confidence": "low",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Shliach / Emissary' record (the director and his wife) 'Mendy & Channa Kaplan' gives 2004 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. LOW (Dec 7): its records also have an earlier couple of the same surname there, 'Avrohom & Rivkah Leah Hazan' (1979): this site's years are often when the present couple came rather than the start (checked on 934 centers with a sourced year: off by two years or more 9% where the founders still run it, 33% where a successor does), so this year may be the present couple's.",
-   "people": []
+   "year": 1980,
+   "how": "stated",
+   "source": "https://www.chabad.it/about",
+   "confidence": "high",
+   "note": "Chabad Italy's own history page (https://www.chabad.it/about, the site of Merkos L'Inyonei Chinuch Italia, Chabad's national body in Italy) (read Dec 8, the quote checked on the page): Rabbi Avrohom Hazan 'assunse la direzione dell'Organizzazione Giovanile Lubavitch nel 1980 e nello stesso anno fondò il centro Enzo Modena' (took over Lubavitch Youth in 1980 and the same year founded the Enzo Modena center). The Rebbe's Impact had 2004, which is wrong. Was 2004 low. Earlier note: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Shliach / Emissary' record (the director and his wife) 'Mendy & Channa Kaplan' gives 2004 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. LOW (Dec 7): its records also have an earlier couple of the same surname there, 'Avrohom & Rivkah Leah Hazan' (1979): this site's years are often when the present couple came rather than the start (checked on 934 centers with a sourced year: off by two years or more 9% where the founders still run it, 33% where a successor does), so this year may be the present couple's.",
+   "people": [
+    {
+     "name": "Rabbi Avrohom Hazan",
+     "role": "founder",
+     "from": "1980"
+    }
+   ]
   },
   "118994": {
    "name": "Beth Loubavitch Menahem Mendel",
@@ -49499,7 +49531,7 @@
    "how": "list",
    "source": "https://therebbesimpact.com/",
    "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Merkos L'Inyonei Chinuch - Schools Dept.' gives 1959 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Merkos L'Inyonei Chinuch - Schools Dept.' gives 1959 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. Checked Dec 8 (it-01): The Scuola del Merkos's history page (scuoladelmerkos.it/la-storia) (read Dec 8, the quote checked on the page) says the school was born 'alla fine degli anni ’50', from Bassie Garelik's preschool (the Gareliks came Dec 1958). That agrees with 1959; left MEDIUM.",
    "people": []
   },
   "119561": {
@@ -49993,11 +50025,17 @@
    "city": "Milan",
    "shetach": "italy",
    "year": 1994,
-   "how": "list",
-   "source": "https://therebbesimpact.com/",
-   "confidence": "low",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Mamash Edizioni Ebraiche - Lubavitch Publishing House' gives 1994 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. LOW (Dec 7): its records also have an earlier couple of the same surname there, 'Shlomo & Gittie Bekhor' (1990): this site's years are often when the present couple came rather than the start (checked on 934 centers with a sourced year: off by two years or more 9% where the founders still run it, 33% where a successor does), so this year may be the present couple's.",
-   "people": []
+   "how": "stated",
+   "source": "https://www.freeebrei.com/home/gli-editori/editori-specializzati-in-cultura-ebraica/mamash-edizioni-ebraiche",
+   "confidence": "high",
+   "note": "Free Ebrei's publishers' directory, its page on Mamash (read Dec 8, the quote checked on the page): 'Nel 1994 il Centro DLI ... ha deciso di estendere la propria attività pubblicando libri di studio ... Nasce così la casa editrice MAMASH Edizioni Ebraiche' (in 1994 ... so the Mamash publishing house was born). Rabbi Shlomo Bekhor's own bio (mamash.it/biography) has him coming to Italy in 1990 and then founding Mamash. The Rebbe's Impact also gives 1994. Was 1994 low. Earlier note: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Mamash Edizioni Ebraiche - Lubavitch Publishing House' gives 1994 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. LOW (Dec 7): its records also have an earlier couple of the same surname there, 'Shlomo & Gittie Bekhor' (1990): this site's years are often when the present couple came rather than the start (checked on 934 centers with a sourced year: off by two years or more 9% where the founders still run it, 33% where a successor does), so this year may be the present couple's.",
+   "people": [
+    {
+     "name": "Rabbi Shlomo Bekhor",
+     "role": "founder",
+     "from": "1994"
+    }
+   ]
   },
   "279285": {
    "name": "Chabad of Croatia",
@@ -51213,10 +51251,10 @@
    "city": "Milan",
    "shetach": "italy",
    "year": 1966,
-   "how": "list",
+   "how": "stated",
    "source": "https://therebbesimpact.com/",
-   "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Shliach / Emissary' record (the director and his wife) 'Ytzchok & Esther Belinow' gives 1966 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "confidence": "low",
+   "note": "Chabadpedia (the Chabad wiki encyclopedia), the article on Rabbi Yitzchak Belinow: in 5726 (1966) the couple settled in Milan at the Rebbe's instruction and worked in education under Rabbi Garelik; he is the rabbi of the Beit HaLevi synagogue. So 1966 is his arrival in Milan; nothing dates the synagogue itself, which is at Via Soderini 21, the street where Beit Chabad Milan was set up in 1988. LOW until the synagogue is dated. Was 1966 medium. Earlier note: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Shliach / Emissary' record (the director and his wife) 'Ytzchok & Esther Belinow' gives 1966 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
    "people": []
   },
   "640436": {
@@ -51711,12 +51749,18 @@
    "name": "Naar Israel",
    "city": "Milan",
    "shetach": "italy",
-   "year": 1997,
-   "how": "list",
-   "source": "https://therebbesimpact.com/",
-   "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Naar Israel' gives 1997 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
-   "people": []
+   "year": 1996,
+   "how": "stated",
+   "source": "https://www.naarisraelmilancenter.com/",
+   "confidence": "high",
+   "note": "Naar Israel's own site (seen Dec 8 in a Firecrawl search result; the page refuses a plain fetch): 'Founded in 1996 by Rabbi Shalom Elmaleh z\"l, Naar Israel is a Chabad House, Cultural Center and Synagogue ... in Piazza Castello n°5.' The Rebbe's Impact had 1997. Was 1997 medium. Earlier note: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Naar Israel' gives 1997 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "people": [
+    {
+     "name": "Rabbi Shalom Elmaleh",
+     "role": "founder",
+     "from": "1996"
+    }
+   ]
   },
   "842474": {
    "name": "Chabad of Karmei Tsur",
@@ -51770,7 +51814,7 @@
    "how": "stated",
    "source": "http://web.archive.org/web/20160924031300/http://shturem.net:80/index.php?section=news&id=87833",
    "confidence": "high",
-   "note": "Shturem's weekly 'ספר השלוחים און-ליין' (2016, the shluchim's own answers; archived copy, data/sources/shturem-sefer-hashluchim.json), profile of Rabbi Menachem Lazar (רומא - איטליה): 'מתי יצאתם לשליחות? בחג החנוכה, שנת ה'תשס\"ט'. Before: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad Piazza Bologna, Rome' gives 2009 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "note": "Shturem's weekly 'ספר השלוחים און-ליין' (2016, the shluchim's own answers; archived copy, data/sources/shturem-sefer-hashluchim.json), profile of Rabbi Menachem Lazar (רומא - איטליה): 'מתי יצאתם לשליחות? בחג החנוכה, שנת ה'תשס\"ט'. Before: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad Piazza Bologna, Rome' gives 2009 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. Checked Dec 8 (it-01): Chabad Italy's own history page (https://www.chabad.it/about, the site of Merkos L'Inyonei Chinuch Italia, Chabad's national body in Italy) (read Dec 8, the quote checked on the page): Chabad Piazza Bologna was founded 'nel dicembre del 2008, Chanukkà 5769' by Rabbi Menachem and Rivkie Lazar; its own about page says the same. Agrees.",
    "people": [
     {
      "name": "Rabbi Menachem Lazar",
@@ -53074,11 +53118,23 @@
    "city": "Sliema",
    "shetach": "malta",
    "year": 2012,
-   "how": "list",
-   "source": "https://therebbesimpact.com/",
-   "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad of Malta' gives 2012 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
-   "people": []
+   "how": "stated",
+   "source": "https://crownheights.info/shlichus/392264/chabad-on-the-harbor-a-visit-to-malta/",
+   "confidence": "high",
+   "note": "CrownHeights.info, July 8 2013 (read Dec 8, the quote checked on the page): 'The Segals ... moved to Malta in December with their three children. They specifically asked to go to a country in which Chabad did not already have a presence' and 'until the Segals arrived, there was no rabbi'. December 2012; the listing went up Oct 23 2012, just before. The Rebbe's Impact also gives 2012. Was 2012 medium. Earlier note: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad of Malta' gives 2012 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "people": [
+    {
+     "name": "Rabbi Chaim Segal",
+     "role": "founder",
+     "from": "2012"
+    },
+    {
+     "name": "Chaya Mushka Segal",
+     "role": "founder",
+     "from": "2012"
+    }
+   ],
+   "date": "2012-12"
   },
   "2017621": {
    "name": "Chabad Neve Ilan - Yavne",
@@ -56741,12 +56797,23 @@
    "name": "Chabad of Bologna",
    "city": "Bologna",
    "shetach": "italy",
-   "year": 2025,
-   "how": "list",
-   "source": "https://therebbesimpact.com/",
-   "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Shliach / Emissary' record (the director and his wife) 'Levi & Menucha Braun' gives 2025 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
-   "people": []
+   "year": 1975,
+   "how": "stated",
+   "source": "https://crownheights.info/chabad-news/937145/a-new-chapter-for-jewish-life-in-historic-bologna/",
+   "confidence": "high",
+   "note": "CrownHeights.info, Feb 12 2026 (read Dec 8, the quote checked on the page): 'Chabad activities in Bologna began in 1975, when Rabbi [Eliyahu David Bornstein] arrived there to reach Jewish students at the university. Just before Chanukah this year, Rabbi [Levi Braun] moved to the northern Italian city to continue that mission'; a reader's comment: 'They served selflessly for 50 years until appointing The wonderful Rabbi & Mrs Braun.' Chabad Italy's own history page (https://www.chabad.it/about, the site of Merkos L'Inyonei Chinuch Italia, Chabad's national body in Italy) (read Dec 8, the quote checked on the page): 'Nel 1975, arrivò a Bologna Rav Borenstein per aiutare ed avvicinare gli studenti'. Chabadpedia has the Bornsteins opening a Chabad house and kosher restaurant in Bologna near 10 Shevat 5736 (Jan 1976). The community's year is its first Chabad rabbi's (owner's rule), not the Brauns' arrival in Dec 2025, which the Rebbe's Impact gave. Was 2025 medium. Earlier note: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Shliach / Emissary' record (the director and his wife) 'Levi & Menucha Braun' gives 2025 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "people": [
+    {
+     "name": "Rabbi Eliyahu David Bornstein",
+     "role": "founder",
+     "from": "1975"
+    },
+    {
+     "name": "Rabbi Levi Braun",
+     "role": "director",
+     "from": "2025"
+    }
+   ]
   },
   "7106652": {
    "name": "Beth Loubavitch Le Plessis Robinson",
@@ -62136,6 +62203,236 @@
    "note": "No start year found. Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 60 RUS listings put up that day (134 that day in all); 12 of the 16 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category).",
    "listed": "2005-01-06",
    "people": []
+  },
+  "119524": {
+   "name": "Camp Gan Israel",
+   "city": "Milan",
+   "shetach": "italy",
+   "people": [
+    {
+     "name": "Rabbi Gershon Mendel Garelik",
+     "role": "founder",
+     "from": "1958"
+    },
+    {
+     "name": "Bassie Garelik",
+     "role": "founder",
+     "from": "1958"
+    }
+   ],
+   "year": 1959,
+   "confidence": "high",
+   "source": "https://www.chabad.org/news/article_cdo/aid/5045087",
+   "how": "stated",
+   "note": "Chabad.org News, Rabbi Gershon Mendel Garelik's obituary, Feb 2021 (https://www.chabad.org/news/article_cdo/aid/5045087) (read Dec 8 through Firecrawl, the quote checked on the page): 'When she sought to open a Jewish summer camp in the summer of 1959 ... that summer the first Camp Gan Israel in Europe opened its doors' (at a house on Lake Lugano bought by Carlo Zippel; 10 campers). Lubavitch.com's obituary: 'by that summer, they had established a camp'. Chabadpedia: the Rebbe spoke of it at the 13 Tammuz 5719 farbrengen. Since 1976 the camp has been at Villa Bozio in Tuscany.",
+   "date": "1959-07"
+  },
+  "117861": {
+   "name": "Chabad-Lubavitch",
+   "city": "Milan",
+   "shetach": "italy",
+   "people": [
+    {
+     "name": "Rabbi Gershon Mendel Garelik",
+     "role": "founder",
+     "from": "1958"
+    },
+    {
+     "name": "Bassie Garelik",
+     "role": "founder",
+     "from": "1958"
+    }
+   ],
+   "year": 1959,
+   "confidence": "medium",
+   "source": "https://scuoladelmerkos.it/la-storia/",
+   "how": "stated",
+   "note": "The Scuola del Merkos's own history page (read Dec 8, the quote checked on the page): 'La Scuola del Merkos nasce a Milano alla fine degli anni ’50' (the school was born in Milan at the end of the 1950s): Bassie Garelik, who came in Dec 1958, opened a preschool 'prima nel salotto di casa, poi in Via Poerio, prima sede della Scuola del Merkos' (first in her living room, then in Via Poerio). The Rebbe's Impact gives 1959 for the Merkos Schools Dept. (119521). 'End of the 1950s' with a Dec 1958 arrival means 1959, but no source gives the year itself, so MEDIUM."
+  },
+  "1422814": {
+   "name": "Beis Chana Seminary",
+   "city": "Milan",
+   "shetach": "italy",
+   "people": [],
+   "year": null,
+   "confidence": "range",
+   "source": "https://chabadpedia.co.il/wiki/שמואל_אלכסנדר_סנדר_וילשאנסקי",
+   "how": "range",
+   "note": "Chabadpedia (the Chabad wiki encyclopedia), the article on Rabbi Sender Wilschansky: 'מונה בשנת תשס\"ט להנהלת הסמינר החב\"די לבנות' (in 5769, 2008-09, he was appointed to the management of the Chabad girls' seminary); Chabad Italy's history has Rabbi Moshe Shaikevitz as the Beth Hanna seminary's administrator. So it was running by 2009, before its Jan 2011 listing. No start year.",
+   "by": 2009,
+   "listed": "2011-01-31"
+  },
+  "5763992": {
+   "name": "Hamakom Chabad Center",
+   "city": "Milano",
+   "shetach": "italy",
+   "people": [],
+   "year": null,
+   "confidence": "fallback",
+   "source": "https://www.chabad.org/jewish-centers/5763992",
+   "how": "listing",
+   "note": "Hamakom Chabad Center (Rabbi Levi Yitzchok Hazan, Milan): no dated source found (Dec 8). No start year found; its chabad.org listing went up 2023-01-05, kept as `listed`.",
+   "listed": "2023-01-05"
+  },
+  "6659014": {
+   "name": "JIM",
+   "city": "Milan",
+   "shetach": "italy",
+   "people": [],
+   "year": null,
+   "confidence": "fallback",
+   "source": "https://www.chabad.org/jewish-centers/6659014",
+   "how": "listing",
+   "note": "JIM (Rabbi Michael Nazrolai, Milan): no dated source found (Dec 8). No start year found; its chabad.org listing went up 2024-11-14, kept as `listed`.",
+   "listed": "2024-11-14"
+  },
+  "6963272": {
+   "name": "Beit Chabad Central Milan",
+   "city": "Milano",
+   "shetach": "italy",
+   "people": [],
+   "year": null,
+   "confidence": "fallback",
+   "source": "https://www.chabad.org/jewish-centers/6963272",
+   "how": "listing",
+   "note": "Beit Chabad Central Milan (Rabbi Joel Bassali): its site (beitchabadcentralmilan.com) gives no year (Dec 8). No start year found; its chabad.org listing went up 2025-08-14, kept as `listed`.",
+   "listed": "2025-08-14"
+  },
+  "extra-italy-milan-chai-center": {
+   "name": "Chai Center Milano",
+   "city": "Milan",
+   "shetach": "italy",
+   "people": [],
+   "year": null,
+   "confidence": "open",
+   "source": "https://www.chabad.it/about",
+   "how": "not-found",
+   "note": "No dated source found yet (Dec 8). Chai Center Milano (Rabbi Sender Wilschansky) has no chabad.org listing, so there is no listing date either."
+  },
+  "118623": {
+   "name": "Chabad-Lubavitch of Rome",
+   "city": "Rome",
+   "shetach": "italy",
+   "people": [
+    {
+     "name": "Rabbi Yitzchak Hazan",
+     "role": "founder",
+     "from": "1976"
+    },
+    {
+     "name": "Sarah Hazan",
+     "role": "founder",
+     "from": "1976"
+    }
+   ],
+   "year": 1976,
+   "confidence": "high",
+   "source": "https://www.chabad.it/about",
+   "how": "stated",
+   "note": "Chabad Italy's own history page (https://www.chabad.it/about, the site of Merkos L'Inyonei Chinuch Italia, Chabad's national body in Italy) (read Dec 8, the quote checked on the page): 'Nel 1976, il Rebbe, inviò il rabbino Itzchak Hazan a stabilire una presenza ufficiale di Chabad a Roma' (in 1976 the Rebbe sent Rabbi Yitzchak Hazan to establish Chabad's official presence in Rome), at first to help the Soviet Jewish refugees waiting in Italy. Chabad Piazza Bologna's history of Chabad in Rome (https://chabadpbrome.com/about/) (read Dec 8, the quote checked on the page): 'In 1976, the Lubavitcher Rabbi sent Rabbi and Mrs. Yitzhak Hazan to establish the official presence of Chabad in Rome.' Chabadpedia (the Chabad wiki encyclopedia), the article on Yitzchak Hazan: began in 5737 (Sept 1976 to Sept 1977). Earlier, in 1963, the Rebbe sent Rabbi Eliyahu Ouazana to Rome as a shochet and teacher, at Chief Rabbi Toaff's request; he served the Jewish community, not a Chabad center."
+  },
+  "119257": {
+   "name": "Computer Center and Torah Lessons",
+   "city": "Rome",
+   "shetach": "italy",
+   "people": [],
+   "year": null,
+   "confidence": "by2004",
+   "source": "https://www.chabad.org/jewish-centers/119257",
+   "how": "range",
+   "note": "Rome's Computer Center and Torah Lessons, a branch of Chabad of Rome (1976). Chabadpedia lists 'a computer center for Chassidus studies' among Rabbi Yitzchak Hazan's institutions, with no year. Its chabad.org listing is in the first online directory (July 22 2004), so it existed by then; by-2004 category, never a year (owner, Dec 8).",
+   "by": 2004
+  },
+  "224356": {
+   "name": "Bet Hatalmud",
+   "city": "Rome",
+   "shetach": "italy",
+   "people": [],
+   "year": null,
+   "confidence": "batch",
+   "source": "https://www.chabad.org/jewish-centers/224356",
+   "how": "listing",
+   "note": "Its chabad.org listing date (2004-11-22) is an upload date, not an opening: listed 2004-11-22, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start). So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). Was: fallback (no year). Before: Bet Hatalmud, Rome (a branch of Chabad of Rome) at Via Cesare Balbo 33, the Ashkenazi Agudah synagogue of via Balbo that Rabbi Yitzchak Hazan served from 1976 (Chabad Italy's history); the learning institute itself is not dated. Its chabad.org listing went up 2004-11-22, kept as `listed`.",
+   "listed": "2004-11-22"
+  },
+  "6660106": {
+   "name": "Beis Chabad Jewish Ghetto Rome",
+   "city": "Rome",
+   "shetach": "italy",
+   "people": [
+    {
+     "name": "Rabbi Aharon (Ronnie) Michoel Canarutto",
+     "role": "founder",
+     "from": "2024"
+    }
+   ],
+   "year": 2024,
+   "confidence": "medium",
+   "source": "https://chabadpedia.co.il/wiki/אהרן_מיכאל_קנרוטו",
+   "how": "stated",
+   "note": "Chabadpedia (the Chabad wiki encyclopedia), the article on Rabbi Aharon Michoel (Ronnie) Canarutto: 'בשנת 2024 פתח בית חב\"ד בגטו היהודי של רומא' and its dedication was on 'יום ראשון, י\"ד בכסלו תשפ\"ה (15 בדצמבר 2024)' (Sunday, 14 Kislev 5785, Dec 15 2024). Chabad Italy's news (chabad.it/en/news/inaugurazione-bet-chabad-ghetto-roma, undated) reports the inauguration. Its listing went up Jan 1 2025. One dated source, so MEDIUM.",
+   "date": "2024-12-15",
+   "hebrewYear": 5785
+  },
+  "7214805": {
+   "name": "Chabad Hamerkaz",
+   "city": "Roma",
+   "shetach": "italy",
+   "people": [],
+   "year": null,
+   "confidence": "fallback",
+   "source": "https://www.chabad.org/jewish-centers/7214805",
+   "how": "listing",
+   "note": "Chabad Piazza Bologna's history of Chabad in Rome (https://chabadpbrome.com/about/) (read Dec 8, the quote checked on the page): 'In recent years ... Rabbi Meir and Mrs. Shaikevitz opened Chabad Hamerkaz in the center of Rome', with no year. No start year found; its chabad.org listing went up 2026-02-02, kept as `listed`.",
+   "listed": "2026-02-02"
+  },
+  "119525": {
+   "name": "Chabad House",
+   "city": "Venice",
+   "shetach": "italy",
+   "people": [],
+   "year": null,
+   "confidence": "by2004",
+   "source": "https://www.chabad.org/jewish-centers/119525",
+   "how": "range",
+   "note": "Venice's Chabad House synagogue, a branch of Chabad of Venice (early 1990s, see 118209); Chabadpedia: the yeshiva that serves as its shul opened in 5758 (1997-98). Its chabad.org listing is in the first online directory (July 22 2004), so it existed by then; by-2004 category, never a year (owner, Dec 8).",
+   "by": 2004
+  },
+  "119290": {
+   "name": "Beit Daniel",
+   "city": "Valenza",
+   "shetach": "italy",
+   "people": [],
+   "year": null,
+   "confidence": "by2004",
+   "source": "https://www.chabad.org/jewish-centers/119290",
+   "how": "range",
+   "note": "Beit Daniel, a synagogue in Valenza under Merkos L'Inyonei Chinuch (Milan); no personnel listed and no source found. Its chabad.org listing is in the first online directory (July 22 2004), so it existed by then; by-2004 category, never a year (owner, Dec 8).",
+   "by": 2004
+  },
+  "6519995": {
+   "name": "Chabad Como",
+   "city": "Como",
+   "shetach": "italy",
+   "people": [],
+   "year": null,
+   "confidence": "fallback",
+   "source": "https://www.chabad.org/jewish-centers/6519995",
+   "how": "listing",
+   "note": "Chabad Como (Rabbi Yosef Yitzchak Labi, who also runs Chabad of Garda): a DansDeals forum thread calls Chabad of Lake Como 'newly opened', but it could not be read (403). No start year found; its chabad.org listing went up 2024-07-17, kept as `listed`.",
+   "listed": "2024-07-17"
+  },
+  "7106206": {
+   "name": "Chabad Napoli",
+   "city": "Naples",
+   "shetach": "italy",
+   "people": [],
+   "year": null,
+   "confidence": "fallback",
+   "source": "https://www.chabad.org/jewish-centers/7106206",
+   "how": "listing",
+   "note": "Chabad Napoli & South Italy (Rabbi Yisroel Piha): its site (kosherinnapoli.com) gives no year (Dec 8). No start year found; its chabad.org listing went up 2025-11-18, kept as `listed`.",
+   "listed": "2025-11-18"
   }
  }
 }

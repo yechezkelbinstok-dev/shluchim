@@ -20,7 +20,15 @@ site's picture), don't keep retrying with curl (the classifier also blocks that 
 
 **No deploy checks after research pushes (owner, Dec 8: "I don't want you to be checking every time now. Page deploying ... I don't want that to become a new step of the research").** Push and report; don't poll GitHub Actions or Pages.
 
-## ▶ Dec 8 (latest): Russia's founding years, batch ru-01 (notes work/founding-years/russia.md)
+## ▶ Dec 8 (latest): Italy's founding years, batch it-01 (notes work/founding-years/italy.md)
+- 33 entries. The 17 Italian listings with no entry are done, and the Rebbe's Impact years were checked against Chabad
+  Italy's own history (chabad.it/about).
+- Fixed: Merkos 770 Milan 1958 (not 1959), Enzo Modena 1980 (not 2004), Naar Israel 1996, Bologna 1975 (Bornstein; not
+  the Brauns' 2025).
+- New HIGH: Rome 1976, Camp Gan Israel Milan 1959.
+- Italy now: 11 high, 11 medium, 2 low, 12 with no year.
+
+## ▶ Dec 8: Russia's founding years, batch ru-01 (notes work/founding-years/russia.md)
 - **Owner, Dec 8: "Run a round of research on Russia, please."** Also: the repo is now
   **yechezkelbinstok-dev/shluchim** (the old shetachim name is a redirect he made); push there.
 - **FEOR's city pages are the best source for Russia** (feor.ru/administrative-units/<city>/, about 140 cities): the
