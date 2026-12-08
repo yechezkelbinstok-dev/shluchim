@@ -62320,6 +62320,1915 @@
    "confidence": "medium",
    "note": "Kinus 5787 roll call: The Kinus HaShluchim roll call of Nov 2026 (5787), as the AI transcript of the video gives it (data/sources/kinus-5787-roll-call.json; unchecked against the video): Poland, established 2005, 4 shliachim. Poland's national center (on chabad.org since 30 Nov 2005); Kraków, its other dated center, began in 2006 and Katowice is newer. One secondary source, so medium; the country's year is this center's because it is the country's first (owner, Dec 8).",
    "people": []
+  },
+  "1112440": {
+   "name": "Chabad-Lubavitch of Martinique",
+   "city": "Schoelcher",
+   "shetach": null,
+   "year": 2010,
+   "how": "news",
+   "source": "https://www.chabad.org/news/article_cdo/aid/1117303",
+   "confidence": "high",
+   "note": "Chabad.org News, 8 Feb 2010, 'Chabad House Opens in Martinique' (read Dec 8 through Firecrawl, the quote checked on the page): 'The Nemnis, who formally opened the Chabad House just last month, arrived in 2003' (Rabbi Moshe and Simcha Nemni), so the opening was January 2010; before that they had set up a preschool on the synagogue's grounds. Its chabad.org listing went up on Feb 2 2010 (chabad.org's own record), so it existed by then. HIGH (a report of the time). Other dates: Chabad.org News, 28 May 2014, 'Caribbean Islands Offer Sand, Sea—and Full Access to Jewish Services' (https://www.chabad.org/news/article_cdo/aid/2598706) (read Dec 8 through Firecrawl, the quote checked on the page) says 'The following year [2009], Rabbi Moshe and Simcha Nemni founded Chabad-Lubavitch of Martinique'; the couple's 2003 arrival was work in the island's community, not yet this Chabad house. The Kinus 5787 roll call's 2024 for Martinique is the new emissaries: CrownHeights.info, 4 Dec 2024 (889580, plain fetch, checked) lists 'Rabbi Reuven and Chaya Naparstek at Chabad-Lubavitch of Martinique' among the new centers and couples.",
+   "date": "2010-01",
+   "people": [
+    {
+     "name": "Rabbi Moshe Nemni",
+     "role": "founder",
+     "from": "2010"
+    },
+    {
+     "name": "Simcha Nemni",
+     "role": "founder",
+     "from": "2010"
+    },
+    {
+     "name": "Rabbi Reuven Naparstek",
+     "role": "director",
+     "from": "2024"
+    }
+   ]
+  },
+  "117785": {
+   "name": "Agudas Chasidei Chabad Austria - Headquarters",
+   "city": "Vienna",
+   "shetach": "austria",
+   "year": 1980,
+   "how": "stated",
+   "source": "https://chabadpedia.co.il/wiki/%D7%99%D7%A2%D7%A7%D7%91_%D7%91%D7%99%D7%93%D7%A8%D7%9E%D7%9F",
+   "confidence": "medium",
+   "note": "Chabadpedia (the Chabad wiki encyclopedia), the article on Rabbi Yaakov Biderman (read Dec 8 through Firecrawl, the quote checked on the page): 'בשנת תש\"מ, כשנה לאחר נישואיו, נקרא הרב בידרמן לחדר מזכירו של הרבי ... שם נאמר לו כי נבחר לשמש כשליח הרבי לאוסטריה. כשבועיים לאחר מכן יצא שליחות עם רעייתו' (in 5740, about a year after his wedding, he was called to the Rebbe's secretary ... and told he had been chosen as the Rebbe's emissary to Austria; about two weeks later he went out with his wife). 5740 is Sept 1979 to Sept 1980. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. MEDIUM (one secondary source, a wiki biography).",
+   "hebrewYear": 5740,
+   "people": [
+    {
+     "name": "Rabbi Yaakov Biderman",
+     "role": "founder",
+     "from": "1980"
+    }
+   ]
+  },
+  "117940": {
+   "name": "Chabad Lubavitch of Moldova",
+   "city": "Kishinev",
+   "shetach": "moldova",
+   "year": 1989,
+   "how": "stated",
+   "source": "https://chabadpedia.co.il/wiki/%D7%96%D7%9C%D7%9E%D7%9F_%D7%98%D7%95%D7%91%D7%99%D7%94_%D7%90%D7%91%D7%9C%D7%A1%D7%A7%D7%99",
+   "confidence": "medium",
+   "note": "Chabadpedia (the Chabad wiki encyclopedia), the article on Rabbi Zalman Tuvia Abelsky (read Dec 8 through Firecrawl, the quote checked on the page): 'בקיץ תשמ\"ט פנו אליו אנשי עזרת אחים וביקשוהו לנסוע לשליחות לקישינב ומולדובה. לאחר שהרבי נתן את הסכמתו וברכתו הוא נסע לשם' (in summer 5749 Ezras Achim asked him to go to Kishinev and Moldova; after the Rebbe gave his consent and blessing he went), and 'בראשית שנת תש\"נ הוא פתח ישיבה' (at the start of 5750 he opened a yeshiva). Summer 5749 is summer 1989. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. MEDIUM (one secondary source, a wiki biography).",
+   "hebrewYear": 5749,
+   "season": "summer",
+   "people": [
+    {
+     "name": "Rabbi Zalman Abelsky",
+     "role": "founder",
+     "from": "1989"
+    }
+   ]
+  },
+  "117964": {
+   "name": "Jewish Community of Thailand",
+   "city": "Bangkok",
+   "shetach": "thailand",
+   "year": 1993,
+   "how": "stated",
+   "source": "https://chabadpedia.co.il/wiki/%D7%99%D7%95%D7%A1%D7%A3_%D7%97%D7%99%D7%99%D7%9D_%D7%A7%D7%A0%D7%98%D7%95%D7%A8",
+   "confidence": "medium",
+   "note": "Chabadpedia (the Chabad wiki encyclopedia), the article on Rabbi Yosef Chaim Kantor (read Dec 8 through Firecrawl; the quote was checked on the page when it was read): 'בי\"ד אייר תשנ\"ג הגיע לתאילנד יחד עם זוגתו וייסד בה את בית חב\"ד' (on 14 Iyar 5753 he came to Thailand with his wife and founded its Chabad house), i.e. 5 May 1993. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. MEDIUM (one secondary source, a wiki biography, with a day). The Kinus 5787 roll call also gives 1993 for Thailand; Thailand's other dated center, Rabbi Nechemya Wilhelm's in Bangkok, is 1995 (Elul 5755).",
+   "hebrewYear": 5753,
+   "date": "1993-05",
+   "people": [
+    {
+     "name": "Rabbi Yosef Chaim Kantor",
+     "role": "founder",
+     "from": "1993"
+    }
+   ]
+  },
+  "118511": {
+   "name": "Chabad Lubavitch of Beijing",
+   "city": "Beijing",
+   "shetach": "china",
+   "year": 2001,
+   "how": "stated",
+   "source": "https://chabadpedia.co.il/wiki/%D7%A9%D7%9E%D7%A2%D7%95%D7%9F_%D7%A4%D7%A8%D7%95%D7%99%D7%A0%D7%93%D7%9C%D7%99%D7%9A",
+   "confidence": "medium",
+   "note": "Chabadpedia (the Chabad wiki encyclopedia), the article on Rabbi Shimon Freundlich (read Dec 8 through Firecrawl; the quote was checked on the page when it was read): 'בשנת תשס\"א יצא לפעול בשליחות הרבי בבייג'ינג' (in 5761 he went out to work as the Rebbe's emissary in Beijing). 5761 is Sept 2000 to Sept 2001. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. MEDIUM (one secondary source, a wiki biography).",
+   "hebrewYear": 5761,
+   "people": [
+    {
+     "name": "Rabbi Shimon Freundlich",
+     "role": "founder",
+     "from": "2001"
+    }
+   ]
+  },
+  "118651": {
+   "name": "Chabad-Lubavitch of Mumbai",
+   "city": "Mumbai",
+   "shetach": "india",
+   "year": 2004,
+   "how": "stated",
+   "source": "https://chabadpedia.co.il/wiki/%D7%92%D7%91%D7%A8%D7%99%D7%90%D7%9C_%D7%94%D7%95%D7%9C%D7%A6%D7%91%D7%A8%D7%92",
+   "confidence": "medium",
+   "note": "Chabadpedia (the Chabad wiki encyclopedia), the article on Rabbi Gavriel Holtzberg (read Dec 8 through Firecrawl, the quote checked on the page): 'בשנת תשס\"ד יצאו הרב גבי ורבקי עם בנם מנחם מענדל לשליחות בעיר מומבאי שבהודו. בתחילה פתחו בית חב\"ד במבנה קטן' (in 5764 Rabbi Gabi and Rivki went out with their son Menachem Mendel on shlichus to Mumbai; at first they opened a Chabad house in a small building). 5764 is Sept 2003 to Sept 2004, so the year is 2003 or 2004 (by our rule the later one, with the Hebrew year kept). Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. MEDIUM (one secondary source, a wiki biography). Later: Rabbi Yisroel and Chaya Kozlovsky took over in 2013 (Chabad.org News, 13 Nov 2018, https://www.chabad.org/news/article_cdo/aid/4196556, (read Dec 8 through Firecrawl, the quote checked on the page): 'In 2013, Rabbi Yisroel and Chaya Kozlovsky arrived as the new permanent directors of Chabad of Mumbai').",
+   "hebrewYear": 5764,
+   "people": [
+    {
+     "name": "Rabbi Gavriel Holtzberg",
+     "role": "founder",
+     "from": "2004"
+    },
+    {
+     "name": "Rivka Holtzberg",
+     "role": "founder",
+     "from": "2004"
+    },
+    {
+     "name": "Rabbi Yisroel Kozlovsky",
+     "role": "director",
+     "from": "2013"
+    }
+   ]
+  },
+  "119080": {
+   "name": "Jewish Community of Tashkent",
+   "city": "Tashkent",
+   "shetach": "uzbekistan",
+   "year": 1990,
+   "how": "stated",
+   "source": "https://chabadpedia.co.il/wiki/%D7%90%D7%91%D7%90_%D7%93%D7%95%D7%93_%D7%92%D7%95%D7%A8%D7%91%D7%99%D7%A5'",
+   "confidence": "medium",
+   "note": "Chabadpedia (the Chabad wiki encyclopedia), the article on Rabbi Abba Dovid Gurevitch (read Dec 8 through Firecrawl, the quote checked on the page): 'בשנת תש\"נ יצא בשליחות הרבי לטשקנט בירת אוזבקיסטן' (in 5750 he went out as the Rebbe's emissary to Tashkent, the capital of Uzbekistan), and 'הקים במקום בית ספר' (set up a school there). 5750 is Sept 1989 to Sept 1990. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. MEDIUM (one secondary source, a wiki biography).",
+   "hebrewYear": 5750,
+   "people": [
+    {
+     "name": "Rabbi Abba Dovid Gurevitch",
+     "role": "founder",
+     "from": "1990"
+    }
+   ]
+  },
+  "4088988": {
+   "name": "Chabad Lubavitch of Côte-d'Ivoire",
+   "city": "Abidjan",
+   "shetach": "central-africa",
+   "year": 2018,
+   "how": "news",
+   "source": "https://crownheights.info/shlichus/618101/",
+   "confidence": "high",
+   "note": "CrownHeights.info, 12 Jul 2018, 'New Chabad House to Open on the Ivory Coast' (Chabad.org) (read Dec 8, plain fetch, the quote checked on the page): 'Later this year the Bensaids will move to Abidjan and establish Chabad of Ivory Coast'. Its chabad.org listing went up on Aug 21 2018 (chabad.org's own record), so it existed by then. HIGH (a report of the time; the listing followed the next month).",
+   "people": [
+    {
+     "name": "Rabbi Yerachmiel Bensaid",
+     "role": "founder",
+     "from": "2018"
+    }
+   ]
+  },
+  "3548711": {
+   "name": "Chabad of Rhodes",
+   "city": "Rhodes",
+   "shetach": "greece",
+   "year": 2017,
+   "how": "news",
+   "source": "https://crownheights.info/shlichus/564460/",
+   "confidence": "high",
+   "note": "CrownHeights.info, 3 Feb 2017, 'Chabad to Open on the Greek Island of Rhodes' (Lubavitch.com) (read Dec 8, plain fetch, the quote checked on the page): come March 2017 the island's Jews will have 'a Chabad center all their own'. Its chabad.org listing went up on Jan 31 2017 (chabad.org's own record), so it existed by then. HIGH (a report of the time).",
+   "date": "2017-03",
+   "people": [
+    {
+     "name": "Rabbi Uri Medina",
+     "role": "founder",
+     "from": "2017"
+    }
+   ]
+  },
+  "6664214": {
+   "name": "Chabad Tanzania",
+   "city": "Dar es Salaam",
+   "shetach": "central-africa",
+   "year": 2024,
+   "how": "news",
+   "source": "https://crownheights.info/chabad-news/905425/",
+   "confidence": "high",
+   "note": "CrownHeights.info, 10 Apr 2025, 'New Shluchim To Tanzania – Africa' (read Dec 8, plain fetch, the quote checked on the page): 'in Tammuz 5784 (July 2024), they officially launched their full-time shlichus'. Its chabad.org listing went up on Nov 26 2024 (chabad.org's own record), so it existed by then. HIGH (a report within a year, with the month; the listing agrees). An earlier Chabad presence in Tanzania is mentioned in CrownHeights.info, 12 Jul 2018 (618101): 'one in Tanzania earlier this year'.",
+   "hebrewYear": 5784,
+   "date": "2024-07",
+   "people": [
+    {
+     "name": "Rabbi Shimon Menachem Aziza",
+     "role": "founder",
+     "from": "2024"
+    }
+   ]
+  },
+  "3710207": {
+   "name": "Chabad Lubavitch of Ibiza",
+   "city": "Ibiza Town",
+   "shetach": "spain",
+   "year": 2017,
+   "how": "news",
+   "source": "https://crownheights.info/shlichus/588449/",
+   "confidence": "high",
+   "note": "CrownHeights.info, 16 Aug 2017, 'Chabad Settles on the Shores of Ibiza, Spain' (read Dec 8, plain fetch, the quote checked on the page): a Chabad house run by Rabbi Mendel and Rina Baitz 'for the past month', so July 2017. Its chabad.org listing went up on Oct 25 2017 (chabad.org's own record), so it existed by then. HIGH (a report of the time). Today's director is Rabbi Menachem Mendel Engelsman.",
+   "date": "2017-07",
+   "people": [
+    {
+     "name": "Rabbi Mendel Baitz",
+     "role": "founder",
+     "from": "2017"
+    },
+    {
+     "name": "Rina Baitz",
+     "role": "founder",
+     "from": "2017"
+    }
+   ]
+  },
+  "5599244": {
+   "name": "Chabad of the Canary Islands - Tenerife",
+   "city": "Tenerife",
+   "shetach": "spain",
+   "year": 2022,
+   "how": "news",
+   "source": "https://crownheights.info/chabad-news/796484/",
+   "confidence": "high",
+   "note": "CrownHeights.info, 16 Nov 2022, 'On the Canary Islands, New Beginnings for an Old Jewish Community' (read Dec 8, plain fetch, the quote checked on the page): the Rosens led High Holiday services in 2022 and are 'moving from Israel just before Chanukah to establish Chabad of Tenerife'. Its chabad.org listing went up on Oct 25 2022 (chabad.org's own record), so it existed by then. HIGH (a report of the time).",
+   "people": [
+    {
+     "name": "Rabbi Noam Rosen",
+     "role": "founder",
+     "from": "2022"
+    }
+   ]
+  },
+  "7390615": {
+   "name": "Chabad Jylland",
+   "city": "Jylland",
+   "shetach": "denmark",
+   "year": 2026,
+   "how": "news",
+   "source": "https://www.chabad.org/news/article_cdo/aid/7515146",
+   "confidence": "high",
+   "note": "Chabad.org News, 17 Sept 2026, 'Denmark's Mainland Gets High Holiday Services—and First Jewish Center in Decades' (read Dec 8 through Firecrawl, the quote checked on the page): 'Rabbi Levy and Chana Loewenthal opened the doors of Chabad-Lubavitch of Jutland (Jylland) this past January, Aarhus's first address for living Judaism in decades', so January 2026; before that they lived in Copenhagen (from winter 2021) and drove to Aarhus for holidays. Its chabad.org listing went up on Jul 9 2026 (chabad.org's own record), so it existed by then. HIGH (a report of the time).",
+   "date": "2026-01",
+   "people": [
+    {
+     "name": "Rabbi Levy Loewenthal",
+     "role": "founder",
+     "from": "2026"
+    },
+    {
+     "name": "Chana Loewenthal",
+     "role": "founder",
+     "from": "2026"
+    }
+   ]
+  },
+  "6717988": {
+   "name": "Chabad of the North Coast DR",
+   "city": "Puerto Plata",
+   "shetach": "caribbean",
+   "year": 2025,
+   "how": "news",
+   "source": "https://crownheights.info/chabad-news/914177/",
+   "confidence": "medium",
+   "note": "CrownHeights.info, 6 Jul 2025, 'Chabad Opens on the Dominican Republic's North Coast' (Lubavitch.com) (read Dec 8, plain fetch, the quote checked on the page): 'With the arrival of Rabbi Daniel and Esther Silco and the founding of Chabad of the North Coast three months ago'; 'Right after they arrived, Chabad hosted a Purim party' (Purim was 14 March 2025). Its chabad.org listing went up on Jan 16 2025 (chabad.org's own record), so it existed by then. But Chabad.org News, 18 Sept 2025, 'Two Island Communities Celebrate First-Ever Rosh Hashanah with Resident Rabbis' (https://www.chabad.org/news/article_cdo/aid/7044285) (read Dec 8 through Firecrawl, the quote checked on the page) says 'The Silcos arrived from Israel late last year' (late 2024). MEDIUM (reports of the time that disagree by a few months; 2025 fits the founding and the listing).",
+   "people": [
+    {
+     "name": "Rabbi Daniel Silco",
+     "role": "founder",
+     "from": "2025"
+    },
+    {
+     "name": "Esther Silco",
+     "role": "founder",
+     "from": "2025"
+    }
+   ]
+  },
+  "7100073": {
+   "name": "Chabad of Sapa",
+   "city": "Sapa",
+   "shetach": "vietnam",
+   "year": 2025,
+   "how": "news",
+   "source": "https://crownheights.info/chabad-news/928571/",
+   "confidence": "high",
+   "note": "CrownHeights.info, 30 Nov 2025, 'Jewish Tourists Mark First Shabbat in Sapa as Chabad Center Opens' (read Dec 8, plain fetch, the quote checked on the page): 'Rabbi Akiva and Gitti Sheinberger had arrived in Sapa days earlier to establish the area's first ever Jewish presence', with the mezuzah 'being affixed on the brand new Chabad House'. Its chabad.org listing went up on Nov 26 2025 (chabad.org's own record), so it existed by then. HIGH (a report of the time).",
+   "date": "2025-11",
+   "people": [
+    {
+     "name": "Rabbi Akiva Sheinberger",
+     "role": "founder",
+     "from": "2025"
+    },
+    {
+     "name": "Gitti Sheinberger",
+     "role": "founder",
+     "from": "2025"
+    }
+   ]
+  },
+  "6891065": {
+   "name": "Chabad L'Kehilah Phuket",
+   "city": "Phuket",
+   "shetach": "thailand",
+   "year": 2023,
+   "how": "news",
+   "source": "https://crownheights.info/chabad-news/832536/",
+   "confidence": "high",
+   "note": "CrownHeights.info, 26 Aug 2023, 'From Pudong – to Phuket, The Greenberg's Restart Their Shlichus In Thailand' (read Dec 8, plain fetch, the quote checked on the page): the Greenbergs 'are moving from Pudong to Phuket, where they have been invited by the local Shliach, Rabbi Shalom Glitzenshtein, to establish a new Chabad house for the developing local community in Phuket, in addition to the existing Chabad house which mainly services tourists'. Its chabad.org listing went up on May 19 2025 (chabad.org's own record), so it existed by then. HIGH (a report of the time).",
+   "people": [
+    {
+     "name": "Rabbi Avraham Greenberg",
+     "role": "founder",
+     "from": "2023"
+    }
+   ]
+  },
+  "4542360": {
+   "name": "Chabad of Sunshine Coast",
+   "city": "Sunshine Coast",
+   "shetach": "rara",
+   "year": 2020,
+   "how": "news",
+   "source": "https://crownheights.info/chabad-news/802332/",
+   "confidence": "high",
+   "note": "CrownHeights.info, 18 Dec 2022, 'A Historic Torah Dedication On The Sunshine Coast' (read Dec 8, plain fetch, the quote checked on the page): 'Chabad of the Sunshine Coast was established by Mr. Saul and Beverly Spigler with Chabad of Rural and Regional Australia (RARA) in early 2020', and 'In early 2022, Rabbi Oshy and Liba Goodman ... moved to the Sunshine Coast as the Chabad Shluchim'. Its chabad.org listing went up on Jan 7 2020 (chabad.org's own record), so it existed by then. HIGH (the listing, in January 2020, agrees with the report).",
+   "people": [
+    {
+     "name": "Saul Spigler",
+     "role": "founder",
+     "from": "2020"
+    },
+    {
+     "name": "Beverly Spigler",
+     "role": "founder",
+     "from": "2020"
+    },
+    {
+     "name": "Rabbi Oshy Goodman",
+     "role": "director",
+     "from": "2022"
+    }
+   ]
+  },
+  "564778": {
+   "name": "Chabad-Lubavitch of Phuket",
+   "city": "Phuket",
+   "shetach": "thailand",
+   "year": 2004,
+   "how": "news",
+   "source": "https://www.chabad.org/news/article_cdo/aid/3774076",
+   "confidence": "medium",
+   "note": "Chabad.org News, 3 Sept 2017, 'Seven-Story Thailand Chabad Opens Doors for High Holidays' (read Dec 8 through Firecrawl, the quote checked on the page): 'In the final few days of 2004, a tsunami ravaged the tranquil island of Phuket ... Within hours, Chabad of Phuket was born with a singular mission to save lives', and 'As the relief activities wound down, Chabad of Phuket remained'. So late December 2004. Its chabad.org listing went up on Sep 6 2007 (chabad.org's own record), so it existed by then. MEDIUM (one later report, 13 years on). The 2017 story names Rabbi Menachem Mendel and Miriam Segal as co-directors; today's listing names Rabbi Sholom Dovber Glitzenstein.",
+   "date": "2004-12",
+   "people": []
+  },
+  "118315": {
+   "name": "Chabad Lubavitch de Barcelona",
+   "city": "Barcelona",
+   "shetach": "spain",
+   "year": 1999,
+   "how": "news",
+   "source": "https://crownheights.info/shlichus/596355/",
+   "confidence": "medium",
+   "note": "CrownHeights.info, 9 Nov 2017, 'Jewish Life Blooms Again in Barcelona After 500 Years' (Lubavitch.com) (read Dec 8, plain fetch, the quote checked on the page): 'Nechama Libersohn ... a nurturing force in the Jewish community here since 1999'; and Chabad.org News, 21 Jul 2010, 'Barcelona Center Celebrates Jewish Rebirth' (https://www.chabad.org/news/article_cdo/aid/1256349) (read Dec 8 through Firecrawl, the quote checked on the page): 'a perfect fit for their 11-year-old operation' (1999). Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. MEDIUM (two later reports that agree).",
+   "people": [
+    {
+     "name": "Rabbi Dovid Libersohn",
+     "role": "founder",
+     "from": "1999"
+    },
+    {
+     "name": "Nechama Libersohn",
+     "role": "founder",
+     "from": "1999"
+    }
+   ]
+  },
+  "2043131": {
+   "name": "Chabad Cayman Jewish Community Center",
+   "city": "Grand Cayman",
+   "shetach": "caribbean",
+   "year": 2013,
+   "how": "news",
+   "source": "https://www.chabad.org/news/article_cdo/aid/2598706",
+   "confidence": "medium",
+   "note": "Chabad.org News, 28 May 2014, 'Caribbean Islands Offer Sand, Sea—and Full Access to Jewish Services' (https://www.chabad.org/news/article_cdo/aid/2598706) (read Dec 8 through Firecrawl, the quote checked on the page): 'In 2013, Rabbi Berel and Rikal Pewzner moved to Grand Cayman Island'. Its chabad.org listing went up on Nov 19 2012 (chabad.org's own record), so it existed by then. MEDIUM (a report a year later; the listing went up in November 2012, before the move, as listings of new emissaries sometimes do around the Kinus).",
+   "people": [
+    {
+     "name": "Rabbi Berel Pewzner",
+     "role": "founder",
+     "from": "2013"
+    },
+    {
+     "name": "Rikal Pewzner",
+     "role": "founder",
+     "from": "2013"
+    }
+   ]
+  },
+  "6637186": {
+   "name": "Chabad of Southern Portugal",
+   "city": "Vilamoura",
+   "shetach": "portugal",
+   "year": 2024,
+   "how": "news",
+   "source": "https://crownheights.info/chabad-news/889580/",
+   "confidence": "high",
+   "note": "CrownHeights.info, 4 Dec 2024, 'Chabad Responds to Tragedy by Expanding Global Outreach: 100 New Centers To Be Established' (read Dec 8, plain fetch, the quote checked on the page): 'Algarve, Portugal: Along the picturesque coast, a new center will cater to the growing Jewish community and tourists in southern Portugal'; '\"Opening a Chabad center in Southern Portugal is a dream come true,\" said Rabbi Menachem Wagner'. Its chabad.org listing went up on Nov 14 2024 (chabad.org's own record), so it existed by then. HIGH (a report of the time).",
+   "people": [
+    {
+     "name": "Rabbi Menachem Wagner",
+     "role": "founder",
+     "from": "2024"
+    },
+    {
+     "name": "Chana Wagner",
+     "role": "founder",
+     "from": "2024"
+    }
+   ]
+  },
+  "430517": {
+   "name": "Rohr Family Chabad Community Centre",
+   "city": "Beijing",
+   "shetach": "china",
+   "year": 2006,
+   "how": "news",
+   "source": "https://crownheights.info/general/2102/",
+   "confidence": "high",
+   "note": "CrownHeights.info, 1 May 2006, 'A New Center for Beijing's Jewish Community' (Lubavitch.com) (read Dec 8, plain fetch, the quote checked on the page): 'Opening the mikvah within the next few weeks caps off the 10,000 square foot Rohr Family Community Centre', 'the new heart of Jewish life in Beijing', a $1.8 million building. Its chabad.org listing went up on Sep 27 2006 (chabad.org's own record), so it existed by then. HIGH (a report of the time). Chabad of Beijing itself (118511) is dated 2001.",
+   "people": [
+    {
+     "name": "Rabbi Shimon Freundlich",
+     "role": "founder",
+     "from": "2006"
+    }
+   ]
+  },
+  "4920073": {
+   "name": "Chabad of United Arab Emirates",
+   "city": "Dubai",
+   "shetach": "united-arab-emirates",
+   "year": 2020,
+   "how": "news",
+   "source": "https://crownheights.info/chabad-news/716972/",
+   "confidence": "high",
+   "note": "CrownHeights.info, 24 Oct 2020, 'Chabad-Lubavitch Officially Announces Emissary to the United Arab Emirates' (read Dec 8, plain fetch, the quote checked on the page): 'This week marked yet another first when the Chabad-Lubavitch movement announced its appointment of Rabbi Levi Duchman, the rabbi of the United Arab Emirates, as the Chabad emissary to the UAE.' Its chabad.org listing went up on Oct 24 2020 (chabad.org's own record), so it existed by then. HIGH (a report of the time; the listing went up the same day). The Kinus 5787 roll call also gives 2020. Rabbi Duchman had served as the UAE's rabbi before that; the Abu Dhabi dot (extra-abu-dhabi) has 2015 from Merkos's records.",
+   "date": "2020-10",
+   "people": [
+    {
+     "name": "Rabbi Levi Duchman",
+     "role": "founder",
+     "from": "2020"
+    }
+   ]
+  },
+  "extra-spain-girona": {
+   "name": "Chabad of Girona",
+   "city": "Girona",
+   "shetach": "spain",
+   "year": 2017,
+   "how": "news",
+   "source": "https://crownheights.info/shlichus/588449/",
+   "confidence": "high",
+   "note": "CrownHeights.info, 16 Aug 2017, 'Chabad Settles on the Shores of Ibiza, Spain' (read Dec 8, plain fetch, the quote checked on the page): 'This year saw the founding of centers in Girona and now Ibiza'. HIGH (a report of the time). No chabad.org listing of its own.",
+   "people": [
+    {
+     "name": "Rabbi Avrohom Rosenberg",
+     "role": "director"
+    }
+   ]
+  },
+  "extra-spain-barcelona-call": {
+   "name": "Chabad of Barcelona – Jewish Quarter",
+   "city": "Barcelona",
+   "shetach": "spain",
+   "year": 2010,
+   "how": "news",
+   "source": "https://www.chabad.org/news/article_cdo/aid/1256349",
+   "confidence": "high",
+   "note": "Chabad.org News, 21 Jul 2010, 'Barcelona Center Celebrates Jewish Rebirth' (read Dec 8 through Firecrawl, the quote checked on the page): 'Call Barcelona Books and Wines opened in June in time for the bustling summer season', a shop in the Call 'that combines the features of a Judaica store with a Chabad House', set up by Rabbi Dovid and Nechama Libersohn, by the Generalitat ('state officials from the Catalina State Hall across the street'). The dot is Chabad's visitor point, Judaica shop and coffee corner at Carrer de Sant Honorat 9, beside the Generalitat. HIGH (a report of the time). No chabad.org listing of its own.",
+   "date": "2010-06",
+   "people": [
+    {
+     "name": "Rabbi Dovid Libersohn",
+     "role": "founder",
+     "from": "2010"
+    },
+    {
+     "name": "Nechama Libersohn",
+     "role": "founder",
+     "from": "2010"
+    }
+   ]
+  },
+  "extra-cyprus-nicosia": {
+   "name": "Chabad of Nicosia",
+   "city": "Nicosia",
+   "shetach": "cyprus",
+   "year": 2019,
+   "how": "news",
+   "source": "https://crownheights.info/chabad-news/674371/",
+   "confidence": "high",
+   "note": "CrownHeights.info, 29 Jul 2019, 'New Shluchim To Join the Team on the Island of Cyprus' (read Dec 8, plain fetch, the quote checked on the page): 'Rabbi Mendy Raskin ... will be heading to join the team of shluchim', to 'administer the Chabad House programs in the city of Nicosia'. HIGH (a report of the time). No chabad.org listing of its own.",
+   "people": [
+    {
+     "name": "Rabbi Menachem Mendel Raskin",
+     "role": "founder",
+     "from": "2019"
+    }
+   ]
+  },
+  "extra-cyprus-latchi": {
+   "name": "Chabad of Latchi",
+   "city": "Latchi",
+   "shetach": "cyprus",
+   "year": 2025,
+   "how": "stated",
+   "source": "https://chabadlatchi.com/en/about/",
+   "confidence": "high",
+   "note": "Its own site's About page (read Dec 8, plain fetch, the quote checked on the page): 'Chabad of Latchi, Cyprus Founded by Rabbi Mendy Lipsker and Mrs. Esty Lipsker In the year 2025.' HIGH (the center itself). No chabad.org listing of its own.",
+   "people": [
+    {
+     "name": "Rabbi Mendy Lipsker",
+     "role": "founder",
+     "from": "2025"
+    },
+    {
+     "name": "Esty Lipsker",
+     "role": "founder",
+     "from": "2025"
+    }
+   ]
+  },
+  "extra-montenegro-budva": {
+   "name": "Chabad of Budva",
+   "city": "Budva",
+   "shetach": "montenegro",
+   "year": 2022,
+   "how": "stated",
+   "source": "https://chabad-montenegro.com/bud/en/about/",
+   "confidence": "high",
+   "note": "Its own site's About page (read Dec 8, plain fetch, the quote checked on the page): 'Chabad of Budva Montenegro Founded by Rabbi Eidelkop in 2022, Rabbi Eliezer and Rebbetzin Ehrenfeld joined the activities in 2023.' HIGH (the center itself). No chabad.org listing of its own.",
+   "people": [
+    {
+     "name": "Rabbi Eidelkop",
+     "role": "founder",
+     "from": "2022"
+    },
+    {
+     "name": "Rabbi Eliezer Ehrenfeld",
+     "role": "director",
+     "from": "2023"
+    }
+   ]
+  },
+  "extra-tanzania-zanzibar": {
+   "name": "Chabad House Zanzibar",
+   "city": "Nungwi",
+   "shetach": "central-africa",
+   "year": 2023,
+   "how": "stated",
+   "source": "https://chabadzanzibar.com/en/about/",
+   "confidence": "medium",
+   "note": "Its own site's About page (read Dec 8, plain fetch, the quote checked on the page): 'Chabad of Zanzibar Tanzania Founded by Rabbi Mendi Neeman and Mrs. Levana Neeman In the year 2023.' But Chabad Info's 'Chaim Shlichus' interview of 7 Jul 2023 (https://chabad.info/shishi-info-magazine/966701/, data/sources/chabad-info-chaim-shlichus.json) has the Neemans coming for Tishrei 5783 (Sept 2022), and an earlier Chabad house on the island opened by Rabbi Shneur Shmulevitz some years before (no year). MEDIUM (the center's own year, which an interview puts a few months earlier, and an earlier house not dated). No chabad.org listing of its own.",
+   "people": [
+    {
+     "name": "Rabbi Mendi Neeman",
+     "role": "founder",
+     "from": "2023"
+    },
+    {
+     "name": "Levana Neeman",
+     "role": "founder",
+     "from": "2023"
+    }
+   ]
+  },
+  "extra-hungary-budapest-castle": {
+   "name": "Buda Castle Synagogue (Budavári Zsinagóga)",
+   "city": "Budapest",
+   "shetach": "hungary",
+   "year": 2018,
+   "how": "stated",
+   "source": "https://zsido.com/bemutatkozas/zsinagogaink-kozossegeink/",
+   "confidence": "high",
+   "note": "EMIH's own page of its synagogues (read Dec 8, plain fetch, the quote checked on the page): 'Budavári Zsinagóga ... melyet eredetileg a XIV. század végén alakítottak ki, majd mintegy 400 év után, 2018. szeptember 6-án avatott újra az EMIH' (built at the end of the 14th century, rededicated by EMIH on 6 September 2018, after about 400 years). HIGH (the organization itself, with a day). No chabad.org listing of its own.",
+   "date": "2018-09",
+   "people": [
+    {
+     "name": "Rabbi Asher Faith",
+     "role": "rabbi"
+    }
+   ]
+  },
+  "extra-hungary-budapest-zsilip": {
+   "name": "ZSILIP Jewish Community Center",
+   "city": "Budapest",
+   "shetach": "hungary",
+   "year": 2019,
+   "how": "news",
+   "source": "https://kibic.hu/2019/09/17/megnyilik-a-zsilip-kozossegi-kozpont-az-ujlipotvarosban/",
+   "confidence": "medium",
+   "note": "Kibic Magazin, 17 Sept 2019, 'Megnyílik a Zsilip Közösségi Központ az Újlipótvárosban' (read Dec 8, plain fetch, the quote checked on the page): 'Az Újpesti rakparton lévő Zsilip központ és zsinagóga az eredeti tervek szerint 2017-ben nyílt volna meg. A Zsilip rabbija Glitzenstein Sámuel ... idén őszre jósolta a központ megnyitását, amelyre szeptember 22-én fog sor kerülni' (the Zsilip centre and synagogue was first meant to open in 2017; its rabbi Shmuel Glitzenstein ... the opening will take place on 22 September). But EMIH's own page (https://emih.org/hitelet/zsinagoga/zsilip, (read Dec 8, plain fetch, the quote checked on the page)) says 'A Zsilip Zsidó Közösségi Központ 2020-ban nyitotta meg kapuit' (opened its doors in 2020), and Neokohn headlined 'Megnyílt a Zsilip' on 6 Sept 2021 (seen in search results, not read); its own site speaks of the centre 'a teljes megújulását követően' (after its full renewal). MEDIUM (sources disagree; 2019 is the first opening reported at the time). No chabad.org listing of its own.",
+   "date": "2019-09",
+   "people": [
+    {
+     "name": "Rabbi Shmuel Glitzenstein",
+     "role": "founder",
+     "from": "2019"
+    }
+   ]
+  },
+  "extra-austria-vienna-seminary": {
+   "name": "Chabad Seminary of Austria",
+   "city": "Vienna",
+   "shetach": "austria",
+   "year": 2024,
+   "how": "anniversary",
+   "source": "https://collive.com/chabad-seminary-in-austria-moves-to-vienna/",
+   "confidence": "medium",
+   "note": "COLlive, 31 May 2026, on the Chabad Seminary of Austria (read Dec 8, plain fetch, the quote checked on the page): 'Now, after two beautiful and successful years based in a historic castle in Lower Austria, the seminary is excited to begin a new chapter this coming September in the heart of Vienna.' So it began about 2024. MEDIUM (counted back). No chabad.org listing of its own.",
+   "people": [
+    {
+     "name": "Rabbi Zalman Raskin",
+     "role": "founder",
+     "from": "2024"
+    },
+    {
+     "name": "Blumi Raskin",
+     "role": "founder",
+     "from": "2024"
+    }
+   ]
+  },
+  "extra-brussels-ejcc": {
+   "name": "European Jewish Community Centre",
+   "city": "Brussels",
+   "shetach": "belgium",
+   "year": 2004,
+   "how": "anniversary",
+   "source": "https://crownheights.info/chabad-news/35765/",
+   "confidence": "medium",
+   "note": "CrownHeights.info, 27 Jun 2011, 'Talking Judaism in the European Parliament' (from the Jerusalem Post) (read Dec 8, plain fetch, the quote checked on the page): 'Rabbi Avi Tawil is the head of the European Jewish Community Center, which, he said, has been \"bringing awareness of Jewish culture to European institutions\" for the past seven years', so about 2004. The same story says these Brussels groups' young leaders 'are not Chabad emissaries per se ... they are all Lubavitcher Hassidim'. MEDIUM (counted back). No chabad.org listing of its own.",
+   "people": [
+    {
+     "name": "Rabbi Avi Tawil",
+     "role": "founder",
+     "from": "2004"
+    }
+   ]
+  },
+  "extra-chabad-new-zealand": {
+   "name": "Chabad of New Zealand",
+   "city": "Auckland",
+   "shetach": "new-zealand",
+   "year": 2007,
+   "how": "news",
+   "source": "https://crownheights.info/shlichus/11943/",
+   "confidence": "medium",
+   "note": "CrownHeights.info, 14 May 2008, 'Chabad To Open Kosher Restaurant in Christchurch' (read Dec 8, plain fetch, the quote checked on the page): 'Since their arrival from Brooklyn, NY, a year ago, the Goldsteins, based in Wellington, have been steadily working toward their goal', so 2007 (CrownHeights.info, 10 Apr 2007, 5835, already thanks Rabbi Menachem Mendel Goldstein for that year's seders). MEDIUM (a report a year later; Chabad of New Zealand was then based in Wellington, and this dot is its Auckland house). No chabad.org listing of its own.",
+   "people": [
+    {
+     "name": "Rabbi Menachem Mendel Goldstein",
+     "role": "founder",
+     "from": "2007"
+    },
+    {
+     "name": "Sara Goldstein",
+     "role": "founder",
+     "from": "2007"
+    }
+   ]
+  },
+  "6763970": {
+   "name": "European Jewish Study Network",
+   "city": "Brussels",
+   "shetach": "belgium",
+   "year": null,
+   "how": "range",
+   "source": "https://crownheights.info/chabad-news/23320/",
+   "confidence": "range",
+   "note": "No start year found. CrownHeights.info, 2 Jan 2010, 'EJSN Completes Another Successful Lecture Tour' (read Dec 8, plain fetch, the quote checked on the page): 'The EJSN, which has been operating a Jewish-content lecture network, has currently concluded yet one other successful lecture tour', with 'Rabbi Sholom Liberow, director of European Jewish Study Network (EJSN)'. So it was running in 2009. Its chabad.org listing went up on Feb 10 2025 (chabad.org's own record), so it existed by then. The listing came 15 years later.",
+   "by": 2009,
+   "people": [
+    {
+     "name": "Rabbi Sholom Liberow",
+     "role": "director"
+    }
+   ]
+  },
+  "7011809": {
+   "name": "Chabad Dharamsala",
+   "city": "Dharamsala",
+   "shetach": "india",
+   "year": null,
+   "how": "range",
+   "source": "https://crownheights.info/chabad-news/824687/",
+   "confidence": "range",
+   "note": "No start year found. CrownHeights.info, 15 Jun 2023, 'Rebbe Story: The Rebbe's House in the Himalayas' (read Dec 8, plain fetch, the quote checked on the page): 'Rabbi Dror Shaul ... relates the story of a small Chabad House in Dharamsala, India facing countless obstacles in their quest to expand and build a new home', so it existed by 2023. Its chabad.org listing went up on Sep 10 2025 (chabad.org's own record), so it existed by then.",
+   "by": 2023,
+   "people": [
+    {
+     "name": "Rabbi Dror Moshe Shaul",
+     "role": "director"
+    }
+   ]
+  },
+  "extra-spain-madrid-central": {
+   "name": "Chabad of Central Madrid",
+   "city": "Madrid",
+   "shetach": "spain",
+   "year": null,
+   "how": "range",
+   "source": "https://chabadmadrid.com/",
+   "confidence": "range",
+   "note": "No start year found. Its own site (read Dec 8, plain fetch, the quote checked on the page): 'Chabad of Madrid has recently celebrated 40 years with Rabbi Yitzchok Goldstein the head shliach who the Rebbe sent to Spain in 1977. We have just opened a new Bet Chabad in the center of Madrid near the Gran Via' (the page is not dated; the 40 years ran to 2017), signed Rabbi Zalman Goldstein. So after 2017, and open when read (Dec 2026). No chabad.org listing of its own.",
+   "after": 2017,
+   "by": 2026,
+   "people": [
+    {
+     "name": "Rabbi Zalman Goldstein",
+     "role": "founder"
+    }
+   ]
+  },
+  "extra-albania-tirana": {
+   "name": "Chabad Jewish Center of Albania",
+   "city": "Tirana",
+   "shetach": "lower-balkans",
+   "year": null,
+   "how": "range",
+   "source": "https://crownheights.info/shlichus/37959/",
+   "confidence": "range",
+   "note": "No start year found. CrownHeights.info, 25 Sept 2011, 'A Year of Shake-Ups Inspires Reflection, Action' (read Dec 8, plain fetch, the quote checked on the page): 'Last year, when Rabbi Kaplan was appointed chief rabbi of Albania by Prime Minister Sali Berisha and Chief Rabbi of Israel Shlomo Amar, he helped organize the first minyan there in 70 years' (2010); he then lived in Thessaloniki ('a Chabad rabbi in Thessaloniki and chief rabbi of Albania'). So Chabad's work in Albania began in 2010, run from Greece; the Tirana Chabad house is later, undated (the dot is from OpenStreetMap, open in 2026). The Kinus 5787 roll call gives 2026 for Albania. No chabad.org listing of its own.",
+   "after": 2010,
+   "by": 2026,
+   "people": [
+    {
+     "name": "Rabbi Yoel Kaplan",
+     "role": "director",
+     "from": "2010"
+    }
+   ]
+  },
+  "119008": {
+   "name": "Cong. Chevra Shas-Lubavitch",
+   "city": "Budapest",
+   "shetach": "hungary",
+   "year": null,
+   "how": "range",
+   "source": "https://www.chabad.org/jewish-centers/119008",
+   "confidence": "by2004",
+   "note": "No start year found. Chabadpedia (the Chabad wiki encyclopedia), the article on Rabbi Baruch Oberlander (read Dec 8 through Firecrawl; the quote was checked on the page when it was read): he was sent to Budapest in summer 5749 (1989), the start of Lubavitch of Hungary (117858, dated 1989); no year for this synagogue, so after 1989. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+   "by": 2004,
+   "after": 1989,
+   "people": []
+  },
+  "117749": {
+   "name": "Chabad of Tasmania",
+   "city": "Kings Meadows",
+   "shetach": "tasmania",
+   "year": null,
+   "how": "range",
+   "source": "https://www.chabad.org/jewish-centers/117749",
+   "confidence": "by2004",
+   "note": "No start year found. CrownHeights.info, 12 Dec 2011, 'New Shluchim to Tasmania!' (read Dec 8, plain fetch, the quote checked on the page): 'Rabbi Yochanan and Rochel Gordon ... will IYH soon be moving on Shlichus to the island of Tasmania' (today's directors); the listing is from 2004, so someone ran it before them, not dated. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+   "by": 2004,
+   "people": []
+  },
+  "119260": {
+   "name": "Gan Menachem Kindergarten and Beis Menachem School",
+   "city": "Budapest",
+   "shetach": "hungary",
+   "year": null,
+   "how": "range",
+   "source": "https://www.chabad.org/jewish-centers/119260",
+   "confidence": "by2004",
+   "note": "No start year found. The kindergarten and school of Chabad in Budapest (Mrs. Batsheva Oberlander); Lubavitch of Hungary (117858) is dated 1989; no year for the school. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+   "by": 2004,
+   "people": []
+  },
+  "117900": {
+   "name": "Chabad Lubavitch Switzerland",
+   "city": "Zurich",
+   "shetach": "switzerland",
+   "year": null,
+   "how": "range",
+   "source": "https://www.chabad.org/jewish-centers/117900",
+   "confidence": "by2004",
+   "note": "No start year found. Chabad Lubavitch of Switzerland in Zurich (Rabbi Mendel Rosenfeld); nothing dated found (CrownHeights.info searched). Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+   "by": 2004,
+   "people": []
+  },
+  "1324248": {
+   "name": "Chabad of Sunny Beach",
+   "city": "Sunny Beach",
+   "shetach": "bulgaria",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/1324248",
+   "confidence": "fallback",
+   "note": "CrownHeights.info, 19 Jul 2012, 'Chabad Takes on Vital Humanitarian Role in Bulgaria' (read Dec 8, plain fetch, the quote checked on the page): 'Rabbi Chaim Tevardovitch of Chabad of Sunny Beach, Bulgaria' (it was running in summer 2012). A 2016 profile of Rabbi Yosef Salamon (Sefer HaShluchim on Shturem.net) mentions a seasonal Chabad house in Burgas run by yeshiva students in the summers, likely this one; no start year. Its chabad.org listing went up on Oct 27 2010 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2010-10-27), for when the research is finished.",
+   "listed": "2010-10-27",
+   "people": []
+  },
+  "358634": {
+   "name": "Chabad of Shenzhen",
+   "city": "Shenzhen",
+   "shetach": "china",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/358634",
+   "confidence": "fallback",
+   "note": "CrownHeights.info, 22 Jun 2006, 'New Chabad House Opens in Vietnam' (Lubavitch.com) (read Dec 8, plain fetch, the quote checked on the page): 'When Chabad representatives, Rabbi Sholem and Henny Chazan arrived in Shenzhen ... they had a list of ten Jews. Now their programs have taken off with more than 100 families'; no arrival year. Its chabad.org listing went up on Feb 12 2006 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2006-02-12), for when the research is finished.",
+   "listed": "2006-02-12",
+   "people": []
+  },
+  "1027917": {
+   "name": "The Gan",
+   "city": "Ho Chi Minh City",
+   "shetach": "vietnam",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/1027917",
+   "confidence": "fallback",
+   "note": "The preschool of Chabad in Ho Chi Minh City; Vietnam's first Chabad house opened in summer 2006 (CrownHeights.info, 22 Jun 2006, 2502, (read Dec 8, plain fetch, the quote checked on the page): 'This summer, Vietnam's first Chabad house will open in Ho Chi Minh City', with the Hartmans arriving in August); no year for the preschool. Its chabad.org listing went up on Nov 23 2009 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2009-11-23), for when the research is finished.",
+   "listed": "2009-11-23",
+   "people": []
+  },
+  "1618643": {
+   "name": "Yeshiva Gedolah",
+   "city": "Kinshasa",
+   "shetach": "central-africa",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/1618643",
+   "confidence": "fallback",
+   "note": "The yeshiva of Chabad-Lubavitch of Central Africa in Kinshasa (Rabbi Shlomo Bentolila, there since 1991). CrownHeights.info, 3 Oct 2011, 'Jewish Services Expand in Sub-Saharan Africa' (read Dec 8, plain fetch, the quote checked on the page): 'People find themselves unexpectedly alongside a synagogue and a yeshiva' (it was running in 2011); no start year. Its chabad.org listing went up on Sep 19 2011 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2011-09-19), for when the research is finished.",
+   "listed": "2011-09-19",
+   "people": []
+  },
+  "5683401": {
+   "name": "Chabad of Northland",
+   "city": "Wellington",
+   "shetach": "new-zealand",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/5683401",
+   "confidence": "fallback",
+   "note": "CrownHeights.info, 16 Nov 2022, 'As The Kinus Begins, Final Round of 24 Brand New Sefer Torah Recipients Announced' (read Dec 8, plain fetch, the quote checked on the page): 'Yitzchok Elchonon and Henny Kuperman, Chabad of Northland, Whangarei, New Zealand' (the listing's city says Wellington, where the Kupermans are listed since 2025, 6776293). Its chabad.org listing went up on Nov 7 2022 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2022-11-07), for when the research is finished.",
+   "listed": "2022-11-07",
+   "people": []
+  },
+  "6776293": {
+   "name": "Chabad of Wellington",
+   "city": "Wellington",
+   "shetach": "new-zealand",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/6776293",
+   "confidence": "fallback",
+   "note": "The Kupermans, Chabad of Northland (Whangarei, 5683401) in 2022; Chabad of New Zealand was based in Wellington in 2008 (CrownHeights.info, 11943); no year for this house. Its chabad.org listing went up on Feb 13 2025 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2025-02-13), for when the research is finished.",
+   "listed": "2025-02-13",
+   "people": []
+  },
+  "7108089": {
+   "name": "Chabad House Koh Phangan",
+   "city": "Koh Phangan Surat Thani",
+   "shetach": "thailand",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/7108089",
+   "confidence": "fallback",
+   "note": "CrownHeights.info, 21 Apr 2008, 'Israelis Abroad Celebrate Passover Under Heavy Security' (read Dec 8, plain fetch, the quote checked on the page): 'This year we are also holding Passover seders in several new locations – Koh Phangan for example' (a seder, not yet a house); no year for this house. Its chabad.org listing went up on Nov 10 2025 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2025-11-10), for when the research is finished.",
+   "listed": "2025-11-10",
+   "people": []
+  },
+  "6656076": {
+   "name": "Beis Menachem Tashkent",
+   "city": "Tashkent",
+   "shetach": "uzbekistan",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/6656076",
+   "confidence": "fallback",
+   "note": "A newer center in Tashkent; no year found. Its chabad.org listing went up on Nov 18 2024 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2024-11-18), for when the research is finished.",
+   "listed": "2024-11-18",
+   "people": []
+  },
+  "214174": {
+   "name": "Ganeinu International School & MAC (Menorah Academy of the Capital) Middle School",
+   "city": "Beijing",
+   "shetach": "china",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/214174",
+   "confidence": "batch",
+   "note": "The school of the Rohr Family Chabad Community Centre in Beijing: CrownHeights.info, 1 May 2006 (2102, (read Dec 8, plain fetch, the quote checked on the page)) mentions 'the Ganeinu school' in the new centre, so it was running by spring 2006. Its chabad.org listing date (2004-10-19) is an upload date, not an opening: listed 2004-10-19, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start). So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
+   "listed": "2004-10-19",
+   "people": []
+  },
+  "3369562": {
+   "name": "Kollel Torah",
+   "city": "Vienna",
+   "shetach": "austria",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/3369562",
+   "confidence": "fallback",
+   "note": "Its chabad.org listing went up on Jul 19 2016 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2016-07-19), for when the research is finished.",
+   "listed": "2016-07-19",
+   "people": []
+  },
+  "3560110": {
+   "name": "Chabad of Doebling",
+   "city": "Vienna",
+   "shetach": "austria",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/3560110",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2017-01-17) is an upload date, not an opening: 2017-01-17: one of 3 listings in Vienna put up the same day (a center typing in several listings at once). So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
+   "listed": "2017-01-17",
+   "people": []
+  },
+  "433796": {
+   "name": "Jewish Community of Sumqayit",
+   "city": "Sumqayit",
+   "shetach": "azerbaijan",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/433796",
+   "confidence": "fallback",
+   "note": "Its chabad.org listing went up on Oct 6 2006 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2006-10-06), for when the research is finished.",
+   "listed": "2006-10-06",
+   "people": []
+  },
+  "119270": {
+   "name": "Womens Seminar",
+   "city": "Antwerp",
+   "shetach": "belgium",
+   "year": null,
+   "how": "range",
+   "source": "https://www.chabad.org/jewish-centers/119270",
+   "confidence": "by2004",
+   "note": "No start year found. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+   "by": 2004,
+   "people": []
+  },
+  "213098": {
+   "name": "Yeshiva",
+   "city": "Antwerp",
+   "shetach": "belgium",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/213098",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2004-10-20) is an upload date, not an opening: listed 2004-10-20, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start). So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
+   "listed": "2004-10-20",
+   "people": []
+  },
+  "213099": {
+   "name": "Judaica Store",
+   "city": "Antwerp",
+   "shetach": "belgium",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/213099",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2004-10-20) is an upload date, not an opening: listed 2004-10-20, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start). So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
+   "listed": "2004-10-20",
+   "people": []
+  },
+  "6326183": {
+   "name": "Chabad of Berchem",
+   "city": "Berchem",
+   "shetach": "belgium",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/6326183",
+   "confidence": "fallback",
+   "note": "Its chabad.org listing went up on Feb 21 2024 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2024-02-21), for when the research is finished.",
+   "listed": "2024-02-21",
+   "people": []
+  },
+  "4578259": {
+   "name": "Shaarei Tsedek",
+   "city": "Willemstad",
+   "shetach": "caribbean",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/4578259",
+   "confidence": "fallback",
+   "note": "Its chabad.org listing went up on Dec 25 2019 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2019-12-25), for when the research is finished.",
+   "listed": "2019-12-25",
+   "people": []
+  },
+  "5780569": {
+   "name": "Weekday Location & Welcome Center",
+   "city": "Montego Bay",
+   "shetach": "caribbean",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/5780569",
+   "confidence": "fallback",
+   "note": "Its chabad.org listing went up on Jan 12 2023 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2023-01-12), for when the research is finished.",
+   "listed": "2023-01-12",
+   "people": []
+  },
+  "6157882": {
+   "name": "Preschool of the Arts",
+   "city": "Carolina",
+   "shetach": "caribbean",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/6157882",
+   "confidence": "fallback",
+   "note": "Its chabad.org listing went up on Nov 16 2023 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2023-11-16), for when the research is finished.",
+   "listed": "2023-11-16",
+   "people": []
+  },
+  "6712481": {
+   "name": "Chabad Dorado",
+   "city": "Dorado",
+   "shetach": "caribbean",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/6712481",
+   "confidence": "fallback",
+   "note": "Its chabad.org listing went up on Jan 1 2025 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2025-01-01), for when the research is finished.",
+   "listed": "2025-01-01",
+   "people": []
+  },
+  "176735": {
+   "name": "Chabad of Guangzhou",
+   "city": "Guangzhou",
+   "shetach": "china",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/176735",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2004-09-20) is an upload date, not an opening: listed 2004-09-20, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start). So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
+   "listed": "2004-09-20",
+   "people": []
+  },
+  "7501580": {
+   "name": "Chabad on Campus Nicosia",
+   "city": "Nicosia",
+   "shetach": "cyprus",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/7501580",
+   "confidence": "fallback",
+   "note": "Its chabad.org listing went up on Sep 16 2026 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2026-09-16), for when the research is finished.",
+   "listed": "2026-09-16",
+   "people": []
+  },
+  "439982": {
+   "name": "Chabad's 'Shelanu' Restaurant",
+   "city": "Praha 1",
+   "shetach": "czech-republic",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/439982",
+   "confidence": "fallback",
+   "note": "Its chabad.org listing went up on Oct 30 2006 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2006-10-30), for when the research is finished.",
+   "listed": "2006-10-30",
+   "people": []
+  },
+  "780867": {
+   "name": "The Maharal Institute",
+   "city": "Staré Mesto",
+   "shetach": "czech-republic",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/780867",
+   "confidence": "fallback",
+   "note": "Its chabad.org listing went up on Dec 4 2008 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2008-12-04), for when the research is finished.",
+   "listed": "2008-12-04",
+   "people": []
+  },
+  "249322": {
+   "name": "Yeladim Center",
+   "city": "Tallinn",
+   "shetach": "estonia",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/249322",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 1 EST listings put up that day (134 that day in all). So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
+   "listed": "2005-01-06",
+   "people": []
+  },
+  "332202": {
+   "name": "Or Avner Day School",
+   "city": "Tbilisi",
+   "shetach": "georgia-country",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/332202",
+   "confidence": "fallback",
+   "note": "Its chabad.org listing went up on Dec 2 2005 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2005-12-02), for when the research is finished.",
+   "listed": "2005-12-02",
+   "people": []
+  },
+  "481571": {
+   "name": "Kindergarten Or Avner",
+   "city": "Tbilisi",
+   "shetach": "georgia-country",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/481571",
+   "confidence": "fallback",
+   "note": "Its chabad.org listing went up on Feb 26 2007 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2007-02-26), for when the research is finished.",
+   "listed": "2007-02-26",
+   "people": []
+  },
+  "7298128": {
+   "name": "Chabad Crete - Hersonissos",
+   "city": "Limenas Chersonisou",
+   "shetach": "greece",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/7298128",
+   "confidence": "fallback",
+   "note": "Its chabad.org listing went up on Mar 25 2026 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2026-03-25), for when the research is finished.",
+   "listed": "2026-03-25",
+   "people": []
+  },
+  "6607537": {
+   "name": "CKids Budapest",
+   "city": "Budapest",
+   "shetach": "hungary",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/6607537",
+   "confidence": "fallback",
+   "note": "Its chabad.org listing went up on Oct 30 2024 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2024-10-30), for when the research is finished.",
+   "listed": "2024-10-30",
+   "people": []
+  },
+  "6817736": {
+   "name": "Jewish House Kecskemét",
+   "city": "Kecskemét",
+   "shetach": "hungary",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/6817736",
+   "confidence": "fallback",
+   "note": "Its chabad.org listing went up on May 14 2025 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2025-05-14), for when the research is finished.",
+   "listed": "2025-05-14",
+   "people": []
+  },
+  "6893293": {
+   "name": "Chabad of the Buda Mountains - Zsidóház Hegyvidék",
+   "city": "Budapest",
+   "shetach": "hungary",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/6893293",
+   "confidence": "fallback",
+   "note": "Its chabad.org listing went up on Jun 9 2025 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2025-06-09), for when the research is finished.",
+   "listed": "2025-06-09",
+   "people": []
+  },
+  "7109198": {
+   "name": "Ukranian Community",
+   "city": "Budapest",
+   "shetach": "hungary",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/7109198",
+   "confidence": "fallback",
+   "note": "Its chabad.org listing went up on Nov 18 2025 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2025-11-18), for when the research is finished.",
+   "listed": "2025-11-18",
+   "people": []
+  },
+  "7238434": {
+   "name": "Center for Jewish Students",
+   "city": "Budapest",
+   "shetach": "hungary",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/7238434",
+   "confidence": "fallback",
+   "note": "Its chabad.org listing went up on Apr 13 2026 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2026-04-13), for when the research is finished.",
+   "listed": "2026-04-13",
+   "people": []
+  },
+  "249353": {
+   "name": "Jewish Community of Almaty",
+   "city": "Almaty",
+   "shetach": "kazakhstan",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/249353",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 3 KAZ listings put up that day (134 that day in all); 1 of the 1 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
+   "listed": "2005-01-06",
+   "people": []
+  },
+  "251606": {
+   "name": "Summer Camp",
+   "city": "Almaty",
+   "shetach": "kazakhstan",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/251606",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 3 KAZ listings put up that day (134 that day in all); 1 of the 1 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
+   "listed": "2005-01-06",
+   "people": []
+  },
+  "4936722": {
+   "name": "Chabad Karaganda",
+   "city": "Karaganda",
+   "shetach": "kazakhstan",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/4936722",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2020-11-11) is an upload date, not an opening: 2020-11-11: one of 8 KAZ listings put up that day (15 that day in all); 3 of the 4 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
+   "listed": "2020-11-11",
+   "people": []
+  },
+  "4936723": {
+   "name": "Chabad Kostanay",
+   "city": "Kostanay",
+   "shetach": "kazakhstan",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/4936723",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2020-11-11) is an upload date, not an opening: 2020-11-11: one of 8 KAZ listings put up that day (15 that day in all); 3 of the 4 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
+   "listed": "2020-11-11",
+   "people": []
+  },
+  "4936727": {
+   "name": "Chabad Pavlodar",
+   "city": "Pavlodar",
+   "shetach": "kazakhstan",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/4936727",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2020-11-11) is an upload date, not an opening: 2020-11-11: one of 8 KAZ listings put up that day (15 that day in all); 3 of the 4 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
+   "listed": "2020-11-11",
+   "people": []
+  },
+  "249283": {
+   "name": "Jewish Elemantary School",
+   "city": "Bishkek",
+   "shetach": "kyrgyzstan",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/249283",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 2 KGZ listings put up that day (134 that day in all); 1 of the 1 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
+   "listed": "2005-01-06",
+   "people": []
+  },
+  "157624": {
+   "name": "Kosher Cafe L'chaim",
+   "city": "Riga",
+   "shetach": "latvia",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/157624",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2004-07-30) is an upload date, not an opening: listed 2004-07-30, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start). So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
+   "listed": "2004-07-30",
+   "people": []
+  },
+  "7239104": {
+   "name": "Chabad KSD",
+   "city": "Klaipeda",
+   "shetach": "lithuania",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/7239104",
+   "confidence": "fallback",
+   "note": "Its chabad.org listing went up on Apr 13 2026 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2026-04-13), for when the research is finished.",
+   "listed": "2026-04-13",
+   "people": []
+  },
+  "118693": {
+   "name": "Yistoky Monthly Newspaper",
+   "city": "Kishinev",
+   "shetach": "moldova",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/118693",
+   "confidence": "fallback",
+   "note": "Its chabad.org listing went up on Feb 27 2002 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2002-02-27), for when the research is finished.",
+   "listed": "2002-02-27",
+   "people": []
+  },
+  "6769385": {
+   "name": "CYP Moldova",
+   "city": "Kishinev",
+   "shetach": "moldova",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/6769385",
+   "confidence": "fallback",
+   "note": "Its chabad.org listing went up on Feb 13 2025 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2025-02-13), for when the research is finished.",
+   "listed": "2025-02-13",
+   "people": []
+  },
+  "6556094": {
+   "name": "Chabad Katowice",
+   "city": "Katowice",
+   "shetach": "poland",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/6556094",
+   "confidence": "fallback",
+   "note": "Its chabad.org listing went up on Oct 1 2024 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2024-10-01), for when the research is finished.",
+   "listed": "2024-10-01",
+   "people": []
+  },
+  "2324367": {
+   "name": "Casa Chabad Cascais",
+   "city": "Cascais",
+   "shetach": "portugal",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/2324367",
+   "confidence": "fallback",
+   "note": "Its chabad.org listing went up on Oct 9 2013 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2013-10-09), for when the research is finished.",
+   "listed": "2013-10-09",
+   "people": []
+  },
+  "869991": {
+   "name": "Chabad Synagogue - Yeshua Tova",
+   "city": "Bucharest",
+   "shetach": "romania",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/869991",
+   "confidence": "fallback",
+   "note": "Its chabad.org listing went up on Apr 6 2009 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2009-04-06), for when the research is finished.",
+   "listed": "2009-04-06",
+   "people": []
+  },
+  "7463712": {
+   "name": "Cteen Slovakia",
+   "city": "Bratislava",
+   "shetach": "slovakia",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/7463712",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2026-08-13) is an upload date, not an opening: 2026-08-13: one of 2 listings in Bratislava put up the same day (a center typing in several listings at once). So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
+   "listed": "2026-08-13",
+   "people": []
+  },
+  "7463715": {
+   "name": "Chabad Young Professionals Slovakia",
+   "city": "Bratislava",
+   "shetach": "slovakia",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/7463715",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2026-08-13) is an upload date, not an opening: 2026-08-13: one of 2 listings in Bratislava put up the same day (a center typing in several listings at once). So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
+   "listed": "2026-08-13",
+   "people": []
+  },
+  "7423564": {
+   "name": "Cteen Barcelona",
+   "city": "Barcelona",
+   "shetach": "spain",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/7423564",
+   "confidence": "fallback",
+   "note": "Its chabad.org listing went up on Aug 19 2026 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2026-08-19), for when the research is finished.",
+   "listed": "2026-08-19",
+   "people": []
+  },
+  "7303611": {
+   "name": "Chabad Cugat",
+   "city": "Sant Cugat del Vallès",
+   "shetach": "spain",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/7303611",
+   "confidence": "fallback",
+   "note": "Its chabad.org listing went up on Apr 30 2026 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2026-04-30), for when the research is finished.",
+   "listed": "2026-04-30",
+   "people": []
+  },
+  "7113762": {
+   "name": "Chabad Lidingo",
+   "city": "Lidingo",
+   "shetach": "sweden",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/7113762",
+   "confidence": "fallback",
+   "note": "Its chabad.org listing went up on Nov 18 2025 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2025-11-18), for when the research is finished.",
+   "listed": "2025-11-18",
+   "people": []
+  },
+  "268517": {
+   "name": "Ganon Eden Chabad",
+   "city": "Zurich",
+   "shetach": "switzerland",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/268517",
+   "confidence": "fallback",
+   "note": "Its chabad.org listing went up on Mar 30 2005 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2005-03-30), for when the research is finished.",
+   "listed": "2005-03-30",
+   "people": []
+  },
+  "4457348": {
+   "name": "Chabad Silver Coast Zurich",
+   "city": "Adliswil",
+   "shetach": "switzerland",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/4457348",
+   "confidence": "fallback",
+   "note": "Its chabad.org listing went up on Aug 15 2019 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2019-08-15), for when the research is finished.",
+   "listed": "2019-08-15",
+   "people": []
+  },
+  "4923271": {
+   "name": "Chabad Pai",
+   "city": "Pai",
+   "shetach": "thailand",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/4923271",
+   "confidence": "fallback",
+   "note": "Its chabad.org listing went up on Nov 11 2020 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2020-11-11), for when the research is finished.",
+   "listed": "2020-11-11",
+   "people": []
+  },
+  "5802562": {
+   "name": "Chabad of Nonthaburi - Nichada Thani",
+   "city": "Nonthaburi",
+   "shetach": "thailand",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/5802562",
+   "confidence": "fallback",
+   "note": "Its chabad.org listing went up on Feb 1 2023 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2023-02-01), for when the research is finished.",
+   "listed": "2023-02-01",
+   "people": []
+  },
+  "249319": {
+   "name": "Buharian Jewish Community",
+   "city": "Tashkent",
+   "shetach": "uzbekistan",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/249319",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 7 UZB listings put up that day (134 that day in all). So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
+   "listed": "2005-01-06",
+   "people": []
+  },
+  "250809": {
+   "name": "Kindergarten Ohel Menachem",
+   "city": "Tashkent",
+   "shetach": "uzbekistan",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/250809",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 7 UZB listings put up that day (134 that day in all). So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
+   "listed": "2005-01-06",
+   "people": []
+  },
+  "251725": {
+   "name": "Library",
+   "city": "Tashkent",
+   "shetach": "uzbekistan",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/251725",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 7 UZB listings put up that day (134 that day in all). So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
+   "listed": "2005-01-06",
+   "people": []
+  },
+  "249732": {
+   "name": "Jewish Day School Ohr Avner",
+   "city": "Bukhara",
+   "shetach": "uzbekistan",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/249732",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 7 UZB listings put up that day (134 that day in all). So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
+   "listed": "2005-01-06",
+   "people": []
+  },
+  "249734": {
+   "name": "Jewish Community of Buhara",
+   "city": "Bukhara",
+   "shetach": "uzbekistan",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/249734",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 7 UZB listings put up that day (134 that day in all). So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
+   "listed": "2005-01-06",
+   "people": []
+  },
+  "249317": {
+   "name": "Jewish Community of Samarkand",
+   "city": "Samarkand",
+   "shetach": "uzbekistan",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/249317",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 7 UZB listings put up that day (134 that day in all). So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
+   "listed": "2005-01-06",
+   "people": []
+  },
+  "119548": {
+   "name": "Bibliotheque Chayah Mouchka Lubavitch",
+   "city": "Meknes",
+   "shetach": "morocco",
+   "year": null,
+   "how": "range",
+   "source": "https://www.chabad.org/jewish-centers/119548",
+   "confidence": "by2004",
+   "note": "No start year found. A branch of Chabad Lubavitch au Maroc (117865, Casablanca, 1950); no year for this branch. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+   "by": 2004,
+   "people": []
+  },
+  "119549": {
+   "name": "Talmud Torah",
+   "city": "Meknes",
+   "shetach": "morocco",
+   "year": null,
+   "how": "range",
+   "source": "https://www.chabad.org/jewish-centers/119549",
+   "confidence": "by2004",
+   "note": "No start year found. A branch of Chabad Lubavitch au Maroc (117865, Casablanca, 1950); no year for this branch. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+   "by": 2004,
+   "people": []
+  },
+  "119532": {
+   "name": "Michlala Lubavitch",
+   "city": "Casablanca",
+   "shetach": "morocco",
+   "year": null,
+   "how": "range",
+   "source": "https://www.chabad.org/jewish-centers/119532",
+   "confidence": "by2004",
+   "note": "No start year found. A branch of Chabad Lubavitch au Maroc (117865, Casablanca, 1950); no year for this branch. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+   "by": 2004,
+   "people": []
+  },
+  "119537": {
+   "name": "Talmud Torah",
+   "city": "Fes",
+   "shetach": "morocco",
+   "year": null,
+   "how": "range",
+   "source": "https://www.chabad.org/jewish-centers/119537",
+   "confidence": "by2004",
+   "note": "No start year found. A branch of Chabad Lubavitch au Maroc (117865, Casablanca, 1950); no year for this branch. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+   "by": 2004,
+   "people": []
+  },
+  "119539": {
+   "name": "Bibliotheque Chayah Mouchka Lubavitch",
+   "city": "Fes",
+   "shetach": "morocco",
+   "year": null,
+   "how": "range",
+   "source": "https://www.chabad.org/jewish-centers/119539",
+   "confidence": "by2004",
+   "note": "No start year found. A branch of Chabad Lubavitch au Maroc (117865, Casablanca, 1950); no year for this branch. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+   "by": 2004,
+   "people": []
+  },
+  "119544": {
+   "name": "Bibliotheque Chayah Mouchka Lubavitch",
+   "city": "Marrakech",
+   "shetach": "morocco",
+   "year": null,
+   "how": "range",
+   "source": "https://www.chabad.org/jewish-centers/119544",
+   "confidence": "by2004",
+   "note": "No start year found. A branch of Chabad Lubavitch au Maroc (117865, Casablanca, 1950); no year for this branch. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+   "by": 2004,
+   "people": []
+  },
+  "119545": {
+   "name": "Talmud Torah",
+   "city": "Marrakech",
+   "shetach": "morocco",
+   "year": null,
+   "how": "range",
+   "source": "https://www.chabad.org/jewish-centers/119545",
+   "confidence": "by2004",
+   "note": "No start year found. A branch of Chabad Lubavitch au Maroc (117865, Casablanca, 1950); no year for this branch. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+   "by": 2004,
+   "people": []
+  },
+  "119550": {
+   "name": "Bibliotheque Chayah Mouchka Lubavitch",
+   "city": "Rabat",
+   "shetach": "morocco",
+   "year": null,
+   "how": "range",
+   "source": "https://www.chabad.org/jewish-centers/119550",
+   "confidence": "by2004",
+   "note": "No start year found. A branch of Chabad Lubavitch au Maroc (117865, Casablanca, 1950); no year for this branch. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+   "by": 2004,
+   "people": []
+  },
+  "119552": {
+   "name": "Talmud Torah",
+   "city": "Rabat",
+   "shetach": "morocco",
+   "year": null,
+   "how": "range",
+   "source": "https://www.chabad.org/jewish-centers/119552",
+   "confidence": "by2004",
+   "note": "No start year found. A branch of Chabad Lubavitch au Maroc (117865, Casablanca, 1950); no year for this branch. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+   "by": 2004,
+   "people": []
+  },
+  "119530": {
+   "name": "Agadir Synagogue",
+   "city": "Agadir",
+   "shetach": "morocco",
+   "year": null,
+   "how": "range",
+   "source": "https://www.chabad.org/jewish-centers/119530",
+   "confidence": "by2004",
+   "note": "No start year found. A branch of Chabad Lubavitch au Maroc (117865, Casablanca, 1950); no year for this branch. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+   "by": 2004,
+   "people": []
+  },
+  "119533": {
+   "name": "Beth Midrach LaRabanim VelaShochatin VelaSofrim",
+   "city": "Casablanca",
+   "shetach": "morocco",
+   "year": null,
+   "how": "range",
+   "source": "https://www.chabad.org/jewish-centers/119533",
+   "confidence": "by2004",
+   "note": "No start year found. A branch of Chabad Lubavitch au Maroc (117865, Casablanca, 1950); no year for this branch. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+   "by": 2004,
+   "people": []
+  },
+  "119541": {
+   "name": "Talmud Torah",
+   "city": "Kenitra",
+   "shetach": "morocco",
+   "year": null,
+   "how": "range",
+   "source": "https://www.chabad.org/jewish-centers/119541",
+   "confidence": "by2004",
+   "note": "No start year found. A branch of Chabad Lubavitch au Maroc (117865, Casablanca, 1950); no year for this branch. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+   "by": 2004,
+   "people": []
+  },
+  "119546": {
+   "name": "Beth 'Habad",
+   "city": "Meknes",
+   "shetach": "morocco",
+   "year": null,
+   "how": "range",
+   "source": "https://www.chabad.org/jewish-centers/119546",
+   "confidence": "by2004",
+   "note": "No start year found. A branch of Chabad Lubavitch au Maroc (117865, Casablanca, 1950); no year for this branch. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+   "by": 2004,
+   "people": []
+  },
+  "119555": {
+   "name": "Talmud Torah",
+   "city": "Tangier",
+   "shetach": "morocco",
+   "year": null,
+   "how": "range",
+   "source": "https://www.chabad.org/jewish-centers/119555",
+   "confidence": "by2004",
+   "note": "No start year found. A branch of Chabad Lubavitch au Maroc (117865, Casablanca, 1950); no year for this branch. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+   "by": 2004,
+   "people": []
+  },
+  "119244": {
+   "name": "Chabad Jewish Preschool",
+   "city": "Riga",
+   "shetach": "latvia",
+   "year": null,
+   "how": "range",
+   "source": "https://www.chabad.org/jewish-centers/119244",
+   "confidence": "by2004",
+   "note": "No start year found. A department of Chabad of Latvia in Riga; no year for it. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+   "by": 2004,
+   "people": []
+  },
+  "119245": {
+   "name": "Chabad Jewish Private School",
+   "city": "Riga",
+   "shetach": "latvia",
+   "year": null,
+   "how": "range",
+   "source": "https://www.chabad.org/jewish-centers/119245",
+   "confidence": "by2004",
+   "note": "No start year found. A department of Chabad of Latvia in Riga; no year for it. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+   "by": 2004,
+   "people": []
+  },
+  "119247": {
+   "name": "Gan Israel Camps",
+   "city": "Riga",
+   "shetach": "latvia",
+   "year": null,
+   "how": "range",
+   "source": "https://www.chabad.org/jewish-centers/119247",
+   "confidence": "by2004",
+   "note": "No start year found. A department of Chabad of Latvia in Riga; no year for it. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+   "by": 2004,
+   "people": []
+  },
+  "119081": {
+   "name": "Jewish Day School Bet Chana",
+   "city": "Tashkent",
+   "shetach": "uzbekistan",
+   "year": null,
+   "how": "range",
+   "source": "https://www.chabad.org/jewish-centers/119081",
+   "confidence": "by2004",
+   "note": "No start year found. A department of Chabad in Tashkent; the Jewish Community of Tashkent (119080) is dated 1990 from Rabbi Abba Dovid Gurevitch's arrival; no year for this department. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+   "by": 2004,
+   "people": []
+  },
+  "119083": {
+   "name": "Machon Chaya Mushka",
+   "city": "Tashkent",
+   "shetach": "uzbekistan",
+   "year": null,
+   "how": "range",
+   "source": "https://www.chabad.org/jewish-centers/119083",
+   "confidence": "by2004",
+   "note": "No start year found. A department of Chabad in Tashkent; the Jewish Community of Tashkent (119080) is dated 1990 from Rabbi Abba Dovid Gurevitch's arrival; no year for this department. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+   "by": 2004,
+   "people": []
+  },
+  "119084": {
+   "name": "Yeshiva Achei Tmimim",
+   "city": "Tashkent",
+   "shetach": "uzbekistan",
+   "year": null,
+   "how": "range",
+   "source": "https://www.chabad.org/jewish-centers/119084",
+   "confidence": "by2004",
+   "note": "No start year found. A department of Chabad in Tashkent; the Jewish Community of Tashkent (119080) is dated 1990 from Rabbi Abba Dovid Gurevitch's arrival; no year for this department. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+   "by": 2004,
+   "people": []
+  },
+  "119871": {
+   "name": "Merkaz Britot",
+   "city": "Tashkent",
+   "shetach": "uzbekistan",
+   "year": null,
+   "how": "range",
+   "source": "https://www.chabad.org/jewish-centers/119871",
+   "confidence": "by2004",
+   "note": "No start year found. A department of Chabad in Tashkent; the Jewish Community of Tashkent (119080) is dated 1990 from Rabbi Abba Dovid Gurevitch's arrival; no year for this department. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+   "by": 2004,
+   "people": []
+  },
+  "119872": {
+   "name": "Bikur Cholim Ahavas Yisroel",
+   "city": "Tashkent",
+   "shetach": "uzbekistan",
+   "year": null,
+   "how": "range",
+   "source": "https://www.chabad.org/jewish-centers/119872",
+   "confidence": "by2004",
+   "note": "No start year found. A department of Chabad in Tashkent; the Jewish Community of Tashkent (119080) is dated 1990 from Rabbi Abba Dovid Gurevitch's arrival; no year for this department. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+   "by": 2004,
+   "people": []
+  },
+  "119874": {
+   "name": "Kolel Levi Yitzchok - Sefardi",
+   "city": "Tashkent",
+   "shetach": "uzbekistan",
+   "year": null,
+   "how": "range",
+   "source": "https://www.chabad.org/jewish-centers/119874",
+   "confidence": "by2004",
+   "note": "No start year found. A department of Chabad in Tashkent; the Jewish Community of Tashkent (119080) is dated 1990 from Rabbi Abba Dovid Gurevitch's arrival; no year for this department. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+   "by": 2004,
+   "people": []
+  },
+  "119875": {
+   "name": "Kolel Levi Yitzhok",
+   "city": "Tashkent",
+   "shetach": "uzbekistan",
+   "year": null,
+   "how": "range",
+   "source": "https://www.chabad.org/jewish-centers/119875",
+   "confidence": "by2004",
+   "note": "No start year found. A department of Chabad in Tashkent; the Jewish Community of Tashkent (119080) is dated 1990 from Rabbi Abba Dovid Gurevitch's arrival; no year for this department. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+   "by": 2004,
+   "people": []
+  },
+  "119529": {
+   "name": "Synagogue Chabad",
+   "city": "Kishinev",
+   "shetach": "moldova",
+   "year": null,
+   "how": "range",
+   "source": "https://www.chabad.org/jewish-centers/119529",
+   "confidence": "by2004",
+   "note": "No start year found. A department of Chabad Lubavitch of Moldova (117940, dated 1989 from Rabbi Zalman Abelsky's arrival); no year for this department. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+   "by": 2004,
+   "people": []
+  },
+  "119880": {
+   "name": "Meals on Wheels",
+   "city": "Kishinev",
+   "shetach": "moldova",
+   "year": null,
+   "how": "range",
+   "source": "https://www.chabad.org/jewish-centers/119880",
+   "confidence": "by2004",
+   "note": "No start year found. A department of Chabad Lubavitch of Moldova (117940, dated 1989 from Rabbi Zalman Abelsky's arrival); no year for this department. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+   "by": 2004,
+   "people": []
+  },
+  "119527": {
+   "name": "Chabad-Kindergarten",
+   "city": "Kishinev",
+   "shetach": "moldova",
+   "year": null,
+   "how": "range",
+   "source": "https://www.chabad.org/jewish-centers/119527",
+   "confidence": "by2004",
+   "note": "No start year found. A department of Chabad Lubavitch of Moldova (117940, dated 1989 from Rabbi Zalman Abelsky's arrival); no year for this department. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+   "by": 2004,
+   "people": []
+  },
+  "118625": {
+   "name": "Bet Sefer Chabad",
+   "city": "Bangkok",
+   "shetach": "thailand",
+   "year": null,
+   "how": "range",
+   "source": "https://www.chabad.org/jewish-centers/118625",
+   "confidence": "by2004",
+   "note": "No start year found. A department of the Jewish Community of Thailand (117964, dated 1993 from Rabbi Yosef Kantor's arrival); no year for this department. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+   "by": 2004,
+   "people": []
+  },
+  "120258": {
+   "name": "Camp Gan Israel",
+   "city": "Bangkok",
+   "shetach": "thailand",
+   "year": null,
+   "how": "range",
+   "source": "https://www.chabad.org/jewish-centers/120258",
+   "confidence": "by2004",
+   "note": "No start year found. A department of the Jewish Community of Thailand (117964, dated 1993 from Rabbi Yosef Kantor's arrival); no year for this department. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+   "by": 2004,
+   "people": []
+  },
+  "120249": {
+   "name": "Hai Center For Youth",
+   "city": "Chêne-Bougeries",
+   "shetach": "switzerland",
+   "year": null,
+   "how": "range",
+   "source": "https://www.chabad.org/jewish-centers/120249",
+   "confidence": "by2004",
+   "note": "No start year found. A department of Chabad in Geneva (Chêne-Bougeries); no year for it. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+   "by": 2004,
+   "people": []
+  },
+  "120250": {
+   "name": "Heder Habad",
+   "city": "Chêne-Bougeries",
+   "shetach": "switzerland",
+   "year": null,
+   "how": "range",
+   "source": "https://www.chabad.org/jewish-centers/120250",
+   "confidence": "by2004",
+   "note": "No start year found. A department of Chabad in Geneva (Chêne-Bougeries); no year for it. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+   "by": 2004,
+   "people": []
   }
  }
 }

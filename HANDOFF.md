@@ -20,7 +20,31 @@ site's picture), don't keep retrying with curl (the classifier also blocks that 
 
 **No deploy checks after research pushes (owner, Dec 8: "I don't want you to be checking every time now. Page deploying ... I don't want that to become a new step of the research").** Push and report; don't poll GitHub Actions or Pages.
 
-## ▶ Dec 8 (latest): Russia's founding years, batch ru-01 (notes work/founding-years/russia.md)
+## ▶ Dec 8 (latest): the small territories, batch sm-01 (notes work/founding-years/small-world.md)
+- **Owner, Dec 8:** "go through all the small territories that have low research ... get some of the small hitters out
+  of the way".
+- **Worklist:** `work/founding-years/small-world/list.json`, 143 dots with no entry in the small shetachim/countries
+  (121 chabad.org listings, 22 extra dots).
+- **Applied:** 134 entries.
+  - 19 high, 15 medium, 4 range (years in the notes file).
+  - 36 by2004 (Morocco's 14 branches, Tashkent's 7 departments, Riga, Kishinev, Bangkok, Geneva, Budapest's Chevra
+    Shas, Tasmania, Zurich).
+  - 21 batch (FSU 2005-01-06, Kazakhstan 2020-11-11, Slovakia 2026-08-13, late-2004 backlog).
+  - 39 fallback.
+  - Nine extra dots have no source and no entry.
+- **Effect:** in those shetachim, high went from 12 to 30 listings and medium from 100 to 115; listings with no entry
+  went from 161 to 28 (the rest are mikvaot).
+- **Roll call:**
+  - Thailand's 1993 now agrees: Kantor's Jewish Community of Thailand, 14 Iyar 5753.
+  - Martinique: 2010 is applied. The roll call's 2024 is the Naparsteks.
+  - Albania: now a 2010–2026 range.
+  - India stays open: the roll call says 2001; Mumbai is 5764.
+- **Useful sources:**
+  - Chabad.org's May 2014 Caribbean story (2598706), which has a year for every Caribbean couple.
+  - The template Chabad-house sites' `/en/about/` pages ("Founded by ... in the year ...").
+  - CrownHeights.info's WP API for the shliach's earliest story.
+
+## ▶ Dec 8: Russia's founding years, batch ru-01 (notes work/founding-years/russia.md)
 - **Owner, Dec 8: "Run a round of research on Russia, please."** Also: the repo is now
   **yechezkelbinstok-dev/shluchim** (the old shetachim name is a redirect he made); push there.
 - **FEOR's city pages are the best source for Russia** (feor.ru/administrative-units/<city>/, about 140 cities): the

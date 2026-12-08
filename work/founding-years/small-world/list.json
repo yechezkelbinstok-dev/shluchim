@@ -1,0 +1,1432 @@
+[
+ {
+  "id": "1112440",
+  "name": "Chabad-Lubavitch of Martinique",
+  "city": "Schoelcher",
+  "shetach": "(none)",
+  "country": "FRA",
+  "type": "Chabad House",
+  "who": "Rabbi Reouven Naparstek",
+  "listed": "2010-02-02"
+ },
+ {
+  "id": "117785",
+  "name": "Agudas Chasidei Chabad Austria - Headquarters",
+  "city": "Vienna",
+  "shetach": "austria",
+  "country": "AUT",
+  "type": "Synagogue",
+  "who": "Rabbi Jacob Biderman",
+  "listed": "2004-07-22"
+ },
+ {
+  "id": "3369562",
+  "name": "Kollel Torah",
+  "city": "Vienna",
+  "shetach": "austria",
+  "country": "AUT",
+  "type": "Adult Education",
+  "who": "Rabbi Yechiel Michel Butman",
+  "listed": "2016-07-19"
+ },
+ {
+  "id": "extra-austria-vienna-seminary",
+  "name": "Chabad Seminary of Austria",
+  "city": "Vienna",
+  "shetach": "austria",
+  "country": "AUT",
+  "type": "",
+  "who": "Rabbi Zalman Raskin",
+  "listed": null
+ },
+ {
+  "id": "3560110",
+  "name": "Chabad of Doebling",
+  "city": "Vienna",
+  "shetach": "austria",
+  "country": "AUT",
+  "type": "Synagogue",
+  "who": "Rabbi Shaya Boas",
+  "listed": "2017-01-17"
+ },
+ {
+  "id": "433796",
+  "name": "Jewish Community of Sumqayit",
+  "city": "Sumqayit",
+  "shetach": "azerbaijan",
+  "country": "AZE",
+  "type": "",
+  "who": "Rabbi Mendy Leichter",
+  "listed": "2006-10-06"
+ },
+ {
+  "id": "extra-brussels-ejcc",
+  "name": "European Jewish Community Centre",
+  "city": "Brussels",
+  "shetach": "belgium",
+  "country": "BEL",
+  "type": "",
+  "who": "Rabbi Avi Tawil",
+  "listed": null
+ },
+ {
+  "id": "119270",
+  "name": "Womens Seminar",
+  "city": "Antwerp",
+  "shetach": "belgium",
+  "country": "BEL",
+  "type": "Adult Education",
+  "who": "Mrs. Richa Slavaticki",
+  "listed": "2004-07-22"
+ },
+ {
+  "id": "213098",
+  "name": "Yeshiva",
+  "city": "Antwerp",
+  "shetach": "belgium",
+  "country": "BEL",
+  "type": "Semichah Program",
+  "who": "Rabbi Mendel Tvardovitz",
+  "listed": "2004-10-20"
+ },
+ {
+  "id": "213099",
+  "name": "Judaica Store",
+  "city": "Antwerp",
+  "shetach": "belgium",
+  "country": "BEL",
+  "type": "Judaica/Gift Shop",
+  "who": "",
+  "listed": "2004-10-20"
+ },
+ {
+  "id": "6326183",
+  "name": "Chabad of Berchem",
+  "city": "Berchem",
+  "shetach": "belgium",
+  "country": "BEL",
+  "type": "",
+  "who": "Rabbi Yossi Slavaticki",
+  "listed": "2024-02-21"
+ },
+ {
+  "id": "6763970",
+  "name": "European Jewish Study Network",
+  "city": "Brussels",
+  "shetach": "belgium",
+  "country": "BEL",
+  "type": "",
+  "who": "Rabbi Sholom Liberow",
+  "listed": "2025-02-10"
+ },
+ {
+  "id": "1324248",
+  "name": "Chabad of Sunny Beach",
+  "city": "Sunny Beach",
+  "shetach": "bulgaria",
+  "country": "BGR",
+  "type": "Chabad House",
+  "who": "Rabbi Yosef Salamon",
+  "listed": "2010-10-27"
+ },
+ {
+  "id": "extra-bulgaria-bansko",
+  "name": "Chabad Bansko",
+  "city": "Bansko",
+  "shetach": "bulgaria",
+  "country": "BGR",
+  "type": "",
+  "who": "Rabbi Yosef Salamon",
+  "listed": null
+ },
+ {
+  "id": "2043131",
+  "name": "Chabad Cayman Jewish Community Center",
+  "city": "Grand Cayman",
+  "shetach": "caribbean",
+  "country": "CYM",
+  "type": "Chabad House",
+  "who": "Rabbi Berel Pewzner",
+  "listed": "2012-11-19"
+ },
+ {
+  "id": "4578259",
+  "name": "Shaarei Tsedek",
+  "city": "Willemstad",
+  "shetach": "caribbean",
+  "country": "CUW",
+  "type": "Synagogue",
+  "who": "",
+  "listed": "2019-12-25"
+ },
+ {
+  "id": "5780569",
+  "name": "Weekday Location & Welcome Center",
+  "city": "Montego Bay",
+  "shetach": "caribbean",
+  "country": "JAM",
+  "type": "",
+  "who": "",
+  "listed": "2023-01-12"
+ },
+ {
+  "id": "6157882",
+  "name": "Preschool of the Arts",
+  "city": "Carolina",
+  "shetach": "caribbean",
+  "country": "PRI",
+  "type": "Preschool",
+  "who": "",
+  "listed": "2023-11-16"
+ },
+ {
+  "id": "6712481",
+  "name": "Chabad Dorado",
+  "city": "Dorado",
+  "shetach": "caribbean",
+  "country": "PRI",
+  "type": "",
+  "who": "Rabbi Mendel Zarchi",
+  "listed": "2025-01-01"
+ },
+ {
+  "id": "6717988",
+  "name": "Chabad of the North Coast DR",
+  "city": "Puerto Plata",
+  "shetach": "caribbean",
+  "country": "DOM",
+  "type": "Chabad House",
+  "who": "Rabbi Daniel Silco",
+  "listed": "2025-01-16"
+ },
+ {
+  "id": "1618643",
+  "name": "Yeshiva Gedolah",
+  "city": "Kinshasa",
+  "shetach": "central-africa",
+  "country": "COD",
+  "type": "Yeshivah Gedolah",
+  "who": "",
+  "listed": "2011-09-19"
+ },
+ {
+  "id": "4088988",
+  "name": "Chabad Lubavitch of Côte-d'Ivoire",
+  "city": "Abidjan",
+  "shetach": "central-africa",
+  "country": "CIV",
+  "type": "",
+  "who": "Rabbi Yerachmiel Bensaid",
+  "listed": "2018-08-21"
+ },
+ {
+  "id": "6664214",
+  "name": "Chabad Tanzania",
+  "city": "Dar es Salaam",
+  "shetach": "central-africa",
+  "country": "TZA",
+  "type": "Jewish Community Center",
+  "who": "Rabbi Shimon Menachem Aziza",
+  "listed": "2024-11-26"
+ },
+ {
+  "id": "extra-tanzania-zanzibar",
+  "name": "Chabad House Zanzibar",
+  "city": "Nungwi",
+  "shetach": "central-africa",
+  "country": "TZA",
+  "type": "",
+  "who": "Rabbi Mendi Neeman",
+  "listed": null
+ },
+ {
+  "id": "214174",
+  "name": "Ganeinu International School & MAC (Menorah Academy of the Capital) Middle School",
+  "city": "Beijing",
+  "shetach": "china",
+  "country": "CHN",
+  "type": "Day School",
+  "who": "Mrs. Dini Freundlich",
+  "listed": "2004-10-19"
+ },
+ {
+  "id": "430517",
+  "name": "Rohr Family Chabad Community Centre",
+  "city": "Beijing",
+  "shetach": "china",
+  "country": "CHN",
+  "type": "Chabad House",
+  "who": "Rabbi Shimon Freundlich",
+  "listed": "2006-09-27"
+ },
+ {
+  "id": "118511",
+  "name": "Chabad Lubavitch of Beijing",
+  "city": "Beijing",
+  "shetach": "china",
+  "country": "CHN",
+  "type": "Chabad House",
+  "who": "Rabbi Shimon Freundlich",
+  "listed": "2004-07-22"
+ },
+ {
+  "id": "176735",
+  "name": "Chabad of Guangzhou",
+  "city": "Guangzhou",
+  "shetach": "china",
+  "country": "CHN",
+  "type": "Jewish Community Center",
+  "who": "Rabbi Eli Rozenberg",
+  "listed": "2004-09-20"
+ },
+ {
+  "id": "358634",
+  "name": "Chabad of Shenzhen",
+  "city": "Shenzhen",
+  "shetach": "china",
+  "country": "CHN",
+  "type": "Chabad House",
+  "who": "Rabbi Sholem Ber Chazan",
+  "listed": "2006-02-12"
+ },
+ {
+  "id": "7501580",
+  "name": "Chabad on Campus Nicosia",
+  "city": "Nicosia",
+  "shetach": "cyprus",
+  "country": "CYP",
+  "type": "",
+  "who": "Rabbi Chalom Benmoussa",
+  "listed": "2026-09-16"
+ },
+ {
+  "id": "extra-cyprus-latchi",
+  "name": "Chabad of Latchi",
+  "city": "Latchi",
+  "shetach": "cyprus",
+  "country": "CYP",
+  "type": "",
+  "who": "Rabbi Mendy Lipsker",
+  "listed": null
+ },
+ {
+  "id": "extra-cyprus-nicosia",
+  "name": "Chabad of Nicosia",
+  "city": "Nicosia",
+  "shetach": "cyprus",
+  "country": "CYP",
+  "type": "",
+  "who": "Rabbi Menachem Mendel Raskin",
+  "listed": null
+ },
+ {
+  "id": "439982",
+  "name": "Chabad's 'Shelanu' Restaurant",
+  "city": "Praha 1",
+  "shetach": "czech-republic",
+  "country": "CZE",
+  "type": "Restaurant",
+  "who": "",
+  "listed": "2006-10-30"
+ },
+ {
+  "id": "780867",
+  "name": "The Maharal Institute",
+  "city": "Staré Mesto",
+  "shetach": "czech-republic",
+  "country": "CZE",
+  "type": "Semichah Program",
+  "who": "",
+  "listed": "2008-12-04"
+ },
+ {
+  "id": "7390615",
+  "name": "Chabad Jylland",
+  "city": "Jylland",
+  "shetach": "denmark",
+  "country": "DNK",
+  "type": "",
+  "who": "Rabbi Levy Loewenthal",
+  "listed": "2026-07-09"
+ },
+ {
+  "id": "249322",
+  "name": "Yeladim Center",
+  "city": "Tallinn",
+  "shetach": "estonia",
+  "country": "EST",
+  "type": "Preschool",
+  "who": "",
+  "listed": "2005-01-06"
+ },
+ {
+  "id": "332202",
+  "name": "Or Avner Day School",
+  "city": "Tbilisi",
+  "shetach": "georgia-country",
+  "country": "GEO",
+  "type": "Day School",
+  "who": "Rabbi Ben Zion Israelashvili",
+  "listed": "2005-12-02"
+ },
+ {
+  "id": "481571",
+  "name": "Kindergarten Or Avner",
+  "city": "Tbilisi",
+  "shetach": "georgia-country",
+  "country": "GEO",
+  "type": "Preschool",
+  "who": "Rabbi Meir Kozlovsky",
+  "listed": "2007-02-26"
+ },
+ {
+  "id": "3548711",
+  "name": "Chabad of Rhodes",
+  "city": "Rhodes",
+  "shetach": "greece",
+  "country": "GRC",
+  "type": "Chabad House",
+  "who": "Rabbi Uri Medina",
+  "listed": "2017-01-31"
+ },
+ {
+  "id": "7298128",
+  "name": "Chabad Crete - Hersonissos",
+  "city": "Limenas Chersonisou",
+  "shetach": "greece",
+  "country": "GRC",
+  "type": "Chabad House",
+  "who": "Rabbi Shneor Zalman Turnheim",
+  "listed": "2026-03-25"
+ },
+ {
+  "id": "119008",
+  "name": "Cong. Chevra Shas-Lubavitch",
+  "city": "Budapest",
+  "shetach": "hungary",
+  "country": "HUN",
+  "type": "Synagogue",
+  "who": "Rabbi Boruch Oberlander",
+  "listed": "2004-07-22"
+ },
+ {
+  "id": "119260",
+  "name": "Gan Menachem Kindergarten and Beis Menachem School",
+  "city": "Budapest",
+  "shetach": "hungary",
+  "country": "HUN",
+  "type": "Hebrew School",
+  "who": "Mrs. Batsheva Oberlander",
+  "listed": "2004-07-22"
+ },
+ {
+  "id": "6607537",
+  "name": "CKids Budapest",
+  "city": "Budapest",
+  "shetach": "hungary",
+  "country": "HUN",
+  "type": "",
+  "who": "Rabbi Levi Greenberg",
+  "listed": "2024-10-30"
+ },
+ {
+  "id": "extra-hungary-budapest-zsilip",
+  "name": "ZSILIP Jewish Community Center",
+  "city": "Budapest",
+  "shetach": "hungary",
+  "country": "HUN",
+  "type": "Jewish Community Center",
+  "who": "Rabbi Shmuel Glitzenstein",
+  "listed": null
+ },
+ {
+  "id": "6817736",
+  "name": "Jewish House Kecskemét",
+  "city": "Kecskemét",
+  "shetach": "hungary",
+  "country": "HUN",
+  "type": "",
+  "who": "Rabbi Shalom Dov Ber Radziner",
+  "listed": "2025-05-14"
+ },
+ {
+  "id": "6893293",
+  "name": "Chabad of the Buda Mountains - Zsidóház Hegyvidék",
+  "city": "Budapest",
+  "shetach": "hungary",
+  "country": "HUN",
+  "type": "",
+  "who": "Rabbi Aharon Yitzhak Keszler",
+  "listed": "2025-06-09"
+ },
+ {
+  "id": "7109198",
+  "name": "Ukranian Community",
+  "city": "Budapest",
+  "shetach": "hungary",
+  "country": "HUN",
+  "type": "",
+  "who": "Mrs. Dafna Goldberg",
+  "listed": "2025-11-18"
+ },
+ {
+  "id": "7238434",
+  "name": "Center for Jewish Students",
+  "city": "Budapest",
+  "shetach": "hungary",
+  "country": "HUN",
+  "type": "",
+  "who": "Rabbi Yakov Blesofsky",
+  "listed": "2026-04-13"
+ },
+ {
+  "id": "extra-hungary-budapest-castle",
+  "name": "Buda Castle Synagogue (Budavári Zsinagóga)",
+  "city": "Budapest",
+  "shetach": "hungary",
+  "country": "HUN",
+  "type": "",
+  "who": "Rabbi Asher Faith",
+  "listed": null
+ },
+ {
+  "id": "extra-hungary-budapest-nagyfuvaros",
+  "name": "Nagyfuvaros Street Synagogue",
+  "city": "Budapest",
+  "shetach": "hungary",
+  "country": "HUN",
+  "type": "Synagogue",
+  "who": "Rabbi Chaim Shaul Glitzenstein",
+  "listed": null
+ },
+ {
+  "id": "118651",
+  "name": "Chabad-Lubavitch of Mumbai",
+  "city": "Mumbai",
+  "shetach": "india",
+  "country": "IND",
+  "type": "Jewish Community Center",
+  "who": "Rabbi Israel Kozlovsky",
+  "listed": "2004-07-22"
+ },
+ {
+  "id": "7011809",
+  "name": "Chabad Dharamsala",
+  "city": "Dharamsala",
+  "shetach": "india",
+  "country": "IND",
+  "type": "",
+  "who": "Rabbi Dror Moshe Shaul",
+  "listed": "2025-09-10"
+ },
+ {
+  "id": "extra-india-goa-anjuna",
+  "name": "Chabad Goa (Anjuna)",
+  "city": "Anjuna",
+  "shetach": "india",
+  "country": "IND",
+  "type": "",
+  "who": "",
+  "listed": null
+ },
+ {
+  "id": "249353",
+  "name": "Jewish Community of Almaty",
+  "city": "Almaty",
+  "shetach": "kazakhstan",
+  "country": "KAZ",
+  "type": "Synagogue",
+  "who": "",
+  "listed": "2005-01-06"
+ },
+ {
+  "id": "251606",
+  "name": "Summer Camp",
+  "city": "Almaty",
+  "shetach": "kazakhstan",
+  "country": "KAZ",
+  "type": "Overnight Camp",
+  "who": "",
+  "listed": "2005-01-06"
+ },
+ {
+  "id": "4936722",
+  "name": "Chabad Karaganda",
+  "city": "Karaganda",
+  "shetach": "kazakhstan",
+  "country": "KAZ",
+  "type": "Chabad House",
+  "who": "Rabbi Asher Eliyahu Tumarkin",
+  "listed": "2020-11-11"
+ },
+ {
+  "id": "4936723",
+  "name": "Chabad Kostanay",
+  "city": "Kostanay",
+  "shetach": "kazakhstan",
+  "country": "KAZ",
+  "type": "",
+  "who": "Rabbi Menacham Mendel Zalmanov",
+  "listed": "2020-11-11"
+ },
+ {
+  "id": "4936727",
+  "name": "Chabad Pavlodar",
+  "city": "Pavlodar",
+  "shetach": "kazakhstan",
+  "country": "KAZ",
+  "type": "",
+  "who": "Rabbi Shimon Ash",
+  "listed": "2020-11-11"
+ },
+ {
+  "id": "249283",
+  "name": "Jewish Elemantary School",
+  "city": "Bishkek",
+  "shetach": "kyrgyzstan",
+  "country": "KGZ",
+  "type": "Day School",
+  "who": "",
+  "listed": "2005-01-06"
+ },
+ {
+  "id": "119244",
+  "name": "Chabad Jewish Preschool",
+  "city": "Riga",
+  "shetach": "latvia",
+  "country": "LVA",
+  "type": "Preschool",
+  "who": "Mrs. Rivkah Glazman",
+  "listed": "2004-07-22"
+ },
+ {
+  "id": "119245",
+  "name": "Chabad Jewish Private School",
+  "city": "Riga",
+  "shetach": "latvia",
+  "country": "LVA",
+  "type": "Day School",
+  "who": "Mrs. Rivkah Glazman",
+  "listed": "2004-07-22"
+ },
+ {
+  "id": "119247",
+  "name": "Gan Israel Camps",
+  "city": "Riga",
+  "shetach": "latvia",
+  "country": "LVA",
+  "type": "Day Camp",
+  "who": "Mrs. Rachel Kot",
+  "listed": "2004-07-22"
+ },
+ {
+  "id": "157624",
+  "name": "Kosher Cafe L'chaim",
+  "city": "Riga",
+  "shetach": "latvia",
+  "country": "LVA",
+  "type": "Restaurant",
+  "who": "Rabbi Shneur Zalman Kot",
+  "listed": "2004-07-30"
+ },
+ {
+  "id": "7239104",
+  "name": "Chabad KSD",
+  "city": "Klaipeda",
+  "shetach": "lithuania",
+  "country": "LTU",
+  "type": "",
+  "who": "Rabbi Yosef Yizchak Shlomo  Pevzner",
+  "listed": "2026-04-13"
+ },
+ {
+  "id": "extra-albania-tirana",
+  "name": "Chabad Jewish Center of Albania",
+  "city": "Tirana",
+  "shetach": "lower-balkans",
+  "country": "ALB",
+  "type": "",
+  "who": "Rabbi Yoel Kaplan",
+  "listed": null
+ },
+ {
+  "id": "117940",
+  "name": "Chabad Lubavitch of Moldova",
+  "city": "Kishinev",
+  "shetach": "moldova",
+  "country": "MDA",
+  "type": "Chabad House",
+  "who": "Rabbi Zushe Abelsky",
+  "listed": "2004-07-22"
+ },
+ {
+  "id": "118693",
+  "name": "Yistoky Monthly Newspaper",
+  "city": "Kishinev",
+  "shetach": "moldova",
+  "country": "MDA",
+  "type": "Chabad House",
+  "who": "",
+  "listed": "2002-02-27"
+ },
+ {
+  "id": "119529",
+  "name": "Synagogue Chabad",
+  "city": "Kishinev",
+  "shetach": "moldova",
+  "country": "MDA",
+  "type": "Synagogue",
+  "who": "",
+  "listed": "2004-07-22"
+ },
+ {
+  "id": "119880",
+  "name": "Meals on Wheels",
+  "city": "Kishinev",
+  "shetach": "moldova",
+  "country": "MDA",
+  "type": "Social Services",
+  "who": "",
+  "listed": "2004-07-22"
+ },
+ {
+  "id": "6769385",
+  "name": "CYP Moldova",
+  "city": "Kishinev",
+  "shetach": "moldova",
+  "country": "MDA",
+  "type": "",
+  "who": "Rabbi Shneur Tiefenbrun",
+  "listed": "2025-02-13"
+ },
+ {
+  "id": "119527",
+  "name": "Chabad-Kindergarten",
+  "city": "Kishinev",
+  "shetach": "moldova",
+  "country": "MDA",
+  "type": "Preschool",
+  "who": "",
+  "listed": "2004-07-22"
+ },
+ {
+  "id": "extra-moldova-bendery",
+  "name": "Chabad of Transnistria – Bendery Synagogue",
+  "city": "Bendery",
+  "shetach": "moldova",
+  "country": "MDA",
+  "type": "",
+  "who": "Rabbi Mendel Gotzel",
+  "listed": null
+ },
+ {
+  "id": "extra-moldova-beltsy",
+  "name": "Chabad of Beltsy",
+  "city": "Beltsy",
+  "shetach": "moldova",
+  "country": "MDA",
+  "type": "",
+  "who": "Rabbi Mendel Axelrod",
+  "listed": null
+ },
+ {
+  "id": "extra-moldova-airport",
+  "name": "Chabad of Kishinev Airport",
+  "city": "Kishinev",
+  "shetach": "moldova",
+  "country": "MDA",
+  "type": "",
+  "who": "Rabbi Shmuel Zalmanov",
+  "listed": null
+ },
+ {
+  "id": "extra-montenegro-budva",
+  "name": "Chabad of Budva",
+  "city": "Budva",
+  "shetach": "montenegro",
+  "country": "MNE",
+  "type": "",
+  "who": "Rabbi Eliezer Ehrenfeld",
+  "listed": null
+ },
+ {
+  "id": "119548",
+  "name": "Bibliotheque Chayah Mouchka Lubavitch",
+  "city": "Meknes",
+  "shetach": "morocco",
+  "country": "MAR",
+  "type": "Chabad House",
+  "who": "",
+  "listed": "2004-07-22"
+ },
+ {
+  "id": "119549",
+  "name": "Talmud Torah",
+  "city": "Meknes",
+  "shetach": "morocco",
+  "country": "MAR",
+  "type": "Hebrew School",
+  "who": "",
+  "listed": "2004-07-22"
+ },
+ {
+  "id": "119532",
+  "name": "Michlala Lubavitch",
+  "city": "Casablanca",
+  "shetach": "morocco",
+  "country": "MAR",
+  "type": "High School - Girls",
+  "who": "",
+  "listed": "2004-07-22"
+ },
+ {
+  "id": "119537",
+  "name": "Talmud Torah",
+  "city": "Fes",
+  "shetach": "morocco",
+  "country": "MAR",
+  "type": "Hebrew School",
+  "who": "",
+  "listed": "2004-07-22"
+ },
+ {
+  "id": "119539",
+  "name": "Bibliotheque Chayah Mouchka Lubavitch",
+  "city": "Fes",
+  "shetach": "morocco",
+  "country": "MAR",
+  "type": "Chabad House",
+  "who": "",
+  "listed": "2004-07-22"
+ },
+ {
+  "id": "119544",
+  "name": "Bibliotheque Chayah Mouchka Lubavitch",
+  "city": "Marrakech",
+  "shetach": "morocco",
+  "country": "MAR",
+  "type": "Chabad House",
+  "who": "",
+  "listed": "2004-07-22"
+ },
+ {
+  "id": "119545",
+  "name": "Talmud Torah",
+  "city": "Marrakech",
+  "shetach": "morocco",
+  "country": "MAR",
+  "type": "Hebrew School",
+  "who": "",
+  "listed": "2004-07-22"
+ },
+ {
+  "id": "119550",
+  "name": "Bibliotheque Chayah Mouchka Lubavitch",
+  "city": "Rabat",
+  "shetach": "morocco",
+  "country": "MAR",
+  "type": "Chabad House",
+  "who": "",
+  "listed": "2004-07-22"
+ },
+ {
+  "id": "119552",
+  "name": "Talmud Torah",
+  "city": "Rabat",
+  "shetach": "morocco",
+  "country": "MAR",
+  "type": "Hebrew School",
+  "who": "",
+  "listed": "2004-07-22"
+ },
+ {
+  "id": "119530",
+  "name": "Agadir Synagogue",
+  "city": "Agadir",
+  "shetach": "morocco",
+  "country": "MAR",
+  "type": "Synagogue",
+  "who": "",
+  "listed": "2004-07-22"
+ },
+ {
+  "id": "119533",
+  "name": "Beth Midrach LaRabanim VelaShochatin VelaSofrim",
+  "city": "Casablanca",
+  "shetach": "morocco",
+  "country": "MAR",
+  "type": "Semichah Program",
+  "who": "",
+  "listed": "2004-07-22"
+ },
+ {
+  "id": "119541",
+  "name": "Talmud Torah",
+  "city": "Kenitra",
+  "shetach": "morocco",
+  "country": "MAR",
+  "type": "Hebrew School",
+  "who": "",
+  "listed": "2004-07-22"
+ },
+ {
+  "id": "119546",
+  "name": "Beth 'Habad",
+  "city": "Meknes",
+  "shetach": "morocco",
+  "country": "MAR",
+  "type": "Chabad House",
+  "who": "",
+  "listed": "2004-07-22"
+ },
+ {
+  "id": "119555",
+  "name": "Talmud Torah",
+  "city": "Tangier",
+  "shetach": "morocco",
+  "country": "MAR",
+  "type": "Hebrew School",
+  "who": "",
+  "listed": "2004-07-22"
+ },
+ {
+  "id": "5683401",
+  "name": "Chabad of Northland",
+  "city": "Wellington",
+  "shetach": "new-zealand",
+  "country": "NZL",
+  "type": "",
+  "who": "",
+  "listed": "2022-11-07"
+ },
+ {
+  "id": "extra-chabad-new-zealand",
+  "name": "Chabad of New Zealand",
+  "city": "Auckland",
+  "shetach": "new-zealand",
+  "country": "NZL",
+  "type": "",
+  "who": "Rabbi Menachem Mendel Goldstein",
+  "listed": null
+ },
+ {
+  "id": "6776293",
+  "name": "Chabad of Wellington",
+  "city": "Wellington",
+  "shetach": "new-zealand",
+  "country": "NZL",
+  "type": "",
+  "who": "Rabbi Yitzchok Elchanan Kuperman",
+  "listed": "2025-02-13"
+ },
+ {
+  "id": "6556094",
+  "name": "Chabad Katowice",
+  "city": "Katowice",
+  "shetach": "poland",
+  "country": "POL",
+  "type": "",
+  "who": "Rabbi Refael Popack",
+  "listed": "2024-10-01"
+ },
+ {
+  "id": "2324367",
+  "name": "Casa Chabad Cascais",
+  "city": "Cascais",
+  "shetach": "portugal",
+  "country": "PRT",
+  "type": "Chabad House",
+  "who": "Rabbi Meir Simcha Zayantz",
+  "listed": "2013-10-09"
+ },
+ {
+  "id": "6637186",
+  "name": "Chabad of Southern Portugal",
+  "city": "Vilamoura",
+  "shetach": "portugal",
+  "country": "PRT",
+  "type": "",
+  "who": "Rabbi Menachem Wagner",
+  "listed": "2024-11-14"
+ },
+ {
+  "id": "4542360",
+  "name": "Chabad of Sunshine Coast",
+  "city": "Sunshine Coast",
+  "shetach": "rara",
+  "country": "AUS",
+  "type": "",
+  "who": "Rabbi Oshy Goodman",
+  "listed": "2020-01-07"
+ },
+ {
+  "id": "869991",
+  "name": "Chabad Synagogue - Yeshua Tova",
+  "city": "Bucharest",
+  "shetach": "romania",
+  "country": "ROU",
+  "type": "Synagogue",
+  "who": "",
+  "listed": "2009-04-06"
+ },
+ {
+  "id": "extra-riyadh",
+  "name": "Chabad center",
+  "city": "Riyadh",
+  "shetach": "saudi-arabia",
+  "country": "SAU",
+  "type": "",
+  "who": "",
+  "listed": null
+ },
+ {
+  "id": "7463712",
+  "name": "Cteen Slovakia",
+  "city": "Bratislava",
+  "shetach": "slovakia",
+  "country": "SVK",
+  "type": "Youth Center",
+  "who": "Rabbi Sholom Myers",
+  "listed": "2026-08-13"
+ },
+ {
+  "id": "7463715",
+  "name": "Chabad Young Professionals Slovakia",
+  "city": "Bratislava",
+  "shetach": "slovakia",
+  "country": "SVK",
+  "type": "Young Professionals",
+  "who": "Rabbi Sholom Myers",
+  "listed": "2026-08-13"
+ },
+ {
+  "id": "118315",
+  "name": "Chabad Lubavitch de Barcelona",
+  "city": "Barcelona",
+  "shetach": "spain",
+  "country": "ESP",
+  "type": "Jewish Community Center",
+  "who": "Rabbi Dovid M. M. Libersohn",
+  "listed": "2004-07-22"
+ },
+ {
+  "id": "7423564",
+  "name": "Cteen Barcelona",
+  "city": "Barcelona",
+  "shetach": "spain",
+  "country": "ESP",
+  "type": "",
+  "who": "Mrs. Nechama Dina Libersohn",
+  "listed": "2026-08-19"
+ },
+ {
+  "id": "3710207",
+  "name": "Chabad Lubavitch of Ibiza",
+  "city": "Ibiza Town",
+  "shetach": "spain",
+  "country": "ESP",
+  "type": "Chabad House",
+  "who": "Rabbi Menachem Mendel Engelsman",
+  "listed": "2017-10-25"
+ },
+ {
+  "id": "5599244",
+  "name": "Chabad of the Canary Islands - Tenerife",
+  "city": "Tenerife",
+  "shetach": "spain",
+  "country": "ESP",
+  "type": "Chabad House",
+  "who": "Rabbi Noam Rosen",
+  "listed": "2022-10-25"
+ },
+ {
+  "id": "7303611",
+  "name": "Chabad Cugat",
+  "city": "Sant Cugat del Vallès",
+  "shetach": "spain",
+  "country": "ESP",
+  "type": "",
+  "who": "Rabbi Shalom Ber Libersohn",
+  "listed": "2026-04-30"
+ },
+ {
+  "id": "extra-spain-madrid-central",
+  "name": "Chabad of Central Madrid",
+  "city": "Madrid",
+  "shetach": "spain",
+  "country": "ESP",
+  "type": "",
+  "who": "Rabbi Zalman Goldstein",
+  "listed": null
+ },
+ {
+  "id": "extra-spain-girona",
+  "name": "Chabad of Girona",
+  "city": "Girona",
+  "shetach": "spain",
+  "country": "ESP",
+  "type": "",
+  "who": "Rabbi Avrohom Rosenberg",
+  "listed": null
+ },
+ {
+  "id": "extra-spain-barcelona-call",
+  "name": "Chabad of Barcelona – Jewish Quarter",
+  "city": "Barcelona",
+  "shetach": "spain",
+  "country": "ESP",
+  "type": "",
+  "who": "Rabbi Dovid M. M. Libersohn",
+  "listed": null
+ },
+ {
+  "id": "7113762",
+  "name": "Chabad Lidingo",
+  "city": "Lidingo",
+  "shetach": "sweden",
+  "country": "SWE",
+  "type": "",
+  "who": "Rabbi Avraham Deutch",
+  "listed": "2025-11-18"
+ },
+ {
+  "id": "120249",
+  "name": "Hai Center For Youth",
+  "city": "Chêne-Bougeries",
+  "shetach": "switzerland",
+  "country": "CHE",
+  "type": "Children's Club",
+  "who": "",
+  "listed": "2004-07-22"
+ },
+ {
+  "id": "120250",
+  "name": "Heder Habad",
+  "city": "Chêne-Bougeries",
+  "shetach": "switzerland",
+  "country": "CHE",
+  "type": "Hebrew School",
+  "who": "",
+  "listed": "2004-07-22"
+ },
+ {
+  "id": "117900",
+  "name": "Chabad Lubavitch Switzerland",
+  "city": "Zurich",
+  "shetach": "switzerland",
+  "country": "CHE",
+  "type": "Chabad House",
+  "who": "Rabbi Mendel Rosenfeld",
+  "listed": "2004-07-22"
+ },
+ {
+  "id": "268517",
+  "name": "Ganon Eden Chabad",
+  "city": "Zurich",
+  "shetach": "switzerland",
+  "country": "CHE",
+  "type": "Preschool",
+  "who": "Mrs. Deby Rosenfeld",
+  "listed": "2005-03-30"
+ },
+ {
+  "id": "4457348",
+  "name": "Chabad Silver Coast Zurich",
+  "city": "Adliswil",
+  "shetach": "switzerland",
+  "country": "CHE",
+  "type": "Jewish Community Center",
+  "who": "Rabbi Nochum Bernstein",
+  "listed": "2019-08-15"
+ },
+ {
+  "id": "extra-switzerland-crans-montana",
+  "name": "Beit Yossef – Chabad of Crans-Montana",
+  "city": "Crans-Montana",
+  "shetach": "switzerland",
+  "country": "CHE",
+  "type": "",
+  "who": "Rabbi Levi Yitzchak Pevzner",
+  "listed": null
+ },
+ {
+  "id": "117749",
+  "name": "Chabad of Tasmania",
+  "city": "Kings Meadows",
+  "shetach": "tasmania",
+  "country": "AUS",
+  "type": "Chabad House",
+  "who": "Rabbi Yochanan Gordon",
+  "listed": "2004-07-22"
+ },
+ {
+  "id": "117964",
+  "name": "Jewish Community of Thailand",
+  "city": "Bangkok",
+  "shetach": "thailand",
+  "country": "THA",
+  "type": "Jewish Community Center",
+  "who": "Rabbi Yosef Chaim Kantor",
+  "listed": "2004-07-22"
+ },
+ {
+  "id": "118625",
+  "name": "Bet Sefer Chabad",
+  "city": "Bangkok",
+  "shetach": "thailand",
+  "country": "THA",
+  "type": "Hebrew School",
+  "who": "Rabbi David Hadad",
+  "listed": "2004-07-22"
+ },
+ {
+  "id": "120258",
+  "name": "Camp Gan Israel",
+  "city": "Bangkok",
+  "shetach": "thailand",
+  "country": "THA",
+  "type": "Day Camp",
+  "who": "Mrs. Nechama Dina Kantor",
+  "listed": "2004-07-22"
+ },
+ {
+  "id": "564778",
+  "name": "Chabad-Lubavitch of Phuket",
+  "city": "Phuket",
+  "shetach": "thailand",
+  "country": "THA",
+  "type": "Chabad House",
+  "who": "Rabbi Sholom Dovber Glitzenstein",
+  "listed": "2007-09-06"
+ },
+ {
+  "id": "4923271",
+  "name": "Chabad Pai",
+  "city": "Pai",
+  "shetach": "thailand",
+  "country": "THA",
+  "type": "",
+  "who": "Rabbi Menachem Mendel Zajac",
+  "listed": "2020-11-11"
+ },
+ {
+  "id": "5802562",
+  "name": "Chabad of Nonthaburi - Nichada Thani",
+  "city": "Nonthaburi",
+  "shetach": "thailand",
+  "country": "THA",
+  "type": "",
+  "who": "Rabbi Mendel Wenkert",
+  "listed": "2023-02-01"
+ },
+ {
+  "id": "6891065",
+  "name": "Chabad L'Kehilah Phuket",
+  "city": "Phuket",
+  "shetach": "thailand",
+  "country": "THA",
+  "type": "Chabad House",
+  "who": "Rabbi Avraham Greenberg",
+  "listed": "2025-05-19"
+ },
+ {
+  "id": "7108089",
+  "name": "Chabad House Koh Phangan",
+  "city": "Koh Phangan Surat Thani",
+  "shetach": "thailand",
+  "country": "THA",
+  "type": "",
+  "who": "Rabbi Dovber Deutsch",
+  "listed": "2025-11-10"
+ },
+ {
+  "id": "extra-bangkok-even-chen",
+  "name": "Even Chen Synagogue",
+  "city": "Bangkok",
+  "shetach": "thailand",
+  "country": "THA",
+  "type": "",
+  "who": "Rabbi David Hadad",
+  "listed": null
+ },
+ {
+  "id": "4920073",
+  "name": "Chabad of United Arab Emirates",
+  "city": "Dubai",
+  "shetach": "united-arab-emirates",
+  "country": "ARE",
+  "type": "Jewish Community Center",
+  "who": "Rabbi Levi Duchman",
+  "listed": "2020-10-24"
+ },
+ {
+  "id": "119080",
+  "name": "Jewish Community of Tashkent",
+  "city": "Tashkent",
+  "shetach": "uzbekistan",
+  "country": "UZB",
+  "type": "Synagogue",
+  "who": "",
+  "listed": "2004-07-22"
+ },
+ {
+  "id": "119081",
+  "name": "Jewish Day School Bet Chana",
+  "city": "Tashkent",
+  "shetach": "uzbekistan",
+  "country": "UZB",
+  "type": "Day School",
+  "who": "",
+  "listed": "2004-07-22"
+ },
+ {
+  "id": "119083",
+  "name": "Machon Chaya Mushka",
+  "city": "Tashkent",
+  "shetach": "uzbekistan",
+  "country": "UZB",
+  "type": "Teachers' Seminary",
+  "who": "",
+  "listed": "2004-07-22"
+ },
+ {
+  "id": "119084",
+  "name": "Yeshiva Achei Tmimim",
+  "city": "Tashkent",
+  "shetach": "uzbekistan",
+  "country": "UZB",
+  "type": "Yeshivah Gedolah",
+  "who": "",
+  "listed": "2004-07-22"
+ },
+ {
+  "id": "119871",
+  "name": "Merkaz Britot",
+  "city": "Tashkent",
+  "shetach": "uzbekistan",
+  "country": "UZB",
+  "type": "Social Services",
+  "who": "",
+  "listed": "2004-07-22"
+ },
+ {
+  "id": "119872",
+  "name": "Bikur Cholim Ahavas Yisroel",
+  "city": "Tashkent",
+  "shetach": "uzbekistan",
+  "country": "UZB",
+  "type": "Social Services",
+  "who": "",
+  "listed": "2004-07-22"
+ },
+ {
+  "id": "119874",
+  "name": "Kolel Levi Yitzchok - Sefardi",
+  "city": "Tashkent",
+  "shetach": "uzbekistan",
+  "country": "UZB",
+  "type": "Kollel",
+  "who": "",
+  "listed": "2004-07-22"
+ },
+ {
+  "id": "249319",
+  "name": "Buharian Jewish Community",
+  "city": "Tashkent",
+  "shetach": "uzbekistan",
+  "country": "UZB",
+  "type": "Jewish Community Center",
+  "who": "",
+  "listed": "2005-01-06"
+ },
+ {
+  "id": "250809",
+  "name": "Kindergarten Ohel Menachem",
+  "city": "Tashkent",
+  "shetach": "uzbekistan",
+  "country": "UZB",
+  "type": "Preschool",
+  "who": "",
+  "listed": "2005-01-06"
+ },
+ {
+  "id": "251725",
+  "name": "Library",
+  "city": "Tashkent",
+  "shetach": "uzbekistan",
+  "country": "UZB",
+  "type": "Library",
+  "who": "",
+  "listed": "2005-01-06"
+ },
+ {
+  "id": "6656076",
+  "name": "Beis Menachem Tashkent",
+  "city": "Tashkent",
+  "shetach": "uzbekistan",
+  "country": "UZB",
+  "type": "",
+  "who": "Rabbi Chaim Moshe Mordechai Shaikevitz",
+  "listed": "2024-11-18"
+ },
+ {
+  "id": "249732",
+  "name": "Jewish Day School Ohr Avner",
+  "city": "Bukhara",
+  "shetach": "uzbekistan",
+  "country": "UZB",
+  "type": "Day School",
+  "who": "",
+  "listed": "2005-01-06"
+ },
+ {
+  "id": "249734",
+  "name": "Jewish Community of Buhara",
+  "city": "Bukhara",
+  "shetach": "uzbekistan",
+  "country": "UZB",
+  "type": "Synagogue",
+  "who": "",
+  "listed": "2005-01-06"
+ },
+ {
+  "id": "119875",
+  "name": "Kolel Levi Yitzhok",
+  "city": "Tashkent",
+  "shetach": "uzbekistan",
+  "country": "UZB",
+  "type": "Kollel",
+  "who": "",
+  "listed": "2004-07-22"
+ },
+ {
+  "id": "249317",
+  "name": "Jewish Community of Samarkand",
+  "city": "Samarkand",
+  "shetach": "uzbekistan",
+  "country": "UZB",
+  "type": "Jewish Community Center",
+  "who": "Rabbi Itzchok Jacobsohn",
+  "listed": "2005-01-06"
+ },
+ {
+  "id": "1027917",
+  "name": "The Gan",
+  "city": "Ho Chi Minh City",
+  "shetach": "vietnam",
+  "country": "VNM",
+  "type": "Preschool",
+  "who": "Mrs. Rachel Hartman",
+  "listed": "2009-11-23"
+ },
+ {
+  "id": "7100073",
+  "name": "Chabad of Sapa",
+  "city": "Sapa",
+  "shetach": "vietnam",
+  "country": "VNM",
+  "type": "",
+  "who": "Rabbi Akiva Sheinberger",
+  "listed": "2025-11-26"
+ }
+]
