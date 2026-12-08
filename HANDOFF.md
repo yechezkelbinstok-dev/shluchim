@@ -31,6 +31,25 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
 
 **No deploy checks after research pushes (owner, Dec 8: "I don't want you to be checking every time now. Page deploying ... I don't want that to become a new step of the research").** Push and report; don't poll GitHub Actions or Pages.
 
+## ▶ Dec 8 (latest): earlier people, batch pr-01 (notes work/founding-years/predecessors.md)
+
+- The owner asked whether the research looks for earlier people (who ran a center before the couple we credit).
+  Mostly it had not. Owner's rule, applied here: a place's year is its first Chabad rabbi's, not a successor's.
+- Step 1 (free, The Rebbe's Impact records, no year changed), as leads for step 3:
+  - 69 centers where The Rebbe's Impact has the same center two or more years before our year.
+  - 42 towns with an earlier couple nobody accounts for.
+  - Scripts and output are in `work/founding-years/predecessors/`.
+- Step 2 (old chabad.org pages via the Internet Archive, through Firecrawl, about 27 credits): checked the 19 dated
+  centers whose listing is two or more years older than our year.
+  - Changed:
+    - Beverly-Salem 2023 → fallback 2006 (the Greenes, 2007).
+    - Rice 2016 → by2004 (Schmuklers' Chabad On Campus Houston, listing 2004).
+    - West Davie 2014 → 2011 low (the Goodmans).
+    - Chabad of Yardley 2015 → 2011 low (Yehuda Shemtov, Beryl Frankel).
+    - The Shul at Yardley → range by 2011.
+  - Notes on 7 more.
+- Step 3 still to do: read the 69 and the 42 one by one.
+
 ## ▶ Dec 8 (latest): Italy's founding years, batch it-01 (notes work/founding-years/italy.md)
 - 33 entries. The 17 Italian listings with no entry are done, and the Rebbe's Impact years were checked against Chabad
   Italy's own history (chabad.it/about).

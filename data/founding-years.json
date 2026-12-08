@@ -2745,24 +2745,35 @@
    "name": "Chabad of Beverly-Salem",
    "city": "Beverly, MA",
    "shetach": "north-shore-of-massachusetts",
-   "year": 2023,
+   "year": null,
    "date": "2023-08",
-   "how": "stated",
-   "source": "https://www.lubavitch.com/building-jewish-pride-on-the-north-shore",
-   "note": "Lubavitch.com, 28 Oct 2024: Rabbi Mendel and Fraidy Barber 'moved to the North Shore in August 2023 to establish Chabad of Beverly-Salem', the fifth Chabad house on the North Shore.",
-   "confidence": "high",
+   "how": "listing",
+   "source": "https://web.archive.org/web/20071224144827/http://www.chabad.org/centers/default_cdo/aid/402434/jewish/Chabad-of-Beverly.htm",
+   "note": "The Internet Archive's copy of its chabad.org page, 24 Dec 2007 (https://web.archive.org/web/20071224144827/http://www.chabad.org/centers/default_cdo/aid/402434/jewish/Chabad-of-Beverly.htm) (read Dec 8 through Firecrawl): 'Chabad of Beverly', 9 Whitaker Way, Beverly, MA; 'Rabbi Shmuel Greene, Co-director', 'Mrs. Esther Greene, Co-director' (its phone, 732-485-7122, is a New Jersey number). So the listing, up since 12 July 2006, was first the Greenes' Chabad of Beverly, 17 years before the Barbers came in August 2023 to establish Chabad of Beverly-Salem. When the Greenes began, and how long they stayed, was not found. A place's year is its first Chabad rabbi's, so the year is now the listing's (2006), a fallback. Was 2023 high. Earlier note: Lubavitch.com, 28 Oct 2024: Rabbi Mendel and Fraidy Barber 'moved to the North Shore in August 2023 to establish Chabad of Beverly-Salem', the fifth Chabad house on the North Shore.",
+   "confidence": "fallback",
    "people": [
     {
+     "name": "Rabbi Shmuel Greene",
+     "role": "director",
+     "seen": "2007"
+    },
+    {
+     "name": "Esther Greene",
+     "role": "director",
+     "seen": "2007"
+    },
+    {
      "name": "Rabbi Mendel Barber",
-     "role": "founder",
+     "role": "director",
      "from": "2023"
     },
     {
      "name": "Fraidy Barber",
-     "role": "founder",
+     "role": "director",
      "from": "2023"
     }
-   ]
+   ],
+   "listed": "2006-07-12"
   },
   "3817417": {
    "name": "Tobin Bridge Chabad",
@@ -3396,7 +3407,7 @@
    "how": "stated",
    "confidence": "high",
    "source": "https://www.jewishkauai.org/templates/articlecco_cdo/aid/2274253/jewish/AboutUs.htm",
-   "note": "Its own site (jewishkauai.org, read through Firecrawl Dec 8, the quote checked on the page): 'The Kauai Jewish Center was established in 2013, to serve the Jewish community of Kauai. ... In 2013, along with their daughter Moussia, the Goldmans made the move to Kauai to fulfill this mission.'. HIGH (the center itself; before that the Goldmans came on visits from New York, which may be why its domain dates from 2007). Was 2007 low. Earlier note: Its own website, jewishkauai.org (its chabad.org record's site), registered 2007-11-12 (RDAP) and first archived 2007-12-24 (Internet Archive): dates within a year of 2007, the archived pages were not read (a capture can be a parked or blank page), so this is no evidence; LOW (owner, Dec 8: 'If both sources suck, it still sucks at the end of the day'; website-age pass). No founding report found. chabad.org's listing number (594376) is from about Nov 2007 (an article of 18 Nov 2007 is 596066); a kosher directory says 'Since 2010'. Rabbi Michoel Goldman led Chabad of Kaua'i by Oct 2010 (its first Torah scroll, CrownHeights.info). He commuted from New York 'for many years' before the family moved to Kauai full-time (ChabadInfo), about 2021 by Chabad.org's 'past five years' (2026). Its chabad.org listing went up on Nov 26 2007 (chabad.org's own record), so it existed by then. Fallback (owner, Nov 11: 'I guess they can be low but obviously it must be noted'): no source found for its start (the searches above), so the year is the one its chabad.org listing went up (2007-11-26), entered as LOW. Checked first on the 685 centers that have a high-confidence year and a listing made after July 2004: 71% were listed the same year they began, 79% within a year, 10% three or more years later.",
+   "note": "Its own site (jewishkauai.org, read through Firecrawl Dec 8, the quote checked on the page): 'The Kauai Jewish Center was established in 2013, to serve the Jewish community of Kauai. ... In 2013, along with their daughter Moussia, the Goldmans made the move to Kauai to fulfill this mission.'. HIGH (the center itself; before that the Goldmans came on visits from New York, which may be why its domain dates from 2007). Was 2007 low. Earlier note: Its own website, jewishkauai.org (its chabad.org record's site), registered 2007-11-12 (RDAP) and first archived 2007-12-24 (Internet Archive): dates within a year of 2007, the archived pages were not read (a capture can be a parked or blank page), so this is no evidence; LOW (owner, Dec 8: 'If both sources suck, it still sucks at the end of the day'; website-age pass). No founding report found. chabad.org's listing number (594376) is from about Nov 2007 (an article of 18 Nov 2007 is 596066); a kosher directory says 'Since 2010'. Rabbi Michoel Goldman led Chabad of Kaua'i by Oct 2010 (its first Torah scroll, CrownHeights.info). He commuted from New York 'for many years' before the family moved to Kauai full-time (ChabadInfo), about 2021 by Chabad.org's 'past five years' (2026). Its chabad.org listing went up on Nov 26 2007 (chabad.org's own record), so it existed by then. Fallback (owner, Nov 11: 'I guess they can be low but obviously it must be noted'): no source found for its start (the searches above), so the year is the one its chabad.org listing went up (2007-11-26), entered as LOW. Checked first on the 685 centers that have a high-confidence year and a listing made after July 2004: 71% were listed the same year they began, 79% within a year, 10% three or more years later. Checked Dec 8 (pr-01, earlier people): The Internet Archive's copy of its chabad.org page, 24 Dec 2007 (https://web.archive.org/web/20071224031408/http://www.chabad.org/centers/default_cdo/aid/594376/jewish/Chabad-Kauai.htm) (read Dec 8 through Firecrawl): 'Chabad Kauai', Kapa'a; 'Rabbi Michoel Goldman, Director' (site JewishKauai.org). The same couple: no one before the Goldmans, who directed it from New York before moving there in 2013.",
    "people": [
     {
      "name": "Rabbi Michoel Goldman",
@@ -15366,7 +15377,7 @@
    "year": 2013,
    "how": "stated",
    "source": "https://www.collive.com/show_news.rtx?id=52607",
-   "note": "COLlive (its first Torah): 'Established in 2013, Chabad at Monterra has been servicing the needs of the fast-growing Jewish community'; Rabbi Adi and Malky Goodman. COLlive (16 March 2024): it 'celebrated its 10th anniversary'. IRS: 'Chabod At Monterra Inc', exempt from Aug 2014.",
+   "note": "COLlive (its first Torah): 'Established in 2013, Chabad at Monterra has been servicing the needs of the fast-growing Jewish community'; Rabbi Adi and Malky Goodman. COLlive (16 March 2024): it 'celebrated its 10th anniversary'. IRS: 'Chabod At Monterra Inc', exempt from Aug 2014. Checked Dec 8 (pr-01, earlier people): The Goodmans ran Chabad of West Davie before Monterra: the Internet Archive's copy of that chabad.org page (15 Nov 2011) has 'Rabbi Adi Goodman, Co-director' and 'Mrs. Malky Goodman, Co-director', and its listing went up 28 March 2011 (see 1479894, now 2011).",
    "confidence": "high",
    "people": [
     {
@@ -16294,20 +16305,30 @@
    "name": "Chabad of West Davie",
    "city": "Davie",
    "shetach": "florida",
-   "year": 2014,
-   "how": "stated",
-   "source": "https://www.chabadofwestdavie.com/templates/articlecco_cdo/aid/4024114/jewish/Faculty.htm",
-   "note": "Its own site: 'since founding Chabad of West Davie in 2014 Rabbi Mendel and Mushky Spalter' (he was ordained in 2011). IRS: 'Chabad Lubavitch Of West Davie Inc', exempt from Dec 2015. (The chabad.org listing number is from about 2011, perhaps reused.)",
-   "confidence": "high",
+   "year": 2011,
+   "how": "first-mention",
+   "source": "https://web.archive.org/web/20111115004422/http://www.chabad.org/centers/default_cdo/aid/1479894/jewish/Chabad-of-West-Davie.htm",
+   "note": "The Internet Archive's copy of its chabad.org page, 15 Nov 2011 (https://web.archive.org/web/20111115004422/http://www.chabad.org/centers/default_cdo/aid/1479894/jewish/Chabad-of-West-Davie.htm) (read Dec 8 through Firecrawl): 'Chabad of West Davie', 256 East Royal Cove Circle, Davie; 'Rabbi Adi Goodman, Co-director', 'Mrs. Malky Goodman, Co-director'. CrownHeights.info, 24 Nov 2011 ('Holocaust Survivors' Cooking Inspires Florida Women'): 'Malky Goodman of Chabad West Davie'. The listing went up 28 March 2011, and The Rebbe's Impact also has Chabad of West Davie in 2011. The Goodmans went on to found Chabad at Monterra (2013, its own entry), and the Spalters founded Chabad of West Davie anew in 2014 on this listing. A place's year is its first Chabad rabbi's: 2011, low (it rests on the listing date; the Goodmans may have begun a little earlier). Was 2014 high. Earlier note: Its own site: 'since founding Chabad of West Davie in 2014 Rabbi Mendel and Mushky Spalter' (he was ordained in 2011). IRS: 'Chabad Lubavitch Of West Davie Inc', exempt from Dec 2015. (The chabad.org listing number is from about 2011, perhaps reused.)",
+   "confidence": "low",
    "people": [
     {
-     "name": "Rabbi Mendel Spalter",
+     "name": "Rabbi Adi Goodman",
      "role": "founder",
+     "seen": "2011"
+    },
+    {
+     "name": "Malky Goodman",
+     "role": "founder",
+     "seen": "2011"
+    },
+    {
+     "name": "Rabbi Mendel Spalter",
+     "role": "director",
      "from": "2014"
     },
     {
      "name": "Mushky Spalter",
-     "role": "founder",
+     "role": "director",
      "from": "2014"
     }
    ]
@@ -21224,7 +21245,7 @@
    "how": "news",
    "confidence": "medium",
    "source": "https://crownheights.info/shlichus/26421/new-shluchim-to-texas/",
-   "note": "CrownHeights.info, 17 May 2010: 'Rabbi Asher and Dini Hecht ... have recently moved on Shlichus to the Rio Grande Valley of Texas where they will be establishing a new Chabad center', appointed by Rabbi Shimon Lazaroff. But chabad.org already listed Chabad of the Rio Grande Valley (397245, a listing from about 2005) beside a July 2007 report on Camp Gan Israel on South Padre Island, so there was something under that name before the Hechts: medium.",
+   "note": "CrownHeights.info, 17 May 2010: 'Rabbi Asher and Dini Hecht ... have recently moved on Shlichus to the Rio Grande Valley of Texas where they will be establishing a new Chabad center', appointed by Rabbi Shimon Lazaroff. But chabad.org already listed Chabad of the Rio Grande Valley (397245, a listing from about 2005) beside a July 2007 report on Camp Gan Israel on South Padre Island, so there was something under that name before the Hechts: medium. Checked Dec 8 (pr-01, earlier people): The Internet Archive's copy of its chabad.org page, 24 Dec 2008 (https://web.archive.org/web/20081224105600/http://www.chabad.org/centers/default_cdo/aid/397245/jewish/Camp-Gan-Israel-South-Padre-Island.htm) (read Dec 8 through Firecrawl): the listing was then 'Camp Gan Israel South Padre Island', an overnight camp at 904 Padre Boulevard under Rabbi Shimon Lazaroff's regional headquarters in Houston; by Sept 2010 it was Chabad of the Rio Grande Valley. So the earlier use of the listing was the summer camp, not a Chabad house: the Hechts' 2010 stays.",
    "people": [
     {
      "name": "Rabbi Asher Hecht",
@@ -21647,24 +21668,35 @@
    "name": "Chabad at Rice University",
    "city": "Houston",
    "shetach": "texas",
-   "year": 2016,
+   "year": null,
    "date": "May 2016",
-   "how": "stated",
-   "confidence": "medium",
-   "source": "https://www.jewishriceu.com/templates/articlecco_cdo/aid/3334279/jewish/Meet-the-Slonim-Family.htm",
-   "note": "Its own 'Meet the Slonim Family' page: Rabbi Shmuli (Shmuel) and Nechama Slonim 'moved to Houston in May of 2016 to establish Chabad on Campus for Jewish students in Houston' (Rice, the University of Houston and the medical schools); it was at 1950 Dryden Road before the new Grinshtein center (1915 University Blvd., ground broken 2026). But the chabad.org listing (157731) is far older (about 2004), so a Chabad at Rice existed before them, perhaps the Medical Center's: medium.",
+   "how": "range",
+   "confidence": "by2004",
+   "source": "https://web.archive.org/web/20120819001124/http://www.chabad.org/centers/default_cdo/aid/157731/jewish/Chabad-On-Campus.htm",
+   "note": "The Internet Archive's copy of its chabad.org page, 19 Aug 2012 (https://web.archive.org/web/20120819001124/http://www.chabad.org/centers/default_cdo/aid/157731/jewish/Chabad-On-Campus.htm) (read Dec 8 through Firecrawl): 'Chabad On Campus', Houston, TX; 'Rabbi Yitzchok Schmukler, Co-Director', 'Mrs. Malky Schmukler, Co-Director' (the same in April 2013). The Schmuklers were associate directors of Chabad at the Texas Medical Center (Aishel House) by 2006 (CrownHeights.info, 2 Feb 2006: 'under the directorship of Rabbi Lazer & Rochel Lazaroff and Rabbi Yitzchok & Malky Schmukler'), and moved to League City in the summer of 2012 to start Chabad of the Bay Area. The listing went up 2 Aug 2004. So Chabad on Campus in Houston was there long before the Slonims (2016), at least from 2004; who began it and when was not found. No year (by 2004). Was 2016 medium. Earlier note: Its own 'Meet the Slonim Family' page: Rabbi Shmuli (Shmuel) and Nechama Slonim 'moved to Houston in May of 2016 to establish Chabad on Campus for Jewish students in Houston' (Rice, the University of Houston and the medical schools); it was at 1950 Dryden Road before the new Grinshtein center (1915 University Blvd., ground broken 2026). But the chabad.org listing (157731) is far older (about 2004), so a Chabad at Rice existed before them, perhaps the Medical Center's: medium.",
    "people": [
     {
+     "name": "Rabbi Yitzchok Schmukler",
+     "role": "director",
+     "seen": "2012"
+    },
+    {
+     "name": "Malky Schmukler",
+     "role": "director",
+     "seen": "2012"
+    },
+    {
      "name": "Rabbi Shmuli (Shmuel) Slonim",
-     "role": "founder",
+     "role": "director",
      "from": "2016"
     },
     {
      "name": "Nechama Slonim",
-     "role": "founder",
+     "role": "director",
      "from": "2016"
     }
-   ]
+   ],
+   "by": 2004
   },
   "5112185": {
    "name": "Cheder Lubavitch of Dallas",
@@ -22664,20 +22696,31 @@
    "name": "Chabad Lubavitch of Yardley",
    "city": "Yardley",
    "shetach": "pennsylvania",
-   "year": 2015,
-   "how": "stated",
-   "confidence": "medium",
-   "source": "https://jewishexponent.com/growing-lubavitch-of-yardley-looks-ahead-to-another-year/",
-   "note": "Jewish Exponent, 30 Aug 2023: 'Rabbi Zalman Blecher and Rebbetzin Chaya Blecher arrived in Yardley in the secular year of 2015'; 'So that's what we've been doing since 2015 as an affiliate of the Lubavitch of Bucks County'; it rents space on Yardley Newtown Road. But its chabad.org listing (1618146) and The Shul at Yardley's (1618143) are both from about 2011, so Lubavitch of Bucks County may have had something in Yardley before them: medium.",
+   "year": 2011,
+   "how": "first-mention",
+   "confidence": "low",
+   "source": "https://web.archive.org/web/20111020182204/http://www.chabad.org/centers/default_cdo/aid/1618146/jewish/Chabad-of-Yardley.htm",
+   "note": "The Internet Archive's copy of its chabad.org page, 20 Oct 2011 (https://web.archive.org/web/20111020182204/http://www.chabad.org/centers/default_cdo/aid/1618146/jewish/Chabad-of-Yardley.htm) (read Dec 8 through Firecrawl): 'Chabad of Yardley', 1444 Yardley Newtown Road, under Rabbi Yehuda Shemtov (Lubavitch of Bucks County), with 'Rabbi Beryl Frankel, Program Coordinator'. The Rebbe's Impact has Chabad Lubavitch of Yardley as a center in 2011. So Chabad of Yardley ran as a branch of Lubavitch of Bucks County by October 2011, four years before the Blechers (2015). 2011, low: the listing went up in September 2011 on the same day as The Shul at Yardley's, so it may be a little older. Was 2015 medium. Earlier note: Jewish Exponent, 30 Aug 2023: 'Rabbi Zalman Blecher and Rebbetzin Chaya Blecher arrived in Yardley in the secular year of 2015'; 'So that's what we've been doing since 2015 as an affiliate of the Lubavitch of Bucks County'; it rents space on Yardley Newtown Road. But its chabad.org listing (1618146) and The Shul at Yardley's (1618143) are both from about 2011, so Lubavitch of Bucks County may have had something in Yardley before them: medium.",
    "people": [
     {
+     "name": "Rabbi Yehuda Shemtov",
+     "role": "director",
+     "seen": "2011"
+    },
+    {
+     "name": "Rabbi Beryl Frankel",
+     "role": "staff",
+     "seen": "2011",
+     "note": "'Program Coordinator'"
+    },
+    {
      "name": "Rabbi Zalman Blecher",
-     "role": "founder",
+     "role": "director",
      "from": "2015"
     },
     {
      "name": "Chaya Blecher",
-     "role": "founder",
+     "role": "director",
      "from": "2015"
     }
    ]
@@ -22686,18 +22729,19 @@
    "name": "The Shul at Yardley",
    "city": "Yardley",
    "shetach": "pennsylvania",
-   "year": 2015,
-   "how": "same-place",
-   "confidence": "medium",
-   "source": "https://jewishexponent.com/growing-lubavitch-of-yardley-looks-ahead-to-another-year/",
-   "note": "The shul of the Lubavitch of Yardley (Rabbi Zalman Blecher, who came in 2015; the Jewish Exponent, 2023: after they moved they 'had trouble attracting a minyan to Shabbat services'). Its chabad.org listing (1618143) is from about 2011, like Chabad Lubavitch of Yardley's: medium.",
+   "year": null,
+   "how": "range",
+   "confidence": "range",
+   "source": "https://www.chabad.org/jewish-centers/1618143",
+   "note": "Its chabad.org listing went up in September 2011, on the same day as Chabad of Yardley's, which the Internet Archive shows running in October 2011 under Rabbi Yehuda Shemtov with Rabbi Beryl Frankel (see 1618146). So it is older than the Blechers' arrival in 2015, at least as a listing; no start year was found. Range: by 2011. Was 2015 medium. Earlier note: The shul of the Lubavitch of Yardley (Rabbi Zalman Blecher, who came in 2015; the Jewish Exponent, 2023: after they moved they 'had trouble attracting a minyan to Shabbat services'). Its chabad.org listing (1618143) is from about 2011, like Chabad Lubavitch of Yardley's: medium.",
    "people": [
     {
      "name": "Rabbi Zalman Blecher",
      "role": "founder",
      "from": "2015"
     }
-   ]
+   ],
+   "by": 2011
   },
   "117722": {
    "name": "Chabad of Scranton",
@@ -29695,7 +29739,7 @@
    "how": "stated",
    "confidence": "medium",
    "source": "https://jta.org/?p=1792610",
-   "note": "The Jewish Week (JTA site, 18 March 2010): 'Rabbi Perl has been in Mineola since 1990 when he took over the building of a struggling Conservative synagogue on Willis Avenue and renamed it Congregation Beth Sholom Chabad.' The Jewish Star calls him one of the Rebbe's early emissaries on the Island; his earlier work there is not dated here. Medium: only one later source so far (Nov 9 audit: the file's rule rates one secondary source medium).",
+   "note": "The Jewish Week (JTA site, 18 March 2010): 'Rabbi Perl has been in Mineola since 1990 when he took over the building of a struggling Conservative synagogue on Willis Avenue and renamed it Congregation Beth Sholom Chabad.' The Jewish Star calls him one of the Rebbe's early emissaries on the Island; his earlier work there is not dated here. Medium: only one later source so far (Nov 9 audit: the file's rule rates one secondary source medium). Checked Dec 8 (pr-01, earlier people): The Internet Archive's copy of its chabad.org page, 10 May 2008 (https://web.archive.org/web/20080510205120/http://www.chabad.org/centers/default_cdo/aid/117685/jewish/Chabad-of-Mineola.htm) (read Dec 8 through Firecrawl): 'Rabbi Anchelle Perl, Co-director', 'Mrs. Bluma Perl, Co-director', 'Rabbi Shmuel N. Spielman, Asst. Director'. The same people as today; the copy does not reach back to 1990.",
    "people": [
     {
      "name": "Rabbi Anchelle Perl",
@@ -30139,7 +30183,7 @@
    "how": "news",
    "confidence": "medium",
    "source": "https://crownheights.info/general/2931/new-shluchim-to-merick-new-york/",
-   "note": "Shmais (on CrownHeights.info, 17 Aug 2006, 'New Shluchim To Merick New York'): 'Rabbi & Mrs. Shimon Kramer of Kings Park, NY will IYH be moving on Shlichus to Merrick, NY where they will open a Chabad center to serve the Merrick, Bellmore and Wantagh communities'. The Long Island Herald also says they founded it in 2006. Medium: Chabad.org (13 July 2017) says 'The Kramers founded the Chabad center in 2007' (and bought 2174 Hewlett Avenue in December 2011).",
+   "note": "Shmais (on CrownHeights.info, 17 Aug 2006, 'New Shluchim To Merick New York'): 'Rabbi & Mrs. Shimon Kramer of Kings Park, NY will IYH be moving on Shlichus to Merrick, NY where they will open a Chabad center to serve the Merrick, Bellmore and Wantagh communities'. The Long Island Herald also says they founded it in 2006. Medium: Chabad.org (13 July 2017) says 'The Kramers founded the Chabad center in 2007' (and bought 2174 Hewlett Avenue in December 2011). Checked Dec 8 (pr-01, earlier people): The Internet Archive's copy of its chabad.org page, 11 May 2008 (https://web.archive.org/web/20080511040438/http://www.chabad.org/centers/default_cdo/aid/118566/jewish/Chabad-Center-for-Jewish-Life.htm) (read Dec 8 through Firecrawl): 'Rabbi Shimon Kramer, Director', 'Mrs. Chana Kramer, Program Director'. The same couple; no one before them (the listing went up 22 July 2004, chabad.org's first online day).",
    "date": "2006-08",
    "people": [
     {
@@ -36713,7 +36757,7 @@
    "how": "stated",
    "confidence": "high",
    "source": "https://www.chabad.org/news/article_cdo/aid/6948760/jewish/Celebrating-a-Bar-Mitzvah-at-98-Years-Old.htm",
-   "note": "Chabad.org (1 July 2025, 'Celebrating a Bar Mitzvah at 98 Years Old'), on Rabbi Levi and Mushky Lezell: 'Having established Chabad of the South Shore in 2015, they are based in the cranberry bogs and colonial harbors of Plymouth, Mass.' IRS exempt-organization file: 'SOUTH SHORE CHABAD LUBAVITCH INC' (c/o Rabbi Levi Lezell, 4 Court St, Plymouth), ruling April 2016. Its chabad.org listing went up 2004-08-24, eleven years before them, so the listing was first an earlier center's: the IRS file has 'CHABAD-OHR SHALOM OF THE SOUTH SHORE INC' (c/o Rabbi A. Brashevitsky, Weymouth), ruling October 2001; when it ended, and whether it is the same organization, is not known. As with Chabad of West Davie, the year is the present center's; the 2001 one is kept here for the owner to decide.",
+   "note": "Chabad.org (1 July 2025, 'Celebrating a Bar Mitzvah at 98 Years Old'), on Rabbi Levi and Mushky Lezell: 'Having established Chabad of the South Shore in 2015, they are based in the cranberry bogs and colonial harbors of Plymouth, Mass.' IRS exempt-organization file: 'SOUTH SHORE CHABAD LUBAVITCH INC' (c/o Rabbi Levi Lezell, 4 Court St, Plymouth), ruling April 2016. Its chabad.org listing went up 2004-08-24, eleven years before them, so the listing was first an earlier center's: the IRS file has 'CHABAD-OHR SHALOM OF THE SOUTH SHORE INC' (c/o Rabbi A. Brashevitsky, Weymouth), ruling October 2001; when it ended, and whether it is the same organization, is not known. As with Chabad of West Davie, the year is the present center's; the 2001 one is kept here for the owner to decide. Checked Dec 8 (pr-01, earlier people): The Internet Archive's copy of its chabad.org page, 24 Dec 2007 (https://web.archive.org/web/20071224152225/http://www.chabad.org/centers/default_cdo/aid/164086/jewish/Chabad-of-Quincy.htm) (read Dec 8 through Firecrawl): 'Chabad of Quincy', 1356 Quincy Shore Drive, Quincy; 'Rabbi Shmuel Bronstein, Director', 'Mrs. Elisheva Bronstein, Co-director' (site HQchabad.com). The same listing was 'Hingham-Quincy Chabad' in the archive's copies from 2010 to 2018 and 'Chabad of the South Shore' by Dec 2020. So before the Lezells it was the Bronsteins' center in Quincy and Hingham, a different town from Plymouth; the year stays 2015 for the Plymouth center.",
    "people": [
     {
      "name": "Rabbi Levi Lezell",
@@ -37441,7 +37485,7 @@
    "how": "stated",
    "confidence": "high",
    "source": "https://www.chabaddutchess.com/templates/articlecco_cdo/aid/602534/jewish/About-the-RJC.htm",
-   "note": "Its own page 'About the RJC': 'In 2007 Rabbi Hanoch & Tzivie Hecht moved to Rhinebeck to open the center'; 'In 2007 we moved to the Rhinebeck/Northern Dutchess County community and opened our doors.' (Read Nov 11 through WebFetch: the site is on chabad.org's platform, which refuses plain requests; the quote is word for word as the reader returned it.) Its chabad.org listing went up 2005-09-14.",
+   "note": "Its own page 'About the RJC': 'In 2007 Rabbi Hanoch & Tzivie Hecht moved to Rhinebeck to open the center'; 'In 2007 we moved to the Rhinebeck/Northern Dutchess County community and opened our doors.' (Read Nov 11 through WebFetch: the site is on chabad.org's platform, which refuses plain requests; the quote is word for word as the reader returned it.) Its chabad.org listing went up 2005-09-14. Checked Dec 8 (pr-01, earlier people): The Internet Archive's copy of its chabad.org page, 19 June 2008 (https://web.archive.org/web/20080619163735/http://www.chabad.org/centers/default_cdo/aid/312343/jewish/Chabad-Dutchess.htm) (read Dec 8 through Firecrawl): 'Chabad Dutchess', 150 College Avenue, Poughkeepsie; 'Rabbi Hanoch Hecht, Co-director', 'Mrs. Tzivie Hecht, Co-director'. CrownHeights.info, 16 Sept 2007 (from the Poughkeepsie Journal): 'the new Chabad Jewish Center of Dutchess County in Rhinebeck', Rabbi Hanoch Hecht 'co-founder'. The Hechts are the first names on record; who, if anyone, ran the listing in its first two years (from Sept 2005) was not found. The Rebbe's Impact's 2005 is probably the listing date.",
    "people": [
     {
      "name": "Rabbi Hanoch Hecht",

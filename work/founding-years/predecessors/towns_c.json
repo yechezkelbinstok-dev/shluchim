@@ -1,0 +1,432 @@
+[
+ [
+  "Amsterdam",
+  1965,
+  "Chabad of Amsterdam",
+  1974,
+  "427615",
+  "Cheider School Amsterdam",
+  "high",
+  8
+ ],
+ [
+  "Astana",
+  1999,
+  "Chabad Astana",
+  2001,
+  "4936725",
+  "Chabad Astana",
+  "medium",
+  1
+ ],
+ [
+  "Auburn",
+  2023,
+  "Chabad of Auburn",
+  2026,
+  "7392590",
+  "Chabad of Auburn",
+  "high",
+  1
+ ],
+ [
+  "Austin",
+  1972,
+  "Chabad of Austin",
+  1980,
+  "117727",
+  "Chabad of Austin",
+  "high",
+  6
+ ],
+ [
+  "Beachwood",
+  1970,
+  "Chabad of Beachwood",
+  1981,
+  "117537",
+  "Chabad of Beachwood",
+  "medium",
+  6
+ ],
+ [
+  "Berlin",
+  1996,
+  "Jüdisches Bildungszentrum - Rohr Chabad Center",
+  2004,
+  "318216",
+  "Jüdische Traditionsschule",
+  "medium",
+  8
+ ],
+ [
+  "Bocas del Toro",
+  2013,
+  "Chabad of Bocas del Toro",
+  2019,
+  "5274820",
+  "Chabad of Bocas del Toro",
+  "medium",
+  1
+ ],
+ [
+  "Brest",
+  1991,
+  "Jewish Community of Brest",
+  2003,
+  "237912",
+  "Jewish Community of Brest",
+  "medium",
+  1
+ ],
+ [
+  "Chicago",
+  1896,
+  "Congregation B'nei Ruven",
+  1987,
+  "117611",
+  "Chabad of the Loop and Gold Coast",
+  "high",
+  9
+ ],
+ [
+  "Chicago",
+  1973,
+  "F.R.E.E.",
+  1987,
+  "117611",
+  "Chabad of the Loop and Gold Coast",
+  "high",
+  9
+ ],
+ [
+  "Chicago",
+  1976,
+  "Lubavitch Chabad of Illinois",
+  1987,
+  "117611",
+  "Chabad of the Loop and Gold Coast",
+  "high",
+  9
+ ],
+ [
+  "Florence",
+  2017,
+  "Chabad of Florence",
+  2019,
+  "4544696",
+  "Chabad of Florence",
+  "high",
+  1
+ ],
+ [
+  "Great Neck",
+  1988,
+  "Chabad of Great Neck",
+  1990,
+  "117687",
+  "Chabad of Great Neck",
+  "medium",
+  4
+ ],
+ [
+  "Hamden",
+  1994,
+  "Chabad Jewish Center of Hamden",
+  1996,
+  "118203",
+  "Chabad Jewish Center of Hamden",
+  "medium",
+  1
+ ],
+ [
+  "Hamilton",
+  1980,
+  "Chabad Lubavitch Hamilton",
+  1994,
+  "117791",
+  "Chabad Lubavitch Hamilton",
+  "low",
+  1
+ ],
+ [
+  "Houston",
+  1972,
+  "Chabad Lubavitch Center Regional Hdqts.",
+  1992,
+  "117919",
+  "Chabad at Texas Medical Center",
+  "high",
+  4
+ ],
+ [
+  "Jerusalem",
+  1982,
+  "Chabad of Gilo - Jerusalem",
+  1988,
+  "118079",
+  "Chabad Dovrei Tzarfatit - Moshava Germanit",
+  "medium",
+  4
+ ],
+ [
+  "Jerusalem",
+  1983,
+  "Chabad Ir Ganim",
+  1988,
+  "118079",
+  "Chabad Dovrei Tzarfatit - Moshava Germanit",
+  "medium",
+  4
+ ],
+ [
+  "Jerusalem",
+  1983,
+  "Machon Chaya Mushka Women's Institute",
+  1988,
+  "118079",
+  "Chabad Dovrei Tzarfatit - Moshava Germanit",
+  "medium",
+  4
+ ],
+ [
+  "Jerusalem",
+  1984,
+  "Chabad of the Cardo",
+  1988,
+  "118079",
+  "Chabad Dovrei Tzarfatit - Moshava Germanit",
+  "medium",
+  4
+ ],
+ [
+  "Jerusalem",
+  1985,
+  "Merkaz Chinuchi Chasidi",
+  1988,
+  "118079",
+  "Chabad Dovrei Tzarfatit - Moshava Germanit",
+  "medium",
+  4
+ ],
+ [
+  "Malakhovka",
+  2000,
+  "Jewish Community of Malakhovka",
+  2002,
+  "249762",
+  "Jewish Community of Malakhovka",
+  "high",
+  3
+ ],
+ [
+  "Manchester",
+  1961,
+  "Lubavitch Manchester",
+  1963,
+  "118654",
+  "Lubavitch Manchester",
+  "medium",
+  10
+ ],
+ [
+  "Milford",
+  2000,
+  "Chabad House Jewish Center",
+  2007,
+  "529751",
+  "Chabad of Milford - HCW",
+  "high",
+  1
+ ],
+ [
+  "Mineola",
+  1960,
+  "Chabad of Mineola",
+  1990,
+  "117685",
+  "Chabad of Mineola",
+  "medium",
+  1
+ ],
+ [
+  "Moscow",
+  1935,
+  "Marina Roscha Synagogue and Jewish Community Center",
+  1987,
+  "329945",
+  "Yeshivah Tomchei Tmimim Lubavitch",
+  "medium",
+  47
+ ],
+ [
+  "Niagara Falls",
+  2005,
+  "Chabad Jewish Welcome Center",
+  2024,
+  "6624274",
+  "Chabad Niagara Falls USA",
+  "high",
+  2
+ ],
+ [
+  "Niagara Falls",
+  2005,
+  "Chabad Lubavitch Niagara",
+  2024,
+  "6624274",
+  "Chabad Niagara Falls USA",
+  "high",
+  2
+ ],
+ [
+  "Northridge",
+  1988,
+  "Chabad of Northridge",
+  2004,
+  "117561",
+  "Chabad of Northridge",
+  "high",
+  2
+ ],
+ [
+  "Oryol",
+  1999,
+  "Chabad of Oryol",
+  2013,
+  "2367194",
+  "Chabad of Oryol",
+  "high",
+  1
+ ],
+ [
+  "Oxford",
+  1990,
+  "Chabad of Oxford",
+  2001,
+  "118523",
+  "Chabad of Oxford",
+  "high",
+  2
+ ],
+ [
+  "Palmetto Bay",
+  2003,
+  "Chabad of Palmetto Bay",
+  2006,
+  "347421",
+  "Chabad of Palmetto Bay",
+  "medium",
+  1
+ ],
+ [
+  "Plymouth",
+  2004,
+  "Chabad of the South Shore",
+  2015,
+  "164086",
+  "Chabad of the South Shore",
+  "high",
+  1
+ ],
+ [
+  "Pocono Lake",
+  2003,
+  "Chabad Lubavitch of The Poconos",
+  2020,
+  "5399392",
+  "Chabad of Pocono Pines",
+  "medium",
+  1
+ ],
+ [
+  "Potomac",
+  2000,
+  "Chabad Shul of Potomac",
+  2005,
+  "321642",
+  "Chabad of Potomac Village",
+  "high",
+  2
+ ],
+ [
+  "Rydal",
+  2002,
+  "Chabad Jewish Center",
+  2005,
+  "372781",
+  "Chabad Jewish Center",
+  "medium",
+  1
+ ],
+ [
+  "S. Francisco",
+  1975,
+  "Chabad of S. Francisco",
+  1985,
+  "117571",
+  "Chabad of S. Francisco",
+  "high",
+  11
+ ],
+ [
+  "Shenzhen",
+  2006,
+  "Chabad of Shenzhen",
+  2012,
+  "1886895",
+  "Chabad of Shenzhen Downtown",
+  "medium",
+  2
+ ],
+ [
+  "Tamarac",
+  2003,
+  "Chabad of Tamarac",
+  2005,
+  "289988",
+  "The Rohr Bais Chaya Academy & Synagogue",
+  "high",
+  3
+ ],
+ [
+  "Tekoa",
+  1984,
+  "Chabad of Tekoa",
+  2000,
+  "118175",
+  "Chabad of Tekoa",
+  "low",
+  1
+ ],
+ [
+  "Vail",
+  2005,
+  "Jewish Community Center - Chabad Vail",
+  2021,
+  "5157809",
+  "Chabad of Vail, Arizona",
+  "high",
+  1
+ ],
+ [
+  "Yardley",
+  2011,
+  "Chabad Lubavitch of Yardley",
+  2015,
+  "1618143",
+  "The Shul at Yardley",
+  "medium",
+  2
+ ],
+ [
+  "Yiwu",
+  2002,
+  "Chabad of Yiwu",
+  2007,
+  "765255",
+  "Chabad of Yiwu",
+  "medium",
+  1
+ ]
+]

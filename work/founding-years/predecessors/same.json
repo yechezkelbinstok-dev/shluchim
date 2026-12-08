@@ -1,0 +1,1017 @@
+[
+ {
+  "id": "7392590",
+  "name": "Chabad of Auburn",
+  "city": "Auburn, AL",
+  "shetach": "alabama",
+  "year": 2026,
+  "conf": "high",
+  "how": "news",
+  "src": "https://anash.org/new-shluchim-to-auburn-alabama/",
+  "tri": 2023,
+  "staff": [
+   "wells"
+  ]
+ },
+ {
+  "id": "628844",
+  "name": "Ieladeinu",
+  "city": "Capital Federal",
+  "shetach": "argentina",
+  "year": 2002,
+  "conf": "high",
+  "how": "stated",
+  "src": "https://www.lubavitch.com/unicef-releases-book-on-chabads-ieladeinu-ch",
+  "tri": 1999,
+  "staff": [
+   "borek"
+  ]
+ },
+ {
+  "id": "118565",
+  "name": "Beit Jabad Zona Oeste",
+  "city": "Morón",
+  "shetach": "argentina",
+  "year": 2001,
+  "conf": "high",
+  "how": "stated",
+  "src": "https://www.radiojai.com/index.php/2020/08/25/67399/conociendo-al-rabi",
+  "tri": 1999,
+  "staff": [
+   "levy",
+   "ludman"
+  ]
+ },
+ {
+  "id": "117950",
+  "name": "Chabad of Columbus",
+  "city": "New Albany, OH",
+  "shetach": "central-ohio",
+  "year": 1998,
+  "conf": "high",
+  "how": "stated",
+  "src": "https://www.chabadcolumbus.com/templates/articlecco_cdo/aid/4667827/je",
+  "tri": 1995,
+  "staff": [
+   "kaltmann"
+  ]
+ },
+ {
+  "id": "118267",
+  "name": "Agudas Chassidei Chabad",
+  "city": "Brooklyn",
+  "shetach": "crown-heights",
+  "year": 1940,
+  "conf": "high",
+  "how": "stated",
+  "src": "https://en.wikipedia.org/wiki/Agudas_Chasidei_Chabad",
+  "tri": 1924,
+  "staff": [
+   "shemtov"
+  ]
+ },
+ {
+  "id": "117670",
+  "name": "Merkos L'inyonei Chinuch",
+  "city": "Brooklyn",
+  "shetach": "crown-heights",
+  "year": 1942,
+  "conf": "high",
+  "how": "stated",
+  "src": "https://www.chabad.org/library/article_cdo/aid/1262/jewish/Timeline-Sk",
+  "tri": 1940,
+  "staff": [
+   "berkowitz",
+   "kotlarsky",
+   "markowitz"
+  ]
+ },
+ {
+  "id": "312343",
+  "name": "Chabad Dutchess - Rhinebeck Jewish Center",
+  "city": "Rhinebeck, NY",
+  "shetach": "eastern-new-york",
+  "year": 2007,
+  "conf": "high",
+  "how": "stated",
+  "src": "https://www.chabaddutchess.com/templates/articlecco_cdo/aid/602534/jew",
+  "tri": 2005,
+  "staff": []
+ },
+ {
+  "id": "117588",
+  "name": "Chabad of Central Boca Raton",
+  "city": "Boca Raton",
+  "shetach": "florida",
+  "year": 1989,
+  "conf": "high",
+  "how": "stated",
+  "src": "https://bocaratonobserver.com/profiles/chabad-of-central-boca-raton",
+  "tri": 1974,
+  "staff": [
+   "denburg",
+   "gopin",
+   "kessler",
+   "wolvovsky"
+  ]
+ },
+ {
+  "id": "1479894",
+  "name": "Chabad of West Davie",
+  "city": "Davie",
+  "shetach": "florida",
+  "year": 2014,
+  "conf": "high",
+  "how": "stated",
+  "src": "https://www.chabadofwestdavie.com/templates/articlecco_cdo/aid/4024114",
+  "tri": 2011,
+  "staff": [
+   "spalter"
+  ]
+ },
+ {
+  "id": "2301323",
+  "name": "Beis Menachem",
+  "city": "Miami Beach",
+  "shetach": "florida",
+  "year": 1989,
+  "conf": "high",
+  "how": "stated",
+  "src": "https://www.baismenachem.org/",
+  "tri": 1987,
+  "staff": [
+   "schapiro"
+  ]
+ },
+ {
+  "id": "118418",
+  "name": "Rohr Chabad at the University of Chicago and Hyde Park",
+  "city": "Chicago, IL",
+  "shetach": "illinois",
+  "year": 2002,
+  "conf": "high",
+  "how": "news",
+  "src": "https://www.lubavitch.com/more-chanukah-on-campus/",
+  "tri": 2000,
+  "staff": [
+   "brackman"
+  ]
+ },
+ {
+  "id": "117658",
+  "name": "Chabad of Mercer County - Princeton",
+  "city": "Princeton",
+  "shetach": "new-jersey",
+  "year": 1991,
+  "conf": "high",
+  "how": "stated",
+  "src": "https://www.towntopics.com/2019/04/03/a-new-era-for-chabad-center-in-a",
+  "tri": 1988,
+  "staff": [
+   "dubov"
+  ]
+ },
+ {
+  "id": "4544696",
+  "name": "Chabad of Florence",
+  "city": "Florence",
+  "shetach": "new-jersey",
+  "year": 2019,
+  "conf": "high",
+  "how": "news",
+  "src": "https://collive.com/shluchim-open-new-jerseys-60th-center/",
+  "tri": 2017,
+  "staff": [
+   "wilhelm"
+  ]
+ },
+ {
+  "id": "117657",
+  "name": "Lubavitch of New Jersey Regional Hdqts.",
+  "city": "Morristown, NJ",
+  "shetach": "new-jersey",
+  "year": 1965,
+  "conf": "high",
+  "how": "stated",
+  "src": "https://crownheights.info/chabad-news/895694/rabbi-moshe-herson-90-bui",
+  "tri": 1944,
+  "staff": [
+   "gordon",
+   "herson",
+   "lipskier"
+  ]
+ },
+ {
+  "id": "117707",
+  "name": "Congregation Tzemach Tzedek",
+  "city": "Cleveland Heights, OH",
+  "shetach": "northeast-ohio",
+  "year": 1953,
+  "conf": "high",
+  "how": "stated",
+  "src": "https://www.clevelandjewishnews.com/archives/local-chabad-leader-rabbi",
+  "tri": 1929,
+  "staff": [
+   "kazen"
+  ]
+ },
+ {
+  "id": "117866",
+  "name": "Chabad of Paraguay",
+  "city": "Asuncion",
+  "shetach": "paraguay",
+  "year": 1988,
+  "conf": "high",
+  "how": "stated",
+  "src": "https://www.lubavitch.com/camping-in-paraguay/",
+  "tri": 1986,
+  "staff": [
+   "feigelstock",
+   "pink"
+  ]
+ },
+ {
+  "id": "249762",
+  "name": "Jewish Community of Malakhovka",
+  "city": "Malakhovka",
+  "shetach": "russia",
+  "year": 2002,
+  "conf": "high",
+  "how": "stated",
+  "src": "https://feor.ru/administrative-units/malahovka/",
+  "tri": 2000,
+  "staff": [
+   "kosenko",
+   "tamarin"
+  ]
+ },
+ {
+  "id": "2367194",
+  "name": "Chabad of Oryol",
+  "city": "Oryol",
+  "shetach": "russia",
+  "year": 2013,
+  "conf": "high",
+  "how": "stated",
+  "src": "https://feor.ru/administrative-units/oryol/",
+  "tri": 1999,
+  "staff": [
+   "kotlyar"
+  ]
+ },
+ {
+  "id": "117727",
+  "name": "Chabad of Austin",
+  "city": "Austin",
+  "shetach": "texas",
+  "year": 1980,
+  "conf": "high",
+  "how": "stated",
+  "src": "https://chabadinfo.com/?p=359093",
+  "tri": 1972,
+  "staff": [
+   "levertov"
+  ]
+ },
+ {
+  "id": "4158975",
+  "name": "Chabad of Richardson and UTD",
+  "city": "Richardson",
+  "shetach": "texas",
+  "year": 2021,
+  "conf": "high",
+  "how": "stated",
+  "src": "https://www.jewishrichardson.org/templates/articlecco_cdo/aid/6552643/",
+  "tri": 2018,
+  "staff": [
+   "druk"
+  ]
+ },
+ {
+  "id": "118523",
+  "name": "Chabad of Oxford",
+  "city": "Oxford",
+  "shetach": "united-kingdom",
+  "year": 2001,
+  "conf": "high",
+  "how": "stated",
+  "src": "https://oxfordchabad.org/301211",
+  "tri": 1990,
+  "staff": [
+   "brackman"
+  ]
+ },
+ {
+  "id": "118239",
+  "name": "Chabad House of Hendon",
+  "city": "London",
+  "shetach": "united-kingdom",
+  "year": 2004,
+  "conf": "high",
+  "how": "stated",
+  "src": "https://www.chabadlive.com/about/",
+  "tri": 1997,
+  "staff": [
+   "fuchs",
+   "katz",
+   "overlander"
+  ]
+ },
+ {
+  "id": "117571",
+  "name": "Chabad of S. Francisco",
+  "city": "San Francisco",
+  "shetach": "west-coast",
+  "year": 1985,
+  "conf": "high",
+  "how": "stated",
+  "src": "https://jweekly.com/2014/06/20/the-rebbes-army-chabad-keeps-growing-in",
+  "tri": 1975,
+  "staff": [
+   "friedman",
+   "langer"
+  ]
+ },
+ {
+  "id": "411885",
+  "name": "Chabad Jewish Student Center @ UC Berkeley",
+  "city": "Berkeley",
+  "shetach": "west-coast",
+  "year": 2007,
+  "conf": "high",
+  "how": "stated",
+  "src": "https://jweekly.com/2019/11/15/uc-berkeley-chabad-set-to-expand-upstai",
+  "tri": 1972,
+  "staff": [
+   "leeds"
+  ]
+ },
+ {
+  "id": "117555",
+  "name": "Chabad West Coast Headquarters",
+  "city": "Los Angeles",
+  "shetach": "west-coast",
+  "year": 1965,
+  "conf": "high",
+  "how": "stated",
+  "src": "https://jweekly.com/2014/06/20/the-rebbes-army-chabad-keeps-growing-in",
+  "tri": 1959,
+  "staff": [
+   "cunin",
+   "edelson",
+   "grossbaum",
+   "illulian",
+   "wisnefsky"
+  ]
+ },
+ {
+  "id": "259802",
+  "name": "Chabad Persian Youth Center",
+  "city": "Los Angeles",
+  "shetach": "west-coast",
+  "year": 1995,
+  "conf": "high",
+  "how": "stated",
+  "src": "https://www.cpycenter.org/templates/articlecco_cdo/aid/4256961/jewish/",
+  "tri": 1993,
+  "staff": [
+   "bitton",
+   "peer",
+   "rav-noy",
+   "siev"
+  ]
+ },
+ {
+  "id": "117561",
+  "name": "Chabad of Northridge",
+  "city": "Northridge",
+  "shetach": "west-coast",
+  "year": 2004,
+  "conf": "high",
+  "how": "news",
+  "src": "http://www.lchaimweekly.org/lchaim/5764/827.htm",
+  "tri": 1988,
+  "staff": [
+   "rapoport",
+   "rivkin"
+  ]
+ },
+ {
+  "id": "455508",
+  "name": "Chabad on River",
+  "city": "Tucson, AZ",
+  "shetach": "arizona",
+  "year": 2006,
+  "conf": "low",
+  "how": "directory",
+  "src": "https://www.chabad.org/jewish-centers/455508",
+  "tri": 2000,
+  "staff": [
+   "bigelman"
+  ]
+ },
+ {
+  "id": "440099",
+  "name": "Beit Chabad",
+  "city": "Sunrise",
+  "shetach": "florida",
+  "year": 2006,
+  "conf": "low",
+  "how": "directory",
+  "src": "https://www.chabad.org/jewish-centers/440099",
+  "tri": 1996,
+  "staff": [
+   "segal"
+  ]
+ },
+ {
+  "id": "449759",
+  "name": "Chabad of Tamarac",
+  "city": "Tamarac",
+  "shetach": "florida",
+  "year": 2006,
+  "conf": "low",
+  "how": "directory",
+  "src": "https://www.chabad.org/jewish-centers/449759",
+  "tri": 2003,
+  "staff": [
+   "engel"
+  ]
+ },
+ {
+  "id": "6053737",
+  "name": "Beit Chabad Beit Berl",
+  "city": "Kfar Saba",
+  "shetach": "israel",
+  "year": 2023,
+  "conf": "low",
+  "how": "list",
+  "src": "https://therebbesimpact.com/",
+  "tri": 2020,
+  "staff": [
+   "goldstein"
+  ]
+ },
+ {
+  "id": "117791",
+  "name": "Chabad Lubavitch Hamilton",
+  "city": "Hamilton, ON",
+  "shetach": "ontario",
+  "year": 1994,
+  "conf": "low",
+  "how": "directory",
+  "src": "https://open.canada.ca/data/en/dataset/a378c7b6-cffa-420c-9a23-c57a292",
+  "tri": 1980,
+  "staff": [
+   "itkin-lieberman",
+   "rosenfeld"
+  ]
+ },
+ {
+  "id": "117717",
+  "name": "Chabad of Penn Wynne",
+  "city": "Philadelphia",
+  "shetach": "pennsylvania",
+  "year": 2004,
+  "conf": "low",
+  "how": "first-mention",
+  "src": "https://jewishexponent.com/chabad-of-penn-wynne-continues-to-build-up-",
+  "tri": 1990,
+  "staff": [
+   "brennan"
+  ]
+ },
+ {
+  "id": "118309",
+  "name": "Bronnaya Synagogue Agudas Chasidei Chabad",
+  "city": "Moscow",
+  "shetach": "russia",
+  "year": 1991,
+  "conf": "low",
+  "how": "stated",
+  "src": "https://chabadpedia.co.il/wiki/%D7%99%D7%A6%D7%97%D7%A7_%D7%A7%D7%95%D",
+  "tri": 1880,
+  "staff": [
+   "bursh",
+   "chanzin",
+   "digilov",
+   "fridman",
+   "kogan",
+   "lavi",
+   "lisus",
+   "mishulovin",
+   "shargorodskiy",
+   "shatz",
+   "shulkin"
+  ]
+ },
+ {
+  "id": "119823",
+  "name": "Oholey Chinuch Girls School",
+  "city": "Capital Federal",
+  "shetach": "argentina",
+  "year": 1978,
+  "conf": "medium",
+  "how": "stated",
+  "src": "https://historic-treasures.sites.tab.bot/p/among-chassidim/062.html",
+  "tri": 1974,
+  "staff": [
+   "grunblatt"
+  ]
+ },
+ {
+  "id": "477125",
+  "name": "Beit Jabad Once - Litvische Shul",
+  "city": "Capital Federal",
+  "shetach": "argentina",
+  "year": 2000,
+  "conf": "medium",
+  "how": "stated",
+  "src": "https://beismoshiach.org/articles/rabbi-aharon-hakohen-stawsky-ah-engi",
+  "tri": 1998,
+  "staff": [
+   "kapeluschnik"
+  ]
+ },
+ {
+  "id": "765255",
+  "name": "Chabad of Yiwu",
+  "city": "Yiwu",
+  "shetach": "china",
+  "year": 2007,
+  "conf": "medium",
+  "how": "stated",
+  "src": "https://beismoshiach.org/articles/marketing-judaism-in-the-biggest-mar",
+  "tri": 2002,
+  "staff": [
+   "vaisfiche"
+  ]
+ },
+ {
+  "id": "118000",
+  "name": "Chabad of Eastern Connecticut",
+  "city": "New London, CT",
+  "shetach": "connecticut",
+  "year": 2000,
+  "conf": "medium",
+  "how": "directory",
+  "src": "https://data.ct.gov/resource/n7gp-d28j.json?accountnumber=0646500",
+  "tri": 1994,
+  "staff": [
+   "schwei",
+   "sternberg"
+  ]
+ },
+ {
+  "id": "118514",
+  "name": "Downtown Jewish Center Chabad",
+  "city": "Fort Lauderdale",
+  "shetach": "florida",
+  "year": 2000,
+  "conf": "medium",
+  "how": "stated",
+  "src": "https://www.downtownjewish.com/",
+  "tri": 1998,
+  "staff": [
+   "kaplan"
+  ]
+ },
+ {
+  "id": "117701",
+  "name": "Chabad Lubavitch of Coconut Creek & W Pompano Beach",
+  "city": "Coconut Creek",
+  "shetach": "florida",
+  "year": 1995,
+  "conf": "medium",
+  "how": "directory",
+  "src": "https://search.sunbiz.org/Inquiry/CorporationSearch/SearchResultDetail",
+  "tri": 1993,
+  "staff": [
+   "gansburg",
+   "rosenblat"
+  ]
+ },
+ {
+  "id": "347421",
+  "name": "Chabad of Palmetto Bay",
+  "city": "Palmetto Bay",
+  "shetach": "florida",
+  "year": 2006,
+  "conf": "medium",
+  "how": "directory",
+  "src": "https://www.linkedin.com/company/chabad-of-palmetto-bay-inc",
+  "tri": 2003,
+  "staff": [
+   "gansburg"
+  ]
+ },
+ {
+  "id": "117839",
+  "name": "Beth Habad of Marseille",
+  "city": "Marseille",
+  "shetach": "france",
+  "year": 1979,
+  "conf": "medium",
+  "how": "anniversary",
+  "src": "https://collive.com/french-award-chabad-chaplain/",
+  "tri": 1975,
+  "staff": [
+   "farouz",
+   "labkowski",
+   "nisilevitch",
+   "saadoun"
+  ]
+ },
+ {
+  "id": "4936725",
+  "name": "Chabad Astana",
+  "city": "Astana",
+  "shetach": "kazakhstan",
+  "year": 2001,
+  "conf": "medium",
+  "how": "list",
+  "src": "https://therebbesimpact.com/",
+  "tri": 1999,
+  "staff": [
+   "karnaukh"
+  ]
+ },
+ {
+  "id": "120114",
+  "name": "Camp Gan Israel",
+  "city": "Orange, CT",
+  "shetach": "new-haven",
+  "year": 1982,
+  "conf": "medium",
+  "how": "directory",
+  "src": "https://data.ct.gov/resource/n7gp-d28j.json?accountnumber=0130237",
+  "tri": 1965,
+  "staff": [
+   "wilhelm"
+  ]
+ },
+ {
+  "id": "118203",
+  "name": "Chabad Jewish Center of Hamden",
+  "city": "Hamden, CT",
+  "shetach": "new-haven",
+  "year": 1996,
+  "conf": "medium",
+  "how": "directory",
+  "src": "https://data.ct.gov/resource/n7gp-d28j.json?accountnumber=0540452",
+  "tri": 1994,
+  "staff": [
+   "hecht"
+  ]
+ },
+ {
+  "id": "5381038",
+  "name": "Chabad of Downtown New Haven",
+  "city": "New Haven, CT",
+  "shetach": "new-haven",
+  "year": 2019,
+  "conf": "medium",
+  "how": "directory",
+  "src": "https://data.ct.gov/resource/n7gp-d28j.json?accountnumber=1298688",
+  "tri": 2010,
+  "staff": [
+   "hecht"
+  ]
+ },
+ {
+  "id": "117685",
+  "name": "Chabad of Mineola",
+  "city": "Mineola, NY",
+  "shetach": "new-york-city",
+  "year": 1990,
+  "conf": "medium",
+  "how": "stated",
+  "src": "https://jta.org/?p=1792610",
+  "tri": 1960,
+  "staff": [
+   "perl",
+   "sudak"
+  ]
+ },
+ {
+  "id": "117687",
+  "name": "Chabad of Great Neck",
+  "city": "Great Neck, NY",
+  "shetach": "new-york-city",
+  "year": 1990,
+  "conf": "medium",
+  "how": "stated",
+  "src": "https://www.jta.org/?p=1785382",
+  "tri": 1988,
+  "staff": [
+   "baumgarten",
+   "biggs",
+   "geisinsky",
+   "kravitsky"
+  ]
+ },
+ {
+  "id": "119792",
+  "name": "Chabad of the Hamptons",
+  "city": "East Hampton, NY",
+  "shetach": "new-york-city",
+  "year": 2004,
+  "conf": "medium",
+  "how": "anniversary",
+  "src": "https://www.algemeiner.com/2012/08/31/social-east-hampton-chabad-hosts",
+  "tri": 1987,
+  "staff": [
+   "baumgarten"
+  ]
+ },
+ {
+  "id": "268087",
+  "name": "Chabad House Bowery (Serving NYU)",
+  "city": "New York, NY",
+  "shetach": "new-york-city",
+  "year": 2002,
+  "conf": "medium",
+  "how": "anniversary",
+  "src": "https://crownheights.info/shlichus/45762/a-synagogue-comes-to-life-on-",
+  "tri": 2000,
+  "staff": [
+   "kievman",
+   "korn"
+  ]
+ },
+ {
+  "id": "792964",
+  "name": "Chabad Prospect Heights East",
+  "city": "Brooklyn, NY",
+  "shetach": "new-york-city",
+  "year": 2005,
+  "conf": "medium",
+  "how": "news",
+  "src": "https://crownheights.info/general/146/new-shluchim-to-prospect-heights",
+  "tri": 2003,
+  "staff": [
+   "kirschenbaum"
+  ]
+ },
+ {
+  "id": "262258",
+  "name": "Chabad of Kings Highway",
+  "city": "Brooklyn, NY",
+  "shetach": "new-york-city",
+  "year": 2006,
+  "conf": "medium",
+  "how": "stated",
+  "src": "https://collive.com/flatbush-jews-have-a-center/",
+  "tri": 2004,
+  "staff": [
+   "drizin"
+  ]
+ },
+ {
+  "id": "117686",
+  "name": "Town of Oyster Bay Chabad",
+  "city": "Woodbury, NY",
+  "shetach": "new-york-city",
+  "year": 1993,
+  "conf": "medium",
+  "how": "directory",
+  "src": "https://data.ny.gov/resource/n9v6-gdp6.json",
+  "tri": 1991,
+  "staff": [
+   "lipszyc"
+  ]
+ },
+ {
+  "id": "5300608",
+  "name": "Mill Basin Jewish Center",
+  "city": "Brooklyn, NY",
+  "shetach": "new-york-city",
+  "year": 2021,
+  "conf": "medium",
+  "how": "directory",
+  "src": "https://anash.org/sixty-new-shluchim-grants-announced-in-honor-of-kinu",
+  "tri": 2019,
+  "staff": [
+   "charytan"
+  ]
+ },
+ {
+  "id": "117537",
+  "name": "Chabad of Beachwood",
+  "city": "Beachwood, OH",
+  "shetach": "northeast-ohio",
+  "year": 1981,
+  "conf": "medium",
+  "how": "stated",
+  "src": "https://www.clevelandjewishnews.com/news/local/chabad-extends-outreach",
+  "tri": 1970,
+  "staff": [
+   "chaikin"
+  ]
+ },
+ {
+  "id": "117797",
+  "name": "Chabad Lubavitch Of Southern Ontario",
+  "city": "Thornhill, ON",
+  "shetach": "ontario",
+  "year": 1974,
+  "conf": "medium",
+  "how": "stated",
+  "src": "https://crownheights.info/shlichus/40540/chabad-ontario-to-open-6-mill",
+  "tri": 1972,
+  "staff": [
+   "gansburg",
+   "grossbaum",
+   "schochet",
+   "spalter"
+  ]
+ },
+ {
+  "id": "1618146",
+  "name": "Chabad Lubavitch of Yardley",
+  "city": "Yardley",
+  "shetach": "pennsylvania",
+  "year": 2015,
+  "conf": "medium",
+  "how": "stated",
+  "src": "https://jewishexponent.com/growing-lubavitch-of-yardley-looks-ahead-to",
+  "tri": 2011,
+  "staff": [
+   "blecher"
+  ]
+ },
+ {
+  "id": "372781",
+  "name": "Chabad Jewish Center",
+  "city": "Rydal",
+  "shetach": "pennsylvania",
+  "year": 2005,
+  "conf": "medium",
+  "how": "directory",
+  "src": "https://data.pa.gov/resource/xvd7-5r2c.json?filing_number=0000567101",
+  "tri": 2002,
+  "staff": [
+   "gurevitz"
+  ]
+ },
+ {
+  "id": "117801",
+  "name": "Chabad Lubavitch Youth Organization",
+  "city": "Montreal, QC",
+  "shetach": "quebec",
+  "year": 1973,
+  "conf": "medium",
+  "how": "directory",
+  "src": "https://www.donneesquebec.ca/recherche/dataset/registre-des-entreprise",
+  "tri": 1955,
+  "staff": [
+   "chaviv",
+   "cohen",
+   "gabay",
+   "mochkin"
+  ]
+ },
+ {
+  "id": "4844967",
+  "name": "Chabad Latino Montreal",
+  "city": "Montreal, QC",
+  "shetach": "quebec",
+  "year": 2020,
+  "conf": "medium",
+  "how": "directory",
+  "src": "https://www.donneesquebec.ca/recherche/dataset/registre-des-entreprise",
+  "tri": 2006,
+  "staff": [
+   "kremer"
+  ]
+ },
+ {
+  "id": "237912",
+  "name": "Jewish Community of Brest",
+  "city": "Brest",
+  "shetach": "russia",
+  "year": 2003,
+  "conf": "medium",
+  "how": "list",
+  "src": "https://therebbesimpact.com/",
+  "tri": 1991,
+  "staff": [
+   "rabinowitz"
+  ]
+ },
+ {
+  "id": "2581956",
+  "name": "Chabad Coastal Bend",
+  "city": "Corpus Christi",
+  "shetach": "texas",
+  "year": 2017,
+  "conf": "medium",
+  "how": "news",
+  "src": "https://collive.com/texas-shluchim-evacuate-home/",
+  "tri": 2014,
+  "staff": [
+   "schmukler"
+  ]
+ },
+ {
+  "id": "334145",
+  "name": "Chabad of Cary Jewish Center",
+  "city": "Morrisville",
+  "shetach": "the-carolinas",
+  "year": 2005,
+  "conf": "medium",
+  "how": "anniversary",
+  "src": "https://shalomraleigh.org/news/2025/1/10/chabad-of-cary-breaks-ground-",
+  "tri": 2002,
+  "staff": [
+   "cotlar"
+  ]
+ },
+ {
+  "id": "118654",
+  "name": "Lubavitch Manchester",
+  "city": "Manchester",
+  "shetach": "united-kingdom",
+  "year": 1963,
+  "conf": "medium",
+  "how": "stated",
+  "src": "https://collive.com/manchester-camp-marks-50th-year/",
+  "tri": 1961,
+  "staff": [
+   "wineberg"
+  ]
+ },
+ {
+  "id": "4893477",
+  "name": "Chabad of Lake Arrowhead & Big Bear",
+  "city": "Lake Arrowhead",
+  "shetach": "west-coast",
+  "year": 2022,
+  "conf": "medium",
+  "how": "anniversary",
+  "src": "https://collive.com/lake-arrowhead-chabad-celebrates-a-year-of-illumin",
+  "tri": 2020,
+  "staff": [
+   "bernstein"
+  ]
+ },
+ {
+  "id": "6409781",
+  "name": "Chabad of Rancho Penasquitos",
+  "city": "San Diego",
+  "shetach": "west-coast",
+  "year": 2024,
+  "conf": "medium",
+  "how": "anniversary",
+  "src": "https://www.sdjewishworld.com/2025/09/16/my-mothers-avinu-malkeinu/",
+  "tri": 2020,
+  "staff": [
+   "cagen"
+  ]
+ },
+ {
+  "id": "118408",
+  "name": "Congregation Lubavitch",
+  "city": "Long Beach",
+  "shetach": "west-coast",
+  "year": 1973,
+  "conf": "medium",
+  "how": "stated",
+  "src": "https://www.facebook.com/LongBeachPD.CA/photos/meet-our-chaplains-rabb",
+  "tri": 1969,
+  "staff": [
+   "engel",
+   "newman"
+  ]
+ },
+ {
+  "id": "117560",
+  "name": "Chabad Mid City Center",
+  "city": "Los Angeles",
+  "shetach": "west-coast",
+  "year": 1975,
+  "conf": "medium",
+  "how": "stated",
+  "src": "https://crownheights.info/chabad-news/840904/war-in-israel-drives-inte",
+  "tri": 1972,
+  "staff": [
+   "mishulovin"
+  ]
+ },
+ {
+  "id": "119683",
+  "name": "Jewish Beginnings - Lubavitch Preschool",
+  "city": "Milwaukee, WI",
+  "shetach": "wisconsin",
+  "year": 1975,
+  "conf": "medium",
+  "how": "list",
+  "src": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+  "tri": 1973,
+  "staff": [
+   "hecht",
+   "schapiro",
+   "shmotkin"
+  ]
+ }
+]

@@ -1,0 +1,656 @@
+[
+ {
+  "town": "Auburn",
+  "id": "7392590",
+  "name": "Chabad of Auburn",
+  "first": 2026,
+  "conf": "high",
+  "shetach": "alabama",
+  "n_listings": 1,
+  "couples": [
+   [
+    2023,
+    "Mendel & Chana Weinbaum"
+   ]
+  ]
+ },
+ {
+  "town": "Buenos Aires",
+  "id": "extra-argentina-fundacion",
+  "name": "La Fundación de Jabad",
+  "first": 1989,
+  "conf": "high",
+  "shetach": "argentina",
+  "n_listings": 15,
+  "couples": [
+   [
+    1985,
+    "Eliezer & Debora Simja Hazan"
+   ],
+   [
+    1987,
+    "Yehoshua & Caroline Rica Forma"
+   ]
+  ]
+ },
+ {
+  "town": "Buckeye",
+  "id": "6659224",
+  "name": "Chabad of Buckeye",
+  "first": 2025,
+  "conf": "high",
+  "shetach": "arizona",
+  "n_listings": 1,
+  "couples": [
+   [
+    2015,
+    "Mendy & Shterna Goldstein"
+   ]
+  ]
+ },
+ {
+  "town": "Vail",
+  "id": "5157809",
+  "name": "Chabad of Vail, Arizona",
+  "first": 2021,
+  "conf": "high",
+  "shetach": "arizona",
+  "n_listings": 1,
+  "couples": [
+   [
+    2006,
+    "Dovid & Doba Mintz"
+   ]
+  ]
+ },
+ {
+  "town": "Salzburg",
+  "id": "5679943",
+  "name": "Chabad of Salzburg",
+  "first": 2022,
+  "conf": "medium",
+  "shetach": "austria",
+  "n_listings": 1,
+  "couples": [
+   [
+    1989,
+    "Dovid & Chana Nussbaum"
+   ]
+  ]
+ },
+ {
+  "town": "Rio de Janeiro",
+  "id": "117760",
+  "name": "Beit Lubavitch Chabad Rio De Janeiro",
+  "first": 1988,
+  "conf": "medium",
+  "shetach": "brazil",
+  "n_listings": 8,
+  "couples": [
+   [
+    1986,
+    "Yosef & Raquel Simonowits"
+   ]
+  ]
+ },
+ {
+  "town": "Surrey",
+  "id": "118190",
+  "name": "Centre for Judaism of the Lower Fraser Valley",
+  "first": 1987,
+  "conf": "medium",
+  "shetach": "british-columbia",
+  "n_listings": 1,
+  "couples": [
+   [
+    1984,
+    "Falik & Simie Schtroks"
+   ]
+  ]
+ },
+ {
+  "town": "Shenzhen",
+  "id": "1886895",
+  "name": "Chabad of Shenzhen Downtown",
+  "first": 2012,
+  "conf": "medium",
+  "shetach": "china",
+  "n_listings": 2,
+  "couples": [
+   [
+    2006,
+    "Sholem Ber & Henny Chazan"
+   ]
+  ]
+ },
+ {
+  "town": "Plattsburgh",
+  "id": "2313340",
+  "name": "Chabad of Plattsburgh",
+  "first": 2014,
+  "conf": "medium",
+  "shetach": "eastern-new-york",
+  "n_listings": 2,
+  "couples": [
+   [
+    2012,
+    "Avrohom & Ayelet Rimler"
+   ]
+  ]
+ },
+ {
+  "town": "Jacksonville",
+  "id": "117889",
+  "name": "Chabad Lubavitch of Northeast Florida",
+  "first": 1992,
+  "conf": "medium",
+  "shetach": "florida",
+  "n_listings": 3,
+  "couples": [
+   [
+    1984,
+    "Yoseph & Rivkie Kahanov"
+   ]
+  ]
+ },
+ {
+  "town": "Miami Gardens",
+  "id": "3229121",
+  "name": "Chabad at St. Thomas University",
+  "first": 2016,
+  "conf": "high",
+  "shetach": "florida",
+  "n_listings": 5,
+  "couples": [
+   [
+    1994,
+    "Moshe & Chaya Sara Barrocas"
+   ]
+  ]
+ },
+ {
+  "town": "Weston",
+  "id": "118198",
+  "name": "Chabad of Weston Center for Jewish Life",
+  "first": 1996,
+  "conf": "high",
+  "shetach": "florida",
+  "n_listings": 2,
+  "couples": [
+   [
+    1994,
+    "Meir & Yocheved Zirkind"
+   ]
+  ]
+ },
+ {
+  "town": "Chicago",
+  "id": "117611",
+  "name": "Chabad of the Loop and Gold Coast",
+  "first": 1987,
+  "conf": "high",
+  "shetach": "illinois",
+  "n_listings": 9,
+  "couples": [
+   [
+    1979,
+    "Yitzchok & Libby Wolf"
+   ],
+   [
+    1985,
+    "Mayer & Lieba Gittel Schanowitz"
+   ]
+  ]
+ },
+ {
+  "town": "Chadera",
+  "id": "5270482",
+  "name": "Chabad of Rambam, Chadera",
+  "first": 2021,
+  "conf": "medium",
+  "shetach": "israel",
+  "n_listings": 1,
+  "couples": [
+   [
+    1990,
+    "Eliahu & Nechama Asulin"
+   ]
+  ]
+ },
+ {
+  "town": "Geva Binyamin",
+  "id": "1914587",
+  "name": "Chabad Adam",
+  "first": 2012,
+  "conf": "medium",
+  "shetach": "israel",
+  "n_listings": 1,
+  "couples": [
+   [
+    2002,
+    "Menachem & Shoshana Ofen"
+   ]
+  ]
+ },
+ {
+  "town": "Kfar Sitrin",
+  "id": "440913",
+  "name": "Or Avner Kfar Sitrin",
+  "first": 2004,
+  "conf": "medium",
+  "shetach": "israel",
+  "n_listings": 1,
+  "couples": [
+   [
+    1987,
+    "Shaul Moshe & Yona Elituv"
+   ]
+  ]
+ },
+ {
+  "town": "Tekoa",
+  "id": "118175",
+  "name": "Chabad of Tekoa",
+  "first": 2000,
+  "conf": "low",
+  "shetach": "israel",
+  "n_listings": 1,
+  "couples": [
+   [
+    1982,
+    "Dovid & Mazal Dahan"
+   ]
+  ]
+ },
+ {
+  "town": "Milano",
+  "id": "6934426",
+  "name": "Chabad of Porta Romana",
+  "first": 2018,
+  "conf": "medium",
+  "shetach": "italy",
+  "n_listings": 3,
+  "couples": [
+   [
+    2016,
+    "Yosef Yitzchak & Channa Labi"
+   ]
+  ]
+ },
+ {
+  "town": "St. Charles",
+  "id": "4486990",
+  "name": "Chabad Jewish Center of St. Charles County",
+  "first": 2019,
+  "conf": "high",
+  "shetach": "kansas-missouri",
+  "n_listings": 1,
+  "couples": [
+   [
+    2017,
+    "Chaim A. & Bassy Landa"
+   ]
+  ]
+ },
+ {
+  "town": "Southfield",
+  "id": "117644",
+  "name": "F.R.E.E. Russian Jewry Center",
+  "first": 1990,
+  "conf": "high",
+  "shetach": "michigan",
+  "n_listings": 1,
+  "couples": [
+   [
+    1978,
+    "Dov & Leah Berkowitz"
+   ]
+  ]
+ },
+ {
+  "town": "Milford",
+  "id": "529751",
+  "name": "Chabad of Milford - HCW",
+  "first": 2007,
+  "conf": "high",
+  "shetach": "new-haven",
+  "n_listings": 1,
+  "couples": [
+   [
+    2000,
+    "Mendy & Rochy Kievman"
+   ]
+  ]
+ },
+ {
+  "town": "Bondi",
+  "id": "118647",
+  "name": "Ohel Avraham - Chabad for Israelis",
+  "first": 2002,
+  "conf": "medium",
+  "shetach": "new-south-wales",
+  "n_listings": 2,
+  "couples": [
+   [
+    1993,
+    "Michoel & Dalia Chriqui"
+   ]
+  ]
+ },
+ {
+  "town": "Bondi Junction",
+  "id": "4516124",
+  "name": "Jewish Family Centre",
+  "first": 2003,
+  "conf": "medium",
+  "shetach": "new-south-wales",
+  "n_listings": 1,
+  "couples": [
+   [
+    1988,
+    "Leib Aryeh & Gavriella Aber"
+   ]
+  ]
+ },
+ {
+  "town": "North Bondi",
+  "id": "2416043",
+  "name": "BINA",
+  "first": 2013,
+  "conf": "low",
+  "shetach": "new-south-wales",
+  "n_listings": 1,
+  "couples": [
+   [
+    1982,
+    "Moshe D. & Esther Gutnick"
+   ]
+  ]
+ },
+ {
+  "town": "Randwick",
+  "id": "5602385",
+  "name": "The Soul Centre - Chabad Randwick",
+  "first": 2022,
+  "conf": "low",
+  "shetach": "new-south-wales",
+  "n_listings": 1,
+  "couples": [
+   [
+    1984,
+    "Aryeh Leib & Edna Solomon"
+   ]
+  ]
+ },
+ {
+  "town": "Merrick",
+  "id": "233897",
+  "name": "Chabad Hebrew Schools of Nassau County",
+  "first": 2005,
+  "conf": "low",
+  "shetach": "new-york-city",
+  "n_listings": 3,
+  "couples": [
+   [
+    2002,
+    "Shimon & Chana Kramer"
+   ]
+  ]
+ },
+ {
+  "town": "Woodmere",
+  "id": "120268",
+  "name": "Gan Chamesh Early Childhood Center",
+  "first": 1997,
+  "conf": "medium",
+  "shetach": "new-york-city",
+  "n_listings": 2,
+  "couples": [
+   [
+    1989,
+    "Yanki & Riki Tauber"
+   ]
+  ]
+ },
+ {
+  "town": "Solon",
+  "id": "117710",
+  "name": "Chabad Jewish Center of Solon",
+  "first": 1991,
+  "conf": "high",
+  "shetach": "northeast-ohio",
+  "n_listings": 1,
+  "couples": [
+   [
+    1979,
+    "Mordechai & Meira Mendelson"
+   ]
+  ]
+ },
+ {
+  "town": "Bocas del toro",
+  "id": "5274820",
+  "name": "Chabad of Bocas del Toro",
+  "first": 2019,
+  "conf": "medium",
+  "shetach": "panama",
+  "n_listings": 1,
+  "couples": [
+   [
+    2013,
+    "Mordechai Menachem & Sara Chaya Cohen"
+   ]
+  ]
+ },
+ {
+  "town": "Bala Cynwyd",
+  "id": "6358286",
+  "name": "Bala Chabad",
+  "first": 2021,
+  "conf": "high",
+  "shetach": "pennsylvania",
+  "n_listings": 1,
+  "couples": [
+   [
+    2013,
+    "Bentzion & Chaya Avtzon"
+   ]
+  ]
+ },
+ {
+  "town": "Simferopol",
+  "id": "3816785",
+  "name": "Jewish Community of Simferopol",
+  "first": 2017,
+  "conf": "high",
+  "shetach": "russia",
+  "n_listings": 1,
+  "couples": [
+   [
+    1970,
+    "Yitzchok Meyer & Leah-Mindle Lipszyc"
+   ]
+  ]
+ },
+ {
+  "town": "Cape Town",
+  "id": "3124814",
+  "name": "Chabad on Campus - Cape Town",
+  "first": 2016,
+  "conf": "medium",
+  "shetach": "south-africa",
+  "n_listings": 4,
+  "couples": [
+   [
+    2007,
+    "Osher & Sarah Feldman"
+   ]
+  ]
+ },
+ {
+  "town": "Johannesburg",
+  "id": "4544591",
+  "name": "Tzedoka Vechessed",
+  "first": 1988,
+  "conf": "low",
+  "shetach": "south-africa",
+  "n_listings": 5,
+  "couples": [
+   [
+    1976,
+    "Yossy & Rochel Goldman"
+   ],
+   [
+    1984,
+    "Aharon & Mashi Rose"
+   ]
+  ]
+ },
+ {
+  "town": "Orchards",
+  "id": "117872",
+  "name": "Lubavitch Foundation of Southern Africa",
+  "first": 1972,
+  "conf": "medium",
+  "shetach": "south-africa",
+  "n_listings": 2,
+  "couples": [
+   [
+    1970,
+    "Avrohom & Hadssah Vigler"
+   ]
+  ]
+ },
+ {
+  "town": "Cincinnati",
+  "id": "117703",
+  "name": "Chabad Jewish Center",
+  "first": 1990,
+  "conf": "high",
+  "shetach": "southern-ohio",
+  "n_listings": 5,
+  "couples": [
+   [
+    1976,
+    "Yitzchok M. & Shoshana Lifshitz"
+   ]
+  ]
+ },
+ {
+  "town": "Bellaire",
+  "id": "1392216",
+  "name": "The Shul of Bellaire",
+  "first": 2010,
+  "conf": "high",
+  "shetach": "texas",
+  "n_listings": 1,
+  "couples": [
+   [
+    2008,
+    "Yossi & Esty Zaklikofsky"
+   ]
+  ]
+ },
+ {
+  "town": "Houston",
+  "id": "117919",
+  "name": "Chabad at Texas Medical Center",
+  "first": 1992,
+  "conf": "high",
+  "shetach": "texas",
+  "n_listings": 4,
+  "couples": [
+   [
+    1967,
+    "Shimon & Chiena Lazaroff"
+   ],
+   [
+    1980,
+    "Moishe & Shoshana Traxler"
+   ],
+   [
+    1983,
+    "Betzalel & Leah Marinovsky"
+   ]
+  ]
+ },
+ {
+  "town": "Kiev",
+  "id": "117952",
+  "name": "Chabad-Lubavitch of Kyiv",
+  "first": 2000,
+  "conf": "medium",
+  "shetach": "ukraine",
+  "n_listings": 2,
+  "couples": [
+   [
+    1955,
+    "Azriel & Sarah Chaikin"
+   ],
+   [
+    1990,
+    "Dov & Devorah Karasik"
+   ]
+  ]
+ },
+ {
+  "town": "S. Paul",
+  "id": "117536",
+  "name": "Chabad Lubavitch Jewish Educational Center (Lubavitch Cheder Day School)",
+  "first": 1977,
+  "conf": "high",
+  "shetach": "upper-midwest",
+  "n_listings": 4,
+  "couples": [
+   [
+    1968,
+    "Manis & Chanie Friedman"
+   ]
+  ]
+ },
+ {
+  "town": "Balaclava",
+  "id": "1351348",
+  "name": "Rambam Sephardi Synagogue Melbourne",
+  "first": 1988,
+  "conf": "medium",
+  "shetach": "victoria",
+  "n_listings": 4,
+  "couples": [
+   [
+    1979,
+    "Yossi & Mina Esther Gordon"
+   ]
+  ]
+ },
+ {
+  "town": "Caulfield North",
+  "id": "252052",
+  "name": "Chabad of Rural and Regional Australia",
+  "first": 2000,
+  "conf": "medium",
+  "shetach": "victoria",
+  "n_listings": 3,
+  "couples": [
+   [
+    1979,
+    "Benzion & Henya Milecki"
+   ]
+  ]
+ },
+ {
+  "town": "San Jose",
+  "id": "4508564",
+  "name": "Chabad of Almaden",
+  "first": 2020,
+  "conf": "high",
+  "shetach": "west-coast",
+  "n_listings": 2,
+  "couples": [
+   [
+    2004,
+    "Reuven & Gitty Goldstein"
+   ]
+  ]
+ }
+]
