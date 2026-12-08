@@ -29,14 +29,15 @@ site's picture), don't keep retrying with curl (the classifier also blocks that 
   bot check) gives each listing's website (`url`); for 2,052 non-high listings, 1,143 domains: the earliest Internet
   Archive capture (`archive.org/wayback/available?url=..&timestamp=19960101`; web.archive.org itself resets here) and
   the domain's registration (rdap.org, gTLDs only). Used only where the domain names the place (a token of its city or
-  name) and no other listing checked shares it. **47 low → medium** where the site appeared within a year of the
-  year we had (two independent sources a year apart), and **3 earlier years** (first-mention, low) where a place-named
+  name) and no other listing checked shares it. 47 low listings whose site appeared within a year of the year we had
+  were briefly raised to medium and **put back to low** (owner: "I did not say that multi-source is medium. If both
+  sources suck, it still sucks at the end of the day": two weak sources are still low; the note keeps the agreement), and **3 earlier years** (first-mention, low) where a place-named
   site predates our year by 2+: Bexley 2025→2021, Westwood-Holmby 2009→2007, Eastern Orange County 2016→2010
   (batches/website-age-01.json). Not automatable further: a domain can be the parent's (camps, CTeen, preschools on the
   city Chabad's site), parked or a previous owner's (captures from 2001-02 for sites of 2010s houses), and a
   registration date resets on re-registration (jportland.com 2017, archived 2013). 47 more "site 2+ years earlier"
   cases left unchanged for that reason (list: run pick.py).
-- Now: high 1,179, medium 1,402, low 600, range 61, open 8, fallback 4 (all regions).
+- Now: high 1,179, medium 1,355, low 647, range 61, open 8, fallback 4 (all regions).
 
 ## ▶ Dec 8: Igros Kodesh (the Rebbe's letters) + veyadata mined for founding dates, pass 1 (LIVE)
 - Owner, Dec 8: wants **mass dating** of the hundreds still undated/weak, and wants work **pushed often** because
