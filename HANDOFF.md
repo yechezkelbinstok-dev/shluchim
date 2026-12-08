@@ -34,9 +34,11 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
 ## ▶ Dec 8 (latest): FSU outside Russia/Ukraine, batch fsu-01 (notes work/founding-years/fsu.md)
 - 70 listings (Central Asia, Belarus, Moldova, Baltics, Caucasus). Real year now 34 (8 high, 22 medium, 4 low), was ~25.
 - Sources: Lechaim archive (free), CrownHeights/ChabadInfo WordPress JSON (free), one Chabadpedia call, The Rebbe's Impact.
-- Owner rule (Dec 8): pre-Soviet and Soviet-era emissaries (Samarkand 1892, Tashkent 1941, Georgia 1916, Almaty
-  Liberow) were separate eras, not necessarily continuous to today, like the shadarim sent to Ukraine: notes only,
-  never the year. No FSU year in the data came from such an era (checked: none before 1987).
+- Owner rule (Dec 8): "when I do the full history thing, absolutely, they are emissaries of the Rebbeim ... It just
+  has to be done properly if there was no Hemshech till today." Earlier eras are their own records: `eras` on today's
+  listing (what, where, people, sentBy, from, until, hemshech no/unknown, sources, quote; eras01.py), shown on the
+  research page. Today's center keeps its own year only where there was no hemshech; "unknown" ones are to check
+  (Samarkand, Tashkent, Almaty). Done: Georgia 1916-1946, Samarkand (3 eras), Tashkent 1941-1970s, Almaty post-war.
 - Re-run `work/founding-years/fsu/fsu01.py` *before* merging its batch if the data is re-taken from a conflict.
 
 ## ▶ Dec 8 (latest): earlier people, batch pr-01 (notes work/founding-years/predecessors.md)

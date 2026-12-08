@@ -26,13 +26,18 @@ Changes: Almaty Or Avner 1999 high; Almaty camp 2001; Jewish Community of Almaty
 Pavlodar 2002; Orsha 2004 high (Ershko, Jan 2004); Bobruisk range by 2005; Mogilev 2004; Riga café 2002, preschool and
 school 1995, Chabad of Latvia 1992 high; Jurmala 2022 low (came summer 2023); Baku 2001 (Brook); Sumgait 2006 low.
 
-## Owner rule (Dec 8): earlier eras don't set the year
-Pre-Soviet and Soviet-era Chabad emissaries were separate periods, not necessarily continuous to today, like the
-shadarim (shluchei derabanan) sent to places in Ukraine. So they go in the notes and don't set a place's year:
-- Samarkand: the Rebbe Rashab's emissaries Eliezrov (by 1892) and Naeh (1911), the Rebbe Rayatz's Gorodetsky (1926).
-- Tashkent: the Chabad community from 1941 (Rabbi Shneur Zalman Garelik, its rav in WWII).
-- Georgia: Rabbi Shmuel Levitin to Kutaisi in 1916.
-- Almaty: R' Hillel Liberow, rav and shochet until 1983.
+## Owner rule (Dec 8): the Rebbeim's earlier shluchim are part of the full history
+"When I do the full history thing, absolutely, they are emissaries of the Rebbeim ... It just has to be done properly
+if there was no Hemshech till today." So each earlier era is its own record, `eras` on today's listing for the place
+(`work/founding-years/fsu/eras01.py`): what, where, people, sentBy, from, until, `hemshech` ("no": a known break, so
+today's center keeps its own year; "unknown": to check, and if it ran on unbroken the center's year goes back),
+sources, quote. The research page shows them under "Earlier eras".
+- Georgia (237922): Levitin's network from Kutaisi, 1916-1946 (the Rebbe Rashab, then the Rebbe Rayatz). Hemshech: no.
+- Samarkand (249317): the Rebbe Rashab's emissaries Eliezrov and Naeh (1911); the Rebbe Rayatz's Gorodetsky (1926 to
+  WWII); the refugee community and underground, 1941 to the early 1970s (hemshech unknown: Shimonov in the 1990s).
+- Tashkent (117887): the Chabad community 1941 to the early 1970s (hemshech unknown: Gurevitch 1990).
+- Almaty (4936718): a Chabad shul after WWII "until the 5750s", Nimotin's mikvah, Liberow until 1983 (hemshech
+  unknown: did the shul pass to Cohen in 1994?).
 
 ## Left
 - No entry yet: Bukhara mikvah; Mogilev school and Sunday school; Minsk kindergarten and school; Riga mikvah;

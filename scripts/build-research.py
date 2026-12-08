@@ -262,7 +262,7 @@ def main():
                 ex = excerpt(n['note'], e.get('source') or '', site)
                 if ex:  # the sentence to show beside the source, as [start, end) in the page's (UTF-16) string positions
                     n['q'] = [u16(n['note'], ex[0]), u16(n['note'], ex[1])]
-                for k in ('earlier', 'lead', 'listed', 'hebrewDate', 'people'):
+                for k in ('earlier', 'eras', 'lead', 'listed', 'hebrewDate', 'people'):
                     if e.get(k):
                         n[k] = e[k]
                 notes[i] = n

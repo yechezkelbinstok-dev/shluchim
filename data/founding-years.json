@@ -44916,8 +44916,28 @@
    "how": "list",
    "source": "https://therebbesimpact.com/",
    "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Lubavitch in Uzbekistan & Central Asia' gives 1990 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. Checked Dec 8 (fsu-01): Earlier people (Chabadpedia, https://chabadpedia.co.il/wiki/%D7%98%D7%A9%D7%A7%D7%A0%D7%98): Chassidim came to Tashkent from summer 5701 (1941) as war refugees and kept a Chabad community there for decades; 'הרב שניאור זלמן גרליק רב קהילת חב\"ד בטשקנט בתקופת מלחמת העולם השניה' (Rabbi Shneur Zalman Garelik, rav of the Chabad community in Tashkent in WWII). Owner, Dec 8: earlier eras like this were separate periods, not necessarily continuous to today, like the shadarim (shluchei derabanan) sent to places in Ukraine; so they don't set the year. Rabbi Abba Dovid Gurevitch, the shliach from 1990, was expelled in 2008.",
-   "people": []
+   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Lubavitch in Uzbekistan & Central Asia' gives 1990 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. Checked Dec 8 (fsu-01): Earlier people (Chabadpedia, https://chabadpedia.co.il/wiki/%D7%98%D7%A9%D7%A7%D7%A0%D7%98): Chassidim came to Tashkent from summer 5701 (1941) as war refugees and kept a Chabad community there for decades; 'הרב שניאור זלמן גרליק רב קהילת חב\"ד בטשקנט בתקופת מלחמת העולם השניה' (Rabbi Shneur Zalman Garelik, rav of the Chabad community in Tashkent in WWII). Owner, Dec 8: the Rebbeim's earlier shluchim are part of the full history, recorded as their own eras (start and end, in 'eras'); today's center takes its own year only where there was no continuity (hemshech) to today. Rabbi Abba Dovid Gurevitch, the shliach from 1990, was expelled in 2008.",
+   "people": [],
+   "eras": [
+    {
+     "what": "The Chabad community of Tashkent: war refugees from summer 1941 (part of the Moscow community moved there in 1942), a Tomchei Tmimim branch (about 60 boys), chadarim (Rabbi Aharon Chazan's four, about 80 children, from 5704), a Chabad shul and an underground mikvah; it lasted until most made aliyah in the early 1970s",
+     "where": "Tashkent",
+     "people": [
+      "Rabbi Shneur Zalman Garelik (rav in WWII)",
+      "Rabbi Yaakov Shneur Zalman Pevzner (Bober), rav in the 1950s-60s",
+      "Rabbi Aharon Chazan"
+     ],
+     "sentBy": "",
+     "from": "1941",
+     "until": "early 1970s",
+     "hemshech": "unknown",
+     "sources": [
+      "https://chabadpedia.co.il/wiki/%D7%98%D7%A9%D7%A7%D7%A0%D7%98",
+      "https://veyadata.org/ (data/veyadata, events: Tashkent 1941-1943)"
+     ],
+     "quote": "'החסידים החלו להגיע לטשקנט בקיץ תש\"א' (the Chassidim began arriving in summer 5701); 'הקהילה המשיכה להתקיים עוד כחצי יובל שנים, עד שנות הלמ\"דים הראשונות, או אז רוב אנשי קהילת חב\"ד בעיר עלו לארץ הקודש' (it lasted about 25 more years, to the early 5730s, when most made aliyah). Gurevitch came in 1990; whether anyone carried on between was not found (to check)."
+    }
+   ]
   },
   "118220": {
    "name": "Or Avner Chabad Lubavitch",
@@ -50001,8 +50021,28 @@
    "how": "list",
    "source": "https://therebbesimpact.com/",
    "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad Lubavitch of Georgia' gives 1987 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. Kinus 5787 roll call: The Kinus HaShluchim roll call of Nov 2026 (5787), as the AI transcript of the video gives it (data/sources/kinus-5787-roll-call.json; unchecked against the video): Georgia, established 1988, 4 shliachim. Ours is 1987 (Merkos's record). Not changed. Checked Dec 8 (fsu-01): Chabadpedia (https://chabadpedia.co.il/wiki/%D7%92%D7%90%D7%95%D7%A8%D7%92%D7%99%D7%94): the first emissary was Rabbi Shmuel Levitin, sent in 5676 (1916) to Kutaisi by the Rebbe Rashab; Chabad emissaries served there until 1946. In Tbilisi: 'בשנת תשס\"ה הגיעו לעיר הבירה טבילסי הרב מאיר וציפי קוזלובסקי וייסדו בה בית חב\"ד' (in 5765, 2005, Meir and Tzipi Kozlovsky came and founded a Chabad house; Merkos says 2003 for them). Ours stays 1987 (Merkos). Owner, Dec 8: earlier eras like this were separate periods, not necessarily continuous to today, like the shadarim (shluchei derabanan) sent to places in Ukraine; so they don't set the year.",
-   "people": []
+   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad Lubavitch of Georgia' gives 1987 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. Kinus 5787 roll call: The Kinus HaShluchim roll call of Nov 2026 (5787), as the AI transcript of the video gives it (data/sources/kinus-5787-roll-call.json; unchecked against the video): Georgia, established 1988, 4 shliachim. Ours is 1987 (Merkos's record). Not changed. Checked Dec 8 (fsu-01): Chabadpedia (https://chabadpedia.co.il/wiki/%D7%92%D7%90%D7%95%D7%A8%D7%92%D7%99%D7%94): the first emissary was Rabbi Shmuel Levitin, sent in 5676 (1916) to Kutaisi by the Rebbe Rashab; Chabad emissaries served there until 1946. In Tbilisi: 'בשנת תשס\"ה הגיעו לעיר הבירה טבילסי הרב מאיר וציפי קוזלובסקי וייסדו בה בית חב\"ד' (in 5765, 2005, Meir and Tzipi Kozlovsky came and founded a Chabad house; Merkos says 2003 for them). Ours stays 1987 (Merkos). Owner, Dec 8: the Rebbeim's earlier shluchim are part of the full history, recorded as their own eras (start and end, in 'eras'); today's center takes its own year only where there was no continuity (hemshech) to today.",
+   "people": [],
+   "eras": [
+    {
+     "what": "Rabbi Shmuel Levitin's network in Georgia: chief rabbi of several towns from Kutaisi, about twenty Chabad families under him as rabbis, teachers and shochtim, and Tomchei Tmimim Kutaisi (about 600 students at its height; underground 1931-1933, refounded 1938, closed Sept 1945)",
+     "where": "Kutaisi and towns of Georgia (Tbilisi too)",
+     "people": [
+      "Rabbi Shmuel Levitin",
+      "Rabbi Avraham Levi Slavin (rav of Kutaisi 1925-1939)",
+      "Rabbi Simon Yakobashvili (the Rebbe Rayatz's emissary, 1926)"
+     ],
+     "sentBy": "the Rebbe Rashab, then the Rebbe Rayatz",
+     "from": "1916",
+     "until": "1946",
+     "hemshech": "no",
+     "sources": [
+      "https://chabadpedia.co.il/wiki/%D7%92%D7%90%D7%95%D7%A8%D7%92%D7%99%D7%94",
+      "https://veyadata.org/ (data/veyadata, events: Levitin network 1916-1925; the Kutaisi yeshiva 1931-1933, 1938, closed 1945-09)"
+     ],
+     "quote": "'השליח הראשון היה הרב שמואל לויטין שנשלח בשנת תרע\"ו לעיר כותאיס שבגרוזיה' (the first emissary was Rabbi Shmuel Levitin, sent in 5676 to Kutaisi); 'בשנת תש\"ו עזבו השלוחים את גיאורגיה' (in 5706, 1946, the emissaries left Georgia). Today's center: 1987 (Merkos); Kozlovsky in Tbilisi from 5765 (2005)."
+    }
+   ]
   },
   "237954": {
    "name": "Jewish Community of Vladivostok",
@@ -59037,7 +59077,7 @@
    "confidence": "low"
   },
   "4936718": {
-   "note": "Beis Moshiach (31 Oct 2019, 'Chabad Empire in Kazakhstan'): R' Yeshaya Cohen: 'We arrived in Alma Ata exactly fifty years after the passing of R' Levi Yitzchok [20 Av 5704], so Av 5754 (Aug 1994); 'This year marks twenty-five years of \"open\" activity' (Oct 2019). Kinus 5787 roll call: The Kinus HaShluchim roll call of Nov 2026 (5787), as the AI transcript of the video gives it (data/sources/kinus-5787-roll-call.json; unchecked against the video): Kazakhstan, established 1994, 12 shliachim. The same year. Checked Dec 8 (fsu-01): Earlier people: R' Hillel Liberow, a Chassid, was rav and shochet in Alma Ata until his passing in 5743 (1983) (Beis Moshiach, 2019). Not used. Owner, Dec 8: earlier eras like this were separate periods, not necessarily continuous to today, like the shadarim (shluchei derabanan) sent to places in Ukraine; so they don't set the year.",
+   "note": "Beis Moshiach (31 Oct 2019, 'Chabad Empire in Kazakhstan'): R' Yeshaya Cohen: 'We arrived in Alma Ata exactly fifty years after the passing of R' Levi Yitzchok [20 Av 5704], so Av 5754 (Aug 1994); 'This year marks twenty-five years of \"open\" activity' (Oct 2019). Kinus 5787 roll call: The Kinus HaShluchim roll call of Nov 2026 (5787), as the AI transcript of the video gives it (data/sources/kinus-5787-roll-call.json; unchecked against the video): Kazakhstan, established 1994, 12 shliachim. The same year. Checked Dec 8 (fsu-01): Earlier people: R' Hillel Liberow, a Chassid, was rav and shochet in Alma Ata until his passing in 5743 (1983) (Beis Moshiach, 2019). Not used. Owner, Dec 8: the Rebbeim's earlier shluchim are part of the full history, recorded as their own eras (start and end, in 'eras'); today's center takes its own year only where there was no continuity (hemshech) to today.",
    "source": "https://beismoshiach.org/articles/chabad-empire-in-kazakhstan.html",
    "name": "Jewish Center Chabad Lubavitch",
    "city": "Almaty",
@@ -59054,7 +59094,26 @@
      "from": "1994"
     }
    ],
-   "hebrewDate": "20 Av 5754 (exactly fifty years after R' Levi Yitzchok's passing)"
+   "hebrewDate": "20 Av 5754 (exactly fifty years after R' Levi Yitzchok's passing)",
+   "eras": [
+    {
+     "what": "Almaty's Chabad shul after WWII (refugees), Rabbi Yosef Nimotin's mikvah in his home (he kept the Ohel of Rabbi Levi Yitzchak), and R' Hillel Liberow, rav and shochet",
+     "where": "Almaty",
+     "people": [
+      "R' Hillel Liberow (until 1983)",
+      "Rabbi Yosef Nimotin"
+     ],
+     "sentBy": "",
+     "from": "after WWII",
+     "until": "1990s",
+     "hemshech": "unknown",
+     "sources": [
+      "https://chabadpedia.co.il/wiki/%D7%A7%D7%96%D7%97%D7%A1%D7%98%D7%9F",
+      "https://beismoshiach.org/articles/chabad-empire-in-kazakhstan.html"
+     ],
+     "quote": "Chabadpedia: 'לאחר סיום מלחמת העולם השנייה ... הוקם בית כנסת חב\"די שפעל עד שנות הנו\"נים' (after WWII a Chabad shul was set up that ran until the 5750s, the 1990s). Beis Moshiach, 2019: R' Hillel Liberow 'was rav of the community and a shochet in Alma Ata for many years. He remained on shlichus there until his passing in 5743'. Cohen came in 1994 and said Kazakhstan had no shliach; whether that shul was still running and passed to him is to check."
+    }
+   ]
   },
   "extra-us-cincinnati-yeshiva-gedolah": {
    "name": "Yeshiva Gedolah Lubavitch Cincinnati",
@@ -63764,7 +63823,7 @@
    "how": "same-place",
    "source": "https://beismoshiach.org/articles/chabad-empire-in-kazakhstan.html",
    "confidence": "medium",
-   "note": "A community's year is its first Chabad rabbi's: Rabbi Yeshaya Cohen came to Almaty in Av 5754 (1994; see the Jewish Center Chabad Lubavitch listing, 4936718, high). Merkos's record for this listing gives 1999 (The Rebbe's Impact (therebbesimpact.com, from Merkos L'Inyonei Chinuch's records)), probably the community's own start as an organization. Earlier people: Beis Moshiach's 2019 interview with the Cohens (also on ChabadInfo.com, 'The Chabad Empire In Kazakhstan'): 'R' Hillel Liberow, was rav of the community and a shochet in Alma Ata for many years. He remained on shlichus there until his passing in 5743' (1983). Owner, Dec 8: earlier eras like this were separate periods, not necessarily continuous to today, like the shadarim (shluchei derabanan) sent to places in Ukraine; so they don't set the year. Was no year batch. Earlier note: Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 3 KAZ listings put up that day (134 that day in all); 1 of the 1 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
+   "note": "A community's year is its first Chabad rabbi's: Rabbi Yeshaya Cohen came to Almaty in Av 5754 (1994; see the Jewish Center Chabad Lubavitch listing, 4936718, high). Merkos's record for this listing gives 1999 (The Rebbe's Impact (therebbesimpact.com, from Merkos L'Inyonei Chinuch's records)), probably the community's own start as an organization. Earlier people: Beis Moshiach's 2019 interview with the Cohens (also on ChabadInfo.com, 'The Chabad Empire In Kazakhstan'): 'R' Hillel Liberow, was rav of the community and a shochet in Alma Ata for many years. He remained on shlichus there until his passing in 5743' (1983). Owner, Dec 8: the Rebbeim's earlier shluchim are part of the full history, recorded as their own eras (start and end, in 'eras'); today's center takes its own year only where there was no continuity (hemshech) to today. Was no year batch. Earlier note: Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 3 KAZ listings put up that day (134 that day in all); 1 of the 1 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
    "listed": "2005-01-06",
    "people": [
     {
@@ -64133,9 +64192,57 @@
    "how": "listing",
    "source": "https://www.chabad.org/jewish-centers/249317",
    "confidence": "batch",
-   "note": "Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 7 UZB listings put up that day (134 that day in all). So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet. Checked Dec 8 (fsu-01): Earlier people (Chabadpedia, https://chabadpedia.co.il/wiki/%D7%A1%D7%9E%D7%A8%D7%A7%D7%A0%D7%93): the Rebbe Rashab's emissaries Rabbi Shlomo Yehuda Leib Eliezrov and Rabbi Avraham Chaim Naeh (who came in 5671, 1911, to take his uncle Eliezrov's place), and the Rebbe Rayatz's emissary Rabbi Simcha Gorodetsky, who founded a Talmud Torah on arriving in 5686 (1926); in the 1990s 'הרב עמנואל שמעונוב - שליח ורב העיר' (Rabbi Emanuel Shimonov, shliach and the city's rabbi). Owner, Dec 8: earlier eras like this were separate periods, not necessarily continuous to today, like the shadarim (shluchei derabanan) sent to places in Ukraine; so they don't set the year. Not dated for now.",
+   "note": "Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 7 UZB listings put up that day (134 that day in all). So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet. Checked Dec 8 (fsu-01): Earlier people (Chabadpedia, https://chabadpedia.co.il/wiki/%D7%A1%D7%9E%D7%A8%D7%A7%D7%A0%D7%93): the Rebbe Rashab's emissaries Rabbi Shlomo Yehuda Leib Eliezrov and Rabbi Avraham Chaim Naeh (who came in 5671, 1911, to take his uncle Eliezrov's place), and the Rebbe Rayatz's emissary Rabbi Simcha Gorodetsky, who founded a Talmud Torah on arriving in 5686 (1926); in the 1990s 'הרב עמנואל שמעונוב - שליח ורב העיר' (Rabbi Emanuel Shimonov, shliach and the city's rabbi). Owner, Dec 8: the Rebbeim's earlier shluchim are part of the full history, recorded as their own eras (start and end, in 'eras'); today's center takes its own year only where there was no continuity (hemshech) to today. Not dated for now.",
    "listed": "2005-01-06",
-   "people": []
+   "people": [],
+   "eras": [
+    {
+     "what": "The Rebbe Rashab's emissaries to Samarkand: Rabbi Shlomo Yehuda Leib Eliezrov (came often from Hebron, where he was rav), then his nephew Rabbi Avraham Chaim Naeh, who taught, fixed the shechita and printed 'Chinuch LaNaar' for the Bukharan Jews",
+     "where": "Samarkand",
+     "people": [
+      "Rabbi Shlomo Yehuda Leib Eliezrov",
+      "Rabbi Avraham Chaim Naeh (from 1911)"
+     ],
+     "sentBy": "the Rebbe Rashab",
+     "from": "before 1911",
+     "until": "",
+     "hemshech": "no",
+     "sources": [
+      "https://chabadpedia.co.il/wiki/%D7%A1%D7%9E%D7%A8%D7%A7%D7%A0%D7%93"
+     ],
+     "quote": "'בשנת תרע\"א ... יצא הרב נאה בשליחות אדמו\"ר הרש\"ב, לעיר סמרקנד ... למלאות את מקום דודו הרב שלמה יהודה לייב אליעזרוב' (in 5671 Rabbi Naeh went on the Rebbe Rashab's shlichus to Samarkand, in his uncle Eliezrov's place)."
+    },
+    {
+     "what": "The Rebbe Rayatz's emissary Rabbi Simcha Gorodetsky: a large Talmud Torah and 'Tiferes Bachurim' (150 students at first, about a thousand later, 25 melamdim), until WWII",
+     "where": "Samarkand",
+     "people": [
+      "Rabbi Simcha Gorodetsky"
+     ],
+     "sentBy": "the Rebbe Rayatz",
+     "from": "1926",
+     "until": "WWII",
+     "hemshech": "no",
+     "sources": [
+      "https://chabadpedia.co.il/wiki/%D7%A1%D7%9E%D7%A8%D7%A7%D7%A0%D7%93",
+      "https://veyadata.org/ (data/veyadata, event 1926)"
+     ],
+     "quote": "'מיד עם בואו לסמרקנד בשנת תרפ\"ו יסד \"תלמוד תורה\" גדול' (as soon as he came to Samarkand in 5686 he founded a large Talmud Torah)."
+    },
+    {
+     "what": "The Chabad community of the war refugees and the Samarkand underground: Tomchei Tmimim Samarkand (reorganized Sept 1942, closed Dec 1945), then three minyanim and a yeshiva until most made aliyah",
+     "where": "Samarkand",
+     "people": [],
+     "sentBy": "",
+     "from": "1941",
+     "until": "early 1970s",
+     "hemshech": "unknown",
+     "sources": [
+      "https://chabadpedia.co.il/wiki/%D7%A1%D7%9E%D7%A8%D7%A7%D7%A0%D7%93",
+      "https://veyadata.org/ (data/veyadata, events 1941-10, 1942-09, 1945-12)"
+     ],
+     "quote": "'עד התחלות שנות הלמ\"דים הראשונות, חסידי חב\"ד בסמרקנד החזיקו מדי שבת 3 מניינים' (until the early 5730s the Chassidim kept three minyanim every Shabbos); 'בשנות הלמ\"דים הראשונות עלו רוב מוחלט של אנ\"ש לארץ הקודש'. Then in the 1990s 'הרב עמנואל שמעונוב - שליח ורב העיר'. Whether anyone carried on between was not found (to check)."
+    }
+   ]
   },
   "119548": {
    "name": "Bibliotheque Chayah Mouchka Lubavitch",

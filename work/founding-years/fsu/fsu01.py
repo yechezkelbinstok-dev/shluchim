@@ -202,8 +202,8 @@ for i, d in B.items():
     if 'people' not in d and i in FY and FY[i].get('people'):
         d['people'] = FY[i]['people']
 # owner, Dec 8: earlier eras don't set the year (the wording above was written before he answered)
-R = ("Owner, Dec 8: earlier eras like this were separate periods, not necessarily continuous to today, like the shadarim "
-     "(shluchei derabanan) sent to places in Ukraine; so they don't set the year.")
+R = ("Owner, Dec 8: the Rebbeim's earlier shluchim are part of the full history, recorded as their own era"
+     "s (start and end, in 'eras'); today's center takes its own year only where there was no continuity (hemshech) to today.")
 REPS = {"Whether Soviet-era Chassidim like him set a year is a question for the owner; not used for now.": R,
         "Whether that Soviet-era community sets the year is a question for the owner; not used for now.": R,
         "Whether pre-Soviet emissaries set the year is a question for the owner. Not dated for now.": R + " Not dated for now.",
