@@ -27,6 +27,11 @@ site's picture), don't keep retrying with curl (the classifier also blocks that 
   UK now: high 20 of 104 listings (19%), 26 listings (17 of 88 dots) without a year. What's open is in uk.md.
 - **The repo was renamed shetachim → shluchim**: the site is now https://yechezkelbinstok-dev.github.io/shluchim/
   (the old /shetachim/ address gives 404); links below that say /shetachim/ are old.
+  To forward the old address (owner, Dec 8: "the original shetachim link ... should redirect to the new one"): a
+  public repo `shetachim` with Pages on, holding an index.html and an identical 404.html that send /shetachim/<page> to
+  /shluchim/<page> (kept search and hash). Claude can't create repos in the owner's account (403), so the owner creates
+  it; the pages are in the Dec 8 session's scratchpad and are short enough to rewrite: location.replace of the path with
+  /shetachim swapped for /shluchim.
 
 ## ▶ Dec 8: a research page, web/research.html (LIVE)
 - Owner: "some sort of visualization to see, what's researched, what's not, what has a date ... What the source is,
