@@ -31,9 +31,10 @@ site's picture), don't keep retrying with curl (the classifier also blocks that 
   the domain's registration (rdap.org, gTLDs only). Used only where the domain names the place (a token of its city or
   name) and no other listing checked shares it. 47 low listings whose site appeared within a year of the year we had
   were briefly raised to medium and **put back to low** (owner: "I did not say that multi-source is medium. If both
-  sources suck, it still sucks at the end of the day": two weak sources are still low; the note keeps the agreement), and **3 earlier years** (first-mention, low) where a place-named
-  site predates our year by 2+: Bexley 2025→2021, Westwood-Holmby 2009→2007, Eastern Orange County 2016→2010
-  (batches/website-age-01.json). Not automatable further: a domain can be the parent's (camps, CTeen, preschools on the
+  sources suck, it still sucks at the end of the day": two weak sources are still low; the note keeps the agreement), 3 earlier years (Bexley 2025→2021, Westwood-Holmby 2009→2007, Eastern Orange County
+  2016→2010) were **undone** once the archived pages were read with Firecrawl (owner: "FIRECRAWL BUDDY"; web.archive.org
+  pages: `firecrawl_scrape` of `https://web.archive.org/web/<ts>id_/http://<domain>/`, 1 credit): a blank page, another
+  center's site (UCLA's Chabad of Westwood), a parked GoDaddy page. **A capture date alone is worthless; read the page.** Not automatable further: a domain can be the parent's (camps, CTeen, preschools on the
   city Chabad's site), parked or a previous owner's (captures from 2001-02 for sites of 2010s houses), and a
   registration date resets on re-registration (jportland.com 2017, archived 2013). 47 more "site 2+ years earlier"
   cases left unchanged for that reason (list: run pick.py).
