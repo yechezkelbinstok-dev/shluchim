@@ -44968,11 +44968,18 @@
    "city": "Odessa",
    "shetach": "ukraine",
    "year": 1998,
-   "how": "list",
-   "source": "https://therebbesimpact.com/",
-   "confidence": "low",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Jewish Community of Odessa' gives 1998 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. LOW (Dec 7): its records also have an earlier couple of the same surname there, 'Avraham & Chaya Wolff' (1992): this site's years are often when the present couple came rather than the start (checked on 934 centers with a sourced year: off by two years or more 9% where the founders still run it, 33% where a successor does), so this year may be the present couple's.",
-   "people": []
+   "how": "stated",
+   "source": "https://chabadpedia.co.il/wiki/%D7%90%D7%91%D7%A8%D7%94%D7%9D_%D7%95%D7%95%D7%9C%D7%A3",
+   "confidence": "medium",
+   "note": "Chabadpedia (the Chabad wiki encyclopedia), the article on Rabbi Avraham Wolff (https://chabadpedia.co.il/wiki/%D7%90%D7%91%D7%A8%D7%94%D7%9D_%D7%95%D7%95%D7%9C%D7%A3) (read Dec 8 through Firecrawl, the quote checked on the page): he and his wife went to Kherson on 5 Tammuz 5754, 'ובשנת תשנ\"ט ... עבר לעיר אודסה' (and in 5759 ... he moved to Odessa; 5759 is Sept 1998 to Sept 1999), sent jointly by Merkos and Ezras Achim. The Rebbe's Impact gives 1998, which is in 5759. Lechaim (the Russian-language monthly of the FJC/FEOR), Dec 1999 (no. 92, https://lechaim.ru/ARHIV/92/fede.htm, (read Dec 8, plain fetch of the archive page, the quote checked on the page)) reports the Odessa Chabad community 'Шомрей Шабос' (Shomrei Shabos), the rabbi Avroom Wolff, and the opening of a Chabad school. Other date: CrownHeights.info, 15 Mar 2022 (https://crownheights.info/chabad-news/766586/) calls him Odessa's rabbi 'since 1992', which does not fit: the Wolffs were in Kherson from 1994 (and 7 Feb 2012, https://crownheights.info/chabad-news/41395/, has her moving to Ukraine 18 years before). Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. MEDIUM (two sources agreeing). Was 1998 low. Earlier note: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Jewish Community of Odessa' gives 1998 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. LOW (Dec 7): its records also have an earlier couple of the same surname there, 'Avraham & Chaya Wolff' (1992): this site's years are often when the present couple came rather than the start (checked on 934 centers with a sourced year: off by two years or more 9% where the founders still run it, 33% where a successor does), so this year may be the present couple's.",
+   "hebrewYear": 5759,
+   "people": [
+    {
+     "name": "Rabbi Avraham Wolff",
+     "role": "founder",
+     "from": "1998"
+    }
+   ]
   },
   "5358211": {
    "name": "Jewish Chabad Center on Fountain",
@@ -45196,11 +45203,22 @@
    "city": "Lugansk",
    "shetach": "russia",
    "year": 1999,
-   "how": "list",
-   "source": "https://therebbesimpact.com/",
-   "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Jewish Community of Lugansk' gives 1999 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
-   "people": []
+   "how": "news",
+   "source": "https://lechaim.ru/ARHIV/87/feor.htm",
+   "confidence": "high",
+   "note": "Lechaim (the Russian-language monthly of the FJC/FEOR), July 1999 (no. 87, https://lechaim.ru/ARHIV/87/feor.htm) (read Dec 8, plain fetch of the archive page, the quote checked on the page), its report of the emissaries' conference: 'Раввин Шолом Гопин, Луганск, Украина (несколько недель в городе)' (Rabbi Sholom Gopin, Lugansk, Ukraine (a few weeks in the city)). CrownHeights.info, 6 Jun 2014 (https://crownheights.info/chabad-news/440260/, (read Dec 8, plain fetch, the quote checked on the page)) calls him 'the city's lone rabbi and Chabad emissary since 1999'. Chabadpedia (the Chabad wiki encyclopedia), the article on Rabbi Sholom Dovber Gopin (https://chabadpedia.co.il/wiki/%D7%A9%D7%9C%D7%95%D7%9D_%D7%93%D7%95%D7%91%D7%A2%D7%A8_%D7%92%D7%95%D7%A4%D7%99%D7%9F) says he was the Rebbe's emissary in Lugansk. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. HIGH (a report of the time). Was 1999 medium. Earlier note: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Jewish Community of Lugansk' gives 1999 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "people": [
+    {
+     "name": "Rabbi Sholom Dovber Gopin",
+     "role": "founder",
+     "from": "1999"
+    },
+    {
+     "name": "Chana Gopin",
+     "role": "founder",
+     "from": "1999"
+    }
+   ]
   },
   "249647": {
    "name": "Jewish Day School Beit Menachem - Or Avner Chabad",
@@ -45612,8 +45630,10 @@
    "how": "list",
    "source": "https://therebbesimpact.com/",
    "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad Lubavitch Cherkassy' gives 2002 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
-   "people": []
+   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad Lubavitch Cherkassy' gives 2002 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. Also (Dec 8): Chabadpedia (the Chabad wiki encyclopedia), the article on Rabbi Dov Axelrod (https://chabadpedia.co.il/wiki/%D7%93%D7%91_%D7%90%D7%A7%D7%A1%D7%9C%D7%A8%D7%95%D7%93) (read Dec 8 through Firecrawl, the quote checked on the page): 'בחורף של שנת תשס\"ג יצאו לשליחות בעיר צ'רקאסי שבאוקראינה שם הקימו בית חב\"ד' (in the winter of 5763 they went on shlichus to Cherkassy in Ukraine, where they set up a Chabad house), which is winter 2002-03; it agrees with 2002.",
+   "people": [],
+   "hebrewYear": 5763,
+   "hebrewDate": "חורף תשס\"ג"
   },
   "237930": {
    "name": "Jewish Community of Birobidjan",
@@ -46476,12 +46496,24 @@
    "name": "Jewish Community of Chernovtzy",
    "city": "Chernovtsy",
    "shetach": "ukraine",
-   "year": 2004,
-   "how": "list",
-   "source": "https://therebbesimpact.com/",
+   "year": 2003,
+   "how": "stated",
+   "source": "https://crownheights.info/chabad-news/833721/",
    "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Jewish Community of Chernovtzy' gives 2004 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
-   "people": []
+   "note": "CrownHeights.info, 3 Sep 2023, 'Ukraine Welcomes First New Rabbi Since War Began' (https://crownheights.info/chabad-news/833721/, (read Dec 8, plain fetch, the quote checked on the page)): Rabbi Mendel and Pnina Glitzenstein 'have directed Chabad of Chernovtzy ... since 2003'. Chabadpedia (the Chabad wiki encyclopedia), the article on Rabbi Menachem Mendel Glitzenstein (https://chabadpedia.co.il/wiki/%D7%9E%D7%A0%D7%97%D7%9D_%D7%9E%D7%A2%D7%A0%D7%93%D7%9C_%D7%92%D7%9C%D7%99%D7%A6%D7%A0%D7%A9%D7%98%D7%99%D7%99%D7%9F_(%D7%A6'%D7%A8%D7%A0%D7%95%D7%91%D7%99%D7%A5')) (read Dec 8 through Firecrawl, the quote checked on the page): 'בשנת תשס\"ג יצא לשליחות הרבי לעיר צ'רנוביץ'' (in 5763 he went out on the Rebbe's mission to Chernovtsy; 5763 is Sept 2002 to Sept 2003). Its chabad.org listing went up Aug 25 2004 (late 2004, not used). MEDIUM (two later sources agreeing). Was 2004 medium. Earlier note: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Jewish Community of Chernovtzy' gives 2004 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "hebrewYear": 5763,
+   "people": [
+    {
+     "name": "Rabbi Mendel Glitzenstein",
+     "role": "founder",
+     "from": "2003"
+    },
+    {
+     "name": "Pnina Glitzenstein",
+     "role": "founder",
+     "from": "2003"
+    }
+   ]
   },
   "222991": {
    "name": "Chabad Viale Libia",
@@ -47315,8 +47347,9 @@
    "how": "list",
    "source": "https://therebbesimpact.com/",
    "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad-Lubavitch of Kyiv' gives 2000 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
-   "people": []
+   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad-Lubavitch of Kyiv' gives 2000 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. Also (Dec 8): Chabadpedia (the Chabad wiki encyclopedia), the article on Rabbi Yonatan Binyamin Markovitch (https://chabadpedia.co.il/wiki/%D7%99%D7%95%D7%A0%D7%AA%D7%9F_%D7%91%D7%A0%D7%99%D7%9E%D7%99%D7%9F_%D7%9E%D7%A8%D7%A7%D7%95%D7%91%D7%99%D7%A5') (read Dec 8 through Firecrawl, the quote checked on the page): 'בשנת תש\"ס יצא לשליחות בעיר קייב, יחד עם זוגתו' (in 5760 he went on shlichus to Kiev with his wife; 5760 is Sept 1999 to Sept 2000); it agrees.",
+   "people": [],
+   "hebrewYear": 5760
   },
   "117956": {
    "name": "Les Institutions Beth Rivkah",
@@ -49085,7 +49118,7 @@
    "how": "list",
    "source": "https://therebbesimpact.com/",
    "confidence": "low",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Jewish Community of Berdichev' gives 1999 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. LOW (Dec 7): its records also have an earlier couple of the same surname there, 'Shmuel & Devorah Plotkin' (1988): this site's years are often when the present couple came rather than the start (checked on 934 centers with a sourced year: off by two years or more 9% where the founders still run it, 33% where a successor does), so this year may be the present couple's.",
+   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Jewish Community of Berdichev' gives 1999 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. LOW (Dec 7): its records also have an earlier couple of the same surname there, 'Shmuel & Devorah Plotkin' (1988): this site's years are often when the present couple came rather than the start (checked on 934 centers with a sourced year: off by two years or more 9% where the founders still run it, 33% where a successor does), so this year may be the present couple's. Also (Dec 8): the listing names Rabbi Shmuel Plotkin as the first emissary to Berdichev; Chabadpedia (the Chabad wiki encyclopedia), the article on Rabbi Shmuel Plotkin (https://chabadpedia.co.il/wiki/%D7%A9%D7%9E%D7%95%D7%90%D7%9C_%D7%A4%D7%9C%D7%90%D7%98%D7%A7%D7%99%D7%9F) (read Dec 8 through Firecrawl, the quote checked on the page) says that after the Iron Curtain fell the Rebbe sent him to the Soviet Union and he worked in Berdichev and Zhitomir, then went back to Crown Heights and later returned to Berdichev (no years). Chabadpedia (the Chabad wiki encyclopedia), the article on Rabbi Moshe Shmuel Thaler (https://chabadpedia.co.il/wiki/%D7%9E%D7%A9%D7%94_%D7%A9%D7%9E%D7%95%D7%90%D7%9C_%D7%98%D7%90%D7%9C%D7%A8) (read Dec 8 through Firecrawl, the quote checked on the page): 'בשנת תשס\"ג יצא לשליחות לעיר ברדיטשוב' (in 5763 he went to Berdichev); CrownHeights.info, 3 Aug 2017 (https://crownheights.info/chabad-news/586894/) has Thaler there 'since 2002'. So the 1999 may be Plotkin's time; the year stays LOW.",
    "people": []
   },
   "118499": {
@@ -49909,12 +49942,26 @@
    "name": "Ohr Avner Chabad Jewish Elementary School",
    "city": "Kharkov",
    "shetach": "ukraine",
-   "year": 1993,
-   "how": "list",
-   "source": "https://therebbesimpact.com/",
+   "year": 1992,
+   "how": "stated",
+   "source": "https://www.chabad.org/news/article_cdo/aid/5414721",
    "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Ohr Avner Chabad Jewish Elementary School' gives 1993 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
-   "people": []
+   "note": "Chabad.org News, 23 Feb 2022 (https://www.chabad.org/news/article_cdo/aid/5414721) (read Dec 8 through Firecrawl, the quote checked on the page): 'In February 1992, the Moskovitzes opened Kharkov's Ohr Avner Jewish Day School together with Grigory Shochet'. Chabadpedia (the Chabad wiki encyclopedia), the article on Rabbi Moshe Moskovitz (read Dec 8 through Firecrawl, the quote checked on the page): 'בחודש אדר א' תשנ\"ב ייסד בעיר בית ספר יהודי' (in Adar I 5752 he founded a Jewish school in the city; Adar I 5752 is Feb 5 to Mar 5 1992). Its chabad.org listing went up Jan 6 2005, in a batch (not used). MEDIUM (two later sources agreeing, to the month). Was 1993 medium. Earlier note: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Ohr Avner Chabad Jewish Elementary School' gives 1993 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "date": "1992-02",
+   "hebrewYear": 5752,
+   "hebrewDate": "אדר א' תשנ\"ב",
+   "people": [
+    {
+     "name": "Rabbi Moshe Moskovitz",
+     "role": "founder",
+     "from": "1992"
+    },
+    {
+     "name": "Grigory Shochet",
+     "role": "co-founder",
+     "from": "1992"
+    }
+   ]
   },
   "249344": {
    "name": "Publishing House Lechaim",
@@ -49981,7 +50028,7 @@
    "how": "list",
    "source": "https://therebbesimpact.com/",
    "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Jewish Community of Chernigov' gives 2000 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Jewish Community of Chernigov' gives 2000 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. Also (Dec 8): the present emissaries, the Silbersteins, moved to Chernigov in 2010 (CrownHeights.info, 9 May 2024, https://crownheights.info/chabad-news/865071/), so the Rebbe's Impact's 2000 is a predecessor's start; it stays as it is.",
    "people": []
   },
   "249653": {
@@ -49989,11 +50036,18 @@
    "city": "Mariupol",
    "shetach": "russia",
    "year": 2005,
-   "how": "list",
-   "source": "https://therebbesimpact.com/",
+   "how": "stated",
+   "source": "https://crownheights.info/chabad-news/770908/",
    "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Jewish Community of Mariupol' gives 2005 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
-   "people": []
+   "note": "CrownHeights.info, 13 Apr 2022 (https://crownheights.info/chabad-news/770908/, (read Dec 8, plain fetch, the quote checked on the page)): Rabbi Mendel and Rivka Cohen 'established Chabad-Lubavitch of Mariupol in 2005'; also 8 Jun 2015 (https://crownheights.info/shlichus/486556/) and 12 Sep 2020 (https://crownheights.info/chabad-news/713994/). Chabadpedia (the Chabad wiki encyclopedia), the article on Rabbi Menachem Mendel Cohen (https://chabadpedia.co.il/wiki/%D7%9E%D7%A0%D7%97%D7%9D_%D7%9E%D7%A2%D7%A0%D7%93%D7%9C_%D7%9B%D7%94%D7%9F_(%D7%9E%D7%A8%D7%99%D7%95%D7%A4%D7%95%D7%9C)) (read Dec 8 through Firecrawl, the quote checked on the page): 'בשנת תשס\"ה יצא לבקשת השליח הרב יצחק פנחס וישצקי בשליחות הרבי לעיר מריופול' (in 5765, at the request of Rabbi Pinchas Vishedski, he went out on the Rebbe's mission to Mariupol; 5765 is Sept 2004 to Oct 2005). Its chabad.org listing went up Jan 6 2005, in a batch; if that listing was theirs they came by then, at the very start of 2005 or late 2004. MEDIUM (later sources agreeing). Was 2005 medium. Earlier note: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Jewish Community of Mariupol' gives 2005 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "hebrewYear": 5765,
+   "people": [
+    {
+     "name": "Rabbi Mendel Cohen",
+     "role": "founder",
+     "from": "2005"
+    }
+   ]
   },
   "249713": {
    "name": "Jewish Community of Uzhgorod",
@@ -50003,7 +50057,7 @@
    "how": "list",
    "source": "https://therebbesimpact.com/",
    "confidence": "low",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Jewish Community of Uzhgorod' gives 2003 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. Shturem's weekly 'ספר השלוחים און-ליין' (2016, the shluchim's own answers; archived copy, data/sources/shturem-sefer-hashluchim.json): Rabbi Mendel and Sarah Wilhelm went out on shlichus to Uzhhorod in Tishrei 5773 (autumn 2012) (http://web.archive.org/web/20160820102229/http://shturem.net:80/index.php?section=news&id=88657); whether there was Chabad work there in 2003 is not known, so the 2003 is now LOW.",
+   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Jewish Community of Uzhgorod' gives 2003 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. Shturem's weekly 'ספר השלוחים און-ליין' (2016, the shluchim's own answers; archived copy, data/sources/shturem-sefer-hashluchim.json): Rabbi Mendel and Sarah Wilhelm went out on shlichus to Uzhhorod in Tishrei 5773 (autumn 2012) (http://web.archive.org/web/20160820102229/http://shturem.net:80/index.php?section=news&id=88657); whether there was Chabad work there in 2003 is not known, so the 2003 is now LOW. Also (Dec 8): Rabbi Mendel Wilhelm came to Uzhgorod in Tishrei 5773 (Sept-Oct 2012; Shturem, 88657) after a predecessor, and CrownHeights.info, 1 Dec 2017 (https://crownheights.info/shlichus/599127/) says 'five years ago'; so 2012 is the present rabbi's start, and the 2003 stays LOW for the first.",
    "people": []
   },
   "251068": {
@@ -54368,11 +54422,18 @@
    "city": "Simferopol",
    "shetach": "russia",
    "year": 2017,
-   "how": "list",
-   "source": "https://therebbesimpact.com/",
-   "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Jewish Community of Simferopol' gives 2017 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
-   "people": []
+   "how": "news",
+   "source": "https://crownheights.info/chabad-news/593868/",
+   "confidence": "high",
+   "note": "CrownHeights.info, 9 Oct 2017, 'Son of Russian Chief Rabbi Moves to Annexed Crimea' (https://crownheights.info/chabad-news/593868/, (read Dec 8, plain fetch, the quote checked on the page)): 'Rabbi Yechezkel Lazar ... has moved to — and intends to lead the Jewish community of — Simferopol'. Its chabad.org listing went up on Apr 23 2018 (chabad.org's own record), so it existed by then. HIGH (a report of the time). Was 2017 medium. Earlier note: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Jewish Community of Simferopol' gives 2017 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "date": "2017-10",
+   "people": [
+    {
+     "name": "Rabbi Yechezkel Lazar",
+     "role": "director",
+     "from": "2017"
+    }
+   ]
   },
   "3818895": {
    "name": "Chabad Cabourg",
@@ -57279,7 +57340,7 @@
    "year": 1993,
    "how": "stated",
    "source": "https://www.chabad.org/news/article_cdo/aid/2690382/jewish/Prominent-Member-of-Jewish-Community-Shot-and-Killed-in-Donetsk-Ukraine.htm",
-   "note": "Chabad.org (4 Sep 2014): 'Zylberbord was one of Vishedski's earliest friends and supporters when the rabbi first arrived in Donetsk, Ukraine, in 1993'. Rabbi Pinchas and Dina Vishedski left for Kiev in 2014 with the war.",
+   "note": "Chabad.org (4 Sep 2014): 'Zylberbord was one of Vishedski's earliest friends and supporters when the rabbi first arrived in Donetsk, Ukraine, in 1993'. Rabbi Pinchas and Dina Vishedski left for Kiev in 2014 with the war. Also (Dec 8): Chabadpedia (the Chabad wiki encyclopedia), the article on Rabbi Yitzchak Pinchas Vishedski (https://chabadpedia.co.il/wiki/%D7%99%D7%A6%D7%97%D7%A7_%D7%A4%D7%A0%D7%97%D7%A1_%D7%95%D7%99%D7%A9%D7%A6%D7%A7%D7%99) (read Dec 8 through Firecrawl, the quote checked on the page) gives 5754 (Sept 1993 to Sept 1994); CrownHeights.info, 10 Mar 2022 (https://crownheights.info/chabad-news/765788/): 'directed Chabad of Donetsk since 1993'.",
    "confidence": "medium",
    "people": [
     {
@@ -57292,7 +57353,8 @@
      "role": "rebbetzin",
      "from": "1993"
     }
-   ]
+   ],
+   "hebrewYear": 5754
   },
   "118116": {
    "name": "Chabad of Nahariya",
@@ -64229,6 +64291,1235 @@
    "confidence": "by2004",
    "note": "No start year found. A department of Chabad in Geneva (Chêne-Bougeries); no year for it. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
    "by": 2004,
+   "people": []
+  },
+  "117953": {
+   "name": "Chabad of Dnipro",
+   "city": "Dnepr",
+   "shetach": "ukraine",
+   "year": 1990,
+   "how": "stated",
+   "source": "https://djc.com.ua/istoriya-synagogy__trashed/",
+   "confidence": "high",
+   "note": "Rabbi Shmuel and Chana Kaminezki came to Dnipro (then Dnepropetrovsk) in the summer of 1990: The Dnipro Jewish Community's own site, its history page 'Історія синагоги' (https://djc.com.ua/istoriya-synagogy__trashed/) (read Dec 8, plain fetch, the quote checked on the page): 'справжній початок єврейського відродження в Дніпропетровську починається з приїздом у червні 1990 року посланця Любавицького Ребе рабина Шмуеля Камінецького і його дружини ребецн Хани' (the real start of the Jewish revival in Dnipropetrovsk begins with the arrival in June 1990 of the Lubavitcher Rebbe's emissary Rabbi Shmuel Kaminezki and his wife Rebbetzin Chana); Chabad.org News, 29 Dec 2016 (https://www.chabad.org/news/article_cdo/aid/3542426) (read Dec 8 through Firecrawl, the quote checked on the page): 'A year later, on July 12, 1990, the Kaminezkis settled in that twilight zone'; Chabadpedia (the Chabad wiki encyclopedia), the article on Rabbi Shmuel Kaminezki (https://chabadpedia.co.il/wiki/%D7%A9%D7%9E%D7%95%D7%90%D7%9C_%D7%A7%D7%9E%D7%99%D7%A0%D7%A6%D7%A7%D7%99) (read Dec 8 through Firecrawl, the quote checked on the page): 'בתמוז תש\"נ יצא בשליחות הרבי לעיר דנייפרו' (in Tammuz 5750 he went out on the Rebbe's mission to the city of Dnipro; Tammuz 5750 is June 24 to July 23 1990); and Lechaim (the Russian-language monthly of the FJC/FEOR), Oct 2000 (no. 102, https://lechaim.ru/ARHIV/102/fede.htm) (read Dec 8, plain fetch of the archive page, the quote checked on the page): 'Когда десять лет назад в Днепропетровск приехал раввин Шмуэль Каминецкий' (when ten years ago Rabbi Shmuel Kaminezki came to Dnepropetrovsk). The site says June, chabad.org July 12; both are in Tammuz 5750, and the date kept is chabad.org's exact day. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. HIGH (the community's own site, with a report of the time, Lechaim 2000, agreeing).",
+   "date": "1990-07-12",
+   "hebrewYear": 5750,
+   "hebrewDate": "תמוז תש\"נ",
+   "people": [
+    {
+     "name": "Rabbi Shmuel Kaminezki",
+     "role": "founder",
+     "from": "1990"
+    },
+    {
+     "name": "Chana Kaminezki",
+     "role": "founder",
+     "from": "1990"
+    }
+   ]
+  },
+  "119607": {
+   "name": "Jewish Community of Dnipro",
+   "city": "Dnepr",
+   "shetach": "ukraine",
+   "year": 1990,
+   "how": "stated",
+   "source": "https://djc.com.ua/istoriya-synagogy__trashed/",
+   "confidence": "high",
+   "note": "The Jewish community of Dnipro as it is now (the Golden Rose synagogue's community) dates its revival from the Kaminezkis' arrival. Rabbi Shmuel and Chana Kaminezki came to Dnipro (then Dnepropetrovsk) in the summer of 1990: The Dnipro Jewish Community's own site, its history page 'Історія синагоги' (https://djc.com.ua/istoriya-synagogy__trashed/) (read Dec 8, plain fetch, the quote checked on the page): 'справжній початок єврейського відродження в Дніпропетровську починається з приїздом у червні 1990 року посланця Любавицького Ребе рабина Шмуеля Камінецького і його дружини ребецн Хани' (the real start of the Jewish revival in Dnipropetrovsk begins with the arrival in June 1990 of the Lubavitcher Rebbe's emissary Rabbi Shmuel Kaminezki and his wife Rebbetzin Chana); Chabad.org News, 29 Dec 2016 (https://www.chabad.org/news/article_cdo/aid/3542426) (read Dec 8 through Firecrawl, the quote checked on the page): 'A year later, on July 12, 1990, the Kaminezkis settled in that twilight zone'; Chabadpedia (the Chabad wiki encyclopedia), the article on Rabbi Shmuel Kaminezki (https://chabadpedia.co.il/wiki/%D7%A9%D7%9E%D7%95%D7%90%D7%9C_%D7%A7%D7%9E%D7%99%D7%A0%D7%A6%D7%A7%D7%99) (read Dec 8 through Firecrawl, the quote checked on the page): 'בתמוז תש\"נ יצא בשליחות הרבי לעיר דנייפרו' (in Tammuz 5750 he went out on the Rebbe's mission to the city of Dnipro; Tammuz 5750 is June 24 to July 23 1990); and Lechaim (the Russian-language monthly of the FJC/FEOR), Oct 2000 (no. 102, https://lechaim.ru/ARHIV/102/fede.htm) (read Dec 8, plain fetch of the archive page, the quote checked on the page): 'Когда десять лет назад в Днепропетровск приехал раввин Шмуэль Каминецкий' (when ten years ago Rabbi Shmuel Kaminezki came to Dnepropetrovsk). The site says June, chabad.org July 12; both are in Tammuz 5750, and the date kept is chabad.org's exact day. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. HIGH (the community's own site).",
+   "date": "1990-07-12",
+   "hebrewYear": 5750,
+   "hebrewDate": "תמוז תש\"נ",
+   "people": [
+    {
+     "name": "Rabbi Shmuel Kaminezki",
+     "role": "founder",
+     "from": "1990"
+    },
+    {
+     "name": "Chana Kaminezki",
+     "role": "founder",
+     "from": "1990"
+    }
+   ]
+  },
+  "119604": {
+   "name": "Ohr Avner Levi-Yitzhak Shneerson Day School",
+   "city": "Dnepr",
+   "shetach": "ukraine",
+   "year": 1991,
+   "how": "stated",
+   "source": "https://djc.com.ua/dniprovsykyj-liczej-144-im-levi-iczhaka-sh/",
+   "confidence": "high",
+   "note": "The Dnipro Jewish Community's own page on the school, 'Дніпровський ліцей №144 ім. Леві Іцхака Шнеєрсона' (https://djc.com.ua/dniprovsykyj-liczej-144-im-levi-iczhaka-sh/) (read Dec 8, plain fetch, the quote checked on the page): 'Школу було засновано 1991 року, коли рішенням міськвиконкому у вересні було організовано єврейські класи в середній школі №58' (the school was founded in 1991, when by a decision of the city executive committee Jewish classes were set up in September in secondary school no. 58). Lechaim (the Russian-language monthly of the FJC/FEOR), Aug 2001 (no. 112, https://lechaim.ru/ARHIV/112/fede.htm) (read Dec 8, plain fetch of the archive page, the quote checked on the page), on its first graduation: '10 лет назад и была создана в Днепропетровске школа' (ten years ago the school was created in Dnepropetrovsk). Chabadpedia (the Chabad wiki encyclopedia), the article on Rabbi Shmuel Kaminezki (read Dec 8 through Firecrawl, the quote checked on the page): 'שנה לאחר מכן פתח את בית הספר \"אור אבנר לוי יצחק\"' (a year later [after Tammuz 5750] he opened the Ohr Avner Levi Yitzchak school). Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. HIGH (the community's own site, with the 2001 report agreeing).",
+   "date": "1991-09",
+   "people": [
+    {
+     "name": "Rabbi Shmuel Kaminezki",
+     "role": "founder",
+     "from": "1991"
+    }
+   ]
+  },
+  "118878": {
+   "name": "Boarding House for Girls",
+   "city": "Dnepr",
+   "shetach": "ukraine",
+   "year": 1998,
+   "how": "stated",
+   "source": "https://djc.com.ua/pansion-dlya-divchatok-bajt-lebanot/",
+   "confidence": "high",
+   "note": "The Dnipro Jewish Community's own page, 'Пансіон для дівчаток \"Байт леБанот\"' (https://djc.com.ua/pansion-dlya-divchatok-bajt-lebanot/) (read Dec 8, plain fetch, the quote checked on the page): 'Уперше пансіон відчинив свої двері 1998 року' (the boarding house first opened its doors in 1998). Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. HIGH (the community's own site).",
+   "people": []
+  },
+  "534943": {
+   "name": "Kindergarten Beit Tzindlicht",
+   "city": "Dnepr",
+   "shetach": "ukraine",
+   "year": 2003,
+   "how": "stated",
+   "source": "https://djc.com.ua/istoriya-synagogy__trashed/",
+   "confidence": "high",
+   "note": "The Dnipro Jewish Community's own site, its history page 'Історія синагоги' (https://djc.com.ua/istoriya-synagogy__trashed/) (read Dec 8, plain fetch, the quote checked on the page): 'Відкривається унікальний дитячий освітній центр \"Бейт Циндліхт\" (2003 р.)' (the unique children's educational center Beit Tzindlicht opens, 2003); its kindergartens page (https://djc.com.ua/dytyachi-sadky-ta-yasla/) (read Dec 8, plain fetch, the quote checked on the page): 'До 2003 року в єврейській громаді працював один повноцінний дитячий садок \"Ілана\" ... 2003 року було створено великий дитячий освітній центр' (until 2003 the community had one full kindergarten, Ilana ... in 2003 a large children's educational center was created). Its chabad.org listing went up on Jul 2 2007 (chabad.org's own record), so it existed by then. HIGH (the community's own site).",
+   "people": []
+  },
+  "2352717": {
+   "name": "Museum «Jewish Memory and Holocaust in Ukraine»",
+   "city": "Dnepr",
+   "shetach": "ukraine",
+   "year": 2012,
+   "how": "stated",
+   "source": "https://djc.com.ua/istoriya-synagogy__trashed/",
+   "confidence": "medium",
+   "note": "The Dnipro Jewish Community's own site, its history page 'Історія синагоги' (https://djc.com.ua/istoriya-synagogy__trashed/) (read Dec 8, plain fetch, the quote checked on the page): 'У 2012 році відкривається найбільший у світі єврейський центр \"Менора\"' (in 2012 the world's largest Jewish center, Menorah, opens), and the page lists the museum among what the Menorah center houses. The museum 'Jewish Memory and Holocaust in Ukraine' is in the Menorah center, so it is dated with the center; the page does not give the museum's own opening. Its chabad.org listing went up Oct 11 2013 (in a batch, so that date is not used). MEDIUM (the year is the building's, not stated for the museum).",
+   "people": []
+  },
+  "119605": {
+   "name": "Women's Pedagogical College Beit Chana",
+   "city": "Dnepr",
+   "shetach": "ukraine",
+   "year": 1995,
+   "how": "stated",
+   "source": "https://chabadpedia.co.il/wiki/%D7%9E%D7%90%D7%99%D7%A8_%D7%A6%D7%91%D7%99_%D7%A1%D7%98%D7%9E%D7%91%D7%9C%D7%A8_(%D7%93%D7%A0%D7%99%D7%99%D7%A4%D7%A8%D7%95)",
+   "confidence": "medium",
+   "note": "Chabadpedia (the Chabad wiki encyclopedia), the article on Rabbi Meir Tzvi Stambler (https://chabadpedia.co.il/wiki/%D7%9E%D7%90%D7%99%D7%A8_%D7%A6%D7%91%D7%99_%D7%A1%D7%98%D7%9E%D7%91%D7%9C%D7%A8_(%D7%93%D7%A0%D7%99%D7%99%D7%A4%D7%A8%D7%95)) (read Dec 8 through Firecrawl, the quote checked on the page): 'ייסד הרב סטמבלר בעיר בשנת תשנ\"ה את סמינר \"בית חנה\"' (Rabbi Stambler founded the Beit Chana seminary in the city in 5755). 5755 is Sept 1994 to Aug 1995. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. MEDIUM (one secondary source).",
+   "hebrewYear": 5755,
+   "people": [
+    {
+     "name": "Rabbi Meir Tzvi Stambler",
+     "role": "founder",
+     "from": "1995"
+    }
+   ]
+  },
+  "249574": {
+   "name": "Federation of Jewish Communities of Ukraine",
+   "city": "Dnepr",
+   "shetach": "ukraine",
+   "year": 1999,
+   "how": "stated",
+   "source": "https://chabadpedia.co.il/wiki/%D7%9E%D7%90%D7%99%D7%A8_%D7%A6%D7%91%D7%99_%D7%A1%D7%98%D7%9E%D7%91%D7%9C%D7%A8_(%D7%93%D7%A0%D7%99%D7%99%D7%A4%D7%A8%D7%95)",
+   "confidence": "medium",
+   "note": "Chabadpedia (the Chabad wiki encyclopedia), the article on Rabbi Meir Tzvi Stambler (read Dec 8 through Firecrawl, the quote checked on the page): 'בשנת תשנ\"ט הקים את איגוד הקהילות היהודיות של אוקראינה' (in 5759 he founded the Federation of Jewish Communities of Ukraine). 5759 is Sept 1998 to Sept 1999. Its chabad.org listing went up Jan 6 2005, in a batch (not used). MEDIUM (one secondary source).",
+   "hebrewYear": 5759,
+   "people": [
+    {
+     "name": "Rabbi Meir Tzvi Stambler",
+     "role": "founder",
+     "from": "1999"
+    }
+   ]
+  },
+  "118880": {
+   "name": "Kindergarten Ilana",
+   "city": "Dnepr",
+   "shetach": "ukraine",
+   "year": null,
+   "how": "range",
+   "source": "https://djc.com.ua/dytyachi-sadky-ta-yasla/",
+   "confidence": "range",
+   "note": "No start year found. The Dnipro Jewish Community's kindergartens page (https://djc.com.ua/dytyachi-sadky-ta-yasla/) (read Dec 8, plain fetch, the quote checked on the page): 'До 2003 року в єврейській громаді працював один повноцінний дитячий садок \"Ілана\"' (until 2003 the community had one full kindergarten, Ilana), so it was running before 2003; when it opened is not said. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then.",
+   "by": 2003,
+   "people": []
+  },
+  "118882": {
+   "name": "Boarding House for Boys",
+   "city": "Dnepr",
+   "shetach": "ukraine",
+   "year": null,
+   "how": "range",
+   "source": "https://www.chabad.org/jewish-centers/118882",
+   "confidence": "by2004",
+   "note": "No start year found. The Dnipro Jewish Community's page on the boys' boarding house (https://djc.com.ua/pansion-dlya-hlopchykiv-bajt-lebanim/) (read Dec 8, plain fetch, the quote checked on the page) says 'За тридцять років існування' (in thirty years of existence), but the page carries no date, so no year can be taken from it. The girls' boarding house (118878) opened in 1998. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+   "by": 2004,
+   "people": []
+  },
+  "117888": {
+   "name": "Kharkov Jewish Community",
+   "city": "Kharkov",
+   "shetach": "ukraine",
+   "year": 1990,
+   "how": "stated",
+   "source": "https://www.chabad.org/news/article_cdo/aid/5414721",
+   "confidence": "medium",
+   "note": "Chabad.org News, 23 Feb 2022 (https://www.chabad.org/news/article_cdo/aid/5414721) (read Dec 8 through Firecrawl, the quote checked on the page): Rabbi Moshe Moskovitz leads 'the Kharkov Jewish Community that has since August 1990 developed into a warm and vibrant center of Jewish life'. Chabadpedia (the Chabad wiki encyclopedia), the article on Rabbi Moshe Moskovitz (https://chabadpedia.co.il/wiki/%D7%9E%D7%A9%D7%94_%D7%9E%D7%95%D7%A1%D7%A7%D7%95%D7%91%D7%99%D7%A5') (read Dec 8 through Firecrawl, the quote checked on the page): 'הגיע עם משפחתו לחרקוב בחודש אלול תש\"נ, עוד בתקופת ברית המועצות' (he came with his family to Kharkov in Elul 5750, still in the Soviet period; Elul 5750 is Aug 21 to Sept 19 1990). Chabad.org News, 29 Dec 2016 (https://www.chabad.org/news/article_cdo/aid/3542426) (read Dec 8 through Firecrawl, the quote checked on the page): 'The three couples first arrived in the Soviet Union in the summer of 1990'. CrownHeights.info, 19 Mar 2012 (https://crownheights.info/simcha-galleries/42487/, (read Dec 8, plain fetch, the quote checked on the page)): 'Ezras Achim ... was active in helping the Moskovitz family come as shluchim of the Rebbe to Kharkov in 1990', and 18 Jun 2012 (https://crownheights.info/chabad-news/44792/): 'Moskovitz was sent to Kharkov from Venezuela in 1990'. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. MEDIUM (several later sources agreeing; none from the time).",
+   "date": "1990-08",
+   "hebrewYear": 5750,
+   "hebrewDate": "אלול תש\"נ",
+   "people": [
+    {
+     "name": "Rabbi Moshe Moskovitz",
+     "role": "founder",
+     "from": "1990"
+    }
+   ]
+  },
+  "117995": {
+   "name": "Jewish Community of Zhitomir",
+   "city": "Zhitomir",
+   "shetach": "ukraine",
+   "year": 1994,
+   "how": "stated",
+   "source": "https://crownheights.info/chabad-news/809916/",
+   "confidence": "high",
+   "note": "CrownHeights.info, 22 Feb 2023, 'The Jews of Ukraine Mark One Year of War and Resolve' (https://crownheights.info/chabad-news/809916/) (read Dec 8, plain fetch, the quote checked on the page): \"'When my wife, Esther, and I came to Zhitomir in 1994 it was a desert, spiritually and materially,' says Rabbi Shlomo Wilhelm, director of Chabad of Zhitomir\". CrownHeights.info, 3 Mar 2022 (https://crownheights.info/chabad-news/764814/) calls Zhitomir 'the city he's called home since 1994'. Chabadpedia (the Chabad wiki encyclopedia), the article on Rabbi Shlomo Wilhelm (https://chabadpedia.co.il/wiki/%D7%A9%D7%9C%D7%9E%D7%94_%D7%95%D7%99%D7%9C%D7%94%D7%9C%D7%9D) (read Dec 8 through Firecrawl, the quote checked on the page): 'יצא בשנת תשנ\"ד לפעול בשליחות הרבי בעיר ז'יטומיר' (in 5754 he went out to work on the Rebbe's mission in Zhitomir). CrownHeights.info, 16 Mar 2012 (https://crownheights.info/something-jewish/42399/) has him newly arrived when the Vizhnitzer Rebbe visited in 1994. Other date: CrownHeights.info, 4 Mar 2014 (https://crownheights.info/chabad-news/427693/) quotes his wife that he 'has served as Zhitomer's chief rabbi and Chabad emissary since the end of 1995' (maybe his appointment as chief rabbi). Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. HIGH (the founder's own words).",
+   "hebrewYear": 5754,
+   "people": [
+    {
+     "name": "Rabbi Shlomo Wilhelm",
+     "role": "founder",
+     "from": "1994"
+    },
+    {
+     "name": "Esther Wilhelm",
+     "role": "founder",
+     "from": "1994"
+    }
+   ]
+  },
+  "157826": {
+   "name": "Machon ‘Chaya Mushka’ College",
+   "city": "Zhitomir",
+   "shetach": "ukraine",
+   "year": 2000,
+   "how": "news",
+   "source": "https://lechaim.ru/ARHIV/102/fede.htm",
+   "confidence": "medium",
+   "note": "Lechaim (the Russian-language monthly of the FJC/FEOR), Oct 2000 (no. 102, https://lechaim.ru/ARHIV/102/fede.htm) (read Dec 8, plain fetch of the archive page, the quote checked on the page), on a delegation's tour: 'Делегаты переместились в Житомир. 20 сентября в этом городе была торжественно открыта еврейская школа-интернат для девочек. В ней будут одновременно учиться 150 еврейских девочек.' (the delegates moved on to Zhitomir; on September 20 a Jewish boarding school for girls was formally opened in this city, for 150 Jewish girls). Taken to be this girls' school, Machon Chaya Mushka; the report does not give its name. Chabad of Zhitomir (117995) is dated 1994, from Rabbi Shlomo Wilhelm's own words. Its chabad.org listing went up Aug 2 2004 (late 2004, not used). MEDIUM (a report of the time, but the identity is inferred).",
+   "date": "2000-09-20",
+   "people": []
+  },
+  "6373086": {
+   "name": "Alumim Children Center",
+   "city": "Zhitomir",
+   "shetach": "ukraine",
+   "year": null,
+   "how": "range",
+   "source": "https://crownheights.info/chabad-news/809916/",
+   "confidence": "range",
+   "note": "No start year found. CrownHeights.info, 22 Feb 2023, 'The Jews of Ukraine Mark One Year of War and Resolve' (https://crownheights.info/chabad-news/809916/) (read Dec 8, plain fetch, the quote checked on the page): the Wilhelms built 'the Alumim Center for the Advancement and Welfare of Jewish Children in Western Ukraine', and 'already on the war's first afternoon the children of Alumim and their caretakers were heading to a safer location', so it was running by Feb 24 2022. When it opened is not said. Chabad of Zhitomir (117995) is dated 1994, from Rabbi Shlomo Wilhelm's own words. Its chabad.org listing went up on Mar 21 2024 (chabad.org's own record), so it existed by then.",
+   "by": 2022,
+   "listed": "2024-03-21",
+   "people": []
+  },
+  "249645": {
+   "name": "World of Jewish Woman Magazine",
+   "city": "Lugansk",
+   "shetach": "russia",
+   "year": 2000,
+   "how": "stated",
+   "source": "https://chabadpedia.co.il/wiki/%D7%A9%D7%9C%D7%95%D7%9D_%D7%93%D7%95%D7%91%D7%A2%D7%A8_%D7%92%D7%95%D7%A4%D7%99%D7%9F",
+   "confidence": "medium",
+   "note": "Chabadpedia (the Chabad wiki encyclopedia), the article on Rabbi Sholom Dovber Gopin (https://chabadpedia.co.il/wiki/%D7%A9%D7%9C%D7%95%D7%9D_%D7%93%D7%95%D7%91%D7%A2%D7%A8_%D7%92%D7%95%D7%A4%D7%99%D7%9F) (read Dec 8 through Firecrawl, the quote checked on the page): 'משנת תש\"ס החלו להוציא לאור ירחון \"עולם האישה היהודייה\" המיועד לנשים דוברות רוסית' (from 5760 they began publishing the monthly 'World of the Jewish Woman' for Russian-speaking women). 5760 is Sept 1999 to Sept 2000. CrownHeights.info, 6 May 2016 (https://crownheights.info/shlichus/532331/, (read Dec 8, plain fetch, the quote checked on the page)): 'In the summer of 2014, Chana Gopin ... sat down to write the 150th editor's letter of The World of the Jewish Woman, a monthly Russian-language magazine she founded 15 years earlier' (about 1999). Its chabad.org listing went up Jan 6 2005, in a batch (not used). MEDIUM (one secondary source, with a rough second agreeing).",
+   "hebrewYear": 5760,
+   "people": [
+    {
+     "name": "Chana Gopin",
+     "role": "founder",
+     "from": "2000"
+    }
+   ]
+  },
+  "249639": {
+   "name": "Jewish Community of Krivoy Rog",
+   "city": "Krivoy Rog",
+   "shetach": "ukraine",
+   "year": 2002,
+   "how": "news",
+   "source": "https://lechaim.ru/ARHIV/135/fede.htm",
+   "confidence": "high",
+   "note": "Lechaim (the Russian-language monthly of the FJC/FEOR), July 2003 (no. 135, https://lechaim.ru/ARHIV/135/fede.htm) (read Dec 8, plain fetch of the archive page, the quote checked on the page): 'Около года назад сюда приехал раввин Лирон Эдри, который в короткий срок сумел объединить евреев разных поколений и взглядов' (about a year ago Rabbi Liron Edri came here, and in a short time he united Jews of different generations and views), so mid-2002. Its chabad.org listing went up Jan 6 2005, in a batch (not used). HIGH (a report of the time).",
+   "people": [
+    {
+     "name": "Rabbi Liron Edri",
+     "role": "founder",
+     "from": "2002"
+    }
+   ]
+  },
+  "118299": {
+   "name": "Jewish Community of Zaporozhye",
+   "city": "Zaporozhye",
+   "shetach": "ukraine",
+   "year": 1997,
+   "how": "stated",
+   "source": "https://chabadpedia.co.il/wiki/%D7%A0%D7%97%D7%95%D7%9D_%D7%97%D7%99%D7%99%D7%9D_%D7%A2%D7%A8%D7%A0%D7%98%D7%A8%D7%95%D7%99%D7%99",
+   "confidence": "medium",
+   "note": "Chabadpedia (the Chabad wiki encyclopedia), the article on Rabbi Nochum Chaim Ehrentreu (https://chabadpedia.co.il/wiki/%D7%A0%D7%97%D7%95%D7%9D_%D7%97%D7%99%D7%99%D7%9D_%D7%A2%D7%A8%D7%A0%D7%98%D7%A8%D7%95%D7%99%D7%99) (read Dec 8 through Firecrawl, the quote checked on the page): 'בשנת תשנ\"ז יצא לפעול בשליחות הרבי בעיר ז'פרוז'ה' (in 5757 he went out to work on the Rebbe's mission in Zaporozhye). 5757 is Sept 1996 to Oct 1997. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. MEDIUM (one secondary source).",
+   "hebrewYear": 5757,
+   "people": [
+    {
+     "name": "Rabbi Nochum Chaim Ehrentreu",
+     "role": "founder",
+     "from": "1997"
+    }
+   ]
+  },
+  "118460": {
+   "name": "Jewish Community of Kremenchug",
+   "city": "Kremenchug",
+   "shetach": "ukraine",
+   "year": 1998,
+   "how": "stated",
+   "source": "https://crownheights.info/chabad-news/40555/",
+   "confidence": "medium",
+   "note": "CrownHeights.info, 3 Jan 2012, 'Synagogue Firebombed a Second Time in Two Months' (https://crownheights.info/chabad-news/40555/, (read Dec 8, plain fetch, the quote checked on the page)): 'Since coming to Kremenchug with his wife Dina Salamon in 1998'. Chabadpedia (the Chabad wiki encyclopedia), the article on Rabbi Shlomo Salamon (https://chabadpedia.co.il/wiki/%D7%A9%D7%9C%D7%9E%D7%94_%D7%A1%D7%9C%D7%9E%D7%95%D7%9F) (read Dec 8 through Firecrawl, the quote checked on the page): 'בשנת תשנ\"ח החלו ראשי הקהילה היהודית בעיר קרמנצ'וג לעלות לארץ ישראל, ובשביל לשמור על גחלת היהדות של העיר קרמנצ'וג קבל הרב סלמון הצעה' (in 5758 the heads of the Jewish community of Kremenchug began emigrating to Israel, and to keep the city's Judaism alive Rabbi Salamon accepted an offer [to go]). Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. MEDIUM (two later sources agreeing).",
+   "hebrewYear": 5758,
+   "people": [
+    {
+     "name": "Rabbi Shlomo Salamon",
+     "role": "founder",
+     "from": "1998"
+    },
+    {
+     "name": "Dina Salamon",
+     "role": "founder",
+     "from": "1998"
+    }
+   ]
+  },
+  "117994": {
+   "name": "Jewish Community of Nikolayev",
+   "city": "Nikolayev",
+   "shetach": "ukraine",
+   "year": 1996,
+   "how": "stated",
+   "source": "https://crownheights.info/chabad-news/711657/",
+   "confidence": "medium",
+   "note": "CrownHeights.info, 5 Aug 2020, 'New Book Spotlights National Treasure' (https://crownheights.info/chabad-news/711657/, (read Dec 8, plain fetch, the quote checked on the page)): 'According to Rabbi Gottlieb, who arrived in 1996'; and 15 Mar 2022 (https://crownheights.info/chabad-news/766583/): 'the city's rabbi since 1996'. Chabadpedia (the Chabad wiki encyclopedia), the article on Rabbi Sholom Dovber Gottlieb (https://chabadpedia.co.il/wiki/%D7%A9%D7%9C%D7%95%D7%9D_%D7%93%D7%95%D7%91%D7%A2%D7%A8_%D7%92%D7%95%D7%98%D7%9C%D7%99%D7%91) (read Dec 8 through Firecrawl, the quote checked on the page): when he came there was 'תשתית בסיסית של שליחות שנוהלה על ידי בחורים צעירים' (a basic shlichus run by young yeshiva students), so Chabad work there began before him; the year is his arrival. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. MEDIUM (two later reports agreeing).",
+   "people": [
+    {
+     "name": "Rabbi Sholom Dovber Gottlieb",
+     "role": "founder",
+     "from": "1996"
+    }
+   ]
+  },
+  "119612": {
+   "name": "Jewish Day School Ohr Menachem",
+   "city": "Nikolayev",
+   "shetach": "ukraine",
+   "year": null,
+   "how": "range",
+   "source": "https://lechaim.ru/ARHIV/90/fede.htm",
+   "confidence": "range",
+   "note": "No start year found. Lechaim (the Russian-language monthly of the FJC/FEOR), Oct 1999 (no. 90, https://lechaim.ru/ARHIV/90/fede.htm) (read Dec 8, plain fetch of the archive page, the quote checked on the page): 'Стараниями Шолома Готлиба, под его руководством в Николаеве открыта школа \"Ор Менахем\"' (through Sholom Gottlieb's efforts and under his direction the Ohr Menachem school was opened in Nikolayev), so it was open by autumn 1999. Chabadpedia (the Chabad wiki encyclopedia), the article on Rabbi Sholom Dovber Gottlieb (read Dec 8 through Firecrawl, the quote checked on the page): 'וכבר בתקופה הראשונה יסדו שם בית ספר חב\"ד' (already in the first period they founded a Chabad school there). He came in 1996 (117994). Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then.",
+   "after": 1996,
+   "by": 1999,
+   "people": [
+    {
+     "name": "Rabbi Sholom Dovber Gottlieb",
+     "role": "founder"
+    }
+   ]
+  },
+  "118694": {
+   "name": "Jewish Community of Donetsk",
+   "city": "Donetsk",
+   "shetach": "ukraine",
+   "year": 1993,
+   "how": "stated",
+   "source": "https://crownheights.info/chabad-news/440260/",
+   "confidence": "medium",
+   "note": "CrownHeights.info, 6 Jun 2014 (https://crownheights.info/chabad-news/440260/, (read Dec 8, plain fetch, the quote checked on the page)), of Rabbi Pinchas Vishedski: 'Since arriving in Ukraine with his wife, NechamaDina, in 1993'; 10 Mar 2022 (https://crownheights.info/chabad-news/765788/): 'directed Chabad of Donetsk since 1993'. Chabadpedia (the Chabad wiki encyclopedia), the article on Rabbi Yitzchak Pinchas Vishedski (https://chabadpedia.co.il/wiki/%D7%99%D7%A6%D7%97%D7%A7_%D7%A4%D7%A0%D7%97%D7%A1_%D7%95%D7%99%D7%A9%D7%A6%D7%A7%D7%99) (read Dec 8 through Firecrawl, the quote checked on the page): 'בשנת תשנ\"ד יצא הרב פנחס וישצקי עם רעייתו מרת דינה לשליחות בעיר דונייצק' (in 5754 Rabbi Pinchas Vishedski went out with his wife Dina on shlichus to Donetsk; 5754 is Sept 1993 to Sept 1994). Chabad Lubavitch of Donetsk (118266) has the same 1993 from chabad.org. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. MEDIUM (later sources agreeing).",
+   "hebrewYear": 5754,
+   "people": [
+    {
+     "name": "Rabbi Pinchas Vishedski",
+     "role": "founder",
+     "from": "1993"
+    },
+    {
+     "name": "NechamaDina Vishedski",
+     "role": "founder",
+     "from": "1993"
+    }
+   ]
+  },
+  "118701": {
+   "name": "Jewish Day School Ohr-Menahem",
+   "city": "Donetsk",
+   "shetach": "russia",
+   "year": 1996,
+   "how": "stated",
+   "source": "https://chabadpedia.co.il/wiki/%D7%99%D7%A6%D7%97%D7%A7_%D7%A4%D7%A0%D7%97%D7%A1_%D7%95%D7%99%D7%A9%D7%A6%D7%A7%D7%99",
+   "confidence": "medium",
+   "note": "Chabadpedia (the Chabad wiki encyclopedia), the article on Rabbi Yitzchak Pinchas Vishedski (https://chabadpedia.co.il/wiki/%D7%99%D7%A6%D7%97%D7%A7_%D7%A4%D7%A0%D7%97%D7%A1_%D7%95%D7%99%D7%A9%D7%A6%D7%A7%D7%99) (read Dec 8 through Firecrawl, the quote checked on the page): 'בשנת תשנ\"ו ייסד הרב וישצקי את בית ספר חב\"ד אור אבנר בעיר' (in 5756 Rabbi Vishedski founded the Chabad Or Avner school in the city). 5756 is Sept 1995 to Sept 1996. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. MEDIUM (one secondary source).",
+   "hebrewYear": 5756,
+   "people": [
+    {
+     "name": "Rabbi Pinchas Vishedski",
+     "role": "founder",
+     "from": "1996"
+    }
+   ]
+  },
+  "249774": {
+   "name": "Jewish Community of Sumy",
+   "city": "Sumy",
+   "shetach": "ukraine",
+   "year": 2004,
+   "how": "stated",
+   "source": "https://crownheights.info/chabad-news/427693/",
+   "confidence": "medium",
+   "note": "CrownHeights.info, 4 Mar 2014 (https://crownheights.info/chabad-news/427693/, (read Dec 8, plain fetch, the quote checked on the page)): 'Rabbi Yechiel Shlomo Levitansky, a California native who with his wife, Rochie, has directed Chabad-Lubavitch of Sumy ... since 2004'. CrownHeights.info, 1 Jan 2012 (https://crownheights.info/chanukah/40490/): 'Seven years ago was the first time Sumy Ukraine saw a public Menorah' (Chanukah 2004). Its chabad.org listing went up Jan 6 2005, in a batch (not used). MEDIUM (later sources agreeing).",
+   "people": [
+    {
+     "name": "Rabbi Yechiel Shlomo Levitansky",
+     "role": "founder",
+     "from": "2004"
+    },
+    {
+     "name": "Rochie Levitansky",
+     "role": "founder",
+     "from": "2004"
+    }
+   ]
+  },
+  "249572": {
+   "name": "Jewish Day School Ohr Avner",
+   "city": "Dneprodzerzhinsk",
+   "shetach": "ukraine",
+   "year": 2001,
+   "how": "stated",
+   "source": "https://crownheights.info/general/2120/",
+   "confidence": "medium",
+   "note": "CrownHeights.info, 3 May 2006, 'Ukraine School Gets Murals on Biblical Theme' (https://crownheights.info/general/2120/, (read Dec 8, plain fetch, the quote checked on the page)): 'The Ohr Avner Chabad School of Dneprodzerzhinsk was inaugurated five years ago through the efforts Rabbi Levi Yitzchak Stambler and his wife Dina.' Its chabad.org listing went up Jan 6 2005, in a batch (not used). MEDIUM (one report, five years on).",
+   "people": [
+    {
+     "name": "Rabbi Levi Yitzchak Stambler",
+     "role": "founder",
+     "from": "2001"
+    },
+    {
+     "name": "Dina Stambler",
+     "role": "founder",
+     "from": "2001"
+    }
+   ]
+  },
+  "118637": {
+   "name": "Jewish Community of Dneprodzerzhinsk",
+   "city": "Dneprodzerzhinsk",
+   "shetach": "ukraine",
+   "year": null,
+   "how": "range",
+   "source": "https://crownheights.info/general/2120/",
+   "confidence": "range",
+   "note": "No start year found. Its school (249572) was inaugurated about 2001 'through the efforts Rabbi Levi Yitzchak Stambler and his wife Dina' (CrownHeights.info, 3 May 2006, (read Dec 8, plain fetch, the quote checked on the page)), so the Stamblers' work in the city had begun by 2001. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then.",
+   "by": 2001,
+   "people": [
+    {
+     "name": "Rabbi Levi Yitzchak Stambler",
+     "role": "founder"
+    },
+    {
+     "name": "Dina Stambler",
+     "role": "founder"
+    }
+   ]
+  },
+  "119602": {
+   "name": "Ohr Avner Chabad Jewish Day School Ohr Menachem",
+   "city": "Kherson",
+   "shetach": "ukraine",
+   "year": null,
+   "how": "range",
+   "source": "https://crownheights.info/chabad-news/796273/",
+   "confidence": "range",
+   "note": "No start year found. CrownHeights.info, 15 Nov 2022, 'From Kherson to Hanover, How Two Sisters Shaped a Family's Life' (https://crownheights.info/chabad-news/796273/, (read Dec 8, plain fetch, the quote checked on the page)): Chaya Wolff taught seventh grade at the Or Avner Day School in Kherson '27 years ago', so the school was open by 1995. Rabbi Yosef Yitzchak Wolff's Kherson community (117987) is dated 1993 from his own answer to Shturem; CrownHeights.info, 3 Aug 2011, 'Kherson Votes Chabad Rabbi Among Most Influential' (https://crownheights.info/chabad-news/36679/) says 'Since his arrival in 1993, Rabbi Wolff has helped the community open a Jewish kindergarten, day school, high school'. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then.",
+   "after": 1993,
+   "by": 1995,
+   "people": []
+  },
+  "119220": {
+   "name": "Ohr Avner High School",
+   "city": "Kherson",
+   "shetach": "ukraine",
+   "year": null,
+   "how": "range",
+   "source": "https://crownheights.info/chabad-news/36679/",
+   "confidence": "range",
+   "note": "No start year found. Rabbi Yosef Yitzchak Wolff's Kherson community (117987) is dated 1993 from his own answer to Shturem; CrownHeights.info, 3 Aug 2011, 'Kherson Votes Chabad Rabbi Among Most Influential' (https://crownheights.info/chabad-news/36679/) says 'Since his arrival in 1993, Rabbi Wolff has helped the community open a Jewish kindergarten, day school, high school'. So the high school came after 1993. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then.",
+   "after": 1993,
+   "by": 2004,
+   "people": []
+  },
+  "119296": {
+   "name": "Ohr Avner Chabad Jewish Kindergarten Ohr Chana",
+   "city": "Kherson",
+   "shetach": "ukraine",
+   "year": null,
+   "how": "range",
+   "source": "https://crownheights.info/chabad-news/36679/",
+   "confidence": "range",
+   "note": "No start year found. Rabbi Yosef Yitzchak Wolff's Kherson community (117987) is dated 1993 from his own answer to Shturem; CrownHeights.info, 3 Aug 2011, 'Kherson Votes Chabad Rabbi Among Most Influential' (https://crownheights.info/chabad-news/36679/) says 'Since his arrival in 1993, Rabbi Wolff has helped the community open a Jewish kindergarten, day school, high school'. So the kindergarten came after 1993. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then.",
+   "after": 1993,
+   "by": 2004,
+   "people": []
+  },
+  "118877": {
+   "name": "Children's Organization Tzivos Hashem",
+   "city": "Dnepr",
+   "shetach": "ukraine",
+   "year": null,
+   "how": "range",
+   "source": "https://www.chabad.org/jewish-centers/118877",
+   "confidence": "by2004",
+   "note": "No start year found. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+   "by": 2004,
+   "people": []
+  },
+  "118883": {
+   "name": "Yeshiva Gdola Nachlas Levi",
+   "city": "Dnepr",
+   "shetach": "ukraine",
+   "year": null,
+   "how": "range",
+   "source": "https://www.chabad.org/jewish-centers/118883",
+   "confidence": "by2004",
+   "note": "No start year found. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+   "by": 2004,
+   "people": []
+  },
+  "816033": {
+   "name": "Mikvah for Women",
+   "city": "Dnepr",
+   "shetach": "ukraine",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/816033",
+   "confidence": "fallback",
+   "note": "Its chabad.org listing went up on Jan 26 2009 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2009-01-26), for when the research is finished.",
+   "listed": "2009-01-26",
+   "people": []
+  },
+  "2352697": {
+   "name": "Mikvah for Men",
+   "city": "Dnepr",
+   "shetach": "ukraine",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/2352697",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2013-10-11) is an upload date, not an opening: 2013-10-11: one of 2 listings in Dnepr put up the same day (a center typing in several listings at once). So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
+   "listed": "2013-10-11",
+   "people": []
+  },
+  "7125662": {
+   "name": "Menorah Community",
+   "city": "Dnepr",
+   "shetach": "ukraine",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/7125662",
+   "confidence": "fallback",
+   "note": "Its chabad.org listing went up on Dec 25 2025 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2025-12-25), for when the research is finished.",
+   "listed": "2025-12-25",
+   "people": []
+  },
+  "119883": {
+   "name": "Kindergarten Ohr Avner",
+   "city": "Odessa",
+   "shetach": "ukraine",
+   "year": null,
+   "how": "range",
+   "source": "https://www.chabad.org/jewish-centers/119883",
+   "confidence": "by2004",
+   "note": "No start year found. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+   "by": 2004,
+   "people": []
+  },
+  "251535": {
+   "name": "Jewish Library",
+   "city": "Odessa",
+   "shetach": "ukraine",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/251535",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
+   "listed": "2005-01-06",
+   "people": []
+  },
+  "251540": {
+   "name": "Soup Kitchen Chasdei Menachem",
+   "city": "Odessa",
+   "shetach": "ukraine",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/251540",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
+   "listed": "2005-01-06",
+   "people": []
+  },
+  "251541": {
+   "name": "Summer Camp Gan Israel",
+   "city": "Odessa",
+   "shetach": "ukraine",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/251541",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
+   "listed": "2005-01-06",
+   "people": []
+  },
+  "251542": {
+   "name": "TV Program Chabad",
+   "city": "Odessa",
+   "shetach": "ukraine",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/251542",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
+   "listed": "2005-01-06",
+   "people": []
+  },
+  "3423075": {
+   "name": "Mishpacha Orphanage",
+   "city": "Odessa",
+   "shetach": "ukraine",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/3423075",
+   "confidence": "fallback",
+   "note": "Its chabad.org listing went up on Sep 5 2016 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2016-09-05), for when the research is finished.",
+   "listed": "2016-09-05",
+   "people": []
+  },
+  "251522": {
+   "name": "Summer Camp Gan Isroel",
+   "city": "Lugansk",
+   "shetach": "russia",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/251522",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
+   "listed": "2005-01-06",
+   "people": []
+  },
+  "251623": {
+   "name": "Orphanage",
+   "city": "Lugansk",
+   "shetach": "russia",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/251623",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
+   "listed": "2005-01-06",
+   "people": []
+  },
+  "251634": {
+   "name": "Kindergarten",
+   "city": "Lugansk",
+   "shetach": "russia",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/251634",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
+   "listed": "2005-01-06",
+   "people": []
+  },
+  "249724": {
+   "name": "Charity Center Ezras Menachem",
+   "city": "Zaporozhye",
+   "shetach": "ukraine",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/249724",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
+   "listed": "2005-01-06",
+   "people": []
+  },
+  "249726": {
+   "name": "Jewish Day School",
+   "city": "Zaporozhye",
+   "shetach": "ukraine",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/249726",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
+   "listed": "2005-01-06",
+   "people": []
+  },
+  "251553": {
+   "name": "Kindergarten",
+   "city": "Zaporozhye",
+   "shetach": "ukraine",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/251553",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
+   "listed": "2005-01-06",
+   "people": []
+  },
+  "251554": {
+   "name": "Soup Kitchen",
+   "city": "Zaporozhye",
+   "shetach": "ukraine",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/251554",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
+   "listed": "2005-01-06",
+   "people": []
+  },
+  "251555": {
+   "name": "Women's Club",
+   "city": "Zaporozhye",
+   "shetach": "ukraine",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/251555",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
+   "listed": "2005-01-06",
+   "people": []
+  },
+  "251726": {
+   "name": "Mikvah",
+   "city": "Zaporozhye",
+   "shetach": "ukraine",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/251726",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
+   "listed": "2005-01-06",
+   "people": []
+  },
+  "249764": {
+   "name": "Ohr Avner Chabad Jewish Day School",
+   "city": "Cherkassy",
+   "shetach": "ukraine",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/249764",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
+   "listed": "2005-01-06",
+   "people": []
+  },
+  "251459": {
+   "name": "Kindergarten",
+   "city": "Cherkassy",
+   "shetach": "ukraine",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/251459",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
+   "listed": "2005-01-06",
+   "people": []
+  },
+  "770872": {
+   "name": "Mikvah Rama",
+   "city": "Cherkassy",
+   "shetach": "ukraine",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/770872",
+   "confidence": "fallback",
+   "note": "Its chabad.org listing went up on Nov 26 2008 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2008-11-26), for when the research is finished.",
+   "listed": "2008-11-26",
+   "people": []
+  },
+  "375584": {
+   "name": "Chabad-Lubavitch of Small Communities",
+   "city": "Zhitomir",
+   "shetach": "ukraine",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/375584",
+   "confidence": "fallback",
+   "note": "Its chabad.org listing went up on Apr 4 2006 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2006-04-04), for when the research is finished.",
+   "listed": "2006-04-04",
+   "people": []
+  },
+  "118700": {
+   "name": "Kindergarten Gan Menachem",
+   "city": "Donetsk",
+   "shetach": "russia",
+   "year": null,
+   "how": "range",
+   "source": "https://www.chabad.org/jewish-centers/118700",
+   "confidence": "by2004",
+   "note": "No start year found. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+   "by": 2004,
+   "people": []
+  },
+  "249596": {
+   "name": "Jewish Day School Ohr Avner",
+   "city": "Izmail",
+   "shetach": "ukraine",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/249596",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
+   "listed": "2005-01-06",
+   "people": []
+  },
+  "251630": {
+   "name": "Kindergarten",
+   "city": "Izmail",
+   "shetach": "ukraine",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/251630",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
+   "listed": "2005-01-06",
+   "people": []
+  },
+  "249615": {
+   "name": "Jewish Day School Or-Avner",
+   "city": "Kiev",
+   "shetach": "ukraine",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/249615",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
+   "listed": "2005-01-06",
+   "people": []
+  },
+  "251719": {
+   "name": "Jewish Kindergarten Perlina",
+   "city": "Kiev",
+   "shetach": "ukraine",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/251719",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
+   "listed": "2005-01-06",
+   "people": []
+  },
+  "118638": {
+   "name": "Jewish Community of Poltava",
+   "city": "Poltava",
+   "shetach": "ukraine",
+   "year": null,
+   "how": "range",
+   "source": "https://www.chabad.org/jewish-centers/118638",
+   "confidence": "by2004",
+   "note": "No start year found. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+   "by": 2004,
+   "people": []
+  },
+  "249763": {
+   "name": "Ohr Avner Day School",
+   "city": "Poltava",
+   "shetach": "ukraine",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/249763",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
+   "listed": "2005-01-06",
+   "people": []
+  },
+  "250838": {
+   "name": "Pirchei Ukraina Boys Choir",
+   "city": "Dnepr",
+   "shetach": "ukraine",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/250838",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
+   "listed": "2005-01-06",
+   "people": []
+  },
+  "249566": {
+   "name": "Jewish Day School Ohr Avner",
+   "city": "Chernovtsy",
+   "shetach": "ukraine",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/249566",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
+   "listed": "2005-01-06",
+   "people": []
+  },
+  "249617": {
+   "name": "Jewish Day School Ohr Avner",
+   "city": "Kirovograd",
+   "shetach": "ukraine",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/249617",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
+   "listed": "2005-01-06",
+   "people": []
+  },
+  "251631": {
+   "name": "Kinderdarten",
+   "city": "Kirovograd",
+   "shetach": "ukraine",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/251631",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
+   "listed": "2005-01-06",
+   "people": []
+  },
+  "251548": {
+   "name": "Charity Center Hesed Shachar",
+   "city": "Sevastopol",
+   "shetach": "russia",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/251548",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
+   "listed": "2005-01-06",
+   "people": []
+  },
+  "250826": {
+   "name": "Soup Kitchen",
+   "city": "Kharkov",
+   "shetach": "ukraine",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/250826",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
+   "listed": "2005-01-06",
+   "people": []
+  },
+  "251504": {
+   "name": "Machon",
+   "city": "Kharkov",
+   "shetach": "ukraine",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/251504",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
+   "listed": "2005-01-06",
+   "people": []
+  },
+  "118549": {
+   "name": "Jewish Community of Khmelnytskyi",
+   "city": "Proskurov",
+   "shetach": "ukraine",
+   "year": null,
+   "how": "range",
+   "source": "https://www.chabad.org/jewish-centers/118549",
+   "confidence": "by2004",
+   "note": "No start year found. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+   "by": 2004,
+   "people": []
+  },
+  "119599": {
+   "name": "Ohr Avner Chabad Jewish High School",
+   "city": "Kharkov",
+   "shetach": "ukraine",
+   "year": null,
+   "how": "range",
+   "source": "https://www.chabad.org/jewish-centers/119599",
+   "confidence": "by2004",
+   "note": "No start year found. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+   "by": 2004,
+   "people": []
+  },
+  "119611": {
+   "name": "Kindergarten Chaya Mushka",
+   "city": "Nikolayev",
+   "shetach": "ukraine",
+   "year": null,
+   "how": "range",
+   "source": "https://www.chabad.org/jewish-centers/119611",
+   "confidence": "by2004",
+   "note": "No start year found. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+   "by": 2004,
+   "people": []
+  },
+  "157824": {
+   "name": "Educational Center",
+   "city": "Zhitomir",
+   "shetach": "ukraine",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/157824",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2004-08-02) is an upload date, not an opening: listed 2004-08-02, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start). So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
+   "listed": "2004-08-02",
+   "people": []
+  },
+  "221084": {
+   "name": "Jewish Community of Pervomaisk",
+   "city": "Pervomaisk",
+   "shetach": "ukraine",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/221084",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2004-11-11) is an upload date, not an opening: listed 2004-11-11, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start). So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
+   "listed": "2004-11-11",
+   "people": []
+  },
+  "249347": {
+   "name": "Charity Center Hesed Menachem",
+   "city": "Dnepr",
+   "shetach": "ukraine",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/249347",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
+   "listed": "2005-01-06",
+   "people": []
+  },
+  "249549": {
+   "name": "Jewish Community of Belaya Tserkov",
+   "city": "Belaya Tserkov",
+   "shetach": "ukraine",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/249549",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
+   "listed": "2005-01-06",
+   "people": []
+  },
+  "249551": {
+   "name": "Kindergarden",
+   "city": "Belgorod-Dnestrovsky",
+   "shetach": "ukraine",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/249551",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
+   "listed": "2005-01-06",
+   "people": []
+  },
+  "249552": {
+   "name": "Jewish Community of Belgorod-Dnestrovsky",
+   "city": "Belgorod-Dnestrovsky",
+   "shetach": "ukraine",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/249552",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
+   "listed": "2005-01-06",
+   "people": []
+  },
+  "249594": {
+   "name": "Jewish Community of Ivano-Frankovsk",
+   "city": "Ivano-Frankovsk",
+   "shetach": "ukraine",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/249594",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
+   "listed": "2005-01-06",
+   "people": []
+  },
+  "249618": {
+   "name": "Jewish Community of Kirovograd",
+   "city": "Kirovograd",
+   "shetach": "ukraine",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/249618",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
+   "listed": "2005-01-06",
+   "people": []
+  },
+  "249625": {
+   "name": "Jewish Community of Korosten",
+   "city": "Korosten",
+   "shetach": "ukraine",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/249625",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
+   "listed": "2005-01-06",
+   "people": []
+  },
+  "249634": {
+   "name": "Charity Center Hesed Chaim",
+   "city": "Kremenchug",
+   "shetach": "ukraine",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/249634",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
+   "listed": "2005-01-06",
+   "people": []
+  },
+  "249636": {
+   "name": "Jewish Day School Ohalei Menachem Ohr Avner",
+   "city": "Kremenchug",
+   "shetach": "ukraine",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/249636",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
+   "listed": "2005-01-06",
+   "people": []
+  },
+  "249682": {
+   "name": "Jewish Community of Rovno",
+   "city": "Rovno",
+   "shetach": "ukraine",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/249682",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
+   "listed": "2005-01-06",
+   "people": []
+  },
+  "249716": {
+   "name": "Jewish Community of Vinnitza",
+   "city": "Vinnitza",
+   "shetach": "ukraine",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/249716",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
+   "listed": "2005-01-06",
+   "people": []
+  },
+  "249758": {
+   "name": "Jewish Day School",
+   "city": "Vinnitza",
+   "shetach": "ukraine",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/249758",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
+   "listed": "2005-01-06",
+   "people": []
+  },
+  "251538": {
+   "name": "School-Kindergarten Ohr Avner",
+   "city": "Odessa",
+   "shetach": "ukraine",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/251538",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
+   "listed": "2005-01-06",
+   "people": []
+  },
+  "251539": {
+   "name": "School-Kindergarten Ohr Avner Kotovsky",
+   "city": "Odessa",
+   "shetach": "ukraine",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/251539",
+   "confidence": "batch",
+   "note": "Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 54 UKR listings put up that day (134 that day in all); 5 of the 7 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
+   "listed": "2005-01-06",
+   "people": []
+  },
+  "1125565": {
+   "name": "Or Avner Day School",
+   "city": "Zhitomir",
+   "shetach": "ukraine",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/1125565",
+   "confidence": "fallback",
+   "note": "Its chabad.org listing went up on Feb 15 2010 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2010-02-15), for when the research is finished.",
+   "listed": "2010-02-15",
+   "people": []
+  },
+  "1435020": {
+   "name": "Mikvah",
+   "city": "Krivoy Rog",
+   "shetach": "ukraine",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/1435020",
+   "confidence": "fallback",
+   "note": "Its chabad.org listing went up on Feb 21 2011 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2011-02-21), for when the research is finished.",
+   "listed": "2011-02-21",
+   "people": []
+  },
+  "3231571": {
+   "name": "Chabad at Odessa University",
+   "city": "Odessa",
+   "shetach": "ukraine",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/3231571",
+   "confidence": "fallback",
+   "note": "Its chabad.org listing went up on Mar 29 2016 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2016-03-29), for when the research is finished.",
+   "listed": "2016-03-29",
+   "people": []
+  },
+  "4647833": {
+   "name": "Rehabilitation Center for former Inmates",
+   "city": "Dnepr",
+   "shetach": "ukraine",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/4647833",
+   "confidence": "fallback",
+   "note": "Its chabad.org listing went up on Feb 28 2020 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2020-02-28), for when the research is finished.",
+   "listed": "2020-02-28",
+   "people": []
+  },
+  "5263761": {
+   "name": "Beis Chabad Levy Yitzchok",
+   "city": "Dnepr",
+   "shetach": "ukraine",
+   "year": null,
+   "how": "listing",
+   "source": "https://www.chabad.org/jewish-centers/5263761",
+   "confidence": "fallback",
+   "note": "Its chabad.org listing went up on Oct 10 2021 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2021-10-10), for when the research is finished.",
+   "listed": "2021-10-10",
    "people": []
   }
  }

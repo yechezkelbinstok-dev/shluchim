@@ -55,7 +55,26 @@ site's picture), don't keep retrying with curl (the classifier also blocks that 
   - The listing year itself barely matters: 10-13% late in every period.
   - The unusable dates, already kept out: 52% are three or more years late, which confirms that category.
 
-## ▶ Dec 8 (latest): the small territories, batch sm-01 (notes work/founding-years/small-world.md)
+## ▶ Dec 8 (latest): Ukraine, batch ua-01 (notes work/founding-years/ukraine.md)
+- **Owner, Dec 8:** "everywhere else, You're telling me it's at 61%? That's low as crap. We need to start research on
+  some places." Ukraine was first.
+- **Worklist:** `work/founding-years/ukraine/list.json`, 114 listings (109 without mikvaot).
+- **Dated (a real year):** 44 of 109, up from 24.
+  - High: 2 → 11. Dnipro 1990, from the community's own site, djc.com.ua. Its school 1991. Zhitomir 1994. Lugansk
+    1999. Krivoy Rog 2002. Simferopol 2017.
+  - Medium: 18 → 30. Kharkov 1990, Zaporozhye 1997, Kremenchug 1998, Nikolayev 1996 and Donetsk 1993, most from
+    Chabadpedia and CrownHeights.info.
+  - Low: 4 → 3.
+- **Range:** 7. **Fallback:** 7. **No year (by-2004 / batch):** 9 + 42. The batch ones are mostly the 2005-01-06 upload
+  of schools and kindergartens.
+- **Sources that worked:**
+  - djc.com.ua (WordPress API).
+  - Lechaim's FJC news pages, which are reports of the time.
+  - Chabadpedia's שלוחים באוקראינה biographies.
+- **Next:** the remaining head shluchim's cities (Poltava, Vinnitza, Rovno, ...), then France, Russia's rest, Brazil,
+  Australia.
+
+## ▶ Dec 8: the small territories, batch sm-01 (notes work/founding-years/small-world.md)
 - **Owner, Dec 8:** "go through all the small territories that have low research ... get some of the small hitters out
   of the way".
 - **Worklist:** `work/founding-years/small-world/list.json`, 143 dots with no entry in the small shetachim/countries
