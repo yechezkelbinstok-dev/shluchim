@@ -24,6 +24,8 @@ CODE = {'Albania': 'ALB', 'Austria': 'AUT', 'Belarus': 'BLR', 'Belgium': 'BEL', 
 # have no piece of their own (Crimea is in the piece of occupied Ukraine the map gives to Russia's shetach)
 UK = ('England', 'Scotland', 'Wales')
 EXCLUDE = {'UKR:russia'}  # occupied Ukraine, shown as Russia's: not in Ukraine's number (it keeps its staff-list count)
+# and the areas Israel holds (HELD-GAZA, -LBN, -SYR): no centers, and each its own card on the Countries map, so Israel's
+# own card (ISR alone) would never cover them all and kept its staff-list count (site check, Dec 8)
 by = {r['name']: r for r in R['countries']}
 entries, missing = [], []
 uk = [by[x]['n'] for x in UK]
@@ -33,7 +35,8 @@ for r in R['countries']:
     if r['name'] not in CODE: missing.append(r['name']); continue
     entries.append(dict(name=r['name'], n=r['n'], since=r['since'], codes=CODE[r['name']].split()))
 for e in entries:
-    e['pieces'] = sorted(g['properties']['id'] for g in geo if g['properties']['country'] in e['codes'] and g['properties']['id'] not in EXCLUDE)
+    e['pieces'] = sorted(g['properties']['id'] for g in geo if g['properties']['country'] in e['codes'] and g['properties']['id'] not in EXCLUDE
+                         and not g['properties']['id'].startswith('HELD-'))
     if not e['pieces']: missing.append(e['name'] + ' (no piece on the map)')
 entries = [e for e in entries if e['pieces']]
 # sub-shetachim drawn as whole countries (data/sub-shetachim.json, "areas": ["LUX"]): that country's number (or the sum,
