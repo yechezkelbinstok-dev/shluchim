@@ -37,17 +37,18 @@ site's picture), don't keep retrying with curl (the classifier also blocks that 
   opens with its year, kind of source, source link, chabad.org link and the full research note. Data:
   `python3 -I scripts/build-research.py` → web/data/research.json (+ research-notes.json, loaded when a listing is
   opened). **Rerun it after every change to data/founding-years.json** (as with build-growth.py).
-- Later Dec 8: the map is the page's main view (shetachim shaded by % high / % with a year / left to do; a dot per
-  listing). Sources (owner: "how many are sourced from here, how many are sourced from there, and then you can actually
-  go look at the source and see the sentence or the website"; then "within a country shetach ... the breakdown of type of
-  source", and "why is this so convoluted"): the top card shows, for whatever is picked (everywhere, a region, a
-  shetach), the status bar and a **Where the years come from** bar with a chip per kind of site (count, %); tap a chip
-  for those listings, each with its source link and the sentence of its note that names that source (`q` in
-  research-notes.json). The same breakdown is in a shetach's map panel and as a Sources bar in the By shetach table; a
-  third tab, Every source site, lists the 573 sites. Filters stay in the URL (`#sh=`, `#fam=`, `#site=`, `#how=`). **therebbesimpact.com is its own
-  category, never labelled Merkos** (owner, Dec 8); its 'list' entries show as "therebbesimpact.com record". The kinds of
-  site are lists in build-research.py (FAMILIES, F); a site in none of them is a center's own site if its name looks
-  like one (chabad, jewish, shul...), else "Other sites".
+- Later Dec 8, rebuilt simple (owner: "why is this so convoluted ... I'm so confused navigating this thingy"): one
+  screen, the map and one panel beside it (below it on a phone). The panel shows what is picked, the world or a shetach
+  (tap it on the map or in the list; a breadcrumb World › shetach and the browser's Back go up): % with a year, % high,
+  how many without one; **Status** and **Where the years come from** (owner: "within a country shetach ... the
+  breakdown of type of source"), each a list of rows with count and %; tap a row to show only those listings (on the
+  map too), and each breakdown then shows the other's mix for them. Below: the shetachim (world) or the listings (a
+  shetach), each listing with its source link and the sentence of its note that names that source (`q` in
+  research-notes.json, picked by build-research.py); tap a listing for its full notes. State is in the URL (`#sh=`,
+  `#stt=`, `#src=`, `#q=`, `#open=`). Mikvahs and the skipped Crown Heights listings are left out. **therebbesimpact.com
+  is its own category, never labelled Merkos** (owner, Dec 8). The kinds of site are lists in build-research.py
+  (FAMILIES, F); a site in none of them is a center's own site if its name looks like one (chabad, jewish, shul...),
+  else "Other sites".
 
 ## ▶ Dec 8 (later): two bulk passes for the weak years, measured (LIVE)
 - Owner: "is there really no way to Mass date". Tools kept in `work/founding-years/tools/bulk/` (run from a scratch dir).
