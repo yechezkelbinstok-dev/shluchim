@@ -64,3 +64,22 @@ online directory), and the rest from 2005 on.
   the Oct 11 sweep from Beth Loubavitch's delegate list and other French directories. They are not researched.
 - **Beth Loubavitch of Sceaux (464530), listed Jan 2007:** the Mimouns came later (Chanukah 2007, or after 5769), so
   someone else ran it before them.
+
+## Files (work/founding-years/france/)
+- `list.json`: the worklist, one row per French listing (id, name, city, type, chabad.org listing date, site,
+  personnel, parent). `ids.txt`: the 248 chabad.org ids. `api/<id>.json`: chabad.org's centers API answer per id.
+  `sites.txt`: own-site URLs tried. `mklist.py` built list.json; `fr01.py` builds batches/fr-01.json (run from the repo
+  root against data/founding-years.json *before* the batch is applied, or the notes get "Earlier note" doubled).
+
+## How far to trust the 68 fallback listing dates (Dec 8 check; owner asked, nothing changed yet)
+- US/Canada test of Nov 11: of 685 solidly dated centers listed after 2004, 71% listed the same year they began, 79%
+  within a year, about 10% three or more years late.
+- France looks worse. 18 of the 68 went up in batch uploads, so the date is when they were typed in: 12 Paris-region
+  houses on Sept 26-29 2006 (Beth Loubavitch putting its network online; others in that same upload have Merkos years
+  1985-2003, e.g. Versailles 1997, Courbevoie 1993, St-Ouen 1985), 3 mikvaot on July 20 2006, 3 listings on Nov 4 2025.
+  29 of the 68 are branches (mikvaot, preschools, camps, schools), often listed years after they began. Of only 8
+  French centers listed after 2004 with an independent year, 4 were within a year of the listing and 4 began 6-76
+  years earlier.
+- Rough guess: the ~23 listed 2005-2008 are probably much older than their listing; the ~45 from 2009 on are mostly
+  close. Owner (Dec 8, then set aside for a later session): the ones likely wrong (batch uploads, branches, anything
+  else suspect) should get their own category so that a later "just use what you have" never takes their listing year.
