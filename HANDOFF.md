@@ -18,6 +18,8 @@ fucking firecrawl idiot for when web fetch doesn't work" — anash.org answers W
 a page, go to Firecrawl at once (its image search finds photos with their pages; a page screenshot shows a blocked
 site's picture), don't keep retrying with curl (the classifier also blocks that as bot-check circumvention).
 
+**No deploy checks after research pushes (owner, Dec 8: "I don't want you to be checking every time now. Page deploying ... I don't want that to become a new step of the research").** Push and report; don't poll GitHub Actions or Pages.
+
 ## ▶ Dec 8 (latest): Russia's founding years, batch ru-01 (notes work/founding-years/russia.md)
 - **Owner, Dec 8: "Run a round of research on Russia, please."** Also: the repo is now
   **yechezkelbinstok-dev/shluchim** (the old shetachim name is a redirect he made); push there.
