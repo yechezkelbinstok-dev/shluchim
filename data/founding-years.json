@@ -45870,11 +45870,12 @@
    "name": "Yeshiva Gedolah Lubavitch",
    "city": "London",
    "shetach": "united-kingdom",
-   "year": 1989,
-   "how": "list",
-   "source": "https://therebbesimpact.com/",
-   "confidence": "low",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Yeshiva Gedolah Lubavitch' gives 1989 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. LOW (Dec 7): its records also have an earlier couple of the same surname there, 'Yitzchok & Rivkah Hertz' (1964): this site's years are often when the present couple came rather than the start (checked on 934 centers with a sourced year: off by two years or more 9% where the founders still run it, 33% where a successor does), so this year may be the present couple's.",
+   "year": 1982,
+   "how": "stated",
+   "source": "https://www.yeshivalondon.com/about",
+   "confidence": "high",
+   "note": "Its own site ('About') (read Dec 8 through the web-fetch agent, the quote checked on the page): 'Yeshiva Gedaola Lubavith - London was founded in October 1982' (its header says 'Est. 5742'; October 1982 was early 5743); 'In the forty years since its inauguration'. Its prospectus (search result) says the same month. At 3-5 Kingsley Way, Hampstead Garden Suburb, where the Lubavitch senior boys' school had opened in 1963. HIGH (the yeshiva itself). Merkos's 1989 was likely a later rosh yeshiva's year. Was 1989 low. Earlier note: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Yeshiva Gedolah Lubavitch' gives 1989 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. LOW (Dec 7): its records also have an earlier couple of the same surname there, 'Yitzchok & Rivkah Hertz' (1964): this site's years are often when the present couple came rather than the start (checked on 934 centers with a sourced year: off by two years or more 9% where the founders still run it, 33% where a successor does), so this year may be the present couple's.",
+   "date": "1982-10",
    "people": []
   },
   "117858": {
@@ -46751,23 +46752,45 @@
    "name": "Chabad Lubavitch of Bournemouth",
    "city": "Bournemouth",
    "shetach": "united-kingdom",
-   "year": 1989,
-   "how": "list",
-   "source": "https://therebbesimpact.com/",
-   "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad Lubavitch of Bournemouth' gives 1989 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
-   "people": []
+   "year": 1988,
+   "how": "stated",
+   "source": "https://bournemouthchabad.org/500050",
+   "confidence": "high",
+   "note": "Its own site ('About us') (read Dec 8 through the web-fetch agent, the quote checked on the page): 'Chabad of Bournemouth was first established in 1988 by Lubavitch UK at a premises in Gordon Road, Boscombe,' and 'In 1989, Rabbi Yossie & Chanie Alperowitz were appointed as shulchim'. Its staff page: Rabbi Bentzion and Chanchi Alperowitz joined in 2016. JCR-UK (JewishGen's Jewish Communities and Records UK, updated 2026) gives 1989 (the Alperowitzes; first in the Jewish Year Book 1991). HIGH (the center itself). Was 1989 medium. Earlier note: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad Lubavitch of Bournemouth' gives 1989 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "people": [
+    {
+     "name": "Rabbi Yossie Alperowitz",
+     "role": "director",
+     "from": "1989"
+    },
+    {
+     "name": "Chanie Alperowitz",
+     "role": "director",
+     "from": "1989"
+    }
+   ]
   },
   "117818": {
    "name": "Chabad-Lubavitch Brighton",
    "city": "Brighton",
    "shetach": "united-kingdom",
-   "year": 1986,
-   "how": "list",
-   "source": "https://therebbesimpact.com/",
-   "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad-Lubavitch Brighton' gives 1986 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
-   "people": []
+   "year": 1987,
+   "how": "stated",
+   "source": "https://chabadbrighton.co.uk/about",
+   "confidence": "high",
+   "note": "Its own site (read Dec 8 through the web-fetch agent, the quote checked on the page): About: 'Establishing Chabad Brighton in 1987, Rabbi Pesach and Penina Efune have been spreading the light of judaism'; homepage: 'For over thirty-nine years Chabad Brighton has been a hub of Jewish connection'. JCR-UK (JewishGen's Jewish Communities and Records UK, updated 2026): formed January 1987 (from its site, 2022); it also calls the Efunes directors 'from 1979', unexplained (perhaps an error); they set up the Torah Academy primary school in September 1988. HIGH (the center itself). Was 1986 medium. Earlier note: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad-Lubavitch Brighton' gives 1986 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "people": [
+    {
+     "name": "Rabbi Pesach Efune",
+     "role": "founder",
+     "from": "1987"
+    },
+    {
+     "name": "Penina Efune",
+     "role": "founder",
+     "from": "1987"
+    }
+   ]
   },
   "117822": {
    "name": "Jewish Women's Center - Bais Chana",
@@ -46796,11 +46819,22 @@
    "city": "London",
    "shetach": "united-kingdom",
    "year": 1988,
-   "how": "list",
-   "source": "https://therebbesimpact.com/",
-   "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad Lubavitch of South London' gives 1988 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
-   "people": []
+   "how": "stated",
+   "source": "https://www.chabadwimbledon.com/about-us",
+   "confidence": "high",
+   "note": "Its own site ('About us') (read Dec 8 through the web-fetch agent, the quote checked on the page): 'In 1988 Rabbi Dubov arrived, together with his wife Sarah, in Wimbledon' and 'after one year, they moved into the current premises of the Chabad House in St. George's Road.' JCR-UK (JewishGen's Jewish Communities and Records UK, updated 2026) agrees (formed 1988 as Chabad Wimbledon; 42 St George's Road since 1989). HIGH (the center itself). Was 1988 medium. Earlier note: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad Lubavitch of South London' gives 1988 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "people": [
+    {
+     "name": "Rabbi Nissan Dovid Dubov",
+     "role": "founder",
+     "from": "1988"
+    },
+    {
+     "name": "Sarah Dubov",
+     "role": "founder",
+     "from": "1988"
+    }
+   ]
   },
   "117830": {
    "name": "Beth Loubavitch Bonneuil",
@@ -48934,12 +48968,32 @@
    "name": "Chabad of Oxford",
    "city": "Oxford",
    "shetach": "united-kingdom",
-   "year": 1990,
-   "how": "list",
-   "source": "https://therebbesimpact.com/",
-   "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad of Oxford' gives 1990 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
-   "people": []
+   "year": 2001,
+   "how": "stated",
+   "source": "https://oxfordchabad.org/301211",
+   "confidence": "high",
+   "note": "Its own site ('Who We Are') (read Dec 8 through the web-fetch agent, the quote checked on the page): 'a young Chabad Rabbi and his wife came in September 2001 to re-establish the Chabad House in this celebrated university town.' (Rabbi Eli and Freida Brackman). JCR-UK (JewishGen's Jewish Communities and Records UK, updated 2026) (from its site): in early 1988 Rabbi Gershon Overlander and his wife Sara Leah set up a centre at 75 Cowley Road, the same address; Rabbi Shmuley Boteach, sent there, founded the Oxford University L'Chaim Society in 1989, which later went its own way; official Chabad work there lapsed for some years until September 2001. Today's house is a new start, so its year is 2001 (the 1988 centre kept in 'earlier'). HIGH (the center itself). Was 1990 medium. Earlier note: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad of Oxford' gives 1990 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "date": "2001-09",
+   "earlier": [
+    {
+     "where": "75 Cowley Road, Oxford (the first Chabad centre, Rabbi Gershon Overlander)",
+     "from": 1988,
+     "until": null,
+     "source": "https://www.jewishgen.org/jcr-uk/Community/oxford_chabad/index.htm"
+    }
+   ],
+   "people": [
+    {
+     "name": "Rabbi Eli Brackman",
+     "role": "founder",
+     "from": "2001"
+    },
+    {
+     "name": "Freida Brackman",
+     "role": "founder",
+     "from": "2001"
+    }
+   ]
   },
   "118524": {
    "name": "Chabad of Limburg and North Brabant",
@@ -49034,10 +49088,10 @@
    "city": "Cambridge",
    "shetach": "united-kingdom",
    "year": 2003,
-   "how": "list",
-   "source": "https://therebbesimpact.com/",
-   "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad of Cambridge' gives 2003 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "how": "stated",
+   "source": "https://www.cuchabad.org/about-us",
+   "confidence": "high",
+   "note": "Its own site ('About Us') (read Dec 8 through the web-fetch agent, the quote checked on the page): 'Chabad of Cambridge was founded in 2003 with the intention of providing Jewish education'. JCR-UK (JewishGen's Jewish Communities and Records UK, updated 2026) agrees. HIGH (the center itself). Was 2003 medium. Earlier note: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad of Cambridge' gives 2003 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
    "people": []
   },
   "118639": {
@@ -49110,12 +49164,28 @@
    "name": "Lubavitch Manchester",
    "city": "Manchester",
    "shetach": "united-kingdom",
-   "year": 1993,
-   "how": "list",
-   "source": "https://therebbesimpact.com/",
+   "year": 1963,
+   "how": "stated",
+   "source": "https://collive.com/manchester-camp-marks-50th-year/",
    "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Shliach / Emissary' record (the director and his wife) 'Levi & Rifka Wineberg' gives 1993 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
-   "people": []
+   "note": "The Lubavitch Foundation in Manchester (62 Singleton Road, with the Kahal Chassidim shul; Rabbi Levi and Rifka Wineberg directors from at least 1997). JCR-UK (JewishGen's Jewish Communities and Records UK, updated 2026): its outreach, youth and educational work 'began in 1963 (with the establishment of the Lubavitch Day Camp)'. COLlive (21 Aug 2013) (read Dec 8 through the web-fetch agent, the quote checked on the page): 'The Camp was started in 1963 by Rabbi Leibel Turk' 'who had just moved to Manchester'. The Lubavitch Synagogue and Youth Centre opened in April 1968: the Rebbe's letter 'To All Participants in the Opening of the New Lubavitch Synagogue and Youth Centre Manchester, England', dated 28 Nissan 5728 (26 April 1968) (chabad.org, aid 1889090) (read Dec 8 through the web-fetch agent, the quote checked on the page). Rabbi Avrohom Jaffe led Lubavitch Manchester from 1964 (Anash, 2024: 60 years). MEDIUM (the start from a 2013 anniversary report and JCR-UK; the 1968 opening is dated by a letter of the day). Merkos's 1993 is likely the Winebergs' year. Was 1993 medium. Earlier note: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Shliach / Emissary' record (the director and his wife) 'Levi & Rifka Wineberg' gives 1993 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "people": [
+    {
+     "name": "Rabbi Leibel Turk",
+     "role": "founder",
+     "from": "1963"
+    },
+    {
+     "name": "Rabbi Avrohom Jaffe",
+     "role": "director",
+     "from": "1964"
+    },
+    {
+     "name": "Rabbi Levi Wineberg",
+     "role": "director",
+     "from": "1997"
+    }
+   ]
   },
   "118668": {
    "name": "Chabad Lubawitsch Karlsruhe",
@@ -49132,12 +49202,24 @@
    "name": "Chabad of Cheadle - Chai Network",
    "city": "Cheadle",
    "shetach": "united-kingdom",
-   "year": 2000,
-   "how": "list",
-   "source": "https://therebbesimpact.com/",
-   "confidence": "low",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad of Cheadle - Chai Network' gives 2000 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. LOW (Dec 7): its records also have an earlier couple of the same surname there, 'Peretz & Chavi Chein' (1995): this site's years are often when the present couple came rather than the start (checked on 934 centers with a sourced year: off by two years or more 9% where the founders still run it, 33% where a successor does), so this year may be the present couple's.",
-   "people": []
+   "year": 1996,
+   "how": "stated",
+   "source": "https://chainetwork.com/templates/articlecco_cdo/aid/136233/jewish/About-Chai-Network.htm",
+   "confidence": "high",
+   "note": "Its own site ('About Chai Network') (read Dec 8 through the web-fetch agent, the quote checked on the page): 'In March 1996 Rabbi Peretz & Chavi Chein moved to Cheadle,' and later 'established the Chai Network' in August 2000. JCR-UK (JewishGen's Jewish Communities and Records UK, updated 2026) agrees (formed 1996 as Chabad of Cheadle; the Chai Network 2000). HIGH (the center itself). Merkos's 2000 was the Chai Network's year. Was 2000 low. Earlier note: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad of Cheadle - Chai Network' gives 2000 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. LOW (Dec 7): its records also have an earlier couple of the same surname there, 'Peretz & Chavi Chein' (1995): this site's years are often when the present couple came rather than the start (checked on 934 centers with a sourced year: off by two years or more 9% where the founders still run it, 33% where a successor does), so this year may be the present couple's.",
+   "date": "1996-03",
+   "people": [
+    {
+     "name": "Rabbi Peretz Chein",
+     "role": "founder",
+     "from": "1996"
+    },
+    {
+     "name": "Chavi Chein",
+     "role": "founder",
+     "from": "1996"
+    }
+   ]
   },
   "118915": {
    "name": "Chabad Central Station - Sinagoga E. Modena",
@@ -50649,11 +50731,22 @@
    "city": "Brighton",
    "shetach": "united-kingdom",
    "year": 2006,
-   "how": "list",
-   "source": "https://therebbesimpact.com/",
-   "confidence": "low",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad at S E Coast Universities' gives 2006 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. LOW (Dec 7): its records also have an earlier couple of the same surname there, 'Zalman & Shterna Lewis' (2004): this site's years are often when the present couple came rather than the start (checked on 934 centers with a sourced year: off by two years or more 9% where the founders still run it, 33% where a successor does), so this year may be the present couple's.",
-   "people": []
+   "how": "stated",
+   "source": "https://chabadbrighton.co.uk/about",
+   "confidence": "high",
+   "note": "Chabad Brighton's own site (About) (read Dec 8 through the web-fetch agent, the quote checked on the page), on its university branch (Rabbi Zalman and Shterna Lewis): 'Founded in 2006 as part of Chabad Brighton's expansion,'. HIGH (its parent center itself, the same year as Merkos's). Was 2006 low. Earlier note: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad at S E Coast Universities' gives 2006 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. LOW (Dec 7): its records also have an earlier couple of the same surname there, 'Zalman & Shterna Lewis' (2004): this site's years are often when the present couple came rather than the start (checked on 934 centers with a sourced year: off by two years or more 9% where the founders still run it, 33% where a successor does), so this year may be the present couple's.",
+   "people": [
+    {
+     "name": "Rabbi Zalman Lewis",
+     "role": "founder",
+     "from": "2006"
+    },
+    {
+     "name": "Shterna Lewis",
+     "role": "founder",
+     "from": "2006"
+    }
+   ]
   },
   "491430": {
    "name": "Lubavitch of Radlett",
@@ -51144,11 +51237,23 @@
    "city": "Nottingham",
    "shetach": "united-kingdom",
    "year": 2008,
-   "how": "list",
-   "source": "https://therebbesimpact.com/",
-   "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad-Lubavitch of Nottingham' gives 2008 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
-   "people": []
+   "how": "stated",
+   "source": "https://www.nottschabad.org/who-we-are",
+   "confidence": "high",
+   "note": "Its own site ('Who we are') (read Dec 8 through the web-fetch agent, the quote checked on the page): 'We moved to Nottingham in September 2008 to establish a branch of' Chabad on Campus. JCR-UK (JewishGen's Jewish Communities and Records UK, updated 2026) agrees (Rabbi Mendy and Brocha Lent, founders, from August 2008, from his LinkedIn). HIGH (the center itself). Was 2008 medium. Earlier note: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad-Lubavitch of Nottingham' gives 2008 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "date": "2008-09",
+   "people": [
+    {
+     "name": "Rabbi Mendy Lent",
+     "role": "founder",
+     "from": "2008"
+    },
+    {
+     "name": "Brocha Lent",
+     "role": "founder",
+     "from": "2008"
+    }
+   ]
   },
   "746033": {
    "name": "The Friendship Circle",
@@ -51166,11 +51271,23 @@
    "city": "Edinburgh",
    "shetach": "united-kingdom",
    "year": 2008,
-   "how": "list",
-   "source": "https://therebbesimpact.com/",
-   "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad of Edinburgh' gives 2008 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
-   "people": []
+   "how": "stated",
+   "source": "https://chabadofedinburgh.com/765331",
+   "confidence": "high",
+   "note": "Its own site ('About') (read Dec 8 through the web-fetch agent, the quote checked on the page): 'Chabad of Edinburgh was established in 2008 and is co-directed by Rabbi Pinny and Gitty Weinman.' JCR-UK (JewishGen's Jewish Communities and Records UK, updated 2026) quotes its site: 'September 2008 the third branch of Lubavitch in Scotland was opened when Rabbi Pini and Gitty Weinman arrived in Edinburgh'. HIGH (the center itself). Was 2008 medium. Earlier note: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad of Edinburgh' gives 2008 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "date": "2008-09",
+   "people": [
+    {
+     "name": "Rabbi Pinny Weinman",
+     "role": "founder",
+     "from": "2008"
+    },
+    {
+     "name": "Gitty Weinman",
+     "role": "founder",
+     "from": "2008"
+    }
+   ]
   },
   "757541": {
    "name": "Otzar HaStam Tzfat",
@@ -52387,11 +52504,22 @@
    "city": "London",
    "shetach": "united-kingdom",
    "year": 2011,
-   "how": "list",
-   "source": "https://therebbesimpact.com/",
-   "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Shliach / Emissary' record (the director and his wife) 'Mendy & Hadasa Korer' gives 2011 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
-   "people": []
+   "how": "stated",
+   "source": "https://www.jewishislington.co.uk/about",
+   "confidence": "high",
+   "note": "Its own site ('About') (read Dec 8 through the web-fetch agent, the quote checked on the page): 'Mendy and Hadasa founded Chabad Islington in 2011'. JCR-UK (JewishGen's Jewish Communities and Records UK, updated 2026) agrees. HIGH (the center itself). Was 2011 medium. Earlier note: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Shliach / Emissary' record (the director and his wife) 'Mendy & Hadasa Korer' gives 2011 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "people": [
+    {
+     "name": "Rabbi Mendy Korer",
+     "role": "founder",
+     "from": "2011"
+    },
+    {
+     "name": "Hadasa Korer",
+     "role": "founder",
+     "from": "2011"
+    }
+   ]
   },
   "1545946": {
    "name": "Chabad Bad Homburg",
@@ -53572,12 +53700,24 @@
    "name": "Chabad Golders Green",
    "city": "London",
    "shetach": "united-kingdom",
-   "year": 2015,
-   "how": "list",
-   "source": "https://therebbesimpact.com/",
-   "confidence": "low",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad Golders Green' gives 2015 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. LOW (Dec 7): its records also have an earlier couple of the same surname there, 'Eliezer & Rochi Keselman' (1982): this site's years are often when the present couple came rather than the start (checked on 934 centers with a sourced year: off by two years or more 9% where the founders still run it, 33% where a successor does), so this year may be the present couple's.",
-   "people": []
+   "year": 2016,
+   "how": "stated",
+   "source": "https://chabadgg.com/",
+   "confidence": "high",
+   "note": "Its own site (homepage, About box) (read Dec 8 through the web-fetch agent, the quote checked on the page): 'Chabad of Golders Green was established in January 2016.' JCR-UK (JewishGen's Jewish Communities and Records UK, updated 2026) agrees (formed January 2016; Rabbi Yossi and Chanie Simon directors from 2016). HIGH (the center itself). Was 2015 low. Earlier note: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad Golders Green' gives 2015 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. LOW (Dec 7): its records also have an earlier couple of the same surname there, 'Eliezer & Rochi Keselman' (1982): this site's years are often when the present couple came rather than the start (checked on 934 centers with a sourced year: off by two years or more 9% where the founders still run it, 33% where a successor does), so this year may be the present couple's.",
+   "date": "2016-01",
+   "people": [
+    {
+     "name": "Rabbi Yossi Simon",
+     "role": "founder",
+     "from": "2016"
+    },
+    {
+     "name": "Chanie Simon",
+     "role": "founder",
+     "from": "2016"
+    }
+   ]
   },
   "3124814": {
    "name": "Chabad on Campus - Cape Town",
@@ -55542,11 +55682,23 @@
    "city": "Hale",
    "shetach": "united-kingdom",
    "year": 2021,
-   "how": "list",
-   "source": "https://therebbesimpact.com/",
-   "confidence": "low",
-   "note": "Its own website, chabadtrafford.com (its chabad.org record's site), registered 2022-11-29 (RDAP) and first archived 2024-03-26 (Internet Archive): dates within a year of 2021, the archived pages were not read (a capture can be a parked or blank page), so this is no evidence; LOW (owner, Dec 8: 'If both sources suck, it still sucks at the end of the day'; website-age pass). therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Shliach / Emissary' record (the director and his wife) 'Mendel & Rivkah Chein' gives 2021 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. LOW (Dec 7): its records also have an earlier couple of the same surname there, 'Peretz & Chavi Chein' (1995): this site's years are often when the present couple came rather than the start (checked on 934 centers with a sourced year: off by two years or more 9% where the founders still run it, 33% where a successor does), so this year may be the present couple's.",
-   "people": []
+   "how": "news",
+   "source": "https://www.jewishgen.org/jcr-uk/Community/m85_trafford_chabad/index.htm",
+   "confidence": "medium",
+   "note": "JCR-UK (JewishGen's Jewish Communities and Records UK, updated 2026): 'Formed in December 2021'; its source, a Chabad-Lubavitch news report of 16 December 2021 announcing the arrival of Rabbi Mendel and Rivkah Chein (not found by search on Dec 8). Its own site's footer (read Dec 8 through the web-fetch agent, the quote checked on the page): 'Chabad Lubavitch of Trafford. Established in 2022.' (JCR-UK: the year its charity was registered, 23 Sept 2022). MEDIUM (sources a year apart). Was 2021 low. Earlier note: Its own website, chabadtrafford.com (its chabad.org record's site), registered 2022-11-29 (RDAP) and first archived 2024-03-26 (Internet Archive): dates within a year of 2021, the archived pages were not read (a capture can be a parked or blank page), so this is no evidence; LOW (owner, Dec 8: 'If both sources suck, it still sucks at the end of the day'; website-age pass). therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Shliach / Emissary' record (the director and his wife) 'Mendel & Rivkah Chein' gives 2021 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. LOW (Dec 7): its records also have an earlier couple of the same surname there, 'Peretz & Chavi Chein' (1995): this site's years are often when the present couple came rather than the start (checked on 934 centers with a sourced year: off by two years or more 9% where the founders still run it, 33% where a successor does), so this year may be the present couple's.",
+   "date": "2021-12",
+   "people": [
+    {
+     "name": "Rabbi Mendel Chein",
+     "role": "founder",
+     "from": "2021"
+    },
+    {
+     "name": "Rivkah Chein",
+     "role": "founder",
+     "from": "2021"
+    }
+   ]
   },
   "5282656": {
    "name": "Sefardi Shul Oholei Menachem",
@@ -58835,6 +58987,78 @@
    "confidence": "range",
    "note": "No start year found. Companies House (read Dec 8): Chabad of Prestwich Ltd (11609114), 'Incorporated on 8 October 2018', registered office 42 Singleton Road, Salford; so it existed by then. JCR-UK (JewishGen's Jewish Communities and Records UK, page updated 2026): 'Formed by October 2018', Rabbi Levi and Shaina Cohen co-directors from at least 2018; a department of Chabad Lubavitch in Greater Manchester. (chabad.org lists it twice, 5774417 and 7403684.)",
    "by": 2018,
+   "people": []
+  },
+  "117821": {
+   "name": "Chabad Research Unit",
+   "city": "London",
+   "shetach": "united-kingdom",
+   "year": 1985,
+   "how": "stated",
+   "source": "https://chabadresearch.net/about",
+   "confidence": "high",
+   "note": "Its own site ('About') (read Dec 8 through the web-fetch agent, the quote checked on the page): 'The CRU was set up in 1985 to explore ways of communicating the essence of Jewish teaching in today's world.' Dr Naftali (Tali) Loewenthal, its director (Powerbase: from 1985). HIGH (the center itself).",
+   "people": [
+    {
+     "name": "Dr. Naftali Loewenthal",
+     "role": "founder",
+     "from": "1985"
+    }
+   ]
+  },
+  "117819": {
+   "name": "Chabad Lubavitch Centre",
+   "city": "Woodford Green",
+   "shetach": "united-kingdom",
+   "year": 1975,
+   "how": "stated",
+   "source": "https://crownheights.info/chabad-news/27893/london-educator-remembered-for-dedication-to-jewish-women-and-youth",
+   "confidence": "medium",
+   "note": "The Ilford centre, now Chabad Lubavitch Centres North East London and Essex (Rabbi Aryeh Sufrin). CrownHeights.info, Henny Sufrin's obituary (27 July 2010) (read Dec 8 through the web-fetch agent, the quote checked on the page): 'At the Rebbe's behest, the Sufrins established the Ilford center in 1975' (Rabbi Aron Dov and Henny Sufrin, who had come to London in the mid-1950s to help Rabbi Bentzion Shemtov and set up Camp Gan Israel in 1960). COLlive, 'Ilford remembers its first shliach' (9 Sept 2017) (read Dec 8 through the web-fetch agent, the quote checked on the page): 'In 1976, with the encouragement of the chossid Rabbi Bentzion Shemtov' he 'moved with his wife Mrs. Hennie Sufrin to Ilford to establish their home'. Their son Rabbi Aryeh and Devorah Sufrin were sent in 1983 (JCR-UK (JewishGen's Jewish Communities and Records UK, updated 2026)'s 'Date Formed: 1983' is theirs); its 'Who are we' page also has Rabbi Moshe and Brocha Muller joining 'in 1970', which fits neither and is likely a slip. MEDIUM (two later reports a year apart, 1975/1976).",
+   "people": [
+    {
+     "name": "Rabbi Aron Dov Sufrin",
+     "role": "founder",
+     "from": "1975"
+    },
+    {
+     "name": "Henny Sufrin",
+     "role": "founder",
+     "from": "1975"
+    },
+    {
+     "name": "Rabbi Aryeh Sufrin",
+     "role": "director",
+     "from": "1983"
+    },
+    {
+     "name": "Devorah Sufrin",
+     "role": "director",
+     "from": "1983"
+    }
+   ]
+  },
+  "118956": {
+   "name": "Lubavitch Boys School",
+   "city": "London",
+   "shetach": "united-kingdom",
+   "year": 1959,
+   "how": "stated",
+   "source": "https://www.lubavitchchildrenscentre.com/templates/articlecco_cdo/aid/634656/jewish/About-Us.htm",
+   "confidence": "medium",
+   "note": "The Lubavitch Children's Centre's own site (About Us) (read Dec 8 through the web-fetch agent, the quote checked on the page): 'Lubavitch Children's Centre is part of Lubavitch House Schools, which were founded in1959 by the Lubavitch Foundation.' Chabad Lubavitch UK's 'How it began' (chabad.org.uk) (read Dec 8 through the web-fetch agent, the quote checked on the page), in its 1959 paragraph: 'In 1959, a building was acquired in Stamford Hill' and 'The Lubavitch Junior and Senior Schools for boys and girls were founded.'; 'The senior Boys School, opened in 1963, was located in Kingsley Way'. This is the junior boys' school (Lubavitch House School (Junior Boys), now Lubavitch Boys' Primary School, an academy since April 2018). MEDIUM (the schools as a group dated 1959; this school's own first year not stated).",
+   "people": []
+  },
+  "120103": {
+   "name": "Lubavitch Yeshiva Ketana (mechina)",
+   "city": "London",
+   "shetach": "united-kingdom",
+   "year": 1972,
+   "how": "stated",
+   "source": "https://chabadinfo.com/news/united-kingdom-news/siyum-highlights-recent-growth-at-yeshiva-ketana-lubavitch-london/",
+   "confidence": "medium",
+   "note": "ChabadInfo (Aug 2025) (read Dec 8 through the web-fetch agent, the quote checked on the page): 'The yeshiva was founded back in 5733 (1972), at the Rebbe's directive to open 72 new mosdos around the world,'. Now at 1117 Finchley Road (school registers). MEDIUM (one later report).",
+   "hebrewYear": 5733,
    "people": []
   }
  }

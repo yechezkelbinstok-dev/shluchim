@@ -23,7 +23,8 @@ site's picture), don't keep retrying with curl (the classifier also blocks that 
   (therebbesimpact.com), 43 with none. **JCR-UK** (jewishgen.org/JCR-UK, a page per Chabad congregation with "When
   Formed" and sourced footnotes) answers curl; so do the Charity Commission and Companies House. Own sites on chabad.org's
   platform refuse curl but the web-fetch agent reads them. Firecrawl isn't connected in this session.
-- Batch uk-01: 16 entered (5 high, 9 medium, 2 range). Leads for the next batches are in uk.md.
+- Batch uk-01: 16 entered (5 high, 9 medium, 2 range); uk-02: 18 (13 high, 5 medium), mostly from their own pages.
+  UK now: high 20 of 104 listings (19%), 26 listings (17 of 88 dots) without a year. What's open is in uk.md.
 - **The repo was renamed shetachim → shluchim**: the site is now https://yechezkelbinstok-dev.github.io/shluchim/
   (the old /shetachim/ address gives 404); links below that say /shetachim/ are old.
 

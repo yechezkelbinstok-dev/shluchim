@@ -39,3 +39,23 @@ RANGE: Beis Menachem by 1995 (declaration of trust), Chabad of Prestwich by 2018
   Edinburgh Sep 2008, Nottingham Aug 2008, Ealing about 2000 (1995 medium), Whitefield by 2012 (2003 medium), Pinner
   by Nov 2021, Sheffield 10 June 2022 / operating Dec 2023 (now 1992 medium: a different, earlier Sheffield Chabad?),
   Newcastle about 2011 (inactive since about 2025), Surrey July 2025, Didsbury 2025 (2024 medium).
+
+## Batch uk-02 (Dec 8): 18 entered, all from their own pages unless said
+HIGH: Cheadle Mar 1996 (was 2000 low), Golders Green Jan 2016 (2015 low), Bournemouth 1988 (1989; the Alperowitzes
+1989), South London/Wimbledon 1988, Brighton 1987 (1986), Sussex campus 2006, Islington 2011, Nottingham Sep 2008,
+Edinburgh 2008, Cambridge 2003, Oxford Sep 2001 (1990; re-established; the 1988 Overlander centre at the same address
+kept in `earlier`), Yeshiva Gedolah London Oct 1982 (1989 low), Chabad Research Unit 1985 (new).
+MEDIUM: Ilford/Woodford Green 1975 (new; 1975 obituary vs 1976 COLlive; Aryeh Sufrin from 1983), Lubavitch Manchester
+1963 (was 1993: the Winebergs'; the day camp 1963, the Youth Centre opened April 1968, the Rebbe's letter of 28 Nissan
+5728), Lubavitch Boys School 1959 (the Lubavitch House schools), Yeshiva Ketana 5733 (1972), Trafford Dec 2021.
+
+## Still open (Dec 8)
+- No year: Chabad Student Program (Hallewelle Rd), C-teens of the schools, NEC/Birmingham Airport, Chabad in the City
+  Manchester and the Jewish Business Network (by May 2017: find the JC report of 23 May 2017), Beth Hamedrash Kingsley
+  Way, Yeshivas Lubavitch Manchester (Elul 5742 per Anash, which refuses fetching; trust deed 17 Mar 1983), Lubavitch
+  Kollel, the Greater Manchester umbrella, OYY boys' and girls' schools, Lubavitch Children's Centre (building: stone
+  laid 3 Mar 2007, opened 25 Sivan 5770 / 7 June 2010), Cambridge Hebrew School, L'Chaim (by 2004), Beis Chaya Mushka,
+  Anash Community Programs, Newcastle (about 2011), Worthing, CTeen Manchester, Ma'ayonei Hayeshuoh, Surrey (July 2025),
+  CTeen Birmingham.
+- Airportrabbi.com (Ealing): its pages are long and the fetch cut them; "chaplain to Heathrow since 2000" unverified.
+- The web-fetch agent has no search: give it exact URLs. anash.org answers it 403.
