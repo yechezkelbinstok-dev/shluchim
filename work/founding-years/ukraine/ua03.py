@@ -64,11 +64,15 @@ B = dict([
       "организацией «Цеирей Хабад» и Гос.Администрацией г. Киева' (the state Jewish school complex Simcha-Chabad, "
       "created in 1991 on the Lubavitcher Rebbe's instruction by Tzeirei Chabad and Kiev's city administration). "
       "The Rebbe's Impact (Merkos's records) gives 1992, perhaps the first classes. HIGH (the federation's own page)."),
-    H['batch']('249758',
-               f"{FJC}, 'г. Винница \"Частное заведение \"Учебно-воспитательный комплекс \"Ор Менахем Винница\"\"' "
-               f"({SCH(4406270)}) {F}: 'основан в 2011 году на базе школы « Яд Веезер »' (founded in 2011 on the base of "
-               "the 'Yad Ve'ezer' school). This listing went up Jan 6 2005, so it is the older Yad Ve'ezer school, whose "
-               "year is not given: 2011 is a successor's and not used."),
+    rng('249758', fjc(5524355),
+        f"{FJC} on Vinnitsa's education ({fjc(5524355)}) {F}: 'В 1992 году в Виннице была открыта еврейская школа, которая "
+        "на протяжении 15 лет своего существования выпустила 156 выпускников' (in 1992 a Jewish school opened in "
+        "Vinnitsa, which in its 15 years has had 156 graduates). Its 2010 list of the Ohr Avner schools "
+        f"({fjc(1150134)}) names it 'Общеобразовательная школа \"Яд Вээзер\"'; its school page ({SCH(4406270)}) says Ohr "
+        "Menachem was founded in 2011 'на базе школы « Яд Веезер »' by Rabbi Shaul and Chana Horowitz. So the listed "
+        "school (Jan 2005) is the community's 1992 school, which became Chabad's after the Horowitzes came in September "
+        "2002 (249716); when exactly is not stated. Its chabad.org listing went up Jan 6 2005, in a batch, so by then.",
+        after=2002, by=2005),
     e('118700', 1994, 'stated', fjc(1150159), 'high',
       f"{FJC} on Donetsk's kindergarten, in its 2010 list of the Ohr Avner kindergartens ({fjc(1150159)}) {F}: "
       "'Еврейский детский сад «Ган-Менахем» ... Национальный еврейский детский сад \"Ган Менахем\" был открыт в 1994 году' "
@@ -78,11 +82,14 @@ B = dict([
       "'Детский сад «Бейт Менахем» создан в 1999 году' (the Beit Menachem kindergarten was created in 1999). It is the "
       "one Jewish kindergarten the federation lists for Lugansk, so this listing; the Gopins came to Lugansk in 1999. "
       f"{BATCH} HIGH (the federation's own page)."),
-    e('119296', 1996, 'stated', fjc(1394905), 'high',
+    e('119296', 1996, 'stated', fjc(1394905), 'medium',
       f"{FJC} on Kherson, its year-by-year history of the community's revival (2010; {fjc(1394905)}) {F}, under 1996: "
-      "'Набор первой группы детского сада «Ор - Хана»' (the first group of the Ohr Chana kindergarten enrolled). "
-      "Lechaim, July 1999, already has Rabbi Wolff saying 'У нас действуют детские сады'. HIGH (the federation's own "
-      "page, by name)."),
+      "'Набор первой группы детского сада «Ор - Хана»' (the first group of the Ohr Chana kindergarten enrolled). But "
+      f"its page on the kindergarten itself, 'Детский сад \"ОР Хана Хабад\", г. Херсон' (2010; {fjc(1150157)}) {F}, says "
+      "'Дошкольное отделение учебно-воспитательного объединения «Хабад» было основано в 1999 году' (the preschool "
+      "department of the Chabad school complex was founded in 1999). 1996 is kept: Lechaim, July 1999 (no. 87), already "
+      "has Rabbi Wolff saying 'У нас действуют детские сады' (we have kindergartens), and 1999 may be when it became a "
+      "department of the complex. MEDIUM (the federation's two pages disagree)."),
     rng('119220', fjc(1394905),
         f"{FJC} on Kherson, its year-by-year history (2010; {fjc(1394905)}) {F}: under 1994 'Получение школьного здания, "
         "ремонт его, организация учебного процесса в режиме 1 – 9 классов' (the school building received and classes 1 to "
@@ -114,6 +121,45 @@ B = dict([
          "Шалома Гопина и рабанит Ханы Гопин' (a new page opened in 1998 with the arrival of the Rebbe's emissary Sholom "
          "Gopin and Rebbetzin Chana Gopin). Like Lechaim's 2004 '1998', it is later than the July 1999 report of the time, "
          "which is kept."),
+    e('251459', 2003, 'stated', fjc(1402237), 'high',
+      f"{FJC} on Cherkassy's education (2011; {fjc(1402237)}) {F}: 'В июне 2003 г. создан еврейский детский сад на базе "
+      "городского детского сада. В этом году д/сад отметил свой 5-летний юбилей' (in June 2003 a Jewish kindergarten was "
+      "created on the base of a city kindergarten; this year it marked its fifth anniversary). Cherkassy's one Jewish "
+      f"kindergarten on the federation's pages, so this listing. {BATCH} HIGH (the federation's own page, to the month).",
+      date='2003-06'),
+    e('119611', 1998, 'stated', fjc(1402127), 'high',
+      f"{FJC} on Nikolayev's education (2011; {fjc(1402127)}) {F}: 'В 1998 году в Николаеве открылась общеобразовательная "
+      "еврейская школа «Ор Менахем» и еврейский детский сад «Хая Мушка»' (in 1998 the Ohr Menachem Jewish school and "
+      "the Chaya Mushka Jewish kindergarten opened in Nikolayev). HIGH (the federation's own page, by name)."),
+    e('249763', 2004, 'stated', fjc(1402160), 'high',
+      f"{FJC} on Poltava's education (2011; {fjc(1402160)}) {F}: 'В 2004 году в Полтаве открыт еврейский "
+      "учебно-воспитательный комплекс «Ор-Авнер», включающий в себя детский сад и школу' (in 2004 the Ohr Avner Jewish "
+      f"school complex, with a kindergarten and a school, opened in Poltava). {BATCH} HIGH (the federation's own page)."),
+    e('251631', 2001, 'stated', fjc(1403378), 'high',
+      f"{FJC} on Kirovograd's education (2011; {fjc(1403378)}) {F}: 'В 2001 году в Кировограде открыт еврейский "
+      "учебно-воспитательный комплекс «Школа Ор-Авнер», включающий в себя детский сад и школу' (in 2001 the Ohr Avner "
+      "school complex, with a kindergarten and a school, opened in Kirovograd). The school (249617) is dated Jan 2001 "
+      f"from Lechaim. {BATCH} HIGH (the federation's own page)."),
+    e('249647', 1999, 'stated', fjc(1149163), 'high',
+      f"{FJC} on Lugansk's school, in its 2010 list of the Ohr Avner schools ({fjc(1149163)}) {F}: 'С 1999 года в "
+      "Луганске открыта школа «Бейт Менахем» для еврейских детей из Луганска и Луганской области' (since 1999 the Beit "
+      "Menachem school has been open in Lugansk). It agrees with the Rebbe's Impact (Merkos's records), which also gives "
+      "1999. HIGH (the federation's own page, agreeing; was medium)."),
+    e('118637', 2001, 'stated', fjc(1337529), 'high',
+      f"{FJC} on Dneprodzerzhinsk (now Kamianske; 2010; {fjc(1337529)}) {F}: 'В 2001 году в Днепродзержинске "
+      "организована еврейская община' (in 2001 a Jewish community was organized in Dneprodzerzhinsk); the page names "
+      "its rabbi Levi Stambler and Rebbetzin Dina Stambler. CrownHeights.info (3 May 2006) has their school inaugurated "
+      "about 2001. HIGH (the federation's own page; was a range, by 2001).",
+      [who('Rabbi Levi Yitzchak Stambler', 'founder', 2001), who('Dina Stambler', 'founder', 2001)]),
+    rng('119599', fjc(1407791),
+        f"{FJC} on Kharkov's education (2011; {fjc(1407791)}) {F}: 'Когда школа открывалась в 1993 году, в ней было только "
+        "три класса. Сегодня школа гордится 500 учениками, занимающимися в классах с 1-го по 11-й' (when the school opened "
+        "in 1993 it had only three classes; today 500 pupils in grades 1 to 11). So its high-school grades came after "
+        "the school's start (Feb 1992 by chabad.org and Chabadpedia, 1993 by this page). Its chabad.org listing is in the "
+        "first online directory (July 22 2004).", after=1992, by=2004),
+    keep('249329', f"Also (Dec 8): {FJC} on Kharkov's education (2011; {fjc(1407791)}) {F}: 'Когда школа открывалась в "
+         "1993 году, в ней было только три класса' (when the school opened in 1993 it had only three classes). Feb 1992 "
+         "(chabad.org, Chabadpedia's Adar I 5752) is kept; 1993 may be its first full school year in a building."),
 ])
 for v in B.values():
     v['note'] = v['note'][:1].upper() + v['note'][1:]

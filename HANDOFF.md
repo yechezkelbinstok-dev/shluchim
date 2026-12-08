@@ -75,7 +75,7 @@ site's picture), don't keep retrying with curl (the classifier also blocks that 
   - The federation's own city and rabbi pages on fjc.org.ua work through Firecrawl and are graded high.
   - Lechaim's 2003-04 FEDE/<nn>.htm pages are a new source.
   - Stopped partway (owner's usage). Open items are in ukraine.md under "Round 2".
-- **Round 3 (ua-03):** 65 of 109 now have a real year (27 high, 34 medium, 4 low), from fjc.org.ua's school pages
+- **Round 3 (ua-03):** 70 of 109 now have a real year (32 high, 34 medium, 4 low), from fjc.org.ua's school pages
   (aid 2835188), 2010 kindergarten and school lists and 2010 city pages. Details and what's still open: ukraine.md
   "Round 3".
 - **Next:** the departments still open (ukraine.md, Round 3), then France, Russia's rest, Brazil and Australia.

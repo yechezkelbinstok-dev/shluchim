@@ -117,21 +117,26 @@ fallbacks. No year: 7 by-2004 and 30 batch.
 
 Owner, Dec 8, passing on the lead: fjc.org.ua "should date most of the remaining schools and kindergartens."
 
-**Result:** 65 of 109 listings have a real year (27 high, 34 medium, 4 low), up from 56. Also 6 ranges and 6
-fallbacks. No year: 6 by-2004 and 26 batch.
+**Result:** 70 of 109 listings have a real year (32 high, 34 medium, 4 low), up from 56. Also 7 ranges and 6
+fallbacks. No year: 4 by-2004 and 22 batch.
 
 **New years (all from the federation's own pages, read through Firecrawl):**
 - High: Zaporozhye's Ohr Avner school 2000, Zhitomir's Ohr Avner gymnasium (Sept 1 1997), Nikolayev's Ohr Menachem
-  1998, Cherkassy's school no. 770 (Sept 1 2003), Kherson's Chabad school 1993, Kherson's Ohr Chana kindergarten 1996
-  (its first group), Donetsk's Gan Menachem 1994 and Lugansk's Beit Menachem kindergarten 1999.
+  1998, Cherkassy's school no. 770 (Sept 1 2003), Kherson's Chabad school 1993, Donetsk's Gan Menachem 1994, Lugansk's
+  Beit Menachem kindergarten 1999, Cherkassy's kindergarten (June 2003), Nikolayev's Chaya Mushka kindergarten 1998,
+  Poltava's Ohr Avner 2004, Kirovograd's kindergarten 2001 and the Dneprodzerzhinsk community 2001 (was a range).
+- Lugansk's Beit Menachem school went from 1999 medium to 1999 high (the federation agrees with the Rebbe's Impact).
+- Kherson's Ohr Chana kindergarten: 1996 medium. The timeline has its first group in 1996, but its own page has the
+  complex's preschool department founded in 1999.
+- Vinnitsa's day school: range 2002-05. It is the community's 1992 school (Yad Ve'ezer), Chabad's after the Horowitzes
+  came in 2002.
+- Kharkov's high school: range 1992-2004 (the school opened with three classes).
 - Medium: Kiev's Perlyna kindergarten 2001 (the year is the school-and-kindergarten complex's).
 - Kiev's Simcha School went from 1992 medium (the Rebbe's Impact) to 1991 high (its page: "created in 1991 on the
   Rebbe's instruction").
 - Chabad of Kherson went from 1993 to 1992 high: the federation's timeline and Avraham Wolff's page both have him and
   David Mondshine arriving in 1992.
 - Kherson's high school: range 1994-95 (classes 1-9 in 1994, first 11th-grade graduates in 1996).
-- Vinnitsa's day school stays batch: its page dates Ohr Menachem to 2011, built on the older Yad Ve'ezer school, which
-  is the one listed in 2005.
 
 **Where the years are on fjc.org.ua:**
 - **The schools list** (aid 2835188, 2015): a page per Ohr Avner school (Article.asp?AID=44xxxxx), most opening with
@@ -148,9 +153,13 @@ Nikolayev's and Poltava's kindergarten and school pages, Kharkov's school, Ivano
 page (the Simcha boarding house, no year) and Sevastopol's charity page.
 
 **Noted, not changed:** Nikolayev's history page says the Gottliebs came in 1995 (his own 1996 kept); Lugansk's says
-1998 (the July 1999 report of the time kept).
+1998 (the July 1999 report of the time kept); Kharkov's says its school opened in 1993 (Feb 1992 kept).
+
+**How it was found:** by hand, plus one Firecrawl research agent run (633 credits) over the same site; every quote it
+returned was read again on the page before use.
 
 **Still open:** Odessa's six departments, Zaporozhye's charity, soup kitchen, kindergarten and women's club, the
-Lugansk orphanage and camp, Kharkov's high school, soup kitchen and Machon, Izmail's school and kindergarten, Kiev's
-Or-Avner (which of the four Kiev schools it is isn't known), Rovno, Ivano-Frankovsk, Sevastopol's charity and the
-Dnipro departments.
+Lugansk orphanage and camp, Kharkov's soup kitchen and Machon, Izmail's school and kindergarten, Kiev's Or-Avner
+(which of the four Kiev schools it is isn't known), Rovno, Ivano-Frankovsk (the federation's page has only the old
+community's history), Khmelnytskyi (its page dates the general community to 1989, not Chabad's), Sevastopol's charity
+and the Dnipro departments.
