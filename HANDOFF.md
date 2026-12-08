@@ -18,6 +18,26 @@ fucking firecrawl idiot for when web fetch doesn't work" — anash.org answers W
 a page, go to Firecrawl at once (its image search finds photos with their pages; a page screenshot shows a blocked
 site's picture), don't keep retrying with curl (the classifier also blocks that as bot-check circumvention).
 
+## ▶ Dec 8 (later): two bulk passes for the weak years, measured (LIVE)
+- Owner: "is there really no way to Mass date". Tools kept in `work/founding-years/tools/bulk/` (run from a scratch dir).
+- **News by shliach name** (`search2.py HOST THREADS`, `verify.py`): WordPress phrase search of each weak/undated
+  listing's rabbi and own name on COLlive, CrownHeights.info and lubavitch.com (529 listings outside Israel: low,
+  range, open, fallback), city-matched hits read for opening sentences. **5 entered** (batches/bulk-news-01.json:
+  Vienna yeshiva and Obuda shul HIGH; Mazel Tov Gifts Scottsdale 1993, Or Menachem Napierville 5763, Darkei Shalom
+  Moscow ~1996). The weak ones are weak because no opening story exists; these sites only start 2007-08.
+- **Website age** (`fetch.py`, `analyze.py`, `pick.py`): chabad.org's own API (`/api/v2/chabadorg/centers/<id>`, no
+  bot check) gives each listing's website (`url`); for 2,052 non-high listings, 1,143 domains: the earliest Internet
+  Archive capture (`archive.org/wayback/available?url=..&timestamp=19960101`; web.archive.org itself resets here) and
+  the domain's registration (rdap.org, gTLDs only). Used only where the domain names the place (a token of its city or
+  name) and no other listing checked shares it. **47 low → medium** where the site appeared within a year of the
+  year we had (two independent sources a year apart), and **3 earlier years** (first-mention, low) where a place-named
+  site predates our year by 2+: Bexley 2025→2021, Westwood-Holmby 2009→2007, Eastern Orange County 2016→2010
+  (batches/website-age-01.json). Not automatable further: a domain can be the parent's (camps, CTeen, preschools on the
+  city Chabad's site), parked or a previous owner's (captures from 2001-02 for sites of 2010s houses), and a
+  registration date resets on re-registration (jportland.com 2017, archived 2013). 47 more "site 2+ years earlier"
+  cases left unchanged for that reason (list: run pick.py).
+- Now: high 1,179, medium 1,402, low 600, range 61, open 8, fallback 4 (all regions).
+
 ## ▶ Dec 8: Igros Kodesh (the Rebbe's letters) + veyadata mined for founding dates, pass 1 (LIVE)
 - Owner, Dec 8: wants **mass dating** of the hundreds still undated/weak, and wants work **pushed often** because
   usage limits cut sessions off mid-research (he can see a usage meter; Claude can't) — commit+push after every batch.
