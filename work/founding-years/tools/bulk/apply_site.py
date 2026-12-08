@@ -12,7 +12,7 @@ for x in json.load(open(src, encoding='utf-8')):
     for k in ('by', 'after'):
         e.pop(k, None)
     e.update(year=x['year'], how='stated', confidence=x['conf'], source=x['page_url'])
-    for k in ('date', 'hebrewYear'):
+    for k in ('date', 'hebrewYear', 'season'):
         if x.get(k): e[k] = x[k]
     was = f"Was {old[0]} {old[1]}." if old[0] else f"Was {old[1]} (no year)."
     e['note'] = (f"Its own site ({x['site']}, read through Firecrawl Dec 8, the quote checked on the page): '{x['quote']}'. "

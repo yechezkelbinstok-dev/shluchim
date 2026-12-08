@@ -1,0 +1,127 @@
+{
+ "594376": {
+  "name": "Chabad Kauai",
+  "city": "Kapa'a, HI",
+  "shetach": "hawaii",
+  "year": 2013,
+  "how": "stated",
+  "confidence": "high",
+  "source": "https://www.jewishkauai.org/templates/articlecco_cdo/aid/2274253/jewish/AboutUs.htm",
+  "note": "Its own site (jewishkauai.org, read through Firecrawl Dec 8, the quote checked on the page): 'The Kauai Jewish Center was established in 2013, to serve the Jewish community of Kauai. ... In 2013, along with their daughter Moussia, the Goldmans made the move to Kauai to fulfill this mission.'. HIGH (the center itself; before that the Goldmans came on visits from New York, which may be why its domain dates from 2007). Was 2007 low. Earlier note: Its own website, jewishkauai.org (its chabad.org record's site), registered 2007-11-12 (RDAP) and first archived 2007-12-24 (Internet Archive): dates within a year of 2007, the archived pages were not read (a capture can be a parked or blank page), so this is no evidence; LOW (owner, Dec 8: 'If both sources suck, it still sucks at the end of the day'; website-age pass). No founding report found. chabad.org's listing number (594376) is from about Nov 2007 (an article of 18 Nov 2007 is 596066); a kosher directory says 'Since 2010'. Rabbi Michoel Goldman led Chabad of Kaua'i by Oct 2010 (its first Torah scroll, CrownHeights.info). He commuted from New York 'for many years' before the family moved to Kauai full-time (ChabadInfo), about 2021 by Chabad.org's 'past five years' (2026). Its chabad.org listing went up on Nov 26 2007 (chabad.org's own record), so it existed by then. Fallback (owner, Nov 11: 'I guess they can be low but obviously it must be noted'): no source found for its start (the searches above), so the year is the one its chabad.org listing went up (2007-11-26), entered as LOW. Checked first on the 685 centers that have a high-confidence year and a listing made after July 2004: 71% were listed the same year they began, 79% within a year, 10% three or more years later.",
+  "people": [
+   {
+    "name": "Rabbi Michoel Goldman",
+    "role": "director",
+    "seen": "2010"
+   }
+  ]
+ },
+ "6676987": {
+  "name": "Wellsprings Recovery Community",
+  "city": "Northbrook, IL",
+  "shetach": "illinois",
+  "year": 2024,
+  "how": "stated",
+  "confidence": "high",
+  "source": "https://www.wellspringsrecovery.org/templates/articlecco_cdo/aid/6835966/jewish/About-Us.htm",
+  "note": "Its own site (wellspringsrecovery.org, read through Firecrawl Dec 8, the quote checked on the page): 'Rabbi Dov and Yaakovah Stein moved to Northbrook and founded Wellsprings Recovery Community in 2024.'. HIGH (the center itself). Was 2025 low. Earlier note: No start date found yet: Wellsprings Recovery Community (Rabbi Dov Stein; wellspringsrecovery.org), at Lubavitch Chabad of Northbrook's address, 2095 Landwehr Rd. Its chabad.org listing went up Jan 1 2025, so it existed by then. IRS exempt-organization record (EO Business Master File, Nov 2026): 'WELLSPRINGS RECOVERY COMMUNITY' (EIN 99-3358357), 2101 Valley Rd, Northbrook, ruling Feb 2025. A filing, entered as the year with low confidence (owner, Nov 10: 'Filing date is either low or medium confidence, but it's data and data is data'); a ruling can come years after the start.",
+  "people": [
+   {
+    "name": "Rabbi Dov Stein",
+    "role": "director"
+   }
+  ]
+ },
+ "118097": {
+  "name": "Beit Chabad Kfar Saba",
+  "city": "Kfar Saba",
+  "shetach": "israel",
+  "year": 1985,
+  "how": "stated",
+  "source": "https://www.chabadks.co.il/templates/articlecco_cdo/aid/634952/jewish/page.htm",
+  "confidence": "high",
+  "note": "Its own site (chabadks.co.il, read through Firecrawl Dec 8, the quote checked on the page): 'בית חב\"ד בכפר סבא נוסד בשנת 1985 על-ידי הרב אהרון קניבסקי שליחו של הרבי מליובאוויטש'. HIGH (the center itself, in a page of 2008; Merkos's record has 1987). Was 1987 low. Earlier note: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Beit Chabad Kfar Saba' gives 1987 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. LOW (Dec 7): its records also have an earlier couple of the same surname there, 'Aharon & Chana Kainevsky' (1985): this site's years are often when the present couple came rather than the start (checked on 934 centers with a sourced year: off by two years or more 9% where the founders still run it, 33% where a successor does), so this year may be the present couple's.",
+  "people": []
+ },
+ "119514": {
+  "name": "Beit Chana Schools",
+  "city": "Safed",
+  "shetach": "israel",
+  "year": 1977,
+  "how": "stated",
+  "source": "https://www.beitchana.org/about/",
+  "confidence": "high",
+  "note": "Its own site (beitchana.org, read through Firecrawl Dec 8, the quote checked on the page): 'בית חנה הוקם בשנת תשל\"ז בברכת הרבי מלך המשיח, במטרה להוות מסגרת חינוכית חב\"דית לבנות.'. HIGH (the school itself; the Education Ministry's record has 1978). Was 1978 low. Earlier note: Israel's Education Ministry open data (מאפייני מוסדות חינוך, school 270801 'בית חנה', צפת): founding year (שנת יסוד) 1978, in its records 2011-2015. Low: the ministry's year is close for ordinary schools we could check (Beit Rivka 1958 vs 1957, Beit Chana Jerusalem 1973 vs 1974, Ohr Malka 1999 vs 1998) but years late for yeshivas (Lod's Tomchei Tmimim 1978 vs 1948).",
+  "people": [],
+  "hebrewYear": 5737
+ },
+ "4094443": {
+  "name": "Chabad Carmei Gat",
+  "city": "Kiryat Gat",
+  "shetach": "israel",
+  "year": 2018,
+  "how": "stated",
+  "source": "https://chabadcarmeigat.org.il/",
+  "confidence": "high",
+  "note": "Its own site (chabadcarmeigat.org.il, read through Firecrawl Dec 8, the quote checked on the page): 'בית חב\"ד בכרמי גת נפתח עם האיכלוס הראשוני של השכונה בשנת תשע\"ח (2018) על-ידי הרב דובי ושיינדי הבלין.'. HIGH (the center itself, agreeing with Merkos's record). Was 2018 low. Earlier note: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad Carmei Gat' gives 2018 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. LOW (Dec 7): its records also have an earlier couple of the same surname there, 'Moshe & Chaya Baila Havlin' (1970): this site's years are often when the present couple came rather than the start (checked on 934 centers with a sourced year: off by two years or more 9% where the founders still run it, 33% where a successor does), so this year may be the present couple's.",
+  "people": [],
+  "hebrewYear": 5778
+ },
+ "3367025": {
+  "name": "Chabad of Eastern Orange County",
+  "city": "New Windsor, NY",
+  "shetach": "eastern-new-york",
+  "year": 2010,
+  "how": "stated",
+  "confidence": "high",
+  "source": "https://www.chabadeasternorange.com/3834173",
+  "note": "Its own site (chabadeasternorange.com, read through Firecrawl Dec 8, the quote checked on the page): 'Since it’s opening in 2010, Chabad of Eastern Orange County has become an all-service organization'. HIGH (the center itself (its domain was registered in June 2010)). Was 2016 low. Earlier note: Website check (Dec 8, Internet Archive pages read through Firecrawl): chabadeasternorange.com in Feb 2011 was a parked GoDaddy page, so the website says nothing about the start; the year stays. No founding year found yet (Nov 9: first pass only: CrownHeights.info and lubavitch.com searched by name and director; not dug into yet). Its chabad.org listing went up 2016-07-20, so it existed by then. Director: Shmuel Serebryanski. New York's register: CHABAD OF EASTERN ORANGE COUNTY INC., filed 2020-01-03, after its chabad.org listing (2016-07-20), so not the year (HANDOFF 4b). Fallback (owner, Nov 11: 'I guess they can be low but obviously it must be noted'): no source found for its start (the searches above), so the year is the one its chabad.org listing went up (2016-07-20), entered as LOW. Checked first on the 685 centers that have a high-confidence year and a listing made after July 2004: 71% were listed the same year they began, 79% within a year, 10% three or more years later.",
+  "people": []
+ },
+ "3560481": {
+  "name": "Habad Loubavitch Vincennes - S. Mande",
+  "city": "Vincennes",
+  "shetach": "france",
+  "year": 1995,
+  "how": "stated",
+  "source": "https://www.habad-vincennes.com/beth-habad-vincennes",
+  "confidence": "high",
+  "note": "Its own site (habad-vincennes.com, read through Firecrawl Dec 8, the quote checked on the page): 'le Rav Taieb ouvre le Beth Habad de Vincennes en 1995 qui ne cesse de grandir années après années.'. HIGH (the center itself, agreeing with Merkos's record). Was 1995 low. Earlier note: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Habad Loubavitch Vincennes - S. Mande' gives 1995 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. LOW (Dec 7): its records also have an earlier couple of the same surname there, 'Yosef & Rachel Taieb' (1991): this site's years are often when the present couple came rather than the start (checked on 934 centers with a sourced year: off by two years or more 9% where the founders still run it, 33% where a successor does), so this year may be the present couple's.",
+  "people": []
+ },
+ "383051": {
+  "name": "Beth Loubavitch de Villiers sur Marne",
+  "city": "Villiers-sur-Marne",
+  "shetach": "france",
+  "year": 2000,
+  "how": "stated",
+  "source": "https://www.loubavitch-villiers.com/templates/articlecco_cdo/aid/504337/jewish/Qui-sommes-nous.htm",
+  "confidence": "high",
+  "note": "Its own site (loubavitch-villiers.com, read through Firecrawl Dec 8, the quote checked on the page): 'Le Beth Loubavitch de Villiers sur Marne fût créé par le Rav Mendel Mergui et son épouse 'Hanna qui se sont installés sur la commune en septembre 2000, peu après leur mariage. ... 2000 : Installation dans la commune avec l’ouverture des premiers cours de Torah.'. HIGH (the center itself, agreeing with Merkos's record). Was 2000 low. Earlier note: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Beth Loubavitch de Villiers sur Marne' gives 2000 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. LOW (Dec 7): its records also have an earlier couple of the same surname there, 'Yossef & Elisheva Mergui' (1975): this site's years are often when the present couple came rather than the start (checked on 934 centers with a sourced year: off by two years or more 9% where the founders still run it, 33% where a successor does), so this year may be the present couple's.",
+  "people": [],
+  "date": "2000-09"
+ },
+ "1926138": {
+  "name": "Chabad Lubavitch St. Jean Cap Ferrat",
+  "city": "St. Jean Cap Ferrat",
+  "shetach": "france",
+  "year": 2011,
+  "how": "stated",
+  "source": "https://www.chabadcapferrat.com/templates/articlecco_cdo/aid/2184044/jewish/About-Us.htm",
+  "confidence": "high",
+  "note": "Its own site (chabadcapferrat.com, read through Firecrawl Dec 8, the quote checked on the page): 'Chabad Lubavitch Center of St. Jean Cap Ferrat located on the French Riviera, opened its doors in the summer of 2011.'. HIGH (the center itself, in a page of 2013; Merkos's record has 2012). Was 2012 low. Earlier note: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad Lubavitch St. Jean Cap Ferrat' gives 2012 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. LOW (Dec 7): its records also have an earlier couple of the same surname there, 'Yosef Yitzchok & Faige Hecht' (1987): this site's years are often when the present couple came rather than the start (checked on 934 centers with a sourced year: off by two years or more 9% where the founders still run it, 33% where a successor does), so this year may be the present couple's.",
+  "people": [],
+  "season": "summer"
+ },
+ "757552": {
+  "name": "Beth Loubavitch Chatou",
+  "city": "Chatou",
+  "shetach": "france",
+  "year": 2008,
+  "how": "stated",
+  "source": "https://loubavitchchatou.fr/",
+  "confidence": "high",
+  "note": "Its own site (loubavitchchatou.fr, read through Firecrawl Dec 8, the quote checked on the page): 'Historique de la Communauté: 2008 Arrivée à Chatou (Rabbin Haïm Chelly et son épouse Esther); 2010 Création locale : association Beth Loubavitch Chatou'. HIGH (the center itself, agreeing with Merkos's record). Was 2008 low. Earlier note: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Beth Loubavitch Chatou' gives 2008 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. LOW (Dec 7): its records also have an earlier couple of the same surname there, 'Avraham & Hava Chelly' (1980): this site's years are often when the present couple came rather than the start (checked on 934 centers with a sourced year: off by two years or more 9% where the founders still run it, 33% where a successor does), so this year may be the present couple's.",
+  "people": []
+ }
+}
