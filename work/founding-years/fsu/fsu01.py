@@ -201,4 +201,15 @@ B = dict([
 for i, d in B.items():
     if 'people' not in d and i in FY and FY[i].get('people'):
         d['people'] = FY[i]['people']
+# owner, Dec 8: earlier eras don't set the year (the wording above was written before he answered)
+R = ("Owner, Dec 8: earlier eras like this were separate periods, not necessarily continuous to today, like the shadarim "
+     "(shluchei derabanan) sent to places in Ukraine; so they don't set the year.")
+REPS = {"Whether Soviet-era Chassidim like him set a year is a question for the owner; not used for now.": R,
+        "Whether that Soviet-era community sets the year is a question for the owner; not used for now.": R,
+        "Whether pre-Soviet emissaries set the year is a question for the owner. Not dated for now.": R + " Not dated for now.",
+        "Ours stays 1987 (Merkos) until the owner says whether pre-war emissaries set the year.": "Ours stays 1987 (Merkos). " + R,
+        "Not used; question for the owner.": "Not used. " + R}
+for d in B.values():
+    for x, y in REPS.items():
+        d['note'] = d['note'].replace(x, y)
 print(json.dumps(B, indent=1, ensure_ascii=False))
