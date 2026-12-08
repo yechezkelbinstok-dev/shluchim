@@ -30291,8 +30291,17 @@
    "how": "directory",
    "confidence": "medium",
    "source": "https://data.ny.gov/resource/n9v6-gdp6.json?dos_id=41501",
-   "note": "The Ocean Parkway branch of Tomchei Tmimim (Chabadpedia): a building was first planned on Maple Street, Crown Heights (cornerstone 1963; JTA, 10 June 1963: ground broken for a $2,000,000 complex for the United Lubavitcher Yeshivoth's new headquarters), but 'the deteriorating condition of the Crown Heights neighborhood led to the abandonment of this plan' and it was built on Ocean Parkway instead. No year found for the move; its listing is in the first online directory (2004). New York Department of State record (data.ny.gov, 'Active Corporations: Beginning 1800'): 'UNITED LUBAVITCHER YESHIVOTH, INC.' (DOS ID 41501), domestic not-for-profit corporation, New York County, first filed July 24 1940. A state filing, entered as the year with medium confidence (owner, Nov 10: 'Filing date is either low or medium confidence, but it's data and data is data').",
-   "people": []
+   "note": "The Ocean Parkway branch of Tomchei Tmimim (Chabadpedia): a building was first planned on Maple Street, Crown Heights (cornerstone 1963; JTA, 10 June 1963: ground broken for a $2,000,000 complex for the United Lubavitcher Yeshivoth's new headquarters), but 'the deteriorating condition of the Crown Heights neighborhood led to the abandonment of this plan' and it was built on Ocean Parkway instead. No year found for the move; its listing is in the first online directory (2004). New York Department of State record (data.ny.gov, 'Active Corporations: Beginning 1800'): 'UNITED LUBAVITCHER YESHIVOTH, INC.' (DOS ID 41501), domestic not-for-profit corporation, New York County, first filed July 24 1940. A state filing, entered as the year with medium confidence (owner, Nov 10: 'Filing date is either low or medium confidence, but it's data and data is data'). The move (Dec 8): from Bedford and Dean (19 Grant Square) to Ocean Parkway in September 1970 (COLlive, 4 Aug 2023: 'until 1970, this was Tomchei Tmimim'; read through Firecrawl, the quote checked on the page). See 'earlier'.",
+   "people": [],
+   "earlier": [
+    {
+     "where": "Corner of Bedford Avenue and Dean Street (19 Grant Square), Brooklyn: 'Bedford and Dean'",
+     "from": 1940,
+     "until": 1970,
+     "source": "https://collive.com/yeshiva-directors-visit-bedford-and-dean-hope-eventual-move/",
+     "note": "COLlive, 4 Aug 2023 (read Dec 8 through Firecrawl, the quote checked on the page): Rabbi Moshe Meir Gluckowsky recalls 'the time when the Yeshiva resided at 19 Grant Square, off of Bedford Avenue', 'fondly called \"Bedford and Dean\"', the last class there before 'they moved to Ocean Parkway in September of that year'; 'until 1970, this was Tomchei Tmimim'. Chabadpedia (Tomchei Temimim Ocean Parkway): the Bedford and Dean building was used 'in its first years' together with 770"
+    }
+   ]
   },
   "117689": {
    "name": "Melville & Huntington Chabad Center",
@@ -41181,7 +41190,7 @@
    "how": "stated",
    "confidence": "high",
    "source": "https://chabadpedia.com/index.php/Central_Yeshivas_Tomchei_Tmimim_-_770",
-   "note": "Chabadpedia: 'The first Tomchei Temimim yeshiva in the United States was founded on 9 Adar II 1940, the day the Previous Lubavitcher Rebbe arrived in America'; 'In Cheshvan 1941, the yeshiva moved to its new building - 770 Eastern Parkway.' (Founded in Lubavitch in 1897.) (Crown Heights, owner Nov 10: do the 12 real mosdos; the year it began in America, not in Europe or Eretz Yisroel.) veyadata.org (וידעת, built on the Frierdiker Rebbe's Igros Kodesh and Sefer HaSichos): founding meeting 9 Adar II 5700, opened on Shushan Purim 5700 (or 10 Adar II; the sources differ).",
+   "note": "Chabadpedia: 'The first Tomchei Temimim yeshiva in the United States was founded on 9 Adar II 1940, the day the Previous Lubavitcher Rebbe arrived in America'; 'In Cheshvan 1941, the yeshiva moved to its new building - 770 Eastern Parkway.' (Founded in Lubavitch in 1897.) (Crown Heights, owner Nov 10: do the 12 real mosdos; the year it began in America, not in Europe or Eretz Yisroel.) veyadata.org (וידעת, built on the Frierdiker Rebbe's Igros Kodesh and Sefer HaSichos): founding meeting 9 Adar II 5700, opened on Shushan Purim 5700 (or 10 Adar II; the sources differ). Moves (Dec 8, owner: 'tomchei tmimim used to be on Bedford and dean'): for about nine months of 1940 in a Brooklyn Chabad synagogue, then 770 Eastern Parkway from Cheshvan 5701; the building at Bedford and Dean (19 Grant Square) was used too from the first years until 1970 (Chabadpedia; CrownHeights.info 2015; COLlive 2023). In Adar 5732 (1972) part of the students moved to the Chovevei Torah building, back at 770 in 5753 (1993) (Chabadpedia). See 'earlier'.",
    "people": [
     {
      "name": "the Previous Lubavitcher Rebbe",
@@ -41192,7 +41201,23 @@
    ],
    "hebrewYear": 5700,
    "hebrewDate": "ט' אדר ב' ת\"ש",
-   "date": "1940-03-19"
+   "date": "1940-03-19",
+   "earlier": [
+    {
+     "where": "One of the Chabad synagogues in Brooklyn (not named)",
+     "from": 1940,
+     "until": 1940,
+     "source": "https://chabadpedia.com/Tomchei_Temimim_Central_-_770",
+     "note": "'For about nine months, classes were held in one of the Chabad synagogues in Brooklyn. In Cheshvan 5701 (1940), the yeshivah moved to its new building, 770 Eastern Parkway.' (Chabadpedia)"
+    },
+    {
+     "where": "Corner of Bedford Avenue and Dean Street (19 Grant Square), Brooklyn: 'Bedford and Dean'",
+     "from": 1940,
+     "until": 1970,
+     "source": "https://collive.com/yeshiva-directors-visit-bedford-and-dean-hope-eventual-move/",
+     "note": "used with 770's first floor in the first years (Chabadpedia, Tomchei Temimim Ocean Parkway: 'In its first years, the yeshivah used both the first floor of the 770 Eastern Parkway building ... and the building at the corner of Bedford and Dean Streets'); CrownHeights.info, 30 Apr 2015: 'the original building of Lubavitcher Yeshiva in the U.S., located on the corner of Bedford and Dean'; COLlive, 4 Aug 2023: 'until 1970, this was Tomchei Tmimim', then the move to Ocean Parkway (119714)"
+    }
+   ]
   },
   "117667": {
    "name": "Associated Beth Rivkah Schools",
@@ -41953,7 +41978,7 @@
    "hebrewYear": 5760,
    "how": "stated",
    "source": "https://collive.com/guatemala-marks-10-years/",
-   "note": "Chabadpedia (Shalom Pelman's page): 'בשנת תש\"ס יצא יחד עם אשתו יעל לפעול בשליחות הרבי בגואטמלה, וייסד את בית חב\"ד בגואטמלה סיטי' (in 5760, Sept 1999 to Sept 2000, he and his wife Yael went on the Rebbe's shlichus to Guatemala and founded the Chabad House in Guatemala City), citing COLlive's 'Guatemala Marks 10 Years': a June 2010 celebration 'marked 10 years since Chabad-Lubavitch sent a Shluchim couple to the Central American country' (COLlive, 2 June 2010). Medium: both rest on the same report. lubavitch.com's directory, June 2012: '14 Calle 15-26 Zona 13'; today 9 Calle 14-64, Zona 13.",
+   "note": "Chabadpedia (Shalom Pelman's page): 'בשנת תש\"ס יצא יחד עם אשתו יעל לפעול בשליחות הרבי בגואטמלה, וייסד את בית חב\"ד בגואטמלה סיטי' (in 5760, Sept 1999 to Sept 2000, he and his wife Yael went on the Rebbe's shlichus to Guatemala and founded the Chabad House in Guatemala City), citing COLlive's 'Guatemala Marks 10 Years': a June 2010 celebration 'marked 10 years since Chabad-Lubavitch sent a Shluchim couple to the Central American country' (COLlive, 2 June 2010). Medium: both rest on the same report. lubavitch.com's directory, June 2012: '14 Calle 15-26 Zona 13'; today 9 Calle 14-64, Zona 13. Kinus 5787 roll call: The Kinus HaShluchim roll call of Nov 2026 (5787), as the AI transcript of the video gives it (data/sources/kinus-5787-roll-call.json; unchecked against the video): Guatemala, established 2000, 2 shliachim. The same year.",
    "confidence": "medium",
    "earlier": [
     {
@@ -42007,7 +42032,7 @@
    "year": 2012,
    "how": "stated",
    "source": "https://chabadnicaragua.com/about/",
-   "note": "Its own site: 'נוסד על ידי הרב דוד עטר והרבנית חני עטר בשנת 2012' (founded by Rabbi David Atar and Rebbetzin Chani Atar in 2012; chabadnicaragua.com/about). Agreeing: 'Until six and a half years ago, the place lacked a Chabad presence' (Beis Moshiach via ChabadInfo, 17 July 2018, https://chabadinfo.com/magazine/shliach-shares-nicaragua-dangers/, when the Attars had to close and leave in the unrest). The Atars ran it in April 2015 (Tico Times, https://ticotimes.net/?p=61583, a corner building near the beach); Nicaragua's first mikvah 2016. Its chabad.org listing was remade in mid-2022.",
+   "note": "Its own site: 'נוסד על ידי הרב דוד עטר והרבנית חני עטר בשנת 2012' (founded by Rabbi David Atar and Rebbetzin Chani Atar in 2012; chabadnicaragua.com/about). Agreeing: 'Until six and a half years ago, the place lacked a Chabad presence' (Beis Moshiach via ChabadInfo, 17 July 2018, https://chabadinfo.com/magazine/shliach-shares-nicaragua-dangers/, when the Attars had to close and leave in the unrest). The Atars ran it in April 2015 (Tico Times, https://ticotimes.net/?p=61583, a corner building near the beach); Nicaragua's first mikvah 2016. Its chabad.org listing was remade in mid-2022. Kinus 5787 roll call: The Kinus HaShluchim roll call of Nov 2026 (5787), as the AI transcript of the video gives it (data/sources/kinus-5787-roll-call.json; unchecked against the video): Nicaragua, established 2012, 1 shliach. The same year.",
    "confidence": "high",
    "people": [
     {
@@ -42361,7 +42386,7 @@
    "hebrewYear": 5746,
    "how": "stated",
    "source": "https://collive.com/how-chabad-shluchim-endured-war-in-panama/",
-   "note": "'In 5746, the Ashkenazi Jewish community in Panama City (affiliated with the Beth E-l synagogue) sent a request to the Rebbe's office ... that they were looking for a new Rav'; Rabbi Hodakov sent Rabbi Zushe Wilhelm 'not only as a Rav of the community but also as the Shliach of the Rebbe'; he opened a Gan Israel day camp on arriving, made the shul Orthodox with a mechitzah, and 'The Wilhelms spent three successful years' until the 1988 crisis (COLlive, 14 Mar 2022, from Mrs. Wilhelm and her children). 'Thirty-five years ago, Rabbi Zushe Wilhelm a'h went on shlichus to Panama and was active in the Beit El shul' (ChabadInfo, 19 Dec 2022). High (raised Nov 15): the founders' family's own account gives the Hebrew year, 5746 (Oct 1985 to Sept 1986), which is the year on the map (owner, Nov 15: log the Hebrew year where the source gives it, not an English range); it had been medium only for the English year. Then Rabbi Aron (Ari) Laine, head shliach and Chief Ashkenazi Rabbi: 'In 1994, I made my way to Panama, where the Ashkenazi community was on the lookout for a rabbi' (interview, March 2025, https://blogs.timesofisrael.com/exploring-the-jewish-community-in-panama-an-interview-with-rabbi-aaron-laine/). Beth El's community dates from 1944; its Paitilla campus is from 2014, before that Obarrio.",
+   "note": "'In 5746, the Ashkenazi Jewish community in Panama City (affiliated with the Beth E-l synagogue) sent a request to the Rebbe's office ... that they were looking for a new Rav'; Rabbi Hodakov sent Rabbi Zushe Wilhelm 'not only as a Rav of the community but also as the Shliach of the Rebbe'; he opened a Gan Israel day camp on arriving, made the shul Orthodox with a mechitzah, and 'The Wilhelms spent three successful years' until the 1988 crisis (COLlive, 14 Mar 2022, from Mrs. Wilhelm and her children). 'Thirty-five years ago, Rabbi Zushe Wilhelm a'h went on shlichus to Panama and was active in the Beit El shul' (ChabadInfo, 19 Dec 2022). High (raised Nov 15): the founders' family's own account gives the Hebrew year, 5746 (Oct 1985 to Sept 1986), which is the year on the map (owner, Nov 15: log the Hebrew year where the source gives it, not an English range); it had been medium only for the English year. Then Rabbi Aron (Ari) Laine, head shliach and Chief Ashkenazi Rabbi: 'In 1994, I made my way to Panama, where the Ashkenazi community was on the lookout for a rabbi' (interview, March 2025, https://blogs.timesofisrael.com/exploring-the-jewish-community-in-panama-an-interview-with-rabbi-aaron-laine/). Beth El's community dates from 1944; its Paitilla campus is from 2014, before that Obarrio. Kinus 5787 roll call: The Kinus HaShluchim roll call of Nov 2026 (5787), as the AI transcript of the video gives it (data/sources/kinus-5787-roll-call.json; unchecked against the video): Panama, established 1994, 18 shliachim. Ours is 1986, from COLlive. Not changed.",
    "confidence": "high",
    "earlier": [
     {
@@ -42564,7 +42589,7 @@
    "date": "1975-05",
    "how": "news",
    "source": "https://www.jta.org/archive/new-lubavitcher-division-in-venezuela",
-   "note": "'Merkos L'inyonei Chinuch, the educational arm of the Lubavitch movement, has announced the opening of its new regional office in Caracas, Venezuela', the third in South America after Buenos Aires and Sao Paulo, headed by Rabbi Moshe Perman, 26, born in Israel, assisted by his wife Chaya, formerly of Toronto (JTA, 22 May 1975). lubavitch.com's directory, June 2012: Avenue J Washington, Qta Lore No. 8, San Bernardino (as today). Chabadpedia (Moshe Perman's page): 'ובשנת תשל\"ה יצא בהוראת הרבי לשליחות הרבי לוונצואלה' (in 5735 he went on the Rebbe's shlichus to Venezuela); he first opened Camp Gan Israel Caracas, the country's first Jewish summer camp, and later the Or Chabad schools; in 5737 he founded Yeshivas Tomchei Tmimim Venezuela. His sons-in-law Rabbi Yehoshua Rosenblum and Rabbi Yosef Chaim Slavin are shluchim in Caracas.",
+   "note": "'Merkos L'inyonei Chinuch, the educational arm of the Lubavitch movement, has announced the opening of its new regional office in Caracas, Venezuela', the third in South America after Buenos Aires and Sao Paulo, headed by Rabbi Moshe Perman, 26, born in Israel, assisted by his wife Chaya, formerly of Toronto (JTA, 22 May 1975). lubavitch.com's directory, June 2012: Avenue J Washington, Qta Lore No. 8, San Bernardino (as today). Chabadpedia (Moshe Perman's page): 'ובשנת תשל\"ה יצא בהוראת הרבי לשליחות הרבי לוונצואלה' (in 5735 he went on the Rebbe's shlichus to Venezuela); he first opened Camp Gan Israel Caracas, the country's first Jewish summer camp, and later the Or Chabad schools; in 5737 he founded Yeshivas Tomchei Tmimim Venezuela. His sons-in-law Rabbi Yehoshua Rosenblum and Rabbi Yosef Chaim Slavin are shluchim in Caracas. Kinus 5787 roll call: The Kinus HaShluchim roll call of Nov 2026 (5787), as the AI transcript of the video gives it (data/sources/kinus-5787-roll-call.json; unchecked against the video): Venezuela, established 1976, 6 shliachim. Ours is 1975, from a JTA report of the time. Not changed.",
    "confidence": "high",
    "people": [
     {
@@ -42817,7 +42842,7 @@
    "year": 1985,
    "how": "stated",
    "source": "https://www.lubavitch.com/uruguay-looking-back-moving-forward/",
-   "note": "'Shemtov, who has been in Montevideo since 1985, came at the behest of the local community' as a rabbinical student; 'When the 23-year-old married later that year, the Rebbe sent him back with his new wife as his permanent representatives to Uruguay' (lubavitch.com, 1 May 2016). Rochi Shemtov had called Montevideo home for 21 years in 2006 (CrownHeights.info). Today Guayaquí 3193. Also A Chassidisher Derher (Cheshvan 5785, 'Pinpoints – Uruguay', https://derher.org/wp-content/uploads/5785-2-10.pdf): 'on 7 Adar 5745, Rabbi and Mrs. Shemtov set out to establish the first permanent presence of Chabad in Uruguay' (28 Feb 1985).",
+   "note": "'Shemtov, who has been in Montevideo since 1985, came at the behest of the local community' as a rabbinical student; 'When the 23-year-old married later that year, the Rebbe sent him back with his new wife as his permanent representatives to Uruguay' (lubavitch.com, 1 May 2016). Rochi Shemtov had called Montevideo home for 21 years in 2006 (CrownHeights.info). Today Guayaquí 3193. Also A Chassidisher Derher (Cheshvan 5785, 'Pinpoints – Uruguay', https://derher.org/wp-content/uploads/5785-2-10.pdf): 'on 7 Adar 5745, Rabbi and Mrs. Shemtov set out to establish the first permanent presence of Chabad in Uruguay' (28 Feb 1985). Kinus 5787 roll call: The Kinus HaShluchim roll call of Nov 2026 (5787), as the AI transcript of the video gives it (data/sources/kinus-5787-roll-call.json; unchecked against the video): Uruguay, established 1985, 2 shliachim. The same year.",
    "confidence": "high",
    "people": [
     {
@@ -44503,7 +44528,7 @@
    "season": "summer",
    "how": "news",
    "source": "https://crownheights.info/chabad-news/965257/slovenia-becomes-the-latest-country-with-permanent-chabad-presence/",
-   "note": "Rabbi Yossi and Rochele Krinsky visited Slovenia over the summer of 2026 and held their first event, a barbecue in Ljubljana ('they expected about 15 people. Instead, some 60 showed up'), then Rosh Hashanah programs (5787); announced as Slovenia's first resident shluchim at the Kinus Hashluchim banquet on 8 Nov 2026 (Chabad.org on CrownHeights.info, 9 Nov 2026; COLlive and ChabadInfo the same day), 'preparing to relocate' under Merkos. Before them Rabbi Ariel Haddad of Chabad of Trieste served Slovenia from Italy. The year is their first activity there (summer 2026, 5786).",
+   "note": "Rabbi Yossi and Rochele Krinsky visited Slovenia over the summer of 2026 and held their first event, a barbecue in Ljubljana ('they expected about 15 people. Instead, some 60 showed up'), then Rosh Hashanah programs (5787); announced as Slovenia's first resident shluchim at the Kinus Hashluchim banquet on 8 Nov 2026 (Chabad.org on CrownHeights.info, 9 Nov 2026; COLlive and ChabadInfo the same day), 'preparing to relocate' under Merkos. Before them Rabbi Ariel Haddad of Chabad of Trieste served Slovenia from Italy. The year is their first activity there (summer 2026, 5786). Kinus 5787 roll call: The Kinus HaShluchim roll call of Nov 2026 (5787), as the AI transcript of the video gives it (data/sources/kinus-5787-roll-call.json; unchecked against the video): Slovenia, established 2003, 1 shliach. Ours is 2026, the first resident shluchim in Ljubljana; the roll call's 2003 may count Slovenia's earlier coverage from Trieste (Chabad of Trieste and Slovenjia, 118457, 1991). Not changed.",
    "confidence": "high",
    "people": [
     {
@@ -45940,7 +45965,7 @@
    "how": "stated",
    "source": "https://derher.org/wp-content/uploads/61-Tishrei-5778-05.pdf",
    "confidence": "high",
-   "note": "A Chassidisher Derher (Tishrei 5778, 'The Building of an Empire – Chabad’s revolution in Morocco', https://derher.org/wp-content/uploads/61-Tishrei-5778-05.pdf): of the Rebbe's shluchim to Morocco, 'The first one was Rabbi Matusof, who arrived in the beginning of 5711' (autumn 1950). Agrees with therebbesimpact.com (1950). Before: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad Lubavitch au Maroc' gives 1950 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "note": "A Chassidisher Derher (Tishrei 5778, 'The Building of an Empire – Chabad’s revolution in Morocco', https://derher.org/wp-content/uploads/61-Tishrei-5778-05.pdf): of the Rebbe's shluchim to Morocco, 'The first one was Rabbi Matusof, who arrived in the beginning of 5711' (autumn 1950). Agrees with therebbesimpact.com (1950). Before: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad Lubavitch au Maroc' gives 1950 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. Kinus 5787 roll call: The Kinus HaShluchim roll call of Nov 2026 (5787), as the AI transcript of the video gives it (data/sources/kinus-5787-roll-call.json; unchecked against the video): Morocco, established 1950, 4 shliachim. The same year.",
    "people": [
     {
      "name": "Rabbi Shlomo Matusof",
@@ -46312,7 +46337,7 @@
    "how": "list",
    "source": "https://therebbesimpact.com/",
    "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad Lyubavitsh of Romania' gives 1999 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad Lyubavitsh of Romania' gives 1999 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. Kinus 5787 roll call: The Kinus HaShluchim roll call of Nov 2026 (5787), as the AI transcript of the video gives it (data/sources/kinus-5787-roll-call.json; unchecked against the video): Romania, established 1999, 3 shliachim. The same year.",
    "people": []
   },
   "118417": {
@@ -46502,7 +46527,7 @@
    "how": "list",
    "source": "https://therebbesimpact.com/",
    "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad Lubavitch of Portugal' gives 2010 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad Lubavitch of Portugal' gives 2010 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. Kinus 5787 roll call: The Kinus HaShluchim roll call of Nov 2026 (5787), as the AI transcript of the video gives it (data/sources/kinus-5787-roll-call.json; unchecked against the video): Portugal, established 2010, 4 shliachim. The same year.",
    "people": []
   },
   "1475180": {
@@ -47066,7 +47091,7 @@
    "how": "stated",
    "source": "https://derher.org/wp-content/uploads/80-nissan-5779-rabbi-mordechai-avtzon-on-his-shlichus-to-hong-kong.pdf",
    "confidence": "high",
-   "note": "A Chassidisher Derher (Nissan 5779, 'Rabbi Mordechai Avtzon – Hong Kong, China', https://derher.org/wp-content/uploads/80-nissan-5779-rabbi-mordechai-avtzon-on-his-shlichus-to-hong-kong.pdf): 'On Rosh Chodesh Elul that year (5746), we started \"Chabad of Hong Kong\" in a 100 square foot room at the Hilton Hotel' (the Avtzons had served in Hong Kong from 5745, within the community; the Rebbe then told them Chabad would open on its own). Agrees with therebbesimpact.com (1986). Before: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad of Hong Kong' gives 1986 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "note": "A Chassidisher Derher (Nissan 5779, 'Rabbi Mordechai Avtzon – Hong Kong, China', https://derher.org/wp-content/uploads/80-nissan-5779-rabbi-mordechai-avtzon-on-his-shlichus-to-hong-kong.pdf): 'On Rosh Chodesh Elul that year (5746), we started \"Chabad of Hong Kong\" in a 100 square foot room at the Hilton Hotel' (the Avtzons had served in Hong Kong from 5745, within the community; the Rebbe then told them Chabad would open on its own). Agrees with therebbesimpact.com (1986). Before: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad of Hong Kong' gives 1986 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. Kinus 5787 roll call: The Kinus HaShluchim roll call of Nov 2026 (5787), as the AI transcript of the video gives it (data/sources/kinus-5787-roll-call.json; unchecked against the video): China, established 1986, 17 shliachim. The same year.",
    "people": [
     {
      "name": "Rabbi Mordechai Avtzon",
@@ -47097,7 +47122,7 @@
    "how": "list",
    "source": "https://therebbesimpact.com/",
    "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Merkos L'inyonei Chinuch - 770' gives 1959 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Merkos L'inyonei Chinuch - 770' gives 1959 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. Kinus 5787 roll call: The Kinus HaShluchim roll call of Nov 2026 (5787), as the AI transcript of the video gives it (data/sources/kinus-5787-roll-call.json; unchecked against the video): Italy, established 1958, 46 shliachim. Ours is 1959 (Merkos's record). Not changed.",
    "people": []
   },
   "117863": {
@@ -47141,7 +47166,7 @@
    "how": "list",
    "source": "https://therebbesimpact.com/",
    "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad Lubavitch Sweden' gives 1991 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad Lubavitch Sweden' gives 1991 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. Kinus 5787 roll call: The Kinus HaShluchim roll call of Nov 2026 (5787), as the AI transcript of the video gives it (data/sources/kinus-5787-roll-call.json; unchecked against the video): Sweden, established 1991, 4 shliachim. The same year.",
    "people": []
   },
   "117876": {
@@ -47152,7 +47177,7 @@
    "how": "list",
    "source": "https://therebbesimpact.com/",
    "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Institutions Habad Geneve' gives 1989 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Institutions Habad Geneve' gives 1989 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. Kinus 5787 roll call: The Kinus HaShluchim roll call of Nov 2026 (5787), as the AI transcript of the video gives it (data/sources/kinus-5787-roll-call.json; unchecked against the video): Switzerland, established 1982, 11 shliachim. Ours is 1989 (Merkos's record), the earliest Swiss year we have. Not changed.",
    "people": []
   },
   "117877": {
@@ -47196,7 +47221,7 @@
    "how": "list",
    "source": "https://therebbesimpact.com/",
    "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad Lubavitch Community of Latvia' gives 1992 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad Lubavitch Community of Latvia' gives 1992 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. Kinus 5787 roll call: The Kinus HaShluchim roll call of Nov 2026 (5787), as the AI transcript of the video gives it (data/sources/kinus-5787-roll-call.json; unchecked against the video): Latvia, established 1992, 4 shliachim. The same year.",
    "people": []
   },
   "117925": {
@@ -47295,7 +47320,7 @@
    "how": "stated",
    "source": "http://web.archive.org/web/20161003130136/http://shturem.net:80/index.php?section=news&id=89629",
    "confidence": "high",
-   "note": "Shturem's weekly 'ספר השלוחים און-ליין' (2016, the shluchim's own answers; archived copy, data/sources/shturem-sefer-hashluchim.json), profile of Rabbi Baruch Myers (ברטיסלבה - סלובקיה): 'מתי יצאתם לשליחות? בשנת תשנ\"ג'. Before: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad of Slovakia' gives 1993 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "note": "Shturem's weekly 'ספר השלוחים און-ליין' (2016, the shluchim's own answers; archived copy, data/sources/shturem-sefer-hashluchim.json), profile of Rabbi Baruch Myers (ברטיסלבה - סלובקיה): 'מתי יצאתם לשליחות? בשנת תשנ\"ג'. Before: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad of Slovakia' gives 1993 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. Kinus 5787 roll call: The Kinus HaShluchim roll call of Nov 2026 (5787), as the AI transcript of the video gives it (data/sources/kinus-5787-roll-call.json; unchecked against the video): Slovakia, established 1993, 3 shliachim. The same year.",
    "people": [
     {
      "name": "Rabbi Baruch Myers",
@@ -47313,7 +47338,7 @@
    "how": "list",
    "source": "https://therebbesimpact.com/",
    "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad Lubavitch of Lithuania' gives 1994 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad Lubavitch of Lithuania' gives 1994 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. Kinus 5787 roll call: The Kinus HaShluchim roll call of Nov 2026 (5787), as the AI transcript of the video gives it (data/sources/kinus-5787-roll-call.json; unchecked against the video): Lithuania, established 1994, 4 shliachim. The same year.",
    "people": []
   },
   "117981": {
@@ -47335,7 +47360,7 @@
    "how": "list",
    "source": "https://therebbesimpact.com/",
    "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad-Lubavitch Representatives in Singapore (operating under the auspices of the Jewish Welfare Board)' gives 1995 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad-Lubavitch Representatives in Singapore (operating under the auspices of the Jewish Welfare Board)' gives 1995 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. Kinus 5787 roll call: The Kinus HaShluchim roll call of Nov 2026 (5787), as the AI transcript of the video gives it (data/sources/kinus-5787-roll-call.json; unchecked against the video): Singapore, established 1994, 2 shliachim. Ours is 1995 (Merkos's record); this is Singapore's one listing. Not changed.",
    "people": []
   },
   "118007": {
@@ -48356,7 +48381,7 @@
    "how": "list",
    "source": "https://therebbesimpact.com/",
    "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad of Denmark' gives 1996 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad of Denmark' gives 1996 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. Kinus 5787 roll call: The Kinus HaShluchim roll call of Nov 2026 (5787), as the AI transcript of the video gives it (data/sources/kinus-5787-roll-call.json; unchecked against the video): Denmark, established 1996, 2 shliachim. The same year.",
    "people": []
   },
   "118231": {
@@ -48772,7 +48797,7 @@
    "how": "list",
    "source": "https://therebbesimpact.com/",
    "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Shliach / Emissary' record (the director and his wife) 'Zalman S. & Rivkah Lent' gives 2000 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Shliach / Emissary' record (the director and his wife) 'Zalman S. & Rivkah Lent' gives 2000 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. Kinus 5787 roll call: The Kinus HaShluchim roll call of Nov 2026 (5787), as the AI transcript of the video gives it (data/sources/kinus-5787-roll-call.json; unchecked against the video): Ireland, established 2000, 1 shliach. The same year.",
    "people": []
   },
   "118403": {
@@ -48805,7 +48830,7 @@
    "how": "stated",
    "source": "http://web.archive.org/web/20161121203056/http://www.shturem.net:80/index.php?section=news&id=90984",
    "confidence": "high",
-   "note": "Shturem's weekly 'ספר השלוחים און-ליין' (2016, the shluchim's own answers; archived copy, data/sources/shturem-sefer-hashluchim.json), profile of Rabbi Nechemya Wilhelm (בנגקוק - תאילנד): 'מתי יצאתם לשליחות? ח\"י אלול תשנ\"ה - בדיוק לפני 21 שנים'. Before: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad of Bangkok - Ohr Menachem' gives 1994 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "note": "Shturem's weekly 'ספר השלוחים און-ליין' (2016, the shluchim's own answers; archived copy, data/sources/shturem-sefer-hashluchim.json), profile of Rabbi Nechemya Wilhelm (בנגקוק - תאילנד): 'מתי יצאתם לשליחות? ח\"י אלול תשנ\"ה - בדיוק לפני 21 שנים'. Before: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad of Bangkok - Ohr Menachem' gives 1994 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. Kinus 5787 roll call: The Kinus HaShluchim roll call of Nov 2026 (5787), as the AI transcript of the video gives it (data/sources/kinus-5787-roll-call.json; unchecked against the video): Thailand, established 1993, 14 shliachim. Ours is 1995, Rabbi Nechemya Wilhelm's own answer (18 Elul 5755), the earliest Thai year we have; the roll call's 1993 may count someone before him. Not changed.",
    "people": [
     {
      "name": "Rabbi Nechemya Wilhelm",
@@ -49117,7 +49142,7 @@
    "how": "list",
    "source": "https://therebbesimpact.com/",
    "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad House of Kathmandu' gives 2000 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad House of Kathmandu' gives 2000 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. Kinus 5787 roll call: The Kinus HaShluchim roll call of Nov 2026 (5787), as the AI transcript of the video gives it (data/sources/kinus-5787-roll-call.json; unchecked against the video): Nepal, established 1999, 1 shliach. Ours is 2000 (Merkos's record); Nepal has one shliach and this is its first center. Not changed.",
    "people": []
   },
   "118583": {
@@ -49139,7 +49164,7 @@
    "how": "list",
    "source": "https://therebbesimpact.com/",
    "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Jewish Community of Baku' gives 2003 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Jewish Community of Baku' gives 2003 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. Kinus 5787 roll call: The Kinus HaShluchim roll call of Nov 2026 (5787), as the AI transcript of the video gives it (data/sources/kinus-5787-roll-call.json; unchecked against the video): Azerbaijan, established 2003, 9 shliachim. The same year.",
    "people": []
   },
   "118614": {
@@ -49161,7 +49186,7 @@
    "how": "list",
    "source": "https://therebbesimpact.com/",
    "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad - CJCC - Cyprus Jewish Community Centres' gives 2003 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad - CJCC - Cyprus Jewish Community Centres' gives 2003 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. Kinus 5787 roll call: The Kinus HaShluchim roll call of Nov 2026 (5787), as the AI transcript of the video gives it (data/sources/kinus-5787-roll-call.json; unchecked against the video): Cyprus, established 2003, 14 shliachim. The same year.",
    "people": []
   },
   "118617": {
@@ -49183,7 +49208,7 @@
    "how": "list",
    "source": "https://therebbesimpact.com/",
    "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Lubavitch of Finland' gives 2003 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Lubavitch of Finland' gives 2003 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. Kinus 5787 roll call: The Kinus HaShluchim roll call of Nov 2026 (5787), as the AI transcript of the video gives it (data/sources/kinus-5787-roll-call.json; unchecked against the video): Finland, established 2003, 1 shliach. The same year.",
    "people": []
   },
   "118640": {
@@ -49785,7 +49810,7 @@
    "how": "list",
    "source": "https://therebbesimpact.com/",
    "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad Lubavitch of Georgia' gives 1987 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad Lubavitch of Georgia' gives 1987 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. Kinus 5787 roll call: The Kinus HaShluchim roll call of Nov 2026 (5787), as the AI transcript of the video gives it (data/sources/kinus-5787-roll-call.json; unchecked against the video): Georgia, established 1988, 4 shliachim. Ours is 1987 (Merkos's record). Not changed.",
    "people": []
   },
   "237954": {
@@ -50051,7 +50076,7 @@
    "how": "list",
    "source": "https://therebbesimpact.com/",
    "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad Lubavitch du Luxembourg' gives 2005 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad Lubavitch du Luxembourg' gives 2005 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. Kinus 5787 roll call: The Kinus HaShluchim roll call of Nov 2026 (5787), as the AI transcript of the video gives it (data/sources/kinus-5787-roll-call.json; unchecked against the video): Luxembourg, established 2005, 1 shliach. The same year.",
    "people": []
   },
   "326089": {
@@ -50259,7 +50284,7 @@
    "how": "list",
    "source": "https://therebbesimpact.com/",
    "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad of Vietnam' gives 2006 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad of Vietnam' gives 2006 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. Kinus 5787 roll call: The Kinus HaShluchim roll call of Nov 2026 (5787), as the AI transcript of the video gives it (data/sources/kinus-5787-roll-call.json; unchecked against the video): Vietnam, established 2006, 6 shliachim. The same year.",
    "people": []
   },
   "425698": {
@@ -51249,7 +51274,7 @@
    "how": "list",
    "source": "https://therebbesimpact.com/",
    "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad-Lubavitch of North Cyprus' gives 2008 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad-Lubavitch of North Cyprus' gives 2008 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. Kinus 5787 roll call: The Kinus HaShluchim roll call of Nov 2026 (5787), as the AI transcript of the video gives it (data/sources/kinus-5787-roll-call.json; unchecked against the video): North Cyprus, established 2008, 1 shliach. The same year.",
    "people": []
   },
   "660981": {
@@ -51282,7 +51307,7 @@
    "how": "list",
    "source": "https://therebbesimpact.com/",
    "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad-Lubavitch of Dominican Republic' gives 2008 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad-Lubavitch of Dominican Republic' gives 2008 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. Kinus 5787 roll call: The Kinus HaShluchim roll call of Nov 2026 (5787), as the AI transcript of the video gives it (data/sources/kinus-5787-roll-call.json; unchecked against the video): Dominican Republic, established 2008, 2 shliachim. The same year.",
    "people": []
   },
   "676913": {
@@ -52781,7 +52806,7 @@
    "how": "list",
    "source": "https://therebbesimpact.com/",
    "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad Lubavitch of Nigeria' gives 2011 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad Lubavitch of Nigeria' gives 2011 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. Kinus 5787 roll call: The Kinus HaShluchim roll call of Nov 2026 (5787), as the AI transcript of the video gives it (data/sources/kinus-5787-roll-call.json; unchecked against the video): Nigeria, established 2011, 2 shliachim. The same year.",
    "people": []
   },
   "1674467": {
@@ -53077,7 +53102,7 @@
    "how": "list",
    "source": "https://therebbesimpact.com/",
    "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad of Malta' gives 2012 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad of Malta' gives 2012 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. Kinus 5787 roll call: The Kinus HaShluchim roll call of Nov 2026 (5787), as the AI transcript of the video gives it (data/sources/kinus-5787-roll-call.json; unchecked against the video): Malta, established 2012, 1 shliach. The same year.",
    "people": []
   },
   "2017621": {
@@ -53341,7 +53366,7 @@
    "how": "list",
    "source": "https://therebbesimpact.com/",
    "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad Aruba' gives 2013 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad Aruba' gives 2013 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. Kinus 5787 roll call: The Kinus HaShluchim roll call of Nov 2026 (5787), as the AI transcript of the video gives it (data/sources/kinus-5787-roll-call.json; unchecked against the video): Aruba, established 2013, 2 shliachim. The same year.",
    "people": []
   },
   "2407556": {
@@ -53385,7 +53410,7 @@
    "how": "list",
    "source": "https://therebbesimpact.com/",
    "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Shliach / Emissary' record (the director and his wife) 'Boruch & Chaya Rozmarin' gives 2013 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Shliach / Emissary' record (the director and his wife) 'Boruch & Chaya Rozmarin' gives 2013 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. Kinus 5787 roll call: The Kinus HaShluchim roll call of Nov 2026 (5787), as the AI transcript of the video gives it (data/sources/kinus-5787-roll-call.json; unchecked against the video): Grenada, established 2013, 1 shliach. The same year.",
    "people": []
   },
   "2547475": {
@@ -53418,7 +53443,7 @@
    "how": "list",
    "source": "https://therebbesimpact.com/",
    "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Shliach / Emissary' record (the director and his wife) 'Yaakov Y. & Chaya Mushka Raskin' gives 2014 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Shliach / Emissary' record (the director and his wife) 'Yaakov Y. & Chaya Mushka Raskin' gives 2014 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. Kinus 5787 roll call: The Kinus HaShluchim roll call of Nov 2026 (5787), as the AI transcript of the video gives it (data/sources/kinus-5787-roll-call.json; unchecked against the video): Jamaica, established 2014, 1 shliach. The same year.",
    "people": []
   },
   "2589089": {
@@ -53561,7 +53586,7 @@
    "how": "stated",
    "source": "http://web.archive.org/web/20161003125340/http://shturem.net:80/index.php?section=news&id=88336",
    "confidence": "high",
-   "note": "Shturem's weekly 'ספר השלוחים און-ליין' (2016, the shluchim's own answers; archived copy, data/sources/shturem-sefer-hashluchim.json), profile of Rabbi Shlomi Tabib (טאיפיי - טאיוון): 'מתי יצאתם לשליחות? ג' תמוז תשע\"א'. Before: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad Taipei' gives 2011 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. LOW (Dec 7): its records also have an earlier couple of the same surname there, 'Shlomi & Racheli Tabib' (2007): this site's years are often when the present couple came rather than the start (checked on 934 centers with a sourced year: off by two years or more 9% where the founders still run it, 33% where a successor does), so this year may be the present couple's.",
+   "note": "Shturem's weekly 'ספר השלוחים און-ליין' (2016, the shluchim's own answers; archived copy, data/sources/shturem-sefer-hashluchim.json), profile of Rabbi Shlomi Tabib (טאיפיי - טאיוון): 'מתי יצאתם לשליחות? ג' תמוז תשע\"א'. Before: therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad Taipei' gives 2011 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. LOW (Dec 7): its records also have an earlier couple of the same surname there, 'Shlomi & Racheli Tabib' (2007): this site's years are often when the present couple came rather than the start (checked on 934 centers with a sourced year: off by two years or more 9% where the founders still run it, 33% where a successor does), so this year may be the present couple's. Kinus 5787 roll call: The Kinus HaShluchim roll call of Nov 2026 (5787), as the AI transcript of the video gives it (data/sources/kinus-5787-roll-call.json; unchecked against the video): Taiwan, established 2007, 2 shliachim. Ours is 2011, Rabbi Shlomi Tabib's own answer (3 Tammuz 5771); the roll call's 2007 may count someone before him. Not changed.",
    "people": [
     {
      "name": "Rabbi Shlomi Tabib",
@@ -53933,8 +53958,8 @@
    "year": 2016,
    "how": "list",
    "source": "https://therebbesimpact.com/",
-   "confidence": "low",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad Mauritius' gives 2016 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. LOW (Dec 7): its records also have an earlier couple of the same surname there, 'Laima & Mushkie Barber' (2011): this site's years are often when the present couple came rather than the start (checked on 934 centers with a sourced year: off by two years or more 9% where the founders still run it, 33% where a successor does), so this year may be the present couple's.",
+   "confidence": "medium",
+   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad Mauritius' gives 2016 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. LOW (Dec 7): its records also have an earlier couple of the same surname there, 'Laima & Mushkie Barber' (2011): this site's years are often when the present couple came rather than the start (checked on 934 centers with a sourced year: off by two years or more 9% where the founders still run it, 33% where a successor does), so this year may be the present couple's. Kinus 5787 roll call: The Kinus HaShluchim roll call of Nov 2026 (5787), as the AI transcript of the video gives it (data/sources/kinus-5787-roll-call.json; unchecked against the video): Mauritius, established 2016, 1 shliach. The same year. With the roll call agreeing, medium.",
    "people": []
   },
   "3478287": {
@@ -54220,7 +54245,7 @@
    "how": "list",
    "source": "https://therebbesimpact.com/",
    "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad of Barbados' gives 2017 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad of Barbados' gives 2017 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. Kinus 5787 roll call: The Kinus HaShluchim roll call of Nov 2026 (5787), as the AI transcript of the video gives it (data/sources/kinus-5787-roll-call.json; unchecked against the video): Barbados, established 2017, 1 shliach. The same year.",
    "people": []
   },
   "3713896": {
@@ -54548,7 +54573,7 @@
    "how": "list",
    "source": "https://therebbesimpact.com/",
    "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Shliach / Emissary' record (the director and his wife) 'Moshe & Yocheved Raskin' gives 2017 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Shliach / Emissary' record (the director and his wife) 'Moshe & Yocheved Raskin' gives 2017 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. Kinus 5787 roll call: The Kinus HaShluchim roll call of Nov 2026 (5787), as the AI transcript of the video gives it (data/sources/kinus-5787-roll-call.json; unchecked against the video): Uganda, established 2017, 1 shliach. The same year.",
    "people": []
   },
   "3973673": {
@@ -56138,7 +56163,7 @@
    "how": "list",
    "source": "https://therebbesimpact.com/",
    "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad Bermuda' gives 2022 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad Bermuda' gives 2022 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. Kinus 5787 roll call: The Kinus HaShluchim roll call of Nov 2026 (5787), as the AI transcript of the video gives it (data/sources/kinus-5787-roll-call.json; unchecked against the video): Bermuda, established 2022, 1 shliach. The same year.",
    "people": []
   },
   "5688547": {
@@ -56778,7 +56803,7 @@
    "how": "list",
    "source": "https://therebbesimpact.com/",
    "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad of United Arab Emirates' gives 2015 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad of United Arab Emirates' gives 2015 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. Kinus 5787 roll call: The Kinus HaShluchim roll call of Nov 2026 (5787), as the AI transcript of the video gives it (data/sources/kinus-5787-roll-call.json; unchecked against the video): United Arab Emirates, established 2020, 6 shliachim. Ours is 2015 (Merkos's record); 2020 may be when the community went public. Not changed.",
    "people": []
   },
   "extra-fr-bois-colombes": {
@@ -58725,7 +58750,7 @@
    "confidence": "low"
   },
   "4936718": {
-   "note": "Beis Moshiach (31 Oct 2019, 'Chabad Empire in Kazakhstan'): R' Yeshaya Cohen: 'We arrived in Alma Ata exactly fifty years after the passing of R' Levi Yitzchok [20 Av 5704], so Av 5754 (Aug 1994); 'This year marks twenty-five years of \"open\" activity' (Oct 2019).",
+   "note": "Beis Moshiach (31 Oct 2019, 'Chabad Empire in Kazakhstan'): R' Yeshaya Cohen: 'We arrived in Alma Ata exactly fifty years after the passing of R' Levi Yitzchok [20 Av 5704], so Av 5754 (Aug 1994); 'This year marks twenty-five years of \"open\" activity' (Oct 2019). Kinus 5787 roll call: The Kinus HaShluchim roll call of Nov 2026 (5787), as the AI transcript of the video gives it (data/sources/kinus-5787-roll-call.json; unchecked against the video): Kazakhstan, established 1994, 12 shliachim. The same year.",
    "source": "https://beismoshiach.org/articles/chabad-empire-in-kazakhstan.html",
    "name": "Jewish Center Chabad Lubavitch",
    "city": "Almaty",
@@ -62136,6 +62161,105 @@
    "confidence": "batch",
    "note": "No start year found. Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 60 RUS listings put up that day (134 that day in all); 12 of the 16 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category).",
    "listed": "2005-01-06",
+   "people": []
+  },
+  "extra-yerevan": {
+   "name": "Jewish Community of Yerevan – Mordechai Navi Synagogue",
+   "city": "Yerevan",
+   "shetach": "armenia",
+   "year": 1992,
+   "how": "list",
+   "source": "data/sources/kinus-5787-roll-call.json",
+   "confidence": "medium",
+   "note": "Kinus 5787 roll call: The Kinus HaShluchim roll call of Nov 2026 (5787), as the AI transcript of the video gives it (data/sources/kinus-5787-roll-call.json; unchecked against the video): Armenia, established 1992, 1 shliach. Armenia's one listing. One secondary source, so medium; the country's year is this center's because it is the country's first (owner, Dec 8).",
+   "people": []
+  },
+  "992232": {
+   "name": "Chabad Cambodia",
+   "city": "Phnom Penh",
+   "shetach": "thailand",
+   "year": 2009,
+   "how": "list",
+   "source": "data/sources/kinus-5787-roll-call.json",
+   "confidence": "medium",
+   "note": "Kinus 5787 roll call: The Kinus HaShluchim roll call of Nov 2026 (5787), as the AI transcript of the video gives it (data/sources/kinus-5787-roll-call.json; unchecked against the video): Cambodia, established 2009, 1 shliach. Cambodia's one listing (on chabad.org since 21 Sept 2009). One secondary source, so medium; the country's year is this center's because it is the country's first (owner, Dec 8).",
+   "people": []
+  },
+  "665144": {
+   "name": "The Chabad Jewish Community of Korea",
+   "city": "Seoul",
+   "shetach": "south-korea",
+   "year": 2008,
+   "how": "list",
+   "source": "data/sources/kinus-5787-roll-call.json",
+   "confidence": "medium",
+   "note": "Kinus 5787 roll call: The Kinus HaShluchim roll call of Nov 2026 (5787), as the AI transcript of the video gives it (data/sources/kinus-5787-roll-call.json; unchecked against the video): South Korea, established 2008, 1 shliach. South Korea's one listing (on chabad.org since 15 Apr 2008). One secondary source, so medium; the country's year is this center's because it is the country's first (owner, Dec 8).",
+   "people": []
+  },
+  "extra-istanbul-nisantasi": {
+   "name": "Chabad center",
+   "city": "Istanbul",
+   "shetach": "turkey",
+   "year": 2001,
+   "how": "list",
+   "source": "data/sources/kinus-5787-roll-call.json",
+   "confidence": "medium",
+   "note": "Kinus 5787 roll call: The Kinus HaShluchim roll call of Nov 2026 (5787), as the AI transcript of the video gives it (data/sources/kinus-5787-roll-call.json; unchecked against the video): Turkey, established 2001, 1 shliach. Turkey's one listing. One secondary source, so medium; the country's year is this center's because it is the country's first (owner, Dec 8).",
+   "people": []
+  },
+  "5626382": {
+   "name": "Chabad of Zambia",
+   "city": "Lusaka",
+   "shetach": "central-africa",
+   "year": 2022,
+   "how": "list",
+   "source": "data/sources/kinus-5787-roll-call.json",
+   "confidence": "medium",
+   "note": "Kinus 5787 roll call: The Kinus HaShluchim roll call of Nov 2026 (5787), as the AI transcript of the video gives it (data/sources/kinus-5787-roll-call.json; unchecked against the video): Zambia, established 2022, 1 shliach. Zambia's one listing (on chabad.org since 24 Oct 2022). One secondary source, so medium; the country's year is this center's because it is the country's first (owner, Dec 8).",
+   "people": []
+  },
+  "3829740": {
+   "name": "Chabad of the Bahamas",
+   "city": "Nassau",
+   "shetach": "caribbean",
+   "year": 2017,
+   "how": "list",
+   "source": "data/sources/kinus-5787-roll-call.json",
+   "confidence": "medium",
+   "note": "Kinus 5787 roll call: The Kinus HaShluchim roll call of Nov 2026 (5787), as the AI transcript of the video gives it (data/sources/kinus-5787-roll-call.json; unchecked against the video): Bahamas, established 2017, 1 shliach. The Bahamas' one listing (on chabad.org since 11 Nov 2017). One secondary source, so medium; the country's year is this center's because it is the country's first (owner, Dec 8).",
+   "people": []
+  },
+  "287605": {
+   "name": "Chabad Lubavitch of the Virgin Islands",
+   "city": "St. Thomas",
+   "shetach": "caribbean",
+   "year": 2005,
+   "how": "list",
+   "source": "data/sources/kinus-5787-roll-call.json",
+   "confidence": "medium",
+   "note": "Kinus 5787 roll call: The Kinus HaShluchim roll call of Nov 2026 (5787), as the AI transcript of the video gives it (data/sources/kinus-5787-roll-call.json; unchecked against the video): Virgin Islands, established 2005, 1 shliach. The Virgin Islands' one listing (on chabad.org since 2 June 2005). One secondary source, so medium; the country's year is this center's because it is the country's first (owner, Dec 8).",
+   "people": []
+  },
+  "118318": {
+   "name": "Chabad Jewish Center of Puerto Rico",
+   "city": "Carolina",
+   "shetach": "caribbean",
+   "year": 1999,
+   "how": "list",
+   "source": "data/sources/kinus-5787-roll-call.json",
+   "confidence": "medium",
+   "note": "Kinus 5787 roll call: The Kinus HaShluchim roll call of Nov 2026 (5787), as the AI transcript of the video gives it (data/sources/kinus-5787-roll-call.json; unchecked against the video): Puerto Rico, established 1999, 2 shliachim. Puerto Rico's first listing (on chabad.org since its first online day, 22 July 2004); its other two, Preschool of the Arts and Chabad Dorado, went up in 2023 and 2025. One secondary source, so medium; the country's year is this center's because it is the country's first (owner, Dec 8).",
+   "people": []
+  },
+  "331526": {
+   "name": "Chabad Lubavitch of Poland",
+   "city": "Warsaw",
+   "shetach": "poland",
+   "year": 2005,
+   "how": "list",
+   "source": "data/sources/kinus-5787-roll-call.json",
+   "confidence": "medium",
+   "note": "Kinus 5787 roll call: The Kinus HaShluchim roll call of Nov 2026 (5787), as the AI transcript of the video gives it (data/sources/kinus-5787-roll-call.json; unchecked against the video): Poland, established 2005, 4 shliachim. Poland's national center (on chabad.org since 30 Nov 2005); Kraków, its other dated center, began in 2006 and Katowice is newer. One secondary source, so medium; the country's year is this center's because it is the country's first (owner, Dec 8).",
    "people": []
   }
  }

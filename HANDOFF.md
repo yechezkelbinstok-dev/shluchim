@@ -41,6 +41,19 @@ site's picture), don't keep retrying with curl (the classifier also blocks that 
 - **Owner, Dec 8: "stop calling it merkoz it's the Rebbe's impact".** Call therebbesimpact.com's years "the Rebbe's
   Impact" when talking to him and in new notes (older notes keep their "from Merkos L'Inyonei Chinuch's records").
 
+## ▶ Dec 8: former locations (`earlier`) for the old institutions (started)
+- Owner, Dec 8: "do you have the many moves in your data for example obviously tomchei tmimim used to be on Bedford and
+  dean ... Yes, add it and do the sweep for moves." `earlier` is a list of {where, from, until, source[, note]}; the
+  research page's note panel shows it, the maps don't (no coordinates).
+- `python3 -I work/founding-years/moves/apply.py work/founding-years/moves/<batch>.json` adds `earlier` places (skips
+  ones already there) and appends a note sentence. Then rebuild research.
+- moves-01: Tomchei Tmimim 770 (1678406): a Brooklyn shul for nine months of 1940, then 770 from Cheshvan 5701; the
+  upper classes at Bedford and Dean (19 Grant Square) until Sept 1970, then Ocean Parkway. Part of the students were
+  in the Chovevei Torah building 5732-5753. Sources: Chabadpedia, CrownHeights.info 2015, COLlive 2023. United
+  Lubavitcher Yeshivoth, Ocean Parkway (119714): Bedford and Dean 1940-1970.
+- Next: the list of 120 entries with a year up to 1972 (Crown Heights mosdos, Montreal, Brunoy, Lod, Melbourne, London,
+  Kfar Chabad, Casablanca...).
+
 ## ▶ Dec 8: the Kinus 5787 roll call is the map's shluchim count (LIVE)
 - Owner, Dec 8, pasted an AI transcript of the Kinus HaShluchim (Nov 2026, 5787) roll call: per country the year
   established (where called) and its number of shluchim, plus regional totals (Chabad houses, JLI, mikvaos, schools...).
@@ -57,7 +70,26 @@ site's picture), don't keep retrying with curl (the classifier also blocks that 
   21, Italy 47 (with Slovenia and Malta), Russia 245 (230 + occupied Ukraine's staff lists), Israel 1,608, France 465
   (+ Monaco), US 2,563 and Canada 328 on the whole-country cards (states off); a US state or a US/Canadian shetach keeps
   its staff-list count. 29 shetachim changed. Sub-shetach cards: `subCounts` takes `subs`.
-- Not done yet: the roll call's years established against our founding years.
+- Dec 8, done: the roll call's years established against our founding years (`work/founding-years/rollcall/apply.py`,
+  owner: "if there's only one place in that country, logically apply it that's when it started"). Each entry touched
+  has a note starting "Kinus 5787 roll call:".
+  - **Applied, MEDIUM, how `list`:** 9 first centers that had no year. Armenia (Yerevan) 1992, Cambodia 2009, South
+    Korea 2008, Turkey (the Istanbul dot) 2001, Zambia 2022, the Bahamas 2017, the Virgin Islands 2005, Puerto Rico
+    (Carolina, the first of its three) 1999, and Poland (Warsaw, the national center) 2005. The chabad.org listing dates
+    agree where there is one.
+  - **Agree, note only:** 30 countries whose first year is the roll call's, e.g. Finland, Ireland, Luxembourg, Malta,
+    Morocco, Uruguay. Mauritius's one listing went from low to medium.
+  - **Conflict, note only, our year kept:** Slovenia (2026 vs 2003, maybe coverage from Trieste), Italy (1959 vs 1958),
+    Switzerland (1989 vs 1982), Georgia (1987 vs 1988), Nepal (2000 vs 1999), Singapore (1995 vs 1994), Taiwan (2011
+    high vs 2007), Thailand (1995 high vs 1993), the UAE (2015 vs 2020), Venezuela (1975 high vs 1976), Panama (1986
+    high vs 1994).
+  - **Left open:**
+    - Albania: the roll call says 2026, but the extra dot's own sources have a Chabad house in Tirana by May 2025, so no
+      year was applied.
+    - Martinique (1112440, coded FRA): the roll call says 2024, but the listing went up on 2 Feb 2010.
+    - India: the roll call says 2001; Mumbai (118651) has no entry, and our only Indian year is Bengaluru's 2022.
+    - Laos (2006) and Myanmar (2018) have no listing at all.
+    - US, Canada, Israel, England and Australia were not checked: they have too many centers for one year to say much.
 
 ## ▶ Dec 8: what LOW means (owner's rule) and the Dec 7 "earlier couple" lows checked
 - **Owner, Dec 8: "Low is meant for, it's probably right, but it's just low confidence. So it has to stay out of low if
