@@ -67,7 +67,29 @@ td .mini { width: 160px; height: 10px; border-radius: 5px; }
 .row .y { text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .row .y small { display: block; color: var(--muted); font-size: 11.5px; }
 .more { margin: 12px auto 0; display: block; }
-#map { height: 62vh; min-height: 380px; border-radius: 10px; overflow: hidden; }
+/* the map, the page's main view (owner, Dec 8: "Why doesn't the research page have it visualized on a basic map? Where you
+   can see individual thingies and status and percentages"): every shetach shaded by its share, its name and numbers on it,
+   a dot per listing in its status colour; tap an area for its numbers, a dot for its research */
+.mapcard { padding: 10px; }
+.maptools { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin: 2px 4px 10px; font-size: 13px; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+.seg button { border: 0; background: var(--soft); color: var(--ink); padding: 5px 11px; font: 500 12.5px Inter, sans-serif; cursor: pointer; }
+.seg button.on { background: var(--ink); color: var(--panel); }
+.maptools label { display: inline-flex; gap: 5px; align-items: center; color: var(--muted); }
+#mapbox { position: relative; }
+#map { height: 68vh; min-height: 420px; border-radius: 10px; overflow: hidden; }
+#tip { position: absolute; top: 10px; left: 10px; width: 270px; max-width: calc(100% - 20px); background: var(--panel); color: var(--ink);
+  border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow); padding: 10px 12px; font-size: 12.5px; z-index: 5; }
+#tip[hidden] { display: none; }
+#tip h4 { margin: 0; font-size: 14px; line-height: 1.25; }
+#tip .hd { color: var(--muted); font-size: 12px; margin-bottom: 6px; }
+#tip .bar { height: 10px; margin: 6px 0 8px; }
+#tip table td { padding: 2px 4px; border: 0; }
+#tip .x { position: absolute; top: 4px; right: 6px; border: 0; background: none; font-size: 18px; color: var(--muted); cursor: pointer; }
+#tip .go { margin-top: 8px; width: 100%; }
+.ramp { display: flex; align-items: center; gap: 8px; margin: 8px 4px 0; font-size: 12px; color: var(--muted); flex-wrap: wrap; }
+.ramp i { display: inline-block; width: 26px; height: 10px; }
+.ramp .steps { display: inline-flex; border-radius: 3px; overflow: hidden; }
 /* the opened listing */
 #detail { position: fixed; inset: 0 0 0 auto; width: min(460px, 100%); background: var(--panel); border-inline-start: 1px solid var(--line);
   box-shadow: -8px 0 30px rgba(0,0,0,.15); transform: translateX(105%); transition: transform .2s ease; z-index: 20; display: flex; flex-direction: column; }
@@ -85,10 +107,14 @@ td .mini { width: 160px; height: 10px; border-radius: 5px; }
 h3 { font: 600 11px Inter, sans-serif; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); margin: 16px 0 6px; }
 @media (max-width: 640px) {
   header h1 { font-size: 19px; }
+  .big { gap: 10px 16px; margin: 10px 0 8px; }
+  .big div b { font-size: 18px; }
   td .mini { width: 64px; }
   td, th { padding-inline: 5px; }
   .hide-sm { display: none; }
   .kv { grid-template-columns: 92px 1fr; }
+  #map { height: 58vh; min-height: 340px; }
+  #tip { top: auto; bottom: 10px; width: auto; right: 10px; }
 }
 </style>
 </head>
@@ -105,6 +131,12 @@ h3 { font: 600 11px Inter, sans-serif; letter-spacing: .05em; text-transform: up
     <div class="bar" id="bar"></div>
     <div class="legend" id="legend"></div>
   </div>
+  <div class="card mapcard">
+    <div class="maptools"><span class="muted">Shade the shetachim by</span><div class="seg" id="shade"></div>
+      <label><input type="checkbox" id="dotsOn" checked> Listings</label><label><input type="checkbox" id="namesOn" checked> Numbers on the map</label></div>
+    <div id="mapbox"><div id="map"></div><div id="tip" hidden></div></div>
+    <div class="ramp" id="ramp"></div>
+  </div>
   <div class="card">
     <div class="filters">
       <input type="search" id="q" placeholder="Search a center, city, rabbi or source…" autocomplete="off">
@@ -115,10 +147,10 @@ h3 { font: 600 11px Inter, sans-serif; letter-spacing: .05em; text-transform: up
     <div class="tabs" id="tabs"></div>
     <section id="t-sh" style="margin-top:10px;overflow:auto"></section>
     <section id="t-list" hidden style="margin-top:6px"></section>
-    <section id="t-map" hidden style="margin-top:10px"><div id="map"></div></section>
   </div>
 </div>
 <aside id="detail" aria-hidden="true"><div class="head"><div id="dh"></div><button class="x" id="dx" aria-label="Close">×</button></div><div class="body" id="db"></div></aside>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js"></script>
 <script>
 const STATUS = [
@@ -139,13 +171,22 @@ const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v
 const col = (s) => css('--' + s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const $ = (s) => document.querySelector(s);
-const st = { scope: 'all', on: new Set(STATUS.map((s) => s[0])), q: '', sh: '', how: '', left: false, tab: 'sh', shown: 150, sort: 'todo' };
-try { const h = new URLSearchParams(location.hash.slice(1)); for (const k of ['scope', 'sh', 'tab']) if (h.get(k)) st[k] = h.get(k); } catch (e) {}
-let D, ROWS, NOTES = null, map = null;
+const st = { scope: 'all', on: new Set(STATUS.map((s) => s[0])), q: '', sh: '', how: '', left: false, tab: 'sh', shown: 150, sort: 'todo', shade: 'high', dots: true, names: true };
+try { const h = new URLSearchParams(location.hash.slice(1)); for (const k of ['scope', 'sh', 'tab', 'shade']) if (h.get(k)) st[k] = h.get(k); } catch (e) {}
+if (!['sh', 'list'].includes(st.tab)) st.tab = 'sh'; // the map has no tab of its own now: it is always on top
+const SHADES = [['high', '% high'], ['dated', '% with a year'], ['left', 'Left to do']];
+if (!SHADES.some((s) => s[0] === st.shade)) st.shade = 'high';
+let D, ROWS, NOTES = null, map = null, SHAPES = null, mapReady = false, lastFit = null, tipSid = '', tipPinned = false;
 const scopeOf = (c) => (c === 'US' || c === 'CA' ? 'na' : c === 'ISR' ? 'il' : LATAM.has(c) ? 'la' : 'rest');
 const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return ''; } };
 const yearText = (r) => r.year ? `${r.year}${r.hy ? ` · ${r.hy}` : ''}` : r.by ? `by ${r.by}` : r.after ? `after ${r.after}` : '—';
 
+// the shetachim's shapes: the main map's own (data/geo.json), its pieces merged into one shape per shetach
+const shapesP = fetch('data/geo.json').then((x) => x.json()).then((topo) => {
+  const by = new Map();
+  for (const g of topo.objects.areas.geometries) { const s = g.properties.shetach; if (!s) continue; if (!by.has(s)) by.set(s, []); by.get(s).push(g); }
+  return { type: 'FeatureCollection', features: [...by.entries()].map(([sid, gs]) => ({ type: 'Feature', properties: { sid }, geometry: topojson.merge(topo, gs) })) };
+}).catch(() => ({ type: 'FeatureCollection', features: [] }));
 fetch('data/research.json').then((x) => x.json()).then((d) => {
   D = d;
   ROWS = d.rows.map((a) => ({ id: a[0], name: a[1], city: a[2], sid: a[3], ctry: a[4], lat: a[5], lon: a[6], year: a[7], hy: a[8], date: a[9],
@@ -158,6 +199,7 @@ fetch('data/research.json').then((x) => x.json()).then((d) => {
   $('#how').insertAdjacentHTML('beforeend', hows.map((h) => `<option value="${esc(h)}">${esc(HOW[h] || h)}</option>`).join(''));
   $('#sh').value = st.sh;
   render();
+  initMap();
 });
 
 function base() { // the listings in scope, before the status filter (the summary counts these)
@@ -165,7 +207,7 @@ function base() { // the listings in scope, before the status filter (the summar
     && (!st.how || r.how === st.how) && (!st.q || st.q.split(/\s+/).every((w) => r.hay.includes(w))));
 }
 function render() {
-  try { history.replaceState(null, '', '#' + new URLSearchParams({ scope: st.scope, sh: st.sh, tab: st.tab })); } catch (e) {}
+  try { history.replaceState(null, '', '#' + new URLSearchParams({ scope: st.scope, sh: st.sh, tab: st.tab, shade: st.shade })); } catch (e) {}
   $('#scopes').innerHTML = SCOPES.map(([k, l]) => `<button class="pill${st.scope === k ? ' on' : ''}" data-scope="${k}">${l}</button>`).join('');
   const b = base(), n = b.length, cnt = Object.fromEntries(STATUS.map((s) => [s[0], 0]));
   for (const r of b) cnt[r.status]++;
@@ -175,10 +217,12 @@ function render() {
     [(cnt.range + cnt.open + cnt.fallback).toLocaleString(), 'researched, no year']].map(([a, l]) => `<div><b>${a}</b><span>${l}</span></div>`).join('');
   $('#bar').innerHTML = STATUS.map(([k, l]) => cnt[k] ? `<i style="width:${cnt[k] / n * 100}%;background:${col(k)}" title="${l}: ${cnt[k]}"></i>` : '').join('');
   $('#legend').innerHTML = STATUS.map(([k, l, t]) => `<button class="chip${st.on.has(k) ? '' : ' off'}" data-st="${k}" title="${esc(t)}"><span class="dot" style="background:${col(k)}"></span>${l} <span class="n">${cnt[k].toLocaleString()}</span></button>`).join('');
-  $('#tabs').innerHTML = [['sh', 'By shetach'], ['list', 'Listings'], ['map', 'Map']].map(([k, l]) => `<button class="pill${st.tab === k ? ' on' : ''}" data-tab="${k}">${l}</button>`).join('');
-  for (const t of ['sh', 'list', 'map']) $('#t-' + t).hidden = st.tab !== t;
+  $('#tabs').innerHTML = [['sh', 'By shetach'], ['list', 'Listings']].map(([k, l]) => `<button class="pill${st.tab === k ? ' on' : ''}" data-tab="${k}">${l}</button>`).join('');
+  for (const t of ['sh', 'list']) $('#t-' + t).hidden = st.tab !== t;
+  $('#shade').innerHTML = SHADES.map(([k, l]) => `<button class="${st.shade === k ? 'on' : ''}" data-shade="${k}">${l}</button>`).join('');
   const rows = b.filter((r) => st.on.has(r.status));
-  if (st.tab === 'sh') renderSh(b); else if (st.tab === 'list') renderList(rows); else renderMap(rows);
+  if (st.tab === 'sh') renderSh(b); else renderList(rows);
+  renderMap(b, rows);
 }
 function renderSh(b) {
   const g = new Map();
@@ -198,27 +242,97 @@ function renderList(rows) {
   $('#t-list').innerHTML = `<div class="muted" style="font-size:12.5px;margin:4px 2px 6px">${rows.length.toLocaleString()} listings</div><div class="list">${part.map((r) => `<div class="row" data-id="${esc(r.id)}"><span class="dot" style="background:${col(r.status)}"></span><div><div class="t">${esc(r.name)}</div><div class="m">${esc(r.city)} · ${esc(D.shetachim[r.sid]?.name || r.sid)}${r.who ? ` · ${esc(r.who)}` : ''}</div>${r.how ? `<div class="m">${esc(HOW[r.how] || r.how)}${host(r.src) ? ` · ${esc(host(r.src))}` : ''}</div>` : ''}</div><div class="y">${esc(yearText(r))}<small>${esc(STATUS.find((s) => s[0] === r.status)[1])}</small></div></div>`).join('')}</div>${
     rows.length > part.length ? `<button class="pill more" id="more">Show ${Math.min(300, rows.length - part.length)} more</button>` : ''}`;
 }
-function renderMap(rows) {
-  const fc = { type: 'FeatureCollection', features: rows.map((r) => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [r.lon, r.lat] }, properties: { id: r.id, c: col(r.status) } })) };
-  if (!map) {
-    map = new maplibregl.Map({ container: 'map', style: 'https://tiles.openfreemap.org/styles/positron', center: [-40, 30], zoom: 1.4 });
-    map.addControl(new maplibregl.NavigationControl({ showCompass: false }));
-    map.on('load', () => {
-      map.addSource('r', { type: 'geojson', data: fc });
-      map.addLayer({ id: 'r', type: 'circle', source: 'r', paint: { 'circle-color': ['get', 'c'], 'circle-radius': ['interpolate', ['linear'], ['zoom'], 1, 3, 8, 6],
-        'circle-stroke-color': '#fff', 'circle-stroke-width': 0.8 } });
-      map.on('click', 'r', (e) => openDetail(e.features[0].properties.id));
-      map.on('mouseenter', 'r', () => (map.getCanvas().style.cursor = 'pointer'));
-      map.on('mouseleave', 'r', () => (map.getCanvas().style.cursor = ''));
-      fit(rows);
+// counts per shetach of the listings in view (scope, search, kind of source; not the status chips, as the bar above)
+function counts(b) {
+  const g = new Map();
+  for (const r of b) { const k = r.sid; if (!k) continue; if (!g.has(k)) g.set(k, Object.fromEntries([...STATUS.map((s) => [s[0], 0]), ['n', 0], ['x', 0], ['y', 0]])); const c = g.get(k); c[r.status]++; c.n++; c.x += r.lon; c.y += r.lat; }
+  for (const c of g.values()) { c.dated = c.high + c.medium + c.low; c.left = c.n - c.dated; }
+  return g;
+}
+const RAMP = { // the shading: a share (0-100) or a count left
+  high: [[0, '#f3d6cf'], [10, '#f6e3b4'], [30, '#e4eab0'], [50, '#bfe0a8'], [70, '#86c98a'], [90, '#3f9a4a']],
+  dated: [[0, '#f3d6cf'], [10, '#f6e3b4'], [30, '#e4eab0'], [50, '#bfe0a8'], [70, '#86c98a'], [90, '#3f9a4a']],
+  left: [[0, '#cfe8cf'], [1, '#fbecc8'], [5, '#f8cf8c'], [15, '#f2a463'], [40, '#e0603a'], [100, '#a8261e']],
+};
+const shadeVal = (c) => (st.shade === 'left' ? c.left : Math.round((st.shade === 'high' ? c.high : c.dated) / c.n * 100));
+const shadeText = (c) => (st.shade === 'left' ? (c.left ? `${c.left} left` : 'all dated') : `${shadeVal(c)}% ${st.shade === 'high' ? 'high' : 'dated'}`);
+function initMap() {
+  map = new maplibregl.Map({ container: 'map', style: 'https://tiles.openfreemap.org/styles/positron', center: [-30, 32], zoom: 1.3, attributionControl: { compact: true } });
+  map.addControl(new maplibregl.NavigationControl({ showCompass: false }));
+  map.on('load', async () => {
+    SHAPES = await shapesP;
+    const first = map.getStyle().layers.find((l) => l.type === 'symbol')?.id; // under the basemap's own names
+    for (const l of map.getStyle().layers) if (l.type === 'symbol') map.setLayerZoomRange(l.id, Math.max(l.minzoom || 0, 5), l.maxzoom || 24); // its names only once zoomed in: ours are the shetachim's
+    map.addSource('sh', { type: 'geojson', data: SHAPES, promoteId: 'sid' });
+    map.addLayer({ id: 'sh-fill', type: 'fill', source: 'sh', paint: { 'fill-color': ['coalesce', ['feature-state', 'c'], 'rgba(0,0,0,0)'], 'fill-opacity': 0.62 } }, first);
+    map.addLayer({ id: 'sh-line', type: 'line', source: 'sh', paint: { 'line-color': '#5b6670', 'line-width': ['interpolate', ['linear'], ['zoom'], 1, 0.3, 6, 1], 'line-opacity': 0.6 } }, first);
+    map.addLayer({ id: 'sh-sel', type: 'line', source: 'sh', filter: ['==', ['get', 'sid'], ''], paint: { 'line-color': '#1d2a33', 'line-width': 2.6 } });
+    map.addSource('r', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+    map.addLayer({ id: 'r', type: 'circle', source: 'r', paint: { 'circle-color': ['get', 'c'], 'circle-radius': ['interpolate', ['linear'], ['zoom'], 1, 2.4, 5, 4, 9, 7],
+      'circle-stroke-color': '#fff', 'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 1, 0.4, 8, 1.2] } });
+    map.addLayer({ id: 'r-names', type: 'symbol', source: 'r', minzoom: 8, layout: { 'text-field': ['get', 't'], 'text-font': ['Noto Sans Regular'], 'text-size': 11.5,
+      'text-anchor': 'left', 'text-offset': [0.8, 0], 'text-max-width': 14, 'text-optional': true }, paint: { 'text-color': '#1d2a33', 'text-halo-color': '#fff', 'text-halo-width': 1.4 } });
+    map.addSource('lab', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+    map.addLayer({ id: 'lab', type: 'symbol', source: 'lab', maxzoom: 8, layout: { 'text-field': ['get', 't'], 'text-font': ['Noto Sans Bold'], 'symbol-sort-key': ['get', 'k'],
+      'text-size': ['interpolate', ['linear'], ['zoom'], 1, 10, 6, 13], 'text-max-width': 9, 'text-padding': 2 }, paint: { 'text-color': '#1d2a33', 'text-halo-color': 'rgba(255,255,255,.92)', 'text-halo-width': 1.6 } });
+    map.on('mousemove', (e) => {
+      const hit = map.queryRenderedFeatures(e.point, { layers: ['r', 'sh-fill'] });
+      map.getCanvas().style.cursor = hit.length ? 'pointer' : '';
+      if (tipPinned || matchMedia('(hover: none)').matches) return;
+      const a = hit.find((f) => f.layer.id === 'sh-fill');
+      if (a) showTip(a.properties.sid, false); else hideTip();
     });
-  } else if (map.getSource('r')) { map.getSource('r').setData(fc); map.resize(); fit(rows); }
+    map.on('mouseout', () => { if (!tipPinned) hideTip(); });
+    map.on('click', (e) => {
+      const d = map.queryRenderedFeatures(e.point, { layers: ['r'] });
+      if (d.length) return openDetail(d[0].properties.id);
+      const a = map.queryRenderedFeatures(e.point, { layers: ['sh-fill'] });
+      if (a.length) showTip(a[0].properties.sid, true); else { tipPinned = false; hideTip(); }
+    });
+    mapReady = true;
+    render();
+  });
 }
-function fit(rows) {
-  if (!rows.length || (!st.sh && st.scope === 'all')) return;
-  const b = new maplibregl.LngLatBounds(); for (const r of rows) b.extend([r.lon, r.lat]);
-  map.fitBounds(b, { padding: 40, maxZoom: 9, duration: 0 });
+let lastStates = new Map();
+function renderMap(b, rows) {
+  if (!mapReady) return;
+  const cnt = counts(b), stops = RAMP[st.shade];
+  const colorOf = (v) => { let c = stops[0][1]; for (const [s, k] of stops) if (v >= s) c = k; return c; };
+  for (const f of SHAPES.features) {
+    const sid = f.properties.sid, c = cnt.get(sid), v = c ? colorOf(shadeVal(c)) : null;
+    if (lastStates.get(sid) !== v) { map.setFeatureState({ source: 'sh', id: sid }, { c: v }); lastStates.set(sid, v); }
+  }
+  map.getSource('r').setData({ type: 'FeatureCollection', features: st.dots ? rows.map((r) => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [r.lon, r.lat] },
+    properties: { id: r.id, c: col(r.status), t: `${r.name}\n${yearText(r)}` } })) : [] });
+  map.getSource('lab').setData({ type: 'FeatureCollection', features: st.names ? [...cnt.entries()].map(([sid, c]) => ({ type: 'Feature',
+    geometry: { type: 'Point', coordinates: [c.x / c.n, c.y / c.n] }, properties: { k: -c.n, t: `${D.shetachim[sid]?.name || sid}\n${shadeText(c)} · ${c.n}` } })) : [] });
+  map.setFilter('sh-sel', ['==', ['get', 'sid'], st.sh || tipSid || '']);
+  const lo = stops.map(([s, k], i) => `<i style="background:${k}"></i>`).join('');
+  const lab = st.shade === 'left' ? 'listings without a year: 0 · 1 · 5 · 15 · 40 · 100+' : `share ${st.shade === 'high' ? 'HIGH' : 'with a year'}: 0 · 10 · 30 · 50 · 70 · 90%+`;
+  $('#ramp').innerHTML = `<span class="steps">${lo}</span><span>${lab}</span><span>· labels: name, ${st.shade === 'left' ? 'left to do' : 'share'}, listings</span><span>· dots: one per listing, coloured by status (tap one)</span>`;
+  if (tipSid) showTip(tipSid, tipPinned);
+  const key = `${st.scope}|${st.sh}`;
+  if (key !== lastFit) { lastFit = key; fit(b); }
 }
+function fit(b) {
+  if (!st.sh && st.scope === 'all') return map.fitBounds([[-150, -42], [150, 68]], { padding: 8, duration: 0 }); // the whole world, on any screen
+  if (!b.length) return;
+  const bb = new maplibregl.LngLatBounds(); for (const r of b) bb.extend([r.lon, r.lat]);
+  map.fitBounds(bb, { padding: 50, maxZoom: 9, duration: 0 });
+}
+function showTip(sid, pin) {
+  const c = counts(base()).get(sid); if (!c) return hideTip();
+  tipSid = sid; tipPinned = pin;
+  const pc = (x) => `${Math.round(x / c.n * 100)}%`;
+  $('#tip').innerHTML = `${pin ? '<button class="x" data-tipx="1" aria-label="Close">×</button>' : ''}<h4>${esc(D.shetachim[sid]?.name || sid)}</h4><div class="hd">${esc(D.shetachim[sid]?.head || '')}${D.shetachim[sid]?.head ? ' · ' : ''}${c.n} listings</div>
+    <div class="bar">${STATUS.map(([s]) => c[s] ? `<i style="width:${c[s] / c.n * 100}%;background:${col(s)}"></i>` : '').join('')}</div>
+    <table>${STATUS.filter(([s]) => c[s]).map(([s, l]) => `<tr><td><span class="dot" style="background:${col(s)}"></span></td><td>${l}</td><td class="num">${c[s]}</td><td class="num muted">${pc(c[s])}</td></tr>`).join('')}
+    <tr><td></td><td><b>With a year</b></td><td class="num"><b>${c.dated}</b></td><td class="num"><b>${pc(c.dated)}</b></td></tr></table>
+    ${pin ? `<button class="pill go" data-sid="${esc(sid)}">Show its ${c.n} listings ↓</button>` : '<div class="muted" style="margin-top:6px">Tap the area to keep this open.</div>'}`;
+  $('#tip').hidden = false;
+  if (mapReady) map.setFilter('sh-sel', ['==', ['get', 'sid'], st.sh || sid]);
+}
+function hideTip() { tipSid = ''; tipPinned = false; $('#tip').hidden = true; if (mapReady) map.setFilter('sh-sel', ['==', ['get', 'sid'], st.sh || '']); }
 async function openDetail(id) {
   const r = ROWS.find((x) => x.id === id); if (!r) return;
   const s = STATUS.find((x) => x[0] === r.status);
@@ -240,15 +354,17 @@ async function openDetail(id) {
 }
 function closeDetail() { $('#detail').classList.remove('open'); $('#detail').setAttribute('aria-hidden', 'true'); }
 document.addEventListener('click', (e) => {
-  const t = e.target.closest('[data-scope],[data-st],[data-tab],[data-sid],[data-id],[data-sort],#more,#dx');
+  const t = e.target.closest('[data-scope],[data-st],[data-tab],[data-sid],[data-id],[data-sort],[data-shade],[data-tipx],#more,#dx');
   if (!t) return;
   if (t.id === 'dx') return closeDetail();
+  if (t.dataset.tipx) return hideTip();
+  if (t.dataset.shade) { st.shade = t.dataset.shade; return render(); }
   if (t.id === 'more') { st.shown += 300; return render(); }
   if (t.dataset.scope) { st.scope = t.dataset.scope; st.shown = 150; }
   else if (t.dataset.st) { const k = t.dataset.st; if (st.on.has(k) && st.on.size === STATUS.length) { st.on = new Set([k]); } else if (st.on.has(k)) { st.on.delete(k); if (!st.on.size) st.on = new Set(STATUS.map((s) => s[0])); } else st.on.add(k); st.shown = 150; }
   else if (t.dataset.tab) st.tab = t.dataset.tab;
   else if (t.dataset.sort) st.sort = t.dataset.sort;
-  else if (t.dataset.sid) { st.sh = t.dataset.sid; $('#sh').value = st.sh; st.tab = 'list'; st.shown = 150; }
+  else if (t.dataset.sid) { st.sh = t.dataset.sid; $('#sh').value = st.sh; st.tab = 'list'; st.shown = 150; if (t.closest('#tip')) { hideTip(); render(); return $('#tabs').scrollIntoView({ behavior: 'smooth' }); } }
   else if (t.dataset.id) return openDetail(t.dataset.id);
   render();
 });
@@ -257,6 +373,8 @@ let qt; $('#q').addEventListener('input', (e) => { clearTimeout(qt); qt = setTim
 $('#sh').addEventListener('change', (e) => { st.sh = e.target.value; st.shown = 150; render(); });
 $('#how').addEventListener('change', (e) => { st.how = e.target.value; st.shown = 150; render(); });
 $('#left').addEventListener('change', (e) => { st.left = e.target.checked; render(); });
+$('#dotsOn').addEventListener('change', (e) => { st.dots = e.target.checked; render(); });
+$('#namesOn').addEventListener('change', (e) => { st.names = e.target.checked; render(); });
 </script>
 </body>
 </html>
