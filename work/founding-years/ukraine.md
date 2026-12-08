@@ -81,3 +81,34 @@ already had an entry and got nothing new are left as they are.
 - **Head shluchim's cities not yet dated:** Poltava, Vinnitza, Rovno, Ivano-Frankovsk, Kirovograd, Korosten, Belaya
   Tserkov, Belgorod-Dnestrovsky, Proskurov (Khmelnytskyi) and Pervomaisk. Chabadpedia has Segal (Poltava); read the
   others.
+
+## Round 2 (batch ua-02, Dec 8; `ukraine/ua02.py`)
+
+Owner: "Do the second Ukraine round now". Stopped partway, because the owner's usage was running out.
+
+**Result:** 56 of 109 listings have a real year (18 high, 34 medium, 4 low), up from 44. There are also 9 ranges and 7
+fallbacks. No year: 7 by-2004 and 30 batch.
+
+**New years:**
+- High: Vinnitza (Sept 2002) and Korosten (1992), from the federation's own pages on fjc.org.ua.
+- High: Belaya Tserkov 2001, Pervomaisk (Jan 2004), the Chernovtsy school (Feb 2004) and the Kirovograd school (Jan
+  2001), from Lechaim.
+- Kremenchug went up to high (1998: "8 months in the city" in July 1999).
+- Medium: Poltava 2001, Kirovograd 1994, Belgorod-Dnestrovsky 2001, the Kremenchug school 1999 and Odessa's Ohr Avner
+  school 1999.
+- Low: the Kremenchug charity center 2003.
+
+**New sources:**
+- **fjc.org.ua** (through Firecrawl, with onlyMainContent and nav/header/footer/img excluded, about 1-5 KB a page).
+  - It has a page per city, with a history section and a page on each rabbi ("Винница: Шауль Горовиц", aid 5524380).
+  - Graded high, like FEOR's city pages in Russia.
+  - The communities index (aid 1181324) is paged.
+- **Lechaim 140–152** (2003–04): the FJC news is split into `<no>/FEDE/<nn>.htm` pages, which the old fetch missed (283
+  pages, now in the scratchpad). Later issues have pages like `167/VZR/D02.htm`.
+
+**Still open:**
+- **Rovno:** jewish.ru 113383 says the federation brought the Schneersohns "four years ago", but its date isn't known
+  yet.
+- **Ivano-Frankovsk:** Kolesnik is a local rabbi (born 1957); no year found.
+- **Khmelnytskyi:** Raskin by 2003, Faingold 2013, Teitelbaum since 2018; the first year is not known.
+- **Departments:** most still need the federation's city pages (Odessa, Zaporozhye, Lugansk, Izmail, Kiev).
