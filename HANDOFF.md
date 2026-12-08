@@ -38,11 +38,13 @@ site's picture), don't keep retrying with curl (the classifier also blocks that 
   `python3 -I scripts/build-research.py` → web/data/research.json (+ research-notes.json, loaded when a listing is
   opened). **Rerun it after every change to data/founding-years.json** (as with build-growth.py).
 - Later Dec 8: the map is the page's main view (shetachim shaded by % high / % with a year / left to do; a dot per
-  listing). Then a **By source** tab (owner: "how many are sourced from here, how many are sourced from there, and then
-  you can actually go look at the source and see the sentence or the website"): counts, share, status mix and % high by
-  kind of site, kind of source and every site (577 sites); tap a row and the Listings show only those, each with its
-  source link and the sentence of its note that names that source (build-research.py picks it: `q` in
-  research-notes.json). Filters stay in the URL (`#fam=`, `#site=`, `#how=`). **therebbesimpact.com is its own
+  listing). Sources (owner: "how many are sourced from here, how many are sourced from there, and then you can actually
+  go look at the source and see the sentence or the website"; then "within a country shetach ... the breakdown of type of
+  source", and "why is this so convoluted"): the top card shows, for whatever is picked (everywhere, a region, a
+  shetach), the status bar and a **Where the years come from** bar with a chip per kind of site (count, %); tap a chip
+  for those listings, each with its source link and the sentence of its note that names that source (`q` in
+  research-notes.json). The same breakdown is in a shetach's map panel and as a Sources bar in the By shetach table; a
+  third tab, Every source site, lists the 573 sites. Filters stay in the URL (`#sh=`, `#fam=`, `#site=`, `#how=`). **therebbesimpact.com is its own
   category, never labelled Merkos** (owner, Dec 8); its 'list' entries show as "therebbesimpact.com record". The kinds of
   site are lists in build-research.py (FAMILIES, F); a site in none of them is a center's own site if its name looks
   like one (chabad, jewish, shul...), else "Other sites".

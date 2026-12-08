@@ -70,11 +70,16 @@ td .mini { width: 160px; height: 10px; border-radius: 5px; }
 /* where the years come from (owner, Dec 8: "how many are sourced from here, how many are sourced from there, and then you
    can actually go look at the source and see the sentence or the website"): counts by kind of site, kind of source and
    site; tap one for its listings, each with its link and the sentence of its note that quotes it */
-.srcgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 26px; }
-.srcgrid > div { min-width: 0; }
-.srch { font: 600 13px Inter, sans-serif; margin: 14px 0 2px; }
 .srcsub { color: var(--muted); font-size: 12px; margin: 0 0 6px; }
 tr.on td { background: var(--soft); font-weight: 600; }
+.lbl { font: 600 11px Inter, sans-serif; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); margin: 4px 0 6px; }
+#where { margin-top: 12px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+#where:empty { display: none; }
+#where b { font-size: 18px; }
+.chip.sel { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+#tip .lbl { margin: 10px 0 2px; }
+#tip tr.click td { cursor: pointer; }
+#tip tr.click:hover td { background: var(--soft); }
 td .d { color: var(--muted); font-size: 11.5px; font-weight: 400; line-height: 1.3; }
 .sitebar { display: flex; gap: 8px; align-items: center; margin: 4px 0 6px; flex-wrap: wrap; }
 .sitebar input { font: 14px Inter, sans-serif; color: var(--ink); background: var(--soft); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; flex: 1 1 200px; }
@@ -130,7 +135,6 @@ h3 { font: 600 11px Inter, sans-serif; letter-spacing: .05em; text-transform: up
   .big { gap: 10px 16px; margin: 10px 0 8px; }
   .big div b { font-size: 18px; }
   td .mini { width: 64px; }
-  .srcgrid { grid-template-columns: 1fr; }
   td, th { padding-inline: 5px; }
   .hide-sm { display: none; }
   .kv { grid-template-columns: 92px 1fr; }
@@ -148,9 +152,14 @@ h3 { font: 600 11px Inter, sans-serif; letter-spacing: .05em; text-transform: up
 <div class="wrap">
   <div class="card">
     <div class="scopes" id="scopes"></div>
+    <div id="where"></div>
     <div class="big" id="big"></div>
+    <div class="lbl">Status</div>
     <div class="bar" id="bar"></div>
     <div class="legend" id="legend"></div>
+    <div class="lbl" style="margin-top:16px">Where the years come from</div>
+    <div class="bar" id="sbar"></div>
+    <div class="legend" id="slegend"></div>
   </div>
   <div class="card mapcard">
     <div class="maptools"><span class="muted">Shade the shetachim by</span><div class="seg" id="shade"></div>
@@ -189,6 +198,9 @@ const HOW = { stated: 'Stated by the center or a paper', list: 'Published list',
   anniversary: '"N years ago", counted back', directory: 'Directory, IRS or state filing', 'first-mention': 'Earliest mention found',
   range: 'Bounded (by / after)', 'same-place': 'Same place as a dated one', 'not-found': 'Not found', listing: 'Listing date (fallback)', bio: 'Biography',
   none: 'No source (not researched yet)' };
+// the kinds of site a year comes from (scripts/build-research.py FAMILIES), each with its colour
+const SRC = { tri: '#f28e2b', chabadnews: '#4e79a7', own: '#59a14f', press: '#76b7b2', listing: '#edc948', register: '#9c755f',
+  archive: '#b07aa1', wiki: '#ff9da7', social: '#e15759', fund: '#d37295', other: '#8cd17d', none: '#cfd5d9' };
 const SCOPES = [['all', 'Everywhere'], ['na', 'US & Canada'], ['il', 'Israel'], ['la', 'Latin America'], ['rest', 'Rest of the world']];
 const LATAM = new Set(['MEX','ARG','BRA','CHL','URY','VEN','COL','PER','CRI','PAN','GTM','ECU','BOL','PRY','DOM','CUB','PRI','SLV','HND','NIC','JAM','BHS','TTO','BRB','CUW','ABW','CYM']);
 const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
@@ -248,9 +260,14 @@ function render() {
     [(cnt.range + cnt.open + cnt.fallback).toLocaleString(), 'researched, no year']].map(([a, l]) => `<div><b>${a}</b><span>${l}</span></div>`).join('');
   $('#bar').innerHTML = STATUS.map(([k, l]) => cnt[k] ? `<i style="width:${cnt[k] / n * 100}%;background:${col(k)}" title="${l}: ${cnt[k]}"></i>` : '').join('');
   $('#legend').innerHTML = STATUS.map(([k, l, t]) => `<button class="chip${st.on.has(k) ? '' : ' off'}" data-st="${k}" title="${esc(t)}"><span class="dot" style="background:${col(k)}"></span>${l} <span class="n">${cnt[k].toLocaleString()}</span></button>`).join('');
-  $('#tabs').innerHTML = [['sh', 'By shetach'], ['src', 'By source'], ['list', 'Listings']].map(([k, l]) => `<button class="pill${st.tab === k ? ' on' : ''}" data-tab="${k}">${l}</button>`).join('');
+  // where the years come from, for the same place (whatever source is picked, so the picked one shows among the rest)
+  const sb = base(true), sn = sb.length || 1, fams = srcMix(sb);
+  $('#where').innerHTML = st.sh ? `<b>${esc(D.shetachim[st.sh]?.name || st.sh)}</b><span class="muted">${esc(D.shetachim[st.sh]?.head || '')}</span><button class="chip" data-clr="sh">× All shetachim</button>` : '';
+  $('#sbar').innerHTML = fams.map(([k, c]) => `<i style="width:${c / sn * 100}%;background:${SRC[k]}" title="${esc(FAM[k]?.label)}: ${c}"></i>`).join('');
+  $('#slegend').innerHTML = fams.map(([k, c]) => `<button class="chip${st.fam === k ? ' sel' : ''}" data-fam="${k}" title="${esc(FAM[k]?.desc || '')}: tap for these listings, with what each source says"><span class="dot" style="background:${SRC[k]}"></span>${esc(FAM[k]?.label || k)} <span class="n">${c.toLocaleString()} · ${Math.round(c / sn * 100)}%</span></button>`).join('');
+  $('#tabs').innerHTML = [['sh', 'By shetach'], ['list', 'Listings'], ['src', 'Every source site']].map(([k, l]) => `<button class="pill${st.tab === k ? ' on' : ''}" data-tab="${k}">${l}</button>`).join('');
   for (const t of ['sh', 'src', 'list']) $('#t-' + t).hidden = st.tab !== t;
-  $('#active').innerHTML = [['fam', 'Kind of site', FAM[st.fam]?.label], ['site', 'Site', st.site], ['how', 'Kind of source', HOW[st.how] || st.how]]
+  $('#active').innerHTML = [['fam', 'Source', FAM[st.fam]?.label], ['site', 'Site', st.site], ['how', 'Kind of source', HOW[st.how] || st.how]]
     .filter(([k]) => st[k]).map(([k, l, v]) => `<button class="chip" data-clr="${k}" title="Remove this filter">${l}: <b>${esc(v)}</b> ×</button>`).join('');
   $('#shade').innerHTML = SHADES.map(([k, l]) => `<button class="${st.shade === k ? 'on' : ''}" data-shade="${k}">${l}</button>`).join('');
   const rows = b.filter((r) => st.on.has(r.status));
@@ -264,10 +281,12 @@ function renderSh(b) {
   const S = { todo: (a, b) => b.todo - a.todo || b.c.n - a.c.n, name: (a, b) => a.name.localeCompare(b.name), n: (a, b) => b.c.n - a.c.n,
     high: (a, b) => b.c.high / b.c.n - a.c.high / a.c.n };
   rows.sort(S[st.sort] || S.todo);
-  $('#t-sh').innerHTML = `<table><thead><tr><th data-sort="name">Shetach</th><th data-sort="n" class="hide-sm">Listings</th><th></th><th data-sort="high">High</th><th data-sort="todo">No year</th></tr></thead><tbody>${
+  const mix = new Map(); for (const r of b) { const k = r.sid || '—'; if (!mix.has(k)) mix.set(k, []); mix.get(k).push(r); }
+  $('#t-sh').innerHTML = `<table><thead><tr><th data-sort="name">Shetach</th><th data-sort="n" class="hide-sm">Listings</th><th>Status</th><th data-sort="high">High</th><th data-sort="todo">No year</th><th class="hide-sm">Sources</th></tr></thead><tbody>${
     rows.map(({ k, c, name, todo }) => `<tr class="click" data-sid="${esc(k)}"><td><b>${esc(name)}</b><div class="muted" style="font-size:12px">${esc(D.shetachim[k]?.head || '')}</div></td><td class="num hide-sm">${c.n}</td><td><div class="bar mini">${
-      STATUS.map(([s]) => c[s] ? `<i style="width:${c[s] / c.n * 100}%;background:${col(s)}"></i>` : '').join('')}</div></td><td class="num">${Math.round(c.high / c.n * 100)}%</td><td class="num">${todo || '<span class="muted">0</span>'}</td></tr>`).join('')
-  }</tbody></table><p class="muted" style="font-size:12px;margin:8px 2px 0">Tap a shetach to see its listings. "No year" = range, open, fallback and not researched.</p>`;
+      STATUS.map(([s]) => c[s] ? `<i style="width:${c[s] / c.n * 100}%;background:${col(s)}"></i>` : '').join('')}</div></td><td class="num">${Math.round(c.high / c.n * 100)}%</td><td class="num">${todo || '<span class="muted">0</span>'}</td><td class="hide-sm"><div class="bar mini">${
+      srcMix(mix.get(k)).map(([f, x]) => `<i style="width:${x / c.n * 100}%;background:${SRC[f]}" title="${esc(FAM[f]?.label)}: ${x}"></i>`).join('')}</div></td></tr>`).join('')
+  }</tbody></table><p class="muted" style="font-size:12px;margin:8px 2px 0">Tap a shetach for its numbers and where its years come from. "No year" = range, open, fallback and not researched. Sources: coloured as under "Where the years come from" above.</p>`;
 }
 // the notes, read once: for the sentence beside each source in the list, and the opened listing
 const loadNotes = () => notesP || (notesP = fetch('data/research-notes.json').then((x) => x.json()).catch(() => ({})).then((n) => (NOTES = n)));
@@ -292,6 +311,10 @@ function renderList(rows) {
 }
 // ---- by source: the listings in view (scope, shetach, search; not the source filters themselves) by kind of site, kind of
 // source and site, each with its share, its status mix and its share HIGH; tap one for its listings
+function srcMix(list) { // [[kind of site, listings]], most first, 'no source' last
+  const m = new Map(); for (const r of list) m.set(r.fam, (m.get(r.fam) || 0) + 1);
+  return [...m.entries()].sort((a, b) => (a[0] === 'none') - (b[0] === 'none') || b[1] - a[1]);
+}
 function tally(list, key) {
   const g = new Map();
   for (const r of list) { const k = key(r); if (!g.has(k)) g.set(k, Object.fromEntries([...STATUS.map((s) => [s[0], 0]), ['n', 0]])); const c = g.get(k); c[r.status]++; c.n++; }
@@ -304,14 +327,7 @@ function srcRows(items, attr, total, active) {
 const srcHead = () => `<thead><tr><th></th><th class="num">Listings</th><th class="num hide-sm">Share</th><th>Status</th><th class="num">High</th></tr></thead>`;
 function renderSrc() {
   const b = base(true), total = b.length || 1, linked = b.filter((r) => r.src);
-  const fams = tally(b, (r) => r.fam), hows = tally(b, (r) => r.how || 'none');
-  const famItems = D.families.filter(([k]) => fams.has(k)).map(([k, l, t]) => ({ k, c: fams.get(k), label: l, desc: t })).sort((x, y) => (x.k === 'none') - (y.k === 'none') || y.c.n - x.c.n);
-  const howItems = [...hows.entries()].map(([k, c]) => ({ k, c, label: HOW[k] || k })).sort((x, y) => (x.k === 'none') - (y.k === 'none') || y.c.n - x.c.n);
-  const nSites = new Set(linked.map((r) => r.site)).size;
-  $('#t-src').innerHTML = `<p class="srcsub" style="margin-top:8px">Of the <b>${b.length.toLocaleString()}</b> listings in view, <b>${linked.length.toLocaleString()}</b> (${Math.round(linked.length / total * 100)}%) have a source link, from <b>${nSites.toLocaleString()}</b> different sites. Tap any row for its listings, each with its link and the sentence its notes quote from it.</p>
-    <div class="srcgrid"><div><div class="srch">Kind of site</div><table>${srcHead('Kind of site')}<tbody>${srcRows(famItems, 'fam', total, st.fam)}</tbody></table></div>
-    <div><div class="srch">Kind of source</div><p class="srcsub">How the year was got from it</p><table>${srcHead('Kind of source')}<tbody>${srcRows(howItems, 'how', total, st.how)}</tbody></table></div></div>
-    <div class="srch" style="margin-top:22px">Every site</div><div class="sitebar"><input type="search" id="siteq" placeholder="Find a site (crownheights, propublica, wikipedia…)" value="${esc(st.siteq)}" autocomplete="off"><span class="muted" style="font-size:12px" id="sitecount"></span></div>
+  $('#t-src').innerHTML = `<div class="sitebar" style="margin-top:10px"><input type="search" id="siteq" placeholder="Find a site (crownheights, propublica, wikipedia…)" value="${esc(st.siteq)}" autocomplete="off"><span class="muted" style="font-size:12px" id="sitecount"></span></div>
     <table>${srcHead('Site')}<tbody id="sitebody"></tbody></table><div id="sitemore"></div>`;
   renderSites(linked, total);
 }
@@ -412,6 +428,8 @@ function showTip(sid, pin) {
     <div class="bar">${STATUS.map(([s]) => c[s] ? `<i style="width:${c[s] / c.n * 100}%;background:${col(s)}"></i>` : '').join('')}</div>
     <table>${STATUS.filter(([s]) => c[s]).map(([s, l]) => `<tr><td><span class="dot" style="background:${col(s)}"></span></td><td>${l}</td><td class="num">${c[s]}</td><td class="num muted">${pc(c[s])}</td></tr>`).join('')}
     <tr><td></td><td><b>With a year</b></td><td class="num"><b>${c.dated}</b></td><td class="num"><b>${pc(c.dated)}</b></td></tr></table>
+    <div class="lbl">Where the years come from</div>
+    <table>${srcMix(base(true).filter((r) => r.sid === sid)).map(([f, x]) => `<tr class="click" data-fam="${f}" data-in="${esc(sid)}"><td><span class="dot" style="background:${SRC[f]}"></span></td><td>${esc(FAM[f]?.label || f)}</td><td class="num">${x}</td><td class="num muted">${pc(x)}</td></tr>`).join('')}</table>
     ${pin ? `<button class="pill go" data-sid="${esc(sid)}">Show its ${c.n} listings ↓</button>` : '<div class="muted" style="margin-top:6px">Tap the area to keep this open.</div>'}`;
   $('#tip').hidden = false;
   if (mapReady) map.setFilter('sh-sel', ['==', ['get', 'sid'], st.sh || sid]);
@@ -441,11 +459,14 @@ document.addEventListener('click', (e) => {
   const t = e.target.closest('[data-scope],[data-st],[data-tab],[data-sid],[data-id],[data-sort],[data-shade],[data-tipx],[data-fam],[data-site],[data-how],[data-clr],[data-sitesall],#more,#dx');
   if (!t) return;
   if (t.dataset.sitesall) { st.sitesAll = true; return renderSites(); }
-  if (t.dataset.clr) { st[t.dataset.clr] = ''; if (t.dataset.clr === 'how') $('#how').value = ''; st.shown = 150; return render(); }
-  if (t.dataset.fam || t.dataset.site || t.dataset.how) { // a source row: its listings, with their links and sentences
-    const k = t.dataset.fam ? 'fam' : t.dataset.site ? 'site' : 'how', v = t.dataset[k];
-    st.fam = ''; st.site = ''; st.how = ''; st[k] = v; $('#how').value = st.how; st.tab = 'list'; st.shown = 150; render();
-    return $('#tabs').scrollIntoView({ behavior: 'smooth' });
+  if (t.dataset.clr) { st[t.dataset.clr] = ''; if (t.dataset.clr === 'how') $('#how').value = ''; if (t.dataset.clr === 'sh') $('#sh').value = ''; st.shown = 150; return render(); }
+  if (t.dataset.fam || t.dataset.site || t.dataset.how) { // a source: its listings, each with its link and what it says
+    const k = t.dataset.fam ? 'fam' : t.dataset.site ? 'site' : 'how', v = t.dataset[k], again = st[k] === v && !t.dataset.in;
+    st.fam = ''; st.site = ''; st.how = ''; if (!again) st[k] = v; $('#how').value = st.how; st.shown = 150;
+    if (t.dataset.in) { st.sh = t.dataset.in; $('#sh').value = st.sh; hideTip(); }
+    if (!again) st.tab = 'list';
+    render();
+    return again || $('#tabs').scrollIntoView({ behavior: 'smooth' });
   }
   if (t.id === 'dx') return closeDetail();
   if (t.dataset.tipx) return hideTip();
@@ -455,7 +476,10 @@ document.addEventListener('click', (e) => {
   else if (t.dataset.st) { const k = t.dataset.st; if (st.on.has(k) && st.on.size === STATUS.length) { st.on = new Set([k]); } else if (st.on.has(k)) { st.on.delete(k); if (!st.on.size) st.on = new Set(STATUS.map((s) => s[0])); } else st.on.add(k); st.shown = 150; }
   else if (t.dataset.tab) st.tab = t.dataset.tab;
   else if (t.dataset.sort) st.sort = t.dataset.sort;
-  else if (t.dataset.sid) { st.sh = t.dataset.sid; $('#sh').value = st.sh; st.tab = 'list'; st.shown = 150; if (t.closest('#tip')) { hideTip(); render(); return $('#tabs').scrollIntoView({ behavior: 'smooth' }); } }
+  else if (t.dataset.sid) { // a shetach: its numbers and sources on top, its listings below
+    st.sh = t.dataset.sid; $('#sh').value = st.sh; st.tab = 'list'; st.shown = 150; hideTip(); render();
+    return document.querySelector('.wrap').scrollIntoView({ behavior: 'smooth' });
+  }
   else if (t.dataset.id) return openDetail(t.dataset.id);
   render();
 });
