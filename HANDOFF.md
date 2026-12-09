@@ -41,6 +41,11 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
   Hamilton ON LOW 1994 to range by 1984; Montpellier by 1996; Bryansk by 2000; notes on 6 more for the owner (La Plata,
   Lyon 6, Creteil, Recife, Tempe ASU, West Palm Beach). Details and the sweep outputs: last-67.md "The old-directory
   sweep", work/founding-years/olddir/.
+  Then the 1984 and 1986 Jewish Directory and Almanac lists (the owner's screenshots): batch od-02, 26 entries:
+  Porto Alegre LOW 2005 to LOW 1980 (the founder, Liberow); 16 listings with an older Chabad house in the same city in
+  1984 noted for the owner (Albuquerque, Des Moines, Columbus, Pittsburgh campus, San Francisco, Fairfax, USF,
+  Cincinnati, Shaloh House, New London, Tempe, Belo Horizonte, Windsor, London ON, Mexico City, Rio). Mahane Israel
+  5680747 has an impossible 1884. last-67.md "The 1984 and 1986 almanac lists".
 - Listing date as a year outside the US/Canada (Dec 9, high years vs listings after 22 Jul 2004): 3+ years late for
   24% of 90 (16% of the 79 founded 2005 or later); the US/Canada 9% of 657 (4% of 617). Late ones are mostly
   pre-2005 centers listed later. Israel 25% of 16.

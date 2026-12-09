@@ -905,7 +905,7 @@
    "year": 2009,
    "how": "stated",
    "source": "https://www.shaareyzedekwindsor.com/index.php/about-our-synagogue/rabbismessage?start=21",
-   "note": "Congregation Shaarey Zedek, Windsor: 'Rabbi Galperin became the rabbi at Congregation Shaarey Zedek in June, 2009.' CrownHeights.info, 2 Aug 2012 (https://crownheights.info/shlichus/45935/canadian-towns-jewish-community-revitalized): local families 'three years ago welcomed Rabbi Sholom and Rivka Galperin into their community'; they 'established a Chabad House separate from the synagogue in their home' (no year given for that). Essex County, Ontario is in the Michigan shetach (owner, Oct 1); the first pass of the pilot left it out.",
+   "note": "Congregation Shaarey Zedek, Windsor: 'Rabbi Galperin became the rabbi at Congregation Shaarey Zedek in June, 2009.' CrownHeights.info, 2 Aug 2012 (https://crownheights.info/shlichus/45935/canadian-towns-jewish-community-revitalized): local families 'three years ago welcomed Rabbi Sholom and Rivka Galperin into their community'; they 'established a Chabad House separate from the synagogue in their home' (no year given for that). Essex County, Ontario is in the Michigan shetach (owner, Oct 1); the first pass of the pilot left it out. The Jewish Directory and Almanac (1984), its list 'Lubavitch Centers / Chabad', pp. 80-81 (https://archive.org/details/jewishdirectorya0000unse; a lending copy, read from the owner's screenshots, Dec 9): 'Chabad House, Rabbi Y. Hecht | 1059 Dougall | Windsor | ON | (519) 258-1225': an earlier Chabad House in Windsor, 25 years before the Galperins (2009). Not changed; for the owner (is this the same place, or an earlier house that closed?).",
    "confidence": "high",
    "people": [
     {
@@ -918,6 +918,15 @@
      "role": "founder",
      "from": "2009"
     }
+   ],
+   "earlier": [
+    {
+     "where": "Chabad House, 1059 Dougall Avenue, Windsor (Rabbi Y. Hecht)",
+     "from": null,
+     "until": null,
+     "source": "https://archive.org/details/jewishdirectorya0000unse",
+     "note": "listed in the 1984 directory: 'Chabad House, Rabbi Y. Hecht | 1059 Dougall | Windsor | ON | (519) 258-1225'"
+    }
    ]
   },
   "117632": {
@@ -927,7 +936,7 @@
    "year": 1987,
    "how": "stated",
    "source": "https://teacherstrading.com/shop/Torahstudies",
-   "note": "His profile: 'In the summer of 1987, Rabbi Gurkow started and led a community Shabbat Service at the Shaloh House in Stoughton, MA ... they moved to Stoughton, MA to start the Shaloh House Lubavitch Educational Center.' Stoughton Journal (COLlive, 'And then I met Chabad'): 'Gurkow first got involved in the mid '80s.' (GuideStar's 1991 is the IRS ruling year.)",
+   "note": "His profile: 'In the summer of 1987, Rabbi Gurkow started and led a community Shabbat Service at the Shaloh House in Stoughton, MA ... they moved to Stoughton, MA to start the Shaloh House Lubavitch Educational Center.' Stoughton Journal (COLlive, 'And then I met Chabad'): 'Gurkow first got involved in the mid '80s.' (GuideStar's 1991 is the IRS ruling year.) The Jewish Directory and Almanac (1984), its list 'Lubavitch Centers / Chabad', pp. 80-81 (https://archive.org/details/jewishdirectorya0000unse; a lending copy, read from the owner's screenshots, Dec 9): 'Shalom House | 68 Smith Road | Milton | MA | 02186 | (617) 333-0477': a Shaloh House south of Boston three years before Rabbi Gurkow's 1987. Not changed; for the owner (is this the same place, or an earlier house that closed?).",
    "confidence": "high",
    "people": [
     {
@@ -935,6 +944,15 @@
      "role": "founder",
      "from": "1987",
      "note": "'In the summer of 1987, Rabbi Gurkow started and led a community Shabbat Service at the Shaloh House in Stoughton'; he and his wife then moved there to start it (his biography); GuideStar: 'Rabbi Mendel Gurkow'"
+    }
+   ],
+   "earlier": [
+    {
+     "where": "Shaloh House, 68 Smith Road, Milton",
+     "from": null,
+     "until": null,
+     "source": "https://archive.org/details/jewishdirectorya0000unse",
+     "note": "listed in the 1984 directory: 'Shalom House | 68 Smith Road | Milton | MA | 02186 | (617) 333-0477'"
     }
    ]
   },
@@ -1829,7 +1847,7 @@
    "year": 1991,
    "how": "stated",
    "source": "https://www.chabadcolumbus.com/templates/articlecco_cdo/aid/4667827/jewish/About-Chabad-Columbus.htm",
-   "note": "Chabad Columbus: the Kaltmanns 'set out in 1991' and 'began their work in Central Ohio as Directors at the OSU Chabad House'. The Deitsch family has served OSU's students 'since 1996' (Columbus Jewish News); a ChabadInfo piece calls the house 'instituted 26 years ago'. So Chabad at OSU from 1991, its own house perhaps from 1996.",
+   "note": "Chabad Columbus: the Kaltmanns 'set out in 1991' and 'began their work in Central Ohio as Directors at the OSU Chabad House'. The Deitsch family has served OSU's students 'since 1996' (Columbus Jewish News); a ChabadInfo piece calls the house 'instituted 26 years ago'. So Chabad at OSU from 1991, its own house perhaps from 1996. The Jewish Directory and Almanac (1984), its list 'Lubavitch Centers / Chabad', pp. 80-81 (https://archive.org/details/jewishdirectorya0000unse; a lending copy, read from the owner's screenshots, Dec 9): 'House of Tradition | 57 East 14th Avenue | Columbus | OH | 43201 | (614) 294-3296': a student house by Ohio State in the Lubavitch list, seven years before 1991. Not changed; for the owner (is this the same place, or an earlier house that closed?).",
    "confidence": "medium",
    "people": [
     {
@@ -1847,6 +1865,15 @@
      "name": "Sarah Deitsch",
      "role": "director",
      "from": "1996"
+    }
+   ],
+   "earlier": [
+    {
+     "where": "House of Tradition, 57 East 14th Avenue, Columbus (by Ohio State)",
+     "from": null,
+     "until": null,
+     "source": "https://archive.org/details/jewishdirectorya0000unse",
+     "note": "listed in the 1984 directory: 'House of Tradition | 57 East 14th Avenue | Columbus | OH | 43201 | (614) 294-3296'"
     }
    ]
   },
@@ -2246,7 +2273,7 @@
    "year": 1982,
    "how": "stated",
    "source": "https://www.chabad.org/article.asp?aid=585088",
-   "note": "A Chabad.org article: Rabbi Yosef Posner 'settled here with wife Frumie in 1987' (the Friedmans joined in 1993). But in the Huntsville Times (Sept 2010) Rabbi Posner recalled 'my beginning here in Birmingham (in the early '80s)' — perhaps visits before he settled. Checked (Nov 7): Southern Jewish Life, July 10 2026 ('Chabad of Alabama establishes a foundation', https://southernjewishlife.substack.com/p/chabad-of-alabama-establishes-a-foundation): 'Chabad in Birmingham was established in 1982, the Posners arrived in 1987.' That fits Rabbi Posner's 'my beginning here in Birmingham (in the early '80s)'; so the year is Chabad's start in Birmingham, 1982 (was 1987, the Posners' settling). Medium: who began it in 1982 isn't said.",
+   "note": "A Chabad.org article: Rabbi Yosef Posner 'settled here with wife Frumie in 1987' (the Friedmans joined in 1993). But in the Huntsville Times (Sept 2010) Rabbi Posner recalled 'my beginning here in Birmingham (in the early '80s)' — perhaps visits before he settled. Checked (Nov 7): Southern Jewish Life, July 10 2026 ('Chabad of Alabama establishes a foundation', https://southernjewishlife.substack.com/p/chabad-of-alabama-establishes-a-foundation): 'Chabad in Birmingham was established in 1982, the Posners arrived in 1987.' That fits Rabbi Posner's 'my beginning here in Birmingham (in the early '80s)'; so the year is Chabad's start in Birmingham, 1982 (was 1987, the Posners' settling). Medium: who began it in 1982 isn't said. The Jewish Directory and Almanac (1984), its list 'Lubavitch Centers / Chabad', pp. 80-81 (https://archive.org/details/jewishdirectorya0000unse; a lending copy, read from the owner's screenshots, Dec 9): 'Chabad Lubavitch | 3348 Stoneridge Lane | Mountainbrook | AL | 35243 | (205) 967-4417': Chabad was in the Birmingham area by 1984, which agrees with the early 1980s (and not 1987).",
    "confidence": "medium",
    "people": [
     {
@@ -2407,7 +2434,7 @@
    "year": 1990,
    "how": "anniversary",
    "source": "https://www.chabadba.com/7479870",
-   "note": "Its own '36 Year Gala' page (gala 16 Feb 2027): 'Thirty six years ago, Rabbi Yisroel and Chana Mangel arrived in Cincinnati' (1990 or 1991). GuideStar's ruling year for Congregation Lubavitch aka Chabad Jewish Center of Blue Ash is 1990. It began as Shabbat meals in the Mangels' Hunters Creek apartment, then a building on Kenwood Road; the Hunt Road center was in use from Sept 2004, grand opening 11 Sept 2005 (Community Press, 7 Sept 2005). Checked (Nov 7): Chabad.org News (Oct 2025, 'Chabad Rebbetzin named Cincinnati Enquirer Woman of the Year', https://www.chabad.org/news/article_cdo/aid/7093699): the Rebbe 'sent the Mangels to Cincinnati in 1990, where they established Chabad of Blue Ash'. So 1990, high.",
+   "note": "Its own '36 Year Gala' page (gala 16 Feb 2027): 'Thirty six years ago, Rabbi Yisroel and Chana Mangel arrived in Cincinnati' (1990 or 1991). GuideStar's ruling year for Congregation Lubavitch aka Chabad Jewish Center of Blue Ash is 1990. It began as Shabbat meals in the Mangels' Hunters Creek apartment, then a building on Kenwood Road; the Hunt Road center was in use from Sept 2004, grand opening 11 Sept 2005 (Community Press, 7 Sept 2005). Checked (Nov 7): Chabad.org News (Oct 2025, 'Chabad Rebbetzin named Cincinnati Enquirer Woman of the Year', https://www.chabad.org/news/article_cdo/aid/7093699): the Rebbe 'sent the Mangels to Cincinnati in 1990, where they established Chabad of Blue Ash'. So 1990, high. The Jewish Directory and Almanac (1984), its list 'Lubavitch Centers / Chabad', pp. 80-81 (https://archive.org/details/jewishdirectorya0000unse; a lending copy, read from the owner's screenshots, Dec 9): 'Chabad House | 1636 Summit Road | Cincinnati | OH | 45237 | (513) 821-5100'; and 'Lubavitch | 1542 Beaverton | Cincinnati | OH | 45237 | (513) 761-5200': Chabad in Cincinnati six years before the Mangels (1990); not shown to be this house in Blue Ash. Not changed; for the owner (is this the same place, or an earlier house that closed?).",
    "confidence": "high",
    "people": [
     {
@@ -2419,6 +2446,15 @@
      "name": "Chana Mangel",
      "role": "founder",
      "from": "1990"
+    }
+   ],
+   "earlier": [
+    {
+     "where": "Chabad House, 1636 Summit Road, and Lubavitch, 1542 Beaverton Avenue, Cincinnati (Roselawn)",
+     "from": null,
+     "until": null,
+     "source": "https://archive.org/details/jewishdirectorya0000unse",
+     "note": "listed in the 1984 directory: 'Chabad House | 1636 Summit Road | Cincinnati | OH | 45237 | (513) 821-5100'; and 'Lubavitch | 1542 Beaverton | Cincinnati | OH | 45237 | (513) 761-5200'"
     }
    ]
   },
@@ -2851,7 +2887,7 @@
    "year": 1992,
    "how": "stated",
    "source": "https://chabadnm.org/6164502",
-   "note": "Its About page: 'Established with the blessing of the Lubavitcher Rebbe in 1992', directed by Rabbi Chaim and Devorah Leah Schmukler. Open at 4000 San Pedro Blvd. NE by Dec 1995 (a bar mitzvah invitation in the Southwest Jewish Archives).",
+   "note": "Its About page: 'Established with the blessing of the Lubavitcher Rebbe in 1992', directed by Rabbi Chaim and Devorah Leah Schmukler. Open at 4000 San Pedro Blvd. NE by Dec 1995 (a bar mitzvah invitation in the Southwest Jewish Archives). The Jewish Directory and Almanac (1984), its list 'Lubavitch Centers / Chabad', pp. 80-81 (https://archive.org/details/jewishdirectorya0000unse; a lending copy, read from the owner's screenshots, Dec 9): 'Chabad House | 1801 Sigmi Chi | Albuquerque | NM | 87106 | (505) 242-2231': a Chabad House in Albuquerque eight years before 1992. Not changed; for the owner (is this the same place, or an earlier house that closed?).",
    "confidence": "high",
    "people": [
     {
@@ -2861,6 +2897,15 @@
     {
      "name": "Devorah Leah Schmukler",
      "role": "director"
+    }
+   ],
+   "earlier": [
+    {
+     "where": "Chabad House, 1801 Sigma Chi Road NE, Albuquerque (by the University of New Mexico)",
+     "from": null,
+     "until": null,
+     "source": "https://archive.org/details/jewishdirectorya0000unse",
+     "note": "listed in the 1984 directory: 'Chabad House | 1801 Sigmi Chi | Albuquerque | NM | 87106 | (505) 242-2231'"
     }
    ]
   },
@@ -4458,7 +4503,7 @@
    "year": 1992,
    "how": "stated",
    "source": "https://crownheights.info/shlichus/521853/in-iowa-rabbi-serves-up-great-food-and-greater-wisdom",
-   "note": "Chabad.org: 'Since 1992, when Rabbi Yossi and Chanie Jacobson first established Lubavitch of Iowa in Des Moines'; the Jewish Virtual Library also has 1992.",
+   "note": "Chabad.org: 'Since 1992, when Rabbi Yossi and Chanie Jacobson first established Lubavitch of Iowa in Des Moines'; the Jewish Virtual Library also has 1992. The Jewish Directory and Almanac (1984), its list 'Lubavitch Centers / Chabad', pp. 80-81 (https://archive.org/details/jewishdirectorya0000unse; a lending copy, read from the owner's screenshots, Dec 9): 'Chabad House | 2923 University Avenue | Des Moines | IA | 50311 | (515) 277-0770': a Chabad House in Des Moines eight years before 1992. Not changed; for the owner (is this the same place, or an earlier house that closed?).",
    "confidence": "high",
    "people": [
     {
@@ -4470,6 +4515,15 @@
      "name": "Chanie Jacobson",
      "role": "founder",
      "from": "1992"
+    }
+   ],
+   "earlier": [
+    {
+     "where": "Chabad House, 2923 University Avenue, Des Moines (by Drake University)",
+     "from": null,
+     "until": null,
+     "source": "https://archive.org/details/jewishdirectorya0000unse",
+     "note": "listed in the 1984 directory: 'Chabad House | 2923 University Avenue | Des Moines | IA | 50311 | (515) 277-0770'"
     }
    ]
   },
@@ -5111,7 +5165,7 @@
    "how": "stated",
    "confidence": "high",
    "source": "https://jweekly.com/2014/06/20/the-rebbes-army-chabad-keeps-growing-in-the-bay-area/",
-   "note": "'In 1985 the couple [Rabbi Yosef and Hinda Langer] moved across the bay to open Chabad of San Francisco' (J., June 2014); the center's own history page agrees: they 'moved to the city in 1985' (https://chabadsf.org/392042/). Langer had started the Union Square menorah in 1975, from Berkeley. lubavitch.com's center directory as archived Aug 29 2010 lists it at 834 28th Avenue, San Francisco; it is now at 873 Sutter Street, so it moved after Aug 2010 (dated below). 834 28th Avenue is now the Bais Menachem Yeshiva Day School's address. Archived copies of its chabad.org listing (Wayback Machine) date the move: still at that address in May 2015 (listed as 830-832 28th Avenue, the same address); then at 496 Natoma Street, San Francisco (Oct 2017); so it moved to the present address after Oct 2017.",
+   "note": "'In 1985 the couple [Rabbi Yosef and Hinda Langer] moved across the bay to open Chabad of San Francisco' (J., June 2014); the center's own history page agrees: they 'moved to the city in 1985' (https://chabadsf.org/392042/). Langer had started the Union Square menorah in 1975, from Berkeley. lubavitch.com's center directory as archived Aug 29 2010 lists it at 834 28th Avenue, San Francisco; it is now at 873 Sutter Street, so it moved after Aug 2010 (dated below). 834 28th Avenue is now the Bais Menachem Yeshiva Day School's address. Archived copies of its chabad.org listing (Wayback Machine) date the move: still at that address in May 2015 (listed as 830-832 28th Avenue, the same address); then at 496 Natoma Street, San Francisco (Oct 2017); so it moved to the present address after Oct 2017. The Jewish Directory and Almanac (1984), its list 'Lubavitch Centers / Chabad', pp. 80-81 (https://archive.org/details/jewishdirectorya0000unse; a lending copy, read from the owner's screenshots, Dec 9): 'Chabad House | 2415 Van Ness Avenue, #203 | San Francisco | CA | 94109 | (415) 928-0165': a Chabad House in San Francisco before the Langers moved there in 1985. Not changed; for the owner (is this the same place, or an earlier house that closed?).",
    "earlier": [
     {
      "where": "834 28th Avenue, San Francisco (its address in lubavitch.com's center directory as archived Aug 29 2010)",
@@ -5124,6 +5178,13 @@
      "from": null,
      "until": null,
      "source": "https://web.archive.org/web/20171028041301/http://www.chabad.org:80/centers/default_cdo/aid/117571/jewish/Chabad-of-S-Francisco.htm"
+    },
+    {
+     "where": "Chabad House, 2415 Van Ness Avenue #203, San Francisco",
+     "from": null,
+     "until": null,
+     "source": "https://archive.org/details/jewishdirectorya0000unse",
+     "note": "listed in the 1984 directory: 'Chabad House | 2415 Van Ness Avenue, #203 | San Francisco | CA | 94109 | (415) 928-0165'"
     }
    ],
    "people": [
@@ -9560,12 +9621,21 @@
    "how": "anniversary",
    "confidence": "medium",
    "source": "https://www.lubavitch.com/its-forty-years-for-chabad-of-the-conejo/",
-   "note": "Lubavitch.com, June 19 2019: over 1,300 people gathered 'to celebrate forty years of Chabad in the Conejo', so 1979 (The Acorn ran 'Chabad celebrates 40th anniversary' for a June 12 gala). The Acorn, May 11 2006: Rabbi Moshe Bryski was 'drafted for a temporary position' there that 'has lasted 22 years', so he came about 1984; therebbesimpact.com gives 1983 for the Bryskis. Counted back. Checked (Nov 6): no second source found.",
+   "note": "Lubavitch.com, June 19 2019: over 1,300 people gathered 'to celebrate forty years of Chabad in the Conejo', so 1979 (The Acorn ran 'Chabad celebrates 40th anniversary' for a June 12 gala). The Acorn, May 11 2006: Rabbi Moshe Bryski was 'drafted for a temporary position' there that 'has lasted 22 years', so he came about 1984; therebbesimpact.com gives 1983 for the Bryskis. Counted back. Checked (Nov 6): no second source found. The Jewish Directory and Almanac (1984), its list 'Lubavitch Centers / Chabad', pp. 80-81 (https://archive.org/details/jewishdirectorya0000unse; a lending copy, read from the owner's screenshots, Dec 9): 'Chabad of Conejo | 741 Lakefield Road #E | Westlake Village | CA | 91361 | (805) 497-9635': its early address (the Hebrew School later there became Chabad of Westlake Village, 117579).",
    "people": [
     {
      "name": "Rabbi Moshe Bryski",
      "role": "director",
      "from": "1984"
+    }
+   ],
+   "earlier": [
+    {
+     "where": "741 Lakefield Road #E, Westlake Village",
+     "from": null,
+     "until": null,
+     "source": "https://archive.org/details/jewishdirectorya0000unse",
+     "note": "listed in the 1984 directory: 'Chabad of Conejo | 741 Lakefield Road #E | Westlake Village | CA | 91361 | (805) 497-9635'"
     }
    ]
   },
@@ -14483,7 +14553,7 @@
    "year": 2001,
    "how": "stated",
    "source": "https://www.chabad.org/article.asp?aid=2869926",
-   "note": "Chabad.org (23 Feb 2015): 'Rabbi Mendy Fellig opened the Chabad House at the University of Miami in Coral Gables, Fla., with his wife, Henchi, in 2001'; at 1251 Hardee Rd. by 2011. An earlier Chabad House at UM: Wikipedia, 'In 1973, Eliezrie established the Chabad House at the University of Miami' (Rabbi David Eliezrie, later of Orange County); a Miami Herald report of 14 June 1974 announced its 'rap center'. Nothing found shows it ran without a break until 2001, so the year is the Felligs' opening and 1973 is kept under 'earlier'. (Was 1973, medium, before Nov 6.)",
+   "note": "Chabad.org (23 Feb 2015): 'Rabbi Mendy Fellig opened the Chabad House at the University of Miami in Coral Gables, Fla., with his wife, Henchi, in 2001'; at 1251 Hardee Rd. by 2011. An earlier Chabad House at UM: Wikipedia, 'In 1973, Eliezrie established the Chabad House at the University of Miami' (Rabbi David Eliezrie, later of Orange County); a Miami Herald report of 14 June 1974 announced its 'rap center'. Nothing found shows it ran without a break until 2001, so the year is the Felligs' opening and 1973 is kept under 'earlier'. (Was 1973, medium, before Nov 6.) The Jewish Directory and Almanac (1984), its list 'Lubavitch Centers / Chabad', pp. 80-81 (https://archive.org/details/jewishdirectorya0000unse; a lending copy, read from the owner's screenshots, Dec 9): 'Chabad House | 1540 Albenga Avenue | Coral Gables | FL | 33146 | (305) 661-7642': the earlier Chabad House at UM was still there in 1984.",
    "confidence": "high",
    "earlier": [
     {
@@ -16266,7 +16336,7 @@
    "year": 2009,
    "how": "news",
    "source": "https://umdmitzpeh.com/2025/09/29/opportunities-are-endless-new-chabad-family-joins-campus-community/",
-   "note": "The Diamondback/Mitzpeh (University of Maryland, 29 Sept 2025): Rabbi Pinny Backman 'and his family helped out for two years before moving to the University of South Florida in 2009'; he and his wife Chava direct Chabad at USF. IRS: 'Chabad At Usf Inc', exempt from Sept 2014.",
+   "note": "The Diamondback/Mitzpeh (University of Maryland, 29 Sept 2025): Rabbi Pinny Backman 'and his family helped out for two years before moving to the University of South Florida in 2009'; he and his wife Chava direct Chabad at USF. IRS: 'Chabad At Usf Inc', exempt from Sept 2014. The Jewish Directory and Almanac (1984), its list 'Lubavitch Centers / Chabad', pp. 80-81 (https://archive.org/details/jewishdirectorya0000unse; a lending copy, read from the owner's screenshots, Dec 9): 'Chabad House | CTR217, UC Box 2463, University of South Florida | Tampa | FL | 33617 | (813) 971-6768': a Chabad House at USF 25 years before the Backmans (2009). Not changed; for the owner (is this the same place, or an earlier house that closed?).",
    "confidence": "medium",
    "people": [
     {
@@ -16278,6 +16348,15 @@
      "name": "Chava Backman",
      "role": "founder",
      "from": "2009"
+    }
+   ],
+   "earlier": [
+    {
+     "where": "Chabad House, University of South Florida (CTR 217, UC Box 2463)",
+     "from": null,
+     "until": null,
+     "source": "https://archive.org/details/jewishdirectorya0000unse",
+     "note": "listed in the 1984 directory: 'Chabad House | CTR217, UC Box 2463, University of South Florida | Tampa | FL | 33617 | (813) 971-6768'"
     }
    ]
   },
@@ -18954,9 +19033,16 @@
      "from": null,
      "until": null,
      "source": "https://blogs.timesofisrael.com/40-years/"
+    },
+    {
+     "where": "Friends of Lubavitch, 409 Grand Avenue #7, Englewood",
+     "from": null,
+     "until": null,
+     "source": "https://archive.org/details/jewishdirectorya0000unse",
+     "note": "listed in the 1984 directory: 'Friends of Lubavitch | 409 Grand Avenue, #7 | Englewood | NJ | 07631 | (201) 568-9423'"
     }
    ],
-   "note": "IRS exempt-organization ruling for Friends Of Lubavitch Of Bergen County (Teaneck), March 1981: the earliest record of it found, so the year (filing rule, HANDOFF 4b: an IRS ruling is low; it can lag the start). Rabbi Mordechai Weiss's blog ('40 Years', Times of Israel, 29 June 2022): his 'very first day serving as a Shaliach of the Lubavitcher Rebbe with Friends of Lubavitch of Bergen county was July 1, 1982'; 'It was just me and Yisroel' (Yisroel Brod of Teaneck, who had raised the funds), the office in Brod's basement; later Brod bought a Masonic Temple, 'Bergen County's first-ever Chabad House'. Rabbi Ephraim Simon directs it now. Its own site (chabadhouse.com, read through WebFetch Nov 11) gives no date.",
+   "note": "IRS exempt-organization ruling for Friends Of Lubavitch Of Bergen County (Teaneck), March 1981: the earliest record of it found, so the year (filing rule, HANDOFF 4b: an IRS ruling is low; it can lag the start). Rabbi Mordechai Weiss's blog ('40 Years', Times of Israel, 29 June 2022): his 'very first day serving as a Shaliach of the Lubavitcher Rebbe with Friends of Lubavitch of Bergen county was July 1, 1982'; 'It was just me and Yisroel' (Yisroel Brod of Teaneck, who had raised the funds), the office in Brod's basement; later Brod bought a Masonic Temple, 'Bergen County's first-ever Chabad House'. Rabbi Ephraim Simon directs it now. Its own site (chabadhouse.com, read through WebFetch Nov 11) gives no date. The Jewish Directory and Almanac (1984), its list 'Lubavitch Centers / Chabad', pp. 80-81 (https://archive.org/details/jewishdirectorya0000unse; a lending copy, read from the owner's screenshots, Dec 9): 'Friends of Lubavitch | 409 Grand Avenue, #7 | Englewood | NJ | 07631 | (201) 568-9423': its address in 1984 (Englewood, not yet Teaneck).",
    "people": [
     {
      "name": "Rabbi Mordechai Weiss",
@@ -21369,7 +21455,7 @@
    "how": "news",
    "confidence": "high",
    "source": "https://crownheights.info/shlichus/7694/rabbi-johnson-his-wife-join-chabad-house-as-new-directors/",
-   "note": "The Jewish Outlook (CrownHeights.info, 6 Aug 2007): 'Rabbi Zev Johnson and his wife, Ariela, are co-directing Chabad House, Rabbi Yosef and Rochel Levertov announced. The Johnsons arrived in June' to manage Chabad's campus activities at the University of Texas. The year is the campus center's own directors'; Chabad at UT itself goes back to the Levertovs (1984, Chabad of Austin) and Rabbi Shimon Lazaroff's first meetings with UT students (1972).",
+   "note": "The Jewish Outlook (CrownHeights.info, 6 Aug 2007): 'Rabbi Zev Johnson and his wife, Ariela, are co-directing Chabad House, Rabbi Yosef and Rochel Levertov announced. The Johnsons arrived in June' to manage Chabad's campus activities at the University of Texas. The year is the campus center's own directors'; Chabad at UT itself goes back to the Levertovs (1984, Chabad of Austin) and Rabbi Shimon Lazaroff's first meetings with UT students (1972). The Jewish Directory and Almanac (1984), its list 'Lubavitch Centers / Chabad', pp. 80-81 (https://archive.org/details/jewishdirectorya0000unse; a lending copy, read from the owner's screenshots, Dec 9): 'Chabad House | 2101 Neuces Avenue | Austin | TX | 78705 | (512) 472-3900': the campus Chabad House was there in 1984 (2101 Nueces Street).",
    "people": [
     {
      "name": "Rabbi Zev Johnson",
@@ -25768,7 +25854,7 @@
    "how": "news",
    "confidence": "high",
    "source": "https://www.jewishaz.com/localnews_features/chabad-presence-at-asu/article_2feefbec-e464-5160-8610-2652be544b7c.html",
-   "note": "The Jewish News (19 Sept 2003, 'Chabad presence at ASU'): 'Rabbi Shmuel Tiechtel, along with his wife, Chana, and infant son, Tzvi, will arrive in Tempe from Brooklyn, N.Y., after the High Holidays.' The 2007 'Synagogue timeline': '2003 Chabad at ASU'. At 971 S. Ash Ave. (the Rohr Chabad House) by 2007, as today. Old printed directories (Dec 9; the Internet Archive's lending copies, read through its full-text search, the line checked in the search's text): The Jewish Travel Guide (1994) (https://archive.org/details/the-jewish-travel-guide--1994-_1994): 'TEMPE Syn.: Chabad-Lubavitch Centre (O), 23 W. 9th St., 85281' (the same in the 1990 and 1996 editions). 23 W. 9th St. is by the ASU campus: an earlier Chabad house in Tempe, which may have closed before the Tiechtels came in 2003. Not changed; for the owner.",
+   "note": "The Jewish News (19 Sept 2003, 'Chabad presence at ASU'): 'Rabbi Shmuel Tiechtel, along with his wife, Chana, and infant son, Tzvi, will arrive in Tempe from Brooklyn, N.Y., after the High Holidays.' The 2007 'Synagogue timeline': '2003 Chabad at ASU'. At 971 S. Ash Ave. (the Rohr Chabad House) by 2007, as today. Old printed directories (Dec 9; the Internet Archive's lending copies, read through its full-text search, the line checked in the search's text): The Jewish Travel Guide (1994) (https://archive.org/details/the-jewish-travel-guide--1994-_1994): 'TEMPE Syn.: Chabad-Lubavitch Centre (O), 23 W. 9th St., 85281' (the same in the 1990 and 1996 editions). 23 W. 9th St. is by the ASU campus: an earlier Chabad house in Tempe, which may have closed before the Tiechtels came in 2003. Not changed; for the owner. Also The Jewish Directory and Almanac (1984), its list 'Lubavitch Centers / Chabad', pp. 80-81 (https://archive.org/details/jewishdirectorya0000unse; a lending copy, read from the owner's screenshots, Dec 9): 'Lubavitch Center | 915 W. 14th Street | Tempe | AZ | 85281 | (602) 966-4649': a Lubavitch Center by ASU by 1984 too.",
    "people": [
     {
      "name": "Rabbi Shmuel Tiechtel",
@@ -25779,6 +25865,15 @@
      "name": "Chana Tiechtel",
      "role": "founder",
      "from": "2003"
+    }
+   ],
+   "earlier": [
+    {
+     "where": "Lubavitch Center, 915 W. 14th Street, Tempe",
+     "from": null,
+     "until": null,
+     "source": "https://archive.org/details/jewishdirectorya0000unse",
+     "note": "listed in the 1984 directory: 'Lubavitch Center | 915 W. 14th Street | Tempe | AZ | 85281 | (602) 966-4649'"
     }
    ]
   },
@@ -29636,11 +29731,20 @@
    "how": "anniversary",
    "confidence": "medium",
    "source": "https://crownheights.info/shlichus/6947/chabad-of-nova-celebrates-sixteen-years/",
-   "note": "Lubavitch.com (on CrownHeights.info, 17 June 2007): 'When Chabad of Northern Virginia celebrated their 16th anniversary with a black-tie dinner and concert'; 'During the last sixteen years, Chabad has made deep inroads into the Northern Virginia communities' (Rabbi Sholom Deitsch, director). Medium: counted back (about 1991). Now 3939 Prince William Drive, Fairfax.",
+   "note": "Lubavitch.com (on CrownHeights.info, 17 June 2007): 'When Chabad of Northern Virginia celebrated their 16th anniversary with a black-tie dinner and concert'; 'During the last sixteen years, Chabad has made deep inroads into the Northern Virginia communities' (Rabbi Sholom Deitsch, director). Medium: counted back (about 1991). Now 3939 Prince William Drive, Fairfax. The Jewish Directory and Almanac (1984), its list 'Lubavitch Centers / Chabad', pp. 80-81 (https://archive.org/details/jewishdirectorya0000unse; a lending copy, read from the owner's screenshots, Dec 9): 'Friends of Lubavitch | 3924 Persimmon Drive | Fairfax | VA | 22031 | (703) 323-0233': a Lubavitch address in Fairfax seven years before 1991. Not changed; for the owner (is this the same place, or an earlier house that closed?).",
    "people": [
     {
      "name": "Rabbi Sholom Deitsch",
      "role": "director"
+    }
+   ],
+   "earlier": [
+    {
+     "where": "Friends of Lubavitch, 3924 Persimmon Drive, Fairfax",
+     "from": null,
+     "until": null,
+     "source": "https://archive.org/details/jewishdirectorya0000unse",
+     "note": "listed in the 1984 directory: 'Friends of Lubavitch | 3924 Persimmon Drive | Fairfax | VA | 22031 | (703) 323-0233'"
     }
    ]
   },
@@ -33180,7 +33284,7 @@
    "how": "stated",
    "confidence": "medium",
    "source": "https://crownheights.info/chabad-news/683962/pittsburgh-university-chabad-on-campus-celebrates-31st-anniversary",
-   "note": "CrownHeights.info (31 Oct 2019): on Oct 26 2019 'Pittsburgh University Chabad House on Campus celebrated its 31st Anniversary' (so 1988); the Pittsburgh Jewish Chronicle: 'Since the organization first arrived in Pittsburgh in 1988' (read through a search summary). Rabbi Shmuel and Sara Weinstein; it began in their North Oakland home (Pitt News). Medium: counted back from the 31st anniversary; the Chronicle's 1988 was only read through a search summary (Nov 9 audit).",
+   "note": "CrownHeights.info (31 Oct 2019): on Oct 26 2019 'Pittsburgh University Chabad House on Campus celebrated its 31st Anniversary' (so 1988); the Pittsburgh Jewish Chronicle: 'Since the organization first arrived in Pittsburgh in 1988' (read through a search summary). Rabbi Shmuel and Sara Weinstein; it began in their North Oakland home (Pitt News). Medium: counted back from the 31st anniversary; the Chronicle's 1988 was only read through a search summary (Nov 9 audit). The Jewish Directory and Almanac (1984), its list 'Lubavitch Centers / Chabad', pp. 80-81 (https://archive.org/details/jewishdirectorya0000unse; a lending copy, read from the owner's screenshots, Dec 9): 'Chabad House | 315 South Bellfield, Room 416 | Pittsburgh | PA | 15213 | (412) 681-6472': a Chabad House by the campus four years before 1988. Not changed; for the owner (is this the same place, or an earlier house that closed?).",
    "people": [
     {
      "name": "Rabbi Shmuel Weinstein",
@@ -33191,6 +33295,15 @@
      "name": "Sara Weinstein",
      "role": "founder",
      "from": "1988"
+    }
+   ],
+   "earlier": [
+    {
+     "where": "Chabad House, 315 South Bellefield Avenue, Room 416, Pittsburgh (in Oakland, by Pitt)",
+     "from": null,
+     "until": null,
+     "source": "https://archive.org/details/jewishdirectorya0000unse",
+     "note": "listed in the 1984 directory: 'Chabad House | 315 South Bellfield, Room 416 | Pittsburgh | PA | 15213 | (412) 681-6472'"
     }
    ]
   },
@@ -35555,8 +35668,17 @@
    "how": "directory",
    "confidence": "medium",
    "source": "https://data.ct.gov/resource/n7gp-d28j.json?accountnumber=0646500",
-   "note": "No founding year found yet (Nov 9: first pass only: CrownHeights.info and lubavitch.com searched by name and director, and a web search for the older centres; not dug into yet). Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. Director: Avrohom Sternberg. IRS exempt-organization record (EO Business Master File, Nov 2026): 'CHABAD OF EASTERN CONNECTICUT' (EIN 22-3713778), 135 Plant St, New London, ruling June 2000. Connecticut Secretary of the State record (data.ct.gov, 'Connecticut Business Registry - Business Master'): 'CHABAD OF EASTERN CONNECTICUT' (account 0646500), religious corporation, registered Mar 20 2000 (the same year as the IRS ruling.) A state filing of its own corporation, entered as the year with medium confidence (owner, Nov 10: 'Filing date is either low or medium confidence, but it's data and data is data').",
-   "people": []
+   "note": "No founding year found yet (Nov 9: first pass only: CrownHeights.info and lubavitch.com searched by name and director, and a web search for the older centres; not dug into yet). Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. Director: Avrohom Sternberg. IRS exempt-organization record (EO Business Master File, Nov 2026): 'CHABAD OF EASTERN CONNECTICUT' (EIN 22-3713778), 135 Plant St, New London, ruling June 2000. Connecticut Secretary of the State record (data.ct.gov, 'Connecticut Business Registry - Business Master'): 'CHABAD OF EASTERN CONNECTICUT' (account 0646500), religious corporation, registered Mar 20 2000 (the same year as the IRS ruling.) A state filing of its own corporation, entered as the year with medium confidence (owner, Nov 10: 'Filing date is either low or medium confidence, but it's data and data is data'). The Jewish Directory and Almanac (1984), its list 'Lubavitch Centers / Chabad', pp. 80-81 (https://archive.org/details/jewishdirectorya0000unse; a lending copy, read from the owner's screenshots, Dec 9): 'Lubavitch | 17 Morton | New London | CT | 06320 | (203) 444-1005': a Lubavitch address in New London 16 years before the 2000 filing (whose it was is not stated; Rabbi Sternberg directs this house). Not changed; for the owner (is this the same place, or an earlier house that closed?).",
+   "people": [],
+   "earlier": [
+    {
+     "where": "Lubavitch, 17 Morton Street, New London",
+     "from": null,
+     "until": null,
+     "source": "https://archive.org/details/jewishdirectorya0000unse",
+     "note": "listed in the 1984 directory: 'Lubavitch | 17 Morton | New London | CT | 06320 | (203) 444-1005'"
+    }
+   ]
   },
   "119920": {
    "name": "Gan Israel Hebrew School",
@@ -38977,7 +39099,7 @@
    "how": "stated",
    "confidence": "medium",
    "source": "https://www.chabad.org/news/article_cdo/aid/3810328/jewish/Dr-Yitzchok-Block-86-Professor-of-Philosophy-and-Chabad-Campus-Emissary.htm",
-   "note": "Chabad.org, 8 Oct 2017 (Dr. Yitzchok Block obituary, read through Firecrawl; the page links this listing): 'In 1986, heeding the Rebbe's call to open more Jewish institutions around the world, the Blocks founded a Chabad House in London, today headed by Rabbi Mordechai and Nechamie Silberberg.' The Blocks had come to London earlier, when he joined the University of Western Ontario. Medium: only one later source so far (Nov 9 audit: the file's rule rates one secondary source medium).",
+   "note": "Chabad.org, 8 Oct 2017 (Dr. Yitzchok Block obituary, read through Firecrawl; the page links this listing): 'In 1986, heeding the Rebbe's call to open more Jewish institutions around the world, the Blocks founded a Chabad House in London, today headed by Rabbi Mordechai and Nechamie Silberberg.' The Blocks had come to London earlier, when he joined the University of Western Ontario. Medium: only one later source so far (Nov 9 audit: the file's rule rates one secondary source medium). The Jewish Directory and Almanac (1984), its list 'Lubavitch Centers / Chabad', pp. 80-81 (https://archive.org/details/jewishdirectorya0000unse; a lending copy, read from the owner's screenshots, Dec 9): 'Dr. Y. Block | 1059 Williams Street | London | ON | (519) 439-4820': Dr. Block was already Lubavitch's address in London by 1984, before the 1986 Chabad House. Not changed; for the owner (is this the same place, or an earlier house that closed?).",
    "people": [
     {
      "name": "Dr. Yitzchok Block",
@@ -38999,6 +39121,15 @@
      "name": "Nechamie Silberberg",
      "role": "head",
      "seen": "2017"
+    }
+   ],
+   "earlier": [
+    {
+     "where": "Dr. Y. Block, 1059 Williams Street, London (his address, the listing for London)",
+     "from": null,
+     "until": 1986,
+     "source": "https://archive.org/details/jewishdirectorya0000unse",
+     "note": "listed in the 1984 directory: 'Dr. Y. Block | 1059 Williams Street | London | ON | (519) 439-4820'"
     }
    ]
   },
@@ -41885,7 +42016,7 @@
    "hebrewYear": 5760,
    "how": "stated",
    "source": "https://chabadpedia.co.il/index.php?title=%D7%99%D7%95%D7%A1%D7%A3_%D7%99%D7%A6%D7%97%D7%A7_%D7%9E%D7%99%D7%99%D7%96%D7%9C%D7%99%D7%A9",
-   "note": "Chabadpedia: Rabbi Yosef Yitzchak Mayzlesh 'בשנת תש\"ס יצא בשליחות הרבי למקסיקו, שם פועל בעיר מקסיקו סיטי' (in 5760 he went on the Rebbe's shlichus to Mexico, where he works in Mexico City; his page), and 'בשנת תש\"ס החלה לראשונה פעילות קבועה וממוסדת של חב\"ד במדינה, עם הקמת בית חב\"ד על ידי הרב יוסף יצחק מייזליש' (in 5760 Chabad's permanent activity in the country began, with the founding of a Chabad House by Rabbi Yosef Yitzchak Mayzlesh; its Mexico page, https://chabadpedia.co.il/index.php?title=%D7%9E%D7%A7%D7%A1%D7%99%D7%A7%D7%95). 5760 ran from Sept 1999 to Sept 2000. Entered here, on Jabad Lubavitch México's own center: this listing's site is chabadofmexico.com (Calderon de la Barca 339, Polanco), and he was 'director of Chabad in Mexico' (Pulse News Mexico, 2 Sept 2018) and 'el Rabino de la Jabad México' (Diario Judío, March 2018). Today his son Rabbi Mendel Mayzlesh leads it ('Mandy Mazlish, son of Rabbi Yosef Mayzlesh' at the Ángel's Chanukah lighting, Dec 2019, Enlace Judío); Mendel opened Mexico's first yeshiva on 26 Aug 2018. Where the first house stood in 2000 is not found. Medium: one secondary source (two of its pages), the listing not named, and its 'first in the country' is not right (Chabad of Baja California, Tijuana, began in 1993). Its site says only 'Founded in the mid-20th century'. Its chabad.org listing went up only on 2023-12-26. LOW (owner, Nov 15: 'In general if it's just chabadpedia that's low confidence'): both Chabadpedia lines are unfootnoted and nothing else found dates it.",
+   "note": "Chabadpedia: Rabbi Yosef Yitzchak Mayzlesh 'בשנת תש\"ס יצא בשליחות הרבי למקסיקו, שם פועל בעיר מקסיקו סיטי' (in 5760 he went on the Rebbe's shlichus to Mexico, where he works in Mexico City; his page), and 'בשנת תש\"ס החלה לראשונה פעילות קבועה וממוסדת של חב\"ד במדינה, עם הקמת בית חב\"ד על ידי הרב יוסף יצחק מייזליש' (in 5760 Chabad's permanent activity in the country began, with the founding of a Chabad House by Rabbi Yosef Yitzchak Mayzlesh; its Mexico page, https://chabadpedia.co.il/index.php?title=%D7%9E%D7%A7%D7%A1%D7%99%D7%A7%D7%95). 5760 ran from Sept 1999 to Sept 2000. Entered here, on Jabad Lubavitch México's own center: this listing's site is chabadofmexico.com (Calderon de la Barca 339, Polanco), and he was 'director of Chabad in Mexico' (Pulse News Mexico, 2 Sept 2018) and 'el Rabino de la Jabad México' (Diario Judío, March 2018). Today his son Rabbi Mendel Mayzlesh leads it ('Mandy Mazlish, son of Rabbi Yosef Mayzlesh' at the Ángel's Chanukah lighting, Dec 2019, Enlace Judío); Mendel opened Mexico's first yeshiva on 26 Aug 2018. Where the first house stood in 2000 is not found. Medium: one secondary source (two of its pages), the listing not named, and its 'first in the country' is not right (Chabad of Baja California, Tijuana, began in 1993). Its site says only 'Founded in the mid-20th century'. Its chabad.org listing went up only on 2023-12-26. LOW (owner, Nov 15: 'In general if it's just chabadpedia that's low confidence'): both Chabadpedia lines are unfootnoted and nothing else found dates it. The Jewish Directory and Almanac (1984), its list 'Lubavitch Centers / Chabad', pp. 80-81 (https://archive.org/details/jewishdirectorya0000unse; a lending copy, read from the owner's screenshots, Dec 9): 'Rabbi C. Sued | Moliere 311 P.B. | MX | 5 D.F. | 424-6962'; and 'Rabbi S. Schabbes | Moliere 88-301 | MX | 507 | 424-6962' (the same phone): Lubavitch had a Mexico City address in 1984, against Chabadpedia's 'permanent activity first began in 5760'. Not changed; for the owner (is this the same place, or an earlier house that closed?).",
    "confidence": "low",
    "people": [
     {
@@ -41900,6 +42031,15 @@
      "role": "director",
      "seen": "2018",
      "note": "directed the yeshiva opened 26 Aug 2018; on its chabad.org listing"
+    }
+   ],
+   "earlier": [
+    {
+     "where": "Molière, Polanco, Mexico City (Rabbi C. Sued; Rabbi S. Schabbes)",
+     "from": null,
+     "until": null,
+     "source": "https://archive.org/details/jewishdirectorya0000unse",
+     "note": "listed in the 1984 directory: 'Rabbi C. Sued | Moliere 311 P.B. | MX | 5 D.F. | 424-6962; 'Rabbi S. Schabbes | Moliere 88-301 | MX | 507 | 424-6962'"
     }
    ]
   },
@@ -43028,7 +43168,7 @@
    "date": "1982-07-04",
    "how": "stated",
    "source": "https://vaadhakehilot.amia.org.ar/kehilot/jabad-tucuman/",
-   "note": "'Jabad Tucumán fue fundada un 4 de julio de 1982 – 12 de Tamuz del calendario hebreo, con la llegada del Rabino Israel Daniel Levy y su Esposa Miriam' (AMIA's Vaad Hakehilot directory of the interior's communities, 'Año de inauguración: 1982'; the text was supplied by the kehilá). (12 Tammuz 5742 fell on 3 July; the date is as the source has it.) Also 'El rabino Danel Levy es el director de Beit Jabad Tucuman, desde 1982' (es.chabad.org). Chabadpedia (his page): at the end of 5741, in kollel in Buenos Aires, he was offered Tucumán among other places, and the couple went after their wedding. Lamadrid 752 (Gan, Talmud Torah), Lamadrid 623 (mikvah, Centro Médico Maimónides), Lamadrid 770 (temple). Its chabad.org listing went up on 2004-07-22. Jabad Argentina's list of its centers: 'Establecido: Tamúz 5742 – Julio 1982. Inauguración Sede propia: Edificio Beit Ovadiá, Noviembre de 1983'.",
+   "note": "'Jabad Tucumán fue fundada un 4 de julio de 1982 – 12 de Tamuz del calendario hebreo, con la llegada del Rabino Israel Daniel Levy y su Esposa Miriam' (AMIA's Vaad Hakehilot directory of the interior's communities, 'Año de inauguración: 1982'; the text was supplied by the kehilá). (12 Tammuz 5742 fell on 3 July; the date is as the source has it.) Also 'El rabino Danel Levy es el director de Beit Jabad Tucuman, desde 1982' (es.chabad.org). Chabadpedia (his page): at the end of 5741, in kollel in Buenos Aires, he was offered Tucumán among other places, and the couple went after their wedding. Lamadrid 752 (Gan, Talmud Torah), Lamadrid 623 (mikvah, Centro Médico Maimónides), Lamadrid 770 (temple). Its chabad.org listing went up on 2004-07-22. Jabad Argentina's list of its centers: 'Establecido: Tamúz 5742 – Julio 1982. Inauguración Sede propia: Edificio Beit Ovadiá, Noviembre de 1983'. The Jewish Directory and Almanac (1986 edition, printed 1985), 'Lubavitch Centers / Chabad', p. 82 (https://archive.org/details/jewishdirectorya00till; read from the owner's screenshots, Dec 9): 'JABAD LUBAVITCH LAMADRID 752 (4000) TUCUMAN AG (081) 225-429' (not in the 1984 list, which was compiled earlier).",
    "confidence": "high",
    "people": [
     {
@@ -43547,7 +43687,7 @@
    "year": 2016,
    "how": "news",
    "source": "https://collive.com/the-clock-is-ticking-on-a-mikvah-in-argentina/",
-   "note": "'Rabbi Yisroel Soriano and his wife Chana arrived in Concordia, Argentina five years ago and immediately went to work' (COLlive, 20 March 2021): so about 2016 (counted back, medium). Its listing number (3418334, just after one made on 2016-08-17) says its chabad.org listing was first made about August 2016 (chabad.org's record shows 2018-01-29, a later republication). An earlier shlichus there had ended: 'In 1982 Rabbi Yisroel and Miriam Kapeluschnik went out on shlichus to Concordia' (COLlive, Jan 2024); Chabadpedia: from Kislev 5743, for 18 years, then Buenos Aires in 5760. Jabad Argentina's 2010 list still had the old house: 'BEIT JABAD CONCORDIA. Establecido: Kilev 5747 [sic] – Diciembre 1982 ... Temporalmente contactar a Rab. Israel Kapelushnik'.",
+   "note": "'Rabbi Yisroel Soriano and his wife Chana arrived in Concordia, Argentina five years ago and immediately went to work' (COLlive, 20 March 2021): so about 2016 (counted back, medium). Its listing number (3418334, just after one made on 2016-08-17) says its chabad.org listing was first made about August 2016 (chabad.org's record shows 2018-01-29, a later republication). An earlier shlichus there had ended: 'In 1982 Rabbi Yisroel and Miriam Kapeluschnik went out on shlichus to Concordia' (COLlive, Jan 2024); Chabadpedia: from Kislev 5743, for 18 years, then Buenos Aires in 5760. Jabad Argentina's 2010 list still had the old house: 'BEIT JABAD CONCORDIA. Establecido: Kilev 5747 [sic] – Diciembre 1982 ... Temporalmente contactar a Rab. Israel Kapelushnik'. The Jewish Directory and Almanac (1986 edition, printed 1985), 'Lubavitch Centers / Chabad', p. 82 (https://archive.org/details/jewishdirectorya00till; read from the owner's screenshots, Dec 9): 'JABAD LUBAVITCH D. P. GARAT 437 (3200) CONCORDIA, E. RIOS AG (045) 215-995' (not in the 1984 list): the earlier Kapeluschnik house, as above.",
    "confidence": "medium",
    "people": [
     {
@@ -43559,6 +43699,15 @@
      "name": "Chana Soriano",
      "role": "founder",
      "from": "2016"
+    }
+   ],
+   "earlier": [
+    {
+     "where": "Jabad Lubavitch, D. P. Garat 437, Concordia (Rabbi Yisroel and Miriam Kapeluschnik)",
+     "from": 1982,
+     "until": 2000,
+     "source": "https://archive.org/details/jewishdirectorya00till",
+     "note": "listed in the 1986 edition: 'JABAD LUBAVITCH D. P. GARAT 437 (3200) CONCORDIA, E. RIOS AG (045) 215-995'"
     }
    ]
   },
@@ -45486,8 +45635,17 @@
    "how": "list",
    "source": "https://therebbesimpact.com/",
    "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Beit Lubavitch Chabad Rio De Janeiro' gives 1988 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
-   "people": []
+   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Beit Lubavitch Chabad Rio De Janeiro' gives 1988 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. The Jewish Directory and Almanac (1984), its list 'Lubavitch Centers / Chabad', pp. 80-81 (https://archive.org/details/jewishdirectorya0000unse; a lending copy, read from the owner's screenshots, Dec 9): 'Rabino R. Blumenfeld | R. Santa Clara | Rio de Janeiro | BZ | ZC07 | 236-0249': a Lubavitch address in Rio by 1984, before the 1988 of Merkos's record. Not changed; for the owner (is this the same place, or an earlier house that closed?).",
+   "people": [],
+   "earlier": [
+    {
+     "where": "Rabbi R. Blumenfeld, Rua Santa Clara, Rio de Janeiro",
+     "from": null,
+     "until": null,
+     "source": "https://archive.org/details/jewishdirectorya0000unse",
+     "note": "listed in the 1984 directory: 'Rabino R. Blumenfeld | R. Santa Clara | Rio de Janeiro | BZ | ZC07 | 236-0249'"
+    }
+   ]
   },
   "2758146": {
    "name": "Cteen Rio",
@@ -46048,12 +46206,35 @@
    "name": "Beit Lubavitch de Porto Alegre",
    "city": "Porto Alegre",
    "shetach": "brazil",
-   "year": 2005,
+   "year": 1980,
    "how": "list",
    "source": "https://therebbesimpact.com/",
    "confidence": "low",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Shliach / Emissary' record (the director and his wife) 'Shmuel & Reisel Binjamini' gives 2005 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. LOW (Dec 7): its records also have an earlier couple of the same surname there, 'Mendel & Miriam Liberow' (1980): this site's years are often when the present couple came rather than the start (checked on 934 centers with a sourced year: off by two years or more 9% where the founders still run it, 33% where a successor does), so this year may be the present couple's.",
-   "people": []
+   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records: its 'Shliach / Emissary' records for Porto Alegre include 'Mendel & Miriam Liberow' (1980) as well as 'Shmuel & Reisel Binjamini' (2005). Rabbi Mendel Liberow is this house's founder and still its director: Câmara Municipal de Porto Alegre, news page 'Rabino Mendel Liberow recebe diploma de Honra ao Mérito' (https://www.camarapoa.rs.gov.br/noticias/rabino-mendel-liberow-recebe-diploma-de-honra-ao-merito; read through Firecrawl, the quotes checked on the page): 'O fundador da Sinagoga Beit Lubavitch de Porto Alegre, rabino Mendel Liberow' (in the Bom Fim quarter). The Jewish Directory and Almanac (1984), its list 'Lubavitch Centers / Chabad', pp. 80-81 (https://archive.org/details/jewishdirectorya0000unse; a lending copy, read from the owner's screenshots, Dec 9): 'Beit Chabad | F. Felipe Camarao 72 #Apt. 22, Porto Alegre | Rio Grande do Sul | BZ | 25-5966': so a Beit Chabad was there by 1984, and 2005 is a later couple's year. LOW: only the Merkos record gives 1980; the council page says the rabbi 'vem desenvolvendo há 26 anos no Estado' his work (the page has no year; a Tuesday 3 April under Mayor Fortunati, 2010-2017, is 2012, which gives about 1986, but the 1984 list already has the Beit Chabad). Whether the 1984 Beit Chabad (an apartment) was the Liberows' is not stated. Before: LOW 2005. therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Shliach / Emissary' record (the director and his wife) 'Shmuel & Reisel Binjamini' gives 2005 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. LOW (Dec 7): its records also have an earlier couple of the same surname there, 'Mendel & Miriam Liberow' (1980): this site's years are often when the present couple came rather than the start (checked on 934 centers with a sourced year: off by two years or more 9% where the founders still run it, 33% where a successor does), so this year may be the present couple's.",
+   "people": [
+    {
+     "name": "Rabbi Mendel Liberow",
+     "role": "founder",
+     "from": "1980",
+     "note": "Merkos's record; 'o fundador' (Câmara Municipal, 2012)"
+    },
+    {
+     "name": "Miriam Liberow",
+     "role": "founder",
+     "from": "1980"
+    },
+    {
+     "name": "Rabbi Shmuel Binjamini",
+     "role": "shliach",
+     "from": "2005",
+     "note": "Merkos's record"
+    },
+    {
+     "name": "Reisel Binjamini",
+     "role": "shliach",
+     "from": "2005"
+    }
+   ]
   },
   "117782": {
    "name": "Yeshivah Centre - Lubavitch",
@@ -49068,7 +49249,7 @@
    "how": "list",
    "source": "https://therebbesimpact.com/",
    "confidence": "low",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad of Strathavon' gives 1999 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. LOW (Dec 7): its records also have an earlier couple of the same surname there, 'Ari & Naomi Shishler' (1996): this site's years are often when the present couple came rather than the start (checked on 934 centers with a sourced year: off by two years or more 9% where the founders still run it, 33% where a successor does), so this year may be the present couple's.",
+   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad of Strathavon' gives 1999 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. LOW (Dec 7): its records also have an earlier couple of the same surname there, 'Ari & Naomi Shishler' (1996): this site's years are often when the present couple came rather than the start (checked on 934 centers with a sourced year: off by two years or more 9% where the founders still run it, 33% where a successor does), so this year may be the present couple's. The Jewish Directory and Almanac (1984), its list 'Lubavitch Centers / Chabad', pp. 80-81 (https://archive.org/details/jewishdirectorya0000unse; a lending copy, read from the owner's screenshots, Dec 9): 'Chabad of Sandton | PO Box 7861, Gallo Manor 2052 | Sandton | SA': a Chabad of Sandton by 1984; not shown to be this house (Strathavon). Not changed; for the owner (is this the same place, or an earlier house that closed?).",
    "people": []
   },
   "118428": {
@@ -63585,7 +63766,7 @@
    "how": "listing",
    "source": "https://www.chabad.org/jewish-centers/6776293",
    "confidence": "fallback",
-   "note": "The Kupermans, Chabad of Northland (Whangarei, 5683401) in 2022; Chabad of New Zealand was based in Wellington in 2008 (CrownHeights.info, 11943); no year for this house. Its chabad.org listing went up on Feb 13 2025 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2025-02-13), for when the research is finished.",
+   "note": "The Kupermans, Chabad of Northland (Whangarei, 5683401) in 2022; Chabad of New Zealand was based in Wellington in 2008 (CrownHeights.info, 11943); no year for this house. Its chabad.org listing went up on Feb 13 2025 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2025-02-13), for when the research is finished. The Jewish Directory and Almanac (1984), its list 'Lubavitch Centers / Chabad', pp. 80-81 (https://archive.org/details/jewishdirectorya0000unse; a lending copy, read from the owner's screenshots, Dec 9): 'Lubavitch | 43 Thompson Street | Wellington 1 | NZ | 044-715': a Lubavitch address in Wellington in 1984; not shown to be this house.",
    "listed": "2025-02-13",
    "people": []
   },
@@ -66795,7 +66976,7 @@
    "how": "stated",
    "source": "https://www.chabadbhz.com.br/templates/articlecco_cdo/aid/4784665",
    "confidence": "high",
-   "note": "Its own site, 'Sobre nós' (https://www.chabadbhz.com.br/templates/articlecco_cdo/aid/4784665) (read Dec 9 through Firecrawl, the quote checked on the page): 'A partir de 1986, é emissário do Rebe de Lubavitch e diretor do Beit Chabad de Belo Horizonte' (Rabbi Nissim Katri). Chabad.org News, 28 Jan 2019 (https://www.chabad.org/news/article_cdo/aid/4275373): 'Rabbi Nissim and Rivkah Katri, who have directed Chabad of Belo Horizonte ... since 1986'. Its chabad.org listing is in the first online directory (July 22 2004). HIGH (its own site, agreeing).",
+   "note": "Its own site, 'Sobre nós' (https://www.chabadbhz.com.br/templates/articlecco_cdo/aid/4784665) (read Dec 9 through Firecrawl, the quote checked on the page): 'A partir de 1986, é emissário do Rebe de Lubavitch e diretor do Beit Chabad de Belo Horizonte' (Rabbi Nissim Katri). Chabad.org News, 28 Jan 2019 (https://www.chabad.org/news/article_cdo/aid/4275373): 'Rabbi Nissim and Rivkah Katri, who have directed Chabad of Belo Horizonte ... since 1986'. Its chabad.org listing is in the first online directory (July 22 2004). HIGH (its own site, agreeing). The Jewish Directory and Almanac (1984), its list 'Lubavitch Centers / Chabad', pp. 80-81 (https://archive.org/details/jewishdirectorya0000unse; a lending copy, read from the owner's screenshots, Dec 9): 'Beit Chabad | R. Americo Diamantino, 78, Bello Horizonte | Minas Gerais | BZ | 221-9966': a Beit Chabad in Belo Horizonte two years before 1986, the Katris' year. Not changed; for the owner (is this the same place, or an earlier house that closed?).",
    "people": [
     {
      "name": "Rabbi Nissim Katri",
@@ -66806,6 +66987,15 @@
      "name": "Rivkah Katri",
      "role": "founder",
      "from": "1986"
+    }
+   ],
+   "earlier": [
+    {
+     "where": "Beit Chabad, R. Américo Diamantino 78, Belo Horizonte",
+     "from": null,
+     "until": null,
+     "source": "https://archive.org/details/jewishdirectorya0000unse",
+     "note": "listed in the 1984 directory: 'Beit Chabad | R. Americo Diamantino, 78, Bello Horizonte | Minas Gerais | BZ | 221-9966'"
     }
    ]
   },

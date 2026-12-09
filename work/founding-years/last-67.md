@@ -100,6 +100,42 @@ Batch od-01 (`batches/od-01.json`, from `tools/olddir/od01.py`), 12 entries:
 - Books found later, not yet in books.py: oscarisraelowitz0000isra_w6n3 (Israelowitz 1992, lists "Chabad of the
   Marina, 114 Washington Street").
 
+## The 1984 and 1986 almanac lists and batch od-02 (Dec 9)
+The owner sent screenshots of the "Lubavitch Centers / Chabad" list in The Jewish Directory and Almanac: the 1984
+edition (pp. 80-81, about 195 lines, US first, then Canada, Australia, NZ and the rest of the world) and the 1986
+edition (p. 82). Transcribed: `olddir/almanac-1984.tsv`; the 1986 changes: `olddir/almanac-1986-diff.txt` (3 new
+lines: Laguna CA, Concordia and Tucuman). Matched city by city against our listings: most lines are a city's main
+center with a year before 1984, which agrees (Vancouver, Winnipeg, Ottawa, Montreal, Melbourne, Sydney, Antwerp,
+Brussels, Curitiba, Petropolis, Bogota, Aubervilliers, Brunoy, Yerres, Amersfoort, Amstelveen, Bologna, Rome,
+Casablanca, Cape Town, Madrid, Glasgow, Zurich, Tunis, Birmingham, Leeds, Caracas; in the US Albany, Ann Arbor,
+Berkeley, Beverly Hills, Boston, Buffalo, Charlotte, Cleveland, Commack, Denver, Encino, Evanston, Farmington Hills,
+Houston, Indianapolis, Irvine, Kansas City, Long Beach, Longmeadow, Madison, Oak Park, Palm Springs, Palo Alto,
+Philadelphia, Phoenix, Providence, Richmond, Rochester, Seattle, Skokie, St. Louis, Syracuse, Tarzana, Troy, Tucson,
+Van Nuys (13079 Chandler, today's Chabad of North Hollywood), Virginia Beach, West Hartford, Worcester and more).
+
+Batch od-02 (`batches/od-02.json`, from `tools/olddir/od02.py`), 26 entries:
+- One year changed: Porto Alegre 117767, LOW 2005 to LOW 1980 (Merkos's Liberow record; the Camara Municipal calls
+  Rabbi Mendel Liberow the founder; the 1984 list has a Beit Chabad there; 2005 was a later couple's year).
+- Notes and an 'earlier' place, years NOT changed, for the owner (a Chabad house in the 1984 list in the same city
+  before our year; same place or an earlier one that closed?): Belo Horizonte 117762 (1986), Windsor ON 1851659
+  (2009; Chabad House, Rabbi Y. Hecht, 1059 Dougall), London ON 117792 (1986; Dr. Y. Block), Mexico City 6260059
+  (2000; Rabbis C. Sued and S. Schabbes, Moliere), Rio 117760 (1988; Rabino R. Blumenfeld), Albuquerque 117962
+  (1992), Des Moines 117609 (1992), Columbus OSU 349392 (1991; House of Tradition), Pittsburgh campus 117720 (1988),
+  San Francisco 117571 (1985), Fairfax 117733 (1991), USF 1008423 (2009), Cincinnati 117703 (1990), Shaloh House
+  117632 (1987; Milton), New London 118000 (2000 filing), Tempe ASU 118615 (also by 1984).
+- Notes only: Sandton 118415 and Wellington 6776293 (a Chabad address in the city, not shown to be the listing),
+  Coral Gables 118534 and UT Austin 536472 (the earlier campus houses still there in 1984), Concordia 3418334 and
+  Tucuman 117748 (the 1986 lines), Chabad of Alabama 117538 (Mountain Brook by 1984, which agrees with the early
+  1980s), Chabad of the Conejo 117541 and Friends of Lubavitch of Bergen County 117660 (early addresses: 741
+  Lakefield Road, Westlake Village; 409 Grand Avenue, Englewood).
+- Lines with no listing of ours: Anaheim, Laguna, Hyattsville, Morris Plains, Paterson, Wanamassa, Edison (Highland
+  Park), Kingston PA, Santa Barbara, Santa Monica, Monsey, South Brookline, Rockville, Miami (13830 SW 73rd St),
+  Hollywood FL (Congregation Levi Yitzchok, 1504 Wiley). Nashville's line is Congregation Sherith Israel (Rabbi
+  Zalman Posner's shul, not a Chabad house).
+- Seen on the way: Mahane Israel 5680747 (Yerres) has 1884, medium, from a Merkos record: impossible (Chabad
+  reached France in the 1940s). Not changed; no source found (A.M.I. Association Mahane Israel registered 2003 in
+  Val-de-Marne, not shown to be it). For the owner.
+
 ## Leads per listing (to verify, then enter)
 - **Chabad of Canton MA (4881009, now 2020 by listing, low):** its 2022 campaign page
   (jewishcanton.com/c/double-light2022): 'This Chanukah we are celebrating 20 years of Chabad Chai Center's Light!'
