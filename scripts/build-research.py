@@ -229,6 +229,35 @@ def director(c):
     return f"{p.get('title') or ''} {p.get('firstName') or ''} {p.get('lastName') or ''}".strip() if p else ''
 
 
+def history_by_listing():
+    # data/history-records.json: the earlier history at a place, each record on its own (start, end, who sent whom from
+    # where); shown on the listing it names in 'listings'
+    hp = os.path.join(ROOT, 'data/history-records.json')
+    if not os.path.exists(hp):
+        return {}
+    out = {}
+    for r in json.load(open(hp, encoding='utf-8'))['records']:
+        c = {k: r[k] for k in ('title', 'from', 'end', 'sentBy', 'via') if r.get(k)}
+        if r.get('who'):
+            c['who'] = r['who']
+        if r.get('sentFrom'):
+            c['sentFrom'] = r['sentFrom'].get('name') or r['sentFrom'].get('name_he')
+        c['place'] = r['place'].get('name') or r['place'].get('name_he') or ''
+        if r.get('endIsPlaceholder') or r.get('fromIsPlaceholder') or not r.get('end'):
+            c['revisit'] = True
+        for k in ('quote', 'ourNote', 'sources'):
+            if r.get(k):
+                c[k] = r[k]
+        for lid in r.get('listings') or []:
+            out.setdefault(lid, []).append(c)
+    for v in out.values():
+        v.sort(key=lambda c: str(c.get('from') or '9999'))
+    return out
+
+
+HIST = history_by_listing()
+
+
 def main():
     g = json.load(open(CENTERS, encoding='utf-8'))
     fy = json.load(open(YEARS, encoding='utf-8'))['centers']
@@ -262,9 +291,11 @@ def main():
                 ex = excerpt(n['note'], e.get('source') or '', site)
                 if ex:  # the sentence to show beside the source, as [start, end) in the page's (UTF-16) string positions
                     n['q'] = [u16(n['note'], ex[0]), u16(n['note'], ex[1])]
-                for k in ('earlier', 'eras', 'lead', 'listed', 'hebrewDate', 'people'):
+                for k in ('earlier', 'lead', 'listed', 'hebrewDate', 'people'):
                     if e.get(k):
                         n[k] = e[k]
+                if HIST.get(i):
+                    n['history'] = HIST[i]
                 notes[i] = n
     shetachim = {k: {'name': s.get('name'), 'head': s.get('headShliach') or ''} for k, s in sh.items()}
     out = {'generated': datetime.date.today().isoformat(), 'shetachim': shetachim, 'families': FAMILIES,

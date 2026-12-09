@@ -31,15 +31,23 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
 
 **No deploy checks after research pushes (owner, Dec 8: "I don't want you to be checking every time now. Page deploying ... I don't want that to become a new step of the research").** Push and report; don't poll GitHub Actions or Pages.
 
-## ▶ Dec 8 (latest): FSU outside Russia/Ukraine, batch fsu-01 (notes work/founding-years/fsu.md)
+## ▶ Dec 9 (latest): history records, data/history-records.json (notes work/history/notes.md)
+- The end result is the full sourced history of Lubavitch (who, where, when, what); the year-by-year map video of the
+  networks (a Rebbe sends someone, he sends others) is made from it at the end. Not a web page of dots.
+- Each record: who, sentBy, sentFrom, place (with lat/lon), from, end, what, sources, via; links `sentByRecord` (the
+  record that sent or started it), `after` (the same man's previous stop), `successor`, `listings` (today's chabad.org
+  listings at the place). A record that ended simply ends. Missing or guessed dates are flagged (`endIsPlaceholder`,
+  `fromIsPlaceholder`, `endHow`) and listed in `revisit`.
+- 127 records so far, former Soviet Union: the Rebbe Rayatz's shluchim network (veyadata route, 52), Tomchei Tmimim
+  branches (veyadata, 70), our own research (Samarkand, Tashkent, Almaty, Georgia). Credit veyadata.org wherever used.
+- `python3 -I work/history/build_records.py`, then `python3 -I scripts/build-research.py`.
+
+## ▶ Dec 8: FSU outside Russia/Ukraine, batch fsu-01 (notes work/founding-years/fsu.md)
 - 70 listings (Central Asia, Belarus, Moldova, Baltics, Caucasus). Real year now 34 (8 high, 22 medium, 4 low), was ~25.
 - Sources: Lechaim archive (free), CrownHeights/ChabadInfo WordPress JSON (free), one Chabadpedia call, The Rebbe's Impact.
-- Owner rule (Dec 8): "when I do the full history thing, absolutely, they are emissaries of the Rebbeim ... It just
-  has to be done properly if there was no Hemshech till today." Earlier eras are their own records: `eras` on today's
-  listing (what, where, people, sentBy, from, until, hemshech no/unknown, sources, quote; eras01.py), shown on the
-  research page. Today's center keeps its own year only where there was no hemshech; "unknown" ones are to check
-  (Samarkand, Tashkent, Almaty). Checked Dec 8: Tashkent and Almaty no hemshech (years stand); Samarkand
-  possible through Eliezrov's Bukharan students (Kaikov, Shakarov, Shimonov): owner to decide; if yes ~1890.
+- Owner rule (Dec 8): the Rebbeim's earlier shluchim are part of the full history, and a record can simply end ("Why
+  does there have to be continuity? You know a dot can disappear"). No continuity question; today's center keeps its
+  own year. The earlier history is in `data/history-records.json` (see the Dec 9 section above).
 - Re-run `work/founding-years/fsu/fsu01.py` *before* merging its batch if the data is re-taken from a conflict.
 
 ## ▶ Dec 8 (latest): earlier people, batch pr-01 (notes work/founding-years/predecessors.md)
