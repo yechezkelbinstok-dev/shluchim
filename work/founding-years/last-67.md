@@ -150,7 +150,7 @@ research it." So a directory line is a first mention (the file's rule: the year 
   asparagus by the owner's Nov 1 note, not the Mangels' Blue Ash), Sandton (two listings; the line names neither).
 - Every one of these is a "the start may be earlier" year: research them later for the real start.
 
-## Round 5 (Dec 9): news sweep, archived directories, batches r5-01 to r5-04 (6 start years)
+## Round 5 (Dec 9): news sweep, archived directories, batches r5-01 to r5-04 (7 start years)
 UNDONE, batch r5-04 (`tools/r5/r504.py`): a directory line or an archived copy only shows a place existed by then, so
 it is NOT a year (owner, Dec 9: "get rid of the ones that are not actually legit"; even a gap between two copies is
 weak, "maybe they just didn't know about something in 1996, but they did in 2000"). The owner's Dec 9 almanac message
@@ -190,6 +190,25 @@ Kikar Hamedina 2017 (weaker).
 - Tool: web.archive.org is blocked from the container's curl; Firecrawl reads `https://web.archive.org/web/<ts>id_/<url>`
   (proxy auto; a near timestamp redirects to the closest copy). Alexandria `web-archive-org` `captures/history`
   (5 credits) lists the oldest copies or the one closest to a date.
+
+## Round 6 (Dec 9): listings outside Israel, the US and Canada; batch r6-01 (9 start years)
+Worklist: the 399 official undated listings outside Israel, the US and Canada (mushrooms left out). Sources: the
+director's surname + city in COLlive, CrownHeights.info, ChabadInfo, Anash (WP JSON) and COL search; lubavitch.com
+center pages for each house's own site, then that site's about page. `batches/r6-01.json` (`tools/r6/r601.py`):
+- Andorra 6518150: 2024, high (CrownHeights 888680, 2 Dec 2024: the Kalmensons arrived in November to establish it).
+- Pai 4923271: 2019, high (COLlive 3 Oct 2019: the Zayants arrived before Rosh Hashana 5780, a new permanent house).
+- Stavropol 579606: 2007, high (CrownHeights 24 Sep 2008: Hershcovich "arrived in Stavropol last November").
+- Shenzhen 358634: 2006, high (its own about page: "In 2006, Rabbi Shalom and Henny Chazan were invited...").
+- Nagyfuvaros, Budapest (extra): 2010, high (EMIH, 22 Sep 2022: Glitzenstein took over the religious leadership in 2010).
+- Sunny Beach 1324248: 2010, medium (COL 118872, June 2019: "the tenth year" it opens in summer; counted back).
+- Yeshiva Chabad Berlin 7058361: 2024, medium (Anash, 2 Mar 2025: "established last year").
+- SHAMIR Russia 1684327: 1984, medium (shamir.info: the Moscow center "has operated openly since 1984", Tsisin).
+- Le Cannet (extra): 2014, medium (lubavitch.com 2018: "In 2014 the Matusofs appointed Rabbi Levi Gourevitch").
+Rejected: years after the chabad.org listing (Sceaux 2011, Guangzhou 2005, Chateau-Gombert 2008, Marseille 5e 2026,
+Sokolniki 2019, Khmelnytskyi 2018); another house's year (Amstelveen, Orei Hassode = Morumbi, Rome Shaikevitz =
+Piazza Bologna, Budapest 13th district); no first-season evidence (Bansko); Dijon (joined a veteran couple; a school).
+Mushroom hits left out (Siargao, BGC, Hiriketiya, Kyoto, Namibia, El Tunco, Anatevka, Manila).
+Correction: Sefer HaShluchim online (Shturem) has only about 30 profiles, all used on Dec 7.
 
 ## Leads per listing (to verify, then enter)
 - **Chabad of Canton MA (4881009, now 2020 by listing, low):** its 2022 campaign page

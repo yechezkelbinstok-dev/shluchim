@@ -54,6 +54,9 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
   (37 from archived directory copies, and Wellington, Hamilton, Montpellier, Bryansk from od-03): owner, Dec 9, a
   directory line is NOT a year, kept only as a lead in the note. Never date a place from a directory line again.
   The per-listing old-guide sweep (sweep3.py) was not finished or reviewed. last-67.md "Round 5".
+  Round 6 (outside Israel/US/Canada, 399 undated): batch r6-01, 9 start years (Andorra 2024, Pai 2019, Stavropol
+  2007, Shenzhen 2006, Nagyfuvaros 2010 high; Sunny Beach 2010, Yeshiva Chabad Berlin 2024, SHAMIR 1984, Le Cannet
+  2014 medium). last-67.md "Round 6".
 - Listing date as a year outside the US/Canada (Dec 9, high years vs listings after 22 Jul 2004): 3+ years late for
   24% of 90 (16% of the 79 founded 2005 or later); the US/Canada 9% of 657 (4% of 617). Late ones are mostly
   pre-2005 centers listed later. Israel 25% of 16.
