@@ -105,6 +105,29 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
   - The listing year itself barely matters: 10-13% late in every period.
   - The unusable dates, already kept out: 52% are three or more years late, which confirms that category.
 
+## ▶ Dec 9: Israel through COL, batch il-02 (`work/founding-years/israel-col/`)
+- Owner: "so nu why can't u fucking find more. Pick some areas and just do it and I'm expecting big numbers".
+- COL (col.org.il) answers plain curl; its search is AND over the words, newest first, 20 a page. Three passes:
+  - `col_harvest.py` / `col_harvest_q.py`: every page of the search for announcement phrases (שלוחים חדשים, לשליחות,
+    בית חב"ד חדש, נפתח בית חב"ד, נחנך...) and anniversary phrases (שנה לבית חב"ד, חצי יובל, שנות שליחות...): 8,422
+    articles (scratchpad only). Some phrases stop at 49 pages. `col_match.py` matches them to listings by the director's
+    Hebrew surname (data/hebrew/last-names.json) and the place.
+  - `col_search2.py`: per listing, "<director's surname> <city>" in Hebrew (218 Israeli, 373 world listings).
+  - `col_search3.py`: per Israeli listing, the Hebrew place name + שלוחים / שליחות (140).
+  - `col_sheet.py` prints the strong hits; `col_art.py` fetches an article (datePublished, text, grep).
+- Yield was small: the Israeli residue had already been through Chabadpedia, research agents and a COL sweep (Dec 7).
+  il-02: 17 real years (Israel 13: Park HaYam 2026, Kfar HaOranim 2006, Em HaMoshavot 2010, Kiryat Eilon 2006, Ramat
+  Poleg 2009, Ganei Yochanan 2009, Zahala 2012 low, Alfei Menashe 2004 low, Sapir College 2013 low, Katzir-Harish 2007,
+  Barkan 2011, Even Yehuda 1990, Kiryat Moshe Rechovot 1980; world 4: Friedrichshain 2022, Klaipėda KSD 2025, Paris
+  Bercy 2024, Frankfurt Sunday school 2009).
+- Israel's listing dates tested against 256 known years: listed 2010+, 82% within a year (86% within two); 2005-09,
+  42%. So every Israeli listing still without an entry got its category, as the world's did: 117 fallback, 218 by2004,
+  31 batch, 29 open (extras, not on chabad.org).
+- Israel now (no mushrooms or mikvahs): 600 of 986 real (60.9%), 112 fallback, 274 no year. World: 943 of 1,350.
+- Not entered: Kiryat HaPrachim (Zalmanov's 2022 notice says only "the northern neighborhoods"), Akko Shikun, Steglitz
+  (Shmuel Segal came to Berlin in 2005, to the central house), Nagyfuvaros (a different Glitzenstein), Wolfson (by
+  April 2021 only).
+
 ## ▶ Dec 9: the world outside the US, Canada and Israel, batch w-01 (`work/founding-years/world/`)
 
 Owner, Dec 9: "WHY IS YOUR PROGRESS SO SHIT ... FIND ANYTHING ... BATCHES AND 2004 AREN'T COUNTED".
