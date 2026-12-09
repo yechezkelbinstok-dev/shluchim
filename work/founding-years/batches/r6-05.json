@@ -1,0 +1,86 @@
+{
+ "extra-fr-marseille-mazargues": {
+  "name": "Beth Habad Marseille 9e Mazargues",
+  "city": "Marseille",
+  "shetach": "france",
+  "year": 2018,
+  "how": "anniversary",
+  "source": "https://www.allodons.fr/habad-9-sud2023",
+  "confidence": "medium",
+  "note": "AlloDons campaign 'Tous unis pour Habad 9 Sud du Rav C. Assouline' (Beth Habad Marseille 9 Sud), its 2023 annual campaign (image dated 11 Sept 2023; read Dec 9 through Firecrawl, the quote checked on the page): 'Le Beth Habad Obélisque de Mazargues illumine le quartier depuis déjà 5 ans ! Le Rav Chneor Assouline et son épouse se dévouent toute l’année au cœur du 9ème arrondissement' (5 years back from 2023: 2018). Medium (counted back). A different house from Marseille 9ème (2011). Not on chabad.org, so no listing date. Before: no year (open). No start year found: searched Dec 9 by a Firecrawl research agent over the web (its own site, chabad.org, COLlive, CrownHeights.info, Chabadpedia, the local Jewish press), nothing stated a year. Not on chabad.org, so no listing date either.",
+  "people": []
+ },
+ "6556094": {
+  "name": "Chabad Katowice",
+  "city": "Katowice",
+  "shetach": "poland",
+  "year": 2024,
+  "how": "stated",
+  "source": "https://chabadpedia.co.il/index.php/יהודה_לייב_פופאק",
+  "confidence": "medium",
+  "note": "Chabadpedia (Hebrew), article on Rabbi Yehuda Leib Popack (read Dec 9 through Firecrawl, the quote checked on the page): 'בנו, הרב רפאל פופאק - שליח הרבי לקראקוב שב פולין. בשנת תשפ\"ד עבר לעיר קטוביץ' ופתח בה בית חב\"ד עבור הסטודנטים הישראלים הלומדים רפואה בעיר' (his son Rabbi Refael Popack, the Rebbe's emissary to Kraków, Poland, in 5784 moved to Katowice and opened a Chabad House there for the Israeli medical students). 5784 → 2024. Medium (one secondary source). Its chabad.org listing went up Oct 1 2024, not earlier. Before: no year (fallback). Its chabad.org listing went up on Oct 1 2024 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2024-10-01), for when the research is finished.",
+  "listed": "2024-10-01",
+  "people": [],
+  "hebrewYear": 5784
+ },
+ "7226526": {
+  "name": "Chabad Central Coast",
+  "city": "Wadalba",
+  "shetach": "new-south-wales",
+  "year": 2026,
+  "how": "news",
+  "source": "https://x.com/Lubavitch/status/2049650187837084136",
+  "confidence": "high",
+  "note": "Chabad Lubavitch Headquarters (Lubavitch.com News, @Lubavitch), 30 Apr 2026, 'NEW CHABAD CENTER: CENTRAL COAST, NEW SOUTH WALES, AUSTRALIA' (read Dec 9 through Firecrawl, the quote checked on the page): 'Rabbi Nosson Kornhauser, who, along with his wife Bluma, moved there this year to establish Chabad of the Central Coast'. The same day Anash.org (https://anash.org/no-jew-left-behind-on-australias-central-coast/, checked) said Passover 2026 was 'Rabbi Nosson and Bluma Kornhausers’ first as new Chabad representatives to the Central Coast'. High (a report of the time). Its chabad.org listing went up Apr 13 2026, the same year. Before: no year (fallback). No start year found: searched Dec 9 by a Firecrawl research agent over the web (its own site, chabad.org, COLlive, CrownHeights.info, Chabadpedia, the local Jewish press), nothing stated a year. Its chabad.org listing went up Apr 13 2026. Fallback (no year; the listing date kept).",
+  "listed": "2026-04-13",
+  "people": []
+ },
+ "7463715": {
+  "name": "Chabad Young Professionals Slovakia",
+  "city": "Bratislava",
+  "shetach": "slovakia",
+  "year": 2022,
+  "how": "news",
+  "source": "https://anash.org/new-shluchim-to-bratislava-slovakia/",
+  "confidence": "low",
+  "note": "Anash.org, 28 Nov 2022, 'New Shluchim to Bratislava, Slovakia' (read Dec 9 through Firecrawl, the quote checked on the page): 'Rabbi Sholom and Chana Sima Myers (nee Austin) are moving on Shlichus to expand Chabad activities in Bratislava, Slovakia' (also on ChabadInfo the same day). This listing is theirs (Rabbi Sholom Myers, director; Mrs. Chana Sima Myers). Low: the report is of their arrival, not of this young-professionals program itself, which may have started a little later. Its chabad.org listing went up Aug 13 2026 (a batch upload). Before: no year (batch). Its chabad.org listing date (2026-08-13) is an upload date, not an opening: 2026-08-13: one of 2 listings in Bratislava put up the same day (a center typing in several listings at once). So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
+  "listed": "2026-08-13",
+  "people": []
+ },
+ "117850": {
+  "name": "Beth Habad Strasbourg",
+  "city": "Strasbourg",
+  "shetach": "france",
+  "year": 1975,
+  "how": "anniversary",
+  "source": "https://chabadinfo.com/news/strasbourg-celebrates-40-years-of-chabad/",
+  "confidence": "medium",
+  "note": "ChabadInfo, 29 Nov 2015, 'Strasbourg Celebrates 40 years of Chabad' (read Dec 9, the quote checked on the page): 'In the convention center of Strasbourg, France a special dinner took place celebrating 40 years of Chabad in the city.' 40 years back from 2015: 1975. This is the city's main Chabad house (Jeunesse Loubavitch Strasbourg, 'Beth Chabad Strasbourg' on its own site), which held the dinner. Medium (counted back, one later source). Fits the house's own 'Depuis plus de 40 ans' (2025) and its site's 'active depuis plus de 50 ans'. Before: no year (range). No start year found. Its Charidy campaign of Sept 2025 (read Dec 8 through Firecrawl, the quote checked on the page): 'Depuis plus de 40 ans, la Jeunesse Loubavitch Strasbourg et ses structures éducatives portent haut la flamme de la transmission juive.' (for more than 40 years), so by about 1985. Chabadpedia's article on Rabbi David Mimoun has him in Strasbourg from 5748 (1987-88). Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then.",
+  "people": []
+ },
+ "2675205": {
+  "name": "Yeshiva Tiferet Bachurim",
+  "city": "Sarcelles",
+  "shetach": "france",
+  "year": 2011,
+  "how": "stated",
+  "source": "https://chabadinfo.com/news/sarcelles-yeshiva-launches-new-era-with-shluchim/",
+  "confidence": "medium",
+  "note": "ChabadInfo, 26 May 2025, 'Sarcelles Yeshiva Launches New Era with Shluchim', the yeshiva's own announcement (read Dec 9, the quote checked on the page): 'Since 5771 (2011), the yeshiva has offered daily shiurim in both Nigleh and Chassidus' and 'Yeshiva Tiferet Bachurim welcomes Chassidishe bochurim'; led by Rabbi Menachem Mendel Biton, 'shliach in Sarcelles Village for over 15 years'. Medium (a 'since' statement, not an opening report). Its chabad.org listing went up Aug 18 2014, later. Before: no year (fallback). Its chabad.org listing went up on Aug 18 2014 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2014-08-18), for when the research is finished.",
+  "listed": "2014-08-18",
+  "people": [],
+  "hebrewYear": 5771
+ },
+ "1848628": {
+  "name": "Beth Habad Marseille 9eme",
+  "city": "Marseille",
+  "shetach": "france",
+  "year": 2011,
+  "how": "anniversary",
+  "source": "https://anash.org/faced-with-antisemitism-they-build/",
+  "confidence": "high",
+  "note": "Anash.org, 9 Dec 2019, 'Faced With Antisemitism, They Build', the Assoulines' own text, signed 'Rabbi Mendel & Chaya Assouline' (read Dec 9 through Firecrawl, the quote checked on the page): 'In September 2011, Rabbi Mendel and Mrs. Chaya Assouline left Crown Heights, New York, in order to bring the light of the Rebbe’s Shlichus to the 9th district of Marseille, France'. The center's own statement: high. Before: medium. Its own Charidy campaign ('Ensemble pour le Beth Habad & la jeunesse Marseille 9eme'): 'Le Rav Mendel Assouline et son épouse la Rabbanite 'Haya, installés depuis onze ans à Marseille 9ème arrondissement, ont emménagé depuis deux ans dans leur nouveaux locaux'. The page shows no end date, but it speaks of 'le projet pour Janvier 2023 d'ouvrir une crèche' and its picture was uploaded 12 Dec 2022, so it ran in late 2022 (eleven years back: 2011). Medium (counted back, campaign date inferred). Its chabad.org listing went up May 4 2012, later. Before: no year (fallback). Its chabad.org listing went up on May 4 2012 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2012-05-04), for when the research is finished.",
+  "listed": "2012-05-04",
+  "people": []
+ }
+}

@@ -191,7 +191,7 @@ Kikar Hamedina 2017 (weaker).
   (proxy auto; a near timestamp redirects to the closest copy). Alexandria `web-archive-org` `captures/history`
   (5 credits) lists the oldest copies or the one closest to a date.
 
-## Round 6 (Dec 9): listings outside Israel, the US and Canada; batches r6-01 (9 start years), r6-02 (7), r6-03 (3), r6-04 (2)
+## Round 6 (Dec 9): listings outside Israel, the US and Canada; batches r6-01 (9 start years), r6-02 (7), r6-03 (3), r6-04 (2), r6-05 (6)
 Worklist: the 399 official undated listings outside Israel, the US and Canada (mushrooms left out). Sources: the
 director's surname + city in COLlive, CrownHeights.info, ChabadInfo, Anash (WP JSON) and COL search; lubavitch.com
 center pages for each house's own site, then that site's about page. `batches/r6-01.json` (`tools/r6/r601.py`):
@@ -265,6 +265,43 @@ AlloDons pages of Chaville, Ivry and the 2025 Beth Loubavitch campaign; Charidy 
 bhm6.fr; the Nîmes chabad.org page; loubavitchfrance.fr's Marseille list (directory only). Lead not yet read:
 hassidout's "Nouveaux Chlou'him à Marseille 8ème Prado" (June 2018, Rav Menahem Mendel and Nehama Dina Cohen), not
 matched to an undated listing.
+
+### Batch r6-05 (Dec 9, all territories): 6 start years, 1 upgrade
+`batches/r6-05.json` (`tools/r6/r605.py`). New sources swept this time: Anash.org (WordPress search through
+Firecrawl), Lubavitch.com and ChabadInfo (WordPress search, plain curl works), every undated house by director
+surname + city and by city.
+- Katowice 6556094: 2024 medium, heb 5784 (Chabadpedia, Rabbi Yehuda Leib Popack: his son Refael "in 5784 moved to
+  Katowice and opened a Chabad House" for the Israeli medical students).
+- Chabad of the Central Coast, Australia 7226526: 2026 high (Lubavitch HQ on X, 30 Apr 2026: the Kornhausers "moved
+  there this year to establish Chabad of the Central Coast"; Anash the same day).
+- Beth Habad Strasbourg 117850: 1975 medium (ChabadInfo, 29 Nov 2015: a dinner "celebrating 40 years of Chabad in the
+  city"; counted back).
+- Yeshiva Tiferet Bachurim, Sarcelles 2675205: 2011 medium, heb 5771 (ChabadInfo, 26 May 2025, the yeshiva's own
+  announcement: "Since 5771 (2011), the yeshiva has offered daily shiurim").
+- Chabad Young Professionals Slovakia 7463715: 2022 low (Anash and ChabadInfo, 28 Nov 2022: the Myerses "are moving
+  on Shlichus to expand Chabad activities in Bratislava"; the arrival, not the program itself).
+- Beth Habad Marseille 9e Mazargues (extra, not on chabad.org): 2018 medium (AlloDons 2023: "depuis déjà 5 ans").
+- Upgrade: Marseille 9ème 1848628 stays 2011, now high (Anash, 9 Dec 2019, the Assoulines' own text: "In September
+  2011 ... left Crown Heights").
+
+Counting (owner, Dec 9: "Cincinnati is not official merkoz"): only chabad.org listings count. Of Round 6's 27 years
+so far, 9 are houses not on chabad.org (7 French, Nagyfuvaros, São Paulo Brooklin) and Andorra was entered first by
+the other session, so Round 6 has 16 official listings with a new start year, plus Bratislava (low).
+Not used: Cincinnati Yeshiva Gedolah (extra; not official). Also found, not entered: Yeshivas Lubavitch Cincinnati
+(extra, 2022 from the Merkos directory): Rabbi Avtzon himself, ChabadInfo 6 Mar 2025, "(re)establish the Yeshiva in
+Cincinnati in 5766", so 2006, and its new Yeshiva Gedolah "recently opened" (Anash, 5 Apr 2026). Kerem Menahem, Nice
+118976 (1979 from hassidout): Lubavitch.com, 20 Dec 2018, says the school started "two years after" the Pinsons came
+in 1976 (1978) and marked forty years in Nov 2018; left at 1979. Chabad of Beverly-Salem 402434: Lubavitch.com, 28 Oct
+2024, the Barbers "moved to the North Shore in August 2023 to establish Chabad of Beverly-Salem", but the listing
+went up July 2006 (then "Chabad of Beverly", Rabbi Shmuel Greene), so 2023 is after the listing; open question for
+the owner whether the listing was reused. Naberezhny Chelny 6597990 already 2024 (Anash, 10 Dec 2024, same news).
+Checked with nothing usable: Bercy (a new house, no undated listing matches), Place des Fêtes (no number), Grenoble
+("over 45 years"), Noisy-le-Grand ("forty years ago"), Highland Lakes ("late 1980s"), Vineland (obituary, no year),
+Amstelveen, Tirana, Tasmania, Venice ("nearly three decades"), Kinshasa yeshiva (Central Africa only), Lyon/Ecully,
+Paris 12 430344 (a new building in 2021, Martinez already there), Portland Bais Menachem (the 36th anniversary is
+Chabad of Oregon's), Sokolniki ("about 15 years ago", and the house came after the school), Juan-les-Pins Beth
+Sarah (Nice-Matin, Sept 2026: "depuis peu"), Strasbourg's own site ("depuis plus de 50 ans"), Antibes (already 2001);
+Lubavitch.com/ChabadInfo hits for the other 200 or so official rows (lists in the session scratchpad).
 
 ## Leads per listing (to verify, then enter)
 - **Chabad of Canton MA (4881009, now 2020 by listing, low):** its 2022 campaign page

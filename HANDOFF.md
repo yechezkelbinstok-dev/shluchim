@@ -73,8 +73,11 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
   2014 medium); batch r6-02, 7 more (Le Bourget 2019, Chabad on Campus Paris 2012 high; Beth Haya Mouchka 2000,
   Arcueil 2013, Paris 18 1999, Paris 12e Ouest 2014, São Paulo Brooklin 2000 medium); batch r6-03, 3 more (Paris 7
   2002 high; Marseille 8ème 2004, Marseille 9ème 2011 medium); batch r6-04, 2 more (Montmagny 2011,
-  Paris 17e Courcelles 2020 medium, from hassidout's WordPress search). Charidy pages work for France
-  ("depuis X ans"). last-67.md "Round 6".
+  Paris 17e Courcelles 2020 medium, from hassidout's WordPress search); batch r6-05, 6 more (Central Coast 2026
+  high; Katowice 2024, Strasbourg 1975, Sarcelles Tiferet Bachurim 2011, Mazargues 2018 medium; CYP Slovakia 2022
+  low) and Marseille 9ème up to high. Only chabad.org listings count (owner, Dec 9): Round 6 = 16 official listings
+  plus Bratislava (low). Charidy pages work for France ("depuis X ans"); Anash, Lubavitch.com and ChabadInfo
+  WordPress search work for all. last-67.md "Round 6".
 - Listing date as a year outside the US/Canada (Dec 9, high years vs listings after 22 Jul 2004): 3+ years late for
   24% of 90 (16% of the 79 founded 2005 or later); the US/Canada 9% of 657 (4% of 617). Late ones are mostly
   pre-2005 centers listed later. Israel 25% of 16.
