@@ -36,7 +36,11 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
   Internet Archive kept the form and no listings. `mosad-id` (Nov 12) still covers only about 2001 to July 2004.
 - **Older printed directories ARE searchable** (Dec 9): the Jewish Travel Guide 1984-2007, the UK Jewish Year Book,
   Israelowitz's US guides 1987-2003 and more, through archive.org's public full-text search (book list, query form and
-  limits in last-67.md). They give "existed by" years and the rabbi/address of the time. Not swept yet.
+  limits in last-67.md). They give "existed by" years and the rabbi/address of the time. Swept (Dec 9): batch
+  od-01, 12 entries: Zurich 117900 1982; Marina del Rey 2003 to 1987 and Northridge 2004 to 1988 (successors' years);
+  Hamilton ON LOW 1994 to range by 1984; Montpellier by 1996; Bryansk by 2000; notes on 6 more for the owner (La Plata,
+  Lyon 6, Creteil, Recife, Tempe ASU, West Palm Beach). Details and the sweep outputs: last-67.md "The old-directory
+  sweep", work/founding-years/olddir/.
 - Listing date as a year outside the US/Canada (Dec 9, high years vs listings after 22 Jul 2004): 3+ years late for
   24% of 90 (16% of the 79 founded 2005 or later); the US/Canada 9% of 657 (4% of 617). Late ones are mostly
   pre-2005 centers listed later. Israel 25% of 16.

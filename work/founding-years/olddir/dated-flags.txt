@@ -1,0 +1,572 @@
+102 cities flagged
+
+### ARG Buenos Aires: our first 1989
+   ours: 118483 Beit Chabad Caballito | Chabad House | 1996 high
+   ours: 477149 Beit Jabad Villa Urquiza | None | 2000 high
+   ours: extra-argentina-fundacion La Fundación de Jabad | None | 1989 high
+   1985 Jewish Directory and Almanac 198 AGUDATH  JABAD  CORRIENTES  2470  20  1    {{{BUENOS  AIRES}}}  AG | {{{JABAD}}}  LUBAVITCH  D  P  GARAT  437  (3200)  
+
+### ARG La Plata: our first 2003
+   ours: 263782 Beit Jabad La Plata | Chabad House | 2003 high
+   1994 Jewish Travel Guide 1994         Tel. 0273 735632. Fri. evg. meals available. | {{{Lubavitch}}} {{{Chabad}}} Hse., 15 The Upper Dr., Hove BN3 6GR. Tel
+   1996 Jewish Travel Guide 1996         Prov., 9 de Julio 391. | {{{La Plata}}}, Buenos Aires Prov., Calle 11 1426; Beit {{{Chabad}}}, Calle 50, no. 463. @
+   2000 Jewish Travel Guide 2000         nearest you. Jabad Lubavitch {{{La Plata}}} Calle 50 No. 463 1900 Kehot {{{Lubavitch}}} S. Luis 3281 1186 | Embassy Embassy
+   2000 Jewish Travel Guide 2000         Jabad  Lubavitch  {{{La  Plata}}} | Calle  50  No.  463  1900  (21)  25-8304 | Kehot  {{{Lubavitch}}} | S.  Luis  3281  1186
+
+### AUS Adelaide: our first 2003
+   ours: 118614 Chabad of South Australia | Chabad House | 2003 medium
+   1997 Traveling Jewish in America 1997 1210  {{{Adelaide}}}  St  N   N5Y  4T6, Ph:  433-7081.  Rabbi  D.  Rosenberg.  Services:  daily {{{Chabad}}}  House
+
+### AUS Bondi: our first 2002
+   ours: 118647 Ohel Avraham - Chabad for Israelis | Israeli Center | 2002 medium
+   1984 Jewish Directory and Almanac 198 Yeshiva Gedolah 67a Penkiul Street, {{{Bondi}}} 2026............. Sydney AU - {{{Chabad}}} Lubavitch 1536 East Maryland
+   1985 Jewish Directory and Almanac 198 YESHIVA  GEDOLAH  67A  PENKIUL  STREET,  {{{BONDI}}} 2026   SYDNEY  AU | {{{CHABAD}}}  LUBAVITCH  1536  EAST  MARYLAND  
+   1987 Hadassah, The Jewish Traveler 19 making {{{Bondi}}} seem like a Jewish miniature version of Atlantic City. Also in the area are the {{{Lubavitch}}} Yeshiva
+
+### AUS Melbourne: our first 1999
+   ours: 118342 Chabad of Melbourne CBD | Jewish Community Center | 1999 medium
+   1984 Jewish Directory and Almanac 198 .. .{{{Melbourne}}} AU Yeshiva Gedolah 67a Penkiul Street, Bondi 2026............. Sydney AU - {{{Chabad}}} Lubavitch
+   1984 Jewish Directory and Almanac 198 K1Z7J8 Rabbi M. Berger 690 {{{Melbourne}}} Street.......... ne Ottawa ON K2A 1XA {{{Chabad}}} House, Rabbi Y. Hecht 1059
+   1985 Jewish Directory and Almanac 198 3183   {{{MELBOURNE}}}  AU | YESHIVA  GEDOLAH  67A  PENKIUL  STREET,  BONDI 2026   SYDNEY  AU | {{{CHABAD}}}  LUBAVITCH
+   1985 Jewish Directory and Almanac 198 OTTAWA  ON | RABBI  M.  BERGER  690  {{{MELBOURNE}}}  STREET   OTTAWA  ON | {{{CHABAD}}}  HOUSE,  RABBI  Y.  HECHT  1059
+
+### AUS Moorabbin: our first 2004
+   ours: 262253 L'Chaim Chabad | Chabad House | 2004 low
+   2000 Jewish Travel Guide 2000          Nepean  Highway,  {{{Moorabbin}}}  3189 | (3)  9553-3845 | North  Eastern  Malvern  {{{Chabad}}} Glenferrie  Road, 
+   2000 Jewish Travel Guide 2000         Synagogue 960 Nepean Highway, {{{Moorabbin}}} 3189 (3) 9553-3845 North Eastern Malvern {{{Chabad}}} Glenferrie Road, Malvern
+
+### AUS Sydney: our first 2003
+   ours: 471111 Chabad Sydney 4 Israeli Tourist | Israeli Center | 2003 medium
+   1984 Jewish Directory and Almanac 198 67a Penkiul Street, Bondi 2026............. {{{Sydney}}} AU - {{{Chabad}}} Lubavitch 1536 East Maryland............
+   1985 Jewish Directory and Almanac 198 GEDOLAH  67A  PENKIUL  STREET,  BONDI 2026   {{{SYDNEY}}}  AU | {{{CHABAD}}}  LUBAVITCH  1536  EAST  MARYLAND   PHOENIX
+
+### BLR Grodno: our first 2003
+   ours: 249350 Jewish Community of Grodno | Synagogue | 2003 medium
+   2000 Jewish Travel Guide 2000           Pinsk  and {{{Grodno}}}.  One  of  the  most  famous  villages  in  Belarus  is  {{{Lubavitch}}},  a  hamlet  in
+   2000 Jewish Travel Guide 2000         Minsk, Pinsk and | {{{Grodno}}}. One of the most famous villages in Belarus is {{{Lubavitch}}}, a hamlet in | the
+   2001 Jewish Travel Guide 2001         as Minsk, Pinsk and {{{Grodno}}}. One of the most famous villages in Belarus is {{{Lubavitch}}}, a hamlet in the far
+   2001 Jewish Travel Guide 2002           Pinsk  and  {{{Grodno}}}. One  of  the  most  famous  villages  in  Belarus  is  {{{Lubavitch}}},  a  hamlet  in
+
+### BRA Recife: our first 2000
+   ours: 117764 Beit Chabad Recife Brazil | Synagogue | 2000 medium
+   1985 Jewish Directory and Almanac 198 756/401, | {{{RECIFE}}}   PERNAMBUICO  BZ | YESHIVA COLEGIAL  SCP372   PETROPOLIS. R J   BZ | BEIT  {{{CHABAD}}}  F  FELIPE
+
+### BRA Rio de Janeiro: our first 1988
+   ours: 117760 Beit Lubavitch Chabad Rio De Janeiro | Chabad House | 1988 medium
+   1984 Jewish Directory and Almanac 198 SantaClara................ {{{Rio de Janeiro}}} BZ ZC07 236-0249 ; Beit {{{Chabad}}} Rua Chabad 60 Sao Paulo BZ 01417
+   1985 Jewish Directory and Almanac 198 R.  BLUMENFELD  R  SANTA  CLARA   {{{RIO  DE  JANEIRO}}}  BZ | BEIT  {{{CHABAD}}}  RUACHABAD60   SAO  PAULO  BZ | LUBAVITCH
+
+### CA Hamilton: our first 1994
+   ours: 117791 Chabad Lubavitch Hamilton | Chabad House | 1994 low
+   1985 Jewish Directory and Almanac 198 WESTWOOD  AVENUE   {{{HAMILTON}}}  ON | DR.Y.BLOCK  1059  WILLIAMS  STREET   LONDON  ON | {{{LUBAVITCH}}}  312ROBINLANE 
+
+### CA Richmond: our first 1997
+   ours: 118276 Chabad Richmond | Chabad House | 1997 medium
+   1984 Jewish Directory and Almanac 198 5311 West Franklin Street ............. {{{Richmond}}} VA 23226 {{{Lubavitch}}} Center 212 Gaskins Road ............
+   1984 Jewish Directory and Almanac 198 ........ {{{Richmond}}} VA 23229 {{{Chabad}}} Lubavitch 609 Nicklaus .................... Virginia Beach VA 23462
+   1985 Jewish Directory and Almanac 198 FRANKLIN  STREET   {{{RICHMOND}}}  VA | {{{LUBAVITCH}}}  CENTER  212  GASKINS  ROAD   {{{RICHMOND}}}  VA | {{{CHABAD}}}  LUBAVITCH  609NICKLAUS
+   1991 Traveling Jewish in America 1991 9711  Geal  Rd,  {{{Richmond}}},  Ph:  271-6262.  Rabbi M.  Cohen.  Services:  Shabbat | {{{Chabad}}}  Lubavitch  Centre
+   1994 Israelowitz, Complete US Jewish  623-1770 | NEWPORT NEWS | Chabad House {{{RICHMOND}}} 425 Winterhaven Drive {{{Chabad}}} House (Motel & Meals) Tel. (804)
+   1994 Jewish Travel Guide 1994         Brotherhood Way, 94132. Tel. 586-8833; | {{{Richmond}}} Torah Center ({{{Chabad}}}), 2044 Clement St., 94121. Tel. 386-8123
+   1994 Jewish Travel Guide 1994         O. Box. 36523, {{{Richmond}}} V7C 5M4. Tel. (604) 275-3393. | SURREY - WHITE ROCK Syn: {{{Chabad}}} (O) 210-6950 Nicholson
+
+### CA Victoria: our first 2003
+   ours: 118610 Chabad of Vancouver Island | Jewish Community Center | 2003 high
+   1991 Traveling Jewish in America 1991 {{{Victoria}}}  Curve,  Mendota  Heights, Ph:  452-2226.  Rabbi  M.  Allen.  Services:  Saturday {{{Lubavitch}}}
+   1991 Traveling Jewish in America 1991  (O),  5850  {{{Victoria}}}  Ave, Ph:  738-1004.  Rabbi  D.  Sabbah.  Services:  Daily {{{Chabad}}}  Lubavitch  (0-Lubav)
+   1999 Israelowitz, US Jewish Travel Gu Congregation (C) | 1179 {{{Victoria}}} Curve (55118) Tel. (651) 452-2226 Congregation Bris Avrohom—{{{Lubavitch}}} (O) | 2379 West
+
+### CHE Zurich: our first 1991
+   ours: 117899 Chabad ESRA | Chabad House | 1991 low
+   ours: 268517 Ganon Eden Chabad | Preschool | 2000 medium
+   1985 Jewish Directory and Almanac 198 GIFFNOCK,  GLASGOW  ST | LUBAVITCH  PO  BOX  565   {{{ZURICH}}}  SW | {{{CHABAD}}}  65  AV  TAIEB  MEHIRI   TUNIS  TU | LUBAVITCH
+   1990 Jewish Travel Guide 1990         221-24-8. | {{{ZURICH}}} Synagogues & Religious Organisations | Orthodox: Agudas Achim, Erikastr. 8; Bet {{{Chabad}}}, Manessestr
+
+### ESP Barcelona: our first 1999
+   ours: 118315 Chabad Lubavitch de Barcelona | Jewish Community Center | 1999 medium
+   1997 Traveling Jewish in America 1997  205  E   {{{Barcelona}}}  Rd  87501, Ph:  982-1376.  Rabbi  N.  Ward.  Services:  Friday | {{{Chabad}}}  Jewish  Center
+
+### FRA Creteil: our first 1990
+   ours: 117834 Beth Habad Loubavitch de Creteil | Chabad House | 1990 low
+   1985 Jewish Directory and Almanac 198 LUBAVITCH  727  RUE  JULIETTE  SAVAR.  94000   {{{CRETEIL}}}  FR | {{{CHABAD}}}  3  IMPASSE  CA2EN0VE   LYON.ARENOVE  FR
+
+### FRA Lyon: our first 1996
+   ours: 808607 Chabad Loubavitch Lyon 6 | Chabad House | 1996 medium
+   1992 A Travel Guide to Jewish Europe  60,  rue  Crillon,  69006, {{{Lyon}}}.  Tel:  78-89-08-32. | Oratoire  {{{Lubavitch}}},  3,  impasse  Cazenove,  69006
+
+### GBR Brighton: our first 1987
+   ours: 117818 Chabad-Lubavitch Brighton | Chabad House | 1987 high
+   1978 American Jewish Organizations Di BRAINTREE, MA 02184 | CONG. ANSHE {{{LUBAVITCH}}} 241 CHESTNUT HILL RD. {{{BRIGHTON}}}, MA 02135 Rabbi P. Krinsky | CONG
+   1984 Jewish Travel Guide 1984         Kadimah-Toras Moshe (O), 113 Washington St., {{{Brighton}}}, 02135; {{{Lubavitcher}}} (O), 239-241 Chestnut Hill Av., Brighton
+   1984 Jewish Directory and Almanac 198 Organization 42 Kirkwood Road ........... {{{Brighton}}} MA 02135 {{{Lubavitch}}} Yeshiva 9 Prescott Street...........
+   1984 Jewish Directory and Almanac 198 Wallingford Road..............{{{Brighton}}} MA 02135 (617) Anshe {{{Lubavitch}}}, Congregation 0 241 Chestnut Hill
+   1985 Jewish Directory and Almanac 198  OF  BOSTON  81  WALLINGFORD  ROAD   {{{BRIGHTON}}} | ANSHE  {{{LUBAVITCH}}},  CONGREGATION  0  241  CHESTNUT  HILL
+
+### GBR Liverpool: our first 1992
+   ours: 117925 Chabad-Lubavitch Liverpool | Chabad House | 1992 medium
+   1981 Jewish Year Book (UK)            Jews; Leeds Jewish Welfare Board; {{{Liverpool}}} Home for Aged Jews; {{{Lubavitch}}} Foundation; London Academy of Jewish
+
+### IRL Dublin: our first 2000
+   ours: 118401 Chabad Lubavitch of Ireland | Chabad House | 2000 medium
+   1981 Jewish Year Book (UK)            Dir., {{{Lubavitch}}} Fodn. Ad.: 15 Paget Rd., N.16. T.: 01-800 13553 | WACHMAN, Rabbi Ivan; b. {{{Dublin}}}. Dec.
+
+### ITA Venice: our first 1991
+   ours: 118209 Chabad of Venice | Chabad House | 1991 medium
+   1982 Jewish Los Angeles Guide 1982    Angeles River/{{{Venice}}} Boulevard to Hollywood-Studio City | Mon-Th: 9am-5pm | Fri: 9am-2pm | {{{Chabad}}} CETA is a federally-funded
+
+### JPN Tokyo: our first 2000
+   ours: 118403 Chabad Lubavitch Tokyo-Japan | Chabad House | 2000 medium
+   1984 Jewish Directory and Almanac 198 Hiroo-3-chome. Shibuya-ku ............-. _...... {{{Tokyo}}} 150 Mikvah ({{{Lubavitch}}}) in Tunis 65 Av. Taieb Mehiri ... . 
+
+### NLD The Hague: our first 1997
+   ours: 2777489 Tzemach Hasadeh | Preschool | 1997 high
+   1984 Jewish Directory and Almanac 198 heard about Bais Chana through a {{{Lubavitch}}} rabbi or {{{Chabad}}} ({{{Lubavitch}}}) house in their hometown community
+
+### PRI Carolina: our first 1999
+   ours: 118318 Chabad Jewish Center of Puerto Rico | Chabad House | 1999 medium
+   1984 Jewish Directory and Almanac 198 Lubavitch of North {{{Carolina}}} 6500 Newhall Raod...........- Charlotte NC 28226 {{{Chabad}}} House 2801 Pacific
+   1987 Israelowitz, Guide to Jewish U.S Street (504) 866-3716 or 288-8943 | NORTH {{{CAROLINA}}} | Charlotte {{{Lubavitch}}} of North Carolina 6500 Newhall Road
+   1991 Traveling Jewish in America 1991 {{{Carolina}}},  6500  Newhall  Rd.  Contact  Ms. Mariasha  Groner,  Ph:  366-3984. | Day  School | {{{Lubavitch}}} 
+   1991 Traveling Jewish in America 1991 364 | WINSTON-SALEM | North  {{{Carolina}}} | Congregation  Sha’arei  Israel — {{{Lubavitch}}}  (0-Lubav),  7400  Falls
+   1994 Israelowitz, Complete US Jewish  NORTH {{{CAROLINA}}} 311 | eSATA SSP ECA ES EN NEG OTIS, NGA RR ys SSS Bg SSS | Kosher Provisions | CHARLOTTE | {{{Chabad}}} House
+
+### RUS Irkutsk: our first 2003
+   ours: 234347 Jewish Community of Irkutsk | Synagogue | 2003 high
+   2000 Jewish Travel Guide 2000         Sverdlovsk) | {{{Irkutsk}}} | Synagogues | 1 7  Karl  Liebknecht  Street | Kazan | Synagogues | {{{Lubavitch}}} | Synagogue  of
+   2000 Jewish Travel Guide 2000         (formerly Sverdlovsk) | {{{Irkutsk}}} | Synagogues | 17 Karl Liebknecht Street Kazan Synagogues {{{Lubavitch}}} | Synagogue of Kazan
+
+### RUS Kazan: our first 1997
+   ours: 118300 Jewish Community of Kazan | Synagogue | 1997 high
+   1993 Israelowitz, Guide to Jewish Eur Grand  Hotel  Tel.  (0541)  24211 Rome | ({{{Lubavitch}}})  Rabbi  {{{Kazan}}} Via  Lorenzo  il  Magnifico  Tel.  424-6962
+
+### RUS Perm: our first 2001
+   ours: 235922 Jewish Community of Perm | Jewish Community Center | 2001 medium
+   2000 Jewish Travel Guide 2000         Street | {{{Perm}}} | Synagogues | Kuibyshev  Street Pushkin  Street | Rostov-na-Donu | Synagogues | {{{Lubavitch}}} | Synagogue
+   2000 Jewish Travel Guide 2000         Krasnaya Street | {{{Perm}}} | Synagogues Kuibyshev Street Pushkin Street | Rostov-na-Donu Synagogues {{{Lubavitch}}} | Synagogue
+
+### UKR Nikolayev: our first 1996
+   ours: 117994 Jewish Community of Nikolayev | Jewish Community Center | 1996 medium
+   ours: 119611 Kindergarten Chaya Mushka | Preschool | 1998 high
+   ours: 119612 Jewish Day School Ohr Menachem | Day School | 1998 high
+   1981 Jewish Year Book (UK)            Rabbi Menachem | Mendel; b. {{{Nikolayev}}}, Russia, Apr. 18, 1902; seventh {{{Lubavitcher}}} Rebbe and Hd. of World Lubavitch
+
+### UKR Odessa: our first 1998
+   ours: 117885 Jewish Community of Odessa | Jewish Community Center | 1998 medium
+   ours: 251538 School-Kindergarten Ohr Avner | Day School | 1999 medium
+   1994 Israelowitz, Complete US Jewish  686-9432 | {{{ODESSA}}} | Temple Beth El] (C, R) | 1501 North Grandview (79761) Tel. (915) 366-3282 | PLANO | {{{Chabad}}} House
+
+### US Airmont: our first 1999
+   ours: 756922 Cheder Chabad of Monsey Girls School | Cheder | 1999 medium
+   1994 Israelowitz, Complete US Jewish  SUFFERN | Dunkin' Donuts 200 {{{Airmont}}} Road Tel. (914) 368-3841 | SYRACUSE {{{Chabad}}} House 113 Berkeley Drive Tel
+
+### US Albuquerque: our first 1992
+   ours: 117962 Chabad of New Mexico | Chabad House | 1992 high
+   1984 Jewish Travel Guide 1984         High & Warner Sts., 08096. | NEW MEXICO | {{{ALBUQUERQUE}}} | Syns.: {{{Chabad}}} Jewish Centre (O), 1801 Sigma Chi Rd.
+   1984 Jewish Directory and Almanac 198 House 1801 SigmiChi...... ect teers cote {{{Albuquerque}}} NM 87106 {{{Chabad}}} House 122 South Main Avenue ........
+   1985 Jewish Directory and Almanac 198 SIGMI CHI   {{{ALBUQUERQUE}}}  NM | CHABADHOUSE  122  SOUTH  MAIN  AVENUE   ALBANY  NY | {{{LUBAVITCH}}}  WORLD  HDQ
+
+### US Arlington: our first 2001
+   ours: 118496 Chabad Lubavitch of Alexandria-Arlington | Chabad House | 2001 high
+   1984 Jewish Directory and Almanac 198 Mikvah 24 {{{Arlington}}} Street ...........-...0...20-02055 Worcester MA 01604 (617) 754-5495 {{{Chabad}}} Mikvah NE
+
+### US Ashland: our first 2003
+   ours: 118601 Chabad Jewish Center of Southern Oregon | Chabad House | 2003 high
+   1994 Israelowitz, Complete US Jewish  Adath Israel (R) | 124 North {{{Ashland}}} Avenue (40502) Tel. (606) 269-2979 | {{{Chabad}}} House (O) 340 Romany Road
+
+### US Augusta: our first 1996
+   ours: 118208 Chabad of Augusta | Chabad House | 1996 high
+   1987 Israelowitz, Guide to Jewish U.S 262-3314 {{{Chabad}}} {{{Lubavitch}}} (O) 2820 Fairlane Drive 277-2666 Etz Chaim Synagogue (C) 725 {{{Augusta}}} Street 281-9819
+
+### US Aurora: our first 2003
+   ours: 438221 Ohr Avner Community Center of Colorado | Jewish Community Center | 2003 medium
+   1994 Israelowitz, Complete US Jewish  House (O) | 34208 {{{Aurora}}} Road #274 (44139) Tel. (216) 248-8943 or 498-1637 | TOLEDO | {{{Chabad}}} House (QO) | 2350
+
+### US Bellevue: our first 1994
+   ours: 118195 Eastside Torah Center - Chabad | Chabad House | 1994 medium
+   1984 Jewish Travel Guide 1984         University Sts.; Red Lion Inn, {{{Bellevue}}}; Westin Hotel, 5th & Westlake Sts. | {{{Chabad}}} Hse., 4541 19th Av. N.E.
+
+### US Bonita: our first 1998
+   ours: 118537 Beth Eliyahu Torah Center | Synagogue | 1998 high
+   1985 Jewish Directory and Almanac 198 7055  {{{BONITA}}}  DRIVE   MIAMI  BEACH | HEBREW  ACADEMY  2400  PINE  TREE  DRIVE    MIAMI  BEACH | {{{LUBAVITCH}}}  YESHIVA-CHEDER
+   1994 Jewish Travel Guide 1994          5080 Bonita Rd., Suite F, {{{Bonita}}}, Ca. 91902. Tel. (619) 472-2144: {{{Chabad}}} Hse. (O), 6115 Montezuma Rd
+   1996 Jewish Travel Guide 1996         Center. (O), 5012 Central Av., {{{Bonita}}}, 91902. @ (619) 472 2144; {{{Chabad}}} Hse. (O), 6115 Montezuma Rd., 92115
+
+### US Burbank: our first 1999
+   ours: 118319 Chabad of Burbank | Chabad House | 1999 high
+   1982 Jewish Los Angeles Guide 1982    18211 {{{Burbank}}} Boulevard | Tarzana 91356 784-9985 Ideology: Chassidic/Orthodox Affiliation: {{{Chabad}}}-Lubavitch
+   1982 Jewish Los Angeles Guide 1982    Israel Preschool | 18211 {{{Burbank}}} Boulevard | Tarzana 91356 784-9985 | Ideology: Orthodox/{{{Chabad}}}-Lubavitch Affiliation:
+   1984 Jewish Directory and Almanac 198 Blauner Youth Center 18211 {{{Burbank}}} Blvd.................. Tarzana CA {{{Chabad}}} House 24248 Crenshaw.....
+   1991 Traveling Jewish in America 1991 Glenoaks  Blvd, {{{Burbank}}},  Ph:  845-1734.  Rabbi  M.  Tomsky.  Services:  Shabbat {{{Chabad}}}  of  Agoura  (0-Lubav)
+
+### US Calabasas: our first 2003
+   ours: 118584 Chabad of Calabasas | Chabad House | 2003 high
+   1997 Traveling Jewish in America 1997 Primerio,  {{{Calabasas}}}  91303,  Ph:  225- 1405.  Rabbi  Y.  Vann.  Services:  Saturday {{{Chabad}}}  of  Agoura
+
+### US Canton: our first 2002
+   ours: 4881009 Chabad of Canton | Jewish Community Center | 2002 medium
+   1985 Jewish Directory and Almanac 198 RIVER  ROAD   {{{CANTON}}} | HERITAGE  ACADEMY  594  CONGRESS  STREET   LONGMEADOW | {{{LUBAVITCHER}}}  YESHIVA  ACADEMY
+
+### US Chandler: our first 1997
+   ours: 118252 Chabad of the East Valley | Jewish Community Center | 1997 high
+   1982 Jewish Los Angeles Guide 1982    of North Hollywood 13079 {{{Chandler}}} Boulevard Van Nuys 91401 989-9539 | {{{Chabad}}} Out-Patient Drug Program | 6333
+   1982 Jewish Los Angeles Guide 1982    13079 {{{Chandler}}} Boulevard | Van Nuys 91401 989-9539 Ideology: Chassidic/Orthodox Affiliation: {{{Chabad}}}-Lubavitch
+   1984 Jewish Directory and Almanac 198 Torrance CA Chabad House 13079 {{{Chandler}}} Boulevard ................ Van Nuys CA {{{Chabad}}} of Conejo 741 Lakefield
+   1985 Jewish Directory and Almanac 198 TORRANCE  CA | CHABADHOUSE  13079  {{{CHANDLER}}}  BOULEVARD   VANNUYS  CA | {{{CHABAD}}}  OF  CONEJO  741  LAKEFIELD  ROAD
+   1991 Traveling Jewish in America 1991 13079  {{{Chandler}}}  Blvd, Van  Nuys,  Ph:  989-9539.  Rabbi  A.  Abend.  Services:  Daily {{{Chabad}}}  of  Northridge
+
+### US Cincinnati: our first 1990
+   ours: 117703 Chabad Jewish Center | Chabad House | 1990 high
+   1984 Jewish Travel Guide 1984          Centre: 2631 Harvard Av. N.W., 44709 {{{CINCINNATI}}} | Syns.: {{{Chabad}}} Hse. (O), 1686 Summit Rd., | 46327; Golt
+   1984 Jewish Directory and Almanac 198 1636 Summit Road...................... {{{Cincinnati}}} OH 45237 {{{Lubavitch}}} 1542 Beaverton ....................
+   1984 Jewish Directory and Almanac 198  cece eae {{{Cincinnati}}} OH 45237 {{{Chabad}}} House 2004 South Green Road.................. Cleveland OH 44121
+   1985 Jewish Directory and Almanac 198  NZ | CHABADHOUSE  1636  SUMMIT  ROAD   {{{CINCINNATI}}}  OH | {{{LUBAVITCH}}}  1542BEAVERTON   CINCINNATI  OH | CHABADHOUSE
+   1985 Jewish Directory and Almanac 198   1(54 | 906  MAIN  STREET.  ROOM  505   {{{CINCINNATI}}} | THE  {{{CHABAD}}}  TIMES  (MONTHLY)  CIRC  20,000  (ENGLISH)
+
+### US Coconut Creek: our first 1995
+   ours: 117701 Chabad Lubavitch of Coconut Creek & W Pompano Beach | Chabad House | 1995 medium
+   1994 Israelowitz, Complete US Jewish  Temple of {{{Coconut Creek}}} 3950 {{{Coconut Creek}}} Parkway Tel. (305) 974-7219 | COCONUT GROVE {{{Chabad}}} House (O)
+
+### US Columbus: our first 1991
+   ours: 349392 Schottenstein Chabad House | Campus Chabad House | 1991 medium
+   1984 Jewish Directory and Almanac 198 57 East 14th Avenue.................. {{{Columbus}}} OH 43201 {{{Chabad}}} House 44 Edinburgh Drive.............
+   1985 Jewish Directory and Almanac 198  14TH  AVENUE   {{{COLUMBUS}}}  OH | CHABADHOUSE  44 EDINBURGH  DRIVE   DOWNSVIEW  ON | {{{CHABAD}}}  LUBAVITCH  87 
+
+### US Coral Gables: our first 2001
+   ours: 118534 Chabad @ University of Miami | Campus Chabad House | 2001 high
+   ours: 593562 Chabad of Downtown Coral Gables | Chabad House | 2003 medium
+   1984 Jewish Directory and Almanac 198 .... {{{Coral Gables}}} FL Congregation Levi Yitzchok 1504 Wiley................. Hollywood FL {{{Chabad}}} Synagogue
+   1985 Jewish Directory and Almanac 198 AVENUE   {{{CORAL  GABLES}}}  FL | CONGREGATION  LEVI  YITZCHOK  1504  WILEY   HOLLYWOOO  ft | {{{CHABAD}}}  SYNAGOGUE
+
+### US Des Moines: our first 1992
+   ours: 117609 Lubavitch of Iowa | Jewish Community Center | 1992 high
+   1984 Jewish Directory and Almanac 198 2923 University Avenue................. {{{Des Moines}}} IA {{{Chabad}}} House 2014 Orrington .............00 00
+   1985 Jewish Directory and Almanac 198 AVENUE   {{{DES  MOINES}}}  IA | CHABADHOUSE  2014 ORRINGTON   EVANSTON  IL | NORTH  SUBURBAN  {{{CHABAD}}}  1871  SHEAHAN
+
+### US Devon: our first 1998
+   ours: 118280 Chabad of Chester County & Western Main Line | Chabad House | 1998 medium
+   1985 Jewish Directory and Almanac 198 ROSENBLUM  HEBREW  BOOK  STORE  2906  WEST  {{{DEVON}}}  AVENUE   CHICAGO | {{{CHABAD}}}  BOOKS  7037  FRERET  ST   NEW  ORLEANS
+   1994 Israelowitz, Complete US Jewish  of Illinois | 3107 West {{{Devon}}} Avenue (60659) Tel. (312) 262-2770 or 465-8068 | {{{Chabad}}} of the Loop 401 South
+   1997 Traveling Jewish in America 1997  2935  W   {{{Devon}}}  Ave  60659,  Ph:  274-5123.  Rabbi  S. Notik.  Services:  daily | {{{Chabad}}}  House  of 
+
+### US Duluth: our first 2001
+   ours: 118380 Chabad of Duluth, MN | Chabad House | 2001 medium
+   1994 Israelowitz, Complete US Jewish  congregation's museum. | Kosher Provisions | {{{DULUTH}}} ROCHESTER Sher Brothers Grocery {{{Chabad}}} House 25 East First Street 730
+
+### US El Paso: our first 1986
+   ours: 117729 Chabad Lubavitch | Chabad House | 1986 high
+   1985 Jewish Directory and Almanac 198 CRESWELL   WORCESTER  MA | {{{CHABAD}}}  {{{LUBAVITCH}}}  532 INKSTER  BOULEVARD   WINNIPEG  MB | {{{LUBAVITCH}}}  6711  WELLS  PARKWAY
+
+### US Fairfax: our first 1991
+   ours: 117733 Chabad Lubavitch of Northern Virginia | Chabad House | 1991 medium
+   1982 Jewish Los Angeles Guide 1982    wheat is cut, at some of the stores on {{{Fairfax}}} or | ' | rough {{{Chabad}}}. You might even try aking matza yourself
+   1982 Jewish Los Angeles Guide 1982    N. {{{Fairfax}}} Avenue Los Angeles 90036 | Sun-Thurs: 10am-4pm Fri: 10am-1 hour before sunset | The {{{Chabad}}} Mid-City
+   1984 Jewish Directory and Almanac 198 Chabad House, Mid-City 420 North {{{Fairfax}}} ..... eT oe Los Angeles CA {{{Chabad}}} House, West Coast Headquarters
+   1984 Jewish Directory and Almanac 198 Lubavitch 3924 Persimmon Drive................ {{{Fairfax}}} VA 22031 {{{Chabad}}} Lubavitch 5311 West Franklin Street ..
+   1985 Jewish Directory and Almanac 198 CHABAD  HOUSE,  MID-CITY  420  NORTH  {{{FAIRFAX}}}   LOS  ANGELES  CA | {{{CHABAD}}}  HOUSE,  WEST  COAST  HEADQUARTERS
+   1985 Jewish Directory and Almanac 198  OF  LUBAVITCH  3924  PERSIMMON  DRIVE   {{{FAIRFAX}}}  VA | {{{CHABAD}}}  LUBAVITCH  531 1  WEST  FRANKLIN  STREET
+
+### US Flanders: our first 2004
+   ours: 259220 Chabad of Northwest NJ - Western Region | Chabad House | 2004 high
+   1991 Israelowitz, Guide to the Jewish Congregation Beth Israel (R) 1931 N.W. {{{Flanders}}} Street Tel. 222-1069 {{{Chabad}}} House (O) 14355 S.W. Scholls Ferry
+   1994 Jewish Travel Guide 1994         Lane, 97201; Beth Israel (R), 1931 N.W. {{{Flanders}}} St., 97209; {{{Chabad}}}, 14355 Scholls Ferry Rd., 97007; Gesher
+   1994 Israelowitz, Complete US Jewish  Beth Israel (R) 1931 N.W. {{{Flanders}}} Street (97209) Tel. (503) 222-1069 | {{{Chabad}}} House (O) 14355 SW Scholls
+   1999 Israelowitz, US Jewish Travel Gu Congregation Beth Israel (R) | 1972 NW {{{Flanders}}} Street (97209) Tel. (503) 222-1069 {{{Chabad}}} (O) | 6612 SW Capital Highway
+   2001 Israelowitz, US Jewish Travel Gu 1972 NW {{{Flanders}}} Street (97209) Tel. (503) 222-1069 | e-mail: resources@bethisrael-pdx.org {{{Chabad}}} (O) Rabbi
+   2003 Israelowitz, US Jewish Travel Gu Israel  (R) | 1972  NW  {{{Flanders}}}  Street  (97209)  Tel.  (503)  222-1069 | {{{Chabad}}}  (O)  6612  SW  Capital
+
+### US Goleta: our first 2003
+   ours: 157625 Chabad @ UCSB | Campus Chabad House | 2003 high
+   1997 Traveling Jewish in America 1997 963-0244 | Synagogues | {{{Chabad}}}  of  Santa  Barbara  (O-Lubav),  6045  Stow  Canyon  Rd,  {{{Goleta}}} 93117,  Ph:  964-4347
+
+### US Hartford: our first 2000
+   ours: 159799 Chabad Chevra at University of Hartford - Rohr Chabad House | Campus Chabad House | 2000 medium
+   1984 Jewish Travel Guide 1984         06117; Beth David (O), 20 Dover Rd., W. {{{Hartford}}}, 06119; {{{Chabad}}} House of Greater Hartford (Q), 798 Farmington
+   1984 Jewish Directory and Almanac 198 798 Farmington Avenue............... West {{{Hartford}}} CT {{{Chabad}}} House 1540 Albenga Avenue...............
+   1994 Jewish Travel Guide 1994         06117; Beth David (Oy, 20 Dover Rd., W. {{{Hartford}}}, 06119; {{{Chabad}}} House of Greater Hartford (O), 798 Farmington
+   1994 Israelowitz, Complete US Jewish  288-3877 | {{{HARTFORD}}} | Congregation Adas Israel (O) 215 Pearl Street (06103) | Tel. (203) 525-3590 | {{{Chabad}}} House
+   1996 Jewish Travel Guide 1996         Beth David (O), 20 Dover Rd., W. {{{Hartford}}}, 06119, # (203) 236-1241; {{{Chabad}}} House of Greater Hartford (O)
+   1999 Israelowitz, US Jewish Travel Gu 288-3877 {{{HARTFORD}}} Congregation Adas Israel (O) | 215 Pearl Street (06103) Tel. (860) 525-3590 {{{Chabad}}} (O) | 57
+
+### US Hollywood: our first 1990
+   ours: 117948 Hollywood Community Synagogue - Chabad | Synagogue | 1990 medium
+   ours: 119832 Chabad Ocean Synagogue | Synagogue | 1990 high
+   ours: 150728 Chabad Center for Jewish Life | Chabad House | 2003 medium
+   ours: 290969 Chabad of N.E. Hollywood & Dania | Chabad House | 2004 high
+   ours: 337117 Chabad of Walnut Creek | Chabad House | 2003 high
+   1982 Jewish Los Angeles Guide 1982    River/Venice Boulevard to {{{Hollywood}}}-Studio City | Mon-Th: 9am-5pm | Fri: 9am-2pm | {{{Chabad}}} CETA is a federally-funded
+   1982 Jewish Los Angeles Guide 1982    655-9282 | Chabad of North {{{Hollywood}}} 13079 Chandler Boulevard Van Nuys 91401 989-9539 | {{{Chabad}}} Out-Patient Drug Program
+   1984 Jewish Travel Guide 1984         District (which is about 12 miles from {{{Hollywood}}}) include {{{Chabad}}} Hse. (O), 4917 Hayvenhurst, Encino, 91346;
+   1984 Jewish Directory and Almanac 198 Levi Yitzchok 1504 Wiley................. {{{Hollywood}}} FL {{{Chabad}}} Synagogue 13830 S.W. 73rd Street........
+
+### US Kingston: our first 1999
+   ours: 150727 Chabad of Ulster County | Chabad House | 2001 medium
+   ours: 117714 Bais Menachem Youth Development Program | High School - Boys | 1999 high
+   1978 American Jewish Organizations Di Parkway Brooklyn, NY 11213 | Vaad Rabonei {{{Lubavitch}}} 333A {{{Kingston}}} Ave. Brooklyn, NY 11213 | Women’s American
+   1984 Jewish Directory and Almanac 198 Avenue..........0.....0.0e cece ees {{{Kingston}}} PA 18704 {{{Lubavitch}}} Center 7622 Castor Avenue...........
+   1985 Jewish Directory and Almanac 198 WINDSOR  ON | LUBAVITCH  102  THIRD  AVENUE   {{{KINGSTON}}}  PA | {{{LUBAVITCH}}}  CENTER  7622  CASTOR  AVENUE   PHILADELPHIA
+   1998 Jewish Year Book (UK) 1998       Bromley, Croydon, {{{Kingston}}} & | Surbiton, Richmond, South London, Staines, Sutton and {{{Chabad}}} House (Wimbledon)
+
+### US La Jolla: our first 2001
+   ours: 118431 Chabad of La Jolla | Chabad House | 2001 high
+   1984 Jewish Directory and Almanac 198 Villa La Jolla Drive......-..2.. 0.00.04. {{{La Jolla}}} CA {{{Chabad}}} House 24412 Narbonne Avenue.............
+   1990 Jewish Travel Guide 1990         of {{{La Jolla}}}/University City (O), 3232 Governor Dr., Suites B & R, 92122. Tel. (619) 455-1670; {{{Chabad}}} of
+   2000 Jewish Travel Guide 2000         Diego. | Chabad  of  {{{La  Jolla}}} | 3232  Governor  Drive,  Suite  N  92122 | (619)  455-1670 | {{{Chabad}}}  of  Rancho  Bernardo
+   2000 Jewish Travel Guide 2000         Diego. Chabad of {{{La Jolla}}} 3232 Governor Drive, Suite N 92122 (619) 455-1670 {{{Chabad}}} of Rancho Bernardo
+
+### US Lancaster: our first 1989
+   ours: 117550 Chabad of the High Desert | Chabad House | 1989 high
+   ours: 319750 Rohr Chabad Jewish Center | Chabad House | 2003 high
+   1984 Jewish Directory and Almanac 198 1611 East Avenue J, PO Box 1008. . {{{Lancaster}}} CA 93534 (805) {{{Chabad}}} of South Bay 24412 Narbonne Avenue
+
+### US Lawrenceville: our first 2001
+   ours: 118485 Chabad of Lawrenceville | Chabad House | 2001 medium
+   1994 Israelowitz, Complete US Jewish  Israel Congregation (C) 1958 {{{Lawrenceville}}} Road (08648) Tel. (609) 896-4977 | {{{Chabad}}} House (O) 701 White Pine
+
+### US Livingston: our first 1996
+   ours: 118338 Chabad of Livingston | Chabad House | 1996 high
+   1984 Jewish Directory and Almanac 198 Beverly Road....................22.0.0. {{{Livingston}}} NJ 07039 {{{Lubavitch}}} 12 Wellesley Road..................
+   1985 Jewish Directory and Almanac 198 ENGLEWOOD  NJ | LUBAVITCH  12BEVERLYROAD   {{{LIVINGSTON}}}  NJ | {{{LUBAVITCH}}}  12WELLESLEYROAD   MAPLEWOOD  NJ | LUBAVITCH
+   1994 Israelowitz, Complete US Jewish  Memorial Temple (R) 222 {{{Livingston}}} Avenue (08901) | Tel. (908) 545-6484 | {{{Chabad}}} House (O) 8 Sicard Street
+
+### US Los Gatos: our first 2000
+   ours: 118462 Chabad of S. Jose | Chabad House | 2000 high
+   1999 Israelowitz, US Jewish Travel Gu {{{LOS GATOS}}} Congregation Shir Hadash (R) | 16555 Shannon Road (95032) Tel. (408) 358-1751 MALIBU {{{Chabad}}} of
+
+### US Manchester: our first 1989
+   ours: 117652 Chabad of New Hampshire | Chabad House | 1989 high
+   1981 Jewish Year Book (UK)            Home for Aged Jews; {{{Lubavitch}}} Foundation; London Academy of Jewish Studies; | {{{Manchester}}} Jewish Social Services;
+   1982 Jewish Los Angeles Guide 1982    5820 {{{Manchester}}} Avenue | Los Angeles 90045 645-6262 Ideology: Conservative Affiliation: USA | {{{Chabad}}} of South
+   1984 Jewish Directory and Almanac 198 Tikvah Congregation 5820 {{{Manchester}}} Avenue .... . Los Angeles CA 90045 (213) {{{Chabad}}} Community Talmud Torah
+   1985 Jewish Year Book (UK) 1985       SUFRIN, Rev. Aron Dov; b. {{{Manchester}}}, May 19, 1930; Dir. of Educ., {{{Lubavitch}}} Fodn., Lond.; Educ. Adv.
+   1985 Jewish Directory and Almanac 198 B'NAI  TIKVAH  CONGREGATION  5820  {{{MANCHESTER}}}  AVENUE   LOS  ANGELES | {{{CHABAD}}}  COMMUNITY  TALMUO  TORAH  7215
+
+### US Maplewood: our first 1995
+   ours: 7328051 Chabad of Maplewood/South Orange (SOMA) | Synagogue | 1995 high
+   1984 Jewish Directory and Almanac 198 Wellesley Road....................2.05- {{{Maplewood}}} NJ 07040 {{{Lubavitch}}} 16 Irondale Road...................
+   1985 Jewish Directory and Almanac 198 LIVINGSTON  NJ | LUBAVITCH  12WELLESLEYROAD   {{{MAPLEWOOD}}}  NJ | {{{LUBAVITCH}}}  16IRONDALEROAD   MORRIS  PLAINS  NJ | LUBAVITCH
+   1994 Jewish Travel Guide 1994         , {{{Maplewood}}}, 07040; Cong. Ahavat Torah (O), 1180 Route 46, Colony Plaza, Parsippany, 07054; {{{Chabad}}} Center
+
+### US Marina Del Rey: our first 2003
+   ours: 118543 Chabad of Marina Del Rey | Jewish Community Center | 2003 medium
+   1991 Traveling Jewish in America 1991 St,  {{{Marina  del Rey}}},  Ph:  306-4649.  Rabbi  S.  Naparstek.  Services:  Saturday, Sunday | -  {{{Chabad}}}  of
+   1993 Kosher L.A. 1993                 CHABAD OF {{{MARINA DEL REY}}} See listing under SERVICE ORGANIZATIONS. | GEOGRAPHICAL LOCATION | {{{CHABAD}}} OF PACIFIC
+   1997 Traveling Jewish in America 1997  {{{Marina  del Rey}}}  90293,  Ph:  578-6000.  Rabbi  S.  Naparstek.  Services: Saturday,  Sunday | {{{Chabad}}} 
+
+### US Marlboro: our first 2001
+   ours: 119068 Hebrew School | Hebrew School | 2001 low
+   1997 Traveling Jewish in America 1997 Orthodox  Rabbinate,  Ph:  531-0535 | 268 | {{{MARLBORO}}} | New  Jersey | {{{Chabad}}}  -   Lubavitch  of  Western  Monmouth
+
+### US Mason: our first 1994
+   ours: 118177 The Jewish Discovery Center | Chabad House | 1994 high
+   1991 Israelowitz, Guide to the Jewish /{{{Mason}}} San Francisco, CA 94102 (415) 776-2683 |   | 86 - CALIFORNIA | SYNAGOGUES | Agoura Hills 91301 {{{Chabad}}} House
+
+### US Melbourne: our first 1991
+   ours: 119854 Torah Academy | Day School | 1995 high
+   ours: 120129 Camp Gan Israel | Day Camp | 1991 high
+   1984 Jewish Directory and Almanac 198 .. .{{{Melbourne}}} AU Yeshiva Gedolah 67a Penkiul Street, Bondi 2026............. Sydney AU - {{{Chabad}}} Lubavitch
+   1984 Jewish Directory and Almanac 198 K1Z7J8 Rabbi M. Berger 690 {{{Melbourne}}} Street.......... ne Ottawa ON K2A 1XA {{{Chabad}}} House, Rabbi Y. Hecht 1059
+   1985 Jewish Directory and Almanac 198 3183   {{{MELBOURNE}}}  AU | YESHIVA  GEDOLAH  67A  PENKIUL  STREET,  BONDI 2026   SYDNEY  AU | {{{CHABAD}}}  LUBAVITCH
+   1985 Jewish Directory and Almanac 198 OTTAWA  ON | RABBI  M.  BERGER  690  {{{MELBOURNE}}}  STREET   OTTAWA  ON | {{{CHABAD}}}  HOUSE,  RABBI  Y.  HECHT  1059
+
+### US Metairie: our first 1990
+   ours: 119695 Slater Torah Academy | Day School | 1994 high
+   ours: 117622 Chabad Center of Metairie | Chabad House | 1990 high
+   1984 Jewish Directory and Almanac 198 West Esplanade Avenue. {{{Metairie}}} LA 70002 New England Hebrew Academy - {{{Lubavitch}}} Yeshiva | 1845 Commonwealth
+   1985 Jewish Directory and Almanac 198 WEST  ESPLANADE  AVENUE   {{{METAIRIE}}} | NEW  ENGLAND  HEBREW  ACADEMY-{{{LUBAVITCH}}}  YESHIVA | 1845  COMMONWEALTH
+
+### US Miami Lakes: our first 2003
+   ours: 118605 Chabad of North West Dade /Miami Lakes & ST. Thomas University | Campus Chabad House | 2003 high
+   1978 American Jewish Organizations Di 8D 931-0001 {{{MIAMI}}} BEACH, FL 33160 | Rabbi Rubin R. Dobin | SYNAGOGUE OF KENDAL {{{LAKES}}}- OS {{{CHABAD}}} | 14456 KENDALE
+   1984 Jewish Directory and Almanac 198 3175 S.W. 25th Street......... {{{Miami}}} FL Kendall {{{Lakes}}}, Synagogue of - {{{Chabad}}} 0 Get "44456 Kendall Lakes Blvd
+   1985 Jewish Directory and Almanac 198 3175  S.W.  25TH  STREET   {{{MIAMI}}}  a | KENDALL  {{{LAKES}}},  SYNAGOGUE  OF  -  {{{CHABAD}}}  O | 14456  KENDALL  LAKES
+
+### US Milford: our first 2001
+   ours: 118413 Chabad House Jewish Center | Campus Chabad House | 2001 high
+   1994 Israelowitz, Complete US Jewish  Congregation B'nai Reuben (O) 3725 {{{Milford}}} Mill Road Tel. (410) 922-7990 | {{{Chabad}}} House (O) 3505 Pinkney Road
+
+### US Mission Viejo: our first 1996
+   ours: 118206 Chabad Jewish Center of Mission Viejo | Chabad House | 1996 medium
+   1991 Traveling Jewish in America 1991 Marguerite  Parkway  #210,  {{{Mission  Viejo}}}.  Rabbi  A. Krause.  Services:  Friday | {{{Chabad}}}  of  Laguna  (0-Lubav)
+
+### US Monroe: our first 2004
+   ours: 150726 Chabad Lubavitch of Orange County | Chabad House | 2004 high
+   1994 Israelowitz, Complete US Jewish  461-2000 | Malek's Bakery 1795 {{{Monroe}}} Avenue Tel. (716) 461-1720 | SARATOGA | {{{Chabad}}} House | 50 Pinewood (12866)
+   1999 Israelowitz, US Jewish Travel Gu EATING KOSHER | ROCHESTER | Brighton Donuts | 1760 {{{Monroe}}} Avenue | {{{Chabad}}} Cafe | 1037 Winton Road, South | (open for lunch
+   2001 Israelowitz, US Jewish Travel Gu 293-3144 | ROCHESTER | Brighton Donuts 1760 {{{Monroe}}} Avenue | {{{Chabad}}} Cafe | 1037 Winton Road, South | (open for lunch
+   2003 Israelowitz, US Jewish Travel Gu 766-2700 ROCHESTER Brighton  Donuts 1760  {{{Monroe}}}  Avenue {{{Chabad}}}  Cafe 1037  Winton  Road,  South (open 
+
+### US Naples: our first 2004
+   ours: 118646 Chabad of Naples | Chabad House | 2004 high
+   2001 A Travel Guide to Jewish Europe  every day. {{{Chabad}}} Hospitality Center, Via Dei Pilastri, 9R, Florence. | {{{Naples}}} | “See {{{Naples}}} and die,” is
+
+### US Nashville: our first 1999
+   ours: 211894 Chabad of Nashville | Chabad House | 1999 high
+   1984 Jewish Directory and Almanac 198 Israel 3730 Whitland Avenue......... {{{Nashville}}} TN 37205 {{{Chabad}}} House 2101 Neuces Avenue.............
+   1985 Jewish Directory and Almanac 198 AVENUE   {{{NASHVILLE}}}  TN | CHABADHOUSE  2101  NEUCES AVENUE   AUSTIN  TX | FRIENDS  OF  {{{LUBAVITCH}}}  3924  PERSIMMON
+   1987 Israelowitz, Guide to Jewish U.S TENNESSEE | {{{Nashville}}} 37205 Rabbi Z. Posner 3730 Whitland Avenue (615) 292-6614 (615) 385-3730 | {{{Chabad}}} Houses
+   1994 Israelowitz, Complete US Jewish  Tel. (901) 682-3801 Tel. (615) 522-1133 {{{NASHVILLE}}} MEMPHIS {{{Chabad}}} House Carl's Bakery 3730 Whitland Avenue
+
+### US Newhall: our first 1999
+   ours: 118283 Chabad of SCV | Chabad House | 1999 medium
+   1984 Jewish Directory and Almanac 198 Lubavitch of North Carolina 6500 {{{Newhall}}} Raod...........- Charlotte NC 28226 {{{Chabad}}} House 2801 Pacific Avenue
+   1991 Traveling Jewish in America 1991 Carolina,  6500  {{{Newhall}}}  Rd.  Contact  Ms. Mariasha  Groner,  Ph:  366-3984. | Day  School | {{{Lubavitch}}}  Day  School
+   1997 Traveling Jewish in America 1997   6500  {{{Newhall}}}  Rd.  Contact  Ms. Mariasha  Groner,  Ph:  366-3984. | Day  Schools | {{{Lubavitch}}}  Day  School
+
+### US Newton: our first 2000
+   ours: 1597817 Beth Menachem Chabad of Newton | Chabad House | 2000 high
+   1990 Jewish Travel Guide 1990         concentrated in Brookline, {{{Newton}}} and Sharon (which see), and not in Boston proper. | Syns.: {{{Chabad}}} House (O), 491
+
+### US North Brunswick: our first 2002
+   ours: 118527 Chabad of South Brunswick | Chabad House | 2002 high
+   ours: 1789519 Cheder Menachem | Cheder | 2004 medium
+   1991 Traveling Jewish in America 1991 Finnegans  Lane,  {{{North Brunswick}}},  Ph:  297-0696.  Rabbi  A.  Warmflash.  Services: Shabbat | {{{Chabad}}}  House  (0-Lubav)
+
+### US North Miami: our first 2001
+   ours: 118484 Chabad Lubavitch of North Miami | Chabad House | 2001 low
+   1984 Jewish Directory and Almanac 198 North Dade 2590 N.E. 202nd Street. .... {{{North Miami}}} Beach FL | {{{Chabad}}} of Inverrary 7770 Northwest 44th Street
+   1985 Jewish Directory and Almanac 198  DADE  2590  N  E  202ND  STREET   {{{NORTH  MIAMI}}}  8EACH  FL | {{{CHABAD}}}  OF  INVERRARY  7770  NORTHWEST  44TH
+   1987 Israelowitz, Guide to Jewish U.S 1051 North Miami Beach Boulevard {{{North Miami}}} Beach 947-7528 {{{Chabad}}} of North Dade (O) 2590 N.E. 202nd
+   1987 Israelowitz, Guide to Jewish U.S 673-5983 | {{{North Miami}}} Beach 33180 Rabbi K. Brusowankin 2590 N.E. 202nd Street (305) 932-7770 | 158 {{{Chabad}}} Houses
+
+### US Northampton: our first 2004
+   ours: 1586203 Chabad-Lubavitch of Northampton | Chabad House | 2004 low
+   2001 Jewish Travel Guide 2002         templeemunah.org | 1800  {{{Northampton}}}  Street  01040 | (413)534-5262 | Orthodox | Hull | {{{Chabad}}}  Center | Synagogues | 9
+
+### US Northridge: our first 2004
+   ours: 117561 Chabad of Northridge | Chabad House | 2004 high
+   1991 Traveling Jewish in America 1991 Devonshire  St, {{{Northridge}}},  Ph:  784-9985.  Rabbi  M.  Bryski.  Services:  Shabbat {{{Chabad}}}  of  Sherman
+   1993 Kosher L.A. 1993                 ORGANIZATIONS. | CHABAD OF {{{NORTHRIDGE}}} _ See listing under SERVICE ORGANIZATIONS. | {{{CHABAD}}} OF TARZANA See listing
+   1993 Kosher L.A. 1993                 228 | ALPHABETICAL INDEX 241 | CHABAD OF {{{NORTHRIDGE}}} 188, 231 {{{CHABAD}}} OF PACIFIC PALISADES 188, 237 CHABAD
+   1997 Traveling Jewish in America 1997 Devonshire  St,  {{{Northridge}}} 91325,  Ph:  784-9985.  Rabbi  M.  Bryski.  Services:  Shabbat {{{Chabad}}}  of  Sherman
+   1999 Israelowitz, US Jewish Travel Gu 769-8043 {{{NORTHRIDGE}}} Temple Ahavat Shalom (R) | 18200 Rinaldi Place (91326) Tel. (818) 360-2258 {{{Chabad}}} (O) | 17142
+   2003 Israelowitz, US Jewish Travel Gu {{{NORTHRIDGE}}} | Temple  Ahavat  Shalom  (R) | 18200  Rinaldi  Place  (91326)  Tel.  (818)  360-2258 | {{{Chabad}}} 
+
+### US Orlando: our first 2000
+   ours: 118437 Chabad of South Orlando | Chabad House | 2000 high
+   1990 Jewish Travel Guide 1990         Miami Beach, 33162. Tel. (305) 651-3531. | {{{ORLANDO}}} Syns.: {{{Chabad}}} Hse. (O), 1035 E. Semoran Blvd., Summit
+   1991 Traveling Jewish in America 1991 Rd,  Ph:  968-8511. | {{{ORLANDO}}}  Area  Code  (407)  J-pop.  18,000 | Synagogues | {{{Chabad}}}  of  Greater  Orlando
+   1994 Israelowitz, Complete US Jewish  Provisions | {{{ORLANDO}}} | Amira's Kosher Market 1351 East Altamonte Drive Tel. (407) 767-7577 | {{{Chabad}}} House 642
+   1994 Jewish Travel Guide 1994         FL 33137. Tel. (305) Seen an aoe ae ioe | {{{ORLANDO}}} | Syn.: {{{Chabad}}} Hse. (O), 1035 E. Semoran Blvd., Summit
+   1996 Jewish Travel Guide 1996         Blvd., Miami, FL 33137. @ (305) 576-4000. | {{{ORLANDO}}} | Syn.: {{{Chabad}}} Hse. (O), 1035 E. Semoran Blvd., Summit
+   1997 Traveling Jewish in America 1997 932-4200. {{{ORLANDO}}}  Area  Code  (407)  J-pop.  18,848 Synagogues | Ahavas  Yisrael  -   {{{Chabad}}}  of  Greater
+   1999 Israelowitz, US Jewish Travel Gu 945-3585 {{{ORLANDO}}} | Brevard Kosher Zone Tel. (407) 752-8000 Rabbi Tzvi Konikov from the {{{Chabad}}} of Satellite
+
+### US Pacific Palisades: our first 1992
+   ours: 117562 Chabad of Pacific Palisades | Chabad House | 1992 high
+   1991 Traveling Jewish in America 1991 Hartzel  Ave,  {{{Pacific Palisades}}},  Ph:  454-9770.  Rabbi  M.  Shur.  Services:  Shabbat {{{Chabad}}}  Russian  Outreach
+
+### US Reno: our first 1997
+   ours: 118253 Chabad of Northern Nevada | Chabad House | 1997 high
+   1994 Israelowitz, Complete US Jewish  Boulevard (89104) Tel. (702) 384-5070 {{{RENO}}} Temple Emanu-El (C) {{{Chabad}}} of Southern Nevada (O) 1031 Manzanita
+
+### US Rockville: our first 2002
+   ours: 118536 Chabad Israeli Center of Rockville | Israeli Center | 2002 medium
+   1984 Jewish Directory and Almanac 198 311 West Montgomery Avenue............. {{{Rockville}}} MD 20850 {{{Chabad}}} House: 715 Hill'Streets.).. ove eens coerce
+   1991 Traveling Jewish in America 1991 Simon.' Services:  Daily | 159 | Maryland | {{{ROCKVILLE}}} | Synagogues  cont. | {{{Chabad}}}  House  (0-Lubav),  311  W  Montgomery
+   1994 Israelowitz, Complete US Jewish  424-0191 | {{{ROCKVILLE}}} | Cafe at Katz's Kosher Supermarket 4860 Boiling Brook Parkway | Tel. (301) 468-0400 | {{{Chabad}}} House
+
+### US Somerville: our first 2002
+   ours: 118574 Chabad Serving Tufts University | Campus Chabad House | 2002 medium
+   2001 Israelowitz, US Jewish Travel Gu 217 Main Avenue Tel. (973) 471-3080 {{{SOMERVILLE}}} | East Side Deli ({{{Chabad}}} supervision) | 29 west Main street Tel
+
+### US St. Petersburg: our first 2003
+   ours: 118571 Chabad Jewish Center | Chabad House | 2003 high
+   2002 Jewish Travelers' Resource Guide Naftali Deutsch {{{Chabad}}} {{{Lubavitch}}} | 20 Paris St., Sector 1 Bucharest 7000 | Tel: (1) 230-7144 {{{chabad}}}@kappa.ro | Chief
+
+### US Stony Brook: our first 1999
+   ours: 118375 Chabad at Stony Brook University | Campus Chabad House | 1999 medium
+   1994 Israelowitz, Complete US Jewish  Foundation State University at {{{Stony Brook}}} Interfaith Center | Tel. (516) 632-6565 | {{{Chabad}}} House 2 Kenswick Drive
+
+### US Sunrise: our first 1997
+   ours: 150715 Chabad of Sunrise | Chabad House | 1997 low
+   1984 Jewish Directory and Almanac 198 Inverrary 7770 Northwest 44th Street ............ {{{Sunrise}}} FL {{{Chabad}}} House 3645 College Park Circle ..........
+
+### US Tempe: our first 2003
+   ours: 118615 Chabad at Arizona State University | Campus Chabad House | 2003 high
+   1984 Jewish Directory and Almanac 198 915 W. 14th Street ............0.0.0.00... {{{Tempe}}} AZ {{{Chabad}}} Lubavitch 6200 N. Oracle Road, #213.......
+   1985 Jewish Directory and Almanac 198 AZ | LUBAVITCH  CENTER  915  W14TH  STREET   {{{TEMPE}}}  A2 | {{{CHABAD}}}  LUBAVITCH  6200  N  ORACLE  ROAD,  #213 
+   1990 Jewish Travel Guide 1990         , Sun City, 85351. Tel. (602) 977-3240. | {{{TEMPE}}} | Syns.: {{{Chabad}}}-Lubavitch Centre (O), 23 W. 9th St., 85281
+   1994 Jewish Travel Guide 1994         Av., Sun City, 85351. Tel. (602) 977-3240. | {{{TEMPE}}} Syn.: {{{Chabad}}}-Lubavitch Centre (O), 23 W. 9th St., 85281
+   1996 Jewish Travel Guide 1996         101st Av., Sun City, 85351. ® (602) 977-3240. | {{{TEMPE}}} | Syn.: {{{Chabad}}}-Lubavitch Center (O), 23 W. 9th St., 85281
+
+### US Tulsa: our first 1987
+   ours: 117712 Chabad House Lubavitch | Chabad House | 1987 high
+   1984 Jewish Directory and Almanac 198 BnaiEmunah .....................0000,00., {{{Tulsa}}} OK {{{Lubavitch}}} Mikvah 42A Edinburgh Drive..............
+   1985 Jewish Directory and Almanac 198 YOUNGSTOWN  OH | CONGREGATION  BNAI  EMUNAH      {{{TULSA}}}  OK | {{{LUBAVITCH}}}  MIKVAH  42A  EDINBURGH  DRIVE   DOWNSVIEW
+
+### US Vancouver: our first 2003
+   ours: 118598 Chabad Jewish Center of Clark County | Jewish Community Center | 2003 medium
+   1984 Jewish Directory and Almanac 198 ...... {{{Vancouver}}} BC {{{Chabad}}} House 5750 Oak Street....................0... {{{Vancouver}}} BC {{{Chabad}}} of Anaheim
+   1985 Jewish Directory and Almanac 198 WEST 39TH STREET   {{{VANCOUVER}}}  BC | {{{CHABAD}}}  HOUSE  5750  OAK  STREET   {{{VANCOUVER}}}  BC | {{{CHABAD}}}  OF  ANAHEIM  518S
+   1991 Israelowitz, Guide to the Jewish Leon's Kosher Butcher/Bakery | 9. {{{Vancouver}}} Peretz Institute | 10. {{{Chabad}}}-Lubavitch Centre | 1]. Shalom Books
+   1994 Jewish Travel Guide 1994         (C). 1735 Inglewood Av., West {{{Vancouver}}}, B.C., Tel. (604) 922-8245. | {{{Chabad}}}-Lubavitch Centre (O), 5750 Oak
+   1996 Jewish Travel Guide 1996         (C). 1735 Inglewood Av., West {{{Vancouver}}}, V7V 1Y8. @ (604) 922-8245. | {{{Chabad}}}-Lubavitch Centre (O), 5750 Oak
+
+### US Vienna: our first 2002
+   ours: 118545 Chabad Tysons Jewish Center | Chabad House | 2002 high
+   1992 A Travel Guide to Jewish Europe  Jewish  Youth  Home,  Krummbachgasse  8,  {{{Vienna}}}  II. | {{{Lubavitch}}}  Organization,  Grunentorgasse  26,  1090
+   1994 Jewish Travel Guide 1994         Ohel Moshe) {{{Vienna}}} 1020 Hollandstrasse 10. Tel. 26 96 75. | Books and religious articles | {{{Chabad}}}-Simcha-Center
+   1996 A Travel Guide to Jewish Europe  Youth  Home,  Krummbachgasse  8,  1020  {{{Vienna}}}  2. | {{{Lubavitch}}}  Organization,  Grunentorgasse  26,  1090
+   2001 A Travel Guide to Jewish Europe  Jewish Youth Home, Krummbachgasse 8, 1020 {{{Vienna}}} 2. | {{{Lubavitch}}} Organization, Rabbiner-Schneerson-Platz,
+
+### US Vista: our first 2004
+   ours: 164346 Chabad of Oceanside/Vista | Jewish Community Center | 2004 high
+   1984 Jewish Travel Guide 1984         Ohr Elchanon {{{Chabad}}} (O), | UNITED STATES OF AMERICA | LOS ANGELES — continued | 808 N. Alta {{{Vista}}} Blvd.; University
+   1990 Jewish Travel Guide 1990         Valley Rd., Suite 211, Chula {{{Vista}}}, 92011. Tel. (619) 427-9820; {{{Chabad}}} Hse. (O), 6115 Montezuma Rd.,
+   1994 Israelowitz, Complete US Jewish  Chabad House (O) | 21462 Ocean {{{Vista}}} (92677) Tel. (714) 499-1432 | LA JOLLA | {{{Chabad}}} of La Jolla | 3232 Governor
+   1997 Traveling Jewish in America 1997 (O-Lubav),  1254  {{{Vista}}}  Drive 89102,  Ph:  259-0770.  Rabbi  S.  Harlig.  Services:  daily {{{Chabad}}}  of  the 
+   1999 Israelowitz, US Jewish Travel Gu La {{{Vista}}} Road, NE Tel. (404) 633-0551 B’nai Torah 700 Mt. Vernon Highway Tel. (404) 257-0537 {{{Chabad}}} House
+   2003 Israelowitz, US Jewish Travel Gu Emet-Burbank  (R) | 600  North  Buena  {{{Vista}}}  Avenue  Tel.  (818)  843-4787 | {{{Chabad}}}  (O)  1921  West  Magnolia  Boulevard
+
+### US Warwick: our first 1995
+   ours: 117949 Chabad of West Bay Chai Center | Chabad House | 1995 medium
+   1981 Jewish Year Book (UK)            Correspondence: 27 {{{Warwick}}} Grove, ES) SH Xe Ts: 01-806 2963. Rab.—Rabbi A. Halpern. | {{{Lubavitch}}} Synagogue, 109-115
+   1985 Jewish Year Book (UK) 1985       Correspondence: 27 {{{Warwick}}} Grove, E5 9HX. T.: 01-806 2963. Rab.—Rabbi A. Halpern. | {{{Lubavitch}}} Synagogue, 109-115
+   1994 Israelowitz, Complete US Jewish  740-2000 or 740-0656 | {{{Warwick}}} Bakery 240 31st Street VIRGINIA BEACH | Tel. (804) 244-1362 {{{Chabad}}} House 533 Gleneagle
+   1994 Jewish Travel Guide 1994         College, 50 Knightland Rd., E5. Corr: 27 {{{Warwick}}} Grove, E5 9HX. | {{{Lubavitch}}} Synagogue, 107-115 Stamford Hill,
+
+### US Wayne: our first 1992
+   ours: 117992 Chabad Center of Passaic County | Chabad House | 1992 high
+   1978 American Jewish Organizations Di 90713 | Rabbi {{{Wayne}}} Allen | Pres. Allen Sherman | eee | 8 | JEWISH ORGANIZATIONS DIRECTORY | CONG. {{{LUBAVITCH}}} 3977 ATLANTIC
+
+### US Wellesley: our first 1999
+   ours: 118416 Wellesley Weston Chabad House | Campus Chabad House | 1999 medium
+   1984 Jewish Directory and Almanac 198 07039 Lubavitch 12 {{{Wellesley}}} Road....................2.05- Maplewood NJ 07040 {{{Lubavitch}}} 16 Irondale Road
+
+### US Wellington: our first 1999
+   ours: 118352 Chabad Lubavitch of Wellington | Jewish Community Center | 1999 high
+   1984 Jewish Directory and Almanac 198 Thompson Street ...............0..0202. .{{{Wellington}}} 1 NZ {{{Chabad}}} House 1636 Summit Road................
+   1985 Jewish Directory and Almanac 198 THOMPSON  STREET   {{{WELLINGTON}}}  1  NZ | CHABADHOUSE  1636  SUMMIT  ROAD   CINCINNATI  OH | {{{LUBAVITCH}}}  1542BEAVERTON
+
+### US West Palm Beach: our first 2004
+   ours: 118666 Chabad of West Palm Beach | Chabad House | 2004 medium
+   1994 Jewish Travel Guide 1994         , 32968. Tel. (407) 569-4700. | {{{WEST PALM BEACH}}} & VICINITY | Syns.: {{{Chabad}}} House, (O) 5335, N. Military Trail
+   1996 Jewish Travel Guide 1996         Beach and {{{West Palm Beach}}}. | NORTH DADE COUNTY | Syn.: Aventura Congregation Ahavas Yisroel {{{Chabad}}} Lubavitch
+   1996 Jewish Travel Guide 1996         Av., 32968. @ (407) 569-4700. | {{{WEST PALM BEACH}}} AND VICINITY | Syns.: {{{Chabad}}} House, (O) 4800 23rd St. North
+   2000 Jewish Travel Guide 2000         43rd Street (407) 569-4700 | {{{West Palm Beach}}} | Community Organisations {{{Chabad}}} House 4800 23rd St. N 33407
+   2000 Jewish Travel Guide 2000          Street  (407)  569-4700 | {{{West  Palm  Beach}}} | Community  Organisations | {{{Chabad}}}  House | 4800  23rd  St.  N
+   2001 Jewish Travel Guide 2001         Email: tbs-of-camb@juno.com | {{{West Palm Beach}}} | Community Organisations {{{Chabad}}} House 4800 23rd St. N 33407
+   2001 Jewish Travel Guide 2002         569-4701 | Email: tbsoff@aol.com | {{{West Palm Beach}}} | Community Organisations {{{Chabad}}} House | 4800 23rd St. N 33407
+   2001 Jewish Travel Guide 2002         Fax:(561)569-4701 | Email:  tbsoff@aol.com | {{{West  Palm  Beach}}} | Community  Organisations | {{{Chabad}}}  House | 4800  23rd  St.  N
+   2003 Jewish Travel Guide 2003         Vero Beach, Florida 32961. | {{{West Palm Beach}}} | COMMUNITY ORGANISATIONS | {{{Chabad}}} House | 4800 23rd Se. N 33407
+
+### US Westminster: our first 2003
+   ours: 118641 Chabad Westminster | Chabad House | 2003 medium
+   1984 Jewish Directory and Almanac 198 .... {{{Westminster}}} CA Hebrew Academy, The - {{{Lubavitch}}} 1401 Willow Lane ....{{{Westminster}}} CA {{{Chabad}}} House
+   1991 Israelowitz, Guide to the Jewish 271-6193 {{{Westminster}}} 92683 Temple Beth David (R) 6100 Hefley Street Tel. (714) 892-6623 {{{Chabad}}} House (O)
+
+### US Woodbury: our first 1993
+   ours: 117686 Town of Oyster Bay Chabad | Chabad House | 1993 medium
+   1984 Jewish Travel Guide 1984         07095. | {{{WOODBURY}}} | Syn.: Beth Israel (C), High & Warner Sts., 08096. | NEW MEXICO | ALBUQUERQUE | Syns.: {{{Chabad}}} Jewish
+
+### US Woodmere: our first 1997
+   ours: 120268 Gan Chamesh Early Childhood Center | Preschool | 1997 medium
+   1994 Israelowitz, Complete US Jewish  681-7129 or 686-0725 | {{{WOODMERE}}} Pious Pizza | 1063 Broadway Tel. (516) 791-2130 | YONKERS | {{{Chabad}}} House | 2096 Central
+
+### ZAF Johannesburg: our first 1988
+   ours: 4544591 Tzedoka Vechessed | None | 1988 low
+   1985 Jewish Directory and Almanac 198 33 HARLEY STREET,  YEOVILLE.  2198....  {{{JOHANNESBURG}}}  SA | {{{CHABAD}}}  OF  SANDTON  PO  BOX  7861 ,  GALLO  MANOR
+
+### ZAF Sandton: our first 1999
+   ours: 118415 Chabad of Strathavon | Chabad House | 1999 low
+   1985 Jewish Directory and Almanac 198  PO  BOX  7861 ,  GALLO  MANOR  2052   {{{SANDTON}}}  SA | {{{LUBAVITCH}}}  CALLE  GENERAL.  SANJURJO.  22  APT.  5B

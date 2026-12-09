@@ -69,6 +69,37 @@ with no line (not usable: the quote must be read); across all books the near que
 "Chabab", Allahabad), so restrict to the books above; a city match names the institution only in one-center cities.
 The book reader's own search-inside for lending books was not used (refused as going past the lending controls).
 
+## The old-directory sweep and batch od-01 (Dec 9)
+Two sweeps over the books in `tools/olddir/books.py` (42 identifiers), one query per city (`sweep2.py`: the city
+within 40 words of Chabad/Lubavitch/Habad/Jabad/Loubavitch, 60 hits), then `review.py` (keeps lines with a Chabad
+word and the city; re-queries books whose hits came back with no line) and `flagB.py` (dated listings whose year is
+after a book line in their city). Outputs: `olddir/undated-lines.txt` (sweep A, the 308 cities of the 882 listings
+with no real year: 97 cities with lines) and `olddir/dated-flags.txt` (sweep B, 481 cities with a year: 102 flagged,
+mostly other centers in the same city). A city line names the listing only where the address, phone or director
+matches; most lines are a city's main or older center, not the undated department.
+
+Batch od-01 (`batches/od-01.json`, from `tools/olddir/od01.py`), 12 entries:
+- New years: Zurich, Chabad Lubavitch Switzerland 117900, 1982 medium (COLlive 2023: the Rebbe sent the Rosenfelds
+  to Switzerland in 5742; guides 1985-2002 at Rudigerstrasse 10 with Rosenfeld).
+- Successor years corrected (the owner's rule: the year the place became Chabad's): Marina del Rey 118543, 2003 to
+  1987 medium (Jewish Journal 2002: Naparstek ran Shabbat services in the Marina from 1987; 2929 Washington Blvd was
+  "Chabad of the Marina"; Yiftach-Hashem from 2003). Northridge 117561, 2004 to 1988 medium (Merkos's 1988; Kosher
+  L.A. 1993: 17142 Devonshire, today's phone, Director Rabbi Menachem Bryski; the Rivkins from 2004).
+- Ranges: Hamilton ON 117791, LOW 1994 (charity registration) to by 1984 (Jewish Directory and Almanac 1984: 87
+  Westwood Avenue). Montpellier 117840 by 1996 (same phone at 10 Boulevard Berthelot). Bryansk 118244 by 2000
+  ("Lubavitch Synagogue of Bryansk", 27a Uritskovo).
+- Notes only, for the owner (an older Chabad in the same city that may be this listing's start; years not changed):
+  La Plata 263782 (Beit Chabad, Calle 50 no. 463, by 1996; a Rebbe dollar "for the new Chabad house"), Lyon 6 808607
+  (Oratoire Lubavitch, 3 impasse Cazenove 69006, by 1984), Creteil 117834 (727 rue Juliette Savar, by 1985), Recife
+  117764 (Rua Prof. Julio Ferreira de Melo 756/401, by 1985), Tempe ASU 118615 (Chabad-Lubavitch Centre, 23 W. 9th
+  St., 1990-96), West Palm Beach 118666 (Chabad House, 5335 N. Military Trail 1994, 4800 23rd St. N 1996-2003).
+- Not entered: Morristown's Congregation Levi Yitzchak (119957, "LUBAVITCH SYNAGOGUE 226 SUSSEX AVE." 1978) and
+  Zurich's Beth Chabad 339425 are not in the directory file (world-all.json). Bonita's 1994 line is Beth Torah's, not
+  Chabad's. Livingston and Maplewood NJ (1985: "LUBAVITCH 12 BEVERLY ROAD", "12 WELLESLEY ROAD") are home addresses,
+  leads only. La Jolla's 2000 "Chabad of La Jolla 3232 Governor Drive" is University City's address.
+- Books found later, not yet in books.py: oscarisraelowitz0000isra_w6n3 (Israelowitz 1992, lists "Chabad of the
+  Marina, 114 Washington Street").
+
 ## Leads per listing (to verify, then enter)
 - **Chabad of Canton MA (4881009, now 2020 by listing, low):** its 2022 campaign page
   (jewishcanton.com/c/double-light2022): 'This Chanukah we are celebrating 20 years of Chabad Chai Center's Light!'

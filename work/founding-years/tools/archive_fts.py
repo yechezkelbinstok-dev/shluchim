@@ -12,4 +12,4 @@ def fts(q, n=10):
 if __name__ == '__main__':
     for x in fts(sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else 10):
         f = x['fields']; print('##', f['identifier'], f.get('year'), f.get('page_num'))
-        for h in x.get('highlight', {}).get('text', []): print('   ', h.replace('\n', ' | ')[:300])
+        for h in (x.get("highlight") or {}).get("text", []): print('   ', h.replace('\n', ' | ')[:300])

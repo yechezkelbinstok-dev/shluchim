@@ -10903,21 +10903,25 @@
    "name": "Chabad of Northridge",
    "city": "Northridge",
    "shetach": "west-coast",
-   "year": 2004,
-   "lead": 1988,
-   "how": "news",
-   "confidence": "high",
-   "source": "http://www.lchaimweekly.org/lchaim/5764/827.htm",
-   "note": "L'Chaim weekly no. 827 (Pinchas 5764, July 2004): 'On the other side of the United States, Rabbi Eli and Tzippy Rivkin have opened Chabad of Northridge, California.' A report from the year itself, which also answers whether there was a Chabad of Northridge before them. Anash.org (Nov 2020): the Rivkins 'have been directing Chabad activities in Northridge since 2004'; its '10 Year Anniversary Fund' (June 2014) agrees. (therebbesimpact.com's 1988 is wrong.) Found by Firecrawl's research agent; the quote checked. (The L'Chaim page was down when checked; the sentence is in the search index's copy.)",
+   "year": 1988,
+   "how": "list",
+   "confidence": "medium",
+   "source": "https://therebbesimpact.com/",
+   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records, gives 1988 (set aside on Nov 9 for the 2004 report below). The old guides show Chabad of Northridge at this listing's address, with today's phone, years before 2004, so 2004 was the Rivkins' start, not the place's. Old printed directories (Dec 9; the Internet Archive's lending copies, read through its full-text search, the line checked in the search's text): Traveling Jewish in America (1991) (https://archive.org/details/travelingjewishi0000bloo): 'Chabad of Northridge (O-Lubav), 17142 Devonshire St, Northridge, Ph: 784-9985. Rabbi M.'; Kosher L.A. (1993) (https://archive.org/details/kosherlacomplete0000dinn): 'CHABAD OF NORTHRIDGE 17142 Devonshire Street Northridge, CA | (818) 368-3937 | Director: Rabbi Menachem Bryski' (818-368-3937 is the number chabadnorthridge.com gives today); Traveling Jewish in America (1997) (https://archive.org/details/travelingjewishi00cher): 'Chabad of Northridge (O-Lubav), 17142 Devonshire St, Northridge 91325'. The Jewish Los Angeles Guide of 1982 lists Chabad of the Valley's houses and has no Northridge one. Medium: Merkos's year, with the guides showing it there by 1991. Before: HIGH 2004. L'Chaim weekly no. 827 (Pinchas 5764, July 2004): 'On the other side of the United States, Rabbi Eli and Tzippy Rivkin have opened Chabad of Northridge, California.' A report from the year itself, which also answers whether there was a Chabad of Northridge before them. Anash.org (Nov 2020): the Rivkins 'have been directing Chabad activities in Northridge since 2004'; its '10 Year Anniversary Fund' (June 2014) agrees. (therebbesimpact.com's 1988 is wrong.) Found by Firecrawl's research agent; the quote checked. (The L'Chaim page was down when checked; the sentence is in the search index's copy.)",
    "people": [
     {
+     "name": "Rabbi Menachem Bryski",
+     "role": "director",
+     "note": "Kosher L.A. (1993): 'Director: Rabbi Menachem Bryski'"
+    },
+    {
      "name": "Rabbi Eli Rivkin",
-     "role": "founder",
+     "role": "director",
      "from": "2004"
     },
     {
      "name": "Tzippy Rivkin",
-     "role": "founder",
+     "role": "director",
      "from": "2004"
     }
    ]
@@ -11449,16 +11453,38 @@
    "name": "Chabad of Marina Del Rey",
    "city": "Marina Del Rey",
    "shetach": "west-coast",
-   "year": 2003,
+   "year": 1987,
    "how": "stated",
    "confidence": "medium",
-   "source": "https://www.linkedin.com/in/danny-yiftach-hashem-6a7a957",
-   "note": "Rabbi Danny Yiftach-Hashem's LinkedIn: Director, Chabad of Marina del Rey, 2003 to present (and a Chabad director since 1988); the listing is in chabad.org's first directory (about 2003). Only LinkedIn, so medium. Checked (Nov 6): no second source found.",
+   "source": "https://jewishjournal.com/community/5691/",
+   "note": "The Jewish Journal of Greater Los Angeles (21 Mar 2002, 'Rabbi vs. Rabbi'; read through Firecrawl, the quotes checked on the page): 'the property at 2929 Washington Blvd. in Marina del Rey' (this listing's address), 'currently occupied by LJC and formally known as Chabad of the Marina'; Rabbi Shmulik Naparstek 'arrived in California from Israel in 1984 ... In 1987, he worked part time for Cunin while running Shabbat services in the Marina on the weekends. He did so with Cunin's blessing, and eventually he left Cunin's employ to begin working full time setting up a community in Marina del Rey.' In January 2002 Rabbi Cunin dismissed him and claimed the property for Chabad; Rabbi Danny Yiftach-Hashem has directed Chabad of Marina del Rey there since 2003 (his LinkedIn), so 2003 was a successor's start, not the place's. Old printed directories (Dec 9; the Internet Archive's lending copies, read through its full-text search, the line checked in the search's text): Traveling Jewish in America (1991) (https://archive.org/details/travelingjewishi0000bloo): 'Chabad of the Marina (O-Lubav), 714 Washington St, Marina del Rey, Ph: 306-4649. Rabbi S. Naparstek'; Kosher L.A. (1993) (https://archive.org/details/kosherlacomplete0000dinn): 'CHABAD OF MARINA DEL REY | 113 Washington Boulevard | Marina del Rey, CA | (310) 306-4844'; Traveling Jewish in America (1997) (https://archive.org/details/travelingjewishi00cher): 'Chabad of the Marina (O-Lubav), 114 Washington Ave, Marina del Rey 90293'. Medium: one later report, with the guides agreeing that it was there by 1991. Before: MEDIUM 2003. Rabbi Danny Yiftach-Hashem's LinkedIn: Director, Chabad of Marina del Rey, 2003 to present (and a Chabad director since 1988); the listing is in chabad.org's first directory (about 2003). Only LinkedIn, so medium. Checked (Nov 6): no second source found.",
    "people": [
     {
-     "name": "Rabbi Danny Yiftach-Hashem",
+     "name": "Rabbi Shmulik Naparstek",
      "role": "founder",
+     "from": "1987",
+     "until": "2002"
+    },
+    {
+     "name": "Rabbi Danny Yiftach-Hashem",
+     "role": "director",
      "from": "2003"
+    }
+   ],
+   "earlier": [
+    {
+     "where": "714 Washington St, Marina del Rey (Chabad of the Marina)",
+     "from": null,
+     "until": null,
+     "source": "https://archive.org/details/travelingjewishi0000bloo",
+     "note": "listed 1991"
+    },
+    {
+     "where": "113 Washington Boulevard, Marina del Rey",
+     "from": null,
+     "until": null,
+     "source": "https://archive.org/details/kosherlacomplete0000dinn",
+     "note": "listed 1993"
     }
    ]
   },
@@ -15092,7 +15118,7 @@
    "year": 2004,
    "how": "news",
    "source": "https://lubavitch.com/new-appointments",
-   "note": "Lubavitch.com 'New Appointments' (25 Aug 2004): 'West Palm Beach, Florida: Rabbi and Mrs. Mendy Kornfeld.' The chabad.org listing (118666) and therebbesimpact.com also point to 2004. Today Rabbi Yoel and Chaya Gancz direct it (2112 North Jog Road); their site has a '10 Year Anniversary Gala' gallery made about 2018, so they likely came about 2008 (IRS: 'Lubavitch Of West Palm Beach Inc', care of Yoel Gancz, exempt from Jan 2011). Medium: the 2004 appointment is taken to be this center's start.",
+   "note": "Lubavitch.com 'New Appointments' (25 Aug 2004): 'West Palm Beach, Florida: Rabbi and Mrs. Mendy Kornfeld.' The chabad.org listing (118666) and therebbesimpact.com also point to 2004. Today Rabbi Yoel and Chaya Gancz direct it (2112 North Jog Road); their site has a '10 Year Anniversary Gala' gallery made about 2018, so they likely came about 2008 (IRS: 'Lubavitch Of West Palm Beach Inc', care of Yoel Gancz, exempt from Jan 2011). Medium: the 2004 appointment is taken to be this center's start. Old printed directories (Dec 9; the Internet Archive's lending copies, read through its full-text search, the line checked in the search's text): The Jewish Travel Guide (1994) (https://archive.org/details/the-jewish-travel-guide--1994-_1994): 'WEST PALM BEACH & VICINITY | Syns.: Chabad House, (O) 5335, N. Military Trail, W. Palm Beach, Fl 33407. Tel. (407) 640-8111'; The Jewish Travel Guide (1996) (https://archive.org/details/jewishtravelguid0000unse_m1a3): 'Syns.: Chabad House, (O) 4800 23rd St. N' (also in 2003). A Chabad House in West Palm Beach by 1994, at other addresses than 2112 North Jog Road; whether it is this one's start is not known. Not changed.",
    "confidence": "medium",
    "people": [
     {
@@ -25742,7 +25768,7 @@
    "how": "news",
    "confidence": "high",
    "source": "https://www.jewishaz.com/localnews_features/chabad-presence-at-asu/article_2feefbec-e464-5160-8610-2652be544b7c.html",
-   "note": "The Jewish News (19 Sept 2003, 'Chabad presence at ASU'): 'Rabbi Shmuel Tiechtel, along with his wife, Chana, and infant son, Tzvi, will arrive in Tempe from Brooklyn, N.Y., after the High Holidays.' The 2007 'Synagogue timeline': '2003 Chabad at ASU'. At 971 S. Ash Ave. (the Rohr Chabad House) by 2007, as today.",
+   "note": "The Jewish News (19 Sept 2003, 'Chabad presence at ASU'): 'Rabbi Shmuel Tiechtel, along with his wife, Chana, and infant son, Tzvi, will arrive in Tempe from Brooklyn, N.Y., after the High Holidays.' The 2007 'Synagogue timeline': '2003 Chabad at ASU'. At 971 S. Ash Ave. (the Rohr Chabad House) by 2007, as today. Old printed directories (Dec 9; the Internet Archive's lending copies, read through its full-text search, the line checked in the search's text): The Jewish Travel Guide (1994) (https://archive.org/details/the-jewish-travel-guide--1994-_1994): 'TEMPE Syn.: Chabad-Lubavitch Centre (O), 23 W. 9th St., 85281' (the same in the 1990 and 1996 editions). 23 W. 9th St. is by the ASU campus: an earlier Chabad house in Tempe, which may have closed before the Tiechtels came in 2003. Not changed; for the owner.",
    "people": [
     {
      "name": "Rabbi Shmuel Tiechtel",
@@ -39206,12 +39232,22 @@
    "name": "Chabad Lubavitch Hamilton",
    "city": "Hamilton, ON",
    "shetach": "ontario",
-   "year": 1994,
-   "how": "directory",
-   "confidence": "low",
-   "source": "https://open.canada.ca/data/en/dataset/a378c7b6-cffa-420c-9a23-c57a292fb1cb",
-   "note": "No founding report found (Nov 9 first pass: CrownHeights.info and lubavitch.com searched by name and director, and a web search). Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. Director: Chanoch Rosenfeld. Canada Revenue Agency, List of charities (open.canada.ca, one list a year from 1990): 'CHABAD LUBAVITCH (HAMILTON)' (BN 898341847RR0001), 177 Sterling Street, Hamilton (the listing's address), first appears in the 1994 list, so it was a registered charity by 1994. A registration record (like an IRS ruling), entered as the year with low confidence (owner, Nov 10: 'Filing date is either low or medium confidence, but it's data and data is data').",
-   "people": []
+   "year": null,
+   "how": "range",
+   "confidence": "range",
+   "source": "https://archive.org/details/jewishdirectorya0000unse",
+   "note": "No start year found. Old printed directories (Dec 9; the Internet Archive's lending copies, read through its full-text search, the line checked in the search's text): The Jewish Directory and Almanac (1984) (https://archive.org/details/jewishdirectorya0000unse): 'Chabad Lubavitch 87 Westwood Avenue .... Hamilton ON L8S 2B1'; The Jewish Directory and Almanac (1986 edition, printed 1985) (https://archive.org/details/jewishdirectorya00till): 'CHABAD LUBAVITCH 87 WESTWOOD AVENUE HAMILTON ON'. Westwood Avenue and today's 177 Sterling Street are both in Westdale, by McMaster (postal area L8S), so it existed by 1984, ten years before the charity registration that gave the old year. Before: LOW 1994. No founding report found (Nov 9 first pass: CrownHeights.info and lubavitch.com searched by name and director, and a web search). Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. Director: Chanoch Rosenfeld. Canada Revenue Agency, List of charities (open.canada.ca, one list a year from 1990): 'CHABAD LUBAVITCH (HAMILTON)' (BN 898341847RR0001), 177 Sterling Street, Hamilton (the listing's address), first appears in the 1994 list, so it was a registered charity by 1994. A registration record (like an IRS ruling), entered as the year with low confidence (owner, Nov 10: 'Filing date is either low or medium confidence, but it's data and data is data').",
+   "people": [],
+   "by": 1984,
+   "earlier": [
+    {
+     "where": "87 Westwood Avenue, Hamilton",
+     "from": null,
+     "until": null,
+     "source": "https://archive.org/details/jewishdirectorya0000unse",
+     "note": "listed 1984 and 1985"
+    }
+   ]
   },
   "117796": {
    "name": "Shmuel Zahavy Cheder Chabad",
@@ -43431,7 +43467,7 @@
    "date": "2003-12",
    "how": "stated",
    "source": "https://vaadhakehilot.amia.org.ar/kehilot/beitjabad-la-plata/",
-   "note": "'El Beit Jabad La Plata comenzó sus actividades en Diciembre de 2003. Su director es el Rabino Tuvia Serber' (AMIA's Vaad Hakehilot directory, text from the kehilá; Calle 16 n° 732). Also 'Some 25 years ago, Chabad La Plata was founded by Rabbi Tuvia and Ilana Serber, who recently handed the reins of the organization to Rabbi Aaron and Rivky Rajchman' (lubavitch.com, 24 June 2025: a round figure). Its chabad.org listing went up on 2005-02-27.",
+   "note": "'El Beit Jabad La Plata comenzó sus actividades en Diciembre de 2003. Su director es el Rabino Tuvia Serber' (AMIA's Vaad Hakehilot directory, text from the kehilá; Calle 16 n° 732). Also 'Some 25 years ago, Chabad La Plata was founded by Rabbi Tuvia and Ilana Serber, who recently handed the reins of the organization to Rabbi Aaron and Rivky Rajchman' (lubavitch.com, 24 June 2025: a round figure). Its chabad.org listing went up on 2005-02-27. Old printed directories (Dec 9; the Internet Archive's lending copies, read through its full-text search, the line checked in the search's text): The Jewish Travel Guide (1996) (https://archive.org/details/jewishtravelguid0000unse_m1a3): 'La Plata, Buenos Aires Prov., Calle 11 1426; Beit Chabad, Calle 50, no. 463'; The Jewish Travel Guide (2000) (https://archive.org/details/jewishtravelguide2000_0000): 'Jabad Lubavitch La Plata | Calle 50 No. 463 1900 (21) 25-8304'. And lubavitch.com (24 June 2025): 'As a teenager, Pakman received a dollar from the Lubavitcher Rebbe for the new Chabad house in La Plata' (the Rebbe's Sunday dollars ended in 1992). So a Chabad house in La Plata was there by 1996 and probably by 1992; if it is this one's start (the same Chabad La Plata that the Serbers founded), Dec 2003 is a new start or a new building. Not changed; for the owner.",
    "confidence": "high",
    "people": [
     {
@@ -46834,7 +46870,7 @@
    "how": "list",
    "source": "https://therebbesimpact.com/",
    "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Shliach / Emissary' record (the director and his wife) 'Alexander & Rachel Mizrahi' gives 2000 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Shliach / Emissary' record (the director and his wife) 'Alexander & Rachel Mizrahi' gives 2000 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. Old printed directories (Dec 9; the Internet Archive's lending copies, read through its full-text search, the line checked in the search's text): The Jewish Directory and Almanac (1986 edition, printed 1985) (https://archive.org/details/jewishdirectorya00till): 'CHABAD R PROF JULIO FERRIERA DEMELO 756/401, RECIFE PERNAMBUICO BZ'. A Chabad address (a flat) in Recife by 1985, fifteen years before the Mizrahis. Not changed; for the owner.",
    "people": []
   },
   "418340": {
@@ -47088,7 +47124,7 @@
    "how": "list",
    "source": "https://therebbesimpact.com/",
    "confidence": "low",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Beth Habad Loubavitch de Creteil' gives 1990 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. LOW (Dec 7): its records also have an earlier couple of the same surname there, 'Chaim & Yache Breina Mellul' (1975): this site's years are often when the present couple came rather than the start (checked on 934 centers with a sourced year: off by two years or more 9% where the founders still run it, 33% where a successor does), so this year may be the present couple's.",
+   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Beth Habad Loubavitch de Creteil' gives 1990 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. LOW (Dec 7): its records also have an earlier couple of the same surname there, 'Chaim & Yache Breina Mellul' (1975): this site's years are often when the present couple came rather than the start (checked on 934 centers with a sourced year: off by two years or more 9% where the founders still run it, 33% where a successor does), so this year may be the present couple's. Old printed directories (Dec 9; the Internet Archive's lending copies, read through its full-text search, the line checked in the search's text): The Jewish Directory and Almanac (1986 edition, printed 1985) (https://archive.org/details/jewishdirectorya00till): 'LUBAVITCH 727 RUE JULIETTE SAVAR. 94000 CRETEIL FR'. A Lubavitch address in Creteil by 1985, which fits the Melluls' 1975 above. Not changed; for the owner.",
    "people": []
   },
   "117838": {
@@ -51908,7 +51944,7 @@
    "how": "list",
    "source": "https://therebbesimpact.com/",
    "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad Loubavitch Lyon 6' gives 1996 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet.",
+   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad Loubavitch Lyon 6' gives 1996 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. Old printed directories (Dec 9; the Internet Archive's lending copies, read through its full-text search, the line checked in the search's text): The Jewish Directory and Almanac (1984) (https://archive.org/details/jewishdirectorya0000unse): 'Chabad 3impasse Cazenove...... Lyon'; A Travel Guide to Jewish Europe (1992) (https://archive.org/details/travelguidetojew00fran): 'Oratoire Lubavitch, 3, impasse Cazenove, 69006, Lyon. Tel: 78-60-54-33'. A Lubavitch prayer room in Lyon's 6th arrondissement (this listing's: 60 rue Crillon, 69006) by 1984, and no Lyon listing in this file is older than 1996, so it may be this one's start. Not changed; for the owner.",
    "people": []
   },
   "811158": {
@@ -60482,11 +60518,20 @@
    "shetach": "france",
    "year": null,
    "how": "range",
-   "source": "https://www.chabad.org/jewish-centers/117840",
-   "confidence": "by2004",
-   "note": "No start year found. Montpellier (Rabbi Peretz Partouche); its own site did not load. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
-   "by": 2004,
-   "people": []
+   "source": "https://archive.org/details/travelguidetojew00fran_0",
+   "confidence": "range",
+   "note": "No start year found. Old printed directories (Dec 9; the Internet Archive's lending copies, read through its full-text search, the line checked in the search's text): A Travel Guide to Jewish Europe (1996) (https://archive.org/details/travelguidetojew00fran_0): 'Beth Chabad, 10 Boulevard Berthelot, Montpellier, 34000, Tel: 33-67-92-86-93'; A Travel Guide to Jewish Europe (2001) (https://archive.org/details/travelguidetojew0000fran): 'Synagogue Lubavitch, 9 rue des Blampiers, Montpellier. Tel: 67-92-86-93' (this listing's 9 rue des Blanquiers; the same phone in both, so the same house, earlier on Boulevard Berthelot). Not in the 1984 or 1985 Jewish Directory and Almanac, the 1992 edition of the Europe guide or the Jewish Travel Guides of 1984-1994. So it existed by 1996. Before: by2004. No start year found. Montpellier (Rabbi Peretz Partouche); its own site did not load. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+   "by": 1996,
+   "people": [],
+   "earlier": [
+    {
+     "where": "10 Boulevard Berthelot, Montpellier",
+     "from": null,
+     "until": null,
+     "source": "https://archive.org/details/travelguidetojew00fran_0",
+     "note": "listed 1996"
+    }
+   ]
   },
   "117844": {
    "name": "Beth Loubavitch Paris 20",
@@ -61736,11 +61781,20 @@
    "city": "Bryansk",
    "shetach": "russia",
    "how": "range",
-   "source": "https://www.chabad.org/jewish-centers/118244",
-   "confidence": "by2004",
-   "note": "No start year found. FEOR (the Federation of Jewish Communities of Russia, Chabad's umbrella body there), its page for Bryansk (read Dec 8, the quote checked on the page): the community 'была официально зарегистрирована в 1992 г.' (was officially registered in 1992). Chabadpedia (the Chabad wiki encyclopedia), the article on Rabbi Menachem Mendel Zaklas (read Dec 8, the quote checked on the page): married in 5765 (2004-05), 'זמן קצר לאחר החתונה הם יצאו בשליחות הרבי לבריאנסק ... לפתוח שם בית חב\"ד' (shortly after the wedding they went to Bryansk to open a Chabad house), which is after this listing went up, so someone else, or FEOR, ran it before him. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up. Research Dec 8 (ru-03): Rabbi Yitzchak Roitman has been Bryansk's rabbi since 1992 (jewish.ru interview 10286, 2001; Lechaim no. 92 in FEOR's news); whether he came as Chabad's is not stated. Rabbi Zaklas came in 2006. Left by2004.",
-   "by": 2004,
-   "people": []
+   "source": "https://archive.org/details/jewishtravelguide2000_0000",
+   "confidence": "range",
+   "note": "No start year found. Old printed directories (Dec 9; the Internet Archive's lending copies, read through its full-text search, the line checked in the search's text): The Jewish Travel Guide (2000) (https://archive.org/details/jewishtravelguide2000_0000): 'Bryansk | Synagogues | Lubavitch Synagogue of Bryansk | 27a Uritskovo Street 241000' (the same line in the 2001, 2002 and 2003 editions; the 1994 and 1996 editions list only Klintsy in the region). Today's address is Fokina 108A, so it moved. So Lubavitch by 2000; FEOR's 1992 is the community's registration, not when Chabad's began. Before: by 2004. No start year found. FEOR (the Federation of Jewish Communities of Russia, Chabad's umbrella body there), its page for Bryansk (read Dec 8, the quote checked on the page): the community 'была официально зарегистрирована в 1992 г.' (was officially registered in 1992). Chabadpedia (the Chabad wiki encyclopedia), the article on Rabbi Menachem Mendel Zaklas (read Dec 8, the quote checked on the page): married in 5765 (2004-05), 'זמן קצר לאחר החתונה הם יצאו בשליחות הרבי לבריאנסק ... לפתוח שם בית חב\"ד' (shortly after the wedding they went to Bryansk to open a Chabad house), which is after this listing went up, so someone else, or FEOR, ran it before him. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up. Research Dec 8 (ru-03): Rabbi Yitzchak Roitman has been Bryansk's rabbi since 1992 (jewish.ru interview 10286, 2001; Lechaim no. 92 in FEOR's news); whether he came as Chabad's is not stated. Rabbi Zaklas came in 2006. Left by2004.",
+   "by": 2000,
+   "people": [],
+   "earlier": [
+    {
+     "where": "27a Uritskovo Street, Bryansk (Lubavitch Synagogue of Bryansk)",
+     "from": null,
+     "until": null,
+     "source": "https://archive.org/details/jewishtravelguide2000_0000",
+     "note": "listed 2000-2003"
+    }
+   ]
   },
   "118866": {
    "name": "Or Avner Chabad Jewish Day School",
@@ -63444,13 +63498,24 @@
    "name": "Chabad Lubavitch Switzerland",
    "city": "Zurich",
    "shetach": "switzerland",
-   "year": null,
-   "how": "range",
-   "source": "https://www.chabad.org/jewish-centers/117900",
-   "confidence": "by2004",
-   "note": "No start year found. Chabad Lubavitch of Switzerland in Zurich (Rabbi Mendel Rosenfeld); nothing dated found (CrownHeights.info searched). Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
-   "by": 2004,
-   "people": []
+   "year": 1982,
+   "how": "stated",
+   "source": "https://collive.com/regional-kinus-hashluchim-held-in-switzerland/",
+   "confidence": "medium",
+   "note": "COLlive (30 May 2023, on the Swiss Kinus Hashluchim hosted by 'Head Shliach Rabbi Mendel Rosenfeld'): 'the Rebbe sent Rabbi and Mrs. Devorah Rosenfeld to Switzerland in 5742' (Sept 1981 to Sept 1982; the quote checked on the page). Medium: one later report. Old printed directories (Dec 9; the Internet Archive's lending copies, read through its full-text search, the line checked in the search's text): The Jewish Directory and Almanac (1986 edition, printed 1985) (https://archive.org/details/jewishdirectorya00till): 'LUBAVITCH PO BOX 565 ZURICH SW'; A Travel Guide to Jewish Europe (2001) (https://archive.org/details/travelguidetojew0000fran): 'Beth Chabad Lubavitch, Rudigerstrasse 10, 8038, Zurich. Tel: 289-7050'; The Jewish Travelers' Resource Guide (2002) (https://archive.org/details/jewishtravelersr0000seid): 'Rosenfeld Chabad of Switzerland Rudigerstrasse 10 Zurich 8027 | Tel: (1) 289-7050', today's address and director. (Zurich's other Chabad listings, Chabad ESRA among them, are dated apart.) Before: by2004. No start year found. Chabad Lubavitch of Switzerland in Zurich (Rabbi Mendel Rosenfeld); nothing dated found (CrownHeights.info searched). Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+   "people": [
+    {
+     "name": "Rabbi Mendel Rosenfeld",
+     "role": "founder",
+     "from": "1982"
+    },
+    {
+     "name": "Devorah Rosenfeld",
+     "role": "founder",
+     "from": "1982"
+    }
+   ],
+   "hebrewYear": 5742
   },
   "1324248": {
    "name": "Chabad of Sunny Beach",
