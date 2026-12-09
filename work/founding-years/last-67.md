@@ -191,7 +191,7 @@ Kikar Hamedina 2017 (weaker).
   (proxy auto; a near timestamp redirects to the closest copy). Alexandria `web-archive-org` `captures/history`
   (5 credits) lists the oldest copies or the one closest to a date.
 
-## Round 6 (Dec 9): listings outside Israel, the US and Canada; batches r6-01 (9 start years), r6-02 (7), r6-03 (3)
+## Round 6 (Dec 9): listings outside Israel, the US and Canada; batches r6-01 (9 start years), r6-02 (7), r6-03 (3), r6-04 (2)
 Worklist: the 399 official undated listings outside Israel, the US and Canada (mushrooms left out). Sources: the
 director's surname + city in COLlive, CrownHeights.info, ChabadInfo, Anash (WP JSON) and COL search; lubavitch.com
 center pages for each house's own site, then that site's about page. `batches/r6-01.json` (`tools/r6/r601.py`):
@@ -247,6 +247,24 @@ the rest of the 2017 and 2018 Beth Loubavitch giving days (charidy.com/bethlouba
 2022 (charidy.com/chabad-europe22: only Grenoble and Créteil among ours), Paris 1 and Paris 6 pages, Chabadpedia's
 39 bios of shluchim in France (category שלוחים בצרפת; none gives a year for an undated house), chabad.info's France
 news (its 2015 "two more families" item names no cities).
+
+### Batch r6-04 (Dec 9, France): 2 start years
+`batches/r6-04.json` (`tools/r6/r604.py`), from hassidout.org (read through Firecrawl; its WordPress search, run
+by town and by phrase, finds the articles):
+- Beth Loubavitch Montmagny (extra-fr-montmagny): 2011 medium. July 2023, on its new mikveh: "Les Sitbon sont arrivés
+  à Montmagny il y a 12 ans".
+- Beth Loubavitch Paris 17e Courcelles (extra-fr-paris-17e-courcelles): 2020 medium. Jan 26 2020: "Le Rav Mendy Habib
+  et son épouse 'Haya, nouveaux Chlou'him dans le quartier de Courcelles" (title only; arrival could be late 2019).
+
+Not used: Paris 14 430347 (Rav Chalom Dovber Mergui; AlloDons, May 2024, "Depuis 13 ans", so 2011, after its 2006
+listing); Grenoble ("Chlou'him à Grenoble depuis plus de 40 ans", vague); Noisy-le-Grand (AlloDons fire appeal: "forty
+years ago" he met the Rebbe, no founding year); Place des Fêtes 45th anniversary (Oct 2023; already dated 1977);
+Juan-les-Pins (Nov 2020 article, "there by" only). Checked with nothing usable: hassidout searches for Bondy, Antony,
+Chaville, Montpellier, Rennes, Menton, Gournay, Montgolfier and the rabbis Matusof, Gansburg, Elgrishi, Bueno;
+AlloDons pages of Chaville, Ivry and the 2025 Beth Loubavitch campaign; Charidy bh5, bh6, bh10, bh11 (no such pages);
+bhm6.fr; the Nîmes chabad.org page; loubavitchfrance.fr's Marseille list (directory only). Lead not yet read:
+hassidout's "Nouveaux Chlou'him à Marseille 8ème Prado" (June 2018, Rav Menahem Mendel and Nehama Dina Cohen), not
+matched to an undated listing.
 
 ## Leads per listing (to verify, then enter)
 - **Chabad of Canton MA (4881009, now 2020 by listing, low):** its 2022 campaign page

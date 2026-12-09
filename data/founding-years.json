@@ -67871,11 +67871,11 @@
    "name": "Beth Loubavitch Montmagny",
    "city": "Montmagny",
    "shetach": "france",
-   "year": null,
-   "how": "range",
-   "source": "",
-   "confidence": "open",
-   "note": "Lead (not a start year; it only shows the place existed by 2018): Beth Loubavitch's list of its delegates (loubavitch.fr), the Internet Archive's copy of 25 Aug 2018 (the oldest; the list has no earlier copy): 'Mickael Sitbon', 'Délégué du Beth Loubavitch Montmagny', 'Montmagny'. No start year found: searched Dec 9 by a Firecrawl research agent over the web (its own site, chabad.org, COLlive, CrownHeights.info, Chabadpedia, the local Jewish press), nothing stated a year. Not on chabad.org, so no listing date either.",
+   "year": 2011,
+   "how": "anniversary",
+   "source": "https://hassidout.org/montmagny-accueille-un-luxueux-mikve-et-un-centre-communautaire-dont-la-facade-est-inspiree-du-770/",
+   "confidence": "medium",
+   "note": "hassidout.org (French Chabad news), 10 July 2023, on the opening of its mikveh and community center (read Dec 9 through Firecrawl, the quote checked on the page): 'Le Mikvé est sous la direction des émissaires le Rav Michael Sitbon et de son épouse ... Les Sitbon sont arrivés à Montmagny il y a 12 ans, guidés dans leur mission par le Rav Chmouel Azimov' (12 years back from 2023: 2011). The same delegate as Beth Loubavitch's list ('Mickael Sitbon'). Medium (counted back). Not on chabad.org, so no listing date. Before: no year (open). Lead (not a start year; it only shows the place existed by 2018): Beth Loubavitch's list of its delegates (loubavitch.fr), the Internet Archive's copy of 25 Aug 2018 (the oldest; the list has no earlier copy): 'Mickael Sitbon', 'Délégué du Beth Loubavitch Montmagny', 'Montmagny'. No start year found: searched Dec 9 by a Firecrawl research agent over the web (its own site, chabad.org, COLlive, CrownHeights.info, Chabadpedia, the local Jewish press), nothing stated a year. Not on chabad.org, so no listing date either.",
    "people": []
   },
   "extra-fr-aix": {
@@ -68025,11 +68025,11 @@
    "name": "Beth Loubavitch Paris 17e Courcelles",
    "city": "Paris",
    "shetach": "france",
-   "year": null,
-   "how": "range",
-   "source": "",
-   "confidence": "open",
-   "note": "Lead (not a start year; it only shows the place existed by 2022): Beth Loubavitch's list of its delegates (loubavitch.fr), the Internet Archive's copy of 10 Aug 2022: 'Mendi Habib', 'Délégué du Beth Loubavitch Paris 17ème - Courcelles', '39 Rue de Chazelles, Paris' (profile 1148). Not in the Nov 2019 copy; no copy between them was read yet (2020-21 copies exist; to check). No start year found: searched Dec 9 by a Firecrawl research agent over the web (its own site, chabad.org, COLlive, CrownHeights.info, Chabadpedia, the local Jewish press), nothing stated a year. Not on chabad.org, so no listing date either.",
+   "year": 2020,
+   "how": "news",
+   "source": "https://hassidout.org/nouveaux-chlouhim-dans-le-quartier-de-courcelles-paris-17eme-arrondissement-de-paris-le-rav-mendy-habib-et-son-epouse-haya/",
+   "confidence": "medium",
+   "note": "hassidout.org, 26 Jan 2020 (29 Tevet 5780; a video report, read Dec 9 through Firecrawl, the title checked on the page): 'Paris 17ème : Le Rav Mendy Habib et son épouse 'Haya, nouveaux Chlou'him dans le quartier de Courcelles'. The same delegate as Beth Loubavitch's list ('Mendi Habib', Paris 17ème - Courcelles), who is not in the list's Nov 2019 copy. Medium: a report of the time calling them new, but the page has only the title, so the arrival could be late 2019. Not on chabad.org, so no listing date. Before: no year (open). Lead (not a start year; it only shows the place existed by 2022): Beth Loubavitch's list of its delegates (loubavitch.fr), the Internet Archive's copy of 10 Aug 2022: 'Mendi Habib', 'Délégué du Beth Loubavitch Paris 17ème - Courcelles', '39 Rue de Chazelles, Paris' (profile 1148). Not in the Nov 2019 copy; no copy between them was read yet (2020-21 copies exist; to check). No start year found: searched Dec 9 by a Firecrawl research agent over the web (its own site, chabad.org, COLlive, CrownHeights.info, Chabadpedia, the local Jewish press), nothing stated a year. Not on chabad.org, so no listing date either.",
    "people": []
   },
   "extra-fr-paris-17e-monceau": {
