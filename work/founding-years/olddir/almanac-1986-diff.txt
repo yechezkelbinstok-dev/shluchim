@@ -1,0 +1,18 @@
+The Jewish Directory and Almanac, 1986 edition (printed 1985), "Lubavitch Centers / Chabad", p. 82
+https://archive.org/details/jewishdirectorya00till  (lending copy; read from the owner's screenshots, Dec 9 2026; printed in capitals)
+What differs from the 1984 list (almanac-1984.tsv):
+
+New in 1986:
+  CHABAD OF LAGUNA, 21452 WESLEY, SO. LAGUNA CA (714) 786-5000          no listing of ours matches
+  JABAD LUBAVITCH, D. P. GARAT 437 (3200) CONCORDIA, E. RIOS AG (045) 215-995   3418334 (the Kapeluschnik house, 1982-2000; note and 'earlier' added, od-02)
+  JABAD LUBAVITCH, LAMADRID 752 (4000) TUCUMAN AG (081) 225-429         117748 (1982 high; note added, od-02)
+
+Changed:
+  Chabad of Anaheim: now 518 S. BROOKHURST ST (1984: 1335 S. Euclid Avenue)   no listing of ours in Anaheim
+  The San Fernando Valley numbers have area code 818 (1984: 213)
+
+Dropped (most were second lines for the same house in 1984):
+  the second San Diego line (6115 Montezuma Road); the Hebrew Academy duplicate (Westminster); Mid City Center
+  (420 N. Fairfax, Los Angeles); LYO Worcester; Chabad House Winnipeg; Grand Rapids, 1910 Michigan N.E.;
+  Lubavitch House, St Paul; the Kansas City Jewish Education Center line; Albany's second line; Chabad on Campus,
+  Cleveland; LYO Downsview; the Mockin line; Seattle's Central Org. for Jewish Ed.

@@ -42,6 +42,33 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
   branches (veyadata, 70), our own research (Samarkand, Tashkent, Almaty, Georgia). Credit veyadata.org wherever used.
 - `python3 -I work/history/build_records.py`, then `python3 -I scripts/build-research.py`.
 
+## ▶ Dec 9: chabad.org's directory before 2001 (work/founding-years/last-67.md, "The directory before 2001")
+- Online from at least 7 Jun 1997 (`chabad.org/directory.html`), but as a search box (`cgi-bin/chabadir`), so the
+  Internet Archive kept the form and no listings. `mosad-id` (Nov 12) still covers only about 2001 to July 2004.
+- **Older printed directories ARE searchable** (Dec 9): the Jewish Travel Guide 1984-2007, the UK Jewish Year Book,
+  Israelowitz's US guides 1987-2003 and more, through archive.org's public full-text search (book list, query form and
+  limits in last-67.md). They give "existed by" years and the rabbi/address of the time. Swept (Dec 9): batch
+  od-01, 12 entries: Zurich 117900 1982; Marina del Rey 2003 to 1987 and Northridge 2004 to 1988 (successors' years);
+  Hamilton ON LOW 1994 to range by 1984; Montpellier by 1996; Bryansk by 2000; notes on 6 more for the owner (La Plata,
+  Lyon 6, Creteil, Recife, Tempe ASU, West Palm Beach). Details and the sweep outputs: last-67.md "The old-directory
+  sweep", work/founding-years/olddir/.
+  Then the 1984 and 1986 Jewish Directory and Almanac lists (the owner's screenshots): batch od-02, 26 entries:
+  Porto Alegre LOW 2005 to LOW 1980 (the founder, Liberow); 16 listings with an older Chabad house in the same city in
+  1984 noted for the owner (Albuquerque, Des Moines, Columbus, Pittsburgh campus, San Francisco, Fairfax, USF,
+  Cincinnati, Shaloh House, New London, Tempe, Belo Horizonte, Windsor, London ON, Mexico City, Rio). Mahane Israel
+  5680747 has an impossible 1884. last-67.md "The 1984 and 1986 almanac lists".
+  Then od-03 (owner: "absolutely change that"): directory lines are first mentions (years, medium), not ranges: 20
+  listings to 1984, Montpellier 1996, Bryansk 2000, La Plata 1996, West Palm Beach 1994, Creteil 1975, UM 1973;
+  4 newly dated (Hamilton, Montpellier, Bryansk, Wellington). last-67.md "Batch od-03".
+  Then round 5: 7 start years from the news sweep (Cambridge Hebrew School, Mayanot Women's Campus, Corsica, Chai
+  Center Milano; weaker: Kiryat Ata, Dusseldorf, Kikar Hamedina). Batch r5-04 undid every "there by" first mention
+  (37 from archived directory copies, and Wellington, Hamilton, Montpellier, Bryansk from od-03): owner, Dec 9, a
+  directory line is NOT a year, kept only as a lead in the note. Never date a place from a directory line again.
+  The per-listing old-guide sweep (sweep3.py) was not finished or reviewed. last-67.md "Round 5".
+- Listing date as a year outside the US/Canada (Dec 9, high years vs listings after 22 Jul 2004): 3+ years late for
+  24% of 90 (16% of the 79 founded 2005 or later); the US/Canada 9% of 657 (4% of 617). Late ones are mostly
+  pre-2005 centers listed later. Israel 25% of 16.
+
 ## ▶ Dec 8: FSU outside Russia/Ukraine, batch fsu-01 (notes work/founding-years/fsu.md)
 - 70 listings (Central Asia, Belarus, Moldova, Baltics, Caucasus). Real year now 34 (8 high, 22 medium, 4 low), was ~25.
 - Sources: Lechaim archive (free), CrownHeights/ChabadInfo WordPress JSON (free), one Chabadpedia call, The Rebbe's Impact.
@@ -112,6 +139,50 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
     - Outside the US and Canada: 24% (Israel 25%, small sample), against 9-10% in the US and Canada.
   - The listing year itself barely matters: 10-13% late in every period.
   - The unusable dates, already kept out: 52% are three or more years late, which confirms that category.
+
+## ▶ Dec 9: Israel through COL, batch il-02 (`work/founding-years/israel-col/`)
+- Owner: "so nu why can't u fucking find more. Pick some areas and just do it and I'm expecting big numbers".
+- COL (col.org.il) answers plain curl; its search is AND over the words, newest first, 20 a page. Three passes:
+  - `col_harvest.py` / `col_harvest_q.py`: every page of the search for announcement phrases (שלוחים חדשים, לשליחות,
+    בית חב"ד חדש, נפתח בית חב"ד, נחנך...) and anniversary phrases (שנה לבית חב"ד, חצי יובל, שנות שליחות...): 8,422
+    articles (scratchpad only). Some phrases stop at 49 pages. `col_match.py` matches them to listings by the director's
+    Hebrew surname (data/hebrew/last-names.json) and the place.
+  - `col_search2.py`: per listing, "<director's surname> <city>" in Hebrew (218 Israeli, 373 world listings).
+  - `col_search3.py`: per Israeli listing, the Hebrew place name + שלוחים / שליחות (140).
+  - `col_sheet.py` prints the strong hits; `col_art.py` fetches an article (datePublished, text, grep).
+- Yield was small: the Israeli residue had already been through Chabadpedia, research agents and a COL sweep (Dec 7).
+  il-02: 17 real years (Israel 13: Park HaYam 2026, Kfar HaOranim 2006, Em HaMoshavot 2010, Kiryat Eilon 2006, Ramat
+  Poleg 2009, Ganei Yochanan 2009, Zahala 2012 low, Alfei Menashe 2004 low, Sapir College 2013 low, Katzir-Harish 2007,
+  Barkan 2011, Even Yehuda 1990, Kiryat Moshe Rechovot 1980; world 4: Friedrichshain 2022, Klaipėda KSD 2025, Paris
+  Bercy 2024, Frankfurt Sunday school 2009).
+- Israel's listing dates tested against 256 known years: listed 2010+, 82% within a year (86% within two); 2005-09,
+  42%. So every Israeli listing still without an entry got its category, as the world's did: 117 fallback, 218 by2004,
+  31 batch, 29 open (extras, not on chabad.org).
+- Israel now (no mushrooms or mikvahs): 600 of 986 real (60.9%), 112 fallback, 274 no year. World: 943 of 1,350.
+- Not entered: Kiryat HaPrachim (Zalmanov's 2022 notice says only "the northern neighborhoods"), Akko Shikun, Steglitz
+  (Shmuel Segal came to Berlin in 2005, to the central house), Nagyfuvaros (a different Glitzenstein), Wolfson (by
+  April 2021 only).
+
+## ▶ Dec 9: the world outside the US, Canada and Israel, batch w-01 (`work/founding-years/world/`)
+
+Owner, Dec 9: "WHY IS YOUR PROGRESS SO SHIT ... FIND ANYTHING ... BATCHES AND 2004 AREN'T COUNTED".
+- Eight Firecrawl research agents (`firecrawl_agent`, one per country or region, a JSON schema asking for the verbatim
+  sentence, URL and date) over every listing with no year: France (the 57 network dots and 56 chabad.org listings),
+  Russia, Brazil, Australia, Germany and the Netherlands, South Africa, and about 85 in the smaller countries.
+- Every quote was re-read: `verify.py` (curl, tags stripped, the quote looked for), and for blocked pages a
+  `firecrawl_search` on the exact sentence, whose hit shows it on that page.
+- Not used:
+  - a parent organization's year for a department;
+  - a later rabbi's arrival;
+  - new premises;
+  - France's association register (owner's earlier ruling);
+  - a year after the listing date: a listing up in 2005 can't be founded in 2008 or 2019 (Rostov, Sokolniki,
+    Berlin's Israeli Center).
+- **Result:** 52 new real years (27 high, 20 medium, 5 low). Outside the US, Canada and Israel: 935 of 1,350 (69%)
+  with a real year, 267 high (20%), up from 883 and 240. With fallbacks: 1,066 (79%).
+- The listings searched with nothing found were moved out of "untouched": by2004, batch, fallback or open by their
+  listing date. Untouched: 149 → 0.
+- `world/common.py` builds an entry for any listing id (chabad.org or extra-*); `world/w01.py` is the batch.
 
 ## ▶ Dec 8 (latest): Ukraine, batch ua-01 (notes work/founding-years/ukraine.md)
 - **Owner, Dec 8:** "everywhere else, You're telling me it's at 61%? That's low as crap. We need to start research on

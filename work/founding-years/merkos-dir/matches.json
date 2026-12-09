@@ -1,0 +1,6102 @@
+{
+ "listings": {
+  "1678406": {
+   "id": "1678406",
+   "name": "Central Yeshiva Tomchei Tmimim Lubavitch",
+   "type": "",
+   "city": "brooklyn",
+   "country": "US"
+  },
+  "5694978": {
+   "id": "5694978",
+   "name": "Mesivta Lubavitch Baltimore",
+   "type": "Yeshivah Ketanah/Mesivtah",
+   "city": "baltimore",
+   "country": "US"
+  },
+  "118912": {
+   "id": "118912",
+   "name": "Chabad Early Learning Center",
+   "type": "Preschool",
+   "city": "rockaway",
+   "country": "US"
+  },
+  "120123": {
+   "id": "120123",
+   "name": "Lubavitch Educational Center",
+   "type": "Day School",
+   "city": "miami",
+   "country": "US"
+  },
+  "425138": {
+   "id": "425138",
+   "name": "Rabbinical College of America",
+   "type": "Yeshivah Gedolah",
+   "city": "morristown",
+   "country": "US"
+  },
+  "160382": {
+   "id": "160382",
+   "name": "Cheder Oholei Yosef Yitzchak Lubavitch - Boys Division",
+   "type": "Cheder",
+   "city": "oak park",
+   "country": "US"
+  },
+  "119753": {
+   "id": "119753",
+   "name": "Gan Torah",
+   "type": "Preschool",
+   "city": "louisville",
+   "country": "US"
+  },
+  "347769": {
+   "id": "347769",
+   "name": "Louisville Jewish Day School",
+   "type": "Day School",
+   "city": "louisville",
+   "country": "US"
+  },
+  "119854": {
+   "id": "119854",
+   "name": "Torah Academy",
+   "type": "Day School",
+   "city": "melbourne",
+   "country": "US"
+  },
+  "119961": {
+   "id": "119961",
+   "name": "Talmud Torah",
+   "type": "Preschool",
+   "city": "las vegas",
+   "country": "US"
+  },
+  "120014": {
+   "id": "120014",
+   "name": "Desert Torah Academy-Bais Menachem",
+   "type": "Day School",
+   "city": "las vegas",
+   "country": "US"
+  },
+  "289988": {
+   "id": "289988",
+   "name": "The Rohr Bais Chaya Academy & Synagogue",
+   "type": "High School - Girls",
+   "city": "tamarac",
+   "country": "US"
+  },
+  "1227811": {
+   "id": "1227811",
+   "name": "My Little School",
+   "type": "Preschool",
+   "city": "new york",
+   "country": "US"
+  },
+  "117557": {
+   "id": "117557",
+   "name": "Yeshiva Ohr Elchonon Chabad",
+   "type": "Yeshivah Gedolah",
+   "city": "los angeles",
+   "country": "US"
+  },
+  "118265": {
+   "id": "118265",
+   "name": "Chaya Aydel Seminary",
+   "type": "Teachers' Seminary",
+   "city": "hallandale beach",
+   "country": "US"
+  },
+  "119653": {
+   "id": "119653",
+   "name": "Yeshiva Schools",
+   "type": "Day School",
+   "city": "pittsburgh",
+   "country": "US"
+  },
+  "831117": {
+   "id": "831117",
+   "name": "CPE Yeshiva Levi Yitzchak",
+   "type": "Preschool",
+   "city": "montreal",
+   "country": "CA"
+  },
+  "117825": {
+   "id": "117825",
+   "name": "Yeshiva Gedolah Lubavitch",
+   "type": "Yeshivah Gedolah",
+   "city": "london",
+   "country": "GBR"
+  },
+  "117955": {
+   "id": "117955",
+   "name": "The Torah Academy",
+   "type": "Day School",
+   "city": "orchards",
+   "country": "ZAF"
+  },
+  "117961": {
+   "id": "117961",
+   "name": "Southern Connecticut Hebrew Academy",
+   "type": "Day School",
+   "city": "orange",
+   "country": "US"
+  },
+  "3719435": {
+   "id": "3719435",
+   "name": "Pasadena Jewish Academy",
+   "type": "",
+   "city": "pasadena",
+   "country": "US"
+  },
+  "118634": {
+   "id": "118634",
+   "name": "Lubavitch Girls High School",
+   "type": "High School - Girls",
+   "city": "chicago",
+   "country": "US"
+  },
+  "118894": {
+   "id": "118894",
+   "name": "Aleph Schoolhouse",
+   "type": "Day School",
+   "city": "palm desert",
+   "country": "US"
+  },
+  "119060": {
+   "id": "119060",
+   "name": "Maimonides Hebrew Day School",
+   "type": "Day School",
+   "city": "albany",
+   "country": "US"
+  },
+  "119650": {
+   "id": "119650",
+   "name": "Maimonides Jewish Day School",
+   "type": "Day School",
+   "city": "portland",
+   "country": "US"
+  },
+  "223158": {
+   "id": "223158",
+   "name": "F.R.E.E. Educational Center - Ohel Dovid",
+   "type": "High School - Boys",
+   "city": "brooklyn",
+   "country": "US"
+  },
+  "119943": {
+   "id": "119943",
+   "name": "Ganeinu - Pre School",
+   "type": "Day Camp",
+   "city": "west bloomfield",
+   "country": "US"
+  },
+  "120057": {
+   "id": "120057",
+   "name": "Gan Chabad Preschool Early Childhood Campus",
+   "type": "Preschool",
+   "city": "los angeles",
+   "country": "US"
+  },
+  "120059": {
+   "id": "120059",
+   "name": "Chabad Hebrew School",
+   "type": "Hebrew School",
+   "city": "great neck",
+   "country": "US"
+  },
+  "403344": {
+   "id": "403344",
+   "name": "Silverstein Hebrew Academy",
+   "type": "Day School",
+   "city": "great neck",
+   "country": "US"
+  },
+  "357790": {
+   "id": "357790",
+   "name": "Bais Chaya Mushka",
+   "type": "Day School",
+   "city": "los angeles",
+   "country": "US"
+  },
+  "615248": {
+   "id": "615248",
+   "name": "Ganeinu Long Day Care and Preschool",
+   "type": "Preschool",
+   "city": "st ives",
+   "country": "AUS"
+  },
+  "7184219": {
+   "id": "7184219",
+   "name": "The Cheder of the Bay Area",
+   "type": "Cheder",
+   "city": "pleasanton",
+   "country": "US"
+  },
+  "6523623": {
+   "id": "6523623",
+   "name": "Yeshivas Lubavitch Manchester",
+   "type": "",
+   "city": "manchester",
+   "country": "GBR"
+  },
+  "482760": {
+   "id": "482760",
+   "name": "Chabad Hebrew School",
+   "type": "Hebrew School",
+   "city": "greenwood village",
+   "country": "US"
+  },
+  "1610180": {
+   "id": "1610180",
+   "name": "The Garden Preschool & ELC",
+   "type": "Preschool",
+   "city": "greenwood village",
+   "country": "US"
+  },
+  "520265": {
+   "id": "520265",
+   "name": "Gan Camarillo Preschool",
+   "type": "Preschool",
+   "city": "camarillo",
+   "country": "US"
+  },
+  "559661": {
+   "id": "559661",
+   "name": "South Florida Jewish Academy",
+   "type": "Day School",
+   "city": "coconut creek",
+   "country": "US"
+  },
+  "2236192": {
+   "id": "2236192",
+   "name": "Bader Hillel High",
+   "type": "High School - Boys",
+   "city": "glendale",
+   "country": "US"
+  },
+  "117536": {
+   "id": "117536",
+   "name": "Chabad Lubavitch Jewish Educational Center",
+   "type": "Day School",
+   "city": "s paul",
+   "country": "US"
+  },
+  "117552": {
+   "id": "117552",
+   "name": "The Hebrew Academy",
+   "type": "Day School",
+   "city": "huntington beach",
+   "country": "US"
+  },
+  "117592": {
+   "id": "117592",
+   "name": "Lubavitch Hebrew Academy",
+   "type": "Day School",
+   "city": "margate",
+   "country": "US"
+  },
+  "117618": {
+   "id": "117618",
+   "name": "Seymour J. Abrams Cheder Lubavitch Hebrew Day School",
+   "type": "Day School",
+   "city": "skokie",
+   "country": "US"
+  },
+  "117625": {
+   "id": "117625",
+   "name": "New England Hebrew Academy",
+   "type": "Day School",
+   "city": "brookline",
+   "country": "US"
+  },
+  "117628": {
+   "id": "117628",
+   "name": "Lubavitch Yeshiva Academy",
+   "type": "Day School",
+   "city": "longmeadow",
+   "country": "US"
+  },
+  "117629": {
+   "id": "117629",
+   "name": "Shaloh House",
+   "type": "Day School",
+   "city": "brighton",
+   "country": "US"
+  },
+  "117640": {
+   "id": "117640",
+   "name": "Chabad Lubavitch of Michigan",
+   "type": "Chabad House",
+   "city": "oak park",
+   "country": "US"
+  },
+  "117643": {
+   "id": "117643",
+   "name": "Oholei Yosef Yitzchak Lubavitch",
+   "type": "Day School",
+   "city": "oak park",
+   "country": "US"
+  },
+  "117667": {
+   "id": "117667",
+   "name": "Associated Beth Rivkah Schools",
+   "type": "Day School",
+   "city": "brooklyn",
+   "country": "US"
+  },
+  "117775": {
+   "id": "117775",
+   "name": "Rabbinical College of Australia and N.Z.",
+   "type": "Yeshivah Gedolah",
+   "city": "east st kilda",
+   "country": "AUS"
+  },
+  "117778": {
+   "id": "117778",
+   "name": "Beis Menachem Community Centre",
+   "type": "Chabad House",
+   "city": "bentleigh east",
+   "country": "AUS"
+  },
+  "117800": {
+   "id": "117800",
+   "name": "Beth Rivkah Academy",
+   "type": "Day School",
+   "city": "montreal",
+   "country": "CA"
+  },
+  "117802": {
+   "id": "117802",
+   "name": "Chaya Mushka Seminary",
+   "type": "Teachers' Seminary",
+   "city": "montreal",
+   "country": "CA"
+  },
+  "118214": {
+   "id": "118214",
+   "name": "Yeshivas Ohr Eliyahu - Lubavitch Mesivta of Chicago",
+   "type": "Yeshivah Ketanah/Mesivtah",
+   "city": "chicago",
+   "country": "US"
+  },
+  "1439356": {
+   "id": "1439356",
+   "name": "Gan Yisroel School",
+   "type": "Day School",
+   "city": "brooklyn",
+   "country": "US"
+  },
+  "118398": {
+   "id": "118398",
+   "name": "Menachem Mendel Seattle Cheder Day School",
+   "type": "Day School",
+   "city": "seattle",
+   "country": "US"
+  },
+  "2567221": {
+   "id": "2567221",
+   "name": "Yeshivas Lubavitch Toronto",
+   "type": "",
+   "city": "toronto",
+   "country": "CA"
+  },
+  "118578": {
+   "id": "118578",
+   "name": "Cheder Chabad of Monsey",
+   "type": "Cheder",
+   "city": "spring valley",
+   "country": "US"
+  },
+  "118649": {
+   "id": "118649",
+   "name": "Bais Chaya Mushka School",
+   "type": "Day School",
+   "city": "toronto",
+   "country": "CA"
+  },
+  "118826": {
+   "id": "118826",
+   "name": "New York Hebrew",
+   "type": "Hebrew School",
+   "city": "new york",
+   "country": "US"
+  },
+  "118921": {
+   "id": "118921",
+   "name": "Gan Israel School",
+   "type": "Day School",
+   "city": "staten island",
+   "country": "US"
+  },
+  "118938": {
+   "id": "118938",
+   "name": "JRCC Preschool & Daycare",
+   "type": "Preschool",
+   "city": "toronto",
+   "country": "CA"
+  },
+  "118949": {
+   "id": "118949",
+   "name": "Leeds Menorah School",
+   "type": "Day School",
+   "city": "leeds",
+   "country": "GBR"
+  },
+  "118956": {
+   "id": "118956",
+   "name": "Lubavitch Boys School",
+   "type": "Day School",
+   "city": "london",
+   "country": "GBR"
+  },
+  "119121": {
+   "id": "119121",
+   "name": "Chabad Creche",
+   "type": "Preschool",
+   "city": "malvern",
+   "country": "AUS"
+  },
+  "119645": {
+   "id": "119645",
+   "name": "Philip and Rebecca Esformes Cheder Lubavitch Girls",
+   "type": "Day School",
+   "city": "chicago",
+   "country": "US"
+  },
+  "119657": {
+   "id": "119657",
+   "name": "Cutler Jewish Day School",
+   "type": "Day School",
+   "city": "columbia",
+   "country": "US"
+  },
+  "119683": {
+   "id": "119683",
+   "name": "Jewish Beginnings - Lubavitch Preschool",
+   "type": "Preschool",
+   "city": "milwaukee",
+   "country": "US"
+  },
+  "119721": {
+   "id": "119721",
+   "name": "Oholei Yosef Yitzchak Lubavitch - Mesivta",
+   "type": "Yeshivah Ketanah/Mesivtah",
+   "city": "oak park",
+   "country": "US"
+  },
+  "120103": {
+   "id": "120103",
+   "name": "Lubavitch Yeshiva Ketana (mechina)",
+   "type": "Yeshivah Ketanah/Mesivtah",
+   "city": "london",
+   "country": "GBR"
+  },
+  "120252": {
+   "id": "120252",
+   "name": "Hebrew Day School",
+   "type": "Preschool",
+   "city": "cote st luc",
+   "country": "CA"
+  },
+  "120254": {
+   "id": "120254",
+   "name": "Yeshiva Mesivta Menachem",
+   "type": "Yeshivah Ketanah/Mesivtah",
+   "city": "hastings on hudson",
+   "country": "US"
+  },
+  "159682": {
+   "id": "159682",
+   "name": "Chabad Gan of Greenwich Preschool",
+   "type": "Preschool",
+   "city": "greenwich",
+   "country": "US"
+  },
+  "160380": {
+   "id": "160380",
+   "name": "The Wilmos & Lillian Schwarcz Education Center - Girls Building",
+   "type": "Cheder",
+   "city": "oak park",
+   "country": "US"
+  },
+  "213104": {
+   "id": "213104",
+   "name": "Mequon Jewish Preschool",
+   "type": "Preschool",
+   "city": "mequon",
+   "country": "US"
+  },
+  "262675": {
+   "id": "262675",
+   "name": "Rabbinical College of Quebec",
+   "type": "Yeshivah Gedolah",
+   "city": "montreal",
+   "country": "CA"
+  },
+  "268517": {
+   "id": "268517",
+   "name": "Ganon Eden Chabad",
+   "type": "Preschool",
+   "city": "zurich",
+   "country": "CHE"
+  },
+  "316577": {
+   "id": "316577",
+   "name": "Bader Hillel Academy",
+   "type": "Day School",
+   "city": "milwaukee",
+   "country": "US"
+  },
+  "325787": {
+   "id": "325787",
+   "name": "Yeshivas Lubavitch of Baltimore",
+   "type": "Yeshivah Gedolah",
+   "city": "baltimore",
+   "country": "US"
+  },
+  "347109": {
+   "id": "347109",
+   "name": "Cheder Menachem",
+   "type": "Cheder",
+   "city": "los angeles",
+   "country": "US"
+  },
+  "384002": {
+   "id": "384002",
+   "name": "Stanford Eisenberg Knoxville Jewish Day School",
+   "type": "Day School",
+   "city": "knoxville",
+   "country": "US"
+  },
+  "409084": {
+   "id": "409084",
+   "name": "OYY Girls School",
+   "type": "Day School",
+   "city": "salford",
+   "country": "GBR"
+  },
+  "421156": {
+   "id": "421156",
+   "name": "OYY Boys School",
+   "type": "Day School",
+   "city": "salford",
+   "country": "GBR"
+  },
+  "452757": {
+   "id": "452757",
+   "name": "Mercaz Yisroel L'Chinuch",
+   "type": "Day School",
+   "city": "brooklyn",
+   "country": "US"
+  },
+  "542450": {
+   "id": "542450",
+   "name": "Intown Jewish Preschool",
+   "type": "Preschool",
+   "city": "atlanta",
+   "country": "US"
+  },
+  "567226": {
+   "id": "567226",
+   "name": "Gan Malibu Preschool",
+   "type": "Preschool",
+   "city": "malibu",
+   "country": "US"
+  },
+  "609491": {
+   "id": "609491",
+   "name": "Mazel Day School",
+   "type": "Day School",
+   "city": "brooklyn",
+   "country": "US"
+  },
+  "634165": {
+   "id": "634165",
+   "name": "Lubavitch Children's Centre",
+   "type": "Preschool",
+   "city": "london",
+   "country": "GBR"
+  },
+  "756922": {
+   "id": "756922",
+   "name": "Cheder Chabad of Monsey Girls School",
+   "type": "Cheder",
+   "city": "airmont",
+   "country": "US"
+  },
+  "810230": {
+   "id": "810230",
+   "name": "Beis Gavriel - Chabad-Lubavitch",
+   "type": "Synagogue",
+   "city": "london",
+   "country": "GBR"
+  },
+  "821426": {
+   "id": "821426",
+   "name": "Mesivta of Coral Springs",
+   "type": "Yeshivah Ketanah/Mesivtah",
+   "city": "coral springs",
+   "country": "US"
+  },
+  "867347": {
+   "id": "867347",
+   "name": "Gan Chabad Preschool",
+   "type": "Preschool",
+   "city": "pleasanton",
+   "country": "US"
+  },
+  "1215189": {
+   "id": "1215189",
+   "name": "Yeshiva Tomchei Tmimim Or Menachem",
+   "type": "Yeshivah Ketanah/Mesivtah",
+   "city": "napierville",
+   "country": "CA"
+  },
+  "1422814": {
+   "id": "1422814",
+   "name": "Beis Chana Seminary",
+   "type": "Teachers' Seminary",
+   "city": "milan",
+   "country": "ITA"
+  },
+  "1789519": {
+   "id": "1789519",
+   "name": "Cheder Menachem",
+   "type": "Cheder",
+   "city": "north brunswick",
+   "country": "US"
+  },
+  "1991997": {
+   "id": "1991997",
+   "name": "Cheder Chabad of Baltimore",
+   "type": "Cheder",
+   "city": "baltimore",
+   "country": "US"
+  },
+  "2301323": {
+   "id": "2301323",
+   "name": "Beis Menachem",
+   "type": "Synagogue",
+   "city": "miami beach",
+   "country": "US"
+  },
+  "3108509": {
+   "id": "3108509",
+   "name": "Ohr Temimim",
+   "type": "",
+   "city": "thornhill",
+   "country": "CA"
+  },
+  "3209374": {
+   "id": "3209374",
+   "name": "Cheder Menachem Boys School/Beis Chaya Mushka Girls School",
+   "type": "Day School",
+   "city": "postville",
+   "country": "US"
+  },
+  "3209388": {
+   "id": "3209388",
+   "name": "Mesivta Lubavitch Beth Shalom Postville",
+   "type": "Yeshivah Ketanah/Mesivtah",
+   "city": "postville",
+   "country": "US"
+  },
+  "3467276": {
+   "id": "3467276",
+   "name": "Cambridge Preschool of the Arts",
+   "type": "Preschool",
+   "city": "cambridge",
+   "country": "US"
+  },
+  "4173591": {
+   "id": "4173591",
+   "name": "Mesivta Lubavitch of Monsey",
+   "type": "Yeshivah Ketanah/Mesivtah",
+   "city": "spring valley",
+   "country": "US"
+  },
+  "6500282": {
+   "id": "6500282",
+   "name": "CMCH Elementary",
+   "type": "",
+   "city": "atlanta",
+   "country": "US"
+  },
+  "6166219": {
+   "id": "6166219",
+   "name": "Cheder Chabad of Philadelphia",
+   "type": "",
+   "city": "philadelphia",
+   "country": "US"
+  },
+  "6817840": {
+   "id": "6817840",
+   "name": "Chabad Center for Jewish Life and Learning of London Ontario",
+   "type": "Jewish Community Center",
+   "city": "london",
+   "country": "CA"
+  },
+  "7210685": {
+   "id": "7210685",
+   "name": "Jewish Learning Center of Springfield",
+   "type": "",
+   "city": "springfield",
+   "country": "US"
+  },
+  "extra-us-north-miami-beach-bais-moshiach": {
+   "id": "extra-us-north-miami-beach-bais-moshiach",
+   "name": "Bais Moshiach North Miami Beach",
+   "type": "",
+   "city": "north miami beach",
+   "country": "US"
+  },
+  "extra-us-cincinnati-yeshivas-lubavitch": {
+   "id": "extra-us-cincinnati-yeshivas-lubavitch",
+   "name": "Yeshivas Lubavitch Cincinnati",
+   "type": "Yeshivah Ketanah/Mesivtah",
+   "city": "cincinnati",
+   "country": "US"
+  }
+ },
+ "matches": {
+  "118894": [
+   {
+    "year": 1983,
+    "ed": "2011-12 (elementary)",
+    "url": "http://www.chinuchoffice.org/media/pdf/351/xhic3515619.pdf",
+    "score": 0.5,
+    "name_overlap": 0.0,
+    "person": true,
+    "entry": [
+     "Principal: Mrs. Sussie Denebeim",
+     "School Address",
+     "73-550 Santa Rosa Way",
+     "Palm Desert, CA 92260"
+    ]
+   },
+   {
+    "year": 1983,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "California",
+     "Aleph Schoolhouse",
+     "73550 Santa Rosa Way, Palm Desert, CA",
+     "92260"
+    ]
+   },
+   {
+    "year": 1983,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "California",
+     "Aleph Schoolhouse",
+     "73550 Santa Rosa Way, Palm Desert, CA",
+     "92260"
+    ]
+   },
+   {
+    "year": 1983,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "California",
+     "Aleph Schoolhouse",
+     "73550 Santa Rosa Way, Palm Desert, CA 92260",
+     "Directors of Development:"
+    ]
+   },
+   {
+    "year": 1983,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "California",
+     "Aleph Schoolhouse",
+     "73550 Santa Rosa Way, Palm Desert, CA 92260",
+     "Directors of Development: Rabbi Mendy and Shaindy Friedman"
+    ]
+   }
+  ],
+  "559661": [
+   {
+    "year": 2007,
+    "ed": "2011-12 (elementary)",
+    "url": "http://www.chinuchoffice.org/media/pdf/351/xhic3515619.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Florida",
+     "South Florida Jewish",
+     "Academy",
+     "School for Special Needs and"
+    ]
+   },
+   {
+    "year": 2007,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "South Florida Jewish Academy",
+     "3700 Coconut Creek, FL 33066",
+     "Director: Mrs. Baila Gansburg",
+     "Principal: Rabbi S. Gansburg"
+    ]
+   },
+   {
+    "year": 2007,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "South Florida Jewish Academy",
+     "3700 Coconut Creek Pkwy. Coconut Creek,",
+     "FL 33066",
+     "Director: Mrs. Baila Gansburg"
+    ]
+   },
+   {
+    "year": 2007,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "South Florida Jewish Academy",
+     "3700 Coconut Creek, FL 33066",
+     "Director: Mrs. Baila Gansburg",
+     "Principal: Rabbi S. Gansburg"
+    ]
+   },
+   {
+    "year": 2007,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "South Florida Jewish Academy",
+     "3700 Coconut Creek Pkwy. Coconut Creek, FL 33066",
+     "Principal & Director: Mrs. Baila Gansburg",
+     "K-8"
+    ]
+   },
+   {
+    "year": 2007,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "South Florida Jewish Academy",
+     "3700 Coconut Creek, FL 33066",
+     "Principal & Director: Mrs. Baila Gansburg",
+     "Advisor: Rabbi S. Gansburg"
+    ]
+   }
+  ],
+  "120123": [
+   {
+    "year": 1968,
+    "ed": "2011-12 (elementary)",
+    "url": "http://www.chinuchoffice.org/media/pdf/351/xhic3515619.pdf",
+    "score": 0.5,
+    "name_overlap": 0.0,
+    "person": true,
+    "entry": [
+     "Director: Rabbi Bentzion Korf",
+     "Principal: Mrs. Sara Rosenfeld",
+     "17330 NW 7th Ave.",
+     "North Miami Beach, FL 33169"
+    ]
+   },
+   {
+    "year": 1968,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Lubavitch Educational Center- Boys",
+     "17330 NW 7th Ave. North Miami Beach, FL",
+     "33169",
+     "Director: Rabbi Yaakov Garfinkel"
+    ]
+   },
+   {
+    "year": 1968,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "Lubavitch Educational Center- Girls",
+     "17330 NW 7th Ave. North Miami Beach, FL",
+     "33169",
+     "Principal: Mrs. S. Rosenfeld"
+    ]
+   },
+   {
+    "year": 1968,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Lubavitch Educational Center- Klurman",
+     "Mesivta High School",
+     "1140 Alton Rd. Miami Beach, FL 33139",
+     "Principal: Rabbi Y. Zavdi"
+    ]
+   },
+   {
+    "year": 1968,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Lubavitch Educational Center- Girls",
+     "17330 NW 7th Ave. North Miami Beach, FL",
+     "33169",
+     "Young Division (pre 1a-1st grade)"
+    ]
+   },
+   {
+    "year": 1968,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "Lubavitch Educational Center Preschool",
+     "17330 NW 7th Ave. North Miami Beach, FL 33169",
+     "Principal: Mrs. Bina Rosenblum",
+     "E: brosenblum@lecfl.com"
+    ]
+   },
+   {
+    "year": 1968,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Lubavitch Educational Center- Boys",
+     "17330 NW 7th Ave. North Miami Beach, FL 33169",
+     "Young Division (pre 1a-1st grade)",
+     "Director: Tzivi Schurder"
+    ]
+   },
+   {
+    "year": 1968,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Lubavitch Educational Center- Girls",
+     "17330 NW 7th Ave. North Miami Beach, FL 33169",
+     "Young Division (pre 1a-1st grade)",
+     "Director: Tzivi Schurder"
+    ]
+   }
+  ],
+  "117618": [
+   {
+    "year": 1979,
+    "ed": "2011-12 (elementary)",
+    "url": "http://www.chinuchoffice.org/media/pdf/351/xhic3515619.pdf",
+    "score": 0.5,
+    "name_overlap": 0.0,
+    "person": true,
+    "entry": [
+     "Principal: Rabbi S. Z Twersky",
+     "Director: Rabbi Yitzchok Wolf",
+     "5201 Howard St.",
+     "Skokie, IL 60077"
+    ]
+   },
+   {
+    "year": 1979,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Seymour J. Abrams Cheder Lubavitch",
+     "Boys' School",
+     "5201 Howard St. Skokie, IL 60077",
+     "Director: Rabbi S. Z Twersky"
+    ]
+   },
+   {
+    "year": 1979,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Seymour J. Abrams Cheder Lubavitch Hebrew Day School",
+     "5201 Howard St. Skokie, IL 60077",
+     "Director: Rabbi Moshe Wolf",
+     "Dean: Rabbi Yitzchok Wolf"
+    ]
+   }
+  ],
+  "6500282": [
+   {
+    "year": 2010,
+    "ed": "2011-12 (elementary)",
+    "url": "http://www.chinuchoffice.org/media/pdf/351/xhic3515619.pdf",
+    "score": 0.5,
+    "name_overlap": 0.0,
+    "person": true,
+    "entry": [
+     "Director: Rabbi Isser New",
+     "Principal: Mrs. Dassie New",
+     "5065 High Point Road",
+     "Atlanta, GA 30342"
+    ]
+   },
+   {
+    "year": 2010,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 0.5,
+    "name_overlap": 0.0,
+    "person": true,
+    "entry": [
+     "Georgia",
+     "Chaya Mushka Preschool",
+     "5065 High Point Rd NE, Atlanta, GA 30342",
+     "Atlanta, GA 30342-3219"
+    ]
+   },
+   {
+    "year": 2010,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "CMCH",
+     "5180 Roswell Road NE. Atlanta, GA. 30342",
+     "Judaic Studies Principals: Mrs. Leah Sollish",
+     "General Studies Principal: Mrs. Elaine Padron"
+    ]
+   },
+   {
+    "year": 2010,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Torah Academy",
+     "7350 Lake Andrew Dr. Melbourne, FL 32940",
+     "Director: Mrs. S. Konikov",
+     "k-4, adding grades every year"
+    ]
+   },
+   {
+    "year": 1980,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 0.5,
+    "name_overlap": 0.0,
+    "person": true,
+    "entry": [
+     "Georgia",
+     "Chaya Mushka Preschool",
+     "5065 High Point Rd NE, Atlanta, GA 30342",
+     "Preschool Director: Dassie New"
+    ]
+   },
+   {
+    "year": 2010,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Torah Academy",
+     "7350 Lake Andrew Dr. Melbourne, FL 32940",
+     "Director: Mrs. S. Konikov",
+     "k-4, adding grades every year"
+    ]
+   }
+  ],
+  "119645": [
+   {
+    "year": 1979,
+    "ed": "2011-12 (elementary)",
+    "url": "http://www.chinuchoffice.org/media/pdf/351/xhic3515619.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Illinois",
+     "Philip & Rebecca Esformes",
+     "Cheder Lubavitch Girls'",
+     "sSchool *P"
+    ]
+   },
+   {
+    "year": 1979,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Philip & Rebecca Esformes Cheder",
+     "Lubavitch Girls'",
+     "2809 West Jarvis Avenue, Chicago IL, 60645",
+     "Principal: Mrs. Leah R. Perlstein"
+    ]
+   },
+   {
+    "year": 1979,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Illinois",
+     "Philip & Rebecca Esformes Cheder Lubavitch Girls' School",
+     "2809 West Jarvis Avenue, Chicago IL, 60645",
+     "Judaic Principal/Morning: Mrs. Elkie Wolf"
+    ]
+   }
+  ],
+  "347769": [
+   {
+    "year": 1996,
+    "ed": "2011-12 (elementary)",
+    "url": "http://www.chinuchoffice.org/media/pdf/351/xhic3515619.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Dean: Rabbi Avrohom Litvin",
+     "Director: Jennifer Westphal",
+     "Principal: Mrs. Goldie Litvin",
+     "3700 Dutchmans Lane"
+    ]
+   },
+   {
+    "year": 1996,
+    "ed": "2017-18",
+    "url": "https://www.chinuchoffice.org/media/pdf/997/vFfh9976117.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "455 S. 4th Street Suite 10",
+     "Louisville, KY 40202",
+     "Phone: 502-494-3774",
+     "Fax: 502-451-3123"
+    ]
+   },
+   {
+    "year": 1997,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Louisville Jewish Day School",
+     "1110 Dupont Circle, Louisville KY. 40207",
+     "Director: Mrs. Golda Litvin",
+     "Dean: Rabbi Avrohom Litvin"
+    ]
+   },
+   {
+    "year": 1997,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Oholei Menachem Cheder",
+     "417 Oak Dr. P.O. Box 1025, Postville IA, 52162",
+     "Director: Mrs. Rashi Raices",
+     "Boys, Pre 1A - Grade 8"
+    ]
+   }
+  ],
+  "1991997": [
+   {
+    "year": 2007,
+    "ed": "2011-12 (elementary)",
+    "url": "http://www.chinuchoffice.org/media/pdf/351/xhic3515619.pdf",
+    "score": 1.0,
+    "name_overlap": 0.5,
+    "person": true,
+    "entry": [
+     "Director: Rabbi Elchonon Lisbon",
+     "Principals: Mrs. Chanie Adler, Mrs.",
+     "Elisheva Givre",
+     "6706 Cross Country Lane"
+    ]
+   },
+   {
+    "year": 2007,
+    "ed": "2017-18",
+    "url": "https://www.chinuchoffice.org/media/pdf/997/vFfh9976117.pdf",
+    "score": 1.0,
+    "name_overlap": 0.5,
+    "person": true,
+    "entry": [
+     "Dean Emeritus: Rabbi Elchonon",
+     "Lisbon",
+     "Executive Director: Rabbi Avrohom",
+     "Wolowik"
+    ]
+   },
+   {
+    "year": 2007,
+    "ed": "2017-18",
+    "url": "https://www.chinuchoffice.org/media/pdf/997/vFfh9976117.pdf",
+    "score": 1.0,
+    "name_overlap": 0.5,
+    "person": true,
+    "entry": [
+     "Dean Emeritus: Rabbi Elchonon",
+     "Lisbon",
+     "Executive Director: Rabbi",
+     "Avrohom Wolowik"
+    ]
+   },
+   {
+    "year": 2008,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Cheder Chabad- Boys",
+     "5713 Park Heights Ave. Baltimore, MD 21215",
+     "Principal: Rabbi Ephraim Sorkin",
+     "Executive Director: Rabbi Avrohom Wolowik"
+    ]
+   },
+   {
+    "year": 2008,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Cheder Chabad- Girls & Gan",
+     "5713 Park Heights Ave. Baltimore, MD 21215",
+     "Executive Director: Rabbi Avrohom Wolowik",
+     "Principal: Mrs. Chana Pewzner"
+    ]
+   },
+   {
+    "year": 2008,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Maryland",
+     "Cheder Chabad- Gan",
+     "5713 Park Heights Ave. Baltimore, MD 21215",
+     "Preschool Director: Mrs. Chanie Raskin"
+    ]
+   },
+   {
+    "year": 2008,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Louisiana",
+     "Slater Torah Academy",
+     "5210 West Esplanade Ave. Metairie, LA 70006",
+     "Early Childhood Director: Mrs. Rivkie Chesney"
+    ]
+   }
+  ],
+  "160380": [
+   {
+    "year": 1965,
+    "ed": "2011-12 (elementary)",
+    "url": "http://www.chinuchoffice.org/media/pdf/351/xhic3515619.pdf",
+    "score": 0.5,
+    "name_overlap": 0.0,
+    "person": true,
+    "entry": [
+     "Principal: Mrs. Chana Stein",
+     "25401 Coolidge Highway",
+     "Oak Park, MI 48237",
+     "Phone: 248-541-5441"
+    ]
+   }
+  ],
+  "117536": [
+   {
+    "year": 1977,
+    "ed": "2011-12 (elementary)",
+    "url": "http://www.chinuchoffice.org/media/pdf/351/xhic3515619.pdf",
+    "score": 0.5,
+    "name_overlap": 0.0,
+    "person": true,
+    "entry": [
+     "Principal: Rabbi Mendel Feller",
+     "Director: Rabbi Shlomo Bendet",
+     "1758 Ford Parkway",
+     "S. Paul, MN 55116"
+    ]
+   }
+  ],
+  "160382": [
+   {
+    "year": 1965,
+    "ed": "2011-12 (elementary)",
+    "url": "http://www.chinuchoffice.org/media/pdf/351/xhic3515619.pdf",
+    "score": 0.5,
+    "name_overlap": 0.0,
+    "person": true,
+    "entry": [
+     "Principal: Rabbi Bentzion Stein",
+     "14100 West 9 Mile Road",
+     "Oak Park, MI 48237",
+     "Phone: 248-541-5441"
+    ]
+   },
+   {
+    "year": 1965,
+    "ed": "2017-18",
+    "url": "https://www.chinuchoffice.org/media/pdf/997/vFfh9976117.pdf",
+    "score": 1.3,
+    "name_overlap": 0.8,
+    "person": true,
+    "entry": [
+     "Cheder Oholei Yosef Yitzchok",
+     "Lubavitch Boys' Division",
+     "Dean: Rabbi Bentzion Stein",
+     "Principal: Rabbi Mendel Klyne"
+    ]
+   },
+   {
+    "year": 1980,
+    "ed": "2017-18",
+    "url": "https://www.chinuchoffice.org/media/pdf/997/vFfh9976117.pdf",
+    "score": 0.5,
+    "name_overlap": 0.0,
+    "person": true,
+    "entry": [
+     "Director: Rabbi Bentzion Stein,",
+     "Rabbi Mendel Shemtov",
+     "15151 W. Ten Mile Road",
+     "Oak Park, MI 48237"
+    ]
+   },
+   {
+    "year": 1965,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 0.8,
+    "name_overlap": 0.8,
+    "person": false,
+    "entry": [
+     "Cheder Oholei Yosef Yitzchok Lubavitch",
+     "Boys' Division",
+     "14100 West 9 Mile Road, Oak Park, MI.",
+     "48237"
+    ]
+   },
+   {
+    "year": 1965,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.1,
+    "name_overlap": 0.8,
+    "person": true,
+    "entry": [
+     "Cheder Oholei Yosef Yitzchok Lubavitch Boys' Division",
+     "14100 West 9 Mile Road, Oak Park, MI. 48237",
+     "Principal: Rabbi Mendel Klyne",
+     "E: rabbiklyne@lubavitchcheder.com"
+    ]
+   }
+  ],
+  "119961": [
+   {
+    "year": 1999,
+    "ed": "2011-12 (elementary)",
+    "url": "http://www.chinuchoffice.org/media/pdf/351/xhic3515619.pdf",
+    "score": 1.0,
+    "name_overlap": 0.5,
+    "person": true,
+    "entry": [
+     "Nevada",
+     "Desert Torah Academy",
+     "Dean: Rabbi Shea Harlig",
+     "Principal: Rabbi Moshe"
+    ]
+   },
+   {
+    "year": 1999,
+    "ed": "2017-18",
+    "url": "https://www.chinuchoffice.org/media/pdf/997/vFfh9976117.pdf",
+    "score": 0.5,
+    "name_overlap": 0.0,
+    "person": true,
+    "entry": [
+     "School Head: Mrs. Dina Harlig",
+     "Exec. Director: Rabbi S. Harlig",
+     "Principal: Rabbi Moshe Rodman",
+     "1312 Vista Dr."
+    ]
+   },
+   {
+    "year": 1999,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.0,
+    "name_overlap": 0.5,
+    "person": true,
+    "entry": [
+     "Torah Tots Preschool",
+     "1312 Vista Dr. Las Vegas, NV. 89102",
+     "Ages 12 months-4 years",
+     "Director: Mrs. Dina Harlig"
+    ]
+   }
+  ],
+  "1789519": [
+   {
+    "year": 2002,
+    "ed": "2011-12 (elementary)",
+    "url": "http://www.chinuchoffice.org/media/pdf/351/xhic3515619.pdf",
+    "score": 0.5,
+    "name_overlap": 0.0,
+    "person": true,
+    "entry": [
+     "Director: Goldie Azimov",
+     "Principal: Chani Zaklikovsky",
+     "1001 Finnegann Lane",
+     "North Brunswick, NJ 08902"
+    ]
+   },
+   {
+    "year": 2002,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Cheder Menachem",
+     "1001 Finnegan Ln. North Brunswick, NJ",
+     "08902",
+     "Co-Ed, Nursery – Grade 7"
+    ]
+   },
+   {
+    "year": 2002,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Cheder Menachem",
+     "1001 Finnegan Ln. North Brunswick, NJ",
+     "08902",
+     "Co-Ed, Elementary"
+    ]
+   },
+   {
+    "year": 2002,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Cheder Menachem",
+     "1001 Finnegan Ln. North Brunswick, NJ 08902",
+     "Boys and girls, Nursery – Grade 8",
+     "Director: Mrs. Goldie Azimov"
+    ]
+   },
+   {
+    "year": 2002,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Cheder Menachem",
+     "1001 Finnegan Ln. North Brunswick, NJ 08902",
+     "Boys and girls, nursery through grade 8",
+     "Director: Mrs. Goldie Azimov"
+    ]
+   }
+  ],
+  "117667": [
+   {
+    "year": 1942,
+    "ed": "2011-12 (elementary)",
+    "url": "http://www.chinuchoffice.org/media/pdf/351/xhic3515619.pdf",
+    "score": 0.5,
+    "name_overlap": 0.0,
+    "person": true,
+    "entry": [
+     "Dean: Rabbi Y.L Newman",
+     "Director: Rabbi Bentzion Stock",
+     "Principal Grades 1-3:",
+     "Mrs. Chana Feldman"
+    ]
+   },
+   {
+    "year": 1970,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "New York",
+     "Associated Beth Rivkah Schools",
+     "Division of Higher Learning",
+     "310 Crown St. Brooklyn, NY 11225"
+    ]
+   }
+  ],
+  "223158": [
+   {
+    "year": 1970,
+    "ed": "2011-12 (elementary)",
+    "url": "http://www.chinuchoffice.org/media/pdf/351/xhic3515619.pdf",
+    "score": 0.83,
+    "name_overlap": 0.33,
+    "person": true,
+    "entry": [
+     "Yeshiva-FREE-Ohel Dovid",
+     "Director: Rabbi Mayer Okunov",
+     "Principal: Rabbi Mendel",
+     "Okunov"
+    ]
+   }
+  ],
+  "119653": [
+   {
+    "year": 1943,
+    "ed": "2011-12 (elementary)",
+    "url": "http://www.chinuchoffice.org/media/pdf/351/xhic3515619.pdf",
+    "score": 0.5,
+    "name_overlap": 0.0,
+    "person": true,
+    "entry": [
+     "Principal: Mrs. Batsheva Deren",
+     "Director :Rabbi Yisroel Rosenfeld",
+     "6401 Forbes Ave.",
+     "Pittsburgh, PA 15217"
+    ]
+   },
+   {
+    "year": 1943,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Yeshiva Schools- Boys & The Early",
+     "Learning Center",
+     "2100 Wightman St. Pittsburgh, PA 15217",
+     "Judaic Studies Principal: Rabbi Y. Rosenblum"
+    ]
+   },
+   {
+    "year": 1943,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Yeshiva Schools- Girls & The Early",
+     "Learning Center",
+     "6401 Forbes Ave. Pittsburgh, PA 15217",
+     "Dean: Rabbi Yisroel Rosenfeld"
+    ]
+   },
+   {
+    "year": 1943,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "Yeshiva Schools: The Early Learning",
+     "Center",
+     "6401 Forbes Ave. Pittsburgh, PA 15217",
+     "Interim Director: Mrs. Chaya Engle x1335"
+    ]
+   },
+   {
+    "year": 1943,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Cheder Menachem",
+     "59 Parry St. Luzerne, PA",
+     "Elementary- boys and girls",
+     "Administrator: Rabbi Yossi Baumgarten"
+    ]
+   },
+   {
+    "year": 1943,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Yeshiva Schools: The Early Learning Center",
+     "6401 Forbes Ave. Pittsburgh, PA 15217",
+     "Supervisor: Rabbi Zalmen Raskin x1400",
+     "E: rzraskin@yeshivaschools.com"
+    ]
+   },
+   {
+    "year": 1943,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Cheder Menachem Boys Elementary School",
+     "715 Schuyler Ave. Kingston PA 18704",
+     "Administrator: Rabbi Yossi Baumgarten",
+     "Judaic Principal (Boys-Elem.): Rabbi Chazzan"
+    ]
+   }
+  ],
+  "119657": [
+   {
+    "year": 1991,
+    "ed": "2011-12 (elementary)",
+    "url": "http://www.chinuchoffice.org/media/pdf/351/xhic3515619.pdf",
+    "score": 0.5,
+    "name_overlap": 0.0,
+    "person": true,
+    "entry": [
+     "Principal: Rabbi Meir Muller",
+     "Director: Rabbi Heshy Epstein",
+     "P.O. Box 6955",
+     "Columbia, SC 29260"
+    ]
+   }
+  ],
+  "117800": [
+   {
+    "year": 1956,
+    "ed": "2011-12 (elementary)",
+    "url": "http://www.chinuchoffice.org/media/pdf/351/xhic3515619.pdf",
+    "score": 0.5,
+    "name_overlap": 0.0,
+    "person": true,
+    "entry": [
+     "Principal: Rabbi Yosef Minkowitz",
+     "Director: Rabbi Mendel Marasow",
+     "5001 Vezina Street",
+     "Montreal, Quebec H3W 1C2"
+    ]
+   },
+   {
+    "year": 1977,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "Quebec",
+     "CPE Beth Rivkah",
+     "5001 Vezina Street Montreal,",
+     "Quebec H3W 1C2"
+    ]
+   },
+   {
+    "year": 1977,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "CPE Beth Rivkah",
+     "5001 Vezina Street Montreal, Quebec H3W",
+     "1C2",
+     "Dean: Rabbi Yosef Minkowitz"
+    ]
+   },
+   {
+    "year": 1956,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Beth Rivkah Academy",
+     "5001 Vezina St. Montreal, Quebec H3W 1C2,",
+     "Canada",
+     "Executive Director: Rabbi Mendy Rosenfeld"
+    ]
+   },
+   {
+    "year": 1977,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Gan Shalom Preschool",
+     "157 Falkirk St. Toronto, ON M5M 4K4, Canada",
+     "Director: Mrs. Chana Gansburg",
+     "P: 416-546-8770"
+    ]
+   },
+   {
+    "year": 1956,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Cheder Chabad",
+     "148 Thornridge Dr. Thornhill, Ontario L4J 1E3, Canada",
+     "K-Grade 8",
+     "Executive Director: Rabbi Yona Shur"
+    ]
+   },
+   {
+    "year": 1956,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Quebec",
+     "Beth Rivkah Academy",
+     "5001 Vezina St. Montreal, Quebec H3W 1C2, Canada",
+     "Executive Director: Rabbi Mendy Rosenfeld"
+    ]
+   }
+  ],
+  "520265": [
+   {
+    "year": 2005,
+    "ed": "2017-18",
+    "url": "https://www.chinuchoffice.org/media/pdf/997/vFfh9976117.pdf",
+    "score": 0.83,
+    "name_overlap": 0.33,
+    "person": true,
+    "entry": [
+     "Principal: Mrs. Leah Lang",
+     "2222 Ventura Blvd",
+     "Camarillo, CA 93010",
+     "Phone: 805-982-0831"
+    ]
+   },
+   {
+    "year": 2005,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Gan Camarillo Chabad Preschool",
+     "2222 Ventura Blvd. Camarillo, CA 93010",
+     "Principal: Mrs. L. Lang",
+     "P: 805-982-0831"
+    ]
+   },
+   {
+    "year": 2005,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Gan Camarillo Chabad Preschool",
+     "2222 Ventura Blvd. Camarillo, CA 93010",
+     "Mailing Address: 5800 Santa Rosa Rd. Suite 112, Camarillo, CA 93012",
+     "Pre-Nursery (2yrs), Nursery and Kindergarten"
+    ]
+   }
+  ],
+  "3719435": [
+   {
+    "year": 2007,
+    "ed": "2017-18",
+    "url": "https://www.chinuchoffice.org/media/pdf/997/vFfh9976117.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "Director: Mrs. Chani Hanoka",
+     "1090 East Walnut St",
+     "Pasadena, CA 91106",
+     "Phone: 626-564-8820"
+    ]
+   },
+   {
+    "year": 2007,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "Chai Tots Preschool",
+     "1090 East Walnut Street, Pasadena, CA 91106",
+     "Director: Mrs. C. Hanoka",
+     "P: 626-564-8820"
+    ]
+   },
+   {
+    "year": 2007,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "The Gan Preschool",
+     "1090 East Walnut Street, Pasadena, CA 91106",
+     "Director: Mrs. Chana Hanoka",
+     "Ages 2y-5y"
+    ]
+   },
+   {
+    "year": 2022,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "The Gan Preschool",
+     "1090 East Walnut Street, Pasadena, CA 91106",
+     "Director: Mrs. Gitty Rivkin",
+     "Ages 2y-5y"
+    ]
+   }
+  ],
+  "117625": [
+   {
+    "year": 1944,
+    "ed": "2017-18",
+    "url": "https://www.chinuchoffice.org/media/pdf/997/vFfh9976117.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "New England Hebrew",
+     "Academy (Early Childhood Division)",
+     "Director: Mrs. Esther Kashnow",
+     "9 Prescott Street"
+    ]
+   },
+   {
+    "year": 1944,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "New England Hebrew Academy",
+     "9 Prescott St. Brookline, MA. 02446",
+     "Executive Director: Rabbi Chaim Ciment",
+     "Elementary Judaic Principal: Mrs. Chani"
+    ]
+   },
+   {
+    "year": 1944,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "New England Hebrew Academy",
+     "9 Prescott St. Brookline, MA. 02446",
+     "Administrator: Esther Ciment",
+     "E: esther.ciment@gmail.com"
+    ]
+   },
+   {
+    "year": 1944,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "New England Hebrew Academy",
+     "9 Prescott St. Brookline, MA. 02446",
+     "Executive Director: Rabbi Chaim Ciment",
+     "Elementary Judaic Principal: Mrs. Chani"
+    ]
+   },
+   {
+    "year": 1944,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "New England Hebrew Academy",
+     "9 Prescott St. Brookline, MA. 02446",
+     "Administrator: Mrs. Esther Ciment",
+     "E: esther.ciment@gmail.com"
+    ]
+   },
+   {
+    "year": 1944,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "New England Hebrew Academy",
+     "9 Prescott St. Brookline, MA. 02446",
+     "Executive Director: Rabbi Yaakov Ciment",
+     "Elementary Judaic Principal: Mrs. Chani Posner"
+    ]
+   }
+  ],
+  "119943": [
+   {
+    "year": 1991,
+    "ed": "2017-18",
+    "url": "https://www.chinuchoffice.org/media/pdf/997/vFfh9976117.pdf",
+    "score": 0.5,
+    "name_overlap": 0.0,
+    "person": true,
+    "entry": [
+     "Director: Mrs. Chaya D. Bergstein",
+     "4230 Middlebelt Road",
+     "West Bloomfield, MI 48323",
+     "Phone: 248-932-8584"
+    ]
+   },
+   {
+    "year": 1991,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 1.0,
+    "name_overlap": 0.5,
+    "person": true,
+    "entry": [
+     "Ganeinu Preschool",
+     "4230 Middlebelt Road, West Bloomfield, MI",
+     "48323",
+     "Director: Mrs. Chaya D. Bergstein"
+    ]
+   }
+  ],
+  "425138": [
+   {
+    "year": 1975,
+    "ed": "2017-18",
+    "url": "https://www.chinuchoffice.org/media/pdf/997/vFfh9976117.pdf",
+    "score": 0.5,
+    "name_overlap": 0.0,
+    "person": true,
+    "entry": [
+     "Dean: Rabbi Mendy Herson",
+     "Principal: Rabbi Aharon",
+     "Wilschanski",
+     "226 Sussex Avenue"
+    ]
+   },
+   {
+    "year": 2002,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 0.5,
+    "name_overlap": 0.0,
+    "person": true,
+    "entry": [
+     "Cheder Lubavitch Schools- Boys",
+     "226 Sussex Ave. Morristown, NJ 07960",
+     "Dean: Rabbi Mendy Herson",
+     "29"
+    ]
+   },
+   {
+    "year": 1975,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 0.5,
+    "name_overlap": 0.0,
+    "person": true,
+    "entry": [
+     "New Jersey",
+     "Cheder Lubavitch Schools- Boys",
+     "226 Sussex Ave. Morristown, NJ 07960",
+     "Boys, Kindergarten-Grade 8"
+    ]
+   },
+   {
+    "year": 1975,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 0.5,
+    "name_overlap": 0.0,
+    "person": true,
+    "entry": [
+     "New Jersey",
+     "Cheder Lubavitch Schools- Boys",
+     "226 Sussex Ave. Morristown, NJ 07960",
+     "Boys, Kindergarten-Grade 8"
+    ]
+   }
+  ],
+  "118826": [
+   {
+    "year": 1999,
+    "ed": "2017-18",
+    "url": "https://www.chinuchoffice.org/media/pdf/997/vFfh9976117.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "Director: Rabbi Mordechai Gurary",
+     "739 East New York Ave",
+     "Brooklyn, NY 11203",
+     "Phone: 718-493-1100"
+    ]
+   },
+   {
+    "year": 1991,
+    "ed": "2017-18",
+    "url": "https://www.chinuchoffice.org/media/pdf/997/vFfh9976117.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "166 West 97th Street",
+     "New York, NY 10025",
+     "Phone: 212-864-5010 ext. 121",
+     "Fax: 917-597-7753"
+    ]
+   },
+   {
+    "year": 1999,
+    "ed": "2017-18",
+    "url": "https://www.chinuchoffice.org/media/pdf/997/vFfh9976117.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "121 West 19th St.",
+     "New York, NY 10011",
+     "Phone: 212-229-9705",
+     "Email: info@nycpreschool.org"
+    ]
+   },
+   {
+    "year": 2010,
+    "ed": "2017-18",
+    "url": "https://www.chinuchoffice.org/media/pdf/997/vFfh9976117.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "40 West 22nd St.",
+     "New York, NY 10010",
+     "Phone: 212-366-5053",
+     "Email: info@nycpreschool.org"
+    ]
+   },
+   {
+    "year": 2009,
+    "ed": "2017-18",
+    "url": "https://www.chinuchoffice.org/media/pdf/997/vFfh9976117.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "201 East 6th Street",
+     "New York, NY 10003",
+     "Phone: 212-533-1822",
+     "Email: info@nycpreschool.org"
+    ]
+   },
+   {
+    "year": 2012,
+    "ed": "2017-18",
+    "url": "https://www.chinuchoffice.org/media/pdf/997/vFfh9976117.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "337 Second Ave",
+     "New York, NY 10003",
+     "Phone: 212-677-7375",
+     "Email: info@nycpreschool.org"
+    ]
+   },
+   {
+    "year": 2017,
+    "ed": "2017-18",
+    "url": "https://www.chinuchoffice.org/media/pdf/997/vFfh9976117.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "211 Thompson St",
+     "New York, NY 10012",
+     "Phone: 212-229-9075",
+     "Email: info@nycpreschool.org"
+    ]
+   },
+   {
+    "year": 1999,
+    "ed": "2017-18",
+    "url": "https://www.chinuchoffice.org/media/pdf/997/vFfh9976117.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "Director: Rabbi Mordechai Gurary",
+     "739 East New York Ave",
+     "Brooklyn, NY 11203",
+     "Phone: 718-493-1100"
+    ]
+   },
+   {
+    "year": 1999,
+    "ed": "2017-18",
+    "url": "https://www.chinuchoffice.org/media/pdf/997/vFfh9976117.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "Director: Rabbi Mordechai Gurary",
+     "739 East New York Ave",
+     "Brooklyn, NY 11203",
+     "Phone: 718-493-1100"
+    ]
+   },
+   {
+    "year": 1991,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "Chabad Early Learning Center",
+     "166 West 97th St. New York, NY. 10025",
+     "Director: Mrs. P. Stroh",
+     "Co-Ed, Toddler/2Y – Pre-K/5Yr"
+    ]
+   },
+   {
+    "year": 1999,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "Preschool of the Arts- Main Campus",
+     "121 West 19th Street, New York, NY 10011",
+     "Director: Mrs. S. Rotenstreich",
+     "P: 212-229-9075"
+    ]
+   },
+   {
+    "year": 2010,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "Preschool of the Arts - Flatiron",
+     "40 West 22nd Street, New York, NY 10010",
+     "Director: Mrs. S. Rotenstreich",
+     "P: 212-366-5053"
+    ]
+   },
+   {
+    "year": 2012,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "Preschool of the Arts - Gramercy Park",
+     "337 Second Avenue, New York, NY 10003",
+     "Director: Mrs. S. Rotenstreich",
+     "P: 212-677-7375"
+    ]
+   },
+   {
+    "year": 2017,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "Preschool of the Arts - Greenwich Village",
+     "211 Thompson St. New York, NY 10012",
+     "Director: Mrs. S. Rotenstreich",
+     "P: 212-229-9075"
+    ]
+   },
+   {
+    "year": 1999,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "Bnos Menachem School",
+     "739 East New York Ave. Brooklyn, NY",
+     "11203",
+     "Director: Rabbi M. Gurary"
+    ]
+   },
+   {
+    "year": 1941,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "New York",
+     "Beth Rivkah Elementary Schools",
+     "470 Lefferts Ave. Brooklyn, NY 11225",
+     "Primary Principal: Mrs. D. Brawer"
+    ]
+   },
+   {
+    "year": 1999,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "Bnos Menachem School",
+     "739 East New York Ave.",
+     "Brooklyn, NY 11203",
+     "Director: Rabbi M. Gurary"
+    ]
+   },
+   {
+    "year": 1993,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "New York",
+     "Albany Mesivta",
+     "404 Patridge St. Albany, NY 12208",
+     "Principal: Rabbi Y. Rubin"
+    ]
+   },
+   {
+    "year": 1991,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "Chabad Early Learning Center",
+     "170 W 97th Street New York, NY 10025",
+     "Educational Director: Mrs. Pearl Stroh",
+     "Co-Ed, Toddler/2Y – Pre-K/5Yr"
+    ]
+   },
+   {
+    "year": 2008,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "Manhattan Jewish Montessori",
+     "409 E 58th St. New York, NY. 10022",
+     "Directors: Rabbi Shmuel and Raizel Metzger",
+     "P: 212-758-3770"
+    ]
+   },
+   {
+    "year": 1999,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "Preschool of the Arts- Main Campus",
+     "121 West 19th Street, New York, NY 10011",
+     "Also have locations in Flatiron, Gramercy",
+     "Park, Greenwich Village, and Union Square"
+    ]
+   },
+   {
+    "year": 1999,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "Bnos Menachem Elementary School",
+     "739 East New York Ave. Brooklyn, NY",
+     "11203",
+     "Director: Rabbi M. Gurary"
+    ]
+   },
+   {
+    "year": 2007,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "1766 2nd Ave, New York, NY 10128",
+     "Executive Director: Mrs. Shevy Vigler",
+     "Educational Director: Malkie Jacob",
+     "Assistant Director: Deborah Landesman"
+    ]
+   },
+   {
+    "year": 1999,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "Bnos Menachem School",
+     "739 East New York Ave. Brooklyn, NY 11203",
+     "Director: Rabbi M. Gurary",
+     "Preschool Director: Mrs. Nechama Dina Samuels"
+    ]
+   },
+   {
+    "year": 1991,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "Chabad Early Learning Center and Academy",
+     "21212 26th Ave. Bayside, NY 11360",
+     "Early Learning Center- 3k-4k Academy- Toddler program: 2 years",
+     "Director: Mrs. Dina Blesofsky"
+    ]
+   },
+   {
+    "year": 2008,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "Oved Family Chabad Sutton Preschool",
+     "409 E 58th St. New York, NY. 10022",
+     "Directors: Rabbi Shmuel and Raizy Metzger",
+     "P: 212-758-3770"
+    ]
+   },
+   {
+    "year": 1999,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "Ohr Temimim School",
+     "411 John James Audubon Parkway, Amherst, NY 14228",
+     "Age 3yrs-5yrs",
+     "Preschool Director: Ms. Valerie Mortellero"
+    ]
+   },
+   {
+    "year": 1999,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "Bnos Menachem Elementary School",
+     "739 East New York Ave. Brooklyn, NY 11203",
+     "Director: Rabbi M. Gurary/Rabbi Y. Simpson",
+     "Elementary (1st-5th)"
+    ]
+   },
+   {
+    "year": 1999,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "Bnos Menachem School",
+     "739 East New York Ave.",
+     "Brooklyn, NY 11203",
+     "Director: Rabbi M. Gurary"
+    ]
+   }
+  ],
+  "452757": [
+   {
+    "year": 2004,
+    "ed": "2017-18",
+    "url": "https://www.chinuchoffice.org/media/pdf/997/vFfh9976117.pdf",
+    "score": 0.5,
+    "name_overlap": 0.0,
+    "person": true,
+    "entry": [
+     "Director: Mrs. Sarah Mendelsohn",
+     "2221 Ave R",
+     "Brooklyn, NY 11229",
+     "Phone: 718-513-1931"
+    ]
+   }
+  ],
+  "120059": [
+   {
+    "year": 1999,
+    "ed": "2017-18",
+    "url": "https://www.chinuchoffice.org/media/pdf/997/vFfh9976117.pdf",
+    "score": 0.5,
+    "name_overlap": 0,
+    "person": true,
+    "entry": [
+     "Dean: Rabbi Yoseph Geisinsky",
+     "Director: Rabbi Dovid Ezagui",
+     "117 Cuttermill Road",
+     "Great Neck, NY 11201"
+    ]
+   }
+  ],
+  "119121": [
+   {
+    "year": 1994,
+    "ed": "2017-18",
+    "url": "https://www.chinuchoffice.org/media/pdf/997/vFfh9976117.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "353 Glenferrie Rd",
+     "Malvern, Victoria 3144",
+     "Phone: 03-9822-4985",
+     "Email: creche@chabad.com.au"
+    ]
+   },
+   {
+    "year": 1994,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Chabad Creche Malvern",
+     "353 Glenferrie Rd. Malvern Victoria, 3144",
+     "Directors: Mrs. R. Yurkowicz and",
+     "Mrs. Chana Slavin"
+    ]
+   }
+  ],
+  "6817840": [
+   {
+    "year": 1961,
+    "ed": "2017-18",
+    "url": "https://www.chinuchoffice.org/media/pdf/997/vFfh9976117.pdf",
+    "score": 0.8,
+    "name_overlap": 0.5,
+    "person": true,
+    "entry": [
+     "Director: Mrs. Laya Block",
+     "Principal: Mrs. Basie Gurkow",
+     "536 Huron St",
+     "London, Ontario N5Y 4J6"
+    ]
+   },
+   {
+    "year": 1961,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 0.8,
+    "name_overlap": 0.5,
+    "person": true,
+    "entry": [
+     "Ontario",
+     "Gan Gani Preschool",
+     "536 Huron St. London, ON N5Y 4J6, Canada",
+     "Director: Mrs. L. Block"
+    ]
+   }
+  ],
+  "268517": [
+   {
+    "year": 2000,
+    "ed": "2017-18",
+    "url": "https://www.chinuchoffice.org/media/pdf/997/vFfh9976117.pdf",
+    "score": 1.0,
+    "name_overlap": 0.5,
+    "person": true,
+    "entry": [
+     "Director: Mrs. Deby Rosenfeld",
+     "Rudigerstrasse 10",
+     "Zurich, 8027 Switzerland",
+     "Phone: 41-44-289-7050"
+    ]
+   },
+   {
+    "year": 2000,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Switzerland",
+     "Chabad Gannon Eden",
+     "Rudiger Strasse 10 Zurich, 8027, Switzerland",
+     "Director: Mrs. D. Rosenfeld"
+    ]
+   },
+   {
+    "year": 2000,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Switzerland",
+     "Chabad Gannon Eden",
+     "Edenstrasse , Zurich, 8045 Switzerland",
+     "Director: Mrs. Deby Rosenfeld"
+    ]
+   },
+   {
+    "year": 2000,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Switzerland",
+     "Chabad Gannon Eden",
+     "Edenstrasse , Zurich, 8045 Switzerland",
+     "Director: Mrs. Deby Rosenfeld"
+    ]
+   }
+  ],
+  "118949": [
+   {
+    "year": 1978,
+    "ed": "2017-18",
+    "url": "https://www.chinuchoffice.org/media/pdf/997/vFfh9976117.pdf",
+    "score": 1.0,
+    "name_overlap": 0.5,
+    "person": true,
+    "entry": [
+     "Director: Rabbi Yehuda Refson",
+     "399 Street Lane",
+     "Leeds, LS17 6HQ",
+     "UNITED KINGDOM"
+    ]
+   },
+   {
+    "year": 1978,
+    "ed": "2017-18",
+    "url": "https://www.chinuchoffice.org/media/pdf/997/vFfh9976117.pdf",
+    "score": 1.0,
+    "name_overlap": 0.5,
+    "person": true,
+    "entry": [
+     "Principal: Mrs. E. Refson",
+     "Director: Rabbi Yehuda Refson",
+     "399 Street Lane",
+     "Leeds, LS17 6HQ"
+    ]
+   },
+   {
+    "year": 1998,
+    "ed": "2017-18",
+    "url": "https://www.chinuchoffice.org/media/pdf/997/vFfh9976117.pdf",
+    "score": 1.0,
+    "name_overlap": 0.5,
+    "person": true,
+    "entry": [
+     "Principal:Mrs. Shoshana Angyalfi",
+     "Director: Rabbi Yehuda Refson",
+     "2 Sand Hill Lane",
+     "Leeds, LS17 6AQ"
+    ]
+   },
+   {
+    "year": 1978,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "United Kingdom",
+     "Leeds Menorah School",
+     "399 Street Kane, Leeds LS17 6HQ, UK",
+     "Principal: Mrs. E. Refson"
+    ]
+   },
+   {
+    "year": 1998,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 0.8,
+    "name_overlap": 0.5,
+    "person": true,
+    "entry": [
+     "Leeds Jewish High School for Girls",
+     "2 Sand Hill Lane, Leeds LS17 6AQ, United",
+     "Kingdom",
+     "Principal: Mrs. S. Angyalfi"
+    ]
+   },
+   {
+    "year": 1978,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "United Kingdom",
+     "Leeds Menorah School-Preschool",
+     "Division",
+     "399 Street Lane, Leeds LS17 6HQ, UK"
+    ]
+   },
+   {
+    "year": 1978,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "United Kingdom",
+     "Leeds Menorah School",
+     "399 Street Lane, Leeds LS17 6HQ, UK",
+     "Principal: Mrs. Ethel Refson"
+    ]
+   },
+   {
+    "year": 1978,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "United Kingdom",
+     "Leeds Menorah School",
+     "399 Street Lane, Leeds LS17 6HQ, UK",
+     "Principal: Mrs. Ethel Refson"
+    ]
+   },
+   {
+    "year": 1978,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "United Kingdom",
+     "Leeds Menorah School",
+     "399 Street Lane, Leeds LS17 6HQ, UK",
+     "Principal: Mrs. Ethel Refson"
+    ]
+   }
+  ],
+  "409084": [
+   {
+    "year": 1980,
+    "ed": "2017-18",
+    "url": "https://www.chinuchoffice.org/media/pdf/997/vFfh9976117.pdf",
+    "score": 0.8,
+    "name_overlap": 0.5,
+    "person": true,
+    "entry": [
+     "O.Y.Y. Lubavitch Girls' School",
+     "Principal: Mrs. Sarah Klyne",
+     "460 Bury New Road",
+     "Salford, Manchester M7 4LH"
+    ]
+   },
+   {
+    "year": 1980,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "United Kingdom",
+     "OYY Lubavitch Girls’ School",
+     "460 Bury New Road, Salford, Manchester M7",
+     "4LH, United Kingdom"
+    ]
+   },
+   {
+    "year": 1980,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 0.8,
+    "name_overlap": 0.5,
+    "person": true,
+    "entry": [
+     "O.Y.Y. Lubavitch Girls’ School-Preschool",
+     "Division",
+     "460 Bury New Rd. Salford, Greater",
+     "Manchester"
+    ]
+   },
+   {
+    "year": 1980,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 0.8,
+    "name_overlap": 0.5,
+    "person": true,
+    "entry": [
+     "O.Y.Y. Lubavitch Girls’ School",
+     "Girls, Preschool – High School",
+     "460 Bury New Rd. Salford, Greater",
+     "Manchester"
+    ]
+   },
+   {
+    "year": 1980,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 0.8,
+    "name_overlap": 0.5,
+    "person": true,
+    "entry": [
+     "United Kingdom",
+     "O.Y.Y. Lubavitch Girls’ School",
+     "Girls, Preschool – High School",
+     "460 Bury New Rd. Salford, Greater"
+    ]
+   },
+   {
+    "year": 1980,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 0.8,
+    "name_overlap": 0.5,
+    "person": true,
+    "entry": [
+     "O.Y.Y. Lubavitch Girls’ School",
+     "Girls, Preschool – High School",
+     "460 Bury New Rd. Salford, Greater Manchester",
+     "M7 4LH, United Kingdom"
+    ]
+   },
+   {
+    "year": 1980,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 0.8,
+    "name_overlap": 0.5,
+    "person": true,
+    "entry": [
+     "United Kingdom",
+     "O.Y.Y. Lubavitch Girls’ School",
+     "Girls, Preschool – High School",
+     "460 Bury New Rd. Salford, Greater Manchester"
+    ]
+   }
+  ],
+  "117552": [
+   {
+    "year": 1968,
+    "ed": "2017-18",
+    "url": "https://www.chinuchoffice.org/media/pdf/997/vFfh9976117.pdf",
+    "score": 0.5,
+    "name_overlap": 0,
+    "person": true,
+    "entry": [
+     "Dean: Rabbi Yitzchok Newman",
+     "Principal: Dr. Bryn Harari",
+     "Assistant Principal: Rabbi",
+     "Avremi Popack"
+    ]
+   },
+   {
+    "year": 1969,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 0.5,
+    "name_overlap": 0,
+    "person": true,
+    "entry": [
+     "The Hebrew Academy",
+     "14404 Willow Lane, Huntington Beach, CA",
+     "92647",
+     "Head of School: Rabbi Yitzchok Newman"
+    ]
+   },
+   {
+    "year": 1969,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 0.5,
+    "name_overlap": 0,
+    "person": true,
+    "entry": [
+     "The Hebrew Academy",
+     "14404 Willow Lane, Huntington Beach, CA",
+     "92647",
+     "Head of School: Rabbi Yitzchok Newman"
+    ]
+   },
+   {
+    "year": 1969,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 0.5,
+    "name_overlap": 0,
+    "person": true,
+    "entry": [
+     "The Hebrew Academy",
+     "14404 Willow Lane, Huntington Beach, CA 92647",
+     "Head of School: Rabbi Yitzchok Newman",
+     "E: rabbinewman@hacds.org"
+    ]
+   },
+   {
+    "year": 1969,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 0.5,
+    "name_overlap": 0,
+    "person": true,
+    "entry": [
+     "The Hebrew Academy",
+     "14401 Willow Lane, Huntington Beach, CA 92647",
+     "Head of School: Rabbi Yitzchok Newman",
+     "E: rabbinewman@hacds.org"
+    ]
+   }
+  ],
+  "117629": [
+   {
+    "year": 1967,
+    "ed": "2017-18",
+    "url": "https://www.chinuchoffice.org/media/pdf/997/vFfh9976117.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Shaloh House Hebrew Day",
+     "School",
+     "Director: Rabbi Don Rodkin",
+     "29 Chestnut Hill Avenue"
+    ]
+   }
+  ],
+  "609491": [
+   {
+    "year": 2002,
+    "ed": "2017-18",
+    "url": "https://www.chinuchoffice.org/media/pdf/997/vFfh9976117.pdf",
+    "score": 0.5,
+    "name_overlap": 0.0,
+    "person": true,
+    "entry": [
+     "Principal: Rabbi Avremel & Chani",
+     "Okonov",
+     "60 West End Ave.",
+     "Brooklyn, NY 11235"
+    ]
+   },
+   {
+    "year": 2002,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Mazel Day School",
+     "2901 Brighton 6th St. Brooklyn, NY 11235",
+     "Co-Ed, Pre-Nursery / 2yr – Pre-Kindergarten",
+     "/ 5 Yr"
+    ]
+   },
+   {
+    "year": 2002,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Mazel Day School",
+     "60 West End Ave. Brooklyn, NY 11235",
+     "Co-Ed, Kindergarten – Grade 8",
+     "Directors: Rabbi A. and Mrs. C. Okonov"
+    ]
+   },
+   {
+    "year": 2002,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "Mazel Day School- Preschool",
+     "2901 Brighton 6th St. Brooklyn, NY 11235",
+     "Co-Ed, Preschool",
+     "Directors: Rabbi A. and Mrs. C. Okunov"
+    ]
+   },
+   {
+    "year": 2005,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Mazel Day School",
+     "60 West End Ave. Brooklyn, NY 11235",
+     "Co-Ed, Kindergarten – Grade 8",
+     "Directors: Rabbi A. and Mrs. C. Okonov"
+    ]
+   }
+  ],
+  "2567221": [
+   {
+    "year": 1997,
+    "ed": "2017-18",
+    "url": "https://www.chinuchoffice.org/media/pdf/997/vFfh9976117.pdf",
+    "score": 0.8,
+    "name_overlap": 0.5,
+    "person": true,
+    "entry": [
+     "Exec. Director:",
+     "Rabbi Nochum Sosover",
+     "Principal: Rabbi Meir Wagner",
+     "4375 Chesswood Dr."
+    ]
+   },
+   {
+    "year": 1996,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Yeshivas Lubavitch Toronto",
+     "3055 Bathurst St. Toronto, Ontario M6B 3B7,",
+     "Canada",
+     "Principal: Rabbi L. Zaltzman"
+    ]
+   },
+   {
+    "year": 1996,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Yeshivas Lubavitch Toronto",
+     "3055 Bathurst St. Toronto, Ontario M6B 3B7,",
+     "Canada",
+     "Director: Rabbi Akiva Wagner"
+    ]
+   },
+   {
+    "year": 1996,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Yeshivas Lubavitch Toronto",
+     "3055 Bathurst St. Toronto, Ontario M6B 3B7, Canada",
+     "Director: Rabbi Akiva Wagner",
+     "Judaic Studies Principal: Rabbi Mendy Wagner"
+    ]
+   }
+  ],
+  "117557": [
+   {
+    "year": 1977,
+    "ed": "2017-18",
+    "url": "https://www.chinuchoffice.org/media/pdf/997/vFfh9976117.pdf",
+    "score": 0.83,
+    "name_overlap": 0.33,
+    "person": true,
+    "entry": [
+     "Rosh Yeshiva: Rabbi A. Farkash",
+     "Principal: Rabbi Dovid Thaler",
+     "7215 Waring Avenue",
+     "Los Angeles, CA 90046"
+    ]
+   },
+   {
+    "year": 1977,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Yeshiva Ohr Elchonon Chabad",
+     "7215 Waring Avenue, Los Angeles, CA 90046",
+     "Menahalim: Rabbi A. Farkash and",
+     "Rabbi Dovid Thaler"
+    ]
+   },
+   {
+    "year": 1977,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "California",
+     "Yeshiva Ohr Elchonon Chabad",
+     "7215 Waring Ave. Los Angeles, CA 90046",
+     "Rosh Yeshiva: Rabbi E. Shochet"
+    ]
+   },
+   {
+    "year": 1977,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Yeshiva Ohr Elchonon Chabad",
+     "7215 Waring Avenue, Los Angeles, CA 90046",
+     "Menahel: Rabbi Dovid Thaler",
+     "E: dthaler@yoec.edu"
+    ]
+   },
+   {
+    "year": 1977,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "California",
+     "Yeshiva Ohr Elchonon Chabad",
+     "7215 Waring Ave. Los Angeles, CA 90046",
+     "Rosh Yeshiva: Rabbi E. Shochet"
+    ]
+   },
+   {
+    "year": 1977,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Yeshiva Ohr Elchonon Chabad",
+     "7215 Waring Avenue, Los Angeles, CA 90046",
+     "Menahel: Rabbi Dovid Thaler",
+     "E: dthaler@yoec.edu"
+    ]
+   },
+   {
+    "year": 1977,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "California",
+     "Yeshiva Ohr Elchonon Chabad",
+     "7215 Waring Ave. Los Angeles, CA 90046",
+     "Rosh Yeshiva: Rabbi E. Shochet"
+    ]
+   }
+  ],
+  "821426": [
+   {
+    "year": 2007,
+    "ed": "2017-18",
+    "url": "https://www.chinuchoffice.org/media/pdf/997/vFfh9976117.pdf",
+    "score": 1.17,
+    "name_overlap": 0.67,
+    "person": true,
+    "entry": [
+     "Rosh Yeshiva:",
+     "Rabbi Chaim Janowsky",
+     "Principal: Rabbi Yosef",
+     "Eizecovics"
+    ]
+   },
+   {
+    "year": 2007,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Mesivta of Coral Springs",
+     "3251 NW 101st Ave, Coral Springs, FL 33065",
+     "Dean: Rabbi C. Janowski",
+     "Director: Rabbi M. Denburg"
+    ]
+   },
+   {
+    "year": 2007,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Mesivta of Coral Springs",
+     "3251 NW 101st Ave, Coral Springs, FL 33065",
+     "Dean: Rabbi C. Janowski",
+     "Director: Rabbi M. Denburg"
+    ]
+   }
+  ],
+  "289988": [
+   {
+    "year": 2005,
+    "ed": "2017-18",
+    "url": "https://www.chinuchoffice.org/media/pdf/997/vFfh9976117.pdf",
+    "score": 1.25,
+    "name_overlap": 0.75,
+    "person": true,
+    "entry": [
+     "Rohr Bais Chaya Academy",
+     "Exec. Director: Rabbi Moshe",
+     "Rabin",
+     "Judaic Principal: Mrs. Malki"
+    ]
+   },
+   {
+    "year": 2005,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 1.05,
+    "name_overlap": 0.75,
+    "person": true,
+    "entry": [
+     "Rohr Bais Chaya Academy",
+     "8100 N. University Drive, Tamarac, FL 33321",
+     "Secular Studies Principal: Mrs. T. Rubin",
+     "Judaic Studies Principal: Mrs. M. Janowski"
+    ]
+   },
+   {
+    "year": 2005,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 1.05,
+    "name_overlap": 0.75,
+    "person": true,
+    "entry": [
+     "Rohr Bais Chaya Academy",
+     "8100 N. University Drive, Tamarac, FL 33321",
+     "Director: Rabbi M. Rabin",
+     "Judaic Studies Principal: Mrs. M. Janowski"
+    ]
+   }
+  ],
+  "810230": [
+   {
+    "year": 1959,
+    "ed": "2017-18",
+    "url": "https://www.chinuchoffice.org/media/pdf/997/vFfh9976117.pdf",
+    "score": 0.5,
+    "name_overlap": 0.0,
+    "person": true,
+    "entry": [
+     "Principal: Rabbi Shmuel Lew",
+     "Head Teacher:",
+     "Mrs. Helen Freeman",
+     "Head of Kodesh:"
+    ]
+   }
+  ],
+  "117802": [
+   {
+    "year": 1988,
+    "ed": "2017-18",
+    "url": "https://www.chinuchoffice.org/media/pdf/997/vFfh9976117.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Canada",
+     "Chaya Mushka Seminary",
+     "Dean: Rabbi M. Dahan",
+     "Principal: Mrs. Chanie Brand"
+    ]
+   },
+   {
+    "year": 1988,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "Chaya Mushka Seminary",
+     "5115 Vezina St. Montreal, Quebec H3W 1C2,",
+     "Canada",
+     "Dean: Mrs. C. Brand"
+    ]
+   },
+   {
+    "year": 1988,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Canada",
+     "Chaya Mushka Seminary",
+     "5115 Vezina St. Montreal, Quebec H3W 1C2,",
+     "Canada"
+    ]
+   },
+   {
+    "year": 1988,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Canada",
+     "Chaya Mushka Seminary",
+     "5115 Vezina St. Montreal, Quebec H3W 1C2, Canada",
+     "Principal: Mrs. Adina Ceitlin"
+    ]
+   }
+  ],
+  "117775": [
+   {
+    "year": 1966,
+    "ed": "2017-18",
+    "url": "https://www.chinuchoffice.org/media/pdf/997/vFfh9976117.pdf",
+    "score": 0.7,
+    "name_overlap": 0.2,
+    "person": true,
+    "entry": [
+     "Rosh Yeshiva:Rabbi Binyamin Cohen",
+     "Director: Rabbi Avrohom Procel",
+     "67 Alexandra Street",
+     "East St. Kilda, Victoria 3183"
+    ]
+   },
+   {
+    "year": 1966,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 0.9,
+    "name_overlap": 0.6,
+    "person": true,
+    "entry": [
+     "Australia",
+     "Rabbinical College of Australia",
+     "and New Zealand",
+     "67 Alexandra Street, East St. Kilda, Victoria"
+    ]
+   },
+   {
+    "year": 1966,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 1.1,
+    "name_overlap": 0.6,
+    "person": true,
+    "entry": [
+     "Australia",
+     "Rabbinical College of Australia",
+     "and New Zealand",
+     "67 Alexandra Street, East St. Kilda, Victoria"
+    ]
+   },
+   {
+    "year": 1966,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.1,
+    "name_overlap": 0.6,
+    "person": true,
+    "entry": [
+     "Australia",
+     "Rabbinical College of Australia",
+     "and New Zealand",
+     "67 Alexandra Street, East St. Kilda, Victoria 3183, Australia"
+    ]
+   }
+  ],
+  "867347": [
+   {
+    "year": 2007,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Gan Chabad Preschool and Cheder",
+     "3370 Hopyard Rd. Pleasanton, CA 94588",
+     "Preschool Director: Mrs. F. Resnick",
+     "Cheder Director: Mrs. C. Zeberman"
+    ]
+   },
+   {
+    "year": 2007,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Gan Chabad Preschool",
+     "(On hold for the 2022-23 school year)",
+     "3370 Hopyard Rd. Pleasanton, CA 94588",
+     "Preschool Director: Mrs. Fruma Resnick"
+    ]
+   }
+  ],
+  "120057": [
+   {
+    "year": 1990,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 0.97,
+    "name_overlap": 0.67,
+    "person": true,
+    "entry": [
+     "Gan Chabad Preschool",
+     "1536 South Robertson Blvd. Los Angeles, CA",
+     "90035",
+     "Dean: Mrs. F. Yemini"
+    ]
+   },
+   {
+    "year": 1990,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 1.17,
+    "name_overlap": 0.67,
+    "person": true,
+    "entry": [
+     "Gan Chabad Preschool",
+     "1536 South Robertson Blvd. Los Angeles, CA",
+     "90035",
+     "Dean: Mrs. Fayge Yemini"
+    ]
+   },
+   {
+    "year": 1990,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.17,
+    "name_overlap": 0.67,
+    "person": true,
+    "entry": [
+     "Gan Chabad Preschool",
+     "1536 South Robertson Blvd. Los Angeles, CA 90035",
+     "Dean: Mrs. Fayge Yemini",
+     "P: 310-271-6193 x 112"
+    ]
+   }
+  ],
+  "567226": [
+   {
+    "year": 1999,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 1.17,
+    "name_overlap": 0.67,
+    "person": true,
+    "entry": [
+     "Gan Malibu Early Childhood Center",
+     "22933 Pacific Coast Highway, Malibu, CA",
+     "90265",
+     "Director: Mrs. S. Cunin"
+    ]
+   },
+   {
+    "year": 1999,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Gan Malibu Early Childhood Center",
+     "22933 Pacific Coast Highway, Malibu, CA",
+     "90265",
+     "Infant center: 3-24 months, Preschool: 2-5 yrs"
+    ]
+   }
+  ],
+  "159682": [
+   {
+    "year": 2002,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 1.17,
+    "name_overlap": 0.67,
+    "person": true,
+    "entry": [
+     "Connecticut",
+     "Gan of Greenwich",
+     "75 Mason St. Greenwich CT, 06830",
+     "Director: Mrs. M. Deren"
+    ]
+   },
+   {
+    "year": 2002,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 1.17,
+    "name_overlap": 0.67,
+    "person": true,
+    "entry": [
+     "Connecticut",
+     "Gan of Greenwich",
+     "75 Mason St. Greenwich CT, 06830",
+     "Director: Mrs. Maryashie Deren"
+    ]
+   },
+   {
+    "year": 2002,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.17,
+    "name_overlap": 0.67,
+    "person": true,
+    "entry": [
+     "Connecticut",
+     "Gan of Greenwich",
+     "75 Mason St. Greenwich CT, 06830",
+     "Director: Mrs. Maryashie Deren"
+    ]
+   }
+  ],
+  "542450": [
+   {
+    "year": 2007,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Intown Jewish Preschool",
+     "604 Cooledge Ave. Atlanta, GA 30306",
+     "Directors: Mrs. D. Schusterman and",
+     "Mrs. E. Estrin"
+    ]
+   },
+   {
+    "year": 2007,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Intown Jewish Preschool",
+     "604 Cooledge Ave. Atlanta, GA 30306",
+     "Executive Director: Dena Schusterman",
+     "Director: Sonja Knighton"
+    ]
+   }
+  ],
+  "3467276": [
+   {
+    "year": 2016,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Massachusetts",
+     "Cambridge Preschool of the Arts",
+     "38 Banks Street, Cambridge, MA. 02138",
+     "Director; Mrs. E. Grunblatt"
+    ]
+   },
+   {
+    "year": 2016,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Massachusetts",
+     "Cambridge Preschool of the Arts",
+     "38 Banks Street, Cambridge, MA. 02138",
+     "Director:Mrs. E. Grunblatt"
+    ]
+   },
+   {
+    "year": 2016,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Massachusetts",
+     "Cambridge Preschool of the Arts",
+     "38 Banks Street, Cambridge, MA. 02138",
+     "Head of School: Mrs. Elkie Zarchi"
+    ]
+   }
+  ],
+  "118912": [
+   {
+    "year": 1999,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "New Jersey",
+     "Chabad Early Learning Center",
+     "65 Pawnee Avenue Rockaway, NJ 07866",
+     "15"
+    ]
+   },
+   {
+    "year": 1998,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "New Jersey",
+     "Chabad Early Learning Center",
+     "65 Pawnee Avenue Rockaway, NJ 07866",
+     "Director: Mrs. Flory Heller"
+    ]
+   },
+   {
+    "year": 1998,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "Chabad Early Learning Center",
+     "65 Pawnee Avenue Rockaway, NJ 07866",
+     "Director: Mrs. Flory Heller",
+     "Co-Ed, 6w – Kindergarten"
+    ]
+   }
+  ],
+  "118921": [
+   {
+    "year": 1996,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Gan Israel-Torah Tots",
+     "275 Martling Avenue, Staten Island, NY",
+     "10314",
+     "Director: Mrs. C. Katzman"
+    ]
+   }
+  ],
+  "1439356": [
+   {
+    "year": 1998,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "Gan Yisroel Preschool",
+     "3909 15th Ave. Brooklyn, NY 11218",
+     "Principal: Mrs. S. Ginsburg",
+     "Director: Rabbi A. Ginsburg"
+    ]
+   },
+   {
+    "year": 1991,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "Cheder Gan Yisroel Preschool",
+     "3909 15th Ave. Brooklyn, NY 11218",
+     "Director: Rabbi Ginsburg",
+     "Principal: Mrs. Kiwak"
+    ]
+   },
+   {
+    "year": 2006,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Cheder Gan Yisroel Girls Elementary",
+     "13 Church Ave. Brooklyn, NY 11218",
+     "Director: Rabbi Ginsberg",
+     "Principal Mrs. Adler"
+    ]
+   }
+  ],
+  "6166219": [
+   {
+    "year": 2006,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "Cheder Menachem",
+     "59 Parry St. Luzerne Pennsylvania",
+     "Director: Mrs. S. Majetsky",
+     "Administrator: Rabbi Chanoch Sholler"
+    ]
+   },
+   {
+    "year": 2003,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Pennsylvania",
+     "Cheder Chabad of Philadelphia",
+     "276 S. Bryn Mawr Ave. Bryn Mawr, PA.",
+     "19010"
+    ]
+   },
+   {
+    "year": 2003,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Pennsylvania",
+     "Cheder Chabad of Philadelphia",
+     "276 S. Bryn Mawr Ave. Bryn Mawr, PA.",
+     "19010"
+    ]
+   },
+   {
+    "year": 2003,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Pennsylvania",
+     "Cheder Chabad of Philadelphia- Preschool",
+     "276 S. Bryn Mawr Ave. Bryn Mawr, PA. 19010",
+     "Unconfirmed new location for ’24-’25 year, be in touch for more info"
+    ]
+   },
+   {
+    "year": 2006,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "Cheder Menachem-Preschool",
+     "80 N. Washington St. Wilkes Barre PA 18701",
+     "Preschool Director: Mrs. Chaya Raices",
+     "Mrs. Fraidy Raices"
+    ]
+   }
+  ],
+  "119650": [
+   {
+    "year": 1984,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Oregon",
+     "Maimonides Jewish Day School –",
+     "The Gan Preschool",
+     "6612 SW Capitol HWY, Portland, OR 97239"
+    ]
+   },
+   {
+    "year": 2003,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Oregon",
+     "Maimonides Jewish Day School",
+     "4635 NE 9th Ave Portland, OR 97211",
+     "Director: Morah Devora Wilhelm"
+    ]
+   }
+  ],
+  "384002": [
+   {
+    "year": 2006,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Tennessee",
+     "The Stanford Eisenberg Knoxville Jewish",
+     "Day School",
+     "1308 Wallace Rd. Knoxville TN, 37919"
+    ]
+   },
+   {
+    "year": 2006,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Tennessee",
+     "The Stanford Eisenberg Knoxville Jewish",
+     "Day School",
+     "1529 Downtown West Blvd. Knoxville, TN"
+    ]
+   },
+   {
+    "year": 2006,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Tennessee",
+     "The Stanford Eisenberg Knoxville Jewish",
+     "Day School",
+     "1308 Wallace Rd. Knoxville TN, 37919"
+    ]
+   },
+   {
+    "year": 2006,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Tennessee",
+     "The Stanford Eisenberg Knoxville Jewish",
+     "Day School",
+     "1308 Wallace Rd. Knoxville TN, 37919"
+    ]
+   },
+   {
+    "year": 2006,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Stanford Eisenberg Knoxville Jewish Day School",
+     "8042 Gleason Drive. Knoxville TN, 37919",
+     "Director: Mrs. Miriam Esther Wilhelm",
+     "P: 865-560-9922"
+    ]
+   },
+   {
+    "year": 2006,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Tennessee",
+     "The Stanford Eisenberg Knoxville Jewish Day School",
+     "8042 Gleason Dr. Knoxville, TN 37919",
+     "Director: Mrs. M. Wilhelm"
+    ]
+   }
+  ],
+  "213104": [
+   {
+    "year": 1998,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Mequon Jewish Preschool",
+     "11112 N. Crown Court, Mequon WI, 53092",
+     "Director: Mrs. R. Spalter",
+     "P: 262-242-5437"
+    ]
+   },
+   {
+    "year": 1969,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Mequon Jewish Preschool",
+     "11112 N. Crown Court, Mequon WI, 53092",
+     "Director: Mrs. Rivkie Spalter",
+     "P: 262-242-5437"
+    ]
+   },
+   {
+    "year": 1969,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Mequon Jewish Preschool",
+     "11112 N. Crown Court, Mequon WI, 53092",
+     "Director: Mrs. Rivkie Spalter",
+     "P: 262-242-5437"
+    ]
+   }
+  ],
+  "357790": [
+   {
+    "year": 1988,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Bais Chaya Mushka School",
+     "9051 West Pico Blvd., Los Angeles CA. 90035",
+     "Dean: Rabbi Mendel Greenbaum",
+     "Hebrew Prncipal: Mrs. Rochie Charytan"
+    ]
+   },
+   {
+    "year": 1988,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Bais Chaya Mushka School",
+     "9051 West Pico Blvd., Los Angeles CA. 90035",
+     "Girls, Kindergarten – Grade 8",
+     "Dean: Rabbi Mendel Greenbaum"
+    ]
+   }
+  ],
+  "347109": [
+   {
+    "year": 1993,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Cheder Menachem",
+     "1606 S. La Cienega Blvd. Los Angeles, CA",
+     "90035",
+     "Director: Rabbi Menachem Greenbaum"
+    ]
+   },
+   {
+    "year": 2007,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Cheder Menachem",
+     "1606 S. La Cienega Blvd. Los Angeles, CA 90035",
+     "Dean: Rabbi Menachem Greenbaum",
+     "E: rmg@chedermla.com"
+    ]
+   }
+  ],
+  "3209374": [
+   {
+    "year": 1994,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 1.07,
+    "name_overlap": 0.57,
+    "person": true,
+    "entry": [
+     "Bais Chaya Mushka Girls’ School",
+     "417 Oak Dr. P.O. Box 1025, Postville IA,",
+     "52162",
+     "Director: Mrs. Rashi Raices"
+    ]
+   },
+   {
+    "year": 1994,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 1.07,
+    "name_overlap": 0.57,
+    "person": true,
+    "entry": [
+     "Iowa",
+     "Bais Chaya Mushka Preschool",
+     "417 Oak Dr. P.O. Box 1025, Postville IA,",
+     "52162"
+    ]
+   },
+   {
+    "year": 1994,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 0.93,
+    "name_overlap": 0.43,
+    "person": true,
+    "entry": [
+     "Iowa",
+     "Bais Chaya Mushka Girls’ School",
+     "417 Oak Dr. P.O. Box 1025, Postville IA,",
+     "52162"
+    ]
+   },
+   {
+    "year": 1994,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.07,
+    "name_overlap": 0.57,
+    "person": true,
+    "entry": [
+     "Iowa",
+     "Bais Chaya Mushka Preschool",
+     "417 Oak Dr. P.O. Box 1025, Postville IA, 52162",
+     "Director: Mrs. Rashi Raices"
+    ]
+   },
+   {
+    "year": 1994,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 0.93,
+    "name_overlap": 0.43,
+    "person": true,
+    "entry": [
+     "Iowa",
+     "Bais Chaya Mushka Girls’ School",
+     "417 Oak Dr. P.O. Box 1025, Postville IA, 52162",
+     "Director: Mrs. Rashi Raices"
+    ]
+   }
+  ],
+  "119753": [
+   {
+    "year": 1997,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Kentucky",
+     "Gan Torah of Louisville, Louisville Jewish",
+     "Day School",
+     "1110 Dupont Circle, Louisville KY. 40207"
+    ]
+   },
+   {
+    "year": 1997,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Kentucky",
+     "Gan Torah of Louisville",
+     "1110 Dupont Circle, Louisville KY. 40207",
+     "Director: Mrs. Golda Litvin"
+    ]
+   },
+   {
+    "year": 1997,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Kentucky",
+     "Gan Torah of Louisville",
+     "1110 Dupont Circle, Louisville KY. 40207",
+     "Director: Mrs. Golda Litvin"
+    ]
+   }
+  ],
+  "756922": [
+   {
+    "year": 1999,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "Cheder Chabad of Monsey- Girls",
+     "25 South Monsey Road Airmont, NY 10952",
+     "Director: Mrs. C. Rosenbluh",
+     "P: 845-356-1213 x 106"
+    ]
+   },
+   {
+    "year": 1999,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "Cheder Chabad of Monsey- Girls",
+     "25 South Monsey Road Airmont, NY 10952",
+     "Judaic Studies Principal: Mrs. Chaya Rosenbluh ext. 1101",
+     "E: crosenbluh@chedermonsey.org"
+    ]
+   }
+  ],
+  "403344": [
+   {
+    "year": 1998,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Shluchim Online School",
+     "816 Eastern Parkway, Brooklyn, NY 11213",
+     "Director: Mrs. Rosenfeld",
+     "Co-Ed"
+    ]
+   },
+   {
+    "year": 1998,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "411 John James Audubon Parkway, Amherst,",
+     "NY 14228",
+     "Principal: Rabbi Shmuel Shanowitz",
+     "Co-Ed"
+    ]
+   },
+   {
+    "year": 1998,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "Silverstein Hebrew Academy",
+     "117 Cuttermill Rd., Great Neck, NY 11021",
+     "Early Childhood Director: Mrs. Sarah Kravitsky",
+     "Early Childhood Assitant Director: Mrs. Tzivi Baumgarten"
+    ]
+   },
+   {
+    "year": 1998,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Ohr Temimim School",
+     "411 John James Audubon Parkway, Amherst, NY 14228",
+     "Principal: Rabbi Shmuel Shanowitz",
+     "Co-Ed through grade 3"
+    ]
+   }
+  ],
+  "316577": [
+   {
+    "year": 1996,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Wisconsin",
+     "Bader Hillel Academy",
+     "6401 North S. Monica Blvd. Milwaukee, WI",
+     "53217"
+    ]
+   },
+   {
+    "year": 1996,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Wisconsin",
+     "Bader Hillel Academy",
+     "6401 North S. Monica Blvd. Milwaukee, WI",
+     "53217"
+    ]
+   },
+   {
+    "year": 1996,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Wisconsin",
+     "Bader Hillel Academy",
+     "6401 North S. Monica Blvd. Milwaukee, WI 53217",
+     "Principal: Rabbi Sholom Ber Munitz"
+    ]
+   }
+  ],
+  "615248": [
+   {
+    "year": 1996,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Ganeinu Long Day Care and Preschool",
+     "97 Killeaton Street, St. Ives, NSW 2075",
+     "Director: Mrs. F. Schapiro",
+     "P: 61-02-9440-0853"
+    ]
+   },
+   {
+    "year": 1996,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Ganeinu Long Day Care and Preschool",
+     "27 College Crescent, St Ives NSQ 2075",
+     "Director: Mrs. Fruma Schapiro",
+     "P: 61-02-9440-0853"
+    ]
+   },
+   {
+    "year": 1996,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Ganeinu Long Day Care and Preschool",
+     "27 College Crescent, St Ives NSQ 2075",
+     "Director: Mrs. Fruma Schapiro",
+     "P: 61-02-9440-0853"
+    ]
+   }
+  ],
+  "118649": [
+   {
+    "year": 1997,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Bais Chaya Mushka",
+     "4375 Chesswood Dr. Toronto,",
+     "ON M3J-2C2, Canada",
+     "Director: Rabbi N. Sosover"
+    ]
+   },
+   {
+    "year": 1997,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Ontario",
+     "Bais Chaya Mushka",
+     "4375 Chesswood Dr. Toronto, Ontario M3J",
+     "2C2, Canada"
+    ]
+   },
+   {
+    "year": 1997,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Ontario",
+     "Bais Chaya Mushka",
+     "4375 Chesswood Dr. Toronto, ON M3J-2C2,",
+     "Canada"
+    ]
+   },
+   {
+    "year": 1997,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Ontario",
+     "Bais Chaya Mushka",
+     "4375 Chesswood Dr. Toronto, ON M3J-2C2, Canada",
+     "Kindergarden-grade 8"
+    ]
+   }
+  ],
+  "831117": [
+   {
+    "year": 1977,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "CPE Yeshiva Levi Yitzchak",
+     "5000 Plamondon, Montreal, Quebec",
+     "H3W IE8, Canada",
+     "Principal: Mrs. R. Silverstein"
+    ]
+   },
+   {
+    "year": 1977,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "CPE Yeshiva Levi Yitzchak",
+     "5000 Plamondon, Montreal, Quebec H3W",
+     "IE8, Canada",
+     "Principal: Aviva Golowinski"
+    ]
+   },
+   {
+    "year": 1977,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "CPE Yeshiva Levi Yitzchak",
+     "5000 Plamondon, Montreal, Quebec",
+     "H3W IE8, Canada",
+     "Principal: Aviva Golowinski"
+    ]
+   }
+  ],
+  "117955": [
+   {
+    "year": 1980,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Torah Academy",
+     "Preschool, Primary, Elementary,",
+     "and High School",
+     "57 Oaklands Road, Orchards,"
+    ]
+   },
+   {
+    "year": 1975,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Torah Academy Primary",
+     "59 Oaklands Rd. Orchards, Johannesburg",
+     "2192, South Africa",
+     "Principal: Rabbi M. Hadar"
+    ]
+   },
+   {
+    "year": 1975,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Torah Academy Boys’ High",
+     "59 Oaklands Rd. Orchards, Johannesburg",
+     "2192, South Africa",
+     "Principal: Rabbi Y. Chaikin"
+    ]
+   },
+   {
+    "year": 1975,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "Torah Academy Girls’ High",
+     "59 Oaklands Rd. Orchards, Johannesburg",
+     "2192, South Africa",
+     "Principal: Mrs. R. Sarchi"
+    ]
+   },
+   {
+    "year": 1975,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Torah Academy Nursery",
+     "57 Oaklands Rd. Orchards, Johannesburg",
+     "2192, South Africa",
+     "Managing Director: Yossi Liberow"
+    ]
+   },
+   {
+    "year": 1975,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "South Africa",
+     "Torah Academy Primary",
+     "57 Oaklands Rd. Orchards, Johannesburg",
+     "2192, South Africa"
+    ]
+   },
+   {
+    "year": 1975,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Torah Academy High School",
+     "57 Oaklands Rd. Orchards, Johannesburg",
+     "2192, South Africa",
+     "Separate Boys and Girls"
+    ]
+   },
+   {
+    "year": 1975,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Torah Academy Nursery",
+     "57 Oaklands Rd. Orchards, Johannesburg 2192, South Africa",
+     "Managing Director: Yossi Liberow",
+     "Dean: Rabbi Dovid Hazdan"
+    ]
+   },
+   {
+    "year": 1975,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "South Africa",
+     "Torah Academy Primary",
+     "57 Oaklands Rd. Orchards, Johannesburg 2192, South Africa",
+     "Managing Director: Yossi Liberow"
+    ]
+   },
+   {
+    "year": 1975,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Israel",
+     "Yeshivas Bais Menachem Mendel",
+     "R’chov Hagdud Hashlishi 5, Tzfat 13410, Israel",
+     "Dean: Rabbi Chaim Kaplan"
+    ]
+   }
+  ],
+  "262675": [
+   {
+    "year": 1942,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "Yeshiva Tomchei Temimim- Rabbinical",
+     "College of Canada",
+     "6405 Westbury Ave. Montreal, Quebec H3W",
+     "2X5, Canada"
+    ]
+   },
+   {
+    "year": 1942,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Yeshiva Tomchei Temimim- Rabbinical",
+     "College of Canada",
+     "6405 Westbury Ave. Montreal, Quebec H3W",
+     "2X5, Canada"
+    ]
+   },
+   {
+    "year": 1942,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Canada",
+     "Rabbinical College of Quebec- Tomchei",
+     "Tmimim Lubavitch Bais Medrash",
+     "6355 Westbury Ave. Montreal, Quebec H3W"
+    ]
+   },
+   {
+    "year": 1942,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Yeshiva Tomchei Temimim- Rabbinical College of Canada",
+     "6405 Westbury Ave. Montreal, Quebec H3W 2X5, Canada",
+     "Principal: Rabbi M. Wenger",
+     "P: 514-735-2201"
+    ]
+   },
+   {
+    "year": 1942,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Canada",
+     "Rabbinical College of Quebec- Tomchei Tmimim Lubavitch Bais Medrash",
+     "6355 Westbury Ave. Montreal, Quebec H3W 1G7, Canada",
+     "Executive Director: Rabbi C. Langsam"
+    ]
+   }
+  ],
+  "118956": [
+   {
+    "year": 1971,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "Lubavitch Junior Boys School",
+     "133-135 Clapton Common London, E5 9AE,",
+     "United Kingdom",
+     "Director: Rabbi Karasik"
+    ]
+   },
+   {
+    "year": 1971,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "Lubavitch Junior Boys Primary School",
+     "135 Clapton Common London, E5 9AE,",
+     "United Kingdom",
+     "Head of School: Rabbi Y. Kohn"
+    ]
+   },
+   {
+    "year": 1971,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "Lubavitch Junior Boys Primary School",
+     "135 Clapton Common London, E5 9AE, United Kingdom",
+     "Head of School: Rabbi Y. Kohn",
+     "P: (44)-020-8800-1044"
+    ]
+   }
+  ],
+  "extra-us-north-miami-beach-bais-moshiach": [
+   {
+    "year": 1968,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 0.8,
+    "name_overlap": 0.8,
+    "person": false,
+    "entry": [
+     "Bais Chana High School",
+     "1525 NW 167th St. Suite 115 North Miami",
+     "Beach, FL 33169",
+     "Secular Studies Principal: Mrs. A. Capurso"
+    ]
+   }
+  ],
+  "118214": [
+   {
+    "year": 1996,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 1.1,
+    "name_overlap": 0.8,
+    "person": true,
+    "entry": [
+     "Yeshivas Ohr Eliyahu",
+     "2756 West Morse Ave. Chicago, IL 60645",
+     "Dean: Rabbi b. Hertz",
+     "Rosh Yeshiva: Rabbi E. Silberberg"
+    ]
+   },
+   {
+    "year": 1996,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Yeshivas Ohr Eliyahu-Lubavitch Mesivta of Chicago",
+     "2756 West Morse Ave. Chicago, IL 60645",
+     "Dean: Rabbi Moshe B. Perlstein",
+     "Rosh Yeshiva: Rabbi Sholom B. Halberstam"
+    ]
+   }
+  ],
+  "3209388": [
+   {
+    "year": 1997,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 0.8,
+    "name_overlap": 0.5,
+    "person": true,
+    "entry": [
+     "Iowa",
+     "Bais Shalom",
+     "331 W. Tilden St. Postville, IA 52162",
+     "Director: Rabbi Benshimon"
+    ]
+   },
+   {
+    "year": 1997,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 1.05,
+    "name_overlap": 0.75,
+    "person": true,
+    "entry": [
+     "Bais Shalom- Mesivta of Postville",
+     "331 W. Tilden St. Postville, IA 52162",
+     "Director: Rabbi Benshimon",
+     "Mashpia: Rabbi Levin"
+    ]
+   },
+   {
+    "year": 1997,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.05,
+    "name_overlap": 0.75,
+    "person": true,
+    "entry": [
+     "Iowa",
+     "Bais Shalom- Mesivta of Postville",
+     "331 W. Tilden St. Postville, IA 52162",
+     "Director: Rabbi Benshimon"
+    ]
+   }
+  ],
+  "119060": [
+   {
+    "year": 1993,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Maimonides Bnos Chaya High School",
+     "404 Partridge St. Albany, NY 12208",
+     "Principal: Mrs. L. Rubin",
+     "P: 518-495-0779"
+    ]
+   },
+   {
+    "year": 1980,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Maimonides Hebrew Day SchoolPreschool",
+     "404 Partridge St. Albany, NY 12208",
+     "Director: Mrs. Rochel Rubin",
+     "P: 518-453-9363"
+    ]
+   },
+   {
+    "year": 1980,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Maimonides Hebrew Day School",
+     "404 Partridge St. Albany, NY 12208",
+     "Dean: Rabbi Y. Rubin",
+     "Director: Mrs. Rochel Rubin"
+    ]
+   },
+   {
+    "year": 1993,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Maimonides Bnos Chaya High School",
+     "404 Partridge St. Albany, NY 12208",
+     "Principal: Mrs. L. Rubin",
+     "P: 518-495-0779"
+    ]
+   },
+   {
+    "year": 1980,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Maimonides Hebrew Day School-Preschool",
+     "404 Partridge St. Albany, NY 12208",
+     "Director: Mrs. Rochel Rubin",
+     "P: 518-453-9363"
+    ]
+   },
+   {
+    "year": 1980,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Maimonides Hebrew Day School",
+     "404 Partridge St. Albany, NY 12208",
+     "Dean: Rabbi Y. Rubin",
+     "Director: Mrs. Rochel Rubin"
+    ]
+   },
+   {
+    "year": 1993,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "60-05 Woodhaven Blvd. Elmhurst, NY 11373",
+     "Director: Rabbi Z. Zvulonov ext. 208",
+     "Principal: Mrs. Aminov ext 226",
+     "P: 718-426-9369 ext 614"
+    ]
+   }
+  ],
+  "120254": [
+   {
+    "year": 2002,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Yeshiva Mesivta Menachem",
+     "49 Jackson Ave. Hastings-On-Hudson, NY",
+     "10706",
+     "Director: Rabbi Z. Heller"
+    ]
+   },
+   {
+    "year": 2002,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Yeshiva Mesivta Menachem- Westchester",
+     "49 Jackson Ave. Hastings-On-Hudson, NY",
+     "10706",
+     "Director: Rabbi Z. Heller"
+    ]
+   },
+   {
+    "year": 2002,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Yeshiva Mesivta Menachem- Westchester",
+     "49 Jackson Ave. Hastings-On-Hudson, NY 10706",
+     "Director: Rabbi Z. Heller",
+     "Mashgiach: Rabbi S. Reinitz"
+    ]
+   }
+  ],
+  "1678406": [
+   {
+    "year": 1942,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 0.75,
+    "name_overlap": 0.75,
+    "person": false,
+    "entry": [
+     "Yeshiva Tomchei Tmimim",
+     "885 Eastern Parkway, Brooklyn, NY 11213",
+     "Principal: Rabbi M. Minsky",
+     "P: 718-735-6607"
+    ]
+   },
+   {
+    "year": 1942,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 0.75,
+    "name_overlap": 0.75,
+    "person": false,
+    "entry": [
+     "Yeshivas Tomchei Tmimim Lubavitch",
+     "Chovevei Torah",
+     "885 Eastern Parkway, Brooklyn, NY 11213",
+     "Principal: Rabbi M. Blau"
+    ]
+   },
+   {
+    "year": 1940,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "New York",
+     "Central Yeshiva Tomchei Tmimim",
+     "Lubavitch",
+     "770 Eastern Parkway, Brooklyn, NY 11213"
+    ]
+   },
+   {
+    "year": 1942,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 0.75,
+    "name_overlap": 0.75,
+    "person": false,
+    "entry": [
+     "Yeshiva Tomchei Tmimim",
+     "885 Eastern Parkway, Brooklyn, NY 11213",
+     "Principal: Rabbi M. Minsky",
+     "P: 718-735-6607"
+    ]
+   },
+   {
+    "year": 1942,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 0.75,
+    "name_overlap": 0.75,
+    "person": false,
+    "entry": [
+     "Yeshivas Tomchei Tmimim Lubavitch",
+     "Chovevei Torah",
+     "885 Eastern Parkway, Brooklyn, NY 11213",
+     "Principal and Director: Rabbi Mendel Blau"
+    ]
+   },
+   {
+    "year": 1940,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "New York",
+     "Central Yeshiva Tomchei Tmimim",
+     "Lubavitch",
+     "770 Eastern Parkway, Brooklyn, NY 11213"
+    ]
+   },
+   {
+    "year": 1942,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 0.75,
+    "name_overlap": 0.75,
+    "person": false,
+    "entry": [
+     "Yeshiva Tomchei Tmimim",
+     "885 Eastern Parkway, Brooklyn, NY 11213",
+     "Principal: Rabbi Shlomo Sternberg",
+     "P: 718-735-6607"
+    ]
+   },
+   {
+    "year": 1940,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "New York",
+     "Central Yeshiva Tomchei Tmimim Lubavitch",
+     "770 Eastern Parkway, Brooklyn, NY 11213",
+     "Executive Director: Rabbi Moshe Gluckowsky"
+    ]
+   },
+   {
+    "year": 1942,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 0.75,
+    "name_overlap": 0.75,
+    "person": false,
+    "entry": [
+     "Yeshivas Tomchei Tmimim Lubavitch Chovevei Torah",
+     "885 Eastern Parkway, Brooklyn, NY 11213",
+     "Principal and Director: Rabbi Mendel Blau",
+     "Rosh Yeshiva: Rabbi Zushe Winner"
+    ]
+   }
+  ],
+  "2236192": [
+   {
+    "year": 2013,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Bader Hillel High- Boys",
+     "6789 N. Green Bay Ave. Glendale, WI 53209",
+     "Principal: Rabbi C. Friedman",
+     "Director: Rabbi Y. Bassman"
+    ]
+   },
+   {
+    "year": 2013,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Bader Hillel High- Girls",
+     "6789 N. Green Bay Ave. Glendale, WI 53209",
+     "Principal: Mrs. I. Bassman",
+     "Rabbi C. Friedman"
+    ]
+   },
+   {
+    "year": 2013,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Wisconsin",
+     "Bader Hillel High- Boys",
+     "6789 N. Green Bay Ave. Glendale, WI 53209",
+     "Boys, Grades 9 – 12"
+    ]
+   },
+   {
+    "year": 2013,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Bader Hillel High- Girls",
+     "6789 N. Green Bay Ave. Glendale, WI 53209",
+     "Girls, Grades 9-12",
+     "Director: Rabbi Yossi Bassman"
+    ]
+   }
+  ],
+  "3108509": [
+   {
+    "year": 2015,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Mesivta Ohr Temimim Lubavitch",
+     "78 Theodore Place, Thornhill, Ontario L4J8E4, Canada",
+     "Principal: Rabbi E. Posner",
+     "Dean: Rabbi B. Zaltzman"
+    ]
+   },
+   {
+    "year": 2015,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Ohr Temimim-The Thornhill Mesivta",
+     "78 Theodore Place, Thornhill, Ontario L4J8E4, Canada",
+     "Dean: Rabbi Baruch Zaltzman",
+     "Principal: Rabbi Eliezer Posner"
+    ]
+   },
+   {
+    "year": 2015,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Ohr Temimim-The Thornhill Mesivta",
+     "78 Theodore Place, Thornhill, Ontario L4J-8E4, Canada",
+     "Dean: Rabbi Baruch Zaltzman",
+     "Principal: Rabbi Eliezer Posner"
+    ]
+   }
+  ],
+  "1215189": [
+   {
+    "year": 2003,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 0.9,
+    "name_overlap": 0.6,
+    "person": true,
+    "entry": [
+     "Yeshiva Or Menachem",
+     "23 doble Rang, Napierville, Quebec J0J 1L0,",
+     "Canada",
+     "Principal: Rabbi Dahan"
+    ]
+   },
+   {
+    "year": 2003,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 0.9,
+    "name_overlap": 0.6,
+    "person": true,
+    "entry": [
+     "Yeshiva Or Menachem",
+     "23 doble Rang, Napierville, Quebec J0J 1L0,",
+     "Canada",
+     "Principal: Rabbi M. Dahan"
+    ]
+   },
+   {
+    "year": 2003,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 0.9,
+    "name_overlap": 0.6,
+    "person": true,
+    "entry": [
+     "Mesivta Kerem Menachem",
+     "6253 Westbury Ave. Montreal, Quebec H3W 2X4, Canada",
+     "Principal: Rabbi C. Zirkind",
+     "Director: Rabbi G. Zirkind"
+    ]
+   }
+  ],
+  "118265": [
+   {
+    "year": 2002,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Chaya Aydel Seminary",
+     "1295 East Hallandale Beach Blvd. Hallandale",
+     "Beach, Fl 33009",
+     "Principals: Rabbi Y. Lebovics"
+    ]
+   },
+   {
+    "year": 2002,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Florida",
+     "Chaya Aydel Seminary",
+     "1295 East Hallandale Beach Blvd. Hallandale Beach, Fl 33009",
+     "Principals: Rabbi Y. Lebovics"
+    ]
+   }
+  ],
+  "1422814": [
+   {
+    "year": 2006,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "Italy",
+     "Beis Chana Seminary",
+     "Via Carlo Poerio 35, Milan, Italy 20129",
+     "Principal: Mrs. Garelik"
+    ]
+   },
+   {
+    "year": 2006,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Italy",
+     "Beis Chana Seminary",
+     "Via Privata Nicolo Alunno",
+     "23/25, Milan, 20147 Italy"
+    ]
+   },
+   {
+    "year": 2006,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Italy",
+     "Beis Chana Seminary",
+     "Via Privata Nicolo Alunno 23/25, Milan, 20147 Italy",
+     "Director: Mrs. Freidel Wilschansky"
+    ]
+   }
+  ],
+  "325787": [
+   {
+    "year": 2005,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Maryland",
+     "Yeshivas Lubavitch Baltimore",
+     "6702 Parks Heights Ave. Baltimore, MD",
+     "21215"
+    ]
+   },
+   {
+    "year": 2005,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Maryland",
+     "Yeshivas Lubavitch Baltimore",
+     "6702 Parks Heights Ave. Baltimore, MD",
+     "21215"
+    ]
+   },
+   {
+    "year": 2005,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Maryland",
+     "Yeshivas Lubavitch Baltimore",
+     "6702 Parks Heights Ave. Baltimore, MD 21215",
+     "Dean: Rabbi L. Nejar"
+    ]
+   }
+  ],
+  "117825": [
+   {
+    "year": 1982,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "United Kingdom",
+     "Yeshiva Gedolah Lubavitch",
+     "3-5 Kingsley Way, London N2 0EH, United",
+     "Kingdom"
+    ]
+   },
+   {
+    "year": 1982,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "United Kingdom",
+     "Yeshiva Gedolah Lubavitch",
+     "3-5 Kingsley Way, London N2 0EH, United",
+     "Kingdom"
+    ]
+   },
+   {
+    "year": 1982,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "United Kingdom",
+     "Yeshiva Gedolah Lubavitch",
+     "3-5 Kingsley Way, London N2 0EH, United Kingdom",
+     "Rosh Yeshiva: Rabbi Mendel Gordon"
+    ]
+   }
+  ],
+  "6523623": [
+   {
+    "year": 1982,
+    "ed": "2019-20",
+    "url": "https://www.chinuchoffice.org/media/pdf/1114/WRqC11144199.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Yeshivas Lubavitch Manchester",
+     "62 Singleton Rd. Salford, Lancashire M7 4LU,",
+     "United Kingdom",
+     "Rosh Yeshiva: Rabbi Y. Cohen"
+    ]
+   }
+  ],
+  "482760": [
+   {
+    "year": 2010,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 0.5,
+    "name_overlap": 0,
+    "person": true,
+    "entry": [
+     "Lone Tree Location: 9950 Lone Tree",
+     "Parkway, Lone Tree, CO 80124",
+     "Greenwood Village Location: 6100 E.",
+     "Belleview Ave. Greenwood Village, CO 80111"
+    ]
+   }
+  ],
+  "119854": [
+   {
+    "year": 2003,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Torah Academy Preschool",
+     "7350 Lake Andrew Dr. Melbourne, FL 32940",
+     "Director: Mrs. S. Konikov",
+     "Co-Ed, toddler-pre-k"
+    ]
+   },
+   {
+    "year": 2003,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "The Shul's Child Enrichment Center",
+     "9540 Collins Ave. Surfside FL 33154",
+     "Executive Director: Mrs. C. Lipskar",
+     "Director: Mrs. C. Goldstein"
+    ]
+   }
+  ],
+  "117628": [
+   {
+    "year": 1946,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "Lubavitcher Yeshiva Academy",
+     "1148 Converse St. Longmeadow MA, 01106",
+     "Preschool Director: Mrs. L Luzhansky",
+     "Co-Ed, 15m – Kindergarten"
+    ]
+   },
+   {
+    "year": 1946,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Massachusetts",
+     "Lubavitcher Yeshiva Academy",
+     "1148 Converse St. Longmeadow MA, 01106",
+     "Principal/Director: Rabbi Noach Kosofsky"
+    ]
+   },
+   {
+    "year": 1946,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "Lubavitcher Yeshiva Academy",
+     "1148 Converse St. Longmeadow MA, 01106",
+     "Preschool Director: Mrs. L Luzhansky",
+     "Co-Ed, 15m – Kindergarten"
+    ]
+   },
+   {
+    "year": 1946,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Massachusetts",
+     "Lubavitcher Yeshiva Academy",
+     "1148 Converse St. Longmeadow MA, 01106",
+     "Principal/Director: Rabbi Noach Kosofsky"
+    ]
+   }
+  ],
+  "117640": [
+   {
+    "year": 1965,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "Michigan",
+     "Cheder Oholei Yosef Yitzchok LubavitchPreschool",
+     "25401 Coolidge Highway, Oak Park, MI",
+     "48237"
+    ]
+   },
+   {
+    "year": 1965,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "Michigan",
+     "Cheder Oholei Yosef Yitzcaok Lubavitch-Preschool",
+     "25401 Coolidge Highway, Oak Park, MI 48237",
+     "Director: Mrs. Chana Stein"
+    ]
+   }
+  ],
+  "118398": [
+   {
+    "year": 1974,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 0.75,
+    "name_overlap": 0.25,
+    "person": true,
+    "entry": [
+     "Seattle Jewish Montessori",
+     "620 20th Ave. Seattle, WA 98144",
+     "Head of School: Mrs. Chaya Elishevitz",
+     "6 weeks-5 yrs"
+    ]
+   },
+   {
+    "year": 1974,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 0.75,
+    "name_overlap": 0.25,
+    "person": true,
+    "entry": [
+     "Washington",
+     "The Gan-Gerrett Jewish Preschool",
+     "9604 NE 126th Ave. Vancouver WA, 98682",
+     "Ages 2-5"
+    ]
+   }
+  ],
+  "119683": [
+   {
+    "year": 1975,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Jewish Beginnings Lubavitch Preschool",
+     "6401 N. Santa Monica Blvd. Milwaukee WI,",
+     "53217",
+     "Director: Mrs. Devorkie Shmotkin"
+    ]
+   },
+   {
+    "year": 1975,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Jewish Beginnings Lubavitch Preschool",
+     "6401 N. Santa Monica Blvd. Milwaukee WI, 53217",
+     "Director: Mrs. Devorkie Shmotkin",
+     "P: 414-962-2444"
+    ]
+   }
+  ],
+  "117778": [
+   {
+    "year": 2009,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 0.5,
+    "name_overlap": 0.0,
+    "person": true,
+    "entry": [
+     "Gan Gabi & Rivki Early Learning Center",
+     "13-17 Cecil Street, Bentleigh East, 3165",
+     "Australia",
+     "Director: Draiza and Yitzi Engel"
+    ]
+   },
+   {
+    "year": 2009,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 0.5,
+    "name_overlap": 0.0,
+    "person": true,
+    "entry": [
+     "Gan Gabi & Rivki Early Learning Center",
+     "13-17 Cecil Street, Bentleigh East, 3165 Australia",
+     "Director: Draiza and Yitzi Engel",
+     "P: 61-3-9570-6707"
+    ]
+   }
+  ],
+  "118938": [
+   {
+    "year": 1995,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "JRCC Preschool and Daycare",
+     "5987 Bathhurst St Unit 3 , Toronto, Ontario",
+     "M2R 1Y9, Canada",
+     "Ages 1.5y-6y"
+    ]
+   },
+   {
+    "year": 1995,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "JRCC Preschool and Daycare",
+     "5987 Bathhurst St Unit 3 , Toronto, Ontario M2R 1Y9, Canada",
+     "1.5y-6y",
+     "Director: Mrs. Esther Neft"
+    ]
+   }
+  ],
+  "7184219": [
+   {
+    "year": 2007,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 0.83,
+    "name_overlap": 0.33,
+    "person": true,
+    "entry": [
+     "Gan Chabad Cheder",
+     "3370 Hopyard Rd. Pleasanton, CA 94588",
+     "Dean: Rabbi Raleigh Resnick",
+     "Principal: Mrs. Chavie Zebberman"
+    ]
+   }
+  ],
+  "117592": [
+   {
+    "year": 1985,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 0.5,
+    "name_overlap": 0,
+    "person": true,
+    "entry": [
+     "Lubavitch Hebrew Academy",
+     "1500 North State Road #7, Margate FL,",
+     "33063",
+     "Elementary and Junior High"
+    ]
+   },
+   {
+    "year": 1985,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 0.5,
+    "name_overlap": 0,
+    "person": true,
+    "entry": [
+     "Lubavitch Hebrew Academy",
+     "1500 North State Road #7, Margate FL, 33063",
+     "Elementary and Junior High",
+     "Dean: Rabbi Yossi Denburg"
+    ]
+   }
+  ],
+  "119721": [
+   {
+    "year": 1965,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 0.8,
+    "name_overlap": 0.5,
+    "person": true,
+    "entry": [
+     "Cheder Oholei Yosef Yitzchok LubavitchPreschool and Girls Division",
+     "25401 Coolidge Highway, Oak Park, MI",
+     "48237",
+     "Elementary Principal: Mrs. Devorah Leah"
+    ]
+   },
+   {
+    "year": 1980,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.05,
+    "name_overlap": 0.75,
+    "person": true,
+    "entry": [
+     "Oholei Yosef Yitzchok Lubavitch Mesivta",
+     "15151 W. Ten Mile Rd. Oak Park, MI 48237",
+     "Directors: Rabbis B. Stein and Rabbi M. Shemtov",
+     "P: 248-591-4991"
+    ]
+   }
+  ],
+  "120014": [
+   {
+    "year": 1999,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 1.25,
+    "name_overlap": 0.75,
+    "person": true,
+    "entry": [
+     "Desert Torah Academy Ohel Menachem",
+     "1312 Vista Dr. Las Vegas, NV. 89102",
+     "Dean: Rabbi Shea Harlig",
+     "Director: Mrs. Dina Harlig"
+    ]
+   },
+   {
+    "year": 1999,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.25,
+    "name_overlap": 0.75,
+    "person": true,
+    "entry": [
+     "Nevada",
+     "Desert Torah Academy Ohel Menachem-Torah Tots Preschool",
+     "1312 Vista Dr. Las Vegas, NV. 89102",
+     "Dean: Rabbi Shea Harlig"
+    ]
+   }
+  ],
+  "118578": [
+   {
+    "year": 1999,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "Cheder Chabad of Monsey-Boys",
+     "15 Widman Court, Spring Valley, NY 10977",
+     "Judaic Studies Principal: Rabbi Levi Kaplan",
+     "ext. 2101"
+    ]
+   },
+   {
+    "year": 1999,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "Cheder Chabad of Monsey-Boys",
+     "15 Widman Court, Spring Valley, NY 10977",
+     "Judaic Studies Principal: Rabbi Levi Kaplan ext. 2101",
+     "E: menahel@chedermonsey.org"
+    ]
+   }
+  ],
+  "117961": [
+   {
+    "year": 1965,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 0.8,
+    "name_overlap": 0.5,
+    "person": true,
+    "entry": [
+     "Connecticut",
+     "Bais Chana High School for Girls",
+     "261 Derby Ave. Orange, CT 06477",
+     "Principal: Mrs. B. Hecht"
+    ]
+   },
+   {
+    "year": 1997,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "Gan Yeladim- Early Childhood Center",
+     "770 High Ridge Rd. Stamford, CT 06905",
+     "Director: Mrs. Leah Shemtov",
+     "E: morahleah@stamfordchabad.org"
+    ]
+   },
+   {
+    "year": 2020,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Connecticut",
+     "Southern Connecticut Hebrew Academy-Elementary",
+     "261 Derby Ave. Orange, CT 06477",
+     "Dean: Rabbi Yehoshua Hecht"
+    ]
+   },
+   {
+    "year": 1965,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 0.8,
+    "name_overlap": 0.5,
+    "person": true,
+    "entry": [
+     "Connecticut",
+     "Bais Chana High School for Girls",
+     "261 Derby Ave. Orange, CT 06477",
+     "Principal: Mrs. B. Hecht"
+    ]
+   }
+  ],
+  "118634": [
+   {
+    "year": 1989,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "Illinois",
+     "Lubavitch Girls High School",
+     "6350 North Whipple St. Chicago, IL 60659",
+     "Principal: Mrs. Scharf"
+    ]
+   }
+  ],
+  "5694978": [
+   {
+    "year": 2022,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Mesivta Lubavitch Baltimore",
+     "6701 Pimlico Rd. Baltimore, MD 21209",
+     "Menahel: Rabbi Mendel Kaminker",
+     "Mashpia: Rabbi Ahron Goldberg"
+    ]
+   },
+   {
+    "year": 2022,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Maryland",
+     "Mesivta Lubavitch Baltimore",
+     "6701 Pimlico Rd. Baltimore, MD 21209",
+     "Menahel: Rabbi Mendel Kaminker"
+    ]
+   }
+  ],
+  "120103": [
+   {
+    "year": 1972,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 0.83,
+    "name_overlap": 0.33,
+    "person": true,
+    "entry": [
+     "126 Stemford Hill, London, N16",
+     "5RP England",
+     "P: 44-203-409-1853",
+     "Principal: Rabbi Moishe Zavdi"
+    ]
+   },
+   {
+    "year": 1972,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 0.83,
+    "name_overlap": 0.33,
+    "person": true,
+    "entry": [
+     "Lubavitch Mechinah L’Yeshiva",
+     "126 Stemford Hill, London, N16 5RP England",
+     "P: 44-203-409-1853",
+     "Principal: Rabbi Moishe Zavdi"
+    ]
+   }
+  ],
+  "2301323": [
+   {
+    "year": 1974,
+    "ed": "2022-23",
+    "url": "https://www.chinuchoffice.org/media/pdf/1212/cMjj12129302.pdf",
+    "score": 0.5,
+    "name_overlap": 0.0,
+    "person": true,
+    "entry": [
+     "Florida",
+     "Yeshiva Gedolah Miami",
+     "1140 Alton Rd. Miami Beach, FL 33139",
+     "Rosh Yeshiva: Rabbi Leib Schapiro"
+    ]
+   },
+   {
+    "year": 1974,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 0.5,
+    "name_overlap": 0.0,
+    "person": true,
+    "entry": [
+     "1140 Alton Rd. Miami Beach, FL 33139",
+     "Rosh Yeshiva: Rabbi Leib Schapiro",
+     "P: 718-404-2282",
+     "E: administrator@ygmiami.com"
+    ]
+   }
+  ],
+  "1610180": [
+   {
+    "year": 2010,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.17,
+    "name_overlap": 0.67,
+    "person": true,
+    "entry": [
+     "Colorado",
+     "Garden Preschool and Early Learning Center",
+     "Lone Tree Location: 9950 Lone Tree Parkway, Lone Tree, CO 80124",
+     "Greenwood Village Location: 6100 E. Belleview Ave. Greenwood Village, CO 80111"
+    ]
+   }
+  ],
+  "1227811": [
+   {
+    "year": 1957,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "My Little School: Tribeca Jewish Preschool",
+     "291 Broadway New York NY, 10007",
+     "Co-ed 18m-5y",
+     "Founder and Executive Director: Mrs. Chana Paris"
+    ]
+   }
+  ],
+  "120252": [
+   {
+    "year": 1995,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 0.5,
+    "name_overlap": 0,
+    "person": true,
+    "entry": [
+     "Hebrew Day School",
+     "8034 Ch Kildare, Cote St. Luc, Quebec H4W 1C9",
+     "Director: Rabbi Shmuel Kramer",
+     "Principal: Mrs. Sara Kramer"
+    ]
+   }
+  ],
+  "634165": [
+   {
+    "year": 2008,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 0.5,
+    "name_overlap": 0.0,
+    "person": true,
+    "entry": [
+     "Lubavitch Children’s Centre",
+     "1 Northfield Rd. London N16 5RL, UK",
+     "Head of Centre: Mrs. Devorah Lean Sudak",
+     "Director: Rabbi Sholom Ber Sudak"
+    ]
+   }
+  ],
+  "117643": [
+   {
+    "year": 1965,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.3,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Cheder Oholei Yosef Yitzchak Lubavitch-Preschool and Girls Division",
+     "25401 Coolidge Highway, Oak Park, MI 48237",
+     "Preschool Principal: Mrs. Chana Stein",
+     "Elementary Principal: Mrs. Devorah Leah Stein"
+    ]
+   }
+  ],
+  "421156": [
+   {
+    "year": 1980,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.0,
+    "name_overlap": 0.5,
+    "person": true,
+    "entry": [
+     "O.Y.Y. Lubavitch Boys School",
+     "4 Upper Park Rd. Salford Manchester M7 4HL, United Kingdom",
+     "Principal: Rabbi Mendel Cohen",
+     "P: 44-161-740-09-23"
+    ]
+   }
+  ],
+  "4173591": [
+   {
+    "year": 1957,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Mesivta Lev Tmimim Lubavitch",
+     "17 Blueberry Hill Rd. Monsey, NY 10952",
+     "Principal: Rabbi G. Hami ext.1",
+     "General Studies Department: Rabbi Roth ext.4"
+    ]
+   }
+  ],
+  "extra-us-cincinnati-yeshivas-lubavitch": [
+   {
+    "year": 2022,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.5,
+    "name_overlap": 1.0,
+    "person": true,
+    "entry": [
+     "Ohio",
+     "Yeshivas Lubavitch Cincinnati",
+     "1863 Section Road Cincinnati, OH 45237",
+     "Rosh Yeshiva: Rabbi Gershon Avtzon"
+    ]
+   }
+  ],
+  "7210685": [
+   {
+    "year": 1971,
+    "ed": "2023-24",
+    "url": "https://www.chinuchoffice.org/media/pdf/1267/szkh12671837.pdf",
+    "score": 1.0,
+    "name_overlap": 1.0,
+    "person": false,
+    "entry": [
+     "Australia",
+     "Merkos Women’s Seminary",
+     "10 Springfield Ave. E. St. Kilda Melbourne, Vic 3108, Australia",
+     "Director: Mrs. N. Kornhauser"
+    ]
+   }
+  ]
+ }
+}

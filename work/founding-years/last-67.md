@@ -21,6 +21,176 @@ directory entry was made (a lead, like a listing date; old centers were also ent
 - The rest are in the original list (no date from the number).
 Not validated enough to enter as years; the owner has not been asked.
 
+## The directory before 2001 (Dec 9: checked in the Internet Archive)
+- chabad.org ("Chabad-Lubavitch in Cyberspace", "Copyright © 1991-current"; co-founder Rabbi Yosef Yitzchak Kazen)
+  is archived from 25 Dec 1996. The directory is there from the first copy of `chabad.org/directory.html`, 7 Jun 1997:
+  `directory-usa.html` ("Search directory of Chabad Institutions in the USA & Canada": city, zip, state, phone, first
+  and last name) and `directory-world.html` (the same with country), both querying `cgi-bin/chabadir`; about 30
+  copies each, Jun 1997 to Apr 2005. Home page links: "Looking for a Chabad Center?" (1998), "Directory" (1999),
+  "Chabad-houses" (`shluchim.html`, 2000), "Centers" with "Find a Chabad Center near you" (2002).
+- It was a search box, so the archive has no list: a result page exists only if someone linked a search. The bare
+  `cgi-bin/chabadir` is archived (Nov 2000, `archive.org/wayback/available`, free from the container). The capture
+  index (CDX prefix query) that would list saved searches timed out twice through Firecrawl and is refused here.
+- `chabad.org/around/*.html` (from May 1997) is a list of Chabad websites, not centers (7 for Europe/Africa).
+- So nothing before about 2001 can be dated from chabad.org's directory unless that index answers some day.
+- One dated list did survive: the country menu of chabad.org's "Directory of Chabad Shluchim" (`shluchim.html`, archived
+  24 Apr 1999): USA, Argentina, Armenia, Australia, Austria, Belarus, Belgium, Brazil, Canada, Chile, China, Colombia,
+  Costa Rica, Czech Republic, Denmark, England, France, Germany, Holland, Hungary, Israel, Italy, Kazakhstan, Latvia,
+  Lithuania, Moldova, Morocco, Panama, Paraguay, Peru, Puerto Rico, Russia, Scotland, Singapore, Slovakia, South Africa,
+  Spain, Sweden, Switzerland, Thailand, Tunisia, Ukraine, Uruguay, Uzbekistan, Venezuela, Zaire. Mexico is missing
+  although it had shluchim, so a country's absence proves nothing; its presence is an "existed by April 1999" for a
+  country's only center. (The 2001 copy is an error page; `lubavitch.com/centers.html`, Aug 2002, is frames, not read.)
+
+## Old printed directories, searchable in the Internet Archive (Dec 9)
+archive.org's full-text search (`https://archive.org/services/search/beta/page_production/?service_backend=fts&
+user_query=..`, public, free, plain curl from the container; `work/founding-years/tools/archive_fts.py`) searches
+inside lending-library books whose text can't be downloaded (401), and returns up to 5 matching lines per book.
+A "near" query finds a city's Chabad line: `identifier:<book> AND ("Hove Lubavitch"~40 OR "Hove Chabad"~40)` gave
+1990: "Lubavitch Chabad Hse., 15 The Upper Dr., Hove"; 1994: "PHOENIX Syn.: Chabad-Lubavitch Centre (O), 2110 E.
+Lincoln Dr.". Books with Chabad lines (identifier, year):
+- Jewish Travel Guide (London, yearly, worldwide incl. the US): jewishtravelguid0000ligh 1984,
+  jewishtravelguid0000unse_y6f3 1990, the-jewish-travel-guide--1994-_1994, jewishtravelguid0000unse_m1a3 1996,
+  isbn_9780872031593 and jewishtravelguide2000_0000 2000, jewishtravelguid0000mich_s8s0 2001,
+  jewishtravelguid00zaid and jewishtravelguid0000unse_x8e7 2002, jewishtravelguid0000mich 2003,
+  jewishtravelguid0000unse_a0d7 2005, jewishtravelguid0000unse 2007.
+- Jewish Year Book (UK, yearly): jewishyearbook190000unse 1985, jewishyearbook190000step 1998,
+  jewishyearbook190000unse_b8s6 1999, jewishyearbook200000unse_m3r3 2002.
+- Oscar Israelowitz's US guides: oscarisraelowitz0000isra_t3n8 1987, oscarisraelowitz0000isra_j8s1 1991 (West),
+  completeunitedst0000isra 1994, unitedstatesjewi0005osca 1999, unitedstatesjewi0000osca 2001,
+  oscarisraelowitz0000isra_m1e5 2003.
+- Others: travelingjewishi0000bloo 1991 and travelingjewishi00cher 1997 (Traveling Jewish in America),
+  jewishtravelersr0000seid 2002, jewishtravelerha00tiga 1987 (Hadassah's The Jewish Traveler), travelguidetojew00fran
+  1992 / travelguidetojew00fran_0 1996 / travelguidetojew0000fran 2001 (A Travel Guide to Jewish Europe),
+  jewishdirectorya00till 1986 (Jewish Directory and Almanac), americanjewishor0000hfre 1978, isbn_9780968436240 2003
+  (Canadian Jewish Directory). Newspapers in full text: Canadian Jewish News 1977-2003, Ottawa Jewish Bulletin.
+Limits: a listing is "existed by" the edition, not a founding year (two editions can bracket it, but guides miss and
+lag: Bangkok, Chabad from 1993, is in neither the 1994 nor the 1996 edition); a match deep in a big book can come back
+with no line (not usable: the quote must be read); across all books the near query is noisy (a Moroccan football club
+"Chabab", Allahabad), so restrict to the books above; a city match names the institution only in one-center cities.
+The book reader's own search-inside for lending books was not used (refused as going past the lending controls).
+
+## The old-directory sweep and batch od-01 (Dec 9)
+Two sweeps over the books in `tools/olddir/books.py` (42 identifiers), one query per city (`sweep2.py`: the city
+within 40 words of Chabad/Lubavitch/Habad/Jabad/Loubavitch, 60 hits), then `review.py` (keeps lines with a Chabad
+word and the city; re-queries books whose hits came back with no line) and `flagB.py` (dated listings whose year is
+after a book line in their city). Outputs: `olddir/undated-lines.txt` (sweep A, the 308 cities of the 882 listings
+with no real year: 97 cities with lines) and `olddir/dated-flags.txt` (sweep B, 481 cities with a year: 102 flagged,
+mostly other centers in the same city). A city line names the listing only where the address, phone or director
+matches; most lines are a city's main or older center, not the undated department.
+
+Batch od-01 (`batches/od-01.json`, from `tools/olddir/od01.py`), 12 entries:
+- New years: Zurich, Chabad Lubavitch Switzerland 117900, 1982 medium (COLlive 2023: the Rebbe sent the Rosenfelds
+  to Switzerland in 5742; guides 1985-2002 at Rudigerstrasse 10 with Rosenfeld).
+- Successor years corrected (the owner's rule: the year the place became Chabad's): Marina del Rey 118543, 2003 to
+  1987 medium (Jewish Journal 2002: Naparstek ran Shabbat services in the Marina from 1987; 2929 Washington Blvd was
+  "Chabad of the Marina"; Yiftach-Hashem from 2003). Northridge 117561, 2004 to 1988 medium (Merkos's 1988; Kosher
+  L.A. 1993: 17142 Devonshire, today's phone, Director Rabbi Menachem Bryski; the Rivkins from 2004).
+- Ranges: Hamilton ON 117791, LOW 1994 (charity registration) to by 1984 (Jewish Directory and Almanac 1984: 87
+  Westwood Avenue). Montpellier 117840 by 1996 (same phone at 10 Boulevard Berthelot). Bryansk 118244 by 2000
+  ("Lubavitch Synagogue of Bryansk", 27a Uritskovo).
+- Notes only, for the owner (an older Chabad in the same city that may be this listing's start; years not changed):
+  La Plata 263782 (Beit Chabad, Calle 50 no. 463, by 1996; a Rebbe dollar "for the new Chabad house"), Lyon 6 808607
+  (Oratoire Lubavitch, 3 impasse Cazenove 69006, by 1984), Creteil 117834 (727 rue Juliette Savar, by 1985), Recife
+  117764 (Rua Prof. Julio Ferreira de Melo 756/401, by 1985), Tempe ASU 118615 (Chabad-Lubavitch Centre, 23 W. 9th
+  St., 1990-96), West Palm Beach 118666 (Chabad House, 5335 N. Military Trail 1994, 4800 23rd St. N 1996-2003).
+- Not entered: Morristown's Congregation Levi Yitzchak (119957, "LUBAVITCH SYNAGOGUE 226 SUSSEX AVE." 1978) and
+  Zurich's Beth Chabad 339425 are not in the directory file (world-all.json). Bonita's 1994 line is Beth Torah's, not
+  Chabad's. Livingston and Maplewood NJ (1985: "LUBAVITCH 12 BEVERLY ROAD", "12 WELLESLEY ROAD") are home addresses,
+  leads only. La Jolla's 2000 "Chabad of La Jolla 3232 Governor Drive" is University City's address.
+- Books found later, not yet in books.py: oscarisraelowitz0000isra_w6n3 (Israelowitz 1992, lists "Chabad of the
+  Marina, 114 Washington Street").
+
+## The 1984 and 1986 almanac lists and batch od-02 (Dec 9)
+The owner sent screenshots of the "Lubavitch Centers / Chabad" list in The Jewish Directory and Almanac: the 1984
+edition (pp. 80-81, about 195 lines, US first, then Canada, Australia, NZ and the rest of the world) and the 1986
+edition (p. 82). Transcribed: `olddir/almanac-1984.tsv`; the 1986 changes: `olddir/almanac-1986-diff.txt` (3 new
+lines: Laguna CA, Concordia and Tucuman). Matched city by city against our listings: most lines are a city's main
+center with a year before 1984, which agrees (Vancouver, Winnipeg, Ottawa, Montreal, Melbourne, Sydney, Antwerp,
+Brussels, Curitiba, Petropolis, Bogota, Aubervilliers, Brunoy, Yerres, Amersfoort, Amstelveen, Bologna, Rome,
+Casablanca, Cape Town, Madrid, Glasgow, Zurich, Tunis, Birmingham, Leeds, Caracas; in the US Albany, Ann Arbor,
+Berkeley, Beverly Hills, Boston, Buffalo, Charlotte, Cleveland, Commack, Denver, Encino, Evanston, Farmington Hills,
+Houston, Indianapolis, Irvine, Kansas City, Long Beach, Longmeadow, Madison, Oak Park, Palm Springs, Palo Alto,
+Philadelphia, Phoenix, Providence, Richmond, Rochester, Seattle, Skokie, St. Louis, Syracuse, Tarzana, Troy, Tucson,
+Van Nuys (13079 Chandler, today's Chabad of North Hollywood), Virginia Beach, West Hartford, Worcester and more).
+
+Batch od-02 (`batches/od-02.json`, from `tools/olddir/od02.py`), 26 entries:
+- One year changed: Porto Alegre 117767, LOW 2005 to LOW 1980 (Merkos's Liberow record; the Camara Municipal calls
+  Rabbi Mendel Liberow the founder; the 1984 list has a Beit Chabad there; 2005 was a later couple's year).
+- Notes and an 'earlier' place, years NOT changed, for the owner (a Chabad house in the 1984 list in the same city
+  before our year; same place or an earlier one that closed?): Belo Horizonte 117762 (1986), Windsor ON 1851659
+  (2009; Chabad House, Rabbi Y. Hecht, 1059 Dougall), London ON 117792 (1986; Dr. Y. Block), Mexico City 6260059
+  (2000; Rabbis C. Sued and S. Schabbes, Moliere), Rio 117760 (1988; Rabino R. Blumenfeld), Albuquerque 117962
+  (1992), Des Moines 117609 (1992), Columbus OSU 349392 (1991; House of Tradition), Pittsburgh campus 117720 (1988),
+  San Francisco 117571 (1985), Fairfax 117733 (1991), USF 1008423 (2009), Cincinnati 117703 (1990), Shaloh House
+  117632 (1987; Milton), New London 118000 (2000 filing), Tempe ASU 118615 (also by 1984).
+- Notes only: Sandton 118415 and Wellington 6776293 (a Chabad address in the city, not shown to be the listing),
+  Coral Gables 118534 and UT Austin 536472 (the earlier campus houses still there in 1984), Concordia 3418334 and
+  Tucuman 117748 (the 1986 lines), Chabad of Alabama 117538 (Mountain Brook by 1984, which agrees with the early
+  1980s), Chabad of the Conejo 117541 and Friends of Lubavitch of Bergen County 117660 (early addresses: 741
+  Lakefield Road, Westlake Village; 409 Grand Avenue, Englewood).
+- Lines with no listing of ours: Anaheim, Laguna, Hyattsville, Morris Plains, Paterson, Wanamassa, Edison (Highland
+  Park), Kingston PA, Santa Barbara, Santa Monica, Monsey, South Brookline, Rockville, Miami (13830 SW 73rd St),
+  Hollywood FL (Congregation Levi Yitzchok, 1504 Wiley). Nashville's line is Congregation Sherith Israel (Rabbi
+  Zalman Posner's shul, not a Chabad house).
+- Seen on the way: Mahane Israel 5680747 (Yerres) has 1884, medium, from a Merkos record: impossible (Chabad
+  reached France in the 1940s). Not changed; no source found (A.M.I. Association Mahane Israel registered 2003 in
+  Val-de-Marne, not shown to be it). For the owner.
+
+## Batch od-03 (Dec 9): the directory lines used as years
+Owner, Dec 9, on the almanac: "if those things are in the fucking almanac at that point, that's not possible that the
+almanac is wrong because it's a snapshot in time. So absolutely change that ... If anything later on you should
+research it." So a directory line is a first mention (the file's rule: the year of the earliest mention, medium), not a
+"by" range. `batches/od-03.json` (`tools/olddir/od03.py`), 26 entries:
+- 1984 (first mention, medium): Lyon 6, Recife, Tempe ASU, Belo Horizonte, Windsor, London ON, Mexico City, Rio,
+  Albuquerque, Des Moines, Ohio State, Pitt campus, San Francisco, Fairfax, USF, Shaloh House, New London, UT Austin's
+  campus house, Wellington (was fallback) and Hamilton (was range by 1984).
+- Montpellier 1996 and Bryansk 2000 (were ranges), La Plata 1996, West Palm Beach 1994 (first mentions).
+- Creteil 1975 low (Merkos's Mellul record; the director still); Coral Gables (UM) 1973 medium (Eliezrie, Wikipedia).
+- Left: Blue Ash 117703 (the 1984 Cincinnati houses were in Roselawn, Southern Ohio's old capital under Kalmanson, an
+  asparagus by the owner's Nov 1 note, not the Mangels' Blue Ash), Sandton (two listings; the line names neither).
+- Every one of these is a "the start may be earlier" year: research them later for the real start.
+
+## Round 5 (Dec 9): news sweep, archived directories, batches r5-01 to r5-04 (6 start years)
+UNDONE, batch r5-04 (`tools/r5/r504.py`): a directory line or an archived copy only shows a place existed by then, so
+it is NOT a year (owner, Dec 9: "get rid of the ones that are not actually legit"; even a gap between two copies is
+weak, "maybe they just didn't know about something in 1996, but they did in 2000"). The owner's Dec 9 almanac message
+was about the 21 flagged listings whose years were later than the 1984 almanac, not a rule to date undated places. All
+the first mentions below (37, Krefeld included) and the 4 od-03 listings that had no year before (Wellington, Hamilton,
+Montpellier, Bryansk) are back to no year, the evidence kept in the note as a lead. Kept: Cambridge Hebrew School 2008,
+Mayanot Women's Campus 2008, Corsica 2016, Chai Center Milano 2026 (openings); Kiryat Ata 1983, Dusseldorf ~2001 and
+Kikar Hamedina 2017 (weaker).
+- News sweep (COLlive, CrownHeights.info, ChabadInfo WordPress JSON `/wp-json/wp/v2/posts?search=`, Anash RSS, COL
+  search): the director's surname with the city, for every undated listing outside the US and Canada. Most hits date
+  the head shliach, not the undated department (rejected: no parent year for a department). Kept, `batches/r5-01.json`
+  (`tools/r5/r501.py`), 7: Dusseldorf 2001 (counted back, medium), Kiryat Ata 1983 (medium), Cambridge Hebrew School
+  2008 (high), Krefeld 2009 (first mention), Corsica 2016 (high), Mayanot Women's Campus 2008 (high), Kikar Hamedina
+  2017 (medium).
+- Archived directories, for listings not on chabad.org (no listing date): Beth Loubavitch's delegate list
+  (loubavitch.fr/etude/delegues, 7-8 pages of 20). Its oldest copies (July-Aug 2018) gave `batches/r5-02.json`
+  (`tools/r5/r502.py`, data in `tools/r5/loubavitch-fr-2018.json`), 29 first mentions: 26 Paris-region houses 2018,
+  Aubervilliers-Karman 2019 and Chatillon 2022 (delegate profile pages), Aminadav 2016 (chabad.org.il branch page 67419).
+  The Nov 2019 and Aug 2022 copies gave `batches/r5-03.json` (`tools/r5/r503.py`): Colombes 2019, Paris 19e Nord
+  2019, Paris 16e Sud 2022, 17e Courcelles 2022, Le Bourget 2022; with Brooklin (Sao Paulo) 2008 (its own site's
+  oldest copy), Bansko 2020 (Chabad Bulgaria's page, a ski-season house) and the Chai Center Milano 2026 (opened
+  3 Tammuz, 18 June 2026; news, high).
+- All first mentions are "the start may be earlier" years. To check next: the list's 2020-21 copies for 16e Sud,
+  Courcelles and Le Bourget (the Feb 2020 copies are redirects; Aug and Oct 2020 copies of start=60 exist); the
+  profile pages' own oldest copies (loubavitch.fr/delegues/profile/1140, 1144, 1147-1149).
+- Still without a year in France (not on chabad.org): 19e Quai de Seine (Katan), 20e Monte-Cristo (Pachter),
+  Villeneuve-la-Garenne, Sevran, Noisy-le-Sec, Villejuif, Saint-Maurice Plateau, Neuilly-Plaisance, Plessis-Trevise,
+  Mandres, Sarcelles Flanades, Arnouville, Goussainville; Aix (its own site: "more than forty years"), Le Cannet,
+  Marseille Mazargues, Aubagne, Canton Vert, Reims. Not in the 2019 or 2022 lists read so far.
+- Checked, no year: Goa (the 2018 indiakoshertravel page is Palolem, Rabbi Roi Marili, not Anjuna); Berlin Steglitz
+  (the 2011 Israeli center may not be Steglitz); Nagyfuvaros (the 2019 article is about the 13th district).
+- The Jewish Travel Guide hit index the owner uploaded gives page numbers only, for 10 editions already searched; the
+  public full-text search has no page filter (a book is one document), so it adds no text. It did show the city sweep
+  stopped at 5 lines a book, so a per-listing sweep was started (`sweep3.py`, names, streets and surnames, 1,386
+  searches): it was at about 1,190 when the session stopped and its results (scratchpad r6/out) are NOT reviewed or
+  saved: rerun it next time.
+- Tool: web.archive.org is blocked from the container's curl; Firecrawl reads `https://web.archive.org/web/<ts>id_/<url>`
+  (proxy auto; a near timestamp redirects to the closest copy). Alexandria `web-archive-org` `captures/history`
+  (5 credits) lists the oldest copies or the one closest to a date.
+
 ## Leads per listing (to verify, then enter)
 - **Chabad of Canton MA (4881009, now 2020 by listing, low):** its 2022 campaign page
   (jewishcanton.com/c/double-light2022): 'This Chanukah we are celebrating 20 years of Chabad Chai Center's Light!'
