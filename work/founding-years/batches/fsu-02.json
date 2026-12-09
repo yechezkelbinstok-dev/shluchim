@@ -1,0 +1,155 @@
+{
+ "extra-moldova-bendery": {
+  "name": "Chabad of Transnistria – Bendery Synagogue",
+  "city": "Bendery",
+  "shetach": "moldova",
+  "year": 2022,
+  "how": "first-mention",
+  "source": "https://chabad.md/photo-from-bender/",
+  "confidence": "low",
+  "note": "Chabad of Moldova's own news, 25 Oct 2022, 'PHOTO FROM BENDER': 'Chabad Rabbi Mendy Gotzel, along with his wife Leah, led the prayers and celebrations'; its Russian post the same day on Sukkos in Bender calls him 'Посланник Хабада – раввин Приднестровья' (Chabad's emissary, the rabbi of Transnistria), and on 2 Dec 2022 it invites the Jews of Bender 'каждую пятницу и субботу к встрече Шаббата с раввином Приднестровья Менделем Гоцель' (every Friday and Shabbos, to Shabbos with the rabbi of Transnistria, Mendel Gotzel). Before that the Gotzels were Kishinev shluchim who came to Bender for the holidays (the Seder from Pesach 2019; a Chanukah trip in Dec 2021; online classes in Jan 2022; the May 2022 Seder 'for the communities of Bender and Beltsy'). On 17 Jan 2024 the Kishinev kindergarten said goodbye to the family 'в честь переезда ... в Бендеры' (on their move to Bender). LOW: Oct 2022 is the first mention of him as the rabbi there, not a stated start (the site's posts from Jan to Oct 2022 still have him visiting). Was no year open. Earlier note: No start year found: searched Dec 9 by a Firecrawl research agent over the web (its own site, chabad.org, COLlive, CrownHeights.info, Chabadpedia, the local Jewish press), nothing stated a year. Not on chabad.org, so no listing date either.",
+  "people": [
+   {
+    "name": "Rabbi Mendel (Mendy) Gotzel",
+    "role": "director",
+    "from": "2022"
+   },
+   {
+    "name": "Leah Gotzel",
+    "role": "co-director",
+    "from": "2022"
+   }
+  ]
+ },
+ "119529": {
+  "name": "Synagogue Chabad",
+  "city": "Kishinev",
+  "shetach": "moldova",
+  "year": 1989,
+  "how": "stated",
+  "source": "https://chabad.md/glazier-shul-in-chisinau/",
+  "confidence": "low",
+  "note": "Chabad of Moldova's page on the Glazier Shul (the 'Синагога стекольщиков' on Chabad-Lubavitch Street 8, 'known today as the central synagogue of Chabad in Chisinau', the one synagogue that stayed open under Soviet rule): 'After the fall of the Soviet Union, emissaries of Chabad, Rabbi Zalman Abelsky of blessed memory and his wife Leah, arrived in Chisinau and began rebuilding Jewish communal life. Since then, Glazier Shul has become the active Jewish center of the city'. Abelsky in an interview on the same site (2018): 'Когда мы приехали в конце 1989 года' (when we came, at the end of 1989). So the synagogue became Chabad's when the Abelskys came, the year of Chabad Lubavitch of Moldova (117940, 1989). LOW: that this listing is the Glazier Shul is our reading (it is Chabad's synagogue in Kishinev). Was no year by2004. Earlier note: No start year found. A department of Chabad Lubavitch of Moldova (117940, dated 1989 from Rabbi Zalman Abelsky's arrival); no year for this department. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+  "people": [
+   {
+    "name": "Rabbi Zalman Abelsky",
+    "role": "founder",
+    "from": "1989",
+    "note": "until his passing, 29 Sivan 5774 (2014)"
+   }
+  ]
+ },
+ "117940": {
+  "name": "Chabad Lubavitch of Moldova",
+  "city": "Kishinev",
+  "shetach": "moldova",
+  "year": 1989,
+  "how": "stated",
+  "source": "https://chabadpedia.co.il/wiki/%D7%96%D7%9C%D7%9E%D7%9F_%D7%98%D7%95%D7%91%D7%99%D7%94_%D7%90%D7%91%D7%9C%D7%A1%D7%A7%D7%99",
+  "confidence": "medium",
+  "note": "Chabadpedia (the Chabad wiki encyclopedia), the article on Rabbi Zalman Tuvia Abelsky (read Dec 8 through Firecrawl, the quote checked on the page): 'בקיץ תשמ\"ט פנו אליו אנשי עזרת אחים וביקשוהו לנסוע לשליחות לקישינב ומולדובה. לאחר שהרבי נתן את הסכמתו וברכתו הוא נסע לשם' (in summer 5749 Ezras Achim asked him to go to Kishinev and Moldova; after the Rebbe gave his consent and blessing he went), and 'בראשית שנת תש\"נ הוא פתח ישיבה' (at the start of 5750 he opened a yeshiva). Summer 5749 is summer 1989. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. MEDIUM (one secondary source, a wiki biography). Checked Dec 9 (fsu-02): Chabad of Moldova's own site agrees on 1989: Abelsky in a 2018 interview, 'Когда мы приехали в конце 1989 года' (we came at the end of 1989), and its Chief Rabbinate page, 'In 1989, Rabbi Zalman Abelsky zt\"l and Rebbetzin Leah Abelsky ... were sent to Moldova by the Lubavitcher Rebbe'; its About page and his biography there say 1990. His earlier shlichus (the Rebbe Rayatz sent him to Romania in 1948) is in data/history-records.json.",
+  "hebrewYear": 5749,
+  "season": "summer",
+  "people": [
+   {
+    "name": "Rabbi Zalman Abelsky",
+    "role": "founder",
+    "from": "1989"
+   }
+  ]
+ },
+ "118693": {
+  "name": "Yistoky Monthly Newspaper",
+  "city": "Kishinev",
+  "shetach": "moldova",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/118693",
+  "confidence": "fallback",
+  "note": "Its chabad.org listing went up on Feb 27 2002 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2002-02-27), for when the research is finished. Checked Dec 9 (fsu-02): Chabad of Moldova's site (2018): the community paper 'Истоки' was 'созданной рэб Залманом' (created by Reb Zalman Abelsky), now 'Истоки Жизни', published by Chabad Lubavitch Moldova. No year for its first issue found.",
+  "listed": "2002-02-27",
+  "people": []
+ },
+ "6769385": {
+  "name": "CYP Moldova",
+  "city": "Kishinev",
+  "shetach": "moldova",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/6769385",
+  "confidence": "fallback",
+  "note": "Its chabad.org listing went up on Feb 13 2025 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2025-02-13), for when the research is finished. Checked Dec 9 (fsu-02): Chabad of Moldova's site: CYP Moldova held a night in the sukkah in Oct 2026; no start found.",
+  "listed": "2025-02-13",
+  "people": []
+ },
+ "extra-moldova-airport": {
+  "name": "Chabad of Kishinev Airport",
+  "city": "Kishinev",
+  "shetach": "moldova",
+  "year": null,
+  "how": "range",
+  "source": "",
+  "confidence": "open",
+  "note": "No start year found: searched Dec 9 by a Firecrawl research agent over the web (its own site, chabad.org, COLlive, CrownHeights.info, Chabadpedia, the local Jewish press), nothing stated a year. Not on chabad.org, so no listing date either. Checked Dec 9 (fsu-02): Chabad of Moldova's page 'Airport Chabad Center' (2026): a Chabad house at Kishinev International Airport, run by Rabbi Shmuel Zalmanov, 'not currently active'; no opening date given. Rabbi Zushe Abelsky (COLlive's Illuminations, Nov 2025): 'Meeting the needs as they appeared, we opened a Chabad house in the airport', also no year.",
+  "people": []
+ },
+ "extra-moldova-beltsy": {
+  "name": "Chabad of Beltsy",
+  "city": "Beltsy",
+  "shetach": "moldova",
+  "year": null,
+  "how": "range",
+  "source": "",
+  "confidence": "open",
+  "note": "No start year found: searched Dec 9 by a Firecrawl research agent over the web (its own site, chabad.org, COLlive, CrownHeights.info, Chabadpedia, the local Jewish press), nothing stated a year. Not on chabad.org, so no listing date either. Checked Dec 9 (fsu-02): Chabad of Moldova's news has the Kishinev shluchim visiting Beltsy for Chanukah (Dec 2018) and a Seder 'for the communities of Bender and Beltsy' (May 2022); no resident rabbi named.",
+  "people": []
+ },
+ "332202": {
+  "name": "Or Avner Day School",
+  "city": "Tbilisi",
+  "shetach": "georgia-country",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/332202",
+  "confidence": "fallback",
+  "note": "Its chabad.org listing went up on Dec 2 2005 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2005-12-02), for when the research is finished. Checked Dec 9 (fsu-02): CrownHeights.info, 29 Aug 2019 (a new building for Or Avner in Tbilisi): 'Rabbi Meir and Tzippy Kozlovsky, who direct Chabad's far-reaching operation for Georgia's 4,000 Jews, moved to the capital in 2005'. The school's own start is not stated, and it may be older than them (its listing went up Dec 2005).",
+  "listed": "2005-12-02",
+  "people": []
+ },
+ "481571": {
+  "name": "Kindergarten Or Avner",
+  "city": "Tbilisi",
+  "shetach": "georgia-country",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/481571",
+  "confidence": "fallback",
+  "note": "Its chabad.org listing went up on Feb 26 2007 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2007-02-26), for when the research is finished. Checked Dec 9 (fsu-02): CrownHeights.info, 29 Aug 2019: the new Or Avner campus has 'side by side kindergarten and elementary buildings'; the Kozlovskys came to Tbilisi in 2005. The kindergarten's own start is not stated.",
+  "listed": "2007-02-26",
+  "people": []
+ },
+ "249322": {
+  "name": "Yeladim Center",
+  "city": "Tallinn",
+  "shetach": "estonia",
+  "year": null,
+  "how": "listing",
+  "source": "https://www.chabad.org/jewish-centers/249322",
+  "confidence": "batch",
+  "note": "Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 1 EST listings put up that day (134 that day in all). So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet. Checked Dec 9 (fsu-02): CrownHeights.info, 11 Oct 2013: 'In 2000, Rabbi Shmuel Kot and his wife settled here'; a new 'Beit Midrash and Children's Center' opened in Tallinn in late September 2013. That is after this listing went up (6 Jan 2005), so a new building, not its start; between 2000 and 2005, no year.",
+  "listed": "2005-01-06",
+  "people": []
+ },
+ "119247": {
+  "name": "Gan Israel Camps",
+  "city": "Riga",
+  "shetach": "latvia",
+  "year": null,
+  "how": "range",
+  "source": "https://www.chabad.org/jewish-centers/119247",
+  "confidence": "by2004",
+  "note": "No start year found. A department of Chabad of Latvia in Riga; no year for it. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up. Checked Dec 9 (fsu-02): Lechaim, June 2002 (issue 122), on ten years of the Glazmans in Riga (since 1992): 'открыты национальные детский сад и школа, работают зимний и летний детские лагеря' (a kindergarten and school opened, winter and summer camps run). So the camps ran by 2002; not a year.",
+  "by": 2004,
+  "people": []
+ }
+}

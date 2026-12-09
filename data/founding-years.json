@@ -35240,15 +35240,24 @@
   },
   "890052": {
    "name": "Mikvah Mei Menachem",
-   "city": "Colorado Springs, CO",
+   "city": "Colorado Springs",
    "shetach": "colorado",
-   "year": null,
-   "how": "range",
-   "confidence": "range",
-   "by": 2009,
-   "source": "https://www.chabad.org/api/content/890052/metadata?tid=7152",
-   "note": "No founding year found yet (Nov 9: first pass only: CrownHeights.info and lubavitch.com searched by name and director; not dug into yet). Its chabad.org listing went up 2009-05-07, so it existed by then. Director: Zelda Liberow.",
-   "people": []
+   "year": 2009,
+   "how": "stated",
+   "source": "https://www.chabad.org/news/article_cdo/aid/909707/jewish/Worlds-Newest-Ritual-Bath-Dedicated-in-Colorado.htm",
+   "confidence": "medium",
+   "note": "Chabad.org News, 27 May 2009, 'World's Newest Ritual Bath Dedicated in Colorado' (https://www.chabad.org/news/article_cdo/aid/909707/) (read Dec 9 through Firecrawl, the quote checked on the page): 'Jewish residents of Colorado Springs ... celebrated the opening of the world's newest ritual bath'; 'Dedicated on May 17, the new Mikveh Mei Menachem in Colorado Springs'. The Intermountain Jewish News, 14 Aug 2008, 'Community Profile: Colorado Springs' mikveh' (https://www.ijn.com/community-profile-colorado-springs-mikveh/) (read Dec 9 through Firecrawl, the quote checked on the page): 'A soon-to-be completed mikveh in Colorado Springs'; 'All that is about to change when enough rain falls to enable Mikveh Mei Menachem to open its doors' (the pouring was in May 2008). Its chabad.org listing went up May 7 2009. (ten days before the dedication). MEDIUM (opening celebrated May 2009; it may have been usable from late 2008, once the rain came). Was no year range. Earlier note: No founding year found yet (Nov 9: first pass only: CrownHeights.info and lubavitch.com searched by name and director; not dug into yet). Its chabad.org listing went up 2009-05-07, so it existed by then. Director: Zelda Liberow.",
+   "date": "2009-05",
+   "people": [
+    {
+     "name": "Rabbi Moshe Liberow",
+     "role": "director"
+    },
+    {
+     "name": "Zeldy Liberow",
+     "role": "director"
+    }
+   ]
   },
   "2044349": {
    "name": "The Jewish Life Center - Chabad Denver North",
@@ -45084,33 +45093,8 @@
    "how": "list",
    "source": "https://therebbesimpact.com/",
    "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Lubavitch in Uzbekistan & Central Asia' gives 1990 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. Checked Dec 8 (fsu-01): Earlier people (Chabadpedia, https://chabadpedia.co.il/wiki/%D7%98%D7%A9%D7%A7%D7%A0%D7%98): Chassidim came to Tashkent from summer 5701 (1941) as war refugees and kept a Chabad community there for decades; 'הרב שניאור זלמן גרליק רב קהילת חב\"ד בטשקנט בתקופת מלחמת העולם השניה' (Rabbi Shneur Zalman Garelik, rav of the Chabad community in Tashkent in WWII). Owner, Dec 8: the Rebbeim's earlier shluchim are part of the full history, recorded as their own eras (start and end, in 'eras'); today's center takes its own year only where there was no continuity (hemshech) to today. Rabbi Abba Dovid Gurevitch, the shliach from 1990, was expelled in 2008.",
-   "people": [],
-   "eras": [
-    {
-     "what": "The Chabad community of Tashkent: war refugees from summer 1941 (part of the Moscow community moved there in 1942), a Tomchei Tmimim branch (about 60 boys), chadarim (Rabbi Aharon Chazan's four, about 80 children, from 5704), a Chabad shul and an underground mikvah; it lasted until most made aliyah in the early 1970s",
-     "where": "Tashkent",
-     "people": [
-      "Rabbi Shneur Zalman Garelik (rav in WWII)",
-      "Rabbi Yaakov Shneur Zalman Pevzner (Bober), rav in the 1950s-60s",
-      "Rabbi Aharon Chazan"
-     ],
-     "sentBy": "",
-     "from": "1941",
-     "until": "1971-72",
-     "hemshech": "no",
-     "sources": [
-      "https://chabadpedia.co.il/wiki/%D7%98%D7%A9%D7%A7%D7%A0%D7%98",
-      "https://veyadata.org/ (data/veyadata, events: Tashkent 1941-1943)",
-      "https://chabadpedia.co.il/wiki/%D7%99%D7%A2%D7%A7%D7%91_%D7%A9%D7%A0%D7%99%D7%90%D7%95%D7%A8_%D7%96%D7%9C%D7%9E%D7%9F_%D7%A4%D7%91%D7%96%D7%A0%D7%A8",
-      "https://chabadpedia.co.il/wiki/%D7%90%D7%91%D7%90_%D7%93%D7%95%D7%93_%D7%92%D7%95%D7%A8%D7%91%D7%99%D7%A5",
-      "https://chabadpedia.co.il/wiki/%D7%A9%D7%95%D7%90%D7%9C_%D7%9E%D7%A9%D7%94_%D7%A7%D7%9C%D7%99%D7%99%D7%9F",
-      "https://chabadpedia.co.il/wiki/%D7%9C%D7%95%D7%99_%D7%A4%D7%A8%D7%A1%D7%9E%D7%9F",
-      "https://chabadpedia.co.il/wiki/%D7%9E%D7%A8%D7%93%D7%9B%D7%99_%D7%A7%D7%95%D7%96%D7%9C%D7%99%D7%A0%D7%A8"
-     ],
-     "quote": "'החסידים החלו להגיע לטשקנט בקיץ תש\"א' (the Chassidim began arriving in summer 5701); 'הקהילה המשיכה להתקיים עוד כחצי יובל שנים, עד שנות הלמ\"דים הראשונות, או אז רוב אנשי קהילת חב\"ד בעיר עלו לארץ הקודש' (it lasted about 25 more years, to the early 5730s, when most made aliyah). Checked Dec 8: its rav, Rabbi Pevzner, died in Tashkent on 13 Nisan 5731 (1971), and its leaders left in 1971-72 (Pressman and Gurevitch in 5731, Kozliner early 5732, Klein Kislev 5732). Gurevitch, 'one of its former sons', came back from Crown Heights on the Rebbe's shlichus in 5750 (1990). No one is known to have led a Chabad community there between, so no hemshech; today's year (1990) stands. Loose end: Rabbi Emanuel Shimonov (Queens Jewish Link, 5 Feb 2025) says he learned in Tashkent, apparently in the late 1970s, with 'Rabbi Moshe Aron Geisinsky', but the Chassid of that name left Russia in 1946 (CrownHeights.info, 15 Dec 2012), so who it was is unclear."
-    }
-   ]
+   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Lubavitch in Uzbekistan & Central Asia' gives 1990 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. Checked Dec 8 (fsu-01): Earlier people (Chabadpedia, https://chabadpedia.co.il/wiki/%D7%98%D7%A9%D7%A7%D7%A0%D7%98): Chassidim came to Tashkent from summer 5701 (1941) as war refugees and kept a Chabad community there for decades; 'הרב שניאור זלמן גרליק רב קהילת חב\"ד בטשקנט בתקופת מלחמת העולם השניה' (Rabbi Shneur Zalman Garelik, rav of the Chabad community in Tashkent in WWII). Owner, Dec 8: the Rebbeim's earlier shluchim are part of the full history: each is its own record, with its own start and end, in data/history-records.json (a record can simply end). Today's center keeps its own year. Rabbi Abba Dovid Gurevitch, the shliach from 1990, was expelled in 2008.",
+   "people": []
   },
   "118220": {
    "name": "Or Avner Chabad Lubavitch",
@@ -50226,28 +50210,8 @@
    "how": "list",
    "source": "https://therebbesimpact.com/",
    "confidence": "medium",
-   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad Lubavitch of Georgia' gives 1987 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. Kinus 5787 roll call: The Kinus HaShluchim roll call of Nov 2026 (5787), as the AI transcript of the video gives it (data/sources/kinus-5787-roll-call.json; unchecked against the video): Georgia, established 1988, 4 shliachim. Ours is 1987 (Merkos's record). Not changed. Checked Dec 8 (fsu-01): Chabadpedia (https://chabadpedia.co.il/wiki/%D7%92%D7%90%D7%95%D7%A8%D7%92%D7%99%D7%94): the first emissary was Rabbi Shmuel Levitin, sent in 5676 (1916) to Kutaisi by the Rebbe Rashab; Chabad emissaries served there until 1946. In Tbilisi: 'בשנת תשס\"ה הגיעו לעיר הבירה טבילסי הרב מאיר וציפי קוזלובסקי וייסדו בה בית חב\"ד' (in 5765, 2005, Meir and Tzipi Kozlovsky came and founded a Chabad house; Merkos says 2003 for them). Ours stays 1987 (Merkos). Owner, Dec 8: the Rebbeim's earlier shluchim are part of the full history, recorded as their own eras (start and end, in 'eras'); today's center takes its own year only where there was no continuity (hemshech) to today.",
-   "people": [],
-   "eras": [
-    {
-     "what": "Rabbi Shmuel Levitin's network in Georgia: chief rabbi of several towns from Kutaisi, about twenty Chabad families under him as rabbis, teachers and shochtim, and Tomchei Tmimim Kutaisi (about 600 students at its height; underground 1931-1933, refounded 1938, closed Sept 1945)",
-     "where": "Kutaisi and towns of Georgia (Tbilisi too)",
-     "people": [
-      "Rabbi Shmuel Levitin",
-      "Rabbi Avraham Levi Slavin (rav of Kutaisi 1925-1939)",
-      "Rabbi Simon Yakobashvili (the Rebbe Rayatz's emissary, 1926)"
-     ],
-     "sentBy": "the Rebbe Rashab, then the Rebbe Rayatz",
-     "from": "1916",
-     "until": "1946",
-     "hemshech": "no",
-     "sources": [
-      "https://chabadpedia.co.il/wiki/%D7%92%D7%90%D7%95%D7%A8%D7%92%D7%99%D7%94",
-      "https://veyadata.org/ (data/veyadata, events: Levitin network 1916-1925; the Kutaisi yeshiva 1931-1933, 1938, closed 1945-09)"
-     ],
-     "quote": "'השליח הראשון היה הרב שמואל לויטין שנשלח בשנת תרע\"ו לעיר כותאיס שבגרוזיה' (the first emissary was Rabbi Shmuel Levitin, sent in 5676 to Kutaisi); 'בשנת תש\"ו עזבו השלוחים את גיאורגיה' (in 5706, 1946, the emissaries left Georgia). Today's center: 1987 (Merkos); Kozlovsky in Tbilisi from 5765 (2005)."
-    }
-   ]
+   "note": "therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad Lubavitch of Georgia' gives 1987 (the record's confidence: high). Medium until a source from the time turns up; no other source looked for yet. Kinus 5787 roll call: The Kinus HaShluchim roll call of Nov 2026 (5787), as the AI transcript of the video gives it (data/sources/kinus-5787-roll-call.json; unchecked against the video): Georgia, established 1988, 4 shliachim. Ours is 1987 (Merkos's record). Not changed. Checked Dec 8 (fsu-01): Chabadpedia (https://chabadpedia.co.il/wiki/%D7%92%D7%90%D7%95%D7%A8%D7%92%D7%99%D7%94): the first emissary was Rabbi Shmuel Levitin, sent in 5676 (1916) to Kutaisi by the Rebbe Rashab; Chabad emissaries served there until 1946. In Tbilisi: 'בשנת תשס\"ה הגיעו לעיר הבירה טבילסי הרב מאיר וציפי קוזלובסקי וייסדו בה בית חב\"ד' (in 5765, 2005, Meir and Tzipi Kozlovsky came and founded a Chabad house; Merkos says 2003 for them). Ours stays 1987 (Merkos). Owner, Dec 8: the Rebbeim's earlier shluchim are part of the full history: each is its own record, with its own start and end, in data/history-records.json (a record can simply end). Today's center keeps its own year.",
+   "people": []
   },
   "237954": {
    "name": "Jewish Community of Vladivostok",
@@ -59292,7 +59256,7 @@
    "confidence": "low"
   },
   "4936718": {
-   "note": "Beis Moshiach (31 Oct 2019, 'Chabad Empire in Kazakhstan'): R' Yeshaya Cohen: 'We arrived in Alma Ata exactly fifty years after the passing of R' Levi Yitzchok [20 Av 5704], so Av 5754 (Aug 1994); 'This year marks twenty-five years of \"open\" activity' (Oct 2019). Kinus 5787 roll call: The Kinus HaShluchim roll call of Nov 2026 (5787), as the AI transcript of the video gives it (data/sources/kinus-5787-roll-call.json; unchecked against the video): Kazakhstan, established 1994, 12 shliachim. The same year. Checked Dec 8 (fsu-01): Earlier people: R' Hillel Liberow, a Chassid, was rav and shochet in Alma Ata until his passing on 8 Cheshvan 5743 (25 Oct 1982) (Beis Moshiach, 2019). Not used. Owner, Dec 8: the Rebbeim's earlier shluchim are part of the full history, recorded as their own eras (start and end, in 'eras'); today's center takes its own year only where there was no continuity (hemshech) to today.",
+   "note": "Beis Moshiach (31 Oct 2019, 'Chabad Empire in Kazakhstan'): R' Yeshaya Cohen: 'We arrived in Alma Ata exactly fifty years after the passing of R' Levi Yitzchok [20 Av 5704], so Av 5754 (Aug 1994); 'This year marks twenty-five years of \"open\" activity' (Oct 2019). Kinus 5787 roll call: The Kinus HaShluchim roll call of Nov 2026 (5787), as the AI transcript of the video gives it (data/sources/kinus-5787-roll-call.json; unchecked against the video): Kazakhstan, established 1994, 12 shliachim. The same year. Checked Dec 8 (fsu-01): Earlier people: R' Hillel Liberow, a Chassid, was rav and shochet in Alma Ata until his passing on 8 Cheshvan 5743 (25 Oct 1982) (Beis Moshiach, 2019). Not used. Owner, Dec 8: the Rebbeim's earlier shluchim are part of the full history: each is its own record, with its own start and end, in data/history-records.json (a record can simply end). Today's center keeps its own year.",
    "source": "https://beismoshiach.org/articles/chabad-empire-in-kazakhstan.html",
    "name": "Jewish Center Chabad Lubavitch",
    "city": "Almaty",
@@ -59309,28 +59273,7 @@
      "from": "1994"
     }
    ],
-   "hebrewDate": "20 Av 5754 (exactly fifty years after R' Levi Yitzchok's passing)",
-   "eras": [
-    {
-     "what": "Almaty's Chabad shul after WWII (refugees), Rabbi Yosef Nimotin's mikvah in his home (he kept the Ohel of Rabbi Levi Yitzchak), and R' Hillel Liberow, rav and shochet",
-     "where": "Almaty",
-     "people": [
-      "R' Hillel Liberow (died 8 Cheshvan 5743, Oct 1982)",
-      "Rabbi Yosef Nimotin (left the USSR in 5739, 1979)"
-     ],
-     "sentBy": "",
-     "from": "after WWII",
-     "until": "1982",
-     "hemshech": "no",
-     "sources": [
-      "https://chabadpedia.co.il/wiki/%D7%A7%D7%96%D7%97%D7%A1%D7%98%D7%9F",
-      "https://chabadpedia.co.il/wiki/%D7%94%D7%9C%D7%9C_%D7%9C%D7%99%D7%91%D7%A8%D7%95%D7%91",
-      "https://chabadpedia.co.il/wiki/%D7%99%D7%95%D7%A1%D7%A3_%D7%A0%D7%99%D7%9E%D7%95%D7%98%D7%99%D7%9F",
-      "https://beismoshiach.org/articles/chabad-empire-in-kazakhstan.html"
-     ],
-     "quote": "Chabadpedia: 'לאחר סיום מלחמת העולם השנייה ... הוקם בית כנסת חב\"די שפעל עד שנות הנו\"נים' (after WWII a Chabad shul was set up that ran until the 5750s, the 1990s). Beis Moshiach, 2019: R' Hillel Liberow 'was rav of the community and a shochet in Alma Ata for many years. He remained on shlichus there until his passing in 5743'. Checked Dec 8: Liberow, 'rav of the community and shochet in Alma Ata', stayed on the Rebbe's word and died there on 8 Cheshvan 5743 (25 Oct 1982); Nimotin, who kept the Ohel, left in 5739 (1979). When Cohen came in 1994 there was no shliach in Kazakhstan, and the shul he found opened only on Shabbos 10:00-12:00 with a gabbai, no rav (Beis Moshiach, 2019). So no hemshech: 12 years with no Chabad rav; today's year (1994) stands."
-    }
-   ]
+   "hebrewDate": "20 Av 5754 (exactly fifty years after R' Levi Yitzchok's passing)"
   },
   "extra-us-cincinnati-yeshiva-gedolah": {
    "name": "Yeshiva Gedolah Lubavitch Cincinnati",
@@ -60832,13 +60775,22 @@
    "name": "Beth Loubavitch of Sceaux",
    "city": "Sceaux",
    "shetach": "france",
-   "year": null,
-   "how": "listing",
-   "source": "https://www.chabad.org/jewish-centers/464530",
-   "confidence": "fallback",
-   "note": "CrownHeights.info, 9 Nov 2011, from Chabad.org (https://crownheights.info/shlichus/38897/welcoming-frances-very-first-chabad-on-campus/, read Dec 8, plain fetch): Rabbi Levi Mimoun 'first came with a friend for Chanukah four years ago' (Chanukah 2007, after this listing went up) and 'They were very happy that we came back'; the center the report is about is the campus house of 2011 (1564999). Chabadpedia (the Chabad wiki encyclopedia), the article on Rabbi Levi Yitzchak Mimoun (read Dec 8 through Firecrawl, the quote checked on the page) (an article with no sources) has him coming after his marriage in 5769 (2008-09). So this listing is older than the Mimouns' time, and no start was found for it. Its chabad.org listing went up on Jan 8 2007 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2007-01-08), for when the research is finished.",
-   "listed": "2007-01-08",
-   "people": []
+   "year": 2006,
+   "how": "stated",
+   "source": "https://crownheights.info/shlichus/38897/welcoming-frances-very-first-chabad-on-campus/",
+   "confidence": "low",
+   "note": "Chabad.org (Karen Schwartz), on CrownHeights.info 9 Nov 2011, 'Welcoming France's Very First Chabad on Campus' (https://crownheights.info/shlichus/38897/) (read Dec 9 through its WordPress API, the quote checked in the post's text): the Chabad House 'which Chabad-Lubavitch Rabbi Levi and Bracha Mimoun opened just four months ago in the southern Paris suburb of Sceaux' (July 2011, its premises); 'Levi Mimoun ... has been involved with Sceaux's residents ... for several years. He first came with a friend for Chanukah four years ago and reached out to area Jews.' Four years before Nov 2011 is Chanukah 2007, but the chabad.org listing with him went up on Jan 8 2007, so his first Chanukah there was most likely 2006. Chabadpedia (his article) has the couple settling in Sceaux after their wedding in 5769 (2008-09). LOW (an approximate 'years ago', reconciled with the listing date). Was no year fallback. Earlier note: CrownHeights.info, 9 Nov 2011, from Chabad.org (https://crownheights.info/shlichus/38897/welcoming-frances-very-first-chabad-on-campus/, read Dec 8, plain fetch): Rabbi Levi Mimoun 'first came with a friend for Chanukah four years ago' (Chanukah 2007, after this listing went up) and 'They were very happy that we came back'; the center the report is about is the campus house of 2011 (1564999). Chabadpedia (the Chabad wiki encyclopedia), the article on Rabbi Levi Yitzchak Mimoun (read Dec 8 through Firecrawl, the quote checked on the page) (an article with no sources) has him coming after his marriage in 5769 (2008-09). So this listing is older than the Mimouns' time, and no start was found for it. Its chabad.org listing went up on Jan 8 2007 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2007-01-08), for when the research is finished.",
+   "people": [
+    {
+     "name": "Rabbi Levi Mimoun",
+     "role": "founder",
+     "from": "2006"
+    },
+    {
+     "name": "Bracha Mimoun",
+     "role": "founder"
+    }
+   ]
   },
   "1564999": {
    "name": "Chabad on Campus Sceaux",
@@ -61516,24 +61468,43 @@
    "city": "Andorra la Vella",
    "shetach": "france",
    "year": 2024,
-   "how": "news",
+   "how": "stated",
    "source": "https://crownheights.info/chabad-news/888680/with-chabads-arrival-andorra-gets-its-first-rabbi/",
    "confidence": "high",
-   "note": "CrownHeights.info, 2 Dec 2024, from Chabad.org ('With Chabad's Arrival, Andorra Gets Its First Rabbi'): 'Rabbi Kuty Kalmenson, his wife Rochel, and their five children arrive to establish the nation's first permanent rabbinic presence, establishing Chabad-Lubavitch of Andorra'; Rabbi Kalmenson 'moved to Andorra with his family in November'. Its chabad.org listing went up Oct 1 2024, the same year. Before: no year (fallback). Its chabad.org listing went up on Oct 1 2024 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2024-10-01), for when the research is finished.",
-   "listed": "2024-10-01",
-   "people": []
+   "note": "Chabad.org News (Mendel Super), on CrownHeights.info 2 Dec 2024, 'With Chabad's Arrival, Andorra Gets Its First Rabbi' (https://crownheights.info/chabad-news/888680/) (read Dec 9 through its WordPress API, the quote checked in the post's text): 'the tiny principality of Andorra is making Jewish history this month as Rabbi Kuty Kalmenson, his wife Rochel, and their five children arrive to establish the nation's first permanent rabbinic presence, establishing Chabad-Lubavitch of Andorra.' COLlive ran 'New Shluchim to Andorra' on 4 Dec 2024. Its chabad.org listing went up Oct 1 2024. (put up ahead of the move). HIGH (a dated report of the opening, the same year as the listing). Was no year fallback. Earlier note: Its chabad.org listing went up on Oct 1 2024 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2024-10-01), for when the research is finished.",
+   "date": "2024-12",
+   "people": [
+    {
+     "name": "Rabbi Yekutiel (Kuty) Kalmenson",
+     "role": "founder",
+     "from": "2024"
+    },
+    {
+     "name": "Rochel Kalmenson",
+     "role": "founder",
+     "from": "2024"
+    }
+   ]
   },
   "6637583": {
    "name": "Beth Habad Lyon 3 Part-D.ieu",
    "city": "Lyon",
    "shetach": "france",
-   "year": null,
-   "how": "listing",
-   "source": "https://www.chabad.org/jewish-centers/6637583",
-   "confidence": "fallback",
-   "note": "Its chabad.org listing went up on Nov 6 2024 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2024-11-06), for when the research is finished.",
-   "listed": "2024-11-06",
-   "people": []
+   "year": 2024,
+   "how": "first-mention",
+   "source": "https://crownheights.info/chabad-news/905364/35-new-shluchim-receive-grants-fulfilling-the-rebbes-vision-on-his-123rd-birthday/",
+   "confidence": "low",
+   "note": "CrownHeights.info, 9 Apr 2025, '35 New Shluchim Receive Grants, Fulfilling the Rebbe's Vision on His 123rd Birthday' (https://crownheights.info/chabad-news/905364/35-new-shluchim-receive-grants-fulfilling-the-rebbes-vision-on-his-123rd-birthday/) (read Dec 9 through its WordPress API, the quote checked in the post's text): Merkos announces 'the next round of thirty-five new Shluchim couples who will be supported with seed grants', 'to help establish new Chabad centers'; 'many of the couples have already begun laying down roots'. In its list of the new shluchim: 'Rabbi Lipa & Mrs. Heni Gurewitz – Chabad of Part D.ieu, Lyon, France' (the listing's Rabbi Eliezer Gurewitz). Its chabad.org listing went up Nov 6 2024. So a new center, running by November 2024. LOW (a list of new couples; the year is the listing's, as they were new in April 2025 and listed in Nov 2024). Was no year fallback. Earlier note: Its chabad.org listing went up on Nov 6 2024 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2024-11-06), for when the research is finished.",
+   "people": [
+    {
+     "name": "Rabbi Eliezer (Lipa) Gurewitz",
+     "role": "founder"
+    },
+    {
+     "name": "Heni Gurewitz",
+     "role": "founder"
+    }
+   ]
   },
   "6519411": {
    "name": "Beth Chabad Paris 12e Bercy",
@@ -62916,7 +62887,7 @@
    "how": "stated",
    "source": "https://chabadpedia.co.il/wiki/%D7%96%D7%9C%D7%9E%D7%9F_%D7%98%D7%95%D7%91%D7%99%D7%94_%D7%90%D7%91%D7%9C%D7%A1%D7%A7%D7%99",
    "confidence": "medium",
-   "note": "Chabadpedia (the Chabad wiki encyclopedia), the article on Rabbi Zalman Tuvia Abelsky (read Dec 8 through Firecrawl, the quote checked on the page): 'בקיץ תשמ\"ט פנו אליו אנשי עזרת אחים וביקשוהו לנסוע לשליחות לקישינב ומולדובה. לאחר שהרבי נתן את הסכמתו וברכתו הוא נסע לשם' (in summer 5749 Ezras Achim asked him to go to Kishinev and Moldova; after the Rebbe gave his consent and blessing he went), and 'בראשית שנת תש\"נ הוא פתח ישיבה' (at the start of 5750 he opened a yeshiva). Summer 5749 is summer 1989. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. MEDIUM (one secondary source, a wiki biography).",
+   "note": "Chabadpedia (the Chabad wiki encyclopedia), the article on Rabbi Zalman Tuvia Abelsky (read Dec 8 through Firecrawl, the quote checked on the page): 'בקיץ תשמ\"ט פנו אליו אנשי עזרת אחים וביקשוהו לנסוע לשליחות לקישינב ומולדובה. לאחר שהרבי נתן את הסכמתו וברכתו הוא נסע לשם' (in summer 5749 Ezras Achim asked him to go to Kishinev and Moldova; after the Rebbe gave his consent and blessing he went), and 'בראשית שנת תש\"נ הוא פתח ישיבה' (at the start of 5750 he opened a yeshiva). Summer 5749 is summer 1989. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. MEDIUM (one secondary source, a wiki biography). Checked Dec 9 (fsu-02): Chabad of Moldova's own site agrees on 1989: Abelsky in a 2018 interview, 'Когда мы приехали в конце 1989 года' (we came at the end of 1989), and its Chief Rabbinate page, 'In 1989, Rabbi Zalman Abelsky zt\"l and Rebbetzin Leah Abelsky ... were sent to Moldova by the Lubavitcher Rebbe'; its About page and his biography there say 1990. His earlier shlichus (the Rebbe Rayatz sent him to Romania in 1948) is in data/history-records.json.",
    "hebrewYear": 5749,
    "season": "summer",
    "people": [
@@ -63793,13 +63764,24 @@
    "name": "Ganeinu International School & MAC (Menorah Academy of the Capital) Middle School",
    "city": "Beijing",
    "shetach": "china",
-   "year": null,
-   "how": "listing",
-   "source": "https://www.chabad.org/jewish-centers/214174",
-   "confidence": "batch",
-   "note": "The school of the Rohr Family Chabad Community Centre in Beijing: CrownHeights.info, 1 May 2006 (2102, (read Dec 8, plain fetch, the quote checked on the page)) mentions 'the Ganeinu school' in the new centre, so it was running by spring 2006. Its chabad.org listing date (2004-10-19) is an upload date, not an opening: listed 2004-10-19, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start). So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
-   "listed": "2004-10-19",
-   "people": []
+   "year": 2003,
+   "how": "stated",
+   "source": "https://www.lubavitch.com/jewish-school-opens-in-beijing/",
+   "confidence": "high",
+   "note": "Lubavitch.com, 28 Aug 2003, 'Jewish School Opens in Beijing' (https://www.lubavitch.com/jewish-school-opens-in-beijing/) (read Dec 9 through its WordPress API, the quote checked in the post's text): 'Chabad-Lubavitch of Beijing opened Ganenu, a Jewish preschool/kindergarten directed by Mrs. Dini Freundlich, who with her husband, Rabbi Shimon Freundlich are responsible for Chabad's youth programs in Beijing.' The listing's director is Mrs. Dini Freundlich; the MAC middle school in its name was added later. Its chabad.org listing went up Oct 19 2004, in a batch (not used). HIGH (a report of the opening at the time). Was no year batch. Earlier note: The school of the Rohr Family Chabad Community Centre in Beijing: CrownHeights.info, 1 May 2006 (2102, (read Dec 8, plain fetch, the quote checked on the page)) mentions 'the Ganeinu school' in the new centre, so it was running by spring 2006. Its chabad.org listing date (2004-10-19) is an upload date, not an opening: listed 2004-10-19, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start). So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
+   "date": "2003-08",
+   "people": [
+    {
+     "name": "Dini Freundlich",
+     "role": "founder",
+     "from": "2003"
+    },
+    {
+     "name": "Rabbi Shimon Freundlich",
+     "role": "founder",
+     "from": "2003"
+    }
+   ]
   },
   "3369562": {
    "name": "Kollel Torah",
@@ -63943,13 +63925,18 @@
    "name": "Chabad of Guangzhou",
    "city": "Guangzhou",
    "shetach": "china",
-   "year": null,
-   "how": "listing",
-   "source": "https://www.chabad.org/jewish-centers/176735",
-   "confidence": "batch",
-   "note": "Its chabad.org listing date (2004-09-20) is an upload date, not an opening: listed 2004-09-20, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start). So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
-   "listed": "2004-09-20",
-   "people": []
+   "year": 2003,
+   "how": "stated",
+   "source": "https://mikveh.blogspot.com/2006/07/chabad-stakes-claim-in-china.html",
+   "confidence": "low",
+   "note": "Larry Luxner, 'Chabad stakes claim in China', July 2006 (reprinted on the 'Lubavitch In the News' blog, 14 July 2006, https://mikveh.blogspot.com/2006/07/chabad-stakes-claim-in-china.html; read Dec 9, plain fetch, the quote checked on the page): 'Chabad of Guangzhou is only three years old'; 'Israeli-born Rabbi Eliyahu Rozenberg was sent to Guangzhou less than a year ago'. So begun about 2003, before Rabbi Rozenberg (2005-06). Its chabad.org listing went up Sep 20 2004, in a batch (not used). LOW (an age in a later article, so about 2003; the founder is not named). Was no year batch. Earlier note: Its chabad.org listing date (2004-09-20) is an upload date, not an opening: listed 2004-09-20, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start). So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
+   "people": [
+    {
+     "name": "Rabbi Eliyahu Rozenberg",
+     "role": "director",
+     "from": "2005"
+    }
+   ]
   },
   "7501580": {
    "name": "Chabad on Campus Nicosia",
@@ -63995,7 +63982,7 @@
    "how": "listing",
    "source": "https://www.chabad.org/jewish-centers/249322",
    "confidence": "batch",
-   "note": "Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 1 EST listings put up that day (134 that day in all). So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
+   "note": "Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 1 EST listings put up that day (134 that day in all). So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet. Checked Dec 9 (fsu-02): CrownHeights.info, 11 Oct 2013: 'In 2000, Rabbi Shmuel Kot and his wife settled here'; a new 'Beit Midrash and Children's Center' opened in Tallinn in late September 2013. That is after this listing went up (6 Jan 2005), so a new building, not its start; between 2000 and 2005, no year.",
    "listed": "2005-01-06",
    "people": []
   },
@@ -64007,7 +63994,7 @@
    "how": "listing",
    "source": "https://www.chabad.org/jewish-centers/332202",
    "confidence": "fallback",
-   "note": "Its chabad.org listing went up on Dec 2 2005 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2005-12-02), for when the research is finished.",
+   "note": "Its chabad.org listing went up on Dec 2 2005 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2005-12-02), for when the research is finished. Checked Dec 9 (fsu-02): CrownHeights.info, 29 Aug 2019 (a new building for Or Avner in Tbilisi): 'Rabbi Meir and Tzippy Kozlovsky, who direct Chabad's far-reaching operation for Georgia's 4,000 Jews, moved to the capital in 2005'. The school's own start is not stated, and it may be older than them (its listing went up Dec 2005).",
    "listed": "2005-12-02",
    "people": []
   },
@@ -64019,7 +64006,7 @@
    "how": "listing",
    "source": "https://www.chabad.org/jewish-centers/481571",
    "confidence": "fallback",
-   "note": "Its chabad.org listing went up on Feb 26 2007 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2007-02-26), for when the research is finished.",
+   "note": "Its chabad.org listing went up on Feb 26 2007 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2007-02-26), for when the research is finished. Checked Dec 9 (fsu-02): CrownHeights.info, 29 Aug 2019: the new Or Avner campus has 'side by side kindergarten and elementary buildings'; the Kozlovskys came to Tbilisi in 2005. The kindergarten's own start is not stated.",
    "listed": "2007-02-26",
    "people": []
   },
@@ -64103,7 +64090,7 @@
    "how": "same-place",
    "source": "https://beismoshiach.org/articles/chabad-empire-in-kazakhstan.html",
    "confidence": "medium",
-   "note": "A community's year is its first Chabad rabbi's: Rabbi Yeshaya Cohen came to Almaty in Av 5754 (1994; see the Jewish Center Chabad Lubavitch listing, 4936718, high). Merkos's record for this listing gives 1999 (The Rebbe's Impact (therebbesimpact.com, from Merkos L'Inyonei Chinuch's records)), probably the community's own start as an organization. Earlier people: Beis Moshiach's 2019 interview with the Cohens (also on ChabadInfo.com, 'The Chabad Empire In Kazakhstan'): 'R' Hillel Liberow, was rav of the community and a shochet in Alma Ata for many years. He remained on shlichus there until his passing in 5743' (8 Cheshvan 5743, 25 Oct 1982, per Chabadpedia). Owner, Dec 8: the Rebbeim's earlier shluchim are part of the full history, recorded as their own eras (start and end, in 'eras'); today's center takes its own year only where there was no continuity (hemshech) to today. Was no year batch. Earlier note: Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 3 KAZ listings put up that day (134 that day in all); 1 of the 1 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
+   "note": "A community's year is its first Chabad rabbi's: Rabbi Yeshaya Cohen came to Almaty in Av 5754 (1994; see the Jewish Center Chabad Lubavitch listing, 4936718, high). Merkos's record for this listing gives 1999 (The Rebbe's Impact (therebbesimpact.com, from Merkos L'Inyonei Chinuch's records)), probably the community's own start as an organization. Earlier people: Beis Moshiach's 2019 interview with the Cohens (also on ChabadInfo.com, 'The Chabad Empire In Kazakhstan'): 'R' Hillel Liberow, was rav of the community and a shochet in Alma Ata for many years. He remained on shlichus there until his passing in 5743' (8 Cheshvan 5743, 25 Oct 1982, per Chabadpedia). Owner, Dec 8: the Rebbeim's earlier shluchim are part of the full history: each is its own record, with its own start and end, in data/history-records.json (a record can simply end). Today's center keeps its own year. Was no year batch. Earlier note: Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 3 KAZ listings put up that day (134 that day in all); 1 of the 1 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
    "listed": "2005-01-06",
    "people": [
     {
@@ -64250,7 +64237,7 @@
    "how": "listing",
    "source": "https://www.chabad.org/jewish-centers/118693",
    "confidence": "fallback",
-   "note": "Its chabad.org listing went up on Feb 27 2002 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2002-02-27), for when the research is finished.",
+   "note": "Its chabad.org listing went up on Feb 27 2002 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2002-02-27), for when the research is finished. Checked Dec 9 (fsu-02): Chabad of Moldova's site (2018): the community paper 'Истоки' was 'созданной рэб Залманом' (created by Reb Zalman Abelsky), now 'Истоки Жизни', published by Chabad Lubavitch Moldova. No year for its first issue found.",
    "listed": "2002-02-27",
    "people": []
   },
@@ -64262,7 +64249,7 @@
    "how": "listing",
    "source": "https://www.chabad.org/jewish-centers/6769385",
    "confidence": "fallback",
-   "note": "Its chabad.org listing went up on Feb 13 2025 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2025-02-13), for when the research is finished.",
+   "note": "Its chabad.org listing went up on Feb 13 2025 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2025-02-13), for when the research is finished. Checked Dec 9 (fsu-02): Chabad of Moldova's site: CYP Moldova held a night in the sukkah in Oct 2026; no start found.",
    "listed": "2025-02-13",
    "people": []
   },
@@ -64477,85 +64464,9 @@
    "how": "listing",
    "source": "https://www.chabad.org/jewish-centers/249317",
    "confidence": "batch",
-   "note": "Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 7 UZB listings put up that day (134 that day in all). So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet. Checked Dec 8 (fsu-01): Earlier people (Chabadpedia, https://chabadpedia.co.il/wiki/%D7%A1%D7%9E%D7%A8%D7%A7%D7%A0%D7%93): the Rebbe Rashab's emissaries Rabbi Shlomo Yehuda Leib Eliezrov and Rabbi Avraham Chaim Naeh (who came in 5671, 1911, to take his uncle Eliezrov's place), and the Rebbe Rayatz's emissary Rabbi Simcha Gorodetsky, who founded a Talmud Torah on arriving in 5686 (1926); in the 1990s 'הרב עמנואל שמעונוב - שליח ורב העיר' (Rabbi Emanuel Shimonov, shliach and the city's rabbi). Owner, Dec 8: the Rebbeim's earlier shluchim are part of the full history, recorded as their own eras (start and end, in 'eras'); today's center takes its own year only where there was no continuity (hemshech) to today. Not dated for now.",
+   "note": "Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 7 UZB listings put up that day (134 that day in all). So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet. Checked Dec 8 (fsu-01): Earlier people (Chabadpedia, https://chabadpedia.co.il/wiki/%D7%A1%D7%9E%D7%A8%D7%A7%D7%A0%D7%93): the Rebbe Rashab's emissaries Rabbi Shlomo Yehuda Leib Eliezrov and Rabbi Avraham Chaim Naeh (who came in 5671, 1911, to take his uncle Eliezrov's place), and the Rebbe Rayatz's emissary Rabbi Simcha Gorodetsky, who founded a Talmud Torah on arriving in 5686 (1926); in the 1990s 'הרב עמנואל שמעונוב - שליח ורב העיר' (Rabbi Emanuel Shimonov, shliach and the city's rabbi). Owner, Dec 8: the Rebbeim's earlier shluchim are part of the full history: each is its own record, with its own start and end, in data/history-records.json (a record can simply end). Today's center keeps its own year. Not dated for now.",
    "listed": "2005-01-06",
-   "people": [],
-   "eras": [
-    {
-     "what": "The Rebbe Rashab's emissaries to Samarkand: Rabbi Shlomo Yehuda Leib Eliezrov (sent from Hebron, rav of the city and of its Bukharan community, a beis din), then also his nephew Rabbi Avraham Chaim Naeh, who taught, fixed the shechita and printed 'Chinuch LaNaar' for the Bukharan Jews",
-     "where": "Samarkand",
-     "people": [
-      "Rabbi Shlomo Yehuda Leib Eliezrov (about 1890-1920)",
-      "Rabbi Avraham Chaim Naeh (from 1911)"
-     ],
-     "sentBy": "the Rebbe Rashab",
-     "from": "1890",
-     "until": "1920",
-     "hemshech": "possible",
-     "sources": [
-      "https://chabadpedia.co.il/wiki/%D7%90%D7%95%D7%96%D7%91%D7%A7%D7%99%D7%A1%D7%98%D7%9F",
-      "https://chabadpedia.co.il/wiki/%D7%A1%D7%9E%D7%A8%D7%A7%D7%A0%D7%93",
-      "https://chabadpedia.co.il/wiki/%D7%97%D7%96%D7%A7%D7%99%D7%94%D7%95_%D7%A7%D7%99%D7%99%D7%A7%D7%95%D7%91",
-      "https://www.queensjewishlink.com/index.php/local/20-community-corner/by-sergey-kadinsky/12106-rabbi-emanuel-shimonov-reflects-on-30-years-since-immigrating"
-     ],
-     "quote": "Chabadpedia (Uzbekistan): Eliezrov 'נשלח בשנת תרנ\"ב (ואולי אף מספר שנים קודם) ... ובברכת רבו אדמו\"ר הרש\"ב, שם שימש כרב העיר והקהילה הבוכרית' (sent in 5652, 1892, perhaps a few years earlier, with the Rebbe Rashab's blessing; rav of the city and the Bukharan community); Queens Jewish Link (2025): 'Chabad shliach Rabbi Shlomo Leib Eliezrov, who settled in Samarkand in 1890'. Chabadpedia (Kaikov): 'בשנת תר\"פ כאשר הרב אליעזרוב השלים את שליחותו' (in 5680, 1920, he finished his shlichus). Hemshech: see the Bukharan line below."
-    },
-    {
-     "what": "The Bukharan rabbis Eliezrov taught, and their underground: Rabbi Chizkiyahu Kaikov, Eliezrov's student, whom Eliezrov sent back in 1920 to serve as rav, later chief rabbi of Samarkand and one of the heads of its Chabad group, given the shlichus of mikvaos by the Rebbe Rayatz in 5686 (died 1966); Rabbi Daniel Shakarov, Eliezrov's student, who ran a yeshiva and took it underground when it was closed in 1930, 'continuing to educate generations of Bukharian youths during the Soviet period' with a method Chabad made; and Rabbi Emanuel Shimonov (born 1961 in Samarkand, taught in that underground), whom Chabadpedia calls the Rebbe's shliach and the city's rabbi in the 1990s (his family left in 1994; he served in Uzbekistan about three more years)",
-     "where": "Samarkand",
-     "people": [
-      "Rabbi Chizkiyahu Kaikov (rav from 1920, died 10 Teves 5726, 1966)",
-      "Rabbi Daniel Shakarov",
-      "Rabbi Emanuel Shimonov (1990s)"
-     ],
-     "sentBy": "Eliezrov (the Rebbe Rashab's shliach); Kaikov also by the Rebbe Rayatz",
-     "from": "1920",
-     "until": "mid 1990s",
-     "hemshech": "possible",
-     "sources": [
-      "https://chabadpedia.co.il/wiki/%D7%97%D7%96%D7%A7%D7%99%D7%94%D7%95_%D7%A7%D7%99%D7%99%D7%A7%D7%95%D7%91",
-      "https://www.queensjewishlink.com/index.php/local/20-community-corner/by-sergey-kadinsky/12106-rabbi-emanuel-shimonov-reflects-on-30-years-since-immigrating",
-      "https://chabadpedia.co.il/wiki/%D7%90%D7%95%D7%96%D7%91%D7%A7%D7%99%D7%A1%D7%98%D7%9F"
-     ],
-     "quote": "Queens Jewish Link (5 Feb 2025), Shimonov: 'This underground cheder operated under a method created by Chabad ... Among his teachers was Rabbi Daniel Shakarov, a talmid of Chabad shliach Rabbi Shlomo Leib Eliezrov ... When it was closed by the government in 1930, he took the classes underground'. If this line counts as Chabad's, Samarkand runs unbroken from about 1890 to the mid 1990s. Still to check: 1997-2005, before Rabbi Yitzchak Jacobson (Merkos's record, 2005; 'Samarkand's chief Rabbi Isaac Jacobson', FJC, April 2007)."
-    },
-    {
-     "what": "The Rebbe Rayatz's emissary Rabbi Simcha Gorodetsky: a large Talmud Torah and 'Tiferes Bachurim' (150 students at first, about a thousand later, 25 melamdim), until WWII",
-     "where": "Samarkand",
-     "people": [
-      "Rabbi Simcha Gorodetsky"
-     ],
-     "sentBy": "the Rebbe Rayatz",
-     "from": "1926",
-     "until": "WWII",
-     "hemshech": "no",
-     "sources": [
-      "https://chabadpedia.co.il/wiki/%D7%A1%D7%9E%D7%A8%D7%A7%D7%A0%D7%93",
-      "https://veyadata.org/ (data/veyadata, event 1926)"
-     ],
-     "quote": "'מיד עם בואו לסמרקנד בשנת תרפ\"ו יסד \"תלמוד תורה\" גדול' (as soon as he came to Samarkand in 5686 he founded a large Talmud Torah)."
-    },
-    {
-     "what": "The Chabad community of the war refugees and the Samarkand underground: Tomchei Tmimim Samarkand (reorganized Sept 1942, closed Dec 1945; refounded underground in the 1950s with ten students under Rabbi Michoel Mishulovin), three minyanim, and Rabbi Eliyahu Levin, rav of the Lubavitch community (died 1968)",
-     "where": "Samarkand",
-     "people": [
-      "Rabbi Eliyahu Levin (died 2 Adar 5728, 1968)",
-      "Rabbi Michoel Mishulovin",
-      "Rabbi Hillel Zaltzman"
-     ],
-     "sentBy": "",
-     "from": "1941",
-     "until": "early 1970s",
-     "hemshech": "no",
-     "sources": [
-      "https://chabadpedia.co.il/wiki/%D7%A1%D7%9E%D7%A8%D7%A7%D7%A0%D7%93",
-      "https://chabadpedia.co.il/wiki/%D7%90%D7%9C%D7%99%D7%94%D7%95_%D7%9C%D7%95%D7%99%D7%9F",
-      "https://chabadpedia.co.il/wiki/%D7%90%D7%95%D7%96%D7%91%D7%A7%D7%99%D7%A1%D7%98%D7%9F",
-      "https://veyadata.org/ (data/veyadata, events 1941-10, 1942-09, 1945-12)"
-     ],
-     "quote": "'עד התחלות שנות הלמ\"דים הראשונות, חסידי חב\"ד בסמרקנד החזיקו מדי שבת 3 מניינים' (until the early 5730s the Chassidim kept three minyanim every Shabbos); 'בשנות הלמ\"דים הראשונות עלו רוב מוחלט של אנ\"ש לארץ הקודש' (in the early 5730s nearly all made aliyah). The Bukharan line above carried on."
-    }
-   ]
+   "people": []
   },
   "119548": {
    "name": "Bibliotheque Chayah Mouchka Lubavitch",
@@ -64768,7 +64679,7 @@
    "how": "range",
    "source": "https://www.chabad.org/jewish-centers/119247",
    "confidence": "by2004",
-   "note": "No start year found. A department of Chabad of Latvia in Riga; no year for it. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+   "note": "No start year found. A department of Chabad of Latvia in Riga; no year for it. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up. Checked Dec 9 (fsu-02): Lechaim, June 2002 (issue 122), on ten years of the Glazmans in Riga (since 1992): 'открыты национальные детский сад и школа, работают зимний и летний детские лагеря' (a kindergarten and school opened, winter and summer camps run). So the camps ran by 2002; not a year.",
    "by": 2004,
    "people": []
   },
@@ -64860,13 +64771,19 @@
    "name": "Synagogue Chabad",
    "city": "Kishinev",
    "shetach": "moldova",
-   "year": null,
-   "how": "range",
-   "source": "https://www.chabad.org/jewish-centers/119529",
-   "confidence": "by2004",
-   "note": "No start year found. A department of Chabad Lubavitch of Moldova (117940, dated 1989 from Rabbi Zalman Abelsky's arrival); no year for this department. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
-   "by": 2004,
-   "people": []
+   "year": 1989,
+   "how": "stated",
+   "source": "https://chabad.md/glazier-shul-in-chisinau/",
+   "confidence": "low",
+   "note": "Chabad of Moldova's page on the Glazier Shul (the 'Синагога стекольщиков' on Chabad-Lubavitch Street 8, 'known today as the central synagogue of Chabad in Chisinau', the one synagogue that stayed open under Soviet rule): 'After the fall of the Soviet Union, emissaries of Chabad, Rabbi Zalman Abelsky of blessed memory and his wife Leah, arrived in Chisinau and began rebuilding Jewish communal life. Since then, Glazier Shul has become the active Jewish center of the city'. Abelsky in an interview on the same site (2018): 'Когда мы приехали в конце 1989 года' (when we came, at the end of 1989). So the synagogue became Chabad's when the Abelskys came, the year of Chabad Lubavitch of Moldova (117940, 1989). LOW: that this listing is the Glazier Shul is our reading (it is Chabad's synagogue in Kishinev). Was no year by2004. Earlier note: No start year found. A department of Chabad Lubavitch of Moldova (117940, dated 1989 from Rabbi Zalman Abelsky's arrival); no year for this department. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+   "people": [
+    {
+     "name": "Rabbi Zalman Abelsky",
+     "role": "founder",
+     "from": "1989",
+     "note": "until his passing, 29 Sivan 5774 (2014)"
+    }
+   ]
   },
   "119880": {
    "name": "Meals on Wheels",
@@ -65544,13 +65461,23 @@
    "name": "Mishpacha Orphanage",
    "city": "Odessa",
    "shetach": "ukraine",
-   "year": null,
-   "how": "listing",
-   "source": "https://www.chabad.org/jewish-centers/3423075",
-   "confidence": "fallback",
-   "note": "Its chabad.org listing went up on Sep 5 2016 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2016-09-05), for when the research is finished.",
-   "listed": "2016-09-05",
-   "people": []
+   "year": 2000,
+   "how": "stated",
+   "source": "https://fjc-fsu.org/odessas-orphans-like-my-own-children/",
+   "confidence": "medium",
+   "note": "The Federation of Jewish Communities of the CIS, 29 Oct 2019, 'Odessa's Orphans – Like My Own Children' (https://fjc-fsu.org/odessas-orphans-like-my-own-children/) (read Dec 9 through its WordPress API, the quote checked in the post's text): 'Aleksandra Zyeva was two years old when she was brought to the Mishpacha Orphanage in Odessa, Ukraine in 2000'; 'Since it opened its doors eighteen years ago, Mishpacha has cared for 285 boys and girls'. Chabad.org (Mendel Super), on CrownHeights.info 18 Sep 2022 (https://crownheights.info/chabad-news/790789/) (read Dec 9 through its WordPress API, the quote checked in the post's text): 'Wolff and her husband, Rabbi Avraham Wolff, have operated an orphanage in Odessa since 2000'. (The federation's 'From Heartbreak to Hope', 21 Dec 2016, has the Wolffs first meeting the problem of abandoned children in summer 2001.) Its chabad.org listing went up Sep 5 2016. MEDIUM (two later accounts agree on 2000; a third points to 2001). Was no year fallback. Earlier note: Its chabad.org listing went up on Sep 5 2016 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2016-09-05), for when the research is finished.",
+   "people": [
+    {
+     "name": "Rabbi Avraham Wolff",
+     "role": "founder",
+     "from": "2000"
+    },
+    {
+     "name": "Chaya Wolff",
+     "role": "founder",
+     "from": "2000"
+    }
+   ]
   },
   "251522": {
    "name": "Summer Camp Gan Isroel",
@@ -67539,13 +67466,21 @@
    "name": "Chabad Alkmaar",
    "city": "Alkmaar",
    "shetach": "netherlands",
-   "year": null,
-   "how": "listing",
-   "source": "https://www.chabad.org/jewish-centers/7420823",
-   "confidence": "fallback",
-   "note": "No start year found: searched Dec 9 by a Firecrawl research agent over the web (its own site, chabad.org, COLlive, CrownHeights.info, Chabadpedia, the local Jewish press), nothing stated a year. Its chabad.org listing went up Jul 29 2026. Fallback (no year; the listing date kept).",
-   "listed": "2026-07-29",
-   "people": []
+   "year": 2025,
+   "how": "first-mention",
+   "source": "https://crownheights.info/chabad-news/905364/35-new-shluchim-receive-grants-fulfilling-the-rebbes-vision-on-his-123rd-birthday/",
+   "confidence": "low",
+   "note": "CrownHeights.info, 9 Apr 2025, '35 New Shluchim Receive Grants, Fulfilling the Rebbe's Vision on His 123rd Birthday' (https://crownheights.info/chabad-news/905364/35-new-shluchim-receive-grants-fulfilling-the-rebbes-vision-on-his-123rd-birthday/) (read Dec 9 through its WordPress API, the quote checked in the post's text): Merkos announces 'the next round of thirty-five new Shluchim couples who will be supported with seed grants', 'to help establish new Chabad centers'; 'many of the couples have already begun laying down roots'. In its list of the new shluchim: 'Rabbi Pinny & Mrs. Shterny Spiero – Chabad of Alkmaar, Alkmaar, The Netherlands'. So a new center being set up in 2025 (Anash.org also reported them introduced as the newest shluchim to Alkmaar at the Netherlands' Hey Teves kinus, not readable here). Its chabad.org listing went up Jul 29 2026. LOW (a list of new couples, not a report of the opening; they may have begun late in 2024). Was no year fallback. Earlier note: No start year found: searched Dec 9 by a Firecrawl research agent over the web (its own site, chabad.org, COLlive, CrownHeights.info, Chabadpedia, the local Jewish press), nothing stated a year. Its chabad.org listing went up Jul 29 2026. Fallback (no year; the listing date kept).",
+   "people": [
+    {
+     "name": "Rabbi Pinny Spiero",
+     "role": "founder"
+    },
+    {
+     "name": "Shterny Spiero",
+     "role": "founder"
+    }
+   ]
   },
   "extra-netherlands-amstelveen": {
    "name": "Chabad House Amstelveen",
@@ -67960,11 +67895,22 @@
    "city": "Le Cannet",
    "shetach": "france",
    "year": 2014,
-   "how": "news",
+   "how": "stated",
    "source": "https://www.lubavitch.com/despite-emigration-a-jewish-center-opens-in-france/",
    "confidence": "medium",
-   "note": "Lubavitch.com, 2 May 2018 ('Despite Emigration, A Jewish Center Opens in France'): 'In 2014 the Matusofs appointed Rabbi Levi Gourevitch and his wife Mouchka to begin running activities for Le Cannet's growing Jewish community'; the Chabad house and synagogue was inaugurated April 22 2018. COL, 29 Apr 2018 (col.org.il/news/110839) says it was 'three years ago' (about 2015), so medium. Before: no year (open). No start year found: searched Dec 9 by a Firecrawl research agent over the web (its own site, chabad.org, COLlive, CrownHeights.info, Chabadpedia, the local Jewish press), nothing stated a year. Not on chabad.org, so no listing date either.",
-   "people": []
+   "note": "Lubavitch.com, 2 May 2018, 'Despite Emigration, A Jewish Center Opens in France' (https://www.lubavitch.com/despite-emigration-a-jewish-center-opens-in-france/) (read Dec 9 through its WordPress API, the quote checked in the post's text): 'In 2014 the Matusofs appointed Rabbi Levi Gourevitch and his wife Mouchka to begin running activities for Le Cannet's growing Jewish community'; the Chabad house and synagogue, Le Cannet's first, was inaugurated on 22 April 2018 (new premises, not its start). Not on chabad.org. MEDIUM (one later source, Chabad's own news service). Was no year open. Earlier note: No start year found: searched Dec 9 by a Firecrawl research agent over the web (its own site, chabad.org, COLlive, CrownHeights.info, Chabadpedia, the local Jewish press), nothing stated a year. Not on chabad.org, so no listing date either.",
+   "people": [
+    {
+     "name": "Rabbi Levi Gourevitch",
+     "role": "founder",
+     "from": "2014"
+    },
+    {
+     "name": "Mouchka Gourevitch",
+     "role": "founder",
+     "from": "2014"
+    }
+   ]
   },
   "extra-fr-marseille-mazargues": {
    "name": "Beth Habad Marseille 9e Mazargues",
@@ -68403,12 +68349,23 @@
    "name": "Chabad of Transnistria – Bendery Synagogue",
    "city": "Bendery",
    "shetach": "moldova",
-   "year": null,
-   "how": "range",
-   "source": "",
-   "confidence": "open",
-   "note": "No start year found: searched Dec 9 by a Firecrawl research agent over the web (its own site, chabad.org, COLlive, CrownHeights.info, Chabadpedia, the local Jewish press), nothing stated a year. Not on chabad.org, so no listing date either.",
-   "people": []
+   "year": 2022,
+   "how": "first-mention",
+   "source": "https://chabad.md/photo-from-bender/",
+   "confidence": "low",
+   "note": "Chabad of Moldova's own news, 25 Oct 2022, 'PHOTO FROM BENDER': 'Chabad Rabbi Mendy Gotzel, along with his wife Leah, led the prayers and celebrations'; its Russian post the same day on Sukkos in Bender calls him 'Посланник Хабада – раввин Приднестровья' (Chabad's emissary, the rabbi of Transnistria), and on 2 Dec 2022 it invites the Jews of Bender 'каждую пятницу и субботу к встрече Шаббата с раввином Приднестровья Менделем Гоцель' (every Friday and Shabbos, to Shabbos with the rabbi of Transnistria, Mendel Gotzel). Before that the Gotzels were Kishinev shluchim who came to Bender for the holidays (the Seder from Pesach 2019; a Chanukah trip in Dec 2021; online classes in Jan 2022; the May 2022 Seder 'for the communities of Bender and Beltsy'). On 17 Jan 2024 the Kishinev kindergarten said goodbye to the family 'в честь переезда ... в Бендеры' (on their move to Bender). LOW: Oct 2022 is the first mention of him as the rabbi there, not a stated start (the site's posts from Jan to Oct 2022 still have him visiting). Was no year open. Earlier note: No start year found: searched Dec 9 by a Firecrawl research agent over the web (its own site, chabad.org, COLlive, CrownHeights.info, Chabadpedia, the local Jewish press), nothing stated a year. Not on chabad.org, so no listing date either.",
+   "people": [
+    {
+     "name": "Rabbi Mendel (Mendy) Gotzel",
+     "role": "director",
+     "from": "2022"
+    },
+    {
+     "name": "Leah Gotzel",
+     "role": "co-director",
+     "from": "2022"
+    }
+   ]
   },
   "extra-moldova-beltsy": {
    "name": "Chabad of Beltsy",
@@ -68418,7 +68375,7 @@
    "how": "range",
    "source": "",
    "confidence": "open",
-   "note": "No start year found: searched Dec 9 by a Firecrawl research agent over the web (its own site, chabad.org, COLlive, CrownHeights.info, Chabadpedia, the local Jewish press), nothing stated a year. Not on chabad.org, so no listing date either.",
+   "note": "No start year found: searched Dec 9 by a Firecrawl research agent over the web (its own site, chabad.org, COLlive, CrownHeights.info, Chabadpedia, the local Jewish press), nothing stated a year. Not on chabad.org, so no listing date either. Checked Dec 9 (fsu-02): Chabad of Moldova's news has the Kishinev shluchim visiting Beltsy for Chanukah (Dec 2018) and a Seder 'for the communities of Bender and Beltsy' (May 2022); no resident rabbi named.",
    "people": []
   },
   "extra-moldova-airport": {
@@ -68429,7 +68386,7 @@
    "how": "range",
    "source": "",
    "confidence": "open",
-   "note": "No start year found: searched Dec 9 by a Firecrawl research agent over the web (its own site, chabad.org, COLlive, CrownHeights.info, Chabadpedia, the local Jewish press), nothing stated a year. Not on chabad.org, so no listing date either.",
+   "note": "No start year found: searched Dec 9 by a Firecrawl research agent over the web (its own site, chabad.org, COLlive, CrownHeights.info, Chabadpedia, the local Jewish press), nothing stated a year. Not on chabad.org, so no listing date either. Checked Dec 9 (fsu-02): Chabad of Moldova's page 'Airport Chabad Center' (2026): a Chabad house at Kishinev International Airport, run by Rabbi Shmuel Zalmanov, 'not currently active'; no opening date given. Rabbi Zushe Abelsky (COLlive's Illuminations, Nov 2025): 'Meeting the needs as they appeared, we opened a Chabad house in the airport', also no year.",
    "people": []
   },
   "extra-bangkok-even-chen": {

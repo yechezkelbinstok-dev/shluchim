@@ -208,6 +208,8 @@ Rejected: years after the chabad.org listing (Sceaux 2011, Guangzhou 2005, Chate
 Sokolniki 2019, Khmelnytskyi 2018); another house's year (Amstelveen, Orei Hassode = Morumbi, Rome Shaikevitz =
 Piazza Bologna, Budapest 13th district); no first-season evidence (Bansko); Dijon (joined a veteran couple; a school).
 Mushroom hits left out (Siargao, BGC, Hiriketiya, Kyoto, Namibia, El Tunco, Anatevka, Manila).
+On merging: another session's batch w-02 had Andorra 2024 and Le Cannet 2014 too; its entries were kept, so r6-01
+adds 7 here.
 Correction: Sefer HaShluchim online (Shturem) has only about 30 profiles, all used on Dec 7.
 
 ## Leads per listing (to verify, then enter)

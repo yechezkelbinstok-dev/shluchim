@@ -27,22 +27,33 @@ Pavlodar 2002; Orsha 2004 high (Ershko, Jan 2004); Bobruisk range by 2005; Mogil
 school 1995, Chabad of Latvia 1992 high; Jurmala 2022 low (came summer 2023); Baku 2001 (Brook); Sumgait 2006 low.
 
 ## Owner rule (Dec 8): the Rebbeim's earlier shluchim are part of the full history
-"When I do the full history thing, absolutely, they are emissaries of the Rebbeim ... It just has to be done properly
-if there was no Hemshech till today." So each earlier era is its own record, `eras` on today's listing for the place
-(`work/founding-years/fsu/eras01.py`): what, where, people, sentBy, from, until, `hemshech` ("no": a known break, so
-today's center keeps its own year; "unknown": to check, and if it ran on unbroken the center's year goes back),
-sources, quote. The research page shows them under "Earlier eras".
-- Georgia (237922): Levitin's network from Kutaisi, 1916-1946 (the Rebbe Rashab, then the Rebbe Rayatz). Hemshech: no.
-- Tashkent (117887): the Chabad community 1941-1971/72. Checked: its rav Pevzner died in 1971 and its leaders left in
-  1971-72; Gurevitch came back from Crown Heights in 1990. Hemshech: no; 1990 stands.
-- Almaty (4936718): the post-war Chabad shul, Nimotin (left 1979), Liberow (rav, died 8 Cheshvan 5743, 25 Oct 1982).
-  Checked: when Cohen came in 1994 there was no shliach and the shul had only a gabbai. Hemshech: no; 1994 stands.
-- Samarkand (249317): four eras. The Ashkenazi refugee community (1941 to the early 1970s) and Gorodetsky (1926 to
-  WWII) ended. But Eliezrov's line among the Bukharan Jews may run on: Eliezrov (settled about 1890, the Rebbe
-  Rashab's shliach, to 1920), his students Kaikov (rav from 1920, died 1966) and Shakarov (yeshiva, underground from
-  1930 through the Soviet period), and Shimonov, taught in that underground, the Rebbe's shliach and city rabbi in
-  the 1990s (Chabadpedia; Queens Jewish Link, 2025). Hemshech: possible, owner to decide; 1997-2005 (before
-  Jacobson) still to check. If it counts, Samarkand's year is about 1890 (it has no year now).
+"When I do the full history thing, absolutely, they are emissaries of the Rebbeim." And: "Why does there have to be
+continuity? You know a dot can disappear." So there is no continuity question. Each earlier shlichus, yeshiva or
+community is its own record, with who, sent by whom, from where, where, from, until and sources, in
+`data/history-records.json` (built by `work/history/build_records.py`; notes `work/history/notes.md`). A record that
+ended simply ends. Today's center keeps its own year. The research page shows the records linked to a listing under
+"Earlier history here". (The `eras` field and `eras01.py` from earlier on Dec 8 are gone; their content is in the
+records.)
+- Georgia (237922): Levitin's network from Kutaisi, 1916-1946, and the Tomchei Tmimim branches there.
+- Tashkent (117887): the Chabad community 1941-1971 (its rav Pevzner died in 1971 and its leaders left in 1971-72);
+  Tomchei Tmimim Tashkent 1943 to the late 1960s.
+- Almaty (4936718, 249353): the post-war Chabad shul; Liberow (rav, died 8 Cheshvan 5743, 25 Oct 1982; the same
+  Hillel Liberow the Rebbe Rayatz sent to Orsha in 1921); Nimotin (left 1979).
+- Samarkand (249317): Eliezrov (about 1890-1920, the Rebbe Rashab's shliach, from Hebron), Naeh (1911), Kaikov (rav
+  1920-1966), Shakarov's underground yeshiva (from 1930), Gorodetsky (1926 to WWII), Tomchei Tmimim (1941-1946), the
+  refugee community (1941 to the early 1970s), Shimonov (the Rebbe's shliach in the 1990s).
+
+## Batch fsu-02 (Dec 9)
+New source: Chabad of Moldova's own site, chabad.md (WordPress JSON, plain fetch; 2,148 posts and pages, 2008-2026).
+COL now puts a bot check in front of plain requests, so it was not used. `work/founding-years/fsu/fsu02.py`.
+- Bender (Chabad of Transnistria): 2022 low, first mention of Rabbi Mendy Gotzel as the rabbi there (Oct 2022); he
+  came for holidays from Kishinev from 2019 and moved to Bender in Jan 2024.
+- Kishinev's Chabad synagogue (119529): 1989 low, the Glazier Shul, Chabad's since the Abelskys came (end of 1989).
+- Notes only: Chabad of Moldova (117940, its own site agrees on 1989), Istoki (created by Abelsky, no year), CYP, the
+  airport Chabad house (no date, now closed), Beltsy (visits only), Tbilisi's Or Avner school and kindergarten (the
+  Kozlovskys came in 2005; the school's start not stated), Tallinn's Yeladim (Kot from 2000; the 2013 children's
+  center is a later building), Riga's camps (running by 2002).
+- FSU outside Russia and Ukraine now: 38 of 70 with a real year (9 high, 23 medium, 6 low).
 
 ## Left
 - No entry yet: Bukhara mikvah; Mogilev school and Sunday school; Minsk kindergarten and school; Riga mikvah;
