@@ -49,10 +49,11 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
   Then od-03 (owner: "absolutely change that"): directory lines are first mentions (years, medium), not ranges: 20
   listings to 1984, Montpellier 1996, Bryansk 2000, La Plata 1996, West Palm Beach 1994, Creteil 1975, UM 1973;
   4 newly dated (Hamilton, Montpellier, Bryansk, Wellington). last-67.md "Batch od-03".
-  Then round 5 (batches r5-01 to r5-03, 44 years): news sweep 7 (Dusseldorf, Kiryat Ata, Cambridge Hebrew School,
-  Krefeld, Corsica, Mayanot Women's Campus, Kikar Hamedina); archived loubavitch.fr delegate lists 2018/2019/2022 and
-  profiles, 33 French first mentions; Aminadav 2016, Brooklin 2008, Bansko 2020, Chai Center Milano 2026. The per-listing
-  old-guide sweep (sweep3.py) was not finished or reviewed: rerun. last-67.md "Round 5".
+  Then round 5: 7 start years from the news sweep (Cambridge Hebrew School, Mayanot Women's Campus, Corsica, Chai
+  Center Milano; weaker: Kiryat Ata, Dusseldorf, Kikar Hamedina). Batch r5-04 undid every "there by" first mention
+  (37 from archived directory copies, and Wellington, Hamilton, Montpellier, Bryansk from od-03): owner, Dec 9, a
+  directory line is NOT a year, kept only as a lead in the note. Never date a place from a directory line again.
+  The per-listing old-guide sweep (sweep3.py) was not finished or reviewed. last-67.md "Round 5".
 - Listing date as a year outside the US/Canada (Dec 9, high years vs listings after 22 Jul 2004): 3+ years late for
   24% of 90 (16% of the 79 founded 2005 or later); the US/Canada 9% of 657 (4% of 617). Late ones are mostly
   pre-2005 centers listed later. Israel 25% of 16.

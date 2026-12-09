@@ -150,7 +150,15 @@ research it." So a directory line is a first mention (the file's rule: the year 
   asparagus by the owner's Nov 1 note, not the Mangels' Blue Ash), Sandton (two listings; the line names neither).
 - Every one of these is a "the start may be earlier" year: research them later for the real start.
 
-## Round 5 (Dec 9): news sweep, archived directories, batches r5-01 to r5-03 (44 years)
+## Round 5 (Dec 9): news sweep, archived directories, batches r5-01 to r5-04 (6 start years)
+UNDONE, batch r5-04 (`tools/r5/r504.py`): a directory line or an archived copy only shows a place existed by then, so
+it is NOT a year (owner, Dec 9: "get rid of the ones that are not actually legit"; even a gap between two copies is
+weak, "maybe they just didn't know about something in 1996, but they did in 2000"). The owner's Dec 9 almanac message
+was about the 21 flagged listings whose years were later than the 1984 almanac, not a rule to date undated places. All
+the first mentions below (37, Krefeld included) and the 4 od-03 listings that had no year before (Wellington, Hamilton,
+Montpellier, Bryansk) are back to no year, the evidence kept in the note as a lead. Kept: Cambridge Hebrew School 2008,
+Mayanot Women's Campus 2008, Corsica 2016, Chai Center Milano 2026 (openings); Kiryat Ata 1983, Dusseldorf ~2001 and
+Kikar Hamedina 2017 (weaker).
 - News sweep (COLlive, CrownHeights.info, ChabadInfo WordPress JSON `/wp-json/wp/v2/posts?search=`, Anash RSS, COL
   search): the director's surname with the city, for every undated listing outside the US and Canada. Most hits date
   the head shliach, not the undated department (rejected: no parent year for a department). Kept, `batches/r5-01.json`
