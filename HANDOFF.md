@@ -105,6 +105,27 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
   - The listing year itself barely matters: 10-13% late in every period.
   - The unusable dates, already kept out: 52% are three or more years late, which confirms that category.
 
+## ▶ Dec 9: the world outside the US, Canada and Israel, batch w-01 (`work/founding-years/world/`)
+
+Owner, Dec 9: "WHY IS YOUR PROGRESS SO SHIT ... FIND ANYTHING ... BATCHES AND 2004 AREN'T COUNTED".
+- Eight Firecrawl research agents (`firecrawl_agent`, one per country or region, a JSON schema asking for the verbatim
+  sentence, URL and date) over every listing with no year: France (the 57 network dots and 56 chabad.org listings),
+  Russia, Brazil, Australia, Germany and the Netherlands, South Africa, and about 85 in the smaller countries.
+- Every quote was re-read: `verify.py` (curl, tags stripped, the quote looked for), and for blocked pages a
+  `firecrawl_search` on the exact sentence, whose hit shows it on that page.
+- Not used:
+  - a parent organization's year for a department;
+  - a later rabbi's arrival;
+  - new premises;
+  - France's association register (owner's earlier ruling);
+  - a year after the listing date: a listing up in 2005 can't be founded in 2008 or 2019 (Rostov, Sokolniki,
+    Berlin's Israeli Center).
+- **Result:** 52 new real years (27 high, 20 medium, 5 low). Outside the US, Canada and Israel: 935 of 1,350 (69%)
+  with a real year, 267 high (20%), up from 883 and 240. With fallbacks: 1,066 (79%).
+- The listings searched with nothing found were moved out of "untouched": by2004, batch, fallback or open by their
+  listing date. Untouched: 149 → 0.
+- `world/common.py` builds an entry for any listing id (chabad.org or extra-*); `world/w01.py` is the batch.
+
 ## ▶ Dec 8 (latest): Ukraine, batch ua-01 (notes work/founding-years/ukraine.md)
 - **Owner, Dec 8:** "everywhere else, You're telling me it's at 61%? That's low as crap. We need to start research on
   some places." Ukraine was first.
