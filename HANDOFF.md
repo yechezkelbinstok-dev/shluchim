@@ -34,6 +34,9 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
 ## ▶ Dec 9: chabad.org's directory before 2001 (work/founding-years/last-67.md, "The directory before 2001")
 - Online from at least 7 Jun 1997 (`chabad.org/directory.html`), but as a search box (`cgi-bin/chabadir`), so the
   Internet Archive kept the form and no listings. `mosad-id` (Nov 12) still covers only about 2001 to July 2004.
+- **Older printed directories ARE searchable** (Dec 9): the Jewish Travel Guide 1984-2007, the UK Jewish Year Book,
+  Israelowitz's US guides 1987-2003 and more, through archive.org's public full-text search (book list, query form and
+  limits in last-67.md). They give "existed by" years and the rabbi/address of the time. Not swept yet.
 - Listing date as a year outside the US/Canada (Dec 9, high years vs listings after 22 Jul 2004): 3+ years late for
   24% of 90 (16% of the 79 founded 2005 or later); the US/Canada 9% of 657 (4% of 617). Late ones are mostly
   pre-2005 centers listed later. Israel 25% of 16.

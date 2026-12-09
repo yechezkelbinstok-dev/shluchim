@@ -33,6 +33,41 @@ Not validated enough to enter as years; the owner has not been asked.
   index (CDX prefix query) that would list saved searches timed out twice through Firecrawl and is refused here.
 - `chabad.org/around/*.html` (from May 1997) is a list of Chabad websites, not centers (7 for Europe/Africa).
 - So nothing before about 2001 can be dated from chabad.org's directory unless that index answers some day.
+- One dated list did survive: the country menu of chabad.org's "Directory of Chabad Shluchim" (`shluchim.html`, archived
+  24 Apr 1999): USA, Argentina, Armenia, Australia, Austria, Belarus, Belgium, Brazil, Canada, Chile, China, Colombia,
+  Costa Rica, Czech Republic, Denmark, England, France, Germany, Holland, Hungary, Israel, Italy, Kazakhstan, Latvia,
+  Lithuania, Moldova, Morocco, Panama, Paraguay, Peru, Puerto Rico, Russia, Scotland, Singapore, Slovakia, South Africa,
+  Spain, Sweden, Switzerland, Thailand, Tunisia, Ukraine, Uruguay, Uzbekistan, Venezuela, Zaire. Mexico is missing
+  although it had shluchim, so a country's absence proves nothing; its presence is an "existed by April 1999" for a
+  country's only center. (The 2001 copy is an error page; `lubavitch.com/centers.html`, Aug 2002, is frames, not read.)
+
+## Old printed directories, searchable in the Internet Archive (Dec 9)
+archive.org's full-text search (`https://archive.org/services/search/beta/page_production/?service_backend=fts&
+user_query=..`, public, free, plain curl from the container; `work/founding-years/tools/archive_fts.py`) searches
+inside lending-library books whose text can't be downloaded (401), and returns up to 5 matching lines per book.
+A "near" query finds a city's Chabad line: `identifier:<book> AND ("Hove Lubavitch"~40 OR "Hove Chabad"~40)` gave
+1990: "Lubavitch Chabad Hse., 15 The Upper Dr., Hove"; 1994: "PHOENIX Syn.: Chabad-Lubavitch Centre (O), 2110 E.
+Lincoln Dr.". Books with Chabad lines (identifier, year):
+- Jewish Travel Guide (London, yearly, worldwide incl. the US): jewishtravelguid0000ligh 1984,
+  jewishtravelguid0000unse_y6f3 1990, the-jewish-travel-guide--1994-_1994, jewishtravelguid0000unse_m1a3 1996,
+  isbn_9780872031593 and jewishtravelguide2000_0000 2000, jewishtravelguid0000mich_s8s0 2001,
+  jewishtravelguid00zaid and jewishtravelguid0000unse_x8e7 2002, jewishtravelguid0000mich 2003,
+  jewishtravelguid0000unse_a0d7 2005, jewishtravelguid0000unse 2007.
+- Jewish Year Book (UK, yearly): jewishyearbook190000unse 1985, jewishyearbook190000step 1998,
+  jewishyearbook190000unse_b8s6 1999, jewishyearbook200000unse_m3r3 2002.
+- Oscar Israelowitz's US guides: oscarisraelowitz0000isra_t3n8 1987, oscarisraelowitz0000isra_j8s1 1991 (West),
+  completeunitedst0000isra 1994, unitedstatesjewi0005osca 1999, unitedstatesjewi0000osca 2001,
+  oscarisraelowitz0000isra_m1e5 2003.
+- Others: travelingjewishi0000bloo 1991 and travelingjewishi00cher 1997 (Traveling Jewish in America),
+  jewishtravelersr0000seid 2002, jewishtravelerha00tiga 1987 (Hadassah's The Jewish Traveler), travelguidetojew00fran
+  1992 / travelguidetojew00fran_0 1996 / travelguidetojew0000fran 2001 (A Travel Guide to Jewish Europe),
+  jewishdirectorya00till 1986 (Jewish Directory and Almanac), americanjewishor0000hfre 1978, isbn_9780968436240 2003
+  (Canadian Jewish Directory). Newspapers in full text: Canadian Jewish News 1977-2003, Ottawa Jewish Bulletin.
+Limits: a listing is "existed by" the edition, not a founding year (two editions can bracket it, but guides miss and
+lag: Bangkok, Chabad from 1993, is in neither the 1994 nor the 1996 edition); a match deep in a big book can come back
+with no line (not usable: the quote must be read); across all books the near query is noisy (a Moroccan football club
+"Chabab", Allahabad), so restrict to the books above; a city match names the institution only in one-center cities.
+The book reader's own search-inside for lending books was not used (refused as going past the lending controls).
 
 ## Leads per listing (to verify, then enter)
 - **Chabad of Canton MA (4881009, now 2020 by listing, low):** its 2022 campaign page
