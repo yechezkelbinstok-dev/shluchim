@@ -111,7 +111,12 @@ QJL = ('https://www.queensjewishlink.com/index.php/local/20-community-corner/by-
        '12106-rabbi-emanuel-shimonov-reflects-on-30-years-since-immigrating')
 BM = 'https://beismoshiach.org/articles/chabad-empire-in-kazakhstan.html'
 CITY = {'Samarkand': (39.6547, 66.9758, 'p496'), 'Tashkent': (41.2995, 69.2401, 'p505'), 'Almaty': (43.2389, 76.8897, 'p620'),
-        'Hebron': (31.5326, 35.0998, None), 'Jerusalem': (31.7683, 35.2137, None), 'Georgia': (42.2662, 42.7180, 'p031')}
+        'Hebron': (31.5326, 35.0998, None), 'Jerusalem': (31.7683, 35.2137, None), 'Georgia': (42.2662, 42.7180, 'p031'),
+        'Munich': (48.1351, 11.5820, None), 'Bucharest': (44.4268, 26.1025, None), 'Kfar Chabad': (31.9886, 34.8522, None),
+        'Kiryat Gat': (31.6100, 34.7642, None), 'Kishinev': (47.0105, 28.8638, None), 'Bender': (46.8303, 29.4740, None)}
+MDA = 'https://chabad.md/'
+MDA_BIO = MDA + '%d1%80%d0%b0%d0%b2%d0%b2%d0%b8%d0%bd-%d1%81-%d1%83%d0%bb%d0%b8%d1%86%d1%8b-%d1%85%d0%b0%d0%b1%d0%b0%d0%b4-%d0%bb%d1%8e%d0%b1%d0%b0%d0%b2%d0%b8%d1%87/'
+MDA_PATH = MDA + '%d0%bf%d1%83%d1%82%d1%8c-%d0%bf%d0%be%d1%81%d0%bb%d0%b0%d0%bd%d0%bd%d0%b8%d0%ba%d0%b0/'
 
 
 def pl(c):
@@ -202,6 +207,42 @@ MANUAL = [
       "חסידי חב\"ד, שהתמנו בקהילות השונות כרבנים, מלמדים ושוחטים'; 'בשנת תש\"ו עזבו השלוחים את גיאורגיה'.",
       sentBy='the Rebbe Rashab, then the Rebbe Rayatz', parts='the Georgia records from veyadata (Levitin, Slavin, Perlov, '
       'Zuber, Yakobashvili, Sasonkin in Batumi, and Tomchei Tmimim Kutaisi, Kulashi, Sinaki)'),
+    # ---- Rabbi Zalman Abelsky: from the underground yeshiva in Samarkand to Romania, Israel, and Kishinev (chabad.md)
+    M('abelsky-romania', 'shlichus', "Rabbi Zalman Abelsky, the Rebbe Rayatz's shliach to Romania: Jewish education in "
+      "Bucharest, and helping refugees across the border", ['Rabbi Zalman Abelsky'], 'Bucharest', '1948', '1951',
+      [MDA_BIO, MDA_PATH, MDA + 'twenty-years-later/'],
+      "Abelsky (born Moscow 1927) learned in the underground yeshiva in Samarkand, which was taken to Europe in 1946: 'Наша "
+      "ешива была в лагере Вальдштадт под Мюнхеном, там я проучился целый год. Оттуда в 1948 году меня еще предыдущий, "
+      "шестой Ребе направил в Румынию посланником' (our yeshiva was in the Waldstadt camp near Munich ... from there in 1948 "
+      "the sixth Rebbe sent me to Romania as a shliach); 'Шлихус в Румынии продлился три года' (three years).",
+      sentBy='the Rebbe Rayatz', sentFrom='Munich', studiedAt='vey-ysh058',
+      fromNote="sent from the yeshiva in the DP camp near Munich, the Samarkand yeshiva's continuation"),
+    M('abelsky-israel', 'shlichus', "Rabbi Zalman Abelsky in Israel: teacher, then director of the Chabad schools network "
+      "(first named for the Rebbe Rayatz), opened in its first year in Jerusalem, Kfar "
+      "Saba, Jaffa and Zarnuga, then more every year; then Kiryat Gat (1959-1980), then the kibbutzim",
+      ['Rabbi Zalman Abelsky'], 'Kfar Chabad', '1951', '1989', [MDA_BIO],
+      "'После работы в Бухаресте получил указание приехать в Эрец Исроэл, поселился в Кфар Хабаде'; the Rebbe wrote him: "
+      "'Твоя миссия в этом Мире – это воспитание'; 'в первый же год мы открыли их в четырех местах: Иерусалиме, Кфар Сабе, "
+      "Яффо и Зарнуге'; 'Кирьят Гат ... с 1959-го по 1980-й'; then 'меня направляют в левые кибуцы'.",
+      sentBy='the Rebbe', sentFrom='Bucharest', after='abelsky-romania'),
+    M('abelsky-kishinev', 'shlichus', "Rabbi Zalman and Leah Abelsky, the Rebbe's shluchim to Moldova (chosen by Ezras "
+      "Achim, the Rebbe approving): chief rabbi of Moldova; the Glazier Shul, a day school (Jewish Secondary School #15), a "
+      "day care center, Gan Yisroel, the paper 'Istoki', kosher supervision, a mikvah, communities in Tiraspol, Bender, "
+      "Beltsy and Arkhei", ['Rabbi Zalman Abelsky', 'Leah Abelsky'], 'Kishinev', '1989', '2014-06-27',
+      [MDA_BIO, MDA + 'chief-rabbinate-of-moldova/', MDA + 'rabbi-zalman-abelsky-obm/', MDA + 'lifting-the-iron-curtain-chabad-of-moldova-part-i/'],
+      "Abelsky: 'В Кишиневе наших не было, поэтому мне предложили Кишинев'; 'Когда мы приехали в конце 1989 года'. His son: "
+      "'My parents discussed it, and then wrote to the Rebbe for approval ... A line under the word Maskim'. He passed away "
+      "on 29 Sivan 5774.", sentBy='the Rebbe', sentFrom='Kfar Chabad', after='abelsky-israel', listings=['117940', '119529'],
+      fromNote="the end of 1989 in his own words; the site also says 1990"),
+    M('gotzel-bender', 'shlichus', "Rabbi Mendel (Mendy) and Leah Gotzel, Chabad's shluchim in Bender (Transnistria): from "
+      "Kishinev, where he came as a yeshiva student in 2017 and was a shliach with his wife by Dec 2018; holidays in Bender "
+      "from Pesach 2019; 'the rabbi of Transnistria' by Oct 2022; moved to Bender in Jan 2024 and opened a kindergarten there",
+      ['Rabbi Mendel Gotzel', 'Leah Gotzel'], 'Bender', '2022', None,
+      [MDA + 'photo-from-bender/', MDA + 'kindergarten-goodbye-party/', MDA + 'shluchim-moldova/'],
+      "25 Oct 2022: 'Посланник Хабада – раввин Приднестровья – Мэнди Гоцель'; 17 Jan 2024: a farewell 'в честь переезда раввина "
+      "Менди Гоцеля и его семьи в Бендеры'.", sentBy='Chabad of Moldova', sentFrom='Kishinev',
+      sentByRecord='abelsky-kishinev', listings=['extra-moldova-bendery'],
+      fromNote='first mention as the rabbi there (Oct 2022); he served Bender from Kishinev from 2019', ongoing=True),
 ]
 # what our research adds to veyadata's own records of the same thing
 EXTRA = {'vey-ysh058': "Chabadpedia (Uzbekistan): 'המחלקה בעיר זו המשיכה להתקיים עד אמצע הקיץ תש\"ו' (" + cpd('אוזבקיסטן') + ")."}
@@ -225,14 +266,15 @@ LISTINGS = {'117887': ['tas-community', 'tas-tt'],
                        'sam-community', 'sam-shimonov']}
 for lid, ids in LISTINGS.items():
     for i in ids:
-        BYID[i].setdefault('listings', []).append(lid)
+        if lid not in BYID[i].setdefault('listings', []):
+            BYID[i]['listings'].append(lid)
 # the same man's later shlichus: link it, and end the earlier one there if nothing better is known (flagged)
 for later, earlier in [('alm-liberow', 'vey-shluchim-10')]:
     BYID[later]['after'] = earlier
     if not BYID[earlier]['end']:
         BYID[earlier]['end'] = BYID[later]['from']; BYID[earlier]['endIsPlaceholder'] = True
         BYID[earlier]['endHow'] = f"placeholder: the start of his next known shlichus ({later}); revisit"
-revisit = [r['id'] for r in recs if r.get('end') is None or r.get('endIsPlaceholder') or r.get('fromIsPlaceholder') or not r.get('from')]
+revisit = [r['id'] for r in recs if (r.get('end') is None and not r.get('ongoing')) or r.get('endIsPlaceholder') or r.get('fromIsPlaceholder') or not r.get('from')]
 OUT = {'about': "History records: who was sent (or what was set up), by whom, from where, to where, from when, until when. "
                 "Each stands on its own; one that ended simply ends. Links: sentByRecord (the record that sent or started "
                 "this one), after (the same person's previous stop), successor, teacher. Records from veyadata.org (וידעת – "

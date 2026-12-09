@@ -43,6 +43,18 @@ records.)
   1920-1966), Shakarov's underground yeshiva (from 1930), Gorodetsky (1926 to WWII), Tomchei Tmimim (1941-1946), the
   refugee community (1941 to the early 1970s), Shimonov (the Rebbe's shliach in the 1990s).
 
+## Batch fsu-02 (Dec 9)
+New source: Chabad of Moldova's own site, chabad.md (WordPress JSON, plain fetch; 2,148 posts and pages, 2008-2026).
+COL now puts a bot check in front of plain requests, so it was not used. `work/founding-years/fsu/fsu02.py`.
+- Bender (Chabad of Transnistria): 2022 low, first mention of Rabbi Mendy Gotzel as the rabbi there (Oct 2022); he
+  came for holidays from Kishinev from 2019 and moved to Bender in Jan 2024.
+- Kishinev's Chabad synagogue (119529): 1989 low, the Glazier Shul, Chabad's since the Abelskys came (end of 1989).
+- Notes only: Chabad of Moldova (117940, its own site agrees on 1989), Istoki (created by Abelsky, no year), CYP, the
+  airport Chabad house (no date, now closed), Beltsy (visits only), Tbilisi's Or Avner school and kindergarten (the
+  Kozlovskys came in 2005; the school's start not stated), Tallinn's Yeladim (Kot from 2000; the 2013 children's
+  center is a later building), Riga's camps (running by 2002).
+- FSU outside Russia and Ukraine now: 38 of 70 with a real year (9 high, 23 medium, 6 low).
+
 ## Left
 - No entry yet: Bukhara mikvah; Mogilev school and Sunday school; Minsk kindergarten and school; Riga mikvah;
   Vilnius mikvah; Beltsy, Bendery, Kishinev airport.

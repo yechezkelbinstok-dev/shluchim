@@ -41,6 +41,9 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
 - 127 records so far, former Soviet Union: the Rebbe Rayatz's shluchim network (veyadata route, 52), Tomchei Tmimim
   branches (veyadata, 70), our own research (Samarkand, Tashkent, Almaty, Georgia). Credit veyadata.org wherever used.
 - `python3 -I work/history/build_records.py`, then `python3 -I scripts/build-research.py`.
+- Also Dec 9: batch fsu-02 (Moldova from chabad.md, its own WordPress JSON): Bender 2022 low, Kishinev's synagogue 1989
+  low, notes on 10 more; Abelsky's path (Romania 1948, Israel, Kishinev 1989) and Gotzel in Bender as history records
+  (131 now). FSU outside RU/UA: 38 of 70 with a real year. **COL now shows a bot check to plain requests: not used.**
 
 ## ▶ Dec 9: chabad.org's directory before 2001 (work/founding-years/last-67.md, "The directory before 2001")
 - Online from at least 7 Jun 1997 (`chabad.org/directory.html`), but as a search box (`cgi-bin/chabadir`), so the

@@ -4,7 +4,7 @@
   "community": 3,
   "institution": 1,
   "network": 1,
-  "shlichus": 52,
+  "shlichus": 56,
   "yeshiva": 70
  },
  "revisit": [
@@ -7446,6 +7446,134 @@
    "listings": [
     "237922"
    ]
+  },
+  {
+   "id": "abelsky-romania",
+   "kind": "shlichus",
+   "title": "Rabbi Zalman Abelsky, the Rebbe Rayatz's shliach to Romania: Jewish education in Bucharest, and helping refugees across the border",
+   "who": [
+    "Rabbi Zalman Abelsky"
+   ],
+   "sentBy": "the Rebbe Rayatz",
+   "place": {
+    "name": "Bucharest",
+    "lat": 44.4268,
+    "lon": 26.1025
+   },
+   "from": "1948",
+   "end": "1951",
+   "sources": [
+    "https://chabad.md/%d1%80%d0%b0%d0%b2%d0%b2%d0%b8%d0%bd-%d1%81-%d1%83%d0%bb%d0%b8%d1%86%d1%8b-%d1%85%d0%b0%d0%b1%d0%b0%d0%b4-%d0%bb%d1%8e%d0%b1%d0%b0%d0%b2%d0%b8%d1%87/",
+    "https://chabad.md/%d0%bf%d1%83%d1%82%d1%8c-%d0%bf%d0%be%d1%81%d0%bb%d0%b0%d0%bd%d0%bd%d0%b8%d0%ba%d0%b0/",
+    "https://chabad.md/twenty-years-later/"
+   ],
+   "quote": "Abelsky (born Moscow 1927) learned in the underground yeshiva in Samarkand, which was taken to Europe in 1946: 'Наша ешива была в лагере Вальдштадт под Мюнхеном, там я проучился целый год. Оттуда в 1948 году меня еще предыдущий, шестой Ребе направил в Румынию посланником' (our yeshiva was in the Waldstadt camp near Munich ... from there in 1948 the sixth Rebbe sent me to Romania as a shliach); 'Шлихус в Румынии продлился три года' (three years).",
+   "via": "our research",
+   "sentFrom": {
+    "name": "Munich",
+    "lat": 48.1351,
+    "lon": 11.582
+   },
+   "studiedAt": "vey-ysh058",
+   "fromNote": "sent from the yeshiva in the DP camp near Munich, the Samarkand yeshiva's continuation"
+  },
+  {
+   "id": "abelsky-israel",
+   "kind": "shlichus",
+   "title": "Rabbi Zalman Abelsky in Israel: teacher, then director of the Chabad schools network (first named for the Rebbe Rayatz), opened in its first year in Jerusalem, Kfar Saba, Jaffa and Zarnuga, then more every year; then Kiryat Gat (1959-1980), then the kibbutzim",
+   "who": [
+    "Rabbi Zalman Abelsky"
+   ],
+   "sentBy": "the Rebbe",
+   "place": {
+    "name": "Kfar Chabad",
+    "lat": 31.9886,
+    "lon": 34.8522
+   },
+   "from": "1951",
+   "end": "1989",
+   "sources": [
+    "https://chabad.md/%d1%80%d0%b0%d0%b2%d0%b2%d0%b8%d0%bd-%d1%81-%d1%83%d0%bb%d0%b8%d1%86%d1%8b-%d1%85%d0%b0%d0%b1%d0%b0%d0%b4-%d0%bb%d1%8e%d0%b1%d0%b0%d0%b2%d0%b8%d1%87/"
+   ],
+   "quote": "'После работы в Бухаресте получил указание приехать в Эрец Исроэл, поселился в Кфар Хабаде'; the Rebbe wrote him: 'Твоя миссия в этом Мире – это воспитание'; 'в первый же год мы открыли их в четырех местах: Иерусалиме, Кфар Сабе, Яффо и Зарнуге'; 'Кирьят Гат ... с 1959-го по 1980-й'; then 'меня направляют в левые кибуцы'.",
+   "via": "our research",
+   "sentFrom": {
+    "name": "Bucharest",
+    "lat": 44.4268,
+    "lon": 26.1025
+   },
+   "after": "abelsky-romania"
+  },
+  {
+   "id": "abelsky-kishinev",
+   "kind": "shlichus",
+   "title": "Rabbi Zalman and Leah Abelsky, the Rebbe's shluchim to Moldova (chosen by Ezras Achim, the Rebbe approving): chief rabbi of Moldova; the Glazier Shul, a day school (Jewish Secondary School #15), a day care center, Gan Yisroel, the paper 'Istoki', kosher supervision, a mikvah, communities in Tiraspol, Bender, Beltsy and Arkhei",
+   "who": [
+    "Rabbi Zalman Abelsky",
+    "Leah Abelsky"
+   ],
+   "sentBy": "the Rebbe",
+   "place": {
+    "name": "Kishinev",
+    "lat": 47.0105,
+    "lon": 28.8638
+   },
+   "from": "1989",
+   "end": "2014-06-27",
+   "sources": [
+    "https://chabad.md/%d1%80%d0%b0%d0%b2%d0%b2%d0%b8%d0%bd-%d1%81-%d1%83%d0%bb%d0%b8%d1%86%d1%8b-%d1%85%d0%b0%d0%b1%d0%b0%d0%b4-%d0%bb%d1%8e%d0%b1%d0%b0%d0%b2%d0%b8%d1%87/",
+    "https://chabad.md/chief-rabbinate-of-moldova/",
+    "https://chabad.md/rabbi-zalman-abelsky-obm/",
+    "https://chabad.md/lifting-the-iron-curtain-chabad-of-moldova-part-i/"
+   ],
+   "quote": "Abelsky: 'В Кишиневе наших не было, поэтому мне предложили Кишинев'; 'Когда мы приехали в конце 1989 года'. His son: 'My parents discussed it, and then wrote to the Rebbe for approval ... A line under the word Maskim'. He passed away on 29 Sivan 5774.",
+   "via": "our research",
+   "sentFrom": {
+    "name": "Kfar Chabad",
+    "lat": 31.9886,
+    "lon": 34.8522
+   },
+   "after": "abelsky-israel",
+   "listings": [
+    "117940",
+    "119529"
+   ],
+   "fromNote": "the end of 1989 in his own words; the site also says 1990"
+  },
+  {
+   "id": "gotzel-bender",
+   "kind": "shlichus",
+   "title": "Rabbi Mendel (Mendy) and Leah Gotzel, Chabad's shluchim in Bender (Transnistria): from Kishinev, where he came as a yeshiva student in 2017 and was a shliach with his wife by Dec 2018; holidays in Bender from Pesach 2019; 'the rabbi of Transnistria' by Oct 2022; moved to Bender in Jan 2024 and opened a kindergarten there",
+   "who": [
+    "Rabbi Mendel Gotzel",
+    "Leah Gotzel"
+   ],
+   "sentBy": "Chabad of Moldova",
+   "place": {
+    "name": "Bender",
+    "lat": 46.8303,
+    "lon": 29.474
+   },
+   "from": "2022",
+   "sources": [
+    "https://chabad.md/photo-from-bender/",
+    "https://chabad.md/kindergarten-goodbye-party/",
+    "https://chabad.md/shluchim-moldova/"
+   ],
+   "quote": "25 Oct 2022: 'Посланник Хабада – раввин Приднестровья – Мэнди Гоцель'; 17 Jan 2024: a farewell 'в честь переезда раввина Менди Гоцеля и его семьи в Бендеры'.",
+   "via": "our research",
+   "sentFrom": {
+    "name": "Kishinev",
+    "lat": 47.0105,
+    "lon": 28.8638
+   },
+   "sentByRecord": "abelsky-kishinev",
+   "listings": [
+    "extra-moldova-bendery"
+   ],
+   "fromNote": "first mention as the rabbi there (Oct 2022); he served Bender from Kishinev from 2019",
+   "ongoing": true,
+   "end": null
   }
  ]
 }
