@@ -191,7 +191,7 @@ Kikar Hamedina 2017 (weaker).
   (proxy auto; a near timestamp redirects to the closest copy). Alexandria `web-archive-org` `captures/history`
   (5 credits) lists the oldest copies or the one closest to a date.
 
-## Round 6 (Dec 9): listings outside Israel, the US and Canada; batches r6-01 (9 start years), r6-02 (7)
+## Round 6 (Dec 9): listings outside Israel, the US and Canada; batches r6-01 (9 start years), r6-02 (7), r6-03 (3)
 Worklist: the 399 official undated listings outside Israel, the US and Canada (mushrooms left out). Sources: the
 director's surname + city in COLlive, CrownHeights.info, ChabadInfo, Anash (WP JSON) and COL search; lubavitch.com
 center pages for each house's own site, then that site's about page. `batches/r6-01.json` (`tools/r6/r601.py`):
@@ -232,6 +232,21 @@ Albania: the Fridmans (announced at the Kinus, Nov 2026) are "the first permanen
 house under Rabbi Kaplan was reported in May 2025; which one the dot is stays open, so it keeps its range.
 COL's France tag (col.org.il/feed?type=tags&id=1563, 130 pages, 1,941 items back to 2003) was read in full for
 openings and arrivals; besides the above, its France opening reports are for houses already dated or not listed.
+
+### Batch r6-03 (Dec 9, France): 3 start years
+`batches/r6-03.json` (`tools/r6/r603.py`), all from the houses' own Charidy campaigns:
+- Paris 7 430323: 2002, high (Beth Loubavitch Giving Day, Sept 2017, the Merguis: "Envoyés par le Rav AZIMOV dans le
+  7ème arrondissement en mai 2002").
+- Marseille 8ème 1017875: 2004, medium (charidy.com/bh8, ended 24 May 2023: "After 19 years of service").
+- Marseille 9ème 1848628: 2011, medium (charidy.com/bh9, late 2022: the Assoulines "installés depuis onze ans").
+Rejected: Paris 2 359459 again (charidy.com/paris217, Sept 2017: "existe depuis 10 ans" = 2007, after its Feb 2006
+listing); Grenoble 117836 ("Fondée il y a plus de quarante ans", the school, vague); Biarritz (charidy.com/
+HabadBiarritz, 2023, is the Cheins' new Chabad of Biarritz, not Matusof's Bayonne-Biarritz 1574050); Paris 3 Est
+(Nov 2018 "à peine un an") and 11e Bastille (Arnauve, 2017) are not on the undated list. Checked with nothing usable:
+the rest of the 2017 and 2018 Beth Loubavitch giving days (charidy.com/bethloubavitch2017, bl2018), Chabad in Europe
+2022 (charidy.com/chabad-europe22: only Grenoble and Créteil among ours), Paris 1 and Paris 6 pages, Chabadpedia's
+39 bios of shluchim in France (category שלוחים בצרפת; none gives a year for an undated house), chabad.info's France
+news (its 2015 "two more families" item names no cities).
 
 ## Leads per listing (to verify, then enter)
 - **Chabad of Canton MA (4881009, now 2020 by listing, low):** its 2022 campaign page
