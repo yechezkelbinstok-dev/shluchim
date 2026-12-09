@@ -191,7 +191,7 @@ Kikar Hamedina 2017 (weaker).
   (proxy auto; a near timestamp redirects to the closest copy). Alexandria `web-archive-org` `captures/history`
   (5 credits) lists the oldest copies or the one closest to a date.
 
-## Round 6 (Dec 9): listings outside Israel, the US and Canada; batch r6-01 (9 start years)
+## Round 6 (Dec 9): listings outside Israel, the US and Canada; batches r6-01 (9 start years), r6-02 (7)
 Worklist: the 399 official undated listings outside Israel, the US and Canada (mushrooms left out). Sources: the
 director's surname + city in COLlive, CrownHeights.info, ChabadInfo, Anash (WP JSON) and COL search; lubavitch.com
 center pages for each house's own site, then that site's about page. `batches/r6-01.json` (`tools/r6/r601.py`):
@@ -211,6 +211,27 @@ Mushroom hits left out (Siargao, BGC, Hiriketiya, Kyoto, Namibia, El Tunco, Anat
 On merging: another session's batch w-02 had Andorra 2024 and Le Cannet 2014 too; its entries were kept, so r6-01
 adds 7 here.
 Correction: Sefer HaShluchim online (Shturem) has only about 30 profiles, all used on Dec 7.
+
+### Batch r6-02 (Dec 9, France first): 7 start years
+`batches/r6-02.json` (`tools/r6/r602.py`). Sources that worked: lubavitch.com "New Center" galleries, Charidy campaign
+pages ("depuis X ans", "fête ses X ans"; read through Firecrawl with a wait), Hassidout look-backs, Chabadpedia.
+- Le Bourget (extra): 2019, high (lubavitch.com gallery, 17 Apr 2019: "New center opens in Le Bourget").
+- Chabad on Campus Paris 2435282: 2012, high (its Charidy page, 2017: "Ouverture du centre dans le 5ème ... décembre 2012").
+- Beth Haya Mouchka synagogue 118268: 2000, medium (Hassidout 2023 look-back: the complex opened Sept 2000).
+- Arcueil (extra): 2013, medium (Charidy Dec 2023 "depuis 10 ans"; Dec 2025 "Depuis 11 ans" gives 2014).
+- Paris 18 118466: 1999, medium (Charidy Sept 2017: "fête ses 18 ans cette année").
+- Paris 12e Ouest (extra): 2014, medium (Charidy, Giving Day 20-21 Nov 2018: "depuis 4 ans").
+- São Paulo Brooklin (extra): 2000, medium (Chabadpedia, Rabbi Gerenstadt: moved to Brooklin in 5760, founded it).
+Rejected: years after the chabad.org listing (Paris 2 359459: COL 36680, Mar 2008, new Opéra/Bourse house of Rabbi
+Danow, listed Feb 2006; Château-Gombert 289992: COL 35500, Jan 2008, Rosenthal, listed June 2005). COL's album of
+121 Paris institutions "founded" Nissan 5782-83 (col.org.il/news/144829, its PDF): its "Beth Habad" lines include at
+least 11 houses that existed years before (Clichy, Paris 2, Paris 3, Levallois, Arcueil, Montmagny, Rosny, Bondy,
+Créteil Nord, Colombes, Paris 19e Nord), so it records new premises, not starts; kept only as a weak lead for Paris
+17e Courcelles (Mendi Habib) and Paris 16e Sud (Keselman), 2022 (both first in the delegates list in 2022).
+Albania: the Fridmans (announced at the Kinus, Nov 2026) are "the first permanent Chabad emissaries", but a Tirana
+house under Rabbi Kaplan was reported in May 2025; which one the dot is stays open, so it keeps its range.
+COL's France tag (col.org.il/feed?type=tags&id=1563, 130 pages, 1,941 items back to 2003) was read in full for
+openings and arrivals; besides the above, its France opening reports are for houses already dated or not listed.
 
 ## Leads per listing (to verify, then enter)
 - **Chabad of Canton MA (4881009, now 2020 by listing, low):** its 2022 campaign page
