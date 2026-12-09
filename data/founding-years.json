@@ -35240,15 +35240,24 @@
   },
   "890052": {
    "name": "Mikvah Mei Menachem",
-   "city": "Colorado Springs, CO",
+   "city": "Colorado Springs",
    "shetach": "colorado",
-   "year": null,
-   "how": "range",
-   "confidence": "range",
-   "by": 2009,
-   "source": "https://www.chabad.org/api/content/890052/metadata?tid=7152",
-   "note": "No founding year found yet (Nov 9: first pass only: CrownHeights.info and lubavitch.com searched by name and director; not dug into yet). Its chabad.org listing went up 2009-05-07, so it existed by then. Director: Zelda Liberow.",
-   "people": []
+   "year": 2009,
+   "how": "stated",
+   "source": "https://www.chabad.org/news/article_cdo/aid/909707/jewish/Worlds-Newest-Ritual-Bath-Dedicated-in-Colorado.htm",
+   "confidence": "medium",
+   "note": "Chabad.org News, 27 May 2009, 'World's Newest Ritual Bath Dedicated in Colorado' (https://www.chabad.org/news/article_cdo/aid/909707/) (read Dec 9 through Firecrawl, the quote checked on the page): 'Jewish residents of Colorado Springs ... celebrated the opening of the world's newest ritual bath'; 'Dedicated on May 17, the new Mikveh Mei Menachem in Colorado Springs'. The Intermountain Jewish News, 14 Aug 2008, 'Community Profile: Colorado Springs' mikveh' (https://www.ijn.com/community-profile-colorado-springs-mikveh/) (read Dec 9 through Firecrawl, the quote checked on the page): 'A soon-to-be completed mikveh in Colorado Springs'; 'All that is about to change when enough rain falls to enable Mikveh Mei Menachem to open its doors' (the pouring was in May 2008). Its chabad.org listing went up May 7 2009. (ten days before the dedication). MEDIUM (opening celebrated May 2009; it may have been usable from late 2008, once the rain came). Was no year range. Earlier note: No founding year found yet (Nov 9: first pass only: CrownHeights.info and lubavitch.com searched by name and director; not dug into yet). Its chabad.org listing went up 2009-05-07, so it existed by then. Director: Zelda Liberow.",
+   "date": "2009-05",
+   "people": [
+    {
+     "name": "Rabbi Moshe Liberow",
+     "role": "director"
+    },
+    {
+     "name": "Zeldy Liberow",
+     "role": "director"
+    }
+   ]
   },
   "2044349": {
    "name": "The Jewish Life Center - Chabad Denver North",
@@ -60766,13 +60775,22 @@
    "name": "Beth Loubavitch of Sceaux",
    "city": "Sceaux",
    "shetach": "france",
-   "year": null,
-   "how": "listing",
-   "source": "https://www.chabad.org/jewish-centers/464530",
-   "confidence": "fallback",
-   "note": "CrownHeights.info, 9 Nov 2011, from Chabad.org (https://crownheights.info/shlichus/38897/welcoming-frances-very-first-chabad-on-campus/, read Dec 8, plain fetch): Rabbi Levi Mimoun 'first came with a friend for Chanukah four years ago' (Chanukah 2007, after this listing went up) and 'They were very happy that we came back'; the center the report is about is the campus house of 2011 (1564999). Chabadpedia (the Chabad wiki encyclopedia), the article on Rabbi Levi Yitzchak Mimoun (read Dec 8 through Firecrawl, the quote checked on the page) (an article with no sources) has him coming after his marriage in 5769 (2008-09). So this listing is older than the Mimouns' time, and no start was found for it. Its chabad.org listing went up on Jan 8 2007 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2007-01-08), for when the research is finished.",
-   "listed": "2007-01-08",
-   "people": []
+   "year": 2006,
+   "how": "stated",
+   "source": "https://crownheights.info/shlichus/38897/welcoming-frances-very-first-chabad-on-campus/",
+   "confidence": "low",
+   "note": "Chabad.org (Karen Schwartz), on CrownHeights.info 9 Nov 2011, 'Welcoming France's Very First Chabad on Campus' (https://crownheights.info/shlichus/38897/) (read Dec 9 through its WordPress API, the quote checked in the post's text): the Chabad House 'which Chabad-Lubavitch Rabbi Levi and Bracha Mimoun opened just four months ago in the southern Paris suburb of Sceaux' (July 2011, its premises); 'Levi Mimoun ... has been involved with Sceaux's residents ... for several years. He first came with a friend for Chanukah four years ago and reached out to area Jews.' Four years before Nov 2011 is Chanukah 2007, but the chabad.org listing with him went up on Jan 8 2007, so his first Chanukah there was most likely 2006. Chabadpedia (his article) has the couple settling in Sceaux after their wedding in 5769 (2008-09). LOW (an approximate 'years ago', reconciled with the listing date). Was no year fallback. Earlier note: CrownHeights.info, 9 Nov 2011, from Chabad.org (https://crownheights.info/shlichus/38897/welcoming-frances-very-first-chabad-on-campus/, read Dec 8, plain fetch): Rabbi Levi Mimoun 'first came with a friend for Chanukah four years ago' (Chanukah 2007, after this listing went up) and 'They were very happy that we came back'; the center the report is about is the campus house of 2011 (1564999). Chabadpedia (the Chabad wiki encyclopedia), the article on Rabbi Levi Yitzchak Mimoun (read Dec 8 through Firecrawl, the quote checked on the page) (an article with no sources) has him coming after his marriage in 5769 (2008-09). So this listing is older than the Mimouns' time, and no start was found for it. Its chabad.org listing went up on Jan 8 2007 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2007-01-08), for when the research is finished.",
+   "people": [
+    {
+     "name": "Rabbi Levi Mimoun",
+     "role": "founder",
+     "from": "2006"
+    },
+    {
+     "name": "Bracha Mimoun",
+     "role": "founder"
+    }
+   ]
   },
   "1564999": {
    "name": "Chabad on Campus Sceaux",
@@ -61449,25 +61467,44 @@
    "name": "Chabad of Andorra",
    "city": "Andorra la Vella",
    "shetach": "france",
-   "year": null,
-   "how": "listing",
-   "source": "https://www.chabad.org/jewish-centers/6518150",
-   "confidence": "fallback",
-   "note": "Its chabad.org listing went up on Oct 1 2024 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2024-10-01), for when the research is finished.",
-   "listed": "2024-10-01",
-   "people": []
+   "year": 2024,
+   "how": "stated",
+   "source": "https://crownheights.info/chabad-news/888680/with-chabads-arrival-andorra-gets-its-first-rabbi/",
+   "confidence": "high",
+   "note": "Chabad.org News (Mendel Super), on CrownHeights.info 2 Dec 2024, 'With Chabad's Arrival, Andorra Gets Its First Rabbi' (https://crownheights.info/chabad-news/888680/) (read Dec 9 through its WordPress API, the quote checked in the post's text): 'the tiny principality of Andorra is making Jewish history this month as Rabbi Kuty Kalmenson, his wife Rochel, and their five children arrive to establish the nation's first permanent rabbinic presence, establishing Chabad-Lubavitch of Andorra.' COLlive ran 'New Shluchim to Andorra' on 4 Dec 2024. Its chabad.org listing went up Oct 1 2024. (put up ahead of the move). HIGH (a dated report of the opening, the same year as the listing). Was no year fallback. Earlier note: Its chabad.org listing went up on Oct 1 2024 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2024-10-01), for when the research is finished.",
+   "date": "2024-12",
+   "people": [
+    {
+     "name": "Rabbi Yekutiel (Kuty) Kalmenson",
+     "role": "founder",
+     "from": "2024"
+    },
+    {
+     "name": "Rochel Kalmenson",
+     "role": "founder",
+     "from": "2024"
+    }
+   ]
   },
   "6637583": {
    "name": "Beth Habad Lyon 3 Part-D.ieu",
    "city": "Lyon",
    "shetach": "france",
-   "year": null,
-   "how": "listing",
-   "source": "https://www.chabad.org/jewish-centers/6637583",
-   "confidence": "fallback",
-   "note": "Its chabad.org listing went up on Nov 6 2024 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2024-11-06), for when the research is finished.",
-   "listed": "2024-11-06",
-   "people": []
+   "year": 2024,
+   "how": "first-mention",
+   "source": "https://crownheights.info/chabad-news/905364/35-new-shluchim-receive-grants-fulfilling-the-rebbes-vision-on-his-123rd-birthday/",
+   "confidence": "low",
+   "note": "CrownHeights.info, 9 Apr 2025, '35 New Shluchim Receive Grants, Fulfilling the Rebbe's Vision on His 123rd Birthday' (https://crownheights.info/chabad-news/905364/35-new-shluchim-receive-grants-fulfilling-the-rebbes-vision-on-his-123rd-birthday/) (read Dec 9 through its WordPress API, the quote checked in the post's text): Merkos announces 'the next round of thirty-five new Shluchim couples who will be supported with seed grants', 'to help establish new Chabad centers'; 'many of the couples have already begun laying down roots'. In its list of the new shluchim: 'Rabbi Lipa & Mrs. Heni Gurewitz – Chabad of Part D.ieu, Lyon, France' (the listing's Rabbi Eliezer Gurewitz). Its chabad.org listing went up Nov 6 2024. So a new center, running by November 2024. LOW (a list of new couples; the year is the listing's, as they were new in April 2025 and listed in Nov 2024). Was no year fallback. Earlier note: Its chabad.org listing went up on Nov 6 2024 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2024-11-06), for when the research is finished.",
+   "people": [
+    {
+     "name": "Rabbi Eliezer (Lipa) Gurewitz",
+     "role": "founder"
+    },
+    {
+     "name": "Heni Gurewitz",
+     "role": "founder"
+    }
+   ]
   },
   "6519411": {
    "name": "Beth Chabad Paris 12e Bercy",
@@ -63726,13 +63763,24 @@
    "name": "Ganeinu International School & MAC (Menorah Academy of the Capital) Middle School",
    "city": "Beijing",
    "shetach": "china",
-   "year": null,
-   "how": "listing",
-   "source": "https://www.chabad.org/jewish-centers/214174",
-   "confidence": "batch",
-   "note": "The school of the Rohr Family Chabad Community Centre in Beijing: CrownHeights.info, 1 May 2006 (2102, (read Dec 8, plain fetch, the quote checked on the page)) mentions 'the Ganeinu school' in the new centre, so it was running by spring 2006. Its chabad.org listing date (2004-10-19) is an upload date, not an opening: listed 2004-10-19, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start). So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
-   "listed": "2004-10-19",
-   "people": []
+   "year": 2003,
+   "how": "stated",
+   "source": "https://www.lubavitch.com/jewish-school-opens-in-beijing/",
+   "confidence": "high",
+   "note": "Lubavitch.com, 28 Aug 2003, 'Jewish School Opens in Beijing' (https://www.lubavitch.com/jewish-school-opens-in-beijing/) (read Dec 9 through its WordPress API, the quote checked in the post's text): 'Chabad-Lubavitch of Beijing opened Ganenu, a Jewish preschool/kindergarten directed by Mrs. Dini Freundlich, who with her husband, Rabbi Shimon Freundlich are responsible for Chabad's youth programs in Beijing.' The listing's director is Mrs. Dini Freundlich; the MAC middle school in its name was added later. Its chabad.org listing went up Oct 19 2004, in a batch (not used). HIGH (a report of the opening at the time). Was no year batch. Earlier note: The school of the Rohr Family Chabad Community Centre in Beijing: CrownHeights.info, 1 May 2006 (2102, (read Dec 8, plain fetch, the quote checked on the page)) mentions 'the Ganeinu school' in the new centre, so it was running by spring 2006. Its chabad.org listing date (2004-10-19) is an upload date, not an opening: listed 2004-10-19, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start). So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
+   "date": "2003-08",
+   "people": [
+    {
+     "name": "Dini Freundlich",
+     "role": "founder",
+     "from": "2003"
+    },
+    {
+     "name": "Rabbi Shimon Freundlich",
+     "role": "founder",
+     "from": "2003"
+    }
+   ]
   },
   "3369562": {
    "name": "Kollel Torah",
@@ -63876,13 +63924,18 @@
    "name": "Chabad of Guangzhou",
    "city": "Guangzhou",
    "shetach": "china",
-   "year": null,
-   "how": "listing",
-   "source": "https://www.chabad.org/jewish-centers/176735",
-   "confidence": "batch",
-   "note": "Its chabad.org listing date (2004-09-20) is an upload date, not an opening: listed 2004-09-20, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start). So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
-   "listed": "2004-09-20",
-   "people": []
+   "year": 2003,
+   "how": "stated",
+   "source": "https://mikveh.blogspot.com/2006/07/chabad-stakes-claim-in-china.html",
+   "confidence": "low",
+   "note": "Larry Luxner, 'Chabad stakes claim in China', July 2006 (reprinted on the 'Lubavitch In the News' blog, 14 July 2006, https://mikveh.blogspot.com/2006/07/chabad-stakes-claim-in-china.html; read Dec 9, plain fetch, the quote checked on the page): 'Chabad of Guangzhou is only three years old'; 'Israeli-born Rabbi Eliyahu Rozenberg was sent to Guangzhou less than a year ago'. So begun about 2003, before Rabbi Rozenberg (2005-06). Its chabad.org listing went up Sep 20 2004, in a batch (not used). LOW (an age in a later article, so about 2003; the founder is not named). Was no year batch. Earlier note: Its chabad.org listing date (2004-09-20) is an upload date, not an opening: listed 2004-09-20, in the backlog after chabad.org's first online day (only about half of those were listed within a year of their start). So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category). No other source found yet.",
+   "people": [
+    {
+     "name": "Rabbi Eliyahu Rozenberg",
+     "role": "director",
+     "from": "2005"
+    }
+   ]
   },
   "7501580": {
    "name": "Chabad on Campus Nicosia",
@@ -65407,13 +65460,23 @@
    "name": "Mishpacha Orphanage",
    "city": "Odessa",
    "shetach": "ukraine",
-   "year": null,
-   "how": "listing",
-   "source": "https://www.chabad.org/jewish-centers/3423075",
-   "confidence": "fallback",
-   "note": "Its chabad.org listing went up on Sep 5 2016 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2016-09-05), for when the research is finished.",
-   "listed": "2016-09-05",
-   "people": []
+   "year": 2000,
+   "how": "stated",
+   "source": "https://fjc-fsu.org/odessas-orphans-like-my-own-children/",
+   "confidence": "medium",
+   "note": "The Federation of Jewish Communities of the CIS, 29 Oct 2019, 'Odessa's Orphans – Like My Own Children' (https://fjc-fsu.org/odessas-orphans-like-my-own-children/) (read Dec 9 through its WordPress API, the quote checked in the post's text): 'Aleksandra Zyeva was two years old when she was brought to the Mishpacha Orphanage in Odessa, Ukraine in 2000'; 'Since it opened its doors eighteen years ago, Mishpacha has cared for 285 boys and girls'. Chabad.org (Mendel Super), on CrownHeights.info 18 Sep 2022 (https://crownheights.info/chabad-news/790789/) (read Dec 9 through its WordPress API, the quote checked in the post's text): 'Wolff and her husband, Rabbi Avraham Wolff, have operated an orphanage in Odessa since 2000'. (The federation's 'From Heartbreak to Hope', 21 Dec 2016, has the Wolffs first meeting the problem of abandoned children in summer 2001.) Its chabad.org listing went up Sep 5 2016. MEDIUM (two later accounts agree on 2000; a third points to 2001). Was no year fallback. Earlier note: Its chabad.org listing went up on Sep 5 2016 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2016-09-05), for when the research is finished.",
+   "people": [
+    {
+     "name": "Rabbi Avraham Wolff",
+     "role": "founder",
+     "from": "2000"
+    },
+    {
+     "name": "Chaya Wolff",
+     "role": "founder",
+     "from": "2000"
+    }
+   ]
   },
   "251522": {
    "name": "Summer Camp Gan Isroel",
@@ -67402,13 +67465,21 @@
    "name": "Chabad Alkmaar",
    "city": "Alkmaar",
    "shetach": "netherlands",
-   "year": null,
-   "how": "listing",
-   "source": "https://www.chabad.org/jewish-centers/7420823",
-   "confidence": "fallback",
-   "note": "No start year found: searched Dec 9 by a Firecrawl research agent over the web (its own site, chabad.org, COLlive, CrownHeights.info, Chabadpedia, the local Jewish press), nothing stated a year. Its chabad.org listing went up Jul 29 2026. Fallback (no year; the listing date kept).",
-   "listed": "2026-07-29",
-   "people": []
+   "year": 2025,
+   "how": "first-mention",
+   "source": "https://crownheights.info/chabad-news/905364/35-new-shluchim-receive-grants-fulfilling-the-rebbes-vision-on-his-123rd-birthday/",
+   "confidence": "low",
+   "note": "CrownHeights.info, 9 Apr 2025, '35 New Shluchim Receive Grants, Fulfilling the Rebbe's Vision on His 123rd Birthday' (https://crownheights.info/chabad-news/905364/35-new-shluchim-receive-grants-fulfilling-the-rebbes-vision-on-his-123rd-birthday/) (read Dec 9 through its WordPress API, the quote checked in the post's text): Merkos announces 'the next round of thirty-five new Shluchim couples who will be supported with seed grants', 'to help establish new Chabad centers'; 'many of the couples have already begun laying down roots'. In its list of the new shluchim: 'Rabbi Pinny & Mrs. Shterny Spiero – Chabad of Alkmaar, Alkmaar, The Netherlands'. So a new center being set up in 2025 (Anash.org also reported them introduced as the newest shluchim to Alkmaar at the Netherlands' Hey Teves kinus, not readable here). Its chabad.org listing went up Jul 29 2026. LOW (a list of new couples, not a report of the opening; they may have begun late in 2024). Was no year fallback. Earlier note: No start year found: searched Dec 9 by a Firecrawl research agent over the web (its own site, chabad.org, COLlive, CrownHeights.info, Chabadpedia, the local Jewish press), nothing stated a year. Its chabad.org listing went up Jul 29 2026. Fallback (no year; the listing date kept).",
+   "people": [
+    {
+     "name": "Rabbi Pinny Spiero",
+     "role": "founder"
+    },
+    {
+     "name": "Shterny Spiero",
+     "role": "founder"
+    }
+   ]
   },
   "extra-netherlands-amstelveen": {
    "name": "Chabad House Amstelveen",
@@ -67822,12 +67893,23 @@
    "name": "Beth Habad Le Cannet",
    "city": "Le Cannet",
    "shetach": "france",
-   "year": null,
-   "how": "range",
-   "source": "",
-   "confidence": "open",
-   "note": "No start year found: searched Dec 9 by a Firecrawl research agent over the web (its own site, chabad.org, COLlive, CrownHeights.info, Chabadpedia, the local Jewish press), nothing stated a year. Not on chabad.org, so no listing date either.",
-   "people": []
+   "year": 2014,
+   "how": "stated",
+   "source": "https://www.lubavitch.com/despite-emigration-a-jewish-center-opens-in-france/",
+   "confidence": "medium",
+   "note": "Lubavitch.com, 2 May 2018, 'Despite Emigration, A Jewish Center Opens in France' (https://www.lubavitch.com/despite-emigration-a-jewish-center-opens-in-france/) (read Dec 9 through its WordPress API, the quote checked in the post's text): 'In 2014 the Matusofs appointed Rabbi Levi Gourevitch and his wife Mouchka to begin running activities for Le Cannet's growing Jewish community'; the Chabad house and synagogue, Le Cannet's first, was inaugurated on 22 April 2018 (new premises, not its start). Not on chabad.org. MEDIUM (one later source, Chabad's own news service). Was no year open. Earlier note: No start year found: searched Dec 9 by a Firecrawl research agent over the web (its own site, chabad.org, COLlive, CrownHeights.info, Chabadpedia, the local Jewish press), nothing stated a year. Not on chabad.org, so no listing date either.",
+   "people": [
+    {
+     "name": "Rabbi Levi Gourevitch",
+     "role": "founder",
+     "from": "2014"
+    },
+    {
+     "name": "Mouchka Gourevitch",
+     "role": "founder",
+     "from": "2014"
+    }
+   ]
   },
   "extra-fr-marseille-mazargues": {
    "name": "Beth Habad Marseille 9e Mazargues",
