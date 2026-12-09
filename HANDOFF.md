@@ -46,6 +46,9 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
   1984 noted for the owner (Albuquerque, Des Moines, Columbus, Pittsburgh campus, San Francisco, Fairfax, USF,
   Cincinnati, Shaloh House, New London, Tempe, Belo Horizonte, Windsor, London ON, Mexico City, Rio). Mahane Israel
   5680747 has an impossible 1884. last-67.md "The 1984 and 1986 almanac lists".
+  Then od-03 (owner: "absolutely change that"): directory lines are first mentions (years, medium), not ranges: 20
+  listings to 1984, Montpellier 1996, Bryansk 2000, La Plata 1996, West Palm Beach 1994, Creteil 1975, UM 1973;
+  4 newly dated (Hamilton, Montpellier, Bryansk, Wellington). last-67.md "Batch od-03".
 - Listing date as a year outside the US/Canada (Dec 9, high years vs listings after 22 Jul 2004): 3+ years late for
   24% of 90 (16% of the 79 founded 2005 or later); the US/Canada 9% of 657 (4% of 617). Late ones are mostly
   pre-2005 centers listed later. Israel 25% of 16.

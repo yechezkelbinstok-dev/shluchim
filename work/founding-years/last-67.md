@@ -136,6 +136,20 @@ Batch od-02 (`batches/od-02.json`, from `tools/olddir/od02.py`), 26 entries:
   reached France in the 1940s). Not changed; no source found (A.M.I. Association Mahane Israel registered 2003 in
   Val-de-Marne, not shown to be it). For the owner.
 
+## Batch od-03 (Dec 9): the directory lines used as years
+Owner, Dec 9, on the almanac: "if those things are in the fucking almanac at that point, that's not possible that the
+almanac is wrong because it's a snapshot in time. So absolutely change that ... If anything later on you should
+research it." So a directory line is a first mention (the file's rule: the year of the earliest mention, medium), not a
+"by" range. `batches/od-03.json` (`tools/olddir/od03.py`), 26 entries:
+- 1984 (first mention, medium): Lyon 6, Recife, Tempe ASU, Belo Horizonte, Windsor, London ON, Mexico City, Rio,
+  Albuquerque, Des Moines, Ohio State, Pitt campus, San Francisco, Fairfax, USF, Shaloh House, New London, UT Austin's
+  campus house, Wellington (was fallback) and Hamilton (was range by 1984).
+- Montpellier 1996 and Bryansk 2000 (were ranges), La Plata 1996, West Palm Beach 1994 (first mentions).
+- Creteil 1975 low (Merkos's Mellul record; the director still); Coral Gables (UM) 1973 medium (Eliezrie, Wikipedia).
+- Left: Blue Ash 117703 (the 1984 Cincinnati houses were in Roselawn, Southern Ohio's old capital under Kalmanson, an
+  asparagus by the owner's Nov 1 note, not the Mangels' Blue Ash), Sandton (two listings; the line names neither).
+- Every one of these is a "the start may be earlier" year: research them later for the real start.
+
 ## Leads per listing (to verify, then enter)
 - **Chabad of Canton MA (4881009, now 2020 by listing, low):** its 2022 campaign page
   (jewishcanton.com/c/double-light2022): 'This Chanukah we are celebrating 20 years of Chabad Chai Center's Light!'
