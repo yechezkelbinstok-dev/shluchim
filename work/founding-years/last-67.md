@@ -21,6 +21,19 @@ directory entry was made (a lead, like a listing date; old centers were also ent
 - The rest are in the original list (no date from the number).
 Not validated enough to enter as years; the owner has not been asked.
 
+## The directory before 2001 (Dec 9: checked in the Internet Archive)
+- chabad.org ("Chabad-Lubavitch in Cyberspace", "Copyright © 1991-current"; co-founder Rabbi Yosef Yitzchak Kazen)
+  is archived from 25 Dec 1996. The directory is there from the first copy of `chabad.org/directory.html`, 7 Jun 1997:
+  `directory-usa.html` ("Search directory of Chabad Institutions in the USA & Canada": city, zip, state, phone, first
+  and last name) and `directory-world.html` (the same with country), both querying `cgi-bin/chabadir`; about 30
+  copies each, Jun 1997 to Apr 2005. Home page links: "Looking for a Chabad Center?" (1998), "Directory" (1999),
+  "Chabad-houses" (`shluchim.html`, 2000), "Centers" with "Find a Chabad Center near you" (2002).
+- It was a search box, so the archive has no list: a result page exists only if someone linked a search. The bare
+  `cgi-bin/chabadir` is archived (Nov 2000, `archive.org/wayback/available`, free from the container). The capture
+  index (CDX prefix query) that would list saved searches timed out twice through Firecrawl and is refused here.
+- `chabad.org/around/*.html` (from May 1997) is a list of Chabad websites, not centers (7 for Europe/Africa).
+- So nothing before about 2001 can be dated from chabad.org's directory unless that index answers some day.
+
 ## Leads per listing (to verify, then enter)
 - **Chabad of Canton MA (4881009, now 2020 by listing, low):** its 2022 campaign page
   (jewishcanton.com/c/double-light2022): 'This Chanukah we are celebrating 20 years of Chabad Chai Center's Light!'
