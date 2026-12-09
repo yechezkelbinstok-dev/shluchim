@@ -266,7 +266,7 @@ Owner, Dec 9: "WHY IS YOUR PROGRESS SO SHIT ... FIND ANYTHING ... BATCHES AND 20
   Petersburg yeshiva 1992 medium; see russia.md. Next: the same tool on Ukraine and the rest of the FSU.
   Batch ru-02 checked the years from the Rebbe's Impact against FEOR: Ufa 1999 and Samara 1997 to HIGH, notes on 10.
 - **Owner, Dec 8: "stop calling it merkoz it's the Rebbe's impact".** Call therebbesimpact.com's years "the Rebbe's
-  Impact" when talking to him and in new notes (older notes keep their "from Merkos L'Inyonei Chinuch's records").
+  impact" (his spelling, small "impact"; Dec 9: capitalizing it is "weird") when talking to him and in new notes (older notes keep their "from Merkos L'Inyonei Chinuch's records").
 
 ## ▶ Dec 8: former locations (`earlier`) for the old institutions (started)
 - Owner, Dec 8: "do you have the many moves in your data for example obviously tomchei tmimim used to be on Bedford and
