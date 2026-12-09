@@ -1,0 +1,184 @@
+{
+ "extra-fr-paris-5e": [
+  "20180720174446",
+  0,
+  "El'hanan Marasov",
+  "Délégué du Beth Loubavitch Paris 5ème arrondissement",
+  "14 Rue Thomas Francine, 75014 Paris"
+ ],
+ "extra-fr-paris-10e-est": [
+  "20180720174446",
+  0,
+  "Barouh Sebag",
+  "Délégué du Beth Loubavitch Paris 10ème arrondissement est",
+  "Place du Colonel Fabien, Paris"
+ ],
+ "extra-fr-paris-10e-ouest": [
+  "20180720174446",
+  0,
+  "Reouven Halimi",
+  "Délégué du Beth Loubavitch Paris 10ème arrondissement Ouest",
+  "Rue d'Hauteville, Paris"
+ ],
+ "extra-fr-maurepas": [
+  "20180826014348",
+  40,
+  "Levi Sapira",
+  "Délégué du Beth Loubavitch de Maurepas",
+  "5 Avenue de Touraine, Maurepas"
+ ],
+ "extra-fr-longjumeau": [
+  "20180826014348",
+  40,
+  "Yossef Celnik",
+  "Délégué du Beth Loubavitch Longjumeau",
+  "6 Avenue du Général de Gaulle, 91160 Longjumeau"
+ ],
+ "extra-fr-verrieres": [
+  "20180826015011",
+  60,
+  "Haim Lubecki",
+  "Délégué du Beth Loubavitch Verrières-le-Buisson",
+  "Verrières-le-Buisson"
+ ],
+ "extra-fr-nanterre": [
+  "20180826015011",
+  60,
+  "David Naccache",
+  "Délégué du Beth Loubavitch a Nanterre",
+  "Nanterre"
+ ],
+ "extra-fr-antony": [
+  "20180826015011",
+  60,
+  "Yoni Bokobza",
+  "Délégué du beth Loubavitch Antony",
+  "Antony"
+ ],
+ "extra-fr-chaville": [
+  "20180826014702",
+  80,
+  "Levi Ytshak Benech",
+  "Délégué du Beth Loubavitch Chaville",
+  "155 Avenue Roger Salengro, Chaville"
+ ],
+ "extra-fr-rosny": [
+  "20180826014702",
+  80,
+  "Raphael Kauffmann",
+  "Délégué du Beth Loubavitch Rosny sous Bois",
+  "Rosny-sous-Bois"
+ ],
+ "extra-fr-bondy": [
+  "20180826014702",
+  80,
+  "Mordechaï Ben Nephtali",
+  "Délégué du Beth Loubavitch Bondy",
+  "156 Avenue Henri Barbusse, Bondy"
+ ],
+ "extra-fr-pierrefitte": [
+  "20180826014702",
+  80,
+  "Haim Lumbroso",
+  "Délégué du Beth Loubavitch Pierrefitte",
+  "8 Avenue Général Gallieni, 93380 Pierrefitte-sur-Seine"
+ ],
+ "extra-fr-aulnay": [
+  "20180826014702",
+  80,
+  "Aharon Gabay",
+  "Délégué du Beth Loubavitch Aulnay-sous-Bois",
+  "Aulnay-sous-Bois"
+ ],
+ "extra-fr-creteil-nord": [
+  "20180826015005",
+  100,
+  "Mi'hel Mellul",
+  "Délégué du Beth Loubavitch Creteil Nord",
+  "1 Place de la Levrière, Créteil"
+ ],
+ "extra-fr-arcueil": [
+  "20180826015005",
+  100,
+  "Levy Y. Goldberg",
+  "Délégué du Beth Loubavitch Arcueil",
+  "18 Rue Jacques Grégoire, Arcueil"
+ ],
+ "extra-fr-fresnes": [
+  "20180826015005",
+  100,
+  "Yonathan Bokobza",
+  "Délégué du beth Loubavitch Fresnes",
+  "Fresnes"
+ ],
+ "extra-fr-kremlin-bicetre": [
+  "20180826015005",
+  100,
+  "Israel Lubecki",
+  "Délégué du Beth Loubavitch Kremlin-Bicêtre",
+  "Le Kremlin-Bicêtre"
+ ],
+ "extra-fr-montmagny": [
+  "20180825192619",
+  120,
+  "Mickael Sitbon",
+  "Délégué du Beth Loubavitch Montmagny",
+  "Montmagny"
+ ],
+ "extra-fr-ermont": [
+  "20180825192619",
+  120,
+  "Chalom Bensoussan",
+  "Délégué du Beth Loubavitch St-Leu-la-Forêt",
+  "9 Allée du Clos des Lièvres, 95120 Ermont"
+ ],
+ "extra-fr-paris-9e-chaptal": [
+  "20180720174446",
+  0,
+  "Chalom Mendel Asseraf",
+  "Délégué du Beth Loubavitch Paris 9ème",
+  "Rue Chaptal, Paris"
+ ],
+ "extra-fr-paris-10e-lariboisiere": [
+  "20180720174446",
+  0,
+  "Raphael Lebar",
+  "Beth Loubavitch université Lariboisière",
+  "34 Avenue de Verdun, Paris"
+ ],
+ "extra-fr-paris-11e-ouest": [
+  "20180720174446",
+  0,
+  "Altabé Israel",
+  "Délégué du Beth Loubavitch 11ème arrondissement - ouest",
+  "40 Rue du Moulin Joly, Paris"
+ ],
+ "extra-fr-paris-12e-ouest": [
+  "20180825193125",
+  20,
+  "Israel Nisenbaum",
+  "DÉLÉGUÉ DU BETH LOUBAVITCH PARIS 12ÈME ARRONDISSEMENT",
+  "15-17 Rue Beccaria, Paris"
+ ],
+ "extra-fr-paris-17e-monceau": [
+  "20180825193125",
+  20,
+  "Igal Elmkies",
+  "Délégué du Beth Loubavitch Paris 17ème arrondissement nord",
+  "10 Rue Barye, Paris"
+ ],
+ "extra-fr-ivry": [
+  "20180826015005",
+  100,
+  "Menahem Mendel Assouline",
+  "Délégué du Beth Loubavitch Ivry sur Seine",
+  "Ivry-sur-Seine"
+ ],
+ "extra-fr-alfortville-quai": [
+  "20180826015005",
+  100,
+  "Menache Schoukroun",
+  "Délégué du Beth Loubavitch Alfortville",
+  "30 Quai d'Alfortville, Alfortville"
+ ]
+}

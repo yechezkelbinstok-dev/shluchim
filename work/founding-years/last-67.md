@@ -150,6 +150,39 @@ research it." So a directory line is a first mention (the file's rule: the year 
   asparagus by the owner's Nov 1 note, not the Mangels' Blue Ash), Sandton (two listings; the line names neither).
 - Every one of these is a "the start may be earlier" year: research them later for the real start.
 
+## Round 5 (Dec 9): news sweep, archived directories, batches r5-01 to r5-03 (44 years)
+- News sweep (COLlive, CrownHeights.info, ChabadInfo WordPress JSON `/wp-json/wp/v2/posts?search=`, Anash RSS, COL
+  search): the director's surname with the city, for every undated listing outside the US and Canada. Most hits date
+  the head shliach, not the undated department (rejected: no parent year for a department). Kept, `batches/r5-01.json`
+  (`tools/r5/r501.py`), 7: Dusseldorf 2001 (counted back, medium), Kiryat Ata 1983 (medium), Cambridge Hebrew School
+  2008 (high), Krefeld 2009 (first mention), Corsica 2016 (high), Mayanot Women's Campus 2008 (high), Kikar Hamedina
+  2017 (medium).
+- Archived directories, for listings not on chabad.org (no listing date): Beth Loubavitch's delegate list
+  (loubavitch.fr/etude/delegues, 7-8 pages of 20). Its oldest copies (July-Aug 2018) gave `batches/r5-02.json`
+  (`tools/r5/r502.py`, data in `tools/r5/loubavitch-fr-2018.json`), 29 first mentions: 26 Paris-region houses 2018,
+  Aubervilliers-Karman 2019 and Chatillon 2022 (delegate profile pages), Aminadav 2016 (chabad.org.il branch page 67419).
+  The Nov 2019 and Aug 2022 copies gave `batches/r5-03.json` (`tools/r5/r503.py`): Colombes 2019, Paris 19e Nord
+  2019, Paris 16e Sud 2022, 17e Courcelles 2022, Le Bourget 2022; with Brooklin (Sao Paulo) 2008 (its own site's
+  oldest copy), Bansko 2020 (Chabad Bulgaria's page, a ski-season house) and the Chai Center Milano 2026 (opened
+  3 Tammuz, 18 June 2026; news, high).
+- All first mentions are "the start may be earlier" years. To check next: the list's 2020-21 copies for 16e Sud,
+  Courcelles and Le Bourget (the Feb 2020 copies are redirects; Aug and Oct 2020 copies of start=60 exist); the
+  profile pages' own oldest copies (loubavitch.fr/delegues/profile/1140, 1144, 1147-1149).
+- Still without a year in France (not on chabad.org): 19e Quai de Seine (Katan), 20e Monte-Cristo (Pachter),
+  Villeneuve-la-Garenne, Sevran, Noisy-le-Sec, Villejuif, Saint-Maurice Plateau, Neuilly-Plaisance, Plessis-Trevise,
+  Mandres, Sarcelles Flanades, Arnouville, Goussainville; Aix (its own site: "more than forty years"), Le Cannet,
+  Marseille Mazargues, Aubagne, Canton Vert, Reims. Not in the 2019 or 2022 lists read so far.
+- Checked, no year: Goa (the 2018 indiakoshertravel page is Palolem, Rabbi Roi Marili, not Anjuna); Berlin Steglitz
+  (the 2011 Israeli center may not be Steglitz); Nagyfuvaros (the 2019 article is about the 13th district).
+- The Jewish Travel Guide hit index the owner uploaded gives page numbers only, for 10 editions already searched; the
+  public full-text search has no page filter (a book is one document), so it adds no text. It did show the city sweep
+  stopped at 5 lines a book, so a per-listing sweep was started (`sweep3.py`, names, streets and surnames, 1,386
+  searches): it was at about 1,190 when the session stopped and its results (scratchpad r6/out) are NOT reviewed or
+  saved: rerun it next time.
+- Tool: web.archive.org is blocked from the container's curl; Firecrawl reads `https://web.archive.org/web/<ts>id_/<url>`
+  (proxy auto; a near timestamp redirects to the closest copy). Alexandria `web-archive-org` `captures/history`
+  (5 credits) lists the oldest copies or the one closest to a date.
+
 ## Leads per listing (to verify, then enter)
 - **Chabad of Canton MA (4881009, now 2020 by listing, low):** its 2022 campaign page
   (jewishcanton.com/c/double-light2022): 'This Chanukah we are celebrating 20 years of Chabad Chai Center's Light!'
