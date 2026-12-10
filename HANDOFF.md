@@ -80,6 +80,9 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
   (list in last-67.md). Mushrooms don't count; every other house on the map does, chabad.org
   listing or not: r6-01 to r6-06 = 25 plus Nevsky (low); r6-07 = 25. Charidy pages work for France ("depuis X ans"); Anash, Lubavitch.com and ChabadInfo
   WordPress search work for all. last-67.md "Round 6".
+- Round 7 (Dec 10, owner: France and Russia first, then the rest of the world, North America, Israel last): batch
+  r7-01, 5 start years (Paris 20 Couronnes 1987, Paris 15 1993, Montgolfier 2020, Moscow Izmailovo 2013, Koh Phangan
+  2023). last-67.md "Round 7".
 - Listing date as a year outside the US/Canada (Dec 9, high years vs listings after 22 Jul 2004): 3+ years late for
   24% of 90 (16% of the 79 founded 2005 or later); the US/Canada 9% of 657 (4% of 617). Late ones are mostly
   pre-2005 centers listed later. Israel 25% of 16.

@@ -343,6 +343,30 @@ Wellington, Queens Park (Treitel's Moriah date is the shul's), Crete Hersonissos
 not dated), Bosques, Nicosia campus, Berchem, Koh Phangan, Nichada, Dorado, Even Chen Bangkok, Khmelnytskyi, Odessa
 University, Agadir, Bansko, both Moldova houses, Central Madrid.
 
+## Round 7 (Dec 10): undated houses, France and Russia first
+Owner, Dec 10: "Find the Italian ones, please. But not just Italy, all those other ones too ... France is a big
+priority. as well as Russia." Order: France and Russia, then the rest of the world, North America, Israel last.
+
+### Batch r7-01 (Dec 10): 5 start years
+`batches/r7-01.json` (`tools/r7/r701.py`).
+- High: Paris 20 Couronnes 1987 (its AlloDons page, "Fondé en 1987"), Paris 15 1993 (habadxv.fr, "ont fondé le Beth
+  Habad du 15e en 1993"), Montgolfier, Saint-Maurice 2020 (the Charenton–Saint-Maurice site, "a ouvert ses portes en
+  2020"), Moscow Izmailovo Tzemach Tzedek 2013 (STMEGI, Oct 2013: opened half a year earlier), Koh Phangan 2023 (COL,
+  Jan 2023).
+- Candidate not entered: Beit Chabad Sokolniki (251070), 2002 from vsesinagogi.ru (unconfirmed), which is the year
+  the Machon Chamesh women's institute opened (chabad.org files the house as its department), so a parent's year.
+- Checked, not used: Paris 12 Martinez (the 2024 Bercy opening is Ohayon's 6519411), Paris 14 Mergui 2010 and
+  Marseille 5ème Gansburg 2026 (after their listings), Grenoble (photos of 40 years ago: running by 1978, no start),
+  Paris 2 (2018 new premises), Paris 14 Nord (2020 new premises), Paris 4 Rosiers (Chabad-tradition before WWII;
+  1963 is ownership), Paris 10 (no year), Chaverim Moscow (2012, after its 2005 listing), Brit Yosef Yitzchak (1989
+  is the Israeli body), Bryansk (Rabbi Roitman, a Tomchei Tmimim graduate, rabbi since 1994 per chassidus.ru, 1992
+  per jewish.ru, not said to be sent by Chabad; Zaklas 2006), Nizhny Novgorod (Reuven Sverdlov, local youth leader,
+  no year).
+- No year found: Choisy, Massy, Épinay, Paris 1/3/6/13 (both)/17/19, Ecully, Les Lilas, Noisy, Sainte-Geneviève
+  (both), Clichy, Levallois, Montreuil, Cergy, Nîmes, Biarritz, Lille, Montpellier, Château-Gombert, Marseille
+  1-2/6/10/11, Gournay, Rennes, Menton, L'Union, Juan-les-Pins (a Firecrawl research agent over all of them, plus
+  searches); Moscow Leninsky, Bukharian, VDNH, SW District; Tver; Kursk.
+
 ## Leads per listing (to verify, then enter)
 - **Chabad of Canton MA (4881009, now 2020 by listing, low):** its 2022 campaign page
   (jewishcanton.com/c/double-light2022): 'This Chanukah we are celebrating 20 years of Chabad Chai Center's Light!'
