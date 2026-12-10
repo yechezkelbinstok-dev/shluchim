@@ -441,6 +441,22 @@ provinces, Paris, Paris suburbs, rest of the world, North America and Russia), t
   (Rabbi Mendel Treitel is Kehillat Moriah's "new spiritual leader"; his start not found; the Internet Archive is
   blocked here), Chabad Shul of Potomac ("more than a decade", no year).
 
+### Batch r8-03 (Dec 10): 1 start year
+`batches/r8-03.json` (`tools/r8/r803.py`). Firecrawl working again.
+- High: Chabad of the West Side Annex, New York 2022 (Chabad of the West Side's own page "The Chabad Annex": "Chabad
+  of the West Side's Annex opened up in 2022"; West Side Rag, 22 Jan 2022: "Chabad of the Upper West Side has opened
+  an annex on the corner of 93rd and Amsterdam"). The same year as its 2022 listing.
+- Checked, not used: Chabad Steglitz (Anash, 5 June 2025: a new Torah for the Steglitz shul led by Rabbi Segal, "one
+  of seven active Chabad communities"; the Bergstraße synagogue was dedicated in 2025, but services were held before
+  that in the Hotel International Steglitz, so 2025 is new premises, not the start), Synagoge Potsdam (chabad.org: "A
+  department of Chabad-Lubawitsch Brandenburg", Kiezstr. 10; no year), Chabad of Queens Park (chabad.org: Rabbi Mendel
+  Treitel, 10 Henrietta St, Waverley; no year), Chabad at Odessa University (chabad.org: a department of the Jewish
+  Community of Odessa, Bunina 12, with a teachers' seminary; no year), Melbourne Hebrew Congregation (chabad.org lists
+  no rabbi; its Chabad rabbi not found), Habad Bayonne-Biarritz (hassidout, May 2025, on 50 years in Toulouse, names
+  Biarritz among the region's houses, no year).
+- Not done yet: Instagram and Facebook, house by house. Only single posts found by web search were ever read. The
+  owner is adding Apify's Facebook and Instagram post scrapers; then the newer houses (listed from about 2016) first.
+
 ## Leads per listing (to verify, then enter)
 - **Chabad of Canton MA (4881009, now 2020 by listing, low):** its 2022 campaign page
   (jewishcanton.com/c/double-light2022): 'This Chanukah we are celebrating 20 years of Chabad Chai Center's Light!'
