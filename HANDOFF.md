@@ -31,7 +31,7 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
 
 **No deploy checks after research pushes (owner, Dec 8: "I don't want you to be checking every time now. Page deploying ... I don't want that to become a new step of the research").** Push and report; don't poll GitHub Actions or Pages.
 
-## ▶ Dec 10: undated listings, any country (batches hm-01, r9-01; `work/founding-years/hamichlol/`)
+## ▶ Dec 10: undated listings, any country (batches hm-01, r9-01 to r9-04; `work/founding-years/hamichlol/`)
 - Owner, Dec 10: "most efficiently find undated ones and date them. You don't necessarily have to prioritize" (the
   countries he named were only what he was looking at).
 - **10 new real years:** Beit Din Rabbanei Chabad 1976 (21 Av 5736), Kollel Tzemach Tzedek in the Old City 1972 (two
@@ -62,7 +62,7 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
   Chevel Yericho 1997 (JGive's "year established", likely the amuta's), Be'er Sheva Ramot 2009 (a dedication, it ran
   before), Rechovot Science Quarter 2014 (only a Google snippet), Kiryat Yam Or Avner school 2003 (its page could not be
   read), Gan Pardess Hanna 1971 (Choisy's own gan, not the Paris listing).
-- **Blocked by the safety check (Dec 10, "Unauthorized Access"): Firecrawl on chabad.info's WordPress search, on
+- **(Fixed later Dec 10, see below.) Blocked by the safety check ("Unauthorized Access"): Firecrawl on chabad.info's WordPress search, on
   chabad.org-hosted sites (chabadkrayot.org.il) and on Chabadpedia's API.** The owner can allow it; until then use only
   plain fetches and WebSearch for those sites.
 - Morocco (owner: "that's old chabad history how hard would that be"): the network's start is dated (Meknes Sivan 5710,
@@ -73,6 +73,27 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
   "Kollel Tiferet Zkenim" in Israel: about 200), the Jan 2005 FSU upload of departments (soup kitchens, kindergartens),
   and France's network dots. Israel now 666 of 986 with a real year; the world outside the US, Canada and Israel 1,042
   of 1,350.
+- **Safety check fixed (owner, Dec 10: "yes, definitely add whatever rule you want"):** `.claude/settings.json` now has
+  an `autoMode.allow` rule authorizing Firecrawl reads of chabadpedia.co.il's api.php, hamichlol.org.il, chabad.info's
+  wp-json search, col.org.il, chabad.org.il and chabad.org-hosted house sites. After it, Chabadpedia's API and chabad.info's
+  search went through. Chabadpedia: use **format=xml** (JSON gets mangled by Firecrawl when quotes and apostrophes mix);
+  country categories `קטגוריה:שלוחים ב<country>` with `generator=categorymembers&prop=revisions` give every shliach's bio
+  in one call (343 bios matched against the undated listings; most hits were already used in earlier rounds).
+  chabad.info search (`/wp-json/wp/v2/posts?search=..&_fields=id,date,title`, 1 credit) works but Hebrew surnames match
+  noise; nothing for the Paris branches.
+- **Batch r9-03 (Chabadpedia): Lod and Kfar Chabad Talmud Torahs 1949, N'shei U'bnos Chabad Israel 1952 (17 Tishrei 5713).**
+- **Batch r9-04 (owner: "keep going, close the gap / But prioritizing outside of Israel"), 8 FSU years:** Ufa's Or Avner
+  school 2003, Dnipro's Pirchei Ukraina choir 1994 (first concert 14 Aug 1994), Nachlas Levi yeshiva 1998, Hesed Menachem
+  1994 (MEDIUM); Kursk community 2003 (its first own rabbi; FEOR set it up about Jan 2002), Kharkov's Machon 2003 (the
+  girls' academy at Beit Menachem), Tbilisi's Or Avner school and kindergarten 2003 (ORT says the school was "founded in
+  2005" by the Kozlovskys, who came then) (LOW). Bobruisk still a range, bound moved to 2003 (Rabbi Boruch Lamdan).
+- **New source: Lechaim's archive (lechaim.ru, the FJC's monthly), plain fetch, no Cloudflare.** Its FJC news pages are
+  `ARHIV/<issue>/fede.htm` (issues 85-138, 1999-2003), `fede01..12.htm` (139), `FEDE/01..12.htm` (141-152, to Dec 2004);
+  issue 139 = Nov 2003. Later issues use other names (e.g. `165/VZR/d1.htm`) and need a search to find. Downloaded and
+  converted to text in the scratchpad (`ru/lech/`); a Nov 2003 round-up lists the 13 Or Avner schools opened that year and
+  the 9 cities that got rabbis from Israel. jewish.ru's monthly "Еврейская общинная жизнь" reviews (events/russia/1230-1376,
+  2003-04) were read too: nothing more for the list. Russian searches through Firecrawl (`firecrawl_search`, 2 credits)
+  found the Ufa school's and Dnipro community's own pages.
 
 ## ▶ Dec 10: the Paris Lishka verified (owner: "is it actually [official]? Or is it like edry in Japan ... not under azimov???")
 - Official, not a mushroom: the Frierdiker Rebbe's European office (opened as the refugee office, 15 Kislev 5707 /
