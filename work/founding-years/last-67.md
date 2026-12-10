@@ -367,6 +367,33 @@ priority. as well as Russia." Order: France and Russia, then the rest of the wor
   1-2/6/10/11, Gournay, Rennes, Menton, L'Union, Juan-les-Pins (a Firecrawl research agent over all of them, plus
   searches); Moscow Leninsky, Bukharian, VDNH, SW District; Tver; Kursk.
 
+### Batch r7-02 (Dec 10): 73 start years
+`batches/r7-02.json` (`tools/r7/r702.py`).
+- High: Aix-en-Provence 1986 (its own site: Rabbi Asher Geribi "Depuis 1986"), Neuilly-Plaisance 2019 (Lubavitch.com,
+  Apr 2019, "New Chabad center opens"), Chisinau airport 2022 (ChabadInfo, Sep 2022).
+- Medium: Napoli 2016 (COLlive, Oct 2020: the Pihas running the Amalfi coast center "for the past 4 years"), Cascais
+  2013 (Portuguese Jewish News, 2022: Chabad Portugal "Starting in 2013 ... based in a beautiful Villa in Cascais").
+- Medium, The Rebbe's Impact matched by hand (68): its records were captured again (`therebbesimpact-capture.mjs`)
+  and set against every undated house (`tools/r7/tri/`: `near.py`, `ilmatch.py`, `decide7.py`, run from the scratchpad, the rules of
+  `tools/tri-merkos/decide.py`). Used: a 'Chabad Center' record with the house's own name, or the director's own
+  couple record (his only house, at its place); none after the house's listing or outside what was known; no 2026
+  records (2026 there means unknown). Where the first director's couple is earlier than a later one's, the first
+  (owner: a place's year is its first Chabad rabbi's). France: Écully 2001, Épinay 1982, Les Lilas 1981, Montpellier
+  1980, Lille 1986, Cergy 2010, Rennes ACCI 2025, Nanterre 2011, Fresnes 2010, Ermont 2010, Aubagne 2010, Annemasse
+  2015. Russia: Nizhny Novgorod 2022, Brit Yosef Yitzchak 1996, Leninsky 2014. North America: Hamilton 1980, Ottawa
+  Congregation Lubavitch 1992, NW Philadelphia 2003. World: Pilar 2023, Cheltenham 2009, Silver Coast Zurich 2019,
+  Nonthaburi 2022. Israel 46, mostly 2020s houses whose couple came the year of the listing or a year or two before.
+- Checked, not used: Córdoba "Centro" (the AMIA page's 1989 is the main Beit Jabad Córdoba's, 117746, which has it;
+  Centro is its downtown annex), Paris 5 (the students' place opened 1 Jan 2013 is new premises; the house is by
+  2004), Annemasse's Le Messager "depuis 2016" (him at its head; The Rebbe's Impact 2015 used), Marina Roshcha (1935
+  record: the old synagogue, Chabad's by 1990), Wellington (the Kupermans' 2022 is their Northland post), Kochav
+  HaTzafon Be'er Yaakov (the 2005 record is Tel Aviv's), Smadar's couple 2022 (the house's own record, 2010, used),
+  Chesed B'Kehila Netanya (a program), Bobruisk, Choisy, Noisy, Sokolniki, St Petersburg Ash, Clichy, Nîmes,
+  Château-Gombert, Ein Kerem, Cardo and other Israeli ones (records after the listing), Shoham, Kiryat Yam and
+  Krayot (one couple, two houses), Nofim Modi'in (two listings), Alfei Menashe (two records, 2004 and 2014), B'Aliya,
+  Megiddo, Sha'ar Ha'aliya, Migdal HaEmek shul, Haifa Spanish, Neve Ilan, Migdal Ashkelon (couple years long before
+  a recent listing).
+
 ## Leads per listing (to verify, then enter)
 - **Chabad of Canton MA (4881009, now 2020 by listing, low):** its 2022 campaign page
   (jewishcanton.com/c/double-light2022): 'This Chanukah we are celebrating 20 years of Chabad Chai Center's Light!'
