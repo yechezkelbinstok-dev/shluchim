@@ -68924,12 +68924,12 @@
    "name": "Talmud Torah",
    "city": "Kfar Chabad",
    "shetach": "israel",
-   "year": null,
-   "how": "range",
-   "source": "https://www.chabad.org/jewish-centers/119353",
-   "confidence": "by2004",
-   "note": "No start year found: searched by COL's own search (Dec 9: its new-shluchim and anniversary announcements, the director's surname with the city, and the Hebrew place name), after the Dec 7 sweeps (Chabadpedia, research agents, COL, the amutot register, the Education Ministry's school data). Its chabad.org listing is in the first online directory (July 22 2004).",
-   "by": 2004,
+   "year": 1949,
+   "how": "stated",
+   "source": "https://chabadpedia.co.il/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%AA%D7%95%D7%A8%D7%94_%D7%9B%D7%A4%D7%A8_%D7%97%D7%91%22%D7%93",
+   "confidence": "medium",
+   "note": "Chabadpedia, 'תלמוד תורה כפר חב\"ד' (read Dec 10 through its API with Firecrawl, the line checked in the article's text): 'המוסד נפתח עם ייסוד הכפר בשנת תש\"ט' (the institution opened with the village's founding in 5709, 1949). This listing is Kfar Chabad's Talmud Torah (Rabbi Dovid Friedman); the village's later ones are Oholei Torah (5733) and Beit Lubavitch (5772). Its chabad.org listing is in the first online directory (July 22 2004). MEDIUM (an encyclopedia article). Was no year by2004. Earlier note: No start year found: searched by COL's own search (Dec 9: its new-shluchim and anniversary announcements, the director's surname with the city, and the Hebrew place name), after the Dec 7 sweeps (Chabadpedia, research agents, COL, the amutot register, the Education Ministry's school data). Its chabad.org listing is in the first online directory (July 22 2004).",
+   "hebrewYear": 5709,
    "people": []
   },
   "119363": {
@@ -68954,13 +68954,21 @@
    "name": "N'shei U'bnot Chabad",
    "city": "Kfar Chabad",
    "shetach": "israel",
-   "year": null,
-   "how": "range",
-   "source": "https://www.chabad.org/jewish-centers/119636",
-   "confidence": "by2004",
-   "note": "No start year found: searched by COL's own search (Dec 9: its new-shluchim and anniversary announcements, the director's surname with the city, and the Hebrew place name), after the Dec 7 sweeps (Chabadpedia, research agents, COL, the amutot register, the Education Ministry's school data). Its chabad.org listing is in the first online directory (July 22 2004).",
-   "by": 2004,
-   "people": []
+   "year": 1952,
+   "how": "stated",
+   "source": "https://chabadpedia.co.il/wiki/%D7%A0%D7%A9%D7%99_%D7%97%D7%91%22%D7%93",
+   "confidence": "medium",
+   "note": "Chabadpedia, 'נשי חב\"ד' (read Dec 10 through its API with Firecrawl, the line checked in the article's text): 'בג' דחול המועד סוכות תשי\"ג אירגן ר' זושא וילימובסקי יו\"ר נשי חב\"ד, כינוס הארצי - נשי ובנות חב\"ד בכפר חב\"ד, בו נבחר ועד נשי חב\"ד ונוסד הארגון באופן רשמי' (on the third day of Chol Hamoed Sukkot 5713, 6 Oct 1952, Reb Zusha Wilimovsky, its chairman, held the national gathering of N'shei U'bnos Chabad in Kfar Chabad, where its committee was elected and the organization was officially founded). This listing is the Israeli organization, in Kfar Chabad (the worldwide one dates from 5712 in New York). Its chabad.org listing is in the first online directory (July 22 2004). MEDIUM (an encyclopedia article with the date). Was no year by2004. Earlier note: No start year found: searched by COL's own search (Dec 9: its new-shluchim and anniversary announcements, the director's surname with the city, and the Hebrew place name), after the Dec 7 sweeps (Chabadpedia, research agents, COL, the amutot register, the Education Ministry's school data). Its chabad.org listing is in the first online directory (July 22 2004).",
+   "hebrewYear": 5713,
+   "hebrewDate": "17 Tishrei 5713",
+   "date": "1952-10-06",
+   "people": [
+    {
+     "name": "Rabbi Zusha Wilimovsky",
+     "role": "founder",
+     "from": "1952"
+    }
+   ]
   },
   "119030": {
    "name": "Machon Chaya Mushka Women's Institute",
@@ -69096,13 +69104,19 @@
    "name": "Talmud Torah",
    "city": "Lod",
    "shetach": "israel",
-   "year": null,
-   "how": "range",
-   "source": "https://www.chabad.org/jewish-centers/119352",
-   "confidence": "by2004",
-   "note": "No start year found: searched by COL's own search (Dec 9: its new-shluchim and anniversary announcements, the director's surname with the city, and the Hebrew place name), after the Dec 7 sweeps (Chabadpedia, research agents, COL, the amutot register, the Education Ministry's school data). Its chabad.org listing is in the first online directory (July 22 2004).",
-   "by": 2004,
-   "people": []
+   "year": 1949,
+   "how": "stated",
+   "source": "https://chabadpedia.co.il/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%AA%D7%95%D7%A8%D7%94_%D7%97%D7%91%22%D7%93_%D7%9C%D7%95%D7%93",
+   "confidence": "medium",
+   "note": "Chabadpedia, 'תלמוד תורה חב\"ד לוד' (read Dec 10 through its API with Firecrawl, the line checked in the article's text): 'תלמוד תורה חב\"ד לוד הוקם בשנת תש\"ט, על ידי ר' זושא וילימובסקי ונוהל על ידי הנהלת ישיבת תומכי תמימים לוד' (Lod's Chabad Talmud Torah was set up in 5709, 1948-49, by Reb Zusha Wilimovsky, run by the Tomchei Tmimim yeshiva's board). This listing is Lod's Talmud Torah, in Shikun Chabad. Its chabad.org listing is in the first online directory (July 22 2004). MEDIUM (an encyclopedia article). Was no year by2004. Earlier note: No start year found: searched by COL's own search (Dec 9: its new-shluchim and anniversary announcements, the director's surname with the city, and the Hebrew place name), after the Dec 7 sweeps (Chabadpedia, research agents, COL, the amutot register, the Education Ministry's school data). Its chabad.org listing is in the first online directory (July 22 2004).",
+   "hebrewYear": 5709,
+   "people": [
+    {
+     "name": "Rabbi Zusha Wilimovsky",
+     "role": "founder",
+     "from": "1949"
+    }
+   ]
   },
   "119510": {
    "name": "Beit Hakneset Heichal Levi Yitzchak",
