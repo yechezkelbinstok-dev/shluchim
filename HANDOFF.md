@@ -83,7 +83,7 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
   noise; nothing for the Paris branches.
 - **Batch r9-03 (Chabadpedia): Lod and Kfar Chabad Talmud Torahs 1949, N'shei U'bnos Chabad Israel 1952 (17 Tishrei 5713).**
 - **Batch r9-04 (owner: "keep going, close the gap / But prioritizing outside of Israel"), 8 FSU years:** Ufa's Or Avner
-  school 2003, Dnipro's Pirchei Ukraina choir 1994 (first concert 14 Aug 1994), Nachlas Levi yeshiva 1998, Hesed Menachem
+  school 2003, Dnepr's Pirchei Ukraina choir 1994 (first concert 14 Aug 1994), Nachlas Levi yeshiva 1998, Hesed Menachem
   1994 (MEDIUM); Kursk community 2003 (its first own rabbi; FEOR set it up about Jan 2002), Kharkov's Machon 2003 (the
   girls' academy at Beit Menachem), Tbilisi's Or Avner school and kindergarten 2003 (ORT says the school was "founded in
   2005" by the Kozlovskys, who came then) (LOW). Bobruisk still a range, bound moved to 2003 (Rabbi Boruch Lamdan).
@@ -93,7 +93,7 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
   converted to text in the scratchpad (`ru/lech/`); a Nov 2003 round-up lists the 13 Or Avner schools opened that year and
   the 9 cities that got rabbis from Israel. jewish.ru's monthly "Еврейская общинная жизнь" reviews (events/russia/1230-1376,
   2003-04) were read too: nothing more for the list. Russian searches through Firecrawl (`firecrawl_search`, 2 credits)
-  found the Ufa school's and Dnipro community's own pages.
+  found the Ufa school's and Dnepr community's own pages.
 
 ## ▶ Dec 10: the Paris Lishka verified (owner: "is it actually [official]? Or is it like edry in Japan ... not under azimov???")
 - Official, not a mushroom: the Frierdiker Rebbe's European office (opened as the refugee office, 15 Kislev 5707 /
@@ -327,7 +327,7 @@ Owner, Dec 9: "WHY IS YOUR PROGRESS SO SHIT ... FIND ANYTHING ... BATCHES AND 20
   some places." Ukraine was first.
 - **Worklist:** `work/founding-years/ukraine/list.json`, 114 listings (109 without mikvaot).
 - **Dated (a real year):** 44 of 109, up from 24.
-  - High: 2 → 11. Dnipro 1990, from the community's own site, djc.com.ua. Its school 1991. Zhitomir 1994. Lugansk
+  - High: 2 → 11. Dnepr 1990, from the community's own site, djc.com.ua. Its school 1991. Zhitomir 1994. Lugansk
     1999. Krivoy Rog 2002. Simferopol 2017.
   - Medium: 18 → 30. Kharkov 1990, Zaporozhye 1997, Kremenchug 1998, Nikolayev 1996 and Donetsk 1993, most from
     Chabadpedia and CrownHeights.info.
@@ -3230,7 +3230,7 @@ fetching can't reach.
 
 ## ▶ Oct 26: honorary cards for the Rebbeim's towns and ohalim; Chabad Hebrew names; mushroom counts; no city cards
 - **NAMES (owner, firmly): always the Russian names, never the recent Ukrainian ones** ("KEEP DNEPR … ALWAYS KEEP
-  RUSSIAN NAMES NEVER UKRAINIAN RECENT CHANGES"), in English and Hebrew: Dnepr = דנייפר (not Dnipro/דניפרו, even
+  RUSSIAN NAMES NEVER UKRAINIAN RECENT CHANGES"), in English and Hebrew: Dnepr = דנייפר (not Dnepr/דניפרו, even
   though Chabadpedia has moved to דניפרו), Kiev, Kharkov, Lvov, Kirovograd, Dneprodzerzhinsk… Khmelnytskyi is now
   **Proskurov** / פרוסקורוב, its old name (owner: "Chabad calls it after Khmelnitzky yemach shemo????" — it was renamed
   for him in 1954; build `UA_NAMES`; it used to keep its Ukrainian name). And **Hebrew in Chabad's own spelling**
@@ -3983,7 +3983,7 @@ fetching can't reach.
   - **What's left of the world sweep:** only the big networks the owner set aside — Ukraine, Russia, the UK, France,
     Israel, Sydney/Melbourne, Ontario/Quebec, the US. (Ukraine, Russia, the UK, France and Sydney/Melbourne are done;
     Israel was stopped partway at the owner's word; Ontario/Quebec is started — see below.)
-  - Sweep: **Ukraine** (Oct 11): Chabadpedia's list of Ukraine's shluchim (Dnipro, Kyiv, Khmelnytskyi, Kharkiv,
+  - Sweep: **Ukraine** (Oct 11): Chabadpedia's list of Ukraine's shluchim (Dnepr, Kyiv, Khmelnytskyi, Kharkiv,
     Kherson, Odesa, Zhytomyr, Kremenchuk, Haditch, Poltava, Chernivtsi, Lviv, Mykolaiv, Cherkasy, Berdychiv) is all on
     the map. Added Kyiv's Brodsky Synagogue (Shota Rustaveli 13 — Rabbi Moshe Reuven Azman; Chabadpedia lists him among
     Kyiv's shluchim; not on chabad.org) with a `review` flag (FJC Ukraine's own Kyiv center is Markovitch's).
@@ -4841,7 +4841,7 @@ Done in this round:
   Cologne, Gothenburg).
 - **Ukraine's towns** use the names the Chabad kehillos there use, the Russian ones (Oct 3: Kiev, Dnepr, Lvov, Kharkov,
   Zaporozhye…): `UA_NAMES` in build-data renames both the centers' towns and the GeoNames cities, so Kyiv/Kiev and
-  Dnipro/Dnepropetrovsk are one city each. Except Khmelnytskyi, which keeps its modern name (the owner: its kehilla uses it).
+  Dnepr/Dnepropetrovsk are one city each. Except Khmelnytskyi, which keeps its modern name (the owner: its kehilla uses it).
 - **City names, Google-style** (Oct 3): a city is a dot with its name beside it until it's big on screen, then the dot
   goes and the name sits on the city (bolder, `.mk-lab-big`; above its star if it's a capital). Size from population
   (`cityKm`: 0.012·√pop km, 1.5–30 km; no outlines), big from a 22 px half-width (`BIG_PX`) — in `placeMarks`.

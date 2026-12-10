@@ -19,7 +19,7 @@ B = dict([
       "says it no longer works there). " + listed('249510') + " MEDIUM (its own site and the network's magazine).",
       hebrewYear=5764),
     e('250838', 1994, 'stated', 'https://djc.com.ua/ru/novosti/horu-malychykov-pyrhej-ukrayna-yspo/', 'medium',
-      "The Dnipro Jewish Community's site, 14 Aug 2007, 'Хору мальчиков «Пирхей Украина» исполнилось 13 лет!' " + R +
+      "The Dnepr Jewish Community's site, 14 Aug 2007, 'Хору мальчиков «Пирхей Украина» исполнилось 13 лет!' " + R +
       ": 'Сегодня исполняется 13 лет со дня первого выступления хора мальчиков «Пирхей Украина». Тогда, 14 августа 1994 "
       "года, состоялось первое выступление хора в клубе радиозавода «Весна»' (13 years since the boys' choir's first "
       "concert, on 14 Aug 1994 at the Vesna radio plant's club); its producer is Sholom Nakhshon. " + listed('250838') +
