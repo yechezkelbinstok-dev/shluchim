@@ -340,7 +340,9 @@ Owner, Dec 9: "WHY IS YOUR PROGRESS SO SHIT ... FIND ANYTHING ... BATCHES AND 20
   `regional2025`. Against our first center (`work/founding-years/rollcall/apply2.py`, notes tagged "Kinus roll calls
   2024-2026"): 30 agree (9 one-listing countries low -> medium: Croatia, Iceland, Monaco, Norway, Serbia, Ghana,
   Rwanda, St. Barts, St. Lucia); 23 differ, note only, ours kept (e.g. Andorra 2013 vs our 2024, Kenya 2017 vs 2023,
-  Wales 2012 vs 2024, Tunisia 1951 vs 1959). Only Angola and New Zealand still have no year.
+  Wales 2012 vs 2024). Then (owner: "use the video for those ones. Keep it low") the five whose year was The Rebbe's
+  Impact alone take the roll call's, LOW (apply3.py): Tunisia 1951, New Caledonia 2015, Scotland 1978, South Africa
+  1970, Estonia 2001. Only Angola and New Zealand still have no year.
 - Dec 8, done: the roll call's years established against our founding years (`work/founding-years/rollcall/apply.py`,
   owner: "if there's only one place in that country, logically apply it that's when it started"). Each entry touched
   has a note starting "Kinus 5787 roll call:".
