@@ -334,6 +334,13 @@ Owner, Dec 9: "WHY IS YOUR PROGRESS SO SHIT ... FIND ANYTHING ... BATCHES AND 20
   21, Italy 47 (with Slovenia and Malta), Russia 245 (230 + occupied Ukraine's staff lists), Israel 1,608, France 465
   (+ Monaco), US 2,563 and Canada 328 on the whole-country cards (states off); a US state or a US/Canadian shetach keeps
   its staff-list count. 29 shetachim changed. Sub-shetach cards: `subCounts` takes `subs`.
+- Dec 10: the owner merged the 2024 and 2025 roll-call videos with 2026 and pasted the result. 52 missing "since"
+  years filled (marked `sinceFrom: "2024-2025"`), Andorra and Monaco added (not called in 2026), earlier counts for
+  the "multiple" countries kept as `nEarlier` (not on the map), Australia's and South America's 2025 totals as
+  `regional2025`. Against our first center (`work/founding-years/rollcall/apply2.py`, notes tagged "Kinus roll calls
+  2024-2026"): 30 agree (9 one-listing countries low -> medium: Croatia, Iceland, Monaco, Norway, Serbia, Ghana,
+  Rwanda, St. Barts, St. Lucia); 23 differ, note only, ours kept (e.g. Andorra 2013 vs our 2024, Kenya 2017 vs 2023,
+  Wales 2012 vs 2024, Tunisia 1951 vs 1959). Only Angola and New Zealand still have no year.
 - Dec 8, done: the roll call's years established against our founding years (`work/founding-years/rollcall/apply.py`,
   owner: "if there's only one place in that country, logically apply it that's when it started"). Each entry touched
   has a note starting "Kinus 5787 roll call:".

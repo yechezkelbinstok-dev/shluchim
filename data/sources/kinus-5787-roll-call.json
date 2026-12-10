@@ -1,5 +1,5 @@
 {
- "about": "The roll call of countries at the International Conference of Shluchim (Kinus HaShluchim) of Nov 2026 (5787), as an AI transcript of the video the owner had made gives it (owner, Dec 8: 'this is the new shluchim count'): each country's year established (where called) and its number of shluchim; 'n' null where the roll call said 'multiple' or gave no number. Unchecked against the video. England, Scotland and Wales were called apart (the map's United Kingdom is their sum); Crimea and the Canary Islands apart from Ukraine and Spain.",
+ "about": "The roll call of countries at the International Conference of Shluchim (Kinus HaShluchim) of Nov 2026 (5787), as an AI transcript of the video the owner had made gives it (owner, Dec 8: 'this is the new shluchim count'): each country's year established (where called) and its number of shluchim; 'n' null where the roll call said 'multiple' or gave no number. Unchecked against the video. England, Scotland and Wales were called apart (the map's United Kingdom is their sum); Crimea and the Canary Islands apart from Ukraine and Spain. Dec 10: the owner merged the 2024 and 2025 roll-call videos with this one (an AI transcript again, unchecked): 'since' with sinceFrom '2024-2025' is the year established from those videos where 2026 left it blank; Andorra and Monaco were not called in 2026; nEarlier/nEarlierYear is the count from an earlier video where 2026 said 'multiple' (not used on the map); regional2025 has Australia's and South America's totals, left out in 2026.",
  "regions": [
   "Europe",
   "Asia",
@@ -84,44 +84,59 @@
   {
    "name": "Austria",
    "region": "Europe",
-   "since": null,
-   "n": 39
+   "since": 1976,
+   "n": 39,
+   "sinceFrom": "2024-2025"
   },
   {
    "name": "Belarus",
    "region": "Europe",
-   "since": null,
-   "n": 5
+   "since": 1990,
+   "n": 5,
+   "sinceFrom": "2024-2025"
   },
   {
    "name": "Belgium",
    "region": "Europe",
-   "since": null,
-   "n": 20
+   "since": 1977,
+   "n": 20,
+   "sinceFrom": "2024-2025"
   },
   {
    "name": "Bulgaria",
    "region": "Europe",
-   "since": null,
-   "n": null
+   "since": 2000,
+   "n": null,
+   "sinceFrom": "2024-2025",
+   "nEarlier": 5,
+   "nEarlierYear": 2024
   },
   {
    "name": "Crimea",
    "region": "Europe",
-   "since": null,
-   "n": null
+   "since": 2018,
+   "n": null,
+   "sinceFrom": "2024-2025",
+   "nEarlier": 4,
+   "nEarlierYear": 2024
   },
   {
    "name": "Croatia",
    "region": "Europe",
-   "since": null,
-   "n": null
+   "since": 2004,
+   "n": null,
+   "sinceFrom": "2024-2025",
+   "nEarlier": 1,
+   "nEarlierYear": 2024
   },
   {
    "name": "Czech Republic",
    "region": "Europe",
-   "since": null,
-   "n": null
+   "since": 1996,
+   "n": null,
+   "sinceFrom": "2024-2025",
+   "nEarlier": 2,
+   "nEarlierYear": 2024
   },
   {
    "name": "Denmark",
@@ -138,8 +153,11 @@
   {
    "name": "Estonia",
    "region": "Europe",
-   "since": null,
-   "n": null
+   "since": 2001,
+   "n": null,
+   "sinceFrom": "2024-2025",
+   "nEarlier": 3,
+   "nEarlierYear": 2024
   },
   {
    "name": "Finland",
@@ -150,32 +168,37 @@
   {
    "name": "France",
    "region": "Europe",
-   "since": null,
-   "n": 462
+   "since": 1947,
+   "n": 462,
+   "sinceFrom": "2024-2025"
   },
   {
    "name": "Germany",
    "region": "Europe",
-   "since": null,
-   "n": 42
+   "since": 1988,
+   "n": 42,
+   "sinceFrom": "2024-2025"
   },
   {
    "name": "Greece",
    "region": "Europe",
-   "since": null,
-   "n": 10
+   "since": 2001,
+   "n": 10,
+   "sinceFrom": "2024-2025"
   },
   {
    "name": "Hungary",
    "region": "Europe",
-   "since": null,
-   "n": 28
+   "since": 1989,
+   "n": 28,
+   "sinceFrom": "2024-2025"
   },
   {
    "name": "Iceland",
    "region": "Europe",
-   "since": null,
-   "n": 1
+   "since": 2018,
+   "n": 1,
+   "sinceFrom": "2024-2025"
   },
   {
    "name": "Ireland",
@@ -216,26 +239,34 @@
   {
    "name": "Moldova",
    "region": "Europe",
-   "since": null,
-   "n": null
+   "since": 2008,
+   "n": null,
+   "sinceFrom": "2024-2025",
+   "nEarlier": 2,
+   "nEarlierYear": 2025
   },
   {
    "name": "Montenegro",
    "region": "Europe",
-   "since": null,
-   "n": null
+   "since": 2017,
+   "n": null,
+   "sinceFrom": "2024-2025",
+   "nEarlier": 2,
+   "nEarlierYear": 2025
   },
   {
    "name": "Netherlands",
    "region": "Europe",
-   "since": null,
-   "n": 24
+   "since": 1964,
+   "n": 24,
+   "sinceFrom": "2024-2025"
   },
   {
    "name": "Norway",
    "region": "Europe",
-   "since": null,
-   "n": 1
+   "since": 2004,
+   "n": 1,
+   "sinceFrom": "2024-2025"
   },
   {
    "name": "Poland",
@@ -258,14 +289,16 @@
   {
    "name": "Scotland",
    "region": "Europe",
-   "since": null,
-   "n": 3
+   "since": 1978,
+   "n": 3,
+   "sinceFrom": "2024-2025"
   },
   {
    "name": "Serbia",
    "region": "Europe",
-   "since": null,
-   "n": 1
+   "since": 2008,
+   "n": 1,
+   "sinceFrom": "2024-2025"
   },
   {
    "name": "Slovakia",
@@ -282,8 +315,11 @@
   {
    "name": "Spain",
    "region": "Europe",
-   "since": null,
-   "n": null
+   "since": 1977,
+   "n": null,
+   "sinceFrom": "2024-2025",
+   "nEarlier": 6,
+   "nEarlierYear": 2025
   },
   {
    "name": "Sweden",
@@ -300,14 +336,16 @@
   {
    "name": "Ukraine",
    "region": "Europe",
-   "since": null,
-   "n": 143
+   "since": 1986,
+   "n": 143,
+   "sinceFrom": "2024-2025"
   },
   {
    "name": "Wales",
    "region": "Europe",
-   "since": null,
-   "n": 1
+   "since": 2012,
+   "n": 1,
+   "sinceFrom": "2024-2025"
   },
   {
    "name": "Armenia",
@@ -366,14 +404,18 @@
   {
    "name": "Japan",
    "region": "Asia",
-   "since": null,
-   "n": null
+   "since": 2000,
+   "n": null,
+   "sinceFrom": "2024-2025",
+   "nEarlier": 4,
+   "nEarlierYear": 2025
   },
   {
    "name": "Kyrgyzstan",
    "region": "Asia",
-   "since": null,
-   "n": 1
+   "since": 2000,
+   "n": 1,
+   "sinceFrom": "2024-2025"
   },
   {
    "name": "Laos",
@@ -396,8 +438,9 @@
   {
    "name": "Russia",
    "region": "Asia",
-   "since": null,
-   "n": 230
+   "since": 1980,
+   "n": 230,
+   "sinceFrom": "2024-2025"
   },
   {
    "name": "Singapore",
@@ -444,8 +487,11 @@
   {
    "name": "Uzbekistan",
    "region": "Asia",
-   "since": null,
-   "n": null
+   "since": 1990,
+   "n": null,
+   "sinceFrom": "2024-2025",
+   "nEarlier": 3,
+   "nEarlierYear": 2025
   },
   {
    "name": "Vietnam",
@@ -462,32 +508,39 @@
   {
    "name": "Canary Islands",
    "region": "Africa",
-   "since": null,
-   "n": 1
+   "since": 2022,
+   "n": 1,
+   "sinceFrom": "2024-2025"
   },
   {
    "name": "Democratic Republic of the Congo",
    "region": "Africa",
-   "since": null,
-   "n": null
+   "since": 1991,
+   "n": null,
+   "sinceFrom": "2024-2025",
+   "nEarlier": 2,
+   "nEarlierYear": 2025
   },
   {
    "name": "Ghana",
    "region": "Africa",
-   "since": null,
-   "n": 1
+   "since": 2015,
+   "n": 1,
+   "sinceFrom": "2024-2025"
   },
   {
    "name": "Ivory Coast",
    "region": "Africa",
-   "since": null,
-   "n": 1
+   "since": 2018,
+   "n": 1,
+   "sinceFrom": "2024-2025"
   },
   {
    "name": "Kenya",
    "region": "Africa",
-   "since": null,
-   "n": 1
+   "since": 2017,
+   "n": 1,
+   "sinceFrom": "2024-2025"
   },
   {
    "name": "Mauritius",
@@ -510,26 +563,30 @@
   {
    "name": "Rwanda",
    "region": "Africa",
-   "since": null,
-   "n": 1
+   "since": 2019,
+   "n": 1,
+   "sinceFrom": "2024-2025"
   },
   {
    "name": "South Africa",
    "region": "Africa",
-   "since": null,
-   "n": 68
+   "since": 1970,
+   "n": 68,
+   "sinceFrom": "2024-2025"
   },
   {
    "name": "Tanzania",
    "region": "Africa",
-   "since": null,
-   "n": 1
+   "since": 2018,
+   "n": 1,
+   "sinceFrom": "2024-2025"
   },
   {
    "name": "Tunisia",
    "region": "Africa",
-   "since": null,
-   "n": 1
+   "since": 1951,
+   "n": 1,
+   "sinceFrom": "2024-2025"
   },
   {
    "name": "Uganda",
@@ -552,56 +609,74 @@
   {
    "name": "New Caledonia",
    "region": "Oceania",
-   "since": null,
-   "n": 1
+   "since": 2015,
+   "n": 1,
+   "sinceFrom": "2024-2025"
   },
   {
    "name": "New Zealand",
    "region": "Oceania",
    "since": null,
-   "n": null
+   "n": null,
+   "nEarlier": 4,
+   "nEarlierYear": 2024
   },
   {
    "name": "Argentina",
    "region": "South America",
-   "since": null,
-   "n": 141
+   "since": 1957,
+   "n": 141,
+   "sinceFrom": "2024-2025"
   },
   {
    "name": "Brazil",
    "region": "South America",
-   "since": null,
-   "n": 113
+   "since": 1953,
+   "n": 113,
+   "sinceFrom": "2024-2025"
   },
   {
    "name": "Chile",
    "region": "South America",
-   "since": null,
-   "n": null
+   "since": 1981,
+   "n": null,
+   "sinceFrom": "2024-2025",
+   "nEarlier": 4,
+   "nEarlierYear": 2025
   },
   {
    "name": "Colombia",
    "region": "South America",
-   "since": null,
-   "n": 10
+   "since": 1980,
+   "n": 10,
+   "sinceFrom": "2024-2025"
   },
   {
    "name": "Ecuador",
    "region": "South America",
-   "since": null,
-   "n": null
+   "since": 2018,
+   "n": null,
+   "sinceFrom": "2024-2025",
+   "nEarlier": 1,
+   "nEarlierYear": 2025
   },
   {
    "name": "Paraguay",
    "region": "South America",
-   "since": null,
-   "n": null
+   "since": 1987,
+   "n": null,
+   "sinceFrom": "2024-2025",
+   "nEarlier": 2,
+   "nEarlierYear": 2025
   },
   {
    "name": "Peru",
    "region": "South America",
-   "since": null,
-   "n": null
+   "since": 1987,
+   "n": null,
+   "sinceFrom": "2024-2025",
+   "nEarlier": 2,
+   "nEarlierYear": 2025
   },
   {
    "name": "Uruguay",
@@ -648,20 +723,27 @@
   {
    "name": "Cayman Islands",
    "region": "North America",
-   "since": null,
-   "n": 1
+   "since": 2013,
+   "n": 1,
+   "sinceFrom": "2024-2025"
   },
   {
    "name": "Costa Rica",
    "region": "North America",
-   "since": null,
-   "n": null
+   "since": 1989,
+   "n": null,
+   "sinceFrom": "2024-2025",
+   "nEarlier": 4,
+   "nEarlierYear": 2025
   },
   {
    "name": "Curaçao",
    "region": "North America",
-   "since": null,
-   "n": null
+   "since": 2017,
+   "n": null,
+   "sinceFrom": "2024-2025",
+   "nEarlier": 1,
+   "nEarlierYear": 2025
   },
   {
    "name": "Dominican Republic",
@@ -696,8 +778,9 @@
   {
    "name": "Mexico",
    "region": "North America",
-   "since": null,
-   "n": 15
+   "since": 1992,
+   "n": 15,
+   "sinceFrom": "2024-2025"
   },
   {
    "name": "Nicaragua",
@@ -720,26 +803,32 @@
   {
    "name": "St. Barts",
    "region": "North America",
-   "since": null,
-   "n": null
+   "since": 2015,
+   "n": null,
+   "sinceFrom": "2024-2025",
+   "nEarlier": 1,
+   "nEarlierYear": 2025
   },
   {
    "name": "St. Lucia",
    "region": "North America",
-   "since": null,
-   "n": 1
+   "since": 2016,
+   "n": 1,
+   "sinceFrom": "2024-2025"
   },
   {
    "name": "St. Maarten / St. Martin",
    "region": "North America",
-   "since": null,
-   "n": 1
+   "since": 2009,
+   "n": 1,
+   "sinceFrom": "2024-2025"
   },
   {
    "name": "Turks and Caicos",
    "region": "North America",
-   "since": null,
-   "n": 1
+   "since": 2019,
+   "n": 1,
+   "sinceFrom": "2024-2025"
   },
   {
    "name": "Virgin Islands",
@@ -752,6 +841,73 @@
    "region": "North America",
    "since": 1940,
    "n": 2563
+  },
+  {
+   "name": "Andorra",
+   "region": "Europe",
+   "since": 2013,
+   "n": null,
+   "sinceFrom": "2024-2025",
+   "notCalled2026": true,
+   "nEarlier": 1,
+   "nEarlierYear": 2024
+  },
+  {
+   "name": "Monaco",
+   "region": "Europe",
+   "since": 2008,
+   "n": null,
+   "sinceFrom": "2024-2025",
+   "notCalled2026": true,
+   "nEarlier": 2,
+   "nEarlierYear": 2025
   }
- ]
+ ],
+ "regional2025": {
+  "regions": [
+   "Australia",
+   "South America"
+  ],
+  "note": "Not given in 2026; from the 2025 video.",
+  "Chabad Houses": [
+   65,
+   105
+  ],
+  "Mikvaos": [
+   15,
+   49
+  ],
+  "Day Schools": [
+   5,
+   6
+  ],
+  "Food Kitchens": [
+   7,
+   14
+  ],
+  "CYP Chapters": [
+   4,
+   3
+  ],
+  "CTeen Chapters": [
+   7,
+   33
+  ],
+  "Hebrew Schools": [
+   45,
+   57
+  ],
+  "CKids Chapters": [
+   41,
+   52
+  ],
+  "Chabad on Call Programs": [
+   13,
+   6
+  ],
+  "Chabad on Campus Shluchim": [
+   5,
+   58
+  ]
+ }
 }
