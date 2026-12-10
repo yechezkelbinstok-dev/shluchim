@@ -57,6 +57,15 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
   earlier: Young Yeshivah St Kilda East 2019 -> 2011, Mitzva Tank Brasil 2026 -> 2018, Jeunesse Hadera 2024 -> 2022,
   Chabad B'Aliya Ashdod 2020 -> 2017; agreement: Gan Menahem Levallois 2019; first date for two not on chabad.org:
   Beth Habad Saint-Maurice Plateau 2017, Beit Lubavitch Botafogo (Rio) 2022.
+- Deeper pass, same day (owner: "you looked at every single one?"): 470 more searches (Hebrew/French names, the
+  rabbi's name), the 69 listed sites opened in a real browser (apify/website-content-crawler; only 2 more links), every
+  likely page read by hand. fb-02, 9 more: CTeen Manchester 2022 -> 2011, Chabad on Campus Netanya 2024 -> 2013,
+  Center for Jewish Students Budapest 2026 -> 2015, Hamakom Milan 2023 -> 2022, Chabad B'Aliya 2017 -> 2016 (an older
+  page); first dates: Beth Loubavitch Lariboisière 2016, Alfortville Quai 2019, Colombes 2020, Sarcelles Flanades 2017.
+  **Apify's free monthly allowance ($5) ran out** during this pass (Dec 10): pages found but not read: maonhaya
+  (Crèche Haya Neve Tsedek), chabadtzufim (Tzufim), habad13011 (Marseille 11e), 100067132207107 (Chabad Bansko),
+  p/בית-חב"ד-למטייל-ספיר-ערבה 100075499527121 (Sapir). Not entered: Central Shule Melbourne for Chabad South
+  Caulfield (not clearly the same), Chabad of Wellington page (no country on it).
 - Rejected after reading the page: Peduel and Netivot (the town's page), Kochav HaTzafon (Tel Aviv's, not Be'er
   Yaakov's), Haifa's Hosen (a Tel Aviv center), Bais Chaya Mushka (no place on the page), Mazkeret Batya Bar Lev
   (no text).

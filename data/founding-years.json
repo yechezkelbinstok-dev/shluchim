@@ -60049,14 +60049,16 @@
    "how": "listing",
    "source": "https://www.chabad.org/jewish-centers/5692670",
    "confidence": "fallback",
-   "note": "Rabbi Sholom and Mushky Cohen. Its own site (cteenmanchester.co.uk, read Dec 8 through Firecrawl) gives no year. Its chabad.org listing went up on Nov 7 2022 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2022-11-07), for when the research is finished.",
+   "note": "Rabbi Sholom and Mushky Cohen. Its own site (cteenmanchester.co.uk, read Dec 8 through Firecrawl) gives no year. Its chabad.org listing went up on Nov 7 2022 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2022-11-07), for when the research is finished. Its Facebook page https://www.facebook.com/CTeenManchester ('CTeen Manchester | Prestwich, 128 Downham Crescent (the listing's own address)') was created 9 Dec 2011 (Facebook's page transparency, read Dec 10 with Apify's facebook-pages-scraper). So it existed by 2011, eleven years before its chabad.org listing (Nov 2022): probable year 2011.",
    "listed": "2022-11-07",
    "people": [
     {
      "name": "Rabbi Sholom Cohen",
      "role": "director"
     }
-   ]
+   ],
+   "fbCreated": "2011-12-09",
+   "fbPage": "https://www.facebook.com/CTeenManchester"
   },
   "6753815": {
    "name": "Ma'ayonei Hayeshuoh",
@@ -64067,9 +64069,11 @@
    "how": "listing",
    "source": "https://www.chabad.org/jewish-centers/7238434",
    "confidence": "fallback",
-   "note": "Its chabad.org listing went up on Apr 13 2026 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2026-04-13), for when the research is finished.",
+   "note": "Its chabad.org listing went up on Apr 13 2026 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2026-04-13), for when the research is finished. Its Facebook page https://www.facebook.com/chabadcampusbudapest ('Chabad for Students Budapest חב\"ד לסטודנטים בודפשט') was created 20 Sep 2015 (Facebook's page transparency, read Dec 10 with Apify's facebook-pages-scraper). Taken to be this listing's (Rabbi Yakov Blesofsky's Center for Jewish Students; the page gives no address). So it existed by 2015, over ten years before its chabad.org listing (Apr 2026): probable year 2015.",
    "listed": "2026-04-13",
-   "people": []
+   "people": [],
+   "fbCreated": "2015-09-20",
+   "fbPage": "https://www.facebook.com/chabadcampusbudapest"
   },
   "249353": {
    "name": "Jewish Community of Almaty",
@@ -66228,8 +66232,10 @@
    "confidence": "fallback",
    "source": "https://www.chabad.org/jewish-centers/5763992",
    "how": "listing",
-   "note": "Hamakom Chabad Center (Rabbi Levi Yitzchok Hazan, Milan): no dated source found (Dec 8). No start year found; its chabad.org listing went up 2023-01-05, kept as `listed`.",
-   "listed": "2023-01-05"
+   "note": "Hamakom Chabad Center (Rabbi Levi Yitzchok Hazan, Milan): no dated source found (Dec 8). No start year found; its chabad.org listing went up 2023-01-05, kept as `listed`. Its Facebook page https://www.facebook.com/100087621903085 ('Hamakom Chabad Center | Milan') was created 3 Nov 2022 (Facebook's page transparency, read Dec 10 with Apify's facebook-pages-scraper). Two months before its chabad.org listing (Jan 2023): probable year 2022.",
+   "listed": "2023-01-05",
+   "fbCreated": "2022-11-03",
+   "fbPage": "https://www.facebook.com/100087621903085"
   },
   "6659014": {
    "name": "JIM",
@@ -67833,10 +67839,12 @@
    "city": "Colombes",
    "shetach": "france",
    "year": null,
-   "how": "range",
-   "source": "",
-   "confidence": "open",
-   "note": "Lead (not a start year; it only shows the place existed by 2019): Beth Loubavitch's list of its delegates (loubavitch.fr), the Internet Archive's copy of 21 Nov 2019: 'Oiknine Menahem Mendel', 'Délégué du Beth Loubavitch Colombes', '92700 Colombes' (profile 1140). Not in the list's July-Aug 2018 copies. No start year found: searched Dec 9 by a Firecrawl research agent over the web (its own site, chabad.org, COLlive, CrownHeights.info, Chabadpedia, the local Jewish press), nothing stated a year. Not on chabad.org, so no listing date either.",
+   "how": "listing",
+   "source": "https://www.facebook.com/Habad.Loubavitch.Colombes",
+   "confidence": "fallback",
+   "note": "Its Facebook page https://www.facebook.com/Habad.Loubavitch.Colombes ('Beth Loubavitch Colombes') was created 6 May 2020 (Facebook's page transparency, read Dec 10 with Apify's facebook-pages-scraper). Not on chabad.org, so this is its first date: probable year 2020 (like a listing date, the page's year was the center's in 16 of 20 tested). Was no year open. Earlier note: Lead (not a start year; it only shows the place existed by 2019): Beth Loubavitch's list of its delegates (loubavitch.fr), the Internet Archive's copy of 21 Nov 2019: 'Oiknine Menahem Mendel', 'Délégué du Beth Loubavitch Colombes', '92700 Colombes' (profile 1140). Not in the list's July-Aug 2018 copies. No start year found: searched Dec 9 by a Firecrawl research agent over the web (its own site, chabad.org, COLlive, CrownHeights.info, Chabadpedia, the local Jewish press), nothing stated a year. Not on chabad.org, so no listing date either.",
+   "fbCreated": "2020-05-06",
+   "fbPage": "https://www.facebook.com/Habad.Loubavitch.Colombes",
    "people": []
   },
   "extra-fr-aulnay": {
@@ -67965,10 +67973,12 @@
    "city": "Paris",
    "shetach": "france",
    "year": null,
-   "how": "range",
-   "source": "",
-   "confidence": "open",
-   "note": "Lead (not a start year; it only shows the place existed by 2018): Beth Loubavitch's list of its delegates (loubavitch.fr), the Internet Archive's copy of 20 July 2018 (the oldest; the list has no earlier copy): 'Raphael Lebar', 'Beth Loubavitch université Lariboisière', '34 Avenue de Verdun, Paris'. No start year found: searched Dec 9 by a Firecrawl research agent over the web (its own site, chabad.org, COLlive, CrownHeights.info, Chabadpedia, the local Jewish press), nothing stated a year. Not on chabad.org, so no listing date either.",
+   "how": "listing",
+   "source": "https://www.facebook.com/bethloubavitchlarib",
+   "confidence": "fallback",
+   "note": "Its Facebook page https://www.facebook.com/bethloubavitchlarib ('Beth Loubavitch Lariboisière, 34 avenue de Verdun, Paris 10') was created 31 May 2016 (Facebook's page transparency, read Dec 10 with Apify's facebook-pages-scraper). Not on chabad.org, so this is its first date: probable year 2016 (like a listing date, the page's year was the center's in 16 of 20 tested). Was no year open. Earlier note: Lead (not a start year; it only shows the place existed by 2018): Beth Loubavitch's list of its delegates (loubavitch.fr), the Internet Archive's copy of 20 July 2018 (the oldest; the list has no earlier copy): 'Raphael Lebar', 'Beth Loubavitch université Lariboisière', '34 Avenue de Verdun, Paris'. No start year found: searched Dec 9 by a Firecrawl research agent over the web (its own site, chabad.org, COLlive, CrownHeights.info, Chabadpedia, the local Jewish press), nothing stated a year. Not on chabad.org, so no listing date either.",
+   "fbCreated": "2016-05-31",
+   "fbPage": "https://www.facebook.com/bethloubavitchlarib",
    "people": []
   },
   "extra-fr-paris-10e-est": {
@@ -68097,10 +68107,12 @@
    "city": "Sarcelles",
    "shetach": "france",
    "year": null,
-   "how": "range",
-   "source": "",
-   "confidence": "open",
-   "note": "No start year found: searched Dec 9 by a Firecrawl research agent over the web (its own site, chabad.org, COLlive, CrownHeights.info, Chabadpedia, the local Jewish press), nothing stated a year. Not on chabad.org, so no listing date either.",
+   "how": "listing",
+   "source": "https://www.facebook.com/139085730189828",
+   "confidence": "fallback",
+   "note": "Its Facebook page https://www.facebook.com/139085730189828 ('BETH HABAD des Flanades / Sarcelles, 18 Place de France') was created 22 Nov 2017 (Facebook's page transparency, read Dec 10 with Apify's facebook-pages-scraper). Not on chabad.org, so this is its first date: probable year 2017 (like a listing date, the page's year was the center's in 16 of 20 tested). Was no year open. Earlier note: No start year found: searched Dec 9 by a Firecrawl research agent over the web (its own site, chabad.org, COLlive, CrownHeights.info, Chabadpedia, the local Jewish press), nothing stated a year. Not on chabad.org, so no listing date either.",
+   "fbCreated": "2017-11-22",
+   "fbPage": "https://www.facebook.com/139085730189828",
    "people": []
   },
   "extra-fr-arnouville": {
@@ -68231,10 +68243,12 @@
    "city": "Alfortville",
    "shetach": "france",
    "year": null,
-   "how": "range",
-   "source": "",
-   "confidence": "open",
-   "note": "Lead (not a start year; it only shows the place existed by 2018): Beth Loubavitch's list of its delegates (loubavitch.fr), the Internet Archive's copy of 26 Aug 2018 (the oldest; the list has no earlier copy): 'Menache Schoukroun', 'Délégué du Beth Loubavitch Alfortville', '30 Quai d'Alfortville, Alfortville'. The 2018 list gives this address to two delegates, Menache Schoukroun and Haïm Feldstein. No start year found: searched Dec 9 by a Firecrawl research agent over the web (its own site, chabad.org, COLlive, CrownHeights.info, Chabadpedia, the local Jewish press), nothing stated a year. Not on chabad.org, so no listing date either.",
+   "how": "listing",
+   "source": "https://www.facebook.com/BethHabadAlfortville",
+   "confidence": "fallback",
+   "note": "Its Facebook page https://www.facebook.com/BethHabadAlfortville ('Beth Habad Alfortville, 30 Quai d'Alfortville') was created 10 Jun 2019 (Facebook's page transparency, read Dec 10 with Apify's facebook-pages-scraper). Not on chabad.org, so this is its first date: probable year 2019 (like a listing date, the page's year was the center's in 16 of 20 tested). Was no year open. Earlier note: Lead (not a start year; it only shows the place existed by 2018): Beth Loubavitch's list of its delegates (loubavitch.fr), the Internet Archive's copy of 26 Aug 2018 (the oldest; the list has no earlier copy): 'Menache Schoukroun', 'Délégué du Beth Loubavitch Alfortville', '30 Quai d'Alfortville, Alfortville'. The 2018 list gives this address to two delegates, Menache Schoukroun and Haïm Feldstein. No start year found: searched Dec 9 by a Firecrawl research agent over the web (its own site, chabad.org, COLlive, CrownHeights.info, Chabadpedia, the local Jewish press), nothing stated a year. Not on chabad.org, so no listing date either.",
+   "fbCreated": "2019-06-10",
+   "fbPage": "https://www.facebook.com/BethHabadAlfortville",
    "people": []
   },
   "237918": {
@@ -72197,11 +72211,11 @@
    "how": "listing",
    "source": "https://www.chabad.org/jewish-centers/4576537",
    "confidence": "fallback",
-   "note": "No start year found: searched by COL's own search (Dec 9: its new-shluchim and anniversary announcements, the director's surname with the city, and the Hebrew place name), after the Dec 7 sweeps (Chabadpedia, research agents, COL, the amutot register, the Education Ministry's school data). Its chabad.org listing went up Jan 28 2020. Fallback (no year; the listing date kept). Israel's listing dates against 256 known years (Dec 9): listed 2010 or later, 82% within a year; 2005-09, 42%. Its Facebook page https://www.facebook.com/HabadAshdod ('Хабад Бэ Алия Ашдод - חב\"ד בעליה אשדוד, Ha-Saifan 10') was created 8 Sep 2017 (Facebook's page transparency, read Dec 10 with Apify's facebook-pages-scraper). So it existed by 2017, over two years before its chabad.org listing (Jan 2020): probable year 2017.",
+   "note": "No start year found: searched by COL's own search (Dec 9: its new-shluchim and anniversary announcements, the director's surname with the city, and the Hebrew place name), after the Dec 7 sweeps (Chabadpedia, research agents, COL, the amutot register, the Education Ministry's school data). Its chabad.org listing went up Jan 28 2020. Fallback (no year; the listing date kept). Israel's listing dates against 256 known years (Dec 9): listed 2010 or later, 82% within a year; 2005-09, 42%. Its Facebook page https://www.facebook.com/HabadAshdod ('Хабад Бэ Алия Ашдод - חב\"ד בעליה אשדוד, Ha-Saifan 10') was created 8 Sep 2017 (Facebook's page transparency, read Dec 10 with Apify's facebook-pages-scraper). So it existed by 2017, over two years before its chabad.org listing (Jan 2020): probable year 2017. A second, older page of its own: Its Facebook page https://www.facebook.com/cba.israel ('Хабад беалия חבד בעליה') was created 6 Apr 2016 (Facebook's page transparency, read Dec 10 with Apify's facebook-pages-scraper). Probable year now 2016 (not 2017 or the 2020 listing).",
    "listed": "2020-01-28",
    "people": [],
-   "fbCreated": "2017-09-08",
-   "fbPage": "https://www.facebook.com/HabadAshdod"
+   "fbCreated": "2016-04-06",
+   "fbPage": "https://www.facebook.com/cba.israel"
   },
   "4619113": {
    "name": "Chabad Florentin",
@@ -72561,9 +72575,11 @@
    "how": "listing",
    "source": "https://www.chabad.org/jewish-centers/6660250",
    "confidence": "fallback",
-   "note": "No start year found: searched by COL's own search (Dec 9: its new-shluchim and anniversary announcements, the director's surname with the city, and the Hebrew place name), after the Dec 7 sweeps (Chabadpedia, research agents, COL, the amutot register, the Education Ministry's school data). Its chabad.org listing went up Nov 26 2024. Fallback (no year; the listing date kept). Israel's listing dates against 256 known years (Dec 9): listed 2010 or later, 82% within a year; 2005-09, 42%.",
+   "note": "No start year found: searched by COL's own search (Dec 9: its new-shluchim and anniversary announcements, the director's surname with the city, and the Hebrew place name), after the Dec 7 sweeps (Chabadpedia, research agents, COL, the amutot register, the Education Ministry's school data). Its chabad.org listing went up Nov 26 2024. Fallback (no year; the listing date kept). Israel's listing dates against 256 known years (Dec 9): listed 2010 or later, 82% within a year; 2005-09, 42%. Its Facebook page https://www.facebook.com/chabadbacampus.netanya ('חב\"ד בקמפוס - נתניה') was created 28 Aug 2013 (Facebook's page transparency, read Dec 10 with Apify's facebook-pages-scraper). So it existed by 2013, eleven years before its chabad.org listing (Nov 2024): probable year 2013.",
    "listed": "2024-11-26",
-   "people": []
+   "people": [],
+   "fbCreated": "2013-08-28",
+   "fbPage": "https://www.facebook.com/chabadbacampus.netanya"
   },
   "6660617": {
    "name": "Chabad Yishuvei Bichura",
