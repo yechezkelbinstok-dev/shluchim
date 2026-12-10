@@ -506,3 +506,17 @@ Three Firecrawl research-agent jobs (results kept by Firecrawl until about Nov 1
   Canadian Jewish News at SFU, Ottawa Jewish Bulletin, Jewish Floridian at UF, Washington Post archive for Potomac).
 Firecrawl this session: roughly 70 credits of searches and page reads, plus six research-agent runs (their cost
 is not shown here).
+
+### r8-04 (Dec 10): Israel, 8 start years, and Antibes
+- Chabad of Luzit 2026 high: chabad.info/news/1320852 (18 May 2026), the Adlers "פתחו את הבית חב"ד הראשון במושב".
+- Chabad Einav 1994 high: Rabbi Uzi Shinan in YouTube eDBPyamvuos (transcript read through Firecrawl): "עלינו לישוב
+  עינב ... חודש תמוז תשנ"ד"; kafool.com/einav/uzi: "ל״ב שנים לבית חב״ד ענב".
+- Chabad Gidona 2023 medium: chabad.info's 2023 roundup of new houses (1025688), the Greenwalds "יצאו לשליחות".
+- Low, from Chabadpedia's list "בתי חב"ד בארץ הקודש" (the director's arrival year): Alfei Menashe 2005 (Rabbi Yitzchak
+  Steinmetz, its first; the Raskins came 5775), Oranit 1992, Efrat 1991, Aderet 1986, Ariel University campus 2004.
+- Antibes 2001 up from low to medium: Nice-Matin, 7 Sep 2026, the Sebags sent "en 2001".
+- Checked, no year: Menucha, Ofra, Adora, Megiddo, Sha'ar HaAliya, Harish BiTsotva, Alon Shvut, Neve Rasko, Nahariya
+  HaYeruka, Ramat Navon, El'azar, Avnei Hefetz, Kfar Etzion, Yad Binyamin, Chagor, Peduel, Kidron, Achisamach, Kfar
+  Achim, Hashmonaim, Bat Hefer, Neve Ilan, Ein Kerem, Yitzhar (there by 5763), Olesh (5784 is a building), Bansko.
+  chabad.info's yearly "new shluchim" roundups (2022, 2023) have none of the others. Chabadpedia's 50 settlement
+  pages (kfar Achim to Bnei Yehuda) give nothing for the houses left.

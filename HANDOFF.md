@@ -87,9 +87,15 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
 - Round 8 (Dec 10, owner: "Start doing the rest" of the 158 undated houses outside Israel; "This is a new round"):
   batch r8-01, 3 start years (Chabad Crete 2026 high; Dorado 2024, Synagogue de Lille 1989 medium) and Lille's Beth
   Habad 1986 up from low to high (its own report); batch r8-02, 1 (Congregation Levi Yitzchak, Morristown 1980
-  medium); batch r8-03, 1 (Chabad of the West Side Annex 2022 high). Round 8 so far: 5. Steglitz, Potsdam, Queens
-  Park and Odessa University checked again, no year. Next: Instagram and Facebook pages of the newer houses through
-  Apify's post scrapers, once the owner adds them to the Apify connector. last-67.md "Round 8".
+  medium); batch r8-03, 1 (Chabad of the West Side Annex 2022 high); batch r8-04, 8 in Israel (Luzit 2026 high,
+  Einav 1994 high from the shliach's own video transcript, Gidona 2023 medium; Alfei Menashe 2005, Oranit 1992,
+  Efrat 1991, Aderet 1986, Ariel campus 2004 low from Chabadpedia's list "בתי חב"ד בארץ הקודש") and Antibes 2001 up
+  from low to medium (Nice-Matin). Round 8 so far: 13. Tools that worked: chabad.info's WordPress search
+  (`chabad.info/wp-json/wp/v2/posts?search=..`) through Firecrawl; Firecrawl on a youtube.com/watch page gives the
+  upload date and the full transcript; Chabadpedia's API (`chabadpedia.co.il/api.php?action=query&titles=A|B|..
+  &prop=revisions&rvprop=content&rvslots=main&format=json`) through Firecrawl, 50 pages a call (50 settlement pages
+  read: nothing new). Steglitz, Potsdam, Queens Park and Odessa University checked again, no year. Next: Instagram
+  and Facebook pages of the newer houses through Apify's post scrapers. last-67.md "Round 8".
 - **Owner, Dec 10: "Who said it should be medium? I think it should probably be low if it's from that website, right?"**
   Every year that rests on therebbesimpact.com alone is now LOW: 823 that were medium (the Dec 7 run's and r7-02's
   68), the 355 already low stay. Medium was my choice on Dec 7, not the owner's; the owner had said only to use it
