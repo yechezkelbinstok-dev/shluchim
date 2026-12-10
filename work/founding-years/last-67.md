@@ -191,7 +191,7 @@ Kikar Hamedina 2017 (weaker).
   (proxy auto; a near timestamp redirects to the closest copy). Alexandria `web-archive-org` `captures/history`
   (5 credits) lists the oldest copies or the one closest to a date.
 
-## Round 6 (Dec 9): listings outside Israel, the US and Canada; batches r6-01 (9 start years), r6-02 (7), r6-03 (3), r6-04 (2), r6-05 (6)
+## Round 6 (Dec 9): listings outside Israel, the US and Canada; batches r6-01 (9 start years), r6-02 (7), r6-03 (3), r6-04 (2), r6-05 (6), r6-06 (1)
 Worklist: the 399 official undated listings outside Israel, the US and Canada (mushrooms left out). Sources: the
 director's surname + city in COLlive, CrownHeights.info, ChabadInfo, Anash (WP JSON) and COL search; lubavitch.com
 center pages for each house's own site, then that site's about page. `batches/r6-01.json` (`tools/r6/r601.py`):
@@ -287,7 +287,7 @@ surname + city and by city.
 Counting: mushrooms are out; every other house on the map counts, with or without its own chabad.org listing (owner,
 Dec 9, on Cincinnati, "Cincinnati is not official merkoz", meaning not mushrooms; the two Cincinnati yeshivas have been
 mushrooms since Nov 23). Round 6 so far: 24 new start years by this session (Andorra and Le Cannet were entered first by
-the other session), plus Bratislava (low).
+the other session), plus Bratislava (medium since r6-06, so 25) and St Petersburg Nevsky (low).
 Not used: Cincinnati Yeshiva Gedolah (a mushroom). Also found, not entered: Yeshivas Lubavitch Cincinnati (a mushroom;
 2022 from the Merkos directory): Rabbi Avtzon himself, ChabadInfo 6 Mar 2025, "(re)establish the Yeshiva in
 Cincinnati in 5766", so 2006, and its new Yeshiva Gedolah "recently opened" (Anash, 5 Apr 2026). Kerem Menahem, Nice
@@ -303,6 +303,25 @@ Paris 12 430344 (a new building in 2021, Martinez already there), Portland Bais 
 Chabad of Oregon's), Sokolniki ("about 15 years ago", and the house came after the school), Juan-les-Pins Beth
 Sarah (Nice-Matin, Sept 2026: "depuis peu"), Strasbourg's own site ("depuis plus de 50 ans"), Antibes (already 2001);
 Lubavitch.com/ChabadInfo hits for the other 200 or so official rows (lists in the session scratchpad).
+
+### Batch r6-06 (Dec 10): Merkos's new-shluchim grants
+`batches/r6-06.json` (`tools/r6/r606.py`). Keren Hashluchim's New Shluchim Initiative: its own page
+(https://nsi.kerenhashluchim.org/, 225 couples with their center and how much of the grant is paid) and the grant
+lists on Anash (20 Jan 2022, 2 Jun 2022, 19 Nov 2022 "Sixty New Shluchim Grants", 4 Dec 2024 "100 New Centers",
+9 Apr 2025 "35 New Shluchim"), matched by surname and by city to the 282 undated rows (scratchpad nsi.json,
+grants-2022-11.txt). A grant is for a couple starting out, not an opening report, so low unless something else backs it.
+- Chabad Nevsky District, St Petersburg 5688581: 2022 low (the Gershovitzes in the Nov 2022 list; the NSI page names
+  their grant "Chabad of Nevsky District"; listing Nov 2 2022). No arrival report found (Anash, ChabadInfo,
+  Lubavitch.com, Russian web; only a VK group).
+- Upgrade: CYP Slovakia 7463715 stays 2022, now medium (the NSI page names the Myers' grant "Chabad Slovakia Youth and
+  Young Professionals"; they are in the Nov 2022 list too), so the program is their 2022 shlichus.
+Matched but not usable: Lidingö 7113762 (the Deutches' grant is "Chabad of Stockholm", 8% paid; no report), CKids
+Budapest 6607537 (the Greenbergs, 67% paid; no year), Wellington 6776293 (the Kupermans' grant is now "Chabad of
+wellington", but the 2022 list has them in Whangarei), Chabad of Bosques 6342563 (a CTeen grant for the son, not the
+house). Same surname, other houses: Naparstek (Bordeaux, Martinique, Maple Grove vs Montgolfier), Attal (Grenoble vs
+Marseille 10e), Pink, Gurewitz, Spiero, Katzman, Schochet, Bernstein, Blesofsky.
+Also done: Anash searched by rabbi surname for the 66 houses without their own listing (62 queries, then the rare
+surnames alone): nothing new (Aubervilliers: Nisilevitch "over 4 decades"; Fréjus mikvah 2019 only).
 
 ## Leads per listing (to verify, then enter)
 - **Chabad of Canton MA (4881009, now 2020 by listing, low):** its 2022 campaign page
