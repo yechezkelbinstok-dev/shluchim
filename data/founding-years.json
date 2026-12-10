@@ -63514,16 +63514,15 @@
    "name": "European Jewish Study Network",
    "city": "Brussels",
    "shetach": "belgium",
-   "year": null,
-   "how": "range",
-   "source": "https://crownheights.info/chabad-news/23320/",
-   "confidence": "range",
-   "note": "No start year found. CrownHeights.info, 2 Jan 2010, 'EJSN Completes Another Successful Lecture Tour' (read Dec 8, plain fetch, the quote checked on the page): 'The EJSN, which has been operating a Jewish-content lecture network, has currently concluded yet one other successful lecture tour', with 'Rabbi Sholom Liberow, director of European Jewish Study Network (EJSN)'. So it was running in 2009. Its chabad.org listing went up on Feb 10 2025 (chabad.org's own record), so it existed by then. The listing came 15 years later.",
-   "by": 2009,
+   "year": 2006,
+   "how": "anniversary",
+   "source": "https://www.ynetnews.com/jewish-world/article/3522522",
+   "confidence": "medium",
+   "note": "Ynet News, 23 Mar 2008, 'Jewish learning returns to Europe' (read Dec 10 with a plain fetch, its datePublished 2008-03-23): 'Two years ago, however, European rabbis decided to fight back against growing assimilation and alienation in European Jewish communities by establishing the European Jewish Study Network in Brussels', with its chairman Rabbi Sholom Liberow ('we started off by holding video-conference lessons for smaller Jewish communities'). So about 2006. Its chabad.org listing went up Feb 10 2025. MEDIUM ('two years ago' in a dated article). Was no year range. Earlier note: No start year found. CrownHeights.info, 2 Jan 2010, 'EJSN Completes Another Successful Lecture Tour' (read Dec 8, plain fetch, the quote checked on the page): 'The EJSN, which has been operating a Jewish-content lecture network, has currently concluded yet one other successful lecture tour', with 'Rabbi Sholom Liberow, director of European Jewish Study Network (EJSN)'. So it was running in 2009. Its chabad.org listing went up on Feb 10 2025 (chabad.org's own record), so it existed by then. The listing came 15 years later.",
    "people": [
     {
      "name": "Rabbi Sholom Liberow",
-     "role": "director"
+     "role": "chairman"
     }
    ]
   },

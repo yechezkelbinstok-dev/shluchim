@@ -31,6 +31,33 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
 
 **No deploy checks after research pushes (owner, Dec 8: "I don't want you to be checking every time now. Page deploying ... I don't want that to become a new step of the research").** Push and report; don't poll GitHub Actions or Pages.
 
+## ▶ Dec 10: undated listings, any country (batches hm-01, r9-01; `work/founding-years/hamichlol/`)
+- Owner, Dec 10: "most efficiently find undated ones and date them. You don't necessarily have to prioritize" (the
+  countries he named were only what he was looking at).
+- **10 new real years:** Beit Din Rabbanei Chabad 1976 (21 Av 5736), Kollel Tzemach Tzedek in the Old City 1972 (two
+  listings, 119622/119624, Rosh Chodesh Elul 5732), the Tzemach Tzedek shul 1879 (bought 1858, a break 1948-67 under
+  Jordan: in the note for the owner), Machon Oholei Shem 1989 (5749), Machon Alte 1977, Kfar Saba's Chabad school 1950
+  (one of the network's first four), Bnei Brak's Talmud Torah 1965 (5725), all MEDIUM; Kfar Chabad's kollel at Beit
+  Menachem 1978 LOW (the column's kollel kept the name Beit Menachem, the listing says Tiferet Zkenim); European Jewish
+  Study Network, Brussels, 2006 MEDIUM (Ynet 2008, "two years ago").
+- **New sources that work:** Hamichlol's MediaWiki API through Firecrawl (`/w/api.php?action=query&titles=A|B|..
+  &prop=revisions&rvprop=content&rvslots=main&format=json&utf8=1&redirects=1`, many articles a call; `list=search` and
+  `list=categorymembers` work too; category `ארגוני חב"ד`); the Hiskashrus weekly's history columns on chabad.org.il
+  (Rabbi Laufer's "ניצוצי רבי"; through Firecrawl). The Chabad Library has a free search API
+  (`chabadlibrary.org/books/api/search?phrase=..&section_id=..&offset=0`; "תולדות חב"ד בארץ הקודש" is section
+  5200000000), but that book stops about 1950.
+- **Tried, nothing:** the Education Ministry's school data (data.gov.il resource 5548fd63..., field `שנת יסוד`): its
+  years spike at 1950, 1960 and 1990 (defaults), kindergartens at 1996/2004/2013, so it is not a source (it agreed on
+  Kfar Saba only). chabad.org's old directory number (`mosad-id`) is below 3250 for 202 of Israel's 205 by-2004
+  listings (in the directory before 2001), so it says nothing. Hamichlol's town articles (47 read): only Netivot 1982
+  and Atlit 2010, both already dated. Own websites of the 80 undated listings that have one: home pages carry no year,
+  most are chabad.org-hosted (Cloudflare). **chabad.info's WordPress search through Firecrawl is now refused by the
+  safety check (Dec 10, "Unauthorized Access"): don't use it.**
+- What is left is mostly chabad.org's July 2004 entries with no name or rabbi ("Gan Chabad", "Beit Hakneset Chabad",
+  "Kollel Tiferet Zkenim" in Israel: about 200), the Jan 2005 FSU upload of departments (soup kitchens, kindergartens),
+  and France's network dots. Israel now 666 of 986 with a real year; the world outside the US, Canada and Israel 1,042
+  of 1,350.
+
 ## ▶ Dec 10: the Paris Lishka verified (owner: "is it actually [official]? Or is it like edry in Japan ... not under azimov???")
 - Official, not a mushroom: the Frierdiker Rebbe's European office (opened as the refugee office, 15 Kislev 5707 /
   Dec 1946), headed by Rabbi Binyomin Gorodetsky, his and then the Rebbe's representative for Europe and North Africa,
