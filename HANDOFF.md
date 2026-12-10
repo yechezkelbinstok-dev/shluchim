@@ -396,7 +396,10 @@ Owner, Dec 9: "WHY IS YOUR PROGRESS SO SHIT ... FIND ANYTHING ... BATCHES AND 20
   `range` now means a bound from something other than the listing. The research page shows it as "Listed by 2004 only";
   progress.py and status.py count it apart (status.py now also shows `fallback`). Never give these a year, not even low.
   Beis Chaya Mushka, Salford, whose 'by 2017' was only its listing date, went to `fallback`.
-- Not changed (asked, no answer yet): the 186 US/Canada LOW years from the Nov 11 listing-year fallback.
+- The US/Canada LOW years from the Nov 11 listing-year fallback (149 left on Dec 10: 141 from one-at-a-time listings
+  made from 2005 on, none a batch upload; 8 from July 22 2004 listings, guessed from the old directory's number order):
+  owner, Dec 10: keep both ("Those 141, no. Those are fine, because we tested ... they're usually right within a year";
+  the 8: "I guess you can keep them").
 
 ## ▶ Dec 8: the United Kingdom's founding years started (LIVE once merged; notes work/founding-years/uk.md)
 - Owner: "start on the Britain research". 104 listings in `united-kingdom`; before, 2 high, 59 from Merkos's records
