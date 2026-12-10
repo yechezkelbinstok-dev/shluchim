@@ -423,6 +423,24 @@ provinces, Paris, Paris suburbs, rest of the world, North America and Russia), t
 - No year found: the other 34 Paris-suburb houses, the other Paris houses, the other French provinces, the other 26
   houses of the rest of the world, the other North American and Russian houses (the agents and searches).
 
+### Batch r8-02 (Dec 10): 1 start year
+`batches/r8-02.json` (`tools/r8/r802.py`). Firecrawl's credits ran out, so web searches and plain fetches.
+- Medium: Congregation Levi Yitzchak, Morristown 1980 (Morristown Patch, 31 Aug 2010: "Congregation Levi Yitzchok of
+  Morristown's 30-year history"; CrownHeights.info, 17 Aug 2010: "after thirty years in existence"; counted back from
+  2010, a round number). It had no entry before. A 1978 directory line, "Lubavitch Synagogue, 226 Sussex Ave.", is at
+  the yeshiva's address; whether that is this congregation is not said.
+- Checked, not used: Beit Chabad Sokolniki, Moscow (mos.ru: the community center opened 6 March 2019, a new building
+  after its 2005 listing; Lubavitch.com 2016: Rabbi Bekerman moved there "about 15 years ago" for Machon Chamesh, not
+  the house), Michurinski Prospekt (JTA 2013: a synagogue opened two months before May 2013, after its 2005 listing),
+  Even Chen, Bangkok (the congregation from 1984; Rabbi Hadad's start not found), Chabad Steglitz, Berlin (Steglitz
+  district office, June 2026: "der 2025 eingeweihten Steglitzer Synagoge"; but the Jüdische Allgemeine, 24 Feb 2025,
+  already counts Steglitz among Chabad Berlin's seven synagogues, and an undated Anash report has a Torah for the
+  Steglitz shul; to check whether it was there before 2025), Synagoge Potsdam (the Synagogengemeinde Potsdam,
+  founded June 2010 with Chabad's Rabbi Pressman as its rabbi, met in Chabad's house on Hans-Thoma-Straße; the
+  listing is 65 m from Chabad Brandenburg's, but that it is this congregation is not shown yet), Chabad of Queens Park
+  (Rabbi Mendel Treitel is Kehillat Moriah's "new spiritual leader"; his start not found; the Internet Archive is
+  blocked here), Chabad Shul of Potomac ("more than a decade", no year).
+
 ## Leads per listing (to verify, then enter)
 - **Chabad of Canton MA (4881009, now 2020 by listing, low):** its 2022 campaign page
   (jewishcanton.com/c/double-light2022): 'This Chanukah we are celebrating 20 years of Chabad Chai Center's Light!'

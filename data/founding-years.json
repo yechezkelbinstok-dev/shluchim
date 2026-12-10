@@ -73335,6 +73335,16 @@
    "confidence": "medium",
    "source": "https://www.chabadtas.com/templates/articlecco_cdo/aid/1678304/jewish/About-Us.htm",
    "note": "Chabad of Tasmania's own site, About Us (read Dec 10): 'founded in 1984 ... in the home of David and Pnina Clark in Hobart'. Medium: matched by inference; this centre is at 93 Lord St, and its mikvah contact is Penina Clark. Filed with the mikvahs by the research page, because its name has 'Mikveh'. Before: no year (no entry)."
+  },
+  "119957": {
+   "name": "Congregation Levi Yitzchak",
+   "city": "Morristown",
+   "shetach": "new-jersey",
+   "year": 1980,
+   "how": "anniversary",
+   "confidence": "medium",
+   "source": "https://patch.com/new-jersey/morristown/hasidic-synagogue-awaiting-first-torah-in-30-years",
+   "note": "Congregation Levi Yitzchok, Morristown (the community shul at the Rabbinical College of America, 226 Sussex Ave.). Morristown Patch, 31 Aug 2010, 'Hasidic Synagogue Awaiting First Torah in 30 Years' (read Dec 10, plain fetch, the quote checked on the page): 'the first Torah scroll in Congregation Levi Yitzchok of Morristown's 30-year history'; CrownHeights.info, 17 Aug 2010, 'Morristown Shul Buys First Sefer Torah After 30 Years!': 'after thirty years in existence, the community Shul of Morristown, Bais Hamikdash, Bais Haknesset, Congregation Levi Yitzchok, is still without its own Sefer Torah' (Rabbi Zalmen Wilschanski, its rabbi). Counted back from 2010, a round number, so medium. COLlive, 22 Feb 2026: Rabbi Chaim Schapiro installed as its Rav after Rabbi Wilschanski, who led it 'for decades', died in 2024; the Rebbe gave his bracha to name the shul after his father. An older line, 'Lubavitch Synagogue, 226 Sussex Ave.' (American Jewish Organizations Directory, 1978), is at the yeshiva's address; whether that is this congregation or the yeshiva's own minyan is not said. Before: no year (no entry)."
   }
  }
 }
