@@ -53,6 +53,22 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
   and Atlit 2010, both already dated. Own websites of the 80 undated listings that have one: home pages carry no year,
   most are chabad.org-hosted (Cloudflare). **chabad.info's WordPress search through Firecrawl is now refused by the
   safety check (Dec 10, "Unauthorized Access"): don't use it.**
+- **Then (owner: "Marina Roshcha is your call" / "PLEASE JUST CLOSE THE DAMN GAP"), batch r9-02, 10 more:** Marina
+  Roshcha 1990 (Lazar's arrival, the Russia rule), Camp F.R.E.E. Gan Israel 1972 HIGH, Kiryat Malachi's Talmud Torah
+  (two listings) and girls' school 1969, Beis HaRam 1984 (all from Chabadpedia's Nachalat Har Chabad timeline), Bat
+  Ayin 1999, Bnei Yehuda 2020, Melbourne FL Hebrew school 1990 LOW; Beit Chana Kiryat Malachi low to medium. Six
+  Firecrawl research agents (500 credits each, France, Israel x2, US/Canada, world x2) mostly hit their credit limit;
+  their leads were all re-read before entry. Not entered: Grenoble "il y a 40 ans" (2018 photos, already a range),
+  Chevel Yericho 1997 (JGive's "year established", likely the amuta's), Be'er Sheva Ramot 2009 (a dedication, it ran
+  before), Rechovot Science Quarter 2014 (only a Google snippet), Kiryat Yam Or Avner school 2003 (its page could not be
+  read), Gan Pardess Hanna 1971 (Choisy's own gan, not the Paris listing).
+- **Blocked by the safety check (Dec 10, "Unauthorized Access"): Firecrawl on chabad.info's WordPress search, on
+  chabad.org-hosted sites (chabadkrayot.org.il) and on Chabadpedia's API.** The owner can allow it; until then use only
+  plain fetches and WebSearch for those sites.
+- Morocco (owner: "that's old chabad history how hard would that be"): the network's start is dated (Meknes Sivan 5710,
+  Casablanca 5711), but no source online gives the year each branch (the Talmud Torahs of Fes, Rabat, Marrakech,
+  Kenitra, Tangier) opened; the book that has them, "Toldos Chabad B'Morocco", is not online. The four "Bibliothèque
+  Chaya Mouchka" libraries are named for the Rebbetzin, so they are from after Feb 1988.
 - What is left is mostly chabad.org's July 2004 entries with no name or rabbi ("Gan Chabad", "Beit Hakneset Chabad",
   "Kollel Tiferet Zkenim" in Israel: about 200), the Jan 2005 FSU upload of departments (soup kitchens, kindergartens),
   and France's network dots. Israel now 666 of 986 with a real year; the world outside the US, Canada and Israel 1,042
