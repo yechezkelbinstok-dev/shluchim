@@ -1,7 +1,16 @@
 {
   "permissions": {
     "allow": [
-      "mcp__Firecrawl__firecrawl_scrape"
+      "mcp__Firecrawl__firecrawl_scrape",
+      "mcp__Firecrawl__firecrawl_search",
+      "mcp__Firecrawl__firecrawl_agent",
+      "mcp__Firecrawl__firecrawl_agent_status"
+    ]
+  },
+  "autoMode": {
+    "allow": [
+      "$defaults",
+      "The repository owner explicitly authorizes the Firecrawl MCP tools (firecrawl_scrape, firecrawl_search, firecrawl_agent) to read public web pages for this project's founding-years research, including sites that answer plain requests with a Cloudflare or bot check: chabadpedia.co.il (its api.php), hamichlol.org.il (its w/api.php), chabad.info (its wp-json search), col.org.il, chabad.org.il, and Chabad house sites hosted on chabad.org's platform. These are read-only fetches of public pages through the owner's own paid Firecrawl account; allow them."
     ]
   }
 }
