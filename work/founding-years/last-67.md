@@ -284,11 +284,12 @@ surname + city and by city.
 - Upgrade: Marseille 9ème 1848628 stays 2011, now high (Anash, 9 Dec 2019, the Assoulines' own text: "In September
   2011 ... left Crown Heights").
 
-Counting (owner, Dec 9: "Cincinnati is not official merkoz"): only chabad.org listings count. Of Round 6's 27 years
-so far, 9 are houses not on chabad.org (7 French, Nagyfuvaros, São Paulo Brooklin) and Andorra was entered first by
-the other session, so Round 6 has 16 official listings with a new start year, plus Bratislava (low).
-Not used: Cincinnati Yeshiva Gedolah (extra; not official). Also found, not entered: Yeshivas Lubavitch Cincinnati
-(extra, 2022 from the Merkos directory): Rabbi Avtzon himself, ChabadInfo 6 Mar 2025, "(re)establish the Yeshiva in
+Counting: mushrooms are out; every other house on the map counts, with or without its own chabad.org listing (owner,
+Dec 9, on Cincinnati, "Cincinnati is not official merkoz", meaning not mushrooms; the two Cincinnati yeshivas have been
+mushrooms since Nov 23). Round 6 so far: 24 new start years by this session (Andorra and Le Cannet were entered first by
+the other session), plus Bratislava (low).
+Not used: Cincinnati Yeshiva Gedolah (a mushroom). Also found, not entered: Yeshivas Lubavitch Cincinnati (a mushroom;
+2022 from the Merkos directory): Rabbi Avtzon himself, ChabadInfo 6 Mar 2025, "(re)establish the Yeshiva in
 Cincinnati in 5766", so 2006, and its new Yeshiva Gedolah "recently opened" (Anash, 5 Apr 2026). Kerem Menahem, Nice
 118976 (1979 from hassidout): Lubavitch.com, 20 Dec 2018, says the school started "two years after" the Pinsons came
 in 1976 (1978) and marked forty years in Nov 2018; left at 1979. Chabad of Beverly-Salem 402434: Lubavitch.com, 28 Oct
