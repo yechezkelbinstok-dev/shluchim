@@ -1,0 +1,28 @@
+{
+ "119537": {
+  "name": "Talmud Torah",
+  "city": "Fes",
+  "shetach": "morocco",
+  "year": null,
+  "how": "range",
+  "source": "https://www.chabad.org/jewish-centers/119537",
+  "confidence": "by2004",
+  "note": "No start year found. A branch of Chabad Lubavitch au Maroc (117865, Casablanca, 1950); no year for this branch. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up. The Rebbe's letters (Igros Kodesh vol. 8, letter 2427, 5714, the rebbesletters.com corpus, re-read Dec 10): 'ראיתי בדו\"ח הנ\"ל שמזכירים כעיירות ראשיות את עיר פאס, דאר-לבידא, מוגדור, פור-ליוטי, שע\"ע כנראה לא השתדלו מליובאוויטש להוודע אדות מצב החינוך שם' (the report names Fes, Casablanca, Mogador and Port-Lyautey, now Kenitra, as main towns where Lubavitch apparently had not yet looked into the state of education). So this branch came after 1953-54; no letter up to 5737 dates its opening, so still no year.",
+  "by": 2004,
+  "people": [],
+  "after": 1954
+ },
+ "119541": {
+  "name": "Talmud Torah",
+  "city": "Kenitra",
+  "shetach": "morocco",
+  "year": null,
+  "how": "range",
+  "source": "https://www.chabad.org/jewish-centers/119541",
+  "confidence": "by2004",
+  "note": "No start year found. A branch of Chabad Lubavitch au Maroc (117865, Casablanca, 1950); no year for this branch. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up. The Rebbe's letters (Igros Kodesh vol. 8, letter 2427, 5714, the rebbesletters.com corpus, re-read Dec 10): 'ראיתי בדו\"ח הנ\"ל שמזכירים כעיירות ראשיות את עיר פאס, דאר-לבידא, מוגדור, פור-ליוטי, שע\"ע כנראה לא השתדלו מליובאוויטש להוודע אדות מצב החינוך שם' (the report names Fes, Casablanca, Mogador and Port-Lyautey, now Kenitra, as main towns where Lubavitch apparently had not yet looked into the state of education). So this branch came after 1953-54; no letter up to 5737 dates its opening, so still no year.",
+  "by": 2004,
+  "people": [],
+  "after": 1954
+ }
+}
