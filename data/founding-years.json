@@ -68925,13 +68925,19 @@
    "name": "Machon Oholei Shem",
    "city": "Kfar Chabad Bet",
    "shetach": "israel",
-   "year": null,
-   "how": "range",
-   "source": "https://www.chabad.org/jewish-centers/119363",
-   "confidence": "by2004",
-   "note": "No start year found: searched by COL's own search (Dec 9: its new-shluchim and anniversary announcements, the director's surname with the city, and the Hebrew place name), after the Dec 7 sweeps (Chabadpedia, research agents, COL, the amutot register, the Education Ministry's school data). Its chabad.org listing is in the first online directory (July 22 2004).",
-   "by": 2004,
-   "people": []
+   "year": 1989,
+   "how": "stated",
+   "source": "https://www.hamichlol.org.il/%D7%90%D7%94%D7%9C%D7%99_%D7%A9%D7%9D",
+   "confidence": "medium",
+   "note": "Hamichlol, 'אהלי שם' (read Dec 10 through Firecrawl, the quote checked in the article's text): 'המכון הוקם בכפר חב\"ד ב' בשנת תשמ\"ט לעילוי נשמת הרבנית חיה מושקא שניאורסון, על ידי הרב אליהו יוחנן גוראריה' (the institute was set up in Kfar Chabad B in 5749, 1988-89, in memory of Rebbetzin Chaya Mushka Schneerson, by Rabbi Eliyahu Yochanan Gurary); its journal 'אהלי שם' came out 5749-5753. chabad.org lists it as a day school; it is the research and publishing institute. Its chabad.org listing is in the first online directory (July 22 2004). MEDIUM (an encyclopedia article). Was no year by2004. Earlier note: No start year found: searched by COL's own search (Dec 9: its new-shluchim and anniversary announcements, the director's surname with the city, and the Hebrew place name), after the Dec 7 sweeps (Chabadpedia, research agents, COL, the amutot register, the Education Ministry's school data). Its chabad.org listing is in the first online directory (July 22 2004).",
+   "hebrewYear": 5749,
+   "people": [
+    {
+     "name": "Rabbi Eliyahu Yochanan Gurary",
+     "role": "founder",
+     "from": "1989"
+    }
+   ]
   },
   "119636": {
    "name": "N'shei U'bnot Chabad",
@@ -69331,12 +69337,12 @@
    "name": "Talmud Torah Chabad",
    "city": "Bnei Brak",
    "shetach": "israel",
-   "year": null,
-   "how": "range",
-   "source": "https://www.chabad.org/jewish-centers/119359",
-   "confidence": "by2004",
-   "note": "No start year found: searched by COL's own search (Dec 9: its new-shluchim and anniversary announcements, the director's surname with the city, and the Hebrew place name), after the Dec 7 sweeps (Chabadpedia, research agents, COL, the amutot register, the Education Ministry's school data). Its chabad.org listing is in the first online directory (July 22 2004).",
-   "by": 2004,
+   "year": 1965,
+   "how": "stated",
+   "source": "https://www.chabad.org.il/Magazines/Article.asp?ArticleID=289&CategoryID=375",
+   "confidence": "medium",
+   "note": "Hiskashrus no. 477 (Rabbi Mordechai Menashe Laufer, 'חינוך על טהרת הקודש', on chabad.org.il, read Dec 10 through Firecrawl): 'חדר חב\"ד בבני-ברק הוקם בשנת תשכ\"ה עם שלושה תלמידים' (the Chabad cheder in Bnei Brak was set up in 5725, 1964-65, with three pupils), its board then Rabbis Moshe Yehuda Leib Landa, Yehuda Leib Zalmanov, Yaakov Katz, Shimon Moshe Diskin and Mordechai Goldschmid; the Rebbe wrote of it in 5730 as 'the only institution I have in Bnei Brak'; a new building for the Talmud Torah and Chabad synagogue was begun on 5 Kislev 5740. This listing is Bnei Brak's Talmud Torah Chabad. Its chabad.org listing is in the first online directory (July 22 2004). MEDIUM (a history column, not of the time). Was no year by2004. Earlier note: No start year found: searched by COL's own search (Dec 9: its new-shluchim and anniversary announcements, the director's surname with the city, and the Hebrew place name), after the Dec 7 sweeps (Chabadpedia, research agents, COL, the amutot register, the Education Ministry's school data). Its chabad.org listing is in the first online directory (July 22 2004).",
+   "hebrewYear": 5725,
    "people": []
   },
   "5678482": {
@@ -69439,36 +69445,41 @@
    "name": "The Tzemach Tzedek Synagogue",
    "city": "Jerusalem",
    "shetach": "israel",
-   "year": null,
-   "how": "range",
-   "source": "https://www.chabad.org/jewish-centers/119035",
-   "confidence": "by2004",
-   "note": "No start year found: searched by COL's own search (Dec 9: its new-shluchim and anniversary announcements, the director's surname with the city, and the Hebrew place name), after the Dec 7 sweeps (Chabadpedia, research agents, COL, the amutot register, the Education Ministry's school data). Its chabad.org listing is in the first online directory (July 22 2004).",
-   "by": 2004,
+   "year": 1879,
+   "how": "stated",
+   "source": "https://www.hamichlol.org.il/%D7%91%D7%99%D7%AA_%D7%94%D7%9B%D7%A0%D7%A1%D7%AA_%D7%A6%D7%9E%D7%97_%D7%A6%D7%93%D7%A7_(%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D)",
+   "confidence": "medium",
+   "note": "Hamichlol, 'בית הכנסת צמח צדק (ירושלים)' (read Dec 10 through Firecrawl, the quote checked in the article's text): the infobox gives 'תאריך התחלה = 1879' and its picture is captioned 'ביהכנ\"ס צמח צדק נוסד במנחם אב תרל\"ט' (the Tzemach Tzedek synagogue was founded in Menachem Av 5639, 1879); the text: 'בית הכנסת נקנה ב-ה'תרי\"ח (1858), ומשנת ה'תרכ\"ו (1866) נקרא במסמכים הרשמיים \"כנסת אליהו\". בשנת ה'תרל\"ט (1879) נבנתה בו קומה שנייה' (the building was bought in 1858 and called Knesset Eliyahu in official papers from 1866; in 1879 the second floor, where the synagogue prays today, was built and dedicated with the Sassoons' gift). Renamed Tzemach Tzedek in 1928. The building survived 1948-67 under Jordanian rule with no Jews in the Old City; after 1967 the Rebbe named a committee on 2 Nisan 5728 (1968) to redeem, restore and run it. 1879 is the dedication; the 1858 purchase and the 1948-67 break are for the owner. Its chabad.org listing is in the first online directory (July 22 2004). MEDIUM (an encyclopedia article). Was no year by2004. Earlier note: No start year found: searched by COL's own search (Dec 9: its new-shluchim and anniversary announcements, the director's surname with the city, and the Hebrew place name), after the Dec 7 sweeps (Chabadpedia, research agents, COL, the amutot register, the Education Ministry's school data). Its chabad.org listing is in the first online directory (July 22 2004).",
+   "hebrewYear": 5639,
+   "hebrewDate": "Menachem Av 5639",
    "people": []
   },
   "119622": {
    "name": "Colel Tzemach Tzedek",
    "city": "Jerusalem",
    "shetach": "israel",
-   "year": null,
-   "how": "range",
-   "source": "https://www.chabad.org/jewish-centers/119622",
-   "confidence": "by2004",
-   "note": "No start year found: searched by COL's own search (Dec 9: its new-shluchim and anniversary announcements, the director's surname with the city, and the Hebrew place name), after the Dec 7 sweeps (Chabadpedia, research agents, COL, the amutot register, the Education Ministry's school data). Its chabad.org listing is in the first online directory (July 22 2004).",
-   "by": 2004,
+   "year": 1972,
+   "how": "stated",
+   "source": "https://www.hamichlol.org.il/%D7%91%D7%99%D7%AA_%D7%94%D7%9B%D7%A0%D7%A1%D7%AA_%D7%A6%D7%9E%D7%97_%D7%A6%D7%93%D7%A7_(%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D)",
+   "confidence": "medium",
+   "note": "Hamichlol, 'בית הכנסת צמח צדק (ירושלים)' (read Dec 10 through Firecrawl, the quote checked in the article's text): 'בראש חודש אלול ה'תשל\"ב נפתח בבית הכנסת כולל אברכים. ראשי הכולל הם הרב יוסף סגל והרב חיים שלום דייטש' (on Rosh Chodesh Elul 5732, August 1972, a kollel opened in the synagogue; its heads are Rabbi Yosef Segal and Rabbi Chaim Shalom Deitsch). The listing's address (Chabad Street 53, Old City) is the Chabad courtyard of the Tzemach Tzedek synagogue (Chabad Street 31); 119624 is the same kollel listed twice. Its chabad.org listing is in the first online directory (July 22 2004). MEDIUM (an encyclopedia article). Was no year by2004. Earlier note: No start year found: searched by COL's own search (Dec 9: its new-shluchim and anniversary announcements, the director's surname with the city, and the Hebrew place name), after the Dec 7 sweeps (Chabadpedia, research agents, COL, the amutot register, the Education Ministry's school data). Its chabad.org listing is in the first online directory (July 22 2004).",
+   "hebrewYear": 5732,
+   "hebrewDate": "Rosh Chodesh Elul 5732",
+   "date": "1972-08",
    "people": []
   },
   "119624": {
    "name": "Colel Tzemach Tzedek",
    "city": "Jerusalem",
    "shetach": "israel",
-   "year": null,
-   "how": "range",
-   "source": "https://www.chabad.org/jewish-centers/119624",
-   "confidence": "by2004",
-   "note": "No start year found: searched by COL's own search (Dec 9: its new-shluchim and anniversary announcements, the director's surname with the city, and the Hebrew place name), after the Dec 7 sweeps (Chabadpedia, research agents, COL, the amutot register, the Education Ministry's school data). Its chabad.org listing is in the first online directory (July 22 2004).",
-   "by": 2004,
+   "year": 1972,
+   "how": "stated",
+   "source": "https://www.hamichlol.org.il/%D7%91%D7%99%D7%AA_%D7%94%D7%9B%D7%A0%D7%A1%D7%AA_%D7%A6%D7%9E%D7%97_%D7%A6%D7%93%D7%A7_(%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D)",
+   "confidence": "medium",
+   "note": "Hamichlol, 'בית הכנסת צמח צדק (ירושלים)' (read Dec 10 through Firecrawl, the quote checked in the article's text): 'בראש חודש אלול ה'תשל\"ב נפתח בבית הכנסת כולל אברכים. ראשי הכולל הם הרב יוסף סגל והרב חיים שלום דייטש' (on Rosh Chodesh Elul 5732, August 1972, a kollel opened in the synagogue; its heads are Rabbi Yosef Segal and Rabbi Chaim Shalom Deitsch). The listing's address (Chabad Street 31) is the synagogue's own; 119622 is the same kollel listed twice. Its chabad.org listing is in the first online directory (July 22 2004). MEDIUM (an encyclopedia article). Was no year by2004. Earlier note: No start year found: searched by COL's own search (Dec 9: its new-shluchim and anniversary announcements, the director's surname with the city, and the Hebrew place name), after the Dec 7 sweeps (Chabadpedia, research agents, COL, the amutot register, the Education Ministry's school data). Its chabad.org listing is in the first online directory (July 22 2004).",
+   "hebrewYear": 5732,
+   "hebrewDate": "Rosh Chodesh Elul 5732",
+   "date": "1972-08",
    "people": []
   },
   "119936": {
@@ -69678,12 +69689,12 @@
    "name": "Colel Tiferet Zkenim",
    "city": "Kfar Chabad",
    "shetach": "israel",
-   "year": null,
-   "how": "range",
-   "source": "https://www.chabad.org/jewish-centers/119618",
-   "confidence": "by2004",
-   "note": "No start year found: searched by COL's own search (Dec 9: its new-shluchim and anniversary announcements, the director's surname with the city, and the Hebrew place name), after the Dec 7 sweeps (Chabadpedia, research agents, COL, the amutot register, the Education Ministry's school data). Its chabad.org listing is in the first online directory (July 22 2004).",
-   "by": 2004,
+   "year": 1978,
+   "how": "stated",
+   "source": "https://www.chabad.org.il/Magazines/Article.asp?ArticleID=16513&CategoryID=2526",
+   "confidence": "low",
+   "note": "Hiskashrus no. 1358 (Rabbi Mordechai Menashe Laufer, '\"ויהי בארבעים שנה\" כולל תפארת זקנים – לוי יצחק', on chabad.org.il, read Dec 10 through Firecrawl): 'כולל בעלי-הבתים בכפר חב\"ד הוקם כבר בשנת תשל\"ח' (Kfar Chabad's kollel for householders was set up already in 5738, 1977-78; the village secretary wrote of it on Rosh Chodesh Sivan 5738, citing 'כפר חב\"ד' part 2, Bukiet, p. 221); when the Rebbe launched the Tiferet Zkenim kollels in Av 5740 its secretary wanted to rename it, but the Rebbe answered 'לכבוד כולל בית מנחם' and it kept its name. This listing, 'Colel Tiferet Zkenim', is at the Beit Menachem synagogue in Kfar Chabad. Its chabad.org listing is in the first online directory (July 22 2004). LOW: the column's kollel kept the name Beit Menachem, the listing says Tiferet Zkenim; probably the same kollel at the same synagogue, and it was there by 5738. Was no year by2004. Earlier note: No start year found: searched by COL's own search (Dec 9: its new-shluchim and anniversary announcements, the director's surname with the city, and the Hebrew place name), after the Dec 7 sweeps (Chabadpedia, research agents, COL, the amutot register, the Education Ministry's school data). Its chabad.org listing is in the first online directory (July 22 2004).",
+   "hebrewYear": 5738,
    "people": []
   },
   "118448": {
@@ -70345,25 +70356,37 @@
    "name": "Machon Alte",
    "city": "Safed",
    "shetach": "israel",
-   "year": null,
-   "how": "range",
-   "source": "https://www.chabad.org/jewish-centers/118275",
-   "confidence": "by2004",
-   "note": "No start year found: searched by COL's own search (Dec 9: its new-shluchim and anniversary announcements, the director's surname with the city, and the Hebrew place name), after the Dec 7 sweeps (Chabadpedia, research agents, COL, the amutot register, the Education Ministry's school data). Its chabad.org listing is in the first online directory (July 22 2004).",
-   "by": 2004,
-   "people": []
+   "year": 1977,
+   "how": "stated",
+   "source": "https://safed.co.il/?p=359",
+   "confidence": "medium",
+   "note": "Safed.co.il, 'Chabad Lubavitch Girls' Seminary' (read Dec 10 with a plain fetch): 'Established in 1977, the Machon Alte Seminary was the first of its kind as the only Chabad-Lubavitch seminary for women in Israel' (the article, written about 1997, says 'over the past 20 years, almost 3000 young adult Jewish women have attended'; director Rabbi Joseph Rosenfeld). Zissil's article on it says the same: 'Machon Alte was established in 1977' (https://www.zissil.com/topics/Machon-Alte-Seminary-of-Tzfat, read Dec 10). It fits the Rosenfelds' coming to Safed with the Rebbe's ten families of 5736 (1976). Its chabad.org listing is in the first online directory (July 22 2004). MEDIUM (two secondary pages, likely one text). Was no year by2004. Earlier note: No start year found: searched by COL's own search (Dec 9: its new-shluchim and anniversary announcements, the director's surname with the city, and the Hebrew place name), after the Dec 7 sweeps (Chabadpedia, research agents, COL, the amutot register, the Education Ministry's school data). Its chabad.org listing is in the first online directory (July 22 2004).",
+   "people": [
+    {
+     "name": "Rabbi Yosef Rosenfeld",
+     "role": "founder"
+    }
+   ]
   },
   "118427": {
    "name": "Chabad Rabbinate of Israel",
    "city": "Rechovot",
    "shetach": "israel",
-   "year": null,
-   "how": "range",
-   "source": "https://www.chabad.org/jewish-centers/118427",
-   "confidence": "by2004",
-   "note": "No start year found: searched by COL's own search (Dec 9: its new-shluchim and anniversary announcements, the director's surname with the city, and the Hebrew place name), after the Dec 7 sweeps (Chabadpedia, research agents, COL, the amutot register, the Education Ministry's school data). Its chabad.org listing is in the first online directory (July 22 2004).",
-   "by": 2004,
-   "people": []
+   "year": 1976,
+   "how": "stated",
+   "source": "https://www.hamichlol.org.il/%D7%91%D7%99%D7%AA_%D7%93%D7%99%D7%9F_%D7%A8%D7%91%D7%A0%D7%99_%D7%97%D7%91%22%D7%93",
+   "confidence": "medium",
+   "note": "Hamichlol, 'בית דין רבני חב\"ד' (read Dec 10 through Firecrawl, the quote checked in the article's text): 'הגוף הוקם ביוזמת רבי מנחם מנדל שניאורסון בשנת ה'תשל\"ו (1976) ... ההוראה להקמת בית הדין נתקבלה בכ\"א באב תשל\"ו. המשימה הוטלה על הרב שלמה יוסף זוין' (the body was set up on the Rebbe's initiative in 5736, 1976; the instruction to set up the Beit Din came on 21 Av 5736, 17 Aug 1976; Rabbi Shlomo Yosef Zevin was charged with it). Its offices were first in Jerusalem, then Kfar Chabad, Nachalat Har Chabad and now Rechovot (same article). The article cites COL's 'חשיפה: כך הוקם בית דין רבני חב\"ד בארץ הקודש' (documents of its founding). Its chabad.org listing is in the first online directory (July 22 2004). MEDIUM (an encyclopedia article with a dated instruction). Was no year by2004. Earlier note: No start year found: searched by COL's own search (Dec 9: its new-shluchim and anniversary announcements, the director's surname with the city, and the Hebrew place name), after the Dec 7 sweeps (Chabadpedia, research agents, COL, the amutot register, the Education Ministry's school data). Its chabad.org listing is in the first online directory (July 22 2004).",
+   "hebrewYear": 5736,
+   "hebrewDate": "21 Av 5736",
+   "date": "1976-08-17",
+   "people": [
+    {
+     "name": "Rabbi Shlomo Yosef Zevin",
+     "role": "first head",
+     "from": "1976"
+    }
+   ]
   },
   "118445": {
    "name": "Chabad of Bat Ayin",
@@ -71112,12 +71135,12 @@
    "name": "Chabad School",
    "city": "Kfar Saba",
    "shetach": "israel",
-   "year": null,
-   "how": "range",
-   "source": "https://www.chabad.org/jewish-centers/119320",
-   "confidence": "by2004",
-   "note": "No start year found: searched by COL's own search (Dec 9: its new-shluchim and anniversary announcements, the director's surname with the city, and the Hebrew place name), after the Dec 7 sweeps (Chabadpedia, research agents, COL, the amutot register, the Education Ministry's school data). Its chabad.org listing is in the first online directory (July 22 2004).",
-   "by": 2004,
+   "year": 1950,
+   "how": "stated",
+   "source": "https://www.hamichlol.org.il/%D7%A8%D7%A9%D7%AA_%D7%97%D7%99%D7%A0%D7%95%D7%9A_%D7%97%D7%91%22%D7%93",
+   "confidence": "medium",
+   "note": "Hamichlol, 'רשת חינוך חב\"ד' (read Dec 10 through Firecrawl, the quote checked in the article's text): in summer 5710 (1950) the Rebbe asked Rabbis Zusha Wilimovsky and Zalman Abelsky to look into a new school network; 'הרשת נפתחה עם ארבעה בתי ספר יסודיים: בזרנוגה שברחובות, יפו, כפר סבא וירושלים' (the network opened with four elementary schools: Zarnuga in Rechovot, Jaffa, Kfar Saba and Jerusalem). The Education Ministry's school data (data.gov.il, 'מאפייני מוסדות חינוך', 2011-2015) gives Kfar Saba's 'ממ\"ד חב\"ד' (symbol 410928) the founding year 1950 (that field spikes at 1950, so alone it would mean little). This listing is Kfar Saba's Chabad school, on Chabad Street. Its chabad.org listing is in the first online directory (July 22 2004). MEDIUM (an encyclopedia article, the ministry's year agreeing). Was no year by2004. Earlier note: No start year found: searched by COL's own search (Dec 9: its new-shluchim and anniversary announcements, the director's surname with the city, and the Hebrew place name), after the Dec 7 sweeps (Chabadpedia, research agents, COL, the amutot register, the Education Ministry's school data). Its chabad.org listing is in the first online directory (July 22 2004).",
+   "hebrewYear": 5710,
    "people": []
   },
   "119321": {
