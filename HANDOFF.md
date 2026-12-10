@@ -31,7 +31,26 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
 
 **No deploy checks after research pushes (owner, Dec 8: "I don't want you to be checking every time now. Page deploying ... I don't want that to become a new step of the research").** Push and report; don't poll GitHub Actions or Pages.
 
-## ▶ Dec 9 (latest): history records, data/history-records.json (notes work/history/notes.md)
+## ▶ Dec 10: Facebook page creation dates (batch fb-01, `work/founding-years/facebook/`)
+- The owner connected Apify with its Facebook tools (custom connector `https://mcp.apify.com?tools=actors,docs,storage,
+  apify/facebook-pages-scraper,apify/facebook-posts-scraper`). `facebook-pages-scraper` returns `creation_date` (Page
+  transparency), about a cent a page.
+- Test (test-01.json): 20 centers founded 2009-2024 with a HIGH year: the page's year was the same 16 times (listing
+  year 15). A page can be older than its center when an old page was renamed (Tulum 2013 vs 2019).
+- Run on the 229 fallback/open listings: Google `site:facebook.com <name> <city>` (apify/google-search-scraper, ~$1)
+  plus links on each center's own site (`pick_pages.py`, `prefilter.py`, then the pages scraper and `judge.py`, then by
+  hand). Only about 25 pages were really the center's own (most hits were parents', towns' or other places'), and
+  most of those were made after the listing (older centers), so they say nothing. Facebook's own page search
+  (apify/facebook-search-scraper, logged out) returns junk.
+- fb-01, 7 entries (all stay fallback, `fbCreated`/`fbPage` added): page before the listing, so the probable year moves
+  earlier: Young Yeshivah St Kilda East 2019 -> 2011, Mitzva Tank Brasil 2026 -> 2018, Jeunesse Hadera 2024 -> 2022,
+  Chabad B'Aliya Ashdod 2020 -> 2017; agreement: Gan Menahem Levallois 2019; first date for two not on chabad.org:
+  Beth Habad Saint-Maurice Plateau 2017, Beit Lubavitch Botafogo (Rio) 2022.
+- Rejected after reading the page: Peduel and Netivot (the town's page), Kochav HaTzafon (Tel Aviv's, not Be'er
+  Yaakov's), Haifa's Hosen (a Tel Aviv center), Bais Chaya Mushka (no place on the page), Mazkeret Batya Bar Lev
+  (no text).
+
+## ▶ Dec 9: history records, data/history-records.json (notes work/history/notes.md)
 - The end result is the full sourced history of Lubavitch (who, where, when, what); the year-by-year map video of the
   networks (a Rebbe sends someone, he sends others) is made from it at the end. Not a web page of dots.
 - Each record: who, sentBy, sentFrom, place (with lat/lon), from, end, what, sources, via; links `sentByRecord` (the

@@ -1,0 +1,3540 @@
+[
+{
+"id": "7402593",
+"conf": "fallback",
+"name": "Chabad of Ganei Shmuel",
+"he": "בית חב\"ד גני שמואל קריית מלאכי",
+"city": "Kiryat Malachi",
+"country": "ISR",
+"type": null,
+"listed": "2026-06-17",
+"site": null,
+"ppl": [
+"Moshe Natanel Ben Yossef"
+],
+"fbsite": []
+},
+{
+"id": "6656076",
+"conf": "fallback",
+"name": "Beis Menachem Tashkent",
+"he": null,
+"city": "Tashkent",
+"country": "UZB",
+"type": null,
+"listed": "2024-11-18",
+"site": null,
+"ppl": [
+"Chaim Moshe Mordechai Shaikevitz"
+],
+"fbsite": []
+},
+{
+"id": "7125662",
+"conf": "fallback",
+"name": "Menorah Community",
+"he": null,
+"city": "Dnepr",
+"country": "UKR",
+"type": "Kollel",
+"listed": "2025-12-25",
+"site": "https://www.instagram.com/menorah.community?igsh=MXEwaWpsMTU2enY0aA==",
+"ppl": [
+"Levi Zislin",
+"Esther Simha Zislin"
+],
+"fbsite": []
+},
+{
+"id": "7504882",
+"conf": "fallback",
+"name": "Chabad Dafna",
+"he": "חב\"ד דפנה",
+"city": "Tel Aviv",
+"country": "ISR",
+"type": null,
+"listed": "2026-09-16",
+"site": null,
+"ppl": [
+"Dov Ber Chavkin"
+],
+"fbsite": []
+},
+{
+"id": "7415385",
+"conf": "fallback",
+"name": "C-teens of the schools",
+"he": null,
+"city": "London",
+"country": "GBR",
+"type": null,
+"listed": "2026-07-22",
+"site": "cteenoftheschools.org",
+"ppl": [
+"Mendy Tiefenbrun"
+],
+"fbsite": []
+},
+{
+"id": "118693",
+"conf": "fallback",
+"name": "Yistoky Monthly Newspaper",
+"he": "ИСТОКИ ЖИЗНИ",
+"city": "Kishinev",
+"country": "MDA",
+"type": "Chabad House",
+"listed": "2002-02-27",
+"site": null,
+"ppl": [
+"Zalmen Abelsky"
+],
+"fbsite": []
+},
+{
+"id": "6769385",
+"conf": "fallback",
+"name": "CYP Moldova",
+"he": null,
+"city": "Kishinev",
+"country": "MDA",
+"type": null,
+"listed": "2025-02-13",
+"site": "www.chabad.md",
+"ppl": [
+"Zalmen Abelsky",
+"Leah Abelsky",
+"Shneur Tiefenbrun"
+],
+"fbsite": [
+"https://www.facebook.com/chabad.md",
+"https://www.facebook.com/kishinev.jewry/"
+]
+},
+{
+"id": "7059741",
+"conf": "fallback",
+"name": "Chabad of Nofim Modi'in",
+"he": "בית חב\"ד נופים מודיעין",
+"city": "Modi'in Makabim-Re'ut",
+"country": "ISR",
+"type": null,
+"listed": "2025-10-28",
+"site": null,
+"ppl": [
+"Zevi Rabinowitz",
+"Liba Rabinowitz"
+],
+"fbsite": []
+},
+{
+"id": "7305701",
+"conf": "fallback",
+"name": "Or L'esek U'bayit",
+"he": "אור לעסק ובית",
+"city": "Haifa",
+"country": "ISR",
+"type": null,
+"listed": "2026-06-17",
+"site": null,
+"ppl": [
+"Moshe Vaidberg"
+],
+"fbsite": []
+},
+{
+"id": "120125",
+"conf": "open",
+"name": "Beis Chana School for Girls",
+"he": null,
+"city": "Miami",
+"country": "US",
+"type": "Day School",
+"listed": "2004-07-22",
+"site": null,
+"ppl": [
+"Avrohom Korf"
+],
+"fbsite": []
+},
+{
+"id": "120127",
+"conf": "open",
+"name": "Gan Israel Day Camp",
+"he": null,
+"city": "Miami",
+"country": "US",
+"type": "Day Camp",
+"listed": "2004-07-22",
+"site": null,
+"ppl": [
+"Mendel Weiss",
+"Tzippy Weiss"
+],
+"fbsite": []
+},
+{
+"id": "120130",
+"conf": "open",
+"name": "Chabad Hebrew School",
+"he": null,
+"city": "Melbourne",
+"country": "US",
+"type": "Hebrew School",
+"listed": "2004-07-22",
+"site": "www.jewishbrevard.com/hebrewschool",
+"ppl": [
+"Shulamit Konikov",
+"Zvi Konikov"
+],
+"fbsite": []
+},
+{
+"id": "1098468",
+"conf": "fallback",
+"name": "Reshet Ganei Chabad B'elad",
+"he": "מוסדות חינוך אלעד",
+"city": "Elad",
+"country": "ISR",
+"type": "Preschool",
+"listed": "2010-01-19",
+"site": null,
+"ppl": [
+"Boaz Schwarts",
+"Regina Schwarts",
+"Oren Moshe Mizrahi"
+],
+"fbsite": []
+},
+{
+"id": "3369562",
+"conf": "fallback",
+"name": "Kollel Torah",
+"he": null,
+"city": "Vienna",
+"country": "AUT",
+"type": "Adult Education",
+"listed": "2016-07-19",
+"site": null,
+"ppl": [
+"Yechiel Michel Butman",
+"Avraham Biderman",
+"Boruch Sabbach"
+],
+"fbsite": []
+},
+{
+"id": "7297946",
+"conf": "fallback",
+"name": "Chabad of the NEC and Birmingham Airport",
+"he": null,
+"city": "Solihull",
+"country": "GBR",
+"type": null,
+"listed": "2026-04-30",
+"site": null,
+"ppl": [
+"Yehuda Pink"
+],
+"fbsite": []
+},
+{
+"id": "6621652",
+"conf": "fallback",
+"name": "Jewish Business Network of Greater Manchester",
+"he": null,
+"city": "Manchester",
+"country": "GBR",
+"type": "Chabad House",
+"listed": "2024-12-12",
+"site": null,
+"ppl": [
+"Shneur Cohen",
+"Mushky Cohen"
+],
+"fbsite": []
+},
+{
+"id": "extra-il-netanya-youth",
+"conf": "open",
+"name": "Chabad of Netanya – Youth",
+"he": null,
+"city": "Netanya",
+"country": "ISR",
+"type": null,
+"listed": null,
+"site": "https://www.chabad.org.il/IsraeliBranchs/Item.asp?ArticleID=67526&CategoryID=60",
+"ppl": [
+"Chen Avraham Sudar"
+],
+"fbsite": []
+},
+{
+"id": "6497406",
+"conf": "fallback",
+"name": "Chabad Orei Hassode",
+"he": null,
+"city": "São Paulo",
+"country": "BRA",
+"type": null,
+"listed": "2024-08-05",
+"site": null,
+"ppl": [
+"Y. Dovid Weitman",
+"Sonia Elisheva Weitman"
+],
+"fbsite": []
+},
+{
+"id": "4443863",
+"conf": "fallback",
+"name": "Young Yeshivah",
+"he": null,
+"city": "East St. Kilda",
+"country": "AUS",
+"type": "Synagogue",
+"listed": "2019-07-23",
+"site": "www.youngyeshivah.com.au",
+"ppl": [
+"Shmuel Lesches",
+"Shaina Basha Lesches"
+],
+"fbsite": []
+},
+{
+"id": "7228522",
+"conf": "fallback",
+"name": "Liganoni",
+"he": null,
+"city": "Kiryat Motzkin",
+"country": "ISR",
+"type": null,
+"listed": "2026-04-13",
+"site": null,
+"ppl": [],
+"fbsite": []
+},
+{
+"id": "2015517",
+"conf": "fallback",
+"name": "Chabad Migdal - Ashkelon",
+"he": "בית חבד מגדל",
+"city": "Ashkelon",
+"country": "ISR",
+"type": "Chabad House",
+"listed": "2012-10-23",
+"site": null,
+"ppl": [
+"Uri Meir Cohen",
+"Ayala Cohen",
+"Yosef Yitzchak Cohen"
+],
+"fbsite": []
+},
+{
+"id": "266625",
+"conf": "fallback",
+"name": "Day school",
+"he": null,
+"city": "Chelyabinsk",
+"country": "RUS",
+"type": "Day School",
+"listed": "2005-03-10",
+"site": "www.jewish74.ru",
+"ppl": [],
+"fbsite": []
+},
+{
+"id": "992257",
+"conf": "fallback",
+"name": "Chabad of Sapir",
+"he": "חבד ספיר",
+"city": "Sapir",
+"country": "ISR",
+"type": "Chabad House",
+"listed": "2009-09-21",
+"site": null,
+"ppl": [
+"Moshe Bloy",
+"Chani Bloy"
+],
+"fbsite": []
+},
+{
+"id": "1461408",
+"conf": "fallback",
+"name": "Chesed Menachem Mendel Early Intervention for Young Orphans",
+"he": null,
+"city": "Jerusalem",
+"country": "ISR",
+"type": "Social Services",
+"listed": "2011-03-17",
+"site": null,
+"ppl": [
+"Yitzchak Chaim Marton"
+],
+"fbsite": []
+},
+{
+"id": "314403",
+"conf": "fallback",
+"name": "Mercaz HaChesed",
+"he": "מרכז החסד",
+"city": "Ashkelon",
+"country": "ISR",
+"type": "Soup Kitchen",
+"listed": "2005-09-22",
+"site": null,
+"ppl": [
+"Sharon Ochayon",
+"Israel Meir Ohana"
+],
+"fbsite": []
+},
+{
+"id": "1706679",
+"conf": "fallback",
+"name": "Chabad of Neve Ilan",
+"he": "חבד נווה אילן",
+"city": "Ashkelon",
+"country": "ISR",
+"type": "Chabad House",
+"listed": "2011-12-22",
+"site": "www.cashkelon.com",
+"ppl": [
+"Menachem Mendel Wolf",
+"Asher Edrey"
+],
+"fbsite": [
+"https://www.facebook.com/chai.ashkelon"
+]
+},
+{
+"id": "332202",
+"conf": "fallback",
+"name": "Or Avner Day School",
+"he": null,
+"city": "Tbilisi",
+"country": "GEO",
+"type": "Day School",
+"listed": "2005-12-02",
+"site": "www.oravner.ge",
+"ppl": [
+"Tzippora Kozlovsky",
+"Ben Zion Israelashvili"
+],
+"fbsite": [
+"https://www.facebook.com/OrAvnerTbilisi"
+]
+},
+{
+"id": "481571",
+"conf": "fallback",
+"name": "Kindergarten Or Avner",
+"he": null,
+"city": "Tbilisi",
+"country": "GEO",
+"type": "Preschool",
+"listed": "2007-02-26",
+"site": null,
+"ppl": [
+"Meir Kozlovsky"
+],
+"fbsite": []
+},
+{
+"id": "334144",
+"conf": "fallback",
+"name": "Ecole Juive- Ohalei Mena'hem",
+"he": null,
+"city": "Dijon",
+"country": "FRA",
+"type": "Day School",
+"listed": "2005-12-07",
+"site": null,
+"ppl": [],
+"fbsite": []
+},
+{
+"id": "471487",
+"conf": "fallback",
+"name": "Chabad Jewish Centre",
+"he": null,
+"city": "Caulfield North",
+"country": "AUS",
+"type": "Chabad House",
+"listed": "2007-01-28",
+"site": null,
+"ppl": [
+"Avrohom Goldberg",
+"Elke Goldberg"
+],
+"fbsite": []
+},
+{
+"id": "7238390",
+"conf": "fallback",
+"name": "Chabad South Caulfield",
+"he": null,
+"city": "Caulfield South",
+"country": "AUS",
+"type": "Library",
+"listed": "2026-04-13",
+"site": null,
+"ppl": [
+"Mendy Ajzenszmidt",
+"Lifshy Ajzenszmidt"
+],
+"fbsite": []
+},
+{
+"id": "1027917",
+"conf": "fallback",
+"name": "The Gan",
+"he": null,
+"city": "Ho Chi Minh City",
+"country": "VNM",
+"type": "Preschool",
+"listed": "2009-11-23",
+"site": null,
+"ppl": [
+"Rachel Hartman",
+"Miri Rabinowitz"
+],
+"fbsite": []
+},
+{
+"id": "1073844",
+"conf": "fallback",
+"name": "Ohr Hanna",
+"he": null,
+"city": "Paris",
+"country": "FRA",
+"type": "Social Services",
+"listed": "2009-12-22",
+"site": null,
+"ppl": [],
+"fbsite": []
+},
+{
+"id": "1196977",
+"conf": "fallback",
+"name": "Irgoun Kesher",
+"he": null,
+"city": "Paris",
+"country": "FRA",
+"type": "Jewish Community Center",
+"listed": "2010-05-09",
+"site": null,
+"ppl": [
+"Menachem M. Amar"
+],
+"fbsite": []
+},
+{
+"id": "1237652",
+"conf": "fallback",
+"name": "Gan Israel Day Camp",
+"he": null,
+"city": "Lille",
+"country": "FRA",
+"type": "Day Camp",
+"listed": "2010-06-29",
+"site": null,
+"ppl": [
+"Eliahou Dahan",
+"Levi Yitshak Dahan",
+"Rivka Dahan"
+],
+"fbsite": []
+},
+{
+"id": "1574050",
+"conf": "fallback",
+"name": "Habad Bayonne-Biarritz",
+"he": null,
+"city": "Biarritz",
+"country": "FRA",
+"type": "Chabad House",
+"listed": "2011-07-20",
+"site": "www.habadpyrenees.com",
+"ppl": [
+"Menahem Mendel Matusof",
+"Shayna Matusof"
+],
+"fbsite": []
+},
+{
+"id": "5961265",
+"conf": "fallback",
+"name": "Tora Or",
+"he": null,
+"city": "Panama",
+"country": "PAN",
+"type": "Cheder",
+"listed": "2023-06-08",
+"site": null,
+"ppl": [
+"Yechezkel Ravel",
+"Sara Ravel",
+"Yosef Yitzchak Shaingarten"
+],
+"fbsite": []
+},
+{
+"id": "7423564",
+"conf": "fallback",
+"name": "Cteen Barcelona",
+"he": null,
+"city": "Barcelona",
+"country": "ESP",
+"type": null,
+"listed": "2026-08-19",
+"site": "www.chabadbarcelona.org",
+"ppl": [
+"Nechama Dina Libersohn"
+],
+"fbsite": [
+"https://www.facebook.com/chabadofbarcelona/"
+]
+},
+{
+"id": "extra-fr-paris-5e",
+"conf": "open",
+"name": "Beth Loubavitch Paris 5e",
+"he": null,
+"city": "Paris",
+"country": "FRA",
+"type": null,
+"listed": null,
+"site": "https://www.loubavitch.fr/etude/delegues",
+"ppl": [
+"Elhanan Marasov"
+],
+"fbsite": [
+"https://www.facebook.com/loubavitch.fr"
+]
+},
+{
+"id": "289992",
+"conf": "fallback",
+"name": "Beth Chabad Chateau Gombert",
+"he": null,
+"city": "Marseille",
+"country": "FRA",
+"type": "Chabad House",
+"listed": "2005-06-09",
+"site": null,
+"ppl": [
+"Michel Rosenthal",
+"Sheina Rosenthal"
+],
+"fbsite": []
+},
+{
+"id": "325076",
+"conf": "fallback",
+"name": "Beit Chabad",
+"he": null,
+"city": "Haifa",
+"country": "ISR",
+"type": "Chabad House",
+"listed": "2006-01-02",
+"site": "www.nevedavid.com",
+"ppl": [],
+"fbsite": []
+},
+{
+"id": "326939",
+"conf": "fallback",
+"name": "Chabad of Kadumim",
+"he": "חב\"ד קדומים",
+"city": "Kedumim",
+"country": "ISR",
+"type": "Chabad House",
+"listed": "2005-11-15",
+"site": null,
+"ppl": [],
+"fbsite": []
+},
+{
+"id": "347067",
+"conf": "fallback",
+"name": "Chabad of Kfar Achim",
+"he": "חב\"ד כפר אחים",
+"city": "Kfar Achim",
+"country": "ISR",
+"type": "Chabad House",
+"listed": "2006-01-10",
+"site": null,
+"ppl": [
+"Shlomo Lipsh",
+"Chana Lipsh"
+],
+"fbsite": []
+},
+{
+"id": "359459",
+"conf": "fallback",
+"name": "Beth Loubavitch Paris 2",
+"he": null,
+"city": "Paris",
+"country": "FRA",
+"type": "Chabad House",
+"listed": "2006-02-14",
+"site": null,
+"ppl": [
+"Mendel Danow",
+"Rivka Danow"
+],
+"fbsite": []
+},
+{
+"id": "402434",
+"conf": "fallback",
+"name": "Chabad of Beverly-Salem",
+"he": null,
+"city": "Beverly",
+"country": "US",
+"type": "Chabad House",
+"listed": "2006-07-12",
+"site": "ChabadofBeverly-Salem.com",
+"ppl": [
+"Menachem Barber",
+"Fraidy Barber"
+],
+"fbsite": []
+},
+{
+"id": "427795",
+"conf": "fallback",
+"name": "Sinai Centrum",
+"he": null,
+"city": "Amstelveen",
+"country": "NLD",
+"type": "Social Services",
+"listed": "2006-09-19",
+"site": "www.sinaicentrum.nl",
+"ppl": [
+"Daniel Van Praag",
+"Binyomin Jacobs"
+],
+"fbsite": []
+},
+{
+"id": "430608",
+"conf": "fallback",
+"name": "Beth Loubavitch Paris 6",
+"he": null,
+"city": "Paris",
+"country": "FRA",
+"type": "Chabad House",
+"listed": "2006-09-27",
+"site": null,
+"ppl": [
+"Binyamin Apelbaum",
+"Yehudith Apelbaum"
+],
+"fbsite": []
+},
+{
+"id": "439982",
+"conf": "fallback",
+"name": "Chabad's 'Shelanu' Restaurant",
+"he": null,
+"city": "Praha 1",
+"country": "CZE",
+"type": "Restaurant",
+"listed": "2006-10-30",
+"site": null,
+"ppl": [],
+"fbsite": []
+},
+{
+"id": "588950",
+"conf": "fallback",
+"name": "Beth 'Habad Montreuil",
+"he": null,
+"city": "Montreuil",
+"country": "FRA",
+"type": "Chabad House",
+"listed": "2007-11-01",
+"site": null,
+"ppl": [
+"David Chelly",
+"Rachel Chelly"
+],
+"fbsite": []
+},
+{
+"id": "589508",
+"conf": "fallback",
+"name": "Beya'had",
+"he": null,
+"city": "Montreuil",
+"country": "FRA",
+"type": "Friendship Circle",
+"listed": "2007-11-20",
+"site": "www.beyahad.fr",
+"ppl": [
+"Levi Vasquez-Bronfman",
+"Deborah Vasquez-Bronfman"
+],
+"fbsite": [
+"https://www.facebook.com/www.Beyahad.fr"
+]
+},
+{
+"id": "696873",
+"conf": "fallback",
+"name": "Chabad of Hashmona'im",
+"he": "בית חבד חשמונאים",
+"city": "Hashmona'im",
+"country": "ISR",
+"type": "Chabad House",
+"listed": "2008-07-01",
+"site": "hashmonaim.org",
+"ppl": [
+"Barak Cohavi",
+"Orli Cohavi"
+],
+"fbsite": []
+},
+{
+"id": "780867",
+"conf": "fallback",
+"name": "The Maharal Institute",
+"he": null,
+"city": "Staré Mesto",
+"country": "CZE",
+"type": "Semichah Program",
+"listed": "2008-12-04",
+"site": null,
+"ppl": [],
+"fbsite": []
+},
+{
+"id": "817275",
+"conf": "fallback",
+"name": "Beit Knesset Geulat Yisrael",
+"he": "בית כנסת גאולת ישראל",
+"city": "Beit Dagan",
+"country": "ISR",
+"type": "Synagogue",
+"listed": "2009-01-26",
+"site": null,
+"ppl": [],
+"fbsite": []
+},
+{
+"id": "888369",
+"conf": "fallback",
+"name": "Chabad Bat Khefer",
+"he": "חב\"ד בת חפר",
+"city": "Bat Khefer",
+"country": "ISR",
+"type": "Chabad House",
+"listed": "2009-05-05",
+"site": null,
+"ppl": [
+"Yosef Karasik",
+"Sara Karasik"
+],
+"fbsite": []
+},
+{
+"id": "1187070",
+"conf": "fallback",
+"name": "Chabad of Yits'har",
+"he": "חבד יצהר",
+"city": "Yits'har",
+"country": "ISR",
+"type": "Chabad House",
+"listed": "2010-04-19",
+"site": null,
+"ppl": [
+"Eliezer Eitan",
+"Yiskah Eitan",
+"Shneor Eytan"
+],
+"fbsite": []
+},
+{
+"id": "1195621",
+"conf": "fallback",
+"name": "Gan Israel 7-15",
+"he": null,
+"city": "Paris",
+"country": "FRA",
+"type": "Day Camp",
+"listed": "2010-04-28",
+"site": "GanIsrael715.com",
+"ppl": [],
+"fbsite": []
+},
+{
+"id": "1332991",
+"conf": "fallback",
+"name": "Beth 'Habad Nîmes",
+"he": null,
+"city": "Nîmes",
+"country": "FRA",
+"type": "Chabad House",
+"listed": "2010-10-21",
+"site": null,
+"ppl": [
+"Levy Yitshak Bitton",
+"Dvora Bitton"
+],
+"fbsite": []
+},
+{
+"id": "1455634",
+"conf": "fallback",
+"name": "Beth Loubavitch St Geneviève des Bois",
+"he": "Synagogue ACIGE",
+"city": "Ste Geneviève des Bois",
+"country": "FRA",
+"type": "Synagogue",
+"listed": "2011-03-04",
+"site": null,
+"ppl": [
+"Chmouel Masliah",
+"Nehama Dina Masliah"
+],
+"fbsite": []
+},
+{
+"id": "1529844",
+"conf": "fallback",
+"name": "The Gurewicz Early Learning Centre",
+"he": null,
+"city": "East St. Kilda",
+"country": "AUS",
+"type": "Preschool",
+"listed": "2011-05-24",
+"site": "www.ybr.vic.edu.au/campuses/gurewicz-early-learning-centre",
+"ppl": [],
+"fbsite": [
+"https://www.facebook.com/bethrivkahladiescollege/",
+"https://www.facebook.com/yeshivahcollegemelbourne/"
+]
+},
+{
+"id": "1610326",
+"conf": "fallback",
+"name": "Friendship Circle",
+"he": null,
+"city": "Marseille",
+"country": "FRA",
+"type": "Friendship Circle",
+"listed": "2011-09-11",
+"site": "beyahadmp.fr",
+"ppl": [],
+"fbsite": []
+},
+{
+"id": "1618643",
+"conf": "fallback",
+"name": "Yeshiva Gedolah",
+"he": null,
+"city": "Kinshasa",
+"country": "COD",
+"type": "Yeshivah Gedolah",
+"listed": "2011-09-19",
+"site": "www.JewishAfrica.com",
+"ppl": [],
+"fbsite": []
+},
+{
+"id": "2013293",
+"conf": "fallback",
+"name": "Chabad Neve Ilan",
+"he": "בית חב\"ד נווה אילן",
+"city": "Neve Ilan",
+"country": "ISR",
+"type": "Chabad House",
+"listed": "2012-10-23",
+"site": null,
+"ppl": [
+"Chaim Freedland",
+"Brochah Freedland"
+],
+"fbsite": []
+},
+{
+"id": "2659350",
+"conf": "fallback",
+"name": "Chabad of Krefeld",
+"he": null,
+"city": "Krefeld",
+"country": "DEU",
+"type": "Adult Education",
+"listed": "2014-08-21",
+"site": null,
+"ppl": [
+"Yitzchak Mendel Wagner",
+"Rachel Neshama Wagner"
+],
+"fbsite": []
+},
+{
+"id": "2679376",
+"conf": "fallback",
+"name": "Torat Menachem Tel Zion",
+"he": "תורת מנחם תל ציון",
+"city": "Kochav Yaakov",
+"country": "ISR",
+"type": "Jewish Community Center",
+"listed": "2014-08-22",
+"site": null,
+"ppl": [
+"Yeshayahu Alperowitz",
+"Devorah Alperowitz"
+],
+"fbsite": []
+},
+{
+"id": "2745138",
+"conf": "fallback",
+"name": "Chabad Youth Center",
+"he": "חב\"ד לנוער",
+"city": "Kiryat Bialik",
+"country": "ISR",
+"type": null,
+"listed": "2014-11-06",
+"site": null,
+"ppl": [
+"Yosef Yitzchak Goldstein",
+"Mushka Goldstein"
+],
+"fbsite": []
+},
+{
+"id": "2977142",
+"conf": "fallback",
+"name": "Magasin Épicerie Cacher à Fréjus",
+"he": null,
+"city": "Fréjus",
+"country": "FRA",
+"type": "Kosher Store",
+"listed": "2015-09-03",
+"site": null,
+"ppl": [],
+"fbsite": []
+},
+{
+"id": "3103889",
+"conf": "fallback",
+"name": "Beth Habad Marseille 5eme",
+"he": null,
+"city": "Marseille",
+"country": "FRA",
+"type": "Campus Chabad House",
+"listed": "2016-01-11",
+"site": "https://kehila.io/habadmarseille5/",
+"ppl": [
+"Tzemach Gansburg",
+"Rivkah Gansburg"
+],
+"fbsite": []
+},
+{
+"id": "3231571",
+"conf": "fallback",
+"name": "Chabad at Odessa University",
+"he": null,
+"city": "Odessa",
+"country": "UKR",
+"type": "Campus Chabad House",
+"listed": "2016-03-29",
+"site": "www.chabad.odessa.ua",
+"ppl": [],
+"fbsite": []
+},
+{
+"id": "3329666",
+"conf": "fallback",
+"name": "Kollel Torat Menachem",
+"he": null,
+"city": "Yerres",
+"country": "FRA",
+"type": "Kollel",
+"listed": "2016-05-24",
+"site": null,
+"ppl": [
+"Yaacov Zerbib",
+"Yitzchak Nizard"
+],
+"fbsite": []
+},
+{
+"id": "3400035",
+"conf": "fallback",
+"name": "Student Programming",
+"he": "תוכניות לסטונדטים",
+"city": "Haifa",
+"country": "ISR",
+"type": "Campus Chabad House",
+"listed": "2016-08-24",
+"site": null,
+"ppl": [
+"Aaron Leaf",
+"Devora Leah Leaf"
+],
+"fbsite": []
+},
+{
+"id": "3650965",
+"conf": "fallback",
+"name": "Beis Chaya Mushka",
+"he": null,
+"city": "Salford",
+"country": "GBR",
+"type": "Jewish Community Center",
+"listed": "2017-05-29",
+"site": null,
+"ppl": [],
+"fbsite": []
+},
+{
+"id": "3818845",
+"conf": "fallback",
+"name": "Chabad Rechasim",
+"he": "חב\"ד רכסים",
+"city": "Rechasim",
+"country": "ISR",
+"type": null,
+"listed": "2017-10-18",
+"site": null,
+"ppl": [
+"Moshe Menachem Mendel Pevzner",
+"Shaindel Pevzner"
+],
+"fbsite": []
+},
+{
+"id": "3905610",
+"conf": "fallback",
+"name": "Chabad Tzufim",
+"he": "בית חבד צופים",
+"city": "Tzufim",
+"country": "ISR",
+"type": null,
+"listed": "2018-01-18",
+"site": null,
+"ppl": [
+"Shai Perez",
+"Sivan Perez"
+],
+"fbsite": []
+},
+{
+"id": "4223831",
+"conf": "fallback",
+"name": "Chabad Peduel",
+"he": "חב\"ד פדואל",
+"city": "Peduel",
+"country": "ISR",
+"type": null,
+"listed": "2019-01-06",
+"site": null,
+"ppl": [
+"Eliasaf Hipert",
+"Shani Hipert"
+],
+"fbsite": []
+},
+{
+"id": "4238198",
+"conf": "fallback",
+"name": "Chabad of Olesh - Be'erotayim",
+"he": "בית חב\"ד עולש-בארותיים",
+"city": "Olesh",
+"country": "ISR",
+"type": null,
+"listed": "2018-12-27",
+"site": null,
+"ppl": [
+"Shiran Davidovich",
+"Rotem Davidovich"
+],
+"fbsite": []
+},
+{
+"id": "4249078",
+"conf": "fallback",
+"name": "Gan Menahem Levallois",
+"he": null,
+"city": "Levallois-Perret",
+"country": "FRA",
+"type": "Preschool",
+"listed": "2019-01-20",
+"site": null,
+"ppl": [
+"Chaya Mouchka Cohen"
+],
+"fbsite": []
+},
+{
+"id": "4410802",
+"conf": "fallback",
+"name": "Beth Habad Marseille 10eme",
+"he": null,
+"city": "Marseille",
+"country": "FRA",
+"type": "Chabad House",
+"listed": "2019-11-08",
+"site": null,
+"ppl": [
+"Yoseph Attal",
+"Orly Attal"
+],
+"fbsite": []
+},
+{
+"id": "4444777",
+"conf": "fallback",
+"name": "Beit Haknesset Bais Menachem",
+"he": "בית כנסת \"בית מנחם\"",
+"city": "Beit Shemesh",
+"country": "ISR",
+"type": "Synagogue",
+"listed": "2019-07-26",
+"site": null,
+"ppl": [],
+"fbsite": []
+},
+{
+"id": "4544562",
+"conf": "fallback",
+"name": "Crèche Haya Neve Tsedek",
+"he": null,
+"city": "Tel Aviv",
+"country": "ISR",
+"type": "Day School",
+"listed": "2020-01-23",
+"site": "https://m.facebook.com/maonhayahabadnevetsedek/?ref=bookmarks",
+"ppl": [],
+"fbsite": [
+"https://m.facebook.com/maonhayahabadnevetsedek/?ref=bookmarks"
+]
+},
+{
+"id": "4547983",
+"conf": "fallback",
+"name": "Chabad Chagor",
+"he": "חב\"ד חגור",
+"city": "Chagor",
+"country": "ISR",
+"type": null,
+"listed": "2019-11-11",
+"site": null,
+"ppl": [
+"Menahem Mendel Velner",
+"Chaya Mushka Velner"
+],
+"fbsite": []
+},
+{
+"id": "4551757",
+"conf": "fallback",
+"name": "Beth Habad Marseille 11eme",
+"he": null,
+"city": "Marseille",
+"country": "FRA",
+"type": "Chabad House",
+"listed": "2019-11-14",
+"site": null,
+"ppl": [
+"Shneor Zalman Meir Bueno",
+"Lysa Azizza Bueno"
+],
+"fbsite": []
+},
+{
+"id": "4576537",
+"conf": "fallback",
+"name": "Chabad B'Aliya",
+"he": "בית חב\"ד בעליה",
+"city": "Ashdod",
+"country": "ISR",
+"type": null,
+"listed": "2020-01-28",
+"site": null,
+"ppl": [
+"Simcha Koljakov",
+"Alizah Koljakov"
+],
+"fbsite": []
+},
+{
+"id": "4646899",
+"conf": "fallback",
+"name": "Synagoge Potsdam",
+"he": null,
+"city": "Potsdam",
+"country": "DEU",
+"type": "Synagogue",
+"listed": "2020-10-21",
+"site": null,
+"ppl": [],
+"fbsite": []
+},
+{
+"id": "4647833",
+"conf": "fallback",
+"name": "Rehabilitation Center for former Inmates",
+"he": null,
+"city": "Dnepr",
+"country": "UKR",
+"type": "Synagogue",
+"listed": "2020-02-28",
+"site": null,
+"ppl": [],
+"fbsite": []
+},
+{
+"id": "4923516",
+"conf": "fallback",
+"name": "Ohaley Chinuch",
+"he": null,
+"city": "Panama City",
+"country": "PAN",
+"type": "Cheder",
+"listed": "2020-11-10",
+"site": "www.Ohaleyjinuj.org",
+"ppl": [
+"Yosef Yitzchak Shaingarten",
+"Rivka Shaingarten",
+"Menachem Mendel Chein"
+],
+"fbsite": []
+},
+{
+"id": "5276964",
+"conf": "fallback",
+"name": "Chabad Nir Israel",
+"he": "בית חב\"ד סניף ניר ישראל",
+"city": "Nir Israel",
+"country": "ISR",
+"type": null,
+"listed": "2021-10-23",
+"site": null,
+"ppl": [
+"Nadav Nissim Cohen",
+"Orly Cohen"
+],
+"fbsite": []
+},
+{
+"id": "5482391",
+"conf": "open",
+"name": "Melbourne Hebrew Congragation",
+"he": null,
+"city": "South Yarra",
+"country": "AUS",
+"type": "Synagogue",
+"listed": "2022-07-19",
+"site": null,
+"ppl": [],
+"fbsite": []
+},
+{
+"id": "5584690",
+"conf": "fallback",
+"name": "Chabad Kidron",
+"he": "בית חב\"ד קדרון",
+"city": "Kidron",
+"country": "ISR",
+"type": null,
+"listed": "2022-08-11",
+"site": null,
+"ppl": [
+"Yoram Nivon",
+"Merav Shara Nivon"
+],
+"fbsite": []
+},
+{
+"id": "5602737",
+"conf": "fallback",
+"name": "Chabad Achisamach",
+"he": "בית חבד אחיסמך",
+"city": "Achisamach",
+"country": "ISR",
+"type": null,
+"listed": "2022-10-24",
+"site": null,
+"ppl": [
+"Yosef Yitzchak Chemo",
+"Chaya Mushka Chemo"
+],
+"fbsite": []
+},
+{
+"id": "5683401",
+"conf": "fallback",
+"name": "Chabad of Northland",
+"he": null,
+"city": "Wellington",
+"country": "NZL",
+"type": null,
+"listed": "2022-11-07",
+"site": null,
+"ppl": [],
+"fbsite": []
+},
+{
+"id": "5692670",
+"conf": "fallback",
+"name": "CTeen of Greater Manchester",
+"he": null,
+"city": "Manchester",
+"country": "GBR",
+"type": "Chabad House",
+"listed": "2022-11-07",
+"site": "fb.com/cteenmanchester",
+"ppl": [
+"Sholom Cohen",
+"Mushky Cohen"
+],
+"fbsite": [
+"https://www.facebook.com/about/",
+"https://www.facebook.com/ad_campaign/landing.php?placement=pflo",
+"https://www.facebook.com/careers/?ref=pf",
+"https://www.facebook.com/lite/",
+"https://www.facebook.com/login",
+"https://www.facebook.com/login/",
+"https://www.facebook.com/pages/create/?ref_type=site_footer",
+"https://www.facebook.com/policies/cookies/",
+"https://www.facebook.com/policies?ref=pf",
+"https://www.facebook.com/privacy/center/?entry_point=facebook_page_footer",
+"https://www.facebook.com/privacy/policies/health/?entry_point=facebook_page_footer",
+"https://www.facebook.com/recover/initiate/?privacy_mutation_token=eyJ0eXBlIjo1LCJjcmVhdGlvbl90aW1lIjoxNzk2OTAyOTc4fQ%3D%3D"
+]
+},
+{
+"id": "5693038",
+"conf": "fallback",
+"name": "Beit Hakneset Chabad",
+"he": null,
+"city": "MIgdal Haemek",
+"country": "ISR",
+"type": null,
+"listed": "2022-11-06",
+"site": null,
+"ppl": [
+"Yisroel Yosef Hendel"
+],
+"fbsite": []
+},
+{
+"id": "5715255",
+"conf": "fallback",
+"name": "Beth Habad Marseille 1-2eme",
+"he": "בית חב\"ד רובע 1-2",
+"city": "Marseille",
+"country": "FRA",
+"type": null,
+"listed": "2023-01-05",
+"site": null,
+"ppl": [
+"Levy Yitschak Bitoun",
+"Mazal Bitoun"
+],
+"fbsite": []
+},
+{
+"id": "5715869",
+"conf": "fallback",
+"name": "Chabad of Holon Youth",
+"he": null,
+"city": "Holon",
+"country": "ISR",
+"type": null,
+"listed": "2022-11-28",
+"site": null,
+"ppl": [
+"Mendy Malka",
+"Sara Malka"
+],
+"fbsite": []
+},
+{
+"id": "5735338",
+"conf": "fallback",
+"name": "Chabad for Russian Speakers in Ramat Gan",
+"he": "חב\"ד לדוברי רוסית ברמת גן - עולים ברמה",
+"city": "Ramat Gan",
+"country": "ISR",
+"type": null,
+"listed": "2023-01-05",
+"site": null,
+"ppl": [
+"Zeev Wolf Krichevsky"
+],
+"fbsite": []
+},
+{
+"id": "5754205",
+"conf": "fallback",
+"name": "Beit Chabad Menucha",
+"he": "בית חב״ד מנ״ס",
+"city": "Menucha",
+"country": "ISR",
+"type": null,
+"listed": "2023-01-12",
+"site": null,
+"ppl": [
+"Chana Moller"
+],
+"fbsite": []
+},
+{
+"id": "5763896",
+"conf": "fallback",
+"name": "Beit Chabad Ofra",
+"he": "בית חבד עפרה",
+"city": "Ofra",
+"country": "ISR",
+"type": null,
+"listed": "2023-01-12",
+"site": null,
+"ppl": [
+"Yechiel Shamilov"
+],
+"fbsite": []
+},
+{
+"id": "5763992",
+"conf": "fallback",
+"name": "Hamakom Chabad Center",
+"he": null,
+"city": "Milano",
+"country": "ITA",
+"type": null,
+"listed": "2023-01-05",
+"site": null,
+"ppl": [
+"Levi Yitzchok Hazan"
+],
+"fbsite": []
+},
+{
+"id": "6063182",
+"conf": "fallback",
+"name": "Chabad Adora",
+"he": null,
+"city": "Adora",
+"country": "ISR",
+"type": null,
+"listed": "2023-09-05",
+"site": null,
+"ppl": [
+"Dovid Goldberg",
+"Rivka Goldberg"
+],
+"fbsite": []
+},
+{
+"id": "6157882",
+"conf": "fallback",
+"name": "Preschool of the Arts",
+"he": null,
+"city": "Carolina",
+"country": "PRI",
+"type": "Preschool",
+"listed": "2023-11-16",
+"site": "www.POTALLE.com",
+"ppl": [],
+"fbsite": []
+},
+{
+"id": "6256137",
+"conf": "fallback",
+"name": "Merkaz Chabad Ledobrei Sfaradit",
+"he": null,
+"city": "Haifa",
+"country": "ISR",
+"type": null,
+"listed": "2024-11-12",
+"site": "JabadArgento.com",
+"ppl": [
+"Eli Levy"
+],
+"fbsite": []
+},
+{
+"id": "6293045",
+"conf": "fallback",
+"name": "Beit Chabad Megiddo",
+"he": "בית חב\"ד אזורי - מגידו",
+"city": "Ein HaEmek",
+"country": "ISR",
+"type": null,
+"listed": "2024-03-21",
+"site": null,
+"ppl": [
+"Yechezkel Gvirtz",
+"Racheli Gvirtz"
+],
+"fbsite": []
+},
+{
+"id": "6326171",
+"conf": "fallback",
+"name": "Beit Chabad Sha'ar Ha'aliya Haifa",
+"he": null,
+"city": "Haifa",
+"country": "ISR",
+"type": null,
+"listed": "2024-02-21",
+"site": null,
+"ppl": [
+"Levi Ehrenstein",
+"Rivki Ehrenstein"
+],
+"fbsite": []
+},
+{
+"id": "6326183",
+"conf": "fallback",
+"name": "Chabad of Berchem",
+"he": null,
+"city": "Berchem",
+"country": "BEL",
+"type": null,
+"listed": "2024-02-21",
+"site": null,
+"ppl": [
+"Yossi Slavaticki",
+"Mashie Slavaticki"
+],
+"fbsite": []
+},
+{
+"id": "6342563",
+"conf": "open",
+"name": "Chabad of Bosques",
+"he": null,
+"city": "Estado de Mexico",
+"country": "MEX",
+"type": null,
+"listed": "2024-02-28",
+"site": null,
+"ppl": [
+"Yosef Y Mayzlesh",
+"Tova Mayzlesh",
+"Sholom Dov Ber Mayzlesh"
+],
+"fbsite": []
+},
+{
+"id": "6435791",
+"conf": "fallback",
+"name": "Beit Chabad Shchunat BiTsotva",
+"he": "בית חב\"ד שכונת בצוותא, חריש",
+"city": "Charish",
+"country": "ISR",
+"type": null,
+"listed": "2024-05-28",
+"site": null,
+"ppl": [
+"Menachem Mendel Shechter",
+"Chaya Mushka Shechter"
+],
+"fbsite": []
+},
+{
+"id": "6519995",
+"conf": "fallback",
+"name": "Chabad Como",
+"he": null,
+"city": "Como",
+"country": "ITA",
+"type": "Chabad House",
+"listed": "2024-07-17",
+"site": null,
+"ppl": [
+"Yosef Yitzchak Labi",
+"Channa Labi"
+],
+"fbsite": []
+},
+{
+"id": "6597960",
+"conf": "fallback",
+"name": "Haosen Center",
+"he": "מרכז חוסן",
+"city": "Haifa",
+"country": "ISR",
+"type": "Social Services",
+"listed": "2024-12-17",
+"site": null,
+"ppl": [],
+"fbsite": []
+},
+{
+"id": "6607537",
+"conf": "fallback",
+"name": "CKids Budapest",
+"he": null,
+"city": "Budapest",
+"country": "HUN",
+"type": null,
+"listed": "2024-10-30",
+"site": "www.ckids.hu",
+"ppl": [
+"Levi Greenberg",
+"Chaya Greenberg"
+],
+"fbsite": []
+},
+{
+"id": "6624425",
+"conf": "fallback",
+"name": "Gan Haya Mouchka",
+"he": null,
+"city": "Strasbourg",
+"country": "FRA",
+"type": "Day School",
+"listed": "2024-12-12",
+"site": null,
+"ppl": [],
+"fbsite": []
+},
+{
+"id": "6640938",
+"conf": "fallback",
+"name": "Chabad of Baka Welcome Center / Judaica",
+"he": "בית חב\"ד בקעה - יודאיקה",
+"city": "Jerusalem",
+"country": "ISR",
+"type": null,
+"listed": "2024-12-17",
+"site": null,
+"ppl": [],
+"fbsite": []
+},
+{
+"id": "6655643",
+"conf": "fallback",
+"name": "Jeunesse Hadera",
+"he": null,
+"city": "Hadera",
+"country": "ISR",
+"type": null,
+"listed": "2024-11-26",
+"site": null,
+"ppl": [
+"Menahem Mendel Ouanounou",
+"Menucha Ouanounou"
+],
+"fbsite": []
+},
+{
+"id": "6655692",
+"conf": "fallback",
+"name": "Chabad Givat Ye'arim",
+"he": "בית חב״ד גבעת יערים",
+"city": "Giv'at Ye'arim",
+"country": "ISR",
+"type": null,
+"listed": "2024-11-14",
+"site": null,
+"ppl": [
+"Menahem Mendel Slonim",
+"Menucha Rachel Slonim"
+],
+"fbsite": []
+},
+{
+"id": "6658677",
+"conf": "fallback",
+"name": "Chabad Kochav HaTzafon",
+"he": "בית חב\"ד שכונת כוכב הצפון",
+"city": "Be'er Yaakov",
+"country": "ISR",
+"type": null,
+"listed": "2024-11-26",
+"site": null,
+"ppl": [
+"Leib Shtrasberg",
+"Yehudit Shtrasberg"
+],
+"fbsite": []
+},
+{
+"id": "6659014",
+"conf": "fallback",
+"name": "JIM",
+"he": null,
+"city": "Milan",
+"country": "ITA",
+"type": null,
+"listed": "2024-11-14",
+"site": "www.Jimtv.it",
+"ppl": [
+"Michael Nazrolai"
+],
+"fbsite": [
+"https://www.facebook.com/michi.nazrolai",
+"https://www.facebook.com/michi.nazrolai/"
+]
+},
+{
+"id": "6660250",
+"conf": "fallback",
+"name": "Chabad on Campus - Netanya Academic College",
+"he": null,
+"city": "Netanya",
+"country": "ISR",
+"type": null,
+"listed": "2024-11-26",
+"site": null,
+"ppl": [
+"Shneur Simcha Landa",
+"Moussia Landa"
+],
+"fbsite": []
+},
+{
+"id": "6667829",
+"conf": "fallback",
+"name": "Chabad na Casa",
+"he": null,
+"city": "São Paulo",
+"country": "BRA",
+"type": null,
+"listed": "2024-12-09",
+"site": null,
+"ppl": [
+"Sholom Dovber Schildkraut",
+"Mussi Schildkraut"
+],
+"fbsite": []
+},
+{
+"id": "6675653",
+"conf": "fallback",
+"name": "Chabad on Campus",
+"he": null,
+"city": "Tel Aviv",
+"country": "ISR",
+"type": null,
+"listed": "2024-12-09",
+"site": null,
+"ppl": [
+"Shmuel Kaplan",
+"Batya Kaplan"
+],
+"fbsite": []
+},
+{
+"id": "6707299",
+"conf": "fallback",
+"name": "JYP Amsterdam",
+"he": "Jewish Young Professionals - Amsterdam",
+"city": "Amsterdam",
+"country": "NLD",
+"type": "Young Professionals",
+"listed": "2024-12-17",
+"site": null,
+"ppl": [
+"Menachem Evers"
+],
+"fbsite": []
+},
+{
+"id": "6753815",
+"conf": "fallback",
+"name": "Ma'ayonei Hayeshuoh",
+"he": null,
+"city": "Gateshead",
+"country": "GBR",
+"type": null,
+"listed": "2025-02-10",
+"site": null,
+"ppl": [
+"Moshe Gurary",
+"Rivkah Gurary"
+],
+"fbsite": []
+},
+{
+"id": "6755051",
+"conf": "fallback",
+"name": "Pardess Chana 12",
+"he": "Pardess Hanna 12",
+"city": "Paris",
+"country": "FRA",
+"type": "Preschool",
+"listed": "2025-01-30",
+"site": null,
+"ppl": [],
+"fbsite": []
+},
+{
+"id": "6755492",
+"conf": "fallback",
+"name": "Beit Chabad Kiryat Haprachim",
+"he": null,
+"city": "Ra'anana",
+"country": "ISR",
+"type": null,
+"listed": "2025-02-04",
+"site": null,
+"ppl": [
+"David Aba Zalmanov",
+"Sima Chasia Zalmanov"
+],
+"fbsite": []
+},
+{
+"id": "6776293",
+"conf": "fallback",
+"name": "Chabad of Wellington",
+"he": null,
+"city": "Wellington",
+"country": "NZL",
+"type": null,
+"listed": "2025-02-13",
+"site": null,
+"ppl": [
+"Yitzchok Elchanan Kuperman",
+"Henny Kuperman"
+],
+"fbsite": []
+},
+{
+"id": "6788182",
+"conf": "fallback",
+"name": "Chabad Bar Giyora",
+"he": "בית חב\"ד בר גיורא",
+"city": "Bar Giyora",
+"country": "ISR",
+"type": null,
+"listed": "2025-02-19",
+"site": null,
+"ppl": [
+"Oriel Shlomo Perel",
+"Tsiporah Joelle Perel"
+],
+"fbsite": []
+},
+{
+"id": "6790727",
+"conf": "fallback",
+"name": "Chabad Amirim",
+"he": "בית חב''ד אמירים",
+"city": "Amirim",
+"country": "ISR",
+"type": null,
+"listed": "2025-02-19",
+"site": null,
+"ppl": [
+"Noham Enav",
+"Karni Enav"
+],
+"fbsite": []
+},
+{
+"id": "6963272",
+"conf": "fallback",
+"name": "Beit Chabad Central Milan",
+"he": null,
+"city": "Milano",
+"country": "ITA",
+"type": null,
+"listed": "2025-08-14",
+"site": "www.beitchabadcentralmilan.com/en/",
+"ppl": [
+"Joel Bassali",
+"Sheina Bassali"
+],
+"fbsite": []
+},
+{
+"id": "6965349",
+"conf": "fallback",
+"name": "A.H.M Amis Habad",
+"he": null,
+"city": "Nice",
+"country": "FRA",
+"type": "Social Services",
+"listed": "2026-03-18",
+"site": "AmisHabad.org",
+"ppl": [
+"Dovid Lewin"
+],
+"fbsite": []
+},
+{
+"id": "7008948",
+"conf": "fallback",
+"name": "Ecole Pardess Hannah",
+"he": null,
+"city": "Montrouge",
+"country": "FRA",
+"type": "Elementary/ Primary School - Boys",
+"listed": "2025-09-01",
+"site": "www.loubavitch92sud.kehila.io/fr",
+"ppl": [
+"Hava Mimoun",
+"Tsion Mimoun"
+],
+"fbsite": []
+},
+{
+"id": "7041399",
+"conf": "fallback",
+"name": "Chassidus Club",
+"he": null,
+"city": "Moscow",
+"country": "RUS",
+"type": null,
+"listed": "2025-10-27",
+"site": null,
+"ppl": [
+"Yehuda Davydov",
+"Chaya Tamar Davydov"
+],
+"fbsite": []
+},
+{
+"id": "7069549",
+"conf": "fallback",
+"name": "Chabad of Nili",
+"he": "בית חב\"ד נילי",
+"city": "Nili",
+"country": "ISR",
+"type": null,
+"listed": "2025-10-27",
+"site": null,
+"ppl": [
+"Levi Yitzchok Levitin",
+"Nechama Liba Levitin"
+],
+"fbsite": []
+},
+{
+"id": "7083097",
+"conf": "fallback",
+"name": "Chabad of Nofim, Modi'in",
+"he": "בית חב\"ד נופים מודיעין",
+"city": "Modi'in",
+"country": "ISR",
+"type": null,
+"listed": "2025-11-06",
+"site": null,
+"ppl": [
+"Zevi Rabinowitz"
+],
+"fbsite": []
+},
+{
+"id": "7105387",
+"conf": "fallback",
+"name": "Chabad of Klil",
+"he": "בית חבד כליל",
+"city": "Klil",
+"country": "ISR",
+"type": null,
+"listed": "2025-11-10",
+"site": null,
+"ppl": [
+"Yohai Dehan"
+],
+"fbsite": []
+},
+{
+"id": "7106934",
+"conf": "fallback",
+"name": "Beit Chabad of Industrial Zone, Bnei Brak",
+"he": "בית חב\"ד אזור התעשייה בני ברק",
+"city": "Bnei Brak",
+"country": "ISR",
+"type": "Chabad House",
+"listed": "2025-11-10",
+"site": null,
+"ppl": [
+"Burech Prizant"
+],
+"fbsite": []
+},
+{
+"id": "7159103",
+"conf": "fallback",
+"name": "Chabad Yad Binyomin",
+"he": "בית חב\"ד יד בנימין",
+"city": "Yad Binyamin",
+"country": "ISR",
+"type": null,
+"listed": "2025-12-24",
+"site": null,
+"ppl": [
+"Yakov Nagar"
+],
+"fbsite": []
+},
+{
+"id": "7165494",
+"conf": "fallback",
+"name": "Chabad of Kfar Ezion",
+"he": "בית חב\"ד קיבוץ כפר עציון",
+"city": "Kfar Ezion",
+"country": "ISR",
+"type": null,
+"listed": "2026-01-07",
+"site": null,
+"ppl": [
+"Nosson Avrohom Isroel",
+"Ayelet Isroel"
+],
+"fbsite": []
+},
+{
+"id": "7205446",
+"conf": "fallback",
+"name": "Chabad Of Queens Park",
+"he": null,
+"city": "Waverly",
+"country": "AUS",
+"type": null,
+"listed": "2026-04-13",
+"site": null,
+"ppl": [
+"Mendel Treitel"
+],
+"fbsite": []
+},
+{
+"id": "7214805",
+"conf": "fallback",
+"name": "Chabad Hamerkaz",
+"he": null,
+"city": "Roma",
+"country": "ITA",
+"type": null,
+"listed": "2026-02-02",
+"site": "www.chabadhamerkazrome.com",
+"ppl": [
+"Meir Shaikevitz"
+],
+"fbsite": []
+},
+{
+"id": "7224714",
+"conf": "fallback",
+"name": "Beth Sarah",
+"he": "Beth Sarah",
+"city": "Antibes",
+"country": "FRA",
+"type": "High School - Girls",
+"listed": "2026-03-18",
+"site": null,
+"ppl": [
+"Chana Sebag"
+],
+"fbsite": []
+},
+{
+"id": "7238434",
+"conf": "fallback",
+"name": "Center for Jewish Students",
+"he": null,
+"city": "Budapest",
+"country": "HUN",
+"type": null,
+"listed": "2026-04-13",
+"site": null,
+"ppl": [
+"Yakov Blesofsky",
+"Mushky Blesofsky"
+],
+"fbsite": []
+},
+{
+"id": "7244710",
+"conf": "fallback",
+"name": "Chabad of Avnei Hefetz",
+"he": "בית חב\"ד אבני חפץ",
+"city": "Avnei Hefetz",
+"country": "ISR",
+"type": null,
+"listed": "2026-04-30",
+"site": null,
+"ppl": [
+"Yair Icar"
+],
+"fbsite": []
+},
+{
+"id": "7276890",
+"conf": "fallback",
+"name": "Connection Academia",
+"he": null,
+"city": "Sao Paulo",
+"country": "BRA",
+"type": null,
+"listed": "2026-04-13",
+"site": "www.connectionacademy.com.br",
+"ppl": [
+"Shamai Ende",
+"Zalman Tzfasman"
+],
+"fbsite": []
+},
+{
+"id": "7277114",
+"conf": "fallback",
+"name": "Chabad of Netivot - Maarev HaChodesh",
+"he": "בית חב״ד נתיבות - מערב החדש",
+"city": "Netivot",
+"country": "ISR",
+"type": null,
+"listed": "2026-04-30",
+"site": null,
+"ppl": [
+"Menachem Yidgar"
+],
+"fbsite": []
+},
+{
+"id": "7304954",
+"conf": "fallback",
+"name": "Chabad Har Nof",
+"he": "בית חב''ד הר נוף",
+"city": "Jerusalem",
+"country": "ISR",
+"type": null,
+"listed": "2026-05-14",
+"site": null,
+"ppl": [
+"Moshe Aharon Goldshmid"
+],
+"fbsite": []
+},
+{
+"id": "7322790",
+"conf": "fallback",
+"name": "Chabad of Akko Shichun",
+"he": "בית חב״ד עכו שיכון",
+"city": "Akko",
+"country": "ISR",
+"type": null,
+"listed": "2026-05-26",
+"site": null,
+"ppl": [
+"Natan Oirechman"
+],
+"fbsite": []
+},
+{
+"id": "7388818",
+"conf": "fallback",
+"name": "Habad Loubavitch Menton",
+"he": null,
+"city": "Menton",
+"country": "FRA",
+"type": "Synagogue",
+"listed": "2026-07-09",
+"site": null,
+"ppl": [
+"Shalom Dovber Betito",
+"Esther Betito"
+],
+"fbsite": []
+},
+{
+"id": "7392497",
+"conf": "fallback",
+"name": "Mitzva Tank Brasil",
+"he": null,
+"city": "Sao Paulo",
+"country": "BRA",
+"type": null,
+"listed": "2026-07-09",
+"site": "www.mitzvatankbrasil.org",
+"ppl": [
+"Yeshayahu Begun"
+],
+"fbsite": [
+"https://www.facebook.com/people/Mitzva-Tank-Brasil/100080048947592/"
+]
+},
+{
+"id": "7402608",
+"conf": "fallback",
+"name": "Chabad of El'azar",
+"he": "בית חב\"ד אלעזר",
+"city": "El'azar",
+"country": "ISR",
+"type": null,
+"listed": "2026-06-17",
+"site": null,
+"ppl": [
+"Yitzchok Gelman"
+],
+"fbsite": []
+},
+{
+"id": "7423203",
+"conf": "fallback",
+"name": "CTEEN Cancun",
+"he": null,
+"city": "Cancun",
+"country": "MEX",
+"type": null,
+"listed": "2026-08-19",
+"site": "www.jewishcancun.com",
+"ppl": [
+"Mendel Druk"
+],
+"fbsite": []
+},
+{
+"id": "7439653",
+"conf": "fallback",
+"name": "CTeen",
+"he": null,
+"city": "Birmingham",
+"country": "GBR",
+"type": "Synagogue",
+"listed": "2026-08-12",
+"site": null,
+"ppl": [],
+"fbsite": []
+},
+{
+"id": "7464475",
+"conf": "fallback",
+"name": "Association Loubavitch l'Union",
+"he": null,
+"city": "L'Union",
+"country": "FRA",
+"type": null,
+"listed": "2026-09-10",
+"site": null,
+"ppl": [
+"Moshe Gurary"
+],
+"fbsite": []
+},
+{
+"id": "7501580",
+"conf": "fallback",
+"name": "Chabad on Campus Nicosia",
+"he": null,
+"city": "Nicosia",
+"country": "CYP",
+"type": null,
+"listed": "2026-09-16",
+"site": null,
+"ppl": [
+"Chalom Benmoussa"
+],
+"fbsite": []
+},
+{
+"id": "7503218",
+"conf": "fallback",
+"name": "Chabad of Ramat Navon",
+"he": "בית חב\"ד רמת נבון כרמיאל",
+"city": "Karmiel",
+"country": "ISR",
+"type": null,
+"listed": "2026-09-16",
+"site": null,
+"ppl": [
+"Dovber Friedman"
+],
+"fbsite": []
+},
+{
+"id": "7503721",
+"conf": "fallback",
+"name": "Chabad of Eastern Gan Yavne",
+"he": "חב''ד גן יבנה - שכונות מזרחיות",
+"city": "Gan Yavne",
+"country": "ISR",
+"type": null,
+"listed": "2026-09-16",
+"site": null,
+"ppl": [
+"Mendel Lapidus"
+],
+"fbsite": []
+},
+{
+"id": "7503781",
+"conf": "fallback",
+"name": "Chabad of Nahariya HaYeruka",
+"he": "בית חב\"ד שכונת נהריה הירוקה",
+"city": "Nahariya",
+"country": "ISR",
+"type": null,
+"listed": "2026-09-16",
+"site": null,
+"ppl": [
+"Levi Friedman"
+],
+"fbsite": []
+},
+{
+"id": "7503798",
+"conf": "fallback",
+"name": "Chabad of Neve Rasko",
+"he": "בית חב\"ד שכונת נווה רסקו",
+"city": "Ramat Hasharon",
+"country": "ISR",
+"type": null,
+"listed": "2026-09-16",
+"site": null,
+"ppl": [
+"Aharon Fredman"
+],
+"fbsite": []
+},
+{
+"id": "7506279",
+"conf": "fallback",
+"name": "Chabad Ramat Hanasi - Bat Yam",
+"he": null,
+"city": "Bat Yam",
+"country": "ISR",
+"type": null,
+"listed": "2026-09-10",
+"site": null,
+"ppl": [
+"Yosef Meiri"
+],
+"fbsite": []
+},
+{
+"id": "7523084",
+"conf": "fallback",
+"name": "Chabad of Alon Shvut",
+"he": "בית חב״ד אלון שבות",
+"city": "Alon Shvut",
+"country": "ISR",
+"type": null,
+"listed": "2026-09-23",
+"site": null,
+"ppl": [
+"Yehuda Ifrach"
+],
+"fbsite": []
+},
+{
+"id": "extra-brazil-rio-botafogo",
+"conf": "open",
+"name": "Beit Lubavitch Botafogo",
+"he": null,
+"city": "Rio de Janeiro",
+"country": "BRA",
+"type": null,
+"listed": null,
+"site": "https://www.instagram.com/beitbotafogo/",
+"ppl": [
+"Israel Kaczala"
+],
+"fbsite": []
+},
+{
+"id": "extra-germany-mainz",
+"conf": "open",
+"name": "Chabad Mainz",
+"he": null,
+"city": "Mainz",
+"country": "DEU",
+"type": null,
+"listed": null,
+"site": null,
+"ppl": [
+"Sholom Dovber Ashkenazi"
+],
+"fbsite": []
+},
+{
+"id": "extra-germany-berlin-steglitz",
+"conf": "open",
+"name": "Chabad Steglitz",
+"he": null,
+"city": "Berlin",
+"country": "DEU",
+"type": null,
+"listed": null,
+"site": "https://chabadberlin.de/en/judaism/724/",
+"ppl": [
+"Shmuel Segal"
+],
+"fbsite": [
+"https://www.facebook.com/chabadberlin"
+]
+},
+{
+"id": "extra-netherlands-amstelveen",
+"conf": "open",
+"name": "Chabad House Amstelveen",
+"he": null,
+"city": "Amstelveen",
+"country": "NLD",
+"type": null,
+"listed": null,
+"site": "https://chabadamsterdamcenter.com/en/judaism/1207/",
+"ppl": [
+"Akiva Camissar",
+"Taiby Camissar",
+"Yitzhak Dov Pinkovitch"
+],
+"fbsite": [
+"https://www.facebook.com/ChabadCentralAmsterdam"
+]
+},
+{
+"id": "extra-bulgaria-bansko",
+"conf": "open",
+"name": "Chabad Bansko",
+"he": null,
+"city": "Bansko",
+"country": "BGR",
+"type": null,
+"listed": null,
+"site": "https://www.chabadbulgaria.org/templates/articlecco_cdo/aid/4622042/jewish/-.htm",
+"ppl": [
+"Yosef Salamon"
+],
+"fbsite": []
+},
+{
+"id": "extra-moldova-beltsy",
+"conf": "open",
+"name": "Chabad of Beltsy",
+"he": null,
+"city": "Beltsy",
+"country": "MDA",
+"type": null,
+"listed": null,
+"site": null,
+"ppl": [
+"Mendel Axelrod"
+],
+"fbsite": []
+},
+{
+"id": "extra-bangkok-even-chen",
+"conf": "open",
+"name": "Even Chen Synagogue",
+"he": null,
+"city": "Bangkok",
+"country": "THA",
+"type": null,
+"listed": null,
+"site": "https://www.jewishthailand.com/templates/articlecco_cdo/aid/6436923/jewish/Even-Chen-Synagogue.htm",
+"ppl": [
+"David Hadad"
+],
+"fbsite": []
+},
+{
+"id": "extra-russia-tver",
+"conf": "open",
+"name": "Jewish Community of Tver",
+"he": null,
+"city": "Tver",
+"country": "RUS",
+"type": null,
+"listed": null,
+"site": "https://feor.ru/administrative-units/tver/",
+"ppl": [
+"Yehoshua Rosenzweig"
+],
+"fbsite": []
+},
+{
+"id": "extra-fr-paris-16e-sud",
+"conf": "open",
+"name": "Beth Loubavitch Paris 16e Sud",
+"he": null,
+"city": "Paris",
+"country": "FRA",
+"type": null,
+"listed": null,
+"site": "https://www.loubavitch.fr/etude/delegues",
+"ppl": [
+"Berel Keselman"
+],
+"fbsite": [
+"https://www.facebook.com/loubavitch.fr"
+]
+},
+{
+"id": "extra-fr-maurepas",
+"conf": "open",
+"name": "Beth Loubavitch Maurepas",
+"he": null,
+"city": "Maurepas",
+"country": "FRA",
+"type": null,
+"listed": null,
+"site": "https://www.loubavitch.fr/etude/delegues",
+"ppl": [
+"Levi Sapira"
+],
+"fbsite": [
+"https://www.facebook.com/loubavitch.fr"
+]
+},
+{
+"id": "extra-fr-verrieres",
+"conf": "open",
+"name": "Beth Loubavitch Verrières-le-Buisson",
+"he": null,
+"city": "Verrières-le-Buisson",
+"country": "FRA",
+"type": null,
+"listed": null,
+"site": "https://www.loubavitch.fr/etude/delegues",
+"ppl": [
+"Haim Lubecki"
+],
+"fbsite": [
+"https://www.facebook.com/loubavitch.fr"
+]
+},
+{
+"id": "extra-fr-antony",
+"conf": "open",
+"name": "Beth Loubavitch Antony",
+"he": null,
+"city": "Antony",
+"country": "FRA",
+"type": null,
+"listed": null,
+"site": "https://www.loubavitch.fr/etude/delegues",
+"ppl": [
+"Yoni Bokobza"
+],
+"fbsite": [
+"https://www.facebook.com/loubavitch.fr"
+]
+},
+{
+"id": "extra-fr-chaville",
+"conf": "open",
+"name": "Beth Loubavitch Chaville",
+"he": null,
+"city": "Chaville",
+"country": "FRA",
+"type": null,
+"listed": null,
+"site": "https://www.loubavitch.fr/etude/delegues",
+"ppl": [
+"Levi Yitzchak Benech"
+],
+"fbsite": [
+"https://www.facebook.com/loubavitch.fr"
+]
+},
+{
+"id": "extra-fr-rosny",
+"conf": "open",
+"name": "Beth Loubavitch Rosny-sous-Bois",
+"he": null,
+"city": "Rosny-sous-Bois",
+"country": "FRA",
+"type": null,
+"listed": null,
+"site": "https://www.loubavitch.fr/etude/delegues",
+"ppl": [
+"Raphael Kauffmann"
+],
+"fbsite": [
+"https://www.facebook.com/loubavitch.fr"
+]
+},
+{
+"id": "extra-fr-bondy",
+"conf": "open",
+"name": "Beth Loubavitch Bondy",
+"he": null,
+"city": "Bondy",
+"country": "FRA",
+"type": null,
+"listed": null,
+"site": "https://www.loubavitch.fr/etude/delegues",
+"ppl": [
+"Mordechai Ben Nephtali"
+],
+"fbsite": [
+"https://www.facebook.com/loubavitch.fr"
+]
+},
+{
+"id": "extra-fr-pierrefitte",
+"conf": "open",
+"name": "Beth Loubavitch Pierrefitte",
+"he": null,
+"city": "Pierrefitte-sur-Seine",
+"country": "FRA",
+"type": null,
+"listed": null,
+"site": "https://www.loubavitch.fr/etude/delegues",
+"ppl": [
+"Haim Lumbroso"
+],
+"fbsite": [
+"https://www.facebook.com/loubavitch.fr"
+]
+},
+{
+"id": "extra-fr-creteil-nord",
+"conf": "open",
+"name": "Beth Loubavitch Créteil Nord",
+"he": null,
+"city": "Creteil",
+"country": "FRA",
+"type": null,
+"listed": null,
+"site": "https://www.loubavitch.fr/etude/delegues",
+"ppl": [
+"Mich'l Mellul"
+],
+"fbsite": [
+"https://www.facebook.com/loubavitch.fr"
+]
+},
+{
+"id": "extra-fr-kremlin-bicetre",
+"conf": "open",
+"name": "Beth Loubavitch Le Kremlin-Bicêtre",
+"he": null,
+"city": "Le Kremlin-Bicêtre",
+"country": "FRA",
+"type": null,
+"listed": null,
+"site": "https://www.loubavitch.fr/etude/delegues",
+"ppl": [
+"Israel Lubecki"
+],
+"fbsite": [
+"https://www.facebook.com/loubavitch.fr"
+]
+},
+{
+"id": "extra-fr-longjumeau",
+"conf": "open",
+"name": "Beth Loubavitch Longjumeau",
+"he": null,
+"city": "Longjumeau",
+"country": "FRA",
+"type": null,
+"listed": null,
+"site": "https://www.loubavitch.fr/etude/delegues",
+"ppl": [
+"Yossef Itshak Meir Celnik"
+],
+"fbsite": [
+"https://www.facebook.com/loubavitch.fr"
+]
+},
+{
+"id": "extra-fr-colombes",
+"conf": "open",
+"name": "Beth Loubavitch Colombes",
+"he": null,
+"city": "Colombes",
+"country": "FRA",
+"type": null,
+"listed": null,
+"site": "https://www.loubavitch.fr/etude/delegues",
+"ppl": [
+"Mendel Oiknine"
+],
+"fbsite": [
+"https://www.facebook.com/loubavitch.fr"
+]
+},
+{
+"id": "extra-fr-aulnay",
+"conf": "open",
+"name": "Beth Loubavitch Aulnay-sous-Bois",
+"he": null,
+"city": "Aulnay-sous-Bois",
+"country": "FRA",
+"type": null,
+"listed": null,
+"site": "https://www.loubavitch.fr/etude/delegues",
+"ppl": [
+"Aharon Gabay"
+],
+"fbsite": [
+"https://www.facebook.com/loubavitch.fr"
+]
+},
+{
+"id": "extra-fr-plan-de-cuques",
+"conf": "open",
+"name": "Beth Habad Canton Vert",
+"he": null,
+"city": "Plan-de-Cuques",
+"country": "FRA",
+"type": null,
+"listed": null,
+"site": "https://habad-canton-vert.kehila.io/evenements",
+"ppl": [
+"Tsemach Menachem Nisilevitch",
+"Devora Lea Nisilevitch"
+],
+"fbsite": []
+},
+{
+"id": "extra-fr-reims",
+"conf": "open",
+"name": "Beth 'Habad Reims – Maison des Jeunes",
+"he": null,
+"city": "Reims",
+"country": "FRA",
+"type": null,
+"listed": null,
+"site": "https://www.allodons.fr/habad-loubavitch-reims2026",
+"ppl": [
+"Eitan Abourmad",
+"Guéoula Abourmad"
+],
+"fbsite": []
+},
+{
+"id": "extra-fr-paris-9e-chaptal",
+"conf": "open",
+"name": "Beth Loubavitch Paris 9e Chaptal",
+"he": null,
+"city": "Paris",
+"country": "FRA",
+"type": null,
+"listed": null,
+"site": "https://www.loubavitchfrance.fr/en/city/paris/",
+"ppl": [
+"Shalom Mendel Asseraf"
+],
+"fbsite": []
+},
+{
+"id": "extra-fr-paris-10e-lariboisiere",
+"conf": "open",
+"name": "Beth Loubavitch Université Lariboisière",
+"he": null,
+"city": "Paris",
+"country": "FRA",
+"type": null,
+"listed": null,
+"site": "https://www.loubavitchfrance.fr/en/city/paris/",
+"ppl": [
+"Raphael Lebar"
+],
+"fbsite": []
+},
+{
+"id": "extra-fr-paris-10e-est",
+"conf": "open",
+"name": "Beth Loubavitch Paris 10e Est",
+"he": null,
+"city": "Paris",
+"country": "FRA",
+"type": null,
+"listed": null,
+"site": "https://www.loubavitch.fr/etude/delegues",
+"ppl": [
+"Baruch Sebag"
+],
+"fbsite": [
+"https://www.facebook.com/loubavitch.fr"
+]
+},
+{
+"id": "extra-fr-paris-10e-ouest",
+"conf": "open",
+"name": "Beth Loubavitch Paris 10e Ouest",
+"he": null,
+"city": "Paris",
+"country": "FRA",
+"type": null,
+"listed": null,
+"site": "https://www.loubavitch.fr/etude/delegues",
+"ppl": [
+"Reuven Halimi"
+],
+"fbsite": [
+"https://www.facebook.com/loubavitch.fr"
+]
+},
+{
+"id": "extra-fr-paris-11e-ouest",
+"conf": "open",
+"name": "Beth Loubavitch Paris 11e Ouest",
+"he": null,
+"city": "Paris",
+"country": "FRA",
+"type": null,
+"listed": null,
+"site": "https://www.loubavitchfrance.fr/en/city/paris/",
+"ppl": [
+"Israel Yossef Altabe",
+"Shirit Altabe"
+],
+"fbsite": []
+},
+{
+"id": "extra-fr-paris-17e-monceau",
+"conf": "open",
+"name": "Beth Loubavitch Paris 17e Monceau",
+"he": null,
+"city": "Paris",
+"country": "FRA",
+"type": null,
+"listed": null,
+"site": "https://www.loubavitchfrance.fr/en/city/paris/",
+"ppl": [
+"Ygal Elmkies"
+],
+"fbsite": []
+},
+{
+"id": "extra-fr-paris-19e-nord",
+"conf": "open",
+"name": "Beth Loubavitch Paris 19e Nord",
+"he": null,
+"city": "Paris",
+"country": "FRA",
+"type": null,
+"listed": null,
+"site": "https://www.loubavitch.fr/etude/delegues",
+"ppl": [
+"Israel Ouaki"
+],
+"fbsite": [
+"https://www.facebook.com/loubavitch.fr"
+]
+},
+{
+"id": "extra-fr-paris-19e-quai-de-seine",
+"conf": "open",
+"name": "Beth Loubavitch Paris 19e Quai de la Seine",
+"he": null,
+"city": "Paris",
+"country": "FRA",
+"type": null,
+"listed": null,
+"site": "https://www.loubavitchfrance.fr/en/city/paris/",
+"ppl": [
+"Yosef Katan"
+],
+"fbsite": []
+},
+{
+"id": "extra-fr-paris-20e-monte-cristo",
+"conf": "open",
+"name": "Beth Habad Paris 20e Monte-Cristo",
+"he": null,
+"city": "Paris",
+"country": "FRA",
+"type": null,
+"listed": null,
+"site": "https://www.loubavitchfrance.fr/en/city/paris/",
+"ppl": [],
+"fbsite": []
+},
+{
+"id": "extra-fr-aubervilliers-karman",
+"conf": "open",
+"name": "Beth Loubavitch Aubervilliers – André Karman",
+"he": null,
+"city": "Aubervilliers",
+"country": "FRA",
+"type": null,
+"listed": null,
+"site": "https://www.loubavitch.fr/etude/delegues",
+"ppl": [
+"Eliezer Nisilevitch"
+],
+"fbsite": [
+"https://www.facebook.com/loubavitch.fr"
+]
+},
+{
+"id": "extra-fr-chatillon",
+"conf": "open",
+"name": "Beth Loubavitch Châtillon",
+"he": null,
+"city": "Châtillon",
+"country": "FRA",
+"type": null,
+"listed": null,
+"site": "https://www.loubavitch.fr/etude/delegues",
+"ppl": [
+"Tsion Mimoun"
+],
+"fbsite": [
+"https://www.facebook.com/loubavitch.fr"
+]
+},
+{
+"id": "extra-fr-sarcelles-flanades",
+"conf": "open",
+"name": "Beth Habad Sarcelles Flanades",
+"he": null,
+"city": "Sarcelles",
+"country": "FRA",
+"type": null,
+"listed": null,
+"site": "https://www.loubavitchfrance.fr/en/city/sarcelles-flanades/",
+"ppl": [
+"David Habib"
+],
+"fbsite": []
+},
+{
+"id": "extra-fr-arnouville",
+"conf": "open",
+"name": "Beth Habad Arnouville",
+"he": null,
+"city": "Arnouville",
+"country": "FRA",
+"type": null,
+"listed": null,
+"site": "https://www.loubavitchfrance.fr/en/city/arnouville/",
+"ppl": [
+"David Habib"
+],
+"fbsite": []
+},
+{
+"id": "extra-fr-goussainville",
+"conf": "open",
+"name": "Beth Habad Goussainville",
+"he": null,
+"city": "Goussainville",
+"country": "FRA",
+"type": null,
+"listed": null,
+"site": "https://www.loubavitchfrance.fr/en/city/goussainville/",
+"ppl": [
+"David Habib"
+],
+"fbsite": []
+},
+{
+"id": "extra-fr-plessis-trevise",
+"conf": "open",
+"name": "Beth Loubavitch Le Plessis-Trévise",
+"he": null,
+"city": "Le Plessis-Trévise",
+"country": "FRA",
+"type": null,
+"listed": null,
+"site": "https://www.loubavitchfrance.fr/en/city/le-plessis-trevise/",
+"ppl": [],
+"fbsite": []
+},
+{
+"id": "extra-fr-mandres",
+"conf": "open",
+"name": "Beth Habad Mandres-les-Roses",
+"he": null,
+"city": "Mandres-les-Roses",
+"country": "FRA",
+"type": null,
+"listed": null,
+"site": "https://www.loubavitchfrance.fr/en/city/mandres-les-roses/",
+"ppl": [],
+"fbsite": []
+},
+{
+"id": "extra-fr-noisy-le-sec",
+"conf": "open",
+"name": "Beth Habad Noisy-le-Sec",
+"he": null,
+"city": "Noisy-le-Sec",
+"country": "FRA",
+"type": null,
+"listed": null,
+"site": "https://www.loubavitchfrance.fr/en/city/noisy-le-sec/",
+"ppl": [],
+"fbsite": []
+},
+{
+"id": "extra-fr-saint-maurice-plateau",
+"conf": "open",
+"name": "Beth Loubavitch Saint-Maurice Plateau",
+"he": null,
+"city": "Saint-Maurice",
+"country": "FRA",
+"type": null,
+"listed": null,
+"site": "https://www.loubavitchfrance.fr/en/city/s-maurice-plateau/",
+"ppl": [
+"Levi Itshak Basanger"
+],
+"fbsite": []
+},
+{
+"id": "extra-fr-sevran",
+"conf": "open",
+"name": "Beth Habad Sevran",
+"he": null,
+"city": "Sevran",
+"country": "FRA",
+"type": null,
+"listed": null,
+"site": "https://www.loubavitchfrance.fr/en/city/sevran/",
+"ppl": [],
+"fbsite": []
+},
+{
+"id": "extra-fr-villejuif",
+"conf": "open",
+"name": "Beth Habad Villejuif",
+"he": null,
+"city": "Villejuif",
+"country": "FRA",
+"type": null,
+"listed": null,
+"site": "https://www.loubavitchfrance.fr/en/city/villejuif/",
+"ppl": [
+"Levi Itshak Zerbib"
+],
+"fbsite": []
+},
+{
+"id": "extra-fr-villeneuve-la-garenne",
+"conf": "open",
+"name": "Beth Habad Villeneuve-la-Garenne",
+"he": null,
+"city": "Villeneuve-la-Garenne",
+"country": "FRA",
+"type": null,
+"listed": null,
+"site": "https://www.loubavitchfrance.fr/en/city/villeneuve-la-garenne/",
+"ppl": [],
+"fbsite": []
+},
+{
+"id": "extra-fr-ivry",
+"conf": "open",
+"name": "Beth Loubavitch Ivry-sur-Seine",
+"he": null,
+"city": "Ivry-sur-Seine",
+"country": "FRA",
+"type": null,
+"listed": null,
+"site": "https://www.loubavitchfrance.fr/en/city/ivry-sur-seine/",
+"ppl": [
+"Menahem Mendel Meir Assouline"
+],
+"fbsite": []
+},
+{
+"id": "extra-fr-alfortville-quai",
+"conf": "open",
+"name": "Beth Loubavitch Alfortville – Quai d'Alfortville",
+"he": null,
+"city": "Alfortville",
+"country": "FRA",
+"type": null,
+"listed": null,
+"site": "https://www.loubavitchfrance.fr/en/city/alfortville/",
+"ppl": [
+"Menashe Schoukroun"
+],
+"fbsite": []
+},
+{
+"id": "extra-il-beer-sheva-ramot",
+"conf": "open",
+"name": "Chabad of Be'er Sheva – Ramot",
+"he": null,
+"city": "Be'er Sheva",
+"country": "ISR",
+"type": null,
+"listed": null,
+"site": "https://www.chabad.org.il/IsraeliBranchs/Item.asp?ArticleID=67478&CategoryID=60",
+"ppl": [
+"Yosef Yitzchak Slavin"
+],
+"fbsite": []
+},
+{
+"id": "extra-il-beit-shemesh-lev-hair",
+"conf": "open",
+"name": "Chabad of Beit Shemesh – Lev HaIr",
+"he": null,
+"city": "Beit Shemesh",
+"country": "ISR",
+"type": null,
+"listed": null,
+"site": "https://www.chabad.org.il/IsraeliBranchs/Item.asp?ArticleID=67533&CategoryID=60",
+"ppl": [
+"Menachem Lipsh"
+],
+"fbsite": []
+},
+{
+"id": "extra-il-beit-shemesh-shaar-hair",
+"conf": "open",
+"name": "Chabad of Beit Shemesh – Shaar HaIr",
+"he": null,
+"city": "Beit Shemesh",
+"country": "ISR",
+"type": null,
+"listed": null,
+"site": "https://www.chabad.org.il/IsraeliBranchs/Item.asp?ArticleID=67538&CategoryID=60",
+"ppl": [
+"Menachem Mendel Rivkin"
+],
+"fbsite": []
+},
+{
+"id": "extra-il-bnei-yehuda",
+"conf": "open",
+"name": "Chabad of the Golan – Bnei Yehuda",
+"he": null,
+"city": "Bnei Yehuda",
+"country": "ISR",
+"type": null,
+"listed": null,
+"site": "https://www.chabad.org.il/IsraeliBranchs/Item.asp?ArticleID=67503&CategoryID=60",
+"ppl": [
+"Menachem Mendel Gorelik"
+],
+"fbsite": []
+},
+{
+"id": "extra-il-hadera-haotzar",
+"conf": "open",
+"name": "Chabad of Hadera – HaOtzar",
+"he": null,
+"city": "Hadera",
+"country": "ISR",
+"type": null,
+"listed": null,
+"site": "https://www.chabad.org.il/IsraeliBranchs/Item.asp?ArticleID=67464&CategoryID=60",
+"ppl": [
+"Moshe Dov Brod"
+],
+"fbsite": []
+},
+{
+"id": "extra-il-holon-wolfson",
+"conf": "open",
+"name": "Chabad at Wolfson Medical Center",
+"he": null,
+"city": "Holon",
+"country": "ISR",
+"type": null,
+"listed": null,
+"site": "https://www.chabad.org.il/IsraeliBranchs/Item.asp?ArticleID=67468&CategoryID=60",
+"ppl": [
+"Levi Mendelson"
+],
+"fbsite": []
+},
+{
+"id": "extra-il-holon-mifdeh",
+"conf": "open",
+"name": "Chabad of Holon – HaMifdeh",
+"he": null,
+"city": "Holon",
+"country": "ISR",
+"type": null,
+"listed": null,
+"site": "https://www.chabad.org.il/IsraeliBranchs/Item.asp?ArticleID=67470&CategoryID=60",
+"ppl": [
+"Yona Har-Tzvi"
+],
+"fbsite": []
+},
+{
+"id": "extra-il-holon-rasco-a",
+"conf": "open",
+"name": "Chabad of Holon – Rasco A",
+"he": null,
+"city": "Holon",
+"country": "ISR",
+"type": null,
+"listed": null,
+"site": "https://www.chabad.org.il/IsraeliBranchs/Item.asp?ArticleID=67472&CategoryID=60",
+"ppl": [
+"Menachem Mendel Butman"
+],
+"fbsite": []
+},
+{
+"id": "extra-il-holon-rasco-b",
+"conf": "open",
+"name": "Chabad of Holon – Rasco B",
+"he": null,
+"city": "Holon",
+"country": "ISR",
+"type": null,
+"listed": null,
+"site": "https://www.chabad.org.il/IsraeliBranchs/Item.asp?ArticleID=67481&CategoryID=60",
+"ppl": [
+"Shalom Dov Ber Belinow"
+],
+"fbsite": []
+},
+{
+"id": "extra-il-hanaton",
+"conf": "open",
+"name": "Chabad of Hanaton",
+"he": null,
+"city": "Hanaton",
+"country": "ISR",
+"type": null,
+"listed": null,
+"site": "https://www.chabad.org.il/IsraeliBranchs/Item.asp?ArticleID=67536&CategoryID=60",
+"ppl": [
+"Dov Aharonovitz"
+],
+"fbsite": []
+},
+{
+"id": "extra-il-highway-6",
+"conf": "open",
+"name": "Chabad of Highway 6",
+"he": null,
+"city": "Highway 6",
+"country": "ISR",
+"type": null,
+"listed": null,
+"site": "https://www.chabad.org.il/IsraeliBranchs/Item.asp?ArticleID=67347&CategoryID=60",
+"ppl": [
+"Shmuel Rosenberg"
+],
+"fbsite": []
+},
+{
+"id": "extra-il-motza",
+"conf": "open",
+"name": "Chabad of Beit Zayit – Motza Illit",
+"he": null,
+"city": "Motza",
+"country": "ISR",
+"type": null,
+"listed": null,
+"site": "https://www.chabad.org.il/IsraeliBranchs/Item.asp?ArticleID=67435&CategoryID=60",
+"ppl": [],
+"fbsite": []
+},
+{
+"id": "extra-il-mazkeret-batya-bar-lev",
+"conf": "open",
+"name": "Chabad of Mazkeret Batya – Bar Lev",
+"he": null,
+"city": "Mazkeret Batya",
+"country": "ISR",
+"type": null,
+"listed": null,
+"site": "https://www.chabad.org.il/IsraeliBranchs/Item.asp?ArticleID=67537&CategoryID=60",
+"ppl": [
+"Yoseph Glitsenstein"
+],
+"fbsite": []
+},
+{
+"id": "extra-il-netivot-netaim",
+"conf": "open",
+"name": "Chabad of Netivot – Neta'im, Givat Shifra and Shalom Bonayich",
+"he": null,
+"city": "Netivot",
+"country": "ISR",
+"type": null,
+"listed": null,
+"site": "https://www.chabad.org.il/IsraeliBranchs/Item.asp?ArticleID=67477&CategoryID=60",
+"ppl": [
+"Avraham Yifrach"
+],
+"fbsite": []
+},
+{
+"id": "extra-il-netanya-agamim",
+"conf": "open",
+"name": "Chabad of Netanya – Agamim",
+"he": null,
+"city": "Netanya",
+"country": "ISR",
+"type": null,
+"listed": null,
+"site": "https://www.chabad.org.il/IsraeliBranchs/Item.asp?ArticleID=67523&CategoryID=60",
+"ppl": [
+"Refael Leviev"
+],
+"fbsite": []
+},
+{
+"id": "extra-il-netanya-givat-hairusim",
+"conf": "open",
+"name": "Chabad of Netanya – Givat HaIrusim",
+"he": null,
+"city": "Netanya",
+"country": "ISR",
+"type": null,
+"listed": null,
+"site": "https://www.chabad.org.il/IsraeliBranchs/Item.asp?ArticleID=67521&CategoryID=60",
+"ppl": [
+"Elyasaf Leviov"
+],
+"fbsite": []
+},
+{
+"id": "extra-il-netanya-kiryat-hasharon",
+"conf": "open",
+"name": "Chabad of East Netanya – Kiryat HaSharon",
+"he": null,
+"city": "Netanya",
+"country": "ISR",
+"type": null,
+"listed": null,
+"site": "https://www.chabad.org.il/IsraeliBranchs/Item.asp?ArticleID=67519&CategoryID=60",
+"ppl": [
+"Levi Yitzchak Tiechtel"
+],
+"fbsite": []
+},
+{
+"id": "extra-il-poriya",
+"conf": "open",
+"name": "Chabad at Poriya Medical Center",
+"he": null,
+"city": "Poriya",
+"country": "ISR",
+"type": null,
+"listed": null,
+"site": "https://www.chabad.org.il/IsraeliBranchs/Item.asp?ArticleID=67487&CategoryID=60",
+"ppl": [
+"Eliyahu Kramer"
+],
+"fbsite": []
+},
+{
+"id": "extra-il-havatzelet",
+"conf": "open",
+"name": "Chabad of Havatzelet HaSharon and the Interchange Villages",
+"he": null,
+"city": "Tzukei Yam",
+"country": "ISR",
+"type": null,
+"listed": null,
+"site": "https://www.chabad.org.il/IsraeliBranchs/Item.asp?ArticleID=67437&CategoryID=60",
+"ppl": [
+"Shai Ben Odiz"
+],
+"fbsite": []
+},
+{
+"id": "extra-il-safed-oranim",
+"conf": "open",
+"name": "Chabad of Safed – Oranim",
+"he": null,
+"city": "Safed",
+"country": "ISR",
+"type": null,
+"listed": null,
+"site": "https://www.chabad.org.il/IsraeliBranchs/Item.asp?ArticleID=67425&CategoryID=60",
+"ppl": [
+"Avraham Menachem Rabinovitz"
+],
+"fbsite": []
+},
+{
+"id": "extra-il-caesarea-industrial-park",
+"conf": "open",
+"name": "Chabad of Caesarea Industrial Park",
+"he": null,
+"city": "Caesarea",
+"country": "ISR",
+"type": null,
+"listed": null,
+"site": "https://www.chabad.org.il/IsraeliBranchs/Item.asp?ArticleID=67513&CategoryID=60",
+"ppl": [
+"Shmuel Zalmanovitz"
+],
+"fbsite": []
+},
+{
+"id": "extra-il-kiryat-ata-givat-alonim",
+"conf": "open",
+"name": "Chabad of Kiryat Ata – Givat Alonim",
+"he": null,
+"city": "Kiryat Ata",
+"country": "ISR",
+"type": null,
+"listed": null,
+"site": "https://www.chabad.org.il/IsraeliBranchs/Item.asp?ArticleID=67534&CategoryID=60",
+"ppl": [
+"Reuven Diskin"
+],
+"fbsite": []
+},
+{
+"id": "extra-il-kiryat-yam-b",
+"conf": "open",
+"name": "Chabad of Kiryat Yam – Neighborhood B",
+"he": null,
+"city": "Kiryat Yam",
+"country": "ISR",
+"type": null,
+"listed": null,
+"site": "https://www.chabad.org.il/IsraeliBranchs/Item.asp?ArticleID=67454&CategoryID=60",
+"ppl": [
+"Mendy Bruk"
+],
+"fbsite": []
+},
+{
+"id": "extra-il-rechovot-science",
+"conf": "open",
+"name": "Chabad of Rechovot – Science Quarter",
+"he": null,
+"city": "Rechovot",
+"country": "ISR",
+"type": null,
+"listed": null,
+"site": "https://www.chabad.org.il/IsraeliBranchs/Item.asp?ArticleID=67431&CategoryID=60",
+"ppl": [
+"Yisrael Bindman"
+],
+"fbsite": []
+},
+{
+"id": "extra-il-rechovot-givati",
+"conf": "open",
+"name": "Chabad of Rechovot – Givati and Givat HaAhava",
+"he": null,
+"city": "Rechovot",
+"country": "ISR",
+"type": null,
+"listed": null,
+"site": "https://www.chabad.org.il/IsraeliBranchs/Item.asp?ArticleID=67509&CategoryID=60",
+"ppl": [
+"Yitzchak Nov"
+],
+"fbsite": []
+},
+{
+"id": "extra-il-shiloh",
+"conf": "open",
+"name": "Chabad of Shiloh",
+"he": null,
+"city": "Shiloh",
+"country": "ISR",
+"type": null,
+"listed": null,
+"site": "https://www.chabad.org.il/IsraeliBranchs/Item.asp?ArticleID=67532&CategoryID=60",
+"ppl": [
+"Yoni Admoni"
+],
+"fbsite": []
+}
+]

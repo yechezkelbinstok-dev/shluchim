@@ -61375,9 +61375,11 @@
    "how": "listing",
    "source": "https://www.chabad.org/jewish-centers/4249078",
    "confidence": "fallback",
-   "note": "Its chabad.org listing went up on Jan 20 2019 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2019-01-20), for when the research is finished.",
+   "note": "Its chabad.org listing went up on Jan 20 2019 (chabad.org's own record), so it existed by then. Fallback category (owner, Nov 15: \"the fallback is meant to be only applied once the research is done and we haven't found anything ... for now they should be in their seperate category of being from the chabad.org fallback\"): no source found for its start yet, so no year; the date its chabad.org listing went up is kept in 'listed' (2019-01-20), for when the research is finished. Its Facebook page https://www.facebook.com/100064716950276 ('École juive maternelle - Gan Menahem Levallois') was created 14 Aug 2019 (Facebook's page transparency, read Dec 10 with Apify's facebook-pages-scraper). The same year as its chabad.org listing (Jan 2019): two separate dates agree on 2019.",
    "listed": "2019-01-20",
-   "people": []
+   "people": [],
+   "fbCreated": "2019-08-14",
+   "fbPage": "https://www.facebook.com/100064716950276"
   },
   "4535197": {
    "name": "Mikveh Esther Safra",
@@ -67110,9 +67112,11 @@
    "how": "listing",
    "source": "https://www.chabad.org/jewish-centers/4443863",
    "confidence": "fallback",
-   "note": "No start year found: searched Dec 9 by a Firecrawl research agent over the web (its own site, chabad.org, COLlive, CrownHeights.info, Chabadpedia, the local Jewish press), nothing stated a year. Its chabad.org listing went up Jul 23 2019. Fallback (no year; the listing date kept).",
+   "note": "No start year found: searched Dec 9 by a Firecrawl research agent over the web (its own site, chabad.org, COLlive, CrownHeights.info, Chabadpedia, the local Jewish press), nothing stated a year. Its chabad.org listing went up Jul 23 2019. Fallback (no year; the listing date kept). Its Facebook page https://www.facebook.com/YoungYeshivah ('Young Yeshivah | St Kilda East VIC: Yeshivah Shule is proud to present: Young Yeshivah, for young adults') was created 6 Sep 2011 (Facebook's page transparency, read Dec 10 with Apify's facebook-pages-scraper). So it existed by 2011, eight years before its chabad.org listing (July 2019): probable year 2011, not 2019.",
    "listed": "2019-07-23",
-   "people": []
+   "people": [],
+   "fbCreated": "2011-09-06",
+   "fbPage": "https://www.facebook.com/YoungYeshivah"
   },
   "1223457": {
    "name": "Beth Rivkah Secondary School",
@@ -67617,9 +67621,11 @@
    "how": "listing",
    "source": "https://www.chabad.org/jewish-centers/7392497",
    "confidence": "fallback",
-   "note": "No start year found: searched Dec 9 by a Firecrawl research agent over the web (its own site, chabad.org, COLlive, CrownHeights.info, Chabadpedia, the local Jewish press), nothing stated a year. Its chabad.org listing went up Jul 9 2026. Fallback (no year; the listing date kept).",
+   "note": "No start year found: searched Dec 9 by a Firecrawl research agent over the web (its own site, chabad.org, COLlive, CrownHeights.info, Chabadpedia, the local Jewish press), nothing stated a year. Its chabad.org listing went up Jul 9 2026. Fallback (no year; the listing date kept). Its Facebook page https://www.facebook.com/people/Mitzva-Tank-Brasil/100080048947592 ('Mitzva Tank Brasil') was created 4 Jul 2018 (Facebook's page transparency, read Dec 10 with Apify's facebook-pages-scraper). So it existed by 2018, eight years before its chabad.org listing (July 2026): probable year 2018.",
    "listed": "2026-07-09",
-   "people": []
+   "people": [],
+   "fbCreated": "2018-07-04",
+   "fbPage": "https://www.facebook.com/people/Mitzva-Tank-Brasil/100080048947592"
   },
   "extra-brazil-sao-paulo-brooklin": {
    "name": "Beit Chabad Brooklin",
@@ -67638,10 +67644,12 @@
    "city": "Rio de Janeiro",
    "shetach": "brazil",
    "year": null,
-   "how": "range",
-   "source": "",
-   "confidence": "open",
-   "note": "No start year found: searched Dec 9 by a Firecrawl research agent over the web (its own site, chabad.org, COLlive, CrownHeights.info, Chabadpedia, the local Jewish press), nothing stated a year. Not on chabad.org, so no listing date either.",
+   "how": "listing",
+   "source": "https://www.facebook.com/beitbotafogo",
+   "confidence": "fallback",
+   "note": "Its Facebook page https://www.facebook.com/beitbotafogo ('Beit Lubavitch Botafogo, Rua São Clemente 155: 'Agora o Beit Lubavitch está em Botafogo! Sob Coordenação do Rabino Israel Kaczala'') was created 3 Oct 2022 (Facebook's page transparency, read Dec 10 with Apify's facebook-pages-scraper). Not on chabad.org, so this is its first date: probable year 2022. Was no year open. Earlier note: No start year found: searched Dec 9 by a Firecrawl research agent over the web (its own site, chabad.org, COLlive, CrownHeights.info, Chabadpedia, the local Jewish press), nothing stated a year. Not on chabad.org, so no listing date either.",
+   "fbCreated": "2022-10-03",
+   "fbPage": "https://www.facebook.com/beitbotafogo",
    "people": []
   },
   "extra-fr-paris-5e": {
@@ -68166,10 +68174,12 @@
    "city": "Saint-Maurice",
    "shetach": "france",
    "year": null,
-   "how": "range",
-   "source": "",
-   "confidence": "open",
-   "note": "No start year found: searched Dec 9 by a Firecrawl research agent over the web (its own site, chabad.org, COLlive, CrownHeights.info, Chabadpedia, the local Jewish press), nothing stated a year. Not on chabad.org, so no listing date either.",
+   "how": "listing",
+   "source": "https://www.facebook.com/BethHabadSMauriceplateau",
+   "confidence": "fallback",
+   "note": "Its Facebook page https://www.facebook.com/BethHabadSMauriceplateau ('Beth Habad Saint-Maurice -Plateau, 24 Avenue du Maréchal de Lattre de Tassigny: Bienvenue sur la page officielle du Beth Habad de S. Maurice') was created 15 Sep 2017 (Facebook's page transparency, read Dec 10 with Apify's facebook-pages-scraper). Not on chabad.org, so this is its first date: probable year 2017 (like a listing date, the page's year was the center's in 16 of 20 tested). Was no year open. Earlier note: No start year found: searched Dec 9 by a Firecrawl research agent over the web (its own site, chabad.org, COLlive, CrownHeights.info, Chabadpedia, the local Jewish press), nothing stated a year. Not on chabad.org, so no listing date either.",
+   "fbCreated": "2017-09-15",
+   "fbPage": "https://www.facebook.com/BethHabadSMauriceplateau",
    "people": []
   },
   "extra-fr-sevran": {
@@ -72187,9 +72197,11 @@
    "how": "listing",
    "source": "https://www.chabad.org/jewish-centers/4576537",
    "confidence": "fallback",
-   "note": "No start year found: searched by COL's own search (Dec 9: its new-shluchim and anniversary announcements, the director's surname with the city, and the Hebrew place name), after the Dec 7 sweeps (Chabadpedia, research agents, COL, the amutot register, the Education Ministry's school data). Its chabad.org listing went up Jan 28 2020. Fallback (no year; the listing date kept). Israel's listing dates against 256 known years (Dec 9): listed 2010 or later, 82% within a year; 2005-09, 42%.",
+   "note": "No start year found: searched by COL's own search (Dec 9: its new-shluchim and anniversary announcements, the director's surname with the city, and the Hebrew place name), after the Dec 7 sweeps (Chabadpedia, research agents, COL, the amutot register, the Education Ministry's school data). Its chabad.org listing went up Jan 28 2020. Fallback (no year; the listing date kept). Israel's listing dates against 256 known years (Dec 9): listed 2010 or later, 82% within a year; 2005-09, 42%. Its Facebook page https://www.facebook.com/HabadAshdod ('Хабад Бэ Алия Ашдод - חב\"ד בעליה אשדוד, Ha-Saifan 10') was created 8 Sep 2017 (Facebook's page transparency, read Dec 10 with Apify's facebook-pages-scraper). So it existed by 2017, over two years before its chabad.org listing (Jan 2020): probable year 2017.",
    "listed": "2020-01-28",
-   "people": []
+   "people": [],
+   "fbCreated": "2017-09-08",
+   "fbPage": "https://www.facebook.com/HabadAshdod"
   },
   "4619113": {
    "name": "Chabad Florentin",
@@ -72511,9 +72523,11 @@
    "how": "listing",
    "source": "https://www.chabad.org/jewish-centers/6655643",
    "confidence": "fallback",
-   "note": "No start year found: searched by COL's own search (Dec 9: its new-shluchim and anniversary announcements, the director's surname with the city, and the Hebrew place name), after the Dec 7 sweeps (Chabadpedia, research agents, COL, the amutot register, the Education Ministry's school data). Its chabad.org listing went up Nov 26 2024. Fallback (no year; the listing date kept). Israel's listing dates against 256 known years (Dec 9): listed 2010 or later, 82% within a year; 2005-09, 42%.",
+   "note": "No start year found: searched by COL's own search (Dec 9: its new-shluchim and anniversary announcements, the director's surname with the city, and the Hebrew place name), after the Dec 7 sweeps (Chabadpedia, research agents, COL, the amutot register, the Education Ministry's school data). Its chabad.org listing went up Nov 26 2024. Fallback (no year; the listing date kept). Israel's listing dates against 256 known years (Dec 9): listed 2010 or later, 82% within a year; 2005-09, 42%. Its Facebook page https://www.facebook.com/jeunesse.hadera ('Jeunesse Hadera: Gan Israel, Club Tsivot Hachem') was created 28 Oct 2022 (Facebook's page transparency, read Dec 10 with Apify's facebook-pages-scraper). So it existed by late 2022, two years before its chabad.org listing (Nov 2024): probable year 2022.",
    "listed": "2024-11-26",
-   "people": []
+   "people": [],
+   "fbCreated": "2022-10-28",
+   "fbPage": "https://www.facebook.com/jeunesse.hadera"
   },
   "6655692": {
    "name": "Chabad Givat Ye'arim",
