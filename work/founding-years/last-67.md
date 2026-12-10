@@ -394,6 +394,35 @@ priority. as well as Russia." Order: France and Russia, then the rest of the wor
   Megiddo, Sha'ar Ha'aliya, Migdal HaEmek shul, Haifa Spanish, Neve Ilan, Migdal Ashkelon (couple years long before
   a recent listing).
 
+## Round 8 (Dec 10): the 158 undated houses outside Israel
+Owner, Dec 10: "Start doing the rest, please." and "Stop with the 78 count. This is a new round." Worklist: France 76,
+rest of the world 50, North America 17, Russia 15 (Israel, 179, later). Five Firecrawl research agents (France
+provinces, Paris, Paris suburbs, rest of the world, North America and Russia), then searches by hand.
+
+### Batch r8-01 (Dec 10): 3 start years
+`batches/r8-01.json` (`tools/r8/r801.py`).
+- High: Chabad Crete, Hersonissos 2026 (its own Instagram: 10 June 2026 "the upcoming opening of the new Chabad House
+  in Crete", 27 June 2026 "first Shabbat at the Chabad House").
+- Medium: Chabad Dorado 2024 (Chabad of Puerto Rico's own site, Mar 2026: "Two years ago, Chabad opened a second
+  satellite location in Dorado"), Synagogue de Lille 1989 (the Beth Habad de Lille's 2013-14 activity report: Rabbi
+  Dahan offered the post of rabbi for the Nord-Pas de Calais region in 1989; successor rule).
+- Better source, same year (not counted): Beth Habad & Communauté Juive de Lille 1986, low to high (the same report:
+  "Le Beth Habad du Nord a vu le jour en Octobre 1986").
+- Checked, not used: Como (DansDeals, July 2025 "newly opened", after its 2024 listing), Chabad Israeli Center Berlin
+  (Jüdische Allgemeine, 2012: the Alexanderplatz center a year old, after its 2005 listing), NEC and Birmingham
+  Airport (1994 is Solihull's, the parent), Venice Chabad House (jewishvenice.org, Dec 2014: "25 years", but the same
+  site said 30 years in 2021; the parent's anyway), Château-Gombert (Habone 198, 2018: the rabbi came ten years
+  earlier, after its 2005 listing), Grenoble (photos of 40 years ago again), Paris 3, Clichy, Levallois, Paris 2 and
+  Paris 17 (in Beth Loubavitch's list of 121 new institutions, Apr 2022 to Apr 2023, all after their 2006 listings),
+  Paris 16e Sud, 19e Nord, Quai de la Seine, Colombes, Créteil, Rosny, Villejuif, Goussainville (on that list, but
+  the list is a range across two years and Goussainville had a YouTube video in 2018, so it is not a founding),
+  Paris 5 Marasow (Chabadpedia: married 1995, then shliach in the 5th; no year), Chai Center of Greater Seattle (the
+  1991 found is Rabbi Mendy Bogomilsky's Chai Center Chabad, another center), Bryansk (Zaklas 2006, an earlier
+  rabbi), Lipetsk (Stiefel 2012, after the 2005 listing), Hamerkaz Rome (Chabad Piazza Bologna: opened "in recent
+  years").
+- No year found: the other 34 Paris-suburb houses, the other Paris houses, the other French provinces, the other 26
+  houses of the rest of the world, the other North American and Russian houses (the agents and searches).
+
 ## Leads per listing (to verify, then enter)
 - **Chabad of Canton MA (4881009, now 2020 by listing, low):** its 2022 campaign page
   (jewishcanton.com/c/double-light2022): 'This Chanukah we are celebrating 20 years of Chabad Chai Center's Light!'
