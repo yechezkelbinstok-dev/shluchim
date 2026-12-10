@@ -18710,13 +18710,18 @@
    "name": "Chabad Hebrew School",
    "city": "Melbourne",
    "shetach": "florida",
-   "year": null,
-   "lead": 2003,
-   "how": "not-found",
-   "source": null,
-   "note": "No dated source found yet (Nov 2026 searches). Lead: the chabad.org listing is from about 2003.",
-   "confidence": "open",
-   "people": []
+   "year": 1990,
+   "how": "stated",
+   "source": "https://www.lubavitch.com/a-jewish-community-in-central-florida-passes-the-torch/",
+   "confidence": "low",
+   "note": "Lubavitch.com, 12 Apr 2021 (read Dec 10 with a plain fetch): 'Back in 1990, when Rabbi Zvi and Shulamit Konikov were newly appointed Chabad emissaries to Brevard County ... They introduced a variety of holiday and educational programming, opened a Hebrew school and held weekly services in their home.' Its chabad.org listing is in the first online directory (July 22 2004). LOW: the Hebrew school was among their first programs from 1990, the exact year of its opening not said. Was no year open. Earlier note: No dated source found yet (Nov 2026 searches). Lead: the chabad.org listing is from about 2003.",
+   "people": [
+    {
+     "name": "Rabbi Zvi Konikov",
+     "role": "founder",
+     "from": "1990"
+    }
+   ]
   },
   "449759": {
    "name": "Chabad of Tamarac",
@@ -31410,14 +31415,14 @@
   },
   "159405": {
    "name": "Camp F.R.E.E. - Gan Israel",
-   "city": "Brooklyn, NY",
+   "city": "Brooklyn",
    "shetach": "new-york-city",
-   "year": null,
-   "how": "range",
-   "confidence": "by2004",
-   "by": 2004,
-   "source": "https://www.chabad.org/api/content/159405/metadata?tid=7152",
-   "note": "No founding year found yet (Nov 9: CrownHeights.info and lubavitch.com searched by name and director, web search). Its chabad.org listing went up 2004-08-09, so it existed by then. Director: Mayer Okunov. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+   "year": 1972,
+   "how": "stated",
+   "source": "https://www.judaisminrussian.org/camp-free-gan-israel-now-in-its-34th-session-a-major-success/",
+   "confidence": "high",
+   "note": "F.R.E.E.'s own site (judaisminrussian.org), 9 Aug 2006, 'Camp F.R.E.E. - Gan Israel now in it's 34th Session' (read Dec 10 with a plain fetch): 'The camp was established at the directive of the Lubavitcher Rebbe in the summer of 1972, in order to serve the needs of America's Russian-Jewish immigrant children'. Its chabad.org listing went up Aug 9 2004, in a batch (not used). HIGH (its own organization, with the year; 2006 is its 34th summer). Was no year by2004. Earlier note: No founding year found yet (Nov 9: CrownHeights.info and lubavitch.com searched by name and director, web search). Its chabad.org listing went up 2004-08-09, so it existed by then. Director: Mayer Okunov. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+   "date": "1972-07",
    "people": []
   },
   "223158": {
@@ -58913,10 +58918,11 @@
    "shetach": "israel",
    "year": 1984,
    "how": "directory",
-   "source": "https://data.gov.il/dataset/mosdot",
-   "confidence": "low",
-   "note": "Israel's Education Ministry open data (מאפייני מוסדות חינוך, school 640631 'מקיף דתי חבד בית חנה', קרית מלאכי): founding year (שנת יסוד) 1984, in its records 2011-2015. Low: the ministry's year is close for ordinary schools we could check (Beit Rivka 1958 vs 1957, Beit Chana Jerusalem 1973 vs 1974, Ohr Malka 1999 vs 1998) but years late for yeshivas (Lod's Tomchei Tmimim 1978 vs 1948).",
-   "people": []
+   "source": "https://chabadpedia.co.il/wiki/%D7%A4%D7%95%D7%A8%D7%98%D7%9C:%D7%A0%D7%97%D7%9C%D7%AA_%D7%94%D7%A8_%D7%97%D7%91%22%D7%93/%D7%94%D7%99%D7%A1%D7%98%D7%95%D7%A8%D7%99%D7%94",
+   "confidence": "medium",
+   "note": "Israel's Education Ministry open data (מאפייני מוסדות חינוך, school 640631 'מקיף דתי חבד בית חנה', קרית מלאכי): founding year (שנת יסוד) 1984, in its records 2011-2015. Low: the ministry's year is close for ordinary schools we could check (Beit Rivka 1958 vs 1957, Beit Chana Jerusalem 1973 vs 1974, Ohr Malka 1999 vs 1998) but years late for yeshivas (Lod's Tomchei Tmimim 1978 vs 1948). Dec 10: Chabadpedia's timeline of Nachalat Har Chabad (https://chabadpedia.co.il/wiki/%D7%A4%D7%95%D7%A8%D7%98%D7%9C:%D7%A0%D7%97%D7%9C%D7%AA_%D7%94%D7%A8_%D7%97%D7%91%22%D7%93/%D7%94%D7%99%D7%A1%D7%98%D7%95%D7%A8%D7%99%D7%94) agrees: 'תשמ\"ה – נוסד תיכון בית חנה' (5745, which began in Sept 1984: Beit Chana high school founded). Two independent sources agree on the year, the timeline the stronger, so MEDIUM.",
+   "people": [],
+   "hebrewYear": 5745
   },
   "119207": {
    "name": "Chabad School - Oholei Yosef Yitzchak",
@@ -61848,13 +61854,19 @@
    "name": "Marina Roscha Synagogue and Jewish Community Center",
    "city": "Moscow",
    "shetach": "russia",
-   "year": null,
-   "how": "range",
+   "year": 1990,
+   "how": "stated",
    "source": "https://chabadpedia.co.il/wiki/%D7%91%D7%A2%D7%A8%D7%9C_%D7%9C%D7%90%D7%96%D7%90%D7%A8",
-   "confidence": "range",
-   "note": "No start year found. Chabadpedia (the Chabad wiki encyclopedia), the article on Rabbi Berel Lazar (read Dec 8, the quote checked on the page): 'בשנת תש\"נ ... נשלח ... כשליח הרבי למוסקבה ... הוא התמנה לרב בית הכנסת החב\"די ההיסטורי במרינה רושצ'ה' (in 5750, 1989-90, he was sent to Moscow and became rabbi of the historic Chabad synagogue in Marina Roshcha). FEOR (the Federation of Jewish Communities of Russia, Chabad's umbrella body there), its page for Moscow (read Dec 8, the quote checked on the page): 'построенная в 1928 году синагога в Марьиной Роще' (the Marina Roshcha synagogue, built in 1928, one of two that survived the Soviet era). The present community center there opened on 18 Sept 2000 (Russian Wikipedia, 'Московский еврейский общинный центр', as quoted by Firecrawl's agent). Which of these counts as this listing's start is open; Chabad ran it by 1990. Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 60 RUS listings put up that day (134 that day in all); 12 of the 16 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category).",
-   "by": 1990,
-   "people": []
+   "confidence": "medium",
+   "note": "Owner, Dec 10: 'Marina Roshcha is your call'. Taken as 1990, by the Russia rule (ru-01: a community's year is when it became Chabad's, its first Chabad rabbi): Chabadpedia's article on Rabbi Berel Lazar says that in 5750 (1989-90) he was sent to Moscow as the Rebbe's shliach and became rabbi of the historic Chabad synagogue in Marina Roshcha (quote in the earlier note below). The building is from 1926-28 and the present community center opened on 18 Sept 2000; both are kept in the note. Its chabad.org listing went up Jan 6 2005, in a batch (not used). MEDIUM (a biography with the year). Was no year range. Earlier note: No start year found. Chabadpedia (the Chabad wiki encyclopedia), the article on Rabbi Berel Lazar (read Dec 8, the quote checked on the page): 'בשנת תש\"נ ... נשלח ... כשליח הרבי למוסקבה ... הוא התמנה לרב בית הכנסת החב\"די ההיסטורי במרינה רושצ'ה' (in 5750, 1989-90, he was sent to Moscow and became rabbi of the historic Chabad synagogue in Marina Roshcha). FEOR (the Federation of Jewish Communities of Russia, Chabad's umbrella body there), its page for Moscow (read Dec 8, the quote checked on the page): 'построенная в 1928 году синагога в Марьиной Роще' (the Marina Roshcha synagogue, built in 1928, one of two that survived the Soviet era). The present community center there opened on 18 Sept 2000 (Russian Wikipedia, 'Московский еврейский общинный центр', as quoted by Firecrawl's agent). Which of these counts as this listing's start is open; Chabad ran it by 1990. Its chabad.org listing date (2005-01-06) is an upload date, not an opening: 2005-01-06: one of 60 RUS listings put up that day (134 that day in all); 12 of the 16 with known years began 2+ years earlier. So it is never to be used as a year, not even at the end (owner, Dec 8: batch uploads in their own category).",
+   "hebrewYear": 5750,
+   "people": [
+    {
+     "name": "Rabbi Berel Lazar",
+     "role": "rabbi",
+     "from": "1990"
+    }
+   ]
   },
   "1319416": {
    "name": "Chabad-Lubavitch of Mytishchi",
@@ -68660,24 +68672,24 @@
    "name": "Talmud Torah Chabad",
    "city": "Kiryat Malachi",
    "shetach": "israel",
-   "year": null,
-   "how": "range",
-   "source": "https://www.chabad.org/jewish-centers/119205",
-   "confidence": "by2004",
-   "note": "No start year found: searched by COL's own search (Dec 9: its new-shluchim and anniversary announcements, the director's surname with the city, and the Hebrew place name), after the Dec 7 sweeps (Chabadpedia, research agents, COL, the amutot register, the Education Ministry's school data). Its chabad.org listing is in the first online directory (July 22 2004).",
-   "by": 2004,
+   "year": 1969,
+   "how": "stated",
+   "source": "https://chabadpedia.co.il/wiki/%D7%A4%D7%95%D7%A8%D7%98%D7%9C:%D7%A0%D7%97%D7%9C%D7%AA_%D7%94%D7%A8_%D7%97%D7%91%22%D7%93/%D7%94%D7%99%D7%A1%D7%98%D7%95%D7%A8%D7%99%D7%94",
+   "confidence": "medium",
+   "note": "Chabadpedia, 'פורטל:נחלת הר חב\"ד/היסטוריה' (the timeline of Nachalat Har Chabad, Kiryat Malachi's Chabad neighborhood; read Dec 10 through its API with Firecrawl, the line checked in the page's text): 'תשכ\"ט - הרבי מקים את נחלת הר חב\"ד, הרבי שולח שני ספרי תורה, נוסד תלמוד תורה חב\"ד, נוסד בית ספר בנות חב\"ד' (5729, 1969: the Rebbe sets up Nachalat Har Chabad ... the Chabad Talmud Torah and the Chabad girls' school are founded). This listing is Kiryat Malachi's Talmud Torah Chabad; 119345 ('Cheder Chabad', also 'תלמוד תורה חב\"ד') is the same Talmud Torah listed twice. Its chabad.org listing is in the first online directory (July 22 2004). MEDIUM (an encyclopedia timeline). Was no year by2004. Earlier note: No start year found: searched by COL's own search (Dec 9: its new-shluchim and anniversary announcements, the director's surname with the city, and the Hebrew place name), after the Dec 7 sweeps (Chabadpedia, research agents, COL, the amutot register, the Education Ministry's school data). Its chabad.org listing is in the first online directory (July 22 2004).",
+   "hebrewYear": 5729,
    "people": []
   },
   "119206": {
    "name": "Yeshivat Beis Haram",
    "city": "Kiryat Malachi",
    "shetach": "israel",
-   "year": null,
-   "how": "range",
-   "source": "https://www.chabad.org/jewish-centers/119206",
-   "confidence": "by2004",
-   "note": "No start year found: searched by COL's own search (Dec 9: its new-shluchim and anniversary announcements, the director's surname with the city, and the Hebrew place name), after the Dec 7 sweeps (Chabadpedia, research agents, COL, the amutot register, the Education Ministry's school data). Its chabad.org listing is in the first online directory (July 22 2004).",
-   "by": 2004,
+   "year": 1984,
+   "how": "stated",
+   "source": "https://chabadpedia.co.il/wiki/%D7%A4%D7%95%D7%A8%D7%98%D7%9C:%D7%A0%D7%97%D7%9C%D7%AA_%D7%94%D7%A8_%D7%97%D7%91%22%D7%93/%D7%94%D7%99%D7%A1%D7%98%D7%95%D7%A8%D7%99%D7%94",
+   "confidence": "medium",
+   "note": "Chabadpedia, 'פורטל:נחלת הר חב\"ד/היסטוריה' (the timeline of Nachalat Har Chabad, Kiryat Malachi's Chabad neighborhood; read Dec 10 through its API with Firecrawl, the line checked in the page's text): 'תשד\"מ – נוסדה ישיבת בית הר\"מ' (5744, 1983-84: Yeshivat Beis HaRam is founded). Its chabad.org listing is in the first online directory (July 22 2004). MEDIUM (an encyclopedia timeline). Was no year by2004. Earlier note: No start year found: searched by COL's own search (Dec 9: its new-shluchim and anniversary announcements, the director's surname with the city, and the Hebrew place name), after the Dec 7 sweeps (Chabadpedia, research agents, COL, the amutot register, the Education Ministry's school data). Its chabad.org listing is in the first online directory (July 22 2004).",
+   "hebrewYear": 5744,
    "people": []
   },
   "119208": {
@@ -68696,12 +68708,12 @@
    "name": "Chabad School - Girls",
    "city": "Kiryat Malachi",
    "shetach": "israel",
-   "year": null,
-   "how": "range",
-   "source": "https://www.chabad.org/jewish-centers/119311",
-   "confidence": "by2004",
-   "note": "No start year found: searched by COL's own search (Dec 9: its new-shluchim and anniversary announcements, the director's surname with the city, and the Hebrew place name), after the Dec 7 sweeps (Chabadpedia, research agents, COL, the amutot register, the Education Ministry's school data). Its chabad.org listing is in the first online directory (July 22 2004).",
-   "by": 2004,
+   "year": 1969,
+   "how": "stated",
+   "source": "https://chabadpedia.co.il/wiki/%D7%A4%D7%95%D7%A8%D7%98%D7%9C:%D7%A0%D7%97%D7%9C%D7%AA_%D7%94%D7%A8_%D7%97%D7%91%22%D7%93/%D7%94%D7%99%D7%A1%D7%98%D7%95%D7%A8%D7%99%D7%94",
+   "confidence": "medium",
+   "note": "Chabadpedia, 'פורטל:נחלת הר חב\"ד/היסטוריה' (the timeline of Nachalat Har Chabad, Kiryat Malachi's Chabad neighborhood; read Dec 10 through its API with Firecrawl, the line checked in the page's text): 'תשכ\"ט - הרבי מקים את נחלת הר חב\"ד, הרבי שולח שני ספרי תורה, נוסד תלמוד תורה חב\"ד, נוסד בית ספר בנות חב\"ד' (5729, 1969: the Rebbe sets up Nachalat Har Chabad ... the Chabad Talmud Torah and the Chabad girls' school are founded). This listing is Kiryat Malachi's Chabad girls' school ('בית הספר חב\"ד - בנות'); the Education Ministry's 1950 for it is its placeholder year for old schools. Its chabad.org listing is in the first online directory (July 22 2004). MEDIUM (an encyclopedia timeline). Was no year by2004. Earlier note: No start year found: searched by COL's own search (Dec 9: its new-shluchim and anniversary announcements, the director's surname with the city, and the Hebrew place name), after the Dec 7 sweeps (Chabadpedia, research agents, COL, the amutot register, the Education Ministry's school data). Its chabad.org listing is in the first online directory (July 22 2004).",
+   "hebrewYear": 5729,
    "people": []
   },
   "119333": {
@@ -68720,12 +68732,12 @@
    "name": "Cheder Chabad",
    "city": "Kiryat Malachi",
    "shetach": "israel",
-   "year": null,
-   "how": "range",
-   "source": "https://www.chabad.org/jewish-centers/119345",
-   "confidence": "by2004",
-   "note": "No start year found: searched by COL's own search (Dec 9: its new-shluchim and anniversary announcements, the director's surname with the city, and the Hebrew place name), after the Dec 7 sweeps (Chabadpedia, research agents, COL, the amutot register, the Education Ministry's school data). Its chabad.org listing is in the first online directory (July 22 2004).",
-   "by": 2004,
+   "year": 1969,
+   "how": "stated",
+   "source": "https://chabadpedia.co.il/wiki/%D7%A4%D7%95%D7%A8%D7%98%D7%9C:%D7%A0%D7%97%D7%9C%D7%AA_%D7%94%D7%A8_%D7%97%D7%91%22%D7%93/%D7%94%D7%99%D7%A1%D7%98%D7%95%D7%A8%D7%99%D7%94",
+   "confidence": "medium",
+   "note": "Chabadpedia, 'פורטל:נחלת הר חב\"ד/היסטוריה' (the timeline of Nachalat Har Chabad, Kiryat Malachi's Chabad neighborhood; read Dec 10 through its API with Firecrawl, the line checked in the page's text): 'תשכ\"ט - הרבי מקים את נחלת הר חב\"ד, הרבי שולח שני ספרי תורה, נוסד תלמוד תורה חב\"ד, נוסד בית ספר בנות חב\"ד' (5729, 1969: the Rebbe sets up Nachalat Har Chabad ... the Chabad Talmud Torah and the Chabad girls' school are founded). This listing ('Cheder Chabad', in Hebrew 'תלמוד תורה חב\"ד') is Kiryat Malachi's Talmud Torah Chabad; 119205 is the same Talmud Torah listed twice. Its chabad.org listing is in the first online directory (July 22 2004). MEDIUM (an encyclopedia timeline). Was no year by2004. Earlier note: No start year found: searched by COL's own search (Dec 9: its new-shluchim and anniversary announcements, the director's surname with the city, and the Hebrew place name), after the Dec 7 sweeps (Chabadpedia, research agents, COL, the amutot register, the Education Ministry's school data). Its chabad.org listing is in the first online directory (July 22 2004).",
+   "hebrewYear": 5729,
    "people": []
   },
   "119368": {
@@ -70391,13 +70403,18 @@
    "name": "Chabad of Bat Ayin",
    "city": "Gush Etzion",
    "shetach": "israel",
-   "year": null,
-   "how": "range",
-   "source": "https://www.chabad.org/jewish-centers/118445",
-   "confidence": "by2004",
-   "note": "No start year found: searched by COL's own search (Dec 9: its new-shluchim and anniversary announcements, the director's surname with the city, and the Hebrew place name), after the Dec 7 sweeps (Chabadpedia, research agents, COL, the amutot register, the Education Ministry's school data). Its chabad.org listing is in the first online directory (July 22 2004).",
-   "by": 2004,
-   "people": []
+   "year": 1999,
+   "how": "anniversary",
+   "source": "https://crownheights.info/shlichus/35054/spiritual-organic-jewish-living-in-bat-ayin/",
+   "confidence": "medium",
+   "note": "CrownHeights.info, 26 May 2011, 'Spiritual, Organic Jewish Living in Bat Ayin' (read Dec 10 with a plain fetch, its datePublished 2011-05-26): 'Chabad representatives Rabbi Ramiel and Sylvia Maor were one of Bat Ayin's founders, twenty years ago' and 'Twelve years ago, the Maors received the go ahead to make their informal holiday programs and Torah classes an official Chabad center branch. They turned their three bedroom home into a Chabad house'. So the Chabad house about 1999 (the settlement and their informal work from about 1991). Its chabad.org listing is in the first online directory (July 22 2004). MEDIUM ('twelve years ago' in a dated article). Was no year by2004. Earlier note: No start year found: searched by COL's own search (Dec 9: its new-shluchim and anniversary announcements, the director's surname with the city, and the Hebrew place name), after the Dec 7 sweeps (Chabadpedia, research agents, COL, the amutot register, the Education Ministry's school data). Its chabad.org listing is in the first online directory (July 22 2004).",
+   "people": [
+    {
+     "name": "Rabbi Ramiel Maor",
+     "role": "founder",
+     "from": "1999"
+    }
+   ]
   },
   "118452": {
    "name": "Chabad of Torat Chaim -Tel Aviv",
@@ -73122,12 +73139,19 @@
    "name": "Chabad of the Golan – Bnei Yehuda",
    "city": "Bnei Yehuda",
    "shetach": "israel",
-   "year": null,
-   "how": "range",
-   "source": "",
-   "confidence": "open",
-   "note": "No start year found: searched by COL's own search (Dec 9: its new-shluchim and anniversary announcements, the director's surname with the city, and the Hebrew place name), after the Dec 7 sweeps (Chabadpedia, research agents, COL, the amutot register, the Education Ministry's school data). Not on chabad.org, so no listing date either.",
-   "people": []
+   "year": 2020,
+   "how": "stated",
+   "source": "https://chabadpedia.co.il/wiki/%D7%A9%D7%9C%D7%95%D7%9D_%D7%93%D7%95%D7%91%D7%A2%D7%A8_%D7%94%D7%A8%D7%A6%D7%9C",
+   "confidence": "medium",
+   "note": "Chabadpedia, 'שלום דובער הרצל' (read Dec 10 through its API with Firecrawl, the line checked): 'בשנת תש\"פ הביא את חתנו הרב מנחם מענדל גורליק לשמש כשליח ורב הישוב בני יהודה, בשנת תשפ\"ב נפתח בית חב\"ד במקום' (in 5780, 2019-20, he brought his son-in-law Rabbi Menachem Mendel Gorelik as shliach and rav of Bnei Yehuda; in 5782, 2021-22, a Chabad house opened there). The shliach's start is taken (5780); the house's opening (5782) is in the note. MEDIUM (a biography with the year). Was no year open. Earlier note: No start year found: searched by COL's own search (Dec 9: its new-shluchim and anniversary announcements, the director's surname with the city, and the Hebrew place name), after the Dec 7 sweeps (Chabadpedia, research agents, COL, the amutot register, the Education Ministry's school data). Not on chabad.org, so no listing date either.",
+   "hebrewYear": 5780,
+   "people": [
+    {
+     "name": "Rabbi Menachem Mendel Gorelik",
+     "role": "founder",
+     "from": "2020"
+    }
+   ]
   },
   "extra-il-hadera-haotzar": {
    "name": "Chabad of Hadera – HaOtzar",
