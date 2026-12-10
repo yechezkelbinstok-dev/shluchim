@@ -338,7 +338,7 @@ Owner, Dec 9: "WHY IS YOUR PROGRESS SO SHIT ... FIND ANYTHING ... BATCHES AND 20
   years filled (marked `sinceFrom: "2024-2025"`), Andorra and Monaco added (not called in 2026), earlier counts for
   the "multiple" countries kept as `nEarlier` (not on the map), Australia's and South America's 2025 totals as
   `regional2025`. Against our first center (`work/founding-years/rollcall/apply2.py`, notes tagged "Kinus roll calls
-  2024-2026"): 30 agree (9 one-listing countries low -> medium: Croatia, Iceland, Monaco, Norway, Serbia, Ghana,
+  2024-2026"): 30 agree (9 one-listing countries went low -> medium, then back to low, owner: "put them on low" (apply4.py): Croatia, Iceland, Monaco, Norway, Serbia, Ghana,
   Rwanda, St. Barts, St. Lucia); 23 differ, note only, ours kept (e.g. Andorra 2013 vs our 2024, Kenya 2017 vs 2023,
   Wales 2012 vs 2024). Then (owner: "use the video for those ones. Keep it low") the five whose year was The Rebbe's
   Impact alone take the roll call's, LOW (apply3.py): Tunisia 1951, New Caledonia 2015, Scotland 1978, South Africa
