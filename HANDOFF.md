@@ -76,8 +76,9 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
   Paris 17e Courcelles 2020 medium, from hassidout's WordPress search); batch r6-05, 6 more (Central Coast 2026
   high; Katowice 2024, Strasbourg 1975, Sarcelles Tiferet Bachurim 2011, Mazargues 2018 medium; CYP Slovakia 2022
   low) and Marseille 9ème up to high; batch r6-06 (Merkos new-shluchim grants): St Petersburg Nevsky 2022 low, CYP
-  Slovakia up to medium. Mushrooms don't count; every other house on the map does, chabad.org
-  listing or not: Round 6 = 25 plus Nevsky (low). Charidy pages work for France ("depuis X ans"); Anash, Lubavitch.com and ChabadInfo
+  Slovakia up to medium; batch r6-07 (the 84 undated houses in the rest of the world, by country): 25 start years
+  (list in last-67.md). Mushrooms don't count; every other house on the map does, chabad.org
+  listing or not: r6-01 to r6-06 = 25 plus Nevsky (low); r6-07 = 25. Charidy pages work for France ("depuis X ans"); Anash, Lubavitch.com and ChabadInfo
   WordPress search work for all. last-67.md "Round 6".
 - Listing date as a year outside the US/Canada (Dec 9, high years vs listings after 22 Jul 2004): 3+ years late for
   24% of 90 (16% of the 79 founded 2005 or later); the US/Canada 9% of 657 (4% of 617). Late ones are mostly

@@ -191,7 +191,7 @@ Kikar Hamedina 2017 (weaker).
   (proxy auto; a near timestamp redirects to the closest copy). Alexandria `web-archive-org` `captures/history`
   (5 credits) lists the oldest copies or the one closest to a date.
 
-## Round 6 (Dec 9): listings outside Israel, the US and Canada; batches r6-01 (9 start years), r6-02 (7), r6-03 (3), r6-04 (2), r6-05 (6), r6-06 (1)
+## Round 6 (Dec 9): listings outside Israel, the US and Canada; batches r6-01 (9 start years), r6-02 (7), r6-03 (3), r6-04 (2), r6-05 (6), r6-06 (1), r6-07 (25)
 Worklist: the 399 official undated listings outside Israel, the US and Canada (mushrooms left out). Sources: the
 director's surname + city in COLlive, CrownHeights.info, ChabadInfo, Anash (WP JSON) and COL search; lubavitch.com
 center pages for each house's own site, then that site's about page. `batches/r6-01.json` (`tools/r6/r601.py`):
@@ -322,6 +322,26 @@ house). Same surname, other houses: Naparstek (Bordeaux, Martinique, Maple Grove
 Marseille 10e), Pink, Gurewitz, Spiero, Katzman, Schochet, Bernstein, Blesofsky.
 Also done: Anash searched by rabbi surname for the 66 houses without their own listing (62 queries, then the rare
 surnames alone): nothing new (Aubervilliers: Nisilevitch "over 4 decades"; Fréjus mikvah 2019 only).
+
+### Batch r6-07 (Dec 10): the 84 undated houses in the rest of the world, by country
+`batches/r6-07.json` (`tools/r6/r607.py`). Owner, Dec 10: "Go through the 84 ones in the rest of the ... world by
+country" (houses outside Israel, the US/Canada, France and Russia with no year; worklist in the scratchpad, rw84.json).
+25 start years, plus Hobart (120143, 1984), which the research page files with the mikvahs because of its name.
+- High: Rovno 2004, Zhitomir Small Communities 1997, Tasmania 1984, Neutral Bay 2025, Sant Cugat 2026, Shaarei
+  Tsedek Curaçao 2017, Crans-Montana 2022 (the community's own 2024 application to the Swiss federation, on Scribd).
+- Medium: Campinas 2006, Dnepr Levy Yitzchok 2020, Ivano-Frankivsk 1989 (a local rabbi), The Hague 1986 (permanent
+  house between 1986 and 1994), Haarlem 1996 (Digibron excerpt only), Amersfoort 1982, Chassidim Shul 2006, Campus
+  Johannesburg 2015, Guadalajara 1997, Buda Mountains 2024, Lidingö 2025, Montego Bay welcome center 2017 (matched by
+  address), Riyadh 2021 (Herzog; ynet Aug 2022 "a year ago"), Tirana 2022 (Or Yitzhak synagogue, a travel guide),
+  Goa Anjuna 2005 (Chabad.fm's 2007 list of India's houses: 5765).
+- Low: Kecskemét 2022 ("since 2022" may be when he joined EMIH), Ukrainian Community Budapest 2023 (matched by
+  inference), Bucharest Yeshua Tova 1999 ("shortly after" 1999).
+No year found: Itaim (CNPJ 2000, a bound only), Como ("newly opened" Jul 2025, after its listing), Hamakom (there by
+2011-12), Mainz, Prestwich (Companies House 2018, a bound), Pilar, Yerba Buena, Avellaneda, Córdoba Centro, Vicente
+López, the other UK, Germany, Victoria, Uzbekistan and Italy houses, Doebling, Cascais, Silver Coast, Northland,
+Wellington, Queens Park (Treitel's Moriah date is the shul's), Crete Hersonissos (came after nine years in Beijing,
+not dated), Bosques, Nicosia campus, Berchem, Koh Phangan, Nichada, Dorado, Even Chen Bangkok, Khmelnytskyi, Odessa
+University, Agadir, Bansko, both Moldova houses, Central Madrid.
 
 ## Leads per listing (to verify, then enter)
 - **Chabad of Canton MA (4881009, now 2020 by listing, low):** its 2022 campaign page
