@@ -31,6 +31,17 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
 
 **No deploy checks after research pushes (owner, Dec 8: "I don't want you to be checking every time now. Page deploying ... I don't want that to become a new step of the research").** Push and report; don't poll GitHub Actions or Pages.
 
+## ▶ Dec 10: the Paris Lishka verified (owner: "is it actually [official]? Or is it like edry in Japan ... not under azimov???")
+- Official, not a mushroom: the Frierdiker Rebbe's European office (opened as the refugee office, 15 Kislev 5707 /
+  Dec 1946), headed by Rabbi Binyomin Gorodetsky, his and then the Rebbe's representative for Europe and North Africa,
+  until his passing; then his son Rabbi Sholom Ber Gorodetsky (d. 25 Iyar 5782); today the grandson Rabbi Yosef Yitzchak
+  (Yossi) Gorodetsky (its site: sent by the Rebbe in 1992), with Rabbi Reuven Matusof, whom the Rebbe himself placed
+  there (about 5742) and who runs it day to day (Chabadpedia "לשכת ליובאוויטש האירופאית"; loubavitchfrance.fr "Bureau
+  Lichka Lubavitch"; COL 2005, Chabad Info). Listed on chabad.org (5607696, 8 rue Meslay, Paris 3e) and lubavitch.com.
+- Not under Rabbi Azimov: a separate, older Merkos office beside Beth Loubavitch (the Azimovs' Paris network). Its site
+  calls itself "Chabad of France | Merkos L'Inyonei Chinuch" and lists all French houses, but that is its directory,
+  not a chain of command. France's head shliach on the map stays Mendy Azimov.
+
 ## ▶ Dec 10: Facebook page creation dates (batch fb-01, `work/founding-years/facebook/`)
 - The owner connected Apify with its Facebook tools (custom connector `https://mcp.apify.com?tools=actors,docs,storage,
   apify/facebook-pages-scraper,apify/facebook-posts-scraper`). `facebook-pages-scraper` returns `creation_date` (Page
@@ -3920,8 +3931,8 @@ fetching can't reach.
     Longjumeau, Colombes, Aulnay, Arcueil, Montmagny) were on chabad.org only as personnel of the "Beit Loubavitch
     Centre Siège" listing (330228), so they showed at the Paris HQ. Dots: exact where the delegate's address geocoded
     (5), on the street where only the street did (6), the town where no address is published (12).
-  - Sweep: **France — the rest** (Oct 11). Sources: Chabad of France's own directory (Lichka / Merkos France,
-    loubavitchfrance.fr/en/city/…, 144 towns, 243 entries), the Consistoire de France's community map (its public API),
+  - Sweep: **France — the rest** (Oct 11). Sources: the Paris Lishka's directory (Bureau Lubavitch Européen,
+    loubavitchfrance.fr/en/city/…, 144 towns, 243 entries; it lists every French Chabad house, Beth Loubavitch's too), the Consistoire de France's community map (its public API),
     the French association register (recherche-entreprises.api.gouv.fr, every active "Habad/Loubavitch/Chabad"
     association), Habad Lyon's site (habadlyon.info) and Beth Loubavitch's delegate list again. Every house was geocoded
     to its house number (IGN geocoder, data.geopf.fr) and matched to the map by name and distance. Added 36:
