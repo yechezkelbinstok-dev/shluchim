@@ -45,9 +45,9 @@ put('extra-fr-neuilly-plaisance', 2019, 'news', 'high',
 
 TRI = ("The Rebbe's Impact (therebbesimpact.com; its Chabad Center and Shliach records come from Merkos's lists; owner, "
        "Dec 7: 'use that when there isn't currently a better source'), matched by hand Dec 10: ")
-END = " Medium until a source from the time turns up."
+END = " Low (owner, Dec 10: 'I think it should probably be low if it's from that website'; it was medium) until a source from the time turns up."
 def tri(i, year, rec, why):
-    put(i, year, 'list', 'medium', 'https://therebbesimpact.com/', TRI + rec + " gives " + str(year) + ". " + why + END)
+    put(i, year, 'list', 'low', 'https://therebbesimpact.com/', TRI + rec + " gives " + str(year) + ". " + why + END)
 C = lambda t: "its 'Chabad Center' record '" + t + "'"
 S = lambda t: "the couple record '" + t + "'"
 # France, Russia, North America

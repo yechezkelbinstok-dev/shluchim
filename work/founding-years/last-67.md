@@ -373,7 +373,7 @@ priority. as well as Russia." Order: France and Russia, then the rest of the wor
   Apr 2019, "New Chabad center opens"), Chisinau airport 2022 (ChabadInfo, Sep 2022).
 - Medium: Napoli 2016 (COLlive, Oct 2020: the Pihas running the Amalfi coast center "for the past 4 years"), Cascais
   2013 (Portuguese Jewish News, 2022: Chabad Portugal "Starting in 2013 ... based in a beautiful Villa in Cascais").
-- Medium, The Rebbe's Impact matched by hand (68): its records were captured again (`therebbesimpact-capture.mjs`)
+- The Rebbe's Impact matched by hand (68), entered medium, then low the same day with all its years (owner, Dec 10: "I think it should probably be low if it's from that website"): its records were captured again (`therebbesimpact-capture.mjs`)
   and set against every undated house (`tools/r7/tri/`: `near.py`, `ilmatch.py`, `decide7.py`, run from the scratchpad, the rules of
   `tools/tri-merkos/decide.py`). Used: a 'Chabad Center' record with the house's own name, or the director's own
   couple record (his only house, at its place); none after the house's listing or outside what was known; no 2026

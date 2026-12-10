@@ -84,6 +84,10 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
   r7-01, 5 start years (Paris 20 Couronnes 1987, Paris 15 1993, Montgolfier 2020, Moscow Izmailovo 2013, Koh Phangan
   2023); batch r7-02, 73 (Aix 1986, Neuilly-Plaisance 2019, Chisinau airport 2022 high; Napoli 2016, Cascais 2013;
   68 from The Rebbe's Impact matched by hand to undated houses, 46 of them Israeli). last-67.md "Round 7".
+- **Owner, Dec 10: "Who said it should be medium? I think it should probably be low if it's from that website, right?"**
+  Every year that rests on therebbesimpact.com alone is now LOW: 823 that were medium (the Dec 7 run's and r7-02's
+  68), the 355 already low stay. Medium was my choice on Dec 7, not the owner's; the owner had said only to use it
+  "when there isn't currently a better source". The about text of data/founding-years.json says so.
 - Listing date as a year outside the US/Canada (Dec 9, high years vs listings after 22 Jul 2004): 3+ years late for
   24% of 90 (16% of the 79 founded 2005 or later); the US/Canada 9% of 657 (4% of 617). Late ones are mostly
   pre-2005 centers listed later. Israel 25% of 16.
@@ -705,7 +709,7 @@ Owner, Dec 9: "WHY IS YOUR PROGRESS SO SHIT ... FIND ANYTHING ... BATCHES AND 20
   2002), the chabad.org listing date (~30), an older body's date (Agudas Chassidei Chabad 1924), and 2026 = unknown
   (132 center records 2026, none 2025). Reading: Merkos's records are of couples sent, not of centers' starts.
   downgrade.py: the 387 TRI years with an earlier couple of the director's surname nearby (the successor pattern;
-  rough on common names) went medium → low with a note. TRI years now: 829 medium, 388 low.
+  rough on common names) went medium → low with a note. TRI years now: 829 medium, 388 low (Dec 10: all low, see Round 7).
 
 ## ▶ Dec 7: Southern Nevada a shetach of its own, Shea Harlig: Nevada south of 38.5°N (LIVE)
 - Owner: "Shia harlig does not answer actually de facto to Cunin, but of course Northern does". First built on county
