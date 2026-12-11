@@ -400,7 +400,7 @@ VOICE = {
         dict(text='The Alter Rebbe is arrested a second time, on graver charges, and taken to Petersburg', place='ליאזנא', to='פטרבורג',
              date='1800-10-13', heb='כ"ד תשרי תקס"א'),
         dict(text='Freed, he is ordered by the government to live in Petersburg, far from his chassidim', place='פטרבורג', date='1800-12-14', heb='כ"ז כסלו תקס"א'),
-        dict(text="A chassid tells Prince Lubomirski, a powerful Polish nobleman, how much the chassidim are suffering. The prince meets the Alter Rebbe, and offers to get him permission to live in one of the prince's own towns. The Alter Rebbe chooses Liadi",
+        dict(text="A chassid tells Prince Lubomirski, a powerful Polish nobleman, how much the chassidim are suffering. The prince meets the Alter Rebbe, and offers to get him permission to settle in one of his own towns. The Alter Rebbe chooses Liadi",
              place='פטרבורג', date='1801', heb='תקס"א'),
         dict(text='The prince has houses built in Liadi for the Alter Rebbe and his chassidim, and the Alter Rebbe arrives there with 5,000 chassidim',
              place='פטרבורג', to='ליאדי', date='1801-07-24', heb='י"ד מנחם אב תקס"א')]),
