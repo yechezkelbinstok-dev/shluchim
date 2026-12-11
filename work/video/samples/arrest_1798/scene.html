@@ -1,0 +1,88 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:'EBG';src:url(fonts/SlGDmQSNjdsmc35JDF1K5E55YMjF_7DPuGi-6_RUAw.ttf);font-weight:400}
+@font-face{font-family:'EBG';src:url(fonts/SlGDmQSNjdsmc35JDF1K5E55YMjF_7DPuGi-2fRUAw.ttf);font-weight:500}
+@font-face{font-family:'EBG';src:url(fonts/SlGFmQSNjdsmc35JDF1K5GRwUjcdlttVFm-rI7e8QI96.ttf);font-style:italic}
+@font-face{font-family:'FRL';src:url(fonts/j8_96_fAw7jrcalD7oKYNX0QfAnPcbzNEEB7OoicBw73YVqQ.ttf);font-weight:500}
+html,body{margin:0;background:#000}canvas{display:block}
+</style></head><body><canvas id="c" width="1920" height="1080"></canvas>
+<span style="font-family:EBG;position:absolute;opacity:0">a</span><span style="font-family:EBG;font-style:italic;position:absolute;opacity:0">a</span><span style="font-family:FRL;position:absolute;opacity:0">א</span>
+<script>
+const D = JSON_DATA;
+const cv = document.getElementById('c'), g = cv.getContext('2d'), W = 1920, H = 1080;
+const ease = x => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
+const lerp = (a, b, t) => a + (b - a) * t;
+const C = D.cities, L = C['Liozna'], P = C['Petersburg'];
+// paper grain, made once
+const grain = document.createElement('canvas'); grain.width = W; grain.height = H;
+{ const q = grain.getContext('2d'), im = q.createImageData(W, H); let s = 7;
+  for (let i = 0; i < im.data.length; i += 4) { s = (s * 16807) % 2147483647; const v = 128 + ((s % 61) - 30);
+    im.data[i] = im.data[i+1] = im.data[i+2] = v; im.data[i+3] = 255; } q.putImageData(im, 0, 0); }
+const fill = {'Russian Empire':'#dbc79f','Kingdom of Prussia':'#ddd5c2','Habsburg Monarchy':'#dfd8c6','Ottoman Empire':'#e3d8c1','Kingdom of Sweden':'#e0d9c7'};
+function cam(t) {
+  const a = ease((t - 0.6) / 3.6);
+  const c0 = [ (L[0] + P[0]) / 2 - 250, (L[1] + P[1]) / 2 - 300 ], c1 = [ (L[0] + P[0]) / 2 + 60, (L[1] + P[1]) / 2 - 90 ];
+  return { cx: lerp(c0[0], c1[0], a), cy: lerp(c0[1], c1[1], a), k: Math.exp(lerp(Math.log(0.62), Math.log(1.32), a)) };
+}
+function path(rings, m) { g.beginPath(); for (const r of rings) { r.forEach((p, i) => { const x = W/2 + (p[0]-m.cx)*m.k, y = H/2 - (p[1]-m.cy)*m.k; i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.closePath(); } }
+function line(pts, m) { g.beginPath(); pts.forEach((p, i) => { const x = W/2 + (p[0]-m.cx)*m.k, y = H/2 - (p[1]-m.cy)*m.k; i ? g.lineTo(x, y) : g.moveTo(x, y); }); }
+const scr = (p, m) => [W/2 + (p[0]-m.cx)*m.k, H/2 - (p[1]-m.cy)*m.k];
+// the route: a gentle curve from Liozna north to Petersburg
+const ctrl = [ (L[0]+P[0])/2 - 160, (L[1]+P[1])/2 ];
+function bez(u) { const a = (1-u)*(1-u), b = 2*(1-u)*u, c = u*u; return [a*L[0]+b*ctrl[0]+c*P[0], a*L[1]+b*ctrl[1]+c*P[1]]; }
+function draw(t) {
+  const m = cam(t);
+  g.fillStyle = '#c9d3cd'; g.fillRect(0, 0, W, H);
+  // water lines along the coast
+  g.lineJoin = 'round';
+  for (const [w, col] of [[26,'#c2ccc6'],[20,'#c9d3cd'],[14,'#bfcac4'],[9,'#c9d3cd']]) { g.lineWidth = w; g.strokeStyle = col; for (const p of D.land) { path(p, m); g.stroke(); } }
+  g.fillStyle = '#e8e0cc'; for (const p of D.land) { path(p, m); g.fill(); }
+  for (const s of D.pol) { const f = fill[s.name]; if (!f) continue; g.fillStyle = f; for (const p of s.polys) { path(p, m); g.fill('evenodd'); } }
+  g.fillStyle = '#c9d3cd'; for (const p of D.lakes) { path(p, m); g.fill(); }
+  g.strokeStyle = 'rgba(110,135,130,0.55)'; g.lineWidth = 1; for (const r of D.rivers) { line(r, m); g.stroke(); }
+  g.strokeStyle = 'rgba(112,94,66,0.7)'; g.lineWidth = 1.5; g.setLineDash([7, 5]);
+  for (const b of D.borders) { line(b, m); g.stroke(); }
+  g.setLineDash([]);
+  g.strokeStyle = '#857c6b'; g.lineWidth = 1.1; for (const p of D.land) { path(p, m); g.stroke(); }
+  // country names, spaced italic
+  g.textAlign = 'center'; g.fillStyle = 'rgba(120,98,62,0.75)'; g.font = 'italic 34px EBG';
+  for (const [n, ll] of [['R U S S I A N   E M P I R E', [700, 380]], ['P R U S S I A', [-800, 10]]]) { const [x, y] = scr(ll, m); g.fillText(n, x, y); }
+  // towns
+  for (const [n, p] of Object.entries(C)) {
+    const [x, y] = scr(p, m), main = n === 'Liozna' || n === 'Petersburg';
+    if (y > H - 250 && !main) continue;
+    g.fillStyle = '#3a3226'; g.beginPath(); g.arc(x, y, main ? 5.5 : 3.2, 0, 7); g.fill();
+    g.font = (main ? '500 32px' : '24px') + ' EBG'; g.textAlign = 'left'; g.fillStyle = main ? '#2a2219' : 'rgba(58,50,38,0.85)';
+    if (y > H - 250 && !main) continue; g.fillText(n, x + 10, y - 9);
+  }
+  // the route draws in
+  const u = ease((t - 4.0) / 4.6);
+  if (u > 0) {
+    const N = 120, pts = []; for (let i = 0; i <= N * u; i++) pts.push(bez(i / N)); pts.push(bez(u));
+    g.strokeStyle = '#7b2a1d'; g.lineWidth = 4; g.lineCap = 'round'; g.setLineDash([14, 9]); line(pts, m); g.stroke(); g.setLineDash([]);
+    const [x, y] = scr(bez(u), m); g.fillStyle = '#7b2a1d'; g.beginPath(); g.arc(x, y, 7, 0, 7); g.fill();
+    if (u >= 1) { const a = ease((t - 8.7) / 0.8); g.globalAlpha = a; g.font = 'italic 26px EBG'; g.fillStyle = '#5a2016'; g.fillText('the Petropavlovsk fortress', x + 12, y + 30); g.globalAlpha = 1; }
+  }
+  // grain and vignette
+  g.globalCompositeOperation = 'overlay'; g.globalAlpha = 0.10; g.drawImage(grain, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+  const v = g.createRadialGradient(W/2, H/2, H*0.45, W/2, H/2, H*1.05); v.addColorStop(0, 'rgba(60,45,25,0)'); v.addColorStop(1, 'rgba(60,45,25,0.28)'); g.fillStyle = v; g.fillRect(0, 0, W, H);
+  // date
+  const da = ease((t - 0.3) / 0.9); g.globalAlpha = da;
+  g.textAlign = 'left'; g.fillStyle = '#2a2219'; g.font = '500 46px FRL'; g.direction = 'rtl'; g.textAlign = 'right'; g.fillText('כ״ד תשרי תקנ״ט', 76 + g.measureText('כ״ד תשרי תקנ״ט').width, 112); g.direction = 'ltr'; g.textAlign = 'left';
+  g.font = 'italic 30px EBG'; g.fillStyle = '#4a3f30'; g.fillText('4 October 1798', 76, 156);
+  g.globalAlpha = 1;
+  // caption, low on the page, no box: a soft wash of paper behind it
+  const ca = ease((t - 1.4) / 1.0);
+  if (ca > 0) {
+    const gr = g.createLinearGradient(0, H - 260, 0, H); gr.addColorStop(0, 'rgba(236,229,212,0)'); gr.addColorStop(1, 'rgba(236,229,212,0.92)');
+    g.globalAlpha = ca; g.fillStyle = gr; g.fillRect(0, H - 260, W, 260);
+    g.fillStyle = '#2a2219'; g.font = '40px EBG'; g.textAlign = 'left';
+    const words = 'The Alter Rebbe is arrested in Liozna and taken to Petersburg, where he is held in the Petropavlovsk fortress as a rebel against the crown'.split(' ');
+    let lineTxt = '', y = H - 128; const lines = [];
+    for (const w of words) { const tst = lineTxt ? lineTxt + ' ' + w : w; if (g.measureText(tst).width > 1280) { lines.push(lineTxt); lineTxt = w; } else lineTxt = tst; }
+    lines.push(lineTxt); y = H - 70 - (lines.length - 1) * 52;
+    for (const l of lines) { g.fillText(l, 76, y); y += 52; }
+    g.globalAlpha = 1;
+  }
+}
+window.draw = draw;
+</script></body></html>
