@@ -60761,9 +60761,9 @@
    "year": null,
    "how": "range",
    "source": "https://www.chabad.org/jewish-centers/119817",
-   "confidence": "by2004",
-   "note": "No start year found. Noisy-le-Grand (Rabbi David Benchetrit). Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
-   "by": 2004,
+   "confidence": "range",
+   "note": "Not a start year (Dec 11): AlloDons appeal after the Purim fire (about 2023; read Dec 11 through Firecrawl, the quote checked on the page): 'Forty years ago, a young medical student got the revelation of his life when he met the Rebbe in Yechidus ... This man became Chabad and founded in his own house one of the first Beis Chabad in France ... Dr./Rabbi David Benchetrit' and 'the construction of a Mikve in their garden in 5748-1988'. No year for the founding itself; it was running by 1988. (https://www.allodons.fr/incendie-beth-habad-noisy/c-3372-t-25558?locale=en) No start year found. Noisy-le-Grand (Rabbi David Benchetrit). Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+   "by": 1988,
    "people": []
   },
   "464530": {
@@ -61931,11 +61931,10 @@
    "name": "Jewish Community of Bryansk",
    "city": "Bryansk",
    "shetach": "russia",
-   "how": "range",
-   "source": "https://archive.org/details/jewishtravelguide2000_0000",
-   "confidence": "range",
-   "note": "Not a start year (Dec 9): the old directory line only shows it existed by 2000. No start year found. Old printed directories (Dec 9; the Internet Archive's lending copies, read through its full-text search, the line checked in the search's text): The Jewish Travel Guide (2000) (https://archive.org/details/jewishtravelguide2000_0000): 'Bryansk | Synagogues | Lubavitch Synagogue of Bryansk | 27a Uritskovo Street 241000' (the same line in the 2001, 2002 and 2003 editions; the 1994 and 1996 editions list only Klintsy in the region). Today's address is Fokina 108A, so it moved. So Lubavitch by 2000; FEOR's 1992 is the community's registration, not when Chabad's began. Before: by 2004. No start year found. FEOR (the Federation of Jewish Communities of Russia, Chabad's umbrella body there), its page for Bryansk (read Dec 8, the quote checked on the page): the community 'была официально зарегистрирована в 1992 г.' (was officially registered in 1992). Chabadpedia (the Chabad wiki encyclopedia), the article on Rabbi Menachem Mendel Zaklas (read Dec 8, the quote checked on the page): married in 5765 (2004-05), 'זמן קצר לאחר החתונה הם יצאו בשליחות הרבי לבריאנסק ... לפתוח שם בית חב\"ד' (shortly after the wedding they went to Bryansk to open a Chabad house), which is after this listing went up, so someone else, or FEOR, ran it before him. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up. Research Dec 8 (ru-03): Rabbi Yitzchak Roitman has been Bryansk's rabbi since 1992 (jewish.ru interview 10286, 2001; Lechaim no. 92 in FEOR's news); whether he came as Chabad's is not stated. Rabbi Zaklas came in 2006. Left by2004.",
-   "by": 2000,
+   "how": "anniversary",
+   "source": "https://www.lechaim.ru/ARHIV/92/fede.htm",
+   "confidence": "low",
+   "note": "Lechaim (FEOR's magazine), issue 92, Dec 1999/Jan 2000, 'Праздник Хануки в Брянске' (read Dec 11 through Firecrawl, the quote checked on the page): 'Для брянской еврейской общины 1999 год стал в какой-то степени юбилейным. Пять лет назад, когда в город приехал раввин Ицхак Ройтман, для нее началась новая жизнь' (five years ago, when Rabbi Yitzchak Roitman came to the city). Jewish.ru interview with Roitman, Aug 2003 (https://jewish.ru/ru/interviews/articles/11511/): 'После девяти лет жизни в этом городе' (after nine years living in this city), which also counts back to 1994. Roitman built the Chabad library site chassidus.ru, his school was paid for by Or Avner and FEOR, and his synagogue on Uritskogo Street was listed as 'Lubavitch Synagogue of Bryansk' by 2000 (Jewish Travel Guide 2000); Menachem Mendel Zaklas replaced him in 2006 (REGNUM via yansk.ru, 7 Jun 2011, which says the community 'активно начала действовать в 2000 году благодаря раввину Ицхаку Ройтману'). Low: both years are counted back from 'X years', and no source says outright that Roitman came as a Chabad rabbi. Before: no year (range). Not a start year (Dec 9): the old directory line only shows it existed by 2000. No start year found. Old printed directories (Dec 9; the Internet Archive's lending copies, read through its full-text search, the line checked in the search's text): The Jewish Travel Guide (2000) (https://archive.org/details/jewishtravelguide2000_0000): 'Bryansk | Synagogues | Lubavitch Synagogue of Bryansk | 27a Uritskovo Street 241000' (the same line in the 2001, 2002 and 2003 editions; the 1994 and 1996 editions list only Klintsy in the region). Today's address is Fokina 108A, so it moved. So Lubavitch by 2000; FEOR's 1992 is the community's registration, not when Chabad's began. Before: by 2004. No start year found. FEOR (the Federation of Jewish Communities of Russia, Chabad's umbrella body there), its page for Bryansk (read Dec 8, the quote checked on the page): the community 'была официально зарегистрирована в 1992 г.' (was officially registered in 1992). Chabadpedia (the Chabad wiki encyclopedia), the article on Rabbi Menachem Mendel Zaklas (read Dec 8, the quote checked on the page): married in 5765 (2004-05), 'זמן קצר לאחר החתונה הם יצאו בשליחות הרבי לבריאנסק ... לפתוח שם בית חב\"ד' (shortly after the wedding they went to Bryansk to open a Chabad house), which is after this listing went up, so someone else, or FEOR, ran it before him. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up. Research Dec 8 (ru-03): Rabbi Yitzchak Roitman has been Bryansk's rabbi since 1992 (jewish.ru interview 10286, 2001; Lechaim no. 92 in FEOR's news); whether he came as Chabad's is not stated. Rabbi Zaklas came in 2006. Left by2004.",
    "people": [],
    "earlier": [
     {
@@ -61945,7 +61944,8 @@
      "source": "https://archive.org/details/jewishtravelguide2000_0000",
      "note": "listed 2000-2003"
     }
-   ]
+   ],
+   "year": 1994
   },
   "118866": {
    "name": "Or Avner Chabad Jewish Day School",
@@ -67573,9 +67573,10 @@
    "how": "range",
    "source": "https://www.chabad.org/jewish-centers/117774",
    "confidence": "by2004",
-   "note": "No start year found: searched Dec 9 by a Firecrawl research agent over the web (its own site, chabad.org, COLlive, CrownHeights.info, Chabadpedia, the local Jewish press), nothing stated a year. Its chabad.org listing is in the first online directory (July 22 2004).",
+   "note": "Not a start year (Dec 11): Chabadpedia, the article on Rabbi Shamai Ende (read Dec 11 through Firecrawl, the quote checked on the page): 'בכ' טבת תשמ\"ו יצא בשליחות הרבי לפאולו, שם למד כשנה ב\"כולל\" ... ולאחר מכן פתח בית חב\"ד בעיר סנטו אנדרה' (on 20 Tevet 5746, Dec 1985/Jan 1986, he went to São Paulo, studied about a year in the kollel, and then opened the Chabad house in Santo André). No year is given for the opening, and the same article also has him in a kollel in Crown Heights for two years after his 5746 wedding, so the order is unclear. So it began after 1986. (https://chabadpedia.co.il/index.php?title=%D7%A9%D7%9E%D7%90%D7%99_%D7%A2%D7%A0%D7%93%D7%A2) No start year found: searched Dec 9 by a Firecrawl research agent over the web (its own site, chabad.org, COLlive, CrownHeights.info, Chabadpedia, the local Jewish press), nothing stated a year. Its chabad.org listing is in the first online directory (July 22 2004).",
    "by": 2004,
-   "people": []
+   "people": [],
+   "after": 1986
   },
   "118513": {
    "name": "Centro Judaico Keter Menachem - Granja Vianna",

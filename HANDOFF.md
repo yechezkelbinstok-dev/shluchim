@@ -204,6 +204,13 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
   &prop=revisions&rvprop=content&rvslots=main&format=json`) through Firecrawl, 50 pages a call (50 settlement pages
   read: nothing new). Steglitz, Potsdam, Queens Park and Odessa University checked again, no year. Next: Instagram
   and Facebook pages of the newer houses through Apify's post scrapers. last-67.md "Round 8".
+  Dec 11: two Firecrawl search sweeps of the 138 still undated (first: name plus 'fondé en'/'открыт'/'fundado'; second:
+  site:hassidout.org plus surname and town for France, the director's full name, and Hebrew and Russian queries
+  elsewhere; about 2,700 hits). Most leads were already in the notes. Batch r8-05: Bryansk 1994 low (Lechaim Dec 1999
+  'five years ago, when Rabbi Yitzchak Roitman came'; jewish.ru 2003 'after nine years'; his Chabad tie is shown only
+  by circumstance). Windows narrowed, not years: Santo André after 1986 (Chabadpedia on Shamai Ende), Noisy-le-Grand by
+  1988 (AlloDons: its mikvah built 5748). Seen and not usable: Paris 14 Mergui 2010 and Khmelnytskyi Teitelbaum 2018
+  (after the listing or after an earlier rabbi), Beth Sarah Juan-les-Pins is a lycée (not a house). Round 8 so far: 14.
 - **Owner, Dec 10: "Who said it should be medium? I think it should probably be low if it's from that website, right?"**
   Every year that rests on therebbesimpact.com alone is now LOW: 823 that were medium (the Dec 7 run's and r7-02's
   68), the 355 already low stay. Medium was my choice on Dec 7, not the owner's; the owner had said only to use it
