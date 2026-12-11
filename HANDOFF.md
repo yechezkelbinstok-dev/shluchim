@@ -32,7 +32,7 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
 **No deploy checks after research pushes (owner, Dec 8: "I don't want you to be checking every time now. Page deploying ... I don't want that to become a new step of the research").** Push and report; don't poll GitHub Actions or Pages.
 
 ## ▶ Dec 11, end of day (LATEST): the video captions
-- The newest version of the captions for the video of the Rebbeim's lives is commit 4d78c700 (after the owner's reviews of 65128e8c): 89 moments.
+- The newest version of the captions for the video of the Rebbeim's lives is commit bce40d9b (after the owner's reviews of 65128e8c): 89 moments.
 - The words are in `work/history/captions.py` (`S` and `VOICE`); the built order is `timeline` in `data/history-lives.json`.
 - After any change run, in order: `work/history/build_records.py`, `work/history/build_lives.py`, `scripts/build-research.py`.
 - The owner has more criticisms of this version, keyed to the numbered list (N. English date · Hebrew date · text, steps under the number) built from `timeline` in order.
