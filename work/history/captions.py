@@ -507,7 +507,7 @@ VOICE = {
     'new:rayatz-770': 'The Frierdiker Rebbe moves into 770',
     'new:rayatz-merkos': "The Frierdiker Rebbe founds Merkos L'Inyonei Chinuch and Machne Israel, and puts the Rebbe at their head",
     'new:rayatz-kfar-chabad': "Kfar Chabad is founded at the Frierdiker Rebbe's directive, to settle the chassidim who got out of the Soviet Union after the war",
-    'new:rayatz-passing': 'Yud Shevat: histalkus of the Frierdiker Rebbe in 770. He is buried in Queens',
+    'new:rayatz-passing': 'Yud Shevat: histalkus of the Frierdiker Rebbe in 770. He is buried in Queens, at what becomes the Ohel',
     'vey-e3077': 'The Rebbe is born in Nikolaev to Reb Levi Yitzchak and Rebbetzin Chana',
     'new:rebbe-yekaterinoslav': 'Reb Levi Yitzchak becomes Rav of Yekaterinoslav, and the family moves there',
     'vey-e091': "The Rebbe marries Rebbetzin Chaya Mushka, the Frierdiker Rebbe's daughter, in Warsaw",
