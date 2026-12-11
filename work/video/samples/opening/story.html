@@ -10,16 +10,28 @@ html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
 const D = JSON_DATA, S = SCENES;
 const cv = document.getElementById('c'), g = cv.getContext('2d'), W = 1920, H = 1080;
 const ease = x => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x), lerp = (a, b, t) => a + (b - a) * t, C = D.cities;
-let acc = 0; for (const s of S) { s.t0 = acc; acc += s.d; } window.TOTAL = acc;
+const day = d => new Date(d + 'T12:00:00Z').getTime();
+let acc = 0; S.forEach((s, i) => { if (i) { const yrs = (day(s.iso) - day(S[i-1].iso)) / 3.156e10; s.gap = Math.min(3.2, 0.9 + 0.28 * yrs); } else s.gap = 0; s.g0 = acc; s.t0 = acc + s.gap; acc = s.t0 + s.d; }); window.TOTAL = acc;
+const fmtE = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const fmtH = new Intl.DateTimeFormat('he-u-ca-hebrew', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const fmtP = new Intl.DateTimeFormat('en-u-ca-hebrew', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const HM = {'Tishri':'תשרי','Heshvan':'מרחשון','Kislev':'כסלו','Tevet':'טבת','Shevat':'שבט','Adar':'אדר','Adar I':'אדר א׳','Adar II':'אדר ב׳','Nisan':'ניסן','Iyar':'אייר','Sivan':'סיון','Tamuz':'תמוז','Av':'מנחם אב','Elul':'אלול'};
+function gem(n) { const L = [[400,'ת'],[300,'ש'],[200,'ר'],[100,'ק'],[90,'צ'],[80,'פ'],[70,'ע'],[60,'ס'],[50,'נ'],[40,'מ'],[30,'ל'],[20,'כ'],[10,'י'],[9,'ט'],[8,'ח'],[7,'ז'],[6,'ו'],[5,'ה'],[4,'ד'],[3,'ג'],[2,'ב'],[1,'א']];
+  let out = ''; while (n >= 400) { out += 'ת'; n -= 400; } if (n === 15) out += 'טו', n = 0; if (n === 16) out += 'טז', n = 0;
+  for (const [v, c] of L) { if (v >= 400) continue; while (n >= v) { if (n === 15 || n === 16) { out += n === 15 ? 'טו' : 'טז'; n = 0; break; } out += c; n -= v; } }
+  return out.length > 1 ? out.slice(0, -1) + '״' + out.slice(-1) : out + '׳'; }
+const heb = ms => { const P = Object.fromEntries(fmtP.formatToParts(new Date(ms)).map(x => [x.type, x.value]));
+  return gem(+P.day) + ' ' + (HM[P.month] || P.month) + ' ' + gem(+P.year % 1000); };
 for (const s of S) { const pts = s.cam.at.map(n => C[n]); s.c = [pts.reduce((a, p) => a + p[0], 0) / pts.length + (s.cam.dx || 0), pts.reduce((a, p) => a + p[1], 0) / pts.length + (s.cam.dy || 0)]; }
 const grain = document.createElement('canvas'); grain.width = W; grain.height = H;
 { const q = grain.getContext('2d'), im = q.createImageData(W, H); let s = 7;
   for (let i = 0; i < im.data.length; i += 4) { s = (s * 16807) % 2147483647; const v = 128 + ((s % 61) - 30); im.data[i] = im.data[i+1] = im.data[i+2] = v; im.data[i+3] = 255; } q.putImageData(im, 0, 0); }
 const FILL = {'Russian Empire':'#dbc79f','Polish-Lithuanian Commonwealth':'#e4d6b4','Kingdom of Prussia':'#ddd5c2','Habsburg Monarchy':'#dfd8c6','Ottoman Empire':'#e3d8c1','Kingdom of Sweden':'#e0d9c7'};
-function sceneAt(t) { let i = 0; while (i < S.length - 1 && t >= S[i + 1].t0) i++; return i; }
+function sceneAt(t) { let i = 0; while (i < S.length - 1 && t >= S[i + 1].g0) i++; return i; }
 function cam(t) {
-  const i = sceneAt(t), s = S[i], p = S[Math.max(0, i - 1)], a = i ? ease((t - s.t0) / 1.8) : 1;
-  return { cx: lerp(p.c[0], s.c[0], a), cy: lerp(p.c[1], s.c[1], a), k: Math.exp(lerp(Math.log(p.cam.k), Math.log(s.cam.k), a)) };
+  const i = sceneAt(t), s = S[i], p = S[Math.max(0, i - 1)], a = i ? ease((t - s.g0) / (s.gap + 0.8)) : 1;
+  const k = Math.exp(lerp(Math.log(p.cam.k), Math.log(s.cam.k), a)), w = Math.abs(1/p.cam.k - 1/s.cam.k) < 1e-9 ? a : (1/p.cam.k - 1/k) / (1/p.cam.k - 1/s.cam.k);
+  return { cx: lerp(p.c[0], s.c[0], w), cy: lerp(p.c[1], s.c[1], w), k };
 }
 const X = (p, m) => [W/2 + (p[0]-m.cx)*m.k, H/2 - (p[1]-m.cy)*m.k];
 function path(rings, m) { g.beginPath(); for (const r of rings) { r.forEach((p, i) => { const [x, y] = X(p, m); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.closePath(); } }
@@ -39,29 +51,26 @@ function draw(t) {
   for (const [w, col] of [[12,'#c3cdc7'],[8,'#c9d3cd']]) { g.lineWidth = w; g.strokeStyle = col; for (const p of D.land) { path(p, m); g.stroke(); } }
   g.fillStyle = '#e8e0cc'; for (const p of D.land) { path(p, m); g.fill(); }
   const prevY = i ? S[i-1].y : s.y;
-  if (prevY !== s.y) { const a = ease((lt - 1.2) / 1.6); states(prevY, m, 1); if (a > 0) states(s.y, m, a); } else states(s.y, m, 1);
+  if (prevY !== s.y) { const a = ease((t - s.g0) / Math.max(0.5, s.gap)); states(prevY, m, 1); if (a > 0) states(s.y, m, a); } else states(s.y, m, 1);
   g.fillStyle = '#c9d3cd'; for (const p of D.lakes) { path(p, m); g.fill(); }
   g.strokeStyle = 'rgba(120,150,150,0.45)'; g.lineWidth = 1.2; for (const r of D.rivers) { line(r, m); g.stroke(); }
   g.strokeStyle = 'rgba(110,104,90,0.8)'; g.lineWidth = 0.9; for (const p of D.land) { path(p, m); g.stroke(); }
   g.textAlign = 'center'; g.font = 'italic 32px EBG'; g.fillStyle = 'rgba(120,98,62,0.6)';
   if (m.k < 2.2) for (const [n, p] of Object.entries(D.labels)) { if (n.startsWith('P O L A N D') && s.y >= 1795) continue; const [x, y] = X(p, m); g.fillText(n, x, y); }
-  // earlier journeys stay as faint traces
-  for (let j = 0; j < i; j++) for (const mk of S[j].marks) if (mk.line) { const a = C[mk.line[0]], b = C[mk.line[1]], pts = []; for (let k = 0; k <= 60; k++) pts.push(curve(a, b, k / 60));
-    g.strokeStyle = 'rgba(123,42,29,0.28)'; g.lineWidth = 2.5; g.setLineDash([10, 8]); line(pts, m); g.stroke(); g.setLineDash([]); }
   const hot = new Set([...s.cam.at, ...s.marks.flatMap(mk => mk.line || [mk.dot])]);
-  const rects = [], order = Object.entries(C).sort((a, b) => (hot.has(b[0]) ? 1 : 0) - (hot.has(a[0]) ? 1 : 0));
+  const rects = [[0, 0, 560, 190]], order = Object.entries(C).sort((a, b) => (hot.has(b[0]) ? 1 : 0) - (hot.has(a[0]) ? 1 : 0));
   for (const [n, p] of order) {
     const [x, y] = X(p, m); if (x < -50 || x > W + 50 || y < -50 || y > H) continue; const main = hot.has(n);
     if (y > H - 250 && !main) continue;
     if (!main && m.k > 4 && !['Vitebsk', 'Lubavitch', 'Liozna'].includes(n)) continue;
-    g.font = (main ? '500 32px' : '24px') + ' EBG'; const w = g.measureText(n).width, r = [x - 6, y - 40, x + 14 + w, y + 6];
+    g.font = (main ? '500 32px' : '24px') + ' EBG'; const w = g.measureText(n).width, left = ['Liozna', 'Vitebsk', 'Mezritch'].includes(n), r = left ? [x - 16 - w, y - 40, x + 6, y + 6] : [x - 6, y - 40, x + 14 + w, y + 6];
     if (!main && rects.some(q => r[0] < q[2] && r[2] > q[0] && r[1] < q[3] && r[3] > q[1])) continue;
     rects.push(r);
     g.fillStyle = '#3a3226'; g.beginPath(); g.arc(x, y, main ? 5.5 : 3.2, 0, 7); g.fill();
-    g.textAlign = 'left'; g.fillStyle = main ? '#2a2219' : 'rgba(58,50,38,0.85)'; g.fillText(n, x + 10, y - 9);
+    g.textAlign = left ? 'right' : 'left'; g.fillStyle = main ? '#2a2219' : 'rgba(58,50,38,0.85)'; g.fillText(n, left ? x - 10 : x + 10, y - 9); g.textAlign = 'left';
   }
   for (const mk of s.marks) {
-    const st = 1.6 + (mk.delay || 0);
+    const st = 0.6 + (mk.delay || 0); if (lt < 0) continue;
     if (mk.dot) { const a = (lt - st) / 1.6; if (a > 0 && a < 1) { const [x, y] = X(C[mk.dot], m); g.strokeStyle = `rgba(123,42,29,${0.8 * (1 - a)})`; g.lineWidth = 3; g.beginPath(); g.arc(x, y, 8 + 46 * ease(a), 0, 7); g.stroke(); }
       if (lt > st) { const [x, y] = X(C[mk.dot], m); g.fillStyle = '#7b2a1d'; g.beginPath(); g.arc(x, y, 7, 0, 7); g.fill(); } }
     if (mk.line) { const u = ease((lt - st) / 3.0); if (u > 0) { const a = C[mk.line[0]], b = C[mk.line[1]], pts = []; for (let k = 0; k <= 120 * u; k++) pts.push(curve(a, b, k / 120)); pts.push(curve(a, b, u));
@@ -70,10 +79,11 @@ function draw(t) {
   }
   g.globalCompositeOperation = 'overlay'; g.globalAlpha = 0.10; g.drawImage(grain, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
   const v = g.createRadialGradient(W/2, H/2, H*0.45, W/2, H/2, H*1.05); v.addColorStop(0, 'rgba(60,45,25,0)'); v.addColorStop(1, 'rgba(60,45,25,0.28)'); g.fillStyle = v; g.fillRect(0, 0, W, H);
-  // date: crossfades between scenes
-  const fadeIn = ease((lt - 0.2) / 0.8), fadeOut = 1 - ease((lt - (s.d - 0.6)) / 0.6), al = (i === S.length - 1 ? fadeIn : Math.min(fadeIn, fadeOut));
-  g.globalAlpha = al; g.fillStyle = '#2a2219'; g.font = '500 46px FRL'; g.direction = 'rtl'; g.textAlign = 'right'; g.fillText(s.heb, 76 + g.measureText(s.heb).width, 112); g.direction = 'ltr'; g.textAlign = 'left';
-  g.font = 'italic 30px EBG'; g.fillStyle = '#4a3f30'; g.fillText(s.en, 76, 156); g.globalAlpha = 1;
+  // date: runs through the years between scenes, then rests on the scene's own date
+  let he = s.heb, en = s.en;
+  if (lt < 0) { const p = S[i-1], u = ease((t - s.g0) / s.gap), ms = lerp(day(p.iso), day(s.iso), u); he = heb(ms); en = fmtE.format(new Date(ms)); }
+  g.fillStyle = '#2a2219'; g.font = '500 46px FRL'; g.direction = 'rtl'; g.textAlign = 'right'; g.fillText(he, 76 + g.measureText(he).width, 112); g.direction = 'ltr'; g.textAlign = 'left';
+  g.font = 'italic 30px EBG'; g.fillStyle = '#4a3f30'; g.fillText(en, 76, 156);
   // caption(s)
   const n = s.cap.length, part = (s.d - 0.8) / n, ci = Math.min(n - 1, Math.floor(Math.max(0, lt - 0.8) / part)), clt = lt - 0.8 - ci * part;
   const ca = Math.min(ease(clt / 0.7), (i === S.length - 1 && ci === n - 1) ? 1 : 1 - ease((clt - (part - 0.5)) / 0.5));
