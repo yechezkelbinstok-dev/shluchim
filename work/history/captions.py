@@ -409,7 +409,7 @@ VOICE = {
              place='ליאדי', date='1812-06-24', heb='י"ד תמוז תקע"ב'),
         dict(text='As the French close in on Liadi, he flees east with 300 families, having his house burned so nothing of his is left for Napoleon',
              place='ליאדי', route=True, date='1812-08-07', heb='כ"ט מנחם אב תקע"ב')]),
-    'vey-e4205': 'Chof-Daled Teves: histalkus of the Alter Rebbe in Pena, while still fleeing. He is buried in Haditch',
+    'vey-e4205': 'Chof-Daled Teves: histalkus of the Alter Rebbe on the road, in the village of Pena. He is buried in Haditch',
     'vey-e3896': 'Dovber, the Mitteler Rebbe, is born in Liozna to the Alter Rebbe and Rebbetzin Sterna',
     'new:mit-lubavitch': dict(en='The Mitteler Rebbe settles in Lubavitch', steps=[
         dict(text="After Shavuos, the Mitteler Rebbe leaves Kremenchug for White Russia, saying maamarim in town after town",
