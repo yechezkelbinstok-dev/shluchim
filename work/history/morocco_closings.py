@@ -101,13 +101,17 @@ def closings(lastlist):
                                  " and October 1969: " + _counts61(k) + "; " + _counts63(k) + why + "; " + MAR69 + "; " +
                                  CASA69 + ". Revisit: no document found yet that names its own closing.")
     for k in ('erfoud', 'ksar-es-souk'):
-        out[nb(k)] = dict(endAfter='1965-03' if k == 'erfoud' else '1963-05', end='1969', src=['l61', 'l63', 'r65', 'r67', 'r69m', 'r69'],
-                          endHow="closed by October 1969, named among the closed small-town schools: " + CASA69 + ". Before "
+        out[nb(k)] = dict(endAfter='1965-03' if k == 'erfoud' else '1963-05', end='1969-10', flag=True, src=['l61', 'l63', 'r65', 'r67', 'r69m', 'r69'],
+                          endHow="closed between " + ('March 1965' if k == 'erfoud' else 'May 1963') + " and October 1969 (the last "
+                                 "document naming it open, then the first naming it closed; nothing found yet gives its own closing): named "
+                                 "among the closed small-town schools: " + CASA69 + ". Before "
                                  "that: " + _counts61(k) + "; " + _counts63(k) + ("; Feb-Mar 1965, 'very small children in "
                                  "provincial communities like Midelt, Erfoud, Risani'" if k == 'erfoud' else '') +
                                  "; Oct 1967, 'Another 300 - 400 children are in small distant villages in the Tefilalet'; " + MAR69 + ".")
-    out['mor-midelt'] = dict(endAfter='1965-03', end='1969', src=['l61', 'l63', 'b64', 'r65', 'r69m', 'r69'],
-                             endHow="closed by October 1969, named among the closed small-town schools: " + CASA69 + ". Before "
+    out['mor-midelt'] = dict(endAfter='1965-03', end='1969-10', flag=True, src=['l61', 'l63', 'b64', 'r65', 'r69m', 'r69'],
+                             endHow="closed between March 1965 and October 1969 (the last document naming it open, then the first "
+                                    "naming it closed; nothing found yet gives its own closing): named among the closed small-town "
+                                    "schools: " + CASA69 + ". Before "
                                     "that: 'Midelt' 170 pupils on 31 Dec 1961, 195 on 31 May 1962, 155 on 24 Oct 1962, 155 on 31 "
                                     "Dec 1962, 98 on 1 May 1963; 'TALMUD TORAH MIDELT' in the 1964 budget; Feb-Mar 1965, 'very "
                                     "small children in provincial communities like Midelt, Erfoud, Risani'; " + MAR69 + ".")
