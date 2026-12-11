@@ -44,7 +44,7 @@
     },
     "source": "https://chabadpedia.co.il/wiki/%D7%90%D7%93%D7%9E%D7%95%22%D7%A8_%D7%94%D7%96%D7%A7%D7%9F",
     "record": "vey-e4205",
-    "caption": "Chof-Daled Teves: histalkus of the Alter Rebbe in Pena, still on the road; he is buried in Haditch",
+    "caption": "Chof-Daled Teves: histalkus of the Alter Rebbe in Pena, while still fleeing. He is buried in Haditch",
     "detail": null
    },
    "leader": {
@@ -13836,8 +13836,6 @@
     "cap-rebbe-matusof",
     "cap-rebbe-leadership",
     "cap-rebbe-tzach",
-    "cap-rebbe-kfar1956",
-    "cap-rebbe-ufaratzta",
     "cap-shlichus-garelik",
     "cap-shlichus-cunin",
     "cap-rebbe-tefillin",
@@ -13845,7 +13843,6 @@
     "cap-rebbe-nachlat",
     "cap-shlichus-ucla",
     "cap-rebbe-tanks",
-    "cap-rebbe-mivtzoim-ten",
     "cap-shlichus-eretz5736",
     "cap-rebbe-heart",
     "cap-rebbe-white-house",
@@ -13909,7 +13906,7 @@
    "counts": {
     "stays": 67,
     "sightings": 440,
-    "events": 312,
+    "events": 309,
     "shown": 26
    }
   }
@@ -14119,10 +14116,10 @@
    "date": "1798-10-04",
    "heb": "כ\"ד תשרי תקנ\"ט",
    "caption": null,
-   "label": "Informed on to the Czar by the Misnagdim, the Alter Rebbe is arrested and taken to Petersburg",
+   "label": "Informed on by the Misnagdim, the Alter Rebbe is arrested and taken to Petersburg",
    "steps": [
     {
-     "text": "After the Vilna Gaon's passing, the Misnagdim inform on the Alter Rebbe to the Czar as a traitor, claiming the tzedakah he sends to the chassidim in Eretz Yisroel goes to the Ottoman Empire, Russia's enemy",
+     "text": "After the Vilna Gaon's passing, the Misnagdim inform on the Alter Rebbe to the Czarist authorities, accusing him of treason: they claim the tzedakah he sends to the chassidim in Eretz Yisroel goes to the Ottoman Empire, Russia's enemy",
      "date": "1798-05-19",
      "heb": "ד' סיון תקנ\"ח"
     },
@@ -14143,22 +14140,22 @@
    "label": "Yud-Tes Kislev and Chof Kislev: the Alter Rebbe is freed",
    "steps": [
     {
-     "text": "In his cell, the Baal Shem Tov and the Maggid appear to the Alter Rebbe. The arrest, they tell him, is a kitrug milemaalah over his spreading Chassidus openly. He asks if he should stop; they tell him to spread it even more",
+     "text": "In his cell, the Baal Shem Tov and the Maggid come to the Alter Rebbe. They tell him the arrest came from a kitrug milemaalah against his teaching Chassidus so openly. He asks whether, once freed, he should stop; on the contrary, they tell him, he should spread it even more",
      "date": "1798-11-27",
      "heb": "י\"ט כסלו תקנ\"ט"
     },
     {
-     "text": "Yud-Tes Kislev: after 53 days, the Alter Rebbe is cleared and freed",
+     "text": "Yud-Tes Kislev: after 53 days in prison, the Alter Rebbe is released",
      "date": "1798-11-27",
      "heb": "י\"ט כסלו תקנ\"ט"
     },
     {
-     "text": "Freed, he is taken by mistake to the home of Reb Nota Notkin, a leading Misnaged and one of the informers. Notkin sits him down and serves him tea, then berates him over the chassidim's new ways",
+     "text": "He asks to be taken to the chassid Reb Mordechai of Liepli, but he is brought by mistake to the apartment below it, of Nota Notkin, one of the Misnagdim behind the informing. Notkin seats him and serves him tea, then rails against Chassidus and against the Alter Rebbe himself",
      "date": "1798-11-27",
      "heb": "י\"ט כסלו תקנ\"ט"
     },
     {
-     "text": "Chof Kislev: the chassidim, waiting upstairs in the same building, hear Notkin through the door and bring the Alter Rebbe out. Those three hours, he tells them, were harder than all his days in prison",
+     "text": "Chof Kislev: the chassidim go looking for him, hear the shouting, and burst in. Those three hours, the Alter Rebbe tells them, were harder than all his days in prison",
      "date": "1798-11-28",
      "heb": "כ' כסלו תקנ\"ט"
     }
@@ -14179,22 +14176,17 @@
      "heb": "כ\"ד תשרי תקס\"א"
     },
     {
-     "text": "Freed, he is ordered to stay in Petersburg, far from his chassidim",
+     "text": "Freed, he is ordered by the government to live in Petersburg, far from his chassidim",
      "date": "1800-12-14",
      "heb": "כ\"ז כסלו תקס\"א"
     },
     {
-     "text": "Prince Lubomirski hears from a chassid how the chassidim suffer, and meets the Alter Rebbe. He offers to get the government to let him live in one of the prince's towns instead",
+     "text": "A chassid tells Prince Lubomirski, a powerful Polish nobleman, about the Alter Rebbe and how the chassidim are suffering, and the prince comes to meet him. He offers to get the government's permission for the Alter Rebbe to live in one of the towns he owns instead, and the Alter Rebbe chooses Liadi",
      "date": "1801",
      "heb": "תקס\"א"
     },
     {
-     "text": "The Alter Rebbe chooses Liadi, and the prince has houses built there for him and his chassidim",
-     "date": "1801",
-     "heb": "תקס\"א"
-    },
-    {
-     "text": "He arrives in Liadi with 5,000 chassidim",
+     "text": "The prince has houses built in Liadi for the Alter Rebbe and his chassidim, and on Erev Shabbos Nachamu the Alter Rebbe arrives there with 5,000 chassidim",
      "date": "1801-07-24",
      "heb": "י\"ד מנחם אב תקס\"א"
     }
@@ -14237,7 +14229,7 @@
    "rebbe": "per025",
    "date": "1812-12-27",
    "heb": "כ\"ד טבת תקע\"ג",
-   "caption": "Chof-Daled Teves: histalkus of the Alter Rebbe in Pena, still on the road; he is buried in Haditch",
+   "caption": "Chof-Daled Teves: histalkus of the Alter Rebbe in Pena, while still fleeing. He is buried in Haditch",
    "label": null,
    "steps": []
   },
@@ -14266,7 +14258,7 @@
      "heb": "אחרי שבועות תקע\"ג"
     },
     {
-     "text": "Ches-Yud Elul: he settles in Lubavitch",
+     "text": "Ches-Yud Elul: the Mitteler Rebbe settles in Lubavitch",
      "date": "1813-09-13",
      "heb": "ח\"י אלול תקע\"ג"
     }
@@ -14288,9 +14280,20 @@
    "rebbe": "per024",
    "date": "1825-10-10",
    "heb": "כ\"ח תשרי תקפ\"ו",
-   "caption": "An informer accuses the Mitteler Rebbe of pocketing tzedakah money and aiding the Turks, and he is arrested and brought to Vitebsk",
-   "label": null,
-   "steps": []
+   "caption": null,
+   "label": "The Mitteler Rebbe is informed on and held in Vitebsk",
+   "steps": [
+    {
+     "text": "An informer from Vitebsk sends the government false accusations against the Mitteler Rebbe: that he keeps tzedakah money for himself, and that he helps the Ottoman Empire, Russia's enemy",
+     "date": "1825-08",
+     "heb": "קיץ תקפ\"ה"
+    },
+    {
+     "text": "Isru Chag Sukkos: the Mitteler Rebbe is taken from Lubavitch to Vitebsk, to the governor of the province, and held there under guard while he is questioned",
+     "date": "1825-10-10",
+     "heb": "כ\"ח תשרי תקפ\"ו"
+    }
+   ]
   },
   {
    "order": 28,
@@ -14298,7 +14301,7 @@
    "rebbe": "per024",
    "date": "1825-11-20",
    "heb": "י' כסלו תקפ\"ו",
-   "caption": "Yud Kislev: the Mitteler Rebbe is cleared and freed",
+   "caption": "Yud Kislev: the Mitteler Rebbe is released. The case drags on, and the final ruling clearing him comes only days after his histalkus",
    "label": null,
    "steps": []
   },
@@ -14367,7 +14370,7 @@
      "heb": "תמוז–אב תר\"ג"
     },
     {
-     "text": "Yidden across Russia fast for him. The minister backs down from all of it: Chassidus may be learned as before, and the gezeira of secular studies is cancelled",
+     "text": "Yidden across Russia fast and daven for him, and in the end the government gives in. The ban on Chassidus is dropped, and the decree forcing secular studies on Jewish children is cancelled",
      "date": "1843-09",
      "heb": "אלול תר\"ג"
     }
@@ -14439,7 +14442,7 @@
    "rebbe": "per011",
    "date": "1893-09-11",
    "heb": "א' תשרי תרנ\"ד",
-   "caption": "Eleven years after the Maharash's histalkus, the Rebbe Rashab fully accepts the nesius",
+   "caption": "Eleven years after the Rebbe Maharash's histalkus, the Rebbe Rashab fully accepts the nesius",
    "label": null,
    "steps": []
   },
@@ -14459,9 +14462,20 @@
    "rebbe": "per011",
    "date": "1897-09-12",
    "heb": "ט\"ו אלול תרנ\"ז",
-   "caption": "At the Frierdiker Rebbe's sheva brachos, the Rebbe Rashab founds Tomchei Tmimim",
-   "label": null,
-   "steps": []
+   "caption": null,
+   "label": "The Rebbe Rashab founds Tomchei Tmimim",
+   "steps": [
+    {
+     "text": "Tes-Vov Elul, during the sheva brachos of the Frierdiker Rebbe, the Rebbe Rashab announces that he is founding a yeshiva in Lubavitch: Tomchei Tmimim",
+     "date": "1897-09-12",
+     "heb": "ט\"ו אלול תרנ\"ז"
+    },
+    {
+     "text": "Yud-Zayin Elul: he chooses its first 18 talmidim",
+     "date": "1897-09-14",
+     "heb": "י\"ז אלול תרנ\"ז"
+    }
+   ]
   },
   {
    "order": 43,
@@ -14489,7 +14503,7 @@
    "rebbe": "per011",
    "date": "1915-10-24",
    "heb": "ט\"ז מרחשון תרע\"ו",
-   "caption": "With the German army approaching, the Rebbe Rashab leaves Lubavitch for Rostov",
+   "caption": "With the German army approaching, the Rebbe Rashab flees Lubavitch with his family, the Frierdiker Rebbe among them, and settles in Rostov",
    "label": null,
    "steps": []
   },
@@ -14509,7 +14523,7 @@
    "rebbe": "per001",
    "date": "1920-03-27",
    "heb": "ח' ניסן תר\"פ",
-   "caption": "As the Rebbe Rashab's tzavaah directs, the Frierdiker Rebbe takes on the nesius in Rostov. On Shabbos Parshas Tzav, the last day of the shiva, he says his first maamar as Rebbe",
+   "caption": "In his tzavaah, the Rebbe Rashab names his only son to succeed him, and the Frierdiker Rebbe takes on the nesius in Rostov. On Shabbos Parshas Tzav, the last day of the shiva, he says his first maamar as Rebbe",
    "label": null,
    "steps": []
   },
@@ -14533,12 +14547,17 @@
    "label": "Tes-Vov Sivan: the Frierdiker Rebbe is arrested and sentenced to death",
    "steps": [
     {
-     "text": "Tes-Vov Sivan: the GPU arrests the Frierdiker Rebbe in Leningrad for keeping Yiddishkeit alive across Russia. In Spalerka they tell him he will be shot",
+     "text": "Tes-Vov Sivan: the GPU arrests the Frierdiker Rebbe in Leningrad. For years he has been sending chassidim across Russia to open chadarim, yeshivos and mikvaos, in the face of the Soviets",
      "date": "1927-06-15",
      "heb": "ט\"ו סיון תרפ\"ז"
     },
     {
-     "text": "Chof Sivan: the death sentence is lifted, and turned into ten years in Solovki",
+     "text": "In the Spalerka prison, after hours of interrogation, a GPU agent tells him he will be shot within 24 hours",
+     "date": "1927-06-15",
+     "heb": "ט\"ו סיון תרפ\"ז"
+    },
+    {
+     "text": "Chof Sivan: the death sentence is lifted, and changed to ten years of exile in a prison camp in the far north",
      "date": "1927-06-20",
      "heb": "כ' סיון תרפ\"ז"
     }
@@ -14559,14 +14578,9 @@
      "heb": "ג' תמוז תרפ\"ז"
     },
     {
-     "text": "Yud-Beis Tammuz, his birthday: in Kostroma he is told he is free",
+     "text": "Yud-Beis Tammuz, his birthday: when he comes to report to the GPU in Kostroma, as he must every week, he is told the order has come to free him. Because of a local holiday, he is formally released only the next day, Yud-Gimmel Tammuz",
      "date": "1927-07-12",
      "heb": "י\"ב תמוז תרפ\"ז"
-    },
-    {
-     "text": "Yud-Gimmel Tammuz: he gets his release papers, and says the maamar Baruch HaGomel",
-     "date": "1927-07-13",
-     "heb": "י\"ג תמוז תרפ\"ז"
     },
     {
      "text": "Tes-Vov Tammuz: he comes home to Leningrad",
@@ -14615,64 +14629,24 @@
    "label": "The Frierdiker Rebbe in Eretz Yisroel",
    "steps": [
     {
-     "text": "Since he can't go to his fathers' tziyunim in Russia, the Frierdiker Rebbe sets out from Riga to the kevarim of tzaddikim in Eretz Yisroel",
+     "text": "The Frierdiker Rebbe sets out from Riga for Eretz Yisroel. In Berlin the Rebbe joins him, and travels with him as far as Italy",
      "date": "1929-07-30",
      "heb": "כ\"ב תמוז תרפ\"ט"
     },
     {
-     "text": "In Berlin the Rebbe and Rebbetzin meet him, and the Rebbe travels on with him through Prague and Vienna to the ship in Trieste",
-     "date": "1929-07-31",
-     "heb": "כ\"ג תמוז תרפ\"ט"
-    },
-    {
-     "text": "At Brindisi the Rebbe parts from him. The ship goes on to Alexandria, and he crosses the Suez Canal at Kantara",
-     "date": "1929-08-04",
-     "heb": "כ\"ז תמוז תרפ\"ט"
-    },
-    {
-     "text": "Beis Av: he enters Eretz Yisroel at Lod. At his first sight of Yerushalayim he tears kriah, and that day he is at the Kosel",
+     "text": "Beis Av: he arrives in Eretz Yisroel. At his first sight of Yerushalayim he tears kriah, and that same day he goes to the Kosel",
      "date": "1929-08-08",
      "heb": "ב' מנחם אב תרפ\"ט"
     },
     {
-     "text": "Hei Av, the Arizal's yahrzeit: in Tzfas, at the kevarim until eight at night",
+     "text": "He spends the next two weeks at the kevarim of tzaddikim, from Tzfas and Meron to Chevron",
      "date": "1929-08-11",
      "heb": "ה' מנחם אב תרפ\"ט"
     },
     {
-     "text": "Before dawn at Meron, then Teveria, and back to Yerushalayim",
-     "date": "1929-08-12",
-     "heb": "ו' מנחם אב תרפ\"ט"
-    },
-    {
-     "text": "Kever Rochel, then Chevron, where the chachamim of Chevron come out to greet him, and the Meoras HaMachpelah",
-     "date": "1929-08-13",
-     "heb": "ז' מנחם אב תרפ\"ט"
-    },
-    {
-     "text": "Tisha B'Av on Har HaZeisim",
-     "date": "1929-08-15",
-     "heb": "ט' מנחם אב תרפ\"ט"
-    },
-    {
-     "text": "Tel Aviv, Yafo, Petach Tikva and Bnei Brak",
-     "date": "1929-08-19",
-     "heb": "י\"ג מנחם אב תרפ\"ט"
-    },
-    {
-     "text": "Tes-Zayin Av: he leaves from Lod, back through Egypt",
+     "text": "Tes-Zayin Av: he leaves Eretz Yisroel, and travels through Europe to sail for America",
      "date": "1929-08-22",
      "heb": "ט\"ז מנחם אב תרפ\"ט"
-    },
-    {
-     "text": "At sea he hears of the pogrom in Chevron. The Chabad community there, founded by the Mitteler Rebbe, is no more",
-     "date": "1929-08-25",
-     "heb": "י\"ט מנחם אב תרפ\"ט"
-    },
-    {
-     "text": "Through Trieste to Baden-Baden to rest, then Paris, and on to Le Havre for America",
-     "date": "1929-08-27",
-     "heb": "כ\"א מנחם אב תרפ\"ט"
     }
    ]
   },
@@ -14686,34 +14660,14 @@
    "label": "The Frierdiker Rebbe in America",
    "steps": [
     {
-     "text": "Vov Elul: the Frierdiker Rebbe sails from Le Havre for America",
-     "date": "1929-09-11",
-     "heb": "ו' אלול תרפ\"ט"
-    },
-    {
-     "text": "Yud-Beis Elul: he arrives in New York, to raise help for the Yidden of Russia, and spends the Yomim Noraim in Brownsville",
+     "text": "Yud-Beis Elul: the Frierdiker Rebbe arrives in New York, and spends the Yomim Noraim in Brownsville",
      "date": "1929-09-17",
      "heb": "י\"ב אלול תרפ\"ט"
     },
     {
-     "text": "Philadelphia, Baltimore and Washington",
+     "text": "Over the next ten months he visits the Jewish communities of America",
      "date": "1929-12-15",
      "heb": "י\"ג כסלו תר\"צ"
-    },
-    {
-     "text": "Yud-Aleph Shevat: to Chicago for nearly three months, with a few days in Milwaukee",
-     "date": "1930-02-09",
-     "heb": "י\"א שבט תר\"צ"
-    },
-    {
-     "text": "Detroit and St. Louis",
-     "date": "1930-04-27",
-     "heb": "כ\"ט ניסן תר\"צ"
-    },
-    {
-     "text": "Back to New York, and after Shavuos to Boston",
-     "date": "1930-06-15",
-     "heb": "י\"ט סיון תר\"צ"
     },
     {
      "text": "Yud-Daled Tammuz: President Hoover receives him at the White House",
@@ -14721,7 +14675,7 @@
      "heb": "י\"ד תמוז תר\"צ"
     },
     {
-     "text": "Chof-Aleph Tammuz: after ten months, he sails back on the \"Bremen\", and by Elul he is home in Riga",
+     "text": "Chof-Aleph Tammuz: he sails back to Europe, and by Elul he is home in Riga",
      "date": "1930-07-17",
      "heb": "כ\"א תמוז תר\"צ"
     }
@@ -14747,22 +14701,17 @@
    "label": "The Frierdiker Rebbe moves to Poland",
    "steps": [
     {
-     "text": "After years of the chassidim in Poland asking, the Frierdiker Rebbe decides to move there. He leaves Riga, stops at the yeshiva in Warsaw, and goes on to Marienbad to arrange the move",
+     "text": "Yud-Aleph Tammuz: after years of requests from the chassidim in Poland, the Frierdiker Rebbe leaves Riga to move there",
      "date": "1933-07-05",
      "heb": "י\"א תמוז תרצ\"ג"
     },
     {
-     "text": "Rosh Chodesh Elul: he arrives in Warsaw, and his family follows from Riga",
+     "text": "Rosh Chodesh Elul: he settles in Warsaw, and his family follows from Riga",
      "date": "1933-08-22",
      "heb": "ל' מנחם אב תרצ\"ג"
     },
     {
-     "text": "He spends the winter at the sanatorium in Purkersdorf, near Vienna",
-     "date": "1934-11",
-     "heb": "כסלו תרצ\"ה"
-    },
-    {
-     "text": "Tammuz 5695: he moves to Otwock, outside Warsaw, and settles there, and Tomchei Tmimim moves to Otwock with him",
+     "text": "Tammuz 5695: he moves to Otwock, near Warsaw, and brings Tomchei Tmimim there with him",
      "date": "1935-07-02",
      "heb": "א' תמוז תרצ\"ה"
     }
@@ -14783,29 +14732,19 @@
      "heb": "כ' אלול תרצ\"ט"
     },
     {
-     "text": "Erev Rosh Hashanah, under the German bombing: the house catches fire, and he flees to the other end of the city. Through Yom Kippur and the siege he is in Warsaw under the bombs",
+     "text": "Erev Rosh Hashanah, German bombs set the house he is in on fire, and he escapes to another part of the city. He stays in Warsaw through the siege and the bombing",
      "date": "1939-09-13",
      "heb": "כ\"ט אלול תרצ\"ט"
     },
     {
-     "text": "Beis Teves: through the efforts of chassidim in America with the U.S. government, he is brought out of Warsaw by train to Berlin",
+     "text": "Beis Teves: after a huge rescue effort by chassidim in America, who reached the highest levels of the U.S. government, the Frierdiker Rebbe and his family are brought out of Nazi-occupied Warsaw. Three days later they reach Riga",
      "date": "1939-12-14",
      "heb": "ב' טבת ת\"ש"
     },
     {
-     "text": "Hei Teves: he reaches Riga",
-     "date": "1939-12-17",
-     "heb": "ה' טבת ת\"ש"
-    },
-    {
-     "text": "Chof-Daled Adar Rishon: he flies from Riga to Stockholm",
+     "text": "Chof-Daled Adar Rishon: he leaves Riga for Sweden, and from there sails for New York",
      "date": "1940-03-04",
      "heb": "כ\"ד אדר א' ת\"ש"
-    },
-    {
-     "text": "In Gothenburg he boards the Drottningholm, and sails by way of Bergen for New York",
-     "date": "1940-03-07",
-     "heb": "כ\"ז אדר א' ת\"ש"
     }
    ]
   },
@@ -14860,12 +14799,12 @@
    "label": "The Rebbe and Rebbetzin get out of France and reach New York",
    "steps": [
     {
-     "text": "Chof Nissan: after nearly a year of efforts, their visas finally come through, in Marseille",
+     "text": "Chof Nissan: after nearly a year of trying, the Rebbe and Rebbetzin finally get their visas, in Marseille",
      "date": "1941-04-17",
      "heb": "כ' ניסן תש\"א"
     },
     {
-     "text": "In Sivan they leave France through Toulouse and Cerbère, and cross Spain to Lisbon",
+     "text": "In Sivan they cross Spain to Lisbon",
      "date": "1941-06",
      "heb": "סיון תש\"א"
     },
@@ -14897,7 +14836,7 @@
    "rebbe": "per001",
    "date": "1949-05-20",
    "heb": "כ\"א אייר תש\"ט",
-   "caption": "Kfar Chabad is founded at the Frierdiker Rebbe's directive, for the chassidim who escaped Russia after the war",
+   "caption": "Kfar Chabad is founded at the Frierdiker Rebbe's directive, to settle the chassidim who got out of the Soviet Union after the war",
    "label": null,
    "steps": []
   },
@@ -14926,7 +14865,7 @@
      "heb": "כ' שבט תש\"י"
     },
     {
-     "text": "Iyar 5710: Reb Michoel Lipsker arrives in Meknes and opens a yeshiva, the first shliach to Morocco",
+     "text": "Iyar 5710: Reb Michoel Lipsker arrives in Meknes, the first shliach to Morocco, and opens a yeshiva there",
      "date": "1950-05",
      "heb": "אייר תש\"י"
     }
@@ -14964,83 +14903,42 @@
   },
   {
    "order": 70,
-   "id": "cap-rebbe-kfar1956",
-   "rebbe": "per007",
-   "date": "1956-04-11",
-   "heb": "אור לא' אייר תשט\"ז",
-   "caption": null,
-   "label": "The attack in Kfar Chabad, and the Rebbe's answer",
-   "steps": [
-    {
-     "text": "Terrorists open fire during Maariv at the vocational school in Kfar Chabad, killing five talmidim and their madrich",
-     "date": "1956-04-11",
-     "heb": "אור לא' אייר תשט\"ז"
-    },
-    {
-     "text": "The Rebbe's answer: not to leave, but to expand the kfar and its mosdos. \"Through continuing to build you will be comforted\"",
-     "date": "1956-04-15",
-     "heb": "ד' אייר תשט\"ז"
-    },
-    {
-     "text": "Hei Av: twelve bochurim arrive from 770, the Rebbe's shluchim to strengthen Kfar Chabad and the yeshiva in Lod",
-     "date": "1956-07-13",
-     "heb": "ה' מנחם אב תשט\"ז"
-    }
-   ]
-  },
-  {
-   "order": 71,
-   "id": "cap-rebbe-ufaratzta",
-   "rebbe": "per007",
-   "date": "1958-06-30",
-   "heb": "י\"ב תמוז תשי\"ח",
-   "caption": "Yud-Beis Tammuz 5718: the Rebbe says Ufaratzta is part of every Yid's avodas Hashem, and the bochurim shout \"Ufaratzta\"",
-   "label": null,
-   "steps": []
-  },
-  {
-   "order": 72,
    "id": "cap-shlichus-garelik",
    "rebbe": "per007",
    "date": "1958-11-23",
    "heb": "י\"א כסלו תשי\"ט",
    "caption": null,
-   "label": "Reb Gershon Mendel Garelik goes to Milan",
+   "label": "Gershon Mendel Garelik goes to Milan",
    "steps": [
     {
-     "text": "Shabbos Vayeitzei, Yud Kislev: the Rebbe says that the atzmus of the Rebbe is taken by those who go on his shlichus, and specifically to a faraway place",
-     "date": "1958-11-22",
-     "heb": "י' כסלו תשי\"ט"
-    },
-    {
-     "text": "Yud-Aleph Kislev: Reb Gershon Mendel Garelik leaves for Milan, and the Rebbe himself comes out to see him off",
+     "text": "Yud-Aleph Kislev 5719: the Rebbe sends Gershon Mendel Garelik to Milan, his first shliach to Italy, and comes out himself to see him off",
      "date": "1958-11-23",
      "heb": "י\"א כסלו תשי\"ט"
     }
    ]
   },
   {
-   "order": 73,
+   "order": 71,
    "id": "cap-shlichus-cunin",
    "rebbe": "per007",
    "date": "1965",
    "heb": "תשכ\"ה",
-   "caption": "The Rebbe sends Reb Shlomo Cunin to California, \"to conquer all of California\"",
+   "caption": "The Rebbe sends Shlomo Cunin to California as his shliach",
    "label": null,
    "steps": []
   },
   {
-   "order": 74,
+   "order": 72,
    "id": "cap-rebbe-tefillin",
    "rebbe": "per007",
    "date": "1967-06-03",
    "heb": "כ\"ד אייר תשכ\"ז",
-   "caption": "Shabbos Parshas Bamidbar, two days before the Six-Day War: the Rebbe starts Mivtza Tefillin, for the protection of the soldiers in Eretz Yisroel",
+   "caption": "Shabbos Parshas Bamidbar, two days before the Six-Day War: the Rebbe launches Mivtza Tefillin",
    "label": null,
    "steps": []
   },
   {
-   "order": 75,
+   "order": 73,
    "id": "cap-rebbe-chanukah",
    "rebbe": "per007",
    "date": "1967-12-27",
@@ -15050,17 +14948,17 @@
    "steps": []
   },
   {
-   "order": 76,
+   "order": 74,
    "id": "cap-shlichus-ucla",
    "rebbe": "per007",
    "date": "1969-03",
    "heb": "אדר–ניסן תשכ\"ט",
-   "caption": "The first Chabad House opens, by UCLA. When Reb Shlomo Cunin gives the Rebbe the key, the Rebbe says it is to be the model for the whole world",
+   "caption": "Shlomo Cunin opens the first Chabad House, by UCLA. When he gives the Rebbe the key, the Rebbe says it is to be the model for the whole world",
    "label": null,
    "steps": []
   },
   {
-   "order": 77,
+   "order": 75,
    "id": "cap-rebbe-nachlat",
    "rebbe": "per007",
    "date": "1969",
@@ -15070,43 +14968,17 @@
    "steps": []
   },
   {
-   "order": 78,
+   "order": 76,
    "id": "cap-rebbe-tanks",
    "rebbe": "per007",
    "date": "1974-06",
    "heb": "סיון תשל\"ד",
-   "caption": null,
-   "label": "The mivtzoim and the Mitzvah Tanks",
-   "steps": [
-    {
-     "text": "Sivan 5734, after Maalot: farbrengen after farbrengen, the Rebbe calls for the mivtzoim: tefillin, mezuzah, Torah, bayis malei seforim and tzedakah",
-     "date": "1974-06",
-     "heb": "סיון תשל\"ד"
-    },
-    {
-     "text": "Bochurim in 770 rent two trucks and take them out on mivtzoim. The Rebbe calls them tanks, and from then on they are the Mitzvah Tanks",
-     "date": "1974-06",
-     "heb": "סיון תשל\"ד"
-    },
-    {
-     "text": "Chof-Daled Elul: Mivtza Neshek, for every Jewish woman and girl to light Shabbos and Yom Tov candles",
-     "date": "1974-09-11",
-     "heb": "כ\"ד אלול תשל\"ד"
-    }
-   ]
-  },
-  {
-   "order": 79,
-   "id": "cap-rebbe-mivtzoim-ten",
-   "rebbe": "per007",
-   "date": "1975",
-   "heb": "תשל\"ה",
-   "caption": "Kashrus and Taharas Hamishpacha in 5735, then Chinuch and Ahavas Yisroel in 5736: the ten mivtzoim",
+   "caption": "Sivan 5734, after the Maalot massacre: the Rebbe launches the mivtzoim. Within two years there are ten",
    "label": null,
    "steps": []
   },
   {
-   "order": 80,
+   "order": 77,
    "id": "cap-shlichus-eretz5736",
    "rebbe": "per007",
    "date": "1976-01-13",
@@ -15115,24 +14987,19 @@
    "label": "The shluchim to Eretz Yisroel of 5736",
    "steps": [
     {
-     "text": "Yud Shevat 5736: the Rebbe farbrengs with the 22 shluchim he is sending to Eretz Yisroel",
-     "date": "1976-01-12",
-     "heb": "י' שבט תשל\"ו"
-    },
-    {
-     "text": "Yud-Aleph Shevat: they leave, eleven to Yerushalayim",
+     "text": "Yud-Aleph Shevat 5736: the Rebbe sends 22 shluchim to Eretz Yisroel",
      "date": "1976-01-13",
      "heb": "י\"א שבט תשל\"ו"
     },
     {
-     "text": "and eleven to Tzfas",
+     "text": "Eleven settle in Yerushalayim, and eleven in Tzfas",
      "date": "1976-01-13",
      "heb": "י\"א שבט תשל\"ו"
     }
    ]
   },
   {
-   "order": 81,
+   "order": 78,
    "id": "cap-rebbe-heart",
    "rebbe": "per007",
    "date": "1977-10-03",
@@ -15141,24 +15008,14 @@
    "label": "The heart attack on Shemini Atzeres, and Rosh Chodesh Kislev",
    "steps": [
     {
-     "text": "Hakafos on Shemini Atzeres: the Rebbe turns pale and leans on his stender. He tells them to go on and finish the hakafos, and dances the seventh hakafah with the Sefer Torah himself. The doctors later say it was l'maalah mi'derech hateva",
+     "text": "During hakafos on Shemini Atzeres, the Rebbe suddenly turns pale. He is having a severe heart attack, yet he tells them to go on, and dances the last hakafah himself",
      "date": "1977-10-03",
      "heb": "ליל שמיני עצרת תשל\"ח"
     },
     {
-     "text": "Upstairs in his room, the doctors find he has had a severe heart attack",
-     "date": "1977-10-03",
-     "heb": "ליל שמיני עצרת תשל\"ח"
-    },
-    {
-     "text": "Through Shemini Atzeres and Simchas Torah he davens in his room with a minyan, and has the chassidim told to be b'simcha even more",
+     "text": "The doctors want him in the hospital, but he refuses. For more than a month he is treated in his room in 770",
      "date": "1977-10-04",
      "heb": "שמיני עצרת תשל\"ח"
-    },
-    {
-     "text": "Motzei Simchas Torah: from his room, over the loudspeaker, he speaks to the chassidim and says the maamar Lehavin Inyan Simchas Torah. He stays in his room in 770 for more than a month",
-     "date": "1977-10-05",
-     "heb": "מוצאי שמחת תורה תשל\"ח"
     },
     {
      "text": "Rosh Chodesh Kislev: the Rebbe goes home for the first time since the heart attack. Chassidim dance in 770 all night",
@@ -15168,17 +15025,17 @@
    ]
   },
   {
-   "order": 82,
+   "order": 79,
    "id": "cap-rebbe-white-house",
    "rebbe": "per007",
    "date": "1979-12-15",
    "heb": "חנוכה תש\"מ",
-   "caption": "Chanukah 5740: Mivtza Chanukah reaches the White House. A public menorah is lit across from it, with President Carter",
+   "caption": "Chanukah 5740: President Carter takes part in the lighting of a public menorah across from the White House",
    "label": null,
    "steps": []
   },
   {
-   "order": 83,
+   "order": 80,
    "id": "cap-rebbe-parades",
    "rebbe": "per007",
    "date": "1980-05-04",
@@ -15188,17 +15045,17 @@
    "steps": []
   },
   {
-   "order": 84,
+   "order": 81,
    "id": "cap-rebbe-sefer-torah",
    "rebbe": "per007",
    "date": "1981-04-15",
    "heb": "י\"א ניסן תשמ\"א",
-   "caption": "Yud-Aleph Nissan 5741: the Rebbe starts the Sefer Torah of Jewish children, a letter for every child",
+   "caption": "Yud-Aleph Nissan 5741: the Rebbe calls on every Jewish child to buy a letter in a Sefer Torah written for all the children of Klal Yisroel",
    "label": null,
    "steps": []
   },
   {
-   "order": 85,
+   "order": 82,
    "id": "cap-rebbe-tzivos",
    "rebbe": "per007",
    "date": "1981",
@@ -15208,27 +15065,27 @@
    "steps": []
   },
   {
-   "order": 86,
+   "order": 83,
    "id": "cap-rebbe-seforim-start",
    "rebbe": "per007",
    "date": "1984",
    "heb": "תחילת חורף תשמ\"ה",
-   "caption": "Seforim begin disappearing from the Frierdiker Rebbe's library in 770. His grandson has been taking them to sell, and Agudas Chassidei Chabad takes him to court",
+   "caption": "Seforim start disappearing from the Frierdiker Rebbe's library in 770. It turns out his grandson has been taking them to sell, and Agudas Chassidei Chabad takes him to court",
    "label": null,
    "steps": []
   },
   {
-   "order": 87,
+   "order": 84,
    "id": "cap-rebbe-dollars",
    "rebbe": "per007",
    "date": "1986-04-20",
    "heb": "י\"א ניסן תשמ\"ו",
-   "caption": "Yud-Aleph Nissan 5746: Sunday dollars begin. Every Sunday the Rebbe stands for hours as thousands pass by for a dollar for tzedakah and a bracha",
+   "caption": "Yud-Aleph Nissan 5746: the Rebbe begins Sunday dollars. Every Sunday he stands for hours as thousands pass by, giving each a dollar for tzedakah and a bracha",
    "label": null,
    "steps": []
   },
   {
-   "order": 88,
+   "order": 85,
    "id": "cap-rebbe-seforim",
    "rebbe": "per007",
    "date": "1987-01-06",
@@ -15238,17 +15095,17 @@
    "steps": []
   },
   {
-   "order": 89,
+   "order": 86,
    "id": "cap-shlichus-kinus",
    "rebbe": "per007",
    "date": "1987-11-21",
    "heb": "שבת מברכים כסלו תשמ\"ח",
-   "caption": "5748, the year of Hakhel: the Kinus HaShluchim becomes worldwide, with shluchim from all over the world in 770",
+   "caption": "5748, the year of Hakhel: the first worldwide Kinus HaShluchim brings shluchim from all over the world to 770",
    "label": null,
    "steps": []
   },
   {
-   "order": 90,
+   "order": 87,
    "id": "cap-rebbe-rebbetzin",
    "rebbe": "per007",
    "date": "1988-02-10",
@@ -15258,7 +15115,7 @@
    "steps": []
   },
   {
-   "order": 91,
+   "order": 88,
    "id": "cap-rebbe-28nissan",
    "rebbe": "per007",
    "date": "1991-04-12",
@@ -15268,7 +15125,7 @@
    "steps": []
   },
   {
-   "order": 92,
+   "order": 89,
    "id": "cap-rebbe-stroke",
    "rebbe": "per007",
    "date": "1992-03-02",
@@ -15278,7 +15135,7 @@
    "steps": []
   },
   {
-   "order": 93,
+   "order": 90,
    "id": "cap-rebbe-stroke2",
    "rebbe": "per007",
    "date": "1994-03-10",
@@ -15288,7 +15145,7 @@
    "steps": []
   },
   {
-   "order": 94,
+   "order": 91,
    "id": "cap-rebbe-gimmel-tammuz",
    "rebbe": "per007",
    "date": "1994-06-12",
