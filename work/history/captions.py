@@ -440,7 +440,7 @@ VOICE = {
     'vey-e4446': 'Yud-Gimmel Nissan: histalkus of the Tzemach Tzedek in Lubavitch, where he is buried',
     'new:mhs-birth': 'The Rebbe Maharash is born in Lubavitch, the seventh son of the Tzemach Tzedek',
     'cpd-mhs-leadership': "The Rebbe Maharash, the Tzemach Tzedek's youngest son, takes on the nesius in Lubavitch",
-    'vey-e3145': 'Yud-Gimmel Tishrei: histalkus of the Rebbe Maharash in Lubavitch, at 48. He is buried in Lubavitch, near the Tzemach Tzedek',
+    'vey-e3145': 'Yud-Gimmel Tishrei: histalkus of the Rebbe Maharash in Lubavitch, at 48. He is buried in Lubavitch, beside the Tzemach Tzedek in his ohel',
     'vey-e4445': 'The Rebbe Rashab is born in Lubavitch to the Rebbe Maharash and Rebbetzin Rivkah',
     'new:rashab-wedding': 'The Rebbe Rashab marries Rebbetzin Shterna Sarah in Avrutch',
     'vey-e3189': "Eleven years after the Rebbe Maharash's histalkus, the Rebbe Rashab fully accepts the nesius",
