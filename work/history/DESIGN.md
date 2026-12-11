@@ -24,6 +24,10 @@ Owner: "think of it like how it's going to actually end up, and do the records t
     Gra, nesius, histalkus, maamar, neshama chadasha, Yud-Tes Kislev, Chevron, Tzfas); no glosses, no parentheses
     explaining Chabad terms, no "what Chabad means" lines (captions.py `VOICE`). A plainer version for outsiders may come
     later as a separate field.
+    Each caption is the event itself, said once, with its why when the why matters; no tacked-on second sentence of
+    trivia (owner: "these weird disconnected sentence situations"). `captionDetail` is now empty. An event that happens
+    in stages has `captionSteps`: each step its words and place (and `to` / `via` for a line), played in order, e.g.
+    the Alter Rebbe setting out for Eretz Yisroel, turning back at Mohilev, Reb Menachem Mendel going on to Tzfas.
   - `chapter` (18): veyadata's main episodes, a title card; `phases` carry their dated, placed steps.
   - `line` (75): a person or group moving from `place` to `to` (and veyadata's journeys of a Rebbe, stop by stop).
     Not letters, money, books or parcels. Round trips go to their farthest stop (`roundTrip`).

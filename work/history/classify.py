@@ -387,6 +387,12 @@ def finish(recs, PIDX, place_fn, people=()):
         fix_places(r, PIDX, place_fn)
         if r.get('captionPlace'):
             r['captionPlace'] = _place(r['captionPlace']['name_he'], PIDX, place_fn)
+        for st in r.get('captionSteps') or []:   # a caption told in stages: each step's place (and line) placed like any other
+            for k in ('place', 'to'):
+                if isinstance(st.get(k), str):
+                    st[k] = label(_place(st[k], PIDX, place_fn), st.get('date') or r.get('from'))
+            if st.get('via'):
+                st['via'] = [label(_place(x, PIDX, place_fn)) for x in st['via']]
         for k in ('place', 'to', 'captionPlace'):
             label(r.get(k), r.get('captionDate') or r.get('from'))
         for x in (r.get('viaPlaces') or []) + (r.get('alsoAt') or []):
