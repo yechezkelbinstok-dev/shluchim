@@ -31,6 +31,10 @@ def geo(names, west_of=None):
     return g.intersection(box(west_of, 30, 80, 80)) if west_of else g
 # Russia in its legal border of summer 1812: the data cuts Napoleon's conquest out as "French Empire", and keeps Bessarabia apart
 RU = unary_union([geo({'Russian Empire', 'Bessarabia'}), geo({'First French Empire'}, west_of=23.0)]).buffer(0.01).buffer(-0.01)
+_land = unary_union([shape(f['geometry']).buffer(0) for f in json.load(open('land.json'))['features'] if f['geometry']]).intersection(box(22.0, 51.5, 25.0, 54.8))
+_all = unary_union([Polygon(r[0], r[1:]).buffer(0) for f in ST for r in f['r']])
+_gaps = [q for q in getattr(_land.difference(_all), 'geoms', [_land.difference(_all)]) if q.geom_type == 'Polygon' and q.area < 0.6 and q.distance(RU) < 0.05]
+RU = unary_union([RU] + _gaps).buffer(0.01).buffer(-0.01)
 D = [d for d in front.DEFS if d['held'] == 'Held by France'][0]
 L, zones, _, _ = front.held(D, RU)
 BASE = zones[0][1]                                    # held on 7 Aug, lon/lat
@@ -88,42 +92,67 @@ def lines(g):
         if l.geom_type == 'LineString' and len(l.coords) > 1: out.append([[round(x, 1), round(y, 1)] for x, y in l.simplify(0.6).coords])
     return out
 inner = RU_px.buffer(-4)
-# the French-held land, day by day, as the owner's Napoleonic video draws it (its blue, inside Russia's legal border)
-TR = json.load(open('../video/french_1812.json'))['days']
-if os.path.exists('../video/french_1812_road.json'): TR.update(json.load(open('../video/french_1812_road.json'))['days'])   # 8 Aug - 5 Dec again, keeping the thin strip to Moscow
-def chaikin(r, n=2):
-    r = np.asarray(r)
+# ---- the French-held land: shapes drawn by hand every few days (work/history/held_1812.json), blended smoothly
+# between them: each shape becomes a signed distance field, a moment between two shapes is the blend of their fields,
+# so the edge sweeps across the map instead of jumping. Worked out every 1/8 day (more than one shape per frame).
+import cv2
+HK = json.load(open('/home/user/shetachim/work/history/held_1812.json'))['keys']
+def key_shape(kk, byname):
+    if 'tiny' in kk: return Polygon(kk['tiny']).buffer(0) if kk['tiny'] else Polygon()
+    if 'same' in kk: return byname[kk['same']]
+    if kk['edge'] == 'front_1812_aug': return BASE
+    e = kk['edge']; x0, y0 = e[0]; x1, y1 = e[-1]
+    ring = [(9.0, 58.6), (x0, 58.6)] + [tuple(p) for p in e] + [(20.0, y1), (20.0, 43.0), (9.0, 43.0)]
+    return Polygon(ring).buffer(0)
+byname = {}
+for dk, kk in HK: byname[dk] = key_shape(kk, byname)
+GS = 2                                                    # fields on a grid of half the world's pixels
+gw, gh = W // GS, H // GS
+RU_mask = np.zeros((gh, gw), np.uint8)
+def fill(mask, g):
+    for p in getattr(g, 'geoms', [g]):
+        if p.geom_type == 'Polygon' and not p.is_empty: cv2.fillPoly(mask, [np.round(np.asarray(p.exterior.coords) / GS).astype(np.int32)], 1)
+fill(RU_mask, RU_px)
+def sdf(g):
+    if g.is_empty: return np.full((gh, gw), 400.0, np.float32)
+    m = np.zeros((gh, gw), np.uint8); fill(m, to_px(g.intersection(RU)) if not g.is_empty else g); m &= RU_mask
+    din = cv2.distanceTransform(m, cv2.DIST_L2, 5); dout = cv2.distanceTransform(1 - m, cv2.DIST_L2, 5)
+    return cv2.GaussianBlur((dout - din).astype(np.float32), (0, 0), 1.5)
+KT = [(day(dk), sdf(byname[dk])) for dk, _ in HK]
+def corridor(d):
+    """the strip along the Moscow road, out to the army's reach on day d (fractional days allowed)"""
+    if not (day('1812-08-07') <= d.date() <= day('1812-11-21')): return Polygon()
+    dd = d.date(); fr = (d - datetime.datetime.combine(dd, datetime.time())).total_seconds() / 86400
+    nxt = dd + datetime.timedelta(days=1)
+    f = lambda q: reach(GO, q) if q <= day('1812-10-19') else reach(BACK, q)
+    a = f(dd) * (1 - fr) + f(nxt) * fr
+    return substring(ROAD_px, 0, a).buffer(29) if a > 1 else Polygon()
+def held_at(d):
+    """d: datetime. Blend the two hand-drawn shapes around d."""
+    dd = d.date(); t = (d - datetime.datetime(1812, 6, 20)).total_seconds() / 86400
+    ks = [(k - day('1812-06-20')).days for k, _ in KT]
+    i = max(0, min(len(ks) - 2, np.searchsorted(ks, t, side='right') - 1))
+    u = min(1.0, max(0.0, (t - ks[i]) / max(1e-6, ks[i + 1] - ks[i])))
+    f = KT[i][1] * (1 - u) + KT[i + 1][1] * u
+    big = cv2.resize(f, (W, H), interpolation=cv2.INTER_LINEAR)
+    m = (big < 0).astype(np.uint8)
+    cs, _ = cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    g = unary_union([Polygon(chaikin(c[:, 0, :].astype(float))).buffer(0) for c in cs if len(c) >= 4 and cv2.contourArea(c) > 200])
+    g = unary_union([g, corridor(d)])
+    return g.intersection(RU_px).buffer(0) if not g.is_empty else g
+def chaikin(r, n=3):
+    r = np.asarray(r, float)
+    if len(r) < 3: return r
+    r = np.vstack([r, r[:1]])
     for _ in range(n):
         a, b = r[:-1], r[1:]; q = np.empty((2 * len(a) + 1, 2)); q[0:-1:2] = 0.75 * a + 0.25 * b; q[1:-1:2] = 0.25 * a + 0.75 * b; q[-1] = q[0]; r = q
     return r
-def traced(dk):
-    # before the war the video colours Russia in the French bloc's blue (allies since Tilsit); it turns olive on 25 June
-    if dk < '1812-06-24': return Polygon()
-    keys = sorted(k for k in TR if k <= max(dk, '1812-06-25'))
-    if not keys: return Polygon()
-    polys = []
-    for rr in TR[keys[-1]]:
-        try: polys.append(Polygon(rr[0]).buffer(0))     # no holes: the holes are the video's army-size numbers and lakes
-        except Exception: pass
-    g = unary_union(polys).intersection(RU)
-    if g.is_empty: return g
-    g = to_px(g).buffer(0)
-    out = []
-    for p in getattr(g, 'geoms', [g]):
-        if p.geom_type != 'Polygon' or p.area < 60: continue
-        out.append(Polygon(chaikin(p.exterior.coords), [chaikin(i.coords) for i in p.interiors if Polygon(i).area > 60]).buffer(0))
-    g = unary_union(out) if out else Polygon()
-    # the video draws the advance beyond Smolensk as a thin strip along the Moscow road: the same here, out to the army's reach that day
-    d = day(dk)
-    if day('1812-08-07') <= d <= day('1812-11-20'):
-        a = reach(GO, d) if d <= day('1812-10-19') else reach(BACK, d)
-        if a > 1: g = unary_union([g, substring(ROAD_px, 0, a).buffer(29)])
-    return g.intersection(RU_px).buffer(0)
+Q0 = datetime.datetime(1812, 6, 23, 0); QSTEP = 3                 # hours: 1/8 day
+Q = []; d = Q0
+while d <= datetime.datetime(1812, 12, 31):
+    g = held_at(d); Q.append({'held': rings(g), 'front': lines(g.boundary.intersection(inner)) if not g.is_empty else []})
+    d += datetime.timedelta(hours=QSTEP)
 DAYS = {}
-d = day('1812-06-20')
-while d <= day('1812-12-31'):
-    g = traced(d.isoformat()); DAYS[d.isoformat()] = {'held': rings(g), 'front': lines(g.boundary.intersection(inner)) if not g.is_empty else []}
-    d += datetime.timedelta(days=1)
 # Napoleon's headquarters
 NAP = [('1812-06-24', 23.90, 54.90), ('1812-06-28', 25.28, 54.69), ('1812-07-16', 25.28, 54.69), ('1812-07-18', 27.69, 55.14), ('1812-07-22', 27.69, 55.14),
        ('1812-07-25', 29.46, 55.05), ('1812-07-28', 30.20, 55.19), ('1812-08-13', 30.20, 55.19), ('1812-08-14', 30.97, 54.60), ('1812-08-17', 32.05, 54.78),
@@ -141,9 +170,16 @@ for r, nm in zip(R, NAMES):
     x, y = px(r['lon'], r['lat'])
     route.append({'name': nm, 'x': round(float(x), 1), 'y': round(float(y), 1), 'arrive': FIX.get(r['date'], r['date']), 'leave': FIX.get(r['end'], r['end']) if r['end'] else FIX.get(r['date'], r['date'])})
 route[14]['leave'] = '1812-12-27'
+# each leg along the roads of the 1820s (roads.py: Imperiia post and carriage roads), or None where no road is known
+RL = json.load(open('route1812_roads.json'))
+for i, L in enumerate(RL):
+    if L:
+        xs, ys = px(np.array([q[0] for q in L]), np.array([q[1] for q in L]))
+        line_ = LineString(list(zip(xs, ys))).simplify(0.7)
+        route[i]['road'] = [[round(x, 1), round(y, 1)] for x, y in line_.coords]
 caps = [('1812-06-24', 'Napoleon invades Russia. The Alter Rebbe backs the Czar: a French victory, he writes, would make Yidden richer but cut their hearts off from Hashem'),
         ('1812-08-07', 'As the French close in on Liadi, he flees east with 300 families, having his house burned so nothing of his is left for Napoleon'),
-        ('1812-12-27', 'Chof-Daled Teves: histalkus of the Alter Rebbe in Pena, while still fleeing. He is buried in Haditch')]
+        ('1812-12-27', 'Chof-Daled Teves: histalkus of the Alter Rebbe on the road, in the village of Pena. He is buried in Haditch')]
 F = json.load(open('out/w1812.json'))
 # legal Russia replaces the data's corridor; East Prussia is Prussia; Bessarabia is Russia's
 def polys_px(g):
@@ -153,12 +189,12 @@ F['fills'] = [f for f in F['fills'] if f['n'] not in ('Russian Empire', 'First F
 PALE = {'Vilenskaya', 'Kovenskaya', 'Grodnenskaya', 'Minskaya', 'Vitebskaya', 'Mogilevskaya', 'Volynskaya', 'Podolskaya', 'Kiyevskaya',
         'Chernigovskaya', 'Poltavskaya', 'Ekaterinoslavskaya', 'Khersonskaya', 'Tavricheskaya', 'Bessarabskaya'}
 sr = shapefile.Reader('../pale/1897RussianEmpire', encoding='utf-8')
-pale = unary_union([shape(x.shape.__geo_interface__).buffer(0) for x in sr.shapeRecords() if x.record['NAMEENG'].split()[0] in PALE]).intersection(RU.buffer(0.02)).simplify(0.01)
+pale = unary_union([shape(x.shape.__geo_interface__).buffer(0) for x in sr.shapeRecords() if x.record['NAMEENG'].split()[0] in PALE]).intersection(RU)
+band = RU.difference(RU.buffer(-0.3))                 # a strip just inside Russia's border
+pale = RU.intersection(unary_union([pale, pale.buffer(0.3).intersection(band)])).buffer(0.02).buffer(-0.02).simplify(0.01)
 F['pale'] = rings(to_px(pale.intersection(box(15, 45, 48, 60))))
 for f in F['fills']:
     if f['n'] == 'Confederation of the Rhine': f['n'] = 'Kingdom of Prussia'
 json.dump(F, open('out/w1812.json', 'w'), separators=(',', ':'), ensure_ascii=False)
-json.dump({'days': DAYS, 'napoleon': nap, 'route': route, 'captions': caps}, open('out/w1812_anim.json', 'w'), separators=(',', ':'), ensure_ascii=False)
-print('days', len(DAYS), 'route', len(route), 'size', os.path.getsize('out/w1812_anim.json') // 1024, 'KB')
-for t in ['1812-06-28', '1812-07-23', '1812-08-07', '1812-08-20', '1812-09-14', '1812-11-10', '1812-11-25', '1812-12-12']:
-    print(t, 'held polys', len(DAYS[t]['held']), 'front lines', len(DAYS[t]['front']))
+json.dump({'q0': '1812-06-23T00:00:00Z', 'qstep': QSTEP, 'q': Q, 'napoleon': nap, 'route': route, 'captions': caps}, open('out/w1812_anim.json', 'w'), separators=(',', ':'), ensure_ascii=False)
+print('shapes', len(Q), 'route', len(route), 'size', os.path.getsize('out/w1812_anim.json') // 1024, 'KB')

@@ -5,7 +5,7 @@
 <script>
 // The flight from Napoleon, 1812, as a clip. Everything is drawn from the world canvas (out/w1812_*), with a moving camera.
 // draw(t) is pure in t (seconds), so frames can be rendered in any order and in parallel.
-const cv = document.getElementById('c'), g = cv.getContext('2d'), SW = 1920, SH = 1080, FPS = 50;
+const cv = document.getElementById('c'), g = cv.getContext('2d'), SW = 1920, SH = 1080, FPS = 60;
 const off = document.createElement('canvas'); off.width = SW; off.height = SH; const og = off.getContext('2d');
 const SANS = "'IBM Plex Sans'", HEB = "'IBM Plex Sans Hebrew'", INK = '#211d1a', PAPER = 'rgba(244,241,233,';
 const TINT = { 'Russian Empire': '#b9d2ac', 'Duchy of Warsaw': '#f1d0c2', 'Kingdom of Prussia': '#c9d7ec', 'Austrian Empire': '#efe0b4', 'Kingdom of Sweden': '#d3e0ef' };
@@ -41,7 +41,8 @@ function build() {
     if (i === 14) { add(4.5, '1812-12-27', '1812-12-27', 'hold'); }       // histalkus in Pena
     add(clamp(0.9 + dist / 700, 1.1, 2.6), a.leave, b.arrive, 'leg', { leg: i });
     const stay = (ms(b.leave) - ms(b.arrive)) / DAY;
-    if (i + 1 < 15) add(0.45 + Math.min(2.2, stay * 0.06), b.arrive, b.leave, 'stay', { at: i + 1 });
+    if (i + 1 === 14) add(6.5, b.arrive, '1812-12-26', 'stay', { at: 14, wide: true });          // the weeks in Pena: the French retreat, seen wide
+    else if (i + 1 < 15) add(0.45 + Math.min(2.2, stay * 0.06), b.arrive, b.leave, 'stay', { at: i + 1 });
   }
   add(3.5, R[15].arrive, R[15].arrive, 'hold');
   let t = 0; for (const s of segs) { s.t0 = t; t += s.dur; s.t1 = t; } TL = { segs, T: t };
@@ -62,6 +63,7 @@ function build() {
       const xs = pts.map(q => q.x), ys = pts.map(q => q.y), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
       cx = (x0 + x1) / 2; cy = (y0 + y1) / 2 + 40; s = clamp(Math.min(SW * 0.6 / (x1 - x0 + 1), SH * 0.5 / (y1 - y0 + 1)), 0.62, 1.15);
     }
+    if (st.seg.wide) { const k = Math.min(ease(st.u / 0.25), ease((1 - st.u) / 0.2)); const P = A.route[14]; cx = lerp(P.x, 1500, k); cy = lerp(P.y, 1150, k); s = lerp(0.95, 0.6, k); }
     tgt.push([cx, cy, s]);
   }
   // Gaussian smoothing (1.1 s) of the camera path
@@ -84,7 +86,7 @@ function halo(c, t, x, y, fill, a, blur) { c.save(); c.fillStyle = fill; c.shado
 function draw(t) {
   const st = state(t), fi = clamp(Math.round(t * FPS), 0, CAM.length - 1), [cx, cy, s] = CAM[fi];
   S = s; TX = SW / 2 - cx * s; TY = SH / 2 - cy * s;
-  const dkey = iso(st.date), day = A.days[dkey] || { held: [], front: [] };
+  const qn = clamp(Math.round((st.date - Date.parse(A.q0)) / (A.qstep * 3600e3)), 0, A.q.length - 1), day = A.q[qn];
   g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#8fadbf'; g.fillRect(0, 0, SW, SH);
   g.setTransform(s, 0, 0, s, TX, TY);
   g.imageSmoothingQuality = 'high'; g.drawImage(BASE, 0, 0);
@@ -117,12 +119,16 @@ function draw(t) {
   // ---- screen space from here
   g.setTransform(1, 0, 0, 1, 0, 0);
   const R = A.route, legs = [];
-  for (let i = 0; i < R.length - 1; i++) { const a = W2S(R[i].x, R[i].y), b = W2S(R[i + 1].x, R[i + 1].y); legs.push(arcPts(a, b, i % 2 ? 0.1 : -0.1)); }
+  for (let i = 0; i < R.length - 1; i++) { if (R[i].road) { legs.push(R[i].road.map(q => W2S(q[0], q[1]))); continue; } const a = W2S(R[i].x, R[i].y), b = W2S(R[i + 1].x, R[i + 1].y); legs.push(arcPts(a, b, i % 2 ? 0.1 : -0.1)); }
   const shown = st.legsDone + (st.seg.kind === 'leg' ? 1 : 0);
   g.save(); g.lineCap = 'round'; g.lineJoin = 'round'; g.shadowColor = 'rgba(40,18,10,0.3)'; g.shadowBlur = 5; g.shadowOffsetY = 1.5;
   for (let i = 0; i < st.legsDone && i < legs.length; i++) { g.strokeStyle = i === 14 ? 'rgba(90,70,60,0.75)' : 'rgba(158,44,36,0.72)'; g.lineWidth = 2.4; line(g, legs[i]); g.stroke(); }
   let head = null;
-  if (st.seg.kind === 'leg') { const P = legs[st.seg.leg], n = Math.max(2, Math.round((P.length - 1) * st.prog) + 1), Q = P.slice(0, n); head = Q[Q.length - 1];
+  const cut = (P, f) => { const L = [0]; for (let i = 1; i < P.length; i++) L.push(L[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]));
+    const goal = L[L.length - 1] * f; let i = 1; while (i < P.length - 1 && L[i] < goal) i++;
+    const u = (goal - L[i - 1]) / Math.max(1e-6, L[i] - L[i - 1]), end = [P[i - 1][0] + (P[i][0] - P[i - 1][0]) * u, P[i - 1][1] + (P[i][1] - P[i - 1][1]) * u];
+    return [...P.slice(0, i), end]; };
+  if (st.seg.kind === 'leg') { const P = legs[st.seg.leg], Q = cut(P, st.prog); head = Q[Q.length - 1];
     g.strokeStyle = st.seg.leg === 14 ? 'rgba(90,70,60,0.85)' : ROUTE; g.lineWidth = 3.6; line(g, Q); g.stroke(); }
   g.restore();
   const taken = [[40, 30, 640, 180], [0, SH - 150, SW, SH]];
@@ -167,8 +173,9 @@ function draw(t) {
   g.direction = 'rtl'; g.font = `600 60px ${HEB}`; halo(g, hebFull(st.date), 62, 106, INK, 0.9, 12); g.direction = 'ltr';
   g.font = `400 28px ${SANS}`; halo(g, fmtE.format(new Date(st.date)), 64, 150, 'rgba(33,29,26,0.8)', 0.95, 12);
   const caps = A.captions; let ci = -1; for (let i = 0; i < caps.length; i++) if (st.date >= ms(caps[i][0]) && (i < 2 || st.seg.kind === 'hold' || st.seg.leg === 14 || st.legsDone >= 15)) ci = i;
-  if (ci >= 0) { const tc = TL.segs.find(q => q.d0 >= ms(caps[ci][0]) || q.d1 >= ms(caps[ci][0])); const a = clamp((t - (ci === 2 ? TL.segs.find(q => q.kind === 'hold' && q.d0 === ms('1812-12-27')).t0 : ci === 1 ? TL.segs[2].t0 : 0)) / 0.6, 0, 1);
-    g.save(); g.globalAlpha = a; g.font = `500 34px ${SANS}`; g.textAlign = 'center'; const words = caps[ci][1].split(' '), lines = []; let l = '';
+  const capFade = st.seg.wide ? 1 - Math.min(ease(st.u / 0.15), ease((1 - st.u) / 0.15)) : 1;
+  if (ci >= 0 && capFade > 0.01) { const tc = TL.segs.find(q => q.d0 >= ms(caps[ci][0]) || q.d1 >= ms(caps[ci][0])); const a = clamp((t - (ci === 2 ? TL.segs.find(q => q.kind === 'hold' && q.d0 === ms('1812-12-27')).t0 : ci === 1 ? TL.segs[2].t0 : 0)) / 0.6, 0, 1);
+    g.save(); g.globalAlpha = a * capFade; g.font = `500 34px ${SANS}`; g.textAlign = 'center'; const words = caps[ci][1].split(' '), lines = []; let l = '';
     for (const w of words) { const tt = l ? l + ' ' + w : w; if (g.measureText(tt).width > 1400) { lines.push(l); l = w; } else l = tt; } lines.push(l);
     let y = SH - 60 - (lines.length - 1) * 48; for (const ln of lines) { halo(g, ln, SW / 2, y, INK, 0.92, 11); y += 48; } g.restore(); }
 }

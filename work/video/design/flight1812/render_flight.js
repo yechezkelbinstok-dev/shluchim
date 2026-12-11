@@ -1,7 +1,7 @@
 // Render flight.html to video: N workers, each a share of the frames piped into ffmpeg; then joined.
 // node render_flight.js OUT.mp4 [workers]
 const { chromium } = require('playwright'); const { spawn, execFileSync } = require('child_process'); const fs = require('fs');
-const OUT = process.argv[2] || 'out/flight1812.mp4', NW = +(process.argv[3] || 4), FPS = 50;
+const OUT = process.argv[2] || 'out/flight1812.mp4', NW = +(process.argv[3] || 4), FPS = 60;
 async function worker(i, T) {
   const b = await chromium.launch({ args: ['--allow-file-access-from-files'] }); const p = await b.newPage({ viewport: { width: 1920, height: 1080 } });
   p.on('pageerror', e => console.log('err', i, e.message));
