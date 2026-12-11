@@ -61,7 +61,9 @@ async function render(name) {
   g.lineJoin = 'round'; g.lineCap = 'round'; g.strokeStyle = 'rgba(255,255,255,0.5)'; g.lineWidth = 5; for (const l of F.front || []) { line(l); g.stroke(); }
   g.strokeStyle = 'rgba(34,28,26,0.92)'; g.lineWidth = 2.6; for (const l of F.front || []) { line(l); g.stroke(); } g.restore();
   // the Pale of Settlement is not a country: a thin warm line and a faint name, nothing more
-  if (F.pale && F.pale.length) { g.save(); g.beginPath(); for (const p of F.land) for (const r of p) { ring(r); g.closePath(); } g.clip('evenodd');
+  // where part of Russia is held by the enemy (1915-16), the Pale is drawn only on the land Russia still holds
+  const ruHeld = F.fills.some(q => q.n.startsWith('Held')) && F.fills.find(q => q.n === 'Russian Empire');
+  if (F.pale && F.pale.length) { g.save(); g.beginPath(); for (const p of (ruHeld ? ruHeld.p : F.land)) for (const r of p) { ring(r); g.closePath(); } g.clip('evenodd');
     g.save(); g.beginPath(); for (const p of F.pale) for (const r of p) { ring(r); g.closePath(); } g.clip('evenodd');
     g.strokeStyle = 'rgba(178,116,24,0.13)'; g.lineWidth = 12; g.lineJoin = 'round'; for (const p of F.pale) { path(p); g.stroke(); } g.restore();
     g.strokeStyle = 'rgba(160,100,20,0.9)'; g.lineWidth = 2; g.lineJoin = 'round'; for (const p of F.pale) { path(p); g.stroke(); } g.restore(); }

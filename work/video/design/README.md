@@ -44,5 +44,6 @@ Order: design.py -> terrain.py -> fix_lakes.py, fix_rivers.py, merge_borders.py,
   line is "Held by Germany" (Ober Ost and the Warsaw zone) or "Held by Austria-Hungary" (Lublin zone: Lublin, Radom, Kielce
   provinces; Volhynia simplified to Austrian), in the occupier's colour, lighter and finely hatched. Russia still held a strip of
   Austrian Galicia (Tarnopol), shown the same way in Russia's colour. The front is the strongest line on the map.
-- Germany and Austria-Hungary are named in their own countries; the zones get small italic "held by ..." names.
+- Germany and Austria-Hungary are named in their own countries; the zones have no names (the colour and hatch say it).
+- Where enemy-held land exists, the Pale outline is drawn only on land Russia still holds, so it stops at the front.
 - Pale of Settlement: a clear warm outline (2 px) with a faint band inside, no fill; italic name.
