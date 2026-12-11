@@ -11,6 +11,8 @@ G = 'https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/
 NE = 'https://search.archives.jdc.org/multimedia/Documents/NY_AR65-74/NY65-74_CR/NY65-74_CR_025/NY65-74_CR_025_%s.pdf'
 NL = 'https://search.archives.jdc.org/multimedia/Documents/NY_AR65-74/NY65-74_CR/NY65-74_CR_026/NY65-74_CR_026_%s.pdf'
 DOC = {
+    'j57': G % '0076',   # Abramovitch to Jordan, 25 July 1957, memorandum on the Lubavitch program
+    'd57': G % '0012',   # Paris Letter 119 to Kirsch, 20 Dec 1957, on the 1958 budget ('villages are being liquidated')
     'l61': G % '0369',   # Abramovitch to Kirsch, 3 Oct 1962, with the table of pupils on 31.12.61, 31.5.62, 24.10.62
     'l63': G % '0344',   # Loskove to Gorodetzki, 23 May 1963, with the table of pupils on 31.12.62 and 1.5.63
     'b64': G % '0318',   # the 1964 budget as approved, Loskove to Gorodetzki, 7 Apr 1964
@@ -140,9 +142,13 @@ def closings(lastlist):
 
 
 NOT61 = ("not among the 26 small towns and villages (nor the main towns) on the Joint's table of Lubavitch schools of 31 Dec "
-         "1961, so it closed between its last notebook list and the end of 1961; the Joint's 1958-61 budgets give the villages "
-         "as one sum ('Villages', 'Small villages'), so they do not name it. Revisit: the Joint's 1955-57 files (MO.88-91) may "
-         "narrow it.")
+         "1961, so it closed between its last notebook list and the end of 1961; the Joint's 1957-61 budgets give the villages "
+         "as one sum ('Villages', 325,000 francs a month in 1957; 'Small villages'), so they do not name it. The Joint's 1957 "
+         "files (MO.91) already say the villages were closing: Abramovitch, 25 July 1957, 'In recent years, however, the "
+         "Lubavitcher changed the area and method of their work. They began concentrating on larger towns. Emigration has "
+         "reduced the number of Jewish communities in small villages'; Paris to Casablanca, 20 Dec 1957, 'with the reports we "
+         "are receiving that villages are being liquidated, it is not clear to us how he can be asking for more money for "
+         "less villages'. No list of the villages by name was found in the 1957 files either.")
 
 
 def apply(recs, places_keys, lastlist):
@@ -153,8 +159,8 @@ def apply(recs, places_keys, lastlist):
         rid = 'mor-nb-' + key
         if rid in cl or key == 'tahasint':
             continue
-        cl[rid] = dict(endAfter=lastlist(key), end='1961-12', flag=True, src=['l61'], endHow='by the end of 1961: ' + NOT61)
-    cl['mor-sidi-rahal'] = dict(endAfter='1953-01', end='1961-12', flag=True, src=['l61'], endHow='by the end of 1961: ' + NOT61)
+        cl[rid] = dict(endAfter=lastlist(key), end='1961-12', flag=True, src=['l61', 'j57', 'd57'], endHow='by the end of 1961: ' + NOT61)
+    cl['mor-sidi-rahal'] = dict(endAfter='1953-01', end='1961-12', flag=True, src=['l61', 'j57', 'd57'], endHow='by the end of 1961: ' + NOT61)
     for rid, c in cl.items():
         r = by[rid]
         r['end'] = c['end']
