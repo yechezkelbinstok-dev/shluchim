@@ -429,7 +429,7 @@ VOICE = {
              place='ויטבסק', date='1825-08', heb='קיץ תקפ"ה'),
         dict(text='Isru Chag Sukkos: the Mitteler Rebbe is taken from Lubavitch to Vitebsk, to the governor of the province, and held there under guard while he is questioned',
              place='ליובאוויטש', to='ויטבסק', date='1825-10-10', heb='כ"ח תשרי תקפ"ו')]),
-    'vey-e4972': 'Yud Kislev: the Mitteler Rebbe is released. The case drags on, and the final ruling clearing him comes only days after his histalkus',
+    'vey-e4972': 'Yud Kislev: the Mitteler Rebbe is released',
     'vey-e3900': "Tes Kislev: histalkus of the Mitteler Rebbe in Nezhin, on his 54th birthday, on the way back from the Alter Rebbe's ohel",
     'vey-e4570': "The Tzemach Tzedek is born in Liozna to Rebbetzin Devorah Leah, the Alter Rebbe's daughter, and Reb Shalom Shachna",
     'cpd-tt-wedding': "At 14, the Tzemach Tzedek marries Rebbetzin Chaya Mushka, the Mitteler Rebbe's daughter, in Liadi",
