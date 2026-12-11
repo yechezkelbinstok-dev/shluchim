@@ -63346,18 +63346,24 @@
    "name": "Chabad of Nicosia",
    "city": "Nicosia",
    "shetach": "cyprus",
-   "year": 2019,
+   "year": 2016,
    "how": "news",
-   "source": "https://crownheights.info/chabad-news/674371/",
+   "source": "https://chabad.info/news/130581/",
    "confidence": "high",
-   "note": "CrownHeights.info, 29 Jul 2019, 'New Shluchim To Join the Team on the Island of Cyprus' (read Dec 8, plain fetch, the quote checked on the page): 'Rabbi Mendy Raskin ... will be heading to join the team of shluchim', to 'administer the Chabad House programs in the city of Nicosia'. HIGH (a report of the time). No chabad.org listing of its own.",
+   "note": "Chabad.info, 14 Mar 2016, 'חגיגה של קדושה: נחנך בית חב\"ד ניקוסיה, קפריסין' (read Dec 11 through Firecrawl, the quote checked on the page): 'הכריז בליל ר\"ח אדר שני ה'תשע\"ו ... השליח והרב הראשי לקפריסין הרב אריה זאב רסקין על פתיחת בית חב\"ד החדש בקפריסין, בעיר ניקוסיה' (on the night of Rosh Chodesh Adar II 5776, March 2016, the chief shliach Rabbi Arie Zeev Raskin announced the opening of the new Chabad house in Nicosia), with 'השליח החדש לניקוסיה הרב יעקב דייטש' (the new shliach to Nicosia, Rabbi Yaakov Deitsch). HIGH (a report of the time). So its first Chabad rabbi was Deitsch in 2016; Rabbi Mendy Raskin came in 2019 to run its programs (CrownHeights.info, 29 Jul 2019), which was the year used before. Found Dec 11 through the Round 8 search pass (the house Chabad on Campus Nicosia, 7501580, Rabbi Chalom Benmoussa, is a separate listing and still has no year). Before: 2019 (high, https://crownheights.info/chabad-news/674371/). CrownHeights.info, 29 Jul 2019, 'New Shluchim To Join the Team on the Island of Cyprus' (read Dec 8, plain fetch, the quote checked on the page): 'Rabbi Mendy Raskin ... will be heading to join the team of shluchim', to 'administer the Chabad House programs in the city of Nicosia'. HIGH (a report of the time). No chabad.org listing of its own.",
    "people": [
     {
-     "name": "Rabbi Menachem Mendel Raskin",
+     "name": "Rabbi Yaakov Deitsch",
      "role": "founder",
+     "from": "2016"
+    },
+    {
+     "name": "Rabbi Menachem Mendel Raskin",
+     "role": "director",
      "from": "2019"
     }
-   ]
+   ],
+   "hebrewYear": 5776
   },
   "extra-cyprus-latchi": {
    "name": "Chabad of Latchi",
@@ -64593,9 +64599,10 @@
    "how": "range",
    "source": "https://www.chabad.org/jewish-centers/119530",
    "confidence": "by2004",
-   "note": "No start year found. A branch of Chabad Lubavitch au Maroc (117865, Casablanca, 1950); no year for this branch. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
+   "note": "Not a start year (Dec 11): Chabadpedia, 'אגאדיר' (read Dec 11 through Firecrawl): the Chabad yeshiva in Agadir (from 5715, 1955) 'נחרבה ברעידת אדמה בשנת תש\"כ' (was destroyed in the earthquake of 5720, Feb 1960), and 'בתקופה מאוחרת יותר בעיר אגאדיר שהוקמה מחדש, הוקמו מוסדות חב\"דיים חדשים' (later, in the rebuilt city, new Chabad institutions were set up). The 1955-1960 yeshiva, school and mikvah are on the map from the Morocco history records (mor-agadir-*). This listing is in the rebuilt city, so it began after 1960; no year for it. (https://chabadpedia.co.il/wiki/%D7%90%D7%92%D7%90%D7%93%D7%99%D7%A8) No start year found. A branch of Chabad Lubavitch au Maroc (117865, Casablanca, 1950); no year for this branch. Its chabad.org listing is in the first online directory (listings published July 22 2004), so it existed by then. By-2004 category (owner, Dec 8: \"the by 2004 should be its own category ... of basically that situation\"; \"by 2004 for the listing situation is never, ever ... considered enough to be finalized ... It's not even low\"): the only bound is that chabad.org listed it in 2004 (its first online directory went up July 22 2004), so it is kept apart, with no year, until a real source turns up.",
    "by": 2004,
-   "people": []
+   "people": [],
+   "after": 1960
   },
   "119533": {
    "name": "Beth Midrach LaRabanim VelaShochatin VelaSofrim",

@@ -211,6 +211,7 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
   by circumstance). Windows narrowed, not years: Santo André after 1986 (Chabadpedia on Shamai Ende), Noisy-le-Grand by
   1988 (AlloDons: its mikvah built 5748). Seen and not usable: Paris 14 Mergui 2010 and Khmelnytskyi Teitelbaum 2018
   (after the listing or after an earlier rabbi), Beth Sarah Juan-les-Pins is a lycée (not a house). Round 8 so far: 14.
+  Then a Chabadpedia full-text search pass (37 searches through its API, for the non-French towns; batch r8-06, tools/r8/r806.py): Chabad of Nicosia (extra-cyprus-nicosia) corrected from 2019 to 2016 high (chabad.info, 14 Mar 2016: opening with its new shliach Rabbi Yaakov Deitsch; Mendy Raskin came in 2019); Agadir Synagogue (119530) window narrowed to after 1960 (the 1955-1960 yeshiva was destroyed in the earthquake; the listing is in the rebuilt city). Nothing usable for the rest (Chabad on Campus Nicosia, Chabad na Casa, Beit Chabad Itaim, Young Yeshivah: the pages name the rabbis but give no year). Round 8 still 14 new years (the Nicosia change is a correction, not a new year).
 - **Owner, Dec 10: "Who said it should be medium? I think it should probably be low if it's from that website, right?"**
   Every year that rests on therebbesimpact.com alone is now LOW: 823 that were medium (the Dec 7 run's and r7-02's
   68), the 355 already low stay. Medium was my choice on Dec 7, not the owner's; the owner had said only to use it
