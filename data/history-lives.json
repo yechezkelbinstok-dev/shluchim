@@ -12462,7 +12462,7 @@
     },
     "source": "https://chabadpedia.co.il/wiki/%D7%94%D7%A8%D7%91%D7%99",
     "record": "cap-rebbe-gimmel-tammuz",
-    "caption": "Gimmel Tammuz",
+    "caption": "Gimmel Tammuz: histalkus of the Rebbe",
     "detail": null
    },
    "leader": {
@@ -13826,15 +13826,22 @@
     "cap-rebbe-nyc",
     "cap-rebbe-morocco",
     "cap-rebbe-leadership",
+    "cap-rebbe-tzach",
     "cap-rebbe-kfar1956",
+    "cap-rebbe-ufaratzta",
     "cap-rebbe-tefillin",
+    "cap-rebbe-chanukah",
     "cap-rebbe-nachlat",
     "cap-rebbe-tanks",
     "cap-rebbe-heart",
+    "cap-rebbe-white-house",
+    "cap-rebbe-parades",
+    "cap-rebbe-tzivos",
+    "cap-rebbe-sefer-torah",
     "cap-rebbe-dollars",
     "cap-rebbe-seforim",
     "cap-rebbe-rebbetzin",
-    "cap-rebbe-crown-heights",
+    "cap-rebbe-28nissan",
     "cap-rebbe-stroke",
     "cap-rebbe-gimmel-tammuz"
    ],
@@ -13885,7 +13892,7 @@
    "counts": {
     "stays": 67,
     "sightings": 440,
-    "events": 295,
+    "events": 302,
     "shown": 26
    }
   }

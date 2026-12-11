@@ -14,6 +14,9 @@ VEY = 'veyadata.org'
 DOL, TANK, SEF, STROKE, KH, KFAR56, RCK, RBZ = (C + urllib.parse.quote(x) for x in (
     'חלוקת_דולרים', 'טנק_מבצעים', 'פרשת_הספרים', 'האירוע_הבריאותי_(תשנ"ב_-_תשנ"ד)', 'מהומות_קראון_הייטס',
     'הטבח_בבית_הספר_למלאכה', 'ראש_חודש_כסלו', 'הרבנית_חיה_מושקא_שניאורסון'))
+UFAR, TZACH, NSHEI, CHAN, MENORAH, STORAH, TZIVOS, PARADE, N28 = (C + urllib.parse.quote(x) for x in (
+    'ופרצת', 'צעירי_אגודת_חב"ד', 'נשי_חב"ד', 'מבצע_חנוכה', 'הדלקה_מרכזית', 'אות_בספר_התורה_לילדי_ישראל', 'צבאות_השם',
+    'תהלוכת_ל"ג_בעומר', 'השיחה_הידועה'))
 TANYA, KFAR, TEF, TT18, VAAD, ARR1, ARR2, ARR6, CHAD, MINSK, SHCH, ROST, NESI3 = (C + urllib.parse.quote(x) for x in (
     'ספר_התניא', 'כפר_חב"ד', 'מבצע_תפילין', 'ישיבת_תומכי_תמימים', 'ועידת_הרבנים_תר"ג', 'מאסר_וגאולת_אדמו"ר_הזקן',
     'מאסר_וגאולת_אדמו"ר_האמצעי', 'מאסר_וגאולת_הרבי_הריי"צ', 'חדרים_(אדמו"ר_הזקן)', 'ויכוח_מינסק', 'שצעדרין',
@@ -292,11 +295,26 @@ S = [
     c('new:rebbe-dollars', 'per007', '1986-04-20', 'י"א ניסן תשמ"ו', '770 איסטרן פארקוויי', '', '', DOL,
       'החל מי"א בניסן שנת תשמ"ו החל הרבי לקיים מעמד זה בקביעות מדי יום ראשון ... הרבי עומד על רגליו ומחלק לאלפי אנשים',
       title='חלוקת הדולרים בימי ראשון', type='other'),
-    c('new:rebbe-crown-heights', 'per007', '1991-08-19', 'ט\' אלול תנש"א', '770 איסטרן פארקוויי', '', '', KH,
-      'מהומות קראון הייטס ... מיום שני - ט\' באלול ועד ליום רביעי י"א באלול תנש"א ... ילד שחור-עור נהרג בתאונת דרכים בה היה מעורב רכב שהיה '
-      'חלק משיירתו של הרבי. במהלך המהומות נרצח חסיד חב"ד', title='מהומות קראון הייטס', type='other'),
     c('new:rebbe-stroke', 'per007', '1992-03-02', 'כ"ז אדר א\' תשנ"ב', 'האוהל', '', '', STROKE,
       'ביום כ"ז אדר א\' תשנ"ב עבר הרבי שבץ מוחי, בעת שהותו באוהל', title='כ"ז אדר', type='other'),
+    c('new:rebbe-tzach', 'per007', '1952', 'תשי"ב', '770 איסטרן פארקוויי', '', '', TZACH + '; ' + NSHEI,
+      'הארגון הוקם על ידי הרבי בשנת תשי"ב; ארגון נשי ובנות חב"ד הוא ארגון שנוסד על ידי הרבי בשנת תשי"ב', title='ייסוד צעירי אגודת חב"ד ונשי ובנות חב"ד', type='founding'),
+    c('new:rebbe-ufaratzta', 'per007', '1958-06-30', 'י"ב תמוז תשי"ח', '770 איסטרן פארקוויי', '', '', UFAR,
+      'בהתוועדות חג הגאולה י"ב תמוז תשי"ח ... שעניין "ופרצת" שייך בעבודת ה\' של כל אחד ... התלמידים צעקו "ופרצת"', title='ופרצת', type='other'),
+    c('new:rebbe-chanukah', 'per007', '1967-12-27', 'חנוכה תשכ"ח', 'אסף הרופא', '', '', CHAN,
+      'במסגרת המבצע שהתחיל בחנוכה תשכ"ח ... בעקבות מלחמת ששת הימים, בחנוכה תשכ"ח יצאו חסידי חב"ד ... למבצע חנוכה בבית הרפואה אסף הרופא',
+      title='מבצע חנוכה הראשון', type='founding'),
+    c('new:rebbe-white-house', 'per007', '1979-12-15', 'חנוכה תש"מ', 'וושינגטון', '', '', MENORAH,
+      'הדלקה ציבורית בעלת משמעות מיוחדת התקיימה בשנת תש"מ, בפארק "לפאייט", מול הבית הלבן. נשיא ארצות הברית, ג\'ימי קרטר, השתתף אישית בטקס',
+      title='הדלקת החנוכיה מול הבית הלבן', type='other'),
+    c('new:rebbe-parades', 'per007', '1980-05-04', 'ל"ג בעומר תש"מ', '770 איסטרן פארקוויי', '', '', PARADE,
+      'ברחבי העולם החלו התהלוכות בהוראת הרבי בשנת תש"מ', title='תהלוכות ל"ג בעומר בכל העולם', type='other'),
+    c('new:rebbe-sefer-torah', 'per007', '1981-04-15', 'י"א ניסן תשמ"א', '770 איסטרן פארקוויי', '', '', STORAH,
+      'בי"א ניסן בשנת תשמ"א ביקש הרבי לאחד את כל ילדי ישראל ... בספר תורה מיוחד שאת אותיותיו יקנו ילדי ישראל', title='ספר התורה של ילדי ישראל', type='founding'),
+    c('new:rebbe-tzivos', 'per007', '1981', 'תשמ"א', '770 איסטרן פארקוויי', '', '', TZIVOS,
+      'ארגון "צבאות השם" נוסד על ידי הרבי בשנת תשמ"א (1981)', title='ייסוד צבאות השם', type='founding'),
+    c('new:rebbe-28nissan', 'per007', '1991-04-12', 'כ"ח ניסן תנש"א', '770 איסטרן פארקוויי', '', '', N28,
+      'הדבר היחידי שעוד יכולני לעשות: הנני מוסר זאת לכל אחד מכם, ועשו כל אשר ביכולתכם לפעול ביאת משיח בפועל ממש', title='כ"ח ניסן', type='other'),
     c('new:rebbe-gimmel-tammuz', 'per007', '1994-06-12', 'ג\' תמוז תשנ"ד', 'ניו יורק', 'Gimmel Tammuz', '3 Tammuz 5754.', RBE, 'בג\' בתמוז תשנ"ד',
       title='ג\' תמוז תשנ"ד', type='death', role='died'),
 ]
@@ -334,7 +352,7 @@ VOICE = {
         dict(text='The Alter Rebbe is arrested in Liozna and taken to Petersburg, where he is held in the Petropavlovsk fortress as a rebel against the crown',
              place='ליאזנא', to='פטרבורג', date='1798-10-04', heb='כ"ד תשרי תקנ"ט')]),
     'vey-e3847': dict(en='Yud-Tes Kislev and Chof Kislev: the Alter Rebbe is freed', steps=[
-        dict(text='In his cell, the Baal Shem Tov and the Maggid appear to the Alter Rebbe. The arrest, they tell him, is a kitrug Above over his spreading Chassidus openly. He asks if he should stop; they tell him to spread it even more',
+        dict(text='In his cell, the Baal Shem Tov and the Maggid appear to the Alter Rebbe. The arrest, they tell him, is a kitrug milemaalah over his spreading Chassidus openly. He asks if he should stop; they tell him to spread it even more',
              place='פטרבורג', date='1798-11-27', heb='י"ט כסלו תקנ"ט'),
         dict(text='Yud-Tes Kislev: after 53 days, the Alter Rebbe is cleared and freed', place='פטרבורג', date='1798-11-27', heb='י"ט כסלו תקנ"ט'),
         dict(text='Freed, he is brought by mistake to the home of Reb Nota Notkin, a leading Misnaged and one of the informers, who keeps him there and berates him',
@@ -344,8 +362,10 @@ VOICE = {
     'vey-e4373': dict(en='After his second arrest, the Alter Rebbe settles in Liadi', steps=[
         dict(text='The Alter Rebbe is arrested a second time, on graver charges, and taken to Petersburg', place='ליאזנא', to='פטרבורג',
              date='1800-10-13', heb='כ"ד תשרי תקס"א'),
-        dict(text="Freed, he is made to stay in Petersburg, until Prince Lubomirski gets him permission to settle in Liadi, one of the prince's towns",
-             place='פטרבורג', date='1800-12-14', heb='כ"ז כסלו תקס"א'),
+        dict(text='Freed, he is ordered to stay in Petersburg, far from his chassidim', place='פטרבורג', date='1800-12-14', heb='כ"ז כסלו תקס"א'),
+        dict(text="Prince Lubomirski, a nobleman with influence in Petersburg, hears from a chassid how the chassidim suffer, and meets the Alter Rebbe. He offers to get the government to let him live in one of the prince's towns instead",
+             place='פטרבורג', date='1801', heb='תקס"א'),
+        dict(text='The Alter Rebbe chooses Liadi, and the prince has houses built there for him and his chassidim', place='פטרבורג', date='1801', heb='תקס"א'),
         dict(text='He arrives in Liadi with 5,000 chassidim', place='פטרבורג', to='ליאדי', date='1801-07-24', heb='י"ד מנחם אב תקס"א')]),
     'vey-route-azr1812': dict(en='When Napoleon invades, the Alter Rebbe backs the Czar, and flees Liadi as the French close in', steps=[
         dict(text='Napoleon invades Russia. The Alter Rebbe backs the Czar: if Napoleon wins, he writes, Yidden will gain wealth and standing but their hearts will be cut off from their Father in Heaven; if the Czar wins, they will be poorer but their hearts will cleave to Him',
@@ -417,14 +437,18 @@ VOICE = {
         dict(text='Terrorists open fire during Maariv at the vocational school in Kfar Chabad, killing five talmidim and their teacher', place='כפר חב"ד'),
         dict(text='The Rebbe tells the village not to leave, but to build and expand it', place='כפר חב"ד')]),
     'new:rebbe-tanks': dict(en='The first mitzvah tanks', steps=[
-        dict(text="After the Maalot massacre, the Rebbe pushes the mivtzoim week after week, writing that the mivtzoim could already have conquered New York",
-             place='770 איסטרן פארקוויי', date='1974-05', heb='אייר–סיון תשל"ד'),
-        dict(text='Bochurim from 770 rent trucks and take them out to the streets for mivtzoim. The Rebbe calls them tanks against assimilation',
-             place='770 איסטרן פארקוויי')]),
+        dict(text='After the Maalot massacre, the Rebbe calls week after week for the five mivtzoim: tefillin, mezuzah, learning Torah, a house full of seforim, and tzedakah',
+             place='770 איסטרן פארקוויי', date='1974-06', heb='סיון תשל"ד'),
+        dict(text="Bochurim in 770 rent trucks and drive them around New York for mivtzoim. Seeing them parked outside 770, the Rebbe calls them tanks against assimilation, and the name sticks",
+             place='770 איסטרן פארקוויי', date='1974-06', heb='סיון תשל"ד')]),
     'new:rebbe-heart': dict(en='The heart attack on Shemini Atzeres, and Rosh Chodesh Kislev', steps=[
-        dict(text='During hakafos on Shemini Atzeres, the Rebbe suffers a severe heart attack. He finishes the hakafos, and refuses to go to the hospital',
+        dict(text="In the middle of hakafos on Shemini Atzeres, the Rebbe turns pale and leans on his stender. He still dances the seventh hakafah with the Sefer Torah",
              place='770 איסטרן פארקוויי', date='1977-10-03', heb='ליל שמיני עצרת תשל"ח'),
-        dict(text='Rosh Chodesh Kislev: for the first time since the heart attack, the Rebbe leaves 770 and goes home. Chassidim dance in 770 through the night',
+        dict(text='Heart specialists rushed to 770 find he has had a severe heart attack. He refuses to be taken to the hospital, and hours later has a second, worse one',
+             place='770 איסטרן פארקוויי', date='1977-10-04', heb='שמיני עצרת תשל"ח'),
+        dict(text='For more than a month he stays in his room in 770. On Simchas Torah he speaks to the chassidim over a loudspeaker and says a maamar',
+             place='770 איסטרן פארקוויי', date='1977-10-05', heb='שמחת תורה תשל"ח'),
+        dict(text='Rosh Chodesh Kislev: the Rebbe goes home for the first time since the heart attack. Chassidim dance in 770 all night',
              place='770 איסטרן פארקוויי', to='ביתו ברחוב פרזידנט', date='1977-11-11', heb='א\' כסלו תשל"ח')]),
     'new:rebbe-seforim': dict(en='Hei Teves: Didan Notzach', steps=[
         dict(text="Seforim begin disappearing from the Frierdiker Rebbe's library in 770. His grandson has been taking them to sell, and Agudas Chassidei Chabad takes him to court",
@@ -432,10 +456,17 @@ VOICE = {
         dict(text="Hei Teves: the court rules the library belongs to Agudas Chassidei Chabad. Chassidim dance in 770 for seven days",
              place='770 איסטרן פארקוויי', date='1987-01-06', heb='ה\' טבת תשמ"ז')]),
     'new:rebbe-dollars': 'The Rebbe begins giving out dollars every Sunday, standing for hours as thousands pass by for a bracha',
-    'new:rebbe-crown-heights': 'After a car in the Rebbe\'s motorcade kills a black child, Crown Heights is hit by three days of riots, and Yankel Rosenbaum is murdered',
     'new:rebbe-stroke': 'Chof-Zayin Adar: the Rebbe suffers a stroke at the Ohel',
+    'new:rebbe-tzach': "The Rebbe founds Tzeirei Agudas Chabad and N'shei uBnos Chabad",
+    'new:rebbe-ufaratzta': "Yud-Beis Tammuz 5718: the Rebbe calls on every chassid to break through his limits, Ufaratzta, and the bochurim shout it back",
+    'new:rebbe-chanukah': 'Mivtza Chanukah begins: after the Six-Day War, chassidim from Kfar Chabad bring Chanukah lights to the wounded at Assaf HaRofeh',
+    'new:rebbe-white-house': 'A public menorah is lit across from the White House, with President Carter',
+    'new:rebbe-parades': 'At the Rebbe\'s call, Lag BaOmer parades are held around the world',
+    'new:rebbe-sefer-torah': 'On his birthday, the Rebbe launches the Sefer Torah for Jewish children, with a letter for every child',
+    'new:rebbe-tzivos': 'The Rebbe founds Tzivos Hashem',
+    'new:rebbe-28nissan': 'Chof-Ches Nissan: "Do all you can to bring Moshiach." The Rebbe hands the task to every chassid',
     'new:rebbe-rebbetzin': 'Chof-Beis Shevat: histalkus of Rebbetzin Chaya Mushka',
-    'new:rebbe-gimmel-tammuz': 'Gimmel Tammuz',
+    'new:rebbe-gimmel-tammuz': 'Gimmel Tammuz: histalkus of the Rebbe',
 }
 for s_ in S:
     v = VOICE[s_['id']]

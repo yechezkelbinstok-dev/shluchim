@@ -3,7 +3,7 @@
  "counts": {
   "community": 3,
   "episode": 18,
-  "event": 4903,
+  "event": 4910,
   "institution": 87,
   "network": 2,
   "org": 37,
@@ -22553,7 +22553,7 @@
    "captionPid": "per025",
    "captionSteps": [
     {
-     "text": "In his cell, the Baal Shem Tov and the Maggid appear to the Alter Rebbe. The arrest, they tell him, is a kitrug Above over his spreading Chassidus openly. He asks if he should stop; they tell him to spread it even more",
+     "text": "In his cell, the Baal Shem Tov and the Maggid appear to the Alter Rebbe. The arrest, they tell him, is a kitrug milemaalah over his spreading Chassidus openly. He asks if he should stop; they tell him to spread it even more",
      "place": {
       "name": "Saint Petersburg",
       "name_he": "פטרבורג",
@@ -24735,7 +24735,7 @@
      "heb": "כ\"ד תשרי תקס\"א"
     },
     {
-     "text": "Freed, he is made to stay in Petersburg, until Prince Lubomirski gets him permission to settle in Liadi, one of the prince's towns",
+     "text": "Freed, he is ordered to stay in Petersburg, far from his chassidim",
      "place": {
       "name": "Saint Petersburg",
       "name_he": "פטרבורג",
@@ -24749,6 +24749,38 @@
      },
      "date": "1800-12-14",
      "heb": "כ\"ז כסלו תקס\"א"
+    },
+    {
+     "text": "Prince Lubomirski, a nobleman with influence in Petersburg, hears from a chassid how the chassidim suffer, and meets the Alter Rebbe. He offers to get the government to let him live in one of the prince's towns instead",
+     "place": {
+      "name": "Saint Petersburg",
+      "name_he": "פטרבורג",
+      "country_he": "רוסיה",
+      "lat": 59.939,
+      "lon": 30.315,
+      "veyadata": "p006",
+      "coordCertainty": "גבוהה",
+      "coordHow": "veyadata",
+      "label": "Petersburg"
+     },
+     "date": "1801",
+     "heb": "תקס\"א"
+    },
+    {
+     "text": "The Alter Rebbe chooses Liadi, and the prince has houses built there for him and his chassidim",
+     "place": {
+      "name": "Saint Petersburg",
+      "name_he": "פטרבורג",
+      "country_he": "רוסיה",
+      "lat": 59.939,
+      "lon": 30.315,
+      "veyadata": "p006",
+      "coordCertainty": "גבוהה",
+      "coordHow": "veyadata",
+      "label": "Petersburg"
+     },
+     "date": "1801",
+     "heb": "תקס\"א"
     },
     {
      "text": "He arrives in Liadi with 5,000 chassidim",
@@ -285204,7 +285236,7 @@
    "captionPid": "per007",
    "captionSteps": [
     {
-     "text": "After the Maalot massacre, the Rebbe pushes the mivtzoim week after week, writing that the mivtzoim could already have conquered New York",
+     "text": "After the Maalot massacre, the Rebbe calls week after week for the five mivtzoim: tefillin, mezuzah, learning Torah, a house full of seforim, and tzedakah",
      "place": {
       "name": "770 Eastern Parkway, Brooklyn",
       "name_he": "770 איסטרן פארקוויי",
@@ -285215,11 +285247,11 @@
       "coordCertainty": "גבוהה",
       "coordHow": "veyadata"
      },
-     "date": "1974-05",
-     "heb": "אייר–סיון תשל\"ד"
+     "date": "1974-06",
+     "heb": "סיון תשל\"ד"
     },
     {
-     "text": "Bochurim from 770 rent trucks and take them out to the streets for mivtzoim. The Rebbe calls them tanks against assimilation",
+     "text": "Bochurim in 770 rent trucks and drive them around New York for mivtzoim. Seeing them parked outside 770, the Rebbe calls them tanks against assimilation, and the name sticks",
      "place": {
       "name": "770 Eastern Parkway, Brooklyn",
       "name_he": "770 איסטרן פארקוויי",
@@ -285229,7 +285261,9 @@
       "veyadata": "p099",
       "coordCertainty": "גבוהה",
       "coordHow": "veyadata"
-     }
+     },
+     "date": "1974-06",
+     "heb": "סיון תשל\"ד"
     }
    ],
    "type": "founding",
@@ -285268,7 +285302,7 @@
    "captionPid": "per007",
    "captionSteps": [
     {
-     "text": "During hakafos on Shemini Atzeres, the Rebbe suffers a severe heart attack. He finishes the hakafos, and refuses to go to the hospital",
+     "text": "In the middle of hakafos on Shemini Atzeres, the Rebbe turns pale and leans on his stender. He still dances the seventh hakafah with the Sefer Torah",
      "place": {
       "name": "770 Eastern Parkway, Brooklyn",
       "name_he": "770 איסטרן פארקוויי",
@@ -285283,7 +285317,37 @@
      "heb": "ליל שמיני עצרת תשל\"ח"
     },
     {
-     "text": "Rosh Chodesh Kislev: for the first time since the heart attack, the Rebbe leaves 770 and goes home. Chassidim dance in 770 through the night",
+     "text": "Heart specialists rushed to 770 find he has had a severe heart attack. He refuses to be taken to the hospital, and hours later has a second, worse one",
+     "place": {
+      "name": "770 Eastern Parkway, Brooklyn",
+      "name_he": "770 איסטרן פארקוויי",
+      "country_he": "ארצות הברית",
+      "lat": 40.669,
+      "lon": -73.9428,
+      "veyadata": "p099",
+      "coordCertainty": "גבוהה",
+      "coordHow": "veyadata"
+     },
+     "date": "1977-10-04",
+     "heb": "שמיני עצרת תשל\"ח"
+    },
+    {
+     "text": "For more than a month he stays in his room in 770. On Simchas Torah he speaks to the chassidim over a loudspeaker and says a maamar",
+     "place": {
+      "name": "770 Eastern Parkway, Brooklyn",
+      "name_he": "770 איסטרן פארקוויי",
+      "country_he": "ארצות הברית",
+      "lat": 40.669,
+      "lon": -73.9428,
+      "veyadata": "p099",
+      "coordCertainty": "גבוהה",
+      "coordHow": "veyadata"
+     },
+     "date": "1977-10-05",
+     "heb": "שמחת תורה תשל\"ח"
+    },
+    {
+     "text": "Rosh Chodesh Kislev: the Rebbe goes home for the first time since the heart attack. Chassidim dance in 770 all night",
      "place": {
       "name": "770 Eastern Parkway, Brooklyn",
       "name_he": "770 איסטרן פארקוויי",
@@ -285411,40 +285475,6 @@
    "subject": "the Rebbe"
   },
   {
-   "id": "cap-rebbe-crown-heights",
-   "kind": "event",
-   "title": "מהומות קראון הייטס",
-   "who": [],
-   "pids": [
-    "per007"
-   ],
-   "point": true,
-   "via": "our research, work/history/captions.py",
-   "from": "1991-08-19",
-   "end": "1991-08-19",
-   "place": {
-    "name": "770 Eastern Parkway, Brooklyn",
-    "name_he": "770 איסטרן פארקוויי",
-    "country_he": "ארצות הברית",
-    "lat": 40.669,
-    "lon": -73.9428,
-    "veyadata": "p099",
-    "coordCertainty": "גבוהה",
-    "coordHow": "veyadata"
-   },
-   "caption": "After a car in the Rebbe's motorcade kills a black child, Crown Heights is hit by three days of riots, and Yankel Rosenbaum is murdered",
-   "captionDetail": null,
-   "script": 73,
-   "captionHeb": "ט' אלול תנש\"א",
-   "captionSource": "https://chabadpedia.co.il/wiki/%D7%9E%D7%94%D7%95%D7%9E%D7%95%D7%AA_%D7%A7%D7%A8%D7%90%D7%95%D7%9F_%D7%94%D7%99%D7%99%D7%98%D7%A1",
-   "captionQuote": "מהומות קראון הייטס ... מיום שני - ט' באלול ועד ליום רביעי י\"א באלול תנש\"א ... ילד שחור-עור נהרג בתאונת דרכים בה היה מעורב רכב שהיה חלק משיירתו של הרבי. במהלך המהומות נרצח חסיד חב\"ד",
-   "captionPid": "per007",
-   "type": "other",
-   "show": "caption",
-   "tier": 1,
-   "subject": "the Rebbe"
-  },
-  {
    "id": "cap-rebbe-stroke",
    "kind": "event",
    "title": "כ\"ז אדר",
@@ -285465,10 +285495,279 @@
    },
    "caption": "Chof-Zayin Adar: the Rebbe suffers a stroke at the Ohel",
    "captionDetail": null,
-   "script": 74,
+   "script": 73,
    "captionHeb": "כ\"ז אדר א' תשנ\"ב",
    "captionSource": "https://chabadpedia.co.il/wiki/%D7%94%D7%90%D7%99%D7%A8%D7%95%D7%A2_%D7%94%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA%D7%99_%28%D7%AA%D7%A9%D7%A0%22%D7%91_-_%D7%AA%D7%A9%D7%A0%22%D7%93%29",
    "captionQuote": "ביום כ\"ז אדר א' תשנ\"ב עבר הרבי שבץ מוחי, בעת שהותו באוהל",
+   "captionPid": "per007",
+   "type": "other",
+   "show": "caption",
+   "tier": 1,
+   "subject": "the Rebbe"
+  },
+  {
+   "id": "cap-rebbe-tzach",
+   "kind": "event",
+   "title": "ייסוד צעירי אגודת חב\"ד ונשי ובנות חב\"ד",
+   "who": [],
+   "pids": [
+    "per007"
+   ],
+   "point": true,
+   "via": "our research, work/history/captions.py",
+   "from": "1952",
+   "end": "1952",
+   "place": {
+    "name": "770 Eastern Parkway, Brooklyn",
+    "name_he": "770 איסטרן פארקוויי",
+    "country_he": "ארצות הברית",
+    "lat": 40.669,
+    "lon": -73.9428,
+    "veyadata": "p099",
+    "coordCertainty": "גבוהה",
+    "coordHow": "veyadata"
+   },
+   "caption": "The Rebbe founds Tzeirei Agudas Chabad and N'shei uBnos Chabad",
+   "captionDetail": null,
+   "script": 74,
+   "captionHeb": "תשי\"ב",
+   "captionSource": "https://chabadpedia.co.il/wiki/%D7%A6%D7%A2%D7%99%D7%A8%D7%99_%D7%90%D7%92%D7%95%D7%93%D7%AA_%D7%97%D7%91%22%D7%93; https://chabadpedia.co.il/wiki/%D7%A0%D7%A9%D7%99_%D7%97%D7%91%22%D7%93",
+   "captionQuote": "הארגון הוקם על ידי הרבי בשנת תשי\"ב; ארגון נשי ובנות חב\"ד הוא ארגון שנוסד על ידי הרבי בשנת תשי\"ב",
+   "captionPid": "per007",
+   "type": "founding",
+   "show": "caption",
+   "tier": 1,
+   "subject": "the Rebbe"
+  },
+  {
+   "id": "cap-rebbe-ufaratzta",
+   "kind": "event",
+   "title": "ופרצת",
+   "who": [],
+   "pids": [
+    "per007"
+   ],
+   "point": true,
+   "via": "our research, work/history/captions.py",
+   "from": "1958-06-30",
+   "end": "1958-06-30",
+   "place": {
+    "name": "770 Eastern Parkway, Brooklyn",
+    "name_he": "770 איסטרן פארקוויי",
+    "country_he": "ארצות הברית",
+    "lat": 40.669,
+    "lon": -73.9428,
+    "veyadata": "p099",
+    "coordCertainty": "גבוהה",
+    "coordHow": "veyadata"
+   },
+   "caption": "Yud-Beis Tammuz 5718: the Rebbe calls on every chassid to break through his limits, Ufaratzta, and the bochurim shout it back",
+   "captionDetail": null,
+   "script": 75,
+   "captionHeb": "י\"ב תמוז תשי\"ח",
+   "captionSource": "https://chabadpedia.co.il/wiki/%D7%95%D7%A4%D7%A8%D7%A6%D7%AA",
+   "captionQuote": "בהתוועדות חג הגאולה י\"ב תמוז תשי\"ח ... שעניין \"ופרצת\" שייך בעבודת ה' של כל אחד ... התלמידים צעקו \"ופרצת\"",
+   "captionPid": "per007",
+   "type": "other",
+   "show": "caption",
+   "tier": 1,
+   "subject": "the Rebbe"
+  },
+  {
+   "id": "cap-rebbe-chanukah",
+   "kind": "event",
+   "title": "מבצע חנוכה הראשון",
+   "who": [],
+   "pids": [
+    "per007"
+   ],
+   "point": true,
+   "via": "our research, work/history/captions.py",
+   "from": "1967-12-27",
+   "end": "1967-12-27",
+   "place": {
+    "name": "Assaf HaRofeh hospital",
+    "name_he": "אסף הרופא",
+    "lat": 31.9606,
+    "lon": 34.8411,
+    "coordHow": "alias table (work/history/classify.py)"
+   },
+   "caption": "Mivtza Chanukah begins: after the Six-Day War, chassidim from Kfar Chabad bring Chanukah lights to the wounded at Assaf HaRofeh",
+   "captionDetail": null,
+   "script": 76,
+   "captionHeb": "חנוכה תשכ\"ח",
+   "captionSource": "https://chabadpedia.co.il/wiki/%D7%9E%D7%91%D7%A6%D7%A2_%D7%97%D7%A0%D7%95%D7%9B%D7%94",
+   "captionQuote": "במסגרת המבצע שהתחיל בחנוכה תשכ\"ח ... בעקבות מלחמת ששת הימים, בחנוכה תשכ\"ח יצאו חסידי חב\"ד ... למבצע חנוכה בבית הרפואה אסף הרופא",
+   "captionPid": "per007",
+   "type": "founding",
+   "show": "caption",
+   "tier": 1,
+   "subject": "the Rebbe"
+  },
+  {
+   "id": "cap-rebbe-white-house",
+   "kind": "event",
+   "title": "הדלקת החנוכיה מול הבית הלבן",
+   "who": [],
+   "pids": [
+    "per007"
+   ],
+   "point": true,
+   "via": "our research, work/history/captions.py",
+   "from": "1979-12-15",
+   "end": "1979-12-15",
+   "place": {
+    "name": "Washington, DC",
+    "name_he": "וושינגטון",
+    "country_he": "ארצות הברית",
+    "lat": 38.898,
+    "lon": -77.037,
+    "veyadata": "p107",
+    "coordCertainty": "גבוהה",
+    "coordHow": "veyadata"
+   },
+   "caption": "A public menorah is lit across from the White House, with President Carter",
+   "captionDetail": null,
+   "script": 77,
+   "captionHeb": "חנוכה תש\"מ",
+   "captionSource": "https://chabadpedia.co.il/wiki/%D7%94%D7%93%D7%9C%D7%A7%D7%94_%D7%9E%D7%A8%D7%9B%D7%96%D7%99%D7%AA",
+   "captionQuote": "הדלקה ציבורית בעלת משמעות מיוחדת התקיימה בשנת תש\"מ, בפארק \"לפאייט\", מול הבית הלבן. נשיא ארצות הברית, ג'ימי קרטר, השתתף אישית בטקס",
+   "captionPid": "per007",
+   "type": "other",
+   "show": "caption",
+   "tier": 1,
+   "subject": "the Rebbe"
+  },
+  {
+   "id": "cap-rebbe-parades",
+   "kind": "event",
+   "title": "תהלוכות ל\"ג בעומר בכל העולם",
+   "who": [],
+   "pids": [
+    "per007"
+   ],
+   "point": true,
+   "via": "our research, work/history/captions.py",
+   "from": "1980-05-04",
+   "end": "1980-05-04",
+   "place": {
+    "name": "770 Eastern Parkway, Brooklyn",
+    "name_he": "770 איסטרן פארקוויי",
+    "country_he": "ארצות הברית",
+    "lat": 40.669,
+    "lon": -73.9428,
+    "veyadata": "p099",
+    "coordCertainty": "גבוהה",
+    "coordHow": "veyadata"
+   },
+   "caption": "At the Rebbe's call, Lag BaOmer parades are held around the world",
+   "captionDetail": null,
+   "script": 78,
+   "captionHeb": "ל\"ג בעומר תש\"מ",
+   "captionSource": "https://chabadpedia.co.il/wiki/%D7%AA%D7%94%D7%9C%D7%95%D7%9B%D7%AA_%D7%9C%22%D7%92_%D7%91%D7%A2%D7%95%D7%9E%D7%A8",
+   "captionQuote": "ברחבי העולם החלו התהלוכות בהוראת הרבי בשנת תש\"מ",
+   "captionPid": "per007",
+   "type": "other",
+   "show": "caption",
+   "tier": 1,
+   "subject": "the Rebbe"
+  },
+  {
+   "id": "cap-rebbe-sefer-torah",
+   "kind": "event",
+   "title": "ספר התורה של ילדי ישראל",
+   "who": [],
+   "pids": [
+    "per007"
+   ],
+   "point": true,
+   "via": "our research, work/history/captions.py",
+   "from": "1981-04-15",
+   "end": "1981-04-15",
+   "place": {
+    "name": "770 Eastern Parkway, Brooklyn",
+    "name_he": "770 איסטרן פארקוויי",
+    "country_he": "ארצות הברית",
+    "lat": 40.669,
+    "lon": -73.9428,
+    "veyadata": "p099",
+    "coordCertainty": "גבוהה",
+    "coordHow": "veyadata"
+   },
+   "caption": "On his birthday, the Rebbe launches the Sefer Torah for Jewish children, with a letter for every child",
+   "captionDetail": null,
+   "script": 79,
+   "captionHeb": "י\"א ניסן תשמ\"א",
+   "captionSource": "https://chabadpedia.co.il/wiki/%D7%90%D7%95%D7%AA_%D7%91%D7%A1%D7%A4%D7%A8_%D7%94%D7%AA%D7%95%D7%A8%D7%94_%D7%9C%D7%99%D7%9C%D7%93%D7%99_%D7%99%D7%A9%D7%A8%D7%90%D7%9C",
+   "captionQuote": "בי\"א ניסן בשנת תשמ\"א ביקש הרבי לאחד את כל ילדי ישראל ... בספר תורה מיוחד שאת אותיותיו יקנו ילדי ישראל",
+   "captionPid": "per007",
+   "type": "founding",
+   "show": "caption",
+   "tier": 1,
+   "subject": "the Rebbe"
+  },
+  {
+   "id": "cap-rebbe-tzivos",
+   "kind": "event",
+   "title": "ייסוד צבאות השם",
+   "who": [],
+   "pids": [
+    "per007"
+   ],
+   "point": true,
+   "via": "our research, work/history/captions.py",
+   "from": "1981",
+   "end": "1981",
+   "place": {
+    "name": "770 Eastern Parkway, Brooklyn",
+    "name_he": "770 איסטרן פארקוויי",
+    "country_he": "ארצות הברית",
+    "lat": 40.669,
+    "lon": -73.9428,
+    "veyadata": "p099",
+    "coordCertainty": "גבוהה",
+    "coordHow": "veyadata"
+   },
+   "caption": "The Rebbe founds Tzivos Hashem",
+   "captionDetail": null,
+   "script": 80,
+   "captionHeb": "תשמ\"א",
+   "captionSource": "https://chabadpedia.co.il/wiki/%D7%A6%D7%91%D7%90%D7%95%D7%AA_%D7%94%D7%A9%D7%9D",
+   "captionQuote": "ארגון \"צבאות השם\" נוסד על ידי הרבי בשנת תשמ\"א (1981)",
+   "captionPid": "per007",
+   "type": "founding",
+   "show": "caption",
+   "tier": 1,
+   "subject": "the Rebbe"
+  },
+  {
+   "id": "cap-rebbe-28nissan",
+   "kind": "event",
+   "title": "כ\"ח ניסן",
+   "who": [],
+   "pids": [
+    "per007"
+   ],
+   "point": true,
+   "via": "our research, work/history/captions.py",
+   "from": "1991-04-12",
+   "end": "1991-04-12",
+   "place": {
+    "name": "770 Eastern Parkway, Brooklyn",
+    "name_he": "770 איסטרן פארקוויי",
+    "country_he": "ארצות הברית",
+    "lat": 40.669,
+    "lon": -73.9428,
+    "veyadata": "p099",
+    "coordCertainty": "גבוהה",
+    "coordHow": "veyadata"
+   },
+   "caption": "Chof-Ches Nissan: \"Do all you can to bring Moshiach.\" The Rebbe hands the task to every chassid",
+   "captionDetail": null,
+   "script": 81,
+   "captionHeb": "כ\"ח ניסן תנש\"א",
+   "captionSource": "https://chabadpedia.co.il/wiki/%D7%94%D7%A9%D7%99%D7%97%D7%94_%D7%94%D7%99%D7%93%D7%95%D7%A2%D7%94",
+   "captionQuote": "הדבר היחידי שעוד יכולני לעשות: הנני מוסר זאת לכל אחד מכם, ועשו כל אשר ביכולתכם לפעול ביאת משיח בפועל ממש",
    "captionPid": "per007",
    "type": "other",
    "show": "caption",
@@ -285497,9 +285796,9 @@
     "coordCertainty": "גבוהה",
     "coordHow": "veyadata"
    },
-   "caption": "Gimmel Tammuz",
+   "caption": "Gimmel Tammuz: histalkus of the Rebbe",
    "captionDetail": null,
-   "script": 75,
+   "script": 82,
    "captionHeb": "ג' תמוז תשנ\"ד",
    "captionSource": "https://chabadpedia.co.il/wiki/%D7%94%D7%A8%D7%91%D7%99",
    "captionQuote": "בג' בתמוז תשנ\"ד",
