@@ -8,7 +8,7 @@
 import json, os, re, sys
 ROOT = os.getcwd()
 sys.path.insert(0, os.path.join(ROOT, 'work/history'))
-from classify import COORD_FIX, ALIAS  # noqa: E402
+from classify import COORD_FIX, ALIAS, CHABAD as _CH  # noqa: E402
 V = json.load(open(os.path.join(ROOT, 'data/veyadata/data.json'), encoding='utf-8'))
 H = json.load(open(os.path.join(ROOT, 'data/history-records.json'), encoding='utf-8'))['records']
 P = {p['id']: p for p in V['places']}

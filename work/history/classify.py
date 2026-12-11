@@ -48,6 +48,24 @@ ALIAS = {
     'גאורגיה': ('Georgia', 41.7151, 44.8271, 1), 'גרוזיה': ('Georgia', 41.7151, 44.8271, 1), 'אוקראינה': ('Ukraine', 50.4501, 30.5234, 1),
     'אשכנז': ('Germany', 52.5200, 13.4050, 1), 'גרמניה': ('Germany', 52.5200, 13.4050, 1), 'אמריקה': ('USA', 40.7128, -74.0060, 1),
 }
+# the names Chabad uses (owner: "Dnepr", not "Dnipro"), as `label` for captions
+CHABAD = {'Lyubavichi': 'Lubavitch', 'Mykolaiv': 'Nikolaev', 'Nizhyn': 'Nezhin', 'Rostov-on-Don': 'Rostov',
+          'Pena, Kursk Oblast, Russia': 'Pena', 'Saint Petersburg': 'Petersburg', 'Liozna': 'Liozna', 'Dnipro': 'Yekaterinoslav',
+          'Hadiach': 'Haditch', 'Kremenchuk': 'Kremenchug', 'Vitebsk': 'Vitebsk', 'Shchadryn': 'Shchedrin', 'Homel': 'Homel',
+          'Babruysk': 'Bobruisk', 'Mogilev': 'Mohilev', 'Vilnius': 'Vilna', 'Kyiv': 'Kiev', 'Kharkiv': 'Kharkov',
+          'Babinavichy (Liozna District)': 'Babinovitch', 'Warsaw': 'Warsaw', 'Otwock': 'Otwock', 'Riga': 'Riga'}
+
+
+def label(p):
+    if p and p.get('name') and 'label' not in p:
+        n = p['name']
+        if n in CHABAD:
+            p['label'] = CHABAD[n]
+        elif n.startswith('Lyady'):
+            p['label'] = 'Liadi'
+    return p
+
+
 # veyadata coordinates checked and corrected (veyadata place id: lat, lon, how)
 COORD_FIX = {'p5172': (51.0724, 35.9146, 'OpenStreetMap: Пены, Беловский район, Курская область (veyadata had 51.07, 36.3, "not checked on a map")')}
 # places missing from a Rebbe's birth or passing in veyadata's events (event id: veyadata place id, source)
@@ -251,6 +269,8 @@ def classify(r):
     big = [p for p in named if re.search(CAPTION_OPEN + REB_NAME[p], title) or re.match(REB_NAME[p] + CAPTION_VERB, title)
            or (t == 'marriage' and re.search(r'^(?:חתונת|נישואי) [^,:]{0,30} עם ' + REB_NAME[p], title))
            or (t == 'leadership' and re.match(REB_NAME[p], title))]
+    if r.pop('promote', False) and named:
+        big = big or named
     if big:
         r['subject'] = REBBEIM[big[0]]
     placed = (r.get('place') or {}).get('lat') is not None and not (r.get('place') or {}).get('region')
@@ -271,6 +291,10 @@ def finish(recs, PIDX, place_fn, people=()):
         PIDS_PLACE[pe['id']] = ((b.get('place') if isinstance(b, dict) else '') or '', (d.get('place') if isinstance(d, dict) else '') or '')
     for r in recs:
         fix_places(r, PIDX, place_fn)
+        for k in ('place', 'to'):
+            label(r.get(k))
+        for x in (r.get('viaPlaces') or []) + (r.get('alsoAt') or []) + [st.get('place') for st in r.get('stops') or []]:
+            label(x)
         classify(r)
         for k in ('_letter', '_journey'):
             r.pop(k, None)

@@ -516,6 +516,8 @@ for later, earlier in [('alm-liberow', 'vey-shluchim-10')]:
         BYID[earlier]['endHow'] = f"placeholder: the start of his next known shlichus ({later}); revisit"
 # how each record would show in the video, and proper places (work/history/classify.py, DESIGN.md)
 import sys; sys.path.insert(0, os.path.join(ROOT, 'work/history'))
+from lives_research import records as lives_research  # the Tzemach Tzedek and the Maharash, from Chabadpedia
+recs += lives_research()
 from classify import finish
 recs = finish(recs, PIDX, place, V['people'])
 revisit = [r['id'] for r in recs if (r.get('end') is None and not r.get('ongoing')) or r.get('endIsPlaceholder') or r.get('fromIsPlaceholder') or not r.get('from')]

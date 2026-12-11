@@ -1438,7 +1438,10 @@
    "stays": [],
    "moments": [
     "vey-e4570",
-    "vey-e4446"
+    "vey-e4446",
+    "cpd-tt-wedding",
+    "cpd-tt-leadership",
+    "cpd-tt-petersburg-1843"
    ],
    "routes": [],
    "residences": [],
@@ -1462,13 +1465,19 @@
     "vey-e4214",
     "vey-e941",
     "vey-e4446",
-    "vey-e3315"
+    "vey-e3315",
+    "cpd-tt-wedding",
+    "cpd-tt-leadership",
+    "cpd-tt-journey-1838",
+    "cpd-tt-petersburg-1843",
+    "cpd-tt-shchedrin",
+    "cpd-tt-house-arrest-1857"
    ],
    "counts": {
     "stays": 0,
     "sightings": 0,
-    "events": 52,
-    "shown": 20
+    "events": 58,
+    "shown": 26
    }
   },
   {
@@ -1530,7 +1539,10 @@
    ],
    "stays": [],
    "moments": [
-    "vey-e3145"
+    "vey-e3145",
+    "cpd-mhs-wedding-1848",
+    "cpd-mhs-wedding-1849",
+    "cpd-mhs-leadership"
    ],
    "routes": [],
    "residences": [],
@@ -1553,13 +1565,22 @@
     "vey-e4220",
     "vey-e4464",
     "vey-e942",
-    "vey-e3145"
+    "vey-e3145",
+    "cpd-mhs-vitebsk-1848",
+    "cpd-mhs-kiev-petersburg-1857",
+    "cpd-mhs-kiev-petersburg-1858",
+    "cpd-mhs-germany-1859",
+    "cpd-mhs-petersburg-1865",
+    "cpd-mhs-leadership",
+    "cpd-mhs-france-1868",
+    "cpd-mhs-petersburg-1869",
+    "cpd-mhs-vitebsk-1880"
    ],
    "counts": {
     "stays": 0,
     "sightings": 0,
-    "events": 35,
-    "shown": 19
+    "events": 46,
+    "shown": 28
    }
   },
   {
