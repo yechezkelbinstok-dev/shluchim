@@ -397,6 +397,19 @@ for _r in MANUAL:
                          "Saadia Liberow served there before Sefrou (1954), then local directors ran it; teachers still "
                          "listed in 1962-63: 'מידלת - ר' יעקב עטיא', 'מידלת - יודא טורזמן' (" + MBOOK + ", pp. 69, 410).")
 MANUAL += notebook_records()
+# closings found so far (Dec 11): the Joint's Geneva files on the Lubavitch schools in Morocco (G 55-64 / 4 / 45 / 10,
+# MO.88-MO.93; PDFs at search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/...)
+JDC_SEFROU = 'https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0315.pdf'
+for _r in MANUAL:
+    if _r['id'] == 'mor-sefrou-liberow':
+        _r['end'] = '1964-10'
+        _r['endHow'] = "the yeshiva's closure, from the start of the school year in October 1964 (open through the summer)"
+        _r['sources'] = _r['sources'] + [JDC_SEFROU]
+        _r['ourNote'] = ("JDC Casablanca (Abe Loskove) to Stanley Abramovitch, 26 May 1964, 'Re: Yeshiva in Sefrou': 'He [Rabbi "
+                         "Gorodetski] agrees, and I am told that the \"Rebbe\" has reluctantly given his approval, for the closure "
+                         "of the Yeshiva commencing with the next new year in October. They want, however, to keep the Yeshiva "
+                         "open throughout the summer'; Rabbi Liberow 'is troubled concerning his future'. The book (p. 360): the "
+                         "great aliyah shrank Sefrou's community and he ended his shlichus in Morocco in 5724.")
 # what our research adds to veyadata's own records of the same thing
 EXTRA = {'vey-ysh058': "Chabadpedia (Uzbekistan): 'המחלקה בעיר זו המשיכה להתקיים עד אמצע הקיץ תש\"ו' (" + cpd('אוזבקיסטן') + ")."}
 for r in recs:

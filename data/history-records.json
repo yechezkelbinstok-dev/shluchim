@@ -53,7 +53,6 @@
   "mor-agadir-beisrivkah",
   "mor-agadir-mikvah",
   "mor-sefrou-beisrivkah",
-  "mor-sefrou-liberow",
   "mor-beni-mellal",
   "mor-nb-missour",
   "mor-nb-ksari",
@@ -7981,7 +7980,8 @@
    },
    "from": "1954-05",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 6-7, pp. 69, 73"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 6-7, pp. 69, 73",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0315.pdf"
    ],
    "quote": "The book: 'עבר המוסד לידי חב\"ד והרב ליברוב יחד עם רעייתו מרת מרים (מארייאשא) יצאו לצפרו, אליה הגיעו בשלהי אייר תשי\"ד. עם הגיעו פתח את הישיבה מחדש ומעתה נוהלה ברוח חב\"ד. בעת הפתיחה היו בישיבה 32 תלמידים'.",
    "via": "our research",
@@ -7990,7 +7990,9 @@
     "117865"
    ],
    "fromNote": "the end of Iyar 5714",
-   "end": null
+   "end": "1964-10",
+   "endHow": "the yeshiva's closure, from the start of the school year in October 1964 (open through the summer)",
+   "ourNote": "JDC Casablanca (Abe Loskove) to Stanley Abramovitch, 26 May 1964, 'Re: Yeshiva in Sefrou': 'He [Rabbi Gorodetski] agrees, and I am told that the \"Rebbe\" has reluctantly given his approval, for the closure of the Yeshiva commencing with the next new year in October. They want, however, to keep the Yeshiva open throughout the summer'; Rabbi Liberow 'is troubled concerning his future'. The book (p. 360): the great aliyah shrank Sefrou's community and he ended his shlichus in Morocco in 5724."
   },
   {
    "id": "mor-erfoud-crispin",
