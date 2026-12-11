@@ -22,8 +22,9 @@
      "coordHow": "veyadata",
      "label": "Liozna"
     },
-    "source": "https://chabadpedia.co.il/wiki/%D7%90%D7%93%D7%9E%D7%95%22%D7%A8_%D7%94%D7%96%D7%A7%D7%9F",
+    "source": "veyadata.org: events e4343, e4344",
     "record": "vey-e4343",
+    "detail": "In Mezhibuzh the Baal Shem Tov tells his disciples that a new soul has come down to the world.",
     "caption": "Shneur Zalman is born in Liozna to Rabbi Baruch and Rebbetzin Rivkah"
    },
    "died": {
@@ -43,7 +44,8 @@
     },
     "source": "https://chabadpedia.co.il/wiki/%D7%90%D7%93%D7%9E%D7%95%22%D7%A8_%D7%94%D7%96%D7%A7%D7%9F",
     "record": "vey-e4205",
-    "caption": "The Alter Rebbe passes away in the village of Pena; he is buried in Haditch"
+    "caption": "The Alter Rebbe passes away in the village of Pena",
+    "detail": "He is buried in Haditch. The seat of Chabad moves to Lubavitch."
    },
    "leader": {
     "start": "1776-11-30",
@@ -233,8 +235,19 @@
    ],
    "moments": [
     "vey-e4343",
+    "cap-azr-lubavitch",
     "vey-e4362",
     "cap-azr-mezritch",
+    "vey-e4363",
+    "vey-e4364",
+    "vey-e4365",
+    "cap-azr-maggid",
+    "vey-e4368",
+    "vey-e3927",
+    "vey-e3929",
+    "vey-e3934",
+    "vey-e4369",
+    "cap-azr-rebbe",
     "vey-e4371",
     "vey-e4666",
     "vey-e3847",
@@ -249,13 +262,9 @@
    "residences": [],
    "events": [
     "vey-e4554",
-    "vey-e4366",
-    "vey-e4555",
     "vey-e4713",
     "vey-e3928",
     "vey-e4367",
-    "vey-e3927",
-    "vey-e3934",
     "vey-e3914",
     "vey-e4559",
     "vey-e3915",
@@ -285,8 +294,8 @@
    "counts": {
     "stays": 10,
     "sightings": 16,
-    "events": 328,
-    "shown": 33
+    "events": 331,
+    "shown": 29
    }
   },
   {
@@ -310,8 +319,9 @@
      "coordHow": "our research: Chabadpedia, \"אדמו\"ר האמצעי\": \"נולד בט' בכסלו תקל\"ד בעיר ליאזנא\"",
      "label": "Liozna"
     },
-    "source": "https://chabadpedia.co.il/wiki/%D7%90%D7%93%D7%9E%D7%95%22%D7%A8_%D7%94%D7%90%D7%9E%D7%A6%D7%A2%D7%99",
+    "source": "https://chabadpedia.co.il/wiki/%D7%90%D7%93%D7%9E%D7%95%22%D7%A8_%D7%94%D7%90%D7%9E%D7%A6%D7%A2%D7%99; veyadata.org: event e3896",
     "record": "vey-e3896",
+    "detail": "His father gives a special cloth to swaddle him in.",
     "caption": "Dovber, the Mitteler Rebbe, is born in Liozna to the Alter Rebbe and Rebbetzin Sterna"
    },
    "died": {
@@ -330,7 +340,8 @@
     },
     "source": "https://chabadpedia.co.il/wiki/%D7%90%D7%93%D7%9E%D7%95%22%D7%A8_%D7%94%D7%90%D7%9E%D7%A6%D7%A2%D7%99",
     "record": "vey-e3900",
-    "caption": "The Mitteler Rebbe passes away in Nezhin on his 54th birthday"
+    "caption": "The Mitteler Rebbe passes away in Nezhin, on his 54th birthday",
+    "detail": "Returning from his father's grave in Haditch he fell ill; he passes away at dawn, finishing a maamar."
    },
    "leader": {
     "start": "1812-12-27",
@@ -1192,6 +1203,7 @@
    "moments": [
     "vey-e3896",
     "cap-mit-lubavitch",
+    "vey-e4930",
     "vey-e4963",
     "vey-e4972",
     "vey-e3900"
@@ -1204,7 +1216,6 @@
     "vey-e3862",
     "vey-e4896",
     "vey-e3888",
-    "vey-e4930",
     "vey-e4931",
     "vey-e4934",
     "vey-e4937",
@@ -1222,7 +1233,7 @@
     "stays": 46,
     "sightings": 61,
     "events": 130,
-    "shown": 18
+    "shown": 17
    }
   },
   {
@@ -1248,7 +1259,8 @@
     },
     "source": "https://chabadpedia.co.il/wiki/%D7%A6%D7%9E%D7%97_%D7%A6%D7%93%D7%A7",
     "record": "vey-e4570",
-    "caption": "Menachem Mendel, the Tzemach Tzedek, is born in Liozna to Rebbetzin Devorah Leah, the Alter Rebbe's daughter, and Rabbi Shalom Shachna"
+    "detail": "To Rebbetzin Devorah Leah, the Alter Rebbe's daughter, and Rabbi Shalom Shachna. He is named for Rabbi Menachem Mendel of Vitebsk, who passed away the year before.",
+    "caption": "Menachem Mendel, the Tzemach Tzedek, is born in Liozna"
    },
    "died": {
     "date": "1866-03-29",
@@ -1266,7 +1278,8 @@
     },
     "source": "https://chabadpedia.co.il/wiki/%D7%A6%D7%9E%D7%97_%D7%A6%D7%93%D7%A7",
     "record": "vey-e4446",
-    "caption": "The Tzemach Tzedek passes away in Lubavitch"
+    "caption": "The Tzemach Tzedek passes away in Lubavitch",
+    "detail": "Chabad splits: three of his sons open courts of their own, and his youngest, Shmuel, carries on in Lubavitch."
    },
    "leader": {
     "start": "1827-11-28",
@@ -1321,6 +1334,7 @@
     "vey-e4570",
     "cpd-tt-wedding",
     "cpd-tt-leadership",
+    "cpd-tt-shchedrin",
     "cpd-tt-petersburg-1843",
     "vey-e4446"
    ],
@@ -1334,14 +1348,13 @@
     "vey-e4211",
     "vey-e4213",
     "vey-e4214",
-    "cpd-tt-journey-1838",
-    "cpd-tt-shchedrin"
+    "cpd-tt-journey-1838"
    ],
    "counts": {
     "stays": 0,
     "sightings": 0,
     "events": 58,
-    "shown": 9
+    "shown": 8
    }
   },
   {
@@ -1367,7 +1380,8 @@
     },
     "source": "https://chabadpedia.co.il/wiki/%D7%90%D7%93%D7%9E%D7%95%22%D7%A8_%D7%94%D7%9E%D7%94%D7%A8%22%D7%A9",
     "record": "cap-mhs-birth",
-    "caption": "Shmuel, the Rebbe Maharash, is born in Lubavitch, the seventh son of the Tzemach Tzedek and Rebbetzin Chaya Mushka"
+    "detail": "The seventh son of the Tzemach Tzedek and Rebbetzin Chaya Mushka.",
+    "caption": "Shmuel, the Rebbe Maharash, is born in Lubavitch"
    },
    "died": {
     "date": "1882-09-26",
@@ -1385,7 +1399,8 @@
     },
     "source": "https://chabadpedia.co.il/wiki/%D7%90%D7%93%D7%9E%D7%95%22%D7%A8_%D7%94%D7%9E%D7%94%D7%A8%22%D7%A9",
     "record": "vey-e3145",
-    "caption": "The Rebbe Maharash passes away in Lubavitch, at 48"
+    "caption": "The Rebbe Maharash passes away in Lubavitch, at 48",
+    "detail": "His son Sholom Dovber is 21."
    },
    "leader": {
     "start": "1866-03-29",
@@ -1459,7 +1474,8 @@
     },
     "source": "https://chabadpedia.co.il/wiki/%D7%90%D7%93%D7%9E%D7%95%22%D7%A8_%D7%94%D7%A8%D7%A9%22%D7%91",
     "record": "vey-e4445",
-    "caption": "Sholom Dovber, the Rebbe Rashab, is born in Lubavitch to the Rebbe Maharash and Rebbetzin Rivkah"
+    "detail": "To the Rebbe Maharash and Rebbetzin Rivkah.",
+    "caption": "Sholom Dovber, the Rebbe Rashab, is born in Lubavitch"
    },
    "died": {
     "date": "1920-03-21",
@@ -1475,9 +1491,10 @@
      "coordHow": "veyadata",
      "label": "Rostov"
     },
-    "source": "https://chabadpedia.co.il/wiki/%D7%90%D7%93%D7%9E%D7%95%22%D7%A8_%D7%94%D7%A8%D7%A9%22%D7%91",
+    "source": "https://chabadpedia.co.il/wiki/%D7%90%D7%93%D7%9E%D7%95%22%D7%A8_%D7%94%D7%A8%D7%A9%22%D7%91; veyadata.org: main episode mev01",
     "record": "cap-rashab-passing",
-    "caption": "The Rebbe Rashab passes away in Rostov; his only son, Yosef Yitzchak, succeeds him"
+    "caption": "The Rebbe Rashab passes away in Rostov",
+    "detail": "\"I am going to heaven; I leave you the writings.\" His only son, Yosef Yitzchak, succeeds him."
    },
    "leader": {
     "start": "1882-09-26",
@@ -4731,6 +4748,7 @@
    ],
    "moments": [
     "vey-e4445",
+    "cap-rashab-wedding",
     "vey-e3189",
     "vey-e1481",
     "vey-route-move1915",
@@ -4750,7 +4768,6 @@
    ],
    "events": [
     "vey-e3007",
-    "vey-e3008",
     "vey-e3009",
     "vey-e3010",
     "vey-e3012",
@@ -4821,8 +4838,8 @@
    "counts": {
     "stays": 178,
     "sightings": 815,
-    "events": 464,
-    "shown": 68
+    "events": 465,
+    "shown": 67
    }
   },
   {
@@ -4848,7 +4865,8 @@
     },
     "source": "https://chabadpedia.co.il/wiki/%D7%90%D7%93%D7%9E%D7%95%22%D7%A8_%D7%94%D7%A8%D7%99%D7%99%22%D7%A6",
     "record": "cap-rayatz-birth",
-    "caption": "Yosef Yitzchak, the Frierdiker Rebbe, is born in Lubavitch to the Rebbe Rashab and Rebbetzin Shterna Sarah"
+    "detail": "The only son of the Rebbe Rashab and Rebbetzin Shterna Sarah.",
+    "caption": "Yosef Yitzchak, the Frierdiker Rebbe, is born in Lubavitch"
    },
    "died": {
     "date": "1950-01-28",
@@ -4865,7 +4883,8 @@
     },
     "source": "https://chabadpedia.co.il/wiki/%D7%90%D7%93%D7%9E%D7%95%22%D7%A8_%D7%94%D7%A8%D7%99%D7%99%22%D7%A6",
     "record": "cap-rayatz-passing",
-    "caption": "The Frierdiker Rebbe passes away in New York"
+    "caption": "The Frierdiker Rebbe passes away in New York",
+    "detail": "On Shabbos, 10 Shevat 5710."
    },
    "leader": {
     "start": "1920-03-21",
@@ -12123,6 +12142,9 @@
     "cap-rayatz-poland",
     "vey-route-rescue",
     "vey-e271",
+    "cap-rayatz-770",
+    "cap-rayatz-merkos",
+    "cap-rayatz-kfar-chabad",
     "cap-rayatz-passing"
    ],
    "routes": [
@@ -12332,8 +12354,6 @@
     "vey-e2785",
     "vey-e2347",
     "vey-e2796",
-    "vey-e285",
-    "vey-e286",
     "vey-e2898",
     "vey-e1450",
     "vey-e2326",
@@ -12396,8 +12416,8 @@
    "counts": {
     "stays": 384,
     "sightings": 3579,
-    "events": 1970,
-    "shown": 207
+    "events": 1973,
+    "shown": 205
    }
   },
   {
@@ -12423,7 +12443,8 @@
     },
     "source": "https://chabadpedia.co.il/wiki/%D7%94%D7%A8%D7%91%D7%99",
     "record": "vey-e3077",
-    "caption": "Menachem Mendel, the Rebbe, is born in Nikolaev to Rabbi Levi Yitzchak and Rebbetzin Chana"
+    "detail": "To Rabbi Levi Yitzchak and Rebbetzin Chana.",
+    "caption": "Menachem Mendel, the Rebbe, is born in Nikolaev"
    },
    "died": {
     "date": "1994-06-12",
@@ -12440,7 +12461,8 @@
     },
     "source": "https://chabadpedia.co.il/wiki/%D7%94%D7%A8%D7%91%D7%99",
     "record": "cap-rebbe-gimmel-tammuz",
-    "caption": "Gimmel Tammuz"
+    "caption": "Gimmel Tammuz",
+    "detail": "3 Tammuz 5754."
    },
    "leader": {
     "start": "1950-01-28",
@@ -13801,7 +13823,11 @@
     "cap-rebbe-berlin",
     "cap-rebbe-paris",
     "cap-rebbe-nyc",
+    "cap-rebbe-morocco",
     "cap-rebbe-leadership",
+    "cap-rebbe-tefillin",
+    "cap-rebbe-nachlat",
+    "cap-rebbe-rebbetzin",
     "cap-rebbe-gimmel-tammuz"
    ],
    "routes": [
@@ -13851,7 +13877,7 @@
    "counts": {
     "stays": 67,
     "sightings": 440,
-    "events": 284,
+    "events": 288,
     "shown": 26
    }
   }

@@ -163,10 +163,11 @@ for r in REBBEIM:
     cap = {x.get('captionRole'): x for x in H if x.get('captionPid') == r['pid'] and x.get('captionRole')}
     cb, cd = cap.get('born') or {}, cap.get('died') or {}
     born = dict(date=cb.get('from') or b.get('greg'), heb=cb.get('captionHeb') or b.get('heb'), place=cb.get('place') or bp,
-                source=cb.get('captionSource') or b.get('source'), record=cb.get('id'),
+                source=cb.get('captionSource') or b.get('source'), record=cb.get('id'), detail=cb.get('captionDetail'),
                 caption=cb.get('caption') or f"{r['first']} is born to {r['parents']} in {bp.get('label') or bp.get('name', '?')}")
     died = dict(date=cd.get('from') or d.get('greg'), heb=cd.get('captionHeb') or d.get('heb'), place=cd.get('place') or dp,
-                source=cd.get('captionSource') or d.get('source'), record=cd.get('id'), caption=cd.get('caption'))
+                source=cd.get('captionSource') or d.get('source'), record=cd.get('id'), caption=cd.get('caption'),
+                detail=cd.get('captionDetail'))
     stays = stays_for(r['where']) if r['where'] else []
     seats = [dict(place=label(place(he=n), f), **{'from': f}, to=t, note=note) for n, f, t, note in SEATS.get(r['id'], [])]
     recs_of = [x for x in H if x.get('kind') == 'event' and (x.get('pids') or [None])[0] == r['pid']]

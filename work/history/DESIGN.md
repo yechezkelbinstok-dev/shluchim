@@ -15,9 +15,11 @@ Owner: "think of it like how it's going to actually end up, and do the records t
   move · publication · letter · rescue · family · institution · residence · yeshiva · shlichus · community · episode ·
   other. Events get theirs from the title's opening words, then from veyadata's category.
 - `show`: how the video would draw it (Dec 11, after going through them by hand):
-  - `caption` (47): zoom in, a sentence on screen. Only the moments in `captions.py`, each checked against Chabadpedia
+  - `caption` (68): zoom in; a headline (`caption`) and one or two specific sentences under it (`captionDetail`: who,
+    why, what came of it). Only the moments in `captions.py`, each checked against Chabadpedia's article on that event
     and veyadata (date converted from the Hebrew, place, source and the words it rests on, `captionNote` where they
-    differ). The title rules no longer make captions.
+    differ). The title rules no longer make captions. Owner, Dec 11: the Alter Rebbe's road to founding Chabad was
+    missing ("It's just straight to Tanya") and captions were "vague": every one now says what actually happened.
   - `chapter` (18): veyadata's main episodes, a title card; `phases` carry their dated, placed steps.
   - `line` (75): a person or group moving from `place` to `to` (and veyadata's journeys of a Rebbe, stop by stop).
     Not letters, money, books or parcels. Round trips go to their farthest stop (`roundTrip`).

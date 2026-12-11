@@ -46,7 +46,8 @@ ALIAS = {
     'בלטימור': ('Baltimore', 39.2904, -76.6122, 0), 'לונדון': ('London', 51.5074, -0.1278, 0),
     'ליטא': ('Lithuania', 54.6872, 25.2797, 1), 'בריה"מ': ('USSR', 55.7558, 37.6173, 1), 'ברית המועצות': ('USSR', 55.7558, 37.6173, 1),
     'קזחסטן': ('Kazakhstan', 43.2389, 76.8897, 1), 'קרים': ('Crimea', 44.9521, 34.1024, 1), 'אנגליה': ('England', 51.5074, -0.1278, 1),
-    'פורטוגל': ('Portugal', 38.7223, -9.1393, 1), 'גאורגיה': ('Georgia', 41.7151, 44.8271, 1), 'גרוזיה': ('Georgia', 41.7151, 44.8271, 1), 'אוקראינה': ('Ukraine', 50.4501, 30.5234, 1),
+    'פורטוגל': ('Portugal', 38.7223, -9.1393, 1), 'מקנס': ('Meknes', 33.8935, -5.5473, 0),
+    'קריית מלאכי': ('Kiryat Malachi', 31.7322, 34.7443, 0), 'גאורגיה': ('Georgia', 41.7151, 44.8271, 1), 'גרוזיה': ('Georgia', 41.7151, 44.8271, 1), 'אוקראינה': ('Ukraine', 50.4501, 30.5234, 1),
     'אשכנז': ('Germany', 52.5200, 13.4050, 1), 'גרמניה': ('Germany', 52.5200, 13.4050, 1), 'אמריקה': ('USA', 40.7128, -74.0060, 1),
 }
 # the names Chabad uses (owner: "Dnepr", not "Dnipro"), as `label` for captions
@@ -79,7 +80,8 @@ def label(p, when=None):
 
 
 # veyadata coordinates checked and corrected (veyadata place id: lat, lon, how)
-COORD_FIX = {'p5172': (51.0724, 35.9146, 'OpenStreetMap: Пены, Беловский район, Курская область (veyadata had 51.07, 36.3, "not checked on a map")')}
+COORD_FIX = {'p5168': (50.4526, 26.8975, 'OpenStreetMap: Ганнопіль, Шепетівський район (Anipoli, where the Maggid passed away; veyadata had 50.15, 26.67, "not checked")'),
+             'p5172': (51.0724, 35.9146, 'OpenStreetMap: Пены, Беловский район, Курская область (veyadata had 51.07, 36.3, "not checked on a map")')}
 # places missing from a Rebbe's birth or passing in veyadata's events (event id: veyadata place id, source)
 EVENT_PLACE = {'vey-e3896': ('ליאזנא', 'Chabadpedia, "אדמו\"ר האמצעי": "נולד בט\' בכסלו תקל\"ד בעיר ליאזנא"')}
 PIDS_PLACE = {}  # set by finish(): veyadata person id -> (born place, died place)
