@@ -31,6 +31,32 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
 
 **No deploy checks after research pushes (owner, Dec 8: "I don't want you to be checking every time now. Page deploying ... I don't want that to become a new step of the research").** Push and report; don't poll GitHub Actions or Pages.
 
+## ▶ Dec 11 (latest): open asks for the next session (the owner moved to a new session here)
+- **"That many gone in 1 year?"** (asked about the 29 Morocco villages whose `endEstimate` is 1956; not answered yet).
+  The honest answer: no source says they all went in 1956. The documents only say each was gone between Jan 1955 (or
+  Feb 1954) and Oct 1959; 1956 for all 29 is my simplification from the Jewish Agency's emigration counts (1955 about
+  25,000, 1956 about 36,000, then under 9,000 a year) and Gorodetzki's summer-1956 "the small villages have become
+  empty". Joint letters of 1957 still say villages are "being liquidated", so some lasted longer. Next: look for
+  per-village evidence before choosing how to show it (Berger's book, the owner's Otzar HaChochma PDF, book 646616:
+  the OCR was only in the old session's scratchpad, so ask him for the Drive link again; the Joint's 1956 files, MO.90,
+  not found yet). Don't make up an order for the villages.
+- **The video must show the network** (owner: "obviously the network needs to be shown in some sort of way"). The
+  Morocco schools should appear and then disappear. Nothing in web/ draws `data/history-records.json` on a map yet; only
+  research.html lists the records. He wants a whole-world version of the US/Canada growth map (growth.html; owner:
+  "even that's a little broken, but whatever") with the schools appearing and disappearing in it.
+- **Closed places elsewhere** (owner: "I'm also wondering if there's other places in the world we've missed ... where
+  places have closed, since we've only been focusing on dating present places"). New research: Chabad houses and
+  schools that closed (outside Morocco), each with a start and end, into `data/history-records.json`.
+- **Asked and answered Dec 11, no reply yet:** are village schools taught by local teachers Lubavitch institutions? My
+  answer: they were Lubavitch network schools (Lubavitch opened them, chose and paid the teachers with the Joint's
+  money, inspected them; the Joint lists them as "Lubavitch schools"), but not shluchim (the 1960 letter speaks of "le
+  rabbin local"). In the data they are `kind: institution` with no `sentBy`; the 7 shlichus records carry "sent by the
+  Rebbe". Suggested: their own mark in the video ("Lubavitch network school"), out of any shluchim or Chabad-house count.
+- **Round 8 (start years, outside Israel):** 14 new years so far; 137 houses outside Israel still have no year. The
+  worklist was in the old scratchpad, so rebuild it from `data/founding-years.json` (no year, not Israel, not the 8
+  Crown Heights central offices). Three more web sweeps on Dec 11 found almost nothing; what is left is probably not
+  online (books, or asking the houses).
+
 ## ▶ Dec 10: undated listings, any country (batches hm-01, r9-01 to r9-04; `work/founding-years/hamichlol/`)
 - Owner, Dec 10: "most efficiently find undated ones and date them. You don't necessarily have to prioritize" (the
   countries he named were only what he was looking at).
