@@ -280,7 +280,7 @@ MANUAL += [
       "Lipsker (the Derher): 'we discussed locations, teachers, and financial sources ... it was agreed that they would pay "
       "50% and we would provide the other 50% ... The next day, they began signing up students, and they also decided to make "
       "an evening yeshiva for the older youth.' The Rebbe, 11 Kislev 5711 (Igros Kodesh vol. 4, letter 821): 'זה עתה נתקבלו "
-      "רשימות התלמיד' דמעקנעס ומידלת' (the student lists of Meknes and Midelt have just arrived). Earlier, 5 Cheshvan 5711 (Oct 1950), to Binyamin Abu of Midelt: 'בנועם נודעתי על ידי ... מיכאל שי' ליפסקר מעבודתם המסורה ... ובהחזקת הת"ת דק"ק מידלת בפרט' (thanks for supporting Midelt's Talmud Torah).",
+      "רשימות התלמיד' דמעקנעס ומידלת' (the student lists of Meknes and Midelt have just arrived). Earlier, 5 Cheshvan 5711 (Oct 1950), to Binyamin Abu of Midelt: 'בנועם נודעתי על ידי ... מיכאל שי' ליפסקר מעבודתם המסורה ... ובהחזקת הת\"ת דק\"ק מידלת בפרט' (thanks for supporting Midelt's Talmud Torah).",
       sentByRecord='mor-meknes-lipsker', listings=['117865'],
       fromNote='in his first months (he came in 5710); the students were listed by Kislev 5711 (Dec 1950)'),
     M('mor-casablanca-matusof', 'shlichus', "Rabbi Shlomo Matusof, the Rebbe's shliach in Casablanca and director of the "
