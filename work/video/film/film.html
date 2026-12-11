@@ -1,0 +1,135 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:'EBG';src:url(fonts/SlGDmQSNjdsmc35JDF1K5E55YMjF_7DPuGi-6_RUAw.ttf);font-weight:400}
+@font-face{font-family:'EBG';src:url(fonts/SlGDmQSNjdsmc35JDF1K5E55YMjF_7DPuGi-2fRUAw.ttf);font-weight:500}
+@font-face{font-family:'EBG';src:url(fonts/SlGFmQSNjdsmc35JDF1K5GRwUjcdlttVFm-rI7e8QI96.ttf);font-style:italic}
+@font-face{font-family:'FRL';src:url(fonts/j8_96_fAw7jrcalD7oKYNX0QfAnPcbzNEEB7OoicBw73YVqQ.ttf);font-weight:500}
+html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<span style="font-family:EBG;position:absolute;opacity:0">a</span><span style="font-family:EBG;font-style:italic;position:absolute;opacity:0">a</span><span style="font-family:FRL;position:absolute;opacity:0">א</span>
+<script src="film_data.js"></script>
+<script>
+const D = FILM, S = D.scenes, cv = document.getElementById('c'), g = cv.getContext('2d'), W = 1920, H = 1080, CX = 960, CY = 455;
+const ease = x => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x), lerp = (a, b, t) => a + (b - a) * t, RAD = Math.PI / 180, RE = 6371;
+const day = d => new Date(d + 'T12:00:00Z').getTime();
+// ---- Hebrew dates
+const fmtP = new Intl.DateTimeFormat('en-u-ca-hebrew', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const fmtE = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const HM = {'Tishri':'תשרי','Heshvan':'מרחשון','Kislev':'כסלו','Tevet':'טבת','Shevat':'שבט','Adar':'אדר','Adar I':'אדר א׳','Adar II':'אדר ב׳','Nisan':'ניסן','Iyar':'אייר','Sivan':'סיון','Tamuz':'תמוז','Av':'מנחם אב','Elul':'אלול'};
+function gem(n) { const L = [[90,'צ'],[80,'פ'],[70,'ע'],[60,'ס'],[50,'נ'],[40,'מ'],[30,'ל'],[20,'כ'],[10,'י'],[9,'ט'],[8,'ח'],[7,'ז'],[6,'ו'],[5,'ה'],[4,'ד'],[3,'ג'],[2,'ב'],[1,'א']];
+  let o = ''; while (n >= 400) { o += 'ת'; n -= 400; } for (const [v, c] of [[300,'ש'],[200,'ר'],[100,'ק']]) if (n >= v) { o += c; n -= v; }
+  if (n === 15) { o += 'טו'; n = 0; } else if (n === 16) { o += 'טז'; n = 0; }
+  for (const [v, c] of L) while (n >= v) { o += c; n -= v; }
+  return o.length > 1 ? o.slice(0, -1) + '״' + o.slice(-1) : o + '׳'; }
+const hp = ms => Object.fromEntries(fmtP.formatToParts(new Date(ms)).map(x => [x.type, x.value]));
+const hebFull = ms => { const P = hp(ms); return gem(+P.day) + ' ' + (HM[P.month] || P.month) + ' ' + gem(+P.year % 1000); };
+const hebYear = ms => gem(+hp(ms).year % 1000);
+// ---- timeline
+const camDist = (a, b) => { const p1 = a[1]*RAD, p2 = b[1]*RAD, dl = (b[0]-a[0])*RAD; return RE * Math.acos(Math.min(1, Math.sin(p1)*Math.sin(p2) + Math.cos(p1)*Math.cos(p2)*Math.cos(dl))); };
+let acc = 0;
+S.forEach((s, i) => {
+  if (!i) s.gap = 0; else {
+    const p = S[i-1], yrs = Math.abs(day(s.iso) - day(p.front ? p.iso1 : p.iso)) / 3.156e10, dist = camDist(p.cam, s.cam);
+    const roll = Math.floor(yrs) >= 1 || s.iso.slice(0,4) !== (p.front ? p.iso1 : p.iso).slice(0,4) ? Math.min(3.4, 1.0 + 0.22 * yrs) : 0.45;
+    const move = dist < 5 && Math.abs(Math.log(s.cam[2] / p.cam[2])) < 0.1 ? 0.3 : Math.min(2.8, 0.8 + 0.5 * Math.log10(1 + dist / 40));
+    s.gap = Math.max(roll, move); }
+  s.g0 = acc; s.t0 = acc + s.gap; acc = s.t0 + s.d; });
+window.TOTAL = acc;
+function sceneAt(t) { let lo = 0, hi = S.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (S[m].g0 <= t) lo = m; else hi = m - 1; } return lo; }
+function cam(t) {
+  const i = sceneAt(t), s = S[i]; if (!i || t >= s.t0) return { lo: s.cam[0], la: s.cam[1], k: s.cam[2] };
+  const p = S[i-1], u = (t - s.g0) / s.gap, a = ease(u), dist = camDist(p.cam, s.cam), kfit = 1300 / (dist + 400);
+  let k; const k0 = p.cam[2], k1 = s.cam[2];
+  if (kfit < Math.min(k0, k1)) k = u < 0.5 ? Math.exp(lerp(Math.log(k0), Math.log(kfit), ease(u * 2))) : Math.exp(lerp(Math.log(kfit), Math.log(k1), ease(u * 2 - 1)));
+  else k = Math.exp(lerp(Math.log(k0), Math.log(k1), a));
+  const w = (kfit < Math.min(k0, k1)) ? a : (Math.abs(1/k0 - 1/k1) < 1e-9 ? a : Math.min(1, Math.max(0, (1/k0 - 1/k) / (1/k0 - 1/k1))));
+  return { lo: lerp(p.cam[0], s.cam[0], w), la: lerp(p.cam[1], s.cam[1], w), k };
+}
+// ---- projection: azimuthal equidistant around the camera
+let PJ;
+function setProj(m) { PJ = { s0: Math.sin(m.la*RAD), c0: Math.cos(m.la*RAD), l0: m.lo*RAD, k: m.k, r: (1400 / m.k) / 111 + 4 }; }
+function pr(p) { const la = p[1]*RAD, dl = p[0]*RAD - PJ.l0, sl = Math.sin(la), cl = Math.cos(la), cd = Math.cos(dl);
+  const cc = Math.max(-1, Math.min(1, PJ.s0*sl + PJ.c0*cl*cd)), c = Math.acos(cc), kk = c < 1e-9 ? 1 : c / Math.sin(c);
+  return [CX + RE*kk*cl*Math.sin(dl)*PJ.k, CY - RE*kk*(PJ.c0*sl - PJ.s0*cl*cd)*PJ.k]; }
+// bounding boxes for culling
+function bb(r) { let a = 999, b = 999, c = -999, d = -999; for (const p of r) { if (p[0] < a) a = p[0]; if (p[1] < b) b = p[1]; if (p[0] > c) c = p[0]; if (p[1] > d) d = p[1]; } return [a, b, c, d]; }
+const tagP = list => list.forEach(poly => poly.bb = bb(poly[0]));
+tagP(D.land); tagP(D.lakes); D.rivers.forEach(r => r.bb = bb(r));
+for (const s of Object.values(D.sets)) { s.f.forEach(f => f.r.forEach(p => p.bb = bb(p[0]))); s.b.forEach(l => l.bb = bb(l)); }
+for (const k in D.front) D.front[k].forEach(p => p.bb = bb(p[0]));
+const FD = Object.keys(D.front).sort();
+let VIEW;
+function vis(b) { return !(b[2] < VIEW.lo - VIEW.dl || b[0] > VIEW.lo + VIEW.dl || b[3] < VIEW.la - VIEW.r || b[1] > VIEW.la + VIEW.r); }
+function rp(poly) { g.beginPath(); for (const r of poly) { r.forEach((p, i) => { const [x, y] = pr(p); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.closePath(); } }
+function rl(line) { g.beginPath(); line.forEach((p, i) => { const [x, y] = pr(p); i ? g.lineTo(x, y) : g.moveTo(x, y); }); }
+const PAL = ['#e4d6b4', '#ddd5c2', '#dfd8c6', '#e3d8c1', '#e0d9c7', '#d9d2bd', '#e2dbc9'];
+const FILL = {'Russian Empire':'#dbc79f','Union of Soviet Socialist Republics':'#dbc79f','Soviet Union':'#dbc79f','Polish-Lithuanian Commonwealth':'#e4d6b4','Ottoman Empire':'#e3d8c1','United States of America':'#e0d6bd','General Government':'#d3c9b4','Germany':'#d6cfbd','Nazi Germany':'#d6cfbd'};
+const fillOf = n => FILL[n] || PAL[[...n].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7) % PAL.length];
+function states(key, alpha) { const st = D.sets[key]; if (!st) return; g.globalAlpha = alpha;
+  for (const f of st.f) { g.fillStyle = fillOf(f.n); for (const p of f.r) if (vis(p.bb)) { rp(p); g.fill('evenodd'); } }
+  g.strokeStyle = 'rgba(112,94,66,0.7)'; g.lineWidth = 1.5; g.setLineDash([7, 5]); for (const l of st.b) if (vis(l.bb)) { rl(l); g.stroke(); } g.setLineDash([]); g.globalAlpha = 1; }
+function stateLabels(key, alpha) { const st = D.sets[key]; if (!st) return; g.globalAlpha = alpha * 0.62; g.fillStyle = '#7a623e'; g.textAlign = 'center';
+  for (const l of st.l) { const px = l.a * Math.pow(111 * PJ.k, 2) * Math.cos(l.p[1] * RAD); if (px < 90000 || px > 4e6) continue; const [x, y] = pr(l.p); if (x < 120 || x > W - 120 || y < 200 || y > H - 300) continue;
+    const t = l.t.toUpperCase().split('').join(' '), sz = Math.min(38, 18 + Math.sqrt(px) / 60); g.font = `italic ${sz}px EBG`; g.fillText(t, x, y); }
+  g.globalAlpha = 1; g.textAlign = 'left'; }
+// grain
+const grain = document.createElement('canvas'); grain.width = W; grain.height = H;
+{ const q = grain.getContext('2d'), im = q.createImageData(W, H); let s = 7; for (let i = 0; i < im.data.length; i += 4) { s = (s * 16807) % 2147483647; const v = 128 + ((s % 61) - 30); im.data[i] = im.data[i+1] = im.data[i+2] = v; im.data[i+3] = 255; } q.putImageData(im, 0, 0); }
+const CTX = [[21.01,52.23,'Warsaw'],[25.28,54.69,'Vilna'],[27.56,53.9,'Minsk'],[30.52,50.45,'Kiev'],[37.62,55.75,'Moscow'],[30.31,59.94,'Petersburg'],[24.11,56.95,'Riga'],[13.40,52.52,'Berlin'],[2.35,48.86,'Paris'],[16.37,48.21,'Vienna'],[30.2,55.19,'Vitebsk'],[32.05,54.78,'Smolensk'],[30.33,53.9,'Mohilev'],[24.03,49.84,'Lemberg'],[35.22,31.78,'Jerusalem'],[28.98,41.01,'Constantinople'],[-74.0,40.71,'New York'],[39.72,47.23,'Rostov'],[35.05,48.46,'Yekaterinoslav']];
+function wrap(txt, max) { const w = txt.split(' '), o = []; let l = ''; for (const x of w) { const t = l ? l + ' ' + x : x; if (g.measureText(t).width > max) { o.push(l); l = x; } else l = t; } o.push(l); return o; }
+function routeOf(s) { const pts = [s.pl, ...(s.via || []), s.to].filter(Boolean), out = []; for (let i = 0; i < pts.length - 1; i++) for (let k = 0; k < 24; k++) { const u = k / 24; out.push([lerp(pts[i][0], pts[i+1][0], u), lerp(pts[i][1], pts[i+1][1], u)]); } out.push(pts[pts.length - 1]); return out; }
+function draw(t) {
+  const m = cam(t); setProj(m); VIEW = { lo: m.lo, la: m.la, r: PJ.r, dl: PJ.r / Math.max(0.2, Math.cos(m.la * RAD)) };
+  const i = sceneAt(t), s = S[i], lt = t - s.t0, p = S[Math.max(0, i - 1)];
+  // the date shown now
+  let he = s.heb, en = s.en, ms = day(s.iso), da = 1;
+  if (s.front && lt >= 0) { const u = ease(lt / (s.d * 0.85)); ms = lerp(day(s.iso), day(s.iso1), u); he = hebFull(ms); en = fmtE.format(new Date(ms)); }
+  else if (lt < 0 && i) { const u = (t - s.g0) / s.gap, pIso = p.front ? p.iso1 : p.iso;
+    if (pIso.slice(0, 4) === s.iso.slice(0, 4)) { he = u < 0.5 ? (p.front ? hebFull(day(pIso)) : p.heb) : s.heb; en = u < 0.5 ? (p.front ? fmtE.format(new Date(day(pIso))) : p.en) : s.en; da = Math.abs(u - 0.5) * 2; ms = u < .5 ? day(pIso) : day(s.iso); }
+    else { ms = lerp(day(pIso), day(s.iso), ease(u)); he = hebYear(ms); en = String(new Date(ms).getUTCFullYear()); } }
+  g.fillStyle = '#c9d3cd'; g.fillRect(0, 0, W, H); g.lineJoin = 'round'; g.lineCap = 'round';
+  for (const [w, col] of [[12,'#c3cdc7'],[8,'#c9d3cd']]) { g.lineWidth = w; g.strokeStyle = col; for (const q of D.land) if (vis(q.bb)) { rp(q); g.stroke(); } }
+  g.fillStyle = '#e8e0cc'; for (const q of D.land) if (vis(q.bb)) { rp(q); g.fill(); }
+  const sk = s.bset, pk = p.bset;
+  if (lt < 0 && i && sk !== pk) { const a = ease(((t - s.g0) / s.gap - 0.25) / 0.6); states(pk, 1); states(sk, a); } else states(sk, 1);
+  // the 1915 front
+  const ds = new Date(ms).toISOString().slice(0, 10);
+  if (ds >= FD[0] && ds <= '1915-11-05') { const key = FD.filter(d => d <= ds).pop() || FD[0]; g.fillStyle = 'rgba(78,66,52,0.30)'; for (const q of D.front[key]) if (vis(q.bb)) { rp(q); g.fill('evenodd'); }
+    g.strokeStyle = 'rgba(70,50,35,0.55)'; g.lineWidth = 2; for (const q of D.front[key]) if (vis(q.bb)) { rp(q); g.stroke(); } }
+  g.fillStyle = '#c9d3cd'; for (const q of D.lakes) if (vis(q.bb)) { rp(q); g.fill(); }
+  g.strokeStyle = 'rgba(120,150,150,0.45)'; g.lineWidth = 1.2; for (const r of D.rivers) if (vis(r.bb)) { rl(r); g.stroke(); }
+  g.strokeStyle = 'rgba(110,104,90,0.8)'; g.lineWidth = 0.9; for (const q of D.land) if (vis(q.bb)) { rp(q); g.stroke(); }
+  stateLabels(sk, 1);
+  // places
+  const hot = (lt >= -0.2 ? s.pts : []).map(q => q[2]), rects = [[0, 0, 640, 200], [0, H - 250, W, H]], drawn = new Set();
+  const placeList = [...(lt >= -0.2 ? s.pts.map(q => [q, true]) : []), ...CTX.map(q => [q, false])];
+  for (const [q, main] of placeList) {
+    if (drawn.has(q[2])) continue; if (!main && (hot.includes(q[2]) || m.k > 3.2)) continue;
+    const [x, y] = pr(q); if (x < 20 || x > W - 20 || y < 20 || y > H - 20) continue;
+    g.font = (main ? '500 31px' : '23px') + ' EBG'; const w = g.measureText(q[2]).width;
+    let r = [x + 4, y - 40, x + 16 + w, y + 4], left = false;
+    if (rects.some(z => r[0] < z[2] && r[2] > z[0] && r[1] < z[3] && r[3] > z[1])) { r = [x - 16 - w, y - 40, x - 4, y + 4]; left = true;
+      if (rects.some(z => r[0] < z[2] && r[2] > z[0] && r[1] < z[3] && r[3] > z[1]) && !main) continue; }
+    rects.push(r); drawn.add(q[2]);
+    g.fillStyle = main ? '#2a2219' : '#3a3226'; g.beginPath(); g.arc(x, y, main ? 5 : 3.2, 0, 7); g.fill();
+    g.fillStyle = main ? '#2a2219' : 'rgba(58,50,38,0.85)'; g.textAlign = left ? 'right' : 'left'; g.fillText(q[2], left ? x - 10 : x + 10, y - 9); g.textAlign = 'left';
+  }
+  // marks: the dot, and the journey line with its moving head
+  if (lt >= 0 && !s.front && s.pl) {
+    const a = lt / 1.4; if (a < 1) { const [x, y] = pr(s.pl); g.strokeStyle = `rgba(123,42,29,${0.8 * (1 - a)})`; g.lineWidth = 3; g.beginPath(); g.arc(x, y, 8 + 44 * ease(a), 0, 7); g.stroke(); }
+    if (s.to) { const R = routeOf(s), u = ease((lt - 0.5) / Math.min(5, s.d * 0.55)); if (u > 0) { const n = Math.max(2, Math.floor(R.length * u)); const pts = R.slice(0, n);
+      g.strokeStyle = '#7b2a1d'; g.lineWidth = 4; g.setLineDash([14, 9]); rl(pts); g.stroke(); g.setLineDash([]);
+      const [x, y] = pr(pts[pts.length - 1]); g.fillStyle = '#7b2a1d'; g.beginPath(); g.arc(x, y, 7, 0, 7); g.fill(); } }
+    const [x, y] = pr(s.pl); g.fillStyle = '#7b2a1d'; g.beginPath(); g.arc(x, y, 6.5, 0, 7); g.fill();
+  }
+  g.globalCompositeOperation = 'overlay'; g.globalAlpha = 0.10; g.drawImage(grain, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+  const v = g.createRadialGradient(W/2, H/2, H*0.45, W/2, H/2, H*1.05); v.addColorStop(0, 'rgba(60,45,25,0)'); v.addColorStop(1, 'rgba(60,45,25,0.28)'); g.fillStyle = v; g.fillRect(0, 0, W, H);
+  // date
+  g.globalAlpha = da; g.fillStyle = '#2a2219'; g.font = '500 46px FRL'; g.direction = 'rtl'; g.textAlign = 'right'; g.fillText(he, 76 + g.measureText(he).width, 112); g.direction = 'ltr'; g.textAlign = 'left';
+  g.font = 'italic 30px EBG'; g.fillStyle = '#4a3f30'; g.fillText(en, 76, 156); g.globalAlpha = 1;
+  // caption
+  const gr = g.createLinearGradient(0, H - 300, 0, H); gr.addColorStop(0, 'rgba(236,229,212,0)'); gr.addColorStop(1, 'rgba(236,229,212,0.93)'); g.fillStyle = gr; g.fillRect(0, H - 300, W, 300);
+  if (lt > 0.3) { const ca = Math.min(ease((lt - 0.3) / 0.6), 1 - ease((lt - (s.d - 0.45)) / 0.45)); g.globalAlpha = Math.max(0, ca); g.fillStyle = '#2a2219';
+    g.font = (s.cap.length > 200 ? '36px' : '40px') + ' EBG'; const ls = wrap(s.cap, 1400), lh = s.cap.length > 200 ? 47 : 52; let y = H - 64 - (ls.length - 1) * lh; for (const l of ls) { g.fillText(l, 76, y); y += lh; } g.globalAlpha = 1; }
+}
+window.draw = draw;
+</script></body></html>
