@@ -180,7 +180,8 @@
     "lon": 29.983,
     "veyadata": "p494",
     "coordCertainty": "מדויק (עיר)",
-    "coordHow": "veyadata"
+    "coordHow": "veyadata",
+    "label": "Horodok"
    },
    "from": "1921-02",
    "end": "1921-02",
@@ -2324,7 +2325,8 @@
     "lon": 28.809,
     "veyadata": "p497",
     "coordCertainty": "מדויק (עיר)",
-    "coordHow": "veyadata"
+    "coordHow": "veyadata",
+    "label": "Avrutch"
    },
    "from": "1927-02",
    "end": "1927-03",
@@ -12371,7 +12373,7 @@
     "veyadata": "p5132",
     "coordCertainty": "נמוכה (העיירה של היום, Великі Межирічі; לא אומת במפה)",
     "coordHow": "veyadata",
-    "label": "Mezritch"
+    "label": "Rovno"
    },
    "from": "1765",
    "end": "1765",
@@ -12515,7 +12517,7 @@
     "veyadata": "p5132",
     "coordCertainty": "נמוכה (העיירה של היום, Великі Межирічі; לא אומת במפה)",
     "coordHow": "veyadata",
-    "label": "Mezritch"
+    "label": "Rovno"
    },
    "from": "1768-12",
    "end": "1768-12",
@@ -12605,7 +12607,8 @@
     "lon": 26.2516,
     "veyadata": "p5127",
     "coordCertainty": "מקום העיר היום; זיהוי הרובנה של הסיפור לא אומת",
-    "coordHow": "veyadata"
+    "coordHow": "veyadata",
+    "label": "Rovno"
    },
    "caption": "At the Maggid's request, Shneur Zalman begins writing his Shulchan Aruch",
    "captionDetail": "The Maggid stands, lays his hands on his head and blesses him. He is 25.",
@@ -12718,7 +12721,7 @@
     "veyadata": "p5132",
     "coordCertainty": "נמוכה (העיירה של היום, Великі Межирічі; לא אומת במפה)",
     "coordHow": "veyadata",
-    "label": "Mezritch"
+    "label": "Rovno"
    },
    "from": "1770-05-12",
    "end": "1770-05-12",
@@ -12850,7 +12853,8 @@
     "lon": 26.2516,
     "veyadata": "p5127",
     "coordCertainty": "מקום העיר היום; זיהוי הרובנה של הסיפור לא אומת",
-    "coordHow": "veyadata"
+    "coordHow": "veyadata",
+    "label": "Rovno"
    },
    "from": "1770-08-07",
    "end": "1770-08-07",
@@ -13231,7 +13235,8 @@
     "lon": 26.2516,
     "veyadata": "p5127",
     "coordCertainty": "מקום העיר היום; זיהוי הרובנה של הסיפור לא אומת",
-    "coordHow": "veyadata"
+    "coordHow": "veyadata",
+    "label": "Rovno"
    },
    "from": "1771-03-13",
    "end": "1771-03-13",
@@ -13314,7 +13319,8 @@
     "veyadata": "p5168",
     "coordCertainty": "משוער; זיהוי העיירה לא אומת",
     "coordFix": "OpenStreetMap: Ганнопіль, Шепетівський район (Anipoli, where the Maggid passed away; veyadata had 50.15, 26.67, \"not checked\")",
-    "coordHow": "veyadata"
+    "coordHow": "veyadata",
+    "label": "Anipoli"
    },
    "from": "1771-10-14",
    "end": "1771-10-14",
@@ -13390,7 +13396,8 @@
     "lon": 26.2516,
     "veyadata": "p5127",
     "coordCertainty": "מקום העיר היום; זיהוי הרובנה של הסיפור לא אומת",
-    "coordHow": "veyadata"
+    "coordHow": "veyadata",
+    "label": "Rovno"
    },
    "from": "1771-12-21",
    "end": "1771-12-21",
@@ -13527,7 +13534,7 @@
     "veyadata": "p5132",
     "coordCertainty": "נמוכה (העיירה של היום, Великі Межирічі; לא אומת במפה)",
     "coordHow": "veyadata",
-    "label": "Mezritch"
+    "label": "Rovno"
    },
    "from": "1772",
    "end": "1772",
@@ -13569,7 +13576,8 @@
     "veyadata": "p5168",
     "coordCertainty": "משוער; זיהוי העיירה לא אומת",
     "coordFix": "OpenStreetMap: Ганнопіль, Шепетівський район (Anipoli, where the Maggid passed away; veyadata had 50.15, 26.67, \"not checked\")",
-    "coordHow": "veyadata"
+    "coordHow": "veyadata",
+    "label": "Anipoli"
    },
    "from": "1772",
    "end": "1772",
@@ -13700,7 +13708,8 @@
     "lon": 26.2516,
     "veyadata": "p5127",
     "coordCertainty": "מקום העיר היום; זיהוי הרובנה של הסיפור לא אומת",
-    "coordHow": "veyadata"
+    "coordHow": "veyadata",
+    "label": "Rovno"
    },
    "from": "1772",
    "end": "1772",
@@ -13786,7 +13795,8 @@
     "lon": 26.2516,
     "veyadata": "p5127",
     "coordCertainty": "מקום העיר היום; זיהוי הרובנה של הסיפור לא אומת",
-    "coordHow": "veyadata"
+    "coordHow": "veyadata",
+    "label": "Rovno"
    },
    "from": "1772-03-11",
    "end": "1772-03-11",
@@ -13834,7 +13844,8 @@
     "lon": 26.2516,
     "veyadata": "p5127",
     "coordCertainty": "מקום העיר היום; זיהוי הרובנה של הסיפור לא אומת",
-    "coordHow": "veyadata"
+    "coordHow": "veyadata",
+    "label": "Rovno"
    },
    "from": "1772-07",
    "end": "1772-07",
@@ -13880,7 +13891,8 @@
     "veyadata": "p5168",
     "coordCertainty": "משוער; זיהוי העיירה לא אומת",
     "coordFix": "OpenStreetMap: Ганнопіль, Шепетівський район (Anipoli, where the Maggid passed away; veyadata had 50.15, 26.67, \"not checked\")",
-    "coordHow": "veyadata"
+    "coordHow": "veyadata",
+    "label": "Anipoli"
    },
    "from": "1772-11-29",
    "end": "1772-11-29",
@@ -13923,7 +13935,8 @@
     "veyadata": "p5168",
     "coordCertainty": "משוער; זיהוי העיירה לא אומת",
     "coordFix": "OpenStreetMap: Ганнопіль, Шепетівський район (Anipoli, where the Maggid passed away; veyadata had 50.15, 26.67, \"not checked\")",
-    "coordHow": "veyadata"
+    "coordHow": "veyadata",
+    "label": "Anipoli"
    },
    "from": "1772-12",
    "end": "1772-12",
@@ -14266,7 +14279,8 @@
     "veyadata": "p5168",
     "coordCertainty": "משוער; זיהוי העיירה לא אומת",
     "coordFix": "OpenStreetMap: Ганнопіль, Шепетівський район (Anipoli, where the Maggid passed away; veyadata had 50.15, 26.67, \"not checked\")",
-    "coordHow": "veyadata"
+    "coordHow": "veyadata",
+    "label": "Anipoli"
    },
    "from": "1774-01-27",
    "end": "1774-01-27",
@@ -14538,7 +14552,8 @@
     "lon": 29.983,
     "veyadata": "p494",
     "coordCertainty": "מדויק (עיר)",
-    "coordHow": "veyadata"
+    "coordHow": "veyadata",
+    "label": "Horodok"
    },
    "from": "1776-11-30",
    "end": "1776-11-30",
@@ -14813,7 +14828,8 @@
     "lon": 27.79,
     "veyadata": "p5133",
     "coordCertainty": "גבוהה",
-    "coordHow": "veyadata"
+    "coordHow": "veyadata",
+    "label": "Mohilev on the Dniester"
    },
    "from": "1777",
    "end": "1777",
@@ -14946,7 +14962,8 @@
     "lon": 27.79,
     "veyadata": "p5133",
     "coordCertainty": "גבוהה",
-    "coordHow": "veyadata"
+    "coordHow": "veyadata",
+    "label": "Mohilev on the Dniester"
    },
    "from": "1777-03-18",
    "end": "1777-03-18",
@@ -15031,7 +15048,8 @@
     "lon": 27.79,
     "veyadata": "p5133",
     "coordCertainty": "גבוהה",
-    "coordHow": "veyadata"
+    "coordHow": "veyadata",
+    "label": "Mohilev on the Dniester"
    },
    "type": "journey",
    "rebbeim": [
@@ -15333,7 +15351,8 @@
     "lon": 29.983,
     "veyadata": "p494",
     "coordCertainty": "מדויק (עיר)",
-    "coordHow": "veyadata"
+    "coordHow": "veyadata",
+    "label": "Horodok"
    },
    "from": "1780",
    "end": "1780",
@@ -27485,7 +27504,8 @@
     "lon": 27.79,
     "veyadata": "p5133",
     "coordCertainty": "גבוהה",
-    "coordHow": "veyadata"
+    "coordHow": "veyadata",
+    "label": "Mohilev on the Dniester"
    },
    "from": "1810-04",
    "end": "1810-04",
@@ -38501,7 +38521,8 @@
     "lon": 28.809,
     "veyadata": "p497",
     "coordCertainty": "מדויק (עיר)",
-    "coordHow": "veyadata"
+    "coordHow": "veyadata",
+    "label": "Avrutch"
    },
    "from": "1875-09-05",
    "end": "1875-09-05",
@@ -48662,8 +48683,8 @@
    "captionDetail": "At the sheva brachos his father founds Tomchei Tmimim; he becomes its director.",
    "script": 43,
    "captionHeb": "י\"ג אלול תרנ\"ז",
-   "captionSource": "veyadata.org: event e1438; https://chabadpedia.co.il/wiki/%D7%99%D7%A9%D7%99%D7%91%D7%AA_%D7%AA%D7%95%D7%9E%D7%9B%D7%99_%D7%AA%D7%9E%D7%99%D7%9E%D7%99%D7%9D",
-   "captionQuote": "חתונת הרבי הריי\"צ והרבנית נחמה דינה; בסעודת שבע ברכות בנו אדמו\"ר הריי\"צ",
+   "captionSource": "veyadata.org: event e1438; https://chabadpedia.co.il/wiki/%D7%99%D7%A9%D7%99%D7%91%D7%AA_%D7%AA%D7%95%D7%9E%D7%9B%D7%99_%D7%AA%D7%9E%D7%99%D7%9E%D7%99%D7%9D; https://chabadpedia.co.il/wiki/%D7%90%D7%93%D7%9E%D7%95%22%D7%A8_%D7%94%D7%A8%D7%99%D7%99%22%D7%A6",
+   "captionQuote": "חתונת הרבי הריי\"צ והרבנית נחמה דינה; בסעודת שבע ברכות בנו אדמו\"ר הריי\"צ; בשנת תרנ\"ח, מונה אדמו\"ר הריי\"צ למנהלה בפועל",
    "captionPid": "per001",
    "type": "marriage",
    "rebbeim": [
@@ -59841,7 +59862,8 @@
      "veyadata": "p5168",
      "coordCertainty": "משוער; זיהוי העיירה לא אומת",
      "coordFix": "OpenStreetMap: Ганнопіль, Шепетівський район (Anipoli, where the Maggid passed away; veyadata had 50.15, 26.67, \"not checked\")",
-     "coordHow": "veyadata"
+     "coordHow": "veyadata",
+     "label": "Anipoli"
     },
     {
      "name": "פאסטוב",
@@ -61429,7 +61451,8 @@
     "name_he": "אנופול (ווהלין",
     "lat": 50.4526,
     "lon": 26.8975,
-    "coordHow": "alias table (work/history/classify.py)"
+    "coordHow": "alias table (work/history/classify.py)",
+    "label": "Anipoli"
    },
    "from": "1905-04-23",
    "end": "1905-04-23",
@@ -94150,7 +94173,8 @@
     "lon": 28.809,
     "veyadata": "p497",
     "coordCertainty": "מדויק (עיר)",
-    "coordHow": "veyadata"
+    "coordHow": "veyadata",
+    "label": "Avrutch"
    },
    "from": "1927-02-15",
    "end": "1927-02-15",
@@ -246310,7 +246334,8 @@
     "lon": 29.983,
     "veyadata": "p494",
     "coordCertainty": "מדויק (עיר)",
-    "coordHow": "veyadata"
+    "coordHow": "veyadata",
+    "label": "Horodok"
    },
    "from": "1916",
    "end": "1943-09",
@@ -246326,7 +246351,8 @@
       "lon": 29.983,
       "veyadata": "p494",
       "coordCertainty": "מדויק (עיר)",
-      "coordHow": "veyadata"
+      "coordHow": "veyadata",
+      "label": "Horodok"
      },
      "date": "1921-02",
      "heb": "שבט–אדר תרפ\"א (תוכנית)",
@@ -247245,7 +247271,8 @@
       "lat": 51.324,
       "lon": 28.809,
       "veyadata": "p497",
-      "coordCertainty": "מדויק (עיר)"
+      "coordCertainty": "מדויק (עיר)",
+      "label": "Avrutch"
      },
      "date": "1927-02",
      "heb": "אדר תרפ\"ז",
@@ -283661,7 +283688,7 @@
     "veyadata": "p5132",
     "coordCertainty": "נמוכה (העיירה של היום, Великі Межирічі; לא אומת במפה)",
     "coordHow": "veyadata",
-    "label": "Mezritch"
+    "label": "Rovno"
    },
    "type": "journey",
    "rebbeim": [
@@ -283692,7 +283719,8 @@
     "veyadata": "p5168",
     "coordCertainty": "משוער; זיהוי העיירה לא אומת",
     "coordFix": "OpenStreetMap: Ганнопіль, Шепетівський район (Anipoli, where the Maggid passed away; veyadata had 50.15, 26.67, \"not checked\")",
-    "coordHow": "veyadata"
+    "coordHow": "veyadata",
+    "label": "Anipoli"
    },
    "caption": "The Maggid passes away in Anipoli; his disciples put Shneur Zalman at the head of their council",
    "captionDetail": "Against the Misnagdim's war on Chassidus they set up a council with authority over every chassidic center; he leads it for three years.",
@@ -283866,7 +283894,8 @@
     "lon": 28.809,
     "veyadata": "p497",
     "coordCertainty": "מדויק (עיר)",
-    "coordHow": "veyadata"
+    "coordHow": "veyadata",
+    "label": "Avrutch"
    },
    "caption": "Sholom Dovber marries Shterna Sarah in Avrutch",
    "captionDetail": "The family travels from Lubavitch for the wedding.",

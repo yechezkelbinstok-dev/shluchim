@@ -74,6 +74,16 @@ def label(p, when=None):
             p['label'] = 'Liadi'
         elif n.startswith('Slavuta'):
             p['label'] = 'Slavita'
+        elif n.startswith('Hannopil'):
+            p['label'] = 'Anipoli'
+        elif n.startswith('Haradok'):
+            p['label'] = 'Horodok'
+        elif n.startswith('Mohyliv-Podilskyi'):
+            p['label'] = 'Mohilev on the Dniester'
+        elif n.startswith('Ovruch'):
+            p['label'] = 'Avrutch'
+        elif 'Rivne' in n:
+            p['label'] = 'Rovno'
         elif n.startswith('Mezhyrich'):
             p['label'] = 'Mezritch'
     return p

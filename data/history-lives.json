@@ -1557,7 +1557,8 @@
       "lat": 51.324,
       "lon": 28.809,
       "veyadata": "p497",
-      "coordCertainty": "מדויק (עיר)"
+      "coordCertainty": "מדויק (עיר)",
+      "label": "Avrutch"
      },
      "from": "1875-09-05",
      "to": "1875-09-05",
