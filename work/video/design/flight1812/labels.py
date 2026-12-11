@@ -1,0 +1,30 @@
+# Country and region names for each frame, placed by longitude/latitude, written into the frame JSON in pixels.
+import json, sys
+from pyproj import Transformer
+W, H = 1920, 1080
+L = {
+ 'o1_birth':      [(26.6, 52.7, 'POLAND–LITHUANIA', 'c'), (36.0, 55.2, 'RUSSIAN EMPIRE', 'c')],
+ 'o2_lubavitch':  [(30.1, 54.62, 'POLAND–LITHUANIA', 'c'), (31.75, 55.25, 'RUSSIAN EMPIRE', 'c')],
+ 'o3_mezritch':   [(24.8, 53.3, 'POLAND–LITHUANIA', 'c'), (35.5, 55.0, 'RUSSIAN EMPIRE', 'c'), (23.2, 49.4, 'HABSBURG MONARCHY', 'c')],
+ 'a1_newyork':    [(-76.4, 42.6, 'UNITED STATES', 'c')],
+ 'a2_washington': [(-78.2, 40.9, 'UNITED STATES', 'c')],
+ 'a3_chicago':    [(-79.6, 45.3, 'CANADA', 'c'), (-84.2, 38.7, 'UNITED STATES', 'c')],
+ 'p1_arrest':     [(35.0, 58.6, 'RUSSIAN EMPIRE', 'c'), (21.6, 53.6, 'PRUSSIA', 'c'), (27.6, 53.2, 'PALE OF SETTLEMENT', 'pale')],
+ 'w1812':        [(38.6, 53.0, 'RUSSIAN EMPIRE', 'c'), (21.6, 52.2, 'DUCHY OF WARSAW', 'c'), (21.4, 54.35, 'PRUSSIA', 'c'), (23.4, 49.85, 'AUSTRIAN EMPIRE', 'c')],
+ 'p2_1915':       [(38.5, 53.2, 'RUSSIAN EMPIRE', 'c'), (21.4, 54.35, 'GERMAN EMPIRE', 'c'), (21.2, 48.75, 'AUSTRIA-HUNGARY', 'c')],
+}
+REGIONS = [(24.6, 55.35, 'LITHUANIA', 0), (28.7, 54.05, 'WHITE RUSSIA', 0), (23.0, 56.72, 'COURLAND', 0), (26.3, 50.85, 'VOLHYNIA', 0),
+           (27.8, 48.95, 'PODOLIA', 0), (33.4, 50.45, 'UKRAINE', 0), (24.2, 49.6, 'GALICIA', 1772)]
+SPECS = {s['name']: s for s in json.load(open('frames.json'))}
+for n in sys.argv[1:]:
+    s = SPECS[n]; T = Transformer.from_crs('EPSG:4326', s['proj'], always_xy=True); xc, yc = T.transform(*s['center']); k = s['k'] / 1000
+    W, H = s.get('W', 1920), s.get('H', 1080)
+    F = json.load(open(f'out/{n}.json')); F['labels'] = []
+    for lon, lat, t, kind in L.get(n, []):
+        x, y = T.transform(lon, lat); F['labels'].append([round(W / 2 + (x - xc) * k), round(H / 2 - (y - yc) * k), t, kind])
+    import re as _re; yr = int(_re.findall(r'\d{4}', F['en'])[-1])
+    for lon, lat, t, since in REGIONS:
+        if yr < since: continue
+        x, y = T.transform(lon, lat); px, py = W / 2 + (x - xc) * k, H / 2 - (y - yc) * k
+        if 120 < px < W - 120 and 40 < py < H - 170 and not (px < 700 and py < 200): F['labels'].append([round(px), round(py), t, 'region'])
+    json.dump(F, open(f'out/{n}.json', 'w'), separators=(',', ':'), ensure_ascii=False); print(n, F['labels'])

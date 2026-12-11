@@ -90,17 +90,20 @@ def lines(g):
 inner = RU_px.buffer(-4)
 # the French-held land, day by day, as the owner's Napoleonic video draws it (its blue, inside Russia's legal border)
 TR = json.load(open('../video/french_1812.json'))['days']
+if os.path.exists('../video/french_1812_road.json'): TR.update(json.load(open('../video/french_1812_road.json'))['days'])   # 8 Aug - 5 Dec again, keeping the thin strip to Moscow
 def chaikin(r, n=2):
     r = np.asarray(r)
     for _ in range(n):
         a, b = r[:-1], r[1:]; q = np.empty((2 * len(a) + 1, 2)); q[0:-1:2] = 0.75 * a + 0.25 * b; q[1:-1:2] = 0.25 * a + 0.75 * b; q[-1] = q[0]; r = q
     return r
 def traced(dk):
-    keys = sorted(k for k in TR if k <= dk)
+    # before the war the video colours Russia in the French bloc's blue (allies since Tilsit); it turns olive on 25 June
+    if dk < '1812-06-24': return Polygon()
+    keys = sorted(k for k in TR if k <= max(dk, '1812-06-25'))
     if not keys: return Polygon()
     polys = []
     for rr in TR[keys[-1]]:
-        try: polys.append(Polygon(rr[0], rr[1:]).buffer(0))
+        try: polys.append(Polygon(rr[0]).buffer(0))     # no holes: the holes are the video's army-size numbers and lakes
         except Exception: pass
     g = unary_union(polys).intersection(RU)
     if g.is_empty: return g
@@ -109,7 +112,13 @@ def traced(dk):
     for p in getattr(g, 'geoms', [g]):
         if p.geom_type != 'Polygon' or p.area < 60: continue
         out.append(Polygon(chaikin(p.exterior.coords), [chaikin(i.coords) for i in p.interiors if Polygon(i).area > 60]).buffer(0))
-    return unary_union(out).intersection(RU_px).buffer(0) if out else Polygon()
+    g = unary_union(out) if out else Polygon()
+    # the video draws the advance beyond Smolensk as a thin strip along the Moscow road: the same here, out to the army's reach that day
+    d = day(dk)
+    if day('1812-08-07') <= d <= day('1812-11-20'):
+        a = reach(GO, d) if d <= day('1812-10-19') else reach(BACK, d)
+        if a > 1: g = unary_union([g, substring(ROAD_px, 0, a).buffer(29)])
+    return g.intersection(RU_px).buffer(0)
 DAYS = {}
 d = day('1812-06-20')
 while d <= day('1812-12-31'):

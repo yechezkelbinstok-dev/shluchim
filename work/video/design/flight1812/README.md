@@ -10,3 +10,12 @@ World canvas `w1812` in ../frames.json (3460x2160, 2.2 px/km, Courland to Tambov
 - Captions: work/history/captions.py, steps of vey-route-azr1812 and vey-e4205.
 Build: python3 -I anim1812.py (needs ../video/french_1812.json from tools/tracer.py with n1812.json), then
 `node render_flight.js out/flight1812.mp4 4`. Stills: `node shootf.js 1 6 11`.
+
+## First full render (Dec 11)
+`flight1812.mp4` (51 s, 1080p50, CRF 23). Rendered by `render_flight.js` with 4 workers in about 2 minutes.
+- The French area is the video's own (traced with work/history/video_trace/tracer.py, configs n1812.json and n1812b.json; the
+  second pass keeps thin parts). Before 25 June the video colours Russia in the French bloc's blue (allied since Tilsit), so
+  those days count as nothing held. Holes (the video's army-size numbers and lakes) are filled.
+- The video draws the advance beyond Smolensk as a thin strip along the Moscow road, too thin to trace; it is drawn as a narrow
+  band (13 km each side) along the road, out to the army's reach that day (dates in anim1812.py), and back on the retreat.
+- Camera: frames the leg in progress and the stop before it, smoothed (0.7 s); always inside the world picture.
