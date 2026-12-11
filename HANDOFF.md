@@ -57,6 +57,11 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
   Crown Heights central offices). Three more web sweeps on Dec 11 found almost nothing; what is left is probably not
   online (books, or asking the houses).
 
+## ▶ Dec 11: owner's decisions on the whole project (read first)
+- **Fallback stands:** if research finds nothing, a listing's chabad.org listing date is its fallback year (kept in `listed`); it is still reported apart from real years.
+- **The last resort for the ~530 with no year at all** (Israel 241, the world 214, US/Canada 75 on Dec 11): eventually each gets an estimated year from historical trends (the country's and city's dated peers, inside its known window: by-2004, before the Jan 2005 upload, after its first rabbi, and so on), kept in its own field and flagged as an estimate, never mixed with documented years, like Morocco's `endEstimate`. Owner: "I really don't want to ... but eventually that might just be what we have to do"; research continues meanwhile. The video is private, but should look as if it were published.
+- **The whole history of Lubavitch goes in:** pull all of veyadata (`data/veyadata/`, events back to the Alter Rebbe, routes, residences, yeshivas, people) into the history layer, not only its 20th-century FSU parts. The video format (owner): open on the Alter Rebbe's birth ("Shneur Zalman is born to ... in ..."), follow each Rebbe's life moving around the map with animations, lines for sendings (e.g. to Eretz Yisroel), then the Rebbe Rashab's Tomchei Tmimim branches, the Anash communities of the 1800s-1900s, and so on, through all the Rebbeim to today. A first version may look plainly AI-made; that gets fixed later.
+
 ## ▶ Dec 10: undated listings, any country (batches hm-01, r9-01 to r9-04; `work/founding-years/hamichlol/`)
 - Owner, Dec 10: "most efficiently find undated ones and date them. You don't necessarily have to prioritize" (the
   countries he named were only what he was looking at).
