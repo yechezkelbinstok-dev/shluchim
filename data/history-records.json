@@ -8203,7 +8203,11 @@
    "sentBy": "",
    "place": {
     "name": "קסארי",
-    "name_he": "קסארי"
+    "name_he": "קסארי",
+    "lat": 32.833,
+    "lon": -4.398,
+    "geo": "GeoNames 2544041 'Ksabi', beside Missour (listed with it); the book's 'קסארי' read as Ksabi; likely",
+    "approx": true
    },
    "from": "1951",
    "end": "1961-12",
@@ -8335,7 +8339,11 @@
    "sentBy": "",
    "place": {
     "name": "Taourirt",
-    "name_he": "תאורירת"
+    "name_he": "תאורירת",
+    "lat": 34.407,
+    "lon": -2.897,
+    "geo": "GeoNames 2530048 'Taourirt' (the town in the east), listed with Missour; several places are named Taourirt",
+    "approx": true
    },
    "from": "1951",
    "end": "1961-12",
@@ -8493,7 +8501,10 @@
    "sentBy": "",
    "place": {
     "name": "Agouim",
-    "name_he": "אגויים"
+    "name_he": "אגויים",
+    "lat": 31.156,
+    "lon": -7.462,
+    "geo": "GeoNames 2561449 'Aguim' (Agouim)"
    },
    "from": "1951",
    "end": "1961-12",
@@ -8583,7 +8594,11 @@
    "sentBy": "",
    "place": {
     "name": "תאחאסינת אורזאזאת (Ouarzazate)",
-    "name_he": "תאחאסינת אורזאזאת / תאבאסינת אורזאזאת"
+    "name_he": "תאחאסינת אורזאזאת / תאבאסינת אורזאזאת",
+    "lat": 30.919,
+    "lon": -6.893,
+    "geo": "GeoNames 2540850 'Ouarzazate': the district the book names ('-אורזאזאת'); the village not found",
+    "approx": true
    },
    "from": "1952",
    "end": null,
@@ -8607,7 +8622,10 @@
    "sentBy": "",
    "place": {
     "name": "תלמסל-אורזאזאת (Ouarzazate)",
-    "name_he": "תלמסל-אורזאזאת / תלמסלא"
+    "name_he": "תלמסל-אורזאזאת / תלמסלא",
+    "lat": 30.904,
+    "lon": -6.881,
+    "geo": "GeoNames 11148634 'Talmasla', by Ouarzazate"
    },
    "from": "1952",
    "end": "1962-05",
@@ -8633,7 +8651,10 @@
    "sentBy": "",
    "place": {
     "name": "אסלים אגדז (Agdz)",
-    "name_he": "אסלים אגדז"
+    "name_he": "אסלים אגדז",
+    "lat": 30.713,
+    "lon": -6.446,
+    "geo": "GeoNames 2556895 'Asselîm', by Agdz (the book: 'אסלים אגדז')"
    },
    "from": "1952",
    "end": "1961-12",
@@ -8663,7 +8684,10 @@
    "sentBy": "",
    "place": {
     "name": "Tamnougalt (Agdz)",
-    "name_he": "תאמנוגאלת-אגדז / תאמנוגאלת"
+    "name_he": "תאמנוגאלת-אגדז / תאמנוגאלת",
+    "lat": 30.68,
+    "lon": -6.388,
+    "geo": "GeoNames 2596615 'Tamnoûgalt', by Agdz"
    },
    "from": "1952",
    "end": "1962-10",
@@ -8689,7 +8713,11 @@
    "sentBy": "",
    "place": {
     "name": "Lksaba (Tinzouline)",
-    "name_he": "לכסבא-תינזולין / ליכסבא"
+    "name_he": "לכסבא-תינזולין / ליכסבא",
+    "lat": 30.508,
+    "lon": -6.102,
+    "geo": "GeoNames 2538357 'Rebat Tinezouline': the district the book names ('-תינזולין'); the village not found (the Joint: \"L'Kensa\")",
+    "approx": true
    },
    "from": "1952",
    "end": "1962-10",
@@ -8715,7 +8743,10 @@
    "sentBy": "",
    "place": {
     "name": "Rbat (Tinzouline), not the city of Rabat",
-    "name_he": "רבאט-תינזולין / רבאט תינזולין"
+    "name_he": "רבאט-תינזולין / רבאט תינזולין",
+    "lat": 30.508,
+    "lon": -6.102,
+    "geo": "GeoNames 2538357 'Rebat Tinezouline' (the Joint: \"R'Bat\")"
    },
    "from": "1952",
    "end": "1962-05",
@@ -8741,7 +8772,10 @@
    "sentBy": "",
    "place": {
     "name": "תימסלא",
-    "name_he": "תימסלא"
+    "name_he": "תימסלא",
+    "lat": 30.58,
+    "lon": -6.133,
+    "geo": "GeoNames 2528143 'Timesla', by Tinzouline, beside Akhellouf (listed with it)"
    },
    "from": "1952",
    "end": "1961-12",
@@ -8771,7 +8805,10 @@
    "sentBy": "",
    "place": {
     "name": "אכללוף",
-    "name_he": "אכללוף / אכלוף"
+    "name_he": "אכללוף / אכלוף",
+    "lat": 30.505,
+    "lon": -6.068,
+    "geo": "GeoNames 2558691 'Akhellouf', by Tinzouline (the book: 'אכללוף')"
    },
    "from": "1952",
    "end": "1961-12",
@@ -8801,7 +8838,11 @@
    "sentBy": "",
    "place": {
     "name": "ערואיאית-זאגורא (Zagora)",
-    "name_he": "ערואיאית-זאגורא"
+    "name_he": "ערואיאית-זאגורא",
+    "lat": 30.33241,
+    "lon": -5.8384,
+    "geo": "GeoNames 2526452 'Zagora': the district the book names; the village not found",
+    "approx": true
    },
    "from": "1952",
    "end": "1961-12",
@@ -8863,7 +8904,10 @@
    "sentBy": "",
    "place": {
     "name": "בני חיון",
-    "name_he": "בני חיון / בני חיון תאגונית"
+    "name_he": "בני חיון / בני חיון תאגונית",
+    "lat": 30.0,
+    "lon": -5.55,
+    "geo": "GeoNames 2555837 'Beni Hayyoum', by Tagounite (the Joint: 'Beni Haroum Tagounite')"
    },
    "from": "1952",
    "end": "1962-05",
@@ -8889,7 +8933,10 @@
    "sentBy": "",
    "place": {
     "name": "Tikirt",
-    "name_he": "תיכרת"
+    "name_he": "תיכרת",
+    "lat": 30.954,
+    "lon": -7.101,
+    "geo": "GeoNames 2528351 'Tikirt'"
    },
    "from": "1952",
    "end": "1961-12",
@@ -8919,7 +8966,10 @@
    "sentBy": "",
    "place": {
     "name": "Taourirt (Ouarzazate)",
-    "name_he": "תאורירת-אורזאזאת / תאורירת"
+    "name_he": "תאורירת-אורזאזאת / תאורירת",
+    "lat": 30.92,
+    "lon": -6.899,
+    "geo": "GeoNames 2530066 'Tawrirt', the Taourirt quarter of Ouarzazate"
    },
    "from": "1952",
    "end": "1962-05",
@@ -8945,7 +8995,10 @@
    "sentBy": "",
    "place": {
     "name": "מין דלימיבי",
-    "name_he": "מין דלימיבי"
+    "name_he": "מין דלימיבי",
+    "lat": 31.1,
+    "lon": -7.28,
+    "geo": "GeoNames 2546175 'Mines de l'Imini' (the book's 'מין דלימיבי' read as 'Mine de l'Imini')"
    },
    "from": "1952",
    "end": "1961-12",
@@ -9074,7 +9127,10 @@
    "sentBy": "",
    "place": {
     "name": "Ait Boudlal (Ouarzazate)",
-    "name_he": "איית בודלאל אורזאזאל / איית בודלאל"
+    "name_he": "איית בודלאל אורזאזאל / איית בודלאל",
+    "lat": 30.961,
+    "lon": -6.747,
+    "geo": "GeoNames 11148596 'Aït Boudlal', by Ouarzazate (the Joint: 'Ait Boudhal')"
    },
    "from": "1952",
    "end": "1962-10",
@@ -9157,7 +9213,11 @@
    "sentBy": "",
    "place": {
     "name": "אמכסוד-ימיגראן (Imiguern)",
-    "name_he": "אמכסוד-ימיגראן / אכסוד ימיגראן"
+    "name_he": "אמכסוד-ימיגראן / אכסוד ימיגראן",
+    "lat": 31.213,
+    "lon": -6.59,
+    "geo": "GeoNames 2558175 'Amakchoud' (the book: 'אמכסוד-ימיגראן', Amkessoud of the Imghrane; the Joint: \"Ouv'sscoud\"); likely",
+    "approx": true
    },
    "from": "1952",
    "end": "1962-10",
@@ -9183,7 +9243,10 @@
    "sentBy": "",
    "place": {
     "name": "תתנדות",
-    "name_he": "תתנדות / תונדות"
+    "name_he": "תתנדות / תונדות",
+    "lat": 31.265,
+    "lon": -6.591,
+    "geo": "GeoNames 2526713 'Toundout'"
    },
    "from": "1952",
    "end": "1961-12",
@@ -9213,7 +9276,11 @@
    "sentBy": "",
    "place": {
     "name": "איית זאגאר",
-    "name_he": "איית זאגאר / איית זאגאר ימיגזא"
+    "name_he": "איית זאגאר / איית זאגאר ימיגזא",
+    "lat": 31.328,
+    "lon": -6.655,
+    "geo": "GeoNames 2558811 'Aït Zarhar' (the tribe's land), beside Toundout (the Joint: 'Ait Zaguar'); likely",
+    "approx": true
    },
    "from": "1952",
    "end": "1965-12",
@@ -9243,7 +9310,11 @@
    "sentBy": "",
    "place": {
     "name": "תארקא",
-    "name_he": "תארקא / תארגא"
+    "name_he": "תארקא / תארגא",
+    "lat": 31.26,
+    "lon": -6.521,
+    "geo": "GeoNames 2588548 'Aligh n'Targa', by Toundout, beside the villages listed with it; several places are named Targa",
+    "approx": true
    },
    "from": "1952",
    "end": "1962-12",
@@ -9270,7 +9341,11 @@
    "sentBy": "",
    "place": {
     "name": "קסאאת",
-    "name_he": "קסאאת / גססאת"
+    "name_he": "קסאאת / גססאת",
+    "lat": 31.179,
+    "lon": -6.811,
+    "geo": "GeoNames 10951230 'Ghassat' (Guessat), by Skoura (the Joint: 'Guessat', 'Guesmat'); likely",
+    "approx": true
    },
    "from": "1952",
    "end": "1965-12",
@@ -9300,7 +9375,11 @@
    "sentBy": "",
    "place": {
     "name": "תיילית דאדש (Dades valley)",
-    "name_he": "תיילית דאדש"
+    "name_he": "תיילית דאדש",
+    "lat": 31.38,
+    "lon": -5.988,
+    "geo": "GeoNames 2554322 'Boumalne Dades': the valley the book names ('דאדש'); the village not found (the Joint: 'Tailit', 'Thilit')",
+    "approx": true
    },
    "from": "1952",
    "end": "1965-12",
@@ -9330,7 +9409,11 @@
    "sentBy": "",
    "place": {
     "name": "איית ווזזין",
-    "name_he": "איית ווזזין / אייתי וזזין"
+    "name_he": "איית ווזזין / אייתי וזזין",
+    "lat": 31.041,
+    "lon": -6.041,
+    "geo": "GeoNames 2556954 'Assaka-n-Aït Ouzzine', by Kelaat M'Gouna; likely",
+    "approx": true
    },
    "from": "1952",
    "end": "1961-12",
@@ -9360,7 +9443,11 @@
    "sentBy": "",
    "place": {
     "name": "יברגושין",
-    "name_he": "יברגושין"
+    "name_he": "יברגושין",
+    "lat": 31.336,
+    "lon": -6.188,
+    "geo": "GeoNames 2547556 'Iberkhoussene', by Boumalne Dades; likely",
+    "approx": true
    },
    "from": "1952",
    "end": "1961-12",
@@ -9418,7 +9505,10 @@
    "sentBy": "",
    "place": {
     "name": "מאונין תלבאת",
-    "name_he": "מאונין תלבאת / ימאונין תלבאת"
+    "name_he": "מאונין תלבאת / ימאונין תלבאת",
+    "lat": 31.286,
+    "lon": -7.24,
+    "geo": "GeoNames 2546376 'Ima Ouniyne', by Telouet (the book: 'ימאונין תלבאת')"
    },
    "from": "1952",
    "end": "1961-12",
@@ -9508,7 +9598,10 @@
    "sentBy": "",
    "place": {
     "name": "תאבוגיאת",
-    "name_he": "תאבוגיאת / תאבוגימת"
+    "name_he": "תאבוגיאת / תאבוגימת",
+    "lat": 31.304,
+    "lon": -7.212,
+    "geo": "GeoNames 2532188 'Tabougamt', by Telouet"
    },
    "from": "1952",
    "end": "1961-12",
@@ -9538,7 +9631,10 @@
    "sentBy": "",
    "place": {
     "name": "יגרייש",
-    "name_he": "יגרייש"
+    "name_he": "יגרייש",
+    "lat": 31.297,
+    "lon": -7.139,
+    "geo": "GeoNames 2571860 'Ighriys', by Telouet"
    },
    "from": "1952",
    "end": "1961-12",
@@ -9600,7 +9696,11 @@
    "sentBy": "",
    "place": {
     "name": "אספאלם טינגיר (Tinghir)",
-    "name_he": "אספאלם טינגיר / אספאלו תינגיר"
+    "name_he": "אספאלם טינגיר / אספאלו תינגיר",
+    "lat": 31.515,
+    "lon": -5.533,
+    "geo": "GeoNames 2527915 'Tinghir': the district the book names; the village not found there (an 'Asfalou' by Imini, 31.066 -7.143, is another place or this one)",
+    "approx": true
    },
    "from": "1952",
    "end": "1961-12",
@@ -9630,7 +9730,10 @@
    "sentBy": "",
    "place": {
     "name": "תיזרי תליואת",
-    "name_he": "תיזרי תליואת"
+    "name_he": "תיזרי תליואת",
+    "lat": 31.289,
+    "lon": -7.238,
+    "geo": "GeoNames 2529019 'Telouet'"
    },
    "from": "1952",
    "end": "1961-12",
@@ -9660,7 +9763,11 @@
    "sentBy": "",
    "place": {
     "name": "Mansouria (Zagora)",
-    "name_he": "מנצורייא זאגורא / מנצוריא"
+    "name_he": "מנצורייא זאגורא / מנצוריא",
+    "lat": 30.33241,
+    "lon": -5.8384,
+    "geo": "GeoNames 2526452 'Zagora': the district the book names; the village not found",
+    "approx": true
    },
    "from": "1952",
    "end": "1961-12",
@@ -9690,7 +9797,11 @@
    "sentBy": "",
    "place": {
     "name": "אסתור זאגורא (Zagora)",
-    "name_he": "אסתור זאגורא / אסתור"
+    "name_he": "אסתור זאגורא / אסתור",
+    "lat": 30.33241,
+    "lon": -5.8384,
+    "geo": "GeoNames 2526452 'Zagora': the district the book names; the village not found",
+    "approx": true
    },
    "from": "1952",
    "end": "1961-12",
@@ -9851,7 +9962,10 @@
    "sentBy": "",
    "place": {
     "name": "סיפא",
-    "name_he": "סיפא"
+    "name_he": "סיפא",
+    "lat": 31.351,
+    "lon": -4.287,
+    "geo": "GeoNames 2532698 'Qçar As Sifa', in the Tafilalet"
    },
    "from": "1952",
    "end": "1961-12",
@@ -9977,7 +10091,10 @@
    "sentBy": "",
    "place": {
     "name": "זארקטאן",
-    "name_he": "זארקטאן"
+    "name_he": "זארקטאן",
+    "lat": 31.445,
+    "lon": -7.392,
+    "geo": "GeoNames 2548313 'Zerkten'"
    },
    "from": "1952",
    "end": "1961-12",
@@ -10042,7 +10159,10 @@
    "sentBy": "",
    "place": {
     "name": "תאגמית",
-    "name_he": "תאגמית / תאגמות"
+    "name_he": "תאגמית / תאגמות",
+    "lat": 31.441,
+    "lon": -7.364,
+    "geo": "GeoNames 2531700 'Tagmout', beside Zerkten"
    },
    "from": "1952",
    "end": "1961-12",
@@ -10228,7 +10348,10 @@
    "sentBy": "",
    "place": {
     "name": "Tanant",
-    "name_he": "תאנאנת"
+    "name_he": "תאנאנת",
+    "lat": 31.863,
+    "lon": -6.942,
+    "geo": "GeoNames 2530378 'Tanant'"
    },
    "from": "1952",
    "end": "1961-12",
@@ -10258,7 +10381,11 @@
    "sentBy": "",
    "place": {
     "name": "איית רבע",
-    "name_he": "איית רבע"
+    "name_he": "איית רבע",
+    "lat": 31.568,
+    "lon": -7.198,
+    "geo": "GeoNames 11354643 'Ait Rbaa' (an area); likely",
+    "approx": true
    },
    "from": "1952",
    "end": "1961-12",
@@ -10318,7 +10445,10 @@
    "sentBy": "",
    "place": {
     "name": "Imini",
-    "name_he": "ימיני"
+    "name_he": "ימיני",
+    "lat": 31.1,
+    "lon": -7.28,
+    "geo": "GeoNames 2546178 'Imini' (the Joint: 'Emtartscourt Imini', 'Imini')"
    },
    "from": "1952",
    "end": "1965-12",
@@ -10348,7 +10478,11 @@
    "sentBy": "",
    "place": {
     "name": "ערימימת זאגורא (Zagora)",
-    "name_he": "ערימימת זאגורא"
+    "name_he": "ערימימת זאגורא",
+    "lat": 30.33241,
+    "lon": -5.8384,
+    "geo": "GeoNames 2526452 'Zagora': the district the book names; the village not found (the Joint: 'Aromynat Zagna')",
+    "approx": true
    },
    "from": "1952",
    "end": "1962-05",
@@ -10406,7 +10540,10 @@
    "sentBy": "",
    "place": {
     "name": "Kerrando",
-    "name_he": "קראנדו"
+    "name_he": "קראנדו",
+    "lat": 32.244,
+    "lon": -4.393,
+    "geo": "GeoNames 2544511 'Kerrandou', on the Ziz"
    },
    "from": "1952",
    "end": "1961-12",

@@ -114,12 +114,20 @@ NOTES = {
 }
 
 
+from morocco_geo import GEO
+
+
 def notebook_records():
     out = []
     for key, he, en, lst, n69, lat, lon in PLACES:
         frm, how = LISTS[lst]
         name = (he.split(' / ')[0] + (' ' + en if en.startswith('(') else '')) if (not en or en.startswith('(')) else en
         place = {k: v for k, v in dict(name=name, name_he=he, lat=lat, lon=lon).items() if v is not None}
+        if lat is None and key in GEO:
+            glat, glon, approx, gnote = GEO[key]
+            place.update(lat=glat, lon=glon, geo=gnote)
+            if approx:
+                place['approx'] = True
         where = f"no. {n69} of the list of 69" if n69 else "not in the list of 69 (Av 5712 to Jan 1953)"
         r = dict(id='mor-nb-' + key, kind='institution',
                  title=f"Oholei Yosef Yitzchak Lubavitch school in {name}, one of the network's towns and villages "
