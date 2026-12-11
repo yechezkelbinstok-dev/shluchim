@@ -340,7 +340,7 @@
     },
     "source": "https://chabadpedia.co.il/wiki/%D7%90%D7%93%D7%9E%D7%95%22%D7%A8_%D7%94%D7%90%D7%9E%D7%A6%D7%A2%D7%99",
     "record": "vey-e3900",
-    "caption": "Tes Kislev: histalkus of the Mitteler Rebbe in Nezhin, on his 54th birthday, on the way back from the Alter Rebbe's ohel",
+    "caption": "Tes Kislev: histalkus of the Mitteler Rebbe in Nezhin, on his 54th birthday, on the way back from the Alter Rebbe's ohel. He is buried in Nezhin",
     "detail": null
    },
    "leader": {
@@ -1279,7 +1279,7 @@
     },
     "source": "https://chabadpedia.co.il/wiki/%D7%A6%D7%9E%D7%97_%D7%A6%D7%93%D7%A7",
     "record": "vey-e4446",
-    "caption": "Histalkus of the Tzemach Tzedek in Lubavitch",
+    "caption": "Yud-Gimmel Nissan: histalkus of the Tzemach Tzedek in Lubavitch, where he is buried",
     "detail": null
    },
    "leader": {
@@ -1400,7 +1400,7 @@
     },
     "source": "https://chabadpedia.co.il/wiki/%D7%90%D7%93%D7%9E%D7%95%22%D7%A8_%D7%94%D7%9E%D7%94%D7%A8%22%D7%A9",
     "record": "vey-e3145",
-    "caption": "Histalkus of the Rebbe Maharash in Lubavitch, at 48",
+    "caption": "Yud-Gimmel Tishrei: histalkus of the Rebbe Maharash in Lubavitch, at 48. He is buried in Lubavitch, near the Tzemach Tzedek",
     "detail": null
    },
    "leader": {
@@ -1494,7 +1494,7 @@
     },
     "source": "https://chabadpedia.co.il/wiki/%D7%90%D7%93%D7%9E%D7%95%22%D7%A8_%D7%94%D7%A8%D7%A9%22%D7%91; veyadata.org: main episode mev01",
     "record": "cap-rashab-passing",
-    "caption": "Beis Nissan: histalkus of the Rebbe Rashab in Rostov",
+    "caption": "Beis Nissan: histalkus of the Rebbe Rashab in Rostov, where he is buried",
     "detail": null
    },
    "leader": {
@@ -4885,7 +4885,7 @@
     },
     "source": "https://chabadpedia.co.il/wiki/%D7%90%D7%93%D7%9E%D7%95%22%D7%A8_%D7%94%D7%A8%D7%99%D7%99%22%D7%A6",
     "record": "cap-rayatz-passing",
-    "caption": "Yud Shevat: histalkus of the Frierdiker Rebbe",
+    "caption": "Yud Shevat: histalkus of the Frierdiker Rebbe in 770. He is buried in Queens, at what becomes the Ohel",
     "detail": null
    },
    "leader": {
@@ -12469,7 +12469,7 @@
     },
     "source": "https://chabadpedia.co.il/wiki/%D7%94%D7%A8%D7%91%D7%99",
     "record": "cap-rebbe-gimmel-tammuz",
-    "caption": "Gimmel Tammuz: histalkus of the Rebbe",
+    "caption": "Gimmel Tammuz: histalkus of the Rebbe. He is buried at the Ohel, beside the Frierdiker Rebbe",
     "detail": null
    },
    "leader": {
@@ -14301,7 +14301,7 @@
    "rebbe": "per024",
    "date": "1827-11-28",
    "heb": "ט' כסלו תקפ\"ח",
-   "caption": "Tes Kislev: histalkus of the Mitteler Rebbe in Nezhin, on his 54th birthday, on the way back from the Alter Rebbe's ohel",
+   "caption": "Tes Kislev: histalkus of the Mitteler Rebbe in Nezhin, on his 54th birthday, on the way back from the Alter Rebbe's ohel. He is buried in Nezhin",
    "label": null,
    "steps": []
   },
@@ -14372,7 +14372,7 @@
    "rebbe": "per023",
    "date": "1866-03-29",
    "heb": "י\"ג ניסן תרכ\"ו",
-   "caption": "Histalkus of the Tzemach Tzedek in Lubavitch",
+   "caption": "Yud-Gimmel Nissan: histalkus of the Tzemach Tzedek in Lubavitch, where he is buried",
    "label": null,
    "steps": []
   },
@@ -14412,7 +14412,7 @@
    "rebbe": "per022",
    "date": "1882-09-26",
    "heb": "י\"ג תשרי תרמ\"ג",
-   "caption": "Histalkus of the Rebbe Maharash in Lubavitch, at 48",
+   "caption": "Yud-Gimmel Tishrei: histalkus of the Rebbe Maharash in Lubavitch, at 48. He is buried in Lubavitch, near the Tzemach Tzedek",
    "label": null,
    "steps": []
   },
@@ -14493,7 +14493,7 @@
    "rebbe": "per011",
    "date": "1920-03-21",
    "heb": "ב' ניסן תר\"פ",
-   "caption": "Beis Nissan: histalkus of the Rebbe Rashab in Rostov",
+   "caption": "Beis Nissan: histalkus of the Rebbe Rashab in Rostov, where he is buried",
    "label": null,
    "steps": []
   },
@@ -14831,7 +14831,7 @@
    "rebbe": "per001",
    "date": "1950-01-28",
    "heb": "י' שבט תש\"י",
-   "caption": "Yud Shevat: histalkus of the Frierdiker Rebbe",
+   "caption": "Yud Shevat: histalkus of the Frierdiker Rebbe in 770. He is buried in Queens, at what becomes the Ohel",
    "label": null,
    "steps": []
   },
@@ -15094,7 +15094,7 @@
    "rebbe": "per007",
    "date": "1994-06-12",
    "heb": "ג' תמוז תשנ\"ד",
-   "caption": "Gimmel Tammuz: histalkus of the Rebbe",
+   "caption": "Gimmel Tammuz: histalkus of the Rebbe. He is buried at the Ohel, beside the Frierdiker Rebbe",
    "label": null,
    "steps": []
   },

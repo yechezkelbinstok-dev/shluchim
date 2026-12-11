@@ -28972,6 +28972,14 @@
    "captionPid": "per025",
    "caption": "Chof-Daled Teves: histalkus of the Alter Rebbe in Pena, while still fleeing. He is buried in Haditch",
    "captionRole": "died",
+   "placeText": "פייענא → האדיאטש",
+   "to": {
+    "name": "Hadiach (Haditch)",
+    "name_he": "האדיאטש",
+    "lat": 50.37,
+    "lon": 33.99,
+    "coordHow": "alias table (work/history/classify.py)"
+   },
    "type": "death",
    "rebbeim": [
     "the Alter Rebbe",
@@ -34722,7 +34730,7 @@
    "captionSource": "https://chabadpedia.co.il/wiki/%D7%90%D7%93%D7%9E%D7%95%22%D7%A8_%D7%94%D7%90%D7%9E%D7%A6%D7%A2%D7%99",
    "captionQuote": "יצא מליובאוויטש לציון אביו בהאדיטש. במהלך הדרך חזור חלה מאוד ... לקראת עלות השחר סיים את המאמר ... והסתלק בגיל 54",
    "captionPid": "per024",
-   "caption": "Tes Kislev: histalkus of the Mitteler Rebbe in Nezhin, on his 54th birthday, on the way back from the Alter Rebbe's ohel",
+   "caption": "Tes Kislev: histalkus of the Mitteler Rebbe in Nezhin, on his 54th birthday, on the way back from the Alter Rebbe's ohel. He is buried in Nezhin",
    "captionRole": "died",
    "type": "death",
    "rebbeim": [
@@ -37908,7 +37916,7 @@
    "captionSource": "https://chabadpedia.co.il/wiki/%D7%A6%D7%9E%D7%97_%D7%A6%D7%93%D7%A7",
    "captionQuote": "לאחר הסתלקותו התפצלה חסידות חב\"ד, ו-3 מבניו פתחו חצרות שונות ... ממשיך דרכו של הצמח צדק בליובאוויטש היה בנו הצעיר אדמו\"ר המהר\"ש",
    "captionPid": "per023",
-   "caption": "Histalkus of the Tzemach Tzedek in Lubavitch",
+   "caption": "Yud-Gimmel Nissan: histalkus of the Tzemach Tzedek in Lubavitch, where he is buried",
    "captionRole": "died",
    "type": "death",
    "rebbeim": [
@@ -40727,7 +40735,7 @@
    "captionSource": "https://chabadpedia.co.il/wiki/%D7%90%D7%93%D7%9E%D7%95%22%D7%A8_%D7%94%D7%9E%D7%94%D7%A8%22%D7%A9",
    "captionQuote": "ביום י\"ג בתשרי תרמ\"ג ... הסתלק ... בהיותו בן ארבעים ושמונה וחצי",
    "captionPid": "per022",
-   "caption": "Histalkus of the Rebbe Maharash in Lubavitch, at 48",
+   "caption": "Yud-Gimmel Tishrei: histalkus of the Rebbe Maharash in Lubavitch, at 48. He is buried in Lubavitch, near the Tzemach Tzedek",
    "captionRole": "died",
    "type": "death",
    "rebbeim": [
@@ -285268,7 +285276,7 @@
    "captionSource": "https://chabadpedia.co.il/wiki/%D7%90%D7%93%D7%9E%D7%95%22%D7%A8_%D7%94%D7%A8%D7%A9%22%D7%91; veyadata.org: main episode mev01",
    "captionQuote": "איך גיי אין הימעל, די כתבים לאז איך פאר אייך ... לאחר ההסתלקות קיבל את הנשיאות בנו יחידו, אדמו\"ר הריי\"צ",
    "captionPid": "per011",
-   "caption": "Beis Nissan: histalkus of the Rebbe Rashab in Rostov",
+   "caption": "Beis Nissan: histalkus of the Rebbe Rashab in Rostov, where he is buried",
    "captionRole": "died",
    "type": "death",
    "rebbeim": [
@@ -285636,8 +285644,16 @@
    "captionSource": "https://chabadpedia.co.il/wiki/%D7%90%D7%93%D7%9E%D7%95%22%D7%A8_%D7%94%D7%A8%D7%99%D7%99%22%D7%A6",
    "captionQuote": "י' בשבט תש\"י",
    "captionPid": "per001",
-   "caption": "Yud Shevat: histalkus of the Frierdiker Rebbe",
+   "caption": "Yud Shevat: histalkus of the Frierdiker Rebbe in 770. He is buried in Queens, at what becomes the Ohel",
    "captionRole": "died",
+   "placeText": "770 איסטרן פארקוויי → האוהל",
+   "to": {
+    "name": "the Ohel",
+    "name_he": "האוהל",
+    "lat": 40.696,
+    "lon": -73.7375,
+    "coordHow": "alias table (work/history/classify.py)"
+   },
    "type": "death",
    "rebbeim": [
     "the Frierdiker Rebbe"
@@ -286994,8 +287010,16 @@
    "captionSource": "https://chabadpedia.co.il/wiki/%D7%94%D7%A8%D7%91%D7%99",
    "captionQuote": "בג' בתמוז תשנ\"ד",
    "captionPid": "per007",
-   "caption": "Gimmel Tammuz: histalkus of the Rebbe",
+   "caption": "Gimmel Tammuz: histalkus of the Rebbe. He is buried at the Ohel, beside the Frierdiker Rebbe",
    "captionRole": "died",
+   "placeText": "ניו יורק → האוהל",
+   "to": {
+    "name": "the Ohel",
+    "name_he": "האוהל",
+    "lat": 40.696,
+    "lon": -73.7375,
+    "coordHow": "alias table (work/history/classify.py)"
+   },
    "type": "death",
    "show": "caption",
    "tier": 1,
