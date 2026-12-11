@@ -37,7 +37,8 @@ for n in sys.argv[1:]:
             out.append(rings)
         return out
     F['pale'] = []
-    if 1791 <= year <= 1917:
+    # in force from the 1791 decree until August 1915, when the war let Jews live in towns of the interior (abolished formally in 1917)
+    if 1791 <= year and (year, MON.get(m, 1) if m else 1) < (1915, 8):
         ru = unary_union([Polygon(rr[0], rr[1:]).buffer(0) for f in FILM['sets'][s['set']]['f'] if f['n'] == 'Russian Empire' for rr in f['r']])
         pale = unary_union([g for nm, g in PROV.items() if FROM.get(nm, 1791) <= year]).intersection(ru.buffer(0.02))
         F['pale'] = polys(pale.simplify(0.01))
@@ -46,7 +47,7 @@ for n in sys.argv[1:]:
         ru = unary_union([Polygon(rr[0], rr[1:]).buffer(0) for f in FILM['sets'][s['set']]['f'] if f['n'] == 'Russian Empire' for rr in f['r']])
         ah = unary_union([Polygon(rr[0], rr[1:]).buffer(0) for f in FILM['sets'][s['set']]['f'] if f['n'] == 'Austria-Hungary' for rr in f['r']])
         L, at, de, rest, rh, ah_rest = front.zones(ru, ah)
-        F['fills'] = [f for f in F['fills'] if f['n'] not in ('Russian Empire', 'Austria-Hungary')] + [{'n': 'Russian Empire', 'p': polys(rest)}, {'n': 'Austria-Hungary', 'p': polys(ah_rest)},
+        F['fills'] = [f for f in F['fills'] if f['n'] not in ('Russian Empire', 'Austria-Hungary') and not f['n'].startswith('Held')] + [{'n': 'Russian Empire', 'p': polys(rest)}, {'n': 'Austria-Hungary', 'p': polys(ah_rest)},
                      {'n': 'Held by Germany', 'p': polys(de)}, {'n': 'Held by Austria-Hungary', 'p': polys(at)}, {'n': 'Held by Russia', 'p': polys(rh)}]
         def lines_px(g):
             out = []
@@ -57,6 +58,16 @@ for n in sys.argv[1:]:
             return out
         F['front'] = lines_px(L)
         F['zone_lines'] = lines_px(at.boundary.intersection(de.buffer(0.02)))
+        # pre-war borders that now run inside held land (Germany / German-held Russia, and so on) go faint
+        from shapely.geometry import LineString as LS
+        held = unary_union([Polygon(r_[0], r_[1:]).buffer(0) for f in F['fills'] if f['n'].startswith('Held') for r_ in f['p']]).buffer(4)
+        keep, faint = [], []
+        def parts(g, out):
+            for q in getattr(g, 'geoms', [g]):
+                if q.geom_type == 'LineString' and len(q.coords) > 1: out.append([[round(a, 1), round(b, 1)] for a, b in q.coords])
+        for l in F['borders']:
+            ls = LS(l); parts(ls.difference(held), keep); parts(ls.intersection(held), faint)
+        F['borders'], F['borders_faint'] = keep, faint
         print('  held: Germany %.1f, Austria %.1f, Russia-in-Galicia %.2f sq deg; line simple %s' % (de.area, at.area, rh.area, L.is_simple))
     json.dump(F, open(f'out/{n}.json', 'w'), separators=(',', ':'), ensure_ascii=False)
     print(n, year, 'pale', len(F['pale']), 'occupied', len(F['occupied']))

@@ -10,7 +10,7 @@ L = {
  'a2_washington': [(-78.2, 40.9, 'UNITED STATES', 'c')],
  'a3_chicago':    [(-79.6, 45.3, 'CANADA', 'c'), (-84.2, 38.7, 'UNITED STATES', 'c')],
  'p1_arrest':     [(35.0, 58.6, 'RUSSIAN EMPIRE', 'c'), (21.6, 53.6, 'PRUSSIA', 'c'), (27.6, 53.2, 'PALE OF SETTLEMENT', 'pale')],
- 'p2_1915':       [(38.5, 53.2, 'RUSSIAN EMPIRE', 'c'), (31.0, 49.3, 'PALE OF SETTLEMENT', 'pale'), (21.4, 54.35, 'GERMAN EMPIRE', 'c'), (22.6, 49.25, 'AUSTRIA-HUNGARY', 'c')],
+ 'p2_1915':       [(38.5, 53.2, 'RUSSIAN EMPIRE', 'c'), (21.4, 54.35, 'GERMAN EMPIRE', 'c'), (22.6, 49.25, 'AUSTRIA-HUNGARY', 'c')],
 }
 SPECS = {s['name']: s for s in json.load(open('frames.json'))}
 for n in sys.argv[1:]:

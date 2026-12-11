@@ -30,4 +30,8 @@ def zones(ru, ah):
     r = shapefile.Reader('../pale/1897RussianEmpire', encoding='utf-8')
     au = unary_union([shape(s.shape.__geo_interface__).buffer(0) for s in r.shapeRecords() if s.record['NAMEENG'].split()[0] in AUSTRIAN])
     ru_held = ah.difference(west).intersection(box(22.0, 48.6, 27.0, 51.0))
-    return L, occ.intersection(au), occ.difference(au), ru.difference(west), ru_held, ah.difference(ru_held)
+    at, de = occ.intersection(au), occ.difference(au)
+    # slivers left where the 1897 province outlines and the border data disagree: give each to the zone it touches most
+    big = [g for g in getattr(de, 'geoms', [de]) if g.area >= 0.3]; small = [g for g in getattr(de, 'geoms', [de]) if g.area < 0.3]
+    at = unary_union([at] + [g for g in small if g.buffer(0.02).intersection(at).area > 0]); de = unary_union(big + [g for g in small if g.buffer(0.02).intersection(at).area == 0])
+    return L, at, de, ru.difference(west), ru_held, ah.difference(ru_held)

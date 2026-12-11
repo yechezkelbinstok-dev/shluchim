@@ -47,3 +47,7 @@ Order: design.py -> terrain.py -> fix_lakes.py, fix_rivers.py, merge_borders.py,
 - Germany and Austria-Hungary are named in their own countries; the zones have no names (the colour and hatch say it).
 - Where enemy-held land exists, the Pale outline is drawn only on land Russia still holds, so it stops at the front.
 - Pale of Settlement: a clear warm outline (2 px) with a faint band inside, no fill; italic name.
+- The Pale is drawn until August 1915 only: that month the war let Jews live in towns of the interior, so it ended in effect
+  (formally abolished in 1917). The Oct 1915 frame has no Pale.
+- Pre-war borders that now run inside held land (Germany / German-held Russia, Austria / Austrian-held land) are drawn faint.
+- Slivers left where the 1897 province outlines and the border data disagree go to the zone they touch.
