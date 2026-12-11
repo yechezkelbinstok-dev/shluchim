@@ -45,57 +45,38 @@
   "tas-tt",
   "alm-shul",
   "alm-liberow",
-  "mor-meknes-lipsker",
-  "mor-midelt",
   "mor-casablanca-matusof",
   "mor-sidi-rahal",
-  "mor-meknes-stam",
   "mor-agadir-beisrivkah",
   "mor-agadir-mikvah",
-  "mor-sefrou-beisrivkah",
-  "mor-beni-mellal",
   "mor-nb-missour",
   "mor-nb-ksari",
-  "mor-nb-erfoud",
   "mor-nb-settat",
   "mor-nb-oued-zem",
   "mor-nb-taourirt",
   "mor-nb-tadla",
   "mor-nb-tamza",
-  "mor-nb-ksar-es-souk",
   "mor-nb-aslin",
   "mor-nb-agouim",
   "mor-nb-briza",
   "mor-nb-sde-chaim",
   "mor-nb-tahasint",
-  "mor-nb-talmasla",
   "mor-nb-aslim-agdz",
-  "mor-nb-tamnougalt",
-  "mor-nb-lksaba",
-  "mor-nb-rbat-tinzouline",
   "mor-nb-timsla",
   "mor-nb-aklouf",
   "mor-nb-arwaiat-zagora",
   "mor-nb-mhamid",
-  "mor-nb-beni-hayoun",
   "mor-nb-tikirt",
-  "mor-nb-taourirt-ouarzazate",
   "mor-nb-min-dlimibi",
   "mor-nb-boulemane",
-  "mor-nb-sefrou",
   "mor-nb-marrakech",
-  "mor-nb-ait-boudlal",
   "mor-nb-ouled-bouamir",
-  "mor-nb-lahara",
-  "mor-nb-imiguern",
   "mor-nb-tondout",
   "mor-nb-ait-zagar",
-  "mor-nb-targa",
   "mor-nb-ksaat",
   "mor-nb-tilit-dades",
   "mor-nb-ait-ouzzine",
   "mor-nb-ibergouchen",
-  "mor-nb-tinghir",
   "mor-nb-imaounin",
   "mor-nb-igil-lbayan",
   "mor-nb-younin",
@@ -111,7 +92,6 @@
   "mor-nb-tizgin",
   "mor-nb-rissani",
   "mor-nb-sifa",
-  "mor-nb-tinjdad",
   "mor-nb-goulmima",
   "mor-nb-jorf",
   "mor-nb-zerktan",
@@ -126,7 +106,6 @@
   "mor-nb-ait-rba",
   "mor-nb-tizgi",
   "mor-nb-imini",
-  "mor-nb-arimimt-zagora",
   "mor-nb-ouled-yaakoub-skoura",
   "mor-nb-kerrando",
   "mor-nb-martimprey"
@@ -7709,7 +7688,10 @@
    "sources": [
     "https://derher.org/wp-content/uploads/61-Tishrei-5778-05.pdf",
     "https://chabadpedia.co.il/wiki/%D7%99%D7%A9%D7%95%D7%A2%D7%94_%D7%97%D7%93%D7%90%D7%93",
-    "https://chabadpedia.co.il/wiki/%D7%9E%D7%99%D7%9B%D7%90%D7%9C_%D7%9C%D7%99%D7%A4%D7%A1%D7%A7%D7%A8"
+    "https://chabadpedia.co.il/wiki/%D7%9E%D7%99%D7%9B%D7%90%D7%9C_%D7%9C%D7%99%D7%A4%D7%A1%D7%A7%D7%A8",
+    "https://search.archives.jdc.org/multimedia/Documents/NY_AR65-74/NY65-74_CR/NY65-74_CR_026/NY65-74_CR_026_0056.pdf",
+    "https://search.archives.jdc.org/multimedia/Documents/NY_AR65-74/NY65-74_CR/NY65-74_CR_026/NY65-74_CR_026_0053.pdf",
+    "https://search.archives.jdc.org/multimedia/Documents/NY_AR65-74/NY65-74_CR/NY65-74_CR_025/NY65-74_CR_025_0644.pdf"
    ],
    "quote": "Chabadpedia (Yeshua Haddad): 'עבר בשנת תש\"י לעיר מקנס ... ללמוד בישיבת תומכי תמימים שיסד עם הגעתו באותה שנה הרב מיכאל ליפסקר כשליח הרבי למדינה'. The Derher: 'Within a few months of landing in Morocco ... Reb Michoel had managed to establish two schools and multiple afternoon programs.'",
    "via": "our research",
@@ -7718,7 +7700,9 @@
     "119546",
     "119549"
    ],
-   "end": null
+   "end": "1969",
+   "endAfter": "1968-05",
+   "endHow": "5729 (1968-69): Chabadpedia, 'הרב מיכאל ליפסקר פעל במקנס משנת תש\"י ועד תשכ\"ט'. The Joint stopped its grants to the Meknes schools in 1968 (the girls' schools after June, the yeshiva and tefillin project at the end of the year; Loskove, 20 May 1968: 'Rabbi Lipsker in Meknes is kicking up a storm'), and Abramovitch's report of October 1968 says 'The Meknes schools of the Lubavitch were closed at the end of June 1968'."
   },
   {
    "id": "mor-midelt",
@@ -7737,7 +7721,13 @@
    "sources": [
     "https://derher.org/wp-content/uploads/61-Tishrei-5778-05.pdf",
     "https://chabadlibrary.org/books/1200780023",
-    "https://chabadlibrary.org/books/1200780057"
+    "https://chabadlibrary.org/books/1200780057",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0344.pdf",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0318.pdf",
+    "https://search.archives.jdc.org/multimedia/Documents/NY_AR65-74/NY65-74_CR/NY65-74_CR_025/NY65-74_CR_025_0720.pdf",
+    "https://search.archives.jdc.org/multimedia/Documents/NY_AR65-74/NY65-74_CR/NY65-74_CR_025/NY65-74_CR_025_0633.pdf",
+    "https://search.archives.jdc.org/multimedia/Documents/NY_AR65-74/NY65-74_CR/NY65-74_CR_025/NY65-74_CR_025_0613.pdf"
    ],
    "quote": "Lipsker (the Derher): 'we discussed locations, teachers, and financial sources ... it was agreed that they would pay 50% and we would provide the other 50% ... The next day, they began signing up students, and they also decided to make an evening yeshiva for the older youth.' The Rebbe, 11 Kislev 5711 (Igros Kodesh vol. 4, letter 821): 'זה עתה נתקבלו רשימות התלמיד' דמעקנעס ומידלת' (the student lists of Meknes and Midelt have just arrived). Earlier, 5 Cheshvan 5711 (Oct 1950), to Binyamin Abu of Midelt: 'בנועם נודעתי על ידי ... מיכאל שי' ליפסקר מעבודתם המסורה ... ובהחזקת הת\"ת דק\"ק מידלת בפרט' (thanks for supporting Midelt's Talmud Torah).",
    "via": "our research",
@@ -7746,8 +7736,10 @@
     "117865"
    ],
    "fromNote": "in his first months (he came in 5710); the students were listed by Kislev 5711 (Dec 1950)",
-   "end": null,
-   "ourNote": "Rabbi Matusof's notebook has Midelt from its first list (May-Nov 1951; no. 58 of the 69); Rabbi Saadia Liberow served there before Sefrou (1954), then local directors ran it; teachers still listed in 1962-63: 'מידלת - ר' יעקב עטיא', 'מידלת - יודא טורזמן' (תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), pp. 69, 410)."
+   "end": "1969",
+   "ourNote": "Rabbi Matusof's notebook has Midelt from its first list (May-Nov 1951; no. 58 of the 69); Rabbi Saadia Liberow served there before Sefrou (1954), then local directors ran it; teachers still listed in 1962-63: 'מידלת - ר' יעקב עטיא', 'מידלת - יודא טורזמן' (תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), pp. 69, 410).",
+   "endAfter": "1965-03",
+   "endHow": "closed by October 1969, named among the closed small-town schools: Abramovitch's report on his visit of 7-17 Oct 1969: 'The Lubavitch schools in the small towns like Erfoud, Midelt, Kasr-es-Souk were closed because the number of pupils was small and moreover, no teachers could be found to go to these towns. The Lubavitch program is confined to Casablanca'. Before that: 'Midelt' 170 pupils on 31 Dec 1961, 195 on 31 May 1962, 155 on 24 Oct 1962, 155 on 31 Dec 1962, 98 on 1 May 1963; 'TALMUD TORAH MIDELT' in the 1964 budget; Feb-Mar 1965, 'very small children in provincial communities like Midelt, Erfoud, Risani'; in March 1969 the Joint proposed closing 'the Lubavitch schools in the small communities' (Beni Mellal and 'a dozen other schools in similar communities' were still open)."
   },
   {
    "id": "mor-casablanca-matusof",
@@ -7779,7 +7771,7 @@
   {
    "id": "mor-sidi-rahal",
    "kind": "institution",
-   "title": "Lubavitch school in the village of Sidi Rahal, one of the network's village schools that a Joint official called 'a complete waste'; closed (when is not known)",
+   "title": "Lubavitch school in the village of Sidi Rahal, one of the network's village schools that a Joint official called 'a complete waste'; closed by the end of 1961",
    "place": {
     "name": "Sidi Rahal",
     "lat": 31.6497,
@@ -7788,7 +7780,8 @@
    "from": "1951",
    "sources": [
     "https://derher.org/wp-content/uploads/61-Tishrei-5778-05.pdf",
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf"
    ],
    "quote": "The Derher: 'Why must you spread yourselves throughout the entire Morocco, to more than fifty places? ... The way you're operating in the village of Sidi Rahcal is a complete waste.' The Joint was loathe to sponsor schools where the students sat on the ground in cloaks'.",
    "via": "our research",
@@ -7797,7 +7790,11 @@
     "117865"
    ],
    "fromNote": "in Rabbi Matusof's notebook from its first list, Iyar 5711 to Cheshvan 5712 (May-Nov 1951), as 'זאוויא סידי ראחאל'; no. 5 of the list of 69 (Av 5712 to Jan 1953)",
-   "end": null
+   "end": "1961-12",
+   "endAfter": "1953-01",
+   "endHow": "by the end of 1961: not among the 26 small towns and villages (nor the main towns) on the Joint's table of Lubavitch schools of 31 Dec 1961, so it closed between its last notebook list and the end of 1961; the Joint's 1958-61 budgets give the villages as one sum ('Villages', 'Small villages'), so they do not name it. Revisit: the Joint's 1955-57 files (MO.88-91) may narrow it.",
+   "endIsPlaceholder": true,
+   "revisit": "End: a window, not a date (see endHow)."
   },
   {
    "id": "mor-meknes-stam",
@@ -7814,7 +7811,11 @@
    },
    "from": "1955",
    "sources": [
-    "https://chabadpedia.co.il/wiki/%D7%91%D7%99%D7%AA_%D7%9E%D7%93%D7%A8%D7%A9_%D7%97%D7%91%22%D7%93_%D7%9C%D7%A2%D7%A0%D7%99%D7%A0%D7%99_%D7%A1%D7%AA%22%D7%9D_-_%D7%9E%D7%A8%D7%95%D7%A7%D7%95"
+    "https://chabadpedia.co.il/wiki/%D7%91%D7%99%D7%AA_%D7%9E%D7%93%D7%A8%D7%A9_%D7%97%D7%91%22%D7%93_%D7%9C%D7%A2%D7%A0%D7%99%D7%A0%D7%99_%D7%A1%D7%AA%22%D7%9D_-_%D7%9E%D7%A8%D7%95%D7%A7%D7%95",
+    "https://search.archives.jdc.org/multimedia/Documents/NY_AR65-74/NY65-74_CR/NY65-74_CR_026/NY65-74_CR_026_0056.pdf",
+    "https://search.archives.jdc.org/multimedia/Documents/NY_AR65-74/NY65-74_CR/NY65-74_CR_026/NY65-74_CR_026_0053.pdf",
+    "https://search.archives.jdc.org/multimedia/Documents/NY_AR65-74/NY65-74_CR/NY65-74_CR_025/NY65-74_CR_025_0644.pdf",
+    "https://search.archives.jdc.org/multimedia/Documents/NY_AR65-74/NY65-74_CR/NY65-74_CR_025/NY65-74_CR_025_0595.pdf"
    ],
    "quote": "Chabadpedia: 'בשנת תשט\"ו ייסד הרב בנימין אליהו גורודצקי במקנס שבמרוקו את בית מדרש חב\"ד - המרכזי לעניני סת\"ם - מרוקו, בראשו העמיד את הרב לייב לוין'.",
    "via": "our research",
@@ -7824,7 +7825,9 @@
     "119533"
    ],
    "fromNote": "5715 (1954-55)",
-   "end": null
+   "end": "1968-12",
+   "endAfter": "1968-05",
+   "endHow": "the end of 1968 in Meknes: the Joint's 'one time final grant to the Yeshiva and the Tefillin project which will enable them to carry on until the end of the calendar year' (Loskove, 20 May 1968); Abramovitch, October 1968: 'The Meknes schools of the Lubavitch were closed at the end of June 1968'. The tefillin work went on: in 1972 'The Lubavitch continue with their Tefilin project. This is the only source for reliably kosher Tefilin in Morocco' (report sent 3 Mar 1972)."
   },
   {
    "id": "mor-agadir-yeshiva",
@@ -7953,7 +7956,11 @@
    },
    "from": "1951-12",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 7, pp. 71-72"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 7, pp. 71-72",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0344.pdf",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0329.pdf",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0318.pdf"
    ],
    "quote": "The book: 'לאחר עבודה של שלושה חודשים הוקם בית ספר \"בית רבקה\" בצפרו, והוא היה המוסד החב\"די הראשון לבנות במרוקו. עם פתיחתו בשלהי כסלו ת[שי\"ב]'; its teachers are still listed in 1962-63 (p. 410).",
    "via": "our research",
@@ -7962,7 +7969,9 @@
     "117865"
    ],
    "fromNote": "the end of Kislev 5712",
-   "end": null
+   "end": "1963-12",
+   "endAfter": "1963-05",
+   "endHow": "closed between May and December 1963: 'Sefrou Beth Rivka' had 100 pupils on 31 Dec 1961, 86 on 31 May 1962, 90 on 24 Oct 1962, 73 on 31 Dec 1962 and 71 on 1 May 1963, with its own lines in the 1963 budget; Gorodetzki's 1964 budget of 8 Dec 1963 and the budget approved on 7 Apr 1964 keep only the Sefrou yeshiva"
   },
   {
    "id": "mor-sefrou-liberow",
@@ -8117,15 +8126,22 @@
   {
    "id": "mor-beni-mellal",
    "kind": "institution",
-   "title": "Lubavitch school in Beni Mellal: four teachers on the network's partial list of 1962-63; when it opened and closed is not known",
+   "title": "Lubavitch school in Beni Mellal (a yeshiva and a Beis Rivkah): four teachers on the network's partial list of 1962-63; closed in 1969",
    "place": {
     "name": "Beni Mellal",
     "lat": 32.3373,
     "lon": -6.3498
    },
-   "from": "1962",
+   "from": "1960",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 67, p. 410"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 67, p. 410",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0344.pdf",
+    "https://search.archives.jdc.org/multimedia/Documents/NY_AR65-74/NY65-74_CR/NY65-74_CR_025/NY65-74_CR_025_0633.pdf",
+    "https://search.archives.jdc.org/multimedia/Documents/NY_AR65-74/NY65-74_CR/NY65-74_CR_025/NY65-74_CR_025_0613.pdf",
+    "https://search.archives.jdc.org/multimedia/Documents/NY_AR65-74/NY65-74_CR/NY65-74_CR_025/NY65-74_CR_025_0600.pdf",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0460.pdf",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0432.pdf"
    ],
    "quote": "The book, 'ערי מרוקו - מורים', 'רשימה חלקית מהשנים 1962-1963': 'בני מעלאל - יודא הרוש', 'בני מעלאל - עמרם וואענונו', 'בני מעלאל - דוד ישראל', 'בני מעלאל - יעקב אוחיון'.",
    "via": "our research",
@@ -8133,14 +8149,15 @@
    "listings": [
     "117865"
    ],
-   "fromIsPlaceholder": true,
-   "fromNote": "placeholder: the 1962-63 teachers list; it may be older",
-   "end": null
+   "fromNote": "new in 1960: Kirsch (JDC Casablanca), 3 Jan 1961, on Rabbi Gorodetzki's letter of 11 Dec 1960: 'proposal for one-time grants covering installation equipment for the new institutions in Marrakech and Beni-Mellal', which he had already equipped ('a fait accompli'); the 1961 budget has a 'BENI MELLAL Yeshivah'",
+   "end": "1969",
+   "endAfter": "1969-03",
+   "endHow": "closed in 1969, between March and October: Abramovitch visited it in March 1969 ('the small, so-called Yeshiva in Beni-Mellal of 17 boys and Bet-Rivka of 20 girls ... We are closing this school with a heavy heart because funds must be saved'); Abramovitch's report on his visit of 7-17 Oct 1969: 'The Lubavitch schools in the small towns like Erfoud, Midelt, Kasr-es-Souk were closed because the number of pupils was small and moreover, no teachers could be found to go to these towns. The Lubavitch program is confined to Casablanca'; in Nov 1970 he wrote 'A Lubavitch school was closed there two years ago'. Earlier: 150 pupils on 31 Dec 1961, 130 in 1962, 140 on 31 Dec 1962, 85 on 1 May 1963."
   },
   {
    "id": "mor-nb-missour",
    "kind": "institution",
-   "title": "Oholei Yosef Yitzchak Lubavitch school in Missour, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in Missour, one of the network's towns and villages (closed; when, from the Joint's files, is in endHow)",
    "who": [],
    "sentBy": "",
    "place": {
@@ -8150,9 +8167,14 @@
     "lon": -3.987
    },
    "from": "1951",
-   "end": null,
+   "end": "1969-10",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0344.pdf",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0318.pdf",
+    "https://search.archives.jdc.org/multimedia/Documents/NY_AR65-74/NY65-74_CR/NY65-74_CR_025/NY65-74_CR_025_0720.pdf",
+    "https://search.archives.jdc.org/multimedia/Documents/NY_AR65-74/NY65-74_CR/NY65-74_CR_025/NY65-74_CR_025_0613.pdf"
    ],
    "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
    "via": "our research",
@@ -8160,12 +8182,16 @@
    "listings": [
     "117865"
    ],
-   "fromNote": "in the notebook's first list, Iyar 5711 to Cheshvan 5712 (May-Nov 1951), p. 372; no. 60 of the list of 69"
+   "fromNote": "in the notebook's first list, Iyar 5711 to Cheshvan 5712 (May-Nov 1951), p. 372; no. 60 of the list of 69",
+   "endAfter": "1964-04",
+   "endHow": "closed between April 1964 and October 1969: 'Missour': 60 pupils on 31 Dec 1961, 60 on 31 May 1962, 60 on 24 Oct 1962 (the Joint's table of Lubavitch pupils by town (31 Dec 1961, 31 May 1962, 24 Oct 1962)); 'Missour': 60 on 31 Dec 1962, 50 on 1 May 1963 (the Joint's table of 31 Dec 1962 and 1 May 1963); 'MISSOUR' is still a line of the 1964 budget (7 Apr 1964); in March 1969 the Joint proposed closing 'the Lubavitch schools in the small communities' (Beni Mellal and 'a dozen other schools in similar communities' were still open); Abramovitch's report on his visit of 7-17 Oct 1969: 'The Lubavitch schools in the small towns like Erfoud, Midelt, Kasr-es-Souk were closed because the number of pupils was small and moreover, no teachers could be found to go to these towns. The Lubavitch program is confined to Casablanca'. Revisit: no document found yet that names its own closing.",
+   "endIsPlaceholder": true,
+   "revisit": "End: a window, not a date (see endHow)."
   },
   {
    "id": "mor-nb-ksari",
    "kind": "institution",
-   "title": "Oholei Yosef Yitzchak Lubavitch school in קסארי, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in קסארי, one of the network's towns and villages (closed; when, from the Joint's files, is in endHow)",
    "who": [],
    "sentBy": "",
    "place": {
@@ -8173,9 +8199,10 @@
     "name_he": "קסארי"
    },
    "from": "1951",
-   "end": null,
+   "end": "1961-12",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf"
    ],
    "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
    "via": "our research",
@@ -8183,12 +8210,16 @@
    "listings": [
     "117865"
    ],
-   "fromNote": "in the notebook's first list, Iyar 5711 to Cheshvan 5712 (May-Nov 1951), p. 372; no. 61 of the list of 69"
+   "fromNote": "in the notebook's first list, Iyar 5711 to Cheshvan 5712 (May-Nov 1951), p. 372; no. 61 of the list of 69",
+   "endAfter": "1953-01",
+   "endHow": "by the end of 1961: not among the 26 small towns and villages (nor the main towns) on the Joint's table of Lubavitch schools of 31 Dec 1961, so it closed between its last notebook list and the end of 1961; the Joint's 1958-61 budgets give the villages as one sum ('Villages', 'Small villages'), so they do not name it. Revisit: the Joint's 1955-57 files (MO.88-91) may narrow it.",
+   "endIsPlaceholder": true,
+   "revisit": "End: a window, not a date (see endHow)."
   },
   {
    "id": "mor-nb-erfoud",
    "kind": "institution",
-   "title": "Oholei Yosef Yitzchak Lubavitch school in Erfoud, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in Erfoud, one of the network's towns and villages (closed; when, from the Joint's files, is in endHow)",
    "who": [],
    "sentBy": "",
    "place": {
@@ -8198,9 +8229,15 @@
     "lon": -4.233
    },
    "from": "1951",
-   "end": null,
+   "end": "1969",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0344.pdf",
+    "https://search.archives.jdc.org/multimedia/Documents/NY_AR65-74/NY65-74_CR/NY65-74_CR_025/NY65-74_CR_025_0720.pdf",
+    "https://search.archives.jdc.org/multimedia/Documents/NY_AR65-74/NY65-74_CR/NY65-74_CR_025/NY65-74_CR_025_0677.pdf",
+    "https://search.archives.jdc.org/multimedia/Documents/NY_AR65-74/NY65-74_CR/NY65-74_CR_025/NY65-74_CR_025_0633.pdf",
+    "https://search.archives.jdc.org/multimedia/Documents/NY_AR65-74/NY65-74_CR/NY65-74_CR_025/NY65-74_CR_025_0613.pdf"
    ],
    "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
    "via": "our research",
@@ -8209,12 +8246,14 @@
     "117865"
    ],
    "fromNote": "in the notebook's first list, Iyar 5711 to Cheshvan 5712 (May-Nov 1951), p. 372; no. 55 of the list of 69",
-   "ourNote": "Rabbi Makhlouf Crispin came to run Erfoud's Talmud Torah in Sivan 5713 and later headed the network in the Tafilalt; in Kislev 5715 it had 202 boys and 121 girls (the book, pp. 79-80); teachers still listed in 1962-63 (p. 410)."
+   "ourNote": "Rabbi Makhlouf Crispin came to run Erfoud's Talmud Torah in Sivan 5713 and later headed the network in the Tafilalt; in Kislev 5715 it had 202 boys and 121 girls (the book, pp. 79-80); teachers still listed in 1962-63 (p. 410).",
+   "endAfter": "1965-03",
+   "endHow": "closed by October 1969, named among the closed small-town schools: Abramovitch's report on his visit of 7-17 Oct 1969: 'The Lubavitch schools in the small towns like Erfoud, Midelt, Kasr-es-Souk were closed because the number of pupils was small and moreover, no teachers could be found to go to these towns. The Lubavitch program is confined to Casablanca'. Before that: 'Erfoud': 370 pupils on 31 Dec 1961, 240 on 31 May 1962, 180 on 24 Oct 1962 (the Joint's table of Lubavitch pupils by town (31 Dec 1961, 31 May 1962, 24 Oct 1962)); 'Erfoud': 180 on 31 Dec 1962, 133 on 1 May 1963 (the Joint's table of 31 Dec 1962 and 1 May 1963); Feb-Mar 1965, 'very small children in provincial communities like Midelt, Erfoud, Risani'; Oct 1967, 'Another 300 - 400 children are in small distant villages in the Tefilalet'; in March 1969 the Joint proposed closing 'the Lubavitch schools in the small communities' (Beni Mellal and 'a dozen other schools in similar communities' were still open)."
   },
   {
    "id": "mor-nb-settat",
    "kind": "institution",
-   "title": "Oholei Yosef Yitzchak Lubavitch school in Settat, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in Settat, one of the network's towns and villages (closed; when, from the Joint's files, is in endHow)",
    "who": [],
    "sentBy": "",
    "place": {
@@ -8224,9 +8263,14 @@
     "lon": -7.616
    },
    "from": "1951",
-   "end": null,
+   "end": "1969-10",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0344.pdf",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0318.pdf",
+    "https://search.archives.jdc.org/multimedia/Documents/NY_AR65-74/NY65-74_CR/NY65-74_CR_025/NY65-74_CR_025_0720.pdf",
+    "https://search.archives.jdc.org/multimedia/Documents/NY_AR65-74/NY65-74_CR/NY65-74_CR_025/NY65-74_CR_025_0613.pdf"
    ],
    "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
    "via": "our research",
@@ -8234,12 +8278,16 @@
    "listings": [
     "117865"
    ],
-   "fromNote": "in the notebook's first list, Iyar 5711 to Cheshvan 5712 (May-Nov 1951), p. 372; no. 1 of the list of 69"
+   "fromNote": "in the notebook's first list, Iyar 5711 to Cheshvan 5712 (May-Nov 1951), p. 372; no. 1 of the list of 69",
+   "endAfter": "1963-05",
+   "endHow": "closed between May 1963 and October 1969: 'Settat': 75 pupils on 31 Dec 1961, 50 on 31 May 1962, 50 on 24 Oct 1962 (the Joint's table of Lubavitch pupils by town (31 Dec 1961, 31 May 1962, 24 Oct 1962)); 'Settat': 50 on 31 Dec 1962, 50 on 1 May 1963 (the Joint's table of 31 Dec 1962 and 1 May 1963); in March 1969 the Joint proposed closing 'the Lubavitch schools in the small communities' (Beni Mellal and 'a dozen other schools in similar communities' were still open); Abramovitch's report on his visit of 7-17 Oct 1969: 'The Lubavitch schools in the small towns like Erfoud, Midelt, Kasr-es-Souk were closed because the number of pupils was small and moreover, no teachers could be found to go to these towns. The Lubavitch program is confined to Casablanca'. Revisit: no document found yet that names its own closing.",
+   "endIsPlaceholder": true,
+   "revisit": "End: a window, not a date (see endHow)."
   },
   {
    "id": "mor-nb-oued-zem",
    "kind": "institution",
-   "title": "Oholei Yosef Yitzchak Lubavitch school in Oued Zem, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in Oued Zem, one of the network's towns and villages (closed; when, from the Joint's files, is in endHow)",
    "who": [],
    "sentBy": "",
    "place": {
@@ -8249,9 +8297,10 @@
     "lon": -6.574
    },
    "from": "1951",
-   "end": null,
+   "end": "1961-12",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf"
    ],
    "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
    "via": "our research",
@@ -8259,12 +8308,16 @@
    "listings": [
     "117865"
    ],
-   "fromNote": "in the notebook's first list, Iyar 5711 to Cheshvan 5712 (May-Nov 1951), p. 372; no. 2 of the list of 69"
+   "fromNote": "in the notebook's first list, Iyar 5711 to Cheshvan 5712 (May-Nov 1951), p. 372; no. 2 of the list of 69",
+   "endAfter": "1953-01",
+   "endHow": "by the end of 1961: not among the 26 small towns and villages (nor the main towns) on the Joint's table of Lubavitch schools of 31 Dec 1961, so it closed between its last notebook list and the end of 1961; the Joint's 1958-61 budgets give the villages as one sum ('Villages', 'Small villages'), so they do not name it. Revisit: the Joint's 1955-57 files (MO.88-91) may narrow it.",
+   "endIsPlaceholder": true,
+   "revisit": "End: a window, not a date (see endHow)."
   },
   {
    "id": "mor-nb-taourirt",
    "kind": "institution",
-   "title": "Oholei Yosef Yitzchak Lubavitch school in Taourirt, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in Taourirt, one of the network's towns and villages (closed; when, from the Joint's files, is in endHow)",
    "who": [],
    "sentBy": "",
    "place": {
@@ -8272,9 +8325,10 @@
     "name_he": "תאורירת"
    },
    "from": "1951",
-   "end": null,
+   "end": "1961-12",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf"
    ],
    "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
    "via": "our research",
@@ -8282,12 +8336,16 @@
    "listings": [
     "117865"
    ],
-   "fromNote": "in the notebook's first list, Iyar 5711 to Cheshvan 5712 (May-Nov 1951), p. 372; no. 67 of the list of 69"
+   "fromNote": "in the notebook's first list, Iyar 5711 to Cheshvan 5712 (May-Nov 1951), p. 372; no. 67 of the list of 69",
+   "endAfter": "1953-01",
+   "endHow": "by the end of 1961: not among the 26 small towns and villages (nor the main towns) on the Joint's table of Lubavitch schools of 31 Dec 1961, so it closed between its last notebook list and the end of 1961; the Joint's 1958-61 budgets give the villages as one sum ('Villages', 'Small villages'), so they do not name it. Revisit: the Joint's 1955-57 files (MO.88-91) may narrow it.",
+   "endIsPlaceholder": true,
+   "revisit": "End: a window, not a date (see endHow)."
   },
   {
    "id": "mor-nb-tadla",
    "kind": "institution",
-   "title": "Oholei Yosef Yitzchak Lubavitch school in Tadla (Kasba Tadla), one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in Tadla (Kasba Tadla), one of the network's towns and villages (closed; when, from the Joint's files, is in endHow)",
    "who": [],
    "sentBy": "",
    "place": {
@@ -8297,9 +8355,10 @@
     "lon": -6.265
    },
    "from": "1951",
-   "end": null,
+   "end": "1961-12",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf"
    ],
    "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
    "via": "our research",
@@ -8307,12 +8366,16 @@
    "listings": [
     "117865"
    ],
-   "fromNote": "in the notebook's first list, Iyar 5711 to Cheshvan 5712 (May-Nov 1951), p. 372; no. 3 of the list of 69"
+   "fromNote": "in the notebook's first list, Iyar 5711 to Cheshvan 5712 (May-Nov 1951), p. 372; no. 3 of the list of 69",
+   "endAfter": "1953-01",
+   "endHow": "by the end of 1961: not among the 26 small towns and villages (nor the main towns) on the Joint's table of Lubavitch schools of 31 Dec 1961, so it closed between its last notebook list and the end of 1961; the Joint's 1958-61 budgets give the villages as one sum ('Villages', 'Small villages'), so they do not name it. Revisit: the Joint's 1955-57 files (MO.88-91) may narrow it.",
+   "endIsPlaceholder": true,
+   "revisit": "End: a window, not a date (see endHow)."
   },
   {
    "id": "mor-nb-tamza",
    "kind": "institution",
-   "title": "Oholei Yosef Yitzchak Lubavitch school in תמזא, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in תמזא, one of the network's towns and villages (closed; when, from the Joint's files, is in endHow)",
    "who": [],
    "sentBy": "",
    "place": {
@@ -8320,9 +8383,10 @@
     "name_he": "תמזא"
    },
    "from": "1951",
-   "end": null,
+   "end": "1961-12",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf"
    ],
    "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
    "via": "our research",
@@ -8330,12 +8394,16 @@
    "listings": [
     "117865"
    ],
-   "fromNote": "in the notebook's first list, Iyar 5711 to Cheshvan 5712 (May-Nov 1951), p. 372; not in the list of 69 (Av 5712 to Jan 1953)"
+   "fromNote": "in the notebook's first list, Iyar 5711 to Cheshvan 5712 (May-Nov 1951), p. 372; not in the list of 69 (Av 5712 to Jan 1953)",
+   "endAfter": "1951-11",
+   "endHow": "by the end of 1961: not among the 26 small towns and villages (nor the main towns) on the Joint's table of Lubavitch schools of 31 Dec 1961, so it closed between its last notebook list and the end of 1961; the Joint's 1958-61 budgets give the villages as one sum ('Villages', 'Small villages'), so they do not name it. Revisit: the Joint's 1955-57 files (MO.88-91) may narrow it.",
+   "endIsPlaceholder": true,
+   "revisit": "End: a window, not a date (see endHow)."
   },
   {
    "id": "mor-nb-ksar-es-souk",
    "kind": "institution",
-   "title": "Oholei Yosef Yitzchak Lubavitch school in Ksar es-Souk (today Errachidia), one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in Ksar es-Souk (today Errachidia), one of the network's towns and villages (closed; when, from the Joint's files, is in endHow)",
    "who": [],
    "sentBy": "",
    "place": {
@@ -8345,9 +8413,15 @@
     "lon": -4.424
    },
    "from": "1951",
-   "end": null,
+   "end": "1969",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0344.pdf",
+    "https://search.archives.jdc.org/multimedia/Documents/NY_AR65-74/NY65-74_CR/NY65-74_CR_025/NY65-74_CR_025_0720.pdf",
+    "https://search.archives.jdc.org/multimedia/Documents/NY_AR65-74/NY65-74_CR/NY65-74_CR_025/NY65-74_CR_025_0677.pdf",
+    "https://search.archives.jdc.org/multimedia/Documents/NY_AR65-74/NY65-74_CR/NY65-74_CR_025/NY65-74_CR_025_0633.pdf",
+    "https://search.archives.jdc.org/multimedia/Documents/NY_AR65-74/NY65-74_CR/NY65-74_CR_025/NY65-74_CR_025_0613.pdf"
    ],
    "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
    "via": "our research",
@@ -8356,12 +8430,14 @@
     "117865"
    ],
    "fromNote": "in the notebook's first list, Iyar 5711 to Cheshvan 5712 (May-Nov 1951), p. 372; no. 56 of the list of 69",
-   "ourNote": "Rabbi Makhlouf Crispin, Erfoud's director from Sivan 5713, also ran small schools in the villages around it: 'מידלת, תינזדאד, ריס, קצר סוק, זורף וריסאני' (the book, p. 86)."
+   "ourNote": "Rabbi Makhlouf Crispin, Erfoud's director from Sivan 5713, also ran small schools in the villages around it: 'מידלת, תינזדאד, ריס, קצר סוק, זורף וריסאני' (the book, p. 86).",
+   "endAfter": "1963-05",
+   "endHow": "closed by October 1969, named among the closed small-town schools: Abramovitch's report on his visit of 7-17 Oct 1969: 'The Lubavitch schools in the small towns like Erfoud, Midelt, Kasr-es-Souk were closed because the number of pupils was small and moreover, no teachers could be found to go to these towns. The Lubavitch program is confined to Casablanca'. Before that: 'Ksar-es-Souk': 140 pupils on 31 Dec 1961, 145 on 31 May 1962, 145 on 24 Oct 1962 (the Joint's table of Lubavitch pupils by town (31 Dec 1961, 31 May 1962, 24 Oct 1962)); 'Ksar es Souk': 181 on 31 Dec 1962, 180 on 1 May 1963 (the Joint's table of 31 Dec 1962 and 1 May 1963); Oct 1967, 'Another 300 - 400 children are in small distant villages in the Tefilalet'; in March 1969 the Joint proposed closing 'the Lubavitch schools in the small communities' (Beni Mellal and 'a dozen other schools in similar communities' were still open)."
   },
   {
    "id": "mor-nb-aslin",
    "kind": "institution",
-   "title": "Oholei Yosef Yitzchak Lubavitch school in אסלין, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in אסלין, one of the network's towns and villages (closed; when, from the Joint's files, is in endHow)",
    "who": [],
    "sentBy": "",
    "place": {
@@ -8369,9 +8445,10 @@
     "name_he": "אסלין"
    },
    "from": "1951",
-   "end": null,
+   "end": "1961-12",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf"
    ],
    "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
    "via": "our research",
@@ -8379,12 +8456,16 @@
    "listings": [
     "117865"
    ],
-   "fromNote": "in the notebook's first list, Iyar 5711 to Cheshvan 5712 (May-Nov 1951), p. 372; no. 18 of the list of 69"
+   "fromNote": "in the notebook's first list, Iyar 5711 to Cheshvan 5712 (May-Nov 1951), p. 372; no. 18 of the list of 69",
+   "endAfter": "1953-01",
+   "endHow": "by the end of 1961: not among the 26 small towns and villages (nor the main towns) on the Joint's table of Lubavitch schools of 31 Dec 1961, so it closed between its last notebook list and the end of 1961; the Joint's 1958-61 budgets give the villages as one sum ('Villages', 'Small villages'), so they do not name it. Revisit: the Joint's 1955-57 files (MO.88-91) may narrow it.",
+   "endIsPlaceholder": true,
+   "revisit": "End: a window, not a date (see endHow)."
   },
   {
    "id": "mor-nb-agouim",
    "kind": "institution",
-   "title": "Oholei Yosef Yitzchak Lubavitch school in Agouim, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in Agouim, one of the network's towns and villages (closed; when, from the Joint's files, is in endHow)",
    "who": [],
    "sentBy": "",
    "place": {
@@ -8392,9 +8473,10 @@
     "name_he": "אגויים"
    },
    "from": "1951",
-   "end": null,
+   "end": "1961-12",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf"
    ],
    "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
    "via": "our research",
@@ -8402,12 +8484,16 @@
    "listings": [
     "117865"
    ],
-   "fromNote": "in the notebook's first list, Iyar 5711 to Cheshvan 5712 (May-Nov 1951), p. 372; no. 17 of the list of 69"
+   "fromNote": "in the notebook's first list, Iyar 5711 to Cheshvan 5712 (May-Nov 1951), p. 372; no. 17 of the list of 69",
+   "endAfter": "1953-01",
+   "endHow": "by the end of 1961: not among the 26 small towns and villages (nor the main towns) on the Joint's table of Lubavitch schools of 31 Dec 1961, so it closed between its last notebook list and the end of 1961; the Joint's 1958-61 budgets give the villages as one sum ('Villages', 'Small villages'), so they do not name it. Revisit: the Joint's 1955-57 files (MO.88-91) may narrow it.",
+   "endIsPlaceholder": true,
+   "revisit": "End: a window, not a date (see endHow)."
   },
   {
    "id": "mor-nb-briza",
    "kind": "institution",
-   "title": "Oholei Yosef Yitzchak Lubavitch school in בריזה, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in בריזה, one of the network's towns and villages (closed; when, from the Joint's files, is in endHow)",
    "who": [],
    "sentBy": "",
    "place": {
@@ -8415,9 +8501,10 @@
     "name_he": "בריזה"
    },
    "from": "1951",
-   "end": null,
+   "end": "1961-12",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf"
    ],
    "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
    "via": "our research",
@@ -8425,12 +8512,16 @@
    "listings": [
     "117865"
    ],
-   "fromNote": "in the notebook's first list, Iyar 5711 to Cheshvan 5712 (May-Nov 1951), p. 372; no. 7 of the list of 69"
+   "fromNote": "in the notebook's first list, Iyar 5711 to Cheshvan 5712 (May-Nov 1951), p. 372; no. 7 of the list of 69",
+   "endAfter": "1953-01",
+   "endHow": "by the end of 1961: not among the 26 small towns and villages (nor the main towns) on the Joint's table of Lubavitch schools of 31 Dec 1961, so it closed between its last notebook list and the end of 1961; the Joint's 1958-61 budgets give the villages as one sum ('Villages', 'Small villages'), so they do not name it. Revisit: the Joint's 1955-57 files (MO.88-91) may narrow it.",
+   "endIsPlaceholder": true,
+   "revisit": "End: a window, not a date (see endHow)."
   },
   {
    "id": "mor-nb-sde-chaim",
    "kind": "institution",
-   "title": "Oholei Yosef Yitzchak Lubavitch school in שדה חיים, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in שדה חיים, one of the network's towns and villages (closed; when, from the Joint's files, is in endHow)",
    "who": [],
    "sentBy": "",
    "place": {
@@ -8438,9 +8529,10 @@
     "name_he": "שדה חיים"
    },
    "from": "1951",
-   "end": null,
+   "end": "1961-12",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf"
    ],
    "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
    "via": "our research",
@@ -8448,12 +8540,16 @@
    "listings": [
     "117865"
    ],
-   "fromNote": "in the notebook's first list, Iyar 5711 to Cheshvan 5712 (May-Nov 1951), p. 372; not in the list of 69 (Av 5712 to Jan 1953)"
+   "fromNote": "in the notebook's first list, Iyar 5711 to Cheshvan 5712 (May-Nov 1951), p. 372; not in the list of 69 (Av 5712 to Jan 1953)",
+   "endAfter": "1951-11",
+   "endHow": "by the end of 1961: not among the 26 small towns and villages (nor the main towns) on the Joint's table of Lubavitch schools of 31 Dec 1961, so it closed between its last notebook list and the end of 1961; the Joint's 1958-61 budgets give the villages as one sum ('Villages', 'Small villages'), so they do not name it. Revisit: the Joint's 1955-57 files (MO.88-91) may narrow it.",
+   "endIsPlaceholder": true,
+   "revisit": "End: a window, not a date (see endHow)."
   },
   {
    "id": "mor-nb-tahasint",
    "kind": "institution",
-   "title": "Oholei Yosef Yitzchak Lubavitch school in תאחאסינת אורזאזאת (Ouarzazate), one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in תאחאסינת אורזאזאת (Ouarzazate), one of the network's towns and villages (closed; when, from the Joint's files, is in endHow)",
    "who": [],
    "sentBy": "",
    "place": {
@@ -8471,12 +8567,13 @@
    "listings": [
     "117865"
    ],
-   "fromNote": "first in the list for Kislev to Tammuz 5712 (Dec 1951-Jul 1952), p. 374; no. 21 of the list of 69"
+   "fromNote": "first in the list for Kislev to Tammuz 5712 (Dec 1951-Jul 1952), p. 374; no. 21 of the list of 69",
+   "ourNote": "Not on the Joint's table of 31 Dec 1961 under this name; the table has a school in 'Ouarazate' (19 pupils in Dec 1961 and May and Oct 1962, 23 on 1 May 1963), which may be this one. When it closed is not known."
   },
   {
    "id": "mor-nb-talmasla",
    "kind": "institution",
-   "title": "Oholei Yosef Yitzchak Lubavitch school in תלמסל-אורזאזאת (Ouarzazate), one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in תלמסל-אורזאזאת (Ouarzazate), one of the network's towns and villages (closed; when, from the Joint's files, is in endHow)",
    "who": [],
    "sentBy": "",
    "place": {
@@ -8484,9 +8581,10 @@
     "name_he": "תלמסל-אורזאזאת / תלמסלא"
    },
    "from": "1952",
-   "end": null,
+   "end": "1962-05",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf"
    ],
    "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
    "via": "our research",
@@ -8494,12 +8592,14 @@
    "listings": [
     "117865"
    ],
-   "fromNote": "first in the list for Kislev to Tammuz 5712 (Dec 1951-Jul 1952), p. 374; no. 23 of the list of 69"
+   "fromNote": "first in the list for Kislev to Tammuz 5712 (Dec 1951-Jul 1952), p. 374; no. 23 of the list of 69",
+   "endAfter": "1961-12",
+   "endHow": "closed between 31 Dec 1961 and 31 May 1962: 'Talmasla': 30 pupils on 31 Dec 1961, 0 on 31 May 1962, - on 24 Oct 1962 (the Joint's table of Lubavitch pupils by town (31 Dec 1961, 31 May 1962, 24 Oct 1962))"
   },
   {
    "id": "mor-nb-aslim-agdz",
    "kind": "institution",
-   "title": "Oholei Yosef Yitzchak Lubavitch school in אסלים אגדז (Agdz), one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in אסלים אגדז (Agdz), one of the network's towns and villages (closed; when, from the Joint's files, is in endHow)",
    "who": [],
    "sentBy": "",
    "place": {
@@ -8507,9 +8607,10 @@
     "name_he": "אסלים אגדז"
    },
    "from": "1952",
-   "end": null,
+   "end": "1961-12",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf"
    ],
    "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
    "via": "our research",
@@ -8517,12 +8618,16 @@
    "listings": [
     "117865"
    ],
-   "fromNote": "first in the list for Kislev to Tammuz 5712 (Dec 1951-Jul 1952), p. 374; no. 25 of the list of 69"
+   "fromNote": "first in the list for Kislev to Tammuz 5712 (Dec 1951-Jul 1952), p. 374; no. 25 of the list of 69",
+   "endAfter": "1953-01",
+   "endHow": "by the end of 1961: not among the 26 small towns and villages (nor the main towns) on the Joint's table of Lubavitch schools of 31 Dec 1961, so it closed between its last notebook list and the end of 1961; the Joint's 1958-61 budgets give the villages as one sum ('Villages', 'Small villages'), so they do not name it. Revisit: the Joint's 1955-57 files (MO.88-91) may narrow it.",
+   "endIsPlaceholder": true,
+   "revisit": "End: a window, not a date (see endHow)."
   },
   {
    "id": "mor-nb-tamnougalt",
    "kind": "institution",
-   "title": "Oholei Yosef Yitzchak Lubavitch school in Tamnougalt (Agdz), one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in Tamnougalt (Agdz), one of the network's towns and villages (closed; when, from the Joint's files, is in endHow)",
    "who": [],
    "sentBy": "",
    "place": {
@@ -8530,9 +8635,10 @@
     "name_he": "תאמנוגאלת-אגדז / תאמנוגאלת"
    },
    "from": "1952",
-   "end": null,
+   "end": "1962-10",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf"
    ],
    "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
    "via": "our research",
@@ -8540,12 +8646,14 @@
    "listings": [
     "117865"
    ],
-   "fromNote": "first in the list for Kislev to Tammuz 5712 (Dec 1951-Jul 1952), p. 374; no. 26 of the list of 69"
+   "fromNote": "first in the list for Kislev to Tammuz 5712 (Dec 1951-Jul 1952), p. 374; no. 26 of the list of 69",
+   "endAfter": "1962-05",
+   "endHow": "closed between 31 May and 24 Oct 1962: 'Tamougult': 26 pupils on 31 Dec 1961, 20 on 31 May 1962, - on 24 Oct 1962 (the Joint's table of Lubavitch pupils by town (31 Dec 1961, 31 May 1962, 24 Oct 1962))"
   },
   {
    "id": "mor-nb-lksaba",
    "kind": "institution",
-   "title": "Oholei Yosef Yitzchak Lubavitch school in Lksaba (Tinzouline), one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in Lksaba (Tinzouline), one of the network's towns and villages (closed; when, from the Joint's files, is in endHow)",
    "who": [],
    "sentBy": "",
    "place": {
@@ -8553,9 +8661,10 @@
     "name_he": "לכסבא-תינזולין / ליכסבא"
    },
    "from": "1952",
-   "end": null,
+   "end": "1962-10",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf"
    ],
    "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
    "via": "our research",
@@ -8563,12 +8672,14 @@
    "listings": [
     "117865"
    ],
-   "fromNote": "first in the list for Kislev to Tammuz 5712 (Dec 1951-Jul 1952), p. 374; no. 28 of the list of 69"
+   "fromNote": "first in the list for Kislev to Tammuz 5712 (Dec 1951-Jul 1952), p. 374; no. 28 of the list of 69",
+   "endAfter": "1962-05",
+   "endHow": "closed between 31 May and 24 Oct 1962: 'L'Kensa': 24 pupils on 31 Dec 1961, 20 on 31 May 1962, - on 24 Oct 1962 (the Joint's table of Lubavitch pupils by town (31 Dec 1961, 31 May 1962, 24 Oct 1962))"
   },
   {
    "id": "mor-nb-rbat-tinzouline",
    "kind": "institution",
-   "title": "Oholei Yosef Yitzchak Lubavitch school in Rbat (Tinzouline), not the city of Rabat, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in Rbat (Tinzouline), not the city of Rabat, one of the network's towns and villages (closed; when, from the Joint's files, is in endHow)",
    "who": [],
    "sentBy": "",
    "place": {
@@ -8576,9 +8687,10 @@
     "name_he": "רבאט-תינזולין / רבאט תינזולין"
    },
    "from": "1952",
-   "end": null,
+   "end": "1962-05",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf"
    ],
    "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
    "via": "our research",
@@ -8586,12 +8698,14 @@
    "listings": [
     "117865"
    ],
-   "fromNote": "first in the list for Kislev to Tammuz 5712 (Dec 1951-Jul 1952), p. 374; no. 27 of the list of 69"
+   "fromNote": "first in the list for Kislev to Tammuz 5712 (Dec 1951-Jul 1952), p. 374; no. 27 of the list of 69",
+   "endAfter": "1961-12",
+   "endHow": "closed between 31 Dec 1961 and 31 May 1962: 'R'Bat': 20 pupils on 31 Dec 1961, 0 on 31 May 1962, - on 24 Oct 1962 (the Joint's table of Lubavitch pupils by town (31 Dec 1961, 31 May 1962, 24 Oct 1962))"
   },
   {
    "id": "mor-nb-timsla",
    "kind": "institution",
-   "title": "Oholei Yosef Yitzchak Lubavitch school in תימסלא, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in תימסלא, one of the network's towns and villages (closed; when, from the Joint's files, is in endHow)",
    "who": [],
    "sentBy": "",
    "place": {
@@ -8599,9 +8713,10 @@
     "name_he": "תימסלא"
    },
    "from": "1952",
-   "end": null,
+   "end": "1961-12",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf"
    ],
    "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
    "via": "our research",
@@ -8609,12 +8724,16 @@
    "listings": [
     "117865"
    ],
-   "fromNote": "first in the list for Kislev to Tammuz 5712 (Dec 1951-Jul 1952), p. 374; no. 30 of the list of 69"
+   "fromNote": "first in the list for Kislev to Tammuz 5712 (Dec 1951-Jul 1952), p. 374; no. 30 of the list of 69",
+   "endAfter": "1953-01",
+   "endHow": "by the end of 1961: not among the 26 small towns and villages (nor the main towns) on the Joint's table of Lubavitch schools of 31 Dec 1961, so it closed between its last notebook list and the end of 1961; the Joint's 1958-61 budgets give the villages as one sum ('Villages', 'Small villages'), so they do not name it. Revisit: the Joint's 1955-57 files (MO.88-91) may narrow it.",
+   "endIsPlaceholder": true,
+   "revisit": "End: a window, not a date (see endHow)."
   },
   {
    "id": "mor-nb-aklouf",
    "kind": "institution",
-   "title": "Oholei Yosef Yitzchak Lubavitch school in אכללוף, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in אכללוף, one of the network's towns and villages (closed; when, from the Joint's files, is in endHow)",
    "who": [],
    "sentBy": "",
    "place": {
@@ -8622,9 +8741,10 @@
     "name_he": "אכללוף / אכלוף"
    },
    "from": "1952",
-   "end": null,
+   "end": "1961-12",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf"
    ],
    "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
    "via": "our research",
@@ -8632,12 +8752,16 @@
    "listings": [
     "117865"
    ],
-   "fromNote": "first in the list for Kislev to Tammuz 5712 (Dec 1951-Jul 1952), p. 374; no. 29 of the list of 69"
+   "fromNote": "first in the list for Kislev to Tammuz 5712 (Dec 1951-Jul 1952), p. 374; no. 29 of the list of 69",
+   "endAfter": "1953-01",
+   "endHow": "by the end of 1961: not among the 26 small towns and villages (nor the main towns) on the Joint's table of Lubavitch schools of 31 Dec 1961, so it closed between its last notebook list and the end of 1961; the Joint's 1958-61 budgets give the villages as one sum ('Villages', 'Small villages'), so they do not name it. Revisit: the Joint's 1955-57 files (MO.88-91) may narrow it.",
+   "endIsPlaceholder": true,
+   "revisit": "End: a window, not a date (see endHow)."
   },
   {
    "id": "mor-nb-arwaiat-zagora",
    "kind": "institution",
-   "title": "Oholei Yosef Yitzchak Lubavitch school in ערואיאית-זאגורא (Zagora), one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in ערואיאית-זאגורא (Zagora), one of the network's towns and villages (closed; when, from the Joint's files, is in endHow)",
    "who": [],
    "sentBy": "",
    "place": {
@@ -8645,9 +8769,10 @@
     "name_he": "ערואיאית-זאגורא"
    },
    "from": "1952",
-   "end": null,
+   "end": "1961-12",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf"
    ],
    "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
    "via": "our research",
@@ -8655,12 +8780,16 @@
    "listings": [
     "117865"
    ],
-   "fromNote": "first in the list for Kislev to Tammuz 5712 (Dec 1951-Jul 1952), p. 374; not in the list of 69 (Av 5712 to Jan 1953)"
+   "fromNote": "first in the list for Kislev to Tammuz 5712 (Dec 1951-Jul 1952), p. 374; not in the list of 69 (Av 5712 to Jan 1953)",
+   "endAfter": "1952-07",
+   "endHow": "by the end of 1961: not among the 26 small towns and villages (nor the main towns) on the Joint's table of Lubavitch schools of 31 Dec 1961, so it closed between its last notebook list and the end of 1961; the Joint's 1958-61 budgets give the villages as one sum ('Villages', 'Small villages'), so they do not name it. Revisit: the Joint's 1955-57 files (MO.88-91) may narrow it.",
+   "endIsPlaceholder": true,
+   "revisit": "End: a window, not a date (see endHow)."
   },
   {
    "id": "mor-nb-mhamid",
    "kind": "institution",
-   "title": "Oholei Yosef Yitzchak Lubavitch school in M'Hamid El Ghizlane, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in M'Hamid El Ghizlane, one of the network's towns and villages (closed; when, from the Joint's files, is in endHow)",
    "who": [],
    "sentBy": "",
    "place": {
@@ -8670,9 +8799,10 @@
     "lon": -5.722
    },
    "from": "1952",
-   "end": null,
+   "end": "1961-12",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf"
    ],
    "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
    "via": "our research",
@@ -8680,12 +8810,16 @@
    "listings": [
     "117865"
    ],
-   "fromNote": "first in the list for Kislev to Tammuz 5712 (Dec 1951-Jul 1952), p. 374; no. 35 of the list of 69"
+   "fromNote": "first in the list for Kislev to Tammuz 5712 (Dec 1951-Jul 1952), p. 374; no. 35 of the list of 69",
+   "endAfter": "1953-01",
+   "endHow": "by the end of 1961: not among the 26 small towns and villages (nor the main towns) on the Joint's table of Lubavitch schools of 31 Dec 1961, so it closed between its last notebook list and the end of 1961; the Joint's 1958-61 budgets give the villages as one sum ('Villages', 'Small villages'), so they do not name it. Revisit: the Joint's 1955-57 files (MO.88-91) may narrow it.",
+   "endIsPlaceholder": true,
+   "revisit": "End: a window, not a date (see endHow)."
   },
   {
    "id": "mor-nb-beni-hayoun",
    "kind": "institution",
-   "title": "Oholei Yosef Yitzchak Lubavitch school in בני חיון, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in בני חיון, one of the network's towns and villages (closed; when, from the Joint's files, is in endHow)",
    "who": [],
    "sentBy": "",
    "place": {
@@ -8693,9 +8827,10 @@
     "name_he": "בני חיון / בני חיון תאגונית"
    },
    "from": "1952",
-   "end": null,
+   "end": "1962-05",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf"
    ],
    "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
    "via": "our research",
@@ -8703,12 +8838,14 @@
    "listings": [
     "117865"
    ],
-   "fromNote": "first in the list for Kislev to Tammuz 5712 (Dec 1951-Jul 1952), p. 374; no. 34 of the list of 69"
+   "fromNote": "first in the list for Kislev to Tammuz 5712 (Dec 1951-Jul 1952), p. 374; no. 34 of the list of 69",
+   "endAfter": "1961-12",
+   "endHow": "closed between 31 Dec 1961 and 31 May 1962: 'Beni Haroum Tagounite': 48 pupils on 31 Dec 1961, 0 on 31 May 1962, - on 24 Oct 1962 (the Joint's table of Lubavitch pupils by town (31 Dec 1961, 31 May 1962, 24 Oct 1962))"
   },
   {
    "id": "mor-nb-tikirt",
    "kind": "institution",
-   "title": "Oholei Yosef Yitzchak Lubavitch school in Tikirt, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in Tikirt, one of the network's towns and villages (closed; when, from the Joint's files, is in endHow)",
    "who": [],
    "sentBy": "",
    "place": {
@@ -8716,9 +8853,10 @@
     "name_he": "תיכרת"
    },
    "from": "1952",
-   "end": null,
+   "end": "1961-12",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf"
    ],
    "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
    "via": "our research",
@@ -8726,12 +8864,16 @@
    "listings": [
     "117865"
    ],
-   "fromNote": "first in the list for Kislev to Tammuz 5712 (Dec 1951-Jul 1952), p. 374; no. 20 of the list of 69"
+   "fromNote": "first in the list for Kislev to Tammuz 5712 (Dec 1951-Jul 1952), p. 374; no. 20 of the list of 69",
+   "endAfter": "1953-01",
+   "endHow": "by the end of 1961: not among the 26 small towns and villages (nor the main towns) on the Joint's table of Lubavitch schools of 31 Dec 1961, so it closed between its last notebook list and the end of 1961; the Joint's 1958-61 budgets give the villages as one sum ('Villages', 'Small villages'), so they do not name it. Revisit: the Joint's 1955-57 files (MO.88-91) may narrow it.",
+   "endIsPlaceholder": true,
+   "revisit": "End: a window, not a date (see endHow)."
   },
   {
    "id": "mor-nb-taourirt-ouarzazate",
    "kind": "institution",
-   "title": "Oholei Yosef Yitzchak Lubavitch school in Taourirt (Ouarzazate), one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in Taourirt (Ouarzazate), one of the network's towns and villages (closed; when, from the Joint's files, is in endHow)",
    "who": [],
    "sentBy": "",
    "place": {
@@ -8739,9 +8881,10 @@
     "name_he": "תאורירת-אורזאזאת / תאורירת"
    },
    "from": "1952",
-   "end": null,
+   "end": "1962-05",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf"
    ],
    "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
    "via": "our research",
@@ -8749,12 +8892,14 @@
    "listings": [
     "117865"
    ],
-   "fromNote": "first in the list for Kislev to Tammuz 5712 (Dec 1951-Jul 1952), p. 374; no. 22 of the list of 69"
+   "fromNote": "first in the list for Kislev to Tammuz 5712 (Dec 1951-Jul 1952), p. 374; no. 22 of the list of 69",
+   "endAfter": "1961-12",
+   "endHow": "closed between 31 Dec 1961 and 31 May 1962: 'Taourirt': 12 pupils on 31 Dec 1961, 0 on 31 May 1962, - on 24 Oct 1962 (the Joint's table of Lubavitch pupils by town (31 Dec 1961, 31 May 1962, 24 Oct 1962))"
   },
   {
    "id": "mor-nb-min-dlimibi",
    "kind": "institution",
-   "title": "Oholei Yosef Yitzchak Lubavitch school in מין דלימיבי, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in מין דלימיבי, one of the network's towns and villages (closed; when, from the Joint's files, is in endHow)",
    "who": [],
    "sentBy": "",
    "place": {
@@ -8762,9 +8907,10 @@
     "name_he": "מין דלימיבי"
    },
    "from": "1952",
-   "end": null,
+   "end": "1961-12",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf"
    ],
    "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
    "via": "our research",
@@ -8772,12 +8918,16 @@
    "listings": [
     "117865"
    ],
-   "fromNote": "first in the list for Kislev to Tammuz 5712 (Dec 1951-Jul 1952), p. 374; not in the list of 69 (Av 5712 to Jan 1953)"
+   "fromNote": "first in the list for Kislev to Tammuz 5712 (Dec 1951-Jul 1952), p. 374; not in the list of 69 (Av 5712 to Jan 1953)",
+   "endAfter": "1952-07",
+   "endHow": "by the end of 1961: not among the 26 small towns and villages (nor the main towns) on the Joint's table of Lubavitch schools of 31 Dec 1961, so it closed between its last notebook list and the end of 1961; the Joint's 1958-61 budgets give the villages as one sum ('Villages', 'Small villages'), so they do not name it. Revisit: the Joint's 1955-57 files (MO.88-91) may narrow it.",
+   "endIsPlaceholder": true,
+   "revisit": "End: a window, not a date (see endHow)."
   },
   {
    "id": "mor-nb-boulemane",
    "kind": "institution",
-   "title": "Oholei Yosef Yitzchak Lubavitch school in Boulemane, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in Boulemane, one of the network's towns and villages (closed; when, from the Joint's files, is in endHow)",
    "who": [],
    "sentBy": "",
    "place": {
@@ -8787,9 +8937,10 @@
     "lon": -4.73
    },
    "from": "1952",
-   "end": null,
+   "end": "1961-12",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf"
    ],
    "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
    "via": "our research",
@@ -8797,12 +8948,16 @@
    "listings": [
     "117865"
    ],
-   "fromNote": "first in the list for Kislev to Tammuz 5712 (Dec 1951-Jul 1952), p. 374; no. 59 of the list of 69"
+   "fromNote": "first in the list for Kislev to Tammuz 5712 (Dec 1951-Jul 1952), p. 374; no. 59 of the list of 69",
+   "endAfter": "1953-01",
+   "endHow": "by the end of 1961: not among the 26 small towns and villages (nor the main towns) on the Joint's table of Lubavitch schools of 31 Dec 1961, so it closed between its last notebook list and the end of 1961; the Joint's 1958-61 budgets give the villages as one sum ('Villages', 'Small villages'), so they do not name it. Revisit: the Joint's 1955-57 files (MO.88-91) may narrow it.",
+   "endIsPlaceholder": true,
+   "revisit": "End: a window, not a date (see endHow)."
   },
   {
    "id": "mor-nb-sefrou",
    "kind": "institution",
-   "title": "Oholei Yosef Yitzchak Lubavitch school in Sefrou, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in Sefrou, one of the network's towns and villages (closed; when, from the Joint's files, is in endHow)",
    "who": [],
    "sentBy": "",
    "place": {
@@ -8812,9 +8967,13 @@
     "lon": -4.837
    },
    "from": "1952",
-   "end": null,
+   "end": "1963-12",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0344.pdf",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0329.pdf",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0318.pdf"
    ],
    "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
    "via": "our research",
@@ -8823,12 +8982,14 @@
     "117865"
    ],
    "fromNote": "first in the list for Kislev to Tammuz 5712 (Dec 1951-Jul 1952), p. 374; no. 69 of the list of 69",
-   "ourNote": "Its Beis Rivkah, opened at the end of Kislev 5712, was the network's first school for girls (the book, p. 72); teachers still listed in 1962-63 (p. 410)."
+   "ourNote": "Its Beis Rivkah, opened at the end of Kislev 5712, was the network's first school for girls (the book, p. 72); teachers still listed in 1962-63 (p. 410).",
+   "endAfter": "1963-05",
+   "endHow": "closed between May and December 1963: 'Sefrou Beth Rivka' had 100 pupils on 31 Dec 1961, 86 on 31 May 1962, 90 on 24 Oct 1962, 73 on 31 Dec 1962 and 71 on 1 May 1963, with its own lines in the 1963 budget; Gorodetzki's 1964 budget of 8 Dec 1963 and the budget approved on 7 Apr 1964 keep only the Sefrou yeshiva (the notebook's Sefrou line begins with the Beis Rivkah's opening, Kislev 5712); the yeshiva, the network's last school in Sefrou, closed from October 1964"
   },
   {
    "id": "mor-nb-marrakech",
    "kind": "institution",
-   "title": "Oholei Yosef Yitzchak Lubavitch school in Marrakech, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in Marrakech, one of the network's towns and villages (closed; when, from the Joint's files, is in endHow)",
    "who": [],
    "sentBy": "",
    "place": {
@@ -8838,9 +8999,14 @@
     "lon": -7.981
    },
    "from": "1952",
-   "end": null,
+   "end": "1969-10",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0344.pdf",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0318.pdf",
+    "https://search.archives.jdc.org/multimedia/Documents/NY_AR65-74/NY65-74_CR/NY65-74_CR_025/NY65-74_CR_025_0720.pdf",
+    "https://search.archives.jdc.org/multimedia/Documents/NY_AR65-74/NY65-74_CR/NY65-74_CR_025/NY65-74_CR_025_0613.pdf"
    ],
    "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
    "via": "our research",
@@ -8849,12 +9015,16 @@
     "117865"
    ],
    "fromNote": "first in the list for Kislev to Tammuz 5712 (Dec 1951-Jul 1952), p. 374; no. 6 of the list of 69",
-   "ourNote": "Run at first through Rabbi Raphael Ben Shimol; a permanent shliach, Rabbi Mordechai Blinov, came at the start of 5721 and opened a yeshiva (the book, p. 87); teachers still listed in 1962-63 (p. 410)."
+   "ourNote": "Run at first through Rabbi Raphael Ben Shimol; a permanent shliach, Rabbi Mordechai Blinov, came at the start of 5721 and opened a yeshiva (the book, p. 87); teachers still listed in 1962-63 (p. 410).",
+   "endAfter": "1964-04",
+   "endHow": "closed between April 1964 and October 1969: 'Marrakech': 140 pupils on 31 Dec 1961, 145 on 31 May 1962, 145 on 24 Oct 1962 (the Joint's table of Lubavitch pupils by town (31 Dec 1961, 31 May 1962, 24 Oct 1962)); 'Marrakech': 180 on 31 Dec 1962, 130 on 1 May 1963 (the Joint's table of 31 Dec 1962 and 1 May 1963); 'YESHIVA MARRAKECH' is still a line of the 1964 budget (7 Apr 1964); in March 1969 the Joint proposed closing 'the Lubavitch schools in the small communities' (Beni Mellal and 'a dozen other schools in similar communities' were still open); Abramovitch's report on his visit of 7-17 Oct 1969: 'The Lubavitch schools in the small towns like Erfoud, Midelt, Kasr-es-Souk were closed because the number of pupils was small and moreover, no teachers could be found to go to these towns. The Lubavitch program is confined to Casablanca'. Revisit: no document found yet that names its own closing.",
+   "endIsPlaceholder": true,
+   "revisit": "End: a window, not a date (see endHow)."
   },
   {
    "id": "mor-nb-ait-boudlal",
    "kind": "institution",
-   "title": "Oholei Yosef Yitzchak Lubavitch school in Ait Boudlal (Ouarzazate), one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in Ait Boudlal (Ouarzazate), one of the network's towns and villages (closed; when, from the Joint's files, is in endHow)",
    "who": [],
    "sentBy": "",
    "place": {
@@ -8862,9 +9032,10 @@
     "name_he": "איית בודלאל אורזאזאל / איית בודלאל"
    },
    "from": "1952",
-   "end": null,
+   "end": "1962-10",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf"
    ],
    "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
    "via": "our research",
@@ -8872,12 +9043,14 @@
    "listings": [
     "117865"
    ],
-   "fromNote": "first in the list for Kislev to Tammuz 5712 (Dec 1951-Jul 1952), p. 374; no. 24 of the list of 69"
+   "fromNote": "first in the list for Kislev to Tammuz 5712 (Dec 1951-Jul 1952), p. 374; no. 24 of the list of 69",
+   "endAfter": "1962-05",
+   "endHow": "closed between 31 May and 24 Oct 1962: 'Ait Boudhal': 23 pupils on 31 Dec 1961, 23 on 31 May 1962, - on 24 Oct 1962 (the Joint's table of Lubavitch pupils by town (31 Dec 1961, 31 May 1962, 24 Oct 1962))"
   },
   {
    "id": "mor-nb-ouled-bouamir",
    "kind": "institution",
-   "title": "Oholei Yosef Yitzchak Lubavitch school in Ouled Bouamir, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in Ouled Bouamir, one of the network's towns and villages (closed; when, from the Joint's files, is in endHow)",
    "who": [],
    "sentBy": "",
    "place": {
@@ -8885,9 +9058,12 @@
     "name_he": "אולאד בועאמיר / אולאד בו עאמיר"
    },
    "from": "1952",
-   "end": null,
+   "end": "1965-12",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0344.pdf",
+    "https://search.archives.jdc.org/multimedia/Documents/NY_AR65-74/NY65-74_CR/NY65-74_CR_025/NY65-74_CR_025_0703.pdf"
    ],
    "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
    "via": "our research",
@@ -8895,12 +9071,16 @@
    "listings": [
     "117865"
    ],
-   "fromNote": "first in the list for Kislev to Tammuz 5712 (Dec 1951-Jul 1952), p. 374; no. 37 of the list of 69"
+   "fromNote": "first in the list for Kislev to Tammuz 5712 (Dec 1951-Jul 1952), p. 374; no. 37 of the list of 69",
+   "endAfter": "1963-05",
+   "endHow": "closed between May 1963 and December 1965: 'Oulad Ben Amir': 39 pupils on 31 Dec 1961, 39 on 31 May 1962, 39 on 24 Oct 1962 (the Joint's table of Lubavitch pupils by town (31 Dec 1961, 31 May 1962, 24 Oct 1962)); 'Oulad Bou Amir': 43 on 31 Dec 1962, 43 on 1 May 1963 (the Joint's table of 31 Dec 1962 and 1 May 1963); then Abramovitch's report on his visit of 20-31 Dec 1965: 'In the past the OH and the Lubavitch had many schools in villages ... The villages have disappeared.' Revisit: nothing found yet that names the village between those dates.",
+   "endIsPlaceholder": true,
+   "revisit": "End: a window, not a date (see endHow)."
   },
   {
    "id": "mor-nb-lahara",
    "kind": "institution",
-   "title": "Oholei Yosef Yitzchak Lubavitch school in לאארא, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in לאארא, one of the network's towns and villages (closed; when, from the Joint's files, is in endHow)",
    "who": [],
    "sentBy": "",
    "place": {
@@ -8908,9 +9088,11 @@
     "name_he": "לאארא / לחארא"
    },
    "from": "1952",
-   "end": null,
+   "end": "1962-12",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0344.pdf"
    ],
    "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
    "via": "our research",
@@ -8918,12 +9100,14 @@
    "listings": [
     "117865"
    ],
-   "fromNote": "first in the list for Kislev to Tammuz 5712 (Dec 1951-Jul 1952), p. 374; no. 38 of the list of 69"
+   "fromNote": "first in the list for Kislev to Tammuz 5712 (Dec 1951-Jul 1952), p. 374; no. 38 of the list of 69",
+   "endAfter": "1962-10",
+   "endHow": "closed between 24 Oct and 31 Dec 1962: 'Targa Foulout Elhara': 15 pupils on 31 Dec 1961, 9 on 31 May 1962, 9 on 24 Oct 1962 (the Joint's table of Lubavitch pupils by town (31 Dec 1961, 31 May 1962, 24 Oct 1962)); not on the Joint's table of 31 Dec 1962 and 1 May 1963 (the line 'Targa Foulout Elhara' is read as Targa and El Hara, nos. 42 and 38 of the 69)"
   },
   {
    "id": "mor-nb-imiguern",
    "kind": "institution",
-   "title": "Oholei Yosef Yitzchak Lubavitch school in אמכסוד-ימיגראן (Imiguern), one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in אמכסוד-ימיגראן (Imiguern), one of the network's towns and villages (closed; when, from the Joint's files, is in endHow)",
    "who": [],
    "sentBy": "",
    "place": {
@@ -8931,9 +9115,10 @@
     "name_he": "אמכסוד-ימיגראן / אכסוד ימיגראן"
    },
    "from": "1952",
-   "end": null,
+   "end": "1962-10",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf"
    ],
    "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
    "via": "our research",
@@ -8941,12 +9126,14 @@
    "listings": [
     "117865"
    ],
-   "fromNote": "first in the list for Kislev to Tammuz 5712 (Dec 1951-Jul 1952), p. 374; no. 39 of the list of 69"
+   "fromNote": "first in the list for Kislev to Tammuz 5712 (Dec 1951-Jul 1952), p. 374; no. 39 of the list of 69",
+   "endAfter": "1962-05",
+   "endHow": "closed between 31 May and 24 Oct 1962: 'Ouv'sscoud': 33 pupils on 31 Dec 1961, 33 on 31 May 1962, - on 24 Oct 1962 (the Joint's table of Lubavitch pupils by town (31 Dec 1961, 31 May 1962, 24 Oct 1962))"
   },
   {
    "id": "mor-nb-tondout",
    "kind": "institution",
-   "title": "Oholei Yosef Yitzchak Lubavitch school in תתנדות, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in תתנדות, one of the network's towns and villages (closed; when, from the Joint's files, is in endHow)",
    "who": [],
    "sentBy": "",
    "place": {
@@ -8954,9 +9141,10 @@
     "name_he": "תתנדות / תונדות"
    },
    "from": "1952",
-   "end": null,
+   "end": "1961-12",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf"
    ],
    "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
    "via": "our research",
@@ -8964,12 +9152,16 @@
    "listings": [
     "117865"
    ],
-   "fromNote": "first in the list for Kislev to Tammuz 5712 (Dec 1951-Jul 1952), p. 374; no. 40 of the list of 69"
+   "fromNote": "first in the list for Kislev to Tammuz 5712 (Dec 1951-Jul 1952), p. 374; no. 40 of the list of 69",
+   "endAfter": "1953-01",
+   "endHow": "by the end of 1961: not among the 26 small towns and villages (nor the main towns) on the Joint's table of Lubavitch schools of 31 Dec 1961, so it closed between its last notebook list and the end of 1961; the Joint's 1958-61 budgets give the villages as one sum ('Villages', 'Small villages'), so they do not name it. Revisit: the Joint's 1955-57 files (MO.88-91) may narrow it.",
+   "endIsPlaceholder": true,
+   "revisit": "End: a window, not a date (see endHow)."
   },
   {
    "id": "mor-nb-ait-zagar",
    "kind": "institution",
-   "title": "Oholei Yosef Yitzchak Lubavitch school in איית זאגאר, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in איית זאגאר, one of the network's towns and villages (closed; when, from the Joint's files, is in endHow)",
    "who": [],
    "sentBy": "",
    "place": {
@@ -8977,9 +9169,12 @@
     "name_he": "איית זאגאר / איית זאגאר ימיגזא"
    },
    "from": "1952",
-   "end": null,
+   "end": "1965-12",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0344.pdf",
+    "https://search.archives.jdc.org/multimedia/Documents/NY_AR65-74/NY65-74_CR/NY65-74_CR_025/NY65-74_CR_025_0703.pdf"
    ],
    "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
    "via": "our research",
@@ -8987,12 +9182,16 @@
    "listings": [
     "117865"
    ],
-   "fromNote": "first in the list for Kislev to Tammuz 5712 (Dec 1951-Jul 1952), p. 374; no. 41 of the list of 69"
+   "fromNote": "first in the list for Kislev to Tammuz 5712 (Dec 1951-Jul 1952), p. 374; no. 41 of the list of 69",
+   "endAfter": "1963-05",
+   "endHow": "closed between May 1963 and December 1965: 'Ait Zaguar': 35 pupils on 31 Dec 1961, 30 on 31 May 1962, 30 on 24 Oct 1962 (the Joint's table of Lubavitch pupils by town (31 Dec 1961, 31 May 1962, 24 Oct 1962)); 'Ait Zaguar': 23 on 31 Dec 1962, 20 on 1 May 1963 (the Joint's table of 31 Dec 1962 and 1 May 1963); then Abramovitch's report on his visit of 20-31 Dec 1965: 'In the past the OH and the Lubavitch had many schools in villages ... The villages have disappeared.' Revisit: nothing found yet that names the village between those dates.",
+   "endIsPlaceholder": true,
+   "revisit": "End: a window, not a date (see endHow)."
   },
   {
    "id": "mor-nb-targa",
    "kind": "institution",
-   "title": "Oholei Yosef Yitzchak Lubavitch school in תארקא, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in תארקא, one of the network's towns and villages (closed; when, from the Joint's files, is in endHow)",
    "who": [],
    "sentBy": "",
    "place": {
@@ -9000,9 +9199,11 @@
     "name_he": "תארקא / תארגא"
    },
    "from": "1952",
-   "end": null,
+   "end": "1962-12",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0344.pdf"
    ],
    "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
    "via": "our research",
@@ -9010,12 +9211,14 @@
    "listings": [
     "117865"
    ],
-   "fromNote": "first in the list for Kislev to Tammuz 5712 (Dec 1951-Jul 1952), p. 374; no. 42 of the list of 69"
+   "fromNote": "first in the list for Kislev to Tammuz 5712 (Dec 1951-Jul 1952), p. 374; no. 42 of the list of 69",
+   "endAfter": "1962-10",
+   "endHow": "closed between 24 Oct and 31 Dec 1962: 'Targa Foulout Elhara': 15 pupils on 31 Dec 1961, 9 on 31 May 1962, 9 on 24 Oct 1962 (the Joint's table of Lubavitch pupils by town (31 Dec 1961, 31 May 1962, 24 Oct 1962)); not on the Joint's table of 31 Dec 1962 and 1 May 1963 (the line 'Targa Foulout Elhara' is read as Targa and El Hara, nos. 42 and 38 of the 69)"
   },
   {
    "id": "mor-nb-ksaat",
    "kind": "institution",
-   "title": "Oholei Yosef Yitzchak Lubavitch school in קסאאת, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in קסאאת, one of the network's towns and villages (closed; when, from the Joint's files, is in endHow)",
    "who": [],
    "sentBy": "",
    "place": {
@@ -9023,9 +9226,12 @@
     "name_he": "קסאאת / גססאת"
    },
    "from": "1952",
-   "end": null,
+   "end": "1965-12",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0344.pdf",
+    "https://search.archives.jdc.org/multimedia/Documents/NY_AR65-74/NY65-74_CR/NY65-74_CR_025/NY65-74_CR_025_0703.pdf"
    ],
    "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
    "via": "our research",
@@ -9033,12 +9239,16 @@
    "listings": [
     "117865"
    ],
-   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; no. 43 of the list of 69"
+   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; no. 43 of the list of 69",
+   "endAfter": "1963-05",
+   "endHow": "closed between May 1963 and December 1965: 'Guessat': 28 pupils on 31 Dec 1961, 18 on 31 May 1962, 18 on 24 Oct 1962 (the Joint's table of Lubavitch pupils by town (31 Dec 1961, 31 May 1962, 24 Oct 1962)); 'Guesmat': 18 on 31 Dec 1962, 18 on 1 May 1963 (the Joint's table of 31 Dec 1962 and 1 May 1963); then Abramovitch's report on his visit of 20-31 Dec 1965: 'In the past the OH and the Lubavitch had many schools in villages ... The villages have disappeared.' Revisit: nothing found yet that names the village between those dates.",
+   "endIsPlaceholder": true,
+   "revisit": "End: a window, not a date (see endHow)."
   },
   {
    "id": "mor-nb-tilit-dades",
    "kind": "institution",
-   "title": "Oholei Yosef Yitzchak Lubavitch school in תיילית דאדש (Dades valley), one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in תיילית דאדש (Dades valley), one of the network's towns and villages (closed; when, from the Joint's files, is in endHow)",
    "who": [],
    "sentBy": "",
    "place": {
@@ -9046,9 +9256,12 @@
     "name_he": "תיילית דאדש"
    },
    "from": "1952",
-   "end": null,
+   "end": "1965-12",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0344.pdf",
+    "https://search.archives.jdc.org/multimedia/Documents/NY_AR65-74/NY65-74_CR/NY65-74_CR_025/NY65-74_CR_025_0703.pdf"
    ],
    "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
    "via": "our research",
@@ -9056,12 +9269,16 @@
    "listings": [
     "117865"
    ],
-   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; no. 44 of the list of 69"
+   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; no. 44 of the list of 69",
+   "endAfter": "1963-05",
+   "endHow": "closed between May 1963 and December 1965: 'Tailit': 64 pupils on 31 Dec 1961, 50 on 31 May 1962, 50 on 24 Oct 1962 (the Joint's table of Lubavitch pupils by town (31 Dec 1961, 31 May 1962, 24 Oct 1962)); 'Thilit': 50 on 31 Dec 1962, 55 on 1 May 1963 (the Joint's table of 31 Dec 1962 and 1 May 1963); then Abramovitch's report on his visit of 20-31 Dec 1965: 'In the past the OH and the Lubavitch had many schools in villages ... The villages have disappeared.' Revisit: nothing found yet that names the village between those dates.",
+   "endIsPlaceholder": true,
+   "revisit": "End: a window, not a date (see endHow)."
   },
   {
    "id": "mor-nb-ait-ouzzine",
    "kind": "institution",
-   "title": "Oholei Yosef Yitzchak Lubavitch school in איית ווזזין, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in איית ווזזין, one of the network's towns and villages (closed; when, from the Joint's files, is in endHow)",
    "who": [],
    "sentBy": "",
    "place": {
@@ -9069,9 +9286,10 @@
     "name_he": "איית ווזזין / אייתי וזזין"
    },
    "from": "1952",
-   "end": null,
+   "end": "1961-12",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf"
    ],
    "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
    "via": "our research",
@@ -9079,12 +9297,16 @@
    "listings": [
     "117865"
    ],
-   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; no. 45 of the list of 69"
+   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; no. 45 of the list of 69",
+   "endAfter": "1953-01",
+   "endHow": "by the end of 1961: not among the 26 small towns and villages (nor the main towns) on the Joint's table of Lubavitch schools of 31 Dec 1961, so it closed between its last notebook list and the end of 1961; the Joint's 1958-61 budgets give the villages as one sum ('Villages', 'Small villages'), so they do not name it. Revisit: the Joint's 1955-57 files (MO.88-91) may narrow it.",
+   "endIsPlaceholder": true,
+   "revisit": "End: a window, not a date (see endHow)."
   },
   {
    "id": "mor-nb-ibergouchen",
    "kind": "institution",
-   "title": "Oholei Yosef Yitzchak Lubavitch school in יברגושין, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in יברגושין, one of the network's towns and villages (closed; when, from the Joint's files, is in endHow)",
    "who": [],
    "sentBy": "",
    "place": {
@@ -9092,9 +9314,10 @@
     "name_he": "יברגושין"
    },
    "from": "1952",
-   "end": null,
+   "end": "1961-12",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf"
    ],
    "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
    "via": "our research",
@@ -9102,12 +9325,16 @@
    "listings": [
     "117865"
    ],
-   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; no. 46 of the list of 69"
+   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; no. 46 of the list of 69",
+   "endAfter": "1953-01",
+   "endHow": "by the end of 1961: not among the 26 small towns and villages (nor the main towns) on the Joint's table of Lubavitch schools of 31 Dec 1961, so it closed between its last notebook list and the end of 1961; the Joint's 1958-61 budgets give the villages as one sum ('Villages', 'Small villages'), so they do not name it. Revisit: the Joint's 1955-57 files (MO.88-91) may narrow it.",
+   "endIsPlaceholder": true,
+   "revisit": "End: a window, not a date (see endHow)."
   },
   {
    "id": "mor-nb-tinghir",
    "kind": "institution",
-   "title": "Oholei Yosef Yitzchak Lubavitch school in Tinghir, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in Tinghir, one of the network's towns and villages (closed; when, from the Joint's files, is in endHow)",
    "who": [],
    "sentBy": "",
    "place": {
@@ -9117,9 +9344,10 @@
     "lon": -5.533
    },
    "from": "1952",
-   "end": null,
+   "end": "1962-05",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf"
    ],
    "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
    "via": "our research",
@@ -9127,12 +9355,14 @@
    "listings": [
     "117865"
    ],
-   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; no. 47 of the list of 69"
+   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; no. 47 of the list of 69",
+   "endAfter": "1961-12",
+   "endHow": "closed between 31 Dec 1961 and 31 May 1962: 'Tinehrir': 50 pupils on 31 Dec 1961, - on 31 May 1962, - on 24 Oct 1962 (the Joint's table of Lubavitch pupils by town (31 Dec 1961, 31 May 1962, 24 Oct 1962))"
   },
   {
    "id": "mor-nb-imaounin",
    "kind": "institution",
-   "title": "Oholei Yosef Yitzchak Lubavitch school in מאונין תלבאת, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in מאונין תלבאת, one of the network's towns and villages (closed; when, from the Joint's files, is in endHow)",
    "who": [],
    "sentBy": "",
    "place": {
@@ -9140,9 +9370,10 @@
     "name_he": "מאונין תלבאת / ימאונין תלבאת"
    },
    "from": "1952",
-   "end": null,
+   "end": "1961-12",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf"
    ],
    "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
    "via": "our research",
@@ -9150,12 +9381,16 @@
    "listings": [
     "117865"
    ],
-   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; no. 11 of the list of 69"
+   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; no. 11 of the list of 69",
+   "endAfter": "1953-01",
+   "endHow": "by the end of 1961: not among the 26 small towns and villages (nor the main towns) on the Joint's table of Lubavitch schools of 31 Dec 1961, so it closed between its last notebook list and the end of 1961; the Joint's 1958-61 budgets give the villages as one sum ('Villages', 'Small villages'), so they do not name it. Revisit: the Joint's 1955-57 files (MO.88-91) may narrow it.",
+   "endIsPlaceholder": true,
+   "revisit": "End: a window, not a date (see endHow)."
   },
   {
    "id": "mor-nb-igil-lbayan",
    "kind": "institution",
-   "title": "Oholei Yosef Yitzchak Lubavitch school in יגיל לבייאן, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in יגיל לבייאן, one of the network's towns and villages (closed; when, from the Joint's files, is in endHow)",
    "who": [],
    "sentBy": "",
    "place": {
@@ -9163,9 +9398,10 @@
     "name_he": "יגיל לבייאן"
    },
    "from": "1952",
-   "end": null,
+   "end": "1961-12",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf"
    ],
    "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
    "via": "our research",
@@ -9173,12 +9409,16 @@
    "listings": [
     "117865"
    ],
-   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; no. 12 of the list of 69"
+   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; no. 12 of the list of 69",
+   "endAfter": "1953-01",
+   "endHow": "by the end of 1961: not among the 26 small towns and villages (nor the main towns) on the Joint's table of Lubavitch schools of 31 Dec 1961, so it closed between its last notebook list and the end of 1961; the Joint's 1958-61 budgets give the villages as one sum ('Villages', 'Small villages'), so they do not name it. Revisit: the Joint's 1955-57 files (MO.88-91) may narrow it.",
+   "endIsPlaceholder": true,
+   "revisit": "End: a window, not a date (see endHow)."
   },
   {
    "id": "mor-nb-younin",
    "kind": "institution",
-   "title": "Oholei Yosef Yitzchak Lubavitch school in יוניק, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in יוניק, one of the network's towns and villages (closed; when, from the Joint's files, is in endHow)",
    "who": [],
    "sentBy": "",
    "place": {
@@ -9186,9 +9426,10 @@
     "name_he": "יוניק / יונין"
    },
    "from": "1952",
-   "end": null,
+   "end": "1961-12",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf"
    ],
    "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
    "via": "our research",
@@ -9196,12 +9437,16 @@
    "listings": [
     "117865"
    ],
-   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; no. 13 of the list of 69"
+   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; no. 13 of the list of 69",
+   "endAfter": "1953-01",
+   "endHow": "by the end of 1961: not among the 26 small towns and villages (nor the main towns) on the Joint's table of Lubavitch schools of 31 Dec 1961, so it closed between its last notebook list and the end of 1961; the Joint's 1958-61 budgets give the villages as one sum ('Villages', 'Small villages'), so they do not name it. Revisit: the Joint's 1955-57 files (MO.88-91) may narrow it.",
+   "endIsPlaceholder": true,
+   "revisit": "End: a window, not a date (see endHow)."
   },
   {
    "id": "mor-nb-tabougimt",
    "kind": "institution",
-   "title": "Oholei Yosef Yitzchak Lubavitch school in תאבוגיאת, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in תאבוגיאת, one of the network's towns and villages (closed; when, from the Joint's files, is in endHow)",
    "who": [],
    "sentBy": "",
    "place": {
@@ -9209,9 +9454,10 @@
     "name_he": "תאבוגיאת / תאבוגימת"
    },
    "from": "1952",
-   "end": null,
+   "end": "1961-12",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf"
    ],
    "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
    "via": "our research",
@@ -9219,12 +9465,16 @@
    "listings": [
     "117865"
    ],
-   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; no. 14 of the list of 69"
+   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; no. 14 of the list of 69",
+   "endAfter": "1953-01",
+   "endHow": "by the end of 1961: not among the 26 small towns and villages (nor the main towns) on the Joint's table of Lubavitch schools of 31 Dec 1961, so it closed between its last notebook list and the end of 1961; the Joint's 1958-61 budgets give the villages as one sum ('Villages', 'Small villages'), so they do not name it. Revisit: the Joint's 1955-57 files (MO.88-91) may narrow it.",
+   "endIsPlaceholder": true,
+   "revisit": "End: a window, not a date (see endHow)."
   },
   {
    "id": "mor-nb-igraysh",
    "kind": "institution",
-   "title": "Oholei Yosef Yitzchak Lubavitch school in יגרייש, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in יגרייש, one of the network's towns and villages (closed; when, from the Joint's files, is in endHow)",
    "who": [],
    "sentBy": "",
    "place": {
@@ -9232,9 +9482,10 @@
     "name_he": "יגרייש"
    },
    "from": "1952",
-   "end": null,
+   "end": "1961-12",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf"
    ],
    "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
    "via": "our research",
@@ -9242,12 +9493,16 @@
    "listings": [
     "117865"
    ],
-   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; no. 15 of the list of 69"
+   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; no. 15 of the list of 69",
+   "endAfter": "1953-01",
+   "endHow": "by the end of 1961: not among the 26 small towns and villages (nor the main towns) on the Joint's table of Lubavitch schools of 31 Dec 1961, so it closed between its last notebook list and the end of 1961; the Joint's 1958-61 budgets give the villages as one sum ('Villages', 'Small villages'), so they do not name it. Revisit: the Joint's 1955-57 files (MO.88-91) may narrow it.",
+   "endIsPlaceholder": true,
+   "revisit": "End: a window, not a date (see endHow)."
   },
   {
    "id": "mor-nb-kelaa-mgouna",
    "kind": "institution",
-   "title": "Oholei Yosef Yitzchak Lubavitch school in El Kelaa M'Gouna, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in El Kelaa M'Gouna, one of the network's towns and villages (closed; when, from the Joint's files, is in endHow)",
    "who": [],
    "sentBy": "",
    "place": {
@@ -9257,9 +9512,10 @@
     "lon": -6.128
    },
    "from": "1952",
-   "end": null,
+   "end": "1961-12",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf"
    ],
    "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
    "via": "our research",
@@ -9267,12 +9523,16 @@
    "listings": [
     "117865"
    ],
-   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; no. 49 of the list of 69"
+   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; no. 49 of the list of 69",
+   "endAfter": "1953-01",
+   "endHow": "by the end of 1961: not among the 26 small towns and villages (nor the main towns) on the Joint's table of Lubavitch schools of 31 Dec 1961, so it closed between its last notebook list and the end of 1961; the Joint's 1958-61 budgets give the villages as one sum ('Villages', 'Small villages'), so they do not name it. Revisit: the Joint's 1955-57 files (MO.88-91) may narrow it.",
+   "endIsPlaceholder": true,
+   "revisit": "End: a window, not a date (see endHow)."
   },
   {
    "id": "mor-nb-asfalou-tinghir",
    "kind": "institution",
-   "title": "Oholei Yosef Yitzchak Lubavitch school in אספאלם טינגיר (Tinghir), one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in אספאלם טינגיר (Tinghir), one of the network's towns and villages (closed; when, from the Joint's files, is in endHow)",
    "who": [],
    "sentBy": "",
    "place": {
@@ -9280,9 +9540,10 @@
     "name_he": "אספאלם טינגיר / אספאלו תינגיר"
    },
    "from": "1952",
-   "end": null,
+   "end": "1961-12",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf"
    ],
    "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
    "via": "our research",
@@ -9290,12 +9551,16 @@
    "listings": [
     "117865"
    ],
-   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; no. 48 of the list of 69"
+   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; no. 48 of the list of 69",
+   "endAfter": "1953-01",
+   "endHow": "by the end of 1961: not among the 26 small towns and villages (nor the main towns) on the Joint's table of Lubavitch schools of 31 Dec 1961, so it closed between its last notebook list and the end of 1961; the Joint's 1958-61 budgets give the villages as one sum ('Villages', 'Small villages'), so they do not name it. Revisit: the Joint's 1955-57 files (MO.88-91) may narrow it.",
+   "endIsPlaceholder": true,
+   "revisit": "End: a window, not a date (see endHow)."
   },
   {
    "id": "mor-nb-tizi-telouet",
    "kind": "institution",
-   "title": "Oholei Yosef Yitzchak Lubavitch school in תיזרי תליואת, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in תיזרי תליואת, one of the network's towns and villages (closed; when, from the Joint's files, is in endHow)",
    "who": [],
    "sentBy": "",
    "place": {
@@ -9303,9 +9568,10 @@
     "name_he": "תיזרי תליואת"
    },
    "from": "1952",
-   "end": null,
+   "end": "1961-12",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf"
    ],
    "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
    "via": "our research",
@@ -9313,12 +9579,16 @@
    "listings": [
     "117865"
    ],
-   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; not in the list of 69 (Av 5712 to Jan 1953)"
+   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; not in the list of 69 (Av 5712 to Jan 1953)",
+   "endAfter": "1952-07",
+   "endHow": "by the end of 1961: not among the 26 small towns and villages (nor the main towns) on the Joint's table of Lubavitch schools of 31 Dec 1961, so it closed between its last notebook list and the end of 1961; the Joint's 1958-61 budgets give the villages as one sum ('Villages', 'Small villages'), so they do not name it. Revisit: the Joint's 1955-57 files (MO.88-91) may narrow it.",
+   "endIsPlaceholder": true,
+   "revisit": "End: a window, not a date (see endHow)."
   },
   {
    "id": "mor-nb-mansouria-zagora",
    "kind": "institution",
-   "title": "Oholei Yosef Yitzchak Lubavitch school in Mansouria (Zagora), one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in Mansouria (Zagora), one of the network's towns and villages (closed; when, from the Joint's files, is in endHow)",
    "who": [],
    "sentBy": "",
    "place": {
@@ -9326,9 +9596,10 @@
     "name_he": "מנצורייא זאגורא / מנצוריא"
    },
    "from": "1952",
-   "end": null,
+   "end": "1961-12",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf"
    ],
    "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
    "via": "our research",
@@ -9336,12 +9607,16 @@
    "listings": [
     "117865"
    ],
-   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; no. 32 of the list of 69"
+   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; no. 32 of the list of 69",
+   "endAfter": "1953-01",
+   "endHow": "by the end of 1961: not among the 26 small towns and villages (nor the main towns) on the Joint's table of Lubavitch schools of 31 Dec 1961, so it closed between its last notebook list and the end of 1961; the Joint's 1958-61 budgets give the villages as one sum ('Villages', 'Small villages'), so they do not name it. Revisit: the Joint's 1955-57 files (MO.88-91) may narrow it.",
+   "endIsPlaceholder": true,
+   "revisit": "End: a window, not a date (see endHow)."
   },
   {
    "id": "mor-nb-astour-zagora",
    "kind": "institution",
-   "title": "Oholei Yosef Yitzchak Lubavitch school in אסתור זאגורא (Zagora), one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in אסתור זאגורא (Zagora), one of the network's towns and villages (closed; when, from the Joint's files, is in endHow)",
    "who": [],
    "sentBy": "",
    "place": {
@@ -9349,9 +9624,10 @@
     "name_he": "אסתור זאגורא / אסתור"
    },
    "from": "1952",
-   "end": null,
+   "end": "1961-12",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf"
    ],
    "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
    "via": "our research",
@@ -9359,12 +9635,16 @@
    "listings": [
     "117865"
    ],
-   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; no. 33 of the list of 69"
+   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; no. 33 of the list of 69",
+   "endAfter": "1953-01",
+   "endHow": "by the end of 1961: not among the 26 small towns and villages (nor the main towns) on the Joint's table of Lubavitch schools of 31 Dec 1961, so it closed between its last notebook list and the end of 1961; the Joint's 1958-61 budgets give the villages as one sum ('Villages', 'Small villages'), so they do not name it. Revisit: the Joint's 1955-57 files (MO.88-91) may narrow it.",
+   "endIsPlaceholder": true,
+   "revisit": "End: a window, not a date (see endHow)."
   },
   {
    "id": "mor-nb-outat",
    "kind": "institution",
-   "title": "Oholei Yosef Yitzchak Lubavitch school in Outat El Haj, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in Outat El Haj, one of the network's towns and villages (closed; when, from the Joint's files, is in endHow)",
    "who": [],
    "sentBy": "",
    "place": {
@@ -9374,9 +9654,14 @@
     "lon": -3.705
    },
    "from": "1952",
-   "end": null,
+   "end": "1969-10",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0344.pdf",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0318.pdf",
+    "https://search.archives.jdc.org/multimedia/Documents/NY_AR65-74/NY65-74_CR/NY65-74_CR_025/NY65-74_CR_025_0720.pdf",
+    "https://search.archives.jdc.org/multimedia/Documents/NY_AR65-74/NY65-74_CR/NY65-74_CR_025/NY65-74_CR_025_0613.pdf"
    ],
    "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
    "via": "our research",
@@ -9384,12 +9669,16 @@
    "listings": [
     "117865"
    ],
-   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; no. 62 of the list of 69"
+   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; no. 62 of the list of 69",
+   "endAfter": "1963-05",
+   "endHow": "closed between May 1963 and October 1969: 'Outat el Hadj': 60 pupils on 31 Dec 1961, 50 on 31 May 1962, 50 on 24 Oct 1962 (the Joint's table of Lubavitch pupils by town (31 Dec 1961, 31 May 1962, 24 Oct 1962)); 'Outat el Hadj': 50 on 31 Dec 1962, 50 on 1 May 1963 (the Joint's table of 31 Dec 1962 and 1 May 1963); in March 1969 the Joint proposed closing 'the Lubavitch schools in the small communities' (Beni Mellal and 'a dozen other schools in similar communities' were still open); Abramovitch's report on his visit of 7-17 Oct 1969: 'The Lubavitch schools in the small towns like Erfoud, Midelt, Kasr-es-Souk were closed because the number of pupils was small and moreover, no teachers could be found to go to these towns. The Lubavitch program is confined to Casablanca'. Revisit: no document found yet that names its own closing.",
+   "endIsPlaceholder": true,
+   "revisit": "End: a window, not a date (see endHow)."
   },
   {
    "id": "mor-nb-petitjean",
    "kind": "institution",
-   "title": "Oholei Yosef Yitzchak Lubavitch school in Petitjean (today Sidi Kacem), one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in Petitjean (today Sidi Kacem), one of the network's towns and villages (closed; when, from the Joint's files, is in endHow)",
    "who": [],
    "sentBy": "",
    "place": {
@@ -9399,9 +9688,10 @@
     "lon": -5.708
    },
    "from": "1952",
-   "end": null,
+   "end": "1961-12",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf"
    ],
    "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
    "via": "our research",
@@ -9409,12 +9699,16 @@
    "listings": [
     "117865"
    ],
-   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; not in the list of 69 (Av 5712 to Jan 1953)"
+   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; not in the list of 69 (Av 5712 to Jan 1953)",
+   "endAfter": "1952-07",
+   "endHow": "by the end of 1961: not among the 26 small towns and villages (nor the main towns) on the Joint's table of Lubavitch schools of 31 Dec 1961, so it closed between its last notebook list and the end of 1961; the Joint's 1958-61 budgets give the villages as one sum ('Villages', 'Small villages'), so they do not name it. Revisit: the Joint's 1955-57 files (MO.88-91) may narrow it.",
+   "endIsPlaceholder": true,
+   "revisit": "End: a window, not a date (see endHow)."
   },
   {
    "id": "mor-nb-tizgin",
    "kind": "institution",
-   "title": "Oholei Yosef Yitzchak Lubavitch school in תיזגין, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in תיזגין, one of the network's towns and villages (closed; when, from the Joint's files, is in endHow)",
    "who": [],
    "sentBy": "",
    "place": {
@@ -9422,9 +9716,10 @@
     "name_he": "תיזגין"
    },
    "from": "1952",
-   "end": null,
+   "end": "1961-12",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf"
    ],
    "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
    "via": "our research",
@@ -9432,12 +9727,16 @@
    "listings": [
     "117865"
    ],
-   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; no. 8 of the list of 69"
+   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; no. 8 of the list of 69",
+   "endAfter": "1953-01",
+   "endHow": "by the end of 1961: not among the 26 small towns and villages (nor the main towns) on the Joint's table of Lubavitch schools of 31 Dec 1961, so it closed between its last notebook list and the end of 1961; the Joint's 1958-61 budgets give the villages as one sum ('Villages', 'Small villages'), so they do not name it. Revisit: the Joint's 1955-57 files (MO.88-91) may narrow it.",
+   "endIsPlaceholder": true,
+   "revisit": "End: a window, not a date (see endHow)."
   },
   {
    "id": "mor-nb-rissani",
    "kind": "institution",
-   "title": "Oholei Yosef Yitzchak Lubavitch school in Rissani, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in Rissani, one of the network's towns and villages (closed; when, from the Joint's files, is in endHow)",
    "who": [],
    "sentBy": "",
    "place": {
@@ -9447,9 +9746,14 @@
     "lon": -4.264
    },
    "from": "1952",
-   "end": null,
+   "end": "1969-10",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0344.pdf",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0318.pdf",
+    "https://search.archives.jdc.org/multimedia/Documents/NY_AR65-74/NY65-74_CR/NY65-74_CR_025/NY65-74_CR_025_0720.pdf",
+    "https://search.archives.jdc.org/multimedia/Documents/NY_AR65-74/NY65-74_CR/NY65-74_CR_025/NY65-74_CR_025_0613.pdf"
    ],
    "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
    "via": "our research",
@@ -9458,12 +9762,16 @@
     "117865"
    ],
    "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; no. 52 of the list of 69",
-   "ourNote": "Also among Erfoud's village schools under Rabbi Crispin (the book, p. 86)."
+   "ourNote": "Also among Erfoud's village schools under Rabbi Crispin (the book, p. 86).",
+   "endAfter": "1965-03",
+   "endHow": "closed between March 1965 and October 1969: 'Rissani': 64 pupils on 31 Dec 1961, 73 on 31 May 1962, 73 on 24 Oct 1962 (the Joint's table of Lubavitch pupils by town (31 Dec 1961, 31 May 1962, 24 Oct 1962)); 'Rissani': 70 on 31 Dec 1962, 50 on 1 May 1963 (the Joint's table of 31 Dec 1962 and 1 May 1963); Abramovitch, Feb-Mar 1965, still counts 'very small children in provincial communities like Midelt, Erfoud, Risani and elsewhere'; in March 1969 the Joint proposed closing 'the Lubavitch schools in the small communities' (Beni Mellal and 'a dozen other schools in similar communities' were still open); Abramovitch's report on his visit of 7-17 Oct 1969: 'The Lubavitch schools in the small towns like Erfoud, Midelt, Kasr-es-Souk were closed because the number of pupils was small and moreover, no teachers could be found to go to these towns. The Lubavitch program is confined to Casablanca'. Revisit: no document found yet that names its own closing.",
+   "endIsPlaceholder": true,
+   "revisit": "End: a window, not a date (see endHow)."
   },
   {
    "id": "mor-nb-sifa",
    "kind": "institution",
-   "title": "Oholei Yosef Yitzchak Lubavitch school in סיפא, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in סיפא, one of the network's towns and villages (closed; when, from the Joint's files, is in endHow)",
    "who": [],
    "sentBy": "",
    "place": {
@@ -9471,9 +9779,10 @@
     "name_he": "סיפא"
    },
    "from": "1952",
-   "end": null,
+   "end": "1961-12",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf"
    ],
    "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
    "via": "our research",
@@ -9481,12 +9790,16 @@
    "listings": [
     "117865"
    ],
-   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; no. 53 of the list of 69"
+   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; no. 53 of the list of 69",
+   "endAfter": "1953-01",
+   "endHow": "by the end of 1961: not among the 26 small towns and villages (nor the main towns) on the Joint's table of Lubavitch schools of 31 Dec 1961, so it closed between its last notebook list and the end of 1961; the Joint's 1958-61 budgets give the villages as one sum ('Villages', 'Small villages'), so they do not name it. Revisit: the Joint's 1955-57 files (MO.88-91) may narrow it.",
+   "endIsPlaceholder": true,
+   "revisit": "End: a window, not a date (see endHow)."
   },
   {
    "id": "mor-nb-tinjdad",
    "kind": "institution",
-   "title": "Oholei Yosef Yitzchak Lubavitch school in Tinjdad, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in Tinjdad, one of the network's towns and villages (closed; when, from the Joint's files, is in endHow)",
    "who": [],
    "sentBy": "",
    "place": {
@@ -9496,9 +9809,10 @@
     "lon": -5.026
    },
    "from": "1952",
-   "end": null,
+   "end": "1962-10",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf"
    ],
    "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
    "via": "our research",
@@ -9507,12 +9821,14 @@
     "117865"
    ],
    "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; no. 50 of the list of 69",
-   "ourNote": "Also among Erfoud's village schools under Rabbi Crispin (the book, p. 86)."
+   "ourNote": "Also among Erfoud's village schools under Rabbi Crispin (the book, p. 86).",
+   "endAfter": "1962-05",
+   "endHow": "closed between 31 May and 24 Oct 1962: 'Tinejdad': 30 pupils on 31 Dec 1961, 10 on 31 May 1962, - on 24 Oct 1962 (the Joint's table of Lubavitch pupils by town (31 Dec 1961, 31 May 1962, 24 Oct 1962))"
   },
   {
    "id": "mor-nb-goulmima",
    "kind": "institution",
-   "title": "Oholei Yosef Yitzchak Lubavitch school in Goulmima, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in Goulmima, one of the network's towns and villages (closed; when, from the Joint's files, is in endHow)",
    "who": [],
    "sentBy": "",
    "place": {
@@ -9522,9 +9838,10 @@
     "lon": -4.958
    },
    "from": "1952",
-   "end": null,
+   "end": "1961-12",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf"
    ],
    "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
    "via": "our research",
@@ -9532,12 +9849,16 @@
    "listings": [
     "117865"
    ],
-   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; no. 51 of the list of 69"
+   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; no. 51 of the list of 69",
+   "endAfter": "1953-01",
+   "endHow": "by the end of 1961: not among the 26 small towns and villages (nor the main towns) on the Joint's table of Lubavitch schools of 31 Dec 1961, so it closed between its last notebook list and the end of 1961; the Joint's 1958-61 budgets give the villages as one sum ('Villages', 'Small villages'), so they do not name it. Revisit: the Joint's 1955-57 files (MO.88-91) may narrow it.",
+   "endIsPlaceholder": true,
+   "revisit": "End: a window, not a date (see endHow)."
   },
   {
    "id": "mor-nb-jorf",
    "kind": "institution",
-   "title": "Oholei Yosef Yitzchak Lubavitch school in Jorf, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in Jorf, one of the network's towns and villages (closed; when, from the Joint's files, is in endHow)",
    "who": [],
    "sentBy": "",
    "place": {
@@ -9547,9 +9868,14 @@
     "lon": -4.403
    },
    "from": "1952",
-   "end": null,
+   "end": "1969-10",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0344.pdf",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0318.pdf",
+    "https://search.archives.jdc.org/multimedia/Documents/NY_AR65-74/NY65-74_CR/NY65-74_CR_025/NY65-74_CR_025_0720.pdf",
+    "https://search.archives.jdc.org/multimedia/Documents/NY_AR65-74/NY65-74_CR/NY65-74_CR_025/NY65-74_CR_025_0613.pdf"
    ],
    "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
    "via": "our research",
@@ -9558,12 +9884,16 @@
     "117865"
    ],
    "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; no. 54 of the list of 69",
-   "ourNote": "Also among Erfoud's village schools under Rabbi Crispin (the book, p. 86)."
+   "ourNote": "Also among Erfoud's village schools under Rabbi Crispin (the book, p. 86).",
+   "endAfter": "1963-05",
+   "endHow": "closed between May 1963 and October 1969: 'Jorf-Erfoud': 36 pupils on 31 Dec 1961, 40 on 31 May 1962, 40 on 24 Oct 1962 (the Joint's table of Lubavitch pupils by town (31 Dec 1961, 31 May 1962, 24 Oct 1962)); 'Jorf': 40 on 31 Dec 1962, 30 on 1 May 1963 (the Joint's table of 31 Dec 1962 and 1 May 1963); in March 1969 the Joint proposed closing 'the Lubavitch schools in the small communities' (Beni Mellal and 'a dozen other schools in similar communities' were still open); Abramovitch's report on his visit of 7-17 Oct 1969: 'The Lubavitch schools in the small towns like Erfoud, Midelt, Kasr-es-Souk were closed because the number of pupils was small and moreover, no teachers could be found to go to these towns. The Lubavitch program is confined to Casablanca'. Revisit: no document found yet that names its own closing.",
+   "endIsPlaceholder": true,
+   "revisit": "End: a window, not a date (see endHow)."
   },
   {
    "id": "mor-nb-zerktan",
    "kind": "institution",
-   "title": "Oholei Yosef Yitzchak Lubavitch school in זארקטאן, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in זארקטאן, one of the network's towns and villages (closed; when, from the Joint's files, is in endHow)",
    "who": [],
    "sentBy": "",
    "place": {
@@ -9571,9 +9901,10 @@
     "name_he": "זארקטאן"
    },
    "from": "1952",
-   "end": null,
+   "end": "1961-12",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf"
    ],
    "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
    "via": "our research",
@@ -9581,12 +9912,16 @@
    "listings": [
     "117865"
    ],
-   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; not in the list of 69 (Av 5712 to Jan 1953)"
+   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; not in the list of 69 (Av 5712 to Jan 1953)",
+   "endAfter": "1952-07",
+   "endHow": "by the end of 1961: not among the 26 small towns and villages (nor the main towns) on the Joint's table of Lubavitch schools of 31 Dec 1961, so it closed between its last notebook list and the end of 1961; the Joint's 1958-61 budgets give the villages as one sum ('Villages', 'Small villages'), so they do not name it. Revisit: the Joint's 1955-57 files (MO.88-91) may narrow it.",
+   "endIsPlaceholder": true,
+   "revisit": "End: a window, not a date (see endHow)."
   },
   {
    "id": "mor-nb-rich",
    "kind": "institution",
-   "title": "Oholei Yosef Yitzchak Lubavitch school in Rich, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in Rich, one of the network's towns and villages (closed; when, from the Joint's files, is in endHow)",
    "who": [],
    "sentBy": "",
    "place": {
@@ -9596,9 +9931,14 @@
     "lon": -4.503
    },
    "from": "1952",
-   "end": null,
+   "end": "1969-10",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0344.pdf",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0318.pdf",
+    "https://search.archives.jdc.org/multimedia/Documents/NY_AR65-74/NY65-74_CR/NY65-74_CR_025/NY65-74_CR_025_0720.pdf",
+    "https://search.archives.jdc.org/multimedia/Documents/NY_AR65-74/NY65-74_CR/NY65-74_CR_025/NY65-74_CR_025_0613.pdf"
    ],
    "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
    "via": "our research",
@@ -9607,12 +9947,16 @@
     "117865"
    ],
    "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; no. 57 of the list of 69",
-   "ourNote": "Also among Erfoud's village schools under Rabbi Crispin (the book, p. 86)."
+   "ourNote": "Also among Erfoud's village schools under Rabbi Crispin (the book, p. 86).",
+   "endAfter": "1963-05",
+   "endHow": "closed between May 1963 and October 1969: 'Rich': 60 pupils on 31 Dec 1961, 50 on 31 May 1962, 50 on 24 Oct 1962 (the Joint's table of Lubavitch pupils by town (31 Dec 1961, 31 May 1962, 24 Oct 1962)); 'Rich': 67 on 31 Dec 1962, 50 on 1 May 1963 (the Joint's table of 31 Dec 1962 and 1 May 1963); in March 1969 the Joint proposed closing 'the Lubavitch schools in the small communities' (Beni Mellal and 'a dozen other schools in similar communities' were still open); Abramovitch's report on his visit of 7-17 Oct 1969: 'The Lubavitch schools in the small towns like Erfoud, Midelt, Kasr-es-Souk were closed because the number of pupils was small and moreover, no teachers could be found to go to these towns. The Lubavitch program is confined to Casablanca'. Revisit: no document found yet that names its own closing.",
+   "endIsPlaceholder": true,
+   "revisit": "End: a window, not a date (see endHow)."
   },
   {
    "id": "mor-nb-tagmout",
    "kind": "institution",
-   "title": "Oholei Yosef Yitzchak Lubavitch school in תאגמית, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in תאגמית, one of the network's towns and villages (closed; when, from the Joint's files, is in endHow)",
    "who": [],
    "sentBy": "",
    "place": {
@@ -9620,9 +9964,10 @@
     "name_he": "תאגמית / תאגמות"
    },
    "from": "1952",
-   "end": null,
+   "end": "1961-12",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf"
    ],
    "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
    "via": "our research",
@@ -9630,12 +9975,16 @@
    "listings": [
     "117865"
    ],
-   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; no. 10 of the list of 69"
+   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; no. 10 of the list of 69",
+   "endAfter": "1953-01",
+   "endHow": "by the end of 1961: not among the 26 small towns and villages (nor the main towns) on the Joint's table of Lubavitch schools of 31 Dec 1961, so it closed between its last notebook list and the end of 1961; the Joint's 1958-61 budgets give the villages as one sum ('Villages', 'Small villages'), so they do not name it. Revisit: the Joint's 1955-57 files (MO.88-91) may narrow it.",
+   "endIsPlaceholder": true,
+   "revisit": "End: a window, not a date (see endHow)."
   },
   {
    "id": "mor-nb-el-aioun",
    "kind": "institution",
-   "title": "Oholei Yosef Yitzchak Lubavitch school in El Aioun, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in El Aioun, one of the network's towns and villages (closed; when, from the Joint's files, is in endHow)",
    "who": [],
    "sentBy": "",
    "place": {
@@ -9645,9 +9994,10 @@
     "lon": -2.505
    },
    "from": "1952",
-   "end": null,
+   "end": "1961-12",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf"
    ],
    "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
    "via": "our research",
@@ -9655,12 +10005,16 @@
    "listings": [
     "117865"
    ],
-   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; no. 66 of the list of 69"
+   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; no. 66 of the list of 69",
+   "endAfter": "1953-01",
+   "endHow": "by the end of 1961: not among the 26 small towns and villages (nor the main towns) on the Joint's table of Lubavitch schools of 31 Dec 1961, so it closed between its last notebook list and the end of 1961; the Joint's 1958-61 budgets give the villages as one sum ('Villages', 'Small villages'), so they do not name it. Revisit: the Joint's 1955-57 files (MO.88-91) may narrow it.",
+   "endIsPlaceholder": true,
+   "revisit": "End: a window, not a date (see endHow)."
   },
   {
    "id": "mor-nb-berguent",
    "kind": "institution",
-   "title": "Oholei Yosef Yitzchak Lubavitch school in Berguent (today Ain Bni Mathar), one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in Berguent (today Ain Bni Mathar), one of the network's towns and villages (closed; when, from the Joint's files, is in endHow)",
    "who": [],
    "sentBy": "",
    "place": {
@@ -9670,9 +10024,10 @@
     "lon": -2.025
    },
    "from": "1952",
-   "end": null,
+   "end": "1961-12",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf"
    ],
    "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
    "via": "our research",
@@ -9680,12 +10035,16 @@
    "listings": [
     "117865"
    ],
-   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; no. 63 of the list of 69"
+   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; no. 63 of the list of 69",
+   "endAfter": "1953-01",
+   "endHow": "by the end of 1961: not among the 26 small towns and villages (nor the main towns) on the Joint's table of Lubavitch schools of 31 Dec 1961, so it closed between its last notebook list and the end of 1961; the Joint's 1958-61 budgets give the villages as one sum ('Villages', 'Small villages'), so they do not name it. Revisit: the Joint's 1955-57 files (MO.88-91) may narrow it.",
+   "endIsPlaceholder": true,
+   "revisit": "End: a window, not a date (see endHow)."
   },
   {
    "id": "mor-nb-berfan",
    "kind": "institution",
-   "title": "Oholei Yosef Yitzchak Lubavitch school in ברפאן, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in ברפאן, one of the network's towns and villages (closed; when, from the Joint's files, is in endHow)",
    "who": [],
    "sentBy": "",
    "place": {
@@ -9693,9 +10052,10 @@
     "name_he": "ברפאן"
    },
    "from": "1952",
-   "end": null,
+   "end": "1961-12",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf"
    ],
    "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
    "via": "our research",
@@ -9703,12 +10063,16 @@
    "listings": [
     "117865"
    ],
-   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; not in the list of 69 (Av 5712 to Jan 1953)"
+   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; not in the list of 69 (Av 5712 to Jan 1953)",
+   "endAfter": "1952-07",
+   "endHow": "by the end of 1961: not among the 26 small towns and villages (nor the main towns) on the Joint's table of Lubavitch schools of 31 Dec 1961, so it closed between its last notebook list and the end of 1961; the Joint's 1958-61 budgets give the villages as one sum ('Villages', 'Small villages'), so they do not name it. Revisit: the Joint's 1955-57 files (MO.88-91) may narrow it.",
+   "endIsPlaceholder": true,
+   "revisit": "End: a window, not a date (see endHow)."
   },
   {
    "id": "mor-nb-achkir",
    "kind": "institution",
-   "title": "Oholei Yosef Yitzchak Lubavitch school in אחכיר, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in אחכיר, one of the network's towns and villages (closed; when, from the Joint's files, is in endHow)",
    "who": [],
    "sentBy": "",
    "place": {
@@ -9716,9 +10080,10 @@
     "name_he": "אחכיר"
    },
    "from": "1952",
-   "end": null,
+   "end": "1961-12",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf"
    ],
    "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
    "via": "our research",
@@ -9726,12 +10091,16 @@
    "listings": [
     "117865"
    ],
-   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; not in the list of 69 (Av 5712 to Jan 1953)"
+   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; not in the list of 69 (Av 5712 to Jan 1953)",
+   "endAfter": "1952-07",
+   "endHow": "by the end of 1961: not among the 26 small towns and villages (nor the main towns) on the Joint's table of Lubavitch schools of 31 Dec 1961, so it closed between its last notebook list and the end of 1961; the Joint's 1958-61 budgets give the villages as one sum ('Villages', 'Small villages'), so they do not name it. Revisit: the Joint's 1955-57 files (MO.88-91) may narrow it.",
+   "endIsPlaceholder": true,
+   "revisit": "End: a window, not a date (see endHow)."
   },
   {
    "id": "mor-nb-taza",
    "kind": "institution",
-   "title": "Oholei Yosef Yitzchak Lubavitch school in Taza, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in Taza, one of the network's towns and villages (closed; when, from the Joint's files, is in endHow)",
    "who": [],
    "sentBy": "",
    "place": {
@@ -9741,9 +10110,10 @@
     "lon": -4.01
    },
    "from": "1952",
-   "end": null,
+   "end": "1961-12",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf"
    ],
    "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
    "via": "our research",
@@ -9751,12 +10121,16 @@
    "listings": [
     "117865"
    ],
-   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; no. 68 of the list of 69"
+   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; no. 68 of the list of 69",
+   "endAfter": "1953-01",
+   "endHow": "by the end of 1961: not among the 26 small towns and villages (nor the main towns) on the Joint's table of Lubavitch schools of 31 Dec 1961, so it closed between its last notebook list and the end of 1961; the Joint's 1958-61 budgets give the villages as one sum ('Villages', 'Small villages'), so they do not name it. Revisit: the Joint's 1955-57 files (MO.88-91) may narrow it.",
+   "endIsPlaceholder": true,
+   "revisit": "End: a window, not a date (see endHow)."
   },
   {
    "id": "mor-nb-tanant",
    "kind": "institution",
-   "title": "Oholei Yosef Yitzchak Lubavitch school in Tanant, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in Tanant, one of the network's towns and villages (closed; when, from the Joint's files, is in endHow)",
    "who": [],
    "sentBy": "",
    "place": {
@@ -9764,9 +10138,10 @@
     "name_he": "תאנאנת"
    },
    "from": "1952",
-   "end": null,
+   "end": "1961-12",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf"
    ],
    "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
    "via": "our research",
@@ -9774,12 +10149,16 @@
    "listings": [
     "117865"
    ],
-   "fromNote": "first in the list for Menachem Av 5712 to the end of January 1953, p. 375 (the list of 69); no. 4 of the list of 69"
+   "fromNote": "first in the list for Menachem Av 5712 to the end of January 1953, p. 375 (the list of 69); no. 4 of the list of 69",
+   "endAfter": "1953-01",
+   "endHow": "by the end of 1961: not among the 26 small towns and villages (nor the main towns) on the Joint's table of Lubavitch schools of 31 Dec 1961, so it closed between its last notebook list and the end of 1961; the Joint's 1958-61 budgets give the villages as one sum ('Villages', 'Small villages'), so they do not name it. Revisit: the Joint's 1955-57 files (MO.88-91) may narrow it.",
+   "endIsPlaceholder": true,
+   "revisit": "End: a window, not a date (see endHow)."
   },
   {
    "id": "mor-nb-ait-rba",
    "kind": "institution",
-   "title": "Oholei Yosef Yitzchak Lubavitch school in איית רבע, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in איית רבע, one of the network's towns and villages (closed; when, from the Joint's files, is in endHow)",
    "who": [],
    "sentBy": "",
    "place": {
@@ -9787,9 +10166,10 @@
     "name_he": "איית רבע"
    },
    "from": "1952",
-   "end": null,
+   "end": "1961-12",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf"
    ],
    "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
    "via": "our research",
@@ -9797,12 +10177,16 @@
    "listings": [
     "117865"
    ],
-   "fromNote": "first in the list for Menachem Av 5712 to the end of January 1953, p. 375 (the list of 69); no. 9 of the list of 69"
+   "fromNote": "first in the list for Menachem Av 5712 to the end of January 1953, p. 375 (the list of 69); no. 9 of the list of 69",
+   "endAfter": "1953-01",
+   "endHow": "by the end of 1961: not among the 26 small towns and villages (nor the main towns) on the Joint's table of Lubavitch schools of 31 Dec 1961, so it closed between its last notebook list and the end of 1961; the Joint's 1958-61 budgets give the villages as one sum ('Villages', 'Small villages'), so they do not name it. Revisit: the Joint's 1955-57 files (MO.88-91) may narrow it.",
+   "endIsPlaceholder": true,
+   "revisit": "End: a window, not a date (see endHow)."
   },
   {
    "id": "mor-nb-tizgi",
    "kind": "institution",
-   "title": "Oholei Yosef Yitzchak Lubavitch school in תיזגי, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in תיזגי, one of the network's towns and villages (closed; when, from the Joint's files, is in endHow)",
    "who": [],
    "sentBy": "",
    "place": {
@@ -9810,9 +10194,10 @@
     "name_he": "תיזגי"
    },
    "from": "1952",
-   "end": null,
+   "end": "1961-12",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf"
    ],
    "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
    "via": "our research",
@@ -9820,12 +10205,16 @@
    "listings": [
     "117865"
    ],
-   "fromNote": "first in the list for Menachem Av 5712 to the end of January 1953, p. 375 (the list of 69); no. 16 of the list of 69"
+   "fromNote": "first in the list for Menachem Av 5712 to the end of January 1953, p. 375 (the list of 69); no. 16 of the list of 69",
+   "endAfter": "1953-01",
+   "endHow": "by the end of 1961: not among the 26 small towns and villages (nor the main towns) on the Joint's table of Lubavitch schools of 31 Dec 1961, so it closed between its last notebook list and the end of 1961; the Joint's 1958-61 budgets give the villages as one sum ('Villages', 'Small villages'), so they do not name it. Revisit: the Joint's 1955-57 files (MO.88-91) may narrow it.",
+   "endIsPlaceholder": true,
+   "revisit": "End: a window, not a date (see endHow)."
   },
   {
    "id": "mor-nb-imini",
    "kind": "institution",
-   "title": "Oholei Yosef Yitzchak Lubavitch school in Imini, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in Imini, one of the network's towns and villages (closed; when, from the Joint's files, is in endHow)",
    "who": [],
    "sentBy": "",
    "place": {
@@ -9833,9 +10222,12 @@
     "name_he": "ימיני"
    },
    "from": "1952",
-   "end": null,
+   "end": "1965-12",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0344.pdf",
+    "https://search.archives.jdc.org/multimedia/Documents/NY_AR65-74/NY65-74_CR/NY65-74_CR_025/NY65-74_CR_025_0703.pdf"
    ],
    "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
    "via": "our research",
@@ -9843,12 +10235,16 @@
    "listings": [
     "117865"
    ],
-   "fromNote": "first in the list for Menachem Av 5712 to the end of January 1953, p. 375 (the list of 69); no. 19 of the list of 69"
+   "fromNote": "first in the list for Menachem Av 5712 to the end of January 1953, p. 375 (the list of 69); no. 19 of the list of 69",
+   "endAfter": "1963-05",
+   "endHow": "closed between May 1963 and December 1965: 'Emtartscourt Imini': 15 pupils on 31 Dec 1961, 15 on 31 May 1962, 15 on 24 Oct 1962 (the Joint's table of Lubavitch pupils by town (31 Dec 1961, 31 May 1962, 24 Oct 1962)); 'Imini': 16 on 31 Dec 1962, 16 on 1 May 1963 (the Joint's table of 31 Dec 1962 and 1 May 1963); then Abramovitch's report on his visit of 20-31 Dec 1965: 'In the past the OH and the Lubavitch had many schools in villages ... The villages have disappeared.' Revisit: nothing found yet that names the village between those dates.",
+   "endIsPlaceholder": true,
+   "revisit": "End: a window, not a date (see endHow)."
   },
   {
    "id": "mor-nb-arimimt-zagora",
    "kind": "institution",
-   "title": "Oholei Yosef Yitzchak Lubavitch school in ערימימת זאגורא (Zagora), one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in ערימימת זאגורא (Zagora), one of the network's towns and villages (closed; when, from the Joint's files, is in endHow)",
    "who": [],
    "sentBy": "",
    "place": {
@@ -9856,9 +10252,10 @@
     "name_he": "ערימימת זאגורא"
    },
    "from": "1952",
-   "end": null,
+   "end": "1962-05",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf"
    ],
    "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
    "via": "our research",
@@ -9866,12 +10263,14 @@
    "listings": [
     "117865"
    ],
-   "fromNote": "first in the list for Menachem Av 5712 to the end of January 1953, p. 375 (the list of 69); no. 31 of the list of 69"
+   "fromNote": "first in the list for Menachem Av 5712 to the end of January 1953, p. 375 (the list of 69); no. 31 of the list of 69",
+   "endAfter": "1961-12",
+   "endHow": "closed between 31 Dec 1961 and 31 May 1962: 'Aromynat Zagna': 20 pupils on 31 Dec 1961, 0 on 31 May 1962, - on 24 Oct 1962 (the Joint's table of Lubavitch pupils by town (31 Dec 1961, 31 May 1962, 24 Oct 1962))"
   },
   {
    "id": "mor-nb-ouled-yaakoub-skoura",
    "kind": "institution",
-   "title": "Oholei Yosef Yitzchak Lubavitch school in Ouled Yaakoub (Skoura), one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in Ouled Yaakoub (Skoura), one of the network's towns and villages (closed; when, from the Joint's files, is in endHow)",
    "who": [],
    "sentBy": "",
    "place": {
@@ -9881,9 +10280,12 @@
     "lon": -6.555
    },
    "from": "1952",
-   "end": null,
+   "end": "1965-12",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0344.pdf",
+    "https://search.archives.jdc.org/multimedia/Documents/NY_AR65-74/NY65-74_CR/NY65-74_CR_025/NY65-74_CR_025_0703.pdf"
    ],
    "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
    "via": "our research",
@@ -9891,12 +10293,16 @@
    "listings": [
     "117865"
    ],
-   "fromNote": "first in the list for Menachem Av 5712 to the end of January 1953, p. 375 (the list of 69); no. 36 of the list of 69"
+   "fromNote": "first in the list for Menachem Av 5712 to the end of January 1953, p. 375 (the list of 69); no. 36 of the list of 69",
+   "endAfter": "1963-05",
+   "endHow": "closed between May 1963 and December 1965: 'Oulad Yacoub - Kous Maguel': 36 pupils on 31 Dec 1961, 40 on 31 May 1962, 40 on 24 Oct 1962 (the Joint's table of Lubavitch pupils by town (31 Dec 1961, 31 May 1962, 24 Oct 1962)); 'Oulad Maguel': 25 on 31 Dec 1962, 25 on 1 May 1963 (the Joint's table of 31 Dec 1962 and 1 May 1963); then Abramovitch's report on his visit of 20-31 Dec 1965: 'In the past the OH and the Lubavitch had many schools in villages ... The villages have disappeared.' Revisit: nothing found yet that names the village between those dates.",
+   "endIsPlaceholder": true,
+   "revisit": "End: a window, not a date (see endHow)."
   },
   {
    "id": "mor-nb-kerrando",
    "kind": "institution",
-   "title": "Oholei Yosef Yitzchak Lubavitch school in Kerrando, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in Kerrando, one of the network's towns and villages (closed; when, from the Joint's files, is in endHow)",
    "who": [],
    "sentBy": "",
    "place": {
@@ -9904,9 +10310,10 @@
     "name_he": "קראנדו"
    },
    "from": "1952",
-   "end": null,
+   "end": "1961-12",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf"
    ],
    "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
    "via": "our research",
@@ -9914,12 +10321,16 @@
    "listings": [
     "117865"
    ],
-   "fromNote": "first in the list for Menachem Av 5712 to the end of January 1953, p. 375 (the list of 69); no. 64 of the list of 69"
+   "fromNote": "first in the list for Menachem Av 5712 to the end of January 1953, p. 375 (the list of 69); no. 64 of the list of 69",
+   "endAfter": "1953-01",
+   "endHow": "by the end of 1961: not among the 26 small towns and villages (nor the main towns) on the Joint's table of Lubavitch schools of 31 Dec 1961, so it closed between its last notebook list and the end of 1961; the Joint's 1958-61 budgets give the villages as one sum ('Villages', 'Small villages'), so they do not name it. Revisit: the Joint's 1955-57 files (MO.88-91) may narrow it.",
+   "endIsPlaceholder": true,
+   "revisit": "End: a window, not a date (see endHow)."
   },
   {
    "id": "mor-nb-martimprey",
    "kind": "institution",
-   "title": "Oholei Yosef Yitzchak Lubavitch school in Martimprey-du-Kiss (today Ahfir), one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in Martimprey-du-Kiss (today Ahfir), one of the network's towns and villages (closed; when, from the Joint's files, is in endHow)",
    "who": [],
    "sentBy": "",
    "place": {
@@ -9929,9 +10340,10 @@
     "lon": -2.101
    },
    "from": "1952",
-   "end": null,
+   "end": "1961-12",
    "sources": [
-    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)",
+    "https://search.archives.jdc.org/multimedia/Documents/Geneva55-64/G55-64_CR/G55-64_CR_210/G55-64_CR_210_0369.pdf"
    ],
    "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
    "via": "our research",
@@ -9939,7 +10351,11 @@
    "listings": [
     "117865"
    ],
-   "fromNote": "first in the list for Menachem Av 5712 to the end of January 1953, p. 375 (the list of 69); no. 65 of the list of 69"
+   "fromNote": "first in the list for Menachem Av 5712 to the end of January 1953, p. 375 (the list of 69); no. 65 of the list of 69",
+   "endAfter": "1953-01",
+   "endHow": "by the end of 1961: not among the 26 small towns and villages (nor the main towns) on the Joint's table of Lubavitch schools of 31 Dec 1961, so it closed between its last notebook list and the end of 1961; the Joint's 1958-61 budgets give the villages as one sum ('Villages', 'Small villages'), so they do not name it. Revisit: the Joint's 1955-57 files (MO.88-91) may narrow it.",
+   "endIsPlaceholder": true,
+   "revisit": "End: a window, not a date (see endHow)."
   }
  ]
 }

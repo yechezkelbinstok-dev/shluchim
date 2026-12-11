@@ -290,7 +290,7 @@ MANUAL += [
       "capitol in Morocco—he was the pioneer in spreading it out'.", sentBy='the Rebbe', listings=['117865'],
       sentByRecord='mor-network', fromNote='the start of 5711 (autumn 1950)'),
     M('mor-sidi-rahal', 'institution', "Lubavitch school in the village of Sidi Rahal, one of the network's village "
-      "schools that a Joint official called 'a complete waste'; closed (when is not known)", [], 'Sidi Rahal', '1951', None,
+      "schools that a Joint official called 'a complete waste'; closed by the end of 1961", [], 'Sidi Rahal', '1951', None,
       [DERHER_MA], "The Derher: 'Why must you spread yourselves throughout the entire Morocco, to more than fifty places? ... "
       "The way you're operating in the village of Sidi Rahcal is a complete waste.' The Joint was loathe to sponsor schools "
       "where the students sat on the ground in cloaks'.", sentByRecord='mor-network', listings=['117865'],
@@ -380,8 +380,8 @@ MANUAL += [
       "The book: 'בשנת תשכ\"ד נוסד בית מדרש לשוחטים בהנהלת הרב איידלמן ... יחד עם הרב שלמה מטוסוב הקים את בית המדרש'; "
       "a photo caption: 'בית מדרש לרבנים בשנת תשמ\"ג ... הרב שלום איידלמן מנהל בית מדרש לרבנים'.",
       sentByRecord='mor-network', listings=['119533'], fromNote='5724 (1963-64)', ongoing=True),
-    M('mor-beni-mellal', 'institution', "Lubavitch school in Beni Mellal: four teachers on the network's partial list of "
-      "1962-63; when it opened and closed is not known", [], 'Beni Mellal', '1962', None, [MBOOK + ', ch. 67, p. 410'],
+    M('mor-beni-mellal', 'institution', "Lubavitch school in Beni Mellal (a yeshiva and a Beis Rivkah): four teachers on the "
+      "network's partial list of 1962-63; closed in 1969", [], 'Beni Mellal', '1962', None, [MBOOK + ', ch. 67, p. 410'],
       "The book, 'ערי מרוקו - מורים', 'רשימה חלקית מהשנים 1962-1963': 'בני מעלאל - יודא הרוש', 'בני מעלאל - עמרם "
       "וואענונו', 'בני מעלאל - דוד ישראל', 'בני מעלאל - יעקב אוחיון'.", sentByRecord='mor-network', listings=['117865'],
       fromIsPlaceholder=True, fromNote='placeholder: the 1962-63 teachers list; it may be older'),
@@ -410,6 +410,19 @@ for _r in MANUAL:
                          "of the Yeshiva commencing with the next new year in October. They want, however, to keep the Yeshiva "
                          "open throughout the summer'; Rabbi Liberow 'is troubled concerning his future'. The book (p. 360): the "
                          "great aliyah shrank Sefrou's community and he ended his shlichus in Morocco in 5724.")
+# all the other closings, from the Joint's tables of pupils, budgets and visit reports (work/history/morocco_closings.py)
+from morocco_notebook import PLACES as MPLACES, last_list as mlast
+import morocco_closings
+morocco_closings.apply(MANUAL, [p[0] for p in MPLACES], mlast)
+for _r in MANUAL:  # Beni Mellal's start, from the same files
+    if _r['id'] == 'mor-beni-mellal':
+        _r['from'] = '1960'
+        _r.pop('fromIsPlaceholder', None)
+        _r['fromNote'] = ("new in 1960: Kirsch (JDC Casablanca), 3 Jan 1961, on Rabbi Gorodetzki's letter of 11 Dec 1960: 'proposal "
+                          "for one-time grants covering installation equipment for the new institutions in Marrakech and "
+                          "Beni-Mellal', which he had already equipped ('a fait accompli'); the 1961 budget has a 'BENI MELLAL "
+                          "Yeshivah'")
+        _r['sources'] = _r['sources'] + [morocco_closings.G % '0460', morocco_closings.G % '0432']
 # what our research adds to veyadata's own records of the same thing
 EXTRA = {'vey-ysh058': "Chabadpedia (Uzbekistan): 'המחלקה בעיר זו המשיכה להתקיים עד אמצע הקיץ תש\"ו' (" + cpd('אוזבקיסטן') + ")."}
 for r in recs:

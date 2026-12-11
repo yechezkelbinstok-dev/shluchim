@@ -123,7 +123,7 @@ def notebook_records():
         where = f"no. {n69} of the list of 69" if n69 else "not in the list of 69 (Av 5712 to Jan 1953)"
         r = dict(id='mor-nb-' + key, kind='institution',
                  title=f"Oholei Yosef Yitzchak Lubavitch school in {name}, one of the network's towns and villages "
-                       f"(closed when its Jews left; when is not known)",
+                       f"(closed; when, from the Joint's files, is in endHow)",
                  who=[], sentBy='', place=place, **{'from': frm}, end=None,
                  sources=[BOOK + ', ch. 57, pp. 372-375 (Rabbi Matusof\'s notebook)'], quote=QUOTE, via='our research',
                  sentByRecord='mor-network', listings=['117865'], fromNote=f"{how}; {where}")
@@ -131,3 +131,12 @@ def notebook_records():
             r['ourNote'] = NOTES[key]
         out.append(r)
     return out
+
+
+def last_list(key):
+    """The last date a notebook village is documented open: the end of the list of 69 (January 1953) if it is in it,
+    else the end of the list it first appears in."""
+    for k, he, en, lst, n69, lat, lon in PLACES:
+        if k == key:
+            return '1953-01' if n69 else {'A': '1951-11', 'B': '1952-07', 'C': '1952-07', 'D': '1953-01'}[lst]
+    raise KeyError(key)

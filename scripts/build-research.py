@@ -245,7 +245,7 @@ def history_by_listing():
         c['place'] = r['place'].get('name') or r['place'].get('name_he') or ''
         if r.get('endIsPlaceholder') or r.get('fromIsPlaceholder') or not r.get('end'):
             c['revisit'] = True
-        for k in ('quote', 'ourNote', 'sources'):
+        for k in ('endHow', 'quote', 'ourNote', 'sources'):
             if r.get(k):
                 c[k] = r[k]
         for lid in r.get('listings') or []:
