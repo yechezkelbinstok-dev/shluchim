@@ -562,7 +562,7 @@ VOICE = {
     'new:after-50states': '5777: with shluchim named to South Dakota, there are now shluchim in all fifty states',
     'new:after-today': dict(en='The shluchim today, and Moshiach', steps=[
         dict(text="Today, thousands of shluchim carry the Rebbe's shlichus to every corner of the world", place='770 איסטרן פארקוויי', date='2026', heb='תשפ"ז'),
-        dict(text="May we merit the coming of Moshiach, teikef u'miyad mamash!", place='770 איסטרן פארקוויי', date='2026', heb='תשפ"ז')]),
+        dict(text="V'hu yig'aleinu v'yolicheinu komemiyus l'artzeinu, teikef u'miyad mamash", place='770 איסטרן פארקוויי', date='2026', heb='תשפ"ז')]),
 }
 for s_ in S:
     v = VOICE[s_['id']]
