@@ -8,7 +8,7 @@
 import json, os, re, sys
 ROOT = os.getcwd()
 sys.path.insert(0, os.path.join(ROOT, 'work/history'))
-from classify import COORD_FIX, ALIAS, CHABAD as _CH  # noqa: E402
+from classify import COORD_FIX, ALIAS, label  # noqa: E402
 V = json.load(open(os.path.join(ROOT, 'data/veyadata/data.json'), encoding='utf-8'))
 H = json.load(open(os.path.join(ROOT, 'data/history-records.json'), encoding='utf-8'))['records']
 P = {p['id']: p for p in V['places']}
@@ -43,9 +43,7 @@ def place(pid=None, he=None):
                                  lon=p.get('lon'), veyadata=pid, coordCertainty=p.get('coord_certainty')).items() if v not in (None, '')}
     if pid in COORD_FIX:
         out['lat'], out['lon'], out['coordFix'] = COORD_FIX[pid]
-    if out.get('name') in CHABAD:
-        out['label'] = CHABAD[out['name']]
-    return out
+    return label(out)
 
 
 def near(a, b, km=20):
@@ -98,8 +96,20 @@ SEATS = {
     'maharash': [('ליובאוויטש', '1834-05-11', '1882-09-26', 'born, lived and passed away in Lubavitch')],
     'rashab': [('ליובאוויטש', '1860-11-05', '1915-10', 'Lubavitch until the move to Rostov in 1915 (veyadata route move1915)'),
                ('רוסטוב', '1915-11', '1920-03-21', 'Rostov-on-Don until his passing')],
+    'frierdiker-rebbe': [('ליובאוויטש', '1880-06-21', '1915-10-24', 'born in Lubavitch; there until the move of 1915'),
+                         ('רוסטוב', '1915-11-03', '1924-06', 'Rostov (veyadata route move1915; event e032)'),
+                         ('לנינגראד', '1924-06', '1927-10-20', 'Leningrad until he leaves the Soviet Union (e032, e052)'),
+                         ('ריגא', '1927-10-21', '1933-08-22', 'Riga (e053; route poland, stop 21)'),
+                         ('ווארשא', '1933-08-22', '1935-09-23', 'Warsaw (route poland)'),
+                         ('אטוואצק', '1935-09-23', '1939-09-04', 'settles in Otwock (e209) until the war (route rescue)'),
+                         ('ווארשא', '1939-09-04', '1939-12-14', 'besieged Warsaw (route rescue)'),
+                         ('ריגא', '1939-12-17', '1940-03-04', 'Riga (route rescue)'),
+                         ('770 איסטרן פארקוויי', '1940-03-19', '1950-01-28', 'New York; at 770 from Elul 5700 (route rescue, stop 19)')],
     'the-rebbe': [('ניקולייב', '1902-04-18', '1909', 'born in Nikolaev'),
                   ('יקטרינוסלב', '1909', '1927', 'his father becomes Rabbi of Yekaterinoslav in 1909'),
+                  ('ברלין', '1929-01-21', '1933-03-09', 'Berlin, from 10 Shevat 5689 (veyadata route ramam)'),
+                  ('פריז', '1933-03-09', '1940-06-11', 'Paris until the German invasion (route ramam)'),
+                  ('ניס', '1940-08-29', '1941-05-05', 'Vichy, then Nice (route ramam, stops 53-54)'),
                   ('ברוקלין', '1941-06-23', '1994-06-12', 'arrives in New York on 28 Sivan 5701; Crown Heights until his passing')],
 }
 
@@ -115,7 +125,7 @@ def stays_for(spec):
     pts.sort(key=lambda x: x['g'])
     out = []
     for x in pts:
-        pl = place(x.get('p'), x.get('ph'))
+        pl = label(place(x.get('p'), x.get('ph')), x['g'])
         if out and near(out[-1]['place'], pl):
             s = out[-1]
             s['to'] = gd(x['g']); s['n'] += 1; s['weak'] = s['weak'] and bool(x.get('weak'))
@@ -149,23 +159,27 @@ for r in REBBEIM:
     if r.get('born_place'):
         bp['coordHow'] = 'our research: ' + r['born_src']
     dp = place(he=d.get('place'))
-    born = dict(date=b.get('greg'), heb=b.get('heb'), place=bp, source=b.get('source'),
-                caption=f"{r['first']} is born to {r['parents']} in {bp.get('label') or bp.get('name', '?').split(',')[0]}")
-    died = dict(date=d.get('greg'), heb=d.get('heb'), place=dp, source=d.get('source'),
-                caption=f"{r['name'][0].upper() + r['name'][1:]} passes away in {dp.get('label') or dp.get('name', '?').split(',')[0]}"
-                        + (f" ({r['died_more']})" if r.get('died_more') else ''))
+    # birth and passing: the hand-checked captions (work/history/captions.py) when there is one
+    cap = {x.get('captionRole'): x for x in H if x.get('captionPid') == r['pid'] and x.get('captionRole')}
+    cb, cd = cap.get('born') or {}, cap.get('died') or {}
+    born = dict(date=cb.get('from') or b.get('greg'), heb=cb.get('captionHeb') or b.get('heb'), place=cb.get('place') or bp,
+                source=cb.get('captionSource') or b.get('source'), record=cb.get('id'),
+                caption=cb.get('caption') or f"{r['first']} is born to {r['parents']} in {bp.get('label') or bp.get('name', '?')}")
+    died = dict(date=cd.get('from') or d.get('greg'), heb=cd.get('captionHeb') or d.get('heb'), place=cd.get('place') or dp,
+                source=cd.get('captionSource') or d.get('source'), record=cd.get('id'), caption=cd.get('caption'))
     stays = stays_for(r['where']) if r['where'] else []
-    seats = [dict(place=place(he=n), **{'from': f}, to=t, note=note) for n, f, t, note in SEATS.get(r['id'], [])]
+    seats = [dict(place=label(place(he=n), f), **{'from': f}, to=t, note=note) for n, f, t, note in SEATS.get(r['id'], [])]
     recs_of = [x for x in H if x.get('kind') == 'event' and (x.get('pids') or [None])[0] == r['pid']]
-    moments = [x['id'] for x in H if x.get('subject') == r['name']]
+    moments = [x['id'] for x in sorted((x for x in H if x.get('captionPid') == r['pid']),
+                                       key=lambda x: str(x.get('captionDate') or x.get('from')))]
     routes = [x['id'] for x in H if x.get('kind') == 'route' and who_match(x.get('who') or [], r)]
     res = [x['id'] for x in H if x.get('kind') == 'residence' and who_match(x.get('who') or [], r)]
     lives.append(dict(id=r['id'], name=r['name'], fullName=r['full'], name_he=pe.get('name_he'), veyadata=r['pid'],
                       chabadpedia=CPD + r['cpd'].replace(' ', '_'), born=born, died=died, leader=r['leader'],
                       seats=seats, stays=stays, moments=moments, routes=routes, residences=res,
-                      events=[x['id'] for x in recs_of if x.get('show') != 'none'],
+                      events=[x['id'] for x in recs_of if x.get('show') in ('pin', 'line', 'dot')],
                       counts=dict(stays=len(stays), sightings=sum(s['n'] for s in stays), events=len(recs_of),
-                                  shown=sum(1 for x in recs_of if x.get('show') != 'none'))))
+                                  shown=sum(1 for x in recs_of if x.get('show') in ('pin', 'line', 'dot')))))
 OUT = {'about': "The Rebbeim's lives, for the map video: birth (parents, place, date) and passing with a caption each, "
                 "the leadership, the seats (where each lived, Chabadpedia), the stays (where he was from when to when, "
                 "merged from veyadata's dated where-log, one row per run of sightings in one place), and the ids of his "

@@ -31,7 +31,8 @@ ALIAS = {
     'ברזיל': ('Brazil', -23.5505, -46.6333, 1), 'אוסטרליה': ('Australia', -37.8136, 144.9631, 1),
     'סיביר': ('Siberia', 55.0084, 82.9357, 1),
     # looked up in OpenStreetMap (Nominatim), Dec 11
-    'ראוונא': ('Rivne (Rovno)', 50.6196, 26.2513, 0), 'קובליץ': ('Kublichy', 55.1575, 28.3394, 0),
+    'ראוונא': ('Rivne (Rovno)', 50.6196, 26.2513, 0), 'סלאוויטא': ('Slavuta (Slavita)', 50.3014, 26.8650, 0),
+    'ליוזנה': ('Liozna', 55.024, 30.797, 0), 'קובליץ': ('Kublichy', 55.1575, 28.3394, 0),
     'יאלטא': ('Yalta', 44.4988, 34.1689, 0), 'יעלניא': ('Yelnya', 54.5765, 33.1892, 0),
     'אנופול': ('Hannopil (Anipoli)', 50.4526, 26.8975, 0), 'מנטון': ('Menton', 43.7753, 7.5029, 0),
     'שולס': ('Scuol', 46.7976, 10.2996, 0), 'האמיל': ('Gomel', 52.4239, 31.0132, 0),
@@ -45,7 +46,7 @@ ALIAS = {
     'בלטימור': ('Baltimore', 39.2904, -76.6122, 0), 'לונדון': ('London', 51.5074, -0.1278, 0),
     'ליטא': ('Lithuania', 54.6872, 25.2797, 1), 'בריה"מ': ('USSR', 55.7558, 37.6173, 1), 'ברית המועצות': ('USSR', 55.7558, 37.6173, 1),
     'קזחסטן': ('Kazakhstan', 43.2389, 76.8897, 1), 'קרים': ('Crimea', 44.9521, 34.1024, 1), 'אנגליה': ('England', 51.5074, -0.1278, 1),
-    'גאורגיה': ('Georgia', 41.7151, 44.8271, 1), 'גרוזיה': ('Georgia', 41.7151, 44.8271, 1), 'אוקראינה': ('Ukraine', 50.4501, 30.5234, 1),
+    'פורטוגל': ('Portugal', 38.7223, -9.1393, 1), 'גאורגיה': ('Georgia', 41.7151, 44.8271, 1), 'גרוזיה': ('Georgia', 41.7151, 44.8271, 1), 'אוקראינה': ('Ukraine', 50.4501, 30.5234, 1),
     'אשכנז': ('Germany', 52.5200, 13.4050, 1), 'גרמניה': ('Germany', 52.5200, 13.4050, 1), 'אמריקה': ('USA', 40.7128, -74.0060, 1),
 }
 # the names Chabad uses (owner: "Dnepr", not "Dnipro"), as `label` for captions
@@ -56,13 +57,24 @@ CHABAD = {'Lyubavichi': 'Lubavitch', 'Mykolaiv': 'Nikolaev', 'Nizhyn': 'Nezhin',
           'Babinavichy (Liozna District)': 'Babinovitch', 'Warsaw': 'Warsaw', 'Otwock': 'Otwock', 'Riga': 'Riga'}
 
 
-def label(p):
+ERA = {'Saint Petersburg': [('1914-08', 'Petersburg'), ('1924-01-26', 'Petrograd'), ('1991-09-06', 'Leningrad'), ('9999', 'Petersburg')],
+       'Dnipro': [('1926-07', 'Yekaterinoslav'), ('1991-08-24', 'Dnepropetrovsk'), ('9999', 'Dnepr')]}
+
+
+def label(p, when=None):
+    if p and p.get('name') in ERA and when:
+        p['label'] = next(l for until, l in ERA[p['name']] if str(when) < until)
+        return p
     if p and p.get('name') and 'label' not in p:
         n = p['name']
         if n in CHABAD:
             p['label'] = CHABAD[n]
         elif n.startswith('Lyady'):
             p['label'] = 'Liadi'
+        elif n.startswith('Slavuta'):
+            p['label'] = 'Slavita'
+        elif n.startswith('Mezhyrich'):
+            p['label'] = 'Mezritch'
     return p
 
 
@@ -130,7 +142,7 @@ def _place(name, PIDX, place_fn):
     return {'name': n, 'name_he': n, 'coordHow': 'unplaced'}
 
 
-PREP = re.compile(r'(?:^|\s)([במל])(?:-)?((?:ניו |סנט |ארץ |ארצות )?[\u05d0-\u05ea\'"]{3,})')
+PREP = re.compile(r'(?:^|\s)([במל])(?:-)?((?:ניו |סנט |ארץ |ארצות |תל |פתח |בני |כפר |ריו |סאו |לוס |סן )?[\u05d0-\u05ea\'"]{3,})')
 
 
 def _from_title(title, PIDX, place_fn):
@@ -188,34 +200,77 @@ def fix_places(r, PIDX, place_fn):
             if to:
                 r['to'] = to[-1]
         return
-    arrows = '→' in raw or '←' in raw
-    parts = [x for x in re.split(r';|→|←', raw) if x.strip()]
-    if '←' in raw and '→' not in raw:
-        parts = parts[::-1]
-    if len(parts) >= 2:
-        pl = [_place(x, PIDX, place_fn) for x in parts]
-        r['placeText'] = raw
-        if arrows:
+    # veyadata writes a journey "A → B" or, in right-to-left text, "A ← B": both read from A to B. ";" separates
+    # places; a part tagged (הכותב) / (הנמען) is a letter's writer / recipient.
+    segs = [x.strip() for x in raw.split(';') if x.strip()]
+    tagged = [x for x in segs if ROLE.search(x)]
+    route = next((x for x in segs if '→' in x or '←' in x), None)
+    r['placeText'] = raw if len(segs) > 1 or route else r.get('placeText')
+    if route:
+        pl = [x for x in (_place(y, PIDX, place_fn) for y in re.split(r'→|←', route) if y.strip())]
+        if pl:
             r['place'], r['to'] = pl[0], pl[-1]
             if len(pl) > 2:
-                r['viaPlaces'] = [x for x in pl[1:-1] if x]
+                r['viaPlaces'] = pl[1:-1]
+            if len(pl) > 2 and _same(pl[0], pl[-1]):   # a round trip: the line goes to its farthest stop
+                r['to'], r['roundTrip'] = max(pl[1:-1], key=lambda q: _km(pl[0], q)), True
             r['_journey'] = True
-        elif ROLE.search(raw) and re.search(r'נמע', raw):
-            w = [i for i, x in enumerate(parts) if re.search(r'כותב|שולח', x)]
-            i = w[0] if w else 0
-            r['place'] = pl[i]
-            r['to'] = next((pl[j] for j, x in enumerate(parts) if re.search(r'נמע|מקבל', x)), None)
+        rest = [x for x in segs if x is not route and not ROLE.search(x)]
+        if rest:
+            r['alsoAt'] = [q for q in (_place(x, PIDX, place_fn) for x in rest) if q]
+    elif len(segs) >= 2:
+        pl = [_place(x, PIDX, place_fn) for x in segs]
+        rec = [i for i, x in enumerate(segs) if re.search(r'נמע|מקבל', x)]
+        if rec:
+            w = [i for i, x in enumerate(segs) if re.search(r'כותב|שולח', x)]
+            i = w[0] if w else next(i for i in range(len(segs)) if i not in rec)
+            r['place'], r['to'] = pl[i], pl[rec[0]]
             r['_letter'] = True
         else:
             r['place'] = pl[0]
             r['alsoAt'] = [x for x in pl[1:] if x]
-        for k in ('to', 'alsoAt', 'viaPlaces'):
-            if not r.get(k):
-                r.pop(k, None)
     else:
         r['place'] = _place(raw, PIDX, place_fn)
         if r['place'] is None:
             r['placeText'] = raw
+    for k in ('to', 'alsoAt', 'viaPlaces', 'placeText'):
+        if not r.get(k):
+            r.pop(k, None)
+
+
+def _km(a, b):
+    import math
+    if not a or not b or a.get('lat') is None or b.get('lat') is None:
+        return 0
+    dy, dx = (a['lat'] - b['lat']) * 111, (a['lon'] - b['lon']) * 111 * math.cos(math.radians(a['lat']))
+    return (dx * dx + dy * dy) ** .5
+
+
+def _same(a, b):
+    return bool(a and b) and (a.get('name_he') == b.get('name_he') or
+                              (a.get('lat') is not None and b.get('lat') is not None and _km(a, b) < 20))
+
+
+# a Rebbe (or his secretary) writing, instructing, blessing ...: it happened where he sat, so it is not a mark on the map
+SPEECH = re.compile(r'^(?:הרבי|אדמו"ר|הרמ"מ|הרש"ג|הצמח צדק|המזכיר|ר\' [^ ]+ [^ ]+)[^:,]{0,14}?\s(?:כותב|מורה|מבקש|מברך|משיב|קורא|נוזף|'
+                    r'מוחה|מציע|דורש|תומך|מסכים|מסכם|מעודד|מזרז|מודיע|מתנצל|מתנה|מדריך|ממליץ|שולל|מאשר|מתייחס|מסביר|מבטיח|'
+                    r'מזהיר|מעורר|מגיב|פונה|סוקר|מתאר|מספר|אומר|מביע|מחזק|מתריע|מוסר|מבהיר|מבקר את|מעיר|מתלונן|מאריך|מנחה|'
+                    r'מטיל|מזמין|מכריז|מבטל|נותן|דן|חוזר על|מעלה|מורה ל|לר\'|לזקני|לוועד|לתלמיד|לאנ"ש|לבנו|לבתו|לחתנו|לאחיו|'
+                    r'במכתב|באגרת|במברק|בשיחה|ביומנו|בי"ט)')
+# titles that open with a Rebbe (or the Ramam, the Rashag) are a pin only when he moves, founds or is arrested/freed
+REBBE_FIRST = re.compile(r'^(?:ה?רבי |אדמו"ר |הרמ"מ|הרש"ג|הצמח צדק|הרז"א)')
+REBBE_ACTS = re.compile(r'^(?:ה?רבי |אדמו"ר |הרמ"מ|הרש"ג|הצמח צדק|הרז"א)[^ ]*(?: [^ ]+){0,4}?\s(?:ו?(?:נוסע|עוזב|עוזבים|קובע את מושבו|מעתיק|נרשמים|נוסעים|יוצא|יוצאים|חוזר|חוזרים|שב |מגיע|מגיעים|עובר|'
+                        r'עוברים|בורח|טס|מתלווה|מלווה|מבקר ב|מתיישב|מתאכסן|משתטח|נעצר|נאסר|משתחרר|מוגלה|מייסד|מקים|פותח|סוגר|'
+                        r'עולה|נכנס ל|יורד|מפליג))')
+NOT_HAPPENED = re.compile(r'שמועה|השמועה|(?:^|\s)(?:אינו|אינה|אינם|לא) |מבקשים|מחליט|מסרב|דוחה|מתכנן|תוכנית|בעיני|הוראות|מכתב|אגרת|מברק|'
+                          r'יומן|זכרונות|רשימת|מספר על|מתאר|^עד |עדות|קריאת|קורא ל|המלצה|יבקר|יבוא|ייסע|^[^ :]{2,14}: ')
+# a line is a person (or a group) moving; letters, money and books stay dots
+MOVES = re.compile(r'נוסע|נוסעים|נוסעת|נסיעת|נסיעתו|הנסיעה|יוצא|יוצאת|יוצאים|חוזר|חוזרת|חוזרים|מגיע|מגיעה|מגיעים|עובר|עוברים|'
+                   r'בורח|בורחים|בריחת|טס |נשלח|נשלחת|נשלחים|מתלווה|מלווה|מסע|ביקור|מבקר|עולה לארץ|ברגל|מובל|מוגלה|הלוויית')
+THINGS = re.compile(r'ספרים|ספרי |כרכי|כתבי היד|כתבי יד|חוברת|חבילות|מברק|כספי|כסף|ויזה|אשרת')
+# veyadata's routes that are one journey (a line); the others are collections (shluchim, branches, books ...)
+ROUTE_LINE = {'rebbe', 'ramam', 'rashab', 'nesiim', 'family'}
+ROUTE_LINE_IDS = {'dubin'}
 
 
 REB_NAME = {'per025': r'(?:אדמו"ר הזקן|רבנו הזקן)', 'per024': r'אדמו"ר האמצעי', 'per023': r'(?:אדמו"ר )?הצמח צדק',
@@ -241,12 +296,21 @@ def classify(r):
         t = {'route': 'journey', 'residence': 'residence', 'org': 'institution', 'episode': 'episode',
              'network': 'institution', 'community': 'community'}.get(k, k)
         r['type'] = t
-        if k == 'episode':
+        if r.get('script'):
             r['show'], r['tier'] = 'caption', 1
+            r['subject'] = REBBEIM.get(r.get('captionPid'))
+        elif k == 'episode':
+            r['show'], r['tier'] = 'chapter', 1   # a title card for one of veyadata's main episodes, not a point
         elif k == 'route':
-            r['show'], r['tier'] = 'line', 2
-        elif k == 'residence':
-            r['show'], r['tier'] = 'dot', 2
+            if r.get('routeKind') in ROUTE_LINE or r['id'].replace('vey-route-', '') in ROUTE_LINE_IDS:
+                r['show'], r['tier'] = 'line', 2
+            else:   # many people or things: each stop a dot of its own; shown already as records of their own
+                r['show'], r['tier'] = 'stops', 2
+        elif k == 'residence':   # the Frierdiker Rebbe's addresses: his stays in data/history-lives.json
+            r['show'], r['tier'] = 'none', 3
+        elif k == 'org' and (not r.get('from') or (r.get('place') or {}).get('region')
+                             or re.search(r'קופ|ועד|לשכה|מאמצי|תקומה|ג\'וינט|פדיון', r.get('title') or '')):
+            r['show'], r['tier'], r['why'] = 'none', 3, 'a fund or committee, or no date or only a country'
         else:
             r['show'], r['tier'] = 'dot', 2
         return
@@ -261,7 +325,15 @@ def classify(r):
         t = 'letter' if letter else 'journey' if journey or cat == 'מסע' else \
             {'מגורים': 'move', 'ספרייה': 'publication', 'ישיבות ומוסדות': 'institution', 'ישיבות': 'institution',
              'משפחה': 'family', 'מזכירות': 'letter', 'סיוע לרוסיה': 'rescue', 'מאסר והצלה': 'rescue'}.get(cat, 'other')
-    r['type'] = t
+    r['type'] = r.pop('typeGiven', None) or t
+    t = r['type']
+    if t in ('founding', 'closing', 'arrest', 'release', 'sending') and not r.get('script') and _PIDX:
+        found = [q for pr, q in _from_title(title, *_PIDX) if pr == ('ל' if t == 'sending' else 'ב')]
+        here = r.get('place') or {}
+        found = [q for q in found if not q.get('region')]   # a city named in the title, never a country
+        if found and here.get('lat') is not None and _km(here, found[0]) > 50:
+            r['placeVeyadata'] = here.get('name_he')
+            r['place'] = dict(found[0], coordHow='named in the title (veyadata gives ' + (here.get('name_he') or '?') + ')')
     pids = r.get('pids') or []
     named = [p for p, rx in REB_NAME.items() if p in pids and re.search(rx, title)]
     if named:
@@ -269,33 +341,73 @@ def classify(r):
     big = [p for p in named if re.search(CAPTION_OPEN + REB_NAME[p], title) or re.match(REB_NAME[p] + CAPTION_VERB, title)
            or (t == 'marriage' and re.search(r'^(?:חתונת|נישואי) [^,:]{0,30} עם ' + REB_NAME[p], title))
            or (t == 'leadership' and re.match(REB_NAME[p], title))]
-    if r.pop('promote', False) and named:
-        big = big or named
-    if big:
-        r['subject'] = REBBEIM[big[0]]
+    r.pop('promote', None)
     placed = (r.get('place') or {}).get('lat') is not None and not (r.get('place') or {}).get('region')
-    if big and placed:
-        r['show'], r['tier'] = 'caption', 1
-    elif t in ('journey', 'sending', 'move') and r.get('to') and (r['to'] or {}).get('lat') is not None and placed:
+    # captions only where captions.py puts them (checked by hand); what the title rules call a big moment is a dot
+    if r.get('script'):
+        r['show'], r['tier'], r['subject'] = 'caption', 1, REBBEIM.get(r.get('captionPid'))
+    elif t in ('journey', 'sending', 'move') and r.get('to') and (r['to'] or {}).get('lat') is not None and placed \
+            and MOVES.search(title) and not THINGS.search(title) and not r.get('_letterOnly'):
         r['show'], r['tier'] = 'line', 2
-    elif placed and (t in ('founding', 'closing', 'institution', 'move', 'journey', 'sending', 'arrest', 'release', 'exile', 'rescue')
-                     or big or (named and t not in ('letter', 'other', 'family'))):
-        r['show'], r['tier'] = 'dot', 2
+    elif placed and (NOT_HAPPENED.search(title) or (REBBE_FIRST.match(title) and not REBBE_ACTS.match(title))):
+        r['show'], r['tier'], r['why'] = 'none', 3, 'not something that happened at this place (a Rebbe writing, deciding, a rumor ...)'
+    elif placed and (r.get('from') or '0') < '1745' and not big:
+        r['show'], r['tier'], r['why'] = 'none', 3, 'before the Alter Rebbe (background)'
+    elif placed and THINGS.search(title) and t in ('sending', 'journey', 'move'):
+        r['show'], r['tier'], r['why'] = 'none', 3, 'things sent, not people'
+    elif placed and (t in ('founding', 'closing', 'move', 'journey', 'sending', 'arrest', 'release', 'exile') or big):
+        if big:
+            r['bigMoment'] = REBBEIM[big[0]]
+        r['show'], r['tier'] = 'pin', 2   # a moment at a place: it flashes, it does not stay
     else:
         r['show'], r['tier'] = 'none', 3
 
 
+_PIDX = []
+
+
 def finish(recs, PIDX, place_fn, people=()):
+    _PIDX[:] = [PIDX, place_fn]
     for pe in people:
         b, d = pe.get('born'), pe.get('died')
         PIDS_PLACE[pe['id']] = ((b.get('place') if isinstance(b, dict) else '') or '', (d.get('place') if isinstance(d, dict) else '') or '')
     for r in recs:
         fix_places(r, PIDX, place_fn)
-        for k in ('place', 'to'):
-            label(r.get(k))
-        for x in (r.get('viaPlaces') or []) + (r.get('alsoAt') or []) + [st.get('place') for st in r.get('stops') or []]:
-            label(x)
+        if r.get('captionPlace'):
+            r['captionPlace'] = _place(r['captionPlace']['name_he'], PIDX, place_fn)
+        for k in ('place', 'to', 'captionPlace'):
+            label(r.get(k), r.get('captionDate') or r.get('from'))
+        for x in (r.get('viaPlaces') or []) + (r.get('alsoAt') or []):
+            label(x, r.get('from'))
+        for st in r.get('stops') or []:
+            label(st.get('place'), st.get('date'))
         classify(r)
         for k in ('_letter', '_journey'):
             r.pop(k, None)
+    # a pin or line that is the same moment as a caption (same Rebbe, within ten days, within 50 km) is left to the caption
+    import datetime as _dt
+
+    def _d(x):
+        x = str(x or '')
+        try:
+            return _dt.date(int(x[:4]), int(x[5:7] or 6) if len(x) >= 7 else 6, int(x[8:10]) if len(x) >= 10 else 15)
+        except ValueError:
+            return None
+    caps = [r for r in recs if r.get('show') == 'caption']
+    for r in recs:
+        if r.get('show') not in ('pin', 'line') or r.get('kind') != 'event':
+            continue
+        d, pid = _d(r.get('from')), (r.get('pids') or [None])[0]
+        if r.get('type') in ('founding', 'closing', 'institution'):
+            continue
+
+        def far(a, b):
+            return _km(a, b) if a and b and a.get('lat') is not None and b.get('lat') is not None else 1e9
+        for c in caps:
+            cd = _d(c.get('captionDate') or c.get('from'))
+            cp = c.get('captionPlace') or c.get('to') or c.get('place')
+            if d and cd and pid == c.get('captionPid') and abs((d - cd).days) <= 10 and \
+                    (far(r.get('place'), cp) < 50 or far(r.get('place'), c.get('place')) < 50 or far(r.get('to'), cp) < 50):
+                r['show'], r['tier'], r['why'] = 'none', 3, 'the same moment as the caption on ' + c['id']
+                break
     return recs

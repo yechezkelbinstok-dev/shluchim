@@ -14,11 +14,24 @@ Owner: "think of it like how it's going to actually end up, and do the records t
 - `type`: birth · death · marriage · leadership · release · arrest · exile · closing · founding · sending · journey ·
   move · publication · letter · rescue · family · institution · residence · yeshiva · shlichus · community · episode ·
   other. Events get theirs from the title's opening words, then from veyadata's category.
-- `show`: how the video would draw it: `caption` (zoom in, a sentence on screen) · `line` (an animated line from
-  `place` to `to`) · `dot` (a point that lives from `from` to `end`) · `none` (kept as data only).
-- `tier`: 1 = a big moment (a Rebbe's birth, passing, marriage, leadership, arrest and release, and veyadata's main
-  episodes) · 2 = background dots and lines · 3 = data only (letters, library items, small family events).
-- `subject` (tier 1: whose moment it is), `rebbeim` (the Rebbeim the title names).
+- `show`: how the video would draw it (Dec 11, after going through them by hand):
+  - `caption` (47): zoom in, a sentence on screen. Only the moments in `captions.py`, each checked against Chabadpedia
+    and veyadata (date converted from the Hebrew, place, source and the words it rests on, `captionNote` where they
+    differ). The title rules no longer make captions.
+  - `chapter` (18): veyadata's main episodes, a title card; `phases` carry their dated, placed steps.
+  - `line` (75): a person or group moving from `place` to `to` (and veyadata's journeys of a Rebbe, stop by stop).
+    Not letters, money, books or parcels. Round trips go to their farthest stop (`roundTrip`).
+  - `pin` (about 650): something that happened at that spot: a founding, closing, arrest, release, exile, a visit.
+  - `dot` (about 280): something that is there for a while, from `from` to `end`: a yeshiva, institution, shliach,
+    community, organization.
+  - `stops` (8): veyadata routes that gather many people or things (shluchim, branches, emigres); their stops are
+    records of their own.
+  - `none`: data only, with `why` when a rule decided it: a Rebbe writing, instructing or deciding (placed where he
+    sat, so not a mark on the map), rumors and plans, things sent, background before 1745, or the same moment as a
+    caption. Most of veyadata's 4,885 events are this.
+- `tier`: 1 = captions and chapters · 2 = lines, pins, dots · 3 = data only.
+- `subject` (a caption's Rebbe), `rebbeim` (the Rebbeim the title names), `label` on places: the name Chabad used
+  at the time (Petersburg / Petrograd / Leningrad, Yekaterinoslav / Dnepropetrovsk / Dnepr, Lubavitch, Liadi, Slavita).
 - `place` (and `to` for a line): `name` (modern), `name_he`, `lat`, `lon`, `coordHow`:
   - `veyadata`: its own place list, now also matched by its spelling variants (`name_doc_variants`);
   - `alias table`: old spellings and places veyadata lacks (classify.py `ALIAS`; looked up in OpenStreetMap);
@@ -29,17 +42,18 @@ Owner: "think of it like how it's going to actually end up, and do the records t
   `coordFix` marks a veyadata point we corrected (Pena, where the Alter Rebbe passed away, was 27 km off).
   `region: true` is a country or region alone (never a caption there). `atSea: true` is a ship or a train.
 - Several places: "X (הכותב); Y (הנמען)" is a letter from X to Y (`to`); "X → Y → Z" a journey (`to` = Z,
-  `viaPlaces`); any other "X; Y" keeps X as `place` and the rest in `alsoAt`. `placeText` keeps the original string.
+  `viaPlaces`). veyadata also writes "X ← Y" in right-to-left text: it too reads from X to Y. Any other "X; Y" keeps X
+  as `place` and the rest in `alsoAt`. `placeText` keeps the original string. A founding, closing, arrest or sending
+  whose title names another city (more than 50 km away) is moved there (`placeVeyadata` keeps veyadata's).
 - `from`, `end` (ISO dates, as precise as known), `precision`, `certainty`, `sources`, `via` (where the record came
   from; veyadata is credited on everything it gave).
 - People: `who` (names as the source gives them), `pids` (veyadata people ids; the first is usually the subject).
 
-Dec 11 result: 4,671 of veyadata's 4,855 events have a point (3,790 before); 165 have no place at all and 9 a
-place not found. Shown: 38 captions, 100 lines, about 3,000 dots; about 2,100 records are data only.
+Dec 11 result: about 4,680 of veyadata's events have a point (3,790 before).
 
 ## Lives (the camera's spine): `data/history-lives.json`, built by `build_lives.py`
-One entry per Rebbe: `born` and `died` (date, Hebrew date, place, source, and a `caption`, e.g. "Shneur Zalman is born
-to Rabbi Baruch and Rebbetzin Rivkah in Liozna"), `leader` (from when, how), `seats` (where he lived, by hand from
+One entry per Rebbe: `born` and `died` (date, Hebrew date, place, source, and the `caption` from captions.py, e.g.
+"Shneur Zalman is born in Liozna to Rabbi Baruch and Rebbetzin Rivkah"), `moments` (his captions, by date), `leader` (from when, how), `seats` (where he lived, by hand from
 Chabadpedia, for the years veyadata's log is thin), `stays` (veyadata's dated where-log merged into runs in one place,
 within 20 km: from, to, number of sightings, sources), and the ids of his `moments` (tier 1), `events` shown on the map,
 `routes` and `residences`. Captions use the names Chabad uses (Lubavitch, Nikolaev, Nezhin, Rostov, Petersburg).

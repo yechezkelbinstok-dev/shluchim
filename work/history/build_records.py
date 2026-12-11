@@ -164,7 +164,11 @@ for o in V['orgs']:
                            fromHe=(o.get('founded') or {}).get('heb'), endHe=(o.get('ended') or {}).get('heb'),
                            text=(o.get('purpose_he') or '')[:1500], via=f"{VEY}: org {o['id']}")))
 for m in V['majors']:
-    recs.append(clean(dict(id='vey-' + m['id'], kind='episode', title=m.get('name_he'), heb=m.get('date_he'),
+    ph = [{k: v for k, v in dict(date=gdate(x.get('greg')), heb=x.get('heb'), place=place(x['place_id'], x.get('place_he'))
+                                 if x.get('place_id') else None, text=(x.get('text_he') or '')[:400]).items() if v}
+          for x in m.get('phases') or []]
+    recs.append(clean(dict(id='vey-' + m['id'], kind='episode', title=m.get('name_he'), heb=m.get('date_he'), phases=ph,
+                           place=next((x['place'] for x in ph if x.get('place')), None),
                            **{'from': gdate(m.get('from'))}, end=gdate(m.get('to')), text=(m.get('summary_he') or '')[:2000],
                            via=f"{VEY}: main episode {m['id']}")))
 # ---- 3. Our own research (FSU outside Russia/Ukraine, Dec 8-9)
@@ -518,6 +522,8 @@ for later, earlier in [('alm-liberow', 'vey-shluchim-10')]:
 import sys; sys.path.insert(0, os.path.join(ROOT, 'work/history'))
 from lives_research import records as lives_research  # the Tzemach Tzedek and the Maharash, from Chabadpedia
 recs += lives_research()
+from captions import apply as put_captions  # the video's captions, chosen and checked by hand
+recs = put_captions(recs)
 from classify import finish
 recs = finish(recs, PIDX, place, V['people'])
 revisit = [r['id'] for r in recs if (r.get('end') is None and not r.get('ongoing')) or r.get('endIsPlaceholder') or r.get('fromIsPlaceholder') or not r.get('from')]
