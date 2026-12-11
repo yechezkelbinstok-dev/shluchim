@@ -372,9 +372,9 @@ VOICE = {
         dict(text='In his cell, the Baal Shem Tov and the Maggid appear to the Alter Rebbe. The arrest, they tell him, is a kitrug milemaalah over his spreading Chassidus openly. He asks if he should stop; they tell him to spread it even more',
              place='פטרבורג', date='1798-11-27', heb='י"ט כסלו תקנ"ט'),
         dict(text='Yud-Tes Kislev: after 53 days, the Alter Rebbe is cleared and freed', place='פטרבורג', date='1798-11-27', heb='י"ט כסלו תקנ"ט'),
-        dict(text='Freed, he is brought by mistake to the home of Reb Nota Notkin, a leading Misnaged and one of the informers, who keeps him there and berates him',
+        dict(text='Freed, he is taken by mistake to the home of Reb Nota Notkin, a leading Misnaged and one of the informers. Notkin sits him down and serves him tea, then berates him over the chassidim\'s new ways',
              place='פטרבורג', date='1798-11-27', heb='י"ט כסלו תקנ"ט'),
-        dict(text='Chof Kislev: the chassidim find him there and bring him out. Those three hours, the Alter Rebbe tells them, were harder than all his days in prison',
+        dict(text='Chof Kislev: the chassidim, waiting upstairs in the same building, hear Notkin through the door and bring the Alter Rebbe out. Those three hours, he tells them, were harder than all his days in prison',
              place='פטרבורג', date='1798-11-28', heb='כ\' כסלו תקנ"ט')]),
     'vey-e4373': dict(en='After his second arrest, the Alter Rebbe settles in Liadi', steps=[
         dict(text='The Alter Rebbe is arrested a second time, on graver charges, and taken to Petersburg', place='ליאזנא', to='פטרבורג',
