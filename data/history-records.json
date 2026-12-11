@@ -3,7 +3,7 @@
  "counts": {
   "community": 3,
   "episode": 18,
-  "event": 4913,
+  "event": 4914,
   "institution": 87,
   "network": 2,
   "org": 37,
@@ -131841,8 +131841,9 @@
    "rebbeim": [
     "the Rebbe"
    ],
-   "show": "pin",
-   "tier": 2
+   "show": "none",
+   "tier": 3,
+   "why": "the same moment as the caption on cap-rebbe-paris"
   },
   {
    "id": "vey-e1548",
@@ -284921,9 +284922,28 @@
    ],
    "point": true,
    "via": "our research, work/history/captions.py",
-   "from": "1940-06-11",
-   "end": "1940-06-11",
+   "from": "1933-03-09",
+   "end": "1933-03-09",
    "place": {
+    "name": "Berlin",
+    "name_he": "ברלין",
+    "country_he": "גרמניה",
+    "lat": 52.52,
+    "lon": 13.405,
+    "veyadata": "p063",
+    "coordCertainty": "גבוהה",
+    "coordHow": "veyadata"
+   },
+   "captionDetail": null,
+   "script": 56,
+   "captionHeb": "י\"א אדר תרצ\"ג",
+   "captionSource": "https://chabadpedia.co.il/wiki/%D7%94%D7%A8%D7%91%D7%99; veyadata.org: route ramam",
+   "captionQuote": "בעקבות המצב הקשה והאנטישמיות שהייתה בגרמניה ... עזבו הרבי והרבנית את ברלין והיגרו לפריז",
+   "captionPid": "per007",
+   "caption": "After Hitler comes to power, the Rebbe and Rebbetzin move to Paris",
+   "captionNote": "dated by veyadata's route of the Rebbe (stop 32, entering France on 1933-03-09); Chabadpedia says Nissan 5693",
+   "placeText": "ברלין → פריז",
+   "to": {
     "name": "Paris",
     "name_he": "פריז",
     "country_he": "צרפת",
@@ -284933,40 +284953,7 @@
     "coordCertainty": "גבוהה",
     "coordHow": "veyadata"
    },
-   "captionDetail": null,
-   "script": 60,
-   "captionHeb": "ה' סיון ת\"ש",
-   "captionSource": "veyadata.org: route ramam, stops 53-54",
-   "captionQuote": "ווישי – מלון שאטו ד'או (1940-06-11); ניס – מלון רושמבו (1940-08-29)",
-   "captionPid": "per007",
-   "caption": "When the Germans take Paris, the Rebbe and Rebbetzin flee to Vichy and then Nice",
-   "captionNote": "veyadata's route: Vichy on 11 June 1940, Nice on 29 August 1940; split from the arrival in New York so that each plays at its own date",
-   "fromVeyadata": "1933-03-09",
-   "placeVeyadata": "ברלין → פריז",
-   "placeText": "פריז → ווישי → ניס",
-   "to": {
-    "name": "Nice",
-    "name_he": "ניס",
-    "country_he": "צרפת",
-    "lat": 43.703,
-    "lon": 7.266,
-    "veyadata": "p075",
-    "coordCertainty": "גבוהה",
-    "coordHow": "veyadata"
-   },
-   "viaPlaces": [
-    {
-     "name": "Vichy",
-     "name_he": "ווישי",
-     "country_he": "צרפת",
-     "lat": 46.127,
-     "lon": 3.426,
-     "veyadata": "p074",
-     "coordCertainty": "גבוהה",
-     "coordHow": "veyadata"
-    }
-   ],
-   "type": "journey",
+   "type": "move",
    "rebbeim": [
     "the Rebbe"
    ],
@@ -285014,6 +285001,67 @@
     "coordCertainty": "גבוהה",
     "coordHow": "veyadata"
    },
+   "type": "journey",
+   "rebbeim": [
+    "the Rebbe"
+   ],
+   "show": "caption",
+   "tier": 1,
+   "subject": "the Rebbe"
+  },
+  {
+   "id": "cap-rebbe-flight-1940",
+   "kind": "event",
+   "title": "הרמ\"מ והרבנית בורחים מפריז",
+   "who": [],
+   "pids": [
+    "per007"
+   ],
+   "point": true,
+   "via": "our research, work/history/captions.py",
+   "from": "1940-06-11",
+   "end": "1940-06-11",
+   "place": {
+    "name": "Paris",
+    "name_he": "פריז",
+    "country_he": "צרפת",
+    "lat": 48.857,
+    "lon": 2.352,
+    "veyadata": "p071",
+    "coordCertainty": "גבוהה",
+    "coordHow": "veyadata"
+   },
+   "captionDetail": null,
+   "script": 60,
+   "captionHeb": "ה' סיון ת\"ש",
+   "captionSource": "veyadata.org: route ramam, stops 53-54",
+   "captionQuote": "ווישי – מלון שאטו ד'או (1940-06-11); ניס – מלון רושמבו (1940-08-29)",
+   "captionPid": "per007",
+   "caption": "When the Germans take Paris, the Rebbe and Rebbetzin flee to Vichy and then Nice",
+   "captionNote": "veyadata's route: Vichy on 11 June 1940, Nice on 29 August 1940; split from the arrival in New York so that each plays at its own date",
+   "placeText": "פריז → ווישי → ניס",
+   "to": {
+    "name": "Nice",
+    "name_he": "ניס",
+    "country_he": "צרפת",
+    "lat": 43.703,
+    "lon": 7.266,
+    "veyadata": "p075",
+    "coordCertainty": "גבוהה",
+    "coordHow": "veyadata"
+   },
+   "viaPlaces": [
+    {
+     "name": "Vichy",
+     "name_he": "ווישי",
+     "country_he": "צרפת",
+     "lat": 46.127,
+     "lon": 3.426,
+     "veyadata": "p074",
+     "coordCertainty": "גבוהה",
+     "coordHow": "veyadata"
+    }
+   ],
    "type": "journey",
    "rebbeim": [
     "the Rebbe"

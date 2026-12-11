@@ -270,7 +270,7 @@ S = [
     c('new:rebbe-nyc', 'per007', '1941-06-23', 'כ"ח סיון תש"א', 'ליסבון → ניו יורק', 'Escaping occupied France, the Rebbe and Rebbetzin reach New York',
       'Through Vichy, Nice and Marseille to Lisbon, then by ship.', VEY + ': route ramam, stops 53-59', 'ליסבון: עלייה על "סרפא פינטא" ... ניו יורק',
       title='הרמ"מ והרבנית מגיעים לניו יורק', type='journey'),
-    c('new:rebbe-paris', 'per007', '1940-06-11', 'ה\' סיון ת"ש', 'פריז → ווישי → ניס', 'The Rebbe and Rebbetzin flee Paris for Vichy, then Nice',
+    c('new:rebbe-flight-1940', 'per007', '1940-06-11', 'ה\' סיון ת"ש', 'פריז → ווישי → ניס', 'The Rebbe and Rebbetzin flee Paris for Vichy, then Nice',
       None, VEY + ': route ramam, stops 53-54', "ווישי – מלון שאטו ד'או (1940-06-11); ניס – מלון רושמבו (1940-08-29)",
       title='הרמ"מ והרבנית בורחים מפריז', type='journey', note="veyadata's route: Vichy on 11 June 1940, Nice on 29 August 1940; "
       "split from the arrival in New York so that each plays at its own date"),
@@ -447,7 +447,7 @@ VOICE = {
     'vey-e091': "The Rebbe marries Rebbetzin Chaya Mushka, the Frierdiker Rebbe's daughter, in Warsaw",
     'new:rebbe-berlin': 'The Rebbe and Rebbetzin move to Berlin',
     'new:rebbe-paris': 'After Hitler comes to power, the Rebbe and Rebbetzin move to Paris',
-    'new:rebbe-paris': 'When the Germans take Paris, the Rebbe and Rebbetzin flee to Vichy and then Nice',
+    'new:rebbe-flight-1940': 'When the Germans take Paris, the Rebbe and Rebbetzin flee to Vichy and then Nice',
     'new:rebbe-nyc': 'Chof-Ches Sivan: the Rebbe and Rebbetzin reach New York by ship from Lisbon',
     'new:rebbe-morocco': 'The first shluchim, Rabbi Michoel Lipsker and Rabbi Shlomo Matusof, arrive in Morocco',
     'new:rebbe-leadership': 'Yud Shevat 5711: the Rebbe accepts the nesius with the maamar Basi Legani',

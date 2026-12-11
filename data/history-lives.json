@@ -13825,6 +13825,7 @@
     "vey-e091",
     "cap-rebbe-berlin",
     "cap-rebbe-paris",
+    "cap-rebbe-flight-1940",
     "cap-rebbe-nyc",
     "cap-rebbe-morocco",
     "cap-rebbe-leadership",
@@ -13875,7 +13876,6 @@
     "vey-e152",
     "vey-e461",
     "vey-e1544",
-    "vey-e1547",
     "vey-e1552",
     "vey-e1559",
     "vey-e1564",
@@ -13896,8 +13896,8 @@
    "counts": {
     "stays": 67,
     "sightings": 440,
-    "events": 303,
-    "shown": 27
+    "events": 304,
+    "shown": 26
    }
   }
  ],
@@ -14587,6 +14587,16 @@
    "steps": []
   },
   {
+   "order": 56,
+   "id": "cap-rebbe-paris",
+   "rebbe": "per007",
+   "date": "1933-03-09",
+   "heb": "י\"א אדר תרצ\"ג",
+   "caption": "After Hitler comes to power, the Rebbe and Rebbetzin move to Paris",
+   "label": null,
+   "steps": []
+  },
+  {
    "order": 57,
    "id": "cap-rayatz-poland",
    "rebbe": "per001",
@@ -14629,7 +14639,7 @@
   },
   {
    "order": 60,
-   "id": "cap-rebbe-paris",
+   "id": "cap-rebbe-flight-1940",
    "rebbe": "per007",
    "date": "1940-06-11",
    "heb": "ה' סיון ת\"ש",
