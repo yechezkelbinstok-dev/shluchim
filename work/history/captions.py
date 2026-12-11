@@ -446,8 +446,8 @@ VOICE = {
              place='770 איסטרן פארקוויי', date='1977-10-03', heb='ליל שמיני עצרת תשל"ח'),
         dict(text='Heart specialists rushed to 770 find he has had a severe heart attack. He refuses to be taken to the hospital, and hours later has a second, worse one',
              place='770 איסטרן פארקוויי', date='1977-10-04', heb='שמיני עצרת תשל"ח'),
-        dict(text='For more than a month he stays in his room in 770. On Simchas Torah he speaks to the chassidim over a loudspeaker and says a maamar',
-             place='770 איסטרן פארקוויי', date='1977-10-05', heb='שמחת תורה תשל"ח'),
+        dict(text='After Yom Tov, he speaks to the chassidim from his room over a loudspeaker in the beis medrash, and says a maamar. He stays in his room in 770 for more than a month',
+             place='770 איסטרן פארקוויי', date='1977-10-05', heb='מוצאי שמחת תורה תשל"ח'),
         dict(text='Rosh Chodesh Kislev: the Rebbe goes home for the first time since the heart attack. Chassidim dance in 770 all night',
              place='770 איסטרן פארקוויי', to='ביתו ברחוב פרזידנט', date='1977-11-11', heb='א\' כסלו תשל"ח')]),
     'new:rebbe-seforim': dict(en='Hei Teves: Didan Notzach', steps=[
