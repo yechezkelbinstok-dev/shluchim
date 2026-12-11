@@ -60,7 +60,7 @@ function draw(t) {
     const N = 120, pts = []; for (let i = 0; i <= N * u; i++) pts.push(bez(i / N)); pts.push(bez(u));
     g.strokeStyle = '#7b2a1d'; g.lineWidth = 4; g.lineCap = 'round'; g.setLineDash([14, 9]); line(pts, m); g.stroke(); g.setLineDash([]);
     const [x, y] = scr(bez(u), m); g.fillStyle = '#7b2a1d'; g.beginPath(); g.arc(x, y, 7, 0, 7); g.fill();
-    if (u >= 1) { const a = ease((t - 8.7) / 0.8); g.globalAlpha = a; g.font = 'italic 26px EBG'; g.fillStyle = '#5a2016'; g.fillText('the Petropavlovsk fortress', x + 12, y + 30); g.globalAlpha = 1; }
+    if (u >= 1) { const a = ease((t - 8.7) / 0.8); g.globalAlpha = a; g.font = 'italic 26px EBG'; g.fillStyle = '#5a2016'; g.fillText('Petropavlovsk Fortress', x + 12, y + 30); g.globalAlpha = 1; }
   }
   // grain and vignette
   g.globalCompositeOperation = 'overlay'; g.globalAlpha = 0.10; g.drawImage(grain, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';

@@ -1,0 +1,186 @@
+[
+ {
+  "d": 8,
+  "y": 1745,
+  "heb": "י״ח אלול תק״ה",
+  "en": "15 September 1745",
+  "cap": [
+   "Shneur Zalman is born in Liozna to Reb Baruch and Rebbetzin Rivkah; in Mezhibuzh, the Baal Shem Tov tells his talmidim that a neshama chadasha has entered the world"
+  ],
+  "cam": {
+   "at": [
+    "Liozna",
+    "Mezhibuzh"
+   ],
+   "k": 1.1,
+   "dy": -55
+  },
+  "marks": [
+   {
+    "dot": "Liozna"
+   },
+   {
+    "dot": "Mezhibuzh",
+    "delay": 2.2
+   }
+  ]
+ },
+ {
+  "d": 6.5,
+  "y": 1754,
+  "heb": "תקי״ד",
+  "en": "1754",
+  "cap": [
+   "At nine, the Alter Rebbe is sent to Lubavitch to learn under Reb Yissachar Ber"
+  ],
+  "cam": {
+   "at": [
+    "Liozna",
+    "Lubavitch"
+   ],
+   "k": 9,
+   "dy": -6
+  },
+  "marks": [
+   {
+    "line": [
+     "Liozna",
+     "Lubavitch"
+    ]
+   }
+  ]
+ },
+ {
+  "d": 6.5,
+  "y": 1760,
+  "heb": "י״ב מנחם אב תק״כ",
+  "en": "25 July 1760",
+  "cap": [
+   "The Alter Rebbe marries Rebbetzin Sterna, daughter of Reb Yehuda Leib Segal of Vitebsk"
+  ],
+  "cam": {
+   "at": [
+    "Vitebsk",
+    "Liozna"
+   ],
+   "k": 5,
+   "dy": -10
+  },
+  "marks": [
+   {
+    "dot": "Vitebsk"
+   }
+  ]
+ },
+ {
+  "d": 7.5,
+  "y": 1764,
+  "heb": "תקכ״ד",
+  "en": "1764",
+  "cap": [
+   "The Alter Rebbe goes to Mezritch to learn from the Maggid, and stays a year and a half"
+  ],
+  "cam": {
+   "at": [
+    "Vitebsk",
+    "Mezritch"
+   ],
+   "k": 1.25,
+   "dy": -90
+  },
+  "marks": [
+   {
+    "line": [
+     "Vitebsk",
+     "Mezritch"
+    ]
+   }
+  ]
+ },
+ {
+  "d": 6.5,
+  "y": 1767,
+  "heb": "תקכ״ז",
+  "en": "1767",
+  "cap": [
+   "At 22, the Alter Rebbe is appointed maggid of Liozna"
+  ],
+  "cam": {
+   "at": [
+    "Liozna"
+   ],
+   "k": 4,
+   "dy": -20
+  },
+  "marks": [
+   {
+    "dot": "Liozna"
+   }
+  ]
+ },
+ {
+  "d": 6.5,
+  "y": 1770,
+  "heb": "תק״ל",
+  "en": "1770",
+  "cap": [
+   "The Maggid gives the Alter Rebbe the task of writing a new Shulchan Aruch"
+  ],
+  "cam": {
+   "at": [
+    "Mezritch"
+   ],
+   "k": 3.2,
+   "dy": -25
+  },
+  "marks": [
+   {
+    "dot": "Mezritch"
+   }
+  ]
+ },
+ {
+  "d": 6,
+  "y": 1771,
+  "heb": "תקל״ב",
+  "en": "1772",
+  "cap": [
+   "The Alter Rebbe founds Chassidus Chabad"
+  ],
+  "cam": {
+   "at": [
+    "Liozna"
+   ],
+   "k": 3,
+   "dy": -25
+  },
+  "marks": [
+   {
+    "dot": "Liozna"
+   }
+  ]
+ },
+ {
+  "d": 10,
+  "y": 1772,
+  "heb": "י״ט כסלו תקל״ג",
+  "en": "15 December 1772",
+  "cap": [
+   "Yud-Tes Kislev: the Maggid is nistalek in Anipoli",
+   "His talmidim set up a vaad to lead the chassidim against the Misnagdim, and choose the Alter Rebbe to head it"
+  ],
+  "cam": {
+   "at": [
+    "Anipoli",
+    "Liozna"
+   ],
+   "k": 1.05,
+   "dy": -90
+  },
+  "marks": [
+   {
+    "dot": "Anipoli"
+   }
+  ]
+ }
+]

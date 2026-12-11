@@ -1,0 +1,84 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:'EBG';src:url(fonts/SlGDmQSNjdsmc35JDF1K5E55YMjF_7DPuGi-6_RUAw.ttf);font-weight:400}
+@font-face{font-family:'EBG';src:url(fonts/SlGDmQSNjdsmc35JDF1K5E55YMjF_7DPuGi-2fRUAw.ttf);font-weight:500}
+@font-face{font-family:'EBG';src:url(fonts/SlGFmQSNjdsmc35JDF1K5GRwUjcdlttVFm-rI7e8QI96.ttf);font-style:italic}
+@font-face{font-family:'FRL';src:url(fonts/j8_96_fAw7jrcalD7oKYNX0QfAnPcbzNEEB7OoicBw73YVqQ.ttf);font-weight:500}
+html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<span style="font-family:EBG;position:absolute;opacity:0">a</span><span style="font-family:EBG;font-style:italic;position:absolute;opacity:0">a</span><span style="font-family:FRL;position:absolute;opacity:0">א</span>
+<script>
+const D = JSON_DATA, S = SCENES;
+const cv = document.getElementById('c'), g = cv.getContext('2d'), W = 1920, H = 1080;
+const ease = x => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x), lerp = (a, b, t) => a + (b - a) * t, C = D.cities;
+let acc = 0; for (const s of S) { s.t0 = acc; acc += s.d; } window.TOTAL = acc;
+for (const s of S) { const pts = s.cam.at.map(n => C[n]); s.c = [pts.reduce((a, p) => a + p[0], 0) / pts.length + (s.cam.dx || 0), pts.reduce((a, p) => a + p[1], 0) / pts.length + (s.cam.dy || 0)]; }
+const grain = document.createElement('canvas'); grain.width = W; grain.height = H;
+{ const q = grain.getContext('2d'), im = q.createImageData(W, H); let s = 7;
+  for (let i = 0; i < im.data.length; i += 4) { s = (s * 16807) % 2147483647; const v = 128 + ((s % 61) - 30); im.data[i] = im.data[i+1] = im.data[i+2] = v; im.data[i+3] = 255; } q.putImageData(im, 0, 0); }
+const FILL = {'Russian Empire':'#dbc79f','Polish-Lithuanian Commonwealth':'#e4d6b4','Kingdom of Prussia':'#ddd5c2','Habsburg Monarchy':'#dfd8c6','Ottoman Empire':'#e3d8c1','Kingdom of Sweden':'#e0d9c7'};
+function sceneAt(t) { let i = 0; while (i < S.length - 1 && t >= S[i + 1].t0) i++; return i; }
+function cam(t) {
+  const i = sceneAt(t), s = S[i], p = S[Math.max(0, i - 1)], a = i ? ease((t - s.t0) / 1.8) : 1;
+  return { cx: lerp(p.c[0], s.c[0], a), cy: lerp(p.c[1], s.c[1], a), k: Math.exp(lerp(Math.log(p.cam.k), Math.log(s.cam.k), a)) };
+}
+const X = (p, m) => [W/2 + (p[0]-m.cx)*m.k, H/2 - (p[1]-m.cy)*m.k];
+function path(rings, m) { g.beginPath(); for (const r of rings) { r.forEach((p, i) => { const [x, y] = X(p, m); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.closePath(); } }
+function line(pts, m) { g.beginPath(); pts.forEach((p, i) => { const [x, y] = X(p, m); i ? g.lineTo(x, y) : g.moveTo(x, y); }); }
+function states(y, m, alpha) {
+  const Y = D.years[y]; g.globalAlpha = alpha;
+  for (const s of Y.pol) { const f = FILL[s.name]; if (!f) continue; g.fillStyle = f; for (const p of s.polys) { path(p, m); g.fill('evenodd'); } }
+  g.strokeStyle = 'rgba(112,94,66,0.7)'; g.lineWidth = 1.5; g.setLineDash([7, 5]); for (const b of Y.borders) { line(b, m); g.stroke(); } g.setLineDash([]);
+  g.globalAlpha = 1;
+}
+function curve(a, b, u) { const mx = (a[0]+b[0])/2, my = (a[1]+b[1])/2, dx = b[0]-a[0], dy = b[1]-a[1], c = [mx - dy*0.12, my + dx*0.12];
+  return [(1-u)*(1-u)*a[0] + 2*(1-u)*u*c[0] + u*u*b[0], (1-u)*(1-u)*a[1] + 2*(1-u)*u*c[1] + u*u*b[1]]; }
+function wrap(txt, max) { const w = txt.split(' '), out = []; let l = ''; for (const x of w) { const t = l ? l + ' ' + x : x; if (g.measureText(t).width > max) { out.push(l); l = x; } else l = t; } out.push(l); return out; }
+function draw(t) {
+  const m = cam(t), i = sceneAt(t), s = S[i], lt = t - s.t0;
+  g.fillStyle = '#c9d3cd'; g.fillRect(0, 0, W, H); g.lineJoin = 'round';
+  for (const [w, col] of [[12,'#c3cdc7'],[8,'#c9d3cd']]) { g.lineWidth = w; g.strokeStyle = col; for (const p of D.land) { path(p, m); g.stroke(); } }
+  g.fillStyle = '#e8e0cc'; for (const p of D.land) { path(p, m); g.fill(); }
+  const prevY = i ? S[i-1].y : s.y;
+  if (prevY !== s.y) { const a = ease((lt - 1.2) / 1.6); states(prevY, m, 1); if (a > 0) states(s.y, m, a); } else states(s.y, m, 1);
+  g.fillStyle = '#c9d3cd'; for (const p of D.lakes) { path(p, m); g.fill(); }
+  g.strokeStyle = 'rgba(120,150,150,0.45)'; g.lineWidth = 1.2; for (const r of D.rivers) { line(r, m); g.stroke(); }
+  g.strokeStyle = 'rgba(110,104,90,0.8)'; g.lineWidth = 0.9; for (const p of D.land) { path(p, m); g.stroke(); }
+  g.textAlign = 'center'; g.font = 'italic 32px EBG'; g.fillStyle = 'rgba(120,98,62,0.6)';
+  if (m.k < 2.2) for (const [n, p] of Object.entries(D.labels)) { if (n.startsWith('P O L A N D') && s.y >= 1795) continue; const [x, y] = X(p, m); g.fillText(n, x, y); }
+  // earlier journeys stay as faint traces
+  for (let j = 0; j < i; j++) for (const mk of S[j].marks) if (mk.line) { const a = C[mk.line[0]], b = C[mk.line[1]], pts = []; for (let k = 0; k <= 60; k++) pts.push(curve(a, b, k / 60));
+    g.strokeStyle = 'rgba(123,42,29,0.28)'; g.lineWidth = 2.5; g.setLineDash([10, 8]); line(pts, m); g.stroke(); g.setLineDash([]); }
+  const hot = new Set([...s.cam.at, ...s.marks.flatMap(mk => mk.line || [mk.dot])]);
+  const rects = [], order = Object.entries(C).sort((a, b) => (hot.has(b[0]) ? 1 : 0) - (hot.has(a[0]) ? 1 : 0));
+  for (const [n, p] of order) {
+    const [x, y] = X(p, m); if (x < -50 || x > W + 50 || y < -50 || y > H) continue; const main = hot.has(n);
+    if (y > H - 250 && !main) continue;
+    if (!main && m.k > 4 && !['Vitebsk', 'Lubavitch', 'Liozna'].includes(n)) continue;
+    g.font = (main ? '500 32px' : '24px') + ' EBG'; const w = g.measureText(n).width, r = [x - 6, y - 40, x + 14 + w, y + 6];
+    if (!main && rects.some(q => r[0] < q[2] && r[2] > q[0] && r[1] < q[3] && r[3] > q[1])) continue;
+    rects.push(r);
+    g.fillStyle = '#3a3226'; g.beginPath(); g.arc(x, y, main ? 5.5 : 3.2, 0, 7); g.fill();
+    g.textAlign = 'left'; g.fillStyle = main ? '#2a2219' : 'rgba(58,50,38,0.85)'; g.fillText(n, x + 10, y - 9);
+  }
+  for (const mk of s.marks) {
+    const st = 1.6 + (mk.delay || 0);
+    if (mk.dot) { const a = (lt - st) / 1.6; if (a > 0 && a < 1) { const [x, y] = X(C[mk.dot], m); g.strokeStyle = `rgba(123,42,29,${0.8 * (1 - a)})`; g.lineWidth = 3; g.beginPath(); g.arc(x, y, 8 + 46 * ease(a), 0, 7); g.stroke(); }
+      if (lt > st) { const [x, y] = X(C[mk.dot], m); g.fillStyle = '#7b2a1d'; g.beginPath(); g.arc(x, y, 7, 0, 7); g.fill(); } }
+    if (mk.line) { const u = ease((lt - st) / 3.0); if (u > 0) { const a = C[mk.line[0]], b = C[mk.line[1]], pts = []; for (let k = 0; k <= 120 * u; k++) pts.push(curve(a, b, k / 120)); pts.push(curve(a, b, u));
+      g.strokeStyle = '#7b2a1d'; g.lineWidth = 4; g.lineCap = 'round'; g.setLineDash([14, 9]); line(pts, m); g.stroke(); g.setLineDash([]);
+      const [x, y] = X(curve(a, b, u), m); g.fillStyle = '#7b2a1d'; g.beginPath(); g.arc(x, y, 7, 0, 7); g.fill(); } }
+  }
+  g.globalCompositeOperation = 'overlay'; g.globalAlpha = 0.10; g.drawImage(grain, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+  const v = g.createRadialGradient(W/2, H/2, H*0.45, W/2, H/2, H*1.05); v.addColorStop(0, 'rgba(60,45,25,0)'); v.addColorStop(1, 'rgba(60,45,25,0.28)'); g.fillStyle = v; g.fillRect(0, 0, W, H);
+  // date: crossfades between scenes
+  const fadeIn = ease((lt - 0.2) / 0.8), fadeOut = 1 - ease((lt - (s.d - 0.6)) / 0.6), al = (i === S.length - 1 ? fadeIn : Math.min(fadeIn, fadeOut));
+  g.globalAlpha = al; g.fillStyle = '#2a2219'; g.font = '500 46px FRL'; g.direction = 'rtl'; g.textAlign = 'right'; g.fillText(s.heb, 76 + g.measureText(s.heb).width, 112); g.direction = 'ltr'; g.textAlign = 'left';
+  g.font = 'italic 30px EBG'; g.fillStyle = '#4a3f30'; g.fillText(s.en, 76, 156); g.globalAlpha = 1;
+  // caption(s)
+  const n = s.cap.length, part = (s.d - 0.8) / n, ci = Math.min(n - 1, Math.floor(Math.max(0, lt - 0.8) / part)), clt = lt - 0.8 - ci * part;
+  const ca = Math.min(ease(clt / 0.7), (i === S.length - 1 && ci === n - 1) ? 1 : 1 - ease((clt - (part - 0.5)) / 0.5));
+  const gr = g.createLinearGradient(0, H - 280, 0, H); gr.addColorStop(0, 'rgba(236,229,212,0)'); gr.addColorStop(1, 'rgba(236,229,212,0.92)'); g.fillStyle = gr; g.fillRect(0, H - 280, W, 280);
+  if (lt > 0.8 && ca > 0) { g.globalAlpha = ca; g.fillStyle = '#2a2219'; g.font = '40px EBG'; const ls = wrap(s.cap[ci], 1300); let y = H - 70 - (ls.length - 1) * 52; for (const l of ls) { g.fillText(l, 76, y); y += 52; } g.globalAlpha = 1; }
+}
+window.draw = draw;
+</script></body></html>
