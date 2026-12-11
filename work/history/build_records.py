@@ -26,7 +26,7 @@ def place(pid, he=None):
     p = P.get(pid) or {}
     return {k: v for k, v in dict(name=p.get('name_modern') or he or p.get('name_he') or '', name_he=he or p.get('name_he') or '',
                                   country_he=p.get('country_modern') or '', lat=p.get('lat'), lon=p.get('lon'),
-                                  veyadata=pid).items() if v not in ('', None)}
+                                  veyadata=pid, coordCertainty=p.get('coord_certainty')).items() if v not in ('', None)}
 
 
 def year(s):
@@ -110,7 +110,7 @@ for y in V['yeshivas']:
 TX = json.load(open(os.path.join(ROOT, 'data/veyadata/text.json'), encoding='utf-8')).get('e', {})
 PIDX = {}
 for _p in V['places']:
-    for _n in (_p.get('name_he'), _p.get('name_period'), _p.get('name_modern')):
+    for _n in (_p.get('name_he'), _p.get('name_period'), _p.get('name_modern'), *(_p.get('name_doc_variants') or [])):
         if _n:
             PIDX.setdefault(_n.strip(), _p['id']); PIDX.setdefault(re.sub(r'\s*\(.*?\)', '', _n).strip(), _p['id'])
 def place_by_name(n):
@@ -151,14 +151,14 @@ for rt in V['routes']:
                            end=ds[-1] if ds else None, text=rt.get('summary_he'), stops=stops,
                            via=f"{VEY}: route {rt['id']}")))
 for r in V['residences']:
-    recs.append(clean(dict(id='vey-' + r['id'], kind='residence', title=r.get('name_he'), type=r.get('type'),
+    recs.append(clean(dict(id='vey-' + r['id'], kind='residence', title=r.get('name_he'), veyType=r.get('type'),
                            place=place(r.get('place_id'), r.get('city_he')), address=r.get('address_he'),
                            **{'from': gdate((r.get('from') or {}).get('greg'))}, end=gdate((r.get('to') or {}).get('greg')),
                            fromHe=(r.get('from') or {}).get('heb'), endHe=(r.get('to') or {}).get('heb'),
                            who=[x.get('name_he') for x in r.get('residents') or [] if x.get('name_he')],
                            text=(r.get('desc_he') or '')[:1500], via=f"{VEY}: residence {r['id']}")))
 for o in V['orgs']:
-    recs.append(clean(dict(id='vey-' + o['id'], kind='org', title=o.get('name_he'), type=o.get('type'),
+    recs.append(clean(dict(id='vey-' + o['id'], kind='org', title=o.get('name_he'), veyType=o.get('type'),
                            place=place(o.get('place_id'), o.get('country_he')),
                            **{'from': gdate((o.get('founded') or {}).get('greg'))}, end=gdate((o.get('ended') or {}).get('greg')),
                            fromHe=(o.get('founded') or {}).get('heb'), endHe=(o.get('ended') or {}).get('heb'),
@@ -514,6 +514,10 @@ for later, earlier in [('alm-liberow', 'vey-shluchim-10')]:
     if not BYID[earlier]['end']:
         BYID[earlier]['end'] = BYID[later]['from']; BYID[earlier]['endIsPlaceholder'] = True
         BYID[earlier]['endHow'] = f"placeholder: the start of his next known shlichus ({later}); revisit"
+# how each record would show in the video, and proper places (work/history/classify.py, DESIGN.md)
+import sys; sys.path.insert(0, os.path.join(ROOT, 'work/history'))
+from classify import finish
+recs = finish(recs, PIDX, place, V['people'])
 revisit = [r['id'] for r in recs if (r.get('end') is None and not r.get('ongoing')) or r.get('endIsPlaceholder') or r.get('fromIsPlaceholder') or not r.get('from')]
 OUT = {'about': "History records: who was sent (or what was set up), by whom, from where, to where, from when, until when. "
                 "Each stands on its own; one that ended simply ends. Links: sentByRecord (the record that sent or started "
