@@ -9,6 +9,7 @@ const cv = document.getElementById('c'), g = cv.getContext('2d'), SW = 1920, SH 
 const off = document.createElement('canvas'); off.width = SW; off.height = SH; const og = off.getContext('2d');
 const SANS = "'IBM Plex Sans'", HEB = "'IBM Plex Sans Hebrew'", INK = '#211d1a', PAPER = 'rgba(244,241,233,';
 const TINT = { 'Russian Empire': '#b9d2ac', 'Duchy of Warsaw': '#f1d0c2', 'Kingdom of Prussia': '#c9d7ec', 'Austrian Empire': '#efe0b4', 'Kingdom of Sweden': '#d3e0ef' };
+const SHOW_NAPOLEON = false;          // the owner did not like the moving dot; the French area tells it
 const FRENCH = '#b6c4ea', FRENCH_HATCH = 'rgba(46,72,150,0.24)', ROUTE = '#9e2c24';
 const soft = (h, k) => { const n = parseInt(h.slice(1), 16), c = [n >> 16, (n >> 8) & 255, n & 255].map(v => Math.round(v + (255 - v) * k)); return `rgb(${c})`; };
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x)), lerp = (a, b, t) => a + (b - a) * t, ease = x => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
@@ -137,7 +138,7 @@ function draw(t) {
   const napAvoid = []; { const rr = st.seg.kind === 'leg' ? st.seg.leg : st.legsDone; for (let i = 0; i <= Math.min(rr + 1, A.route.length - 1); i++) { const [x, y] = W2S(A.route[i].x, A.route[i].y); napAvoid.push([x - 150, y - 40, x + 170, y + 40]); } }
   const napFits = r => fits(r) && !napAvoid.some(z => r[0] < z[2] && r[2] > z[0] && r[1] < z[3] && r[3] > z[1]);
   // Napoleon, where he was that day (until he left the army at Smorgon, 5 Dec)
-  const N = A.napoleon; if (st.date >= ms(N[0][0]) && st.date <= ms('1812-12-06')) {
+  const N = A.napoleon; if (SHOW_NAPOLEON && st.date >= ms(N[0][0]) && st.date <= ms('1812-12-06')) {
     let p = N[0]; for (let i = 0; i + 1 < N.length; i++) { const a = ms(N[i][0]), b = ms(N[i + 1][0]); if (st.date >= a && st.date <= b) { const u = (st.date - a) / (b - a || 1); p = [0, lerp(N[i][1], N[i + 1][1], u), lerp(N[i][2], N[i + 1][2], u)]; break; } if (st.date > b) p = N[i + 1]; }
     const [x, y] = W2S(p[1], p[2]), fade = clamp((ms('1812-12-06') - st.date) / DAY / 1.5, 0, 1);
     g.save(); g.globalAlpha = fade; g.translate(x, y); g.rotate(Math.PI / 4); g.fillStyle = '#fbf9f4'; g.fillRect(-8, -8, 16, 16); g.fillStyle = '#2c4a9a'; g.fillRect(-5.5, -5.5, 11, 11); g.restore();
