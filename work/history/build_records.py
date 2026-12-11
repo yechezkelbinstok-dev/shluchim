@@ -331,6 +331,72 @@ MANUAL += [
       sentByRecord='mor-agadir-chaikin', listings=['119530'], endIsPlaceholder=True,
       endHow='placeholder: the earthquake that destroyed the city; its own end is not stated'),
 ]
+# Morocco from the book itself (Dec 11; the owner's copy of "תולדות חב"ד במרוקו", Rabbi Shneur Zalman Berger, 5777; page
+# numbers are the book's printed ones): the towns and villages of Rabbi Matusof's notebook (work/history/morocco_notebook.py)
+# and the shluchim and schools it dates.
+import sys as _sys
+_sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from morocco_notebook import notebook_records, BOOK as MBOOK
+CITY.update({'Sefrou': (33.8305, -4.8372, None), 'Erfoud': (31.4333, -4.2333, None), 'Marrakech': (31.6295, -7.9811, None),
+             'Beni Mellal': (32.3373, -6.3498, None)})
+MANUAL += [
+    M('mor-sefrou-beisrivkah', 'institution', "Beis Rivkah girls' school in Sefrou, the network's first school for girls "
+      "(Rabbi Matusof began it on a visit in Elul 5711, with Rabbi Ovadia of Sefrou)", ['Rabbi Shlomo Matusof'], 'Sefrou',
+      '1951-12', None, [MBOOK + ', ch. 7, pp. 71-72'],
+      "The book: 'לאחר עבודה של שלושה חודשים הוקם בית ספר \"בית רבקה\" בצפרו, והוא היה המוסד החב\"די הראשון לבנות "
+      "במרוקו. עם פתיחתו בשלהי כסלו ת[שי\"ב]'; its teachers are still listed in 1962-63 (p. 410).",
+      sentByRecord='mor-network', listings=['117865'], fromNote='the end of Kislev 5712'),
+    M('mor-sefrou-liberow', 'shlichus', "Rabbi Saadia and Miriam Liberow in Sefrou: the town's yeshiva passed to the "
+      "network and he reopened it in the spirit of Chabad, 32 students living in; before that he had served in Midelt",
+      ['Rabbi Saadia Liberow', 'Miriam Liberow'], 'Sefrou', '1954-05', None, [MBOOK + ', ch. 6-7, pp. 69, 73'],
+      "The book: 'עבר המוסד לידי חב\"ד והרב ליברוב יחד עם רעייתו מרת מרים (מארייאשא) יצאו לצפרו, אליה הגיעו בשלהי אייר "
+      "תשי\"ד. עם הגיעו פתח את הישיבה מחדש ומעתה נוהלה ברוח חב\"ד. בעת הפתיחה היו בישיבה 32 תלמידים'.",
+      sentBy='the Rebbe', sentByRecord='mor-network', listings=['117865'], fromNote='the end of Iyar 5714'),
+    M('mor-erfoud-crispin', 'shlichus', "Rabbi Makhlouf Crispin in Erfoud: director of its Talmud Torah, then of Chabad's "
+      "schools in the Tafilalt (Midelt, Tinjdad, Rich, Ksar es-Souk, Jorf, Rissani); son-in-law of the Baba Meir",
+      ['Rabbi Makhlouf Crispin'], 'Erfoud', '1953-06', '1961-05', [MBOOK + ', ch. 8, pp. 79-86'],
+      "The book: 'בחודש סיון תשי\"ג הגיע לארפוד לנהל את התלמוד תורה, ובמשך הזמן מונה למנהל מוסדות חב\"ד במחוז תפיללת'; "
+      "Kislev 5715: '202 תלמידים ו-121 תלמידות'; at the start of Iyar 5721 he left for Marrakech.",
+      sentBy='Rabbi Shlomo Matusof', sentFrom='Casablanca', sentByRecord='mor-network', listings=['117865'],
+      fromNote='Sivan 5713', endHow='the start of Iyar 5721, when he moved to Marrakech'),
+    M('mor-marrakech-blinov', 'shlichus', "Rabbi Mordechai Blinov, the Rebbe's first permanent shliach in Marrakech: "
+      "founded a yeshiva with a dormitory and the Oholei Yosef Yitzchak Talmud Torah; expelled by the authorities",
+      ['Rabbi Mordechai Blinov'], 'Marrakech', '1960', '1961-03', [MBOOK + ', ch. 9, pp. 86-92'],
+      "The book: 'בתחילת שנת תשכ\"א נשלח למרקש שליח קבוע, הרב מרדכי בלינוב שליט\"א, והוא שייסד בה ישיבה'; 'בשלהי חורף "
+      "תשכ\"א, הרב מרדכי בלינוב השליח במרקש ... גורש על ידי השלטונות' (the expulsion at the start of Nissan).",
+      sentBy='the Rebbe', sentFrom='Brooklyn', sentByRecord='mor-network', listings=['119545', '117865'],
+      fromNote='the start of 5721 (autumn 1960)', endHow='expelled at the start of Nissan 5721'),
+    M('mor-marrakech-crispin', 'shlichus', "Rabbi Makhlouf Crispin in Marrakech: ran the yeshiva and Chabad's schools in "
+      "Marrakech and around it after Rabbi Blinov's expulsion, until he moved to Israel (later rav of Kiryat Bialik)",
+      ['Rabbi Makhlouf Crispin'], 'Marrakech', '1961-05', '1965', [MBOOK + ', ch. 9, pp. 86-94'],
+      "The book: 'בתחילת אייר תשכ\"א עזב את המקום [ארפוד]'; 'ארבע שנים ניהל הרב קריספין את מוסדות חב\"ד במרקש וסביבותיה, "
+      "ובשנת תשכ\"ה עלה לארץ הקודש'.", sentByRecord='mor-erfoud-crispin', after='mor-erfoud-crispin',
+      listings=['119545', '117865'], fromNote='the start of Iyar 5721', endHow='5725, his aliyah'),
+    M('mor-casablanca-shochtim', 'institution', "Beis Medrash for shochtim in Casablanca, set up by Rabbi Sholom Eidelman "
+      "with Rabbi Matusof as Morocco's shochtim left for Israel (the shochet Rabbi Avraham Maman taught it; about 20 students "
+      "at first); with the Beis Medrash for rabbis that Eidelman also headed, this is today's Beth Midrach LaRabanim "
+      "VelaShochatin VelaSofrim", ['Rabbi Sholom Eidelman', 'Rabbi Avraham Maman'], 'Casablanca', '1964', None,
+      [MBOOK + ', ch. 16, pp. 139-140'],
+      "The book: 'בשנת תשכ\"ד נוסד בית מדרש לשוחטים בהנהלת הרב איידלמן ... יחד עם הרב שלמה מטוסוב הקים את בית המדרש'; "
+      "a photo caption: 'בית מדרש לרבנים בשנת תשמ\"ג ... הרב שלום איידלמן מנהל בית מדרש לרבנים'.",
+      sentByRecord='mor-network', listings=['119533'], fromNote='5724 (1963-64)', ongoing=True),
+    M('mor-beni-mellal', 'institution', "Lubavitch school in Beni Mellal: four teachers on the network's partial list of "
+      "1962-63; when it opened and closed is not known", [], 'Beni Mellal', '1962', None, [MBOOK + ', ch. 67, p. 410'],
+      "The book, 'ערי מרוקו - מורים', 'רשימה חלקית מהשנים 1962-1963': 'בני מעלאל - יודא הרוש', 'בני מעלאל - עמרם "
+      "וואענונו', 'בני מעלאל - דוד ישראל', 'בני מעלאל - יעקב אוחיון'.", sentByRecord='mor-network', listings=['117865'],
+      fromIsPlaceholder=True, fromNote='placeholder: the 1962-63 teachers list; it may be older'),
+]
+for _r in MANUAL:
+    if _r['id'] == 'mor-sidi-rahal':
+        _r.pop('fromIsPlaceholder', None)
+        _r['fromNote'] = ("in Rabbi Matusof's notebook from its first list, Iyar 5711 to Cheshvan 5712 (May-Nov 1951), as "
+                          "'זאוויא סידי ראחאל'; no. 5 of the list of 69 (Av 5712 to Jan 1953)")
+        _r['sources'] = _r['sources'] + [MBOOK + ', ch. 57, pp. 372-375']
+    if _r['id'] == 'mor-midelt':
+        _r['ourNote'] = ("Rabbi Matusof's notebook has Midelt from its first list (May-Nov 1951; no. 58 of the 69); Rabbi "
+                         "Saadia Liberow served there before Sefrou (1954), then local directors ran it; teachers still "
+                         "listed in 1962-63: 'מידלת - ר' יעקב עטיא', 'מידלת - יודא טורזמן' (" + MBOOK + ", pp. 69, 410).")
+MANUAL += notebook_records()
 # what our research adds to veyadata's own records of the same thing
 EXTRA = {'vey-ysh058': "Chabadpedia (Uzbekistan): 'המחלקה בעיר זו המשיכה להתקיים עד אמצע הקיץ תש\"ו' (" + cpd('אוזבקיסטן') + ")."}
 for r in recs:

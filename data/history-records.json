@@ -2,9 +2,9 @@
  "about": "History records: who was sent (or what was set up), by whom, from where, to where, from when, until when. Each stands on its own; one that ended simply ends. Links: sentByRecord (the record that sent or started this one), after (the same person's previous stop), successor, teacher. Records from veyadata.org (וידעת – מאגר מחקר ומפה לתולדות חב\"ד; credit it wherever used) keep its Hebrew, sources and certainty; 'via' says where each came from. Started Dec 9 with the former Soviet Union. Built by work/history/build_records.py.",
  "counts": {
   "community": 3,
-  "institution": 6,
+  "institution": 85,
   "network": 2,
-  "shlichus": 59,
+  "shlichus": 63,
   "yeshiva": 71
  },
  "revisit": [
@@ -51,7 +51,86 @@
   "mor-sidi-rahal",
   "mor-meknes-stam",
   "mor-agadir-beisrivkah",
-  "mor-agadir-mikvah"
+  "mor-agadir-mikvah",
+  "mor-sefrou-beisrivkah",
+  "mor-sefrou-liberow",
+  "mor-beni-mellal",
+  "mor-nb-missour",
+  "mor-nb-ksari",
+  "mor-nb-erfoud",
+  "mor-nb-settat",
+  "mor-nb-oued-zem",
+  "mor-nb-taourirt",
+  "mor-nb-tadla",
+  "mor-nb-tamza",
+  "mor-nb-ksar-es-souk",
+  "mor-nb-aslin",
+  "mor-nb-agouim",
+  "mor-nb-briza",
+  "mor-nb-sde-chaim",
+  "mor-nb-tahasint",
+  "mor-nb-talmasla",
+  "mor-nb-aslim-agdz",
+  "mor-nb-tamnougalt",
+  "mor-nb-lksaba",
+  "mor-nb-rbat-tinzouline",
+  "mor-nb-timsla",
+  "mor-nb-aklouf",
+  "mor-nb-arwaiat-zagora",
+  "mor-nb-mhamid",
+  "mor-nb-beni-hayoun",
+  "mor-nb-tikirt",
+  "mor-nb-taourirt-ouarzazate",
+  "mor-nb-min-dlimibi",
+  "mor-nb-boulemane",
+  "mor-nb-sefrou",
+  "mor-nb-marrakech",
+  "mor-nb-ait-boudlal",
+  "mor-nb-ouled-bouamir",
+  "mor-nb-lahara",
+  "mor-nb-imiguern",
+  "mor-nb-tondout",
+  "mor-nb-ait-zagar",
+  "mor-nb-targa",
+  "mor-nb-ksaat",
+  "mor-nb-tilit-dades",
+  "mor-nb-ait-ouzzine",
+  "mor-nb-ibergouchen",
+  "mor-nb-tinghir",
+  "mor-nb-imaounin",
+  "mor-nb-igil-lbayan",
+  "mor-nb-younin",
+  "mor-nb-tabougimt",
+  "mor-nb-igraysh",
+  "mor-nb-kelaa-mgouna",
+  "mor-nb-asfalou-tinghir",
+  "mor-nb-tizi-telouet",
+  "mor-nb-mansouria-zagora",
+  "mor-nb-astour-zagora",
+  "mor-nb-outat",
+  "mor-nb-petitjean",
+  "mor-nb-tizgin",
+  "mor-nb-rissani",
+  "mor-nb-sifa",
+  "mor-nb-tinjdad",
+  "mor-nb-goulmima",
+  "mor-nb-jorf",
+  "mor-nb-zerktan",
+  "mor-nb-rich",
+  "mor-nb-tagmout",
+  "mor-nb-el-aioun",
+  "mor-nb-berguent",
+  "mor-nb-berfan",
+  "mor-nb-achkir",
+  "mor-nb-taza",
+  "mor-nb-tanant",
+  "mor-nb-ait-rba",
+  "mor-nb-tizgi",
+  "mor-nb-imini",
+  "mor-nb-arimimt-zagora",
+  "mor-nb-ouled-yaakoub-skoura",
+  "mor-nb-kerrando",
+  "mor-nb-martimprey"
  ],
  "records": [
   {
@@ -7668,7 +7747,8 @@
     "117865"
    ],
    "fromNote": "in his first months (he came in 5710); the students were listed by Kislev 5711 (Dec 1950)",
-   "end": null
+   "end": null,
+   "ourNote": "Rabbi Matusof's notebook has Midelt from its first list (May-Nov 1951; no. 58 of the 69); Rabbi Saadia Liberow served there before Sefrou (1954), then local directors ran it; teachers still listed in 1962-63: 'מידלת - ר' יעקב עטיא', 'מידלת - יודא טורזמן' (תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), pp. 69, 410)."
   },
   {
    "id": "mor-casablanca-matusof",
@@ -7708,7 +7788,8 @@
    },
    "from": "1951",
    "sources": [
-    "https://derher.org/wp-content/uploads/61-Tishrei-5778-05.pdf"
+    "https://derher.org/wp-content/uploads/61-Tishrei-5778-05.pdf",
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375"
    ],
    "quote": "The Derher: 'Why must you spread yourselves throughout the entire Morocco, to more than fifty places? ... The way you're operating in the village of Sidi Rahcal is a complete waste.' The Joint was loathe to sponsor schools where the students sat on the ground in cloaks'.",
    "via": "our research",
@@ -7716,8 +7797,7 @@
    "listings": [
     "117865"
    ],
-   "fromIsPlaceholder": true,
-   "fromNote": "placeholder: the network's first years; the article gives no year",
+   "fromNote": "in Rabbi Matusof's notebook from its first list, Iyar 5711 to Cheshvan 5712 (May-Nov 1951), as 'זאוויא סידי ראחאל'; no. 5 of the list of 69 (Av 5712 to Jan 1953)",
    "end": null
   },
   {
@@ -7859,6 +7939,2005 @@
    ],
    "endIsPlaceholder": true,
    "endHow": "placeholder: the earthquake that destroyed the city; its own end is not stated"
+  },
+  {
+   "id": "mor-sefrou-beisrivkah",
+   "kind": "institution",
+   "title": "Beis Rivkah girls' school in Sefrou, the network's first school for girls (Rabbi Matusof began it on a visit in Elul 5711, with Rabbi Ovadia of Sefrou)",
+   "who": [
+    "Rabbi Shlomo Matusof"
+   ],
+   "place": {
+    "name": "Sefrou",
+    "lat": 33.8305,
+    "lon": -4.8372
+   },
+   "from": "1951-12",
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 7, pp. 71-72"
+   ],
+   "quote": "The book: 'לאחר עבודה של שלושה חודשים הוקם בית ספר \"בית רבקה\" בצפרו, והוא היה המוסד החב\"די הראשון לבנות במרוקו. עם פתיחתו בשלהי כסלו ת[שי\"ב]'; its teachers are still listed in 1962-63 (p. 410).",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "the end of Kislev 5712",
+   "end": null
+  },
+  {
+   "id": "mor-sefrou-liberow",
+   "kind": "shlichus",
+   "title": "Rabbi Saadia and Miriam Liberow in Sefrou: the town's yeshiva passed to the network and he reopened it in the spirit of Chabad, 32 students living in; before that he had served in Midelt",
+   "who": [
+    "Rabbi Saadia Liberow",
+    "Miriam Liberow"
+   ],
+   "sentBy": "the Rebbe",
+   "place": {
+    "name": "Sefrou",
+    "lat": 33.8305,
+    "lon": -4.8372
+   },
+   "from": "1954-05",
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 6-7, pp. 69, 73"
+   ],
+   "quote": "The book: 'עבר המוסד לידי חב\"ד והרב ליברוב יחד עם רעייתו מרת מרים (מארייאשא) יצאו לצפרו, אליה הגיעו בשלהי אייר תשי\"ד. עם הגיעו פתח את הישיבה מחדש ומעתה נוהלה ברוח חב\"ד. בעת הפתיחה היו בישיבה 32 תלמידים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "the end of Iyar 5714",
+   "end": null
+  },
+  {
+   "id": "mor-erfoud-crispin",
+   "kind": "shlichus",
+   "title": "Rabbi Makhlouf Crispin in Erfoud: director of its Talmud Torah, then of Chabad's schools in the Tafilalt (Midelt, Tinjdad, Rich, Ksar es-Souk, Jorf, Rissani); son-in-law of the Baba Meir",
+   "who": [
+    "Rabbi Makhlouf Crispin"
+   ],
+   "sentBy": "Rabbi Shlomo Matusof",
+   "place": {
+    "name": "Erfoud",
+    "lat": 31.4333,
+    "lon": -4.2333
+   },
+   "from": "1953-06",
+   "end": "1961-05",
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 8, pp. 79-86"
+   ],
+   "quote": "The book: 'בחודש סיון תשי\"ג הגיע לארפוד לנהל את התלמוד תורה, ובמשך הזמן מונה למנהל מוסדות חב\"ד במחוז תפיללת'; Kislev 5715: '202 תלמידים ו-121 תלמידות'; at the start of Iyar 5721 he left for Marrakech.",
+   "via": "our research",
+   "sentFrom": {
+    "name": "Casablanca",
+    "lat": 33.5731,
+    "lon": -7.5898
+   },
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "Sivan 5713",
+   "endHow": "the start of Iyar 5721, when he moved to Marrakech"
+  },
+  {
+   "id": "mor-marrakech-blinov",
+   "kind": "shlichus",
+   "title": "Rabbi Mordechai Blinov, the Rebbe's first permanent shliach in Marrakech: founded a yeshiva with a dormitory and the Oholei Yosef Yitzchak Talmud Torah; expelled by the authorities",
+   "who": [
+    "Rabbi Mordechai Blinov"
+   ],
+   "sentBy": "the Rebbe",
+   "place": {
+    "name": "Marrakech",
+    "lat": 31.6295,
+    "lon": -7.9811
+   },
+   "from": "1960",
+   "end": "1961-03",
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 9, pp. 86-92"
+   ],
+   "quote": "The book: 'בתחילת שנת תשכ\"א נשלח למרקש שליח קבוע, הרב מרדכי בלינוב שליט\"א, והוא שייסד בה ישיבה'; 'בשלהי חורף תשכ\"א, הרב מרדכי בלינוב השליח במרקש ... גורש על ידי השלטונות' (the expulsion at the start of Nissan).",
+   "via": "our research",
+   "sentFrom": {
+    "name": "Brooklyn",
+    "lat": 40.6694,
+    "lon": -73.9422
+   },
+   "sentByRecord": "mor-network",
+   "listings": [
+    "119545",
+    "117865"
+   ],
+   "fromNote": "the start of 5721 (autumn 1960)",
+   "endHow": "expelled at the start of Nissan 5721"
+  },
+  {
+   "id": "mor-marrakech-crispin",
+   "kind": "shlichus",
+   "title": "Rabbi Makhlouf Crispin in Marrakech: ran the yeshiva and Chabad's schools in Marrakech and around it after Rabbi Blinov's expulsion, until he moved to Israel (later rav of Kiryat Bialik)",
+   "who": [
+    "Rabbi Makhlouf Crispin"
+   ],
+   "place": {
+    "name": "Marrakech",
+    "lat": 31.6295,
+    "lon": -7.9811
+   },
+   "from": "1961-05",
+   "end": "1965",
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 9, pp. 86-94"
+   ],
+   "quote": "The book: 'בתחילת אייר תשכ\"א עזב את המקום [ארפוד]'; 'ארבע שנים ניהל הרב קריספין את מוסדות חב\"ד במרקש וסביבותיה, ובשנת תשכ\"ה עלה לארץ הקודש'.",
+   "via": "our research",
+   "sentByRecord": "mor-erfoud-crispin",
+   "after": "mor-erfoud-crispin",
+   "listings": [
+    "119545",
+    "117865"
+   ],
+   "fromNote": "the start of Iyar 5721",
+   "endHow": "5725, his aliyah"
+  },
+  {
+   "id": "mor-casablanca-shochtim",
+   "kind": "institution",
+   "title": "Beis Medrash for shochtim in Casablanca, set up by Rabbi Sholom Eidelman with Rabbi Matusof as Morocco's shochtim left for Israel (the shochet Rabbi Avraham Maman taught it; about 20 students at first); with the Beis Medrash for rabbis that Eidelman also headed, this is today's Beth Midrach LaRabanim VelaShochatin VelaSofrim",
+   "who": [
+    "Rabbi Sholom Eidelman",
+    "Rabbi Avraham Maman"
+   ],
+   "place": {
+    "name": "Casablanca",
+    "lat": 33.5731,
+    "lon": -7.5898
+   },
+   "from": "1964",
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 16, pp. 139-140"
+   ],
+   "quote": "The book: 'בשנת תשכ\"ד נוסד בית מדרש לשוחטים בהנהלת הרב איידלמן ... יחד עם הרב שלמה מטוסוב הקים את בית המדרש'; a photo caption: 'בית מדרש לרבנים בשנת תשמ\"ג ... הרב שלום איידלמן מנהל בית מדרש לרבנים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "119533"
+   ],
+   "fromNote": "5724 (1963-64)",
+   "ongoing": true,
+   "end": null
+  },
+  {
+   "id": "mor-beni-mellal",
+   "kind": "institution",
+   "title": "Lubavitch school in Beni Mellal: four teachers on the network's partial list of 1962-63; when it opened and closed is not known",
+   "place": {
+    "name": "Beni Mellal",
+    "lat": 32.3373,
+    "lon": -6.3498
+   },
+   "from": "1962",
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 67, p. 410"
+   ],
+   "quote": "The book, 'ערי מרוקו - מורים', 'רשימה חלקית מהשנים 1962-1963': 'בני מעלאל - יודא הרוש', 'בני מעלאל - עמרם וואענונו', 'בני מעלאל - דוד ישראל', 'בני מעלאל - יעקב אוחיון'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromIsPlaceholder": true,
+   "fromNote": "placeholder: the 1962-63 teachers list; it may be older",
+   "end": null
+  },
+  {
+   "id": "mor-nb-missour",
+   "kind": "institution",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in Missour, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "who": [],
+   "sentBy": "",
+   "place": {
+    "name": "Missour",
+    "name_he": "מיסור",
+    "lat": 32.86,
+    "lon": -3.987
+   },
+   "from": "1951",
+   "end": null,
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+   ],
+   "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "in the notebook's first list, Iyar 5711 to Cheshvan 5712 (May-Nov 1951), p. 372; no. 60 of the list of 69"
+  },
+  {
+   "id": "mor-nb-ksari",
+   "kind": "institution",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in קסארי, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "who": [],
+   "sentBy": "",
+   "place": {
+    "name": "קסארי",
+    "name_he": "קסארי"
+   },
+   "from": "1951",
+   "end": null,
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+   ],
+   "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "in the notebook's first list, Iyar 5711 to Cheshvan 5712 (May-Nov 1951), p. 372; no. 61 of the list of 69"
+  },
+  {
+   "id": "mor-nb-erfoud",
+   "kind": "institution",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in Erfoud, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "who": [],
+   "sentBy": "",
+   "place": {
+    "name": "Erfoud",
+    "name_he": "ערפוד / ארפוד",
+    "lat": 31.433,
+    "lon": -4.233
+   },
+   "from": "1951",
+   "end": null,
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+   ],
+   "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "in the notebook's first list, Iyar 5711 to Cheshvan 5712 (May-Nov 1951), p. 372; no. 55 of the list of 69",
+   "ourNote": "Rabbi Makhlouf Crispin came to run Erfoud's Talmud Torah in Sivan 5713 and later headed the network in the Tafilalt; in Kislev 5715 it had 202 boys and 121 girls (the book, pp. 79-80); teachers still listed in 1962-63 (p. 410)."
+  },
+  {
+   "id": "mor-nb-settat",
+   "kind": "institution",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in Settat, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "who": [],
+   "sentBy": "",
+   "place": {
+    "name": "Settat",
+    "name_he": "סעטאט",
+    "lat": 33.001,
+    "lon": -7.616
+   },
+   "from": "1951",
+   "end": null,
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+   ],
+   "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "in the notebook's first list, Iyar 5711 to Cheshvan 5712 (May-Nov 1951), p. 372; no. 1 of the list of 69"
+  },
+  {
+   "id": "mor-nb-oued-zem",
+   "kind": "institution",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in Oued Zem, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "who": [],
+   "sentBy": "",
+   "place": {
+    "name": "Oued Zem",
+    "name_he": "אדזעם / אד זעם",
+    "lat": 32.863,
+    "lon": -6.574
+   },
+   "from": "1951",
+   "end": null,
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+   ],
+   "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "in the notebook's first list, Iyar 5711 to Cheshvan 5712 (May-Nov 1951), p. 372; no. 2 of the list of 69"
+  },
+  {
+   "id": "mor-nb-taourirt",
+   "kind": "institution",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in Taourirt, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "who": [],
+   "sentBy": "",
+   "place": {
+    "name": "Taourirt",
+    "name_he": "תאורירת"
+   },
+   "from": "1951",
+   "end": null,
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+   ],
+   "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "in the notebook's first list, Iyar 5711 to Cheshvan 5712 (May-Nov 1951), p. 372; no. 67 of the list of 69"
+  },
+  {
+   "id": "mor-nb-tadla",
+   "kind": "institution",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in Tadla (Kasba Tadla), one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "who": [],
+   "sentBy": "",
+   "place": {
+    "name": "Tadla (Kasba Tadla)",
+    "name_he": "תאדלא",
+    "lat": 32.598,
+    "lon": -6.265
+   },
+   "from": "1951",
+   "end": null,
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+   ],
+   "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "in the notebook's first list, Iyar 5711 to Cheshvan 5712 (May-Nov 1951), p. 372; no. 3 of the list of 69"
+  },
+  {
+   "id": "mor-nb-tamza",
+   "kind": "institution",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in תמזא, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "who": [],
+   "sentBy": "",
+   "place": {
+    "name": "תמזא",
+    "name_he": "תמזא"
+   },
+   "from": "1951",
+   "end": null,
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+   ],
+   "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "in the notebook's first list, Iyar 5711 to Cheshvan 5712 (May-Nov 1951), p. 372; not in the list of 69 (Av 5712 to Jan 1953)"
+  },
+  {
+   "id": "mor-nb-ksar-es-souk",
+   "kind": "institution",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in Ksar es-Souk (today Errachidia), one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "who": [],
+   "sentBy": "",
+   "place": {
+    "name": "Ksar es-Souk (today Errachidia)",
+    "name_he": "קסערסוק / קסאר סוק",
+    "lat": 31.931,
+    "lon": -4.424
+   },
+   "from": "1951",
+   "end": null,
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+   ],
+   "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "in the notebook's first list, Iyar 5711 to Cheshvan 5712 (May-Nov 1951), p. 372; no. 56 of the list of 69",
+   "ourNote": "Rabbi Makhlouf Crispin, Erfoud's director from Sivan 5713, also ran small schools in the villages around it: 'מידלת, תינזדאד, ריס, קצר סוק, זורף וריסאני' (the book, p. 86)."
+  },
+  {
+   "id": "mor-nb-aslin",
+   "kind": "institution",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in אסלין, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "who": [],
+   "sentBy": "",
+   "place": {
+    "name": "אסלין",
+    "name_he": "אסלין"
+   },
+   "from": "1951",
+   "end": null,
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+   ],
+   "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "in the notebook's first list, Iyar 5711 to Cheshvan 5712 (May-Nov 1951), p. 372; no. 18 of the list of 69"
+  },
+  {
+   "id": "mor-nb-agouim",
+   "kind": "institution",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in Agouim, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "who": [],
+   "sentBy": "",
+   "place": {
+    "name": "Agouim",
+    "name_he": "אגויים"
+   },
+   "from": "1951",
+   "end": null,
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+   ],
+   "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "in the notebook's first list, Iyar 5711 to Cheshvan 5712 (May-Nov 1951), p. 372; no. 17 of the list of 69"
+  },
+  {
+   "id": "mor-nb-briza",
+   "kind": "institution",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in בריזה, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "who": [],
+   "sentBy": "",
+   "place": {
+    "name": "בריזה",
+    "name_he": "בריזה"
+   },
+   "from": "1951",
+   "end": null,
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+   ],
+   "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "in the notebook's first list, Iyar 5711 to Cheshvan 5712 (May-Nov 1951), p. 372; no. 7 of the list of 69"
+  },
+  {
+   "id": "mor-nb-sde-chaim",
+   "kind": "institution",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in שדה חיים, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "who": [],
+   "sentBy": "",
+   "place": {
+    "name": "שדה חיים",
+    "name_he": "שדה חיים"
+   },
+   "from": "1951",
+   "end": null,
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+   ],
+   "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "in the notebook's first list, Iyar 5711 to Cheshvan 5712 (May-Nov 1951), p. 372; not in the list of 69 (Av 5712 to Jan 1953)"
+  },
+  {
+   "id": "mor-nb-tahasint",
+   "kind": "institution",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in תאחאסינת אורזאזאת (Ouarzazate), one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "who": [],
+   "sentBy": "",
+   "place": {
+    "name": "תאחאסינת אורזאזאת (Ouarzazate)",
+    "name_he": "תאחאסינת אורזאזאת / תאבאסינת אורזאזאת"
+   },
+   "from": "1952",
+   "end": null,
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+   ],
+   "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "first in the list for Kislev to Tammuz 5712 (Dec 1951-Jul 1952), p. 374; no. 21 of the list of 69"
+  },
+  {
+   "id": "mor-nb-talmasla",
+   "kind": "institution",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in תלמסל-אורזאזאת (Ouarzazate), one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "who": [],
+   "sentBy": "",
+   "place": {
+    "name": "תלמסל-אורזאזאת (Ouarzazate)",
+    "name_he": "תלמסל-אורזאזאת / תלמסלא"
+   },
+   "from": "1952",
+   "end": null,
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+   ],
+   "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "first in the list for Kislev to Tammuz 5712 (Dec 1951-Jul 1952), p. 374; no. 23 of the list of 69"
+  },
+  {
+   "id": "mor-nb-aslim-agdz",
+   "kind": "institution",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in אסלים אגדז (Agdz), one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "who": [],
+   "sentBy": "",
+   "place": {
+    "name": "אסלים אגדז (Agdz)",
+    "name_he": "אסלים אגדז"
+   },
+   "from": "1952",
+   "end": null,
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+   ],
+   "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "first in the list for Kislev to Tammuz 5712 (Dec 1951-Jul 1952), p. 374; no. 25 of the list of 69"
+  },
+  {
+   "id": "mor-nb-tamnougalt",
+   "kind": "institution",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in Tamnougalt (Agdz), one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "who": [],
+   "sentBy": "",
+   "place": {
+    "name": "Tamnougalt (Agdz)",
+    "name_he": "תאמנוגאלת-אגדז / תאמנוגאלת"
+   },
+   "from": "1952",
+   "end": null,
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+   ],
+   "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "first in the list for Kislev to Tammuz 5712 (Dec 1951-Jul 1952), p. 374; no. 26 of the list of 69"
+  },
+  {
+   "id": "mor-nb-lksaba",
+   "kind": "institution",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in Lksaba (Tinzouline), one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "who": [],
+   "sentBy": "",
+   "place": {
+    "name": "Lksaba (Tinzouline)",
+    "name_he": "לכסבא-תינזולין / ליכסבא"
+   },
+   "from": "1952",
+   "end": null,
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+   ],
+   "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "first in the list for Kislev to Tammuz 5712 (Dec 1951-Jul 1952), p. 374; no. 28 of the list of 69"
+  },
+  {
+   "id": "mor-nb-rbat-tinzouline",
+   "kind": "institution",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in Rbat (Tinzouline), not the city of Rabat, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "who": [],
+   "sentBy": "",
+   "place": {
+    "name": "Rbat (Tinzouline), not the city of Rabat",
+    "name_he": "רבאט-תינזולין / רבאט תינזולין"
+   },
+   "from": "1952",
+   "end": null,
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+   ],
+   "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "first in the list for Kislev to Tammuz 5712 (Dec 1951-Jul 1952), p. 374; no. 27 of the list of 69"
+  },
+  {
+   "id": "mor-nb-timsla",
+   "kind": "institution",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in תימסלא, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "who": [],
+   "sentBy": "",
+   "place": {
+    "name": "תימסלא",
+    "name_he": "תימסלא"
+   },
+   "from": "1952",
+   "end": null,
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+   ],
+   "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "first in the list for Kislev to Tammuz 5712 (Dec 1951-Jul 1952), p. 374; no. 30 of the list of 69"
+  },
+  {
+   "id": "mor-nb-aklouf",
+   "kind": "institution",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in אכללוף, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "who": [],
+   "sentBy": "",
+   "place": {
+    "name": "אכללוף",
+    "name_he": "אכללוף / אכלוף"
+   },
+   "from": "1952",
+   "end": null,
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+   ],
+   "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "first in the list for Kislev to Tammuz 5712 (Dec 1951-Jul 1952), p. 374; no. 29 of the list of 69"
+  },
+  {
+   "id": "mor-nb-arwaiat-zagora",
+   "kind": "institution",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in ערואיאית-זאגורא (Zagora), one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "who": [],
+   "sentBy": "",
+   "place": {
+    "name": "ערואיאית-זאגורא (Zagora)",
+    "name_he": "ערואיאית-זאגורא"
+   },
+   "from": "1952",
+   "end": null,
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+   ],
+   "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "first in the list for Kislev to Tammuz 5712 (Dec 1951-Jul 1952), p. 374; not in the list of 69 (Av 5712 to Jan 1953)"
+  },
+  {
+   "id": "mor-nb-mhamid",
+   "kind": "institution",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in M'Hamid El Ghizlane, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "who": [],
+   "sentBy": "",
+   "place": {
+    "name": "M'Hamid El Ghizlane",
+    "name_he": "למחמיד-לגזלאן / למחמיד",
+    "lat": 29.826,
+    "lon": -5.722
+   },
+   "from": "1952",
+   "end": null,
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+   ],
+   "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "first in the list for Kislev to Tammuz 5712 (Dec 1951-Jul 1952), p. 374; no. 35 of the list of 69"
+  },
+  {
+   "id": "mor-nb-beni-hayoun",
+   "kind": "institution",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in בני חיון, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "who": [],
+   "sentBy": "",
+   "place": {
+    "name": "בני חיון",
+    "name_he": "בני חיון / בני חיון תאגונית"
+   },
+   "from": "1952",
+   "end": null,
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+   ],
+   "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "first in the list for Kislev to Tammuz 5712 (Dec 1951-Jul 1952), p. 374; no. 34 of the list of 69"
+  },
+  {
+   "id": "mor-nb-tikirt",
+   "kind": "institution",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in Tikirt, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "who": [],
+   "sentBy": "",
+   "place": {
+    "name": "Tikirt",
+    "name_he": "תיכרת"
+   },
+   "from": "1952",
+   "end": null,
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+   ],
+   "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "first in the list for Kislev to Tammuz 5712 (Dec 1951-Jul 1952), p. 374; no. 20 of the list of 69"
+  },
+  {
+   "id": "mor-nb-taourirt-ouarzazate",
+   "kind": "institution",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in Taourirt (Ouarzazate), one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "who": [],
+   "sentBy": "",
+   "place": {
+    "name": "Taourirt (Ouarzazate)",
+    "name_he": "תאורירת-אורזאזאת / תאורירת"
+   },
+   "from": "1952",
+   "end": null,
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+   ],
+   "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "first in the list for Kislev to Tammuz 5712 (Dec 1951-Jul 1952), p. 374; no. 22 of the list of 69"
+  },
+  {
+   "id": "mor-nb-min-dlimibi",
+   "kind": "institution",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in מין דלימיבי, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "who": [],
+   "sentBy": "",
+   "place": {
+    "name": "מין דלימיבי",
+    "name_he": "מין דלימיבי"
+   },
+   "from": "1952",
+   "end": null,
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+   ],
+   "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "first in the list for Kislev to Tammuz 5712 (Dec 1951-Jul 1952), p. 374; not in the list of 69 (Av 5712 to Jan 1953)"
+  },
+  {
+   "id": "mor-nb-boulemane",
+   "kind": "institution",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in Boulemane, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "who": [],
+   "sentBy": "",
+   "place": {
+    "name": "Boulemane",
+    "name_he": "בולאמן / בולמאן",
+    "lat": 33.362,
+    "lon": -4.73
+   },
+   "from": "1952",
+   "end": null,
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+   ],
+   "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "first in the list for Kislev to Tammuz 5712 (Dec 1951-Jul 1952), p. 374; no. 59 of the list of 69"
+  },
+  {
+   "id": "mor-nb-sefrou",
+   "kind": "institution",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in Sefrou, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "who": [],
+   "sentBy": "",
+   "place": {
+    "name": "Sefrou",
+    "name_he": "צ'פרו / ציפרו",
+    "lat": 33.831,
+    "lon": -4.837
+   },
+   "from": "1952",
+   "end": null,
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+   ],
+   "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "first in the list for Kislev to Tammuz 5712 (Dec 1951-Jul 1952), p. 374; no. 69 of the list of 69",
+   "ourNote": "Its Beis Rivkah, opened at the end of Kislev 5712, was the network's first school for girls (the book, p. 72); teachers still listed in 1962-63 (p. 410)."
+  },
+  {
+   "id": "mor-nb-marrakech",
+   "kind": "institution",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in Marrakech, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "who": [],
+   "sentBy": "",
+   "place": {
+    "name": "Marrakech",
+    "name_he": "מאראקעש / מאראקש",
+    "lat": 31.629,
+    "lon": -7.981
+   },
+   "from": "1952",
+   "end": null,
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+   ],
+   "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "first in the list for Kislev to Tammuz 5712 (Dec 1951-Jul 1952), p. 374; no. 6 of the list of 69",
+   "ourNote": "Run at first through Rabbi Raphael Ben Shimol; a permanent shliach, Rabbi Mordechai Blinov, came at the start of 5721 and opened a yeshiva (the book, p. 87); teachers still listed in 1962-63 (p. 410)."
+  },
+  {
+   "id": "mor-nb-ait-boudlal",
+   "kind": "institution",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in Ait Boudlal (Ouarzazate), one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "who": [],
+   "sentBy": "",
+   "place": {
+    "name": "Ait Boudlal (Ouarzazate)",
+    "name_he": "איית בודלאל אורזאזאל / איית בודלאל"
+   },
+   "from": "1952",
+   "end": null,
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+   ],
+   "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "first in the list for Kislev to Tammuz 5712 (Dec 1951-Jul 1952), p. 374; no. 24 of the list of 69"
+  },
+  {
+   "id": "mor-nb-ouled-bouamir",
+   "kind": "institution",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in Ouled Bouamir, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "who": [],
+   "sentBy": "",
+   "place": {
+    "name": "Ouled Bouamir",
+    "name_he": "אולאד בועאמיר / אולאד בו עאמיר"
+   },
+   "from": "1952",
+   "end": null,
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+   ],
+   "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "first in the list for Kislev to Tammuz 5712 (Dec 1951-Jul 1952), p. 374; no. 37 of the list of 69"
+  },
+  {
+   "id": "mor-nb-lahara",
+   "kind": "institution",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in לאארא, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "who": [],
+   "sentBy": "",
+   "place": {
+    "name": "לאארא",
+    "name_he": "לאארא / לחארא"
+   },
+   "from": "1952",
+   "end": null,
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+   ],
+   "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "first in the list for Kislev to Tammuz 5712 (Dec 1951-Jul 1952), p. 374; no. 38 of the list of 69"
+  },
+  {
+   "id": "mor-nb-imiguern",
+   "kind": "institution",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in אמכסוד-ימיגראן (Imiguern), one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "who": [],
+   "sentBy": "",
+   "place": {
+    "name": "אמכסוד-ימיגראן (Imiguern)",
+    "name_he": "אמכסוד-ימיגראן / אכסוד ימיגראן"
+   },
+   "from": "1952",
+   "end": null,
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+   ],
+   "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "first in the list for Kislev to Tammuz 5712 (Dec 1951-Jul 1952), p. 374; no. 39 of the list of 69"
+  },
+  {
+   "id": "mor-nb-tondout",
+   "kind": "institution",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in תתנדות, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "who": [],
+   "sentBy": "",
+   "place": {
+    "name": "תתנדות",
+    "name_he": "תתנדות / תונדות"
+   },
+   "from": "1952",
+   "end": null,
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+   ],
+   "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "first in the list for Kislev to Tammuz 5712 (Dec 1951-Jul 1952), p. 374; no. 40 of the list of 69"
+  },
+  {
+   "id": "mor-nb-ait-zagar",
+   "kind": "institution",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in איית זאגאר, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "who": [],
+   "sentBy": "",
+   "place": {
+    "name": "איית זאגאר",
+    "name_he": "איית זאגאר / איית זאגאר ימיגזא"
+   },
+   "from": "1952",
+   "end": null,
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+   ],
+   "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "first in the list for Kislev to Tammuz 5712 (Dec 1951-Jul 1952), p. 374; no. 41 of the list of 69"
+  },
+  {
+   "id": "mor-nb-targa",
+   "kind": "institution",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in תארקא, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "who": [],
+   "sentBy": "",
+   "place": {
+    "name": "תארקא",
+    "name_he": "תארקא / תארגא"
+   },
+   "from": "1952",
+   "end": null,
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+   ],
+   "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "first in the list for Kislev to Tammuz 5712 (Dec 1951-Jul 1952), p. 374; no. 42 of the list of 69"
+  },
+  {
+   "id": "mor-nb-ksaat",
+   "kind": "institution",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in קסאאת, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "who": [],
+   "sentBy": "",
+   "place": {
+    "name": "קסאאת",
+    "name_he": "קסאאת / גססאת"
+   },
+   "from": "1952",
+   "end": null,
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+   ],
+   "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; no. 43 of the list of 69"
+  },
+  {
+   "id": "mor-nb-tilit-dades",
+   "kind": "institution",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in תיילית דאדש (Dades valley), one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "who": [],
+   "sentBy": "",
+   "place": {
+    "name": "תיילית דאדש (Dades valley)",
+    "name_he": "תיילית דאדש"
+   },
+   "from": "1952",
+   "end": null,
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+   ],
+   "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; no. 44 of the list of 69"
+  },
+  {
+   "id": "mor-nb-ait-ouzzine",
+   "kind": "institution",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in איית ווזזין, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "who": [],
+   "sentBy": "",
+   "place": {
+    "name": "איית ווזזין",
+    "name_he": "איית ווזזין / אייתי וזזין"
+   },
+   "from": "1952",
+   "end": null,
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+   ],
+   "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; no. 45 of the list of 69"
+  },
+  {
+   "id": "mor-nb-ibergouchen",
+   "kind": "institution",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in יברגושין, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "who": [],
+   "sentBy": "",
+   "place": {
+    "name": "יברגושין",
+    "name_he": "יברגושין"
+   },
+   "from": "1952",
+   "end": null,
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+   ],
+   "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; no. 46 of the list of 69"
+  },
+  {
+   "id": "mor-nb-tinghir",
+   "kind": "institution",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in Tinghir, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "who": [],
+   "sentBy": "",
+   "place": {
+    "name": "Tinghir",
+    "name_he": "תינגיר",
+    "lat": 31.515,
+    "lon": -5.533
+   },
+   "from": "1952",
+   "end": null,
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+   ],
+   "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; no. 47 of the list of 69"
+  },
+  {
+   "id": "mor-nb-imaounin",
+   "kind": "institution",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in מאונין תלבאת, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "who": [],
+   "sentBy": "",
+   "place": {
+    "name": "מאונין תלבאת",
+    "name_he": "מאונין תלבאת / ימאונין תלבאת"
+   },
+   "from": "1952",
+   "end": null,
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+   ],
+   "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; no. 11 of the list of 69"
+  },
+  {
+   "id": "mor-nb-igil-lbayan",
+   "kind": "institution",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in יגיל לבייאן, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "who": [],
+   "sentBy": "",
+   "place": {
+    "name": "יגיל לבייאן",
+    "name_he": "יגיל לבייאן"
+   },
+   "from": "1952",
+   "end": null,
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+   ],
+   "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; no. 12 of the list of 69"
+  },
+  {
+   "id": "mor-nb-younin",
+   "kind": "institution",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in יוניק, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "who": [],
+   "sentBy": "",
+   "place": {
+    "name": "יוניק",
+    "name_he": "יוניק / יונין"
+   },
+   "from": "1952",
+   "end": null,
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+   ],
+   "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; no. 13 of the list of 69"
+  },
+  {
+   "id": "mor-nb-tabougimt",
+   "kind": "institution",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in תאבוגיאת, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "who": [],
+   "sentBy": "",
+   "place": {
+    "name": "תאבוגיאת",
+    "name_he": "תאבוגיאת / תאבוגימת"
+   },
+   "from": "1952",
+   "end": null,
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+   ],
+   "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; no. 14 of the list of 69"
+  },
+  {
+   "id": "mor-nb-igraysh",
+   "kind": "institution",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in יגרייש, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "who": [],
+   "sentBy": "",
+   "place": {
+    "name": "יגרייש",
+    "name_he": "יגרייש"
+   },
+   "from": "1952",
+   "end": null,
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+   ],
+   "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; no. 15 of the list of 69"
+  },
+  {
+   "id": "mor-nb-kelaa-mgouna",
+   "kind": "institution",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in El Kelaa M'Gouna, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "who": [],
+   "sentBy": "",
+   "place": {
+    "name": "El Kelaa M'Gouna",
+    "name_he": "אלקלעא די מגונא / אל קלעא די מגונא",
+    "lat": 31.24,
+    "lon": -6.128
+   },
+   "from": "1952",
+   "end": null,
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+   ],
+   "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; no. 49 of the list of 69"
+  },
+  {
+   "id": "mor-nb-asfalou-tinghir",
+   "kind": "institution",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in אספאלם טינגיר (Tinghir), one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "who": [],
+   "sentBy": "",
+   "place": {
+    "name": "אספאלם טינגיר (Tinghir)",
+    "name_he": "אספאלם טינגיר / אספאלו תינגיר"
+   },
+   "from": "1952",
+   "end": null,
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+   ],
+   "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; no. 48 of the list of 69"
+  },
+  {
+   "id": "mor-nb-tizi-telouet",
+   "kind": "institution",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in תיזרי תליואת, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "who": [],
+   "sentBy": "",
+   "place": {
+    "name": "תיזרי תליואת",
+    "name_he": "תיזרי תליואת"
+   },
+   "from": "1952",
+   "end": null,
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+   ],
+   "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; not in the list of 69 (Av 5712 to Jan 1953)"
+  },
+  {
+   "id": "mor-nb-mansouria-zagora",
+   "kind": "institution",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in Mansouria (Zagora), one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "who": [],
+   "sentBy": "",
+   "place": {
+    "name": "Mansouria (Zagora)",
+    "name_he": "מנצורייא זאגורא / מנצוריא"
+   },
+   "from": "1952",
+   "end": null,
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+   ],
+   "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; no. 32 of the list of 69"
+  },
+  {
+   "id": "mor-nb-astour-zagora",
+   "kind": "institution",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in אסתור זאגורא (Zagora), one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "who": [],
+   "sentBy": "",
+   "place": {
+    "name": "אסתור זאגורא (Zagora)",
+    "name_he": "אסתור זאגורא / אסתור"
+   },
+   "from": "1952",
+   "end": null,
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+   ],
+   "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; no. 33 of the list of 69"
+  },
+  {
+   "id": "mor-nb-outat",
+   "kind": "institution",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in Outat El Haj, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "who": [],
+   "sentBy": "",
+   "place": {
+    "name": "Outat El Haj",
+    "name_he": "אוטאט",
+    "lat": 33.345,
+    "lon": -3.705
+   },
+   "from": "1952",
+   "end": null,
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+   ],
+   "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; no. 62 of the list of 69"
+  },
+  {
+   "id": "mor-nb-petitjean",
+   "kind": "institution",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in Petitjean (today Sidi Kacem), one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "who": [],
+   "sentBy": "",
+   "place": {
+    "name": "Petitjean (today Sidi Kacem)",
+    "name_he": "פטיזשאן",
+    "lat": 34.226,
+    "lon": -5.708
+   },
+   "from": "1952",
+   "end": null,
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+   ],
+   "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; not in the list of 69 (Av 5712 to Jan 1953)"
+  },
+  {
+   "id": "mor-nb-tizgin",
+   "kind": "institution",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in תיזגין, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "who": [],
+   "sentBy": "",
+   "place": {
+    "name": "תיזגין",
+    "name_he": "תיזגין"
+   },
+   "from": "1952",
+   "end": null,
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+   ],
+   "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; no. 8 of the list of 69"
+  },
+  {
+   "id": "mor-nb-rissani",
+   "kind": "institution",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in Rissani, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "who": [],
+   "sentBy": "",
+   "place": {
+    "name": "Rissani",
+    "name_he": "ריסאני",
+    "lat": 31.282,
+    "lon": -4.264
+   },
+   "from": "1952",
+   "end": null,
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+   ],
+   "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; no. 52 of the list of 69",
+   "ourNote": "Also among Erfoud's village schools under Rabbi Crispin (the book, p. 86)."
+  },
+  {
+   "id": "mor-nb-sifa",
+   "kind": "institution",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in סיפא, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "who": [],
+   "sentBy": "",
+   "place": {
+    "name": "סיפא",
+    "name_he": "סיפא"
+   },
+   "from": "1952",
+   "end": null,
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+   ],
+   "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; no. 53 of the list of 69"
+  },
+  {
+   "id": "mor-nb-tinjdad",
+   "kind": "institution",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in Tinjdad, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "who": [],
+   "sentBy": "",
+   "place": {
+    "name": "Tinjdad",
+    "name_he": "תינזאד / תינזראד",
+    "lat": 31.513,
+    "lon": -5.026
+   },
+   "from": "1952",
+   "end": null,
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+   ],
+   "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; no. 50 of the list of 69",
+   "ourNote": "Also among Erfoud's village schools under Rabbi Crispin (the book, p. 86)."
+  },
+  {
+   "id": "mor-nb-goulmima",
+   "kind": "institution",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in Goulmima, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "who": [],
+   "sentBy": "",
+   "place": {
+    "name": "Goulmima",
+    "name_he": "גולמימא",
+    "lat": 31.694,
+    "lon": -4.958
+   },
+   "from": "1952",
+   "end": null,
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+   ],
+   "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; no. 51 of the list of 69"
+  },
+  {
+   "id": "mor-nb-jorf",
+   "kind": "institution",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in Jorf, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "who": [],
+   "sentBy": "",
+   "place": {
+    "name": "Jorf",
+    "name_he": "זרף / זשארף",
+    "lat": 31.493,
+    "lon": -4.403
+   },
+   "from": "1952",
+   "end": null,
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+   ],
+   "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; no. 54 of the list of 69",
+   "ourNote": "Also among Erfoud's village schools under Rabbi Crispin (the book, p. 86)."
+  },
+  {
+   "id": "mor-nb-zerktan",
+   "kind": "institution",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in זארקטאן, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "who": [],
+   "sentBy": "",
+   "place": {
+    "name": "זארקטאן",
+    "name_he": "זארקטאן"
+   },
+   "from": "1952",
+   "end": null,
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+   ],
+   "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; not in the list of 69 (Av 5712 to Jan 1953)"
+  },
+  {
+   "id": "mor-nb-rich",
+   "kind": "institution",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in Rich, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "who": [],
+   "sentBy": "",
+   "place": {
+    "name": "Rich",
+    "name_he": "ריש",
+    "lat": 32.264,
+    "lon": -4.503
+   },
+   "from": "1952",
+   "end": null,
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+   ],
+   "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; no. 57 of the list of 69",
+   "ourNote": "Also among Erfoud's village schools under Rabbi Crispin (the book, p. 86)."
+  },
+  {
+   "id": "mor-nb-tagmout",
+   "kind": "institution",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in תאגמית, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "who": [],
+   "sentBy": "",
+   "place": {
+    "name": "תאגמית",
+    "name_he": "תאגמית / תאגמות"
+   },
+   "from": "1952",
+   "end": null,
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+   ],
+   "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; no. 10 of the list of 69"
+  },
+  {
+   "id": "mor-nb-el-aioun",
+   "kind": "institution",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in El Aioun, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "who": [],
+   "sentBy": "",
+   "place": {
+    "name": "El Aioun",
+    "name_he": "לעיון",
+    "lat": 34.585,
+    "lon": -2.505
+   },
+   "from": "1952",
+   "end": null,
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+   ],
+   "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; no. 66 of the list of 69"
+  },
+  {
+   "id": "mor-nb-berguent",
+   "kind": "institution",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in Berguent (today Ain Bni Mathar), one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "who": [],
+   "sentBy": "",
+   "place": {
+    "name": "Berguent (today Ain Bni Mathar)",
+    "name_he": "ברגנת",
+    "lat": 34.009,
+    "lon": -2.025
+   },
+   "from": "1952",
+   "end": null,
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+   ],
+   "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; no. 63 of the list of 69"
+  },
+  {
+   "id": "mor-nb-berfan",
+   "kind": "institution",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in ברפאן, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "who": [],
+   "sentBy": "",
+   "place": {
+    "name": "ברפאן",
+    "name_he": "ברפאן"
+   },
+   "from": "1952",
+   "end": null,
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+   ],
+   "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; not in the list of 69 (Av 5712 to Jan 1953)"
+  },
+  {
+   "id": "mor-nb-achkir",
+   "kind": "institution",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in אחכיר, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "who": [],
+   "sentBy": "",
+   "place": {
+    "name": "אחכיר",
+    "name_he": "אחכיר"
+   },
+   "from": "1952",
+   "end": null,
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+   ],
+   "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; not in the list of 69 (Av 5712 to Jan 1953)"
+  },
+  {
+   "id": "mor-nb-taza",
+   "kind": "institution",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in Taza, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "who": [],
+   "sentBy": "",
+   "place": {
+    "name": "Taza",
+    "name_he": "תאזא",
+    "lat": 34.21,
+    "lon": -4.01
+   },
+   "from": "1952",
+   "end": null,
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+   ],
+   "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "first in the list for Shevat to Tammuz 5712 (Feb-Jul 1952), p. 374; no. 68 of the list of 69"
+  },
+  {
+   "id": "mor-nb-tanant",
+   "kind": "institution",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in Tanant, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "who": [],
+   "sentBy": "",
+   "place": {
+    "name": "Tanant",
+    "name_he": "תאנאנת"
+   },
+   "from": "1952",
+   "end": null,
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+   ],
+   "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "first in the list for Menachem Av 5712 to the end of January 1953, p. 375 (the list of 69); no. 4 of the list of 69"
+  },
+  {
+   "id": "mor-nb-ait-rba",
+   "kind": "institution",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in איית רבע, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "who": [],
+   "sentBy": "",
+   "place": {
+    "name": "איית רבע",
+    "name_he": "איית רבע"
+   },
+   "from": "1952",
+   "end": null,
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+   ],
+   "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "first in the list for Menachem Av 5712 to the end of January 1953, p. 375 (the list of 69); no. 9 of the list of 69"
+  },
+  {
+   "id": "mor-nb-tizgi",
+   "kind": "institution",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in תיזגי, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "who": [],
+   "sentBy": "",
+   "place": {
+    "name": "תיזגי",
+    "name_he": "תיזגי"
+   },
+   "from": "1952",
+   "end": null,
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+   ],
+   "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "first in the list for Menachem Av 5712 to the end of January 1953, p. 375 (the list of 69); no. 16 of the list of 69"
+  },
+  {
+   "id": "mor-nb-imini",
+   "kind": "institution",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in Imini, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "who": [],
+   "sentBy": "",
+   "place": {
+    "name": "Imini",
+    "name_he": "ימיני"
+   },
+   "from": "1952",
+   "end": null,
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+   ],
+   "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "first in the list for Menachem Av 5712 to the end of January 1953, p. 375 (the list of 69); no. 19 of the list of 69"
+  },
+  {
+   "id": "mor-nb-arimimt-zagora",
+   "kind": "institution",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in ערימימת זאגורא (Zagora), one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "who": [],
+   "sentBy": "",
+   "place": {
+    "name": "ערימימת זאגורא (Zagora)",
+    "name_he": "ערימימת זאגורא"
+   },
+   "from": "1952",
+   "end": null,
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+   ],
+   "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "first in the list for Menachem Av 5712 to the end of January 1953, p. 375 (the list of 69); no. 31 of the list of 69"
+  },
+  {
+   "id": "mor-nb-ouled-yaakoub-skoura",
+   "kind": "institution",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in Ouled Yaakoub (Skoura), one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "who": [],
+   "sentBy": "",
+   "place": {
+    "name": "Ouled Yaakoub (Skoura)",
+    "name_he": "אולאד יעקוב סקורא",
+    "lat": 31.061,
+    "lon": -6.555
+   },
+   "from": "1952",
+   "end": null,
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+   ],
+   "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "first in the list for Menachem Av 5712 to the end of January 1953, p. 375 (the list of 69); no. 36 of the list of 69"
+  },
+  {
+   "id": "mor-nb-kerrando",
+   "kind": "institution",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in Kerrando, one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "who": [],
+   "sentBy": "",
+   "place": {
+    "name": "Kerrando",
+    "name_he": "קראנדו"
+   },
+   "from": "1952",
+   "end": null,
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+   ],
+   "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "first in the list for Menachem Av 5712 to the end of January 1953, p. 375 (the list of 69); no. 64 of the list of 69"
+  },
+  {
+   "id": "mor-nb-martimprey",
+   "kind": "institution",
+   "title": "Oholei Yosef Yitzchak Lubavitch school in Martimprey-du-Kiss (today Ahfir), one of the network's towns and villages (closed when its Jews left; when is not known)",
+   "who": [],
+   "sentBy": "",
+   "place": {
+    "name": "Martimprey-du-Kiss (today Ahfir)",
+    "name_he": "מארטאמפרי דו קיס",
+    "lat": 34.952,
+    "lon": -2.101
+   },
+   "from": "1952",
+   "end": null,
+   "sources": [
+    "תולדות חב\"ד במרוקו (Rabbi Shneur Zalman Berger, 5777), ch. 57, pp. 372-375 (Rabbi Matusof's notebook)"
+   ],
+   "quote": "The book, p. 372: 'מנהל המוסדות הרב שלמה מטוסוב תיעד במחברת מיוחדת את התקציב השוטף עבור המוסדות שהוקמו בכל רחבי מרוקו. המחברת מתעדת את שנות ההקמה והפריחה - תשי\"א-תשי\"ד ומתחילה מחודש אייר תשי\"א, כאשר בכל חודש מתווספים עוד ועוד עיירות וכפרים לרשימה. ברשימה לא מוזכרות הערים בהן היו שלוחים קבועים'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "first in the list for Menachem Av 5712 to the end of January 1953, p. 375 (the list of 69); no. 65 of the list of 69"
   }
  ]
 }
