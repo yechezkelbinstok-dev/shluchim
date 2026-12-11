@@ -96,7 +96,8 @@ async function render(name) {
     g.textAlign = o[2]; halo(n, o[0], o[1] - 2, 'rgba(40,35,31,0.82)', 0.85, 6); g.textAlign = 'left'; }
   g.textAlign = 'center'; g.font = `500 23px ${SANS}`; g.letterSpacing = '10px';
   for (const [x, y, n, kind] of F.labels || []) {
-    if (kind === 'pale') { g.font = `italic 500 21px ${SANS}`; g.letterSpacing = '3px'; halo(n, x, y, 'rgba(140,88,16,0.88)', 0.7, 6); }
+    if (kind === 'region') { g.font = `italic 500 20px ${SANS}`; g.letterSpacing = '5px'; halo(n, x, y, 'rgba(96,74,58,0.62)', 0.6, 6); }
+    else if (kind === 'pale') { g.font = `italic 500 21px ${SANS}`; g.letterSpacing = '3px'; halo(n, x, y, 'rgba(140,88,16,0.88)', 0.7, 6); }
     else if (kind === 'held') { g.font = `italic 400 19px ${SANS}`; g.letterSpacing = '1px'; halo(n, x, y, 'rgba(48,42,38,0.7)', 0.7, 6); }
     else if (kind === 'occ') { g.font = `500 19px ${SANS}`; g.letterSpacing = '5px'; halo(n, x, y, 'rgba(46,42,52,0.75)', 0.7, 6); }
     else { g.font = `500 23px ${SANS}`; g.letterSpacing = '10px'; halo(n, x, y, 'rgba(48,40,36,0.5)', 0.6, 6); } }

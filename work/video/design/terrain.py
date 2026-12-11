@@ -6,6 +6,7 @@ SPECS = {s['name']: s for s in json.load(open('frames.json'))}
 NE2 = cv2.imread('ne/NE2_HR_LC_SR_W_DR.tif', cv2.IMREAD_COLOR)
 for n in sys.argv[1:]:
     s = SPECS[n]; I = Transformer.from_crs(s['proj'], 'EPSG:4326', always_xy=True); T = Transformer.from_crs('EPSG:4326', s['proj'], always_xy=True)
+    W, H = s.get('W', 1920), s.get('H', 1080)
     xc, yc = T.transform(*s['center']); k = s['k'] / 1000
     gx, gy = np.meshgrid(np.arange(W, dtype=np.float64), np.arange(H, dtype=np.float64))
     lo, la = I.transform(xc + (gx - W / 2) / k, yc - (gy - H / 2) / k)

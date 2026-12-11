@@ -1,0 +1,178 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="fonts/plex/plex_local.css">
+<style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+// The flight from Napoleon, 1812, as a clip. Everything is drawn from the world canvas (out/w1812_*), with a moving camera.
+// draw(t) is pure in t (seconds), so frames can be rendered in any order and in parallel.
+const cv = document.getElementById('c'), g = cv.getContext('2d'), SW = 1920, SH = 1080, FPS = 50;
+const off = document.createElement('canvas'); off.width = SW; off.height = SH; const og = off.getContext('2d');
+const SANS = "'IBM Plex Sans'", HEB = "'IBM Plex Sans Hebrew'", INK = '#211d1a', PAPER = 'rgba(244,241,233,';
+const TINT = { 'Russian Empire': '#b9d2ac', 'Duchy of Warsaw': '#f1d0c2', 'Kingdom of Prussia': '#c9d7ec', 'Austrian Empire': '#efe0b4', 'Kingdom of Sweden': '#d3e0ef' };
+const FRENCH = '#b6c4ea', FRENCH_HATCH = 'rgba(46,72,150,0.24)', ROUTE = '#9e2c24';
+const soft = (h, k) => { const n = parseInt(h.slice(1), 16), c = [n >> 16, (n >> 8) & 255, n & 255].map(v => Math.round(v + (255 - v) * k)); return `rgb(${c})`; };
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x)), lerp = (a, b, t) => a + (b - a) * t, ease = x => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
+const DAY = 86400000, ms = s => Date.parse(s + 'T12:00:00Z'), iso = m => new Date(m).toISOString().slice(0, 10);
+// ---- Hebrew dates
+const fmtP = new Intl.DateTimeFormat('en-u-ca-hebrew', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const fmtE = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const HM = {'Tishri':'תשרי','Heshvan':'מרחשון','Kislev':'כסלו','Tevet':'טבת','Shevat':'שבט','Adar':'אדר','Adar I':'אדר א׳','Adar II':'אדר ב׳','Nisan':'ניסן','Iyar':'אייר','Sivan':'סיון','Tamuz':'תמוז','Av':'מנחם אב','Elul':'אלול'};
+function gem(n) { const L = [[90,'צ'],[80,'פ'],[70,'ע'],[60,'ס'],[50,'נ'],[40,'מ'],[30,'ל'],[20,'כ'],[10,'י'],[9,'ט'],[8,'ח'],[7,'ז'],[6,'ו'],[5,'ה'],[4,'ד'],[3,'ג'],[2,'ב'],[1,'א']];
+  let o = ''; while (n >= 400) { o += 'ת'; n -= 400; } for (const [v, c] of [[300,'ש'],[200,'ר'],[100,'ק']]) if (n >= v) { o += c; n -= v; }
+  if (n === 15) { o += 'טו'; n = 0; } else if (n === 16) { o += 'טז'; n = 0; }
+  for (const [v, c] of L) while (n >= v) { o += c; n -= v; }
+  return o.length > 1 ? o.slice(0, -1) + '״' + o.slice(-1) : o + '׳'; }
+const hebFull = m => { const P = Object.fromEntries(fmtP.formatToParts(new Date(m)).map(x => [x.type, x.value])); return gem(+P.day) + ' ' + (HM[P.month] || P.month) + ' ' + gem(+P.year % 1000); };
+const ring = r => r.forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]));
+let F, A, BASE, TL, CAM, S = 1, TX = 0, TY = 0;
+const W2S = (x, y) => [x * S + TX, y * S + TY];
+function path(c, polys) { c.beginPath(); for (const p of polys) for (const r of p) { r.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); c.closePath(); } }
+function line(c, l) { c.beginPath(); l.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); }
+function arcPts(a, b, bow, n = 60) { const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1;
+  const cx = mx + dy / L * L * bow, cy = my - dx / L * L * bow, P = []; for (let i = 0; i <= n; i++) { const t = i / n, u = 1 - t; P.push([u * u * a[0] + 2 * u * t * cx + t * t * b[0], u * u * a[1] + 2 * u * t * cy + t * t * b[1]]); } return P; }
+// ---- timeline: segments with a duration and a date range; the route head moves on legs
+function build() {
+  const R = A.route, segs = [], add = (dur, d0, d1, kind, extra = {}) => segs.push({ dur, d0: ms(d0), d1: ms(d1), kind, ...extra });
+  add(3.2, '1812-06-24', '1812-06-24', 'hold');                          // Napoleon crosses the Neman
+  add(6.5, '1812-06-24', '1812-08-07', 'advance');                       // the French come east
+  add(4.2, '1812-08-07', '1812-08-07', 'hold');                          // Liadi
+  for (let i = 0; i + 1 < R.length; i++) {
+    const a = R[i], b = R[i + 1], dist = Math.hypot(b.x - a.x, b.y - a.y);
+    if (i === 14) { add(4.5, '1812-12-27', '1812-12-27', 'hold'); }       // histalkus in Pena
+    add(clamp(0.9 + dist / 700, 1.1, 2.6), a.leave, b.arrive, 'leg', { leg: i });
+    const stay = (ms(b.leave) - ms(b.arrive)) / DAY;
+    if (i + 1 < 15) add(0.45 + Math.min(2.2, stay * 0.06), b.arrive, b.leave, 'stay', { at: i + 1 });
+  }
+  add(3.5, R[15].arrive, R[15].arrive, 'hold');
+  let t = 0; for (const s of segs) { s.t0 = t; t += s.dur; s.t1 = t; } TL = { segs, T: t };
+  // camera: a target per moment, smoothed over time so the motion is calm and the same in every worker
+  const pt = (lon, lat) => [lon, lat], N = Math.ceil(t * FPS) + 1, tgt = [];
+  const P = n => A.route.find(r => r.name === n);
+  for (let i = 0; i < N; i++) {
+    const st = state(i / FPS); let cx, cy, s;
+    if (st.seg.kind !== 'leg' && st.t < segs[3].t0) {
+      const k = st.t < segs[1].t0 ? 0 : st.t < segs[2].t0 ? ease((st.t - segs[1].t0) / segs[1].dur) : 1;
+      const w0 = [1180, 1040], w1 = [P('Liadi').x - 150, P('Liadi').y + 10];
+      cx = lerp(w0[0], w1[0], k); cy = lerp(w0[1], w1[1], k); s = lerp(0.74, st.t < segs[2].t0 ? 0.95 : 1.12, k);
+      if (st.seg === segs[2]) { cx = P('Liadi').x - 40; cy = P('Liadi').y + 20; s = 1.12; }
+    } else {
+      // frame the leg in progress (or the stop) with room around it
+      let a, b; if (st.seg.kind === 'leg') { a = A.route[st.seg.leg]; b = A.route[st.seg.leg + 1]; } else { const j = st.seg.at != null ? st.seg.at : st.stop; a = b = A.route[j]; }
+      const x0 = Math.min(a.x, b.x), x1 = Math.max(a.x, b.x), y0 = Math.min(a.y, b.y), y1 = Math.max(a.y, b.y);
+      cx = (x0 + x1) / 2; cy = (y0 + y1) / 2 + 30; s = clamp(Math.min(SW * 0.62 / (x1 - x0 + 1), SH * 0.55 / (y1 - y0 + 1)), 0.66, 1.18);
+    }
+    tgt.push([cx, cy, s]);
+  }
+  // Gaussian smoothing (1.1 s) of the camera path
+  const sig = 1.1 * FPS, Kn = Math.ceil(sig * 3), wts = []; for (let j = -Kn; j <= Kn; j++) wts.push(Math.exp(-j * j / (2 * sig * sig)));
+  const WW = BASE.width, WH = BASE.height;
+  CAM = tgt.map((_, i) => { let sx = 0, sy = 0, ss = 0, sw = 0; for (let j = -Kn; j <= Kn; j++) { const q = tgt[clamp(i + j, 0, N - 1)], w = wts[j + Kn]; sx += q[0] * w; sy += q[1] * w; ss += Math.log(q[2]) * w; sw += w; } let z = Math.max(Math.exp(ss / sw), SW / WW, SH / WH); const hx = SW / 2 / z, hy = SH / 2 / z; return [clamp(sx / sw, hx, WW - hx), clamp(sy / sw, hy, WH - hy), z]; });
+}
+function state(t) {
+  const segs = TL.segs; const seg = segs.find(s => t < s.t1) || segs[segs.length - 1]; const u = clamp((t - seg.t0) / seg.dur, 0, 1);
+  const date = seg.d0 + (seg.d1 - seg.d0) * (seg.kind === 'leg' ? ease(u) : u);
+  let legsDone = 0, prog = 0, stop = 0;
+  for (const s of segs) { if (s.kind === 'leg' && t >= s.t1) legsDone = s.leg + 1; }
+  if (seg.kind === 'leg') prog = ease(u);
+  stop = seg.kind === 'leg' ? seg.leg : legsDone;
+  return { t, seg, u, date, legsDone, prog, stop };
+}
+// ---- labels placed once (screen offsets), so they do not jump while the camera moves
+const SIDES = [[12, 7, 'left'], [-12, 7, 'right'], [9, -9, 'left'], [-9, -9, 'right'], [9, 22, 'left'], [-9, 22, 'right']];
+function halo(c, t, x, y, fill, a, blur) { c.save(); c.fillStyle = fill; c.shadowColor = PAPER + a + ')'; c.shadowBlur = blur; c.fillText(t, x, y); c.fillText(t, x, y); c.shadowColor = 'transparent'; c.fillText(t, x, y); c.restore(); }
+function draw(t) {
+  const st = state(t), fi = clamp(Math.round(t * FPS), 0, CAM.length - 1), [cx, cy, s] = CAM[fi];
+  S = s; TX = SW / 2 - cx * s; TY = SH / 2 - cy * s;
+  const dkey = iso(st.date), day = A.days[dkey] || { held: [], front: [] };
+  g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#8fadbf'; g.fillRect(0, 0, SW, SH);
+  g.setTransform(s, 0, 0, s, TX, TY);
+  g.imageSmoothingQuality = 'high'; g.drawImage(BASE, 0, 0);
+  // country tints, then the French-held land in France's colour, lighter, hatched
+  g.save(); path(g, F.land); g.clip('evenodd'); g.globalCompositeOperation = 'multiply';
+  for (const f of F.fills) { const c = TINT[f.n]; if (!c) continue; g.fillStyle = soft(c, 0.45); path(g, f.p); g.fill('evenodd'); }
+  g.restore();
+  if (day.held.length) {
+    g.save(); path(g, day.held); g.clip('evenodd'); g.drawImage(BASE, 0, 0); g.globalCompositeOperation = 'multiply'; g.fillStyle = soft(FRENCH, 0.5); g.fillRect(-1e4, -1e4, 3e4, 3e4);
+    g.globalCompositeOperation = 'source-over'; g.strokeStyle = FRENCH_HATCH; g.lineWidth = 1.1 / s; g.beginPath();
+    const st9 = 9 / s, X0 = -TX / s, Y0 = -TY / s, X1 = X0 + SW / s, Y1 = Y0 + SH / s, hh = Y1 - Y0;
+    for (let d = Math.floor((X0 - hh) / st9) * st9; d < X1; d += st9) { g.moveTo(d, Y1); g.lineTo(d + hh, Y0); } g.stroke(); g.restore();
+  }
+  // rivers by size, lakes back from the base
+  g.save(); g.lineJoin = 'round'; g.lineCap = 'round';
+  for (const [rk, l] of F.rivers2) { g.strokeStyle = rk <= 4 ? 'rgba(62,108,142,0.85)' : 'rgba(70,115,148,0.6)'; g.lineWidth = (rk <= 2 ? 2.1 : rk <= 4 ? 1.6 : rk <= 6 ? 1.05 : 0.8) / s; line(g, l); g.stroke(); }
+  g.restore();
+  g.save(); path(g, F.lakes); g.clip('nonzero'); g.drawImage(BASE, 0, 0); g.restore();
+  g.strokeStyle = 'rgba(62,50,44,0.55)'; g.lineWidth = 1.3 / s; g.lineJoin = 'round'; for (const l of F.borders) { line(g, l); g.stroke(); }
+  // the Pale: outline on land Russia still holds
+  og.setTransform(1, 0, 0, 1, 0, 0); og.clearRect(0, 0, SW, SH); og.setTransform(s, 0, 0, s, TX, TY);
+  og.save(); path(og, F.pale); og.clip('evenodd'); og.strokeStyle = 'rgba(178,116,24,0.13)'; og.lineWidth = 12 / s; og.lineJoin = 'round'; for (const p of F.pale) { path(og, [p]); og.stroke(); } og.restore();
+  og.strokeStyle = 'rgba(160,100,20,0.9)'; og.lineWidth = 2 / s; for (const p of F.pale) { path(og, [p]); og.stroke(); }
+  if (day.held.length) { og.globalCompositeOperation = 'destination-out'; og.fillStyle = '#000'; path(og, day.held); og.fill('evenodd'); og.globalCompositeOperation = 'source-over'; }
+  g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(off, 0, 0); g.setTransform(s, 0, 0, s, TX, TY);
+  // the front: the edge of the French-held land inside Russia
+  g.save(); path(g, F.land); g.clip('evenodd'); g.lineJoin = 'round'; g.lineCap = 'round';
+  g.strokeStyle = 'rgba(255,255,255,0.5)'; g.lineWidth = 5 / s; for (const l of day.front) { line(g, l); g.stroke(); }
+  g.strokeStyle = 'rgba(34,28,26,0.9)'; g.lineWidth = 2.4 / s; for (const l of day.front) { line(g, l); g.stroke(); } g.restore();
+  // ---- screen space from here
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  const R = A.route, legs = [];
+  for (let i = 0; i < R.length - 1; i++) { const a = W2S(R[i].x, R[i].y), b = W2S(R[i + 1].x, R[i + 1].y); legs.push(arcPts(a, b, i % 2 ? 0.1 : -0.1)); }
+  const shown = st.legsDone + (st.seg.kind === 'leg' ? 1 : 0);
+  g.save(); g.lineCap = 'round'; g.lineJoin = 'round'; g.shadowColor = 'rgba(40,18,10,0.3)'; g.shadowBlur = 5; g.shadowOffsetY = 1.5;
+  for (let i = 0; i < st.legsDone && i < legs.length; i++) { g.strokeStyle = i === 14 ? 'rgba(90,70,60,0.75)' : 'rgba(158,44,36,0.72)'; g.lineWidth = 2.4; line(g, legs[i]); g.stroke(); }
+  let head = null;
+  if (st.seg.kind === 'leg') { const P = legs[st.seg.leg], n = Math.max(2, Math.round((P.length - 1) * st.prog) + 1), Q = P.slice(0, n); head = Q[Q.length - 1];
+    g.strokeStyle = st.seg.leg === 14 ? 'rgba(90,70,60,0.85)' : ROUTE; g.lineWidth = 3.6; line(g, Q); g.stroke(); }
+  g.restore();
+  // stops reached; the current one large
+  const taken = [[40, 30, 640, 180], [0, SH - 150, SW, SH]];
+  const fits = r => r[0] > 20 && r[2] < SW - 20 && r[1] > 20 && r[3] < SH - 20 && !taken.some(z => r[0] < z[2] && r[2] > z[0] && r[1] < z[3] && r[3] > z[1]);
+  const reached = st.seg.kind === 'leg' ? st.seg.leg : st.legsDone;
+  const cur = st.seg.kind === 'leg' ? -1 : reached;
+  const vis = []; for (let i = 0; i <= Math.min(reached, R.length - 1); i++) vis.push(i);
+  for (const i of vis) { const [x, y] = W2S(R[i].x, R[i].y), m = i === cur; taken.push([x - 9, y - 9, x + 9, y + 9]);
+    g.save(); g.shadowColor = 'rgba(0,0,0,0.3)'; g.shadowBlur = 4; g.shadowOffsetY = 1; g.fillStyle = '#fbf9f4'; g.beginPath(); g.arc(x, y, m ? 9 : 6, 0, 7); g.fill(); g.restore();
+    g.fillStyle = i === 15 ? '#4a3c34' : INK; g.beginPath(); g.arc(x, y, m ? 5.8 : 3.8, 0, 7); g.fill(); }
+  if (head) { g.fillStyle = ROUTE; g.beginPath(); g.arc(head[0], head[1], 5, 0, 7); g.fill(); g.fillStyle = '#fbf9f4'; g.beginPath(); g.arc(head[0], head[1], 2, 0, 7); g.fill(); }
+  for (const i of [...vis].sort((a, b) => (b === cur) - (a === cur))) { const [x, y] = W2S(R[i].x, R[i].y), m = i === cur, sz = m ? 36 : 23;
+    g.font = `${m ? 600 : 500} ${sz}px ${SANS}`; const w = g.measureText(R[i].name).width;
+    for (const [dx, dy, al] of SIDES) { const lx = x + dx * (m ? 1.5 : 1), ly = y + dy * (m ? 1.5 : 1) + (m ? 6 : 0), r = al === 'left' ? [lx, ly - sz, lx + w, ly + 6] : [lx - w, ly - sz, lx, ly + 6];
+      if (!fits(r)) continue; taken.push(r); g.textAlign = al; halo(g, R[i].name, lx, ly, INK, 0.95, m ? 10 : 7); break; } }
+  g.textAlign = 'left';
+  // Napoleon, where he was that day (until he left the army at Smorgon, 5 Dec)
+  const N = A.napoleon; if (st.date >= ms(N[0][0]) && st.date <= ms('1812-12-06')) {
+    let p = N[0]; for (let i = 0; i + 1 < N.length; i++) { const a = ms(N[i][0]), b = ms(N[i + 1][0]); if (st.date >= a && st.date <= b) { const u = (st.date - a) / (b - a || 1); p = [0, lerp(N[i][1], N[i + 1][1], u), lerp(N[i][2], N[i + 1][2], u)]; break; } if (st.date > b) p = N[i + 1]; }
+    const [x, y] = W2S(p[1], p[2]), fade = clamp((ms('1812-12-06') - st.date) / DAY / 1.5, 0, 1);
+    g.save(); g.globalAlpha = fade; g.translate(x, y); g.rotate(Math.PI / 4); g.fillStyle = '#fbf9f4'; g.fillRect(-8, -8, 16, 16); g.fillStyle = '#2c4a9a'; g.fillRect(-5.5, -5.5, 11, 11); g.restore();
+    g.save(); g.globalAlpha = fade; g.font = `italic 500 22px ${SANS}`; const r = [x + 14, y - 22, x + 14 + g.measureText('Napoleon').width, y + 4];
+    const wN = g.measureText('Napoleon').width, rl = [x - 14 - wN, y - 22, x - 14, y + 4];
+    if (fits(r)) { taken.push(r); halo(g, 'Napoleon', x + 14, y + 6, '#23397a', 0.95, 8); } else if (fits(rl)) { taken.push(rl); halo(g, 'Napoleon', x - 14 - wN, y + 6, '#23397a', 0.95, 8); } g.restore(); }
+  // towns
+  for (const [wx, wy, n, rk] of F.towns) { if (rk > (s > 0.9 ? 2 : 1) && !(rk === 2 && s > 0.8)) continue; if (R.some(r => Math.hypot(r.x - wx, r.y - wy) < 40)) continue;
+    const [x, y] = W2S(wx, wy); if (x < 30 || x > SW - 30 || y < 30 || y > SH - 160) continue;
+    g.font = `400 20px ${SANS}`; const w = g.measureText(n).width; if (!fits([x - 4, y - 4, x + 4, y + 4])) continue;
+    let ok = null; for (const [dx, dy, al] of SIDES.slice(0, 2)) { const r = al === 'left' ? [x + dx, y + dy - 18, x + dx + w, y + dy + 4] : [x + dx - w, y + dy - 18, x + dx, y + dy + 4]; if (fits(r)) { ok = [dx, dy, al, r]; break; } }
+    if (!ok) continue; taken.push(ok[3]); g.fillStyle = 'rgba(33,29,26,0.75)'; g.beginPath(); g.arc(x, y, 2.5, 0, 7); g.fill(); g.textAlign = ok[2]; halo(g, n, x + ok[0], y + ok[1] - 2, 'rgba(40,35,31,0.82)', 0.85, 6); g.textAlign = 'left'; }
+  // countries and regions
+  g.textAlign = 'center';
+  for (const [wx, wy, n, kind] of F.labels) { const [x, y] = W2S(wx, wy); if (x < 80 || x > SW - 80 || y < 40 || y > SH - 170) continue;
+    if (kind === 'region') { g.font = `italic 500 20px ${SANS}`; g.letterSpacing = '5px'; halo(g, n, x, y, 'rgba(96,74,58,0.62)', 0.6, 6); }
+    else { g.font = `500 23px ${SANS}`; g.letterSpacing = '10px'; halo(g, n, x, y, 'rgba(48,40,36,0.5)', 0.6, 6); } }
+  g.letterSpacing = '0px'; g.textAlign = 'left';
+  // date, caption
+  g.direction = 'rtl'; g.font = `600 60px ${HEB}`; halo(g, hebFull(st.date), 62, 106, INK, 0.9, 12); g.direction = 'ltr';
+  g.font = `400 28px ${SANS}`; halo(g, fmtE.format(new Date(st.date)), 64, 150, 'rgba(33,29,26,0.8)', 0.95, 12);
+  const caps = A.captions; let ci = -1; for (let i = 0; i < caps.length; i++) if (st.date >= ms(caps[i][0]) && (i < 2 || st.seg.kind === 'hold' || st.seg.leg === 14 || st.legsDone >= 15)) ci = i;
+  if (ci >= 0) { const tc = TL.segs.find(q => q.d0 >= ms(caps[ci][0]) || q.d1 >= ms(caps[ci][0])); const a = clamp((t - (ci === 2 ? TL.segs.find(q => q.kind === 'hold' && q.d0 === ms('1812-12-27')).t0 : ci === 1 ? TL.segs[2].t0 : 0)) / 0.6, 0, 1);
+    g.save(); g.globalAlpha = a; g.font = `500 34px ${SANS}`; g.textAlign = 'center'; const words = caps[ci][1].split(' '), lines = []; let l = '';
+    for (const w of words) { const tt = l ? l + ' ' + w : w; if (g.measureText(tt).width > 1400) { lines.push(l); l = w; } else l = tt; } lines.push(l);
+    let y = SH - 60 - (lines.length - 1) * 48; for (const ln of lines) { halo(g, ln, SW / 2, y, INK, 0.92, 11); y += 48; } g.restore(); }
+}
+async function init() {
+  for (const f of [`400 20px ${SANS}`, `500 20px ${SANS}`, `600 20px ${SANS}`, `italic 400 20px ${SANS}`, `600 20px ${HEB}`]) await document.fonts.load(f, f.includes('Hebrew') ? 'א' : 'a');
+  F = await (await fetch('out/w1812.json')).json(); A = await (await fetch('out/w1812_anim.json')).json();
+  BASE = new Image(); BASE.src = 'out/w1812_base.png'; await BASE.decode();
+  build(); window.T = TL.T; window.draw = draw; window.READY = true;
+}
+init();
+</script></body></html>

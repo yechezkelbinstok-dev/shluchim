@@ -1,0 +1,15 @@
+{
+ "about": "How far the French had come into Russia on 7 Aug 1812 (29 Av 5572), the day the Alter Rebbe left Liadi, north to south. In 1812 the armies did not hold a continuous trench line, so this is the edge of the land the French and their allies held, from known positions. North: Courland and Dunaburg French (Macdonald), Riga Russian and besieged, the Dvina between them; Polotsk French (Oudinot), Wittgenstein's Russians to its north; Napoleon at Vitebsk (28 Jul - 13 Aug); French outposts toward Rudnya; Orsha, Dubrovna and Mogilev French (Davout, after Saltanovka 23 Jul), Liadi and Krasny still Russian (the French moved on Liadi from Orsha; Krasny fell on 14 Aug); the Dnieper below Mogilev; Bobruisk a Russian fortress under siege; Slonim and Pruzhany French and Austrian, Kobrin and Brest Russian (Tormasov, Kobrin 27 Jul). Accuracy: the Dvina and Dnieper parts follow the rivers; elsewhere about 20 km. Sources: the route notes in data/veyadata (Igros Kodesh of the Mitteler Rebbe, letter 8); Wikipedia, French invasion of Russia, Battle of Saltanovka, Battle of Kobrin, Siege of Riga.",
+ "valid": ["1812-08-01", "1812-08-13"],
+ "held": "Held by France",
+ "test_inside": [[25.28, 54.69], [27.56, 53.90], [30.20, 55.19]],
+ "ext_north": [[9.0, 57.6], [21.0, 57.6]],
+ "ext_south": [[23.4, 43.0]],
+ "path": [
+  {"pts": [[23.60, 57.05], [23.75, 56.95], [23.95, 56.86], [24.30, 56.83]]},
+  {"river": "Daugava", "from": [24.30, 56.83], "to": [27.90, 55.78]},
+  {"pts": [[27.90, 55.78], [28.30, 55.86], [28.80, 55.76], [29.30, 55.62], [29.90, 55.52], [30.40, 55.48], [30.90, 55.42], [31.10, 55.20], [31.08, 54.95], [31.05, 54.75], [31.02, 54.60], [30.95, 54.40], [30.80, 54.18], [30.55, 53.98], [30.36, 53.90]]},
+  {"river": "Dnepre", "from": [30.36, 53.90], "to": [30.25, 53.50]},
+  {"pts": [[30.25, 53.50], [29.85, 53.35], [29.40, 53.22], [29.10, 53.05], [28.90, 52.85], [28.20, 52.72], [27.40, 52.58], [26.60, 52.42], [25.80, 52.45], [25.10, 52.45], [24.60, 52.40], [24.10, 52.34], [23.65, 52.28], [23.40, 52.20]]}
+ ]
+}

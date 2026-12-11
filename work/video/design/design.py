@@ -16,6 +16,7 @@ RIVNAME = {'Daugava': 'Western Dvina', 'Dnipro': 'Dnieper', 'Dnepre': 'Dnieper',
            'Potomac': 'Potomac', 'Ohio': 'Ohio', 'Mississippi': 'Mississippi', 'Illinois': 'Illinois', 'Susquehanna': 'Susquehanna',
            'Connecticut': 'Connecticut', 'Mohawk': 'Mohawk', 'Allegheny': 'Allegheny', 'Volga': 'Volga', 'Oka': 'Oka', 'Berezina': 'Berezina', 'Sozh': 'Sozh'}
 def frame(spec):
+    global W, H; W, H = spec.get('W', 1920), spec.get('H', 1080)
     T = Transformer.from_crs('EPSG:4326', spec['proj'], always_xy=True); I = Transformer.from_crs(spec['proj'], 'EPSG:4326', always_xy=True)
     xc, yc = T.transform(*spec['center']); k = spec['k'] / 1000.0   # px per metre
     def px(lon, lat):

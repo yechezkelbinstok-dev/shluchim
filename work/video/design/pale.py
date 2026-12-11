@@ -23,6 +23,7 @@ COAST = unary_union([shape(f['geometry']).buffer(0) for f in json.load(open('lan
 MON = {m: i for i, m in enumerate(['January','February','March','April','May','June','July','August','September','October','November','December'], 1)}
 for n in sys.argv[1:]:
     s = SPECS[n]; F = json.load(open(f'out/{n}.json'))
+    W, H = s.get('W', 1920), s.get('H', 1080)
     d, m, y = (re.match(r'(?:(\d+) )?(?:(\w+) )?(\d{4})$', F['en']).groups()); year = int(y)
     T = Transformer.from_crs('EPSG:4326', s['proj'], always_xy=True); xc, yc = T.transform(*s['center']); k = s['k'] / 1000
     VB = box(s['center'][0] - 30, s['center'][1] - 16, s['center'][0] + 30, s['center'][1] + 16)
@@ -43,12 +44,15 @@ for n in sys.argv[1:]:
         pale = unary_union([g for nm, g in PROV.items() if FROM.get(nm, 1791) <= year]).intersection(ru.buffer(0.02))
         F['pale'] = polys(pale.simplify(0.01))
     F['occupied'] = []; F['front'] = []; F['zone_lines'] = []
-    if d and m and DEF_VALID[0] <= datetime.date(year, MON[m], int(d)).isoformat() <= DEF_VALID[1]:
+    D = front.for_date(datetime.date(year, MON[m], int(d)).isoformat()) if d and m else None
+    if D:
         ru = unary_union([Polygon(rr[0], rr[1:]).buffer(0) for f in FILM['sets'][s['set']]['f'] if f['n'] == 'Russian Empire' for rr in f['r']])
         ah = unary_union([Polygon(rr[0], rr[1:]).buffer(0) for f in FILM['sets'][s['set']]['f'] if f['n'] == 'Austria-Hungary' for rr in f['r']])
-        L, at, de, rest, rh, ah_rest = front.zones(ru, ah)
-        F['fills'] = [f for f in F['fills'] if f['n'] not in ('Russian Empire', 'Austria-Hungary') and not f['n'].startswith('Held')] + [{'n': 'Russian Empire', 'p': polys(rest)}, {'n': 'Austria-Hungary', 'p': polys(ah_rest)},
-                     {'n': 'Held by Germany', 'p': polys(de)}, {'n': 'Held by Austria-Hungary', 'p': polys(at)}, {'n': 'Held by Russia', 'p': polys(rh)}]
+        L, zones, rest, ah_rest = front.held(D, ru, ah)
+        drop = {'Russian Empire'} | ({'Austria-Hungary'} if ah_rest is not None else set())
+        F['fills'] = [f for f in F['fills'] if f['n'] not in drop and not f['n'].startswith('Held')] + [{'n': 'Russian Empire', 'p': polys(rest)}] + \
+                     ([{'n': 'Austria-Hungary', 'p': polys(ah_rest)}] if ah_rest is not None else []) + [{'n': nm, 'p': polys(g)} for nm, g in zones]
+        de = dict(zones).get('Held by Germany'); at = dict(zones).get('Held by Austria-Hungary')
         def lines_px(g):
             out = []
             g = g.intersection(VB)

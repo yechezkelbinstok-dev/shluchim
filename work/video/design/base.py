@@ -24,6 +24,7 @@ def fetch(tiles, Z):
 
 def frame(n):
     s = SPECS[n]; T = Transformer.from_crs('EPSG:4326', s['proj'], always_xy=True); I = Transformer.from_crs(s['proj'], 'EPSG:4326', always_xy=True)
+    global W, H, SS; W, H, SS = s.get('W', 1920), s.get('H', 1080), s.get('SS', 2)
     xc, yc = T.transform(*s['center']); k = s['k'] / 1000.0
     w, h = W * SS, H * SS
     gx, gy = np.meshgrid((np.arange(w) + 0.5) / SS, (np.arange(h) + 0.5) / SS)

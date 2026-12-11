@@ -10,10 +10,15 @@ FILM = json.load(open('../film/film.json')); SPECS = {s['name']: s for s in json
 LAND = unary_union([Polygon(*[c for c in [None]][0:0]) for _ in []] or [__import__('shapely.geometry', fromlist=['shape']).shape(f['geometry']).buffer(0) for f in json.load(open('land.json'))['features'] if f['geometry']])
 for n in sys.argv[1:]:
     s = SPECS[n]; T = Transformer.from_crs('EPSG:4326', s['proj'], always_xy=True)
+    W, H = s.get('W', 1920), s.get('H', 1080)
     xc, yc = T.transform(*s['center']); k = s['k'] / 1000
     groups = {}
+    fold = dict(FOLD, **({'First French Empire': 'Russian Empire', 'Bessarabia': 'Russian Empire'} if s['set'] == 'C1812' else {}))
     for f in FILM['sets'][s['set']]['f']:
-        groups.setdefault(FOLD.get(f['n'], f['n']), []).extend(Polygon(r[0], r[1:]).buffer(0) for r in f['r'])
+        if s['set'] == 'C1812' and f['n'] == 'First French Empire':   # only its part inside Russia (the conquest of 1812)
+            polys = [Polygon(r[0], r[1:]).buffer(0).intersection(box(23.0, 30, 80, 80)) for r in f['r']]
+        else: polys = [Polygon(r[0], r[1:]).buffer(0) for r in f['r']]
+        groups.setdefault(fold.get(f['n'], f['n']), []).extend(polys)
     lines = unary_union([unary_union(v).boundary for v in groups.values()])
     lines = lines.difference(LAND.boundary.buffer(0.06))
     VB = box(s['center'][0] - 25, s['center'][1] - 14, s['center'][0] + 25, s['center'][1] + 14); lines = lines.intersection(VB)

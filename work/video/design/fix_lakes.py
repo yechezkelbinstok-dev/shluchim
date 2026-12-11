@@ -11,6 +11,7 @@ LK = [f for f in json.load(open('lakes.json'))['features'] if f['geometry']]
 SPECS = {s['name']: s for s in json.load(open('frames.json'))}
 for n in sys.argv[1:]:
     s = SPECS[n]; F = json.load(open(f'out/{n}.json')); year = int(re.findall(r'\d{4}', F['en'])[-1])
+    W, H = s.get('W', 1920), s.get('H', 1080)
     T = Transformer.from_crs('EPSG:4326', s['proj'], always_xy=True); xc, yc = T.transform(*s['center']); k = s['k'] / 1000
     VB = box(s['center'][0] - 30, s['center'][1] - 16, s['center'][0] + 30, s['center'][1] + 16)
     def ring(cs):
