@@ -73,6 +73,8 @@ of Poland, 1815, 1918-22, 1939-45, 1991). It has no internal provinces (no guber
 shapes are coarse; veyadata's own border layers (data/veyadata/geo: 1880, 1900, 1914, 1920, 1930, 1938, 1945) can
 check it for Eastern Europe. Credit: "Cliopatria, Seshat Global History Databank, CC BY 4.0".
 
+In the repo now: `data/history-borders.topojson` (2.6 MB; one layer `borders`, 2,676 polity slices with Name, FromYear, ToYear, Type, MemberOf, Wikipedia), every polity alive between 1745 and 1950, clipped to 130W-75E, 10N-75N, made topological and simplified to about 1.5 km with mapshaper so neighbours share one border. Built by `work/history/cut_clio.py` from Cliopatria v0.2.2 (Zenodo record 24518977); the full download stays out of the repo. Checked: Liozna is in Poland-Lithuania until 1771 and Russian from 1772; Warsaw Prussian in 1800 and Polish in 1939; Riga Latvian in 1939. Years only, no months: within 1939 it shows the borders before September. The pieces whose names are in parentheses (e.g. "(British Empire)") are the empire as a whole, drawn over its parts.
+
 ## Gaps to fill from single sources (veyadata's events by era: Alter Rebbe 431, Mitteler Rebbe 132, Tzemach Tzedek 68,
 Maharash 76, Rashab 771, Frierdiker Rebbe 3,314, the Rebbe 46)
 - 1800s communities and chassidim: תולדות חב"ד ברוסיה הצארית (Chabad Library section 6800000000, free search API).
