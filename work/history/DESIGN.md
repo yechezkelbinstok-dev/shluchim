@@ -20,6 +20,10 @@ Owner: "think of it like how it's going to actually end up, and do the records t
     and veyadata (date converted from the Hebrew, place, source and the words it rests on, `captionNote` where they
     differ). The title rules no longer make captions. Owner, Dec 11: the Alter Rebbe's road to founding Chabad was
     missing ("It's just straight to Tanya") and captions were "vague": every one now says what actually happened.
+    Voice (owner: "I'm a bochur"): written for chassidim and bochurim, in their words (the Alter Rebbe, the Maggid, the
+    Gra, nesius, histalkus, maamar, neshama chadasha, Yud-Tes Kislev, Chevron, Tzfas); no glosses, no parentheses
+    explaining Chabad terms, no "what Chabad means" lines (captions.py `VOICE`). A plainer version for outsiders may come
+    later as a separate field.
   - `chapter` (18): veyadata's main episodes, a title card; `phases` carry their dated, placed steps.
   - `line` (75): a person or group moving from `place` to `to` (and veyadata's journeys of a Rebbe, stop by stop).
     Not letters, money, books or parcels. Round trips go to their farthest stop (`roundTrip`).
@@ -61,6 +65,13 @@ within 20 km: from, to, number of sightings, sources), and the ids of his `momen
 `routes` and `residences`. Captions use the names Chabad uses (Lubavitch, Nikolaev, Nezhin, Rostov, Petersburg).
 Stays by Rebbe: Alter Rebbe 10, Mitteler Rebbe 46, Tzemach Tzedek 0, Maharash 0, Rashab 178, Frierdiker Rebbe 384,
 the Rebbe 67 (veyadata's log ends in 1950; the Rebbe's own years are the next gap).
+
+## Borders (for when the video is made)
+Cliopatria (Seshat, github.com/Seshat-Global-History-Databank/cliopatria, CC BY 4.0, v0.2.2 Nov 2026): every polity's
+polygons with FromYear/ToYear, 3400 BCE-2024, one GeoJSON. Good base for country borders year by year (the partitions
+of Poland, 1815, 1918-22, 1939-45, 1991). It has no internal provinces (no guberniyas, no Pale of Settlement) and its
+shapes are coarse; veyadata's own border layers (data/veyadata/geo: 1880, 1900, 1914, 1920, 1930, 1938, 1945) can
+check it for Eastern Europe. Credit: "Cliopatria, Seshat Global History Databank, CC BY 4.0".
 
 ## Gaps to fill from single sources (veyadata's events by era: Alter Rebbe 431, Mitteler Rebbe 132, Tzemach Tzedek 68,
 Maharash 76, Rashab 771, Frierdiker Rebbe 3,314, the Rebbe 46)
