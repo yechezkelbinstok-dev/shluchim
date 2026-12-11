@@ -3,7 +3,7 @@
  "counts": {
   "community": 3,
   "episode": 18,
-  "event": 4912,
+  "event": 4913,
   "institution": 87,
   "network": 2,
   "org": 37,
@@ -131841,9 +131841,8 @@
    "rebbeim": [
     "the Rebbe"
    ],
-   "show": "none",
-   "tier": 3,
-   "why": "the same moment as the caption on cap-rebbe-paris"
+   "show": "pin",
+   "tier": 2
   },
   {
    "id": "vey-e1548",
@@ -284690,7 +284689,7 @@
     "coordHow": "veyadata"
    },
    "captionDetail": null,
-   "script": 60,
+   "script": 61,
    "captionHeb": "י\"ט אלול ת\"ש",
    "captionSource": "veyadata.org: events e281, e285",
    "captionQuote": "הבית ב-770 איסטרן פארקוויי נקנה; הרבי הריי\"צ נכנס ל-770",
@@ -284727,7 +284726,7 @@
     "coordHow": "veyadata"
    },
    "captionDetail": null,
-   "script": 62,
+   "script": 63,
    "captionHeb": "תמוז תש\"א",
    "captionSource": "veyadata.org: events e1451, e1452, e1461; https://chabadpedia.co.il/wiki/%D7%9E%D7%91%D7%A6%D7%A2_%D7%AA%D7%A4%D7%99%D7%9C%D7%99%D7%9F",
    "captionQuote": "הרבי הריי\"צ מייסד את \"מחנה ישראל\"; מייסד את \"מרכז לעניני חינוך\"; מייסד את הוצאת קה\"ת; כיו\"ר ועד הפועל של מחנה ישראל",
@@ -284764,7 +284763,7 @@
     "coordHow": "veyadata"
    },
    "captionDetail": null,
-   "script": 63,
+   "script": 64,
    "captionHeb": "כ\"א אייר תש\"ט",
    "captionSource": "https://chabadpedia.co.il/wiki/%D7%9B%D7%A4%D7%A8_%D7%97%D7%91%22%D7%93",
    "captionQuote": "היישוב הוקם בכ\"א אייר תש\"ט בהוראת אדמו\"ר הריי\"צ כדי לקלוט את החסידים שיצאו מברית המועצות בתום מלחמת העולם השנייה",
@@ -284798,7 +284797,7 @@
     "coordHow": "veyadata"
    },
    "captionDetail": null,
-   "script": 64,
+   "script": 65,
    "captionHeb": "י' שבט תש\"י",
    "captionSource": "https://chabadpedia.co.il/wiki/%D7%90%D7%93%D7%9E%D7%95%22%D7%A8_%D7%94%D7%A8%D7%99%D7%99%22%D7%A6",
    "captionQuote": "י' בשבט תש\"י",
@@ -284922,28 +284921,9 @@
    ],
    "point": true,
    "via": "our research, work/history/captions.py",
-   "from": "1933-03-09",
-   "end": "1933-03-09",
+   "from": "1940-06-11",
+   "end": "1940-06-11",
    "place": {
-    "name": "Berlin",
-    "name_he": "ברלין",
-    "country_he": "גרמניה",
-    "lat": 52.52,
-    "lon": 13.405,
-    "veyadata": "p063",
-    "coordCertainty": "גבוהה",
-    "coordHow": "veyadata"
-   },
-   "captionDetail": null,
-   "script": 56,
-   "captionHeb": "י\"א אדר תרצ\"ג",
-   "captionSource": "https://chabadpedia.co.il/wiki/%D7%94%D7%A8%D7%91%D7%99; veyadata.org: route ramam",
-   "captionQuote": "בעקבות המצב הקשה והאנטישמיות שהייתה בגרמניה ... עזבו הרבי והרבנית את ברלין והיגרו לפריז",
-   "captionPid": "per007",
-   "caption": "After Hitler comes to power, the Rebbe and Rebbetzin move to Paris",
-   "captionNote": "dated by veyadata's route of the Rebbe (stop 32, entering France on 1933-03-09); Chabadpedia says Nissan 5693",
-   "placeText": "ברלין → פריז",
-   "to": {
     "name": "Paris",
     "name_he": "פריז",
     "country_he": "צרפת",
@@ -284953,7 +284933,40 @@
     "coordCertainty": "גבוהה",
     "coordHow": "veyadata"
    },
-   "type": "move",
+   "captionDetail": null,
+   "script": 60,
+   "captionHeb": "ה' סיון ת\"ש",
+   "captionSource": "veyadata.org: route ramam, stops 53-54",
+   "captionQuote": "ווישי – מלון שאטו ד'או (1940-06-11); ניס – מלון רושמבו (1940-08-29)",
+   "captionPid": "per007",
+   "caption": "When the Germans take Paris, the Rebbe and Rebbetzin flee to Vichy and then Nice",
+   "captionNote": "veyadata's route: Vichy on 11 June 1940, Nice on 29 August 1940; split from the arrival in New York so that each plays at its own date",
+   "fromVeyadata": "1933-03-09",
+   "placeVeyadata": "ברלין → פריז",
+   "placeText": "פריז → ווישי → ניס",
+   "to": {
+    "name": "Nice",
+    "name_he": "ניס",
+    "country_he": "צרפת",
+    "lat": 43.703,
+    "lon": 7.266,
+    "veyadata": "p075",
+    "coordCertainty": "גבוהה",
+    "coordHow": "veyadata"
+   },
+   "viaPlaces": [
+    {
+     "name": "Vichy",
+     "name_he": "ווישי",
+     "country_he": "צרפת",
+     "lat": 46.127,
+     "lon": 3.426,
+     "veyadata": "p074",
+     "coordCertainty": "גבוהה",
+     "coordHow": "veyadata"
+    }
+   ],
+   "type": "journey",
    "rebbeim": [
     "the Rebbe"
    ],
@@ -284984,73 +284997,12 @@
     "coordHow": "veyadata"
    },
    "captionDetail": null,
-   "script": 61,
+   "script": 62,
    "captionHeb": "כ\"ח סיון תש\"א",
    "captionSource": "veyadata.org: route ramam, stops 53-59",
    "captionQuote": "ליסבון: עלייה על \"סרפא פינטא\" ... ניו יורק",
    "captionPid": "per007",
-   "captionLabel": "Chof-Ches Sivan: escaping France, the Rebbe and Rebbetzin reach New York",
-   "captionSteps": [
-    {
-     "text": "When the Germans take Paris, the Rebbe and Rebbetzin flee to Vichy and then Nice",
-     "place": {
-      "name": "Paris",
-      "name_he": "פריז",
-      "country_he": "צרפת",
-      "lat": 48.857,
-      "lon": 2.352,
-      "veyadata": "p071",
-      "coordCertainty": "גבוהה",
-      "coordHow": "veyadata"
-     },
-     "to": {
-      "name": "Nice",
-      "name_he": "ניס",
-      "country_he": "צרפת",
-      "lat": 43.703,
-      "lon": 7.266,
-      "veyadata": "p075",
-      "coordCertainty": "גבוהה",
-      "coordHow": "veyadata"
-     },
-     "via": [
-      {
-       "name": "Vichy",
-       "name_he": "ווישי",
-       "country_he": "צרפת",
-       "lat": 46.127,
-       "lon": 3.426,
-       "veyadata": "p074",
-       "coordCertainty": "גבוהה",
-       "coordHow": "veyadata"
-      }
-     ],
-     "date": "1940-06-11"
-    },
-    {
-     "text": "Chof-Ches Sivan: they reach New York by ship from Lisbon",
-     "place": {
-      "name": "Lisbon",
-      "name_he": "ליסבון",
-      "country_he": "פורטוגל",
-      "lat": 38.722,
-      "lon": -9.139,
-      "veyadata": "p077",
-      "coordCertainty": "גבוהה",
-      "coordHow": "veyadata"
-     },
-     "to": {
-      "name": "New York",
-      "name_he": "ניו יורק",
-      "country_he": "ארצות הברית",
-      "lat": 40.713,
-      "lon": -74.006,
-      "veyadata": "p096",
-      "coordCertainty": "גבוהה",
-      "coordHow": "veyadata"
-     }
-    }
-   ],
+   "caption": "Chof-Ches Sivan: the Rebbe and Rebbetzin reach New York by ship from Lisbon",
    "placeText": "ליסבון → ניו יורק",
    "to": {
     "name": "New York",
@@ -285090,7 +285042,7 @@
     "coordHow": "alias table (work/history/classify.py)"
    },
    "captionDetail": null,
-   "script": 65,
+   "script": 66,
    "captionHeb": "תש\"י",
    "captionSource": "https://chabadpedia.co.il/wiki/%D7%94%D7%A8%D7%91%D7%99",
    "captionQuote": "עוד טרום קבלת הנשיאות, שלח הרבי שלוחים ראשונים למרוקו - הרב מיכאל ליפסקר והרב שלמה מטוסוב ... הרב מיכאל ליפסקר הקים מוסדות בעיר שליחותו מקנס",
@@ -285124,7 +285076,7 @@
     "coordHow": "veyadata"
    },
    "captionDetail": null,
-   "script": 66,
+   "script": 67,
    "captionHeb": "י' שבט תשי\"א",
    "captionSource": "https://chabadpedia.co.il/wiki/%D7%94%D7%A8%D7%91%D7%99",
    "captionQuote": "במוצאי י' בשבט תשי\"א, בהתוועדות לרגל יום ההילולא הראשון של הרבי הריי\"צ, אמר הרבי את המאמר \"באתי לגני\", ובכך קיבל באופן רשמי את הנהגת חסידות חב\"ד",
@@ -285161,7 +285113,7 @@
     "coordHow": "veyadata"
    },
    "captionDetail": null,
-   "script": 70,
+   "script": 71,
    "captionHeb": "כ\"ד אייר תשכ\"ז",
    "captionSource": "https://chabadpedia.co.il/wiki/%D7%9E%D7%91%D7%A6%D7%A2_%D7%AA%D7%A4%D7%99%D7%9C%D7%99%D7%9F",
    "captionQuote": "נשא הרבי דברים בהתוועדות ... ופנה לחסידים בקריאה נרגשת לצאת ל\"רחובה של עיר\" ולזכות יהודים בהנחת תפילין ... יומיים לפני פרוץ מלחמת ששת הימים",
@@ -285195,7 +285147,7 @@
     "coordHow": "alias table (work/history/classify.py)"
    },
    "captionDetail": null,
-   "script": 72,
+   "script": 73,
    "captionHeb": "תשכ\"ט",
    "captionSource": "https://chabadpedia.co.il/wiki/%D7%94%D7%A8%D7%91%D7%99",
    "captionQuote": "בשנת תשכ\"ט ייסד עבור העולים את שכונת נחלת הר חב\"ד שבקריית מלאכי",
@@ -285229,7 +285181,7 @@
     "coordHow": "veyadata"
    },
    "captionDetail": null,
-   "script": 81,
+   "script": 83,
    "captionHeb": "כ\"ב שבט תשמ\"ח",
    "captionSource": "https://chabadpedia.co.il/wiki/%D7%94%D7%A8%D7%91%D7%99",
    "captionQuote": "הסתלקות הרבנית כ\"ב שבט תשמ\"ח",
@@ -285263,7 +285215,7 @@
     "coordHow": "veyadata"
    },
    "captionDetail": null,
-   "script": 68,
+   "script": 69,
    "captionHeb": "אור לא' אייר תשט\"ז",
    "captionSource": "https://chabadpedia.co.il/wiki/%D7%94%D7%98%D7%91%D7%97_%D7%91%D7%91%D7%99%D7%AA_%D7%94%D7%A1%D7%A4%D7%A8_%D7%9C%D7%9E%D7%9C%D7%90%D7%9B%D7%94",
    "captionQuote": "רצח יד החמישה אירע בליל יום חמישי, אור לא' אייר תשט\"ז ... נהרגו מדריך וחמשה תלמידים ... הרבי הורה לא לעזוב ... \"להרחיב הכפר ומוסדותיו\"",
@@ -285325,7 +285277,7 @@
     "coordHow": "veyadata"
    },
    "captionDetail": null,
-   "script": 73,
+   "script": 74,
    "captionHeb": "סיון תשל\"ד",
    "captionSource": "https://chabadpedia.co.il/wiki/%D7%98%D7%A0%D7%A7_%D7%9E%D7%91%D7%A6%D7%A2%D7%99%D7%9D",
    "captionQuote": "בחודש סיון תשל\"ד לאחר הטבח במעלות ... \"הרי עד אז יכולת ואפשר למבצעים שליט\"א לכבוש נ.י. וסביבותיה\" ... שכרו שתי משאיות ... אמר לנהגו שאלה הם הטנקים נגד ההתבוללות",
@@ -285391,7 +285343,7 @@
     "coordHow": "veyadata"
    },
    "captionDetail": null,
-   "script": 74,
+   "script": 75,
    "captionHeb": "ליל שמיני עצרת תשל\"ח",
    "captionSource": "https://chabadpedia.co.il/wiki/%D7%A8%D7%90%D7%A9_%D7%97%D7%95%D7%93%D7%A9_%D7%9B%D7%A1%D7%9C%D7%95",
    "captionQuote": "בעת ההקפה החמישית ... לאחר בדיקות גילו שהרבי עבר התקף לב חזק ביותר ... הרופאים הציעו לרבי לעבור למחלקה לטיפול נמרץ ... אך הרבי סירב בתוקף ... בא' כסלו, לראשונה מאז ההתקף לב, יצא הרבי מחדרו לביתו ... ערכו ריקודים והתוועדות בזאל של 770 במשך כל הלילה",
@@ -285494,44 +285446,47 @@
     "coordHow": "veyadata"
    },
    "captionDetail": null,
-   "script": 80,
+   "script": 82,
    "captionHeb": "ה' טבת תשמ\"ז",
    "captionSource": "https://chabadpedia.co.il/wiki/%D7%A4%D7%A8%D7%A9%D7%AA_%D7%94%D7%A1%D7%A4%D7%A8%D7%99%D7%9D",
    "captionQuote": "בתחילת חורף תשמ\"ה החל בלקיחת ספרים ... ביום ה' טבת תשמ\"ז ... פסק השופט כי הספרייה והספרים שייכים לאגודת חסידי חב\"ד ... נהרו אלפי חסידים ל־770 ... רקדו ושמחו במשך 7 ימים",
    "captionPid": "per007",
-   "captionLabel": "Hei Teves: Didan Notzach",
-   "captionSteps": [
-    {
-     "text": "Seforim begin disappearing from the Frierdiker Rebbe's library in 770. His grandson has been taking them to sell, and Agudas Chassidei Chabad takes him to court",
-     "place": {
-      "name": "770 Eastern Parkway, Brooklyn",
-      "name_he": "770 איסטרן פארקוויי",
-      "country_he": "ארצות הברית",
-      "lat": 40.669,
-      "lon": -73.9428,
-      "veyadata": "p099",
-      "coordCertainty": "גבוהה",
-      "coordHow": "veyadata"
-     },
-     "date": "1985",
-     "heb": "חורף תשמ\"ה"
-    },
-    {
-     "text": "Hei Teves, Didan Notzach: the court rules the library belongs to Agudas Chassidei Chabad. Chassidim dance in 770 for seven days",
-     "place": {
-      "name": "770 Eastern Parkway, Brooklyn",
-      "name_he": "770 איסטרן פארקוויי",
-      "country_he": "ארצות הברית",
-      "lat": 40.669,
-      "lon": -73.9428,
-      "veyadata": "p099",
-      "coordCertainty": "גבוהה",
-      "coordHow": "veyadata"
-     },
-     "date": "1987-01-06",
-     "heb": "ה' טבת תשמ\"ז"
-    }
+   "caption": "Hei Teves, Didan Notzach: the court rules the library belongs to Agudas Chassidei Chabad. Chassidim dance in 770 for seven days",
+   "type": "other",
+   "show": "caption",
+   "tier": 1,
+   "subject": "the Rebbe"
+  },
+  {
+   "id": "cap-rebbe-seforim-start",
+   "kind": "event",
+   "title": "ספרים נעלמים מספריית 770",
+   "who": [],
+   "pids": [
+    "per007"
    ],
+   "point": true,
+   "via": "our research, work/history/captions.py",
+   "from": "1984",
+   "end": "1984",
+   "place": {
+    "name": "770 Eastern Parkway, Brooklyn",
+    "name_he": "770 איסטרן פארקוויי",
+    "country_he": "ארצות הברית",
+    "lat": 40.669,
+    "lon": -73.9428,
+    "veyadata": "p099",
+    "coordCertainty": "גבוהה",
+    "coordHow": "veyadata"
+   },
+   "captionDetail": null,
+   "script": 80,
+   "captionHeb": "תחילת חורף תשמ\"ה",
+   "captionSource": "https://chabadpedia.co.il/wiki/%D7%A4%D7%A8%D7%A9%D7%AA_%D7%94%D7%A1%D7%A4%D7%A8%D7%99%D7%9D",
+   "captionQuote": "בתחילת חורף תשמ\"ה החל בלקיחת ספרים",
+   "captionPid": "per007",
+   "caption": "Seforim begin disappearing from the Frierdiker Rebbe's library in 770. His grandson has been taking them to sell, and Agudas Chassidei Chabad takes him to court",
+   "captionNote": "\"the beginning of winter 5745\" is late 1984 (the step was dated 1985 before); split from Hei Teves so that each plays at its own date",
    "type": "other",
    "show": "caption",
    "tier": 1,
@@ -285560,7 +285515,7 @@
     "coordHow": "veyadata"
    },
    "captionDetail": null,
-   "script": 79,
+   "script": 81,
    "captionHeb": "י\"א ניסן תשמ\"ו",
    "captionSource": "https://chabadpedia.co.il/wiki/%D7%97%D7%9C%D7%95%D7%A7%D7%AA_%D7%93%D7%95%D7%9C%D7%A8%D7%99%D7%9D",
    "captionQuote": "החל מי\"א בניסן שנת תשמ\"ו החל הרבי לקיים מעמד זה בקביעות מדי יום ראשון ... הרבי עומד על רגליו ומחלק לאלפי אנשים",
@@ -285591,7 +285546,7 @@
     "coordHow": "alias table (work/history/classify.py)"
    },
    "captionDetail": null,
-   "script": 83,
+   "script": 85,
    "captionHeb": "כ\"ז אדר א' תשנ\"ב",
    "captionSource": "https://chabadpedia.co.il/wiki/%D7%94%D7%90%D7%99%D7%A8%D7%95%D7%A2_%D7%94%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA%D7%99_%28%D7%AA%D7%A9%D7%A0%22%D7%91_-_%D7%AA%D7%A9%D7%A0%22%D7%93%29",
    "captionQuote": "ביום כ\"ז אדר א' תשנ\"ב עבר הרבי שבץ מוחי, בעת שהותו באוהל",
@@ -285625,7 +285580,7 @@
     "coordHow": "veyadata"
    },
    "captionDetail": null,
-   "script": 67,
+   "script": 68,
    "captionHeb": "תשי\"ב",
    "captionSource": "https://chabadpedia.co.il/wiki/%D7%A6%D7%A2%D7%99%D7%A8%D7%99_%D7%90%D7%92%D7%95%D7%93%D7%AA_%D7%97%D7%91%22%D7%93; https://chabadpedia.co.il/wiki/%D7%A0%D7%A9%D7%99_%D7%97%D7%91%22%D7%93",
    "captionQuote": "הארגון הוקם על ידי הרבי בשנת תשי\"ב; ארגון נשי ובנות חב\"ד הוא ארגון שנוסד על ידי הרבי בשנת תשי\"ב",
@@ -285659,7 +285614,7 @@
     "coordHow": "veyadata"
    },
    "captionDetail": null,
-   "script": 69,
+   "script": 70,
    "captionHeb": "י\"ב תמוז תשי\"ח",
    "captionSource": "https://chabadpedia.co.il/wiki/%D7%95%D7%A4%D7%A8%D7%A6%D7%AA",
    "captionQuote": "בהתוועדות חג הגאולה י\"ב תמוז תשי\"ח ... שעניין \"ופרצת\" שייך בעבודת ה' של כל אחד ... התלמידים צעקו \"ופרצת\"",
@@ -285690,7 +285645,7 @@
     "coordHow": "alias table (work/history/classify.py)"
    },
    "captionDetail": null,
-   "script": 71,
+   "script": 72,
    "captionHeb": "חנוכה תשכ\"ח",
    "captionSource": "https://chabadpedia.co.il/wiki/%D7%9E%D7%91%D7%A6%D7%A2_%D7%97%D7%A0%D7%95%D7%9B%D7%94",
    "captionQuote": "במסגרת המבצע שהתחיל בחנוכה תשכ\"ח ... בעקבות מלחמת ששת הימים, בחנוכה תשכ\"ח יצאו חסידי חב\"ד ... למבצע חנוכה בבית הרפואה אסף הרופא",
@@ -285724,7 +285679,7 @@
     "coordHow": "veyadata"
    },
    "captionDetail": null,
-   "script": 75,
+   "script": 76,
    "captionHeb": "חנוכה תש\"מ",
    "captionSource": "https://chabadpedia.co.il/wiki/%D7%94%D7%93%D7%9C%D7%A7%D7%94_%D7%9E%D7%A8%D7%9B%D7%96%D7%99%D7%AA",
    "captionQuote": "הדלקה ציבורית בעלת משמעות מיוחדת התקיימה בשנת תש\"מ, בפארק \"לפאייט\", מול הבית הלבן. נשיא ארצות הברית, ג'ימי קרטר, השתתף אישית בטקס",
@@ -285758,7 +285713,7 @@
     "coordHow": "veyadata"
    },
    "captionDetail": null,
-   "script": 76,
+   "script": 77,
    "captionHeb": "ל\"ג בעומר תש\"מ",
    "captionSource": "https://chabadpedia.co.il/wiki/%D7%AA%D7%94%D7%9C%D7%95%D7%9B%D7%AA_%D7%9C%22%D7%92_%D7%91%D7%A2%D7%95%D7%9E%D7%A8",
    "captionQuote": "ברחבי העולם החלו התהלוכות בהוראת הרבי בשנת תש\"מ",
@@ -285792,7 +285747,7 @@
     "coordHow": "veyadata"
    },
    "captionDetail": null,
-   "script": 77,
+   "script": 78,
    "captionHeb": "י\"א ניסן תשמ\"א",
    "captionSource": "https://chabadpedia.co.il/wiki/%D7%90%D7%95%D7%AA_%D7%91%D7%A1%D7%A4%D7%A8_%D7%94%D7%AA%D7%95%D7%A8%D7%94_%D7%9C%D7%99%D7%9C%D7%93%D7%99_%D7%99%D7%A9%D7%A8%D7%90%D7%9C",
    "captionQuote": "בי\"א ניסן בשנת תשמ\"א ביקש הרבי לאחד את כל ילדי ישראל ... בספר תורה מיוחד שאת אותיותיו יקנו ילדי ישראל",
@@ -285826,7 +285781,7 @@
     "coordHow": "veyadata"
    },
    "captionDetail": null,
-   "script": 78,
+   "script": 79,
    "captionHeb": "תשמ\"א",
    "captionSource": "https://chabadpedia.co.il/wiki/%D7%A6%D7%91%D7%90%D7%95%D7%AA_%D7%94%D7%A9%D7%9D",
    "captionQuote": "ארגון \"צבאות השם\" נוסד על ידי הרבי בשנת תשמ\"א (1981)",
@@ -285860,7 +285815,7 @@
     "coordHow": "veyadata"
    },
    "captionDetail": null,
-   "script": 82,
+   "script": 84,
    "captionHeb": "כ\"ח ניסן תנש\"א",
    "captionSource": "https://chabadpedia.co.il/wiki/%D7%94%D7%A9%D7%99%D7%97%D7%94_%D7%94%D7%99%D7%93%D7%95%D7%A2%D7%94",
    "captionQuote": "הדבר היחידי שעוד יכולני לעשות: הנני מוסר זאת לכל אחד מכם, ועשו כל אשר ביכולתכם לפעול ביאת משיח בפועל ממש",
@@ -285894,7 +285849,7 @@
     "coordHow": "veyadata"
    },
    "captionDetail": null,
-   "script": 84,
+   "script": 86,
    "captionHeb": "ג' תמוז תשנ\"ד",
    "captionSource": "https://chabadpedia.co.il/wiki/%D7%94%D7%A8%D7%91%D7%99",
    "captionQuote": "בג' בתמוז תשנ\"ד",

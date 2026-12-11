@@ -13840,6 +13840,7 @@
     "cap-rebbe-parades",
     "cap-rebbe-tzivos",
     "cap-rebbe-sefer-torah",
+    "cap-rebbe-seforim-start",
     "cap-rebbe-dollars",
     "cap-rebbe-seforim",
     "cap-rebbe-rebbetzin",
@@ -13874,6 +13875,7 @@
     "vey-e152",
     "vey-e461",
     "vey-e1544",
+    "vey-e1547",
     "vey-e1552",
     "vey-e1559",
     "vey-e1564",
@@ -13894,8 +13896,8 @@
    "counts": {
     "stays": 67,
     "sightings": 440,
-    "events": 302,
-    "shown": 26
+    "events": 303,
+    "shown": 27
    }
   }
  ],
@@ -14585,16 +14587,6 @@
    "steps": []
   },
   {
-   "order": 56,
-   "id": "cap-rebbe-paris",
-   "rebbe": "per007",
-   "date": "1933-03-09",
-   "heb": "י\"א אדר תרצ\"ג",
-   "caption": "After Hitler comes to power, the Rebbe and Rebbetzin move to Paris",
-   "label": null,
-   "steps": []
-  },
-  {
    "order": 57,
    "id": "cap-rayatz-poland",
    "rebbe": "per001",
@@ -14637,6 +14629,16 @@
   },
   {
    "order": 60,
+   "id": "cap-rebbe-paris",
+   "rebbe": "per007",
+   "date": "1940-06-11",
+   "heb": "ה' סיון ת\"ש",
+   "caption": "When the Germans take Paris, the Rebbe and Rebbetzin flee to Vichy and then Nice",
+   "label": null,
+   "steps": []
+  },
+  {
+   "order": 61,
    "id": "cap-rayatz-770",
    "rebbe": "per001",
    "date": "1940-09-22",
@@ -14646,28 +14648,17 @@
    "steps": []
   },
   {
-   "order": 61,
+   "order": 62,
    "id": "cap-rebbe-nyc",
    "rebbe": "per007",
    "date": "1941-06-23",
    "heb": "כ\"ח סיון תש\"א",
-   "caption": null,
-   "label": "Chof-Ches Sivan: escaping France, the Rebbe and Rebbetzin reach New York",
-   "steps": [
-    {
-     "text": "When the Germans take Paris, the Rebbe and Rebbetzin flee to Vichy and then Nice",
-     "date": "1940-06-11",
-     "heb": null
-    },
-    {
-     "text": "Chof-Ches Sivan: they reach New York by ship from Lisbon",
-     "date": null,
-     "heb": null
-    }
-   ]
+   "caption": "Chof-Ches Sivan: the Rebbe and Rebbetzin reach New York by ship from Lisbon",
+   "label": null,
+   "steps": []
   },
   {
-   "order": 62,
+   "order": 63,
    "id": "cap-rayatz-merkos",
    "rebbe": "per001",
    "date": "1941-07-15",
@@ -14677,7 +14668,7 @@
    "steps": []
   },
   {
-   "order": 63,
+   "order": 64,
    "id": "cap-rayatz-kfar-chabad",
    "rebbe": "per001",
    "date": "1949-05-20",
@@ -14687,7 +14678,7 @@
    "steps": []
   },
   {
-   "order": 64,
+   "order": 65,
    "id": "cap-rayatz-passing",
    "rebbe": "per001",
    "date": "1950-01-28",
@@ -14697,7 +14688,7 @@
    "steps": []
   },
   {
-   "order": 65,
+   "order": 66,
    "id": "cap-rebbe-morocco",
    "rebbe": "per007",
    "date": "1950",
@@ -14707,7 +14698,7 @@
    "steps": []
   },
   {
-   "order": 66,
+   "order": 67,
    "id": "cap-rebbe-leadership",
    "rebbe": "per007",
    "date": "1951-01-17",
@@ -14717,7 +14708,7 @@
    "steps": []
   },
   {
-   "order": 67,
+   "order": 68,
    "id": "cap-rebbe-tzach",
    "rebbe": "per007",
    "date": "1952",
@@ -14727,7 +14718,7 @@
    "steps": []
   },
   {
-   "order": 68,
+   "order": 69,
    "id": "cap-rebbe-kfar1956",
    "rebbe": "per007",
    "date": "1956-04-11",
@@ -14748,7 +14739,7 @@
    ]
   },
   {
-   "order": 69,
+   "order": 70,
    "id": "cap-rebbe-ufaratzta",
    "rebbe": "per007",
    "date": "1958-06-30",
@@ -14758,7 +14749,7 @@
    "steps": []
   },
   {
-   "order": 70,
+   "order": 71,
    "id": "cap-rebbe-tefillin",
    "rebbe": "per007",
    "date": "1967-06-03",
@@ -14768,7 +14759,7 @@
    "steps": []
   },
   {
-   "order": 71,
+   "order": 72,
    "id": "cap-rebbe-chanukah",
    "rebbe": "per007",
    "date": "1967-12-27",
@@ -14778,7 +14769,7 @@
    "steps": []
   },
   {
-   "order": 72,
+   "order": 73,
    "id": "cap-rebbe-nachlat",
    "rebbe": "per007",
    "date": "1969",
@@ -14788,7 +14779,7 @@
    "steps": []
   },
   {
-   "order": 73,
+   "order": 74,
    "id": "cap-rebbe-tanks",
    "rebbe": "per007",
    "date": "1974-06",
@@ -14809,7 +14800,7 @@
    ]
   },
   {
-   "order": 74,
+   "order": 75,
    "id": "cap-rebbe-heart",
    "rebbe": "per007",
    "date": "1977-10-03",
@@ -14840,7 +14831,7 @@
    ]
   },
   {
-   "order": 75,
+   "order": 76,
    "id": "cap-rebbe-white-house",
    "rebbe": "per007",
    "date": "1979-12-15",
@@ -14850,7 +14841,7 @@
    "steps": []
   },
   {
-   "order": 76,
+   "order": 77,
    "id": "cap-rebbe-parades",
    "rebbe": "per007",
    "date": "1980-05-04",
@@ -14860,7 +14851,7 @@
    "steps": []
   },
   {
-   "order": 77,
+   "order": 78,
    "id": "cap-rebbe-sefer-torah",
    "rebbe": "per007",
    "date": "1981-04-15",
@@ -14870,7 +14861,7 @@
    "steps": []
   },
   {
-   "order": 78,
+   "order": 79,
    "id": "cap-rebbe-tzivos",
    "rebbe": "per007",
    "date": "1981",
@@ -14880,7 +14871,17 @@
    "steps": []
   },
   {
-   "order": 79,
+   "order": 80,
+   "id": "cap-rebbe-seforim-start",
+   "rebbe": "per007",
+   "date": "1984",
+   "heb": "תחילת חורף תשמ\"ה",
+   "caption": "Seforim begin disappearing from the Frierdiker Rebbe's library in 770. His grandson has been taking them to sell, and Agudas Chassidei Chabad takes him to court",
+   "label": null,
+   "steps": []
+  },
+  {
+   "order": 81,
    "id": "cap-rebbe-dollars",
    "rebbe": "per007",
    "date": "1986-04-20",
@@ -14890,28 +14891,17 @@
    "steps": []
   },
   {
-   "order": 80,
+   "order": 82,
    "id": "cap-rebbe-seforim",
    "rebbe": "per007",
    "date": "1987-01-06",
    "heb": "ה' טבת תשמ\"ז",
-   "caption": null,
-   "label": "Hei Teves: Didan Notzach",
-   "steps": [
-    {
-     "text": "Seforim begin disappearing from the Frierdiker Rebbe's library in 770. His grandson has been taking them to sell, and Agudas Chassidei Chabad takes him to court",
-     "date": "1985",
-     "heb": "חורף תשמ\"ה"
-    },
-    {
-     "text": "Hei Teves, Didan Notzach: the court rules the library belongs to Agudas Chassidei Chabad. Chassidim dance in 770 for seven days",
-     "date": "1987-01-06",
-     "heb": "ה' טבת תשמ\"ז"
-    }
-   ]
+   "caption": "Hei Teves, Didan Notzach: the court rules the library belongs to Agudas Chassidei Chabad. Chassidim dance in 770 for seven days",
+   "label": null,
+   "steps": []
   },
   {
-   "order": 81,
+   "order": 83,
    "id": "cap-rebbe-rebbetzin",
    "rebbe": "per007",
    "date": "1988-02-10",
@@ -14921,7 +14911,7 @@
    "steps": []
   },
   {
-   "order": 82,
+   "order": 84,
    "id": "cap-rebbe-28nissan",
    "rebbe": "per007",
    "date": "1991-04-12",
@@ -14931,7 +14921,7 @@
    "steps": []
   },
   {
-   "order": 83,
+   "order": 85,
    "id": "cap-rebbe-stroke",
    "rebbe": "per007",
    "date": "1992-03-02",
@@ -14941,7 +14931,7 @@
    "steps": []
   },
   {
-   "order": 84,
+   "order": 86,
    "id": "cap-rebbe-gimmel-tammuz",
    "rebbe": "per007",
    "date": "1994-06-12",
