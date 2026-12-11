@@ -89,8 +89,7 @@ for r in route:
 # ---- 2. Tomchei Tmimim branches in the former Soviet Union (veyadata yeshivas)
 YS = {y['id']: y for y in V['yeshivas']}
 for y in V['yeshivas']:
-    if (P.get(y.get('place_id')) or {}).get('country_modern') not in FSU:
-        continue
+    # (Dec 11: all 111 branches, not only the former Soviet Union's)
     o, c = y.get('opened') or {}, y.get('closed') or {}
     par = YS.get(y.get('parent_id'))
     rec = dict(id='vey-' + y['id'], kind='yeshiva', title=y['name_he'], who=[x.get('name_he') for x in y.get('staff') or []],
@@ -106,6 +105,68 @@ for y in V['yeshivas']:
     if y.get('successor_id'):
         rec['successor'] = 'vey-' + y['successor_id']
     recs.append({k: v for k, v in rec.items() if v not in (None, '', [])} | {'end': rec['end'], 'from': rec['from']})
+# ---- 2b. The rest of veyadata (Dec 11, owner: "start pulling in veyadata"; the whole history of Lubavitch, back to the
+# Alter Rebbe and before): its dated events, journeys (routes), residences, organizations and main episodes, Hebrew kept.
+TX = json.load(open(os.path.join(ROOT, 'data/veyadata/text.json'), encoding='utf-8')).get('e', {})
+PIDX = {}
+for _p in V['places']:
+    for _n in (_p.get('name_he'), _p.get('name_period'), _p.get('name_modern')):
+        if _n:
+            PIDX.setdefault(_n.strip(), _p['id']); PIDX.setdefault(re.sub(r'\s*\(.*?\)', '', _n).strip(), _p['id'])
+def place_by_name(n):
+    n = (n or '').strip()
+    if not n:
+        return None
+    for c in [n, re.sub(r'\s*\(.*?\)', '', n).strip()] + [x.strip() for x in re.split(r'[,–/]| - ', n)]:
+        if c in PIDX:
+            return place(PIDX[c], n)
+    return {'name': n, 'name_he': n}
+def gdate(*xs):
+    for x in xs:
+        m = re.search(r'\d{4}(?:-\d{2}(?:-\d{2})?)?', str(x or ''))
+        if m:
+            return m.group(0)
+    return None
+def clean(r):
+    return {k: v for k, v in r.items() if v not in (None, '', [], {})} | {'end': r.get('end'), 'from': r.get('from')}
+for e in V['events']:
+    d = gdate(e.get('greg_sort'), e.get('greg_date'))
+    t = TX.get(e['id']) or {}
+    recs.append(clean(dict(id='vey-' + e['id'], kind='event', title=e.get('title'), category=e.get('category'),
+                           who=e.get('people') or [], pids=e.get('pids') or [], place=place_by_name(e.get('place')),
+                           **{'from': d}, end=d, point=True, heb=e.get('heb_date'), gregText=e.get('greg_date'),
+                           precision=e.get('precision'), certainty=e.get('certainty'), inScope=e.get('in_scope'),
+                           sources=t.get('sources') or [], text=(t.get('details') or '')[:1500], conflict=t.get('conflict'),
+                           via=f"{VEY}: event {e['id']}")))
+for rt in V['routes']:
+    stops = [{k: v for k, v in dict(n=x.get('n'), prev=x.get('from'), place=place(x.get('place_id'), x.get('place_he')),
+                                     date=x.get('date_iso'), dateEnd=x.get('date_end_iso'), heb=x.get('heb_date'),
+                                     title=x.get('title_he'), branch=x.get('branch'), actor=x.get('actor'),
+                                     sources=x.get('sources'), certainty=x.get('certainty')).items() if v not in (None, '', [])}
+             for x in rt.get('stops') or []]
+    ds = sorted(d for x in stops for d in [x.get('date'), x.get('dateEnd')] if d)
+    recs.append(clean(dict(id='vey-route-' + rt['id'], kind='route', title=rt.get('title_he'), subtitle=rt.get('subtitle_he'),
+                           who=[rt['who_he']] if rt.get('who_he') else [], routeKind=rt.get('kind'),
+                           place=stops[0]['place'] if stops else None, **{'from': ds[0] if ds else None},
+                           end=ds[-1] if ds else None, text=rt.get('summary_he'), stops=stops,
+                           via=f"{VEY}: route {rt['id']}")))
+for r in V['residences']:
+    recs.append(clean(dict(id='vey-' + r['id'], kind='residence', title=r.get('name_he'), type=r.get('type'),
+                           place=place(r.get('place_id'), r.get('city_he')), address=r.get('address_he'),
+                           **{'from': gdate((r.get('from') or {}).get('greg'))}, end=gdate((r.get('to') or {}).get('greg')),
+                           fromHe=(r.get('from') or {}).get('heb'), endHe=(r.get('to') or {}).get('heb'),
+                           who=[x.get('name_he') for x in r.get('residents') or [] if x.get('name_he')],
+                           text=(r.get('desc_he') or '')[:1500], via=f"{VEY}: residence {r['id']}")))
+for o in V['orgs']:
+    recs.append(clean(dict(id='vey-' + o['id'], kind='org', title=o.get('name_he'), type=o.get('type'),
+                           place=place(o.get('place_id'), o.get('country_he')),
+                           **{'from': gdate((o.get('founded') or {}).get('greg'))}, end=gdate((o.get('ended') or {}).get('greg')),
+                           fromHe=(o.get('founded') or {}).get('heb'), endHe=(o.get('ended') or {}).get('heb'),
+                           text=(o.get('purpose_he') or '')[:1500], via=f"{VEY}: org {o['id']}")))
+for m in V['majors']:
+    recs.append(clean(dict(id='vey-' + m['id'], kind='episode', title=m.get('name_he'), heb=m.get('date_he'),
+                           **{'from': gdate(m.get('from'))}, end=gdate(m.get('to')), text=(m.get('summary_he') or '')[:2000],
+                           via=f"{VEY}: main episode {m['id']}")))
 # ---- 3. Our own research (FSU outside Russia/Ukraine, Dec 8-9)
 QJL = ('https://www.queensjewishlink.com/index.php/local/20-community-corner/by-sergey-kadinsky/'
        '12106-rabbi-emanuel-shimonov-reflects-on-30-years-since-immigrating')
@@ -458,7 +519,7 @@ OUT = {'about': "History records: who was sent (or what was set up), by whom, fr
                 "Each stands on its own; one that ended simply ends. Links: sentByRecord (the record that sent or started "
                 "this one), after (the same person's previous stop), successor, teacher. Records from veyadata.org (וידעת – "
                 "מאגר מחקר ומפה לתולדות חב\"ד; credit it wherever used) keep its Hebrew, sources and certainty; 'via' says "
-                "where each came from. Started Dec 9 with the former Soviet Union. Built by work/history/build_records.py.",
+                "where each came from. Started Dec 9 with the former Soviet Union; from Dec 11 all of veyadata (its events back to the Alter Rebbe and before, journeys, residences, organizations, main episodes, all 111 Tomchei Tmimim branches). Built by work/history/build_records.py.",
        'counts': {k: sum(1 for r in recs if r['kind'] == k) for k in sorted({r['kind'] for r in recs})},
        'revisit': revisit, 'records': recs}
 json.dump(OUT, open(os.path.join(ROOT, 'data/history-records.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

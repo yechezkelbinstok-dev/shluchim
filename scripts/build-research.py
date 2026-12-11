@@ -242,7 +242,7 @@ def history_by_listing():
             c['who'] = r['who']
         if r.get('sentFrom'):
             c['sentFrom'] = r['sentFrom'].get('name') or r['sentFrom'].get('name_he')
-        c['place'] = r['place'].get('name') or r['place'].get('name_he') or ''
+        c['place'] = (r.get('place') or {}).get('name') or (r.get('place') or {}).get('name_he') or ''
         if r.get('endIsPlaceholder') or r.get('fromIsPlaceholder') or not r.get('end'):
             c['revisit'] = True
         for k in ('endHow', 'endEstimate', 'endEstimateHow', 'quote', 'ourNote', 'sources'):
