@@ -1,4 +1,4 @@
-# The video's captions, chosen and checked by hand (Dec 11; owner: "your captions are probably shit"). Only these
+# The video's captions, chosen and checked by hand (Dec 11). Only these
 # records get `show: caption`. Each line: the record it sits on (a veyadata event or route, one of ours, or `new:` for a
 # moment no record has yet), the English sentence, the date and Hebrew date as checked, the place ("A → B" is drawn as a
 # line), and the source with the words it rests on. Dates were converted from the Hebrew with the Hebrew calendar and
@@ -17,6 +17,7 @@ TANYA, KFAR, TEF, TT18, VAAD, ARR1, ARR2, ARR6, CHAD, MINSK, SHCH, ROST, NESI3 =
     'המסע_לרוסטוב_(תרע"ו)', 'קבלת_הנשיאות_של_אדמו"ר_הצמח_צדק'))
 
 
+# the words shown are in VOICE below; the `en` and `detail` given here are earlier drafts, kept only as notes
 def c(id, pid, date, heb, place, en, detail, src, quote, **kw):
     return dict(id=id, pid=pid, date=date, heb=heb, place=place, en=en, detail=detail, src=src, quote=quote, **kw)
 
@@ -274,55 +275,56 @@ S = [
     c('new:rebbe-gimmel-tammuz', 'per007', '1994-06-12', 'ג\' תמוז תשנ"ד', 'ניו יורק', 'Gimmel Tammuz', '3 Tammuz 5754.', RBE, 'בג\' בתמוז תשנ"ד',
       title='ג\' תמוז תשנ"ד', type='death', role='died'),
 ]
-# How the captions read (owner, Dec 11: "I'm a bochur"): written for chassidim and bochurim, in the words they use.
+# How the captions read: written for chassidim and bochurim, in the words they use.
 # No glosses, no parentheses explaining Chabad terms, no "what Chabad means" lines; names and dates as they are said
 # (the Alter Rebbe, the Maggid, the Gra, nesius, histalkus, maamar, Yud-Tes Kislev, Chevron, Tzfas, Teveria). A plainer
 # version for outsiders may come later as its own field; this one is the bochurim's.
 VOICE = {
-    # Each caption is the event itself, said once, with its why when the why matters. No tacked-on second sentences of
-    # trivia (owner, Dec 11: "these weird disconnected sentence situations"). An event that happens in stages is given as
-    # `steps` the map plays in order (a line drawn, then the next words where it stops).
+    # Each caption is the event itself, said once, with its why when the why matters. An event that happens in stages is
+    # given as `steps` the map plays in order (a line drawn, then the next words where it stops). The Alter Rebbe is named
+    # Shneur Zalman at his birth and the Alter Rebbe after it, as chassidim tell it.
     'vey-e4343': 'Shneur Zalman is born in Liozna to Reb Baruch and Rebbetzin Rivkah; in Mezhibuzh, the Baal Shem Tov tells his talmidim a neshama chadasha has entered the world',
-    'new:azr-lubavitch': 'At nine, Shneur Zalman is sent to Lubavitch to learn under Reb Yissachar Ber',
-    'vey-e4362': 'Shneur Zalman marries Rebbetzin Sterna, daughter of Reb Yehuda Leib Segal of Vitebsk',
-    'new:azr-mezritch': 'Shneur Zalman goes to Mezritch to learn from the Maggid, and stays a year and a half',
-    'vey-e4363': 'At 22, Shneur Zalman is appointed maggid of Liozna',
-    'vey-e4364': 'The Maggid gives Shneur Zalman the task of writing a new Shulchan Aruch, then stands, places his hands on his head and blesses him with Birchas Kohanim',
-    'vey-e4365': 'Shneur Zalman founds the derech of Chassidus Chabad',
+    'new:azr-lubavitch': 'At nine, the Alter Rebbe is sent to Lubavitch to learn under Reb Yissachar Ber',
+    'vey-e4362': 'The Alter Rebbe marries Rebbetzin Sterna, daughter of Reb Yehuda Leib Segal of Vitebsk',
+    'new:azr-mezritch': 'The Alter Rebbe goes to Mezritch to learn from the Maggid, and stays a year and a half',
+    'vey-e4363': 'At 22, the Alter Rebbe is appointed maggid of Liozna',
+    'vey-e4364': 'The Maggid gives the Alter Rebbe the task of writing a new Shulchan Aruch, then stands, places his hands on his head and blesses him with Birchas Kohanim',
+    'vey-e4365': 'The Alter Rebbe founds Chassidus Chabad',
     'new:azr-maggid': dict(en='Yud-Tes Kislev: the Maggid is nistalek in Anipoli, and his talmidim choose the Alter Rebbe to head their vaad', steps=[
         dict(text='The Maggid is nistalek in Anipoli', place='אניפולי'),
         dict(text='His talmidim set up a vaad to lead the chassidim against the Misnagdim, and choose the Alter Rebbe to head it', place='אניפולי')]),
     'vey-e4368': 'The Alter Rebbe and Reb Menachem Mendel of Vitebsk go to Vilna to make peace with the Vilna Gaon, who refuses to see them',
     'vey-e3927': 'The Alter Rebbe opens chadarim in Liozna for outstanding avreichim',
-    'vey-e3929': "At a gathering in Horodok, the Maggid's talmidim make the Alter Rebbe nasi of the chassidim in Lita",
+    'vey-e3929': "At a gathering in Horodok, the Maggid's talmidim make the Alter Rebbe nasi of the chassidim in Lithuania",
     'vey-e3934': dict(en='The Alter Rebbe sets out for Eretz Yisroel with Reb Menachem Mendel of Vitebsk, and turns back at Mohilev', steps=[
         dict(text='The Alter Rebbe sets out for Eretz Yisroel with Reb Menachem Mendel of Vitebsk', place='ויטבסק', to='מוהילוב־פודולסק'),
-        dict(text='In Mohilev, Reb Menachem Mendel tells him to go back and lead the chassidim in Russia in his place', place='מוהילוב־פודולסק'),
+        dict(text='At Mohilev, Reb Menachem Mendel tells him not to continue, but to go back and lead the chassidim in Russia', place='מוהילוב־פודולסק'),
         dict(text='Reb Menachem Mendel goes on with 300 chassidim and settles in Tzfas', place='מוהילוב־פודולסק', to='צפת')]),
-    'vey-e4369': "In the great vikuach in Minsk, the Alter Rebbe answers the gedolei haMisnagdim",
-    'new:azr-rebbe': dict(en='The Alter Rebbe, who until now led the chassidim for Reb Menachem Mendel of Vitebsk, becomes their Rebbe in his own right', steps=[
-        dict(text='Reb Menachem Mendel of Vitebsk, still the Rebbe of the chassidim in Russia from Teveria, writes that the Alter Rebbe must now be Rebbe himself',
-             place='טבריה', date='1786-02', heb='שבט תקמ"ו'),
-        dict(text='After refusing for years, the Alter Rebbe accepts the nesius', place='ליאזנא', date='1788', heb='תקמ"ח')]),
+    'vey-e4369': "At the great vikuach in Minsk, the Alter Rebbe defeats the gedolei haMisnagdim",
+    'new:azr-rebbe': "At the urging of Reb Menachem Mendel of Vitebsk, who led the chassidim in Russia from Teveria, the Alter Rebbe accepts the nesius",
     'vey-e4371': 'The Tanya is printed in Slavita',
     'vey-e4666': dict(en='Informed on to the Czar by the Misnagdim, the Alter Rebbe is arrested and taken to Petersburg', steps=[
-        dict(text="After the Vilna Gaon's passing, the Misnagdim inform on the Alter Rebbe to the Czar: the money he collects for the chassidim in Eretz Yisroel, they claim, goes to the Turks, Russia's enemy, to bring down the government",
+        dict(text="After the Vilna Gaon's passing, the Misnagdim inform on the Alter Rebbe to the Czar as a traitor, claiming the tzedakah he sends to the chassidim in Eretz Yisroel goes to the Turks, Russia's enemy",
              place='פטרבורג', date='1798-05-19', heb='ד\' סיון תקנ"ח'),
         dict(text='The Alter Rebbe is arrested in Liozna and taken to Petersburg, where he is held in the Petropavlovsk fortress as a rebel against the crown',
              place='ליאזנא', to='פטרבורג', date='1798-10-04', heb='כ"ד תשרי תקנ"ט')]),
     'vey-e3847': dict(en='Yud-Tes Kislev and Chof Kislev: the Alter Rebbe is freed', steps=[
+        dict(text='In prison, the Baal Shem Tov and the Maggid come to the Alter Rebbe: he was arrested for spreading Chassidus openly, and once free he must spread it even more',
+             place='פטרבורג', date='1798-11-27', heb='י"ט כסלו תקנ"ט'),
         dict(text='Yud-Tes Kislev: after 53 days, the Alter Rebbe is cleared and freed', place='פטרבורג', date='1798-11-27', heb='י"ט כסלו תקנ"ט'),
-        dict(text='Brought by mistake to the house of Reb Nota Notkin, a leading Misnaged and one of the informers, he is berated there and told to give up the new nusach, until chassidim find him and take him out: Geulas Chof Kislev',
+        dict(text='On his way out he is brought by mistake to the home of Reb Nota Notkin, a leading Misnaged and one of the informers, who berates him and demands he give up the new nusach',
+             place='פטרבורג', date='1798-11-27', heb='י"ט כסלו תקנ"ט'),
+        dict(text='Chof Kislev: the chassidim find him there and bring him out. Those three hours, the Alter Rebbe tells them, were harder than all his days in prison',
              place='פטרבורג', date='1798-11-28', heb='כ\' כסלו תקנ"ט')]),
     'vey-e4373': dict(en='After his second arrest, the Alter Rebbe settles in Liadi', steps=[
         dict(text='The Alter Rebbe is arrested a second time, on graver charges, and taken to Petersburg', place='ליאזנא', to='פטרבורג',
              date='1800-10-13', heb='כ"ד תשרי תקס"א'),
-        dict(text='Freed, he is ordered to live in Petersburg, far from his chassidim', place='פטרבורג', date='1800-12-14', heb='כ"ז כסלו תקס"א'),
-        dict(text='Prince Lubomirski, hearing of the chassidim\'s distress, gets him permission to settle in one of the prince\'s towns instead; he chooses Liadi',
+        dict(text='Freed, he is ordered to stay in Petersburg, far from his chassidim', place='פטרבורג', date='1800-12-14', heb='כ"ז כסלו תקס"א'),
+        dict(text="Prince Lubomirski hears how the chassidim suffer without him, and offers to get the authorities to let him live in one of the prince's own towns instead. The Alter Rebbe chooses Liadi",
              place='פטרבורג', date='1801', heb='תקס"א'),
         dict(text='He arrives in Liadi with 5,000 chassidim', place='פטרבורג', to='ליאדי', date='1801-07-24', heb='י"ד מנחם אב תקס"א')]),
     'vey-route-azr1812': dict(en='When Napoleon invades, the Alter Rebbe backs the Czar, and flees Liadi as the French close in', steps=[
-        dict(text='Napoleon invades Russia. The Alter Rebbe backs the Czar: a French victory, he says, would bring Yidden wealth but distance them from Hashem',
+        dict(text='Napoleon invades Russia. The Alter Rebbe backs the Czar: if Napoleon wins, he writes, Yidden will gain wealth and standing but their hearts will be cut off from their Father in Heaven; if the Czar wins, they will be poorer but their hearts will cleave to Him',
              place='ליאדי', date='1812-06-24', heb='י"ד תמוז תקע"ב'),
         dict(text='As the French close in on Liadi, he flees east with 300 families, having his house burned so nothing of his is left for Napoleon',
              place='ליאדי', route=True, date='1812-08-07', heb='כ"ט מנחם אב תקע"ב')]),

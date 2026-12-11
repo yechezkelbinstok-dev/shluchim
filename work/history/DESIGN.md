@@ -1,9 +1,8 @@
-# The history layer: how it is built (owner, Dec 11)
+# The history layer: how it is built (Dec 11)
 
 The end product is the whole history of Lubavitch, from the Alter Rebbe's birth to today, told on a map: the camera
 follows each Rebbe's life, lines animate for journeys and sendings, dots appear when an institution, community or
 shliach starts and disappear when it ends. Not everything in the data is shown; every record says how it would be.
-Owner: "think of it like how it's going to actually end up, and do the records that way".
 
 ## Files
 - `data/history-records.json` (built by `build_records.py`): every record, each standing on its own.
@@ -18,19 +17,9 @@ Owner: "think of it like how it's going to actually end up, and do the records t
   - `caption` (68): zoom in; a headline (`caption`) and one or two specific sentences under it (`captionDetail`: who,
     why, what came of it). Only the moments in `captions.py`, each checked against Chabadpedia's article on that event
     and veyadata (date converted from the Hebrew, place, source and the words it rests on, `captionNote` where they
-    differ). The title rules no longer make captions. Owner, Dec 11: the Alter Rebbe's road to founding Chabad was
-    missing ("It's just straight to Tanya") and captions were "vague": every one now says what actually happened.
-    Voice (owner: "I'm a bochur"): written for chassidim and bochurim, in their words (the Alter Rebbe, the Maggid, the
-    Gra, nesius, histalkus, maamar, neshama chadasha, Yud-Tes Kislev, Chevron, Tzfas); no glosses, no parentheses
-    explaining Chabad terms, no "what Chabad means" lines (captions.py `VOICE`). A plainer version for outsiders may come
-    later as a separate field.
-    Each caption is the event itself, said once, with its why when the why matters; no tacked-on second sentence of
-    trivia (owner: "these weird disconnected sentence situations"). `captionDetail` is now empty. An event that happens
-    in stages has `captionSteps`: each step its words and place (and `to` / `via` for a line), played in order, e.g.
-    the Alter Rebbe setting out for Eretz Yisroel, turning back at Mohilev, Reb Menachem Mendel going on to Tzfas.
-    Every step carries its own date and Hebrew date when it differs from the caption's (the informing on 4 Sivan 5558,
-    the arrest on 24 Tishrei 5559; Yud-Tes Kislev and Geulas Chof Kislev). Words to avoid: "aliyah" for going to Eretz
-    Yisroel in the Rebbeim's times (owner), "scholars" (gedolim / gedolei haMisnagdim), glosses of Chabad terms.
+    differ). The title rules no longer make captions. Each says what happened (who, why, what came of it), in the words chassidim and bochurim use;
+    an event in stages has `captionSteps` (each step its words, place, `to` / `via` for a line, and its own date), played
+    in order. `captionDetail` is empty.
   - `chapter` (18): veyadata's main episodes, a title card; `phases` carry their dated, placed steps.
   - `line` (75): a person or group moving from `place` to `to` (and veyadata's journeys of a Rebbe, stop by stop).
     Not letters, money, books or parcels. Round trips go to their farthest stop (`roundTrip`).
