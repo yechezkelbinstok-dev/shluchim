@@ -244,6 +244,93 @@ MANUAL = [
       sentByRecord='abelsky-kishinev', listings=['extra-moldova-bendery'],
       fromNote='first mention as the rabbi there (Oct 2022); he served Bender from Kishinev from 2019', ongoing=True),
 ]
+# Morocco (Dec 11, owner: "Anything you have, though, please add, even if it closed"): the Oholei Yosef Yitzchak
+# network of the 1950s, most of whose 70 places closed as the Jews left. The full list (69 towns and villages, plus
+# Casablanca and Meknes) is on p. 375 of Rabbi Shneur Zalman Berger's book "Chabad B'Morocco" (Cheshvan 5777), not online.
+CITY.update({'Meknes': (33.8935, -5.5473, None), 'Casablanca': (33.5731, -7.5898, None), 'Midelt': (32.6852, -4.7451, None),
+             'Sidi Rahal': (31.6497, -7.4740, None), 'Agadir': (30.4278, -9.5981, None), 'Brooklyn': (40.6694, -73.9422, None)})
+DERHER_MA = 'https://derher.org/wp-content/uploads/61-Tishrei-5778-05.pdf'
+CL = 'https://chabadlibrary.org/books/'
+MANUAL += [
+    M('mor-network', 'network', "Oholei Yosef Yitzchak Lubavitch, Chabad's school network in Morocco: about fifty schools in "
+      "its first year, in time institutions in some 70 cities, towns and villages (centres in Casablanca, Meknes and Agadir; "
+      "yeshivas with dormitories, Talmud Torahs, Beis Rivkah girls' schools, evening yeshivas for working youth, summer "
+      "schools in the villages). Most closed as Morocco's Jews emigrated; it still runs in Casablanca",
+      ['Rabbi Shlomo Matusof', 'Rabbi Michoel Lipsker', 'Rabbi Nissan Pinson', 'Rabbi Leibel Raskin', 'Rabbi Sholom Eidelman',
+       'Rabbi Azriel Chaikin'], 'Casablanca', '1950', None,
+      [DERHER_MA, cpd('אהלי יוסף יצחק ליובאוויטש (מרוקו)')],
+      "A Chassidisher Derher (Tishrei 5778): 'In the first year, fifty schools were opened throughout Morocco! ... some "
+      "schools, located in bigger towns, had hundreds of students; others were in tiny villages'; a Joint official: 'Why must "
+      "you spread yourselves throughout the entire Morocco, to more than fifty places?'. Chabadpedia: 'בשבעים ערים עיירות "
+      "וכפרים הרב שלמה מטוסוב הקים בהוראת הרבי - מוסדות חינוך חב\"דיים', citing the list of 69 places on p. 375 of 'חב\"ד "
+      "במרוקו'.", sentBy='the Rebbe', ongoing=True, listings=['117865'],
+      fromNote="Rabbi Lipsker's arrival in Meknes, 5710 (1950); Rabbi Matusof came at the start of 5711 and spread it"),
+    M('mor-meknes-lipsker', 'shlichus', "Rabbi Michoel Lipsker, the Rebbe's first shliach to Morocco: founded Tomchei "
+      "Tmimim in Meknes on arriving, then Talmud Torahs, a girls' school and Tiferes Bachurim (evening learning for working "
+      "youth)", ['Rabbi Michoel Lipsker'], 'Meknes', '1950', None,
+      [DERHER_MA, cpd('ישועה חדאד'), cpd('מיכאל ליפסקר')],
+      "Chabadpedia (Yeshua Haddad): 'עבר בשנת תש\"י לעיר מקנס ... ללמוד בישיבת תומכי תמימים שיסד עם הגעתו באותה שנה הרב "
+      "מיכאל ליפסקר כשליח הרבי למדינה'. The Derher: 'Within a few months of landing in Morocco ... Reb Michoel had managed "
+      "to establish two schools and multiple afternoon programs.'", sentBy='the Rebbe', listings=['119546', '119549'],
+      sentByRecord='mor-network'),
+    M('mor-midelt', 'institution', "Lubavitch Talmud Torah in Midelt, with an evening yeshiva for the older youth: set up "
+      "by Rabbi Michoel Lipsker at the community's request (it paid half), in the home and shul of the Chacham Rabbi Meir "
+      "Abuchatzera; closed when the town's Jews left (when is not known)", ['Rabbi Michoel Lipsker', 'Rabbi Meir Abuchatzera'],
+      'Midelt', '1950', None, [DERHER_MA, CL + '1200780057'],
+      "Lipsker (the Derher): 'we discussed locations, teachers, and financial sources ... it was agreed that they would pay "
+      "50% and we would provide the other 50% ... The next day, they began signing up students, and they also decided to make "
+      "an evening yeshiva for the older youth.' The Rebbe, 11 Kislev 5711 (Igros Kodesh vol. 4, letter 821): 'זה עתה נתקבלו "
+      "רשימות התלמיד' דמעקנעס ומידלת' (the student lists of Meknes and Midelt have just arrived).",
+      sentByRecord='mor-meknes-lipsker', listings=['117865'],
+      fromNote='in his first months (he came in 5710); the students were listed by Kislev 5711 (Dec 1950)'),
+    M('mor-casablanca-matusof', 'shlichus', "Rabbi Shlomo Matusof, the Rebbe's shliach in Casablanca and director of the "
+      "Moroccan network: built its central institutions in Casablanca and spread it to the towns and villages",
+      ['Rabbi Shlomo Matusof'], 'Casablanca', '1950', None, [DERHER_MA, cpd('אהלי יוסף יצחק ליובאוויטש (מרוקו)')],
+      "The Derher: 'The first one was Rabbi Matusof, who arrived in the beginning of 5711 ... creating a second Lubavitch "
+      "capitol in Morocco—he was the pioneer in spreading it out'.", sentBy='the Rebbe', listings=['117865'],
+      sentByRecord='mor-network', fromNote='the start of 5711 (autumn 1950)'),
+    M('mor-sidi-rahal', 'institution', "Lubavitch school in the village of Sidi Rahal, one of the network's village "
+      "schools that a Joint official called 'a complete waste'; closed (when is not known)", [], 'Sidi Rahal', '1951', None,
+      [DERHER_MA], "The Derher: 'Why must you spread yourselves throughout the entire Morocco, to more than fifty places? ... "
+      "The way you're operating in the village of Sidi Rahcal is a complete waste.' The Joint was loathe to sponsor schools "
+      "where the students sat on the ground in cloaks'.", sentByRecord='mor-network', listings=['117865'],
+      fromIsPlaceholder=True, fromNote='placeholder: the network\'s first years; the article gives no year'),
+    M('mor-meknes-stam', 'institution', "Beis Medrash Chabad, the central school for STaM (sofrim) of Morocco, in Meknes, "
+      "founded by Rabbi Binyamin Eliyahu Gorodetsky and headed by Rabbi Leib Levin", ['Rabbi Binyamin Eliyahu Gorodetsky',
+      'Rabbi Leib Levin'], 'Meknes', '1955', None, [cpd('בית מדרש חב"ד לעניני סת"ם - מרוקו')],
+      "Chabadpedia: 'בשנת תשט\"ו ייסד הרב בנימין אליהו גורודצקי במקנס שבמרוקו את בית מדרש חב\"ד - המרכזי לעניני סת\"ם - "
+      "מרוקו, בראשו העמיד את הרב לייב לוין'.", sentByRecord='mor-network', listings=['119546', '119533'],
+      fromNote='5715 (1954-55)'),
+    M('mor-agadir-yeshiva', 'yeshiva', "Yeshivas Chabad in Agadir, founded by the teacher Avraham Ben Shoshan, with a "
+      "dormitory for boys from the villages; run by Rabbi Azriel Chaikin from 1956, then by Chaim Elbaz; destroyed in the "
+      "Agadir earthquake of 2 Adar 5720, when 25 of its students were killed", ['Avraham Ben Shoshan', 'Rabbi Azriel Chaikin',
+      'Chaim Elbaz'], 'Agadir', '1955', '1960-02-29', [cpd('ישיבת חב"ד אגאדיר'), cpd('עזריאל חייקין')],
+      "Chabadpedia: 'ישיבה חב\"דית שפעלה בין השנים תשט\"ו - תש\"כ בעיר אגאדיר ... אז נחרבה ברעידת אדמה'; 'בניין הישיבה "
+      "קרס תחתיו, 25 תלמידים נהרגו, ורבים נפצעו'.", sentByRecord='mor-network', listings=['119530'],
+      fromNote='5715 (1954-55)', endHow='the earthquake, the night of 29 Feb 1960'),
+    M('mor-agadir-chaikin', 'shlichus', "Rabbi Azriel and Chaya Chaikin (Rabbi Lipsker's daughter), the Rebbe's shluchim in "
+      "Agadir: ran the yeshiva and opened the Beis Rivkah girls' school; expelled by the Moroccan government",
+      ['Rabbi Azriel Chaikin', 'Chaya Chaikin'], 'Agadir', '1956', '1958-02',
+      [cpd('עזריאל חייקין'), cpd('ישיבת חב"ד אגאדיר')],
+      "Chabadpedia: 'בתחילת קיץ תשט\"ז הגיע לראשונה לאגאדיר'; 'הזוג הצעיר התיישבו באגאדיר לשליחות קבועה'; 'בט\"ז שבט "
+      "תשי\"ח הקונסול האמריקאי הודיע לרב חייקין כי הממשלה המרוקאית רוצה לגרשו ... ואכן הרב חייקין עזב את מרוקו'.",
+      sentBy='the Rebbe', sentByRecord='mor-network', listings=['119530'], endHow='16 Shevat 5718: told he was being expelled'),
+    M('mor-agadir-beisrivkah', 'institution', "Beis Rivkah girls' school in Agadir, opened by Rabbi Azriel and Chaya "
+      "Chaikin; the city was destroyed in the earthquake of Feb 1960", ['Rabbi Azriel Chaikin', 'Chaya Chaikin'], 'Agadir',
+      '1956', '1960-02-29', [cpd('עזריאל חייקין')],
+      "Chabadpedia: 'הרב חייקין ורעייתו הקימו בית ספר בית רבקה באגאדיר, בו למדו בנות מקומיות. בשנת תשי\"ז כתב לו הרבי על "
+      "הדחיפות שבפתיחת בית רבקה ליום לימודים מלא'.", sentByRecord='mor-agadir-chaikin', listings=['119530'],
+      fromIsPlaceholder=True, fromNote='placeholder: the Chaikins settled in Agadir in 5716', endIsPlaceholder=True,
+      endHow='placeholder: the earthquake that destroyed the city; its own end is not stated'),
+    M('mor-agadir-mikvah', 'institution', "The mikvah of Agadir, built at the Rebbe's urging (in the desert climate it was "
+      "filled with blocks of ice), Rabbi Azriel Chaikin its moving spirit; dedicated on 8 Teves 5717", ['Rabbi Azriel Chaikin'],
+      'Agadir', '1956-12', '1960-02-29', [CL + '1200880333', cpd('עזריאל חייקין')],
+      "The Rebbe to the heads of the Agadir community, 23 Teves 5717 (Igros Kodesh vol. 14, letter 5075): 'בנועם קבלתי "
+      "מכתבם מה-17 בדצמבר עם הבשורה טובה ומשמחת על דבר גמר הבנין של המקוה ... ואשר הרה\"ח ... הרב עזריאל שי' חייקין הי' "
+      "הרוח החי' במפעל הרם הזה. גם זכו לברך על המוגמר בחנוכת בנין המקוה בשמיני לחודש טבת'.",
+      sentByRecord='mor-agadir-chaikin', listings=['119530'], endIsPlaceholder=True,
+      endHow='placeholder: the earthquake that destroyed the city; its own end is not stated'),
+]
 # what our research adds to veyadata's own records of the same thing
 EXTRA = {'vey-ysh058': "Chabadpedia (Uzbekistan): 'המחלקה בעיר זו המשיכה להתקיים עד אמצע הקיץ תש\"ו' (" + cpd('אוזבקיסטן') + ")."}
 for r in recs:

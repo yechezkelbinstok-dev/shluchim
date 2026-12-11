@@ -2,10 +2,10 @@
  "about": "History records: who was sent (or what was set up), by whom, from where, to where, from when, until when. Each stands on its own; one that ended simply ends. Links: sentByRecord (the record that sent or started this one), after (the same person's previous stop), successor, teacher. Records from veyadata.org (וידעת – מאגר מחקר ומפה לתולדות חב\"ד; credit it wherever used) keep its Hebrew, sources and certainty; 'via' says where each came from. Started Dec 9 with the former Soviet Union. Built by work/history/build_records.py.",
  "counts": {
   "community": 3,
-  "institution": 1,
-  "network": 1,
-  "shlichus": 56,
-  "yeshiva": 70
+  "institution": 6,
+  "network": 2,
+  "shlichus": 59,
+  "yeshiva": 71
  },
  "revisit": [
   "vey-shluchim-5",
@@ -44,7 +44,14 @@
   "sam-shimonov",
   "tas-tt",
   "alm-shul",
-  "alm-liberow"
+  "alm-liberow",
+  "mor-meknes-lipsker",
+  "mor-midelt",
+  "mor-casablanca-matusof",
+  "mor-sidi-rahal",
+  "mor-meknes-stam",
+  "mor-agadir-beisrivkah",
+  "mor-agadir-mikvah"
  ],
  "records": [
   {
@@ -7574,6 +7581,283 @@
    "fromNote": "first mention as the rabbi there (Oct 2022); he served Bender from Kishinev from 2019",
    "ongoing": true,
    "end": null
+  },
+  {
+   "id": "mor-network",
+   "kind": "network",
+   "title": "Oholei Yosef Yitzchak Lubavitch, Chabad's school network in Morocco: about fifty schools in its first year, in time institutions in some 70 cities, towns and villages (centres in Casablanca, Meknes and Agadir; yeshivas with dormitories, Talmud Torahs, Beis Rivkah girls' schools, evening yeshivas for working youth, summer schools in the villages). Most closed as Morocco's Jews emigrated; it still runs in Casablanca",
+   "who": [
+    "Rabbi Shlomo Matusof",
+    "Rabbi Michoel Lipsker",
+    "Rabbi Nissan Pinson",
+    "Rabbi Leibel Raskin",
+    "Rabbi Sholom Eidelman",
+    "Rabbi Azriel Chaikin"
+   ],
+   "sentBy": "the Rebbe",
+   "place": {
+    "name": "Casablanca",
+    "lat": 33.5731,
+    "lon": -7.5898
+   },
+   "from": "1950",
+   "sources": [
+    "https://derher.org/wp-content/uploads/61-Tishrei-5778-05.pdf",
+    "https://chabadpedia.co.il/wiki/%D7%90%D7%94%D7%9C%D7%99_%D7%99%D7%95%D7%A1%D7%A3_%D7%99%D7%A6%D7%97%D7%A7_%D7%9C%D7%99%D7%95%D7%91%D7%90%D7%95%D7%95%D7%99%D7%98%D7%A9_%28%D7%9E%D7%A8%D7%95%D7%A7%D7%95%29"
+   ],
+   "quote": "A Chassidisher Derher (Tishrei 5778): 'In the first year, fifty schools were opened throughout Morocco! ... some schools, located in bigger towns, had hundreds of students; others were in tiny villages'; a Joint official: 'Why must you spread yourselves throughout the entire Morocco, to more than fifty places?'. Chabadpedia: 'בשבעים ערים עיירות וכפרים הרב שלמה מטוסוב הקים בהוראת הרבי - מוסדות חינוך חב\"דיים', citing the list of 69 places on p. 375 of 'חב\"ד במרוקו'.",
+   "via": "our research",
+   "ongoing": true,
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "Rabbi Lipsker's arrival in Meknes, 5710 (1950); Rabbi Matusof came at the start of 5711 and spread it",
+   "end": null
+  },
+  {
+   "id": "mor-meknes-lipsker",
+   "kind": "shlichus",
+   "title": "Rabbi Michoel Lipsker, the Rebbe's first shliach to Morocco: founded Tomchei Tmimim in Meknes on arriving, then Talmud Torahs, a girls' school and Tiferes Bachurim (evening learning for working youth)",
+   "who": [
+    "Rabbi Michoel Lipsker"
+   ],
+   "sentBy": "the Rebbe",
+   "place": {
+    "name": "Meknes",
+    "lat": 33.8935,
+    "lon": -5.5473
+   },
+   "from": "1950",
+   "sources": [
+    "https://derher.org/wp-content/uploads/61-Tishrei-5778-05.pdf",
+    "https://chabadpedia.co.il/wiki/%D7%99%D7%A9%D7%95%D7%A2%D7%94_%D7%97%D7%93%D7%90%D7%93",
+    "https://chabadpedia.co.il/wiki/%D7%9E%D7%99%D7%9B%D7%90%D7%9C_%D7%9C%D7%99%D7%A4%D7%A1%D7%A7%D7%A8"
+   ],
+   "quote": "Chabadpedia (Yeshua Haddad): 'עבר בשנת תש\"י לעיר מקנס ... ללמוד בישיבת תומכי תמימים שיסד עם הגעתו באותה שנה הרב מיכאל ליפסקר כשליח הרבי למדינה'. The Derher: 'Within a few months of landing in Morocco ... Reb Michoel had managed to establish two schools and multiple afternoon programs.'",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "119546",
+    "119549"
+   ],
+   "end": null
+  },
+  {
+   "id": "mor-midelt",
+   "kind": "institution",
+   "title": "Lubavitch Talmud Torah in Midelt, with an evening yeshiva for the older youth: set up by Rabbi Michoel Lipsker at the community's request (it paid half), in the home and shul of the Chacham Rabbi Meir Abuchatzera; closed when the town's Jews left (when is not known)",
+   "who": [
+    "Rabbi Michoel Lipsker",
+    "Rabbi Meir Abuchatzera"
+   ],
+   "place": {
+    "name": "Midelt",
+    "lat": 32.6852,
+    "lon": -4.7451
+   },
+   "from": "1950",
+   "sources": [
+    "https://derher.org/wp-content/uploads/61-Tishrei-5778-05.pdf",
+    "https://chabadlibrary.org/books/1200780057"
+   ],
+   "quote": "Lipsker (the Derher): 'we discussed locations, teachers, and financial sources ... it was agreed that they would pay 50% and we would provide the other 50% ... The next day, they began signing up students, and they also decided to make an evening yeshiva for the older youth.' The Rebbe, 11 Kislev 5711 (Igros Kodesh vol. 4, letter 821): 'זה עתה נתקבלו רשימות התלמיד' דמעקנעס ומידלת' (the student lists of Meknes and Midelt have just arrived).",
+   "via": "our research",
+   "sentByRecord": "mor-meknes-lipsker",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "in his first months (he came in 5710); the students were listed by Kislev 5711 (Dec 1950)",
+   "end": null
+  },
+  {
+   "id": "mor-casablanca-matusof",
+   "kind": "shlichus",
+   "title": "Rabbi Shlomo Matusof, the Rebbe's shliach in Casablanca and director of the Moroccan network: built its central institutions in Casablanca and spread it to the towns and villages",
+   "who": [
+    "Rabbi Shlomo Matusof"
+   ],
+   "sentBy": "the Rebbe",
+   "place": {
+    "name": "Casablanca",
+    "lat": 33.5731,
+    "lon": -7.5898
+   },
+   "from": "1950",
+   "sources": [
+    "https://derher.org/wp-content/uploads/61-Tishrei-5778-05.pdf",
+    "https://chabadpedia.co.il/wiki/%D7%90%D7%94%D7%9C%D7%99_%D7%99%D7%95%D7%A1%D7%A3_%D7%99%D7%A6%D7%97%D7%A7_%D7%9C%D7%99%D7%95%D7%91%D7%90%D7%95%D7%95%D7%99%D7%98%D7%A9_%28%D7%9E%D7%A8%D7%95%D7%A7%D7%95%29"
+   ],
+   "quote": "The Derher: 'The first one was Rabbi Matusof, who arrived in the beginning of 5711 ... creating a second Lubavitch capitol in Morocco—he was the pioneer in spreading it out'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromNote": "the start of 5711 (autumn 1950)",
+   "end": null
+  },
+  {
+   "id": "mor-sidi-rahal",
+   "kind": "institution",
+   "title": "Lubavitch school in the village of Sidi Rahal, one of the network's village schools that a Joint official called 'a complete waste'; closed (when is not known)",
+   "place": {
+    "name": "Sidi Rahal",
+    "lat": 31.6497,
+    "lon": -7.474
+   },
+   "from": "1951",
+   "sources": [
+    "https://derher.org/wp-content/uploads/61-Tishrei-5778-05.pdf"
+   ],
+   "quote": "The Derher: 'Why must you spread yourselves throughout the entire Morocco, to more than fifty places? ... The way you're operating in the village of Sidi Rahcal is a complete waste.' The Joint was loathe to sponsor schools where the students sat on the ground in cloaks'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "117865"
+   ],
+   "fromIsPlaceholder": true,
+   "fromNote": "placeholder: the network's first years; the article gives no year",
+   "end": null
+  },
+  {
+   "id": "mor-meknes-stam",
+   "kind": "institution",
+   "title": "Beis Medrash Chabad, the central school for STaM (sofrim) of Morocco, in Meknes, founded by Rabbi Binyamin Eliyahu Gorodetsky and headed by Rabbi Leib Levin",
+   "who": [
+    "Rabbi Binyamin Eliyahu Gorodetsky",
+    "Rabbi Leib Levin"
+   ],
+   "place": {
+    "name": "Meknes",
+    "lat": 33.8935,
+    "lon": -5.5473
+   },
+   "from": "1955",
+   "sources": [
+    "https://chabadpedia.co.il/wiki/%D7%91%D7%99%D7%AA_%D7%9E%D7%93%D7%A8%D7%A9_%D7%97%D7%91%22%D7%93_%D7%9C%D7%A2%D7%A0%D7%99%D7%A0%D7%99_%D7%A1%D7%AA%22%D7%9D_-_%D7%9E%D7%A8%D7%95%D7%A7%D7%95"
+   ],
+   "quote": "Chabadpedia: 'בשנת תשט\"ו ייסד הרב בנימין אליהו גורודצקי במקנס שבמרוקו את בית מדרש חב\"ד - המרכזי לעניני סת\"ם - מרוקו, בראשו העמיד את הרב לייב לוין'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "119546",
+    "119533"
+   ],
+   "fromNote": "5715 (1954-55)",
+   "end": null
+  },
+  {
+   "id": "mor-agadir-yeshiva",
+   "kind": "yeshiva",
+   "title": "Yeshivas Chabad in Agadir, founded by the teacher Avraham Ben Shoshan, with a dormitory for boys from the villages; run by Rabbi Azriel Chaikin from 1956, then by Chaim Elbaz; destroyed in the Agadir earthquake of 2 Adar 5720, when 25 of its students were killed",
+   "who": [
+    "Avraham Ben Shoshan",
+    "Rabbi Azriel Chaikin",
+    "Chaim Elbaz"
+   ],
+   "place": {
+    "name": "Agadir",
+    "lat": 30.4278,
+    "lon": -9.5981
+   },
+   "from": "1955",
+   "end": "1960-02-29",
+   "sources": [
+    "https://chabadpedia.co.il/wiki/%D7%99%D7%A9%D7%99%D7%91%D7%AA_%D7%97%D7%91%22%D7%93_%D7%90%D7%92%D7%90%D7%93%D7%99%D7%A8",
+    "https://chabadpedia.co.il/wiki/%D7%A2%D7%96%D7%A8%D7%99%D7%90%D7%9C_%D7%97%D7%99%D7%99%D7%A7%D7%99%D7%9F"
+   ],
+   "quote": "Chabadpedia: 'ישיבה חב\"דית שפעלה בין השנים תשט\"ו - תש\"כ בעיר אגאדיר ... אז נחרבה ברעידת אדמה'; 'בניין הישיבה קרס תחתיו, 25 תלמידים נהרגו, ורבים נפצעו'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "119530"
+   ],
+   "fromNote": "5715 (1954-55)",
+   "endHow": "the earthquake, the night of 29 Feb 1960"
+  },
+  {
+   "id": "mor-agadir-chaikin",
+   "kind": "shlichus",
+   "title": "Rabbi Azriel and Chaya Chaikin (Rabbi Lipsker's daughter), the Rebbe's shluchim in Agadir: ran the yeshiva and opened the Beis Rivkah girls' school; expelled by the Moroccan government",
+   "who": [
+    "Rabbi Azriel Chaikin",
+    "Chaya Chaikin"
+   ],
+   "sentBy": "the Rebbe",
+   "place": {
+    "name": "Agadir",
+    "lat": 30.4278,
+    "lon": -9.5981
+   },
+   "from": "1956",
+   "end": "1958-02",
+   "sources": [
+    "https://chabadpedia.co.il/wiki/%D7%A2%D7%96%D7%A8%D7%99%D7%90%D7%9C_%D7%97%D7%99%D7%99%D7%A7%D7%99%D7%9F",
+    "https://chabadpedia.co.il/wiki/%D7%99%D7%A9%D7%99%D7%91%D7%AA_%D7%97%D7%91%22%D7%93_%D7%90%D7%92%D7%90%D7%93%D7%99%D7%A8"
+   ],
+   "quote": "Chabadpedia: 'בתחילת קיץ תשט\"ז הגיע לראשונה לאגאדיר'; 'הזוג הצעיר התיישבו באגאדיר לשליחות קבועה'; 'בט\"ז שבט תשי\"ח הקונסול האמריקאי הודיע לרב חייקין כי הממשלה המרוקאית רוצה לגרשו ... ואכן הרב חייקין עזב את מרוקו'.",
+   "via": "our research",
+   "sentByRecord": "mor-network",
+   "listings": [
+    "119530"
+   ],
+   "endHow": "16 Shevat 5718: told he was being expelled"
+  },
+  {
+   "id": "mor-agadir-beisrivkah",
+   "kind": "institution",
+   "title": "Beis Rivkah girls' school in Agadir, opened by Rabbi Azriel and Chaya Chaikin; the city was destroyed in the earthquake of Feb 1960",
+   "who": [
+    "Rabbi Azriel Chaikin",
+    "Chaya Chaikin"
+   ],
+   "place": {
+    "name": "Agadir",
+    "lat": 30.4278,
+    "lon": -9.5981
+   },
+   "from": "1956",
+   "end": "1960-02-29",
+   "sources": [
+    "https://chabadpedia.co.il/wiki/%D7%A2%D7%96%D7%A8%D7%99%D7%90%D7%9C_%D7%97%D7%99%D7%99%D7%A7%D7%99%D7%9F"
+   ],
+   "quote": "Chabadpedia: 'הרב חייקין ורעייתו הקימו בית ספר בית רבקה באגאדיר, בו למדו בנות מקומיות. בשנת תשי\"ז כתב לו הרבי על הדחיפות שבפתיחת בית רבקה ליום לימודים מלא'.",
+   "via": "our research",
+   "sentByRecord": "mor-agadir-chaikin",
+   "listings": [
+    "119530"
+   ],
+   "fromIsPlaceholder": true,
+   "fromNote": "placeholder: the Chaikins settled in Agadir in 5716",
+   "endIsPlaceholder": true,
+   "endHow": "placeholder: the earthquake that destroyed the city; its own end is not stated"
+  },
+  {
+   "id": "mor-agadir-mikvah",
+   "kind": "institution",
+   "title": "The mikvah of Agadir, built at the Rebbe's urging (in the desert climate it was filled with blocks of ice), Rabbi Azriel Chaikin its moving spirit; dedicated on 8 Teves 5717",
+   "who": [
+    "Rabbi Azriel Chaikin"
+   ],
+   "place": {
+    "name": "Agadir",
+    "lat": 30.4278,
+    "lon": -9.5981
+   },
+   "from": "1956-12",
+   "end": "1960-02-29",
+   "sources": [
+    "https://chabadlibrary.org/books/1200880333",
+    "https://chabadpedia.co.il/wiki/%D7%A2%D7%96%D7%A8%D7%99%D7%90%D7%9C_%D7%97%D7%99%D7%99%D7%A7%D7%99%D7%9F"
+   ],
+   "quote": "The Rebbe to the heads of the Agadir community, 23 Teves 5717 (Igros Kodesh vol. 14, letter 5075): 'בנועם קבלתי מכתבם מה-17 בדצמבר עם הבשורה טובה ומשמחת על דבר גמר הבנין של המקוה ... ואשר הרה\"ח ... הרב עזריאל שי' חייקין הי' הרוח החי' במפעל הרם הזה. גם זכו לברך על המוגמר בחנוכת בנין המקוה בשמיני לחודש טבת'.",
+   "via": "our research",
+   "sentByRecord": "mor-agadir-chaikin",
+   "listings": [
+    "119530"
+   ],
+   "endIsPlaceholder": true,
+   "endHow": "placeholder: the earthquake that destroyed the city; its own end is not stated"
   }
  ]
 }
