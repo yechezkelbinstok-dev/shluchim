@@ -34,15 +34,15 @@ function draw(t) {
   g.fillStyle = '#c9d3cd'; g.fillRect(0, 0, W, H);
   // water lines along the coast
   g.lineJoin = 'round';
-  for (const [w, col] of [[26,'#c2ccc6'],[20,'#c9d3cd'],[14,'#bfcac4'],[9,'#c9d3cd']]) { g.lineWidth = w; g.strokeStyle = col; for (const p of D.land) { path(p, m); g.stroke(); } }
+  for (const [w, col] of [[12,'#c3cdc7'],[8,'#c9d3cd']]) { g.lineWidth = w; g.strokeStyle = col; for (const p of D.land) { path(p, m); g.stroke(); } }
   g.fillStyle = '#e8e0cc'; for (const p of D.land) { path(p, m); g.fill(); }
   for (const s of D.pol) { const f = fill[s.name]; if (!f) continue; g.fillStyle = f; for (const p of s.polys) { path(p, m); g.fill('evenodd'); } }
   g.fillStyle = '#c9d3cd'; for (const p of D.lakes) { path(p, m); g.fill(); }
-  g.strokeStyle = 'rgba(110,135,130,0.55)'; g.lineWidth = 1; for (const r of D.rivers) { line(r, m); g.stroke(); }
+  g.strokeStyle = 'rgba(120,150,150,0.45)'; g.lineWidth = 1.2; for (const r of D.rivers) { line(r, m); g.stroke(); }
   g.strokeStyle = 'rgba(112,94,66,0.7)'; g.lineWidth = 1.5; g.setLineDash([7, 5]);
   for (const b of D.borders) { line(b, m); g.stroke(); }
   g.setLineDash([]);
-  g.strokeStyle = '#857c6b'; g.lineWidth = 1.1; for (const p of D.land) { path(p, m); g.stroke(); }
+  g.strokeStyle = 'rgba(110,104,90,0.8)'; g.lineWidth = 0.9; for (const p of D.land) { path(p, m); g.stroke(); }
   // country names, spaced italic
   g.textAlign = 'center'; g.fillStyle = 'rgba(120,98,62,0.75)'; g.font = 'italic 34px EBG';
   for (const [n, ll] of [['R U S S I A N   E M P I R E', [700, 380]], ['P R U S S I A', [-800, 10]]]) { const [x, y] = scr(ll, m); g.fillText(n, x, y); }
