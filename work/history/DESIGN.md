@@ -19,7 +19,8 @@ shliach starts and disappear when it ends. Not everything in the data is shown; 
     and veyadata (date converted from the Hebrew, place, source and the words it rests on, `captionNote` where they
     differ). The title rules no longer make captions. Each says what happened (who, why, what came of it), in the words chassidim and bochurim use;
     an event in stages has `captionSteps` (each step its words, place, `to` / `via` for a line, and its own date), played
-    in order. `captionDetail` is empty.
+    in order. Only the steps are shown; the one-line summary of such a moment is `captionLabel`, a name for it in
+    the data, never on screen (owner, Dec 11). `captionDetail` is empty.
     The captions play as ONE timeline by date across all the Rebbeim (owner, Dec 11: "his birth should be during the
     alter rebbes life"): a Rebbe's birth and wedding come inside his father's years, not after his predecessor's
     histalkus. `script` on each record is that order; `timeline` in data/history-lives.json lists it.

@@ -333,7 +333,8 @@ S = [
 # version for outsiders may come later as its own field; this one is the bochurim's.
 VOICE = {
     # Each caption is the event itself, said once, with its why when the why matters. An event that happens in stages is
-    # given as `steps` the map plays in order (a line drawn, then the next words where it stops). The Alter Rebbe is named
+    # given as `steps` the map plays in order (a line drawn, then the next words where it stops).
+    # Only the steps are shown; the `en` given with them is the moment's name in the data (`captionLabel`), not on screen. The Alter Rebbe is named
     # Shneur Zalman at his birth and the Alter Rebbe after it, as chassidim tell it.
     'vey-e4343': 'Shneur Zalman is born in Liozna to Reb Baruch and Rebbetzin Rivkah; in Mezhibuzh, the Baal Shem Tov tells his talmidim a neshama chadasha has entered the world',
     'new:azr-lubavitch': 'At nine, the Alter Rebbe is sent to Lubavitch to learn under Reb Yissachar Ber',
@@ -343,7 +344,7 @@ VOICE = {
     'vey-e4364': 'The Maggid gives the Alter Rebbe the task of writing a new Shulchan Aruch, then stands, places his hands on his head and blesses him with Birchas Kohanim',
     'vey-e4365': 'The Alter Rebbe founds Chassidus Chabad',
     'new:azr-maggid': dict(en='Yud-Tes Kislev: the Maggid is nistalek in Anipoli, and his talmidim choose the Alter Rebbe to head their vaad', steps=[
-        dict(text='The Maggid is nistalek in Anipoli', place='אניפולי'),
+        dict(text='Yud-Tes Kislev: the Maggid is nistalek in Anipoli', place='אניפולי'),
         dict(text='His talmidim set up a vaad to lead the chassidim against the Misnagdim, and choose the Alter Rebbe to head it', place='אניפולי')]),
     'vey-e4368': 'The Alter Rebbe and Reb Menachem Mendel of Vitebsk go to Vilna to make peace with the Vilna Gaon, who refuses to see them',
     'vey-e3927': 'The Alter Rebbe opens chadarim in Liozna for outstanding avreichim',
@@ -467,7 +468,7 @@ VOICE = {
     'new:rebbe-seforim': dict(en='Hei Teves: Didan Notzach', steps=[
         dict(text="Seforim begin disappearing from the Frierdiker Rebbe's library in 770. His grandson has been taking them to sell, and Agudas Chassidei Chabad takes him to court",
              place='770 איסטרן פארקוויי', date='1985', heb='חורף תשמ"ה'),
-        dict(text="Hei Teves: the court rules the library belongs to Agudas Chassidei Chabad. Chassidim dance in 770 for seven days",
+        dict(text="Hei Teves, Didan Notzach: the court rules the library belongs to Agudas Chassidei Chabad. Chassidim dance in 770 for seven days",
              place='770 איסטרן פארקוויי', date='1987-01-06', heb='ה\' טבת תשמ"ז')]),
     'new:rebbe-dollars': 'The Rebbe begins giving out dollars every Sunday, standing for hours as thousands pass by for a bracha',
     'new:rebbe-stroke': 'Chof-Zayin Adar: the Rebbe suffers a stroke at the Ohel',
@@ -525,8 +526,17 @@ def apply(recs):
             if r.get('kind') != 'route':
                 r['place'] = {'name': s['place'], 'name_he': s['place']}
                 r.pop('to', None)
-        r.update(caption=s['en'], captionDetail=s.get('detail'), script=s['order'], captionHeb=s['heb'], captionSource=s['src'],
+        r.update(captionDetail=s.get('detail'), script=s['order'], captionHeb=s['heb'], captionSource=s['src'],
                  captionQuote=s['quote'], captionPid=s['pid'])
+        # a moment told in steps shows only its steps on screen, one after another; the one-line summary is kept as
+        # `captionLabel`, a name for the moment in the data, never shown (owner, Dec 11: "Shouldn't it just be the
+        # separate thing?")
+        if s.get('steps'):
+            r.pop('caption', None)
+            r['captionLabel'] = s['en']
+        else:
+            r.pop('captionLabel', None)
+            r['caption'] = s['en']
         if s.get('role'):
             r['captionRole'] = s['role']
         if s.get('note'):

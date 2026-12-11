@@ -190,7 +190,7 @@ OUT = {'about': "The Rebbeim's lives, for the map video: birth (parents, place, 
        # the video's order: every caption on one timeline by date (captions.py `order`), so a Rebbe's birth and wedding
        # play inside his father's years (owner, Dec 11)
        'timeline': [dict(order=x['script'], id=x['id'], rebbe=x.get('captionPid'), date=x.get('captionDate') or x.get('from'),
-                         heb=x.get('captionHeb'), caption=x.get('caption'),
+                         heb=x.get('captionHeb'), caption=x.get('caption'), label=x.get('captionLabel'),
                          steps=[dict(text=st.get('text'), date=st.get('date'), heb=st.get('heb')) for st in x.get('captionSteps') or []])
                     for x in sorted((x for x in H if x.get('script')), key=lambda x: x['script'])]}
 json.dump(OUT, open(os.path.join(ROOT, 'data/history-lives.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
