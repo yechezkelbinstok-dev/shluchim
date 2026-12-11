@@ -185,8 +185,14 @@ OUT = {'about': "The Rebbeim's lives, for the map video: birth (parents, place, 
                 "the leadership, the seats (where each lived, Chabadpedia), the stays (where he was from when to when, "
                 "merged from veyadata's dated where-log, one row per run of sightings in one place), and the ids of his "
                 "records in data/history-records.json (moments = tier-1 captions, events shown on the map, routes, "
-                "residences). Built by work/history/build_lives.py. Credit: veyadata.org (וידעת – מאגר מחקר ומפה לתולדות חב\"ד).",
-       'lives': lives}
+                "residences); `timeline` is every caption in the order the video plays them, one timeline by date. Built by work/history/build_lives.py. Credit: veyadata.org (וידעת – מאגר מחקר ומפה לתולדות חב\"ד).",
+       'lives': lives,
+       # the video's order: every caption on one timeline by date (captions.py `order`), so a Rebbe's birth and wedding
+       # play inside his father's years (owner, Dec 11)
+       'timeline': [dict(order=x['script'], id=x['id'], rebbe=x.get('captionPid'), date=x.get('captionDate') or x.get('from'),
+                         heb=x.get('captionHeb'), caption=x.get('caption'),
+                         steps=[dict(text=st.get('text'), date=st.get('date'), heb=st.get('heb')) for st in x.get('captionSteps') or []])
+                    for x in sorted((x for x in H if x.get('script')), key=lambda x: x['script'])]}
 json.dump(OUT, open(os.path.join(ROOT, 'data/history-lives.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 for x in lives:
     print(x['id'], x['born']['caption'], '|', x['died']['caption'], '|', x['counts'], '| moments', len(x['moments']),

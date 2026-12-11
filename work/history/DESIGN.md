@@ -20,6 +20,9 @@ shliach starts and disappear when it ends. Not everything in the data is shown; 
     differ). The title rules no longer make captions. Each says what happened (who, why, what came of it), in the words chassidim and bochurim use;
     an event in stages has `captionSteps` (each step its words, place, `to` / `via` for a line, and its own date), played
     in order. `captionDetail` is empty.
+    The captions play as ONE timeline by date across all the Rebbeim (owner, Dec 11: "his birth should be during the
+    alter rebbes life"): a Rebbe's birth and wedding come inside his father's years, not after his predecessor's
+    histalkus. `script` on each record is that order; `timeline` in data/history-lives.json lists it.
   - `chapter` (18): veyadata's main episodes, a title card; `phases` carry their dated, placed steps.
   - `line` (75): a person or group moving from `place` to `to` (and veyadata's journeys of a Rebbe, stop by stop).
     Not letters, money, books or parcels. Round trips go to their farthest stop (`roundTrip`).

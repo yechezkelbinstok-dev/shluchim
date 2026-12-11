@@ -119,6 +119,10 @@ S = [
     c('vey-e3896', 'per024', '1773-11-24', 'ט\' כסלו תקל"ד', 'ליאזנא', 'Dovber, the Mitteler Rebbe, is born in Liozna to the Alter Rebbe and Rebbetzin Sterna',
       'His father gives a special cloth to swaddle him in.', MIT + '; ' + VEY + ': event e3896',
       'נולד בט\' בכסלו תקל"ד בעיר ליאזנא; ואדמו"ר הזקן נותן בד מיוחד לחיתולו', role='born'),
+    c('new:mit-nesius', 'per024', '1813', 'תקע"ג', 'קרעמענצוג', 'The Mitteler Rebbe accepts the nesius in Kremenchug', None, MIT,
+      'בעת הסתלקות אביו אדמו"ר הזקן ביום כ"ד בטבת שנת תקע"ג, שהה אדמו"ר האמצעי בעיר קרמנצ\'וג ... מיד לאחר ההסתלקות נסעו בני '
+      'המשפחה אל רבי דובער בקרמנצ\'וג, שם קיבל על עצמו את הנשיאות', title='אדמו"ר האמצעי מקבל את הנשיאות', type='leadership',
+      sort='1813-01', note='right after the histalkus of 24 Teves 5573 (27 Dec 1812); the article gives no day, so the year only'),
     c('new:mit-lubavitch', 'per024', '1813-09-13', 'ח"י אלול תקע"ג', 'קרעמענצוג → ויטבסק → ליובאוויטש',
       'The Mitteler Rebbe settles in Lubavitch, Chabad\'s seat for the next 102 years',
       'After his father\'s passing he travels three months through White Russia saying Chassidus in every town, and arrives in Lubavitch with thousands of chassidim.',
@@ -190,6 +194,11 @@ S = [
       RSB + '; ' + VEY + ': main episode mev01', 'איך גיי אין הימעל, די כתבים לאז איך פאר אייך ... לאחר ההסתלקות קיבל את הנשיאות בנו יחידו, אדמו"ר הריי"צ',
       title='הסתלקות הרבי הרש"ב ברוסטוב', type='death', role='died'),
     # ---- the Frierdiker Rebbe
+    c('new:ryz-nesius', 'per001', '1920-03-27', 'ח\' ניסן תר"פ', 'רוסטוב', 'The Frierdiker Rebbe accepts the nesius', None, RYZ,
+      'בצוואתו כתב שימנו את בנו יחידו, רבי יוסף יצחק, לממלא מקומו בהנהגת חסידות חב"ד ... מינו חסידי חב"ד ביום ההסתלקות את אדמו"ר '
+      'הריי"צ ... כבר בשבת פרשת צו, היום האחרון לשבעה, אחר תפילת מנחה, אמר מאמר דא"ח ... מה שמהווה אות לתחילת כהונה בפועל כנשיא',
+      title='אדמו"ר הריי"צ מקבל את הנשיאות', type='leadership',
+      note='the day worked out: Beis Nissan 5680 was Sunday 21 March 1920, so the last day of the shiva, Shabbos Parshas Tzav, was 8 Nissan, 27 March'),
     c('new:rayatz-birth', 'per001', '1880-06-21', 'י"ב תמוז תר"מ', 'ליובאוויטש', 'Yosef Yitzchak, the Frierdiker Rebbe, is born in Lubavitch',
       'The only son of the Rebbe Rashab and Rebbetzin Shterna Sarah.', RYZ, 'נולד בי"ב תמוז תר"מ להוריו אדמו"ר הרש"ב ומרת שטערנא שרה',
       title='הולדת הרבי הריי"צ', type='birth', role='born'),
@@ -375,9 +384,11 @@ VOICE = {
     'vey-e4205': 'Chof-Daled Teves: histalkus of the Alter Rebbe in Pena, still on the road; he is buried in Haditch',
     'vey-e3896': 'Dovber, the Mitteler Rebbe, is born in Liozna to the Alter Rebbe and Rebbetzin Sterna',
     'new:mit-lubavitch': dict(en='The Mitteler Rebbe settles in Lubavitch', steps=[
-        dict(text="After the Alter Rebbe's histalkus, the Mitteler Rebbe sets out from Kremenchug, saying maamarim in town after town",
-             place='קרעמענצוג', to='ויטבסק'),
-        dict(text='He settles in Lubavitch, which stays the center of Chabad for 102 years', place='ויטבסק', to='ליובאוויטש')]),
+        dict(text="After Shavuos, the Mitteler Rebbe leaves Kremenchug for White Russia, saying maamarim in town after town",
+             place='קרעמענצוג', to='ויטבסק', date='1813-06', heb='אחרי שבועות תקע"ג'),
+        dict(text='He settles in Lubavitch, which stays the center of Chabad for 102 years', place='ויטבסק', to='ליובאוויטש',
+             date='1813-09-13', heb='ח"י אלול תקע"ג')]),
+    'new:mit-nesius': "Right after the Alter Rebbe's histalkus, the family comes to the Mitteler Rebbe in Kremenchug, and there he accepts the nesius",
     'vey-e4930': 'The Mitteler Rebbe establishes a Chabad community in Chevron',
     'vey-e4963': 'An informer accuses the Mitteler Rebbe of pocketing tzedakah money and aiding the Turks, and he is arrested and brought to Vitebsk',
     'vey-e4972': 'Yud Kislev: the Mitteler Rebbe is cleared and freed',
@@ -404,9 +415,12 @@ VOICE = {
     'vey-e1438': 'The Frierdiker Rebbe marries Rebbetzin Nechama Dina in Lubavitch',
     'vey-e032': 'The Frierdiker Rebbe moves from Rostov to Leningrad',
     'vey-e037': 'Tes-Vov Sivan: the GPU arrests the Frierdiker Rebbe for his work keeping Yiddishkeit alive in Russia, and he is sentenced to death',
-    'vey-e039': dict(en='Yud-Beis Tammuz: the Frierdiker Rebbe is freed from exile in Kostroma', steps=[
-        dict(text='Under pressure from abroad, his death sentence is commuted to exile in Kostroma', place='לנינגראד', to='קוסטרומה', date='1927-07-03'),
-        dict(text='Yud-Beis Tammuz: he is told he is free', place='קוסטרומה')]),
+    'vey-e039': dict(en='Yud-Beis and Yud-Gimmel Tammuz: the Frierdiker Rebbe is freed from exile in Kostroma', steps=[
+        dict(text='Under pressure from abroad, his death sentence is commuted, and on Gimmel Tammuz he leaves prison for exile in Kostroma',
+             place='לנינגראד', to='קוסטרומה', date='1927-07-03', heb='ג\' תמוז תרפ"ז'),
+        dict(text='Yud-Beis Tammuz: in Kostroma, he receives the news that he is free', place='קוסטרומה', date='1927-07-12', heb='י"ב תמוז תרפ"ז'),
+        dict(text='Yud-Gimmel Tammuz: he is released in full', place='קוסטרומה', date='1927-07-13', heb='י"ג תמוז תרפ"ז')]),
+    'new:ryz-nesius': "As the Rebbe Rashab's tzavaah directs, the Frierdiker Rebbe takes on the nesius in Rostov. On Shabbos Parshas Tzav, the last day of the shiva, he says his first maamar as Rebbe",
     'vey-e052': 'The Frierdiker Rebbe leaves the Soviet Union for Riga',
     'vey-route-eretz': 'The Frierdiker Rebbe visits Eretz Yisroel',
     'vey-route-usa1929': 'The Frierdiker Rebbe tours America for ten months, raising help for the Yidden of Russia',
@@ -475,7 +489,14 @@ for s_ in S:
         s_['steps'] = v['steps']
 missing = [s_['id'] for s_ in S if s_['id'] not in VOICE]
 assert not missing, missing
-for i, s_ in enumerate(S, 1):
+def _when(s_):   # a year alone sorts mid-year, a month alone mid-month, unless `sort` says otherwise
+    d = s_.get('sort') or s_['date']
+    return d + ('-07-01' if len(d) == 4 else '-15' if len(d) == 7 else '')
+
+
+# The video is one timeline by date across all the Rebbeim (owner, Dec 11: "his birth should be during the alter rebbes
+# life"): a Rebbe's birth and wedding play inside his father's years, not after his predecessor's histalkus.
+for i, s_ in enumerate(sorted(S, key=_when), 1):
     s_['order'] = i
 
 
