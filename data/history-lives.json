@@ -13826,9 +13826,16 @@
     "cap-rebbe-nyc",
     "cap-rebbe-morocco",
     "cap-rebbe-leadership",
+    "cap-rebbe-kfar1956",
     "cap-rebbe-tefillin",
     "cap-rebbe-nachlat",
+    "cap-rebbe-tanks",
+    "cap-rebbe-heart",
+    "cap-rebbe-dollars",
+    "cap-rebbe-seforim",
     "cap-rebbe-rebbetzin",
+    "cap-rebbe-crown-heights",
+    "cap-rebbe-stroke",
     "cap-rebbe-gimmel-tammuz"
    ],
    "routes": [
@@ -13878,7 +13885,7 @@
    "counts": {
     "stays": 67,
     "sightings": 440,
-    "events": 288,
+    "events": 295,
     "shown": 26
    }
   }

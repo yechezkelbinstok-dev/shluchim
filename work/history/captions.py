@@ -11,6 +11,9 @@ AZR, MIT, TT, MHS = (C + urllib.parse.quote(x) for x in ('אדמו"ר_הזקן',
 RSB, RYZ, RBE = (C + urllib.parse.quote(x) for x in ('אדמו"ר_הרש"ב', 'אדמו"ר_הריי"צ', 'הרבי'))
 VEY = 'veyadata.org'
 
+DOL, TANK, SEF, STROKE, KH, KFAR56, RCK, RBZ = (C + urllib.parse.quote(x) for x in (
+    'חלוקת_דולרים', 'טנק_מבצעים', 'פרשת_הספרים', 'האירוע_הבריאותי_(תשנ"ב_-_תשנ"ד)', 'מהומות_קראון_הייטס',
+    'הטבח_בבית_הספר_למלאכה', 'ראש_חודש_כסלו', 'הרבנית_חיה_מושקא_שניאורסון'))
 TANYA, KFAR, TEF, TT18, VAAD, ARR1, ARR2, ARR6, CHAD, MINSK, SHCH, ROST, NESI3 = (C + urllib.parse.quote(x) for x in (
     'ספר_התניא', 'כפר_חב"ד', 'מבצע_תפילין', 'ישיבת_תומכי_תמימים', 'ועידת_הרבנים_תר"ג', 'מאסר_וגאולת_אדמו"ר_הזקן',
     'מאסר_וגאולת_אדמו"ר_האמצעי', 'מאסר_וגאולת_הרבי_הריי"צ', 'חדרים_(אדמו"ר_הזקן)', 'ויכוח_מינסק', 'שצעדרין',
@@ -272,6 +275,28 @@ S = [
       title='ייסוד נחלת הר חב"ד', type='founding'),
     c('new:rebbe-rebbetzin', 'per007', '1988-02-10', 'כ"ב שבט תשמ"ח', 'ניו יורק', 'Rebbetzin Chaya Mushka passes away', '22 Shevat 5748.', RBE,
       'הסתלקות הרבנית כ"ב שבט תשמ"ח', title='הסתלקות הרבנית חיה מושקא', type='death'),
+    # ---- the Rebbe's nesius (Chabadpedia's series on the Rebbe's life)
+    c('new:rebbe-kfar1956', 'per007', '1956-04-11', 'אור לא\' אייר תשט"ז', 'כפר חב"ד', '', '', KFAR56,
+      'רצח יד החמישה אירע בליל יום חמישי, אור לא\' אייר תשט"ז ... נהרגו מדריך וחמשה תלמידים ... הרבי הורה לא לעזוב ... "להרחיב הכפר ומוסדותיו"',
+      title='הטבח בבית הספר למלאכה בכפר חב"ד', type='other'),
+    c('new:rebbe-tanks', 'per007', '1974-06', 'סיון תשל"ד', '770 איסטרן פארקוויי', '', '', TANK,
+      'בחודש סיון תשל"ד לאחר הטבח במעלות ... "הרי עד אז יכולת ואפשר למבצעים שליט"א לכבוש נ.י. וסביבותיה" ... שכרו שתי משאיות ... '
+      'אמר לנהגו שאלה הם הטנקים נגד ההתבוללות', title='טנקי המבצעים הראשונים', type='founding'),
+    c('new:rebbe-heart', 'per007', '1977-10-03', 'ליל שמיני עצרת תשל"ח', '770 איסטרן פארקוויי', '', '', RCK,
+      'בעת ההקפה החמישית ... לאחר בדיקות גילו שהרבי עבר התקף לב חזק ביותר ... הרופאים הציעו לרבי לעבור למחלקה לטיפול נמרץ ... אך הרבי '
+      'סירב בתוקף ... בא\' כסלו, לראשונה מאז ההתקף לב, יצא הרבי מחדרו לביתו ... ערכו ריקודים והתוועדות בזאל של 770 במשך כל הלילה',
+      title='התקף הלב בשמיני עצרת תשל"ח וראש חודש כסלו', type='other'),
+    c('new:rebbe-seforim', 'per007', '1987-01-06', 'ה\' טבת תשמ"ז', '770 איסטרן פארקוויי', '', '', SEF,
+      'בתחילת חורף תשמ"ה החל בלקיחת ספרים ... ביום ה\' טבת תשמ"ז ... פסק השופט כי הספרייה והספרים שייכים לאגודת חסידי חב"ד ... נהרו אלפי '
+      'חסידים ל־770 ... רקדו ושמחו במשך 7 ימים', title='דידן נצח – ה\' טבת', type='other'),
+    c('new:rebbe-dollars', 'per007', '1986-04-20', 'י"א ניסן תשמ"ו', '770 איסטרן פארקוויי', '', '', DOL,
+      'החל מי"א בניסן שנת תשמ"ו החל הרבי לקיים מעמד זה בקביעות מדי יום ראשון ... הרבי עומד על רגליו ומחלק לאלפי אנשים',
+      title='חלוקת הדולרים בימי ראשון', type='other'),
+    c('new:rebbe-crown-heights', 'per007', '1991-08-19', 'ט\' אלול תנש"א', '770 איסטרן פארקוויי', '', '', KH,
+      'מהומות קראון הייטס ... מיום שני - ט\' באלול ועד ליום רביעי י"א באלול תנש"א ... ילד שחור-עור נהרג בתאונת דרכים בה היה מעורב רכב שהיה '
+      'חלק משיירתו של הרבי. במהלך המהומות נרצח חסיד חב"ד', title='מהומות קראון הייטס', type='other'),
+    c('new:rebbe-stroke', 'per007', '1992-03-02', 'כ"ז אדר א\' תשנ"ב', 'האוהל', '', '', STROKE,
+      'ביום כ"ז אדר א\' תשנ"ב עבר הרבי שבץ מוחי, בעת שהותו באוהל', title='כ"ז אדר', type='other'),
     c('new:rebbe-gimmel-tammuz', 'per007', '1994-06-12', 'ג\' תמוז תשנ"ד', 'ניו יורק', 'Gimmel Tammuz', '3 Tammuz 5754.', RBE, 'בג\' בתמוז תשנ"ד',
       title='ג\' תמוז תשנ"ד', type='death', role='died'),
 ]
@@ -304,24 +329,23 @@ VOICE = {
     'new:azr-rebbe': "At the urging of Reb Menachem Mendel of Vitebsk, who led the chassidim in Russia from Teveria, the Alter Rebbe accepts the nesius",
     'vey-e4371': 'The Tanya is printed in Slavita',
     'vey-e4666': dict(en='Informed on to the Czar by the Misnagdim, the Alter Rebbe is arrested and taken to Petersburg', steps=[
-        dict(text="After the Vilna Gaon's passing, the Misnagdim inform on the Alter Rebbe to the Czar as a traitor, claiming the tzedakah he sends to the chassidim in Eretz Yisroel goes to the Turks, Russia's enemy",
+        dict(text="After the Vilna Gaon's passing, the Misnagdim inform on the Alter Rebbe to the Czar as a traitor, claiming the tzedakah he sends to the chassidim in Eretz Yisroel goes to the Ottoman Empire, Russia's enemy",
              place='פטרבורג', date='1798-05-19', heb='ד\' סיון תקנ"ח'),
         dict(text='The Alter Rebbe is arrested in Liozna and taken to Petersburg, where he is held in the Petropavlovsk fortress as a rebel against the crown',
              place='ליאזנא', to='פטרבורג', date='1798-10-04', heb='כ"ד תשרי תקנ"ט')]),
     'vey-e3847': dict(en='Yud-Tes Kislev and Chof Kislev: the Alter Rebbe is freed', steps=[
-        dict(text='In prison, the Baal Shem Tov and the Maggid come to the Alter Rebbe: he was arrested for spreading Chassidus openly, and once free he must spread it even more',
+        dict(text='In his cell, the Baal Shem Tov and the Maggid appear to the Alter Rebbe. The arrest, they tell him, is a kitrug Above over his spreading Chassidus openly. He asks if he should stop; they tell him to spread it even more',
              place='פטרבורג', date='1798-11-27', heb='י"ט כסלו תקנ"ט'),
         dict(text='Yud-Tes Kislev: after 53 days, the Alter Rebbe is cleared and freed', place='פטרבורג', date='1798-11-27', heb='י"ט כסלו תקנ"ט'),
-        dict(text='On his way out he is brought by mistake to the home of Reb Nota Notkin, a leading Misnaged and one of the informers, who berates him and demands he give up the new nusach',
+        dict(text='Freed, he is brought by mistake to the home of Reb Nota Notkin, a leading Misnaged and one of the informers, who keeps him there and berates him',
              place='פטרבורג', date='1798-11-27', heb='י"ט כסלו תקנ"ט'),
         dict(text='Chof Kislev: the chassidim find him there and bring him out. Those three hours, the Alter Rebbe tells them, were harder than all his days in prison',
              place='פטרבורג', date='1798-11-28', heb='כ\' כסלו תקנ"ט')]),
     'vey-e4373': dict(en='After his second arrest, the Alter Rebbe settles in Liadi', steps=[
         dict(text='The Alter Rebbe is arrested a second time, on graver charges, and taken to Petersburg', place='ליאזנא', to='פטרבורג',
              date='1800-10-13', heb='כ"ד תשרי תקס"א'),
-        dict(text='Freed, he is ordered to stay in Petersburg, far from his chassidim', place='פטרבורג', date='1800-12-14', heb='כ"ז כסלו תקס"א'),
-        dict(text="Prince Lubomirski hears how the chassidim suffer without him, and offers to get the authorities to let him live in one of the prince's own towns instead. The Alter Rebbe chooses Liadi",
-             place='פטרבורג', date='1801', heb='תקס"א'),
+        dict(text="Freed, he is made to stay in Petersburg, until Prince Lubomirski gets him permission to settle in Liadi, one of the prince's towns",
+             place='פטרבורג', date='1800-12-14', heb='כ"ז כסלו תקס"א'),
         dict(text='He arrives in Liadi with 5,000 chassidim', place='פטרבורג', to='ליאדי', date='1801-07-24', heb='י"ד מנחם אב תקס"א')]),
     'vey-route-azr1812': dict(en='When Napoleon invades, the Alter Rebbe backs the Czar, and flees Liadi as the French close in', steps=[
         dict(text='Napoleon invades Russia. The Alter Rebbe backs the Czar: if Napoleon wins, he writes, Yidden will gain wealth and standing but their hearts will be cut off from their Father in Heaven; if the Czar wins, they will be poorer but their hearts will cleave to Him',
@@ -389,6 +413,27 @@ VOICE = {
     'new:rebbe-leadership': 'Yud Shevat 5711: the Rebbe accepts the nesius with the maamar Basi Legani',
     'new:rebbe-tefillin': 'Two days before the Six-Day War, the Rebbe launches Mivtza Tefillin',
     'new:rebbe-nachlat': 'Nachalat Har Chabad is founded in Kiryat Malachi for olim from Russia',
+    'new:rebbe-kfar1956': dict(en='Terrorists attack the vocational school in Kfar Chabad', steps=[
+        dict(text='Terrorists open fire during Maariv at the vocational school in Kfar Chabad, killing five talmidim and their teacher', place='כפר חב"ד'),
+        dict(text='The Rebbe tells the village not to leave, but to build and expand it', place='כפר חב"ד')]),
+    'new:rebbe-tanks': dict(en='The first mitzvah tanks', steps=[
+        dict(text="After the Maalot massacre, the Rebbe pushes the mivtzoim week after week, writing that the mivtzoim could already have conquered New York",
+             place='770 איסטרן פארקוויי', date='1974-05', heb='אייר–סיון תשל"ד'),
+        dict(text='Bochurim from 770 rent trucks and take them out to the streets for mivtzoim. The Rebbe calls them tanks against assimilation',
+             place='770 איסטרן פארקוויי')]),
+    'new:rebbe-heart': dict(en='The heart attack on Shemini Atzeres, and Rosh Chodesh Kislev', steps=[
+        dict(text='During hakafos on Shemini Atzeres, the Rebbe suffers a severe heart attack. He finishes the hakafos, and refuses to go to the hospital',
+             place='770 איסטרן פארקוויי', date='1977-10-03', heb='ליל שמיני עצרת תשל"ח'),
+        dict(text='Rosh Chodesh Kislev: for the first time since the heart attack, the Rebbe leaves 770 and goes home. Chassidim dance in 770 through the night',
+             place='770 איסטרן פארקוויי', to='ביתו ברחוב פרזידנט', date='1977-11-11', heb='א\' כסלו תשל"ח')]),
+    'new:rebbe-seforim': dict(en='Hei Teves: Didan Notzach', steps=[
+        dict(text="Seforim begin disappearing from the Frierdiker Rebbe's library in 770. His grandson has been taking them to sell, and Agudas Chassidei Chabad takes him to court",
+             place='770 איסטרן פארקוויי', date='1985', heb='חורף תשמ"ה'),
+        dict(text="Hei Teves: the court rules the library belongs to Agudas Chassidei Chabad. Chassidim dance in 770 for seven days",
+             place='770 איסטרן פארקוויי', date='1987-01-06', heb='ה\' טבת תשמ"ז')]),
+    'new:rebbe-dollars': 'The Rebbe begins giving out dollars every Sunday, standing for hours as thousands pass by for a bracha',
+    'new:rebbe-crown-heights': 'After a car in the Rebbe\'s motorcade kills a black child, Crown Heights is hit by three days of riots, and Yankel Rosenbaum is murdered',
+    'new:rebbe-stroke': 'Chof-Zayin Adar: the Rebbe suffers a stroke at the Ohel',
     'new:rebbe-rebbetzin': 'Chof-Beis Shevat: histalkus of Rebbetzin Chaya Mushka',
     'new:rebbe-gimmel-tammuz': 'Gimmel Tammuz',
 }
