@@ -35,3 +35,14 @@ New York 1929, Washington and Chicago 1930.
 - Relief is calmer when zoomed in (exaggeration 4 x k^-0.35). Elevation tile level is picked per frame (z7-z10).
 - `terrain.py` samples the Natural Earth II colour per frame; `labels.py` places country and region names by lon/lat.
 Order: design.py -> terrain.py -> fix_lakes.py, fix_rivers.py, merge_borders.py, pale.py, labels.py -> base.py -> node shoot6.js NAMES.
+
+## Design 7 (Dec 11): the 1915 front done properly, occupation zones, a clear Pale outline
+- The front is no longer the rough video trace. `work/history/front_1915_autumn.json` holds the line of late Oct 1915 to June 1916,
+  built from the rivers it ran along (Dvina from Riga to Jakobstadt, Styr) and waypoints through the known positions, with the
+  sources and town checks written in the file. `front.py` builds the line and splits the pre-war borders by it.
+- 1915 frame uses the pre-war borders (Cliopatria 1908; its 1915 slice still shows Galicia as Russian). Russian land behind the
+  line is "Held by Germany" (Ober Ost and the Warsaw zone) or "Held by Austria-Hungary" (Lublin zone: Lublin, Radom, Kielce
+  provinces; Volhynia simplified to Austrian), in the occupier's colour, lighter and finely hatched. Russia still held a strip of
+  Austrian Galicia (Tarnopol), shown the same way in Russia's colour. The front is the strongest line on the map.
+- Germany and Austria-Hungary are named in their own countries; the zones get small italic "held by ..." names.
+- Pale of Settlement: a clear warm outline (2 px) with a faint band inside, no fill; italic name.

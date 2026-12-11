@@ -1,7 +1,9 @@
 # The Pale of Settlement (Tchum HaMoshav) for a frame's year, 1791-1917: the 15 provinces in their 1897 borders
 # (Heidelberg 1897 census GIS, CC BY 4.0) cut to what Russia actually held that year (Cliopatria).
 # Also the area held by Germany and Austria-Hungary on the frame's day in 1915 (our trace of the war video).
-import json, sys, re, datetime, numpy as np, shapefile
+import json, sys, os, re, datetime, numpy as np, shapefile
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import front
+DEF_VALID = front.DEF['valid']
 from pyproj import Transformer
 from shapely.geometry import shape, Polygon, box
 from shapely.ops import unary_union
@@ -39,17 +41,22 @@ for n in sys.argv[1:]:
         ru = unary_union([Polygon(rr[0], rr[1:]).buffer(0) for f in FILM['sets'][s['set']]['f'] if f['n'] == 'Russian Empire' for rr in f['r']])
         pale = unary_union([g for nm, g in PROV.items() if FROM.get(nm, 1791) <= year]).intersection(ru.buffer(0.02))
         F['pale'] = polys(pale.simplify(0.01))
-    F['occupied'] = []
-    if d and m and year == 1915:
-        day = datetime.date(year, MON[m], int(d)).isoformat()
-        if day in FRONT:
-            occ = FRONT[day]; F['occupied'] = polys(occ)
-            # the front: the edge of the held area where it runs through Russia, off the coast
-            ru = unary_union([Polygon(rr[0], rr[1:]).buffer(0) for f in FILM['sets'][s['set']]['f'] if f['n'] == 'Russian Empire' for rr in f['r']])
-            fr = occ.boundary.intersection(ru.buffer(0.05)).difference(COAST.buffer(0.12)).intersection(VB)
-            F['front'] = []
-            for l in getattr(fr, 'geoms', [fr]):
+    F['occupied'] = []; F['front'] = []; F['zone_lines'] = []
+    if d and m and DEF_VALID[0] <= datetime.date(year, MON[m], int(d)).isoformat() <= DEF_VALID[1]:
+        ru = unary_union([Polygon(rr[0], rr[1:]).buffer(0) for f in FILM['sets'][s['set']]['f'] if f['n'] == 'Russian Empire' for rr in f['r']])
+        ah = unary_union([Polygon(rr[0], rr[1:]).buffer(0) for f in FILM['sets'][s['set']]['f'] if f['n'] == 'Austria-Hungary' for rr in f['r']])
+        L, at, de, rest, rh, ah_rest = front.zones(ru, ah)
+        F['fills'] = [f for f in F['fills'] if f['n'] not in ('Russian Empire', 'Austria-Hungary')] + [{'n': 'Russian Empire', 'p': polys(rest)}, {'n': 'Austria-Hungary', 'p': polys(ah_rest)},
+                     {'n': 'Held by Germany', 'p': polys(de)}, {'n': 'Held by Austria-Hungary', 'p': polys(at)}, {'n': 'Held by Russia', 'p': polys(rh)}]
+        def lines_px(g):
+            out = []
+            g = g.intersection(VB)
+            for l in getattr(g, 'geoms', [g]):
                 if l.geom_type != 'LineString' or len(l.coords) < 2: continue
-                c = np.asarray(l.coords); x, yy = T.transform(c[:, 0], c[:, 1]); F['front'].append([[round(W / 2 + (a - xc) * k, 1), round(H / 2 - (b - yc) * k, 1)] for a, b in zip(x, yy)])
+                c = np.asarray(l.coords); x, yy = T.transform(c[:, 0], c[:, 1]); out.append([[round(W / 2 + (a - xc) * k, 1), round(H / 2 - (b - yc) * k, 1)] for a, b in zip(x, yy)])
+            return out
+        F['front'] = lines_px(L)
+        F['zone_lines'] = lines_px(at.boundary.intersection(de.buffer(0.02)))
+        print('  held: Germany %.1f, Austria %.1f, Russia-in-Galicia %.2f sq deg; line simple %s' % (de.area, at.area, rh.area, L.is_simple))
     json.dump(F, open(f'out/{n}.json', 'w'), separators=(',', ':'), ensure_ascii=False)
     print(n, year, 'pale', len(F['pale']), 'occupied', len(F['occupied']))
