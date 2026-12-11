@@ -25,7 +25,7 @@
     "source": "veyadata.org: events e4343, e4344",
     "record": "vey-e4343",
     "detail": null,
-    "caption": "Shneur Zalman is born in Liozna to Reb Baruch and Rebbetzin Rivkah; in Mezhibuzh, the Baal Shem Tov tells his talmidim a neshama chadasha has entered the world"
+    "caption": "Shneur Zalman is born in Liozna to Reb Baruch and Rebbetzin Rivkah; in Mezhibuzh, the Baal Shem Tov tells his talmidim that a neshama chadasha has entered the world"
    },
    "died": {
     "date": "1812-12-27",
@@ -243,7 +243,6 @@
     "vey-e4365",
     "cap-azr-maggid",
     "vey-e4368",
-    "vey-e3927",
     "vey-e3929",
     "vey-e3934",
     "vey-e4369",
@@ -265,6 +264,7 @@
     "vey-e4713",
     "vey-e3928",
     "vey-e4367",
+    "vey-e3927",
     "vey-e3914",
     "vey-e4559",
     "vey-e3915",
@@ -295,7 +295,7 @@
     "stays": 10,
     "sightings": 16,
     "events": 331,
-    "shown": 29
+    "shown": 30
    }
   },
   {
@@ -1335,7 +1335,6 @@
     "vey-e4570",
     "cpd-tt-wedding",
     "cpd-tt-leadership",
-    "cpd-tt-shchedrin",
     "cpd-tt-petersburg-1843",
     "vey-e4446"
    ],
@@ -1349,13 +1348,14 @@
     "vey-e4211",
     "vey-e4213",
     "vey-e4214",
-    "cpd-tt-journey-1838"
+    "cpd-tt-journey-1838",
+    "cpd-tt-shchedrin"
    ],
    "counts": {
     "stays": 0,
     "sightings": 0,
     "events": 58,
-    "shown": 8
+    "shown": 9
    }
   },
   {
@@ -13836,8 +13836,6 @@
     "cap-rebbe-matusof",
     "cap-rebbe-leadership",
     "cap-rebbe-tzach",
-    "cap-shlichus-garelik",
-    "cap-shlichus-cunin",
     "cap-rebbe-tefillin",
     "cap-rebbe-chanukah",
     "cap-rebbe-nachlat",
@@ -13848,7 +13846,6 @@
     "cap-rebbe-white-house",
     "cap-rebbe-parades",
     "cap-rebbe-tzivos",
-    "cap-rebbe-sefer-torah",
     "cap-rebbe-seforim-start",
     "cap-rebbe-dollars",
     "cap-rebbe-seforim",
@@ -13857,7 +13854,10 @@
     "cap-rebbe-28nissan",
     "cap-rebbe-stroke",
     "cap-rebbe-stroke2",
-    "cap-rebbe-gimmel-tammuz"
+    "cap-rebbe-gimmel-tammuz",
+    "cap-after-lazar",
+    "cap-after-50states",
+    "cap-after-today"
    ],
    "routes": [
     "vey-route-wedding",
@@ -13918,7 +13918,7 @@
    "rebbe": "per025",
    "date": "1745-09-15",
    "heb": "י\"ח אלול תק\"ה",
-   "caption": "Shneur Zalman is born in Liozna to Reb Baruch and Rebbetzin Rivkah; in Mezhibuzh, the Baal Shem Tov tells his talmidim a neshama chadasha has entered the world",
+   "caption": "Shneur Zalman is born in Liozna to Reb Baruch and Rebbetzin Rivkah; in Mezhibuzh, the Baal Shem Tov tells his talmidim that a neshama chadasha has entered the world",
    "label": null,
    "steps": []
   },
@@ -13968,7 +13968,7 @@
    "rebbe": "per025",
    "date": "1770",
    "heb": "תק\"ל",
-   "caption": "The Maggid gives the Alter Rebbe the task of writing a new Shulchan Aruch, then stands, places his hands on his head and blesses him with Birchas Kohanim",
+   "caption": "The Maggid gives the Alter Rebbe the task of writing a new Shulchan Aruch",
    "label": null,
    "steps": []
   },
@@ -14025,16 +14025,6 @@
   },
   {
    "order": 11,
-   "id": "vey-e3927",
-   "rebbe": "per025",
-   "date": "1776",
-   "heb": "תקל\"ו",
-   "caption": "The Alter Rebbe opens chadarim in Liozna for outstanding avreichim",
-   "label": null,
-   "steps": []
-  },
-  {
-   "order": 12,
    "id": "vey-e3929",
    "rebbe": "per025",
    "date": "1776-11-30",
@@ -14044,7 +14034,7 @@
    "steps": []
   },
   {
-   "order": 13,
+   "order": 12,
    "id": "vey-e3934",
    "rebbe": "per025",
    "date": "1777-05",
@@ -14070,7 +14060,7 @@
    ]
   },
   {
-   "order": 14,
+   "order": 13,
    "id": "vey-e4369",
    "rebbe": "per025",
    "date": "1783-08-12",
@@ -14080,7 +14070,7 @@
    "steps": []
   },
   {
-   "order": 15,
+   "order": 14,
    "id": "cap-azr-rebbe",
    "rebbe": "per025",
    "date": "1788",
@@ -14090,7 +14080,7 @@
    "steps": []
   },
   {
-   "order": 16,
+   "order": 15,
    "id": "vey-e4570",
    "rebbe": "per023",
    "date": "1789-09-20",
@@ -14100,7 +14090,7 @@
    "steps": []
   },
   {
-   "order": 17,
+   "order": 16,
    "id": "vey-e4371",
    "rebbe": "per025",
    "date": "1796-12-20",
@@ -14110,7 +14100,7 @@
    "steps": []
   },
   {
-   "order": 18,
+   "order": 17,
    "id": "vey-e4666",
    "rebbe": "per025",
    "date": "1798-10-04",
@@ -14119,7 +14109,7 @@
    "label": "Informed on by the Misnagdim, the Alter Rebbe is arrested and taken to Petersburg",
    "steps": [
     {
-     "text": "After the Vilna Gaon's passing, the Misnagdim inform on the Alter Rebbe to the Czarist authorities, accusing him of treason: they claim the tzedakah he sends to the chassidim in Eretz Yisroel goes to the Ottoman Empire, Russia's enemy",
+     "text": "The Misnagdim inform on the Alter Rebbe to the Czarist authorities, accusing him of treason: they claim the tzedakah he sends to the chassidim in Eretz Yisroel is funding the Ottoman Empire, Russia's enemy",
      "date": "1798-05-19",
      "heb": "ד' סיון תקנ\"ח"
     },
@@ -14131,7 +14121,7 @@
    ]
   },
   {
-   "order": 19,
+   "order": 18,
    "id": "vey-e3847",
    "rebbe": "per025",
    "date": "1798-11-27",
@@ -14162,7 +14152,7 @@
    ]
   },
   {
-   "order": 20,
+   "order": 19,
    "id": "vey-e4373",
    "rebbe": "per025",
    "date": "1801-07-24",
@@ -14181,29 +14171,29 @@
      "heb": "כ\"ז כסלו תקס\"א"
     },
     {
-     "text": "A chassid tells Prince Lubomirski, a powerful Polish nobleman, about the Alter Rebbe and how the chassidim are suffering, and the prince comes to meet him. He offers to get the government's permission for the Alter Rebbe to live in one of the towns he owns instead, and the Alter Rebbe chooses Liadi",
+     "text": "A chassid tells Prince Lubomirski, a powerful Polish nobleman, how much the chassidim are suffering. The prince meets the Alter Rebbe, and offers to get him permission to live in one of the prince's own towns. The Alter Rebbe chooses Liadi",
      "date": "1801",
      "heb": "תקס\"א"
     },
     {
-     "text": "The prince has houses built in Liadi for the Alter Rebbe and his chassidim, and on Erev Shabbos Nachamu the Alter Rebbe arrives there with 5,000 chassidim",
+     "text": "The prince has houses built in Liadi for the Alter Rebbe and his chassidim, and the Alter Rebbe arrives there with 5,000 chassidim",
      "date": "1801-07-24",
      "heb": "י\"ד מנחם אב תקס\"א"
     }
    ]
   },
   {
-   "order": 21,
+   "order": 20,
    "id": "cpd-tt-wedding",
    "rebbe": "per023",
    "date": "1803-11-20",
    "heb": "ה' כסלו תקס\"ד",
-   "caption": "At 14, the Tzemach Tzedek marries Rebbetzin Chaya Mushka, the Mitteler Rebbe's daughter, in Liadi",
+   "caption": "The Tzemach Tzedek marries Rebbetzin Chaya Mushka, the Mitteler Rebbe's daughter, in Liadi",
    "label": null,
    "steps": []
   },
   {
-   "order": 22,
+   "order": 21,
    "id": "vey-route-azr1812",
    "rebbe": "per025",
    "date": "1812-08-07",
@@ -14212,7 +14202,7 @@
    "label": "When Napoleon invades, the Alter Rebbe backs the Czar, and flees Liadi as the French close in",
    "steps": [
     {
-     "text": "Napoleon invades Russia. The Alter Rebbe backs the Czar: if Napoleon wins, he writes, Yidden will gain wealth and standing but their hearts will be cut off from their Father in Heaven; if the Czar wins, they will be poorer but their hearts will cleave to Him",
+     "text": "Napoleon invades Russia. The Alter Rebbe backs the Czar: a French victory, he writes, would make Yidden richer but cut their hearts off from Hashem",
      "date": "1812-06-24",
      "heb": "י\"ד תמוז תקע\"ב"
     },
@@ -14224,7 +14214,7 @@
    ]
   },
   {
-   "order": 23,
+   "order": 22,
    "id": "vey-e4205",
    "rebbe": "per025",
    "date": "1812-12-27",
@@ -14234,7 +14224,7 @@
    "steps": []
   },
   {
-   "order": 24,
+   "order": 23,
    "id": "cap-mit-nesius",
    "rebbe": "per024",
    "date": "1813",
@@ -14244,7 +14234,7 @@
    "steps": []
   },
   {
-   "order": 25,
+   "order": 24,
    "id": "cap-mit-lubavitch",
    "rebbe": "per024",
    "date": "1813-09-13",
@@ -14265,7 +14255,7 @@
    ]
   },
   {
-   "order": 26,
+   "order": 25,
    "id": "vey-e4930",
    "rebbe": "per024",
    "date": "1821",
@@ -14275,7 +14265,7 @@
    "steps": []
   },
   {
-   "order": 27,
+   "order": 26,
    "id": "vey-e4963",
    "rebbe": "per024",
    "date": "1825-10-10",
@@ -14296,7 +14286,7 @@
    ]
   },
   {
-   "order": 28,
+   "order": 27,
    "id": "vey-e4972",
    "rebbe": "per024",
    "date": "1825-11-20",
@@ -14306,7 +14296,7 @@
    "steps": []
   },
   {
-   "order": 29,
+   "order": 28,
    "id": "vey-e3900",
    "rebbe": "per024",
    "date": "1827-11-28",
@@ -14316,7 +14306,7 @@
    "steps": []
   },
   {
-   "order": 30,
+   "order": 29,
    "id": "cpd-tt-leadership",
    "rebbe": "per023",
    "date": "1829-06-04",
@@ -14326,7 +14316,7 @@
    "steps": []
   },
   {
-   "order": 31,
+   "order": 30,
    "id": "cap-mhs-birth",
    "rebbe": "per022",
    "date": "1834-05-11",
@@ -14336,17 +14326,7 @@
    "steps": []
   },
   {
-   "order": 32,
-   "id": "cpd-tt-shchedrin",
-   "rebbe": "per023",
-   "date": "1842",
-   "heb": "תר\"ב",
-   "caption": "The Tzemach Tzedek founds Shchedrin, a farming colony for 300 Chabad families",
-   "label": null,
-   "steps": []
-  },
-  {
-   "order": 33,
+   "order": 31,
    "id": "cpd-tt-petersburg-1843",
    "rebbe": "per023",
    "date": "1843-06",
@@ -14377,7 +14357,7 @@
    ]
   },
   {
-   "order": 34,
+   "order": 32,
    "id": "vey-e4445",
    "rebbe": "per011",
    "date": "1860-11-05",
@@ -14387,7 +14367,7 @@
    "steps": []
   },
   {
-   "order": 35,
+   "order": 33,
    "id": "vey-e4446",
    "rebbe": "per023",
    "date": "1866-03-29",
@@ -14397,7 +14377,7 @@
    "steps": []
   },
   {
-   "order": 36,
+   "order": 34,
    "id": "cpd-mhs-leadership",
    "rebbe": "per022",
    "date": "1866",
@@ -14407,7 +14387,7 @@
    "steps": []
   },
   {
-   "order": 37,
+   "order": 35,
    "id": "cap-rashab-wedding",
    "rebbe": "per011",
    "date": "1875-09-11",
@@ -14417,7 +14397,7 @@
    "steps": []
   },
   {
-   "order": 38,
+   "order": 36,
    "id": "cap-rayatz-birth",
    "rebbe": "per001",
    "date": "1880-06-21",
@@ -14427,7 +14407,7 @@
    "steps": []
   },
   {
-   "order": 39,
+   "order": 37,
    "id": "vey-e3145",
    "rebbe": "per022",
    "date": "1882-09-26",
@@ -14437,7 +14417,7 @@
    "steps": []
   },
   {
-   "order": 40,
+   "order": 38,
    "id": "vey-e3189",
    "rebbe": "per011",
    "date": "1893-09-11",
@@ -14447,7 +14427,7 @@
    "steps": []
   },
   {
-   "order": 41,
+   "order": 39,
    "id": "vey-e1438",
    "rebbe": "per001",
    "date": "1897-09-10",
@@ -14457,7 +14437,7 @@
    "steps": []
   },
   {
-   "order": 42,
+   "order": 40,
    "id": "vey-e1481",
    "rebbe": "per011",
    "date": "1897-09-12",
@@ -14478,7 +14458,7 @@
    ]
   },
   {
-   "order": 43,
+   "order": 41,
    "id": "vey-e3077",
    "rebbe": "per007",
    "date": "1902-04-18",
@@ -14488,7 +14468,7 @@
    "steps": []
   },
   {
-   "order": 44,
+   "order": 42,
    "id": "cap-rebbe-yekaterinoslav",
    "rebbe": "per007",
    "date": "1909",
@@ -14498,7 +14478,7 @@
    "steps": []
   },
   {
-   "order": 45,
+   "order": 43,
    "id": "vey-route-move1915",
    "rebbe": "per011",
    "date": "1915-10-24",
@@ -14508,7 +14488,7 @@
    "steps": []
   },
   {
-   "order": 46,
+   "order": 44,
    "id": "cap-rashab-passing",
    "rebbe": "per011",
    "date": "1920-03-21",
@@ -14518,7 +14498,7 @@
    "steps": []
   },
   {
-   "order": 47,
+   "order": 45,
    "id": "cap-ryz-nesius",
    "rebbe": "per001",
    "date": "1920-03-27",
@@ -14528,7 +14508,7 @@
    "steps": []
   },
   {
-   "order": 48,
+   "order": 46,
    "id": "vey-e032",
    "rebbe": "per001",
    "date": "1924-06",
@@ -14538,7 +14518,7 @@
    "steps": []
   },
   {
-   "order": 49,
+   "order": 47,
    "id": "vey-e037",
    "rebbe": "per001",
    "date": "1927-06-15",
@@ -14547,7 +14527,7 @@
    "label": "Tes-Vov Sivan: the Frierdiker Rebbe is arrested and sentenced to death",
    "steps": [
     {
-     "text": "Tes-Vov Sivan: the GPU arrests the Frierdiker Rebbe in Leningrad. For years he has been sending chassidim across Russia to open chadarim, yeshivos and mikvaos, in the face of the Soviets",
+     "text": "For years the Frierdiker Rebbe has been sending chassidim all over the Soviet Union to keep chadarim, yeshivos and mikvaos going, at the risk of their lives. On Tes-Vov Sivan, the GPU arrests him in Leningrad",
      "date": "1927-06-15",
      "heb": "ט\"ו סיון תרפ\"ז"
     },
@@ -14564,7 +14544,7 @@
    ]
   },
   {
-   "order": 50,
+   "order": 48,
    "id": "vey-e039",
    "rebbe": "per001",
    "date": "1927-07-13",
@@ -14573,7 +14553,7 @@
    "label": "Yud-Beis and Yud-Gimmel Tammuz: the geulah of the Frierdiker Rebbe",
    "steps": [
     {
-     "text": "Gimmel Tammuz: the sentence is changed again, to three years in Kostroma, and he leaves Spalerka. At the station he tells the chassidim: only our bodies were handed over to galus, not our neshamos",
+     "text": "Gimmel Tammuz: the sentence is changed again, to three years of exile in Kostroma, and he leaves Spalerka",
      "date": "1927-07-03",
      "heb": "ג' תמוז תרפ\"ז"
     },
@@ -14590,7 +14570,7 @@
    ]
   },
   {
-   "order": 51,
+   "order": 49,
    "id": "vey-e052",
    "rebbe": "per001",
    "date": "1927-10-20",
@@ -14600,7 +14580,7 @@
    "steps": []
   },
   {
-   "order": 52,
+   "order": 50,
    "id": "vey-e091",
    "rebbe": "per007",
    "date": "1928-11-27",
@@ -14610,7 +14590,7 @@
    "steps": []
   },
   {
-   "order": 53,
+   "order": 51,
    "id": "cap-rebbe-berlin",
    "rebbe": "per007",
    "date": "1929-01-21",
@@ -14620,7 +14600,7 @@
    "steps": []
   },
   {
-   "order": 54,
+   "order": 52,
    "id": "vey-route-eretz",
    "rebbe": "per001",
    "date": "1929-07-30",
@@ -14651,7 +14631,7 @@
    ]
   },
   {
-   "order": 55,
+   "order": 53,
    "id": "vey-route-usa1929",
    "rebbe": "per001",
    "date": "1929-09-11",
@@ -14665,9 +14645,14 @@
      "heb": "י\"ב אלול תרפ\"ט"
     },
     {
-     "text": "Over the next ten months he visits the Jewish communities of America",
+     "text": "He travels to Jewish communities across America",
      "date": "1929-12-15",
      "heb": "י\"ג כסלו תר\"צ"
+    },
+    {
+     "text": "Yud-Aleph Shevat: thousands come out to greet him at the station in Chicago, where he stays until after Pesach",
+     "date": "1930-02-09",
+     "heb": "י\"א שבט תר\"צ"
     },
     {
      "text": "Yud-Daled Tammuz: President Hoover receives him at the White House",
@@ -14682,7 +14667,7 @@
    ]
   },
   {
-   "order": 56,
+   "order": 54,
    "id": "cap-rebbe-paris",
    "rebbe": "per007",
    "date": "1933-03-09",
@@ -14692,7 +14677,7 @@
    "steps": []
   },
   {
-   "order": 57,
+   "order": 55,
    "id": "cap-rayatz-poland",
    "rebbe": "per001",
    "date": "1933-07-05",
@@ -14706,7 +14691,7 @@
      "heb": "י\"א תמוז תרצ\"ג"
     },
     {
-     "text": "Rosh Chodesh Elul: he settles in Warsaw, and his family follows from Riga",
+     "text": "Rosh Chodesh Elul: he settles in Warsaw. Three weeks later his family joins him from Riga",
      "date": "1933-08-22",
      "heb": "ל' מנחם אב תרצ\"ג"
     },
@@ -14718,7 +14703,7 @@
    ]
   },
   {
-   "order": 58,
+   "order": 56,
    "id": "vey-route-rescue",
    "rebbe": "per001",
    "date": "1939-09-01",
@@ -14749,7 +14734,7 @@
    ]
   },
   {
-   "order": 59,
+   "order": 57,
    "id": "vey-e271",
    "rebbe": "per001",
    "date": "1940-03-19",
@@ -14759,7 +14744,7 @@
    "steps": []
   },
   {
-   "order": 60,
+   "order": 58,
    "id": "cap-rebbe-flight-1940",
    "rebbe": "per007",
    "date": "1940-06-11",
@@ -14780,7 +14765,7 @@
    ]
   },
   {
-   "order": 61,
+   "order": 59,
    "id": "cap-rayatz-770",
    "rebbe": "per001",
    "date": "1940-09-22",
@@ -14790,7 +14775,7 @@
    "steps": []
   },
   {
-   "order": 62,
+   "order": 60,
    "id": "cap-rebbe-nyc",
    "rebbe": "per007",
    "date": "1941-06-23",
@@ -14804,7 +14789,7 @@
      "heb": "כ' ניסן תש\"א"
     },
     {
-     "text": "In Sivan they cross Spain to Lisbon",
+     "text": "In Sivan they cross Spain to Lisbon, Portugal",
      "date": "1941-06",
      "heb": "סיון תש\"א"
     },
@@ -14821,7 +14806,7 @@
    ]
   },
   {
-   "order": 63,
+   "order": 61,
    "id": "cap-rayatz-merkos",
    "rebbe": "per001",
    "date": "1941-07-15",
@@ -14831,7 +14816,7 @@
    "steps": []
   },
   {
-   "order": 64,
+   "order": 62,
    "id": "cap-rayatz-kfar-chabad",
    "rebbe": "per001",
    "date": "1949-05-20",
@@ -14841,7 +14826,7 @@
    "steps": []
   },
   {
-   "order": 65,
+   "order": 63,
    "id": "cap-rayatz-passing",
    "rebbe": "per001",
    "date": "1950-01-28",
@@ -14851,28 +14836,28 @@
    "steps": []
   },
   {
-   "order": 66,
+   "order": 64,
    "id": "cap-rebbe-morocco",
    "rebbe": "per007",
    "date": "1950-02-07",
    "heb": "כ' שבט תש\"י",
    "caption": null,
-   "label": "The first shliach to Morocco",
+   "label": "The Rebbe's first shliach",
    "steps": [
     {
-     "text": "Chof Shevat, ten days after Yud Shevat: the Rebbe writes to Reb Michoel Lipsker in Paris that the Frierdiker Rebbe wanted him in Morocco",
+     "text": "Chof Shevat, ten days after Yud Shevat: the Rebbe sends his first shliach, Reb Michoel Lipsker, from Paris to Morocco, as the Frierdiker Rebbe had wanted",
      "date": "1950-02-07",
      "heb": "כ' שבט תש\"י"
     },
     {
-     "text": "Iyar 5710: Reb Michoel Lipsker arrives in Meknes, the first shliach to Morocco, and opens a yeshiva there",
+     "text": "Iyar 5710: Reb Michoel Lipsker arrives in Meknes, and opens a yeshiva there",
      "date": "1950-05",
      "heb": "אייר תש\"י"
     }
    ]
   },
   {
-   "order": 67,
+   "order": 65,
    "id": "cap-rebbe-leadership",
    "rebbe": "per007",
    "date": "1951-01-17",
@@ -14882,17 +14867,17 @@
    "steps": []
   },
   {
-   "order": 68,
+   "order": 66,
    "id": "cap-rebbe-matusof",
    "rebbe": "per007",
    "date": "1951-01",
    "heb": "שבט תשי\"א",
-   "caption": "Reb Shlomo Matusof, the first shliach the Rebbe sends on his own, leaves Marseille for Casablanca. He goes on to build Oholei Yosef Yitzchak in over seventy towns across Morocco",
+   "caption": "Reb Shlomo Matusof, the first shliach the Rebbe chooses himself, goes from Marseille to Casablanca. There he builds Oholei Yosef Yitzchak, a network of Chabad schools in over seventy towns across Morocco",
    "label": null,
    "steps": []
   },
   {
-   "order": 69,
+   "order": 67,
    "id": "cap-rebbe-tzach",
    "rebbe": "per007",
    "date": "1952",
@@ -14902,33 +14887,7 @@
    "steps": []
   },
   {
-   "order": 70,
-   "id": "cap-shlichus-garelik",
-   "rebbe": "per007",
-   "date": "1958-11-23",
-   "heb": "י\"א כסלו תשי\"ט",
-   "caption": null,
-   "label": "Gershon Mendel Garelik goes to Milan",
-   "steps": [
-    {
-     "text": "Yud-Aleph Kislev 5719: the Rebbe sends Gershon Mendel Garelik to Milan, his first shliach to Italy, and comes out himself to see him off",
-     "date": "1958-11-23",
-     "heb": "י\"א כסלו תשי\"ט"
-    }
-   ]
-  },
-  {
-   "order": 71,
-   "id": "cap-shlichus-cunin",
-   "rebbe": "per007",
-   "date": "1965",
-   "heb": "תשכ\"ה",
-   "caption": "The Rebbe sends Shlomo Cunin to California as his shliach",
-   "label": null,
-   "steps": []
-  },
-  {
-   "order": 72,
+   "order": 68,
    "id": "cap-rebbe-tefillin",
    "rebbe": "per007",
    "date": "1967-06-03",
@@ -14938,27 +14897,27 @@
    "steps": []
   },
   {
-   "order": 73,
+   "order": 69,
    "id": "cap-rebbe-chanukah",
    "rebbe": "per007",
    "date": "1967-12-27",
    "heb": "חנוכה תשכ\"ח",
-   "caption": "Chanukah 5728, the first Mivtza Chanukah: chassidim light Chanukah candles with the soldiers wounded in the Six-Day War, at Assaf HaRofeh",
+   "caption": "Chanukah 5728: the Rebbe launches Mivtza Chanukah. That first year, chassidim light the menorah with soldiers wounded in the Six-Day War, at Assaf HaRofeh hospital",
    "label": null,
    "steps": []
   },
   {
-   "order": 74,
+   "order": 70,
    "id": "cap-shlichus-ucla",
    "rebbe": "per007",
    "date": "1969-03",
    "heb": "אדר–ניסן תשכ\"ט",
-   "caption": "Shlomo Cunin opens the first Chabad House, by UCLA. When he gives the Rebbe the key, the Rebbe says it is to be the model for the whole world",
+   "caption": "Near UCLA in Los Angeles, Shlomo Cunin, the Rebbe's shliach to California, opens the world's first Chabad House. The Rebbe says it should be the model for the whole world",
    "label": null,
    "steps": []
   },
   {
-   "order": 75,
+   "order": 71,
    "id": "cap-rebbe-nachlat",
    "rebbe": "per007",
    "date": "1969",
@@ -14968,17 +14927,17 @@
    "steps": []
   },
   {
-   "order": 76,
+   "order": 72,
    "id": "cap-rebbe-tanks",
    "rebbe": "per007",
    "date": "1974-06",
    "heb": "סיון תשל\"ד",
-   "caption": "Sivan 5734, after the Maalot massacre: the Rebbe launches the mivtzoim. Within two years there are ten",
+   "caption": "Sivan 5734, after the terror attack in Maalot: alongside Mivtza Tefillin, the Rebbe launches Mivtza Mezuzah, Mivtza Torah, Mivtza Bayis Malei Seforim and Mivtza Tzedakah",
    "label": null,
    "steps": []
   },
   {
-   "order": 77,
+   "order": 73,
    "id": "cap-shlichus-eretz5736",
    "rebbe": "per007",
    "date": "1976-01-13",
@@ -14987,19 +14946,19 @@
    "label": "The shluchim to Eretz Yisroel of 5736",
    "steps": [
     {
-     "text": "Yud-Aleph Shevat 5736: the Rebbe sends 22 shluchim to Eretz Yisroel",
+     "text": "Yud-Aleph Shevat 5736: the Rebbe sends 22 young shluchim to Eretz Yisroel, eleven to Yerushalayim and eleven to Tzfas",
      "date": "1976-01-13",
      "heb": "י\"א שבט תשל\"ו"
     },
     {
-     "text": "Eleven settle in Yerushalayim, and eleven in Tzfas",
+     "text": "Over the next years, they and the shluchim sent after them spread across the whole country, opening yeshivos, schools and Chabad Houses",
      "date": "1976-01-13",
      "heb": "י\"א שבט תשל\"ו"
     }
    ]
   },
   {
-   "order": 78,
+   "order": 74,
    "id": "cap-rebbe-heart",
    "rebbe": "per007",
    "date": "1977-10-03",
@@ -15008,14 +14967,9 @@
    "label": "The heart attack on Shemini Atzeres, and Rosh Chodesh Kislev",
    "steps": [
     {
-     "text": "During hakafos on Shemini Atzeres, the Rebbe suddenly turns pale. He is having a severe heart attack, yet he tells them to go on, and dances the last hakafah himself",
+     "text": "Shemini Atzeres: during hakafos, the Rebbe has a severe heart attack. He refuses to go to the hospital, and for more than a month he is treated in his room in 770",
      "date": "1977-10-03",
      "heb": "ליל שמיני עצרת תשל\"ח"
-    },
-    {
-     "text": "The doctors want him in the hospital, but he refuses. For more than a month he is treated in his room in 770",
-     "date": "1977-10-04",
-     "heb": "שמיני עצרת תשל\"ח"
     },
     {
      "text": "Rosh Chodesh Kislev: the Rebbe goes home for the first time since the heart attack. Chassidim dance in 770 all night",
@@ -15025,7 +14979,7 @@
    ]
   },
   {
-   "order": 79,
+   "order": 75,
    "id": "cap-rebbe-white-house",
    "rebbe": "per007",
    "date": "1979-12-15",
@@ -15035,7 +14989,7 @@
    "steps": []
   },
   {
-   "order": 80,
+   "order": 76,
    "id": "cap-rebbe-parades",
    "rebbe": "per007",
    "date": "1980-05-04",
@@ -15045,17 +14999,7 @@
    "steps": []
   },
   {
-   "order": 81,
-   "id": "cap-rebbe-sefer-torah",
-   "rebbe": "per007",
-   "date": "1981-04-15",
-   "heb": "י\"א ניסן תשמ\"א",
-   "caption": "Yud-Aleph Nissan 5741: the Rebbe calls on every Jewish child to buy a letter in a Sefer Torah written for all the children of Klal Yisroel",
-   "label": null,
-   "steps": []
-  },
-  {
-   "order": 82,
+   "order": 77,
    "id": "cap-rebbe-tzivos",
    "rebbe": "per007",
    "date": "1981",
@@ -15065,7 +15009,7 @@
    "steps": []
   },
   {
-   "order": 83,
+   "order": 78,
    "id": "cap-rebbe-seforim-start",
    "rebbe": "per007",
    "date": "1984",
@@ -15075,7 +15019,7 @@
    "steps": []
   },
   {
-   "order": 84,
+   "order": 79,
    "id": "cap-rebbe-dollars",
    "rebbe": "per007",
    "date": "1986-04-20",
@@ -15085,7 +15029,7 @@
    "steps": []
   },
   {
-   "order": 85,
+   "order": 80,
    "id": "cap-rebbe-seforim",
    "rebbe": "per007",
    "date": "1987-01-06",
@@ -15095,7 +15039,7 @@
    "steps": []
   },
   {
-   "order": 86,
+   "order": 81,
    "id": "cap-shlichus-kinus",
    "rebbe": "per007",
    "date": "1987-11-21",
@@ -15105,7 +15049,7 @@
    "steps": []
   },
   {
-   "order": 87,
+   "order": 82,
    "id": "cap-rebbe-rebbetzin",
    "rebbe": "per007",
    "date": "1988-02-10",
@@ -15115,17 +15059,17 @@
    "steps": []
   },
   {
-   "order": 88,
+   "order": 83,
    "id": "cap-rebbe-28nissan",
    "rebbe": "per007",
    "date": "1991-04-12",
    "heb": "כ\"ח ניסן תנש\"א",
-   "caption": "Chof-Ches Nissan: \"טוט אלץ וואס איר קענט\". The Rebbe gives over to every one of us the shlichus of bringing Moshiach",
+   "caption": "Chof-Ches Nissan: \"Tut altz vos ir kent.\" The Rebbe gives over to every one of us the shlichus of bringing Moshiach",
    "label": null,
    "steps": []
   },
   {
-   "order": 89,
+   "order": 84,
    "id": "cap-rebbe-stroke",
    "rebbe": "per007",
    "date": "1992-03-02",
@@ -15135,22 +15079,52 @@
    "steps": []
   },
   {
-   "order": 90,
+   "order": 85,
    "id": "cap-rebbe-stroke2",
    "rebbe": "per007",
    "date": "1994-03-10",
    "heb": "כ\"ז אדר תשנ\"ד",
-   "caption": "Chof-Zayin Adar 5754, two years later to the day: a second stroke",
+   "caption": "Chof-Zayin Adar 5754: the Rebbe has a second stroke",
    "label": null,
    "steps": []
   },
   {
-   "order": 91,
+   "order": 86,
    "id": "cap-rebbe-gimmel-tammuz",
    "rebbe": "per007",
    "date": "1994-06-12",
    "heb": "ג' תמוז תשנ\"ד",
    "caption": "Gimmel Tammuz: histalkus of the Rebbe",
+   "label": null,
+   "steps": []
+  },
+  {
+   "order": 87,
+   "id": "cap-after-lazar",
+   "rebbe": "per007",
+   "date": "2000",
+   "heb": "תש\"ס",
+   "caption": "5760: Berel Lazar, the Rebbe's shliach to Russia, becomes Chief Rabbi of Russia, the land where the Rebbeim were arrested and exiled",
+   "label": null,
+   "steps": []
+  },
+  {
+   "order": 88,
+   "id": "cap-after-50states",
+   "rebbe": "per007",
+   "date": "2016-11-27",
+   "heb": "כינוס השלוחים תשע\"ז",
+   "caption": "Kinus HaShluchim 5777: shluchim are named to South Dakota, the last of the fifty states to get a Chabad shliach",
+   "label": null,
+   "steps": []
+  },
+  {
+   "order": 89,
+   "id": "cap-after-today",
+   "rebbe": "per007",
+   "date": "2026",
+   "heb": "תשפ\"ז",
+   "caption": "Today, thousands of shluchim serve around the world, most of them sent out after Gimmel Tammuz",
    "label": null,
    "steps": []
   }

@@ -21,6 +21,7 @@ TANYA, KFAR, TEF, TT18, VAAD, ARR1, ARR2, ARR6, CHAD, MINSK, SHCH, ROST, NESI3 =
     'ספר_התניא', 'כפר_חב"ד', 'מבצע_תפילין', 'ישיבת_תומכי_תמימים', 'ועידת_הרבנים_תר"ג', 'מאסר_וגאולת_אדמו"ר_הזקן',
     'מאסר_וגאולת_אדמו"ר_האמצעי', 'מאסר_וגאולת_הרבי_הריי"צ', 'חדרים_(אדמו"ר_הזקן)', 'ויכוח_מינסק', 'שצעדרין',
     'המסע_לרוסטוב_(תרע"ו)', 'קבלת_הנשיאות_של_אדמו"ר_הצמח_צדק'))
+LAZAR, SDAK = (C + urllib.parse.quote(x) for x in ('בערל_לאזאר', 'דקוטה_הדרומית'))
 NIDCHEI, LIPSKER, MATUSOF, GARELIK, CUNIN, BCH, SHLUCHIM, SHLAH, SHLAH56, KINUS, MIVT, NESHEK = (C + urllib.parse.quote(x) for x in (
     'שלוחי_הרבי', 'מיכאל_ליפסקר', 'שלמה_מטוסוב', 'גרשון_מענדל_גרליק', 'שלמה_קונין', 'בית_חב"ד', 'שלוחי_הרבי',
     'השלוחים_לארץ_הקודש', 'קבוצת_השלוחים_לארץ_הקודש_(תשט"ז)', 'כינוס_השלוחים_העולמי', 'עשרת_המבצעים', 'מבצע_נרות_שבת_קודש'))
@@ -75,9 +76,6 @@ S = [
     c('vey-e4368', 'per025', '1774', 'תקל"ד', 'ווילנא', 'With Rabbi Menachem Mendel of Vitebsk, Shneur Zalman goes to Vilna to make peace with the Vilna Gaon',
       'The Gaon shuts the door on them twice and leaves the city until they are gone; the war on the chassidim goes on.', AZR,
       'וסגר הדלת בעדנו פעמיים ... חלף והלך לו ונסע מן העיר ושהה שם עד יום נסיעתנו מן העיר ... ומלחמת המתנגדים נמשכה במלוא עוזה'),
-    c('vey-e3927', 'per025', '1776', 'תקל"ו', 'ליאזנא', "In Liozna he founds the 'chadarim', a yeshiva for gifted young men",
-      'Three classes; to enter the first one had to know all of Shas, Midrash, philosophy and Kabbalah. For twenty years they work through the depths of Chassidus.',
-      CHAD, 'כדי להתקבל לחדר א\' ... דרשו מהמועמד בקיאות בכל הש"ס, במדרשים, בספרי חקירה וקבלה ... ובמשך עשרים שנה עמלו בענינים העמוקים ביותר בתורת החסידות'),
     c('vey-e3929', 'per025', '1776-11-30', 'י"ט כסלו תקל"ז', 'גורודוק',
       "In Horodok the Maggid's disciples make Shneur Zalman leader of the chassidim of Lithuania",
       'The chevraya kadisha of Horodok lays the leadership on him.', VEY + ': event e3929; ' + CHAD,
@@ -161,10 +159,6 @@ S = [
       VAAD, 'ניסו המשכילים בשיתוף פעולה עם הממשלה הרוסית להכריח את הרבנים לחתום ... איסור מוחלט על לימוד חסידות ... הצמח צדק נעצר עשרים ושתיים '
       'פעמים ... שר הפנים נסוג מכל הצעותיו; מורד במלכות חייב מיתה בגוף, לעומת זאת מורד במלכות שמים, חייב בנפש. ואיזו היא מרידה גדולה יותר?!',
       note='the commission met from after Shavuos to Elul 5603'),
-    c('cpd-tt-shchedrin', 'per023', '1842', 'תר"ב', 'שצעדרין', 'The Tzemach Tzedek founds Shchedrin, a farming town of 300 Chabad families',
-      'He bought the land from Prince Shchedrinov in 5599; everyone in the town is a Chabad chassid. The government names him an honored citizen.',
-      SHCH, 'שטח העיירה שצעדרין נקנה על ידי אדמו"ר הצמח צדק בשנת תקצ"ט ... ובשנת תר"ב החלה בפועל ההתיישבות ... כל תושביה היו יהודים חסידי חב"ד',
-      note="the Tzemach Tzedek's main article has תר\"ד (1844); the article on Shchedrin has settlement from תר\"ב"),
     c('vey-e4446', 'per023', '1866-03-29', 'י"ג ניסן תרכ"ו', 'ליובאוויטש', 'The Tzemach Tzedek passes away in Lubavitch',
       'Chabad splits: three of his sons open courts of their own, and his youngest, Shmuel, carries on in Lubavitch.', TT,
       'לאחר הסתלקותו התפצלה חסידות חב"ד, ו-3 מבניו פתחו חצרות שונות ... ממשיך דרכו של הצמח צדק בליובאוויטש היה בנו הצעיר אדמו"ר המהר"ש', role='died'),
@@ -334,19 +328,12 @@ S = [
       title='הדלקת החנוכיה מול הבית הלבן', type='other'),
     c('new:rebbe-parades', 'per007', '1980-05-04', 'ל"ג בעומר תש"מ', '770 איסטרן פארקוויי', '', '', PARADE,
       'ברחבי העולם החלו התהלוכות בהוראת הרבי בשנת תש"מ', title='תהלוכות ל"ג בעומר בכל העולם', type='other'),
-    c('new:rebbe-sefer-torah', 'per007', '1981-04-15', 'י"א ניסן תשמ"א', '770 איסטרן פארקוויי', '', '', STORAH,
-      'בי"א ניסן בשנת תשמ"א ביקש הרבי לאחד את כל ילדי ישראל ... בספר תורה מיוחד שאת אותיותיו יקנו ילדי ישראל', title='ספר התורה של ילדי ישראל', type='founding'),
     c('new:rebbe-tzivos', 'per007', '1981', 'תשמ"א', '770 איסטרן פארקוויי', '', '', TZIVOS,
       'ארגון "צבאות השם" נוסד על ידי הרבי בשנת תשמ"א (1981)', title='ייסוד צבאות השם', type='founding'),
     c('new:rebbe-28nissan', 'per007', '1991-04-12', 'כ"ח ניסן תנש"א', '770 איסטרן פארקוויי', '', '', N28,
       'הדבר היחידי שעוד יכולני לעשות: הנני מוסר זאת לכל אחד מכם, ועשו כל אשר ביכולתכם לפעול ביאת משיח בפועל ממש; '
       'און איך האב מיינס אפגעטאן, ומכאן ולהבא, טוט אלץ וואס איר קענט', title='כ"ח ניסן', type='other'),
     # ---- shlichus
-    c('new:shlichus-garelik', 'per007', '1958-11-23', 'י"א כסלו תשי"ט', '770 איסטרן פארקוויי → מילאנו', '', '', GARELIK,
-      'בשבת שלפני כן, שבת פרשת ויצא י\' כסלו ... "את העצם של הרבי לוקחים כאשר הולכים בשליחותו, ודוקא למקום רחוק" ... ביום ראשון, י"א בכסלו תשי"ט '
-      'יצא בשליחות הרבי לעיר מילאנו ... הרבי עצמו יצא והשתתף בליווי', title='הרב גרשון מענדל גרליק יוצא למילאנו', type='sending'),
-    c('new:shlichus-cunin', 'per007', '1965', 'תשכ"ה', '770 איסטרן פארקוויי → לוס אנג\'לס', '', '', CUNIN,
-      'בשנת תשכ"ה ... נשלח לקליפורניה על ידי הרבי על מנת לכבוש את כל קליפורני\'ה', title='הרב שלמה קונין נשלח לקליפורניה', type='sending'),
     c('new:shlichus-ucla', 'per007', '1969-03', 'אדר–ניסן תשכ"ט', 'לוס אנג\'לס', '', '', CUNIN + '; ' + BCH,
       'ופתח את מרכז חב"ד בלוס אנג\'לס - בית חב"ד הראשון בעולם כשהוא מסר לרבי את המפתח, הרבי קובע שזה יהא דפוס לכל העולם. בית חב"ד זה נרכש '
       'סמוך לקמפוס אוניברסיטת UCLA', title='בית חב"ד הראשון', type='founding',
@@ -359,6 +346,14 @@ S = [
       title='כינוס השלוחים העולמי הראשון', type='other', note='the article gives the year; the kinus is held at Shabbos Mevarchim Kislev'),
     c('new:rebbe-gimmel-tammuz', 'per007', '1994-06-12', 'ג\' תמוז תשנ"ד', 'ניו יורק', 'Gimmel Tammuz', '3 Tammuz 5754.', RBE, 'בג\' בתמוז תשנ"ד',
       title='ג\' תמוז תשנ"ד', type='death', role='died'),
+    c('new:after-lazar', 'per007', '2000', 'תש"ס', 'מוסקבה', '', '', LAZAR,
+      'בשנת תש"ס נבחר על ידי איגוד הקהילות היהודיות של רוסיה לרבה של רוסיה', title='הרב לאזאר נבחר לרבה של רוסיה', type='other'),
+    c('new:after-50states', 'per007', '2016-11-27', 'כינוס השלוחים תשע"ז', 'סו פולס', '', '', SDAK,
+      'בכינוס השלוחים העולמי בשנת תשע"ז הכריז הרב משה יהודה קוטלרסקי על מינוי בני הזוג אלפרוביץ לשליחות קבועה במדינה ... דקוטה הדרומית הייתה המדינה האחרונה מבין חמישים מדינות ארצות הברית שבה נפתחה שליחות חב"ד קבועה',
+      title='שליחות בכל חמישים המדינות', type='sending', note='dated at the Kinus banquet (Sunday after Shabbos Mevarchim Kislev 5777)'),
+    c('new:after-today', 'per007', '2026', 'תשפ"ז', '770 איסטרן פארקוויי', '', '', SHLUCHIM,
+      'כיום פזורים ברחבי תבל כ-5,000 שלוחים (חלקם הגדול של השלוחים כיום התחילו את פעילותם לאחר ג\' תמוז תשנ"ד ...)',
+      title='השלוחים כיום', type='other'),
 ]
 # How the captions read: written for chassidim and bochurim, in the words they use.
 # No glosses, no parentheses explaining Chabad terms, no "what Chabad means" lines; names and dates as they are said
@@ -369,18 +364,17 @@ VOICE = {
     # given as `steps` the map plays in order (a line drawn, then the next words where it stops).
     # Only the steps are shown; the `en` given with them is the moment's name in the data (`captionLabel`), not on screen. The Alter Rebbe is named
     # Shneur Zalman at his birth and the Alter Rebbe after it, as chassidim tell it.
-    'vey-e4343': 'Shneur Zalman is born in Liozna to Reb Baruch and Rebbetzin Rivkah; in Mezhibuzh, the Baal Shem Tov tells his talmidim a neshama chadasha has entered the world',
+    'vey-e4343': 'Shneur Zalman is born in Liozna to Reb Baruch and Rebbetzin Rivkah; in Mezhibuzh, the Baal Shem Tov tells his talmidim that a neshama chadasha has entered the world',
     'new:azr-lubavitch': 'At nine, the Alter Rebbe is sent to Lubavitch to learn under Reb Yissachar Ber',
     'vey-e4362': 'The Alter Rebbe marries Rebbetzin Sterna, daughter of Reb Yehuda Leib Segal of Vitebsk',
     'new:azr-mezritch': 'The Alter Rebbe goes to Mezritch to learn from the Maggid, and stays a year and a half',
     'vey-e4363': 'At 22, the Alter Rebbe is appointed maggid of Liozna',
-    'vey-e4364': 'The Maggid gives the Alter Rebbe the task of writing a new Shulchan Aruch, then stands, places his hands on his head and blesses him with Birchas Kohanim',
+    'vey-e4364': 'The Maggid gives the Alter Rebbe the task of writing a new Shulchan Aruch',
     'vey-e4365': 'The Alter Rebbe founds Chassidus Chabad',
     'new:azr-maggid': dict(en='Yud-Tes Kislev: the Maggid is nistalek in Anipoli, and his talmidim choose the Alter Rebbe to head their vaad', steps=[
         dict(text='Yud-Tes Kislev: the Maggid is nistalek in Anipoli', place='אניפולי'),
         dict(text='His talmidim set up a vaad to lead the chassidim against the Misnagdim, and choose the Alter Rebbe to head it', place='אניפולי')]),
     'vey-e4368': 'The Alter Rebbe and Reb Menachem Mendel of Vitebsk go to Vilna to make peace with the Vilna Gaon, who refuses to see them',
-    'vey-e3927': 'The Alter Rebbe opens chadarim in Liozna for outstanding avreichim',
     'vey-e3929': "At a gathering in Horodok, the Maggid's talmidim make the Alter Rebbe nasi of the chassidim in Lithuania",
     'vey-e3934': dict(en='The Alter Rebbe sets out for Eretz Yisroel with Reb Menachem Mendel of Vitebsk, and turns back at Mohilev', steps=[
         dict(text='The Alter Rebbe sets out for Eretz Yisroel with Reb Menachem Mendel of Vitebsk', place='ויטבסק', to='מוהילוב־פודולסק'),
@@ -390,7 +384,7 @@ VOICE = {
     'new:azr-rebbe': "At the urging of Reb Menachem Mendel of Vitebsk, who led the chassidim in Russia from Teveria, the Alter Rebbe accepts the nesius",
     'vey-e4371': 'The Tanya is printed in Slavita',
     'vey-e4666': dict(en='Informed on by the Misnagdim, the Alter Rebbe is arrested and taken to Petersburg', steps=[
-        dict(text="After the Vilna Gaon's passing, the Misnagdim inform on the Alter Rebbe to the Czarist authorities, accusing him of treason: they claim the tzedakah he sends to the chassidim in Eretz Yisroel goes to the Ottoman Empire, Russia's enemy",
+        dict(text="The Misnagdim inform on the Alter Rebbe to the Czarist authorities, accusing him of treason: they claim the tzedakah he sends to the chassidim in Eretz Yisroel is funding the Ottoman Empire, Russia's enemy",
              place='פטרבורג', date='1798-05-19', heb='ד\' סיון תקנ"ח'),
         dict(text='The Alter Rebbe is arrested in Liozna and taken to Petersburg, where he is held in the Petropavlovsk fortress as a rebel against the crown',
              place='ליאזנא', to='פטרבורג', date='1798-10-04', heb='כ"ד תשרי תקנ"ט')]),
@@ -406,12 +400,12 @@ VOICE = {
         dict(text='The Alter Rebbe is arrested a second time, on graver charges, and taken to Petersburg', place='ליאזנא', to='פטרבורג',
              date='1800-10-13', heb='כ"ד תשרי תקס"א'),
         dict(text='Freed, he is ordered by the government to live in Petersburg, far from his chassidim', place='פטרבורג', date='1800-12-14', heb='כ"ז כסלו תקס"א'),
-        dict(text="A chassid tells Prince Lubomirski, a powerful Polish nobleman, about the Alter Rebbe and how the chassidim are suffering, and the prince comes to meet him. He offers to get the government's permission for the Alter Rebbe to live in one of the towns he owns instead, and the Alter Rebbe chooses Liadi",
+        dict(text="A chassid tells Prince Lubomirski, a powerful Polish nobleman, how much the chassidim are suffering. The prince meets the Alter Rebbe, and offers to get him permission to live in one of the prince's own towns. The Alter Rebbe chooses Liadi",
              place='פטרבורג', date='1801', heb='תקס"א'),
-        dict(text='The prince has houses built in Liadi for the Alter Rebbe and his chassidim, and on Erev Shabbos Nachamu the Alter Rebbe arrives there with 5,000 chassidim',
+        dict(text='The prince has houses built in Liadi for the Alter Rebbe and his chassidim, and the Alter Rebbe arrives there with 5,000 chassidim',
              place='פטרבורג', to='ליאדי', date='1801-07-24', heb='י"ד מנחם אב תקס"א')]),
     'vey-route-azr1812': dict(en='When Napoleon invades, the Alter Rebbe backs the Czar, and flees Liadi as the French close in', steps=[
-        dict(text='Napoleon invades Russia. The Alter Rebbe backs the Czar: if Napoleon wins, he writes, Yidden will gain wealth and standing but their hearts will be cut off from their Father in Heaven; if the Czar wins, they will be poorer but their hearts will cleave to Him',
+        dict(text='Napoleon invades Russia. The Alter Rebbe backs the Czar: a French victory, he writes, would make Yidden richer but cut their hearts off from Hashem',
              place='ליאדי', date='1812-06-24', heb='י"ד תמוז תקע"ב'),
         dict(text='As the French close in on Liadi, he flees east with 300 families, having his house burned so nothing of his is left for Napoleon',
              place='ליאדי', route=True, date='1812-08-07', heb='כ"ט מנחם אב תקע"ב')]),
@@ -432,9 +426,8 @@ VOICE = {
     'vey-e4972': 'Yud Kislev: the Mitteler Rebbe is released',
     'vey-e3900': "Tes Kislev: histalkus of the Mitteler Rebbe in Nezhin, on his 54th birthday, on the way back from the Alter Rebbe's ohel",
     'vey-e4570': "The Tzemach Tzedek is born in Liozna to Rebbetzin Devorah Leah, the Alter Rebbe's daughter, and Reb Shalom Shachna",
-    'cpd-tt-wedding': "At 14, the Tzemach Tzedek marries Rebbetzin Chaya Mushka, the Mitteler Rebbe's daughter, in Liadi",
+    'cpd-tt-wedding': "The Tzemach Tzedek marries Rebbetzin Chaya Mushka, the Mitteler Rebbe's daughter, in Liadi",
     'cpd-tt-leadership': 'After a year and a half of refusing, the Tzemach Tzedek accepts the nesius',
-    'cpd-tt-shchedrin': 'The Tzemach Tzedek founds Shchedrin, a farming colony for 300 Chabad families',
     'cpd-tt-petersburg-1843': dict(en='The asifas harabbonim in Petersburg: the Tzemach Tzedek stands firm and the gezeiros are dropped', steps=[
         dict(text='The government calls the Tzemach Tzedek to the asifas harabbonim in Petersburg. Pushed by the Maskilim, it wants the rabbonim to sign its "tikkunim": secular studies for Jewish children, and a ban on learning Chassidus',
              place='ליובאוויטש', to='פטרבורג', date='1843-06', heb='אחרי שבועות תר"ג'),
@@ -461,13 +454,13 @@ VOICE = {
     'vey-e1438': 'The Frierdiker Rebbe marries Rebbetzin Nechama Dina in Lubavitch',
     'vey-e032': 'The Frierdiker Rebbe moves from Rostov to Leningrad',
     'vey-e037': dict(en='Tes-Vov Sivan: the Frierdiker Rebbe is arrested and sentenced to death', steps=[
-        dict(text='Tes-Vov Sivan: the GPU arrests the Frierdiker Rebbe in Leningrad. For years he has been sending chassidim across Russia to open chadarim, yeshivos and mikvaos, in the face of the Soviets',
+        dict(text='For years the Frierdiker Rebbe has been sending chassidim all over the Soviet Union to keep chadarim, yeshivos and mikvaos going, at the risk of their lives. On Tes-Vov Sivan, the GPU arrests him in Leningrad',
              place='לנינגראד', date='1927-06-15', heb='ט"ו סיון תרפ"ז'),
         dict(text='In the Spalerka prison, after hours of interrogation, a GPU agent tells him he will be shot within 24 hours',
              place='לנינגראד', date='1927-06-15', heb='ט"ו סיון תרפ"ז'),
         dict(text='Chof Sivan: the death sentence is lifted, and changed to ten years of exile in a prison camp in the far north', place='לנינגראד', date='1927-06-20', heb='כ\' סיון תרפ"ז')]),
     'vey-e039': dict(en='Yud-Beis and Yud-Gimmel Tammuz: the geulah of the Frierdiker Rebbe', steps=[
-        dict(text='Gimmel Tammuz: the sentence is changed again, to three years in Kostroma, and he leaves Spalerka. At the station he tells the chassidim: only our bodies were handed over to galus, not our neshamos',
+        dict(text='Gimmel Tammuz: the sentence is changed again, to three years of exile in Kostroma, and he leaves Spalerka',
              place='לנינגראד', to='קוסטרומה', date='1927-07-03', heb='ג\' תמוז תרפ"ז'),
         dict(text='Yud-Beis Tammuz, his birthday: when he comes to report to the GPU in Kostroma, as he must every week, he is told the order has come to free him. Because of a local holiday, he is formally released only the next day, Yud-Gimmel Tammuz',
              place='קוסטרומה', date='1927-07-12', heb='י"ב תמוז תרפ"ז'),
@@ -486,16 +479,18 @@ VOICE = {
     'vey-route-usa1929': dict(en='The Frierdiker Rebbe in America', steps=[
         dict(text='Yud-Beis Elul: the Frierdiker Rebbe arrives in New York, and spends the Yomim Noraim in Brownsville', place='האוור', to='ניו יורק',
              date='1929-09-17', heb='י"ב אלול תרפ"ט'),
-        dict(text='Over the next ten months he visits the Jewish communities of America', place='ניו יורק', to='בוסטון',
-             via=['פילדלפיה', 'בולטימור', 'וושינגטון', 'שיקגו', 'דטרויט', 'סנט לואיס', 'ניו יורק'], date='1929-12-15', heb='י"ג כסלו תר"צ'),
-        dict(text='Yud-Daled Tammuz: President Hoover receives him at the White House', place='ניו יורק', to='וושינגטון',
-             date='1930-07-10', heb='י"ד תמוז תר"צ'),
+        dict(text='He travels to Jewish communities across America', place='ניו יורק', to='וושינגטון', via=['פילדלפיה', 'בולטימור'],
+             date='1929-12-15', heb='י"ג כסלו תר"צ'),
+        dict(text='Yud-Aleph Shevat: thousands come out to greet him at the station in Chicago, where he stays until after Pesach', place='ניו יורק', to='שיקגו',
+             date='1930-02-09', heb='י"א שבט תר"צ'),
+        dict(text='Yud-Daled Tammuz: President Hoover receives him at the White House', place='שיקגו', to='וושינגטון',
+             via=['דטרויט', 'סנט לואיס', 'ניו יורק', 'בוסטון'], date='1930-07-10', heb='י"ד תמוז תר"צ'),
         dict(text='Chof-Aleph Tammuz: he sails back to Europe, and by Elul he is home in Riga', place='ניו יורק', to='ריגא',
              via=['ברמרהאפן', 'ברלין'], date='1930-07-17', heb='כ"א תמוז תר"צ')]),
     'new:rayatz-poland': dict(en='The Frierdiker Rebbe moves to Poland', steps=[
         dict(text='Yud-Aleph Tammuz: after years of requests from the chassidim in Poland, the Frierdiker Rebbe leaves Riga to move there',
              place='ריגא', to='מריאנבאד', via=['ווארשא'], date='1933-07-05', heb='י"א תמוז תרצ"ג'),
-        dict(text='Rosh Chodesh Elul: he settles in Warsaw, and his family follows from Riga', place='מריאנבאד', to='ווארשא',
+        dict(text='Rosh Chodesh Elul: he settles in Warsaw. Three weeks later his family joins him from Riga', place='מריאנבאד', to='ווארשא',
              date='1933-08-22', heb='ל\' מנחם אב תרצ"ג'),
         dict(text='Tammuz 5695: he moves to Otwock, near Warsaw, and brings Tomchei Tmimim there with him',
              place='ווארשא', to='אטוואצק', date='1935-07-02', heb='א\' תמוז תרצ"ה')]),
@@ -526,50 +521,46 @@ VOICE = {
     'new:rebbe-nyc': dict(en='The Rebbe and Rebbetzin get out of France and reach New York', steps=[
         dict(text='Chof Nissan: after nearly a year of trying, the Rebbe and Rebbetzin finally get their visas, in Marseille', place='ניס', to='מרסיי',
              date='1941-04-17', heb='כ\' ניסן תש"א'),
-        dict(text='In Sivan they cross Spain to Lisbon', place='מרסיי', to='ליסבון',
+        dict(text='In Sivan they cross Spain to Lisbon, Portugal', place='מרסיי', to='ליסבון',
              via=['טולוז', 'סרבר'], date='1941-06', heb='סיון תש"א'),
         dict(text='Yud-Zayin Sivan: they sail from Lisbon on the Serpa Pinto', place='ליסבון', to='ניו יורק', date='1941-06-12', heb='י"ז סיון תש"א'),
         dict(text='Chof-Ches Sivan: the Rebbe and Rebbetzin arrive in New York', place='ניו יורק', date='1941-06-23', heb='כ"ח סיון תש"א')]),
-    'new:rebbe-morocco': dict(en='The first shliach to Morocco', steps=[
-        dict(text='Chof Shevat, ten days after Yud Shevat: the Rebbe writes to Reb Michoel Lipsker in Paris that the Frierdiker Rebbe wanted him in Morocco',
+    'new:rebbe-morocco': dict(en="The Rebbe's first shliach", steps=[
+        dict(text='Chof Shevat, ten days after Yud Shevat: the Rebbe sends his first shliach, Reb Michoel Lipsker, from Paris to Morocco, as the Frierdiker Rebbe had wanted',
              place='פריז', date='1950-02-07', heb='כ\' שבט תש"י'),
-        dict(text='Iyar 5710: Reb Michoel Lipsker arrives in Meknes, the first shliach to Morocco, and opens a yeshiva there', place='פריז', to='מקנס',
+        dict(text='Iyar 5710: Reb Michoel Lipsker arrives in Meknes, and opens a yeshiva there', place='פריז', to='מקנס',
              date='1950-05', heb='אייר תש"י')]),
-    'new:rebbe-matusof': 'Reb Shlomo Matusof, the first shliach the Rebbe sends on his own, leaves Marseille for Casablanca. He goes on to build Oholei Yosef Yitzchak in over seventy towns across Morocco',
+    'new:rebbe-matusof': 'Reb Shlomo Matusof, the first shliach the Rebbe chooses himself, goes from Marseille to Casablanca. There he builds Oholei Yosef Yitzchak, a network of Chabad schools in over seventy towns across Morocco',
     'new:rebbe-leadership': 'Yud Shevat 5711: the Rebbe accepts the nesius with the maamar Basi Legani',
     'new:rebbe-tefillin': 'Shabbos Parshas Bamidbar, two days before the Six-Day War: the Rebbe launches Mivtza Tefillin',
     'new:rebbe-nachlat': 'Nachalat Har Chabad is founded in Kiryat Malachi for olim from Russia',
-    'new:rebbe-tanks': 'Sivan 5734, after the Maalot massacre: the Rebbe launches the mivtzoim. Within two years there are ten',
+    'new:rebbe-tanks': 'Sivan 5734, after the terror attack in Maalot: alongside Mivtza Tefillin, the Rebbe launches Mivtza Mezuzah, Mivtza Torah, Mivtza Bayis Malei Seforim and Mivtza Tzedakah',
     'new:rebbe-heart': dict(en='The heart attack on Shemini Atzeres, and Rosh Chodesh Kislev', steps=[
-        dict(text='During hakafos on Shemini Atzeres, the Rebbe suddenly turns pale. He is having a severe heart attack, yet he tells them to go on, and dances the last hakafah himself',
+        dict(text='Shemini Atzeres: during hakafos, the Rebbe has a severe heart attack. He refuses to go to the hospital, and for more than a month he is treated in his room in 770',
              place='770 איסטרן פארקוויי', date='1977-10-03', heb='ליל שמיני עצרת תשל"ח'),
-        dict(text='The doctors want him in the hospital, but he refuses. For more than a month he is treated in his room in 770',
-             place='770 איסטרן פארקוויי', date='1977-10-04', heb='שמיני עצרת תשל"ח'),
         dict(text='Rosh Chodesh Kislev: the Rebbe goes home for the first time since the heart attack. Chassidim dance in 770 all night',
              place='770 איסטרן פארקוויי', to='ביתו ברחוב פרזידנט', date='1977-11-11', heb='א\' כסלו תשל"ח')]),
     'new:rebbe-seforim-start': "Seforim start disappearing from the Frierdiker Rebbe's library in 770. It turns out his grandson has been taking them to sell, and Agudas Chassidei Chabad takes him to court",
     'new:rebbe-seforim': "Hei Teves, Didan Notzach: the court rules the library belongs to Agudas Chassidei Chabad. Chassidim dance in 770 for seven days",
     'new:rebbe-dollars': 'Yud-Aleph Nissan 5746: the Rebbe begins Sunday dollars. Every Sunday he stands for hours as thousands pass by, giving each a dollar for tzedakah and a bracha',
     'new:rebbe-stroke': 'Chof-Zayin Adar Rishon 5752: the Rebbe has a stroke at the Ohel',
-    'new:rebbe-stroke2': 'Chof-Zayin Adar 5754, two years later to the day: a second stroke',
+    'new:rebbe-stroke2': 'Chof-Zayin Adar 5754: the Rebbe has a second stroke',
     'new:rebbe-tzach': "The Rebbe founds Tzeirei Agudas Chabad and N'shei uBnos Chabad",
-    'new:rebbe-chanukah': 'Chanukah 5728, the first Mivtza Chanukah: chassidim light Chanukah candles with the soldiers wounded in the Six-Day War, at Assaf HaRofeh',
+    'new:rebbe-chanukah': 'Chanukah 5728: the Rebbe launches Mivtza Chanukah. That first year, chassidim light the menorah with soldiers wounded in the Six-Day War, at Assaf HaRofeh hospital',
     'new:rebbe-white-house': 'Chanukah 5740: President Carter takes part in the lighting of a public menorah across from the White House',
     'new:rebbe-parades': 'At the Rebbe\'s call, Lag BaOmer parades are held around the world',
-    'new:rebbe-sefer-torah': 'Yud-Aleph Nissan 5741: the Rebbe calls on every Jewish child to buy a letter in a Sefer Torah written for all the children of Klal Yisroel',
     'new:rebbe-tzivos': 'The Rebbe founds Tzivos Hashem',
-    'new:rebbe-28nissan': 'Chof-Ches Nissan: "טוט אלץ וואס איר קענט". The Rebbe gives over to every one of us the shlichus of bringing Moshiach',
-    'new:shlichus-garelik': dict(en='Gershon Mendel Garelik goes to Milan', steps=[
-        dict(text='Yud-Aleph Kislev 5719: the Rebbe sends Gershon Mendel Garelik to Milan, his first shliach to Italy, and comes out himself to see him off',
-             place='770 איסטרן פארקוויי', to='מילאנו', date='1958-11-23', heb='י"א כסלו תשי"ט')]),
-    'new:shlichus-cunin': 'The Rebbe sends Shlomo Cunin to California as his shliach',
-    'new:shlichus-ucla': 'Shlomo Cunin opens the first Chabad House, by UCLA. When he gives the Rebbe the key, the Rebbe says it is to be the model for the whole world',
+    'new:rebbe-28nissan': 'Chof-Ches Nissan: "Tut altz vos ir kent." The Rebbe gives over to every one of us the shlichus of bringing Moshiach',
+    'new:shlichus-ucla': 'Near UCLA in Los Angeles, Shlomo Cunin, the Rebbe\'s shliach to California, opens the world\'s first Chabad House. The Rebbe says it should be the model for the whole world',
     'new:shlichus-eretz5736': dict(en='The shluchim to Eretz Yisroel of 5736', steps=[
-        dict(text='Yud-Aleph Shevat 5736: the Rebbe sends 22 shluchim to Eretz Yisroel', place='770 איסטרן פארקוויי', to='ירושלים', date='1976-01-13', heb='י"א שבט תשל"ו'),
-        dict(text='Eleven settle in Yerushalayim, and eleven in Tzfas', place='770 איסטרן פארקוויי', to='צפת', date='1976-01-13', heb='י"א שבט תשל"ו')]),
+        dict(text='Yud-Aleph Shevat 5736: the Rebbe sends 22 young shluchim to Eretz Yisroel, eleven to Yerushalayim and eleven to Tzfas', place='770 איסטרן פארקוויי', to='ירושלים', date='1976-01-13', heb='י"א שבט תשל"ו'),
+        dict(text='Over the next years, they and the shluchim sent after them spread across the whole country, opening yeshivos, schools and Chabad Houses', place='770 איסטרן פארקוויי', to='צפת', date='1976-01-13', heb='י"א שבט תשל"ו')]),
     'new:shlichus-kinus': '5748, the year of Hakhel: the first worldwide Kinus HaShluchim brings shluchim from all over the world to 770',
     'new:rebbe-rebbetzin': 'Chof-Beis Shevat: histalkus of Rebbetzin Chaya Mushka',
     'new:rebbe-gimmel-tammuz': 'Gimmel Tammuz: histalkus of the Rebbe',
+    'new:after-lazar': "5760: Berel Lazar, the Rebbe's shliach to Russia, becomes Chief Rabbi of Russia, the land where the Rebbeim were arrested and exiled",
+    'new:after-50states': 'Kinus HaShluchim 5777: shluchim are named to South Dakota, the last of the fifty states to get a Chabad shliach',
+    'new:after-today': 'Today, thousands of shluchim serve around the world, most of them sent out after Gimmel Tammuz',
 }
 for s_ in S:
     v = VOICE[s_['id']]
