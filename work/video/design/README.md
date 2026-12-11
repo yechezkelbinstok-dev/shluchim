@@ -21,3 +21,17 @@ shluchim era and the shluchim light up the world (that switch is the transition)
 - `design5.html` + `shoot5.js`: faint country tints multiplied over the relief; IBM Plex Sans / Plex Sans Hebrew (OFL, in fonts/plex);
   map names dark with a soft paper glow; journey legs as gentle arcs (the exact road or rail is not known); no notes under places.
 Order: design.py (frames.json) -> fix_lakes.py, fix_rivers.py, merge_borders.py -> base.py -> node shoot5.js NAMES.
+
+## Design 6 (Dec 11): more frames, the Tchum, the 1915 front
+Frames `*_v6.jpg`: birth 1745, Lubavitch 1754 (close-up), Mezritch 1764 (mid-journey), arrest 1798, leaving Lubavitch 1915,
+New York 1929, Washington and Chicago 1930.
+- Russia now has a real tint (sage); Ottoman lilac; Germany blue-grey; Austria ochre.
+- Pale of Settlement (`pale.py`): the 15 provinces in 1897 borders (`data/history-pale-provinces-1897.geojson`, Heidelberg 1897
+  census GIS, CC BY 4.0) cut to Russia's territory that year, shown 1791-1917 only; before 1794 only Belarus and New Russia.
+  Drawn as a thin warm line with a faint italic name: it is not a country.
+- 1915: the area held by Germany and Austria-Hungary on the frame's day (from data/history-front-1915.geojson) greyed on land;
+  the front is the part of its edge that runs through Russia.
+- Journeys: the current leg starts at the last place he was in; a leg not yet finished ends in a small dot.
+- Relief is calmer when zoomed in (exaggeration 4 x k^-0.35). Elevation tile level is picked per frame (z7-z10).
+- `terrain.py` samples the Natural Earth II colour per frame; `labels.py` places country and region names by lon/lat.
+Order: design.py -> terrain.py -> fix_lakes.py, fix_rivers.py, merge_borders.py, pale.py, labels.py -> base.py -> node shoot6.js NAMES.

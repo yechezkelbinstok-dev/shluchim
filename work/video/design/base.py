@@ -4,7 +4,7 @@
 # Water gets a gentle depth: lighter at the shore, a little deeper offshore.
 import json, sys, os, math, subprocess, numpy as np, cv2
 from pyproj import Transformer
-W, H, SS, Z = 1920, 1080, 2, 8
+W, H, SS = 1920, 1080, 2
 CACHE = '../dem/tiles'
 SPECS = {s['name']: s for s in json.load(open('frames.json'))}
 
@@ -12,7 +12,7 @@ def tile_xy(lon, lat, z):
     n = 2 ** z; lat = np.clip(lat, -85, 85)
     return (lon + 180) / 360 * n, (1 - np.log(np.tan(np.radians(lat)) + 1 / np.cos(np.radians(lat))) / math.pi) / 2 * n
 
-def fetch(tiles):
+def fetch(tiles, Z):
     os.makedirs(CACHE, exist_ok=True)
     need = [t for t in tiles if not os.path.exists(f'{CACHE}/{Z}_{t[0]}_{t[1]}.png')]
     if need:
@@ -28,9 +28,11 @@ def frame(n):
     w, h = W * SS, H * SS
     gx, gy = np.meshgrid((np.arange(w) + 0.5) / SS, (np.arange(h) + 0.5) / SS)
     lo, la = I.transform(xc + (gx - W / 2) / k, yc - (gy - H / 2) / k); lo, la = np.asarray(lo), np.asarray(la)
+    need = 1000 / s['k'] / 1.5                               # metres a tile pixel may cover
+    Z = int(min(10, max(7, math.ceil(math.log2(156543 * math.cos(math.radians(s['center'][1])) / need)))))
     tx, ty = tile_xy(lo, la, Z)
     x0, x1, y0, y1 = int(tx.min()), int(tx.max()), int(ty.min()), int(ty.max())
-    fetch([(x, y) for x in range(x0, x1 + 1) for y in range(y0, y1 + 1)])
+    fetch([(x, y) for x in range(x0, x1 + 1) for y in range(y0, y1 + 1)], Z)
     M = np.zeros(((y1 - y0 + 1) * 256, (x1 - x0 + 1) * 256), np.float32)
     for x in range(x0, x1 + 1):
         for y in range(y0, y1 + 1):
@@ -42,7 +44,7 @@ def frame(n):
     E = np.maximum(E, 0)                                     # sea floor out; the sea gets its own treatment
     # hillshade on the screen grid: three lights from the north-west quarter, sun at 40 degrees
     step = 1 / (k * SS)                                      # metres per supersampled pixel
-    ex = s.get('exaggerate', 4.0)
+    ex = s.get('exaggerate', 4.0 * min(1.0, s['k'] ** -0.35))        # calmer when zoomed in
     dzdx = np.gradient(E, axis=1) / step * ex; dzdy = -np.gradient(E, axis=0) / step * ex
     slope = np.arctan(np.hypot(dzdx, dzdy)); aspect = np.arctan2(dzdy, -dzdx)
     zen = math.radians(50)
