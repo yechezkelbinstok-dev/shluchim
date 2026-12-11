@@ -287095,7 +287095,39 @@
    "captionSource": "https://chabadpedia.co.il/wiki/%D7%A9%D7%9C%D7%95%D7%97%D7%99_%D7%94%D7%A8%D7%91%D7%99",
    "captionQuote": "כיום פזורים ברחבי תבל כ-5,000 שלוחים (חלקם הגדול של השלוחים כיום התחילו את פעילותם לאחר ג' תמוז תשנ\"ד ...)",
    "captionPid": "per007",
-   "caption": "Today, thousands of shluchim serve around the world, most of them sent out after Gimmel Tammuz",
+   "captionLabel": "The shluchim today, and Moshiach",
+   "captionSteps": [
+    {
+     "text": "Today, thousands of shluchim carry the Rebbe's shlichus to every corner of the world",
+     "place": {
+      "name": "770 Eastern Parkway, Brooklyn",
+      "name_he": "770 איסטרן פארקוויי",
+      "country_he": "ארצות הברית",
+      "lat": 40.669,
+      "lon": -73.9428,
+      "veyadata": "p099",
+      "coordCertainty": "גבוהה",
+      "coordHow": "veyadata"
+     },
+     "date": "2026",
+     "heb": "תשפ\"ז"
+    },
+    {
+     "text": "May we merit the coming of Moshiach, teikef u'miyad mamash!",
+     "place": {
+      "name": "770 Eastern Parkway, Brooklyn",
+      "name_he": "770 איסטרן פארקוויי",
+      "country_he": "ארצות הברית",
+      "lat": 40.669,
+      "lon": -73.9428,
+      "veyadata": "p099",
+      "coordCertainty": "גבוהה",
+      "coordHow": "veyadata"
+     },
+     "date": "2026",
+     "heb": "תשפ\"ז"
+    }
+   ],
    "type": "other",
    "show": "caption",
    "tier": 1,

@@ -560,7 +560,9 @@ VOICE = {
     'new:rebbe-gimmel-tammuz': 'Gimmel Tammuz: histalkus of the Rebbe',
     'new:after-lazar': "5760: Berel Lazar, the Rebbe's shliach to Russia, becomes Chief Rabbi of Russia, the land where the Rebbeim were arrested and exiled",
     'new:after-50states': 'Kinus HaShluchim 5777: shluchim are named to South Dakota, the last of the fifty states to get a Chabad shliach',
-    'new:after-today': 'Today, thousands of shluchim serve around the world, most of them sent out after Gimmel Tammuz',
+    'new:after-today': dict(en='The shluchim today, and Moshiach', steps=[
+        dict(text="Today, thousands of shluchim carry the Rebbe's shlichus to every corner of the world", place='770 איסטרן פארקוויי', date='2026', heb='תשפ"ז'),
+        dict(text="May we merit the coming of Moshiach, teikef u'miyad mamash!", place='770 איסטרן פארקוויי', date='2026', heb='תשפ"ז')]),
 }
 for s_ in S:
     v = VOICE[s_['id']]
