@@ -348,7 +348,7 @@ S = [
       title='ג\' תמוז תשנ"ד', type='death', role='died'),
     c('new:after-lazar', 'per007', '2000', 'תש"ס', 'מוסקבה', '', '', LAZAR,
       'בשנת תש"ס נבחר על ידי איגוד הקהילות היהודיות של רוסיה לרבה של רוסיה', title='הרב לאזאר נבחר לרבה של רוסיה', type='other'),
-    c('new:after-50states', 'per007', '2016-11-27', 'כינוס השלוחים תשע"ז', 'סו פולס', '', '', SDAK,
+    c('new:after-50states', 'per007', '2016-11-27', 'תשע"ז', 'סו פולס', '', '', SDAK,
       'בכינוס השלוחים העולמי בשנת תשע"ז הכריז הרב משה יהודה קוטלרסקי על מינוי בני הזוג אלפרוביץ לשליחות קבועה במדינה ... דקוטה הדרומית הייתה המדינה האחרונה מבין חמישים מדינות ארצות הברית שבה נפתחה שליחות חב"ד קבועה',
       title='שליחות בכל חמישים המדינות', type='sending', note='dated at the Kinus banquet (Sunday after Shabbos Mevarchim Kislev 5777)'),
     c('new:after-today', 'per007', '2026', 'תשפ"ז', '770 איסטרן פארקוויי', '', '', SHLUCHIM,
@@ -559,7 +559,7 @@ VOICE = {
     'new:rebbe-rebbetzin': 'Chof-Beis Shevat: histalkus of Rebbetzin Chaya Mushka',
     'new:rebbe-gimmel-tammuz': 'Gimmel Tammuz: histalkus of the Rebbe',
     'new:after-lazar': "5760: Berel Lazar, the Rebbe's shliach to Russia, becomes Chief Rabbi of Russia, the land where the Rebbeim were arrested and exiled",
-    'new:after-50states': 'Kinus HaShluchim 5777: shluchim are named to South Dakota, the last of the fifty states to get a Chabad shliach',
+    'new:after-50states': '5777: with shluchim named to South Dakota, there are now shluchim in all fifty states',
     'new:after-today': dict(en='The shluchim today, and Moshiach', steps=[
         dict(text="Today, thousands of shluchim carry the Rebbe's shlichus to every corner of the world", place='770 איסטרן פארקוויי', date='2026', heb='תשפ"ז'),
         dict(text="May we merit the coming of Moshiach, teikef u'miyad mamash!", place='770 איסטרן פארקוויי', date='2026', heb='תשפ"ז')]),
