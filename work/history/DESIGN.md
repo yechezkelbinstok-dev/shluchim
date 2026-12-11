@@ -28,6 +28,9 @@ Owner: "think of it like how it's going to actually end up, and do the records t
     trivia (owner: "these weird disconnected sentence situations"). `captionDetail` is now empty. An event that happens
     in stages has `captionSteps`: each step its words and place (and `to` / `via` for a line), played in order, e.g.
     the Alter Rebbe setting out for Eretz Yisroel, turning back at Mohilev, Reb Menachem Mendel going on to Tzfas.
+    Every step carries its own date and Hebrew date when it differs from the caption's (the informing on 4 Sivan 5558,
+    the arrest on 24 Tishrei 5559; Yud-Tes Kislev and Geulas Chof Kislev). Words to avoid: "aliyah" for going to Eretz
+    Yisroel in the Rebbeim's times (owner), "scholars" (gedolim / gedolei haMisnagdim), glosses of Chabad terms.
   - `chapter` (18): veyadata's main episodes, a title card; `phases` carry their dated, placed steps.
   - `line` (75): a person or group moving from `place` to `to` (and veyadata's journeys of a Rebbe, stop by stop).
     Not letters, money, books or parcels. Round trips go to their farthest stop (`roundTrip`).

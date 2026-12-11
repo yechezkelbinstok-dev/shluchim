@@ -82,10 +82,10 @@ def label(p, when=None):
             p['label'] = 'Mohilev on the Dniester'
         elif n.startswith('Ovruch'):
             p['label'] = 'Avrutch'
-        elif 'Rivne' in n:
-            p['label'] = 'Rovno'
         elif n.startswith('Mezhyrich'):
             p['label'] = 'Mezritch'
+        elif '(Rivne)' in n or n.startswith('Rivne'):
+            p['label'] = 'Rovno'
     return p
 
 
