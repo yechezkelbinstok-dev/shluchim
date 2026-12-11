@@ -30,7 +30,7 @@ def geo(names, west_of=None):
     g = unary_union([Polygon(r[0], r[1:]).buffer(0) for f in ST if f['n'] in names for r in f['r']])
     return g.intersection(box(west_of, 30, 80, 80)) if west_of else g
 # Russia in its legal border of summer 1812: the data cuts Napoleon's conquest out as "French Empire", and keeps Bessarabia apart
-RU = unary_union([geo({'Russian Empire', 'Bessarabia'}), geo({'First French Empire'}, west_of=23.0)]).buffer(0.01).buffer(-0.01)
+RU = unary_union([geo({'Russian Empire', 'Bessarabia'}), geo({'First French Empire'}).intersection(box(22.0, 50.0, 45.0, 58.5)).difference(geo({'Duchy of Warsaw', 'Confederation of the Rhine', 'Austrian Empire'}))]).buffer(0.01).buffer(-0.01)
 _land = unary_union([shape(f['geometry']).buffer(0) for f in json.load(open('land.json'))['features'] if f['geometry']]).intersection(box(22.0, 51.5, 25.0, 54.8))
 _all = unary_union([Polygon(r[0], r[1:]).buffer(0) for f in ST for r in f['r']])
 _gaps = [q for q in getattr(_land.difference(_all), 'geoms', [_land.difference(_all)]) if q.geom_type == 'Polygon' and q.area < 0.6 and q.distance(RU) < 0.05]
@@ -97,11 +97,20 @@ inner = RU_px.buffer(-4)
 # so the edge sweeps across the map instead of jumping. Worked out every 1/8 day (more than one shape per frame).
 import cv2
 HK = json.load(open('/home/user/shetachim/work/history/held_1812.json'))['keys']
+def chaikin_open(pts, n):
+    r = np.asarray(pts, float)
+    for _ in range(n):
+        if len(r) < 3: break
+        a, b = r[:-1], r[1:]; q = np.empty((2 * len(a), 2)); q[0::2] = 0.75 * a + 0.25 * b; q[1::2] = 0.25 * a + 0.75 * b
+        r = np.vstack([r[:1], q, r[-1:]])
+    return [list(map(float, p)) for p in r]
 def key_shape(kk, byname):
     if 'tiny' in kk: return Polygon(kk['tiny']).buffer(0) if kk['tiny'] else Polygon()
     if 'same' in kk: return byname[kk['same']]
-    if kk['edge'] == 'front_1812_aug': return BASE
-    e = kk['edge']; x0, y0 = e[0]; x1, y1 = e[-1]
+    if kk['edge'] == 'front_1812_aug':
+        e = chaikin_open(list(front.line(D).coords), 3); x1, y1 = e[-1]
+        return Polygon([(9.0, 58.6), (e[0][0], 58.6)] + [tuple(p) for p in e] + [(20.0, y1), (20.0, 43.0), (9.0, 43.0)]).buffer(0)
+    e = chaikin_open(kk['edge'], 4); x0, y0 = e[0]; x1, y1 = e[-1]
     ring = [(9.0, 58.6), (x0, 58.6)] + [tuple(p) for p in e] + [(20.0, y1), (20.0, 43.0), (9.0, 43.0)]
     return Polygon(ring).buffer(0)
 byname = {}
@@ -118,23 +127,62 @@ def sdf(g):
     m = np.zeros((gh, gw), np.uint8); fill(m, to_px(g.intersection(RU)) if not g.is_empty else g); m &= RU_mask
     din = cv2.distanceTransform(m, cv2.DIST_L2, 5); dout = cv2.distanceTransform(1 - m, cv2.DIST_L2, 5)
     return cv2.GaussianBlur((dout - din).astype(np.float32), (0, 0), 1.5)
-KT = [(day(dk), sdf(byname[dk])) for dk, _ in HK]
+def mask_of(g):
+    m = np.zeros((gh, gw), np.uint8)
+    if not g.is_empty: fill(m, to_px(g.intersection(RU)))
+    return m & RU_mask
+KD = [day(dk) for dk, _ in HK]; KM = [mask_of(byname[dk]) for dk, _ in HK]
+PAIR = {}
+def pair(i):
+    """for shapes i, i+1: the land gained and lost between them, and for each such pixel how far along (0..1) the edge reaches it"""
+    if i in PAIR: return PAIR[i]
+    PAIR.clear()
+    A, B = KM[i], KM[i + 1]
+    dA = cv2.distanceTransform(1 - A, cv2.DIST_L2, 5)        # distance to the earlier shape
+    dBo = cv2.distanceTransform(B, cv2.DIST_L2, 5)            # distance to the edge of the later shape, from inside it
+    dAo = cv2.distanceTransform(A, cv2.DIST_L2, 5); dB = cv2.distanceTransform(1 - B, cv2.DIST_L2, 5)
+    gain = (B == 1) & (A == 0); loss = (A == 1) & (B == 0); both = (A == 1) & (B == 1)
+    rg = dA / np.maximum(dA + dBo, 1e-6); rl = dAo / np.maximum(dAo + dB, 1e-6)
+    PAIR[i] = (gain, loss, both, cv2.GaussianBlur(rg.astype(np.float32), (0, 0), 1.2), cv2.GaussianBlur(rl.astype(np.float32), (0, 0), 1.2))
+    return PAIR[i]
 def corridor(d):
-    """the strip along the Moscow road, out to the army's reach on day d (fractional days allowed)"""
+    """the strip along the Moscow road, out to the army's reach at moment d"""
     if not (day('1812-08-07') <= d.date() <= day('1812-11-21')): return Polygon()
     dd = d.date(); fr = (d - datetime.datetime.combine(dd, datetime.time())).total_seconds() / 86400
     nxt = dd + datetime.timedelta(days=1)
     f = lambda q: reach(GO, q) if q <= day('1812-10-19') else reach(BACK, q)
     a = f(dd) * (1 - fr) + f(nxt) * fr
-    return substring(ROAD_px, 0, a).buffer(29) if a > 1 else Polygon()
+    if a <= 1: return Polygon()
+    # tapered: broad around Smolensk, narrowing toward Moscow, with the occupied city itself as a small bulge
+    KM = 2.2                                                          # world px per km
+    widths = [(0, 40), (cum[4], 42), (cum[5], 28), (cum[6], 19), (cum[7], 14), (cum[9], 11), (cum[10], 9)]   # (distance along road, half-width km)
+    def half(x):
+        for (x0, w0), (x1, w1) in zip(widths, widths[1:]):
+            if x <= x1: return (w0 + (w1 - w0) * (x - x0) / max(1e-6, x1 - x0)) * KM
+        return widths[-1][1] * KM
+    # the head is the column itself (narrow); the land around fills out over the four days after the army passes
+    t_now = (d - datetime.datetime(1812, 8, 7)).total_seconds() / 86400
+    arr = [((day(x) - day('1812-08-07')).days, c) for x, c in zip(GO, cum)]
+    def arrival(x):
+        for (t0, c0), (t1, c1) in zip(arr, arr[1:]):
+            if x <= c1: return t0 + (t1 - t0) * (x - c0) / max(1e-6, c1 - c0)
+        return arr[-1][0]
+    retreat = d > datetime.datetime(1812, 10, 19)
+    def width(x):
+        w = half(x)
+        return w if retreat else max(6 * KM, w * min(1.0, max(0.0, (t_now - arrival(x)) / 4.0)))
+    n = max(2, int(a / 8)); pts = [(ROAD_px.interpolate(a * j / n), width(a * j / n)) for j in range(n + 1)]
+    g = unary_union([p_.buffer(r_, quad_segs=12) for p_, r_ in pts])
+    if a >= cum[10] - 1: g = unary_union([g, Point(ROAD_px.coords[-1]).buffer(22 * KM * (1.0 if retreat else min(1.0, max(0.25, (t_now - arrival(cum[10])) / 3.0))), quad_segs=16)])
+    return g
 def held_at(d):
-    """d: datetime. Blend the two hand-drawn shapes around d."""
-    dd = d.date(); t = (d - datetime.datetime(1812, 6, 20)).total_seconds() / 86400
-    ks = [(k - day('1812-06-20')).days for k, _ in KT]
-    i = max(0, min(len(ks) - 2, np.searchsorted(ks, t, side='right') - 1))
+    t = (d - datetime.datetime(1812, 6, 20)).total_seconds() / 86400
+    ks = [(k - day('1812-06-20')).days for k in KD]
+    i = max(0, min(len(ks) - 2, int(np.searchsorted(ks, t, side='right')) - 1))
     u = min(1.0, max(0.0, (t - ks[i]) / max(1e-6, ks[i + 1] - ks[i])))
-    f = KT[i][1] * (1 - u) + KT[i + 1][1] * u
-    big = cv2.resize(f, (W, H), interpolation=cv2.INTER_LINEAR)
+    gain, loss, both, rg, rl = pair(i)
+    S = np.ones((gh, gw), np.float32); S[both] = -1; S[gain] = (rg - u)[gain]; S[loss] = (u - rl)[loss]
+    big = cv2.resize(S, (W, H), interpolation=cv2.INTER_LINEAR)
     m = (big < 0).astype(np.uint8)
     cs, _ = cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
     g = unary_union([Polygon(chaikin(c[:, 0, :].astype(float))).buffer(0) for c in cs if len(c) >= 4 and cv2.contourArea(c) > 200])

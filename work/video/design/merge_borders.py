@@ -16,7 +16,7 @@ for n in sys.argv[1:]:
     fold = dict(FOLD, **({'First French Empire': 'Russian Empire', 'Bessarabia': 'Russian Empire'} if s['set'] == 'C1812' else {}))
     for f in FILM['sets'][s['set']]['f']:
         if s['set'] == 'C1812' and f['n'] == 'First French Empire':   # only its part inside Russia (the conquest of 1812)
-            polys = [Polygon(r[0], r[1:]).buffer(0).intersection(box(23.0, 30, 80, 80)) for r in f['r']]
+            polys = [Polygon(r[0], r[1:]).buffer(0).intersection(box(22.0, 50.0, 45.0, 58.5)) for r in f['r']]
         else: polys = [Polygon(r[0], r[1:]).buffer(0) for r in f['r']]
         groups.setdefault(fold.get(f['n'], f['n']), []).extend(polys)
     lines = unary_union([unary_union(v).boundary for v in groups.values()])

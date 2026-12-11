@@ -19,3 +19,14 @@ Build: python3 -I anim1812.py (needs ../video/french_1812.json from tools/tracer
 - The video draws the advance beyond Smolensk as a thin strip along the Moscow road, too thin to trace; it is drawn as a narrow
   band (13 km each side) along the road, out to the army's reach that day (dates in anim1812.py), and back on the retreat.
 - Camera: frames the leg in progress and the stop before it, smoothed (0.7 s); always inside the world picture.
+
+## Second version (Dec 11, night): hand-drawn, smooth, on the roads
+- French-held land: drawn by hand from known positions (work/history/held_1812.json), not from the video. In between the
+  drawn shapes, each point of land gets the moment the edge reaches it, in proportion to where it lies between the two drawn
+  edges, so the edge travels from one drawn position to the next (no swelling bubbles, no holes). Worked out every 1/8 day.
+- The strip along the Moscow road tapers (broad around Smolensk, narrow toward Moscow, the city a small bulge); its head is the
+  column itself and the land around fills out over four days after the army passes (so Smolensk is not taken before the
+  battle of 16-18 Aug).
+- The route follows the roads of the 1820s (data/roads_1820s; roads.py). No road in the data for Vladimir-Ryazan (the only one
+  runs through Moscow, French-held then), Yelets-Livny and Pena-Haditch: those three legs are plain arcs.
+- 60 fps; while the Rebbe is in Pena the camera pulls back to show the retreat; the last caption says "on the road".
