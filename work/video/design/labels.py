@@ -30,6 +30,11 @@ L = {
  'w1939pl':      [(15.2, 52.0, 'GERMANY', 'c'), (20.3, 52.9, 'POLAND', 'c'), (23.9, 55.45, 'LITHUANIA', 'c'), (26.3, 52.6, 'SOVIET UNION', 'c'), (19.6, 48.9, 'SLOVAKIA', 'c'),
                   (21.2, 54.45, 'EAST PRUSSIA', 'region')],
  'w1939ny':      [],
+ # the 1929 main map (Mercator lon_0=-25, set C1929): America to Eretz Yisroel, under the sharper maps of the Riga-to-Riga clip
+ 'm1929':        [(-91.0, 36.0, 'UNITED STATES', 'c'), (-80.0, 50.5, 'CANADA', 'c'), (-2.0, 52.6, 'UNITED KINGDOM', 'c'), (-8.0, 53.2, 'IRELAND', 'c'),
+                  (2.5, 46.8, 'FRANCE', 'c'), (-3.8, 39.6, 'SPAIN', 'c'), (-8.0, 39.8, 'PORTUGAL', 'c'), (10.6, 51.0, 'GERMANY', 'c'), (19.0, 51.6, 'POLAND', 'c'), (24.2, 55.6, 'LITHUANIA', 'c'), (25.8, 56.75, 'LATVIA', 'c'),
+                  (12.4, 43.3, 'ITALY', 'c'), (31.5, 53.6, 'SOVIET UNION', 'c'), (33.0, 39.2, 'TURKEY', 'c'), (30.4, 27.5, 'EGYPT', 'c'), (-5.5, 31.5, 'MOROCCO', 'c'),
+                  (2.5, 29.0, 'ALGERIA', 'c')],
  'w1915':         [(38.6, 53.6, 'RUSSIAN EMPIRE', 'c'), (21.4, 54.35, 'GERMAN EMPIRE', 'c'), (22.6, 48.6, 'AUSTRIA-HUNGARY', 'c')],
  'p2_1915':       [(38.5, 53.2, 'RUSSIAN EMPIRE', 'c'), (21.4, 54.35, 'GERMAN EMPIRE', 'c'), (21.2, 48.75, 'AUSTRIA-HUNGARY', 'c')],
 }

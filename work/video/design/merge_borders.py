@@ -21,7 +21,7 @@ for n in sys.argv[1:]:
         groups.setdefault(fold.get(f['n'], f['n']), []).extend(polys)
     lines = unary_union([unary_union(v).boundary for v in groups.values()])
     lines = lines.difference(LAND.boundary.buffer(0.06))
-    VB = box(s['center'][0] - 25, s['center'][1] - 14, s['center'][0] + 25, s['center'][1] + 14); lines = lines.intersection(VB)
+    VB = box(*s['vb']) if s.get('vb') else box(s['center'][0] - 25, s['center'][1] - 14, s['center'][0] + 25, s['center'][1] + 14); lines = lines.intersection(VB)
     out = []
     for l in getattr(lines, 'geoms', [lines]):
         if l.geom_type != 'LineString' or len(l.coords) < 2: continue

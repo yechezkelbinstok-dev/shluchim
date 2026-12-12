@@ -131,7 +131,7 @@ def build(J):
         if i and legs[i]['a'] in through: runs[-1].append(i)
         else: runs.append([i])
     pd_ = np.array([p[2] for p in path])
-    KS = np.ones(len(legs)); LD0 = np.array([L['d0'] for L in legs])
+    KS = np.array([float(Lj.get('stretch', 1.0)) for Lj in J['legs']]); LD0 = np.array([L['d0'] for L in legs])
     def kstretch(d): return KS[np.clip(np.searchsorted(LD0, d, side='right') - 1, 0, len(legs) - 1)]
     def flow(cam):                                      # how fast the map itself slides on screen (px/s), at a grid of screen points
         cam = np.array(cam); G = np.array([[x, y] for x in (200, 960, 1720) for y in (150, 540, 930)], float) - [SW / 2, SH / 2]
@@ -211,11 +211,20 @@ def build(J):
         Sd = {s_['name']: s_ for s_ in json.load(open('frames.json'))}[name]; xcd, ycd = T.transform(*Sd['center']); kd = Sd['k'] / 1000; sc = k / kd
         x0 = W / 2 + (xcd - xc) * k - Sd['W'] / 2 * sc; y0 = H / 2 - (ycd - yc) * k - Sd['H'] / 2 * sc
         LAYERS.append({'canvas': name, 's': sc, 'x0': x0, 'y0': y0, 'z0': list(z0), 'ext': [x0, y0, x0 + Sd['W'] * sc, y0 + Sd['H'] * sc], 'kz': Sd['k'] / S['k']})
+        # a map reprojected from another (main1929/warp_canvas.py) is not a rectangle: its own outline, out/NAME_feather.png
+        # (alpha, a quarter of its size, full only 8% of the width in from the edge), says where it really covers
+        if os.path.exists(f'out/{name}_feather.png'):
+            from PIL import Image
+            LAYERS[-1]['fea'] = np.asarray(Image.open(f'out/{name}_feather.png'))[:, :, 3] / 255.0
     def zcap(x, y):                                     # never closer than the sharpest map under the camera can show crisply
         z = J.get('sharp', 99)
         for L in LAYERS:
             e = L['ext']; mx, my = (e[2] - e[0]) * 0.12, (e[3] - e[1]) * 0.12
-            if e[0] + mx < x < e[2] - mx and e[1] + my < y < e[3] - my: z = max(z, L['kz'] * J.get('sharp', 99))
+            if 'fea' in L:                              # well inside its outline: the full part, and 4% of the width further in
+                A = L['fea']; h, w = A.shape; u, v = (x - e[0]) / (e[2] - e[0]) * w, (y - e[1]) / (e[3] - e[1]) * h; d = 0.04 * w
+                ok = all(0 <= u + du < w and 0 <= v + dv < h and A[int(v + dv), int(u + du)] >= 0.99 for du, dv in ((0, 0), (-d, 0), (d, 0), (0, -d), (0, d), (-d, -d), (d, -d), (-d, d), (d, d)))
+            else: ok = e[0] + mx < x < e[2] - mx and e[1] + my < y < e[3] - my
+            if ok: z = max(z, L['kz'] * J.get('sharp', 99))
         return z
     def box_cam(b):
         bw, bh = max(b[2] - b[0], 1), max(b[3] - b[1], 1); fw, fh = J.get('fit', (0.72, 0.62)); z = min(SW * fw / bw, SH * fh / bh)
@@ -328,7 +337,7 @@ def build(J):
     if nz: cs = [px(a, b) for a in (nz[0], nz[2]) for b in (nz[1], nz[3])]; nz = [round(min(c[0] for c in cs), 1), round(min(c[1] for c in cs), 1), round(max(c[0] for c in cs), 1), round(max(c[1] for c in cs), 1), nz[4]]
     zones = dict(J['zones']) if J.get('zones') else None
     if zones and os.path.exists(f"out/{zones['bin']}.json"): zones['day0'] = json.load(open(f"out/{zones['bin']}.json"))['day0']   # the zone data's own first day
-    return {'canvas': J['canvas'], 'zones': zones, 'marks': marks, 'layers': [{k_: v for k_, v in L.items() if k_ in ('canvas', 's', 'x0', 'y0', 'z0')} for L in LAYERS], 'title': J.get('title', ''), 'tint': J.get('tint', {}), 'stop_date': J.get('stop_date'), 'town_from': town_from, 'year_until': J.get('year_until'), 'name_zone': nz,
+    return {'canvas': J['canvas'], 'zones': zones, 'marks': marks, 'layers': [{k_: v for k_, v in L.items() if k_ in ('canvas', 's', 'x0', 'y0', 'z0')} for L in LAYERS], 'title': J.get('title', ''), 'tint': J.get('tint', {}), 'stop_date': J.get('stop_date'), 'town_from': town_from, 'year_until': J.get('year_until'), 'name_zone': nz, 'month_only': J.get('month_only'),
             'path': [[round(p[0], 1), round(p[1], 1)] for p in path], 'pathd': [round(p[2], 1) for p in path],
             'legs': [{'d0': round(L['d0'], 1), 'd1': round(L['d1'], 1), 'mode': L['mode']} for L in legs],
             'places': list(places.values()), 'captions': caps,

@@ -12,7 +12,7 @@ STAGE = '/tmp/journey_stage'
 if modal.is_local():                                     # gather the files the page loads into one folder, sent once
     JW, CLIP = os.environ['JW'], os.environ['CLIP']
     C = json.load(open(f'{JW}/out/{CLIP}_clip.json'))
-    need = [f'{CLIP}_clip.json'] + [f'{L["canvas"]}{x}' for L in [C] + C.get('layers', []) for x in ('.json', '_base.png', '_wateralpha.png')]
+    need = [f'{CLIP}_clip.json'] + [f'{L["canvas"]}{x}' for L in [C] + C.get('layers', []) for x in ('.json', '_base.png', '_wateralpha.png', '_feather.png')]
     if C.get('zones'): need.append(f'{C["zones"]["bin"]}.bin')
     shutil.rmtree(STAGE, ignore_errors=True); os.makedirs(f'{STAGE}/out')
     shutil.copy(f'{JW}/journey.html', STAGE); shutil.copytree(f'{JW}/fonts', f'{STAGE}/fonts')

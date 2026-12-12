@@ -80,6 +80,25 @@ One continuous shot, no cuts or fades (the first version, three parts joined by 
 - Checked: two frames a second through the whole clip (contact sheets), and speed.py: the head stays at or under 300 px/s.
 - il1929a/b/c.py and the w1929il canvas are the old three-part version, kept for reference.
 
+## Riga to Riga, 22 Tammuz 5689 - Elul 5690 (journeys/rr1930.py): rr1930.mp4, 240.6 s, 1080p60
+The two tours as one continuous shot: Riga - Eretz Yisroel (il1929's legs, views and captions) - across the Atlantic on the
+France - America (us1930's legs and captions) - home on the Bremen and by Berlin to Riga.
+- One main map for all of it, m1929 (Mercator, lon_0=-25: America to the Black Sea), built like the others from its own
+  inputs (main1929/prep_inputs.py: Natural Earth land, lakes, rivers; the 1929 border set). The sharper maps of the two clips
+  are redrawn in the same projection (main1929/warp_canvas.py) and colour-matched to the map under them; each brings its own
+  outline (out/NAME_feather.png), which journey.html fades along and journey.py caps the zoom by. How: main1929/build.sh.
+- The way home (veyadata usa1929 stops 33-40): the Bremen from New York, 21 Tammuz (17 Jul 1930), landing 27 Tammuz;
+  Bremerhaven (the Bremen's port) and the train by Hannover are inferred; Berlin that evening; about three weeks in
+  Marienbad, days not in the sources, so from August 1930 the date shows only the month ('month_only'); in Berlin by 11 Elul,
+  left Sunday 14 Elul for Riga. In Europe he goes straight through, as on the way out.
+- The ships' lanes are not recorded: drawn along the usual lanes, the way home a little north of the way out. Both crossings
+  get more time ('stretch' on the leg) so the camera can pull back over the ocean and close in on the harbour as he lands.
+- Names: a stop that has to make room for a moment is not taken off and put straight back (journey.html keeps the longer of
+  two stretches less than 4 s apart); Worcester in the smaller type. probeout.js: every stop one 'in' and one 'out', but
+  Worcester twice (New England twice, at the edge of the picture). speed.py: map at most 450 px/s; the head's peaks (to
+  ~495 px/s) are where the camera turns while he moves, as in il1929.
+- Captions: il1929's four and us1930's five, unchanged; the 'kevarim' one waits on the owner's new wording.
+
 ## America: changes since the render
 journeys/us1930.py now has only the five approved caption steps (arrival; travels; Chicago; Hoover; sailing home). The others
 (Philadelphia and Baltimore, Brandeis, Detroit, the Governor in Boston) are out; the January trip to Washington stays.

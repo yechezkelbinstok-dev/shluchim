@@ -1,0 +1,25 @@
+[
+ {
+  "name": "m1929dan",
+  "proj": "+proj=merc +lon_0=-25 +datum=WGS84",
+  "center": [
+   34.85208,
+   32.01986
+  ],
+  "k": 18.855447,
+  "W": 2876,
+  "H": 2105,
+  "SS": 1,
+  "set": "C1929",
+  "towns": [],
+  "regions": [],
+  "story": [],
+  "heb": "",
+  "en": "19 August 1929",
+  "chapter": "THE FRIERDIKER REBBE · ERETZ YISROEL",
+  "caption": "",
+  "river_rank": 9,
+  "exaggerate": 1.6,
+  "warped_from": "w1929dan"
+ }
+]

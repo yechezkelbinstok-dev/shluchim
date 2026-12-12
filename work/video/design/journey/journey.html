@@ -21,6 +21,11 @@ function gem(n) { const L = [[90,'צ'],[80,'פ'],[70,'ע'],[60,'ס'],[50,'נ'],[
   for (const [v, c] of L) while (n >= v) { o += c; n -= v; }
   return o.length > 1 ? o.slice(0, -1) + '״' + o.slice(-1) : o + '׳'; }
 const hebFull = m => { const P = Object.fromEntries(fmtP.formatToParts(new Date(m)).map(x => [x.type, x.value])); return gem(+P.day) + ' ' + (HM[P.month] || P.month) + ' ' + gem(+P.year % 1000); };
+// a stretch whose days are not known (the clip's 'month_only': [from, to]) shows only the month and year
+const fmtM = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const vague = m => !!(C.month_only && m >= Date.parse(C.month_only[0] + 'Z') && m < Date.parse(C.month_only[1] + 'Z'));
+const dateHe = m => { if (!vague(m)) return hebFull(m); const P = Object.fromEntries(fmtP.formatToParts(new Date(m)).map(x => [x.type, x.value])); return (HM[P.month] || P.month) + ' ' + gem(+P.year % 1000); };
+const dateEn = m => (vague(m) ? fmtM : fmtE).format(new Date(m));
 const hebYear = m => gem(+Object.fromEntries(fmtP.formatToParts(new Date(m)).map(x => [x.type, x.value])).year % 1000);
 let YF, YH = [];                                   // the first frame of the full date (year_until), the Hebrew year at each frame before it
 let F, C, BASE, WATER, F2, BASE2, WATER2, FEATHER, S = 1, TX = 0, TY = 0, TOWNS = [], MW = [1, 0, 0, 1, 0, 0];
@@ -225,8 +230,14 @@ function labelTimeline() {
       else if (L.kind === 'place' || L.kind === 'mark') {
         // a stop that cannot be there the whole time (round Tel Aviv, crowded until the camera closes in) is named wherever it
         // has room for at least 1.5 s, coming in and going out over half a second
+        // has room for at least 1.5 s, coming in and going out over half a second; of two such stretches less than 4 s apart
+        // only the longer, so a name never goes out and straight back in
+        const sts = [];
         for (let k = f; k < e;) { if (!fits[k]) { k++; continue; } let q = k; while (q < e && fits[q]) q++;
-          if (q - k >= 90 || k === 0 || q === NF) take(k, q, 30, 30); k = q; } }
+          if (q - k >= 90 || k === 0 || q === NF) sts.push([k, q]); k = q; }
+        for (let i = 1; i < sts.length;) { if (sts[i][0] - sts[i - 1][1] >= 240) { i++; continue; }
+          const keep = (sts[i][1] - sts[i][0] > sts[i - 1][1] - sts[i - 1][0]) ? i : i - 1; sts.splice(keep === i ? i - 1 : i, 1); i = Math.max(1, i - 1); }
+        for (const [k, q] of sts) take(k, q, 30, 30); }
       f = e; }
     L.vt = v; L.af = a; }
 }
@@ -243,9 +254,9 @@ const dateFa = f => YF === undefined ? 1 : ease((f - YF) / 30);
 // the box round the date's own text at frame f (both lines, whichever of year or full date is showing)
 function dateBoxAt(f) { const fa = dateFa(f), d = C.frames.date[f], shown = C.stop_date ? Math.min(d, Date.parse(C.stop_date + 'Z')) : d; let w = 0;
   g.save(); g.direction = 'rtl'; g.font = `600 64px ${HEB}`;
-  if (fa > 0) w = Math.max(w, 64 + g.measureText(hebFull(shown)).width); if (fa < 1 && YH[f]) w = Math.max(w, 64 + g.measureText(YH[f]).width);
+  if (fa > 0) w = Math.max(w, 64 + g.measureText(dateHe(shown)).width); if (fa < 1 && YH[f]) w = Math.max(w, 64 + g.measureText(YH[f]).width);
   g.direction = 'ltr'; g.font = `400 30px ${SANS}`;
-  if (fa > 0) w = Math.max(w, 66 + g.measureText(fmtE.format(new Date(shown))).width); if (fa < 1) w = Math.max(w, 66 + g.measureText(String(new Date(shown).getUTCFullYear())).width);
+  if (fa > 0) w = Math.max(w, 66 + g.measureText(dateEn(shown)).width); if (fa < 1) w = Math.max(w, 66 + g.measureText(String(new Date(shown).getUTCFullYear())).width);
   g.restore(); return [44, 44, w + 14, 172]; }
 
 // who holds each zone pixel at day td (state at day 0, then up to three changes)
@@ -356,8 +367,8 @@ function draw(t) {
     g.globalAlpha = (1 - fa) * turn; halo(g, YH[f], 64, 108, INK, 0.9, 12); g.direction = 'ltr';
     g.globalAlpha = 1 - fa; g.font = `400 30px ${SANS}`; halo(g, String(new Date(shown).getUTCFullYear()), 66, 156, 'rgba(33,29,26,0.8)', 0.95, 12); g.restore(); }
   if (fa > 0) { g.save(); g.globalAlpha = fa;
-    g.direction = 'rtl'; g.font = `600 64px ${HEB}`; halo(g, hebFull(shown), 64, 108, INK, 0.9, 12); g.direction = 'ltr';
-    g.font = `400 30px ${SANS}`; halo(g, fmtE.format(new Date(shown)), 66, 156, 'rgba(33,29,26,0.8)', 0.95, 12); g.restore(); }
+    g.direction = 'rtl'; g.font = `600 64px ${HEB}`; halo(g, dateHe(shown), 64, 108, INK, 0.9, 12); g.direction = 'ltr';
+    g.font = `400 30px ${SANS}`; halo(g, dateEn(shown), 66, 156, 'rgba(33,29,26,0.8)', 0.95, 12); g.restore(); }
   // caption
   if (capBox) { g.save(); g.globalAlpha = capA; g.font = `500 42px ${SANS}`; g.textAlign = 'center';
     let y = SH - 64 - (capLines.length - 1) * 56; for (const ln of capLines) { halo(g, ln, SW / 2, y, INK, 0.94, 13); y += 56; } g.restore(); }
@@ -373,7 +384,7 @@ async function init() {
   BASE = await loadImg(`out/${C.canvas}_base.png`); try { WATER = await loadImg(`out/${C.canvas}_wateralpha.png`); } catch (e) { WATER = null; }
   for (const L of C.layers || (C.detail ? [C.detail] : [])) { const o = { ...L };
     o.F = await (await fetch(`out/${L.canvas}.json`)).json(); o.BASE = await loadImg(`out/${L.canvas}_base.png`);
-    try { o.WATER = await loadImg(`out/${L.canvas}_wateralpha.png`); } catch (e) { o.WATER = null; } o.FEATHER = feather(o.BASE); LAY.push(o); }
+    try { o.WATER = await loadImg(`out/${L.canvas}_wateralpha.png`); } catch (e) { o.WATER = null; } try { o.FEATHER = await loadImg(`out/${L.canvas}_feather.png`); } catch (e) { o.FEATHER = feather(o.BASE); } LAY.push(o); }
   if (C.zones) { const buf = await (await fetch(`out/${C.zones.bin}.bin`)).arrayBuffer(), h = new Int32Array(buf, 0, 4), [ZW, ZH] = h, N = ZW * ZH;
     let o = 16; const s0 = new Uint8Array(buf, o, N); o += N; o += (4 - o % 4) % 4 ? 0 : 0;
     const et = new Uint16Array(buf.slice(o, o + 6 * N)); o += 6 * N; const es = new Uint8Array(buf, o, 3 * N);
