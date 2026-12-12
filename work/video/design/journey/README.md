@@ -25,12 +25,16 @@ twenty seconds of shuttling New York - Philadelphia - Baltimore, tangled Midwest
   recorded (said so in the itinerary).
 - Checked: a frame a second through the whole clip; pairj.js shows the only single-frame changes are the date text.
 
-## Eretz Yisroel, 22 Tammuz - 6 Elul 5689 (journeys/il1929.py): eretz_yisroel1929.mp4, 101.5 s, 1080p60
-Rendered again on Modal with the 1915 rules for names (a name stays for its whole time in or near the picture; stops on
-the map from the start, the crowded ones round Tel Aviv and Yerushalayim named wherever they have room; no fade at the
-frame's edge) and without Netanya (founded February 1929, not yet a town that summer); same timing and camera as before
-(5 s pause in Yerushalayim). Checked at 2 frames a second and with jumps.py. speed.py shows the head above 300 px/s twice, briefly (about 450 px/s at 8.5 s, Berlin
-to Prague, and at 92.6 s, the way home through Europe). Share copy at crf 21.
+## Eretz Yisroel, 22 Tammuz - 6 Elul 5689 (journeys/il1929.py): eretz_yisroel1929.mp4, 108.2 s, 1080p60
+Dec 12, rendered on Modal (126 s) under the new name rules, with the owner's choice for crowded stops (his option 2): the
+stops round Yerushalayim and Tel Aviv come in once, as the camera closes in on arrival (13-27 s), and go once at the last
+pull-back (79-95 s); Yaffo and Bnei Brak only come in at the zoom on Tel Aviv (73 s). The camera never pulls back during
+the tour: Yerushalayim -> Samaria -> the Galil and straight back to Chevron, all at zoom 11.4 or closer. The views jlm,
+chevron, coast and telaviv are set so no name sits under the date or caption while the camera holds; Mikveh Yisroel ranks
+above Yaffo (it was flickering as Yaffo came and went). The Tzfas caption starts when he reaches the Galil (11 Aug 12:00),
+so the drive north has none. Names cross under the caption only while the map moves, 1 s at most. probeout.js: every stop
+one 'in' and one 'out'. jumps.py: only blips where the date changes on a still map. speed.py: 438 px/s at most.
+Share copy at crf 21.
 One continuous shot, no cuts or fades (the first version, three parts joined by dissolves, was rejected).
 - Riga - Berlin - Prague - Vienna - Udine - Trieste by train, by ship by Brindisi to Alexandria, by train by Benha to Kantara and
   across Sinai to Eretz Yisroel; there, the car trips (Tzfas, Meron, Teveria; Kever Rochel, Migdal Eder, Chevron; Tel Aviv, Yaffo,

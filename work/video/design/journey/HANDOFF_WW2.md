@@ -243,9 +243,10 @@ nothing should spike.
   map; the date box (its text's own size) and the caption box count like the edge: a name may pass under them while the map
   slides along (a stop up to 2.5 s, other names 1.25 s), else it is not on the map for that stretch. probeout.js lists any
   fade on screen and every pass under the date or caption; expect no fades. Keep the camera still while a caption is up.
-- **Crowded stops (open).** A stop that cannot have room for its whole time on screen is still named where it has room,
-  coming and going over half a second. In il1929 that is many stops round Tel Aviv and Yerushalayim as the camera pulls
-  back; the owner has not decided how to handle it.
+- **Crowded stops.** A stop that cannot have room for its whole time on screen is still named where it has room,
+  coming and going over half a second. Owner, Dec 12 (option 2): they come in once as the camera closes in on arrival and
+  go once at the last pull-back, so the camera never pulls back mid-tour. il1929 is done that way (README); `why.js`
+  says why a name is off at given moments (zoom, date or caption, which shown name it hits).
 - **Small stops.** A stop that is no major town ('small' in the itinerary, Orel in 1915) is drawn like a town.
 
 ## Known pitfalls
