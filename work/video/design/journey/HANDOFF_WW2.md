@@ -1,0 +1,221 @@
+# Handoff: the two WW2 clips
+
+Written at the end of the session that built everything below (Dec 2026), for the next session to finish the work without
+guessing. Read all of it before changing anything. The owner's words are quoted where they set a rule.
+
+## What the two clips are
+
+1. **pl1939**: the Frierdiker Rebbe's rescue. Otwock → Varsha (through the siege) → Berlin → Riga → by air to Stockholm →
+   Göteborg → past Bergen → New York, Sep 1939 to Mar 1940. Itinerary with sources: `journeys/pl1939.py`.
+2. **fr1940**: the Rebbe and Rebbetzin leave France. Paris → Vichy → Nice → Marseille → (Toulouse) → across Spain → Lisbon →
+   New York, Jun 1940 to Jun 1941. Itinerary with sources: `journeys/fr1940.py`.
+
+Each is one continuous shot, like the Eretz Yisroel 1929 and 1915 clips: no fades, no cuts, a steady pace, no jumps. The
+owner: "do them right … like by Napoleon" (no back and forth).
+
+## What is done
+
+- Itineraries, captions and camera views (`journeys/pl1939.py`, `journeys/fr1940.py`). **The captions are approved: do not
+  reword them and do not add any.**
+- All maps built, colour-matched and checked, in `out/`:
+  - pl1939: `w1939` (main), with sharper layers `w1939eu`, `w1939pl` and `w1939ny`;
+  - fr1940: `w1940` (main), with sharper layers `w1940fr` and `w1939ny`.
+  - Their specs are `work/video/design/frames_<name>.json` and they are entered in `frames.json`.
+- Railway lines (`data/naturalearth_roads/`) for every leg. Routing was tested and every rail leg routes.
+- The border pieces the zone scripts need: `data/history-ww2-zone-borders.json` (Stanford month sets S1939-09 and S1940-06).
+- One of the two Poland traces: `work/history/video_trace/ww2/sov_poland_1939.json` (Soviet-held area, 37 days).
+  - `axis_poland_1939.json` is also there, but it is not used. It came out noisy, with holes where the video's labels sit, so
+    the method changed to Poland's own blue area plus the Soviet area.
+- The zone scripts `zones1939.py` and `zones1940.py` are written but have **never been run**, because their traces are missing.
+- `journey.html` draws the zones: German-held hatched dark blue-grey, Soviet-held hatched dark red, a dark edge line. The
+  front slides between the traced days.
+
+## What is left, in order
+
+1. **Make the work folder**:
+   `bash work/video/design/journey/setup_workdir.sh /some/scratch/dir`. Everything below runs in `/some/scratch/dir/design`
+   unless it says otherwise.
+2. **Get the owner's video.**
+   - This is `ww2_4k.mp4`: the 4K "World War II Every Day with Army Sizes", from the Google Drive folder the owner shared on
+     Dec 11. It is not in the repo and must never be committed.
+   - If it can't be fetched, ask the owner to share it again. Don't work around bot checks.
+   - Put it in `/some/scratch/dir/video/`.
+   - The tracer also needs `ffmpeg` and `tesseract`.
+3. **Trace the two missing areas** (from `/some/scratch/dir/video`). Each takes a while; run it in the background.
+   - `python3 -I ../tools/tracer.py w2_pl_pol.json` makes `pol_poland_1939.json`, Poland's blue area day by day,
+     31 Aug to 8 Oct 1939.
+   - `python3 -I ../tools/tracer.py w2_fr_axis.json` makes `axis_france_1940.json`, the Axis olive area over France,
+     May to Jul 1940.
+   - Video timing, already in the configs:
+     - Poland: 13 Sep 1939 is at t = 5.71 s, 2.6 days per second;
+     - France: 15 Jun 1940 is at t = 110 s, 2.618 days per second.
+     - Each frame's date stamp is read by OCR and wins over this estimate when they are within 3 days.
+   - Colours, as OpenCV HSV (low hue, high hue, low sat, high sat, low val, high val):
+     - Axis olive 18-60, 28-95, 70-160;
+     - Soviet brown 6-17, 70-170, 110-215;
+     - Polish blue 100-116, 60-200, 140-240.
+   - The map fit is `fit_mill.json`: Miller projection, the same fit as for the WWI video.
+4. **Build the zones** (from `design/`):
+   - `python3 -I zones1939.py`
+   - `python3 -I zones1940.py`
+   - They write `out/zones19xx.bin`, `.json` and `_check.jpg`.
+5. **Check the zones before anything else.** Open each `_check.jpg` and compare it with known events. For Poland: the
+   Germans at Varsha by 8 Sep, the Soviets crossing on 17 Sep, Varsha surrendering on 27-28 Sep, the last fighting at Kock
+   on 6 Oct. For France: Sedan on 13-14 May, the coast at Abbeville on 20 May, Paris on 14 Jun, the armistice line from
+   25 Jun. Look for holes, specks and ragged coasts. The owner's standard is quoted under "The rules for front lines".
+6. **Make the clips**:
+   - `python3 -I journey.py pl1939`
+   - `python3 -I journey.py fr1940`
+   - Look at a few frames first, for example `CLIP=pl1939 node shootj.js 3 20 60`, which writes stills at those seconds.
+   - Then render with `CLIP=pl1939 node render_journey.js out/pl1939.mp4 4` (4 workers; roughly 10-15 min for 90 s).
+7. **Review every part** (see "How to check a clip").
+8. **Share copy, commit, push, send**:
+   - `ffmpeg -i out/X.mp4 -c:v libx264 -crf 21 -preset slow -pix_fmt yuv420p -movflags +faststart journey/X.mp4` (about
+     70 MB);
+   - add a README section;
+   - commit and push (see "Git");
+   - send the clip to the owner.
+
+## How the zones are made (zones1939.py, zones1940.py)
+
+**Our own map is the base, never the video's.** The video gives only who-holds-what, roughly; coasts and borders come from our data.
+
+**Poland** (zones1939.py):
+
+- Poland's area is our 1 Sep 1939 border polygon (set S1939-09).
+- Every day it is split into three: still Polish (the traced blue), Soviet (the traced brown), and the rest German.
+- Where our border and the video's disagree, the strip between them takes the state of its nearest neighbour.
+
+**France** (zones1940.py):
+
+- France's area is our June 1940 polygon (S1940-06), split by the traced olive.
+- From 25 Jun 1940 the zone is the exact armistice line from `data/history-demarcation-1940.geojson`, not a trace.
+
+**Cleaning, both scripts:**
+
+- close, then fill holes under 4000 km², then open, then majority smoothing;
+- so no holes, no specks, and the coastline is ours.
+
+**Between traced days** each pixel's change time is interpolated with distance transforms (fraction = d_old / (d_old + d_new)),
+so the front slides instead of jumping a day at a time.
+
+## The rules for front lines (the owner's words)
+
+- "Your front lines better be done properly man because I remember once you traced them and it was retarded as well as full of
+  holes as well as not properly with the coastlines".
+- "I didn't say you have to do stills first just do it properly man."
+
+So the zones must:
+
+- follow our coasts and borders exactly;
+- have no holes and no specks;
+- have a smooth front that moves steadily, never jumping a day at a time.
+
+Check the `_check.jpg` sheets and the rendered clip at full size.
+
+## The owner's standing rules (apply to every clip)
+
+**Talking to the owner:**
+
+- The owner reads on a phone: short, plain messages, no tables.
+- Never state guesses as facts. Say what is sourced and what is worked out.
+- When the owner says stop, stop. Never suggest contacting people.
+
+**Names:**
+
+- Always write **"Eretz Yisroel"** in full: in messages, commits, file names and READMEs. Never shorten it to "Eretz".
+- Use the Jewish names of towns (Varsha, not Warsaw).
+
+**Motion:**
+
+- One continuous shot: no fades, no cuts.
+- A steady pace on screen and no fast jumps (the screen-speed clock handles this; see the README).
+- Stops he only passes through are not marked as if they mattered ('through' places). The owner on the Eretz Yisroel clip:
+  "no need to mark the stops in Europe like they matter he should just pass through them / Same thing with Egypt".
+
+**How names look:**
+
+- No "goofy" highlighting of places: no growing dots, no pulsing labels.
+- Names never clip or pop in and out.
+- Everything is readable on a phone.
+
+**Captions:**
+
+- Only the approved captions; never add new ones.
+- Captions carry no dates (the date is already on top of the screen), except major yomei d'pagra.
+- Don't mention efforts to save the Jews of Russia (Brandeis).
+
+**Re-renders:** don't re-render the America clip (us1930) unless asked.
+
+## Security rules (verbatim, still in force)
+
+"Never commit the Apify token, never echo or print it, and don't work around the classifier's denial (it lives only in
+$S/.apify_token). Never ask the person to paste a token into chat. Don't work around bot checks or paywalls. Keep face sheets of
+crowds and children out of the public repo."
+
+Also keep these out of the repo:
+
+- the owner's videos, and frames or crops of them;
+- copyrighted book PDFs and OCR text.
+
+## How to check a clip (do this before saying it is good)
+
+**Contact sheets.** Make sheets at 2 frames a second and look at every one:
+`ffmpeg -i out/X.mp4 -vf "fps=2,scale=960:-1,tile=3x3" rev/s%02d.jpg`. Look for:
+
+- jumps;
+- names that fade out and back in, or that show for under a second;
+- a name that disappears for no reason;
+- captions over the action;
+- the head behind the date or caption box;
+- zones with holes, or a front that jumps.
+
+**Speeds.** `python3 -I speed.py out/X_clip.json` gives the head's and the map's px/s. The head should stay at or under about 300 px/s and
+nothing should spike.
+
+**Label probes** (in `design/`):
+
+- `node probeq.js 'Name' …` lists when each name is shown, in seconds.
+- `node probeb.js 'Name' t …` says what a name runs into at time t.
+- `node probet.js 'Name' t …` shows the zoom layout and the final alpha at time t.
+- `node probej.js 'Name' zoom` shows the side chosen for the name and its neighbours.
+- Set `CLIP=X` before each.
+
+## How names work now (changed in this session; read before touching journey.html)
+
+- **Sides.** Each name's side is chosen once, at the zoom the camera has over it, clear of the route and of more important names.
+- **Who shows.** Who shows is then decided frame by frame (`labelTimeline()` in journey.html):
+  - only names already on the map compete; a stop's name counts from the moment he reaches it;
+  - more important kinds win (stops, then countries, then marks, then towns, then regions);
+  - within a kind, a name already showing keeps its room before a newcomer gets it;
+  - a hidden name needs 10 px more room than a showing one keeps, and a 6% zoom margin. This hysteresis stops flicker.
+- **Fading.** A name fades in over 24 frames after it gets room, and is fully gone before it would lose it.
+- **Short showings.** A showing under 1.5 s is dropped.
+- **Screen zones.** Names also fade before the date box, the caption box and the screen edge.
+- **Why it changed.** The old layout went by zoom alone. Names hid behind stops not yet reached (Be'er Yaakov behind Rechovos,
+  days before Rechovos), and small zoom wobbles made names dip (Meron).
+
+## Known pitfalls
+
+- **Where a stop's name starts.** It appears at the frame he reaches it (tolerance 0.3 px). Making the tolerance tight again
+  made names appear only after he had left (Orel, 1915).
+- **Holds inside a stay.** They go in `holds` (date, seconds). A long stretch at a set pace goes in `spans`
+  (from, to, seconds). The invasion spans are already set: 14 s each.
+- **The zones overlay.** It is drawn on the layer named in `zones.layer` (w1939pl / w1940fr), so it is only seen where that
+  sharper layer shows.
+- **The page needs the zones.** It fails to load a clip whose `zones` bin is missing, so run the zone script first.
+- **Rebuilding a map** (not needed unless a map must change): `bash build_canvas.sh NAME`, then
+  `python3 -I match_detail.py PARENT NAME` for a layer. This needs:
+  - `../film/film.json`, built by `work/video/film/build_film.py` (see its README);
+  - DEM tiles that `base.py` downloads.
+- **Captions** are matched by date ranges in the itinerary. Moving a leg can move a caption off its event, so check the
+  caption timing on the contact sheets.
+
+## Git
+
+- Repo: yechezkelbinstok-dev/shluchim. Branch: `claude/bold-albattani-aqfnj9`. Push only there, and never open a PR.
+- Before every push run:
+  - `git remote set-url origin https://github.com/yechezkelbinstok-dev/shluchim`
+  - `git fetch -q origin claude/bold-albattani-aqfnj9 && git merge -q --no-edit FETCH_HEAD`
+  - `git push -q -u origin claude/bold-albattani-aqfnj9`
+- No model names in commits.

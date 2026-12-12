@@ -1,5 +1,5 @@
 # Trace one side's area, day by day, from a fixed-map "Every Day" video (Miller map, fitted at 1920x1080; frames read at 4K)
-import json, re, sys, datetime, subprocess, numpy as np, cv2
+import json, re, sys, os, tempfile, datetime, subprocess, numpy as np, cv2
 from pyproj import Transformer
 from shapely.geometry import Polygon, box
 from shapely.ops import unary_union
@@ -8,14 +8,15 @@ F = json.load(open(cfg['fit'])); s, tx, ty, _ = F['params']; SC = cfg.get('scale
 s, tx, ty = s * SC, tx * SC, ty * SC; W, H = 1920 * SC, 1080 * SC
 inv = Transformer.from_crs('+proj=mill', 'EPSG:4326', always_xy=True)
 def px2ll(u, v): return inv.transform((np.asarray(u) - tx) / s, -(np.asarray(v) - ty) / s)
+TMP = os.path.join(tempfile.gettempdir(), 'tracer_date.png')   # the date stamp, for tesseract
 M = {m: i + 1 for i, m in enumerate(['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'])}
 def frame(t):
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-ss', f'{t:.3f}', '-i', cfg['video'], '-frames:v', '1', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True).stdout
     return np.frombuffer(raw, np.uint8).reshape(H, W, 3)
 def read_date(a):
     crop = 255 - a[10 * SC:120 * SC, 20 * SC:350 * SC]; crop = cv2.resize(crop, (660, 220))
-    cv2.imwrite('/tmp/claude-0/s/938014850218/scratchpad/tools/_d.png', crop[..., ::-1])
-    txt = subprocess.run(['tesseract', '/tmp/claude-0/s/938014850218/scratchpad/tools/_d.png', '-', '--psm', '6'], capture_output=True, text=True).stdout.upper().replace('0CT', 'OCT')
+    cv2.imwrite(TMP, crop[..., ::-1])
+    txt = subprocess.run(['tesseract', TMP, '-', '--psm', '6'], capture_output=True, text=True).stdout.upper().replace('0CT', 'OCT')
     m = re.search(r'(\d{1,2})\s*([A-Z0]{3})\.?\s*(1[89]\d\d)', txt)
     if not m: return None
     try: return datetime.date(int(m.group(3)), M[m.group(2).replace('0', 'O')], int(m.group(1)))

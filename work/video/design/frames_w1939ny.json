@@ -1,0 +1,48 @@
+[
+ {
+  "name": "w1939ny",
+  "proj": "+proj=merc +lon_0=-25 +datum=WGS84",
+  "center": [
+   -73.8,
+   40.7048
+  ],
+  "k": 8.0,
+  "W": 2493,
+  "H": 1872,
+  "SS": 1,
+  "set": "S1939-09",
+  "towns": [
+   [
+    -74.006,
+    40.713,
+    "New York",
+    1
+   ],
+   [
+    -73.944,
+    40.678,
+    "Brooklyn",
+    2
+   ],
+   [
+    -74.172,
+    40.735,
+    "Newark",
+    2
+   ],
+   [
+    -73.79,
+    40.73,
+    "Queens",
+    3
+   ]
+  ],
+  "regions": [],
+  "story": [],
+  "heb": "",
+  "en": "19 March 1940",
+  "chapter": "THE FRIERDIKER REBBE",
+  "caption": "",
+  "river_rank": 6
+ }
+]

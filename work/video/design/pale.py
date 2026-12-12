@@ -3,7 +3,7 @@
 # Also the area held by Germany and Austria-Hungary on the frame's day in 1915 (our trace of the war video).
 import json, sys, os, re, datetime, numpy as np, shapefile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import front
-DEF_VALID = front.DEF['valid']
+# (front.DEFS holds every dated front; for_date picks the one for the frame's day)
 from pyproj import Transformer
 from shapely.geometry import shape, Polygon, box
 from shapely.ops import unary_union
@@ -72,6 +72,6 @@ for n in sys.argv[1:]:
         for l in F['borders']:
             ls = LS(l); parts(ls.difference(held), keep); parts(ls.intersection(held), faint)
         F['borders'], F['borders_faint'] = keep, faint
-        print('  held: Germany %.1f, Austria %.1f, Russia-in-Galicia %.2f sq deg; line simple %s' % (de.area, at.area, rh.area, L.is_simple))
+        rh = dict(zones).get('Held by Russia'); print('  held: Germany %.1f, Austria %.1f, Russia-in-Galicia %.2f sq deg; line simple %s' % (de.area, at.area, rh.area if rh is not None else 0, L.is_simple))
     json.dump(F, open(f'out/{n}.json', 'w'), separators=(',', ':'), ensure_ascii=False)
     print(n, year, 'pale', len(F['pale']), 'occupied', len(F['occupied']))

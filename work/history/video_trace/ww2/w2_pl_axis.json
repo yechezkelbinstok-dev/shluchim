@@ -1,0 +1,26 @@
+{
+ "video": "ww2_4k.mp4",
+ "fit": "fit_mill.json",
+ "scale": 2,
+ "hsv": [
+  18,
+  60,
+  28,
+  95,
+  70,
+  160
+ ],
+ "region": [
+  12,
+  47,
+  32,
+  58.5
+ ],
+ "anchor_date": "1939-09-13",
+ "anchor_t": 5.71,
+ "days_per_s": 2.6,
+ "from": "1939-08-31",
+ "to": "1939-10-08",
+ "out": "axis_poland_1939.json",
+ "about": "Axis-held area (the video's olive-grey), day by day, 31 Aug - 8 Oct 1939, traced from the owner's 4K 'World War II Every Day with Army Sizes'"
+}

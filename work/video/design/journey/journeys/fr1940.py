@@ -1,0 +1,54 @@
+# The Rebbe and Rebbetzin get out of France, 5 Sivan 5700 - 28 Sivan 5701 (11 Jun 1940 - 23 Jun 1941), as one continuous shot.
+# Stops and dates: veyadata route ramam, stops 53-59 (sources there): by train from Paris to Vichy, arriving erev Shavuos toward
+# evening; Vichy, Hotel Chateau d'Eau, until Av; Nice, Hotel Rochambeau, from 18-25 Av (29 Aug) for almost a year; the visas at the
+# American consulate in Marseille on 20 Nissan 5701 (17 Apr 1941); Marseille their last address (when they moved there is not
+# known: Iyar-Sivan); one night in Toulouse (uncertain); out of France at Cerbère; across Spain and Portugal to Lisbon, there on
+# 16 Sivan (11 Jun 1941); on 17 Sivan the Serpa Pinto; New York on Monday 28 Sivan (23 Jun 1941).
+# Worked out, not recorded (marked here): the hours of each journey; the day they moved to Marseille and the day they left it; the
+# line through Spain (by Barcelona and Madrid, the usual one); the ship's track (straight across).
+# Who held the ground (May - June 1940): zones1940.py, from the owner's "World War II Every Day" video (the Axis area traced day by
+# day) and, from the armistice of 25 June 1940, the demarcation line itself (data/history-demarcation-1940.geojson).
+# Captions: only the approved steps (new:rebbe-flight-1940, new:rebbe-nyc).
+JOURNEY = {
+ 'canvas': 'w1940', 'north_up': False, 'sharp': 1.25, 'simplify': 0.15, 'smooth': 2,
+ 'layers': [('w1940fr', (2.5, 3.5)), ('w1939ny', (12.0, 16.0))],
+ 'zones': {'bin': 'zones1940', 'layer': 'w1940fr', 'day0': '1940-05-09'},
+ 'tint': {'France': '#f0e0cc', 'Vichy France': '#f0e0cc', 'Germany': '#c9d7ec', 'Nazi Germany': '#c9d7ec', 'Belgium': '#e4e4d2', 'Netherlands': '#e4e4d2',
+          'Luxembourg': '#e4e4d2', 'Switzerland': '#ecd6d6', 'Swiss Confederation': '#ecd6d6', 'Italy': '#d6e4d0', 'Spain': '#efe4d0', 'Francoist Spain': '#efe4d0',
+          'Portugal': '#e2dcea', 'United Kingdom': '#ead8d8', 'Ireland': '#d6e4d0', 'Canada': '#e6dbe2', 'Dominion of Canada': '#e6dbe2'},
+ 'networks': {'rail': [('../ne_roads/rail_sw.geojson', 1.0)]}, 'box': (-10.5, 35.5, 11, 52),
+ 'places': {'Paris': (2.352, 48.857), 'Vichy': (3.426, 46.128), 'Lyon': (4.835, 45.764), 'Marseille': (5.37, 43.296), 'Nice': (7.262, 43.71),
+            'Toulouse': (1.444, 43.605), 'Cerbère': (3.166, 42.441), 'Barcelona': (2.173, 41.385), 'Madrid': (-3.704, 40.417), 'Lisbon': (-9.139, 38.722),
+            'New York': (-73.991, 40.771)},
+ 'unlabelled': ['Lyon', 'Toulouse', 'Cerbère', 'Barcelona', 'Madrid'],
+ 'through': ['Toulouse'],
+ 'start': '1940-05-09T18:00',
+ 'legs': [
+  dict(a='Paris', b='Vichy', mode='rail', dep='1940-06-11T07:00', arr='1940-06-11T18:00'),
+  dict(a='Vichy', b='Nice', mode='rail', via=['Lyon', 'Marseille'], dep='1940-08-28T08:00', arr='1940-08-29T10:00'),
+  dict(a='Nice', b='Marseille', mode='rail', dep='1941-05-12T09:00', arr='1941-05-12T15:00'),
+  dict(a='Marseille', b='Toulouse', mode='rail', dep='1941-06-06T08:00', arr='1941-06-06T16:00'),
+  dict(a='Toulouse', b='Lisbon', mode='rail', via=['Cerbère', 'Barcelona', 'Madrid'], dep='1941-06-07T08:00', arr='1941-06-10T20:00'),
+  dict(a='Lisbon', b='New York', mode='sea', via=[(-9.6, 38.6), (-20.0, 39.6), (-35.0, 40.6), (-50.0, 41.0), (-62.0, 40.7), (-70.0, 40.3), (-73.6, 40.35),
+       (-74.02, 40.55), (-74.03, 40.69), (-74.017, 40.73)], dep='1941-06-12T12:00', arr='1941-06-23T10:00'),
+ ],
+ 'holds': [('1940-05-09T18:00', 1.5)],
+ # the invasion of France at a set pace: seven weeks in about fourteen seconds
+ 'spans': [('1940-05-09T18:00', '1940-06-26T00:00', 14.0)],
+ 'stay': (0.4, 0.45), 'speed': 300, 'cam_speed': 450, 'passes': 8, 'ramp': 0.6, 'run_floor': 1.6, 'tail': 3.5,
+ 'captions': [
+  dict(text='As the Germans close in on Paris, the Rebbe and Rebbetzin flee by train to Vichy', **{'from': '1940-06-05T00:00', 'to': '1940-06-22T00:00'}),
+  dict(text='They move on to Nice, where they wait almost a year for visas', **{'from': '1940-08-27T00:00', 'to': '1941-01-15T00:00'}),
+  dict(text='After nearly a year of trying, the Rebbe and Rebbetzin finally get their visas, in Marseille', **{'from': '1941-04-17T00:00', 'to': '1941-05-20T00:00'}),
+  dict(text='They cross Spain to Lisbon, Portugal', **{'from': '1941-06-06T00:00', 'to': '1941-06-11T12:00'}),
+  dict(text='They sail from Lisbon on the Serpa Pinto', **{'from': '1941-06-11T12:00', 'to': '1941-06-21T00:00'}),
+  dict(text='Chof-Ches Sivan: the Rebbe and Rebbetzin arrive in New York', **{'from': '1941-06-22T12:00', 'to': '1941-06-25T00:00'}),
+ ],
+ 'views': {'france': (-3.5, 42.0, 9.0, 51.5), 'south': (1.0, 42.6, 8.5, 46.8), 'iberia': (-10.0, 37.6, 8.0, 45.0),
+           'atlantic': (-77.0, 33.0, -5.0, 48.0), 'ny': (-74.55, 40.45, -73.4, 41.05)},
+ 'camera': [('1940-05-09T18:00', 'france'), ('1940-08-20T00:00', 'south'), ('1941-06-01T00:00', 'iberia'), ('1941-06-12T00:00', 'atlantic'),
+            ('1941-06-21T12:00', 'ny')],
+ 'cam_sigma2': 0.3, 'ydrop': 0, 'zmax': 60, 'fit': (0.8, 0.78),
+ 'key': ['Paris', 'Vichy', 'Nice', 'Marseille', 'Lisbon', 'New York'],
+ 'importance': ['Paris', 'New York', 'Nice', 'Marseille', 'Vichy', 'Lisbon'],
+}

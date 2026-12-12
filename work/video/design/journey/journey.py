@@ -138,9 +138,26 @@ def build(J):
             for hd, s in holds.items():
                 if abs((hd - date).total_seconds()) < 1 and hd not in done: done.add(hd); add(s, date + datetime.timedelta(minutes=60))
         hold_at(D(J['start'])); prev_arr = D(J['start'])
+        SP = [(D(a_), D(b_), sec_) for a_, b_, sec_ in J.get('spans', [])]
+        def stay(a, b):
+            # a stay, cut at its pauses ('holds' inside it) and at stretches of the story shown at a set pace ('spans': from, to,
+            # seconds, e.g. the weeks of an invasion); the rest of the stay is quick (stay_time of its remaining days)
+            cuts = {a, b} | {h for h in holds if a < h < b and h not in done}
+            for s0, s1, _ in SP:
+                for c_ in (s0, s1):
+                    if a < c_ < b: cuts.add(c_)
+            cuts = sorted(cuts); span = lambda p, q: next((x for x in SP if x[0] <= p and q <= x[1]), None)
+            plain = sum((q - p).total_seconds() for p, q in zip(cuts, cuts[1:]) if not span(p, q)) / 86400
+            tp = stay_time(plain) if plain > 0 else 0
+            for p, q in zip(cuts, cuts[1:]):
+                sp = span(p, q); last = kf[-1][1]
+                if q <= last: continue
+                if sp: add(sp[2] * (q - max(p, last)).total_seconds() / (sp[1] - sp[0]).total_seconds(), q)
+                else: add(max(0.05, tp * (q - max(p, last)).total_seconds() / 86400 / plain), q)
+                if q != b: hold_at(q)
         for run in runs:
             L0, L1 = legs[run[0]], legs[run[-1]]; dep = D(L0['dep'])
-            if dep > prev_arr: add(stay_time((dep - prev_arr).total_seconds() / 86400), dep)
+            if dep > prev_arr: stay(prev_arr, dep)
             hold_at(dep)
             # screen length of the run: the canvas length weighted by the zoom at each point
             sel = (pd_ >= L0['d0'] - 1e-6) & (pd_ <= L1['d1'] + 1e-6); ds = pd_[sel]
@@ -154,6 +171,16 @@ def build(J):
             for j0, j1 in zip(run, run[1:]):
                 tj = t0 + float(np.interp(np.interp(legs[j0]['d1'], ds, sig), pos, tau)); dl_ = min(0.2, (tj - kf[-1][0]) * 0.4)
                 kf.append((tj - dl_, D(legs[j0]['arr']))); kf.append((tj + dl_, D(legs[j1]['dep'])))
+            # the date follows him: keyframes every 0.4 s by where he is (each leg's hours spread evenly over its length), so
+            # the date does not race ahead at the start of a trip after a stay and then crawl
+            jt = [kf_[0] for kf_ in kf if kf_[0] > t0]
+            for tq in np.arange(t0 + 0.4, t0 + T - 0.3, 0.4):
+                if any(abs(tq - x) < 0.3 for x in jt): continue
+                dq = float(np.interp(np.interp(tq - t0, tau, pos), sig, ds)); Lq = next((legs[j] for j in run if legs[j]['d0'] - 1e-6 <= dq <= legs[j]['d1'] + 1e-6), legs[run[-1]])
+                uq = (dq - Lq['d0']) / max(1e-6, Lq['d1'] - Lq['d0']); kf.append((float(tq), D(Lq['dep']) + (D(Lq['arr']) - D(Lq['dep'])) * uq))
+            kf.sort(key=lambda e: e[0])
+            for i_ in range(1, len(kf)):                # never backwards
+                if kf[i_][1] < kf[i_ - 1][1]: kf[i_] = (kf[i_][0], kf[i_ - 1][1])
             t = t0 + T; kf.append((t, D(L1['arr']))); prev_arr = D(L1['arr']); hold_at(prev_arr)
         add(J.get('tail', 2.5), prev_arr + datetime.timedelta(minutes=30))
         NF, ts, sec = mono(kf); dates = [D(J['start']) + datetime.timedelta(seconds=float(s)) for s in sec]
@@ -166,9 +193,22 @@ def build(J):
         return kf, NF, sec, dates, list(dist)
 
     # ---- camera: a few set views (boxes in lon/lat), each from a date on, glided between; or, without views, leg by leg
+    # sharper maps of parts of the main map (same projection): main px = x0 + s * layer px; each fades in over its zoom range
+    LAYERS = []
+    for name, z0 in J.get('layers', [(J['detail'], J.get('detail_zoom', (1.6, 3.2)))] if J.get('detail') else []):
+        Sd = {s_['name']: s_ for s_ in json.load(open('frames.json'))}[name]; xcd, ycd = T.transform(*Sd['center']); kd = Sd['k'] / 1000; sc = k / kd
+        x0 = W / 2 + (xcd - xc) * k - Sd['W'] / 2 * sc; y0 = H / 2 - (ycd - yc) * k - Sd['H'] / 2 * sc
+        LAYERS.append({'canvas': name, 's': sc, 'x0': x0, 'y0': y0, 'z0': list(z0), 'ext': [x0, y0, x0 + Sd['W'] * sc, y0 + Sd['H'] * sc], 'kz': Sd['k'] / S['k']})
+    def zcap(x, y):                                     # never closer than the sharpest map under the camera can show crisply
+        z = J.get('sharp', 99)
+        for L in LAYERS:
+            e = L['ext']; mx, my = (e[2] - e[0]) * 0.12, (e[3] - e[1]) * 0.12
+            if e[0] + mx < x < e[2] - mx and e[1] + my < y < e[3] - my: z = max(z, L['kz'] * J.get('sharp', 99))
+        return z
     def box_cam(b):
         bw, bh = max(b[2] - b[0], 1), max(b[3] - b[1], 1); fw, fh = J.get('fit', (0.72, 0.62)); z = min(SW * fw / bw, SH * fh / bh)
-        z = min(max(z, max(SW / W, SH / H)), J.get('zmax', 1.5)); return np.array([(b[0] + b[2]) / 2, (b[1] + b[3]) / 2 + J.get('ydrop', 40) / z, math.log(z)])
+        z = min(max(z, max(SW / W, SH / H)), J.get('zmax', 1.5), zcap((b[0] + b[2]) / 2, (b[1] + b[3]) / 2))
+        return np.array([(b[0] + b[2]) / 2, (b[1] + b[3]) / 2 + J.get('ydrop', 40) / z, math.log(z)])
     LB = [box_cam(J.get('box_override', {}).get(i, L['box'])) for i, L in enumerate(legs)]
     def trans_dur(a, b):                                # seconds a move from view a to view b needs (smoothstep), to stay under cam_speed
         G = np.array([[x, y] for x in (-760, 0, 760) for y in (-390, 0, 390)], float); us = np.linspace(0, 1, 401)
@@ -244,7 +284,7 @@ def build(J):
     places = {}
     for nm, d in visits:
         if nm not in P or nm in J.get('unlabelled', []) or nm in J.get('passed', []) or nm in through: continue
-        q = places.setdefault(nm, {'name': J.get('labels', {}).get(nm, nm), 'xy': px(*P[nm]), 'visits': [], 'key': nm in J.get('key', P.keys()), 'major': nm in J.get('major', P.keys())})
+        imp = J.get('importance', []); q = places.setdefault(nm, {'name': J.get('labels', {}).get(nm, nm), 'xy': px(*P[nm]), 'visits': [], 'key': nm in J.get('key', P.keys()), 'imp': imp.index(nm) if nm in imp else len(imp)})
         q['visits'].append(round(d, 1))
     # the dot sits on the route: the nearest route point to the place
     pa_ = np.array([[p[0], p[1]] for p in path])
@@ -262,11 +302,9 @@ def build(J):
         j = int(np.argmin(dd))
         if dd[j] ** 0.5 > 6: continue
         marks.append({'name': J.get('labels', {}).get(nm, nm), 'x': round(path[j][0], 2), 'y': round(path[j][1], 2), 'd': round(float(pd2[j]), 2)})
-    detail = None
-    if J.get('detail'):                                  # a sharper map of one region, same projection: main px = x0 + s * detail px
-        Sd = {s_['name']: s_ for s_ in json.load(open('frames.json'))}[J['detail']]; xcd, ycd = T.transform(*Sd['center']); kd = Sd['k'] / 1000; sc = k / kd
-        detail = {'canvas': J['detail'], 's': sc, 'x0': W / 2 + (xcd - xc) * k - Sd['W'] / 2 * sc, 'y0': H / 2 - (ycd - yc) * k - Sd['H'] / 2 * sc, 'z0': J.get('detail_zoom', (1.6, 3.2))}
-    return {'canvas': J['canvas'], 'marks': marks, 'detail': detail, 'minor_zoom': J.get('minor_zoom', 0), 'title': J.get('title', ''), 'tint': J.get('tint', {}), 'stop_date': J.get('stop_date'),
+    zones = dict(J['zones']) if J.get('zones') else None
+    if zones and os.path.exists(f"out/{zones['bin']}.json"): zones['day0'] = json.load(open(f"out/{zones['bin']}.json"))['day0']   # the zone data's own first day
+    return {'canvas': J['canvas'], 'zones': zones, 'marks': marks, 'layers': [{k_: v for k_, v in L.items() if k_ in ('canvas', 's', 'x0', 'y0', 'z0')} for L in LAYERS], 'title': J.get('title', ''), 'tint': J.get('tint', {}), 'stop_date': J.get('stop_date'),
             'path': [[round(p[0], 1), round(p[1], 1)] for p in path], 'pathd': [round(p[2], 1) for p in path],
             'legs': [{'d0': round(L['d0'], 1), 'd1': round(L['d1'], 1), 'mode': L['mode']} for L in legs],
             'places': list(places.values()), 'captions': caps,

@@ -6,7 +6,10 @@
 import importlib.util, os
 _s = importlib.util.spec_from_file_location('c', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'il1929common.py')); c = importlib.util.module_from_spec(_s); _s.loader.exec_module(c)
 JOURNEY = {
- 'canvas': 'w1929eu', 'detail': 'w1929il2', 'detail_zoom': (1.8, 3.6), 'north_up': True, 'simplify': 0.12, 'smooth': 2,
+ 'canvas': 'w1929eu', 'north_up': True,
+ # two sharper maps over the main one: Egypt to Lebanon (4 px/km), Eretz Yisroel (9 px/km); the camera never goes closer than
+ # 1.25 times what the map under it holds ('sharp'), so nothing is ever blown up soft or jagged
+ 'layers': [('w1929me', (1.0, 1.4)), ('w1929il2', (3.2, 4.4)), ('w1929dan', (10.0, 12.5))], 'sharp': 1.25, 'simplify': 0.12, 'smooth': 2,
  'tint': c.TINT, 'networks': c.NETS_IL, 'box': (-2, 29, 37, 58.5), 'places': c.PLACES,
  'passed_first': ['Rechovos', 'Lod'],
  'passed': ['Be’er Yaakov', 'Battir', 'Shechem', 'Afula'],
@@ -61,14 +64,16 @@ JOURNEY = {
   dict(text=c.LEAVE, **{'from': '1929-08-22T07:00', 'to': '1929-09-12T00:00'}),
  ],
  'views': {'baltic': (12.0, 51.6, 26.2, 57.4), 'central': (11.2, 45.2, 18.6, 53.0), 'sea': (12.5, 30.0, 33.0, 46.0), 'egypt': (29.0, 29.7, 35.6, 32.6),
-           'south': (34.0, 31.15, 35.45, 32.15), 'jlm': (34.75, 31.55, 35.55, 32.0), 'north': (35.0, 31.72, 35.72, 33.14), 'chevron': (34.85, 31.42, 35.45, 31.86),
+           'south': (34.0, 31.15, 35.45, 32.15), 'jlm': (34.75, 31.55, 35.55, 32.0), 'north': (35.0, 31.72, 35.72, 33.14), 'chevron': (34.85, 31.42, 35.45, 31.86), 'galil': (35.2, 32.62, 35.75, 33.08),
            'coast': (34.6, 31.72, 35.35, 32.2), 'telaviv': (34.70, 31.98, 34.95, 32.13), 'exit': (34.0, 31.1, 35.0, 32.05),
            'alps': (7.0, 45.3, 15.0, 49.5), 'west': (-1.8, 47.6, 9.2, 50.4)},
  'camera': [('1929-07-30T06:00', 'baltic'), ('1929-07-31T09:00', 'central'), ('1929-08-02T15:00', 'sea'), ('1929-08-06T12:00', 'egypt'), ('1929-08-07T21:00', 'south'),
-            ('1929-08-08T08:00', 'jlm'), ('1929-08-10T18:00', 'north'), ('1929-08-12T19:30', 'chevron'), ('1929-08-14T06:00', 'jlm'), ('1929-08-18T18:00', 'coast'),
+            ('1929-08-08T08:00', 'jlm'), ('1929-08-10T18:00', 'north'), ('1929-08-11T13:00', 'galil'), ('1929-08-12T12:00', 'north'), ('1929-08-12T19:30', 'chevron'), ('1929-08-14T06:00', 'jlm'), ('1929-08-18T18:00', 'coast'),
             ('1929-08-19T14:30', 'telaviv'), ('1929-08-22T08:00', 'exit'), ('1929-08-22T15:00', 'egypt'), ('1929-08-23T15:00', 'sea', 0.1), ('1929-08-27T06:00', 'alps'),
             ('1929-09-09T12:00', 'west')],
- 'cam_sigma': 1.3, 'ydrop': 0, 'zmax': 20, 'fit': (0.78, 0.76),
+ 'cam_sigma': 1.3, 'ydrop': 0, 'zmax': 30, 'fit': (0.78, 0.76),
  'key': list(c.PLACES.keys()),
- 'major': ['Riga', 'Berlin', 'Vienna', 'Trieste', 'Brindisi', 'Alexandria', 'Yerushalayim', 'Tzfas', 'Chevron', 'Tel Aviv', 'Baden-Baden', 'Paris', 'Le Havre'], 'minor_zoom': 3.2,
+ # which name wins where two would collide (most important first)
+ 'importance': ['Yerushalayim', 'Riga', 'Tzfas', 'Chevron', 'Tel Aviv', 'Meron', 'Teveria', 'Kever Rochel', 'Petach Tikva', 'Yaffo', 'Rechovos',
+                'Motza', 'Migdal Eder', 'Bnei Brak', 'Mikveh Yisroel', 'Lod'],
 }
