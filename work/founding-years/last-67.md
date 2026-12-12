@@ -520,3 +520,34 @@ is not shown here).
   Achim, Hashmonaim, Bat Hefer, Neve Ilan, Ein Kerem, Yitzhar (there by 5763), Olesh (5784 is a building), Bansko.
   chabad.info's yearly "new shluchim" roundups (2022, 2023) have none of the others. Chabadpedia's 50 settlement
   pages (kfar Achim to Bnei Yehuda) give nothing for the houses left.
+
+## Batch il-03 (Dec 12): Eretz Yisroel houses matched to their own shliach's record
+Owner, Dec 12: "do a founding year pass ... in Israel places that have a shliach in the Rebbe's impact that maybe just
+hasn't been matched to a center" (his idea of the same day: many centers may be undated only because they were never
+matched to their shluchim). `tools/il-shluchim/` (recs.py flattens the site's bulk arrays, match3.py matches, build.py
+writes the batch; run from the scratchpad, paths as arguments). 72 start years, all LOW.
+- The Rebbe's Impact read again Dec 12: 1,550 Shliach (couple) records in Eretz Yisroel. 321 Israeli listings had no year.
+- Why earlier rounds missed them: Round 7 wanted the exact spelling, a record within 20 km, and dropped every couple year
+  5 or more years before the chabad.org listing. Here: the listing's director (or its first person when none is marked)
+  by first name and surname through a consonant skeleton (Kurtzvail/Kurzweil, Leviev/Leviov, Tiechtel/Taichtel,
+  Oirechman), anywhere in the country, kept only when the record names the listing's own town. The site's coordinates
+  in Eretz Yisroel are often wrong (Kidron placed at Eilat, Otniel and Hashmona'im far off), so distance is not used.
+- Rules: houses only (36 schools, preschools, shuls, kollelim, mikvaos and programs have their director's record, but a
+  couple's year is not when a school opened); not after the listing (by2004: 2004 at the latest); no 2026 records;
+  not when the couple's record already dates another house of theirs; the town's own founding checked (Wikidata).
+- Each note says what the record is and its doubts: a couple's year can be when they began as shluchim, not when this
+  house opened (Akko: the Oirechmans' record says 1973, Chabadpedia has him coming to Akko in 5740); for 21 the record is
+  5+ years before the listing (Amirim 2005 listed 2025, Yad Binyamin 2005 listed 2025, Bar Giyora 2008, Kidron 2007, Nir
+  Israel 2006, Haifa activities 1977 listed 2022 ...); 25 neighborhood or campus houses whose couple is also listed at
+  the city's main house (the year may be when they joined the city's shluchim).
+- Kiryat Yam 1978 fits Chabadpedia (by 1978). Chevel Azza 1983 (the Kirshnzafts; the record is at Nitsan, where Gush
+  Katif's families moved in 2005). Nofim Modi'in is listed twice on chabad.org; both get 2025.
+- Not used: Bat Khefer (the Karasiks' 1990; Bat Hefer was founded in 1996), Akko Shichun (the 1973 is Natan Oirechman's
+  Akko year; listed 2026), Netivot Maarev HaChodesh (the Yidgars' 2018 already dates their Chabad Youth), Migdal (the
+  Gruzmans' record is at Tiberias), Kiryat Shmuel (Oirechman's names Kiryat Yam), Kiryat Chaim (2007, after 2004), Ein
+  Kerem (2011, after its 2007 listing), the Cardo (2010, after 2004), Safed Oranim (the namesake's record is Mevaseret
+  Zion's), Torat Chaim Tel Aviv (only a non-director's record).
+- Left: 249 Israeli listings without a year. 178 of the 321 listed no people at all (mostly shuls, preschools, kollelim
+  in cities with dozens of shluchim), so nothing can tie a couple to them; 204 had no record of their director.
+- Seen on the way, not fixed: three of our own dots look misplaced: Chabad of Emanuel (32.089, 34.776, in Tel Aviv),
+  Chabad Adora (32.771, 35.03, by Haifa) and Chabad of Chof HaZahav (31.864, 34.737, by Ashdod, not Netanya).

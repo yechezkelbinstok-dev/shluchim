@@ -1,32 +1,19 @@
 # Founding years: every listing still undated
 
-US + Canada, 41 listings without a year (mikvahs apart: 19). Per shetach: first the listings on dots with no year at all, then those sharing a dot that is already dated (the dot shows the earliest year there). After each: what we have ('by' = the latest it could have started; 'by 2004' is mostly only the directory's first day) and the chabad.org id. Regenerate: `python3 work/founding-years/undated.py`.
+US + Canada, 48 listings without a year (mikvahs apart: 18). Per shetach: first the listings on dots with no year at all, then those sharing a dot that is already dated (the dot shows the earliest year there). After each: what we have ('by' = the latest it could have started; 'by 2004' is mostly only the directory's first day) and the chabad.org id. Regenerate: `python3 work/founding-years/undated.py`.
 
-## new-york-city: 6
+## new-york-city: 7
+
+**No year at the dot (1)**
+- Chabad Colleges Downtown Brooklyn, Brooklyn (Eliyahu Raskin) — nothing found yet · 3211263
 
 **On a dated dot (6)**
-- Camp F.R.E.E. - Gan Israel, Brooklyn (Mayer Okunov) — by 2004 · 159405
+- CYP - F.R.E.E., Brooklyn (Dovid Okonov) — nothing found yet · 5955485
 - Chabad Hebrew School, Great Neck (Yoseph Y. Geisinsky) — by 2004 · 120059
-- Chabad Lubavitch of Boro Park, Brooklyn (Aron Ginsberg) — by 2004 · 118340
-- F.R.E.E. Educational Center - Ohel Dovid, Brooklyn (Mayer Okunov) — by 2004 · 223158
+- Chabad at CUMC, New York (Yudi Shmotkin) — nothing found yet · 4861143
 - Gan Israel Day Camp, Merrick (Chana Kramer) — by 2004 · 119471
 - Hebrew School, Valley Stream (Itty Goldshmid) — by 2004 · 118924
-
-## florida: 5
-
-**No year at the dot (2)**
-- Chabad Chayil - Highland Lakes Jewish Center, Miami (Moishe Kievman) — 1985–1989 · 117601
-- Chabad Day School, Maitland (Devorah Leah Dubov) — 1985–2004 · 119969
-
-**On a dated dot (3)**
-- Beis Chana School for Girls, Miami (Avrohom Korf) — nothing found yet · 120125
-- Chabad Hebrew School, Melbourne (Shulamit Konikov) — nothing found yet · 120130
-- Gan Israel Day Camp, Miami (Mendel Weiss) — nothing found yet · 120127
-
-**Mikvahs, out of the counts (3)**
-- Mikvah Beit Yosef, Panama City Beach — 2018–2020 · 4629871
-- Mikvah Cape Coral, Cape Coral — nothing found yet · 3511251
-- Mikvah, Sarasota (Chaim S. Steinmetz) — by 2004 · 119142
+- JLI - F.R.E.E., Brooklyn — nothing found yet · 5955538
 
 ## west-coast: 5
 
@@ -34,7 +21,7 @@ US + Canada, 41 listings without a year (mikvahs apart: 19). Per shetach: first 
 - Mivtzoim, Los Angeles — by 2004 · 119728
 
 **On a dated dot (4)**
-- Talmud Torah, Las Vegas (Dina Harlig) — by 2004 · 119961
+- Camp Gan Israel, Camarillo (Yosef Muchnik) — nothing found yet · 520208
 - The Garden School-Chabad Preschools, Los Angeles (Boruch S. Cunin) — by 2004 · 120085
 - The Ryzman Family Hebrew School, Tarzana (Yanky Kahn) — by 2004 · 119940
 - Westside Hebrew School, Los Angeles (Amitai Yemini) — by 2004 · 120081
@@ -43,18 +30,52 @@ US + Canada, 41 listings without a year (mikvahs apart: 19). Per shetach: first 
 - Mikvah Israel, S. Diego (Leah Fradkin) — by 2004 · 120098
 - Mikvah, Reno (Chaya Sara Cunin) — by 2006 · 405427
 
-## new-jersey: 4
+## ontario: 5
 
-**No year at the dot (1)**
+**No year at the dot (4)**
+- Aleph Champ Hebrew School - Allenby, Toronto — nothing found yet · 2991533
+- Aleph Champ Hebrew School - Summit Heights, Toronto — nothing found yet · 2991535
+- The Jewish Learning Institute, Toronto (Menachem Gansburg) — after 2006 · 735367
+- The Jewish Women's Circle, Toronto (Chana S. Gansburg) — after 2006 · 735370
+
+**On a dated dot (1)**
+- Bais Chaya Mushka, Thornhill — by 2004 · 118898
+
+## florida: 4
+
+**No year at the dot (2)**
+- Chabad Chayil - Highland Lakes Jewish Center, Miami (Moishe Kievman) — 1985–1989 · 117601
+- Chabad Day School, Maitland (Devorah Leah Dubov) — 1985–2004 · 119969
+
+**On a dated dot (2)**
+- Beis Chana School for Girls, Miami (Avrohom Korf) — nothing found yet · 120125
+- Gan Israel Day Camp, Miami (Mendel Weiss) — nothing found yet · 120127
+
+**Mikvahs, out of the counts (3)**
+- Mikvah Beit Yosef, Panama City Beach — 2018–2020 · 4629871
+- Mikvah Cape Coral, Cape Coral — nothing found yet · 3511251
+- Mikvah, Sarasota (Chaim S. Steinmetz) — by 2004 · 119142
+
+## new-jersey: 3
+
+**No year at the dot (2)**
 - Chabad House of Vineland, Vineland (Yisroel Rapoport) — 1987–1990 · 117661
+- Simha Maftsir Preschool, Wayne — after 2018 · 5653140
 
-**On a dated dot (3)**
-- Chabad Early Learning Center, Rockaway (Sarah Herson) — 1988–2004 · 118912
-- Congregation Levi Yitzchak, Morristown (Chaim Schapiro) — not researched · 119957
+**On a dated dot (1)**
 - David Hoffman Hebrew School, Rockaway (Sarah Herson) — 1988–2004 · 120058
 
 **Mikvahs, out of the counts (1)**
 - Mikvah Bais Chana, Morristown — nothing found yet · 119959
+
+## quebec: 3
+
+**No year at the dot (2)**
+- Chabad Melling, Côte St. Luc — not researched · extra-ca-chabad-melling
+- Chabad V.s.L. & Chabad Bois Franc, Ville S. Laurent (Schneur Silberstein) — by 1995 · 118494
+
+**On a dated dot (1)**
+- Beth Hamedrash Lubavitch, Montreal (Itzchok Hendel) — by 1990 · 119156
 
 ## eastern-new-york: 3
 
@@ -69,29 +90,36 @@ US + Canada, 41 listings without a year (mikvahs apart: 19). Per shetach: first 
 - Mikvah Ma'ayan Chaya, Poughkeepsie — by 2004 · 120141
 - Mikvah, Monticello (Rochel Chanowitz) — by 2004 · 119795
 
-## quebec: 2
+## texas: 2
 
 **No year at the dot (1)**
-- Chabad V.s.L. & Chabad Bois Franc, Ville S. Laurent (Schneur Silberstein) — by 1995 · 118494
+- Chabad at Rice University, Houston (Shmuel Slonim) — by 2004 · 157731
 
 **On a dated dot (1)**
-- Beth Hamedrash Lubavitch, Montreal (Itzchok Hendel) — by 1990 · 119156
+- Friendship Garden, Houston (Dovid Goldstein) — nothing found yet · 4952330
 
-## ontario: 2
+**Mikvahs, out of the counts (2)**
+- Mikvah Chaya Mushka, El Paso (Chana Greenberg) — nothing found yet · 119660
+- Mikvah Tahara, Austin (Rochel Levertov) — not researched · 119659
 
-**On a dated dot (2)**
-- Bais Chaya Mushka, Thornhill — by 2004 · 118898
-- Mesivta Lubavitch Toronto, Toronto (Zalman Oster) — by 2004 · 118407
+## washington: 2
+
+**No year at the dot (2)**
+- Chai Center of Greater Seattle, Seattle (Elazar Bogomilsky) — by 2004 · 118399
+- Smile on Seniors, Issaquah (Shalom Dovber Farkash) — nothing found yet · 4237766
+
+**Mikvahs, out of the counts (1)**
+- Riki's Mikvah, Issaquah (Nechama Farkash) — by 2018 · 4237756
+
+## southern-nevada: 1
+
+**On a dated dot (1)**
+- Talmud Torah, Las Vegas (Dina Harlig) — by 2004 · 119961
 
 ## upstate-new-york: 1
 
 **On a dated dot (1)**
 - Torah Temimah School, Buffalo (Shmaryahu Charitonow) — by 1976 · 119464
-
-## ottawa: 1
-
-**On a dated dot (1)**
-- Congregation Lubavitch, Ottawa (Yehoshua Botnick) — by 2004 · 118409
 
 ## illinois: 1
 
@@ -103,18 +131,10 @@ US + Canada, 41 listings without a year (mikvahs apart: 19). Per shetach: first 
 **On a dated dot (1)**
 - Semach Sedek Shul, S. Euclid (Yossi Marozov) — 1970–1975 · 119647
 
-## arizona: 1
+## pennsylvania: 1
 
 **On a dated dot (1)**
-- Mazal Tov Gifts - Book Store, Scottsdale (Yossi Levertov) — by 2004 · 119846
-
-## washington: 1
-
-**No year at the dot (1)**
-- Chai Center of Greater Seattle, Seattle (Elazar Bogomilsky) — by 2004 · 118399
-
-**Mikvahs, out of the counts (1)**
-- Riki's Mikvah, Issaquah (Nechama Farkash) — by 2018 · 4237756
+- The Shul at Yardley, Yardley — by 2011 · 1618143
 
 ## maryland: 1
 
@@ -133,9 +153,6 @@ US + Canada, 41 listings without a year (mikvahs apart: 19). Per shetach: first 
 
 **No year at the dot (1)**
 - WCRJ Community Center, Denver (Aharon Sirota) — by 2004 · 118888
-
-**Mikvahs, out of the counts (1)**
-- Mikvah Mei Menachem, Colorado Springs (Zelda Liberow) — by 2009 · 890052
 
 ## kentucky: 1
 
@@ -165,6 +182,11 @@ US + Canada, 41 listings without a year (mikvahs apart: 19). Per shetach: first 
 **Mikvahs, out of the counts (1)**
 - Mikvah Lubavitch, Pittsburgh — by 2004 · 120027
 
+## north-shore-of-massachusetts: 1
+
+**No year at the dot (1)**
+- Chabad of Beverly-Salem, Beverly (Menachem Barber) — nothing found yet · 402434
+
 ## michigan: 0
 
 **Mikvahs, out of the counts (1)**
@@ -174,12 +196,6 @@ US + Canada, 41 listings without a year (mikvahs apart: 19). Per shetach: first 
 
 **Mikvahs, out of the counts (1)**
 - Mikvah Lubavitch, Worcester (Rochel Fogelman) — by 2004 · 119446
-
-## texas: 0
-
-**Mikvahs, out of the counts (2)**
-- Mikvah Chaya Mushka, El Paso (Chana Greenberg) — nothing found yet · 119660
-- Mikvah Tahara, Austin (Rochel Levertov) — not researched · 119659
 
 ## vermont: 0
 

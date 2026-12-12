@@ -55,9 +55,10 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
     maps rebuilt as sharper layers (design.py -> terrain.py -> fix_lakes/fix_rivers/merge_borders/labels -> base.py;
     needs ne/SR_HR.tif and ne/NE2_HR_LC_SR_W_DR.tif, and the elevation tiles base.py downloads). Captions: both
     clips' approved ones only.
-- **Dec 12, the owner's idea, to check after the videos (not asked to do yet):** many undated centers, in Eretz Yisroel
+- **Dec 12, done for Eretz Yisroel (batch il-03, 72 LOW years; last-67.md "Batch il-03"):** undated houses matched to their own director's couple record in The Rebbe's Impact (spellings matched, the record naming the listing's town). Not done yet: the same pass outside Eretz Yisroel.
+- **Dec 12, the owner's idea:** many undated centers, in Eretz Yisroel
   and elsewhere, may lack a year only because the center is not matched to its shluchim in the emissary records (which
-  say when each shliach went out). Matching them could date many at once. Not checked: how many it would cover is unknown.
+  say when each shliach went out). Eretz Yisroel: done (above); the rest of the world not checked yet.
 - **"That many gone in 1 year?"** (asked about the 29 Morocco villages whose `endEstimate` is 1956; not answered yet).
   The honest answer: no source says they all went in 1956. The documents only say each was gone between Jan 1955 (or
   Feb 1954) and Oct 1959; 1956 for all 29 is my simplification from the Jewish Agency's emigration counts (1955 about
