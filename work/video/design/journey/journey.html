@@ -302,6 +302,7 @@ function draw(t) {
     let ta = 1; if (L.f0 !== undefined) ta = ease((f - L.f0) / 60); if (ta <= 0.003) continue;
     const box = [x + L.b[0], y + L.b[1], x + L.b[2], y + L.b[3]]; const za = (L.af ? L.af[f] : alphaAt(L, s)) * zoneA(box);
     vis.push({ L, x, y, ta, za }); }
+  window.VIS = vis;
   for (const { L, x, y, ta, za } of vis) { const st = ST[L.kind]; if (!st.dot) continue;
     // a stop's dot stays once he has been there (it marks the route); before that it comes and goes with its name
     const reached = (L.kind === 'place' || L.kind === 'mark') && dist >= (L.kind === 'place' ? L.q.visits[0] : L.q.d) - 0.3;
