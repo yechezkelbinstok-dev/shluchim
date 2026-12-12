@@ -6,18 +6,24 @@ A general engine for a journey on the map, made from the 1812 clip (../flight181
   to the next leg), captions. Writes `out/NAME_clip.json`.
 - `journey.html?clip=NAME`: draws a frame (pure in t). Tints and state lines are cut out of the water with
   `out/<canvas>_wateralpha.png`. Rails solid, sea lanes dashed; each town lights up when reached and grows while he is there.
-- `CLIP=us1930 node shootj.js 1 10 20` stills; `CLIP=us1930 node render_journey.js out/us1930.mp4 4` the video (60 fps).
+- `CLIP=us1930 node shootj.js 1 10 20` stills; `CLIP=us1930 node render_journey.js out/us1930.mp4 4` the video (60 fps);
+  `CLIP=us1930 node pairj.js 588` what changes between two frames (in the page itself).
 - Run from a folder that has `fonts/plex` and `out/` (the design scratch folder; the built America canvas is in `out/` here).
 
-## America, Elul 5689 - Tammuz 5690 (journeys/us1930.py) - state at hand-off
-Built: canvas `w1930us` (spec in ../frames.json; base, map json, water mask in out/), clip data out/us1930_clip.json (73 s).
-Stills checked; no full render yet. Dates, times and what is inferred are commented in journeys/us1930.py (veyadata route
-usa1929). Known to fix before rendering:
-1. Detroit - St. Louis: the waypoints (Fort Wayne, Lafayette) make an odd loop south of Chicago; the Natural Earth rails lack
-   the Wabash line west of Lafayette. Try fewer waypoints or a plain shortest path, and look at it.
-2. The 1929 border data (Cliopatria) draws the Canada - US line through the Great Lakes as a staircase; mask the borders out
-   of the water too (layer() in journey.html), or draw the lake boundary smoother.
-3. Watch the whole clip (contact sheet every half second, and ../flight1812/jumps.py on the render) before sending.
+## America, Elul 5689 - Tammuz 5690 (journeys/us1930.py): us1930.mp4, 61 s, 1080p60
+Redone after the first render (another session's) was rejected: muddy khaki land, the camera re-zooming on every train,
+twenty seconds of shuttling New York - Philadelphia - Baltimore, tangled Midwest lines.
+- Shows where he stayed and how he got there; the one-day trips back to New York (14 and 24 Kislev, 13 Teves) are left out.
+- A few calm set views (harbor, East Coast, the run to Chicago, the Midwest, all, New England), glided between ('camera' and
+  'views' in the itinerary), instead of a zoom per leg.
+- No tint on the United States (it is the whole stage), Canada light; borders and outlines from Natural Earth
+  (fix_border_ne.py; the border has not moved since 1929, and the 1929 set drew it as a staircase round the lakes).
+  Relief calmer (exaggerate 2.0 in the canvas spec). Route with a light casing; sea lanes dashed.
+- A caption for each stage from the records: arrival, Philadelphia and Baltimore, Justice Brandeis, Chicago, Detroit,
+  the Governor in Boston, Hoover, sailing home.
+- Detroit - St. Louis drawn by way of Chicago, the St. Louis express by Pittsburgh and Philadelphia: the lines are not
+  recorded (said so in the itinerary).
+- Checked: a frame a second through the whole clip; pairj.js shows the only single-frame changes are the date text.
 
 ## Eretz Yisroel, Tammuz - Elul 5689 (not started)
 veyadata route `eretz` (62 stops with dates and how he travelled): Riga - Berlin - Prague - Vienna - Udine - Trieste by train;

@@ -7,7 +7,8 @@
 // draw(t) is pure in t (seconds), so frames can be rendered in any order and in parallel. journey.html?clip=us1930
 const cv = document.getElementById('c'), g = cv.getContext('2d'), SW = 1920, SH = 1080, FPS = 60;
 const SANS = "'IBM Plex Sans'", HEB = "'IBM Plex Sans Hebrew'", INK = '#211d1a', ROUTE = '#9e2c24';
-const TINT = { 'United States of America': '#f0dcc4', 'British Colonial Empire': '#e8cfd6', 'Canada': '#e8cfd6', 'Dominion of Canada': '#e8cfd6' };
+// the United States is the whole stage, so it keeps the land's own colour; Canada is set apart, lightly
+const TINT = { 'British Colonial Empire': '#e6dbe2', 'Canada': '#e6dbe2', 'Dominion of Canada': '#e6dbe2' };
 const soft = (h, k) => { const n = parseInt(h.slice(1), 16), c = [n >> 16, (n >> 8) & 255, n & 255].map(v => Math.round(v + (255 - v) * k)); return `rgb(${c})`; };
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x)), lerp = (a, b, t) => a + (b - a) * t, ease = x => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
 // ---- Hebrew dates
@@ -61,7 +62,8 @@ function draw(t) {
   for (const L of C.legs) { if (L.d0 >= dist) break; const e = Math.min(dist, L.d1), pts = [];
     for (let i = 0; i < P.length; i++) if (D[i] >= L.d0 && D[i] <= e) pts.push(W2S(P[i][0], P[i][1]));
     if (dist < L.d1) pts.push(W2S(hx, hy)); if (pts.length < 2) continue;
-    g.lineWidth = L.mode === 'sea' ? 2.6 : 3.0; g.setLineDash(L.mode === 'sea' ? [9, 7] : []); line(g, pts); g.stroke(); }
+    g.save(); g.shadowColor = 'transparent'; g.strokeStyle = 'rgba(250,247,240,0.55)'; g.lineWidth = L.mode === 'sea' ? 0 : 7; g.setLineDash([]); if (g.lineWidth) { line(g, pts); g.stroke(); } g.restore();
+    g.lineWidth = L.mode === 'sea' ? 2.8 : 3.6; g.setLineDash(L.mode === 'sea' ? [10, 8] : []); line(g, pts); g.stroke(); }
   g.setLineDash([]); g.restore();
   const taken = [[40, 30, 640, 180], [0, SH - 150, SW, SH]];
   const fits = r => r[0] > 20 && r[2] < SW - 20 && r[1] > 20 && r[3] < SH - 20 && !taken.some(z => r[0] < z[2] && r[2] > z[0] && r[1] < z[3] && r[3] > z[1]);
@@ -74,7 +76,7 @@ function draw(t) {
     g.save(); g.globalAlpha = ap; g.shadowColor = 'rgba(0,0,0,0.3)'; g.shadowBlur = 4; g.shadowOffsetY = 1; g.fillStyle = '#fbf9f4'; g.beginPath(); g.arc(x, y, lerp(r0, 9, m), 0, 7); g.fill(); g.restore();
     g.save(); g.globalAlpha = ap; g.fillStyle = INK; g.beginPath(); g.arc(x, y, lerp(r0 * 0.63, 5.8, m), 0, 7); g.fill(); g.restore(); }
   if (here < 0.999) { const [x, y] = W2S(hx, hy); g.save(); g.globalAlpha = 1 - here; g.fillStyle = ROUTE; g.beginPath(); g.arc(x, y, 5.5, 0, 7); g.fill(); g.fillStyle = '#fbf9f4'; g.beginPath(); g.arc(x, y, 2.2, 0, 7); g.fill(); g.restore(); taken.push([x - 8, y - 8, x + 8, y + 8]); }
-  for (const { q, ap, m } of [...PL].sort((a, b) => b.m - a.m)) { const [x, y] = W2S(q.x, q.y), sz = lerp(q.key ? 24 : 20, 36, m), fo = lerp(1, 1.5, m);
+  for (const { q, ap, m } of [...PL].sort((a, b) => b.m - a.m)) { const [x, y] = W2S(q.x, q.y), sz = lerp(q.key ? 26 : 21, 38, m), fo = lerp(1, 1.5, m);
     g.font = `${q.key ? 600 : 500} ${sz}px ${SANS}`; const w = g.measureText(q.name).width;
     for (const [dx, dy, al] of [SIDES[q.side || 0], ...SIDES]) { const lx = x + dx * fo, ly = y + dy * fo + 6 * m, r = al === 'left' ? [lx, ly - sz, lx + w, ly + 6] : [lx - w, ly - sz, lx, ly + 6];
       if (!fits(r)) continue; taken.push(r); g.save(); g.globalAlpha = ap; g.textAlign = al; halo(g, q.name, lx, ly, INK, 0.95, lerp(7, 10, m)); g.restore(); break; } }

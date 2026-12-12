@@ -105,6 +105,14 @@ def build(J):
             f0 = int(np.searchsorted(sec, (pa - D(J['start'])).total_seconds())); f1 = int(np.searchsorted(sec, (dep - D(J['start'])).total_seconds()))
             u = (f - f0) / max(1, f1 - f0); u = u * u * (3 - 2 * u)
             tgt[f] = LB[i - 1] * (1 - u) + LB[i] * u if i else LB[0]
+    # or: a few set views (boxes in lon/lat), each from a date on; the camera glides between them (calmer than leg by leg)
+    if J.get('camera'):
+        def view(b):
+            xs, ys = zip(*[px(lo, la) for lo in (b[0], b[2]) for la in (b[1], b[3])] + [px((b[0] + b[2]) / 2, b[3])])
+            return box_cam([min(xs), min(ys), max(xs), max(ys)])
+        VS = [(D(d), view(J['views'][v])) for d, v in J['camera']]
+        for f, dt in enumerate(dates):
+            tgt[f] = next((c for d, c in reversed(VS) if dt >= d), VS[0][1])
     sig = J.get('cam_sigma', 0.7) * FPS; kk = np.arange(-int(3 * sig), int(3 * sig) + 1); w = np.exp(-kk**2 / (2 * sig * sig)); w /= w.sum()
     cam = np.stack([np.convolve(np.pad(tgt[:, c], (len(kk) // 2, len(kk) // 2), mode='edge'), w, mode='valid') for c in range(3)], 1)
     out_cam = []
