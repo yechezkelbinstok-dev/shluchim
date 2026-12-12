@@ -48,10 +48,8 @@ JOURNEY = {
  'stay': (0.3, 0.36), 'leg': (0.85, 1.6),
  'captions': [
   dict(text='Yud-Beis Elul: the Frierdiker Rebbe arrives in New York, and spends the Yomim Noraim in Brownsville', **{'from': '1929-09-17T00:00', 'to': '1929-12-15T09:00'}),
-  dict(text='A month in Philadelphia, with a great farbrengen on Yud-Tes Kislev; then three weeks in Baltimore', **{'from': '1929-12-15T09:00', 'to': '1930-02-08T14:00'}),
+  dict(text='He travels to Jewish communities across America', **{'from': '1929-12-15T09:00', 'to': '1930-02-08T14:00'}),
   dict(text='Yud-Aleph Shevat: thousands come out to greet him at the station in Chicago, where he stays until after Pesach', **{'from': '1930-02-08T14:00', 'to': '1930-04-27T08:00'}),
-  dict(text='In Detroit some ten thousand people greet him at the station; from there to St. Louis', **{'from': '1930-04-27T08:00', 'to': '1930-05-12T17:00'}),
-  dict(text='Chof-Ches Sivan: in Boston, the Governor of Massachusetts receives him', **{'from': '1930-06-15T08:00', 'to': '1930-06-29T09:00'}),
   dict(text='Yud-Daled Tammuz: President Hoover receives him at the White House', **{'from': '1930-07-09T23:00', 'to': '1930-07-16T00:00'}),
   dict(text='Chof-Aleph Tammuz: he sails back to Europe, and by Elul he is home in Riga', **{'from': '1930-07-17T11:00', 'to': '1930-08-01T00:00'}),
  ],

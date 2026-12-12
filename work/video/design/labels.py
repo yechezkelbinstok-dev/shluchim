@@ -12,6 +12,7 @@ L = {
                    (19.6, 46.9, 'HUNGARY', 'c'), (19.0, 51.6, 'POLAND', 'c'), (24.2, 55.6, 'LITHUANIA', 'c'), (25.8, 56.75, 'LATVIA', 'c'), (19.6, 43.6, 'YUGOSLAVIA', 'c'),
                    (21.8, 39.6, 'GREECE', 'c'), (30.4, 29.4, 'EGYPT', 'c'), (25.2, 45.8, 'ROMANIA', 'c'), (33.0, 39.2, 'TURKEY', 'c'), (31.5, 53.6, 'SOVIET UNION', 'c'), (25.0, 42.7, 'BULGARIA', 'c')],
  'w1929il':      [(35.0, 31.2, 'ERETZ YISROEL', 'c'), (36.4, 31.5, 'TRANSJORDAN', 'c'), (33.7, 30.95, 'EGYPT', 'c'), (36.6, 33.25, 'SYRIA', 'c')],
+ 'w1929il2':     [(35.0, 31.2, 'ERETZ YISROEL', 'c'), (36.4, 31.5, 'TRANSJORDAN', 'c'), (33.7, 30.95, 'EGYPT', 'c'), (36.6, 33.25, 'SYRIA', 'c')],
  'w1930us':      [(-78.0, 44.55, 'CANADA', 'c'), (-84.6, 39.0, 'UNITED STATES', 'c')],
  'a3_chicago':    [(-79.6, 45.3, 'CANADA', 'c'), (-84.2, 38.7, 'UNITED STATES', 'c')],
  'p1_arrest':     [(35.0, 58.6, 'RUSSIAN EMPIRE', 'c'), (21.6, 53.6, 'PRUSSIA', 'c'), (27.6, 53.2, 'PALE OF SETTLEMENT', 'pale')],

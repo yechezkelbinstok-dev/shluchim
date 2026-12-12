@@ -21,15 +21,28 @@ function gem(n) { const L = [[90,'צ'],[80,'פ'],[70,'ע'],[60,'ס'],[50,'נ'],[
   for (const [v, c] of L) while (n >= v) { o += c; n -= v; }
   return o.length > 1 ? o.slice(0, -1) + '״' + o.slice(-1) : o + '׳'; }
 const hebFull = m => { const P = Object.fromEntries(fmtP.formatToParts(new Date(m)).map(x => [x.type, x.value])); return gem(+P.day) + ' ' + (HM[P.month] || P.month) + ' ' + gem(+P.year % 1000); };
-let F, C, BASE, WATER, S = 1, TX = 0, TY = 0, TOWNS = [];
+let F, C, BASE, WATER, F2, BASE2, WATER2, FEATHER, S = 1, TX = 0, TY = 0, TOWNS = [], MW = [1, 0, 0, 1, 0, 0];
 // draw something in world space on a layer, cut the water out of it, and put it on the map with the given blend
 const lyc = document.createElement('canvas'); lyc.width = SW; lyc.height = SH; const ly = lyc.getContext('2d');
-function layer(fn, mode) {
-  ly.setTransform(1, 0, 0, 1, 0, 0); ly.globalCompositeOperation = 'source-over'; ly.clearRect(0, 0, SW, SH); ly.setTransform(S, 0, 0, S, TX, TY); fn(ly);
-  if (WATER) { ly.globalCompositeOperation = 'destination-out'; ly.drawImage(WATER, 0, 0); ly.globalCompositeOperation = 'source-over'; }
-  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = mode; g.drawImage(lyc, 0, 0); g.restore();
+function layer(fn, mode, m = MW, water = WATER, target = g) {
+  ly.setTransform(1, 0, 0, 1, 0, 0); ly.globalCompositeOperation = 'source-over'; ly.clearRect(0, 0, SW, SH); ly.setTransform(...m); fn(ly);
+  if (water) { ly.globalCompositeOperation = 'destination-out'; ly.drawImage(water, 0, 0); ly.globalCompositeOperation = 'source-over'; }
+  target.save(); target.setTransform(1, 0, 0, 1, 0, 0); target.globalCompositeOperation = mode; target.drawImage(lyc, 0, 0); target.restore();
 }
-const W2S = (x, y) => [x * S + TX, y * S + TY];
+// world (main canvas pixels) to screen: the camera's centre, zoom and turn (north kept up on a conic map)
+const W2S = (x, y) => [MW[0] * x + MW[2] * y + MW[4], MW[1] * x + MW[3] * y + MW[5]];
+const D2M = (x, y) => [C.detail.x0 + C.detail.s * x, C.detail.y0 + C.detail.s * y];
+const dlc = document.createElement('canvas'); dlc.width = SW; dlc.height = SH; const dl = dlc.getContext('2d');
+// one map's layers (base, tints, rivers, lakes, borders) with the given world-to-screen matrix
+function drawWorld(c, m, Fx, base, water, sc) {
+  c.setTransform(...m); c.imageSmoothingQuality = 'high'; c.drawImage(base, 0, 0);
+  layer(q => { q.save(); path(q, Fx.land); q.clip('evenodd'); for (const fl of Fx.fills) { const col = TINT[fl.n] || (C.tint || {})[fl.n]; if (!col) continue; q.fillStyle = soft(col, 0.45); path(q, fl.p); q.fill('evenodd'); } q.restore(); }, 'multiply', m, water, c);
+  c.setTransform(...m); c.save(); c.lineJoin = 'round'; c.lineCap = 'round';
+  for (const [rk, l] of Fx.rivers2) { c.strokeStyle = rk <= 4 ? 'rgba(62,108,142,0.85)' : 'rgba(70,115,148,0.6)'; c.lineWidth = (rk <= 2 ? 2.1 : rk <= 4 ? 1.6 : rk <= 6 ? 1.05 : 0.8) / sc; line(c, l); c.stroke(); }
+  c.restore(); c.save(); path(c, Fx.lakes); c.clip('nonzero'); c.drawImage(base, 0, 0); c.restore();
+  if (Fx.states && Fx.states.length) layer(q => { q.strokeStyle = 'rgba(60,52,46,0.22)'; q.lineWidth = 1 / sc; for (const l of Fx.states) { line(q, l); q.stroke(); } }, 'source-over', m, water, c);
+  c.setTransform(...m); c.strokeStyle = 'rgba(62,50,44,0.55)'; c.lineWidth = 1.3 / sc; c.lineJoin = 'round'; for (const l of Fx.borders) { line(c, l); c.stroke(); }
+}
 function path(c, polys) { c.beginPath(); for (const p of polys) for (const r of p) { r.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); c.closePath(); } }
 function line(c, l) { c.beginPath(); l.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); }
 // text with a soft paper glow, no boxes
@@ -40,20 +53,17 @@ function pointAt(d) { const P = C.path, D = C.pathd; let lo = 1, hi = D.length -
   const i = clamp(lo, 1, D.length - 1), u = clamp((d - D[i - 1]) / Math.max(1e-6, D[i] - D[i - 1]), 0, 1); return [P[i - 1][0] + (P[i][0] - P[i - 1][0]) * u, P[i - 1][1] + (P[i][1] - P[i - 1][1]) * u]; }
 
 function draw(t) {
-  const f = clamp(Math.round(t * FPS), 0, C.frames.date.length - 1), date = C.frames.date[f], dist = C.frames.dist[f], [cx, cy, s] = C.frames.cam[f];
-  S = s; TX = SW / 2 - cx * s; TY = SH / 2 - cy * s;
+  const f = clamp(Math.round(t * FPS), 0, C.frames.date.length - 1), date = C.frames.date[f], dist = C.frames.dist[f], [cx, cy, s, rot = 0] = C.frames.cam[f];
+  const co = Math.cos(rot) * s, si = Math.sin(rot) * s; MW = [co, si, -si, co, SW / 2 - (co * cx - si * cy), SH / 2 - (si * cx + co * cy)]; S = s;
   g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#8fadbf'; g.fillRect(0, 0, SW, SH);
-  g.setTransform(s, 0, 0, s, TX, TY); g.imageSmoothingQuality = 'high'; g.drawImage(BASE, 0, 0);
-  // country tints, kept off the water (lakes and bays the border data runs across)
-  layer(c => { c.save(); path(c, F.land); c.clip('evenodd'); for (const fl of F.fills) { const col = TINT[fl.n] || (C.tint || {})[fl.n]; if (!col) continue; c.fillStyle = soft(col, 0.45); path(c, fl.p); c.fill('evenodd'); } c.restore(); }, 'multiply');
-  // rivers by size, lakes back from the base, state lines, borders
-  g.save(); g.lineJoin = 'round'; g.lineCap = 'round';
-  for (const [rk, l] of F.rivers2) { g.strokeStyle = rk <= 4 ? 'rgba(62,108,142,0.85)' : 'rgba(70,115,148,0.6)'; g.lineWidth = (rk <= 2 ? 2.1 : rk <= 4 ? 1.6 : rk <= 6 ? 1.05 : 0.8) / s; line(g, l); g.stroke(); }
-  g.restore();
-  g.save(); path(g, F.lakes); g.clip('nonzero'); g.drawImage(BASE, 0, 0); g.restore();
-  if (F.states && F.states.length) layer(c => { c.strokeStyle = 'rgba(60,52,46,0.22)'; c.lineWidth = 1 / s; for (const l of F.states) { line(c, l); c.stroke(); } }, 'source-over');
-  g.setTransform(s, 0, 0, s, TX, TY);
-  g.strokeStyle = 'rgba(62,50,44,0.55)'; g.lineWidth = 1.3 / s; g.lineJoin = 'round'; for (const l of F.borders) { line(g, l); g.stroke(); }
+  drawWorld(g, MW, F, BASE, WATER, s);
+  // the sharper map of the region, in the same place, coming in as the camera closes on it (it only sharpens; nothing moves)
+  let dA = 0;
+  if (C.detail && BASE2) { dA = ease((s - C.detail.z0[0]) / (C.detail.z0[1] - C.detail.z0[0]));
+    if (dA > 0.003) { const k = C.detail.s, md = [MW[0] * k, MW[1] * k, MW[2] * k, MW[3] * k, MW[0] * C.detail.x0 + MW[2] * C.detail.y0 + MW[4], MW[1] * C.detail.x0 + MW[3] * C.detail.y0 + MW[5]];
+      dl.setTransform(1, 0, 0, 1, 0, 0); dl.clearRect(0, 0, SW, SH); drawWorld(dl, md, F2, BASE2, WATER2, s * k);
+      dl.setTransform(...md); dl.globalCompositeOperation = 'destination-in'; dl.drawImage(FEATHER, 0, 0, BASE2.width, BASE2.height); dl.globalCompositeOperation = 'source-over';
+      g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = dA; g.drawImage(dlc, 0, 0); g.restore(); } }
   // ---- screen space from here
   g.setTransform(1, 0, 0, 1, 0, 0);
   const P = C.path, D = C.pathd, [hx, hy] = pointAt(dist);
@@ -69,14 +79,24 @@ function draw(t) {
   const fits = r => r[0] > 20 && r[2] < SW - 20 && r[1] > 20 && r[3] < SH - 20 && !taken.some(z => r[0] < z[2] && r[2] > z[0] && r[1] < z[3] && r[3] > z[1]);
   const RP = []; for (let i = 0; i < P.length; i += 2) RP.push(W2S(P[i][0], P[i][1]));
   const clear = r => !RP.some(p => p[0] > r[0] - 3 && p[0] < r[2] + 3 && p[1] > r[1] - 3 && p[1] < r[3] + 3);
+  // places he only passed through: a small mark and name once the line has reached them
+  for (const q of C.marks || []) { if (q.d > dist + 0.5 || C.places.some(p => p.name === q.name && p.visits[0] <= dist + 40 / s)) continue; const ap = ease(((dist - q.d) * s + 6) / 12), [x, y] = W2S(q.x, q.y);
+    g.save(); g.globalAlpha = ap; g.fillStyle = '#fbf9f4'; g.beginPath(); g.arc(x, y, 4, 0, 7); g.fill(); g.fillStyle = 'rgba(33,29,26,0.8)'; g.beginPath(); g.arc(x, y, 2.4, 0, 7); g.fill();
+    g.font = `400 19px ${SANS}`; const w = g.measureText(q.name).width; taken.push([x - 6, y - 6, x + 6, y + 6]); g.globalAlpha = ap * ease((s - C.minor_zoom) / (C.minor_zoom * 0.4 || 1)); if (g.globalAlpha < 0.01) { g.restore(); continue; }
+    for (const [dx, dy, al] of [SIDES[q.side || 0], ...SIDES]) { const r = al === 'left' ? [x + dx, y + dy - 17, x + dx + w, y + dy + 4] : [x + dx - w, y + dy - 17, x + dx, y + dy + 4];
+      if (!fits(r)) continue; taken.push(r); g.textAlign = al; halo(g, q.name, x + dx, y + dy - 2, 'rgba(40,35,31,0.85)', 0.85, 6); break; }
+    g.restore(); }
+  g.textAlign = 'left';
   // the places: each appears as he comes up to it the first time, and grows while he is there (any visit)
-  const PL = C.places.filter(q => q.visits[0] <= dist + 30).map(q => ({ q, ap: ease((dist - q.visits[0] + 30) / 30), m: q.visits.reduce((a, d) => Math.max(a, ease(1 - Math.abs(dist - d) / 20)), 0) }));
+  const PL = C.places.filter(q => q.visits[0] <= dist + 40 / s).map(q => ({ q, ap: ease(((dist - q.visits[0]) * s + 40) / 40), m: q.visits.reduce((a, d) => Math.max(a, ease(1 - Math.abs(dist - d) * s / 24)), 0) }));
   const here = PL.reduce((a, k) => Math.max(a, k.m), 0);
   for (const { q, ap, m } of PL) { const [x, y] = W2S(q.x, q.y), r0 = q.key ? 6 : 4.5; taken.push([x - 9, y - 9, x + 9, y + 9]);
     g.save(); g.globalAlpha = ap; g.shadowColor = 'rgba(0,0,0,0.3)'; g.shadowBlur = 4; g.shadowOffsetY = 1; g.fillStyle = '#fbf9f4'; g.beginPath(); g.arc(x, y, lerp(r0, 9, m), 0, 7); g.fill(); g.restore();
     g.save(); g.globalAlpha = ap; g.fillStyle = INK; g.beginPath(); g.arc(x, y, lerp(r0 * 0.63, 5.8, m), 0, 7); g.fill(); g.restore(); }
   if (here < 0.999) { const [x, y] = W2S(hx, hy); g.save(); g.globalAlpha = 1 - here; g.fillStyle = ROUTE; g.beginPath(); g.arc(x, y, 5.5, 0, 7); g.fill(); g.fillStyle = '#fbf9f4'; g.beginPath(); g.arc(x, y, 2.2, 0, 7); g.fill(); g.restore(); taken.push([x - 8, y - 8, x + 8, y + 8]); }
-  for (const { q, ap, m } of [...PL].sort((a, b) => b.m - a.m)) { const [x, y] = W2S(q.x, q.y), sz = lerp(q.key ? 26 : 21, 38, m), fo = lerp(1, 1.5, m);
+  for (const { q, ap: ap0, m } of [...PL].sort((a, b) => b.m - a.m)) { const [x, y] = W2S(q.x, q.y), sz = lerp(q.key ? 26 : 21, 38, m), fo = lerp(1, 1.5, m);
+    // far out, only the main places keep their names (the dots stay); the others come in as the camera closes
+    const ap = q.major === false ? ap0 * Math.max(m, ease((s - C.minor_zoom) / (C.minor_zoom * 0.4))) : ap0; if (ap < 0.01) continue;
     g.font = `${q.key ? 600 : 500} ${sz}px ${SANS}`; const w = g.measureText(q.name).width;
     for (const [dx, dy, al] of [SIDES[q.side || 0], ...SIDES]) { const lx = x + dx * fo, ly = y + dy * fo + 6 * m, r = al === 'left' ? [lx, ly - sz, lx + w, ly + 6] : [lx - w, ly - sz, lx, ly + 6];
       if (!fits(r)) continue; taken.push(r); g.save(); g.globalAlpha = ap; g.textAlign = al; halo(g, q.name, lx, ly, INK, 0.95, lerp(7, 10, m)); g.restore(); break; } }
@@ -84,16 +104,16 @@ function draw(t) {
   // countries, then state names (faint), then towns
   g.textAlign = 'center';
   // countries first; then the Jewish regions (italic, fainter), each only where it does not run into a country or a place
-  for (const [wx, wy, n, kind] of (F.labels || []).filter(l => l[3] !== 'region')) { const [x, y] = W2S(wx, wy); if (x < 80 || x > SW - 80 || y < 40 || y > SH - 170) continue;
-    g.font = `500 23px ${SANS}`; g.letterSpacing = '10px'; halo(g, n, x, y, 'rgba(48,40,36,0.5)', 0.6, 6); const w = g.measureText(n).width; taken.push([x - w / 2 - 6, y - 22, x + w / 2 + 6, y + 8]); }
-  for (const [wx, wy, n] of (F.labels || []).filter(l => l[3] === 'region')) { const [x, y] = W2S(wx, wy); if (x < 80 || x > SW - 80 || y < 40 || y > SH - 170) continue;
+  for (const [wx, wy, n, kind] of window.LBL[dA > 0.5 ? 1 : 0].filter(l => l[3] !== 'region')) { const [x, y] = W2S(wx, wy); if (x < 80 || x > SW - 80 || y < 40 || y > SH - 170) continue;
+    g.font = `500 23px ${SANS}`; g.letterSpacing = '10px'; const w = g.measureText(n).width, r = [x - w / 2 - 6, y - 22, x + w / 2 + 6, y + 8]; if (!fits(r)) continue; halo(g, n, x, y, 'rgba(48,40,36,0.5)', 0.6, 6); taken.push(r); }
+  for (const [wx, wy, n] of window.LBL[dA > 0.5 ? 1 : 0].filter(l => l[3] === 'region')) { const [x, y] = W2S(wx, wy); if (x < 80 || x > SW - 80 || y < 40 || y > SH - 170) continue;
     g.font = `italic 500 20px ${SANS}`; g.letterSpacing = '5px'; const w = g.measureText(n).width, r = [x - w / 2 - 6, y - 20, x + w / 2 + 6, y + 6];
     if (!fits(r) || !clear(r)) continue; taken.push(r); halo(g, n, x, y, 'rgba(96,74,58,0.62)', 0.6, 6); }
   g.letterSpacing = '3px'; g.font = `italic 400 17px ${SANS}`;
   for (const [wx, wy, n] of F.state_names || []) { const [x, y] = W2S(wx, wy); const w = g.measureText(n.toUpperCase()).width, r = [x - w / 2 - 4, y - 16, x + w / 2 + 4, y + 5];
     if (x < 60 || x > SW - 60 || y < 40 || y > SH - 170 || !fits(r) || !clear(r)) continue; taken.push(r); halo(g, n.toUpperCase(), x, y, 'rgba(96,80,66,0.42)', 0.5, 5); }
   g.letterSpacing = '0px'; g.textAlign = 'left';
-  for (const [wx, wy, n, rk, side] of TOWNS) { if (rk > (s > 1.1 ? 3 : s > 0.75 ? 2 : 1)) continue; if (C.places.some(q => Math.hypot(q.x - wx, q.y - wy) < 30 / Math.max(s, 0.5))) continue;
+  for (const [wx, wy, n, rk, side] of window.TWN[dA > 0.5 ? 1 : 0]) { if (rk > (s > 1.1 ? 3 : s > 0.75 ? 2 : 1)) continue; if (C.places.some(q => Math.hypot(q.x - wx, q.y - wy) < 30 / s) || (C.marks || []).some(q => Math.hypot(q.x - wx, q.y - wy) < 30 / s)) continue;
     const [x, y] = W2S(wx, wy); if (x < 30 || x > SW - 30 || y < 30 || y > SH - 160) continue;
     g.font = `400 20px ${SANS}`; const w = g.measureText(n).width; if (!fits([x - 4, y - 4, x + 4, y + 4])) continue;
     const [dx, dy, al] = SIDES[side || 0], r = al === 'left' ? [x + dx, y + dy - 18, x + dx + w, y + dy + 4] : [x + dx - w, y + dy - 18, x + dx, y + dy + 4];
@@ -114,16 +134,30 @@ async function init() {
   C = await (await fetch(`out/${clip}_clip.json`)).json(); F = await (await fetch(`out/${C.canvas}.json`)).json();
   BASE = new Image(); BASE.src = `out/${C.canvas}_base.png`; await BASE.decode();
   try { WATER = new Image(); WATER.src = `out/${C.canvas}_wateralpha.png`; await WATER.decode(); } catch (e) { WATER = null; }
-  TOWNS = F.towns.map(t => t.slice());
-  // one side for each name, chosen once (clear of the whole route and of country names), so names never jump sides
+  let LBL2 = [], TOWNS2 = [];
+  if (C.detail) { F2 = await (await fetch(`out/${C.detail.canvas}.json`)).json();
+    BASE2 = new Image(); BASE2.src = `out/${C.detail.canvas}_base.png`; await BASE2.decode();
+    try { WATER2 = new Image(); WATER2.src = `out/${C.detail.canvas}_wateralpha.png`; await WATER2.decode(); } catch (e) { WATER2 = null; }
+    // a soft edge for the sharper map, so it never shows a seam
+    FEATHER = document.createElement('canvas'); FEATHER.width = 256; FEATHER.height = Math.round(256 * BASE2.height / BASE2.width); const fx = FEATHER.getContext('2d'), id = fx.createImageData(FEATHER.width, FEATHER.height);
+    for (let y = 0; y < FEATHER.height; y++) for (let x = 0; x < FEATHER.width; x++) { const e = Math.min(x, y, FEATHER.width - 1 - x, FEATHER.height - 1 - y) / (0.08 * FEATHER.width); id.data[(y * FEATHER.width + x) * 4 + 3] = Math.round(255 * ease(e)); }
+    fx.putImageData(id, 0, 0);
+    LBL2 = (F2.labels || []).map(([x, y, n, k]) => [...D2M(x, y), n, k]); TOWNS2 = F2.towns.map(([x, y, n, r]) => [...D2M(x, y), n, r]); }
+  TOWNS = F.towns.map(t => t.slice()); window.LBL = [F.labels || [], LBL2]; window.TWN = [TOWNS, TOWNS2];
+  // one side for each name, chosen once (clear of the whole route and of country names, at the zoom the camera has when he is
+  // there), so names never jump sides
   const LR = (F.labels || []).map(([x, y, n]) => { g.font = `500 23px ${SANS}`; const w = g.measureText(n).width + n.length * 10; return [x - w / 2 - 6, y - 22, x + w / 2 + 6, y + 8]; });
-  const ok = r => !C.path.some(p => p[0] > r[0] - 4 && p[0] < r[2] + 4 && p[1] > r[1] - 4 && p[1] < r[3] + 4) && !LR.some(z => r[0] < z[2] && r[2] > z[0] && r[1] < z[3] && r[3] > z[1]);
+  const ok = r => !C.path.some(p => p[0] > r[0] - 4 / r[4] && p[0] < r[2] + 4 / r[4] && p[1] > r[1] - 4 / r[4] && p[1] < r[3] + 4 / r[4]);
+  const zAt = d => { const D = C.frames.dist; let lo = 0, hi = D.length - 1; while (lo < hi) { const m = (lo + hi) >> 1; if (D[m] < d) lo = m + 1; else hi = m; } return C.frames.cam[lo][2]; };
+  const rect = (x, y, dx, dy, al, w, h, z) => { const lx = x + dx / z, ly = y + dy / z; return al === 'left' ? [lx, ly - h / z, lx + w / z, ly + 6 / z, z] : [lx - w / z, ly - h / z, lx, ly + 6 / z, z]; };
   g.font = `600 36px ${SANS}`;
-  for (const q of C.places) { const w = g.measureText(q.name).width;
-    q.side = Math.max(0, SIDES.findIndex(([dx, dy, al]) => { const lx = q.x + dx * 1.5, ly = q.y + dy * 1.5 + 6; return ok(al === 'left' ? [lx, ly - 36, lx + w, ly + 6] : [lx - w, ly - 36, lx, ly + 6]); })); }
+  for (const q of C.places) { const w = g.measureText(q.name).width, z = zAt(q.visits[0]);
+    q.side = Math.max(0, SIDES.findIndex(([dx, dy, al]) => ok(rect(q.x, q.y, dx * 1.5, dy * 1.5 + 6, al, w, 36, z)))); }
+  g.font = `400 19px ${SANS}`;
+  for (const q of C.marks || []) { const w = g.measureText(q.name).width, z = zAt(q.d); q.side = Math.max(0, SIDES.findIndex(([dx, dy, al]) => ok(rect(q.x, q.y, dx, dy, al, w, 18, z)))); }
   g.font = `400 20px ${SANS}`;
-  for (const t of TOWNS) { const w = g.measureText(t[2]).width;
-    t[4] = Math.max(0, SIDES.findIndex(([dx, dy, al]) => ok(al === 'left' ? [t[0] + dx, t[1] + dy - 20, t[0] + dx + w, t[1] + dy + 4] : [t[0] + dx - w, t[1] + dy - 20, t[0] + dx, t[1] + dy + 4]))); }
+  for (const [set, z] of [[TOWNS, 0.6], [TOWNS2, 8]]) for (const t of set) { const w = g.measureText(t[2]).width;
+    t[4] = Math.max(0, SIDES.findIndex(([dx, dy, al]) => ok(rect(t[0], t[1], dx, dy, al, w, 20, z)))); }
   window.T = C.T; window.draw = draw; window.READY = true;
 }
 init();

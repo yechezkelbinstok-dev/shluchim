@@ -15,11 +15,19 @@ def load(name):
 def build(J):
     S = {s['name']: s for s in json.load(open('frames.json'))}[J['canvas']]; W, H = S['W'], S['H']
     T = Transformer.from_crs('EPSG:4326', S['proj'], always_xy=True); xc, yc = T.transform(*S['center']); k = S['k'] / 1000
+    I = Transformer.from_crs(S['proj'], 'EPSG:4326', always_xy=True)
+    def lonlat(x, y): return I.transform((x - W / 2) / k + xc, yc - (y - H / 2) / k)
     def px(lon, lat): x, y = T.transform(lon, lat); return [W / 2 + (x - xc) * k, H / 2 - (y - yc) * k]
     P = J['places']; HUBS[:] = [tuple(v) for v in P.values()]
     nets = {m: Net(files, box=J['box']) for m, files in J['networks'].items()}
     # ---- the route
-    path, legs = [], []
+    path, legs, LXY = [], [], []
+    def chaikin(xy, n):
+        for _ in range(n):
+            a = np.array(xy); q = [a[0]]
+            for u, v in zip(a[:-1], a[1:]): q += [0.75 * u + 0.25 * v, 0.25 * u + 0.75 * v]
+            q.append(a[-1]); xy = [list(c) for c in q]
+        return xy
     for L in J['legs']:
         seq = [L['a'], *L.get('via', []), L['b']]
         pts = []
@@ -32,7 +40,15 @@ def build(J):
         else:                                           # a lane drawn through given points (sea, or a road the data lacks)
             pts = [list(P[q]) if isinstance(q, str) else list(q) for q in seq]
         xy = [px(*p) for p in pts]
-        ls = LineString(xy).simplify(0.6); xy = [list(c) for c in ls.coords]
+        if L.get('bow') and len(xy) == 2:                # a short hop by car: a gentle curve, not a jagged road line
+            (ax, ay), (bx, by_) = xy; mx, my = (ax + bx) / 2, (ay + by_) / 2; dx, dy = bx - ax, by_ - ay
+            cx_, cy_ = mx - dy * L['bow'], my + dx * L['bow']
+            xy = [[(1 - u) ** 2 * ax + 2 * (1 - u) * u * cx_ + u * u * bx, (1 - u) ** 2 * ay + 2 * (1 - u) * u * cy_ + u * u * by_] for u in np.linspace(0, 1, 40)]
+        if L.get('back_of'):                             # home the way he came: the same road, not a second line beside it
+            xy = [list(q) for i in reversed(L['back_of']) for q in reversed(LXY[i])]
+        ls = LineString(xy).simplify(J.get('simplify', 0.6)); xy = [list(c) for c in ls.coords]
+        if L['mode'] != 'sea' and not L.get('bow') and not L.get('back_of'): xy = chaikin(xy, J.get('smooth', 0))
+        LXY.append([list(q) for q in xy])
         if L['mode'] == 'sea' and len(xy) > 2:            # ships turn in curves
             for _ in range(3):
                 a = np.array(xy); q = [a[0]]
@@ -68,7 +84,9 @@ def build(J):
                 add(tot * (hd - last).total_seconds() / (dep - prev_arr).total_seconds(), hd); hold_at(hd); last = hd + datetime.timedelta(minutes=60)
             add(tot * max(0.0, (dep - last).total_seconds()) / (dep - prev_arr).total_seconds() if mids else tot, dep)
         hold_at(dep)
-        add(J.get('leg', (0.75, 1.5))[0] + J.get('leg', (0.75, 1.5))[1] * (L['km'] / 1500) ** 0.6, arr)
+        if J.get('legdur'):                                 # time in proportion to the real length, never less than a floor
+            c_, fl_, cap_ = J['legdur']; add(min(cap_, max(fl_, c_ * max(L['km'], 1) ** 0.3)), arr)
+        else: add(J.get('leg', (0.75, 1.5))[0] + J.get('leg', (0.75, 1.5))[1] * (L['km'] / 1500) ** 0.6, arr)
         prev_arr = arr; hold_at(arr)
     add(J.get('tail', 2.5), prev_arr + datetime.timedelta(minutes=30))
     KT = np.array([a for a, b in kf]); KD = np.array([(b - D(J['start'])).total_seconds() for a, b in kf])
@@ -123,8 +141,12 @@ def build(J):
     cam = np.stack([np.convolve(np.pad(tgt[:, c], (len(kk) // 2, len(kk) // 2), mode='edge'), w, mode='valid') for c in range(3)], 1)
     out_cam = []
     for cx, cy, lz in cam:
-        z = max(math.exp(lz), SW / W, SH / H); hx, hy = SW / 2 / z, SH / 2 / z
-        out_cam.append([round(min(max(cx, hx), W - hx), 2), round(min(max(cy, hy), H - hy), 2), round(z, 5)])
+        r = 0.0
+        if J.get('north_up'):                            # turn the map so north is up where the camera looks
+            lo_, la_ = lonlat(cx, cy); a_ = px(lo_, la_); b_ = px(lo_, la_ + 0.05); r = -math.atan2(b_[0] - a_[0], -(b_[1] - a_[1]))
+        cr, sr = abs(math.cos(r)), abs(math.sin(r))
+        z = max(math.exp(lz), (SW * cr + SH * sr) / W, (SW * sr + SH * cr) / H); hx, hy = (SW / 2 * cr + SH / 2 * sr) / z, (SW / 2 * sr + SH / 2 * cr) / z
+        out_cam.append([round(min(max(cx, hx), W - hx), 2), round(min(max(cy, hy), H - hy), 2), round(z, 5), round(r, 5)])
     # ---- captions: each from its date to the next one's (or its own end), faded over half a second
     caps = []
     for c in J['captions']:
@@ -136,15 +158,30 @@ def build(J):
         visits += [(L['a'], L['d0']), (L['b'], L['d1'])]
     places = {}
     for nm, d in visits:
-        if nm not in P or nm in J.get('unlabelled', []): continue
-        q = places.setdefault(nm, {'name': J.get('labels', {}).get(nm, nm), 'xy': px(*P[nm]), 'visits': [], 'key': nm in J.get('key', P.keys())})
+        if nm not in P or nm in J.get('unlabelled', []) or nm in J.get('passed', []): continue
+        q = places.setdefault(nm, {'name': J.get('labels', {}).get(nm, nm), 'xy': px(*P[nm]), 'visits': [], 'key': nm in J.get('key', P.keys()), 'major': nm in J.get('major', P.keys())})
         q['visits'].append(round(d, 1))
     # the dot sits on the route: the nearest route point to the place
     pa_ = np.array([[p[0], p[1]] for p in path])
     for q in places.values():
         j = int(np.argmin(((pa_ - q['xy']) ** 2).sum(1))); q['x'], q['y'] = [round(v, 1) for v in path[j][:2]]
         q['visits'] = sorted(set(q['visits']))
-    return {'canvas': J['canvas'], 'title': J.get('title', ''), 'tint': J.get('tint', {}), 'stop_date': J.get('stop_date'),
+    # places he only passed through (a station on the way): a small mark when the line reaches it
+    marks = []
+    pa2 = np.array([[p[0], p[1]] for p in path]); pd2 = np.array([p[2] for p in path])
+    for nm in J.get('passed', []) + J.get('passed_first', []):
+        # the first leg that goes through it (a station passed on the way; for passed_first, before it is a stop of its own)
+        q = px(*P[nm]); dd = ((pa2 - q) ** 2).sum(1)
+        L0 = next((L_ for L_, Lj in zip(legs, J['legs']) if nm in Lj.get('via', []) or nm in (Lj['a'], Lj['b'])), None)
+        if L0 is not None: dd = np.where((pd2 >= L0['d0'] - 1e-6) & (pd2 <= L0['d1'] + 1e-6), dd, np.inf)
+        j = int(np.argmin(dd))
+        if dd[j] ** 0.5 > 6: continue
+        marks.append({'name': J.get('labels', {}).get(nm, nm), 'x': round(path[j][0], 2), 'y': round(path[j][1], 2), 'd': round(float(pd2[j]), 2)})
+    detail = None
+    if J.get('detail'):                                  # a sharper map of one region, same projection: main px = x0 + s * detail px
+        Sd = {s_['name']: s_ for s_ in json.load(open('frames.json'))}[J['detail']]; xcd, ycd = T.transform(*Sd['center']); kd = Sd['k'] / 1000; sc = k / kd
+        detail = {'canvas': J['detail'], 's': sc, 'x0': W / 2 + (xcd - xc) * k - Sd['W'] / 2 * sc, 'y0': H / 2 - (ycd - yc) * k - Sd['H'] / 2 * sc, 'z0': J.get('detail_zoom', (1.6, 3.2))}
+    return {'canvas': J['canvas'], 'marks': marks, 'detail': detail, 'minor_zoom': J.get('minor_zoom', 0), 'title': J.get('title', ''), 'tint': J.get('tint', {}), 'stop_date': J.get('stop_date'),
             'path': [[round(p[0], 1), round(p[1], 1)] for p in path], 'pathd': [round(p[2], 1) for p in path],
             'legs': [{'d0': round(L['d0'], 1), 'd1': round(L['d1'], 1), 'mode': L['mode']} for L in legs],
             'places': list(places.values()), 'captions': caps,
