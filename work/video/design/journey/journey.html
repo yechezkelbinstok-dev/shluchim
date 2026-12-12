@@ -100,7 +100,11 @@ const ST = {                                     // how each kind of name looks 
   region:  { font: `italic 500 22px ${SANS}`, size: 22, ls: 5, fill: 'rgba(96,74,58,0.62)', a: 0.6, blur: 6, dot: 0 },
 };
 // a stop that is no major town (the clip's 'small', e.g. Orel in 1915) looks just like any other town, name and dot
-const townish = L => L.kind === 'town' || !!(L.q && L.q.small), sty = L => (L.q && L.q.small ? ST.town : ST[L.kind]);
+// the clip's 'name_zone' (journey.py: a box in main-map pixels and a factor): names inside it, all but countries', are drawn
+// that much smaller (Eretz Yisroel, where the stops crowd together)
+const ZST = {}, scaledSt = (st, f) => f === 1 ? st : (ZST[st.font + f] ||= { ...st, font: st.font.replace(/(\d+)px/, (m, n) => (+n * f).toFixed(1) + 'px'), size: st.size * f });
+const zoneF = L => { const z = C.name_zone; return z && L.kind !== 'country' && L.x >= z[0] && L.x <= z[2] && L.y >= z[1] && L.y <= z[3] ? z[4] : 1; };
+const townish = L => L.kind === 'town' || !!(L.q && L.q.small), sty = L => scaledSt(L.q && L.q.small ? ST.town : ST[L.kind], L.zf ??= zoneF(L));
 // sides for a name next to its dot: right, left, upper right, upper left, lower right, lower left
 const SIDE = (r, sz) => [[r + 9, sz * 0.36, 'left'], [-r - 9, sz * 0.36, 'right'], [r + 5, -r - 5, 'left'], [-r - 5, -r - 5, 'right'], [r + 5, r + sz * 0.78, 'left'], [-r - 5, r + sz * 0.78, 'right'],
   [0, -r - 9, 'center'], [0, r + sz * 0.8 + 4, 'center']];   // and straight above or below the dot
@@ -122,7 +126,9 @@ function buildLabels() {
   // sides are chosen once, most important names first: clear of the route and of the names already placed, at the zoom the
   // camera has when it is over the name
   const place = () => { const done = [];
-    for (const o of LAB.slice().sort((a, b) => a.prio - b.prio || a.rank - b.rank)) { const st = sty(o);
+    // (a name in the clip's name_zone takes the side it would at full size, then shrinks towards its dot: its box only gets
+    //  smaller, so the layout worked out for full-size names holds, with more room)
+    for (const o of LAB.slice().sort((a, b) => a.prio - b.prio || a.rank - b.rank)) { const zf = zoneF(o); o.zf = 1; const st = sty(o); let bi = -1;
       g.font = st.font; g.letterSpacing = st.ls + 'px'; o.w = g.measureText(o.text).width; g.letterSpacing = '0px';
       const cam = nearCam(o.x, o.y); o.rot = cam[3]; o.zt = clamp(cam[2], o.zmin, Math.min(o.zmax, 30));
       const clash = (o) => done.filter(A => { const z = o.zt, c = Math.cos(o.rot), s_ = Math.sin(o.rot), dx = o.x - A.x, dy = o.y - A.y, sx = (c * dx - s_ * dy) * z, sy = (s_ * dx + c * dy) * z, b = boxOf(o);
@@ -132,7 +138,9 @@ function buildLabels() {
         const dots = LAB.filter(A => A !== o && (A.kind === 'place' || A.kind === 'mark'));
         const covers = (o) => { const b = boxOf(o), c = Math.cos(o.rot), s_ = Math.sin(o.rot); let n = 0;
           for (const A of dots) { const dx = A.x - o.x, dy = A.y - o.y, sx = (c * dx - s_ * dy) * o.zt, sy = (s_ * dx + c * dy) * o.zt; if (sx > b[0] - 45 && sx < b[2] + 45 && sy > b[1] - 35 && sy < b[3] + 35) n++; } return n; };
-        opts.forEach((sd, i) => { o.sd = sd; const n = Math.min(8, routeHits(o, o.zt, o.rot, boxOf(o))) + 30 * clash(o) + 20 * covers(o) + i * 0.5; if (n < bn) { bn = n; best = i; } }); o.sd = opts[best]; }
+        opts.forEach((sd, i) => { o.sd = sd; const n = Math.min(8, routeHits(o, o.zt, o.rot, boxOf(o))) + 30 * clash(o) + 20 * covers(o) + i * 0.5; if (n < bn) { bn = n; best = i; } }); o.sd = opts[best]; bi = best; }
+      if (zf !== 1) { o.zf = zf; const s2 = sty(o); g.font = s2.font; g.letterSpacing = s2.ls + 'px'; o.w = g.measureText(o.text).width; g.letterSpacing = '0px';
+        if (bi >= 0) o.sd = SIDE(s2.dot, s2.size)[bi]; }
       o.b = boxOf(o); o.v = new Uint8Array(ZG); o.alpha = new Float32Array(ZG);
       if (o.kind === 'region' && routeHits(o, o.zt, o.rot, o.b)) { o.drop = true; continue; }   // a region's name never sits on the route
       done.push(o); }

@@ -11,6 +11,8 @@ JOURNEY = {
  # 1.25 times what the map under it holds ('sharp'), so nothing is ever blown up soft or jagged
  'layers': [('w1929me', (1.0, 1.4)), ('w1929il2', (3.2, 4.4)), ('w1929dan', (10.0, 12.5))], 'sharp': 1.25, 'simplify': 0.12, 'smooth': 2,
  'tint': c.TINT, 'networks': c.NETS_IL, 'box': (-2, 29, 37, 58.5), 'places': c.PLACES,
+ # names in Eretz Yisroel a fifth smaller than elsewhere (owner, Dec 12: they needn't be so big; less crowding at the stops)
+ 'name_zone': (34.2, 29.5, 36.0, 33.4, 0.8),
  # (Rechovos and Lod, passed on the first ride, are not marked then: three names at one bend of the line; their names come
  #  with the visit. Be'er Yaakov stands for the minyanim at the stations.)
  'passed': ['Be’er Yaakov', 'Battir', 'Shechem', 'Afula'],

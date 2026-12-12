@@ -323,9 +323,12 @@ def build(J):
     # towns named only from a date (TOWN_FROM): -1 for after the clip, else the frame it comes in at (0 = from the start)
     town_from = {n: (-1 if D(d) > dates[-1] else int(np.searchsorted(np.array(dates, dtype='datetime64[ms]'), np.datetime64(D(d)))))
                  for n, d in TOWN_FROM.items() if D(d) > dates[0]}
+    # 'name_zone': (lon0, lat0, lon1, lat1, factor): names inside the box are drawn that much smaller (journey.html)
+    nz = J.get('name_zone')
+    if nz: cs = [px(a, b) for a in (nz[0], nz[2]) for b in (nz[1], nz[3])]; nz = [round(min(c[0] for c in cs), 1), round(min(c[1] for c in cs), 1), round(max(c[0] for c in cs), 1), round(max(c[1] for c in cs), 1), nz[4]]
     zones = dict(J['zones']) if J.get('zones') else None
     if zones and os.path.exists(f"out/{zones['bin']}.json"): zones['day0'] = json.load(open(f"out/{zones['bin']}.json"))['day0']   # the zone data's own first day
-    return {'canvas': J['canvas'], 'zones': zones, 'marks': marks, 'layers': [{k_: v for k_, v in L.items() if k_ in ('canvas', 's', 'x0', 'y0', 'z0')} for L in LAYERS], 'title': J.get('title', ''), 'tint': J.get('tint', {}), 'stop_date': J.get('stop_date'), 'town_from': town_from, 'year_until': J.get('year_until'),
+    return {'canvas': J['canvas'], 'zones': zones, 'marks': marks, 'layers': [{k_: v for k_, v in L.items() if k_ in ('canvas', 's', 'x0', 'y0', 'z0')} for L in LAYERS], 'title': J.get('title', ''), 'tint': J.get('tint', {}), 'stop_date': J.get('stop_date'), 'town_from': town_from, 'year_until': J.get('year_until'), 'name_zone': nz,
             'path': [[round(p[0], 1), round(p[1], 1)] for p in path], 'pathd': [round(p[2], 1) for p in path],
             'legs': [{'d0': round(L['d0'], 1), 'd1': round(L['d1'], 1), 'mode': L['mode']} for L in legs],
             'places': list(places.values()), 'captions': caps,
