@@ -81,6 +81,8 @@ One continuous shot, no cuts or fades (the first version, three parts joined by 
 - il1929a/b/c.py and the w1929il canvas are the old three-part version, kept for reference.
 
 ## Riga to Riga, 22 Tammuz 5689 - Elul 5690 (journeys/rr1930.py): rr1930.mp4, 240.6 s, 1080p60
+Dec 12: rendered here with render_journey.js (4 workers, 53 min; Modal stopped with 'workspace disabled'). The share copy
+(crf 21) is 140 MB, over GitHub's 100 MB limit, so it is not in the repo: render it again from out/rr1930_clip.json.
 The two tours as one continuous shot: Riga - Eretz Yisroel (il1929's legs, views and captions) - across the Atlantic on the
 France - America (us1930's legs and captions) - home on the Bremen and by Berlin to Riga.
 - One main map for all of it, m1929 (Mercator, lon_0=-25: America to the Black Sea), built like the others from its own
