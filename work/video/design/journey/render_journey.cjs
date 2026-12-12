@@ -1,5 +1,5 @@
 // Render journey.html (CLIP=us1930) to video: N workers, each a share of the frames piped into ffmpeg; then joined.
-// node render_flight.js OUT.mp4 [workers]
+// node render_journey.cjs OUT.mp4 [workers]
 const { chromium } = require('playwright'); const { spawn, execFileSync } = require('child_process'); const fs = require('fs');
 const OUT = process.argv[2] || 'out/' + (process.env.CLIP || 'us1930') + '.mp4', NW = +(process.argv[3] || 4), FPS = 60;
 async function worker(i, T) {

@@ -1,0 +1,5 @@
+out/part*.mp4
+out/parts.txt
+out/j_*.jpg
+out/*.mp4
+out/*.diff.npy

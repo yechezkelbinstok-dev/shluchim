@@ -5,13 +5,14 @@
 # the morning of 4 Tammuz); elsewhere a plain daytime train. Return legs the route infers are marked so.
 # Rails: Natural Earth railroads (data/naturalearth_roads); New York - Chicago by the New York Central's Water Level Route
 # (Albany, Syracuse, Buffalo, Cleveland, Toledo) into LaSalle Street station, where the crowd met him. Which line he took is not
-# recorded for Detroit - St. Louis (drawn by the Wabash, the through line between them) or for the 24-hour express St. Louis -
+# recorded for Detroit - St. Louis (drawn by Toledo and Indianapolis, the New York Central's Big Four line: the Natural
+# Earth rails lack the Wabash west of Lafayette, and routing it by Fort Wayne and Lafayette looped through Chicago) or for the 24-hour express St. Louis -
 # New York (drawn by the Pennsylvania Railroad, by Pittsburgh and Philadelphia). Trains south of New York leave by Newark
 # (the Pennsylvania Railroad out of Penn Station). 'unlabelled': the towns used only to steer the route.
 NY, PHL, BAL, WAS, CHI = 'New York', 'Philadelphia', 'Baltimore', 'Washington', 'Chicago'
 JOURNEY = {
  'canvas': 'w1930us', 'title': 'The Frierdiker Rebbe in America',
- 'networks': {'rail': [('../ne_roads/rail_box.geojson', 1.0)]}, 'box': (-95, 37, -69, 47),
+ 'networks': {'rail': [('../../../../data/naturalearth_roads/railroads_northeast_us.geojson', 1.0)]}, 'box': (-95, 37, -69, 47),
  'places': {NY: (-73.99, 40.75), PHL: (-75.18, 39.955), BAL: (-76.62, 39.307), WAS: (-77.006, 38.897), CHI: (-87.632, 41.875),
             'Milwaukee': (-87.91, 43.035), 'Detroit': (-83.07, 42.33), 'St. Louis': (-90.21, 38.63), 'Boston': (-71.06, 42.35),
             'Worcester': (-71.80, 42.262), 'Springfield': (-72.59, 42.105),
@@ -39,7 +40,7 @@ JOURNEY = {
   dict(a=CHI, b='Milwaukee', mode='rail', dep='1930-03-09T10:00', arr='1930-03-09T12:00'),
   dict(a='Milwaukee', b=CHI, mode='rail', dep='1930-03-12T10:00', arr='1930-03-12T12:00'),
   dict(a=CHI, b='Detroit', mode='rail', dep='1930-04-27T08:00', arr='1930-04-27T15:00'),
-  dict(a='Detroit', b='St. Louis', mode='rail', via=['Fort Wayne', 'Lafayette'], dep='1930-05-04T20:00', arr='1930-05-05T10:00'),   # left Detroit after a speech, Sunday 6 Iyar
+  dict(a='Detroit', b='St. Louis', mode='rail', via=['Toledo', 'Indianapolis'], dep='1930-05-04T20:00', arr='1930-05-05T10:00'),   # left Detroit after a speech, Sunday 6 Iyar
   dict(a='St. Louis', b=NY, mode='rail', via=['Indianapolis', 'Columbus', 'Pittsburgh', 'Harrisburg', PHL, 'Newark'], dep='1930-05-12T18:00', arr='1930-05-13T18:00'),          # the 24-hour express, New York Tuesday 15 Iyar evening
   dict(a=NY, b='Boston', mode='rail', dep='1930-06-15T09:00', arr='1930-06-15T14:00'),
   dict(a='Boston', b='Worcester', mode='rail', dep='1930-06-29T10:00', arr='1930-06-29T11:30'),    # a stop at the station

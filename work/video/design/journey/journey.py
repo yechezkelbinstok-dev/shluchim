@@ -2,7 +2,8 @@
 # when he is where (from the dated legs), one smooth clock (monotone cubic through dated keyframes), the camera, the captions.
 # python3 -I journey.py us1930      (reads journeys/us1930.py's JOURNEY, writes out/<name>_clip.json)
 import json, sys, os, math, datetime, importlib.util, numpy as np
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+HERE = os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE)       # paths below are relative to this folder
+sys.path[:0] = [HERE, os.path.dirname(HERE)]                             # roads.py is in the design folder
 from pyproj import Transformer
 from shapely.geometry import LineString
 from roads import Net, hav, HUBS
@@ -13,7 +14,7 @@ def load(name):
     spec = importlib.util.spec_from_file_location(name, f'journeys/{name}.py'); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m.JOURNEY
 
 def build(J):
-    S = {s['name']: s for s in json.load(open('frames.json'))}[J['canvas']]; W, H = S['W'], S['H']
+    S = {s['name']: s for s in json.load(open('../frames.json'))}[J['canvas']]; W, H = S['W'], S['H']
     T = Transformer.from_crs('EPSG:4326', S['proj'], always_xy=True); xc, yc = T.transform(*S['center']); k = S['k'] / 1000
     def px(lon, lat): x, y = T.transform(lon, lat); return [W / 2 + (x - xc) * k, H / 2 - (y - yc) * k]
     P = J['places']; HUBS[:] = [tuple(v) for v in P.values()]
