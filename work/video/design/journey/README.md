@@ -69,17 +69,24 @@ journeys/us1930.py now has only the five approved caption steps (arrival; travel
 (Philadelphia and Baltimore, Brandeis, Detroit, the Governor in Boston) are out; the January trip to Washington stays.
 us1930.mp4 here is the earlier render and still has them, until it is rendered again.
 
-## The Rebbe Rashab leaves Lubavitch for Rostov, 16-26 Cheshvan 5676 (journeys/ru1915.py): ru1915.mp4, 21.6 s, 1080p60
-Rendered from the final clip data; checked at 2 frames a second (names steady, captions readable), jumps.py (no spikes)
-and speed.py (head at most 225 px/s). The share copy is the render re-encoded at crf 21.
+## The Rebbe Rashab leaves Lubavitch for Rostov, 16-26 Cheshvan 5676 (journeys/ru1915.py): ru1915.mp4, 31.8 s, 1080p60
+Rendered on Modal (work/video/modal/render_modal.py) from the final clip data; checked at 2 frames a second, jumps.py and
+speed.py (the head passes 300 px/s once, 395 px/s for a moment at 13.7 s as the train sets off and the camera turns north).
+The share copy is the render re-encoded at crf 21.
 One continuous shot, same engine and rules as the Eretz Yisroel clip.
+- It opens on 10 July 1915 and shows the German and Austrian advance of that summer day by day at a steady pace (8 s, 10 Jul
+  to 8 Oct), the front moving and the occupied land taking the occupier's colour and hatching, until the front stops in
+  October; then the trip. The days: out/zones1915.bin from zones1915.py (rebuilt in the work folder in 15 s, not kept in
+  the repo): our day-by-day trace of the owner's "World War I Every Day" video (data/history-front-1915.geojson), kept to
+  the Russian Empire's land, only growing, ending exactly on the October front. Checked against the dates the towns fell
+  (Varsha 5 Aug, Kovno 18 Aug, Brisk 26 Aug, Grodno 2 Sep, Vilna 19 Sep; Riga, Dvinsk and Minsk held).
 - Lubavitch by wagon to Rudnia (passed through, not marked), by train by Smolensk, Roslavl and Bryansk to Orel; eight days in
   Orel, where Rostov's community invites him; by train by Kursk and Kharkov to Rostov. Source: the Frierdiker Rebbe's own
   account (veyadata route move1915). He has the arrival on Wednesday 26 Cheshvan; Chabadpedia and the stamp in the Rebbe
   Rashab's passport say 28 Cheshvan. The clip follows his son's account. Hours not given are worked out (marked in the
   itinerary).
 - Map w1915 (borders of 1908), the front of late October 1915 (work/history/front_1915_autumn.json, through front.py and
-  pale.py): German- and Austrian-held land hatched and labelled.
+  pale.py): German- and Austrian-occupied land hatched (not named: the hatching shows it).
 - Captions: the three approved steps (leaving with the German army approaching; Rostov's invitation in Orel; arriving and
   settling in Rostov), no dates.
 - Railways: Natural Earth (today's lines; these ones date from the 1860s).

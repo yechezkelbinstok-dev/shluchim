@@ -19,8 +19,9 @@ if modal.is_local():                                     # gather the files the 
     for n in need:
         if os.path.exists(f'{JW}/out/{n}'): shutil.copy(f'{JW}/out/{n}', f'{STAGE}/out/')
 
-image = (modal.Image.debian_slim(python_version='3.11').apt_install('ffmpeg')
-         .pip_install('playwright==1.48.0').run_commands('playwright install --with-deps chromium')
+# Playwright's own image (Ubuntu, Chromium and everything it needs already in it; Playwright does not support Modal's
+# newer Debian base), and ffmpeg
+image = (modal.Image.from_registry('mcr.microsoft.com/playwright/python:v1.48.0-noble').apt_install('ffmpeg').pip_install('playwright==1.48.0')
          .add_local_dir(STAGE, remote_path='/assets'))
 app = modal.App('journey-render', image=image)
 
@@ -30,10 +31,14 @@ def piece(clip: str, a: int, z: int) -> bytes:
     out = f'/tmp/part_{a}.mp4'
     ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'image2pipe', '-framerate', str(FPS), '-c:v', 'mjpeg', '-i', '-', '-c:v', 'libx264',
                            '-preset', 'medium', '-crf', '16', '-x264-params', 'keyint=600:min-keyint=600:scenecut=0', '-pix_fmt', 'yuv420p', out], stdin=subprocess.PIPE)
+    # the page is served over http from inside the machine (this Chromium will not fetch file:// urls)
+    import functools, http.server, threading
+    srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(http.server.SimpleHTTPRequestHandler, directory='/assets'))
+    srv.RequestHandlerClass.log_message = lambda *a: None; threading.Thread(target=srv.serve_forever, daemon=True).start()
     with sync_playwright() as pw:
-        b = pw.chromium.launch(args=['--allow-file-access-from-files']); p = b.new_page(viewport={'width': 1920, 'height': 1080})
+        b = pw.chromium.launch(); p = b.new_page(viewport={'width': 1920, 'height': 1080})
         p.on('pageerror', lambda e: print('page error', e))
-        p.goto(f'file:///assets/journey.html?clip={clip}'); p.wait_for_function('() => window.READY', timeout=180000)
+        p.goto(f'http://127.0.0.1:{srv.server_address[1]}/journey.html?clip={clip}'); p.wait_for_function('() => window.READY', timeout=180000)
         for f in range(a, z):
             url = p.evaluate("t => { window.draw(t); return document.getElementById('c').toDataURL('image/jpeg', 0.93); }", f / FPS)
             ff.stdin.write(base64.b64decode(url[url.index(',') + 1:]))
