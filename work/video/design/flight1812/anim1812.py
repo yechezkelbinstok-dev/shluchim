@@ -52,7 +52,7 @@ def interp(keys, d):
 ADV = [('1812-06-23', 23.6), ('1812-06-24', 24.2), ('1812-06-28', 25.6), ('1812-07-08', 27.8), ('1812-07-18', 28.8), ('1812-07-23', 30.2), ('1812-07-28', 30.8), ('1812-08-07', 31.3)]
 # the road to Moscow and the day the army reached each point; the same points on the way back
 ROAD = [(30.42, 54.51), (30.69, 54.57), (31.20, 54.60), (31.40, 54.56), (32.05, 54.78), (33.30, 54.91), (34.30, 55.21), (35.00, 55.55), (35.82, 55.52), (36.03, 55.50), (37.62, 55.75)]
-GO = ['1812-08-07', '1812-08-11', '1812-08-13', '1812-08-14', '1812-08-17', '1812-08-24', '1812-08-29', '1812-09-01', '1812-09-07', '1812-09-09', '1812-09-14']
+GO = ['1812-08-07', '1812-08-11', '1812-08-14', '1812-08-15', '1812-08-17', '1812-08-24', '1812-08-29', '1812-09-01', '1812-09-07', '1812-09-09', '1812-09-14']
 BACK = ['1812-11-20', '1812-11-19', '1812-11-17', '1812-11-16', '1812-11-14', '1812-11-06', '1812-11-03', '1812-11-01', '1812-10-30', '1812-10-29', '1812-10-19']
 ROAD_px = LineString(list(zip(*px(np.array([p[0] for p in ROAD]), np.array([p[1] for p in ROAD])))))
 cum = [0.0] + list(np.cumsum([Point(ROAD_px.coords[i]).distance(Point(ROAD_px.coords[i + 1])) for i in range(len(ROAD) - 1)]))
@@ -131,7 +131,7 @@ def mask_of(g):
     m = np.zeros((gh, gw), np.uint8)
     if not g.is_empty: fill(m, to_px(g.intersection(RU)))
     return m & RU_mask
-KD = [day(dk) for dk, _ in HK]; KM = [mask_of(byname[dk]) for dk, _ in HK]
+KD = [datetime.datetime.fromisoformat(dk if 'T' in dk else dk + 'T00:00') for dk, _ in HK]; KM = [mask_of(byname[dk]) for dk, _ in HK]
 PAIR = {}
 def pair(i):
     """for shapes i, i+1: the land gained and lost between them, and for each such pixel how far along (0..1) the edge reaches it"""
@@ -152,7 +152,7 @@ def corridor(d):
     nxt = dd + datetime.timedelta(days=1)
     f = lambda q: reach(GO, q) if q <= day('1812-10-19') else reach(BACK, q)
     a = f(dd) * (1 - fr) + f(nxt) * fr
-    if a <= 1: return Polygon()
+    if a <= 0.2: return Polygon()
     # tapered: broad around Smolensk, narrowing toward Moscow, with the occupied city itself as a small bulge
     KM = 2.2                                                          # world px per km
     widths = [(0, 40), (cum[4], 42), (cum[5], 28), (cum[6], 19), (cum[7], 14), (cum[9], 11), (cum[10], 9)]   # (distance along road, half-width km)
@@ -170,14 +170,14 @@ def corridor(d):
     retreat = d > datetime.datetime(1812, 10, 19)
     def width(x):
         w = half(x)
-        return w if retreat else max(6 * KM, w * min(1.0, max(0.0, (t_now - arrival(x)) / 4.0)))
+        return w if retreat else max(min(4 * KM, 0.5 * a), w * min(1.0, max(0.0, (t_now - arrival(x)) / 4.0)))   # the head grows from nothing
     n = max(2, int(a / 8)); pts = [(ROAD_px.interpolate(a * j / n), width(a * j / n)) for j in range(n + 1)]
     g = unary_union([p_.buffer(r_, quad_segs=12) for p_, r_ in pts])
     if a >= cum[10] - 1: g = unary_union([g, Point(ROAD_px.coords[-1]).buffer(22 * KM * (1.0 if retreat else min(1.0, max(0.25, (t_now - arrival(cum[10])) / 3.0))), quad_segs=16)])
     return g
 def held_at(d):
     t = (d - datetime.datetime(1812, 6, 20)).total_seconds() / 86400
-    ks = [(k - day('1812-06-20')).days for k in KD]
+    ks = [(k - datetime.datetime(1812, 6, 20)).total_seconds() / 86400 for k in KD]
     i = max(0, min(len(ks) - 2, int(np.searchsorted(ks, t, side='right')) - 1))
     u = min(1.0, max(0.0, (t - ks[i]) / max(1e-6, ks[i + 1] - ks[i])))
     gain, loss, both, rg, rl = pair(i)
@@ -211,7 +211,7 @@ NAP = [('1812-06-24', 23.90, 54.90), ('1812-06-28', 25.28, 54.69), ('1812-07-16'
 nap = [[a, *[round(float(v), 1) for v in px(lo, la)]] for a, lo, la in NAP]
 # the route, from the Mitteler Rebbe's letter 8 and the other sources in data/veyadata
 R = json.load(open('route1812.json'))
-NAMES = ['Liadi', 'Krasny', 'Smolensk', 'Dorogobuzh', 'Vyazma', 'Mozhaysk', 'Vladimir', 'Ryazan', 'Sapozhok', 'Tambov', 'Yelets', 'Livny', 'Orel', 'Kursk', 'Pena', 'Haditch']
+NAMES = ['Liadi', 'Krasne', 'Smolensk', 'Dorogobuzh', 'Vyazma', 'Mozhaisk', 'Vladimir', 'Riazan', 'Sapozhok', 'Tambov', 'Yeletz', 'Livni', 'Orel', 'Kursk', 'Piena', 'Haditch']   # Jewish names (jewish_names.py)
 FIX = {'1812-10': '1812-10-30', '1812-12': '1812-12-29'}
 route = []
 for r, nm in zip(R, NAMES):
@@ -227,7 +227,7 @@ for i, L in enumerate(RL):
         route[i]['road'] = [[round(x, 1), round(y, 1)] for x, y in line_.coords]
 caps = [('1812-06-24', 'Napoleon invades Russia. The Alter Rebbe backs the Czar: a French victory, he writes, would make Yidden richer but cut their hearts off from Hashem'),
         ('1812-08-07', 'As the French close in on Liadi, he flees east with 300 families, having his house burned so nothing of his is left for Napoleon'),
-        ('1812-12-27', 'Chof-Daled Teves: histalkus of the Alter Rebbe on the road, in the village of Pena. He is buried in Haditch')]
+        ('1812-12-27', 'Chof-Daled Teves: histalkus of the Alter Rebbe on the road, in the village of Piena. He is buried in Haditch')]
 F = json.load(open('out/w1812.json'))
 # legal Russia replaces the data's corridor; East Prussia is Prussia; Bessarabia is Russia's
 def polys_px(g):

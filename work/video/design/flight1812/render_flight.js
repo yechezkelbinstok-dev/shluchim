@@ -7,7 +7,7 @@ async function worker(i, T) {
   p.on('pageerror', e => console.log('err', i, e.message));
   await p.goto('file://' + process.cwd() + '/flight.html'); await p.waitForFunction(() => window.READY, null, { timeout: 180000 });
   const N = Math.ceil(T * FPS), a = Math.floor(N * i / NW), z = Math.floor(N * (i + 1) / NW);
-  const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', `out/part${i}.mp4`]);
+  const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '16', '-x264-params', 'keyint=600:min-keyint=600:scenecut=0', '-pix_fmt', 'yuv420p', `out/part${i}.mp4`]);
   for (let f = a; f < z; f++) {
     const url = await p.evaluate(t => { window.draw(t); return document.getElementById('c').toDataURL('image/jpeg', 0.93); }, f / FPS);
     const buf = Buffer.from(url.slice(url.indexOf(',') + 1), 'base64');

@@ -30,3 +30,22 @@ Build: python3 -I anim1812.py (needs ../video/french_1812.json from tools/tracer
 - The route follows the roads of the 1820s (data/roads_1820s; roads.py). No road in the data for Vladimir-Ryazan (the only one
   runs through Moscow, French-held then), Yelets-Livny and Pena-Haditch: those three legs are plain arcs.
 - 60 fps; while the Rebbe is in Pena the camera pulls back to show the retreat; the last caption says "on the road".
+
+## Third version (Dec 12): one clock, always ahead, roads everywhere
+- One continuous clock drives everything (monotone cubic through dated keyframes): the French area, the Rebbe's position
+  and the camera move together. It pauses only as he leaves Liadi and at the histalkus. No stops at towns: he keeps going,
+  the route draws behind him. The army moved without pause except at Vitebsk (28 Jul - 13 Aug), and so does the map.
+- He is always ahead of the French: route_timing.py checks every 3 hours of story time that he is not inside or within
+  2 km of French-held land (result: 0 moments). The hand keys can carry an hour: Liadi falls the morning of 14 Aug,
+  Krasne that afternoon (Neverovsky's stand), after he has left at 07:00.
+- The French area cross-fades between its 3-hour steps, so the edge moves smoothly at 60 fps.
+- Roads: the 1820s atlas first; where it has no road, or only a detour over 1.15 times today's main road between the same
+  towns, today's main road (Natural Earth, data/naturalearth_roads) stands in, since it mostly follows the old tract.
+  Every leg now follows a road (Vladimir-Riazan by Gus and Spas-Klepiki, not across the Meshchera marsh). Dead ends where
+  a road went into a town and back out are cut; each stop sits on the route.
+- Only the main places are named large (Liadi, Smolensk, Vladimir, Kursk, Piena, Haditch); the rest are ordinary towns.
+  Names are the Jewish ones (../jewish_names.py), each on a side chosen once, clear of the route and the region names.
+- Captions: the invasion; the flight (fades once he is past Moskva); the histalkus only at the end. The date stops at
+  24 Teves: when he was buried in Haditch is not known to us.
+Files: flight.html (the page), route_timing.py (route, timing, the check), render_flight.js, shootf.js, jumps.py
+(frame-to-frame continuity check of a rendered clip).
