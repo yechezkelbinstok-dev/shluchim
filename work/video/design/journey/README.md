@@ -25,9 +25,10 @@ twenty seconds of shuttling New York - Philadelphia - Baltimore, tangled Midwest
   recorded (said so in the itinerary).
 - Checked: a frame a second through the whole clip; pairj.js shows the only single-frame changes are the date text.
 
-## Eretz Yisroel, 22 Tammuz - 6 Elul 5689 (journeys/il1929.py): eretz_yisroel1929.mp4, 1080p60
-(The mp4 here is the previous render; the itinerary and clip file now make a 101.5 s clip with the fixes listed in
-HANDOFF_WW2.md, still to be rendered and checked.)
+## Eretz Yisroel, 22 Tammuz - 6 Elul 5689 (journeys/il1929.py): eretz_yisroel1929.mp4, 101.5 s, 1080p60
+Rendered with the fixes listed in HANDOFF_WW2.md (names decided frame by frame, 5 s pause in Yerushalayim); checked at
+2 frames a second and with jumps.py. speed.py shows the head above 300 px/s twice, briefly (about 450 px/s at 8.5 s, Berlin
+to Prague, and at 92.6 s, the way home through Europe). Share copy at crf 21.
 One continuous shot, no cuts or fades (the first version, three parts joined by dissolves, was rejected).
 - Riga - Berlin - Prague - Vienna - Udine - Trieste by train, by ship by Brindisi to Alexandria, by train by Benha to Kantara and
   across Sinai to Eretz Yisroel; there, the car trips (Tzfas, Meron, Teveria; Kever Rochel, Migdal Eder, Chevron; Tel Aviv, Yaffo,
