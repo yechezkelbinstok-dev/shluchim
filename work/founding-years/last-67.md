@@ -547,7 +547,8 @@ writes the batch; run from the scratchpad, paths as arguments). 72 start years, 
   Gruzmans' record is at Tiberias), Kiryat Shmuel (Oirechman's names Kiryat Yam), Kiryat Chaim (2007, after 2004), Ein
   Kerem (2011, after its 2007 listing), the Cardo (2010, after 2004), Safed Oranim (the namesake's record is Mevaseret
   Zion's), Torat Chaim Tel Aviv (only a non-director's record).
-- Left: 249 Israeli listings without a year. 178 of the 321 listed no people at all (mostly shuls, preschools, kollelim
+- Left: 216 Israeli listings with no year at all (184 by2004, 25 batch, 7 open; only 18 of them Chabad houses), and 33
+  fallbacks, whose listing year stands (owner, Dec 8: a probable year, not nothing). 178 of the 321 listed no people at all (mostly shuls, preschools, kollelim
   in cities with dozens of shluchim), so nothing can tie a couple to them; 204 had no record of their director.
 - Seen on the way, not fixed: three of our own dots look misplaced: Chabad of Emanuel (32.089, 34.776, in Tel Aviv),
   Chabad Adora (32.771, 35.03, by Haifa) and Chabad of Chof HaZahav (31.864, 34.737, by Ashdod, not Netanya).
