@@ -39,6 +39,22 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
 - Voice: written by and for a chassidish bochur; no outsider explanations.
 
 ## ▶ Dec 11: open asks for the next session (the owner moved to a new session here)
+- **Dec 12, videos, where it stopped (owner out of credits):**
+  - 1915 clip done and sent (commit 88672137). Eretz Yisroel: the owner chose that crowded stops (Bnei Brak, Yaffo, Lod,
+    Petach Tikva, Rechovos, Kever Rochel...) come in once as the camera closes in on arrival and go once at the final
+    pull-back, never coming and going mid-tour. Started in journeys/il1929.py: the Galil trip now follows the car
+    ('samaria' view) instead of pulling back to the 'north' view, and 'jlm' moved so Tel Aviv is off the top (it sat
+    under the date). Not checked or rendered yet. Still to do: 'telaviv' view (Rechovos sits under the caption there),
+    then `CLIP=il1929 node probeout.js` until only the arrival and the final pull-back show fades; where.py prints where
+    stops sit on screen (`python3 -I where.py out/il1929_clip.json t0 t1 step NAME...`).
+  - The owner wants America done properly (the new name rules) and asked for ONE continuous clip, Riga to Riga
+    (Riga 30 Jul 1929 -> Eretz Yisroel -> Le Havre -> New York -> the America tour -> the Bremen, 21 Tammuz 5690 ->
+    Germany 27 Tammuz (port inferred: Bremerhaven), Hannover, Berlin -> Marienbad about three weeks (dates not exact) ->
+    Berlin 11 Elul -> leaves 14 Elul -> Riga by 18 Elul; veyadata route usa1929 stops 33-40). Plan: every map of it in
+    one projection (Mercator lon_0=-25 like w1939, set C1929): a low-res Atlantic main map plus the il1929 and w1930us
+    maps rebuilt as sharper layers (design.py -> terrain.py -> fix_lakes/fix_rivers/merge_borders/labels -> base.py;
+    needs ne/SR_HR.tif and ne/NE2_HR_LC_SR_W_DR.tif, and the elevation tiles base.py downloads). Captions: both
+    clips' approved ones only.
 - **Dec 12, the owner's idea, to check after the videos (not asked to do yet):** many undated centers, in Eretz Yisroel
   and elsewhere, may lack a year only because the center is not matched to its shluchim in the emissary records (which
   say when each shliach went out). Matching them could date many at once. Not checked: how many it would cover is unknown.
