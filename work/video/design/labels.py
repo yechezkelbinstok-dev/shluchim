@@ -8,6 +8,7 @@ L = {
  'o3_mezritch':   [(24.8, 53.3, 'POLAND–LITHUANIA', 'c'), (35.5, 55.0, 'RUSSIAN EMPIRE', 'c'), (23.2, 49.4, 'HABSBURG MONARCHY', 'c')],
  'a1_newyork':    [(-76.4, 42.6, 'UNITED STATES', 'c')],
  'a2_washington': [(-78.2, 40.9, 'UNITED STATES', 'c')],
+ 'w1930us':      [(-78.0, 44.55, 'CANADA', 'c'), (-84.6, 39.0, 'UNITED STATES', 'c')],
  'a3_chicago':    [(-79.6, 45.3, 'CANADA', 'c'), (-84.2, 38.7, 'UNITED STATES', 'c')],
  'p1_arrest':     [(35.0, 58.6, 'RUSSIAN EMPIRE', 'c'), (21.6, 53.6, 'PRUSSIA', 'c'), (27.6, 53.2, 'PALE OF SETTLEMENT', 'pale')],
  'w1812':        [(38.6, 53.0, 'RUSSIAN EMPIRE', 'c'), (21.6, 52.2, 'DUCHY OF WARSAW', 'c'), (21.4, 54.35, 'PRUSSIA', 'c'), (23.4, 49.85, 'AUSTRIAN EMPIRE', 'c')],

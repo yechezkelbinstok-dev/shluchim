@@ -78,14 +78,25 @@ if __name__ == '__main__':
     HUBS[:] = [(37.62, 55.75), (32.05, 54.78), (39.74, 54.63), (41.45, 52.72), (38.50, 52.62), (36.08, 52.97), (36.19, 51.73), (40.41, 56.13), (34.30, 55.21), (33.30, 54.91), (36.02, 55.51)] + [(r['lon'], r['lat']) for r in R]
     net = Net([('../roads/post_roads.geojson', 1.0), ('../roads/carriage_roads.geojson', 1.3)], box=(20, 48, 45, 60))
     MOSCOW = [(37.62, 55.75, 45)]                     # held by the French 14 Sep - 19 Oct: the legs of those weeks keep clear
+    # where the 1820s atlas has no road between two stops (Vladimir-Ryazan across the Meshchera, Yelets-Livny, Pena-Haditch),
+    # the main road of today (Natural Earth 10m roads) stands in: these mostly follow the old tracts
+    HUBS[:] = [(r['lon'], r['lat']) for r in R]
+    net2 = Net([('../ne_roads/roads_box.geojson', 1.0)], box=(28, 48, 45, 58))
     legs, report = [], []
     for i, (a, b) in enumerate(zip(R, R[1:])):
         A, B = (a['lon'], a['lat']), (b['lon'], b['lat'])
         avoid = MOSCOW if '1812-09-14' <= (a.get('end') or a['date']) <= '1812-10-19' else ()   # legs that set out while the French held Moscow
-        pts, da, db = net.route(A, B, avoid)
-        straight = hav(A, B); km = sum(hav(p, q) for p, q in zip(pts, pts[1:])) if pts else None
-        ok = pts is not None and km < 1.9 * straight + 25
+        straight = hav(A, B); cand = []
+        for nt, src in ((net, 'road 1820s'), (net2, 'road today (Natural Earth)')):
+            pts, da, db = nt.route(A, B, avoid)
+            km = sum(hav(p, q) for p, q in zip(pts, pts[1:])) if pts else None
+            if pts is not None and km < 1.9 * straight + 25: cand.append((km, src, pts, da, db))
+        # the 1820s atlas is the first choice; but it misses many roads, so where its way is a long detour (over 1.15 times
+        # today's main road between the same towns) today's road, which mostly follows the old tract, is nearer the truth
+        if len(cand) == 2 and cand[0][0] > 1.15 * cand[1][0]: cand = cand[1:]
+        ok = bool(cand)
+        if ok: km, src, pts, da, db = cand[0]
         legs.append(pts if ok else None)
-        report.append(f"{a['he']} -> {b['he']}: {'road' if ok else 'direct'} {round(km) if km else '-'} km (straight {round(straight)}), snap {da:.1f}/{db:.1f} km")
+        report.append(f"{a['he']} -> {b['he']}: {src if ok else 'direct'} {round(km) if km else '-'} km (straight {round(straight)}), snap {da:.1f}/{db:.1f} km")
     print('\n'.join(report))
     json.dump(legs, open('route1812_roads.json', 'w'))

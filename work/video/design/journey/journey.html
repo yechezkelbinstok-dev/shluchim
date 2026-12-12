@@ -1,0 +1,124 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="fonts/plex/plex_local.css">
+<style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+// A journey as a clip (journey.py works out every frame: the date, how far along the route he is, the camera, the captions).
+// draw(t) is pure in t (seconds), so frames can be rendered in any order and in parallel. journey.html?clip=us1930
+const cv = document.getElementById('c'), g = cv.getContext('2d'), SW = 1920, SH = 1080, FPS = 60;
+const SANS = "'IBM Plex Sans'", HEB = "'IBM Plex Sans Hebrew'", INK = '#211d1a', ROUTE = '#9e2c24';
+const TINT = { 'United States of America': '#f0dcc4', 'British Colonial Empire': '#e8cfd6', 'Canada': '#e8cfd6', 'Dominion of Canada': '#e8cfd6' };
+const soft = (h, k) => { const n = parseInt(h.slice(1), 16), c = [n >> 16, (n >> 8) & 255, n & 255].map(v => Math.round(v + (255 - v) * k)); return `rgb(${c})`; };
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x)), lerp = (a, b, t) => a + (b - a) * t, ease = x => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
+// ---- Hebrew dates
+const fmtP = new Intl.DateTimeFormat('en-u-ca-hebrew', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const fmtE = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const HM = {'Tishri':'תשרי','Heshvan':'מרחשון','Kislev':'כסלו','Tevet':'טבת','Shevat':'שבט','Adar':'אדר','Adar I':'אדר א׳','Adar II':'אדר ב׳','Nisan':'ניסן','Iyar':'אייר','Sivan':'סיון','Tamuz':'תמוז','Av':'מנחם אב','Elul':'אלול'};
+function gem(n) { const L = [[90,'צ'],[80,'פ'],[70,'ע'],[60,'ס'],[50,'נ'],[40,'מ'],[30,'ל'],[20,'כ'],[10,'י'],[9,'ט'],[8,'ח'],[7,'ז'],[6,'ו'],[5,'ה'],[4,'ד'],[3,'ג'],[2,'ב'],[1,'א']];
+  let o = ''; while (n >= 400) { o += 'ת'; n -= 400; } for (const [v, c] of [[300,'ש'],[200,'ר'],[100,'ק']]) if (n >= v) { o += c; n -= v; }
+  if (n === 15) { o += 'טו'; n = 0; } else if (n === 16) { o += 'טז'; n = 0; }
+  for (const [v, c] of L) while (n >= v) { o += c; n -= v; }
+  return o.length > 1 ? o.slice(0, -1) + '״' + o.slice(-1) : o + '׳'; }
+const hebFull = m => { const P = Object.fromEntries(fmtP.formatToParts(new Date(m)).map(x => [x.type, x.value])); return gem(+P.day) + ' ' + (HM[P.month] || P.month) + ' ' + gem(+P.year % 1000); };
+let F, C, BASE, WATER, S = 1, TX = 0, TY = 0, TOWNS = [];
+// draw something in world space on a layer, cut the water out of it, and put it on the map with the given blend
+const lyc = document.createElement('canvas'); lyc.width = SW; lyc.height = SH; const ly = lyc.getContext('2d');
+function layer(fn, mode) {
+  ly.setTransform(1, 0, 0, 1, 0, 0); ly.globalCompositeOperation = 'source-over'; ly.clearRect(0, 0, SW, SH); ly.setTransform(S, 0, 0, S, TX, TY); fn(ly);
+  if (WATER) { ly.globalCompositeOperation = 'destination-out'; ly.drawImage(WATER, 0, 0); ly.globalCompositeOperation = 'source-over'; }
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = mode; g.drawImage(lyc, 0, 0); g.restore();
+}
+const W2S = (x, y) => [x * S + TX, y * S + TY];
+function path(c, polys) { c.beginPath(); for (const p of polys) for (const r of p) { r.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); c.closePath(); } }
+function line(c, l) { c.beginPath(); l.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); }
+// text with a soft paper glow, no boxes
+const PAPER = 'rgba(244,241,233,';
+function halo(c, t, x, y, fill, a, blur) { c.save(); c.fillStyle = fill; c.shadowColor = PAPER + a + ')'; c.shadowBlur = blur; c.fillText(t, x, y); c.fillText(t, x, y); c.shadowColor = 'transparent'; c.fillText(t, x, y); c.restore(); }
+const SIDES = [[12, 7, 'left'], [-12, 7, 'right'], [9, -9, 'left'], [-9, -9, 'right'], [9, 22, 'left'], [-9, 22, 'right']];
+function pointAt(d) { const P = C.path, D = C.pathd; let lo = 1, hi = D.length - 1; while (lo < hi) { const m = (lo + hi) >> 1; if (D[m] < d) lo = m + 1; else hi = m; }
+  const i = clamp(lo, 1, D.length - 1), u = clamp((d - D[i - 1]) / Math.max(1e-6, D[i] - D[i - 1]), 0, 1); return [P[i - 1][0] + (P[i][0] - P[i - 1][0]) * u, P[i - 1][1] + (P[i][1] - P[i - 1][1]) * u]; }
+
+function draw(t) {
+  const f = clamp(Math.round(t * FPS), 0, C.frames.date.length - 1), date = C.frames.date[f], dist = C.frames.dist[f], [cx, cy, s] = C.frames.cam[f];
+  S = s; TX = SW / 2 - cx * s; TY = SH / 2 - cy * s;
+  g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#8fadbf'; g.fillRect(0, 0, SW, SH);
+  g.setTransform(s, 0, 0, s, TX, TY); g.imageSmoothingQuality = 'high'; g.drawImage(BASE, 0, 0);
+  // country tints, kept off the water (lakes and bays the border data runs across)
+  layer(c => { c.save(); path(c, F.land); c.clip('evenodd'); for (const fl of F.fills) { const col = TINT[fl.n] || (C.tint || {})[fl.n]; if (!col) continue; c.fillStyle = soft(col, 0.45); path(c, fl.p); c.fill('evenodd'); } c.restore(); }, 'multiply');
+  // rivers by size, lakes back from the base, state lines, borders
+  g.save(); g.lineJoin = 'round'; g.lineCap = 'round';
+  for (const [rk, l] of F.rivers2) { g.strokeStyle = rk <= 4 ? 'rgba(62,108,142,0.85)' : 'rgba(70,115,148,0.6)'; g.lineWidth = (rk <= 2 ? 2.1 : rk <= 4 ? 1.6 : rk <= 6 ? 1.05 : 0.8) / s; line(g, l); g.stroke(); }
+  g.restore();
+  g.save(); path(g, F.lakes); g.clip('nonzero'); g.drawImage(BASE, 0, 0); g.restore();
+  if (F.states && F.states.length) layer(c => { c.strokeStyle = 'rgba(60,52,46,0.22)'; c.lineWidth = 1 / s; for (const l of F.states) { line(c, l); c.stroke(); } }, 'source-over');
+  g.setTransform(s, 0, 0, s, TX, TY);
+  g.strokeStyle = 'rgba(62,50,44,0.55)'; g.lineWidth = 1.3 / s; g.lineJoin = 'round'; for (const l of F.borders) { line(g, l); g.stroke(); }
+  // ---- screen space from here
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  const P = C.path, D = C.pathd, [hx, hy] = pointAt(dist);
+  // the route so far, leg by leg: rails and roads solid, sea lanes dashed
+  g.save(); g.lineCap = 'round'; g.lineJoin = 'round'; g.shadowColor = 'rgba(40,18,10,0.3)'; g.shadowBlur = 5; g.shadowOffsetY = 1.5; g.strokeStyle = ROUTE;
+  for (const L of C.legs) { if (L.d0 >= dist) break; const e = Math.min(dist, L.d1), pts = [];
+    for (let i = 0; i < P.length; i++) if (D[i] >= L.d0 && D[i] <= e) pts.push(W2S(P[i][0], P[i][1]));
+    if (dist < L.d1) pts.push(W2S(hx, hy)); if (pts.length < 2) continue;
+    g.lineWidth = L.mode === 'sea' ? 2.6 : 3.0; g.setLineDash(L.mode === 'sea' ? [9, 7] : []); line(g, pts); g.stroke(); }
+  g.setLineDash([]); g.restore();
+  const taken = [[40, 30, 640, 180], [0, SH - 150, SW, SH]];
+  const fits = r => r[0] > 20 && r[2] < SW - 20 && r[1] > 20 && r[3] < SH - 20 && !taken.some(z => r[0] < z[2] && r[2] > z[0] && r[1] < z[3] && r[3] > z[1]);
+  const RP = []; for (let i = 0; i < P.length; i += 2) RP.push(W2S(P[i][0], P[i][1]));
+  const clear = r => !RP.some(p => p[0] > r[0] - 3 && p[0] < r[2] + 3 && p[1] > r[1] - 3 && p[1] < r[3] + 3);
+  // the places: each appears as he comes up to it the first time, and grows while he is there (any visit)
+  const PL = C.places.filter(q => q.visits[0] <= dist + 30).map(q => ({ q, ap: ease((dist - q.visits[0] + 30) / 30), m: q.visits.reduce((a, d) => Math.max(a, ease(1 - Math.abs(dist - d) / 20)), 0) }));
+  const here = PL.reduce((a, k) => Math.max(a, k.m), 0);
+  for (const { q, ap, m } of PL) { const [x, y] = W2S(q.x, q.y), r0 = q.key ? 6 : 4.5; taken.push([x - 9, y - 9, x + 9, y + 9]);
+    g.save(); g.globalAlpha = ap; g.shadowColor = 'rgba(0,0,0,0.3)'; g.shadowBlur = 4; g.shadowOffsetY = 1; g.fillStyle = '#fbf9f4'; g.beginPath(); g.arc(x, y, lerp(r0, 9, m), 0, 7); g.fill(); g.restore();
+    g.save(); g.globalAlpha = ap; g.fillStyle = INK; g.beginPath(); g.arc(x, y, lerp(r0 * 0.63, 5.8, m), 0, 7); g.fill(); g.restore(); }
+  if (here < 0.999) { const [x, y] = W2S(hx, hy); g.save(); g.globalAlpha = 1 - here; g.fillStyle = ROUTE; g.beginPath(); g.arc(x, y, 5.5, 0, 7); g.fill(); g.fillStyle = '#fbf9f4'; g.beginPath(); g.arc(x, y, 2.2, 0, 7); g.fill(); g.restore(); taken.push([x - 8, y - 8, x + 8, y + 8]); }
+  for (const { q, ap, m } of [...PL].sort((a, b) => b.m - a.m)) { const [x, y] = W2S(q.x, q.y), sz = lerp(q.key ? 24 : 20, 36, m), fo = lerp(1, 1.5, m);
+    g.font = `${q.key ? 600 : 500} ${sz}px ${SANS}`; const w = g.measureText(q.name).width;
+    for (const [dx, dy, al] of [SIDES[q.side || 0], ...SIDES]) { const lx = x + dx * fo, ly = y + dy * fo + 6 * m, r = al === 'left' ? [lx, ly - sz, lx + w, ly + 6] : [lx - w, ly - sz, lx, ly + 6];
+      if (!fits(r)) continue; taken.push(r); g.save(); g.globalAlpha = ap; g.textAlign = al; halo(g, q.name, lx, ly, INK, 0.95, lerp(7, 10, m)); g.restore(); break; } }
+  g.textAlign = 'left';
+  // countries, then state names (faint), then towns
+  g.textAlign = 'center';
+  for (const [wx, wy, n] of F.labels || []) { const [x, y] = W2S(wx, wy); if (x < 80 || x > SW - 80 || y < 40 || y > SH - 170) continue;
+    g.font = `500 23px ${SANS}`; g.letterSpacing = '10px'; halo(g, n, x, y, 'rgba(48,40,36,0.5)', 0.6, 6); const w = g.measureText(n).width; taken.push([x - w / 2 - 6, y - 22, x + w / 2 + 6, y + 8]); }
+  g.letterSpacing = '3px'; g.font = `italic 400 17px ${SANS}`;
+  for (const [wx, wy, n] of F.state_names || []) { const [x, y] = W2S(wx, wy); const w = g.measureText(n.toUpperCase()).width, r = [x - w / 2 - 4, y - 16, x + w / 2 + 4, y + 5];
+    if (x < 60 || x > SW - 60 || y < 40 || y > SH - 170 || !fits(r) || !clear(r)) continue; taken.push(r); halo(g, n.toUpperCase(), x, y, 'rgba(96,80,66,0.42)', 0.5, 5); }
+  g.letterSpacing = '0px'; g.textAlign = 'left';
+  for (const [wx, wy, n, rk, side] of TOWNS) { if (rk > (s > 1.1 ? 3 : s > 0.75 ? 2 : 1)) continue; if (C.places.some(q => Math.hypot(q.x - wx, q.y - wy) < 30 / Math.max(s, 0.5))) continue;
+    const [x, y] = W2S(wx, wy); if (x < 30 || x > SW - 30 || y < 30 || y > SH - 160) continue;
+    g.font = `400 20px ${SANS}`; const w = g.measureText(n).width; if (!fits([x - 4, y - 4, x + 4, y + 4])) continue;
+    const [dx, dy, al] = SIDES[side || 0], r = al === 'left' ? [x + dx, y + dy - 18, x + dx + w, y + dy + 4] : [x + dx - w, y + dy - 18, x + dx, y + dy + 4];
+    if (!fits(r) || !clear(r)) continue; taken.push(r); g.fillStyle = 'rgba(33,29,26,0.75)'; g.beginPath(); g.arc(x, y, 2.5, 0, 7); g.fill(); g.textAlign = al; halo(g, n, x + dx, y + dy - 2, 'rgba(40,35,31,0.82)', 0.85, 6); g.textAlign = 'left'; }
+  // date
+  const shown = C.stop_date ? Math.min(date, Date.parse(C.stop_date + 'Z')) : date;
+  g.direction = 'rtl'; g.font = `600 60px ${HEB}`; halo(g, hebFull(shown), 62, 106, INK, 0.9, 12); g.direction = 'ltr';
+  g.font = `400 28px ${SANS}`; halo(g, fmtE.format(new Date(shown)), 64, 150, 'rgba(33,29,26,0.8)', 0.95, 12);
+  // captions, each faded in and out over half a second
+  for (const c of C.captions) { const a = ease((f - c.f0) / 30) * ease((c.f1 - f) / 30); if (a <= 0.01) continue;
+    g.save(); g.globalAlpha = a; g.font = `500 34px ${SANS}`; g.textAlign = 'center'; const words = c.text.split(' '), lines = []; let l = '';
+    for (const w of words) { const tt = l ? l + ' ' + w : w; if (g.measureText(tt).width > 1400) { lines.push(l); l = w; } else l = tt; } lines.push(l);
+    let y = SH - 60 - (lines.length - 1) * 48; for (const ln of lines) { halo(g, ln, SW / 2, y, INK, 0.92, 11); y += 48; } g.restore(); }
+}
+async function init() {
+  for (const f of [`400 20px ${SANS}`, `500 20px ${SANS}`, `600 20px ${SANS}`, `italic 400 20px ${SANS}`, `600 20px ${HEB}`]) await document.fonts.load(f, f.includes('Hebrew') ? 'א' : 'a');
+  const clip = new URLSearchParams(location.search).get('clip') || 'us1930';
+  C = await (await fetch(`out/${clip}_clip.json`)).json(); F = await (await fetch(`out/${C.canvas}.json`)).json();
+  BASE = new Image(); BASE.src = `out/${C.canvas}_base.png`; await BASE.decode();
+  try { WATER = new Image(); WATER.src = `out/${C.canvas}_wateralpha.png`; await WATER.decode(); } catch (e) { WATER = null; }
+  TOWNS = F.towns.map(t => t.slice());
+  // one side for each name, chosen once (clear of the whole route and of country names), so names never jump sides
+  const LR = (F.labels || []).map(([x, y, n]) => { g.font = `500 23px ${SANS}`; const w = g.measureText(n).width + n.length * 10; return [x - w / 2 - 6, y - 22, x + w / 2 + 6, y + 8]; });
+  const ok = r => !C.path.some(p => p[0] > r[0] - 4 && p[0] < r[2] + 4 && p[1] > r[1] - 4 && p[1] < r[3] + 4) && !LR.some(z => r[0] < z[2] && r[2] > z[0] && r[1] < z[3] && r[3] > z[1]);
+  g.font = `600 36px ${SANS}`;
+  for (const q of C.places) { const w = g.measureText(q.name).width;
+    q.side = Math.max(0, SIDES.findIndex(([dx, dy, al]) => { const lx = q.x + dx * 1.5, ly = q.y + dy * 1.5 + 6; return ok(al === 'left' ? [lx, ly - 36, lx + w, ly + 6] : [lx - w, ly - 36, lx, ly + 6]); })); }
+  g.font = `400 20px ${SANS}`;
+  for (const t of TOWNS) { const w = g.measureText(t[2]).width;
+    t[4] = Math.max(0, SIDES.findIndex(([dx, dy, al]) => ok(al === 'left' ? [t[0] + dx, t[1] + dy - 20, t[0] + dx + w, t[1] + dy + 4] : [t[0] + dx - w, t[1] + dy - 20, t[0] + dx, t[1] + dy + 4]))); }
+  window.T = C.T; window.draw = draw; window.READY = true;
+}
+init();
+</script></body></html>
