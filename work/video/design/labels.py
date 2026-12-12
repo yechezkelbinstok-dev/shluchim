@@ -30,8 +30,7 @@ L = {
  'w1939pl':      [(15.2, 52.0, 'GERMANY', 'c'), (20.3, 52.9, 'POLAND', 'c'), (23.9, 55.45, 'LITHUANIA', 'c'), (26.3, 52.6, 'SOVIET UNION', 'c'), (19.6, 48.9, 'SLOVAKIA', 'c'),
                   (21.2, 54.45, 'EAST PRUSSIA', 'region')],
  'w1939ny':      [],
- 'w1915':         [(38.6, 53.6, 'RUSSIAN EMPIRE', 'c'), (21.4, 54.35, 'GERMAN EMPIRE', 'c'), (22.6, 48.6, 'AUSTRIA-HUNGARY', 'c'),
-                   (24.6, 53.55, 'HELD BY GERMANY', 'c'), (24.2, 51.15, 'HELD BY AUSTRIA-HUNGARY', 'c')],
+ 'w1915':         [(38.6, 53.6, 'RUSSIAN EMPIRE', 'c'), (21.4, 54.35, 'GERMAN EMPIRE', 'c'), (22.6, 48.6, 'AUSTRIA-HUNGARY', 'c')],
  'p2_1915':       [(38.5, 53.2, 'RUSSIAN EMPIRE', 'c'), (21.4, 54.35, 'GERMAN EMPIRE', 'c'), (21.2, 48.75, 'AUSTRIA-HUNGARY', 'c')],
 }
 REGIONS = [(24.6, 55.35, 'LITHUANIA', 0), (28.7, 54.05, 'WHITE RUSSIA', 0), (23.0, 56.72, 'COURLAND', 0), (26.3, 50.85, 'VOLHYNIA', 0),

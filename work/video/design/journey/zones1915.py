@@ -6,7 +6,8 @@
 # Austria-Hungary', from work/history/front_1915_autumn.json). In between: holes from the video's numbers and labels filled,
 # specks gone, edges smoothed; the occupied area only grows (so trace noise never flickers back) and never passes the
 # October front; Austria's part is the Austrian zone of the October map (the Lublin zone and Volhynia), the rest German.
-# Output: out/zones1915.bin (the format of zones1939.bin: state 0 Russian, 1 German, 2 Austrian, 255 outside), .json and a
+# Output: out/zones1915.bin (the format of zones1939.bin: state 0 Russian, 1 German, 2 Austrian, 3 the enemy's own land,
+# 255 sea and everywhere else), .json and a
 # check sheet. Run from the work folder's design/: python3 -I zones1915.py
 import json, datetime, numpy as np, cv2, scipy.ndimage as nd
 from pyproj import Transformer
@@ -39,7 +40,11 @@ def clean(m, close_km=8, open_km=6, hole_km2=4000):
 F = json.load(open('out/w1915.json')); FL = {f['n']: f['p'] for f in F['fills']}
 FG, FA = raster_px(FL['Held by Germany']), raster_px(FL['Held by Austria-Hungary'])
 FIN = FG | FA                                               # the October front: the last day
-RU = raster_px(FL['Russian Empire']) | FIN                  # the Russian Empire before the war
+# the Russian Empire before the war, on land only (the map's fills run out over the sea a little, and the front must not be
+# drawn along a coast)
+LAND = raster_px(F['land']); RU = (raster_px(FL['Russian Empire']) | FIN) & LAND
+# the enemy's own land next to it (state 3): where Russian-held ground meets it, that border is the front
+ENEMY = (raster_px(FL['German Empire']) | raster_px(FL['Austria-Hungary'])) & LAND & ~RU & ~raster_px(FL['Held by Russia'])
 # Austria's sphere: its October zone, and for any ground in between, whichever October zone is nearer
 _, (iy, ix) = nd.distance_transform_edt(~FIN, return_indices=True); AUS = FA[iy, ix]
 DAY0, DAYF, LAST_TRACE = '1915-07-10', '1915-10-08', '1915-10-01'
@@ -47,10 +52,16 @@ TR = {f['properties']['date']: f['geometry'] for f in json.load(open('../film/fr
 days = [d for d in sorted(TR) if DAY0 <= d <= LAST_TRACE]
 assert days[0] == DAY0, days[:3]
 ST, occ = [], np.zeros((H, W), bool)
+NEAR_OUT = nd.distance_transform_edt(RU) * km < 12          # within 12 km of a coast or of the Empire's border
 for d in days:
     occ = occ | (clean(raster_geo(TR[d])) & RU & FIN)      # only grows, never past October's front
-    ST.append(np.where(RU, np.where(occ, np.where(AUS, 2, 1), 0), 255).astype(np.uint8))
-days.append(DAYF); ST.append(np.where(RU, np.where(FIN, np.where(FA, 2, 1), 0), 255).astype(np.uint8))
+    # the video's coasts and borders are a few km off ours: a thin Russian strip left along a coast or border behind the
+    # German lines, or a small Russian pocket behind the front, is the trace's error, not history (occupied with the land by it)
+    r0 = RU & ~occ; thin = r0 & ~cv2.morphologyEx(r0.astype(np.uint8), cv2.MORPH_OPEN, disk(5)).astype(bool) & NEAR_OUT
+    lab, n = nd.label(r0 & ~thin); big = np.bincount(lab.ravel())[1:] * km * km >= 3000
+    occ = occ | ((thin | (r0 & ~np.r_[False, big][lab])) & FIN)
+    ST.append(np.where(RU, np.where(occ, np.where(AUS, 2, 1), 0), np.where(ENEMY, 3, 255)).astype(np.uint8))
+days.append(DAYF); ST.append(np.where(RU, np.where(FIN, np.where(FA, 2, 1), 0), np.where(ENEMY, 3, 255)).astype(np.uint8))
 ST = np.stack(ST)
 t0 = datetime.date.fromisoformat(days[0]); dn = [(datetime.date.fromisoformat(d) - t0).days for d in days]
 print(len(days), 'days', days[0], '-', days[-1], ' occupied km2:', ' '.join(f'{d[5:]}:{int(((s == 1) | (s == 2)).sum() * km * km / 1000)}k' for d, s in zip(days[::8] + [days[-1]], list(ST[::8]) + [ST[-1]])))
@@ -91,5 +102,5 @@ for i in range(len(days) - 1):
 hdr = np.array([W, H, int(R * 1000), dn[-1]], np.int32)
 with open('out/zones1915.bin', 'wb') as fo:
     fo.write(hdr.tobytes()); fo.write(s0.tobytes()); fo.write(ev_t.tobytes()); fo.write(ev_s.tobytes())
-json.dump({'day0': days[0], 'about': 'out/zones1915.bin: int32 W,H,R*1000,last day; uint8 state at day 0 (0 Russian, 1 German, 2 Austrian, 255 outside); uint16 x3 change times (1/100 day); uint8 x3 new states'}, open('out/zones1915.json', 'w'))
+json.dump({'day0': days[0], 'about': 'out/zones1915.bin: int32 W,H,R*1000,last day; uint8 state at day 0 (0 Russian, 1 German, 2 Austrian, 3 German or Austrian land, 255 outside); uint16 x3 change times (1/100 day); uint8 x3 new states'}, open('out/zones1915.json', 'w'))
 print('written', W, H, 'pixels changing hands', int((ev_t[0] > 0).sum()))
