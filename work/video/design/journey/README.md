@@ -5,7 +5,7 @@ A general engine for a journey on the map, made from the 1812 clip (../flight181
   when he is where, one smooth clock (monotone cubic), the camera (the leg under way fills the screen; during a stay it glides
   to the next leg), captions. Writes `out/NAME_clip.json`.
 - `journey.html?clip=NAME`: draws a frame (pure in t). Tints and state lines are cut out of the water with
-  `out/<canvas>_wateralpha.png`. Rails solid, sea lanes dashed, air dotted; a stop's dot and name come in when he reaches it.
+  `out/<canvas>_wateralpha.png`. Rails solid, sea lanes dashed, air dotted; his stops are on the map from the start.
 - `CLIP=us1930 node shootj.js 1 10 20` stills; `CLIP=us1930 node render_journey.js out/us1930.mp4 4` the video (60 fps);
   `CLIP=us1930 node pairj.js 588` what changes between two frames (in the page itself).
 - Run from a work folder made by `setup_workdir.sh WORKDIR` (fonts, scripts, built maps, railways in the places the
@@ -43,11 +43,16 @@ One continuous shot, no cuts or fades (the first version, three parts joined by 
 - In Eretz Yisroel, real stops are full places; stations only passed through (Be'er Yaakov, Battir, Shechem, Afula) are small
   marks. Every name has one look throughout (no growing dots, no highlighting) and is sized for a phone.
 - Names (journey.html): each name's side is chosen once, clear of the route and of more important names (round Tel Aviv:
-  Tel Aviv to the sea side, Bnei Brak above its dot). Who shows is decided frame by frame: only names already on the map
-  compete (a stop's name from the moment he reaches it); stops win over countries, marks, towns and regions; a name that is
-  showing keeps its room before a newcomer of its kind gets it, and a hidden name needs a little more room than a showing one
-  keeps, so small zoom wobbles change nothing. A name fades in after it gets room and is gone before it would lose it; a
-  showing under 1.5 s is dropped. Names also fade before the date, the caption and the edge of the picture.
+  Tel Aviv to the sea side, Bnei Brak above its dot). A name is on the map for the whole time it is in or near the picture,
+  or not at all: it shows through a stretch of frames (from when it comes within 300 px of the picture until it leaves) only
+  if, in every frame of it in which it is on screen, it is within its zooms (a town down to 1/1.25 of its own) and clear of
+  the names already placed; stops first, then countries, marks, towns and regions. So no name comes or goes on screen when
+  the camera stops, turns or zooms: it is already there when the camera reaches it and slides in and out with the map. His
+  stops and the stations he passes are on the map from the start (not revealed as he reaches them). A country's name may
+  cross-fade where its map layer changes. Names also fade before the date, the caption and the edge of the picture.
+- Towns are named only from the time they became places worth naming, on every map of the film (journey.py TOWN_FROM, with
+  sources): Nevel only from the Tomchei Temimim branch of 5684 (so not in 1915), Netanya not in 1929 (founded February 1929
+  by about forty settlers). One that comes to matter during a clip comes in at that moment, slowly.
   probeq.js / probeb.js / probet.js / probej.js say when a name shows and why.
 - One steady pace ON SCREEN ('speed': 300 px/s), easing only where he stops: the clock is worked out from how long each trip is
   on screen at the zoom of the moment, so a trip never races off after a stay and crawls at the end (the first renders did:
@@ -69,26 +74,36 @@ journeys/us1930.py now has only the five approved caption steps (arrival; travel
 (Philadelphia and Baltimore, Brandeis, Detroit, the Governor in Boston) are out; the January trip to Washington stays.
 us1930.mp4 here is the earlier render and still has them, until it is rendered again.
 
-## The Rebbe Rashab leaves Lubavitch for Rostov, 16-26 Cheshvan 5676 (journeys/ru1915.py): ru1915.mp4, 31.8 s, 1080p60
-Rendered on Modal (work/video/modal/render_modal.py) from the final clip data; checked at 2 frames a second, jumps.py and
-speed.py (the head passes 300 px/s once, 395 px/s for a moment at 13.7 s as the train sets off and the camera turns north).
-The share copy is the render re-encoded at crf 21.
+## The Rebbe Rashab leaves Lubavitch for Rostov, 16-26 Cheshvan 5676 (journeys/ru1915.py): ru1915.mp4, 32.3 s, 1080p60
+Rendered on Modal (work/video/modal/render_modal.py, 66 s for 24 pieces) from the final clip data; checked at 2 frames a
+second, jumps.py and speed.py (the head passes 300 px/s once, 395 px/s for a moment at 14.2 s as the train sets off and the
+camera turns north). The share copy is the render re-encoded at crf 21.
 One continuous shot, same engine and rules as the Eretz Yisroel clip.
-- It opens on 10 July 1915 and shows the German and Austrian advance of that summer day by day at a steady pace (8 s, 10 Jul
-  to 8 Oct), the front moving and the occupied land taking the occupier's colour and hatching, until the front stops in
-  October; then the trip. The days: out/zones1915.bin from zones1915.py (rebuilt in the work folder in 15 s, not kept in
-  the repo): our day-by-day trace of the owner's "World War I Every Day" video (data/history-front-1915.geojson), kept to
-  the Russian Empire's land, only growing, ending exactly on the October front. Checked against the dates the towns fell
-  (Varsha 5 Aug, Kovno 18 Aug, Brisk 26 Aug, Grodno 2 Sep, Vilna 19 Sep; Riga, Dvinsk and Minsk held).
+- It opens on 10 July 1915 and shows the German and Austrian advance of that summer at a steady pace (8 s, 10 Jul to 8 Oct),
+  the front moving and the occupied land taking the occupier's colour and hatching, until the front stops in October; then
+  the trip. The first caption is up from the start (the army approaching is what the advance shows). Only the year is shown
+  (Hebrew and English; the Hebrew one turns at Rosh Hashana) until he sets out from Lubavitch, then the full date.
+- The days: out/zones1915.bin from zones1915.py (rebuilt in the work folder in 25 s, not kept in the repo): our day-by-day
+  trace of the owner's "World War I Every Day" video (data/history-front-1915.geojson), kept to the Russian Empire's land,
+  only growing, ending exactly on the October front. The trace moves in uneven steps and is days off at some towns, so:
+  each point's time is taken between weekly positions of the front (two schedules half a week apart, averaged); then bent,
+  smoothly over about 50 km round each town, to the days the towns fell: Lublin 31 Jul, Chelm 1 Aug, Varsha 5 Aug,
+  Bialystok 13 Aug, Kovno 17 Aug (the trace had 25 Jul), Brisk 26 Aug, Lutzk 31 Aug, Grodno 3 Sep, Vilna 18 Sep (sources in
+  zones1915.py; Pinsk, 16 Sep in the trace, has no source there and is left as traced); then a speed limit, no part of the
+  front moving faster than 15 km a day (about 300 px/s on screen), fast stretches spread evenly before and after their
+  date. Every town above falls within a tenth of a day of its date; out/zones1915_check.jpg shows the result on 12 days.
+  Riga, Dvinsk and Minsk held.
 - Lubavitch by wagon to Rudnia (passed through, not marked), by train by Smolensk, Roslavl and Bryansk to Orel; eight days in
   Orel, where Rostov's community invites him; by train by Kursk and Kharkov to Rostov. Source: the Frierdiker Rebbe's own
   account (veyadata route move1915). He has the arrival on Wednesday 26 Cheshvan; Chabadpedia and the stamp in the Rebbe
   Rashab's passport say 28 Cheshvan. The clip follows his son's account. Hours not given are worked out (marked in the
   itinerary).
 - Map w1915 (borders of 1908), the front of late October 1915 (work/history/front_1915_autumn.json, through front.py and
-  pale.py): German- and Austrian-occupied land hatched (not named: the hatching shows it).
-- Captions: the three approved steps (leaving with the German army approaching; Rostov's invitation in Orel; arriving and
-  settling in Rostov), no dates.
+  pale.py): German- and Austrian-occupied land hatched (not named: the hatching shows it). During the advance the camera
+  holds a wide view (the war view), low enough that Varsha, Brisk and Pinsk stay above the caption; small towns (rank 3)
+  are not named at that zoom, and since no name comes in on screen, the ones round Lubavitch stay unnamed when it closes in.
+- Captions: the three approved steps (leaving with the German army approaching, up from the start; Rostov's invitation in
+  Orel; arriving and settling in Rostov), no dates.
 - Railways: Natural Earth (today's lines; these ones date from the 1860s).
 
 ## WW2 (in progress): the rescue from Varsha 1939-40 (pl1939) and the Rebbe and Rebbetzin out of France 1940-41 (fr1940)

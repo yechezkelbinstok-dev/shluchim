@@ -21,6 +21,8 @@ function gem(n) { const L = [[90,'צ'],[80,'פ'],[70,'ע'],[60,'ס'],[50,'נ'],[
   for (const [v, c] of L) while (n >= v) { o += c; n -= v; }
   return o.length > 1 ? o.slice(0, -1) + '״' + o.slice(-1) : o + '׳'; }
 const hebFull = m => { const P = Object.fromEntries(fmtP.formatToParts(new Date(m)).map(x => [x.type, x.value])); return gem(+P.day) + ' ' + (HM[P.month] || P.month) + ' ' + gem(+P.year % 1000); };
+const hebYear = m => gem(+Object.fromEntries(fmtP.formatToParts(new Date(m)).map(x => [x.type, x.value])).year % 1000);
+let YF, YH = [];                                   // the first frame of the full date (year_until), the Hebrew year at each frame before it
 let F, C, BASE, WATER, F2, BASE2, WATER2, FEATHER, S = 1, TX = 0, TY = 0, TOWNS = [], MW = [1, 0, 0, 1, 0, 0];
 // draw something in world space on a layer, cut the water out of it, and put it on the map with the given blend
 const lyc = document.createElement('canvas'); lyc.width = SW; lyc.height = SH; const ly = lyc.getContext('2d');
@@ -133,10 +135,10 @@ function buildLabels() {
       if (o.kind === 'region' && routeHits(o, o.zt, o.rot, o.b)) { o.drop = true; continue; }   // a region's name never sits on the route
       done.push(o); }
     LAB = LAB.filter(o => !o.drop); };
-  const reach = d => { const D = C.frames.dist; let lo = 0, hi = D.length - 1; while (lo < hi) { const m = (lo + hi) >> 1; if (D[m] < d - 0.3) lo = m + 1; else hi = m; } return lo; };   // (distances are rounded in the clip file)
+  // his stops and the stations he passes are on the map from the start (not revealed as he reaches them)
   const taken = new Set();
-  for (const q of C.places) { add({ kind: 'place', text: q.name, x: q.x, y: q.y, prio: 0, rank: q.imp === undefined ? (q.key ? 0 : 1) : q.imp, zmin: 0, zmax: Infinity, f0: reach(q.visits[0]), q }); taken.add(q.name); }
-  for (const q of C.marks || []) { add({ kind: 'mark', text: q.name, x: q.x, y: q.y, prio: 2, rank: 0, zmin: 0, zmax: Infinity, f0: reach(q.d), q }); taken.add(q.name); }
+  for (const q of C.places) { add({ kind: 'place', text: q.name, x: q.x, y: q.y, prio: 0, rank: q.imp === undefined ? (q.key ? 0 : 1) : q.imp, zmin: 0, zmax: Infinity, q }); taken.add(q.name); }
+  for (const q of C.marks || []) { add({ kind: 'mark', text: q.name, x: q.x, y: q.y, prio: 2, rank: 0, zmin: 0, zmax: Infinity, q }); taken.add(q.name); }
   // every map's own names, in main-map pixels, each kept to the zooms where its map is the one showing
   const maps = [{ F, tr: (x, y) => [x, y], z0: 0 }, ...LAY.map(L => ({ F: L.F, tr: (x, y) => [L.x0 + L.s * x, L.y0 + L.s * y], z0: (L.z0[0] + L.z0[1]) / 2 }))];
   const zr = i => [maps[i].z0, i + 1 < maps.length ? maps[i + 1].z0 : Infinity];
@@ -144,8 +146,10 @@ function buildLabels() {
   const towns = new Map();
   maps.forEach((m, i) => { for (const [x0, y0, n, rk] of m.F.towns || []) { const [x, y] = m.tr(x0, y0);
       if (taken.has(n) || pts.some(p => Math.hypot(p[0] - x, p[1] - y) < 6)) continue;
+      // a town named only from a date (journey.py's TOWN_FROM): left off if that is after the clip, else it comes in then
+      const tf = (C.town_from || {})[n]; if (tf === -1) continue;
       const zmin = Math.max(zr(i)[0], [0, 0, 0.7, 1.2, 3.0, 6.0][Math.min(rk, 5)]); const t = towns.get(n);
-      if (!t) towns.set(n, { kind: 'town', text: n, x, y, prio: 3, rank: rk, zmin, zmax: Infinity });
+      if (!t) towns.set(n, { kind: 'town', text: n, x, y, prio: 3, rank: rk, zmin, zmax: Infinity, f0: tf > 0 ? tf : undefined });
       else { t.zmin = Math.min(t.zmin, zmin); t.x = x; t.y = y; } } });
   for (const t of towns.values()) add(t);
   const byName = new Map();
@@ -168,30 +172,34 @@ function buildLabels() {
     for (let i = 0; i < ZG; i++) L.alpha[i] = L.v[i] ? ease(Math.min(dl[i], dr[i]) / FW) : 0; }
 }
 const alphaAt = (L, s) => { const u = zgf(s), i = Math.floor(u), j = Math.min(ZG - 1, i + 1); return lerp(L.alpha[i], L.alpha[j], u - i); };
-// names over time: laid out frame by frame, where only names already on the map compete for room, with a little hysteresis so
-// that a name that is showing keeps its place through small zoom wobbles; a name fades in after it gets room and is gone before
-// it would lose it, and a showing too short to read is dropped (a stop's under 1.5 s, any other name's under 3 s)
+// names over time. A name is on the map for the whole time it is in or near the picture, or not at all: it shows through a
+// stretch of frames (from when it comes within MX px of the picture until it leaves) only if, in every frame of the stretch in
+// which it is on screen, it is within its zooms (a town a little below its own, ZS) and clear of the names already placed, the
+// most important first. So no name comes or goes on screen as the camera stops, turns or zooms: it is already there when the
+// camera reaches it and slides in and out with the map. A country's name, whose version changes with the map layer, may
+// cross-fade at the layer's zoom; a town that becomes worth naming during the clip (f0) comes in at that moment.
 function labelTimeline() {
-  const NF = C.frames.cam.length, order = LAB.slice().sort((a, b) => a.prio - b.prio || a.rank - b.rank || b.w - a.w);
-  order.forEach((L, i) => { L.oi = i; L.vt = new Uint8Array(NF); });
-  const on = new Uint8Array(order.length), px = new Float32Array(order.length), py = new Float32Array(order.length), MX = 300, HY = 10, FD = 24, MINON = 90;
-  for (let f = 0; f < NF; f++) { const [cx, cy, s, rot = 0] = C.frames.cam[f], co = Math.cos(rot) * s, si = Math.sin(rot) * s;
-    const ox = SW / 2 - (co * cx - si * cy), oy = SH / 2 - (si * cx + co * cy), acc = [], prev = on.slice(); on.fill(0);
-    // within each kind of name, the ones already showing keep their room before newcomers get theirs
-    for (const L of order.filter(L => prev[L.oi]).concat(order.filter(L => !prev[L.oi])).sort((a, b) => a.prio - b.prio)) { const i = L.oi, was = prev[i];
-      if (L.f0 !== undefined && f < L.f0) continue;
-      const k = was ? 1.06 : 1; if (s < L.zmin / k || s > L.zmax * k) continue;
-      const x = co * L.x - si * L.y + ox, y = si * L.x + co * L.y + oy, b = L.b;
-      if (x + b[2] < -MX || x + b[0] > SW + MX || y + b[3] < -MX || y + b[1] > SH + MX) continue;
-      const p = was ? PAD : PAD + HY; let ok = true;
-      for (const j of acc) { const A = order[j], c = A.b;
-        if (x + b[0] < px[j] + c[2] + p && x + b[2] > px[j] + c[0] - p && y + b[1] < py[j] + c[3] + p && y + b[3] > py[j] + c[1] - p) { ok = false; break; } }
-      if (!ok) continue; px[i] = x; py[i] = y; acc.push(i); on[i] = 1; L.vt[f] = 1; } }
-  for (const L of LAB) { const v = L.vt, a = new Float32Array(NF);
-    for (let f = 0; f < NF;) { if (!v[f]) { f++; continue; } let e = f; while (e < NF && v[e]) e++; if (e - f < (L.kind === 'place' ? MINON : 2 * MINON) && f > 0 && e < NF) v.fill(0, f, e); f = e; }
-    let st = 0; for (let f = 0; f < NF; f++) { if (!v[f]) { st = f + 1; continue; } a[f] = (st === 0 || st === L.f0) ? 1 : ease((f - st + 1) / FD); }
-    let off = NF; for (let f = NF - 1; f >= 0; f--) { if (!v[f]) { off = f; continue; } if (off < NF) a[f] = Math.min(a[f], ease((off - f) / FD)); }
-    L.af = a; }
+  const NF = C.frames.cam.length, order = LAB.slice().sort((a, b) => a.prio - b.prio || a.rank - b.rank || b.w - a.w), MX = 300, IN = 40, FD = 24, ZS = 1.25;
+  const CO = new Float32Array(NF), SI = new Float32Array(NF), OX = new Float32Array(NF), OY = new Float32Array(NF), SC = new Float32Array(NF);
+  for (let f = 0; f < NF; f++) { const [cx, cy, s, rot = 0] = C.frames.cam[f]; CO[f] = Math.cos(rot) * s; SI[f] = Math.sin(rot) * s; SC[f] = s;
+    OX[f] = SW / 2 - (CO[f] * cx - SI[f] * cy); OY[f] = SH / 2 - (SI[f] * cx + CO[f] * cy); }
+  const at = Array.from({ length: NF }, () => []);           // the names placed so far, on screen at each frame: [x, y, name]
+  const xs = new Float32Array(NF), ys = new Float32Array(NF), near = new Uint8Array(NF), on = new Uint8Array(NF), zok = new Uint8Array(NF);
+  for (const L of order) { const b = L.b, soft = L.kind === 'country' || L.kind === 'region', zlo = L.kind === 'town' ? L.zmin / ZS : L.zmin;
+    for (let f = 0; f < NF; f++) { const x = CO[f] * L.x - SI[f] * L.y + OX[f], y = SI[f] * L.x + CO[f] * L.y + OY[f]; xs[f] = x; ys[f] = y;
+      zok[f] = SC[f] >= zlo && SC[f] <= L.zmax;
+      near[f] = (L.f0 === undefined || f >= L.f0) && (!soft || zok[f]) && x + b[2] > -MX && x + b[0] < SW + MX && y + b[3] > -MX && y + b[1] < SH + MX;
+      on[f] = x + b[2] > -IN && x + b[0] < SW + IN && y + b[3] > -IN && y + b[1] < SH + IN; }
+    const v = new Uint8Array(NF), a = new Float32Array(NF);
+    for (let f = 0; f < NF;) { if (!near[f]) { f++; continue; } let e = f; while (e < NF && near[e]) e++;
+      let ok = true;
+      for (let k = f; k < e && ok; k++) { if (!on[k]) continue; if (!zok[k]) { ok = false; break; }
+        for (const [ax, ay, A] of at[k]) { const c = A.b;
+          if (xs[k] + b[0] < ax + c[2] + PAD && xs[k] + b[2] > ax + c[0] - PAD && ys[k] + b[1] < ay + c[3] + PAD && ys[k] + b[3] > ay + c[1] - PAD) { ok = false; break; } } }
+      if (ok) { for (let k = f; k < e; k++) { v[k] = 1; if (on[k]) at[k].push([xs[k], ys[k], L]);
+          a[k] = Math.min(f === 0 || f === L.f0 ? 1 : ease((k - f + 1) / FD), e === NF ? 1 : ease((e - k) / FD)); } }
+      f = e; }
+    L.vt = v; L.af = a; }
 }
 const gap = (a, b) => Math.max(b[0] - a[2], a[0] - b[2], b[1] - a[3], a[1] - b[3]);   // < 0 when the boxes overlap
 
@@ -277,14 +285,15 @@ function draw(t) {
     for (const w of words) { const tt = l ? l + ' ' + w : w; if (g.measureText(tt).width > 1560) { capLines.push(l); l = w; } else l = tt; } capLines.push(l);
     const wmax = Math.max(...capLines.map(x => g.measureText(x).width)); capA = a;
     capBox = [SW / 2 - wmax / 2 - 30, SH - 64 - (capLines.length - 1) * 56 - 52, SW / 2 + wmax / 2 + 30, SH]; }
-  const dateBox = [30, 20, 720, 180];
+  // the date: only the year until C.year_until (the summer's advance, before he sets out), then the full date, cross-faded
+  const fa = YF === undefined ? 1 : ease((f - YF) / 30), dateBox = [30, 20, lerp(300, 720, fa), 180];
   // names fade before they reach the date, the caption or the edge of the picture, rather than being cut
   const zoneA = b => { let a = ease((gap(b, dateBox) + 4) / 40); if (capBox) a *= 1 - capA * (1 - ease((gap(b, capBox) + 4) / 40));
     return a * ease((Math.min(b[0], b[1], SW - b[2], SH - b[3]) - 8) / 60); };
   // dots of the places he has reached, then the names, then where he is now
   const vis = [];
   for (const L of LAB) { const [x, y] = W2S(L.x, L.y); if (x < -500 || x > SW + 500 || y < -300 || y > SH + 300) continue;
-    let ta = 1; if (L.f0 !== undefined) ta = ease((f - L.f0) / 24); if (ta <= 0.003) continue;
+    let ta = 1; if (L.f0 !== undefined) ta = ease((f - L.f0) / 60); if (ta <= 0.003) continue;
     const box = [x + L.b[0], y + L.b[1], x + L.b[2], y + L.b[3]]; const za = (L.af ? L.af[f] : alphaAt(L, s)) * zoneA(box);
     vis.push({ L, x, y, ta, za }); }
   for (const { L, x, y, ta, za } of vis) { const st = ST[L.kind]; if (!st.dot) continue;
@@ -302,8 +311,15 @@ function draw(t) {
   g.letterSpacing = '0px'; g.textAlign = 'left';
   // date
   const shown = C.stop_date ? Math.min(date, Date.parse(C.stop_date + 'Z')) : date;
-  g.direction = 'rtl'; g.font = `600 64px ${HEB}`; halo(g, hebFull(shown), 64, 108, INK, 0.9, 12); g.direction = 'ltr';
-  g.font = `400 30px ${SANS}`; halo(g, fmtE.format(new Date(shown)), 66, 156, 'rgba(33,29,26,0.8)', 0.95, 12);
+  if (fa < 1) { g.save();                                   // the year (the Hebrew one turns at Rosh Hashana: cross-faded over 20 frames)
+    let k = 0; while (k < 20 && f - k - 1 >= 0 && YH[f - k - 1] === YH[f]) k++; const turn = k < 20 && f - k - 1 >= 0 ? ease(k / 20) : 1;
+    g.direction = 'rtl'; g.font = `600 64px ${HEB}`;
+    if (turn < 1) { g.globalAlpha = (1 - fa) * (1 - turn); halo(g, YH[f - k - 1], 64, 108, INK, 0.9, 12); }
+    g.globalAlpha = (1 - fa) * turn; halo(g, YH[f], 64, 108, INK, 0.9, 12); g.direction = 'ltr';
+    g.globalAlpha = 1 - fa; g.font = `400 30px ${SANS}`; halo(g, String(new Date(shown).getUTCFullYear()), 66, 156, 'rgba(33,29,26,0.8)', 0.95, 12); g.restore(); }
+  if (fa > 0) { g.save(); g.globalAlpha = fa;
+    g.direction = 'rtl'; g.font = `600 64px ${HEB}`; halo(g, hebFull(shown), 64, 108, INK, 0.9, 12); g.direction = 'ltr';
+    g.font = `400 30px ${SANS}`; halo(g, fmtE.format(new Date(shown)), 66, 156, 'rgba(33,29,26,0.8)', 0.95, 12); g.restore(); }
   // caption
   if (capBox) { g.save(); g.globalAlpha = capA; g.font = `500 42px ${SANS}`; g.textAlign = 'center';
     let y = SH - 64 - (capLines.length - 1) * 56; for (const ln of capLines) { halo(g, ln, SW / 2, y, INK, 0.94, 13); y += 56; } g.restore(); }
@@ -331,6 +347,8 @@ async function init() {
       for (const k of ['iG', 'iA', 'iO', 'iF']) ZN[k] = new ImageData(ZW, ZH);
       ZN.r = new Float32Array(N); ZN.b = new Float32Array(N); ZN.den = new Float32Array(N); for (let i = 0; i < N; i++) ZN.den[i] = s0[i] === 255 ? 0 : 1; blur5(ZN.den, ZN.b, ZW, ZH);
       const endMs = ZN.day0 + ZN.last * 864e5; ZN.fEnd = C.frames.date.findIndex(d => d >= endMs); if (ZN.fEnd < 0) ZN.fEnd = C.frames.date.length; } }
+  if (C.year_until) { const yu = Date.parse(C.year_until + 'Z'); YF = C.frames.date.findIndex(d => d >= yu); if (YF < 0) YF = C.frames.date.length;
+    for (let i = 0; i < Math.min(C.frames.date.length, YF + 40); i++) YH.push(hebYear(C.frames.date[i])); }
   for (let i = 0; i < C.frames.cam.length; i += 6) CAMS.push(C.frames.cam[i]);
   buildLabels(); labelTimeline();
   window.T = C.T; window.draw = draw; window.READY = true;

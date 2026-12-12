@@ -227,21 +227,21 @@ nothing should spike.
 ## How names work now (changed in this session; read before touching journey.html)
 
 - **Sides.** Each name's side is chosen once, at the zoom the camera has over it, clear of the route and of more important names.
-- **Who shows.** Who shows is then decided frame by frame (`labelTimeline()` in journey.html):
-  - only names already on the map compete; a stop's name counts from the moment he reaches it;
-  - more important kinds win (stops, then countries, then marks, then towns, then regions);
-  - within a kind, a name already showing keeps its room before a newcomer gets it;
-  - a hidden name needs 10 px more room than a showing one keeps, and a 6% zoom margin. This hysteresis stops flicker.
-- **Fading.** A name fades in over 24 frames after it gets room, and is fully gone before it would lose it.
-- **Short showings.** A showing under 1.5 s is dropped.
+- **Who shows (changed again after the 1915 render).** A name is on the map for the whole time it is in or near the picture,
+  or not at all (`labelTimeline()` in journey.html): it shows through a stretch of frames (from when it comes within 300 px of
+  the picture until it leaves) only if, in every frame of it in which it is on screen, it is within its zooms (a town down to
+  1/1.25 of its own) and clear of the names already placed. More important kinds are placed first (stops, then countries,
+  then marks, then towns, then regions). So no name comes or goes on screen when the camera stops, turns or zooms (the owner:
+  names must already be there when the camera reaches them). A country's name may cross-fade where its map layer changes.
+- **Stops.** His stops and the stations he passes are on the map from the start (the owner disliked stops appearing only as
+  he reaches them).
+- **Towns by date.** A town is named only from when it became a place worth naming (journey.py `TOWN_FROM`, with sources;
+  the owner's example: Nevel only from the 1920s). For fr1940, Vichy (a rank-1 town on w1940 and one of his stops) mattered
+  only from June-July 1940: decide with the owner whether it is on the map from the start of that clip.
 - **Screen zones.** Names also fade before the date box, the caption box and the screen edge.
-- **Why it changed.** The old layout went by zoom alone. Names hid behind stops not yet reached (Be'er Yaakov behind Rechovos,
-  days before Rechovos), and small zoom wobbles made names dip (Meron).
 
 ## Known pitfalls
 
-- **Where a stop's name starts.** It appears at the frame he reaches it (tolerance 0.3 px). Making the tolerance tight again
-  made names appear only after he had left (Orel, 1915).
 - **Holds inside a stay.** They go in `holds` (date, seconds). A long stretch at a set pace goes in `spans`
   (from, to, seconds). The invasion spans are already set: 14 s each.
 - **The zones overlay.** It is drawn on the layer named in `zones.layer` (w1939pl / w1940fr), so it is only seen where that

@@ -9,6 +9,18 @@ from roads import Net, hav, HUBS
 FPS, SW, SH = 60, 1920, 1080
 D = lambda s: datetime.datetime.fromisoformat(s)
 
+# A town is named on a map only from the time it became a place worth naming, on every map of the film: a town that mattered
+# only later is left off before then, and one that comes to matter during a clip comes in at that moment. (Cities, and towns
+# that mattered long before the first clip, need no entry.)
+TOWN_FROM = {
+    # Chabad history: the Tomchei Temimim branch from Iyar 5684, then the centre of the underground yeshivos and the Beis
+    # HaRabbonim, 1925-29 (veyadata, in data/history-records.json); a short-lived branch in 5661-62 before that
+    'Nevel': '1924-05-01',
+    # founded 18 Feb 1929 by about forty young settlers of Bnei Binyamin (Wikipedia; Encyclopaedia Judaica): in the summer of
+    # 1929 a new moshava, not yet a town; left off the maps of that year
+    'Netanya': '1930-01-01',
+}
+
 def load(name):
     spec = importlib.util.spec_from_file_location(name, f'journeys/{name}.py'); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m.JOURNEY
 
@@ -308,9 +320,12 @@ def build(J):
         j = int(np.argmin(dd))
         if dd[j] ** 0.5 > 6: continue
         marks.append({'name': J.get('labels', {}).get(nm, nm), 'x': round(path[j][0], 2), 'y': round(path[j][1], 2), 'd': round(float(pd2[j]), 2)})
+    # towns named only from a date (TOWN_FROM): -1 for after the clip, else the frame it comes in at (0 = from the start)
+    town_from = {n: (-1 if D(d) > dates[-1] else int(np.searchsorted(np.array(dates, dtype='datetime64[ms]'), np.datetime64(D(d)))))
+                 for n, d in TOWN_FROM.items() if D(d) > dates[0]}
     zones = dict(J['zones']) if J.get('zones') else None
     if zones and os.path.exists(f"out/{zones['bin']}.json"): zones['day0'] = json.load(open(f"out/{zones['bin']}.json"))['day0']   # the zone data's own first day
-    return {'canvas': J['canvas'], 'zones': zones, 'marks': marks, 'layers': [{k_: v for k_, v in L.items() if k_ in ('canvas', 's', 'x0', 'y0', 'z0')} for L in LAYERS], 'title': J.get('title', ''), 'tint': J.get('tint', {}), 'stop_date': J.get('stop_date'),
+    return {'canvas': J['canvas'], 'zones': zones, 'marks': marks, 'layers': [{k_: v for k_, v in L.items() if k_ in ('canvas', 's', 'x0', 'y0', 'z0')} for L in LAYERS], 'title': J.get('title', ''), 'tint': J.get('tint', {}), 'stop_date': J.get('stop_date'), 'town_from': town_from, 'year_until': J.get('year_until'),
             'path': [[round(p[0], 1), round(p[1], 1)] for p in path], 'pathd': [round(p[2], 1) for p in path],
             'legs': [{'d0': round(L['d0'], 1), 'd1': round(L['d1'], 1), 'mode': L['mode']} for L in legs],
             'places': list(places.values()), 'captions': caps,
