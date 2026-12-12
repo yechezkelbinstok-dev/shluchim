@@ -897,16 +897,17 @@
   },
   {
    "id": "israel",
-   "head": "Yosef Yitzchak Aharonov",
+   "head": "Yosel Aharonov",
    "file": "img/heads/israel.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:%D7%94%D7%A8%D7%91_%D7%99%D7%95%D7%A1%D7%A3_%D7%99%D7%A6%D7%97%D7%A7_%D7%90%D7%94%D7%A8%D7%95%D7%A0%D7%95%D7%91.jpeg",
-   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/%D7%94%D7%A8%D7%91_%D7%99%D7%95%D7%A1%D7%A3_%D7%99%D7%A6%D7%97%D7%A7_%D7%90%D7%94%D7%A8%D7%95%D7%A0%D7%95%D7%91.jpeg/960px-%D7%94%D7%A8%D7%91_%D7%99%D7%95%D7%A1%D7%A3_%D7%99%D7%A6%D7%97%D7%A7_%D7%90%D7%94%D7%A8%D7%95%D7%A0%D7%95%D7%91.jpeg",
-   "note": "Wikimedia Commons portrait (the 960 px copy)",
+   "page": "https://www.chabad.org/news/",
+   "image": "(sent by the owner, Dec 12 2026)",
+   "note": "Dec 12 2026: a Chabad.org/News photo the owner sent (its watermark; the article was not traced), 685x456, him beside another man at a hall full of chassidim; the other man's shoulder painted out (edit), the source not kept in the repo. Before: Wikimedia Commons portrait (the 960 px copy), crop 0.5,0.54,0.75.",
    "crop": {
-    "cx": 0.5,
-    "cy": 0.54,
-    "side": 0.75
-   }
+    "cx": 0.34,
+    "cy": 0.402,
+    "side": 0.564
+   },
+   "edit": "--axis 240 --mirror \"405,206 372,220 352,238 343,252 339,275 340,345 410,345\""
   },
   {
    "id": "italy",
