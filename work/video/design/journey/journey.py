@@ -302,7 +302,7 @@ def build(J):
     places = {}
     for nm, d in visits:
         if nm not in P or nm in J.get('unlabelled', []) or nm in J.get('passed', []) or nm in through: continue
-        imp = J.get('importance', []); q = places.setdefault(nm, {'name': J.get('labels', {}).get(nm, nm), 'xy': px(*P[nm]), 'visits': [], 'key': nm in J.get('key', P.keys()), 'imp': imp.index(nm) if nm in imp else len(imp)})
+        imp = J.get('importance', []); q = places.setdefault(nm, {'name': J.get('labels', {}).get(nm, nm), 'xy': px(*P[nm]), 'visits': [], 'key': nm in J.get('key', P.keys()), 'small': nm in J.get('small', []), 'imp': imp.index(nm) if nm in imp else len(imp)})
         q['visits'].append(round(d, 1))
     # the dot sits on the route: the nearest route point to the place
     pa_ = np.array([[p[0], p[1]] for p in path])

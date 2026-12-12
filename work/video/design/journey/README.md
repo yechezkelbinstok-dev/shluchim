@@ -50,13 +50,17 @@ One continuous shot, no cuts or fades (the first version, three parts joined by 
   if, in every frame of it in which it is on screen, it is within its zooms (a town down to 1/1.25 of its own) and clear of
   the names already placed; stops first, then countries, marks, towns and regions. So no name comes or goes on screen when
   the camera stops, turns or zooms: it is already there when the camera reaches it and slides in and out with the map. His
-  stops and the stations he passes are on the map from the start (not revealed as he reaches them). A country's name may
-  cross-fade where its map layer changes. Names fade before they run under the date or the caption; at the edge of the
-  picture they slide out with the map (no fade there: the owner saw names vanish before they left the frame).
+  stops and the stations he passes are on the map from the start (not revealed as he reaches them). Each country's name has
+  one version for the whole clip (the one from the map the camera spends most of the clip on), so it never cross-fades. No
+  name fades on screen for any reason (the owner: names vanished before they left the frame). At the edge of the picture
+  names slide out with the map; the date and the caption count like the edge: a name may pass under them while the map
+  slides along (a stop for up to 2.5 s, any other name 1.25 s), and one that would stay under them longer is not on the map
+  for that stretch. A stop that is no major town ('small' in the clip, Orel in 1915) is drawn just like a town.
 - Towns are named only from the time they became places worth naming, on every map of the film (journey.py TOWN_FROM, with
   sources): Nevel only from the Tomchei Temimim branch of 5684 (so not in 1915), Netanya not in 1929 (founded February 1929
   by about forty settlers). One that comes to matter during a clip comes in at that moment, slowly.
-  probel.js lists when each name shows; probeout.js lists names that fade while fully inside the picture (for 1915: none).
+  probel.js lists when each name shows; probeout.js lists names that fade while fully inside the picture (for 1915: none)
+  and names passing under the date or caption, with how long.
 - One steady pace ON SCREEN ('speed': 300 px/s), easing only where he stops: the clock is worked out from how long each trip is
   on screen at the zoom of the moment, so a trip never races off after a stay and crawls at the end (the first renders did:
   up to 1,200 px/s leaving Yerushalayim). The camera's moves between set views each take as long as they need to stay under
@@ -77,10 +81,10 @@ journeys/us1930.py now has only the five approved caption steps (arrival; travel
 (Philadelphia and Baltimore, Brandeis, Detroit, the Governor in Boston) are out; the January trip to Washington stays.
 us1930.mp4 here is the earlier render and still has them, until it is rendered again.
 
-## The Rebbe Rashab leaves Lubavitch for Rostov, 16-26 Cheshvan 5676 (journeys/ru1915.py): ru1915.mp4, 32.3 s, 1080p60
-Rendered on Modal (work/video/modal/render_modal.py, 66 s for 24 pieces) from the final clip data; checked at 2 frames a
-second, jumps.py and speed.py (the head passes 300 px/s once, 395 px/s for a moment at 14.2 s as the train sets off and the
-camera turns north). The share copy is the render re-encoded at crf 21.
+## The Rebbe Rashab leaves Lubavitch for Rostov, 16-26 Cheshvan 5676 (journeys/ru1915.py): ru1915.mp4, 28.4 s, 1080p60
+Rendered on Modal (work/video/modal/render_modal.py, 59 s for 24 pieces) from the final clip data; checked with probeout.js
+(no name fades on screen; Lubavitch passes under the date for 1.2 s as the camera heads south), jumps.py and speed.py (395
+px/s for a moment at 12.2 s as the train sets off and the camera turns north). The share copy is the render at crf 21.
 One continuous shot, same engine and rules as the Eretz Yisroel clip.
 - It opens on 10 July 1915 and shows the German and Austrian advance of that summer at a steady pace (8 s, 10 Jul to 8 Oct),
   the front moving and the occupied land taking the occupier's colour and hatching, until the front stops in October; then
@@ -106,7 +110,11 @@ One continuous shot, same engine and rules as the Eretz Yisroel clip.
   holds a wide view (the war view), low enough that Varsha, Brisk and Pinsk stay above the caption; small towns (rank 3)
   are not named at that zoom, and since no name comes in on screen, the ones round Lubavitch stay unnamed when it closes in.
 - Captions: the three approved steps (leaving with the German army approaching, up from the start; Rostov's invitation,
-  once he is in Orel; arriving and settling in Rostov), no dates. Orel is not named in them (the owner: it is on the map).
+  once he is in Orel; arriving and settling in Rostov), no dates. Orel is not named in them (the owner: it is on the map),
+  and it is drawn like any other town (the owner: it is no major town).
+- No idle waits (the owner): 1 s as he sets out from Lubavitch, 2.5 s in the middle of the Orel stay (about 4 s in Orel).
+  The camera stays on Orel while the invitation caption is up and heads south only as he leaves, so no names cross it; the
+  Orel view sits far enough north that Lubavitch is clear of the date.
 - Railways: Natural Earth (today's lines; these ones date from the 1860s).
 
 ## WW2 (in progress): the rescue from Varsha 1939-40 (pl1939) and the Rebbe and Rebbetzin out of France 1940-41 (fr1940)

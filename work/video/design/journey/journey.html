@@ -99,11 +99,13 @@ const ST = {                                     // how each kind of name looks 
   country: { font: `500 25px ${SANS}`, size: 25, ls: 10, fill: 'rgba(48,40,36,0.56)', a: 0.65, blur: 7, dot: 0 },
   region:  { font: `italic 500 22px ${SANS}`, size: 22, ls: 5, fill: 'rgba(96,74,58,0.62)', a: 0.6, blur: 6, dot: 0 },
 };
+// a stop that is no major town (the clip's 'small', e.g. Orel in 1915) looks just like any other town, name and dot
+const townish = L => L.kind === 'town' || !!(L.q && L.q.small), sty = L => (L.q && L.q.small ? ST.town : ST[L.kind]);
 // sides for a name next to its dot: right, left, upper right, upper left, lower right, lower left
 const SIDE = (r, sz) => [[r + 9, sz * 0.36, 'left'], [-r - 9, sz * 0.36, 'right'], [r + 5, -r - 5, 'left'], [-r - 5, -r - 5, 'right'], [r + 5, r + sz * 0.78, 'left'], [-r - 5, r + sz * 0.78, 'right'],
   [0, -r - 9, 'center'], [0, r + sz * 0.8 + 4, 'center']];   // and straight above or below the dot
 function boxOf(L) {                              // the name's box (and its dot) relative to its point on screen, at its side
-  const st = ST[L.kind], sz = st.size, a = 0.74 * sz, d = 0.26 * sz;
+  const st = sty(L), sz = st.size, a = 0.74 * sz, d = 0.26 * sz;
   if (L.al === 'center') return [-L.w / 2 - 4, -a, L.w / 2 + 4, d];
   const [dx, dy, al] = L.sd, b = al === 'left' ? [dx, dy - a, dx + L.w, dy + d] : al === 'center' ? [dx - L.w / 2, dy - a, dx + L.w / 2, dy + d] : [dx - L.w, dy - a, dx, dy + d], r = st.dot + 2;
   return [Math.min(b[0], -r), Math.min(b[1], -r), Math.max(b[2], r), Math.max(b[3], r)];
@@ -120,7 +122,7 @@ function buildLabels() {
   // sides are chosen once, most important names first: clear of the route and of the names already placed, at the zoom the
   // camera has when it is over the name
   const place = () => { const done = [];
-    for (const o of LAB.slice().sort((a, b) => a.prio - b.prio || a.rank - b.rank)) { const st = ST[o.kind];
+    for (const o of LAB.slice().sort((a, b) => a.prio - b.prio || a.rank - b.rank)) { const st = sty(o);
       g.font = st.font; g.letterSpacing = st.ls + 'px'; o.w = g.measureText(o.text).width; g.letterSpacing = '0px';
       const cam = nearCam(o.x, o.y); o.rot = cam[3]; o.zt = clamp(cam[2], o.zmin, Math.min(o.zmax, 30));
       const clash = (o) => done.filter(A => { const z = o.zt, c = Math.cos(o.rot), s_ = Math.sin(o.rot), dx = o.x - A.x, dy = o.y - A.y, sx = (c * dx - s_ * dy) * z, sy = (s_ * dx + c * dy) * z, b = boxOf(o);
@@ -155,7 +157,12 @@ function buildLabels() {
   const byName = new Map();
   maps.forEach((m, i) => { for (const [x0, y0, n, k] of m.F.labels || []) { const [x, y] = m.tr(x0, y0); const kind = k === 'region' ? 'region' : 'country';
       if (!byName.has(n)) byName.set(n, []); byName.get(n).push({ kind, text: n, x, y, prio: kind === 'country' ? 1 : 4, rank: 0, al: 'center', i }); } });
-  for (const list of byName.values()) list.forEach((o, j) => { o.zmin = j ? (zr(o.i)[0]) : 0; o.zmax = j + 1 < list.length ? zr(list[j + 1].i)[0] : Infinity; add(o); });
+  // one version of each country's (and region's) name for the whole clip, the one from the map the camera spends most of the
+  // clip on, so a name never cross-fades into another version of itself as the sharper maps come in
+  const zs = C.frames.cam.map(c => c[2]);
+  for (const list of byName.values()) { let best = list[0], bn = -1;
+    list.forEach((o, j) => { const lo = j ? zr(o.i)[0] : 0, hi = j + 1 < list.length ? zr(list[j + 1].i)[0] : Infinity, n = zs.filter(z => z >= lo && z < hi).length; if (n > bn) { bn = n; best = o; } });
+    best.zmin = 0; best.zmax = Infinity; add(best); }
   place();
   // lay out every zoom step
   const order = LAB.slice().sort((a, b) => a.prio - b.prio || a.rank - b.rank || b.w - a.w);
@@ -185,20 +192,27 @@ function labelTimeline() {
   for (let f = 0; f < NF; f++) { const [cx, cy, s, rot = 0] = C.frames.cam[f]; CO[f] = Math.cos(rot) * s; SI[f] = Math.sin(rot) * s; SC[f] = s;
     OX[f] = SW / 2 - (CO[f] * cx - SI[f] * cy); OY[f] = SH / 2 - (SI[f] * cx + CO[f] * cy); }
   const at = Array.from({ length: NF }, () => []);           // the names placed so far, on screen at each frame: [x, y, name]
+  // the date's box and the caption's at each frame: a name may pass under them as the map slides along (drawn beneath them, as
+  // at the edge of the picture), for at most PASS frames at a time if it is one of his stops, half that for any other
+  // name; one that would stay under them longer is not on the map for that stretch
+  const GM = 6, PASS = 150, DB = Array.from({ length: NF }, (_, f) => dateBoxAt(f)), CB = Array.from({ length: NF }, (_, f) => { const c = capAt(f); return c && c.box; });
   const xs = new Float32Array(NF), ys = new Float32Array(NF), near = new Uint8Array(NF), on = new Uint8Array(NF), zok = new Uint8Array(NF);
   for (const L of order) { const b = L.b, soft = L.kind === 'country' || L.kind === 'region', zlo = L.kind === 'town' ? L.zmin / ZS : L.zmin;
     for (let f = 0; f < NF; f++) { const x = CO[f] * L.x - SI[f] * L.y + OX[f], y = SI[f] * L.x + CO[f] * L.y + OY[f]; xs[f] = x; ys[f] = y;
       zok[f] = SC[f] >= zlo && SC[f] <= L.zmax;
       near[f] = (L.f0 === undefined || f >= L.f0) && (!soft || zok[f]) && x + b[2] > -MX && x + b[0] < SW + MX && y + b[3] > -MX && y + b[1] < SH + MX;
       on[f] = x + b[2] > -IN && x + b[0] < SW + IN && y + b[3] > -IN && y + b[1] < SH + IN; }
-    const v = new Uint8Array(NF), a = new Float32Array(NF), fits = new Uint8Array(NF);
+    const v = new Uint8Array(NF), a = new Float32Array(NF), fits = new Uint8Array(NF), und = new Uint8Array(NF);
+    const under = k => { const bk = [xs[k] + b[0], ys[k] + b[1], xs[k] + b[2], ys[k] + b[3]]; return gap(bk, DB[k]) < GM || (CB[k] && gap(bk, CB[k]) < GM); };
     const room = k => { for (const [ax, ay, A] of at[k]) { const c = A.b;
       if (xs[k] + b[0] < ax + c[2] + PAD && xs[k] + b[2] > ax + c[0] - PAD && ys[k] + b[1] < ay + c[3] + PAD && ys[k] + b[3] > ay + c[1] - PAD) return false; } return true; };
     const take = (f, e, fin, fout) => { for (let k = f; k < e; k++) { v[k] = 1; if (on[k]) at[k].push([xs[k], ys[k], L]);
       a[k] = Math.min(f === 0 || f === L.f0 ? 1 : ease((k - f + 1) / fin), e === NF ? 1 : ease((e - k) / fout)); } };
     for (let f = 0; f < NF;) { if (!near[f]) { f++; continue; } let e = f; while (e < NF && near[e]) e++;
       let ok = true;
-      for (let k = f; k < e; k++) { fits[k] = !on[k] || (zok[k] && room(k)); if (!fits[k]) ok = false; }
+      for (let k = f; k < e; k++) { fits[k] = !on[k] || (zok[k] && room(k)); und[k] = on[k] && under(k); }
+      for (let k = f; k < e;) { if (!und[k]) { k++; continue; } let q = k; while (q < e && und[q]) q++; if (q - k > (L.kind === 'place' || L.kind === 'mark' ? PASS : PASS / 2)) for (let j = k; j < q; j++) fits[j] = 0; k = q; }
+      for (let k = f; k < e; k++) if (!fits[k]) ok = false;
       if (ok) take(f, e, FD, FD);
       else if (L.kind === 'place' || L.kind === 'mark') {
         // a stop that cannot be there the whole time (round Tel Aviv, crowded until the camera closes in) is named wherever it
@@ -209,6 +223,22 @@ function labelTimeline() {
     L.vt = v; L.af = a; }
 }
 const gap = (a, b) => Math.max(b[0] - a[2], a[0] - b[2], b[1] - a[3], a[1] - b[3]);   // < 0 when the boxes overlap
+// the caption up at frame f (its lines, box and strength), and the date's box (only the year until C.year_until, then the full date)
+function capAt(f) { let r = null;
+  for (const c of C.captions) { const a = ease((f - c.f0) / 30) * ease((c.f1 - f) / 30); if (a <= 0.01) continue;
+    if (!c.lines) { g.font = `500 42px ${SANS}`; const words = c.text.split(' '); let l = ''; c.lines = [];
+      for (const w of words) { const tt = l ? l + ' ' + w : w; if (g.measureText(tt).width > 1560) { c.lines.push(l); l = w; } else l = tt; } c.lines.push(l);
+      const wmax = Math.max(...c.lines.map(x => g.measureText(x).width)); c.box = [SW / 2 - wmax / 2 - 30, SH - 64 - (c.lines.length - 1) * 56 - 52, SW / 2 + wmax / 2 + 30, SH]; }
+    r = { lines: c.lines, box: c.box, a }; }
+  return r; }
+const dateFa = f => YF === undefined ? 1 : ease((f - YF) / 30);
+// the box round the date's own text at frame f (both lines, whichever of year or full date is showing)
+function dateBoxAt(f) { const fa = dateFa(f), d = C.frames.date[f], shown = C.stop_date ? Math.min(d, Date.parse(C.stop_date + 'Z')) : d; let w = 0;
+  g.save(); g.direction = 'rtl'; g.font = `600 64px ${HEB}`;
+  if (fa > 0) w = Math.max(w, 64 + g.measureText(hebFull(shown)).width); if (fa < 1 && YH[f]) w = Math.max(w, 64 + g.measureText(YH[f]).width);
+  g.direction = 'ltr'; g.font = `400 30px ${SANS}`;
+  if (fa > 0) w = Math.max(w, 66 + g.measureText(fmtE.format(new Date(shown))).width); if (fa < 1) w = Math.max(w, 66 + g.measureText(String(new Date(shown).getUTCFullYear())).width);
+  g.restore(); return [44, 44, w + 14, 172]; }
 
 // who holds each zone pixel at day td (state at day 0, then up to three changes)
 function zoneStates(td) { const T = Math.round(td * 100), { N, s0, et, es, st } = ZN;
@@ -285,34 +315,25 @@ function draw(t) {
     g.shadowColor = 'rgba(40,18,10,0.3)'; g.shadowBlur = 5; g.shadowOffsetY = 1.5; g.strokeStyle = ROUTE;
     g.lineWidth = L.mode === 'sea' ? 4 : L.mode === 'air' ? 4.5 : 5.5; g.setLineDash(L.mode === 'sea' ? [14, 11] : L.mode === 'air' ? [1, 11] : []); line(g, pts); g.stroke(); g.shadowColor = 'transparent'; }
   g.setLineDash([]); g.restore();
-  // the caption's box this frame (names fade out under it), and the date's
-  let capBox = null, capA = 0, capLines = [];
-  for (const c of C.captions) { const a = ease((f - c.f0) / 30) * ease((c.f1 - f) / 30); if (a <= 0.01) continue;
-    g.font = `500 42px ${SANS}`; const words = c.text.split(' '); let l = ''; capLines = [];
-    for (const w of words) { const tt = l ? l + ' ' + w : w; if (g.measureText(tt).width > 1560) { capLines.push(l); l = w; } else l = tt; } capLines.push(l);
-    const wmax = Math.max(...capLines.map(x => g.measureText(x).width)); capA = a;
-    capBox = [SW / 2 - wmax / 2 - 30, SH - 64 - (capLines.length - 1) * 56 - 52, SW / 2 + wmax / 2 + 30, SH]; }
-  // the date: only the year until C.year_until (the summer's advance, before he sets out), then the full date, cross-faded
-  const fa = YF === undefined ? 1 : ease((f - YF) / 30), dateBox = [30, 20, lerp(300, 720, fa), 180];
-  // names fade before they run under the date or the caption; at the edge of the picture they simply slide out with the map
-  const zoneA = b => { let a = ease((gap(b, dateBox) + 4) / 40); if (capBox) a *= 1 - capA * (1 - ease((gap(b, capBox) + 4) / 40)); return a; };
+  // the caption this frame, and the date (only the year until C.year_until, then the full date, cross-faded). Names never fade
+  // under them: labelTimeline keeps every name clear of both for its whole time on the map
+  const cap = capAt(f), capBox = cap && cap.box, capA = cap ? cap.a : 0, capLines = cap ? cap.lines : [], fa = dateFa(f);
   // dots of the places he has reached, then the names, then where he is now
   const vis = [];
   for (const L of LAB) { const [x, y] = W2S(L.x, L.y); if (x < -500 || x > SW + 500 || y < -300 || y > SH + 300) continue;
     let ta = 1; if (L.f0 !== undefined) ta = ease((f - L.f0) / 60); if (ta <= 0.003) continue;
-    const box = [x + L.b[0], y + L.b[1], x + L.b[2], y + L.b[3]]; const za = (L.af ? L.af[f] : alphaAt(L, s)) * zoneA(box);
+    const za = L.af ? L.af[f] : alphaAt(L, s);
     vis.push({ L, x, y, ta, za }); }
-  window.VIS = vis;
-  for (const { L, x, y, ta, za } of vis) { const st = ST[L.kind]; if (!st.dot) continue;
+  for (const { L, x, y, ta, za } of vis) { const st = sty(L); if (!st.dot) continue;
     // a stop's dot stays once he has been there (it marks the route); before that it comes and goes with its name
     const reached = (L.kind === 'place' || L.kind === 'mark') && dist >= (L.kind === 'place' ? L.q.visits[0] : L.q.d) - 0.3;
     const a = reached ? ta : ta * za; if (a < 0.01) continue;
-    g.save(); g.globalAlpha = a; if (L.kind === 'place') { g.shadowColor = 'rgba(0,0,0,0.3)'; g.shadowBlur = 4; g.shadowOffsetY = 1; }
+    g.save(); g.globalAlpha = a; if (L.kind === 'place' && !townish(L)) { g.shadowColor = 'rgba(0,0,0,0.3)'; g.shadowBlur = 4; g.shadowOffsetY = 1; }
     g.fillStyle = '#fbf9f4'; g.beginPath(); g.arc(x, y, st.dot, 0, 7); g.fill(); g.shadowColor = 'transparent';
-    g.fillStyle = L.kind === 'town' ? 'rgba(33,29,26,0.8)' : INK; g.beginPath(); g.arc(x, y, L.kind === 'town' ? st.dot * 0.75 : st.dot * 0.58, 0, 7); g.fill(); g.restore(); }
+    g.fillStyle = townish(L) ? 'rgba(33,29,26,0.8)' : INK; g.beginPath(); g.arc(x, y, townish(L) ? st.dot * 0.75 : st.dot * 0.58, 0, 7); g.fill(); g.restore(); }
   { const [x, y] = W2S(hx, hy); g.save(); g.shadowColor = 'rgba(0,0,0,0.35)'; g.shadowBlur = 5; g.fillStyle = '#fbf9f4'; g.beginPath(); g.arc(x, y, 9.5, 0, 7); g.fill();
     g.shadowColor = 'transparent'; g.fillStyle = ROUTE; g.beginPath(); g.arc(x, y, 7, 0, 7); g.fill(); g.fillStyle = '#fbf9f4'; g.beginPath(); g.arc(x, y, 2.6, 0, 7); g.fill(); g.restore(); }
-  for (const { L, x, y, ta, za } of vis) { const a = ta * za; if (a < 0.01) continue; const st = ST[L.kind];
+  for (const { L, x, y, ta, za } of vis) { const a = ta * za; if (a < 0.01) continue; const st = sty(L);
     g.save(); g.globalAlpha = a; g.font = st.font; g.letterSpacing = st.ls + 'px';
     if (L.al === 'center') { g.textAlign = 'center'; halo(g, L.text, x, y, st.fill, st.a, st.blur); }
     else { const [dx, dy, al] = L.sd; g.textAlign = al; halo(g, L.text, x + dx, y + dy, st.fill, st.a, st.blur); }

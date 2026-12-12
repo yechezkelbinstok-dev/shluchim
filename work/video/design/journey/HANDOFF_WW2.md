@@ -32,7 +32,7 @@ highlighting.
 
 - **Camera views are kept inside the map** (journey.py `view()`). Before, the camera sat pinned at the map's edge, then rushed
   to catch up: 640 px/s going into Rostov. Now the most is 440 px/s, and the clip went from 31 s to 21.6 s.
-- **The Orel pause went from 3.2 s to 5 s**, so the invitation caption gets 6.1 s.
+- **The Orel pause went from 3.2 s to 5 s**, then (the owner: no idle waits) to 2.5 s; the invitation caption gets 3.6 s.
 - **The rest was reviewed and is fine.** That covers the front and held zones, the stops, and the captions without dates.
 
 **Steps** (from WORK/design):
@@ -232,14 +232,21 @@ nothing should spike.
   the picture until it leaves) only if, in every frame of it in which it is on screen, it is within its zooms (a town down to
   1/1.25 of its own) and clear of the names already placed. More important kinds are placed first (stops, then countries,
   then marks, then towns, then regions). So no name comes or goes on screen when the camera stops, turns or zooms (the owner:
-  names must already be there when the camera reaches them). A country's name may cross-fade where its map layer changes.
+  names must already be there when the camera reaches them). Each country's name has one version for the whole clip (the
+  map the camera spends most of the clip on), so it never cross-fades.
 - **Stops.** His stops and the stations he passes are on the map from the start (the owner disliked stops appearing only as
   he reaches them).
 - **Towns by date.** A town is named only from when it became a place worth naming (journey.py `TOWN_FROM`, with sources;
   the owner's example: Nevel only from the 1920s). For fr1940, Vichy (a rank-1 town on w1940 and one of his stops) mattered
   only from June-July 1940: decide with the owner whether it is on the map from the start of that clip.
-- **Screen zones.** Names fade before the date box and the caption box; at the screen edge they slide out with the map
-  (no edge fade: the owner saw names vanish before they left the frame).
+- **Screen zones.** No name fades on screen, for any reason (the owner, twice). At the screen edge names slide out with the
+  map; the date box (its text's own size) and the caption box count like the edge: a name may pass under them while the map
+  slides along (a stop up to 2.5 s, other names 1.25 s), else it is not on the map for that stretch. probeout.js lists any
+  fade on screen and every pass under the date or caption; expect no fades. Keep the camera still while a caption is up.
+- **Crowded stops (open).** A stop that cannot have room for its whole time on screen is still named where it has room,
+  coming and going over half a second. In il1929 that is many stops round Tel Aviv and Yerushalayim as the camera pulls
+  back; the owner has not decided how to handle it.
+- **Small stops.** A stop that is no major town ('small' in the itinerary, Orel in 1915) is drawn like a town.
 
 ## Known pitfalls
 
