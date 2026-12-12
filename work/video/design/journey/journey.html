@@ -83,8 +83,12 @@ function draw(t) {
   g.textAlign = 'left';
   // countries, then state names (faint), then towns
   g.textAlign = 'center';
-  for (const [wx, wy, n] of F.labels || []) { const [x, y] = W2S(wx, wy); if (x < 80 || x > SW - 80 || y < 40 || y > SH - 170) continue;
+  // countries first; then the Jewish regions (italic, fainter), each only where it does not run into a country or a place
+  for (const [wx, wy, n, kind] of (F.labels || []).filter(l => l[3] !== 'region')) { const [x, y] = W2S(wx, wy); if (x < 80 || x > SW - 80 || y < 40 || y > SH - 170) continue;
     g.font = `500 23px ${SANS}`; g.letterSpacing = '10px'; halo(g, n, x, y, 'rgba(48,40,36,0.5)', 0.6, 6); const w = g.measureText(n).width; taken.push([x - w / 2 - 6, y - 22, x + w / 2 + 6, y + 8]); }
+  for (const [wx, wy, n] of (F.labels || []).filter(l => l[3] === 'region')) { const [x, y] = W2S(wx, wy); if (x < 80 || x > SW - 80 || y < 40 || y > SH - 170) continue;
+    g.font = `italic 500 20px ${SANS}`; g.letterSpacing = '5px'; const w = g.measureText(n).width, r = [x - w / 2 - 6, y - 20, x + w / 2 + 6, y + 6];
+    if (!fits(r) || !clear(r)) continue; taken.push(r); halo(g, n, x, y, 'rgba(96,74,58,0.62)', 0.6, 6); }
   g.letterSpacing = '3px'; g.font = `italic 400 17px ${SANS}`;
   for (const [wx, wy, n] of F.state_names || []) { const [x, y] = W2S(wx, wy); const w = g.measureText(n.toUpperCase()).width, r = [x - w / 2 - 4, y - 16, x + w / 2 + 4, y + 5];
     if (x < 60 || x > SW - 60 || y < 40 || y > SH - 170 || !fits(r) || !clear(r)) continue; taken.push(r); halo(g, n.toUpperCase(), x, y, 'rgba(96,80,66,0.42)', 0.5, 5); }

@@ -1,6 +1,6 @@
 # The Frierdiker Rebbe in America, Elul 5689 - Tammuz 5690 (Sep 1929 - Jul 1930).
 # From data/veyadata route usa1929 (stops 0-33) and the sources it cites (Sefer HaSichos 5688-91 intro, Derher, his diary).
-# Shown: where he stayed and how he got there. Left out: the one-day trips back to New York from Philadelphia (14 and 24 Kislev)
+# Shown: where he stayed and how he got there. No caption on the January day trip to Washington (owner's wish). Left out: the one-day trips back to New York from Philadelphia (14 and 24 Kislev)
 # and from Baltimore (13 Teves), so the map does not shuttle; the captions carry the story.
 # Times of day where the route gives them (Chicago the morning of 11 Shevat; Springfield about 5 pm; to Washington: left New
 # York at midnight, arrived 7 am; St. Louis - New York the 24-hour express, New York Tuesday 15 Iyar evening; New York again
@@ -25,7 +25,7 @@ JOURNEY = {
        dep='1929-09-17T00:00', arr='1929-09-17T13:00'),
   dict(a=NY, b=PHL, mode='rail', via=['Newark'], dep='1929-12-15T10:00', arr='1929-12-15T12:30'),          # Sunday 13 Kislev, for a month
   dict(a=PHL, b=BAL, mode='rail', dep='1930-01-12T10:00', arr='1930-01-12T12:30'),                         # Sunday 12 Teves, three weeks
-  dict(a=BAL, b=WAS, mode='rail', dep='1930-01-27T08:00', arr='1930-01-27T09:15'),                         # Monday 27 Teves: Justice Brandeis
+  dict(a=BAL, b=WAS, mode='rail', dep='1930-01-27T08:00', arr='1930-01-27T09:15'),                         # Monday 27 Teves
   dict(a=WAS, b=BAL, mode='rail', dep='1930-01-27T19:00', arr='1930-01-27T20:15'),                         # "that evening he returned to Baltimore"
   dict(a=BAL, b=NY, mode='rail', via=['Newark'], dep='1930-02-03T09:00', arr='1930-02-03T13:30'),          # Monday 5 Shevat
   dict(a=NY, b=CHI, mode='rail', via=['Albany', 'Syracuse', 'Buffalo', 'Cleveland', 'Toledo'], dep='1930-02-08T14:45', arr='1930-02-09T09:45'),
@@ -48,8 +48,7 @@ JOURNEY = {
  'stay': (0.3, 0.36), 'leg': (0.85, 1.6),
  'captions': [
   dict(text='Yud-Beis Elul: the Frierdiker Rebbe arrives in New York, and spends the Yomim Noraim in Brownsville', **{'from': '1929-09-17T00:00', 'to': '1929-12-15T09:00'}),
-  dict(text='A month in Philadelphia, with a great farbrengen on Yud-Tes Kislev; then three weeks in Baltimore', **{'from': '1929-12-15T09:00', 'to': '1930-01-27T07:00'}),
-  dict(text='In Washington he asks Justice Brandeis to lead the effort to save the Jews of Russia', **{'from': '1930-01-27T07:00', 'to': '1930-02-08T14:00'}),
+  dict(text='A month in Philadelphia, with a great farbrengen on Yud-Tes Kislev; then three weeks in Baltimore', **{'from': '1929-12-15T09:00', 'to': '1930-02-08T14:00'}),
   dict(text='Yud-Aleph Shevat: thousands come out to greet him at the station in Chicago, where he stays until after Pesach', **{'from': '1930-02-08T14:00', 'to': '1930-04-27T08:00'}),
   dict(text='In Detroit some ten thousand people greet him at the station; from there to St. Louis', **{'from': '1930-04-27T08:00', 'to': '1930-05-12T17:00'}),
   dict(text='Chof-Ches Sivan: in Boston, the Governor of Massachusetts receives him', **{'from': '1930-06-15T08:00', 'to': '1930-06-29T09:00'}),

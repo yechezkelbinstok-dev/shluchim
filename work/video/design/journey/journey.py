@@ -23,7 +23,7 @@ def build(J):
     for L in J['legs']:
         seq = [L['a'], *L.get('via', []), L['b']]
         pts = []
-        if L['mode'] in nets:
+        if L['mode'] in nets and not L.get('lane'):
             for a, b in zip(seq, seq[1:]):
                 A, B = (P[a] if isinstance(a, str) else a), (P[b] if isinstance(b, str) else b)
                 r, da, db = nets[L['mode']].route(tuple(A), tuple(B))
@@ -60,7 +60,13 @@ def build(J):
         dep, arr = D(L['dep']), D(L['arr'])
         if dep > prev_arr:
             days = (dep - prev_arr).total_seconds() / 86400
-            add(J.get('stay', (0.3, 0.38))[0] + J.get('stay', (0.3, 0.38))[1] * math.log1p(days), dep)
+            tot = J.get('stay', (0.3, 0.38))[0] + J.get('stay', (0.3, 0.38))[1] * math.log1p(days)
+            # a pause for a moment in the middle of a stay (Tisha B'Av on Har HaZeisim): the stay's time split around it
+            mids = sorted(hd for hd in holds if prev_arr < hd < dep and hd not in done)
+            last = prev_arr
+            for hd in mids:
+                add(tot * (hd - last).total_seconds() / (dep - prev_arr).total_seconds(), hd); hold_at(hd); last = hd + datetime.timedelta(minutes=60)
+            add(tot * max(0.0, (dep - last).total_seconds()) / (dep - prev_arr).total_seconds() if mids else tot, dep)
         hold_at(dep)
         add(J.get('leg', (0.75, 1.5))[0] + J.get('leg', (0.75, 1.5))[1] * (L['km'] / 1500) ** 0.6, arr)
         prev_arr = arr; hold_at(arr)
@@ -91,7 +97,7 @@ def build(J):
     dist = [dist_at(x) for x in dates]
     # ---- camera: the leg under way fills the screen; during a stay it moves on to frame the next leg
     def box_cam(b):
-        bw, bh = max(b[2] - b[0], 1), max(b[3] - b[1], 1); z = min(SW * 0.72 / bw, SH * 0.62 / bh)
+        bw, bh = max(b[2] - b[0], 1), max(b[3] - b[1], 1); fw, fh = J.get('fit', (0.72, 0.62)); z = min(SW * fw / bw, SH * fh / bh)
         z = min(max(z, max(SW / W, SH / H)), J.get('zmax', 1.5)); return np.array([(b[0] + b[2]) / 2, (b[1] + b[3]) / 2 + J.get('ydrop', 40) / z, math.log(z)])
     LB = [box_cam(J.get('box_override', {}).get(i, L['box'])) for i, L in enumerate(legs)]
     tgt = np.zeros((NF, 3))
