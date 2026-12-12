@@ -150,7 +150,7 @@ function buildLabels() {
 const alphaAt = (L, s) => { const u = zgf(s), i = Math.floor(u), j = Math.min(ZG - 1, i + 1); return lerp(L.alpha[i], L.alpha[j], u - i); };
 // names over time: laid out frame by frame, where only names already on the map compete for room, with a little hysteresis so
 // that a name that is showing keeps its place through small zoom wobbles; a name fades in after it gets room and is gone before
-// it would lose it, and a showing too short to read is dropped
+// it would lose it, and a showing too short to read is dropped (a stop's under 1.5 s, any other name's under 3 s)
 function labelTimeline() {
   const NF = C.frames.cam.length, order = LAB.slice().sort((a, b) => a.prio - b.prio || a.rank - b.rank || b.w - a.w);
   order.forEach((L, i) => { L.oi = i; L.vt = new Uint8Array(NF); });
@@ -168,7 +168,7 @@ function labelTimeline() {
         if (x + b[0] < px[j] + c[2] + p && x + b[2] > px[j] + c[0] - p && y + b[1] < py[j] + c[3] + p && y + b[3] > py[j] + c[1] - p) { ok = false; break; } }
       if (!ok) continue; px[i] = x; py[i] = y; acc.push(i); on[i] = 1; L.vt[f] = 1; } }
   for (const L of LAB) { const v = L.vt, a = new Float32Array(NF);
-    for (let f = 0; f < NF;) { if (!v[f]) { f++; continue; } let e = f; while (e < NF && v[e]) e++; if (e - f < MINON && f > 0 && e < NF) v.fill(0, f, e); f = e; }
+    for (let f = 0; f < NF;) { if (!v[f]) { f++; continue; } let e = f; while (e < NF && v[e]) e++; if (e - f < (L.kind === 'place' ? MINON : 2 * MINON) && f > 0 && e < NF) v.fill(0, f, e); f = e; }
     let st = 0; for (let f = 0; f < NF; f++) { if (!v[f]) { st = f + 1; continue; } a[f] = (st === 0 || st === L.f0) ? 1 : ease((f - st + 1) / FD); }
     let off = NF; for (let f = NF - 1; f >= 0; f--) { if (!v[f]) { off = f; continue; } if (off < NF) a[f] = Math.min(a[f], ease((off - f) / FD)); }
     L.af = a; }

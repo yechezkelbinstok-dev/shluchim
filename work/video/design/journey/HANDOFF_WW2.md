@@ -3,6 +3,49 @@
 Written at the end of the session that built everything below (Dec 2026), for the next session to finish the work without
 guessing. Read all of it before changing anything. The owner's words are quoted where they set a rule.
 
+## First: finish the Eretz Yisroel and 1915 clips (stopped mid-render when the session ended)
+
+The fixes below are all in the repo; the clips just need rendering, checking and sending.
+
+**Where it stands.**
+
+- `out/il1929_clip.json` (101.5 s) and `out/ru1915_clip.json` (21.6 s) are final.
+- They were not rendered with the last fixes, so the final picture has not been reviewed.
+- `eretz_yisroel1929.mp4` in the repo is still the older render (renamed from eretz1929.mp4). The repo has no 1915 mp4 yet.
+
+**What changed since the owner last saw Eretz Yisroel.** The owner's complaint was names clipping in and out and goofy
+highlighting.
+
+- **Names are decided frame by frame** (see "How names work now").
+  - Before, Be'er Yaakov hid behind Rechovos days before he got there.
+  - Before, Meron dipped out and back in within a second.
+- **Short showings are dropped**: under 1.5 s for a stop, under 3 s for any other name. Before, Lod and "TRANSJORDAN"
+  flashed briefly.
+- **Lod and Rechovos are no longer marked on the first train ride.** The old layout always hid those marks anyway, so this
+  matches what the owner saw.
+- **"TRANSJORDAN" now shows** east of the Jordan on the map. The old layout never showed it. It is correct for 1929, but the
+  owner hasn't seen it.
+- **The pause on arriving in Yerushalayim went from 2.8 s to 5 s**, so the kriah caption (23 words) is readable: 5.6 s instead
+  of 3.4.
+
+**What changed in 1915.**
+
+- **Camera views are kept inside the map** (journey.py `view()`). Before, the camera sat pinned at the map's edge, then rushed
+  to catch up: 640 px/s going into Rostov. Now the most is 440 px/s, and the clip went from 31 s to 21.6 s.
+- **The Orel pause went from 3.2 s to 5 s**, so the invitation caption gets 6.1 s.
+- **The rest was reviewed and is fine.** That covers the front and held zones, the stops, and the captions without dates.
+
+**Steps** (from WORK/design):
+
+1. Render:
+   - `CLIP=ru1915 node render_journey.js out/ru1915.mp4 4` (about 2 min);
+   - `CLIP=il1929 node render_journey.js out/il1929.mp4 4` (about 10 min).
+2. Review both at 2 frames a second (see "How to check a clip"). Expect no names flashing, no rushing, and readable captions.
+3. Make the share copies (crf 21, see step 8 below):
+   - `journey/eretz_yisroel1929.mp4` (replace the old one);
+   - `journey/ru1915.mp4`.
+4. Commit, push, and send both to the owner.
+
 ## What the two clips are
 
 1. **pl1939**: the Frierdiker Rebbe's rescue. Otwock → Varsha (through the siege) → Berlin → Riga → by air to Stockholm →

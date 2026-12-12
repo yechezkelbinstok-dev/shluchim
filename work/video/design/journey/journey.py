@@ -231,7 +231,13 @@ def build(J):
         if J.get('camera'):
             def view(b):
                 xs, ys = zip(*[px(lo, la) for lo in (b[0], b[2]) for la in (b[1], b[3])] + [px((b[0] + b[2]) / 2, b[3])])
-                return box_cam([min(xs), min(ys), max(xs), max(ys)])
+                cx, cy, lz = box_cam([min(xs), min(ys), max(xs), max(ys)]); r = 0.0
+                # kept to what the map can show (as the final camera is below), so a move never starts pinned at the map's edge
+                # and then rushes to catch up
+                if J.get('north_up'): lo_, la_ = lonlat(cx, cy); a_ = px(lo_, la_); b_ = px(lo_, la_ + 0.05); r = -math.atan2(b_[0] - a_[0], -(b_[1] - a_[1]))
+                cr, sr = abs(math.cos(r)), abs(math.sin(r)); z = max(math.exp(lz), (SW * cr + SH * sr) / W, (SW * sr + SH * cr) / H)
+                hx, hy = (SW / 2 * cr + SH / 2 * sr) / z, (SW / 2 * sr + SH / 2 * cr) / z
+                return np.array([min(max(cx, hx), W - hx), min(max(cy, hy), H - hy), math.log(z)])
             VS = [(D(e[0]), view(J['views'][e[1]])) for e in J['camera']]; LEAD = [e[2] if len(e) > 2 else 0.5 for e in J['camera']]
             if J.get('cam_speed'):                       # each move between views takes as long as it needs to stay under cam_speed
                 ts = np.arange(NF) / FPS; tgt = np.tile(VS[0][1], (NF, 1)).astype(float)

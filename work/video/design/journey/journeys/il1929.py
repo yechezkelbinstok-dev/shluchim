@@ -11,7 +11,8 @@ JOURNEY = {
  # 1.25 times what the map under it holds ('sharp'), so nothing is ever blown up soft or jagged
  'layers': [('w1929me', (1.0, 1.4)), ('w1929il2', (3.2, 4.4)), ('w1929dan', (10.0, 12.5))], 'sharp': 1.25, 'simplify': 0.12, 'smooth': 2,
  'tint': c.TINT, 'networks': c.NETS_IL, 'box': (-2, 29, 37, 58.5), 'places': c.PLACES,
- 'passed_first': ['Rechovos', 'Lod'],
+ # (Rechovos and Lod, passed on the first ride, are not marked then: three names at one bend of the line; their names come
+ #  with the visit. Be'er Yaakov stands for the minyanim at the stations.)
  'passed': ['Be’er Yaakov', 'Battir', 'Shechem', 'Afula'],
  # Europe and Egypt: he goes straight through, no stops shown (the owner's wish); their names stay as ordinary map names
  'through': ['Berlin', 'Vienna', 'Trieste', 'Brindisi', 'Alexandria', 'Kantara', 'El Arish', 'Baden-Baden', 'Paris', 'Le Havre'],
@@ -53,7 +54,7 @@ JOURNEY = {
   dict(a='Paris', b='Le Havre', mode='rail', dep='1929-09-11T07:00', arr='1929-09-11T10:30'),
   dict(a='Le Havre', b=(-1.6, 49.75), mode='sea', via=[(-0.3, 49.55), (-1.0, 49.68)], dep='1929-09-11T13:00', arr='1929-09-11T18:00'),
  ],
- 'holds': [('1929-07-30T08:00', 1.6), ('1929-08-08T11:00', 2.8), ('1929-08-11T14:00', 1.2), ('1929-08-13T10:30', 1.0)],
+ 'holds': [('1929-07-30T08:00', 1.6), ('1929-08-08T11:00', 5.0), ('1929-08-11T14:00', 1.2), ('1929-08-13T10:30', 1.0)],
  # every trip at one calm speed on screen (px/s), easing only where he stops; no trip shorter than run_floor seconds
  'stay': (0.28, 0.3), 'speed': 300, 'cam_speed': 450, 'passes': 8, 'ramp': 0.6, 'run_floor': 1.6, 'tail': 2.5,
  'captions': [

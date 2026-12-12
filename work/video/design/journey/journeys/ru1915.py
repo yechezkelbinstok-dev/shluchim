@@ -23,7 +23,7 @@ JOURNEY = {
   dict(a='Rudnia', b='Orel', mode='rail', via=['Smolensk', 'Roslavl', 'Bryansk'], dep='1915-10-24T14:00', arr='1915-10-25T19:00'),
   dict(a='Orel', b='Rostov', mode='rail', via=['Kursk', 'Kharkov'], dep='1915-11-02T14:00', arr='1915-11-03T10:00'),  # departure hour worked out
  ],
- 'holds': [('1915-10-24T11:00', 3.0), ('1915-10-28T12:00', 3.2)],
+ 'holds': [('1915-10-24T11:00', 3.0), ('1915-10-28T12:00', 5.0)],
  'stay': (0.4, 0.45), 'speed': 300, 'cam_speed': 450, 'passes': 8, 'ramp': 0.6, 'run_floor': 1.6, 'tail': 3.5,
  'captions': [
   dict(text='With the German army approaching, the Rebbe Rashab leaves Lubavitch with his family, the Frierdiker Rebbe among them, for Orel', **{'from': '1915-10-24T06:00', 'to': '1915-10-25T21:00'}),
