@@ -68,8 +68,9 @@ journeys/us1930.py now has only the five approved caption steps (arrival; travel
 (Philadelphia and Baltimore, Brandeis, Detroit, the Governor in Boston) are out; the January trip to Washington stays.
 us1930.mp4 here is the earlier render and still has them, until it is rendered again.
 
-## The Rebbe Rashab leaves Lubavitch for Rostov, 16-26 Cheshvan 5676 (journeys/ru1915.py): 21.6 s, 1080p60
-(Not rendered in its final form yet: see HANDOFF_WW2.md.)
+## The Rebbe Rashab leaves Lubavitch for Rostov, 16-26 Cheshvan 5676 (journeys/ru1915.py): ru1915.mp4, 21.6 s, 1080p60
+Rendered from the final clip data; checked at 2 frames a second (names steady, captions readable), jumps.py (no spikes)
+and speed.py (head at most 225 px/s). The share copy is the render re-encoded at crf 21.
 One continuous shot, same engine and rules as the Eretz Yisroel clip.
 - Lubavitch by wagon to Rudnia (passed through, not marked), by train by Smolensk, Roslavl and Bryansk to Orel; eight days in
   Orel, where Rostov's community invites him; by train by Kursk and Kharkov to Rostov. Source: the Frierdiker Rebbe's own
