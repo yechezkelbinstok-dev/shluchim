@@ -19,30 +19,34 @@ twenty seconds of shuttling New York - Philadelphia - Baltimore, tangled Midwest
 - No tint on the United States (it is the whole stage), Canada light; borders and outlines from Natural Earth
   (fix_border_ne.py; the border has not moved since 1929, and the 1929 set drew it as a staircase round the lakes).
   Relief calmer (exaggerate 2.0 in the canvas spec). Route with a light casing; sea lanes dashed.
-- A caption for each stage from the records: arrival, Philadelphia and Baltimore, Justice Brandeis, Chicago, Detroit,
-  the Governor in Boston, Hoover, sailing home.
+- Captions: see "America: changes since the render" below.
 - Detroit - St. Louis drawn by way of Chicago, the St. Louis express by Pittsburgh and Philadelphia: the lines are not
   recorded (said so in the itinerary).
 - Checked: a frame a second through the whole clip; pairj.js shows the only single-frame changes are the date text.
 
-## Eretz Yisroel, 22 Tammuz - 6 Elul 5689 (journeys/il1929a, b, c): eretz1929.mp4, 67 s, 1080p60
-Three parts joined by one-second dissolves (ffmpeg xfade): (a) Riga - Berlin - Prague - Vienna - Udine - Trieste by train, by ship to
-Brindisi and Alexandria, by train by Benha to Kantara and across Sinai, on the Europe canvas w1929eu; (b) in Eretz Yisroel on its
-own canvas w1929il; (c) back by Kantara, Cairo and Alexandria, by ship to Trieste, by train by Munich to Baden-Baden, Paris,
-Le Havre. Stops, dates and how he travelled from veyadata route eretz (journeys/il1929common.py has the sources).
+## Eretz Yisroel, 22 Tammuz - 6 Elul 5689 (journeys/il1929.py): eretz1929.mp4, 90 s, 1080p60
+One continuous shot, no cuts or fades (the first version, three parts joined by dissolves, was rejected).
+RENDERING: eretz1929.mp4 here is still the old three-part version until the new render is in.
+- Riga - Berlin - Prague - Vienna - Udine - Trieste by train, by ship by Brindisi to Alexandria, by train by Benha to Kantara and
+  across Sinai to Eretz Yisroel; there, the car trips (Tzfas, Meron, Teveria; Kever Rochel, Migdal Eder, Chevron; Tel Aviv, Yaffo,
+  Petach Tikva, Bnei Brak, Rechovos, Mikveh Yisroel); back by Lod, Sinai, Cairo, Alexandria, by ship to Trieste, by train by
+  Munich to Baden-Baden, Paris, Le Havre. Stops, dates and how he travelled from veyadata route eretz (journeys/il1929common.py
+  has the sources).
+- One map: the Europe canvas w1929eu, and over it, in the same projection, a sharper Eretz Yisroel map (w1929il2, colour-matched
+  to it with match_detail.py) that comes in as the camera closes in (detail_zoom). North stays up.
+- Real stops are full places; stations only passed through (Meitene, Königsberg, Prague, Udine, Benha, Kantara, Be'er Yaakov,
+  Battir, Shechem, Afula, Cairo, Munich) are small marks. Far out only the main places keep their names; the others come in as
+  the camera closes in (major, minor_zoom).
+- Every leg has a minimum time on screen (legdur), so no leg flashes by. The short hops round Tel Aviv are smooth arcs.
+- Captions: only the four approved steps of veyadata route eretz (work/history/captions.py VOICE).
 - The Sinai railway of 1929 (Kantara - Romani - Bir el-Abd - Mazar - El Arish) is not in today's rail data: drawn through its
-  stations. Car trips in Eretz Yisroel on Natural Earth's main roads.
-- The 1929 Dead Sea is one sea (southern basin full, the Lisan, the Lynch Strait), and the Hula lake is there (drained in the
-  1950s): fix_lakes_il.py, outlines drawn from the known shores (approximate).
-- Town names as Yidden say them (Yerushalayim, Chevron, Tzfas, Teveria, Rechovos, Yaffo, Aza...); the Mandate is labelled
-  Eretz Yisroel (the 1929 border set lumps it into "British Africa").
-- Captions: setting out from Riga (the Rebbe with him from Berlin to Italy); by ship and across Sinai; Beis Av, kriah and the
-  Kosel; Hei Av, the Arizal's yahrzeit, Tzfas and Meron; Kever Rochel and Chevron; Tisha B'Av on Har HaZeisim; Tel Aviv,
-  Petach Tikva, Bnei Brak; Tes-Zayin Av, leaving. A pause in a stay is possible now ('holds' at any date).
-- Not shown: the news of the riots that reached him on the ship (the owner does not want such things in the clips).
-Assemble: render the three with render_journey.js, then
-ffmpeg -i out/il1929a.mp4 -i out/il1929b.mp4 -i out/il1929c.mp4 -filter_complex "[0:v][1:v]xfade=transition=fade:duration=1:offset=A-1[ab];[ab][2:v]xfade=transition=fade:duration=1:offset=A+B-2" ...
+  stations. Car trips on Natural Earth's main roads.
+- The 1929 Dead Sea is one sea (southern basin full) and the Hula lake is there: fix_lakes_il.py (approximate shores).
+- Town names as Yidden say them; the Mandate is labelled Eretz Yisroel.
+- Checked: a frame a second through the whole clip.
+- il1929a/b/c.py and the w1929il canvas are the old three-part version, kept for reference.
 
 ## America: changes since the render
-The Brandeis caption is out of journeys/us1930.py (the owner's wish; the January trip to Washington stays, without a caption).
-us1930.mp4 here still has it until the next render.
+journeys/us1930.py now has only the five approved caption steps (arrival; travels; Chicago; Hoover; sailing home). The others
+(Philadelphia and Baltimore, Brandeis, Detroit, the Governor in Boston) are out; the January trip to Washington stays.
+us1930.mp4 here is the earlier render and still has them, until it is rendered again.
