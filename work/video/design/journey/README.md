@@ -24,7 +24,7 @@ twenty seconds of shuttling New York - Philadelphia - Baltimore, tangled Midwest
   recorded (said so in the itinerary).
 - Checked: a frame a second through the whole clip; pairj.js shows the only single-frame changes are the date text.
 
-## Eretz Yisroel, 22 Tammuz - 6 Elul 5689 (journeys/il1929.py): eretz1929.mp4, 90 s, 1080p60
+## Eretz Yisroel, 22 Tammuz - 6 Elul 5689 (journeys/il1929.py): eretz1929.mp4, 102 s, 1080p60
 One continuous shot, no cuts or fades (the first version, three parts joined by dissolves, was rejected).
 - Riga - Berlin - Prague - Vienna - Udine - Trieste by train, by ship by Brindisi to Alexandria, by train by Benha to Kantara and
   across Sinai to Eretz Yisroel; there, the car trips (Tzfas, Meron, Teveria; Kever Rochel, Migdal Eder, Chevron; Tel Aviv, Yaffo,
@@ -34,10 +34,14 @@ One continuous shot, no cuts or fades (the first version, three parts joined by 
   has the sources).
 - One map: the Europe canvas w1929eu, and over it, in the same projection, a sharper Eretz Yisroel map (w1929il2, colour-matched
   to it with match_detail.py) that comes in as the camera closes in (detail_zoom). North stays up.
-- Real stops are full places; stations only passed through (Meitene, Königsberg, Prague, Udine, Benha, Kantara, Be'er Yaakov,
-  Battir, Shechem, Afula, Cairo, Munich) are small marks. Far out only the main places keep their names; the others come in as
+- In Eretz Yisroel, real stops are full places; stations only passed through (Be'er Yaakov, Battir, Shechem, Afula) are small marks. Far out only the main places keep their names; the others come in as
   the camera closes in (major, minor_zoom).
-- Every leg has a minimum time on screen (legdur), so no leg flashes by. The short hops round Tel Aviv are smooth arcs.
+- One steady pace ON SCREEN ('speed': 300 px/s), easing only where he stops: the clock is worked out from how long each trip is
+  on screen at the zoom of the moment, so a trip never races off after a stay and crawls at the end (the first renders did:
+  up to 1,200 px/s leaving Yerushalayim). The camera's moves between set views each take as long as they need to stay under
+  450 px/s ('cam_speed'); where two moves overlap, the trips under way get more time. A few passes settle timing and camera.
+  speed.py prints the fastest moments of a clip (head and map, px/s). The short hops round Tel Aviv are smooth arcs.
+- Europe and Egypt: he goes straight through ('through'), no stops shown, no slowing; their names are the map's own.
 - Captions: only the four approved steps of veyadata route eretz (work/history/captions.py VOICE).
 - The Sinai railway of 1929 (Kantara - Romani - Bir el-Abd - Mazar - El Arish) is not in today's rail data: drawn through its
   stations. Car trips on Natural Earth's main roads.

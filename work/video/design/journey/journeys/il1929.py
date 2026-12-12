@@ -1,14 +1,17 @@
 # The Frierdiker Rebbe's journey to Eretz Yisroel, 22 Tammuz - 6 Elul 5689 (30 Jul - 11 Sep 1929), as one continuous shot:
 # one map (w1929eu), a sharper map of Eretz Yisroel in the same projection (w1929il2) coming in as the camera closes on it,
 # the map turning so north stays up. Stops, dates, transport: veyadata route eretz (see il1929common.py). Captions: only the
-# four approved steps (captions.py, vey-route-eretz). Places he only passed through are small marks, not stops.
+# four approved steps (captions.py, vey-route-eretz). In Eretz Yisroel, places he only passed through are small marks; in
+# Europe and Egypt he goes straight through without stops.
 import importlib.util, os
 _s = importlib.util.spec_from_file_location('c', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'il1929common.py')); c = importlib.util.module_from_spec(_s); _s.loader.exec_module(c)
 JOURNEY = {
  'canvas': 'w1929eu', 'detail': 'w1929il2', 'detail_zoom': (1.8, 3.6), 'north_up': True, 'simplify': 0.12, 'smooth': 2,
  'tint': c.TINT, 'networks': c.NETS_IL, 'box': (-2, 29, 37, 58.5), 'places': c.PLACES,
  'passed_first': ['Rechovos', 'Lod'],
- 'passed': ['Meitene', 'Königsberg', 'Prague', 'Udine', 'Benha', 'Kantara', 'Be’er Yaakov', 'Battir', 'Shechem', 'Afula', 'Cairo', 'Munich'],
+ 'passed': ['Be’er Yaakov', 'Battir', 'Shechem', 'Afula'],
+ # Europe and Egypt: he goes straight through, no stops shown (the owner's wish); their names stay as ordinary map names
+ 'through': ['Berlin', 'Vienna', 'Trieste', 'Brindisi', 'Alexandria', 'Kantara', 'El Arish', 'Baden-Baden', 'Paris', 'Le Havre'],
  'unlabelled': ['Siauliai', 'Tilsit', 'Dirschau', 'Schneidemühl', 'Romani', 'Bir el-Abd', 'Mazar', 'El Arish', 'Rafah', 'Aza'],
  'start': '1929-07-30T06:00',
  'legs': [
@@ -47,8 +50,9 @@ JOURNEY = {
   dict(a='Paris', b='Le Havre', mode='rail', dep='1929-09-11T07:00', arr='1929-09-11T10:30'),
   dict(a='Le Havre', b=(-1.6, 49.75), mode='sea', via=[(-0.3, 49.55), (-1.0, 49.68)], dep='1929-09-11T13:00', arr='1929-09-11T18:00'),
  ],
- 'holds': [('1929-07-30T08:00', 1.6), ('1929-08-08T11:00', 2.8), ('1929-08-11T14:00', 1.2), ('1929-08-13T10:30', 1.0), ('1929-09-11T13:00', 1.0)],
- 'stay': (0.28, 0.3), 'legdur': (0.52, 1.25, 2.9), 'tail': 2.5,
+ 'holds': [('1929-07-30T08:00', 1.6), ('1929-08-08T11:00', 2.8), ('1929-08-11T14:00', 1.2), ('1929-08-13T10:30', 1.0)],
+ # every trip at one calm speed on screen (px/s), easing only where he stops; no trip shorter than run_floor seconds
+ 'stay': (0.28, 0.3), 'speed': 300, 'cam_speed': 450, 'passes': 8, 'ramp': 0.6, 'run_floor': 1.6, 'tail': 2.5,
  'captions': [
   dict(text='The Frierdiker Rebbe sets out from Riga for Eretz Yisroel. In Berlin the Rebbe joins him, and travels with him as far as Italy', **{'from': '1929-07-30T06:00', 'to': '1929-08-04T12:00'}),
   dict(text='Beis Av: he arrives in Eretz Yisroel. At his first sight of Yerushalayim he tears kriah, and that same day he goes to the Kosel', **{'from': '1929-08-07T18:00', 'to': '1929-08-11T05:00'}),
@@ -61,7 +65,7 @@ JOURNEY = {
            'alps': (7.0, 45.3, 15.0, 49.5), 'west': (-1.8, 47.6, 9.2, 50.4)},
  'camera': [('1929-07-30T06:00', 'baltic'), ('1929-07-31T09:00', 'central'), ('1929-08-02T15:00', 'sea'), ('1929-08-06T12:00', 'egypt'), ('1929-08-07T21:00', 'south'),
             ('1929-08-08T08:00', 'jlm'), ('1929-08-10T18:00', 'north'), ('1929-08-12T19:30', 'chevron'), ('1929-08-14T06:00', 'jlm'), ('1929-08-18T18:00', 'coast'),
-            ('1929-08-19T14:30', 'telaviv'), ('1929-08-22T08:00', 'exit'), ('1929-08-22T15:00', 'egypt'), ('1929-08-23T12:00', 'sea'), ('1929-08-27T06:00', 'alps'),
+            ('1929-08-19T14:30', 'telaviv'), ('1929-08-22T08:00', 'exit'), ('1929-08-22T15:00', 'egypt'), ('1929-08-23T15:00', 'sea', 0.1), ('1929-08-27T06:00', 'alps'),
             ('1929-09-09T12:00', 'west')],
  'cam_sigma': 1.3, 'ydrop': 0, 'zmax': 20, 'fit': (0.78, 0.76),
  'key': list(c.PLACES.keys()),

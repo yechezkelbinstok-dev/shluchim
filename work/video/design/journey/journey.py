@@ -62,91 +62,176 @@ def build(J):
         legs.append({'d0': d0, 'd1': path[-1][2], 'mode': L['mode'], 'dep': L['dep'], 'arr': L['arr'], 'a': L['a'], 'b': L['b'],
                      'box': [min(p[0] for p in xy), min(p[1] for p in xy), max(p[0] for p in xy), max(p[1] for p in xy)],
                      'km': sum(hav(p, q) for p, q in zip(pts, pts[1:]))})
-    # ---- the clock: animation seconds for each leg and each stay, holds at the moments the captions tell
-    kf = [(0.0, D(J['start']))]; t = 0.0
+    # ---- the clock
     holds = {D(h[0]): h[1] for h in J.get('holds', [])}
-    def add(dt, date): nonlocal t; t += dt; kf.append((t, date))
-    done = set()
-    def hold_at(date):
-        for hd, s in holds.items():
-            if abs((hd - date).total_seconds()) < 1 and hd not in done: done.add(hd); add(s, date + datetime.timedelta(minutes=60))
-    hold_at(D(J['start']))
-    prev_arr = D(J['start'])
-    for i, L in enumerate(legs):
-        dep, arr = D(L['dep']), D(L['arr'])
-        if dep > prev_arr:
-            days = (dep - prev_arr).total_seconds() / 86400
-            tot = J.get('stay', (0.3, 0.38))[0] + J.get('stay', (0.3, 0.38))[1] * math.log1p(days)
-            # a pause for a moment in the middle of a stay (Tisha B'Av on Har HaZeisim): the stay's time split around it
-            mids = sorted(hd for hd in holds if prev_arr < hd < dep and hd not in done)
-            last = prev_arr
-            for hd in mids:
-                add(tot * (hd - last).total_seconds() / (dep - prev_arr).total_seconds(), hd); hold_at(hd); last = hd + datetime.timedelta(minutes=60)
-            add(tot * max(0.0, (dep - last).total_seconds()) / (dep - prev_arr).total_seconds() if mids else tot, dep)
-        hold_at(dep)
-        if J.get('legdur'):                                 # time in proportion to the real length, never less than a floor
-            c_, fl_, cap_ = J['legdur']; add(min(cap_, max(fl_, c_ * max(L['km'], 1) ** 0.3)), arr)
-        else: add(J.get('leg', (0.75, 1.5))[0] + J.get('leg', (0.75, 1.5))[1] * (L['km'] / 1500) ** 0.6, arr)
-        prev_arr = arr; hold_at(arr)
-    add(J.get('tail', 2.5), prev_arr + datetime.timedelta(minutes=30))
-    KT = np.array([a for a, b in kf]); KD = np.array([(b - D(J['start'])).total_seconds() for a, b in kf])
-    # monotone cubic (Fritsch-Carlson), as in the 1812 clip
-    n = len(KT); dl = np.diff(KD) / np.maximum(np.diff(KT), 1e-9)
-    m = np.r_[dl[0], [0 if dl[i - 1] * dl[i] <= 0 else (dl[i - 1] + dl[i]) / 2 for i in range(1, n - 1)], dl[-1]]
-    for i in range(n - 1):
-        if dl[i] == 0: m[i] = m[i + 1] = 0; continue
-        a_, b_ = m[i] / dl[i], m[i + 1] / dl[i]; h_ = a_ * a_ + b_ * b_
-        if h_ > 9: tt = 3 / math.sqrt(h_); m[i], m[i + 1] = tt * a_ * dl[i], tt * b_ * dl[i]
-    NF = int(math.ceil(KT[-1] * FPS)) + 1; ts = np.arange(NF) / FPS
-    sec = np.empty(NF)
-    for f, tq in enumerate(ts):
-        i = min(max(int(np.searchsorted(KT, tq, side='right')) - 1, 0), n - 2); h_ = KT[i + 1] - KT[i]; u = (tq - KT[i]) / h_
-        sec[f] = (2 * u**3 - 3 * u**2 + 1) * KD[i] + (u**3 - 2 * u**2 + u) * h_ * m[i] + (-2 * u**3 + 3 * u**2) * KD[i + 1] + (u**3 - u**2) * h_ * m[i + 1]
-    dates = [D(J['start']) + datetime.timedelta(seconds=float(s)) for s in sec]
-    # where he is: along each leg in proportion to its time
-    def dist_at(dt):
-        dd = 0.0
-        for L in legs:
+    def mono(kf):                                       # monotone cubic (Fritsch-Carlson) through the keyframes, as in the 1812 clip
+        KT = np.array([a for a, b in kf]); KD = np.array([(b - D(J['start'])).total_seconds() for a, b in kf])
+        n = len(KT); dl = np.diff(KD) / np.maximum(np.diff(KT), 1e-9)
+        m = np.r_[dl[0], [0 if dl[i - 1] * dl[i] <= 0 else (dl[i - 1] + dl[i]) / 2 for i in range(1, n - 1)], dl[-1]]
+        for i in range(n - 1):
+            if dl[i] == 0: m[i] = m[i + 1] = 0; continue
+            a_, b_ = m[i] / dl[i], m[i + 1] / dl[i]; h_ = a_ * a_ + b_ * b_
+            if h_ > 9: tt = 3 / math.sqrt(h_); m[i], m[i + 1] = tt * a_ * dl[i], tt * b_ * dl[i]
+        NF = int(math.ceil(KT[-1] * FPS)) + 1; ts = np.arange(NF) / FPS; sec = np.empty(NF)
+        for f, tq in enumerate(ts):
+            i = min(max(int(np.searchsorted(KT, tq, side='right')) - 1, 0), n - 2); h_ = KT[i + 1] - KT[i]; u = (tq - KT[i]) / h_
+            sec[f] = (2 * u**3 - 3 * u**2 + 1) * KD[i] + (u**3 - 2 * u**2 + u) * h_ * m[i] + (-2 * u**3 + 3 * u**2) * KD[i + 1] + (u**3 - u**2) * h_ * m[i + 1]
+        return NF, ts, sec
+    def stay_time(days, through=False):
+        a_, b_ = J.get('through_stay', (0.1, 0.08)) if through else J.get('stay', (0.3, 0.38)); return a_ + b_ * math.log1p(days)
+
+    def clock_old():                                    # leg times from the real length (the America clip)
+        kf = [(0.0, D(J['start']))]; t = 0.0; done = set()
+        def add(dt, date): nonlocal t; t += dt; kf.append((t, date))
+        def hold_at(date):
+            for hd, s in holds.items():
+                if abs((hd - date).total_seconds()) < 1 and hd not in done: done.add(hd); add(s, date + datetime.timedelta(minutes=60))
+        hold_at(D(J['start'])); prev_arr = D(J['start'])
+        for i, L in enumerate(legs):
             dep, arr = D(L['dep']), D(L['arr'])
-            if dt < dep: return dd
-            if dt <= arr: u = (dt - dep).total_seconds() / max(1, (arr - dep).total_seconds()); u = u * u * (3 - 2 * u); return L['d0'] + (L['d1'] - L['d0']) * u
-            dd = L['d1']
-        return dd
-    dist = [dist_at(x) for x in dates]
-    # ---- camera: the leg under way fills the screen; during a stay it moves on to frame the next leg
+            if dep > prev_arr:
+                tot = stay_time((dep - prev_arr).total_seconds() / 86400)
+                mids = sorted(hd for hd in holds if prev_arr < hd < dep and hd not in done); last = prev_arr
+                for hd in mids:
+                    add(tot * (hd - last).total_seconds() / (dep - prev_arr).total_seconds(), hd); hold_at(hd); last = hd + datetime.timedelta(minutes=60)
+                add(tot * max(0.0, (dep - last).total_seconds()) / (dep - prev_arr).total_seconds() if mids else tot, dep)
+            hold_at(dep)
+            if J.get('legdur'): c_, fl_, cap_ = J['legdur']; add(min(cap_, max(fl_, c_ * max(L['km'], 1) ** 0.3)), arr)
+            else: add(J.get('leg', (0.75, 1.5))[0] + J.get('leg', (0.75, 1.5))[1] * (L['km'] / 1500) ** 0.6, arr)
+            prev_arr = arr; hold_at(arr)
+        add(J.get('tail', 2.5), prev_arr + datetime.timedelta(minutes=30))
+        NF, ts, sec = mono(kf); dates = [D(J['start']) + datetime.timedelta(seconds=float(s)) for s in sec]
+        def dist_at(dt):
+            dd = 0.0
+            for L in legs:
+                dep, arr = D(L['dep']), D(L['arr'])
+                if dt < dep: return dd
+                if dt <= arr: u = (dt - dep).total_seconds() / max(1, (arr - dep).total_seconds()); u = u * u * (3 - 2 * u); return L['d0'] + (L['d1'] - L['d0']) * u
+                dd = L['d1']
+            return dd
+        return kf, NF, sec, dates, [dist_at(x) for x in dates]
+
+    # the head moves at one steady speed ON SCREEN (J['speed'] px/s), easing in and out only where he really stops; places in
+    # J['through'] he goes straight through (no stop, no slowing). zs(d): the zoom when the head was at d (from the last pass).
+    through = set(J.get('through', []))
+    runs = []
+    for i in range(len(legs)):
+        if i and legs[i]['a'] in through: runs[-1].append(i)
+        else: runs.append([i])
+    pd_ = np.array([p[2] for p in path])
+    KS = np.ones(len(legs)); LD0 = np.array([L['d0'] for L in legs])
+    def kstretch(d): return KS[np.clip(np.searchsorted(LD0, d, side='right') - 1, 0, len(legs) - 1)]
+    def flow(cam):                                      # how fast the map itself slides on screen (px/s), at a grid of screen points
+        cam = np.array(cam); G = np.array([[x, y] for x in (200, 960, 1720) for y in (150, 540, 930)], float) - [SW / 2, SH / 2]
+        out = np.zeros(len(cam))
+        for f in range(1, len(cam)):
+            (ax, ay, az, ar), (bx, by, bz, br) = cam[f - 1], cam[f]
+            c, s_ = math.cos(-ar), math.sin(-ar); w = np.stack([c * G[:, 0] - s_ * G[:, 1], s_ * G[:, 0] + c * G[:, 1]], 1) / az + [ax, ay]
+            v = (w - [bx, by]) * bz; c, s_ = math.cos(br), math.sin(br); sc = np.stack([c * v[:, 0] - s_ * v[:, 1], s_ * v[:, 0] + c * v[:, 1]], 1)
+            out[f] = np.hypot(*(sc - G).T).max() * FPS
+        return np.convolve(out, np.ones(9) / 9, 'same')
+    def clock_screen(zs):
+        V, R0, FL = J['speed'], J.get('ramp', 0.6), J.get('run_floor', 1.5)
+        kf = [(0.0, D(J['start']))]; t = 0.0; done = set(); motion = []
+        def add(dt, date): nonlocal t; t += dt; kf.append((t, date))
+        def hold_at(date):
+            for hd, s in holds.items():
+                if abs((hd - date).total_seconds()) < 1 and hd not in done: done.add(hd); add(s, date + datetime.timedelta(minutes=60))
+        hold_at(D(J['start'])); prev_arr = D(J['start'])
+        for run in runs:
+            L0, L1 = legs[run[0]], legs[run[-1]]; dep = D(L0['dep'])
+            if dep > prev_arr: add(stay_time((dep - prev_arr).total_seconds() / 86400), dep)
+            hold_at(dep)
+            # screen length of the run: the canvas length weighted by the zoom at each point
+            sel = (pd_ >= L0['d0'] - 1e-6) & (pd_ <= L1['d1'] + 1e-6); ds = pd_[sel]
+            zz = zs(ds) * kstretch(ds); sig = np.r_[0, np.cumsum(np.diff(ds) * (zz[1:] + zz[:-1]) / 2)]; Ls = sig[-1]
+            T = max(FL, Ls / V + R0); r = min(R0, T / 2)
+            tau = np.linspace(0, T, max(2, int(T * FPS * 4))); vel = np.minimum(1, np.minimum(tau / r, (T - tau) / r)); vel = vel * vel * (3 - 2 * vel)
+            pos = np.r_[0, np.cumsum((vel[1:] + vel[:-1]) / 2 * np.diff(tau))]; pos = pos / pos[-1] * Ls      # screen arc-length done by tau
+            t0 = t; motion.append((t0, T, tau, pos, sig, ds))
+            # the dates: dep at the start, each junction's arrival and next departure around the moment the head passes it
+            kf.append((t0 + 1e-3, dep)) if kf[-1][0] < t0 else None
+            for j0, j1 in zip(run, run[1:]):
+                tj = t0 + float(np.interp(np.interp(legs[j0]['d1'], ds, sig), pos, tau)); dl_ = min(0.2, (tj - kf[-1][0]) * 0.4)
+                kf.append((tj - dl_, D(legs[j0]['arr']))); kf.append((tj + dl_, D(legs[j1]['dep'])))
+            t = t0 + T; kf.append((t, D(L1['arr']))); prev_arr = D(L1['arr']); hold_at(prev_arr)
+        add(J.get('tail', 2.5), prev_arr + datetime.timedelta(minutes=30))
+        NF, ts, sec = mono(kf); dates = [D(J['start']) + datetime.timedelta(seconds=float(s)) for s in sec]
+        dist = np.empty(NF); cur = legs[0]['d0']; mi = 0
+        for f, tq in enumerate(ts):
+            while mi < len(motion) and tq > motion[mi][0] + motion[mi][1]: cur = motion[mi][5][-1]; mi += 1
+            if mi < len(motion) and tq >= motion[mi][0]:
+                t0, T, tau, pos, sig, ds = motion[mi]; dist[f] = np.interp(np.interp(tq - t0, tau, pos), sig, ds)
+            else: dist[f] = cur
+        return kf, NF, sec, dates, list(dist)
+
+    # ---- camera: a few set views (boxes in lon/lat), each from a date on, glided between; or, without views, leg by leg
     def box_cam(b):
         bw, bh = max(b[2] - b[0], 1), max(b[3] - b[1], 1); fw, fh = J.get('fit', (0.72, 0.62)); z = min(SW * fw / bw, SH * fh / bh)
         z = min(max(z, max(SW / W, SH / H)), J.get('zmax', 1.5)); return np.array([(b[0] + b[2]) / 2, (b[1] + b[3]) / 2 + J.get('ydrop', 40) / z, math.log(z)])
     LB = [box_cam(J.get('box_override', {}).get(i, L['box'])) for i, L in enumerate(legs)]
-    tgt = np.zeros((NF, 3))
-    for f, dt in enumerate(dates):
-        i = next((j for j, L in enumerate(legs) if dt <= D(L['arr'])), len(legs) - 1)
-        L = legs[i]
-        if dt >= D(L['dep']): tgt[f] = LB[i]
-        else:
-            pa = D(legs[i - 1]['arr']) if i else D(J['start']); dep = D(L['dep'])
-            # progress through the stay by animation time, so the camera glides over the stay's own seconds
-            f0 = int(np.searchsorted(sec, (pa - D(J['start'])).total_seconds())); f1 = int(np.searchsorted(sec, (dep - D(J['start'])).total_seconds()))
-            u = (f - f0) / max(1, f1 - f0); u = u * u * (3 - 2 * u)
-            tgt[f] = LB[i - 1] * (1 - u) + LB[i] * u if i else LB[0]
-    # or: a few set views (boxes in lon/lat), each from a date on; the camera glides between them (calmer than leg by leg)
-    if J.get('camera'):
-        def view(b):
-            xs, ys = zip(*[px(lo, la) for lo in (b[0], b[2]) for la in (b[1], b[3])] + [px((b[0] + b[2]) / 2, b[3])])
-            return box_cam([min(xs), min(ys), max(xs), max(ys)])
-        VS = [(D(d), view(J['views'][v])) for d, v in J['camera']]
+    def trans_dur(a, b):                                # seconds a move from view a to view b needs (smoothstep), to stay under cam_speed
+        G = np.array([[x, y] for x in (-760, 0, 760) for y in (-390, 0, 390)], float); us = np.linspace(0, 1, 401)
+        c = a[None, :] + us[:, None] * (b - a)[None, :]; z = np.exp(c[:, 2]); F = np.zeros(len(us))
+        for i in range(1, len(us)):
+            w = c[i - 1, :2] + G / z[i - 1]; F[i] = np.hypot(*((w - c[i, :2]) * z[i] - G).T).max() / (us[i] - us[i - 1])
+        s_ = np.linspace(0, 1, 401); uu = s_ * s_ * (3 - 2 * s_); sp = 6 * s_ * (1 - s_)
+        return max(J.get('cam_min', 2.2), float((np.interp(uu, us, F) * sp).max()) / J['cam_speed'])
+    def camera(NF, sec, dates):
+        tgt = np.zeros((NF, 3))
         for f, dt in enumerate(dates):
-            tgt[f] = next((c for d, c in reversed(VS) if dt >= d), VS[0][1])
-    sig = J.get('cam_sigma', 0.7) * FPS; kk = np.arange(-int(3 * sig), int(3 * sig) + 1); w = np.exp(-kk**2 / (2 * sig * sig)); w /= w.sum()
-    cam = np.stack([np.convolve(np.pad(tgt[:, c], (len(kk) // 2, len(kk) // 2), mode='edge'), w, mode='valid') for c in range(3)], 1)
-    out_cam = []
-    for cx, cy, lz in cam:
-        r = 0.0
-        if J.get('north_up'):                            # turn the map so north is up where the camera looks
-            lo_, la_ = lonlat(cx, cy); a_ = px(lo_, la_); b_ = px(lo_, la_ + 0.05); r = -math.atan2(b_[0] - a_[0], -(b_[1] - a_[1]))
-        cr, sr = abs(math.cos(r)), abs(math.sin(r))
-        z = max(math.exp(lz), (SW * cr + SH * sr) / W, (SW * sr + SH * cr) / H); hx, hy = (SW / 2 * cr + SH / 2 * sr) / z, (SW / 2 * sr + SH / 2 * cr) / z
-        out_cam.append([round(min(max(cx, hx), W - hx), 2), round(min(max(cy, hy), H - hy), 2), round(z, 5), round(r, 5)])
+            i = next((j for j, L in enumerate(legs) if dt <= D(L['arr'])), len(legs) - 1)
+            L = legs[i]
+            if dt >= D(L['dep']): tgt[f] = LB[i]
+            else:
+                pa = D(legs[i - 1]['arr']) if i else D(J['start']); dep = D(L['dep'])
+                f0 = int(np.searchsorted(sec, (pa - D(J['start'])).total_seconds())); f1 = int(np.searchsorted(sec, (dep - D(J['start'])).total_seconds()))
+                u = (f - f0) / max(1, f1 - f0); u = u * u * (3 - 2 * u)
+                tgt[f] = LB[i - 1] * (1 - u) + LB[i] * u if i else LB[0]
+        if J.get('camera'):
+            def view(b):
+                xs, ys = zip(*[px(lo, la) for lo in (b[0], b[2]) for la in (b[1], b[3])] + [px((b[0] + b[2]) / 2, b[3])])
+                return box_cam([min(xs), min(ys), max(xs), max(ys)])
+            VS = [(D(e[0]), view(J['views'][e[1]])) for e in J['camera']]; LEAD = [e[2] if len(e) > 2 else 0.5 for e in J['camera']]
+            if J.get('cam_speed'):                       # each move between views takes as long as it needs to stay under cam_speed
+                ts = np.arange(NF) / FPS; tgt = np.tile(VS[0][1], (NF, 1)).astype(float)
+                for k in range(1, len(VS)):
+                    a, b = VS[k - 1][1], VS[k][1]; tk = ts[min(NF - 1, int(np.searchsorted(sec, (VS[k][0] - D(J['start'])).total_seconds())))]
+                    Dk = trans_dur(a, b); u = np.clip((ts - tk) / Dk + LEAD[k], 0, 1); tgt += np.outer(u * u * (3 - 2 * u), b - a)
+                    if os.environ.get('CAMDBG'): print(f'    view {J["camera"][k][1]:8s} at {tk:6.2f} s, move {Dk:4.1f} s', file=sys.stderr)
+            else:
+                for f, dt in enumerate(dates): tgt[f] = next((c for d, c in reversed(VS) if dt >= d), VS[0][1])
+        sig = (J.get('cam_sigma2', 0.3) if J.get('cam_speed') else J.get('cam_sigma', 0.7)) * FPS; kk = np.arange(-int(3 * sig), int(3 * sig) + 1); w = np.exp(-kk**2 / (2 * sig * sig)); w /= w.sum()
+        cam = np.stack([np.convolve(np.pad(tgt[:, c], (len(kk) // 2, len(kk) // 2), mode='edge'), w, mode='valid') for c in range(3)], 1)
+        out_cam = []
+        for cx, cy, lz in cam:
+            r = 0.0
+            if J.get('north_up'):                            # turn the map so north is up where the camera looks
+                lo_, la_ = lonlat(cx, cy); a_ = px(lo_, la_); b_ = px(lo_, la_ + 0.05); r = -math.atan2(b_[0] - a_[0], -(b_[1] - a_[1]))
+            cr, sr = abs(math.cos(r)), abs(math.sin(r))
+            z = max(math.exp(lz), (SW * cr + SH * sr) / W, (SW * sr + SH * cr) / H); hx, hy = (SW / 2 * cr + SH / 2 * sr) / z, (SW / 2 * sr + SH / 2 * cr) / z
+            out_cam.append([round(min(max(cx, hx), W - hx), 2), round(min(max(cy, hy), H - hy), 2), round(z, 5), round(r, 5)])
+        return out_cam
+
+    if J.get('speed'):                                  # timing and camera depend on each other: a few passes settle them
+        zs = lambda d: np.full(len(d), J.get('z_guess', 3.0))
+        for it in range(J.get('passes', 6)):
+            kf, NF, sec, dates, dist = clock_screen(zs); out_cam = camera(NF, sec, dates)
+            dA = np.array(dist); zA = np.array([c[2] for c in out_cam]); mv = np.r_[False, np.diff(dA) > 1e-9]
+            o = np.argsort(dA[mv], kind='stable'); dk, zk = dA[mv][o], zA[mv][o]
+            zs = (lambda dk, zk: (lambda d: np.interp(d, dk, zk)))(dk, zk)
+            # the camera too: where the map slides faster than cam_speed px/s, the legs under way then get more time
+            if J.get('cam_speed'):
+                fl = flow(out_cam); li = np.clip(np.searchsorted(LD0, dA, side='right') - 1, 0, len(legs) - 1)
+                nxt = np.r_[[li[-1]] * 0, li].astype(int)
+                for f in range(NF):                     # while he stays, the camera is on its way to the next trip
+                    if not mv[f] and f + 1 < NF: li[f] = min(len(legs) - 1, li[f] + (1 if dA[f] >= legs[li[f]]['d1'] - 1e-6 else 0))
+                for i in range(len(legs)):
+                    pk = fl[li == i].max() if (li == i).any() else 0
+                    if pk > J['cam_speed'] * 1.03: KS[i] = min(4.0, KS[i] * (pk / J['cam_speed']) ** 0.6)
+            print(f'  pass {it}: {NF / FPS:.1f} s, map up to {flow(out_cam).max():.0f} px/s', file=sys.stderr)
+    else:
+        kf, NF, sec, dates, dist = clock_old(); out_cam = camera(NF, sec, dates)
     # ---- captions: each from its date to the next one's (or its own end), faded over half a second
     caps = []
     for c in J['captions']:
@@ -158,7 +243,7 @@ def build(J):
         visits += [(L['a'], L['d0']), (L['b'], L['d1'])]
     places = {}
     for nm, d in visits:
-        if nm not in P or nm in J.get('unlabelled', []) or nm in J.get('passed', []): continue
+        if nm not in P or nm in J.get('unlabelled', []) or nm in J.get('passed', []) or nm in through: continue
         q = places.setdefault(nm, {'name': J.get('labels', {}).get(nm, nm), 'xy': px(*P[nm]), 'visits': [], 'key': nm in J.get('key', P.keys()), 'major': nm in J.get('major', P.keys())})
         q['visits'].append(round(d, 1))
     # the dot sits on the route: the nearest route point to the place
