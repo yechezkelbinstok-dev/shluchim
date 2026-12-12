@@ -22105,7 +22105,7 @@
    "captionSource": "https://chabadpedia.co.il/wiki/%D7%9E%D7%90%D7%A1%D7%A8_%D7%95%D7%92%D7%90%D7%95%D7%9C%D7%AA_%D7%90%D7%93%D7%9E%D7%95%22%D7%A8_%D7%94%D7%96%D7%A7%D7%9F; https://chabadpedia.co.il/wiki/%D7%90%D7%93%D7%9E%D7%95%22%D7%A8_%D7%94%D7%96%D7%A7%D7%9F",
    "captionQuote": "הלשינו המתנגדים על אדמו\"ר הזקן שהוא אוסף כסף לטובת הטורקים ... ביום כ\"ד בתשרי אסר שלטון הצאר את אדמו\"ר הזקן ... הכניסו את הרבי לתא המיועד ל\"מורדים במלכות\"",
    "captionPid": "per025",
-   "captionLabel": "Informed on by the Misnagdim, the Alter Rebbe is arrested and taken to Petersburg",
+   "captionLabel": "Informed on by the Misnagdim, the Alter Rebbe is arrested and taken to Peterburg",
    "captionNote": "veyadata has 1798-09; its route of the arrests starts on 1798-10-03",
    "captionSteps": [
     {
@@ -22125,7 +22125,7 @@
      "heb": "ד' סיון תקנ\"ח"
     },
     {
-     "text": "The Alter Rebbe is arrested in Liozna and taken to Petersburg, where he is held in the Petropavlovsk fortress as a rebel against the crown",
+     "text": "The Alter Rebbe is arrested in Liozna and taken to Peterburg, where he is held in the Petropavlovsk fortress as a rebel against the crown",
      "place": {
       "name": "Liozna",
       "name_he": "ליאזנא",
@@ -24692,14 +24692,14 @@
    "captionDetail": null,
    "script": 19,
    "captionHeb": "י\"ד מנחם אב תקס\"א",
-   "captionSource": "https://chabadpedia.co.il/wiki/%D7%90%D7%93%D7%9E%D7%95%22%D7%A8_%D7%94%D7%96%D7%A7%D7%9F; veyadata.org: event \"תעודת שחרור גמור לאדמו\"ר הזקן מאת הקיסר אלכסנדר\"",
+   "captionSource": "https://chabadpedia.co.il/wiki/%D7%90%D7%93%D7%9E%D7%95%22%D7%A8_%D7%94%D7%96%D7%A7%D7%9F; veyadata.org: events e4596 (Czar Paul killed, night of 10 Nissan 5561), e4597 (תעודת שחרור גמור לאדמו\"ר הזקן מאת הקיסר אלכסנדר)",
    "captionQuote": "בכ\"ד בתשרי שנת תקס\"א נאסר אדמו\"ר הזקן בשנית ... ביום שישי, ערב שבת נחמו, י\"ד במנחם אב תקס\"א הגיע אדמו\"ר הזקן עם חמשת אלפים חסידים והתיישב בליאדי",
    "captionPid": "per025",
    "captionLabel": "After his second arrest, the Alter Rebbe settles in Liadi",
    "captionNote": "veyadata's event has 1801-07-21; Chabadpedia's 14 Av 5561 is 1801-07-24, as veyadata's own where-log",
    "captionSteps": [
     {
-     "text": "The Alter Rebbe is arrested a second time, on graver charges, and taken to Petersburg",
+     "text": "The Alter Rebbe is arrested a second time, on graver charges, and taken to Peterburg",
      "place": {
       "name": "Liozna",
       "name_he": "ליאזנא",
@@ -24726,7 +24726,7 @@
      "heb": "כ\"ד תשרי תקס\"א"
     },
     {
-     "text": "Freed, he is ordered by the government to live in Petersburg, far from his chassidim",
+     "text": "Freed, he is ordered by the government to live in Peterburg, far from his chassidim, while the Senate decides his case",
      "place": {
       "name": "Saint Petersburg",
       "name_he": "פטרבורג",
@@ -24742,7 +24742,23 @@
      "heb": "כ\"ז כסלו תקס\"א"
     },
     {
-     "text": "A chassid tells Prince Lubomirski, a powerful Polish nobleman, how much the chassidim are suffering. The prince meets the Alter Rebbe, and offers to get him permission to settle in one of his own towns. The Alter Rebbe chooses Liadi",
+     "text": "On the night of Yud Nissan, Czar Paul is assassinated and his son Alexander takes the throne. That Nissan the new Czar gives the Alter Rebbe a certificate of complete freedom: he may live wherever he wishes",
+     "place": {
+      "name": "Saint Petersburg",
+      "name_he": "פטרבורג",
+      "country_he": "רוסיה",
+      "lat": 59.939,
+      "lon": 30.315,
+      "veyadata": "p006",
+      "coordCertainty": "גבוהה",
+      "coordHow": "veyadata",
+      "label": "Petersburg"
+     },
+     "date": "1801-03-23",
+     "heb": "י' ניסן תקס\"א"
+    },
+    {
+     "text": "A chassid tells Prince Lubomirski, a powerful Polish nobleman, how much the chassidim are suffering. The prince meets the Alter Rebbe, and offers him a home in one of his own towns. The Alter Rebbe chooses Liadi",
      "place": {
       "name": "Saint Petersburg",
       "name_he": "פטרבורג",
@@ -28970,7 +28986,7 @@
    "captionSource": "https://chabadpedia.co.il/wiki/%D7%90%D7%93%D7%9E%D7%95%22%D7%A8_%D7%94%D7%96%D7%A7%D7%9F",
    "captionQuote": "כ\"ד בטבת תקע\"ג ... העתיקה ממלכת חסידות חב\"ד את בירתה מהעיר ליאדי למקום מושבה החדש בעיירה ליובאוויטש",
    "captionPid": "per025",
-   "caption": "Chof-Daled Teves: histalkus of the Alter Rebbe on the road, in the village of Pena. He is buried in Haditch",
+   "caption": "Chof-Daled Teves: histalkus of the Alter Rebbe on the road, in the village of Piena. He is buried in Haditch",
    "captionRole": "died",
    "placeText": "פייענא → האדיאטש",
    "to": {
@@ -108405,7 +108421,7 @@
    "captionSource": "veyadata.org: event e091; route ramam, stop 15",
    "captionQuote": "חתונת הרבנית חיה מושקא עם הרמ\"מ; החתונה בווארשא – ישיבת תומכי תמימים, ווארשא",
    "captionPid": "per007",
-   "caption": "The Rebbe marries Rebbetzin Chaya Mushka, the Frierdiker Rebbe's daughter, in Warsaw",
+   "caption": "The Rebbe marries Rebbetzin Chaya Mushka, the Frierdiker Rebbe's daughter, in Varsha",
    "type": "marriage",
    "rebbeim": [
     "the Rebbe"
@@ -260854,11 +260870,11 @@
    "captionSource": "https://chabadpedia.co.il/wiki/%D7%90%D7%93%D7%9E%D7%95%22%D7%A8_%D7%94%D7%A8%D7%99%D7%99%22%D7%A6; veyadata.org: route rescue",
    "captionQuote": "פעלו כל הזמן בניסיונות להבריח את אדמו\"ר הריי\"צ מתחומה של פולין. הם יצרו קשר עם אישים בממשל האמריקאי",
    "captionPid": "per001",
-   "captionLabel": "The Frierdiker Rebbe escapes Warsaw and reaches America",
+   "captionLabel": "The Frierdiker Rebbe escapes Varsha and reaches America",
    "captionNote": "dated at the outbreak of the war (the route's stop 1); the steps follow the route's stops to the ship",
    "captionSteps": [
     {
-     "text": "The war breaks out. Days later the Frierdiker Rebbe leaves Otwock for Warsaw",
+     "text": "The war breaks out. Days later the Frierdiker Rebbe leaves Otwock for Varsha",
      "place": {
       "name": "Otwock",
       "name_he": "אטוואצק",
@@ -260885,7 +260901,7 @@
      "heb": "כ' אלול תרצ\"ט"
     },
     {
-     "text": "Erev Rosh Hashanah, German bombs set the house he is in on fire, and he escapes to another part of the city. He stays in Warsaw through the siege and the bombing",
+     "text": "Erev Rosh Hashanah, German bombs set the house he is in on fire, and he escapes to another part of the city. He stays in Varsha through the siege and the bombing",
      "place": {
       "name": "Warsaw",
       "name_he": "ווארשא",
@@ -260901,7 +260917,7 @@
      "heb": "כ\"ט אלול תרצ\"ט"
     },
     {
-     "text": "Beis Teves: after a huge rescue effort by chassidim in America, who reached the highest levels of the U.S. government, the Frierdiker Rebbe and his family are brought out of Nazi-occupied Warsaw. Three days later they reach Riga",
+     "text": "Beis Teves: after a huge rescue effort by chassidim in America, who reached the highest levels of the U.S. government, the Frierdiker Rebbe and his family are brought out of Nazi-occupied Varsha. Three days later they reach Riga",
      "place": {
       "name": "Warsaw",
       "name_he": "ווארשא",
@@ -284047,11 +284063,11 @@
    "captionSource": "https://chabadpedia.co.il/wiki/%D7%95%D7%A2%D7%99%D7%93%D7%AA_%D7%94%D7%A8%D7%91%D7%A0%D7%99%D7%9D_%D7%AA%D7%A8%22%D7%92",
    "captionQuote": "ניסו המשכילים בשיתוף פעולה עם הממשלה הרוסית להכריח את הרבנים לחתום ... איסור מוחלט על לימוד חסידות ... הצמח צדק נעצר עשרים ושתיים פעמים ... שר הפנים נסוג מכל הצעותיו; מורד במלכות חייב מיתה בגוף, לעומת זאת מורד במלכות שמים, חייב בנפש. ואיזו היא מרידה גדולה יותר?!",
    "captionPid": "per023",
-   "captionLabel": "The asifas harabbonim in Petersburg: the Tzemach Tzedek stands firm and the gezeiros are dropped",
+   "captionLabel": "The asifas harabbonim in Peterburg: the Tzemach Tzedek stands firm and the gezeiros are dropped",
    "captionNote": "the commission met from after Shavuos to Elul 5603",
    "captionSteps": [
     {
-     "text": "The government calls the Tzemach Tzedek to the asifas harabbonim in Petersburg. Pushed by the Maskilim, it wants the rabbonim to sign its \"tikkunim\": secular studies for Jewish children, and a ban on learning Chassidus",
+     "text": "The government calls the Tzemach Tzedek to the asifas harabbonim in Peterburg. Pushed by the Maskilim, it wants the rabbonim to sign its \"tikkunim\": secular studies for Jewish children, and a ban on learning Chassidus",
      "place": {
       "name": "Lyubavichi",
       "name_he": "ליובאוויטש",
@@ -285435,7 +285451,7 @@
      "heb": "י\"א תמוז תרצ\"ג"
     },
     {
-     "text": "Rosh Chodesh Elul: he settles in Warsaw. Three weeks later his family joins him from Riga",
+     "text": "Rosh Chodesh Elul: he settles in Varsha. Three weeks later his family joins him from Riga",
      "place": {
       "name": "Mariánské Lázně",
       "name_he": "מריאנבאד",
@@ -285461,7 +285477,7 @@
      "heb": "ל' מנחם אב תרצ\"ג"
     },
     {
-     "text": "Tammuz 5695: he moves to Otwock, near Warsaw, and brings Tomchei Tmimim there with him",
+     "text": "Tammuz 5695: he moves to Otwock, near Varsha, and brings Tomchei Tmimim there with him",
      "place": {
       "name": "Warsaw",
       "name_he": "ווארשא",

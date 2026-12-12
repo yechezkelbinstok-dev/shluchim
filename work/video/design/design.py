@@ -1,4 +1,5 @@
 # Still-frame designs: projects everything into pixels for one frame and writes frame JSON + a terrain image.
+import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__))); from jewish_names import jewish
 import json, sys, math, numpy as np, cv2
 from pyproj import Transformer
 from shapely.geometry import shape, box, LineString, Polygon, mapping
@@ -80,7 +81,7 @@ def frame(spec):
     for x, y, a, nm, ln in rl:
         if nm not in best or ln > best[nm][4]: best[nm] = [x, y, a, nm, ln]
     F['river_labels'] = [v[:4] for v in best.values()]
-    F['towns'] = [[*map(float, px(t[0], t[1])), t[2], t[3]] for t in spec.get('towns', [])]
+    F['towns'] = [[*map(float, px(t[0], t[1])), jewish(t[2], t[0], t[1]), t[3]] for t in spec.get('towns', [])]
     F['regions'] = [[*map(float, px(r[0], r[1])), r[2], r[3]] for r in spec.get('regions', [])]
     F['story'] = [dict(s, x=float(px(s['lon'], s['lat'])[0]), y=float(px(s['lon'], s['lat'])[1])) for s in spec.get('story', [])]
     if spec.get('route'):
