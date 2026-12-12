@@ -42,7 +42,7 @@ JOURNEY = {
   dict(a='El Arish', b='Kantara', mode='rail', lane=True, via=list(reversed(c.SINAI)), dep='1929-08-22T16:30', arr='1929-08-22T21:00'),
   dict(a='Kantara', b='Alexandria', mode='rail', via=['Cairo'], dep='1929-08-22T21:30', arr='1929-08-23T10:00'),
   dict(a='Alexandria', b='Trieste', mode='sea', via=c.FROM_ALEX, dep='1929-08-23T15:00', arr='1929-08-27T10:00'),
-  dict(a='Trieste', b='Baden-Baden', mode='rail', via=['Munich'], dep='1929-08-27T20:00', arr='1929-08-28T16:00'),
+  dict(a='Trieste', b='Baden-Baden', mode='rail', via=['Udine', 'Munich'], dep='1929-08-27T20:00', arr='1929-08-28T16:00'),
   dict(a='Baden-Baden', b='Paris', mode='rail', dep='1929-09-09T21:00', arr='1929-09-10T07:00'),
   dict(a='Paris', b='Le Havre', mode='rail', dep='1929-09-11T07:00', arr='1929-09-11T10:30'),
   dict(a='Le Havre', b=(-1.6, 49.75), mode='sea', via=[(-0.3, 49.55), (-1.0, 49.68)], dep='1929-09-11T13:00', arr='1929-09-11T18:00'),

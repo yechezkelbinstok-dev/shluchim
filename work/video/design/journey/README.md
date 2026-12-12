@@ -26,11 +26,11 @@ twenty seconds of shuttling New York - Philadelphia - Baltimore, tangled Midwest
 
 ## Eretz Yisroel, 22 Tammuz - 6 Elul 5689 (journeys/il1929.py): eretz1929.mp4, 90 s, 1080p60
 One continuous shot, no cuts or fades (the first version, three parts joined by dissolves, was rejected).
-RENDERING: eretz1929.mp4 here is still the old three-part version until the new render is in.
 - Riga - Berlin - Prague - Vienna - Udine - Trieste by train, by ship by Brindisi to Alexandria, by train by Benha to Kantara and
   across Sinai to Eretz Yisroel; there, the car trips (Tzfas, Meron, Teveria; Kever Rochel, Migdal Eder, Chevron; Tel Aviv, Yaffo,
   Petach Tikva, Bnei Brak, Rechovos, Mikveh Yisroel); back by Lod, Sinai, Cairo, Alexandria, by ship to Trieste, by train by
-  Munich to Baden-Baden, Paris, Le Havre. Stops, dates and how he travelled from veyadata route eretz (journeys/il1929common.py
+  Munich to Baden-Baden, Paris, Le Havre. Out of Trieste the line is not recorded: drawn over the rails he came by as far as
+  Villach, then by Salzburg to Munich, so the two do not cross in a knot. Stops, dates and how he travelled from veyadata route eretz (journeys/il1929common.py
   has the sources).
 - One map: the Europe canvas w1929eu, and over it, in the same projection, a sharper Eretz Yisroel map (w1929il2, colour-matched
   to it with match_detail.py) that comes in as the camera closes in (detail_zoom). North stays up.
