@@ -55,7 +55,8 @@ JOURNEY = {
  'stay': (0.28, 0.3), 'speed': 300, 'cam_speed': 450, 'passes': 8, 'ramp': 0.6, 'run_floor': 1.6, 'tail': 2.5,
  'captions': [
   dict(text='The Frierdiker Rebbe sets out from Riga for Eretz Yisroel. In Berlin the Rebbe joins him, and travels with him as far as Italy', **{'from': '1929-07-30T06:00', 'to': '1929-08-04T12:00'}),
-  dict(text='Beis Av: he arrives in Eretz Yisroel. At his first sight of Yerushalayim he tears kriah, and that same day he goes to the Kosel', **{'from': '1929-08-07T18:00', 'to': '1929-08-11T05:00'}),
+  # shown only once he has reached Yerushalayim (owner: the kriah is not before he gets there)
+  dict(text='He arrives in Eretz Yisroel. At his first sight of Yerushalayim he tears kriah, and that same day he goes to the Kosel', **{'from': '1929-08-08T11:00', 'to': '1929-08-11T05:00'}),
   dict(text='He spends the next two weeks at the kevarim of tzaddikim, from Tzfas and Meron to Chevron', **{'from': '1929-08-11T05:00', 'to': '1929-08-22T07:00'}),
   dict(text=c.LEAVE, **{'from': '1929-08-22T07:00', 'to': '1929-09-12T00:00'}),
  ],
