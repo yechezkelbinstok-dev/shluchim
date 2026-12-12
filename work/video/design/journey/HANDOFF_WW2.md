@@ -238,7 +238,8 @@ nothing should spike.
 - **Towns by date.** A town is named only from when it became a place worth naming (journey.py `TOWN_FROM`, with sources;
   the owner's example: Nevel only from the 1920s). For fr1940, Vichy (a rank-1 town on w1940 and one of his stops) mattered
   only from June-July 1940: decide with the owner whether it is on the map from the start of that clip.
-- **Screen zones.** Names also fade before the date box, the caption box and the screen edge.
+- **Screen zones.** Names fade before the date box and the caption box; at the screen edge they slide out with the map
+  (no edge fade: the owner saw names vanish before they left the frame).
 
 ## Known pitfalls
 

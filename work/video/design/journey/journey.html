@@ -177,7 +177,8 @@ const alphaAt = (L, s) => { const u = zgf(s), i = Math.floor(u), j = Math.min(ZG
 // which it is on screen, it is within its zooms (a town a little below its own, ZS) and clear of the names already placed, the
 // most important first. So no name comes or goes on screen as the camera stops, turns or zooms: it is already there when the
 // camera reaches it and slides in and out with the map. A country's name, whose version changes with the map layer, may
-// cross-fade at the layer's zoom; a town that becomes worth naming during the clip (f0) comes in at that moment.
+// cross-fade at the layer's zoom; a town that becomes worth naming during the clip (f0) comes in at that moment; and a stop
+// that cannot be there the whole time is named wherever it has room (below).
 function labelTimeline() {
   const NF = C.frames.cam.length, order = LAB.slice().sort((a, b) => a.prio - b.prio || a.rank - b.rank || b.w - a.w), MX = 300, IN = 40, FD = 24, ZS = 1.25;
   const CO = new Float32Array(NF), SI = new Float32Array(NF), OX = new Float32Array(NF), OY = new Float32Array(NF), SC = new Float32Array(NF);
@@ -190,14 +191,20 @@ function labelTimeline() {
       zok[f] = SC[f] >= zlo && SC[f] <= L.zmax;
       near[f] = (L.f0 === undefined || f >= L.f0) && (!soft || zok[f]) && x + b[2] > -MX && x + b[0] < SW + MX && y + b[3] > -MX && y + b[1] < SH + MX;
       on[f] = x + b[2] > -IN && x + b[0] < SW + IN && y + b[3] > -IN && y + b[1] < SH + IN; }
-    const v = new Uint8Array(NF), a = new Float32Array(NF);
+    const v = new Uint8Array(NF), a = new Float32Array(NF), fits = new Uint8Array(NF);
+    const room = k => { for (const [ax, ay, A] of at[k]) { const c = A.b;
+      if (xs[k] + b[0] < ax + c[2] + PAD && xs[k] + b[2] > ax + c[0] - PAD && ys[k] + b[1] < ay + c[3] + PAD && ys[k] + b[3] > ay + c[1] - PAD) return false; } return true; };
+    const take = (f, e, fin, fout) => { for (let k = f; k < e; k++) { v[k] = 1; if (on[k]) at[k].push([xs[k], ys[k], L]);
+      a[k] = Math.min(f === 0 || f === L.f0 ? 1 : ease((k - f + 1) / fin), e === NF ? 1 : ease((e - k) / fout)); } };
     for (let f = 0; f < NF;) { if (!near[f]) { f++; continue; } let e = f; while (e < NF && near[e]) e++;
       let ok = true;
-      for (let k = f; k < e && ok; k++) { if (!on[k]) continue; if (!zok[k]) { ok = false; break; }
-        for (const [ax, ay, A] of at[k]) { const c = A.b;
-          if (xs[k] + b[0] < ax + c[2] + PAD && xs[k] + b[2] > ax + c[0] - PAD && ys[k] + b[1] < ay + c[3] + PAD && ys[k] + b[3] > ay + c[1] - PAD) { ok = false; break; } } }
-      if (ok) { for (let k = f; k < e; k++) { v[k] = 1; if (on[k]) at[k].push([xs[k], ys[k], L]);
-          a[k] = Math.min(f === 0 || f === L.f0 ? 1 : ease((k - f + 1) / FD), e === NF ? 1 : ease((e - k) / FD)); } }
+      for (let k = f; k < e; k++) { fits[k] = !on[k] || (zok[k] && room(k)); if (!fits[k]) ok = false; }
+      if (ok) take(f, e, FD, FD);
+      else if (L.kind === 'place' || L.kind === 'mark') {
+        // a stop that cannot be there the whole time (round Tel Aviv, crowded until the camera closes in) is named wherever it
+        // has room for at least 1.5 s, coming in and going out over half a second
+        for (let k = f; k < e;) { if (!fits[k]) { k++; continue; } let q = k; while (q < e && fits[q]) q++;
+          if (q - k >= 90 || k === 0 || q === NF) take(k, q, 30, 30); k = q; } }
       f = e; }
     L.vt = v; L.af = a; }
 }
@@ -287,9 +294,8 @@ function draw(t) {
     capBox = [SW / 2 - wmax / 2 - 30, SH - 64 - (capLines.length - 1) * 56 - 52, SW / 2 + wmax / 2 + 30, SH]; }
   // the date: only the year until C.year_until (the summer's advance, before he sets out), then the full date, cross-faded
   const fa = YF === undefined ? 1 : ease((f - YF) / 30), dateBox = [30, 20, lerp(300, 720, fa), 180];
-  // names fade before they reach the date, the caption or the edge of the picture, rather than being cut
-  const zoneA = b => { let a = ease((gap(b, dateBox) + 4) / 40); if (capBox) a *= 1 - capA * (1 - ease((gap(b, capBox) + 4) / 40));
-    return a * ease((Math.min(b[0], b[1], SW - b[2], SH - b[3]) - 8) / 60); };
+  // names fade before they run under the date or the caption; at the edge of the picture they simply slide out with the map
+  const zoneA = b => { let a = ease((gap(b, dateBox) + 4) / 40); if (capBox) a *= 1 - capA * (1 - ease((gap(b, capBox) + 4) / 40)); return a; };
   // dots of the places he has reached, then the names, then where he is now
   const vis = [];
   for (const L of LAB) { const [x, y] = W2S(L.x, L.y); if (x < -500 || x > SW + 500 || y < -300 || y > SH + 300) continue;
@@ -297,7 +303,9 @@ function draw(t) {
     const box = [x + L.b[0], y + L.b[1], x + L.b[2], y + L.b[3]]; const za = (L.af ? L.af[f] : alphaAt(L, s)) * zoneA(box);
     vis.push({ L, x, y, ta, za }); }
   for (const { L, x, y, ta, za } of vis) { const st = ST[L.kind]; if (!st.dot) continue;
-    const a = (L.kind === 'place' || L.kind === 'mark') ? ta : ta * za; if (a < 0.01) continue;
+    // a stop's dot stays once he has been there (it marks the route); before that it comes and goes with its name
+    const reached = (L.kind === 'place' || L.kind === 'mark') && dist >= (L.kind === 'place' ? L.q.visits[0] : L.q.d) - 0.3;
+    const a = reached ? ta : ta * za; if (a < 0.01) continue;
     g.save(); g.globalAlpha = a; if (L.kind === 'place') { g.shadowColor = 'rgba(0,0,0,0.3)'; g.shadowBlur = 4; g.shadowOffsetY = 1; }
     g.fillStyle = '#fbf9f4'; g.beginPath(); g.arc(x, y, st.dot, 0, 7); g.fill(); g.shadowColor = 'transparent';
     g.fillStyle = L.kind === 'town' ? 'rgba(33,29,26,0.8)' : INK; g.beginPath(); g.arc(x, y, L.kind === 'town' ? st.dot * 0.75 : st.dot * 0.58, 0, 7); g.fill(); g.restore(); }

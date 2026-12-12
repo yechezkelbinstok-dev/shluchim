@@ -35,8 +35,8 @@ JOURNEY = {
  'holds': [('1915-07-10T00:00', 1.5), ('1915-10-24T11:00', 3.0), ('1915-10-28T12:00', 5.0)],
  'stay': (0.4, 0.45), 'speed': 300, 'cam_speed': 450, 'passes': 8, 'ramp': 0.6, 'run_floor': 1.6, 'tail': 3.5,
  'captions': [
-  dict(text='With the German army approaching, the Rebbe Rashab leaves Lubavitch with his family, the Frierdiker Rebbe among them, for Orel', **{'from': '1915-07-10T00:00', 'to': '1915-10-25T21:00'}),
-  dict(text='In Orel, the community of Rostov invites him to come live there, at its expense, and he accepts', **{'from': '1915-10-27T06:00', 'to': '1915-11-02T12:00'}),
+  dict(text='With the German army approaching, the Rebbe Rashab leaves Lubavitch with his family, the Frierdiker Rebbe among them', **{'from': '1915-07-10T00:00', 'to': '1915-10-25T21:00'}),
+  dict(text='The community of Rostov invites him to come live there, at its expense, and he accepts', **{'from': '1915-10-27T06:00', 'to': '1915-11-02T12:00'}),
   dict(text='He arrives in Rostov, and settles there', **{'from': '1915-11-03T08:00', 'to': '1915-11-04T00:00'}),
  ],
  'views': {'war': (22.35, 51.32, 32.95, 56.58), 'front': (24.0, 52.6, 33.6, 56.4), 'north': (29.8, 52.3, 37.2, 55.6), 'orel': (32.5, 51.6, 38.5, 54.4),

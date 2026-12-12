@@ -26,8 +26,10 @@ twenty seconds of shuttling New York - Philadelphia - Baltimore, tangled Midwest
 - Checked: a frame a second through the whole clip; pairj.js shows the only single-frame changes are the date text.
 
 ## Eretz Yisroel, 22 Tammuz - 6 Elul 5689 (journeys/il1929.py): eretz_yisroel1929.mp4, 101.5 s, 1080p60
-Rendered with the fixes listed in HANDOFF_WW2.md (names decided frame by frame, 5 s pause in Yerushalayim); checked at
-2 frames a second and with jumps.py. speed.py shows the head above 300 px/s twice, briefly (about 450 px/s at 8.5 s, Berlin
+Rendered again on Modal with the 1915 rules for names (a name stays for its whole time in or near the picture; stops on
+the map from the start, the crowded ones round Tel Aviv and Yerushalayim named wherever they have room; no fade at the
+frame's edge) and without Netanya (founded February 1929, not yet a town that summer); same timing and camera as before
+(5 s pause in Yerushalayim). Checked at 2 frames a second and with jumps.py. speed.py shows the head above 300 px/s twice, briefly (about 450 px/s at 8.5 s, Berlin
 to Prague, and at 92.6 s, the way home through Europe). Share copy at crf 21.
 One continuous shot, no cuts or fades (the first version, three parts joined by dissolves, was rejected).
 - Riga - Berlin - Prague - Vienna - Udine - Trieste by train, by ship by Brindisi to Alexandria, by train by Benha to Kantara and
@@ -49,11 +51,12 @@ One continuous shot, no cuts or fades (the first version, three parts joined by 
   the names already placed; stops first, then countries, marks, towns and regions. So no name comes or goes on screen when
   the camera stops, turns or zooms: it is already there when the camera reaches it and slides in and out with the map. His
   stops and the stations he passes are on the map from the start (not revealed as he reaches them). A country's name may
-  cross-fade where its map layer changes. Names also fade before the date, the caption and the edge of the picture.
+  cross-fade where its map layer changes. Names fade before they run under the date or the caption; at the edge of the
+  picture they slide out with the map (no fade there: the owner saw names vanish before they left the frame).
 - Towns are named only from the time they became places worth naming, on every map of the film (journey.py TOWN_FROM, with
   sources): Nevel only from the Tomchei Temimim branch of 5684 (so not in 1915), Netanya not in 1929 (founded February 1929
   by about forty settlers). One that comes to matter during a clip comes in at that moment, slowly.
-  probeq.js / probeb.js / probet.js / probej.js say when a name shows and why.
+  probel.js lists when each name shows; probeout.js lists names that fade while fully inside the picture (for 1915: none).
 - One steady pace ON SCREEN ('speed': 300 px/s), easing only where he stops: the clock is worked out from how long each trip is
   on screen at the zoom of the moment, so a trip never races off after a stay and crawls at the end (the first renders did:
   up to 1,200 px/s leaving Yerushalayim). The camera's moves between set views each take as long as they need to stay under
@@ -102,8 +105,8 @@ One continuous shot, same engine and rules as the Eretz Yisroel clip.
   pale.py): German- and Austrian-occupied land hatched (not named: the hatching shows it). During the advance the camera
   holds a wide view (the war view), low enough that Varsha, Brisk and Pinsk stay above the caption; small towns (rank 3)
   are not named at that zoom, and since no name comes in on screen, the ones round Lubavitch stay unnamed when it closes in.
-- Captions: the three approved steps (leaving with the German army approaching, up from the start; Rostov's invitation in
-  Orel; arriving and settling in Rostov), no dates.
+- Captions: the three approved steps (leaving with the German army approaching, up from the start; Rostov's invitation,
+  once he is in Orel; arriving and settling in Rostov), no dates. Orel is not named in them (the owner: it is on the map).
 - Railways: Natural Earth (today's lines; these ones date from the 1860s).
 
 ## WW2 (in progress): the rescue from Varsha 1939-40 (pl1939) and the Rebbe and Rebbetzin out of France 1940-41 (fr1940)
