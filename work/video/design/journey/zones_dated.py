@@ -89,7 +89,9 @@ def add(mask, times, v):
     et[j, idx] = tt; es[j, idx] = v
 def sweep(area, start, t_a, t_b):
     """times from t_a where area meets start to t_b at its far side, at an even pace"""
-    dA = nd.distance_transform_edt(~start); dB = nd.distance_transform_edt(area)
+    # (the far side: the edge of area away from start. Measured to any edge, the ground along start was as near its far side as
+    # its near one, so it all came out at the halfway time and turned in one frame: Eupen-Malmedy, the owner, Dec 13)
+    dA = nd.distance_transform_edt(~start); dB = nd.distance_transform_edt(area | start)
     return t_a + (t_b - t_a) * dA / np.maximum(dA + dB, 1e-3)
 def relabel(region, a, b):                                  # state a becomes b in region, at every step
     r = region.reshape(-1); s0[r & (s0 == a)] = b
