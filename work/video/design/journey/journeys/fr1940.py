@@ -13,6 +13,17 @@ import datetime as _dt
 def _even(a, b, sec, n):   # a span cut into n equal pieces (from, to, seconds)
     A, B = _dt.datetime.fromisoformat(a), _dt.datetime.fromisoformat(b); c = [A + (B - A) * k / n for k in range(n + 1)]
     return [(c[k].isoformat(timespec='minutes'), c[k + 1].isoformat(timespec='minutes'), sec / n) for k in range(n)]
+def _paced(a, b, path='out/zones1940_pace.json'):
+    """the war at the pace zones1940.py works out (each half day the time its front needs to slide at about 2 px a frame, the
+    quiet days at the base pace): pieces of half a day (from, to, seconds). Without the file, one even pace"""
+    import json, os
+    if not os.path.exists(path): return _even(a, b, 18.05, 20)
+    P_ = json.load(open(path)); d0 = _dt.datetime.fromisoformat(P_['day0']); sp = P_['sec_per_day']; st = P_['step']
+    A, B = _dt.datetime.fromisoformat(a), _dt.datetime.fromisoformat(b); out = []; t = A
+    while t < B:
+        k = int((t - d0).total_seconds() / 86400 / st); u = min(B, d0 + _dt.timedelta(days=(k + 1) * st))
+        out.append((t.isoformat(timespec='minutes'), u.isoformat(timespec='minutes'), sp[min(k, len(sp) - 1)] * (u - t).total_seconds() / 86400)); t = u
+    return out
 JOURNEY = {
  'canvas': 'w1940', 'north_up': False, 'sharp': 1.25, 'simplify': 0.15, 'smooth': 2,
  # (m1930us as in pl1939, for the arrival in New York)
@@ -70,8 +81,8 @@ JOURNEY = {
  'through': ['Toulouse'],
  'start': '1940-05-09T18:00',
  'legs': [
-  dict(a='Paris', b='Vichy', mode='rail', dep='1940-06-11T07:00', arr='1940-06-11T18:00', ride=1.0),   # (1 s on screen at an even pace, the clock slowed to about a
-       # sixth for it, never stopped: at the clock's full pace the ride was gone in a fifth of a second, and stopped for it, the
+  dict(a='Paris', b='Vichy', mode='rail', dep='1940-06-11T07:00', arr='1940-06-11T18:00', ride=2.0),   # (2 s on screen at an even pace (1 s was too quick: the owner, Dec 13), the clock
+       # slowed for it, never stopped: at the clock's full pace the ride was gone in a fifth of a second, and stopped for it, the
        # Germans seemed to pause as he left: the owner, Dec 13. The ride is one day: they reached Vichy erev Shavuos toward evening)
   dict(a='Vichy', b='Nice', mode='rail', via=['Lyon', 'Marseille'], dep='1940-08-28T08:00', arr='1940-08-29T10:00'),
   dict(a='Nice', b='Marseille', mode='rail', dep='1941-05-12T09:00', arr='1941-05-12T15:00'),
@@ -84,7 +95,7 @@ JOURNEY = {
  'holds': [('1940-05-09T18:00', 1.5), ('1941-04-17T00:00', 2.0), ('1941-06-23T10:00', 1.0)],
  # the invasion of France at a set pace, seven weeks in about fourteen seconds, in pieces of a few days (as in pl1939), and on
  # at the same pace to 1 July, so the armistice, the Germans moving down the Atlantic coast and Vichy France are seen
- 'spans': _even('1940-05-09T18:00', '1940-07-08T12:00', 18.05, 20),   # (on to 8 July at the same pace: the Germans pulled back to the
+ 'spans': _paced('1940-05-09T18:00', '1940-07-09T12:00'),   # (the pace from zones1940.py, so the fronts slide evenly: the owner, Dec 13, "I hate jumps"; on to 9 July)   # (on to 8 July at the same pace: the Germans pulled back to the
  # demarcation line from the ground south of it they had taken, Lyon last, in the night of 6-7 July; half a day more, so the last of
  # it is done before the clock speeds up)
  'clock_smooth': 0.6,   # (journey.py: the clock's speed changes smoothly, never overshooting)

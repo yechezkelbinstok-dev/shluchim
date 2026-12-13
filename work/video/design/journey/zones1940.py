@@ -353,21 +353,38 @@ def reach(T, area, src):
                 tj = tl[j]; nr = r if r > tj else tj
                 if nr < R_[j]: R_[j] = nr; push(heap, (nr, j))
     return np.array(R_, np.float32).reshape(Hh + 2, Wp)[1:-1, 1:-1]
-# ---- a speed limit: no part of a front moves faster than VMAX km a day (at the clip's 0.055 day a frame and about 0.83 screen px
-# a km, 130 km a day is 6 px a frame: a steady slide). Where the times are flat (a whole patch with one time: the reach above
-# gives every place cut off behind a later place that same later time, and the withdrawal's averaging leaves wide stretches
-# nearly level) the patch flipped in one frame, a jump (the owner, Dec 13: "I hate jumps"). As in zones1915.py: pushed later
-# (each place no sooner than its earliest neighbour plus the time to cross at VMAX) and pulled earlier (the same backwards in
-# time, from the ground that never changes), the two averaged so a fast stretch is spread evenly round its traced date, then
-# pushed once more so the limit holds. Exact (cell by cell in order of time), not stepped
-VMAX = 130.0
-def push(T0, area, src):
+# ---- the pace, and a speed limit. On the picture a front must slide, a pixel or two a frame, never sweep or jump (the owner,
+# Dec 13: "I hate jumps"; with one pace for the whole war the fast days, the Netherlands and Belgium on 10-12 May, the dash
+# to the coast, Brittany and the Rhone in mid June and the end of the pull-back, swept 5 to 7 px a frame). So the clip's clock
+# gives each half day the time its front needs: the fast end of the front's speed that half day (90th percentile, from the
+# times smoothed over a few km) at P px a frame, never less than the base pace; the quiet days keep the base pace. The
+# pace is written out (out/zones1940_pace.json) and journeys/fr1940.py builds its clock from it. Then what is still faster
+# than that on the picture (a patch with one time: the reach above gives every place cut off behind a later place that
+# same later time) is held to it: each place no sooner than its earliest neighbour plus the time to cross at the speed
+# allowed then (forward only: pulled back from the free south too, the pockets, Dunkirk and the Vosges, went a week early)
+PXCELL = 2.727 * 0.125 / R                                  # screen px a grid cell in fr1940's view of France (camera 2.727, layer 0.125)
+P, PLIM, BASE, SMAX = 2.0, 2.6, 0.302, 1.0                 # px a frame aimed at, held to; seconds a day at the base pace, at most
+# (at most a second a day: the run down the Atlantic coast to Hendaye, 26-27 June, would otherwise crawl at 3 s a day; it is
+# spread by the speed limit instead, the coast towns some hours later)
+NB = 140; SPD = np.full(NB, BASE)                           # seconds a day for each half day from day 0
+def front_pace(T, area):
+    w = nd.gaussian_filter(area.astype(np.float32), 4); Ts = nd.gaussian_filter(np.where(area, T, 0).astype(np.float32), 4) / np.maximum(w, 1e-6)
+    gy, gx = np.gradient(Ts); v = 1 / np.maximum(np.hypot(gx, gy), 1e-4); sp = np.full(NB, BASE)
+    for b_ in range(NB):
+        m = area & (T >= b_ / 2) & (T < b_ / 2 + 0.5) & (w > 0.9)
+        if m.sum() > 200: sp[b_] = max(BASE, float(np.percentile(v[m], 90)) * PXCELL / (P * 60))
+    return sp
+def smooth_pace(sp):
+    sp = nd.maximum_filter1d(np.minimum(sp, SMAX), 3); return np.clip(nd.gaussian_filter1d(sp, 1.0), BASE, SMAX)
+def push(T0, area, src, rev=None):
+    """each place no sooner than its earliest neighbour plus the time to cross it at the speed allowed then (SPD); rev: the
+    times are counted back from rev (the pull)"""
     import heapq
     Hh, Ww = T0.shape; Wp = Ww + 2
     A_ = np.zeros((Hh + 2, Wp), bool); A_[1:-1, 1:-1] = area; S_ = np.zeros_like(A_); S_[1:-1, 1:-1] = src & ~area
     Tp = np.full((Hh + 2, Wp), BIG, np.float64); Tp[1:-1, 1:-1] = np.where(area, T0, BIG)
     aflat = bytearray(A_.ravel().astype(np.uint8).tobytes()); tl = Tp.ravel().tolist(); D_ = [float(BIG)] * len(tl); done = bytearray(len(tl))
-    c1, c2 = kmr / VMAX, kmr * 1.41421 / VMAX
+    cs = (PLIM * 60 * SPD / PXCELL).tolist()                # cells a day allowed in each half day
     heap = [(0.0, i) for i in np.flatnonzero(S_.ravel()).tolist()]
     for _, i in heap: D_[i] = 0.0
     # a piece of ground the sources do not touch over land (an island: Zeeland, Re, Oleron) spreads from its own first place
@@ -375,29 +392,31 @@ def push(T0, area, src):
     tch[np.unique(lab_[cv2.dilate(S_.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool) & A_])] = True
     for c_ in np.nonzero(~tch[1:])[0] + 1:
         cells = np.flatnonzero((lab_ == c_).ravel()); i = int(cells[np.argmin(Tp.ravel()[cells])]); D_[i] = tl[i]; heap.append((tl[i], i))
-    heapq.heapify(heap); offs = ((-Wp - 1, c2), (-Wp, c1), (-Wp + 1, c2), (-1, c1), (1, c1), (Wp - 1, c2), (Wp, c1), (Wp + 1, c2)); pop, pu = heapq.heappop, heapq.heappush
+    heapq.heapify(heap); offs = ((-Wp - 1, 1.41421), (-Wp, 1.0), (-Wp + 1, 1.41421), (-1, 1.0), (1, 1.0), (Wp - 1, 1.41421), (Wp, 1.0), (Wp + 1, 1.41421)); pop, pu = heapq.heappop, heapq.heappush
+    nb_ = len(cs) - 1
     while heap:
         r, i = pop(heap)
         if done[i]: continue
         done[i] = 1
+        rd = r if rev is None else rev - r; v_ = cs[min(nb_, max(0, int(rd * 2)))]
         for o, c in offs:
             j = i + o
             if aflat[j] and not done[j]:
-                tj = tl[j]; nr = r + c
+                tj = tl[j]; nr = r + c / v_
                 if tj > nr: nr = tj
                 if nr < D_[j]: D_[j] = nr; pu(heap, (nr, j))
     D = np.array(D_, np.float32).reshape(Hh + 2, Wp)[1:-1, 1:-1]; got = area & (D < BIG)
-    # (every piece is reached now: islands from their own first place)
     return np.where(got, D, T0).astype(np.float32), got
 def limit(T0, area, src_fwd, src_back, end):
     D1, r1 = push(np.where(area, T0, 0).astype(np.float32), area, src_fwd)
-    D2, r2 = push(np.where(area, end - T0, 0).astype(np.float32), area, src_back); D2 = end - D2
+    D2, r2 = push(np.where(area, end - T0, 0).astype(np.float32), area, src_back, rev=end); D2 = end - D2
     TL = np.where(r1 & r2, (D1 + D2) / 2, np.where(r1, D1, np.where(r2, D2, T0))).astype(np.float32)
     TL, _ = push(np.where(area, TL, 0).astype(np.float32), area, src_fwd)
     return np.where(area, TL, T0).astype(np.float32)
-def flat_km2(T, area):                                      # ground whose front moves faster than VMAX (a check)
-    gy, gx = np.gradient(np.where(area, T, np.nan)); v = kmr / np.maximum(np.hypot(gx, gy), 1e-9)
-    return round(float((area & (v > VMAX * 1.5)).sum()) * kmr * kmr)
+def flat_km2(T, area):                                      # ground whose front is faster on the picture than PLIM px a frame (a check)
+    gy, gx = np.gradient(np.where(area, T, np.nan)); v = 1 / np.maximum(np.hypot(gx, gy), 1e-9)
+    lim = (PLIM * 60 * SPD / PXCELL)[np.clip((np.nan_to_num(T) * 2).astype(int), 0, NB - 1)]
+    return round(float((area & (v > lim * 1.5)).sum()) * kmr * kmr)
 t_ = time.time(); TR = reach(TH, DOM, GH); print('reach', round(time.time() - t_), 's', flush=True)
 for it in range(10):                                        # islands, one ring out at a time
     left = DOM & (TR >= BIG)
@@ -432,8 +451,8 @@ for t in np.arange(3.2, float(TR[DOM].max()), 0.05):
         Tf[sl][m_] = np.minimum(Tf[sl][m_], t + d_[m_] / 60); npk += 1
 TR = np.where(DOM, np.minimum(TR, Tf), TR).astype(np.float32)
 print('small pockets closed:', npk, 'in', round(time.time() - t_), 's')
-t_ = time.time(); fb = flat_km2(TR, DOM & (TR < BIG))
-TR, _ = push(TR, DOM & (TR < BIG), GH)   # (forward only: pulled back from the free south, the pockets (Dunkirk, the Vosges) went a week early)
+t_ = time.time(); SPD = smooth_pace(front_pace(TR, DOM & (TR < BIG))); fb = flat_km2(TR, DOM & (TR < BIG))
+TR, _ = push(TR, DOM & (TR < BIG), GH)
 print('speed limit on the advance:', fb, 'km2 too fast before,', flat_km2(TR, DOM), 'after, in', round(time.time() - t_), 's', flush=True)
 def at(T, lo, la):
     x, y = np.round(px(lo, la)).astype(int); w = T[y - 1:y + 2, x - 1:x + 2][DOM[y - 1:y + 2, x - 1:x + 2]]; return float(np.median(w)) if w.size else float('nan')
@@ -486,7 +505,11 @@ for nm, lo, la, d, src in WITHDRAW:
 t_ = time.time(); TW = solve(BEY, KW).astype(np.float32); TW = np.maximum(TW, TR + 0.5)
 TW = np.where(BEY, reach(np.where(BEY, TW, 0).astype(np.float32), BEY, FREEZ & ~BEY), 0).astype(np.float32)
 lw = BEY & (TW >= BIG); TW[lw] = d1('1940-07-07T06:00')
+SPD = smooth_pace(np.maximum(SPD, front_pace(TW, BEY)))      # (and the pull-back's own pace)
 fb = flat_km2(TW, BEY); TW = limit(TW, BEY, FREEZ & ~BEY, OCC, float(TW[BEY].max()) + 1); TW = np.maximum(TW, TR + 0.5)
+json.dump({'day0': t0.date().isoformat(), 'step': 0.5, 'sec_per_day': [round(float(x), 4) for x in SPD],
+           'about': 'seconds of the clip for each day of the war, by half days from day0 (zones1940.py: the front at most 2 px a frame)'}, open('out/zones1940_pace.json', 'w'))
+print('pace: base', BASE, 's a day; war days 2.75-63.5 take', round(float(SPD[5:127].sum() * 0.5), 1), 's; slowest', round(float(SPD.max()), 2), 's a day')
 print('speed limit on the withdrawal:', fb, 'km2 too fast before,', flat_km2(TW, BEY), 'after')
 print('withdrawal: from', round(float(TW[BEY].min()), 2), 'to', round(float(TW[BEY].max()), 2), 'in', round(time.time() - t_), 's;', int(lw.sum()), 'cells not reached')
 for nm, lo, la, d, src in WITHDRAW: print(f'   {nm}: {at(TW, lo, la) - day(d):+.2f}' if BEY[tuple(np.round(px(lo, la)).astype(int)[::-1])] else '', end='')
