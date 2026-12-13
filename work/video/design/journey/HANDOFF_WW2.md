@@ -236,7 +236,8 @@ the Koenigsberg area":**
   Approved by the owner (Dec 13): "The Nazis invade Poland, and the war begins. Days later the Frierdiker Rebbe moves from
   Otvotsk to nearby Warsaw".
 - Owner, Dec 13: "Warsaw", never "Varsha" ("a city name that everyone knows as Warsaw… you apply it too hard"). A city the
-  world knows keeps its usual English name; the chassidishe spelling is for small towns (Otvotsk). Change Varsha to Warsaw in
+  world knows keeps its usual English name. The owner's test: the name chassidim use today when they speak of it in English
+  (they say Warsaw, but Otvotsk). Change Varsha to Warsaw in
   every caption and label: journeys/pl1939.py, the map labels (out/w1939.json, w1939pl, w1939eu, m1929eu and the matching
   frames_*.json), zones1915.py, README. Do not switch any other name on this rule without the owner: send the list.
 - Owner, Dec 13: on the WW2 maps the country label is "Nazi Germany", not "Germany" (pl1939 and fr1940; the 1929/1930 clips
