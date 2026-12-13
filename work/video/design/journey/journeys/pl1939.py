@@ -34,7 +34,7 @@ JOURNEY = {
            # Bohemia and Moravia, held by Germany since 15 Mar 1939: the occupier's colour and hatching, like occupied Poland
            # (the owner, Dec 13: Czechia must show clearly under Nazi control)
            'whole': {'Protectorate of Bohemia and Moravia': '1939-03-15'}},
- 'tint': {'Germany': '#c9d7ec', 'Nazi Germany': '#c9d7ec', 'Danzig': '#c9d7ec', 'Protectorate of Bohemia and Moravia': '#c9d7ec',
+ 'tint': {'Germany': '#aac0e2', 'Nazi Germany': '#aac0e2', 'occupied:Germany': '#c9d7ec', 'Danzig': '#aac0e2', 'Protectorate of Bohemia and Moravia': '#c9d7ec',
           'Poland': '#f1d0c2', 'General Government': '#f1d0c2', 'Lithuania': '#e8dcc0', 'Latvia': '#d8e2c8', 'Estonia': '#e2d4ea', 'Finland': '#d3e0ef',
           'Soviet Union': '#b9d2ac', 'Union of Soviet Socialist Republics': '#b9d2ac', 'Sweden': '#e6dcef', 'Norway': '#efe0b4',
           'Kingdom of Norway': '#efe0b4', 'Denmark': '#f0d6c0', 'Slovakia': '#e2d4ea', 'Hungary': '#e6d8c4', 'Kingdom of Hungary': '#e6d8c4',
