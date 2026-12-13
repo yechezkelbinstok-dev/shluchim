@@ -7,9 +7,10 @@
 # the days the fronts stood still (the Somme and the Aisne, the Maginot Line), and the days the Germans crossed the border.
 # Between them it is filled in smoothly over the land (each place takes the average of the places round it), so the front moves
 # steadily, never in steps, and never crosses the sea; then no ground turns German before German ground reaches it over land.
-# Only the zone the Germans held after the armistice is drawn (north and west of the demarcation line,
-# data/history-demarcation-1940.geojson): the ground they reached south of it in the last days and left in early July (Lyon,
-# Vichy, Clermont-Ferrand) is not. From 26 June the rest of France takes the Vichy colour.
+# The zone the Germans held after the armistice (north and west of the demarcation line, data/history-demarcation-1940.geojson)
+# and, from 19 June, the ground they took south of it (Vichy, Lyon, Clermont-Ferrand, Saint-Etienne) and gave up again between
+# 26 June and 7 July. From 26 June the rest of France takes the Vichy colour; the Atlantic coast south of the Gironde turns
+# German as they arrive (26-27 June).
 # Output: out/zones1940.bin (0 France, 1 Germany, 2 Vichy France), out/zones1940_T.npy (the day each pixel turns German) and a
 # check sheet, out/zones1940_check.jpg.
 import json, sys, datetime, numpy as np, cv2, scipy.ndimage as nd
@@ -176,14 +177,49 @@ TOWNS = [
  ('Saint-Nazaire', -2.21, 47.27, '1940-06-21T12:00', '-'), ('Cholet', -0.88, 47.06, '1940-06-21T12:00', '-'), ('Poitiers', 0.34, 46.58, '1940-06-22T12:00', '-'),
  ('Niort', -0.46, 46.32, '1940-06-22T18:00', '-'), ('La Roche-sur-Yon', -1.43, 46.67, '1940-06-22T12:00', '-'), ('La Rochelle', -1.15, 46.16, '1940-06-23T12:00', '-'),
  ('Rochefort', -0.96, 45.94, '1940-06-23T18:00', '-'), ('Angouleme', 0.16, 45.65, '1940-06-24T12:00', 'W'), ('Cognac', -0.33, 45.70, '1940-06-24T12:00', '-'),
- ('Royan', -1.03, 45.62, '1940-06-24T12:00', '-'), ('Chalon-sur-Saone', 4.85, 46.78, '1940-06-18T12:00', '-'), ('Moulins', 3.33, 46.57, '1940-06-18T18:00', '-'),
- ('Nevers', 3.16, 46.99, '1940-06-17T18:00', '-'), ('Bourges', 2.40, 47.08, '1940-06-19T12:00', '-'), ('Chatellerault', 0.55, 46.82, '1940-06-21T18:00', '-'),
+ ('Royan', -1.03, 45.62, '1940-06-24T12:00', '-'), ('Chalon-sur-Saone', 4.85, 46.78, '1940-06-18T12:00', '-'), ('Moulins', 3.33, 46.57, '1940-06-18T18:00', 'M'),
+ ('Nevers', 3.16, 46.99, '1940-06-17T18:00', '-'), ('Bourges', 2.40, 47.08, '1940-06-19T12:00', 'B'), ('Chatellerault', 0.55, 46.82, '1940-06-21T18:00', '-'),
  # after the armistice, on into the rest of the occupied zone: the first Germans in Bordeaux 27 June (Liberation's chronicle of
  # the occupation of Bordeaux runs 'from 27 June 1940'; the occupation in full from 1 July); the Basque coast 27 June (W)
  ('Blaye', -0.66, 45.13, '1940-06-26T06:00', '-'), ('Libourne', -0.24, 44.92, '1940-06-26T12:00', '-'), ('Bordeaux', -0.58, 44.84, '1940-06-27T06:00', 'L'),
  ('Arcachon', -1.17, 44.66, '1940-06-27T18:00', '-'), ('Mont-de-Marsan', -0.50, 43.89, '1940-06-27T12:00', '-'), ('Dax', -1.05, 43.71, '1940-06-27T16:00', '-'),
  ('Bayonne', -1.47, 43.49, '1940-06-27T20:00', '-'), ('Hendaye', -1.78, 43.36, '1940-06-27T23:00', 'W'),
+ # past the later demarcation line, before the cease-fire (00:35 on 25 June), the ground they gave up again (BEY below). (src: B =
+ # "Battle for France", day by day, ron84z.neocities.org/40/06/bff40-48: Vichy and Roanne taken 19 June, Lyon outflanked; Montlucon,
+ # Riom and Thiers entered 20 June; Issoudun and Chateauroux behind them by the morning of 23 June, the Creuse not crossed;
+ # Saint-Etienne taken the morning of 24 June, the outskirts of Tournon and Andance reached, Aix-les-Bains taken, Les Echelles
+ # given up at 20:20 on 24 June, the Isere not crossed at Voreppe. P = Presses universitaires de Grenoble (pug.fr/extract/4184)
+ # and Lyon Capitale: the Germans in Lyon 19 June. C = the Musee de la Resistance, Clermont-Ferrand: the Germans there 21 June)
+ ('Vichy', 3.426, 46.128, '1940-06-19T18:00', 'B'), ('Roanne', 4.07, 46.04, '1940-06-19T18:00', 'B'), ('Lyon', 4.835, 45.764, '1940-06-19T20:00', 'P'),
+ ('Macon', 4.83, 46.31, '1940-06-19T12:00', '-'), ('Villefranche', 4.72, 45.99, '1940-06-19T16:00', '-'), ('Bourg-en-Bresse', 5.23, 46.21, '1940-06-19T18:00', '-'),
+ ('Gannat', 3.20, 46.10, '1940-06-20T06:00', '-'), ('Montlucon', 2.60, 46.34, '1940-06-20T12:00', 'B'), ('Riom', 3.11, 45.89, '1940-06-20T14:00', 'B'),
+ ('Thiers', 3.55, 45.86, '1940-06-20T16:00', 'B'), ('Clermont-Ferrand', 3.08, 45.78, '1940-06-21T09:00', 'C'), ('Amberieu', 5.36, 45.96, '1940-06-21T06:00', '-'),
+ ('Vienne', 4.87, 45.53, '1940-06-21T12:00', '-'), ('Issoudun', 1.99, 46.95, '1940-06-21T18:00', 'B'), ('Chateauroux', 1.69, 46.81, '1940-06-22T12:00', 'B'),
+ ('Bellegarde', 5.83, 46.11, '1940-06-22T12:00', '-'), ('Voiron', 5.59, 45.36, '1940-06-23T12:00', '-'), ('Argenton', 1.52, 46.60, '1940-06-23T18:00', '-'),
+ ('Saint-Etienne', 4.39, 45.44, '1940-06-24T08:00', 'B'), ('Annonay', 4.67, 45.24, '1940-06-24T12:00', '-'), ('Andance', 4.80, 45.24, '1940-06-24T10:00', 'B'),
+ ('Tournon', 4.83, 45.09, '1940-06-24T16:00', 'B'), ('Aix-les-Bains', 5.91, 45.69, '1940-06-24T12:00', 'B'), ('Les Echelles', 5.75, 45.44, '1940-06-24T20:00', 'B'),
 ]
+# the furthest the Germans got past the demarcation line at the cease-fire (B; between the towns above, '-'): west to east, from
+# the occupied zone by Chatellerault along the Creuse, south of Montlucon, Clermont-Ferrand, Thiers and Saint-Etienne, to the
+# Rhone at Tournon, the Isere above Voreppe, Les Echelles, Aix-les-Bains, and north to the Swiss border west of Geneva
+FURTH = [(0.4, 46.9), (0.81, 46.79), (1.06, 46.63), (1.52, 46.56), (1.85, 46.35), (2.25, 46.2), (2.6, 46.24), (2.85, 46.0), (2.95, 45.72),
+         (3.15, 45.68), (3.5, 45.75), (3.68, 45.79), (3.9, 45.6), (4.3, 45.37), (4.55, 45.19), (4.79, 45.19), (4.86, 45.07), (5.0, 45.12),
+         (5.3, 45.25), (5.63, 45.29), (5.75, 45.42), (5.85, 45.6), (5.94, 45.65), (5.97, 45.85), (5.9, 46.05), (5.96, 46.13)]
+# they gave it up again from 26 June (B: "Other units withdraw to the demarcation line, evacuating Chateauroux, Montlucon, Clermont-
+# Ferrand, Thiers, Vichy, Saint-Etienne, Roanne, Annonay, Vienne, Lyons ... and Macon"), the Auvergne first: the French
+# government came to Clermont-Ferrand on 29 June and to Vichy on 1 July (M = Moulins, "Moulins sous l'Occupation", 2021, and the
+# Puy-de-Dome council), so the Germans had left by then ('-' 28 June); Lyon last, in the night of 6-7 July (P). Between, '-'
+WITHDRAW = [('Chateauroux', 1.69, 46.81, '1940-06-27T12:00', '-'), ('Montlucon', 2.60, 46.34, '1940-06-27T18:00', '-'), ('Clermont-Ferrand', 3.08, 45.78, '1940-06-27T12:00', '-'),
+            ('Vichy', 3.426, 46.128, '1940-06-28T06:00', '-'), ('Thiers', 3.55, 45.86, '1940-06-28T00:00', '-'), ('Roanne', 4.07, 46.04, '1940-07-02T12:00', '-'),
+            ('Saint-Etienne', 4.39, 45.44, '1940-07-03T12:00', '-'), ('Vienne', 4.87, 45.53, '1940-07-05T12:00', '-'), ('Aix-les-Bains', 5.91, 45.69, '1940-07-05T00:00', '-'),
+            ('Lyon', 4.835, 45.764, '1940-07-07T00:00', 'P'), ('Villefranche', 4.72, 45.99, '1940-07-07T03:00', '-'), ('Bourg-en-Bresse', 5.23, 46.21, '1940-07-07T03:00', '-'),
+            ('Macon', 4.83, 46.31, '1940-07-07T06:00', '-')]
+# and the ground south of the line that the Germans had taken by the cease-fire and gave up again in the following days (FURTH,
+# WITHDRAW below): German from the day they got there, French (the Vichy colour) from the day they left. (Before, the advance
+# stopped dead at the line, as if the Germans were colouring in a shape drawn in advance: the owner, Dec 13)
+FREEZ = FRA & ~OCC
+BEY = raster(polys_of(Polygon(FURTH + [(6.1, 46.25), (6.1, 49.5), (-1.0, 49.5), (-1.0, 46.9)]).buffer(0))) & FREEZ   # (closed through Geneva: not the Chablais)
+print('past the line at the cease-fire', round(BEY.sum() * kmr * kmr), 'km2')
 # the fronts that stood still. The Somme, the Crozat canal, the Ailette and the Aisne (the Weygand line), from the sea to the
 # Maginot Line: the Germans on its north bank from 18-20 May (from the east), over it from 5 June on the Somme, 7-8 June by
 # Soissons, 9-10 June by Rethel (D, W), and the Maginot Line from Montmédy east, given up 13-16 June ('-' all along: the days at
@@ -218,7 +254,7 @@ def lonlat(X, Y): return TI.transform((np.asarray(X, float) / R - S['W'] / 2) / 
 # at the known ones, so the front only moves on from German ground). The coast is no barrier and no source.
 F = 2; h2, w2 = H // F, W // F
 def down(m): return m[:h2 * F, :w2 * F].reshape(h2, F, w2, F).mean((1, 3))
-DOM = OCC
+DOM = OCC | BEY
 L2 = down(DOM) > 0; GER2 = down(GH) > 0; L2 &= ~(GER2 & (down(DOM) < 0.5)); FRA2 = L2 & (down(FRA & DOM) >= down(LOW & DOM)); LOW2 = L2 & ~FRA2
 Y2, X2 = np.nonzero(L2); LO2, LA2 = lonlat(X2 * F + 0.5, Y2 * F + 0.5)
 KV = np.full((h2, w2), np.nan, np.float32); KP = np.zeros((h2, w2), np.int8)          # the known times, and which kind (priority)
@@ -293,16 +329,30 @@ TH = np.where(FRA, up(L2 & FRA2), up(L2 & LOW2)).astype(np.float32)
 # best way to it over land from Germany (found by labelling, in steps of 0.05 day). Islands are reached from the nearest coast,
 # six hours after it
 BIG = np.float32(1e4)
-def reach(T, area, src, step=0.05):
-    Mk = np.where(area, T, BIG).astype(np.float32); Mk[src] = -1
-    R_ = np.full((H, W), BIG, np.float32); done = ~area
-    ts = np.arange(float(np.min(T[area])) - step, float(np.max(T[area])) + 2 * step, step)
-    ts = np.union1d(ts, np.arange(34.5, 37.0, 0.01))                   # (10-12 June, where the film's clock slows: a step of 72 minutes would show)
-    for t in ts:
-        lab_, _ = nd.label(Mk <= t, structure=np.ones((3, 3)))
-        ok = np.zeros(lab_.max() + 1, bool); ok[np.unique(lab_[src])] = True; ok[0] = False
-        new = ok[lab_] & ~done; R_[new] = np.maximum(T[new], t); done |= new   # (at most a step late, never early: never ahead of the way to it)
-    return R_
+def reach(T, area, src):
+    """each place's time raised to the latest time on the best way to it over land from src: the way whose latest time is
+    earliest (worked out exactly, cell by cell, in order of time). (It was done by labelling at steps of 0.05 day, which set
+    the times on that step: with the clip's 0.055 day a frame, the front then moved twice as far every tenth frame, a stutter
+    the owner saw: Dec 13)"""
+    import heapq
+    Hh, Ww = T.shape; Wp = Ww + 2
+    A_ = np.zeros((Hh + 2, Wp), bool); A_[1:-1, 1:-1] = area; S_ = np.zeros_like(A_); S_[1:-1, 1:-1] = src
+    Tp = np.full((Hh + 2, Wp), BIG, np.float64); Tp[1:-1, 1:-1] = np.where(area, T, BIG)
+    seed = np.flatnonzero((cv2.dilate(S_.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool) & A_).ravel())
+    aflat = bytearray(A_.ravel().astype(np.uint8).tobytes()); tl = Tp.ravel().tolist(); R_ = [float(BIG)] * len(tl); done = bytearray(len(tl))
+    heap = [(tl[i], i) for i in seed.tolist()]
+    for r, i in heap: R_[i] = r
+    heapq.heapify(heap); offs = (-Wp - 1, -Wp, -Wp + 1, -1, 1, Wp - 1, Wp, Wp + 1); pop, push = heapq.heappop, heapq.heappush
+    while heap:
+        r, i = pop(heap)
+        if done[i]: continue
+        done[i] = 1
+        for o in offs:
+            j = i + o
+            if aflat[j] and not done[j]:
+                tj = tl[j]; nr = r if r > tj else tj
+                if nr < R_[j]: R_[j] = nr; push(heap, (nr, j))
+    return np.array(R_, np.float32).reshape(Hh + 2, Wp)[1:-1, 1:-1]
 t_ = time.time(); TR = reach(TH, DOM, GH); print('reach', round(time.time() - t_), 's', flush=True)
 for it in range(10):                                        # islands, one ring out at a time
     left = DOM & (TR >= BIG)
@@ -360,8 +410,42 @@ ev_t = np.zeros((3, N), np.uint16); ev_s = np.full((3, N), 255, np.uint8)
 def put(mask, T, v):
     idx_ = np.flatnonzero(mask.reshape(-1)); k_ = (ev_s[:, idx_] != 255).sum(0); tt = np.maximum(1, np.round(T.reshape(-1)[idx_] * 100)).astype(np.uint16)
     ev_t[k_, idx_] = tt; ev_s[k_, idx_] = v
-put(DOM, TR, 1); put(POL & ~DOM, np.full((H, W), VICHY, np.float32), 2)
-LAST = int(np.ceil(max(float(TR[DOM].max()), VICHY))) + 1
+# ---- the ground past the line, given up again (WITHDRAW): each place's day worked out as for the advance (the average of the
+# places round it), between the far edge (the Germans left it first: 26 June in the west, 1-2 July in the Rhone valley, '-')
+# and the line (last: 28 June in the west, 7 July by Lyon and Macon, '-'), with the towns fixed; then no ground goes back to
+# the French before French ground reaches it (so no French island opens inside the German area)
+def solve(dom, KV_):
+    U_ = dom & np.isnan(KV_); idx = -np.ones((H, W), np.int64); idx[U_] = np.arange(U_.sum()); n_ = int(U_.sum())
+    rows, cols = [], []; rhs = np.zeros(n_); deg = np.zeros(n_)
+    for dy, dx in ((0, 1), (1, 0), (0, -1), (-1, 0)):
+        a = np.zeros((H, W), bool); a[max(0, -dy):H - max(0, dy), max(0, -dx):W - max(0, dx)] = True
+        ys, xs = np.nonzero(U_ & a); yn, xn = ys + dy, xs + dx; ok = dom[yn, xn]; ys, xs, yn, xn = ys[ok], xs[ok], yn[ok], xn[ok]
+        i_ = idx[ys, xs]; np.add.at(deg, i_, 1); j_ = idx[yn, xn]; uk = j_ >= 0
+        rows.append(i_[uk]); cols.append(j_[uk]); np.add.at(rhs, i_[~uk], KV_[yn[~uk], xn[~uk]])
+    A = sp.csr_matrix((-np.ones(sum(len(r) for r in rows)), (np.concatenate(rows), np.concatenate(cols))), shape=(n_, n_)) + sp.diags(np.maximum(deg, 1e-9))
+    out = KV_.copy(); out[U_] = spl.spsolve(A.tocsc(), rhs); return out
+YY_, XX_ = np.mgrid[0:H, 0:W]; LOf, _ = lonlat(XX_[BEY], YY_[BEY]); LON_B = np.full((H, W), np.nan); LON_B[BEY] = LOf
+KW = np.full((H, W), np.nan)
+d1 = lambda d: day(d)
+edgeF = BEY & cv2.dilate((FREEZ & ~BEY).astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool)
+edgeL = BEY & cv2.dilate(OCC.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool)
+KW[edgeF] = np.interp(LON_B[edgeF], [0, 3.9, 4.3, 4.7, 6.5], [d1('1940-06-26T06:00'), d1('1940-06-26T18:00'), d1('1940-07-01T00:00'), d1('1940-07-02T12:00'), d1('1940-07-02T12:00')])
+KW[edgeL] = np.interp(LON_B[edgeL], [0, 3.0, 3.9, 4.3, 4.6, 6.5], [d1('1940-06-28T00:00'), d1('1940-06-28T12:00'), d1('1940-07-03T00:00'), d1('1940-07-05T12:00'), d1('1940-07-07T06:00'), d1('1940-07-07T06:00')])
+for nm, lo, la, d, src in WITHDRAW:
+    x, y = px(lo, la); m = ((XX_ - x) ** 2 + (YY_ - y) ** 2 <= (1.5 / kmr) ** 2) & BEY
+    if not m.any(): print('  withdrawal town not past the line, left out:', nm); continue
+    KW[m] = day(d)
+t_ = time.time(); TW = solve(BEY, KW).astype(np.float32); TW = np.maximum(TW, TR + 0.5)
+TW = np.where(BEY, reach(np.where(BEY, TW, 0).astype(np.float32), BEY, FREEZ & ~BEY), 0).astype(np.float32)
+lw = BEY & (TW >= BIG); TW[lw] = d1('1940-07-07T06:00')
+print('withdrawal: from', round(float(TW[BEY].min()), 2), 'to', round(float(TW[BEY].max()), 2), 'in', round(time.time() - t_), 's;', int(lw.sum()), 'cells not reached')
+for nm, lo, la, d, src in WITHDRAW: print(f'   {nm}: {at(TW, lo, la) - day(d):+.2f}' if BEY[tuple(np.round(px(lo, la)).astype(int)[::-1])] else '', end='')
+print()
+# the Atlantic coast south of the Gironde, given to the occupied zone but reached only after the cease-fire, takes the Vichy
+# colour with the rest of free France on 26 June and goes German as the Germans arrive (so no line is drawn ahead of them)
+late = OCC & (TR > VICHY); print('reached after the armistice:', round(late.sum() * kmr * kmr), 'km2')
+put(late, np.full((H, W), VICHY, np.float32), 2); put(DOM, TR, 1); put(BEY, TW, 2); put(POL & ~DOM, np.full((H, W), VICHY, np.float32), 2)
+LAST = int(np.ceil(max(float(TR[DOM].max()), VICHY, float(TW[BEY].max())))) + 1
 with open('out/zones1940.bin', 'wb') as fo:
     fo.write(np.array([W, H, int(R * 1000), LAST], np.int32).tobytes()); fo.write(s0.tobytes()); fo.write(ev_t.tobytes()); fo.write(ev_s.tobytes())
 json.dump({'day0': t0.date().isoformat(), 'off': [0, -PY], 'about': 'off: top left of the grid in w1940fr map pixels. out/zones1940.bin: int32 W,H,R*1000,last day; uint8 state at day 0 (0 France, 1 Germany (Germany itself too), 2 Vichy France, 255 outside); uint16 x3 change times (1/100 day); uint8 x3 new states'}, open('out/zones1940.json', 'w'))
@@ -374,12 +458,12 @@ def state_at(d):
     return st.reshape(H, W)
 COL = {0: (215, 170, 120), 1: (140, 140, 140), 2: (190, 190, 200)}
 tiles = []
-for d in ('1940-05-10T12:00', '1940-05-12', '1940-05-14', '1940-05-16', '1940-05-18', '1940-05-20', '1940-05-22', '1940-05-25', '1940-05-28', '1940-05-31',
-          '1940-06-03', '1940-06-06', '1940-06-09', '1940-06-12', '1940-06-15', '1940-06-17', '1940-06-19', '1940-06-21', '1940-06-24', '1940-06-28'):
+for d in ('1940-05-10T12:00', '1940-05-13', '1940-05-16', '1940-05-19', '1940-05-22', '1940-05-26', '1940-05-31', '1940-06-05', '1940-06-09', '1940-06-12',
+          '1940-06-15', '1940-06-18', '1940-06-20', '1940-06-22', '1940-06-24', '1940-06-26T12:00', '1940-06-28', '1940-07-01', '1940-07-04', '1940-07-08'):
     st = state_at(d); im = np.zeros((H, W, 3), np.uint8) + 235
     for v, c in COL.items(): im[st == v] = c
     e = cv2.Canny((st.astype(np.int16) * 60 % 255).astype(np.uint8), 10, 30) > 0; im[e] = (20, 20, 20)
-    for nm, lo, la in [('Paris', 2.352, 48.857), ('Brussels', 4.352, 50.847), ('Amsterdam', 4.90, 52.37), ('Vichy', 3.426, 46.128), ('Lyon', 4.835, 45.764),
+    for nm, lo, la in [('Paris', 2.352, 48.857), ('Brussels', 4.352, 50.847), ('Amsterdam', 4.90, 52.37), ('Vichy', 3.426, 46.128), ('Lyon', 4.835, 45.764), ('Clermont', 3.08, 45.78),
                        ('Bordeaux', -0.579, 44.838), ('Dunkirk', 2.38, 51.03), ('Sedan', 4.94, 49.70), ('Lille', 3.057, 50.63), ('Brest', -4.49, 48.39)]:
         x, y = px(lo, la).astype(int); cv2.circle(im, (x, y), 4, (0, 0, 0), -1); cv2.putText(im, nm, (x + 5, y - 4), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 0, 0), 1)
     cv2.putText(im, d, (20, 40), cv2.FONT_HERSHEY_SIMPLEX, 1.1, (0, 0, 0), 2); tiles.append(cv2.resize(im, (W // 3, H // 3)))

@@ -73,12 +73,25 @@ def build(J):
             d = (path[-1][2] + math.hypot(x - path[-1][0], y - path[-1][1])) if path else 0.0
             path.append([x, y, d])
         legs.append({'d0': d0, 'd1': path[-1][2], 'mode': L['mode'], 'dep': L['dep'], 'arr': L['arr'], 'a': L['a'], 'b': L['b'],
+                     'paced': L.get('paced', False),   # (it was dropped here, so a 'paced' leg still stopped the clock: Dec 13)
                      'box': [min(p[0] for p in xy), min(p[1] for p in xy), max(p[0] for p in xy), max(p[1] for p in xy)],
                      'km': sum(hav(p, q) for p, q in zip(pts, pts[1:]))})
     # ---- the clock
     holds = {D(h[0]): h[1] for h in J.get('holds', [])}
     def mono(kf):                                       # monotone cubic (Fritsch-Carlson) through the keyframes, as in the 1812 clip
         KT = np.array([a for a, b in kf]); KD = np.array([(b - D(J['start'])).total_seconds() for a, b in kf])
+        if J.get('clock_smooth'):
+            # (the war clips) the clock's speed, not its dates, made smooth: straight lines between the keyframes, then the speed
+            # (days per second) averaged over a window of clock_smooth seconds (a raised cosine). The cubic overshoots where the
+            # speed changes: after a pause it ran 30% fast for half a second, and before a speed-up it slowed to a third first,
+            # so a front surged and stalled (the owner, Dec 13: "a lot of those stupid jumps"). Averaging never overshoots: the
+            # speed always lies between the speeds either side. The dates at the keyframes move by an hour or two at most.
+            KT = np.maximum.accumulate(KT + np.arange(len(KT)) * 1e-9); NF = int(math.ceil(KT[-1] * FPS)) + 1; ts = np.arange(NF) / FPS
+            sub = 8; tf = np.arange(NF * sub) / (FPS * sub); df = np.interp(tf, KT, KD); rate = np.diff(df, prepend=df[0])
+            n_ = max(3, int(J['clock_smooth'] * FPS * sub) | 1); ker = 0.5 - 0.5 * np.cos(2 * np.pi * (np.arange(n_) + 0.5) / n_); ker /= ker.sum()
+            rs = np.convolve(np.pad(rate, n_ // 2, mode='edge'), ker, 'valid')[:len(rate)]
+            sm = df[0] + np.cumsum(rs) - rs[0]
+            return NF, ts, sm[::sub][:NF]
         n = len(KT); dl = np.diff(KD) / np.maximum(np.diff(KT), 1e-9)
         m = np.r_[dl[0], [0 if dl[i - 1] * dl[i] <= 0 else (dl[i - 1] + dl[i]) / 2 for i in range(1, n - 1)], dl[-1]]
         for i in range(n - 1):
@@ -177,8 +190,11 @@ def build(J):
             zz = zs(ds) * kstretch(ds); sig = np.r_[0, np.cumsum(np.diff(ds) * (zz[1:] + zz[:-1]) / 2)]; Ls = sig[-1]
             T = max(FL, Ls / V + R0)
             # a leg marked 'paced' inside a span ('spans') takes the span's own pace, so the clock (and a front) never stops for it
-            spr = next((x for x in SP if x[0] <= dep and D(L1['arr']) <= x[1]), None) if L0.get('paced') else None
-            if spr: T = spr[2] * (D(L1['arr']) - dep).total_seconds() / (spr[1] - spr[0]).total_seconds()
+            # (the leg may cross from one piece of a span to the next: each piece's own pace for its part of the leg)
+            arr_ = D(L1['arr']); ov = [(x, (min(arr_, x[1]) - max(dep, x[0])).total_seconds()) for x in SP] if L0.get('paced') else []
+            ov = [(x, o) for x, o in ov if o > 0]
+            if ov and sum(o for x, o in ov) >= (arr_ - dep).total_seconds() - 1:
+                T = sum(x[2] * o / (x[1] - x[0]).total_seconds() for x, o in ov)
             r = min(R0, T / 2)
             tau = np.linspace(0, T, max(2, int(T * FPS * 4))); vel = np.minimum(1, np.minimum(tau / r, (T - tau) / r)); vel = vel * vel * (3 - 2 * vel)
             pos = np.r_[0, np.cumsum((vel[1:] + vel[:-1]) / 2 * np.diff(tau))]; pos = pos / pos[-1] * Ls      # screen arc-length done by tau
