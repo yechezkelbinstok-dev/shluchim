@@ -85,7 +85,7 @@ JOURNEY = {
  'captions': [
   # (approved by the owner, Dec 13: Otvotsk and Warsaw are both in Poland, so not 'leaves', which read as an escape)
   dict(text='The Nazis invade Poland, and the war begins. Days later the Frierdiker Rebbe moves from Otvotsk to nearby Warsaw', **{'from': '1939-08-31T18:00', 'to': '1939-09-12T00:00'}),
-  dict(text='German bombs set the house he is in on fire, and he escapes to another part of the city. He stays in Warsaw through the siege and the bombing', **{'from': '1939-09-13T00:00', 'to': '1939-10-08T00:00'}),
+  dict(text='Nazi bombing sets the house he is in on fire, and he escapes to another part of the city. He stays in Warsaw through the siege and the bombing', **{'from': '1939-09-13T00:00', 'to': '1939-10-08T00:00'}),
   dict(text='After a huge rescue effort by chassidim in America, who reached the highest levels of the U.S. government, the Frierdiker Rebbe and his family are brought out of Nazi-occupied Warsaw. Three days later they reach Riga', **{'from': '1939-12-14T12:00', 'to': '1939-12-19T00:00'}),
   # (the owner, Dec 13: say he flew; veyadata: Monday 24 Adar I by air to Stockholm)
   dict(text='He flies from Riga to Stockholm, and from there sails for New York', **{'from': '1940-03-04T06:00', 'to': '1940-03-18T12:00'}),

@@ -176,7 +176,11 @@ ST.country2 = { ...ST.country, ls: 3 };
 // (journey.py 'labels_tight': a narrow country whose name at the usual spacing is wider than the land (Portugal ran over the
 // Spanish border) is spaced a little closer)
 ST.countryN = { ...ST.country, ls: 5 };
+// (journey.py 'labels_small': a small country whose name at the usual size ran over its border (Belgium in 1940, onto France:
+// the owner, Dec 13, "Belgium is over a bit of France maybe it should be smaller") is set smaller and closer)
+ST.countryS = { ...ST.country, font: `500 20px ${SANS}`, size: 20, ls: 6 };
 const townish = L => L.kind === 'town' || !!(L.q && L.q.small), sty = L => scaledSt(L.q && L.q.small ? ST.town : L.kind === 'country' && L.text.includes('\n') ? ST.country2
+  : L.kind === 'country' && (C.labels_small || []).includes(L.text) ? ST.countryS
   : L.kind === 'country' && (C.labels_tight || []).includes(L.text) ? ST.countryN : ST[L.kind], L.zf ??= zoneF(L));
 // sides for a name next to its dot: right, left, upper right, upper left, lower right, lower left
 const SIDE = (r, sz) => [[r + 9, sz * 0.36, 'left'], [-r - 9, sz * 0.36, 'right'], [r + 5, -r - 5, 'left'], [-r - 5, -r - 5, 'right'], [r + 5, r + sz * 0.78, 'left'], [-r - 5, r + sz * 0.78, 'right'],

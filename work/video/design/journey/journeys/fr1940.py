@@ -30,8 +30,9 @@ JOURNEY = {
  # "Nazi Germany is horrifically off-center")
  # Belgium in the middle of the country; Portugal north of the train's line from the Spanish border to Lisbon, which ran
  # through the name
- 'label_xy': {'NAZI GERMANY': (10.6, 50.9), 'BELGIUM': (4.35, 50.6), 'PORTUGAL': (-8.02, 40.25)},
+ 'label_xy': {'NAZI GERMANY': (10.6, 50.9), 'BELGIUM': (4.45, 50.75), 'PORTUGAL': (-8.02, 40.25)},
  'labels_tight': ['PORTUGAL'],
+ 'labels_small': ['BELGIUM'],   # (at the usual size it ran over the border onto France: the owner, Dec 13)
    # (zones1940_d: zones_dated.py carries the zones on to the border changes. 3 is German ground in Alsace and Moselle, annexed in
    # fact 2 Aug 1940, and 4 Eupen-Malmedy, Belgian until the attack and annexed 18 May 1940: there the occupier's hatching goes
    # on that day, as the map's border moves (dated_borders.py, same days))
