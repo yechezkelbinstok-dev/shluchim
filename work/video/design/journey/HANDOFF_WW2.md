@@ -212,6 +212,18 @@ the Koenigsberg area":**
 
 **Still to do:** Vilna and its region went from the Soviets to Lithuania on 28 Oct 1939; the zones keep it Soviet.
 
+**Owner's review of the Dec 13 fr1940 render (fix first, next session; he is very unhappy, this is the 1915 mistake again):**
+
+- "the horrible, horrendous jumping thing… you just jump from move to move in terms of the Nazis advancing through France."
+  The advance must be one smooth, steady flow, never steps from traced day to traced day. Find out why it steps (sparse
+  traced days, the interpolation, or the clip's pace over those days) and fix it; check by watching frames a few apart.
+- "a thin line between two different Nazi situations [by the Belgium–France border] instead of being one fluid advance."
+  Find what draws it (the country border over occupied ground, the German–Soviet style seg2 line, or two change times
+  meeting) and make the German advance one area with no line inside it.
+- "why isn't it shown that they're in Vichy France? It makes it seem like the Nazis just didn't touch that part of France."
+  Show the south as Vichy France, under the Germans' thumb, not as untouched France (for example a label and a lighter
+  German tint). Fact to keep straight: German troops entered the south only on 11 Nov 1942; this clip ends June 1941.
+
 **Next (owner, Dec 13, left for another session):** show the annexations on their real dates. The border sets
 (data/history-ww2-zone-borders.json, history-borders-ww2.topojson) are by month, so a border change sits in the month after
 it happened; use the month sets' shapes but switch them on the true date. In these clips: Germany annexes western Poland
