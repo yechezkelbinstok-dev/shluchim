@@ -28,10 +28,9 @@ JOURNEY = {
                      'Norway': '1940-04-09', 'Kingdom of Norway': '1940-04-09', 'Channel Islands': '1940-06-30'}},
  # the country's name in the middle of Germany (the sharper map's own spot is at its far western edge; the owner, Dec 13:
  # "Nazi Germany is horrifically off-center")
- # Belgium a little west, so occupied Belgium's first line (wider than the country) runs onto occupied France, not into
- # Germany, with the plain name where the occupied one's second line goes; Portugal north of the train's line from the Spanish
- # border to Lisbon, which ran through the name
- 'label_xy': {'NAZI GERMANY': (10.6, 50.9), 'BELGIUM': (3.84, 50.537), 'PORTUGAL': (-8.02, 40.25)},
+ # Belgium in the middle of the country; Portugal north of the train's line from the Spanish border to Lisbon, which ran
+ # through the name
+ 'label_xy': {'NAZI GERMANY': (10.6, 50.9), 'BELGIUM': (4.35, 50.6), 'PORTUGAL': (-8.02, 40.25)},
  'labels_tight': ['PORTUGAL'],
    # (zones1940_d: zones_dated.py carries the zones on to the border changes. 3 is German ground in Alsace and Moselle, annexed in
    # fact 2 Aug 1940, and 4 Eupen-Malmedy, Belgian until the attack and annexed 18 May 1940: there the occupier's hatching goes
@@ -43,18 +42,17 @@ JOURNEY = {
    # darkest, a steel grey, the ground it occupies a lighter one with hatching ('occupied:Germany'). The zone grid reaches 54 N, so all
    # of the Netherlands is on it (zones1940.py PY)
  # (the owner, Dec 13: "things should have labels, like Nazi-occupied France, same as Poland". The plain name goes as the
- # occupied one comes: Belgium at its surrender (28 May 1940), France at the armistice (in force 25 June), when the north and
+ # occupied one comes: France at the armistice (in force 25 June), when the north and
  # the Atlantic coast are held and the rest is Vichy's. Before this FRANCE was never shown at all: it would have passed under
- # the date box in August and so was dropped for the whole clip)
- 'labels_until': {'FRANCE': '1940-06-25', 'BELGIUM': '1940-06-04T14:00'},
+ # the date box in August and so was dropped for the whole clip. Belgium keeps its plain name: the occupied one, wider than
+ # the country, was too big for it (the owner, Dec 13: "I don't think Nazi occupied Belgium is necessary if it's that big"))
+ 'labels_until': {'FRANCE': '1940-06-25'},
  'labels_add': [('VICHY FRANCE', 2.6, 44.7, '1940-06-25'), ('NAZI-OCCUPIED\nFRANCE', 0.2, 47.9, '1940-06-25'),
-                ('NAZI-OCCUPIED\nBELGIUM', 3.84, 50.71, '1940-06-04T14:00'),   # (once Dunkirk has fallen: before that its first line sits on the pocket)
                 # Spain named once the camera heads for Lisbon, north of the train's line through Madrid (left at the foot of the
                 # France view, it sat under the caption there and was never shown)
                 ('SPAIN', -4.3, 41.9, '1941-05-12T14:00')],
  'labels_hide': ['SPAIN'],
- # (occupied France west of the line of his ride from Paris to Vichy, clear of it; occupied Belgium's second line where BELGIUM
- # was, so the plain name stays put as NAZI-OCCUPIED comes in above it)
+ # (occupied France west of the line of his ride from Paris to Vichy, clear of it)
  'rename': {'GERMANY': 'NAZI GERMANY'},
  'tint': {'France': '#f0e0cc', 'Vichy France': '#f0e0cc', 'Germany': '#8e9cb6', 'Nazi Germany': '#8e9cb6', 'occupied:Germany': '#bcc6d8', 'Vichy': '#d3dae6', 'Belgium': '#e4e4d2', 'Netherlands': '#e4e4d2',
           'Luxembourg': '#e4e4d2', 'Switzerland': '#ecd6d6', 'Swiss Confederation': '#ecd6d6', 'Italy': '#d6e4d0', 'Spain': '#efe4d0', 'Francoist Spain': '#efe4d0',
@@ -84,7 +82,7 @@ JOURNEY = {
  'spans': _even('1940-05-09T18:00', '1940-07-01T00:00', 15.8, 18),
  'stay': (0.4, 0.45), 'speed': 300, 'cam_speed': 450, 'passes': 8, 'ramp': 0.6, 'run_floor': 1.6, 'tail': 3.5,
  'captions': [
-  dict(text='As the Germans close in on Paris, the Rebbe and Rebbetzin flee by train to Vichy', **{'from': '1940-06-05T00:00', 'to': '1940-06-22T00:00'}),
+  dict(text='As the Nazis close in on Paris, the Rebbe and Rebbetzin flee by train to Vichy', **{'from': '1940-06-05T00:00', 'to': '1940-06-22T00:00'}),
   dict(text='They move on to Nice, where they wait almost a year for visas', **{'from': '1940-08-27T00:00', 'to': '1941-01-15T00:00'}),
   dict(text='After nearly a year of trying, the Rebbe and Rebbetzin finally get their visas, in Marseille', **{'from': '1941-04-17T00:00', 'to': '1941-05-20T00:00'}),
   dict(text='They cross Spain to Lisbon, Portugal', **{'from': '1941-06-06T00:00', 'to': '1941-06-11T12:00'}),
