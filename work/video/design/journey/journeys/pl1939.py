@@ -17,8 +17,6 @@ JOURNEY = {
  # (m1930us: the sharp map of the American northeast made for rr1930, in the same projection, so the camera can close in on
  # New York as the ship comes in; w1939 alone is sharp only far out, and New York is at its edge)
  'layers': [('w1939eu', (1.0, 1.4)), ('m1930us', (1.6, 2.4)), ('w1939pl', (3.2, 4.4)), ('w1939ny', (12.0, 16.0))],
- 'towns_off': ['m1930us', 'w1939ny'],   # (New York alone on the arrival: no Boston, Hartford... from the 1929-30 visit: the owner, Dec 13)
- 'towns_hide': ['Boston', 'Philadelphia'],   # (and the world map's own American towns besides New York)
  'rename': {'GERMANY': 'NAZI GERMANY'},
  # (the owner, Dec 13: Latvia, Estonia, Sweden, Finland had no names. The map's own spots are off the edge of these views or on
  # Riga's name; here, inside each country where the camera shows it)

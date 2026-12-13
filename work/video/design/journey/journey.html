@@ -237,13 +237,9 @@ function buildLabels() {
   const zr = i => [maps[i].z0, i + 1 < maps.length ? maps[i + 1].z0 : Infinity];
   const pts = [...C.places.map(q => [q.x, q.y]), ...(C.marks || []).map(q => [q.x, q.y])];
   const towns = new Map();
-  // (journey.py 'towns_off': maps whose own town names stay off. The war clips' arrival in New York in 1941 names New York
-  // alone: the film is one story, and Boston, Hartford and the rest belong to his 1929-30 visit, not to 1941: the owner, Dec 13)
-  const off = i => (C.towns_off || []).includes(i ? LAY[i - 1].canvas : C.canvas);
-  maps.forEach((m, i) => { if (off(i)) return; for (const [x0, y0, n0, rk] of m.F.towns || []) { const [x, y] = m.tr(x0, y0), n = (C.rename || {})[n0] || n0.replace(/\s+/g, ' ');
+  maps.forEach((m, i) => { for (const [x0, y0, n0, rk] of m.F.towns || []) { const [x, y] = m.tr(x0, y0), n = (C.rename || {})[n0] || n0.replace(/\s+/g, ' ');
       if (taken.has(n) || pts.some(p => Math.hypot(p[0] - x, p[1] - y) < 6)) continue;
       // a town named only from a date (journey.py's TOWN_FROM): left off if that is after the clip, else it comes in then
-      if ((C.towns_hide || []).includes(n)) continue;   // (journey.py 'towns_hide': Boston on the world map in 1941, as above)
       const tf = (C.town_from || {})[n]; if (tf === -1) continue;
       const zmin = Math.max(zr(i)[0], [0, 0, 0.7, 1.2, 3.0, 6.0][Math.min(rk, 5)]); const t = towns.get(n);
       if (!t) towns.set(n, { kind: 'town', text: n, x, y, prio: 3, rank: rk, zmin, zmax: Infinity, f0: tf > 0 ? tf : undefined });
@@ -295,7 +291,7 @@ const alphaAt = (L, s) => { const u = zgf(s), i = Math.floor(u), j = Math.min(ZG
 // cross-fade at the layer's zoom; a town that becomes worth naming during the clip (f0) comes in at that moment; and a stop
 // that cannot be there the whole time is named wherever it has room (below).
 function labelTimeline() {
-  const NF = C.frames.cam.length, order = LAB.slice().sort((a, b) => a.prio - b.prio || a.rank - b.rank || b.w - a.w), MX = 300, IN = 40, FD = 24, ZS = 1.25;
+  const NF = C.frames.cam.length, order = LAB.slice().sort((a, b) => a.prio - b.prio || a.rank - b.rank || b.w - a.w), MX = 300, IN = 40, FD = 24, ZS = C.town_zoom_slack || 1.25;   // (journey.py 'town_zoom_slack': fr1940's New England towns, on the picture from 1.52 as the camera closes in on New York)
   const CO = new Float32Array(NF), SI = new Float32Array(NF), OX = new Float32Array(NF), OY = new Float32Array(NF), SC = new Float32Array(NF);
   for (let f = 0; f < NF; f++) { const [cx, cy, s, rot = 0] = C.frames.cam[f]; CO[f] = Math.cos(rot) * s; SI[f] = Math.sin(rot) * s; SC[f] = s;
     OX[f] = SW / 2 - (CO[f] * cx - SI[f] * cy); OY[f] = SH / 2 - (SI[f] * cx + CO[f] * cy); }
@@ -313,9 +309,17 @@ function labelTimeline() {
     // a name cut off at the edge of the picture for more than a moment (the camera standing still with it half out: Harrisburg and
     // Washington as pl1939 ends, Denmark in the Poland view) is not on the map there; it comes in once it is wholly on the picture.
     // Sliding past the edge as the camera moves (under PASS/2 frames) it stays
-    const cut = k => on[k] && (xs[k] + b[0] < -2 || xs[k] + b[2] > SW + 2 || ys[k] + b[1] < -2 || ys[k] + b[3] > SH + 2);
+    // Only while it stands still there counts: sliding in or out with the map (the camera moving, however slowly) it stays on
+    // and slides in whole. Left cut off while standing, a town or country's name is off for that whole stretch, not just there,
+    // so it never fades on the picture at the edge (the owner, Dec 13: the American towns faded in at the edge, Boston and
+    // Chicoutimi flashing for a quarter of a second, as the camera drifted west to New York)
+    const still = k => k > 0 && Math.abs(xs[k] - xs[k - 1]) + Math.abs(ys[k] - ys[k - 1]) < 0.4;
+    const cut = k => on[k] && still(k) && (xs[k] + b[0] < -2 || xs[k] + b[2] > SW + 2 || ys[k] + b[1] < -2 || ys[k] + b[3] > SH + 2);
     for (let k = 0; k < NF;) { if (!(near[k] && cut(k))) { k++; continue; } let q = k; while (q < NF && near[q] && cut(q)) q++;
-      if (q - k > PASS / 2) for (let j = k; j < q; j++) near[j] = 0; k = q; }
+      if (q - k > PASS / 2) { let a0 = k, a1 = q;
+        if (L.kind !== 'place' && L.kind !== 'mark') { while (a0 > 0 && near[a0 - 1]) a0--; while (a1 < NF && near[a1]) a1++; }
+        for (let j = a0; j < a1; j++) near[j] = 0; }
+      k = q; }
     const v = new Uint8Array(NF), a = new Float32Array(NF), fits = new Uint8Array(NF), und = new Uint8Array(NF);
     const under = k => { const bk = [xs[k] + b[0], ys[k] + b[1], xs[k] + b[2], ys[k] + b[3]]; return gap(bk, DB[k]) < GM || (CB[k] && gap(bk, CB[k]) < GM); };
     // (a name and the one it hands over to, the plain name and the occupied one at the same date, cross-fade in place)
@@ -329,17 +333,21 @@ function labelTimeline() {
       // (a country's name whose middle is already off the picture is going out at the edge: it is not lost for the whole stretch
       // because it brushes another name there; Sweden against Göteborg as pl1939 pulls back to the Atlantic)
       // so where its middle is off the picture, a clash counts only if the two names meet on the picture itself
-      const edge = k => soft && (xs[k] < 0 || xs[k] > SW || ys[k] < 0 || ys[k] > SH);
+      // (the same for a town whose dot is off the picture: Hartford and Providence against Boston and New York, still out past
+      // the left edge as the camera closes in on New York, were left off for good though the clash was never on the picture)
+      const edge = k => (soft || L.kind === 'town') && (xs[k] < 0 || xs[k] > SW || ys[k] < 0 || ys[k] > SH);
       const roomEdge = k => { for (const [ax, ay, A] of at[k]) { const c = A.b; if (swap(A)) continue;
-        const x0 = Math.max(xs[k] + b[0], ax + c[0] - PAD, 0), x1 = Math.min(xs[k] + b[2], ax + c[2] + PAD, SW),
-              y0 = Math.max(ys[k] + b[1], ay + c[1] - PAD, 0), y1 = Math.min(ys[k] + b[3], ay + c[3] + PAD, SH);
+        // (out at the edge, only names that really overlap on the picture: Hartford a pixel under Boston as both slide in)
+        const x0 = Math.max(xs[k] + b[0], ax + c[0], 0), x1 = Math.min(xs[k] + b[2], ax + c[2], SW),
+              y0 = Math.max(ys[k] + b[1], ay + c[1], 0), y1 = Math.min(ys[k] + b[3], ay + c[3], SH);
         if (x0 < x1 && y0 < y1) return false; } return true; };
       for (let k = f; k < e; k++) { fits[k] = !on[k] || (zok[k] && (edge(k) ? roomEdge(k) : room(k))); und[k] = on[k] && under(k); }
       for (let k = f; k < e;) { if (!und[k]) { k++; continue; } let q = k; while (q < e && und[q]) q++; if (q - k > (L.kind === 'place' || L.kind === 'mark' ? PASS : PASS / 2)) for (let j = k; j < q; j++) fits[j] = 0; k = q; }
-      for (let k = f; k < e; k++) if (!fits[k]) ok = false;
+      for (let k = f; k < e; k++) if (!fits[k]) { ok = false;   // (why, for checking: the first frame that fails, and on what)
+        if (!L.why) L.why = [(k / 60).toFixed(2), !zok[k] ? 'zoom' : und[k] ? 'under date/caption' : 'another name', Math.round(xs[k]), Math.round(ys[k])]; }
       // a country or region's name the camera only sweeps past (on screen under 1.5 s, not at the start or end) is left
       // off rather than flashed in and out (Nazi Germany for 0.4 s as fr1940 pulls back to the Atlantic)
-      if (ok && soft && f > 0 && e < NF) { let n = 0; for (let k = f; k < e; k++) n += on[k]; if (n < 90) ok = false; }
+      if (ok && (soft || L.kind === 'town') && f > 0 && e < NF) { let n = 0; for (let k = f; k < e; k++) n += on[k]; if (n < 90) ok = false; }   // (and a town)
       if (ok) take(f, e, FD, FD);
       else if (L.kind === 'place' || L.kind === 'mark' || L.slide) {
         // a stop that cannot be there the whole time (round Tel Aviv, crowded until the camera closes in) is named wherever it

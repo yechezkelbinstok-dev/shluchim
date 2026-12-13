@@ -17,8 +17,7 @@ JOURNEY = {
  'canvas': 'w1940', 'north_up': False, 'sharp': 1.25, 'simplify': 0.15, 'smooth': 2,
  # (m1930us as in pl1939, for the arrival in New York)
  'layers': [('m1930us', (1.6, 2.4)), ('w1940fr', (2.5, 3.5)), ('w1939ny', (12.0, 16.0))],
- 'towns_off': ['m1930us', 'w1939ny'],   # (New York alone on the arrival: no Boston, Hartford... from the 1929-30 visit: the owner, Dec 13)
- 'towns_hide': ['Boston'],   # (and the world map's own American towns besides New York)
+ 'town_zoom_slack': 1.4,   # (the New England towns are on the picture from zoom 1.52, so they come in with it, not after, popping in: the owner, Dec 13)
  'zones': {'bin': 'zones1940_d', 'layer': 'w1940fr', 'day0': '1940-05-09', 'land': ['France', 'French Third Republic', 'Vichy France', 'Belgium', 'Netherlands', 'Luxembourg'],
            'occ': {1: 'Germany', 2: 'Vichy', 3: 'Germany', 4: 'Germany'}, 'calm': '1940-06-25', 'fade': {2: ('1940-06-28', 4)},
            'fade_out': {3: '1940-08-02', 4: '1940-05-18'},
