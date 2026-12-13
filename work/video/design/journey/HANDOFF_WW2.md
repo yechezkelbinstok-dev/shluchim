@@ -46,6 +46,27 @@ highlighting.
    - `journey/ru1915.mp4`.
 4. Commit, push, and send both to the owner.
 
+## Dec 13: tested without the zones (route, clock, camera, names, captions)
+
+Built as test copies with the zones left out (journey.py then needs no zones bin), probed and looked at:
+- **Even clock through the invasions.** One long span bent the clock (the monotone cubic): in pl1939 the first days crawled
+  and the siege raced, so the Varsha fire caption had 4.6 s. The spans are now cut into pieces of a few days (`_even()` in
+  each itinerary, as ru1915 does by hand): 9.3 s.
+- **New York.** The camera closed in on Manhattan (`ny`, the w1939ny layer at zoom 12+) two days before the ship arrived, so
+  the ship crawled the last day for about a minute (pl1939 was 168 s). New York is at the very edge of w1939 and w1940, so
+  the camera could not centre on it at a middle zoom either. Both clips now have `m1930us` as a layer (the sharp map of the
+  American northeast made for rr1930, the same Mercator, lon_0=-25) and come in to the harbour view as in rr1930, with
+  `stretch` 1.5 on the crossing. pl1939 67 s, fr1940 65 s. speed.py: 382 px/s at most.
+- **Captions on arrival** in New York (as the owner wants for Chicago), and short stops so the long ones can be read:
+  leaving Varsha (rescue caption 10 s), the visas (4.7 s), New York (4.5 s).
+- **Names.** pl1939 opens close on Otwock and Varsha (25 km apart: at the Poland zoom their names cannot both fit), so the
+  drive is seen, then pulls back to Poland; Otwock's name goes once as it pulls back (as the crowded stops in il1929). The
+  `north` view reaches further south, so Varsha is not under the long rescue caption. In fr1940 Marseille's name is fixed on
+  the left of its dot (`sides`, new in journey.py/html), clear of Nice's while the camera is over all of France.
+  probeout.js: no fades on screen in fr1940; in pl1939 only Otwock's one.
+- Tracing: the owner's video came from the Drive folder again (ww2_4k.mp4: AV1, 3840x2160, 30 fps, 13 min). Its date stamp
+  checks the timing: 12 Sep 1939 15:00 at 5.71 s, 15 Jun 1940 08:00 at 110 s.
+
 ## What the two clips are
 
 1. **pl1939**: the Frierdiker Rebbe's rescue. Otwock → Varsha (through the siege) → Berlin → Riga → by air to Stockholm →

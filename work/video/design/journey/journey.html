@@ -144,7 +144,11 @@ function buildLabels() {
         const dots = LAB.filter(A => A !== o && (A.kind === 'place' || A.kind === 'mark'));
         const covers = (o) => { const b = boxOf(o), c = Math.cos(o.rot), s_ = Math.sin(o.rot); let n = 0;
           for (const A of dots) { const dx = A.x - o.x, dy = A.y - o.y, sx = (c * dx - s_ * dy) * o.zt, sy = (s_ * dx + c * dy) * o.zt; if (sx > b[0] - 45 && sx < b[2] + 45 && sy > b[1] - 35 && sy < b[3] + 35) n++; } return n; };
-        opts.forEach((sd, i) => { o.sd = sd; const n = Math.min(8, routeHits(o, o.zt, o.rot, boxOf(o))) + 30 * clash(o) + 20 * covers(o) + i * 0.5; if (n < bn) { bn = n; best = i; } }); o.sd = opts[best]; bi = best; }
+        opts.forEach((sd, i) => { o.sd = sd; const n = Math.min(8, routeHits(o, o.zt, o.rot, boxOf(o))) + 30 * clash(o) + 20 * covers(o) + i * 0.5; if (n < bn) { bn = n; best = i; } });
+        // the clip's 'sides' can fix a stop's side (an index into SIDE), where the side best at the camera's zoom over it runs
+        // into a neighbour while the camera is still further out (Marseille and Nice in fr1940)
+        if (o.kind === 'place' && C.sides && C.sides[o.text] !== undefined) best = C.sides[o.text];
+        o.sd = opts[best]; bi = best; }
       if (zf !== 1) { o.zf = zf; const s2 = sty(o); g.font = s2.font; g.letterSpacing = s2.ls + 'px'; o.w = g.measureText(o.text).width; g.letterSpacing = '0px';
         if (bi >= 0) o.sd = SIDE(s2.dot, s2.size)[bi]; }
       o.b = boxOf(o); o.v = new Uint8Array(ZG); o.alpha = new Float32Array(ZG);

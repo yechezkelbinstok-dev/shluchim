@@ -9,9 +9,14 @@
 # Who held the ground (May - June 1940): zones1940.py, from the owner's "World War II Every Day" video (the Axis area traced day by
 # day) and, from the armistice of 25 June 1940, the demarcation line itself (data/history-demarcation-1940.geojson).
 # Captions: only the approved steps (new:rebbe-flight-1940, new:rebbe-nyc).
+import datetime as _dt
+def _even(a, b, sec, n):   # a span cut into n equal pieces (from, to, seconds)
+    A, B = _dt.datetime.fromisoformat(a), _dt.datetime.fromisoformat(b); c = [A + (B - A) * k / n for k in range(n + 1)]
+    return [(c[k].isoformat(timespec='minutes'), c[k + 1].isoformat(timespec='minutes'), sec / n) for k in range(n)]
 JOURNEY = {
  'canvas': 'w1940', 'north_up': False, 'sharp': 1.25, 'simplify': 0.15, 'smooth': 2,
- 'layers': [('w1940fr', (2.5, 3.5)), ('w1939ny', (12.0, 16.0))],
+ # (m1930us as in pl1939, for the arrival in New York)
+ 'layers': [('m1930us', (1.6, 2.4)), ('w1940fr', (2.5, 3.5)), ('w1939ny', (12.0, 16.0))],
  'zones': {'bin': 'zones1940', 'layer': 'w1940fr', 'day0': '1940-05-09'},
  'tint': {'France': '#f0e0cc', 'Vichy France': '#f0e0cc', 'Germany': '#c9d7ec', 'Nazi Germany': '#c9d7ec', 'Belgium': '#e4e4d2', 'Netherlands': '#e4e4d2',
           'Luxembourg': '#e4e4d2', 'Switzerland': '#ecd6d6', 'Swiss Confederation': '#ecd6d6', 'Italy': '#d6e4d0', 'Spain': '#efe4d0', 'Francoist Spain': '#efe4d0',
@@ -20,6 +25,8 @@ JOURNEY = {
  'places': {'Paris': (2.352, 48.857), 'Vichy': (3.426, 46.128), 'Lyon': (4.835, 45.764), 'Marseille': (5.37, 43.296), 'Nice': (7.262, 43.71),
             'Toulouse': (1.444, 43.605), 'Cerbère': (3.166, 42.441), 'Barcelona': (2.173, 41.385), 'Madrid': (-3.704, 40.417), 'Lisbon': (-9.139, 38.722),
             'New York': (-73.991, 40.771)},
+ # Marseille's name on the left of its dot, so it is clear of Nice's while the camera is still over all of France
+ 'sides': {'Marseille': 1},
  'unlabelled': ['Lyon', 'Toulouse', 'Cerbère', 'Barcelona', 'Madrid'],
  'through': ['Toulouse'],
  'start': '1940-05-09T18:00',
@@ -29,25 +36,27 @@ JOURNEY = {
   dict(a='Nice', b='Marseille', mode='rail', dep='1941-05-12T09:00', arr='1941-05-12T15:00'),
   dict(a='Marseille', b='Toulouse', mode='rail', dep='1941-06-06T08:00', arr='1941-06-06T16:00'),
   dict(a='Toulouse', b='Lisbon', mode='rail', via=['Cerbère', 'Barcelona', 'Madrid'], dep='1941-06-07T08:00', arr='1941-06-10T20:00'),
-  dict(a='Lisbon', b='New York', mode='sea', via=[(-9.6, 38.6), (-20.0, 39.6), (-35.0, 40.6), (-50.0, 41.0), (-62.0, 40.7), (-70.0, 40.3), (-73.6, 40.35),
+  dict(a='Lisbon', b='New York', mode='sea', stretch=1.5, via=[(-9.6, 38.6), (-20.0, 39.6), (-35.0, 40.6), (-50.0, 41.0), (-62.0, 40.7), (-70.0, 40.3), (-73.6, 40.35),
        (-74.02, 40.55), (-74.03, 40.69), (-74.017, 40.73)], dep='1941-06-12T12:00', arr='1941-06-23T10:00'),
  ],
- 'holds': [('1940-05-09T18:00', 1.5)],
- # the invasion of France at a set pace: seven weeks in about fourteen seconds
- 'spans': [('1940-05-09T18:00', '1940-06-26T00:00', 14.0)],
+ # (short stops so the captions can be read: the visas, arriving in New York)
+ 'holds': [('1940-05-09T18:00', 1.5), ('1941-04-17T00:00', 2.0), ('1941-06-23T10:00', 1.0)],
+ # the invasion of France at a set pace: seven weeks in about fourteen seconds, in pieces of a few days (as in pl1939)
+ 'spans': _even('1940-05-09T18:00', '1940-06-26T00:00', 14.0, 16),
  'stay': (0.4, 0.45), 'speed': 300, 'cam_speed': 450, 'passes': 8, 'ramp': 0.6, 'run_floor': 1.6, 'tail': 3.5,
  'captions': [
   dict(text='As the Germans close in on Paris, the Rebbe and Rebbetzin flee by train to Vichy', **{'from': '1940-06-05T00:00', 'to': '1940-06-22T00:00'}),
   dict(text='They move on to Nice, where they wait almost a year for visas', **{'from': '1940-08-27T00:00', 'to': '1941-01-15T00:00'}),
   dict(text='After nearly a year of trying, the Rebbe and Rebbetzin finally get their visas, in Marseille', **{'from': '1941-04-17T00:00', 'to': '1941-05-20T00:00'}),
   dict(text='They cross Spain to Lisbon, Portugal', **{'from': '1941-06-06T00:00', 'to': '1941-06-11T12:00'}),
-  dict(text='They sail from Lisbon on the Serpa Pinto', **{'from': '1941-06-11T12:00', 'to': '1941-06-21T00:00'}),
-  dict(text='Chof-Ches Sivan: the Rebbe and Rebbetzin arrive in New York', **{'from': '1941-06-22T12:00', 'to': '1941-06-25T00:00'}),
+  dict(text='They sail from Lisbon on the Serpa Pinto', **{'from': '1941-06-11T12:00', 'to': '1941-06-23T10:00'}),
+  # (on arrival, not before)
+  dict(text='Chof-Ches Sivan: the Rebbe and Rebbetzin arrive in New York', **{'from': '1941-06-23T10:00', 'to': '1941-06-25T00:00'}),
  ],
  'views': {'france': (-3.5, 42.0, 9.0, 51.5), 'south': (1.0, 42.6, 8.5, 46.8), 'iberia': (-10.0, 37.6, 8.0, 45.0),
-           'atlantic': (-77.0, 33.0, -5.0, 48.0), 'ny': (-74.55, 40.45, -73.4, 41.05)},
- 'camera': [('1940-05-09T18:00', 'france'), ('1940-08-20T00:00', 'south'), ('1941-06-01T00:00', 'iberia'), ('1941-06-12T00:00', 'atlantic'),
-            ('1941-06-21T12:00', 'ny')],
+           'atlantic': (-77.0, 33.0, -5.0, 48.0), 'harbor': (-75.6, 39.2, -66.8, 42.0)},
+ 'camera': [('1940-05-09T18:00', 'france'), ('1940-08-20T00:00', 'south'), ('1941-06-01T00:00', 'iberia'), ('1941-06-12T12:00', 'atlantic', 0.1),
+            ('1941-06-23T10:00', 'harbor', 0.95)],
  'cam_sigma2': 0.3, 'ydrop': 0, 'zmax': 60, 'fit': (0.8, 0.78),
  'key': ['Paris', 'Vichy', 'Nice', 'Marseille', 'Lisbon', 'New York'],
  'importance': ['Paris', 'New York', 'Nice', 'Marseille', 'Vichy', 'Lisbon'],

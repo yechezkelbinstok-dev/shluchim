@@ -8,9 +8,15 @@
 # the hours of the flight, the train to Göteborg and the sailings. The ship's track is the usual one north of Scotland.
 # Who held the ground (Sep - Oct 1939): zones1939.py, from the owner's "World War II Every Day" video (Poland's and the Soviets'
 # areas traced day by day; our own coasts and borders). Captions: only the approved steps (vey-route-rescue, vey-e271).
+import datetime as _dt
+def _even(a, b, sec, n):   # a span cut into n equal pieces (from, to, seconds)
+    A, B = _dt.datetime.fromisoformat(a), _dt.datetime.fromisoformat(b); c = [A + (B - A) * k / n for k in range(n + 1)]
+    return [(c[k].isoformat(timespec='minutes'), c[k + 1].isoformat(timespec='minutes'), sec / n) for k in range(n)]
 JOURNEY = {
  'canvas': 'w1939', 'north_up': False, 'sharp': 1.25, 'simplify': 0.15, 'smooth': 2,
- 'layers': [('w1939eu', (1.0, 1.4)), ('w1939pl', (3.2, 4.4)), ('w1939ny', (12.0, 16.0))],
+ # (m1930us: the sharp map of the American northeast made for rr1930, in the same projection, so the camera can close in on
+ # New York as the ship comes in; w1939 alone is sharp only far out, and New York is at its edge)
+ 'layers': [('w1939eu', (1.0, 1.4)), ('m1930us', (1.6, 2.4)), ('w1939pl', (3.2, 4.4)), ('w1939ny', (12.0, 16.0))],
  'zones': {'bin': 'zones1939', 'layer': 'w1939pl', 'day0': '1939-08-31'},
  'tint': {'Germany': '#c9d7ec', 'Nazi Germany': '#c9d7ec', 'Danzig': '#c9d7ec', 'Protectorate of Bohemia and Moravia': '#c9d7ec',
           'Poland': '#f1d0c2', 'Lithuania': '#e8dcc0', 'Latvia': '#d8e2c8', 'Estonia': '#e2d4ea', 'Finland': '#d3e0ef',
@@ -33,24 +39,31 @@ JOURNEY = {
   dict(a='Stockholm', b='Göteborg', mode='rail', dep='1940-03-05T08:00', arr='1940-03-05T15:00'),
   dict(a='Göteborg', b='Bergen', mode='sea', via=[(11.2, 57.55), (10.0, 57.75), (8.0, 57.85), (6.3, 58.25), (5.2, 59.1), (4.9, 60.1)],
        dep='1940-03-07T12:00', arr='1940-03-08T12:00'),
-  dict(a='Bergen', b='New York', mode='sea', via=[(4.6, 60.5), (0.5, 60.0), (-4.0, 59.6), (-10.0, 59.2), (-20.0, 57.6), (-30.0, 54.8), (-40.0, 51.0),
+  dict(a='Bergen', b='New York', mode='sea', stretch=1.5, via=[(4.6, 60.5), (0.5, 60.0), (-4.0, 59.6), (-10.0, 59.2), (-20.0, 57.6), (-30.0, 54.8), (-40.0, 51.0),
        (-50.0, 46.6), (-60.0, 42.9), (-68.0, 40.9), (-73.0, 40.35), (-74.02, 40.55), (-74.03, 40.69), (-74.017, 40.73)], dep='1940-03-09T20:00', arr='1940-03-18T12:00'),
  ],
- 'holds': [('1939-09-04T15:00', 2.2)],
- # the invasion at a set pace: five weeks in about fourteen seconds; the rest of the stays quick
- 'spans': [('1939-08-31T18:00', '1939-10-06T00:00', 14.0)],
+ # (short stops so the long captions can be read: leaving Varsha, arriving in New York)
+ 'holds': [('1939-09-04T15:00', 2.2), ('1939-12-14T20:00', 2.0), ('1940-03-18T12:00', 1.0)],
+ # the invasion at a set pace: five weeks in about fourteen seconds; the rest of the stays quick. Cut into pieces of a few
+ # days (as in ru1915), so the clock stays even through it: one long span bent the clock, slow at first and racing at the end
+ 'spans': _even('1939-08-31T18:00', '1939-10-06T00:00', 14.0, 12),
  'stay': (0.4, 0.45), 'speed': 300, 'cam_speed': 450, 'passes': 8, 'ramp': 0.6, 'run_floor': 1.6, 'tail': 3.5,
  'captions': [
   dict(text='The war breaks out. Days later the Frierdiker Rebbe leaves Otwock for Varsha', **{'from': '1939-08-31T18:00', 'to': '1939-09-12T00:00'}),
   dict(text='German bombs set the house he is in on fire, and he escapes to another part of the city. He stays in Varsha through the siege and the bombing', **{'from': '1939-09-13T00:00', 'to': '1939-10-08T00:00'}),
   dict(text='After a huge rescue effort by chassidim in America, who reached the highest levels of the U.S. government, the Frierdiker Rebbe and his family are brought out of Nazi-occupied Varsha. Three days later they reach Riga', **{'from': '1939-12-14T12:00', 'to': '1939-12-19T00:00'}),
-  dict(text='He leaves Riga for Sweden, and from there sails for New York', **{'from': '1940-03-04T06:00', 'to': '1940-03-17T12:00'}),
-  dict(text='The Frierdiker Rebbe arrives in New York', **{'from': '1940-03-18T06:00', 'to': '1940-03-20T00:00'}),
+  dict(text='He leaves Riga for Sweden, and from there sails for New York', **{'from': '1940-03-04T06:00', 'to': '1940-03-18T12:00'}),
+  # (on arrival, not before: owner, Dec 13, of the Chicago caption)
+  dict(text='The Frierdiker Rebbe arrives in New York', **{'from': '1940-03-18T12:00', 'to': '1940-03-20T00:00'}),
  ],
- 'views': {'poland': (14.3, 48.9, 27.2, 55.4), 'north': (12.2, 51.4, 26.0, 57.8), 'baltic': (4.0, 55.6, 25.5, 61.2),
-           'atlantic': (-77.0, 38.5, 10.0, 62.5), 'ny': (-74.55, 40.45, -73.4, 41.05)},
- 'camera': [('1939-08-31T18:00', 'poland'), ('1939-12-14T00:00', 'north'), ('1940-03-03T12:00', 'baltic'), ('1940-03-09T00:00', 'atlantic'),
-            ('1940-03-16T12:00', 'ny')],
+ 'views': {'otwock': (20.0, 51.7, 22.3, 52.6), 'poland': (14.3, 48.9, 27.2, 55.4), 'north': (12.2, 49.6, 26.0, 57.8), 'baltic': (4.0, 55.6, 25.5, 61.2),
+           'atlantic': (-77.0, 38.5, 10.0, 62.5), 'harbor': (-75.6, 39.2, -66.8, 42.0)},
+ # (Dec 13: it opens close on Otwock and Varsha, 25 km apart, so both are named and the drive is seen; then it pulls back to
+ # all of Poland for the invasion)
+ 'camera': [('1939-08-31T18:00', 'otwock'), ('1939-09-06T00:00', 'poland'), ('1939-12-14T00:00', 'north'), ('1940-03-03T12:00', 'baltic'), ('1940-03-09T20:00', 'atlantic', 0.1),
+            # (Dec 13: the harbour as in rr1930, reached as the ship comes in; the close view of Manhattan, two days ahead, had
+            # the ship crawl the last day for a minute)
+            ('1940-03-18T12:00', 'harbor', 0.95)],
  'cam_sigma2': 0.3, 'ydrop': 0, 'zmax': 60, 'fit': (0.8, 0.78),
  'key': ['Varsha', 'Riga', 'New York', 'Berlin', 'Otwock', 'Stockholm', 'Göteborg'],
  'importance': ['Varsha', 'Riga', 'New York', 'Berlin', 'Stockholm', 'Göteborg', 'Otwock'],
