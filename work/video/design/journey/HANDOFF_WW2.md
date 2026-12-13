@@ -226,6 +226,14 @@ the Koenigsberg area":**
   must never read as free France: lighter German tint plus a Vichy France label. Fact to keep straight: German troops
   entered the south only on 11 Nov 1942; this clip ends June 1941.
 
+**Owner's review of the Dec 13 pl1939 render (fix next session too):**
+
+- "I don't like how the advance just stops so the Frierdiker Rebbe can leave Otvotsk." The 2-hour car ride on 4 Sep gets
+  several seconds, so the clock (and the fronts) freeze. Keep the clock and the advance moving at a steady pace through it.
+- "it makes it seem like he left there to flee when it's still within Poland." Otvotsk and Varsha are both in Poland, about
+  25 km apart; the caption and the drawn ride must not read as an escape. Propose new caption wording to the owner (only
+  approved captions), and do not state why he moved unless a source says so.
+
 **Next (owner, Dec 13, left for another session):** show the annexations on their real dates. The border sets
 (data/history-ww2-zone-borders.json, history-borders-ww2.topojson) are by month, so a border change sits in the month after
 it happened; use the month sets' shapes but switch them on the true date. In these clips: Germany annexes western Poland
