@@ -36,7 +36,7 @@ JOURNEY = {
  'networks': {'rail': [('../ne_roads/rail_eu.geojson', 1.0), ('../ne_roads/rail_box.geojson', 1.0)], 'car': [('../ne_roads/roads_il.geojson', 1.0)]},
  'box': (-96, 29, 37, 58.5),
  'places': dict(c.PLACES, **US['places'], **{'Bremerhaven': (8.58, 53.54), 'Hannover': (9.73, 52.37), 'Marienbad': (12.70, 49.96)}),
- 'name_zone': IL['name_zone'],
+ 'name_zone': IL['name_zone'], 'name_full': IL['name_full'],
  'passed': IL['passed'],
  # Worcester (a stop at the station, between Boston and Springfield) in the smaller type, so it has room at every zoom
  'small': ['Worcester'],

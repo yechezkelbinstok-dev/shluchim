@@ -25,7 +25,18 @@ twenty seconds of shuttling New York - Philadelphia - Baltimore, tangled Midwest
   recorded (said so in the itinerary).
 - Checked: a frame a second through the whole clip; pairj.js shows the only single-frame changes are the date text.
 
-## Eretz Yisroel, 22 Tammuz - 6 Elul 5689 (journeys/il1929.py): eretz_yisroel1929.mp4, 108.2 s, 1080p60
+## Eretz Yisroel, 22 Tammuz - 6 Elul 5689 (journeys/il1929.py): eretz_yisroel1929.mp4, 106.3 s, 1080p60
+Dec 13, rendered on Modal again:
+- The kevarim caption is split in two (owner: he went to many more places than the kevarim; "hear him"):
+  - from the Galil until he leaves Yerushalayim: "He prays at the kevarim of tzaddikim from Tzfas and Meron to Chevron,
+    and meets the rabbonim and yeshivos of Yerushalayim";
+  - from Motza to Lod: "In Tel Aviv and the moshavos, thousands come to hear him".
+- Names: in Eretz Yisroel only his stops are drawn smaller (name_zone), and Yerushalayim not even those ('name_full'); the
+  stations and towns (Battir, Be'er Yaakov, Aza, Yericho, Akko ...) keep their normal size (owner: they were too tiny).
+- Migdal Eder is passed with no name ('through'): the new moshav half an hour before Chevron where the chachamim of Chevron
+  came out to meet him, not a place to mark (owner).
+- probeout.js: every stop one 'in' and one 'out'.
+Earlier (Dec 12):
 Dec 12, rendered on Modal (126 s) under the new name rules, with the owner's choice for crowded stops (his option 2): the
 stops round Yerushalayim and Tel Aviv come in once, as the camera closes in on arrival (13-27 s), and go once at the last
 pull-back (79-95 s); Yaffo and Bnei Brak only come in at the zoom on Tel Aviv (73 s). The camera never pulls back during
@@ -80,9 +91,11 @@ One continuous shot, no cuts or fades (the first version, three parts joined by 
 - Checked: two frames a second through the whole clip (contact sheets), and speed.py: the head stays at or under 300 px/s.
 - il1929a/b/c.py and the w1929il canvas are the old three-part version, kept for reference.
 
-## Riga to Riga, 22 Tammuz 5689 - Elul 5690 (journeys/rr1930.py): rr1930.mp4, 240.6 s, 1080p60
-Dec 12: rendered here with render_journey.js (4 workers, 53 min; Modal stopped with 'workspace disabled'). The share copy
-(crf 21) is 140 MB, over GitHub's 100 MB limit, so it is not in the repo: render it again from out/rr1930_clip.json.
+## Riga to Riga, 22 Tammuz 5689 - Elul 5690 (journeys/rr1930.py): rr1930.mp4, 239.6 s, 1080p60
+Dec 13: rendered on Modal again with the Eretz Yisroel changes above and the caption fixes: the New York, Chicago and Hoover
+captions come up as he gets there (New York's stop 3.6 s, so it can be read); "by Elul" is now "in Elul" (he came home to
+Riga in the middle of Elul). The share copy (crf 21) is over GitHub's 100 MB limit, so the videos in this folder are kept
+with Git LFS (.gitattributes); GitHub's page for the file has the download button.
 The two tours as one continuous shot: Riga - Eretz Yisroel (il1929's legs, views and captions) - across the Atlantic on the
 France - America (us1930's legs and captions) - home on the Bremen and by Berlin to Riga.
 - One main map for all of it, m1929 (Mercator, lon_0=-25: America to the Black Sea), built like the others from its own
@@ -99,12 +112,12 @@ France - America (us1930's legs and captions) - home on the Bremen and by Berlin
   two stretches less than 4 s apart); Worcester in the smaller type. probeout.js: every stop one 'in' and one 'out', but
   Worcester twice (New England twice, at the edge of the picture). speed.py: map at most 450 px/s; the head's peaks (to
   ~495 px/s) are where the camera turns while he moves, as in il1929.
-- Captions: il1929's four and us1930's five, unchanged; the 'kevarim' one waits on the owner's new wording.
+- Captions: il1929's five and us1930's five.
 
 ## America: changes since the render
 journeys/us1930.py now has only the five approved caption steps (arrival; travels; Chicago; Hoover; sailing home). The others
 (Philadelphia and Baltimore, Brandeis, Detroit, the Governor in Boston) are out; the January trip to Washington stays.
-us1930.mp4 here is the earlier render and still has them, until it is rendered again.
+Dec 13: rendered again on Modal with these five; Chicago and Hoover now come up as he arrives, and "in Elul" for "by Elul".
 
 ## The Rebbe Rashab leaves Lubavitch for Rostov, 16-26 Cheshvan 5676 (journeys/ru1915.py): ru1915.mp4, 28.4 s, 1080p60
 Rendered on Modal (work/video/modal/render_modal.py, 59 s for 24 pieces) from the final clip data; checked with probeout.js

@@ -105,10 +105,11 @@ const ST = {                                     // how each kind of name looks 
   region:  { font: `italic 500 22px ${SANS}`, size: 22, ls: 5, fill: 'rgba(96,74,58,0.62)', a: 0.6, blur: 6, dot: 0 },
 };
 // a stop that is no major town (the clip's 'small', e.g. Orel in 1915) looks just like any other town, name and dot
-// the clip's 'name_zone' (journey.py: a box in main-map pixels and a factor): names inside it, all but countries', are drawn
-// that much smaller (Eretz Yisroel, where the stops crowd together)
+// the clip's 'name_zone' (journey.py: a box in main-map pixels and a factor): his stops inside it are drawn that much smaller
+// (Eretz Yisroel, where the stops crowd together), but not those in 'name_full' (Yerushalayim); other names keep their size
+// (owner, Dec 13: the small names were too tiny, Yerushalayim should be bigger)
 const ZST = {}, scaledSt = (st, f) => f === 1 ? st : (ZST[st.font + f] ||= { ...st, font: st.font.replace(/(\d+)px/, (m, n) => (+n * f).toFixed(1) + 'px'), size: st.size * f });
-const zoneF = L => { const z = C.name_zone; return z && L.kind !== 'country' && L.x >= z[0] && L.x <= z[2] && L.y >= z[1] && L.y <= z[3] ? z[4] : 1; };
+const zoneF = L => { const z = C.name_zone; return z && L.kind === 'place' && !(L.q && L.q.small) && !(C.name_full || []).includes(L.text) && L.x >= z[0] && L.x <= z[2] && L.y >= z[1] && L.y <= z[3] ? z[4] : 1; };
 const townish = L => L.kind === 'town' || !!(L.q && L.q.small), sty = L => scaledSt(L.q && L.q.small ? ST.town : ST[L.kind], L.zf ??= zoneF(L));
 // sides for a name next to its dot: right, left, upper right, upper left, lower right, lower left
 const SIDE = (r, sz) => [[r + 9, sz * 0.36, 'left'], [-r - 9, sz * 0.36, 'right'], [r + 5, -r - 5, 'left'], [-r - 5, -r - 5, 'right'], [r + 5, r + sz * 0.78, 'left'], [-r - 5, r + sz * 0.78, 'right'],
