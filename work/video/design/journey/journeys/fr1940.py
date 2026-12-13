@@ -28,7 +28,11 @@ JOURNEY = {
                      'Norway': '1940-04-09', 'Kingdom of Norway': '1940-04-09', 'Channel Islands': '1940-06-30'}},
  # the country's name in the middle of Germany (the sharper map's own spot is at its far western edge; the owner, Dec 13:
  # "Nazi Germany is horrifically off-center")
- 'label_xy': {'NAZI GERMANY': (10.6, 50.9)},
+ # Belgium a little west, so occupied Belgium's first line (wider than the country) runs onto occupied France, not into
+ # Germany, with the plain name where the occupied one's second line goes; Portugal north of the train's line from the Spanish
+ # border to Lisbon, which ran through the name
+ 'label_xy': {'NAZI GERMANY': (10.6, 50.9), 'BELGIUM': (3.84, 50.537), 'PORTUGAL': (-8.02, 40.25)},
+ 'labels_tight': ['PORTUGAL'],
    # (zones1940_d: zones_dated.py carries the zones on to the border changes. 3 is German ground in Alsace and Moselle, annexed in
    # fact 2 Aug 1940, and 4 Eupen-Malmedy, Belgian until the attack and annexed 18 May 1940: there the occupier's hatching goes
    # on that day, as the map's border moves (dated_borders.py, same days))
@@ -44,7 +48,11 @@ JOURNEY = {
  # the date box in August and so was dropped for the whole clip)
  'labels_until': {'FRANCE': '1940-06-25', 'BELGIUM': '1940-05-28'},
  'labels_add': [('VICHY FRANCE', 2.6, 44.7, '1940-06-25'), ('NAZI-OCCUPIED\nFRANCE', 0.2, 47.9, '1940-06-25'),
-                ('NAZI-OCCUPIED\nBELGIUM', 4.6, 50.71, '1940-05-28')],
+                ('NAZI-OCCUPIED\nBELGIUM', 3.84, 50.71, '1940-05-28'),
+                # Spain named once the camera heads for Lisbon, north of the train's line through Madrid (left at the foot of the
+                # France view, it sat under the caption there and was never shown)
+                ('SPAIN', -4.3, 41.9, '1941-05-12T14:00')],
+ 'labels_hide': ['SPAIN'],
  # (occupied France west of the line of his ride from Paris to Vichy, clear of it; occupied Belgium's second line where BELGIUM
  # was, so the plain name stays put as NAZI-OCCUPIED comes in above it)
  'rename': {'GERMANY': 'NAZI GERMANY'},

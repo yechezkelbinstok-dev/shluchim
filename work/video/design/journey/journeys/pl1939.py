@@ -20,8 +20,11 @@ JOURNEY = {
  'rename': {'GERMANY': 'NAZI GERMANY'},
  # (the owner, Dec 13: Latvia, Estonia, Sweden, Finland had no names. The map's own spots are off the edge of these views or on
  # Riga's name; here, inside each country where the camera shows it)
- 'label_xy': {'LATVIA': (26.6, 56.35), 'ESTONIA': (26.0, 58.3), 'SWEDEN': (15.2, 56.95), 'FINLAND': (25.5, 61.3), 'NORWAY': (8.8, 60.8),
-               'IRELAND': (-8.2, 53.0), 'UNITED KINGDOM': (-1.6, 52.6), 'CANADA': (-64.5, 47.2), 'UNITED STATES': (-72.0, 42.4)},
+ 'label_xy': {'NAZI GERMANY': (12.6, 51.45), 'LATVIA': (26.6, 56.35), 'ESTONIA': (26.0, 58.3), 'SWEDEN': (15.2, 56.95), 'FINLAND': (25.5, 61.3), 'NORWAY': (8.8, 60.8),
+               'IRELAND': (-8.2, 53.0), 'UNITED KINGDOM': (-1.6, 52.6)},
+ # (the owner, Dec 13: "Why the hell is the US in New England? ... The US should not show if it has to show that far out." The
+ # crossing shows only a corner of the U.S. and of Canada, so neither is named)
+ 'labels_hide': ['UNITED STATES', 'CANADA'],
  # (the owner: once Poland has fallen the German-held part is not 'Poland'. From Warsaw's surrender (28 Sep 1939) the name
  # fades into 'Nazi-occupied Poland', on two lines so it stays within the part the Germans kept (the owner: one line ran across
  # into the Soviet part); their 'General Government', named so from 26 Oct)
@@ -32,7 +35,7 @@ JOURNEY = {
  'labels_add': [('NAZI-OCCUPIED\nPOLAND', 20.9, 51.3, '1939-09-28T12:00', [('1939-10-26', 21.6, 51.2)]),
                 # (the owner, Dec 13: occupied lands named like Poland. Bohemia and Moravia, held since 15 Mar 1939, under the
                 # name people use for it now, as with Warsaw)
-                ('NAZI-OCCUPIED\nCZECHIA', 15.2, 50.2, '1939-08-31T18:00')],
+                ('NAZI-OCCUPIED\nCZECHIA', 15.05, 49.85, '1939-08-31T18:00')],
  # (it lies under the caption in the view of the ride to Berlin: it goes under it there as the camera draws back, as a stop's
  # name would, rather than being left off the whole clip)
  'labels_slide': ['NAZI-OCCUPIED\nCZECHIA'],
