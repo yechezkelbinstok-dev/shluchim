@@ -73,7 +73,7 @@ def build(J):
             d = (path[-1][2] + math.hypot(x - path[-1][0], y - path[-1][1])) if path else 0.0
             path.append([x, y, d])
         legs.append({'d0': d0, 'd1': path[-1][2], 'mode': L['mode'], 'dep': L['dep'], 'arr': L['arr'], 'a': L['a'], 'b': L['b'],
-                     'paced': L.get('paced', False),   # (it was dropped here, so a 'paced' leg still stopped the clock: Dec 13)
+                     'paced': L.get('paced', False), 'ride': L.get('ride'),   # (it was dropped here, so a 'paced' leg still stopped the clock: Dec 13)
                      'box': [min(p[0] for p in xy), min(p[1] for p in xy), max(p[0] for p in xy), max(p[1] for p in xy)],
                      'km': sum(hav(p, q) for p, q in zip(pts, pts[1:]))})
     # ---- the clock
@@ -195,7 +195,10 @@ def build(J):
             ov = [(x, o) for x, o in ov if o > 0]
             if ov and sum(o for x, o in ov) >= (arr_ - dep).total_seconds() - 1:
                 T = sum(x[2] * o / (x[1] - x[0]).total_seconds() for x, o in ov)
-            r = min(R0, T / 2)
+            # a leg given its own time on screen ('ride': seconds): long enough to watch him go, and the clock only slows for it,
+            # never stops (fr1940: at the span's pace the ride to Vichy was gone in a fifth of a second: the owner, Dec 13)
+            if L0.get('ride'): T = float(L0['ride'])
+            r = min(R0, T / 2) if not L0.get('ride') else min(0.15, T / 4)   # (a 'ride' at an even pace, so the clock under it is even)
             tau = np.linspace(0, T, max(2, int(T * FPS * 4))); vel = np.minimum(1, np.minimum(tau / r, (T - tau) / r)); vel = vel * vel * (3 - 2 * vel)
             pos = np.r_[0, np.cumsum((vel[1:] + vel[:-1]) / 2 * np.diff(tau))]; pos = pos / pos[-1] * Ls      # screen arc-length done by tau
             t0 = t; motion.append((t0, T, tau, pos, sig, ds))
@@ -381,7 +384,7 @@ def build(J):
         for t in json.load(open(f'out/{cv}.json')).get('towns', []):
             if jewish(t[2]) != t[2]: rename[t[2]] = jewish(t[2])
     rename.update({'Goteborg': 'Göteborg'}); rename.update(J.get('rename', {}))
-    return {'canvas': J['canvas'], 'zones': zones, 'rename': rename, 'marks': marks, 'layers': [{k_: v for k_, v in L.items() if k_ in ('canvas', 's', 'x0', 'y0', 'z0')} for L in LAYERS], 'title': J.get('title', ''), 'tint': J.get('tint', {}), 'stop_date': J.get('stop_date'), 'town_from': town_from, 'labels_add': labels_add, 'labels_slide': J.get('labels_slide', []), 'labels_hide': J.get('labels_hide', []), 'labels_tight': J.get('labels_tight', []), 'labels_small': J.get('labels_small', []), 'label_xy': label_xy, 'labels_until': labels_until, 'year_until': J.get('year_until'), 'name_zone': nz, 'name_full': J.get('name_full', []), 'sides': J.get('sides', {}), 'month_only': J.get('month_only'),
+    return {'canvas': J['canvas'], 'zones': zones, 'rename': rename, 'marks': marks, 'layers': [{k_: v for k_, v in L.items() if k_ in ('canvas', 's', 'x0', 'y0', 'z0')} for L in LAYERS], 'title': J.get('title', ''), 'tint': J.get('tint', {}), 'stop_date': J.get('stop_date'), 'town_from': town_from, 'labels_add': labels_add, 'labels_slide': J.get('labels_slide', []), 'labels_hide': J.get('labels_hide', []), 'labels_tight': J.get('labels_tight', []), 'labels_small': J.get('labels_small', []), 'towns_off': J.get('towns_off', []), 'towns_hide': J.get('towns_hide', []), 'label_xy': label_xy, 'labels_until': labels_until, 'year_until': J.get('year_until'), 'name_zone': nz, 'name_full': J.get('name_full', []), 'sides': J.get('sides', {}), 'month_only': J.get('month_only'),
             'path': [[round(p[0], 1), round(p[1], 1)] for p in path], 'pathd': [round(p[2], 1) for p in path],
             'legs': [{'d0': round(L['d0'], 1), 'd1': round(L['d1'], 1), 'mode': L['mode']} for L in legs],
             'places': list(places.values()), 'captions': caps,

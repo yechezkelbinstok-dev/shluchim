@@ -17,6 +17,8 @@ JOURNEY = {
  'canvas': 'w1940', 'north_up': False, 'sharp': 1.25, 'simplify': 0.15, 'smooth': 2,
  # (m1930us as in pl1939, for the arrival in New York)
  'layers': [('m1930us', (1.6, 2.4)), ('w1940fr', (2.5, 3.5)), ('w1939ny', (12.0, 16.0))],
+ 'towns_off': ['m1930us', 'w1939ny'],   # (New York alone on the arrival: no Boston, Hartford... from the 1929-30 visit: the owner, Dec 13)
+ 'towns_hide': ['Boston'],   # (and the world map's own American towns besides New York)
  'zones': {'bin': 'zones1940_d', 'layer': 'w1940fr', 'day0': '1940-05-09', 'land': ['France', 'French Third Republic', 'Vichy France', 'Belgium', 'Netherlands', 'Luxembourg'],
            'occ': {1: 'Germany', 2: 'Vichy', 3: 'Germany', 4: 'Germany'}, 'calm': '1940-06-25', 'fade': {2: ('1940-06-28', 4)},
            'fade_out': {3: '1940-08-02', 4: '1940-05-18'},
@@ -69,8 +71,9 @@ JOURNEY = {
  'through': ['Toulouse'],
  'start': '1940-05-09T18:00',
  'legs': [
-  dict(a='Paris', b='Vichy', mode='rail', dep='1940-06-11T07:00', arr='1940-06-11T18:00', paced=True),   # (the clock keeps its pace: it slowed to a crawl
-       # for the ride, and the Germans seemed to stop as he left: the owner, Dec 13)
+  dict(a='Paris', b='Vichy', mode='rail', dep='1940-06-11T07:00', arr='1940-06-11T18:00', ride=1.0),   # (1 s on screen at an even pace, the clock slowed to about a
+       # sixth for it, never stopped: at the clock's full pace the ride was gone in a fifth of a second, and stopped for it, the
+       # Germans seemed to pause as he left: the owner, Dec 13. The ride is one day: they reached Vichy erev Shavuos toward evening)
   dict(a='Vichy', b='Nice', mode='rail', via=['Lyon', 'Marseille'], dep='1940-08-28T08:00', arr='1940-08-29T10:00'),
   dict(a='Nice', b='Marseille', mode='rail', dep='1941-05-12T09:00', arr='1941-05-12T15:00'),
   dict(a='Marseille', b='Toulouse', mode='rail', dep='1941-06-06T08:00', arr='1941-06-06T16:00'),
@@ -82,8 +85,9 @@ JOURNEY = {
  'holds': [('1940-05-09T18:00', 1.5), ('1941-04-17T00:00', 2.0), ('1941-06-23T10:00', 1.0)],
  # the invasion of France at a set pace, seven weeks in about fourteen seconds, in pieces of a few days (as in pl1939), and on
  # at the same pace to 1 July, so the armistice, the Germans moving down the Atlantic coast and Vichy France are seen
- 'spans': _even('1940-05-09T18:00', '1940-07-08T00:00', 17.9, 20),   # (on to 8 July at the same pace: the Germans pulled back to the
- # demarcation line from the ground south of it they had taken, Lyon last, in the night of 6-7 July)
+ 'spans': _even('1940-05-09T18:00', '1940-07-08T12:00', 18.05, 20),   # (on to 8 July at the same pace: the Germans pulled back to the
+ # demarcation line from the ground south of it they had taken, Lyon last, in the night of 6-7 July; half a day more, so the last of
+ # it is done before the clock speeds up)
  'clock_smooth': 0.6,   # (journey.py: the clock's speed changes smoothly, never overshooting)
  'stay': (0.4, 0.45), 'speed': 300, 'cam_speed': 450, 'passes': 8, 'ramp': 0.6, 'run_floor': 1.6, 'tail': 3.5,
  'captions': [

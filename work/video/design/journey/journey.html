@@ -237,9 +237,13 @@ function buildLabels() {
   const zr = i => [maps[i].z0, i + 1 < maps.length ? maps[i + 1].z0 : Infinity];
   const pts = [...C.places.map(q => [q.x, q.y]), ...(C.marks || []).map(q => [q.x, q.y])];
   const towns = new Map();
-  maps.forEach((m, i) => { for (const [x0, y0, n0, rk] of m.F.towns || []) { const [x, y] = m.tr(x0, y0), n = (C.rename || {})[n0] || n0.replace(/\s+/g, ' ');
+  // (journey.py 'towns_off': maps whose own town names stay off. The war clips' arrival in New York in 1941 names New York
+  // alone: the film is one story, and Boston, Hartford and the rest belong to his 1929-30 visit, not to 1941: the owner, Dec 13)
+  const off = i => (C.towns_off || []).includes(i ? LAY[i - 1].canvas : C.canvas);
+  maps.forEach((m, i) => { if (off(i)) return; for (const [x0, y0, n0, rk] of m.F.towns || []) { const [x, y] = m.tr(x0, y0), n = (C.rename || {})[n0] || n0.replace(/\s+/g, ' ');
       if (taken.has(n) || pts.some(p => Math.hypot(p[0] - x, p[1] - y) < 6)) continue;
       // a town named only from a date (journey.py's TOWN_FROM): left off if that is after the clip, else it comes in then
+      if ((C.towns_hide || []).includes(n)) continue;   // (journey.py 'towns_hide': Boston on the world map in 1941, as above)
       const tf = (C.town_from || {})[n]; if (tf === -1) continue;
       const zmin = Math.max(zr(i)[0], [0, 0, 0.7, 1.2, 3.0, 6.0][Math.min(rk, 5)]); const t = towns.get(n);
       if (!t) towns.set(n, { kind: 'town', text: n, x, y, prio: 3, rank: rk, zmin, zmax: Infinity, f0: tf > 0 ? tf : undefined });

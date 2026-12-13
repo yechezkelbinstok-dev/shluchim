@@ -353,6 +353,51 @@ def reach(T, area, src):
                 tj = tl[j]; nr = r if r > tj else tj
                 if nr < R_[j]: R_[j] = nr; push(heap, (nr, j))
     return np.array(R_, np.float32).reshape(Hh + 2, Wp)[1:-1, 1:-1]
+# ---- a speed limit: no part of a front moves faster than VMAX km a day (at the clip's 0.055 day a frame and about 0.83 screen px
+# a km, 130 km a day is 6 px a frame: a steady slide). Where the times are flat (a whole patch with one time: the reach above
+# gives every place cut off behind a later place that same later time, and the withdrawal's averaging leaves wide stretches
+# nearly level) the patch flipped in one frame, a jump (the owner, Dec 13: "I hate jumps"). As in zones1915.py: pushed later
+# (each place no sooner than its earliest neighbour plus the time to cross at VMAX) and pulled earlier (the same backwards in
+# time, from the ground that never changes), the two averaged so a fast stretch is spread evenly round its traced date, then
+# pushed once more so the limit holds. Exact (cell by cell in order of time), not stepped
+VMAX = 130.0
+def push(T0, area, src):
+    import heapq
+    Hh, Ww = T0.shape; Wp = Ww + 2
+    A_ = np.zeros((Hh + 2, Wp), bool); A_[1:-1, 1:-1] = area; S_ = np.zeros_like(A_); S_[1:-1, 1:-1] = src & ~area
+    Tp = np.full((Hh + 2, Wp), BIG, np.float64); Tp[1:-1, 1:-1] = np.where(area, T0, BIG)
+    aflat = bytearray(A_.ravel().astype(np.uint8).tobytes()); tl = Tp.ravel().tolist(); D_ = [float(BIG)] * len(tl); done = bytearray(len(tl))
+    c1, c2 = kmr / VMAX, kmr * 1.41421 / VMAX
+    heap = [(0.0, i) for i in np.flatnonzero(S_.ravel()).tolist()]
+    for _, i in heap: D_[i] = 0.0
+    # a piece of ground the sources do not touch over land (an island: Zeeland, Re, Oleron) spreads from its own first place
+    lab_, nI = nd.label(A_, structure=np.ones((3, 3))); tch = np.zeros(nI + 1, bool)
+    tch[np.unique(lab_[cv2.dilate(S_.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool) & A_])] = True
+    for c_ in np.nonzero(~tch[1:])[0] + 1:
+        cells = np.flatnonzero((lab_ == c_).ravel()); i = int(cells[np.argmin(Tp.ravel()[cells])]); D_[i] = tl[i]; heap.append((tl[i], i))
+    heapq.heapify(heap); offs = ((-Wp - 1, c2), (-Wp, c1), (-Wp + 1, c2), (-1, c1), (1, c1), (Wp - 1, c2), (Wp, c1), (Wp + 1, c2)); pop, pu = heapq.heappop, heapq.heappush
+    while heap:
+        r, i = pop(heap)
+        if done[i]: continue
+        done[i] = 1
+        for o, c in offs:
+            j = i + o
+            if aflat[j] and not done[j]:
+                tj = tl[j]; nr = r + c
+                if tj > nr: nr = tj
+                if nr < D_[j]: D_[j] = nr; pu(heap, (nr, j))
+    D = np.array(D_, np.float32).reshape(Hh + 2, Wp)[1:-1, 1:-1]; got = area & (D < BIG)
+    # (every piece is reached now: islands from their own first place)
+    return np.where(got, D, T0).astype(np.float32), got
+def limit(T0, area, src_fwd, src_back, end):
+    D1, r1 = push(np.where(area, T0, 0).astype(np.float32), area, src_fwd)
+    D2, r2 = push(np.where(area, end - T0, 0).astype(np.float32), area, src_back); D2 = end - D2
+    TL = np.where(r1 & r2, (D1 + D2) / 2, np.where(r1, D1, np.where(r2, D2, T0))).astype(np.float32)
+    TL, _ = push(np.where(area, TL, 0).astype(np.float32), area, src_fwd)
+    return np.where(area, TL, T0).astype(np.float32)
+def flat_km2(T, area):                                      # ground whose front moves faster than VMAX (a check)
+    gy, gx = np.gradient(np.where(area, T, np.nan)); v = kmr / np.maximum(np.hypot(gx, gy), 1e-9)
+    return round(float((area & (v > VMAX * 1.5)).sum()) * kmr * kmr)
 t_ = time.time(); TR = reach(TH, DOM, GH); print('reach', round(time.time() - t_), 's', flush=True)
 for it in range(10):                                        # islands, one ring out at a time
     left = DOM & (TR >= BIG)
@@ -387,6 +432,9 @@ for t in np.arange(3.2, float(TR[DOM].max()), 0.05):
         Tf[sl][m_] = np.minimum(Tf[sl][m_], t + d_[m_] / 60); npk += 1
 TR = np.where(DOM, np.minimum(TR, Tf), TR).astype(np.float32)
 print('small pockets closed:', npk, 'in', round(time.time() - t_), 's')
+t_ = time.time(); fb = flat_km2(TR, DOM & (TR < BIG))
+TR, _ = push(TR, DOM & (TR < BIG), GH)   # (forward only: pulled back from the free south, the pockets (Dunkirk, the Vosges) went a week early)
+print('speed limit on the advance:', fb, 'km2 too fast before,', flat_km2(TR, DOM), 'after, in', round(time.time() - t_), 's', flush=True)
 def at(T, lo, la):
     x, y = np.round(px(lo, la)).astype(int); w = T[y - 1:y + 2, x - 1:x + 2][DOM[y - 1:y + 2, x - 1:x + 2]]; return float(np.median(w)) if w.size else float('nan')
 err = [(nm, at(TR, lo, la) - d, at(TH, lo, la) - d) for nm, lo, la, d, src in used]
@@ -438,6 +486,8 @@ for nm, lo, la, d, src in WITHDRAW:
 t_ = time.time(); TW = solve(BEY, KW).astype(np.float32); TW = np.maximum(TW, TR + 0.5)
 TW = np.where(BEY, reach(np.where(BEY, TW, 0).astype(np.float32), BEY, FREEZ & ~BEY), 0).astype(np.float32)
 lw = BEY & (TW >= BIG); TW[lw] = d1('1940-07-07T06:00')
+fb = flat_km2(TW, BEY); TW = limit(TW, BEY, FREEZ & ~BEY, OCC, float(TW[BEY].max()) + 1); TW = np.maximum(TW, TR + 0.5)
+print('speed limit on the withdrawal:', fb, 'km2 too fast before,', flat_km2(TW, BEY), 'after')
 print('withdrawal: from', round(float(TW[BEY].min()), 2), 'to', round(float(TW[BEY].max()), 2), 'in', round(time.time() - t_), 's;', int(lw.sum()), 'cells not reached')
 for nm, lo, la, d, src in WITHDRAW: print(f'   {nm}: {at(TW, lo, la) - day(d):+.2f}' if BEY[tuple(np.round(px(lo, la)).astype(int)[::-1])] else '', end='')
 print()
