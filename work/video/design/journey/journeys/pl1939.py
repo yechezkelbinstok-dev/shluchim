@@ -22,8 +22,10 @@ JOURNEY = {
  # fades into 'Nazi-occupied Poland', on two lines so it stays within the part the Germans kept (the owner: one line ran across
  # into the Soviet part); their 'General Government', named so from 26 Oct)
  'labels_until': {'POLAND': '1939-09-28T12:00'},
- # (at 51.3 N, near Radom: lower down, the caption covers it once the camera draws back, so it was never shown)
- 'labels_add': [('NAZI-OCCUPIED\nPOLAND', 20.9, 51.3, '1939-09-28T12:00')],
+ # (at 51.3 N, near Radom: lower down, the caption covers it once the camera draws back, so it was never shown. On 26 Oct,
+# when the west is annexed and the rest made the General Government, it glides into the middle of the General Government;
+# the owner, Dec 13: it should not stay in the same place after the General Government is established)
+ 'labels_add': [('NAZI-OCCUPIED\nPOLAND', 20.9, 51.3, '1939-09-28T12:00', [('1939-10-26', 21.6, 51.2)])],
  # (zones1939_d: zones_dated.py carries the zones on to the border changes. The states for ground annexed on some day let go of
  # the occupier's colour and hatching that day, as the map's border changes come in (dated_borders.py, same days): 3 annexed to
  # the Reich and 6 given to Slovakia, 4 handed to Lithuania, 2 Western Ukraine and 5 Western Belarus, annexed by the Soviets.
@@ -34,7 +36,7 @@ JOURNEY = {
            # Bohemia and Moravia, held by Germany since 15 Mar 1939: the occupier's colour and hatching, like occupied Poland
            # (the owner, Dec 13: Czechia must show clearly under Nazi control)
            'whole': {'Protectorate of Bohemia and Moravia': '1939-03-15'}},
- 'tint': {'Germany': '#aac0e2', 'Nazi Germany': '#aac0e2', 'occupied:Germany': '#c9d7ec', 'Danzig': '#aac0e2', 'Protectorate of Bohemia and Moravia': '#c9d7ec',
+ 'tint': {'Germany': '#8e9cb6', 'Nazi Germany': '#8e9cb6', 'occupied:Germany': '#bcc6d8', 'Danzig': '#8e9cb6', 'Protectorate of Bohemia and Moravia': '#bcc6d8',
           'Poland': '#f1d0c2', 'General Government': '#f1d0c2', 'Lithuania': '#e8dcc0', 'Latvia': '#d8e2c8', 'Estonia': '#e2d4ea', 'Finland': '#d3e0ef',
           'Soviet Union': '#b9d2ac', 'Union of Soviet Socialist Republics': '#b9d2ac', 'Sweden': '#e6dcef', 'Norway': '#efe0b4',
           'Kingdom of Norway': '#efe0b4', 'Denmark': '#f0d6c0', 'Slovakia': '#e2d4ea', 'Hungary': '#e6d8c4', 'Kingdom of Hungary': '#e6d8c4',
@@ -62,17 +64,27 @@ JOURNEY = {
  ],
  # (short stops so the long captions can be read: leaving Warsaw, arriving in New York; none at Otvotsk, so the invasion
  # never stops)
- 'holds': [('1939-12-14T20:00', 2.0), ('1940-03-18T12:00', 1.0)],
+ # (Dec 13: a longer stop at the Warsaw departure and a stop in Berlin over Shabbos, for the two rescue captions and so Berlin is
+ # given its weight)
+ 'holds': [('1939-12-14T20:00', 3.0), ('1939-12-16T12:00', 1.5), ('1940-03-18T12:00', 1.0)],
  # the invasion at a set pace: five weeks in about fourteen seconds; the rest of the stays quick. Cut into pieces of a few
  # days (as in ru1915), so the clock stays even through it: one long span bent the clock, slow at first and racing at the end
- 'spans': _even('1939-08-31T18:00', '1939-10-06T00:00', 14.0, 12),
+ # (Dec 13: then Oct - Dec in Warsaw at about two weeks a second, not ten weeks in two seconds: time to read the rescue caption,
+ # and the annexations of 26 Oct - 21 Nov are seen)
+ 'spans': _even('1939-08-31T18:00', '1939-10-06T00:00', 14.0, 12) + _even('1939-10-06T00:00', '1939-12-14T00:00', 6.0, 4),
  'stay': (0.4, 0.45), 'speed': 300, 'cam_speed': 450, 'passes': 8, 'ramp': 0.6, 'run_floor': 1.6, 'tail': 3.5,
  'captions': [
   # (approved by the owner, Dec 13: Otvotsk and Warsaw are both in Poland, so not 'leaves', which read as an escape)
   dict(text='The Nazis invade Poland, and the war begins. Days later the Frierdiker Rebbe moves from Otvotsk to nearby Warsaw', **{'from': '1939-08-31T18:00', 'to': '1939-09-12T00:00'}),
   dict(text='German bombs set the house he is in on fire, and he escapes to another part of the city. He stays in Warsaw through the siege and the bombing', **{'from': '1939-09-13T00:00', 'to': '1939-10-08T00:00'}),
-  dict(text='After a huge rescue effort by chassidim in America, who reached the highest levels of the U.S. government, the Frierdiker Rebbe and his family are brought out of Nazi-occupied Warsaw. Three days later they reach Riga', **{'from': '1939-12-14T12:00', 'to': '1939-12-19T00:00'}),
-  dict(text='He leaves Riga for Sweden, and from there sails for New York', **{'from': '1940-03-04T06:00', 'to': '1940-03-18T12:00'}),
+  # (the owner, Dec 13: more weight on the German officers who got him out and on Berlin. veyadata per525/per528: Major Ernst
+  # Bloch of German military intelligence (the Abwehr), sent by Admiral Canaris after Agudas Chabad's efforts through the U.S.
+  # government, led the rescue from Warsaw and himself rode the train to Berlin (German Wikipedia); in Berlin he handed them on,
+  # so the officers are not said to go on to Riga. Up through Oct - Dec in Warsaw, while the effort went on)
+  dict(text='After a huge rescue effort by chassidim in America, who reached the highest levels of the U.S. government, German army officers come to take the Frierdiker Rebbe and his family out of Nazi-occupied Warsaw', **{'from': '1939-10-12T00:00', 'to': '1939-12-14T21:00'}),
+  dict(text='The officers escort them by train to Berlin, the heart of Nazi Germany. From there they go on to Riga', **{'from': '1939-12-14T23:00', 'to': '1939-12-19T00:00'}),
+  # (the owner, Dec 13: say he flew; veyadata: Monday 24 Adar I by air to Stockholm)
+  dict(text='He flies from Riga to Stockholm, and from there sails for New York', **{'from': '1940-03-04T06:00', 'to': '1940-03-18T12:00'}),
   # (on arrival, not before: owner, Dec 13, of the Chicago caption)
   dict(text='The Frierdiker Rebbe arrives in New York', **{'from': '1940-03-18T12:00', 'to': '1940-03-20T00:00'}),
  ],

@@ -33,14 +33,14 @@ JOURNEY = {
    # fact 2 Aug 1940, and 4 Eupen-Malmedy, Belgian until the attack and annexed 18 May 1940: there the occupier's hatching goes
    # on that day, as the map's border moves (dated_borders.py, same days))
    # from the armistice (in force 25 June) the front becomes the demarcation line. The rest of France, under the Vichy
-   # government, takes a grey of its own, fading in from 26 June, with no hatching (not occupied until Nov 1942): never the
-   # free France colour (the owner: it must never look like a free France still standing), and not Germany's (the owner,
-   # Dec 13: "It makes kind of no sense that Vichy France and Nazi Germany are the same color"). Nazi Germany itself is the
-   # darkest blue, the ground it occupies a lighter one with hatching ('occupied:Germany'). The zone grid reaches 54 N, so all
+   # government, takes a lighter version of the occupied ground's colour, fading in from 26 June, with no hatching (not
+   # occupied until Nov 1942): never the free France colour (the owner: it must never look like a free France still standing),
+   # and not Germany's (the owner, Dec 13: "a lighter version of the color of the occupied parts"). Nazi Germany itself is the
+   # darkest, a steel grey, the ground it occupies a lighter one with hatching ('occupied:Germany'). The zone grid reaches 54 N, so all
    # of the Netherlands is on it (zones1940.py PY)
  'labels_add': [('VICHY FRANCE', 2.6, 44.7, '1940-06-26')],
  'rename': {'GERMANY': 'NAZI GERMANY'},
- 'tint': {'France': '#f0e0cc', 'Vichy France': '#f0e0cc', 'Germany': '#86a2d3', 'Nazi Germany': '#86a2d3', 'occupied:Germany': '#c9d7ec', 'Vichy': '#9ea1a9', 'Belgium': '#e4e4d2', 'Netherlands': '#e4e4d2',
+ 'tint': {'France': '#f0e0cc', 'Vichy France': '#f0e0cc', 'Germany': '#8e9cb6', 'Nazi Germany': '#8e9cb6', 'occupied:Germany': '#bcc6d8', 'Vichy': '#d3dae6', 'Belgium': '#e4e4d2', 'Netherlands': '#e4e4d2',
           'Luxembourg': '#e4e4d2', 'Switzerland': '#ecd6d6', 'Swiss Confederation': '#ecd6d6', 'Italy': '#d6e4d0', 'Spain': '#efe4d0', 'Francoist Spain': '#efe4d0',
           'Portugal': '#e2dcea', 'United Kingdom': '#ead8d8', 'Channel Islands': '#ead8d8', 'Ireland': '#d6e4d0', 'Canada': '#e6dbe2', 'Dominion of Canada': '#e6dbe2'},
  'networks': {'rail': [('../ne_roads/rail_sw.geojson', 1.0)]}, 'box': (-10.5, 35.5, 11, 52),

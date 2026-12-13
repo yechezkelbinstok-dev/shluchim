@@ -338,8 +338,12 @@ def build(J):
     town_from = {n: (-1 if D(d) > dates[-1] else int(np.searchsorted(np.array(dates, dtype='datetime64[ms]'), np.datetime64(D(d)))))
                  for n, d in TOWN_FROM.items() if D(d) > dates[0]}
     # names that come onto the map at a date, drawn as a country's name ('labels_add': (name, lon, lat, date); Vichy France)
-    labels_add = [{'name': n, 'x': round(float(px(lo, la)[0]), 1), 'y': round(float(px(lo, la)[1]), 1),
-                   'f0': int(np.searchsorted(np.array(dates, dtype='datetime64[ms]'), np.datetime64(D(d))))} for n, lo, la, d in J.get('labels_add', [])]
+    # (a fifth item moves it later: [(date, lon, lat), ...], each a glide from where it was; Nazi-occupied Poland into the
+    # General Government when the west is annexed)
+    fidx = lambda d: int(np.searchsorted(np.array(dates, dtype='datetime64[ms]'), np.datetime64(D(d))))
+    labels_add = [{'name': q[0], 'x': round(float(px(q[1], q[2])[0]), 1), 'y': round(float(px(q[1], q[2])[1]), 1), 'f0': fidx(q[3]),
+                   'moves': [[fidx(d), round(float(px(lo, la)[0]), 1), round(float(px(lo, la)[1]), 1)] for d, lo, la in (q[4] if len(q) > 4 else [])]}
+                  for q in J.get('labels_add', [])]
     # a country's name put at a place of the itinerary's choosing ('label_xy': {name: (lon, lat)}; Nazi Germany in the France
     # clip, where the sharper map's own spot is at the far west of the country)
     label_xy = {n: [round(float(px(lo, la)[0]), 1), round(float(px(lo, la)[1]), 1)] for n, (lo, la) in J.get('label_xy', {}).items()}
