@@ -1,6 +1,7 @@
 # The Rebbe and Rebbetzin get out of France, 5 Sivan 5700 - 28 Sivan 5701 (11 Jun 1940 - 23 Jun 1941), as one continuous shot.
-# Stops and dates: veyadata route ramam, stops 53-59 (sources there): by train from Paris to Vichy, arriving erev Shavuos toward
-# evening; Vichy, Hotel Chateau d'Eau, until Av; Nice, Hotel Rochambeau, from 18-25 Av (29 Aug) for almost a year; the visas at the
+# Stops and dates: veyadata route ramam, stops 53-59 (sources there): by train from Paris to Vichy, leaving on 4 Sivan (10 Jun; the
+# Nice police papers) and arriving erev Shavuos toward evening; Vichy, Hotel Chateau d'Eau, until 22 Aug (the police papers); Nice,
+# Hotel Rochambeau, from 18-25 Av (22-29 Aug) for almost a year, still there on 8 Iyar 5701 (5 May 1941); the visas at the
 # American consulate in Marseille on 20 Nissan 5701 (17 Apr 1941); Marseille their last address (when they moved there is not
 # known: Iyar-Sivan); one night in Toulouse (uncertain); out of France at Cerbère; across Spain and Portugal to Lisbon, there on
 # 16 Sivan (11 Jun 1941); on 17 Sivan the Serpa Pinto; New York on Monday 28 Sivan (23 Jun 1941).
@@ -81,10 +82,12 @@ JOURNEY = {
  'through': ['Toulouse'],
  'start': '1940-05-09T18:00',
  'legs': [
-  dict(a='Paris', b='Vichy', mode='rail', dep='1940-06-11T07:00', arr='1940-06-11T18:00', ride=2.0),   # (2 s on screen at an even pace (1 s was too quick: the owner, Dec 13), the clock
-       # slowed for it, never stopped: at the clock's full pace the ride was gone in a fifth of a second, and stopped for it, the
-       # Germans seemed to pause as he left: the owner, Dec 13. The ride is one day: they reached Vichy erev Shavuos toward evening)
-  dict(a='Vichy', b='Nice', mode='rail', via=['Lyon', 'Marseille'], dep='1940-08-28T08:00', arr='1940-08-29T10:00'),
+  dict(a='Paris', b='Vichy', mode='rail', dep='1940-06-10T09:00', arr='1940-06-11T18:00', ride=1.8),   # (they left Paris on Monday 4 Sivan,
+       # 10 June (the Nice police papers), and reached Vichy erev Shavuos toward evening (the Rebbetzin): a day and a half, the hour
+       # they left not known. Before, the ride started on the 11th, so its 11 hours took 1.8 s and the clock ran at a thirteenth:
+       # "it still feels like the Nazis just pause for them to leave" (the owner, Dec 13). Now the war runs at about a quarter of
+       # its pace under the ride, and the ride is 1.8 s (1 s was too quick: the owner, Dec 13)
+  dict(a='Vichy', b='Nice', mode='rail', via=['Lyon', 'Marseille'], dep='1940-08-22T09:00', arr='1940-08-23T10:00'),   # (in Vichy until 22 Aug: the Nice police papers)
   dict(a='Nice', b='Marseille', mode='rail', dep='1941-05-12T09:00', arr='1941-05-12T15:00'),
   dict(a='Marseille', b='Toulouse', mode='rail', dep='1941-06-06T08:00', arr='1941-06-06T16:00'),
   dict(a='Toulouse', b='Lisbon', mode='rail', via=['Cerbère', 'Barcelona', 'Madrid'], dep='1941-06-07T08:00', arr='1941-06-10T20:00'),
@@ -92,7 +95,7 @@ JOURNEY = {
        (-74.02, 40.55), (-74.03, 40.69), (-74.017, 40.73)], dep='1941-06-12T12:00', arr='1941-06-23T10:00'),
  ],
  # (short stops so the captions can be read: the visas, arriving in New York)
- 'holds': [('1940-05-09T18:00', 1.5), ('1941-04-17T00:00', 2.0), ('1941-06-23T10:00', 1.0)],
+ 'holds': [('1940-05-09T18:00', 1.5), ('1941-04-17T00:00', 3.0), ('1941-06-23T10:00', 1.0)],
  # the invasion of France at a set pace, seven weeks in about fourteen seconds, in pieces of a few days (as in pl1939), and on
  # at the same pace to 1 July, so the armistice, the Germans moving down the Atlantic coast and Vichy France are seen
  'spans': _paced('1940-05-09T18:00', '1940-07-09T12:00'),   # (the pace from zones1940.py, so the fronts slide evenly: the owner, Dec 13, "I hate jumps"; on to 9 July)   # (on to 8 July at the same pace: the Germans pulled back to the
@@ -102,8 +105,12 @@ JOURNEY = {
  'stay': (0.4, 0.45), 'speed': 300, 'cam_speed': 450, 'passes': 8, 'ramp': 0.6, 'run_floor': 1.6, 'tail': 3.5,
  'captions': [
   dict(text='As the Nazis close in on Paris, the Rebbe and Rebbetzin flee by train to Vichy', **{'from': '1940-06-05T00:00', 'to': '1940-06-22T00:00'}),
-  dict(text='They move on to Nice, where they wait almost a year for visas', **{'from': '1940-08-27T00:00', 'to': '1941-01-15T00:00'}),
-  dict(text='After nearly a year of trying, the Rebbe and Rebbetzin finally get their visas, in Marseille', **{'from': '1941-04-17T00:00', 'to': '1941-05-20T00:00'}),
+  dict(text='They move on to Nice, where they wait almost a year for visas', **{'from': '1940-08-21T00:00', 'to': '1941-01-15T00:00'}),
+  # (they still lived in Nice: the papers had gone to the American consulate in Marseille, and the visas were given there on 20 Nissan.
+  # Before, it said only "in Marseille", while the dot sat in Nice, and stayed up as the dot went on to Marseille a month later;
+  # with the caption before it, two in a row said "almost a year": the owner, Dec 13, "very confused about the dates and the visas
+  # and the Nice and Marseille thing". It goes before they leave Nice)
+  dict(text='The Rebbe and Rebbetzin finally get their visas, from the American consulate in Marseille', **{'from': '1941-04-17T00:00', 'to': '1941-05-01T00:00'}),
   dict(text='They cross Spain to Lisbon, Portugal', **{'from': '1941-06-06T00:00', 'to': '1941-06-11T12:00'}),
   dict(text='They sail from Lisbon on the Serpa Pinto', **{'from': '1941-06-11T12:00', 'to': '1941-06-23T10:00'}),
   # (on arrival, not before)
