@@ -255815,7 +255815,7 @@
      "heb": "י\"א שבט תר\"צ"
     },
     {
-     "text": "President Hoover receives him at the White House",
+     "text": "He goes on to Detroit and St. Louis",
      "place": {
       "name": "Chicago",
       "name_he": "שיקגו",
@@ -255823,6 +255823,80 @@
       "lat": 41.878,
       "lon": -87.63,
       "veyadata": "p108",
+      "coordCertainty": "גבוהה",
+      "coordHow": "veyadata"
+     },
+     "to": {
+      "name": "St. Louis",
+      "name_he": "סנט לואיס",
+      "country_he": "ארצות הברית",
+      "lat": 38.627,
+      "lon": -90.199,
+      "veyadata": "p111",
+      "coordCertainty": "גבוהה",
+      "coordHow": "veyadata"
+     },
+     "via": [
+      {
+       "name": "Detroit",
+       "name_he": "דטרויט",
+       "country_he": "ארצות הברית",
+       "lat": 42.331,
+       "lon": -83.046,
+       "veyadata": "p110",
+       "coordCertainty": "גבוהה",
+       "coordHow": "veyadata"
+      }
+     ],
+     "date": "1930-04-27",
+     "heb": "כ\"ט ניסן תר\"צ"
+    },
+    {
+     "text": "In Boston the Governor receives him",
+     "place": {
+      "name": "St. Louis",
+      "name_he": "סנט לואיס",
+      "country_he": "ארצות הברית",
+      "lat": 38.627,
+      "lon": -90.199,
+      "veyadata": "p111",
+      "coordCertainty": "גבוהה",
+      "coordHow": "veyadata"
+     },
+     "to": {
+      "name": "Boston",
+      "name_he": "בוסטון",
+      "country_he": "ארצות הברית",
+      "lat": 42.36,
+      "lon": -71.059,
+      "veyadata": "p112",
+      "coordCertainty": "גבוהה",
+      "coordHow": "veyadata"
+     },
+     "via": [
+      {
+       "name": "New York",
+       "name_he": "ניו יורק",
+       "country_he": "ארצות הברית",
+       "lat": 40.713,
+       "lon": -74.006,
+       "veyadata": "p096",
+       "coordCertainty": "גבוהה",
+       "coordHow": "veyadata"
+      }
+     ],
+     "date": "1930-06-24",
+     "heb": "כ\"ח סיון תר\"צ"
+    },
+    {
+     "text": "President Hoover receives him at the White House",
+     "place": {
+      "name": "Boston",
+      "name_he": "בוסטון",
+      "country_he": "ארצות הברית",
+      "lat": 42.36,
+      "lon": -71.059,
+      "veyadata": "p112",
       "coordCertainty": "גבוהה",
       "coordHow": "veyadata"
      },
@@ -255838,23 +255912,23 @@
      },
      "via": [
       {
-       "name": "Detroit",
-       "name_he": "דטרויט",
+       "name": "Worcester, MA",
+       "name_he": "וורסטר",
        "country_he": "ארצות הברית",
-       "lat": 42.331,
-       "lon": -83.046,
-       "veyadata": "p110",
+       "lat": 42.263,
+       "lon": -71.802,
+       "veyadata": "p113",
        "coordCertainty": "גבוהה",
        "coordHow": "veyadata"
       },
       {
-       "name": "St. Louis",
-       "name_he": "סנט לואיס",
+       "name": "Springfield, MA (היקש)",
+       "name_he": "ספרינגפילד",
        "country_he": "ארצות הברית",
-       "lat": 38.627,
-       "lon": -90.199,
-       "veyadata": "p111",
-       "coordCertainty": "גבוהה",
+       "lat": 42.1015,
+       "lon": -72.5898,
+       "veyadata": "p684",
+       "coordCertainty": "בינונית",
        "coordHow": "veyadata"
       },
       {
@@ -255864,16 +255938,6 @@
        "lat": 40.713,
        "lon": -74.006,
        "veyadata": "p096",
-       "coordCertainty": "גבוהה",
-       "coordHow": "veyadata"
-      },
-      {
-       "name": "Boston",
-       "name_he": "בוסטון",
-       "country_he": "ארצות הברית",
-       "lat": 42.36,
-       "lon": -71.059,
-       "veyadata": "p112",
        "coordCertainty": "גבוהה",
        "coordHow": "veyadata"
       }

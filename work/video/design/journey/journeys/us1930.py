@@ -44,12 +44,16 @@ JOURNEY = {
   dict(a=NY, b=(-65.6, 40.6), mode='sea', via=[(-74.015, 40.700), (-74.035, 40.665), (-74.04, 40.606), (-73.83, 40.46), (-72.6, 40.45), (-69.5, 40.55)],
        dep='1930-07-17T12:00', arr='1930-07-18T05:00'),
  ],
- 'holds': [('1929-09-17T00:00', 1.4), ('1929-09-17T13:00', 2.6), ('1930-02-09T09:45', 2.4), ('1930-07-10T07:00', 2.6), ('1930-07-17T12:00', 1.0)],
+ 'holds': [('1929-09-17T00:00', 1.4), ('1929-09-17T13:00', 2.6), ('1930-02-09T09:45', 2.4), ('1930-06-15T14:00', 2.4), ('1930-07-10T07:00', 2.6), ('1930-07-17T12:00', 1.0)],
  'stay': (0.3, 0.36), 'leg': (0.85, 1.6),
  'captions': [
   dict(text='The Frierdiker Rebbe arrives in New York, and spends the Yomim Noraim in Brownsville', **{'from': '1929-09-17T00:00', 'to': '1929-12-15T09:00'}),
   dict(text='He travels to Jewish communities across America', **{'from': '1929-12-15T09:00', 'to': '1930-02-08T14:00'}),
   dict(text='Thousands come out to greet him at the station in Chicago, where he stays until after Pesach', **{'from': '1930-02-09T09:45', 'to': '1930-04-27T08:00'}),
+  # (owner, Dec 13: one for Detroit and St. Louis, and the Governor only once he is in Boston; Governor Frank G. Allen received
+  # him on 28 Sivan, Sefer HaSichos 5688-91, introduction)
+  dict(text='He goes on to Detroit and St. Louis', **{'from': '1930-04-27T15:00', 'to': '1930-05-12T18:00'}),
+  dict(text='In Boston the Governor receives him', **{'from': '1930-06-15T14:00', 'to': '1930-06-29T10:00'}),
   dict(text='President Hoover receives him at the White House', **{'from': '1930-07-10T07:00', 'to': '1930-07-16T00:00'}),
   dict(text='He sails back to Europe, and in Elul he is home in Riga', **{'from': '1930-07-17T11:00', 'to': '1930-08-01T00:00'}),
  ],

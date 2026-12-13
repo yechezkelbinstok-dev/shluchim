@@ -19,9 +19,7 @@ JOURNEY = {
  #  with the visit. Be'er Yaakov stands for the minyanim at the stations.)
  'passed': ['Be’er Yaakov', 'Battir', 'Shechem', 'Afula'],
  # Europe and Egypt: he goes straight through, no stops shown (the owner's wish); their names stay as ordinary map names
- # Migdal Eder (the new moshav half an hour before Chevron, where the chachamim of Chevron came out to meet him) is passed
- # with no name: not a place to mark (owner, Dec 13)
- 'through': ['Berlin', 'Vienna', 'Trieste', 'Brindisi', 'Alexandria', 'Kantara', 'El Arish', 'Baden-Baden', 'Paris', 'Le Havre', 'Migdal Eder'],
+ 'through': ['Berlin', 'Vienna', 'Trieste', 'Brindisi', 'Alexandria', 'Kantara', 'El Arish', 'Baden-Baden', 'Paris', 'Le Havre'],
  'unlabelled': ['Siauliai', 'Tilsit', 'Dirschau', 'Schneidemühl', 'Romani', 'Bir el-Abd', 'Mazar', 'El Arish', 'Rafah', 'Aza'],
  'start': '1929-07-30T06:00',
  'legs': [
@@ -84,5 +82,5 @@ JOURNEY = {
  'key': list(c.PLACES.keys()),
  # which name wins where two would collide (most important first)
  'importance': ['Yerushalayim', 'Riga', 'Tzfas', 'Chevron', 'Tel Aviv', 'Meron', 'Teveria', 'Kever Rochel', 'Petach Tikva', 'Mikveh Yisroel', 'Yaffo', 'Rechovos',
-                'Motza', 'Bnei Brak', 'Lod'],
+                'Motza', 'Migdal Eder', 'Bnei Brak', 'Lod'],
 }

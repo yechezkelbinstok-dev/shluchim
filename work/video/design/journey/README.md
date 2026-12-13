@@ -33,8 +33,8 @@ Dec 13, rendered on Modal again:
   - from Motza to Lod: "In Tel Aviv and the moshavos, thousands come to hear him".
 - Names: in Eretz Yisroel only his stops are drawn smaller (name_zone), and Yerushalayim not even those ('name_full'); the
   stations and towns (Battir, Be'er Yaakov, Aza, Yericho, Akko ...) keep their normal size (owner: they were too tiny).
-- Migdal Eder is passed with no name ('through'): the new moshav half an hour before Chevron where the chachamim of Chevron
-  came out to meet him, not a place to mark (owner).
+- (Migdal Eder was briefly passed with no name; the owner wants it kept, so it is a stop again. The video here, rendered
+  in between, does not have it: see "For the next render" below.)
 - probeout.js: every stop one 'in' and one 'out'.
 Earlier (Dec 12):
 Dec 12, rendered on Modal (126 s) under the new name rules, with the owner's choice for crowded stops (his option 2): the
@@ -113,6 +113,14 @@ France - America (us1930's legs and captions) - home on the Bremen and by Berlin
   Worcester twice (New England twice, at the edge of the picture). speed.py: map at most 450 px/s; the head's peaks (to
   ~495 px/s) are where the camera turns while he moves, as in il1929.
 - Captions: il1929's five and us1930's five.
+
+## For the next render (owner, Dec 13: no new render for small changes; fold them into the next one)
+In the itineraries but not yet in the videos here:
+- us1930 and rr1930: two more approved captions, "He goes on to Detroit and St. Louis" (from his arrival in Detroit until he
+  leaves St. Louis) and "In Boston the Governor receives him" (only once he is in Boston; Governor Frank G. Allen received
+  him on 28 Sivan, Sefer HaSichos 5688-91, introduction), with a 2.4 s stop on arriving in Boston so it can be read.
+  us1930 becomes 63.2 s, rr1930 243.9 s.
+- il1929 and rr1930: Migdal Eder named again (il1929 108.2 s).
 
 ## America: changes since the render
 journeys/us1930.py now has only the five approved caption steps (arrival; travels; Chicago; Hoover; sailing home). The others
