@@ -212,6 +212,13 @@ the Koenigsberg area":**
 
 **Still to do:** Vilna and its region went from the Soviets to Lithuania on 28 Oct 1939; the zones keep it Soviet.
 
+**Next (owner, Dec 13, left for another session):** show the annexations on their real dates. The border sets
+(data/history-ww2-zone-borders.json, history-borders-ww2.topojson) are by month, so a border change sits in the month after
+it happened; use the month sets' shapes but switch them on the true date. In these clips: Germany annexes western Poland
+(effective 26 Oct 1939), the Soviets annex eastern Poland (1-2 Nov 1939), Vilna to Lithuania (28 Oct 1939); in 1940
+Eupen-Malmedy to Germany (18 May), Bessarabia to the Soviets (28 Jun), the Baltic states (3-6 Aug), if the clips reach them.
+Check each date against a source before using it.
+
 ## The rules for front lines (the owner's words)
 
 - "Your front lines better be done properly man because I remember once you traced them and it was retarded as well as full of
