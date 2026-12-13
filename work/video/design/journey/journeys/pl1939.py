@@ -18,6 +18,10 @@ JOURNEY = {
  # New York as the ship comes in; w1939 alone is sharp only far out, and New York is at its edge)
  'layers': [('w1939eu', (1.0, 1.4)), ('m1930us', (1.6, 2.4)), ('w1939pl', (3.2, 4.4)), ('w1939ny', (12.0, 16.0))],
  'rename': {'GERMANY': 'NAZI GERMANY'},
+ # (the owner, Dec 13: Latvia, Estonia, Sweden, Finland had no names. The map's own spots are off the edge of these views or on
+ # Riga's name; here, inside each country where the camera shows it)
+ 'label_xy': {'LATVIA': (26.6, 56.35), 'ESTONIA': (26.0, 58.3), 'SWEDEN': (15.2, 56.95), 'FINLAND': (25.5, 61.3), 'NORWAY': (8.8, 60.8),
+               'IRELAND': (-8.2, 53.0), 'UNITED KINGDOM': (-1.6, 52.6), 'CANADA': (-64.5, 47.2), 'UNITED STATES': (-72.0, 42.4)},
  # (the owner: once Poland has fallen the German-held part is not 'Poland'. From Warsaw's surrender (28 Sep 1939) the name
  # fades into 'Nazi-occupied Poland', on two lines so it stays within the part the Germans kept (the owner: one line ran across
  # into the Soviet part); their 'General Government', named so from 26 Oct)

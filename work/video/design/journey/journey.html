@@ -304,7 +304,15 @@ function labelTimeline() {
       a[k] = Math.min(f === 0 || f === L.f0 ? 1 : ease((k - f + 1) / fin), e === NF || e === L.f1 + 60 ? 1 : ease((e - k) / fout)); } };
     for (let f = 0; f < NF;) { if (!near[f]) { f++; continue; } let e = f; while (e < NF && near[e]) e++;
       let ok = true;
-      for (let k = f; k < e; k++) { fits[k] = !on[k] || (zok[k] && room(k)); und[k] = on[k] && under(k); }
+      // (a country's name whose middle is already off the picture is going out at the edge: it is not lost for the whole stretch
+      // because it brushes another name there; Sweden against Göteborg as pl1939 pulls back to the Atlantic)
+      // so where its middle is off the picture, a clash counts only if the two names meet on the picture itself
+      const edge = k => soft && (xs[k] < 0 || xs[k] > SW || ys[k] < 0 || ys[k] > SH);
+      const roomEdge = k => { for (const [ax, ay, A] of at[k]) { const c = A.b; if (swap(A)) continue;
+        const x0 = Math.max(xs[k] + b[0], ax + c[0] - PAD, 0), x1 = Math.min(xs[k] + b[2], ax + c[2] + PAD, SW),
+              y0 = Math.max(ys[k] + b[1], ay + c[1] - PAD, 0), y1 = Math.min(ys[k] + b[3], ay + c[3] + PAD, SH);
+        if (x0 < x1 && y0 < y1) return false; } return true; };
+      for (let k = f; k < e; k++) { fits[k] = !on[k] || (zok[k] && (edge(k) ? roomEdge(k) : room(k))); und[k] = on[k] && under(k); }
       for (let k = f; k < e;) { if (!und[k]) { k++; continue; } let q = k; while (q < e && und[q]) q++; if (q - k > (L.kind === 'place' || L.kind === 'mark' ? PASS : PASS / 2)) for (let j = k; j < q; j++) fits[j] = 0; k = q; }
       for (let k = f; k < e; k++) if (!fits[k]) ok = false;
       // a country or region's name the camera only sweeps past (on screen under 1.5 s, not at the start or end) is left
