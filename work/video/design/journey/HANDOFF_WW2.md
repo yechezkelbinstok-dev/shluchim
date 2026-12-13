@@ -123,6 +123,15 @@ owner: "do them right … like by Napoleon" (no back and forth).
    - `python3 -I zones1939.py`
    - `python3 -I zones1940.py`
    - They write `out/zones19xx.bin`, `.json` and `_check.jpg`.
+   - Then the border changes on their real days (Dec 13; the owner: "you have to properly do the dates where the de facto
+     border changes. Like in France, Poland"): `python3 -I zones_dated.py 1939` and `python3 -I zones_dated.py 1940` write
+     `out/zones19xx_d.bin` (what the clips use: states for ground annexed on some day, and the Lublin and Suwalki
+     hand-backs of 4-9 Oct 1939). `python3 -I dated_borders.py` adds each map's `events` (the pieces that change hands, with
+     their days and sources in the script) and `bver` (the border lines after each day's changes); the maps in `journey/out`
+     already have them. It also gives the Channel Islands a fill of their own on the 1940 maps.
+   - Other ground the Germans held is set in each clip's `zones` as `whole` (a fill by name, the occupier's colour and
+     hatching from its day): Bohemia and Moravia, the General Government, Denmark, Norway, the Channel Islands (the owner,
+     Dec 13: "why the hell are places like Czechia not shown as under Nazi control, clearly?").
 5. **Check the zones before anything else.** Open each `_check.jpg` and compare it with known events. For Poland: the
    Germans at Varsha by 8 Sep, the Soviets crossing on 17 Sep, Varsha surrendering on 27-28 Sep, the last fighting at Kock
    on 6 Oct. For France: Sedan on 13-14 May, the coast at Abbeville on 20 May, Paris on 14 Jun, the armistice line from
@@ -263,6 +272,10 @@ So the zones must:
 - have a smooth front that moves steadily, never jumping a day at a time.
 
 Check the `_check.jpg` sheets and the rendered clip at full size.
+
+The front itself is drawn as an ordinary border line, the same weight and colour as every other border, and where it runs
+along a border of the map's own only the map's line is drawn (the owner, Dec 13: "Why does it have to be darker than everything
+else? ... It should just be a regular line border like everything else").
 
 ## The owner's standing rules (apply to every clip)
 

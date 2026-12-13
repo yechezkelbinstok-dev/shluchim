@@ -22,10 +22,20 @@ JOURNEY = {
  # fades into 'Nazi-occupied Poland', on two lines so it stays within the part the Germans kept (the owner: one line ran across
  # into the Soviet part); their 'General Government', named so from 26 Oct)
  'labels_until': {'POLAND': '1939-09-28T12:00'},
- 'labels_add': [('NAZI-OCCUPIED\nPOLAND', 20.3, 50.95, '1939-09-28T12:00')],
- 'zones': {'bin': 'zones1939', 'layer': 'w1939pl', 'day0': '1939-08-31', 'land': ['Poland'], 'occ': {1: 'Germany', 2: 'Soviet Union'}},
+ # (at 51.3 N, near Radom: lower down, the caption covers it once the camera draws back, so it was never shown)
+ 'labels_add': [('NAZI-OCCUPIED\nPOLAND', 20.9, 51.3, '1939-09-28T12:00')],
+ # (zones1939_d: zones_dated.py carries the zones on to the border changes. The states for ground annexed on some day let go of
+ # the occupier's colour and hatching that day, as the map's border changes come in (dated_borders.py, same days): 3 annexed to
+ # the Reich and 6 given to Slovakia, 4 handed to Lithuania, 2 Western Ukraine and 5 Western Belarus, annexed by the Soviets.
+ # 1 is the General Government, still occupied)
+ 'zones': {'bin': 'zones1939_d', 'layer': 'w1939pl', 'day0': '1939-08-31', 'land': ['Poland'],
+           'occ': {1: 'Germany', 2: 'Soviet Union', 3: 'Germany', 4: 'Soviet Union', 5: 'Soviet Union', 6: 'Germany'},
+           'fade_out': {3: '1939-10-26', 4: '1939-10-28', 2: '1939-11-01', 5: '1939-11-02', 6: '1939-11-21'},
+           # Bohemia and Moravia, held by Germany since 15 Mar 1939: the occupier's colour and hatching, like occupied Poland
+           # (the owner, Dec 13: Czechia must show clearly under Nazi control)
+           'whole': {'Protectorate of Bohemia and Moravia': '1939-03-15'}},
  'tint': {'Germany': '#c9d7ec', 'Nazi Germany': '#c9d7ec', 'Danzig': '#c9d7ec', 'Protectorate of Bohemia and Moravia': '#c9d7ec',
-          'Poland': '#f1d0c2', 'Lithuania': '#e8dcc0', 'Latvia': '#d8e2c8', 'Estonia': '#e2d4ea', 'Finland': '#d3e0ef',
+          'Poland': '#f1d0c2', 'General Government': '#f1d0c2', 'Lithuania': '#e8dcc0', 'Latvia': '#d8e2c8', 'Estonia': '#e2d4ea', 'Finland': '#d3e0ef',
           'Soviet Union': '#b9d2ac', 'Union of Soviet Socialist Republics': '#b9d2ac', 'Sweden': '#e6dcef', 'Norway': '#efe0b4',
           'Kingdom of Norway': '#efe0b4', 'Denmark': '#f0d6c0', 'Slovakia': '#e2d4ea', 'Hungary': '#e6d8c4', 'Kingdom of Hungary': '#e6d8c4',
           'Romania': '#e6dcef', 'Kingdom of Romania': '#e6dcef', 'United Kingdom': '#ead8d8', 'France': '#f0e0cc', 'Ireland': '#d6e4d0',

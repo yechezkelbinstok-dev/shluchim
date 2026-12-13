@@ -18,7 +18,7 @@ cp "$J"/*.py "$J"/*.html "$J"/*.js "$J"/*.sh "$W/design/"
 cp -r "$J/journeys" "$W/design/"
 cp "$J"/out/*.json "$J"/out/*.png "$W/design/out/"
 cp "$D"/frames.json "$D"/frames_*.json "$W/design/"
-for f in design.py terrain.py fix_lakes.py fix_rivers.py merge_borders.py labels.py base.py match_detail.py front.py pale.py jewish_names.py roads.py; do
+for f in design.py terrain.py fix_lakes.py fix_rivers.py merge_borders.py labels.py base.py match_detail.py front.py pale.py jewish_names.py roads.py dated_borders.py borders_from_fills.py; do
   cp "$D/$f" "$W/design/"; done
 cp "$D/flight1812/jumps.py" "$W/design/"
 N=$R/data/naturalearth_roads
@@ -31,6 +31,9 @@ cp "$N/railroads_france_iberia.geojson" "$W/ne_roads/rail_sw.geojson"
 cp "$R/data/history-ww2-zone-borders.json" "$W/film/ww2_zone_borders.json"
 cp "$R/data/history-demarcation-1940.geojson" "$W/film/demarcation_1940.geojson"
 cp "$R/data/history-front-1915.geojson" "$W/film/front_1915_days.geojson"
+# (the Stanford month maps and today's countries, for dated_borders.py and zones_dated.py)
+cp "$R/data/history-borders-ww2.topojson" "$W/film/ww2_borders.topojson"
+cp "$R/data/world-all.json" "$W/film/world_all.json"
 cp "$R"/work/history/video_trace/ww2/* "$W/video/"
 cp "$R/work/history/video_trace/tracer.py" "$W/tools/"
 echo "ready: $W/design"

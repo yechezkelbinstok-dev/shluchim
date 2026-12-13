@@ -340,6 +340,9 @@ def build(J):
     # names that come onto the map at a date, drawn as a country's name ('labels_add': (name, lon, lat, date); Vichy France)
     labels_add = [{'name': n, 'x': round(float(px(lo, la)[0]), 1), 'y': round(float(px(lo, la)[1]), 1),
                    'f0': int(np.searchsorted(np.array(dates, dtype='datetime64[ms]'), np.datetime64(D(d))))} for n, lo, la, d in J.get('labels_add', [])]
+    # a country's name put at a place of the itinerary's choosing ('label_xy': {name: (lon, lat)}; Nazi Germany in the France
+    # clip, where the sharper map's own spot is at the far west of the country)
+    label_xy = {n: [round(float(px(lo, la)[0]), 1), round(float(px(lo, la)[1]), 1)] for n, (lo, la) in J.get('label_xy', {}).items()}
     # a map's own name that goes at a date ('labels_until': {name: date}; Poland once Warsaw has fallen), as the frame it fades out at
     labels_until = {(J.get('rename') or {}).get(n, n): int(np.searchsorted(np.array(dates, dtype='datetime64[ms]'), np.datetime64(D(d))))
                     for n, d in J.get('labels_until', {}).items()}
@@ -358,7 +361,7 @@ def build(J):
         for t in json.load(open(f'out/{cv}.json')).get('towns', []):
             if jewish(t[2]) != t[2]: rename[t[2]] = jewish(t[2])
     rename.update({'Goteborg': 'Göteborg'}); rename.update(J.get('rename', {}))
-    return {'canvas': J['canvas'], 'zones': zones, 'rename': rename, 'marks': marks, 'layers': [{k_: v for k_, v in L.items() if k_ in ('canvas', 's', 'x0', 'y0', 'z0')} for L in LAYERS], 'title': J.get('title', ''), 'tint': J.get('tint', {}), 'stop_date': J.get('stop_date'), 'town_from': town_from, 'labels_add': labels_add, 'labels_until': labels_until, 'year_until': J.get('year_until'), 'name_zone': nz, 'name_full': J.get('name_full', []), 'sides': J.get('sides', {}), 'month_only': J.get('month_only'),
+    return {'canvas': J['canvas'], 'zones': zones, 'rename': rename, 'marks': marks, 'layers': [{k_: v for k_, v in L.items() if k_ in ('canvas', 's', 'x0', 'y0', 'z0')} for L in LAYERS], 'title': J.get('title', ''), 'tint': J.get('tint', {}), 'stop_date': J.get('stop_date'), 'town_from': town_from, 'labels_add': labels_add, 'label_xy': label_xy, 'labels_until': labels_until, 'year_until': J.get('year_until'), 'name_zone': nz, 'name_full': J.get('name_full', []), 'sides': J.get('sides', {}), 'month_only': J.get('month_only'),
             'path': [[round(p[0], 1), round(p[1], 1)] for p in path], 'pathd': [round(p[2], 1) for p in path],
             'legs': [{'d0': round(L['d0'], 1), 'd1': round(L['d1'], 1), 'mode': L['mode']} for L in legs],
             'places': list(places.values()), 'captions': caps,

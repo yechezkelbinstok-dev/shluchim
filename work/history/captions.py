@@ -214,7 +214,8 @@ S = [
       'The death sentence had become ten years in the Solovki islands, then three years in Kostroma. He hears of his release on 12 Tammuz, his birthday.',
       ARR6 + '; ' + VEY + ': event e039', 'הוחלט להגלות את הרבי לעשר שנים באיי סלובקי ... החליף את גזר הדין בפעם השלישית לשלש שנות גלות בקוסטרומה; '
       'הבשורה – יום ג\' י"ב תמוז'),
-    c('vey-e052', 'per001', '1927-10-20', 'כ"ד תשרי תרפ"ח', 'לנינגראד → ריגא', 'The Frierdiker Rebbe leaves the Soviet Union for Riga',
+    c('vey-e052', 'per001', '1927-10-20', 'כ"ד תשרי תרפ"ח', 'לנינגראד → ריגא', 'The Soviets expel the Frierdiker Rebbe, and he leaves for Riga',
+      # (owner, Dec 13: not as if he chose to go; the Soviets made him leave)
       'Thousands of chassidim see him off at the station in Leningrad.', RYZ,
       'בשמחת תורה לרגל היציאה המתקרבת ... עלה על רכבת היוצאת מרוסיה, בנוכחות אלפי חסידים שהגיעו לתחנת הרכבת'),
     c('vey-route-eretz', 'per001', '1929-07-30', 'כ"ב תמוז תרפ"ט', 'ירושלים', 'The Frierdiker Rebbe visits the Holy Land',
@@ -474,7 +475,7 @@ VOICE = {
              place='קוסטרומה', date='1927-07-12', heb='י"ב תמוז תרפ"ז'),
         dict(text='He comes home to Leningrad', place='קוסטרומה', to='לנינגראד', date='1927-07-15', heb='ט"ו תמוז תרפ"ז')]),
     'new:ryz-nesius': "In his tzavaah, the Rebbe Rashab names his only son to succeed him, and the Frierdiker Rebbe takes on the nesius in Rostov. On the last day of the shiva he says his first maamar as Rebbe",
-    'vey-e052': 'The Frierdiker Rebbe leaves the Soviet Union for Riga',
+    'vey-e052': 'The Soviets expel the Frierdiker Rebbe, and he leaves for Riga',
     'vey-route-eretz': dict(en='The Frierdiker Rebbe in Eretz Yisroel', steps=[
         dict(text='The Frierdiker Rebbe sets out from Riga for Eretz Yisroel. In Berlin the Rebbe joins him, and travels with him as far as Italy',
              place='ריגא', to='ברינדיזי', via=['ברלין', 'פראג', 'וינה', 'טריאסט'], date='1929-07-30', heb='כ"ב תמוז תרפ"ט'),

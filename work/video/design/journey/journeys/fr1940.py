@@ -17,8 +17,21 @@ JOURNEY = {
  'canvas': 'w1940', 'north_up': False, 'sharp': 1.25, 'simplify': 0.15, 'smooth': 2,
  # (m1930us as in pl1939, for the arrival in New York)
  'layers': [('m1930us', (1.6, 2.4)), ('w1940fr', (2.5, 3.5)), ('w1939ny', (12.0, 16.0))],
- 'zones': {'bin': 'zones1940', 'layer': 'w1940fr', 'day0': '1940-05-09', 'land': ['France', 'French Third Republic', 'Vichy France', 'Belgium', 'Netherlands', 'Luxembourg'],
-           'occ': {1: 'Germany', 2: 'Vichy'}, 'calm': '1940-06-25', 'fade': {2: ('1940-06-26', 4)}},
+ 'zones': {'bin': 'zones1940_d', 'layer': 'w1940fr', 'day0': '1940-05-09', 'land': ['France', 'French Third Republic', 'Vichy France', 'Belgium', 'Netherlands', 'Luxembourg'],
+           'occ': {1: 'Germany', 2: 'Vichy', 3: 'Germany', 4: 'Germany'}, 'calm': '1940-06-25', 'fade': {2: ('1940-06-26', 4)},
+           'fade_out': {3: '1940-08-02', 4: '1940-05-18'},
+           # all the rest Germany held, in the occupier's colour and hatching from its day (the owner, Dec 13: Czechia must show
+           # clearly under Nazi control): Bohemia and Moravia from 15 Mar 1939, the General Government from 26 Oct 1939, Denmark and
+           # Norway from 9 Apr 1940 (southern Norway, the part on this map, was all taken by early May), the Channel Islands from
+           # 30 Jun 1940 (Guernsey that day, Jersey 1 Jul; dated_borders.py gives them a fill of their own)
+           'whole': {'Protectorate of Bohemia and Moravia': '1939-03-15', 'General Government': '1939-10-26', 'Denmark': '1940-04-09',
+                     'Norway': '1940-04-09', 'Kingdom of Norway': '1940-04-09', 'Channel Islands': '1940-06-30'}},
+ # the country's name in the middle of Germany (the sharper map's own spot is at its far western edge; the owner, Dec 13:
+ # "Nazi Germany is horrifically off-center")
+ 'label_xy': {'NAZI GERMANY': (10.6, 50.9)},
+   # (zones1940_d: zones_dated.py carries the zones on to the border changes. 3 is German ground in Alsace and Moselle, annexed in
+   # fact 2 Aug 1940, and 4 Eupen-Malmedy, Belgian until the attack and annexed 18 May 1940: there the occupier's hatching goes
+   # on that day, as the map's border moves (dated_borders.py, same days))
    # from the armistice (in force 25 June) the front is drawn thin: it becomes the demarcation line. The rest of France, under
    # the Vichy government, takes a lighter German colour, fading in from 26 June (the owner: it must never look like a free
    # France still standing). The zone grid reaches 54 N, so all of the Netherlands is on it (zones1940.py PY)
@@ -26,7 +39,7 @@ JOURNEY = {
  'rename': {'GERMANY': 'NAZI GERMANY'},
  'tint': {'France': '#f0e0cc', 'Vichy France': '#f0e0cc', 'Germany': '#c9d7ec', 'Nazi Germany': '#c9d7ec', 'Vichy': '#d7dae1', 'Belgium': '#e4e4d2', 'Netherlands': '#e4e4d2',
           'Luxembourg': '#e4e4d2', 'Switzerland': '#ecd6d6', 'Swiss Confederation': '#ecd6d6', 'Italy': '#d6e4d0', 'Spain': '#efe4d0', 'Francoist Spain': '#efe4d0',
-          'Portugal': '#e2dcea', 'United Kingdom': '#ead8d8', 'Ireland': '#d6e4d0', 'Canada': '#e6dbe2', 'Dominion of Canada': '#e6dbe2'},
+          'Portugal': '#e2dcea', 'United Kingdom': '#ead8d8', 'Channel Islands': '#ead8d8', 'Ireland': '#d6e4d0', 'Canada': '#e6dbe2', 'Dominion of Canada': '#e6dbe2'},
  'networks': {'rail': [('../ne_roads/rail_sw.geojson', 1.0)]}, 'box': (-10.5, 35.5, 11, 52),
  'places': {'Paris': (2.352, 48.857), 'Vichy': (3.426, 46.128), 'Lyon': (4.835, 45.764), 'Marseille': (5.37, 43.296), 'Nice': (7.262, 43.71),
             'Toulouse': (1.444, 43.605), 'Cerbère': (3.166, 42.441), 'Barcelona': (2.173, 41.385), 'Madrid': (-3.704, 40.417), 'Lisbon': (-9.139, 38.722),

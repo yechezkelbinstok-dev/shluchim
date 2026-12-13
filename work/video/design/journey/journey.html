@@ -54,19 +54,46 @@ function zmask(q, cvm) { q.save(); q.globalCompositeOperation = 'destination-in'
 // front where held land meets occupied land, and a thin line where the two occupiers meet.
 function zmaskW(q, cvm) { q.save(); q.globalCompositeOperation = 'destination-in'; q.setTransform(...ZMD);
   q.imageSmoothingEnabled = true; q.imageSmoothingQuality = 'high'; q.drawImage(cvm, -0.5, -0.5); q.restore(); }
-function landPath(q, Fx) { q.beginPath(); for (const fl of Fx.fills) if (ZN.land.includes(fl.n)) for (const p of fl.p) for (const r of p) { r.forEach((v, i) => i ? q.lineTo(v[0], v[1]) : q.moveTo(v[0], v[1])); q.closePath(); } }
-function segLines(q, S_, n) { q.beginPath(); for (let i = 0; i < n * 4; i += 4) { q.moveTo(S_[i], S_[i + 1]); q.lineTo(S_[i + 2], S_[i + 3]); } }
+function landPath(q, Fx) { q.beginPath(); const add = P => { for (const p of P) for (const r of p) { r.forEach((v, i) => i ? q.lineTo(v[0], v[1]) : q.moveTo(v[0], v[1])); q.closePath(); } };
+  for (const fl of Fx.fills) if (ZN.land.includes(fl.n)) add(fl.p);
+  for (const e of Fx.ev || []) if (e.base && ZN.land.includes(e.from) && !ZN.land.includes(e.base)) add(e.p); }   // (a piece the map's fills already give away: Eupen-Malmedy)
+// ---- border changes on their days (dated_borders.py: the map's 'events' and 'bver'). Each starts on the first frame of its
+// day and takes EVF frames: a piece of land goes over to its new holder's colour, the border lines cross-fade (each set of
+// lines drawn on its own and added up, so a line in both stays as it is), and the zones' 'fade_out' states let go
+const EVF = 24; let FR = 0;
+const evFrame = d => { const ms = Date.parse(d + 'T00:00Z'), D = C.frames.date; if (D[0] >= ms) return -1e9; const i = D.findIndex(x => x >= ms); return i < 0 ? Infinity : i; };
+const evT = fe => fe === Infinity ? 0 : ease((FR - fe) / EVF);
+const tintOf = n => TINT[n] || (C.tint || {})[n];
+function paintPiece(q, e) { const t = evT(e.fe), c0 = tintOf(e.from), c1 = tintOf(e.to); q.save(); path(q, e.p);
+  if (t < 1) { if (c0) { q.fillStyle = soft(c0, 0.45); q.fill('evenodd'); } else { q.globalCompositeOperation = 'destination-out'; q.fill('evenodd'); q.globalCompositeOperation = 'source-over'; } }
+  if (t > 0) { q.globalAlpha = t; if (c1) { q.fillStyle = soft(c1, 0.45); q.fill('evenodd'); } else { q.globalCompositeOperation = 'destination-out'; q.fill('evenodd'); } }
+  q.restore(); }
+const bAc = document.createElement('canvas'), bBc = document.createElement('canvas'); bAc.width = bBc.width = SW; bAc.height = bBc.height = SH;
+const bA = bAc.getContext('2d'), bB = bBc.getContext('2d');
+function strokeLines(c, L, a, w) { c.strokeStyle = `rgba(62,50,44,${a})`; c.lineWidth = w; c.lineJoin = 'round'; for (const l of L) { line(c, l); c.stroke(); } }
+function drawBorders(c, m, Fx, a, w) {
+  if (!Fx.bv) { c.setTransform(...m); strokeLines(c, Fx.borders, a, w); return; }
+  const V = Fx.bv, t = V.map((v, k) => k ? evT(v.fe) : 1), wt = t.map((x, k) => x - (k + 1 < t.length ? t[k + 1] : 0));
+  const on = wt.map((x, k) => [x, k]).filter(([x]) => x > 0.002);
+  if (on.length === 1) { c.setTransform(...m); strokeLines(c, V[on[0][1]].b, a, w); return; }
+  bA.setTransform(1, 0, 0, 1, 0, 0); bA.clearRect(0, 0, SW, SH); bA.globalCompositeOperation = 'lighter';
+  for (const [x, k] of on) { bB.setTransform(1, 0, 0, 1, 0, 0); bB.clearRect(0, 0, SW, SH); bB.setTransform(...m); strokeLines(bB, V[k].b, a, w);
+    bA.globalAlpha = x; bA.drawImage(bBc, 0, 0); }
+  bA.globalAlpha = 1; bA.globalCompositeOperation = 'source-over';
+  c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(bAc, 0, 0); c.restore(); }
+function segLines(q, S_, n) { q.beginPath(); for (let i = 0; i < n * 5; i += 5) { q.moveTo(S_[i], S_[i + 1]); q.lineTo(S_[i + 2], S_[i + 3]); } }
 function drawWorld(c, m, Fx, base, water, sc) {
   const zo = ZN && ZN.occ && Fx === F && ZN.a < 1 ? ZN : null, zw = ZN && ZN.w2 && ZN.any ? ZN : null;
   c.setTransform(...m); c.imageSmoothingQuality = 'high'; c.drawImage(base, 0, 0);
   layer(q => { q.save(); path(q, Fx.land); q.clip('evenodd'); for (const fl of Fx.fills) { let col = TINT[fl.n] || (C.tint || {})[fl.n]; if (!col) continue;
       if (zo && OCC[fl.n]) col = (C.tint || {})['Russian Empire'] || col; q.fillStyle = soft(col, 0.45); path(q, fl.p); q.fill('evenodd'); }
+    for (const e of Fx.ev || []) paintPiece(q, e);
     if (zo) for (const fl of Fx.fills) { if (!OCC[fl.n]) continue; const col = TINT[fl.n] || (C.tint || {})[fl.n]; if (!col) continue;
       zc.setTransform(1, 0, 0, 1, 0, 0); zc.clearRect(0, 0, SW, SH); zc.setTransform(...m); zc.fillStyle = soft(col, 0.45); path(zc, fl.p); zc.fill('evenodd'); zmask(zc, zo[OCC[fl.n]]);
       q.save(); q.setTransform(1, 0, 0, 1, 0, 0); q.drawImage(zcv, 0, 0); q.restore(); }
     if (zw && zw.whole) for (const fl of Fx.fills) { const w = zw.wa[fl.n]; if (!w) continue; q.save(); q.globalAlpha = w; q.fillStyle = soft(zw.col[1], 0.45); path(q, fl.p); q.fill('evenodd'); q.restore(); }
-    if (zw) for (const v of [1, 2]) { const col = zw.col[v]; if (!col || !zw.has[v]) continue;
-      zc.setTransform(1, 0, 0, 1, 0, 0); zc.clearRect(0, 0, SW, SH); zc.setTransform(...m); zc.fillStyle = soft(col, 0.45); landPath(zc, Fx); zc.fill('evenodd'); zmaskW(zc, zw['m' + v]);
+    if (zw) for (const G of zw.groups) { if (!G.col || !G.has) continue;
+      zc.setTransform(1, 0, 0, 1, 0, 0); zc.clearRect(0, 0, SW, SH); zc.setTransform(...m); zc.fillStyle = soft(G.col, 0.45); landPath(zc, Fx); zc.fill('evenodd'); zmaskW(zc, G.m);
       q.save(); q.setTransform(1, 0, 0, 1, 0, 0); q.drawImage(zcv, 0, 0); q.restore(); }
     q.restore(); }, 'multiply', m, water, c);
   c.setTransform(...m); c.save(); c.lineJoin = 'round'; c.lineCap = 'round';
@@ -75,22 +102,28 @@ function drawWorld(c, m, Fx, base, water, sc) {
   if (Fx.states && Fx.states.length) layer(q => { q.strokeStyle = 'rgba(60,52,46,0.22)'; q.lineWidth = 1 / sc; for (const l of Fx.states) { line(q, l); q.stroke(); } }, 'source-over', m, water, c);
   // (in the WW2 clips the borders are a little stronger, so they still read through the occupiers' colour and hatching)
   const bw = ZN && ZN.w2 ? [0.75, 1.9] : [0.55, 1.3];
-  c.setTransform(...m); c.strokeStyle = `rgba(62,50,44,${bw[0]})`; c.lineWidth = bw[1] / sc; c.lineJoin = 'round'; for (const l of Fx.borders) { line(c, l); c.stroke(); }
+  drawBorders(c, m, Fx, bw[0], bw[1] / sc); c.setTransform(...m);
   c.strokeStyle = 'rgba(62,50,44,0.2)'; c.lineWidth = 1 / sc; for (const l of Fx.borders_faint || []) { line(c, l); c.stroke(); }
   if (zw) { const kz = Math.hypot(ZMD[0], ZMD[1]), sp = zw.hstep * kz, ha = clamp((sp - 2.5) / 3, 0, 1);
     // a whole country beyond the grid: the same hatch lines (x + y = k step) as the zones', carried on past the grid
     if (ha > 0 && zw.whole) for (const fl of Fx.fills) { const w = zw.wa[fl.n]; if (!w) continue;
       layer(q => { q.save(); path(q, fl.p); q.clip('evenodd'); q.setTransform(...ZMD); q.globalAlpha = ha * w; q.strokeStyle = zw.hatch[1]; q.lineWidth = 1.2 / kz; q.beginPath();
         for (let c = Math.ceil(-2 * zw.H / zw.hstep) * zw.hstep; c < zw.W + 3 * zw.H; c += zw.hstep) { q.moveTo(c + zw.H, -zw.H); q.lineTo(c - 2 * zw.H, 2 * zw.H); } q.stroke(); q.restore(); }, 'source-over', m, water, c); }
-    if (ha > 0) for (const v of [1, 2]) { if (!zw.hatch[v] || !zw.has[v]) continue;
-      layer(q => { q.save(); landPath(q, Fx); q.clip('evenodd'); q.setTransform(...ZMD); q.globalAlpha = ha; q.strokeStyle = zw.hatch[v]; q.lineWidth = 1.2 / kz; q.beginPath();
-        for (let d = -zw.H; d < zw.W; d += zw.hstep) { q.moveTo(d, zw.H); q.lineTo(d + zw.H, 0); } q.stroke(); q.restore(); zmaskW(q, zw['m' + v]); }, 'source-over', m, water, c); }
+    if (ha > 0) for (const G of zw.groups) { if (!G.hatch || !G.has) continue;
+      layer(q => { q.save(); landPath(q, Fx); q.clip('evenodd'); q.setTransform(...ZMD); q.globalAlpha = ha; q.strokeStyle = G.hatch; q.lineWidth = 1.2 / kz; q.beginPath();
+        for (let d = -zw.H; d < zw.W; d += zw.hstep) { q.moveTo(d, zw.H); q.lineTo(d + zw.H, 0); } q.stroke(); q.restore(); zmaskW(q, G.m); }, 'source-over', m, water, c); }
     // (each pass puts the map's own transform back, for the water cut-out that follows it)
-    if (zw.nseg2) layer(q => { q.save(); q.setTransform(...ZMD); q.lineJoin = 'round'; q.lineCap = 'round'; segLines(q, zw.seg2, zw.nseg2);
-      q.strokeStyle = 'rgba(48,40,36,0.6)'; q.lineWidth = 1.6 / kz; q.stroke(); q.restore(); }, 'source-over', m, water, c);
+    // (sorted by how strongly each piece shows: a line between two occupiers goes as the land on either side is annexed)
+    // (the front and the line between two occupiers are ordinary border lines, like every other border on the map (the
+    // owner, Dec 13: "It should just be a regular line border like everything else"); where one runs along a border of the
+    // map's own, only the map's line is drawn (zoneBorderMask))
+    if (zw.nseg2) layer(q => { q.save(); q.setTransform(...ZMD); q.lineJoin = 'round'; q.lineCap = 'round'; q.strokeStyle = `rgba(62,50,44,${bw[0]})`; q.lineWidth = bw[1] / kz;
+      const S_ = zw.seg2s, o = zw.seg2o;
+      for (let b = 1; b <= 16; b++) { if (o[b + 1] <= o[b]) continue; q.globalAlpha = b / 16; q.beginPath();
+        for (let i = o[b] * 5; i < o[b + 1] * 5; i += 5) { q.moveTo(S_[i], S_[i + 1]); q.lineTo(S_[i + 2], S_[i + 3]); } q.stroke(); }
+      q.restore(); }, 'source-over', m, water, c);
     if (zw.nseg) layer(q => { q.save(); q.setTransform(...ZMD); q.lineJoin = 'round'; q.lineCap = 'round'; segLines(q, zw.seg, zw.nseg);
-      const u = zw.calm; if (u < 1) { q.globalAlpha = 1 - u; q.strokeStyle = 'rgba(255,255,255,0.55)'; q.lineWidth = 6 / kz; q.stroke(); q.strokeStyle = 'rgba(34,28,26,0.92)'; q.lineWidth = 3 / kz; q.stroke(); }
-      if (u > 0) { q.globalAlpha = u; q.strokeStyle = 'rgba(48,40,36,0.6)'; q.lineWidth = 1.6 / kz; q.stroke(); } q.restore(); }, 'source-over', m, water, c); }
+      q.strokeStyle = `rgba(62,50,44,${bw[0]})`; q.lineWidth = bw[1] / kz; q.stroke(); q.restore(); }, 'source-over', m, water, c); }
   // land held by the enemy (the 1915 front): the occupier's colour, finely hatched (fixed to the ground, so it never swims);
   // the front is the strongest line on the map
   if (Fx.front && Fx.front.length) {
@@ -209,7 +242,8 @@ function buildLabels() {
   const zs = C.frames.cam.map(c => c[2]);
   for (const list of byName.values()) { let best = list[0], bn = -1;
     list.forEach((o, j) => { const lo = j ? zr(o.i)[0] : 0, hi = j + 1 < list.length ? zr(list[j + 1].i)[0] : Infinity, n = zs.filter(z => z >= lo && z < hi).length; if (n > bn) { bn = n; best = o; } });
-    best.zmin = 0; best.zmax = Infinity; const u = (C.labels_until || {})[best.text]; if (u !== undefined) best.f1 = u; add(best); }
+    best.zmin = 0; best.zmax = Infinity; const u = (C.labels_until || {})[best.text]; if (u !== undefined) best.f1 = u;
+    const xy = (C.label_xy || {})[best.text]; if (xy) { const [x, y] = maps[0].tr(xy[0], xy[1]); best.x = x; best.y = y; } add(best); }
   // a country's name that comes onto the map at a date (journey.py 'labels_add': Vichy France once the armistice is in force)
   for (const q of C.labels_add || []) add({ kind: 'country', text: q.name, x: q.x, y: q.y, prio: 1, rank: 0, al: 'center', zmin: 0, zmax: Infinity, f0: q.f0 > 0 ? q.f0 : undefined });
   place();
@@ -332,13 +366,14 @@ function zoneOcc(f, date) {
       case 5: seg(x, L_(), T_(), y); seg(x + 1, R_(), B_(), y + 1); break;
       case 10: seg(T_(), y, x + 1, R_()); seg(x, L_(), B_(), y + 1); break; } }
   Z.nseg = n; }
-function msq(r, ok, ZW, ZH, Z, key) {             // the half-way line of r, cell by cell, over cells where ok is true
-  let n = 0, S_ = Z[key];
-  const seg = (x1, y1, x2, y2) => { if (4 * n + 4 > S_.length) { const s2 = new Float32Array(S_.length * 2); s2.set(S_); S_ = Z[key] = s2; } S_[4 * n] = x1; S_[4 * n + 1] = y1; S_[4 * n + 2] = x2; S_[4 * n + 3] = y2; n++; };
+function msq(r, ok, ZW, ZH, Z, key, n = 0, af = null) {   // the half-way line of r, cell by cell, over cells where ok is true
+  let S_ = Z[key], A = 1;                         // (5 numbers a piece: the ends, and how strongly it shows, af of the cell's corners)
+  const seg = (x1, y1, x2, y2) => { if (5 * n + 5 > S_.length) { const s2 = new Float32Array(S_.length * 2); s2.set(S_); S_ = Z[key] = s2; } S_[5 * n] = x1; S_[5 * n + 1] = y1; S_[5 * n + 2] = x2; S_[5 * n + 3] = y2; S_[5 * n + 4] = A; n++; };
   for (let y = 0; y < ZH - 1; y++) for (let x = 0; x < ZW - 1; x++) {
     const ia = y * ZW + x, ib = ia + 1, id = ia + ZW, ic = id + 1, fa = r[ia], fb = r[ib], fc = r[ic], fd = r[id];
     const cs = (fa >= 0.5 ? 1 : 0) | (fb >= 0.5 ? 2 : 0) | (fc >= 0.5 ? 4 : 0) | (fd >= 0.5 ? 8 : 0);
     if (cs === 0 || cs === 15 || !ok(ia) || !ok(ib) || !ok(ic) || !ok(id)) continue;
+    if (af) A = af(ia, ib, ic, id);
     const T_ = () => x + (0.5 - fa) / (fb - fa), R_ = () => y + (0.5 - fb) / (fc - fb), B_ = () => x + (0.5 - fd) / (fc - fd), L_ = () => y + (0.5 - fa) / (fd - fa);
     switch (cs) {
       case 1: case 14: seg(x, L_(), T_(), y); break;
@@ -350,35 +385,66 @@ function msq(r, ok, ZW, ZH, Z, key) {             // the half-way line of r, cel
       case 5: seg(x, L_(), T_(), y); seg(x + 1, R_(), B_(), y + 1); break;
       case 10: seg(T_(), y, x + 1, R_()); seg(x, L_(), B_(), y + 1); break; } }
   return n; }
+// the map's own border lines at this moment (the newest version at least half in), on the zone grid, a few cells wide: no
+// front or line between occupiers is drawn along them, so a front that runs along a border shows as that one border line
+function zoneBorderMask(Z) {
+  const Fx = Z.L.F || F, V = Fx.bv; let k = 0; if (V) for (let j = 1; j < V.length; j++) if (evT(V[j].fe) >= 0.5) k = j;
+  if (Z.bm && Z.bmK === k) return k;
+  const cv = Z.bmc || (Z.bmc = document.createElement('canvas')); cv.width = Z.W; cv.height = Z.H; const q = cv.getContext('2d', { willReadFrequently: true });
+  const o = C.zones.off || [0, 0]; q.setTransform(Z.R, 0, 0, Z.R, -o[0] * Z.R, -o[1] * Z.R);
+  q.strokeStyle = '#000'; q.lineWidth = 6 / Z.R; q.lineJoin = 'round'; q.lineCap = 'round';
+  for (const l of V ? V[k].b : Fx.borders) { line(q, l); q.stroke(); }
+  const d = q.getImageData(0, 0, Z.W, Z.H).data; Z.bm = Z.bm || new Uint8Array(Z.N); for (let i = 0; i < Z.N; i++) Z.bm[i] = d[4 * i + 3] > 40 ? 1 : 0;
+  Z.bmK = k; return k; }
 function zoneW2(date) {
-  const Z = ZN, td = clamp((date - Z.day0) / 864e5, 0, Z.last + 0.01), key = Math.round(td * 400);
+  const Z = ZN, td = clamp((date - Z.day0) / 864e5, 0, Z.last + 0.01);
   Z.calm = Z.calmMs ? clamp((date - Z.calmMs) / 864e5, 0, 1) : 0;
   if (Z.whole) for (const [nm, d0] of Object.entries(Z.whole)) Z.wa[nm] = clamp((date - Date.parse(d0 + 'T00:00Z')) / 864e5, 0, 1);
-  // a state that fades in from a date ('fade': {state: [date, days]}; Vichy France takes its colour over a few days)
-  let fk = 0; for (const [v, [m0, dur]] of Object.entries(Z.fade)) { Z.fa[v] = clamp((date - m0) / dur, 0, 1); fk = fk * 65 + Math.round(Z.fa[v] * 64); }
-  if (key * 4096 + fk === Z.key) return; Z.key = key * 4096 + fk;
-  zoneStates(td); const { N, st, W: ZW, H: ZH } = Z;
-  Z.has = { 1: false, 2: false }; Z.any = false;
-  for (const v of [1, 2]) { if (!Z['i' + v]) continue; const d = Z['i' + v].data, A = Math.round(255 * (Z.fa[v] === undefined ? 1 : Z.fa[v]));
-    for (let i = 0, j = 3; i < N; i++, j += 4) { const s_ = st[i]; d[j] = s_ === v ? A : 0; if (s_ === v) Z.has[v] = true; }
-    if (!Z.has[v]) continue; Z.any = true;
+  // a state that fades in from a date ('fade': {state: [date, days]}; Vichy France takes its colour over a few days), and one
+  // that goes on the day its ground is annexed ('fade_out': {state: date}; over EVF frames, as the border changes)
+  let key = String(Math.round(td * 400));
+  for (const [v, [m0, dur]] of Object.entries(Z.fade)) { Z.fa[v] = clamp((date - m0) / dur, 0, 1); key += ',' + Math.round(Z.fa[v] * 64); }
+  for (const [v, fe] of Object.entries(Z.fo)) { Z.fov[v] = evT(fe); key += ';' + Math.round(Z.fov[v] * 64); }
+  key += '|' + zoneBorderMask(Z);
+  if (key === Z.key) return; Z.key = key;
+  zoneStates(td); const { N, st, W: ZW, H: ZH } = Z, SA = Z.SA, LA = Z.LA;
+  for (const v of Z.states) { const o = Z.fov[v] || 0; SA[v] = (Z.fa[v] === undefined ? 1 : Z.fa[v]) * (1 - o); LA[v] = 1 - o; }
+  Z.any = false; Z.has = {};
+  // each occupier's mask (its states together, each as strongly as it shows), and whether any of its states is on the grid
+  for (const G of Z.groups) { const d = G.i.data, A = G.A; A.fill(0); for (const v of G.states) A[v] = Math.round(255 * SA[v]);
+    G.has = false; G.on = false; const IN = Z.gi;
+    for (let i = 0, j = 3; i < N; i++, j += 4) { const a = A[st[i]]; d[j] = a; if (a) G.has = true; if (IN[st[i]] === G.k) G.on = true; }
+    for (const v of G.states) Z.has[v] = G.has;
+    if (!G.has) continue; Z.any = true;
     for (let pass = 0; pass < 2; pass++) {            // over the border (outside cells only), so the colour reaches the map's line
       const a = Z.tmpA; for (let i = 0; i < N; i++) a[i] = d[4 * i + 3];
       for (let y = 0; y < ZH; y++) for (let x = 0; x < ZW; x++) { const i = y * ZW + x; if (st[i] !== 255 || a[i]) continue;
-        if ((x > 0 && a[i - 1]) || (x + 1 < ZW && a[i + 1]) || (y > 0 && a[i - ZW]) || (y + 1 < ZH && a[i + ZW])) d[4 * i + 3] = A; } }
-    Z['m' + v].getContext('2d').putImageData(Z['i' + v], 0, 0); }
+        let m_ = 0; if (x > 0 && a[i - 1] > m_) m_ = a[i - 1]; if (x + 1 < ZW && a[i + 1] > m_) m_ = a[i + 1]; if (y > 0 && a[i - ZW] > m_) m_ = a[i - ZW]; if (y + 1 < ZH && a[i + ZW] > m_) m_ = a[i + ZW];
+        if (m_) d[4 * i + 3] = m_; } }
+    G.m.getContext('2d').putImageData(G.i, 0, 0); }
   // the front: held land (0) against either occupier, smoothed a little (outside left out of the average); cells touching
   // the outside are left out, so no line runs along a coast or a neutral border
   const r = Z.r; for (let i = 0; i < N; i++) r[i] = st[i] === 0 ? 1 : 0;
   blur5(r, Z.b, ZW, ZH); for (let i = 0; i < N; i++) r[i] = Z.den[i] > 1e-6 ? r[i] / Z.den[i] : 0;
-  Z.nseg = msq(r, i => st[i] !== 255, ZW, ZH, Z, 'seg');
-  // where the two occupiers meet
-  Z.nseg2 = 0; if (Z.has[1] && Z.has[2]) { for (let i = 0; i < N; i++) r[i] = st[i] === 1 ? 1 : 0;
+  const bm = Z.bm; Z.nseg = msq(r, i => st[i] !== 255 && !bm[i], ZW, ZH, Z, 'seg');
+  // where two occupiers meet (only pairs that touch somewhere), each piece as strong as the weaker side's state shows
+  Z.nseg2 = 0; const gi = Z.gi, ng = Z.groups.length, touch = new Uint8Array(ng * ng);
+  if (Z.groups.filter(G => G.on).length > 1) for (let y = 0; y < ZH - 1; y++) for (let x = 0; x < ZW - 1; x++) { const i = y * ZW + x, a = gi[st[i]]; if (a === 255) continue;
+    const b = gi[st[i + 1]], c = gi[st[i + ZW]]; if (b !== 255 && b !== a) touch[a * ng + b] = touch[b * ng + a] = 1; if (c !== 255 && c !== a) touch[a * ng + c] = touch[c * ng + a] = 1; }
+  let n2 = 0;
+  for (let a = 0; a < ng; a++) for (let b = a + 1; b < ng; b++) { if (!touch[a * ng + b]) continue;
+    for (let i = 0; i < N; i++) r[i] = gi[st[i]] === a ? 1 : 0;
     blur5(r, Z.b, ZW, ZH); for (let i = 0; i < N; i++) r[i] = Z.den[i] > 1e-6 ? r[i] / Z.den[i] : 0;
-    Z.nseg2 = msq(r, i => st[i] === 1 || st[i] === 2, ZW, ZH, Z, 'seg2'); } }
+    n2 = msq(r, i => (gi[st[i]] === a || gi[st[i]] === b) && !bm[i], ZW, ZH, Z, 'seg2', n2, (p, q, u, w) => Math.min(LA[st[p]], LA[st[q]], LA[st[u]], LA[st[w]])); }
+  Z.nseg2 = n2;
+  // sorted by strength (16 steps), so each step is stroked once
+  const S_ = Z.seg2, o = Z.seg2o; o.fill(0); for (let i = 0; i < n2; i++) o[Math.round(S_[5 * i + 4] * 16) + 1]++;
+  for (let b = 1; b < 18; b++) o[b] += o[b - 1];
+  if (Z.seg2s.length < n2 * 5) Z.seg2s = new Float32Array(Math.max(n2 * 5, Z.seg2s.length * 2));
+  const at = o.slice(); for (let i = 0; i < n2; i++) { const b = Math.round(S_[5 * i + 4] * 16), j = at[b]++; Z.seg2s.set(S_.subarray(5 * i, 5 * i + 5), 5 * j); } }
 function draw(t) {
   const f = clamp(Math.round(t * FPS), 0, C.frames.date.length - 1), date = C.frames.date[f], dist = C.frames.dist[f], [cx, cy, s, rot = 0] = C.frames.cam[f];
-  const co = Math.cos(rot) * s, si = Math.sin(rot) * s; MW = [co, si, -si, co, SW / 2 - (co * cx - si * cy), SH / 2 - (si * cx + co * cy)]; S = s;
+  FR = f; const co = Math.cos(rot) * s, si = Math.sin(rot) * s; MW = [co, si, -si, co, SW / 2 - (co * cx - si * cy), SH / 2 - (si * cx + co * cy)]; S = s;
   g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#8fadbf'; g.fillRect(0, 0, SW, SH);
   if (ZN && ZN.occ) zoneOcc(f, date);
   if (ZN && ZN.w2) { const L = ZN.L, k = L.s / ZN.R, o = C.zones.off || [0, 0], X0 = L.x0 + L.s * o[0], Y0 = L.y0 + L.s * o[1];   // (the grid may start off its map: 'off')
@@ -462,10 +528,16 @@ async function init() {
     const L = LAY.find(q => q.canvas === C.zones.layer) || { s: 1, x0: 0, y0: 0 };   // no layer: on the main map's own grid
     ZN = { W: ZW, H: ZH, R: h[2] / 1000, last: h[3], s0, et, es, N, L, day0: Date.parse(C.zones.day0 + 'T00:00Z'), cv: document.createElement('canvas'), key: -1 };
     ZN.cv.width = ZW; ZN.cv.height = ZH; ZN.cx = ZN.cv.getContext('2d'); ZN.img = ZN.cx.createImageData(ZW, ZH); ZN.st = new Uint8Array(N);
-    if (C.zones.land) { const z = C.zones, HATCH = { 'Germany': 'rgba(70,98,148,0.3)', 'Soviet Union': 'rgba(70,118,60,0.3)', 'Vichy': 'rgba(70,98,148,0.13)' };
+    if (C.zones.land) { const z = C.zones, HATCH = { 'Germany': 'rgba(70,98,148,0.3)', 'Soviet Union': 'rgba(70,118,60,0.3)', 'Vichy': 'rgba(70,98,148,0.13)', 'Italy': 'rgba(64,112,72,0.3)' };
       Object.assign(ZN, { w2: true, any: false, has: {}, land: z.land, col: {}, hatch: {}, calm: 0, whole: z.whole, wa: {}, calmMs: z.calm ? Date.parse(z.calm + 'T00:00Z') : 0, fade: Object.fromEntries(Object.entries(z.fade || {}).map(([v, [d0, nd]]) => [v, [Date.parse(d0 + 'T00:00Z'), nd * 864e5]])), fa: {},
-        seg: new Float32Array(1 << 16), seg2: new Float32Array(1 << 14), nseg: 0, nseg2: 0, r: new Float32Array(N), b: new Float32Array(N), den: new Float32Array(N), tmpA: new Uint8Array(N) });
-      for (const [v, nm] of Object.entries(z.occ)) { ZN.col[v] = TINT[nm] || (C.tint || {})[nm]; ZN.hatch[v] = HATCH[nm]; ZN['m' + v] = document.createElement('canvas'); ZN['m' + v].width = ZW; ZN['m' + v].height = ZH; ZN['i' + v] = new ImageData(ZW, ZH); }
+        seg: new Float32Array(5 << 14), seg2: new Float32Array(5 << 12), seg2s: new Float32Array(5 << 12), seg2o: new Int32Array(19), nseg: 0, nseg2: 0, r: new Float32Array(N), b: new Float32Array(N), den: new Float32Array(N), tmpA: new Uint8Array(N),
+        fo: Object.fromEntries(Object.entries(z.fade_out || {}).map(([v, d]) => [v, evFrame(d)])), fov: {}, SA: new Float32Array(256), LA: new Float32Array(256), gi: new Uint8Array(256).fill(255), groups: [], states: [] });
+      // the states grouped by occupier (the same colour and hatching): a state of its own for ground that is annexed on some day
+      for (const [v, nm] of Object.entries(z.occ)) { ZN.col[v] = TINT[nm] || (C.tint || {})[nm]; ZN.hatch[v] = HATCH[nm]; ZN.states.push(+v);
+        let G = ZN.groups.find(q => q.name === nm);
+        if (!G) { G = { name: nm, k: ZN.groups.length, states: [], col: ZN.col[v], hatch: HATCH[nm], m: document.createElement('canvas'), i: new ImageData(ZW, ZH), A: new Uint8Array(256) };
+          G.m.width = ZW; G.m.height = ZH; ZN.groups.push(G); }
+        G.states.push(+v); ZN.gi[+v] = G.k; }
       // the cells that are ever on the grid (the Soviet Union joins it when the Soviets cross)
       for (let i = 0; i < N; i++) ZN.den[i] = s0[i] !== 255 || es[i] !== 255 || es[N + i] !== 255 || es[2 * N + i] !== 255 ? 1 : 0; blur5(ZN.den, ZN.b, ZW, ZH);
       // hatching 7 px apart on the screen at the zoom where the zones' own map is fully in
@@ -475,6 +547,9 @@ async function init() {
       for (const k of ['iG', 'iA', 'iO', 'iF']) ZN[k] = new ImageData(ZW, ZH);
       ZN.r = new Float32Array(N); ZN.b = new Float32Array(N); ZN.den = new Float32Array(N); for (let i = 0; i < N; i++) ZN.den[i] = s0[i] === 255 ? 0 : 1; blur5(ZN.den, ZN.b, ZW, ZH);
       const endMs = ZN.day0 + ZN.last * 864e5; ZN.fEnd = C.frames.date.findIndex(d => d >= endMs); if (ZN.fEnd < 0) ZN.fEnd = C.frames.date.length; } }
+  for (const Fx of [F, ...LAY.map(L => L.F)]) {                // the border changes' first frames
+    if (Fx.events) Fx.ev = Fx.events.map(e => ({ ...e, fe: evFrame(e.d) }));
+    if (Fx.bver) Fx.bv = Fx.bver.map(v => ({ b: v.b, fe: v.d ? evFrame(v.d) : -1e9 })); }
   if (C.year_until) { const yu = Date.parse(C.year_until + 'Z'); YF = C.frames.date.findIndex(d => d >= yu); if (YF < 0) YF = C.frames.date.length;
     for (let i = 0; i < Math.min(C.frames.date.length, YF + 40); i++) YH.push(hebYear(C.frames.date[i])); }
   for (let i = 0; i < C.frames.cam.length; i += 6) CAMS.push(C.frames.cam[i]);
