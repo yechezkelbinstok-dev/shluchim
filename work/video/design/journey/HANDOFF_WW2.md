@@ -190,8 +190,25 @@ colour replaces the country's own under the zone mask (Germany's blue-grey, the 
 fixed to the ground (7 px apart at the zone map's full zoom, fading out when it would be closer than about 3 px), the moving
 front as the 1915 one (white halo, dark line) where held land meets occupied land, and a thin line where the Germans and
 Soviets meet. The masks sit on the screen, so every map layer draws the same thing. From 'calm' (fr1940: 25 Jun 1940) the
-front becomes a thin line, the demarcation line. 'whole' shades a whole country from a date (the Netherlands, 14 May: its
-north is beyond the zone map).
+front becomes a thin line, the demarcation line. 'whole' shades a whole country from a date (no clip needs it now).
+
+**Dec 13, after the owner's "no proper border between France and Germany… the occupation part much thicker" and "2 borders by
+the Koenigsberg area":**
+
+- The wide war maps (w1940, w1939) had lost Europe's borders: merge_borders.py's view box was the centre ±25°. The full WW2
+  border sets are not on hand (film.json here holds only 1929), so `../borders_from_fills.py w1940 w1940fr w1939eu w1939pl
+  w1939` redraws each map's borders from its own country fills: alias names folded (Nazi Germany = Germany, …), pieces on
+  water skipped, small pieces inside another country's buffer folded into it (the IJsselmeer and Vistula lagoon bits),
+  coastlines left off. WW2 clips draw borders stronger (journey.html `bw`).
+- The front only showed where the Germans had crossed, since Germany was off the zone grid. Now the encoders mark the home
+  country as the occupier from day 0 (Germany as state 1; in 1939 the USSR as state 2 from the Soviet crossing), so the front
+  runs along the whole German border at one weight. journey.html's `den` counts cells that join the grid later.
+- The false German strip by Lithuania and Koenigsberg: the misfit remap (cells where our border and the video's disagree)
+  could copy an off-grid cell (255), which then read as German. It now remaps only from Polish cells (`MIS | ~POL`). Also:
+  German ground not joined to Germany and out of reach at 60 km a day goes to the nearer of Poles or Soviets; before 17 Sep
+  lost ground stays Polish near neutral ground (Lithuania, Latvia); from 17 Sep a rim of 'German' by the Soviet side goes Soviet.
+- The 1939 grid is wider (PX, PB in zones1939.py) so all of Poland is on it (its north-east by Latvia had shown a pale strip).
+  The 1940 grid is taller (PY) so all of the Netherlands is on it; zones1940.json carries `off` for journey.html.
 
 **Still to do:** Vilna and its region went from the Soviets to Lithuania on 28 Oct 1939; the zones keep it Soviet.
 
