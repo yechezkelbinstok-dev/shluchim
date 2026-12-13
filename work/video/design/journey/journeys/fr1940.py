@@ -46,9 +46,9 @@ JOURNEY = {
  # occupied one comes: Belgium at its surrender (28 May 1940), France at the armistice (in force 25 June), when the north and
  # the Atlantic coast are held and the rest is Vichy's. Before this FRANCE was never shown at all: it would have passed under
  # the date box in August and so was dropped for the whole clip)
- 'labels_until': {'FRANCE': '1940-06-25', 'BELGIUM': '1940-05-28'},
+ 'labels_until': {'FRANCE': '1940-06-25', 'BELGIUM': '1940-06-04T14:00'},
  'labels_add': [('VICHY FRANCE', 2.6, 44.7, '1940-06-25'), ('NAZI-OCCUPIED\nFRANCE', 0.2, 47.9, '1940-06-25'),
-                ('NAZI-OCCUPIED\nBELGIUM', 3.84, 50.71, '1940-05-28'),
+                ('NAZI-OCCUPIED\nBELGIUM', 3.84, 50.71, '1940-06-04T14:00'),   # (once Dunkirk has fallen: before that its first line sits on the pocket)
                 # Spain named once the camera heads for Lisbon, north of the train's line through Madrid (left at the foot of the
                 # France view, it sat under the caption there and was never shown)
                 ('SPAIN', -4.3, 41.9, '1941-05-12T14:00')],
