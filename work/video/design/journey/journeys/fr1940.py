@@ -18,8 +18,8 @@ JOURNEY = {
  # (m1930us as in pl1939, for the arrival in New York)
  'layers': [('m1930us', (1.6, 2.4)), ('w1940fr', (2.5, 3.5)), ('w1939ny', (12.0, 16.0))],
  'zones': {'bin': 'zones1940', 'layer': 'w1940fr', 'day0': '1940-05-09', 'land': ['France', 'French Third Republic', 'Vichy France', 'Belgium', 'Netherlands', 'Luxembourg'],
-           'occ': {1: 'Germany'}, 'calm': '1940-06-25', 'whole': {'Netherlands': '1940-05-14'}},   # from the armistice the line between the zones is drawn thin (no longer a front); the Netherlands (the north of it is
-   # beyond the zone map) shaded whole over 14 May, the day it fell
+           'occ': {1: 'Germany'}, 'calm': '1940-06-25'},   # from the armistice the line between the zones is drawn thin (no longer a front);
+   # the zone grid reaches 54 N, so all of the Netherlands is on it (zones1940.py PY)
  'tint': {'France': '#f0e0cc', 'Vichy France': '#f0e0cc', 'Germany': '#c9d7ec', 'Nazi Germany': '#c9d7ec', 'Belgium': '#e4e4d2', 'Netherlands': '#e4e4d2',
           'Luxembourg': '#e4e4d2', 'Switzerland': '#ecd6d6', 'Swiss Confederation': '#ecd6d6', 'Italy': '#d6e4d0', 'Spain': '#efe4d0', 'Francoist Spain': '#efe4d0',
           'Portugal': '#e2dcea', 'United Kingdom': '#ead8d8', 'Ireland': '#d6e4d0', 'Canada': '#e6dbe2', 'Dominion of Canada': '#e6dbe2'},

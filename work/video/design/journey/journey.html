@@ -73,7 +73,9 @@ function drawWorld(c, m, Fx, base, water, sc) {
   for (const [rk, l] of Fx.rivers2) { c.strokeStyle = rk <= 4 ? 'rgba(62,108,142,0.85)' : 'rgba(70,115,148,0.6)'; c.lineWidth = (rk <= 2 ? 2.1 : rk <= 4 ? 1.6 : rk <= 6 ? 1.05 : 0.8) / sc; line(c, l); c.stroke(); }
   c.restore(); c.save(); path(c, Fx.lakes); c.clip('nonzero'); c.drawImage(base, 0, 0); c.restore();
   if (Fx.states && Fx.states.length) layer(q => { q.strokeStyle = 'rgba(60,52,46,0.22)'; q.lineWidth = 1 / sc; for (const l of Fx.states) { line(q, l); q.stroke(); } }, 'source-over', m, water, c);
-  c.setTransform(...m); c.strokeStyle = 'rgba(62,50,44,0.55)'; c.lineWidth = 1.3 / sc; c.lineJoin = 'round'; for (const l of Fx.borders) { line(c, l); c.stroke(); }
+  // (in the WW2 clips the borders are a little stronger, so they still read through the occupiers' colour and hatching)
+  const bw = ZN && ZN.w2 ? [0.75, 1.9] : [0.55, 1.3];
+  c.setTransform(...m); c.strokeStyle = `rgba(62,50,44,${bw[0]})`; c.lineWidth = bw[1] / sc; c.lineJoin = 'round'; for (const l of Fx.borders) { line(c, l); c.stroke(); }
   c.strokeStyle = 'rgba(62,50,44,0.2)'; c.lineWidth = 1 / sc; for (const l of Fx.borders_faint || []) { line(c, l); c.stroke(); }
   if (zw) { const kz = Math.hypot(ZMD[0], ZMD[1]), sp = zw.hstep * kz, ha = clamp((sp - 2.5) / 3, 0, 1);
     // a whole country beyond the grid: the same hatch lines (x + y = k step) as the zones', carried on past the grid
@@ -373,7 +375,8 @@ function draw(t) {
   const co = Math.cos(rot) * s, si = Math.sin(rot) * s; MW = [co, si, -si, co, SW / 2 - (co * cx - si * cy), SH / 2 - (si * cx + co * cy)]; S = s;
   g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#8fadbf'; g.fillRect(0, 0, SW, SH);
   if (ZN && ZN.occ) zoneOcc(f, date);
-  if (ZN && ZN.w2) { const L = ZN.L, k = L.s / ZN.R; ZMD = [MW[0] * k, MW[1] * k, MW[2] * k, MW[3] * k, MW[0] * L.x0 + MW[2] * L.y0 + MW[4], MW[1] * L.x0 + MW[3] * L.y0 + MW[5]]; zoneW2(date); }
+  if (ZN && ZN.w2) { const L = ZN.L, k = L.s / ZN.R, o = C.zones.off || [0, 0], X0 = L.x0 + L.s * o[0], Y0 = L.y0 + L.s * o[1];   // (the grid may start off its map: 'off')
+    ZMD = [MW[0] * k, MW[1] * k, MW[2] * k, MW[3] * k, MW[0] * X0 + MW[2] * Y0 + MW[4], MW[1] * X0 + MW[3] * Y0 + MW[5]]; zoneW2(date); }
   drawWorld(g, MW, F, BASE, WATER, s);
   // sharper maps of the same ground, same projection, coming in as the camera closes in (they only sharpen; nothing moves)
   for (const L of LAY) { const a = ease((s - L.z0[0]) / (L.z0[1] - L.z0[0])); if (a < 0.003) continue;
@@ -456,7 +459,8 @@ async function init() {
       Object.assign(ZN, { w2: true, any: false, has: {}, land: z.land, col: {}, hatch: {}, calm: 0, whole: z.whole, wa: {}, calmMs: z.calm ? Date.parse(z.calm + 'T00:00Z') : 0,
         seg: new Float32Array(1 << 16), seg2: new Float32Array(1 << 14), nseg: 0, nseg2: 0, r: new Float32Array(N), b: new Float32Array(N), den: new Float32Array(N), tmpA: new Uint8Array(N) });
       for (const [v, nm] of Object.entries(z.occ)) { ZN.col[v] = TINT[nm] || (C.tint || {})[nm]; ZN.hatch[v] = HATCH[nm]; ZN['m' + v] = document.createElement('canvas'); ZN['m' + v].width = ZW; ZN['m' + v].height = ZH; ZN['i' + v] = new ImageData(ZW, ZH); }
-      for (let i = 0; i < N; i++) ZN.den[i] = s0[i] === 255 ? 0 : 1; blur5(ZN.den, ZN.b, ZW, ZH);
+      // the cells that are ever on the grid (the Soviet Union joins it when the Soviets cross)
+      for (let i = 0; i < N; i++) ZN.den[i] = s0[i] !== 255 || es[i] !== 255 || es[N + i] !== 255 || es[2 * N + i] !== 255 ? 1 : 0; blur5(ZN.den, ZN.b, ZW, ZH);
       // hatching 7 px apart on the screen at the zoom where the zones' own map is fully in
       ZN.hstep = 7 / ((z.hatch_z || L.z0[1]) * L.s / ZN.R); }
     if (C.zones.style === 'occupied') { ZN.occ = true; ZN.a = 0; ZN.nseg = 0; ZN.seg = new Float32Array(1 << 16);

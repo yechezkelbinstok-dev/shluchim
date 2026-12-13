@@ -337,7 +337,9 @@ def build(J):
     nz = J.get('name_zone')
     if nz: cs = [px(a, b) for a in (nz[0], nz[2]) for b in (nz[1], nz[3])]; nz = [round(min(c[0] for c in cs), 1), round(min(c[1] for c in cs), 1), round(max(c[0] for c in cs), 1), round(max(c[1] for c in cs), 1), nz[4]]
     zones = dict(J['zones']) if J.get('zones') else None
-    if zones and os.path.exists(f"out/{zones['bin']}.json"): zones['day0'] = json.load(open(f"out/{zones['bin']}.json"))['day0']   # the zone data's own first day
+    if zones and os.path.exists(f"out/{zones['bin']}.json"):
+        zj = json.load(open(f"out/{zones['bin']}.json")); zones['day0'] = zj['day0']   # the zone data's own first day
+        if zj.get('off'): zones['off'] = zj['off']                                     # where its grid starts on its map
     # town names as Yidden say them: maps built before a spelling was added to jewish_names.py get it here, by name (not the
     # American maps, where a name like Petersburg is a different town); 'rename' in the itinerary adds or overrides
     rename = {}

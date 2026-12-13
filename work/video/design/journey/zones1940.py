@@ -10,8 +10,11 @@ from shapely.geometry import Polygon
 from shapely.ops import unary_union
 S = {s['name']: s for s in json.load(open('frames.json'))}['w1940fr']; R = 0.5
 T = Transformer.from_crs('EPSG:4326', S['proj'], always_xy=True); xc, yc = T.transform(*S['center']); k = S['k'] / 1000
-W, H = int(S['W'] * R), int(S['H'] * R)
-def px(lo, la): x, y = T.transform(np.asarray(lo), np.asarray(la)); return np.stack([(S['W'] / 2 + (x - xc) * k) * R, (S['H'] / 2 - (y - yc) * k) * R], -1)
+# the grid reaches PY map pixels above the w1940fr map (to 54 N), so all of the Netherlands and its border with Germany are on
+# it; journey.py hands this offset to journey.html (out/zones1940.json 'off')
+PY = 660
+W, H = int(S['W'] * R), int((S['H'] + PY) * R)
+def px(lo, la): x, y = T.transform(np.asarray(lo), np.asarray(la)); return np.stack([(S['W'] / 2 + (x - xc) * k) * R, (S['H'] / 2 - (y - yc) * k + PY) * R], -1)
 def raster(polys):
     m = np.zeros((H, W), np.uint8)
     for p in polys:
@@ -39,7 +42,7 @@ axis = json.load(open('../video/axis_france_1940.json'))['days']
 days = sorted(d for d in axis if d <= '1940-06-24'); print(len(days), days[0], days[-1])
 # the strip where the video's Germany overlaps our France before the attack takes the state of its nearest neighbour
 d0 = days[0]; a0 = clean(raster(axis[d0]), open_km=8) & POL; MIS = a0.copy()
-_, (iy, ix) = nd.distance_transform_edt(MIS, return_indices=True)
+_, (iy, ix) = nd.distance_transform_edt(MIS | ~POL, return_indices=True)   # (its nearest traced ground, never the outside)
 print('misfit strip on', d0, round(MIS.sum() * km * km), 'km2 of', round(POL.sum() * km * km))
 # Germany itself, so the gaps the video's army numbers leave in the German area are closed holes and get filled
 GERP = raster([rr for f in FILM['sets']['S1940-06']['f'] if f['n'] in ('Germany', 'Nazi Germany') for rr in f['r']]) & ~POL
@@ -101,7 +104,7 @@ for d in show:
     st = ST[days.index(d)]; im = land.copy()
     for v, c in COL.items(): im[st == v] = c
     e = cv2.Canny((st.astype(np.int16) * 60 % 255).astype(np.uint8), 10, 30) > 0; im[e] = (20, 20, 20)
-    for nm, lo, la in [('Paris', 2.352, 48.857), ('Brussels', 4.352, 50.847), ('Rotterdam', 4.48, 51.92), ('Vichy', 3.426, 46.128), ('Lyon', 4.835, 45.764), ('Bordeaux', -0.579, 44.838), ('Dunkirk', 2.38, 51.03), ('Sedan', 4.94, 49.70), ('Nice', 7.262, 43.71), ('Brest', -4.49, 48.39), ('Tours', 0.69, 47.39)]:
+    for nm, lo, la in [('Paris', 2.352, 48.857), ('Brussels', 4.352, 50.847), ('Rotterdam', 4.48, 51.92), ('Amsterdam', 4.90, 52.37), ('Vichy', 3.426, 46.128), ('Lyon', 4.835, 45.764), ('Bordeaux', -0.579, 44.838), ('Dunkirk', 2.38, 51.03), ('Sedan', 4.94, 49.70), ('Nice', 7.262, 43.71), ('Brest', -4.49, 48.39), ('Tours', 0.69, 47.39)]:
         x, y = px(lo, la).astype(int); cv2.circle(im, (x, y), 4, (0, 0, 0), -1); cv2.putText(im, nm, (x + 5, y - 4), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 0, 0), 1)
     cv2.putText(im, d, (20, 40), cv2.FONT_HERSHEY_SIMPLEX, 1.1, (0, 0, 0), 2); tiles.append(cv2.resize(im, (W // 2, H // 2)))
 while len(tiles) % 5: tiles.append(np.zeros_like(tiles[0]))
@@ -131,8 +134,11 @@ for i in range(len(days) - 1):
     tt = np.maximum(1, np.round((dn[i] + fr * (dn[i + 1] - dn[i])) * 100)).astype(np.uint16).reshape(-1); idx = np.flatnonzero(ch.reshape(-1))
     k_ = np.minimum(ne[idx], 2); ev_t[k_, idx] = tt[idx]; ev_s[k_, idx] = b.reshape(-1)[idx]; ne[idx] = np.minimum(ne[idx] + 1, 3)
 print('pixels changing hands: once', (ne == 1).sum(), 'twice', (ne == 2).sum(), 'three times or more', (ne >= 3).sum())
+# Germany itself is German on the grid too, so the front runs along the whole border with Germany from the first day
+# (the Western Front since September 1939), not only where the Germans have crossed it
+s0[~POL.reshape(-1) & (OUT.reshape(-1) == 1)] = 1
 hdr = np.array([W, H, int(R * 1000), dn[-1]], np.int32)
 with open('out/zones1940.bin', 'wb') as fo:
     fo.write(hdr.tobytes()); fo.write(s0.tobytes()); fo.write(ev_t.tobytes()); fo.write(ev_s.tobytes())
-json.dump({'day0': days[0], 'about': 'out/zones1940.bin: int32 W,H,R*1000,last day; uint8 state at day 0 (0 France, 1 Germany, 255 outside); uint16 x3 change times (1/100 day); uint8 x3 new states'}, open('out/zones1940.json', 'w'))
+json.dump({'day0': days[0], 'off': [0, -PY], 'about': 'off: top left of the grid in w1940fr map pixels. out/zones1940.bin: int32 W,H,R*1000,last day; uint8 state at day 0 (0 France, 1 Germany (Germany itself too), 255 outside); uint16 x3 change times (1/100 day); uint8 x3 new states'}, open('out/zones1940.json', 'w'))
 print('written', W, H)

@@ -7831,7 +7831,13 @@
   "en": "1 September 1939",
   "chapter": "THE FRIERDIKER REBBE",
   "caption": "",
-  "river_rank": 6
+  "river_rank": 6,
+  "vb": [
+   -82,
+   35,
+   35,
+   67
+  ]
  },
  {
   "name": "w1939eu",
@@ -8393,7 +8399,13 @@
   "en": "10 May 1940",
   "chapter": "THE REBBE",
   "caption": "",
-  "river_rank": 6
+  "river_rank": 6,
+  "vb": [
+   -82,
+   28,
+   20,
+   58
+  ]
  },
  {
   "name": "w1940fr",
