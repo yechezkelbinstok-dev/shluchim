@@ -90,10 +90,12 @@ JOURNEY = {
   # military intelligence (the Abwehr); he took it on in secret (met Wohlthat 7 Cheshvan, 20 Oct) and sent Major Ernst Bloch,
   # whose father was Jewish. Bloch found the Frierdiker Rebbe in late Kislev (reported 25 Nov) and got them out past SS and
   # Gestapo checkpoints, kept from the SS, which would have arrested him; by train to Berlin (the Rebbe's letter; Rigg has a car
-  # and truck), where Bloch handed them on, so he is not said to go on to Riga. Each caption up over the weeks it tells of)
-  dict(text='Chassidim in America lead a huge rescue effort, reaching the highest levels of the U.S. government. The head of German military intelligence secretly takes it on', **{'from': '1939-10-12T00:00', 'to': '1939-11-22T00:00'}),
-  dict(text='He sends Major Ernst Bloch, whose father was Jewish. Keeping it from the SS, Bloch finds the Frierdiker Rebbe and gets him and his family out of Warsaw', **{'from': '1939-11-25T00:00', 'to': '1939-12-14T21:00'}),
-  dict(text='Bloch takes them by train to Berlin, the heart of Nazi Germany. From there they go on to Riga', **{'from': '1939-12-14T23:00', 'to': '1939-12-19T00:00'}),
+  # and truck), where Bloch handed them on, so he is not said to go on to Riga. Each caption up over the weeks it tells of.
+  # The owner, Dec 13: less on the officials' names, and make clear he was secretly against Hitler (Canaris: the Abwehr was the
+  # centre of the resistance; he was hanged by the regime in April 1945 for it; Tablet, veyadata per528))
+  dict(text='Chassidim in America lead a huge rescue effort. Through the U.S. government it reaches the head of German military intelligence, secretly a bitter enemy of Hitler', **{'from': '1939-10-12T00:00', 'to': '1939-11-22T00:00'}),
+  dict(text='Behind the backs of the SS, he sends an officer of Jewish descent, who finds the Frierdiker Rebbe and gets him and his family out of Warsaw', **{'from': '1939-11-25T00:00', 'to': '1939-12-14T21:00'}),
+  dict(text='The officer takes them by train to Berlin, the heart of Nazi Germany. From there they go on to Riga', **{'from': '1939-12-14T23:00', 'to': '1939-12-19T00:00'}),
   # (the owner, Dec 13: say he flew; veyadata: Monday 24 Adar I by air to Stockholm)
   dict(text='He flies from Riga to Stockholm, and from there sails for New York', **{'from': '1940-03-04T06:00', 'to': '1940-03-18T12:00'}),
   # (on arrival, not before: owner, Dec 13, of the Chicago caption)
