@@ -49,9 +49,9 @@ JOURNEY = {
  'captions': [
   dict(text='The Frierdiker Rebbe arrives in New York, and spends the Yomim Noraim in Brownsville', **{'from': '1929-09-17T00:00', 'to': '1929-12-15T09:00'}),
   dict(text='He travels to Jewish communities across America', **{'from': '1929-12-15T09:00', 'to': '1930-02-08T14:00'}),
-  dict(text='Thousands come out to greet him at the station in Chicago, where he stays until after Pesach', **{'from': '1930-02-08T14:00', 'to': '1930-04-27T08:00'}),
-  dict(text='President Hoover receives him at the White House', **{'from': '1930-07-09T23:00', 'to': '1930-07-16T00:00'}),
-  dict(text='He sails back to Europe, and by Elul he is home in Riga', **{'from': '1930-07-17T11:00', 'to': '1930-08-01T00:00'}),
+  dict(text='Thousands come out to greet him at the station in Chicago, where he stays until after Pesach', **{'from': '1930-02-09T09:45', 'to': '1930-04-27T08:00'}),
+  dict(text='President Hoover receives him at the White House', **{'from': '1930-07-10T07:00', 'to': '1930-07-16T00:00'}),
+  dict(text='He sails back to Europe, and in Elul he is home in Riga', **{'from': '1930-07-17T11:00', 'to': '1930-08-01T00:00'}),
  ],
  # a few calm views instead of a new zoom for every train (lon0, lat0, lon1, lat1)
  'views': {'harbor': (-75.6, 39.2, -66.8, 42.0), 'east': (-77.9, 38.55, -73.2, 41.05), 'tochicago': (-88.4, 38.6, -72.6, 43.6),

@@ -33000,7 +33000,7 @@
      "heb": "קיץ תקפ\"ה"
     },
     {
-     "text": "Isru Chag Sukkos: the Mitteler Rebbe is taken from Lubavitch to Vitebsk, to the governor of the province, and held there under guard while he is questioned",
+     "text": "The Mitteler Rebbe is taken from Lubavitch to Vitebsk, to the governor of the province, and held there under guard while he is questioned",
      "place": {
       "name": "Lyubavichi",
       "name_he": "ליובאוויטש",
@@ -49092,7 +49092,7 @@
    "captionLabel": "The Rebbe Rashab founds Tomchei Tmimim",
    "captionSteps": [
     {
-     "text": "Tes-Vov Elul, during the sheva brachos of the Frierdiker Rebbe, the Rebbe Rashab announces that he is founding a yeshiva in Lubavitch: Tomchei Tmimim",
+     "text": "During the sheva brachos of the Frierdiker Rebbe, the Rebbe Rashab announces that he is founding a yeshiva in Lubavitch: Tomchei Tmimim",
      "place": {
       "name": "Lyubavichi",
       "name_he": "ליובאוויטש",
@@ -49108,7 +49108,7 @@
      "heb": "ט\"ו אלול תרנ\"ז"
     },
     {
-     "text": "Yud-Zayin Elul: he chooses its first 18 talmidim",
+     "text": "He chooses its first 18 talmidim",
      "place": {
       "name": "Lyubavichi",
       "name_he": "ליובאוויטש",
@@ -95985,10 +95985,10 @@
    "captionSource": "https://chabadpedia.co.il/wiki/%D7%9E%D7%90%D7%A1%D7%A8_%D7%95%D7%92%D7%90%D7%95%D7%9C%D7%AA_%D7%94%D7%A8%D7%91%D7%99_%D7%94%D7%A8%D7%99%D7%99%22%D7%A6",
    "captionQuote": "בליל יום רביעי, ט\"ו בסיוון שנת תרפ\"ז ... לקחו את הרבי למעצר בבית הסוהר 'שׁפֹּלַרְקֶה' ... בתוך עשרים וארבע שעות תומת ביריה ... עונש המוות שריחף על הרבי בוטל",
    "captionPid": "per001",
-   "captionLabel": "Tes-Vov Sivan: the Frierdiker Rebbe is arrested and sentenced to death",
+   "captionLabel": "The Frierdiker Rebbe is arrested and sentenced to death",
    "captionSteps": [
     {
-     "text": "For years the Frierdiker Rebbe has been sending chassidim all over the Soviet Union to keep chadarim, yeshivos and mikvaos going, at the risk of their lives. On Tes-Vov Sivan, the GPU arrests him in Leningrad",
+     "text": "For years the Frierdiker Rebbe has been sending chassidim all over the Soviet Union to keep chadarim, yeshivos and mikvaos going, at the risk of their lives. The GPU arrests him in Leningrad",
      "place": {
       "name": "Saint Petersburg",
       "name_he": "לנינגראד",
@@ -96020,7 +96020,7 @@
      "heb": "ט\"ו סיון תרפ\"ז"
     },
     {
-     "text": "Chof Sivan: the death sentence is lifted, and changed to ten years of exile in a prison camp in the far north",
+     "text": "The death sentence is lifted, and changed to ten years of exile in a prison camp in the far north",
      "place": {
       "name": "Saint Petersburg",
       "name_he": "לנינגראד",
@@ -98116,7 +98116,7 @@
      "heb": "י\"ב תמוז תרפ\"ז"
     },
     {
-     "text": "Tes-Vov Tammuz: he comes home to Leningrad",
+     "text": "He comes home to Leningrad",
      "place": {
       "name": "Kostroma",
       "name_he": "קוסטרומה",
@@ -174139,7 +174139,7 @@
    "captionSource": "veyadata.org: events e271, e273",
    "captionQuote": "הרבי הריי\"צ מגיע לניו יורק; ישיבת תומכי תמימים נפתחת בניו יורק",
    "captionPid": "per001",
-   "caption": "Tes Adar Sheni: the Frierdiker Rebbe arrives in New York",
+   "caption": "The Frierdiker Rebbe arrives in New York",
    "captionNote": "Chabadpedia: Monday 8 Adar II (1940-03-18), the ship's arrival; veyadata: 1940-03-19, the day he came ashore (9 Adar II)",
    "type": "journey",
    "rebbeim": [
@@ -254367,7 +254367,7 @@
      "heb": "כ\"ב תמוז תרפ\"ט"
     },
     {
-     "text": "Beis Av: he arrives in Eretz Yisroel. At his first sight of Yerushalayim he tears kriah, and that same day he goes to the Kosel",
+     "text": "He arrives in Eretz Yisroel. At his first sight of Yerushalayim he tears kriah, and that same day he goes to the Kosel",
      "place": {
       "name": "Brindisi",
       "name_he": "ברינדיזי",
@@ -254424,7 +254424,7 @@
      "heb": "ב' מנחם אב תרפ\"ט"
     },
     {
-     "text": "He spends the next two weeks at the kevarim of tzaddikim, from Tzfas and Meron to Chevron",
+     "text": "He prays at the kevarim of tzaddikim from Tzfas and Meron to Chevron, and meets the rabbonim and yeshivos of Yerushalayim",
      "place": {
       "name": "Jerusalem",
       "name_he": "ירושלים",
@@ -254436,12 +254436,12 @@
       "coordHow": "veyadata"
      },
      "to": {
-      "name": "Hebron",
-      "name_he": "חברון",
-      "country_he": "יהודה ושומרון",
-      "lat": 31.5247,
-      "lon": 35.1107,
-      "veyadata": "p084",
+      "name": "Jerusalem",
+      "name_he": "ירושלים",
+      "country_he": "ישראל",
+      "lat": 31.778,
+      "lon": 35.222,
+      "veyadata": "p083",
       "coordCertainty": "גבוהה",
       "coordHow": "veyadata"
      },
@@ -254495,13 +254495,115 @@
        "veyadata": "p207",
        "coordCertainty": "גבוהה",
        "coordHow": "veyadata"
+      },
+      {
+       "name": "Hebron",
+       "name_he": "חברון",
+       "country_he": "יהודה ושומרון",
+       "lat": 31.5247,
+       "lon": 35.1107,
+       "veyadata": "p084",
+       "coordCertainty": "גבוהה",
+       "coordHow": "veyadata"
       }
      ],
      "date": "1929-08-11",
      "heb": "ה' מנחם אב תרפ\"ט"
     },
     {
-     "text": "Tes-Zayin Av: he leaves Eretz Yisroel, and travels through Europe to sail for America",
+     "text": "In Tel Aviv and the moshavos, thousands come to hear him",
+     "place": {
+      "name": "Jerusalem",
+      "name_he": "ירושלים",
+      "country_he": "ישראל",
+      "lat": 31.778,
+      "lon": 35.222,
+      "veyadata": "p083",
+      "coordCertainty": "גבוהה",
+      "coordHow": "veyadata"
+     },
+     "to": {
+      "name": "Lod",
+      "name_he": "לוד",
+      "country_he": "ישראל",
+      "lat": 31.951,
+      "lon": 34.888,
+      "veyadata": "p092",
+      "coordCertainty": "גבוהה",
+      "coordHow": "veyadata"
+     },
+     "via": [
+      {
+       "name": "Motza",
+       "name_he": "מוצא",
+       "country_he": "ישראל",
+       "lat": 31.7925,
+       "lon": 35.16,
+       "veyadata": "p669",
+       "coordCertainty": "גבוהה",
+       "coordHow": "veyadata"
+      },
+      {
+       "name": "Rehovot",
+       "name_he": "רחובות",
+       "country_he": "ישראל",
+       "lat": 31.894,
+       "lon": 34.811,
+       "veyadata": "p093",
+       "coordCertainty": "גבוהה",
+       "coordHow": "veyadata"
+      },
+      {
+       "name": "מקוה ישראל",
+       "name_he": "מקוה ישראל",
+       "coordHow": "unplaced"
+      },
+      {
+       "name": "Tel Aviv",
+       "name_he": "תל אביב",
+       "country_he": "ישראל",
+       "lat": 32.066,
+       "lon": 34.777,
+       "veyadata": "p089",
+       "coordCertainty": "גבוהה",
+       "coordHow": "veyadata"
+      },
+      {
+       "name": "Jaffa",
+       "name_he": "יפו",
+       "country_he": "ישראל",
+       "lat": 32.053,
+       "lon": 34.752,
+       "veyadata": "p082",
+       "coordCertainty": "גבוהה",
+       "coordHow": "veyadata"
+      },
+      {
+       "name": "Petah Tikva",
+       "name_he": "פתח תקוה",
+       "country_he": "ישראל",
+       "lat": 32.089,
+       "lon": 34.886,
+       "veyadata": "p091",
+       "coordCertainty": "גבוהה",
+       "coordHow": "veyadata"
+      },
+      {
+       "name": "Bnei Brak",
+       "name_he": "בני ברק",
+       "country_he": "ישראל",
+       "lat": 32.084,
+       "lon": 34.834,
+       "veyadata": "p090",
+       "coordCertainty": "גבוהה",
+       "coordHow": "veyadata"
+      }
+     ],
+     "date": "1929-08-19",
+     "heb": "י\"ג מנחם אב תרפ\"ט"
+    },
+    {
+     "text": "He leaves Eretz Yisroel, and travels through Europe to sail for America",
      "place": {
       "name": "Hebron",
       "name_he": "חברון",
@@ -255616,7 +255718,7 @@
    "captionLabel": "The Frierdiker Rebbe in America",
    "captionSteps": [
     {
-     "text": "Yud-Beis Elul: the Frierdiker Rebbe arrives in New York, and spends the Yomim Noraim in Brownsville",
+     "text": "The Frierdiker Rebbe arrives in New York, and spends the Yomim Noraim in Brownsville",
      "place": {
       "name": "Le Havre",
       "name_he": "האוור",
@@ -255688,7 +255790,7 @@
      "heb": "י\"ג כסלו תר\"צ"
     },
     {
-     "text": "Yud-Aleph Shevat: thousands come out to greet him at the station in Chicago, where he stays until after Pesach",
+     "text": "Thousands come out to greet him at the station in Chicago, where he stays until after Pesach",
      "place": {
       "name": "New York",
       "name_he": "ניו יורק",
@@ -255713,7 +255815,7 @@
      "heb": "י\"א שבט תר\"צ"
     },
     {
-     "text": "Yud-Daled Tammuz: President Hoover receives him at the White House",
+     "text": "President Hoover receives him at the White House",
      "place": {
       "name": "Chicago",
       "name_he": "שיקגו",
@@ -255780,7 +255882,7 @@
      "heb": "י\"ד תמוז תר\"צ"
     },
     {
-     "text": "Chof-Aleph Tammuz: he sails back to Europe, and by Elul he is home in Riga",
+     "text": "He sails back to Europe, and in Elul he is home in Riga",
      "place": {
       "name": "New York",
       "name_he": "ניו יורק",
@@ -260901,7 +261003,7 @@
      "heb": "כ' אלול תרצ\"ט"
     },
     {
-     "text": "Erev Rosh Hashanah, German bombs set the house he is in on fire, and he escapes to another part of the city. He stays in Varsha through the siege and the bombing",
+     "text": "German bombs set the house he is in on fire, and he escapes to another part of the city. He stays in Varsha through the siege and the bombing",
      "place": {
       "name": "Warsaw",
       "name_he": "ווארשא",
@@ -260917,7 +261019,7 @@
      "heb": "כ\"ט אלול תרצ\"ט"
     },
     {
-     "text": "Beis Teves: after a huge rescue effort by chassidim in America, who reached the highest levels of the U.S. government, the Frierdiker Rebbe and his family are brought out of Nazi-occupied Varsha. Three days later they reach Riga",
+     "text": "After a huge rescue effort by chassidim in America, who reached the highest levels of the U.S. government, the Frierdiker Rebbe and his family are brought out of Nazi-occupied Varsha. Three days later they reach Riga",
      "place": {
       "name": "Warsaw",
       "name_he": "ווארשא",
@@ -260956,7 +261058,7 @@
      "heb": "ב' טבת ת\"ש"
     },
     {
-     "text": "Chof-Daled Adar Rishon: he leaves Riga for Sweden, and from there sails for New York",
+     "text": "He leaves Riga for Sweden, and from there sails for New York",
      "place": {
       "name": "Riga",
       "name_he": "ריגא",
@@ -268164,7 +268266,76 @@
    "captionSource": "https://chabadpedia.co.il/wiki/%D7%94%D7%9E%D7%A1%D7%A2_%D7%9C%D7%A8%D7%95%D7%A1%D7%98%D7%95%D7%91_%28%D7%AA%D7%A8%D7%A2%22%D7%95%29",
    "captionQuote": "בט\"ז חשוון תרע\"ו ... כאשר הגרמנים התקרבו לעיר סמולנסק ... הגיעה בקשה מהקהילה היהודית ברוסטוב ... ביום כ\"ח בחשוון הגיע לרוסטוב",
    "captionPid": "per011",
-   "caption": "With the German army approaching, the Rebbe Rashab flees Lubavitch with his family, the Frierdiker Rebbe among them, and settles in Rostov",
+   "captionLabel": "The Rebbe Rashab leaves Lubavitch for Rostov",
+   "captionSteps": [
+    {
+     "text": "With the German army approaching, the Rebbe Rashab leaves Lubavitch with his family, the Frierdiker Rebbe among them, for Orel",
+     "place": {
+      "name": "Lyubavichi",
+      "name_he": "ליובאוויטש",
+      "country_he": "רוסיה",
+      "lat": 54.8334,
+      "lon": 30.9564,
+      "veyadata": "p001",
+      "coordCertainty": "גבוהה – מרכז היישוב Любавичи לפי המפה ו-radzima.org",
+      "coordHow": "veyadata",
+      "label": "Lubavitch"
+     },
+     "to": {
+      "name": "Oryol",
+      "name_he": "אראל",
+      "country_he": "רוסיה",
+      "lat": 52.9651,
+      "lon": 36.0785,
+      "veyadata": "p477",
+      "coordCertainty": "גבוהה",
+      "coordHow": "veyadata"
+     },
+     "date": "1915-10-24",
+     "heb": "ט\"ז מרחשון תרע\"ו"
+    },
+    {
+     "text": "In Orel, the community of Rostov invites him to come live there, at its expense, and he accepts",
+     "place": {
+      "name": "Oryol",
+      "name_he": "אראל",
+      "country_he": "רוסיה",
+      "lat": 52.9651,
+      "lon": 36.0785,
+      "veyadata": "p477",
+      "coordCertainty": "גבוהה",
+      "coordHow": "veyadata"
+     },
+     "date": "1915-10-28",
+     "heb": "כ' מרחשון תרע\"ו"
+    },
+    {
+     "text": "He arrives in Rostov, and settles there",
+     "place": {
+      "name": "Oryol",
+      "name_he": "אראל",
+      "country_he": "רוסיה",
+      "lat": 52.9651,
+      "lon": 36.0785,
+      "veyadata": "p477",
+      "coordCertainty": "גבוהה",
+      "coordHow": "veyadata"
+     },
+     "to": {
+      "name": "Rostov-on-Don",
+      "name_he": "רוסטוב",
+      "country_he": "רוסיה",
+      "lat": 47.222,
+      "lon": 39.718,
+      "veyadata": "p002",
+      "coordCertainty": "גבוהה",
+      "coordHow": "veyadata",
+      "label": "Rostov"
+     },
+     "date": "1915-11-03",
+     "heb": "כ\"ו מרחשון תרע\"ו"
+    }
+   ],
    "type": "journey",
    "show": "caption",
    "tier": 1,
@@ -285102,7 +285273,7 @@
    "captionLabel": "The Mitteler Rebbe settles in Lubavitch",
    "captionSteps": [
     {
-     "text": "After Shavuos, the Mitteler Rebbe leaves Kremenchug for White Russia, saying maamarim in town after town",
+     "text": "The Mitteler Rebbe leaves Kremenchug for White Russia, saying maamarim in town after town",
      "place": {
       "name": "Kremenchuk",
       "name_he": "קרעמענצוג",
@@ -285331,7 +285502,7 @@
    "captionSource": "https://chabadpedia.co.il/wiki/%D7%90%D7%93%D7%9E%D7%95%22%D7%A8_%D7%94%D7%A8%D7%99%D7%99%22%D7%A6",
    "captionQuote": "בצוואתו כתב שימנו את בנו יחידו, רבי יוסף יצחק, לממלא מקומו בהנהגת חסידות חב\"ד ... מינו חסידי חב\"ד ביום ההסתלקות את אדמו\"ר הריי\"צ ... כבר בשבת פרשת צו, היום האחרון לשבעה, אחר תפילת מנחה, אמר מאמר דא\"ח ... מה שמהווה אות לתחילת כהונה בפועל כנשיא",
    "captionPid": "per001",
-   "caption": "In his tzavaah, the Rebbe Rashab names his only son to succeed him, and the Frierdiker Rebbe takes on the nesius in Rostov. On Shabbos Parshas Tzav, the last day of the shiva, he says his first maamar as Rebbe",
+   "caption": "In his tzavaah, the Rebbe Rashab names his only son to succeed him, and the Frierdiker Rebbe takes on the nesius in Rostov. On the last day of the shiva he says his first maamar as Rebbe",
    "captionNote": "the day worked out: Beis Nissan 5680 was Sunday 21 March 1920, so the last day of the shiva, Shabbos Parshas Tzav, was 8 Nissan, 27 March",
    "type": "leadership",
    "rebbeim": [
@@ -285412,7 +285583,7 @@
    "captionLabel": "The Frierdiker Rebbe moves to Poland",
    "captionSteps": [
     {
-     "text": "Yud-Aleph Tammuz: after years of requests from the chassidim in Poland, the Frierdiker Rebbe leaves Riga to move there",
+     "text": "After years of requests from the chassidim in Poland, the Frierdiker Rebbe leaves Riga to move there",
      "place": {
       "name": "Riga",
       "name_he": "ריגא",
@@ -285451,7 +285622,7 @@
      "heb": "י\"א תמוז תרצ\"ג"
     },
     {
-     "text": "Rosh Chodesh Elul: he settles in Varsha. Three weeks later his family joins him from Riga",
+     "text": "He settles in Varsha. Three weeks later his family joins him from Riga",
      "place": {
       "name": "Mariánské Lázně",
       "name_he": "מריאנבאד",
@@ -285477,7 +285648,7 @@
      "heb": "ל' מנחם אב תרצ\"ג"
     },
     {
-     "text": "Tammuz 5695: he moves to Otwock, near Varsha, and brings Tomchei Tmimim there with him",
+     "text": "He moves to Otwock, near Varsha, and brings Tomchei Tmimim there with him",
      "place": {
       "name": "Warsaw",
       "name_he": "ווארשא",
@@ -285857,7 +286028,7 @@
    "captionLabel": "The Rebbe and Rebbetzin get out of France and reach New York",
    "captionSteps": [
     {
-     "text": "Chof Nissan: after nearly a year of trying, the Rebbe and Rebbetzin finally get their visas, in Marseille",
+     "text": "After nearly a year of trying, the Rebbe and Rebbetzin finally get their visas, in Marseille",
      "place": {
       "name": "Nice",
       "name_he": "ניס",
@@ -285882,7 +286053,7 @@
      "heb": "כ' ניסן תש\"א"
     },
     {
-     "text": "In Sivan they cross Spain to Lisbon, Portugal",
+     "text": "They cross Spain to Lisbon, Portugal",
      "place": {
       "name": "Marseille",
       "name_he": "מרסיי",
@@ -285929,7 +286100,7 @@
      "heb": "סיון תש\"א"
     },
     {
-     "text": "Yud-Zayin Sivan: they sail from Lisbon on the Serpa Pinto",
+     "text": "They sail from Lisbon on the Serpa Pinto",
      "place": {
       "name": "Lisbon",
       "name_he": "ליסבון",
@@ -286020,7 +286191,7 @@
    "captionNote": "veyadata's route: Vichy on 11 June 1940, Nice on 29 August 1940; split from the arrival in New York so that each plays at its own date",
    "captionSteps": [
     {
-     "text": "Erev Shavuos, as the Germans close in on Paris, the Rebbe and Rebbetzin flee by train to Vichy",
+     "text": "As the Germans close in on Paris, the Rebbe and Rebbetzin flee by train to Vichy",
      "place": {
       "name": "Paris",
       "name_he": "פריז",
@@ -286045,7 +286216,7 @@
      "heb": "ה' סיון ת\"ש"
     },
     {
-     "text": "In Av they move on to Nice, where they wait almost a year for visas",
+     "text": "They move on to Nice, where they wait almost a year for visas",
      "place": {
       "name": "Vichy",
       "name_he": "ווישי",
@@ -286133,7 +286304,7 @@
    "captionNote": "the letter is the Rebbe's of 20 Shevat 5710 (Igros Kodesh 3, 559); Lipsker arrived in Meknes in Iyar 5710. Both before the nesius was formally accepted (Yud Shevat 5711)",
    "captionSteps": [
     {
-     "text": "Chof Shevat, ten days after Yud Shevat: the Rebbe sends his first shliach, Reb Michoel Lipsker, from Paris to Morocco, as the Frierdiker Rebbe had wanted",
+     "text": "Ten days after Yud Shevat, the Rebbe sends his first shliach, Reb Michoel Lipsker, from Paris to Morocco, as the Frierdiker Rebbe had wanted",
      "place": {
       "name": "Paris",
       "name_he": "פריז",
@@ -286148,7 +286319,7 @@
      "heb": "כ' שבט תש\"י"
     },
     {
-     "text": "Iyar 5710: Reb Michoel Lipsker arrives in Meknes, and opens a yeshiva there",
+     "text": "Reb Michoel Lipsker arrives in Meknes, and opens a yeshiva there",
      "place": {
       "name": "Paris",
       "name_he": "פריז",
@@ -286254,7 +286425,7 @@
    "captionSource": "https://chabadpedia.co.il/wiki/%D7%94%D7%A8%D7%91%D7%99",
    "captionQuote": "במוצאי י' בשבט תשי\"א, בהתוועדות לרגל יום ההילולא הראשון של הרבי הריי\"צ, אמר הרבי את המאמר \"באתי לגני\", ובכך קיבל באופן רשמי את הנהגת חסידות חב\"ד",
    "captionPid": "per007",
-   "caption": "Yud Shevat 5711: the Rebbe accepts the nesius with the maamar Basi Legani",
+   "caption": "Yud Shevat: the Rebbe accepts the nesius with the maamar Basi Legani",
    "type": "leadership",
    "rebbeim": [
     "the Rebbe"
@@ -286291,7 +286462,7 @@
    "captionSource": "https://chabadpedia.co.il/wiki/%D7%9E%D7%91%D7%A6%D7%A2_%D7%AA%D7%A4%D7%99%D7%9C%D7%99%D7%9F",
    "captionQuote": "נשא הרבי דברים בהתוועדות ... ופנה לחסידים בקריאה נרגשת לצאת ל\"רחובה של עיר\" ולזכות יהודים בהנחת תפילין ... יומיים לפני פרוץ מלחמת ששת הימים",
    "captionPid": "per007",
-   "caption": "Shabbos Parshas Bamidbar, two days before the Six-Day War: the Rebbe launches Mivtza Tefillin",
+   "caption": "Two days before the Six-Day War, the Rebbe launches Mivtza Tefillin",
    "type": "founding",
    "rebbeim": [
     "the Rebbe"
@@ -286393,7 +286564,7 @@
    "captionSource": "https://chabadpedia.co.il/wiki/%D7%98%D7%A0%D7%A7_%D7%9E%D7%91%D7%A6%D7%A2%D7%99%D7%9D; https://chabadpedia.co.il/wiki/%D7%A2%D7%A9%D7%A8%D7%AA_%D7%94%D7%9E%D7%91%D7%A6%D7%A2%D7%99%D7%9D; https://chabadpedia.co.il/wiki/%D7%9E%D7%91%D7%A6%D7%A2_%D7%A0%D7%A8%D7%95%D7%AA_%D7%A9%D7%91%D7%AA_%D7%A7%D7%95%D7%93%D7%A9",
    "captionQuote": "בחודש סיון תשל\"ד לאחר הטבח במעלות ... \"הרי עד אז יכולת ואפשר למבצעים שליט\"א לכבוש נ.י. וסביבותיה\" ... שכרו שתי משאיות ... אמר לנהגו שאלה הם הטנקים נגד ההתבוללות; בשנת תשל\"ד הכריז הרבי על המבצעים: \"מבצע מזוזה\", \"מבצע צדקה\", \"מבצע בית מלא ספרים\", \"מבצע נרות שבת קודש\" ... המבצע החל בפועל בשיחה ... בכ\"ד אלול תשל\"ד",
    "captionPid": "per007",
-   "caption": "Sivan 5734, after the terror attack in Maalot: alongside Mivtza Tefillin, the Rebbe launches Mivtza Mezuzah, Mivtza Torah, Mivtza Bayis Malei Seforim and Mivtza Tzedakah",
+   "caption": "After the terror attack in Maalot, alongside Mivtza Tefillin the Rebbe launches Mivtza Mezuzah, Mivtza Torah, Mivtza Bayis Malei Seforim and Mivtza Tzedakah",
    "type": "founding",
    "show": "caption",
    "tier": 1,
@@ -286569,7 +286740,7 @@
    "captionSource": "https://chabadpedia.co.il/wiki/%D7%97%D7%9C%D7%95%D7%A7%D7%AA_%D7%93%D7%95%D7%9C%D7%A8%D7%99%D7%9D",
    "captionQuote": "החל מי\"א בניסן שנת תשמ\"ו החל הרבי לקיים מעמד זה בקביעות מדי יום ראשון ... הרבי עומד על רגליו ומחלק לאלפי אנשים",
    "captionPid": "per007",
-   "caption": "Yud-Aleph Nissan 5746: the Rebbe begins Sunday dollars. Every Sunday he stands for hours as thousands pass by, giving each a dollar for tzedakah and a bracha",
+   "caption": "Yud-Aleph Nissan, his birthday: the Rebbe begins Sunday dollars. Every Sunday he stands for hours as thousands pass by, giving each a dollar for tzedakah and a bracha",
    "type": "other",
    "show": "caption",
    "tier": 1,
@@ -286600,7 +286771,7 @@
    "captionSource": "https://chabadpedia.co.il/wiki/%D7%94%D7%90%D7%99%D7%A8%D7%95%D7%A2_%D7%94%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA%D7%99_%28%D7%AA%D7%A9%D7%A0%22%D7%91_-_%D7%AA%D7%A9%D7%A0%22%D7%93%29",
    "captionQuote": "ביום כ\"ז אדר א' תשנ\"ב עבר הרבי שבץ מוחי, בעת שהותו באוהל",
    "captionPid": "per007",
-   "caption": "Chof-Zayin Adar Rishon 5752: the Rebbe has a stroke at the Ohel",
+   "caption": "The Rebbe has a stroke at the Ohel",
    "type": "other",
    "show": "caption",
    "tier": 1,
@@ -286634,7 +286805,7 @@
    "captionSource": "https://chabadpedia.co.il/wiki/%D7%94%D7%90%D7%99%D7%A8%D7%95%D7%A2_%D7%94%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA%D7%99_%28%D7%AA%D7%A9%D7%A0%22%D7%91_-_%D7%AA%D7%A9%D7%A0%22%D7%93%29",
    "captionQuote": "עד להאירוע הבריאותי השני שהתרחש בכ\"ז אדר תשנ\"ד",
    "captionPid": "per007",
-   "caption": "Chof-Zayin Adar 5754: the Rebbe has a second stroke",
+   "caption": "The Rebbe has a second stroke",
    "captionNote": "Chabadpedia: \"the second health event\", on 27 Adar 5754 (Thursday 10 March 1994), two years to the day after the first; it names no place",
    "type": "other",
    "show": "caption",
@@ -286908,7 +287079,7 @@
    "captionLabel": "The shluchim to Eretz Yisroel of 5736",
    "captionSteps": [
     {
-     "text": "Yud-Aleph Shevat 5736: the Rebbe sends 22 young shluchim to Eretz Yisroel, eleven to Yerushalayim and eleven to Tzfas",
+     "text": "The Rebbe sends 22 young shluchim to Eretz Yisroel, eleven to Yerushalayim and eleven to Tzfas",
      "place": {
       "name": "770 Eastern Parkway, Brooklyn",
       "name_he": "770 איסטרן פארקוויי",

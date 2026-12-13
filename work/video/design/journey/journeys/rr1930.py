@@ -54,10 +54,11 @@ JOURNEY = {
   dict(a='Marienbad', b='Berlin', mode='rail', dep='1930-08-31T09:00', arr='1930-08-31T17:00'),
   dict(a='Berlin', b='Riga', mode='rail', back_of=[0], dep='1930-09-07T09:00', arr='1930-09-08T08:00'),
  ],
- 'holds': IL['holds'] + US['holds'][1:] + [('1930-09-08T08:00', 2.0)],
+ # (the New York caption comes on arrival, so the stop there is a second longer than in us1930, to read it)
+ 'holds': IL['holds'] + [(t, 3.6 if t == '1929-09-17T13:00' else h) for t, h in US['holds'][1:]] + [('1930-09-08T08:00', 2.0)],
  'stay': IL['stay'], 'speed': IL['speed'], 'cam_speed': IL['cam_speed'], 'passes': IL['passes'], 'z_guess': 7.67, 'ramp': IL['ramp'], 'run_floor': IL['run_floor'], 'tail': 3.0,
- 'captions': IL['captions'][:3] + [dict(IL['captions'][3], to='1929-09-16T12:00')]
-             + [dict(US['captions'][0], **{'from': '1929-09-16T12:00'})] + US['captions'][1:4] + [dict(US['captions'][4], to='1930-10-01T00:00')],
+ 'captions': IL['captions'][:4] + [dict(IL['captions'][4], to='1929-09-17T13:00')]
+             + [dict(US['captions'][0], **{'from': '1929-09-17T13:00'})] + US['captions'][1:4] + [dict(US['captions'][4], to='1930-10-01T00:00')],
  'views': {**IL['views'], **US['views'], 'atlantic': (-76.0, 38.0, 2.0, 52.0), 'home': (7.0, 48.5, 26.0, 58.0),
            # (a little further south than in us1930, which dropped every view; so St. Louis stays clear of the caption)
            'midwest': (-91.0, 37.7, -81.6, 43.4)},

@@ -480,8 +480,10 @@ VOICE = {
              place='ריגא', to='ברינדיזי', via=['ברלין', 'פראג', 'וינה', 'טריאסט'], date='1929-07-30', heb='כ"ב תמוז תרפ"ט'),
         dict(text='He arrives in Eretz Yisroel. At his first sight of Yerushalayim he tears kriah, and that same day he goes to the Kosel',
              place='ברינדיזי', to='ירושלים', via=['אלכסנדריה', 'קנטרה', 'לוד'], date='1929-08-08', heb='ב\' מנחם אב תרפ"ט'),
-        dict(text='He spends the next two weeks at the kevarim of tzaddikim, from Tzfas and Meron to Chevron',
-             place='ירושלים', to='חברון', via=['צפת', 'מירון', 'טבריה', 'ירושלים', 'קבר רחל'], date='1929-08-11', heb='ה\' מנחם אב תרפ"ט'),
+        dict(text='He prays at the kevarim of tzaddikim from Tzfas and Meron to Chevron, and meets the rabbonim and yeshivos of Yerushalayim',
+             place='ירושלים', to='ירושלים', via=['צפת', 'מירון', 'טבריה', 'ירושלים', 'קבר רחל', 'חברון'], date='1929-08-11', heb='ה\' מנחם אב תרפ"ט'),
+        dict(text='In Tel Aviv and the moshavos, thousands come to hear him',
+             place='ירושלים', to='לוד', via=['מוצא', 'רחובות', 'מקוה ישראל', 'תל אביב', 'יפו', 'פתח תקוה', 'בני ברק'], date='1929-08-19', heb='י"ג מנחם אב תרפ"ט'),
         dict(text='He leaves Eretz Yisroel, and travels through Europe to sail for America',
              place='חברון', to='האוור', via=['ירושלים', 'תל אביב', 'לוד', 'אלכסנדריה', 'טריאסט', 'באדן-באדן', 'פריז'], date='1929-08-22', heb='ט"ז מנחם אב תרפ"ט')]),
     'vey-route-usa1929': dict(en='The Frierdiker Rebbe in America', steps=[
@@ -493,7 +495,7 @@ VOICE = {
              date='1930-02-09', heb='י"א שבט תר"צ'),
         dict(text='President Hoover receives him at the White House', place='שיקגו', to='וושינגטון',
              via=['דטרויט', 'סנט לואיס', 'ניו יורק', 'בוסטון'], date='1930-07-10', heb='י"ד תמוז תר"צ'),
-        dict(text='He sails back to Europe, and by Elul he is home in Riga', place='ניו יורק', to='ריגא',
+        dict(text='He sails back to Europe, and in Elul he is home in Riga', place='ניו יורק', to='ריגא',
              via=['ברמרהאפן', 'ברלין'], date='1930-07-17', heb='כ"א תמוז תר"צ')]),
     'new:rayatz-poland': dict(en='The Frierdiker Rebbe moves to Poland', steps=[
         dict(text='After years of requests from the chassidim in Poland, the Frierdiker Rebbe leaves Riga to move there',
