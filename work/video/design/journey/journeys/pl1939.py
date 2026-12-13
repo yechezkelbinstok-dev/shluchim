@@ -70,32 +70,16 @@ JOURNEY = {
  ],
  # (short stops so the long captions can be read: leaving Warsaw, arriving in New York; none at Otvotsk, so the invasion
  # never stops)
- # (Dec 13: a longer stop at the Warsaw departure and a stop in Berlin over Shabbos, for the two rescue captions and so Berlin is
- # given its weight)
- 'holds': [('1939-12-14T20:00', 4.0), ('1939-12-16T12:00', 1.5), ('1940-03-18T12:00', 1.0)],
+ 'holds': [('1939-12-14T20:00', 2.0), ('1940-03-18T12:00', 1.0)],
  # the invasion at a set pace: five weeks in about fourteen seconds; the rest of the stays quick. Cut into pieces of a few
  # days (as in ru1915), so the clock stays even through it: one long span bent the clock, slow at first and racing at the end
- # (Dec 13: then Oct - Dec in Warsaw at under a week a second, not ten weeks in two seconds: time to read the two rescue
- # captions, and the annexations of 26 Oct - 21 Nov are seen)
- 'spans': _even('1939-08-31T18:00', '1939-10-06T00:00', 14.0, 12) + _even('1939-10-06T00:00', '1939-12-14T00:00', 14.0, 8),
+ 'spans': _even('1939-08-31T18:00', '1939-10-06T00:00', 14.0, 12),
  'stay': (0.4, 0.45), 'speed': 300, 'cam_speed': 450, 'passes': 8, 'ramp': 0.6, 'run_floor': 1.6, 'tail': 3.5,
  'captions': [
   # (approved by the owner, Dec 13: Otvotsk and Warsaw are both in Poland, so not 'leaves', which read as an escape)
   dict(text='The Nazis invade Poland, and the war begins. Days later the Frierdiker Rebbe moves from Otvotsk to nearby Warsaw', **{'from': '1939-08-31T18:00', 'to': '1939-09-12T00:00'}),
   dict(text='German bombs set the house he is in on fire, and he escapes to another part of the city. He stays in Warsaw through the siege and the bombing', **{'from': '1939-09-13T00:00', 'to': '1939-10-08T00:00'}),
-  # (the owner, Dec 13: more weight on the Germans who got him out, and not as if it were German policy: "You act as if it was an
-  # official German prerogative to get him out". veyadata per525, per528, e1842, e257, e260 (Rigg, Rescued from the Reich;
-  # Kfar Chabad 1008-1011; the Rebbe's letter of 8 Teves) and Tablet, "The Nazi Who Saved the Lubavitcher Rebbe": the request
-  # went from the U.S. government to Wohlthat, who found no one in Germany to help and went to Admiral Canaris, head of German
-  # military intelligence (the Abwehr); he took it on in secret (met Wohlthat 7 Cheshvan, 20 Oct) and sent Major Ernst Bloch,
-  # whose father was Jewish. Bloch found the Frierdiker Rebbe in late Kislev (reported 25 Nov) and got them out past SS and
-  # Gestapo checkpoints, kept from the SS, which would have arrested him; by train to Berlin (the Rebbe's letter; Rigg has a car
-  # and truck), where Bloch handed them on, so he is not said to go on to Riga. Each caption up over the weeks it tells of.
-  # The owner, Dec 13: less on the officials' names, and make clear he was secretly against Hitler (Canaris: the Abwehr was the
-  # centre of the resistance; he was hanged by the regime in April 1945 for it; Tablet, veyadata per528))
-  dict(text='Chassidim in America lead a huge rescue effort. Through the U.S. government it reaches the head of German military intelligence, secretly a bitter enemy of Hitler', **{'from': '1939-10-12T00:00', 'to': '1939-11-22T00:00'}),
-  dict(text='Behind the backs of the SS, he sends an officer of Jewish descent, who finds the Frierdiker Rebbe and gets him and his family out of Warsaw', **{'from': '1939-11-25T00:00', 'to': '1939-12-14T21:00'}),
-  dict(text='The officer takes them by train to Berlin, the heart of Nazi Germany. From there they go on to Riga', **{'from': '1939-12-14T23:00', 'to': '1939-12-19T00:00'}),
+  dict(text='After a huge rescue effort by chassidim in America, who reached the highest levels of the U.S. government, the Frierdiker Rebbe and his family are brought out of Nazi-occupied Warsaw. Three days later they reach Riga', **{'from': '1939-12-14T12:00', 'to': '1939-12-19T00:00'}),
   # (the owner, Dec 13: say he flew; veyadata: Monday 24 Adar I by air to Stockholm)
   dict(text='He flies from Riga to Stockholm, and from there sails for New York', **{'from': '1940-03-04T06:00', 'to': '1940-03-18T12:00'}),
   # (on arrival, not before: owner, Dec 13, of the Chicago caption)
