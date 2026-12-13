@@ -233,6 +233,8 @@ the Koenigsberg area":**
 - "it makes it seem like he left there to flee when it's still within Poland." Otvotsk and Varsha are both in Poland, about
   25 km apart; the caption and the drawn ride must not read as an escape. Propose new caption wording to the owner (only
   approved captions), and do not state why he moved unless a source says so.
+  Proposed to the owner Dec 13 (not yet approved): "The war breaks out. Days later the Frierdiker Rebbe moves from Otvotsk
+  to nearby Varsha".
 
 **Next (owner, Dec 13, left for another session):** show the annexations on their real dates. The border sets
 (data/history-ww2-zone-borders.json, history-borders-ww2.topojson) are by month, so a border change sits in the month after
