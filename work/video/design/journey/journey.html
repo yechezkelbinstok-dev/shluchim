@@ -248,7 +248,9 @@ function buildLabels() {
     const xy = (C.label_xy || {})[best.text]; if (xy) { const [x, y] = maps[0].tr(xy[0], xy[1]); best.x = x; best.y = y; } add(best); }
   // a country's name that comes onto the map at a date (journey.py 'labels_add': Vichy France once the armistice is in force)
   // (one that moves later ('moves': [frame, x, y]) glides there over GLIDE frames; xf, yf: where it is at each frame)
-  for (const q of C.labels_add || []) { const o = { kind: 'country', text: q.name, x: q.x, y: q.y, prio: 1, rank: 0, al: 'center', zmin: 0, zmax: Infinity, f0: q.f0 > 0 ? q.f0 : undefined };
+  for (const q of C.labels_add || []) { const o = { kind: 'country', text: q.name, x: q.x, y: q.y, prio: 1, rank: 0, al: 'center', zmin: 0, zmax: Infinity, f0: q.f0 > 0 ? q.f0 : undefined,
+      // (journey.py 'labels_slide': one that may slide under the caption as the camera moves, fading as it goes, like a stop's)
+      slide: (C.labels_slide || []).includes(q.name) };
     if (q.moves && q.moves.length) { const NF = C.frames.date.length; o.xf = new Float32Array(NF); o.yf = new Float32Array(NF);
       for (let f = 0; f < NF; f++) { let x = q.x, y = q.y; for (const [fm, x1, y1] of q.moves) { if (f < fm) break; const u = ease((f - fm) / GLIDE); x += (x1 - x) * u; y += (y1 - y) * u; }
         o.xf[f] = x; o.yf[f] = y; } }
@@ -294,7 +296,9 @@ function labelTimeline() {
       on[f] = x + b[2] > -IN && x + b[0] < SW + IN && y + b[3] > -IN && y + b[1] < SH + IN; }
     const v = new Uint8Array(NF), a = new Float32Array(NF), fits = new Uint8Array(NF), und = new Uint8Array(NF);
     const under = k => { const bk = [xs[k] + b[0], ys[k] + b[1], xs[k] + b[2], ys[k] + b[3]]; return gap(bk, DB[k]) < GM || (CB[k] && gap(bk, CB[k]) < GM); };
-    const room = k => { for (const [ax, ay, A] of at[k]) { const c = A.b;
+    // (a name and the one it hands over to, the plain name and the occupied one at the same date, cross-fade in place)
+    const swap = A => (A.f1 !== undefined && L.f0 !== undefined && Math.abs(A.f1 - L.f0) <= 2) || (L.f1 !== undefined && A.f0 !== undefined && Math.abs(L.f1 - A.f0) <= 2);
+    const room = k => { for (const [ax, ay, A] of at[k]) { const c = A.b; if (swap(A)) continue;
       if (xs[k] + b[0] < ax + c[2] + PAD && xs[k] + b[2] > ax + c[0] - PAD && ys[k] + b[1] < ay + c[3] + PAD && ys[k] + b[3] > ay + c[1] - PAD) return false; } return true; };
     const take = (f, e, fin, fout) => { for (let k = f; k < e; k++) { v[k] = 1; if (on[k]) at[k].push([xs[k], ys[k], L]);
       a[k] = Math.min(f === 0 || f === L.f0 ? 1 : ease((k - f + 1) / fin), e === NF || e === L.f1 + 60 ? 1 : ease((e - k) / fout)); } };
@@ -303,8 +307,11 @@ function labelTimeline() {
       for (let k = f; k < e; k++) { fits[k] = !on[k] || (zok[k] && room(k)); und[k] = on[k] && under(k); }
       for (let k = f; k < e;) { if (!und[k]) { k++; continue; } let q = k; while (q < e && und[q]) q++; if (q - k > (L.kind === 'place' || L.kind === 'mark' ? PASS : PASS / 2)) for (let j = k; j < q; j++) fits[j] = 0; k = q; }
       for (let k = f; k < e; k++) if (!fits[k]) ok = false;
+      // a country or region's name the camera only sweeps past (on screen under 1.5 s, not at the start or end) is left
+      // off rather than flashed in and out (Nazi Germany for 0.4 s as fr1940 pulls back to the Atlantic)
+      if (ok && soft && f > 0 && e < NF) { let n = 0; for (let k = f; k < e; k++) n += on[k]; if (n < 90) ok = false; }
       if (ok) take(f, e, FD, FD);
-      else if (L.kind === 'place' || L.kind === 'mark') {
+      else if (L.kind === 'place' || L.kind === 'mark' || L.slide) {
         // a stop that cannot be there the whole time (round Tel Aviv, crowded until the camera closes in) is named wherever it
         // has room for at least 1.5 s, coming in and going out over half a second
         // has room for at least 1.5 s, coming in and going out over half a second; of two such stretches less than 4 s apart
@@ -322,8 +329,11 @@ const gap = (a, b) => Math.max(b[0] - a[2], a[0] - b[2], b[1] - a[3], a[1] - b[3
 // the caption up at frame f (its lines, box and strength), and the date's box (only the year until C.year_until, then the full date)
 function capAt(f) { let r = null;
   for (const c of C.captions) { const a = ease((f - c.f0) / 30) * ease((c.f1 - f) / 30); if (a <= 0.01) continue;
-    if (!c.lines) { g.font = `500 42px ${SANS}`; const words = c.text.split(' '); let l = ''; c.lines = [];
-      for (const w of words) { const tt = l ? l + ' ' + w : w; if (g.measureText(tt).width > 1560) { c.lines.push(l); l = w; } else l = tt; } c.lines.push(l);
+    if (!c.lines) { g.font = `500 42px ${SANS}`; const words = c.text.split(' ');
+      const wrap = mw => { const ls = []; let l = ''; for (const w of words) { const tt = l ? l + ' ' + w : w; if (l && g.measureText(tt).width > mw) { ls.push(l); l = w; } else l = tt; } ls.push(l); return ls; };
+      // as few lines as fit 1560 px, then as narrow as keeps that many, so the lines come out even (no word left alone on the last)
+      c.lines = wrap(1560); if (c.lines.length > 1) { const n = c.lines.length; let lo = 300, hi = 1560;
+        while (hi - lo > 2) { const mid = (lo + hi) / 2; if (wrap(mid).length > n) lo = mid; else hi = mid; } c.lines = wrap(hi); }
       const wmax = Math.max(...c.lines.map(x => g.measureText(x).width)); c.box = [SW / 2 - wmax / 2 - 30, SH - 64 - (c.lines.length - 1) * 56 - 52, SW / 2 + wmax / 2 + 30, SH]; }
     r = { lines: c.lines, box: c.box, a }; }
   return r; }
@@ -498,7 +508,10 @@ function draw(t) {
   for (const { L, x, y, ta, za } of vis) { const a = ta * za; if (a < 0.01) continue; const st = sty(L);
     g.save(); g.globalAlpha = a; g.font = st.font; g.letterSpacing = st.ls + 'px';
     if (L.al === 'center') { g.textAlign = 'center'; const ls = L.text.split('\n');
-      ls.forEach((t, i) => halo(g, t, x, y + (i - (ls.length - 1) / 2) * LH * st.size, st.fill, st.a, st.blur)); }
+      // (a two-line country name: only the long first line, NAZI-OCCUPIED, is set tighter; the country's own name below keeps
+      // the usual spacing, so where a plain name hands over in place (Belgium) it stays the same word)
+      const ls2 = st === ST.country2 || (L.kind === 'country' && ls.length > 1) ? st.ls * ST.country.ls / ST.country2.ls : st.ls;
+      ls.forEach((t, i) => { g.letterSpacing = (i > 0 ? ls2 : st.ls) + 'px'; halo(g, t, x, y + (i - (ls.length - 1) / 2) * LH * st.size, st.fill, st.a, st.blur); }); }
     else { const [dx, dy, al] = L.sd; g.textAlign = al; halo(g, L.text, x + dx, y + dy, st.fill, st.a, st.blur); }
     g.restore(); }
   g.letterSpacing = '0px'; g.textAlign = 'left';

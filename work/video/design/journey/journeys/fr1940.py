@@ -38,7 +38,15 @@ JOURNEY = {
    # and not Germany's (the owner, Dec 13: "a lighter version of the color of the occupied parts"). Nazi Germany itself is the
    # darkest, a steel grey, the ground it occupies a lighter one with hatching ('occupied:Germany'). The zone grid reaches 54 N, so all
    # of the Netherlands is on it (zones1940.py PY)
- 'labels_add': [('VICHY FRANCE', 2.6, 44.7, '1940-06-26')],
+ # (the owner, Dec 13: "things should have labels, like Nazi-occupied France, same as Poland". The plain name goes as the
+ # occupied one comes: Belgium at its surrender (28 May 1940), France at the armistice (in force 25 June), when the north and
+ # the Atlantic coast are held and the rest is Vichy's. Before this FRANCE was never shown at all: it would have passed under
+ # the date box in August and so was dropped for the whole clip)
+ 'labels_until': {'FRANCE': '1940-06-25', 'BELGIUM': '1940-05-28'},
+ 'labels_add': [('VICHY FRANCE', 2.6, 44.7, '1940-06-25'), ('NAZI-OCCUPIED\nFRANCE', 0.2, 47.9, '1940-06-25'),
+                ('NAZI-OCCUPIED\nBELGIUM', 4.6, 50.71, '1940-05-28')],
+ # (occupied France west of the line of his ride from Paris to Vichy, clear of it; occupied Belgium's second line where BELGIUM
+ # was, so the plain name stays put as NAZI-OCCUPIED comes in above it)
  'rename': {'GERMANY': 'NAZI GERMANY'},
  'tint': {'France': '#f0e0cc', 'Vichy France': '#f0e0cc', 'Germany': '#8e9cb6', 'Nazi Germany': '#8e9cb6', 'occupied:Germany': '#bcc6d8', 'Vichy': '#d3dae6', 'Belgium': '#e4e4d2', 'Netherlands': '#e4e4d2',
           'Luxembourg': '#e4e4d2', 'Switzerland': '#ecd6d6', 'Swiss Confederation': '#ecd6d6', 'Italy': '#d6e4d0', 'Spain': '#efe4d0', 'Francoist Spain': '#efe4d0',
