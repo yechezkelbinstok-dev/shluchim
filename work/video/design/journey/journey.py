@@ -6,6 +6,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from pyproj import Transformer
 from shapely.geometry import LineString
 from roads import Net, hav, HUBS
+from jewish_names import jewish
 FPS, SW, SH = 60, 1920, 1080
 D = lambda s: datetime.datetime.fromisoformat(s)
 
@@ -337,7 +338,15 @@ def build(J):
     if nz: cs = [px(a, b) for a in (nz[0], nz[2]) for b in (nz[1], nz[3])]; nz = [round(min(c[0] for c in cs), 1), round(min(c[1] for c in cs), 1), round(max(c[0] for c in cs), 1), round(max(c[1] for c in cs), 1), nz[4]]
     zones = dict(J['zones']) if J.get('zones') else None
     if zones and os.path.exists(f"out/{zones['bin']}.json"): zones['day0'] = json.load(open(f"out/{zones['bin']}.json"))['day0']   # the zone data's own first day
-    return {'canvas': J['canvas'], 'zones': zones, 'marks': marks, 'layers': [{k_: v for k_, v in L.items() if k_ in ('canvas', 's', 'x0', 'y0', 'z0')} for L in LAYERS], 'title': J.get('title', ''), 'tint': J.get('tint', {}), 'stop_date': J.get('stop_date'), 'town_from': town_from, 'year_until': J.get('year_until'), 'name_zone': nz, 'name_full': J.get('name_full', []), 'sides': J.get('sides', {}), 'month_only': J.get('month_only'),
+    # town names as Yidden say them: maps built before a spelling was added to jewish_names.py get it here, by name (not the
+    # American maps, where a name like Petersburg is a different town); 'rename' in the itinerary adds or overrides
+    rename = {}
+    for cv in [J['canvas']] + [L['canvas'] for L in LAYERS]:
+        if 'us' in cv or 'ny' in cv or not os.path.exists(f'out/{cv}.json'): continue
+        for t in json.load(open(f'out/{cv}.json')).get('towns', []):
+            if jewish(t[2]) != t[2]: rename[t[2]] = jewish(t[2])
+    rename.update({'Goteborg': 'Göteborg'}); rename.update(J.get('rename', {}))
+    return {'canvas': J['canvas'], 'zones': zones, 'rename': rename, 'marks': marks, 'layers': [{k_: v for k_, v in L.items() if k_ in ('canvas', 's', 'x0', 'y0', 'z0')} for L in LAYERS], 'title': J.get('title', ''), 'tint': J.get('tint', {}), 'stop_date': J.get('stop_date'), 'town_from': town_from, 'year_until': J.get('year_until'), 'name_zone': nz, 'name_full': J.get('name_full', []), 'sides': J.get('sides', {}), 'month_only': J.get('month_only'),
             'path': [[round(p[0], 1), round(p[1], 1)] for p in path], 'pathd': [round(p[2], 1) for p in path],
             'legs': [{'d0': round(L['d0'], 1), 'd1': round(L['d1'], 1), 'mode': L['mode']} for L in legs],
             'places': list(places.values()), 'captions': caps,

@@ -163,6 +163,38 @@ owner: "do them right … like by Napoleon" (no back and forth).
 **Between traced days** each pixel's change time is interpolated with distance transforms (fraction = d_old / (d_old + d_new)),
 so the front slides instead of jumping a day at a time.
 
+**Dec 13 fixes (both traces re-run; tracer.py now takes `min_px` and uses its own temp file per run):**
+
+- Poland: the tracer dropped pockets under 400 px, so besieged Varsha, Modlin and the last pockets vanished early; Poland now
+  traces with `min_px: 8` (w2_pl_pol.json) and the Polish mask is opened by 3 km, not 5, so Varsha holds to about 27-28 Sep and
+  the last pocket (near Kock) to 4 Oct.
+- The video flashes pale for a moment when something happens; a day caught in a flash (1 Sep) showed almost no Poland and made
+  pixels flicker between sides. Such days (far less Poland than both neighbours) are left out.
+- The video's big army numbers leave gaps: holes are filled with the Soviet Union (or Germany, for France) counted as part of
+  the area, so the gaps are closed holes; up to 60000 units.
+- One way only: Poland only loses ground, the Soviets only gain it, the Germans in France only gain it. Ground the Poles have
+  just lost shows pale in the video: it goes to the nearer occupier (Soviets only from 17 Sep).
+- France now covers the Low Countries too (Belgium and Luxembourg from S1940-06, the Netherlands from the film's 1929 set),
+  since the Germans came through them. Known dates hold where the video's coast is off ours: Luxembourg 10 May, the
+  Netherlands 15 May, Belgium 28 May, the Channel coast north of the Somme after Dunkirk (4 Jun). Thin 'Allied' strips between
+  the German area and the sea, specks of it against the German area, and thin German slivers along the old border are dropped;
+  the edge smoothing counts only our own ground (it left an Allied rim along the German border).
+- The armistice zone was nearly all of France (a 3 degree circle round Paris caught the free zone too). It is now the pieces
+  that hold towns known to be in the occupied zone (Paris, Bordeaux, Biarritz, Brest, Strasbourg, Lille, Dijon, Tours) and
+  the Atlantic islands: about 56% of France, as it was.
+- Checked against known dates: Poland, the Germans at Varsha by 8-9 Sep, the Soviets cross 17 Sep, Varsha till about the
+  28th; France, Sedan 13-14 May, the coast 20 May, the Dunkirk pocket to 4 Jun, Paris 14 Jun, the armistice line from 25 Jun.
+
+**How it is drawn (journey.html, zones with 'land'), the same look as the 1915 clip (owner: "like in ww1"):** the occupier's
+colour replaces the country's own under the zone mask (Germany's blue-grey, the Soviet Union's green), fine diagonal hatching
+fixed to the ground (7 px apart at the zone map's full zoom, fading out when it would be closer than about 3 px), the moving
+front as the 1915 one (white halo, dark line) where held land meets occupied land, and a thin line where the Germans and
+Soviets meet. The masks sit on the screen, so every map layer draws the same thing. From 'calm' (fr1940: 25 Jun 1940) the
+front becomes a thin line, the demarcation line. 'whole' shades a whole country from a date (the Netherlands, 14 May: its
+north is beyond the zone map).
+
+**Still to do:** Vilna and its region went from the Soviets to Lithuania on 28 Oct 1939; the zones keep it Soviet.
+
 ## The rules for front lines (the owner's words)
 
 - "Your front lines better be done properly man because I remember once you traced them and it was retarded as well as full of

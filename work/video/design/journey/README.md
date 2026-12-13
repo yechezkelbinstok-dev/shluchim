@@ -164,6 +164,12 @@ One continuous shot, same engine and rules as the Eretz Yisroel clip.
 - Railways: Natural Earth (today's lines; these ones date from the 1860s).
 
 ## WW2 (in progress): the rescue from Varsha 1939-40 (pl1939) and the Rebbe and Rebbetzin out of France 1940-41 (fr1940)
-Itineraries, captions, maps and railways are done; the zones of who held the ground need two more traces from the owner's
-video. Everything a next session needs, step by step, with the owner's rules: HANDOFF_WW2.md. To set up a work folder from
-the repo: setup_workdir.sh.
+Itineraries, captions, maps, railways and the zones of who held the ground are done (Dec 13: traced again from the owner's
+video and drawn like the 1915 occupation). Everything a next session needs, step by step, with the owner's rules:
+HANDOFF_WW2.md. To set up a work folder from the repo: setup_workdir.sh.
+
+## Names as chassidim spell them (owner, Dec 13: "Otvotsk in the proper chassidishe spelling")
+Otwock is Otvotsk everywhere (stop, caption, map). jewish_names.py also has Niezhin and Yekaterinoslav now (for the 1915
+map). Maps built before a spelling was added get it at clip time: journey.py passes 'rename' (from jewish_names.py, not on
+the American maps) and journey.html applies it to map town names (it also fixes double spaces such as "Washington,  D.C.").
+Göteborg is spelled one way on the map and as a stop.

@@ -6,7 +6,7 @@ JEWISH = {
     'Warsaw': 'Varsha', 'Moscow': 'Moskva', 'Kopys': 'Kopust', 'Mstislavl': 'Amtchislav',
     'Polotsk': 'Polotzk', 'Slutsk': 'Slutzk', 'Lutsk': 'Lutzk', 'Korets': 'Koretz', 'Kremenets': 'Kremenitz',
     'Kamenets': 'Kaminetz', 'Rechitsa': 'Rechitza', 'Yanovichi': 'Yanovitch', 'Babinovichi': 'Babinovitch',
-    'Chernigov': 'Tchernigov',
+    'Chernigov': 'Tchernigov', 'Otwock': 'Otvotsk', 'Nezhin': 'Niezhin', 'Ekaterinoslav': 'Yekaterinoslav',
     # the 1812 route (Hebrew spellings of the route record)
     'Krasny': 'Krasne', 'Mozhaysk': 'Mozhaisk', 'Ryazan': 'Riazan', 'Yelets': 'Yeletz', 'Livny': 'Livni', 'Pena': 'Piena',
 }

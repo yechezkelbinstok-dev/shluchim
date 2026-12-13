@@ -8,7 +8,7 @@ F = json.load(open(cfg['fit'])); s, tx, ty, _ = F['params']; SC = cfg.get('scale
 s, tx, ty = s * SC, tx * SC, ty * SC; W, H = 1920 * SC, 1080 * SC
 inv = Transformer.from_crs('+proj=mill', 'EPSG:4326', always_xy=True)
 def px2ll(u, v): return inv.transform((np.asarray(u) - tx) / s, -(np.asarray(v) - ty) / s)
-TMP = os.path.join(tempfile.gettempdir(), 'tracer_date.png')   # the date stamp, for tesseract
+TMP = os.path.join(tempfile.gettempdir(), f'tracer_date_{os.getpid()}.png')   # the date stamp, for tesseract (one per run, so runs side by side don't mix)
 M = {m: i + 1 for i, m in enumerate(['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'])}
 def frame(t):
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-ss', f'{t:.3f}', '-i', cfg['video'], '-frames:v', '1', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True).stdout
@@ -33,7 +33,7 @@ def mask(a):
 def polys(m):
     cs, hier = cv2.findContours(m, cv2.RETR_CCOMP, cv2.CHAIN_APPROX_SIMPLE); out = []
     if hier is None: return None
-    hier = hier[0]; minA = 400 * SC * SC
+    hier = hier[0]; minA = cfg.get('min_px', 400) * SC * SC   # smallest piece kept, in 1920-scale px
     def ring(cc): cc = cc[:, 0, :].astype(float); lo, la = px2ll(cc[:, 0], cc[:, 1]); return list(zip(lo, la))
     for i, c in enumerate(cs):
         if hier[i][3] != -1 or cv2.contourArea(c) < minA or len(c) < 4: continue

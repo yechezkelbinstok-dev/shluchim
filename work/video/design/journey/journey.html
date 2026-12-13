@@ -49,13 +49,24 @@ const OCC = { 'Held by Germany': 'mG', 'Held by Austria-Hungary': 'mA' };
 const zcv = document.createElement('canvas'); zcv.width = SW; zcv.height = SH; const zc = zcv.getContext('2d');
 function zmask(q, cvm) { q.save(); q.globalCompositeOperation = 'destination-in'; q.transform(1 / ZN.R, 0, 0, 1 / ZN.R, 0, 0);
   q.imageSmoothingEnabled = true; q.imageSmoothingQuality = 'high'; q.drawImage(cvm, -0.5, -0.5); q.restore(); }
+// WW2 (zones with 'land'): the same look on every map (the zone masks sit on the screen, so a sharper map coming in matches):
+// land the Germans (or Soviets) hold this moment in the occupier's colour, finely hatched (fixed to the ground), the moving
+// front where held land meets occupied land, and a thin line where the two occupiers meet.
+function zmaskW(q, cvm) { q.save(); q.globalCompositeOperation = 'destination-in'; q.setTransform(...ZMD);
+  q.imageSmoothingEnabled = true; q.imageSmoothingQuality = 'high'; q.drawImage(cvm, -0.5, -0.5); q.restore(); }
+function landPath(q, Fx) { q.beginPath(); for (const fl of Fx.fills) if (ZN.land.includes(fl.n)) for (const p of fl.p) for (const r of p) { r.forEach((v, i) => i ? q.lineTo(v[0], v[1]) : q.moveTo(v[0], v[1])); q.closePath(); } }
+function segLines(q, S_, n) { q.beginPath(); for (let i = 0; i < n * 4; i += 4) { q.moveTo(S_[i], S_[i + 1]); q.lineTo(S_[i + 2], S_[i + 3]); } }
 function drawWorld(c, m, Fx, base, water, sc) {
-  const zo = ZN && ZN.occ && Fx === F && ZN.a < 1 ? ZN : null;
+  const zo = ZN && ZN.occ && Fx === F && ZN.a < 1 ? ZN : null, zw = ZN && ZN.w2 && ZN.any ? ZN : null;
   c.setTransform(...m); c.imageSmoothingQuality = 'high'; c.drawImage(base, 0, 0);
   layer(q => { q.save(); path(q, Fx.land); q.clip('evenodd'); for (const fl of Fx.fills) { let col = TINT[fl.n] || (C.tint || {})[fl.n]; if (!col) continue;
       if (zo && OCC[fl.n]) col = (C.tint || {})['Russian Empire'] || col; q.fillStyle = soft(col, 0.45); path(q, fl.p); q.fill('evenodd'); }
     if (zo) for (const fl of Fx.fills) { if (!OCC[fl.n]) continue; const col = TINT[fl.n] || (C.tint || {})[fl.n]; if (!col) continue;
       zc.setTransform(1, 0, 0, 1, 0, 0); zc.clearRect(0, 0, SW, SH); zc.setTransform(...m); zc.fillStyle = soft(col, 0.45); path(zc, fl.p); zc.fill('evenodd'); zmask(zc, zo[OCC[fl.n]]);
+      q.save(); q.setTransform(1, 0, 0, 1, 0, 0); q.drawImage(zcv, 0, 0); q.restore(); }
+    if (zw && zw.whole) for (const fl of Fx.fills) { const w = zw.wa[fl.n]; if (!w) continue; q.save(); q.globalAlpha = w; q.fillStyle = soft(zw.col[1], 0.45); path(q, fl.p); q.fill('evenodd'); q.restore(); }
+    if (zw) for (const v of [1, 2]) { const col = zw.col[v]; if (!col || !zw.has[v]) continue;
+      zc.setTransform(1, 0, 0, 1, 0, 0); zc.clearRect(0, 0, SW, SH); zc.setTransform(...m); zc.fillStyle = soft(col, 0.45); landPath(zc, Fx); zc.fill('evenodd'); zmaskW(zc, zw['m' + v]);
       q.save(); q.setTransform(1, 0, 0, 1, 0, 0); q.drawImage(zcv, 0, 0); q.restore(); }
     q.restore(); }, 'multiply', m, water, c);
   c.setTransform(...m); c.save(); c.lineJoin = 'round'; c.lineCap = 'round';
@@ -64,6 +75,20 @@ function drawWorld(c, m, Fx, base, water, sc) {
   if (Fx.states && Fx.states.length) layer(q => { q.strokeStyle = 'rgba(60,52,46,0.22)'; q.lineWidth = 1 / sc; for (const l of Fx.states) { line(q, l); q.stroke(); } }, 'source-over', m, water, c);
   c.setTransform(...m); c.strokeStyle = 'rgba(62,50,44,0.55)'; c.lineWidth = 1.3 / sc; c.lineJoin = 'round'; for (const l of Fx.borders) { line(c, l); c.stroke(); }
   c.strokeStyle = 'rgba(62,50,44,0.2)'; c.lineWidth = 1 / sc; for (const l of Fx.borders_faint || []) { line(c, l); c.stroke(); }
+  if (zw) { const kz = Math.hypot(ZMD[0], ZMD[1]), sp = zw.hstep * kz, ha = clamp((sp - 2.5) / 3, 0, 1);
+    // a whole country beyond the grid: the same hatch lines (x + y = k step) as the zones', carried on past the grid
+    if (ha > 0 && zw.whole) for (const fl of Fx.fills) { const w = zw.wa[fl.n]; if (!w) continue;
+      layer(q => { q.save(); path(q, fl.p); q.clip('evenodd'); q.setTransform(...ZMD); q.globalAlpha = ha * w; q.strokeStyle = zw.hatch[1]; q.lineWidth = 1.2 / kz; q.beginPath();
+        for (let c = Math.ceil(-2 * zw.H / zw.hstep) * zw.hstep; c < zw.W + 3 * zw.H; c += zw.hstep) { q.moveTo(c + zw.H, -zw.H); q.lineTo(c - 2 * zw.H, 2 * zw.H); } q.stroke(); q.restore(); }, 'source-over', m, water, c); }
+    if (ha > 0) for (const v of [1, 2]) { if (!zw.hatch[v] || !zw.has[v]) continue;
+      layer(q => { q.save(); landPath(q, Fx); q.clip('evenodd'); q.setTransform(...ZMD); q.globalAlpha = ha; q.strokeStyle = zw.hatch[v]; q.lineWidth = 1.2 / kz; q.beginPath();
+        for (let d = -zw.H; d < zw.W; d += zw.hstep) { q.moveTo(d, zw.H); q.lineTo(d + zw.H, 0); } q.stroke(); q.restore(); zmaskW(q, zw['m' + v]); }, 'source-over', m, water, c); }
+    // (each pass puts the map's own transform back, for the water cut-out that follows it)
+    if (zw.nseg2) layer(q => { q.save(); q.setTransform(...ZMD); q.lineJoin = 'round'; q.lineCap = 'round'; segLines(q, zw.seg2, zw.nseg2);
+      q.strokeStyle = 'rgba(48,40,36,0.6)'; q.lineWidth = 1.6 / kz; q.stroke(); q.restore(); }, 'source-over', m, water, c);
+    if (zw.nseg) layer(q => { q.save(); q.setTransform(...ZMD); q.lineJoin = 'round'; q.lineCap = 'round'; segLines(q, zw.seg, zw.nseg);
+      const u = zw.calm; if (u < 1) { q.globalAlpha = 1 - u; q.strokeStyle = 'rgba(255,255,255,0.55)'; q.lineWidth = 6 / kz; q.stroke(); q.strokeStyle = 'rgba(34,28,26,0.92)'; q.lineWidth = 3 / kz; q.stroke(); }
+      if (u > 0) { q.globalAlpha = u; q.strokeStyle = 'rgba(48,40,36,0.6)'; q.lineWidth = 1.6 / kz; q.stroke(); } q.restore(); }, 'source-over', m, water, c); }
   // land held by the enemy (the 1915 front): the occupier's colour, finely hatched (fixed to the ground, so it never swims);
   // the front is the strongest line on the map
   if (Fx.front && Fx.front.length) {
@@ -96,7 +121,7 @@ function pointAt(d) { const P = C.path, D = C.pathd; let lo = 1, hi = D.length -
 // fades in and out with the zoom (over about 15% of it), never per frame, so as the camera moves nothing flickers.
 const ZG = 400, LZ0 = Math.log(0.2), LZ1 = Math.log(40), PAD = 7;
 const zgf = z => clamp((Math.log(z) - LZ0) / (LZ1 - LZ0) * (ZG - 1), 0, ZG - 1);
-let LAB = [], LAY = [], CAMS = [], ZN = null;
+let LAB = [], LAY = [], CAMS = [], ZN = null, ZMD = [1, 0, 0, 1, 0, 0];
 const ST = {                                     // how each kind of name looks (sizes for a phone screen)
   place:   { font: `600 34px ${SANS}`, size: 34, ls: 0, fill: INK, a: 0.95, blur: 10, dot: 7 },
   mark:    { font: `500 24px ${SANS}`, size: 24, ls: 0, fill: 'rgba(40,35,31,0.86)', a: 0.9, blur: 8, dot: 4.5 },
@@ -164,7 +189,7 @@ function buildLabels() {
   const zr = i => [maps[i].z0, i + 1 < maps.length ? maps[i + 1].z0 : Infinity];
   const pts = [...C.places.map(q => [q.x, q.y]), ...(C.marks || []).map(q => [q.x, q.y])];
   const towns = new Map();
-  maps.forEach((m, i) => { for (const [x0, y0, n, rk] of m.F.towns || []) { const [x, y] = m.tr(x0, y0);
+  maps.forEach((m, i) => { for (const [x0, y0, n0, rk] of m.F.towns || []) { const [x, y] = m.tr(x0, y0), n = (C.rename || {})[n0] || n0.replace(/\s+/g, ' ');
       if (taken.has(n) || pts.some(p => Math.hypot(p[0] - x, p[1] - y) < 6)) continue;
       // a town named only from a date (journey.py's TOWN_FROM): left off if that is after the clip, else it comes in then
       const tf = (C.town_from || {})[n]; if (tf === -1) continue;
@@ -301,11 +326,54 @@ function zoneOcc(f, date) {
       case 5: seg(x, L_(), T_(), y); seg(x + 1, R_(), B_(), y + 1); break;
       case 10: seg(T_(), y, x + 1, R_()); seg(x, L_(), B_(), y + 1); break; } }
   Z.nseg = n; }
+function msq(r, ok, ZW, ZH, Z, key) {             // the half-way line of r, cell by cell, over cells where ok is true
+  let n = 0, S_ = Z[key];
+  const seg = (x1, y1, x2, y2) => { if (4 * n + 4 > S_.length) { const s2 = new Float32Array(S_.length * 2); s2.set(S_); S_ = Z[key] = s2; } S_[4 * n] = x1; S_[4 * n + 1] = y1; S_[4 * n + 2] = x2; S_[4 * n + 3] = y2; n++; };
+  for (let y = 0; y < ZH - 1; y++) for (let x = 0; x < ZW - 1; x++) {
+    const ia = y * ZW + x, ib = ia + 1, id = ia + ZW, ic = id + 1, fa = r[ia], fb = r[ib], fc = r[ic], fd = r[id];
+    const cs = (fa >= 0.5 ? 1 : 0) | (fb >= 0.5 ? 2 : 0) | (fc >= 0.5 ? 4 : 0) | (fd >= 0.5 ? 8 : 0);
+    if (cs === 0 || cs === 15 || !ok(ia) || !ok(ib) || !ok(ic) || !ok(id)) continue;
+    const T_ = () => x + (0.5 - fa) / (fb - fa), R_ = () => y + (0.5 - fb) / (fc - fb), B_ = () => x + (0.5 - fd) / (fc - fd), L_ = () => y + (0.5 - fa) / (fd - fa);
+    switch (cs) {
+      case 1: case 14: seg(x, L_(), T_(), y); break;
+      case 2: case 13: seg(T_(), y, x + 1, R_()); break;
+      case 3: case 12: seg(x, L_(), x + 1, R_()); break;
+      case 4: case 11: seg(x + 1, R_(), B_(), y + 1); break;
+      case 6: case 9: seg(T_(), y, B_(), y + 1); break;
+      case 7: case 8: seg(x, L_(), B_(), y + 1); break;
+      case 5: seg(x, L_(), T_(), y); seg(x + 1, R_(), B_(), y + 1); break;
+      case 10: seg(T_(), y, x + 1, R_()); seg(x, L_(), B_(), y + 1); break; } }
+  return n; }
+function zoneW2(date) {
+  const Z = ZN, td = clamp((date - Z.day0) / 864e5, 0, Z.last + 0.01), key = Math.round(td * 400);
+  Z.calm = Z.calmMs ? clamp((date - Z.calmMs) / 864e5, 0, 1) : 0;
+  if (Z.whole) for (const [nm, d0] of Object.entries(Z.whole)) Z.wa[nm] = clamp((date - Date.parse(d0 + 'T00:00Z')) / 864e5, 0, 1);
+  if (key === Z.key) return; Z.key = key;
+  zoneStates(td); const { N, st, W: ZW, H: ZH } = Z;
+  Z.has = { 1: false, 2: false }; Z.any = false;
+  for (const v of [1, 2]) { if (!Z['i' + v]) continue; const d = Z['i' + v].data;
+    for (let i = 0, j = 3; i < N; i++, j += 4) { const s_ = st[i]; d[j] = s_ === v ? 255 : 0; if (s_ === v) Z.has[v] = true; }
+    if (!Z.has[v]) continue; Z.any = true;
+    for (let pass = 0; pass < 2; pass++) {            // over the border (outside cells only), so the colour reaches the map's line
+      const a = Z.tmpA; for (let i = 0; i < N; i++) a[i] = d[4 * i + 3];
+      for (let y = 0; y < ZH; y++) for (let x = 0; x < ZW; x++) { const i = y * ZW + x; if (st[i] !== 255 || a[i]) continue;
+        if ((x > 0 && a[i - 1]) || (x + 1 < ZW && a[i + 1]) || (y > 0 && a[i - ZW]) || (y + 1 < ZH && a[i + ZW])) d[4 * i + 3] = 255; } }
+    Z['m' + v].getContext('2d').putImageData(Z['i' + v], 0, 0); }
+  // the front: held land (0) against either occupier, smoothed a little (outside left out of the average); cells touching
+  // the outside are left out, so no line runs along a coast or a neutral border
+  const r = Z.r; for (let i = 0; i < N; i++) r[i] = st[i] === 0 ? 1 : 0;
+  blur5(r, Z.b, ZW, ZH); for (let i = 0; i < N; i++) r[i] = Z.den[i] > 1e-6 ? r[i] / Z.den[i] : 0;
+  Z.nseg = msq(r, i => st[i] !== 255, ZW, ZH, Z, 'seg');
+  // where the two occupiers meet
+  Z.nseg2 = 0; if (Z.has[1] && Z.has[2]) { for (let i = 0; i < N; i++) r[i] = st[i] === 1 ? 1 : 0;
+    blur5(r, Z.b, ZW, ZH); for (let i = 0; i < N; i++) r[i] = Z.den[i] > 1e-6 ? r[i] / Z.den[i] : 0;
+    Z.nseg2 = msq(r, i => st[i] === 1 || st[i] === 2, ZW, ZH, Z, 'seg2'); } }
 function draw(t) {
   const f = clamp(Math.round(t * FPS), 0, C.frames.date.length - 1), date = C.frames.date[f], dist = C.frames.dist[f], [cx, cy, s, rot = 0] = C.frames.cam[f];
   const co = Math.cos(rot) * s, si = Math.sin(rot) * s; MW = [co, si, -si, co, SW / 2 - (co * cx - si * cy), SH / 2 - (si * cx + co * cy)]; S = s;
   g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#8fadbf'; g.fillRect(0, 0, SW, SH);
   if (ZN && ZN.occ) zoneOcc(f, date);
+  if (ZN && ZN.w2) { const L = ZN.L, k = L.s / ZN.R; ZMD = [MW[0] * k, MW[1] * k, MW[2] * k, MW[3] * k, MW[0] * L.x0 + MW[2] * L.y0 + MW[4], MW[1] * L.x0 + MW[3] * L.y0 + MW[5]]; zoneW2(date); }
   drawWorld(g, MW, F, BASE, WATER, s);
   // sharper maps of the same ground, same projection, coming in as the camera closes in (they only sharpen; nothing moves)
   for (const L of LAY) { const a = ease((s - L.z0[0]) / (L.z0[1] - L.z0[0])); if (a < 0.003) continue;
@@ -315,18 +383,6 @@ function draw(t) {
     dl.setTransform(1, 0, 0, 1, 0, 0); dl.clearRect(0, 0, SW, SH); drawWorld(dl, md, L.F, L.BASE, L.WATER, s * k);
     dl.setTransform(...md); dl.globalCompositeOperation = 'destination-in'; dl.drawImage(L.FEATHER, 0, 0, L.BASE.width, L.BASE.height); dl.globalCompositeOperation = 'source-over';
     g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a; g.drawImage(dlc, 0, 0); g.restore(); }
-  // who holds the ground (1939): worked out per pixel for this moment, the front sliding between the traced days
-  if (ZN && !ZN.occ && date >= ZN.day0) { const td = Math.min((date - ZN.day0) / 864e5, ZN.last + 0.01), key = Math.round(td * 400);
-    if (key !== ZN.key) { ZN.key = key; const T = Math.round(td * 100), { N, s0, et, es, st, W: ZW } = ZN, d = ZN.img.data;
-      for (let i = 0; i < N; i++) { let v = s0[i]; if (et[i] && et[i] <= T) { v = es[i]; if (et[N + i] && et[N + i] <= T) { v = es[N + i]; if (et[2 * N + i] && et[2 * N + i] <= T) v = es[2 * N + i]; } } st[i] = v; }
-      for (let i = 0; i < N; i++) { const v = st[i], j = 4 * i; if (v === 0 || v === 255) { d[j + 3] = 0; continue; }
-        const x = i % ZW, y = (i / ZW) | 0, edge = (x + 1 < ZW && st[i + 1] === 0) || (x > 0 && st[i - 1] === 0) || (y + 1 < ZN.H && st[i + ZW] === 0) || (y > 0 && st[i - ZW] === 0);
-        const hatch = ((x + y) % 7) === 0, c = v === 1 ? [58, 66, 86] : [120, 40, 32];
-        if (edge) { d[j] = 30; d[j + 1] = 26; d[j + 2] = 24; d[j + 3] = 235; }
-        else { d[j] = c[0]; d[j + 1] = c[1]; d[j + 2] = c[2]; d[j + 3] = hatch ? 120 : 52; } }
-      ZN.cx.putImageData(ZN.img, 0, 0); }
-    const L = ZN.L, k = L.s / ZN.R, md = [MW[0] * k, MW[1] * k, MW[2] * k, MW[3] * k, MW[0] * L.x0 + MW[2] * L.y0 + MW[4], MW[1] * L.x0 + MW[3] * L.y0 + MW[5]];
-    g.save(); g.setTransform(...md); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(ZN.cv, 0, 0); g.restore(); }
   // ---- screen space from here
   g.setTransform(1, 0, 0, 1, 0, 0);
   const P = C.path, D = C.pathd, [hx, hy] = pointAt(dist);
@@ -396,6 +452,13 @@ async function init() {
     const L = LAY.find(q => q.canvas === C.zones.layer) || { s: 1, x0: 0, y0: 0 };   // no layer: on the main map's own grid
     ZN = { W: ZW, H: ZH, R: h[2] / 1000, last: h[3], s0, et, es, N, L, day0: Date.parse(C.zones.day0 + 'T00:00Z'), cv: document.createElement('canvas'), key: -1 };
     ZN.cv.width = ZW; ZN.cv.height = ZH; ZN.cx = ZN.cv.getContext('2d'); ZN.img = ZN.cx.createImageData(ZW, ZH); ZN.st = new Uint8Array(N);
+    if (C.zones.land) { const z = C.zones, HATCH = { 'Germany': 'rgba(70,98,148,0.3)', 'Soviet Union': 'rgba(70,118,60,0.3)' };
+      Object.assign(ZN, { w2: true, any: false, has: {}, land: z.land, col: {}, hatch: {}, calm: 0, whole: z.whole, wa: {}, calmMs: z.calm ? Date.parse(z.calm + 'T00:00Z') : 0,
+        seg: new Float32Array(1 << 16), seg2: new Float32Array(1 << 14), nseg: 0, nseg2: 0, r: new Float32Array(N), b: new Float32Array(N), den: new Float32Array(N), tmpA: new Uint8Array(N) });
+      for (const [v, nm] of Object.entries(z.occ)) { ZN.col[v] = TINT[nm] || (C.tint || {})[nm]; ZN.hatch[v] = HATCH[nm]; ZN['m' + v] = document.createElement('canvas'); ZN['m' + v].width = ZW; ZN['m' + v].height = ZH; ZN['i' + v] = new ImageData(ZW, ZH); }
+      for (let i = 0; i < N; i++) ZN.den[i] = s0[i] === 255 ? 0 : 1; blur5(ZN.den, ZN.b, ZW, ZH);
+      // hatching 7 px apart on the screen at the zoom where the zones' own map is fully in
+      ZN.hstep = 7 / ((z.hatch_z || L.z0[1]) * L.s / ZN.R); }
     if (C.zones.style === 'occupied') { ZN.occ = true; ZN.a = 0; ZN.nseg = 0; ZN.seg = new Float32Array(1 << 16);
       for (const k of ['mG', 'mA', 'mO', 'mF']) { ZN[k] = document.createElement('canvas'); ZN[k].width = ZW; ZN[k].height = ZH; }
       for (const k of ['iG', 'iA', 'iO', 'iF']) ZN[k] = new ImageData(ZW, ZH);

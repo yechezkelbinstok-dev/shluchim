@@ -32,16 +32,39 @@ def clean(m, close_km=6, open_km=5, hole_km2=4000):
     m = cv2.morphologyEx(m.astype(np.uint8), cv2.MORPH_OPEN, disk(open_km)).astype(bool)
     return m
 pol = json.load(open('../video/pol_poland_1939.json'))['days']; sov = json.load(open('../video/sov_poland_1939.json'))['days']
-days = sorted(set(pol) & set(sov)); print(len(days), days[0], days[-1])
+# once the last Polish pocket falls the video has no blue at all, so those days count as empty (a day missing in between is skipped)
+last = max(pol); days = sorted(d for d in sov if d in pol or d > last); print(len(days), days[0], days[-1], 'last Polish pocket', last)
+# a day caught in one of the video's flashes (the map goes pale for a moment when something happens, so its blue is lost)
+# shows far less Poland than the days either side: such days are left out
+sh = {d: (raster(pol[d]) & POL).sum() / POL.sum() if d in pol else 0.0 for d in days}
+bad = [d for i, d in enumerate(days) if 0 < i < len(days) - 1 and sh[days[i - 1]] > 0.05 and sh[d] < 0.6 * min(sh[days[i - 1]], sh[days[i + 1]])]
+days = [d for d in days if d not in bad]; print('flash days left out:', bad)
 # the strip where the video's Poland misses ours on the last day before the war: it takes the state of its nearest neighbour
 d0 = days[0]; b0 = clean(raster(pol[d0])) & POL; MIS = POL & ~b0
 _, (iy, ix) = nd.distance_transform_edt(MIS, return_indices=True)
 print('misfit strip on', d0, round(MIS.sum() * km * km), 'km2 of', round(POL.sum() * km * km))
-ST = []
+# the Soviet Union itself, so the gaps the video's big army numbers leave in the Soviet area (on its own side of the border)
+# are closed holes and get filled
+USSR = raster([rr for f in FILM['sets']['S1939-09']['f'] if f['n'] in ('Soviet Union', 'Union of Soviet Socialist Republics') for rr in f['r']]) & ~POL
+GER = raster([rr for f in FILM['sets']['S1939-09']['f'] if f['n'] in ('Germany', 'Nazi Germany', 'Danzig', 'Slovakia', 'Protectorate of Bohemia and Moravia') for rr in f['r']]) & ~POL
+ST = []; P0 = S0 = None
 for d in days:
-    b = clean(raster(pol[d])) & POL; s = clean(raster(sov[d]), open_km=8) & POL & ~b
+    b = clean(raster(pol.get(d, [])), open_km=3, hole_km2=30000) & POL
+    s = clean(raster(sov[d]) | USSR, open_km=8, hole_km2=60000) & POL & ~b
     st = np.where(b, 0, np.where(s, 2, 1)).astype(np.uint8); st[~POL] = 255
     st = np.where(MIS, st[iy, ix], st); st[~POL] = 255
+    # Poland only loses ground in this campaign and the Soviets only gain it (the Germans hand land east of the agreed line
+    # over to them), so a day's trace can't undo the day before
+    P, S_ = st == 0, st == 2
+    if P0 is not None:
+        P &= P0; S_ = (S_ | S0) & ~P
+        # ground the Poles have just lost shows pale in the video for a while (neither blue nor brown): it goes to whichever
+        # occupier is nearer (the Soviets only from 17 Sep, when they crossed)
+        lost = P0 & ~P & ~S_
+        if lost.any() and d >= '1939-09-17':
+            dS = nd.distance_transform_edt(~(S_ | USSR)); dG = nd.distance_transform_edt(~((~P0 & ~S0 & POL) | GER))
+            S_ |= lost & (dS < dG)
+    P0, S0 = P, S_; st = np.where(P, 0, np.where(S_, 2, 1)).astype(np.uint8); st[~POL] = 255
     # smooth each side's edge a little (a majority vote over about 6 km), keep pockets
     out = st.copy()
     for v in (0, 1, 2):

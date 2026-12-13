@@ -1,5 +1,5 @@
 # The Frierdiker Rebbe's rescue from Varsha, 17 Elul 5699 - 9 Adar II 5700 (1 Sep 1939 - 19 Mar 1940), as one continuous shot.
-# Stops and dates: veyadata route rescue (sources there): Otwock; the consul's car to Varsha (Liberman: Monday 4 Sep; Weinberg:
+# Stops and dates: veyadata route rescue (sources there): Otvotsk; the consul's car to Varsha (Liberman: Monday 4 Sep; Weinberg:
 # Tuesday 21 Elul at 3; the route's own date, 4 Sep, is used); through the siege in Varsha; Thursday 2 Teves at 8 in the evening
 # by train to Berlin, there Friday at 2; Shabbos 4 Teves in Berlin; Sunday evening 5 Teves in Riga; two and a half months there;
 # Monday 24 Adar I by air to Stockholm; Göteborg (25-27 Adar I), the Drottningholm; anchored off Bergen Friday-Shabbos 28-29
@@ -17,7 +17,7 @@ JOURNEY = {
  # (m1930us: the sharp map of the American northeast made for rr1930, in the same projection, so the camera can close in on
  # New York as the ship comes in; w1939 alone is sharp only far out, and New York is at its edge)
  'layers': [('w1939eu', (1.0, 1.4)), ('m1930us', (1.6, 2.4)), ('w1939pl', (3.2, 4.4)), ('w1939ny', (12.0, 16.0))],
- 'zones': {'bin': 'zones1939', 'layer': 'w1939pl', 'day0': '1939-08-31'},
+ 'zones': {'bin': 'zones1939', 'layer': 'w1939pl', 'day0': '1939-08-31', 'land': ['Poland'], 'occ': {1: 'Germany', 2: 'Soviet Union'}},
  'tint': {'Germany': '#c9d7ec', 'Nazi Germany': '#c9d7ec', 'Danzig': '#c9d7ec', 'Protectorate of Bohemia and Moravia': '#c9d7ec',
           'Poland': '#f1d0c2', 'Lithuania': '#e8dcc0', 'Latvia': '#d8e2c8', 'Estonia': '#e2d4ea', 'Finland': '#d3e0ef',
           'Soviet Union': '#b9d2ac', 'Union of Soviet Socialist Republics': '#b9d2ac', 'Sweden': '#e6dcef', 'Norway': '#efe0b4',
@@ -25,14 +25,14 @@ JOURNEY = {
           'Romania': '#e6dcef', 'Kingdom of Romania': '#e6dcef', 'United Kingdom': '#ead8d8', 'France': '#f0e0cc', 'Ireland': '#d6e4d0',
           'Canada': '#e6dbe2', 'Dominion of Canada': '#e6dbe2'},
  'networks': {'rail': [('../ne_roads/rail_n.geojson', 1.0)]}, 'box': (3, 47, 32, 62),
- 'places': {'Otwock': (21.26, 52.105), 'Varsha': (21.012, 52.23), 'Berlin': (13.405, 52.52), 'Königsberg': (20.511, 54.71),
+ 'places': {'Otvotsk': (21.26, 52.105), 'Varsha': (21.012, 52.23), 'Berlin': (13.405, 52.52), 'Königsberg': (20.511, 54.71),
             'Tilsit': (21.88, 55.08), 'Shavel': (23.32, 55.93), 'Mitau': (23.72, 56.65), 'Riga': (24.105, 56.949),
             'Stockholm': (18.069, 59.329), 'Göteborg': (11.974, 57.709), 'Bergen': (5.322, 60.391), 'New York': (-73.991, 40.771)},
  'unlabelled': ['Königsberg', 'Tilsit', 'Shavel', 'Mitau'],
  'through': ['Bergen'],
  'start': '1939-08-31T18:00',
  'legs': [
-  dict(a='Otwock', b='Varsha', mode='car', dep='1939-09-04T15:00', arr='1939-09-04T17:00'),
+  dict(a='Otvotsk', b='Varsha', mode='car', dep='1939-09-04T15:00', arr='1939-09-04T17:00'),
   dict(a='Varsha', b='Berlin', mode='rail', dep='1939-12-14T20:00', arr='1939-12-15T14:00'),
   dict(a='Berlin', b='Riga', mode='rail', via=['Königsberg', 'Tilsit', 'Shavel', 'Mitau'], dep='1939-12-16T19:00', arr='1939-12-17T19:00'),
   dict(a='Riga', b='Stockholm', mode='air', bow=0.12, lane=True, dep='1940-03-04T10:00', arr='1940-03-04T13:00'),
@@ -49,22 +49,22 @@ JOURNEY = {
  'spans': _even('1939-08-31T18:00', '1939-10-06T00:00', 14.0, 12),
  'stay': (0.4, 0.45), 'speed': 300, 'cam_speed': 450, 'passes': 8, 'ramp': 0.6, 'run_floor': 1.6, 'tail': 3.5,
  'captions': [
-  dict(text='The war breaks out. Days later the Frierdiker Rebbe leaves Otwock for Varsha', **{'from': '1939-08-31T18:00', 'to': '1939-09-12T00:00'}),
+  dict(text='The war breaks out. Days later the Frierdiker Rebbe leaves Otvotsk for Varsha', **{'from': '1939-08-31T18:00', 'to': '1939-09-12T00:00'}),
   dict(text='German bombs set the house he is in on fire, and he escapes to another part of the city. He stays in Varsha through the siege and the bombing', **{'from': '1939-09-13T00:00', 'to': '1939-10-08T00:00'}),
   dict(text='After a huge rescue effort by chassidim in America, who reached the highest levels of the U.S. government, the Frierdiker Rebbe and his family are brought out of Nazi-occupied Varsha. Three days later they reach Riga', **{'from': '1939-12-14T12:00', 'to': '1939-12-19T00:00'}),
   dict(text='He leaves Riga for Sweden, and from there sails for New York', **{'from': '1940-03-04T06:00', 'to': '1940-03-18T12:00'}),
   # (on arrival, not before: owner, Dec 13, of the Chicago caption)
   dict(text='The Frierdiker Rebbe arrives in New York', **{'from': '1940-03-18T12:00', 'to': '1940-03-20T00:00'}),
  ],
- 'views': {'otwock': (20.0, 51.7, 22.3, 52.6), 'poland': (14.3, 48.9, 27.2, 55.4), 'north': (12.2, 49.6, 26.0, 57.8), 'baltic': (4.0, 55.6, 25.5, 61.2),
+ 'views': {'otvotsk': (20.0, 51.7, 22.3, 52.6), 'poland': (14.3, 48.9, 27.2, 55.4), 'north': (12.2, 49.6, 26.0, 57.8), 'baltic': (4.0, 55.6, 25.5, 61.2),
            'atlantic': (-77.0, 38.5, 10.0, 62.5), 'harbor': (-75.6, 39.2, -66.8, 42.0)},
- # (Dec 13: it opens close on Otwock and Varsha, 25 km apart, so both are named and the drive is seen; then it pulls back to
+ # (Dec 13: it opens close on Otvotsk and Varsha, 25 km apart, so both are named and the drive is seen; then it pulls back to
  # all of Poland for the invasion)
- 'camera': [('1939-08-31T18:00', 'otwock'), ('1939-09-06T00:00', 'poland'), ('1939-12-14T00:00', 'north'), ('1940-03-03T12:00', 'baltic'), ('1940-03-09T20:00', 'atlantic', 0.1),
+ 'camera': [('1939-08-31T18:00', 'otvotsk'), ('1939-09-06T00:00', 'poland'), ('1939-12-14T00:00', 'north'), ('1940-03-03T12:00', 'baltic'), ('1940-03-09T20:00', 'atlantic', 0.1),
             # (Dec 13: the harbour as in rr1930, reached as the ship comes in; the close view of Manhattan, two days ahead, had
             # the ship crawl the last day for a minute)
             ('1940-03-18T12:00', 'harbor', 0.95)],
  'cam_sigma2': 0.3, 'ydrop': 0, 'zmax': 60, 'fit': (0.8, 0.78),
- 'key': ['Varsha', 'Riga', 'New York', 'Berlin', 'Otwock', 'Stockholm', 'Göteborg'],
- 'importance': ['Varsha', 'Riga', 'New York', 'Berlin', 'Stockholm', 'Göteborg', 'Otwock'],
+ 'key': ['Varsha', 'Riga', 'New York', 'Berlin', 'Otvotsk', 'Stockholm', 'Göteborg'],
+ 'importance': ['Varsha', 'Riga', 'New York', 'Berlin', 'Stockholm', 'Göteborg', 'Otvotsk'],
 }

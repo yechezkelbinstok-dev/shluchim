@@ -22,5 +22,6 @@
  "from": "1939-08-31",
  "to": "1939-10-08",
  "out": "pol_poland_1939.json",
- "about": "Polish-held area (the video's blue), day by day, 31 Aug - 8 Oct 1939, traced from the owner's 4K 'World War II Every Day with Army Sizes'"
+ "about": "Polish-held area (the video's blue), day by day, 31 Aug - 8 Oct 1939, traced from the owner's 4K 'World War II Every Day with Army Sizes'",
+ "min_px": 8
 }
