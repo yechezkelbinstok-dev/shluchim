@@ -120,10 +120,10 @@ def speed_limit(T2):
 # match, smoothly over about 50 km round each town (Gaussian weights solved to hit each date), the bend fading out over the
 # first and last ten days so nothing jumps at the start or piles up at the end; then the speed limit, and again until every
 # town is within half a day. Sources: Wikipedia, "Great Retreat (Russia)" (after Buttar): Lublin 31 Jul, Chelm 1 Aug,
-# Varsha 5 Aug, Kovno 17 Aug, Brisk 26 Aug, Vilna abandoned 17 Sep (taken the 18th); "Rovno offensive" and Rauchensteiner
+# Warsaw 5 Aug, Kovno 17 Aug, Brisk 26 Aug, Vilna abandoned 17 Sep (taken the 18th); "Rovno offensive" and Rauchensteiner
 # (Cambridge): Lutzk 31 Aug; "Battle of Vilnius (1915)": Grodno attacked 1 Sep, given up before the 5th (3 Sep here);
 # Museum of Family History: Bialystok 13 Aug. Pinsk (16 Sep in the trace) has no source here and is left as traced.
-FELL = [('Lublin', 22.568, 51.247, '1915-07-31'), ('Chelm', 23.472, 51.143, '1915-08-01'), ('Varsha', 21.012, 52.23, '1915-08-05'),
+FELL = [('Lublin', 22.568, 51.247, '1915-07-31'), ('Chelm', 23.472, 51.143, '1915-08-01'), ('Warsaw', 21.012, 52.23, '1915-08-05'),
         ('Bialystok', 23.162, 53.133, '1915-08-13'), ('Kovno', 23.903, 54.898, '1915-08-17'), ('Brisk', 23.686, 52.098, '1915-08-26'),
         ('Lutzk', 25.32, 50.75, '1915-08-31'), ('Grodno', 23.83, 53.68, '1915-09-03'), ('Vilna', 25.279, 54.687, '1915-09-18')]
 AXY = np.array([px(lo, la) for _, lo, la, _ in FELL]); ADAY = np.array([(datetime.date.fromisoformat(d) - t0).days for *_, d in FELL], float)
@@ -145,7 +145,7 @@ TT = np.where(CH, TL, np.nan).reshape(-1)
 # check sheet: the occupied area on a dozen days as the clip shows it (the final times), with towns and the date each fell
 land = np.zeros((H, W, 3), np.uint8) + 235; land[RU] = (205, 225, 200)
 COL = {1: (200, 150, 110), 2: (110, 180, 215)}
-TOWNS = [('Varsha', 21.012, 52.23, '5 Aug'), ('Kovno', 23.903, 54.898, '17 Aug'), ('Brisk', 23.686, 52.098, '26 Aug'), ('Grodno', 23.83, 53.68, '3 Sep'),
+TOWNS = [('Warsaw', 21.012, 52.23, '5 Aug'), ('Kovno', 23.903, 54.898, '17 Aug'), ('Brisk', 23.686, 52.098, '26 Aug'), ('Grodno', 23.83, 53.68, '3 Sep'),
          ('Vilna', 25.279, 54.687, '18 Sep'), ('Pinsk', 26.08, 52.11, '16 Sep'), ('Lutzk', 25.32, 50.75, '31 Aug'), ('Bialystok', 23.162, 53.133, '13 Aug'),
          ('Lublin', 22.568, 51.247, '31 Jul'), ('Dvinsk', 26.53, 55.875, 'held'), ('Riga', 24.105, 56.949, 'held'), ('Minsk', 27.567, 53.9, 'held'),
          ('Lubavitch', 30.956, 54.833, '')]

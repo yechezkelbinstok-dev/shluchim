@@ -175,7 +175,11 @@ def build(J):
             # screen length of the run: the canvas length weighted by the zoom at each point
             sel = (pd_ >= L0['d0'] - 1e-6) & (pd_ <= L1['d1'] + 1e-6); ds = pd_[sel]
             zz = zs(ds) * kstretch(ds); sig = np.r_[0, np.cumsum(np.diff(ds) * (zz[1:] + zz[:-1]) / 2)]; Ls = sig[-1]
-            T = max(FL, Ls / V + R0); r = min(R0, T / 2)
+            T = max(FL, Ls / V + R0)
+            # a leg marked 'paced' inside a span ('spans') takes the span's own pace, so the clock (and a front) never stops for it
+            spr = next((x for x in SP if x[0] <= dep and D(L1['arr']) <= x[1]), None) if L0.get('paced') else None
+            if spr: T = spr[2] * (D(L1['arr']) - dep).total_seconds() / (spr[1] - spr[0]).total_seconds()
+            r = min(R0, T / 2)
             tau = np.linspace(0, T, max(2, int(T * FPS * 4))); vel = np.minimum(1, np.minimum(tau / r, (T - tau) / r)); vel = vel * vel * (3 - 2 * vel)
             pos = np.r_[0, np.cumsum((vel[1:] + vel[:-1]) / 2 * np.diff(tau))]; pos = pos / pos[-1] * Ls      # screen arc-length done by tau
             t0 = t; motion.append((t0, T, tau, pos, sig, ds))
@@ -333,6 +337,12 @@ def build(J):
     # towns named only from a date (TOWN_FROM): -1 for after the clip, else the frame it comes in at (0 = from the start)
     town_from = {n: (-1 if D(d) > dates[-1] else int(np.searchsorted(np.array(dates, dtype='datetime64[ms]'), np.datetime64(D(d)))))
                  for n, d in TOWN_FROM.items() if D(d) > dates[0]}
+    # names that come onto the map at a date, drawn as a country's name ('labels_add': (name, lon, lat, date); Vichy France)
+    labels_add = [{'name': n, 'x': round(float(px(lo, la)[0]), 1), 'y': round(float(px(lo, la)[1]), 1),
+                   'f0': int(np.searchsorted(np.array(dates, dtype='datetime64[ms]'), np.datetime64(D(d))))} for n, lo, la, d in J.get('labels_add', [])]
+    # a map's own name that goes at a date ('labels_until': {name: date}; Poland once Warsaw has fallen), as the frame it fades out at
+    labels_until = {(J.get('rename') or {}).get(n, n): int(np.searchsorted(np.array(dates, dtype='datetime64[ms]'), np.datetime64(D(d))))
+                    for n, d in J.get('labels_until', {}).items()}
     # 'name_zone': (lon0, lat0, lon1, lat1, factor): names inside the box are drawn that much smaller (journey.html)
     nz = J.get('name_zone')
     if nz: cs = [px(a, b) for a in (nz[0], nz[2]) for b in (nz[1], nz[3])]; nz = [round(min(c[0] for c in cs), 1), round(min(c[1] for c in cs), 1), round(max(c[0] for c in cs), 1), round(max(c[1] for c in cs), 1), nz[4]]
@@ -348,7 +358,7 @@ def build(J):
         for t in json.load(open(f'out/{cv}.json')).get('towns', []):
             if jewish(t[2]) != t[2]: rename[t[2]] = jewish(t[2])
     rename.update({'Goteborg': 'Göteborg'}); rename.update(J.get('rename', {}))
-    return {'canvas': J['canvas'], 'zones': zones, 'rename': rename, 'marks': marks, 'layers': [{k_: v for k_, v in L.items() if k_ in ('canvas', 's', 'x0', 'y0', 'z0')} for L in LAYERS], 'title': J.get('title', ''), 'tint': J.get('tint', {}), 'stop_date': J.get('stop_date'), 'town_from': town_from, 'year_until': J.get('year_until'), 'name_zone': nz, 'name_full': J.get('name_full', []), 'sides': J.get('sides', {}), 'month_only': J.get('month_only'),
+    return {'canvas': J['canvas'], 'zones': zones, 'rename': rename, 'marks': marks, 'layers': [{k_: v for k_, v in L.items() if k_ in ('canvas', 's', 'x0', 'y0', 'z0')} for L in LAYERS], 'title': J.get('title', ''), 'tint': J.get('tint', {}), 'stop_date': J.get('stop_date'), 'town_from': town_from, 'labels_add': labels_add, 'labels_until': labels_until, 'year_until': J.get('year_until'), 'name_zone': nz, 'name_full': J.get('name_full', []), 'sides': J.get('sides', {}), 'month_only': J.get('month_only'),
             'path': [[round(p[0], 1), round(p[1], 1)] for p in path], 'pathd': [round(p[2], 1) for p in path],
             'legs': [{'d0': round(L['d0'], 1), 'd1': round(L['d1'], 1), 'mode': L['mode']} for L in legs],
             'places': list(places.values()), 'captions': caps,

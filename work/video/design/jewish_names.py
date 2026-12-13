@@ -1,9 +1,11 @@
 # Town names on the history maps as Yidden called them (the Yiddish / chassidic spelling of the seforim and letters), not the
 # Russian or Polish state names. Only for Eastern Europe (so Petersburg, Virginia stays as it is). Where the Jewish name is the
 # same word, the spelling follows the Hebrew sources (e.g. the 1812 route's קראסנע, יעליץ, פייענא).
+# The owner's test (Dec 13): the name chassidim use today when they speak of it in English. They say Warsaw, so Warsaw
+# stays Warsaw (not Varsha); they say Otvotsk.
 JEWISH = {
     'Petersburg': 'Peterburg', 'St Petersburg': 'Peterburg', 'Saint Petersburg': 'Peterburg',
-    'Warsaw': 'Varsha', 'Moscow': 'Moskva', 'Kopys': 'Kopust', 'Mstislavl': 'Amtchislav',
+    'Moscow': 'Moskva', 'Kopys': 'Kopust', 'Mstislavl': 'Amtchislav',
     'Polotsk': 'Polotzk', 'Slutsk': 'Slutzk', 'Lutsk': 'Lutzk', 'Korets': 'Koretz', 'Kremenets': 'Kremenitz',
     'Kamenets': 'Kaminetz', 'Rechitsa': 'Rechitza', 'Yanovichi': 'Yanovitch', 'Babinovichi': 'Babinovitch',
     'Chernigov': 'Tchernigov', 'Otwock': 'Otvotsk', 'Nezhin': 'Niezhin', 'Ekaterinoslav': 'Yekaterinoslav',

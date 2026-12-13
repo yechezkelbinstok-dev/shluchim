@@ -140,7 +140,7 @@ One continuous shot, same engine and rules as the Eretz Yisroel clip.
   trace of the owner's "World War I Every Day" video (data/history-front-1915.geojson), kept to the Russian Empire's land,
   only growing, ending exactly on the October front. The trace moves in uneven steps and is days off at some towns, so:
   each point's time is taken between weekly positions of the front (two schedules half a week apart, averaged); then bent,
-  smoothly over about 50 km round each town, to the days the towns fell: Lublin 31 Jul, Chelm 1 Aug, Varsha 5 Aug,
+  smoothly over about 50 km round each town, to the days the towns fell: Lublin 31 Jul, Chelm 1 Aug, Warsaw 5 Aug,
   Bialystok 13 Aug, Kovno 17 Aug (the trace had 25 Jul), Brisk 26 Aug, Lutzk 31 Aug, Grodno 3 Sep, Vilna 18 Sep (sources in
   zones1915.py; Pinsk, 16 Sep in the trace, has no source there and is left as traced); then a speed limit, no part of the
   front moving faster than 15 km a day (about 300 px/s on screen), fast stretches spread evenly before and after their
@@ -153,7 +153,7 @@ One continuous shot, same engine and rules as the Eretz Yisroel clip.
   itinerary).
 - Map w1915 (borders of 1908), the front of late October 1915 (work/history/front_1915_autumn.json, through front.py and
   pale.py): German- and Austrian-occupied land hatched (not named: the hatching shows it). During the advance the camera
-  holds a wide view (the war view), low enough that Varsha, Brisk and Pinsk stay above the caption; small towns (rank 3)
+  holds a wide view (the war view), low enough that Warsaw, Brisk and Pinsk stay above the caption; small towns (rank 3)
   are not named at that zoom, and since no name comes in on screen, the ones round Lubavitch stay unnamed when it closes in.
 - Captions: the three approved steps (leaving with the German army approaching, up from the start; Rostov's invitation,
   once he is in Orel; arriving and settling in Rostov), no dates. Orel is not named in them (the owner: it is on the map),
@@ -163,7 +163,7 @@ One continuous shot, same engine and rules as the Eretz Yisroel clip.
   Orel view sits far enough north that Lubavitch is clear of the date.
 - Railways: Natural Earth (today's lines; these ones date from the 1860s).
 
-## WW2 (in progress): the rescue from Varsha 1939-40 (pl1939) and the Rebbe and Rebbetzin out of France 1940-41 (fr1940)
+## WW2 (in progress): the rescue from Warsaw 1939-40 (pl1939) and the Rebbe and Rebbetzin out of France 1940-41 (fr1940)
 Itineraries, captions, maps, railways and the zones of who held the ground are done (Dec 13: traced again from the owner's
 video and drawn like the 1915 occupation). Everything a next session needs, step by step, with the owner's rules:
 HANDOFF_WW2.md. To set up a work folder from the repo: setup_workdir.sh.

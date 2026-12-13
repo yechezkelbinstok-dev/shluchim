@@ -18,9 +18,13 @@ JOURNEY = {
  # (m1930us as in pl1939, for the arrival in New York)
  'layers': [('m1930us', (1.6, 2.4)), ('w1940fr', (2.5, 3.5)), ('w1939ny', (12.0, 16.0))],
  'zones': {'bin': 'zones1940', 'layer': 'w1940fr', 'day0': '1940-05-09', 'land': ['France', 'French Third Republic', 'Vichy France', 'Belgium', 'Netherlands', 'Luxembourg'],
-           'occ': {1: 'Germany'}, 'calm': '1940-06-25'},   # from the armistice the line between the zones is drawn thin (no longer a front);
-   # the zone grid reaches 54 N, so all of the Netherlands is on it (zones1940.py PY)
- 'tint': {'France': '#f0e0cc', 'Vichy France': '#f0e0cc', 'Germany': '#c9d7ec', 'Nazi Germany': '#c9d7ec', 'Belgium': '#e4e4d2', 'Netherlands': '#e4e4d2',
+           'occ': {1: 'Germany', 2: 'Vichy'}, 'calm': '1940-06-25', 'fade': {2: ('1940-06-26', 4)}},
+   # from the armistice (in force 25 June) the front is drawn thin: it becomes the demarcation line. The rest of France, under
+   # the Vichy government, takes a lighter German colour, fading in from 26 June (the owner: it must never look like a free
+   # France still standing). The zone grid reaches 54 N, so all of the Netherlands is on it (zones1940.py PY)
+ 'labels_add': [('VICHY FRANCE', 2.6, 44.7, '1940-06-26')],
+ 'rename': {'GERMANY': 'NAZI GERMANY'},
+ 'tint': {'France': '#f0e0cc', 'Vichy France': '#f0e0cc', 'Germany': '#c9d7ec', 'Nazi Germany': '#c9d7ec', 'Vichy': '#d7dae1', 'Belgium': '#e4e4d2', 'Netherlands': '#e4e4d2',
           'Luxembourg': '#e4e4d2', 'Switzerland': '#ecd6d6', 'Swiss Confederation': '#ecd6d6', 'Italy': '#d6e4d0', 'Spain': '#efe4d0', 'Francoist Spain': '#efe4d0',
           'Portugal': '#e2dcea', 'United Kingdom': '#ead8d8', 'Ireland': '#d6e4d0', 'Canada': '#e6dbe2', 'Dominion of Canada': '#e6dbe2'},
  'networks': {'rail': [('../ne_roads/rail_sw.geojson', 1.0)]}, 'box': (-10.5, 35.5, 11, 52),
@@ -43,8 +47,9 @@ JOURNEY = {
  ],
  # (short stops so the captions can be read: the visas, arriving in New York)
  'holds': [('1940-05-09T18:00', 1.5), ('1941-04-17T00:00', 2.0), ('1941-06-23T10:00', 1.0)],
- # the invasion of France at a set pace: seven weeks in about fourteen seconds, in pieces of a few days (as in pl1939)
- 'spans': _even('1940-05-09T18:00', '1940-06-26T00:00', 14.0, 16),
+ # the invasion of France at a set pace, seven weeks in about fourteen seconds, in pieces of a few days (as in pl1939), and on
+ # at the same pace to 1 July, so the armistice, the Germans moving down the Atlantic coast and Vichy France are seen
+ 'spans': _even('1940-05-09T18:00', '1940-07-01T00:00', 15.8, 18),
  'stay': (0.4, 0.45), 'speed': 300, 'cam_speed': 450, 'passes': 8, 'ramp': 0.6, 'run_floor': 1.6, 'tail': 3.5,
  'captions': [
   dict(text='As the Germans close in on Paris, the Rebbe and Rebbetzin flee by train to Vichy', **{'from': '1940-06-05T00:00', 'to': '1940-06-22T00:00'}),

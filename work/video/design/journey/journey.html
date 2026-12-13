@@ -141,9 +141,11 @@ const townish = L => L.kind === 'town' || !!(L.q && L.q.small), sty = L => scale
 // sides for a name next to its dot: right, left, upper right, upper left, lower right, lower left
 const SIDE = (r, sz) => [[r + 9, sz * 0.36, 'left'], [-r - 9, sz * 0.36, 'right'], [r + 5, -r - 5, 'left'], [-r - 5, -r - 5, 'right'], [r + 5, r + sz * 0.78, 'left'], [-r - 5, r + sz * 0.78, 'right'],
   [0, -r - 9, 'center'], [0, r + sz * 0.8 + 4, 'center']];   // and straight above or below the dot
+// a centred name may run to two lines ('\n'; Nazi-occupied Poland), centred on its point, LH times the type size apart
+const LH = 1.3, textW = t => Math.max(...t.split('\n').map(x => g.measureText(x).width));
 function boxOf(L) {                              // the name's box (and its dot) relative to its point on screen, at its side
   const st = sty(L), sz = st.size, a = 0.74 * sz, d = 0.26 * sz;
-  if (L.al === 'center') return [-L.w / 2 - 4, -a, L.w / 2 + 4, d];
+  if (L.al === 'center') { const h = (L.text.split('\n').length - 1) * LH * sz / 2; return [-L.w / 2 - 4, -a - h, L.w / 2 + 4, d + h]; }
   const [dx, dy, al] = L.sd, b = al === 'left' ? [dx, dy - a, dx + L.w, dy + d] : al === 'center' ? [dx - L.w / 2, dy - a, dx + L.w / 2, dy + d] : [dx - L.w, dy - a, dx, dy + d], r = st.dot + 2;
   return [Math.min(b[0], -r), Math.min(b[1], -r), Math.max(b[2], r), Math.max(b[3], r)];
 }
@@ -162,7 +164,7 @@ function buildLabels() {
     // (a name in the clip's name_zone takes the side it would at full size, then shrinks towards its dot: its box only gets
     //  smaller, so the layout worked out for full-size names holds, with more room)
     for (const o of LAB.slice().sort((a, b) => a.prio - b.prio || a.rank - b.rank)) { const zf = zoneF(o); o.zf = 1; const st = sty(o); let bi = -1;
-      g.font = st.font; g.letterSpacing = st.ls + 'px'; o.w = g.measureText(o.text).width; g.letterSpacing = '0px';
+      g.font = st.font; g.letterSpacing = st.ls + 'px'; o.w = textW(o.text); g.letterSpacing = '0px';
       const cam = nearCam(o.x, o.y); o.rot = cam[3]; o.zt = clamp(cam[2], o.zmin, Math.min(o.zmax, 30));
       const clash = (o) => done.filter(A => { const z = o.zt, c = Math.cos(o.rot), s_ = Math.sin(o.rot), dx = o.x - A.x, dy = o.y - A.y, sx = (c * dx - s_ * dy) * z, sy = (s_ * dx + c * dy) * z, b = boxOf(o);
         return sx + b[0] < A.b[2] + PAD && sx + b[2] > A.b[0] - PAD && sy + b[1] < A.b[3] + PAD && sy + b[3] > A.b[1] - PAD; }).length;
@@ -176,7 +178,7 @@ function buildLabels() {
         // into a neighbour while the camera is still further out (Marseille and Nice in fr1940)
         if (o.kind === 'place' && C.sides && C.sides[o.text] !== undefined) best = C.sides[o.text];
         o.sd = opts[best]; bi = best; }
-      if (zf !== 1) { o.zf = zf; const s2 = sty(o); g.font = s2.font; g.letterSpacing = s2.ls + 'px'; o.w = g.measureText(o.text).width; g.letterSpacing = '0px';
+      if (zf !== 1) { o.zf = zf; const s2 = sty(o); g.font = s2.font; g.letterSpacing = s2.ls + 'px'; o.w = textW(o.text); g.letterSpacing = '0px';
         if (bi >= 0) o.sd = SIDE(s2.dot, s2.size)[bi]; }
       o.b = boxOf(o); o.v = new Uint8Array(ZG); o.alpha = new Float32Array(ZG);
       if (o.kind === 'region' && routeHits(o, o.zt, o.rot, o.b)) { o.drop = true; continue; }   // a region's name never sits on the route
@@ -200,14 +202,16 @@ function buildLabels() {
       else { t.zmin = Math.min(t.zmin, zmin); t.x = x; t.y = y; } } });
   for (const t of towns.values()) add(t);
   const byName = new Map();
-  maps.forEach((m, i) => { for (const [x0, y0, n, k] of m.F.labels || []) { const [x, y] = m.tr(x0, y0); const kind = k === 'region' ? 'region' : 'country';
+  maps.forEach((m, i) => { for (const [x0, y0, n0, k] of m.F.labels || []) { const [x, y] = m.tr(x0, y0), n = (C.rename || {})[n0] || n0; const kind = k === 'region' ? 'region' : 'country';
       if (!byName.has(n)) byName.set(n, []); byName.get(n).push({ kind, text: n, x, y, prio: kind === 'country' ? 1 : 4, rank: 0, al: 'center', i }); } });
   // one version of each country's (and region's) name for the whole clip, the one from the map the camera spends most of the
   // clip on, so a name never cross-fades into another version of itself as the sharper maps come in
   const zs = C.frames.cam.map(c => c[2]);
   for (const list of byName.values()) { let best = list[0], bn = -1;
     list.forEach((o, j) => { const lo = j ? zr(o.i)[0] : 0, hi = j + 1 < list.length ? zr(list[j + 1].i)[0] : Infinity, n = zs.filter(z => z >= lo && z < hi).length; if (n > bn) { bn = n; best = o; } });
-    best.zmin = 0; best.zmax = Infinity; add(best); }
+    best.zmin = 0; best.zmax = Infinity; const u = (C.labels_until || {})[best.text]; if (u !== undefined) best.f1 = u; add(best); }
+  // a country's name that comes onto the map at a date (journey.py 'labels_add': Vichy France once the armistice is in force)
+  for (const q of C.labels_add || []) add({ kind: 'country', text: q.name, x: q.x, y: q.y, prio: 1, rank: 0, al: 'center', zmin: 0, zmax: Infinity, f0: q.f0 > 0 ? q.f0 : undefined });
   place();
   // lay out every zoom step
   const order = LAB.slice().sort((a, b) => a.prio - b.prio || a.rank - b.rank || b.w - a.w);
@@ -245,14 +249,14 @@ function labelTimeline() {
   for (const L of order) { const b = L.b, soft = L.kind === 'country' || L.kind === 'region', zlo = L.kind === 'town' ? L.zmin / ZS : L.zmin;
     for (let f = 0; f < NF; f++) { const x = CO[f] * L.x - SI[f] * L.y + OX[f], y = SI[f] * L.x + CO[f] * L.y + OY[f]; xs[f] = x; ys[f] = y;
       zok[f] = SC[f] >= zlo && SC[f] <= L.zmax;
-      near[f] = (L.f0 === undefined || f >= L.f0) && (!soft || zok[f]) && x + b[2] > -MX && x + b[0] < SW + MX && y + b[3] > -MX && y + b[1] < SH + MX;
+      near[f] = (L.f0 === undefined || f >= L.f0) && (L.f1 === undefined || f < L.f1 + 60) && (!soft || zok[f]) && x + b[2] > -MX && x + b[0] < SW + MX && y + b[3] > -MX && y + b[1] < SH + MX;
       on[f] = x + b[2] > -IN && x + b[0] < SW + IN && y + b[3] > -IN && y + b[1] < SH + IN; }
     const v = new Uint8Array(NF), a = new Float32Array(NF), fits = new Uint8Array(NF), und = new Uint8Array(NF);
     const under = k => { const bk = [xs[k] + b[0], ys[k] + b[1], xs[k] + b[2], ys[k] + b[3]]; return gap(bk, DB[k]) < GM || (CB[k] && gap(bk, CB[k]) < GM); };
     const room = k => { for (const [ax, ay, A] of at[k]) { const c = A.b;
       if (xs[k] + b[0] < ax + c[2] + PAD && xs[k] + b[2] > ax + c[0] - PAD && ys[k] + b[1] < ay + c[3] + PAD && ys[k] + b[3] > ay + c[1] - PAD) return false; } return true; };
     const take = (f, e, fin, fout) => { for (let k = f; k < e; k++) { v[k] = 1; if (on[k]) at[k].push([xs[k], ys[k], L]);
-      a[k] = Math.min(f === 0 || f === L.f0 ? 1 : ease((k - f + 1) / fin), e === NF ? 1 : ease((e - k) / fout)); } };
+      a[k] = Math.min(f === 0 || f === L.f0 ? 1 : ease((k - f + 1) / fin), e === NF || e === L.f1 + 60 ? 1 : ease((e - k) / fout)); } };
     for (let f = 0; f < NF;) { if (!near[f]) { f++; continue; } let e = f; while (e < NF && near[e]) e++;
       let ok = true;
       for (let k = f; k < e; k++) { fits[k] = !on[k] || (zok[k] && room(k)); und[k] = on[k] && under(k); }
@@ -350,16 +354,18 @@ function zoneW2(date) {
   const Z = ZN, td = clamp((date - Z.day0) / 864e5, 0, Z.last + 0.01), key = Math.round(td * 400);
   Z.calm = Z.calmMs ? clamp((date - Z.calmMs) / 864e5, 0, 1) : 0;
   if (Z.whole) for (const [nm, d0] of Object.entries(Z.whole)) Z.wa[nm] = clamp((date - Date.parse(d0 + 'T00:00Z')) / 864e5, 0, 1);
-  if (key === Z.key) return; Z.key = key;
+  // a state that fades in from a date ('fade': {state: [date, days]}; Vichy France takes its colour over a few days)
+  let fk = 0; for (const [v, [m0, dur]] of Object.entries(Z.fade)) { Z.fa[v] = clamp((date - m0) / dur, 0, 1); fk = fk * 65 + Math.round(Z.fa[v] * 64); }
+  if (key * 4096 + fk === Z.key) return; Z.key = key * 4096 + fk;
   zoneStates(td); const { N, st, W: ZW, H: ZH } = Z;
   Z.has = { 1: false, 2: false }; Z.any = false;
-  for (const v of [1, 2]) { if (!Z['i' + v]) continue; const d = Z['i' + v].data;
-    for (let i = 0, j = 3; i < N; i++, j += 4) { const s_ = st[i]; d[j] = s_ === v ? 255 : 0; if (s_ === v) Z.has[v] = true; }
+  for (const v of [1, 2]) { if (!Z['i' + v]) continue; const d = Z['i' + v].data, A = Math.round(255 * (Z.fa[v] === undefined ? 1 : Z.fa[v]));
+    for (let i = 0, j = 3; i < N; i++, j += 4) { const s_ = st[i]; d[j] = s_ === v ? A : 0; if (s_ === v) Z.has[v] = true; }
     if (!Z.has[v]) continue; Z.any = true;
     for (let pass = 0; pass < 2; pass++) {            // over the border (outside cells only), so the colour reaches the map's line
       const a = Z.tmpA; for (let i = 0; i < N; i++) a[i] = d[4 * i + 3];
       for (let y = 0; y < ZH; y++) for (let x = 0; x < ZW; x++) { const i = y * ZW + x; if (st[i] !== 255 || a[i]) continue;
-        if ((x > 0 && a[i - 1]) || (x + 1 < ZW && a[i + 1]) || (y > 0 && a[i - ZW]) || (y + 1 < ZH && a[i + ZW])) d[4 * i + 3] = 255; } }
+        if ((x > 0 && a[i - 1]) || (x + 1 < ZW && a[i + 1]) || (y > 0 && a[i - ZW]) || (y + 1 < ZH && a[i + ZW])) d[4 * i + 3] = A; } }
     Z['m' + v].getContext('2d').putImageData(Z['i' + v], 0, 0); }
   // the front: held land (0) against either occupier, smoothed a little (outside left out of the average); cells touching
   // the outside are left out, so no line runs along a coast or a neutral border
@@ -404,7 +410,7 @@ function draw(t) {
   // dots of the places he has reached, then the names, then where he is now
   const vis = [];
   for (const L of LAB) { const [x, y] = W2S(L.x, L.y); if (x < -500 || x > SW + 500 || y < -300 || y > SH + 300) continue;
-    let ta = 1; if (L.f0 !== undefined) ta = ease((f - L.f0) / 60); if (ta <= 0.003) continue;
+    let ta = 1; if (L.f0 !== undefined) ta = ease((f - L.f0) / 60); if (L.f1 !== undefined) ta *= ease((L.f1 + 60 - f) / 60); if (ta <= 0.003) continue;
     const za = L.af ? L.af[f] : alphaAt(L, s);
     vis.push({ L, x, y, ta, za }); }
   for (const { L, x, y, ta, za } of vis) { const st = sty(L); if (!st.dot) continue;
@@ -418,7 +424,8 @@ function draw(t) {
     g.shadowColor = 'transparent'; g.fillStyle = ROUTE; g.beginPath(); g.arc(x, y, 7, 0, 7); g.fill(); g.fillStyle = '#fbf9f4'; g.beginPath(); g.arc(x, y, 2.6, 0, 7); g.fill(); g.restore(); }
   for (const { L, x, y, ta, za } of vis) { const a = ta * za; if (a < 0.01) continue; const st = sty(L);
     g.save(); g.globalAlpha = a; g.font = st.font; g.letterSpacing = st.ls + 'px';
-    if (L.al === 'center') { g.textAlign = 'center'; halo(g, L.text, x, y, st.fill, st.a, st.blur); }
+    if (L.al === 'center') { g.textAlign = 'center'; const ls = L.text.split('\n');
+      ls.forEach((t, i) => halo(g, t, x, y + (i - (ls.length - 1) / 2) * LH * st.size, st.fill, st.a, st.blur)); }
     else { const [dx, dy, al] = L.sd; g.textAlign = al; halo(g, L.text, x + dx, y + dy, st.fill, st.a, st.blur); }
     g.restore(); }
   g.letterSpacing = '0px'; g.textAlign = 'left';
@@ -455,8 +462,8 @@ async function init() {
     const L = LAY.find(q => q.canvas === C.zones.layer) || { s: 1, x0: 0, y0: 0 };   // no layer: on the main map's own grid
     ZN = { W: ZW, H: ZH, R: h[2] / 1000, last: h[3], s0, et, es, N, L, day0: Date.parse(C.zones.day0 + 'T00:00Z'), cv: document.createElement('canvas'), key: -1 };
     ZN.cv.width = ZW; ZN.cv.height = ZH; ZN.cx = ZN.cv.getContext('2d'); ZN.img = ZN.cx.createImageData(ZW, ZH); ZN.st = new Uint8Array(N);
-    if (C.zones.land) { const z = C.zones, HATCH = { 'Germany': 'rgba(70,98,148,0.3)', 'Soviet Union': 'rgba(70,118,60,0.3)' };
-      Object.assign(ZN, { w2: true, any: false, has: {}, land: z.land, col: {}, hatch: {}, calm: 0, whole: z.whole, wa: {}, calmMs: z.calm ? Date.parse(z.calm + 'T00:00Z') : 0,
+    if (C.zones.land) { const z = C.zones, HATCH = { 'Germany': 'rgba(70,98,148,0.3)', 'Soviet Union': 'rgba(70,118,60,0.3)', 'Vichy': 'rgba(70,98,148,0.13)' };
+      Object.assign(ZN, { w2: true, any: false, has: {}, land: z.land, col: {}, hatch: {}, calm: 0, whole: z.whole, wa: {}, calmMs: z.calm ? Date.parse(z.calm + 'T00:00Z') : 0, fade: Object.fromEntries(Object.entries(z.fade || {}).map(([v, [d0, nd]]) => [v, [Date.parse(d0 + 'T00:00Z'), nd * 864e5]])), fa: {},
         seg: new Float32Array(1 << 16), seg2: new Float32Array(1 << 14), nseg: 0, nseg2: 0, r: new Float32Array(N), b: new Float32Array(N), den: new Float32Array(N), tmpA: new Uint8Array(N) });
       for (const [v, nm] of Object.entries(z.occ)) { ZN.col[v] = TINT[nm] || (C.tint || {})[nm]; ZN.hatch[v] = HATCH[nm]; ZN['m' + v] = document.createElement('canvas'); ZN['m' + v].width = ZW; ZN['m' + v].height = ZH; ZN['i' + v] = new ImageData(ZW, ZH); }
       // the cells that are ever on the grid (the Soviet Union joins it when the Soviets cross)

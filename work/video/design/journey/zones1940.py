@@ -73,7 +73,19 @@ for d in days:
             st[np.isin(lab, [i for i in small if i in touch])] = 1
     # (the share among our own ground only, so the rim along the old border doesn't come out Allied)
     m = cv2.GaussianBlur((st == 1).astype(np.float32), (0, 0), 3 / km) / np.maximum(cv2.GaussianBlur(POL.astype(np.float32), (0, 0), 3 / km), 1e-3)
-    out = np.where(m > 0.5, 1, 0).astype(np.uint8); out[~POL] = 255; ST.append(out)
+    out = np.where(m > 0.5, 1, 0).astype(np.uint8); out[~POL] = 255
+    # scraps of 'French' ground left inside the German area (thin strips and small bits where the video's lines sat): German.
+    # (the video's rivers come out as thin 'French' strips through the German area). What is kept must be at least 16 km
+    # across and 500 km2 (the Lille and Dunkirk pockets are bigger); islands off the coast, apart from the German area, stay
+    f0 = out == 0; keep = cv2.morphologyEx(f0.astype(np.uint8), cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (21, 21))).astype(bool) & f0
+    lab, n = nd.label(keep)
+    if n: sz = nd.sum(np.ones_like(lab), lab, range(1, n + 1)); keep &= np.r_[False, sz >= 750][lab]
+    lab, n = nd.label(f0 & ~keep)
+    if n:
+        nearG = cv2.dilate((out == 1).astype(np.uint8), disk(3)).astype(bool)
+        out[np.isin(lab, np.setdiff1d(np.unique(lab[nearG & (lab > 0)]), [0]))] = 1
+    if ST: out[(ST[-1] == 1) & POL] = 1                    # and never back
+    ST.append(out)
 # from the armistice (in force 25 June 1940): the occupied zone exactly, north and west of the demarcation line
 from shapely.geometry import shape as shp, LineString as LS
 from shapely.ops import split
@@ -91,54 +103,147 @@ occ = unary_union([p for p in parts if any(p.contains(q) for q in ANCH) or (p.ce
 print('armistice pieces', len(parts), 'occupied', round(occ.area, 2), 'of', round(fr.area, 2), 'sq deg')
 def polys_of(g): return [[list(q.exterior.coords)] + [list(i.coords) for i in q.interiors] for q in getattr(g, 'geoms', [g]) if q.geom_type == 'Polygon']
 OCC = (raster(polys_of(occ)) & FRA) | LOW                  # and all of the Low Countries
-for d in ('1940-06-25', '1940-06-30'):
-    st = np.where(OCC, 1, 0).astype(np.uint8); st[~POL] = 255; ST.append(st); days.append(d)
 print('occupied zone', round(OCC.sum() * km * km), 'km2 of', round(POL.sum() * km * km))
-ST = np.stack(ST); np.savez_compressed('out/zones1940.npz', days=np.array(days), st=ST, W=W, H=H, R=R)
-# check sheet: a dozen days, our coast and borders, towns
-land = np.zeros((H, W, 3), np.uint8) + 235
-COL = {0: (215, 170, 120), 1: (140, 140, 140)}
-show = [d for d in days if d in ('1940-05-10', '1940-05-13', '1940-05-16', '1940-05-19', '1940-05-22', '1940-05-26', '1940-05-30', '1940-06-04', '1940-06-08', '1940-06-11', '1940-06-14', '1940-06-17', '1940-06-20', '1940-06-24', '1940-06-25')]
-tiles = []
-for d in show:
-    st = ST[days.index(d)]; im = land.copy()
-    for v, c in COL.items(): im[st == v] = c
-    e = cv2.Canny((st.astype(np.int16) * 60 % 255).astype(np.uint8), 10, 30) > 0; im[e] = (20, 20, 20)
-    for nm, lo, la in [('Paris', 2.352, 48.857), ('Brussels', 4.352, 50.847), ('Rotterdam', 4.48, 51.92), ('Amsterdam', 4.90, 52.37), ('Vichy', 3.426, 46.128), ('Lyon', 4.835, 45.764), ('Bordeaux', -0.579, 44.838), ('Dunkirk', 2.38, 51.03), ('Sedan', 4.94, 49.70), ('Nice', 7.262, 43.71), ('Brest', -4.49, 48.39), ('Tours', 0.69, 47.39)]:
-        x, y = px(lo, la).astype(int); cv2.circle(im, (x, y), 4, (0, 0, 0), -1); cv2.putText(im, nm, (x + 5, y - 4), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 0, 0), 1)
-    cv2.putText(im, d, (20, 40), cv2.FONT_HERSHEY_SIMPLEX, 1.1, (0, 0, 0), 2); tiles.append(cv2.resize(im, (W // 2, H // 2)))
-while len(tiles) % 5: tiles.append(np.zeros_like(tiles[0]))
-cv2.imwrite('out/zones1940_check.jpg', np.vstack([np.hstack(tiles[i:i + 5]) for i in range(0, len(tiles), 5)]), [cv2.IMWRITE_JPEG_QUALITY, 75])
-
-# ---- the moment each piece of ground changes hands: between two days, a pixel that changes from state a to b does so at
-# the fraction of the day given by where it lies between the old edge of b and the new edge of a (so the front slides
-# smoothly from one day's line to the next, like the 1812 clip). Outside Poland the neighbours count as their own side
-# (Germany, Danzig, East Prussia and Slovakia with the Germans, the Soviet Union with the Soviets), so the first day's advance
-# starts from the border it crossed.
+ST = np.stack(ST)
+# ---- the moment each pixel changes hands, as in zones1915.py (the owner: no jumping from move to move). The traced days are
+# uneven (the video's map moves in steps), so the front does not follow every day: it slides from one position to the next
+# a few days on, each pixel at the fraction given by where it lies between the old front and the new one, two such schedules
+# half a step apart averaged so the speed never changes at once, then a speed limit so no stretch of ground is taken all at
+# once. Germany itself counts as German from the start, so the first advance sets out from the border.
 SIDE = {'Germany': 1, 'Nazi Germany': 1}
 OUT = np.full((H, W), 255, np.uint8)
 for f in FILM['sets']['S1940-06']['f']:
     if f['n'] in SIDE: OUT[raster(f['r'])] = SIDE[f['n']]
+GH = ~POL & (OUT == 1)
 t0 = datetime.date.fromisoformat(days[0]); dn = [(datetime.date.fromisoformat(d) - t0).days for d in days]
-N = H * W; s0 = ST[0].reshape(-1).copy(); ev_t = np.zeros((3, N), np.uint16); ev_s = np.full((3, N), 255, np.uint8); ne = np.zeros(N, np.uint8)
-for i in range(len(days) - 1):
-    a, b = ST[i], ST[i + 1]; ch = (a != b) & POL
-    if not ch.any(): continue
-    A = np.where(POL, a, OUT); B = np.where(POL, b, OUT); fr = np.zeros((H, W), np.float32)
-    for v in (0, 1):
-        m = ch & (b == v)
-        if not m.any(): continue
-        d_old = nd.distance_transform_edt(A != v)          # how far from ground already v at the start of the step
-        d_new = nd.distance_transform_edt(B == v)           # how far from ground not yet v at the end
-        fr[m] = (d_old[m] / np.maximum(d_old[m] + d_new[m], 1e-3))
-    tt = np.maximum(1, np.round((dn[i] + fr * (dn[i + 1] - dn[i])) * 100)).astype(np.uint16).reshape(-1); idx = np.flatnonzero(ch.reshape(-1))
-    k_ = np.minimum(ne[idx], 2); ev_t[k_, idx] = tt[idx]; ev_s[k_, idx] = b.reshape(-1)[idx]; ne[idx] = np.minimum(ne[idx] + 1, 3)
-print('pixels changing hands: once', (ne == 1).sum(), 'twice', (ne == 2).sum(), 'three times or more', (ne >= 3).sum())
-# Germany itself is German on the grid too, so the front runs along the whole border with Germany from the first day
-# (the Western Front since September 1939), not only where the Germans have crossed it
-s0[~POL.reshape(-1) & (OUT.reshape(-1) == 1)] = 1
-hdr = np.array([W, H, int(R * 1000), dn[-1]], np.int32)
+day = lambda d: (datetime.date.fromisoformat(d) - t0).days
+iA = len(days) - 1; held = lambda i: (ST[i] == 1) | GH
+CH = (ST[0] == 0) & (ST[iA] == 1)                          # taken in the campaign (each once: the Germans only gain ground)
+def change_times(targets):
+    sel = sorted({min(range(len(days)), key=lambda i: abs(dn[i] - t)) for t in targets} | {0, iA})
+    T = np.full((H, W), np.nan, np.float32)
+    for i, j in zip(sel, sel[1:]):
+        ch = (ST[i] == 0) & (ST[j] == 1)
+        if not ch.any(): continue
+        d_old = nd.distance_transform_edt(~held(i))            # from ground already German at the start of the step
+        d_new = nd.distance_transform_edt(held(j) | ~POL)      # from ground still French at its end
+        fr = d_old / np.maximum(d_old + d_new, 1e-3)
+        lab, n = nd.label(ch)                                   # a pocket taken in the step fills from its edges inward
+        if n:
+            near = nd.minimum(d_new, lab, np.arange(1, n + 1)); far = nd.maximum(d_old, lab, np.arange(1, n + 1))
+            pk = np.r_[False, np.asarray(near) > 3]; fr = np.where(pk[lab], d_old / np.maximum(np.r_[1, far][lab], 1e-3), fr)
+        T[ch] = (dn[i] + fr * (dn[j] - dn[i]))[ch]
+    return T
+STEP = 4
+TT = (change_times(np.arange(0, dn[iA] + 1, STEP)) + change_times(np.r_[0, np.arange(STEP / 2, dn[iA] + 1, STEP)])) / 2
+kmr = km * np.cos(np.radians(47))                          # km per grid pixel on the ground in France (the map is Mercator)
+VMAX = 50 / kmr                                             # zone px a day (50 km a day)
+# pockets (Lille, Dunkirk): ground cut off from the rest of France on some day. The backward pass (from what is still French
+# at the end) must not pull them earlier, so they take only the forward limit (they fill from their edges)
+POCKET = np.zeros((H, W), bool)
+for i in range(len(days)):
+    lab, n = nd.label(ST[i] == 0)
+    if n > 1: sz = np.bincount(lab.ravel())[1:]; POCKET |= (lab > 0) & (lab != 1 + int(np.argmax(sz)))
+POCKET &= CH; print('pocket ground', round(POCKET.sum() * kmr * kmr), 'km2')
+C8 = np.array([[1.4142, 1, 1.4142], [1, 1e6, 1], [1.4142, 1, 1.4142]], np.float32)
+# the advance may also cross narrow water along the coast (the Gironde, the Loire mouth, to the islands): without this, ground
+# beyond an estuary has no path from the Germans and so no speed limit, and turns German out of nowhere
+LAND = raster([rr for f in FILM['sets']['S1940-06']['f'] for rr in f['r']]) | POL
+BRIDGE = ~LAND & cv2.dilate(POL.astype(np.uint8), disk(15)).astype(bool)
+def limited(T0, src, area, v):
+    """earliest times >= T0 over area, spreading from src no faster than v px a day (also across BRIDGE water)"""
+    dom = area | (BRIDGE & ~src)
+    lab, _ = nd.label(dom | src, structure=np.ones((3, 3)))
+    ok = np.zeros(lab.max() + 1, bool); ok[np.unique(lab[src])] = True; ok[0] = False
+    reach = dom & ok[lab]; T0 = np.where(area, T0, 0).astype(np.float32)
+    D = np.full((H, W), np.inf, np.float32); D[src] = 0; D[reach] = T0[reach]
+    st_ = C8 / v
+    for it in range(40000):
+        E = np.maximum(T0, nd.grey_erosion(D, structure=-st_))
+        dif = float((E[reach] - D[reach]).max()); D[reach] = E[reach]
+        if dif < 1e-3: break
+    return D, reach & area
+def speed_limit(T2):
+    T2 = np.where(CH, T2, 0).astype(np.float32)
+    D1, r1 = limited(T2, held(0) & ~CH, CH, VMAX)
+    D2, r2 = limited(np.float32(dn[iA]) - T2, (ST[iA] == 0) & POL, CH & ~POCKET, VMAX); D2 = dn[iA] - D2
+    with np.errstate(invalid='ignore'): TL = np.where(r1 & r2, (D1 + D2) / 2, np.where(r1, D1, np.where(r2, D2, T2)))
+    TL, _ = limited(np.where(CH, TL, 0).astype(np.float32), held(0) & ~CH, CH, VMAX)
+    return np.where(CH, np.clip(TL, 0.01, None), 0).astype(np.float32)
+import time; t_ = time.time(); TL = speed_limit(TT); print('speed limit', round(time.time() - t_), 's')
+def pace(T):                                                # ground taken in each half day, in thousand km2
+    h = np.histogram(T[CH], bins=np.arange(0, dn[iA] + 0.51, 0.5))[0] * kmr * kmr / 1000; return ' '.join(f'{v:.0f}' for v in h)
+print('taken per half day, traced:  ', pace(np.where(CH, TT, 0))); print('taken per half day, smoothed:', pace(TL))
+# the days the towns fell. The trace is a day or two late in places (the video's map lags), so the times are bent to match,
+# smoothly over about 60 km round each town (Gaussian weights solved to hit each date), then the speed limit again, until every
+# town is within half a day. Sources (Wikipedia, "Battle of France", "Battle of the Netherlands", "Battle of Belgium",
+# "Siege of Lille (1940)", "Battle of Dunkirk"): Rotterdam 14 May, Brussels 17 May, Antwerp 18 May, the coast at Noyelles by
+# Abbeville 20 May, Lille 31 May, Dunkirk 4 June, Paris 14 June.
+FELL = [('Rotterdam', 4.48, 51.92, '1940-05-14'), ('Brussels', 4.352, 50.847, '1940-05-17'), ('Antwerp', 4.40, 51.22, '1940-05-18'),
+        ('Noyelles', 1.71, 50.18, '1940-05-20'), ('Lille', 3.057, 50.63, '1940-05-31'), ('Dunkirk', 2.38, 51.03, '1940-06-04'), ('Paris', 2.352, 48.857, '1940-06-14')]
+AXY = np.array([px(lo, la) for _, lo, la, _ in FELL]); ADAY = np.array([day(d) for *_, d in FELL], float)
+SIG = 60 / kmr; yy, xx = np.mgrid[0:H, 0:W]
+G = [np.exp(-((xx - x) ** 2 + (yy - y) ** 2) / (2 * SIG ** 2)).astype(np.float32) for x, y in AXY]
+PHI = np.array([[g[int(round(y)), int(round(x))] for x, y in AXY] for g in G]).T
+def at(T, x, y):
+    x, y = int(round(x)), int(round(y)); w = T[y - 3:y + 4, x - 3:x + 4][CH[y - 3:y + 4, x - 3:x + 4]]; return float(np.median(w)) if w.size else float('nan')
+print('  traced, days off:', ' '.join(f'{n}:{at(np.where(CH, TT, np.nan), x, y) - d:+.1f}' for (n, *_), (x, y), d in zip(FELL, AXY, ADAY)))
+base = np.where(CH, TL, 0).astype(np.float32); fade = np.clip(np.minimum(base, dn[iA] - base) / 4, 0, 1); want = np.zeros(len(FELL))
+for rnd in range(6):
+    c = np.linalg.solve(PHI, want); bend = sum(ci * g for ci, g in zip(c, G))
+    TB = speed_limit(np.where(CH, np.clip(base + bend * fade, 0.01, dn[iA]), 0).astype(np.float32))
+    err = ADAY - np.array([at(TB, x, y) for x, y in AXY])
+    print('  towns, days off after round', rnd + 1, ' '.join(f'{n}:{e:+.1f}' for (n, *_), e in zip(FELL, err)))
+    if np.abs(err).max() < 0.5: break
+    want = want + err
+TL = TB
+# ground the trace has German by 24 June that the Germans could not have reached by then at this pace (the video jumps them
+# down the coast south of the Gironde; they got there only after the armistice, at Hendaye on 27 June): still French on the
+# 24th, it is taken in the advance after the armistice, carrying on from where the front is
+LEFT = CH & (TL > dn[iA]); print('left for after the armistice', round(LEFT.sum() * kmr * kmr), 'km2')
+CH = CH & ~LEFT; TL = np.where(CH, TL, 0).astype(np.float32); print('taken per half day, final:   ', pace(TL))
+# ---- after the armistice (in force 25 June 1940; worked out, not recorded day by day):
+# the Germans move on into the rest of the occupied zone (down the Atlantic coast to Spain) at a steady pace from 25 June;
+# the ground they held beyond the demarcation line they give up, the far edge first, back to the line by early July; and the
+# rest of France, under the Vichy government, takes the lighter German colour from 26 June (journey.html fades it in).
+ARM, VICHY = day('1940-06-25'), day('1940-06-26')
+stA = ST[iA].copy(); stA[LEFT] = 0; X1 = OCC & POL & (stA == 0); X2 = POL & ~OCC & (stA == 1); X3 = POL & ~OCC & (stA == 0)
+T1, r1 = limited(np.where(LEFT, dn[iA], ARM).astype(np.float32), (stA == 1) | GH, X1, 80 / kmr)
+# each piece of ground given up goes from its far edge back to the line at 25 km a day; a piece not on the line (the video's
+# Axis area also holds the Italians' few km by Menton) simply turns Vichy on 26 June
+dl = nd.distance_transform_edt(~OCC); T2_ = np.full((H, W), VICHY, np.float32); lab, n = nd.label(X2, structure=np.ones((3, 3)))
+onl = cv2.dilate(OCC.astype(np.uint8), disk(3)).astype(bool)
+for i in range(1, n + 1):
+    m_ = lab == i
+    if (m_ & onl).any(): T2_[m_] = VICHY + (dl[m_].max() - dl[m_]) / (25 / kmr); print('  piece given up', round(m_.sum() * kmr * kmr), 'km2 over', round(float(T2_[m_].max()) - VICHY, 1), 'days')
+print('Atlantic coast taken by day', round(float(T1[r1].max()) - ARM, 1) if r1.any() else '-', 'after 25 June')
+N = H * W; s0 = ST[0].copy(); s0[GH] = 1; s0 = s0.reshape(-1)
+ev_t = np.zeros((3, N), np.uint16); ev_s = np.full((3, N), 255, np.uint8)
+def put(mask, T, v):
+    idx = np.flatnonzero(mask.reshape(-1)); k_ = (ev_s[:, idx] != 255).sum(0); tt = np.maximum(1, np.round(T.reshape(-1)[idx] * 100)).astype(np.uint16)
+    ev_t[k_, idx] = tt; ev_s[k_, idx] = v
+put(CH, TL, 1); put(X1 & r1, T1, 1); put(X2, np.asarray(T2_, np.float32), 2); put(X3, np.full((H, W), VICHY, np.float32), 2)
+LAST = int(np.ceil(max(float(TL[CH].max()), float(T1[r1].max()) if r1.any() else 0, float(np.max(T2_[X2])) if X2.any() else 0, VICHY))) + 1
+hdr = np.array([W, H, int(R * 1000), LAST], np.int32)
 with open('out/zones1940.bin', 'wb') as fo:
     fo.write(hdr.tobytes()); fo.write(s0.tobytes()); fo.write(ev_t.tobytes()); fo.write(ev_s.tobytes())
-json.dump({'day0': days[0], 'off': [0, -PY], 'about': 'off: top left of the grid in w1940fr map pixels. out/zones1940.bin: int32 W,H,R*1000,last day; uint8 state at day 0 (0 France, 1 Germany (Germany itself too), 255 outside); uint16 x3 change times (1/100 day); uint8 x3 new states'}, open('out/zones1940.json', 'w'))
-print('written', W, H)
+json.dump({'day0': days[0], 'off': [0, -PY], 'about': 'off: top left of the grid in w1940fr map pixels. out/zones1940.bin: int32 W,H,R*1000,last day; uint8 state at day 0 (0 France, 1 Germany (Germany itself too), 2 Vichy France, 255 outside); uint16 x3 change times (1/100 day); uint8 x3 new states'}, open('out/zones1940.json', 'w'))
+print('written', W, H, 'last day', LAST)
+# check sheet: the clip's own states (the final times) on a dozen days, with towns
+def state_at(d):
+    T_ = int(round(day(d) * 100)); st = s0.copy()
+    for k_ in range(3):
+        m_ = (ev_t[k_] > 0) & (ev_t[k_] <= T_); st[m_] = ev_s[k_][m_]
+    return st.reshape(H, W)
+COL = {0: (215, 170, 120), 1: (140, 140, 140), 2: (190, 190, 200)}
+tiles = []
+for d in ('1940-05-10', '1940-05-13', '1940-05-16', '1940-05-19', '1940-05-22', '1940-05-26', '1940-05-30', '1940-06-04', '1940-06-08', '1940-06-11',
+          '1940-06-14', '1940-06-17', '1940-06-20', '1940-06-24', '1940-06-26', '1940-06-28', '1940-07-01', '1940-07-05', '1940-07-10', '1940-07-20'):
+    st = state_at(d); im = np.zeros((H, W, 3), np.uint8) + 235
+    for v, c in COL.items(): im[st == v] = c
+    e = cv2.Canny((st.astype(np.int16) * 60 % 255).astype(np.uint8), 10, 30) > 0; im[e] = (20, 20, 20)
+    for nm, lo, la in [('Paris', 2.352, 48.857), ('Brussels', 4.352, 50.847), ('Amsterdam', 4.90, 52.37), ('Vichy', 3.426, 46.128), ('Lyon', 4.835, 45.764),
+                       ('Bordeaux', -0.579, 44.838), ('Dunkirk', 2.38, 51.03), ('Sedan', 4.94, 49.70), ('Nice', 7.262, 43.71), ('Brest', -4.49, 48.39)]:
+        x, y = px(lo, la).astype(int); cv2.circle(im, (x, y), 4, (0, 0, 0), -1); cv2.putText(im, nm, (x + 5, y - 4), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 0, 0), 1)
+    cv2.putText(im, d, (20, 40), cv2.FONT_HERSHEY_SIMPLEX, 1.1, (0, 0, 0), 2); tiles.append(cv2.resize(im, (W // 3, H // 3)))
+cv2.imwrite('out/zones1940_check.jpg', np.vstack([np.hstack(tiles[i:i + 5]) for i in range(0, len(tiles), 5)]), [cv2.IMWRITE_JPEG_QUALITY, 75])
