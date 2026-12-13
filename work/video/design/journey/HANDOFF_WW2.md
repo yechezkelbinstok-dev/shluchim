@@ -212,7 +212,7 @@ the Koenigsberg area":**
 
 **Still to do:** Vilna and its region went from the Soviets to Lithuania on 28 Oct 1939; the zones keep it Soviet.
 
-**Owner's review of the Dec 13 fr1940 render (fix first, next session; he is very unhappy, this is the 1915 mistake again):**
+**Owner's review of the Dec 13 fr1940 render (fix first, next session; the owner is very unhappy: this is the 1915 mistake again):**
 
 - "the horrible, horrendous jumping thing… you just jump from move to move in terms of the Nazis advancing through France."
   The advance must be one smooth, steady flow, never steps from traced day to traced day. Find out why it steps (sparse
