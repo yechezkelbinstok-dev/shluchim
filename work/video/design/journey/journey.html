@@ -403,7 +403,9 @@ function labelTimeline() {
     // (and standing under the date's text, or the caption's while that caption is up and not changing)
     const bxk = k => [xs[k] + B0[k], ys[k] + B1[k], xs[k] + B2[k], ys[k] + B3[k]];
     const cstill = k => k > 0 && !CB[k] === !CB[k - 1] && (!CB[k] || Math.abs(CB[k][0] - CB[k - 1][0]) + Math.abs(CB[k][1] - CB[k - 1][1]) < 0.4);
-    const cut = k => on[k] && still(k) && (xs[k] + B0[k] < -2 || xs[k] + B2[k] > SW + 2 || ys[k] + B1[k] < -2 || ys[k] + B3[k] > SH + 2
+    // (only a name with some of it on the picture: one wholly off it, just past the edge, is not cut off; UNITED STATES 5 px out
+    // past the left edge as he lands in New York was taken for cut off there and left off for the whole tour)
+    const cut = k => on[k] && xs[k] + B2[k] > 2 && xs[k] + B0[k] < SW - 2 && ys[k] + B3[k] > 2 && ys[k] + B1[k] < SH - 2 && still(k) && (xs[k] + B0[k] < -2 || xs[k] + B2[k] > SW + 2 || ys[k] + B1[k] < -2 || ys[k] + B3[k] > SH + 2
       || meets(bxk(k), DB[k]) || (cstill(k) && meets(bxk(k), CB[k])));
     // (the frames he is at this stop: his stays there, or passing the station)
     const stop = L.kind === 'place' || L.kind === 'mark', there = new Uint8Array(NF);
@@ -420,7 +422,7 @@ function labelTimeline() {
         else { while (a0 > 0 && near[a0 - 1] && on[a0 - 1]) a0--; while (a1 < NF && near[a1] && on[a1]) a1++; }
         // (but a stop is never left unnamed while he is there: that is the camera's to put right, and drawcheck.js lists it)
         let hv = false; if (stop) for (let j = a0; j < a1 && !hv; j++) hv = !!there[j];
-        if (!hv) { for (let j = a0; j < a1; j++) near[j] = 0; (L.cuts ||= []).push([(k / 60).toFixed(2), (q / 60).toFixed(2), (a0 / 60).toFixed(2), (a1 / 60).toFixed(2), Math.round(xs[k]), Math.round(ys[k])]); } }
+        if (!hv) { for (let j = a0; j < a1; j++) near[j] = 0; (L.cuts ||= []).push([(k / 60).toFixed(2), (q / 60).toFixed(2), (a0 / 60).toFixed(2), (a1 / 60).toFixed(2), Math.round(xs[k]), Math.round(ys[k]), 'box', ...[xs[k] + B0[k], ys[k] + B1[k], xs[k] + B2[k], ys[k] + B3[k]].map(Math.round)]); } }
       k = q; }
     // his stops: no zoom limit while the stop is on or near the picture around his time there (a stretch that holds one of his
     // stays there, or his passing the station), so a stop he comes to is named from when it comes onto the picture, whatever the
@@ -469,9 +471,14 @@ function labelTimeline() {
         const w = [(k / 60).toFixed(2), !zok[k] ? 'zoom' : 'another name', Math.round(xs[k]), Math.round(ys[k])];
         if (!w1) { w1 = w; if (!zok[k]) w1.push(SC[k].toFixed(1)); else { const M_ = mine(k); let hit = null;
           for (const [ax, ay, A, c, rs] of at[k]) if (!swap(A) && M_.some(p => rs.some(q => meetP(p, q, PAD)))) { hit = A.text; break; }
-          if (!hit) { const A = onDot(M_, k, PAD / 2, false); if (A) hit = A.text + "'s dot"; } if (hit) w1.push(hit); } }
+          if (!hit) { const A = onDot(M_, k, PAD / 2, false); if (A) hit = A.text + "'s dot"; } if (hit) w1.push(hit);
+          if (edge(k)) { let ov = null; for (const [ax, ay, A, c, rs] of at[k]) if (!swap(A)) for (const p of M_) for (const q of rs) { if (p[4] && q[4]) continue;
+              const x0 = Math.max(p[0], q[0], 0), x1 = Math.min(p[2], q[2], SW), y0 = Math.max(p[1], q[1], 0), y1 = Math.min(p[3], q[3], SH); if (x0 < x1 && y0 < y1 && !ov) ov = [A.text, ...[x0, y0, x1, y1].map(Math.round)]; }
+            const D = onDot(M_, k, 0, true); w1.push('edge ' + (ov ? ov.join(' ') : '') + (D ? ' dot ' + D.text : '')); } } }
         if (!L.why) L.why = w; }
-      (L.whys ||= []).push([(f / 60).toFixed(2), (e / 60).toFixed(2), ok ? 'ok' : 'no', ...(w1 || [])]);
+      // (for checking: every run of frames that fails, not just the first)
+      const fr_ = []; for (let k = f; k < e;) { if (fits[k]) { k++; continue; } let q = k; while (q < e && !fits[q]) q++; fr_.push((k / 60).toFixed(2) + '-' + (q / 60).toFixed(2)); k = q; }
+      (L.whys ||= []).push([(f / 60).toFixed(2), (e / 60).toFixed(2), ok ? 'ok' : 'no', ...(w1 || []), ...(fr_.length ? ['fails ' + fr_.slice(0, 6).join(',')] : [])]);
       // a country or region's name the camera only sweeps past (on screen under 1.5 s, not at the start or end) is left
       // off rather than flashed in and out (Nazi Germany for 0.4 s as fr1940 pulls back to the Atlantic)
       if (ok && (soft || L.kind === 'town') && f > 0 && e < NF) { let n = 0; for (let k = f; k < e; k++) n += on[k]; if (n < 90) ok = false; }   // (and a town)

@@ -44,7 +44,7 @@ NICE = {
     'Kingdom of Serbia': 'SERBIA', 'Principality of Montenegro': 'MONTENEGRO', 'Kingdom of Montenegro': 'MONTENEGRO', 'Kingdom of Greece': 'GREECE', 'Kingdom of Portugal': 'PORTUGAL',
     'Qajar Dynasty': 'PERSIA'}
 
-def country_middles(J, LAYERS, px, lonlat, path, cam, W, H):
+def country_middles(J, LAYERS, px, lonlat, path, cam, W, H, caps=()):
     """Each country's name in the middle of the country (the owner, Dec 14, on CANADA set by Toronto: "if you can't see it because
     it's in the middle of the country then so be it, so we won't see it for now"): the point of the country's land (the piece its
     map name stands on) furthest from its borders and coasts, on this map. Moved, if need be, the least it takes, staying inside
@@ -135,7 +135,7 @@ def country_middles(J, LAYERS, px, lonlat, path, cam, W, H):
                 if best: mx, my = best; break
         out[t] = [round(float(mx), 1), round(float(my), 1)]
     print('  country names:', ', '.join(f'{t} {"off the map" if v is None else "%.2f,%.2f" % tuple(lonlat(*v))}' for t, v in out.items()), file=sys.stderr)
-    more, alts, seen = country_spots(J, LAYERS, lands, piece, shared, out, px, R, cam, W, H, spec)
+    more, alts, seen = country_spots(J, LAYERS, lands, piece, shared, out, px, R, cam, W, H, spec, caps)
     areas.update({m['name']: m['a'] for m in more})
     rn = J.get('rename') or {}; areas.update({rn[t]: a for t, a in list(areas.items()) if t in rn})
     return out, more, alts, seen, areas
@@ -143,7 +143,7 @@ def country_middles(J, LAYERS, px, lonlat, path, cam, W, H):
 # (the owner, Dec 14 (Canada set by Toronto): "if you can't see it because it's in the middle of the country then so be it")
 NO_ALTS = {'CANADA'}
 
-def country_spots(J, LAYERS, lands, piece, shared, out, px, R, cam, W, H, spec):
+def country_spots(J, LAYERS, lands, piece, shared, out, px, R, cam, W, H, spec, caps=()):
     """Every country clearly on the picture named (the owner, Dec 14: "places like Latvia and Germany which are clearly in frame
     yet with no country"). (1) The countries the maps' own names leave out (NICE), each in its middle. (2) Other spots for a
     country's name, for where its middle is off the picture, or taken (LATVIA's by Riga): the camera every half second, and for
@@ -192,7 +192,37 @@ def country_spots(J, LAYERS, lands, piece, shared, out, px, R, cam, W, H, spec):
     ST_ = [[px(*J['places'][s]) for s in {x for L in J['legs'] for x in (L['a'], L['b'])} if isinstance(s, str) and s in J['places']]]
     STP = np.array(ST_[0], float).reshape(-1, 2)
     safe = sbox(40, 40, SW - 40, SH - 150).difference(sbox(0, 0, 600, 190)); AS = SW * SH
-    alts, seen = {}, {}
+    # and a spot is no use for a time the name is near the picture (within 300 px of it) if, anywhere in that time, the camera holds
+    # still (half a second or more) with the name standing cut off by the edge of the picture, or under the date: journey.html
+    # never shows a name so, and shows a name for the whole of such a time or not at all. UNITED STATES: every spot near the
+    # middle as he stays in Boston stood half out at the left edge as he lands in New York; so each spot is also tried moved a
+    # little (up to an eighth of the picture each way, still inside the country's part on the picture there), and so is the middle
+    # at each of its other moments, and the best one kept
+    C2 = np.array([[c[0], c[1], c[2], c[3] if len(c) > 3 else 0.0] for c in cam], float)
+    CC, SS = C2[:, 2] * np.cos(C2[:, 3]), C2[:, 2] * np.sin(C2[:, 3])
+    # (the caption's text, as journey.html capLayout sets it: 42 px lines of at most 1560 px, centred at the bottom; its width
+    #  from the letters' usual width)
+    CP = np.tile(np.array([[SW, SH, 0.0]]), (len(cam), 1))
+    for c in caps:
+        n_ = max(1, math.ceil(len(c['text']) * 20.5 / 1560)); wm = min(1560, len(c['text']) * 20.5 / n_)
+        CP[max(0, c['f0'] - 30):min(len(cam), c['f1'] + 30)] = [SW / 2 - wm / 2 - 30, SH - 64 - (n_ - 1) * 56 - 52, SW / 2 + wm / 2 + 30]
+    def usable(q, t, full=False):
+        hw, hh = (len(t) * 26.5 + 20) / 2, 18
+        sx = CC * (q[0] - C2[:, 0]) - SS * (q[1] - C2[:, 1]) + SW / 2; sy = SS * (q[0] - C2[:, 0]) + CC * (q[1] - C2[:, 1]) + SH / 2
+        st = np.r_[False, np.abs(np.diff(sx)) + np.abs(np.diff(sy)) < 1.3]
+        vis = (sx + hw > 2) & (sx - hw < SW - 2) & (sy + hh > 2) & (sy - hh < SH - 2)
+        bad = st & vis & ((sx - hw < -2) | (sx + hw > SW + 2) | (sy - hh < -2) | (sy + hh > SH + 2) | ((sx - hw < 420) & (sy - hh < 172))
+                          | ((sx - hw < CP[:, 2]) & (sx + hw > CP[:, 0]) & (sy + hh > CP[:, 1])))
+        near = (sx + hw > -300) & (sx - hw < SW + 300) & (sy + hh > -300) & (sy - hh < SH + 300)
+        def runs(m): d = np.diff(np.r_[0, m.astype(np.int8), 0]); return np.where(d == 1)[0], np.where(d == -1)[0]
+        bs, be = runs(bad); lg = bs[(be - bs) > 30]; ok = np.zeros(len(sx), bool); rr = list(zip(*runs(near)))
+        for a_, b_ in rr:
+            if not ((lg >= a_) & (lg < b_)).any(): ok[a_:b_] = True
+        return (ok, vis, rr) if full else ok
+    # (a country's own middle as well: where it is no use, the other spots are looked for even while it is on the picture: ITALY's
+    #  middle under the caption as the camera stops over the Alps, and no other spot for it)
+    main_ok = {T_: usable(main, T_) for T_, polys, main in jobs if main}
+    alts, seen, mids = {}, {}, {}
     for f in range(0, len(cam), 30):
         cx, cy, z = cam[f][0], cam[f][1], cam[f][2]; r = cam[f][3] if len(cam[f]) > 3 else 0.0; c_, s_ = math.cos(r), math.sin(r)
         M = [z * c_, -z * s_, z * s_, z * c_]; M += [SW / 2 - (M[0] * cx + M[1] * cy), SH / 2 - (M[2] * cx + M[3] * cy)]
@@ -214,15 +244,65 @@ def country_spots(J, LAYERS, lands, piece, shared, out, px, R, cam, W, H, spec):
                 o = polylabel(big, tolerance=1.0); bx_ = sbox(o.x - hw, o.y - hh, o.x + hw, o.y + hh)
                 if big.intersection(bx_).area < 0.85 * bx_.area: continue
                 best = (o.x, o.y)
-                seen.setdefault(T_, []).append(f)
-                if mon: continue                        # (its middle is on the picture: the middle is used)
+                seen.setdefault(T_, []).append(f); mids.setdefault(T_, {})[f] = (o.x, o.y, M)
+                if mon and main_ok[T_][f]: continue     # (its middle is on the picture, and of use: the middle is used)
                 dx, dy = best[0] - SW / 2, best[1] - SH / 2; mx, my = cx + (c_ * dx + s_ * dy) / z, cy + (-s_ * dx + c_ * dy) / z
-                if main and math.hypot(mx - main[0], my - main[1]) * z < hw: continue
+                if main and main_ok[T_][f] and math.hypot(mx - main[0], my - main[1]) * z < hw: continue
                 L_ = alts.setdefault(T_, [])
                 q = next((q for q in L_ if math.hypot(mx - q[0], my - q[1]) * z < hw), None)
-                if q: q[2] += 1
-                else: L_.append([mx, my, 1])
-    alts = {t: [[round(float(q[0]), 1), round(float(q[1]), 1)] for q in sorted(L_, key=lambda q: -q[2])[:6]] for t, L_ in alts.items()}
+                if q: q[2] += 1; q[4].append((mx, my, (cx, cy, z, c_, s_, big)))
+                else: L_.append([mx, my, 1, (cx, cy, z, c_, s_, big), [(mx, my, (cx, cy, z, c_, s_, big))]])
+    # which spots, and in what order (journey.html tries them in this order, shows a country's name at one spot at a time, and
+    # shows it at a spot for the whole of a time the spot is near the picture or not at all): one by one, the spot that adds the
+    # most of the time the country is clearly on the picture with its name there whole and clear of the edges, the date and the
+    # caption (a moment near that moment's middle, within a quarter of the picture's width, in full, one further off at half),
+    # counting only its times near the picture in which no spot already taken is on the picture with it. Not the order of how
+    # often each was the middle: UNITED STATES's most usual spot, the middle as the camera crosses the Midwest, was on the
+    # picture for only half the tour, and kept the name off the spots on it nearly all of it
+    def gains(q, t):
+        hw, hh = (len(t) * 26.5 + 20) / 2, 18
+        ok, vis, rr = usable(q, t, True); w = {}
+        for f, (ox, oy, M) in mids.get(t, {}).items():
+            if not ok[f]: continue
+            sx, sy = M[0] * q[0] + M[1] * q[1] + M[4], M[2] * q[0] + M[3] * q[1] + M[5]
+            if safe.contains(sbox(sx - hw, sy - hh, sx + hw, sy + hh)): w[f] = 1 if math.hypot(sx - ox, sy - oy) < SW / 4 else 0.5
+        return [(a_, b_, vis[a_:b_], {f: x for f, x in w.items() if a_ <= f < b_}) for a_, b_ in rr if ok[a_]]
+    mains = {T_: main for T_, polys, main in jobs if main}
+    out_ = {}
+    for t, L_ in alts.items():
+        hw, hh = (len(t) * 26.5 + 20) / 2, 18; cands = []
+        for q in sorted(L_, key=lambda q: -q[2])[:8]:
+            mine = []
+            def tryq(mx_, my_, fr, ddx, ddy):
+                cx, cy, z, c_, s_, big = fr
+                sx, sy = c_ * z * (mx_ - cx) - s_ * z * (my_ - cy) + SW / 2 + ddx * SW / 16, s_ * z * (mx_ - cx) + c_ * z * (my_ - cy) + SH / 2 + ddy * SH / 16
+                bx_ = sbox(sx - hw, sy - hh, sx + hw, sy + hh)
+                if (ddx or ddy) and big.intersection(bx_).area < 0.85 * bx_.area: return
+                dx, dy = sx - SW / 2, sy - SH / 2; v = [cx + (c_ * dx + s_ * dy) / z, cy + (-s_ * dx + c_ * dy) / z, q[2]]
+                g = gains(v, t); mine.append((sum(sum(d.values()) for *_, d in g), v, g))
+            # (the spot itself, the middles of its other moments, and the best of those moved a little: up to an eighth of the
+            #  picture each way, still inside the country's part on the picture there)
+            for mx_, my_, fr in q[4][::max(1, len(q[4]) // 6)]: tryq(mx_, my_, fr, 0, 0)
+            for tot, v, g in sorted(mine, key=lambda m: -m[0])[:2]:
+                fr = next(fr for mx_, my_, fr in q[4] if abs(mx_ - v[0]) < 1e-6 and abs(my_ - v[1]) < 1e-6)
+                for ddx in (-2, -1, 0, 1, 2):
+                    for ddy in (-2, -1, 0, 1, 2):
+                        if ddx or ddy: tryq(v[0], v[1], fr, ddx, ddy)
+            cands += sorted(mine, key=lambda m: -m[0])[:4]
+        O = np.zeros(len(cam), bool); cov = set(); picked = []
+        if t in mains:
+            for a_, b_, vs, d in gains(mains[t], t): O[a_:b_] |= vs; cov |= set(d)
+        while len(picked) < 6:
+            best = None
+            for k_, (tot, v, g) in enumerate(cands):
+                if k_ in picked or tot <= (best[0] if best else 0): continue
+                n = sum(sum(x for f, x in d.items() if f not in cov) for a_, b_, vs, d in g if not (vs & O[a_:b_]).any())
+                if n > (best[0] if best else 0): best = (n, k_)
+            if not best: break
+            picked.append(best[1])
+            for a_, b_, vs, d in [r_ for r_ in cands[best[1]][2] if not (r_[2] & O[r_[0]:r_[1]]).any()]: O[a_:b_] |= vs; cov |= set(d)
+        out_[t] = [[round(float(cands[k_][1][0]), 1), round(float(cands[k_][1][1]), 1)] for k_ in picked]
+    alts = {t: v for t, v in out_.items() if v}
     print('  more country names:', ', '.join(q['name'] for q in more), '| other spots:', ', '.join(f'{t} {len(v)}' for t, v in alts.items()), file=sys.stderr)
     return more, alts, seen
 
@@ -618,7 +698,7 @@ def build(J):
                   for q in J.get('labels_add', [])]
     # a country's name put at a place of the itinerary's choosing ('label_xy': {name: (lon, lat)}; Nazi Germany in the France
     # clip, where the sharper map's own spot is at the far west of the country)
-    (label_xy, countries_more, country_alts, country_seen, country_area), labels_hide = country_middles(J, LAYERS, px, lonlat, path, out_cam, W, H), list(J.get('labels_hide', []))
+    (label_xy, countries_more, country_alts, country_seen, country_area), labels_hide = country_middles(J, LAYERS, px, lonlat, path, out_cam, W, H, caps), list(J.get('labels_hide', []))
     json.dump({'seen': country_seen, 'alts': country_alts, 'more': countries_more}, open(f'out/{J["name"] if "name" in J else sys.argv[1]}_countries.json', 'w'))   # (for checking)
     for n_, v_ in list(label_xy.items()):
         if v_ is None:
