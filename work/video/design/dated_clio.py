@@ -45,16 +45,17 @@ EVENTS = [
     # the treaties of Tilsit, 7-9 Jul 1807: the Duchy of Warsaw out of Prussia's share of Poland (Cliopatria draws it as the
     # French empire's until 1809), and the Bialystok district to Russia
     ('1807-07-09', 'Kingdom of Prussia', 1806, 'Duchy of Warsaw', 1810),
-    ('1807-07-09', 'Kingdom of Prussia', 1806, 'Russian Empire', 1808),
+    ('1807-07-09', 'Kingdom of Prussia', 1806, 'Russian Empire', 1809),
     # Finland, from Sweden to Russia: the treaty of Fredrikshamn, 17 Sep 1809
     ('1809-09-17', 'Kingdom of Sweden', 1808, 'Russian Empire', 1809),
-    # the treaty of Schonbrunn, 14 Oct 1809: western Galicia to the Duchy of Warsaw (Cliopatria has it in 1811), the Tarnopol
-    # district to Russia
+    # the treaty of Schonbrunn, 14 Oct 1809: western Galicia to the Duchy of Warsaw (Cliopatria has it in 1811). (The Tarnopol
+    # district, given to Russia then and back to Austria in 1815, Cliopatria leaves Austrian: left so, as the clip never shows it
+    # after 1809)
     ('1809-10-14', 'Austria', 1808, 'Duchy of Warsaw', 1812),
-    ('1809-10-14', 'Austria', 1806, 'Russian Empire', 1810),
-    # Bessarabia, from Moldavia and the Ottomans to Russia: the treaty of Bucharest, 28 May 1812
-    ('1812-05-28', 'Principality of Moldavia', 1805, 'Russian Empire', 1812),
-    ('1812-05-28', 'Ottoman Empire', 1805, 'Russian Empire', 1812),
+    # Bessarabia, from Moldavia and the Ottomans to Russia: the treaty of Bucharest, 28 May 1812 (Cliopatria draws all of
+    # Moldavia Russian from 1807 to 1813, the years of the war and its occupation: what Russia keeps is what it holds in 1814)
+    ('1812-05-28', 'Principality of Moldavia', 1805, 'Russian Empire', 1814),
+    ('1812-05-28', 'Ottoman Empire', 1805, 'Russian Empire', 1814),
 ]
 def parts(g): return [q for q in getattr(g, 'geoms', [g]) if q.geom_type == 'Polygon' and not q.is_empty]
 def polys(g): return [[[[round(x, 1), round(y, 1)] for x, y in q.exterior.coords]] + [[[round(x, 1), round(y, 1)] for x, y in i.coords] for i in q.interiors] for q in parts(g)]
@@ -97,10 +98,12 @@ for name in sys.argv[2:]:
     last = {}
     for i, e in enumerate(EVENTS): last[e[1]] = i
     gone_after = {fr for fr in last if fr in (PLC, 'Duchy of Courland', 'Crimean Khanate')}
+    I = Transformer.from_crs(s['proj'], 'EPSG:4326', always_xy=True)
+    lonlat = lambda x, y: I.transform(xc + (x - W / 2) / kk, yc - (y - H / 2) / kk)
     for i, (d, fr, y0, to, y1) in enumerate(EVENTS):
         P = held(fr, y0).intersection(held(to, y1)).buffer(0)
         P = unary_union([q for q in parts(P) if q.area >= 1.0])
-        before = G.get(to, Polygon())
+        snap = dict(G)
         take = P.intersection(G.get(fr, Polygon())) if not P.is_empty else Polygon()
         if not take.is_empty:
             G[fr] = G[fr].difference(take); G[to] = G.get(to, Polygon()).union(take); tidy([fr, to], P.buffer(3))
@@ -109,13 +112,17 @@ for name in sys.argv[2:]:
             for q in parts(rest):
                 best = max(G, key=lambda n: q.buffer(thin).intersection(G[n]).area)
                 if q.buffer(thin).intersection(G[best]).area > 0: G[best] = G[best].union(q)
+                if q.area / k / k > 300: print(f'    leftover {round(q.area / k / k)} km2 at {tuple(round(v, 2) for v in lonlat(q.centroid.x, q.centroid.y))} -> {best}')
             print(f'  {fr}: {len(parts(rest))} leftover bits, {round(rest.area / k / k)} km2, shared out')
-        piece = G.get(to, Polygon()).difference(before).buffer(0)
-        piece = unary_union([q for q in parts(piece) if q.area >= 1.0])
-        if piece.is_empty: print(f'  {d} {fr} -> {to}: nothing on this map'); continue
-        base = max(G0, key=lambda n: piece.intersection(G0[n]).area)
-        out.append({'d': d, 'from': fr, 'to': to, 'base': base, 'p': polys(piece)})
-        print(f'  {d} {fr} -> {to}: {round(piece.area / k / k)} km2 in {len(parts(piece))} pieces (base {base})')
+        # every country's gain this time is a piece of its own (the leftover bits of a country that is no more too, so each
+        # is painted in its new owner's colour on the day, as the border lines have it)
+        for c in G:
+            piece = G[c].difference(snap.get(c, Polygon())).buffer(0)
+            piece = unary_union([q for q in parts(piece) if q.area >= 1.0])
+            if piece.is_empty or piece.area / k / k < 20: continue          # (slivers of the cuts, a few km2: too small to see)
+            base = max(G0, key=lambda n: piece.intersection(G0[n]).area)
+            out.append({'d': d, 'from': fr, 'to': c, 'base': base, 'p': polys(piece)})
+            print(f'  {d} {fr} -> {c}: {round(piece.area / k / k)} km2 in {len(parts(piece))} pieces (base {base})')
         if i + 1 == len(EVENTS) or EVENTS[i + 1][0] != d: bver.append({'d': d, 'b': border_lines(F, k, version())})
     F['events'] = out; F['bver'] = bver
     print(name, len(out), 'changes,', len(bver), 'border versions,', [len(v['b']) for v in bver], 'lines')

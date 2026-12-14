@@ -761,14 +761,22 @@ def build(J):
                     m_ = np.where((pd2 >= L_['d0'] - 1e-6) & (pd2 <= L_['d1'] + 1e-6), dd, np.inf); j = int(np.argmin(m_))
                     if m_[j] ** 0.5 <= 6: ds.append(float(pd2[j]))
             town_visit[n] = sorted({round(float(d), 1) for d in ds})
+    # ('town_at': {town: [date, ...]}: a map town named only for the stretches the camera has it near the picture at those
+    # moments, as his place on the route then: azr's Anipoli for the Maggid's histalkus and Slavita for the Tanya, off the map
+    # in the other wide views of those years, where they would crowd Mezritch and each other)
+    for n, ds_ in J.get('town_at', {}).items():
+        fi_ = [min(max(int(np.searchsorted(np.array(dates, dtype='datetime64[ms]'), np.datetime64(D(d)))), 0), len(dist) - 1) for d in ds_]
+        town_visit[n] = sorted(set(town_visit.get(n, [])) | {round(float(dist[f_]), 2) for f_ in fi_})
     # ('towns_hide': a map town left off in this clip: Chicoutimi, up the Saguenay, at the left edge as fr1940's ship nears America)
     town_from.update({n: -1 for n in J.get('towns_hide', [])})
     # names that come onto the map at a date, drawn as a country's name ('labels_add': (name, lon, lat, date); Vichy France)
     # (a fifth item moves it later: [(date, lon, lat), ...], each a glide from where it was; Nazi-occupied Poland into the
     # General Government when the west is annexed)
     fidx = lambda d: int(np.searchsorted(np.array(dates, dtype='datetime64[ms]'), np.datetime64(D(d))))
+    # (a sixth item ends it, the name going at that date as a map's own name does with 'labels_until': Poland-Lithuania, 1795)
     labels_add = [{'name': q[0], 'x': round(float(px(q[1], q[2])[0]), 1), 'y': round(float(px(q[1], q[2])[1]), 1), 'f0': fidx(q[3]),
-                   'moves': [[fidx(d), round(float(px(lo, la)[0]), 1), round(float(px(lo, la)[1]), 1)] for d, lo, la in (q[4] if len(q) > 4 else [])]}
+                   'moves': [[fidx(d), round(float(px(lo, la)[0]), 1), round(float(px(lo, la)[1]), 1)] for d, lo, la in (q[4] if len(q) > 4 else [])],
+                   **({'f1': fidx(q[5])} if len(q) > 5 and q[5] else {})}
                   for q in J.get('labels_add', [])]
     # a country's name put at a place of the itinerary's choosing ('label_xy': {name: (lon, lat)}; Nazi Germany in the France
     # clip, where the sharper map's own spot is at the far west of the country)
@@ -817,7 +825,7 @@ def build(J):
             if ev and f0_ is None: f0_ = f_
             if not ev and f0_ is not None: heve.append([f0_, f_]); f0_ = None
         if f0_ is not None: heve.append([f0_, len(dates)])
-    return {'canvas': J['canvas'], 'zones': zones, 'rename': rename, 'marks': marks, 'layers': [{k_: v for k_, v in L.items() if k_ in ('canvas', 's', 'x0', 'y0', 'z0')} for L in LAYERS], 'title': J.get('title', ''), 'tint': J.get('tint', {}), 'stop_date': J.get('stop_date'), 'town_from': town_from, 'town_visit': town_visit, 'name_scale': nsc, 'labels_add': labels_add, 'labels_slide': J.get('labels_slide', []), 'labels_hide': labels_hide, 'zfar': J.get('zfar', 2.5), 'labels_tight': J.get('labels_tight', []), 'labels_small': J.get('labels_small', []), 'town_zoom_slack': J.get('town_zoom_slack'), 'label_xy': label_xy, 'countries_more': countries_more, 'country_alts': country_alts, 'country_area': country_area, 'labels_until': labels_until, 'year_until': J.get('year_until'), 'name_zone': nz, 'name_full': J.get('name_full', []), 'sides': J.get('sides', {}), 'month_only': J.get('month_only'), 'borders_base': J.get('borders_base', []),
+    return {'canvas': J['canvas'], 'zones': zones, 'rename': rename, 'marks': marks, 'layers': [{k_: v for k_, v in L.items() if k_ in ('canvas', 's', 'x0', 'y0', 'z0')} for L in LAYERS], 'title': J.get('title', ''), 'tint': J.get('tint', {}), 'stop_date': J.get('stop_date'), 'town_from': town_from, 'town_visit': town_visit, 'name_scale': nsc, 'labels_add': labels_add, 'labels_slide': J.get('labels_slide', []), 'labels_hide': labels_hide, 'zfar': J.get('zfar', 2.5), 'labels_tight': J.get('labels_tight', []), 'labels_small': J.get('labels_small', []), 'town_zoom_slack': J.get('town_zoom_slack'), 'label_xy': label_xy, 'countries_more': countries_more, 'country_alts': country_alts, 'country_area': country_area, 'labels_until': labels_until, 'year_until': J.get('year_until'), 'full_dates': J.get('full_dates'), 'name_zone': nz, 'name_full': J.get('name_full', []), 'sides': J.get('sides', {}), 'month_only': J.get('month_only'), 'borders_base': J.get('borders_base', []),
             'path': [[round(p[0], 1), round(p[1], 1)] for p in path], 'pathd': [round(p[2], 1) for p in path],
             'legs': [{'d0': round(L['d0'], 1), 'd1': round(L['d1'], 1), 'mode': L['mode']} for L in legs],
             'places': list(places.values()), 'captions': caps,

@@ -6,6 +6,7 @@
 # keeps Bessarabia apart: both are Russia's here (the clip shows the land the French held as an occupation, from its own data);
 # its 'Confederation of the Rhine' over East Prussia is Prussia. The Habsburg lands are one name before and after 1804
 # ('Habsburg Monarchy', then 'Austrian Empire'): 'Austria', so the colour and the name stay the same.
+# Saxony, which Cliopatria draws inside Poland-Lithuania while its elector was Poland's king, is a land of its own.
 #   python3 -I clio_sets.py REPO LAND.json FILM.json A1745=1745 ...
 #   (writes those sets into FILM.json's 'sets', as cshapes_sets.py does: 'f' fills on the land, 'b' border lines)
 import json, sys, os
@@ -50,6 +51,14 @@ def polities(feats, year, BB=box(-12, 30, 62, 72)):
             if o in P: inside = inside.difference(P[o])
         P['Russian Empire'] = P['Russian Empire'].union(inside).buffer(0)
         P['First French Empire'] = P['First French Empire'].difference(inside).buffer(0)
+    plc = P.get('Polish-Lithuanian Commonwealth')
+    if plc is not None and plc.geom_type == 'MultiPolygon':
+        # Saxony, its kings' own electorate (in union with Poland under Augustus II and III), drawn by Cliopatria as part of
+        # Poland-Lithuania: a land of its own here, cut off from Poland by Prussian Silesia (every piece west of 15.5 E)
+        sx = [g for g in plc.geoms if g.centroid.x < 15.5]
+        if sx:
+            P['Polish-Lithuanian Commonwealth'] = unary_union([g for g in plc.geoms if g.centroid.x >= 15.5]).buffer(0)
+            P['Electorate of Saxony'] = unary_union(sx + [P[n] for n in ('Electorate of Saxony',) if n in P]).buffer(0)
     if year >= 1807 and 'Confederation of the Rhine' in P:
         ep = P['Confederation of the Rhine'].intersection(box(18.5, 53.0, 23.0, 56.0))      # East Prussia
         P['Confederation of the Rhine'] = P['Confederation of the Rhine'].difference(ep)

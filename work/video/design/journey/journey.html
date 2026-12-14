@@ -23,7 +23,8 @@ function gem(n) { const L = [[90,'צ'],[80,'פ'],[70,'ע'],[60,'ס'],[50,'נ'],[
 const hebFull = m => { const P = Object.fromEntries(fmtP.formatToParts(new Date(m)).map(x => [x.type, x.value])); return gem(+P.day) + ' ' + (HM[P.month] || P.month) + ' ' + gem(+P.year % 1000); };
 // a stretch whose days are not known (the clip's 'month_only': [from, to]) shows only the month and year
 const fmtM = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
-const vague = m => !!(C.month_only && m >= Date.parse(C.month_only[0] + 'Z') && m < Date.parse(C.month_only[1] + 'Z'));
+// (or a list of such stretches: the Alter Rebbe's trip to Mohilev, 1777-78, and his journeys of 1798)
+const vague = m => { const mo = C.month_only; if (!mo) return false; return (Array.isArray(mo[0]) ? mo : [mo]).some(([a, b]) => m >= Date.parse(a + 'Z') && m < Date.parse(b + 'Z')); };
 // (the month-only test goes by the day shown in English, so the two lines leave it on the same frame: pa1947's Hebrew date
 // turned to the arrival day at sunset the evening before, and showed it in full under an English 'June 1947', Dec 14 check)
 const dateHe = (m, mv = m) => { if (!vague(mv)) return hebFull(m); const P = Object.fromEntries(fmtP.formatToParts(new Date(m)).map(x => [x.type, x.value])); return (HM[P.month] || P.month) + ' ' + gem(+P.year % 1000); };
@@ -58,7 +59,10 @@ function zmaskW(q, cvm) { q.save(); q.globalCompositeOperation = 'destination-in
   q.imageSmoothingEnabled = true; q.imageSmoothingQuality = 'high'; q.drawImage(cvm, -0.5, -0.5); q.restore(); }
 function landPath(q, Fx) { q.beginPath(); const add = P => { for (const p of P) for (const r of p) { r.forEach((v, i) => i ? q.lineTo(v[0], v[1]) : q.moveTo(v[0], v[1])); q.closePath(); } };
   for (const fl of Fx.fills) if (ZN.land.includes(fl.n)) add(fl.p);
-  for (const e of Fx.ev || []) if (e.base && ZN.land.includes(e.from) && !ZN.land.includes(e.base)) add(e.p); }   // (a piece the map's fills already give away: Eupen-Malmedy)
+  for (const e of Fx.ev || []) if (e.base && ZN.land.includes(e.from) && !ZN.land.includes(e.base)) add(e.p);   // (a piece the map's fills already give away: Eupen-Malmedy)
+  // (and a piece that has come to it by this frame: the Russian Empire of 1812 on the Alter Rebbe's map, whose fill is the
+  // Russia of 1745, with Lithuania and White Russia, where the French were, coming to it in the partitions)
+  for (const e of Fx.ev || []) if (ZN.land.includes(e.to) && !ZN.land.includes(e.from) && evT(e.fe) > 0) add(e.p); }
 // ---- border changes on their days (dated_borders.py: the map's 'events' and 'bver'). Each starts on the first frame of its
 // day and takes EVF frames: a piece of land goes over to its new holder's colour, the border lines cross-fade (each set of
 // lines drawn on its own and added up, so a line in both stays as it is), and the zones' 'fade_out' states let go
@@ -68,7 +72,7 @@ const evT = fe => fe === Infinity ? 0 : ease((FR - fe) / EVF);
 // (a colony or mandate in the CShapes sets is 'Empire|Unit': coloured as its empire, with a border of its own; Dec 14)
 const tintOf = n => TINT[n] || (C.tint || {})[n] || (n && n.includes('|') ? tintOf(n.split('|')[0]) : undefined);
 function paintPiece(q, e) { const t = evT(e.fe), c0 = tintOf(e.from), c1 = tintOf(e.to); q.save(); path(q, e.p);
-  if (t < 1) { if (c0) { q.fillStyle = soft(c0, 0.45); q.fill('evenodd'); } else { q.globalCompositeOperation = 'destination-out'; q.fill('evenodd'); q.globalCompositeOperation = 'source-over'; } }
+  if (t < 1 && !e.later) { if (c0) { q.fillStyle = soft(c0, 0.45); q.fill('evenodd'); } else { q.globalCompositeOperation = 'destination-out'; q.fill('evenodd'); q.globalCompositeOperation = 'source-over'; } }
   if (t > 0) { q.globalAlpha = t; if (c1) { q.fillStyle = soft(c1, 0.45); q.fill('evenodd'); } else { q.globalCompositeOperation = 'destination-out'; q.fill('evenodd'); } }
   q.restore(); }
 const bAc = document.createElement('canvas'), bBc = document.createElement('canvas'); bAc.width = bBc.width = SW; bAc.height = bBc.height = SH;
@@ -350,7 +354,7 @@ function buildLabels() {
     sp.forEach(([x, y], i) => add({ kind: 'country', text: n, x, y, prio: 1, rank: 1 + i, al: 'center', zmin: 0, zmax: Infinity, f0: m ? m.f0 : undefined, f1: m ? m.f1 : u, alt: true })); }
   // a country's name that comes onto the map at a date (journey.py 'labels_add': Vichy France once the armistice is in force)
   // (one that moves later ('moves': [frame, x, y]) glides there over GLIDE frames; xf, yf: where it is at each frame)
-  for (const q of C.labels_add || []) { const o = { kind: 'country', text: q.name, x: q.x, y: q.y, prio: 1, rank: 0, al: 'center', zmin: 0, zmax: Infinity, f0: q.f0 > 0 ? q.f0 : undefined,
+  for (const q of C.labels_add || []) { const o = { kind: 'country', text: q.name, x: q.x, y: q.y, prio: 1, rank: 0, al: 'center', zmin: 0, zmax: Infinity, f0: q.f0 > 0 ? q.f0 : undefined, f1: q.f1,
       // (journey.py 'labels_slide': one that may slide under the caption as the camera moves, fading as it goes, like a stop's)
       slide: (C.labels_slide || []).includes(q.name) };
     if (q.moves && q.moves.length) { const NF = C.frames.date.length; o.xf = new Float32Array(NF); o.yf = new Float32Array(NF);
@@ -462,7 +466,11 @@ function labelTimeline() {
     const swap = A => (A.f1 !== undefined && L.f0 !== undefined && Math.abs(A.f1 - L.f0) <= 2) || (L.f1 !== undefined && A.f0 !== undefined && Math.abs(L.f1 - A.f0) <= 2);
     // (the gap between two names shrinks with them: name_scale)
     const PT = partsOf(L), mine = k => PT.map(p => [xs[k] + p[0] * KZ[k], ys[k] + p[1] * KZ[k], xs[k] + p[2] * KZ[k], ys[k] + p[3] * KZ[k], p[4]]);
-    const onDot = (M_, k, P_, pic) => { if (soft) return null; for (const [A, r] of DOTS) { if (A === L) continue; const x = CO[k] * A.x - SI[k] * A.y + OX[k], y = SI[k] * A.x + CO[k] * A.y + OY[k];
+    // (only a dot that is drawn then: round his time there and from his first time there on, or with its name, where that
+    // name is already placed (one placed later keeps its own dot and letters clear of this name). Liadi's dot, not on the
+    // map before 1801, kept Lubavitch's name off for the whole of azr's first three minutes)
+    const dotOn = (A, k) => (A.rch && (A.rch[k] || (A.f1st >= 0 && k >= A.f1st))) || (A.af && A.af[k] > 0);
+    const onDot = (M_, k, P_, pic) => { if (soft) return null; for (const [A, r] of DOTS) { if (A === L || !dotOn(A, k)) continue; const x = CO[k] * A.x - SI[k] * A.y + OX[k], y = SI[k] * A.x + CO[k] * A.y + OY[k];
       if (pic && (x < -r || x > SW + r || y < -r || y > SH + r)) continue;
       for (const p of M_) if (!p[4] && p[0] < x + r + P_ && p[2] > x - r - P_ && p[1] < y + r + P_ && p[3] > y - r - P_) return A; } return null; };
     const room = k => { const P_ = PAD * KZ[k], M_ = mine(k); for (const [ax, ay, A, c, rs] of at[k]) { if (swap(A)) continue;
@@ -566,7 +574,10 @@ function capBoxAt(f) { const c = capAt(f); return c ? { box: c.c.box, a: c.a } :
 function capAt(f) { let r = null;
   for (const c of C.captions) { const a = ease((f - c.f0) / 30) * ease((c.f1 - f) / 30); if (a <= 0.01) continue; capLayout(c); r = { lines: c.lines, a, c }; }
   return r; }
-const dateFa = f => YF === undefined ? 1 : ease((f - YF) / 30);
+// (the clip's 'full_dates': [[from, to], ...]: the full date only in those stretches, cross-faded in and out over 30 frames,
+// the year alone between them: the Alter Rebbe's 67 years)
+let FA = null;
+const dateFa = f => FA ? FA[f] : YF === undefined ? 1 : ease((f - YF) / 30);
 // the time the Hebrew date is read from at frame f: a day on, after sunset where the clip asks for it ('heb_sunset', frames.heve)
 let HEVE = null;
 const hebMs = (f, shown) => shown + (HEVE && HEVE[f] && shown === C.frames.date[f] ? 864e5 : 0);
@@ -820,7 +831,8 @@ async function init() {
     const L = LAY.find(q => q.canvas === C.zones.layer) || { s: 1, x0: 0, y0: 0 };   // no layer: on the main map's own grid
     ZN = { W: ZW, H: ZH, R: h[2] / 1000, last: h[3], s0, et, es, N, L, day0: Date.parse(C.zones.day0 + 'T00:00Z'), cv: document.createElement('canvas'), key: -1 };
     ZN.cv.width = ZW; ZN.cv.height = ZH; ZN.cx = ZN.cv.getContext('2d'); ZN.img = ZN.cx.createImageData(ZW, ZH); ZN.st = new Uint8Array(N);
-    if (C.zones.land) { const z = C.zones, HATCH = { 'Germany': 'rgba(66,76,92,0.32)', 'Soviet Union': 'rgba(70,118,60,0.3)', 'Italy': 'rgba(64,112,72,0.3)' };
+    if (C.zones.land) { const z = C.zones, HATCH = { 'Germany': 'rgba(66,76,92,0.32)', 'Soviet Union': 'rgba(70,118,60,0.3)', 'Italy': 'rgba(64,112,72,0.3)',
+        'France': 'rgba(46,72,150,0.24)' };   // (France in 1812: the 1812 clip's hatching, flight1812/flight.html)
       Object.assign(ZN, { w2: true, any: false, has: {}, land: z.land, col: {}, hatch: {}, calm: 0, whole: z.whole, wa: {}, calmMs: z.calm ? Date.parse(z.calm + 'T00:00Z') : 0, fade: Object.fromEntries(Object.entries(z.fade || {}).map(([v, [d0, nd]]) => [v, [Date.parse(d0 + 'T00:00Z'), nd * 864e5]])), fa: {},
         seg: new Float32Array(5 << 14), seg2: new Float32Array(5 << 12), seg2s: new Float32Array(5 << 12), seg2o: new Int32Array(19), nseg: 0, nseg2: 0, r: new Float32Array(N), b: new Float32Array(N), den: new Float32Array(N), tmpA: new Uint8Array(N),
         fo: Object.fromEntries(Object.entries(z.fade_out || {}).map(([v, d]) => [v, evFrame(d)])), fov: {}, SA: new Float32Array(256), LA: new Float32Array(256), gi: new Uint8Array(256).fill(255), groups: [], states: [] });
@@ -846,10 +858,19 @@ async function init() {
   // Alsace-Lorraine French, not the annexations it then shows)
   for (const [nm, Fx] of [[C.canvas, F], ...LAY.map(L => [L.canvas, L.F])]) {   // the border changes' first frames
     const keep = (C.borders_base || []).includes(nm), fe = d => keep ? Infinity : evFrame(d);
-    if (Fx.events) Fx.ev = Fx.events.map(e => ({ ...e, fe: fe(e.d) }));
+    if (Fx.events) { Fx.ev = Fx.events.map(e => ({ ...e, fe: fe(e.d) }));
+      // (a piece that came to its holder by an earlier change on this map is not painted in that holder's colour before it came:
+      // the fills and the earlier change colour it till then. The Prussian partition lands, Prussian from 1793 and 1795, went on
+      // to the Duchy of Warsaw in 1807, and the Alter Rebbe's map had all western Poland in Prussia's colour from 1745)
+      for (const e of Fx.ev) e.later = !!e.base && e.from !== e.base && Fx.ev.some(o => o.d < e.d && o.to === e.from); }
     if (Fx.bver) Fx.bv = Fx.bver.map(v => ({ b: v.b, fe: v.d ? fe(v.d) : -1e9 })); }
   if (C.year_until) { const yu = Date.parse(C.year_until + 'Z'); YF = C.frames.date.findIndex(d => d >= yu); if (YF < 0) YF = C.frames.date.length;
     for (let i = 0; i < Math.min(C.frames.date.length, YF + 40); i++) YH.push(hebYear(hebMs(i, C.frames.date[i]))); }
+  if (C.full_dates) { const NF = C.frames.date.length, fi = d => { const t = Date.parse(d + 'Z'), i = C.frames.date.findIndex(x => x >= t); return i < 0 ? NF : i; };
+    FA = new Float32Array(NF);
+    for (const [a, b] of C.full_dates) { const fa = fi(a), fb = fi(b);
+      for (let f = fa; f < fb; f++) FA[f] = Math.max(FA[f], Math.min(fa === 0 ? 1 : ease((f - fa) / 30), fb >= NF ? 1 : ease((fb - f) / 30))); }
+    YH = []; for (let i = 0; i < NF; i++) YH.push(hebYear(hebMs(i, C.frames.date[i]))); }
   for (let i = 0; i < C.frames.cam.length; i += 6) CAMS.push(C.frames.cam[i]);
   buildLabels(); labelTimeline();
   window.T = C.T; window.draw = draw; window.READY = true;

@@ -1,0 +1,195 @@
+# The Alter Rebbe, 1745-1812: the film's first piece, as one continuous shot on the w1745 map (Cliopatria's 1745, with the
+# partitions of Poland-Lithuania and the other changes of these years on their days: dated_clio.py).
+# Captions: the approved timeline (data/history-lives.json, entries 1-22), word for word; two more of ours on the partitions,
+# which the map shows (the owner, Dec 14: "full permission to put captions that you choose in. I can just fix them later").
+# Dates: the year alone between the events, the full date only around the ones whose day is known; the month alone where only
+# the month is (the trip to Mohilev, 1777-78; the way home from Peterburg, December 1798).
+# Places and days:
+#   veyadata routes azr_arrests (1798-1801) and azr1812 (the flight; Piena moved to the village's place in OSM, 51.0724 N
+#   35.9146 E, 27 km west of veyadata's point); data/history-records.json for the rest: the wedding in Vitebsk (vey-e4362),
+#   Mezritch (cap-azr-mezritch), Horodok for Yud-Tes Kislev 5537, the gathering about three days (e3929), Mohilev on the
+#   Dniester, setting out early in Iyar 5537 (e3934), Minsk, a week there (e4369), Slavita (e4371), Liadi on 14 Av 5561 after
+#   four days on the road from Peterburg (e4373), Piena and Haditch (e4205). Chabadpedia: Lubavitch at nine, about two years.
+#   Back in Liozna in Shevat 5538 after the 1777 trip. The second arrest: left Liozna 24 Tishrei 5561, in Peterburg 28 Tishrei
+#   (the book "Admur HaZaken").
+# Not known, so worked out (and the date then shows only the year, or the month): the days of the trips of 1754, 1764-65,
+# 1767, 1774 and 1777-78, and of the way home in December 1798; the hours of every trip.
+# The roads: the 1812 flight on its roads of the time (flight1812/roads1812.geojson, from route1812_roads.json, the 1820s
+# post roads), its last two legs and all the earlier trips as plain lines between the places (their roads are not known).
+JOURNEY = {
+ 'canvas': 'w1745', 'north_up': True, 'sharp': 1.25, 'simplify': 0.4, 'smooth': 2,
+ 'tint': {'Russian Empire': '#b9d2ac', 'Polish-Lithuanian Commonwealth': '#f1d0c2', 'Duchy of Warsaw': '#f1d0c2', 'Austria': '#efe0b4',
+          'Kingdom of Prussia': '#c9d7ec', 'Duchy of Courland': '#e4e4d2', 'Kingdom of Sweden': '#e6dcef', 'Principality of Moldavia': '#e2d4ea',
+          'Ottoman Empire': '#dccbe8', 'Crimean Khanate': '#e6d8c4',
+          # (the land the French hold in 1812 in the colour and hatching of the 1812 clip, flight1812/flight.html)
+          'occupied:France': '#b6c4ea'},
+ # (out/zones1812.bin: run zones1812.py first)
+ 'zones': {'bin': 'zones1812', 'day0': '1812-06-23', 'land': ['Russian Empire'], 'occ': {1: 'France'}, 'hatch_z': 1.1},
+ 'networks': {'road': [('../ne_roads/roads1812.geojson', 1.0)]}, 'box': (22, 46, 45, 61),
+ 'places': {'Liozna': (30.797, 55.024), 'Lubavitch': (30.956, 54.833), 'Vitebsk': (30.205, 55.19), 'Mezritch': (26.87, 50.65),
+            'Vilna': (25.28, 54.687), 'Horodok': (29.983, 55.462), 'Mohilev-Podolsk': (27.79, 48.45), 'Minsk': (27.561, 53.902),
+            'Peterburg': (30.315, 59.939), 'Liadi': (31.197, 54.597),
+            'Krasne': (31.4, 54.58), 'Smolensk': (32.045, 54.782), 'Dorogobuzh': (33.302, 54.914), 'Vyazma': (34.296, 55.211),
+            'Mozhaisk': (36.0247, 55.5067), 'Vladimir': (40.41, 56.13), 'Riazan': (39.736, 54.629), 'Sapozhok': (40.689, 53.937),
+            'Tambov': (41.452, 52.721), 'Yeletz': (38.503, 52.624), 'Livni': (37.604, 52.426), 'Orel': (36.0785, 52.9651),
+            'Kursk': (36.193, 51.73), 'Piena': (35.9146, 51.0724), 'Haditch': (33.99, 50.37),
+            # (points the plain lines bend through: no places of his, never named)
+            'w-mz1': (29.4, 54.0), 'w-mz2': (28.2, 52.4), 'w-mz3': (27.4, 51.4),
+            'w-vn1': (28.4, 54.6), 'w-mh1': (30.0, 53.2), 'w-mh2': (28.9, 51.2), 'w-mh3': (28.1, 49.6),
+            'w-mn1': (29.6, 54.35), 'w-pb1': (30.45, 56.6), 'w-pb2': (30.1, 58.2), 'w-hd1': (34.9, 50.85)},
+ 'labels': {'Mohilev-Podolsk': 'Mohilev'},
+ 'start': '1745-09-15T00:00',
+ 'full_dates': [('1745-09-15T00:00', '1745-09-16T12:00'), ('1760-07-24T00:00', '1760-07-26T00:00'), ('1772-12-14T12:00', '1772-12-17T00:00'),
+                ('1773-11-23T12:00', '1773-11-25T00:00'), ('1776-11-29T00:00', '1776-12-02T00:00'), ('1777-05-08T00:00', '1778-02-08T00:00'),
+                ('1783-08-11T12:00', '1783-08-13T12:00'), ('1789-09-19T12:00', '1789-09-21T00:00'), ('1796-12-19T12:00', '1796-12-21T00:00'),
+                ('1798-05-18T12:00', '1798-05-20T12:00'), ('1798-10-03T12:00', '1798-12-20T00:00'), ('1800-10-12T12:00', '1800-10-18T12:00'),
+                ('1800-12-13T12:00', '1800-12-15T12:00'), ('1801-03-22T12:00', '1801-03-25T00:00'), ('1801-07-19T12:00', '1801-07-25T12:00'),
+                ('1803-11-19T12:00', '1803-11-21T00:00'), ('1812-06-23T12:00', '1813-01-10T00:00')],
+ 'month_only': [('1777-05-08T00:00', '1778-02-08T00:00'), ('1798-11-30T00:00', '1798-12-20T00:00')],
+ 'legs': [
+  dict(a='Liozna', b='Lubavitch', mode='wagon', dep='1754-05-01T08:00', arr='1754-05-01T20:00', ride=1.6),
+  dict(a='Lubavitch', b='Liozna', mode='wagon', dep='1756-05-01T08:00', arr='1756-05-01T20:00', ride=1.4),
+  dict(a='Liozna', b='Vitebsk', mode='wagon', dep='1760-07-20T08:00', arr='1760-07-21T12:00', ride=1.6),
+  dict(a='Vitebsk', b='Mezritch', mode='wagon', via=['w-mz1', 'w-mz2', 'w-mz3'], dep='1764-05-01T08:00', arr='1764-05-20T12:00'),
+  dict(a='Mezritch', b='Vitebsk', mode='wagon', via=['w-mz3', 'w-mz2', 'w-mz1'], dep='1765-11-15T08:00', arr='1765-12-05T12:00'),
+  dict(a='Vitebsk', b='Liozna', mode='wagon', dep='1767-04-01T08:00', arr='1767-04-02T12:00', ride=1.4),
+  dict(a='Liozna', b='Vilna', mode='wagon', via=['w-vn1'], dep='1774-03-05T08:00', arr='1774-03-20T12:00'),
+  dict(a='Vilna', b='Liozna', mode='wagon', via=['w-vn1'], dep='1774-03-27T08:00', arr='1774-04-10T12:00'),
+  dict(a='Liozna', b='Horodok', mode='wagon', via=['Vitebsk'], dep='1776-11-26T08:00', arr='1776-11-28T16:00'),
+  dict(a='Horodok', b='Liozna', mode='wagon', via=['Vitebsk'], dep='1776-12-03T08:00', arr='1776-12-05T16:00'),
+  dict(a='Liozna', b='Mohilev-Podolsk', mode='wagon', via=['w-mh1', 'w-mh2', 'w-mh3'], dep='1777-05-10T08:00', arr='1777-06-05T12:00'),
+  dict(a='Mohilev-Podolsk', b='Liozna', mode='wagon', via=['w-mh3', 'w-mh2', 'w-mh1'], dep='1777-06-25T08:00', arr='1778-02-01T12:00'),
+  dict(a='Liozna', b='Minsk', mode='wagon', via=['w-mn1'], dep='1783-08-02T08:00', arr='1783-08-09T12:00'),
+  dict(a='Minsk', b='Liozna', mode='wagon', via=['w-mn1'], dep='1783-08-19T08:00', arr='1783-08-26T12:00'),
+  # the arrest: taken from Liozna on 24 Tishrei 5559, in the Petropavlovsk fortress on 8 Cheshvan
+  dict(a='Liozna', b='Peterburg', mode='wagon', via=['Vitebsk', 'w-pb1', 'w-pb2'], dep='1798-10-04T12:00', arr='1798-10-18T12:00'),
+  dict(a='Peterburg', b='Liozna', mode='wagon', via=['w-pb2', 'w-pb1', 'Vitebsk'], dep='1798-12-01T12:00', arr='1798-12-16T12:00'),
+  dict(a='Liozna', b='Peterburg', mode='wagon', via=['Vitebsk', 'w-pb1', 'w-pb2'], dep='1800-10-13T12:00', arr='1800-10-17T12:00'),
+  dict(a='Peterburg', b='Liadi', mode='wagon', via=['w-pb2', 'w-pb1', 'Vitebsk'], dep='1801-07-20T08:00', arr='1801-07-24T12:00'),
+  # 1812: the flight (veyadata azr1812: the days he reached each place; when he left each one, worked out)
+  dict(a='Liadi', b='Krasne', mode='road', dep='1812-08-07T14:00', arr='1812-08-09T12:00', ride=1.4),
+  dict(a='Krasne', b='Smolensk', mode='road', dep='1812-08-14T06:00', arr='1812-08-15T04:00'),
+  dict(a='Smolensk', b='Dorogobuzh', mode='road', dep='1812-08-15T06:00', arr='1812-08-15T22:00'),
+  dict(a='Dorogobuzh', b='Vyazma', mode='road', dep='1812-08-16T02:00', arr='1812-08-16T20:00'),
+  dict(a='Vyazma', b='Mozhaisk', mode='road', dep='1812-08-27T06:00', arr='1812-08-30T12:00'),
+  dict(a='Mozhaisk', b='Vladimir', mode='road', dep='1812-09-02T06:00', arr='1812-09-15T12:00'),
+  dict(a='Vladimir', b='Riazan', mode='road', dep='1812-09-30T06:00', arr='1812-10-07T12:00'),
+  dict(a='Riazan', b='Sapozhok', mode='road', dep='1812-10-14T06:00', arr='1812-10-18T12:00'),
+  dict(a='Sapozhok', b='Tambov', mode='road', dep='1812-10-19T06:00', arr='1812-10-21T12:00'),
+  dict(a='Tambov', b='Yeletz', mode='road', dep='1812-10-22T06:00', arr='1812-10-25T12:00'),
+  dict(a='Yeletz', b='Livni', mode='road', dep='1812-10-26T06:00', arr='1812-10-27T12:00'),
+  dict(a='Livni', b='Orel', mode='road', dep='1812-10-28T06:00', arr='1812-10-30T12:00'),
+  dict(a='Orel', b='Kursk', mode='road', dep='1812-10-30T12:00', arr='1812-11-03T12:00'),
+  dict(a='Kursk', b='Piena', mode='wagon', dep='1812-11-19T08:00', arr='1812-11-20T12:00'),
+  # (his body, to Haditch for burial: the date stays on 24 Teves, stop_date)
+  dict(a='Piena', b='Haditch', mode='wagon', via=['w-hd1'], dep='1812-12-28T08:00', arr='1813-01-02T12:00'),
+ ],
+ 'through': ['Orel'],
+ 'spans': [('1745-09-16T12:00', '1754-04-20T00:00', 4.5), ('1754-04-20T00:00', '1754-05-01T08:00', 1.4), ('1754-05-01T20:00', '1754-06-01T00:00', 2.2),
+           ('1754-06-01T00:00', '1756-05-01T08:00', 1.2), ('1756-05-01T20:00', '1760-07-20T08:00', 1.8),
+           ('1760-07-26T00:00', '1764-04-20T00:00', 1.6), ('1764-04-20T00:00', '1764-05-01T08:00', 0.6), ('1764-05-20T12:00', '1764-08-01T00:00', 1.0),
+           ('1764-08-01T00:00', '1765-11-15T08:00', 1.2), ('1765-12-05T12:00', '1767-04-01T08:00', 1.0), ('1767-04-02T12:00', '1767-09-01T00:00', 2.6),
+           ('1767-09-01T00:00', '1770-03-01T00:00', 1.5), ('1770-03-01T00:00', '1770-12-01T00:00', 4.9), ('1770-12-01T00:00', '1772-02-01T00:00', 1.0),
+           ('1772-02-01T00:00', '1772-07-01T00:00', 3.3), ('1772-07-01T00:00', '1772-08-05T00:00', 1.0), ('1772-08-05T00:00', '1772-10-15T00:00', 5.0),
+           ('1772-10-15T00:00', '1772-12-14T12:00', 1.4), ('1772-12-17T00:00', '1773-11-23T12:00', 1.2), ('1773-11-25T00:00', '1774-03-05T08:00', 0.8),
+           ('1774-03-20T12:00', '1774-03-27T08:00', 1.4), ('1774-04-10T12:00', '1776-11-26T08:00', 1.8), ('1776-11-28T16:00', '1776-12-03T08:00', 1.2),
+           ('1776-12-05T16:00', '1777-05-08T00:00', 1.4), ('1777-05-08T00:00', '1777-05-10T08:00', 1.8),
+           ('1777-06-05T13:00', '1777-06-25T08:00', 4.8),
+           ('1778-02-01T12:00', '1783-08-02T08:00', 2.0), ('1783-08-09T12:00', '1783-08-19T08:00', 2.0),
+           ('1783-08-26T12:00', '1788-01-01T00:00', 1.5), ('1788-01-01T00:00', '1789-01-01T00:00', 7.8), ('1789-01-01T00:00', '1789-09-19T12:00', 0.9),
+           ('1789-09-21T00:00', '1793-01-15T00:00', 1.4), ('1793-01-15T00:00', '1795-11-01T00:00', 6.0), ('1795-11-01T00:00', '1796-12-19T12:00', 1.0),
+           ('1796-12-21T00:00', '1798-05-18T12:00', 1.8), ('1798-05-20T12:00', '1798-10-03T12:00', 1.0), ('1798-10-03T12:00', '1798-10-04T12:00', 0.8),
+           ('1798-10-18T12:00', '1798-11-27T00:00', 2.2), ('1798-11-28T12:00', '1798-12-01T12:00', 0.6),
+           ('1798-12-16T12:00', '1800-10-12T12:00', 1.6), ('1800-10-12T12:00', '1800-10-13T12:00', 0.8), ('1800-10-17T12:00', '1800-12-13T12:00', 1.4),
+           ('1800-12-15T12:00', '1801-03-22T12:00', 1.0), ('1801-03-25T00:00', '1801-07-19T12:00', 11.9), ('1801-07-19T12:00', '1801-07-20T08:00', 0.6),
+           ('1801-07-25T12:00', '1803-11-19T12:00', 1.6), ('1803-11-21T00:00', '1812-06-23T12:00', 2.6), ('1812-06-24T13:00', '1812-08-07T06:00', 7.0),
+           ('1812-08-09T12:00', '1812-08-14T06:00', 1.4), ('1812-08-16T20:00', '1812-08-27T06:00', 1.0), ('1812-09-15T12:00', '1812-09-30T06:00', 1.0),
+           ('1812-10-07T12:00', '1812-10-14T06:00', 0.6), ('1812-11-03T12:00', '1812-11-19T08:00', 1.2), ('1812-11-20T12:00', '1812-12-27T06:00', 2.4)],
+ 'holds': [('1745-09-15T12:00', 9.6), ('1760-07-25T12:00', 4.2), ('1772-08-05T00:00', 1.2), ('1772-12-15T12:00', 3.9), ('1772-12-16T12:00', 6.8),
+           ('1773-11-24T12:00', 5.6), ('1776-11-30T12:00', 5.4), ('1777-06-05T12:00', 6.6), ('1783-08-12T12:00', 3.0), ('1789-09-20T12:00', 7.0),
+           ('1796-12-20T12:00', 3.0), ('1798-05-19T12:00', 11.6), ('1798-10-04T12:00', 1.6), ('1798-10-18T12:00', 1.4),
+           ('1798-11-27T06:00', 15.1), ('1798-11-27T12:00', 4.7), ('1798-11-27T18:00', 15.2), ('1798-11-28T06:00', 9.6),
+           ('1800-10-17T12:00', 1.0), ('1800-12-14T12:00', 7.2), ('1801-03-23T20:00', 11.6), ('1801-07-24T12:00', 3.6),
+           ('1803-11-20T12:00', 5.8), ('1812-06-24T12:00', 1.6), ('1812-08-07T08:00', 2.4), ('1812-12-27T12:00', 6.7)],
+ 'stop_date': '1812-12-27T23:00',
+ 'stay': (0.3, 0.2), 'speed': 300, 'cam_speed': 450, 'passes': 8, 'ramp': 0.6, 'run_floor': 1.4, 'tail': 3.0,
+ 'captions': [
+  dict(text='Shneur Zalman is born in Liozna to Reb Baruch and Rebbetzin Rivkah; in Mezhibuzh, the Baal Shem Tov tells his talmidim that a neshama chadasha has entered the world', **{'from': '1745-09-15T00:00', 'to': '1745-09-16T00:00'}),
+  dict(text='At nine, the Alter Rebbe is sent to Lubavitch to learn under Reb Yissachar Ber', **{'from': '1754-04-20T00:00', 'to': '1754-06-01T00:00'}),
+  dict(text='The Alter Rebbe marries Rebbetzin Sterna, daughter of Reb Yehuda Leib Segal of Vitebsk', **{'from': '1760-07-20T08:00', 'to': '1760-07-26T00:00'}),
+  dict(text='The Alter Rebbe goes to Mezritch to learn from the Maggid, and stays a year and a half', **{'from': '1764-04-20T00:00', 'to': '1764-08-01T00:00'}),
+  dict(text='At 22, the Alter Rebbe is appointed maggid of Liozna', **{'from': '1767-03-20T00:00', 'to': '1767-09-01T00:00'}),
+  dict(text='The Maggid gives the Alter Rebbe the task of writing a new Shulchan Aruch', **{'from': '1770-03-01T00:00', 'to': '1770-12-01T00:00'}),
+  dict(text='The Alter Rebbe founds Chassidus Chabad', **{'from': '1772-02-01T00:00', 'to': '1772-07-01T00:00'}),
+  # (ours: the first partition, which the map shows that day)
+  dict(text='Poland–Lithuania is partitioned: Liozna and the land around it pass to the Russian Empire', **{'from': '1772-08-04T00:00', 'to': '1772-10-15T00:00'}),
+  dict(text='Yud-Tes Kislev: the Maggid is nistalek in Anipoli', **{'from': '1772-12-14T12:00', 'to': '1772-12-15T14:00'}),
+  dict(text='His talmidim set up a vaad to lead the chassidim against the Misnagdim, and choose the Alter Rebbe to head it', **{'from': '1772-12-15T14:00', 'to': '1772-12-17T00:00'}),
+  dict(text='Dovber, the Mitteler Rebbe, is born in Liozna to the Alter Rebbe and Rebbetzin Sterna', **{'from': '1773-11-23T12:00', 'to': '1773-11-25T00:00'}),
+  dict(text='The Alter Rebbe and Reb Menachem Mendel of Vitebsk go to Vilna to make peace with the Vilna Gaon, who refuses to see them', **{'from': '1774-03-01T00:00', 'to': '1774-04-10T12:00'}),
+  dict(text="At a gathering in Horodok, the Maggid's talmidim make the Alter Rebbe nasi of the chassidim in Lithuania", **{'from': '1776-11-26T08:00', 'to': '1776-12-03T08:00'}),
+  dict(text='The Alter Rebbe sets out for Eretz Yisroel with Reb Menachem Mendel of Vitebsk', **{'from': '1777-05-08T00:00', 'to': '1777-06-05T12:00'}),
+  dict(text='At Mohilev, Reb Menachem Mendel tells him not to continue, but to go back and lead the chassidim in Russia', **{'from': '1777-06-05T12:00', 'to': '1777-06-05T13:00'}),
+  dict(text='Reb Menachem Mendel goes on with 300 chassidim and settles in Tzfas', **{'from': '1777-06-05T13:00', 'to': '1777-06-25T08:00'}),
+  dict(text='At the great vikuach in Minsk, the Alter Rebbe defeats the gedolei haMisnagdim', **{'from': '1783-08-02T08:00', 'to': '1783-08-16T00:00'}),
+  dict(text='At the urging of Reb Menachem Mendel of Vitebsk, who led the chassidim in Russia from Teveria, the Alter Rebbe accepts the nesius', **{'from': '1788-01-01T00:00', 'to': '1789-01-01T00:00'}),
+  dict(text="The Tzemach Tzedek is born in Liozna to Rebbetzin Devorah Leah, the Alter Rebbe's daughter, and Reb Shalom Shachna", **{'from': '1789-09-19T12:00', 'to': '1789-09-21T00:00'}),
+  # (ours: the second and third partitions)
+  dict(text='Poland–Lithuania is partitioned a second time, and a third, and is no more', **{'from': '1793-01-15T00:00', 'to': '1795-11-01T00:00'}),
+  dict(text='The Tanya is printed in Slavita', **{'from': '1796-12-19T12:00', 'to': '1796-12-21T00:00'}),
+  dict(text="The Misnagdim inform on the Alter Rebbe to the Czarist authorities, accusing him of treason: they claim the tzedakah he sends to the chassidim in Eretz Yisroel is funding the Ottoman Empire, Russia's enemy", **{'from': '1798-05-18T12:00', 'to': '1798-05-20T12:00'}),
+  dict(text='The Alter Rebbe is arrested in Liozna and taken to Peterburg, where he is held in the Petropavlovsk fortress as a rebel against the crown', **{'from': '1798-10-03T12:00', 'to': '1798-10-19T00:00'}),
+  dict(text='In his cell, the Baal Shem Tov and the Maggid come to the Alter Rebbe. They tell him the arrest came from a kitrug milemaalah against his teaching Chassidus so openly. He asks whether, once freed, he should stop; on the contrary, they tell him, he should spread it even more', **{'from': '1798-11-27T00:00', 'to': '1798-11-27T07:00'}),
+  dict(text='Yud-Tes Kislev: after 53 days in prison, the Alter Rebbe is released', **{'from': '1798-11-27T07:00', 'to': '1798-11-27T13:00'}),
+  dict(text='He asks to be taken to the chassid Reb Mordechai of Liepli, but he is brought by mistake to the apartment below it, of Nota Notkin, one of the Misnagdim behind the informing. Notkin seats him and serves him tea, then rails against Chassidus and against the Alter Rebbe himself', **{'from': '1798-11-27T13:00', 'to': '1798-11-27T19:00'}),
+  dict(text='Chof Kislev: the chassidim go looking for him, hear the shouting, and burst in. Those three hours, the Alter Rebbe tells them, were harder than all his days in prison', **{'from': '1798-11-28T00:00', 'to': '1798-11-28T08:00'}),
+  dict(text='The Alter Rebbe is arrested a second time, on graver charges, and taken to Peterburg', **{'from': '1800-10-12T12:00', 'to': '1800-10-18T00:00'}),
+  dict(text='Freed, he is ordered by the government to live in Peterburg, far from his chassidim, while the Senate decides his case', **{'from': '1800-12-14T00:00', 'to': '1800-12-15T00:00'}),
+  dict(text='On the night of Yud Nissan, Czar Paul is assassinated and his son Alexander takes the throne. That Nissan the new Czar gives the Alter Rebbe a certificate of complete freedom: he may live wherever he wishes', **{'from': '1801-03-23T12:00', 'to': '1801-03-24T12:00'}),
+  dict(text='A chassid tells Prince Lubomirski, a powerful Polish nobleman, how much the chassidim are suffering. The prince meets the Alter Rebbe, and offers him a home in one of his own towns. The Alter Rebbe chooses Liadi', **{'from': '1801-03-25T00:00', 'to': '1801-07-19T12:00'}),
+  dict(text='The prince has houses built in Liadi for the Alter Rebbe and his chassidim, and the Alter Rebbe arrives there with 5,000 chassidim', **{'from': '1801-07-19T12:00', 'to': '1801-07-25T00:00'}),
+  dict(text="The Tzemach Tzedek marries Rebbetzin Chaya Mushka, the Mitteler Rebbe's daughter, in Liadi", **{'from': '1803-11-19T12:00', 'to': '1803-11-21T00:00'}),
+  dict(text='Napoleon invades Russia. The Alter Rebbe backs the Czar: a French victory, he writes, would make Yidden richer but cut their hearts off from Hashem', **{'from': '1812-06-23T12:00', 'to': '1812-07-24T00:00'}),
+  dict(text='As the French close in on Liadi, he flees east with 300 families, having his house burned so nothing of his is left for Napoleon', **{'from': '1812-08-06T00:00', 'to': '1812-08-14T06:00'}),
+  dict(text='Chof-Daled Teves: histalkus of the Alter Rebbe on the road, in the village of Piena. He is buried in Haditch', **{'from': '1812-12-27T00:00', 'to': '1813-01-02T12:00'}),
+ ],
+ 'views': {'birth': (26.0, 46.6, 32.2, 55.4, 0.64), 'home': (29.7, 54.4, 31.9, 55.6, 2.2), 'close': (29.78, 54.6, 30.98, 55.35, 3.0),
+           'mezritch': (26.0, 50.6, 31.0, 54.6, 0.63), 'wide': (17.0, 48.6, 33.0, 56.6, 0.8), 'anipoli': (26.3, 50.5, 31.3, 54.5, 0.8),
+           'vilna': (24.9, 54.0, 31.3, 55.9), 'horodok': (29.6, 54.8, 31.2, 55.8, 2.4), 'mohilev': (26.5, 46.57, 31.5, 55.11, 0.63),
+           'minsk': (27.1, 53.5, 31.3, 55.4), 'parts': (17.0, 48.6, 33.0, 56.6, 0.8), 'slavita': (26.3, 50.4, 31.3, 54.4, 0.8),
+           'peterburg': (28.8, 54.6, 32.2, 60.3), 'inform': (29.6, 54.64, 31.8, 55.84, 2.2), 'pbclose': (29.4, 59.3, 31.3, 60.5, 2.0), 'liadi': (30.0, 54.0, 32.4, 55.4, 2.2),
+           'invade': (23.0, 53.0, 33.5, 56.6), 'f1': (30.6, 54.0, 37.2, 56.2), 'f2': (35.4, 52.2, 41.9, 56.6), 'f3': (33.4, 50.0, 41.9, 53.4),
+           'end': (33.0, 49.8, 37.4, 52.2)},
+ 'camera': [('1745-09-15T00:00', 'birth'), ('1750-01-01T00:00', 'home', 0.5), ('1754-03-01T00:00', 'close'), ('1757-01-01T00:00', 'home'),
+            ('1763-06-01T00:00', 'mezritch'), ('1766-06-01T00:00', 'home'), ('1771-09-01T00:00', 'wide'), ('1772-11-20T00:00', 'anipoli'),
+            ('1773-07-01T00:00', 'home'), ('1774-02-01T00:00', 'vilna'), ('1775-06-01T00:00', 'horodok'), ('1777-03-01T00:00', 'mohilev'),
+            ('1780-06-01T00:00', 'minsk'), ('1785-06-01T00:00', 'home'), ('1792-06-01T00:00', 'parts'), ('1796-06-01T00:00', 'slavita'),
+            ('1797-10-01T00:00', 'home'), ('1798-03-01T00:00', 'inform'), ('1798-08-01T00:00', 'peterburg'), ('1798-11-05T00:00', 'pbclose'), ('1798-11-29T12:00', 'peterburg'),
+            ('1799-06-01T00:00', 'home'), ('1800-09-01T00:00', 'peterburg'), ('1801-01-15T00:00', 'pbclose'), ('1801-06-01T00:00', 'peterburg'),
+            ('1802-06-01T00:00', 'liadi'), ('1808-01-01T00:00', 'invade'), ('1812-08-01T00:00', 'f1'), ('1812-09-08T00:00', 'f2'),
+            ('1812-10-22T00:00', 'f3'), ('1812-11-25T00:00', 'end')],
+ # ('close' sits west of Liozna, so RUSSIAN EMPIRE is wholly off the picture there, not cut off at its edge; 'mohilev' low
+ # enough that Mohilev's name is clear of the two-line caption there; 'inform' takes Minsk off the bottom of the picture
+ # under the three-line caption)
+ 'cam_sigma2': 0.3, 'ydrop': 0, 'zmax': 3.0, 'fit': (0.8, 0.78),
+ # (the country names where this clip puts them, not each country's middle: the Russian Empire's is far to the east of
+ # anything here; Poland-Lithuania's moves into what is left of it in 1793 and goes with it in 1795)
+ 'country_middle': False,
+ # (Liozna above right, Lubavitch right, Vitebsk left, Horodok above left: the one way all four fit at every zoom of the clip,
+ # down to 0.6, clear of each other's dots and of the lines out of each; Vitebsk's left is clear of the Vilna line, which
+ # leaves Liozna to the south-west for it)
+ 'sides': {'Liozna': 2, 'Lubavitch': 0, 'Vitebsk': 1, 'Horodok': 3, 'Mezhibuzh': 3},
+ # (Mezhibuzh above left: clear of the birth caption)
+ # (RUSSIAN EMPIRE first between Smolensk and Moscow: whole on the picture from the birth view out to the wide views of the
+ # partitions, clear of the names around Liozna and of Moskva; moved north toward Rzhev while the camera is close on
+ # Peterburg in 1801, so it is clear of the road to Moscow and its towns in 1812)
+ 'labels_hide': ['RUSSIAN EMPIRE'],
+ 'town_at': {'Anipoli': ['1772-12-15T12:00'], 'Slavita': ['1796-12-20T12:00']},
+ 'labels_add': [('RUSSIAN EMPIRE', 34.335, 55.579, '1745-09-15T00:00', [('1801-02-15T00:00', 34.0, 56.3)]),
+                ('POLAND–LITHUANIA', 24.6, 52.6, '1745-09-15T00:00', [('1793-01-23T00:00', 23.4, 52.6)], '1795-10-24T00:00'),
+                ('DUCHY OF WARSAW', 20.3, 52.4, '1807-07-09T00:00', [('1809-10-14T00:00', 20.6, 51.9)])],
+ 'labels_until': {'COURLAND': '1795-04-15T00:00'},
+ 'key': ['Liozna', 'Liadi', 'Peterburg', 'Piena', 'Haditch'],
+ 'importance': ['Liozna', 'Liadi', 'Peterburg', 'Piena', 'Haditch', 'Vitebsk', 'Mezritch', 'Lubavitch', 'Vilna', 'Horodok', 'Mohilev-Podolsk', 'Minsk'],
+ 'small': ['Krasne', 'Dorogobuzh', 'Sapozhok', 'Livni', 'Yeletz', 'Mozhaisk', 'Vyazma', 'Riazan', 'Tambov', 'Vladimir', 'Orel', 'Smolensk', 'Kursk'],
+}
