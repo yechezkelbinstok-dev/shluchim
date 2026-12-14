@@ -44,5 +44,8 @@ JOURNEY = {
  'camera': [('1915-07-10T00:00', 'war'), ('1915-10-12T00:00', 'front'), ('1915-10-24T12:00', 'north'), ('1915-10-26T00:00', 'orel'), ('1915-11-02T14:00', 'south', 0),
             ('1915-11-03T06:00', 'rostov')],
  'cam_sigma2': 0.3, 'ydrop': 0, 'zmax': 3, 'fit': (0.8, 0.78),
+ # (the country names stay where the map puts them, on the part of each country the clip shows: the owner, Dec 14, on GERMAN
+ # EMPIRE taken off by the middle-of-the-country rule, its middle being off this map: "it's important there")
+ 'country_middle': False,
  'key': ['Lubavitch', 'Orel', 'Rostov'], 'importance': ['Lubavitch', 'Rostov', 'Orel'], 'small': ['Orel'],   # Orel: a stop, but no major town, so named like any other town
 }
