@@ -53,11 +53,14 @@ JOURNEY = {
  # to Trieste ran through its name; Berlin above: on the right the line from Riga ran along it, on the left or below it meets
  # GERMANY as the camera comes back over Europe and is left off all the way home, upper left the line from Hannover runs
  # through it, and lower right it is cut off at the edge as the camera comes in, so is left off too; above, it slides in at
- # the right edge over half a second at 228 s). Indices into journey.html's SIDE: 0 right, 1 left, 2 upper right, 3 upper
+ # the right edge over half a second at 228 s), and Alexandria (upper right, clear of the caption's text as the ship leaves it,
+ # and of the sea lane in and the line on to Kantara). Indices into journey.html's SIDE: 0 right, 1 left, 2 upper right, 3 upper
  # left, 4 lower right, 5 lower left, 6 above, 7 below
  'sides': {'Tel Aviv': 3, 'Yaffo': 1, 'Mikveh Yisroel': 5, 'Bnei Brak': 4, 'Petach Tikva': 2, 'Springfield': 4, 'Baltimore': 4, NY: 3, 'Migdal Eder': 0,
-          'Berlin': 6, 'Venice': 1},
- 'through': IL['through'] + ['Bremerhaven', 'Hannover', 'Marienbad'],
+          'Berlin': 6, 'Venice': 1, 'Alexandria': 2},
+ # (Alexandria a stop of its own, not passed through: he met people there, overnight on the way in (the owner, Dec 14), and a
+ # few hours on the way back before the ship)
+ 'through': [x for x in IL['through'] if x != 'Alexandria'] + ['Bremerhaven', 'Hannover', 'Marienbad'],
  # (and Be’er Yaakov, a station he passes, unnamed here: at the one zoom the camera keeps over Eretz Yisroel the line from
  # Rechovos to Mikveh Yisroel runs through its name on every side it could take)
  'unlabelled': IL['unlabelled'] + ['Be’er Yaakov'],
@@ -79,7 +82,8 @@ JOURNEY = {
   dict(a='Berlin', b='Riga', mode='rail', back_of=[0], dep='1930-09-07T09:00', arr='1930-09-08T08:00'),
  ],
  # (the New York caption comes on arrival, so the stop there is a second longer than in us1930, to read it)
- 'holds': IL['holds'] + [(t, 3.6 if t == '1929-09-17T13:00' else h) for t, h in US['holds'][1:]] + [('1930-09-08T08:00', 2.0)],
+ 'holds': IL['holds'] + [('1929-08-06T14:00', 1.4), ('1929-08-23T10:00', 0.7)]
+          + [(t, 3.6 if t == '1929-09-17T13:00' else h) for t, h in US['holds'][1:]] + [('1930-09-08T08:00', 2.0)],
  'stay': IL['stay'], 'speed': IL['speed'], 'cam_speed': IL['cam_speed'], 'passes': IL['passes'], 'z_guess': 7.67, 'ramp': IL['ramp'], 'run_floor': IL['run_floor'], 'tail': 3.0,
  'captions': IL['captions'][:-1] + [dict(IL['captions'][-1], to='1929-09-17T13:00')]
              + [dict(US['captions'][0], **{'from': '1929-09-17T13:00'})] + US['captions'][1:-1] + [dict(US['captions'][-1], to='1930-10-01T00:00')],
@@ -94,7 +98,7 @@ JOURNEY = {
            'riga': (14.95, 51.6, 29.15, 57.4),
            # (a little further south than in us1930, which dropped every view; so St. Louis stays clear of the caption)
            'midwest': (-91.0, 37.7, -81.6, 43.4),
-           'sinai': (33.1, 30.9, 33.9, 31.3, 38.5), 'sinai2': (33.1, 30.9, 33.9, 31.3, 38.5), 'exit': (34.2, 31.2, 35.0, 31.75, 38.5),
+           'sinai': (33.1, 30.9, 33.9, 31.3, 38.5), 'sinai2': (32.6, 30.9, 33.4, 31.3, 38.5), 'exit': (34.2, 31.2, 35.0, 31.75, 38.5),
            # (Tel Aviv right of the middle of the picture, so Yerushalayim, Kever Rochel and Migdal Eder, at the bottom, are clear of
            # the caption; the view over Chevron a little higher, so Petach Tikva's name is not cut off at the top)
            'telaviv': (34.43, 31.927, 34.68, 32.077, 38.5), 'south': (34.0, 31.3, 35.4, 31.95, 38.5), 'chevron': (34.621, 31.508, 35.221, 31.948),
@@ -109,9 +113,13 @@ JOURNEY = {
            # through it (the owner, Dec 14), with the line along Lake Erie under the date's corner lower than the date, Detroit whole at
            # the left edge, and Washington still clear of the caption)
            'all': (-89.8, 38.5, -73.8, 43.1, 3.94), 'northeast': (-79.4, 38.25, -72.2, 43.05)},
- 'camera': [e for e in IL['camera'] if e[0] < '1929-08-07'] + [('1929-08-07T20:00', 'sinai'), ('1929-08-08T08:00', 'jlm')]
+ # (the zooms in over the sea to Egypt, over the Sinai to Eretz Yisroel's one zoom, and out again over the Sinai on the way
+ # back at twice the usual camera speed, so Egypt and the Sinai go by quickly: the owner, Dec 14)
+ 'camera': [(e[0], e[1], 0.5, 2.0) if e[1] == 'egypt' else e for e in IL['camera'] if e[0] < '1929-08-07'] + [('1929-08-07T20:00', 'sinai', 0.5, 2.0), ('1929-08-08T08:00', 'jlm')]
            + [e for e in IL['camera'] if '1929-08-08T08:00' < e[0] < '1929-08-22T08:00']
-           + [('1929-08-22T08:00', 'exit'), ('1929-08-22T14:00', 'sinai2'), ('1929-08-22T21:00', 'egypt')]
+           # (on the way back, at Eretz Yisroel's zoom only until the names round Tel Aviv are off the picture, past El Arish, then
+           # out quickly: zooming out with them still on it crowded them together, and they were left off for the whole stay)
+           + [('1929-08-22T08:00', 'exit'), ('1929-08-22T14:00', 'sinai2'), ('1929-08-22T17:00', 'egypt', 0.3, 2.0)]
            + [e for e in IL['camera'] if e[0] > '1929-08-22T21:00']
            + [('1929-09-11T13:00', 'atlantic', 0.1), ('1929-09-15T06:00', 'midatl'), ('1929-09-17T13:00', 'harbor', 0.95), ('1929-09-17T14:00', 'east', 0.0)]
            # (not us1930's last view, the harbour, as he sails home: there Washington's name stood cut off at the left edge)

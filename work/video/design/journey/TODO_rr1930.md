@@ -45,3 +45,18 @@ Left as they are (say so when sending):
 - Berlin slides in at the right edge over half a second at 228.3 s, letters cut while it comes in.
 - Not named: Be'er Yaakov; Bremerhaven, Hannover and Marienbad on the way home (too far out); POLAND at the start and end
   (its middle is under the caption); LATVIA on the way home (it would meet Riga's name as the camera comes in).
+
+## Owner, Dec 14 (on the render sent Dec 14): fixed in build 26 (233.6 s), not rendered yet
+
+- Egypt and the Sinai too long and too close ("horrendous", "a quick thing from place to place"): the zooms over the sea to
+  Egypt, over the Sinai to Eretz Yisroel's zoom, and out again on the way back now run at twice the usual camera speed (a
+  fourth number on a camera entry, journey.py; the legs under way are held to that move's limit, not slowed back down). In:
+  Alexandria to the border 8.7 s with the stop (was 14.8 s with no stop); the close desert coast about 3 s (was about 10 s).
+  Back: the border to Alexandria 7.4 s with the stop (was 10.7 s); out from Eretz Yisroel's zoom only once the names round Tel
+  Aviv are off the picture past El Arish ('sinai2' further west), or they crowd together and are left off for the whole stay.
+- Alexandria a stop of its own (he met people there): named, 1.8 s on the way in (overnight), 1 s on the way back.
+- The ship dashes' gaps: 0.6 to 1.2 dashes at every zoom (were up to twice a dash pulled out); the dash between grows in in
+  full colour from a point (journey.html dashLeg).
+- A name whose stretch starts or ends off the picture no longer fades there (with the faster camera Alexandria faded at the
+  left edge).
+- The caption "He goes on to Detroit and St. Louis": the owner's call (Claude's view: drop it; the map names the cities).

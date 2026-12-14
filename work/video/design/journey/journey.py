@@ -351,11 +351,19 @@ def build(J):
                 hx, hy = (SW / 2 * cr + SH / 2 * sr) / z, (SW / 2 * sr + SH / 2 * cr) / z
                 return np.array([min(max(cx, hx), W - hx), min(max(cy, hy), H - hy), math.log(z)])
             VS = [(D(e[0]), view(J['views'][e[1]])) for e in J['camera']]; LEAD = [e[2] if len(e) > 2 else 0.5 for e in J['camera']]
+            # (a fourth number lets one move go faster than cam_speed, by that much: a zoom over open sea or desert, where nothing
+            #  but the land itself slides by; the legs under way are then held to that move's own limit (camera.lim). rr1930:
+            #  into Eretz Yisroel over Egypt and the Sinai, which at the plain limit took 15 s each way (the owner, Dec 14:
+            #  "horrendous", "a quick thing from place to place"))
+            SPF = [e[3] if len(e) > 3 else 1.0 for e in J['camera']]; camera.lim = np.full(NF, float(J.get('cam_speed') or 0))
             if J.get('cam_speed'):                       # each move between views takes as long as it needs to stay under cam_speed
-                ts = np.arange(NF) / FPS; tgt = np.tile(VS[0][1], (NF, 1)).astype(float)
+                ts = np.arange(NF) / FPS; tgt = np.tile(VS[0][1], (NF, 1)).astype(float); pad = int(0.6 * FPS)
                 for k in range(1, len(VS)):
                     a, b = VS[k - 1][1], VS[k][1]; tk = ts[min(NF - 1, int(np.searchsorted(sec, (VS[k][0] - D(J['start'])).total_seconds())))]
-                    Dk = trans_dur(a, b); u = np.clip((ts - tk) / Dk + LEAD[k], 0, 1); tgt += np.outer(u * u * (3 - 2 * u), b - a)
+                    Dk = trans_dur(a, b) / SPF[k]; u = np.clip((ts - tk) / Dk + LEAD[k], 0, 1); tgt += np.outer(u * u * (3 - 2 * u), b - a)
+                    if SPF[k] != 1.0:
+                        on_ = np.flatnonzero((u > 0) & (u < 1))
+                        if len(on_): i0, i1 = max(0, on_[0] - pad), min(NF, on_[-1] + pad + 1); camera.lim[i0:i1] = np.maximum(camera.lim[i0:i1], J['cam_speed'] * SPF[k])
                     if os.environ.get('CAMDBG'): print(f'    view {J["camera"][k][1]:8s} at {tk:6.2f} s, move {Dk:4.1f} s, zoom {math.exp(a[2]):6.2f} -> {math.exp(b[2]):6.2f}', file=sys.stderr)
             else:
                 for f, dt in enumerate(dates): tgt[f] = next((c for d, c in reversed(VS) if dt >= d), VS[0][1])
@@ -412,9 +420,10 @@ def build(J):
                 nxt = np.r_[[li[-1]] * 0, li].astype(int)
                 for f in range(NF):                     # while he stays, the camera is on its way to the next trip
                     if not mv[f] and f + 1 < NF: li[f] = min(len(legs) - 1, li[f] + (1 if dA[f] >= legs[li[f]]['d1'] - 1e-6 else 0))
+                lim = getattr(camera, 'lim', None); lim = lim if lim is not None and len(lim) == NF else np.full(NF, float(J['cam_speed']))
                 for i in range(len(legs)):
-                    pk = fl[li == i].max() if (li == i).any() else 0
-                    if pk > J['cam_speed'] * 1.03: KS[i] = min(4.0, KS[i] * (pk / J['cam_speed']) ** 0.6)
+                    pk = (fl / lim)[li == i].max() if (li == i).any() else 0
+                    if pk > 1.03: KS[i] = min(4.0, KS[i] * pk ** 0.6)
             print(f'  pass {it}: {NF / FPS:.1f} s, map up to {flow(out_cam).max():.0f} px/s', file=sys.stderr)
     else:
         kf, NF, sec, dates, dist = clock_old(); out_cam = camera(NF, sec, dates, np.array(dist))

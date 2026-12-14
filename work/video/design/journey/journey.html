@@ -427,8 +427,11 @@ function labelTimeline() {
       for (const p of M_) if (!p[4] && p[0] < x + r + P_ && p[2] > x - r - P_ && p[1] < y + r + P_ && p[3] > y - r - P_) return A; } return null; };
     const room = k => { const P_ = PAD * KZ[k], M_ = mine(k); for (const [ax, ay, A, c, rs] of at[k]) { if (swap(A)) continue;
       for (const p of M_) for (const q of rs) if (meetP(p, q, P_)) return false; } return !onDot(M_, k, P_ / 2, false); };
-    const take = (f, e, fin, fout) => { for (let k = f; k < e; k++) { v[k] = 1; if (on[k]) at[k].push([xs[k], ys[k], L, [B0[k], B1[k], B2[k], B3[k]], mine(k)]);
-      a[k] = Math.min(f === 0 || f === L.f0 ? 1 : ease((k - f + 1) / fin), e === NF || e === L.f1 + 60 ? 1 : ease((e - k) / fout)); } };
+    // (a stretch that starts or ends with the name off the picture needs no fade there: it slides in or out whole with the map.
+    // A fade there could still be on the picture where the camera moves fast (rr1930's quick zoom over Egypt: Alexandria went
+    // 300 px off in under the fade's 24 frames, and faded at the left edge))
+    const take = (f, e, fin, fout) => { const offS = f > 0 && !on[f - 1], offE = e < NF && !on[e]; for (let k = f; k < e; k++) { v[k] = 1; if (on[k]) at[k].push([xs[k], ys[k], L, [B0[k], B1[k], B2[k], B3[k]], mine(k)]);
+      a[k] = Math.min(f === 0 || f === L.f0 || offS ? 1 : ease((k - f + 1) / fin), e === NF || e === L.f1 + 60 || offE ? 1 : ease((e - k) / fout)); } };
     for (let f = 0; f < NF;) { if (!near[f]) { f++; continue; } let e = f; while (e < NF && near[e]) e++;
       let ok = true;
       // (a country's name whose middle is already off the picture is going out at the edge: it is not lost for the whole stretch
@@ -641,10 +644,12 @@ function labelsAt(f) { const M = camMW(f), s = C.frames.cam[f][2], ws = (x, y) =
 // a sea (or air) leg's dashes are fixed to the map: each is centred on a point a set distance along the route (a power of two
 // of map pixels, the one that puts them P_ to 2 P_ px apart on the picture at this zoom), so they move with the map as the
 // camera moves or zooms instead of crawling along the line (the owner, Dec 14: the dotted lines "speed back and forth"). As the
-// camera closes in, a new dash grows in midway between each two (while the gap opens from 1.6 to 2 P_); pulling back, those
-// shrink away again. d0..e: the leg drawn so far (path distance), s: the zoom, len: a dash's length on the picture
+// camera closes in, a new dash grows in midway between each two, in full colour, from a point to a whole dash (while the
+// spacing opens from 1.375 to 2 P_), so the gaps stay between about 0.6 and 1.2 dashes at every zoom (the owner, Dec 14:
+// the dashes "so wide apart" pulled out, where the gaps had opened to twice a dash before the new one came); pulling back,
+// those shrink away again. d0..e: the leg drawn so far (path distance), s: the zoom, len: a dash's length on the picture
 function dashLeg(d0, e, s, P_, len) { if (e - d0 < 1e-6) return;
-  const D = C.pathd, Pp = C.path, Lm = 2 ** Math.ceil(Math.log2(P_ / s)), gr = ease((Lm * s - 1.6 * P_) / (0.4 * P_)), h = len / 2 / s;
+  const D = C.pathd, Pp = C.path, Lm = 2 ** Math.ceil(Math.log2(P_ / s)), gr = ease((Lm * s - 1.375 * P_) / (0.625 * P_)), h = len / 2 / s;
   const first = d => { let lo = 0, hi = D.length - 1; while (lo < hi) { const m = (lo + hi) >> 1; if (D[m] <= d) lo = m + 1; else hi = m; } return lo; };
   // the stretches of the leg near the picture (by its segments' boxes on screen): only the dashes there are drawn
   const iv = []; let prev = W2S(...pointAt(d0)), pd = d0;
@@ -658,7 +663,7 @@ function dashLeg(d0, e, s, P_, len) { if (e - d0 < 1e-6) return;
     const p1 = W2S(...pointAt(b)); q.lineTo(p1[0], p1[1]); };
   for (const [a, b] of iv) for (let k = Math.ceil((a - h - d0) / Lm); d0 + k * Lm <= b + h; k++) { const c = d0 + k * Lm;
     if (k % 2) { if (gr > 0.01) add(part, c - h * gr, c + h * gr); } else add(full, c - h, c + h); }
-  g.stroke(full); if (gr > 0.01) { g.save(); g.globalAlpha = gr; g.stroke(part); g.restore(); } }
+  g.stroke(full); if (gr > 0.01) g.stroke(part); }
 function draw(t) {
   const f = clamp(Math.round(t * FPS), 0, C.frames.date.length - 1), date = C.frames.date[f], dist = C.frames.dist[f], [cx, cy, s, rot = 0] = C.frames.cam[f];
   FR = f; const co = Math.cos(rot) * s, si = Math.sin(rot) * s; MW = [co, si, -si, co, SW / 2 - (co * cx - si * cy), SH / 2 - (si * cx + co * cy)]; S = s;
@@ -682,7 +687,7 @@ function draw(t) {
   g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
   for (const L of C.legs) { if (L.d0 >= dist) break; const e = Math.min(dist, L.d1);
     g.shadowColor = 'rgba(40,18,10,0.3)'; g.shadowBlur = 5; g.shadowOffsetY = 1.5; g.strokeStyle = ROUTE;
-    if (L.mode === 'sea' || L.mode === 'air') { g.lineWidth = L.mode === 'sea' ? 4 : 4.5; dashLeg(L.d0, e, s, L.mode === 'sea' ? 12.5 : 6, L.mode === 'sea' ? 13 : 0.01); g.shadowColor = 'transparent'; continue; }
+    if (L.mode === 'sea' || L.mode === 'air') { g.lineWidth = L.mode === 'sea' ? 4 : 4.5; dashLeg(L.d0, e, s, L.mode === 'sea' ? 8 : 6, L.mode === 'sea' ? 10 : 0.01); g.shadowColor = 'transparent'; continue; }
     const pts = []; for (let i = 0; i < P.length; i++) if (D[i] >= L.d0 && D[i] <= e) pts.push(W2S(P[i][0], P[i][1]));
     if (dist < L.d1) pts.push(W2S(hx, hy)); if (pts.length < 2) continue;
     g.shadowColor = 'transparent'; g.strokeStyle = 'rgba(250,247,240,0.6)'; g.lineWidth = 10; line(g, pts); g.stroke();
