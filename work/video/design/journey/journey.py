@@ -73,7 +73,7 @@ def build(J):
             d = (path[-1][2] + math.hypot(x - path[-1][0], y - path[-1][1])) if path else 0.0
             path.append([x, y, d])
         legs.append({'d0': d0, 'd1': path[-1][2], 'mode': L['mode'], 'dep': L['dep'], 'arr': L['arr'], 'a': L['a'], 'b': L['b'],
-                     'paced': L.get('paced', False), 'ride': L.get('ride'),   # (it was dropped here, so a 'paced' leg still stopped the clock: Dec 13)
+                     'paced': L.get('paced', False), 'ride': L.get('ride'), 'ease': L.get('ease', False),   # (it was dropped here, so a 'paced' leg still stopped the clock: Dec 13)
                      'box': [min(p[0] for p in xy), min(p[1] for p in xy), max(p[0] for p in xy), max(p[1] for p in xy)],
                      'km': sum(hav(p, q) for p, q in zip(pts, pts[1:]))})
     # ---- the clock
@@ -198,7 +198,7 @@ def build(J):
             # a leg given its own time on screen ('ride': seconds): long enough to watch him go, and the clock only slows for it,
             # never stops (fr1940: at the span's pace the ride to Vichy was gone in a fifth of a second: the owner, Dec 13)
             if L0.get('ride'): T = float(L0['ride'])
-            r = min(R0, T / 2) if not L0.get('ride') else min(0.15, T / 4)   # (a 'ride' at an even pace, so the clock under it is even)
+            r = min(R0, T / 2) if not L0.get('ride') or L0.get('ease') else min(0.15, T / 4)   # (a 'ride' at an even pace, so the clock under it is even; with 'ease', easing in and out like any other trip)
             tau = np.linspace(0, T, max(2, int(T * FPS * 4))); vel = np.minimum(1, np.minimum(tau / r, (T - tau) / r)); vel = vel * vel * (3 - 2 * vel)
             pos = np.r_[0, np.cumsum((vel[1:] + vel[:-1]) / 2 * np.diff(tau))]; pos = pos / pos[-1] * Ls      # screen arc-length done by tau
             t0 = t; motion.append((t0, T, tau, pos, sig, ds))
@@ -262,7 +262,7 @@ def build(J):
             w = c[i - 1, :2] + G / z[i - 1]; F[i] = np.hypot(*((w - c[i, :2]) * z[i] - G).T).max() / (us[i] - us[i - 1])
         s_ = np.linspace(0, 1, 401); uu = s_ * s_ * (3 - 2 * s_); sp = 6 * s_ * (1 - s_)
         return max(J.get('cam_min', 2.2), float((np.interp(uu, us, F) * sp).max()) / J['cam_speed'])
-    def camera(NF, sec, dates):
+    def camera(NF, sec, dates, dist=None):
         tgt = np.zeros((NF, 3))
         for f, dt in enumerate(dates):
             i = next((j for j, L in enumerate(legs) if dt <= D(L['arr'])), len(legs) - 1)
@@ -294,6 +294,24 @@ def build(J):
                 for f, dt in enumerate(dates): tgt[f] = next((c for d, c in reversed(VS) if dt >= d), VS[0][1])
         sig = (J.get('cam_sigma2', 0.3) if J.get('cam_speed') else J.get('cam_sigma', 0.7)) * FPS; kk = np.arange(-int(3 * sig), int(3 * sig) + 1); w = np.exp(-kk**2 / (2 * sig * sig)); w /= w.sum()
         cam = np.stack([np.convolve(np.pad(tgt[:, c], (len(kk) // 2, len(kk) // 2), mode='edge'), w, mode='valid') for c in range(3)], 1)
+        # where he is (the moving dot) always well inside the picture: clear of the edges, the date at the top and the caption at
+        # the bottom. Where the views alone would leave him near an edge or out of it (the ship running ahead of the camera into
+        # New York harbor; out of the picture on the way to New York in pl1939: the owner, Dec 14), the camera is moved over,
+        # smoothly, by as much as it takes ('safe': the box he must stay in, as fractions of the picture)
+        if dist is not None and len(path):
+            PXY = np.array([[p[0], p[1]] for p in path], float); hxy = np.stack([np.interp(dist, pd_, PXY[:, 0]), np.interp(dist, pd_, PXY[:, 1])], 1)
+            sx0, sy0, sx1, sy1 = J.get('safe', (0.16, 0.19, 0.84, 0.79)); bx0, bx1, by0, by1 = (sx0 - 0.5) * SW, (sx1 - 0.5) * SW, (sy0 - 0.5) * SH, (sy1 - 0.5) * SH
+            ks = int(0.6 * FPS); kw = np.exp(-np.arange(-3 * ks, 3 * ks + 1)**2 / (2 * ks * ks)); kw /= kw.sum()
+            for _ in range(12):
+                cx, cy, lz = cam[:, 0], cam[:, 1], cam[:, 2]; r = np.zeros(NF)
+                if J.get('north_up'):
+                    lo_, la_ = lonlat(cx, cy); a_ = np.array(px(lo_, la_)); b_ = np.array(px(lo_, np.asarray(la_) + 0.05)); r = -np.arctan2(b_[0] - a_[0], -(b_[1] - a_[1]))
+                cr, sr = np.abs(np.cos(r)), np.abs(np.sin(r)); z = np.maximum(np.exp(lz), np.maximum((SW * cr + SH * sr) / W, (SW * sr + SH * cr) / H))
+                c_, s_ = np.cos(r), np.sin(r); dx, dy = hxy[:, 0] - cx, hxy[:, 1] - cy; x = z * (c_ * dx - s_ * dy); y = z * (s_ * dx + c_ * dy)
+                ex = np.where(x < bx0, bx0 - x, np.where(x > bx1, bx1 - x, 0.0)); ey = np.where(y < by0, by0 - y, np.where(y > by1, by1 - y, 0.0))
+                worst = float(max(np.abs(ex).max(), np.abs(ey).max())); fix = np.stack([-(c_ * ex + s_ * ey) / z, -(-s_ * ex + c_ * ey) / z], 1)
+                if worst < 2: break
+                for c in range(2): cam[:, c] += 1.3 * np.convolve(np.pad(fix[:, c], (3 * ks, 3 * ks), mode='edge'), kw, mode='valid')
         out_cam = []
         for cx, cy, lz in cam:
             r = 0.0
@@ -307,7 +325,7 @@ def build(J):
     if J.get('speed'):                                  # timing and camera depend on each other: a few passes settle them
         zs = lambda d: np.full(len(d), J.get('z_guess', 3.0))
         for it in range(J.get('passes', 6)):
-            kf, NF, sec, dates, dist = clock_screen(zs); out_cam = camera(NF, sec, dates)
+            kf, NF, sec, dates, dist = clock_screen(zs); out_cam = camera(NF, sec, dates, np.array(dist))
             dA = np.array(dist); zA = np.array([c[2] for c in out_cam]); mv = np.r_[False, np.diff(dA) > 1e-9]
             o = np.argsort(dA[mv], kind='stable'); dk, zk = dA[mv][o], zA[mv][o]
             zs = (lambda dk, zk: (lambda d: np.interp(d, dk, zk)))(dk, zk)
@@ -322,7 +340,7 @@ def build(J):
                     if pk > J['cam_speed'] * 1.03: KS[i] = min(4.0, KS[i] * (pk / J['cam_speed']) ** 0.6)
             print(f'  pass {it}: {NF / FPS:.1f} s, map up to {flow(out_cam).max():.0f} px/s', file=sys.stderr)
     else:
-        kf, NF, sec, dates, dist = clock_old(); out_cam = camera(NF, sec, dates)
+        kf, NF, sec, dates, dist = clock_old(); out_cam = camera(NF, sec, dates, np.array(dist))
     # ---- captions: each from its date to the next one's (or its own end), faded over half a second
     caps = []
     for c in J['captions']:
@@ -372,6 +390,11 @@ def build(J):
     # 'name_zone': (lon0, lat0, lon1, lat1, factor): names inside the box are drawn that much smaller (journey.html)
     nz = J.get('name_zone')
     if nz: cs = [px(a, b) for a in (nz[0], nz[2]) for b in (nz[1], nz[3])]; nz = [round(min(c[0] for c in cs), 1), round(min(c[1] for c in cs), 1), round(max(c[0] for c in cs), 1), round(max(c[1] for c in cs), 1), nz[4]]
+    # 'name_scale': [(lon0, lat0, lon1, lat1, zref, factor), ...]: his stops inside a box are drawn 'factor' times the usual size
+    # with the camera at zoom zref or closer, and smaller with the map as it pulls back (zoom/zref), so from far away they are small,
+    # not their full size over a tiny country, and they never have to come in on the picture as the camera closes in (journey.html)
+    def _box(q): cs = [px(a_, b_) for a_ in (q[0], q[2]) for b_ in (q[1], q[3])]; return [round(min(c[0] for c in cs), 1), round(min(c[1] for c in cs), 1), round(max(c[0] for c in cs), 1), round(max(c[1] for c in cs), 1)] + list(q[4:])
+    nsc = [_box(q) for q in J.get('name_scale', [])]
     zones = dict(J['zones']) if J.get('zones') else None
     if zones and os.path.exists(f"out/{zones['bin']}.json"):
         zj = json.load(open(f"out/{zones['bin']}.json")); zones['day0'] = zj['day0']   # the zone data's own first day
@@ -384,7 +407,7 @@ def build(J):
         for t in json.load(open(f'out/{cv}.json')).get('towns', []):
             if jewish(t[2]) != t[2]: rename[t[2]] = jewish(t[2])
     rename.update({'Goteborg': 'Göteborg'}); rename.update(J.get('rename', {}))
-    return {'canvas': J['canvas'], 'zones': zones, 'rename': rename, 'marks': marks, 'layers': [{k_: v for k_, v in L.items() if k_ in ('canvas', 's', 'x0', 'y0', 'z0')} for L in LAYERS], 'title': J.get('title', ''), 'tint': J.get('tint', {}), 'stop_date': J.get('stop_date'), 'town_from': town_from, 'labels_add': labels_add, 'labels_slide': J.get('labels_slide', []), 'labels_hide': J.get('labels_hide', []), 'labels_tight': J.get('labels_tight', []), 'labels_small': J.get('labels_small', []), 'town_zoom_slack': J.get('town_zoom_slack'), 'label_xy': label_xy, 'labels_until': labels_until, 'year_until': J.get('year_until'), 'name_zone': nz, 'name_full': J.get('name_full', []), 'sides': J.get('sides', {}), 'month_only': J.get('month_only'),
+    return {'canvas': J['canvas'], 'zones': zones, 'rename': rename, 'marks': marks, 'layers': [{k_: v for k_, v in L.items() if k_ in ('canvas', 's', 'x0', 'y0', 'z0')} for L in LAYERS], 'title': J.get('title', ''), 'tint': J.get('tint', {}), 'stop_date': J.get('stop_date'), 'town_from': town_from, 'name_scale': nsc, 'labels_add': labels_add, 'labels_slide': J.get('labels_slide', []), 'labels_hide': J.get('labels_hide', []), 'labels_tight': J.get('labels_tight', []), 'labels_small': J.get('labels_small', []), 'town_zoom_slack': J.get('town_zoom_slack'), 'label_xy': label_xy, 'labels_until': labels_until, 'year_until': J.get('year_until'), 'name_zone': nz, 'name_full': J.get('name_full', []), 'sides': J.get('sides', {}), 'month_only': J.get('month_only'),
             'path': [[round(p[0], 1), round(p[1], 1)] for p in path], 'pathd': [round(p[2], 1) for p in path],
             'legs': [{'d0': round(L['d0'], 1), 'd1': round(L['d1'], 1), 'mode': L['mode']} for L in legs],
             'places': list(places.values()), 'captions': caps,
