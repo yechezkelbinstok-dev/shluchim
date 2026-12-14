@@ -79,7 +79,6 @@ JOURNEY = {
  # Marseille's name on the left of its dot, so it is clear of Nice's while the camera is still over all of France
  'sides': {'Marseille': 1},
  'unlabelled': ['Lyon', 'Toulouse', 'Cerbère', 'Barcelona', 'Madrid'],
- 'through': ['Toulouse'],
  'start': '1940-05-09T18:00',
  'legs': [
   dict(a='Paris', b='Vichy', mode='rail', dep='1940-06-10T09:00', arr='1940-06-11T18:00', ride=1.8),   # (they left Paris on Monday 4 Sivan,
@@ -89,8 +88,10 @@ JOURNEY = {
        # its pace under the ride, and the ride is 1.8 s (1 s was too quick: the owner, Dec 13)
   dict(a='Vichy', b='Nice', mode='rail', via=['Lyon', 'Marseille'], dep='1940-08-22T09:00', arr='1940-08-23T10:00'),   # (in Vichy until 22 Aug: the Nice police papers)
   dict(a='Nice', b='Marseille', mode='rail', dep='1941-05-12T09:00', arr='1941-05-12T15:00'),
-  dict(a='Marseille', b='Toulouse', mode='rail', dep='1941-06-06T08:00', arr='1941-06-06T16:00'),
-  dict(a='Toulouse', b='Lisbon', mode='rail', via=['Cerbère', 'Barcelona', 'Madrid'], dep='1941-06-07T08:00', arr='1941-06-10T20:00'),
+  # (Toulouse only passed through: one leg on to Lisbon, so it has no stop and no marker. As its own stop, with its one night
+  # there (the record: "apparently"), it got a dot: the owner, Dec 14, "just because a city was crossed doesn't mean there needs
+  # to be a marker for it")
+  dict(a='Marseille', b='Lisbon', mode='rail', via=['Toulouse', 'Cerbère', 'Barcelona', 'Madrid'], dep='1941-06-06T08:00', arr='1941-06-10T20:00'),
   dict(a='Lisbon', b='New York', mode='sea', stretch=1.5, via=[(-9.6, 38.6), (-20.0, 39.6), (-35.0, 40.6), (-50.0, 41.0), (-62.0, 40.7), (-70.0, 40.3), (-73.6, 40.35),
        (-74.02, 40.55), (-74.03, 40.69), (-74.017, 40.73)], dep='1941-06-12T12:00', arr='1941-06-23T10:00'),
  ],
