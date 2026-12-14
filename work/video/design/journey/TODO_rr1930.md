@@ -27,3 +27,21 @@
 11. Name fades by the date/caption seen in the frames: Frankfurt 5 s, Paris 9 s, Athens, Naples, Brindisi, Rome,
     YUGOSLAVIA 86-92 s, Charleston 149-150 s, Montreal 197 s, FRANCE and ROMANIA 214-215 s. drawcheck.js finds 279 name
     fades or size changes on screen in all (out/drawcheck_rr1930.txt).
+
+## Where it stands (Dec 14, build 21, 246.7 s), after a still every second from 0 to 246 s and drawcheck.js/dotcheck.py
+
+Fixed: 1-8, 11 (no name fades, pops or changes size on the picture: drawcheck 0), the box behind the date and caption taken
+off again (the owner), the route along Lake Ontario no longer through the date (the Northeast view west), Berlin and
+Venice clear of the route, Berlin named on the way home too (above its dot), the last view east so the line south of Berlin
+is left of the caption's "He", every border carried to the coast (main1929/fix_border_ends.py; the Rafah T gone).
+
+Left as they are (say so when sending):
+- The route still runs behind the caption's text with its glow in places: Galilee (47-53 s), Tel Aviv to Lod (64-80 s),
+  Egypt's coast and the ship (94-105 s), coming home over Germany (232-239.5 s); and behind the date at 12-17 s (the
+  dashed line at its edge), 95-100 s and 205-207.6 s (the camera moving). The camera could be moved for any of them.
+- The route over a name: CZECHOSLOVAKIA (7.4-10 s) and AUSTRIA (8.5-11 s) at the start, a corner of Bnei Brak (73-78.5 s),
+  and GERMANY, YUGOSLAVIA, GREECE and LITHUANIA for a second or so each at the right edge as the camera comes back over
+  Europe (228-232 s).
+- Berlin slides in at the right edge over half a second at 228.3 s, letters cut while it comes in.
+- Not named: Be'er Yaakov; Bremerhaven, Hannover and Marienbad on the way home (too far out); POLAND at the start and end
+  (its middle is under the caption); LATVIA on the way home (it would meet Riga's name as the camera comes in).

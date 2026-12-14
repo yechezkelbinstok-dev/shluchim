@@ -25,7 +25,7 @@ const CLIP = process.env.CLIP || 'rr1930'; const [T0, T1] = process.argv.slice(2
     const onDotF = (v, cb) => !!v && v.x > -6 && v.x < SW + 6 && v.y > -6 && v.y < SH + 6;
     const parts = ['ta', 'za', 'ua', 'ka'], why = { ta: 'its date', za: 'plan', ua: 'date/caption', ka: 'size' };
     const ev = [], open = new Map(), grow = new Map(); let prev = new Map(), prevCB = null;
-    const cutRun = new Map(), cuts = [], hitRun = new Map(), hits = [];
+    const cutRun = new Map(), cuts = [], hitRun = new Map(), hits = [], txtRun = new Map(), txts = [];
     const close = (k) => { const e = open.get(k); if (e) { ev.push(e); open.delete(k); } };
     // (a run of frames: joined across gaps of up to gap frames; kept if 30 frames or longer)
     const run = (M, out, k, f, gap, info) => { const r = M.get(k); if (r && f - r.fl <= gap) r.fl = f; else { if (r && r.fl - r.ff >= 30) out.push(r); M.set(k, { ...info, ff: f, fl: f }); } };
@@ -66,10 +66,13 @@ const CLIP = process.env.CLIP || 'rr1930'; const [T0, T1] = process.argv.slice(2
       // the route through a name's letters (every 3rd frame)
       if (f % 3 === 0) { const M = camMW(f), S = segsAt(f, M);
         for (const v of vis) { if (v.a < 0.3 || !onBoxF(v.bx, CB)) continue;
-          if (S.some(s => segBox(s, letters(v)))) run(hitRun, hits, v.L.text + '|' + LAB.indexOf(v.L), f, 6, { t: v.L.text.replace('\n', ' '), kind: v.L.kind, x: Math.round(v.x), y: Math.round(v.y) }); } }
+          if (S.some(s => segBox(s, letters(v)))) run(hitRun, hits, v.L.text + '|' + LAB.indexOf(v.L), f, 6, { t: v.L.text.replace('\n', ' '), kind: v.L.kind, x: Math.round(v.x), y: Math.round(v.y) }); }
+        // the route behind the date's or the caption's text (the box round the text)
+        if (S.some(s => segBox(s, DC))) run(txtRun, txts, 'date', f, 6, { t: 'the date' });
+        if (CB && S.some(s => segBox(s, CB))) run(txtRun, txts, 'caption', f, 6, { t: 'the caption' }); }
       prev = cur; prevCB = CB; }
     for (const k of [...open.keys()]) close(k);
-    for (const [M, out] of [[cutRun, cuts], [hitRun, hits]]) for (const r of M.values()) if (r.fl - r.ff >= 30) out.push(r);
+    for (const [M, out] of [[cutRun, cuts], [hitRun, hits], [txtRun, txts]]) for (const r of M.values()) if (r.fl - r.ff >= 30) out.push(r);
     // his stops not named while he is there
     const unnamed = [];
     for (const L of LAB) { if ((L.kind !== 'place' && L.kind !== 'mark') || (L.q && L.q.noname)) continue;
@@ -80,7 +83,7 @@ const CLIP = process.env.CLIP || 'rr1930'; const [T0, T1] = process.argv.slice(2
         for (const f of fr) { DC = dateBoxAt(f); const v = labelsAt(f).find(u => u.L === L), CB = cardAt(f); if (v && v.a > 0.9 && onBoxF(v.bx, CB) && whole(v.bx, CB)) n++; }
         if (n < fr.length * 0.9) unnamed.push({ t: L.text, kind: L.kind, ff: fr[0], fl: fr[fr.length - 1], share: n / fr.length, why: L.why, zmin: L.zmin }); } }
     return { ev: ev.map(e => ({ ...e, c: [...e.c] })).sort((p, q) => p.ff - q.ff), grow: [...grow.entries()].map(([t, g_]) => ({ t, s: g_.n / 60, lo: g_.lo, hi: g_.hi })).sort((p, q) => q.s - p.s),
-      cuts: cuts.sort((p, q) => p.ff - q.ff), hits: hits.sort((p, q) => p.ff - q.ff), unnamed };
+      cuts: cuts.sort((p, q) => p.ff - q.ff), hits: hits.sort((p, q) => p.ff - q.ff), txts: txts.sort((p, q) => p.ff - q.ff), unnamed };
   }, [T0, T1]);
   const tt = (a, b_) => `${(a / 60).toFixed(2)}-${(b_ / 60).toFixed(2)}s`;
   const line = e => `${tt(e.ff, e.fl)}  ${e.t} (${e.kind}) ${e.what} ${e.a0.toFixed(2)}->${e.a1.toFixed(2)} ${e.what === 'name' ? (e.part ? 'half on' : 'on') : ''} [${e.c.join(', ')}] at ${e.x},${e.y}`;
@@ -89,10 +92,11 @@ const CLIP = process.env.CLIP || 'rr1930'; const [T0, T1] = process.argv.slice(2
     'names changing size on the picture (seconds, smallest, largest):', ...R.grow.map(g_ => `${g_.t}: ${g_.s.toFixed(1)} s, ${g_.lo.toFixed(2)}-${g_.hi.toFixed(2)}`), '',
     `names left cut off at an edge, the map still (${R.cuts.length}):`, ...R.cuts.map(e => `${tt(e.ff, e.fl)}  ${e.t} (${e.kind}) at ${e.x},${e.y}`), '',
     `names the route runs through (${R.hits.length}):`, ...R.hits.map(e => `${tt(e.ff, e.fl)}  ${e.t} (${e.kind}) at ${e.x},${e.y}`), '',
+    `the route behind the date's or the caption's text (${R.txts.length}):`, ...R.txts.map(e => `${tt(e.ff, e.fl)}  ${e.t}`), '',
     `stops not named while he is there (${R.unnamed.length}):`, ...R.unnamed.map(e => `${tt(e.ff, e.fl)}  ${e.t} (${e.kind}) named ${(e.share * 100).toFixed(0)}% of the time, from zoom ${e.zmin.toFixed(1)}${e.why ? ' (' + e.why.join(' ') + ')' : ''}`)];
   fs.writeFileSync(`out/drawcheck_${CLIP}.txt`, full.join('\n') + '\n');
   const by = {}; for (const e of names) for (const c of e.c.length ? e.c : ['?']) by[c] = (by[c] || 0) + 1;
   console.log(full[0]); console.log('names, by cause: ' + (Object.entries(by).map(([k, v]) => `${k} ${v}`).join(', ') || 'none'));
   console.log(`names changing size on the picture: ${R.grow.length}` + (R.grow.length ? ` (most: ${R.grow.slice(0, 5).map(g_ => `${g_.t} ${g_.s.toFixed(1)} s`).join(', ')})` : ''));
-  console.log(`cut off at an edge: ${R.cuts.length}; route through a name: ${R.hits.length}; stops not named while he is there: ${R.unnamed.length}`);
+  console.log(`cut off at an edge: ${R.cuts.length}; route through a name: ${R.hits.length}; route behind the date or caption: ${R.txts.length}; stops not named while he is there: ${R.unnamed.length}`);
   await b.close(); })();

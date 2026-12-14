@@ -49,11 +49,14 @@ JOURNEY = {
  # the sides of the names round Tel Aviv, so all five have room at the one zoom the camera keeps over Eretz Yisroel (Tel Aviv
  # upper left, Yaffo left, Mikveh Yisroel lower left, clear of the line to Lod, Bnei Brak lower right, Petach Tikva upper
  # right), of Springfield (lower right: on the left the line up the Hudson runs through it), Baltimore (lower right, clear of
- # the edges), New York (upper left, clear of the lines out of it), and the towns Berlin and Venice (left: the line from Riga
-# ran along Berlin's name, the line down to Trieste through Venice's). Indices into journey.html's SIDE: 0 right, 1 left, 2 upper
- # right, 3 upper left, 4 lower right, 5 lower left, 6 above, 7 below
+ # the edges), New York (upper left, clear of the lines out of it), and the towns Berlin and Venice (Venice left: the line down
+ # to Trieste ran through its name; Berlin above: on the right the line from Riga ran along it, on the left or below it meets
+ # GERMANY as the camera comes back over Europe and is left off all the way home, upper left the line from Hannover runs
+ # through it, and lower right it is cut off at the edge as the camera comes in, so is left off too; above, it slides in at
+ # the right edge over half a second at 228 s). Indices into journey.html's SIDE: 0 right, 1 left, 2 upper right, 3 upper
+ # left, 4 lower right, 5 lower left, 6 above, 7 below
  'sides': {'Tel Aviv': 3, 'Yaffo': 1, 'Mikveh Yisroel': 5, 'Bnei Brak': 4, 'Petach Tikva': 2, 'Springfield': 4, 'Baltimore': 4, NY: 3, 'Migdal Eder': 0,
-          'Berlin': 1, 'Venice': 1},
+          'Berlin': 6, 'Venice': 1},
  'through': IL['through'] + ['Bremerhaven', 'Hannover', 'Marienbad'],
  # (and Be’er Yaakov, a station he passes, unnamed here: at the one zoom the camera keeps over Eretz Yisroel the line from
  # Rechovos to Mikveh Yisroel runs through its name on every side it could take)
@@ -86,6 +89,9 @@ JOURNEY = {
  # mid-Atlantic, then west with the ship, so New York, Boston and the rest come onto the picture at the edge, already named;
  # the same on the way home). A fifth number is the view's zoom, given outright (out over the sea, where only water is to see)
  'views': {**IL['views'], **US['views'], 'atlantic': (-76.0, 38.0, 2.0, 52.0), 'home': (7.0, 48.5, 26.0, 58.0),
+           # (home in Riga: il1929's 'baltic' 2.95 degrees further east, so Berlin and the lines south of it, to Marienbad and
+           # Vienna, are left of the caption, not through its "He")
+           'riga': (14.95, 51.6, 29.15, 57.4),
            # (a little further south than in us1930, which dropped every view; so St. Louis stays clear of the caption)
            'midwest': (-91.0, 37.7, -81.6, 43.4),
            'sinai': (33.1, 30.9, 33.9, 31.3, 38.5), 'sinai2': (33.1, 30.9, 33.9, 31.3, 38.5), 'exit': (34.2, 31.2, 35.0, 31.75, 38.5),
@@ -98,9 +104,11 @@ JOURNEY = {
            'midatl': (-56.0, 40.3, -48.0, 44.3, 2.4), 'east2': (-66.6, 39.5, -58.6, 42.9, 4.69), 'midatl2': (-53.0, 40.5, -45.0, 44.5, 2.4),
            # (St. Louis to New York at the Midwest's own zoom, a pan, not pulled back to show Boston, Worcester and Springfield
            # crowded at the edge: they stay off the picture until it moves on to the Northeast, and come in at its edge as it
-           # pans, while St. Louis, where he sets out, stays whole at the left; high enough that Milwaukee is clear of the date; the Northeast a little further south, so
-           # Washington's name is clear of the caption)
-           'all': (-89.8, 38.5, -73.8, 43.1, 3.94), 'northeast': (-77.6, 38.0, -70.4, 42.8)},
+           # pans, while St. Louis, where he sets out, stays whole at the left; high enough that Milwaukee is clear of the date.
+           # The Northeast further west and a little north of us1930's, so the line along Lake Ontario runs below the date, not
+           # through it (the owner, Dec 14), with the line along Lake Erie under the date's corner lower than the date, Detroit whole at
+           # the left edge, and Washington still clear of the caption)
+           'all': (-89.8, 38.5, -73.8, 43.1, 3.94), 'northeast': (-79.4, 38.25, -72.2, 43.05)},
  'camera': [e for e in IL['camera'] if e[0] < '1929-08-07'] + [('1929-08-07T20:00', 'sinai'), ('1929-08-08T08:00', 'jlm')]
            + [e for e in IL['camera'] if '1929-08-08T08:00' < e[0] < '1929-08-22T08:00']
            + [('1929-08-22T08:00', 'exit'), ('1929-08-22T14:00', 'sinai2'), ('1929-08-22T21:00', 'egypt')]
@@ -108,7 +116,7 @@ JOURNEY = {
            + [('1929-09-11T13:00', 'atlantic', 0.1), ('1929-09-15T06:00', 'midatl'), ('1929-09-17T13:00', 'harbor', 0.95), ('1929-09-17T14:00', 'east', 0.0)]
            # (not us1930's last view, the harbour, as he sails home: there Washington's name stood cut off at the left edge)
            + US['camera'][2:-1]
-           + [('1930-07-18T00:00', 'east2', 1.0), ('1930-07-18T18:00', 'midatl2'), ('1930-07-20T00:00', 'atlantic'), ('1930-07-23T08:00', 'home', 0.95), ('1930-09-07T09:00', 'baltic', 0.2)],
+           + [('1930-07-18T00:00', 'east2', 1.0), ('1930-07-18T18:00', 'midatl2'), ('1930-07-20T00:00', 'atlantic'), ('1930-07-23T08:00', 'home', 0.95), ('1930-09-07T09:00', 'riga', 0.2)],
  'cam_sigma': IL['cam_sigma'], 'ydrop': 0, 'zmax': 38.5, 'fit': IL['fit'],
  'key': IL['key'] + US['key'],
  'importance': IL['importance'] + [NY, 'Chicago', 'Washington', 'Philadelphia', 'Baltimore', 'Boston', 'Detroit', 'St. Louis', 'Milwaukee', 'Springfield'],
