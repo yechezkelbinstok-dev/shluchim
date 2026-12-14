@@ -44,8 +44,11 @@ JOURNEY = {
  # picture: half out at the edge it would have had to be left off, and he goes there in January (journey.py 'keep_in')
  'keep_in': [('Washington', '1929-09-17T12:00', '1929-12-15T12:00', (0.012, 0.0, 1.0, 1.0))],
  'passed': IL['passed'],
- # Worcester (a stop at the station, between Boston and Springfield) in the smaller type, so it has room at every zoom
- 'small': ['Worcester'],
+ # POLAND a little north of its middle (23.29, 51.37), still in the middle of the country: there, as the camera stands over
+ # Riga at the end, it sat under the caption and was left off (the owner, Dec 14: "is the center of Poland not visible when
+ # he goes back to Riga? Shouldn't the country name be shown?")
+ 'label_xy': {'POLAND': (23.29, 51.8)},
+ # (Worcester in the stops' own type, not the smaller: the owner, Dec 14, "why is Worcester so small")
  # the sides of the names round Tel Aviv, so all five have room at the one zoom the camera keeps over Eretz Yisroel (Tel Aviv
  # upper left, Yaffo left, Mikveh Yisroel lower left, clear of the line to Lod, Bnei Brak lower right, Petach Tikva upper
  # right), of Springfield (lower right: on the left the line up the Hudson runs through it), Baltimore (lower right, clear of

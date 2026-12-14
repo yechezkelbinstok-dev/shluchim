@@ -50,9 +50,9 @@ JOURNEY = {
   dict(text='The Frierdiker Rebbe arrives in New York, and spends the Yomim Noraim in Brownsville', **{'from': '1929-09-17T00:00', 'to': '1929-12-15T09:00'}),
   dict(text='He travels to Jewish communities across America', **{'from': '1929-12-15T09:00', 'to': '1930-02-08T14:00'}),
   dict(text='Thousands come out to greet him at the station in Chicago, where he stays until after Pesach', **{'from': '1930-02-09T09:45', 'to': '1930-04-27T08:00'}),
-  # (owner, Dec 13: one for Detroit and St. Louis, and the Governor only once he is in Boston; Governor Frank G. Allen received
-  # him on 28 Sivan, Sefer HaSichos 5688-91, introduction)
-  dict(text='He goes on to Detroit and St. Louis', **{'from': '1930-04-27T15:00', 'to': '1930-05-12T18:00'}),
+  # (the Governor only once he is in Boston (owner, Dec 13); Governor Frank G. Allen received him on 28 Sivan, Sefer HaSichos
+  # 5688-91, introduction. No caption for Detroit and St. Louis: the map names them, and the cities of New England get none
+  # either (the owner, Dec 14))
   dict(text='In Boston the Governor receives him', **{'from': '1930-06-15T14:00', 'to': '1930-06-29T10:00'}),
   dict(text='President Hoover receives him at the White House', **{'from': '1930-07-10T07:00', 'to': '1930-07-16T00:00'}),
   dict(text='He sails back to Europe, and in Elul he is home in Riga', **{'from': '1930-07-17T11:00', 'to': '1930-08-01T00:00'}),

@@ -296,7 +296,9 @@ function buildLabels() {
       for (let f = 0; f < NF; f++) reach[f] = there[f] || (f > 0 && reach[f - 1] && nearPic(L, f));
       for (let f = NF - 2; f >= 0; f--) if (!reach[f] && reach[f + 1] && nearPic(L, f) && nearPic(L, f + 1)) reach[f] = 1;
       let zm = Infinity; L.vf = []; for (let f = 0; f < NF; f++) if (reach[f]) { zm = Math.min(zm, ZC[f][2]); if (f % 12 === 0) L.vf.push(f); }
-      L.zmin = zm / 1.05; } }
+      L.zmin = zm / 1.05;
+      // (for its dot: the frames around his time there, and the first frame he is there)
+      L.rch = reach.slice(); L.f1st = there.indexOf(1); } }
   // every map's own names, in main-map pixels, each kept to the zooms where its map is the one showing
   const maps = [{ F, tr: (x, y) => [x, y], z0: 0 }, ...LAY.map(L => ({ F: L.F, tr: (x, y) => [L.x0 + L.s * x, L.y0 + L.s * y], z0: (L.z0[0] + L.z0[1]) / 2 }))];
   const zr = i => [maps[i].z0, i + 1 < maps.length ? maps[i + 1].z0 : Infinity];
@@ -635,11 +637,13 @@ function labelsAt(f) { const M = camMW(f), s = C.frames.cam[f][2], ws = (x, y) =
     const za = L.af ? L.af[f] : alphaAt(L, s);
     // (a name sliding under the date's or the caption's text is drawn beneath it: it no longer fades there, ua stays 1)
     const kz = kzOf(L, s), bx = [x + L.b[0] * kz, y + L.b[1] * kz, x + L.b[2] * kz, y + L.b[3] * kz], ua = 1;
-    // his stops' dots (and the stations he passes) are on the map from the start, whether or not there is room for the name:
-    // before, a stop's dot came and went with its name, so a stop with no room for its name (Bnei Brak, next to Petach Tikva)
-    // had its dot appear from nowhere as he got there (the owner, Dec 14). A town's dot comes and goes with its name
+    // his stops' dots (and the stations he passes): from the time the camera comes to where he will be there (the stretch round
+    // his time there, as for its name's zoom), and from then on, whether or not there is room for the name: with its name only, a
+    // stop with no room for it (Bnei Brak, next to Petach Tikva) had its dot appear from nowhere as he got there (the owner,
+    // Dec 14). Before that only with its name: on the map from the clip's start, the American stops of 1930 sat as bare dots by
+    // the coast as he sailed there in 1929 (the owner, Dec 14: "The fuck????"). A town's dot comes and goes with its name
     const stop = L.kind === 'place' || L.kind === 'mark', ka = kzA(L, kz);
-    out.push({ L, x, y, bx, kz, ta, za, ua, ka, a: ta * za * ua * ka, da: sty(L).dot ? (stop ? ta : ta * za) : 0 }); }
+    out.push({ L, x, y, bx, kz, ta, za, ua, ka, a: ta * za * ua * ka, da: sty(L).dot ? (stop && L.rch && (L.rch[f] || (L.f1st >= 0 && f >= L.f1st)) ? ta : ta * za) : 0 }); }
   return out; }
 // a sea (or air) leg's dashes are fixed to the map: each is centred on a point a set distance along the route (a power of two
 // of map pixels, the one that puts them P_ to 2 P_ px apart on the picture at this zoom), so they move with the map as the
