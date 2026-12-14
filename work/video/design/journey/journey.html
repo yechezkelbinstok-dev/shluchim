@@ -24,7 +24,9 @@ const hebFull = m => { const P = Object.fromEntries(fmtP.formatToParts(new Date(
 // a stretch whose days are not known (the clip's 'month_only': [from, to]) shows only the month and year
 const fmtM = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 const vague = m => !!(C.month_only && m >= Date.parse(C.month_only[0] + 'Z') && m < Date.parse(C.month_only[1] + 'Z'));
-const dateHe = m => { if (!vague(m)) return hebFull(m); const P = Object.fromEntries(fmtP.formatToParts(new Date(m)).map(x => [x.type, x.value])); return (HM[P.month] || P.month) + ' ' + gem(+P.year % 1000); };
+// (the month-only test goes by the day shown in English, so the two lines leave it on the same frame: pa1947's Hebrew date
+// turned to the arrival day at sunset the evening before, and showed it in full under an English 'June 1947', Dec 14 check)
+const dateHe = (m, mv = m) => { if (!vague(mv)) return hebFull(m); const P = Object.fromEntries(fmtP.formatToParts(new Date(m)).map(x => [x.type, x.value])); return (HM[P.month] || P.month) + ' ' + gem(+P.year % 1000); };
 const dateEn = m => (vague(m) ? fmtM : fmtE).format(new Date(m));
 const hebYear = m => gem(+Object.fromEntries(fmtP.formatToParts(new Date(m)).map(x => [x.type, x.value])).year % 1000);
 let YF, YH = [];                                   // the first frame of the full date (year_until), the Hebrew year at each frame before it
@@ -571,7 +573,7 @@ const hebMs = (f, shown) => shown + (HEVE && HEVE[f] && shown === C.frames.date[
 // the box round the date's own text at frame f (both lines, whichever of year or full date is showing, and the year turning)
 const DBC = new Map();
 function dateBoxAt(f) { const d = C.frames.date[f], shown = C.stop_date ? Math.min(d, Date.parse(C.stop_date + 'Z')) : d, fa = dateFa(f);
-  const he = fa > 0 ? dateHe(hebMs(f, shown)) : '', en = fa > 0 ? dateEn(shown) : '', yh = fa < 1 ? (YH[f] || '') + '|' + (f > 0 ? YH[f - 1] || '' : '') : '', ye = fa < 1 ? String(new Date(shown).getUTCFullYear()) : '';
+  const he = fa > 0 ? dateHe(hebMs(f, shown), shown) : '', en = fa > 0 ? dateEn(shown) : '', yh = fa < 1 ? (YH[f] || '') + '|' + (f > 0 ? YH[f - 1] || '' : '') : '', ye = fa < 1 ? String(new Date(shown).getUTCFullYear()) : '';
   const key = he + '|' + en + '|' + yh + '|' + ye; let b = DBC.get(key); if (b) return b; let w = 0; g.save();
   g.direction = 'rtl'; g.font = `600 64px ${HEB}`; for (const t of [he, ...yh.split('|')]) if (t) w = Math.max(w, g.measureText(t).width);
   g.direction = 'ltr'; g.font = `400 30px ${SANS}`; for (const t of [en, ye]) if (t) w = Math.max(w, 2 + g.measureText(t).width);
@@ -793,7 +795,7 @@ function draw(t) {
     g.globalAlpha = (1 - fa) * turn; halo(g, YH[f], 64, 108, INK, 0.9, 12); g.direction = 'ltr';
     g.globalAlpha = 1 - fa; g.font = `400 30px ${SANS}`; halo(g, String(new Date(shown).getUTCFullYear()), 66, 156, 'rgba(33,29,26,0.8)', 0.95, 12); g.restore(); }
   if (fa > 0) { g.save(); g.globalAlpha = fa;
-    g.direction = 'rtl'; g.font = `600 64px ${HEB}`; halo(g, dateHe(hebMs(f, shown)), 64, 108, INK, 0.9, 12); g.direction = 'ltr';
+    g.direction = 'rtl'; g.font = `600 64px ${HEB}`; halo(g, dateHe(hebMs(f, shown), shown), 64, 108, INK, 0.9, 12); g.direction = 'ltr';
     g.font = `400 30px ${SANS}`; halo(g, dateEn(shown), 66, 156, 'rgba(33,29,26,0.8)', 0.95, 12); g.restore(); }
   // caption
   if (cap) { g.save(); g.globalAlpha = capA; g.font = `500 42px ${SANS}`; g.textAlign = 'center';
