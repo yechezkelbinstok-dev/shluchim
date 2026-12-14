@@ -343,7 +343,7 @@ function buildLabels() {
     add(o); }
   place();
   // lay out every zoom step
-  const order = LAB.slice().sort((a, b) => a.prio - b.prio || a.rank - b.rank || b.w - a.w);
+  const order = LAB.slice().sort(byWeight);
   for (let gi = 0; gi < ZG; gi++) { const z = Math.exp(LZ0 + (LZ1 - LZ0) * gi / (ZG - 1)), acc = [];
     for (const L of order) { if (z < L.zmin || z > L.zmax) continue; let ok = true;
       for (const A of acc) { const rr = (L.rot + A.rot) / 2, c = Math.cos(rr), s_ = Math.sin(rr), dx = L.x - A.x, dy = L.y - A.y, sx = (c * dx - s_ * dy) * z, sy = (s_ * dx + c * dy) * z;
@@ -364,8 +364,13 @@ const alphaAt = (L, s) => { const u = zgf(s), i = Math.floor(u), j = Math.min(ZG
 // camera reaches it and slides in and out with the map. A country's name, whose version changes with the map layer, may
 // cross-fade at the layer's zoom; a town that becomes worth naming during the clip (f0) comes in at that moment; and a stop
 // that cannot be there the whole time is named wherever it has room (below).
+// which name goes first where two would meet: the stops, then the countries, the bigger country first (journey.py country_area:
+// FRANCE kept off for the whole pan to the Atlantic because SWITZERLAND, the longer name, went first; the owner, Dec 14: "places
+// like Latvia and Germany which are clearly in frame yet with no country"), then the rest, the longer name first
+const areaOf = o => o.kind === 'country' ? ((C.country_area || {})[o.text] ?? 1e15) : 0;
+const byWeight = (a, b) => a.prio - b.prio || a.rank - b.rank || areaOf(b) - areaOf(a) || b.w - a.w;
 function labelTimeline() {
-  const NF = C.frames.cam.length, order = LAB.slice().sort((a, b) => a.prio - b.prio || a.rank - b.rank || b.w - a.w), MX = 300, IN = 40, FD = 24, ZS = C.town_zoom_slack || 1.25;   // (journey.py 'town_zoom_slack': fr1940's New England towns, on the picture from 1.52 as the camera closes in on New York)
+  const NF = C.frames.cam.length, order = LAB.slice().sort(byWeight), MX = 300, IN = 40, FD = 24, ZS = C.town_zoom_slack || 1.25;   // (journey.py 'town_zoom_slack': fr1940's New England towns, on the picture from 1.52 as the camera closes in on New York)
   const CO = new Float32Array(NF), SI = new Float32Array(NF), OX = new Float32Array(NF), OY = new Float32Array(NF), SC = new Float32Array(NF);
   for (let f = 0; f < NF; f++) { const [cx, cy, s, rot = 0] = C.frames.cam[f]; CO[f] = Math.cos(rot) * s; SI[f] = Math.sin(rot) * s; SC[f] = s;
     OX[f] = SW / 2 - (CO[f] * cx - SI[f] * cy); OY[f] = SH / 2 - (SI[f] * cx + CO[f] * cy); }
@@ -414,7 +419,7 @@ function labelTimeline() {
         else { while (a0 > 0 && near[a0 - 1] && on[a0 - 1]) a0--; while (a1 < NF && near[a1] && on[a1]) a1++; }
         // (but a stop is never left unnamed while he is there: that is the camera's to put right, and drawcheck.js lists it)
         let hv = false; if (stop) for (let j = a0; j < a1 && !hv; j++) hv = !!there[j];
-        if (!hv) for (let j = a0; j < a1; j++) near[j] = 0; }
+        if (!hv) { for (let j = a0; j < a1; j++) near[j] = 0; (L.cuts ||= []).push([(k / 60).toFixed(2), (q / 60).toFixed(2), (a0 / 60).toFixed(2), (a1 / 60).toFixed(2), Math.round(xs[k]), Math.round(ys[k])]); } }
       k = q; }
     // his stops: no zoom limit while the stop is on or near the picture around his time there (a stretch that holds one of his
     // stays there, or his passing the station), so a stop he comes to is named from when it comes onto the picture, whatever the

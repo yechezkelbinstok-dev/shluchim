@@ -51,7 +51,7 @@ def country_middles(J, LAYERS, px, lonlat, path, cam, W, H):
     the country, to keep the name off his route at the zoom the camera mostly shows it at (LITHUANIA, with the line to
     Königsberg through it). {name: [x, y] in main-map px, or None where the middle is off the map: left unnamed}. A map name
     that shares its piece of land with another's (MOROCCO and ALGERIA, both on French Africa) keeps its own spot."""
-    if not J.get('country_middle', True): return {}, [], {}, {}
+    if not J.get('country_middle', True): return {}, [], {}, {}, {}
     from shapely.geometry import Polygon, Point, box as sbox
     from shapely.ops import unary_union, polylabel
     from shapely.prepared import prep
@@ -99,12 +99,13 @@ def country_middles(J, LAYERS, px, lonlat, path, cam, W, H):
     # (the route as points at most half a map pixel apart, so a long straight stretch of it, a sea lane, is not missed between two
     #  of its corners)
     R = np.concatenate([np.linspace(R[i], R[i + 1], max(2, int(np.hypot(*(R[i + 1] - R[i])) / 0.5) + 1))[:-1] for i in range(len(R) - 1)] + [R[-1:]])
-    out = {}
+    out, areas = {}, {}
     for t, (n, j) in piece.items():
         if (n, j) in shared: continue
         g = dict(lands)[n]; q = list(getattr(g, 'geoms', [g]))[j]
         ring = lambda cs: [tuple(px(a, b)) for a, b in cs]
         poly = Polygon(ring(q.exterior.coords), [ring(i.coords) for i in q.interiors]).buffer(0).simplify(0.3)
+        areas[t] = round(float(poly.area), 1)
         m = polylabel(poly, tolerance=0.5); mx, my = m.x, m.y
         if not (0 <= mx <= W and 0 <= my <= H): out[t] = None; continue
         # the zoom the camera mostly has with this spot on the picture (none: it is never on it, nothing to keep clear of)
@@ -119,7 +120,7 @@ def country_middles(J, LAYERS, px, lonlat, path, cam, W, H):
                 if not hits(mx, my): break
                 # (never further than about a third of the country's size from its middle: kept clear at the camera's furthest-out
                 #  zooms, AUSTRIA went to its far western tip; a name the line crosses for a moment is better than a name at the edge)
-                pp = prep(poly); stp = hh / 2; n_ = int(3 * hw / stp); best = None; dm2 = (0.3 * math.sqrt(poly.area)) ** 2
+                pp = prep(poly); stp = hh / 2; n_ = int(3 * hw / stp); best = None; dm2 = (0.15 * math.sqrt(poly.area)) ** 2   # (a sixth, not a third: LITHUANIA sat low in its corner; the owner, Dec 14)
                 cand = sorted(((i * stp) ** 2 + (k_ * stp) ** 2, mx + i * stp, my + k_ * stp) for i in range(-n_, n_ + 1) for k_ in range(-n_, n_ + 1)
                               if (i * stp) ** 2 + (k_ * stp) ** 2 <= dm2)
                 for tier in (0, 1):
@@ -131,7 +132,9 @@ def country_middles(J, LAYERS, px, lonlat, path, cam, W, H):
         out[t] = [round(float(mx), 1), round(float(my), 1)]
     print('  country names:', ', '.join(f'{t} {"off the map" if v is None else "%.2f,%.2f" % tuple(lonlat(*v))}' for t, v in out.items()), file=sys.stderr)
     more, alts, seen = country_spots(J, LAYERS, lands, piece, shared, out, px, R, cam, W, H, spec)
-    return out, more, alts, seen
+    areas.update({m['name']: m['a'] for m in more})
+    rn = J.get('rename') or {}; areas.update({rn[t]: a for t, a in list(areas.items()) if t in rn})
+    return out, more, alts, seen, areas
 
 # (the owner, Dec 14 (Canada set by Toronto): "if you can't see it because it's in the middle of the country then so be it")
 NO_ALTS = {'CANADA'}
@@ -177,7 +180,7 @@ def country_spots(J, LAYERS, lands, piece, shared, out, px, R, cam, W, H, spec):
                 zt = float(np.percentile(C2[on_, 2], 75)) if on_.any() else 1.0; hw, hh = (len(t) * 26.5 + 20) / 2 / zt, 18 / zt
                 bx_ = sbox(main[0] - hw, main[1] - hh, main[0] + hw, main[1] + hh)
                 if P0.intersection(bx_).area < 0.6 * bx_.area: main = None      # (most of the name inside: BELGIUM yes, LUXEMBOURG no)
-            if main and t not in hide: more.append({'name': t, 'x': main[0], 'y': main[1]})
+            if main and t not in hide: more.append({'name': t, 'x': main[0], 'y': main[1], 'a': round(float(P0.area), 1)})
         else: continue
         T_ = rn.get(t, t)
         if T_ in hide: continue
@@ -194,25 +197,21 @@ def country_spots(J, LAYERS, lands, piece, shared, out, px, R, cam, W, H, spec):
         Rs = R[(np.abs(R[:, 0] - cx) < h_) & (np.abs(R[:, 1] - cy) < h_)]; Rs = scr(Rs); Ss = scr(STP)
         for T_, polys, main in jobs:
             hw, hh = (len(T_) * 26.5 + 20) / 2, 18
+            mon = bool(main) and safe.contains(Point(M[0] * main[0] + M[1] * main[1] + M[4], M[2] * main[0] + M[3] * main[1] + M[5]))
             for P0 in polys:
                 if not P0.intersects(vb): continue
                 vis = affine_transform(P0.intersection(vb), M).intersection(safe)
-                if vis.is_empty or vis.area < 0.03 * AS: continue
+                if vis.is_empty or vis.area < 0.06 * AS: continue
                 big = max(getattr(vis, 'geoms', [vis]), key=lambda q: q.area)
-                if big.geom_type != 'Polygon' or big.area < 0.03 * AS: continue
-                pp = prep(big); o = polylabel(big, tolerance=1.0); x0, y0, x1, y1 = big.bounds
-                g_ = [(x, y) for x in np.arange(x0 + hw * 0.8, x1 - hw * 0.8 + 1, hh) for y in np.arange(y0 + hh, y1 - hh + 1, hh)]
-                g_.sort(key=lambda p: (p[0] - o.x) ** 2 + (p[1] - o.y) ** 2)
-                fit = lambda x, y: pp.contains(sbox(x - 0.8 * hw, y - 0.7 * hh, x + 0.8 * hw, y + 0.7 * hh))
-                road = lambda x, y: len(Rs) and bool(((np.abs(Rs[:, 0] - x) < hw + 8) & (np.abs(Rs[:, 1] - y) < hh + 8)).any())
-                stopn = lambda x, y: len(Ss) and bool(((np.abs(Ss[:, 0] - x) < hw + 110) & (np.abs(Ss[:, 1] - y) < hh + 34)).any())
-                best = None
-                for tier in (0, 1, 2):
-                    for x, y in g_[:900]:
-                        if fit(x, y) and (tier > 1 or not stopn(x, y)) and (tier > 0 or not road(x, y)): best = (x, y); break
-                    if best: break
-                if not best: continue
+                if big.geom_type != 'Polygon' or big.area < 0.06 * AS: continue
+                # the middle of the part on the picture, as it is: not pushed aside off his route or his stops (the owner, Dec 14:
+                # LATVIA pushed away from Riga to the country's eastern edge, UNITED STATES off to one side: "how are these off
+                # center"); only if the name is (nearly) all inside that part there
+                o = polylabel(big, tolerance=1.0); bx_ = sbox(o.x - hw, o.y - hh, o.x + hw, o.y + hh)
+                if big.intersection(bx_).area < 0.85 * bx_.area: continue
+                best = (o.x, o.y)
                 seen.setdefault(T_, []).append(f)
+                if mon: continue                        # (its middle is on the picture: the middle is used)
                 dx, dy = best[0] - SW / 2, best[1] - SH / 2; mx, my = cx + (c_ * dx + s_ * dy) / z, cy + (-s_ * dx + c_ * dy) / z
                 if main and math.hypot(mx - main[0], my - main[1]) * z < hw: continue
                 L_ = alts.setdefault(T_, [])
@@ -615,7 +614,7 @@ def build(J):
                   for q in J.get('labels_add', [])]
     # a country's name put at a place of the itinerary's choosing ('label_xy': {name: (lon, lat)}; Nazi Germany in the France
     # clip, where the sharper map's own spot is at the far west of the country)
-    (label_xy, countries_more, country_alts, country_seen), labels_hide = country_middles(J, LAYERS, px, lonlat, path, out_cam, W, H), list(J.get('labels_hide', []))
+    (label_xy, countries_more, country_alts, country_seen, country_area), labels_hide = country_middles(J, LAYERS, px, lonlat, path, out_cam, W, H), list(J.get('labels_hide', []))
     json.dump({'seen': country_seen, 'alts': country_alts, 'more': countries_more}, open(f'out/{J["name"] if "name" in J else sys.argv[1]}_countries.json', 'w'))   # (for checking)
     for n_, v_ in list(label_xy.items()):
         if v_ is None:
@@ -647,7 +646,7 @@ def build(J):
         for t in json.load(open(f'out/{cv}.json')).get('towns', []):
             if jewish(t[2]) != t[2]: rename[t[2]] = jewish(t[2])
     rename.update({'Goteborg': 'Göteborg'}); rename.update(J.get('rename', {}))
-    return {'canvas': J['canvas'], 'zones': zones, 'rename': rename, 'marks': marks, 'layers': [{k_: v for k_, v in L.items() if k_ in ('canvas', 's', 'x0', 'y0', 'z0')} for L in LAYERS], 'title': J.get('title', ''), 'tint': J.get('tint', {}), 'stop_date': J.get('stop_date'), 'town_from': town_from, 'name_scale': nsc, 'labels_add': labels_add, 'labels_slide': J.get('labels_slide', []), 'labels_hide': labels_hide, 'zfar': J.get('zfar', 2.5), 'labels_tight': J.get('labels_tight', []), 'labels_small': J.get('labels_small', []), 'town_zoom_slack': J.get('town_zoom_slack'), 'label_xy': label_xy, 'countries_more': countries_more, 'country_alts': country_alts, 'labels_until': labels_until, 'year_until': J.get('year_until'), 'name_zone': nz, 'name_full': J.get('name_full', []), 'sides': J.get('sides', {}), 'month_only': J.get('month_only'),
+    return {'canvas': J['canvas'], 'zones': zones, 'rename': rename, 'marks': marks, 'layers': [{k_: v for k_, v in L.items() if k_ in ('canvas', 's', 'x0', 'y0', 'z0')} for L in LAYERS], 'title': J.get('title', ''), 'tint': J.get('tint', {}), 'stop_date': J.get('stop_date'), 'town_from': town_from, 'name_scale': nsc, 'labels_add': labels_add, 'labels_slide': J.get('labels_slide', []), 'labels_hide': labels_hide, 'zfar': J.get('zfar', 2.5), 'labels_tight': J.get('labels_tight', []), 'labels_small': J.get('labels_small', []), 'town_zoom_slack': J.get('town_zoom_slack'), 'label_xy': label_xy, 'countries_more': countries_more, 'country_alts': country_alts, 'country_area': country_area, 'labels_until': labels_until, 'year_until': J.get('year_until'), 'name_zone': nz, 'name_full': J.get('name_full', []), 'sides': J.get('sides', {}), 'month_only': J.get('month_only'),
             'path': [[round(p[0], 1), round(p[1], 1)] for p in path], 'pathd': [round(p[2], 1) for p in path],
             'legs': [{'d0': round(L['d0'], 1), 'd1': round(L['d1'], 1), 'mode': L['mode']} for L in legs],
             'places': list(places.values()), 'captions': caps,
