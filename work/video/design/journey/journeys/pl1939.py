@@ -6,12 +6,24 @@
 # Adar I; in New York, Pier 97, on Monday 8 Adar II, ashore Tuesday 9 Adar II at 11:30.
 # Not recorded, drawn as the lines ran then and marked so: the line from Berlin to Riga (by Königsberg, Tilsit, Shavel, Mitau);
 # the hours of the flight, the train to Göteborg and the sailings. The ship's track is the usual one north of Scotland.
-# Who held the ground (Sep - Oct 1939): zones1939.py, from the owner's "World War II Every Day" video (Poland's and the Soviets'
-# areas traced day by day; our own coasts and borders). Captions: only the approved steps (vey-route-rescue, vey-e271).
+# Who held the ground (Sep - Oct 1939): zones1939.py, from the days the towns were taken (sources there), filled in smoothly
+# between them, with the clock slowed on the busy days so the fronts slide (out/zones1939_pace.json). Captions: only the approved
+# steps (vey-route-rescue, vey-e271).
 import datetime as _dt
 def _even(a, b, sec, n):   # a span cut into n equal pieces (from, to, seconds)
     A, B = _dt.datetime.fromisoformat(a), _dt.datetime.fromisoformat(b); c = [A + (B - A) * k / n for k in range(n + 1)]
     return [(c[k].isoformat(timespec='minutes'), c[k + 1].isoformat(timespec='minutes'), sec / n) for k in range(n)]
+def _paced(a, b, path='out/zones1939_pace.json'):
+    """the war at the pace zones1939.py works out (each half day the time its fronts need to slide at about 2 px a frame, the
+    quiet days at the base pace): pieces of half a day (from, to, seconds). Without the file, one even pace"""
+    import json, os
+    if not os.path.exists(path): return _even(a, b, 14.0, 12)
+    P_ = json.load(open(path)); d0 = _dt.datetime.fromisoformat(P_['day0']); sp = P_['sec_per_day']; st = P_['step']
+    A, B = _dt.datetime.fromisoformat(a), _dt.datetime.fromisoformat(b); out = []; t = A
+    while t < B:
+        k = int((t - d0).total_seconds() / 86400 / st); u = min(B, d0 + _dt.timedelta(days=(k + 1) * st))
+        out.append((t.isoformat(timespec='minutes'), u.isoformat(timespec='minutes'), sp[min(k, len(sp) - 1)] * (u - t).total_seconds() / 86400)); t = u
+    return out
 JOURNEY = {
  'canvas': 'w1939', 'north_up': False, 'sharp': 1.25, 'simplify': 0.15, 'smooth': 2,
  # (m1930us: the sharp map of the American northeast made for rr1930, in the same projection, so the camera can close in on
@@ -78,14 +90,15 @@ JOURNEY = {
  # (short stops so the long captions can be read: leaving Warsaw, arriving in New York; none at Otvotsk, so the invasion
  # never stops)
  'holds': [('1939-12-14T20:00', 2.0), ('1940-03-18T12:00', 1.0)],
- # the invasion at a set pace: five weeks in about fourteen seconds; the rest of the stays quick. Cut into pieces of a few
- # days (as in ru1915), so the clock stays even through it: one long span bent the clock, slow at first and racing at the end
- 'spans': _even('1939-08-31T18:00', '1939-10-06T00:00', 14.0, 12),
+ # the war at the pace zones1939.py works out, so the fronts slide evenly (the owner, Dec 13: "I hate jumps"), on to 13 Oct,
+ # when the Germans were back at the Bug everywhere; the rest of the stays quick
+ 'spans': _paced('1939-08-31T18:00', '1939-10-13T18:00'),
+ 'clock_smooth': 0.6,   # (journey.py: the clock's speed changes smoothly, never overshooting)
  'stay': (0.4, 0.45), 'speed': 300, 'cam_speed': 450, 'passes': 8, 'ramp': 0.6, 'run_floor': 1.6, 'tail': 3.5,
  'captions': [
   # (approved by the owner, Dec 13: Otvotsk and Warsaw are both in Poland, so not 'leaves', which read as an escape)
   dict(text='The Nazis invade Poland, and the war begins. Days later the Frierdiker Rebbe moves from Otvotsk to nearby Warsaw', **{'from': '1939-08-31T18:00', 'to': '1939-09-12T00:00'}),
-  dict(text='Nazi bombing sets the house he is in on fire, and he escapes to another part of the city. He stays in Warsaw through the siege and the bombing', **{'from': '1939-09-13T00:00', 'to': '1939-10-08T00:00'}),
+  dict(text='Nazi bombing sets the house he is in on fire, and he escapes to another part of the city. He stays in Warsaw through the siege and the bombing', **{'from': '1939-09-13T00:00', 'to': '1939-10-13T18:00'}),
   dict(text='After a huge rescue effort by chassidim in America, who reached the highest levels of the U.S. government, the Frierdiker Rebbe and his family are brought out of Nazi-occupied Warsaw. Three days later they reach Riga', **{'from': '1939-12-14T12:00', 'to': '1939-12-19T00:00'}),
   # (the owner, Dec 13: say he flew; veyadata: Monday 24 Adar I by air to Stockholm)
   dict(text='He flies from Riga to Stockholm, and from there sails for New York', **{'from': '1940-03-04T06:00', 'to': '1940-03-18T12:00'}),
