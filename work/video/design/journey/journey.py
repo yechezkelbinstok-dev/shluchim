@@ -487,6 +487,8 @@ def build(J):
     # towns named only from a date (TOWN_FROM): -1 for after the clip, else the frame it comes in at (0 = from the start)
     town_from = {n: (-1 if D(d) > dates[-1] else int(np.searchsorted(np.array(dates, dtype='datetime64[ms]'), np.datetime64(D(d)))))
                  for n, d in TOWN_FROM.items() if D(d) > dates[0]}
+    # ('towns_hide': a map town left off in this clip: Chicoutimi, up the Saguenay, at the left edge as fr1940's ship nears America)
+    town_from.update({n: -1 for n in J.get('towns_hide', [])})
     # names that come onto the map at a date, drawn as a country's name ('labels_add': (name, lon, lat, date); Vichy France)
     # (a fifth item moves it later: [(date, lon, lat), ...], each a glide from where it was; Nazi-occupied Poland into the
     # General Government when the west is annexed)

@@ -116,4 +116,5 @@ JOURNEY = {
  'cam_sigma2': 0.3, 'ydrop': 0, 'zmax': 60, 'fit': (0.8, 0.78),
  'key': ['Warsaw', 'Riga', 'New York', 'Berlin', 'Otvotsk', 'Stockholm', 'Göteborg'],
  'importance': ['Warsaw', 'Riga', 'New York', 'Berlin', 'Stockholm', 'Göteborg', 'Otvotsk'],
+ 'sides': {'Poznan': 2, 'Warsaw': 2, 'Otvotsk': 4},
 }

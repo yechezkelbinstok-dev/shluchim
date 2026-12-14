@@ -68,7 +68,8 @@ JOURNEY = {
  'labels_add': [('VICHY FRANCE', 2.6, 44.7, '1940-06-28'), ('NAZI-OCCUPIED\nFRANCE', 0.2, 47.9, '1940-06-28'),
                 # Spain named once the camera heads for Lisbon, north of the train's line through Madrid (left at the foot of the
                 # France view, it sat under the caption there and was never shown)
-                ('SPAIN', -4.3, 41.9, '1941-05-12T14:00')],
+                # (from 9:00, as he leaves Nice: at 14:00 its fade ended just as it came in at the left edge, Dec 14 check)
+                ('SPAIN', -4.3, 41.9, '1941-05-12T09:00')],
  'labels_hide': ['SPAIN'],
  # (occupied France west of the line of his ride from Paris to Vichy, clear of it)
  'rename': {'GERMANY': 'NAZI GERMANY'},
@@ -79,9 +80,12 @@ JOURNEY = {
  'places': {'Paris': (2.352, 48.857), 'Vichy': (3.426, 46.128), 'Lyon': (4.835, 45.764), 'Marseille': (5.37, 43.296), 'Nice': (7.262, 43.71),
             'Toulouse': (1.444, 43.605), 'Cerbère': (3.166, 42.441), 'Barcelona': (2.173, 41.385), 'Madrid': (-3.704, 40.417), 'Lisbon': (-9.139, 38.722),
             'New York': (-73.991, 40.771)},
- # Marseille's name on the left of its dot, so it is clear of Nice's while the camera is still over all of France
- 'sides': {'Marseille': 1},
+ # Marseille's name below and left of its dot: clear of Nice's while the camera is still over all of France (on the left), and
+ # of the line on to Toulouse and Spain, which ran through it on the left for 10 s (Dec 14 check)
+ 'sides': {'Marseille': 5},
  'unlabelled': ['Lyon', 'Toulouse', 'Cerbère', 'Barcelona', 'Madrid'],
+ # (sat cut off at the left edge for a second, the map near still, as the ship nears America: Dec 14 check)
+ 'towns_hide': ['Chicoutimi'],
  'start': '1940-05-09T18:00',
  'legs': [
   dict(a='Paris', b='Vichy', mode='rail', dep='1940-06-10T09:00', arr='1940-06-11T18:00', ride=1.8),   # (they left Paris on Monday 4 Sivan,
