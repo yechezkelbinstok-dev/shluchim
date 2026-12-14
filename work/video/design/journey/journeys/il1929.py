@@ -32,10 +32,12 @@ JOURNEY = {
   dict(a='Kantara', b='El Arish', mode='rail', lane=True, via=c.SINAI, dep='1929-08-07T18:00', arr='1929-08-07T23:30'),
   # Beis Av: minyanim at the stations, Lod, the first sight of Yerushalayim at Battir
   dict(a='El Arish', b='Yerushalayim', mode='rail', via=['Rafah', 'Aza', 'Rechovos', 'Be’er Yaakov', 'Lod', 'Battir'], dep='1929-08-07T23:30', arr='1929-08-08T11:00'),
-  dict(a='Yerushalayim', b='Tzfas', mode='car', via=['Shechem', 'Afula', 'Teveria'], dep='1929-08-11T06:00', arr='1929-08-11T14:00'),
+  # (the two long drives north and back at a set time on screen, quicker than the calm pace's 9.4 and 6.7 s: the owner, Dec 14,
+  # too long in Eretz Yisroel)
+  dict(a='Yerushalayim', b='Tzfas', mode='car', via=['Shechem', 'Afula', 'Teveria'], dep='1929-08-11T06:00', arr='1929-08-11T14:00', ride=5.5, ease=True),
   dict(a='Tzfas', b='Meron', mode='car', dep='1929-08-12T07:00', arr='1929-08-12T07:45'),
   dict(a='Meron', b='Teveria', mode='car', dep='1929-08-12T10:00', arr='1929-08-12T11:30'),
-  dict(a='Teveria', b='Yerushalayim', mode='car', via=['Afula', 'Shechem'], dep='1929-08-12T12:30', arr='1929-08-12T19:00'),
+  dict(a='Teveria', b='Yerushalayim', mode='car', via=['Afula', 'Shechem'], dep='1929-08-12T12:30', arr='1929-08-12T19:00', ride=4.5, ease=True),
   dict(a='Yerushalayim', b='Kever Rochel', mode='car', dep='1929-08-13T08:00', arr='1929-08-13T08:30'),
   dict(a='Kever Rochel', b='Migdal Eder', mode='car', dep='1929-08-13T09:00', arr='1929-08-13T09:30'),
   dict(a='Migdal Eder', b='Chevron', mode='car', dep='1929-08-13T09:45', arr='1929-08-13T10:30'),
@@ -58,9 +60,12 @@ JOURNEY = {
   dict(a='Paris', b='Le Havre', mode='rail', dep='1929-09-11T07:00', arr='1929-09-11T10:30'),
   dict(a='Le Havre', b=(-1.6, 49.75), mode='sea', via=[(-0.3, 49.55), (-1.0, 49.68)], dep='1929-09-11T13:00', arr='1929-09-11T18:00'),
  ],
- 'holds': [('1929-07-30T08:00', 1.6), ('1929-08-08T11:00', 5.0), ('1929-08-11T14:00', 1.2), ('1929-08-13T10:30', 1.0)],
+ # (shorter: arriving in Yerushalayim 4.2 s with its caption, Tzfas and Chevron half a second: the owner, Dec 14)
+ 'holds': [('1929-07-30T08:00', 1.6), ('1929-08-08T11:00', 4.2), ('1929-08-11T14:00', 0.6), ('1929-08-13T10:30', 0.5)],
  # every trip at one calm speed on screen (px/s), easing only where he stops; no trip shorter than run_floor seconds
- 'stay': (0.28, 0.3), 'speed': 300, 'cam_speed': 450, 'passes': 8, 'ramp': 0.6, 'run_floor': 1.6, 'tail': 2.5,
+ # (shorter hops and stays round Eretz Yisroel: no trip under 1.1 s, where it was 1.6, and a little less at each stop; 18 stops
+ # took 48 s: the owner, Dec 14, "some of the stops in Israel he is at for too long")
+ 'stay': (0.22, 0.28), 'speed': 300, 'cam_speed': 450, 'passes': 8, 'ramp': 0.6, 'run_floor': 1.1, 'tail': 2.5,
  'captions': [
   dict(text='The Frierdiker Rebbe sets out from Riga for Eretz Yisroel. In Berlin the Rebbe joins him, and travels with him as far as Italy', **{'from': '1929-07-30T06:00', 'to': '1929-08-04T12:00'}),
   # shown only once he has reached Yerushalayim (owner: the kriah is not before he gets there)

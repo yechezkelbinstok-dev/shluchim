@@ -168,8 +168,17 @@ const ST = {                                     // how each kind of name looks 
 // the clip's 'name_zone' (journey.py: a box in main-map pixels and a factor): his stops inside it are drawn that much smaller
 // (Eretz Yisroel, where the stops crowd together), but not those in 'name_full' (Yerushalayim); other names keep their size
 // (owner, Dec 13: the small names were too tiny, Yerushalayim should be bigger)
-const ZST = {}, scaledSt = (st, f) => f === 1 ? st : (ZST[st.font + f] ||= { ...st, font: st.font.replace(/(\d+)px/, (m, n) => (+n * f).toFixed(1) + 'px'), size: st.size * f });
-const zoneF = L => { const z = C.name_zone; return z && L.kind === 'place' && !(L.q && L.q.small) && !(C.name_full || []).includes(L.text) && L.x >= z[0] && L.x <= z[2] && L.y >= z[1] && L.y <= z[3] ? z[4] : 1; };
+const ZST = {}, scaledSt = (st, f) => f === 1 ? st : (ZST[st.font + f] ||= { ...st, font: st.font.replace(/([\d.]+)px/, (m, n) => (+n * f).toFixed(1) + 'px'), size: st.size * f });
+const zoneF = L => { const z = C.name_zone, q = nsOf(L); return (q && q[5] && !(L.q && L.q.small) ? q[5] : 1) * (z && L.kind === 'place' && !(L.q && L.q.small) && !(C.name_full || []).includes(L.text) && L.x >= z[0] && L.x <= z[2] && L.y >= z[1] && L.y <= z[3] ? z[4] : 1); };
+// the clip's 'name_scale' (journey.py: boxes in main-map pixels, each with a zoom zref and a factor): his stops (and the stations
+// he passes) inside a box take its factor, and with the camera further out than zref they shrink with the map (zoom / zref), so
+// from far away they are small, never their full size over a whole country, and, shrinking with the map, they keep clear of each
+// other at every zoom they clear at zref: no name has to come in on the picture as the camera closes in (the owner, Dec 14:
+// "why are the place names so massive in America, especially from so far away when he's sailing there")
+const nsOf = L => { if (L.kind !== 'place' && L.kind !== 'mark') return null; for (const q of C.name_scale || []) if (L.x >= q[0] && L.x <= q[2] && L.y >= q[1] && L.y <= q[3]) return q; return null; };
+const kzOf = (L, s) => { if (L.nsq === undefined) L.nsq = nsOf(L); return L.nsq ? Math.min(1, s / L.nsq[4]) : 1; };
+// (text that small fades with it: gone below 5 px, whole from 12 px, so a name far off is a speck, not a smudge of letters)
+const kzA = (L, k) => k >= 1 ? 1 : Math.min(1, Math.max(0, (sty(L).size * k - 5) / 7));
 // (a country's name on two lines: NAZI-OCCUPIED over the country is spaced closer, so it stays inside the land it names; at 5 it
 // still ran over Belgium's border into Germany. The country's own name below keeps the usual spacing)
 ST.country2 = { ...ST.country, ls: 3 };
@@ -210,6 +219,8 @@ function buildLabels() {
     for (const o of LAB.slice().sort((a, b) => a.prio - b.prio || a.rank - b.rank)) { const zf = zoneF(o); o.zf = 1; const st = sty(o); let bi = -1;
       g.font = st.font; g.letterSpacing = st.ls + 'px'; o.w = textW(o.text); g.letterSpacing = '0px';
       const cam = nearCam(o.x, o.y); o.rot = cam[3]; o.zt = clamp(cam[2], o.zmin, Math.min(o.zmax, 30));
+      // (a name the clip shrinks with name_scale takes its side at the zoom where it is full size, where that layout holds)
+      { const q = nsOf(o); if (q) o.zt = Math.max(o.zt, Math.min(q[4], cam[2])); }
       const clash = (o) => done.filter(A => { const z = o.zt, c = Math.cos(o.rot), s_ = Math.sin(o.rot), dx = o.x - A.x, dy = o.y - A.y, sx = (c * dx - s_ * dy) * z, sy = (s_ * dx + c * dy) * z, b = boxOf(o);
         return sx + b[0] < A.b[2] + PAD && sx + b[2] > A.b[0] - PAD && sy + b[1] < A.b[3] + PAD && sy + b[3] > A.b[1] - PAD; }).length;
       if (o.al !== 'center') { const opts = SIDE(st.dot, st.size); let best = 0, bn = Infinity;
@@ -301,11 +312,13 @@ function labelTimeline() {
   // name; one that would stay under them longer is not on the map for that stretch
   const GM = 6, PASS = 150, DB = Array.from({ length: NF }, (_, f) => dateBoxAt(f)), CB = Array.from({ length: NF }, (_, f) => { const c = capAt(f); return c && c.box; });
   const xs = new Float32Array(NF), ys = new Float32Array(NF), near = new Uint8Array(NF), on = new Uint8Array(NF), zok = new Uint8Array(NF);
+  const B0 = new Float32Array(NF), B1 = new Float32Array(NF), B2 = new Float32Array(NF), B3 = new Float32Array(NF), KZ = new Float32Array(NF);   // its box at each frame (name_scale)
   for (const L of order) { const b = L.b, soft = L.kind === 'country' || L.kind === 'region', zlo = L.kind === 'town' ? L.zmin / ZS : L.zmin;
     for (let f = 0; f < NF; f++) { const lx = L.xf ? L.xf[f] : L.x, ly = L.yf ? L.yf[f] : L.y, x = CO[f] * lx - SI[f] * ly + OX[f], y = SI[f] * lx + CO[f] * ly + OY[f]; xs[f] = x; ys[f] = y;
+      const kk = kzOf(L, SC[f]); KZ[f] = kk; B0[f] = b[0] * kk; B1[f] = b[1] * kk; B2[f] = b[2] * kk; B3[f] = b[3] * kk;
       zok[f] = SC[f] >= zlo && SC[f] <= L.zmax;
-      near[f] = (L.f0 === undefined || f >= L.f0) && (L.f1 === undefined || f < L.f1 + 60) && (!soft || zok[f]) && x + b[2] > -MX && x + b[0] < SW + MX && y + b[3] > -MX && y + b[1] < SH + MX;
-      on[f] = x + b[2] > -IN && x + b[0] < SW + IN && y + b[3] > -IN && y + b[1] < SH + IN; }
+      near[f] = (L.f0 === undefined || f >= L.f0) && (L.f1 === undefined || f < L.f1 + 60) && (!soft || zok[f]) && x + B2[f] > -MX && x + B0[f] < SW + MX && y + B3[f] > -MX && y + B1[f] < SH + MX;
+      on[f] = x + B2[f] > -IN && x + B0[f] < SW + IN && y + B3[f] > -IN && y + B1[f] < SH + IN; }
     // a name cut off at the edge of the picture for more than a moment (the camera standing still with it half out: Harrisburg and
     // Washington as pl1939 ends, Denmark in the Poland view) is not on the map there; it comes in once it is wholly on the picture.
     // Sliding past the edge as the camera moves (under PASS/2 frames) it stays
@@ -314,19 +327,24 @@ function labelTimeline() {
     // so it never fades on the picture at the edge (the owner, Dec 13: the American towns faded in at the edge, Boston and
     // Chicoutimi flashing for a quarter of a second, as the camera drifted west to New York)
     const still = k => k > 0 && Math.abs(xs[k] - xs[k - 1]) + Math.abs(ys[k] - ys[k - 1]) < 0.4;
-    const cut = k => on[k] && still(k) && (xs[k] + b[0] < -2 || xs[k] + b[2] > SW + 2 || ys[k] + b[1] < -2 || ys[k] + b[3] > SH + 2);
+    const cut = k => on[k] && still(k) && (xs[k] + B0[k] < -2 || xs[k] + B2[k] > SW + 2 || ys[k] + B1[k] < -2 || ys[k] + B3[k] > SH + 2);
     for (let k = 0; k < NF;) { if (!(near[k] && cut(k))) { k++; continue; } let q = k; while (q < NF && near[q] && cut(q)) q++;
       if (q - k > PASS / 2) { let a0 = k, a1 = q;
         if (L.kind !== 'place' && L.kind !== 'mark') { while (a0 > 0 && near[a0 - 1]) a0--; while (a1 < NF && near[a1]) a1++; }
+        // (a stop's name, off from where it came onto the picture to where it is wholly off it again, so it never fades out or in
+        // half hidden at the edge either: Washington at the bottom left as he lands in New York, Boston and Chicago at the edges
+        // (the owner, Dec 14))
+        else { while (a0 > 0 && near[a0 - 1] && on[a0 - 1]) a0--; while (a1 < NF && near[a1] && on[a1]) a1++; }
         for (let j = a0; j < a1; j++) near[j] = 0; }
       k = q; }
     const v = new Uint8Array(NF), a = new Float32Array(NF), fits = new Uint8Array(NF), und = new Uint8Array(NF);
-    const under = k => { const bk = [xs[k] + b[0], ys[k] + b[1], xs[k] + b[2], ys[k] + b[3]]; return gap(bk, DB[k]) < GM || (CB[k] && gap(bk, CB[k]) < GM); };
+    const under = k => { const bk = [xs[k] + B0[k], ys[k] + B1[k], xs[k] + B2[k], ys[k] + B3[k]]; return gap(bk, DB[k]) < GM || (CB[k] && gap(bk, CB[k]) < GM); };
     // (a name and the one it hands over to, the plain name and the occupied one at the same date, cross-fade in place)
     const swap = A => (A.f1 !== undefined && L.f0 !== undefined && Math.abs(A.f1 - L.f0) <= 2) || (L.f1 !== undefined && A.f0 !== undefined && Math.abs(L.f1 - A.f0) <= 2);
-    const room = k => { for (const [ax, ay, A] of at[k]) { const c = A.b; if (swap(A)) continue;
-      if (xs[k] + b[0] < ax + c[2] + PAD && xs[k] + b[2] > ax + c[0] - PAD && ys[k] + b[1] < ay + c[3] + PAD && ys[k] + b[3] > ay + c[1] - PAD) return false; } return true; };
-    const take = (f, e, fin, fout) => { for (let k = f; k < e; k++) { v[k] = 1; if (on[k]) at[k].push([xs[k], ys[k], L]);
+    // (the gap between two names shrinks with them: name_scale)
+    const room = k => { const P_ = PAD * KZ[k]; for (const [ax, ay, A, c] of at[k]) { if (swap(A)) continue;
+      if (xs[k] + B0[k] < ax + c[2] + P_ && xs[k] + B2[k] > ax + c[0] - P_ && ys[k] + B1[k] < ay + c[3] + P_ && ys[k] + B3[k] > ay + c[1] - P_) return false; } return true; };
+    const take = (f, e, fin, fout) => { for (let k = f; k < e; k++) { v[k] = 1; if (on[k]) at[k].push([xs[k], ys[k], L, [B0[k], B1[k], B2[k], B3[k]]]);
       a[k] = Math.min(f === 0 || f === L.f0 ? 1 : ease((k - f + 1) / fin), e === NF || e === L.f1 + 60 ? 1 : ease((e - k) / fout)); } };
     for (let f = 0; f < NF;) { if (!near[f]) { f++; continue; } let e = f; while (e < NF && near[e]) e++;
       let ok = true;
@@ -336,10 +354,10 @@ function labelTimeline() {
       // (the same for a town whose dot is off the picture: Hartford and Providence against Boston and New York, still out past
       // the left edge as the camera closes in on New York, were left off for good though the clash was never on the picture)
       const edge = k => (soft || L.kind === 'town') && (xs[k] < 0 || xs[k] > SW || ys[k] < 0 || ys[k] > SH);
-      const roomEdge = k => { for (const [ax, ay, A] of at[k]) { const c = A.b; if (swap(A)) continue;
+      const roomEdge = k => { for (const [ax, ay, A, c] of at[k]) { if (swap(A)) continue;
         // (out at the edge, only names that really overlap on the picture: Hartford a pixel under Boston as both slide in)
-        const x0 = Math.max(xs[k] + b[0], ax + c[0], 0), x1 = Math.min(xs[k] + b[2], ax + c[2], SW),
-              y0 = Math.max(ys[k] + b[1], ay + c[1], 0), y1 = Math.min(ys[k] + b[3], ay + c[3], SH);
+        const x0 = Math.max(xs[k] + B0[k], ax + c[0], 0), x1 = Math.min(xs[k] + B2[k], ax + c[2], SW),
+              y0 = Math.max(ys[k] + B1[k], ay + c[1], 0), y1 = Math.min(ys[k] + B3[k], ay + c[3], SH);
         if (x0 < x1 && y0 < y1) return false; } return true; };
       for (let k = f; k < e; k++) { fits[k] = !on[k] || (zok[k] && (edge(k) ? roomEdge(k) : room(k))); und[k] = on[k] && under(k); }
       for (let k = f; k < e;) { if (!und[k]) { k++; continue; } let q = k; while (q < e && und[q]) q++; if (q - k > (L.kind === 'place' || L.kind === 'mark' ? PASS : PASS / 2)) for (let j = k; j < q; j++) fits[j] = 0; k = q; }
@@ -356,7 +374,9 @@ function labelTimeline() {
         // only the longer, so a name never goes out and straight back in
         const sts = [];
         for (let k = f; k < e;) { if (!fits[k]) { k++; continue; } let q = k; while (q < e && fits[q]) q++;
-          if (q - k >= 90 || k === 0 || q === NF) sts.push([k, q]); k = q; }
+          // (and only where it comes and goes off the picture: never fading in or out on it, not even half hidden at the edge
+          // (the owner, Dec 14: Philadelphia, Springfield and Worcester "still clip in... even while some of them are half hidden"))
+          if ((q - k >= 90 || k === 0 || q === NF) && (k === f || k === 0 || !on[k]) && (q === e || q === NF || !on[q - 1])) sts.push([k, q]); k = q; }
         for (let i = 1; i < sts.length;) { if (sts[i][0] - sts[i - 1][1] >= 240) { i++; continue; }
           const keep = (sts[i][1] - sts[i][0] > sts[i - 1][1] - sts[i - 1][0]) ? i : i - 1; sts.splice(keep === i ? i - 1 : i, 1); i = Math.max(1, i - 1); }
         for (const [k, q] of sts) take(k, q, 30, 30); }
@@ -535,26 +555,28 @@ function draw(t) {
     const za = L.af ? L.af[f] : alphaAt(L, s);
     // a name sliding under the date or the caption fades as it goes beneath them (over its last 24 px), never drawn across
     // their text (Denmark under the date as pl1939 pulls back)
-    const bx = [x + L.b[0], y + L.b[1], x + L.b[2], y + L.b[3]], c01 = v => Math.min(1, Math.max(0, v));
+    const kz = kzOf(L, s), bx = [x + L.b[0] * kz, y + L.b[1] * kz, x + L.b[2] * kz, y + L.b[3] * kz], c01 = v => Math.min(1, Math.max(0, v));
     let ua = c01(gap(bx, dateBoxAt(f)) / 24); if (capBox) ua = Math.min(ua, 1 - capA * (1 - c01(gap(bx, capBox) / 24)));
-    vis.push({ L, x, y, ta, za, ua }); }
-  for (const { L, x, y, ta, za } of vis) { const st = sty(L); if (!st.dot) continue;
-    // a stop's dot stays once he has been there (it marks the route); before that it comes and goes with its name
-    const reached = (L.kind === 'place' || L.kind === 'mark') && dist >= (L.kind === 'place' ? L.q.visits[0] : L.q.d) - 0.3;
-    const a = reached ? ta : ta * za; if (a < 0.01) continue;
+    vis.push({ L, x, y, ta, za, ua, kz }); }
+  for (const { L, x, y, ta, za, kz } of vis) { const st0 = sty(L); if (!st0.dot) continue; const st = { ...st0, dot: st0.dot * Math.max(0.5, kz) };
+    // his stops' dots (and the stations he passes) are on the map from the start, whether or not there is room for the name:
+    // before, a stop's dot came and went with its name, so a stop with no room for its name (Bnei Brak, next to Petach Tikva)
+    // had its dot appear from nowhere as he got there (the owner, Dec 14). A town's dot comes and goes with its name
+    const stop = L.kind === 'place' || L.kind === 'mark';
+    const a = stop ? ta : ta * za; if (a < 0.01) continue;
     g.save(); g.globalAlpha = a; if (L.kind === 'place' && !townish(L)) { g.shadowColor = 'rgba(0,0,0,0.3)'; g.shadowBlur = 4; g.shadowOffsetY = 1; }
     g.fillStyle = '#fbf9f4'; g.beginPath(); g.arc(x, y, st.dot, 0, 7); g.fill(); g.shadowColor = 'transparent';
     g.fillStyle = townish(L) ? 'rgba(33,29,26,0.8)' : INK; g.beginPath(); g.arc(x, y, townish(L) ? st.dot * 0.75 : st.dot * 0.58, 0, 7); g.fill(); g.restore(); }
   { const [x, y] = W2S(hx, hy); g.save(); g.shadowColor = 'rgba(0,0,0,0.35)'; g.shadowBlur = 5; g.fillStyle = '#fbf9f4'; g.beginPath(); g.arc(x, y, 9.5, 0, 7); g.fill();
     g.shadowColor = 'transparent'; g.fillStyle = ROUTE; g.beginPath(); g.arc(x, y, 7, 0, 7); g.fill(); g.fillStyle = '#fbf9f4'; g.beginPath(); g.arc(x, y, 2.6, 0, 7); g.fill(); g.restore(); }
-  for (const { L, x, y, ta, za, ua } of vis) { const a = ta * za * ua; if (a < 0.01) continue; const st = sty(L);
+  for (const { L, x, y, ta, za, ua, kz } of vis) { const a = ta * za * ua * kzA(L, kz); if (a < 0.01) continue; const st = kz < 1 ? scaledSt(sty(L), Math.round(kz * 100) / 100) : sty(L);
     g.save(); g.globalAlpha = a; g.font = st.font; g.letterSpacing = st.ls + 'px';
     if (L.al === 'center') { g.textAlign = 'center'; const ls = L.text.split('\n');
       // (a two-line country name: only the long first line, NAZI-OCCUPIED, is set tighter; the country's own name below keeps
       // the usual spacing, so where a plain name hands over in place (Belgium) it stays the same word)
       const ls2 = st === ST.country2 || (L.kind === 'country' && ls.length > 1) ? st.ls * ST.country.ls / ST.country2.ls : st.ls;
       ls.forEach((t, i) => { g.letterSpacing = (i > 0 ? ls2 : st.ls) + 'px'; halo(g, t, x, y + (i - (ls.length - 1) / 2) * LH * st.size, st.fill, st.a, st.blur); }); }
-    else { const [dx, dy, al] = L.sd; g.textAlign = al; halo(g, L.text, x + dx, y + dy, st.fill, st.a, st.blur); }
+    else { const [dx, dy, al] = L.sd; g.textAlign = al; halo(g, L.text, x + dx * kz, y + dy * kz, st.fill, st.a, st.blur * Math.max(0.4, kz)); }
     g.restore(); }
   g.letterSpacing = '0px'; g.textAlign = 'left';
   // date

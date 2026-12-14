@@ -37,6 +37,16 @@ JOURNEY = {
  'box': (-96, 29, 37, 58.5),
  'places': dict(c.PLACES, **US['places'], **{'Bremerhaven': (8.58, 53.54), 'Hannover': (9.73, 52.37), 'Marienbad': (12.70, 49.96)}),
  'name_zone': IL['name_zone'], 'name_full': IL['name_full'],
+ # his stops at their full size only with the camera close in (zoom zref), smaller with the map as it pulls back (journey.html
+ # 'name_scale'), so from out over the Atlantic they are specks, not names the size of a state, and none has to come in on the
+ # picture as the camera closes in on New York (the owner, Dec 14: "why are the place names so massive in America, especially from
+ # so far away when he's sailing there", and Philadelphia, Springfield and Worcester still came in on the picture). America's
+ # names are also a little smaller (0.85). The crowd round Tel Aviv is at full size only at the camera's closest there (90)
+ 'name_scale': [(34.70, 31.98, 34.95, 32.15, 90, 1.0), (34.2, 29.5, 36.0, 33.4, 38, 1.0),
+                (-93.0, 36.0, -82.5, 45.0, 4.0, 0.85), (-80.0, 36.0, -69.0, 45.0, 6.0, 0.85)],
+ # Washington's dot kept a little inside the left edge while he lands in New York and stays there, so its name is wholly on the
+ # picture: half out at the edge it would have had to be left off, and he goes there in January (journey.py 'keep_in')
+ 'keep_in': [('Washington', '1929-09-17T12:00', '1929-12-15T12:00', (0.012, 0.0, 1.0, 1.0))],
  'passed': IL['passed'],
  # Worcester (a stop at the station, between Boston and Springfield) in the smaller type, so it has room at every zoom
  'small': ['Worcester'],

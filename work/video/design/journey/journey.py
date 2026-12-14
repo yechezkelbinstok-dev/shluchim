@@ -302,6 +302,12 @@ def build(J):
             PXY = np.array([[p[0], p[1]] for p in path], float); hxy = np.stack([np.interp(dist, pd_, PXY[:, 0]), np.interp(dist, pd_, PXY[:, 1])], 1)
             sx0, sy0, sx1, sy1 = J.get('safe', (0.16, 0.19, 0.84, 0.79)); bx0, bx1, by0, by1 = (sx0 - 0.5) * SW, (sx1 - 0.5) * SW, (sy0 - 0.5) * SH, (sy1 - 0.5) * SH
             ks = int(0.6 * FPS); kw = np.exp(-np.arange(-3 * ks, 3 * ks + 1)**2 / (2 * ks * ks)); kw /= kw.sum()
+            # ('keep_in': a stop's dot kept inside a box of the picture between two dates, where the camera would otherwise stand
+            #  with its name half out at the edge, which would leave the stop unnamed when he gets there: Washington at the left
+            #  edge as he lands in New York in rr1930)
+            KI = []
+            for nm_, d0_, d1_, bx_ in J.get('keep_in', []):
+                m_ = np.array([D(d0_) <= dt <= D(d1_) for dt in dates]); q_ = px(*P[nm_]); KI.append((m_, q_, bx_))
             for _ in range(12):
                 cx, cy, lz = cam[:, 0], cam[:, 1], cam[:, 2]; r = np.zeros(NF)
                 if J.get('north_up'):
@@ -309,6 +315,10 @@ def build(J):
                 cr, sr = np.abs(np.cos(r)), np.abs(np.sin(r)); z = np.maximum(np.exp(lz), np.maximum((SW * cr + SH * sr) / W, (SW * sr + SH * cr) / H))
                 c_, s_ = np.cos(r), np.sin(r); dx, dy = hxy[:, 0] - cx, hxy[:, 1] - cy; x = z * (c_ * dx - s_ * dy); y = z * (s_ * dx + c_ * dy)
                 ex = np.where(x < bx0, bx0 - x, np.where(x > bx1, bx1 - x, 0.0)); ey = np.where(y < by0, by0 - y, np.where(y > by1, by1 - y, 0.0))
+                for m_, q_, bx_ in KI:
+                    qx = z * (c_ * (q_[0] - cx) - s_ * (q_[1] - cy)); qy = z * (s_ * (q_[0] - cx) + c_ * (q_[1] - cy))
+                    a0, a1, b0, b1 = (bx_[0] - 0.5) * SW, (bx_[2] - 0.5) * SW, (bx_[1] - 0.5) * SH, (bx_[3] - 0.5) * SH
+                    ex = ex + m_ * np.where(qx < a0, a0 - qx, np.where(qx > a1, a1 - qx, 0.0)); ey = ey + m_ * np.where(qy < b0, b0 - qy, np.where(qy > b1, b1 - qy, 0.0))
                 worst = float(max(np.abs(ex).max(), np.abs(ey).max())); fix = np.stack([-(c_ * ex + s_ * ey) / z, -(-s_ * ex + c_ * ey) / z], 1)
                 if worst < 2: break
                 for c in range(2): cam[:, c] += 1.3 * np.convolve(np.pad(fix[:, c], (3 * ks, 3 * ks), mode='edge'), kw, mode='valid')
