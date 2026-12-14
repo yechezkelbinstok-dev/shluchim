@@ -44,7 +44,21 @@ NICE = {
     'Kingdom of Serbia': 'SERBIA', 'Principality of Montenegro': 'MONTENEGRO', 'Kingdom of Montenegro': 'MONTENEGRO', 'Kingdom of Greece': 'GREECE', 'Kingdom of Portugal': 'PORTUGAL',
     'Qajar Dynasty': 'PERSIA'}
 
-def country_middles(J, LAYERS, px, lonlat, path, cam, W, H, caps=()):
+def stop_boxes(places, J):
+    """His stops whose name's side the clip fixes ('sides'), each as (x, y, box): the name's box on the picture about its dot, as
+    journey.html draws it (600 34 px type, a 7 px dot, SIDE's offsets), for country_spots to keep clear of"""
+    r, sz, out = 7, 34, []
+    SIDE = [(r + 9, sz * 0.36, 'l'), (-r - 9, sz * 0.36, 'r'), (r + 5, -r - 5, 'l'), (-r - 5, -r - 5, 'r'), (r + 5, r + sz * 0.78, 'l'),
+            (-r - 5, r + sz * 0.78, 'r'), (0, -r - 9, 'c'), (0, r + sz * 0.8 + 4, 'c')]
+    for q in places.values():
+        k = (J.get('sides') or {}).get(q['name'])
+        if k is None: continue
+        dx, dy, al = SIDE[k]; w = len(q['name']) * 17.5
+        x0 = dx if al == 'l' else dx - w if al == 'r' else dx - w / 2
+        out.append((q['x'], q['y'], x0, dy - 0.72 * sz, x0 + w, dy + 0.22 * sz))
+    return out
+
+def country_middles(J, LAYERS, px, lonlat, path, cam, W, H, caps=(), obst=()):
     """Each country's name in the middle of the country (the owner, Dec 14, on CANADA set by Toronto: "if you can't see it because
     it's in the middle of the country then so be it, so we won't see it for now"): the point of the country's land (the piece its
     map name stands on) furthest from its borders and coasts, on this map. Moved, if need be, the least it takes, staying inside
@@ -135,7 +149,7 @@ def country_middles(J, LAYERS, px, lonlat, path, cam, W, H, caps=()):
                 if best: mx, my = best; break
         out[t] = [round(float(mx), 1), round(float(my), 1)]
     print('  country names:', ', '.join(f'{t} {"off the map" if v is None else "%.2f,%.2f" % tuple(lonlat(*v))}' for t, v in out.items()), file=sys.stderr)
-    more, alts, seen = country_spots(J, LAYERS, lands, piece, shared, out, px, R, cam, W, H, spec, caps)
+    more, alts, seen = country_spots(J, LAYERS, lands, piece, shared, out, px, R, cam, W, H, spec, caps, obst)
     areas.update({m['name']: m['a'] for m in more})
     rn = J.get('rename') or {}; areas.update({rn[t]: a for t, a in list(areas.items()) if t in rn})
     return out, more, alts, seen, areas
@@ -143,7 +157,7 @@ def country_middles(J, LAYERS, px, lonlat, path, cam, W, H, caps=()):
 # (the owner, Dec 14 (Canada set by Toronto): "if you can't see it because it's in the middle of the country then so be it")
 NO_ALTS = {'CANADA'}
 
-def country_spots(J, LAYERS, lands, piece, shared, out, px, R, cam, W, H, spec, caps=()):
+def country_spots(J, LAYERS, lands, piece, shared, out, px, R, cam, W, H, spec, caps=(), obst=()):
     """Every country clearly on the picture named (the owner, Dec 14: "places like Latvia and Germany which are clearly in frame
     yet with no country"). (1) The countries the maps' own names leave out (NICE), each in its middle. (2) Other spots for a
     country's name, for where its middle is off the picture, or taken (LATVIA's by Riga): the camera every half second, and for
@@ -213,11 +227,18 @@ def country_spots(J, LAYERS, lands, piece, shared, out, px, R, cam, W, H, spec, 
         vis = (sx + hw > 2) & (sx - hw < SW - 2) & (sy + hh > 2) & (sy - hh < SH - 2)
         bad = st & vis & ((sx - hw < -2) | (sx + hw > SW + 2) | (sy - hh < -2) | (sy + hh > SH + 2) | ((sx - hw < 420) & (sy - hh < 172))
                           | ((sx - hw < CP[:, 2]) & (sx + hw > CP[:, 0]) & (sy + hh > CP[:, 1])))
+        # (and his stops' names whose side the clip fixes, wherever both are on the picture: a name that meets one at any moment
+        #  is lost for that whole time. EGYPT's spots over northern Sinai, right of Alexandria's name as the camera closes in)
+        hit = np.zeros(len(sx), bool)
+        for ox, oy, b0, b1, b2, b3 in obst:
+            qx = CC * (ox - C2[:, 0]) - SS * (oy - C2[:, 1]) + SW / 2; qy = SS * (ox - C2[:, 0]) + CC * (oy - C2[:, 1]) + SH / 2
+            on_ = (qx + b2 > -40) & (qx + b0 < SW + 40) & (qy + b3 > -40) & (qy + b1 < SH + 40)
+            hit |= vis & on_ & (sx - hw < qx + b2 + 7) & (sx + hw > qx + b0 - 7) & (sy - hh < qy + b3 + 7) & (sy + hh > qy + b1 - 7)
         near = (sx + hw > -300) & (sx - hw < SW + 300) & (sy + hh > -300) & (sy - hh < SH + 300)
         def runs(m): d = np.diff(np.r_[0, m.astype(np.int8), 0]); return np.where(d == 1)[0], np.where(d == -1)[0]
         bs, be = runs(bad); lg = bs[(be - bs) > 30]; ok = np.zeros(len(sx), bool); rr = list(zip(*runs(near)))
         for a_, b_ in rr:
-            if not ((lg >= a_) & (lg < b_)).any(): ok[a_:b_] = True
+            if not ((lg >= a_) & (lg < b_)).any() and not hit[a_:b_].any(): ok[a_:b_] = True
         return (ok, vis, rr) if full else ok
     # (a country's own middle as well: where it is no use, the other spots are looked for even while it is on the picture: ITALY's
     #  middle under the caption as the camera stops over the Alps, and no other spot for it)
@@ -698,7 +719,7 @@ def build(J):
                   for q in J.get('labels_add', [])]
     # a country's name put at a place of the itinerary's choosing ('label_xy': {name: (lon, lat)}; Nazi Germany in the France
     # clip, where the sharper map's own spot is at the far west of the country)
-    (label_xy, countries_more, country_alts, country_seen, country_area), labels_hide = country_middles(J, LAYERS, px, lonlat, path, out_cam, W, H, caps), list(J.get('labels_hide', []))
+    (label_xy, countries_more, country_alts, country_seen, country_area), labels_hide = country_middles(J, LAYERS, px, lonlat, path, out_cam, W, H, caps, stop_boxes(places, J)), list(J.get('labels_hide', []))
     json.dump({'seen': country_seen, 'alts': country_alts, 'more': countries_more}, open(f'out/{J["name"] if "name" in J else sys.argv[1]}_countries.json', 'w'))   # (for checking)
     for n_, v_ in list(label_xy.items()):
         if v_ is None:
