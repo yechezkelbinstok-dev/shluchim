@@ -75,9 +75,9 @@ JOURNEY = {
  # trip with the rest, so 'stretch' (per leg), not 'ride' (per trip))
  'legs': [dict(L, stretch=0.67) if (L['a'], L['b']) in (('Kantara', 'El Arish'), ('El Arish', 'Yerushalayim'), ('Lod', 'El Arish'), ('El Arish', 'Kantara')) else L
           for L in IL['legs'][:-1]] + [
-  dict(a='Le Havre', b=NY, mode='sea', via=WEST, stretch=1.5, dep='1929-09-11T13:00', arr='1929-09-17T13:00'),
+  dict(a='Le Havre', b=NY, mode='sea', via=WEST, secs=8, dep='1929-09-11T13:00', arr='1929-09-17T13:00'),
  ] + US['legs'][1:-1] + [
-  dict(a=NY, b='Bremerhaven', mode='sea', via=EAST, stretch=1.2, dep='1930-07-17T12:00', arr='1930-07-23T08:00'),
+  dict(a=NY, b='Bremerhaven', mode='sea', via=EAST, secs=8, dep='1930-07-17T12:00', arr='1930-07-23T08:00'),
   dict(a='Bremerhaven', b='Hannover', mode='rail', dep='1930-07-23T11:00', arr='1930-07-23T14:30'),
   dict(a='Hannover', b='Berlin', mode='rail', dep='1930-07-23T16:30', arr='1930-07-23T18:30'),
   dict(a='Berlin', b='Marienbad', mode='rail', dep='1930-08-10T09:00', arr='1930-08-10T17:00'),       # the days are not known
@@ -126,10 +126,11 @@ JOURNEY = {
            # out quickly: zooming out with them still on it crowded them together, and they were left off for the whole stay)
            + [('1929-08-22T08:00', 'exit'), ('1929-08-22T14:00', 'sinai2'), ('1929-08-22T17:00', 'egypt', 0.3, 2.0)]
            + [e for e in IL['camera'] if e[0] > '1929-08-22T21:00']
-           + [('1929-09-11T13:00', 'atlantic', 0.1), ('1929-09-15T06:00', 'midatl'), ('1929-09-17T13:00', 'harbor', 0.95), ('1929-09-17T14:00', 'east', 0.0)]
+           # (the crossings about 8 s each (the owner, Dec 14: "way too long"), so the camera's moves over the open sea three times as fast)
+           + [('1929-09-11T13:00', 'atlantic', 0.1, 3.0), ('1929-09-15T06:00', 'midatl', 0.5, 3.0), ('1929-09-17T13:00', 'harbor', 0.95, 3.0), ('1929-09-17T14:00', 'east', 0.0)]
            # (not us1930's last view, the harbour, as he sails home: there Washington's name stood cut off at the left edge)
            + US['camera'][2:-1]
-           + [('1930-07-18T00:00', 'east2', 1.0), ('1930-07-18T18:00', 'midatl2'), ('1930-07-20T00:00', 'atlantic'), ('1930-07-23T08:00', 'home', 0.95), ('1930-09-07T09:00', 'riga', 0.2)],
+           + [('1930-07-18T00:00', 'east2', 1.0, 3.0), ('1930-07-18T18:00', 'midatl2', 0.5, 3.0), ('1930-07-20T00:00', 'atlantic', 0.5, 3.0), ('1930-07-23T08:00', 'home', 0.95, 3.0), ('1930-09-07T09:00', 'riga', 0.2)],
  'cam_sigma': IL['cam_sigma'], 'ydrop': 0, 'zmax': 38.5, 'fit': IL['fit'],
  'key': IL['key'] + US['key'],
  'importance': IL['importance'] + [NY, 'Chicago', 'Washington', 'Philadelphia', 'Baltimore', 'Boston', 'Detroit', 'St. Louis', 'Milwaukee', 'Springfield'],

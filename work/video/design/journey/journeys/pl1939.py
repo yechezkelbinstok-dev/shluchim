@@ -84,7 +84,7 @@ JOURNEY = {
   dict(a='Stockholm', b='Göteborg', mode='rail', dep='1940-03-05T08:00', arr='1940-03-05T15:00'),
   dict(a='Göteborg', b='Bergen', mode='sea', via=[(11.2, 57.55), (10.0, 57.75), (8.0, 57.85), (6.3, 58.25), (5.2, 59.1), (4.9, 60.1)],
        dep='1940-03-07T12:00', arr='1940-03-08T12:00'),
-  dict(a='Bergen', b='New York', mode='sea', stretch=1.5, via=[(4.6, 60.5), (0.5, 60.0), (-4.0, 59.6), (-10.0, 59.2), (-20.0, 57.6), (-30.0, 54.8), (-40.0, 51.0),
+  dict(a='Bergen', b='New York', mode='sea', secs=8, via=[(4.6, 60.5), (0.5, 60.0), (-4.0, 59.6), (-10.0, 59.2), (-20.0, 57.6), (-30.0, 54.8), (-40.0, 51.0),
        (-50.0, 46.6), (-60.0, 42.9), (-68.0, 40.9), (-73.0, 40.35), (-74.02, 40.55), (-74.03, 40.69), (-74.017, 40.73)], dep='1940-03-09T20:00', arr='1940-03-18T12:00'),
  ],
  # (short stops so the long captions can be read: leaving Warsaw, arriving in New York; none at Otvotsk, so the invasion
@@ -109,10 +109,11 @@ JOURNEY = {
            'atlantic': (-77.0, 38.5, 10.0, 62.5), 'harbor': (-75.6, 39.2, -66.8, 42.0)},
  # (Dec 13: it opens close on Otvotsk and Warsaw, 25 km apart, so both are named and the drive is seen; then it pulls back to
  # all of Poland for the invasion)
- 'camera': [('1939-08-31T18:00', 'otvotsk'), ('1939-09-06T00:00', 'poland'), ('1939-12-14T00:00', 'north'), ('1940-03-03T12:00', 'baltic'), ('1940-03-09T20:00', 'atlantic', 0.1),
+ 'camera': [('1939-08-31T18:00', 'otvotsk'), ('1939-09-06T00:00', 'poland'), ('1939-12-14T00:00', 'north'), ('1940-03-03T12:00', 'baltic'), ('1940-03-09T20:00', 'atlantic', 0.1, 3.0),
             # (Dec 13: the harbour as in rr1930, reached as the ship comes in; the close view of Manhattan, two days ahead, had
             # the ship crawl the last day for a minute)
-            ('1940-03-18T12:00', 'harbor', 0.95)],
+            ('1940-03-18T06:00', 'harbor', 0.8, 3.0)],   # (moves three times as fast, the crossing about 8 s (the owner, Dec 14); in to the harbour
+            # as the ship comes in, not after it lands, when New York sat at the map's corner, below the safe box)
  'cam_sigma2': 0.3, 'ydrop': 0, 'zmax': 60, 'fit': (0.8, 0.78),
  'key': ['Warsaw', 'Riga', 'New York', 'Berlin', 'Otvotsk', 'Stockholm', 'Göteborg'],
  'importance': ['Warsaw', 'Riga', 'New York', 'Berlin', 'Stockholm', 'Göteborg', 'Otvotsk'],

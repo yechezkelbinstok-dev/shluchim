@@ -105,7 +105,7 @@ JOURNEY = {
   # there (the record: "apparently"), it got a dot: the owner, Dec 14, "just because a city was crossed doesn't mean there needs
   # to be a marker for it")
   dict(a='Marseille', b='Lisbon', mode='rail', via=['Toulouse', 'Cerbère', 'Barcelona', 'Madrid'], dep='1941-06-06T08:00', arr='1941-06-10T20:00'),
-  dict(a='Lisbon', b='New York', mode='sea', stretch=1.5, via=[(-9.6, 38.6), (-20.0, 39.6), (-35.0, 40.6), (-50.0, 41.0), (-62.0, 40.7), (-70.0, 40.3), (-73.6, 40.35),
+  dict(a='Lisbon', b='New York', mode='sea', secs=8, via=[(-9.6, 38.6), (-20.0, 39.6), (-35.0, 40.6), (-50.0, 41.0), (-62.0, 40.7), (-70.0, 40.3), (-73.6, 40.35),
        (-74.02, 40.55), (-74.03, 40.69), (-74.017, 40.73)], dep='1941-06-12T12:00', arr='1941-06-23T10:00'),
  ],
  # (short stops so the captions can be read: the visas, arriving in New York)
@@ -129,8 +129,8 @@ JOURNEY = {
  ],
  'views': {'france': (-3.5, 42.0, 9.0, 51.5), 'south': (1.0, 42.6, 8.5, 46.8), 'iberia': (-10.0, 37.6, 8.0, 45.0),
            'atlantic': (-77.0, 33.0, -5.0, 48.0), 'harbor': (-75.6, 39.2, -66.8, 42.0)},
- 'camera': [('1940-05-09T18:00', 'france'), ('1940-08-20T00:00', 'south'), ('1941-06-01T00:00', 'iberia'), ('1941-06-12T12:00', 'atlantic', 0.1),
-            ('1941-06-23T10:00', 'harbor', 0.95)],
+ 'camera': [('1940-05-09T18:00', 'france'), ('1940-08-20T00:00', 'south'), ('1941-06-01T00:00', 'iberia'), ('1941-06-12T12:00', 'atlantic', 0.1, 3.0),
+            ('1941-06-23T10:00', 'harbor', 0.95, 3.0)],   # (moves three times as fast: the crossing about 8 s, the owner, Dec 14)
  'cam_sigma2': 0.3, 'ydrop': 0, 'zmax': 60, 'fit': (0.8, 0.78),
  'key': ['Paris', 'Vichy', 'Nice', 'Marseille', 'Lisbon', 'New York'],
  'importance': ['Paris', 'New York', 'Nice', 'Marseille', 'Vichy', 'Lisbon'],

@@ -60,3 +60,9 @@ Left as they are (say so when sending):
 - A name whose stretch starts or ends off the picture no longer fades there (with the faster camera Alexandria faded at the
   left edge).
 - The caption "He goes on to Detroit and St. Louis": the owner's call (Claude's view: drop it; the map names the cities).
+
+## Dec 14 (late) — where things stand
+- DONE, not rendered: ocean crossings ~8 s each (journey.py leg key 'secs'; rr1930 both ways, pl1939, fr1940; crossing camera moves SPF 3; pl1939 harbour zoom moved to 1940-03-18T06:00). dotcheck 0 on all three; drawcheck rr1930 0 fades, fr1940 only the known VICHY FRANCE date fade; pl1939 drawcheck to re-run.
+- IN PROGRESS: missing country names (#51). journey.py has a NICE table (polity -> map name), not wired in yet. Plan: in country_middles add names for every polity in NICE not already named (BELGIUM, NETHERLANDS, LUXEMBOURG, SWITZERLAND, DENMARK, SWEDEN, ESTONIA...), and alternate spots per name = middle of the part of the country on the picture (sampled every 0.5 s, box fits, off the route and his stops), output as C.countries_more / C.country_alts; journey.html adds them as country labels (alts rank 1+), with a rule that the same name is never on the picture twice. Keep CANADA unnamed (owner's earlier word); respect J labels_hide.
+- 1947 trip research: flew NY->Paris around Purim 5707 (~18 Mar 1947, only flight of his life); left Paris 21 Sivan with his mother by ship; NY 28 Sivan (16 Jun 1947). Not found: airline, stops, ship, port. Gander was Newfoundland (not Canada) until 1949.
+- Saar answer sent.

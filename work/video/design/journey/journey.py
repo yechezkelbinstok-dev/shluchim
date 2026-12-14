@@ -25,6 +25,25 @@ TOWN_FROM = {
 def load(name):
     spec = importlib.util.spec_from_file_location(name, f'journeys/{name}.py'); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m.JOURNEY
 
+# A border set's countries, by their names there, as named on the map: the ones the maps' own names leave out (the owner,
+# Dec 14: "places like Latvia and Germany which are clearly in frame yet with no country... I'm sure there's other ones too":
+# Belgium, the Netherlands, Luxembourg, Switzerland, Denmark, Sweden had no name at all). A polity with no entry here (an
+# empire's colonies, the tiny states) gets none
+NICE = {
+    'Albania': 'ALBANIA', 'Czechoslovakia': 'CZECHOSLOVAKIA', 'Denmark': 'DENMARK', 'Estado Novo': 'PORTUGAL', 'Estonia': 'ESTONIA',
+    'French Third Republic': 'FRANCE', 'Irish Free State': 'IRELAND', 'Kingdom of Belgium': 'BELGIUM', 'Kingdom of Bulgaria': 'BULGARIA',
+    'Kingdom of Egypt': 'EGYPT', 'Kingdom of Hejaz and Nejd': 'HEJAZ AND NEJD', 'Kingdom of Hungary': 'HUNGARY', 'Kingdom of Iceland': 'ICELAND',
+    'Kingdom of Italy': 'ITALY', 'Kingdom of Norway': 'NORWAY', 'Kingdom of Romania': 'ROMANIA', 'Kingdom of Spain': 'SPAIN', 'Kingdom of Sweden': 'SWEDEN',
+    'Kingdom of Yugoslavia': 'YUGOSLAVIA', 'Luxembourg': 'LUXEMBOURG', 'Mexico': 'MEXICO', 'Netherlands': 'NETHERLANDS', 'Republic of Austria': 'AUSTRIA',
+    'Republic of Cuba': 'CUBA', 'Republic of Finland': 'FINLAND', 'Republic of Latvia': 'LATVIA', 'Republic of Lithuania': 'LITHUANIA',
+    'Republic of Turkey': 'TURKEY', 'Second Hellenic Republic': 'GREECE', 'Second Polish Republic': 'POLAND', 'Swiss Confederation': 'SWITZERLAND',
+    'Union of Soviet Socialist Republics': 'SOVIET UNION', 'United Kingdom': 'UNITED KINGDOM', 'United States of America': 'UNITED STATES',
+    'Weimar Republic': 'GERMANY', 'Pahlavi Dynasty': 'PERSIA', 'Emirate of Kuwait': 'KUWAIT',
+    # (1908)
+    'Austria-Hungary': 'AUSTRIA-HUNGARY', 'German Empire': 'GERMAN EMPIRE', 'Russian Empire': 'RUSSIAN EMPIRE', 'Ottoman Empire': 'OTTOMAN EMPIRE',
+    'Kingdom of Serbia': 'SERBIA', 'Principality of Montenegro': 'MONTENEGRO', 'Kingdom of Greece': 'GREECE', 'Kingdom of Portugal': 'PORTUGAL',
+    'Qajar Dynasty': 'PERSIA'}
+
 def country_middles(J, LAYERS, px, lonlat, path, cam, W, H):
     """Each country's name in the middle of the country (the owner, Dec 14, on CANADA set by Toronto: "if you can't see it because
     it's in the middle of the country then so be it, so we won't see it for now"): the point of the country's land (the piece its
@@ -252,6 +271,13 @@ def build(J):
             for hd, s in holds.items():
                 if abs((hd - date).total_seconds()) < 1 and hd not in done: done.add(hd); add(s, date + datetime.timedelta(minutes=60))
         hold_at(D(J['start'])); prev_arr = D(J['start'])
+        # a leg given its own seconds on screen inside a longer trip ('secs': the ocean crossings, which at the plain pace took 20
+        # to 30 s; the owner, Dec 14: "way too long", "I literally had to skip ahead"): its stretch set so that, at the trip's
+        # one speed, it takes that long, whatever the zoom over it; the rest of the trip as before
+        for i_, Lj in enumerate(J['legs']):
+            if Lj.get('secs'):
+                dd = pd_[(pd_ >= legs[i_]['d0'] - 1e-6) & (pd_ <= legs[i_]['d1'] + 1e-6)]; zz = zs(dd)
+                KS[i_] = V * float(Lj['secs']) / max(1e-6, float(np.sum(np.diff(dd) * (zz[1:] + zz[:-1]) / 2)))
         SP = [(D(a_), D(b_), sec_) for a_, b_, sec_ in J.get('spans', [])]
         def stay(a, b):
             # a stay, cut at its pauses ('holds' inside it) and at stretches of the story shown at a set pace ('spans': from, to,
@@ -448,7 +474,7 @@ def build(J):
                 lim = getattr(camera, 'lim', None); lim = lim if lim is not None and len(lim) == NF else np.full(NF, float(J['cam_speed']))
                 for i in range(len(legs)):
                     pk = (fl / lim)[li == i].max() if (li == i).any() else 0
-                    if pk > 1.03: KS[i] = min(4.0, KS[i] * pk ** 0.6)
+                    if pk > 1.03 and not J['legs'][i].get('secs'): KS[i] = min(4.0, KS[i] * pk ** 0.6)
             print(f'  pass {it}: {NF / FPS:.1f} s, map up to {flow(out_cam).max():.0f} px/s', file=sys.stderr)
     else:
         kf, NF, sec, dates, dist = clock_old(); out_cam = camera(NF, sec, dates, np.array(dist))
