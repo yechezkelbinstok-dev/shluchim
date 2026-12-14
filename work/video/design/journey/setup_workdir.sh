@@ -18,7 +18,7 @@ cp "$J"/*.py "$J"/*.html "$J"/*.js "$J"/*.sh "$W/design/"
 cp -r "$J/journeys" "$W/design/"
 cp "$J"/out/*.json "$J"/out/*.png "$W/design/out/"
 cp "$D"/frames.json "$D"/frames_*.json "$W/design/"
-for f in design.py terrain.py fix_lakes.py fix_rivers.py merge_borders.py labels.py base.py match_detail.py front.py pale.py jewish_names.py roads.py dated_borders.py borders_from_fills.py; do
+for f in design.py terrain.py fix_lakes.py fix_rivers.py merge_borders.py labels.py base.py match_detail.py front.py pale.py jewish_names.py roads.py dated_borders.py borders_from_fills.py dated_clio.py; do
   cp "$D/$f" "$W/design/"; done
 cp "$D/flight1812/jumps.py" "$W/design/"
 N=$R/data/naturalearth_roads
@@ -28,6 +28,7 @@ cp "$N/railroads_northeast_us.geojson" "$W/ne_roads/rail_box.geojson"
 cp "$N/railroads_russia_ukraine.geojson" "$W/ne_roads/rail_ru.geojson"
 cp "$N/railroads_north_central_europe.geojson" "$W/ne_roads/rail_n.geojson"
 cp "$N/railroads_france_iberia.geojson" "$W/ne_roads/rail_sw.geojson"
+cp "$D/flight1812/roads1812.geojson" "$W/ne_roads/roads1812.geojson"   # (the roads of the 1812 flight, for azr)
 cp "$R/data/history-ww2-zone-borders.json" "$W/film/ww2_zone_borders.json"
 cp "$R/data/history-demarcation-1940.geojson" "$W/film/demarcation_1940.geojson"
 cp "$R/data/history-front-1915.geojson" "$W/film/front_1915_days.geojson"

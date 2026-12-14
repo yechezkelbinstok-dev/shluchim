@@ -158,22 +158,29 @@ JOURNEY = {
            'vilna': (24.9, 54.0, 31.3, 55.9), 'horodok': (29.6, 54.8, 31.2, 55.8, 2.4), 'mohilev': (26.5, 46.57, 31.5, 55.11, 0.63),
            'minsk': (27.1, 53.5, 31.3, 55.4), 'parts': (17.0, 48.6, 33.0, 56.6, 0.8), 'slavita': (26.3, 50.4, 31.3, 54.4, 0.8),
            'peterburg': (28.8, 54.6, 32.2, 60.3), 'inform': (29.6, 54.64, 31.8, 55.84, 2.2), 'pbclose': (29.4, 59.3, 31.3, 60.5, 2.0), 'liadi': (30.0, 54.0, 32.4, 55.4, 2.2),
-           'invade': (23.0, 53.0, 33.5, 56.6), 'f1': (30.6, 54.0, 37.2, 56.2), 'f2': (35.4, 52.2, 41.9, 56.6), 'f3': (33.4, 50.0, 41.9, 53.4),
+           'pbmid': (30.771, 57.268, 30.791, 57.288, 1.7),
+           'invade': (27.636, 54.810, 27.656, 54.830, 1.7), 'f1': (33.579, 55.236, 33.599, 55.256, 1.7),
+           'f2': (38.535, 55.516, 38.555, 55.536, 1.7), 'f3': (38.893, 51.894, 38.913, 51.914, 1.7),
            'end': (33.0, 49.8, 37.4, 52.2)},
  'camera': [('1745-09-15T00:00', 'birth'), ('1750-01-01T00:00', 'home', 0.5), ('1754-03-01T00:00', 'close'), ('1757-01-01T00:00', 'home'),
             ('1763-06-01T00:00', 'mezritch'), ('1766-06-01T00:00', 'home'), ('1771-09-01T00:00', 'wide'), ('1772-11-20T00:00', 'anipoli'),
             ('1773-07-01T00:00', 'home'), ('1774-02-01T00:00', 'vilna'), ('1775-06-01T00:00', 'horodok'), ('1777-03-01T00:00', 'mohilev'),
             ('1780-06-01T00:00', 'minsk'), ('1785-06-01T00:00', 'home'), ('1792-06-01T00:00', 'parts'), ('1796-06-01T00:00', 'slavita'),
-            ('1797-10-01T00:00', 'home'), ('1798-03-01T00:00', 'inform'), ('1798-08-01T00:00', 'peterburg'), ('1798-11-05T00:00', 'pbclose'), ('1798-11-29T12:00', 'peterburg'),
+            ('1797-12-01T00:00', 'inform'), ('1798-08-01T00:00', 'peterburg'), ('1798-11-05T00:00', 'pbclose'), ('1798-11-29T12:00', 'peterburg'),
             ('1798-12-16T12:00', 'home', 0.8), ('1800-10-13T12:00', 'peterburg', 0.2), ('1800-10-17T12:00', 'pbclose', 0.8),
-            ('1801-07-20T08:00', 'peterburg', 0.2), ('1801-07-24T12:00', 'liadi', 0.8), ('1808-01-01T00:00', 'invade'), ('1812-08-01T00:00', 'f1'), ('1812-09-08T00:00', 'f2'),
+            ('1801-07-22T10:00', 'pbmid'), ('1801-07-24T12:00', 'liadi', 0.8), ('1808-01-01T00:00', 'invade'), ('1812-08-01T00:00', 'f1', 0.5, 0.95), ('1812-09-08T00:00', 'f2'),
             ('1812-10-22T00:00', 'f3'), ('1812-11-25T00:00', 'end')],
  # ('close' sits west of Liozna, so RUSSIAN EMPIRE is wholly off the picture there, not cut off at its edge; 'mohilev' low
  # enough that Mohilev's name is clear of the two-line caption there; 'inform' takes Minsk off the bottom of the picture
  # under the three-line caption. Out to the whole road to Peterburg only while he is on it (out as he leaves, in on Liozna,
  # Peterburg or Liadi as he gets there), and the captions of the second arrest and of the move to Liadi where he is, not on the
  # road: with the camera standing out there, the names round Liozna sat under the caption at the bottom, and were left off for
- # the rest of the clip)
+ # the rest of the clip. Home to Liadi in 1801, and all through 1812 until Piena, no further out than 1.7: Lubavitch's name, to
+ # the right of it, reaches Smolensk's dot from any further out, and from 1.2 the camera at the map's east edge left Lubavitch
+ # on the picture. 'f2' from Dorogobuzh to past Vladimir, so the names at its west edge are wholly on the picture, and low
+ # enough that RUSSIAN EMPIRE is clear of the date; 'f3' holds the whole loop from Tambov round to Kursk and Piena, with
+ # UKRAINE just off its west edge, not cut off there (so it is named when the camera pulls back over Piena and Haditch).
+ # The move to 'f1' a little slower: the map turns as it goes east)
  'cam_sigma2': 0.3, 'ydrop': 0, 'zmax': 3.0, 'fit': (0.8, 0.78),
  # (the country names where this clip puts them, not each country's middle: the Russian Empire's is far to the east of
  # anything here; Poland-Lithuania's moves into what is left of it in 1793 and goes with it in 1795)
@@ -183,12 +190,12 @@ JOURNEY = {
  # leaves Liozna to the south-west for it)
  'sides': {'Liozna': 2, 'Lubavitch': 0, 'Vitebsk': 1, 'Horodok': 3, 'Mezhibuzh': 3},
  # (Mezhibuzh above left: clear of the birth caption)
- # (RUSSIAN EMPIRE named only from 1801, toward Rzhev, clear of the road to Moscow and its towns in 1812; it comes in while
- # the camera is close on Peterburg, far from it. Before that no one spot works: between the views out to the partitions
+ # (RUSSIAN EMPIRE named only from 1801, north of Moskva, between Tver and Vladimir, clear of the road to Moscow and its towns in
+ # 1812, and wholly on the picture or wholly off it in each view; it comes in while the camera is close on Peterburg, far from it. Before that no one spot works: between the views out to the partitions
  # and the close views of Liozna every spot tried was cut off at an edge of the picture, or sat across the border)
  'labels_hide': ['RUSSIAN EMPIRE'],
  'town_at': {'Anipoli': ['1772-12-15T12:00'], 'Slavita': ['1796-12-20T12:00']},
- 'labels_add': [('RUSSIAN EMPIRE', 34.0, 56.3, '1801-02-15T00:00'),
+ 'labels_add': [('RUSSIAN EMPIRE', 36.887, 56.223, '1801-02-15T00:00'),
                 ('POLAND–LITHUANIA', 24.6, 52.6, '1745-09-15T00:00', [('1793-01-23T00:00', 23.4, 52.6)], '1795-10-24T00:00'),
                 ('DUCHY OF WARSAW', 20.3, 52.4, '1807-07-09T00:00', [('1809-10-14T00:00', 20.6, 51.9)])],
  'labels_until': {'COURLAND': '1795-04-15T00:00'},
