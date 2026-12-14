@@ -350,6 +350,20 @@ def country_spots(J, LAYERS, lands, piece, shared, out, px, R, cam, W, H, spec, 
     print('  more country names:', ', '.join(q['name'] for q in more), '| other spots:', ', '.join(f'{t} {len(v)}' for t, v in alts.items()), file=sys.stderr)
     return more, alts, seen
 
+def after_sunset(t, lon, lat, tz=None):
+    """Whether local time t (a naive datetime, the clip's clock) is past that day's sunset at lon, lat (NOAA's formulas;
+    the zone is round(lon / 15) hours from UTC unless tz gives it)."""
+    zone = round(lon / 15) if tz is None else tz
+    n = t.timetuple().tm_yday; g = 2 * math.pi / 365 * (n - 1)
+    eqt = 229.18 * (0.000075 + 0.001868 * math.cos(g) - 0.032077 * math.sin(g) - 0.014615 * math.cos(2 * g) - 0.040849 * math.sin(2 * g))
+    dec = (0.006918 - 0.399912 * math.cos(g) + 0.070257 * math.sin(g) - 0.006758 * math.cos(2 * g) + 0.000907 * math.sin(2 * g)
+           - 0.002697 * math.cos(3 * g) + 0.00148 * math.sin(3 * g))
+    la = math.radians(lat); c = math.cos(math.radians(90.833)) / (math.cos(la) * math.cos(dec)) - math.tan(la) * math.tan(dec)
+    ha = math.degrees(math.acos(max(-1.0, min(1.0, c))))
+    set_utc = 720 - 4 * (lon - ha) - eqt                                 # minutes after midnight UTC
+    local = t.hour * 60 + t.minute + t.second / 60
+    return local - zone * 60 >= set_utc
+
 def build(J):
     S = {s['name']: s for s in json.load(open('frames.json'))}[J['canvas']]; W, H = S['W'], S['H']
     T = Transformer.from_crs('EPSG:4326', S['proj'], always_xy=True); xc, yc = T.transform(*S['center']); k = S['k'] / 1000
@@ -786,11 +800,24 @@ def build(J):
         for t in json.load(open(f'out/{cv}.json')).get('towns', []):
             if jewish(t[2]) != t[2]: rename[t[2]] = jewish(t[2])
     rename.update({'Goteborg': 'Göteborg'}); rename.update(J.get('rename', {}))
+    # 'heb_sunset': the Hebrew date turns at sunset where his dot is, not at midnight (the Chicago clip leaves New York on
+    # Motzei Shabbos, which is already the 7th of Shevat), as the frame spans after sunset ([f0, f1), journey.html shows the
+    # next Hebrew day there); the clip's clock is local time, taken as its standard zone (round(lon / 15) hours, or 'tz': hours)
+    heve = []
+    if J.get('heb_sunset'):
+        PX, PD = np.array([p_[:2] for p_ in path]), np.array([p_[2] for p_ in path]); f0_ = None
+        for f_, (x_, dv) in enumerate(zip(dates, dist)):
+            i_ = int(np.clip(np.searchsorted(PD, dv), 1, len(PD) - 1)); u_ = float(np.clip((dv - PD[i_ - 1]) / max(PD[i_] - PD[i_ - 1], 1e-9), 0, 1))
+            lo_, la_ = lonlat(*(PX[i_ - 1] + u_ * (PX[i_] - PX[i_ - 1])))
+            ev = after_sunset(x_, lo_, la_, J.get('tz'))
+            if ev and f0_ is None: f0_ = f_
+            if not ev and f0_ is not None: heve.append([f0_, f_]); f0_ = None
+        if f0_ is not None: heve.append([f0_, len(dates)])
     return {'canvas': J['canvas'], 'zones': zones, 'rename': rename, 'marks': marks, 'layers': [{k_: v for k_, v in L.items() if k_ in ('canvas', 's', 'x0', 'y0', 'z0')} for L in LAYERS], 'title': J.get('title', ''), 'tint': J.get('tint', {}), 'stop_date': J.get('stop_date'), 'town_from': town_from, 'town_visit': town_visit, 'name_scale': nsc, 'labels_add': labels_add, 'labels_slide': J.get('labels_slide', []), 'labels_hide': labels_hide, 'zfar': J.get('zfar', 2.5), 'labels_tight': J.get('labels_tight', []), 'labels_small': J.get('labels_small', []), 'town_zoom_slack': J.get('town_zoom_slack'), 'label_xy': label_xy, 'countries_more': countries_more, 'country_alts': country_alts, 'country_area': country_area, 'labels_until': labels_until, 'year_until': J.get('year_until'), 'name_zone': nz, 'name_full': J.get('name_full', []), 'sides': J.get('sides', {}), 'month_only': J.get('month_only'),
             'path': [[round(p[0], 1), round(p[1], 1)] for p in path], 'pathd': [round(p[2], 1) for p in path],
             'legs': [{'d0': round(L['d0'], 1), 'd1': round(L['d1'], 1), 'mode': L['mode']} for L in legs],
             'places': list(places.values()), 'captions': caps,
-            'frames': {'date': [int((x - datetime.datetime(1970, 1, 1)).total_seconds() * 1000) for x in dates], 'dist': [round(v, 2) for v in dist], 'cam': out_cam},
+            'frames': {'date': [int((x - datetime.datetime(1970, 1, 1)).total_seconds() * 1000) for x in dates], 'dist': [round(v, 2) for v in dist], 'cam': out_cam, 'heve': heve},
             'T': round(NF / FPS, 3), 'kf': [[round(a, 2), b.isoformat()] for a, b in kf]}
 
 if __name__ == '__main__':

@@ -31,6 +31,8 @@ JOURNEY = {
             'Albany': (-73.75, 42.65), 'Syracuse': (-76.15, 43.05), 'Buffalo': (-78.88, 42.89), 'Cleveland': (-81.69, 41.5), 'Toledo': (-83.54, 41.66)},
  'unlabelled': LINE,
  'start': '1942-01-24T18:00',
+ # he leaves on Motzei Shabbos, which is already the 7th of Shevat: the Hebrew date turns at sunset where he is, not at midnight
+ 'heb_sunset': True,
  'legs': [
   dict(a=NY, b=CHI, mode='rail', via=LINE, dep='1942-01-24T21:00', arr='1942-01-25T16:40'),
   dict(a=CHI, b=NY, mode='rail', back_of=[0], dep='1942-02-01T12:00', arr='1942-02-02T08:00'),

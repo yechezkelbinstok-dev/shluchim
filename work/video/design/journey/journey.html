@@ -565,10 +565,13 @@ function capAt(f) { let r = null;
   for (const c of C.captions) { const a = ease((f - c.f0) / 30) * ease((c.f1 - f) / 30); if (a <= 0.01) continue; capLayout(c); r = { lines: c.lines, a, c }; }
   return r; }
 const dateFa = f => YF === undefined ? 1 : ease((f - YF) / 30);
+// the time the Hebrew date is read from at frame f: a day on, after sunset where the clip asks for it ('heb_sunset', frames.heve)
+let HEVE = null;
+const hebMs = (f, shown) => shown + (HEVE && HEVE[f] && shown === C.frames.date[f] ? 864e5 : 0);
 // the box round the date's own text at frame f (both lines, whichever of year or full date is showing, and the year turning)
 const DBC = new Map();
 function dateBoxAt(f) { const d = C.frames.date[f], shown = C.stop_date ? Math.min(d, Date.parse(C.stop_date + 'Z')) : d, fa = dateFa(f);
-  const he = fa > 0 ? dateHe(shown) : '', en = fa > 0 ? dateEn(shown) : '', yh = fa < 1 ? (YH[f] || '') + '|' + (f > 0 ? YH[f - 1] || '' : '') : '', ye = fa < 1 ? String(new Date(shown).getUTCFullYear()) : '';
+  const he = fa > 0 ? dateHe(hebMs(f, shown)) : '', en = fa > 0 ? dateEn(shown) : '', yh = fa < 1 ? (YH[f] || '') + '|' + (f > 0 ? YH[f - 1] || '' : '') : '', ye = fa < 1 ? String(new Date(shown).getUTCFullYear()) : '';
   const key = he + '|' + en + '|' + yh + '|' + ye; let b = DBC.get(key); if (b) return b; let w = 0; g.save();
   g.direction = 'rtl'; g.font = `600 64px ${HEB}`; for (const t of [he, ...yh.split('|')]) if (t) w = Math.max(w, g.measureText(t).width);
   g.direction = 'ltr'; g.font = `400 30px ${SANS}`; for (const t of [en, ye]) if (t) w = Math.max(w, 2 + g.measureText(t).width);
@@ -790,7 +793,7 @@ function draw(t) {
     g.globalAlpha = (1 - fa) * turn; halo(g, YH[f], 64, 108, INK, 0.9, 12); g.direction = 'ltr';
     g.globalAlpha = 1 - fa; g.font = `400 30px ${SANS}`; halo(g, String(new Date(shown).getUTCFullYear()), 66, 156, 'rgba(33,29,26,0.8)', 0.95, 12); g.restore(); }
   if (fa > 0) { g.save(); g.globalAlpha = fa;
-    g.direction = 'rtl'; g.font = `600 64px ${HEB}`; halo(g, dateHe(shown), 64, 108, INK, 0.9, 12); g.direction = 'ltr';
+    g.direction = 'rtl'; g.font = `600 64px ${HEB}`; halo(g, dateHe(hebMs(f, shown)), 64, 108, INK, 0.9, 12); g.direction = 'ltr';
     g.font = `400 30px ${SANS}`; halo(g, dateEn(shown), 66, 156, 'rgba(33,29,26,0.8)', 0.95, 12); g.restore(); }
   // caption
   if (cap) { g.save(); g.globalAlpha = capA; g.font = `500 42px ${SANS}`; g.textAlign = 'center';
@@ -804,6 +807,7 @@ async function init() {
   for (const f of [`400 20px ${SANS}`, `500 20px ${SANS}`, `600 20px ${SANS}`, `italic 500 20px ${SANS}`, `600 20px ${HEB}`]) await document.fonts.load(f, f.includes('Hebrew') ? 'א' : 'a');
   const clip = new URLSearchParams(location.search).get('clip') || 'us1930';
   C = await (await fetch(`out/${clip}_clip.json`)).json(); F = await (await fetch(`out/${C.canvas}.json`)).json();
+  if (C.frames.heve && C.frames.heve.length) { HEVE = new Uint8Array(C.frames.date.length); for (const [a, b] of C.frames.heve) HEVE.fill(1, a, b); }
   BASE = await loadImg(`out/${C.canvas}_base.png`); try { WATER = await loadImg(`out/${C.canvas}_wateralpha.png`); } catch (e) { WATER = null; }
   for (const L of C.layers || (C.detail ? [C.detail] : [])) { const o = { ...L };
     o.F = await (await fetch(`out/${L.canvas}.json`)).json(); o.BASE = await loadImg(`out/${L.canvas}_base.png`);
@@ -839,7 +843,7 @@ async function init() {
     if (Fx.events) Fx.ev = Fx.events.map(e => ({ ...e, fe: evFrame(e.d) }));
     if (Fx.bver) Fx.bv = Fx.bver.map(v => ({ b: v.b, fe: v.d ? evFrame(v.d) : -1e9 })); }
   if (C.year_until) { const yu = Date.parse(C.year_until + 'Z'); YF = C.frames.date.findIndex(d => d >= yu); if (YF < 0) YF = C.frames.date.length;
-    for (let i = 0; i < Math.min(C.frames.date.length, YF + 40); i++) YH.push(hebYear(C.frames.date[i])); }
+    for (let i = 0; i < Math.min(C.frames.date.length, YF + 40); i++) YH.push(hebYear(hebMs(i, C.frames.date[i]))); }
   for (let i = 0; i < C.frames.cam.length; i += 6) CAMS.push(C.frames.cam[i]);
   buildLabels(); labelTimeline();
   window.T = C.T; window.draw = draw; window.READY = true;
