@@ -467,11 +467,13 @@ function labelTimeline() {
     // 300 px off in under the fade's 24 frames, and faded at the left edge))
     const take = (f, e, fin, fout) => { const offS = f > 0 && !on[f - 1], offE = e < NF && !on[e]; for (let k = f; k < e; k++) { v[k] = 1; if (on[k]) at[k].push([xs[k], ys[k], L, [B0[k], B1[k], B2[k], B3[k]], mine(k)]);
       a[k] = Math.min(f === 0 || f === L.f0 || offS ? 1 : ease((k - f + 1) / fin), e === NF || e === L.f1 + 60 || offE ? 1 : ease((e - k) / fout)); } };
-    // (a town's name with the route, as drawn by then, through its letters on the picture for more than half a second in all is
-    // left off for that stretch, as the country names' spots are: Pittsburgh in rr1930, the line weaving through it whichever side
-    // it takes; the owner, Dec 14: names clear of the route)
+    // (a town's or a country's name with the route, as drawn by then, through its letters on the picture for more than half a
+    // second in all is left off for that stretch, as journey.py leaves such a time out when it picks a country's spots:
+    // Pittsburgh in rr1930, the line weaving through it whichever side it takes; CZECHOSLOVAKIA and AUSTRIA with the line from
+    // Berlin to Trieste through them, LITHUANIA with the line home to Riga; the owner, Dec 14: names clear of the route. Not a
+    // name the clip brings in at a date (VICHY FRANCE, NAZI-OCCUPIED POLAND): that one is the point of its moment)
     let RS = null;
-    if (L.kind === 'town') { const lb = lettersOf(L), P = C.path; let zl = Infinity; for (let k = 0; k < NF; k++) if (near[k]) zl = Math.min(zl, SC[k]);
+    if (L.kind === 'town' || (soft && !(C.labels_add || []).some(q => q.name === L.text))) { const lb = lettersOf(L), P = C.path; let zl = Infinity; for (let k = 0; k < NF; k++) if (near[k]) zl = Math.min(zl, SC[k]);
       if (zl < Infinity) { const Rm = (Math.max(...lb.map(Math.abs)) * 2 + 20) / Math.max(zl, 1e-3); RS = [];
         for (let i = 0; i + 1 < P.length; i++) if (Math.min(Math.hypot(P[i][0] - L.x, P[i][1] - L.y), Math.hypot(P[i + 1][0] - L.x, P[i + 1][1] - L.y)) < Rm + Math.hypot(P[i + 1][0] - P[i][0], P[i + 1][1] - P[i][1])) RS.push(i);
         RS.lb = lb; } }
