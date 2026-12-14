@@ -36,28 +36,39 @@ JOURNEY = {
  'networks': {'rail': [('../ne_roads/rail_eu.geojson', 1.0), ('../ne_roads/rail_box.geojson', 1.0)], 'car': [('../ne_roads/roads_il.geojson', 1.0)]},
  'box': (-96, 29, 37, 58.5),
  'places': dict(c.PLACES, **US['places'], **{'Bremerhaven': (8.58, 53.54), 'Hannover': (9.73, 52.37), 'Marienbad': (12.70, 49.96)}),
- 'name_zone': IL['name_zone'], 'name_full': IL['name_full'],
- # his stops at their full size only with the camera close in (zoom zref), smaller with the map as it pulls back (journey.html
- # 'name_scale'), so from out over the Atlantic they are specks, not names the size of a state, and none has to come in on the
- # picture as the camera closes in on New York (the owner, Dec 14: "why are the place names so massive in America, especially from
- # so far away when he's sailing there", and Philadelphia, Springfield and Worcester still came in on the picture). America's
- # names are also a little smaller (0.85). The crowd round Tel Aviv is at full size only at the camera's closest there (90)
- 'name_scale': [(34.70, 31.98, 34.95, 32.15, 90, 1.0), (34.2, 29.5, 36.0, 33.4, 38, 1.0),
-                (-93.0, 36.0, -82.5, 45.0, 4.0, 0.85), (-80.0, 36.0, -69.0, 45.0, 6.0, 0.85)],
+ # names one steady size everywhere (no 'name_scale': the owner, Dec 14, "why does eretz Yisroel do this weird shrinking thing");
+ # his stops in Eretz Yisroel a fifth smaller (but not Yerushalayim), in America a little smaller (0.85). From far out his stops
+ # are not named at all (journey.html: only with the camera about as close as it is around his time there)
+ 'name_zone': [(34.2, 29.5, 36.0, 33.4, 0.8), (-93.0, 36.0, -69.0, 45.0, 0.85)], 'name_full': IL['name_full'],
  # Washington's dot kept a little inside the left edge while he lands in New York and stays there, so its name is wholly on the
  # picture: half out at the edge it would have had to be left off, and he goes there in January (journey.py 'keep_in')
  'keep_in': [('Washington', '1929-09-17T12:00', '1929-12-15T12:00', (0.012, 0.0, 1.0, 1.0))],
  'passed': IL['passed'],
  # Worcester (a stop at the station, between Boston and Springfield) in the smaller type, so it has room at every zoom
  'small': ['Worcester'],
+ # the sides of the names round Tel Aviv, so all five have room at the one zoom the camera keeps over Eretz Yisroel (Tel Aviv
+ # upper left, Yaffo left, Mikveh Yisroel lower left, clear of the line to Lod, Bnei Brak lower right, Petach Tikva upper
+ # right), of Springfield (lower right: on the left the line up the Hudson runs through it), Baltimore (lower right, clear of
+ # the edges), New York (upper left, clear of the lines out of it), and the towns Berlin and Venice (left: the line from Riga
+# ran along Berlin's name, the line down to Trieste through Venice's). Indices into journey.html's SIDE: 0 right, 1 left, 2 upper
+ # right, 3 upper left, 4 lower right, 5 lower left, 6 above, 7 below
+ 'sides': {'Tel Aviv': 3, 'Yaffo': 1, 'Mikveh Yisroel': 5, 'Bnei Brak': 4, 'Petach Tikva': 2, 'Springfield': 4, 'Baltimore': 4, NY: 3, 'Migdal Eder': 0,
+          'Berlin': 1, 'Venice': 1},
  'through': IL['through'] + ['Bremerhaven', 'Hannover', 'Marienbad'],
- 'unlabelled': IL['unlabelled'],
+ # (and Be’er Yaakov, a station he passes, unnamed here: at the one zoom the camera keeps over Eretz Yisroel the line from
+ # Rechovos to Mikveh Yisroel runs through its name on every side it could take)
+ 'unlabelled': IL['unlabelled'] + ['Be’er Yaakov'],
  'month_only': ('1930-08-03T00:00', '1930-10-01T00:00'),
  'start': IL['start'],
- 'legs': IL['legs'][:-1] + [
-  dict(a='Le Havre', b=NY, mode='sea', via=WEST, stretch=1.8, dep='1929-09-11T13:00', arr='1929-09-17T13:00'),
+ # (the trains across the Sinai and up the coast, there and back, a third quicker on the picture than the usual pace: the camera
+ # is closer in over the Sinai than before (so it goes into Eretz Yisroel at the one zoom it stays at there), and at the usual
+ # pace those rides took 10 and 8 seconds longer. They come from il1929 as they are otherwise. 'through' joins them into one
+ # trip with the rest, so 'stretch' (per leg), not 'ride' (per trip))
+ 'legs': [dict(L, stretch=0.67) if (L['a'], L['b']) in (('Kantara', 'El Arish'), ('El Arish', 'Yerushalayim'), ('Lod', 'El Arish'), ('El Arish', 'Kantara')) else L
+          for L in IL['legs'][:-1]] + [
+  dict(a='Le Havre', b=NY, mode='sea', via=WEST, stretch=1.5, dep='1929-09-11T13:00', arr='1929-09-17T13:00'),
  ] + US['legs'][1:-1] + [
-  dict(a=NY, b='Bremerhaven', mode='sea', via=EAST, stretch=1.5, dep='1930-07-17T12:00', arr='1930-07-23T08:00'),
+  dict(a=NY, b='Bremerhaven', mode='sea', via=EAST, stretch=1.2, dep='1930-07-17T12:00', arr='1930-07-23T08:00'),
   dict(a='Bremerhaven', b='Hannover', mode='rail', dep='1930-07-23T11:00', arr='1930-07-23T14:30'),
   dict(a='Hannover', b='Berlin', mode='rail', dep='1930-07-23T16:30', arr='1930-07-23T18:30'),
   dict(a='Berlin', b='Marienbad', mode='rail', dep='1930-08-10T09:00', arr='1930-08-10T17:00'),       # the days are not known
@@ -69,12 +80,36 @@ JOURNEY = {
  'stay': IL['stay'], 'speed': IL['speed'], 'cam_speed': IL['cam_speed'], 'passes': IL['passes'], 'z_guess': 7.67, 'ramp': IL['ramp'], 'run_floor': IL['run_floor'], 'tail': 3.0,
  'captions': IL['captions'][:-1] + [dict(IL['captions'][-1], to='1929-09-17T13:00')]
              + [dict(US['captions'][0], **{'from': '1929-09-17T13:00'})] + US['captions'][1:-1] + [dict(US['captions'][-1], to='1930-10-01T00:00')],
+ # The camera closes in and pulls back only over open sea or desert, where there are no names to come and go on the picture:
+ # into Eretz Yisroel over the Sinai (in to the closest the map there holds, 38.5, by El Arish, then along with him at that one
+ # zoom for all of Eretz Yisroel, out again over the Sinai on the way back), and to America mid-ocean ('midatl': closer in
+ # mid-Atlantic, then west with the ship, so New York, Boston and the rest come onto the picture at the edge, already named;
+ # the same on the way home). A fifth number is the view's zoom, given outright (out over the sea, where only water is to see)
  'views': {**IL['views'], **US['views'], 'atlantic': (-76.0, 38.0, 2.0, 52.0), 'home': (7.0, 48.5, 26.0, 58.0),
            # (a little further south than in us1930, which dropped every view; so St. Louis stays clear of the caption)
-           'midwest': (-91.0, 37.7, -81.6, 43.4)},
- 'camera': IL['camera'] + [('1929-09-11T13:00', 'atlantic', 0.1), ('1929-09-17T13:00', 'harbor', 0.95), ('1929-09-17T14:00', 'east', 0.0)] + US['camera'][2:]
-           + [('1930-07-17T12:00', 'atlantic', 0.1), ('1930-07-23T08:00', 'home', 0.95), ('1930-09-07T09:00', 'baltic', 0.2)],
- 'cam_sigma': IL['cam_sigma'], 'ydrop': 0, 'zmax': 90, 'fit': IL['fit'],
+           'midwest': (-91.0, 37.7, -81.6, 43.4),
+           'sinai': (33.1, 30.9, 33.9, 31.3, 38.5), 'sinai2': (33.1, 30.9, 33.9, 31.3, 38.5), 'exit': (34.2, 31.2, 35.0, 31.75, 38.5),
+           # (Tel Aviv right of the middle of the picture, so Yerushalayim, Kever Rochel and Migdal Eder, at the bottom, are clear of
+           # the caption; the view over Chevron a little higher, so Petach Tikva's name is not cut off at the top)
+           'telaviv': (34.43, 31.927, 34.68, 32.077, 38.5), 'south': (34.0, 31.3, 35.4, 31.95, 38.5), 'chevron': (34.621, 31.508, 35.221, 31.948),
+           # (on the way home, out to sea at the zoom it had over New York, ahead of the ship, until Boston, Worcester and
+           # Springfield are off the picture, and only then back to the whole Atlantic: pulling back with them still on it crowded
+           # their names together)
+           'midatl': (-56.0, 40.3, -48.0, 44.3, 2.4), 'east2': (-66.6, 39.5, -58.6, 42.9, 4.69), 'midatl2': (-53.0, 40.5, -45.0, 44.5, 2.4),
+           # (St. Louis to New York at the Midwest's own zoom, a pan, not pulled back to show Boston, Worcester and Springfield
+           # crowded at the edge: they stay off the picture until it moves on to the Northeast, and come in at its edge as it
+           # pans, while St. Louis, where he sets out, stays whole at the left; high enough that Milwaukee is clear of the date; the Northeast a little further south, so
+           # Washington's name is clear of the caption)
+           'all': (-89.8, 38.5, -73.8, 43.1, 3.94), 'northeast': (-77.6, 38.0, -70.4, 42.8)},
+ 'camera': [e for e in IL['camera'] if e[0] < '1929-08-07'] + [('1929-08-07T20:00', 'sinai'), ('1929-08-08T08:00', 'jlm')]
+           + [e for e in IL['camera'] if '1929-08-08T08:00' < e[0] < '1929-08-22T08:00']
+           + [('1929-08-22T08:00', 'exit'), ('1929-08-22T14:00', 'sinai2'), ('1929-08-22T21:00', 'egypt')]
+           + [e for e in IL['camera'] if e[0] > '1929-08-22T21:00']
+           + [('1929-09-11T13:00', 'atlantic', 0.1), ('1929-09-15T06:00', 'midatl'), ('1929-09-17T13:00', 'harbor', 0.95), ('1929-09-17T14:00', 'east', 0.0)]
+           # (not us1930's last view, the harbour, as he sails home: there Washington's name stood cut off at the left edge)
+           + US['camera'][2:-1]
+           + [('1930-07-18T00:00', 'east2', 1.0), ('1930-07-18T18:00', 'midatl2'), ('1930-07-20T00:00', 'atlantic'), ('1930-07-23T08:00', 'home', 0.95), ('1930-09-07T09:00', 'baltic', 0.2)],
+ 'cam_sigma': IL['cam_sigma'], 'ydrop': 0, 'zmax': 38.5, 'fit': IL['fit'],
  'key': IL['key'] + US['key'],
  'importance': IL['importance'] + [NY, 'Chicago', 'Washington', 'Philadelphia', 'Baltimore', 'Boston', 'Detroit', 'St. Louis', 'Milwaukee', 'Springfield'],
 }

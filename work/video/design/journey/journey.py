@@ -25,6 +25,69 @@ TOWN_FROM = {
 def load(name):
     spec = importlib.util.spec_from_file_location(name, f'journeys/{name}.py'); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m.JOURNEY
 
+def country_middles(J, LAYERS, px, lonlat, path, cam, W, H):
+    """Each country's name in the middle of the country (the owner, Dec 14, on CANADA set by Toronto: "if you can't see it because
+    it's in the middle of the country then so be it, so we won't see it for now"): the point of the country's land (the piece its
+    map name stands on) furthest from its borders and coasts, on this map. Moved, if need be, the least it takes, staying inside
+    the country, to keep the name off his route at the zoom the camera mostly shows it at (LITHUANIA, with the line to
+    Königsberg through it). {name: [x, y] in main-map px, or None where the middle is off the map: left unnamed}. A map name
+    that shares its piece of land with another's (MOROCCO and ALGERIA, both on French Africa) keeps its own spot."""
+    if not J.get('country_middle', True): return {}
+    from shapely.geometry import Polygon, Point, box as sbox
+    from shapely.ops import unary_union, polylabel
+    from shapely.prepared import prep
+    spec = {s['name']: s for s in json.load(open('frames.json'))}[J['canvas']]
+    st = json.load(open('../film/film.json'))['sets'][spec['set']]
+    lands = [(f['n'], unary_union([Polygon(r[0], r[1:]).buffer(0) for r in f['r']])) for f in st['f']]
+    piece = {}                                          # name -> (country, index of the piece of land)
+    for cv in [J['canvas']] + [L['canvas'] for L in LAYERS]:
+        if not os.path.exists(f'out/{cv}.json'): continue
+        L = next((L for L in LAYERS if L['canvas'] == cv), None)
+        for x, y, t, kind in json.load(open(f'out/{cv}.json')).get('labels', []):
+            if kind != 'c' or t in piece or '\n' in t: continue
+            mx, my = (x, y) if L is None else (L['x0'] + L['s'] * x, L['y0'] + L['s'] * y); lo, la = lonlat(mx, my); p = Point(lo, la)
+            for n, g in lands:
+                parts = list(getattr(g, 'geoms', [g]))
+                j = next((i for i, q in enumerate(parts) if q.contains(p)), None)
+                if j is not None: piece[t] = (n, j); break
+    shared = {v for v in piece.values() if list(piece.values()).count(v) > 1}
+    R = np.array([[q[0], q[1]] for q in path], float); C_ = np.array([[c[0], c[1], c[2]] for c in cam], float)
+    # (the route as points at most half a map pixel apart, so a long straight stretch of it, a sea lane, is not missed between two
+    #  of its corners)
+    R = np.concatenate([np.linspace(R[i], R[i + 1], max(2, int(np.hypot(*(R[i + 1] - R[i])) / 0.5) + 1))[:-1] for i in range(len(R) - 1)] + [R[-1:]])
+    out = {}
+    for t, (n, j) in piece.items():
+        if (n, j) in shared: continue
+        g = dict(lands)[n]; q = list(getattr(g, 'geoms', [g]))[j]
+        ring = lambda cs: [tuple(px(a, b)) for a, b in cs]
+        poly = Polygon(ring(q.exterior.coords), [ring(i.coords) for i in q.interiors]).buffer(0).simplify(0.3)
+        m = polylabel(poly, tolerance=0.5); mx, my = m.x, m.y
+        if not (0 <= mx <= W and 0 <= my <= H): out[t] = None; continue
+        # the zoom the camera mostly has with this spot on the picture (none: it is never on it, nothing to keep clear of)
+        on = (np.abs(mx - C_[:, 0]) * C_[:, 2] < SW / 2) & (np.abs(my - C_[:, 1]) * C_[:, 2] < SH / 2)
+        if on.any():
+            # (kept clear of the route at the camera's further-out zooms with it on the picture, where the name covers the most
+            #  map, if that can be done near enough the middle; else at the zoom it mostly has: CZECHOSLOVAKIA and AUSTRIA with the
+            #  line through them as the clip opens, far out)
+            for zt in (float(np.percentile(C_[on, 2], 10)), float(np.median(C_[on, 2]))):
+                hw, hh = (len(t) * 26.5 + 20) / 2 / zt, 36 / 2 / zt
+                hits = lambda cx, cy: bool(((np.abs(R[:, 0] - cx) < hw) & (np.abs(R[:, 1] - cy) < hh)).any())
+                if not hits(mx, my): break
+                # (never further than about a third of the country's size from its middle: kept clear at the camera's furthest-out
+                #  zooms, AUSTRIA went to its far western tip; a name the line crosses for a moment is better than a name at the edge)
+                pp = prep(poly); stp = hh / 2; n_ = int(3 * hw / stp); best = None; dm2 = (0.3 * math.sqrt(poly.area)) ** 2
+                cand = sorted(((i * stp) ** 2 + (k_ * stp) ** 2, mx + i * stp, my + k_ * stp) for i in range(-n_, n_ + 1) for k_ in range(-n_, n_ + 1)
+                              if (i * stp) ** 2 + (k_ * stp) ** 2 <= dm2)
+                for tier in (0, 1):
+                    for _, cx, cy in cand:
+                        if hits(cx, cy): continue
+                        if (pp.contains(sbox(cx - hw, cy - hh, cx + hw, cy + hh)) if tier == 0 else pp.contains(Point(cx, cy))): best = (cx, cy); break
+                    if best: break
+                if best: mx, my = best; break
+        out[t] = [round(float(mx), 1), round(float(my), 1)]
+    print('  country names:', ', '.join(f'{t} {"off the map" if v is None else "%.2f,%.2f" % tuple(lonlat(*v))}' for t, v in out.items()), file=sys.stderr)
+    return out
+
 def build(J):
     S = {s['name']: s for s in json.load(open('frames.json'))}[J['canvas']]; W, H = S['W'], S['H']
     T = Transformer.from_crs('EPSG:4326', S['proj'], always_xy=True); xc, yc = T.transform(*S['center']); k = S['k'] / 1000
@@ -277,6 +340,10 @@ def build(J):
             def view(b):
                 xs, ys = zip(*[px(lo, la) for lo in (b[0], b[2]) for la in (b[1], b[3])] + [px((b[0] + b[2]) / 2, b[3])])
                 cx, cy, lz = box_cam([min(xs), min(ys), max(xs), max(ys)]); r = 0.0
+                # (a view may give its zoom outright, as a fifth number: out over open sea, where only the main map is under the
+                #  camera and its sharpness cap would hold the camera far out, though there is only water to see (rr1930's
+                #  'midatl': the camera closes in mid-ocean, so New York comes onto the picture at the edge, already named))
+                if len(b) > 4: lz = math.log(min(b[4], J.get('zmax', 1.5)))
                 # kept to what the map can show (as the final camera is below), so a move never starts pinned at the map's edge
                 # and then rushes to catch up
                 if J.get('north_up'): lo_, la_ = lonlat(cx, cy); a_ = px(lo_, la_); b_ = px(lo_, la_ + 0.05); r = -math.atan2(b_[0] - a_[0], -(b_[1] - a_[1]))
@@ -289,7 +356,7 @@ def build(J):
                 for k in range(1, len(VS)):
                     a, b = VS[k - 1][1], VS[k][1]; tk = ts[min(NF - 1, int(np.searchsorted(sec, (VS[k][0] - D(J['start'])).total_seconds())))]
                     Dk = trans_dur(a, b); u = np.clip((ts - tk) / Dk + LEAD[k], 0, 1); tgt += np.outer(u * u * (3 - 2 * u), b - a)
-                    if os.environ.get('CAMDBG'): print(f'    view {J["camera"][k][1]:8s} at {tk:6.2f} s, move {Dk:4.1f} s', file=sys.stderr)
+                    if os.environ.get('CAMDBG'): print(f'    view {J["camera"][k][1]:8s} at {tk:6.2f} s, move {Dk:4.1f} s, zoom {math.exp(a[2]):6.2f} -> {math.exp(b[2]):6.2f}', file=sys.stderr)
             else:
                 for f, dt in enumerate(dates): tgt[f] = next((c for d, c in reversed(VS) if dt >= d), VS[0][1])
         sig = (J.get('cam_sigma2', 0.3) if J.get('cam_speed') else J.get('cam_sigma', 0.7)) * FPS; kk = np.arange(-int(3 * sig), int(3 * sig) + 1); w = np.exp(-kk**2 / (2 * sig * sig)); w /= w.sum()
@@ -380,7 +447,9 @@ def build(J):
         if L0 is not None: dd = np.where((pd2 >= L0['d0'] - 1e-6) & (pd2 <= L0['d1'] + 1e-6), dd, np.inf)
         j = int(np.argmin(dd))
         if dd[j] ** 0.5 > 6: continue
-        marks.append({'name': J.get('labels', {}).get(nm, nm), 'x': round(path[j][0], 2), 'y': round(path[j][1], 2), 'd': round(float(pd2[j]), 2)})
+        # (a station in 'unlabelled' keeps its dot, without its name: Be’er Yaakov in rr1930)
+        marks.append({'name': J.get('labels', {}).get(nm, nm), 'x': round(path[j][0], 2), 'y': round(path[j][1], 2), 'd': round(float(pd2[j]), 2),
+                      **({'noname': 1} if nm in J.get('unlabelled', []) else {})})
     # towns named only from a date (TOWN_FROM): -1 for after the clip, else the frame it comes in at (0 = from the start)
     town_from = {n: (-1 if D(d) > dates[-1] else int(np.searchsorted(np.array(dates, dtype='datetime64[ms]'), np.datetime64(D(d)))))
                  for n, d in TOWN_FROM.items() if D(d) > dates[0]}
@@ -393,13 +462,18 @@ def build(J):
                   for q in J.get('labels_add', [])]
     # a country's name put at a place of the itinerary's choosing ('label_xy': {name: (lon, lat)}; Nazi Germany in the France
     # clip, where the sharper map's own spot is at the far west of the country)
-    label_xy = {n: [round(float(px(lo, la)[0]), 1), round(float(px(lo, la)[1]), 1)] for n, (lo, la) in J.get('label_xy', {}).items()}
+    label_xy, labels_hide = country_middles(J, LAYERS, px, lonlat, path, out_cam, W, H), list(J.get('labels_hide', []))
+    for n_, v_ in list(label_xy.items()):
+        if v_ is None: labels_hide.append(n_); del label_xy[n_]
+    label_xy.update({n: [round(float(px(lo, la)[0]), 1), round(float(px(lo, la)[1]), 1)] for n, (lo, la) in J.get('label_xy', {}).items()})
     # a map's own name that goes at a date ('labels_until': {name: date}; Poland once Warsaw has fallen), as the frame it fades out at
     labels_until = {(J.get('rename') or {}).get(n, n): int(np.searchsorted(np.array(dates, dtype='datetime64[ms]'), np.datetime64(D(d))))
                     for n, d in J.get('labels_until', {}).items()}
     # 'name_zone': (lon0, lat0, lon1, lat1, factor): names inside the box are drawn that much smaller (journey.html)
+    # (or a list of such boxes, each with its own factor: rr1930, Eretz Yisroel and America)
+    def _zone(nz): cs = [px(a, b) for a in (nz[0], nz[2]) for b in (nz[1], nz[3])]; return [round(min(c[0] for c in cs), 1), round(min(c[1] for c in cs), 1), round(max(c[0] for c in cs), 1), round(max(c[1] for c in cs), 1), nz[4]]
     nz = J.get('name_zone')
-    if nz: cs = [px(a, b) for a in (nz[0], nz[2]) for b in (nz[1], nz[3])]; nz = [round(min(c[0] for c in cs), 1), round(min(c[1] for c in cs), 1), round(max(c[0] for c in cs), 1), round(max(c[1] for c in cs), 1), nz[4]]
+    if nz: nz = [_zone(q) for q in nz] if isinstance(nz[0], (list, tuple)) else _zone(nz)
     # 'name_scale': [(lon0, lat0, lon1, lat1, zref, factor), ...]: his stops inside a box are drawn 'factor' times the usual size
     # with the camera at zoom zref or closer, and smaller with the map as it pulls back (zoom/zref), so from far away they are small,
     # not their full size over a tiny country, and they never have to come in on the picture as the camera closes in (journey.html)
@@ -417,7 +491,7 @@ def build(J):
         for t in json.load(open(f'out/{cv}.json')).get('towns', []):
             if jewish(t[2]) != t[2]: rename[t[2]] = jewish(t[2])
     rename.update({'Goteborg': 'Göteborg'}); rename.update(J.get('rename', {}))
-    return {'canvas': J['canvas'], 'zones': zones, 'rename': rename, 'marks': marks, 'layers': [{k_: v for k_, v in L.items() if k_ in ('canvas', 's', 'x0', 'y0', 'z0')} for L in LAYERS], 'title': J.get('title', ''), 'tint': J.get('tint', {}), 'stop_date': J.get('stop_date'), 'town_from': town_from, 'name_scale': nsc, 'labels_add': labels_add, 'labels_slide': J.get('labels_slide', []), 'labels_hide': J.get('labels_hide', []), 'labels_tight': J.get('labels_tight', []), 'labels_small': J.get('labels_small', []), 'town_zoom_slack': J.get('town_zoom_slack'), 'label_xy': label_xy, 'labels_until': labels_until, 'year_until': J.get('year_until'), 'name_zone': nz, 'name_full': J.get('name_full', []), 'sides': J.get('sides', {}), 'month_only': J.get('month_only'),
+    return {'canvas': J['canvas'], 'zones': zones, 'rename': rename, 'marks': marks, 'layers': [{k_: v for k_, v in L.items() if k_ in ('canvas', 's', 'x0', 'y0', 'z0')} for L in LAYERS], 'title': J.get('title', ''), 'tint': J.get('tint', {}), 'stop_date': J.get('stop_date'), 'town_from': town_from, 'name_scale': nsc, 'labels_add': labels_add, 'labels_slide': J.get('labels_slide', []), 'labels_hide': labels_hide, 'zfar': J.get('zfar', 2.5), 'labels_tight': J.get('labels_tight', []), 'labels_small': J.get('labels_small', []), 'town_zoom_slack': J.get('town_zoom_slack'), 'label_xy': label_xy, 'labels_until': labels_until, 'year_until': J.get('year_until'), 'name_zone': nz, 'name_full': J.get('name_full', []), 'sides': J.get('sides', {}), 'month_only': J.get('month_only'),
             'path': [[round(p[0], 1), round(p[1], 1)] for p in path], 'pathd': [round(p[2], 1) for p in path],
             'legs': [{'d0': round(L['d0'], 1), 'd1': round(L['d1'], 1), 'mode': L['mode']} for L in legs],
             'places': list(places.values()), 'captions': caps,

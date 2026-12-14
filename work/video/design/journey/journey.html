@@ -169,7 +169,12 @@ const ST = {                                     // how each kind of name looks 
 // (Eretz Yisroel, where the stops crowd together), but not those in 'name_full' (Yerushalayim); other names keep their size
 // (owner, Dec 13: the small names were too tiny, Yerushalayim should be bigger)
 const ZST = {}, scaledSt = (st, f) => f === 1 ? st : (ZST[st.font + f] ||= { ...st, font: st.font.replace(/([\d.]+)px/, (m, n) => (+n * f).toFixed(1) + 'px'), size: st.size * f });
-const zoneF = L => { const z = C.name_zone, q = nsOf(L); return (q && q[5] && !(L.q && L.q.small) ? q[5] : 1) * (z && L.kind === 'place' && !(L.q && L.q.small) && !(C.name_full || []).includes(L.text) && L.x >= z[0] && L.x <= z[2] && L.y >= z[1] && L.y <= z[3] ? z[4] : 1); };
+// (name_zone may also be a list of such boxes: rr1930, Eretz Yisroel 0.8 and America 0.85, each a steady size)
+const zonesOf = () => !C.name_zone ? [] : Array.isArray(C.name_zone[0]) ? C.name_zone : [C.name_zone];
+const zoneF = L => { const q = nsOf(L); let k = q && q[5] && !(L.q && L.q.small) ? q[5] : 1;
+  if (L.kind === 'place' && !(L.q && L.q.small) && !(C.name_full || []).includes(L.text))
+    for (const z of zonesOf()) if (L.x >= z[0] && L.x <= z[2] && L.y >= z[1] && L.y <= z[3]) { k *= z[4]; break; }
+  return k; };
 // the clip's 'name_scale' (journey.py: boxes in main-map pixels, each with a zoom zref and a factor): his stops (and the stations
 // he passes) inside a box take its factor, and with the camera further out than zref they shrink with the map (zoom / zref), so
 // from far away they are small, never their full size over a whole country, and, shrinking with the map, they keep clear of each
@@ -203,39 +208,72 @@ function boxOf(L) {                              // the name's box (and its dot)
   return [Math.min(b[0], -r), Math.min(b[1], -r), Math.max(b[2], r), Math.max(b[3], r)];
 }
 function nearCam(x, y) { let best = CAMS[0], bd = Infinity; for (const c of CAMS) { const d = (c[0] - x) ** 2 + (c[1] - y) ** 2; if (d < bd) { bd = d; best = c; } } return best; }
-function routeHits(L, z, rot, b) {                // how many route points fall inside the box at this zoom
-  const c = Math.cos(rot), s_ = Math.sin(rot); let n = 0;
-  for (let i = 0; i < C.path.length; i += 2) { const dx = C.path[i][0] - L.x, dy = C.path[i][1] - L.y; if (Math.abs(dx) * z > 400 || Math.abs(dy) * z > 400) continue;
-    const sx = (c * dx - s_ * dy) * z, sy = (s_ * dx + c * dy) * z; if (sx > b[0] - 5 && sx < b[2] + 5 && sy > b[1] - 5 && sy < b[3] + 5) n++; }
+function routeHits(L, z, rot, b) {                // how many stretches of the route cross the box at this zoom (with 4 px to spare)
+  const c = Math.cos(rot), s_ = Math.sin(rot), P = C.path, x0 = b[0] - 4, y0 = b[1] - 4, x1 = b[2] + 4, y1 = b[3] + 4; let n = 0, ax = 0, ay = 0;
+  for (let i = 0; i < P.length; i++) { const dx = P[i][0] - L.x, dy = P[i][1] - L.y, bx = (c * dx - s_ * dy) * z, by = (s_ * dx + c * dy) * z;
+    if (i && !(Math.max(ax, bx) < x0 || Math.min(ax, bx) > x1 || Math.max(ay, by) < y0 || Math.min(ay, by) > y1)) {
+      let t0 = 0, t1 = 1, ok = true; const ex = bx - ax, ey = by - ay;
+      for (const [p_, q_] of [[-ex, ax - x0], [ex, x1 - ax], [-ey, ay - y0], [ey, y1 - ay]]) {
+        if (p_ === 0) { if (q_ < 0) { ok = false; break; } } else { const r = q_ / p_; if (p_ < 0) { if (r > t1) { ok = false; break; } if (r > t0) t0 = r; } else { if (r < t0) { ok = false; break; } if (r < t1) t1 = r; } } }
+      if (ok) n++; }
+    ax = bx; ay = by; }
   return n;
 }
+// the box of a name's letters alone, without its dot (where the route meets a stop)
+function lettersOf(L) { const st = sty(L), sz = st.size, a = 0.74 * sz, d = 0.26 * sz; if (L.al === 'center') return boxOf(L);
+  const [dx, dy, al] = L.sd; return al === 'left' ? [dx, dy - a, dx + L.w, dy + d] : al === 'center' ? [dx - L.w / 2, dy - a, dx + L.w / 2, dy + d] : [dx - L.w, dy - a, dx, dy + d]; }
+// the room a name takes: its letters and its dot, two boxes ([x0, y0, x1, y1, is the dot]). One box round both claimed the empty
+// corner beside the dot, so in a crowd a name had no room where it had plenty (Bnei Brak's name below Petach Tikva's dot,
+// Yaffo's between Tel Aviv's and Mikveh Yisroel's). Two dots may sit close (his stops' dots are on the map in any case)
+function partsOf(L) { const st = sty(L); if (L.al === 'center' || !st.dot) return [[...(L.al === 'center' ? L.b || boxOf(L) : lettersOf(L)), 0]];
+  const r = st.dot + 2; return [[...lettersOf(L), 0], [-r, -r, r, r, 1]]; }
+// (a dot next to another name's letters needs only half the gap two names' letters need)
+const meetP = (p, q, P_) => { if (p[4] && q[4]) return false; if (p[4] || q[4]) P_ /= 2; return p[0] < q[2] + P_ && p[2] > q[0] - P_ && p[1] < q[3] + P_ && p[3] > q[1] - P_; };
 function buildLabels() {
   const add = (o) => { LAB.push(o); return o; };
   // sides are chosen once, most important names first: clear of the route and of the names already placed, at the zoom the
   // camera has when it is over the name
   const place = () => { const done = [];
+    // the countries' and regions' names (centred on their point) get their boxes first, so a name taking its side keeps off them
+    // where it can (Riga's name onto LATVIA's)
+    const soft = LAB.filter(o => o.kind === 'country' || o.kind === 'region');
+    for (const o of soft) { const st = sty(o); g.font = st.font; g.letterSpacing = st.ls + 'px'; o.w = textW(o.text); g.letterSpacing = '0px'; o.b0 = boxOf(o); }
     // (a name in the clip's name_zone takes the side it would at full size, then shrinks towards its dot: its box only gets
     //  smaller, so the layout worked out for full-size names holds, with more room)
     for (const o of LAB.slice().sort((a, b) => a.prio - b.prio || a.rank - b.rank)) { const zf = zoneF(o); o.zf = 1; const st = sty(o); let bi = -1;
       g.font = st.font; g.letterSpacing = st.ls + 'px'; o.w = textW(o.text); g.letterSpacing = '0px';
-      const cam = nearCam(o.x, o.y); o.rot = cam[3]; o.zt = clamp(cam[2], o.zmin, Math.min(o.zmax, 30));
+      const cam = nearCam(o.x, o.y); o.rot = cam[3]; o.zt = clamp(cam[2], o.zmin, Math.min(o.zmax, 40));
       // (a name the clip shrinks with name_scale takes its side at the zoom where it is full size, where that layout holds)
       { const q = nsOf(o); if (q) o.zt = Math.max(o.zt, Math.min(q[4], cam[2])); }
-      const clash = (o) => done.filter(A => { const z = o.zt, c = Math.cos(o.rot), s_ = Math.sin(o.rot), dx = o.x - A.x, dy = o.y - A.y, sx = (c * dx - s_ * dy) * z, sy = (s_ * dx + c * dy) * z, b = boxOf(o);
-        return sx + b[0] < A.b[2] + PAD && sx + b[2] > A.b[0] - PAD && sy + b[1] < A.b[3] + PAD && sy + b[3] > A.b[1] - PAD; }).length;
+      const clash = (o) => { const po = partsOf(o); return done.filter(A => { const z = o.zt, c = Math.cos(o.rot), s_ = Math.sin(o.rot), dx = o.x - A.x, dy = o.y - A.y, sx = (c * dx - s_ * dy) * z, sy = (s_ * dx + c * dy) * z;
+        return po.some(p => A.parts.some(q => meetP([sx + p[0], sy + p[1], sx + p[2], sy + p[3], p[4]], q, PAD))); }).length; };
       if (o.al !== 'center') { const opts = SIDE(st.dot, st.size); let best = 0, bn = Infinity;
         // and never over another stop's dot (a name that covers a stop would hide that stop's own name)
         const dots = LAB.filter(A => A !== o && (A.kind === 'place' || A.kind === 'mark'));
         const covers = (o) => { const b = boxOf(o), c = Math.cos(o.rot), s_ = Math.sin(o.rot); let n = 0;
           for (const A of dots) { const dx = A.x - o.x, dy = A.y - o.y, sx = (c * dx - s_ * dy) * o.zt, sy = (s_ * dx + c * dy) * o.zt; if (sx > b[0] - 45 && sx < b[2] + 45 && sy > b[1] - 35 && sy < b[3] + 35) n++; } return n; };
-        opts.forEach((sd, i) => { o.sd = sd; const n = Math.min(8, routeHits(o, o.zt, o.rot, boxOf(o))) + 30 * clash(o) + 20 * covers(o) + i * 0.5; if (n < bn) { bn = n; best = i; } });
-        // the clip's 'sides' can fix a stop's side (an index into SIDE), where the side best at the camera's zoom over it runs
-        // into a neighbour while the camera is still further out (Marseille and Nice in fr1940)
-        if (o.kind === 'place' && C.sides && C.sides[o.text] !== undefined) best = C.sides[o.text];
+        const onSoft = (o) => { const b = boxOf(o), c = Math.cos(o.rot), s_ = Math.sin(o.rot); let n = 0;
+          for (const A of soft) { const dx = A.x - o.x, dy = A.y - o.y, sx = (c * dx - s_ * dy) * o.zt, sy = (s_ * dx + c * dy) * o.zt;
+            if (sx + A.b0[0] < b[2] + PAD && sx + A.b0[2] > b[0] - PAD && sy + A.b0[1] < b[3] + PAD && sy + A.b0[3] > b[1] - PAD) n++; } return n; };
+        // (the route through a name's letters counts heavily: Battir, Be'er Yaakov and Rechovos had the line through them)
+        // and, for his stops, how much of the time around his visits the name would stand cut off by the edge of the picture or a
+        // the date's or the caption's text (Washington and St. Louis at the left edge, Baltimore at the right, Mikveh Yisroel under
+        // the date)
+        const mt = (b, c) => b[0] < c[2] && b[2] > c[0] && b[1] < c[3] && b[3] > c[1];
+        const edgeCut = (o) => { if (!o.vf || !o.vf.length) return 0; const b = boxOf(o); let n = 0, m = 0;
+          for (const f of o.vf) { const [cx, cy, s, rot = 0] = C.frames.cam[f], c = Math.cos(rot) * s, sn = Math.sin(rot) * s, x = c * (o.x - cx) - sn * (o.y - cy) + SW / 2, y = sn * (o.x - cx) + c * (o.y - cy) + SH / 2;
+            const bb = [x + b[0], y + b[1], x + b[2], y + b[3]]; if (bb[0] > SW || bb[2] < 0 || bb[1] > SH || bb[3] < 0) continue; m++;
+            const cc = capBoxAt(f); if (bb[0] < 0 || bb[2] > SW || bb[1] < 0 || bb[3] > SH || mt(bb, dateBoxAt(f)) || (cc && mt(bb, cc.box))) n++; }
+          return m ? n / m : 0; };
+        opts.forEach((sd, i) => { o.sd = sd; const n = 20 * Math.min(3, routeHits(o, o.zt, o.rot, lettersOf(o))) + 40 * clash(o) + 20 * covers(o) + 12 * onSoft(o) + 80 * edgeCut(o) + i * 0.5; if (n < bn) { bn = n; best = i; } });
+        // the clip's 'sides' can fix a stop's or a town's side (an index into SIDE), where the side best at the camera's zoom over
+        // it runs into a neighbour, or onto the route, while the camera is further out (Marseille and Nice in fr1940; Berlin and
+        // Venice in rr1930, with the line from Riga along Berlin's name and the line down to Trieste through Venice's)
+        if ((o.kind === 'place' || o.kind === 'town') && C.sides && C.sides[o.text] !== undefined) best = C.sides[o.text];
         o.sd = opts[best]; bi = best; }
       if (zf !== 1) { o.zf = zf; const s2 = sty(o); g.font = s2.font; g.letterSpacing = s2.ls + 'px'; o.w = textW(o.text); g.letterSpacing = '0px';
         if (bi >= 0) o.sd = SIDE(s2.dot, s2.size)[bi]; }
-      o.b = boxOf(o); o.v = new Uint8Array(ZG); o.alpha = new Float32Array(ZG);
+      o.b = boxOf(o); o.parts = partsOf(o); o.v = new Uint8Array(ZG); o.alpha = new Float32Array(ZG);
       if (o.kind === 'region' && routeHits(o, o.zt, o.rot, o.b)) { o.drop = true; continue; }   // a region's name never sits on the route
       done.push(o); }
     LAB = LAB.filter(o => !o.drop); };
@@ -243,6 +281,22 @@ function buildLabels() {
   const taken = new Set();
   for (const q of C.places) { add({ kind: 'place', text: q.name, x: q.x, y: q.y, prio: 0, rank: q.imp === undefined ? (q.key ? 0 : 1) : q.imp, zmin: 0, zmax: Infinity, q }); taken.add(q.name); }
   for (const q of C.marks || []) { add({ kind: 'mark', text: q.name, x: q.x, y: q.y, prio: 2, rank: 0, zmin: 0, zmax: Infinity, q }); taken.add(q.name); }
+  // his stops are named only with the camera about as close as it is while the stop is on the picture around his time there (his
+  // stay, or passing a station, and on either side of it for as long as the stop stays on or near the picture): from much
+  // further out a name, at its one steady size, would sit over a whole country (the owner, Dec 14: "why are the place names so
+  // massive in America, especially from so far away when he's sailing there"). The camera closes in over open sea or desert,
+  // so a stop comes onto the picture at the edge, already named, and is never on the picture as the zoom crosses its own
+  { const DI = C.frames.dist, ZC = C.frames.cam, NF = DI.length, nearPic = (L, f) => { const [cx, cy, s, rot = 0] = ZC[f], c = Math.cos(rot) * s, sn = Math.sin(rot) * s,
+      dx = L.x - cx, dy = L.y - cy, x = c * dx - sn * dy + SW / 2, y = sn * dx + c * dy + SH / 2; return x > -250 && x < SW + 250 && y > -150 && y < SH + 150; };
+    const there = new Uint8Array(NF), reach = new Uint8Array(NF);
+    for (const L of LAB) { there.fill(0); reach.fill(0);
+      for (const d of (L.kind === 'place' ? L.q.visits : [L.q.d])) { let any = false, be = Infinity, bf = 0;
+        for (let f = 0; f < NF; f++) { const e = Math.abs(DI[f] - d); if (e < 0.05) { there[f] = 1; any = true; } if (e < be) { be = e; bf = f; } }
+        if (!any) there[bf] = 1; }
+      for (let f = 0; f < NF; f++) reach[f] = there[f] || (f > 0 && reach[f - 1] && nearPic(L, f));
+      for (let f = NF - 2; f >= 0; f--) if (!reach[f] && reach[f + 1] && nearPic(L, f) && nearPic(L, f + 1)) reach[f] = 1;
+      let zm = Infinity; L.vf = []; for (let f = 0; f < NF; f++) if (reach[f]) { zm = Math.min(zm, ZC[f][2]); if (f % 12 === 0) L.vf.push(f); }
+      L.zmin = zm / 1.05; } }
   // every map's own names, in main-map pixels, each kept to the zooms where its map is the one showing
   const maps = [{ F, tr: (x, y) => [x, y], z0: 0 }, ...LAY.map(L => ({ F: L.F, tr: (x, y) => [L.x0 + L.s * x, L.y0 + L.s * y], z0: (L.z0[0] + L.z0[1]) / 2 }))];
   const zr = i => [maps[i].z0, i + 1 < maps.length ? maps[i + 1].z0 : Infinity];
@@ -306,14 +360,16 @@ function labelTimeline() {
   const CO = new Float32Array(NF), SI = new Float32Array(NF), OX = new Float32Array(NF), OY = new Float32Array(NF), SC = new Float32Array(NF);
   for (let f = 0; f < NF; f++) { const [cx, cy, s, rot = 0] = C.frames.cam[f]; CO[f] = Math.cos(rot) * s; SI[f] = Math.sin(rot) * s; SC[f] = s;
     OX[f] = SW / 2 - (CO[f] * cx - SI[f] * cy); OY[f] = SH / 2 - (SI[f] * cx + CO[f] * cy); }
-  const at = Array.from({ length: NF }, () => []);           // the names placed so far, on screen at each frame: [x, y, name]
-  // the date's box and the caption's at each frame: a name may pass under them as the map slides along (drawn beneath them, as
-  // at the edge of the picture), for at most PASS frames at a time if it is one of his stops, half that for any other
-  // name; one that would stay under them longer is not on the map for that stretch
-  const GM = 6, PASS = 150, DB = Array.from({ length: NF }, (_, f) => dateBoxAt(f)), CB = Array.from({ length: NF }, (_, f) => { const c = capAt(f); return c && c.box; });
+  const at = Array.from({ length: NF }, () => []);           // the names placed so far, on screen at each frame: [x, y, name, box, parts]
+  // (his stops' dots are on the map whether or not their names are: no name's letters over one)
+  const DOTS = LAB.filter(A => A.kind === 'place' || A.kind === 'mark').map(A => [A, sty(A).dot + 2]);
+  // the date's and the caption's text at each frame: a name may slide under it with the map (drawn beneath it), never stand there
+  const PASS = 150, DB = Array.from({ length: NF }, (_, f) => dateBoxAt(f)), CB = Array.from({ length: NF }, (_, f) => { const c = capBoxAt(f); return c && c.box; });
+  const inside = (b, c) => !!c && b[0] >= c[0] && b[2] <= c[2] && b[1] >= c[1] && b[3] <= c[3], meets = (b, c) => !!c && b[0] < c[2] && b[2] > c[0] && b[1] < c[3] && b[3] > c[1];
   const xs = new Float32Array(NF), ys = new Float32Array(NF), near = new Uint8Array(NF), on = new Uint8Array(NF), zok = new Uint8Array(NF);
   const B0 = new Float32Array(NF), B1 = new Float32Array(NF), B2 = new Float32Array(NF), B3 = new Float32Array(NF), KZ = new Float32Array(NF);   // its box at each frame (name_scale)
   for (const L of order) { const b = L.b, soft = L.kind === 'country' || L.kind === 'region', zlo = L.kind === 'town' ? L.zmin / ZS : L.zmin;
+    if (L.q && L.q.noname) { L.vt = new Uint8Array(NF); L.af = new Float32Array(NF); continue; }   // (a station's dot alone)
     for (let f = 0; f < NF; f++) { const lx = L.xf ? L.xf[f] : L.x, ly = L.yf ? L.yf[f] : L.y, x = CO[f] * lx - SI[f] * ly + OX[f], y = SI[f] * lx + CO[f] * ly + OY[f]; xs[f] = x; ys[f] = y;
       const kk = kzOf(L, SC[f]); KZ[f] = kk; B0[f] = b[0] * kk; B1[f] = b[1] * kk; B2[f] = b[2] * kk; B3[f] = b[3] * kk;
       zok[f] = SC[f] >= zlo && SC[f] <= L.zmax;
@@ -326,25 +382,52 @@ function labelTimeline() {
     // and slides in whole. Left cut off while standing, a town or country's name is off for that whole stretch, not just there,
     // so it never fades on the picture at the edge (the owner, Dec 13: the American towns faded in at the edge, Boston and
     // Chicoutimi flashing for a quarter of a second, as the camera drifted west to New York)
-    const still = k => k > 0 && Math.abs(xs[k] - xs[k - 1]) + Math.abs(ys[k] - ys[k - 1]) < 0.4;
-    const cut = k => on[k] && still(k) && (xs[k] + B0[k] < -2 || xs[k] + B2[k] > SW + 2 || ys[k] + B1[k] < -2 || ys[k] + B3[k] > SH + 2);
-    for (let k = 0; k < NF;) { if (!(near[k] && cut(k))) { k++; continue; } let q = k; while (q < NF && near[q] && cut(q)) q++;
-      if (q - k > PASS / 2) { let a0 = k, a1 = q;
+    // (drifting slowly counts as standing: under 1.3 px a frame, a name takes seconds to slide in at the edge, and sits there
+    // half out all that while)
+    const still = k => k > 0 && Math.abs(xs[k] - xs[k - 1]) + Math.abs(ys[k] - ys[k - 1]) < 1.3;
+    // (and standing under the date's text, or the caption's while that caption is up and not changing)
+    const bxk = k => [xs[k] + B0[k], ys[k] + B1[k], xs[k] + B2[k], ys[k] + B3[k]];
+    const cstill = k => k > 0 && !CB[k] === !CB[k - 1] && (!CB[k] || Math.abs(CB[k][0] - CB[k - 1][0]) + Math.abs(CB[k][1] - CB[k - 1][1]) < 0.4);
+    const cut = k => on[k] && still(k) && (xs[k] + B0[k] < -2 || xs[k] + B2[k] > SW + 2 || ys[k] + B1[k] < -2 || ys[k] + B3[k] > SH + 2
+      || meets(bxk(k), DB[k]) || (cstill(k) && meets(bxk(k), CB[k])));
+    // (the frames he is at this stop: his stays there, or passing the station)
+    const stop = L.kind === 'place' || L.kind === 'mark', there = new Uint8Array(NF);
+    if (stop) for (const d of (L.kind === 'place' ? L.q.visits : [L.q.d])) { let any = false, be = Infinity, bf = 0;
+      for (let f = 0; f < NF; f++) { const e_ = Math.abs(C.frames.dist[f] - d); if (e_ < 0.05) { there[f] = 1; any = true; } if (e_ < be) { be = e_; bf = f; } }
+      if (!any) there[bf] = 1; }
+    // (cut off for more than half a second in all, the moments it slides joined up across gaps of a few frames)
+    for (let k = 0; k < NF;) { if (!(near[k] && cut(k))) { k++; continue; } let q = k; while (q < NF && near[q] && (cut(q) || (q + 1 < NF && cut(q + 1)) || (q + 2 < NF && cut(q + 2)))) q++;
+      if (q - k > 30) { let a0 = k, a1 = q;
         if (L.kind !== 'place' && L.kind !== 'mark') { while (a0 > 0 && near[a0 - 1]) a0--; while (a1 < NF && near[a1]) a1++; }
         // (a stop's name, off from where it came onto the picture to where it is wholly off it again, so it never fades out or in
         // half hidden at the edge either: Washington at the bottom left as he lands in New York, Boston and Chicago at the edges
         // (the owner, Dec 14))
         else { while (a0 > 0 && near[a0 - 1] && on[a0 - 1]) a0--; while (a1 < NF && near[a1] && on[a1]) a1++; }
-        for (let j = a0; j < a1; j++) near[j] = 0; }
+        // (but a stop is never left unnamed while he is there: that is the camera's to put right, and drawcheck.js lists it)
+        let hv = false; if (stop) for (let j = a0; j < a1 && !hv; j++) hv = !!there[j];
+        if (!hv) for (let j = a0; j < a1; j++) near[j] = 0; }
       k = q; }
-    const v = new Uint8Array(NF), a = new Float32Array(NF), fits = new Uint8Array(NF), und = new Uint8Array(NF);
-    const under = k => { const bk = [xs[k] + B0[k], ys[k] + B1[k], xs[k] + B2[k], ys[k] + B3[k]]; return gap(bk, DB[k]) < GM || (CB[k] && gap(bk, CB[k]) < GM); };
+    // his stops: no zoom limit while the stop is on or near the picture around his time there (a stretch that holds one of his
+    // stays there, or his passing the station), so a stop he comes to is named from when it comes onto the picture, whatever the
+    // zoom then; anywhere else only with the camera at least about as close as the closest it is on the picture in those
+    // stretches, so from far out (a stop over the Atlantic) it is not named at all
+    if (stop) { let zm = Infinity; const vs = [];
+      for (let f = 0; f < NF;) { if (!near[f]) { f++; continue; } let e = f, hv = false; while (e < NF && near[e]) { hv = hv || !!there[e]; e++; }
+        if (hv) { vs.push([f, e]); for (let k = f; k < e; k++) if (on[k]) zm = Math.min(zm, SC[k]); } f = e; }
+      if (zm < Infinity) L.zmin = zm / 1.05;
+      for (let f = 0; f < NF; f++) zok[f] = SC[f] >= L.zmin && SC[f] <= L.zmax;
+      for (const [f, e] of vs) for (let k = f; k < e; k++) zok[k] = 1; }
+    const v = new Uint8Array(NF), a = new Float32Array(NF), fits = new Uint8Array(NF);
     // (a name and the one it hands over to, the plain name and the occupied one at the same date, cross-fade in place)
     const swap = A => (A.f1 !== undefined && L.f0 !== undefined && Math.abs(A.f1 - L.f0) <= 2) || (L.f1 !== undefined && A.f0 !== undefined && Math.abs(L.f1 - A.f0) <= 2);
     // (the gap between two names shrinks with them: name_scale)
-    const room = k => { const P_ = PAD * KZ[k]; for (const [ax, ay, A, c] of at[k]) { if (swap(A)) continue;
-      if (xs[k] + B0[k] < ax + c[2] + P_ && xs[k] + B2[k] > ax + c[0] - P_ && ys[k] + B1[k] < ay + c[3] + P_ && ys[k] + B3[k] > ay + c[1] - P_) return false; } return true; };
-    const take = (f, e, fin, fout) => { for (let k = f; k < e; k++) { v[k] = 1; if (on[k]) at[k].push([xs[k], ys[k], L, [B0[k], B1[k], B2[k], B3[k]]]);
+    const PT = partsOf(L), mine = k => PT.map(p => [xs[k] + p[0] * KZ[k], ys[k] + p[1] * KZ[k], xs[k] + p[2] * KZ[k], ys[k] + p[3] * KZ[k], p[4]]);
+    const onDot = (M_, k, P_, pic) => { if (soft) return null; for (const [A, r] of DOTS) { if (A === L) continue; const x = CO[k] * A.x - SI[k] * A.y + OX[k], y = SI[k] * A.x + CO[k] * A.y + OY[k];
+      if (pic && (x < -r || x > SW + r || y < -r || y > SH + r)) continue;
+      for (const p of M_) if (!p[4] && p[0] < x + r + P_ && p[2] > x - r - P_ && p[1] < y + r + P_ && p[3] > y - r - P_) return A; } return null; };
+    const room = k => { const P_ = PAD * KZ[k], M_ = mine(k); for (const [ax, ay, A, c, rs] of at[k]) { if (swap(A)) continue;
+      for (const p of M_) for (const q of rs) if (meetP(p, q, P_)) return false; } return !onDot(M_, k, P_ / 2, false); };
+    const take = (f, e, fin, fout) => { for (let k = f; k < e; k++) { v[k] = 1; if (on[k]) at[k].push([xs[k], ys[k], L, [B0[k], B1[k], B2[k], B3[k]], mine(k)]);
       a[k] = Math.min(f === 0 || f === L.f0 ? 1 : ease((k - f + 1) / fin), e === NF || e === L.f1 + 60 ? 1 : ease((e - k) / fout)); } };
     for (let f = 0; f < NF;) { if (!near[f]) { f++; continue; } let e = f; while (e < NF && near[e]) e++;
       let ok = true;
@@ -354,15 +437,19 @@ function labelTimeline() {
       // (the same for a town whose dot is off the picture: Hartford and Providence against Boston and New York, still out past
       // the left edge as the camera closes in on New York, were left off for good though the clash was never on the picture)
       const edge = k => (soft || L.kind === 'town') && (xs[k] < 0 || xs[k] > SW || ys[k] < 0 || ys[k] > SH);
-      const roomEdge = k => { for (const [ax, ay, A, c] of at[k]) { if (swap(A)) continue;
+      const roomEdge = k => { const M_ = mine(k); for (const [ax, ay, A, c, rs] of at[k]) { if (swap(A)) continue;
         // (out at the edge, only names that really overlap on the picture: Hartford a pixel under Boston as both slide in)
-        const x0 = Math.max(xs[k] + B0[k], ax + c[0], 0), x1 = Math.min(xs[k] + B2[k], ax + c[2], SW),
-              y0 = Math.max(ys[k] + B1[k], ay + c[1], 0), y1 = Math.min(ys[k] + B3[k], ay + c[3], SH);
-        if (x0 < x1 && y0 < y1) return false; } return true; };
-      for (let k = f; k < e; k++) { fits[k] = !on[k] || (zok[k] && (edge(k) ? roomEdge(k) : room(k))); und[k] = on[k] && under(k); }
-      for (let k = f; k < e;) { if (!und[k]) { k++; continue; } let q = k; while (q < e && und[q]) q++; if (q - k > (L.kind === 'place' || L.kind === 'mark' ? PASS : PASS / 2)) for (let j = k; j < q; j++) fits[j] = 0; k = q; }
+        for (const p of M_) for (const q of rs) { if (p[4] && q[4]) continue; const x0 = Math.max(p[0], q[0], 0), x1 = Math.min(p[2], q[2], SW),
+              y0 = Math.max(p[1], q[1], 0), y1 = Math.min(p[3], q[3], SH); if (x0 < x1 && y0 < y1) return false; } } return !onDot(M_, k, 0, true); };
+      for (let k = f; k < e; k++) fits[k] = !on[k] || (zok[k] && (edge(k) ? roomEdge(k) : room(k)));
+      let w1 = null;
       for (let k = f; k < e; k++) if (!fits[k]) { ok = false;   // (why, for checking: the first frame that fails, and on what)
-        if (!L.why) L.why = [(k / 60).toFixed(2), !zok[k] ? 'zoom' : und[k] ? 'under date/caption' : 'another name', Math.round(xs[k]), Math.round(ys[k])]; }
+        const w = [(k / 60).toFixed(2), !zok[k] ? 'zoom' : 'another name', Math.round(xs[k]), Math.round(ys[k])];
+        if (!w1) { w1 = w; if (!zok[k]) w1.push(SC[k].toFixed(1)); else { const M_ = mine(k); let hit = null;
+          for (const [ax, ay, A, c, rs] of at[k]) if (!swap(A) && M_.some(p => rs.some(q => meetP(p, q, PAD)))) { hit = A.text; break; }
+          if (!hit) { const A = onDot(M_, k, PAD / 2, false); if (A) hit = A.text + "'s dot"; } if (hit) w1.push(hit); } }
+        if (!L.why) L.why = w; }
+      (L.whys ||= []).push([(f / 60).toFixed(2), (e / 60).toFixed(2), ok ? 'ok' : 'no', ...(w1 || [])]);
       // a country or region's name the camera only sweeps past (on screen under 1.5 s, not at the start or end) is left
       // off rather than flashed in and out (Nazi Germany for 0.4 s as fr1940 pulls back to the Atlantic)
       if (ok && (soft || L.kind === 'town') && f > 0 && e < NF) { let n = 0; for (let k = f; k < e; k++) n += on[k]; if (n < 90) ok = false; }   // (and a town)
@@ -379,30 +466,45 @@ function labelTimeline() {
           if ((q - k >= 90 || k === 0 || q === NF) && (k === f || k === 0 || !on[k]) && (q === e || q === NF || !on[q - 1])) sts.push([k, q]); k = q; }
         for (let i = 1; i < sts.length;) { if (sts[i][0] - sts[i - 1][1] >= 240) { i++; continue; }
           const keep = (sts[i][1] - sts[i][0] > sts[i - 1][1] - sts[i - 1][0]) ? i : i - 1; sts.splice(keep === i ? i - 1 : i, 1); i = Math.max(1, i - 1); }
-        for (const [k, q] of sts) take(k, q, 30, 30); }
+        // (each such stretch starts and ends with the name off the picture, so it comes and goes there at once: a half-second fade
+        // at its ends could still be seen if it had only just gone off the picture)
+        for (const [k, q] of sts) take(k, q, 1, 1); }
       f = e; }
     L.vt = v; L.af = a; }
 }
 const gap = (a, b) => Math.max(b[0] - a[2], a[0] - b[2], b[1] - a[3], a[1] - b[3]);   // < 0 when the boxes overlap
-// the caption up at frame f (its lines, box and strength), and the date's box (only the year until C.year_until, then the full date)
+// ---- the date and the caption: their text alone, with its soft glow, straight on the map. No box behind them (the owner,
+// Dec 14: "I don't like it with the box"). A name, a dot or the route may slide under their text as the map moves, drawn beneath
+// it and never fading there (the owner, Dec 14: Rome, Yugoslavia and many more faded out and back in by the date);
+// labelTimeline never leaves a name standing under their text (as cut off at the edge of the picture), and drawcheck.js lists
+// any it could not keep clear.
+function capLayout(c) { if (c.lines) return c;
+  g.save(); g.font = `500 42px ${SANS}`; const words = c.text.split(' '), N = words.length, MW_ = 1560, wd = (i, j) => g.measureText(words.slice(i, j).join(' ')).width;
+  const pen = i => /[.!?]$/.test(words[i - 1]) ? 0 : /[,;:]$/.test(words[i - 1]) ? 120 : 300;      // a break before word i
+  let ls = [], l = ''; for (const w of words) { const tt = l ? l + ' ' + w : w; if (l && g.measureText(tt).width > MW_) { ls.push(l); l = w; } else l = tt; } ls.push(l);
+  if (ls.length === 2 || ls.length === 3) { let best = null, bc = Infinity;
+    const tryB = br => { const cut = [0, ...br, N]; let m = 0; for (let k = 0; k + 1 < cut.length; k++) { const w = wd(cut[k], cut[k + 1]); if (w > MW_) return; m = Math.max(m, w); }
+      for (const b of br) m += pen(b); if (m < bc) { bc = m; best = br; } };
+    if (ls.length === 2) for (let i = 1; i < N; i++) tryB([i]); else for (let i = 1; i < N; i++) for (let j = i + 1; j < N; j++) tryB([i, j]);
+    if (best) { const cut = [0, ...best, N]; ls = []; for (let k = 0; k + 1 < cut.length; k++) ls.push(words.slice(cut[k], cut[k + 1]).join(' ')); } }
+  const wmax = Math.max(...ls.map(x => g.measureText(x).width));
+  c.lines = ls; c.box = [SW / 2 - wmax / 2 - 30, SH - 64 - (ls.length - 1) * 56 - 52, SW / 2 + wmax / 2 + 30, SH]; g.restore(); return c; }
+// the box round the caption's text at frame f, while it shows (its strength a)
+function capBoxAt(f) { const c = capAt(f); return c ? { box: c.c.box, a: c.a } : null; }
+// the caption whose text shows at frame f (its lines and strength): at most one, a caption's text fading out before the next's
+// fades in
 function capAt(f) { let r = null;
-  for (const c of C.captions) { const a = ease((f - c.f0) / 30) * ease((c.f1 - f) / 30); if (a <= 0.01) continue;
-    if (!c.lines) { g.font = `500 42px ${SANS}`; const words = c.text.split(' ');
-      const wrap = mw => { const ls = []; let l = ''; for (const w of words) { const tt = l ? l + ' ' + w : w; if (l && g.measureText(tt).width > mw) { ls.push(l); l = w; } else l = tt; } ls.push(l); return ls; };
-      // as few lines as fit 1560 px, then as narrow as keeps that many, so the lines come out even (no word left alone on the last)
-      c.lines = wrap(1560); if (c.lines.length > 1) { const n = c.lines.length; let lo = 300, hi = 1560;
-        while (hi - lo > 2) { const mid = (lo + hi) / 2; if (wrap(mid).length > n) lo = mid; else hi = mid; } c.lines = wrap(hi); }
-      const wmax = Math.max(...c.lines.map(x => g.measureText(x).width)); c.box = [SW / 2 - wmax / 2 - 30, SH - 64 - (c.lines.length - 1) * 56 - 52, SW / 2 + wmax / 2 + 30, SH]; }
-    r = { lines: c.lines, box: c.box, a }; }
+  for (const c of C.captions) { const a = ease((f - c.f0) / 30) * ease((c.f1 - f) / 30); if (a <= 0.01) continue; capLayout(c); r = { lines: c.lines, a, c }; }
   return r; }
 const dateFa = f => YF === undefined ? 1 : ease((f - YF) / 30);
-// the box round the date's own text at frame f (both lines, whichever of year or full date is showing)
-function dateBoxAt(f) { const fa = dateFa(f), d = C.frames.date[f], shown = C.stop_date ? Math.min(d, Date.parse(C.stop_date + 'Z')) : d; let w = 0;
-  g.save(); g.direction = 'rtl'; g.font = `600 64px ${HEB}`;
-  if (fa > 0) w = Math.max(w, 64 + g.measureText(dateHe(shown)).width); if (fa < 1 && YH[f]) w = Math.max(w, 64 + g.measureText(YH[f]).width);
-  g.direction = 'ltr'; g.font = `400 30px ${SANS}`;
-  if (fa > 0) w = Math.max(w, 66 + g.measureText(dateEn(shown)).width); if (fa < 1) w = Math.max(w, 66 + g.measureText(String(new Date(shown).getUTCFullYear())).width);
-  g.restore(); return [44, 44, w + 14, 172]; }
+// the box round the date's own text at frame f (both lines, whichever of year or full date is showing, and the year turning)
+const DBC = new Map();
+function dateBoxAt(f) { const d = C.frames.date[f], shown = C.stop_date ? Math.min(d, Date.parse(C.stop_date + 'Z')) : d, fa = dateFa(f);
+  const he = fa > 0 ? dateHe(shown) : '', en = fa > 0 ? dateEn(shown) : '', yh = fa < 1 ? (YH[f] || '') + '|' + (f > 0 ? YH[f - 1] || '' : '') : '', ye = fa < 1 ? String(new Date(shown).getUTCFullYear()) : '';
+  const key = he + '|' + en + '|' + yh + '|' + ye; let b = DBC.get(key); if (b) return b; let w = 0; g.save();
+  g.direction = 'rtl'; g.font = `600 64px ${HEB}`; for (const t of [he, ...yh.split('|')]) if (t) w = Math.max(w, g.measureText(t).width);
+  g.direction = 'ltr'; g.font = `400 30px ${SANS}`; for (const t of [en, ye]) if (t) w = Math.max(w, 2 + g.measureText(t).width);
+  g.restore(); b = [44, 44, Math.round(64 + w + 14), 172]; DBC.set(key, b); return b; }
 
 // who holds each zone pixel at day td (state at day 0, then up to three changes)
 function zoneStates(td) { const T = Math.round(td * 100), { N, s0, et, es, st } = ZN;
@@ -524,20 +626,39 @@ function camMW(f) { const [cx, cy, s, rot = 0] = C.frames.cam[f], co = Math.cos(
 // (a) and its dot (da) are drawn, and the parts of that (ta, za, ua, ka) and its size (kz). draw() draws from this, and
 // drawcheck.js checks it frame by frame, so the check sees exactly what is drawn
 function labelsAt(f) { const M = camMW(f), s = C.frames.cam[f][2], ws = (x, y) => [M[0] * x + M[2] * y + M[4], M[1] * x + M[3] * y + M[5]];
-  const cap = capAt(f), capBox = cap && cap.box, capA = cap ? cap.a : 0, DB = dateBoxAt(f), out = [];
+  const out = [];
   for (const L of LAB) { const [x, y] = L.xf ? ws(L.xf[f], L.yf[f]) : ws(L.x, L.y); if (x < -500 || x > SW + 500 || y < -300 || y > SH + 300) continue;
     let ta = 1; if (L.f0 !== undefined) ta = ease((f - L.f0) / 60); if (L.f1 !== undefined) ta *= ease((L.f1 + 60 - f) / 60); if (ta <= 0.003) continue;
     const za = L.af ? L.af[f] : alphaAt(L, s);
-    // a name sliding under the date or the caption fades as it goes beneath them (over its last 24 px), never drawn across
-    // their text (Denmark under the date as pl1939 pulls back)
-    const kz = kzOf(L, s), bx = [x + L.b[0] * kz, y + L.b[1] * kz, x + L.b[2] * kz, y + L.b[3] * kz], c01 = v => Math.min(1, Math.max(0, v));
-    let ua = c01(gap(bx, DB) / 24); if (capBox) ua = Math.min(ua, 1 - capA * (1 - c01(gap(bx, capBox) / 24)));
+    // (a name sliding under the date's or the caption's text is drawn beneath it: it no longer fades there, ua stays 1)
+    const kz = kzOf(L, s), bx = [x + L.b[0] * kz, y + L.b[1] * kz, x + L.b[2] * kz, y + L.b[3] * kz], ua = 1;
     // his stops' dots (and the stations he passes) are on the map from the start, whether or not there is room for the name:
     // before, a stop's dot came and went with its name, so a stop with no room for its name (Bnei Brak, next to Petach Tikva)
     // had its dot appear from nowhere as he got there (the owner, Dec 14). A town's dot comes and goes with its name
     const stop = L.kind === 'place' || L.kind === 'mark', ka = kzA(L, kz);
     out.push({ L, x, y, bx, kz, ta, za, ua, ka, a: ta * za * ua * ka, da: sty(L).dot ? (stop ? ta : ta * za) : 0 }); }
   return out; }
+// a sea (or air) leg's dashes are fixed to the map: each is centred on a point a set distance along the route (a power of two
+// of map pixels, the one that puts them P_ to 2 P_ px apart on the picture at this zoom), so they move with the map as the
+// camera moves or zooms instead of crawling along the line (the owner, Dec 14: the dotted lines "speed back and forth"). As the
+// camera closes in, a new dash grows in midway between each two (while the gap opens from 1.6 to 2 P_); pulling back, those
+// shrink away again. d0..e: the leg drawn so far (path distance), s: the zoom, len: a dash's length on the picture
+function dashLeg(d0, e, s, P_, len) { if (e - d0 < 1e-6) return;
+  const D = C.pathd, Pp = C.path, Lm = 2 ** Math.ceil(Math.log2(P_ / s)), gr = ease((Lm * s - 1.6 * P_) / (0.4 * P_)), h = len / 2 / s;
+  const first = d => { let lo = 0, hi = D.length - 1; while (lo < hi) { const m = (lo + hi) >> 1; if (D[m] <= d) lo = m + 1; else hi = m; } return lo; };
+  // the stretches of the leg near the picture (by its segments' boxes on screen): only the dashes there are drawn
+  const iv = []; let prev = W2S(...pointAt(d0)), pd = d0;
+  for (let i = first(d0); ; i++) { const end = i >= D.length || D[i] >= e, dd = end ? e : D[i], cur = end ? W2S(...pointAt(e)) : W2S(Pp[i][0], Pp[i][1]);
+    if (Math.max(prev[0], cur[0]) > -40 && Math.min(prev[0], cur[0]) < SW + 40 && Math.max(prev[1], cur[1]) > -40 && Math.min(prev[1], cur[1]) < SH + 40) {
+      const last = iv[iv.length - 1]; if (last && last[1] >= pd - 1e-9) last[1] = dd; else iv.push([pd, dd]); }
+    if (end) break; prev = cur; pd = dd; }
+  const full = new Path2D(), part = new Path2D();
+  const add = (q, a, b) => { a = Math.max(a, d0); b = Math.min(b, e); if (b - a < 1e-6) return; const p0 = W2S(...pointAt(a)); q.moveTo(p0[0], p0[1]);
+    for (let i = first(a); i < D.length && D[i] < b; i++) { const p = W2S(Pp[i][0], Pp[i][1]); q.lineTo(p[0], p[1]); }
+    const p1 = W2S(...pointAt(b)); q.lineTo(p1[0], p1[1]); };
+  for (const [a, b] of iv) for (let k = Math.ceil((a - h - d0) / Lm); d0 + k * Lm <= b + h; k++) { const c = d0 + k * Lm;
+    if (k % 2) { if (gr > 0.01) add(part, c - h * gr, c + h * gr); } else add(full, c - h, c + h); }
+  g.stroke(full); if (gr > 0.01) { g.save(); g.globalAlpha = gr; g.stroke(part); g.restore(); } }
 function draw(t) {
   const f = clamp(Math.round(t * FPS), 0, C.frames.date.length - 1), date = C.frames.date[f], dist = C.frames.dist[f], [cx, cy, s, rot = 0] = C.frames.cam[f];
   FR = f; const co = Math.cos(rot) * s, si = Math.sin(rot) * s; MW = [co, si, -si, co, SW / 2 - (co * cx - si * cy), SH / 2 - (si * cx + co * cy)]; S = s;
@@ -559,16 +680,16 @@ function draw(t) {
   const P = C.path, D = C.pathd, [hx, hy] = pointAt(dist);
   // the route so far, leg by leg: rails and roads solid, sea lanes dashed
   g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
-  for (const L of C.legs) { if (L.d0 >= dist) break; const e = Math.min(dist, L.d1), pts = [];
-    for (let i = 0; i < P.length; i++) if (D[i] >= L.d0 && D[i] <= e) pts.push(W2S(P[i][0], P[i][1]));
-    if (dist < L.d1) pts.push(W2S(hx, hy)); if (pts.length < 2) continue;
-    if (L.mode !== 'sea' && L.mode !== 'air') { g.strokeStyle = 'rgba(250,247,240,0.6)'; g.lineWidth = 10; g.setLineDash([]); line(g, pts); g.stroke(); }
+  for (const L of C.legs) { if (L.d0 >= dist) break; const e = Math.min(dist, L.d1);
     g.shadowColor = 'rgba(40,18,10,0.3)'; g.shadowBlur = 5; g.shadowOffsetY = 1.5; g.strokeStyle = ROUTE;
-    g.lineWidth = L.mode === 'sea' ? 4 : L.mode === 'air' ? 4.5 : 5.5; g.setLineDash(L.mode === 'sea' ? [14, 11] : L.mode === 'air' ? [1, 11] : []); line(g, pts); g.stroke(); g.shadowColor = 'transparent'; }
+    if (L.mode === 'sea' || L.mode === 'air') { g.lineWidth = L.mode === 'sea' ? 4 : 4.5; dashLeg(L.d0, e, s, L.mode === 'sea' ? 12.5 : 6, L.mode === 'sea' ? 13 : 0.01); g.shadowColor = 'transparent'; continue; }
+    const pts = []; for (let i = 0; i < P.length; i++) if (D[i] >= L.d0 && D[i] <= e) pts.push(W2S(P[i][0], P[i][1]));
+    if (dist < L.d1) pts.push(W2S(hx, hy)); if (pts.length < 2) continue;
+    g.shadowColor = 'transparent'; g.strokeStyle = 'rgba(250,247,240,0.6)'; g.lineWidth = 10; line(g, pts); g.stroke();
+    g.shadowColor = 'rgba(40,18,10,0.3)'; g.strokeStyle = ROUTE; g.lineWidth = 5.5; line(g, pts); g.stroke(); g.shadowColor = 'transparent'; }
   g.setLineDash([]); g.restore();
-  // the caption this frame, and the date (only the year until C.year_until, then the full date, cross-faded). Names never fade
-  // under them: labelTimeline keeps every name clear of both for its whole time on the map
-  const cap = capAt(f), capBox = cap && cap.box, capA = cap ? cap.a : 0, capLines = cap ? cap.lines : [], fa = dateFa(f);
+  // the caption this frame, and the date (only the year until C.year_until, then the full date, cross-faded)
+  const cap = capAt(f), capA = cap ? cap.a : 0, capLines = cap ? cap.lines : [], fa = dateFa(f);
   // dots of the places he has reached, then the names, then where he is now (labelsAt: what each is drawn at, this frame)
   const vis = labelsAt(f);
   for (const { L, x, y, kz, da } of vis) { const st0 = sty(L); if (!st0.dot) continue; const st = { ...st0, dot: st0.dot * Math.max(0.5, kz) };
@@ -600,7 +721,7 @@ function draw(t) {
     g.direction = 'rtl'; g.font = `600 64px ${HEB}`; halo(g, dateHe(shown), 64, 108, INK, 0.9, 12); g.direction = 'ltr';
     g.font = `400 30px ${SANS}`; halo(g, dateEn(shown), 66, 156, 'rgba(33,29,26,0.8)', 0.95, 12); g.restore(); }
   // caption
-  if (capBox) { g.save(); g.globalAlpha = capA; g.font = `500 42px ${SANS}`; g.textAlign = 'center';
+  if (cap) { g.save(); g.globalAlpha = capA; g.font = `500 42px ${SANS}`; g.textAlign = 'center';
     let y = SH - 64 - (capLines.length - 1) * 56; for (const ln of capLines) { halo(g, ln, SW / 2, y, INK, 0.94, 13); y += 56; } g.restore(); }
 }
 async function loadImg(src) { const im = new Image(); im.src = src; await im.decode(); return im; }

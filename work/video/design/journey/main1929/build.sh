@@ -16,3 +16,6 @@ python3 -I $H/warp_canvas.py w1929il2 m1929il; python3 -I match_detail.py m1929m
 python3 -I $H/warp_canvas.py w1929dan m1929dan; python3 -I match_detail.py m1929il m1929dan
 # 3. the three places on the way home named on the Europe map (ordinary map names: in Europe he goes straight through)
 python3 -I $H/add_towns.py m1929eu "12.70,49.96,Marienbad,2" "8.58,53.54,Bremerhaven,2" "9.73,52.37,Hannover,2"
+# 4. borders that reach the sea drawn all the way to the coast (merge_borders.py leaves them 0.06 deg short), and the T at
+#    Rafah, where the 1929 set's coast is off the real one, cleared
+python3 -I $H/fix_border_ends.py m1929 m1929eu m1929me m1929il m1929dan m1930us
