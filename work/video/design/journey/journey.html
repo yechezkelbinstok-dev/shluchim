@@ -517,6 +517,27 @@ function zoneW2(date) {
   for (let b = 1; b < 18; b++) o[b] += o[b - 1];
   if (Z.seg2s.length < n2 * 5) Z.seg2s = new Float32Array(Math.max(n2 * 5, Z.seg2s.length * 2));
   const at = o.slice(); for (let i = 0; i < n2; i++) { const b = Math.round(S_[5 * i + 4] * 16), j = at[b]++; Z.seg2s.set(S_.subarray(5 * i, 5 * i + 5), 5 * j); } }
+// the camera's map-to-screen matrix at frame f
+function camMW(f) { const [cx, cy, s, rot = 0] = C.frames.cam[f], co = Math.cos(rot) * s, si = Math.sin(rot) * s;
+  return [co, si, -si, co, SW / 2 - (co * cx - si * cy), SH / 2 - (si * cx + co * cy)]; }
+// every name and dot as draw() puts it on the picture at frame f: where (x, y), its box on screen (bx), how strongly its name
+// (a) and its dot (da) are drawn, and the parts of that (ta, za, ua, ka) and its size (kz). draw() draws from this, and
+// drawcheck.js checks it frame by frame, so the check sees exactly what is drawn
+function labelsAt(f) { const M = camMW(f), s = C.frames.cam[f][2], ws = (x, y) => [M[0] * x + M[2] * y + M[4], M[1] * x + M[3] * y + M[5]];
+  const cap = capAt(f), capBox = cap && cap.box, capA = cap ? cap.a : 0, DB = dateBoxAt(f), out = [];
+  for (const L of LAB) { const [x, y] = L.xf ? ws(L.xf[f], L.yf[f]) : ws(L.x, L.y); if (x < -500 || x > SW + 500 || y < -300 || y > SH + 300) continue;
+    let ta = 1; if (L.f0 !== undefined) ta = ease((f - L.f0) / 60); if (L.f1 !== undefined) ta *= ease((L.f1 + 60 - f) / 60); if (ta <= 0.003) continue;
+    const za = L.af ? L.af[f] : alphaAt(L, s);
+    // a name sliding under the date or the caption fades as it goes beneath them (over its last 24 px), never drawn across
+    // their text (Denmark under the date as pl1939 pulls back)
+    const kz = kzOf(L, s), bx = [x + L.b[0] * kz, y + L.b[1] * kz, x + L.b[2] * kz, y + L.b[3] * kz], c01 = v => Math.min(1, Math.max(0, v));
+    let ua = c01(gap(bx, DB) / 24); if (capBox) ua = Math.min(ua, 1 - capA * (1 - c01(gap(bx, capBox) / 24)));
+    // his stops' dots (and the stations he passes) are on the map from the start, whether or not there is room for the name:
+    // before, a stop's dot came and went with its name, so a stop with no room for its name (Bnei Brak, next to Petach Tikva)
+    // had its dot appear from nowhere as he got there (the owner, Dec 14). A town's dot comes and goes with its name
+    const stop = L.kind === 'place' || L.kind === 'mark', ka = kzA(L, kz);
+    out.push({ L, x, y, bx, kz, ta, za, ua, ka, a: ta * za * ua * ka, da: sty(L).dot ? (stop ? ta : ta * za) : 0 }); }
+  return out; }
 function draw(t) {
   const f = clamp(Math.round(t * FPS), 0, C.frames.date.length - 1), date = C.frames.date[f], dist = C.frames.dist[f], [cx, cy, s, rot = 0] = C.frames.cam[f];
   FR = f; const co = Math.cos(rot) * s, si = Math.sin(rot) * s; MW = [co, si, -si, co, SW / 2 - (co * cx - si * cy), SH / 2 - (si * cx + co * cy)]; S = s;
@@ -548,28 +569,16 @@ function draw(t) {
   // the caption this frame, and the date (only the year until C.year_until, then the full date, cross-faded). Names never fade
   // under them: labelTimeline keeps every name clear of both for its whole time on the map
   const cap = capAt(f), capBox = cap && cap.box, capA = cap ? cap.a : 0, capLines = cap ? cap.lines : [], fa = dateFa(f);
-  // dots of the places he has reached, then the names, then where he is now
-  const vis = [];
-  for (const L of LAB) { const [x, y] = L.xf ? W2S(L.xf[f], L.yf[f]) : W2S(L.x, L.y); if (x < -500 || x > SW + 500 || y < -300 || y > SH + 300) continue;
-    let ta = 1; if (L.f0 !== undefined) ta = ease((f - L.f0) / 60); if (L.f1 !== undefined) ta *= ease((L.f1 + 60 - f) / 60); if (ta <= 0.003) continue;
-    const za = L.af ? L.af[f] : alphaAt(L, s);
-    // a name sliding under the date or the caption fades as it goes beneath them (over its last 24 px), never drawn across
-    // their text (Denmark under the date as pl1939 pulls back)
-    const kz = kzOf(L, s), bx = [x + L.b[0] * kz, y + L.b[1] * kz, x + L.b[2] * kz, y + L.b[3] * kz], c01 = v => Math.min(1, Math.max(0, v));
-    let ua = c01(gap(bx, dateBoxAt(f)) / 24); if (capBox) ua = Math.min(ua, 1 - capA * (1 - c01(gap(bx, capBox) / 24)));
-    vis.push({ L, x, y, ta, za, ua, kz }); }
-  for (const { L, x, y, ta, za, kz } of vis) { const st0 = sty(L); if (!st0.dot) continue; const st = { ...st0, dot: st0.dot * Math.max(0.5, kz) };
-    // his stops' dots (and the stations he passes) are on the map from the start, whether or not there is room for the name:
-    // before, a stop's dot came and went with its name, so a stop with no room for its name (Bnei Brak, next to Petach Tikva)
-    // had its dot appear from nowhere as he got there (the owner, Dec 14). A town's dot comes and goes with its name
-    const stop = L.kind === 'place' || L.kind === 'mark';
-    const a = stop ? ta : ta * za; if (a < 0.01) continue;
+  // dots of the places he has reached, then the names, then where he is now (labelsAt: what each is drawn at, this frame)
+  const vis = labelsAt(f);
+  for (const { L, x, y, kz, da } of vis) { const st0 = sty(L); if (!st0.dot) continue; const st = { ...st0, dot: st0.dot * Math.max(0.5, kz) };
+    const a = da; if (a < 0.01) continue;
     g.save(); g.globalAlpha = a; if (L.kind === 'place' && !townish(L)) { g.shadowColor = 'rgba(0,0,0,0.3)'; g.shadowBlur = 4; g.shadowOffsetY = 1; }
     g.fillStyle = '#fbf9f4'; g.beginPath(); g.arc(x, y, st.dot, 0, 7); g.fill(); g.shadowColor = 'transparent';
     g.fillStyle = townish(L) ? 'rgba(33,29,26,0.8)' : INK; g.beginPath(); g.arc(x, y, townish(L) ? st.dot * 0.75 : st.dot * 0.58, 0, 7); g.fill(); g.restore(); }
   { const [x, y] = W2S(hx, hy); g.save(); g.shadowColor = 'rgba(0,0,0,0.35)'; g.shadowBlur = 5; g.fillStyle = '#fbf9f4'; g.beginPath(); g.arc(x, y, 9.5, 0, 7); g.fill();
     g.shadowColor = 'transparent'; g.fillStyle = ROUTE; g.beginPath(); g.arc(x, y, 7, 0, 7); g.fill(); g.fillStyle = '#fbf9f4'; g.beginPath(); g.arc(x, y, 2.6, 0, 7); g.fill(); g.restore(); }
-  for (const { L, x, y, ta, za, ua, kz } of vis) { const a = ta * za * ua * kzA(L, kz); if (a < 0.01) continue; const st = kz < 1 ? scaledSt(sty(L), Math.round(kz * 100) / 100) : sty(L);
+  for (const { L, x, y, kz, a } of vis) { if (a < 0.01) continue; const st = kz < 1 ? scaledSt(sty(L), Math.round(kz * 100) / 100) : sty(L);
     g.save(); g.globalAlpha = a; g.font = st.font; g.letterSpacing = st.ls + 'px';
     if (L.al === 'center') { g.textAlign = 'center'; const ls = L.text.split('\n');
       // (a two-line country name: only the long first line, NAZI-OCCUPIED, is set tighter; the country's own name below keeps
