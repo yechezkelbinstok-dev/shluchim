@@ -312,15 +312,18 @@ function buildLabels() {
   const maps = [{ F, tr: (x, y) => [x, y], z0: 0 }, ...LAY.map(L => ({ F: L.F, tr: (x, y) => [L.x0 + L.s * x, L.y0 + L.s * y], z0: (L.z0[0] + L.z0[1]) / 2 }))];
   const zr = i => [maps[i].z0, i + 1 < maps.length ? maps[i + 1].z0 : Infinity];
   const pts = [...C.places.map(q => [q.x, q.y]), ...(C.marks || []).map(q => [q.x, q.y])];
-  const towns = new Map();
+  const towns = new Map(), fold = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
   maps.forEach((m, i) => { for (const [x0, y0, n0, rk] of m.F.towns || []) { const [x, y] = m.tr(x0, y0), n = (C.rename || {})[n0] || n0.replace(/\s+/g, ' ');
       if (taken.has(n) || pts.some(p => Math.hypot(p[0] - x, p[1] - y) < 6)) continue;
       // a town named only from a date (journey.py's TOWN_FROM): left off if that is after the clip, else it comes in then
       const tf = (C.town_from || {})[n]; if (tf === -1) continue;
       // a town on the map only for his passing it once (journey.py TOWN_VISIT): his times there, or left off if he does not come
       const tv = (C.town_visit || {})[n0] || (C.town_visit || {})[n]; if (tv && !tv.length) continue;
-      const zmin = Math.max(zr(i)[0], [0, 0, 0.7, 1.2, 3.0, 6.0][Math.min(rk, 5)]); const t = towns.get(n);
-      if (!t) towns.set(n, { kind: 'town', text: n, x, y, prio: 3, rank: rk, zmin, zmax: Infinity, f0: tf > 0 ? tf : undefined, tv });
+      const zmin = Math.max(zr(i)[0], [0, 0, 0.7, 1.2, 3.0, 6.0][Math.min(rk, 5)]); let t = towns.get(n);
+      // the same town spelt otherwise on another map (Montreal and Montréal, Washington and Washington, D.C.: the chi1942 check,
+      // Dec 14, had both names side by side on one dot): one town, under the first map's name
+      if (!t) for (const u of towns.values()) if (u.mi !== i && Math.hypot(u.x - x, u.y - y) < 3 && (fold(u.text).startsWith(fold(n)) || fold(n).startsWith(fold(u.text)))) { t = u; break; }
+      if (!t) towns.set(n, { kind: 'town', text: n, x, y, prio: 3, rank: rk, zmin, zmax: Infinity, f0: tf > 0 ? tf : undefined, tv, mi: i });
       else { t.zmin = Math.min(t.zmin, zmin); t.x = x; t.y = y; } } });
   for (const t of towns.values()) add(t);
   const byName = new Map();

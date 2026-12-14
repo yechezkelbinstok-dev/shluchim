@@ -32,7 +32,10 @@ JOURNEY = {
  'rename': {'GERMANY': 'NAZI GERMANY'},
  # (the owner, Dec 13: Latvia, Estonia, Sweden, Finland had no names. The map's own spots are off the edge of these views or on
  # Riga's name; here, inside each country where the camera shows it)
- 'label_xy': {'NAZI GERMANY': (12.6, 51.45), 'LATVIA': (26.6, 56.35), 'ESTONIA': (26.0, 58.3), 'SWEDEN': (15.2, 56.95), 'FINLAND': (25.5, 61.3), 'NORWAY': (8.8, 60.8),
+ # (SWEDEN in the middle of the country as these views show it, north of Göteborg and west of Stockholm: in Smaland, further
+ # south, it met Göteborg's name as the camera drew back for the crossing, and so was never shown at all, though the flight to
+ # Stockholm and the train to Göteborg cross it (Dec 14 check of the video))
+ 'label_xy': {'NAZI GERMANY': (12.6, 51.45), 'LATVIA': (26.6, 56.35), 'ESTONIA': (26.0, 58.3), 'SWEDEN': (15.0, 59.4), 'FINLAND': (25.5, 61.3), 'NORWAY': (8.8, 60.8),
                'IRELAND': (-8.2, 53.0), 'UNITED KINGDOM': (-1.6, 52.6)},
  # (the owner, Dec 13: "Why the hell is the US in New England? ... The US should not show if it has to show that far out." The
  # crossing shows only a corner of the U.S. and of Canada, so neither is named)
@@ -118,4 +121,8 @@ JOURNEY = {
  'key': ['Warsaw', 'Riga', 'New York', 'Berlin', 'Otvotsk', 'Stockholm', 'Göteborg'],
  'importance': ['Warsaw', 'Riga', 'New York', 'Berlin', 'Stockholm', 'Göteborg', 'Otvotsk'],
  'sides': {'Poznan': 2, 'Warsaw': 2, 'Otvotsk': 4},
+ # (DENMARK in the smaller type, as BELGIUM in fr1940: at the usual size it met Göteborg's name as the camera drew back for the
+ # crossing, and so was never shown, with Denmark plainly on the picture. Göteborg's name could go nowhere else: on every other
+ # side the train from Stockholm or the ship out of Göteborg runs through it (Dec 14 check of the video))
+ 'labels_small': ['DENMARK'],
 }

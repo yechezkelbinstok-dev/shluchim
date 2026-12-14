@@ -128,7 +128,11 @@ JOURNEY = {
   dict(text='Chof-Ches Sivan: the Rebbe and Rebbetzin arrive in New York', **{'from': '1941-06-23T10:00', 'to': '1941-06-25T00:00'}),
  ],
  'views': {'france': (-3.5, 42.0, 9.0, 51.5), 'south': (1.0, 42.6, 8.5, 46.8), 'iberia': (-10.0, 37.6, 8.0, 45.0),
-           'atlantic': (-77.0, 33.0, -5.0, 48.0), 'harbor': (-75.6, 39.2, -66.8, 42.0)},
+           # (as far west as the map lets the camera go, so it does not stand still with Spain and Portugal at the right edge
+           # as the ship leaves Lisbon: it follows the ship out, Iberia sliding off the picture, and only then holds over the
+           # ocean. Standing with Lisbon at the edge, PORTUGAL there was cut off, and so left off all the way across Spain, with
+           # Portugal plainly on the picture; three degrees further east the same happened to SPAIN (Dec 14 check of the video))
+           'atlantic': (-80.0, 33.0, -12.0, 48.0), 'harbor': (-75.6, 39.2, -66.8, 42.0)},
  'camera': [('1940-05-09T18:00', 'france'), ('1940-08-20T00:00', 'south'), ('1941-06-01T00:00', 'iberia'), ('1941-06-12T12:00', 'atlantic', 0.1, 3.0),
             ('1941-06-23T10:00', 'harbor', 0.95, 3.0)],   # (moves three times as fast: the crossing about 8 s, the owner, Dec 14)
  'cam_sigma2': 0.3, 'ydrop': 0, 'zmax': 60, 'fit': (0.8, 0.78),
