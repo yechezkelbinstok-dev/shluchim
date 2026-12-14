@@ -114,8 +114,10 @@ JOURNEY = {
            # pans, while St. Louis, where he sets out, stays whole at the left; high enough that Milwaukee is clear of the date.
            # The Northeast further west and a little north of us1930's, so the line along Lake Ontario runs below the date, not
            # through it (the owner, Dec 14), with the line along Lake Erie under the date's corner lower than the date, Detroit whole at
-           # the left edge, and Washington still clear of the caption)
-           'all': (-89.8, 38.5, -73.8, 43.1, 3.94), 'northeast': (-79.4, 38.25, -72.2, 43.05)},
+           # the left edge, and Washington still clear of the caption). The whole view a quarter of a degree further west than
+           # it was, so Worcester's name, at the stops' own size (the owner, Dec 14), is wholly off the right edge while the camera
+           # holds here, not standing there with its first letter on the picture, and slides in whole as it pans on
+           'all': (-90.05, 38.5, -74.05, 43.1, 3.94), 'northeast': (-79.4, 38.25, -72.2, 43.05)},
  # (the zooms in over the sea to Egypt, over the Sinai to Eretz Yisroel's one zoom, and out again over the Sinai on the way
  # back at twice the usual camera speed, so Egypt and the Sinai go by quickly: the owner, Dec 14)
  'camera': [(e[0], e[1], 0.5, 2.0) if e[1] == 'egypt' else e for e in IL['camera'] if e[0] < '1929-08-07'] + [('1929-08-07T20:00', 'sinai', 0.5, 2.0), ('1929-08-08T08:00', 'jlm')]
