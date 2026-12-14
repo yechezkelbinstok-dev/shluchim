@@ -325,6 +325,13 @@ function buildLabels() {
     // whole country (the owner, Dec 13: the U.S. over New England), is left unnamed)
     if ((C.labels_hide || []).includes(best.text)) continue;
     const xy = (C.label_xy || {})[best.text]; if (xy) { const [x, y] = maps[0].tr(xy[0], xy[1]); best.x = x; best.y = y; } add(best); }
+  // the countries the maps' own names leave out, each in its middle, and other spots for a country's name, tried after its middle
+  // for where the middle is off the picture or taken (journey.py country_spots; the owner, Dec 14: "places like Latvia and
+  // Germany which are clearly in frame yet with no country"). Never twice on the picture at once (labelTimeline)
+  for (const q of C.countries_more || []) { if (LAB.some(o => o.text === q.name && (o.kind === 'country' || o.kind === 'region'))) continue;
+    add({ kind: 'country', text: q.name, x: q.x, y: q.y, prio: 1, rank: 0, al: 'center', zmin: 0, zmax: Infinity }); }
+  for (const [n, sp] of Object.entries(C.country_alts || {})) { const m = LAB.find(o => o.text === n && o.kind === 'country'), u = (C.labels_until || {})[n];
+    sp.forEach(([x, y], i) => add({ kind: 'country', text: n, x, y, prio: 1, rank: 1 + i, al: 'center', zmin: 0, zmax: Infinity, f0: m ? m.f0 : undefined, f1: m ? m.f1 : u, alt: true })); }
   // a country's name that comes onto the map at a date (journey.py 'labels_add': Vichy France once the armistice is in force)
   // (one that moves later ('moves': [frame, x, y]) glides there over GLIDE frames; xf, yf: where it is at each frame)
   for (const q of C.labels_add || []) { const o = { kind: 'country', text: q.name, x: q.x, y: q.y, prio: 1, rank: 0, al: 'center', zmin: 0, zmax: Infinity, f0: q.f0 > 0 ? q.f0 : undefined,
@@ -446,7 +453,11 @@ function labelTimeline() {
         // (out at the edge, only names that really overlap on the picture: Hartford a pixel under Boston as both slide in)
         for (const p of M_) for (const q of rs) { if (p[4] && q[4]) continue; const x0 = Math.max(p[0], q[0], 0), x1 = Math.min(p[2], q[2], SW),
               y0 = Math.max(p[1], q[1], 0), y1 = Math.min(p[3], q[3], SH); if (x0 < x1 && y0 < y1) return false; } } return !onDot(M_, k, 0, true); };
-      for (let k = f; k < e; k++) fits[k] = !on[k] || (zok[k] && (edge(k) ? roomEdge(k) : room(k)));
+      // (a country's name at one of its other spots: never while the name is on the picture somewhere else)
+      // (both truly on the picture, not just within the margin: EGYPT going out at the bottom as another EGYPT comes in)
+      const pic = (x, y, b) => x + b[2] > 0 && x + b[0] < SW && y + b[3] > 0 && y + b[1] < SH;
+      const twin = k => pic(xs[k], ys[k], [B0[k], B1[k], B2[k], B3[k]]) && at[k].some(r => r[2] !== L && r[2].text === L.text && (r[2].kind === 'country' || r[2].kind === 'region') && pic(r[0], r[1], r[3]));
+      for (let k = f; k < e; k++) fits[k] = !on[k] || (zok[k] && (edge(k) ? roomEdge(k) : room(k)) && !(soft && twin(k)));
       let w1 = null;
       for (let k = f; k < e; k++) if (!fits[k]) { ok = false;   // (why, for checking: the first frame that fails, and on what)
         const w = [(k / 60).toFixed(2), !zok[k] ? 'zoom' : 'another name', Math.round(xs[k]), Math.round(ys[k])];
