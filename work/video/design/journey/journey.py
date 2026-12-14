@@ -464,7 +464,9 @@ def build(J):
             if J.get('legdur'): c_, fl_, cap_ = J['legdur']; add(min(cap_, max(fl_, c_ * max(L['km'], 1) ** 0.3)), arr)
             else: add(J.get('leg', (0.75, 1.5))[0] + J.get('leg', (0.75, 1.5))[1] * (L['km'] / 1500) ** 0.6, arr)
             prev_arr = arr; hold_at(arr)
-        add(J.get('tail', 2.5), prev_arr + datetime.timedelta(minutes=30))
+        # (half an hour on from the last arrival, or from where a hold there left the clock: a hold moves it on an hour, and the
+        # end set back to half an hour after the arrival ran the clock backwards for the last seconds: pa1947, Dec 14 check)
+        add(J.get('tail', 2.5), max(prev_arr, kf[-1][1]) + datetime.timedelta(minutes=30))
         NF, ts, sec = mono(kf); dates = [D(J['start']) + datetime.timedelta(seconds=float(s)) for s in sec]
         def dist_at(dt):
             dd = 0.0
@@ -564,7 +566,9 @@ def build(J):
             for i_ in range(1, len(kf)):                # never backwards
                 if kf[i_][1] < kf[i_ - 1][1]: kf[i_] = (kf[i_][0], kf[i_ - 1][1])
             t = t0 + T; kf.append((t, D(L1['arr']))); prev_arr = D(L1['arr']); hold_at(prev_arr)
-        add(J.get('tail', 2.5), prev_arr + datetime.timedelta(minutes=30))
+        # (half an hour on from the last arrival, or from where a hold there left the clock: a hold moves it on an hour, and the
+        # end set back to half an hour after the arrival ran the clock backwards for the last seconds: pa1947, Dec 14 check)
+        add(J.get('tail', 2.5), max(prev_arr, kf[-1][1]) + datetime.timedelta(minutes=30))
         NF, ts, sec = mono(kf); dates = [D(J['start']) + datetime.timedelta(seconds=float(s)) for s in sec]
         dist = np.empty(NF); cur = legs[0]['d0']; mi = 0
         for f, tq in enumerate(ts):
@@ -813,7 +817,7 @@ def build(J):
             if ev and f0_ is None: f0_ = f_
             if not ev and f0_ is not None: heve.append([f0_, f_]); f0_ = None
         if f0_ is not None: heve.append([f0_, len(dates)])
-    return {'canvas': J['canvas'], 'zones': zones, 'rename': rename, 'marks': marks, 'layers': [{k_: v for k_, v in L.items() if k_ in ('canvas', 's', 'x0', 'y0', 'z0')} for L in LAYERS], 'title': J.get('title', ''), 'tint': J.get('tint', {}), 'stop_date': J.get('stop_date'), 'town_from': town_from, 'town_visit': town_visit, 'name_scale': nsc, 'labels_add': labels_add, 'labels_slide': J.get('labels_slide', []), 'labels_hide': labels_hide, 'zfar': J.get('zfar', 2.5), 'labels_tight': J.get('labels_tight', []), 'labels_small': J.get('labels_small', []), 'town_zoom_slack': J.get('town_zoom_slack'), 'label_xy': label_xy, 'countries_more': countries_more, 'country_alts': country_alts, 'country_area': country_area, 'labels_until': labels_until, 'year_until': J.get('year_until'), 'name_zone': nz, 'name_full': J.get('name_full', []), 'sides': J.get('sides', {}), 'month_only': J.get('month_only'),
+    return {'canvas': J['canvas'], 'zones': zones, 'rename': rename, 'marks': marks, 'layers': [{k_: v for k_, v in L.items() if k_ in ('canvas', 's', 'x0', 'y0', 'z0')} for L in LAYERS], 'title': J.get('title', ''), 'tint': J.get('tint', {}), 'stop_date': J.get('stop_date'), 'town_from': town_from, 'town_visit': town_visit, 'name_scale': nsc, 'labels_add': labels_add, 'labels_slide': J.get('labels_slide', []), 'labels_hide': labels_hide, 'zfar': J.get('zfar', 2.5), 'labels_tight': J.get('labels_tight', []), 'labels_small': J.get('labels_small', []), 'town_zoom_slack': J.get('town_zoom_slack'), 'label_xy': label_xy, 'countries_more': countries_more, 'country_alts': country_alts, 'country_area': country_area, 'labels_until': labels_until, 'year_until': J.get('year_until'), 'name_zone': nz, 'name_full': J.get('name_full', []), 'sides': J.get('sides', {}), 'month_only': J.get('month_only'), 'borders_base': J.get('borders_base', []),
             'path': [[round(p[0], 1), round(p[1], 1)] for p in path], 'pathd': [round(p[2], 1) for p in path],
             'legs': [{'d0': round(L['d0'], 1), 'd1': round(L['d1'], 1), 'mode': L['mode']} for L in legs],
             'places': list(places.values()), 'captions': caps,

@@ -839,9 +839,13 @@ async function init() {
       for (const k of ['iG', 'iA', 'iO', 'iF']) ZN[k] = new ImageData(ZW, ZH);
       ZN.r = new Float32Array(N); ZN.b = new Float32Array(N); ZN.den = new Float32Array(N); for (let i = 0; i < N; i++) ZN.den[i] = s0[i] === 255 ? 0 : 1; blur5(ZN.den, ZN.b, ZW, ZH);
       const endMs = ZN.day0 + ZN.last * 864e5; ZN.fEnd = C.frames.date.findIndex(d => d >= endMs); if (ZN.fEnd < 0) ZN.fEnd = C.frames.date.length; } }
-  for (const Fx of [F, ...LAY.map(L => L.F)]) {                // the border changes' first frames
-    if (Fx.events) Fx.ev = Fx.events.map(e => ({ ...e, fe: evFrame(e.d) }));
-    if (Fx.bver) Fx.bv = Fx.bver.map(v => ({ b: v.b, fe: v.d ? evFrame(v.d) : -1e9 })); }
+  // (a map in 'borders_base' stays as it was before its first dated change, none of them ever coming: pa1947 uses the 1940
+  // France map, whose borders before the attack of May 1940 are again those of 1947 in the west, Eupen-Malmedy Belgian and
+  // Alsace-Lorraine French, not the annexations it then shows)
+  for (const [nm, Fx] of [[C.canvas, F], ...LAY.map(L => [L.canvas, L.F])]) {   // the border changes' first frames
+    const keep = (C.borders_base || []).includes(nm), fe = d => keep ? Infinity : evFrame(d);
+    if (Fx.events) Fx.ev = Fx.events.map(e => ({ ...e, fe: fe(e.d) }));
+    if (Fx.bver) Fx.bv = Fx.bver.map(v => ({ b: v.b, fe: v.d ? fe(v.d) : -1e9 })); }
   if (C.year_until) { const yu = Date.parse(C.year_until + 'Z'); YF = C.frames.date.findIndex(d => d >= yu); if (YF < 0) YF = C.frames.date.length;
     for (let i = 0; i < Math.min(C.frames.date.length, YF + 40); i++) YH.push(hebYear(hebMs(i, C.frames.date[i]))); }
   for (let i = 0; i < C.frames.cam.length; i += 6) CAMS.push(C.frames.cam[i]);
