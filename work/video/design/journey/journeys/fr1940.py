@@ -5,7 +5,10 @@
 # American consulate in Marseille on 20 Nissan 5701 (17 Apr 1941); Marseille their last address (when they moved there is not
 # known: Iyar-Sivan); one night in Toulouse (uncertain); out of France at Cerbère; across Spain and Portugal to Lisbon, there on
 # 16 Sivan (11 Jun 1941); on 17 Sivan the Serpa Pinto; New York on Monday 28 Sivan (23 Jun 1941).
-# Worked out, not recorded (marked here): the hours of each journey; the day they moved to Marseille and the day they left it; the
+# The visas: veyadata's Marseille stop is "visits to arrange the papers and visas", and from Nice "they apparently returned to Marseille":
+# so a trip from Nice to Marseille for the visas on 20 Nissan and back, and the move there for good after 8 Iyar.
+# Worked out, not recorded (marked here): the hours of each journey; the days of the trip for the visas (the 16th there, the 18th back,
+# around the visas on the 17th); the day they moved to Marseille and the day they left it; the
 # line through Spain (by Barcelona and Madrid, the usual one); the ship's track (straight across).
 # Who held the ground (May - June 1940): zones1940.py, from the owner's "World War II Every Day" video (the Axis area traced day by
 # day) and, from the armistice of 25 June 1940, the demarcation line itself (data/history-demarcation-1940.geojson).
@@ -87,6 +90,12 @@ JOURNEY = {
        # "it still feels like the Nazis just pause for them to leave" (the owner, Dec 13). Now the war runs at about a quarter of
        # its pace under the ride, and the ride is 1.8 s (1 s was too quick: the owner, Dec 13)
   dict(a='Vichy', b='Nice', mode='rail', via=['Lyon', 'Marseille'], dep='1940-08-22T09:00', arr='1940-08-23T10:00'),   # (in Vichy until 22 Aug: the Nice police papers)
+  # (to Marseille for the visas, given there on 20 Nissan, and back to Nice, where the letters still have them in Iyar: the owner,
+  # Dec 14, "follow veyadata, show the trip to Marseille". Before, the visas came "from the American consulate in Marseille" with
+  # the dot in Nice, and the dot went to Marseille only weeks later: "makes no sense". The days either side are worked out)
+  dict(a='Nice', b='Marseille', mode='rail', dep='1941-04-16T09:00', arr='1941-04-16T15:00'),
+  dict(a='Marseille', b='Nice', mode='rail', dep='1941-04-18T09:00', arr='1941-04-18T15:00'),
+  # (then, after 8 Iyar, to Marseille for good: their last address on the ship's list)
   dict(a='Nice', b='Marseille', mode='rail', dep='1941-05-12T09:00', arr='1941-05-12T15:00'),
   # (Toulouse only passed through: one leg on to Lisbon, so it has no stop and no marker. As its own stop, with its one night
   # there (the record: "apparently"), it got a dot: the owner, Dec 14, "just because a city was crossed doesn't mean there needs
@@ -107,11 +116,8 @@ JOURNEY = {
  'captions': [
   dict(text='As the Nazis close in on Paris, the Rebbe and Rebbetzin flee by train to Vichy', **{'from': '1940-06-05T00:00', 'to': '1940-06-22T00:00'}),
   dict(text='They move on to Nice, where they wait almost a year for visas', **{'from': '1940-08-21T00:00', 'to': '1941-01-15T00:00'}),
-  # (they still lived in Nice: the papers had gone to the American consulate in Marseille, and the visas were given there on 20 Nissan.
-  # Before, it said only "in Marseille", while the dot sat in Nice, and stayed up as the dot went on to Marseille a month later;
-  # with the caption before it, two in a row said "almost a year": the owner, Dec 13, "very confused about the dates and the visas
-  # and the Nice and Marseille thing". It goes before they leave Nice)
-  dict(text='The Rebbe and Rebbetzin finally get their visas, from the American consulate in Marseille', **{'from': '1941-04-17T00:00', 'to': '1941-05-01T00:00'}),
+  # (while the dot is in Marseille, on the trip there for the visas: from its arrival to the way back to Nice)
+  dict(text='The Rebbe and Rebbetzin finally get their visas, from the American consulate in Marseille', **{'from': '1941-04-16T15:00', 'to': '1941-04-18T09:00'}),
   dict(text='They cross Spain to Lisbon, Portugal', **{'from': '1941-06-06T00:00', 'to': '1941-06-11T12:00'}),
   dict(text='They sail from Lisbon on the Serpa Pinto', **{'from': '1941-06-11T12:00', 'to': '1941-06-23T10:00'}),
   # (on arrival, not before)
