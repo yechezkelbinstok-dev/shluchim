@@ -7,3 +7,8 @@
    entries for Eretz Yisroel (zref 90 and 38). Likely fix: drop name_scale in Eretz Yisroel, names at one steady size,
    and find another way to fit the Tel Aviv crowd (without any name fading in or out on screen).
    Keep the America name_scale only if it does not look the same way there; check.
+3. Rome and Yugoslavia still clip in (fade while on the picture) in the Europe stretch after Eretz Yisroel. probeany.js
+   said "none", so the check itself has a hole. Build a check from what is actually drawn each frame (every name drawn
+   with alpha between 0 and 1 while any part is on the picture), not from the label timeline.
+4. The dotted ship routes crawl back and forth along the line as the camera moves and zooms (goofy, worst once he is in
+   America). The dashes must stay still on the map.
