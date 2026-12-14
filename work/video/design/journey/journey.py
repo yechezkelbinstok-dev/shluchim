@@ -37,8 +37,33 @@ def country_middles(J, LAYERS, px, lonlat, path, cam, W, H):
     from shapely.ops import unary_union, polylabel
     from shapely.prepared import prep
     spec = {s['name']: s for s in json.load(open('frames.json'))}[J['canvas']]
-    st = json.load(open('../film/film.json'))['sets'][spec['set']]
-    lands = [(f['n'], unary_union([Polygon(r[0], r[1:]).buffer(0) for r in f['r']])) for f in st['f']]
+    sets = json.load(open('../film/film.json'))['sets'] if os.path.exists('../film/film.json') else {}
+    if spec['set'] in sets:
+        lands = [(f['n'], unary_union([Polygon(r[0], r[1:]).buffer(0) for r in f['r']])) for f in sets[spec['set']]['f']]
+    else:
+        # (the work folder's film.json holds only the 1929 set: the others from the border maps they were made from, whole,
+        #  not the map's own fills, which stop at its edge and would put the SOVIET UNION's middle on the map. C1908: the
+        #  Cliopatria polities of 1908; S1939-09, S1940-06: the Stanford month map just before that month, 30 Aug 1939, 31 May 1940)
+        S_ = spec['set']; T = json.load(open('../film/' + ('borders.topojson' if S_[0] == 'C' else 'ww2_borders.topojson')))
+        sc, tr = T['transform']['scale'], T['transform']['translate']; arcs = []
+        for a in T['arcs']:
+            c = np.cumsum(np.asarray(a, float), axis=0); arcs.append(list(zip(c[:, 0] * sc[0] + tr[0], c[:, 1] * sc[1] + tr[1])))
+        def ring(ix):
+            out = []
+            for i in ix: p_ = arcs[i] if i >= 0 else arcs[~i][::-1]; out += p_ if not out else p_[1:]
+            return out
+        G = T['objects']['borders']['geometries']
+        if S_[0] == 'C':
+            y = int(S_[1:5]); keep = lambda p: p.get('Name') if p.get('Type') == 'POLITY' and p['FromYear'] <= y <= p['ToYear'] else None
+        else:
+            m = max(g['properties']['date'] for g in G if g['properties']['date'] < S_[1:] + '-01'); keep = lambda p: p['name'] if p['date'] == m else None
+        by = {}
+        for g in G:
+            n = keep(g.get('properties', {}))
+            if not n: continue
+            for pg in (g['arcs'] if g['type'] == 'MultiPolygon' else [g['arcs']]):
+                by.setdefault(n, []).append(Polygon(ring(pg[0]), [ring(r) for r in pg[1:]]).buffer(0))
+        lands = [(n, unary_union(ps)) for n, ps in by.items()]
     piece = {}                                          # name -> (country, index of the piece of land)
     for cv in [J['canvas']] + [L['canvas'] for L in LAYERS]:
         if not os.path.exists(f'out/{cv}.json'): continue
@@ -473,7 +498,9 @@ def build(J):
     # clip, where the sharper map's own spot is at the far west of the country)
     label_xy, labels_hide = country_middles(J, LAYERS, px, lonlat, path, out_cam, W, H), list(J.get('labels_hide', []))
     for n_, v_ in list(label_xy.items()):
-        if v_ is None: labels_hide.append(n_); del label_xy[n_]
+        if v_ is None:
+            del label_xy[n_]
+            if n_ not in J.get('label_xy', {}): labels_hide.append(n_)     # (a name the itinerary places itself keeps that spot)
     label_xy.update({n: [round(float(px(lo, la)[0]), 1), round(float(px(lo, la)[1]), 1)] for n, (lo, la) in J.get('label_xy', {}).items()})
     # a map's own name that goes at a date ('labels_until': {name: date}; Poland once Warsaw has fallen), as the frame it fades out at
     labels_until = {(J.get('rename') or {}).get(n, n): int(np.searchsorted(np.array(dates, dtype='datetime64[ms]'), np.datetime64(D(d))))
