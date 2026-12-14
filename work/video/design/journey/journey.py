@@ -94,7 +94,11 @@ def country_middles(J, LAYERS, px, lonlat, path, cam, W, H):
                 parts = list(getattr(g, 'geoms', [g]))
                 j = next((i for i, q in enumerate(parts) if q.contains(p)), None)
                 if j is not None: piece[t] = (n, j); break
-    shared = {v for v in piece.values() if list(piece.values()).count(v) > 1}
+    # (two map names on units of one empire, ERETZ YISROEL and TRANSJORDAN on 'British Africa|Palestine' and '|Transjordan',
+    #  MOROCCO and ALGERIA on 'French Africa|...', share as they did when the 1929 set had them as one piece, Dec 14: each keeps
+    #  its map spot, with no other spots)
+    grp = lambda v: (v[0].split('|')[0], -1) if '|' in v[0] else v
+    shared = {v for v in piece.values() if sum(grp(w) == grp(v) for w in piece.values()) > 1}
     R = np.array([[q[0], q[1]] for q in path], float); C_ = np.array([[c[0], c[1], c[2]] for c in cam], float)
     # (the route as points at most half a map pixel apart, so a long straight stretch of it, a sea lane, is not missed between two
     #  of its corners)

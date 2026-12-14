@@ -121,6 +121,11 @@ In the itineraries but not yet in the videos here:
   him on 28 Sivan, Sefer HaSichos 5688-91, introduction), with a 2.4 s stop on arriving in Boston so it can be read.
   us1930 becomes 63.2 s, rr1930 243.9 s.
 - il1929 and rr1930: Migdal Eder named again (il1929 108.2 s).
+- Borders of 1915 and 1929 from CShapes 2.0 with hand fixes (Dec 14, owner's go-ahead; work/history/CSHAPES.md): finer
+  lines; a line between Eretz Yisroel and Transjordan (and between Syria and Lebanon, and colonies in Africa), each coloured
+  as its empire; Istria, Zara, Lussino, Fiume and the Dodecanese Italian; Narva Estonian, Teschen split, Lemberg Austrian in
+  1915. ERETZ YISROEL and TRANSJORDAN (MOROCCO and ALGERIA) keep their map spots, as when the old set had them as one piece.
+  Maps rebuilt in the work folder (main1929/reborder.py, merge_borders.py, pale.py w1915, zones1915.py, fix_border_ends.py).
 
 ## America: changes since the render
 journeys/us1930.py now has only the five approved caption steps (arrival; travels; Chicago; Hoover; sailing home). The others
