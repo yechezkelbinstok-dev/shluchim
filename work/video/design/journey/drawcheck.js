@@ -61,7 +61,9 @@ const CLIP = process.env.CLIP || 'rr1930'; const [T0, T1] = process.argv.slice(2
         if (a && q && a.a > 0.02 && onBoxF(a.bx, CB) && Math.abs(a.kz - q.kz) > 0.0005) { const k = L.text; const g_ = grow.get(k) || { n: 0, lo: 9, hi: 0 };
           g_.n++; g_.lo = Math.min(g_.lo, a.kz); g_.hi = Math.max(g_.hi, a.kz); grow.set(k, g_); }
         // left standing cut off at an edge of the picture, or under the date or the caption, the map not moving under it
-        if (a && q && a.a > 0.3 && onBoxF(a.bx, CB) && !whole(a.bx, CB) && Math.abs(a.x - q.x) + Math.abs(a.y - q.y) < 1.3)
+        // (more than 2 px of its box on the picture, as journey.html's own rule: the box holds the space round the letters, and a
+        // name 2 px in shows none of them; UNITED KINGDOM at the left edge in pl1939, Ottawa at the top in rr1930, stills checked)
+        if (a && q && a.a > 0.3 && onBoxF(a.bx, CB) && a.bx[2] > 2 && a.bx[0] < SW - 2 && a.bx[3] > 2 && a.bx[1] < SH - 2 && !whole(a.bx, CB) && Math.abs(a.x - q.x) + Math.abs(a.y - q.y) < 1.3)
           run(cutRun, cuts, L.text + '|' + LAB.indexOf(L), f, 2, { t: L.text.replace('\n', ' '), kind: L.kind, x: Math.round(a.x), y: Math.round(a.y) }); }
       // the route through a name's letters (every 3rd frame)
       if (f % 3 === 0) { const M = camMW(f), S = segsAt(f, M);

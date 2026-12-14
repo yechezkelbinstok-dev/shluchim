@@ -220,6 +220,14 @@ function routeHits(L, z, rot, b) {                // how many stretches of the r
     ax = bx; ay = by; }
   return n;
 }
+// does the segment from a to b cross the box [x0, y0, x1, y1]? (as routeHits)
+function segCross(ax, ay, bx, by, x0, y0, x1, y1) {
+  if (Math.max(ax, bx) < x0 || Math.min(ax, bx) > x1 || Math.max(ay, by) < y0 || Math.min(ay, by) > y1) return false;
+  let t0 = 0, t1 = 1; const ex = bx - ax, ey = by - ay;
+  for (const [p_, q_] of [[-ex, ax - x0], [ex, x1 - ax], [-ey, ay - y0], [ey, y1 - ay]]) {
+    if (p_ === 0) { if (q_ < 0) return false; } else { const r = q_ / p_; if (p_ < 0) { if (r > t1) return false; if (r > t0) t0 = r; } else { if (r < t0) return false; if (r < t1) t1 = r; } } }
+  return true;
+}
 // the box of a name's letters alone, without its dot (where the route meets a stop)
 function lettersOf(L) { const st = sty(L), sz = st.size, a = 0.74 * sz, d = 0.26 * sz; if (L.al === 'center') return boxOf(L);
   const [dx, dy, al] = L.sd; return al === 'left' ? [dx, dy - a, dx + L.w, dy + d] : al === 'center' ? [dx - L.w / 2, dy - a, dx + L.w / 2, dy + d] : [dx - L.w, dy - a, dx, dy + d]; }
@@ -309,8 +317,10 @@ function buildLabels() {
       if (taken.has(n) || pts.some(p => Math.hypot(p[0] - x, p[1] - y) < 6)) continue;
       // a town named only from a date (journey.py's TOWN_FROM): left off if that is after the clip, else it comes in then
       const tf = (C.town_from || {})[n]; if (tf === -1) continue;
+      // a town on the map only for his passing it once (journey.py TOWN_VISIT): his times there, or left off if he does not come
+      const tv = (C.town_visit || {})[n0] || (C.town_visit || {})[n]; if (tv && !tv.length) continue;
       const zmin = Math.max(zr(i)[0], [0, 0, 0.7, 1.2, 3.0, 6.0][Math.min(rk, 5)]); const t = towns.get(n);
-      if (!t) towns.set(n, { kind: 'town', text: n, x, y, prio: 3, rank: rk, zmin, zmax: Infinity, f0: tf > 0 ? tf : undefined });
+      if (!t) towns.set(n, { kind: 'town', text: n, x, y, prio: 3, rank: rk, zmin, zmax: Infinity, f0: tf > 0 ? tf : undefined, tv });
       else { t.zmin = Math.min(t.zmin, zmin); t.x = x; t.y = y; } } });
   for (const t of towns.values()) add(t);
   const byName = new Map();
@@ -390,6 +400,14 @@ function labelTimeline() {
       zok[f] = SC[f] >= zlo && SC[f] <= L.zmax;
       near[f] = (L.f0 === undefined || f >= L.f0) && (L.f1 === undefined || f < L.f1 + 60) && (!soft || zok[f]) && x + B2[f] > -MX && x + B0[f] < SW + MX && y + B3[f] > -MX && y + B1[f] < SH + MX;
       on[f] = x + B2[f] > -IN && x + B0[f] < SW + IN && y + B3[f] > -IN && y + B1[f] < SH + IN; }
+    // (a town on the map only for his passing it once, Le Havre or Brindisi: only the times it is near the picture that hold his
+    // time there; the owner, Dec 14: "it should not always be marked as an important city just because he sailed from there once")
+    if (L.tv) { const hv = new Uint8Array(NF);
+      for (const d of L.tv) { let any = false, be = Infinity, bf = 0;
+        for (let f = 0; f < NF; f++) { const e_ = Math.abs(C.frames.dist[f] - d); if (e_ < 0.05) { hv[f] = 1; any = true; } if (e_ < be) { be = e_; bf = f; } }
+        if (!any) hv[bf] = 1; }
+      for (let f = 0; f < NF;) { if (!near[f]) { f++; continue; } let e = f, h = false; while (e < NF && near[e]) { h = h || !!hv[e]; e++; }
+        if (!h) near.fill(0, f, e); f = e; } }
     // a name cut off at the edge of the picture for more than a moment (the camera standing still with it half out: Harrisburg and
     // Washington as pl1939 ends, Denmark in the Poland view) is not on the map there; it comes in once it is wholly on the picture.
     // Sliding past the edge as the camera moves (under PASS/2 frames) it stays
@@ -449,6 +467,20 @@ function labelTimeline() {
     // 300 px off in under the fade's 24 frames, and faded at the left edge))
     const take = (f, e, fin, fout) => { const offS = f > 0 && !on[f - 1], offE = e < NF && !on[e]; for (let k = f; k < e; k++) { v[k] = 1; if (on[k]) at[k].push([xs[k], ys[k], L, [B0[k], B1[k], B2[k], B3[k]], mine(k)]);
       a[k] = Math.min(f === 0 || f === L.f0 || offS ? 1 : ease((k - f + 1) / fin), e === NF || e === L.f1 + 60 || offE ? 1 : ease((e - k) / fout)); } };
+    // (a town's name with the route, as drawn by then, through its letters on the picture for more than half a second in all is
+    // left off for that stretch, as the country names' spots are: Pittsburgh in rr1930, the line weaving through it whichever side
+    // it takes; the owner, Dec 14: names clear of the route)
+    let RS = null;
+    if (L.kind === 'town') { const lb = lettersOf(L), P = C.path; let zl = Infinity; for (let k = 0; k < NF; k++) if (near[k]) zl = Math.min(zl, SC[k]);
+      if (zl < Infinity) { const Rm = (Math.max(...lb.map(Math.abs)) * 2 + 20) / Math.max(zl, 1e-3); RS = [];
+        for (let i = 0; i + 1 < P.length; i++) if (Math.min(Math.hypot(P[i][0] - L.x, P[i][1] - L.y), Math.hypot(P[i + 1][0] - L.x, P[i + 1][1] - L.y)) < Rm + Math.hypot(P[i + 1][0] - P[i][0], P[i + 1][1] - P[i][1])) RS.push(i);
+        RS.lb = lb; } }
+    const thru = k => { if (!RS || !RS.length || !on[k]) return false; const d = C.frames.dist[k], P = C.path, D = C.pathd, lb = RS.lb, kz = KZ[k];
+      const x0 = xs[k] + lb[0] * kz + 3, y0 = ys[k] + lb[1] * kz + 3, x1 = xs[k] + lb[2] * kz - 3, y1 = ys[k] + lb[3] * kz - 3;
+      if (x0 >= x1 || y0 >= y1 || x1 < 0 || x0 > SW || y1 < 0 || y0 > SH) return false;
+      for (const i of RS) { if (D[i + 1] > d + 1e-6) continue;
+        if (segCross(CO[k] * P[i][0] - SI[k] * P[i][1] + OX[k], SI[k] * P[i][0] + CO[k] * P[i][1] + OY[k], CO[k] * P[i + 1][0] - SI[k] * P[i + 1][1] + OX[k], SI[k] * P[i + 1][0] + CO[k] * P[i + 1][1] + OY[k], x0, y0, x1, y1)) return true; }
+      return false; };
     for (let f = 0; f < NF;) { if (!near[f]) { f++; continue; } let e = f; while (e < NF && near[e]) e++;
       let ok = true;
       // (a country's name whose middle is already off the picture is going out at the edge: it is not lost for the whole stretch
@@ -476,6 +508,8 @@ function labelTimeline() {
               const x0 = Math.max(p[0], q[0], 0), x1 = Math.min(p[2], q[2], SW), y0 = Math.max(p[1], q[1], 0), y1 = Math.min(p[3], q[3], SH); if (x0 < x1 && y0 < y1 && !ov) ov = [A.text, ...[x0, y0, x1, y1].map(Math.round)]; }
             const D = onDot(M_, k, 0, true); w1.push('edge ' + (ov ? ov.join(' ') : '') + (D ? ' dot ' + D.text : '')); } } }
         if (!L.why) L.why = w; }
+      if (ok && RS) { let n = 0, k1 = -1; for (let k = f; k < e; k++) if (thru(k)) { n++; if (k1 < 0) k1 = k; }
+        if (n > 30) { ok = false; w1 = [(k1 / 60).toFixed(2), 'route', Math.round(xs[k1]), Math.round(ys[k1]), (n / 60).toFixed(1) + 's']; if (!L.why) L.why = w1; } }
       // (for checking: every run of frames that fails, not just the first)
       const fr_ = []; for (let k = f; k < e;) { if (fits[k]) { k++; continue; } let q = k; while (q < e && !fits[q]) q++; fr_.push((k / 60).toFixed(2) + '-' + (q / 60).toFixed(2)); k = q; }
       (L.whys ||= []).push([(f / 60).toFixed(2), (e / 60).toFixed(2), ok ? 'ok' : 'no', ...(w1 || []), ...(fr_.length ? ['fails ' + fr_.slice(0, 6).join(',')] : [])]);

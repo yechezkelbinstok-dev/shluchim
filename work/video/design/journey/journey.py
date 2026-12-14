@@ -22,6 +22,13 @@ TOWN_FROM = {
     'Netanya': '1930-01-01',
 }
 
+# Towns on the 1929-30 maps only because he passed them once (the owner, Dec 14: Le Havre "should not always be marked as an
+# important city just because he sailed from there once"; "Brindisi has the same problem"; Baden-Baden, Marienbad and
+# Bremerhaven were put on for the same reason): named only while near the picture around his time there, and not at all in
+# a clip he does not come to them in. On the other maps (Le Havre among France's cities in 1940) they are ordinary towns
+TOWN_VISIT = {'Le Havre', 'Brindisi', 'Baden-Baden', 'Marienbad', 'Bremerhaven'}
+VISIT_MAPS = {'m1929', 'm1929eu', 'w1929eu'}
+
 def load(name):
     spec = importlib.util.spec_from_file_location(name, f'journeys/{name}.py'); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m.JOURNEY
 
@@ -58,7 +65,7 @@ def stop_boxes(places, J):
         out.append((q['x'], q['y'], x0, dy - 0.72 * sz, x0 + w, dy + 0.22 * sz))
     return out
 
-def country_middles(J, LAYERS, px, lonlat, path, cam, W, H, caps=(), obst=()):
+def country_middles(J, LAYERS, px, lonlat, path, cam, W, H, caps=(), obst=(), dist=None):
     """Each country's name in the middle of the country (the owner, Dec 14, on CANADA set by Toronto: "if you can't see it because
     it's in the middle of the country then so be it, so we won't see it for now"): the point of the country's land (the piece its
     map name stands on) furthest from its borders and coasts, on this map. Moved, if need be, the least it takes, staying inside
@@ -117,6 +124,10 @@ def country_middles(J, LAYERS, px, lonlat, path, cam, W, H, caps=(), obst=()):
     # (the route as points at most half a map pixel apart, so a long straight stretch of it, a sea lane, is not missed between two
     #  of its corners)
     R = np.concatenate([np.linspace(R[i], R[i + 1], max(2, int(np.hypot(*(R[i + 1] - R[i])) / 0.5) + 1))[:-1] for i in range(len(R) - 1)] + [R[-1:]])
+    # (and with how far along it each point is, for the route as drawn at each moment: up to where he is)
+    RP = np.array([[q[0], q[1], q[2]] for q in path], float)
+    RD = np.concatenate([np.linspace(RP[i], RP[i + 1], max(2, int(np.hypot(*(RP[i + 1, :2] - RP[i, :2])) / 0.5) + 1))[:-1] for i in range(len(RP) - 1)] + [RP[-1:]])
+    DIST = None if dist is None else np.asarray(dist, float)
     out, areas = {}, {}
     for t, (n, j) in piece.items():
         if (n, j) in shared: continue
@@ -149,7 +160,7 @@ def country_middles(J, LAYERS, px, lonlat, path, cam, W, H, caps=(), obst=()):
                 if best: mx, my = best; break
         out[t] = [round(float(mx), 1), round(float(my), 1)]
     print('  country names:', ', '.join(f'{t} {"off the map" if v is None else "%.2f,%.2f" % tuple(lonlat(*v))}' for t, v in out.items()), file=sys.stderr)
-    more, alts, seen = country_spots(J, LAYERS, lands, piece, shared, out, px, R, cam, W, H, spec, caps, obst)
+    more, alts, seen = country_spots(J, LAYERS, lands, piece, shared, out, px, R, cam, W, H, spec, caps, obst, RD, DIST)
     areas.update({m['name']: m['a'] for m in more})
     rn = J.get('rename') or {}; areas.update({rn[t]: a for t, a in list(areas.items()) if t in rn})
     return out, more, alts, seen, areas
@@ -157,7 +168,7 @@ def country_middles(J, LAYERS, px, lonlat, path, cam, W, H, caps=(), obst=()):
 # (the owner, Dec 14 (Canada set by Toronto): "if you can't see it because it's in the middle of the country then so be it")
 NO_ALTS = {'CANADA'}
 
-def country_spots(J, LAYERS, lands, piece, shared, out, px, R, cam, W, H, spec, caps=(), obst=()):
+def country_spots(J, LAYERS, lands, piece, shared, out, px, R, cam, W, H, spec, caps=(), obst=(), RD=None, DIST=None):
     """Every country clearly on the picture named (the owner, Dec 14: "places like Latvia and Germany which are clearly in frame
     yet with no country"). (1) The countries the maps' own names leave out (NICE), each in its middle. (2) Other spots for a
     country's name, for where its middle is off the picture, or taken (LATVIA's by Riga): the camera every half second, and for
@@ -234,11 +245,23 @@ def country_spots(J, LAYERS, lands, piece, shared, out, px, R, cam, W, H, spec, 
             qx = CC * (ox - C2[:, 0]) - SS * (oy - C2[:, 1]) + SW / 2; qy = SS * (ox - C2[:, 0]) + CC * (oy - C2[:, 1]) + SH / 2
             on_ = (qx + b2 > -40) & (qx + b0 < SW + 40) & (qy + b3 > -40) & (qy + b1 < SH + 40)
             hit |= vis & on_ & (sx - hw < qx + b2 + 7) & (sx + hw > qx + b0 - 7) & (sy - hh < qy + b3 + 7) & (sy + hh > qy + b1 - 7)
+        # (and the route as drawn by then through the name, on the picture: half a second of that in all and the spot is no use
+        #  for that time, as for his stops' names (the owner, Dec 14). GERMANY with the line from Bremerhaven to Berlin through it
+        #  all the way home, UNITED STATES with the line from Pittsburgh to Philadelphia through it. A point of the route is in
+        #  the name's box at any zoom below hw/|dx| and hh/|dy|: so, as he goes on, the highest such zoom of the route drawn so far)
+        cross = np.zeros(len(sx), bool)
+        if DIST is not None and len(DIST) == len(sx):
+            ox, oy = RD[:, 0] - q[0], RD[:, 1] - q[1]; zl = C2[:, 2].min()
+            nb = (np.abs(ox) * zl < hw) & (np.abs(oy) * zl < hh)
+            if nb.any():
+                Zp = np.minimum(hw / np.maximum(np.abs(ox[nb]), 1e-9), hh / np.maximum(np.abs(oy[nb]), 1e-9)); dp = RD[nb, 2]; o_ = np.argsort(dp, kind='stable')
+                dps, Zc = dp[o_], np.maximum.accumulate(Zp[o_]); k = np.searchsorted(dps, DIST, side='right') - 1
+                cross = vis & (k >= 0) & (C2[:, 2] < Zc[np.maximum(k, 0)])
         near = (sx + hw > -300) & (sx - hw < SW + 300) & (sy + hh > -300) & (sy - hh < SH + 300)
         def runs(m): d = np.diff(np.r_[0, m.astype(np.int8), 0]); return np.where(d == 1)[0], np.where(d == -1)[0]
         bs, be = runs(bad); lg = bs[(be - bs) > 30]; ok = np.zeros(len(sx), bool); rr = list(zip(*runs(near)))
         for a_, b_ in rr:
-            if not ((lg >= a_) & (lg < b_)).any() and not hit[a_:b_].any(): ok[a_:b_] = True
+            if not ((lg >= a_) & (lg < b_)).any() and not hit[a_:b_].any() and cross[a_:b_].sum() <= 30: ok[a_:b_] = True
         return (ok, vis, rr) if full else ok
     # (a country's own middle as well: where it is no use, the other spots are looked for even while it is on the picture: ITALY's
     #  middle under the caption as the camera stops over the Alps, and no other spot for it)
@@ -708,6 +731,18 @@ def build(J):
     # towns named only from a date (TOWN_FROM): -1 for after the clip, else the frame it comes in at (0 = from the start)
     town_from = {n: (-1 if D(d) > dates[-1] else int(np.searchsorted(np.array(dates, dtype='datetime64[ms]'), np.datetime64(D(d)))))
                  for n, d in TOWN_FROM.items() if D(d) > dates[0]}
+    # (TOWN_VISIT: his times there, as route distances: the legs that start or end there, or go by it on their way)
+    town_visit = {}
+    if ({J['canvas']} | {L['canvas'] for L in LAYERS}) & VISIT_MAPS:
+        for n in sorted(TOWN_VISIT):
+            ds = [d for nm, d in visits if nm == n]
+            if n in P:
+                dd = ((pa2 - px(*P[n])) ** 2).sum(1)
+                for L_, Lj in zip(legs, J['legs']):
+                    if n not in Lj.get('via', []): continue
+                    m_ = np.where((pd2 >= L_['d0'] - 1e-6) & (pd2 <= L_['d1'] + 1e-6), dd, np.inf); j = int(np.argmin(m_))
+                    if m_[j] ** 0.5 <= 6: ds.append(float(pd2[j]))
+            town_visit[n] = sorted({round(float(d), 1) for d in ds})
     # ('towns_hide': a map town left off in this clip: Chicoutimi, up the Saguenay, at the left edge as fr1940's ship nears America)
     town_from.update({n: -1 for n in J.get('towns_hide', [])})
     # names that come onto the map at a date, drawn as a country's name ('labels_add': (name, lon, lat, date); Vichy France)
@@ -719,7 +754,7 @@ def build(J):
                   for q in J.get('labels_add', [])]
     # a country's name put at a place of the itinerary's choosing ('label_xy': {name: (lon, lat)}; Nazi Germany in the France
     # clip, where the sharper map's own spot is at the far west of the country)
-    (label_xy, countries_more, country_alts, country_seen, country_area), labels_hide = country_middles(J, LAYERS, px, lonlat, path, out_cam, W, H, caps, stop_boxes(places, J)), list(J.get('labels_hide', []))
+    (label_xy, countries_more, country_alts, country_seen, country_area), labels_hide = country_middles(J, LAYERS, px, lonlat, path, out_cam, W, H, caps, stop_boxes(places, J), dist), list(J.get('labels_hide', []))
     json.dump({'seen': country_seen, 'alts': country_alts, 'more': countries_more}, open(f'out/{J["name"] if "name" in J else sys.argv[1]}_countries.json', 'w'))   # (for checking)
     for n_, v_ in list(label_xy.items()):
         if v_ is None:
@@ -751,7 +786,7 @@ def build(J):
         for t in json.load(open(f'out/{cv}.json')).get('towns', []):
             if jewish(t[2]) != t[2]: rename[t[2]] = jewish(t[2])
     rename.update({'Goteborg': 'Göteborg'}); rename.update(J.get('rename', {}))
-    return {'canvas': J['canvas'], 'zones': zones, 'rename': rename, 'marks': marks, 'layers': [{k_: v for k_, v in L.items() if k_ in ('canvas', 's', 'x0', 'y0', 'z0')} for L in LAYERS], 'title': J.get('title', ''), 'tint': J.get('tint', {}), 'stop_date': J.get('stop_date'), 'town_from': town_from, 'name_scale': nsc, 'labels_add': labels_add, 'labels_slide': J.get('labels_slide', []), 'labels_hide': labels_hide, 'zfar': J.get('zfar', 2.5), 'labels_tight': J.get('labels_tight', []), 'labels_small': J.get('labels_small', []), 'town_zoom_slack': J.get('town_zoom_slack'), 'label_xy': label_xy, 'countries_more': countries_more, 'country_alts': country_alts, 'country_area': country_area, 'labels_until': labels_until, 'year_until': J.get('year_until'), 'name_zone': nz, 'name_full': J.get('name_full', []), 'sides': J.get('sides', {}), 'month_only': J.get('month_only'),
+    return {'canvas': J['canvas'], 'zones': zones, 'rename': rename, 'marks': marks, 'layers': [{k_: v for k_, v in L.items() if k_ in ('canvas', 's', 'x0', 'y0', 'z0')} for L in LAYERS], 'title': J.get('title', ''), 'tint': J.get('tint', {}), 'stop_date': J.get('stop_date'), 'town_from': town_from, 'town_visit': town_visit, 'name_scale': nsc, 'labels_add': labels_add, 'labels_slide': J.get('labels_slide', []), 'labels_hide': labels_hide, 'zfar': J.get('zfar', 2.5), 'labels_tight': J.get('labels_tight', []), 'labels_small': J.get('labels_small', []), 'town_zoom_slack': J.get('town_zoom_slack'), 'label_xy': label_xy, 'countries_more': countries_more, 'country_alts': country_alts, 'country_area': country_area, 'labels_until': labels_until, 'year_until': J.get('year_until'), 'name_zone': nz, 'name_full': J.get('name_full', []), 'sides': J.get('sides', {}), 'month_only': J.get('month_only'),
             'path': [[round(p[0], 1), round(p[1], 1)] for p in path], 'pathd': [round(p[2], 1) for p in path],
             'legs': [{'d0': round(L['d0'], 1), 'd1': round(L['d1'], 1), 'mode': L['mode']} for L in legs],
             'places': list(places.values()), 'captions': caps,
