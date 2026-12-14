@@ -2,7 +2,7 @@
 import json, sys, numpy as np
 from pyproj import Transformer
 from shapely.geometry import Polygon, box, LineString
-from shapely.ops import unary_union
+from shapely.ops import unary_union, linemerge
 W, H = 1920, 1080
 FOLD = {'Zaporozhian Cossacks': 'Russian Empire', 'Sloboda Ukraine': 'Russian Empire', 'Kalmyk Khanate': 'Russian Empire', 'Cossack Hetmanate': 'Russian Empire',
         'Principality of Moldavia': 'Ottoman Empire', 'Principality of Wallachia': 'Ottoman Empire', 'Duchy of Courland': 'Polish-Lithuanian Commonwealth'}
@@ -20,8 +20,10 @@ for n in sys.argv[1:]:
         else: polys = [Polygon(r[0], r[1:]).buffer(0) for r in f['r']]
         groups.setdefault(fold.get(f['n'], f['n']), []).extend(polys)
     lines = unary_union([unary_union(v).boundary for v in groups.values()])
-    lines = lines.difference(LAND.boundary.buffer(0.06))
     VB = box(*s['vb']) if s.get('vb') else box(s['center'][0] - 25, s['center'][1] - 14, s['center'][0] + 25, s['center'][1] + 14); lines = lines.intersection(VB)
+    lines = lines.difference(LAND.intersection(VB.buffer(1)).boundary.buffer(0.06))   # (the coast near the map only: the same, faster)
+    # pieces joined into whole lines where they meet end to end (the CShapes sets' lines came in hundreds of short pieces, Dec 14)
+    if not lines.is_empty and lines.geom_type == 'MultiLineString': lines = linemerge(lines)
     out = []
     for l in getattr(lines, 'geoms', [lines]):
         if l.geom_type != 'LineString' or len(l.coords) < 2: continue

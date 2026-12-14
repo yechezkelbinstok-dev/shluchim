@@ -41,7 +41,7 @@ NICE = {
     'Weimar Republic': 'GERMANY', 'Pahlavi Dynasty': 'PERSIA', 'Emirate of Kuwait': 'KUWAIT',
     # (1908)
     'Austria-Hungary': 'AUSTRIA-HUNGARY', 'German Empire': 'GERMAN EMPIRE', 'Russian Empire': 'RUSSIAN EMPIRE', 'Ottoman Empire': 'OTTOMAN EMPIRE',
-    'Kingdom of Serbia': 'SERBIA', 'Principality of Montenegro': 'MONTENEGRO', 'Kingdom of Greece': 'GREECE', 'Kingdom of Portugal': 'PORTUGAL',
+    'Kingdom of Serbia': 'SERBIA', 'Principality of Montenegro': 'MONTENEGRO', 'Kingdom of Montenegro': 'MONTENEGRO', 'Kingdom of Greece': 'GREECE', 'Kingdom of Portugal': 'PORTUGAL',
     'Qajar Dynasty': 'PERSIA'}
 
 def country_middles(J, LAYERS, px, lonlat, path, cam, W, H):

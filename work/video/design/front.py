@@ -31,8 +31,11 @@ def held(D, ru, ah=None):
     west = [p for p in split(box(9.0, 43.0, 46.0, 63.0), ext).geoms if p.contains(Point(D['test_inside'][0]))][0]
     occ = ru.intersection(west)
     if D['held'] != 'split-1915': return L, [(D['held'], occ)], ru.difference(west), None
-    r = shapefile.Reader('../pale/1897RussianEmpire', encoding='utf-8')
-    au = unary_union([shape(s.shape.__geo_interface__).buffer(0) for s in r.shapeRecords() if s.record['NAMEENG'].split()[0] in AUSTRIAN])
+    try:
+        r = shapefile.Reader('../pale/1897RussianEmpire', encoding='utf-8')
+        au = unary_union([shape(s.shape.__geo_interface__).buffer(0) for s in r.shapeRecords() if s.record['NAMEENG'].split()[0] in AUSTRIAN])
+    except Exception:   # (no 1897 census shapes here: the same provinces as drawn on map w1915, saved Dec 14)
+        au = shape(json.load(open('/home/user/shetachim/data/shapes/austrian-zone-1915.geojson'))['features'][0]['geometry'])
     ru_held = ah.difference(west).intersection(box(22.0, 48.6, 27.0, 51.0))
     at, de = occ.intersection(au), occ.difference(au)
     # slivers left where the 1897 province outlines and the border data disagree: give each to the zone it touches

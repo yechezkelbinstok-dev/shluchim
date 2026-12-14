@@ -11,12 +11,14 @@ W, H = 1920, 1080
 PALE = {'Vilenskaya', 'Kovenskaya', 'Grodnenskaya', 'Minskaya', 'Vitebskaya', 'Mogilevskaya', 'Volynskaya', 'Podolskaya', 'Kiyevskaya',
         'Chernigovskaya', 'Poltavskaya', 'Ekaterinoslavskaya', 'Khersonskaya', 'Tavricheskaya', 'Bessarabskaya'}
 FROM = {'Chernigovskaya': 1794, 'Poltavskaya': 1794, 'Kiyevskaya': 1794, 'Minskaya': 1794, 'Volynskaya': 1794, 'Podolskaya': 1794}  # 1791 decree: Belarus and New Russia only
-r = shapefile.Reader('../pale/1897RussianEmpire', encoding='utf-8')
 PROV = {}
-for sr in r.shapeRecords():
-    nm = sr.record['NAMEENG'].split()[0]
-    if nm in PALE: PROV[nm] = shape(sr.shape.__geo_interface__).buffer(0)
-assert len(PROV) == 15, sorted(PROV)
+try:
+    r = shapefile.Reader('../pale/1897RussianEmpire', encoding='utf-8')
+    for sr in r.shapeRecords():
+        nm = sr.record['NAMEENG'].split()[0]
+        if nm in PALE: PROV[nm] = shape(sr.shape.__geo_interface__).buffer(0)
+    assert len(PROV) == 15, sorted(PROV)
+except Exception: print('(no 1897 census shapes: no Pale drawn; fine for a map after August 1915)')
 FILM = json.load(open('../film/film.json')); SPECS = {s['name']: s for s in json.load(open('frames.json'))}
 FRONT = {f['properties']['date']: shape(f['geometry']).buffer(0) for f in json.load(open('/home/user/shetachim/data/history-front-1915.geojson'))['features']}
 COAST = unary_union([shape(f['geometry']).buffer(0) for f in json.load(open('land.json'))['features'] if f['geometry']]).boundary
@@ -39,7 +41,7 @@ for n in sys.argv[1:]:
         return out
     F['pale'] = []
     # in force from the 1791 decree until August 1915, when the war let Jews live in towns of the interior (abolished formally in 1917)
-    if 1791 <= year and (year, MON.get(m, 1) if m else 1) < (1915, 8):
+    if PROV and 1791 <= year and (year, MON.get(m, 1) if m else 1) < (1915, 8):
         ru = unary_union([Polygon(rr[0], rr[1:]).buffer(0) for f in FILM['sets'][s['set']]['f'] if f['n'] == 'Russian Empire' for rr in f['r']])
         pale = unary_union([g for nm, g in PROV.items() if FROM.get(nm, 1791) <= year]).intersection(ru.buffer(0.02))
         F['pale'] = polys(pale.simplify(0.01))

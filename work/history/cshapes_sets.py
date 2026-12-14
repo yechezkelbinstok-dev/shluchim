@@ -1,0 +1,230 @@
+# The countries on a given day from 1886 on: CShapes 2.0 (data/history-borders-cshapes.geojson; ETH Zurich ICR, CC BY-NC-SA
+# 4.0), with its known errors for 1886-1950 put right, and land it leaves out filled from Cliopatria (the owner, Dec 14: CShapes
+# from 1886, CShapes-Europe for Europe 1816-1885, Cliopatria before that; no map of the film so far falls in 1816-1885).
+#
+# CShapes keeps one outline for a country between changes in the state system, so a piece of land that changed hands without
+# one is drawn with today's owner all along. Put right here (checked against the Stanford month maps, data/history-borders-
+# ww2.topojson, which have these right for 1938-40):
+#   - Italy's eastern border 1920-47 (Treaty of Rapallo): Istria, Gorizia's hinterland, Postojna and Idrija Italian; CShapes
+#     gives them to Yugoslavia from 1919. From Stanford, Feb 1938.
+#   - Fiume Italian 1924-47, Zara and Lagosta (Lastovo) 1920-47, Saseno 1920-47: small hand outlines (approximate).
+#   - The Dodecanese (Rhodes ...) Italian 1912-47; CShapes gives them to Greece from 1913. From Stanford, Feb 1938.
+#   - Memel German until 1920 (CShapes has it Russian before Lithuania); from Stanford, March 1939 (annexed again then).
+#   - Eupen-Malmedy German until 1920; from Stanford, May 1940 (annexed again then).
+#   - The Sanjak of Alexandretta (Hatay) in French Syria until Sept 1938 (CShapes has it Turkish from 1923);
+#     data/shapes/hatay-sanjak-1938.geojson.
+#   - The Tangier zone 1925-40, 1945-56, from Cliopatria.
+#   - Land CShapes leaves out (the Arabian interior before Saudi Arabia, Kuwait, Greenland ...) from Cliopatria.
+# Not put right: Hlucin (German until 1920; both sets give it to Austria-Hungary); the Saar 1920-35 stays German (de jure).
+#
+# Names are the ones the clips' colours and labels already use (Cliopatria's: 'Weimar Republic', 'Kingdom of Egypt' ...). A
+# colony or mandate is 'Empire|Unit' ('British Africa|Palestine', 'French Africa|Algeria'): a border is drawn between two
+# units, and a colour given to the empire applies to each.
+#   python3 -I cshapes_sets.py REPO LAND.json FILM.json C1929=1929-09-01 C1908=1915-10-01 ...
+#   (writes those sets into FILM.json's 'sets', the way build_film.py / prep_inputs.py make them: 'f' fills on the land, 'b'
+#    border lines)
+import json, sys, os, datetime as dt
+import numpy as np
+from shapely.geometry import shape, Polygon, box, Point, mapping
+from shapely.ops import unary_union
+
+D = lambda s: dt.date.fromisoformat(s)
+def ok(day, a, b): return D(a) <= day < D(b)
+
+def name_of(cs, day):
+    """CShapes' name for a unit -> the name the clips use, on that day."""
+    E = lambda s: day < D(s)
+    if cs == 'Germany (Prussia)': return 'German Empire' if E('1918-11-09') else 'Weimar Republic' if E('1933-01-30') else 'Nazi Germany'
+    if cs == 'Russia (Soviet Union)': return 'Russian Empire' if E('1917-11-07') else 'Russian SFSR' if E('1922-12-30') else 'Union of Soviet Socialist Republics'
+    if cs == 'Turkey (Ottoman Empire)': return 'Ottoman Empire' if E('1922-11-01') else 'Republic of Turkey'
+    if cs == 'Greece': return 'Second Hellenic Republic' if ok(day, '1924-03-25', '1935-11-03') else 'Kingdom of Greece'
+    if cs == 'Italy/Sardinia': return 'Kingdom of Italy' if E('1946-06-02') else 'Republic of Italy'
+    if cs == 'France': return 'French Third Republic' if E('1940-07-10') else 'French Fourth Republic'
+    if cs == 'Spain': return 'Kingdom of Spain' if E('1931-04-14') else 'Second Spanish Republic' if E('1939-04-01') else 'Francoist Spain'
+    if cs == 'Portugal': return 'Kingdom of Portugal' if E('1910-10-05') else 'Portuguese Republic' if E('1926-05-28') else 'Estado Novo'
+    if cs == 'Austria': return 'Republic of Austria' if E('1945-04-27') else 'Second Republic of Austria'
+    if cs == 'Hungary': return 'Kingdom of Hungary' if E('1946-02-01') else 'Hungary'
+    if cs == 'Bulgaria': return 'Kingdom of Bulgaria' if E('1946-09-15') else "People's Republic of Bulgaria"
+    if cs == 'Yugoslavia': return 'Kingdom of Yugoslavia' if E('1945-11-29') else 'Socialist Federal Republic of Yugoslavia'
+    if cs == 'Poland': return 'Second Polish Republic' if E('1945-06-28') else 'Poland'
+    if cs == 'Iceland': return 'Kingdom of Iceland' if E('1944-06-17') else 'Republic of Iceland'
+    if cs == 'Ireland': return 'Irish Free State' if E('1937-12-29') else 'Éire'
+    if cs == 'Egypt': return 'Khedivate of Egypt' if E('1914-12-19') else 'Sultanate of Egypt' if E('1922-02-28') else 'Kingdom of Egypt'
+    if cs == 'Iran (Persia)': return 'Qajar Dynasty' if E('1925-12-15') else 'Pahlavi Dynasty'
+    if cs == 'Afghanistan': return 'Emirate of Afghanistan' if E('1926-06-09') else 'Kingdom of Afghanistan'
+    if cs == 'Jordan': return 'British Africa|Transjordan' if E('1946-05-25') else 'Kingdom of Jordan'
+    if cs == 'Iraq': return 'British Africa|Iraq' if E('1932-10-03') else 'Kingdom of Iraq'
+    if cs == 'Syria': return 'French Mandate for Syria and Lebanon|Syria' if E('1946-04-17') else 'Syria'
+    if cs == 'Lebanon': return 'French Mandate for Syria and Lebanon|Lebanon' if E('1943-11-22') else 'Lebanon'
+    if cs in ('German Federal Republic', 'German Democratic Republic') and E('1949-10-07'): return 'Allied-occupied Germany|' + ('West' if cs[7] == 'F' else 'East')
+    if cs in ('Spanish Morocco', 'Spanish West Africa'): return name_of('Spain', day) + '|' + cs
+    # (colonies CShapes gives as units of their own, by the empire that held them, as Cliopatria has them)
+    if cs in ('Cape Verde', 'Guinea-Bissau', 'Angola', 'Mozambique'): return name_of('Portugal', day) + '|' + cs
+    if cs in ('Guadeloupe', 'Martinique'): return name_of('France', day) + '|' + cs
+    if cs in ('Kamerun', 'German Togoland'): return 'German Empire|' + cs
+    return SAME.get(cs, cs)
+SAME = {'Austria-Hungary': 'Austria-Hungary', 'Rumania': 'Kingdom of Romania', 'Serbia': 'Kingdom of Serbia', 'Montenegro': 'Kingdom of Montenegro',
+        'Lithuania': 'Republic of Lithuania', 'Latvia': 'Republic of Latvia', 'Estonia': 'Estonia', 'Finland': 'Republic of Finland',
+        'Danzig': 'Free City of Danzig', 'Switzerland': 'Swiss Confederation', 'Belgium': 'Kingdom of Belgium', 'Sweden': 'Kingdom of Sweden',
+        'Norway': 'Kingdom of Norway', 'Cuba': 'Republic of Cuba', 'Alaska': 'United States of America', 'Hawaii': 'United States of America',
+        'Puerto Rico': 'United States of America|Puerto Rico', 'Newfoundland': 'British Colonial Empire|Newfoundland',
+        'Palestine': 'British Africa|Palestine', 'Sudan': 'British Africa|Sudan', 'Cyprus': 'British Colonial Empire|Cyprus',
+        'Malta': 'British Colonial Empire|Malta', 'Aden': 'British Colonial Empire|Aden', 'Libya': 'Italian Africa|Libya',
+        'Eritrea': 'Italian Africa|Eritrea', 'Italian Somaliland': 'Italian Africa|Italian Somaliland', 'Ethiopia': 'Ethiopian Empire',
+        'Yemen (Arab Republic of Yemen)': 'Kingdom of Yemen', 'Oman': 'Sultanate of Muscat and Oman', 'United Arab Emirates': 'Trucial States',
+        'Saudi Arabia': 'Kingdom of Saudi Arabia', 'India': 'British Raj', 'Haiti': 'Republic of Haiti', 'Colombia': 'Republic of Colombia',
+        'Costa Rica': 'Republic of Costa Rica', 'El Salvador': 'Republic of El Salvador', 'Nicaragua': 'Republic of Nicaragua',
+        **{c: 'British Colonial Empire|' + c for c in ('Bahamas', 'Barbados', 'Belize', 'Jamaica', 'Trinidad and Tobago')},
+        **{c: 'French Africa|' + c for c in ('Cameroon', 'Togo', 'Central African Republic', 'Gabon', 'Congo')},
+        **{c: 'British Africa|' + c for c in ('British Cameroons', 'British Togoland')},
+        **{c: 'French Africa|' + c for c in ('Algeria', 'Tunisia', 'Morocco', 'Mauritania', 'Mali', 'Senegal', 'Niger', 'Chad', 'Guinea',
+                                             'Burkina Faso (Upper Volta)', 'Djibouti', 'Benin', "Cote D'Ivoire")},
+        **{c: 'British Africa|' + c for c in ('Gambia', 'Nigeria', 'British Somaliland (Somaliland Republic)', 'Sierra Leone', 'Ghana', 'Kenya', 'Uganda')}}
+
+class Sets:
+    def __init__(self, repo, land=None):
+        self.cs = [(f['properties'], shape(f['geometry']).buffer(0)) for f in json.load(open(os.path.join(repo, 'data/history-borders-cshapes.geojson')))['features']]
+        self.clio = self._topo(os.path.join(repo, 'data/history-borders.topojson'))
+        self.stan = self._topo(os.path.join(repo, 'data/history-borders-ww2.topojson'))
+        self.hatay = shape(json.load(open(os.path.join(repo, 'data/shapes/hatay-sanjak-1938.geojson')))['features'][0]['geometry'])
+        self.land = land
+    @staticmethod
+    def _topo(path):
+        T = json.load(open(path)); sc, tr = T['transform']['scale'], T['transform']['translate']; arcs = []
+        for a in T['arcs']:
+            c = np.cumsum(np.asarray(a, float), axis=0); arcs.append(list(zip(c[:, 0] * sc[0] + tr[0], c[:, 1] * sc[1] + tr[1])))
+        def ring(ix):
+            out = []
+            for i in ix: p_ = arcs[i] if i >= 0 else arcs[~i][::-1]; out += p_ if not out else p_[1:]
+            return out
+        out = []
+        for g in T['objects']['borders']['geometries']:
+            if g.get('type') not in ('Polygon', 'MultiPolygon'): continue
+            ps = [Polygon(ring(pg[0]), [ring(r) for r in pg[1:]]).buffer(0) for pg in (g['arcs'] if g['type'] == 'MultiPolygon' else [g['arcs']])]
+            out.append((g.get('properties', {}), unary_union(ps)))
+        return out
+    def clio_at(self, y):
+        by = {}
+        for p, g in self.clio:
+            if p.get('Type') == 'POLITY' and not p['Name'].startswith('(') and p['FromYear'] <= y <= p['ToYear']: by.setdefault(p['Name'], []).append(g)
+        return {n: unary_union(v) for n, v in by.items()}
+    def stan_at(self, month, name):
+        return unary_union([g for p, g in self.stan if p['date'] == month and p['name'] == name])
+
+    def polities(self, day):
+        """{name: shapely geometry, lon/lat} on that day (1886-1950)."""
+        P = {}
+        for p, g in self.cs:
+            if D(p['start']) <= day <= D(p['end']):
+                n = name_of(p['name'], day); P[n] = P[n].union(g) if n in P else g
+        GIVEN = []
+        def give(region, to):                       # region (lon/lat) to the unit 'to', taken from every other unit
+            if region.is_empty: return
+            GIVEN.append(region)
+            for n in list(P):
+                if n != to and P[n].intersects(region): P[n] = P[n].difference(region)
+            P[to] = P[to].union(region) if to in P else region
+        ita, ger, syr = name_of('Italy/Sardinia', day), name_of('Germany (Prussia)', day), name_of('Syria', day)
+        if ok(day, '1920-11-12', '1947-09-15'):
+            give(self.stan_at('1938-02-28', 'Italy').intersection(box(12.9, 44.6, 14.7, 46.8)), ita)     # Istria, the Julian March
+            yu = unary_union([P[n] for n in P if n != ita])
+            # Zara, Lagosta, and Lussino (Losinj) with the south of Cherso (Cres), which Stanford's coarse islands miss
+            for b in ((15.17, 44.07, 15.31, 44.16), (16.70, 42.70, 17.00, 42.80), (14.20, 44.40, 14.53, 44.95)):
+                give(yu.intersection(box(*b)), ita)
+            if 'Albania' in P: give(P['Albania'].intersection(box(19.24, 40.47, 19.31, 40.53)), ita)  # Saseno
+        if ok(day, '1924-03-16', '1947-09-15'):                                                            # Fiume (west of the Rjecina)
+            give(Polygon([(14.36, 45.335), (14.39, 45.37), (14.43, 45.37), (14.447, 45.345), (14.447, 45.325), (14.40, 45.32)]), ita)
+        if ok(day, '1912-05-04', '1947-03-31'):                                                            # the Dodecanese
+            give(self.stan_at('1938-02-28', 'Italy').intersection(box(26.0, 35.35, 29.8, 37.6)), ita)
+        if day < D('1920-02-15'): give(self.stan_at('1939-03-31', 'Germany').intersection(box(20.8, 54.95, 23.0, 56.05)), ger)   # Memel
+        if day < D('1920-09-20'):
+            be = P.get('Kingdom of Belgium')
+            if be is not None: give(self.stan_at('1940-05-31', 'Germany').intersection(box(5.75, 50.15, 6.45, 50.80)).intersection(be), ger)  # Eupen-Malmedy
+        if ok(day, '1923-07-24', '1938-09-02') and syr in P: give(self.hatay, syr)
+        cl = self.clio_at(day.year)
+        if (ok(day, '1925-06-01', '1940-06-14') or ok(day, '1945-10-11', '1956-10-29')) and 'Tangier International Zone' in cl:
+            give(cl['Tangier International Zone'], 'Tangier International Zone')
+        if self.land is not None:                   # land CShapes leaves out, from Cliopatria (the largest overlap)
+            have = unary_union(list(P.values())).buffer(0.05)
+            gap = self.land.difference(have)
+            for q in getattr(gap, 'geoms', [gap]):
+                if q.geom_type != 'Polygon' or q.area < 0.05: continue
+                # (split by Cliopatria's countries there: Kuwait apart from Nejd; a sliver left over goes to the one beside it)
+                parts = [(q.intersection(g), n) for n, g in cl.items() if g.intersects(q)]; parts = [(a, n) for a, n in parts if a.area > 0.02]
+                if not parts: continue
+                rest = q.difference(unary_union([a for a, _ in parts]))
+                # (a piece Cliopatria gives to an empire goes to that empire's unit beside it: the strip south of Transjordan,
+                #  'British Africa' there, is Transjordan's, with no line between)
+                def own(a, n):
+                    nb = [(P[k].intersection(a.buffer(0.06)).area, k) for k in P if (k == n or k.startswith(n + '|')) and P[k].intersects(a.buffer(0.06))]
+                    return max(nb)[1] if nb else n
+                for a, n in parts: give(a, own(a, n))
+                if not rest.is_empty: a, n = max(parts, key=lambda t: t[0].area); give(rest, own(rest, n))
+        # slivers: a small detached piece of a unit, left beside a hand-fixed region (outside it) and lying mostly along another
+        # unit, goes to that unit: where a fix's line, from another map, meets CShapes' line (strips of 'Turkey' along Hatay's
+        # edge with Syria, Yugoslav bits round Istria, Greek rims round the Dodecanese islands, Russian bits in Memel). A piece
+        # a fix gave (Zara, Fiume, Lussino, Calino) or one far from any fix (Point Roberts) is never moved; islands touch no one
+        GU = unary_union(GIVEN) if GIVEN else None
+        for n in list(P):
+            if GU is None: break
+            parts = list(getattr(P[n], 'geoms', [P[n]]))
+            if len(parts) < 2: continue
+            big = max(parts, key=lambda q: q.area)
+            for q in parts:
+                if q is big or q.area > 0.02 or q.distance(GU) > 0.05 or q.intersection(GU).area > 0.5 * q.area: continue
+                best, bl = None, 0.0
+                for k, h in P.items():
+                    if k == n or not box(*h.bounds).intersects(box(*q.buffer(0.02).bounds)): continue
+                    l = q.exterior.intersection(h.buffer(0.01)).length
+                    if l > bl: best, bl = k, l
+                if best and bl > 0.5 * q.exterior.length:
+                    P[n] = P[n].difference(q.buffer(1e-9)); P[best] = P[best].union(q)
+        return {n: g for n, g in P.items() if not g.is_empty}
+
+# ---- a border set as build_film.py / prep_inputs.py make it: fills on the land (each country spread 0.2 deg into land no
+# country covers, so no coast is left unfilled), and the lines where two countries meet on land
+def rnd(c, n=3): return [round(c[0], n), round(c[1], n)]
+def rings(g):
+    out = []
+    for p in getattr(g, 'geoms', [g]):
+        if p.geom_type == 'Polygon' and p.area > 2e-4:
+            out.append([[rnd(c) for c in p.exterior.coords]] + [[rnd(c) for c in i.coords] for i in p.interiors if i.length > 0.05])
+    return out
+def make_set(P, land, BB=box(-130, 10, 75, 75)):
+    P = {n: g.intersection(BB) for n, g in P.items()}; P = {n: g for n, g in P.items() if not g.is_empty and g.area > 0.0005}
+    allp = unary_union(list(P.values())); X = {}
+    for n, g in P.items():
+        others = unary_union([h for k, h in P.items() if k != n])
+        X[n] = g.union(g.buffer(0.2).difference(allp)).difference(others).intersection(land)
+    # a gap between two units (where a hand fix's line, from another map, meets CShapes' line) is taken by both: each piece of
+    # it goes to the one nearer, so no two countries overlap (the line between them was drawn twice, a little apart)
+    ns = list(X)
+    for i in range(len(ns)):
+        for j in range(i + 1, len(ns)):
+            a, b = ns[i], ns[j]
+            if X[a].is_empty or X[b].is_empty or not box(*X[a].bounds).intersects(box(*X[b].bounds)): continue
+            o = X[a].intersection(X[b])
+            for q in getattr(o, 'geoms', [o]):
+                if q.geom_type != 'Polygon' or q.area == 0: continue
+                c = q.representative_point(); lose = a if P[a].distance(c) > P[b].distance(c) else b
+                X[lose] = X[lose].difference(q.buffer(1e-9))
+    fills = [{'n': n, 'r': rings(g)} for n, g in X.items() if not g.is_empty]
+    lines = []; names = list(P); lb = land.buffer(-0.03)
+    for i in range(len(names)):
+        for j in range(i + 1, len(names)):
+            a, b = P[names[i]], P[names[j]]
+            if not a.buffer(0.05).intersects(b): continue
+            s = a.boundary.intersection(b.buffer(0.03)).intersection(lb)
+            for l in getattr(s, 'geoms', [s]):
+                if l.geom_type == 'LineString' and l.length > 0.3: lines.append([rnd(c) for c in l.coords])
+    return {'f': fills, 'b': lines, 'l': []}
+
+if __name__ == '__main__':
+    repo, landp, filmp = sys.argv[1:4]
+    land = unary_union([shape(f['geometry']).buffer(0) for f in json.load(open(landp))['features']]).intersection(box(-130, 10, 75, 75)).buffer(0)
+    S = Sets(repo, land)
+    film = json.load(open(filmp)) if os.path.exists(filmp) else {'sets': {}}
+    for kv in sys.argv[4:]:
+        key, day = kv.split('='); P = S.polities(D(day)); film['sets'][key] = make_set(P, land)
+        print(key, day, len(film['sets'][key]['f']), 'fills', len(film['sets'][key]['b']), 'border lines', flush=True)
+    json.dump(film, open(filmp, 'w'), separators=(',', ':'))

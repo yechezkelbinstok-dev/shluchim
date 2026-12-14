@@ -6,6 +6,9 @@
 set -e; NE=$1; REPO=$2; H=$(dirname "$0")
 # 1. the main map, m1929: America to the Black Sea, under the sharper maps (its own inputs and the 1929 border set)
 python3 -I $H/prep_inputs.py $NE $REPO .
+# (Dec 14: the 1929 set from CShapes, with hand fixes, in place of prep_inputs' Cliopatria one; the canvases built before
+#  that were given it with reborder.py, merge_borders.py and step 4: see work/history/CSHAPES.md)
+python3 -I $REPO/work/history/cshapes_sets.py $REPO land.json ../film/film.json C1929=1929-09-01
 bash build_canvas.sh m1929
 # 2. the sharper maps of il1929 and us1930, redrawn in the same projection (their own canvases must be built first, as for
 #    those clips), each then coloured to match the map it lies on

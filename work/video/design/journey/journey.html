@@ -63,7 +63,8 @@ function landPath(q, Fx) { q.beginPath(); const add = P => { for (const p of P) 
 const EVF = 24, GLIDE = 48; let FR = 0;
 const evFrame = d => { const ms = Date.parse(d + 'T00:00Z'), D = C.frames.date; if (D[0] >= ms) return -1e9; const i = D.findIndex(x => x >= ms); return i < 0 ? Infinity : i; };
 const evT = fe => fe === Infinity ? 0 : ease((FR - fe) / EVF);
-const tintOf = n => TINT[n] || (C.tint || {})[n];
+// (a colony or mandate in the CShapes sets is 'Empire|Unit': coloured as its empire, with a border of its own; Dec 14)
+const tintOf = n => TINT[n] || (C.tint || {})[n] || (n && n.includes('|') ? tintOf(n.split('|')[0]) : undefined);
 function paintPiece(q, e) { const t = evT(e.fe), c0 = tintOf(e.from), c1 = tintOf(e.to); q.save(); path(q, e.p);
   if (t < 1) { if (c0) { q.fillStyle = soft(c0, 0.45); q.fill('evenodd'); } else { q.globalCompositeOperation = 'destination-out'; q.fill('evenodd'); q.globalCompositeOperation = 'source-over'; } }
   if (t > 0) { q.globalAlpha = t; if (c1) { q.fillStyle = soft(c1, 0.45); q.fill('evenodd'); } else { q.globalCompositeOperation = 'destination-out'; q.fill('evenodd'); } }
@@ -85,10 +86,10 @@ function segLines(q, S_, n) { q.beginPath(); for (let i = 0; i < n * 5; i += 5) 
 function drawWorld(c, m, Fx, base, water, sc) {
   const zo = ZN && ZN.occ && Fx === F && ZN.a < 1 ? ZN : null, zw = ZN && ZN.w2 && ZN.any ? ZN : null;
   c.setTransform(...m); c.imageSmoothingQuality = 'high'; c.drawImage(base, 0, 0);
-  layer(q => { q.save(); path(q, Fx.land); q.clip('evenodd'); for (const fl of Fx.fills) { let col = TINT[fl.n] || (C.tint || {})[fl.n]; if (!col) continue;
+  layer(q => { q.save(); path(q, Fx.land); q.clip('evenodd'); for (const fl of Fx.fills) { let col = tintOf(fl.n); if (!col) continue;
       if (zo && OCC[fl.n]) col = (C.tint || {})['Russian Empire'] || col; q.fillStyle = soft(col, 0.45); path(q, fl.p); q.fill('evenodd'); }
     for (const e of Fx.ev || []) paintPiece(q, e);
-    if (zo) for (const fl of Fx.fills) { if (!OCC[fl.n]) continue; const col = TINT[fl.n] || (C.tint || {})[fl.n]; if (!col) continue;
+    if (zo) for (const fl of Fx.fills) { if (!OCC[fl.n]) continue; const col = tintOf(fl.n); if (!col) continue;
       zc.setTransform(1, 0, 0, 1, 0, 0); zc.clearRect(0, 0, SW, SH); zc.setTransform(...m); zc.fillStyle = soft(col, 0.45); path(zc, fl.p); zc.fill('evenodd'); zmask(zc, zo[OCC[fl.n]]);
       q.save(); q.setTransform(1, 0, 0, 1, 0, 0); q.drawImage(zcv, 0, 0); q.restore(); }
     if (zw && zw.whole) for (const fl of Fx.fills) { const w = zw.wa[fl.n]; if (!w) continue; q.save(); q.globalAlpha = w; q.fillStyle = soft(zw.col[1], 0.45); path(q, fl.p); q.fill('evenodd'); q.restore(); }
