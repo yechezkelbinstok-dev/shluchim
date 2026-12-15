@@ -46,7 +46,10 @@ JOURNEY = {
             # (points the plain lines bend through: no places of his, never named)
             'w-mz1': (29.4, 54.0), 'w-mz2': (28.2, 52.4), 'w-mz3': (27.4, 51.4),
             'w-vn1': (28.4, 54.6), 'w-mh1': (30.0, 53.2), 'w-mh2': (28.9, 51.2), 'w-mh3': (28.1, 49.6),
-            'w-mn1': (29.6, 54.35), 'w-pb1': (30.45, 56.6), 'w-pb2': (30.1, 58.2), 'w-hd1': (34.9, 50.85)},
+            'w-mn1': (29.6, 54.35), 'w-pb1': (30.45, 56.6), 'w-pb2': (30.1, 58.2), 'w-hd1': (34.9, 50.85),
+            # (Moskva: not a stop, but the roads join there: the old atlas's post road to Vladimir starts some 6 km out of the
+            # centre, and without the join the ride went round by Sergiev Posad)
+            'w-msk': (37.62, 55.75)},
  'labels': {'Mohilev-Podolsk': 'Mohilev'},
  'start': '1745-09-15T00:00',
  'full_dates': [('1745-09-15T00:00', '1745-09-16T12:00'), ('1760-07-24T00:00', '1760-07-26T00:00'), ('1772-12-14T12:00', '1772-12-17T00:00'),
@@ -118,7 +121,7 @@ JOURNEY = {
            ('1798-10-18T12:00', '1798-10-28T00:00', 4.0), ('1798-10-28T00:00', '1798-11-25T00:00', 11.5),
            ('1798-11-25T00:00', '1798-11-27T06:00', 1.2), ('1798-11-27T06:00', '1798-11-28T12:00', 1.4), ('1798-11-28T12:00', '1798-12-01T12:00', 0.6),
            ('1798-12-16T12:00', '1800-10-12T12:00', 1.6), ('1800-10-12T12:00', '1800-10-13T12:00', 1.4), ('1800-10-17T12:00', '1800-12-13T12:00', 2.4),
-           ('1800-12-15T12:00', '1801-03-22T12:00', 1.0), ('1801-03-25T00:00', '1801-07-19T12:00', 10.6), ('1801-07-19T12:00', '1801-07-20T08:00', 0.6),
+           ('1800-12-15T12:00', '1801-03-22T12:00', 1.0), ('1801-03-25T00:00', '1801-07-19T12:00', 6.5), ('1801-07-19T12:00', '1801-07-20T08:00', 0.6),
            ('1801-07-25T12:00', '1803-11-19T12:00', 1.6), ('1803-11-21T00:00', '1812-06-01T00:00', 2.4), ('1812-06-01T00:00', '1812-06-23T18:00', 1.0),
            # (the crossing of the Niemen at Kovno, its first night and day at a walk; from then on the clock's pace in 1812 is one
            # smooth curve, the same while he travels and while he stays: PACE1812 below)
@@ -169,7 +172,7 @@ JOURNEY = {
   dict(text='The Alter Rebbe is arrested a second time, on graver charges, and taken to Peterburg', **{'from': '1800-10-13T06:00', 'to': '1800-10-17T12:00'}),
   dict(text='Freed, he is ordered by the government to live in Peterburg, far from his chassidim, while the Senate decides his case', **{'from': '1800-12-14T00:00', 'to': '1800-12-14T14:30'}),
   dict(text='On the night of Yud Nissan, Czar Paul is assassinated and his son Alexander takes the throne. That Nissan the new Czar gives the Alter Rebbe a certificate of complete freedom: he may live wherever he wishes', **{'from': '1801-03-23T18:40', 'to': '1801-03-24T06:00'}),
-  dict(text='Free to live wherever he wishes, the Alter Rebbe does not go back to Liozna. Prince Lubomirski, a Polish nobleman who owns Liadi and other towns, invites him to settle in one of them, and the Alter Rebbe chooses Liadi', **{'from': '1801-03-25T00:00', 'to': '1801-07-19T12:00'}),
+  dict(text='Prince Lubomirski, a Polish nobleman, invites the Alter Rebbe to settle in one of his towns, and the Alter Rebbe chooses Liadi', **{'from': '1801-03-25T00:00', 'to': '1801-07-19T12:00'}),
   dict(text='The prince has houses built in Liadi for the Alter Rebbe and his chassidim, and the Alter Rebbe arrives there with 5,000 chassidim', **{'from': '1801-07-24T12:00', 'to': '1801-07-24T19:00'}),
   dict(text="The Tzemach Tzedek marries Rebbetzin Chaya Mushka, the Mitteler Rebbe's daughter, in Liadi", **{'from': '1803-11-19T12:00', 'to': '1803-11-20T15:00'}),
   dict(text='Napoleon invades Russia. The Alter Rebbe backs the Czar: a French victory, he writes, would make Yidden richer but cut their hearts off from Hashem', **{'from': '1812-06-23T18:00', 'to': '1812-08-01T00:00'}),
@@ -229,7 +232,7 @@ JOURNEY = {
  # the road west of 1813)
  # (Minsk, the vikuach of 1783: off the map from Tammuz 5558, while the camera has it off the bottom of the picture: on the way
  # to Peterburg, in 1798 and 1800, its dot stood in the caption's text, under 'is')
- 'sides': {'Minsk': [('1745-09-15T00:00', 1), ('1798-07-01T00:00', -1)], 'Liozna': 2, 'Lubavitch': 0, 'Vitebsk': 1, 'Horodok': 3, 'Mezhibuzh': 3, 'Mezritch': 5, 'Haditch': 3},
+ 'sides': {'Minsk': [('1745-09-15T00:00', 1), ('1798-07-01T00:00', -1)], 'Liozna': 2, 'Lubavitch': 0, 'Vitebsk': 5, 'Horodok': 3, 'Mezhibuzh': 3, 'Mezritch': 5, 'Haditch': 3},
  # (Mezhibuzh above left: clear of the birth caption; Mezritch below left, clear of the way home from Mohilev, east of it)
  # (RUSSIAN EMPIRE named only from 1801, north of Moskva, between Tver and Vladimir, clear of the road to Moscow and its towns in
  # 1812, and wholly on the picture or wholly off it in each view; it comes in while the camera is close on Peterburg, far from it. Before that no one spot works: between the views out to the partitions
