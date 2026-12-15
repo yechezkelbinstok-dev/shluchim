@@ -52,6 +52,14 @@ Pieces so far (one continuous film; each clip opens on the last picture of the o
    behind the date (a prototype: journey_proto.html in the work folder, the same as journey.html with a blurred
    rgba(244,239,228,0.72) rounded box from dateBoxAt drawn before the date; it changes width with the date) or leave it.
 
+4. **The Tzemach Tzedek's piece: proposed to the owner (Dec 15), not started.** Only the necessary journeys, as the
+   owner wants: the 1843 (5603) journey from Lubavitch to Peterburg for the government's rabbinical commission (first
+   meeting 6 May 1843; held under arrest some 22 times; leaves Tuesday 26 Av 5603 by way of Pskov, home in Lubavitch
+   Thursday 5 Elul), and nothing else on the road. Captions: the nesius accepted 3 Sivan 5588 (15 June 1828) in Lubavitch;
+   the histalkus 13 Nissan 5626 in Lubavitch, buried there (the first Rebbe buried in Lubavitch). Sources: chabad.org (the
+   1843 conference, the timeline), Chabadpedia, jewish-history.com. Still to check: whether the 1843 English dates are
+   Julian or Gregorian.
+
 ### Done Dec 15 (third session)
 - **Roads:** every journey of his on the 1820s atlas roads (GARE: main, provincial, district post roads and carriage roads,
   `built/roads_gare_1820s.tar`, unpacked by setup_workdir.sh to WORK/roads), the shortest way on them; the w-* bend points
