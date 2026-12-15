@@ -45,6 +45,12 @@ Pieces so far (one continuous film; each clip opens on the last picture of the o
    Rebuild mit only once answered; then rerun capnames.js on it (names now slide under several of its captions while
    the camera moves) and render.
 2. The owner was asked whether to rename `mit` to `mitteler_rebbe` (as azr became alter_rebbe); no answer yet.
+3. **Names sliding under the date** (found Dec 15 with the new `datenames.js`, the date's twin of capnames.js): in
+   alter_rebbe 25 times, 0.2-1.1 s each, all while the camera zooms (names leave or come in through the top-left corner,
+   where the date is): e.g. Danzig under "September 1777" (~123 s), Borodino and Mozhaisk under the October 1812 date
+   (~337 s), LITHUANIA under the year several times. Asked the owner (Dec 15) whether to put a soft paper-coloured patch
+   behind the date (a prototype: journey_proto.html in the work folder, the same as journey.html with a blurred
+   rgba(244,239,228,0.72) rounded box from dateBoxAt drawn before the date; it changes width with the date) or leave it.
 
 ### Done Dec 15 (third session)
 - **Roads:** every journey of his on the 1820s atlas roads (GARE: main, provincial, district post roads and carriage roads,
