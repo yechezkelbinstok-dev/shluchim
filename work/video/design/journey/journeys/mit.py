@@ -176,9 +176,10 @@ JOURNEY = {
  # change sides once off the picture, in 1814, so the lines of 1827, from Homel to Haditch and from there to Niezhin, come in clear
  # of their names. Vitebsk above to the left, off Beshenkovitch's dot and the lines to it; Beshenkovitch to the left, off Liozna's)
  'sides': {'Haditch': [('1812-12-27T00:00', 3), ('1814-01-01T00:00', 0)], 'Niezhin': [('1812-12-27T00:00', 0), ('1814-01-01T00:00', 1)],
-           # (Homel right: the road runs north and south through it; no name until his first trip there, 1823: just under
-           # the home view, it peeked in each time the camera moved, and its name would only stand cut off there)
-          'Homel': [('1812-12-27T00:00', -1), ('1823-04-20T00:00', 0)], 'Bratslav': 0, 'Vitebsk': 3, 'Beshenkovitch': 1, 'Liepli': 7,
+           # (Homel right: the road runs north and south through it; named as the Alter Rebbe's clip leaves it, then, from when
+           # it is off the picture in 1813, no name until his first trip there, 1823: just under the home view, it peeked in
+           # each time the camera moved, and its name would only stand cut off there)
+          'Homel': [('1812-12-27T00:00', 0), ('1813-08-05T00:00', -1), ('1823-04-20T00:00', 0)], 'Bratslav': 0, 'Vitebsk': 3, 'Beshenkovitch': 1, 'Liepli': 7,
            # (Borisov left of the line to Minsk of 1816, then, from the 1818 trip south, below, off the lines of 1825 to it and on
            # west and off Shklov's name; Bichov right of the lines to Rogatchov and Bobruisk, then, from the journey of 1825, left of those to Homel)
            # (on the roads (Dec 15): Rogatchov below, off the roads from Bichov (in from the north-east), to Bobruisk (west, at
