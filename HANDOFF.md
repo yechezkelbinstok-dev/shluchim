@@ -87,6 +87,17 @@ sending anything. The maps themselves come from `dated_clio.py REPO w1745|w1813`
    Show it while the clock runs through his time in Peterburg's prison instead (pacing 1798-10-18 -> 1798-11-25 is
    only 1.8 s now; slow it so the caption can be read), and drop the 18 Kislev hold.
 3. Minsk's dot sits under the 1798 arrest caption (~162-167 s in alter_rebbe).
+4. The Mitteler Rebbe's travels (Dec 15, furious): "this has been completely fucking unnecessary that you showed all of
+   the Mittler Rebbe's travels ... There was literally zero necessity for them at all. The only travels that should be
+   shown are necessary ones, like the fleeing of Napoleon or when he dies in a Niezhin on the way back from Haditch."
+   So mit keeps only the necessary journeys: the last one, to Haditch and back towards Lubavitch, ending in Niezhin
+   where he passes away (9 Kislev 5588). The rest (the town-to-town trips to say maamarim, Karlsbad 1825, the other
+   trips) go, with their captions. Whether the move from Kremenchug to Lubavitch (1813) counts as necessary is not
+   settled: put a short plan of what stays to the owner in one message before rebuilding, don't guess.
+5. Kremenchug (Dec 15): "the way Kremenchug just fucking goofily appears as a big city makes no fucking sense." In mit
+   it is drawn as the headquarters (x1.3, mit.py 'hq' Kremenchug 1812-12-27) and comes onto the first picture
+   though alter_rebbe's last picture doesn't have it (carrycheck's "EXTRA Kremenchug", hidden under the join's fade).
+   Take it out of 'hq' (not a big name), and don't let it appear out of nowhere at the start.
 
 **Done Dec 15 (the owner saw it):** the partitions as a push, no occupation look (the owner: "It's fine"):
 journey.py `push_data`, journey.html `pushPiece`/`pushBorders`, alter_rebbe.py 'push' (1772 and 1793 sweep from the
