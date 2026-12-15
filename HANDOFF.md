@@ -31,11 +31,11 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
 
 **No deploy checks after research pushes (owner, Dec 8: "I don't want you to be checking every time now. Page deploying ... I don't want that to become a new step of the research").** Push and report; don't poll GitHub Actions or Pages.
 
-## ▶ Dec 11, end of day (LATEST): the video captions
-- The newest version of the captions for the video of the Rebbeim's lives is commit bce40d9b (after the owner's reviews of 65128e8c): 89 moments.
+## ▶ The video captions (pointer updated Dec 15)
+- The captions are whatever is in `work/history/captions.py` at the head of this branch; there is no separate "latest version" commit. 89 moments (Dec 15). The owner reviewed 65128e8c (94 moments), which led to bce40d9b (Dec 11). The video work changed them 7 more times, up to 3c69b6d1 (Dec 13): the histalkus in Pena; Jewish town names; no dates on screen except the major yomei d'pagra; 1915 in three steps; the kevarim caption split in two; the America captions start on arrival; chassidishe spellings. Find the newest with `git log -- work/history/captions.py`.
 - The words are in `work/history/captions.py` (`S` and `VOICE`); the built order is `timeline` in `data/history-lives.json`.
 - After any change run, in order: `work/history/build_records.py`, `work/history/build_lives.py`, `scripts/build-research.py`.
-- The owner has more criticisms of this version, keyed to the numbered list (N. English date · Hebrew date · text, steps under the number) built from `timeline` in order.
+- To review them, list `timeline` in order as `N. English date · Hebrew date · text`, with the steps under the number.
 - Voice: written by and for a chassidish bochur; no outsider explanations.
 
 ## ▶ Dec 11: open asks for the next session (the owner moved to a new session here)
