@@ -232,6 +232,11 @@ JOURNEY = {
                 ('T’CHUM HAMOSHAV', 28.0, 51.8, '1794-06-23T00:00'),
                 ('POLAND–LITHUANIA', 24.6, 52.6, '1745-09-15T00:00', [('1793-01-23T00:00', 23.4, 52.6)], '1795-10-24T00:00'),
                 ('DUCHY OF WARSAW', 20.3, 52.4, '1807-07-09T00:00', [('1809-10-14T00:00', 20.6, 51.9)])],
+ # (the partitions as a push, no occupation look (the owner, Dec 15: "a push into it. And then the annexation", "It's an
+ # immediate annexation so there's no occupation"): the new holder's colour sweeps in from its old border over 1.5 s, the
+ # border line moving with it (journey.py push_data). 1772 and 1793 from the day on, under their captions; Courland and the
+ # third partition in the 1.5 s before their days (Russia's armies were in Lithuania from 1794), the caption up the whole time
+ 'push': [('1772-08-05', 'after'), ('1793-01-23', 'after'), ('1795-04-15', 'before'), ('1795-10-24', 'before')], 'push_s': 1.5,
  'labels_until': {'COURLAND': '1795-04-15T00:00'},
  'key': ['Liozna', 'Liadi', 'Peterburg', 'Haditch'],
  # (the Chabad capital, drawn biggest: Liozna from the founding of Chabad, Liadi from his arrival there with 5,000 chassidim)

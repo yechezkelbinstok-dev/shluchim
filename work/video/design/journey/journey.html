@@ -82,16 +82,60 @@ const evFrame = d => { const ms = Date.parse(d + 'T00:00Z'), D = C.frames.date; 
 const evT = fe => fe === Infinity ? 0 : ease((FR - fe) / EVF);
 // (a colony or mandate in the CShapes sets is 'Empire|Unit': coloured as its empire, with a border of its own; Dec 14)
 const tintOf = n => TINT[n] || (C.tint || {})[n] || (n && n.includes('|') ? tintOf(n.split('|')[0]) : undefined);
-function paintPiece(q, e) { const t = evT(e.fe), c0 = tintOf(e.from), c1 = tintOf(e.to); q.save(); path(q, e.p);
+// the partitions as a push (the clip's 'push', journey.py push_data; the owner, Dec 15: "a push into it. And then the
+// annexation", "an immediate annexation so there's no occupation"): over its window the piece goes over to its new holder's
+// colour from the border it had with it outwards (all within e.pu.r of that edge at the end), and the border line moves with
+// the colour's edge; no hatching or occupation tint
+const puR = P => FR <= P.fs ? 0 : FR >= P.fe ? 1 : ease((FR - P.fs) / (P.fe - P.fs));
+const fillOr = (q, col) => { if (col) { q.fillStyle = soft(col, 0.45); q.fill('evenodd'); } else { q.globalCompositeOperation = 'destination-out'; q.fill('evenodd'); q.globalCompositeOperation = 'source-over'; } };
+function edgePath(q, E) { q.beginPath(); for (const l of E) l.forEach((v, i) => i ? q.lineTo(v[0], v[1]) : q.moveTo(v[0], v[1])); }
+function pushPiece(q, e) { const u = puR(e.pu), c0 = tintOf(e.from), c1 = tintOf(e.to); q.save(); path(q, e.p);
+  if (u >= 1) { fillOr(q, c1); q.restore(); return; }
+  if (!e.later) fillOr(q, c0);
+  if (u > 0) { q.clip('evenodd'); edgePath(q, e.pu.edge); q.lineCap = q.lineJoin = 'round'; q.lineWidth = 2 * e.pu.r * u;
+    if (c1) { q.strokeStyle = soft(c1, 0.45); q.stroke(); } else { q.globalCompositeOperation = 'destination-out'; q.stroke(); } }
+  q.restore(); }
+function paintPiece(q, e) { if (e.pu) return pushPiece(q, e); const t = evT(e.fe), c0 = tintOf(e.from), c1 = tintOf(e.to); q.save(); path(q, e.p);
   if (t < 1 && !e.later) { if (c0) { q.fillStyle = soft(c0, 0.45); q.fill('evenodd'); } else { q.globalCompositeOperation = 'destination-out'; q.fill('evenodd'); q.globalCompositeOperation = 'source-over'; } }
   if (t > 0) { q.globalAlpha = t; if (c1) { q.fillStyle = soft(c1, 0.45); q.fill('evenodd'); } else { q.globalCompositeOperation = 'destination-out'; q.fill('evenodd'); } }
   q.restore(); }
 const bAc = document.createElement('canvas'), bBc = document.createElement('canvas'); bAc.width = bBc.width = SW; bAc.height = bBc.height = SH;
 const bA = bAc.getContext('2d'), bB = bBc.getContext('2d');
 function strokeLines(c, L, a, w) { c.strokeStyle = `rgba(62,50,44,${a})`; c.lineWidth = w; c.lineJoin = 'round'; for (const l of L) { line(c, l); c.stroke(); } }
+const pMc = document.createElement('canvas'), pTc = document.createElement('canvas'); pMc.width = pTc.width = SW; pMc.height = pTc.height = SH;
+const pM = pMc.getContext('2d'), pT = pTc.getContext('2d');
+const clr = q => { q.setTransform(1, 0, 0, 1, 0, 0); q.globalCompositeOperation = 'source-over'; q.globalAlpha = 1; q.clearRect(0, 0, SW, SH); };
+const put = (dst, src, op) => { dst.setTransform(1, 0, 0, 1, 0, 0); dst.globalCompositeOperation = op; dst.drawImage(src, 0, 0); dst.globalCompositeOperation = 'source-over'; };
+// the border lines while pieces are being pushed into: in each piece, the swept part (and a line's width around it) has the
+// new lines, the rest the old, so the old line along the edge goes as the colour leaves it and the new holder's far lines come
+// as it reaches them; and a line along the colour's edge, the moving border. Versions pushed at once (Courland and the third
+// partition): the later one's swept part over the earlier's
+function pushBorders(c, m, Fx, a, w, t, act) {
+  const V = Fx.bv; let kb = 0; for (let k = 0; k < V.length; k++) if (t[k] >= 0.5) kb = k;
+  const evs = k => Fx.ev.filter(e => e.pu && e.d === V[k].d);
+  clr(bA); clr(zc);
+  for (const k of act.slice().reverse()) {
+    clr(pM);
+    for (const e of evs(k)) { const r = e.pu.r * puR(e.pu);
+      clr(pT); pT.setTransform(...m); pT.fillStyle = pT.strokeStyle = '#000'; pT.lineJoin = pT.lineCap = 'round';
+      path(pT, e.p); pT.fill('evenodd'); pT.lineWidth = 2 * w; pT.stroke();
+      pT.globalCompositeOperation = 'destination-in'; edgePath(pT, e.pu.edge); pT.lineWidth = 2 * r + 2 * w; pT.stroke();
+      put(pM, pTc, 'source-over'); }
+    clr(bB); bB.setTransform(...m); strokeLines(bB, V[k].b, a, w); put(bB, pMc, 'destination-in'); put(bB, zcv, 'destination-out'); put(bA, bBc, 'source-over');
+    put(zc, pMc, 'source-over'); }
+  clr(bB); bB.setTransform(...m); strokeLines(bB, V[kb].b, a, w); put(bB, zcv, 'destination-out'); put(bA, bBc, 'source-over');
+  for (const k of act) for (const e of evs(k)) { const r = e.pu.r * puR(e.pu);
+    clr(pM); pM.setTransform(...m); pM.fillStyle = pM.strokeStyle = '#000'; pM.lineJoin = 'round'; path(pM, e.p); pM.fill('evenodd'); pM.lineWidth = w; pM.stroke();
+    clr(pT); pT.setTransform(...m); pT.lineJoin = pT.lineCap = 'round'; pT.strokeStyle = `rgba(62,50,44,${a})`;
+    edgePath(pT, e.pu.edge); pT.lineWidth = 2 * r + w; pT.stroke();
+    if (2 * r - w > 0) { pT.globalCompositeOperation = 'destination-out'; pT.strokeStyle = '#000'; pT.lineWidth = 2 * r - w; pT.stroke(); }
+    put(pT, pMc, 'destination-in'); put(bA, pTc, 'source-over'); }
+  c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(bAc, 0, 0); c.restore(); }
 function drawBorders(c, m, Fx, a, w) {
   if (!Fx.bv) { c.setTransform(...m); strokeLines(c, Fx.borders, a, w); return; }
-  const V = Fx.bv, t = V.map((v, k) => k ? evT(v.fe) : 1), wt = t.map((x, k) => x - (k + 1 < t.length ? t[k + 1] : 0));
+  const act = [], t = Fx.bv.map((v, k) => { if (!k) return 1; if (v.pu) { if (FR >= v.pu.fe) return 1; if (FR >= v.pu.fs) act.push(k); return 0; } return evT(v.fe); });
+  if (act.length) return pushBorders(c, m, Fx, a, w, t, act);
+  const V = Fx.bv, wt = t.map((x, k) => x - (k + 1 < t.length ? t[k + 1] : 0));
   const on = wt.map((x, k) => [x, k]).filter(([x]) => x > 0.002);
   if (on.length === 1) { c.setTransform(...m); strokeLines(c, V[on[0][1]].b, a, w); return; }
   bA.setTransform(1, 0, 0, 1, 0, 0); bA.clearRect(0, 0, SW, SH); bA.globalCompositeOperation = 'lighter';
@@ -991,8 +1035,15 @@ async function init() {
       // the fills and the earlier change colour it till then. The Prussian partition lands, Prussian from 1793 and 1795, went on
       // to the Duchy of Warsaw in 1807, and the Alter Rebbe's map had all western Poland in Prussia's colour from 1745)
       for (const e of Fx.ev) e.later = !!e.base && e.from !== e.base && Fx.ev.some(o => o.d < e.d && o.to === e.from); }
-    if (Fx.bver) Fx.bv = Fx.bver.map(v => ({ b: v.b, fe: v.d ? fe(v.d) : -1e9 })); }
-  if (C.pale && C.pale.length) PV = C.pale.map(v => ({ p: v.p, fe: evFrame(v.d) }));
+    if (Fx.bver) Fx.bv = Fx.bver.map(v => ({ b: v.b, d: v.d, fe: v.d ? fe(v.d) : -1e9 })); }
+  if (C.pale && C.pale.length) PV = C.pale.map(v => ({ p: v.p, d: v.d, fe: evFrame(v.d) }));
+  // (the pushes' windows: from the day ('after') or ending on it ('before'); the border version and the T'chum's line of that
+  // day come with the push, the T'chum's as the push ends)
+  if (C.push && F.ev) for (const p of C.push) { const f0 = evFrame(p.d); if (!isFinite(f0) || f0 < 0) continue;
+    const fs = p.mode === 'before' ? f0 - p.n : f0, W_ = { fs, fe: fs + p.n };
+    F.ev[p.i].pu = { ...W_, edge: p.edge, r: p.r };
+    for (const v of F.bv || []) if (v.d === p.d) v.pu = W_;
+    for (const v of PV || []) if (v.d === p.d) v.fe = W_.fe - EVF; }
   if (C.year_until) { const yu = Date.parse(C.year_until + 'Z'); YF = C.frames.date.findIndex(d => d >= yu); if (YF < 0) YF = C.frames.date.length;
     for (let i = 0; i < Math.min(C.frames.date.length, YF + 40); i++) YH.push(hebYear(hebMs(i, C.frames.date[i]))); }
   if (C.full_dates) { const NF = C.frames.date.length, fi = d => { const t = Date.parse(d + 'Z'), i = C.frames.date.findIndex(x => x >= t); return i < 0 ? NF : i; };

@@ -647,6 +647,45 @@ def carry_from(J, px):
 # 'tiers': {name: tier, or [(from, tier), ...]} for his stops ('bold' if not given, 'regular' through 'small'); a stop's size
 # moves smoothly between capital, bold and mid on its dates (journey.html), as the capital changes hands
 TIERK = {'bold': 1.0, 'mid': 0.82, 'capital': 1.3}
+def push_data(J):
+    """the clip's 'push' (the owner, Dec 15: the partitions not an instant change but "a push into it. And then the annexation",
+    and "an immediate annexation so there's no occupation"): each change on these days is drawn as its new holder's colour
+    sweeping in from the border it had with the piece, the border line moving with it, and no occupation look. For each piece
+    of land changing hands that day: 'edge', the stretch of its outline along its new holder's land before the change (lines,
+    map px), which the colour grows out from, and 'r', how far it has to grow to cover the piece. A piece touching nothing of
+    its new holder grows from the nearest point of it. 'mode': 'after' sweeps over the PUSH_S seconds from the day,
+    'before' over those before it (ending on the day); 'n' frames"""
+    if not J.get('push'): return None
+    from shapely.geometry import Polygon, MultiLineString
+    import shapely; from shapely.ops import unary_union, linemerge, nearest_points
+    CV = json.load(open(f"out/{J['canvas']}.json")); EV = CV.get('events') or []
+    poly = lambda P_: unary_union([Polygon(r[0], r[1:]).buffer(0) for r in P_ if len(r[0]) >= 3])
+    G = {}
+    for fl in CV['fills']: G[fl['n']] = unary_union([G.get(fl['n'], Polygon()), poly(fl['p'])])
+    days = {d: m for d, m in J['push']}; n = int(round(J.get('push_s', 1.5) * FPS)); out = []
+    for i, e in enumerate(EV):
+        P = poly(e['p']); A = G.get(e['to'], Polygon())
+        if e['d'] in days and not P.is_empty:
+            ls = []
+            for q in getattr(P, 'geoms', [P]):      # (each part of the piece from its own stretch, or nearest point)
+                ed = q.boundary.intersection(A.buffer(1.5))
+                lq = [g for g in getattr(ed, 'geoms', [ed]) if g.geom_type in ('LineString', 'LinearRing') and g.length > 0.5]
+                if lq:
+                    m_ = linemerge(MultiLineString([list(g.coords) for g in lq]))
+                    lq = [g.simplify(0.3) for g in getattr(m_, 'geoms', [m_])]
+                else:
+                    a_, b_ = nearest_points(q, A); lq = [LineString([(a_.x, a_.y), (a_.x + 0.1, a_.y)])]
+                ls += lq
+            E = MultiLineString([list(g.coords) for g in ls])
+            r = shapely.hausdorff_distance(P.boundary, E, densify=0.05) * 1.02 + 2
+            out.append({'i': i, 'd': e['d'], 'mode': days[e['d']], 'n': n, 'r': round(r, 1),
+                        'edge': [[[round(x, 1), round(y, 1)] for x, y in g.coords] for g in ls]})
+            print(f"  push {e['d']} {e['from']} -> {e['to']}: edge {sum(g.length for g in ls):.0f} px in {len(ls)} lines, reach {r:.0f} px", file=sys.stderr)
+        for k_ in G: G[k_] = G[k_].difference(P)
+        G[e['to']] = unary_union([G.get(e['to'], Polygon()), P])
+    return out
+
+
 def tier_sched(J, stops):
     """name -> [[iso, k], ...]: each stop's size against a plain stop's (1.0) from each date on, the first from before the clip"""
     hq = sorted(J.get('hq', [])); tiers = {n: t for n, t in J.get('tiers', {}).items() if n in stops}
@@ -1177,6 +1216,8 @@ def build(J):
             #  under drawcheck.js's half second, which measures the drawn frames)
             'cut_min': J.get('cut_min'),
             # (each stop's size over time, from 'hq' and 'tiers' (tier_sched); 'tiers' for a town not his stop: its style, 'mid')
+            # (the partitions' sweep: push_data)
+            'push': push_data(J),
             'tierk': tier_sched(J, set(places)),
             'town_tier': {n_: t_ for n_, t_ in J.get('tiers', {}).items() if n_ not in places and isinstance(t_, str) and t_ != 'bold'},
             'route_fade': J.get('route_fade'), 'carry': {k_: v_ for k_, v_ in CARRY.items() if k_ not in ('cam', 'spots')} if CARRY else None,
