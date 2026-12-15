@@ -5389,3 +5389,14 @@ English cards: 0 problems. Hebrew cards: only acronyms left in Latin letters (UC
 **Gaza (owner, Oct 7): Israel's edge there follows the ground Israel actually holds now**, not the Gaza boundary. First
 from OpenStreetMap's "Yellow Line" (way 1313327399) and "Orange Line" (way 1541663246) areas; since later on Oct 7 from
 the owner's own IDF control map, like southern Lebanon and Syria: see "ISRAEL'S HELD GROUND" at the top.
+
+## Mitteler Rebbe clip (journeys/mit.py), where it stands (Dec 15)
+- Built and checked, not yet rendered or sent. Join with the Alter Rebbe clip is clean (carrycheck).
+- Open: Homel's name peeks at the bottom edge when the camera dips for trips (plan: Homel side 7 below from 1814, back to
+  side 0 before the 1827 journey, switching while off the picture); the 1823 Bichov-Homel line crosses Rogatchov's name.
+- Owner, Dec 15: "Are you properly using the roads of the time???" Not yet: mit's trips are straight lines. Next: route
+  them along the 1820s roads (Imperiia, Harvard: Post_roads and GARE_roads feature services under
+  services1.arcgis.com/qN3V93cYGMKQCOxL; post roads already in data/roads_1820s), as journey.py's 'networks' does for
+  azr's 1812 flight. Outside the Russian Empire (Prussia, Saxony, Bohemia) a period road source is still to be found,
+  or a stand-in said plainly. Routing on roads may also clear the Rogatchov crossing. Then rebuild, check, render, send.
+- The Alter Rebbe's trips before 1812 are straight lines too; redo only if the owner wants (needs a re-render).
