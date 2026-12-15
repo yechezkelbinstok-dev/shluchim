@@ -31,7 +31,80 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
 
 **No deploy checks after research pushes (owner, Dec 8: "I don't want you to be checking every time now. Page deploying ... I don't want that to become a new step of the research").** Push and report; don't poll GitHub Actions or Pages.
 
-## ▶ Dec 11, end of day (LATEST): the video captions
+## ▶ Dec 15 (LATEST): the journey film, the Alter Rebbe and Mitteler Rebbe clips (handed to the other account)
+
+**Where things are.** This session pushed to branch `ccr-af8db310-68mmhz` (it merged `claude/bold-albattani-aqfnj9`
+in first); everything below is there. The repo is `yechezkelbinstok-dev/shluchim` (the environment sometimes resets
+`origin` to .../shetachim: `git remote set-url origin https://github.com/yechezkelbinstok-dev/shluchim`).
+- Clips: `work/video/design/journey/journeys/alter_rebbe.py` (renamed from `azr` on Dec 15, the owner: "Maybe just
+  Alter Rebbe... Genius!"; the data's own route names azr1812/azr_arrests stay) and `journeys/mit.py` (the owner was
+  asked whether to rename it `mitteler_rebbe`; no answer yet). They are one continuous film: mit opens on
+  alter_rebbe's last picture ('carry': names, their sides, the route).
+- Videos last sent Dec 15: `work/video/design/journey/alter_rebbe.mp4` (5:47) and `mit.mp4` (3:11), LFS.
+- The built maps (w1745, w1813, their T'chum lines, the 1812 French zones) only existed in the session's scratch
+  folder: they are now in `work/video/design/journey/built/maps_1745_1813.tar` (LFS).
+
+**Working folder** (it is not kept between sessions):
+```
+bash work/video/design/journey/setup_workdir.sh WORK          # makes WORK/design etc.
+tar xf work/video/design/journey/built/maps_1745_1813.tar -C WORK/design/out
+cd WORK/design && export NODE_PATH=$(npm root -g)
+cp REPO/work/video/design/journey/{journey.html,journey.py,lastnames.js,pale_dated.py,carrycheck.js,probexy.js,dotcap.js,seqj.js} .   # (if setup didn't)
+timeout 2500 python3 -I journey.py alter_rebbe                # ~4 min
+CLIP=alter_rebbe node lastnames.js                             # the join's names and sides, for mit; run after every alter_rebbe build
+timeout 2500 python3 -I journey.py mit
+```
+Checks: `rm -f out/drawcheck_X.txt; CLIP=X node drawcheck.js` (fades/pops, cut names, route through names);
+`CLIP=mit node carrycheck.js | grep -v "f0 1.00 at .*after 1.00"` (the join; only "EXTRA Kremenchug" is known and
+fine); `CLIP=X node capcheck.js`; stills `CLIP=X node shootj.js 55.8 139.6 ...` -> out/j_X_T.jpg; a run of frames
+for a preview `CLIP=X OUT=dir node seqj.js t0 t1`. Render (one at a time, from the repo root):
+`JW=WORK/design CLIP=X modal run work/video/modal/render_modal.py --pieces 32` -> WORK/design/out/X.mp4, then
+`ffmpeg -c:v libx264 -preset slow -crf 22 -pix_fmt yuv420p -movflags +faststart`. Look at stills at full size before
+sending anything. The maps themselves come from `dated_clio.py REPO w1745|w1813` and
+`journey/pale_dated.py w1745 data/history-pale-provinces-1897.geojson` (run in WORK/design), if they ever need remaking.
+
+**OPEN: the owner's last messages (Dec 15, very angry about the dates). Do these first, thoroughly.**
+1. Dates flashing in the corner. Their words: "What are the random dates that clip right before the main date? For
+   example, right before Yud Nisan. Why does the day before it suddenly just appear for a second? ... It's not the
+   only case of that happening ... The dates are not done nicely in the corner." And: "Or like flashing to chof aleph
+   kislev for some reason then just to kislev". "The dates have been done so horribly in terms of how they've been
+   displayed". What I found before handing off (not yet fixed):
+   - each clip's `full_dates` windows (the full date shows only inside them, the year alone outside; journey.html
+     `FA`, `dateFa`) start and end about half a day around the main day, e.g. `('1798-05-18T12:00', '1798-05-20T12:00')`
+     around 4 Sivan, so the day before shows for a moment, and then the day after;
+   - `month_only` stretches (journey.html `vague`: month and year only) start after a full-date window ends, so an
+     in-between day (21 Kislev, after Chof Kislev 5559) shows for a moment before "Kislev";
+   - the Hebrew date turns at sunset where the clip asks ('heb_sunset', frames.heve), the English one at midnight:
+     keep the two lines on the same day.
+   - "Yud Nisan" is in neither clip's captions; maybe they meant another day, so find every case, don't guess.
+   The fix: a check that lists every date string drawn in the corner and how long it shows, for both clips; then every
+   full-date window starts on the main day and ends on it (no day before or after), the month-only stretches begin
+   exactly where a full date ends, and nothing shows for less than a readable moment. Then stills, then render.
+2. The cell vision caption ("In his cell, the Baal Shem Tov and the Maggid come to the Alter Rebbe ..."): "who said
+   that the Maggid and the Baal Shem Tov told him that one day before he was released? Why do you have it on that
+   date? Maybe you should just have it as the date moves throughout his 53 days." It is now held on 18 Kislev
+   (alter_rebbe.py 'holds', "the vision on 18 Kislev, his last day in prison"); no source for that day is known.
+   Show it while the clock runs through his time in Peterburg's prison instead (pacing 1798-10-18 -> 1798-11-25 is
+   only 1.8 s now; slow it so the caption can be read), and drop the 18 Kislev hold.
+3. Minsk's dot sits under the 1798 arrest caption (~162-167 s in alter_rebbe).
+
+**Done Dec 15 (the owner saw it):** the partitions as a push, no occupation look (the owner: "It's fine"):
+journey.py `push_data`, journey.html `pushPiece`/`pushBorders`, alter_rebbe.py 'push' (1772 and 1793 sweep from the
+day; Courland and Oct 1795 in the 1.5 s before). The T'chum: no sliver in 1793 (pale_dated.py keeps each partition's
+land out until its decree), its name fixed in the middle (30.1, 51.2) in both clips; POLAND-LITHUANIA's and
+COURLAND's names fade during their last push. Four name sizes: the Chabad headquarters of the time ×1.3 ('hq':
+Liozna 1772, Liadi 1801; mit Kremenchug, Lubavitch), bold 1.0 (places important to Chabad then), 'mid' 0.82
+('tiers': Lubavitch, Peterburg, Vitebsk, Horodok, Liozna/Liadi after their time), regular ('small'). The owner on
+sizes: "Big needs to be for towns that were actually important to chabad at the time"; Piena stays small ("it just
+happens to be where he died"), never propose it bold. Later clips: the Tzemach Tzedek, Maharash, Rashab, Frierdiker
+Rebbe pieces, then the whole film.
+
+**The owner's standing rules for the film:** short plain messages, nothing guessed stated as fact; they/them; stills
+before any visual change; names never pop, fade or sit cut off (sliding with the camera is fine), country names in the
+middle; one steady continuous camera; captions present tense, no dates in captions except yomei d'pagra, no "the
+chassidim" as an entity, not up too long; "Eretz Yisroel" in full; T'chum not Pale; Chassidishe spellings.
+
+## ▶ Dec 11, end of day: the video captions
 - The newest version of the captions for the video of the Rebbeim's lives is commit bce40d9b (after the owner's reviews of 65128e8c): 89 moments.
 - The words are in `work/history/captions.py` (`S` and `VOICE`); the built order is `timeline` in `data/history-lives.json`.
 - After any change run, in order: `work/history/build_records.py`, `work/history/build_lives.py`, `scripts/build-research.py`.
