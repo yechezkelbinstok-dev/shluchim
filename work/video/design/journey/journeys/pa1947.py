@@ -73,7 +73,7 @@ JOURNEY = {
  'clock_smooth': 0.6,
  'stay': (0.4, 0.45), 'speed': 300, 'cam_speed': 450, 'passes': 8, 'ramp': 0.6, 'run_floor': 1.6, 'tail': 3.0,
  'captions': [
-  dict(text="The Rebbe's mother, Rebbetzin Chana, leaves Russia with the chassidim and reaches Paris. The Rebbe flies there to bring her to America",
+  dict(text="The Rebbe's mother, Rebbetzin Chana, leaves Russia and reaches Paris. The Rebbe flies there to bring her to America",
        **{'from': '1947-03-17T08:00', 'to': '1947-03-18T14:00'}),
   dict(text='He sees his mother for the first time in some twenty years, and stays with her in Paris for about three months',
        **{'from': '1947-03-18T14:00', 'to': '1947-04-15T00:00'}),
