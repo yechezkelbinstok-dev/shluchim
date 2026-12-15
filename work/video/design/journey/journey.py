@@ -601,6 +601,23 @@ def after_sunset(t, lon, lat, tz=None):
     local = t.hour * 60 + t.minute + t.second / 60
     return local - zone * 60 >= set_utc
 
+def canvas_offset(a_, b_):
+    """where map b_'s pixel (0, 0) falls on map a_, for two maps of one projection and scale (w1915 on w1813)"""
+    S = {s['name']: s for s in json.load(open('frames.json'))}; a, b = S[a_], S[b_]
+    if a['proj'] != b['proj'] or a['k'] != b['k']: sys.exit(f'{b_} is not drawn as {a_} is')
+    T = Transformer.from_crs('EPSG:4326', a['proj'], always_xy=True); xa, ya = T.transform(*a['center']); xb, yb = T.transform(*b['center']); k = a['k'] / 1000
+    return [round(a['W'] / 2 + (xb - xa) * k - b['W'] / 2, 2), round(a['H'] / 2 - (yb - ya) * k - b['H'] / 2, 2)]
+
+def fills_from(J):
+    """'fills_add': {'canvas': map, 'names': [fill, ...]}: areas of another map of the same projection, drawn on this one (rashab: the
+    land the Germans and Austrians hold in 1915, from the w1915 map, on w1813, for the 'occupied' zones of zones1915)"""
+    fa = J.get('fills_add')
+    if not fa: return None
+    ox, oy = canvas_offset(J['canvas'], fa['canvas']); F = json.load(open(f"out/{fa['canvas']}.json"))
+    # (and its lines, 'lines': the October 1915 front and the line between the German and Austrian zones)
+    return {'fills': [{'n': f['n'], 'p': [[[[round(x + ox, 1), round(y + oy, 1)] for x, y in r] for r in poly] for poly in f['p']]} for f in F['fills'] if f['n'] in fa['names']],
+            'lines': {k_: [[[round(x + ox, 1), round(y + oy, 1)] for x, y in l] for l in F.get(k_) or []] for k_ in fa.get('lines', [])}}
+
 def carry_from(J, px):
     """'carry': {'clip': NAME, 'trip': TRIP, 'hold': s, 'fade': s}: the clip before this one in the film ends with the line of
     its last trip and its man's dot still drawn. This clip opens on that same picture, so its first frame takes them over
@@ -1235,6 +1252,13 @@ def build(J):
     if zones and os.path.exists(f"out/{zones['bin']}.json"):
         zj = json.load(open(f"out/{zones['bin']}.json")); zones['day0'] = zj['day0']   # the zone data's own first day
         if zj.get('off'): zones['off'] = zj['off']                                     # where its grid starts on its map
+        # (zones made on another map of the same projection, 'canvas': zones1915, on w1915, in rashab on w1813)
+        if zones.get('canvas') and zones['canvas'] != J['canvas']:
+            o_ = canvas_offset(J['canvas'], zones['canvas']); zones['off'] = [o_[0] + (zones.get('off') or [0, 0])[0], o_[1] + (zones.get('off') or [0, 0])[1]]
+    # ('show': [(date, s), (date, s)]: the war comes onto the map from the first date, over s seconds, and goes from the second, in a
+    #  clip that runs on before and after it (rashab: 1882-1920, the 1915 front only for 1915, each time where the camera is not
+    #  looking at it); the page gets the frames)
+    if zones and zones.get('show'): zones['show'] = [[fidx(d_), round(s_ * FPS)] for d_, s_ in zones['show']]
     # town names as Yidden say them: maps built before a spelling was added to jewish_names.py get it here, by name (not the
     # American maps, where a name like Petersburg is a different town); 'rename' in the itinerary adds or overrides
     rename = {}
@@ -1256,7 +1280,7 @@ def build(J):
             if ev and f0_ is None: f0_ = f_
             if not ev and f0_ is not None: heve.append([f0_, f_]); f0_ = None
         if f0_ is not None: heve.append([f0_, len(dates)])
-    return {'canvas': J['canvas'], 'zones': zones, 'rename': rename, 'marks': marks, 'layers': [{k_: v for k_, v in L.items() if k_ in ('canvas', 's', 'x0', 'y0', 'z0')} for L in LAYERS], 'title': J.get('title', ''), 'tint': J.get('tint', {}), 'stop_date': J.get('stop_date'), 'town_from': town_from, 'town_visit': town_visit, 'name_scale': nsc, 'labels_add': labels_add, 'labels_slide': J.get('labels_slide', []), 'labels_hide': labels_hide, 'zfar': J.get('zfar', 2.5), 'labels_tight': J.get('labels_tight', []), 'labels_small': J.get('labels_small', []), 'town_zoom_slack': J.get('town_zoom_slack'), 'label_xy': label_xy, 'countries_more': countries_more, 'country_alts': country_alts, 'country_area': country_area, 'labels_until': labels_until, 'year_until': J.get('year_until'), 'full_dates': J.get('full_dates'), 'name_zone': nz, 'name_full': J.get('name_full', []), 'sides': {n_: (v_ if isinstance(v_, int) else [[fidx(d_), s_] for d_, s_ in v_]) for n_, v_ in J.get('sides', {}).items()}, 'month_only': J.get('month_only'), 'borders_base': J.get('borders_base', []),
+    return {'canvas': J['canvas'], 'zones': zones, 'fills_add': fills_from(J), 'rename': rename, 'marks': marks, 'layers': [{k_: v for k_, v in L.items() if k_ in ('canvas', 's', 'x0', 'y0', 'z0')} for L in LAYERS], 'title': J.get('title', ''), 'tint': J.get('tint', {}), 'stop_date': J.get('stop_date'), 'town_from': town_from, 'town_visit': town_visit, 'name_scale': nsc, 'labels_add': labels_add, 'labels_slide': J.get('labels_slide', []), 'labels_hide': labels_hide, 'zfar': J.get('zfar', 2.5), 'labels_tight': J.get('labels_tight', []), 'labels_small': J.get('labels_small', []), 'town_zoom_slack': J.get('town_zoom_slack'), 'label_xy': label_xy, 'countries_more': countries_more, 'country_alts': country_alts, 'country_area': country_area, 'labels_until': labels_until, 'year_until': J.get('year_until'), 'full_dates': J.get('full_dates'), 'name_zone': nz, 'name_full': J.get('name_full', []), 'sides': {n_: (v_ if isinstance(v_, int) else [[fidx(d_), s_] for d_, s_ in v_]) for n_, v_ in J.get('sides', {}).items()}, 'month_only': J.get('month_only'), 'borders_base': J.get('borders_base', []),
             'path': [[round(p[0], 1), round(p[1], 1)] for p in path], 'pathd': [round(p[2], 1) for p in path],
             # ('route_fade': [hold, fade] seconds: each trip's line goes away once he is there, in a clip of separate trips years apart
             #  (the Alter Rebbe's; the owner, Dec 15: "Why can't he just go to a place and then the line goes away?"), not in a tour,
@@ -1273,7 +1297,8 @@ def build(J):
             'route_fade': J.get('route_fade'), 'fade_last': bool(J.get('fade_last')), 'carry': {k_: v_ for k_, v_ in CARRY.items() if k_ not in ('cam', 'spots')} if CARRY else None,
             # ('pale': the Pale of Settlement's outline, version by version (pale_dated.py), each coming in on its date like a
             # border change; 'labels_style': {name: 'pale'}, an added name drawn in the Pale's own warm italic)
-            'pale': json.load(open(J['pale'])) if J.get('pale') else None, 'labels_style': J.get('labels_style', {}),
+            # ('pale_end': the day the T'chum ends, 'YYYY-MM-DD', its outline going as a border does: rashab, the Pale abolished in 1917)
+            'pale': (json.load(open(J['pale'])) + ([{'d': J['pale_end'], 'p': []}] if J.get('pale_end') else [])) if J.get('pale') else None, 'labels_style': J.get('labels_style', {}),
             'legs': [{'d0': round(L['d0'], 1), 'd1': round(L['d1'], 1), 'mode': L['mode'], 'trip': Lj.get('trip', i), **({'col': Lj['col']} if Lj.get('col') else {})} for i, (L, Lj) in enumerate(zip(legs, J['legs']))],
             'places': list(places.values()), 'captions': caps,
             'frames': {'date': [int((x - datetime.datetime(1970, 1, 1)).total_seconds() * 1000) for x in dates], 'dist': [round(v, 2) for v in dist], 'cam': out_cam, 'heve': heve},

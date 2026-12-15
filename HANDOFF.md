@@ -37,7 +37,16 @@ Pieces so far (one continuous film; each clip opens on the last picture of the o
 - `work/video/design/journey/journeys/maharash.py` → `maharash.mp4` (0:31, 1866-1882, no journey: his dot stays in
   Lubavitch; the timeline's four captions. His trips then (France 1868, Peterburg, spas) are not the kind the film shows,
   and he did not go to the Rashab's wedding in Avrutch (his health). Easy to add one if the owner wants)
-- Still to make: the Rebbe Rashab, the Frierdiker Rebbe (older WW2/1915/1929
+- `work/video/design/journey/journeys/rashab.py` → `rashab.mp4` (1:34, 1882-1920): the timeline's captions 37-43; one
+  journey, the 1915 move Lubavitch → Orel → Rostov (the same legs and days as ru1915). Still on the w1813 map, with the
+  1915 occupation borrowed from the w1915 map ('fills_add', zones1915 with 'canvas': w1915; same projection and scale, so
+  only shifted). The war is on the map only in 1915 (zones 'show': in while the camera is still on Lubavitch, out once it is
+  on Rostov). The T'chum ends 2 April 1917 ('pale_end'; off the picture). The map ends ~170 px south of Rostov, so the
+  end is close on Rostov (zoom 2.5): from further out the camera, kept on the map, left Rostov under the caption.
+  RUSSIAN EMPIRE glides, off the picture, to the middle of the war view and back east. Known: the line from Lubavitch to
+  Rudnia (NE) runs through Lubavitch's name for ~2 s as he leaves (as in ru1915); Rostov's name grows to capital size as
+  he settles there (1 s, intended, as Lubavitch's in mitteler_rebbe)
+- Still to make: the Frierdiker Rebbe (from Rostov 1920; needs a post-1918 map) (older WW2/1915/1929
   clips exist in `journeys/` — ru1915, il1929*, rr1930, us1930, pl1939, fr1940, chi1942, pa1947 — made before the
   current rules; they will need redoing to the same standard when the film reaches them).
 
@@ -98,6 +107,14 @@ Pieces so far (one continuous film; each clip opens on the last picture of the o
   last frame (e.g. `CLIP=tzemach_tzedek node shootj.js 89.566`) and the next at 0, 0.9 and 2.0, and compare.
 - journey.py mode 'stay' (a leg of no length, the dot at one place all clip: maharash); carry draws no line after a clip
   with 'fade_last'; where his dot starts where the last one stood, in the same colour, it is one dot.
+- maharash → rashab is the same picture to the pixel (Lubavitch must have the same coordinates in both clips: 30.956,
+  54.833; 30.9564 moved the name half a pixel). A name on the carried picture that stands under the date or caption
+  anywhere later in its unbroken stretch on the picture is taken off at the join (it fades with the carry): Dvinsk did, for
+  a wide view of the way to Orel 60 s on. `carrycheck.js` and drawcheck show it; the fix is the camera, not the name.
+- journey.py, new keys (Dec 15, for rashab; clips without them build as before): 'fills_add' {'canvas', 'names', 'lines'}:
+  areas and lines of another map of the same projection and scale, shifted onto this one (canvas_offset). zones
+  'canvas': the zone grid is on that map. zones 'show' [(date, s), (date, s)]: the war (zones, added areas, front, hatching)
+  comes in and goes. 'pale_end': 'YYYY-MM-DD', the T'chum's outline goes then. labels_add's 6th item ends a name.
 - journey.py, new clip keys (Dec 15, for tzemach_tzedek; clips without them build exactly as before, checked):
   'hubs' [(lon, lat)]: roads also join at towns he only passes (Vitebsk, where the stand-in road from Liozna meets the
   atlas roads; without it the way to Peterburg went round by Orsha). 'named' [place]: a stop of the clip before's last
@@ -156,6 +173,8 @@ CLIP=mitteler_rebbe node lastnames.js               # the join for tzemach_tzede
 timeout 2500 python3 -I journey.py tzemach_tzedek
 CLIP=tzemach_tzedek node lastnames.js               # the join for maharash
 timeout 2500 python3 -I journey.py maharash
+CLIP=maharash node lastnames.js                     # the join for rashab
+timeout 2500 python3 -I journey.py rashab           # needs out/zones1915.bin (python3 -I zones1915.py) and out/w1915.json
 ```
 - Edit in the repo (`work/video/design/journey/`), copy to WORK/design, build there.
 - Checks: `rm -f out/drawcheck_X.txt; CLIP=X node drawcheck.js` (pops, fades, cut names, route through names);

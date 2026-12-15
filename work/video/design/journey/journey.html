@@ -45,10 +45,10 @@ let YF, YH = [];                                   // the first frame of the ful
 let F, C, BASE, WATER, F2, BASE2, WATER2, FEATHER, S = 1, TX = 0, TY = 0, TOWNS = [], MW = [1, 0, 0, 1, 0, 0];
 // draw something in world space on a layer, cut the water out of it, and put it on the map with the given blend
 const lyc = document.createElement('canvas'); lyc.width = SW; lyc.height = SH; const ly = lyc.getContext('2d');
-function layer(fn, mode, m = MW, water = WATER, target = g) {
+function layer(fn, mode, m = MW, water = WATER, target = g, alpha = 1) {
   ly.setTransform(1, 0, 0, 1, 0, 0); ly.globalCompositeOperation = 'source-over'; ly.clearRect(0, 0, SW, SH); ly.setTransform(...m); fn(ly);
   if (water) { ly.globalCompositeOperation = 'destination-out'; ly.drawImage(water, 0, 0); ly.globalCompositeOperation = 'source-over'; }
-  target.save(); target.setTransform(1, 0, 0, 1, 0, 0); target.globalCompositeOperation = mode; target.drawImage(lyc, 0, 0); target.restore();
+  target.save(); target.setTransform(1, 0, 0, 1, 0, 0); target.globalCompositeOperation = mode; target.globalAlpha = alpha; target.drawImage(lyc, 0, 0); target.restore();
 }
 // world (main canvas pixels) to screen: the camera's centre, zoom and turn (north kept up on a conic map)
 const W2S = (x, y) => [MW[0] * x + MW[2] * y + MW[4], MW[1] * x + MW[3] * y + MW[5]];
@@ -61,7 +61,7 @@ const dlc = document.createElement('canvas'); dlc.width = SW; dlc.height = SH; c
 // reaches 1) the map is exactly the October 1915 map.
 const OCC = { 'Held by Germany': 'mG', 'Held by Austria-Hungary': 'mA' };
 const zcv = document.createElement('canvas'); zcv.width = SW; zcv.height = SH; const zc = zcv.getContext('2d');
-function zmask(q, cvm) { q.save(); q.globalCompositeOperation = 'destination-in'; q.transform(1 / ZN.R, 0, 0, 1 / ZN.R, 0, 0);
+function zmask(q, cvm) { const o = C.zones.off || [0, 0]; q.save(); q.globalCompositeOperation = 'destination-in'; q.transform(1 / ZN.R, 0, 0, 1 / ZN.R, o[0], o[1]);   // (the grid may start off the map's corner: 'off')
   q.imageSmoothingEnabled = true; q.imageSmoothingQuality = 'high'; q.drawImage(cvm, -0.5, -0.5); q.restore(); }
 // WW2 (zones with 'land'): the same look on every map (the zone masks sit on the screen, so a sharper map coming in matches):
 // land the Germans (or Soviets) hold this moment in the occupier's colour, finely hatched (fixed to the ground), the moving
@@ -158,14 +158,15 @@ function drawPale(c, m, sc) {
   c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(bAc, 0, 0); c.restore(); }
 function segLines(q, S_, n) { q.beginPath(); for (let i = 0; i < n * 5; i += 5) { q.moveTo(S_[i], S_[i + 1]); q.lineTo(S_[i + 2], S_[i + 3]); } }
 function drawWorld(c, m, Fx, base, water, sc) {
-  const zo = ZN && ZN.occ && Fx === F && ZN.a < 1 ? ZN : null, zw = ZN && ZN.w2 && ZN.any ? ZN : null;
+  const zo = ZN && ZN.occ && Fx === F && ZN.a < 1 && WV > 0 ? ZN : null, zw = ZN && ZN.w2 && ZN.any ? ZN : null;
   c.setTransform(...m); c.imageSmoothingQuality = 'high'; c.drawImage(base, 0, 0);
-  layer(q => { q.save(); path(q, Fx.land); q.clip('evenodd'); for (const fl of Fx.fills) { let col = tintOf(fl.n); if (!col) continue;
-      if (zo && OCC[fl.n]) col = (C.tint || {})['Russian Empire'] || col; q.fillStyle = soft(col, 0.45); path(q, fl.p); q.fill('evenodd'); }
+  layer(q => { q.save(); path(q, Fx.land); q.clip('evenodd'); for (const fl of Fx.fills) { let col = tintOf(fl.n); if (!col || (fl.add && WV <= 0)) continue;
+      if (zo && OCC[fl.n]) col = (C.tint || {})['Russian Empire'] || col; q.globalAlpha = fl.add ? WV : 1; q.fillStyle = soft(col, 0.45); path(q, fl.p); q.fill('evenodd'); }
+    q.globalAlpha = 1;
     for (const e of Fx.ev || []) paintPiece(q, e);
     if (zo) for (const fl of Fx.fills) { if (!OCC[fl.n]) continue; const col = tintOf(fl.n); if (!col) continue;
       zc.setTransform(1, 0, 0, 1, 0, 0); zc.clearRect(0, 0, SW, SH); zc.setTransform(...m); zc.fillStyle = soft(col, 0.45); path(zc, fl.p); zc.fill('evenodd'); zmask(zc, zo[OCC[fl.n]]);
-      q.save(); q.setTransform(1, 0, 0, 1, 0, 0); q.drawImage(zcv, 0, 0); q.restore(); }
+      q.save(); q.setTransform(1, 0, 0, 1, 0, 0); q.globalAlpha = WV; q.drawImage(zcv, 0, 0); q.restore(); }
     if (zw && zw.whole) for (const fl of Fx.fills) { const w = zw.wa[fl.n]; if (!w) continue; q.save(); q.globalAlpha = w; q.fillStyle = soft(zw.col[1], 0.45); path(q, fl.p); q.fill('evenodd'); q.restore(); }
     if (zw) for (const G of zw.groups) { if (!G.col || !G.has) continue;
       zc.setTransform(1, 0, 0, 1, 0, 0); zc.clearRect(0, 0, SW, SH); zc.setTransform(...m); zc.fillStyle = soft(G.col, 0.45); landPath(zc, Fx); zc.fill('evenodd'); zmaskW(zc, G.m);
@@ -202,20 +203,20 @@ function drawWorld(c, m, Fx, base, water, sc) {
       q.strokeStyle = `rgba(62,50,44,${bw[0]})`; q.lineWidth = bw[1] / kz; q.stroke(); q.restore(); }, 'source-over', m, water, c); }
   // land held by the enemy (the 1915 front): the occupier's colour, finely hatched (fixed to the ground, so it never swims);
   // the front is the strongest line on the map
-  if (Fx.front && Fx.front.length) {
+  if (Fx.front && Fx.front.length && WV > 0) {
     for (const [nm, col] of [['Held by Germany', 'rgba(70,98,148,0.3)'], ['Held by Austria-Hungary', 'rgba(150,112,30,0.3)'], ['Held by Russia', 'rgba(70,118,60,0.3)']]) {
       const fl = Fx.fills.find(q => q.n === nm); if (!fl || !fl.p.length) continue;
       layer(q => { q.save(); path(q, fl.p); q.clip('evenodd'); q.strokeStyle = col; q.lineWidth = 1.2 / sc; q.beginPath(); const Wd = base.width, Hd = base.height, st = 7;
-        for (let d = -Hd; d < Wd; d += st) { q.moveTo(d, Hd); q.lineTo(d + Hd, 0); } q.stroke(); q.restore(); if (zo && OCC[nm]) zmask(q, zo[OCC[nm]]); }, 'source-over', m, water, c); }
-    if (!zo) { c.setTransform(...m); c.strokeStyle = 'rgba(60,50,44,0.4)'; c.lineWidth = 1 / sc; for (const l of Fx.zone_lines || []) { line(c, l); c.stroke(); } }
-    else layer(q => { q.strokeStyle = 'rgba(60,50,44,0.4)'; q.lineWidth = 1 / sc; for (const l of Fx.zone_lines || []) { line(q, l); q.stroke(); } zmask(q, zo.mO); }, 'source-over', m, water, c);
+        for (let d = -Hd; d < Wd; d += st) { q.moveTo(d, Hd); q.lineTo(d + Hd, 0); } q.stroke(); q.restore(); if (zo && OCC[nm]) zmask(q, zo[OCC[nm]]); }, 'source-over', m, water, c, WV); }
+    if (!zo) { c.setTransform(...m); c.save(); c.globalAlpha = WV; c.strokeStyle = 'rgba(60,50,44,0.4)'; c.lineWidth = 1 / sc; for (const l of Fx.zone_lines || []) { line(c, l); c.stroke(); } c.restore(); }
+    else layer(q => { q.strokeStyle = 'rgba(60,50,44,0.4)'; q.lineWidth = 1 / sc; for (const l of Fx.zone_lines || []) { line(q, l); q.stroke(); } zmask(q, zo.mO); }, 'source-over', m, water, c, WV);
     // the moving front, where Russian-held land meets occupied land this moment (under the October front as it fades in, then gone)
-    if (zo && zo.nseg) layer(q => { const k = 1 / ZN.R, S_ = zo.seg; q.lineJoin = 'round'; q.lineCap = 'round'; q.beginPath();
-        for (let i = 0; i < zo.nseg * 4; i += 4) { q.moveTo(S_[i] * k, S_[i + 1] * k); q.lineTo(S_[i + 2] * k, S_[i + 3] * k); }
-        q.strokeStyle = 'rgba(255,255,255,0.55)'; q.lineWidth = 6 / sc; q.stroke(); q.strokeStyle = 'rgba(34,28,26,0.92)'; q.lineWidth = 3 / sc; q.stroke(); }, 'source-over', m, water, c);
+    if (zo && zo.nseg) layer(q => { const k = 1 / ZN.R, S_ = zo.seg, [ox, oy] = C.zones.off || [0, 0]; q.lineJoin = 'round'; q.lineCap = 'round'; q.beginPath();
+        for (let i = 0; i < zo.nseg * 4; i += 4) { q.moveTo(S_[i] * k + ox, S_[i + 1] * k + oy); q.lineTo(S_[i + 2] * k + ox, S_[i + 3] * k + oy); }
+        q.strokeStyle = 'rgba(255,255,255,0.55)'; q.lineWidth = 6 / sc; q.stroke(); q.strokeStyle = 'rgba(34,28,26,0.92)'; q.lineWidth = 3 / sc; q.stroke(); }, 'source-over', m, water, c, WV);
     // the October front: during the advance only outside the Russian Empire (Galicia), all of it fading in over the moving one once the advance is over
     layer(q => { q.lineJoin = 'round'; q.lineCap = 'round'; q.strokeStyle = 'rgba(255,255,255,0.55)'; q.lineWidth = 6 / sc; for (const l of Fx.front) { line(q, l); q.stroke(); }
-      q.strokeStyle = 'rgba(34,28,26,0.92)'; q.lineWidth = 3 / sc; for (const l of Fx.front) { line(q, l); q.stroke(); } if (zo) zmask(q, zo.mF); }, 'source-over', m, water, c); }
+      q.strokeStyle = 'rgba(34,28,26,0.92)'; q.lineWidth = 3 / sc; for (const l of Fx.front) { line(q, l); q.stroke(); } if (zo) zmask(q, zo.mF); }, 'source-over', m, water, c, WV); }
 }
 function path(c, polys) { c.beginPath(); for (const p of polys) for (const r of p) { r.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); c.closePath(); } }
 function line(c, l) { c.beginPath(); l.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); }
@@ -232,7 +233,7 @@ function pointAt(d) { const P = C.path, D = C.pathd; if (D.length < 2) return [P
 // fades in and out with the zoom (over about 15% of it), never per frame, so as the camera moves nothing flickers.
 const ZG = 400, LZ0 = Math.log(0.2), LZ1 = Math.log(40), PAD = 7;
 const zgf = z => clamp((Math.log(z) - LZ0) / (LZ1 - LZ0) * (ZG - 1), 0, ZG - 1);
-let LAB = [], LAY = [], CAMS = [], ZN = null, ZMD = [1, 0, 0, 1, 0, 0];
+let LAB = [], LAY = [], CAMS = [], ZN = null, ZMD = [1, 0, 0, 1, 0, 0], WV = 1;   // (WV: how much of the war is on the map this frame)
 const ST = {                                     // how each kind of name looks (sizes for a phone screen)
   place:   { font: `600 34px ${SANS}`, size: 34, ls: 0, fill: INK, a: 0.95, blur: 10, dot: 7 },
   mark:    { font: `500 24px ${SANS}`, size: 24, ls: 0, fill: 'rgba(40,35,31,0.86)', a: 0.9, blur: 8, dot: 4.5 },
@@ -933,6 +934,8 @@ function draw(t) {
   const f = clamp(Math.round(t * FPS), 0, C.frames.date.length - 1), date = C.frames.date[f], dist = C.frames.dist[f], [cx, cy, s, rot = 0] = C.frames.cam[f];
   FR = f; const co = Math.cos(rot) * s, si = Math.sin(rot) * s; MW = [co, si, -si, co, SW / 2 - (co * cx - si * cy), SH / 2 - (si * cx + co * cy)]; S = s;
   g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#8fadbf'; g.fillRect(0, 0, SW, SH);
+  // (how much of the war is on the map: all of it, but where the zones have 'show', only between its two frames, coming and going)
+  const sh = C.zones && C.zones.show; WV = !sh ? 1 : Math.min(ease((f - sh[0][0]) / sh[0][1]), sh[1] ? 1 - ease((f - sh[1][0]) / sh[1][1]) : 1);
   if (ZN && ZN.occ) zoneOcc(f, date);
   if (ZN && ZN.w2) { const L = ZN.L, k = L.s / ZN.R, o = C.zones.off || [0, 0], X0 = L.x0 + L.s * o[0], Y0 = L.y0 + L.s * o[1];   // (the grid may start off its map: 'off')
     ZMD = [MW[0] * k, MW[1] * k, MW[2] * k, MW[3] * k, MW[0] * X0 + MW[2] * Y0 + MW[4], MW[1] * X0 + MW[3] * Y0 + MW[5]]; zoneW2(date); }
@@ -1024,6 +1027,7 @@ async function init() {
   for (const f of [`400 20px ${SANS}`, `500 20px ${SANS}`, `600 20px ${SANS}`, `italic 500 20px ${SANS}`, `600 20px ${HEB}`]) await document.fonts.load(f, f.includes('Hebrew') ? 'א' : 'a');
   const clip = new URLSearchParams(location.search).get('clip') || 'us1930';
   C = await (await fetch(`out/${clip}_clip.json`)).json(); F = await (await fetch(`out/${C.canvas}.json`)).json();
+  if (C.fills_add) { F.fills.push(...C.fills_add.fills.map(f => ({ ...f, add: 1 }))); Object.assign(F, C.fills_add.lines); }   // (areas and lines from another map of the same projection: journey.py 'fills_add')
   if (C.frames.heve && C.frames.heve.length) { HEVE = new Uint8Array(C.frames.date.length); for (const [a, b] of C.frames.heve) HEVE.fill(1, a, b); }
   BASE = await loadImg(`out/${C.canvas}_base.png`); try { WATER = await loadImg(`out/${C.canvas}_wateralpha.png`); } catch (e) { WATER = null; }
   for (const L of C.layers || (C.detail ? [C.detail] : [])) { const o = { ...L };

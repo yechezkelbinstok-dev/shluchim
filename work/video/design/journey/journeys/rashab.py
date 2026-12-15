@@ -1,0 +1,122 @@
+# The Rebbe Rashab, 1882-1920: the film's fifth piece, one continuous shot on the w1813 map, as the pieces before.
+# It opens on maharash's last picture, Yud-Gimmel Tishrei 5643 in Lubavitch ('carry'; no line comes over).
+# Only the journeys that matter (the owner, Dec 15: "The only travels that should be shown are necessary ones"): the move of
+# 1915, from Lubavitch, as the German army comes near, by Orel to Rostov. His other trips (to the doctors abroad, to
+# Peterburg and Moscow on public matters) are not of that kind.
+# Captions: the approved timeline (data/history-lives.json, entries 37-43), word for word, with the steps of 39 and 42.
+# The 1915 journey and its days, as in ru1915.py (veyadata route move1915: the Frierdiker Rebbe's own account, written in
+# Rostov in Adar I 5676): Sunday 16 Cheshvan at 11 by wagon to Rudnia station, a slow train of about 29 hours to Orel (the next
+# day at 7 in the evening); eight days in Orel; 20 Cheshvan the invitation from Rostov; Tuesday 25 Cheshvan the express to
+# Rostov, there Wednesday 26 Cheshvan at 10. Hours not given are worked out (marked below).
+# The summer of 1915: the German and Austrian advance, day by day, 10 July to 8 October (out/zones1915.bin from zones1915.py,
+# made on the w1915 map, which has this map's projection and scale: drawn here shifted, with that map's 'Held by' areas and
+# October front, 'fills_add'). Railways: Natural Earth (these lines date from the 1860s), as in ru1915.
+# The map's borders are those of 1815; in the east they stand until 1914. Its PRUSSIA and AUSTRIA are named as in 1915:
+# GERMAN EMPIRE, AUSTRIA-HUNGARY, where the w1915 map names them.
+# Days:
+#   1 Tishrei 5654 (11 Sep 1893): he fully accepts the nesius.
+#   13 Elul 5657 (10 Sep 1897): the Frierdiker Rebbe's wedding in Lubavitch; 15 and 17 Elul: Tomchei Tmimim.
+#   11 Nissan 5662 (18 Apr 1902): the Rebbe born in Nikolaev. 1909: Yekaterinoslav (only the year).
+#   16-26 Cheshvan 5676 (24 Oct - 3 Nov 1915): Lubavitch to Rostov.
+#   2 Nissan 5680 (21 Mar 1920): histalkus in Rostov.
+# Inputs to build first (in the work folder): maharash built, with CLIP=maharash node lastnames.js; out/zones1915.bin
+# (python3 -I zones1915.py) and out/w1915.json (the 1915 map).
+
+JOURNEY = {
+ 'canvas': 'w1813', 'north_up': True, 'sharp': 1.25, 'simplify': 0.4, 'smooth': 2,
+ 'tint': {'Russian Empire': '#b9d2ac', 'Polish-Lithuanian Commonwealth': '#f1d0c2', 'Duchy of Warsaw': '#f1d0c2', 'Austria': '#efe0b4',
+          'Kingdom of Prussia': '#c9d7ec', 'Duchy of Courland': '#e4e4d2', 'Kingdom of Sweden': '#e6dcef', 'Principality of Moldavia': '#e2d4ea',
+          'Ottoman Empire': '#dccbe8', 'Crimean Khanate': '#e6d8c4',
+          'Kingdom of Saxony': '#e6dcef', 'Kingdom of Bavaria': '#f1d0c2', 'Free City of Krakow': '#e4e4d2',
+          'Held by Germany': '#c9d7ec', 'Held by Austria-Hungary': '#efe0b4', 'Held by Russia': '#b9d2ac'},
+ # (the land the Germans and Austrians hold by October 1915, and its front, from the w1915 map)
+ 'fills_add': {'canvas': 'w1915', 'names': ['Held by Germany', 'Held by Austria-Hungary', 'Held by Russia'], 'lines': ['front', 'zone_lines']},
+ # (the war on the map only in 1915: it comes in as the camera is still on Lubavitch, far from the front, and goes once the
+ #  camera is on Rostov, far from it again; the borders under it are those of before the war)
+ 'zones': {'bin': 'zones1915', 'style': 'occupied', 'canvas': 'w1915', 'show': [('1915-03-01T00:00', 0.6), ('1915-11-04T00:00', 0.6)]},
+ 'networks': {'rail': [('../ne_roads/rail_ru.geojson', 1.0)]}, 'box': (24, 44, 46, 58.5),
+ 'places': {'Lubavitch': (30.956, 54.833), 'Rudnia': (31.10, 54.94), 'Smolensk': (32.045, 54.782), 'Roslavl': (32.86, 53.95),
+            'Bryansk': (34.36, 53.25), 'Orel': (36.07, 52.97), 'Kursk': (36.19, 51.73), 'Kharkov': (36.23, 49.99), 'Rostov': (39.72, 47.23)},
+ 'unlabelled': ['Rudnia', 'Smolensk', 'Roslavl', 'Bryansk', 'Kursk', 'Kharkov'],
+ 'through': ['Rudnia'],
+ 'start': '1882-09-26T12:00',
+ # (the film's join: maharash's last picture, his dot in Lubavitch)
+ 'carry': {'clip': 'maharash', 'hold': 0.6, 'fade': 1.2},
+ 'full_dates': [('1882-09-25T23:00', '1882-09-27T00:00'), ('1893-09-10T23:00', '1893-09-11T19:00'), ('1897-09-09T23:00', '1897-09-14T19:00'),
+                ('1902-04-17T23:00', '1902-04-18T19:00'), ('1915-10-23T23:00', '1915-11-04T00:00'), ('1920-03-20T23:00', '1920-03-22T00:00')],
+ # (the months as the front comes, the days going by too fast to read)
+ 'month_only': [('1915-03-01T00:00', '1915-10-23T23:00')],
+ 'legs': [
+  dict(a='Lubavitch', b='Rudnia', mode='wagon', dep='1915-10-24T11:00', arr='1915-10-24T13:30'),          # arrival hour worked out
+  dict(a='Rudnia', b='Orel', mode='rail', via=['Smolensk', 'Roslavl', 'Bryansk'], dep='1915-10-24T14:00', arr='1915-10-25T19:00'),
+  dict(a='Orel', b='Rostov', mode='rail', via=['Kursk', 'Kharkov'], dep='1915-11-02T14:00', arr='1915-11-03T10:00'),  # departure hour worked out
+ ],
+ # (on to the histalkus, Beis Nissan 5680)
+ 'end': '1920-03-21T12:00',
+ 'route_fade': (0.6, 0.8), 'fade_last': True,
+ 'heb_sunset': True,
+ 'stay': (0.4, 0.45), 'speed': 300, 'cam_speed': 450, 'passes': 8, 'ramp': 0.6, 'run_floor': 1.6, 'tail': 3.0,
+ 'spans': [('1882-09-26T12:00', '1893-09-11T06:00', 3.4), ('1893-09-11T06:00', '1893-09-11T18:00', 1.0),
+           ('1893-09-11T18:00', '1897-09-10T06:00', 2.2), ('1897-09-10T06:00', '1897-09-10T18:00', 1.0),
+           ('1897-09-10T18:00', '1897-09-12T06:00', 0.6), ('1897-09-12T06:00', '1897-09-12T18:00', 1.0),
+           ('1897-09-12T18:00', '1897-09-14T06:00', 0.6), ('1897-09-14T06:00', '1897-09-14T18:00', 1.0),
+           ('1897-09-14T18:00', '1902-04-18T06:00', 2.4), ('1902-04-18T06:00', '1902-04-18T18:00', 1.0),
+           ('1902-04-18T18:00', '1909-03-01T00:00', 2.2), ('1909-03-01T00:00', '1909-09-01T00:00', 4.2),
+           # (out to the war in the first half of 1915, then the advance at a steady pace, in 10-day pieces as in ru1915)
+           ('1909-09-01T00:00', '1915-03-01T00:00', 2.2), ('1915-03-01T00:00', '1915-07-10T00:00', 3.8)] +
+          [(f'1915-{a}T00:00', f'1915-{b}T00:00', 8.0 / 9) for a, b in zip(['07-10', '07-20', '07-30', '08-09', '08-19', '08-29', '09-08', '09-18', '09-28'],
+                                                                            ['07-20', '07-30', '08-09', '08-19', '08-29', '09-08', '09-18', '09-28', '10-08'])] +
+          [('1915-10-08T00:00', '1915-10-20T00:00', 3.0), ('1915-10-20T00:00', '1915-10-24T11:00', 5.4),
+           # (in Orel: the camera comes in with him, and the caption once it is still)
+           ('1915-10-25T19:00', '1915-10-26T00:00', 0.6), ('1915-10-26T00:00', '1915-10-27T06:00', 1.0), ('1915-10-27T06:00', '1915-11-02T08:00', 1.4),
+           ('1915-11-02T08:00', '1915-11-02T14:00', 0.4),
+           ('1915-11-03T10:00', '1915-11-04T00:00', 1.0), ('1915-11-04T00:00', '1920-03-21T06:00', 3.6)],
+ 'holds': [('1882-09-26T12:00', 1.6), ('1893-09-11T12:00', 3.0), ('1897-09-10T12:00', 2.6), ('1897-09-12T12:00', 3.6),
+           ('1897-09-14T12:00', 2.0), ('1902-04-18T12:00', 3.0), ('1915-10-24T11:00', 1.0), ('1915-10-28T12:00', 2.5),
+           ('1915-11-03T12:00', 2.0), ('1920-03-21T12:00', 4.4)],
+ 'captions': [
+  dict(text="Eleven years after the Rebbe Maharash's histalkus, the Rebbe Rashab fully accepts the nesius", **{'from': '1893-09-11T06:00', 'to': '1893-09-11T18:00'}),
+  dict(text='The Frierdiker Rebbe marries Rebbetzin Nechama Dina in Lubavitch', **{'from': '1897-09-10T06:00', 'to': '1897-09-10T18:00'}),
+  dict(text='During the sheva brachos of the Frierdiker Rebbe, the Rebbe Rashab announces that he is founding a yeshiva in Lubavitch: Tomchei Tmimim', **{'from': '1897-09-12T06:00', 'to': '1897-09-12T18:00'}),
+  dict(text='He chooses its first 18 talmidim', **{'from': '1897-09-14T06:00', 'to': '1897-09-14T18:00'}),
+  dict(text='The Rebbe is born in Nikolaev to Reb Levi Yitzchak and Rebbetzin Chana', **{'from': '1902-04-18T06:00', 'to': '1902-04-18T18:00'}),
+  dict(text='Reb Levi Yitzchak becomes Rav of Yekaterinoslav, and the family moves there', **{'from': '1909-03-01T00:00', 'to': '1909-09-01T00:00'}),
+  dict(text='With the German army approaching, the Rebbe Rashab leaves Lubavitch with his family, the Frierdiker Rebbe among them, for Orel', **{'from': '1915-10-20T12:00', 'to': '1915-10-24T10:00'}),
+  dict(text='In Orel, the community of Rostov invites him to come live there, at its expense, and he accepts', **{'from': '1915-10-27T06:00', 'to': '1915-11-02T08:00'}),
+  dict(text='He arrives in Rostov, and settles there', **{'from': '1915-11-03T10:30', 'to': '1915-11-04T00:00'}),
+  dict(text='Beis Nissan: histalkus of the Rebbe Rashab in Rostov, where he is buried', **{'from': '1920-03-21T06:00', 'to': '1920-03-22T00:00'}),
+ ],
+ # (the camera: on Lubavitch, as maharash leaves it, until 1915; out to the war for the summer's advance; back on Lubavitch as
+ # the army nears, for the caption; with him to Orel, close; south with the train; then close on Rostov to the end, as the map
+ # ends just south of it and the camera, kept on the map, would leave Rostov under the caption from further out. No camera
+ # move under a caption, and none of the names round Lubavitch stands under the date: Dvinsk did in a wider view of the
+ # way to Orel, and went at the join)
+ 'views': {'lub': (29.4, 54.5, 31.8, 55.7, 2.0), 'war': (22.35, 51.32, 32.95, 56.58),
+           'orel': (35.2, 52.2, 36.9, 53.7, 2.1), 'south': (34.0, 49.0, 39.5, 53.4), 'rostov': (38.3, 46.9, 41.0, 48.1, 2.5)},
+ 'camera': [('1882-09-26T12:00', 'lub'), ('1915-03-01T00:00', 'lub', 0.0), ('1915-07-10T00:00', 'war', 1.0),
+            ('1915-10-08T00:00', 'war', 0.0), ('1915-10-20T00:00', 'lub', 1.0), ('1915-10-24T11:00', 'orel', 0.0),
+            ('1915-11-02T14:00', 'south', 0.0), ('1915-11-03T10:00', 'rostov', 1.0)],
+ 'cut_min': 20,
+ 'cam_sigma2': 0.3, 'ydrop': 0, 'zmax': 3.0, 'fit': (0.8, 0.78),
+ 'country_middle': False,
+ 'towns_hide': ['Stockholm'],
+ # (the names of 1915: GERMAN EMPIRE and AUSTRIA-HUNGARY at the w1915 map's spots; RUSSIAN EMPIRE where the pieces before have it)
+ 'labels_hide': ['RUSSIAN EMPIRE', 'PRUSSIA', 'AUSTRIA'],
+ # (RUSSIAN EMPIRE where the pieces before have it, off the picture on Lubavitch; in the middle of the Russian land the war view
+ #  shows, moved there before the camera pulls out to it; and over to the east, north of Orel and clear of his route, moved
+ #  there once the camera is back on Lubavitch, so it never moves on the picture: the owner, on names missing while the
+ #  country is clearly on the picture)
+ 'labels_add': [('RUSSIAN EMPIRE', 36.887, 56.223, '1882-09-26T00:00', [('1915-04-01T00:00', 28.3, 52.3), ('1915-10-22T00:00', 36.0, 53.9)]),
+                ('GERMAN EMPIRE', 21.395, 54.351, '1882-09-26T00:00'), ('AUSTRIA-HUNGARY', 22.601, 48.601, '1882-09-26T00:00'),
+                ('T’CHUM HAMOSHAV', 30.1, 51.2, '1882-09-26T00:00', [], '1917-04-02T00:00')],
+ # (the T'chum ends with the Provisional Government's decree of 20 March 1917 (2 April in today's calendar): its outline and name
+ #  go then, off the picture, which is on Rostov)
+ 'pale': 'out/w1813_pale.json', 'labels_style': {'T’CHUM HAMOSHAV': 'pale'}, 'pale_end': '1917-04-02',
+ 'pale_fixed': True,
+ 'key': ['Lubavitch', 'Rostov'],
+ # (the Chabad capital, drawn biggest: Lubavitch, then Rostov from when he settles there)
+ 'hq': [('1882-09-26T00:00', 'Lubavitch'), ('1915-11-03T10:00', 'Rostov')],
+ 'importance': ['Lubavitch', 'Rostov', 'Orel'],
+ 'tiers': {'Lubavitch': 'mid', 'Liozna': 'mid', 'Vitebsk': 'mid', 'Liadi': 'mid', 'Moskva': 'mid', 'Peterburg': 'mid'},
+ 'small': ['Orel'],
+}
