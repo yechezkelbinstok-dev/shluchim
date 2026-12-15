@@ -158,7 +158,7 @@ JOURNEY = {
  # Homel, then Homel to Haditch and Niezhin, so neither Liozna at the top nor Haditch at the bottom stands at the edge or under
  # the last caption; the Vitebsk view from the informer's caption on, three lines high: Shklov's name just above it, Bichov just
  # off the bottom of the picture)
- 'views': {'end': (33.0, 49.8, 37.4, 52.2), 'kremen': (31.6, 48.52, 35.6, 50.92),
+ 'views': {'end': (33.0, 49.3, 37.4, 51.7), 'kremen': (31.6, 48.52, 35.6, 50.92),
            'home': (27.1, 52.933, 32.3, 56.523, 1.35), 'homec': (27.1, 52.890, 32.3, 56.480, 1.35), 'lub': (29.4, 54.5, 31.8, 55.7, 2.0), 'lit': (21.0, 52.6, 31.4, 56.0), 'west': (12.4, 49.6, 21.0, 55.2, 1.0),
            'vitebsk': (29.4, 54.34, 31.8, 55.54, 2.2), 'l1': (29.6, 51.8, 33.0, 55.0), 'l2': (30.6, 50.2, 34.4, 53.0)},
  'camera': [('1812-12-27T12:00', 'end'), ('1813-01-20T00:00', 'kremen'), ('1813-06-14T00:00', 'lub'), ('1815-02-01T00:00', 'home'),

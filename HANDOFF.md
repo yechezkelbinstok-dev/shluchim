@@ -35,40 +35,35 @@ Pieces so far (one continuous film; each clip opens on the last picture of the o
   clips exist in `journeys/` — ru1915, il1929*, rr1930, us1930, pl1939, fr1940, chi1942, pa1947 — made before the
   current rules; they will need redoing to the same standard when the film reaches them).
 
-### OPEN — the owner's last asks (Dec 15). Do these first, in this order, thoroughly.
+### OPEN (Dec 15)
 
-1. **Dates flashing in the corner (both clips).** Owner: "What are the random dates that clip right before the main
-   date? ... Why does the day before it suddenly just appear for a second? ... It's not the only case"; "flashing to
-   chof aleph kislev for some reason then just to kislev"; "The dates are not done nicely in the corner."
-   Found so far (not fixed):
-   - each clip's `full_dates` windows (journey.html `FA`/`dateFa`: the full date inside them, the year alone outside)
-     start and end about half a day around the main day, e.g. `('1798-05-18T12:00', '1798-05-20T12:00')`, so the day
-     before shows for a moment, and then the day after;
-   - `month_only` stretches (journey.html `vague`: month and year only) begin after a full-date window ends, so an
-     in-between day (21 Kislev 5559, after Chof Kislev) flashes before "Kislev";
-   - the Hebrew date turns at sunset where the clip asks ('heb_sunset', `frames.heve`), the English at midnight: keep
-     the two lines on the same day.
-   - "Yud Nisan" is not in either clip's captions: find the case meant by checking every date, don't guess.
-   Fix: write a check listing every date string drawn in the corner and how long each shows, for both clips; make each
-   full-date window open on the main day and close on it, month-only stretches begin exactly where a full date ends,
-   nothing shows for a flash. The date changes at once (no fades: the owner's rule).
-2. **The prison vision caption** ("In his cell, the Baal Shem Tov and the Maggid come to the Alter Rebbe ..."). Owner:
-   "who said that the Maggid and the Baal Shem Tov told him that one day before he was released? Why do you have it on
-   that date? Maybe you should just have it as the date moves throughout his 53 days." It is held on 18 Kislev now
-   (alter_rebbe.py 'holds'); no source for that day is known. Show it while the clock runs through his time in prison
-   (Peterburg, from 1798-10-18; the pacing there is only 1.8 s now, slow it so it can be read) and drop the 18 Kislev hold.
-3. **The Mitteler Rebbe's travels.** Owner: "completely fucking unnecessary that you showed all of the Mittler Rebbe's
-   travels ... The only travels that should be shown are necessary ones, like the fleeing of Napoleon or when he dies
-   in a Niezhin on the way back from Haditch." Keep only the necessary journeys: his last one, to Haditch and back,
-   ending in Niezhin where he passes away (9 Kislev 5588). The trips from town to town, Karlsbad 1825 and the rest go,
-   with their captions. Not settled: whether the 1813 move from Kremenchug to Lubavitch counts. Send the owner a short
-   list of what stays before rebuilding.
-4. **Kremenchug.** Owner: "the way Kremenchug just fucking goofily appears as a big city makes no fucking sense." In
-   mit it is the headquarters size (×1.3, mit.py 'hq' 1812-12-27) and appears on mit's first picture although
-   alter_rebbe's last picture doesn't have it (carrycheck "EXTRA Kremenchug"). Take it out of 'hq'; nothing may appear
-   out of nowhere at the join.
-5. Minsk's dot sits under the 1798 arrest caption (alter_rebbe, ~162-167 s).
-6. The owner was asked whether to rename `mit` to `mitteler_rebbe` (as azr became alter_rebbe); no answer yet.
+1. **The Mitteler Rebbe's travels (waiting on the owner).** Owner: "completely fucking unnecessary that you showed all
+   of the Mittler Rebbe's travels ... The only travels that should be shown are necessary ones, like the fleeing of
+   Napoleon or when he dies in a Niezhin on the way back from Haditch." Asked the owner (Dec 15) which stay: proposed
+   keeping the 1813 move from Kremenchug to Lubavitch and the last journey (Haditch, then Niezhin, 9 Kislev 5588),
+   dropping the ~30 maamarim trips; the 1825 arrest (Vitebsk, Yud Kislev) and the 1825 Königsberg/Karlsbad trip open.
+   Rebuild mit only once answered; then rerun capnames.js on it (names now slide under several of its captions while
+   the camera moves) and render.
+2. The owner was asked whether to rename `mit` to `mitteler_rebbe` (as azr became alter_rebbe); no answer yet.
+3. **Names sliding under captions while the camera moves** (found Dec 15 with the new capnames.js; older, never raised
+   by the owner): in alter_rebbe 0.2-0.9 s each at 30, 52, 68, 93-97 (AUSTRIA 2.2 s under the 1777 caption), 140 s;
+   Königsberg runs into the date at ~95 s. Each is a camera move while a caption is up; the fix is per case: move the
+   camera before the caption (an earlier cue, a third number of 0.0 so it starts at the cue, a longer span before the
+   caption), as done for 1797-98 and Peterburg below.
+
+### Done Dec 15 (second session), rendered and sent: alter_rebbe.mp4
+- **Dates** (owner: "Why does the day before it suddenly just appear for a second?", "flashing to chof aleph kislev ...
+  then just to kislev"): journey.html `settleDates` works out both lines for every frame once: the evening (Hebrew day
+  turned at sunset, English not yet) shows the next day whole, so a day changes once; a full-date stretch starts and ends
+  on a day that stays up (no 8-9 Nisan before Yud Nisan, no 20-21 Kislev before "Kislev"); month-only stretches show
+  outside full-date windows too (mit's never did). Check: `CLIP=X node datecheck.js` (every date and how long it shows).
+- **Prison:** the vision caption is up while the days run evenly (~0.4 s each) from 28 Cheshvan to 18 Kislev; no hold on
+  18 Kislev. The camera pulls in on Peterburg between captions (1798 and 1800), so the names round Liozna don't slide
+  through the text.
+- **Minsk** off the map from Tammuz 5558 (while off the picture); the 1797-98 camera move finishes before the informing
+  caption. No dot or name under any caption there now.
+- **Kremenchug** an ordinary town in mit (Lubavitch the only 'hq', from Ches-Yud Elul 5573); named at the end of
+  alter_rebbe (its 'end' view half a degree south in both clips, above the last caption), so the join is clean.
 
 ### Settled (the owner approved or chose; don't undo)
 - **Partitions of Poland as a push**, no occupation look ("It's fine"): the new holder's colour sweeps in from its old
@@ -92,7 +87,7 @@ Pieces so far (one continuous film; each clip opens on the last picture of the o
 ```
 bash work/video/design/journey/setup_workdir.sh WORK
 tar xf work/video/design/journey/built/maps_1745_1813.tar -C WORK/design/out   # the built 1745 and 1813 maps
-cp work/video/design/journey/{journey.html,journey.py,lastnames.js,pale_dated.py,carrycheck.js,probexy.js,dotcap.js,seqj.js} WORK/design/
+cp work/video/design/journey/{journey.html,journey.py,lastnames.js,pale_dated.py,carrycheck.js,probexy.js,dotcap.js,seqj.js,datecheck.js,capnames.js,capcheck.js} WORK/design/
 cp work/video/design/journey/journeys/*.py WORK/design/journeys/
 cd WORK/design && export NODE_PATH=$(npm root -g)
 timeout 2500 python3 -I journey.py alter_rebbe     # ~4 min
@@ -101,7 +96,7 @@ timeout 2500 python3 -I journey.py mit
 ```
 - Edit in the repo (`work/video/design/journey/`), copy to WORK/design, build there.
 - Checks: `rm -f out/drawcheck_X.txt; CLIP=X node drawcheck.js` (pops, fades, cut names, route through names);
-  `CLIP=mit node carrycheck.js | grep -v "f0 1.00 at .*after 1.00"` (the join); `CLIP=X node capcheck.js`;
+  `CLIP=mit node carrycheck.js | grep -v "f0 1.00 at .*after 1.00"` (the join); `CLIP=X node capcheck.js`; `CLIP=X node datecheck.js`; `CLIP=X node capnames.js`;
   stills `CLIP=X node shootj.js 55.8 139.6` → out/j_X_T.jpg; preview frames `CLIP=X OUT=dir node seqj.js t0 t1`.
 - Render (one at a time, from the repo root): `JW=WORK/design CLIP=X modal run work/video/modal/render_modal.py
   --pieces 32` → WORK/design/out/X.mp4 (a 404 for w1813_wateralpha.png is harmless); compress with

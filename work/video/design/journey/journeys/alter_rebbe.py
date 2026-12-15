@@ -175,7 +175,7 @@ JOURNEY = {
            'pbmid': (30.771, 57.268, 30.791, 57.288, 1.7), 'mohclose': (27.78, 48.44, 27.80, 48.46, 1.4),
            'invade': (27.636, 54.810, 27.656, 54.830, 1.7), 'f1': (33.579, 55.236, 33.599, 55.256, 2.0),
            'f2': (38.535, 55.516, 38.555, 55.536, 1.7), 'f3': (37.873, 51.969, 37.893, 51.989, 1.7),
-           'end': (33.0, 49.8, 37.4, 52.2)},
+           'end': (33.0, 49.3, 37.4, 51.7)},
  'camera': [('1745-09-15T00:00', 'birth'), ('1750-01-01T00:00', 'home', 0.5), ('1754-03-01T00:00', 'close'), ('1757-01-01T00:00', 'home'),
             ('1763-06-01T00:00', 'mezritch'), ('1766-06-01T00:00', 'home'), ('1771-09-01T00:00', 'wide'), ('1772-11-20T00:00', 'anipoli'),
             ('1773-07-01T00:00', 'home'), ('1774-02-01T00:00', 'vilna'), ('1775-06-01T00:00', 'horodok'), ('1777-03-01T00:00', 'mohilev'), ('1777-06-05T12:00', 'mohclose', 0.8), ('1777-06-25T08:00', 'mohilev', 0.2),
@@ -226,9 +226,10 @@ JOURNEY = {
  # 1812, and wholly on the picture or wholly off it in each view; it comes in while the camera is close on Peterburg, far from it. Before that no one spot works: between the views out to the partitions
  # and the close views of Liozna every spot tried was cut off at an edge of the picture, or sat across the border)
  'labels_hide': ['RUSSIAN EMPIRE'],
- # (Kremenchug, no place of his, stood cut off at the right edge under the 1793 caption)
- 'towns_hide': ['Kremenchug'],
- 'town_at': {'Anipoli': ['1772-12-15T12:00'], 'Slavita': ['1796-12-20T12:00']},
+ # (Kremenchug, no place of his, stood cut off at the right edge under the 1793 caption: named only at the end, round Haditch,
+ # where the Mitteler Rebbe's clip has it from its first picture (the news reaches him there); left off, it came onto the picture
+ # at the join from nowhere. 'end' half a degree further south (in both clips) so it stands above the last caption)
+ 'town_at': {'Anipoli': ['1772-12-15T12:00'], 'Slavita': ['1796-12-20T12:00'], 'Kremenchug': ['1812-12-27T12:00']},
  # (the Pale of Settlement, the tchum hamoshav: its line from the decree of 23 December 1791 (the provinces of Mogilev and
  # Polotsk, and the new lands by the Black Sea), growing with the land Russia takes in 1793 and 1795 and with Bialystok in 1807;
  # each line the 1897 provinces of its years and the partitions' land, cut to Russia's land on the day: out/w1745_pale.json,
