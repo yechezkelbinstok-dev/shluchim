@@ -34,7 +34,10 @@ Pieces so far (one continuous film; each clip opens on the last picture of the o
   journeys; `mit` until Dec 15)
 - `work/video/design/journey/journeys/tzemach_tzedek.py` → `tzemach_tzedek.mp4` (1:30, 1827-1866, the one journey of
   1843 to the asifa in Peterburg)
-- Still to make: the Rebbe Maharash, the Rebbe Rashab, the Frierdiker Rebbe (older WW2/1915/1929
+- `work/video/design/journey/journeys/maharash.py` → `maharash.mp4` (0:31, 1866-1882, no journey: his dot stays in
+  Lubavitch; the timeline's four captions. His trips then (France 1868, Peterburg, spas) are not the kind the film shows,
+  and he did not go to the Rashab's wedding in Avrutch (his health). Easy to add one if the owner wants)
+- Still to make: the Rebbe Rashab, the Frierdiker Rebbe (older WW2/1915/1929
   clips exist in `journeys/` — ru1915, il1929*, rr1930, us1930, pl1939, fr1940, chi1942, pa1947 — made before the
   current rules; they will need redoing to the same standard when the film reaches them).
 
@@ -87,6 +90,14 @@ Pieces so far (one continuous film; each clip opens on the last picture of the o
 - Moskva the middle size ('mid'); Vitebsk's name lower left.
 - journey.html: each trip's line goes once he arrives (rfInit tolerance 0.5 px; the 1801 Peterburg-Liadi line stayed up
   till 1812). The clip's last trip stays drawn, unless 'fade_last' (tzemach_tzedek: its 1843 line stood till 1866).
+- **Joins** (Dec 15, found by comparing each clip's last frame with the next one's first): alter_rebbe → mitteler_rebbe had
+  Haditch's dot turn grey at the cut (carry took the grey leg's colour; alter_rebbe draws it red once he is there) and
+  Kremenchug's name go and come back in the middle size. Now carry takes the dot's spot and colour from the clip before's
+  last frame; the place he starts from is faded in only if it was not named on that picture; Kremenchug regular size in
+  mitteler_rebbe. tzemach_tzedek → maharash is the same picture to the pixel. Check a join: shoot the clip before at its
+  last frame (e.g. `CLIP=tzemach_tzedek node shootj.js 89.566`) and the next at 0, 0.9 and 2.0, and compare.
+- journey.py mode 'stay' (a leg of no length, the dot at one place all clip: maharash); carry draws no line after a clip
+  with 'fade_last'; where his dot starts where the last one stood, in the same colour, it is one dot.
 - journey.py, new clip keys (Dec 15, for tzemach_tzedek; clips without them build exactly as before, checked):
   'hubs' [(lon, lat)]: roads also join at towns he only passes (Vitebsk, where the stand-in road from Liozna meets the
   atlas roads; without it the way to Peterburg went round by Orsha). 'named' [place]: a stop of the clip before's last
@@ -143,6 +154,8 @@ CLIP=alter_rebbe node lastnames.js                  # the join for mitteler_rebb
 timeout 2500 python3 -I journey.py mitteler_rebbe
 CLIP=mitteler_rebbe node lastnames.js               # the join for tzemach_tzedek; after every mitteler_rebbe build
 timeout 2500 python3 -I journey.py tzemach_tzedek
+CLIP=tzemach_tzedek node lastnames.js               # the join for maharash
+timeout 2500 python3 -I journey.py maharash
 ```
 - Edit in the repo (`work/video/design/journey/`), copy to WORK/design, build there.
 - Checks: `rm -f out/drawcheck_X.txt; CLIP=X node drawcheck.js` (pops, fades, cut names, route through names);
