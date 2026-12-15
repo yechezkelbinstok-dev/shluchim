@@ -161,7 +161,7 @@ HW = hours(datetime.datetime(1812, 8, 2))
 g = (ev_s[0] == 1) & (ev_t[0] < HW) & (n_ch > 0)
 tg = ev_t[0][g]; t_first = float(tg.min())
 grid = np.arange(0.0, HW + 1.0, 1.0); cnt = np.histogram(tg, bins=np.append(grid, HW + 2.0))[0].astype(float)
-C = np.cumsum(cnt); k = np.arange(-108, 109); kern = np.exp(-0.5 * (k / 36.0) ** 2); kern /= kern.sum()
+C = np.cumsum(cnt); kk_ = np.arange(-108, 109); kern = np.exp(-0.5 * (kk_ / 36.0) ** 2); kern /= kern.sum()
 rate = np.convolve(np.pad(cnt, 108, mode='edge'), kern, mode='valid'); rate[grid < t_first] = 0
 Cs = np.cumsum(rate); Cs *= C[-1] / Cs[-1]
 rank = np.searchsorted(np.sort(tg), tg, side='right').astype(float)           # ground taken by this pixel's moment
