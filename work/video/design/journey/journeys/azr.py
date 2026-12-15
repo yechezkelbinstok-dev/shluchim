@@ -135,7 +135,7 @@ JOURNEY = {
   dict(text='At Mohilev, Reb Menachem Mendel tells him not to continue, but to go back and lead the chassidim in Russia', **{'from': '1777-06-05T12:00', 'to': '1777-06-05T13:00'}),
   dict(text='Reb Menachem Mendel goes on with 300 chassidim and settles in Tzfas', **{'from': '1777-06-05T13:00', 'to': '1777-06-25T08:00'}),
   dict(text='At the great vikuach in Minsk, the Alter Rebbe defeats the gedolei haMisnagdim', **{'from': '1783-08-02T08:00', 'to': '1783-08-16T00:00'}),
-  dict(text='At the urging of Reb Menachem Mendel of Vitebsk, who led the chassidim in Russia from Teveria, the Alter Rebbe accepts the nesius', **{'from': '1788-01-01T00:00', 'to': '1789-01-01T00:00'}),
+  dict(text='At the urging of Reb Menachem Mendel of Vitebsk, leader of the chassidim in Russia from Teveria, the Alter Rebbe accepts the nesius', **{'from': '1788-01-01T00:00', 'to': '1789-01-01T00:00'}),
   dict(text="The Tzemach Tzedek is born in Liozna to Rebbetzin Devorah Leah, the Alter Rebbe's daughter, and Reb Shalom Shachna", **{'from': '1789-09-19T12:00', 'to': '1789-09-21T00:00'}),
   # (ours: the second and third partitions)
   dict(text='Russia conquers the rest of White Russia and Lithuania', **{'from': '1793-01-15T00:00', 'to': '1795-11-01T00:00'}),
