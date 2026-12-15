@@ -324,6 +324,7 @@ function buildLabels() {
         // Venice in rr1930, with the line from Riga along Berlin's name and the line down to Trieste through Venice's)
         const sv_ = o.side ?? (C.sides && C.sides[o.text]); if ((o.kind === 'place' || o.kind === 'town') && typeof sv_ === 'number') best = sv_;
         o.sd = opts[best]; bi = best; }
+      o.si = bi;   // (the side it took, for lastnames.js: the clip after keeps it at the join)
       if (zf !== 1) { o.zf = zf; const s2 = sty(o); g.font = s2.font; g.letterSpacing = s2.ls + 'px'; o.w = textW(o.text); g.letterSpacing = '0px';
         if (bi >= 0) o.sd = SIDE(s2.dot, s2.size)[bi]; }
       o.b = boxOf(o); o.parts = partsOf(o); o.v = new Uint8Array(ZG); o.alpha = new Float32Array(ZG);
@@ -409,6 +410,16 @@ function buildLabels() {
       for (let f = 0; f < NF; f++) { let x = q.x, y = q.y; for (const [fm, x1, y1] of q.moves) { if (f < fm) break; const u = ease((f - fm) / GLIDE); x += (x1 - x) * u; y += (y1 - y) * u; }
         o.xf[f] = x; o.yf[f] = y; } }
     add(o); }
+  // ('carry': a stop's or a town's name on the clip before's last picture keeps the side it stood on there (out/CLIP_lastsides.json)
+  //  until it is first well off the picture; from there on it takes its own side in this clip. Mozyr, Tchernigov, Rechitza and
+  //  Novgorod-Seversky changed sides at the join of azr and mit, from one frame to the next)
+  if (C.carry && C.carry.sides) { const FC = C.frames.cam, NF = FC.length;
+    const far = (L, f) => { const [cx, cy, s, rot = 0] = FC[f], c = Math.cos(rot) * s, sn = Math.sin(rot) * s, dx = L.x - cx, dy = L.y - cy,
+      x = c * dx - sn * dy + SW / 2, y = sn * dx + c * dy + SH / 2; return x < -400 || x > SW + 400 || y < -200 || y > SH + 200; };
+    for (const L of LAB.slice()) { const sd = C.carry.sides[L.text]; if (sd === undefined || (L.kind !== 'place' && L.kind !== 'town') || (L.win && L.win[0] > 0)) continue;
+      let fx = 0; while (fx < NF && !far(L, fx)) fx++; const w1 = L.win ? L.win[1] : Infinity;
+      if (fx < NF && fx < w1) add({ ...L, win: [fx, w1] });
+      L.side = sd; L.win = [0, Math.min(fx, w1)]; L.held = true; } }
   place();
   // lay out every zoom step
   const order = LAB.slice().sort(byWeight);

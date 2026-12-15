@@ -632,7 +632,9 @@ def carry_from(J, px):
     nf = f"out/{cr['clip']}_lastnames.json"
     if not os.path.exists(nf): sys.exit(f'carry: {nf} missing (CLIP={cr["clip"]} node lastnames.js)')
     return {'segs': segs, 'dot': end, 'dot_col': segs[-1]['col'], 'hold': cr.get('hold', 0.5), 'fade': cr.get('fade', 1.0), 'first': J.get('labels', {}).get(a, a),
-            'cam': cam, 'spots': spots, 'names': json.load(open(nf))}
+            'cam': cam, 'spots': spots, 'names': json.load(open(nf)),
+            # (and the side each of those names stood on there, from the same run of lastnames.js: kept at the join)
+            'sides': json.load(open(sf_)) if os.path.exists(sf_ := f"out/{cr['clip']}_lastsides.json") else None}
 
 def build(J):
     S = {s['name']: s for s in json.load(open('frames.json'))}[J['canvas']]; W, H = S['W'], S['H']

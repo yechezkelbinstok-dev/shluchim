@@ -168,7 +168,7 @@ JOURNEY = {
            'mezritch': (26.0, 50.6, 31.0, 54.6, 0.63), 'wide': (17.0, 48.6, 33.0, 56.6, 0.8), 'anipoli': (26.3, 50.5, 31.3, 54.5, 0.8),
            'vilna': (24.9, 54.0, 31.3, 55.9), 'horodok': (29.6, 54.8, 31.2, 55.8, 2.4), 'mohilev': (26.5, 46.57, 31.5, 55.11, 0.63),
            'minsk': (27.1, 53.5, 31.3, 55.4), 'parts': (17.0, 48.6, 33.0, 56.6, 0.8), 'slavita': (26.3, 50.4, 31.3, 54.4, 0.8),
-           'peterburg': (28.8, 54.0, 32.2, 60.3), 'inform': (29.6, 54.865, 31.8, 56.065, 2.2), 'pbclose': (29.4, 59.3, 31.3, 60.5, 2.0), 'liadi': (30.0, 54.0, 32.4, 55.4, 2.2),
+           'peterburg': (28.8, 53.65, 32.2, 59.95), 'inform': (29.6, 54.865, 31.8, 56.065, 2.2), 'pbclose': (29.4, 59.3, 31.3, 60.5, 2.0), 'liadi': (30.0, 54.0, 32.4, 55.4, 2.2),
            'pbmid': (30.771, 57.268, 30.791, 57.288, 1.7), 'mohclose': (27.78, 48.44, 27.80, 48.46, 1.4),
            'invade': (27.636, 54.810, 27.656, 54.830, 1.7), 'f1': (33.579, 55.236, 33.599, 55.256, 2.0),
            'f2': (38.535, 55.516, 38.555, 55.536, 1.7), 'f3': (37.873, 51.969, 37.893, 51.989, 1.7),
@@ -185,7 +185,9 @@ JOURNEY = {
  # enough that Mohilev's name is clear of the two-line caption there; 'inform' takes Minsk off the bottom of the picture
  # under the three-line caption. Out to the whole road to Peterburg only while he is on it (out as he leaves, in on Liozna,
  # Peterburg or Liadi as he gets there), and the captions of the second arrest and of the move to Liadi where he is, not on the
- # road ('peterburg' down to 54.0 N, so Liozna and the start of the road sit above the caption, which is up while he is taken there): with the camera standing out there, the names round Liozna sat under the caption at the bottom, and were left off for
+ # road ('peterburg' down to 53.65 N, so Liozna and the start of the road sit above the caption, which is up while he is taken there,
+ # and Lubavitch's name clear of it as the camera starts in on Peterburg: from 54.0 N it sank onto the caption there, and was left
+ # off, the dot alone under Liozna, from 1794 to the end of 1798): with the camera standing out there, the names round Liozna sat under the caption at the bottom, and were left off for
  # the rest of the clip. Home to Liadi in 1801, and all through 1812 until Piena, no further out than 1.7: Lubavitch's name, to
  # the right of it, reaches Smolensk's dot from any further out, and from 1.2 the camera at the map's east edge left Lubavitch
  # on the picture. 'f2' from Dorogobuzh to past Vladimir, so the names at its west edge are wholly on the picture, and low
@@ -196,6 +198,10 @@ JOURNEY = {
  # into the end of Lubavitch's name from any further out. 'home' low enough that Minsk, at its bottom left, is clear of the
  # caption; in close on Mohilev for its captions, which Mohilev sat under from the view of the whole road there)
  'cam_sigma2': 0.3, 'ydrop': 0, 'zmax': 3.0, 'fit': (0.8, 0.78),
+ # (his dot may come up to 0.15 of the picture while he is taken to Peterburg in 1798: at the plain 0.19 the camera held Peterburg
+ #  down at the top of the box, and Lubavitch's name, five degrees south, sank onto the caption as the camera started in on
+ #  Peterburg, which left Lubavitch a bare dot under Liozna from 1794 to the end of 1798)
+ 'safe_at': [('1798-10-04T00:00', '1798-10-19T00:00', (0.16, 0.15, 0.84, 0.79))],
  # (the country names where this clip puts them, not each country's middle: the Russian Empire's is far to the east of
  # anything here; Poland-Lithuania's moves into what is left of it in 1793 and goes with it in 1795)
  'country_middle': False,
