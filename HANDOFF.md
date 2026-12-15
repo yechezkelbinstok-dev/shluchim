@@ -57,8 +57,12 @@ Pieces so far (one continuous film; each clip opens on the last picture of the o
    meeting 6 May 1843; held under arrest some 22 times; leaves Tuesday 26 Av 5603 by way of Pskov, home in Lubavitch
    Thursday 5 Elul), and nothing else on the road. Captions: the nesius accepted 3 Sivan 5588 (15 June 1828) in Lubavitch;
    the histalkus 13 Nissan 5626 in Lubavitch, buried there (the first Rebbe buried in Lubavitch). Sources: chabad.org (the
-   1843 conference, the timeline), Chabadpedia, jewish-history.com. Still to check: whether the 1843 English dates are
-   Julian or Gregorian.
+   1843 conference, the timeline), Chabadpedia, jewish-history.com, Dubnow. Dates (checked Dec 15): the way home is sure
+   from its Hebrew days, which fall on the weekdays given: Tuesday 26 Av 5603 = 22 August 1843, Thursday 5 Elul = 31 August
+   (Gregorian). The commission's "6 May to 27 August" is not marked old or new style anywhere found; 6 May new style is a
+   Shabbos and 27 August new style is after he had left, so it is very likely old style (6 May O.S. = 18 May, 18 Iyar;
+   27 Aug O.S. = 8 September): use the Hebrew days and show only the month for the way there (his day of leaving
+   Lubavitch is not known).
 
 ### Done Dec 15 (third session)
 - **Roads:** every journey of his on the 1820s atlas roads (GARE: main, provincial, district post roads and carriage roads,
