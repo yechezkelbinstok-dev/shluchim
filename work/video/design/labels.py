@@ -37,6 +37,8 @@ L = {
                   (2.5, 29.0, 'ALGERIA', 'c')],
  'w1915':         [(38.6, 53.6, 'RUSSIAN EMPIRE', 'c'), (21.4, 54.35, 'GERMAN EMPIRE', 'c'), (22.6, 48.6, 'AUSTRIA-HUNGARY', 'c')],
  'w1745':        [(34.0, 56.2, 'RUSSIAN EMPIRE', 'c'), (22.31, 56.97, 'COURLAND', 'c'), (21.2, 54.35, 'PRUSSIA', 'c'), (21.0, 47.49, 'AUSTRIA', 'c')],
+ # (the Mitteler Rebbe's map: w1745 out to Bohemia, for his journey to Karlsbad in 1825)
+ 'w1813':        [(34.0, 56.2, 'RUSSIAN EMPIRE', 'c'), (21.2, 54.35, 'PRUSSIA', 'c'), (21.0, 47.49, 'AUSTRIA', 'c')],
  'p2_1915':       [(38.5, 53.2, 'RUSSIAN EMPIRE', 'c'), (21.4, 54.35, 'GERMAN EMPIRE', 'c'), (21.2, 48.75, 'AUSTRIA-HUNGARY', 'c')],
 }
 REGIONS = [(24.6, 55.35, 'LITHUANIA', 0), (28.7, 54.05, 'WHITE RUSSIA', 0), (23.0, 56.72, 'COURLAND', 0), (26.3, 50.85, 'VOLHYNIA', 0),

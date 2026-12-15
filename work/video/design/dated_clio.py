@@ -109,7 +109,7 @@ for name in sys.argv[2:]:
         for p in fl['p']:
             if len(p[0]) >= 3: G.setdefault(fl['n'], []).append(Polygon(p[0], p[1:]).buffer(0))
     G = {n: unary_union(v) for n, v in G.items()}
-    if name == 'w1745': G = dnieper_fix(G, to_px, DN_LAT[1], DN_TOP_1772)
+    if name in ('w1745', 'w1813'): G = dnieper_fix(G, to_px, DN_LAT[1], DN_TOP_1772)
     G0 = dict(G)
     thin = max(0.7, 0.35 * k)
     def tidy(owners, near):
@@ -126,7 +126,7 @@ for name in sys.argv[2:]:
                 best = max((n for n in G if n != o and not G[n].is_empty), key=lambda n: q.buffer(thin).intersection(G[n]).area)
                 if q.buffer(thin).intersection(G[best]).area > 0: G[best] = G[best].union(q)
     def version(): return [{'n': n, 'p': polys(g)} for n, g in G.items() if not g.is_empty]
-    if name == 'w1745': F['fills'] = version()          # (the map's own colours as fixed, before any change)
+    if name in ('w1745', 'w1813'): F['fills'] = version()          # (the map's own colours as fixed, before any change)
     bver = [{'d': '', 'b': border_lines(F, k, version())}]; out = []
     # (a country that is no more after its last change: Poland-Lithuania, Courland, the Crimean Khanate)
     last = {}
@@ -143,7 +143,7 @@ for name in sys.argv[2:]:
             G[fr] = G[fr].difference(take); G[to] = G.get(to, Polygon()).union(take); tidy([fr, to], P.buffer(3))
         # (the first partition takes the river up to the Drut as the line: the map's own shapes given the same fix then, or
         #  the two fixes, to the Sozh before and to the Drut after, left a hair of a line where they met)
-        if name == 'w1745' and d == '1772-08-05' and to == 'Russian Empire': G = dnieper_fix(G, to_px, DN_TOP_1772)
+        if name in ('w1745', 'w1813') and d == '1772-08-05' and to == 'Russian Empire': G = dnieper_fix(G, to_px, DN_TOP_1772)
         if fr in gone_after and last[fr] == i and fr in G and not G[fr].is_empty:
             rest = G.pop(fr)
             for q in parts(rest):
