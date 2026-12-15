@@ -733,6 +733,21 @@ def build(J):
                 # 'road_max' (mit): where the old atlas has no road between two towns, or only a long way round (over road_max
                 # times the straight distance: it has no road out of Lubavitch to Vitebsk, so that trip went round by Orsha),
                 # a plain line, as for a road not known
+                # (the old atlas's roads stop at a town's edge, often some km out, and the network joins each such end to the
+                # town's centre with a straight line; that line goes to the point on the road that makes the shortest way, not to
+                # wherever the atlas line stops: the 1801 ride ran into Vitebsk and 10 km out west, through its name, to where the
+                # road on to Liadi happens to begin, then back)
+                if r is not None:
+                    def _tidy(r):
+                        k = 1
+                        while k < len(r) - 1 and hav(r[0], r[k]) < 0.05: k += 1
+                        if hav(r[0], r[k]) < 2.0: return r
+                        cum = np.r_[0.0, np.cumsum([hav(p, q) for p, q in zip(r, r[1:])])]
+                        best = min(((hav(r[0], r[j]) + cum[-1] - cum[j], j) for j in range(k, len(r)) if cum[j] < 30 and hav(r[0], r[j]) < 15), default=(0, k))[1]
+                        return [r[0]] + r[best:]
+                    r0 = sum(hav(p, q) for p, q in zip(r, r[1:])); r = _tidy(r); r = _tidy(r[::-1])[::-1]
+                    r1 = sum(hav(p, q) for p, q in zip(r, r[1:]))
+                    if r1 < r0 - 3: print(f'  town link {a} -> {b}: {r0 - r1:.0f} km shorter')
                 if r is not None and os.environ.get('ROADDBG'): print(f'  road {a} -> {b}: {sum(hav(p, q) for p, q in zip(r, r[1:])) / max(hav(A, B), 1e-9):.2f} x straight')
                 if J.get('road_max') and (r is None or sum(hav(p, q) for p, q in zip(r, r[1:])) > J['road_max'] * hav(A, B)):
                     print(f'  plain line {a} -> {b} ({"no road" if r is None else "the road is a long way round"})'); r = [list(A), list(B)]
