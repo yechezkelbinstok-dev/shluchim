@@ -35,7 +35,10 @@ JOURNEY = {
  'networks': {'road': [('../roads/gare_main.geojson', 1.0), ('../roads/gare_prov.geojson', 1.05), ('../roads/gare_dist.geojson', 1.1),
                        ('../roads/gare_carr.geojson', 1.3)],
               'wagon': [('../roads/gare_main.geojson', 1.0), ('../roads/gare_prov.geojson', 1.05), ('../roads/gare_dist.geojson', 1.1),
-                        ('../roads/gare_carr.geojson', 1.3)]}, 'box': (22, 46, 45, 61), 'road_max': 2.0,
+                        ('../roads/gare_carr.geojson', 1.3),
+                        # (Vitebsk-Liozna: the atlas has no road between them, so today's road stands in, drawn as a road rather than a
+                        # straight line: the owner, Dec 15, "Liozna-Vitebsk do fake just make it look like a road as realistic as possible")
+                        ('roads_extra/vitebsk_liozna.geojson', 1.0)]}, 'box': (22, 46, 45, 61), 'road_max': 2.0,
  'places': {'Liozna': (30.797, 55.024), 'Lubavitch': (30.956, 54.833), 'Vitebsk': (30.205, 55.19), 'Mezritch': (26.87, 50.65),
             'Vilna': (25.28, 54.687), 'Horodok': (29.983, 55.462), 'Mohilev-Podolsk': (27.79, 48.45), 'Minsk': (27.561, 53.902),
             'Peterburg': (30.315, 59.939), 'Liadi': (31.197, 54.597),
