@@ -5,9 +5,9 @@
 //  - how much of it he spends moving, and on which legs
 //  - whether he sets out within 3 s after it goes (a caption about a journey ending before the journey starts), or arrives
 //    within 3 s before it comes up
-//   CLIP=azr node capcheck.js            (writes out/capcheck_CLIP.txt)
+//   CLIP=alter_rebbe node capcheck.js            (writes out/capcheck_CLIP.txt)
 const { chromium } = require('playwright'); const fs = require('fs');
-const CLIP = process.env.CLIP || 'azr';
+const CLIP = process.env.CLIP || 'alter_rebbe';
 (async () => { const b = await chromium.launch({ args: ['--allow-file-access-from-files'] }); const p = await b.newPage({ viewport: { width: 1920, height: 1080 } });
   p.on('pageerror', e => console.log('err:', e.message));
   await p.goto('file://' + process.cwd() + '/journey.html?clip=' + CLIP); await p.waitForFunction(() => window.READY, null, { timeout: 180000 });

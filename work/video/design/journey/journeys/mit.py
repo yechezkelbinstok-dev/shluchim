@@ -1,7 +1,7 @@
 # The Mitteler Rebbe, 1813-1827: the film's second piece, as one continuous shot on the w1813 map (w1745 made wider, to reach
 # Karlsbad; the same projection, so it goes on from the Alter Rebbe's last picture without a cut). Its borders: the Alter
 # Rebbe's map as it stood at the end of 1812, then from the Congress of Vienna (9 June 1815) CShapes Europe (dated_clio.py).
-# It opens on azr's last picture, 24 Teves 5573: the Alter Rebbe's last trip and his grey dot at Haditch go as a trip's line
+# It opens on alter_rebbe's last picture, 24 Teves 5573: the Alter Rebbe's last trip and his grey dot at Haditch go as a trip's line
 # goes ('carry'), and the Mitteler Rebbe's dot comes in at Kremenchug, where the news reached him.
 # Captions: the approved timeline (data/history-lives.json, entries 23-28), word for word but for the spelling of Niezhin, as
 # the map has it; four more of ours (the trips to say maamarim; Königsberg and Karlsbad; Reb Akiva Eiger in Posen; Haditch for
@@ -26,7 +26,7 @@
 # Not known, so worked out (the date then shows only the year, or the month): the days of every trip but the arrest and
 # release; the order of two towns in one month; the hours of every trip; the roads (see 'networks').
 # Inputs to build first (in the work folder): dated_clio.py REPO w1813; journey/pale_dated.py w1813 <repo>/data/history-pale-provinces-1897.geojson;
-# and azr built (out/azr_clip.json, for 'carry').
+# and alter_rebbe built (out/alter_rebbe_clip.json, for 'carry').
 T = lambda d: d + 'T08:00'
 A = lambda d: d + 'T16:00'
 def trip(name, stops, days):
@@ -59,8 +59,8 @@ JOURNEY = {
             # (points the plain lines bend through: no places of his, never named; Kreinstadt by Glogau, and Dresden)
             'w-gl': (16.08, 51.66), 'w-dr': (13.74, 51.05)},
  'start': '1812-12-27T12:00',
- # (the films's join: azr's last trip, the flight of 1812 and the way to Haditch, and his dot there, as azr leaves them)
- 'carry': {'clip': 'azr', 'trip': '1812', 'hold': 0.6, 'fade': 1.2},
+ # (the films's join: alter_rebbe's last trip, the flight of 1812 and the way to Haditch, and his dot there, as alter_rebbe leaves them)
+ 'carry': {'clip': 'alter_rebbe', 'trip': '1812', 'hold': 0.6, 'fade': 1.2},
  'full_dates': [('1812-12-27T00:00', '1812-12-27T13:00'), ('1813-09-12T12:00', '1813-09-14T12:00'), ('1825-10-09T12:00', '1825-10-12T00:00'),
                 ('1825-11-19T12:00', '1825-11-22T00:00'), ('1827-11-27T12:00', '1827-12-01T00:00')],
  'month_only': [('1813-06-05T00:00', '1813-07-03T00:00'), ('1825-05-24T00:00', '1825-09-02T12:00'), ('1827-09-01T00:00', '1827-10-22T00:00')],
@@ -189,7 +189,7 @@ JOURNEY = {
            # Minsk, then below, off the line west of 1825)
            'Rogatchov': 7,
            'Borisov': [('1812-12-27T00:00', 3), ('1818-07-15T00:00', 7)], 'Bichov': [('1812-12-27T00:00', 0), ('1825-07-01T00:00', 1)]},
- # (as on azr's last picture: RUSSIAN EMPIRE north of Moskva, off this clip's views, until the journey west of 1825, when it
+ # (as on alter_rebbe's last picture: RUSSIAN EMPIRE north of Moskva, off this clip's views, until the journey west of 1825, when it
  # comes over Lithuania; the T'chum's name in the middle of its part on the picture)
  'labels_hide': ['RUSSIAN EMPIRE'],
  'labels_add': [('RUSSIAN EMPIRE', 36.887, 56.223, '1812-12-27T00:00', [('1825-05-10T00:00', 25.6, 55.3), ('1825-09-05T00:00', 36.887, 56.223)]),
@@ -198,14 +198,14 @@ JOURNEY = {
  'pale': 'out/w1813_pale.json', 'labels_style': {'T’CHUM HAMOSHAV': 'pale'},
  # (the name at one spot, the middle of the T'chum, going with the map: the owner, Dec 15: "It should be one place and stay there")
  'pale_fixed': True,
- # (the towns of the Alter Rebbe's flight, named on azr's last picture: named here too until the camera leaves them)
+ # (the towns of the Alter Rebbe's flight, named on alter_rebbe's last picture: named here too until the camera leaves them)
  'town_at': {'Piena': ['1812-12-27T12:00'], 'Livni': ['1812-12-27T12:00'], 'Yeletz': ['1812-12-27T12:00'], 'Tambov': ['1812-12-27T12:00']},
  # (Niezhin as a town, as the Alter Rebbe's clip has it on the picture as this one starts)
  'key': ['Lubavitch', 'Haditch'],
  # (the Chabad capital, drawn biggest: Kremenchug, where he accepts the nesius, until he settles in Lubavitch, Ches-Yud Elul)
  'hq': [('1812-12-27T00:00', 'Kremenchug'), ('1813-09-13T12:00', 'Lubavitch')],
  'importance': ['Lubavitch', 'Haditch', 'Niezhin', 'Kremenchug', 'Shklov', 'Vitebsk', 'Karlsbad', 'Königsberg', 'Posen', 'Teplitz', 'Liozna'],
- # (the sizes, as in azr: bold for Haditch, the Alter Rebbe's ohel; the middle size for Kremenchug once he leaves it, Liozna and
+ # (the sizes, as in alter_rebbe: bold for Haditch, the Alter Rebbe's ohel; the middle size for Kremenchug once he leaves it, Liozna and
  #  Liadi, the capitals before, Vitebsk, where he is held and questioned in 1825-26, and Lubavitch before it is the capital; the
  #  regular size for the towns he goes to say maamarim, the towns of the trip to the doctors, and Niezhin, where he passes away)
  'tiers': {'Kremenchug': 'mid', 'Lubavitch': 'mid', 'Liozna': 'mid', 'Vitebsk': 'mid', 'Liadi': 'mid'},

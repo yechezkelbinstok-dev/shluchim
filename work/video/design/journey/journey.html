@@ -415,7 +415,7 @@ function buildLabels() {
     add(o); }
   // ('carry': a stop's or a town's name on the clip before's last picture keeps the side it stood on there (out/CLIP_lastsides.json)
   //  until it is first well off the picture; from there on it takes its own side in this clip. Mozyr, Tchernigov, Rechitza and
-  //  Novgorod-Seversky changed sides at the join of azr and mit, from one frame to the next)
+  //  Novgorod-Seversky changed sides at the join of alter_rebbe and mit, from one frame to the next)
   if (C.carry && C.carry.sides) { const FC = C.frames.cam, NF = FC.length;
     const far = (L, f) => { const [cx, cy, s, rot = 0] = FC[f], c = Math.cos(rot) * s, sn = Math.sin(rot) * s, dx = L.x - cx, dy = L.y - cy,
       x = c * dx - sn * dy + SW / 2, y = sn * dx + c * dy + SH / 2; return x < -400 || x > SW + 400 || y < -200 || y > SH + 200; };
@@ -538,7 +538,7 @@ function labelTimeline() {
     const PT = partsOf(L), mine = k => PT.map(p => [xs[k] + p[0] * KZ[k], ys[k] + p[1] * KZ[k], xs[k] + p[2] * KZ[k], ys[k] + p[3] * KZ[k], p[4]]);
     // (only a dot that is drawn then: round his time there and from his first time there on, or with its name, where that
     // name is already placed (one placed later keeps its own dot and letters clear of this name). Liadi's dot, not on the
-    // map before 1801, kept Lubavitch's name off for the whole of azr's first three minutes)
+    // map before 1801, kept Lubavitch's name off for the whole of alter_rebbe's first three minutes)
     const dotOn = (A, k) => (!A.win || (k >= A.win[0] && k < A.win[1])) && ((A.rch && (A.rch[k] || (A.f1st >= 0 && k >= A.f1st))) || (A.af && A.af[k] > 0));
     const onDot = (M_, k, P_, pic) => { if (soft) return null; for (const [A, r] of DOTS) { if (A === L || !dotOn(A, k)) continue; const x = CO[k] * A.x - SI[k] * A.y + OX[k], y = SI[k] * A.x + CO[k] * A.y + OY[k];
       if (pic && (x < -r || x > SW + r || y < -r || y > SH + r)) continue;

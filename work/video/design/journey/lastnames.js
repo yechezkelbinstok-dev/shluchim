@@ -1,6 +1,6 @@
 // the names on the picture at a clip's last frame (drawn at all, some of their box on the picture), for the clip that goes on
 // from it ('carry': journey.py reads out/CLIP_lastnames.json, and on its first frame names only these; and lastsides.json):
-//   CLIP=azr node lastnames.js
+//   CLIP=alter_rebbe node lastnames.js
 const { chromium } = require('playwright'); const fs = require('fs');
 const CLIP = process.env.CLIP;
 (async () => { const b = await chromium.launch({ args: ['--allow-file-access-from-files'] }); const p = await b.newPage({ viewport: { width: 1920, height: 1080 } });

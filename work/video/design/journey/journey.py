@@ -605,7 +605,7 @@ def carry_from(J, px):
     """'carry': {'clip': NAME, 'trip': TRIP, 'hold': s, 'fade': s}: the clip before this one in the film ends with the line of
     its last trip and its man's dot still drawn. This clip opens on that same picture, so its first frame takes them over
     (from out/NAME_clip.json, moved onto this canvas through degrees) and lets them go after 'hold', over 'fade' seconds, as a
-    trip's line goes in a clip with 'route_fade' (the film is one film: azr into mit, the owner)"""
+    trip's line goes in a clip with 'route_fade' (the film is one film: alter_rebbe into mit, the owner)"""
     cr = J.get('carry')
     if not cr: return None
     P = json.load(open(f"out/{cr['clip']}_clip.json"))
@@ -1091,7 +1091,7 @@ def build(J):
                     if m_[j] ** 0.5 <= 6: ds.append(float(pd2[j]))
             town_visit[n] = sorted({round(float(d), 1) for d in ds})
     # ('town_at': {town: [date, ...]}: a map town named only for the stretches the camera has it near the picture at those
-    # moments, as his place on the route then: azr's Anipoli for the Maggid's histalkus and Slavita for the Tanya, off the map
+    # moments, as his place on the route then: alter_rebbe's Anipoli for the Maggid's histalkus and Slavita for the Tanya, off the map
     # in the other wide views of those years, where they would crowd Mezritch and each other)
     for n, ds_ in J.get('town_at', {}).items():
         fi_ = [min(max(int(np.searchsorted(np.array(dates, dtype='datetime64[ms]'), np.datetime64(D(d)))), 0), len(dist) - 1) for d in ds_]

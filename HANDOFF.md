@@ -5397,6 +5397,6 @@ the owner's own IDF control map, like southern Lebanon and Syria: see "ISRAEL'S 
 - Owner, Dec 15: "Are you properly using the roads of the time???" Not yet: mit's trips are straight lines. Next: route
   them along the 1820s roads (Imperiia, Harvard: Post_roads and GARE_roads feature services under
   services1.arcgis.com/qN3V93cYGMKQCOxL; post roads already in data/roads_1820s), as journey.py's 'networks' does for
-  azr's 1812 flight. Outside the Russian Empire (Prussia, Saxony, Bohemia) a period road source is still to be found,
+  alter_rebbe's 1812 flight. Outside the Russian Empire (Prussia, Saxony, Bohemia) a period road source is still to be found,
   or a stand-in said plainly. Routing on roads may also clear the Rogatchov crossing. Then rebuild, check, render, send.
 - The Alter Rebbe's trips before 1812 are straight lines too; redo only if the owner wants (needs a re-render).

@@ -1,5 +1,5 @@
 # The land Napoleon's army holds inside the Russian Empire, hour by hour from 23 Jun to 31 Dec 1812, on the w1745 map grid
-# (half its resolution), for the Alter Rebbe's clip (journeys/azr.py). Ported from the 1812 clip's own map
+# (half its resolution), for the Alter Rebbe's clip (journeys/alter_rebbe.py). Ported from the 1812 clip's own map
 # (flight1812/anim1812.py), the same history: the shapes drawn by hand every few days (work/history/held_1812.json: the land
 # west of each edge; on 7 Aug the line of front_1812_aug.json), blended smoothly from one to the next (each pixel changes hands
 # at the fraction given by where it lies between the old edge and the new), and the strip along the Smolensk-Moscow road,

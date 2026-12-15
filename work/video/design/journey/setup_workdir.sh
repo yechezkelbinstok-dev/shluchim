@@ -28,7 +28,7 @@ cp "$N/railroads_northeast_us.geojson" "$W/ne_roads/rail_box.geojson"
 cp "$N/railroads_russia_ukraine.geojson" "$W/ne_roads/rail_ru.geojson"
 cp "$N/railroads_north_central_europe.geojson" "$W/ne_roads/rail_n.geojson"
 cp "$N/railroads_france_iberia.geojson" "$W/ne_roads/rail_sw.geojson"
-cp "$D/flight1812/roads1812.geojson" "$W/ne_roads/roads1812.geojson"   # (the roads of the 1812 flight, for azr)
+cp "$D/flight1812/roads1812.geojson" "$W/ne_roads/roads1812.geojson"   # (the roads of the 1812 flight, for alter_rebbe)
 cp "$R/data/history-ww2-zone-borders.json" "$W/film/ww2_zone_borders.json"
 cp "$R/data/history-demarcation-1940.geojson" "$W/film/demarcation_1940.geojson"
 cp "$R/data/history-front-1915.geojson" "$W/film/front_1915_days.geojson"
