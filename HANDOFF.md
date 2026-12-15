@@ -71,7 +71,7 @@ Pieces so far (one continuous film; each clip opens on the last picture of the o
   it joins the road where the way on is shortest, so no in-and-out spur). Moskva is a join point ('w-msk'), so the ride to
   Vladimir goes straight east. `ROADDBG=1` prints each road's length against the straight line.
 - **Vitebsk-Liozna:** the atlas has no road there; a stand-in winding through real villages, with small bends
-  (`roads_extra/make_vitebsk_liozna.py` writes it; owner: "do fake just make it look like a road as realistic as possible",
+  (`roads_extra/make_standin_roads.py` writes it, and since Dec 15 the Lubavitch-Liozna one for the 1825 arrest; owner: "do fake just make it look like a road as realistic as possible",
   then "a tad bit too smooth in the waviness"). Owner asked whether the road ran along the river: no, Liozna's river (the
   Moshna) runs south, away from Vitebsk; told them so.
 - **1812:** the French advance even (zones1812.py re-times the first weeks' gains against a smoothed count, no jumps);
