@@ -864,7 +864,8 @@ def build(J):
     through = set(J.get('through', []))
     runs = []
     for i in range(len(legs)):
-        if i and legs[i]['a'] in through: runs[-1].append(i)
+        if legs[i]['mode'] == 'stay': continue              # (no trip: the clock only runs through the spans and holds)
+        if i and legs[i]['a'] in through and runs: runs[-1].append(i)
         else: runs.append([i])
     pd_ = np.array([p[2] for p in path])
     KS = np.array([float(Lj.get('stretch', 1.0)) for Lj in J['legs']]); LD0 = np.array([L['d0'] for L in legs])
@@ -1101,7 +1102,7 @@ def build(J):
             kf, NF, sec, dates, dist = clock_screen(zs); out_cam = camera(NF, sec, dates, np.array(dist))
             dA = np.array(dist); zA = np.array([c[2] for c in out_cam]); mv = np.r_[False, np.diff(dA) > 1e-9]
             o = np.argsort(dA[mv], kind='stable'); dk, zk = dA[mv][o], zA[mv][o]
-            zs = (lambda dk, zk: (lambda d: np.interp(d, dk, zk)))(dk, zk)
+            if len(dk): zs = (lambda dk, zk: (lambda d: np.interp(d, dk, zk)))(dk, zk)   # (no trip at all, 'stay': the guess stands)
             # the camera too: where the map slides faster than cam_speed px/s, the legs under way then get more time
             if J.get('cam_speed'):
                 fl = flow(out_cam); li = np.clip(np.searchsorted(LD0, dA, side='right') - 1, 0, len(legs) - 1)
