@@ -15,7 +15,7 @@ const CLIP = process.env.CLIP || 'alter_rebbe';
     const NF = C.frames.cam.length, FPS = 60, D = C.frames.dist, out = [];
     const legAt = f => { const d = D[f]; for (let i = 0; i < C.legs.length; i++) { const L = C.legs[i]; if (d > L.d0 + 0.5 && d < L.d1 - 0.5) return i; } return -1; };
     const dates = f => { const d = C.frames.date[f], shown = C.stop_date ? Math.min(d, Date.parse(C.stop_date + 'Z')) : d;
-      return [dateHe(hebMs(f, shown), shown), dateEn(shown)]; };
+      return DS ? DS[f].slice(0, 2) : [dateHe(hebMs(f, shown), shown), dateEn(shown)]; };
     for (const c of C.captions) {
       const f0 = Math.max(0, c.f0 + 15), f1 = Math.min(NF - 1, c.f1 - 15); if (f1 < f0) continue;
       const he = [], legs = new Set(); let mv = 0;

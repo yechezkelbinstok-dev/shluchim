@@ -712,10 +712,41 @@ const dateFa = f => FA ? FA[f] : YF === undefined ? 1 : f >= YF ? 1 : 0;
 // the time the Hebrew date is read from at frame f: a day on, after sunset where the clip asks for it ('heb_sunset', frames.heve)
 let HEVE = null;
 const hebMs = (f, shown) => shown + (HEVE && HEVE[f] && shown === C.frames.date[f] ? 864e5 : 0);
+// the date's two lines at every frame, worked out once (the owner, Dec 15: "Why does the day before it suddenly just appear
+// for a second?", "flashing to chof aleph kislev for some reason then just to kislev"):
+//  - one change a day: the Hebrew line turns at sunset and the English one at midnight, so a day used to change twice; a short
+//    stretch in between (one line already on the next day, under 0.6 s) shows the next day whole
+//  - a stretch of full dates (or months) starts on the first day that stays up and ends on the last one: days passed through in
+//    under a second at either end (the day before Yud Nissan, 20 and 21 Kislev before 'Kislev') show the year (or month) instead
+// (days that roll by one after another inside a stretch, as in prison or on the road in 1812, still roll, once a day each)
+let DS = null;
+const rawLines = f => { const d = C.frames.date[f], shown = C.stop_date ? Math.min(d, Date.parse(C.stop_date + 'Z')) : d;
+  return dateFa(f) > 0 ? [dateHe(hebMs(f, shown), shown), dateEn(shown), vague(shown) ? 'm' : 'd'] : [YH[f] || '', String(new Date(shown).getUTCFullYear()), 'y']; };
+function settleDates() { const NF = C.frames.date.length, MIN = 60, HALF = 36, EDGE = 90;
+  DS = []; for (let f = 0; f < NF; f++) DS.push(rawLines(f));
+  const runs = () => { const R = []; for (let f = 0; f < NF; f++) { const s = DS[f], L = R[R.length - 1];
+    if (L && L.s[0] === s[0] && L.s[1] === s[1]) L.f1 = f; else R.push({ s, f0: f, f1: f }); } return R; };
+  const set = (r, s) => { for (let f = r.f0; f <= r.f1; f++) DS[f] = s; }, len = r => r.f1 - r.f0 + 1;
+  let R = runs();
+  // (days: only the evening, the Hebrew day already turned at sunset, goes over to the next day; months: a run under 0.2 s whose
+  // Hebrew and English months are each the same as a neighbour's)
+  const eve = f => HEVE && HEVE[f] && rawLines(f)[0] !== dateHe(C.frames.date[f], C.frames.date[f]);
+  for (let i = 1; i + 1 < R.length; i++) { const p = R[i - 1].s, r = R[i], n = R[i + 1].s;
+    if (r.s[2] === 'y' || n[2] !== r.s[2]) continue;
+    const half = r.s[2] === 'd' ? len(r) < HALF && eve(r.f0) && r.s[0] === n[0]
+      : len(r) < 12 && ((r.s[0] === n[0] && r.s[1] === p[1]) || (r.s[1] === n[1] && r.s[0] === p[0]));
+    if (half) { set(r, n); i++; } }
+  for (const k of ['d']) { R = runs();
+    for (let i = 0; i < R.length; i++) { if (R[i].s[2] !== k || (i > 0 && R[i - 1].s[2] === k)) continue;
+      let j = i; while (j + 1 < R.length && R[j + 1].s[2] === k) j++;          // the stretch: runs i..j
+      let a = i, cut = 0; while (a < j && i > 0 && len(R[a]) < MIN && cut + len(R[a]) <= EDGE) { cut += len(R[a]); set(R[a], R[i - 1].s); a++; }
+      let b = j; cut = 0; while (b > a && j + 1 < R.length && len(R[b]) < MIN && cut + len(R[b]) <= EDGE) { cut += len(R[b]); set(R[b], R[j + 1].s); b--; }
+      i = j; } } }
 // the box round the date's own text at frame f (both lines, whichever of year or full date is showing, and the year turning)
 const DBC = new Map();
 function dateBoxAt(f) { const d = C.frames.date[f], shown = C.stop_date ? Math.min(d, Date.parse(C.stop_date + 'Z')) : d, fa = dateFa(f);
-  const he = fa > 0 ? dateHe(hebMs(f, shown), shown) : '', en = fa > 0 ? dateEn(shown) : '', yh = fa < 1 ? (YH[f] || '') + '|' + (f > 0 ? YH[f - 1] || '' : '') : '', ye = fa < 1 ? String(new Date(shown).getUTCFullYear()) : '';
+  let he = fa > 0 ? dateHe(hebMs(f, shown), shown) : '', en = fa > 0 ? dateEn(shown) : '', yh = fa < 1 ? (YH[f] || '') + '|' + (f > 0 ? YH[f - 1] || '' : '') : '', ye = fa < 1 ? String(new Date(shown).getUTCFullYear()) : '';
+  if (DS) { [he, en] = DS[f]; yh = ''; ye = ''; }
   const key = he + '|' + en + '|' + yh + '|' + ye; let b = DBC.get(key); if (b) return b; let w = 0; g.save();
   g.direction = 'rtl'; g.font = `600 64px ${HEB}`; for (const t of [he, ...yh.split('|')]) if (t) w = Math.max(w, g.measureText(t).width);
   g.direction = 'ltr'; g.font = `400 30px ${SANS}`; for (const t of [en, ye]) if (t) w = Math.max(w, 2 + g.measureText(t).width);
@@ -962,13 +993,15 @@ function draw(t) {
   g.letterSpacing = '0px'; g.textAlign = 'left';
   // date
   const shown = C.stop_date ? Math.min(date, Date.parse(C.stop_date + 'Z')) : date;
-  if (fa < 1) { g.save();                                   // the year (the Hebrew one turns at Rosh Hashana, at once)
+  if (DS) { g.save(); g.direction = 'rtl'; g.font = `600 64px ${HEB}`; halo(g, DS[f][0], 64, 108, INK, 0.9, 12); g.direction = 'ltr';
+    g.font = `400 30px ${SANS}`; halo(g, DS[f][1], 66, 156, 'rgba(33,29,26,0.8)', 0.95, 12); g.restore(); }
+  else if (fa < 1) { g.save();                                   // the year (the Hebrew one turns at Rosh Hashana, at once)
     const k = 0, turn = 1;
     g.direction = 'rtl'; g.font = `600 64px ${HEB}`;
     if (turn < 1) { g.globalAlpha = (1 - fa) * (1 - turn); halo(g, YH[f - k - 1], 64, 108, INK, 0.9, 12); }
     g.globalAlpha = (1 - fa) * turn; halo(g, YH[f], 64, 108, INK, 0.9, 12); g.direction = 'ltr';
     g.globalAlpha = 1 - fa; g.font = `400 30px ${SANS}`; halo(g, String(new Date(shown).getUTCFullYear()), 66, 156, 'rgba(33,29,26,0.8)', 0.95, 12); g.restore(); }
-  if (fa > 0) { g.save(); g.globalAlpha = fa;
+  if (!DS && fa > 0) { g.save(); g.globalAlpha = fa;
     g.direction = 'rtl'; g.font = `600 64px ${HEB}`; halo(g, dateHe(hebMs(f, shown), shown), 64, 108, INK, 0.9, 12); g.direction = 'ltr';
     g.font = `400 30px ${SANS}`; halo(g, dateEn(shown), 66, 156, 'rgba(33,29,26,0.8)', 0.95, 12); g.restore(); }
   // caption
@@ -1048,9 +1081,12 @@ async function init() {
     for (let i = 0; i < Math.min(C.frames.date.length, YF + 40); i++) YH.push(hebYear(hebMs(i, C.frames.date[i]))); }
   if (C.full_dates) { const NF = C.frames.date.length, fi = d => { const t = Date.parse(d + 'Z'), i = C.frames.date.findIndex(x => x >= t); return i < 0 ? NF : i; };
     FA = new Float32Array(NF);
-    for (const [a, b] of C.full_dates) { const fa = fi(a), fb = fi(b);
+    // (a month-only stretch shows its months even outside the full-date stretches: mit's of 1813, 1825 and 1827 showed only the year)
+    const mo = C.month_only ? (Array.isArray(C.month_only[0]) ? C.month_only : [C.month_only]) : [];
+    for (const [a, b] of [...C.full_dates, ...mo]) { const fa = fi(a), fb = fi(b);
       for (let f = fa; f < fb; f++) FA[f] = 1; }
     YH = []; for (let i = 0; i < NF; i++) YH.push(hebYear(hebMs(i, C.frames.date[i]))); }
+  settleDates();
   for (let i = 0; i < C.frames.cam.length; i += 6) CAMS.push(C.frames.cam[i]);
   buildLabels(); labelTimeline();
   window.T = C.T; window.draw = draw; window.READY = true;

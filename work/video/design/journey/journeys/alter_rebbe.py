@@ -102,10 +102,13 @@ JOURNEY = {
            ('1778-02-01T12:00', '1783-08-02T08:00', 2.0), ('1783-08-09T12:00', '1783-08-19T08:00', 1.4),
            ('1783-08-26T12:00', '1788-01-01T00:00', 1.5), ('1788-01-01T00:00', '1789-01-01T00:00', 7.0), ('1789-01-01T00:00', '1789-09-19T12:00', 0.9),
            ('1789-09-21T00:00', '1793-01-15T00:00', 1.4), ('1793-01-15T00:00', '1795-11-01T00:00', 4.0), ('1795-11-01T00:00', '1796-12-19T12:00', 1.0),
-           ('1796-12-21T00:00', '1798-05-18T12:00', 2.0), ('1798-05-20T12:00', '1798-10-03T12:00', 1.0), ('1798-10-03T12:00', '1798-10-04T12:00', 1.6),
-           ('1798-10-18T12:00', '1798-11-25T00:00', 1.8),
+           ('1796-12-21T00:00', '1798-05-18T12:00', 4.8), ('1798-05-20T12:00', '1798-10-03T12:00', 1.0), ('1798-10-03T12:00', '1798-10-04T12:00', 1.6),
+           # (in prison: the days run by evenly under the vision, from the day he is in the fortress to Yud-Tes Kislev; the owner,
+           # Dec 15: "who said that the Maggid and the Baal Shem Tov told him that one day before he was released? ... have it as the
+           # date moves throughout his 53 days")
+           ('1798-10-18T12:00', '1798-10-28T00:00', 4.0), ('1798-10-28T00:00', '1798-11-25T00:00', 11.5),
            ('1798-11-25T00:00', '1798-11-27T06:00', 1.2), ('1798-11-27T06:00', '1798-11-28T12:00', 1.4), ('1798-11-28T12:00', '1798-12-01T12:00', 0.6),
-           ('1798-12-16T12:00', '1800-10-12T12:00', 1.6), ('1800-10-12T12:00', '1800-10-13T12:00', 1.4), ('1800-10-17T12:00', '1800-12-13T12:00', 1.4),
+           ('1798-12-16T12:00', '1800-10-12T12:00', 1.6), ('1800-10-12T12:00', '1800-10-13T12:00', 1.4), ('1800-10-17T12:00', '1800-12-13T12:00', 2.4),
            ('1800-12-15T12:00', '1801-03-22T12:00', 1.0), ('1801-03-25T00:00', '1801-07-19T12:00', 10.6), ('1801-07-19T12:00', '1801-07-20T08:00', 0.6),
            ('1801-07-25T12:00', '1803-11-19T12:00', 1.6), ('1803-11-21T00:00', '1812-06-01T00:00', 2.4), ('1812-06-01T00:00', '1812-06-23T18:00', 1.0),
            # (the crossing of the Niemen at Kovno, its first night and day at a walk; from then on the clock's pace in 1812 is one
@@ -115,9 +118,9 @@ JOURNEY = {
  'holds': [('1745-09-15T12:00', 8.4), ('1760-07-25T12:00', 2.6), ('1772-08-05T00:00', 1.2), ('1772-12-15T12:00', 2.9), ('1772-12-16T12:00', 5.6),
            ('1773-11-24T12:00', 4.5), ('1776-11-30T12:00', 3.0), ('1777-06-05T12:00', 6.6), ('1783-08-12T12:00', 1.6), ('1789-09-20T12:00', 5.8),
            ('1796-12-20T12:00', 2.6), ('1798-05-19T12:00', 10.0), ('1798-10-18T12:00', 1.9),
-           # (Peterburg, Kislev 5559: the vision on 18 Kislev, his last day in prison; the release on 19 Kislev at Minchah; Notkin's
-           # three hours, from then until after sunset; the chassidim find him once it is Chof Kislev)
-           ('1798-11-26T12:00', 13.2), ('1798-11-27T12:30', 3.6), ('1798-11-27T13:45', 13.4), ('1798-11-27T17:00', 8.4),
+           # (Peterburg, Kislev 5559: the release on 19 Kislev at Minchah; Notkin's three hours, from then until after sunset; the
+           # chassidim find him once it is Chof Kislev)
+           ('1798-11-27T12:30', 3.6), ('1798-11-27T13:45', 13.4), ('1798-11-27T17:00', 8.4),
            ('1800-10-17T12:00', 0.6), ('1800-12-14T12:00', 6.0), ('1801-03-23T20:00', 10.2), ('1801-07-24T12:00', 6.6),
            ('1803-11-20T12:00', 4.6), ('1812-12-27T12:00', 3.8)],
  'stop_date': '1812-12-27T12:00',
@@ -149,12 +152,12 @@ JOURNEY = {
   dict(text='Russia conquers the rest of White Russia and Lithuania', **{'from': '1793-01-15T00:00', 'to': '1795-11-01T00:00'}),
   dict(text='The Tanya is printed in Slavita', **{'from': '1796-12-19T16:00', 'to': '1796-12-20T15:00'}),
   dict(text="The Misnagdim inform on the Alter Rebbe to the Czarist authorities, accusing him of treason: they claim the tzedakah he sends to the chassidim in Eretz Yisroel is funding the Ottoman Empire, Russia's enemy", **{'from': '1798-05-18T21:00', 'to': '1798-05-19T19:30'}),
-  dict(text='The Alter Rebbe is arrested in Liozna and taken to Peterburg, where he is held in the Petropavlovsk fortress as a rebel against the crown', **{'from': '1798-10-04T00:00', 'to': '1798-10-18T18:00'}),
-  dict(text='In his cell, the Baal Shem Tov and the Maggid come to the Alter Rebbe. They tell him the arrest came from a kitrug milemaalah against his teaching Chassidus so openly. He asks whether, once freed, he should stop; on the contrary, they tell him, he should spread it even more', **{'from': '1798-11-25T16:00', 'to': '1798-11-26T15:00'}),
+  dict(text='The Alter Rebbe is arrested in Liozna and taken to Peterburg, where he is held in the Petropavlovsk fortress as a rebel against the crown', **{'from': '1798-10-04T00:00', 'to': '1798-10-18T12:00'}),
+  dict(text='In his cell, the Baal Shem Tov and the Maggid come to the Alter Rebbe. They tell him the arrest came from a kitrug milemaalah against his teaching Chassidus so openly. He asks whether, once freed, he should stop; on the contrary, they tell him, he should spread it even more', **{'from': '1798-10-28T00:00', 'to': '1798-11-25T12:00'}),
   dict(text='Yud-Tes Kislev: after 53 days in prison, the Alter Rebbe is released', **{'from': '1798-11-26T15:00', 'to': '1798-11-27T13:30'}),
   dict(text='He asks to be taken to the chassid Reb Mordechai of Liepli, but he is brought by mistake to the apartment below it, of Nota Notkin, one of the Misnagdim behind the informing. Notkin seats him and serves him tea, then rails against Chassidus and against the Alter Rebbe himself', **{'from': '1798-11-27T13:30', 'to': '1798-11-27T14:50'}),
   dict(text='Chof Kislev: the chassidim go looking for him, hear the shouting, and burst in. Those three hours, the Alter Rebbe tells them, were harder than all his days in prison', **{'from': '1798-11-27T15:30', 'to': '1798-11-27T19:00'}),
-  dict(text='The Alter Rebbe is arrested a second time, on graver charges, and taken to Peterburg', **{'from': '1800-10-13T06:00', 'to': '1800-10-17T18:00'}),
+  dict(text='The Alter Rebbe is arrested a second time, on graver charges, and taken to Peterburg', **{'from': '1800-10-13T06:00', 'to': '1800-10-17T12:00'}),
   dict(text='Freed, he is ordered by the government to live in Peterburg, far from his chassidim, while the Senate decides his case', **{'from': '1800-12-14T00:00', 'to': '1800-12-14T14:30'}),
   dict(text='On the night of Yud Nissan, Czar Paul is assassinated and his son Alexander takes the throne. That Nissan the new Czar gives the Alter Rebbe a certificate of complete freedom: he may live wherever he wishes', **{'from': '1801-03-23T18:40', 'to': '1801-03-24T06:00'}),
   dict(text='A chassid tells Prince Lubomirski, a powerful Polish nobleman, how much the chassidim are suffering. The prince meets the Alter Rebbe, and offers him a home in one of his own towns. The Alter Rebbe chooses Liadi', **{'from': '1801-03-25T00:00', 'to': '1801-07-19T12:00'}),
@@ -177,8 +180,13 @@ JOURNEY = {
             ('1763-06-01T00:00', 'mezritch'), ('1766-06-01T00:00', 'home'), ('1771-09-01T00:00', 'wide'), ('1772-11-20T00:00', 'anipoli'),
             ('1773-07-01T00:00', 'home'), ('1774-02-01T00:00', 'vilna'), ('1775-06-01T00:00', 'horodok'), ('1777-03-01T00:00', 'mohilev'), ('1777-06-05T12:00', 'mohclose', 0.8), ('1777-06-25T08:00', 'mohilev', 0.2),
             ('1780-06-01T00:00', 'minsk'), ('1785-06-01T00:00', 'home'), ('1792-06-01T00:00', 'parts'), ('1796-06-01T00:00', 'slavita'),
-            ('1797-12-01T00:00', 'inform'), ('1798-10-04T12:00', 'peterburg', 0.2), ('1798-11-05T00:00', 'pbclose'), ('1798-11-29T12:00', 'peterburg'),
-            ('1798-12-16T12:00', 'home', 0.8), ('1800-10-13T12:00', 'peterburg', 0.2), ('1800-10-17T12:00', 'pbclose', 0.8),
+            ('1796-12-21T00:00', 'inform', 0.0),  # (straight after the Tanya caption, so the move is over, Minsk off the bottom, before the
+           # informing caption comes up: started later, it brought Minsk up against the caption's text)
+            ('1798-10-04T12:00', 'peterburg', 0.2), ('1798-10-19T00:00', 'pbclose'),  # (in on Peterburg once he is there, between the captions: under one, the names round Liozna slid down through its text)
+            ('1798-11-29T12:00', 'peterburg'),
+            ('1798-12-16T12:00', 'home', 0.8), ('1800-10-13T12:00', 'peterburg', 0.2), ('1800-10-17T14:00', 'pbclose', 0.0),  # (in on Peterburg once he is there, between the captions, as in 1798: started
+           # early, while he was still on the road, the pull-in brought Liozna's names down through the arrest caption)
+           
             ('1801-07-22T10:00', 'pbmid'), ('1801-07-24T12:00', 'liadi', 0.8), ('1808-01-01T00:00', 'invade'), ('1812-08-01T00:00', 'f1', 0.5, 0.95), ('1812-09-08T00:00', 'f2'),
             ('1812-10-22T00:00', 'f3'), ('1812-11-25T00:00', 'end')],
  # ('close' sits west of Liozna, so RUSSIAN EMPIRE is wholly off the picture there, not cut off at its edge; 'mohilev' low
@@ -198,10 +206,10 @@ JOURNEY = {
  # into the end of Lubavitch's name from any further out. 'home' low enough that Minsk, at its bottom left, is clear of the
  # caption; in close on Mohilev for its captions, which Mohilev sat under from the view of the whole road there)
  'cam_sigma2': 0.3, 'ydrop': 0, 'zmax': 3.0, 'fit': (0.8, 0.78),
- # (his dot may come up to 0.15 of the picture while he is taken to Peterburg in 1798: at the plain 0.19 the camera held Peterburg
+ # (his dot may come up to 0.15 of the picture while he is taken to Peterburg, in 1798 and in 1800: at the plain 0.19 the camera held Peterburg
  #  down at the top of the box, and Lubavitch's name, five degrees south, sank onto the caption as the camera started in on
  #  Peterburg, which left Lubavitch a bare dot under Liozna from 1794 to the end of 1798)
- 'safe_at': [('1798-10-04T00:00', '1798-10-19T00:00', (0.16, 0.15, 0.84, 0.79))],
+ 'safe_at': [('1798-10-04T00:00', '1798-10-19T00:00', (0.16, 0.15, 0.84, 0.79)), ('1800-10-13T00:00', '1800-10-18T00:00', (0.16, 0.15, 0.84, 0.79))],
  # (the country names where this clip puts them, not each country's middle: the Russian Empire's is far to the east of
  # anything here; Poland-Lithuania's moves into what is left of it in 1793 and goes with it in 1795)
  'country_middle': False,
@@ -210,7 +218,9 @@ JOURNEY = {
  # leaves Liozna to the south-west for it)
  # (Haditch above to the left (Dec 15): off the grey line from Piena, and as the Mitteler Rebbe's clip has it from its start, off
  # the road west of 1813)
- 'sides': {'Liozna': 2, 'Lubavitch': 0, 'Vitebsk': 1, 'Horodok': 3, 'Mezhibuzh': 3, 'Mezritch': 5, 'Haditch': 3},
+ # (Minsk, the vikuach of 1783: off the map from Tammuz 5558, while the camera has it off the bottom of the picture: on the way
+ # to Peterburg, in 1798 and 1800, its dot stood in the caption's text, under 'is')
+ 'sides': {'Minsk': [('1745-09-15T00:00', 1), ('1798-07-01T00:00', -1)], 'Liozna': 2, 'Lubavitch': 0, 'Vitebsk': 1, 'Horodok': 3, 'Mezhibuzh': 3, 'Mezritch': 5, 'Haditch': 3},
  # (Mezhibuzh above left: clear of the birth caption; Mezritch below left, clear of the way home from Mohilev, east of it)
  # (RUSSIAN EMPIRE named only from 1801, north of Moskva, between Tver and Vladimir, clear of the road to Moscow and its towns in
  # 1812, and wholly on the picture or wholly off it in each view; it comes in while the camera is close on Peterburg, far from it. Before that no one spot works: between the views out to the partitions

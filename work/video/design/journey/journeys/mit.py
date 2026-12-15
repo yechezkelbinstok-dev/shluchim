@@ -63,7 +63,9 @@ JOURNEY = {
  'carry': {'clip': 'alter_rebbe', 'trip': '1812', 'hold': 0.6, 'fade': 1.2},
  'full_dates': [('1812-12-27T00:00', '1812-12-27T13:00'), ('1813-09-12T12:00', '1813-09-14T12:00'), ('1825-10-09T12:00', '1825-10-12T00:00'),
                 ('1825-11-19T12:00', '1825-11-22T00:00'), ('1827-11-27T12:00', '1827-12-01T00:00')],
- 'month_only': [('1813-06-05T00:00', '1813-07-03T00:00'), ('1825-05-24T00:00', '1825-09-02T12:00'), ('1827-09-01T00:00', '1827-10-22T00:00')],
+ # (the months, where the days are not known: Sivan 5573 to its end, no 'Tammuz' or 'July' for a moment as he nears Shklov;
+ # in 1827 up to Tes Kislev, with no year between Cheshvan and the full date)
+ 'month_only': [('1813-06-05T00:00', '1813-06-28T12:00'), ('1825-05-24T00:00', '1825-09-02T12:00'), ('1827-09-01T00:00', '1827-11-27T12:00')],
  'legs': [
   # 1813: Kremenchug to Lubavitch
   dict(a='Kremenchug', b='Haditch', mode='wagon', trip='1813', dep=T('1813-06-07'), arr=A('1813-06-10')),
@@ -203,8 +205,10 @@ JOURNEY = {
  'town_at': {'Piena': ['1812-12-27T12:00'], 'Livni': ['1812-12-27T12:00'], 'Yeletz': ['1812-12-27T12:00'], 'Tambov': ['1812-12-27T12:00']},
  # (Niezhin as a town, as the Alter Rebbe's clip has it on the picture as this one starts)
  'key': ['Lubavitch', 'Haditch'],
- # (the Chabad capital, drawn biggest: Kremenchug, where he accepts the nesius, until he settles in Lubavitch, Ches-Yud Elul)
- 'hq': [('1812-12-27T00:00', 'Kremenchug'), ('1813-09-13T12:00', 'Lubavitch')],
+ # (the Chabad capital, drawn biggest: Lubavitch, from when he settles there, Ches-Yud Elul 5573; Kremenchug, where he only
+ # stays until the summer, an ordinary town: the owner, Dec 15, "the way Kremenchug just fucking goofily appears as a big city
+ # makes no fucking sense")
+ 'hq': [('1813-09-13T12:00', 'Lubavitch')],
  'importance': ['Lubavitch', 'Haditch', 'Niezhin', 'Kremenchug', 'Shklov', 'Vitebsk', 'Karlsbad', 'Königsberg', 'Posen', 'Teplitz', 'Liozna'],
  # (the sizes, as in alter_rebbe: bold for Haditch, the Alter Rebbe's ohel; the middle size for Kremenchug once he leaves it, Liozna and
  #  Liadi, the capitals before, Vitebsk, where he is held and questioned in 1825-26, and Lubavitch before it is the capital; the
