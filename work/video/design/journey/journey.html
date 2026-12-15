@@ -422,7 +422,7 @@ const alphaAt = (L, s) => { const u = zgf(s), i = Math.floor(u), j = Math.min(ZG
 const areaOf = o => o.kind === 'country' ? ((C.country_area || {})[o.text] ?? 1e15) : 0;
 const byWeight = (a, b) => a.prio - b.prio || a.rank - b.rank || areaOf(b) - areaOf(a) || b.w - a.w;
 function labelTimeline() {
-  const NF = C.frames.cam.length, order = LAB.slice().sort(byWeight), MX = 300, IN = 40, FD = 24, ZS = C.town_zoom_slack || 1.25;   // (journey.py 'town_zoom_slack': fr1940's New England towns, on the picture from 1.52 as the camera closes in on New York)
+  const NF = C.frames.cam.length, order = LAB.slice().sort(byWeight), MX = 300, IN = 40, FD = 24, ZS = C.town_zoom_slack || 1.25, CARRYN = new Set((C.carry && C.carry.names) || []);   // (journey.py 'town_zoom_slack': fr1940's New England towns, on the picture from 1.52 as the camera closes in on New York)
   const CO = new Float32Array(NF), SI = new Float32Array(NF), OX = new Float32Array(NF), OY = new Float32Array(NF), SC = new Float32Array(NF);
   for (let f = 0; f < NF; f++) { const [cx, cy, s, rot = 0] = C.frames.cam[f]; CO[f] = Math.cos(rot) * s; SI[f] = Math.sin(rot) * s; SC[f] = s;
     OX[f] = SW / 2 - (CO[f] * cx - SI[f] * cy); OY[f] = SH / 2 - (SI[f] * cx + CO[f] * cy); }
@@ -449,6 +449,10 @@ function labelTimeline() {
         if (!any) hv[bf] = 1; }
       for (let f = 0; f < NF;) { if (!near[f]) { f++; continue; } let e = f, h = false; while (e < NF && near[e]) { h = h || !!hv[e]; e++; }
         if (!h) near.fill(0, f, e); f = e; } }
+    // ('carry': the clip before ended with this name on the picture or not; from that picture on, only until the name first goes
+    // wholly off the picture is it held to that: from there on it is judged afresh, as one coming onto the picture. Its stretch
+    // near the picture would otherwise run on for minutes and be lost for some edge or caption far on, the name going at the cut)
+    if (C.carry && near[0]) { let s = 0; while (s < NF && near[s] && on[s]) s++; if (s < NF && near[s]) near[s] = 0; }
     // a name cut off at the edge of the picture for more than a moment (the camera standing still with it half out: Harrisburg and
     // Washington as pl1939 ends, Denmark in the Poland view) is not on the map there; it comes in once it is wholly on the picture.
     // Sliding past the edge as the camera moves (under PASS/2 frames) it stays
@@ -567,6 +571,13 @@ function labelTimeline() {
       // a country or region's name the camera only sweeps past (on screen under 1.5 s, not at the start or end) is left
       // off rather than flashed in and out (Nazi Germany for 0.4 s as fr1940 pulls back to the Atlantic)
       if (ok && (soft || L.kind === 'town') && f > 0 && e < NF) { let n = 0; for (let k = f; k < e; k++) n += on[k]; if (n < 90) ok = false; }   // (and a town)
+      // ('carry': on the first frame only what the clip before has on its last (and the name of the place he starts from, which
+      //  comes in as that clip's line goes); a name of that picture that cannot stay goes with that line, over the same time)
+      const c0 = C.carry && f === 0 && on[0], cin = c0 && (CARRYN.has(L.text) || L.text === C.carry.first);
+      if (c0 && !cin) ok = false;
+      if (c0 && cin && !ok && L.kind !== 'place') { const h0 = Math.round(C.carry.hold * FPS), h1 = Math.round((C.carry.hold + C.carry.fade) * FPS);
+        for (let k = f; k < Math.min(e, h1); k++) { v[k] = 1; if (on[k] && !glid(k)) at[k].push([xs[k], ys[k], L, [B0[k], B1[k], B2[k], B3[k]], mine(k)]); a[k] = k < h0 ? 1 : 1 - ease((k - h0) / (h1 - h0)); }
+        L.carried = 'fades'; f = e; continue; }
       if (ok) take(f, e, FD, FD);
       else if (L.kind === 'place' || L.kind === 'mark' || L.slide) {
         // a stop that cannot be there the whole time (round Tel Aviv, crowded until the camera closes in) is named wherever it
@@ -582,6 +593,10 @@ function labelTimeline() {
           const keep = (sts[i][1] - sts[i][0] > sts[i - 1][1] - sts[i - 1][0]) ? i : i - 1; sts.splice(keep === i ? i - 1 : i, 1); i = Math.max(1, i - 1); }
         // (each such stretch starts and ends with the name off the picture, so it comes and goes there at once: a half-second fade
         // at its ends could still be seen if it had only just gone off the picture)
+        if (c0 && !cin) for (let i = sts.length - 1; i >= 0; i--) if (sts[i][0] === 0) sts.splice(i, 1);
+        if (c0 && cin && !sts.some(x => x[0] === 0)) { const h0 = Math.round(C.carry.hold * FPS), h1 = Math.round((C.carry.hold + C.carry.fade) * FPS);
+          for (let k = 0; k < Math.min(e, h1); k++) { v[k] = 1; if (on[k] && !glid(k)) at[k].push([xs[k], ys[k], L, [B0[k], B1[k], B2[k], B3[k]], mine(k)]); a[k] = k < h0 ? 1 : 1 - ease((k - h0) / (h1 - h0)); }
+          L.carried = 'fades'; }
         for (const [k, q] of sts) take(k, q, 1, 1); }
       f = e; }
     L.vt = v; L.af = a; }

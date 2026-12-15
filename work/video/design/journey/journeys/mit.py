@@ -53,7 +53,7 @@ JOURNEY = {
  'start': '1812-12-27T12:00',
  # (the films's join: azr's last trip, the flight of 1812 and the way to Haditch, and his dot there, as azr leaves them)
  'carry': {'clip': 'azr', 'trip': '1812', 'hold': 0.6, 'fade': 1.2},
- 'full_dates': [('1812-12-27T00:00', '1812-12-28T12:00'), ('1813-09-12T12:00', '1813-09-14T12:00'), ('1825-10-09T12:00', '1825-10-12T00:00'),
+ 'full_dates': [('1812-12-27T00:00', '1812-12-27T13:00'), ('1813-09-12T12:00', '1813-09-14T12:00'), ('1825-10-09T12:00', '1825-10-12T00:00'),
                 ('1825-11-19T12:00', '1825-11-22T00:00'), ('1827-11-27T12:00', '1827-12-01T00:00')],
  'month_only': [('1813-06-05T00:00', '1813-07-03T00:00'), ('1825-05-24T00:00', '1825-09-01T00:00'), ('1827-09-01T00:00', '1827-10-22T00:00')],
  'legs': [
@@ -106,13 +106,14 @@ JOURNEY = {
  ],
  'route_fade': (0.6, 0.8),
  'heb_sunset': True,
- 'stay': (0.3, 0.2), 'speed': 300, 'cam_speed': 450, 'passes': 8, 'ramp': 0.6, 'run_floor': 1.2, 'tail': 3.0,
+ 'stay': (0.2, 0.12), 'speed': 300, 'cam_speed': 450, 'passes': 8, 'ramp': 0.5, 'run_floor': 0.9, 'tail': 3.0,
  # (the long stays with a caption up: as long as it takes to read it)
  'spans': [('1812-12-28T12:00', '1813-06-01T00:00', 4.0), ('1813-07-01T16:00', '1813-09-10T08:00', 1.6),
            ('1814-10-01T00:00', '1814-10-28T08:00', 3.4), ('1821-01-01T00:00', '1821-05-01T08:00', 3.4),
            ('1825-05-20T00:00', '1825-05-25T08:00', 2.4), ('1825-08-30T16:00', '1825-09-02T08:00', 6.6),
            ('1825-10-11T16:00', '1825-11-19T12:00', 4.0), ('1827-10-20T16:00', '1827-11-27T12:00', 1.6)],
- 'holds': [('1813-09-13T12:00', 3.0), ('1825-06-20T16:00', 2.6), ('1825-10-10T09:00', 2.0), ('1825-11-20T12:00', 2.8),
+ # (24 Teves held while the Alter Rebbe's last trip goes and the Mitteler Rebbe's dot comes in, the date as the clip before left it)
+ 'holds': [('1812-12-27T12:00', 2.2), ('1813-09-13T12:00', 3.0), ('1825-06-20T16:00', 2.6), ('1825-10-10T09:00', 2.0), ('1825-11-20T12:00', 2.8),
            ('1827-09-15T16:00', 3.0), ('1827-11-28T12:00', 6.6)],
  'captions': [
   dict(text='The Mitteler Rebbe accepts the nesius in Kremenchug', **{'from': '1812-12-28T12:00', 'to': '1813-06-01T00:00'}),
@@ -131,14 +132,22 @@ JOURNEY = {
   dict(text="The Mitteler Rebbe goes to the Alter Rebbe's ohel in Haditch for Rosh Hashana", **{'from': '1827-09-05T08:00', 'to': '1827-10-16T08:00'}),
   dict(text="Tes Kislev: histalkus of the Mitteler Rebbe in Niezhin, on his 54th birthday, on the way back from the Alter Rebbe's ohel. He is buried in Niezhin", **{'from': '1827-11-27T18:00', 'to': '1827-12-01T00:00'}),
  ],
- 'views': {'end': (33.0, 49.8, 37.4, 52.2), 'kremen': (31.4, 48.4, 35.8, 51.2), 'north': (28.6, 48.6, 35.2, 55.4),
-           'home': (27.1, 52.1, 32.3, 56.3), 'south': (28.0, 48.7, 34.6, 55.4), 'west': (12.2, 49.8, 31.6, 56.0),
-           'vitebsk': (29.4, 54.4, 31.8, 55.6), 'last': (29.0, 49.9, 34.8, 55.2)},
- 'camera': [('1812-12-27T12:00', 'end'), ('1813-01-20T00:00', 'kremen'), ('1813-06-01T00:00', 'north'), ('1813-10-01T00:00', 'home'),
-            ('1818-06-25T00:00', 'south'), ('1818-08-10T00:00', 'home'), ('1825-05-20T00:00', 'west'), ('1825-08-31T00:00', 'home'),
-            ('1825-10-08T00:00', 'vitebsk'), ('1825-11-25T00:00', 'home'), ('1827-07-15T00:00', 'last')],
+ # (no further out than 1.0, where the map's smaller towns are named: the towns named on the picture as the Alter Rebbe's clip
+ # ends are named on into this one, and a name may not go while it is on the picture; so the camera goes along with him on the
+ # long journeys, Kremenchug to Lubavitch, 1818 and 1825, rather than pulling back over the whole of each; from Kremenchug to
+ # Lubavitch in one move, through his stop at Haditch: standing there, the names at the bottom of the picture stood under the
+ # caption, and were lost from the start)
+ 'views': {'end': (33.0, 49.8, 37.4, 52.2), 'kremen': (31.6, 48.6, 35.6, 51.0), 'mid': (29.9, 50.3, 34.3, 54.5, 1.05),
+           'home': (27.4, 53.6, 32.6, 56.9, 1.25), 'lit': (21.0, 52.6, 31.4, 56.0, 1.0), 'west': (12.4, 49.6, 21.0, 55.2, 1.0),
+           'vitebsk': (29.4, 54.4, 31.8, 55.6, 2.0), 'last': (29.6, 50.2, 34.4, 55.0, 1.0)},
+ 'camera': [('1812-12-27T12:00', 'end'), ('1813-01-20T00:00', 'kremen'), ('1813-06-14T00:00', 'home'),
+            ('1818-07-06T00:00', 'kremen'), ('1818-07-31T00:00', 'home'),
+            ('1825-05-26T00:00', 'lit'), ('1825-06-11T00:00', 'west'), ('1825-08-15T00:00', 'lit'), ('1825-08-28T00:00', 'home'),
+            ('1825-10-08T00:00', 'vitebsk'), ('1825-11-25T00:00', 'home'), ('1827-07-20T00:00', 'last')],
  'cam_sigma2': 0.3, 'ydrop': 0, 'zmax': 3.0, 'fit': (0.8, 0.78),
  'country_middle': False,
+ # (the sides the Alter Rebbe's clip has them on as it ends: Haditch left, Niezhin, Homel and Bratslav right)
+ 'sides': {'Haditch': 1, 'Niezhin': 0, 'Homel': 0, 'Bratslav': 0},
  # (as on azr's last picture: RUSSIAN EMPIRE north of Moskva, off this clip's views, until the journey west of 1825, when it
  # comes over Lithuania; the T'chum's name in the middle of its part on the picture)
  'labels_hide': ['RUSSIAN EMPIRE'],
@@ -148,7 +157,8 @@ JOURNEY = {
  'pale': 'out/w1813_pale.json', 'labels_style': {'T’CHUM HAMOSHAV': 'pale'},
  # (the towns of the Alter Rebbe's flight, named on azr's last picture: named here too until the camera leaves them)
  'town_at': {'Piena': ['1812-12-27T12:00'], 'Livni': ['1812-12-27T12:00'], 'Yeletz': ['1812-12-27T12:00'], 'Tambov': ['1812-12-27T12:00']},
- 'key': ['Lubavitch', 'Haditch', 'Niezhin'],
+ # (Niezhin as a town, as the Alter Rebbe's clip has it on the picture as this one starts)
+ 'key': ['Lubavitch', 'Haditch'],
  'importance': ['Lubavitch', 'Haditch', 'Niezhin', 'Kremenchug', 'Shklov', 'Vitebsk', 'Karlsbad', 'Königsberg', 'Posen', 'Teplitz', 'Liozna'],
- 'small': ['Beshenkovitch', 'Bichov', 'Rogatchov', 'Minsk', 'Liepli', 'Bobruisk', 'Nevel', 'Velizh', 'Homel', 'Borisov'],
+ 'small': ['Niezhin', 'Beshenkovitch', 'Bichov', 'Rogatchov', 'Minsk', 'Liepli', 'Bobruisk', 'Nevel', 'Velizh', 'Homel', 'Borisov'],
 }

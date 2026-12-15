@@ -217,6 +217,8 @@ def region_moves(J, q, cam, caps, path, dist, places, towns, labels):
                     if contains_xy(g, x, y): out.append((math.hypot(sp[0] - ref[0], sp[1] - ref[1]), (x, y), sp))
         return [(xy, sp) for d__, xy, sp in sorted(out)[:n]]
     pos = first = None; mvs, last = [], -10 ** 9
+    # ('carry': a name the clip before left on the picture starts where it stood there)
+    if q.get('_start'): pos = first = tuple(q['_start']); print(f"  {q['name']}: from 0.0s where the clip before left it", file=sys.stderr)
     for hi, (a, b) in enumerate(hs):
         fs = list(range(a, b, 6)) + [b - 1]; fm = (a + b) // 2; parts = vis_parts(fm); cands = []; why = ''
         pb = hs[hi - 1][1] if hi > 0 else f0
@@ -617,7 +619,19 @@ def carry_from(J, px):
         if len(pts) > 1: segs.append({'pts': [[round(a, 1), round(b, 1)] for a, b in pts], 'col': L.get('col')})
     end = segs[-1]['pts'][-1]
     a = J['legs'][0]['a']
-    return {'segs': segs, 'dot': end, 'dot_col': segs[-1]['col'], 'hold': cr.get('hold', 0.5), 'fade': cr.get('fade', 1.0), 'first': J.get('labels', {}).get(a, a)}
+    # (and where that clip's camera ended, so this one's first frame is its last picture; and where its region names stood then,
+    #  each at the end of its last glide, so they start from there)
+    c0 = P['frames']['cam'][-1]; cam = mv(c0[0], c0[1]) + [math.log(c0[2])]
+    spots = {}
+    for q in P.get('labels_add', []):
+        x_, y_ = q['x'], q['y']
+        for m_ in q.get('moves', []): x_, y_ = m_[1], m_[2]
+        spots[q['name']] = [round(v, 1) for v in mv(x_, y_)]
+    # (the names on its last picture, from lastnames.js: on this clip's first frame only these are named)
+    nf = f"out/{cr['clip']}_lastnames.json"
+    if not os.path.exists(nf): sys.exit(f'carry: {nf} missing (CLIP={cr["clip"]} node lastnames.js)')
+    return {'segs': segs, 'dot': end, 'dot_col': segs[-1]['col'], 'hold': cr.get('hold', 0.5), 'fade': cr.get('fade', 1.0), 'first': J.get('labels', {}).get(a, a),
+            'cam': cam, 'spots': spots, 'names': json.load(open(nf))}
 
 def build(J):
     S = {s['name']: s for s in json.load(open('frames.json'))}[J['canvas']]; W, H = S['W'], S['H']
@@ -942,6 +956,11 @@ def build(J):
                 # (with 'carry', not on the first frames, while his dot is still coming in: the camera stands where the clip
                 #  before it left it, so the cut between them does not show)
                 for c in range(2): cam[:, c] += 1.3 * np.convolve(np.pad(fix[:, c], (3 * ks, 3 * ks), mode='edge'), kw, mode='valid') * wsafe
+        # ('carry': the first frame is the last picture of the clip before, its camera exactly, and this clip's own camera takes
+        #  over from it as that clip's line goes)
+        if CARRY:
+            u_ = np.clip((np.arange(NF) / FPS - CARRY['hold']) / (CARRY['fade'] + 0.6), 0, 1); u_ = (u_ * u_ * (3 - 2 * u_))[:, None]
+            cam = np.array(CARRY['cam'])[None, :] * (1 - u_) + cam * u_
         out_cam = []
         for cx, cy, lz in cam:
             r = 0.0
@@ -952,6 +971,7 @@ def build(J):
             out_cam.append([round(min(max(cx, hx), W - hx), 2), round(min(max(cy, hy), H - hy), 2), round(z, 5), round(r, 5)])
         return out_cam
 
+    CARRY = carry_from(J, px)
     if J.get('speed'):                                  # timing and camera depend on each other: a few passes settle them
         zs = lambda d: np.full(len(d), J.get('z_guess', 3.0))
         for it in range(J.get('passes', 6)):
@@ -1042,9 +1062,10 @@ def build(J):
         for q in labels_add:
             if (J.get('labels_style') or {}).get(q['name']) != 'pale': continue
             q['_vers'] = [(fidx(v['d']), v) for v in PV_]
+            if CARRY and q['name'] in CARRY['spots'] and q['f0'] == 0: q['_start'] = CARRY['spots'][q['name']]
             r_ = region_moves(J, q, out_cam, caps, path, dist, list(places.values()), [(t[0], t[1], t[2]) for t in CV_.get('towns', [])],
                               [l for l in CV_.get('labels', []) if l[2] not in (J.get('labels_hide') or [])] + [[o['x'], o['y'], o['name'], 'add'] for o in labels_add if o is not q])
-            del q['_vers']
+            del q['_vers']; q.pop('_start', None)
             if r_: q['x'], q['y'], q['moves'] = r_
     # a country's name put at a place of the itinerary's choosing ('label_xy': {name: (lon, lat)}; Nazi Germany in the France
     # clip, where the sharper map's own spot is at the far west of the country)
@@ -1098,7 +1119,7 @@ def build(J):
             # ('route_fade': [hold, fade] seconds: each trip's line goes away once he is there, in a clip of separate trips years apart
             #  (the Alter Rebbe's; the owner, Dec 15: "Why can't he just go to a place and then the line goes away?"), not in a tour,
             #  whose lines stay. A leg's 'trip' ties legs into one trip, whose line goes when the last of them is done)
-            'route_fade': J.get('route_fade'), 'carry': carry_from(J, px),
+            'route_fade': J.get('route_fade'), 'carry': {k_: v_ for k_, v_ in CARRY.items() if k_ not in ('cam', 'spots')} if CARRY else None,
             # ('pale': the Pale of Settlement's outline, version by version (pale_dated.py), each coming in on its date like a
             # border change; 'labels_style': {name: 'pale'}, an added name drawn in the Pale's own warm italic)
             'pale': json.load(open(J['pale'])) if J.get('pale') else None, 'labels_style': J.get('labels_style', {}),
