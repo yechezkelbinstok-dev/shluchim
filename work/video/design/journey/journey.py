@@ -598,6 +598,27 @@ def after_sunset(t, lon, lat, tz=None):
     local = t.hour * 60 + t.minute + t.second / 60
     return local - zone * 60 >= set_utc
 
+def carry_from(J, px):
+    """'carry': {'clip': NAME, 'trip': TRIP, 'hold': s, 'fade': s}: the clip before this one in the film ends with the line of
+    its last trip and its man's dot still drawn. This clip opens on that same picture, so its first frame takes them over
+    (from out/NAME_clip.json, moved onto this canvas through degrees) and lets them go after 'hold', over 'fade' seconds, as a
+    trip's line goes in a clip with 'route_fade' (the film is one film: azr into mit, the owner)"""
+    cr = J.get('carry')
+    if not cr: return None
+    P = json.load(open(f"out/{cr['clip']}_clip.json"))
+    S0 = {s['name']: s for s in json.load(open('frames.json'))}[P['canvas']]
+    T0 = Transformer.from_crs(S0['proj'], 'EPSG:4326', always_xy=True); F0 = Transformer.from_crs('EPSG:4326', S0['proj'], always_xy=True)
+    xc0, yc0 = F0.transform(*S0['center']); k0 = S0['k'] / 1000
+    mv = lambda x, y: px(*T0.transform((x - S0['W'] / 2) / k0 + xc0, yc0 - (y - S0['H'] / 2) / k0))
+    D, segs = P['pathd'], []
+    for L in P['legs']:
+        if str(L['trip']) != str(cr['trip']): continue
+        pts = [mv(*p) for p, d in zip(P['path'], D) if L['d0'] - 1e-6 <= d <= L['d1'] + 1e-6]
+        if len(pts) > 1: segs.append({'pts': [[round(a, 1), round(b, 1)] for a, b in pts], 'col': L.get('col')})
+    end = segs[-1]['pts'][-1]
+    a = J['legs'][0]['a']
+    return {'segs': segs, 'dot': end, 'dot_col': segs[-1]['col'], 'hold': cr.get('hold', 0.5), 'fade': cr.get('fade', 1.0), 'first': J.get('labels', {}).get(a, a)}
+
 def build(J):
     S = {s['name']: s for s in json.load(open('frames.json'))}[J['canvas']]; W, H = S['W'], S['H']
     T = Transformer.from_crs('EPSG:4326', S['proj'], always_xy=True); xc, yc = T.transform(*S['center']); k = S['k'] / 1000
@@ -898,6 +919,7 @@ def build(J):
             PXY = np.array([[p[0], p[1]] for p in path], float); hxy = np.stack([np.interp(dist, pd_, PXY[:, 0]), np.interp(dist, pd_, PXY[:, 1])], 1)
             sx0, sy0, sx1, sy1 = J.get('safe', (0.16, 0.19, 0.84, 0.79)); bx0, bx1, by0, by1 = (sx0 - 0.5) * SW, (sx1 - 0.5) * SW, (sy0 - 0.5) * SH, (sy1 - 0.5) * SH
             ks = int(0.6 * FPS); kw = np.exp(-np.arange(-3 * ks, 3 * ks + 1)**2 / (2 * ks * ks)); kw /= kw.sum()
+            cr_ = J.get('carry'); u_ = np.clip((np.arange(NF) / FPS - cr_.get('hold', 0.5)) / cr_.get('fade', 1.0), 0, 1) if cr_ else np.ones(NF); wsafe = u_ * u_ * (3 - 2 * u_)
             # ('keep_in': a stop's dot kept inside a box of the picture between two dates, where the camera would otherwise stand
             #  with its name half out at the edge, which would leave the stop unnamed when he gets there: Washington at the left
             #  edge as he lands in New York in rr1930)
@@ -917,7 +939,9 @@ def build(J):
                     ex = ex + m_ * np.where(qx < a0, a0 - qx, np.where(qx > a1, a1 - qx, 0.0)); ey = ey + m_ * np.where(qy < b0, b0 - qy, np.where(qy > b1, b1 - qy, 0.0))
                 worst = float(max(np.abs(ex).max(), np.abs(ey).max())); fix = np.stack([-(c_ * ex + s_ * ey) / z, -(-s_ * ex + c_ * ey) / z], 1)
                 if worst < 2: break
-                for c in range(2): cam[:, c] += 1.3 * np.convolve(np.pad(fix[:, c], (3 * ks, 3 * ks), mode='edge'), kw, mode='valid')
+                # (with 'carry', not on the first frames, while his dot is still coming in: the camera stands where the clip
+                #  before it left it, so the cut between them does not show)
+                for c in range(2): cam[:, c] += 1.3 * np.convolve(np.pad(fix[:, c], (3 * ks, 3 * ks), mode='edge'), kw, mode='valid') * wsafe
         out_cam = []
         for cx, cy, lz in cam:
             r = 0.0
@@ -1074,7 +1098,7 @@ def build(J):
             # ('route_fade': [hold, fade] seconds: each trip's line goes away once he is there, in a clip of separate trips years apart
             #  (the Alter Rebbe's; the owner, Dec 15: "Why can't he just go to a place and then the line goes away?"), not in a tour,
             #  whose lines stay. A leg's 'trip' ties legs into one trip, whose line goes when the last of them is done)
-            'route_fade': J.get('route_fade'),
+            'route_fade': J.get('route_fade'), 'carry': carry_from(J, px),
             # ('pale': the Pale of Settlement's outline, version by version (pale_dated.py), each coming in on its date like a
             # border change; 'labels_style': {name: 'pale'}, an added name drawn in the Pale's own warm italic)
             'pale': json.load(open(J['pale'])) if J.get('pale') else None, 'labels_style': J.get('labels_style', {}),

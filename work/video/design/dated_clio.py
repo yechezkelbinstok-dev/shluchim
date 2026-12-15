@@ -13,7 +13,7 @@ warnings.filterwarnings('ignore', category=DeprecationWarning)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 REPO = sys.argv[1]; sys.path.insert(0, os.path.join(REPO, 'work', 'history'))
 from pyproj import Transformer
-from shapely.geometry import Polygon, LineString, Point, box
+from shapely.geometry import Polygon, LineString, Point, box, shape
 from shapely.ops import unary_union, transform, split
 from borders_from_fills import border_lines
 from clio_sets import topo, polities
@@ -57,6 +57,22 @@ EVENTS = [
     ('1812-05-28', 'Principality of Moldavia', 1805, 'Russian Empire', 1814),
     ('1812-05-28', 'Ottoman Empire', 1805, 'Russian Empire', 1814),
 ]
+# The Mitteler Rebbe's map (w1813) goes on from there. Its fills are Cliopatria's 1745, so the names of 1745 that had changed by
+# 1813 are put right first (no line moves: the land is the same, and the clip never shows the west before 1825)
+RENAME_1813 = {'Electorate of Saxony': 'Kingdom of Saxony', 'Duchy of Bavaria': 'Kingdom of Bavaria',
+               'Kingdom of Great Britain': 'United Kingdom', 'Electorate of Hanover': 'Kingdom of Hanover'}
+# Then the Final Act of the Congress of Vienna, 9 Jun 1815: the Duchy of Warsaw shared out (the Kingdom of Poland to the Tsar,
+# Posen to Prussia, Cracow a free city), half of Saxony and Swedish Pomerania to Prussia, and the rest of the west as the
+# peace left it, from CShapes Europe (the owner, Dec 14: CShapes Europe from 1816). The rest of the west goes over on the same
+# day (Norway to Sweden in Nov 1814, the German states, France's borders of 1814 ...): the clip never shows it before 1825.
+VIENNA, CS_YEAR = '1815-06-09', 1825
+KEEP_1815 = {'Russian Empire', 'Ottoman Empire', 'Principality of Moldavia', 'Principality of Wallachia', 'Kazakh Khanate',
+             'Kingdom of Imereti', 'Principality of Svaneti', 'Principality of Mingrelia', 'Principality of Abkhazia',
+             'Kingdom of Kartli', 'Kingdom of Kakheti', 'Crimean Khanate', 'Circassia'}
+CS_NAMES = {'Russia': 'Russian Empire', 'Austria-Hungary': 'Austria', 'Germany': 'Kingdom of Prussia', 'Saxony': 'Kingdom of Saxony',
+            'Bavaria': 'Kingdom of Bavaria', 'Cracow': 'Free City of Krakow', 'Sweden': 'Kingdom of Sweden',
+            'Hesse-Kassel (Electoral)': 'Hesse-Kassel', 'Hesse-Darmstadt (Ducal': 'Hesse-Darmstadt', 'Wolfenbuttel': 'Brunswick',
+            'Piedmont': 'Kingdom of Sardinia', 'Netherlands': 'United Kingdom of the Netherlands', 'Württemberg': 'Kingdom of Württemberg'}
 # Cliopatria's line between Russia and Poland-Lithuania in Ukraine wanders off the Dnieper, and gives Russia a long strip of the
 # west bank north of Kiev. Under the treaty of 1686, which held until the second partition, the line is the river: the east bank
 # Russia's, the west bank Poland-Lithuania's, but for Kiev and its land on the west bank, from the mouth of the Irpen down to a
@@ -110,6 +126,13 @@ for name in sys.argv[2:]:
             if len(p[0]) >= 3: G.setdefault(fl['n'], []).append(Polygon(p[0], p[1:]).buffer(0))
     G = {n: unary_union(v) for n, v in G.items()}
     if name in ('w1745', 'w1813'): G = dnieper_fix(G, to_px, DN_LAT[1], DN_TOP_1772)
+    if name == 'w1813':
+        for a, b in RENAME_1813.items():
+            if a in G: G[b] = G.pop(a)
+        # (Cliopatria's 1745 has Bohemia and Teschen Prussian, the Prussians' march on Prague of 1744: Austrian, as by 1750)
+        bo = G['Kingdom of Prussia'].intersection(held('Austria', 1750)).buffer(0)
+        G['Kingdom of Prussia'] = G['Kingdom of Prussia'].difference(bo).buffer(0); G['Austria'] = G['Austria'].union(bo).buffer(0)
+        print(f'  Bohemia and Teschen back to Austria: {round(bo.area / k / k)} km2')
     G0 = dict(G)
     thin = max(0.7, 0.35 * k)
     def tidy(owners, near):
@@ -161,6 +184,45 @@ for name in sys.argv[2:]:
             out.append({'d': d, 'from': fr, 'to': c, 'base': base, 'p': polys(piece)})
             print(f'  {d} {fr} -> {c}: {round(piece.area / k / k)} km2 in {len(parts(piece))} pieces (base {base})')
         if i + 1 == len(EVENTS) or EVENTS[i + 1][0] != d: bver.append({'d': d, 'b': border_lines(F, k, version())})
+    if name == 'w1813':
+        # ---- the Congress of Vienna: everything west of Russia (and of the Ottomans and Moldavia and Wallachia, which keep
+        # their lines) from CShapes Europe, as it stands in 1825 (the year of the Rebbe's journey to Karlsbad, the one time the
+        # clip shows the west). Russia gains from it only the Kingdom of Poland, out of the Duchy of Warsaw; CShapes' bits of
+        # Russia or Turkey anywhere else in that land are its lines not quite meeting ours, and go to the neighbour.
+        CS = [f for f in json.load(open(os.path.join(REPO, 'data', 'history-borders-cshapes-eu.geojson')))['features']
+              if f['properties']['from'] <= CS_YEAR <= f['properties']['to']]
+        R = unary_union([g for n, g in G.items() if n not in KEEP_1815]).buffer(0)
+        DW = G.get('Duchy of Warsaw', Polygon())
+        N = {}
+        for f in CS:
+            cs = f['properties']['name']; m = CS_NAMES.get(cs, cs)
+            g = transform(to_px, shape(f['geometry'])).buffer(0).intersection(MB)
+            if m == 'Russian Empire': g = g.intersection(DW)
+            elif m in KEEP_1815: continue
+            g = g.intersection(R)
+            if cs == 'United Kingdom':          # (Hanover, the King's other crown: a kingdom of its own on the mainland)
+                hv = unary_union([q for q in parts(g) if lonlat(q.centroid.x, q.centroid.y)[0] > 3]); g = g.difference(hv)
+                if not hv.is_empty: N['Kingdom of Hanover'] = N.get('Kingdom of Hanover', Polygon()).union(hv)
+            if not g.is_empty: N[m] = N.get(m, Polygon()).union(g)
+        left = R.difference(unary_union(list(N.values()))).buffer(0)
+        for q in parts(left):     # (what CShapes leaves of that land: to the new neighbour it shares most edge with)
+            best = max(N, key=lambda n: q.buffer(thin).intersection(N[n]).area)
+            if q.buffer(thin).intersection(N[best]).area > 0: N[best] = N[best].union(q)
+            elif q.area / k / k > 300: print(f'    left {round(q.area / k / k)} km2 at {tuple(round(v, 2) for v in lonlat(q.centroid.x, q.centroid.y))}')
+        old = dict(G)
+        G = {n: g for n, g in G.items() if n in KEEP_1815}
+        for n, g in N.items(): G[n] = G.get(n, Polygon()).union(g).buffer(0)
+        tidy(list(N), R.buffer(3))
+        for a, ga in old.items():
+            for b, gb in G.items():
+                if a == b: continue
+                piece = ga.intersection(gb).buffer(0); piece = unary_union([q for q in parts(piece) if q.area >= 1.0 and not q.buffer(-thin).is_empty])
+                if piece.is_empty or piece.area / k / k < 20: continue
+                base = max(G0, key=lambda n: piece.intersection(G0[n]).area)
+                out.append({'d': VIENNA, 'from': a, 'to': b, 'base': base, 'p': polys(piece)})
+                if piece.area / k / k > 2000: print(f'  {VIENNA} {a} -> {b}: {round(piece.area / k / k)} km2 (base {base})')
+        bver.append({'d': VIENNA, 'b': border_lines(F, k, version())})
+        print('  from', VIENNA, ':', sorted(N))
     F['events'] = out; F['bver'] = bver
     print(name, len(out), 'changes,', len(bver), 'border versions,', [len(v['b']) for v in bver], 'lines')
     json.dump(F, open(f'out/{name}.json', 'w'), separators=(',', ':'), ensure_ascii=False)
