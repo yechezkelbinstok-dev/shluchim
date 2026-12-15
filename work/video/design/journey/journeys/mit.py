@@ -213,7 +213,7 @@ JOURNEY = {
  # (the sizes, as in alter_rebbe: bold for Haditch, the Alter Rebbe's ohel; the middle size for Kremenchug once he leaves it, Liozna and
  #  Liadi, the capitals before, Vitebsk, where he is held and questioned in 1825-26, and Lubavitch before it is the capital; the
  #  regular size for the towns he goes to say maamarim, the towns of the trip to the doctors, and Niezhin, where he passes away)
- 'tiers': {'Kremenchug': 'mid', 'Lubavitch': 'mid', 'Liozna': 'mid', 'Vitebsk': 'mid', 'Liadi': 'mid'},
+ 'tiers': {'Kremenchug': 'mid', 'Lubavitch': 'mid', 'Liozna': 'mid', 'Vitebsk': 'mid', 'Liadi': 'mid', 'Moskva': 'mid'},
  'small': ['Niezhin', 'Beshenkovitch', 'Bichov', 'Rogatchov', 'Minsk', 'Liepli', 'Bobruisk', 'Nevel', 'Velizh', 'Homel', 'Borisov',
            'Shklov', 'Königsberg', 'Posen', 'Karlsbad', 'Teplitz'],
 }

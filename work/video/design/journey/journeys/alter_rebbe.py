@@ -26,7 +26,16 @@ JOURNEY = {
           'occupied:France': '#b6c4ea'},
  # (out/zones1812.bin: run zones1812.py first)
  'zones': {'bin': 'zones1812', 'day0': '1812-06-23', 'land': ['Russian Empire'], 'occ': {1: 'France'}, 'hatch_z': 1.1, 'smooth': True},
- 'networks': {'road': [('../ne_roads/roads1812.geojson', 1.0)]}, 'box': (22, 46, 45, 61),
+ # (his journeys by wagon along the roads of the 1820s atlas of the Russian Empire (Imperiia, GARE_roads: main, provincial,
+ # district post roads and carriage roads), the shortest way on them, as in mit: the oldest road map of the region at hand; the
+ # roads of the 1770s-90s were much the same post roads, but which one he took is not known. Before, plain lines bent through
+ # points of ours: the owner, Dec 15, "a LOT of not properly done roads like when he sets out for Israel", "when he is brought
+ # to Peterburg your saying that's accurate road???". A plain line only where the atlas has no road or only a long way round.
+ # The flight of 1812 ('road') on the same atlas, not the modern roads it was on before.)
+ 'networks': {'road': [('../roads/gare_main.geojson', 1.0), ('../roads/gare_prov.geojson', 1.05), ('../roads/gare_dist.geojson', 1.1),
+                       ('../roads/gare_carr.geojson', 1.3)],
+              'wagon': [('../roads/gare_main.geojson', 1.0), ('../roads/gare_prov.geojson', 1.05), ('../roads/gare_dist.geojson', 1.1),
+                        ('../roads/gare_carr.geojson', 1.3)]}, 'box': (22, 46, 45, 61), 'road_max': 2.0,
  'places': {'Liozna': (30.797, 55.024), 'Lubavitch': (30.956, 54.833), 'Vitebsk': (30.205, 55.19), 'Mezritch': (26.87, 50.65),
             'Vilna': (25.28, 54.687), 'Horodok': (29.983, 55.462), 'Mohilev-Podolsk': (27.79, 48.45), 'Minsk': (27.561, 53.902),
             'Peterburg': (30.315, 59.939), 'Liadi': (31.197, 54.597),
@@ -51,22 +60,22 @@ JOURNEY = {
   dict(a='Liozna', b='Lubavitch', mode='wagon', dep='1754-05-01T08:00', arr='1754-05-01T20:00', ride=1.6),
   dict(a='Lubavitch', b='Liozna', mode='wagon', dep='1756-05-01T08:00', arr='1756-05-01T20:00', ride=1.4),
   dict(a='Liozna', b='Vitebsk', mode='wagon', dep='1760-07-20T08:00', arr='1760-07-21T12:00', ride=1.6),
-  dict(a='Vitebsk', b='Mezritch', mode='wagon', via=['w-mz1', 'w-mz2', 'w-mz3'], dep='1764-05-01T08:00', arr='1764-05-20T12:00'),
-  dict(a='Mezritch', b='Vitebsk', mode='wagon', via=['w-mz3', 'w-mz2', 'w-mz1'], dep='1765-11-15T08:00', arr='1765-12-05T12:00'),
+  dict(a='Vitebsk', b='Mezritch', mode='wagon', dep='1764-05-01T08:00', arr='1764-05-20T12:00'),
+  dict(a='Mezritch', b='Vitebsk', mode='wagon', dep='1765-11-15T08:00', arr='1765-12-05T12:00'),
   dict(a='Vitebsk', b='Liozna', mode='wagon', dep='1767-04-01T08:00', arr='1767-04-02T12:00', ride=1.4),
-  dict(a='Liozna', b='Vilna', mode='wagon', via=['w-vn1'], dep='1774-03-05T08:00', arr='1774-03-20T12:00'),
-  dict(a='Vilna', b='Liozna', mode='wagon', via=['w-vn1'], dep='1774-03-27T08:00', arr='1774-04-10T12:00'),
+  dict(a='Liozna', b='Vilna', mode='wagon', dep='1774-03-05T08:00', arr='1774-03-20T12:00'),
+  dict(a='Vilna', b='Liozna', mode='wagon', dep='1774-03-27T08:00', arr='1774-04-10T12:00'),
   dict(a='Liozna', b='Horodok', mode='wagon', via=['Vitebsk'], dep='1776-11-26T08:00', arr='1776-11-28T16:00'),
   dict(a='Horodok', b='Liozna', mode='wagon', via=['Vitebsk'], dep='1776-12-03T08:00', arr='1776-12-05T16:00'),
-  dict(a='Liozna', b='Mohilev-Podolsk', mode='wagon', via=['w-mh1', 'w-mh2', 'w-mh3'], dep='1777-05-10T08:00', arr='1777-06-05T12:00'),
-  dict(a='Mohilev-Podolsk', b='Liozna', mode='wagon', via=['w-mh3', 'w-mh2', 'w-mh1'], dep='1777-06-25T08:00', arr='1778-02-01T12:00'),
-  dict(a='Liozna', b='Minsk', mode='wagon', via=['w-mn1'], dep='1783-08-02T08:00', arr='1783-08-09T12:00'),
-  dict(a='Minsk', b='Liozna', mode='wagon', via=['w-mn1'], dep='1783-08-19T08:00', arr='1783-08-26T12:00'),
+  dict(a='Liozna', b='Mohilev-Podolsk', mode='wagon', dep='1777-05-10T08:00', arr='1777-06-05T12:00'),
+  dict(a='Mohilev-Podolsk', b='Liozna', mode='wagon', dep='1777-06-25T08:00', arr='1778-02-01T12:00'),
+  dict(a='Liozna', b='Minsk', mode='wagon', dep='1783-08-02T08:00', arr='1783-08-09T12:00'),
+  dict(a='Minsk', b='Liozna', mode='wagon', dep='1783-08-19T08:00', arr='1783-08-26T12:00'),
   # the arrest: taken from Liozna on 24 Tishrei 5559, in the Petropavlovsk fortress on 8 Cheshvan
-  dict(a='Liozna', b='Peterburg', mode='wagon', via=['Vitebsk', 'w-pb1', 'w-pb2'], dep='1798-10-04T12:00', arr='1798-10-18T12:00'),
-  dict(a='Peterburg', b='Liozna', mode='wagon', via=['w-pb2', 'w-pb1', 'Vitebsk'], dep='1798-12-01T12:00', arr='1798-12-16T12:00'),
-  dict(a='Liozna', b='Peterburg', mode='wagon', via=['Vitebsk', 'w-pb1', 'w-pb2'], dep='1800-10-13T12:00', arr='1800-10-17T12:00'),
-  dict(a='Peterburg', b='Liadi', mode='wagon', via=['w-pb2', 'w-pb1', 'Vitebsk'], dep='1801-07-20T08:00', arr='1801-07-24T12:00'),
+  dict(a='Liozna', b='Peterburg', mode='wagon', via=['Vitebsk'], dep='1798-10-04T12:00', arr='1798-10-18T12:00'),
+  dict(a='Peterburg', b='Liozna', mode='wagon', via=['Vitebsk'], dep='1798-12-01T12:00', arr='1798-12-16T12:00'),
+  dict(a='Liozna', b='Peterburg', mode='wagon', via=['Vitebsk'], dep='1800-10-13T12:00', arr='1800-10-17T12:00'),
+  dict(a='Peterburg', b='Liadi', mode='wagon', via=['Vitebsk'], dep='1801-07-20T08:00', arr='1801-07-24T12:00'),
   # 1812: the flight (veyadata azr1812: the days he reached each place; when he left each one, worked out)
   dict(a='Liadi', b='Krasne', trip='1812', mode='road', dep='1812-08-07T14:00', arr='1812-08-09T12:00', ride=1.4),
   dict(a='Krasne', b='Smolensk', trip='1812', mode='road', dep='1812-08-14T06:00', arr='1812-08-15T04:00'),
@@ -83,7 +92,7 @@ JOURNEY = {
   dict(a='Orel', b='Kursk', trip='1812', mode='road', dep='1812-10-30T12:00', arr='1812-11-03T12:00'),
   dict(a='Kursk', b='Piena', trip='1812', mode='wagon', dep='1812-11-19T08:00', arr='1812-11-20T12:00'),
   # (his body, to Haditch for burial: the date stays on 24 Teves, stop_date; the line and his dot in grey, the owner, Dec 15)
-  dict(a='Piena', b='Haditch', trip='1812', col='#6b6661', mode='wagon', via=['w-hd1'], dep='1812-12-28T08:00', arr='1813-01-02T12:00'),
+  dict(a='Piena', b='Haditch', trip='1812', col='#6b6661', mode='wagon', dep='1812-12-28T08:00', arr='1813-01-02T12:00'),
  ],
  # (each of his trips is its own: its line goes a second after he gets there, so the lines of sixty years don't pile up
  # round Liozna; the flight of 1812, Liadi to Piena and on to Haditch, is one trip, its line there until the end)
@@ -126,7 +135,7 @@ JOURNEY = {
  'stop_date': '1812-12-27T12:00',
  # (the Hebrew date turns at sunset where he is, so the nights of Yud-Tes Kislev, Chof Kislev and Yud Nissan show their own day)
  'heb_sunset': True,
- 'stay': (0.3, 0.2), 'speed': 300, 'cam_speed': 450, 'passes': 8, 'ramp': 0.6, 'run_floor': 1.4, 'tail': 3.0,
+ 'stay': (0.3, 0.2), 'speed': 300, 'cam_speed': 450, 'passes': 8, 'ramp': 0.6, 'run_floor': 1.4, 'tail': 2.0,
  'captions': [
   dict(text='Shneur Zalman is born in Liozna to Reb Baruch and Rebbetzin Rivkah; in Mezhibuzh, the Baal Shem Tov tells his talmidim that a neshama chadasha has entered the world', **{'from': '1745-09-15T00:00', 'to': '1745-09-15T16:00'}),
   dict(text='At nine, the Alter Rebbe is sent to Lubavitch to learn under Reb Yissachar Ber', **{'from': '1754-04-20T00:00', 'to': '1754-06-01T00:00'}),
@@ -160,7 +169,7 @@ JOURNEY = {
   dict(text='The Alter Rebbe is arrested a second time, on graver charges, and taken to Peterburg', **{'from': '1800-10-13T06:00', 'to': '1800-10-17T12:00'}),
   dict(text='Freed, he is ordered by the government to live in Peterburg, far from his chassidim, while the Senate decides his case', **{'from': '1800-12-14T00:00', 'to': '1800-12-14T14:30'}),
   dict(text='On the night of Yud Nissan, Czar Paul is assassinated and his son Alexander takes the throne. That Nissan the new Czar gives the Alter Rebbe a certificate of complete freedom: he may live wherever he wishes', **{'from': '1801-03-23T18:40', 'to': '1801-03-24T06:00'}),
-  dict(text='A chassid tells Prince Lubomirski, a powerful Polish nobleman, how much the chassidim are suffering. The prince meets the Alter Rebbe, and offers him a home in one of his own towns. The Alter Rebbe chooses Liadi', **{'from': '1801-03-25T00:00', 'to': '1801-07-19T12:00'}),
+  dict(text='Free to live wherever he wishes, the Alter Rebbe does not go back to Liozna. Prince Lubomirski, a Polish nobleman who owns Liadi and other towns, invites him to settle in one of them, and the Alter Rebbe chooses Liadi', **{'from': '1801-03-25T00:00', 'to': '1801-07-19T12:00'}),
   dict(text='The prince has houses built in Liadi for the Alter Rebbe and his chassidim, and the Alter Rebbe arrives there with 5,000 chassidim', **{'from': '1801-07-24T12:00', 'to': '1801-07-24T19:00'}),
   dict(text="The Tzemach Tzedek marries Rebbetzin Chaya Mushka, the Mitteler Rebbe's daughter, in Liadi", **{'from': '1803-11-19T12:00', 'to': '1803-11-20T15:00'}),
   dict(text='Napoleon invades Russia. The Alter Rebbe backs the Czar: a French victory, he writes, would make Yidden richer but cut their hearts off from Hashem', **{'from': '1812-06-23T18:00', 'to': '1812-08-01T00:00'}),
@@ -261,7 +270,7 @@ JOURNEY = {
  #  (Reb Menachem Mendel of Vitebsk; his wedding), Horodok (the gathering that makes him nasi), Peterburg (the arrests); the
  #  regular size for the rest: Vilna, Minsk and Mohilev-Podolsk, the towns of the flight, and Piena (the owner, Dec 15: "the town
  #  doesn't actually have any significance ... it just happens to be where he died"))
- 'tiers': {'Liozna': 'mid', 'Liadi': 'mid', 'Lubavitch': 'mid', 'Vitebsk': 'mid', 'Horodok': 'mid', 'Peterburg': 'mid',
+ 'tiers': {'Liozna': 'mid', 'Liadi': 'mid', 'Lubavitch': 'mid', 'Vitebsk': 'mid', 'Horodok': 'mid', 'Peterburg': 'mid', 'Moskva': 'mid',
            'Mezritch': [('1745-01-01T00:00', 'bold'), ('1772-12-15T00:00', 'mid')]},
  'small': ['Krasne', 'Dorogobuzh', 'Sapozhok', 'Livni', 'Yeletz', 'Mozhaisk', 'Vyazma', 'Riazan', 'Tambov', 'Vladimir', 'Orel', 'Smolensk', 'Kursk', 'Piena',
            'Vilna', 'Minsk', 'Mohilev-Podolsk'],
@@ -273,17 +282,18 @@ JOURNEY = {
 # half-day spans. Slowest where his days on the road are longest on screen (the burst from Krasne to Vyazma, 14-16 August;
 # Sapozhok to Tambov, and on to Yeletz under the camera's move south), so his dot stays under about 400 px a second (a leg's pace changes only in the stays before and after it); quickest over the weeks he waits in Vladimir,
 # in Kursk and in Piena. Between the points, smoothstep in the log of the pace.
-PACE1812 = [('1812-06-25T00:00', 3.0), ('1812-06-29T00:00', 7.0), ('1812-07-26T00:00', 7.0), ('1812-08-06T00:00', 2.0),
+PACE1812 = [('1812-06-25T00:00', 2.0), ('1812-06-29T00:00', 4.5), ('1812-07-03T00:00', 7.0), ('1812-07-26T00:00', 7.0), ('1812-08-06T00:00', 2.0),
             ('1812-08-09T12:00', 2.0), ('1812-08-11T12:00', 2.4), ('1812-08-14T06:00', 0.78), ('1812-08-16T20:00', 0.78),
             ('1812-08-19T12:00', 3.0), ('1812-08-25T00:00', 3.0), ('1812-08-27T06:00', 2.4), ('1812-08-30T12:00', 2.4),
             ('1812-09-02T06:00', 3.6), ('1812-09-15T12:00', 3.6), ('1812-09-18T00:00', 5.0), ('1812-09-27T12:00', 5.0),
             ('1812-09-30T06:00', 3.0), ('1812-10-18T12:00', 3.0), ('1812-10-19T06:00', 1.45), ('1812-10-21T12:00', 1.45),
             ('1812-10-22T06:00', 1.6), ('1812-10-25T12:00', 1.6),
             ('1812-10-26T06:00', 2.0), ('1812-10-27T12:00', 2.0), ('1812-10-28T06:00', 2.4), ('1812-11-03T12:00', 2.4),
-            ('1812-11-06T00:00', 5.0), ('1812-11-16T12:00', 5.0), ('1812-11-19T08:00', 1.3), ('1812-11-20T12:00', 1.3),
-            # (Piena to the histalkus: slowing more gently, from 8 days a second, not 12 (the owner, Dec 15: "the pacing of the dates
-            # is really weird ... right before the alter rebbe dies"))
-            ('1812-11-25T00:00', 8.0), ('1812-12-10T00:00', 8.0), ('1812-12-24T00:00', 2.2), ('1812-12-27T12:00', 1.0)]
+            ('1812-11-06T00:00', 12.0), ('1812-11-16T12:00', 12.0), ('1812-11-19T08:00', 1.3), ('1812-11-20T12:00', 1.3),
+            # (Piena to the histalkus: slowing gently into 24 Teves (the owner, Dec 15: "the pacing of the dates is really weird ...
+            # right before the alter rebbe dies"), but quicker than before through the weeks there, as through the stay in Kursk:
+            # the owner, Dec 15, "Kursk and piena time is way too much" (Kursk 4 s, Piena 10 s then; now about 2 and 5))
+            ('1812-11-25T00:00', 14.0), ('1812-12-15T00:00', 14.0), ('1812-12-24T00:00', 3.5), ('1812-12-27T12:00', 1.5)]
 
 def _pace1812(J):
     import datetime as dt, math

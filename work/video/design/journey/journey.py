@@ -733,6 +733,7 @@ def build(J):
                 # 'road_max' (mit): where the old atlas has no road between two towns, or only a long way round (over road_max
                 # times the straight distance: it has no road out of Lubavitch to Vitebsk, so that trip went round by Orsha),
                 # a plain line, as for a road not known
+                if r is not None and os.environ.get('ROADDBG'): print(f'  road {a} -> {b}: {sum(hav(p, q) for p, q in zip(r, r[1:])) / max(hav(A, B), 1e-9):.2f} x straight')
                 if J.get('road_max') and (r is None or sum(hav(p, q) for p, q in zip(r, r[1:])) > J['road_max'] * hav(A, B)):
                     print(f'  plain line {a} -> {b} ({"no road" if r is None else "the road is a long way round"})'); r = [list(A), list(B)]
                 if r is None: raise SystemExit(f'no {L["mode"]} between {a} and {b}')
