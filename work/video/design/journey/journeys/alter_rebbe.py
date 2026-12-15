@@ -228,8 +228,10 @@ JOURNEY = {
  # (the name at one spot, the middle of the T'chum, going with the map: the owner, Dec 15: "It should be one place and stay there")
  'pale_fixed': True,
  'labels_add': [('RUSSIAN EMPIRE', 36.887, 56.223, '1801-02-15T00:00'),
-                # (its spot here only a stand-in: journey.py puts it at the spot most used of those it finds)
-                ('T’CHUM HAMOSHAV', 28.0, 51.8, '1794-06-23T00:00'),
+                # (the middle of the T'chum, between Mozyr and Kiev: the spot farthest inside it both in 1794 and from 1795,
+                #  about 415 map px from its outline in each, and clear of Kiev's, Tchernigov's and Zhitomir's names; the owner,
+                #  Dec 15: "why is the tchum label weirdly on the side" (it stood at 28.0, 51.8, by its western edge in 1794))
+                ('T’CHUM HAMOSHAV', 30.1, 51.2, '1794-06-23T00:00'),
                 ('POLAND–LITHUANIA', 24.6, 52.6, '1745-09-15T00:00', [('1793-01-23T00:00', 23.4, 52.6)], '1795-10-24T00:00'),
                 ('DUCHY OF WARSAW', 20.3, 52.4, '1807-07-09T00:00', [('1809-10-14T00:00', 20.6, 51.9)])],
  # (the partitions as a push, no occupation look (the owner, Dec 15: "a push into it. And then the annexation", "It's an

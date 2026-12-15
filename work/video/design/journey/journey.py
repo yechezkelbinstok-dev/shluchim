@@ -1171,6 +1171,16 @@ def build(J):
     # a map's own name that goes at a date ('labels_until': {name: date}; Poland once Warsaw has fallen), as the frame it fades out at
     labels_until = {(J.get('rename') or {}).get(n, n): int(np.searchsorted(np.array(dates, dtype='datetime64[ms]'), np.datetime64(D(d))))
                     for n, d in J.get('labels_until', {}).items()}
+    # (a name going on a day the clip draws as a push (its 'push') fades out during the push, gone as the last of the land is
+    # taken, not a second after it (the page fades a name out over the 60 frames from its end frame); the owner, Dec 15:
+    # "What's Poland Lithuania doing here after it's gone")
+    if J.get('push'):
+        n_p = int(round(J.get('push_s', 1.5) * FPS))
+        pend = {d: fidx(d) + (n_p if m == 'after' else 0) for d, m in J['push']}
+        for n, d in J.get('labels_until', {}).items():
+            if d[:10] in pend: labels_until[(J.get('rename') or {}).get(n, n)] = pend[d[:10]] - 60
+        for q, q_ in zip(labels_add, J.get('labels_add', [])):
+            if len(q_) > 5 and q_[5] and q_[5][:10] in pend: q['f1'] = pend[q_[5][:10]] - 60
     # 'name_zone': (lon0, lat0, lon1, lat1, factor): names inside the box are drawn that much smaller (journey.html)
     # (or a list of such boxes, each with its own factor: rr1930, Eretz Yisroel and America)
     def _zone(nz): cs = [px(a, b) for a in (nz[0], nz[2]) for b in (nz[1], nz[3])]; return [round(min(c[0] for c in cs), 1), round(min(c[1] for c in cs), 1), round(max(c[0] for c in cs), 1), round(max(c[1] for c in cs), 1), nz[4]]

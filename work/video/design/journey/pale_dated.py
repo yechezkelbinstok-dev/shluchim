@@ -50,6 +50,12 @@ GAIN = [(OPENED[e['d']], geo(e['p'])) for e in EV if e['to'] == 'Russian Empire'
 def pale(d):
     # (closed over a few pixels, so the gaps between the provinces' own outlines do not leave slits inside)
     open_ = unary_union([g for nm, g in PROV.items() if FROM[nm] <= d] + [g for od, g in GAIN if od <= d]).buffer(4).buffer(-4)
+    # (and none of a partition's land before the decree that opened it, even where a province opened earlier reaches into it:
+    # the 1897 Mogilev and Vitebsk provinces run west of the 1772 border into land Russia took in 1793 and opened only in
+    # 1794, so the T'chum grew a sliver in 1793 and then the rest in 1794; the owner, Dec 15: "the tchum first get the tiny
+    # bit bigger and only then adjusts to fit the new border")
+    later = [g for od, g in GAIN if od > d]
+    if later: open_ = open_.difference(unary_union(later))
     # (a hair over Russia's edge, so the outline runs along its border rather than a pixel inside it)
     return open_.intersection(russia(d).buffer(1.5)).intersection(LAND).buffer(0)
 days = sorted({'1791-12-23', '1794-06-23'} | {e['d'] for e in EV if e['d'] > '1791-12-23' and e['d'] < '1812-01-01'})

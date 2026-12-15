@@ -193,7 +193,8 @@ JOURNEY = {
  # comes over Lithuania; the T'chum's name in the middle of its part on the picture)
  'labels_hide': ['RUSSIAN EMPIRE'],
  'labels_add': [('RUSSIAN EMPIRE', 36.887, 56.223, '1812-12-27T00:00', [('1825-05-10T00:00', 25.6, 55.3), ('1825-09-05T00:00', 36.887, 56.223)]),
-                ('T’CHUM HAMOSHAV', 28.0, 51.8, '1812-12-27T00:00'),
+                # (the middle of the T'chum, as on alter_rebbe's last picture: Dec 15, "why is the tchum label weirdly on the side")
+                ('T’CHUM HAMOSHAV', 30.1, 51.2, '1812-12-27T00:00'),
                 ('DUCHY OF WARSAW', 20.6, 51.9, '1812-12-27T00:00', [], '1815-06-09T00:00')],
  'pale': 'out/w1813_pale.json', 'labels_style': {'T’CHUM HAMOSHAV': 'pale'},
  # (the name at one spot, the middle of the T'chum, going with the map: the owner, Dec 15: "It should be one place and stay there")
