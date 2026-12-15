@@ -157,11 +157,11 @@ JOURNEY = {
  # the last caption; the Vitebsk view from the informer's caption on, three lines high: Shklov's name just above it, Bichov just
  # off the bottom of the picture)
  'views': {'end': (33.0, 49.8, 37.4, 52.2), 'kremen': (31.6, 48.52, 35.6, 50.92),
-           'home': (27.1, 52.933, 32.3, 56.523, 1.35), 'homec': (27.1, 52.897, 32.3, 56.487, 1.35), 'lub': (29.4, 54.5, 31.8, 55.7, 2.0), 'lit': (21.0, 52.6, 31.4, 56.0), 'west': (12.4, 49.6, 21.0, 55.2, 1.0),
+           'home': (27.1, 52.933, 32.3, 56.523, 1.35), 'homec': (27.1, 52.890, 32.3, 56.480, 1.35), 'lub': (29.4, 54.5, 31.8, 55.7, 2.0), 'lit': (21.0, 52.6, 31.4, 56.0), 'west': (12.4, 49.6, 21.0, 55.2, 1.0),
            'vitebsk': (29.4, 54.34, 31.8, 55.54, 2.2), 'l1': (29.6, 51.8, 33.0, 55.0), 'l2': (30.6, 50.2, 34.4, 53.0)},
  'camera': [('1812-12-27T12:00', 'end'), ('1813-01-20T00:00', 'kremen'), ('1813-06-14T00:00', 'lub'), ('1815-02-01T00:00', 'home'),
-            ('1818-07-06T00:00', 'kremen'), ('1818-07-31T00:00', 'home'), ('1820-06-01T00:00', 'homec'), ('1821-05-01T08:00', 'home'),
-            ('1825-05-26T00:00', 'lit'), ('1825-06-11T00:00', 'west'), ('1825-08-15T00:00', 'lit'),
+            ('1818-07-06T00:00', 'kremen'), ('1818-07-31T00:00', 'home'), ('1820-06-01T00:00', 'homec'), ('1821-06-15T00:00', 'home'),
+            ('1825-05-12T00:00', 'lit'), ('1825-06-11T00:00', 'west'), ('1825-08-15T00:00', 'lit'),
             ('1825-08-31T00:00', 'vitebsk'), ('1825-11-25T00:00', 'home'), ('1827-07-20T00:00', 'l1'), ('1827-09-08T00:00', 'l2')],
  # (a name stands cut off at an edge for at most a third of a second before the page leaves it off: Homel, just under the
  # bottom of the home view, showed the tops of its letters for just over half a second as the camera slowed)
@@ -183,7 +183,7 @@ JOURNEY = {
            # west and off Shklov's name; Bichov right of the lines to Rogatchov and Bobruisk, then, from the journey of 1825, left of those to Homel)
            # (on the roads (Dec 15): Rogatchov below, off the roads from Bichov (in from the north-east), to Bobruisk (west, at
            # the dot's height) and from Bichov to Homel (just east of it); above to the left it ran into Bobruisk's dot as the
-           # camera pulled back for the trip to Kremenchug, and was left off for years. The map stands 10 px higher under the
+           # camera pulled back for the trip to Kremenchug, and was left off for years. The map stands 12 px higher under the
            # Chevron caption ('homec'), which it would otherwise touch; Borisov above to the left, off the road through it to
            # Minsk, then below, off the line west of 1825)
            'Rogatchov': 7,
