@@ -489,11 +489,11 @@ function labelTimeline() {
     if (L.kind === 'town' || (soft && !(C.labels_add || []).some(q => q.name === L.text))) { const lb = lettersOf(L), P = C.path; let zl = Infinity; for (let k = 0; k < NF; k++) if (near[k]) zl = Math.min(zl, SC[k]);
       if (zl < Infinity) { const Rm = (Math.max(...lb.map(Math.abs)) * 2 + 20) / Math.max(zl, 1e-3); RS = [];
         for (let i = 0; i + 1 < P.length; i++) if (Math.min(Math.hypot(P[i][0] - L.x, P[i][1] - L.y), Math.hypot(P[i + 1][0] - L.x, P[i + 1][1] - L.y)) < Rm + Math.hypot(P[i + 1][0] - P[i][0], P[i + 1][1] - P[i][1])) RS.push(i);
-        RS.lb = lb; } }
+        RS.lb = lb; RS.lg = {}; for (const i of RS) RS.lg[i] = legOfSeg(i); } }
     const thru = k => { if (!RS || !RS.length || !on[k]) return false; const d = C.frames.dist[k], P = C.path, D = C.pathd, lb = RS.lb, kz = KZ[k];
       const x0 = xs[k] + lb[0] * kz + 3, y0 = ys[k] + lb[1] * kz + 3, x1 = xs[k] + lb[2] * kz - 3, y1 = ys[k] + lb[3] * kz - 3;
       if (x0 >= x1 || y0 >= y1 || x1 < 0 || x0 > SW || y1 < 0 || y0 > SH) return false;
-      for (const i of RS) { if (D[i + 1] > d + 1e-6) continue;
+      for (const i of RS) { if (D[i + 1] > d + 1e-6 || rfA(RS.lg[i], k) < 0.5) continue;
         if (segCross(CO[k] * P[i][0] - SI[k] * P[i][1] + OX[k], SI[k] * P[i][0] + CO[k] * P[i][1] + OY[k], CO[k] * P[i + 1][0] - SI[k] * P[i + 1][1] + OX[k], SI[k] * P[i + 1][0] + CO[k] * P[i + 1][1] + OY[k], x0, y0, x1, y1)) return true; }
       return false; };
     for (let f = 0; f < NF;) { if (!near[f]) { f++; continue; } let e = f; while (e < NF && near[e]) e++;
@@ -746,7 +746,19 @@ function dashLeg(d0, e, s, P_, len) { if (e - d0 < 1e-6) return;
     const p1 = W2S(...pointAt(b)); q.lineTo(p1[0], p1[1]); };
   for (const [a, b] of iv) for (let k = Math.ceil((a - h - d0) / Lm); d0 + k * Lm <= b + h; k++) { const c = d0 + k * Lm;
     if (k % 2) { if (gr > 0.01) add(part, c - h * gr, c + h * gr); } else add(full, c - h, c + h); }
-  g.stroke(full); if (gr > 0.01) g.stroke(part); }
+  // (a dot line's new dots, the flight's, grow in size: a dash that short is all round cap, so it came in whole and went out
+  // whole each time the zoom crossed the point, flickering along the 1947 flight as the camera moved on the way home)
+  g.stroke(full); if (gr > 0.01) { const lw = g.lineWidth; if (len < 1) g.lineWidth = lw * gr; g.stroke(part); g.lineWidth = lw; } }
+// how much of a leg's line is drawn at frame f: all of it, or, in a clip with 'route_fade' [hold, fade] (s), going once its
+// trip is done: held for 'hold' after he gets to the end of the trip's last leg, then faded out over 'fade'
+let RF = null;
+function rfInit() { RF = new Float64Array(C.legs.length).fill(Infinity); if (!C.route_fade) return; const [h, fd] = C.route_fade, dd = C.frames.dist, NF = dd.length;
+  const last = {}; C.legs.forEach((L, i) => { last[L.trip] = i; });
+  C.legs.forEach((L, i) => { const j = last[L.trip], d1 = C.legs[j].d1; let a = 0; while (a < NF && dd[a] < d1 - 0.05) a++; RF[i] = a + h * FPS; });
+  RF.fd = Math.max(1, fd * FPS); }
+function rfA(i, f) { if (!RF) rfInit(); return RF[i] === Infinity ? 1 : 1 - ease((f - RF[i]) / RF.fd); }
+// the leg a route point's segment [i, i + 1] belongs to
+function legOfSeg(i) { const D = C.pathd, m = (D[i] + D[i + 1]) / 2; for (let k = 0; k < C.legs.length; k++) if (m <= C.legs[k].d1 + 1e-6) return k; return C.legs.length - 1; }
 function draw(t) {
   const f = clamp(Math.round(t * FPS), 0, C.frames.date.length - 1), date = C.frames.date[f], dist = C.frames.dist[f], [cx, cy, s, rot = 0] = C.frames.cam[f];
   FR = f; const co = Math.cos(rot) * s, si = Math.sin(rot) * s; MW = [co, si, -si, co, SW / 2 - (co * cx - si * cy), SH / 2 - (si * cx + co * cy)]; S = s;
@@ -768,14 +780,14 @@ function draw(t) {
   const P = C.path, D = C.pathd, [hx, hy] = pointAt(dist);
   // the route so far, leg by leg: rails and roads solid, sea lanes dashed
   g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
-  for (const L of C.legs) { if (L.d0 >= dist) break; const e = Math.min(dist, L.d1);
+  for (const [li, L] of C.legs.entries()) { if (L.d0 >= dist) break; const e = Math.min(dist, L.d1), ra = rfA(li, f); if (ra < 0.004) continue; g.globalAlpha = ra;
     g.shadowColor = 'rgba(40,18,10,0.3)'; g.shadowBlur = 5; g.shadowOffsetY = 1.5; g.strokeStyle = ROUTE;
     if (L.mode === 'sea' || L.mode === 'air') { g.lineWidth = L.mode === 'sea' ? 4 : 4.5; dashLeg(L.d0, e, s, L.mode === 'sea' ? 8 : 6, L.mode === 'sea' ? 10 : 0.01); g.shadowColor = 'transparent'; continue; }
     const pts = []; for (let i = 0; i < P.length; i++) if (D[i] >= L.d0 && D[i] <= e) pts.push(W2S(P[i][0], P[i][1]));
     if (dist < L.d1) pts.push(W2S(hx, hy)); if (pts.length < 2) continue;
     g.shadowColor = 'transparent'; g.strokeStyle = 'rgba(250,247,240,0.6)'; g.lineWidth = 10; line(g, pts); g.stroke();
     g.shadowColor = 'rgba(40,18,10,0.3)'; g.strokeStyle = ROUTE; g.lineWidth = 5.5; line(g, pts); g.stroke(); g.shadowColor = 'transparent'; }
-  g.setLineDash([]); g.restore();
+  g.setLineDash([]); g.globalAlpha = 1; g.restore();
   // the caption this frame, and the date (only the year until C.year_until, then the full date, cross-faded)
   const cap = capAt(f), capA = cap ? cap.a : 0, capLines = cap ? cap.lines : [], fa = dateFa(f);
   // dots of the places he has reached, then the names, then where he is now (labelsAt: what each is drawn at, this frame)

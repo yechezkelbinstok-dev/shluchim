@@ -13,8 +13,8 @@ warnings.filterwarnings('ignore', category=DeprecationWarning)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 REPO = sys.argv[1]; sys.path.insert(0, os.path.join(REPO, 'work', 'history'))
 from pyproj import Transformer
-from shapely.geometry import Polygon, box
-from shapely.ops import unary_union, transform
+from shapely.geometry import Polygon, LineString, Point, box
+from shapely.ops import unary_union, transform, split
 from borders_from_fills import border_lines
 from clio_sets import topo, polities
 PLC = 'Polish-Lithuanian Commonwealth'
@@ -57,6 +57,36 @@ EVENTS = [
     ('1812-05-28', 'Principality of Moldavia', 1805, 'Russian Empire', 1814),
     ('1812-05-28', 'Ottoman Empire', 1805, 'Russian Empire', 1814),
 ]
+# Cliopatria's line between Russia and Poland-Lithuania in Ukraine wanders off the Dnieper, and gives Russia a long strip of the
+# west bank north of Kiev. Under the treaty of 1686, which held until the second partition, the line is the river: the east bank
+# Russia's, the west bank Poland-Lithuania's, but for Kiev and its land on the west bank, from the mouth of the Irpen down to a
+# mile past Stayky, out to the Irpen and the Stuhna, with Vasylkiv (ru.wikipedia, Вечный мир (1686), quoting the treaty; the
+# owner, Dec 15: "Does this border not just follow the dnieper?"). From just below the Sozh's mouth (51.88 N; from 1772, the Drut's) down to the Tyasmyn's mouth, where
+# Poland-Lithuania's land along the river ended; to the north as Cliopatria has it. dnieper1686.json: the river (Natural Earth)
+DNIEPER = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'dnieper1686.json')))['coords']
+KIEV_LAND = [(30.46, 50.78), (30.30, 50.58), (30.15, 50.42), (30.20, 50.20), (30.30, 50.17), (30.55, 50.14), (30.76, 50.12),
+             (30.85, 50.04), (30.98, 50.01), (31.3, 50.01), (31.3, 50.86), (30.46, 50.86)]
+DN_LAT = (49.12, 51.88)
+# (after the first partition the river is the line further up too, from the Drut's mouth at Rogachev: the land east of it to Russia)
+DN_TOP_1772 = 53.08
+def dnieper_fix(D, to_px, top=DN_LAT[1], west_to=None):
+    """D: {owner: shape in map pixels}: Russia's and Poland-Lithuania's land within 0.6 degrees of the Dnieper between the
+    DN_LAT latitudes shared out by the river (and Kiev's land), as the treaty of 1686 has it"""
+    RU = 'Russian Empire'
+    if PLC not in D or RU not in D: return D
+    # (the band's edges cut into short steps first: a straight edge in degrees is a curve on the map, and pieces cut along it
+    #  separately left a hair of a line there)
+    ln, band = LineString(DNIEPER), box(27.0, DN_LAT[0], 37.0, top).segmentize(0.01)
+    east = next(q for q in split(band, ln).geoms if q.contains(Polygon([(31.88, 51.04), (31.9, 51.04), (31.9, 51.06)])))
+    R = band.intersection(ln.buffer(0.6)); ru = east.union(Polygon(KIEV_LAND)).intersection(R)
+    R, ru = transform(to_px, R), transform(to_px, ru)
+    both = D[PLC].union(D[RU]).intersection(R)
+    D = dict(D); D[RU] = D[RU].difference(R).union(both.intersection(ru)).buffer(0); D[PLC] = D[PLC].difference(R).union(both.difference(ru)).buffer(0)
+    if west_to:   # (above top, up to west_to, before 1772: only Russia's bits of the west bank go to Poland-Lithuania; the east bank there, Homel's, was Lithuania's)
+        b2 = box(27.0, top, 37.0, west_to).segmentize(0.01); e2 = next(q for q in split(b2, ln).geoms if q.contains(Point(31.2, 52.5)))
+        w2 = transform(to_px, b2.intersection(ln.buffer(0.6)).difference(e2)); mv = D[RU].intersection(w2)
+        D[RU] = D[RU].difference(w2).buffer(0); D[PLC] = D[PLC].union(mv).buffer(0)
+    return D
 def parts(g): return [q for q in getattr(g, 'geoms', [g]) if q.geom_type == 'Polygon' and not q.is_empty]
 def polys(g): return [[[[round(x, 1), round(y, 1)] for x, y in q.exterior.coords]] + [[[round(x, 1), round(y, 1)] for x, y in i.coords] for i in q.interiors] for q in parts(g)]
 
@@ -72,12 +102,15 @@ for name in sys.argv[2:]:
     def held(owner, year):
         if year not in YC:
             YC[year] = {n: transform(to_px, g).buffer(0).intersection(MB) for n, g in polities(feats, year).items()}
+            if year <= 1791: YC[year] = dnieper_fix(YC[year], to_px, *((DN_TOP_1772,) if year >= 1772 else (DN_LAT[1], DN_TOP_1772)))   # (until the second partition; Cliopatria has it in 1792)
         return YC[year].get(owner, Polygon())
     G = {}
     for fl in F['fills']:
         for p in fl['p']:
             if len(p[0]) >= 3: G.setdefault(fl['n'], []).append(Polygon(p[0], p[1:]).buffer(0))
-    G = {n: unary_union(v) for n, v in G.items()}; G0 = dict(G)
+    G = {n: unary_union(v) for n, v in G.items()}
+    if name == 'w1745': G = dnieper_fix(G, to_px, DN_LAT[1], DN_TOP_1772)
+    G0 = dict(G)
     thin = max(0.7, 0.35 * k)
     def tidy(owners, near):
         """slivers left by a cut (the map's fills are a little simplified, Cliopatria's shapes not) go to the neighbour they
@@ -93,6 +126,7 @@ for name in sys.argv[2:]:
                 best = max((n for n in G if n != o and not G[n].is_empty), key=lambda n: q.buffer(thin).intersection(G[n]).area)
                 if q.buffer(thin).intersection(G[best]).area > 0: G[best] = G[best].union(q)
     def version(): return [{'n': n, 'p': polys(g)} for n, g in G.items() if not g.is_empty]
+    if name == 'w1745': F['fills'] = version()          # (the map's own colours as fixed, before any change)
     bver = [{'d': '', 'b': border_lines(F, k, version())}]; out = []
     # (a country that is no more after its last change: Poland-Lithuania, Courland, the Crimean Khanate)
     last = {}
@@ -107,6 +141,9 @@ for name in sys.argv[2:]:
         take = P.intersection(G.get(fr, Polygon())) if not P.is_empty else Polygon()
         if not take.is_empty:
             G[fr] = G[fr].difference(take); G[to] = G.get(to, Polygon()).union(take); tidy([fr, to], P.buffer(3))
+        # (the first partition takes the river up to the Drut as the line: the map's own shapes given the same fix then, or
+        #  the two fixes, to the Sozh before and to the Drut after, left a hair of a line where they met)
+        if name == 'w1745' and d == '1772-08-05' and to == 'Russian Empire': G = dnieper_fix(G, to_px, DN_TOP_1772)
         if fr in gone_after and last[fr] == i and fr in G and not G[fr].is_empty:
             rest = G.pop(fr)
             for q in parts(rest):

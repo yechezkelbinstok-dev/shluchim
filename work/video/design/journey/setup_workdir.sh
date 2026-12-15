@@ -18,7 +18,7 @@ cp "$J"/*.py "$J"/*.html "$J"/*.js "$J"/*.sh "$W/design/"
 cp -r "$J/journeys" "$W/design/"
 cp "$J"/out/*.json "$J"/out/*.png "$W/design/out/"
 cp "$D"/frames.json "$D"/frames_*.json "$W/design/"
-for f in design.py terrain.py fix_lakes.py fix_rivers.py merge_borders.py labels.py base.py match_detail.py front.py pale.py jewish_names.py roads.py dated_borders.py borders_from_fills.py dated_clio.py; do
+for f in design.py terrain.py fix_lakes.py fix_rivers.py merge_borders.py labels.py base.py match_detail.py front.py pale.py jewish_names.py roads.py dated_borders.py borders_from_fills.py dated_clio.py dnieper1686.json; do
   cp "$D/$f" "$W/design/"; done
 cp "$D/flight1812/jumps.py" "$W/design/"
 N=$R/data/naturalearth_roads

@@ -32,7 +32,7 @@ const CLIP = process.env.CLIP || 'rr1930'; const [T0, T1] = process.argv.slice(2
     // the route as drawn at frame f: the path up to where he is, on the picture
     const segsAt = (f, M) => { const d = C.frames.dist[f], P = C.path, D = C.pathd, out = []; let px_ = null;
       for (let i = 0; i < P.length && D[i] <= d + 1e-6; i++) { const x = M[0] * P[i][0] + M[2] * P[i][1] + M[4], y = M[1] * P[i][0] + M[3] * P[i][1] + M[5];
-        if (px_ && !(Math.max(px_[0], x) < 0 || Math.min(px_[0], x) > SW || Math.max(px_[1], y) < 0 || Math.min(px_[1], y) > SH)) out.push([px_[0], px_[1], x, y]); px_ = [x, y]; }
+        if (px_ && rfA(legOfSeg(i - 1), f) >= 0.5 && !(Math.max(px_[0], x) < 0 || Math.min(px_[0], x) > SW || Math.max(px_[1], y) < 0 || Math.min(px_[1], y) > SH)) out.push([px_[0], px_[1], x, y]); px_ = [x, y]; }
       return out; };
     const segBox = (s, b) => {                    // does the segment cross the box (shrunk by 3 px)?
       const x0 = b[0] + 3, y0 = b[1] + 3, x1 = b[2] - 3, y1 = b[3] - 3; if (x0 >= x1 || y0 >= y1) return false;
