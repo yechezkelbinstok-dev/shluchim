@@ -29,7 +29,7 @@ Read this whole file before doing anything. It is kept short on purpose: only wh
 ## 3. The film: where it stands
 
 Pieces so far (one continuous film; each clip opens on the last picture of the one before, 'carry'):
-- `work/video/design/journey/journeys/alter_rebbe.py` → `alter_rebbe.mp4` (5:47, 1745-1812, sent Dec 15)
+- `work/video/design/journey/journeys/alter_rebbe.py` → `alter_rebbe.mp4` (6:02, 1745-1812, sent Dec 15, third version)
 - `work/video/design/journey/journeys/mit.py` → `mit.mp4` (3:11, the Mitteler Rebbe, sent Dec 15; must be cut down, below)
 - Still to make: the Tzemach Tzedek, the Rebbe Maharash, the Rebbe Rashab, the Frierdiker Rebbe (older WW2/1915/1929
   clips exist in `journeys/` — ru1915, il1929*, rr1930, us1930, pl1939, fr1940, chi1942, pa1947 — made before the
