@@ -713,7 +713,10 @@ def build(J):
     I = Transformer.from_crs(S['proj'], 'EPSG:4326', always_xy=True)
     def lonlat(x, y): return I.transform((x - W / 2) / k + xc, yc - (y - H / 2) / k)
     def px(lon, lat): x, y = T.transform(lon, lat); return [W / 2 + (x - xc) * k, H / 2 - (y - yc) * k]
-    P = J['places']; HUBS[:] = [tuple(v) for v in P.values()]
+    # (roads join at his stops, and at the towns he only passes ('hubs': [(lon, lat)]): the 1820s atlas's roads stop some km out of
+    # a town, so a town that is not a hub joins nothing; tzemach_tzedek's way to Peterburg by Vitebsk, not a stop, went from the
+    # stand-in road's end in Vitebsk back through Lubavitch and round by Orsha to reach the road north)
+    P = J['places']; HUBS[:] = [tuple(v) for v in P.values()] + [tuple(h) for h in J.get('hubs', [])]
     nets = {m: Net(files, box=J['box']) for m, files in J['networks'].items()}
     # ---- the route
     path, legs, LXY = [], [], []
@@ -1112,9 +1115,15 @@ def build(J):
         if nm not in P or nm in J.get('unlabelled', []) or nm in J.get('passed', []) or nm in through: continue
         imp = J.get('importance', []); q = places.setdefault(nm, {'name': J.get('labels', {}).get(nm, nm), 'xy': px(*P[nm]), 'visits': [], 'key': nm in J.get('key', P.keys()), 'small': nm in J.get('small', []), 'imp': imp.index(nm) if nm in imp else len(imp)})
         q['visits'].append(round(d, 1))
+    # ('named': a stop of the clip before's last picture he does not come to here, named from the start, at its own spot, until
+    #  the camera leaves it: tzemach_tzedek's Haditch, bold as mitteler_rebbe ends; without it its name and dot went at the join)
+    for nm in J.get('named', []):
+        imp = J.get('importance', []); places[nm] = {'name': J.get('labels', {}).get(nm, nm), 'xy': px(*P[nm]), 'visits': [0.0], 'own': True,
+                                                     'key': nm in J.get('key', P.keys()), 'small': nm in J.get('small', []), 'imp': imp.index(nm) if nm in imp else len(imp)}
     # the dot sits on the route: the nearest route point to the place
     pa_ = np.array([[p[0], p[1]] for p in path])
     for q in places.values():
+        if q.get('own'): q['x'], q['y'] = [round(float(v), 1) for v in q['xy']]; continue
         j = int(np.argmin(((pa_ - q['xy']) ** 2).sum(1))); q['x'], q['y'] = [round(v, 1) for v in path[j][:2]]
         q['visits'] = sorted(set(q['visits']))
     # places he only passed through (a station on the way): a small mark when the line reaches it
@@ -1246,7 +1255,7 @@ def build(J):
             'push': push_data(J),
             'tierk': tier_sched(J, set(places)),
             'town_tier': {n_: t_ for n_, t_ in J.get('tiers', {}).items() if n_ not in places and isinstance(t_, str) and t_ != 'bold'},
-            'route_fade': J.get('route_fade'), 'carry': {k_: v_ for k_, v_ in CARRY.items() if k_ not in ('cam', 'spots')} if CARRY else None,
+            'route_fade': J.get('route_fade'), 'fade_last': bool(J.get('fade_last')), 'carry': {k_: v_ for k_, v_ in CARRY.items() if k_ not in ('cam', 'spots')} if CARRY else None,
             # ('pale': the Pale of Settlement's outline, version by version (pale_dated.py), each coming in on its date like a
             # border change; 'labels_style': {name: 'pale'}, an added name drawn in the Pale's own warm italic)
             'pale': json.load(open(J['pale'])) if J.get('pale') else None, 'labels_style': J.get('labels_style', {}),
