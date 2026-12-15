@@ -922,7 +922,8 @@ let RF = null;
 function rfInit() { RF = new Float64Array(C.legs.length).fill(Infinity); if (!C.route_fade) return; const [h, fd] = C.route_fade, dd = C.frames.dist, NF = dd.length;
   const last = {}; C.legs.forEach((L, i) => { last[L.trip] = i; });
   const end = C.legs[C.legs.length - 1].trip;   // the clip's last trip stays drawn: nothing comes after it
-  C.legs.forEach((L, i) => { if (L.trip === end) return; const j = last[L.trip], d1 = C.legs[j].d1; let a = 0; while (a < NF && dd[a] < d1 - 0.05) a++; RF[i] = a + h * FPS; });
+  C.legs.forEach((L, i) => { if (L.trip === end) return; const j = last[L.trip], d1 = C.legs[j].d1; let a = 0; while (a < NF && dd[a] < d1 - 0.5) a++; RF[i] = a + h * FPS; });
+  // (half a px: the frames' distances are rounded, and at 0.05 the 1801 ride to Liadi never counted as done, its line still up in 1812)
   RF.fd = Math.max(1, fd * FPS); }
 function rfA(i, f) { if (!RF) rfInit(); return RF[i] === Infinity ? 1 : 1 - ease((f - RF[i]) / RF.fd); }
 // the leg a route point's segment [i, i + 1] belongs to
