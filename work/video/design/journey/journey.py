@@ -615,10 +615,16 @@ def carry_from(J, px):
     mv = lambda x, y: px(*T0.transform((x - S0['W'] / 2) / k0 + xc0, yc0 - (y - S0['H'] / 2) / k0))
     D, segs = P['pathd'], []
     for L in P['legs']:
-        if str(L['trip']) != str(cr['trip']): continue
+        # (none if that clip lets its last trip's line go too, 'fade_last': tzemach_tzedek ends with no line on the map)
+        if str(L['trip']) != str(cr.get('trip')) or P.get('fade_last'): continue
         pts = [mv(*p) for p, d in zip(P['path'], D) if L['d0'] - 1e-6 <= d <= L['d1'] + 1e-6]
         if len(pts) > 1: segs.append({'pts': [[round(a, 1), round(b, 1)] for a, b in pts], 'col': L.get('col')})
-    end = segs[-1]['pts'][-1]
+    # (his dot where that clip leaves it, in the colour it is drawn in there: a leg's own colour only while under way along it, as
+    #  journey.html draws it; alter_rebbe's grey dot is red again once at Haditch, and mitteler_rebbe opened with it grey, Dec 15)
+    de = P['frames']['dist'][-1]; k = min(max(1, int(np.searchsorted(D, de))), len(D) - 1)
+    u = 0.0 if D[k] <= D[k - 1] else min(1.0, max(0.0, (de - D[k - 1]) / (D[k] - D[k - 1])))
+    end = [round(v, 1) for v in mv(*[(1 - u) * a + u * b for a, b in zip(P['path'][k - 1][:2], P['path'][k][:2])])] if len(D) > 1 else [round(v, 1) for v in mv(*P['path'][0][:2])]
+    cl = next((L for L in P['legs'] if de > L['d0'] + 1e-6 and de <= L['d1'] + 1e-6), None)
     a = J['legs'][0]['a']
     # (and where that clip's camera ended, so this one's first frame is its last picture; and where its region names stood then,
     #  each at the end of its last glide, so they start from there)
@@ -631,7 +637,7 @@ def carry_from(J, px):
     # (the names on its last picture, from lastnames.js: on this clip's first frame only these are named)
     nf = f"out/{cr['clip']}_lastnames.json"
     if not os.path.exists(nf): sys.exit(f'carry: {nf} missing (CLIP={cr["clip"]} node lastnames.js)')
-    return {'segs': segs, 'dot': end, 'dot_col': segs[-1]['col'], 'hold': cr.get('hold', 0.5), 'fade': cr.get('fade', 1.0), 'first': J.get('labels', {}).get(a, a),
+    return {'segs': segs, 'dot': end, 'dot_col': cl.get('col') if cl else None, 'hold': cr.get('hold', 0.5), 'fade': cr.get('fade', 1.0), 'first': J.get('labels', {}).get(a, a),
             'cam': cam, 'spots': spots, 'names': json.load(open(nf)),
             # (and the side each of those names stood on there, from the same run of lastnames.js: kept at the join)
             'sides': json.load(open(sf_)) if os.path.exists(sf_ := f"out/{cr['clip']}_lastsides.json") else None}
@@ -729,6 +735,14 @@ def build(J):
     for L in J['legs']:
         seq = [L['a'], *L.get('via', []), L['b']]
         pts = []
+        # ('stay': no journey, his dot at one place the whole clip: the Rebbe Maharash, who in his years as Rebbe makes no journey
+        #  the film shows; a leg of no length, so the clock, the camera and the join work as for any clip)
+        if L['mode'] == 'stay':
+            xy = [px(*P[L['a']])]; LXY.append(xy); d0 = 0.0 if not path else path[-1][2]
+            if not path: path.append([xy[0][0], xy[0][1], 0.0])
+            legs.append({'d0': d0, 'd1': path[-1][2], 'mode': 'stay', 'dep': L['dep'], 'arr': L['arr'], 'a': L['a'], 'b': L['b'], 'paced': False,
+                         'ride': None, 'ease': False, 'box': [xy[0][0], xy[0][1], xy[0][0], xy[0][1]], 'km': 0.0})
+            continue
         if L['mode'] in nets and not L.get('lane'):
             for a, b in zip(seq, seq[1:]):
                 A, B = (P[a] if isinstance(a, str) else a), (P[b] if isinstance(b, str) else b)

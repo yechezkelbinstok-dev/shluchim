@@ -223,7 +223,7 @@ function line(c, l) { c.beginPath(); l.forEach((q, i) => i ? c.lineTo(q[0], q[1]
 const PAPER = 'rgba(244,241,233,';
 function halo(c, t, x, y, fill, a, blur) { c.save(); c.fillStyle = fill; c.shadowColor = PAPER + a + ')'; c.shadowBlur = blur; c.fillText(t, x, y); c.fillText(t, x, y); c.shadowColor = 'transparent'; c.fillText(t, x, y); c.restore(); }
 const SIDES = [[12, 7, 'left'], [-12, 7, 'right'], [9, -9, 'left'], [-9, -9, 'right'], [9, 22, 'left'], [-9, 22, 'right']];
-function pointAt(d) { const P = C.path, D = C.pathd; let lo = 1, hi = D.length - 1; while (lo < hi) { const m = (lo + hi) >> 1; if (D[m] < d) lo = m + 1; else hi = m; }
+function pointAt(d) { const P = C.path, D = C.pathd; if (D.length < 2) return [P[0][0], P[0][1]]; let lo = 1, hi = D.length - 1; while (lo < hi) { const m = (lo + hi) >> 1; if (D[m] < d) lo = m + 1; else hi = m; }
   const i = clamp(lo, 1, D.length - 1), u = clamp((d - D[i - 1]) / Math.max(1e-6, D[i] - D[i - 1]), 0, 1); return [P[i - 1][0] + (P[i][0] - P[i - 1][0]) * u, P[i - 1][1] + (P[i][1] - P[i - 1][1]) * u]; }
 
 // ---- names on the map: worked out once for every zoom, so a name never pops in, out or across ----
@@ -951,6 +951,12 @@ function draw(t) {
   // (the clip before this one's last trip and its man's dot, 'carry': on the first frame as that clip left them, then going
   // as a trip's line goes)
   const CA = C.carry ? 1 - ease((f / FPS - C.carry.hold) / C.carry.fade) : 0;
+  // (the place he starts from comes in as that clip's line goes, unless it is named on that clip's last picture too: then its name
+  //  and dot stay as they were (mitteler_rebbe's Kremenchug went at the cut and came back, Dec 15; maharash's Lubavitch))
+  const CF = C.carry && !(C.carry.names || []).includes(C.carry.first) ? C.carry.first : null;
+  // (and where his dot starts where that clip left its man's, in the same colour, it is one dot, never dimmed as one fades into
+  //  the other: maharash, in Lubavitch as the Tzemach Tzedek's ends there)
+  const C1 = C.carry && (() => { const [x0, y0] = pointAt(C.frames.dist[0]); return Math.hypot(x0 - C.carry.dot[0], y0 - C.carry.dot[1]) < 1.5 && !C.carry.dot_col; })();
   if (CA > 0.004) { g.save(); g.lineCap = 'round'; g.lineJoin = 'round'; g.globalAlpha = CA;
     for (const sg of C.carry.segs) { const pts = sg.pts.map(p => W2S(p[0], p[1]));
       g.shadowColor = 'transparent'; g.strokeStyle = 'rgba(250,247,240,0.6)'; g.lineWidth = 10; line(g, pts); g.stroke();
@@ -972,19 +978,19 @@ function draw(t) {
   // dots of the places he has reached, then the names, then where he is now (labelsAt: what each is drawn at, this frame)
   const vis = labelsAt(f);
   for (const { L, x, y, kz, da } of vis) { const st0 = sty(L); if (!st0.dot) continue; const st = { ...st0, dot: st0.dot * Math.max(0.5, kz) };
-    const a = C.carry && L.kind === 'place' && L.text === C.carry.first ? da * (1 - CA) : da; if (a < 0.01) continue;
+    const a = CF && L.kind === 'place' && L.text === CF ? da * (1 - CA) : da; if (a < 0.01) continue;
     g.save(); g.globalAlpha = a; if (L.kind === 'place' && !townish(L)) { g.shadowColor = 'rgba(0,0,0,0.3)'; g.shadowBlur = 4; g.shadowOffsetY = 1; }
     g.fillStyle = '#fbf9f4'; g.beginPath(); g.arc(x, y, st.dot, 0, 7); g.fill(); g.shadowColor = 'transparent';
     g.fillStyle = townish(L) ? 'rgba(33,29,26,0.8)' : INK; g.beginPath(); g.arc(x, y, townish(L) ? st.dot * 0.75 : st.dot * 0.58, 0, 7); g.fill(); g.restore(); }
-  if (CA > 0.004) { const [x, y] = W2S(...C.carry.dot); g.save(); g.globalAlpha = CA; g.shadowColor = 'rgba(0,0,0,0.35)'; g.shadowBlur = 5; g.fillStyle = '#fbf9f4'; g.beginPath(); g.arc(x, y, 9.5, 0, 7); g.fill();
+  if (CA > 0.004 && !C1) { const [x, y] = W2S(...C.carry.dot); g.save(); g.globalAlpha = CA; g.shadowColor = 'rgba(0,0,0,0.35)'; g.shadowBlur = 5; g.fillStyle = '#fbf9f4'; g.beginPath(); g.arc(x, y, 9.5, 0, 7); g.fill();
     g.shadowColor = 'transparent'; g.fillStyle = C.carry.dot_col || ROUTE; g.beginPath(); g.arc(x, y, 7, 0, 7); g.fill(); g.fillStyle = '#fbf9f4'; g.beginPath(); g.arc(x, y, 2.6, 0, 7); g.fill(); g.restore(); }
   // (and his own dot, with the name of the place he starts from, comes in as that one goes)
-  { const [x, y] = W2S(hx, hy); g.save(); if (C.carry) g.globalAlpha = 1 - CA; g.shadowColor = 'rgba(0,0,0,0.35)'; g.shadowBlur = 5; g.fillStyle = '#fbf9f4'; g.beginPath(); g.arc(x, y, 9.5, 0, 7); g.fill();
+  { const [x, y] = W2S(hx, hy); g.save(); if (C.carry && !C1) g.globalAlpha = 1 - CA; g.shadowColor = 'rgba(0,0,0,0.35)'; g.shadowBlur = 5; g.fillStyle = '#fbf9f4'; g.beginPath(); g.arc(x, y, 9.5, 0, 7); g.fill();
     // (his dot in the colour of a leg he is on, once under way along it)
     const cl = C.legs.find(L => dist > L.d0 + 1e-6 && dist <= L.d1 + 1e-6);
     g.shadowColor = 'transparent'; g.fillStyle = (cl && cl.col) || ROUTE; g.beginPath(); g.arc(x, y, 7, 0, 7); g.fill(); g.fillStyle = '#fbf9f4'; g.beginPath(); g.arc(x, y, 2.6, 0, 7); g.fill(); g.restore(); }
   for (const { L, x, y, kz, a } of vis) { if (a < 0.01) continue; const st = kz !== 1 ? scaledSt(sty(L), Math.round(kz * 100) / 100) : sty(L);
-    g.save(); g.globalAlpha = C.carry && L.kind === 'place' && L.text === C.carry.first ? a * (1 - CA) : a; g.font = st.font; g.letterSpacing = st.ls + 'px';
+    g.save(); g.globalAlpha = CF && L.kind === 'place' && L.text === CF ? a * (1 - CA) : a; g.font = st.font; g.letterSpacing = st.ls + 'px';
     if (L.al === 'center') { g.textAlign = 'center'; const ls = L.text.split('\n');
       // (a two-line country name: only the long first line, NAZI-OCCUPIED, is set tighter; the country's own name below keeps
       // the usual spacing, so where a plain name hands over in place (Belgium) it stays the same word)
