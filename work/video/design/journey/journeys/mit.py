@@ -205,5 +205,10 @@ JOURNEY = {
  # (the Chabad capital, drawn biggest: Kremenchug, where he accepts the nesius, until he settles in Lubavitch, Ches-Yud Elul)
  'hq': [('1812-12-27T00:00', 'Kremenchug'), ('1813-09-13T12:00', 'Lubavitch')],
  'importance': ['Lubavitch', 'Haditch', 'Niezhin', 'Kremenchug', 'Shklov', 'Vitebsk', 'Karlsbad', 'Königsberg', 'Posen', 'Teplitz', 'Liozna'],
- 'small': ['Niezhin', 'Beshenkovitch', 'Bichov', 'Rogatchov', 'Minsk', 'Liepli', 'Bobruisk', 'Nevel', 'Velizh', 'Homel', 'Borisov'],
+ # (the sizes, as in azr: bold for Haditch, the Alter Rebbe's ohel; the middle size for Kremenchug once he leaves it, Liozna and
+ #  Liadi, the capitals before, Vitebsk, where he is held and questioned in 1825-26, and Lubavitch before it is the capital; the
+ #  regular size for the towns he goes to say maamarim, the towns of the trip to the doctors, and Niezhin, where he passes away)
+ 'tiers': {'Kremenchug': 'mid', 'Lubavitch': 'mid', 'Liozna': 'mid', 'Vitebsk': 'mid', 'Liadi': 'mid'},
+ 'small': ['Niezhin', 'Beshenkovitch', 'Bichov', 'Rogatchov', 'Minsk', 'Liepli', 'Bobruisk', 'Nevel', 'Velizh', 'Homel', 'Borisov',
+           'Shklov', 'Königsberg', 'Posen', 'Karlsbad', 'Teplitz'],
 }

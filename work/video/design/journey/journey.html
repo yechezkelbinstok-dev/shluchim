@@ -214,17 +214,17 @@ const zoneF = L => { const q = nsOf(L); let k = q && q[5] && !(L.q && L.q.small)
 // "why are the place names so massive in America, especially from so far away when he's sailing there")
 const nsOf = L => { if (L.kind !== 'place' && L.kind !== 'mark') return null; for (const q of C.name_scale || []) if (L.x >= q[0] && L.x <= q[2] && L.y >= q[1] && L.y <= q[3]) return q; return null; };
 const kzOf = (L, s) => { if (L.nsq === undefined) L.nsq = nsOf(L); return L.nsq ? Math.min(1, s / L.nsq[4]) : 1; };
-// the Chabad capital of the time (journey.py 'hq': [name, from] in order, each until the next): its name and dot HQS times the
-// size of his other stops, above the two levels the map had, his stops and the towns (the owner, Dec 15: "just like a capital,
-// the capital of chabad at any given time should have the most prominence"). It grows over HQF frames from its date, and the
-// one before shrinks back as it does
-const HQS = 1.3, HQF = 60; let HQW = null;
-const hqK = (L, f) => { if (!C.hq) return 1;
+// each stop's size over time (journey.py tier_sched, from 'hq' and 'tiers'): the Chabad capital of the time HQS (1.3) times a
+// plain stop's, a stop with a lesser place in the story 0.82 (the owner, Dec 15: "the capital of chabad at any given time should
+// have the most prominence"; "maybe smth between regular and bold"). Each change runs smoothly over HQF frames from its date:
+// the new capital grows as the one before shrinks back
+const HQF = 60; let HQW = null;
+const hqK = (L, f) => { if (!C.tierk || L.kind !== 'place') return 1;
   if (!HQW) { HQW = new Map(); const FD_ = C.frames.date, NF_ = FD_.length, ix = ms => { if (ms <= FD_[0]) return -1e9; let lo = 0, hi = NF_; while (lo < hi) { const m = (lo + hi) >> 1; if (FD_[m] < ms) lo = m + 1; else hi = m; } return lo; };
-    const fr = C.hq.map(([n, iso]) => [n, ix(Date.parse(iso + 'Z'))]);
-    fr.forEach(([n, f0], i) => { const f1 = i + 1 < fr.length ? fr[i + 1][1] : 1e9, w = HQW.get(n) || new Float32Array(NF_);
-      for (let k = 0; k < NF_; k++) w[k] = Math.max(w[k], ease((k - f0) / HQF) * (1 - ease((k - f1) / HQF))); HQW.set(n, w); }); }
-  const w = (L.kind === 'place' || L.kind === 'town') && HQW.get(L.text); return w ? 1 + (HQS - 1) * w[f] : 1; };
+    for (const [n, sch] of Object.entries(C.tierk)) { const w = new Float32Array(NF_).fill(sch[0][1]);
+      for (let i = 1; i < sch.length; i++) { const f0 = ix(Date.parse(sch[i][0] + 'Z')), dk = sch[i][1] - sch[i - 1][1]; for (let k = 0; k < NF_; k++) w[k] += dk * ease((k - f0) / HQF); }
+      HQW.set(n, w); } }
+  const w = HQW.get(L.text); return w ? w[f] : 1; };
 // (text that small fades with it: gone below 5 px, whole from 12 px, so a name far off is a speck, not a smudge of letters)
 const kzA = (L, k) => k >= 1 ? 1 : Math.min(1, Math.max(0, (sty(L).size * k - 5) / 7));
 // (a country's name on two lines: NAZI-OCCUPIED over the country is spaced closer, so it stays inside the land it names; at 5 it
@@ -238,7 +238,9 @@ ST.countryN = { ...ST.country, ls: 5 };
 ST.countryS = { ...ST.country, font: `500 20px ${SANS}`, size: 20, ls: 6 };
 ST.pale = { ...ST.country, font: `italic 500 22px ${SANS}`, size: 22, ls: 5, fill: 'rgba(140,88,16,0.8)', a: 0.62, blur: 6 };
 ST.pale2 = { ...ST.pale, ls: 3 };
-const townish = L => L.kind === 'town' || !!(L.q && L.q.small), sty = L => scaledSt(L.q && L.q.small ? ST.town : L.pale ? (L.text.includes('\n') ? ST.pale2 : ST.pale) : L.kind === 'country' && L.text.includes('\n') ? ST.country2
+// (journey.py 'town_tier' 'mid': a town that is no stop of his but has a place in the story, the middle size: a stop's name at 0.82)
+ST.mid = { ...ST.place, font: `600 ${(34 * 0.82).toFixed(1)}px ${SANS}`, size: 34 * 0.82, a: 0.93, blur: 9, dot: 4.5 };
+const townish = L => (L.kind === 'town' && !L.mid) || !!(L.q && L.q.small), sty = L => scaledSt(L.q && L.q.small ? ST.town : L.mid ? ST.mid : L.pale ? (L.text.includes('\n') ? ST.pale2 : ST.pale) : L.kind === 'country' && L.text.includes('\n') ? ST.country2
   : L.kind === 'country' && (C.labels_small || []).includes(L.text) ? ST.countryS
   : L.kind === 'country' && (C.labels_tight || []).includes(L.text) ? ST.countryN : ST[L.kind], L.zf ??= zoneF(L));
 // sides for a name next to its dot: right, left, upper right, upper left, lower right, lower left
@@ -373,7 +375,8 @@ function buildLabels() {
       // the same town spelt otherwise on another map (Montreal and Montréal, Washington and Washington, D.C.: the chi1942 check,
       // Dec 14, had both names side by side on one dot): one town, under the first map's name
       if (!t) for (const u of towns.values()) if (u.mi !== i && Math.hypot(u.x - x, u.y - y) < 3 && (fold(u.text).startsWith(fold(n)) || fold(n).startsWith(fold(u.text)))) { t = u; break; }
-      if (!t) towns.set(n, { kind: 'town', text: n, x, y, prio: 3, rank: rk, zmin, zmax: Infinity, f0: tf > 0 ? tf : undefined, tv, mi: i });
+      // (a middle-size town, 'town_tier', is placed before the plain towns, which give way to it: mit's Liadi, left off for Orsha)
+      if (!t) towns.set(n, { kind: 'town', text: n, x, y, prio: (C.town_tier || {})[n] === 'mid' ? 2.5 : 3, rank: rk, mid: (C.town_tier || {})[n] === 'mid', zmin, zmax: Infinity, f0: tf > 0 ? tf : undefined, tv, mi: i });
       else { t.zmin = Math.min(t.zmin, zmin); t.x = x; t.y = y; } } });
   for (const t of towns.values()) add(t);
   const byName = new Map();

@@ -237,7 +237,16 @@ JOURNEY = {
  # (the Chabad capital, drawn biggest: Liozna from the founding of Chabad, Liadi from his arrival there with 5,000 chassidim)
  'hq': [('1772-02-01T00:00', 'Liozna'), ('1801-07-24T12:00', 'Liadi')],
  'importance': ['Liozna', 'Liadi', 'Peterburg', 'Haditch', 'Vitebsk', 'Mezritch', 'Lubavitch', 'Vilna', 'Horodok', 'Mohilev-Podolsk', 'Minsk'],
- 'small': ['Krasne', 'Dorogobuzh', 'Sapozhok', 'Livni', 'Yeletz', 'Mozhaisk', 'Vyazma', 'Riazan', 'Tambov', 'Vladimir', 'Orel', 'Smolensk', 'Kursk', 'Piena'],
+ # (the sizes, journey.py tier_sched: bold for a town that matters to Chabad at the time, the Maggid's Mezritch until his
+ #  histalkus, 19 Kislev 5533, and Haditch, the Alter Rebbe's ohel; the middle size for a place in the story that is no centre
+ #  of Chabad then: Liozna before and after its years as the capital, Lubavitch where he is sent to learn as a child, Vitebsk
+ #  (Reb Menachem Mendel of Vitebsk; his wedding), Horodok (the gathering that makes him nasi), Peterburg (the arrests); the
+ #  regular size for the rest: Vilna, Minsk and Mohilev-Podolsk, the towns of the flight, and Piena (the owner, Dec 15: "the town
+ #  doesn't actually have any significance ... it just happens to be where he died"))
+ 'tiers': {'Liozna': 'mid', 'Liadi': 'mid', 'Lubavitch': 'mid', 'Vitebsk': 'mid', 'Horodok': 'mid', 'Peterburg': 'mid',
+           'Mezritch': [('1745-01-01T00:00', 'bold'), ('1772-12-15T00:00', 'mid')]},
+ 'small': ['Krasne', 'Dorogobuzh', 'Sapozhok', 'Livni', 'Yeletz', 'Mozhaisk', 'Vyazma', 'Riazan', 'Tambov', 'Vladimir', 'Orel', 'Smolensk', 'Kursk', 'Piena',
+           'Vilna', 'Minsk', 'Mohilev-Podolsk'],
 }
 
 # ---- 1812: the clock's pace (days a second) as one smooth curve of the date, the same while he travels and while he stays,

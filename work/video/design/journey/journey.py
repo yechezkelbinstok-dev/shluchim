@@ -636,6 +636,38 @@ def carry_from(J, px):
             # (and the side each of those names stood on there, from the same run of lastnames.js: kept at the join)
             'sides': json.load(open(sf_)) if os.path.exists(sf_ := f"out/{cr['clip']}_lastsides.json") else None}
 
+# the sizes of the names (the owner, Dec 15: "Big needs to be for towns that were actually important to chabad at the time"; and
+# "maybe smth between regular and bold for example Lubavitch where the alter Rebbe was sent as a child ... or maybe Peterburg also
+# or Liozna post 1801"). Four sizes:
+#   capital  the Chabad capital of the time ('hq': [(from, name)], each until the next), biggest
+#   bold     a town that matters to Chabad at the time (the Maggid's Mezritch while he leads from it; a Rebbe's ohel)
+#   mid      a town with a real place in the story, though no centre of Chabad then: where a Rebbe grew up or learned, was held,
+#            a capital before or after its time (Lubavitch before 1813, Peterburg, Liozna after 1801), the same weight as bold, smaller
+#   regular  every other town, his stops on the way and where he only passed ('small', and the map's own towns)
+# 'tiers': {name: tier, or [(from, tier), ...]} for his stops ('bold' if not given, 'regular' through 'small'); a stop's size
+# moves smoothly between capital, bold and mid on its dates (journey.html), as the capital changes hands
+TIERK = {'bold': 1.0, 'mid': 0.82, 'capital': 1.3}
+def tier_sched(J, stops):
+    """name -> [[iso, k], ...]: each stop's size against a plain stop's (1.0) from each date on, the first from before the clip"""
+    hq = sorted(J.get('hq', [])); tiers = {n: t for n, t in J.get('tiers', {}).items() if n in stops}
+    def base(n, d):
+        t = tiers.get(n, 'bold')
+        if isinstance(t, str): return TIERK[t]
+        k = TIERK[t[0][1]]
+        for d_, t_ in t:
+            if d_ <= d: k = TIERK[t_]
+        return k
+    def cap(n, d): return max([(d_, n_) for d_, n_ in hq if d_ <= d], default=(None, None))[1] == n
+    out = {}
+    for n in set(n_ for _, n_ in hq if n_ in stops) | set(tiers):
+        ds = sorted(set([d_ for d_, _ in hq] + ([d_ for d_, _ in tiers[n]] if isinstance(tiers.get(n), list) else [])))
+        sch = [['1000-01-01T00:00', base(n, '0000')]]
+        for d in ds:
+            k = TIERK['capital'] if cap(n, d) else base(n, d)
+            if k != sch[-1][1]: sch.append([d, k])
+        if len(sch) > 1 or sch[0][1] != 1.0: out[n] = sch
+    return out or None
+
 def build(J):
     S = {s['name']: s for s in json.load(open('frames.json'))}[J['canvas']]; W, H = S['W'], S['H']
     T = Transformer.from_crs('EPSG:4326', S['proj'], always_xy=True); xc, yc = T.transform(*S['center']); k = S['k'] / 1000
@@ -1144,8 +1176,9 @@ def build(J):
             #  so a name the camera only just shows at the bottom as it slows (Homel in the home view) is caught with a margin
             #  under drawcheck.js's half second, which measures the drawn frames)
             'cut_min': J.get('cut_min'),
-            # ('hq': [(from, name)]: the Chabad capital of the time, each until the next, its name drawn biggest (journey.html))
-            'hq': [[n_, d_] for d_, n_ in J['hq']] if J.get('hq') else None,
+            # (each stop's size over time, from 'hq' and 'tiers' (tier_sched); 'tiers' for a town not his stop: its style, 'mid')
+            'tierk': tier_sched(J, set(places)),
+            'town_tier': {n_: t_ for n_, t_ in J.get('tiers', {}).items() if n_ not in places and isinstance(t_, str) and t_ != 'bold'},
             'route_fade': J.get('route_fade'), 'carry': {k_: v_ for k_, v_ in CARRY.items() if k_ not in ('cam', 'spots')} if CARRY else None,
             # ('pale': the Pale of Settlement's outline, version by version (pale_dated.py), each coming in on its date like a
             # border change; 'labels_style': {name: 'pale'}, an added name drawn in the Pale's own warm italic)
