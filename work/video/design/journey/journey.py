@@ -60,7 +60,7 @@ def stop_boxes(places, J):
     for q in places.values():
         k = (J.get('sides') or {}).get(q['name'])
         if k is None: continue
-        for k in ([k] if isinstance(k, int) else [s_ for _, s_ in k]):     # (a side for each time: every one of them)
+        for k in ([k] if isinstance(k, int) else [s_ for _, s_ in k if s_ >= 0]):     # (a side for each time: every one of them)
             dx, dy, al = SIDE[k]; w = len(q['name']) * 17.5
             x0 = dx if al == 'l' else dx - w if al == 'r' else dx - w / 2
             out.append((q['x'], q['y'], x0, dy - 0.72 * sz, x0 + w, dy + 0.22 * sz))

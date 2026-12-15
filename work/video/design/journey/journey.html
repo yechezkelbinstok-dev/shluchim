@@ -336,7 +336,8 @@ function buildLabels() {
   // leaves them on, then clear of the lines that come to them at the end) is one name for each side, each only in its own time,
   // the change made while the stop is off the picture)
   for (const q of C.places) { const sv = C.sides && C.sides[q.name], o = { kind: 'place', text: q.name, x: q.x, y: q.y, prio: 0, rank: q.imp === undefined ? (q.key ? 0 : 1) : q.imp, zmin: 0, zmax: Infinity, q };
-    if (Array.isArray(sv)) sv.forEach(([f_, s_], i) => add({ ...o, side: s_, win: [i ? f_ : 0, i + 1 < sv.length ? sv[i + 1][0] : Infinity] })); else add(o); taken.add(q.name); }
+    // (a side below 0: no name in that window, the stop a plain dot-less spot until his first time there: mit's Homel)
+    if (Array.isArray(sv)) sv.forEach(([f_, s_], i) => { if (s_ >= 0) add({ ...o, side: s_, win: [i ? f_ : 0, i + 1 < sv.length ? sv[i + 1][0] : Infinity] }); }); else add(o); taken.add(q.name); }
   for (const q of C.marks || []) { add({ kind: 'mark', text: q.name, x: q.x, y: q.y, prio: 2, rank: 0, zmin: 0, zmax: Infinity, q }); taken.add(q.name); }
   // his stops are named only with the camera about as close as it is while the stop is on the picture around his time there (his
   // stay, or passing a station, and on either side of it for as long as the stop stays on or near the picture): from much

@@ -157,10 +157,10 @@ JOURNEY = {
  # the last caption; the Vitebsk view from the informer's caption on, three lines high: Shklov's name just above it, Bichov just
  # off the bottom of the picture)
  'views': {'end': (33.0, 49.8, 37.4, 52.2), 'kremen': (31.6, 48.52, 35.6, 50.92),
-           'home': (27.1, 52.933, 32.3, 56.523, 1.35), 'lub': (29.4, 54.5, 31.8, 55.7, 2.0), 'lit': (21.0, 52.6, 31.4, 56.0), 'west': (12.4, 49.6, 21.0, 55.2, 1.0),
+           'home': (27.1, 52.933, 32.3, 56.523, 1.35), 'homec': (27.1, 52.897, 32.3, 56.487, 1.35), 'lub': (29.4, 54.5, 31.8, 55.7, 2.0), 'lit': (21.0, 52.6, 31.4, 56.0), 'west': (12.4, 49.6, 21.0, 55.2, 1.0),
            'vitebsk': (29.4, 54.34, 31.8, 55.54, 2.2), 'l1': (29.6, 51.8, 33.0, 55.0), 'l2': (30.6, 50.2, 34.4, 53.0)},
  'camera': [('1812-12-27T12:00', 'end'), ('1813-01-20T00:00', 'kremen'), ('1813-06-14T00:00', 'lub'), ('1815-02-01T00:00', 'home'),
-            ('1818-07-06T00:00', 'kremen'), ('1818-07-31T00:00', 'home'),
+            ('1818-07-06T00:00', 'kremen'), ('1818-07-31T00:00', 'home'), ('1820-06-01T00:00', 'homec'), ('1821-05-01T08:00', 'home'),
             ('1825-05-26T00:00', 'lit'), ('1825-06-11T00:00', 'west'), ('1825-08-15T00:00', 'lit'),
             ('1825-08-31T00:00', 'vitebsk'), ('1825-11-25T00:00', 'home'), ('1827-07-20T00:00', 'l1'), ('1827-09-08T00:00', 'l2')],
  # (a name stands cut off at an edge for at most a third of a second before the page leaves it off: Homel, just under the
@@ -176,15 +176,17 @@ JOURNEY = {
  # change sides once off the picture, in 1814, so the lines of 1827, from Homel to Haditch and from there to Niezhin, come in clear
  # of their names. Vitebsk above to the left, off Beshenkovitch's dot and the lines to it; Beshenkovitch to the left, off Liozna's)
  'sides': {'Haditch': [('1812-12-27T00:00', 3), ('1814-01-01T00:00', 0)], 'Niezhin': [('1812-12-27T00:00', 0), ('1814-01-01T00:00', 1)],
-           # (Homel right throughout: the road runs north and south through it)
-          'Homel': 0, 'Bratslav': 0, 'Vitebsk': 3, 'Beshenkovitch': 1, 'Liepli': 7,
+           # (Homel right: the road runs north and south through it; no name until his first trip there, 1823: just under
+           # the home view, it peeked in each time the camera moved, and its name would only stand cut off there)
+          'Homel': [('1812-12-27T00:00', -1), ('1823-04-20T00:00', 0)], 'Bratslav': 0, 'Vitebsk': 3, 'Beshenkovitch': 1, 'Liepli': 7,
            # (Borisov left of the line to Minsk of 1816, then, from the 1818 trip south, below, off the lines of 1825 to it and on
            # west and off Shklov's name; Bichov right of the lines to Rogatchov and Bobruisk, then, from the journey of 1825, left of those to Homel)
-           # (on the roads (Dec 15): Rogatchov above to the left, off the roads from Bichov (in from the north-east), to Bobruisk
-           # (west, at the dot's height) and from Bichov to Homel (just east of it); below, it stood on the Chevron caption and
-           # was left off for years; Borisov above to the left, off the road through it to Minsk, then below, off the line west
-           # of 1825)
-           'Rogatchov': 3,
+           # (on the roads (Dec 15): Rogatchov below, off the roads from Bichov (in from the north-east), to Bobruisk (west, at
+           # the dot's height) and from Bichov to Homel (just east of it); above to the left it ran into Bobruisk's dot as the
+           # camera pulled back for the trip to Kremenchug, and was left off for years. The map stands 10 px higher under the
+           # Chevron caption ('homec'), which it would otherwise touch; Borisov above to the left, off the road through it to
+           # Minsk, then below, off the line west of 1825)
+           'Rogatchov': 7,
            'Borisov': [('1812-12-27T00:00', 3), ('1818-07-15T00:00', 7)], 'Bichov': [('1812-12-27T00:00', 0), ('1825-07-01T00:00', 1)]},
  # (as on azr's last picture: RUSSIAN EMPIRE north of Moskva, off this clip's views, until the journey west of 1825, when it
  # comes over Lithuania; the T'chum's name in the middle of its part on the picture)
