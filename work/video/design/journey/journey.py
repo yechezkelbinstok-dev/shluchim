@@ -657,6 +657,11 @@ def build(J):
             for a, b in zip(seq, seq[1:]):
                 A, B = (P[a] if isinstance(a, str) else a), (P[b] if isinstance(b, str) else b)
                 r, da, db = nets[L['mode']].route(tuple(A), tuple(B))
+                # 'road_max' (mit): where the old atlas has no road between two towns, or only a long way round (over road_max
+                # times the straight distance: it has no road out of Lubavitch to Vitebsk, so that trip went round by Orsha),
+                # a plain line, as for a road not known
+                if J.get('road_max') and (r is None or sum(hav(p, q) for p, q in zip(r, r[1:])) > J['road_max'] * hav(A, B)):
+                    print(f'  plain line {a} -> {b} ({"no road" if r is None else "the road is a long way round"})'); r = [list(A), list(B)]
                 if r is None: raise SystemExit(f'no {L["mode"]} between {a} and {b}')
                 pts += r if not pts else r[1:]
         else:                                           # a lane drawn through given points (sea, or a road the data lacks)

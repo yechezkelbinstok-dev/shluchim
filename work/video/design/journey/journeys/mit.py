@@ -24,7 +24,7 @@
 #   1827: Shklov, Homel; to Haditch for the Yamim Noraim (Rosh Hashana 22 Sep 1827); on the way home, at Niezhin, ill until
 #   Kislev; histalkus 9 Kislev 5588 (28 Nov 1827).
 # Not known, so worked out (the date then shows only the year, or the month): the days of every trip but the arrest and
-# release; the order of two towns in one month; the hours of every trip. The roads are not known: plain lines between the places.
+# release; the order of two towns in one month; the hours of every trip; the roads (see 'networks').
 # Inputs to build first (in the work folder): dated_clio.py REPO w1813; journey/pale_dated.py w1813 <repo>/data/history-pale-provinces-1897.geojson;
 # and azr built (out/azr_clip.json, for 'carry').
 T = lambda d: d + 'T08:00'
@@ -41,7 +41,15 @@ JOURNEY = {
           'Ottoman Empire': '#dccbe8', 'Crimean Khanate': '#e6d8c4',
           # (new in these years: Saxony and Bavaria, Prussia's and Austria's neighbours on the way to Karlsbad, and Cracow)
           'Kingdom of Saxony': '#e6dcef', 'Kingdom of Bavaria': '#f1d0c2', 'Free City of Krakow': '#e4e4d2'},
- 'networks': {'road': [('../ne_roads/roads1812.geojson', 1.0)]}, 'box': (11, 46, 45, 61),
+ # The roads (the owner, Dec 15: "Are you properly using the roads of the time???"): every trip along the roads of the 1820s
+ # atlas of the Russian Empire (Imperiia, Harvard: GARE_roads, main, provincial and district post roads and carriage roads;
+ # fetched from services1.arcgis.com/qN3V93cYGMKQCOxL/arcgis/rest/services/GARE_roads, kept out of the repo for size; the post
+ # roads alone are in data/roads_1820s), the shortest way on them. Which road he took is not known. Where the atlas has no
+ # road between two towns, or only a long way round (it has none from Lubavitch to Vitebsk, Liozna, Nevel or Velizh), and
+ # outside the Russian Empire (Prussia, Saxony, Bohemia: not in the atlas), a plain line ('road_max').
+ 'networks': {'road': [('../ne_roads/roads1812.geojson', 1.0)],
+              'wagon': [('../roads/gare_main.geojson', 1.0), ('../roads/gare_prov.geojson', 1.05), ('../roads/gare_dist.geojson', 1.1),
+                        ('../roads/gare_carr.geojson', 1.3)]}, 'box': (11, 46, 45, 61), 'road_max': 1.45,
  'places': {'Kremenchug': (33.42, 49.07), 'Haditch': (33.99, 50.37), 'Shklov': (30.287, 54.213), 'Lubavitch': (30.956, 54.833),
             'Beshenkovitch': (29.45, 55.05), 'Bichov': (30.246, 53.521), 'Rogatchov': (30.0494, 53.0889), 'Minsk': (27.56, 53.9),
             'Liepli': (28.6957, 54.8833), 'Bobruisk': (29.22, 53.14), 'Vitebsk': (30.205, 55.19), 'Nevel': (29.92, 56.02),
@@ -161,7 +169,10 @@ JOURNEY = {
  # change sides once off the picture, in 1814, so the lines of 1827, from Homel to Haditch and from there to Niezhin, come in clear
  # of their names. Vitebsk above to the left, off Beshenkovitch's dot and the lines to it; Beshenkovitch to the left, off Liozna's)
  'sides': {'Haditch': [('1812-12-27T00:00', 1), ('1814-01-01T00:00', 0)], 'Niezhin': [('1812-12-27T00:00', 0), ('1814-01-01T00:00', 1)],
-           'Homel': 0, 'Bratslav': 0, 'Vitebsk': 3, 'Beshenkovitch': 1, 'Liepli': 7,
+           # (Homel right, as azr ends; below from 1814, while far off the picture, as in the home view it stands just under the
+          # picture's foot and its name peeked in each time the camera dipped for a trip; right again before the journey of 1827,
+          # while under the foot of the picture, off the line from Shklov)
+          'Homel': [('1812-12-27T00:00', 0), ('1814-01-01T00:00', 7), ('1827-05-01T00:00', 0)], 'Bratslav': 0, 'Vitebsk': 3, 'Beshenkovitch': 1, 'Liepli': 7,
            # (Borisov left of the line to Minsk of 1816, then, from the 1818 trip south, below, off the lines of 1825 to it and on
            # west and off Shklov's name; Bichov right of the lines to Rogatchov and Bobruisk, then, from the journey of 1825, left of those to Homel)
            # (Rogatchov right, clear above the caption in the home view, then, from the arrest on, below, off the line of 1827 from
