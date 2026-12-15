@@ -30,21 +30,19 @@ Read this whole file before doing anything. It is kept short on purpose: only wh
 
 Pieces so far (one continuous film; each clip opens on the last picture of the one before, 'carry'):
 - `work/video/design/journey/journeys/alter_rebbe.py` → `alter_rebbe.mp4` (6:02, 1745-1812, sent Dec 15, third version)
-- `work/video/design/journey/journeys/mit.py` → `mit.mp4` (3:11, the Mitteler Rebbe, sent Dec 15; must be cut down, below)
+- `work/video/design/journey/journeys/mitteler_rebbe.py` → `mitteler_rebbe.mp4` (1:15, the Mitteler Rebbe, only the necessary
+  journeys; `mit` until Dec 15)
 - Still to make: the Tzemach Tzedek, the Rebbe Maharash, the Rebbe Rashab, the Frierdiker Rebbe (older WW2/1915/1929
   clips exist in `journeys/` — ru1915, il1929*, rr1930, us1930, pl1939, fr1940, chi1942, pa1947 — made before the
   current rules; they will need redoing to the same standard when the film reaches them).
 
 ### OPEN (Dec 15)
 
-1. **The Mitteler Rebbe's travels (waiting on the owner).** Owner: "completely fucking unnecessary that you showed all
-   of the Mittler Rebbe's travels ... The only travels that should be shown are necessary ones, like the fleeing of
-   Napoleon or when he dies in a Niezhin on the way back from Haditch." Asked the owner (Dec 15) which stay: proposed
-   keeping the 1813 move from Kremenchug to Lubavitch and the last journey (Haditch, then Niezhin, 9 Kislev 5588),
-   dropping the ~30 maamarim trips; the 1825 arrest (Vitebsk, Yud Kislev) and the 1825 Königsberg/Karlsbad trip open.
-   Rebuild mit only once answered; then rerun capnames.js on it (names now slide under several of its captions while
-   the camera moves) and render.
-2. The owner was asked whether to rename `mit` to `mitteler_rebbe` (as azr became alter_rebbe); no answer yet.
+1. (Done Dec 15, on defaults after the owner said to keep going: "Fuck you why did you stop".) The Mitteler Rebbe's clip cut
+   to the necessary journeys: 1813 Kremenchug to Lubavitch, the 1825 arrest (Lubavitch to Vitebsk and back, now on a
+   stand-in road by Liozna), and 1827 Lubavitch-Shklov-Homel-Haditch-Niezhin. Out: the ~30 maamarim trips and the 1825
+   Königsberg/Karlsbad journey, with their captions. Renamed `mit` → `mitteler_rebbe`. Told the owner both are easy to undo.
+2. (Done) the rename, above.
 3. **Names sliding under the date** (found Dec 15 with the new `datenames.js`, the date's twin of capnames.js): in
    alter_rebbe 25 times, 0.2-1.1 s each, all while the camera zooms (names leave or come in through the top-left corner,
    where the date is): e.g. Danzig under "September 1777" (~123 s), Borodino and Mozhaisk under the October 1812 date
@@ -91,13 +89,13 @@ Pieces so far (one continuous film; each clip opens on the last picture of the o
   then just to kislev"): journey.html `settleDates` works out both lines for every frame once: the evening (Hebrew day
   turned at sunset, English not yet) shows the next day whole, so a day changes once; a full-date stretch starts and ends
   on a day that stays up (no 8-9 Nisan before Yud Nisan, no 20-21 Kislev before "Kislev"); month-only stretches show
-  outside full-date windows too (mit's never did). Check: `CLIP=X node datecheck.js` (every date and how long it shows).
+  outside full-date windows too (mitteler_rebbe's never did). Check: `CLIP=X node datecheck.js` (every date and how long it shows).
 - **Prison:** the vision caption is up while the days run evenly (~0.4 s each) from 28 Cheshvan to 18 Kislev; no hold on
   18 Kislev. The camera pulls in on Peterburg between captions (1798 and 1800), so the names round Liozna don't slide
   through the text.
 - **Minsk** off the map from Tammuz 5558 (while off the picture); the 1797-98 camera move finishes before the informing
   caption. No dot or name under any caption there now.
-- **Kremenchug** an ordinary town in mit (Lubavitch the only 'hq', from Ches-Yud Elul 5573); named at the end of
+- **Kremenchug** an ordinary town in mitteler_rebbe (Lubavitch the only 'hq', from Ches-Yud Elul 5573); named at the end of
   alter_rebbe (its 'end' view half a degree south in both clips, above the last caption), so the join is clean.
 
 ### Settled (the owner approved or chose; don't undo)
@@ -128,12 +126,12 @@ cp work/video/design/journey/journeys/*.py WORK/design/journeys/
 cd WORK/design && export NODE_PATH=$(npm root -g)
 timeout 2500 python3 -I journey.py alter_rebbe     # ~4 min
 python3 -I zones1812.py                            # the French zone of 1812, before the first alter_rebbe build
-CLIP=alter_rebbe node lastnames.js                  # the join for mit; after every alter_rebbe build
-timeout 2500 python3 -I journey.py mit
+CLIP=alter_rebbe node lastnames.js                  # the join for mitteler_rebbe; after every alter_rebbe build
+timeout 2500 python3 -I journey.py mitteler_rebbe
 ```
 - Edit in the repo (`work/video/design/journey/`), copy to WORK/design, build there.
 - Checks: `rm -f out/drawcheck_X.txt; CLIP=X node drawcheck.js` (pops, fades, cut names, route through names);
-  `CLIP=mit node carrycheck.js | grep -v "f0 1.00 at .*after 1.00"` (the join); `CLIP=X node capcheck.js`; `CLIP=X node datecheck.js`; `CLIP=X node capnames.js`;
+  `CLIP=mitteler_rebbe node carrycheck.js | grep -v "f0 1.00 at .*after 1.00"` (the join); `CLIP=X node capcheck.js`; `CLIP=X node datecheck.js`; `CLIP=X node capnames.js`;
   stills `CLIP=X node shootj.js 55.8 139.6` → out/j_X_T.jpg; preview frames `CLIP=X OUT=dir node seqj.js t0 t1`.
 - Render (one at a time, from the repo root): `JW=WORK/design CLIP=X modal run work/video/modal/render_modal.py
   --pieces 32` → WORK/design/out/X.mp4 (a 404 for w1813_wateralpha.png is harmless); compress with
