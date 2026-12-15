@@ -160,7 +160,7 @@ JOURNEY = {
            'peterburg': (28.8, 54.6, 32.2, 60.3), 'inform': (29.6, 54.64, 31.8, 55.84, 2.2), 'pbclose': (29.4, 59.3, 31.3, 60.5, 2.0), 'liadi': (30.0, 54.0, 32.4, 55.4, 2.2),
            'pbmid': (30.771, 57.268, 30.791, 57.288, 1.7),
            'invade': (27.636, 54.810, 27.656, 54.830, 1.7), 'f1': (33.579, 55.236, 33.599, 55.256, 1.7),
-           'f2': (38.535, 55.516, 38.555, 55.536, 1.7), 'f3': (38.893, 51.894, 38.913, 51.914, 1.7),
+           'f2': (38.535, 55.516, 38.555, 55.536, 1.7), 'f3': (37.873, 51.969, 37.893, 51.989, 1.7),
            'end': (33.0, 49.8, 37.4, 52.2)},
  'camera': [('1745-09-15T00:00', 'birth'), ('1750-01-01T00:00', 'home', 0.5), ('1754-03-01T00:00', 'close'), ('1757-01-01T00:00', 'home'),
             ('1763-06-01T00:00', 'mezritch'), ('1766-06-01T00:00', 'home'), ('1771-09-01T00:00', 'wide'), ('1772-11-20T00:00', 'anipoli'),
@@ -179,7 +179,8 @@ JOURNEY = {
  # the right of it, reaches Smolensk's dot from any further out, and from 1.2 the camera at the map's east edge left Lubavitch
  # on the picture. 'f2' from Dorogobuzh to past Vladimir, so the names at its west edge are wholly on the picture, and low
  # enough that RUSSIAN EMPIRE is clear of the date; 'f3' holds the whole loop from Tambov round to Kursk and Piena, with
- # UKRAINE just off its west edge, not cut off there (so it is named when the camera pulls back over Piena and Haditch).
+ # Haditch and UKRAINE wholly on the picture at its west edge (with UKRAINE cut off there it was left off, and unnamed when
+ # the camera pulls back over Piena and Haditch; with it wholly off, Haditch sat at the very edge).
  # The move to 'f1' a little slower: the map turns as it goes east)
  'cam_sigma2': 0.3, 'ydrop': 0, 'zmax': 3.0, 'fit': (0.8, 0.78),
  # (the country names where this clip puts them, not each country's middle: the Russian Empire's is far to the east of
