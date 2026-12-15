@@ -62,6 +62,11 @@ for dk, kk in HK: byname[dk] = key_shape(kk, byname)
 T0 = datetime.datetime(1812, 6, 23)
 hours = lambda d: (d - T0).total_seconds() / 3600
 KH = [hours(datetime.datetime.fromisoformat(dk if 'T' in dk else dk + 'T00:00')) for dk, _ in HK]
+# (the crossing: the first troops over the Niemen by boat late on 23 Jun, the bridges at Kovno ready by morning, the first day's
+# ground held by that evening; the land grows out from the bridges, not all at once: the owner, Dec 15, "Napoleon just
+# appears in that initial blob without it being slowly coming out from whatever border he invaded from")
+KH[0], KH[1] = hours(datetime.datetime(1812, 6, 23, 22)), hours(datetime.datetime(1812, 6, 24, 18))
+CROSS = (23.94, 54.885)                                     # the bridges, just above Kovno
 KM_ = [raster_geo(byname[dk]) & RU for dk, _ in HK]
 dist = lambda m: cv2.distanceTransform(m.astype(np.uint8), cv2.DIST_L2, 5)
 PAIR = {}
@@ -69,7 +74,11 @@ def pair(i):
     """shapes i, i+1: the land gained and lost between them, and for each such pixel how far along (0..1) the edge reaches it"""
     if i not in PAIR:
         PAIR.clear(); A, B = KM_[i], KM_[i + 1]
-        dA, dBo, dAo, dB = dist(~A), dist(B), dist(A), dist(~B)
+        # (from nothing, the distances are from the bridges: the first land is theirs, the rest follows outward)
+        Ad = A.copy()
+        if not A.any():
+            x_, y_ = np.round(px(*CROSS)).astype(int); m_ = np.zeros(A.shape, np.uint8); cv2.circle(m_, (int(x_), int(y_)), 2, 1, -1); Ad = m_.astype(bool)
+        dA, dBo, dAo, dB = dist(~Ad), dist(B), dist(A), dist(~B)
         rg = cv2.GaussianBlur((dA / np.maximum(dA + dBo, 1e-6)).astype(np.float32), (0, 0), 1.0)
         rl = cv2.GaussianBlur((dAo / np.maximum(dAo + dB, 1e-6)).astype(np.float32), (0, 0), 1.0)
         PAIR[i] = (B & ~A, A & ~B, A & B, rg, rl)

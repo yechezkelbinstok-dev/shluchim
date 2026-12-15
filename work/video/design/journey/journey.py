@@ -831,6 +831,9 @@ def build(J):
             #  (the Alter Rebbe's; the owner, Dec 15: "Why can't he just go to a place and then the line goes away?"), not in a tour,
             #  whose lines stay. A leg's 'trip' ties legs into one trip, whose line goes when the last of them is done)
             'route_fade': J.get('route_fade'),
+            # ('pale': the Pale of Settlement's outline, version by version (pale_dated.py), each coming in on its date like a
+            # border change; 'labels_style': {name: 'pale'}, an added name drawn in the Pale's own warm italic)
+            'pale': json.load(open(J['pale'])) if J.get('pale') else None, 'labels_style': J.get('labels_style', {}),
             'legs': [{'d0': round(L['d0'], 1), 'd1': round(L['d1'], 1), 'mode': L['mode'], 'trip': Lj.get('trip', i), **({'col': Lj['col']} if Lj.get('col') else {})} for i, (L, Lj) in enumerate(zip(legs, J['legs']))],
             'places': list(places.values()), 'captions': caps,
             'frames': {'date': [int((x - datetime.datetime(1970, 1, 1)).total_seconds() * 1000) for x in dates], 'dist': [round(v, 2) for v in dist], 'cam': out_cam, 'heve': heve},

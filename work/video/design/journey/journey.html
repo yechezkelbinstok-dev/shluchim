@@ -88,6 +88,19 @@ function drawBorders(c, m, Fx, a, w) {
     bA.globalAlpha = x; bA.drawImage(bBc, 0, 0); }
   bA.globalAlpha = 1; bA.globalCompositeOperation = 'source-over';
   c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(bAc, 0, 0); c.restore(); }
+// the Pale of Settlement (the clip's 'pale', pale_dated.py): not a country, so a warm line with a faint band inside it and
+// no fill, as in the design frames; each version comes in over the one before as a border change does (drawBorders)
+let PV = null;
+function paleOne(q, P, sc) { q.save(); path(q, P); q.clip('evenodd'); q.lineJoin = 'round'; q.strokeStyle = 'rgba(178,116,24,0.13)'; q.lineWidth = 12 / sc; path(q, P); q.stroke(); q.restore();
+  q.lineJoin = 'round'; q.strokeStyle = 'rgba(160,100,20,0.85)'; q.lineWidth = 2 / sc; path(q, P); q.stroke(); }
+function drawPale(c, m, sc) {
+  const t = PV.map(v => evT(v.fe)), wt = t.map((x, k) => x - (k + 1 < t.length ? t[k + 1] : 0)), on = wt.map((x, k) => [x, k]).filter(([x]) => x > 0.002);
+  if (!on.length) return;
+  if (on.length === 1 && on[0][0] > 0.998) { c.setTransform(...m); paleOne(c, PV[on[0][1]].p, sc); return; }
+  bA.setTransform(1, 0, 0, 1, 0, 0); bA.clearRect(0, 0, SW, SH); bA.globalCompositeOperation = 'lighter';
+  for (const [x, k] of on) { bB.setTransform(1, 0, 0, 1, 0, 0); bB.clearRect(0, 0, SW, SH); bB.setTransform(...m); paleOne(bB, PV[k].p, sc); bA.globalAlpha = x; bA.drawImage(bBc, 0, 0); }
+  bA.globalAlpha = 1; bA.globalCompositeOperation = 'source-over';
+  c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(bAc, 0, 0); c.restore(); }
 function segLines(q, S_, n) { q.beginPath(); for (let i = 0; i < n * 5; i += 5) { q.moveTo(S_[i], S_[i + 1]); q.lineTo(S_[i + 2], S_[i + 3]); } }
 function drawWorld(c, m, Fx, base, water, sc) {
   const zo = ZN && ZN.occ && Fx === F && ZN.a < 1 ? ZN : null, zw = ZN && ZN.w2 && ZN.any ? ZN : null;
@@ -110,6 +123,7 @@ function drawWorld(c, m, Fx, base, water, sc) {
   // (in the WW2 clips the borders are a little stronger, so they still read through the occupiers' colour and hatching)
   const bw = ZN && ZN.w2 ? [0.75, 1.9] : [0.55, 1.3];
   drawBorders(c, m, Fx, bw[0], bw[1] / sc); c.setTransform(...m);
+  if (Fx === F && PV) { drawPale(c, m, sc); c.setTransform(...m); }
   c.strokeStyle = 'rgba(62,50,44,0.2)'; c.lineWidth = 1 / sc; for (const l of Fx.borders_faint || []) { line(c, l); c.stroke(); }
   if (zw) { const kz = Math.hypot(ZMD[0], ZMD[1]), sp = zw.hstep * kz, ha = clamp((sp - 2.5) / 3, 0, 1);
     // a whole country beyond the grid: the same hatch lines (x + y = k step) as the zones', carried on past the grid
@@ -200,7 +214,9 @@ ST.countryN = { ...ST.country, ls: 5 };
 // (journey.py 'labels_small': a small country whose name at the usual size ran over its border (Belgium in 1940, onto France:
 // the owner, Dec 13, "Belgium is over a bit of France maybe it should be smaller") is set smaller and closer)
 ST.countryS = { ...ST.country, font: `500 20px ${SANS}`, size: 20, ls: 6 };
-const townish = L => L.kind === 'town' || !!(L.q && L.q.small), sty = L => scaledSt(L.q && L.q.small ? ST.town : L.kind === 'country' && L.text.includes('\n') ? ST.country2
+ST.pale = { ...ST.country, font: `italic 500 22px ${SANS}`, size: 22, ls: 5, fill: 'rgba(140,88,16,0.8)', a: 0.62, blur: 6 };
+ST.pale2 = { ...ST.pale, ls: 3 };
+const townish = L => L.kind === 'town' || !!(L.q && L.q.small), sty = L => scaledSt(L.q && L.q.small ? ST.town : L.pale ? (L.text.includes('\n') ? ST.pale2 : ST.pale) : L.kind === 'country' && L.text.includes('\n') ? ST.country2
   : L.kind === 'country' && (C.labels_small || []).includes(L.text) ? ST.countryS
   : L.kind === 'country' && (C.labels_tight || []).includes(L.text) ? ST.countryN : ST[L.kind], L.zf ??= zoneF(L));
 // sides for a name next to its dot: right, left, upper right, upper left, lower right, lower left
@@ -356,7 +372,7 @@ function buildLabels() {
   // (one that moves later ('moves': [frame, x, y]) glides there over GLIDE frames; xf, yf: where it is at each frame)
   for (const q of C.labels_add || []) { const o = { kind: 'country', text: q.name, x: q.x, y: q.y, prio: 1, rank: 0, al: 'center', zmin: 0, zmax: Infinity, f0: q.f0 > 0 ? q.f0 : undefined, f1: q.f1,
       // (journey.py 'labels_slide': one that may slide under the caption as the camera moves, fading as it goes, like a stop's)
-      slide: (C.labels_slide || []).includes(q.name) };
+      slide: (C.labels_slide || []).includes(q.name), pale: (C.labels_style || {})[q.name] === 'pale' };
     if (q.moves && q.moves.length) { const NF = C.frames.date.length; o.xf = new Float32Array(NF); o.yf = new Float32Array(NF);
       for (let f = 0; f < NF; f++) { let x = q.x, y = q.y; for (const [fm, x1, y1] of q.moves) { if (f < fm) break; const u = ease((f - fm) / GLIDE); x += (x1 - x) * u; y += (y1 - y) * u; }
         o.xf[f] = x; o.yf[f] = y; } }
@@ -880,6 +896,7 @@ async function init() {
       // to the Duchy of Warsaw in 1807, and the Alter Rebbe's map had all western Poland in Prussia's colour from 1745)
       for (const e of Fx.ev) e.later = !!e.base && e.from !== e.base && Fx.ev.some(o => o.d < e.d && o.to === e.from); }
     if (Fx.bver) Fx.bv = Fx.bver.map(v => ({ b: v.b, fe: v.d ? fe(v.d) : -1e9 })); }
+  if (C.pale && C.pale.length) PV = C.pale.map(v => ({ p: v.p, fe: evFrame(v.d) }));
   if (C.year_until) { const yu = Date.parse(C.year_until + 'Z'); YF = C.frames.date.findIndex(d => d >= yu); if (YF < 0) YF = C.frames.date.length;
     for (let i = 0; i < Math.min(C.frames.date.length, YF + 40); i++) YH.push(hebYear(hebMs(i, C.frames.date[i]))); }
   if (C.full_dates) { const NF = C.frames.date.length, fi = d => { const t = Date.parse(d + 'Z'), i = C.frames.date.findIndex(x => x >= t); return i < 0 ? NF : i; };
