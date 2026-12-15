@@ -81,6 +81,7 @@ const CLIP = process.env.CLIP || 'rr1930'; const [T0, T1] = process.argv.slice(2
       for (const d of (L.kind === 'place' ? L.q.visits : [L.q.d])) { const fr = []; let be = Infinity, bf = -1;
         for (let f = f0; f < f1; f++) { const e = Math.abs(C.frames.dist[f] - d); if (e < 0.05) fr.push(f); if (e < be) { be = e; bf = f; } }
         if (!fr.length && bf >= 0 && be < 3) for (let f = Math.max(f0, bf - 20); f < Math.min(f1, bf + 20); f++) fr.push(f);
+        if (L.win) fr.splice(0, fr.length, ...fr.filter(f => f >= L.win[0] && f < L.win[1]));   // (a name for one side of its stop: its own time)
         if (!fr.length) continue; let n = 0;
         for (const f of fr) { DC = dateBoxAt(f); const v = labelsAt(f).find(u => u.L === L), CB = cardAt(f); if (v && v.a > 0.9 && onBoxF(v.bx, CB) && whole(v.bx, CB)) n++; }
         if (n < fr.length * 0.9) unnamed.push({ t: L.text, kind: L.kind, ff: fr[0], fl: fr[fr.length - 1], share: n / fr.length, why: L.why, zmin: L.zmin }); } }

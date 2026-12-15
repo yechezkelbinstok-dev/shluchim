@@ -291,7 +291,7 @@ function buildLabels() {
         return po.some(p => A.parts.some(q => meetP([sx + p[0], sy + p[1], sx + p[2], sy + p[3], p[4]], q, PAD))); }).length; };
       if (o.al !== 'center') { const opts = SIDE(st.dot, st.size); let best = 0, bn = Infinity;
         // and never over another stop's dot (a name that covers a stop would hide that stop's own name)
-        const dots = LAB.filter(A => A !== o && (A.kind === 'place' || A.kind === 'mark'));
+        const dots = LAB.filter(A => A !== o && A.text !== o.text && (A.kind === 'place' || A.kind === 'mark'));
         const covers = (o) => { const b = boxOf(o), c = Math.cos(o.rot), s_ = Math.sin(o.rot); let n = 0;
           for (const A of dots) { const dx = A.x - o.x, dy = A.y - o.y, sx = (c * dx - s_ * dy) * o.zt, sy = (s_ * dx + c * dy) * o.zt; if (sx > b[0] - 45 && sx < b[2] + 45 && sy > b[1] - 35 && sy < b[3] + 35) n++; } return n; };
         const onSoft = (o) => { const b = boxOf(o), c = Math.cos(o.rot), s_ = Math.sin(o.rot); let n = 0;
@@ -311,7 +311,7 @@ function buildLabels() {
         // the clip's 'sides' can fix a stop's or a town's side (an index into SIDE), where the side best at the camera's zoom over
         // it runs into a neighbour, or onto the route, while the camera is further out (Marseille and Nice in fr1940; Berlin and
         // Venice in rr1930, with the line from Riga along Berlin's name and the line down to Trieste through Venice's)
-        if ((o.kind === 'place' || o.kind === 'town') && C.sides && C.sides[o.text] !== undefined) best = C.sides[o.text];
+        const sv_ = o.side ?? (C.sides && C.sides[o.text]); if ((o.kind === 'place' || o.kind === 'town') && typeof sv_ === 'number') best = sv_;
         o.sd = opts[best]; bi = best; }
       if (zf !== 1) { o.zf = zf; const s2 = sty(o); g.font = s2.font; g.letterSpacing = s2.ls + 'px'; o.w = textW(o.text); g.letterSpacing = '0px';
         if (bi >= 0) o.sd = SIDE(s2.dot, s2.size)[bi]; }
@@ -321,7 +321,11 @@ function buildLabels() {
     LAB = LAB.filter(o => !o.drop); };
   // his stops and the stations he passes are on the map from the start (not revealed as he reaches them)
   const taken = new Set();
-  for (const q of C.places) { add({ kind: 'place', text: q.name, x: q.x, y: q.y, prio: 0, rank: q.imp === undefined ? (q.key ? 0 : 1) : q.imp, zmin: 0, zmax: Infinity, q }); taken.add(q.name); }
+  // (a stop whose side the clip changes ('sides': [[frame, side], ...]: Haditch and Niezhin in mit, on the sides the clip before
+  // leaves them on, then clear of the lines that come to them at the end) is one name for each side, each only in its own time,
+  // the change made while the stop is off the picture)
+  for (const q of C.places) { const sv = C.sides && C.sides[q.name], o = { kind: 'place', text: q.name, x: q.x, y: q.y, prio: 0, rank: q.imp === undefined ? (q.key ? 0 : 1) : q.imp, zmin: 0, zmax: Infinity, q };
+    if (Array.isArray(sv)) sv.forEach(([f_, s_], i) => add({ ...o, side: s_, win: [i ? f_ : 0, i + 1 < sv.length ? sv[i + 1][0] : Infinity] })); else add(o); taken.add(q.name); }
   for (const q of C.marks || []) { add({ kind: 'mark', text: q.name, x: q.x, y: q.y, prio: 2, rank: 0, zmin: 0, zmax: Infinity, q }); taken.add(q.name); }
   // his stops are named only with the camera about as close as it is while the stop is on the picture around his time there (his
   // stay, or passing a station, and on either side of it for as long as the stop stays on or near the picture): from much
@@ -443,6 +447,7 @@ function labelTimeline() {
       on[f] = x + B2[f] > -IN && x + B0[f] < SW + IN && y + B3[f] > -IN && y + B1[f] < SH + IN; }
     // (a town on the map only for his passing it once, Le Havre or Brindisi: only the times it is near the picture that hold his
     // time there; the owner, Dec 14: "it should not always be marked as an important city just because he sailed from there once")
+    if (L.win) for (let f = 0; f < NF; f++) if (f < L.win[0] || f >= L.win[1]) near[f] = 0;   // (a stop's name for one side: its own time only)
     if (L.tv) { const hv = new Uint8Array(NF);
       for (const d of L.tv) { let any = false, be = Infinity, bf = 0;
         for (let f = 0; f < NF; f++) { const e_ = Math.abs(C.frames.dist[f] - d); if (e_ < 0.05) { hv[f] = 1; any = true; } if (e_ < be) { be = e_; bf = f; } }
@@ -485,6 +490,9 @@ function labelTimeline() {
         else { while (a0 > 0 && near[a0 - 1] && on[a0 - 1]) a0--; while (a1 < NF && near[a1] && on[a1]) a1++; }
         // (but a stop is never left unnamed while he is there: that is the camera's to put right, and drawcheck.js lists it)
         let hv = false; if (stop) for (let j = a0; j < a1 && !hv; j++) hv = !!there[j];
+        // ('carry': a name of the clip before's last picture, cut off from there on, is not lost at the cut: it goes with that
+        //  clip's line, as one that cannot stay; mit's Starodub and Rechitza under the first caption as the camera came to rest)
+        if (!hv && a0 === 0 && C.carry && CARRYN.has(L.text)) { a0 = Math.min(a1, Math.round((C.carry.hold + C.carry.fade) * FPS)); L.cfade = true; }
         if (!hv) { for (let j = a0; j < a1; j++) near[j] = 0; (L.cuts ||= []).push([(k / 60).toFixed(2), (q / 60).toFixed(2), (a0 / 60).toFixed(2), (a1 / 60).toFixed(2), Math.round(xs[k]), Math.round(ys[k]), 'box', ...[xs[k] + B0[k], ys[k] + B1[k], xs[k] + B2[k], ys[k] + B3[k]].map(Math.round)]); } }
       k = q; }
     // his stops: no zoom limit while the stop is on or near the picture around his time there (a stretch that holds one of his
@@ -505,7 +513,7 @@ function labelTimeline() {
     // (only a dot that is drawn then: round his time there and from his first time there on, or with its name, where that
     // name is already placed (one placed later keeps its own dot and letters clear of this name). Liadi's dot, not on the
     // map before 1801, kept Lubavitch's name off for the whole of azr's first three minutes)
-    const dotOn = (A, k) => (A.rch && (A.rch[k] || (A.f1st >= 0 && k >= A.f1st))) || (A.af && A.af[k] > 0);
+    const dotOn = (A, k) => (!A.win || (k >= A.win[0] && k < A.win[1])) && ((A.rch && (A.rch[k] || (A.f1st >= 0 && k >= A.f1st))) || (A.af && A.af[k] > 0));
     const onDot = (M_, k, P_, pic) => { if (soft) return null; for (const [A, r] of DOTS) { if (A === L || !dotOn(A, k)) continue; const x = CO[k] * A.x - SI[k] * A.y + OX[k], y = SI[k] * A.x + CO[k] * A.y + OY[k];
       if (pic && (x < -r || x > SW + r || y < -r || y > SH + r)) continue;
       for (const p of M_) if (!p[4] && p[0] < x + r + P_ && p[2] > x - r - P_ && p[1] < y + r + P_ && p[3] > y - r - P_) return A; } return null; };
@@ -574,7 +582,7 @@ function labelTimeline() {
       // ('carry': on the first frame only what the clip before has on its last (and the name of the place he starts from, which
       //  comes in as that clip's line goes); a name of that picture that cannot stay goes with that line, over the same time)
       const c0 = C.carry && f === 0 && on[0], cin = c0 && (CARRYN.has(L.text) || L.text === C.carry.first);
-      if (c0 && !cin) ok = false;
+      if (c0 && (!cin || L.cfade)) ok = false;
       if (c0 && cin && !ok && L.kind !== 'place') { const h0 = Math.round(C.carry.hold * FPS), h1 = Math.round((C.carry.hold + C.carry.fade) * FPS);
         for (let k = f; k < Math.min(e, h1); k++) { v[k] = 1; if (on[k] && !glid(k)) at[k].push([xs[k], ys[k], L, [B0[k], B1[k], B2[k], B3[k]], mine(k)]); a[k] = k < h0 ? 1 : 1 - ease((k - h0) / (h1 - h0)); }
         L.carried = 'fades'; f = e; continue; }
@@ -773,7 +781,7 @@ function labelsAt(f) { const M = camMW(f), s = C.frames.cam[f][2], ws = (x, y) =
     // Dec 14). Before that only with its name: on the map from the clip's start, the American stops of 1930 sat as bare dots by
     // the coast as he sailed there in 1929 (the owner, Dec 14: "The fuck????"). A town's dot comes and goes with its name
     const stop = L.kind === 'place' || L.kind === 'mark', ka = kzA(L, kz);
-    out.push({ L, x, y, bx, kz, ta, za, ua, ka, a: ta * za * ua * ka, da: sty(L).dot ? (stop && L.rch && (L.rch[f] || (L.f1st >= 0 && f >= L.f1st)) ? ta : ta * za) : 0 }); }
+    out.push({ L, x, y, bx, kz, ta, za, ua, ka, a: ta * za * ua * ka, da: sty(L).dot && (!L.win || (f >= L.win[0] && f < L.win[1])) ? (stop && L.rch && (L.rch[f] || (L.f1st >= 0 && f >= L.f1st)) ? ta : ta * za) : 0 }); }
   return out; }
 // a sea (or air) leg's dashes are fixed to the map: each is centred on a point a set distance along the route (a power of two
 // of map pixels, the one that puts them P_ to 2 P_ px apart on the picture at this zoom), so they move with the map as the

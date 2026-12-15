@@ -60,9 +60,10 @@ def stop_boxes(places, J):
     for q in places.values():
         k = (J.get('sides') or {}).get(q['name'])
         if k is None: continue
-        dx, dy, al = SIDE[k]; w = len(q['name']) * 17.5
-        x0 = dx if al == 'l' else dx - w if al == 'r' else dx - w / 2
-        out.append((q['x'], q['y'], x0, dy - 0.72 * sz, x0 + w, dy + 0.22 * sz))
+        for k in ([k] if isinstance(k, int) else [s_ for _, s_ in k]):     # (a side for each time: every one of them)
+            dx, dy, al = SIDE[k]; w = len(q['name']) * 17.5
+            x0 = dx if al == 'l' else dx - w if al == 'r' else dx - w / 2
+            out.append((q['x'], q['y'], x0, dy - 0.72 * sz, x0 + w, dy + 0.22 * sz))
     return out
 
 def region_moves(J, q, cam, caps, path, dist, places, towns, labels):
@@ -835,6 +836,9 @@ def build(J):
             for i_ in range(1, len(kf)):                # never backwards
                 if kf[i_][1] < kf[i_ - 1][1]: kf[i_] = (kf[i_][0], kf[i_ - 1][1])
             t = t0 + T; kf.append((t, D(L1['arr']))); prev_arr = D(L1['arr']); hold_at(prev_arr)
+        # ('end': the clip goes on past his last arrival to that date, as a stay, with its holds and spans: the Mitteler Rebbe's
+        #  weeks in Niezhin to Tes Kislev, with no journey after it)
+        if J.get('end') and D(J['end']) > prev_arr: stay(prev_arr, D(J['end'])); hold_at(D(J['end'])); prev_arr = D(J['end'])
         # (half an hour on from the last arrival, or from where a hold there left the clock: a hold moves it on an hour, and the
         # end set back to half an hour after the arrival ran the clock backwards for the last seconds: pa1947, Dec 14 check)
         add(J.get('tail', 2.5), max(prev_arr, kf[-1][1]) + datetime.timedelta(minutes=30))
@@ -1114,7 +1118,7 @@ def build(J):
             if ev and f0_ is None: f0_ = f_
             if not ev and f0_ is not None: heve.append([f0_, f_]); f0_ = None
         if f0_ is not None: heve.append([f0_, len(dates)])
-    return {'canvas': J['canvas'], 'zones': zones, 'rename': rename, 'marks': marks, 'layers': [{k_: v for k_, v in L.items() if k_ in ('canvas', 's', 'x0', 'y0', 'z0')} for L in LAYERS], 'title': J.get('title', ''), 'tint': J.get('tint', {}), 'stop_date': J.get('stop_date'), 'town_from': town_from, 'town_visit': town_visit, 'name_scale': nsc, 'labels_add': labels_add, 'labels_slide': J.get('labels_slide', []), 'labels_hide': labels_hide, 'zfar': J.get('zfar', 2.5), 'labels_tight': J.get('labels_tight', []), 'labels_small': J.get('labels_small', []), 'town_zoom_slack': J.get('town_zoom_slack'), 'label_xy': label_xy, 'countries_more': countries_more, 'country_alts': country_alts, 'country_area': country_area, 'labels_until': labels_until, 'year_until': J.get('year_until'), 'full_dates': J.get('full_dates'), 'name_zone': nz, 'name_full': J.get('name_full', []), 'sides': J.get('sides', {}), 'month_only': J.get('month_only'), 'borders_base': J.get('borders_base', []),
+    return {'canvas': J['canvas'], 'zones': zones, 'rename': rename, 'marks': marks, 'layers': [{k_: v for k_, v in L.items() if k_ in ('canvas', 's', 'x0', 'y0', 'z0')} for L in LAYERS], 'title': J.get('title', ''), 'tint': J.get('tint', {}), 'stop_date': J.get('stop_date'), 'town_from': town_from, 'town_visit': town_visit, 'name_scale': nsc, 'labels_add': labels_add, 'labels_slide': J.get('labels_slide', []), 'labels_hide': labels_hide, 'zfar': J.get('zfar', 2.5), 'labels_tight': J.get('labels_tight', []), 'labels_small': J.get('labels_small', []), 'town_zoom_slack': J.get('town_zoom_slack'), 'label_xy': label_xy, 'countries_more': countries_more, 'country_alts': country_alts, 'country_area': country_area, 'labels_until': labels_until, 'year_until': J.get('year_until'), 'full_dates': J.get('full_dates'), 'name_zone': nz, 'name_full': J.get('name_full', []), 'sides': {n_: (v_ if isinstance(v_, int) else [[fidx(d_), s_] for d_, s_ in v_]) for n_, v_ in J.get('sides', {}).items()}, 'month_only': J.get('month_only'), 'borders_base': J.get('borders_base', []),
             'path': [[round(p[0], 1), round(p[1], 1)] for p in path], 'pathd': [round(p[2], 1) for p in path],
             # ('route_fade': [hold, fade] seconds: each trip's line goes away once he is there, in a clip of separate trips years apart
             #  (the Alter Rebbe's; the owner, Dec 15: "Why can't he just go to a place and then the line goes away?"), not in a tour,

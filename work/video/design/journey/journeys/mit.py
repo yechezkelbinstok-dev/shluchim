@@ -104,17 +104,20 @@ JOURNEY = {
   dict(a='Homel', b='Haditch', mode='wagon', trip='1827', dep=T('1827-09-05'), arr=A('1827-09-15')),
   dict(a='Haditch', b='Niezhin', mode='wagon', trip='1827', dep=T('1827-10-16'), arr=A('1827-10-20')),
  ],
+ # (on past his coming to Niezhin, where he is buried: to the histalkus, Tes Kislev)
+ 'end': '1827-11-28T12:00',
  'route_fade': (0.6, 0.8),
  'heb_sunset': True,
- 'stay': (0.2, 0.12), 'speed': 300, 'cam_speed': 450, 'passes': 8, 'ramp': 0.5, 'run_floor': 0.9, 'tail': 3.0,
+ # (quicker than the Alter Rebbe's clip: some thirty short trips out of Lubavitch and back, each a few seconds)
+ 'stay': (0.15, 0.08), 'speed': 420, 'cam_speed': 450, 'passes': 8, 'ramp': 0.4, 'run_floor': 0.7, 'tail': 3.0,
  # (the long stays with a caption up: as long as it takes to read it)
  'spans': [('1812-12-28T12:00', '1813-06-01T00:00', 4.0), ('1813-07-01T16:00', '1813-09-10T08:00', 1.6),
            ('1814-10-01T00:00', '1814-10-28T08:00', 3.4), ('1821-01-01T00:00', '1821-05-01T08:00', 3.4),
            ('1825-05-20T00:00', '1825-05-25T08:00', 2.4), ('1825-08-30T16:00', '1825-09-02T08:00', 6.6),
            ('1825-10-11T16:00', '1825-11-19T12:00', 4.0), ('1827-10-20T16:00', '1827-11-27T12:00', 1.6)],
  # (24 Teves held while the Alter Rebbe's last trip goes and the Mitteler Rebbe's dot comes in, the date as the clip before left it)
- 'holds': [('1812-12-27T12:00', 2.2), ('1813-09-13T12:00', 3.0), ('1825-06-20T16:00', 2.6), ('1825-10-10T09:00', 2.0), ('1825-11-20T12:00', 2.8),
-           ('1827-09-15T16:00', 3.0), ('1827-11-28T12:00', 6.6)],
+ 'holds': [('1812-12-27T12:00', 2.2), ('1813-09-13T12:00', 3.0), ('1825-06-11T12:00', 2.4), ('1825-06-20T16:00', 2.6), ('1825-10-10T09:00', 2.0), ('1825-11-20T12:00', 2.8),
+           ('1827-09-15T16:00', 3.0), ('1827-11-28T12:00', 4.6)],
  'captions': [
   dict(text='The Mitteler Rebbe accepts the nesius in Kremenchug', **{'from': '1812-12-28T12:00', 'to': '1813-06-01T00:00'}),
   dict(text='The Mitteler Rebbe leaves Kremenchug for White Russia, saying maamarim in town after town', **{'from': '1813-06-05T00:00', 'to': '1813-07-01T16:00'}),
@@ -123,7 +126,9 @@ JOURNEY = {
   dict(text='From Lubavitch, he travels from town to town to say maamarim', **{'from': '1814-10-01T00:00', 'to': '1814-11-08T16:00'}),
   dict(text='The Mitteler Rebbe establishes a Chabad community in Chevron', **{'from': '1821-01-01T00:00', 'to': '1821-05-01T08:00'}),
   # (ours: letters 57-58 and the editor's notes)
-  dict(text='Unwell, the Mitteler Rebbe travels to Königsberg to see doctors, who send him on to Karlsbad to take the waters', **{'from': '1825-05-20T00:00', 'to': '1825-06-13T08:00'}),
+  # (in two, each on one line: on two, the caption's text stood over Rogatchov's name at the bottom of the picture)
+  dict(text='Unwell, the Mitteler Rebbe travels to Königsberg to see doctors', **{'from': '1825-05-20T00:00', 'to': '1825-06-09T16:00'}),
+  dict(text='The doctors send him on to Karlsbad, to take the waters', **{'from': '1825-06-09T16:00', 'to': '1825-06-13T08:00'}),
   dict(text='In Posen, he visits the gaon Reb Akiva Eiger', **{'from': '1825-06-20T12:00', 'to': '1825-06-21T08:00'}),
   dict(text="An informer from Vitebsk sends the government false accusations against the Mitteler Rebbe: that he keeps tzedakah money for himself, and that he helps the Ottoman Empire, Russia's enemy", **{'from': '1825-08-30T16:00', 'to': '1825-09-02T08:00'}),
   dict(text='The Mitteler Rebbe is taken from Lubavitch to Vitebsk, to the governor of the province, and held there under guard while he is questioned', **{'from': '1825-10-10T00:00', 'to': '1825-11-19T12:00'}),
@@ -136,18 +141,33 @@ JOURNEY = {
  # ends are named on into this one, and a name may not go while it is on the picture; so the camera goes along with him on the
  # long journeys, Kremenchug to Lubavitch, 1818 and 1825, rather than pulling back over the whole of each; from Kremenchug to
  # Lubavitch in one move, through his stop at Haditch: standing there, the names at the bottom of the picture stood under the
- # caption, and were lost from the start)
- 'views': {'end': (33.0, 49.8, 37.4, 52.2), 'kremen': (31.6, 48.6, 35.6, 51.0), 'mid': (29.9, 50.3, 34.3, 54.5, 1.05),
-           'home': (27.4, 53.6, 32.6, 56.9, 1.25), 'lit': (21.0, 52.6, 31.4, 56.0, 1.0), 'west': (12.4, 49.6, 21.0, 55.2, 1.0),
-           'vitebsk': (29.4, 54.4, 31.8, 55.6, 2.0), 'last': (29.6, 50.2, 34.4, 55.0, 1.0)},
- 'camera': [('1812-12-27T12:00', 'end'), ('1813-01-20T00:00', 'kremen'), ('1813-06-14T00:00', 'home'),
+ # caption, and were lost from the start. 'home' a little closer than the map is sharpest, so that Bobruisk and Rogatchov stand clear above the caption, Homel just
+ # off the picture below it; before it, to 1815, close in on Lubavitch, so the towns named as the Alter Rebbe's clip ends go off
+ # the picture before the camera comes to rest under a caption;
+ # 'lit' as close as the map allows, so the line west to Borisov passes clear of Shklov's name; in 1827 two views, Lubavitch to
+ # Homel, then Homel to Haditch and Niezhin, so neither Liozna at the top nor Haditch at the bottom stands at the edge or under
+ # the last caption; the Vitebsk view from the informer's caption on, three lines high: Shklov's name just above it, Bichov just
+ # off the bottom of the picture)
+ 'views': {'end': (33.0, 49.8, 37.4, 52.2), 'kremen': (31.6, 48.52, 35.6, 50.92),
+           'home': (27.1, 53.0, 32.3, 56.59, 1.35), 'lub': (29.4, 54.5, 31.8, 55.7, 2.0), 'lit': (21.0, 52.6, 31.4, 56.0), 'west': (12.4, 49.6, 21.0, 55.2, 1.0),
+           'vitebsk': (29.4, 54.34, 31.8, 55.54, 2.2), 'l1': (29.6, 51.8, 33.0, 55.0), 'l2': (30.6, 50.2, 34.4, 53.0)},
+ 'camera': [('1812-12-27T12:00', 'end'), ('1813-01-20T00:00', 'kremen'), ('1813-06-14T00:00', 'lub'), ('1815-02-01T00:00', 'home'),
             ('1818-07-06T00:00', 'kremen'), ('1818-07-31T00:00', 'home'),
-            ('1825-05-26T00:00', 'lit'), ('1825-06-11T00:00', 'west'), ('1825-08-15T00:00', 'lit'), ('1825-08-28T00:00', 'home'),
-            ('1825-10-08T00:00', 'vitebsk'), ('1825-11-25T00:00', 'home'), ('1827-07-20T00:00', 'last')],
+            ('1825-05-26T00:00', 'lit'), ('1825-06-11T00:00', 'west'), ('1825-08-15T00:00', 'lit'),
+            ('1825-08-31T00:00', 'vitebsk'), ('1825-11-25T00:00', 'home'), ('1827-07-20T00:00', 'l1'), ('1827-09-08T00:00', 'l2')],
  'cam_sigma2': 0.3, 'ydrop': 0, 'zmax': 3.0, 'fit': (0.8, 0.78),
  'country_middle': False,
- # (the sides the Alter Rebbe's clip has them on as it ends: Haditch left, Niezhin, Homel and Bratslav right)
- 'sides': {'Haditch': 1, 'Niezhin': 0, 'Homel': 0, 'Bratslav': 0},
+ # (the sides the Alter Rebbe's clip has them on as it ends: Haditch left, Niezhin, Homel and Bratslav right; Haditch and Niezhin
+ # change sides once off the picture, in 1814, so the lines of 1827, from Homel to Haditch and from there to Niezhin, come in clear
+ # of their names. Vitebsk above to the left, off Beshenkovitch's dot and the lines to it; Beshenkovitch to the left, off Liozna's)
+ 'sides': {'Haditch': [('1812-12-27T00:00', 1), ('1814-01-01T00:00', 0)], 'Niezhin': [('1812-12-27T00:00', 0), ('1814-01-01T00:00', 1)],
+           'Homel': 0, 'Bratslav': 0, 'Vitebsk': 3, 'Beshenkovitch': 1, 'Liepli': 7,
+           # (Borisov left of the line to Minsk of 1816, then, from the 1818 trip south, below, off the lines of 1825 to it and on
+           # west and off Shklov's name; Bichov right of the lines to Rogatchov and Bobruisk, then, from the journey of 1825, left of those to Homel)
+           # (Rogatchov right, clear above the caption in the home view, then, from the arrest on, below, off the line of 1827 from
+           # Shklov to Homel)
+           'Rogatchov': [('1812-12-27T00:00', 0), ('1825-10-01T00:00', 7)],
+           'Borisov': [('1812-12-27T00:00', 1), ('1818-07-15T00:00', 7)], 'Bichov': [('1812-12-27T00:00', 0), ('1825-07-01T00:00', 1)]},
  # (as on azr's last picture: RUSSIAN EMPIRE north of Moskva, off this clip's views, until the journey west of 1825, when it
  # comes over Lithuania; the T'chum's name in the middle of its part on the picture)
  'labels_hide': ['RUSSIAN EMPIRE'],
