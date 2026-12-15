@@ -113,6 +113,10 @@ timeout 2500 python3 -I journey.py mit
 ## 4. Other parts of the project (not active now)
 - **The live map site** (`web/`, built by `scripts/`): see `docs/PLAN.md` and the archive for its rules (head shliach
   names never shortened, HY"D for shluchim murdered al kiddush Hashem, which shetach each country is in, etc.).
+- **Founding years (the US & Canada dots), Dec 15:** 1,900 listings, 1,719 dots. 1,019 high (54%), 498 medium,
+  335 low, so high + medium is 80%; only 25 dots have no year at all. The owner's plan if research stops: the
+  less-sure ones still go in the video, folded into the counts for their country or shetach rather than shown as
+  dated dots. Status table: `python3 work/founding-years/status.py` → work/founding-years/STATUS.md.
 - **Founding years** of centers (`work/founding-years/`) and **the history captions** (`work/history/captions.py`,
   built with build_records.py → build_lives.py → scripts/build-research.py): details in the archive.
 
