@@ -214,6 +214,17 @@ const zoneF = L => { const q = nsOf(L); let k = q && q[5] && !(L.q && L.q.small)
 // "why are the place names so massive in America, especially from so far away when he's sailing there")
 const nsOf = L => { if (L.kind !== 'place' && L.kind !== 'mark') return null; for (const q of C.name_scale || []) if (L.x >= q[0] && L.x <= q[2] && L.y >= q[1] && L.y <= q[3]) return q; return null; };
 const kzOf = (L, s) => { if (L.nsq === undefined) L.nsq = nsOf(L); return L.nsq ? Math.min(1, s / L.nsq[4]) : 1; };
+// the Chabad capital of the time (journey.py 'hq': [name, from] in order, each until the next): its name and dot HQS times the
+// size of his other stops, above the two levels the map had, his stops and the towns (the owner, Dec 15: "just like a capital,
+// the capital of chabad at any given time should have the most prominence"). It grows over HQF frames from its date, and the
+// one before shrinks back as it does
+const HQS = 1.3, HQF = 60; let HQW = null;
+const hqK = (L, f) => { if (!C.hq) return 1;
+  if (!HQW) { HQW = new Map(); const FD_ = C.frames.date, NF_ = FD_.length, ix = ms => { if (ms <= FD_[0]) return -1e9; let lo = 0, hi = NF_; while (lo < hi) { const m = (lo + hi) >> 1; if (FD_[m] < ms) lo = m + 1; else hi = m; } return lo; };
+    const fr = C.hq.map(([n, iso]) => [n, ix(Date.parse(iso + 'Z'))]);
+    fr.forEach(([n, f0], i) => { const f1 = i + 1 < fr.length ? fr[i + 1][1] : 1e9, w = HQW.get(n) || new Float32Array(NF_);
+      for (let k = 0; k < NF_; k++) w[k] = Math.max(w[k], ease((k - f0) / HQF) * (1 - ease((k - f1) / HQF))); HQW.set(n, w); }); }
+  const w = (L.kind === 'place' || L.kind === 'town') && HQW.get(L.text); return w ? 1 + (HQS - 1) * w[f] : 1; };
 // (text that small fades with it: gone below 5 px, whole from 12 px, so a name far off is a speck, not a smudge of letters)
 const kzA = (L, k) => k >= 1 ? 1 : Math.min(1, Math.max(0, (sty(L).size * k - 5) / 7));
 // (a country's name on two lines: NAZI-OCCUPIED over the country is spaced closer, so it stays inside the land it names; at 5 it
@@ -441,7 +452,7 @@ function labelTimeline() {
   for (const L of order) { const b = L.b, soft = L.kind === 'country' || L.kind === 'region', zlo = L.kind === 'town' ? L.zmin / ZS : L.zmin;
     if (L.q && L.q.noname) { L.vt = new Uint8Array(NF); L.af = new Float32Array(NF); continue; }   // (a station's dot alone)
     for (let f = 0; f < NF; f++) { const lx = L.xf ? L.xf[f] : L.x, ly = L.yf ? L.yf[f] : L.y, x = CO[f] * lx - SI[f] * ly + OX[f], y = SI[f] * lx + CO[f] * ly + OY[f]; xs[f] = x; ys[f] = y;
-      const kk = kzOf(L, SC[f]); KZ[f] = kk; B0[f] = b[0] * kk; B1[f] = b[1] * kk; B2[f] = b[2] * kk; B3[f] = b[3] * kk;
+      const kk = kzOf(L, SC[f]) * hqK(L, f); KZ[f] = kk; B0[f] = b[0] * kk; B1[f] = b[1] * kk; B2[f] = b[2] * kk; B3[f] = b[3] * kk;
       zok[f] = SC[f] >= zlo && SC[f] <= L.zmax;
       near[f] = (L.f0 === undefined || f >= L.f0) && (L.f1 === undefined || f < L.f1 + 60) && (!soft || zok[f]) && x + B2[f] > -MX && x + B0[f] < SW + MX && y + B3[f] > -MX && y + B1[f] < SH + MX;
       on[f] = x + B2[f] > -IN && x + B0[f] < SW + IN && y + B3[f] > -IN && y + B1[f] < SH + IN; }
@@ -781,7 +792,7 @@ function labelsAt(f) { const M = camMW(f), s = C.frames.cam[f][2], ws = (x, y) =
     let ta = 1; if (L.f0 !== undefined) ta = ease((f - L.f0) / 60); if (L.f1 !== undefined) ta *= ease((L.f1 + 60 - f) / 60); if (ta <= 0.003) continue;
     const za = L.af ? L.af[f] : alphaAt(L, s);
     // (a name sliding under the date's or the caption's text is drawn beneath it: it no longer fades there, ua stays 1)
-    const kz = kzOf(L, s), bx = [x + L.b[0] * kz, y + L.b[1] * kz, x + L.b[2] * kz, y + L.b[3] * kz], ua = 1;
+    const kz = kzOf(L, s) * hqK(L, f), bx = [x + L.b[0] * kz, y + L.b[1] * kz, x + L.b[2] * kz, y + L.b[3] * kz], ua = 1;
     // his stops' dots (and the stations he passes): from the time the camera comes to where he will be there (the stretch round
     // his time there, as for its name's zoom), and from then on, whether or not there is room for the name: with its name only, a
     // stop with no room for it (Bnei Brak, next to Petach Tikva) had its dot appear from nowhere as he got there (the owner,
@@ -880,7 +891,7 @@ function draw(t) {
     // (his dot in the colour of a leg he is on, once under way along it)
     const cl = C.legs.find(L => dist > L.d0 + 1e-6 && dist <= L.d1 + 1e-6);
     g.shadowColor = 'transparent'; g.fillStyle = (cl && cl.col) || ROUTE; g.beginPath(); g.arc(x, y, 7, 0, 7); g.fill(); g.fillStyle = '#fbf9f4'; g.beginPath(); g.arc(x, y, 2.6, 0, 7); g.fill(); g.restore(); }
-  for (const { L, x, y, kz, a } of vis) { if (a < 0.01) continue; const st = kz < 1 ? scaledSt(sty(L), Math.round(kz * 100) / 100) : sty(L);
+  for (const { L, x, y, kz, a } of vis) { if (a < 0.01) continue; const st = kz !== 1 ? scaledSt(sty(L), Math.round(kz * 100) / 100) : sty(L);
     g.save(); g.globalAlpha = C.carry && L.kind === 'place' && L.text === C.carry.first ? a * (1 - CA) : a; g.font = st.font; g.letterSpacing = st.ls + 'px';
     if (L.al === 'center') { g.textAlign = 'center'; const ls = L.text.split('\n');
       // (a two-line country name: only the long first line, NAZI-OCCUPIED, is set tighter; the country's own name below keeps

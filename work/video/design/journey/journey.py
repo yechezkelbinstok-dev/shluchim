@@ -941,6 +941,14 @@ def build(J):
         if dist is not None and len(path):
             PXY = np.array([[p[0], p[1]] for p in path], float); hxy = np.stack([np.interp(dist, pd_, PXY[:, 0]), np.interp(dist, pd_, PXY[:, 1])], 1)
             sx0, sy0, sx1, sy1 = J.get('safe', (0.16, 0.19, 0.84, 0.79)); bx0, bx1, by0, by1 = (sx0 - 0.5) * SW, (sx1 - 0.5) * SW, (sy0 - 0.5) * SH, (sy1 - 0.5) * SH
+            # ('safe_at': [(from, to, box)], another box between two dates: mit's home view, where the box's bottom at 0.79 had
+            #  the camera dip some 90 px for each trip to Bobruisk or Rogatchov, just under it, and Homel's name, just under the
+            #  picture, came up into it as the camera slowly set off)
+            if J.get('safe_at'):
+                bx0, bx1, by0, by1 = (np.full(NF, v_) for v_ in (bx0, bx1, by0, by1))
+                for d0_, d1_, sb_ in J['safe_at']:
+                    m_ = np.array([D(d0_) <= dt <= D(d1_) for dt in dates])
+                    bx0[m_], by0[m_], bx1[m_], by1[m_] = (sb_[0] - 0.5) * SW, (sb_[1] - 0.5) * SH, (sb_[2] - 0.5) * SW, (sb_[3] - 0.5) * SH
             ks = int(0.6 * FPS); kw = np.exp(-np.arange(-3 * ks, 3 * ks + 1)**2 / (2 * ks * ks)); kw /= kw.sum()
             cr_ = J.get('carry'); u_ = np.clip((np.arange(NF) / FPS - cr_.get('hold', 0.5)) / cr_.get('fade', 1.0), 0, 1) if cr_ else np.ones(NF); wsafe = u_ * u_ * (3 - 2 * u_)
             # ('keep_in': a stop's dot kept inside a box of the picture between two dates, where the camera would otherwise stand
@@ -1134,6 +1142,8 @@ def build(J):
             #  so a name the camera only just shows at the bottom as it slows (Homel in the home view) is caught with a margin
             #  under drawcheck.js's half second, which measures the drawn frames)
             'cut_min': J.get('cut_min'),
+            # ('hq': [(from, name)]: the Chabad capital of the time, each until the next, its name drawn biggest (journey.html))
+            'hq': [[n_, d_] for d_, n_ in J['hq']] if J.get('hq') else None,
             'route_fade': J.get('route_fade'), 'carry': {k_: v_ for k_, v_ in CARRY.items() if k_ not in ('cam', 'spots')} if CARRY else None,
             # ('pale': the Pale of Settlement's outline, version by version (pale_dated.py), each coming in on its date like a
             # border change; 'labels_style': {name: 'pale'}, an added name drawn in the Pale's own warm italic)

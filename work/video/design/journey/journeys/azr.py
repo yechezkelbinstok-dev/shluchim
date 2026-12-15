@@ -228,6 +228,8 @@ JOURNEY = {
                 ('DUCHY OF WARSAW', 20.3, 52.4, '1807-07-09T00:00', [('1809-10-14T00:00', 20.6, 51.9)])],
  'labels_until': {'COURLAND': '1795-04-15T00:00'},
  'key': ['Liozna', 'Liadi', 'Peterburg', 'Haditch'],
+ # (the Chabad capital, drawn biggest: Liozna from the founding of Chabad, Liadi from his arrival there with 5,000 chassidim)
+ 'hq': [('1772-02-01T00:00', 'Liozna'), ('1801-07-24T12:00', 'Liadi')],
  'importance': ['Liozna', 'Liadi', 'Peterburg', 'Haditch', 'Vitebsk', 'Mezritch', 'Lubavitch', 'Vilna', 'Horodok', 'Mohilev-Podolsk', 'Minsk'],
  'small': ['Krasne', 'Dorogobuzh', 'Sapozhok', 'Livni', 'Yeletz', 'Mozhaisk', 'Vyazma', 'Riazan', 'Tambov', 'Vladimir', 'Orel', 'Smolensk', 'Kursk', 'Piena'],
 }

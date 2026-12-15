@@ -166,6 +166,10 @@ JOURNEY = {
  # (a name stands cut off at an edge for at most a third of a second before the page leaves it off: Homel, just under the
  # bottom of the home view, showed the tops of its letters for just over half a second as the camera slowed)
  'cut_min': 20,
+ # (in the home view his dot may go lower, to 0.88 of the picture, no caption up then: Bobruisk and Rogatchov stand just
+ # under the usual 0.79, and the camera dipped some 90 px for each trip there, bringing Homel's name up into the picture)
+ 'safe_at': [('1815-02-15T00:00', '1820-12-25T00:00', (0.16, 0.19, 0.84, 0.88)), ('1821-05-05T00:00', '1825-05-20T00:00', (0.16, 0.19, 0.84, 0.88)),
+             ('1825-12-01T00:00', '1827-07-15T00:00', (0.16, 0.19, 0.84, 0.88))],
  'cam_sigma2': 0.3, 'ydrop': 0, 'zmax': 3.0, 'fit': (0.8, 0.78),
  'country_middle': False,
  # (the sides the Alter Rebbe's clip has them on as it ends: Haditch above to the left (off the road of 1813, east-west through it), Niezhin, Homel and Bratslav right; Haditch and Niezhin
@@ -176,10 +180,11 @@ JOURNEY = {
           'Homel': 0, 'Bratslav': 0, 'Vitebsk': 3, 'Beshenkovitch': 1, 'Liepli': 7,
            # (Borisov left of the line to Minsk of 1816, then, from the 1818 trip south, below, off the lines of 1825 to it and on
            # west and off Shklov's name; Bichov right of the lines to Rogatchov and Bobruisk, then, from the journey of 1825, left of those to Homel)
-           # (on the roads (Dec 15): Rogatchov below, off the roads from Bichov (in from the north-east), to Bobruisk (west) and
-           # from Bichov to Homel (just east of it), still above the caption in the home view; Borisov above to the left, off the
-           # road through it to Minsk, then below, off the line west of 1825)
-           'Rogatchov': 7,
+           # (on the roads (Dec 15): Rogatchov above to the left, off the roads from Bichov (in from the north-east), to Bobruisk
+           # (west, at the dot's height) and from Bichov to Homel (just east of it); below, it stood on the Chevron caption and
+           # was left off for years; Borisov above to the left, off the road through it to Minsk, then below, off the line west
+           # of 1825)
+           'Rogatchov': 3,
            'Borisov': [('1812-12-27T00:00', 3), ('1818-07-15T00:00', 7)], 'Bichov': [('1812-12-27T00:00', 0), ('1825-07-01T00:00', 1)]},
  # (as on azr's last picture: RUSSIAN EMPIRE north of Moskva, off this clip's views, until the journey west of 1825, when it
  # comes over Lithuania; the T'chum's name in the middle of its part on the picture)
@@ -194,6 +199,8 @@ JOURNEY = {
  'town_at': {'Piena': ['1812-12-27T12:00'], 'Livni': ['1812-12-27T12:00'], 'Yeletz': ['1812-12-27T12:00'], 'Tambov': ['1812-12-27T12:00']},
  # (Niezhin as a town, as the Alter Rebbe's clip has it on the picture as this one starts)
  'key': ['Lubavitch', 'Haditch'],
+ # (the Chabad capital, drawn biggest: Kremenchug, where he accepts the nesius, until he settles in Lubavitch, Ches-Yud Elul)
+ 'hq': [('1812-12-27T00:00', 'Kremenchug'), ('1813-09-13T12:00', 'Lubavitch')],
  'importance': ['Lubavitch', 'Haditch', 'Niezhin', 'Kremenchug', 'Shklov', 'Vitebsk', 'Karlsbad', 'Königsberg', 'Posen', 'Teplitz', 'Liozna'],
  'small': ['Niezhin', 'Beshenkovitch', 'Bichov', 'Rogatchov', 'Minsk', 'Liepli', 'Bobruisk', 'Nevel', 'Velizh', 'Homel', 'Borisov'],
 }
