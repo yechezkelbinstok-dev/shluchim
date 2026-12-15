@@ -165,20 +165,19 @@ JOURNEY = {
             ('1825-08-31T00:00', 'vitebsk'), ('1825-11-25T00:00', 'home'), ('1827-07-20T00:00', 'l1'), ('1827-09-08T00:00', 'l2')],
  'cam_sigma2': 0.3, 'ydrop': 0, 'zmax': 3.0, 'fit': (0.8, 0.78),
  'country_middle': False,
- # (the sides the Alter Rebbe's clip has them on as it ends: Haditch left, Niezhin, Homel and Bratslav right; Haditch and Niezhin
+ # (the sides the Alter Rebbe's clip has them on as it ends: Haditch above to the left (off the road of 1813, east-west through it), Niezhin, Homel and Bratslav right; Haditch and Niezhin
  # change sides once off the picture, in 1814, so the lines of 1827, from Homel to Haditch and from there to Niezhin, come in clear
  # of their names. Vitebsk above to the left, off Beshenkovitch's dot and the lines to it; Beshenkovitch to the left, off Liozna's)
- 'sides': {'Haditch': [('1812-12-27T00:00', 1), ('1814-01-01T00:00', 0)], 'Niezhin': [('1812-12-27T00:00', 0), ('1814-01-01T00:00', 1)],
-           # (Homel right, as azr ends; below from 1814, while far off the picture, as in the home view it stands just under the
-          # picture's foot and its name peeked in each time the camera dipped for a trip; right again before the journey of 1827,
-          # while under the foot of the picture, off the line from Shklov)
-          'Homel': [('1812-12-27T00:00', 0), ('1814-01-01T00:00', 7), ('1827-05-01T00:00', 0)], 'Bratslav': 0, 'Vitebsk': 3, 'Beshenkovitch': 1, 'Liepli': 7,
+ 'sides': {'Haditch': [('1812-12-27T00:00', 3), ('1814-01-01T00:00', 0)], 'Niezhin': [('1812-12-27T00:00', 0), ('1814-01-01T00:00', 1)],
+           # (Homel right throughout: the road runs north and south through it)
+          'Homel': 0, 'Bratslav': 0, 'Vitebsk': 3, 'Beshenkovitch': 1, 'Liepli': 7,
            # (Borisov left of the line to Minsk of 1816, then, from the 1818 trip south, below, off the lines of 1825 to it and on
            # west and off Shklov's name; Bichov right of the lines to Rogatchov and Bobruisk, then, from the journey of 1825, left of those to Homel)
-           # (Rogatchov right, clear above the caption in the home view, then, from the arrest on, below, off the line of 1827 from
-           # Shklov to Homel)
-           'Rogatchov': [('1812-12-27T00:00', 0), ('1825-10-01T00:00', 7)],
-           'Borisov': [('1812-12-27T00:00', 1), ('1818-07-15T00:00', 7)], 'Bichov': [('1812-12-27T00:00', 0), ('1825-07-01T00:00', 1)]},
+           # (on the roads (Dec 15): Rogatchov above to the right, off the roads from Bichov (north), to Bobruisk (west) and to
+           # Homel (south-east) and clear above the caption in the home view, then, from the arrest on, below; Borisov above to
+           # the left, off the road through it to Minsk, then below, off the line west of 1825)
+           'Rogatchov': [('1812-12-27T00:00', 2), ('1825-10-01T00:00', 7)],
+           'Borisov': [('1812-12-27T00:00', 3), ('1818-07-15T00:00', 7)], 'Bichov': [('1812-12-27T00:00', 0), ('1825-07-01T00:00', 1)]},
  # (as on azr's last picture: RUSSIAN EMPIRE north of Moskva, off this clip's views, until the journey west of 1825, when it
  # comes over Lithuania; the T'chum's name in the middle of its part on the picture)
  'labels_hide': ['RUSSIAN EMPIRE'],

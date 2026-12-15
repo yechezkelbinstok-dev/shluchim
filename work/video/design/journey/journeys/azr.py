@@ -202,7 +202,9 @@ JOURNEY = {
  # (Liozna above right, Lubavitch right, Vitebsk left, Horodok above left: the one way all four fit at every zoom of the clip,
  # down to 0.6, clear of each other's dots and of the lines out of each; Vitebsk's left is clear of the Vilna line, which
  # leaves Liozna to the south-west for it)
- 'sides': {'Liozna': 2, 'Lubavitch': 0, 'Vitebsk': 1, 'Horodok': 3, 'Mezhibuzh': 3, 'Mezritch': 5},
+ # (Haditch above to the left (Dec 15): off the grey line from Piena, and as the Mitteler Rebbe's clip has it from its start, off
+ # the road west of 1813)
+ 'sides': {'Liozna': 2, 'Lubavitch': 0, 'Vitebsk': 1, 'Horodok': 3, 'Mezhibuzh': 3, 'Mezritch': 5, 'Haditch': 3},
  # (Mezhibuzh above left: clear of the birth caption; Mezritch below left, clear of the way home from Mohilev, east of it)
  # (RUSSIAN EMPIRE named only from 1801, north of Moskva, between Tver and Vladimir, clear of the road to Moscow and its towns in
  # 1812, and wholly on the picture or wholly off it in each view; it comes in while the camera is close on Peterburg, far from it. Before that no one spot works: between the views out to the partitions
