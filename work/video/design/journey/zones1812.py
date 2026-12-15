@@ -51,7 +51,10 @@ def chaikin_open(pts, n):
         r = np.vstack([r[:1], q, r[-1:]])
     return [list(map(float, p)) for p in r]
 def key_shape(kk, byname):
-    if 'tiny' in kk: return Polygon(kk['tiny']).buffer(0) if kk['tiny'] else Polygon()
+    # (the first days' ground reaches back west to the border: on the map the land between the frontier and the Niemen at
+    # Kovno is Russian too, and the first ground held stood alone in it, as if the French came from the middle of Russia: the
+    # owner, Dec 15, "It has to start from the border")
+    if 'tiny' in kk: return Polygon([(18.0, kk['tiny'][0][1])] + [tuple(p) for p in kk['tiny']] + [(18.0, kk['tiny'][-1][1])]).buffer(0) if kk['tiny'] else Polygon()
     if 'same' in kk: return byname[kk['same']]
     e = chaikin_open(list(front.line(D).coords), 3) if kk['edge'] == 'front_1812_aug' else chaikin_open(kk['edge'], 4)
     x1, y1 = e[-1]
@@ -77,7 +80,8 @@ def pair(i):
         # (from nothing, the distances are from the bridges: the first land is theirs, the rest follows outward)
         Ad = A.copy()
         if not A.any():
-            x_, y_ = np.round(px(*CROSS)).astype(int); m_ = np.zeros(A.shape, np.uint8); cv2.circle(m_, (int(x_), int(y_)), 2, 1, -1); Ad = m_.astype(bool)
+            # (from nothing: the first land is that along the frontier, the rest follows east from it, to the bridges at Kovno)
+            Ad = B & cv2.dilate((~RU).astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool)
         dA, dBo, dAo, dB = dist(~Ad), dist(B), dist(A), dist(~B)
         rg = cv2.GaussianBlur((dA / np.maximum(dA + dBo, 1e-6)).astype(np.float32), (0, 0), 1.0)
         rl = cv2.GaussianBlur((dAo / np.maximum(dAo + dB, 1e-6)).astype(np.float32), (0, 0), 1.0)

@@ -25,7 +25,7 @@ JOURNEY = {
           # (the land the French hold in 1812 in the colour and hatching of the 1812 clip, flight1812/flight.html)
           'occupied:France': '#b6c4ea'},
  # (out/zones1812.bin: run zones1812.py first)
- 'zones': {'bin': 'zones1812', 'day0': '1812-06-23', 'land': ['Russian Empire'], 'occ': {1: 'France'}, 'hatch_z': 1.1},
+ 'zones': {'bin': 'zones1812', 'day0': '1812-06-23', 'land': ['Russian Empire'], 'occ': {1: 'France'}, 'hatch_z': 1.1, 'smooth': True},
  'networks': {'road': [('../ne_roads/roads1812.geojson', 1.0)]}, 'box': (22, 46, 45, 61),
  'places': {'Liozna': (30.797, 55.024), 'Lubavitch': (30.956, 54.833), 'Vitebsk': (30.205, 55.19), 'Mezritch': (26.87, 50.65),
             'Vilna': (25.28, 54.687), 'Horodok': (29.983, 55.462), 'Mohilev-Podolsk': (27.79, 48.45), 'Minsk': (27.561, 53.902),
@@ -217,6 +217,8 @@ JOURNEY = {
  # from pale_dated.py). Named T’CHUM HAMOSHAV (the owner, Dec 15: "tchum not pale", "T'chum"), in the middle of the part of it on the
  # picture, as a country is (journey.py country_spots, '_regions'), from the decree of 1794 that opens White Russia's new land
  'pale': 'out/w1745_pale.json', 'labels_style': {'T’CHUM HAMOSHAV': 'pale'},
+ # (the name at one spot, the middle of the T'chum, going with the map: the owner, Dec 15: "It should be one place and stay there")
+ 'pale_fixed': True,
  'labels_add': [('RUSSIAN EMPIRE', 36.887, 56.223, '1801-02-15T00:00'),
                 # (its spot here only a stand-in: journey.py puts it at the spot most used of those it finds)
                 ('T’CHUM HAMOSHAV', 28.0, 51.8, '1794-06-23T00:00'),
@@ -242,7 +244,9 @@ PACE1812 = [('1812-06-25T00:00', 3.0), ('1812-06-29T00:00', 7.0), ('1812-07-26T0
             ('1812-10-22T06:00', 1.6), ('1812-10-25T12:00', 1.6),
             ('1812-10-26T06:00', 2.0), ('1812-10-27T12:00', 2.0), ('1812-10-28T06:00', 2.4), ('1812-11-03T12:00', 2.4),
             ('1812-11-06T00:00', 5.0), ('1812-11-16T12:00', 5.0), ('1812-11-19T08:00', 1.3), ('1812-11-20T12:00', 1.3),
-            ('1812-11-25T00:00', 12.0), ('1812-12-17T00:00', 12.0), ('1812-12-25T12:00', 2.0), ('1812-12-27T12:00', 1.0)]
+            # (Piena to the histalkus: slowing more gently, from 8 days a second, not 12 (the owner, Dec 15: "the pacing of the dates
+            # is really weird ... right before the alter rebbe dies"))
+            ('1812-11-25T00:00', 8.0), ('1812-12-10T00:00', 8.0), ('1812-12-24T00:00', 2.2), ('1812-12-27T12:00', 1.0)]
 
 def _pace1812(J):
     import datetime as dt, math

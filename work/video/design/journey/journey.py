@@ -1066,7 +1066,9 @@ def build(J):
                    **({'f1': fidx(q[5])} if len(q) > 5 and q[5] else {})}
                   for q in J.get('labels_add', [])]
     # (a region named over a dated outline goes along with the camera, in the middle of the part on the picture: region_moves)
-    if J.get('pale'):
+    # ('pale_fixed': the name stays at its one spot, in the middle of the region, and goes with the map: the owner, Dec 15:
+    # "what the fuck is going on with the tchum label bouncing around... It should be one place and stay there")
+    if J.get('pale') and not J.get('pale_fixed'):
         PV_ = json.load(open(J['pale'])); CV_ = json.load(open(f"out/{J['canvas']}.json"))
         for q in labels_add:
             if (J.get('labels_style') or {}).get(q['name']) != 'pale': continue

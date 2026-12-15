@@ -636,7 +636,9 @@ function capAt(f) { let r = null;
 // (the clip's 'full_dates': [[from, to], ...]: the full date only in those stretches, cross-faded in and out over 30 frames,
 // the year alone between them: the Alter Rebbe's 67 years)
 let FA = null;
-const dateFa = f => FA ? FA[f] : YF === undefined ? 1 : ease((f - YF) / 30);
+// (the date changes at once, from the year alone to the full date and from year to year: no fades, the owner, Dec 15: "why do
+// the dates fade between each other with some weird fade? They can just change normally")
+const dateFa = f => FA ? FA[f] : YF === undefined ? 1 : f >= YF ? 1 : 0;
 // the time the Hebrew date is read from at frame f: a day on, after sunset where the clip asks for it ('heb_sunset', frames.heve)
 let HEVE = null;
 const hebMs = (f, shown) => shown + (HEVE && HEVE[f] && shown === C.frames.date[f] ? 864e5 : 0);
@@ -728,12 +730,17 @@ function zoneW2(date) {
   key += '|' + zoneBorderMask(Z);
   if (key === Z.key) return; Z.key = key;
   zoneStates(td); const { N, st, W: ZW, H: ZH } = Z, SA = Z.SA, LA = Z.LA;
+  // (the cells part-way over: how far (bw, 0..1, or -1), from which state (bp) to which (bq))
+  const BW = Z.TAU ? Z.bw : null, BP = Z.bp, BQ = Z.bq;
+  if (BW) { const T = td * 100, { et, es, s0, TAU } = Z; BW.fill(-1);
+    for (let i = 0; i < N; i++) for (let k = 0; k < 3; k++) { const t = et[k * N + i]; if (!t) break; const h = TAU[k * N + i] / 2;
+      if (T > t - h && T < t + h) { BW[i] = 0.5 + (T - t) / (2 * h); BP[i] = k ? es[(k - 1) * N + i] : s0[i]; BQ[i] = es[k * N + i]; break; } } }
   for (const v of Z.states) { const o = Z.fov[v] || 0; SA[v] = (Z.fa[v] === undefined ? 1 : Z.fa[v]) * (1 - o); LA[v] = 1 - o; }
   Z.any = false; Z.has = {};
   // each occupier's mask (its states together, each as strongly as it shows), and whether any of its states is on the grid
   for (const G of Z.groups) { const d = G.i.data, A = G.A; A.fill(0); for (const v of G.states) A[v] = Math.round(255 * SA[v]);
     G.has = false; G.on = false; const IN = Z.gi;
-    for (let i = 0, j = 3; i < N; i++, j += 4) { const a = A[st[i]]; d[j] = a; if (a) G.has = true; if (IN[st[i]] === G.k) G.on = true; }
+    for (let i = 0, j = 3; i < N; i++, j += 4) { const a = BW && BW[i] >= 0 ? Math.round(A[BQ[i]] * BW[i] + A[BP[i]] * (1 - BW[i])) : A[st[i]]; d[j] = a; if (a) G.has = true; if (IN[st[i]] === G.k) G.on = true; }
     for (const v of G.states) Z.has[v] = G.has;
     if (!G.has) continue; Z.any = true;
     for (let pass = 0; pass < 2; pass++) {            // over the border (outside cells only), so the colour reaches the map's line
@@ -744,7 +751,7 @@ function zoneW2(date) {
     G.m.getContext('2d').putImageData(G.i, 0, 0); }
   // the front: held land (0) against either occupier, smoothed a little (outside left out of the average); cells touching
   // the outside are left out, so no line runs along a coast or a neutral border
-  const r = Z.r; for (let i = 0; i < N; i++) r[i] = st[i] === 0 ? 1 : 0;
+  const r = Z.r; for (let i = 0; i < N; i++) r[i] = BW && BW[i] >= 0 ? (BQ[i] === 0 ? BW[i] : 0) + (BP[i] === 0 ? 1 - BW[i] : 0) : st[i] === 0 ? 1 : 0;
   blur5(r, Z.b, ZW, ZH); for (let i = 0; i < N; i++) r[i] = Z.den[i] > 1e-6 ? r[i] / Z.den[i] : 0;
   const bm = Z.bm; Z.nseg = msq(r, i => st[i] !== 255 && !bm[i], ZW, ZH, Z, 'seg');
   // where two occupiers meet (only pairs that touch somewhere), each piece as strong as the weaker side's state shows
@@ -885,8 +892,8 @@ function draw(t) {
   g.letterSpacing = '0px'; g.textAlign = 'left';
   // date
   const shown = C.stop_date ? Math.min(date, Date.parse(C.stop_date + 'Z')) : date;
-  if (fa < 1) { g.save();                                   // the year (the Hebrew one turns at Rosh Hashana: cross-faded over 20 frames)
-    let k = 0; while (k < 20 && f - k - 1 >= 0 && YH[f - k - 1] === YH[f]) k++; const turn = k < 20 && f - k - 1 >= 0 ? ease(k / 20) : 1;
+  if (fa < 1) { g.save();                                   // the year (the Hebrew one turns at Rosh Hashana, at once)
+    const k = 0, turn = 1;
     g.direction = 'rtl'; g.font = `600 64px ${HEB}`;
     if (turn < 1) { g.globalAlpha = (1 - fa) * (1 - turn); halo(g, YH[f - k - 1], 64, 108, INK, 0.9, 12); }
     g.globalAlpha = (1 - fa) * turn; halo(g, YH[f], 64, 108, INK, 0.9, 12); g.direction = 'ltr';
@@ -917,6 +924,15 @@ async function init() {
     const L = LAY.find(q => q.canvas === C.zones.layer) || { s: 1, x0: 0, y0: 0 };   // no layer: on the main map's own grid
     ZN = { W: ZW, H: ZH, R: h[2] / 1000, last: h[3], s0, et, es, N, L, day0: Date.parse(C.zones.day0 + 'T00:00Z'), cv: document.createElement('canvas'), key: -1 };
     ZN.cv.width = ZW; ZN.cv.height = ZH; ZN.cx = ZN.cv.getContext('2d'); ZN.img = ZN.cx.createImageData(ZW, ZH); ZN.st = new Uint8Array(N);
+    // ('smooth': each cell goes over to its new holder gradually, over the time the edge takes to cross it (the most its change
+    // differs from a neighbour's, an hour to three days), so the edge glides rather than stepping a cell at a time: the owner,
+    // Dec 15, of 1812: "this weird, like, pixel by pixel advance ... it should be much more fluid")
+    if (C.zones.smooth) { const TAU = new Float32Array(3 * N);
+      for (let k = 0; k < 3; k++) for (let y = 0; y < ZH; y++) for (let x = 0; x < ZW; x++) { const i = y * ZW + x, t = et[k * N + i]; if (!t) continue; let m = 0;
+        const nb = j => { const u = et[k * N + j]; if (u) m = Math.max(m, Math.abs(u - t)); };
+        if (x > 0) nb(i - 1); if (x + 1 < ZW) nb(i + 1); if (y > 0) nb(i - ZW); if (y + 1 < ZH) nb(i + ZW);
+        TAU[k * N + i] = Math.min(300, Math.max(4, m)); }
+      Object.assign(ZN, { TAU, bw: new Float32Array(N), bp: new Uint8Array(N), bq: new Uint8Array(N) }); }
     if (C.zones.land) { const z = C.zones, HATCH = { 'Germany': 'rgba(66,76,92,0.32)', 'Soviet Union': 'rgba(70,118,60,0.3)', 'Italy': 'rgba(64,112,72,0.3)',
         'France': 'rgba(46,72,150,0.24)' };   // (France in 1812: the 1812 clip's hatching, flight1812/flight.html)
       Object.assign(ZN, { w2: true, any: false, has: {}, land: z.land, col: {}, hatch: {}, calm: 0, whole: z.whole, wa: {}, calmMs: z.calm ? Date.parse(z.calm + 'T00:00Z') : 0, fade: Object.fromEntries(Object.entries(z.fade || {}).map(([v, [d0, nd]]) => [v, [Date.parse(d0 + 'T00:00Z'), nd * 864e5]])), fa: {},
@@ -956,7 +972,7 @@ async function init() {
   if (C.full_dates) { const NF = C.frames.date.length, fi = d => { const t = Date.parse(d + 'Z'), i = C.frames.date.findIndex(x => x >= t); return i < 0 ? NF : i; };
     FA = new Float32Array(NF);
     for (const [a, b] of C.full_dates) { const fa = fi(a), fb = fi(b);
-      for (let f = fa; f < fb; f++) FA[f] = Math.max(FA[f], Math.min(fa === 0 ? 1 : ease((f - fa) / 30), fb >= NF ? 1 : ease((fb - f) / 30))); }
+      for (let f = fa; f < fb; f++) FA[f] = 1; }
     YH = []; for (let i = 0; i < NF; i++) YH.push(hebYear(hebMs(i, C.frames.date[i]))); }
   for (let i = 0; i < C.frames.cam.length; i += 6) CAMS.push(C.frames.cam[i]);
   buildLabels(); labelTimeline();

@@ -186,6 +186,8 @@ JOURNEY = {
                 ('T’CHUM HAMOSHAV', 28.0, 51.8, '1812-12-27T00:00'),
                 ('DUCHY OF WARSAW', 20.6, 51.9, '1812-12-27T00:00', [], '1815-06-09T00:00')],
  'pale': 'out/w1813_pale.json', 'labels_style': {'T’CHUM HAMOSHAV': 'pale'},
+ # (the name at one spot, the middle of the T'chum, going with the map: the owner, Dec 15: "It should be one place and stay there")
+ 'pale_fixed': True,
  # (the towns of the Alter Rebbe's flight, named on azr's last picture: named here too until the camera leaves them)
  'town_at': {'Piena': ['1812-12-27T12:00'], 'Livni': ['1812-12-27T12:00'], 'Yeletz': ['1812-12-27T12:00'], 'Tambov': ['1812-12-27T12:00']},
  # (Niezhin as a town, as the Alter Rebbe's clip has it on the picture as this one starts)
