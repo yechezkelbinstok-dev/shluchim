@@ -32,7 +32,9 @@ Pieces so far (one continuous film; each clip opens on the last picture of the o
 - `work/video/design/journey/journeys/alter_rebbe.py` → `alter_rebbe.mp4` (6:02, 1745-1812, sent Dec 15, third version)
 - `work/video/design/journey/journeys/mitteler_rebbe.py` → `mitteler_rebbe.mp4` (1:15, the Mitteler Rebbe, only the necessary
   journeys; `mit` until Dec 15)
-- Still to make: the Tzemach Tzedek, the Rebbe Maharash, the Rebbe Rashab, the Frierdiker Rebbe (older WW2/1915/1929
+- `work/video/design/journey/journeys/tzemach_tzedek.py` → `tzemach_tzedek.mp4` (1:30, 1827-1866, the one journey of
+  1843 to the asifa in Peterburg)
+- Still to make: the Rebbe Maharash, the Rebbe Rashab, the Frierdiker Rebbe (older WW2/1915/1929
   clips exist in `journeys/` — ru1915, il1929*, rr1930, us1930, pl1939, fr1940, chi1942, pa1947 — made before the
   current rules; they will need redoing to the same standard when the film reaches them).
 
@@ -50,7 +52,12 @@ Pieces so far (one continuous film; each clip opens on the last picture of the o
    behind the date (a prototype: journey_proto.html in the work folder, the same as journey.html with a blurred
    rgba(244,239,228,0.72) rounded box from dateBoxAt drawn before the date; it changes width with the date) or leave it.
 
-4. **The Tzemach Tzedek's piece: proposed to the owner (Dec 15), not started.** Only the necessary journeys, as the
+4. **The Tzemach Tzedek's piece: built Dec 15 (journeys/tzemach_tzedek.py), on defaults.** It opens on mitteler_rebbe's
+   last picture (Tes Kislev 5588); captions word for word from the approved timeline (data/history-lives.json 29-33):
+   the nesius 3 Sivan 5589 = 4 June 1829 (NOT 5588 / 1828, as first written below: the timeline has 5589), the Rebbe
+   Maharash born 2 Iyar 5594, the four steps of the 1843 asifa, the Rebbe Rashab born 20 Cheshvan 5621, the histalkus
+   Yud-Gimmel Nissan 5626. The journey: Lubavitch by Liozna (his mother's kever) and Vitebsk to Peterburg, after Shavuos
+   5603 (only the month shown); home Tuesday 26 Av by Pskov to Lubavitch Thursday 5 Elul. As first proposed: only the necessary journeys, as the
    owner wants: the 1843 (5603) journey from Lubavitch to Peterburg for the government's rabbinical commission (first
    meeting 6 May 1843; held under arrest some 22 times; leaves Tuesday 26 Av 5603 by way of Pskov, home in Lubavitch
    Thursday 5 Elul), and nothing else on the road. Captions: the nesius accepted 3 Sivan 5588 (15 June 1828) in Lubavitch;
@@ -79,7 +86,13 @@ Pieces so far (one continuous film; each clip opens on the last picture of the o
   be there"); 6.5 s.
 - Moskva the middle size ('mid'); Vitebsk's name lower left.
 - journey.html: each trip's line goes once he arrives (rfInit tolerance 0.5 px; the 1801 Peterburg-Liadi line stayed up
-  till 1812).
+  till 1812). The clip's last trip stays drawn, unless 'fade_last' (tzemach_tzedek: its 1843 line stood till 1866).
+- journey.py, new clip keys (Dec 15, for tzemach_tzedek; clips without them build exactly as before, checked):
+  'hubs' [(lon, lat)]: roads also join at towns he only passes (Vitebsk, where the stand-in road from Liozna meets the
+  atlas roads; without it the way to Peterburg went round by Orsha). 'named' [place]: a stop of the clip before's last
+  picture, named here from the start at its own spot until it slides off (Haditch; its name and dot went at the join).
+  'safe_at' [(from, to, box)]: the box his dot must stay in, for a time (a loose one at the join, so the camera does not
+  lurch toward Lubavitch). `capmoves.py` lists the camera moves under each caption.
 - **No names under captions:** the big camera moves (out to Mezritch, out wide for 1772, home after the vaad, out to Mohilev
   in 1777, out for the partitions, in on Peterburg in 1798 and 1800) now run between captions, in longer gaps; capnames.js
   finds nothing (it found ~40 slides of 0.2-0.9 s). The clip is 15 s longer (6:02).
@@ -121,13 +134,15 @@ Pieces so far (one continuous film; each clip opens on the last picture of the o
 bash work/video/design/journey/setup_workdir.sh WORK
 tar xf work/video/design/journey/built/maps_1745_1813.tar -C WORK/design/out   # the built 1745 and 1813 maps
 # (setup_workdir.sh also unpacks the 1820s roads to WORK/roads and copies roads_extra/)
-cp work/video/design/journey/{journey.html,journey.py,lastnames.js,pale_dated.py,carrycheck.js,probexy.js,dotcap.js,seqj.js,datecheck.js,capnames.js,capcheck.js} WORK/design/
+cp work/video/design/journey/{journey.html,journey.py,lastnames.js,pale_dated.py,carrycheck.js,probexy.js,dotcap.js,seqj.js,datecheck.js,capnames.js,capcheck.js,datenames.js,drawcheck.js,shootj.js,capmoves.py} WORK/design/
 cp work/video/design/journey/journeys/*.py WORK/design/journeys/
 cd WORK/design && export NODE_PATH=$(npm root -g)
 timeout 2500 python3 -I journey.py alter_rebbe     # ~4 min
 python3 -I zones1812.py                            # the French zone of 1812, before the first alter_rebbe build
 CLIP=alter_rebbe node lastnames.js                  # the join for mitteler_rebbe; after every alter_rebbe build
 timeout 2500 python3 -I journey.py mitteler_rebbe
+CLIP=mitteler_rebbe node lastnames.js               # the join for tzemach_tzedek; after every mitteler_rebbe build
+timeout 2500 python3 -I journey.py tzemach_tzedek
 ```
 - Edit in the repo (`work/video/design/journey/`), copy to WORK/design, build there.
 - Checks: `rm -f out/drawcheck_X.txt; CLIP=X node drawcheck.js` (pops, fades, cut names, route through names);
