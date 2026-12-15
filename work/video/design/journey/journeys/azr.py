@@ -213,14 +213,13 @@ JOURNEY = {
  'town_at': {'Anipoli': ['1772-12-15T12:00'], 'Slavita': ['1796-12-20T12:00']},
  # (the Pale of Settlement, the tchum hamoshav: its line from the decree of 23 December 1791 (the provinces of Mogilev and
  # Polotsk, and the new lands by the Black Sea), growing with the land Russia takes in 1793 and 1795 and with Bialystok in 1807;
- # each line the 1897 provinces of its years, cut to Russia's land on the day: out/w1745_pale.json, from pale_dated.py)
- 'pale': 'out/w1745_pale.json', 'labels_style': {'PALE OF SETTLEMENT': 'pale', 'PALE OF\nSETTLEMENT': 'pale'},
+ # each line the 1897 provinces of its years and the partitions' land, cut to Russia's land on the day: out/w1745_pale.json,
+ # from pale_dated.py). Named T’CHUM HAMOSHAV (the owner, Dec 15: "tchum not pale", "T'chum"), in the middle of the part of it on the
+ # picture, as a country is (journey.py country_spots, '_regions'), from the decree of 1794 that opens White Russia's new land
+ 'pale': 'out/w1745_pale.json', 'labels_style': {'T’CHUM HAMOSHAV': 'pale'},
  'labels_add': [('RUSSIAN EMPIRE', 36.887, 56.223, '1801-02-15T00:00'),
-                # (named from the day its line takes in the spot of the name; from 1801, while the camera is far off in Peterburg, on
-                # two lines north of Velizh, between the road from Peterburg and the line: wholly on the picture in the views of
-                # Liadi, of the invasion and of the flight's start, clear of the date and of the road)
-                ('PALE OF SETTLEMENT', 28.0, 51.8, '1794-06-23T00:00', [], '1801-05-01T00:00'),
-                ('PALE OF\nSETTLEMENT', 30.95, 55.87, '1801-05-01T00:00'),
+                # (its spot here only a stand-in: journey.py puts it at the spot most used of those it finds)
+                ('T’CHUM HAMOSHAV', 28.0, 51.8, '1794-06-23T00:00'),
                 ('POLAND–LITHUANIA', 24.6, 52.6, '1745-09-15T00:00', [('1793-01-23T00:00', 23.4, 52.6)], '1795-10-24T00:00'),
                 ('DUCHY OF WARSAW', 20.3, 52.4, '1807-07-09T00:00', [('1809-10-14T00:00', 20.6, 51.9)])],
  'labels_until': {'COURLAND': '1795-04-15T00:00'},

@@ -12,7 +12,18 @@ const TINT = { 'British Colonial Empire': '#e6dbe2', 'Canada': '#e6dbe2', 'Domin
 const soft = (h, k) => { const n = parseInt(h.slice(1), 16), c = [n >> 16, (n >> 8) & 255, n & 255].map(v => Math.round(v + (255 - v) * k)); return `rgb(${c})`; };
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x)), lerp = (a, b, t) => a + (b - a) * t, ease = x => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
 // ---- Hebrew dates
-const fmtP = new Intl.DateTimeFormat('en-u-ca-hebrew', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+// the Hebrew date by the calendar's own arithmetic (Dershowitz and Reingold), not the browser's: the Chromium that renders on
+// Modal (130) has every day from 1 Kislev 5559 to the end of Heshvan 5560 a day early, so the video showed Yud-Tes Kislev
+// as 18 Kislev (Dec 15). Checked against Node's calendar on every day 1740-1960: the same throughout ({day, month, year},
+// the month named as the browser's 'en-u-ca-hebrew' names it, for HM)
+const hElapsed = y => { const m = Math.floor((235 * y - 234) / 19), p = 12084 + 13753 * m; let d = 29 * m + Math.floor(p / 25920); if ((3 * (d + 1)) % 7 < 3) d++; return d; };
+const hNew = y => { const a = hElapsed(y - 1), b = hElapsed(y), c = hElapsed(y + 1); return -1373427 + b + (c - b === 356 ? 2 : b - a === 382 ? 1 : 0); };
+function hebParts(ms) { const fd = Math.floor(ms / 864e5) + 719163; let y = Math.floor((fd + 1373427) / 365.25) + 1;
+  while (hNew(y) > fd) y--; while (hNew(y + 1) <= fd) y++;
+  const n = hNew(y + 1) - hNew(y), lp = (7 * y + 1) % 19 < 7; let d = fd - hNew(y);
+  for (const [mo, l] of [['Tishri', 30], ['Heshvan', n % 10 === 5 ? 30 : 29], ['Kislev', n % 10 === 3 ? 29 : 30], ['Tevet', 29], ['Shevat', 30],
+    ...(lp ? [['Adar I', 30], ['Adar II', 29]] : [['Adar', 29]]), ['Nisan', 30], ['Iyar', 29], ['Sivan', 30], ['Tamuz', 29], ['Av', 30], ['Elul', 29]]) {
+    if (d < l) return { day: d + 1, month: mo, year: y }; d -= l; } }
 const fmtE = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const HM = {'Tishri':'תשרי','Heshvan':'מרחשון','Kislev':'כסלו','Tevet':'טבת','Shevat':'שבט','Adar':'אדר','Adar I':'אדר א׳','Adar II':'אדר ב׳','Nisan':'ניסן','Iyar':'אייר','Sivan':'סיון','Tamuz':'תמוז','Av':'מנחם אב','Elul':'אלול'};
 function gem(n) { const L = [[90,'צ'],[80,'פ'],[70,'ע'],[60,'ס'],[50,'נ'],[40,'מ'],[30,'ל'],[20,'כ'],[10,'י'],[9,'ט'],[8,'ח'],[7,'ז'],[6,'ו'],[5,'ה'],[4,'ד'],[3,'ג'],[2,'ב'],[1,'א']];
@@ -20,16 +31,16 @@ function gem(n) { const L = [[90,'צ'],[80,'פ'],[70,'ע'],[60,'ס'],[50,'נ'],[
   if (n === 15) { o += 'טו'; n = 0; } else if (n === 16) { o += 'טז'; n = 0; }
   for (const [v, c] of L) while (n >= v) { o += c; n -= v; }
   return o.length > 1 ? o.slice(0, -1) + '״' + o.slice(-1) : o + '׳'; }
-const hebFull = m => { const P = Object.fromEntries(fmtP.formatToParts(new Date(m)).map(x => [x.type, x.value])); return gem(+P.day) + ' ' + (HM[P.month] || P.month) + ' ' + gem(+P.year % 1000); };
+const hebFull = m => { const P = hebParts(m); return gem(P.day) + ' ' + (HM[P.month] || P.month) + ' ' + gem(P.year % 1000); };
 // a stretch whose days are not known (the clip's 'month_only': [from, to]) shows only the month and year
 const fmtM = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 // (or a list of such stretches: the Alter Rebbe's trip to Mohilev, 1777-78, and his journeys of 1798)
 const vague = m => { const mo = C.month_only; if (!mo) return false; return (Array.isArray(mo[0]) ? mo : [mo]).some(([a, b]) => m >= Date.parse(a + 'Z') && m < Date.parse(b + 'Z')); };
 // (the month-only test goes by the day shown in English, so the two lines leave it on the same frame: pa1947's Hebrew date
 // turned to the arrival day at sunset the evening before, and showed it in full under an English 'June 1947', Dec 14 check)
-const dateHe = (m, mv = m) => { if (!vague(mv)) return hebFull(m); const P = Object.fromEntries(fmtP.formatToParts(new Date(m)).map(x => [x.type, x.value])); return (HM[P.month] || P.month) + ' ' + gem(+P.year % 1000); };
+const dateHe = (m, mv = m) => { if (!vague(mv)) return hebFull(m); const P = hebParts(m); return (HM[P.month] || P.month) + ' ' + gem(P.year % 1000); };
 const dateEn = m => (vague(m) ? fmtM : fmtE).format(new Date(m));
-const hebYear = m => gem(+Object.fromEntries(fmtP.formatToParts(new Date(m)).map(x => [x.type, x.value])).year % 1000);
+const hebYear = m => gem(hebParts(m).year % 1000);
 let YF, YH = [];                                   // the first frame of the full date (year_until), the Hebrew year at each frame before it
 let F, C, BASE, WATER, F2, BASE2, WATER2, FEATHER, S = 1, TX = 0, TY = 0, TOWNS = [], MW = [1, 0, 0, 1, 0, 0];
 // draw something in world space on a layer, cut the water out of it, and put it on the map with the given blend
@@ -366,8 +377,13 @@ function buildLabels() {
   // Germany which are clearly in frame yet with no country"). Never twice on the picture at once (labelTimeline)
   for (const q of C.countries_more || []) { if (LAB.some(o => o.text === q.name && (o.kind === 'country' || o.kind === 'region'))) continue;
     add({ kind: 'country', text: q.name, x: q.x, y: q.y, prio: 1, rank: 0, al: 'center', zmin: 0, zmax: Infinity }); }
-  for (const [n, sp] of Object.entries(C.country_alts || {})) { const m = LAB.find(o => o.text === n && o.kind === 'country'), u = (C.labels_until || {})[n];
-    sp.forEach(([x, y], i) => add({ kind: 'country', text: n, x, y, prio: 1, rank: 1 + i, al: 'center', zmin: 0, zmax: Infinity, f0: m ? m.f0 : undefined, f1: m ? m.f1 : u, alt: true })); }
+  // (a name that comes at a date, 'labels_add', has its other spots from its date and in its style: the Tchum HaMoshav, which
+  //  stands in the middle of the part of it on the picture, as the countries do (the owner, Dec 15: "why is the tchum thingy
+  //  in the side rather than the middle of the tchum"))
+  for (const [n, sp] of Object.entries(C.country_alts || {})) { const m = LAB.find(o => o.text === n && o.kind === 'country'), u = (C.labels_until || {})[n],
+      qa = (C.labels_add || []).find(q => q.name === n);
+    sp.forEach(([x, y], i) => add({ kind: 'country', text: n, x, y, prio: 1, rank: 1 + i, al: 'center', zmin: 0, zmax: Infinity, alt: true,
+      f0: m ? m.f0 : qa && qa.f0 > 0 ? qa.f0 : undefined, f1: m ? m.f1 : qa && qa.f1 ? qa.f1 : u, pale: (C.labels_style || {})[n] === 'pale' })); }
   // a country's name that comes onto the map at a date (journey.py 'labels_add': Vichy France once the armistice is in force)
   // (one that moves later ('moves': [frame, x, y]) glides there over GLIDE frames; xf, yf: where it is at each frame)
   for (const q of C.labels_add || []) { const o = { kind: 'country', text: q.name, x: q.x, y: q.y, prio: 1, rank: 0, al: 'center', zmin: 0, zmax: Infinity, f0: q.f0 > 0 ? q.f0 : undefined, f1: q.f1,
@@ -494,7 +510,11 @@ function labelTimeline() {
     // (a stretch that starts or ends with the name off the picture needs no fade there: it slides in or out whole with the map.
     // A fade there could still be on the picture where the camera moves fast (rr1930's quick zoom over Egypt: Alexandria went
     // 300 px off in under the fade's 24 frames, and faded at the left edge))
-    const take = (f, e, fin, fout) => { const offS = f > 0 && !on[f - 1], offE = e < NF && !on[e]; for (let k = f; k < e; k++) { v[k] = 1; if (on[k]) at[k].push([xs[k], ys[k], L, [B0[k], B1[k], B2[k], B3[k]], mine(k)]);
+    // (a name gliding to its next spot ('moves': the Tchum HaMoshav going along with the camera) may pass over another name
+    // as it goes, as a name slides under the caption with the map: only where it stands does it need room, and while it glides
+    // it keeps no other name off)
+    const glid = k => !!L.xf && k > 0 && (L.xf[k] !== L.xf[k - 1] || L.yf[k] !== L.yf[k - 1]);
+    const take = (f, e, fin, fout) => { const offS = f > 0 && !on[f - 1], offE = e < NF && !on[e]; for (let k = f; k < e; k++) { v[k] = 1; if (on[k] && !glid(k)) at[k].push([xs[k], ys[k], L, [B0[k], B1[k], B2[k], B3[k]], mine(k)]);
       a[k] = Math.min(f === 0 || f === L.f0 || offS ? 1 : ease((k - f + 1) / fin), e === NF || e === L.f1 + 60 || offE ? 1 : ease((e - k) / fout)); } };
     // (a town's or a country's name with the route, as drawn by then, through its letters on the picture for more than half a
     // second in all is left off for that stretch, as journey.py leaves such a time out when it picks a country's spots:
@@ -528,7 +548,7 @@ function labelTimeline() {
       // (both truly on the picture, not just within the margin: EGYPT going out at the bottom as another EGYPT comes in)
       const pic = (x, y, b) => x + b[2] > 0 && x + b[0] < SW && y + b[3] > 0 && y + b[1] < SH;
       const twin = k => pic(xs[k], ys[k], [B0[k], B1[k], B2[k], B3[k]]) && at[k].some(r => r[2] !== L && r[2].text === L.text && (r[2].kind === 'country' || r[2].kind === 'region') && pic(r[0], r[1], r[3]));
-      for (let k = f; k < e; k++) fits[k] = !on[k] || (zok[k] && (edge(k) ? roomEdge(k) : room(k)) && !(soft && twin(k)));
+      for (let k = f; k < e; k++) fits[k] = !on[k] || (zok[k] && (glid(k) || (edge(k) ? roomEdge(k) : room(k))) && !(soft && twin(k)));
       let w1 = null;
       for (let k = f; k < e; k++) if (!fits[k]) { ok = false;   // (why, for checking: the first frame that fails, and on what)
         const w = [(k / 60).toFixed(2), !zok[k] ? 'zoom' : 'another name', Math.round(xs[k]), Math.round(ys[k])];

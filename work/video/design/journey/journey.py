@@ -65,6 +65,240 @@ def stop_boxes(places, J):
         out.append((q['x'], q['y'], x0, dy - 0.72 * sz, x0 + w, dy + 0.22 * sz))
     return out
 
+def region_moves(J, q, cam, caps, path, dist, places, towns, labels):
+    """A region named over a dated outline ('labels_style': {name: 'pale'}: the Tchum HaMoshav) in the middle of the part of it
+    on the picture, as a country is (the owner, Dec 15: "why is the tchum thingy in the side rather than the middle of the
+    tchum"). One spot on the map will not do for a region the camera is inside of, view after view (in the Liozna views its
+    middle is the middle of the picture, and a spot that suits one view stood under the caption or cut off in the next), so the
+    name goes along with the camera: at each of its stops (half a second or more under 1.3 px a frame, as journey.html counts a
+    name standing) it is at the spot nearest the middle of the part on the picture, wholly on it and clear of the date, the
+    caption, the route as drawn and every name there, and it glides there (GLIDE frames, journey.html) as the camera comes in.
+    It stays where it is if that is clear there and not far from the middle; where too little of it is on the picture (a
+    twentieth), it stays where it was if that is clear, else goes to any clear spot inside the part on the picture, else just off
+    the picture. journey.html leaves such a name off for the whole of its time near the picture if, at any frame of it, it meets
+    another name placed before it (his stops' and the dated names'), or stands cut off or under the date or caption for half a
+    second: and this name is near the picture nearly all the clip. So every frame is run through those rules (its glides too),
+    each glide tried at other times and to other spots till it passes. Returns (x, y, moves: [[frame, x, y], ...]) in main-map
+    px, or None if it never finds a spot"""
+    from shapely.geometry import Polygon, box as sbox
+    from shapely.ops import polylabel, unary_union
+    from shapely.affinity import affine_transform
+    from shapely import contains_xy
+    GL = 48
+    vers = [(f_, [Polygon(r[0], r[1:]).buffer(0) for r in v['p']]) for f_, v in q['_vers']]
+    VU = [(f_, unary_union(ps)) for f_, ps in vers]
+    def inT(X, Y, F):
+        """whether the name's middle is inside the region at each frame (in map px)"""
+        out = np.ones(len(F), bool)
+        for i, (fv, g) in enumerate(VU):
+            fn = VU[i + 1][0] if i + 1 < len(VU) else 10 ** 9; m = (F >= fv) & (F < fn)
+            if m.any(): out[m] = contains_xy(g, X[m], Y[m])
+        return out
+    C2 = np.array([[c[0], c[1], c[2], c[3] if len(c) > 3 else 0.0] for c in cam], float); NF = len(C2); f0 = max(int(q['f0']), 0)
+    CO, SI = C2[:, 2] * np.cos(C2[:, 3]), C2[:, 2] * np.sin(C2[:, 3])
+    OX, OY = SW / 2 - (CO * C2[:, 0] - SI * C2[:, 1]), SH / 2 - (SI * C2[:, 0] + CO * C2[:, 1])
+    scr = lambda x, y, f: (CO[f] * x - SI[f] * y + OX[f], SI[f] * x + CO[f] * y + OY[f])
+    def mapxy(sx, sy, f):
+        cx, cy, z, r = C2[f]; dx, dy = sx - SW / 2, sy - SH / 2; c_, s_ = math.cos(r), math.sin(r)
+        return cx + (c_ * dx + s_ * dy) / z, cy + (-s_ * dx + c_ * dy) / z
+    # (the camera's motion at the picture's edge each frame: under 1.3 px, standing)
+    mv = np.r_[0, np.hypot(np.diff(C2[:, 0]), np.diff(C2[:, 1])) * C2[1:, 2] + np.abs(np.diff(C2[:, 2])) / C2[1:, 2] * SW / 2 + np.abs(np.diff(C2[:, 3])) * SW / 2]
+    st = mv < 1.3; d_ = np.diff(np.r_[0, st.astype(np.int8), 0])
+    hs = [(max(int(a), f0), int(b)) for a, b in zip(np.where(d_ == 1)[0], np.where(d_ == -1)[0]) if b - max(a, f0) >= 30]
+    if not hs or hs[0][0] > f0: hs.insert(0, (f0, min(f0 + 60, hs[0][0] if hs else NF)))
+    hw, hh = (len(q['name']) * 19 + 24) / 2, 17
+    # the caption's box at each frame (as country_spots: 42 px lines of at most 1560 px, centred at the bottom, from 30 frames
+    # before it comes to 30 after it goes)
+    CP = np.full((NF, 3), np.nan)
+    for c in caps:
+        n_ = max(1, math.ceil(len(c['text']) * 20.5 / 1560)); wm = min(1560, len(c['text']) * 20.5 / n_)
+        CP[max(0, c['f0'] - 30):min(NF, c['f1'] + 30)] = [SW / 2 - wm / 2 - 40, SH - 64 - (n_ - 1) * 56 - 62, SW / 2 + wm / 2 + 40]
+    RP = np.array([[p_[0], p_[1], p_[2]] for p_ in path], float)
+    RD = np.concatenate([np.linspace(RP[i], RP[i + 1], max(2, int(np.hypot(*(RP[i + 1, :2] - RP[i, :2])) / 0.5) + 1))[:-1] for i in range(len(RP) - 1)] + [RP[-1:]])
+    # (names, as half-widths about their point, wider than they are to be safe: his stops' (34 px type, either side of the dot)
+    #  and the dated names', which journey.html places before this one (a stop's name may stand above or below its dot as well:
+    #  SIDE, 41 px off it; Horodok's under its dot met the name, Dec 15); and a town's 25 px type, either side of its dot, and the
+    #  map's country names, kept clear where it stops)
+    first_ = [(pl['x'], pl['y'], len(pl['name']) * 18 + 18, 44) for pl in places] + [(x, y, len(t.split('\n')[0]) * 12.5 + 10, 17 if '\n' not in t else 34) for x, y, t, k in labels if k == 'add']
+    OB1 = np.array(first_, float).reshape(-1, 4)
+    OB = np.array([(x, y, len(t) * 13 + 14, 17) for x, y, t in towns] + first_
+                  + [(x, y, len(t.split('\n')[0]) * (13 if k == 'region' else 12.5) + 10, 17 if '\n' not in t else 34) for x, y, t, k in labels if k != 'add'], float).reshape(-1, 4)
+    def meets(sx, sy, f, O):
+        ox, oy = scr(O[:, 0], O[:, 1], f); return ((np.abs(ox - sx) < hw + O[:, 2] + 6) & (np.abs(oy - sy) < hh + O[:, 3] + 6)).any()
+    def state(x, y, f, strict):
+        sx, sy = scr(x, y, f)
+        if sx + hw < -2 or sx - hw > SW + 2 or sy + hh < -2 or sy - hh > SH + 2: return 'off'
+        if strict == 'meet': return 'bad' if meets(sx, sy, f, OB1) else 'ok'
+        if sx - hw < 8 or sx + hw > SW - 8 or sy - hh < 8 or sy + hh > SH - 8: return 'bad'
+        if sx - hw < 640 and sy - hh < 200: return 'bad'
+        if not np.isnan(CP[f, 0]) and sx + hw > CP[f, 0] and sx - hw < CP[f, 2] and sy + hh > CP[f, 1]: return 'bad'
+        if meets(sx, sy, f, OB if strict else OB1): return 'bad'
+        if strict:
+            dk = float(dist[min(f, NF - 1)]) if dist is not None else 1e18; rs = RD[RD[:, 2] <= dk]; rx, ry = scr(rs[:, 0], rs[:, 1], f)
+            if ((np.abs(rx - sx) < hw + 6) & (np.abs(ry - sy) < hh + 6)).any(): return 'bad'
+        return 'ok'
+    def vis_parts(f):
+        ps = next((ps for fv, ps in reversed(vers) if fv <= f), [])
+        M = [CO[f], -SI[f], SI[f], CO[f], OX[f], OY[f]]; vs = [affine_transform(P0, M).intersection(sbox(0, 0, SW, SH)) for P0 in ps]
+        return sorted([g for v in vs if not v.is_empty for g in getattr(v, 'geoms', [v]) if g.geom_type == 'Polygon'], key=lambda g: -g.area)
+    def spots(fs, fm, big, o, rmax, n=6, fa=()):
+        out = []
+        for rad in range(0, rmax, 12):
+            m = max(1, int(2 * math.pi * rad / 12))
+            for k_ in range(m):
+                t_ = 2 * math.pi * k_ / m; sx, sy = o[0] + rad * math.cos(t_), o[1] + rad * 0.6 * math.sin(t_)
+                if any(math.hypot(sx - u[1][0], sy - u[1][1]) < 60 for u in out): continue
+                bx = sbox(sx - hw, sy - hh, sx + hw, sy + hh)
+                if big.intersection(bx).area < 0.9 * bx.area: continue
+                x, y = mapxy(sx, sy, fm)
+                if all(state(x, y, f, True) == 'ok' for f in fs) and all(state(x, y, f, 'meet') != 'bad' for f in fa):
+                    out.append(((x, y), (sx, sy)))
+                    if len(out) >= n: return out
+        return out
+    # (the name's place at each frame of a stretch, from where it is and its glides, as journey.html moves it)
+    def track(p0, mvs, a, b):
+        X, Y = np.full(b - a, p0[0]), np.full(b - a, p0[1]); F = np.arange(a, b)
+        for fm_, x1, y1 in mvs:
+            u = np.clip((F - fm_) / GL, 0, 1); u = u * u * (3 - 2 * u); X += (x1 - X) * u; Y += (y1 - Y) * u
+        return X, Y
+    def fails(p0, mvs, a, b):
+        """the frames in [a, b) where journey.html would leave it off for the whole stretch: meeting a name placed before it, or
+        over half a second standing cut off or under the date or caption"""
+        if b <= a: return []
+        X, Y = track(p0, mvs, a, b); F = np.arange(a, b); sx, sy = CO[F] * X - SI[F] * Y + OX[F], SI[F] * X + CO[F] * Y + OY[F]
+        pic = (sx + hw > 0) & (sx - hw < SW) & (sy + hh > 0) & (sy - hh < SH); bad = []
+        # (on the picture only over the region itself: gliding off below for the Peterburg view in 1800 it crossed Pskov, Dec 15)
+        bad += list(a + np.where(pic & ~inT(X, Y, F))[0])
+        # (gliding, it may pass over another name: journey.html glid)
+        gl = np.r_[False, (np.diff(X) != 0) | (np.diff(Y) != 0)]
+        bad += list(a + np.where(pic & ~gl & over(sx, sy, F, OB1))[0])
+        stl = np.r_[False, np.abs(np.diff(sx)) + np.abs(np.diff(sy)) < 1.3]
+        cp = CP[F]; cut = stl & pic & ((sx - hw < -2) | (sx + hw > SW + 2) | (sy - hh < -2) | (sy + hh > SH + 2) | ((sx - hw < 620) & (sy - hh < 190))
+                                       | (~np.isnan(cp[:, 0]) & (sx + hw > np.nan_to_num(cp[:, 0], nan=1e9)) & (sx - hw < np.nan_to_num(cp[:, 2], nan=-1e9)) & (sy + hh > np.nan_to_num(cp[:, 1], nan=1e9))))
+        k = 0
+        while k < len(cut):
+            if not cut[k]: k += 1; continue
+            e = k
+            while e < len(cut) and (cut[e] or (e + 1 < len(cut) and cut[e + 1]) or (e + 2 < len(cut) and cut[e + 2])): e += 1
+            if e - k > 30: bad.append(a + k)
+            k = e
+        return sorted(bad)
+    def offn(p0, mvs, a, b):
+        """the cost of a glide over [a, b): each frame it is wholly off the picture (sliding off below zooming in to Liozna in
+        1798, it came back in from the side a second later); three for each it is on it over the date or the caption (coming back
+        to Liadi in 1801 it passed under the date), or over his stops' names; one for each over a town's (gliding in to Liozna
+        it crossed Minsk's); and a frame for each 20 px its glides run on the picture (a long glide is a rush across it)"""
+        if b <= a: return 0
+        X, Y = track(p0, mvs, a, b); F = np.arange(a, b); sx, sy = CO[F] * X - SI[F] * Y + OX[F], SI[F] * X + CO[F] * Y + OY[F]
+        pic = (sx + hw > 0) & (sx - hw < SW) & (sy + hh > 0) & (sy - hh < SH); cp = CP[F]
+        dc = pic & (((sx - hw < 640) & (sy - hh < 200)) | (~np.isnan(cp[:, 0]) & (sx + hw > np.nan_to_num(cp[:, 0], nan=1e9))
+                                                          & (sx - hw < np.nan_to_num(cp[:, 2], nan=-1e9)) & (sy + hh > np.nan_to_num(cp[:, 1], nan=1e9))))
+        o1, oa = pic & over(sx, sy, F, OB1), pic & over(sx, sy, F, OB)
+        # (the glide's own run on the picture: how far it moves on it beyond what the map moves it)
+        dX, dY, F1 = np.diff(X), np.diff(Y), F[1:]
+        run = (np.hypot(CO[F1] * dX - SI[F1] * dY, SI[F1] * dX + CO[F1] * dY) * (pic[1:] | pic[:-1])).sum()
+        # (off between times on: three a frame, as it is a leaving and a coming back)
+        on_ = np.where(pic)[0]; gap = (~pic[on_[0]:on_[-1] + 1]).sum() if len(on_) else 0
+        return int((~pic).sum() + 2 * gap + 3 * dc.sum() + 3 * o1.sum() + (oa & ~o1).sum() + run / 20)
+    def over(sx, sy, F, O):
+        """at each frame, whether the name at (sx, sy) meets any of names O"""
+        ox = CO[F][:, None] * O[:, 0] - SI[F][:, None] * O[:, 1] + OX[F][:, None]; oy = SI[F][:, None] * O[:, 0] + CO[F][:, None] * O[:, 1] + OY[F][:, None]
+        return ((np.abs(ox - sx[:, None]) < hw + O[:, 2] + 6) & (np.abs(oy - sy[:, None]) < hh + O[:, 3] + 6)).any(1)
+    def offs(fm, ref, n=12):
+        """spots off the picture (80, 240 or 600 px past an edge) that are inside the region, the nearest to ref first (further
+        in, it leaves the picture sooner as the camera pulls back, before the names close in on it: Peterburg, 1800)"""
+        g = next((g for fv, g in reversed(VU) if fv <= fm), None); out = []
+        if g is None: return out
+        for dd in (80, 240, 600):
+            for e in 'lrtb':
+                for u in np.linspace(0.04, 0.96, 12):
+                    sp = (-hw - dd, u * SH) if e == 'l' else (SW + hw + dd, u * SH) if e == 'r' else (u * SW, -hh - dd) if e == 't' else (u * SW, SH + hh + dd)
+                    x, y = mapxy(*sp, fm)
+                    if contains_xy(g, x, y): out.append((math.hypot(sp[0] - ref[0], sp[1] - ref[1]), (x, y), sp))
+        return [(xy, sp) for d__, xy, sp in sorted(out)[:n]]
+    pos = first = None; mvs, last = [], -10 ** 9
+    for hi, (a, b) in enumerate(hs):
+        fs = list(range(a, b, 6)) + [b - 1]; fm = (a + b) // 2; parts = vis_parts(fm); cands = []; why = ''
+        pb = hs[hi - 1][1] if hi > 0 else f0
+        # (staying is only for where it stays clear on the way here too: pulling back to Peterburg again in 1800, Vitebsk's
+        #  name closed in on it where it stood for the Liozna view)
+        clear_ = lambda: not [f_ for f_ in fails(pos, mvs, max(last, f0), b) if f_ >= pb - 30]
+        inner = parts[0].intersection(sbox(40, 40, SW - 40, SH - 150)) if parts else None
+        if parts and parts[0].area >= 0.05 * SW * SH and inner.area > 0:
+            o = polylabel(max(getattr(inner, 'geoms', [inner]), key=lambda g: g.area), tolerance=1.0)
+            # (where it is, if that is clear and not far from the middle, saves a glide)
+            if pos is not None and all(state(pos[0], pos[1], f, True) == 'ok' for f in fs) and math.hypot(*(np.subtract(scr(*pos, fm), (o.x, o.y)))) < SW / 6 and clear_(): continue
+            # (and clear of the names placed before it for a second after the camera moves on: pulling back from Liozna to
+            #  Peterburg, Vitebsk's name closed in on it before any glide could take it away)
+            fa = list(range(b, min(b + 60, NF), 2))
+            cands = spots(fs, fm, parts[0], (o.x, o.y), 420, fa=fa) or spots(fs, fm, parts[0], (o.x, o.y), 420); why = 'middle'
+        if not cands and pos is not None and all(state(pos[0], pos[1], f, False) in ('ok', 'off') for f in fs) and clear_(): continue
+        if not cands:
+            for g in parts:
+                if g.area < 0.005 * SW * SH: break
+                c_ = g.representative_point(); cands = spots(fs, fm, g, (c_.x, c_.y), 900)
+                if cands: why = 'clear'; break
+        if not cands:
+            # (just off the picture, past the edge nearest to where it is (or to the middle of the picture))
+            #  inside the region, so that it does not cross other land on its way there)
+            sx, sy = scr(*pos, fm) if pos else (SW / 2, SH / 2)
+            e = min((sx, 'l'), (SW - sx, 'r'), (sy, 't'), (SH - sy, 'b'))[1]
+            sp = (-hw - 80 if e == 'l' else SW + hw + 80 if e == 'r' else sx, -hh - 80 if e == 't' else SH + hh + 80 if e == 'b' else sy)
+            cands = offs(fm, (sx, sy)) or [(mapxy(*sp, fm), sp)]; why = 'off'
+            # (and spots inside it near where it is as the camera moves off, that the camera's move takes off the picture: the
+            #  shortest way off; pulling back to Peterburg in 1798 it rushed off across the picture as the camera started)
+            #  (around where it is as the move starts, half way, and near its end: a short glide late in the move reaches further)
+            if pos is not None:
+                g_ = next((g for fv, g in reversed(VU) if fv <= fm), None)
+                for fq in sorted({pb, (pb + a) // 2, max(pb, a - GL)}):
+                    px_, py_ = scr(*pos, fq)
+                    for rad in range(120, 721, 120):
+                        for k_ in range(16):
+                            sp_ = (px_ + rad * math.cos(k_ * math.pi / 8), py_ + rad * math.sin(k_ * math.pi / 8)); x_, y_ = mapxy(*sp_, fq)
+                            if g_ is not None and contains_xy(g_, x_, y_) and all(state(x_, y_, f, True) == 'off' for f in fs):
+                                cands.append(((x_, y_), scr(x_, y_, fm)))
+        if pos is None:
+            pos = first = cands[0][0]; print(f"  {q['name']}: from {a / FPS:.1f}s at {cands[0][1][0]:.0f},{cands[0][1][1]:.0f} on the picture ({why})", file=sys.stderr); continue
+        # the glide: the first of the spots, at the first of the times (from a glide's length before the camera stops back to the
+        # end of the stop before; then into this stop), that passes journey.html's rules from the glide to the next stop's end
+        # (checked through the end of this stop: what follows is the next glide's to clear; and if no spot passes, just off the
+        #  picture, past its nearest edge, as a last resort)
+        b2 = b; done = False
+        if why != 'off':
+            # (past each edge, the nearest first: the nearest can be through the names the camera pulls back onto)
+            sx, sy = scr(*pos, fm); of_ = offs(fm, (sx, sy))
+            for d__, e in sorted([(sx, 'l'), (SW - sx, 'r'), (sy, 't'), (SH - sy, 'b')]):
+                sp = (-hw - 80 if e == 'l' else SW + hw + 80 if e == 'r' else sx, -hh - 80 if e == 't' else SH + hh + 80 if e == 'b' else sy)
+                of_ = of_ + [(mapxy(*sp, fm), sp)]
+            cands = cands + of_
+        # (any time from the end of the stop before (as the camera pulls back from it, names close in on each other) to a little
+        #  into this one: first those that end as the camera stops, the latest first, so it moves with the camera; then later)
+        T_ = {int(max(fg_, last + GL, f0 + 1)) for fg_ in range(pb - 30, a + 37, 6)}
+        times = sorted([x for x in T_ if x + GL <= a], reverse=True) + sorted(x for x in T_ if x + GL > a)
+        near_ = (0, None); best = None
+        for tgt, sp in cands:
+            ok_ = []
+            for fg in times:
+                # (what fails before the earliest of these times no glide here can mend: the final check reports it)
+                bad_ = [f_ for f_ in fails(pos, mvs + [[fg, tgt[0], tgt[1]]], max(last, f0), b2) if f_ >= min(times)]
+                if bad_ and bad_[0] > near_[0]: near_ = (bad_[0], (fg, sp))
+                if not bad_: ok_.append(fg)
+            if ok_:
+                # (of the times that pass, the cheapest by offn; for a spot in the middle, the first spot that passes; for one off
+                #  the picture, the cheapest of them all)
+                cs = [offn(pos, mvs + [[t_, tgt[0], tgt[1]]], max(last, f0, pb - 30), b2) for t_ in ok_]; i_ = int(np.argmin(cs))
+                if best is None or cs[i_] < best[0]: best = (cs[i_], ok_[i_], tgt, sp)
+                if why != 'off': break
+        if best:
+            c_, fg, tgt, sp = best
+            mvs.append([fg, round(float(tgt[0]), 1), round(float(tgt[1]), 1)]); last = fg; pos = tgt; done = True
+            print(f"  {q['name']}: {a / FPS:.1f}-{b / FPS:.1f}s at {sp[0]:.0f},{sp[1]:.0f} on the picture ({why}), gliding from {fg / FPS:.2f}s (cost {c_})", file=sys.stderr)
+        if not done: print(f"  {q['name']}: {a / FPS:.1f}-{b / FPS:.1f}s no glide passes (the best fails from {near_[0] / FPS:.2f}s: {near_[1]}); stays", file=sys.stderr)
+    if first is None: return None
+    bad = fails(first, mvs, f0, NF)
+    if bad: print(f"  {q['name']}: WARNING journey.html would leave it off: {len(bad)} frames, at " + ', '.join(f'{f_ / FPS:.2f}' for f_ in bad[:12]) + 's', file=sys.stderr)
+    return round(float(first[0]), 1), round(float(first[1]), 1), mvs
+
 def country_middles(J, LAYERS, px, lonlat, path, cam, W, H, caps=(), obst=(), dist=None):
     """Each country's name in the middle of the country (the owner, Dec 14, on CANADA set by Toronto: "if you can't see it because
     it's in the middle of the country then so be it, so we won't see it for now"): the point of the country's land (the piece its
@@ -778,6 +1012,16 @@ def build(J):
                    'moves': [[fidx(d), round(float(px(lo, la)[0]), 1), round(float(px(lo, la)[1]), 1)] for d, lo, la in (q[4] if len(q) > 4 else [])],
                    **({'f1': fidx(q[5])} if len(q) > 5 and q[5] else {})}
                   for q in J.get('labels_add', [])]
+    # (a region named over a dated outline goes along with the camera, in the middle of the part on the picture: region_moves)
+    if J.get('pale'):
+        PV_ = json.load(open(J['pale'])); CV_ = json.load(open(f"out/{J['canvas']}.json"))
+        for q in labels_add:
+            if (J.get('labels_style') or {}).get(q['name']) != 'pale': continue
+            q['_vers'] = [(fidx(v['d']), v) for v in PV_]
+            r_ = region_moves(J, q, out_cam, caps, path, dist, list(places.values()), [(t[0], t[1], t[2]) for t in CV_.get('towns', [])],
+                              [l for l in CV_.get('labels', []) if l[2] not in (J.get('labels_hide') or [])] + [[o['x'], o['y'], o['name'], 'add'] for o in labels_add if o is not q])
+            del q['_vers']
+            if r_: q['x'], q['y'], q['moves'] = r_
     # a country's name put at a place of the itinerary's choosing ('label_xy': {name: (lon, lat)}; Nazi Germany in the France
     # clip, where the sharper map's own spot is at the far west of the country)
     (label_xy, countries_more, country_alts, country_seen, country_area), labels_hide = country_middles(J, LAYERS, px, lonlat, path, out_cam, W, H, caps, stop_boxes(places, J), dist), list(J.get('labels_hide', []))

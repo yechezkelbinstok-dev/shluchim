@@ -5,6 +5,7 @@
 #   23 Dec 1791, Catherine's decree: White Russia (Mogilev, Vitebsk) and New Russia (Ekaterinoslav, Kherson, Taurida)
 #   23 Jun 1794: Minsk, Volhynia, Podolia, Kiev, Chernigov and Poltava as well
 #   Lithuania (Vilna, Kovno, Grodno) from the third partition, 24 Oct 1795 (and Bialystok, Russian from 1807)
+#   and with them all the land of each partition, to the border of the time (OPENED below)
 #   (Bessarabia, Russian from May 1812, is left out: it was added to the Pale only later)
 # Lines between provinces are not drawn, only the Pale's outline, so the 1897 inner borders do not show.
 # Output: out/CANVAS_pale.json, [{d: date the version comes, p: polygons in map pixels}]. Run from the work folder's design/:
@@ -39,9 +40,16 @@ def russia(d):
         g = g.union(geo(e['p'])) if e['to'] == 'Russian Empire' else g.difference(geo(e['p']))
     return g.buffer(0)
 LAND = geo(F['land'])
+# and all the land Russia took from Poland-Lithuania in each partition, from the decree that opened it (and Bialystok, from
+# Prussia in 1807): the 1897 provinces were drawn after, and their lines do not follow the borders of the time (the owner,
+# Dec 15, circling a strip between Minsk and Brisk outside the Tchum in 1794: Russian from 1793, in 1897 in Grodno province).
+# Courland (1795, the Duchy's own event) never in it
+OPENED = {'1772-08-05': '1791-12-23', '1793-01-23': '1794-06-23', '1795-10-24': '1795-10-24', '1807-07-09': '1807-07-09'}
+GAIN = [(OPENED[e['d']], geo(e['p'])) for e in EV if e['to'] == 'Russian Empire' and e['d'] in OPENED
+        and e['from'] in ('Polish-Lithuanian Commonwealth', 'Kingdom of Prussia')]
 def pale(d):
     # (closed over a few pixels, so the gaps between the provinces' own outlines do not leave slits inside)
-    open_ = unary_union([g for nm, g in PROV.items() if FROM[nm] <= d]).buffer(4).buffer(-4)
+    open_ = unary_union([g for nm, g in PROV.items() if FROM[nm] <= d] + [g for od, g in GAIN if od <= d]).buffer(4).buffer(-4)
     # (a hair over Russia's edge, so the outline runs along its border rather than a pixel inside it)
     return open_.intersection(russia(d).buffer(1.5)).intersection(LAND).buffer(0)
 days = sorted({'1791-12-23', '1794-06-23'} | {e['d'] for e in EV if e['d'] > '1791-12-23' and e['d'] < '1812-01-01'})
