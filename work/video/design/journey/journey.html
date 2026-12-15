@@ -482,7 +482,7 @@ function labelTimeline() {
       if (!any) there[bf] = 1; }
     // (cut off for more than half a second in all, the moments it slides joined up across gaps of a few frames)
     for (let k = 0; k < NF;) { if (!(near[k] && cut(k))) { k++; continue; } let q = k; while (q < NF && near[q] && (cut(q) || (q + 1 < NF && cut(q + 1)) || (q + 2 < NF && cut(q + 2)))) q++;
-      if (q - k > 30) { let a0 = k, a1 = q;
+      if (q - k > (C.cut_min || 30)) { let a0 = k, a1 = q;
         if (L.kind !== 'place' && L.kind !== 'mark') { while (a0 > 0 && near[a0 - 1]) a0--; while (a1 < NF && near[a1]) a1++; }
         // (a stop's name, off from where it came onto the picture to where it is wholly off it again, so it never fades out or in
         // half hidden at the edge either: Washington at the bottom left as he lands in New York, Boston and Chicago at the edges

@@ -1130,6 +1130,10 @@ def build(J):
             # ('route_fade': [hold, fade] seconds: each trip's line goes away once he is there, in a clip of separate trips years apart
             #  (the Alter Rebbe's; the owner, Dec 15: "Why can't he just go to a place and then the line goes away?"), not in a tour,
             #  whose lines stay. A leg's 'trip' ties legs into one trip, whose line goes when the last of them is done)
+            # ('cut_min': frames a name may stand cut off at an edge before the page leaves it off there, 30 if not given; mit 20,
+            #  so a name the camera only just shows at the bottom as it slows (Homel in the home view) is caught with a margin
+            #  under drawcheck.js's half second, which measures the drawn frames)
+            'cut_min': J.get('cut_min'),
             'route_fade': J.get('route_fade'), 'carry': {k_: v_ for k_, v_ in CARRY.items() if k_ not in ('cam', 'spots')} if CARRY else None,
             # ('pale': the Pale of Settlement's outline, version by version (pale_dated.py), each coming in on its date like a
             # border change; 'labels_style': {name: 'pale'}, an added name drawn in the Pale's own warm italic)

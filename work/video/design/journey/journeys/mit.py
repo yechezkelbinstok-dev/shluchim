@@ -163,6 +163,9 @@ JOURNEY = {
             ('1818-07-06T00:00', 'kremen'), ('1818-07-31T00:00', 'home'),
             ('1825-05-26T00:00', 'lit'), ('1825-06-11T00:00', 'west'), ('1825-08-15T00:00', 'lit'),
             ('1825-08-31T00:00', 'vitebsk'), ('1825-11-25T00:00', 'home'), ('1827-07-20T00:00', 'l1'), ('1827-09-08T00:00', 'l2')],
+ # (a name stands cut off at an edge for at most a third of a second before the page leaves it off: Homel, just under the
+ # bottom of the home view, showed the tops of its letters for just over half a second as the camera slowed)
+ 'cut_min': 20,
  'cam_sigma2': 0.3, 'ydrop': 0, 'zmax': 3.0, 'fit': (0.8, 0.78),
  'country_middle': False,
  # (the sides the Alter Rebbe's clip has them on as it ends: Haditch above to the left (off the road of 1813, east-west through it), Niezhin, Homel and Bratslav right; Haditch and Niezhin
@@ -173,10 +176,10 @@ JOURNEY = {
           'Homel': 0, 'Bratslav': 0, 'Vitebsk': 3, 'Beshenkovitch': 1, 'Liepli': 7,
            # (Borisov left of the line to Minsk of 1816, then, from the 1818 trip south, below, off the lines of 1825 to it and on
            # west and off Shklov's name; Bichov right of the lines to Rogatchov and Bobruisk, then, from the journey of 1825, left of those to Homel)
-           # (on the roads (Dec 15): Rogatchov above to the right, off the roads from Bichov (north), to Bobruisk (west) and to
-           # Homel (south-east) and clear above the caption in the home view, then, from the arrest on, below; Borisov above to
-           # the left, off the road through it to Minsk, then below, off the line west of 1825)
-           'Rogatchov': [('1812-12-27T00:00', 2), ('1825-10-01T00:00', 7)],
+           # (on the roads (Dec 15): Rogatchov below, off the roads from Bichov (in from the north-east), to Bobruisk (west) and
+           # from Bichov to Homel (just east of it), still above the caption in the home view; Borisov above to the left, off the
+           # road through it to Minsk, then below, off the line west of 1825)
+           'Rogatchov': 7,
            'Borisov': [('1812-12-27T00:00', 3), ('1818-07-15T00:00', 7)], 'Bichov': [('1812-12-27T00:00', 0), ('1825-07-01T00:00', 1)]},
  # (as on azr's last picture: RUSSIAN EMPIRE north of Moskva, off this clip's views, until the journey west of 1825, when it
  # comes over Lithuania; the T'chum's name in the middle of its part on the picture)
