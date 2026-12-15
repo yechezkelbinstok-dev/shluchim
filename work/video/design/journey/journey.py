@@ -831,7 +831,7 @@ def build(J):
             #  (the Alter Rebbe's; the owner, Dec 15: "Why can't he just go to a place and then the line goes away?"), not in a tour,
             #  whose lines stay. A leg's 'trip' ties legs into one trip, whose line goes when the last of them is done)
             'route_fade': J.get('route_fade'),
-            'legs': [{'d0': round(L['d0'], 1), 'd1': round(L['d1'], 1), 'mode': L['mode'], 'trip': Lj.get('trip', i)} for i, (L, Lj) in enumerate(zip(legs, J['legs']))],
+            'legs': [{'d0': round(L['d0'], 1), 'd1': round(L['d1'], 1), 'mode': L['mode'], 'trip': Lj.get('trip', i), **({'col': Lj['col']} if Lj.get('col') else {})} for i, (L, Lj) in enumerate(zip(legs, J['legs']))],
             'places': list(places.values()), 'captions': caps,
             'frames': {'date': [int((x - datetime.datetime(1970, 1, 1)).total_seconds() * 1000) for x in dates], 'dist': [round(v, 2) for v in dist], 'cam': out_cam, 'heve': heve},
             'T': round(NF / FPS, 3), 'kf': [[round(a, 2), b.isoformat()] for a, b in kf]}

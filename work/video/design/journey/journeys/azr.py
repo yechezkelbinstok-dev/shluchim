@@ -81,8 +81,8 @@ JOURNEY = {
   dict(a='Livni', b='Orel', trip='1812', mode='road', dep='1812-10-28T06:00', arr='1812-10-30T12:00'),
   dict(a='Orel', b='Kursk', trip='1812', mode='road', dep='1812-10-30T12:00', arr='1812-11-03T12:00'),
   dict(a='Kursk', b='Piena', trip='1812', mode='wagon', dep='1812-11-19T08:00', arr='1812-11-20T12:00'),
-  # (his body, to Haditch for burial: the date stays on 24 Teves, stop_date)
-  dict(a='Piena', b='Haditch', trip='1812', mode='wagon', via=['w-hd1'], dep='1812-12-28T08:00', arr='1813-01-02T12:00'),
+  # (his body, to Haditch for burial: the date stays on 24 Teves, stop_date; the line and his dot in grey, the owner, Dec 15)
+  dict(a='Piena', b='Haditch', trip='1812', col='#6b6661', mode='wagon', via=['w-hd1'], dep='1812-12-28T08:00', arr='1813-01-02T12:00'),
  ],
  # (each of his trips is its own: its line goes a second after he gets there, so the lines of sixty years don't pile up
  # round Liozna; the flight of 1812, Liadi to Piena and on to Haditch, is one trip, its line there until the end)
