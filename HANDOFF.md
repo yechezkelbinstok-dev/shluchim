@@ -45,11 +45,28 @@ Pieces so far (one continuous film; each clip opens on the last picture of the o
    Rebuild mit only once answered; then rerun capnames.js on it (names now slide under several of its captions while
    the camera moves) and render.
 2. The owner was asked whether to rename `mit` to `mitteler_rebbe` (as azr became alter_rebbe); no answer yet.
-3. **Names sliding under captions while the camera moves** (found Dec 15 with the new capnames.js; older, never raised
-   by the owner): in alter_rebbe 0.2-0.9 s each at 30, 52, 68, 93-97 (AUSTRIA 2.2 s under the 1777 caption), 140 s;
-   Königsberg runs into the date at ~95 s. Each is a camera move while a caption is up; the fix is per case: move the
-   camera before the caption (an earlier cue, a third number of 0.0 so it starts at the cue, a longer span before the
-   caption), as done for 1797-98 and Peterburg below.
+
+### Done Dec 15 (third session)
+- **Roads:** every journey of his on the 1820s atlas roads (GARE: main, provincial, district post roads and carriage roads,
+  `built/roads_gare_1820s.tar`, unpacked by setup_workdir.sh to WORK/roads), the shortest way on them; the w-* bend points
+  are no longer used. journey.py tidies the link from a town to the road (the atlas roads stop some 7-10 km out of a town:
+  it joins the road where the way on is shortest, so no in-and-out spur). Moskva is a join point ('w-msk'), so the ride to
+  Vladimir goes straight east. `ROADDBG=1` prints each road's length against the straight line.
+- **Vitebsk-Liozna:** the atlas has no road there; a stand-in winding through real villages, with small bends
+  (`roads_extra/make_vitebsk_liozna.py` writes it; owner: "do fake just make it look like a road as realistic as possible",
+  then "a tad bit too smooth in the waviness"). Owner asked whether the road ran along the river: no, Liozna's river (the
+  Moshna) runs south, away from Vitebsk; told them so.
+- **1812:** the French advance even (zones1812.py re-times the first weeks' gains against a smoothed count, no jumps);
+  Kursk 2.3 s and Piena to the histalkus 5.9 s (owner: "way too much"); the invasion's first days slower.
+- **Prince caption:** "Prince Lubomirski, a Polish nobleman, invites the Alter Rebbe to settle in one of his towns, and the
+  Alter Rebbe chooses Liadi" (owner rejected a version with a negative in it: "you're adding a negative that doesn't need to
+  be there"); 6.5 s.
+- Moskva the middle size ('mid'); Vitebsk's name lower left.
+- journey.html: each trip's line goes once he arrives (rfInit tolerance 0.5 px; the 1801 Peterburg-Liadi line stayed up
+  till 1812).
+- **No names under captions:** the big camera moves (out to Mezritch, out wide for 1772, home after the vaad, out to Mohilev
+  in 1777, out for the partitions, in on Peterburg in 1798 and 1800) now run between captions, in longer gaps; capnames.js
+  finds nothing (it found ~40 slides of 0.2-0.9 s). The clip is 15 s longer (6:02).
 
 ### Done Dec 15 (second session), rendered and sent: alter_rebbe.mp4
 - **Dates** (owner: "Why does the day before it suddenly just appear for a second?", "flashing to chof aleph kislev ...
@@ -87,10 +104,12 @@ Pieces so far (one continuous film; each clip opens on the last picture of the o
 ```
 bash work/video/design/journey/setup_workdir.sh WORK
 tar xf work/video/design/journey/built/maps_1745_1813.tar -C WORK/design/out   # the built 1745 and 1813 maps
+# (setup_workdir.sh also unpacks the 1820s roads to WORK/roads and copies roads_extra/)
 cp work/video/design/journey/{journey.html,journey.py,lastnames.js,pale_dated.py,carrycheck.js,probexy.js,dotcap.js,seqj.js,datecheck.js,capnames.js,capcheck.js} WORK/design/
 cp work/video/design/journey/journeys/*.py WORK/design/journeys/
 cd WORK/design && export NODE_PATH=$(npm root -g)
 timeout 2500 python3 -I journey.py alter_rebbe     # ~4 min
+python3 -I zones1812.py                            # the French zone of 1812, before the first alter_rebbe build
 CLIP=alter_rebbe node lastnames.js                  # the join for mit; after every alter_rebbe build
 timeout 2500 python3 -I journey.py mit
 ```
