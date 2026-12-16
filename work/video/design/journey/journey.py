@@ -118,8 +118,8 @@ def region_moves(J, q, cam, caps, path, dist, places, towns, labels):
     for c in caps:
         n_ = max(1, math.ceil(len(c['text']) * 20.5 / 1560)); wm = min(1560, len(c['text']) * 20.5 / n_)
         CP[max(0, c['f0'] - 30):min(NF, c['f1'] + 30)] = [SW / 2 - wm / 2 - 40, SH - 64 - (n_ - 1) * 56 - 62, SW / 2 + wm / 2 + 40]
-    RP = np.array([[p_[0], p_[1], p_[2]] for p_ in path], float)
-    RD = np.concatenate([np.linspace(RP[i], RP[i + 1], max(2, int(np.hypot(*(RP[i + 1, :2] - RP[i, :2])) / 0.5) + 1))[:-1] for i in range(len(RP) - 1)] + [RP[-1:]])
+    RP = np.array([[p_[0], p_[1], p_[2]] for p_ in path], float).reshape(-1, 3)   # (none, nesius: no journey of his own)
+    RD = np.concatenate([np.linspace(RP[i], RP[i + 1], max(2, int(np.hypot(*(RP[i + 1, :2] - RP[i, :2])) / 0.5) + 1))[:-1] for i in range(len(RP) - 1)] + [RP[-1:]]) if len(RP) > 1 else RP
     # (names, as half-widths about their point, wider than they are to be safe: his stops' (34 px type, either side of the dot)
     #  and the dated names', which journey.html places before this one (a stop's name may stand above or below its dot as well:
     #  SIDE, 41 px off it; Horodok's under its dot met the name, Dec 15); and a town's 25 px type, either side of its dot, and the
@@ -361,13 +361,13 @@ def country_middles(J, LAYERS, px, lonlat, path, cam, W, H, caps=(), obst=(), di
     #  its map spot, with no other spots)
     grp = lambda v: (v[0].split('|')[0], -1) if '|' in v[0] else v
     shared = {v for v in piece.values() if sum(grp(w) == grp(v) for w in piece.values()) > 1}
-    R = np.array([[q[0], q[1]] for q in path], float); C_ = np.array([[c[0], c[1], c[2]] for c in cam], float)
+    R = np.array([[q[0], q[1]] for q in path], float).reshape(-1, 2); C_ = np.array([[c[0], c[1], c[2]] for c in cam], float)
     # (the route as points at most half a map pixel apart, so a long straight stretch of it, a sea lane, is not missed between two
     #  of its corners)
-    R = np.concatenate([np.linspace(R[i], R[i + 1], max(2, int(np.hypot(*(R[i + 1] - R[i])) / 0.5) + 1))[:-1] for i in range(len(R) - 1)] + [R[-1:]])
+    if len(R) > 1: R = np.concatenate([np.linspace(R[i], R[i + 1], max(2, int(np.hypot(*(R[i + 1] - R[i])) / 0.5) + 1))[:-1] for i in range(len(R) - 1)] + [R[-1:]])
     # (and with how far along it each point is, for the route as drawn at each moment: up to where he is)
-    RP = np.array([[q[0], q[1], q[2]] for q in path], float)
-    RD = np.concatenate([np.linspace(RP[i], RP[i + 1], max(2, int(np.hypot(*(RP[i + 1, :2] - RP[i, :2])) / 0.5) + 1))[:-1] for i in range(len(RP) - 1)] + [RP[-1:]])
+    RP = np.array([[q[0], q[1], q[2]] for q in path], float).reshape(-1, 3)   # (none, nesius: no journey of his own)
+    RD = np.concatenate([np.linspace(RP[i], RP[i + 1], max(2, int(np.hypot(*(RP[i + 1, :2] - RP[i, :2])) / 0.5) + 1))[:-1] for i in range(len(RP) - 1)] + [RP[-1:]]) if len(RP) > 1 else RP
     DIST = None if dist is None else np.asarray(dist, float)
     out, areas = {}, {}
     for t, (n, j) in piece.items():
@@ -711,7 +711,7 @@ def carry_from(J, px):
     u = 0.0 if D[k] <= D[k - 1] else min(1.0, max(0.0, (de - D[k - 1]) / (D[k] - D[k - 1])))
     end = [round(v, 1) for v in mv(*[(1 - u) * a + u * b for a, b in zip(P['path'][k - 1][:2], P['path'][k][:2])])] if len(D) > 1 else [round(v, 1) for v in mv(*P['path'][0][:2])]
     cl = next((L for L in P['legs'] if de > L['d0'] + 1e-6 and de <= L['d1'] + 1e-6), None)
-    a = J['legs'][0]['a']
+    a = J['legs'][0]['a'] if J['legs'] else J['hq'][0][1]   # (a clip with no journey of his own, nesius: where he lives)
     # (and where that clip's camera ended, so this one's first frame is its last picture; and where its region names stood then,
     #  each at the end of its last glide, so they start from there)
     c0 = P['frames']['cam'][-1]; cam = mv(c0[0], c0[1]) + [math.log(c0[2])]
@@ -1048,7 +1048,7 @@ def build(J):
         # end set back to half an hour after the arrival ran the clock backwards for the last seconds: pa1947, Dec 14 check)
         add(J.get('tail', 2.5), max(prev_arr, kf[-1][1]) + datetime.timedelta(minutes=30))
         NF, ts, sec = mono(kf); dates = [D(J['start']) + datetime.timedelta(seconds=float(s)) for s in sec]
-        dist = np.empty(NF); cur = legs[0]['d0']; mi = 0
+        dist = np.empty(NF); cur = legs[0]['d0'] if legs else 0.0; mi = 0
         for f, tq in enumerate(ts):
             while mi < len(motion) and tq > motion[mi][0] + motion[mi][1]: cur = motion[mi][5][-1]; mi += 1
             if mi < len(motion) and tq >= motion[mi][0]:
@@ -1092,7 +1092,7 @@ def build(J):
         return max(J.get('cam_min', 2.2), float((np.interp(uu, us, F) * sp).max()) / J['cam_speed'])
     def camera(NF, sec, dates, dist=None):
         tgt = np.zeros((NF, 3))
-        for f, dt in enumerate(dates):
+        for f, dt in (enumerate(dates) if legs else ()):   # (no journey of his own, nesius: the views alone)
             i = next((j for j, L in enumerate(legs) if dt <= D(L['arr'])), len(legs) - 1)
             L = legs[i]
             if dt >= D(L['dep']): tgt[f] = LB[i]
@@ -1205,7 +1205,7 @@ def build(J):
             o = np.argsort(dA[mv], kind='stable'); dk, zk = dA[mv][o], zA[mv][o]
             if len(dk): zs = (lambda dk, zk: (lambda d: np.interp(d, dk, zk)))(dk, zk)   # (no trip at all, 'stay': the guess stands)
             # the camera too: where the map slides faster than cam_speed px/s, the legs under way then get more time
-            if J.get('cam_speed'):
+            if J.get('cam_speed') and legs:            # (no journey of his own, nesius: no trip's time to stretch)
                 fl = flow(out_cam); li = np.clip(np.searchsorted(LD0, dA, side='right') - 1, 0, len(legs) - 1)
                 # (not the camera taking over from the clip before's last picture, 'carry': no trip's time changes that. rr1930's pull
                 #  out from Riga had made the first trip 4 times slower; the earlier joins were all under cam_speed)
@@ -1360,9 +1360,12 @@ def build(J):
     heve = []
     if J.get('heb_sunset'):
         PX, PD = np.array([p_[:2] for p_ in path]), np.array([p_[2] for p_ in path]); f0_ = None
+        hq_ = P[J['hq'][0][1]] if len(PD) < 2 else None     # (no journey of his own, nesius: where he lives)
         for f_, (x_, dv) in enumerate(zip(dates, dist)):
-            i_ = int(np.clip(np.searchsorted(PD, dv), 1, len(PD) - 1)); u_ = float(np.clip((dv - PD[i_ - 1]) / max(PD[i_] - PD[i_ - 1], 1e-9), 0, 1))
-            lo_, la_ = lonlat(*(PX[i_ - 1] + u_ * (PX[i_] - PX[i_ - 1])))
+            if hq_: lo_, la_ = hq_
+            else:
+                i_ = int(np.clip(np.searchsorted(PD, dv), 1, len(PD) - 1)); u_ = float(np.clip((dv - PD[i_ - 1]) / max(PD[i_] - PD[i_ - 1], 1e-9), 0, 1))
+                lo_, la_ = lonlat(*(PX[i_ - 1] + u_ * (PX[i_] - PX[i_ - 1])))
             ev = after_sunset(x_, lo_, la_, J.get('tz'))
             if ev and f0_ is None: f0_ = f_
             if not ev and f0_ is not None: heve.append([f0_, f_]); f0_ = None
@@ -1379,7 +1382,8 @@ def build(J):
         for L in O['legs']:
             seq = [L['a'], *L.get('via', []), L['b']]; pts = []
             for a, b in zip(seq, seq[1:]):
-                A, B = tuple(PO[a]), tuple(PO[b]); r = nets[L['mode']].route(A, B)[0] if L['mode'] in nets else None
+                A, B = [tuple(PO[q]) if isinstance(q, str) else tuple(q) for q in (a, b)]   # (a 'via' may be a point, nesius' bows)
+                r = nets[L['mode']].route(A, B)[0] if L['mode'] in nets else None
                 if r is None: r = [list(A), list(B)]
                 pts += r if not pts else r[1:]
             # (no in-and-out spur: where the way goes to a town it only passes and comes back along the same track, as at the
@@ -1400,9 +1404,11 @@ def build(J):
                   f"{segs[-1]['fa'] / FPS:.2f}-{segs[-1]['fb'] / FPS:.2f}s")
         x0_, y0_ = px(*PO[O['legs'][0]['a']])
         others.append({'at': [round(x0_, 1), round(y0_, 1)], 'f0': fidx(O['from']), 'f1': fidx(O['until']) if O.get('until') else 10 ** 9,
-                       'segs': segs, **({'col': O['col']} if O.get('col') else {})})
+                       'segs': segs, **({'col': O['col']} if O.get('col') else {}), **({'nodot': True} if O.get('nodot') else {})})
     return {'canvas': J['canvas'], 'zones': zones, 'fills_add': fills_from(J), 'own': own_from(J), 'others': others, 'towns_add': [[*[round(v_, 1) for v_ in px(lo_, la_)], n_, rk_] for n_, lo_, la_, rk_ in J.get('towns_add', [])], 'rename': rename, 'marks': marks, 'layers': [{k_: v for k_, v in L.items() if k_ in ('canvas', 's', 'x0', 'y0', 'z0')} for L in LAYERS], 'title': J.get('title', ''), 'tint': J.get('tint', {}), 'tint_at': {n_: [[fidx(d_), c_] for d_, c_ in v_] for n_, v_ in J.get('tint_at', {}).items()}, 'stop_date': J.get('stop_date'), 'town_from': town_from, 'town_visit': town_visit, 'name_scale': nsc, 'labels_add': labels_add, 'labels_slide': J.get('labels_slide', []), 'labels_hide': labels_hide, 'zfar': J.get('zfar', 2.5), 'labels_tight': J.get('labels_tight', []), 'labels_small': J.get('labels_small', []), 'town_zoom_slack': J.get('town_zoom_slack'), 'label_xy': label_xy, 'countries_more': countries_more, 'country_alts': country_alts, 'country_area': country_area, 'labels_until': labels_until, 'year_until': J.get('year_until'), 'full_dates': J.get('full_dates'), 'name_zone': nz, 'name_full': J.get('name_full', []), 'sides': {n_: (v_ if isinstance(v_, int) else [[fidx(d_), s_] for d_, s_ in v_]) for n_, v_ in J.get('sides', {}).items()}, 'month_only': J.get('month_only'), 'borders_base': J.get('borders_base', []),
             'path': [[round(p[0], 1), round(p[1], 1)] for p in path], 'pathd': [round(p[2], 1) for p in path],
+            # (no journey of his own, nesius: his dot stays where he lives)
+            **({'home': [round(v, 1) for v in px(*P[J['hq'][0][1]])]} if not path and J.get('hq') else {}),
             # ('route_fade': [hold, fade] seconds: each trip's line goes away once he is there, in a clip of separate trips years apart
             #  (the Alter Rebbe's; the owner, Dec 15: "Why can't he just go to a place and then the line goes away?"), not in a tour,
             #  whose lines stay. A leg's 'trip' ties legs into one trip, whose line goes when the last of them is done)

@@ -203,6 +203,29 @@ Pieces so far (one continuous film; each clip opens on the last picture of the o
   'named': ['Chicago'] keeps Chicago a stop, bold, until the camera leaves it (as a plain town the join blended its bold name
   into the town's smaller one); 'country_alts': False (UNITED STATES's second spot was drawn on the first frame too, and
   faded). Checks clean (drawcheck's 'Chicago not named while he is there' is the 'named' stop, which he is not at).
+- **6g, nesius (journeys/nesius.py, Dec 16), the timeline's 62-67 (1947-1952):** opens on 6f's last picture (New York
+  harbor, 16 June 1947, 'carry' from paris, trip 2, the ship's line). The Rebbe makes no journeys here, so the clip has no
+  legs: journey.py and journey.html now take a clip with `'legs': []` (his dot stays at 'hq'; the clock runs on 'spans').
+  The camera pulls straight out over New York to zoom 1.25 ('nyout'), then out to one steady wide view ('world') from New
+  York to Eretz Yisroel, and stays there to the end. Going for the wide view in one move, the camera slid east while still
+  close in, New York went off the picture and the coast came up blurred. The wide view is just wide enough for "New York"
+  (left of its dot from 6f on) and Kfar Chabad. Seven captions, word for word from the timeline. The two shluchim's lines
+  are 'others' in blue, drawn as plain bows (`_bow`), because how they travelled isn't recorded: Reb Michoel Lipsker Paris
+  to Meknes (Feb-Iyar 5710) and Reb Shlomo Matusof Marseille to Casablanca (Feb 1951). The bows are set so the lines clear
+  FRANCE, SPAIN and the Meknes dot. FRANCE is placed a little south ('label_xy') so Lipsker's line misses its F. New
+  'others' options: a via may be a (lon, lat) tuple, and `'nodot': True` draws no dot at the line's head.
+  - Map m1950 (new; Mercator, the same projection as m1929, set C1950 = CShapes on 1 June 1950, H 2200 so the camera can go
+    out to 0.49). To build it: `python3 -I cshapes_sets.py /home/user/shetachim land.json ../film/film.json
+    C1950=1950-06-01`, the m1950 entry in frames.json, `bash build_canvas.sh m1950`, then
+    `python3 -I journey/main1929/fix_border_ends.py m1950`. Its country names are in labels.py 'm1950'; the old region
+    names stop after 1945.
+  - Names: the small countries are unnamed ('labels_hide') and the middle-sized ones are in the small type
+    ('labels_small'); Casablanca's name is over the ocean so Meknes has room. Boston and Philadelphia leave with 6f's ship
+    line as the camera pulls out (the 'carry' fade; drawcheck lists them). Everything else is clean.
+  - The join is from m1929 to m1950: `CLIP=paris node lastnames.js`, then `python3 -I journey/morph_join.py paris nesius
+    out/paris.mp4 out/nesius.mp4 journey/nesius.mp4`.
+  - The next piece (68 on, from 1967) opens on this wide view. If it starts there, it must redraw the two blue lines as
+    'others', with dep and arr before its start.
 - Still to make: the rest of rr1930 is as the owner last saw it (Dec 14), on the older rules in places (moves under
   captions on the long journeys). Older WW2 clips exist in `journeys/` — us1930, pl1939, fr1940, chi1942, pa1947 — made
   before the current rules; they will need redoing to the same standard when the film reaches them.
