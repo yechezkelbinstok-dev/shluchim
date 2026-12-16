@@ -70,7 +70,7 @@ JOURNEY = {
                ('Casablanca', -7.59, 33.57, 1)],
  'towns_hide': ['Yerushalayim', 'Tel Aviv'],
  'start': '1947-06-16T10:28',
- 'carry': {'clip': 'paris', 'trip': 2, 'hold': 2.0, 'fade': 2.0},
+ 'carry': {'clip': 'paris', 'trip': [0, 1, 2], 'hold': 2.0, 'fade': 2.0},   # (all three of paris's lines: the flight's and the ship's are both on its last picture)
  # (New York, where the Frierdiker Rebbe lives and then the Rebbe, drawn biggest, as 6c-6f have it)
  'hq': [('1947-06-01T00:00', NY)],
  'heb_sunset': True,

@@ -222,6 +222,8 @@ Pieces so far (one continuous film; each clip opens on the last picture of the o
   - Names: the small countries are unnamed ('labels_hide') and the middle-sized ones are in the small type
     ('labels_small'); Casablanca's name is over the ocean so Meknes has room. Boston and Philadelphia leave with 6f's ship
     line as the camera pulls out (the 'carry' fade; drawcheck lists them). Everything else is clean.
+  - 'carry' takes all three of paris's trips (`'trip': [0, 1, 2]`; 'trip' may now be a list): its last picture has both the
+    flight's line and the ship's line. With the ship's line alone, the flight's line faded out in the join's blend.
   - The join is from m1929 to m1950: `CLIP=paris node lastnames.js`, then `python3 -I journey/morph_join.py paris nesius
     out/paris.mp4 out/nesius.mp4 journey/nesius.mp4`.
   - The next piece (68 on, from 1967) opens on this wide view. If it starts there, it must redraw the two blue lines as

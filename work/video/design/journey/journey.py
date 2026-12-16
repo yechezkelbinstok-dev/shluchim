@@ -700,7 +700,9 @@ def carry_from(J, px):
     D, segs = P['pathd'], []
     for L in P['legs']:
         # (none if that clip lets its last trip's line go too, 'fade_last': tzemach_tzedek ends with no line on the map)
-        if str(L['trip']) != str(cr.get('trip')) or P.get('fade_last'): continue
+        # ('trip' may be a list: paris ends with its flight's line and its ship's line both on the picture, and nesius took over
+        #  only the ship's, the flight's going in the join's blend)
+        if str(L['trip']) not in [str(t_) for t_ in (cr.get('trip') if isinstance(cr.get('trip'), list) else [cr.get('trip')])] or P.get('fade_last'): continue
         pts = [mv(*p) for p, d in zip(P['path'], D) if L['d0'] - 1e-6 <= d <= L['d1'] + 1e-6]
         # (with the leg's way of going: a sea or air leg stays dashed, as it is on that clip's last picture; 6c's ship into New
         #  York came over solid into 6d)
