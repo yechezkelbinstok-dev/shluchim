@@ -32,8 +32,14 @@ Pieces so far (one continuous film; each clip opens on the last picture of the o
 - `work/video/design/journey/journeys/alter_rebbe.py` → `alter_rebbe.mp4` (6:02, 1745-1812, sent Dec 15, third version)
 - `work/video/design/journey/journeys/mitteler_rebbe.py` → `mitteler_rebbe.mp4` (1:15, the Mitteler Rebbe, only the necessary
   journeys; `mit` until Dec 15)
-- `work/video/design/journey/journeys/tzemach_tzedek.py` → `tzemach_tzedek.mp4` (1:30, 1827-1866, the one journey of
-  1843 to the asifa in Peterburg)
+- `work/video/design/journey/journeys/tzemach_tzedek.py` → `tzemach_tzedek.mp4` (1:20, 1827-1866, the one journey of
+  1843 to the asifa in Peterburg). Owner, Dec 16: the asifa caption now runs while he travels (not before he leaves); the
+  quote about the king is out; the caption on the gezeira being dropped comes while he is still in Peterburg (Av 1843; no
+  source gives the exact day; the secular crown schools still opened in 1844); Pskov, a short stop on the way home
+  (chabad.org: "after a brief stop in the city of Pskov"), drawn small ('small'). Asked why the Kingdom of Poland and
+  Courland were outside the T'chum: answered with sources (JVL, YIVO, Jewish Encyclopedia): the Kingdom of Poland was
+  legally outside it, with its own Jewish population and rules; Courland too, except for the Jews already registered
+  there. Offered to show the Kingdom of Poland in a lighter style; not done unless the owner asks.
 - `work/video/design/journey/journeys/maharash.py` → `maharash.mp4` (0:31, 1866-1882, no journey: his dot stays in
   Lubavitch; the timeline's four captions. His trips then (France 1868, Peterburg, spas) are not the kind the film shows,
   and he did not go to the Rashab's wedding in Avrutch (his health). Easy to add one if the owner wants)
@@ -127,6 +133,26 @@ Pieces so far (one continuous film; each clip opens on the last picture of the o
   them Dec 13; Warsaw→Marienbad drawn by Katowice, Oderberg, Prague, Pilsen (the route isn't recorded; the Rebbetzin came
   back by Prague). rr1930 leftovers judged and left: Alexandria's padding touches the caption box (the name is whole);
   the Yaffo→Petach Tikva line grazes the top of "Bnei Brak" (every other side hits a name or a line).
+- **6c "poland", built Dec 16 (journeys/poland.py; 109.9 s), replacing pl1939.** Canvas w1939 (0.8 × m1929's scale; the
+  zoom there is rr1930's / 0.8). It opens on rr1930's last picture: rr1930's end view 'home2' (9.74, 52.77, 30.96, 59.433 at
+  3.25) has its foot at 52.78 N, just north of Warsaw and Otvotsk, so their names (Warsaw's upper left, side 3) come in as
+  6c opens rather than standing on the picture unnamed (on frame 0 a name 'on' but not carried can never come in).
+  rr1930's last caption ends 1930-09-07T16:00, as the camera comes to rest (POLAND sits where it was). Country spots, the
+  same in both clips ('label_xy'): POLAND (21.4, 53.08) (at 53.2 East Prussia's border ran through its P at 9 s),
+  SOVIET UNION (29.0, 53.15), ESTONIA (26.0, 58.75), GERMANY (11.6, 53.25). rr1930: LATVIA glides (15 Aug 1929, off the
+  picture) to (25.65, 57.15), LITHUANIA to (23.95, 55.25), both in the middle of their country on the last picture
+  (owner, Dec 16: "THEY'RE STILL NOT BOTH IN THE MIDDLE OF THE COUNTRY!!!"). poland: SWEDEN, ESTONIA, LATVIA, LITHUANIA
+  start where rr1930 leaves them and glide on 1 Jan 1937 (the camera close on Otvotsk) to their spots for the war views:
+  SWEDEN (15.0, 59.4), ESTONIA (26.0, 58.3), LATVIA (26.1, 56.6), LITHUANIA (24.7, 55.45). (At (27.0, 56.5) and
+  (24.5, 55.18) LATVIA met the right edge and LITHUANIA the flight caption in the 'baltic' view, 88-97 s, and a cut anywhere
+  in a stretch drops the whole stretch: neither was named 52-98 s.) Camera: out from rr1930's picture to 'trip' while the
+  years in Riga go by, so it is still under the first caption (Paris); 'safe_at' lets Riga stand near the top until he
+  leaves for Poland in 1933. NAZI-OCCUPIED POLAND glides on 26 Oct 1939 to (21.78, 51.09), between Otvotsk's name and the
+  caption. Arrival in New York on Tuesday 9 Adar II 5700, 19 March 1940, in the morning (his letter that day; it had been
+  the 18th, as in pl1939). Checks: drawcheck only the POLAND → NAZI-OCCUPIED POLAND change on its date (64.6 s, intended),
+  four capital-size changes (intended), the route behind the flight caption 88-97 s (as pl1939); carrycheck clean. The
+  joins: frierdiker_rebbe → rr1930 and rr1930 → poland are map changes, made with morph_join.py (`out/poland_joinboxes.json`
+  from `CLIP=poland node joinboxes.js`). Build order: rr1930, `CLIP=rr1930 node lastnames.js`, poland.
 - Still to make: the rest of rr1930 is as the owner last saw it (Dec 14), on the older rules in places (moves under
   captions on the long journeys). Older WW2 clips exist in `journeys/` — us1930, pl1939, fr1940, chi1942, pa1947 — made
   before the current rules; they will need redoing to the same standard when the film reaches them.
@@ -261,7 +287,7 @@ timeout 2500 python3 -I journey.py rashab           # needs out/zones1915.bin (p
 - Checks: `rm -f out/drawcheck_X.txt; CLIP=X node drawcheck.js` (pops, fades, cut names, route through names);
   `CLIP=mitteler_rebbe node carrycheck.js | grep -v "f0 1.00 at .*after 1.00"` (the join); `CLIP=X node capcheck.js`; `CLIP=X node datecheck.js`; `CLIP=X node capnames.js`;
   stills `CLIP=X node shootj.js 55.8 139.6` → out/j_X_T.jpg; preview frames `CLIP=X OUT=dir node seqj.js t0 t1`.
-- Render (one at a time, from the repo root): `JW=WORK/design CLIP=X modal run work/video/modal/render_modal.py
+- Render (one at a time: renders share /tmp/journey_stage and a second one started alongside fails, FileExistsError; from the repo root): `JW=WORK/design CLIP=X modal run work/video/modal/render_modal.py
   --pieces 32` → WORK/design/out/X.mp4 (a 404 for w1813_wateralpha.png is harmless); compress with
   `ffmpeg -c:v libx264 -preset slow -crf 22 -pix_fmt yuv420p -movflags +faststart`, copy into
   work/video/design/journey/, commit, send.
