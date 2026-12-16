@@ -130,5 +130,6 @@ JOURNEY = {
  'importance': ['Lubavitch', 'Peterburg', 'Pskov', 'Haditch', 'Niezhin'],
  # (the sizes as in mitteler_rebbe; Peterburg the middle size, as in alter_rebbe)
  'tiers': {'Lubavitch': 'mid', 'Liozna': 'mid', 'Vitebsk': 'mid', 'Liadi': 'mid', 'Moskva': 'mid', 'Kremenchug': 'mid', 'Peterburg': 'mid'},
- 'small': ['Niezhin', 'Homel', 'Shklov'],
+ # (Pskov, a short stop on the way home, small too: the owner, Dec 16, "The fuck is pskov and why is it marked big???")
+ 'small': ['Niezhin', 'Homel', 'Shklov', 'Pskov'],
 }
