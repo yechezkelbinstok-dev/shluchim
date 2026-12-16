@@ -39,7 +39,17 @@ Pieces so far (one continuous film; each clip opens on the last picture of the o
   (chabad.org: "after a brief stop in the city of Pskov"), drawn small ('small'). Asked why the Kingdom of Poland and
   Courland were outside the T'chum: answered with sources (JVL, YIVO, Jewish Encyclopedia): the Kingdom of Poland was
   legally outside it, with its own Jewish population and rules; Courland too, except for the Jews already registered
-  there. Offered to show the Kingdom of Poland in a lighter style; not done unless the owner asks.
+  there. Then (Dec 16) "If it's the Kingdom of Poland, then why the fuck does it look like it's the same country?" and "It's
+  fine to be Russia's color, just a bit of a different shade": the Kingdom of Poland (the Duchy of Warsaw's land that went to
+  Russia on 9 June 1815) is now an area of its own in tzemach_tzedek and rashab (the only clips where it is ever on the
+  picture: TT 22-60 s, rashab's 1915 war view), '#d3e3c6' against Russia's '#b9d2ac', with its own border with Russia, named
+  KINGDOM OF POLAND in TT (55-60 s; at 22-34 s it is under the caption); not named in rashab's war view (the front and GERMAN
+  EMPIRE are there; easy to add). New clip key 'own': [(date, from, to, name, until)] (journey.py own_from): the area is the
+  face the map's border version of that day and the piece's own far edge close (the piece's edge runs up to 26 px off the
+  drawn Prussian and Austrian lines, and has two sliver holes), drawn over the pieces and the 1915 areas, under the
+  occupier's colour. Asked again "are you sure the Pale didn't apply to it?": officially no (YIVO, JVL, Jewish Encyclopedia);
+  in practice much the same for Jews (they could not live in inner Russia either; moving between the two was limited until
+  1868, sources differ). The T'chum line stays where the law put it; offered to draw it round the Kingdom too.
 - `work/video/design/journey/journeys/maharash.py` → `maharash.mp4` (0:31, 1866-1882, no journey: his dot stays in
   Lubavitch; the timeline's four captions. His trips then (France 1868, Peterburg, spas) are not the kind the film shows,
   and he did not go to the Rashab's wedding in Avrutch (his health). Easy to add one if the owner wants)
