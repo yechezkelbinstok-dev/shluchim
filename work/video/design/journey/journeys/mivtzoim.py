@@ -1,21 +1,16 @@
-# Film piece 6h ("mivtzoim"): from 5712 (June 1952, where 6g ends) to 5729 (1969), as one continuous shot: the timeline's 68-71
-# (data/history-lives.json), each caption word for word:
-#   68 Mivtza Tefillin (24 Iyar 5727, 3 Jun 1967), 69 Mivtza Chanukah and Assaf HaRofeh (Chanukah 5728), 70 the first Chabad House,
-#   near UCLA (Adar-Nissan 5729, March 1969), 71 Nachalat Har Chabad in Kiryat Malachi (5729, 1969).
+# Film piece 6h ("mivtzoim"): from 5712 (June 1952, where 6g ends) to the end of the Six-Day War (10 June 1967), as one
+# continuous shot: the timeline's 68 (data/history-lives.json), word for word: Mivtza Tefillin (24 Iyar 5727, 3 Jun 1967).
 # It opens on 6g's last picture (the steady view from New York to Eretz Yisroel, the two shluchim's lines in blue, drawn again
-# here as they stand there) and stays there for the years to 1967 (the year alone on the date) and the first two captions. Before
-# the Chabad House near UCLA it goes west to the United States, Los Angeles to New York, and before Nachalat Har Chabad back to
-# 6g's view, Eretz Yisroel on the right. (Out to Los Angeles and Eretz Yisroel in one picture, from further out, Europe's names
-# crowded each other, and eight of 6g's had to fade at the start; going across, they slide off and on with the map.)
+# here as they stand there) and stays there: the years to 1967 with the year alone on the date, then the caption.
+# It ends on 10 June 1967, the last day of the war: 6i goes on from there on the map with the borders after the war (m1967w;
+# CShapes has Israel with Sinai, Gaza, Yehuda and Shomron and the Golan from 10 June 1967 to 25 May 1979). The borders change
+# in that join's blend, with the year alone on the date. (Until Dec 16 this piece ran on to 1969 on the 1 June 1967 borders.)
 # The map: m1967, the same Mercator as 6c-6g (lon_0=-25, k=0.25), from 140 W to 60 E, with the borders of June 1967 (CShapes,
 # work/history/cshapes_sets.py C1967=1967-06-01, its units after 1950 from data/history-borders-cshapes-late.geojson): the
 # borders change from 6g's 1950 ones in the join's blend at the start (Africa's states, independent by 1967, in the same colour
-# their land had in 1950, so only lines change). The Six-Day War's lines (from 10 June 1967) are not drawn: CShapes keeps the
-# 1949 lines, and the film shows no war's front here.
-# Not marked: Assaf HaRofeh (Tzrifin) and Kiryat Malachi. From this far out both are within a few pixels of Kfar Chabad, whose
-# dot and name are there from 6g; the captions name them.
+# their land had in 1950, so only lines change).
 import math
-NY, KFAR, LA = 'New York', 'Kfar Chabad', 'Los Angeles'
+NY, KFAR = 'New York', 'Kfar Chabad'
 PARIS, MEKNES, MARSEILLE, CASA = (2.352, 48.857), (-5.555, 33.895), (5.37, 43.30), (-7.59, 33.57)
 def _bow(a, b, bow, n=14):
     """as nesius.py: points along a gentle bow from a to b (lon, lat)"""
@@ -70,31 +65,21 @@ JOURNEY = {
                  places={'Paris': PARIS, 'Meknes': MEKNES}, col=SHLIACH, nodot=True, **{'from': '1950-02-01T00:00'}),
             dict(legs=[dict(a='Marseille', b='Casablanca', mode='bow', via=_bow(MARSEILLE, CASA, 0.05), dep='1951-01-25T00:00', arr='1951-02-04T00:00')],
                  places={'Marseille': MARSEILLE, 'Casablanca': CASA}, col=SHLIACH, nodot=True, **{'from': '1951-01-01T00:00'})],
- 'end': '1969-09-08T00:00',
- # (the dates: the year alone between the captions; the day for Mivtza Tefillin's; the month for Chanukah 5728's and the Chabad
- #  House's (the timeline has no day); the year for Nachalat Har Chabad's)
+ 'end': '1967-06-10T00:00',
+ # (the dates: the year alone, and the day for Mivtza Tefillin's caption; from 5 June the year alone again, so the date stands
+ #  still through the join into 6i)
  'full_dates': [('1967-06-01T00:00', '1967-06-05T00:00')],
- 'month_only': [('1967-12-20T00:00', '1968-01-06T00:00'), ('1969-02-25T00:00', '1969-04-05T00:00')],
  'holds': [('1952-06-01T00:00', 2.0)],
  'spans': [('1952-06-01T00:00', '1967-06-02T00:00', 8.0), ('1967-06-02T00:00', '1967-06-04T00:00', 5.5),
-           ('1967-06-04T00:00', '1967-12-25T00:00', 2.5), ('1967-12-25T00:00', '1968-01-03T00:00', 9.0),
-           ('1968-01-03T00:00', '1969-03-01T00:00', 4.0), ('1969-03-01T00:00', '1969-03-31T00:00', 9.5),
-           ('1969-03-31T00:00', '1969-06-01T00:00', 4.0), ('1969-06-01T00:00', '1969-09-01T00:00', 5.5),
-           ('1969-09-01T00:00', '1969-09-08T00:00', 1.0)],
+           ('1967-06-04T00:00', '1967-06-10T00:00', 1.0)],
  'clock_smooth': 0.6,
- 'stay': (0.4, 0.45), 'speed': 300, 'cam_speed': 450, 'passes': 8, 'ramp': 0.6, 'run_floor': 1.6, 'tail': 3.0,
+ 'stay': (0.4, 0.45), 'speed': 300, 'cam_speed': 450, 'passes': 8, 'ramp': 0.6, 'run_floor': 1.6, 'tail': 1.0,
  'captions': [
   dict(text='Two days before the Six-Day War, the Rebbe launches Mivtza Tefillin', **{'from': '1967-06-02T00:00', 'to': '1967-06-04T00:00'}),
-  dict(text='Chanukah 5728: the Rebbe launches Mivtza Chanukah. That first year, chassidim light the menorah with soldiers wounded in the Six-Day War, '
-            'at Assaf HaRofeh hospital', **{'from': '1967-12-25T00:00', 'to': '1968-01-03T00:00'}),
-  dict(text="Near UCLA in Los Angeles, Shlomo Cunin, the Rebbe's shliach to California, opens the world's first Chabad House. The Rebbe says it "
-            'should be the model for the whole world', **{'from': '1969-03-01T00:00', 'to': '1969-03-31T00:00'}),
-  dict(text='Nachalat Har Chabad is founded in Kiryat Malachi for olim from Russia', **{'from': '1969-06-01T00:00', 'to': '1969-09-01T00:00'}),
  ],
- # (6g's last picture, 'world' there (the same map scale: the same zoom), for the first two captions; the United States for the
- #  Chabad House, Los Angeles to New York, as close as the map is sharp; then 6g's view again)
- 'views': {'world0': (-91.1, 20.5, 37.5, 60.0, 0.536), 'usa': (-126.0, 25.0, -64.0, 50.5, 1.17)},
- 'camera': [('1952-06-01T00:00', 'world0'), ('1969-02-12T00:00', 'usa', 1.0, 2.6), ('1969-05-22T00:00', 'world0', 1.0, 2.6)],
+ # (6g's last picture, 'world' there: the same map scale, the same zoom)
+ 'views': {'world0': (-91.1, 20.5, 37.5, 60.0, 0.536)},
+ 'camera': [('1952-06-01T00:00', 'world0')],
  'cam_sigma2': 0.3, 'ydrop': 0, 'zmax': 60, 'fit': (0.8, 0.78),
  'key': [NY], 'importance': [NY],
 }

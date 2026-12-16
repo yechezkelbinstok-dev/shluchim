@@ -60,6 +60,7 @@ L = {
  'w1813':        [(34.0, 56.2, 'RUSSIAN EMPIRE', 'c'), (21.2, 54.35, 'PRUSSIA', 'c'), (21.0, 47.49, 'AUSTRIA', 'c')],
  'p2_1915':       [(38.5, 53.2, 'RUSSIAN EMPIRE', 'c'), (21.4, 54.35, 'GERMAN EMPIRE', 'c'), (21.2, 48.75, 'AUSTRIA-HUNGARY', 'c')],
 }
+L['m1967w'] = L['m1967']   # (the same map with the borders after the Six-Day War, 11 June 1967)
 REGIONS = [(24.6, 55.35, 'LITHUANIA', 0), (28.7, 54.05, 'WHITE RUSSIA', 0), (23.0, 56.72, 'COURLAND', 0), (26.3, 50.85, 'VOLHYNIA', 0),
            (27.8, 48.95, 'PODOLIA', 0), (33.4, 50.45, 'UKRAINE', 0), (24.2, 49.6, 'GALICIA', 1772)]
 SPECS = {s['name']: s for s in json.load(open('frames.json'))}

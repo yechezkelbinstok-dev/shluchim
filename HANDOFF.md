@@ -228,14 +228,13 @@ Pieces so far (one continuous film; each clip opens on the last picture of the o
     out/paris.mp4 out/nesius.mp4 journey/nesius.mp4`.
   - The next piece (68 on, from 1967) opens on this wide view. If it starts there, it must redraw the two blue lines as
     'others', with dep and arr before its start.
-- **6h, mivtzoim (journeys/mivtzoim.py, Dec 16), the timeline's 68-71 (1952-1969):** opens on 6g's last picture (the
-  wide view, 1 June 1952; 'carry' from nesius with `'trip': None`: nesius has no path, so carry_from now puts his dot at
-  its 'home') and redraws 6g's two blue lines as 'others' (dep and arr before the start). journey.html now draws such lines
-  whole from frame 0 (it was `f <= sg.fa`, which hid them on the first frame). The clock runs 1952 to 1967 in 8 s, then
-  four captions word for word (68 Mivtza Tefillin, 69 Mivtza Chanukah at Assaf HaRofeh, 70 the first Chabad House near
-  UCLA, 71 Nachalat Har Chabad in Kiryat Malachi). The camera stays on 6g's view, goes to the United States ('usa', zoom 1.17) between
-  captions 69 and 70 for UCLA, and comes back for 71 (moves of 2.9 s, none under a caption). A single view from Los Angeles
-  to Eretz Yisroel was tried first (zoom 0.42): Europe's names crowded and eight carried names faded.
+- **6h, mivtzoim (journeys/mivtzoim.py, Dec 16), the timeline's 68 (June 1952 to 10 June 1967):** opens on 6g's last
+  picture (the wide view, 1 June 1952; 'carry' from nesius with `'trip': None`: nesius has no path, so carry_from now puts his
+  dot at its 'home') and redraws 6g's two blue lines as 'others' (dep and arr before the start). journey.html now draws such
+  lines whole from frame 0 (it was `f <= sg.fa`, which hid them on the first frame). The clock runs 1952 to 1967 in 8 s, then
+  caption 68 (Mivtza Tefillin), and ends on 10 June 1967, the end of the Six-Day War. The first version (sent Dec 16) ran on to
+  1969 on the 1 June 1967 borders; CShapes has Israel's borders after the war from 10 June 1967, so it was cut there and 6i
+  goes on on the new borders.
   - Map m1967 (new; the same projection and k as m1950, W 5275 H 2800, reaching Los Angeles; Constantinople is Istanbul;
     Los Angeles added). Set C1967 = CShapes on 1 June 1967. The repo's CShapes cut stopped at units that started by 1950,
     so there is now a second cut, data/history-borders-cshapes-late.geojson (1951-2019, `python3 -I
@@ -245,14 +244,32 @@ Pieces so far (one continuous film; each clip opens on the last picture of the o
     without C1967), `python3 -I cshapes_sets.py /home/user/shetachim land.json ../film/film.json C1967=1967-06-01
     BOX=-170,5,75,80` (BOX= is new; the default box stops at -130), `bash build_canvas.sh m1967`, then `python3 -I
     journey/main1929/fix_border_ends.py m1967`. Names in labels.py 'm1967' (m1950's plus MEXICO and four Sahel states).
+  - TUNISIA is pinned ('label_xy' (9.5, 34.0)): on m1967 its default spot is 42 px higher than 6g's, and it showed twice
+    in the join's blend. Every other carried name lands on the same spot in both clips.
+  - Join: `CLIP=mivtzoim node joinboxes.js`, then `python3 -I journey/morph_join.py nesius mivtzoim out/nesius.mp4
+    out/mivtzoim.mp4 journey/mivtzoim.mp4`.
+- **6i, chabad_house (journeys/chabad_house.py, Dec 16), the timeline's 69-74 (10 June 1967 to 26 May 1979):** opens on 6h's
+  last picture ('carry' from mivtzoim, trip None). Map m1967w: m1967 with set C1967W (CShapes 11 June 1967: Israel with Sinai,
+  Gaza, Yehuda and Shomron and the Golan; West Bank and Gaza are no longer units). To build: `python3 -I cshapes_sets.py
+  /home/user/shetachim land.json ../film/film.json C1967W=1967-06-11 BOX=-170,5,75,80`, the m1967w entry in frames.json
+  (m1967's with set C1967W) and frames_m1967w.json, labels.py `L['m1967w'] = L['m1967']`, `bash build_canvas.sh m1967w`,
+  fix_border_ends. The new borders come in in the join's blend (the year alone on the date, so it stands still). Eight
+  captions word for word: 69 Mivtza Chanukah, 70 the Chabad House near UCLA (the camera to the United States, 'usa' zoom
+  1.17, and back, moves of 2.9 s between captions), 71 Nachalat Har Chabad, 72 the mivtzoim after Maalot (Sivan 5734, the
+  month), 73 the shluchim of 5736 (11 Shevat, the day; then "over the next years", the month), 74 Shemini Atzeres 5738 (the
+  night of 3 October 1977 after sunset: 22 Tishrei) and Rosh Chodesh Kislev. It ends on 26 May 1979, when CShapes gives
+  Sinai back to Egypt: the next piece starts there on a set of that day.
   - UNITED STATES was half off the left edge of the wide view, and a name half on an edge while the camera stands is
     dropped for the whole stretch, so it never showed. It is now on two lines ('rename' to 'UNITED\nSTATES'), placed in
     Kansas. 'label_xy' (and every other key) takes the name as renamed.
-  - TUNISIA is pinned ('label_xy' (9.5, 34.0)): on m1967 its default spot is 42 px higher than 6g's, and it showed twice
-    in the join's blend. Every other carried name lands on the same spot in both clips.
-  - Kiryat Malachi and Assaf HaRofeh are not marked: at this distance they sit on Kfar Chabad's dot.
-  - The join is from m1950 to m1967 (borders 1950 to 1967 change in the blend): `CLIP=mivtzoim node joinboxes.js`, then
-    `python3 -I journey/morph_join.py nesius mivtzoim out/nesius.mp4 out/mivtzoim.mp4 journey/mivtzoim.mp4`.
+  - LIBYA is placed west ((14.5, 27.0)): coming back from the United States it took the place first and EGYPT (named since
+    6g) was left off. Kfar Chabad's side is pinned ('sides' 1, left): the carried side held only until the camera left.
+  - Not marked: Assaf HaRofeh, Kiryat Malachi, Maalot, Yerushalayim, Tzfas: at this distance they sit on Kfar Chabad's dot.
+    Naming them needs a closer view, and m1967 is sharp only to about zoom 1.2, so that means a detail layer ('layers').
+  - Not on the map: Spanish Sahara to Morocco and Mauritania (Feb 1976) and Cape Verde (1975), small changes at the bottom
+    of the view; C1967W keeps June 1967 there.
+  - Join: `CLIP=chabad_house node joinboxes.js`, then `python3 -I journey/morph_join.py mivtzoim chabad_house
+    out/mivtzoim.mp4 out/chabad_house.mp4 journey/chabad_house.mp4`.
 - Still to make: the rest of rr1930 is as the owner last saw it (Dec 14), on the older rules in places (moves under
   captions on the long journeys). Older WW2 clips exist in `journeys/` — us1930, pl1939, fr1940, chi1942, pa1947 — made
   before the current rules; they will need redoing to the same standard when the film reaches them.
