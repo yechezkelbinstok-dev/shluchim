@@ -1,4 +1,4 @@
-# Handoff (current as of Dec 15)
+# Handoff (current as of Dec 16)
 
 Read this whole file before doing anything. It is kept short on purpose: only what is true now. Older notes are in
 `docs/HANDOFF_HISTORY.md` (an archive, much of it out of date; this file wins where they differ).
@@ -59,7 +59,16 @@ Pieces so far (one continuous film; each clip opens on the last picture of the o
   still Ottoman and a patch between the Bug and the Dnieper in no country (both Russian from 1792), bits of Moldavia and
   the Ottomans inside Bessarabia (Russian from 1812), border lines along them; and the T'chum now has Bessarabia (in it
   from 1812; pale_dated.py had left it out).
-- Still to make: the Frierdiker Rebbe (from Rostov 1920; needs a post-1918 map) (older WW2/1915/1929
+  Sent Dec 16 (rashab.mp4, 1:43, commit 20101e20).
+- `work/video/design/journey/journeys/frierdiker_rebbe.py` → `frierdiker_rebbe.mp4` (1:56, Beis Nissan 5680 in Rostov to
+  22 Tammuz 5689 in Riga, the day he sets out for Eretz Yisroel; rr1930 starts there): the timeline's captions 45-51 with
+  their steps; journeys: Rostov to Leningrad 1924 (only the month shown), Leningrad to Kostroma and back 1927, Leningrad to
+  Riga 1927, Riga to Varsha and back for the Rebbe's wedding 1928. On w1813 with the 1920s borders (dated_1920s.py: CShapes
+  1929 from 30 Dec 1922, while the camera is close on Rostov). Country names its own (labels_add); USSR moves only while
+  off the picture. Checks Dec 16: drawcheck clean (Leningrad and Riga grow to capital size, 1 s each, intended), capnames,
+  dotcap and carrycheck none, no camera move under a caption; datenames only names sliding under the date while the
+  camera moves. The join with rashab is the same picture.
+- Still to make: the projection switch at Riga (rr1930 is on a Mercator map) (older WW2/1915/1929
   clips exist in `journeys/` — ru1915, il1929*, rr1930, us1930, pl1939, fr1940, chi1942, pa1947 — made before the
   current rules; they will need redoing to the same standard when the film reaches them).
 

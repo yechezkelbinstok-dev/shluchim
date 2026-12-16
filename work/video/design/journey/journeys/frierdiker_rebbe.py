@@ -103,8 +103,8 @@ JOURNEY = {
   dict(text='The Rebbe marries Rebbetzin Chaya Mushka, the Frierdiker Rebbe’s daughter, in Varsha', **{'from': '1928-11-27T06:00', 'to': '1928-11-27T22:00'}),
   dict(text='The Rebbe and Rebbetzin move to Berlin', **{'from': '1929-01-21T06:00', 'to': '1929-01-21T18:00'}),
  ],
- # (the map ends some 100 km south of Rostov: the camera, kept on the map, shows the first of the 1924 ride only from close in,
- #  and pulls out as the train goes north)
+ # (the camera shows the first of the 1924 ride from close in, as rashab ends, and pulls out as the train goes north; made when
+ #  the map ended some 100 km south of Rostov, and kept when it grew south, Dec 16)
  'views': {'rostov': (38.3, 46.9, 41.0, 48.1, 2.5), 'r1': (35.6, 47.1, 39.9, 50.3), 'r2': (34.6, 49.6, 39.6, 56.1), 'r3': (29.6, 55.4, 38.6, 60.3),
            'len': (29.3, 59.35, 31.4, 60.45, 2.0), 'kos': (29.8, 57.2, 41.6, 60.2), 'kosc': (40.0, 57.35, 41.8, 58.2, 2.2),
            'exit': (23.4, 56.2, 31.0, 60.3), 'riga': (23.2, 56.5, 25.0, 57.4, 2.2), 'wed': (20.2, 51.9, 27.2, 57.3),
