@@ -695,10 +695,13 @@ function capLayout(c) { if (c.lines) return c;
   g.save(); g.font = `500 42px ${SANS}`; const words = c.text.split(' '), N = words.length, MW_ = 1560, wd = (i, j) => g.measureText(words.slice(i, j).join(' ')).width;
   const pen = i => /[.!?]$/.test(words[i - 1]) ? 0 : /[,;:]$/.test(words[i - 1]) ? 120 : 300;      // a break before word i
   let ls = [], l = ''; for (const w of words) { const tt = l ? l + ' ' + w : w; if (l && g.measureText(tt).width > MW_) { ls.push(l); l = w; } else l = tt; } ls.push(l);
-  if (ls.length === 2 || ls.length === 3) { let best = null, bc = Infinity;
+  // (balanced lines for two to four: a four-line caption was filled greedily and left "Tammuz" alone on its last line,
+  //  frierdiker_rebbe's Yud-Beis Tammuz, Dec 16)
+  if (ls.length >= 2 && ls.length <= 4) { let best = null, bc = Infinity;
     const tryB = br => { const cut = [0, ...br, N]; let m = 0; for (let k = 0; k + 1 < cut.length; k++) { const w = wd(cut[k], cut[k + 1]); if (w > MW_) return; m = Math.max(m, w); }
       for (const b of br) m += pen(b); if (m < bc) { bc = m; best = br; } };
-    if (ls.length === 2) for (let i = 1; i < N; i++) tryB([i]); else for (let i = 1; i < N; i++) for (let j = i + 1; j < N; j++) tryB([i, j]);
+    if (ls.length === 2) for (let i = 1; i < N; i++) tryB([i]); else if (ls.length === 3) for (let i = 1; i < N; i++) for (let j = i + 1; j < N; j++) tryB([i, j]);
+    else for (let i = 1; i < N; i++) for (let j = i + 1; j < N; j++) for (let k = j + 1; k < N; k++) tryB([i, j, k]);
     if (best) { const cut = [0, ...best, N]; ls = []; for (let k = 0; k + 1 < cut.length; k++) ls.push(words.slice(cut[k], cut[k + 1]).join(' ')); } }
   const wmax = Math.max(...ls.map(x => g.measureText(x).width));
   c.lines = ls; c.box = [SW / 2 - wmax / 2 - 30, SH - 64 - (ls.length - 1) * 56 - 52, SW / 2 + wmax / 2 + 30, SH]; g.restore(); return c; }
