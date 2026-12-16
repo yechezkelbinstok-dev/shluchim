@@ -107,6 +107,21 @@ Pieces so far (one continuous film; each clip opens on the last picture of the o
   `-sws_flags accurate_rnd+full_chroma_int+bitexact`, BT.601 TV range, tagged bt470bg/smpte170m; the round trip is then
   0.05 of a level. 6a (frierdiker_rebbe.mp4) re-rendered with Mitau hidden (it faded on screen at the start of rr1930
   as the camera pulled out, under Riga's name).
+- **In progress Dec 16: 6c "poland" (Riga Sept 1930 → Poland 1933 → Otvotsk 1935 → the war → New York 1940), to replace
+  pl1939.** Done and pushed (not yet in a video): (1) `dated_borders.py` goes back to March 1938 (Austria, Munich, the
+  Polish and Hungarian bites of Czechoslovakia, Slovakia and the Protectorate, Memel), each from a month-to-month diff of
+  the CShapes maps; w1939/w1939eu/w1939pl now start 1938-03-01. Europe's borders did not change 1930-Feb 1938 on 6c's
+  picture (the Saar, 1935, is off it). (2) journey.py/journey.html 'tint_at': {country: [(date, colour)]} — a country's
+  colour from a date on (planned: Germany rr1930's blue until the eve of the war, then the war's steel grey, the change made
+  with the camera close on Otvotsk). (3) rr1930: LATVIA and LITHUANIA were off its last picture (Riga's capital-size name
+  took LATVIA's spot, the Berlin line ran through LITHUANIA), so both now glide while the camera is over Eretz Yisroel
+  (15 Aug 1929) to (26.5, 56.6) and (25.0, 55.45); rr1930 is rebuilt with this but NOT re-rendered: re-render it, re-run the
+  morph from frierdiker_rebbe, then the 6a→rr1930 join is as before (their start spots are unchanged). Plan for poland.py:
+  canvas w1939, layers as pl1939 but w1939pl at (3.9, 5.0); carry from rr1930 (towns_add Dvinsk, Pskov, Memel, Leipzig);
+  same colours as rr1930; captions 54 (Paris, caption only), 55's three steps, then pl1939's five as the owner approved
+  them Dec 13; Warsaw→Marienbad drawn by Katowice, Oderberg, Prague, Pilsen (the route isn't recorded; the Rebbetzin came
+  back by Prague). rr1930 leftovers judged and left: Alexandria's padding touches the caption box (the name is whole);
+  the Yaffo→Petach Tikva line grazes the top of "Bnei Brak" (every other side hits a name or a line).
 - Still to make: the rest of rr1930 is as the owner last saw it (Dec 14), on the older rules in places (moves under
   captions on the long journeys). Older WW2 clips exist in `journeys/` — us1930, pl1939, fr1940, chi1942, pa1947 — made
   before the current rules; they will need redoing to the same standard when the film reaches them.

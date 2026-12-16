@@ -21,6 +21,24 @@ from borders_from_fills import border_lines
 # (day, Stanford month map before, month map after, from, to, cut): cut 'UKR' keeps only Western Ukraine (SOUTH below), '-UKR'
 # the rest
 EVENTS = [
+    # Before the war (for the piece from Riga in 1930 to the war, journeys/poland.py: the map shows the borders of the 1930s,
+    # the earliest month map's (Feb 1938), until each change; Europe's borders did not move from 1930 to then but for the Saar,
+    # 1935, never on that clip's picture). The days, each the day the new holder came in:
+    # Austria: the Anschluss, German troops in on 12 March 1938 and the law of union on 13 March
+    ('1938-03-13', '1938-02-28', '1938-03-31', 'Austria', 'Germany', None),
+    # the Sudetenland: the Munich agreement, German troops in from 1 October 1938 (in stages to 10 October)
+    ('1938-10-01', '1938-08-30', '1938-09-30', 'Czechoslovakia', 'Germany', None),
+    # Zaolzie (Teschen) to Poland: Polish troops in on 2 October 1938
+    ('1938-10-02', '1938-09-30', '1938-10-31', 'Czechoslovakia', 'Poland', None),
+    # the south of Slovakia and of Ruthenia to Hungary: the First Vienna Award (2 November 1938), Hungarian troops in from 5 November
+    ('1938-11-05', '1938-10-31', '1938-11-30', 'Czechoslovakia', 'Hungary', None),
+    # Slovakia declares itself a state on 14 March 1939; the Germans march into Bohemia and Moravia on 15 March (the Protectorate
+    # proclaimed on the 16th); Hungary takes Carpatho-Ukraine from 15 March (all of it by the 18th)
+    ('1939-03-14', '1939-02-28', '1939-03-31', 'Czechoslovakia', 'Slovakia', None),
+    ('1939-03-15', '1939-02-28', '1939-03-31', 'Czechoslovakia', 'Protectorate of Bohemia and Moravia', None),
+    ('1939-03-15', '1939-02-28', '1939-04-30', 'Czechoslovakia', 'Hungary', None),
+    # Memel: ceded by Lithuania on 22 March 1939, German troops in on 23 March
+    ('1939-03-23', '1939-02-28', '1939-03-31', 'Lithuania', 'Germany', None),
     # Danzig, annexed to the Reich on the first day of the war, 1 Sep 1939 (Forster's proclamation and the Reich law of that day)
     ('1939-09-01', '1939-08-30', '1939-09-30', 'Danzig', 'Germany', None),
     # western Poland annexed to the Reich, and the rest made the General Government, both in force 26 Oct 1939 (Hitler's
@@ -45,10 +63,10 @@ EVENTS = [
 ]
 # (the month maps also split Yugoslavia in April 1941, at w1940's eastern edge: never on screen in fr1940, so left out. France
 # into the occupied zone and Vichy France is the zones' work, zones1940.py)
-MAPS = {'w1939': ('1939-08-30', '1940-03-31'), 'w1939eu': ('1939-08-30', '1940-03-31'), 'w1939pl': ('1939-08-30', '1940-03-31'),
+MAPS = {'w1939': ('1938-03-01', '1940-03-31'), 'w1939eu': ('1938-03-01', '1940-03-31'), 'w1939pl': ('1938-03-01', '1940-03-31'),
         'w1940': ('1940-05-01', '1941-06-30'), 'w1940fr': ('1940-05-01', '1941-06-30')}
 CAN = {'Nazi Germany': 'Germany', 'Union of Soviet Socialist Republics': 'Soviet Union', 'French Third Republic': 'France',
-       'Vichy France': 'France'}                    # (one country under two names in the month maps or the map's fills)
+       'Vichy France': 'France', 'Czecho-Slovakia': 'Czechoslovakia'}                    # (one country under two names in the month maps or the map's fills)
 can = lambda n: CAN.get(n, n)
 
 def topo(path, obj):

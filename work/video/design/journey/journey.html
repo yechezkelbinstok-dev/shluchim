@@ -81,7 +81,10 @@ const EVF = 24, GLIDE = 48; let FR = 0;
 const evFrame = d => { const ms = Date.parse(d + 'T00:00Z'), D = C.frames.date; if (D[0] >= ms) return -1e9; const i = D.findIndex(x => x >= ms); return i < 0 ? Infinity : i; };
 const evT = fe => fe === Infinity ? 0 : ease((FR - fe) / EVF);
 // (a colony or mandate in the CShapes sets is 'Empire|Unit': coloured as its empire, with a border of its own; Dec 14)
-const tintOf = n => TINT[n] || (C.tint || {})[n] || (n && n.includes('|') ? tintOf(n.split('|')[0]) : undefined);
+// ('tint_at': a country's colour from a frame on, each change made while it is off the picture: poland, Germany the war's
+//  steel grey from the eve of the war, with the camera close on Otvotsk; before then the colour of the 1929 maps)
+const tintAt = n => { const T_ = C.tint_at && C.tint_at[n]; if (!T_) return undefined; let c_; for (const [f_, col] of T_) if (FR >= f_) c_ = col; return c_; };
+const tintOf = n => tintAt(n) || TINT[n] || (C.tint || {})[n] || (n && n.includes('|') ? tintOf(n.split('|')[0]) : undefined);
 // the partitions as a push (the clip's 'push', journey.py push_data; the owner, Dec 15: "a push into it. And then the
 // annexation", "an immediate annexation so there's no occupation"): over its window the piece goes over to its new holder's
 // colour from the border it had with it outwards (all within e.pu.r of that edge at the end), and the border line moves with
