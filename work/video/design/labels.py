@@ -64,6 +64,18 @@ L['m1967w'] = L['m1967']   # (the same map with the borders after the Six-Day Wa
 L['m1979'] = L['m1967']    # (the same map with the borders of 26 May 1979: Sinai back to Egypt)
 # (3 October 1990: one Germany, named in its middle)
 L['m1990'] = [t for t in L['m1967'] if t[2] not in ('WEST GERMANY', 'EAST GERMANY')] + [(10.4, 51.1, 'GERMANY', 'c')]
+# (the 1990s: each map the one before with the states of that day; the small ones (the Baltic states, Moldova, Slovenia,
+#  Croatia, Bosnia, Macedonia, Slovakia and the rest) are left unnamed by the clips, as Denmark and Belgium are)
+# (the SOVIET UNION's spot moved into Russia: at 31.5, 53.6 it now falls in Belarus, and the two names shared a piece)
+L['m1991s'] = [t if t[2] != 'SOVIET UNION' else (45.0, 56.0, 'SOVIET UNION', 'c') for t in L['m1990']] + [(28.0, 53.6, 'BELARUS', 'c'), (24.0, 55.3, 'LITHUANIA', 'c'), (25.5, 56.9, 'LATVIA', 'c'), (25.6, 58.7, 'ESTONIA', 'c'),
+                            (28.5, 47.2, 'MOLDOVA', 'c')]
+L['m1991d'] = [t for t in L['m1991s'] if t[2] != 'SOVIET UNION'] + [(31.2, 49.0, 'UKRAINE', 'c'), (45.0, 56.0, 'RUSSIA', 'c'), (21.7, 41.6, 'MACEDONIA', 'c')]
+L['m1992'] = [t for t in L['m1991d'] if t[2] != 'YUGOSLAVIA'] + [(20.8, 43.9, 'YUGOSLAVIA', 'c'), (14.9, 46.1, 'SLOVENIA', 'c'), (16.0, 45.3, 'CROATIA', 'c'),
+                                                                  (17.8, 44.2, 'BOSNIA', 'c')]
+L['m1993'] = [t for t in L['m1992'] if t[2] != 'CZECHOSLOVAKIA'] + [(15.3, 49.8, 'CZECH REPUBLIC', 'c'), (19.5, 48.7, 'SLOVAKIA', 'c')]
+L['m2006'] = [t for t in L['m1993'] if t[2] != 'YUGOSLAVIA'] + [(20.8, 43.9, 'SERBIA', 'c'), (19.3, 42.8, 'MONTENEGRO', 'c')]
+L['m2008'] = L['m2006'] + [(20.9, 42.6, 'KOSOVO', 'c')]
+L['m2014'] = L['m2008']
 REGIONS = [(24.6, 55.35, 'LITHUANIA', 0), (28.7, 54.05, 'WHITE RUSSIA', 0), (23.0, 56.72, 'COURLAND', 0), (26.3, 50.85, 'VOLHYNIA', 0),
            (27.8, 48.95, 'PODOLIA', 0), (33.4, 50.45, 'UKRAINE', 0), (24.2, 49.6, 'GALICIA', 1772)]
 SPECS = {s['name']: s for s in json.load(open('frames.json'))}
