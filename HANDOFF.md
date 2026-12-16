@@ -279,10 +279,26 @@ Pieces so far (one continuous film; each clip opens on the last picture of the o
   (5 Aug 1979). It ends on 3 October 1990 (Germany one again).
   - Join: `CLIP=hakhel node joinboxes.js`, then `python3 -I journey/morph_join.py chabad_house hakhel out/chabad_house.mp4
     out/hakhel.mp4 journey/hakhel.mp4`.
-  - Next: CShapes changes in view after that: the USSR's end (Belarus and Moldova 25 Aug 1991, the Baltic states and Georgia
-    6 Sep 1991, Ukraine 26 Dec 1991), Macedonia 20 Nov 1991, Slovenia, Croatia and Bosnia 27 Apr 1992, the Czech Republic and
-    Slovakia 1 Jan 1993. Each change is a join between two pieces, at a moment the date shows the year alone and the camera
-    stands still; changes close together can share one join.
+- **6k, tut_altz (journeys/tut_altz.py, Dec 16), the timeline's 83 (3 October 1990 to 6 September 1991):** map m1990
+  (CShapes 3 Oct 1990: Germany one). GERMANY is new on the map, so the carry has a new option, `'add': ['GERMANY']`: names
+  listed there are drawn from frame 0 and come in during the join's blend, as the old names (WEST GERMANY) go. GERMANY at
+  label_xy (10.5, 50.0): at its middle it pushed out UNITED KINGDOM. This is the template for the pieces after it.
+- **6l-6r (Dec 16-17), from 6 September 1991 to today, all on the steady 'world0' view, one map per piece (borders change
+  only at joins):** p1991a (6l, m1991s: Belarus, Moldova, the Baltic states, Georgia; adds BELARUS), stroke (6m, m1991d: the
+  USSR's end, Ukraine, Russia, Macedonia; adds UKRAINE; caption 84), p1992 (6n, m1992: Slovenia, Croatia, Bosnia, the rest of
+  Yugoslavia), gimmel_tammuz (6o, m1993: the Czech Republic and Slovakia; captions 85-87), p2006 (6p, m2006: Serbia and
+  Montenegro; adds SERBIA), p2008 (6q, m2008: Kosovo), today (6r, m2014: Crimea in Russia, as CShapes has it; captions 88-89,
+  the camera goes to 'usa' for 88 and back). The pieces were written from tut_altz.py by a small script (the scratchpad's
+  gen/gen_pieces.py; not kept): edit the .py files themselves now.
+  - Names: the small new states are unnamed (labels_hide); BELARUS, UKRAINE, SERBIA in the small type. RUSSIA's middle and
+    Moscow are off the view (its east edge is 37.5 E); Moscow is not marked for 87. YUGOSLAVIA (from 6n) and SERBIA at
+    label_xy (20.6, 44.3), a little north of the middle: at the middle it met BULGARIA. In labels.py, m1991s moves the SOVIET
+    UNION's spot to (45.0, 56.0): at (31.5, 53.6) it fell in Belarus, the two names shared one piece and both were dropped.
+  - CShapes quirk: from 2006 its Serbia and Montenegro are called 'Kingdom of Serbia' and 'Kingdom of Montenegro' (internal
+    only, for TINT; on the map they are SERBIA and MONTENEGRO).
+  - His dot stays at New York (770) after Gimmel Tammuz ('hq'); nothing else marks it.
+  - Joins as before: `CLIP=X node joinboxes.js`, then `python3 -I journey/morph_join.py PREV X out/PREV.mp4 out/X.mp4
+    journey/X.mp4`; `CLIP=PREV node lastnames.js` before building X.
 - Still to make: the rest of rr1930 is as the owner last saw it (Dec 14), on the older rules in places (moves under
   captions on the long journeys). Older WW2 clips exist in `journeys/` — us1930, pl1939, fr1940, chi1942, pa1947 — made
   before the current rules; they will need redoing to the same standard when the film reaches them.
