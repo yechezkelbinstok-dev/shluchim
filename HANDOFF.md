@@ -73,6 +73,9 @@ Pieces so far (one continuous film; each clip opens on the last picture of the o
   (4) Captions: "...the Frierdiker Rebbe among them" (no "for Orel") and "The community of Rostov invites him to come live
   there, at its expense, and he accepts" (no "In Orel,"): changed in work/history/captions.py and data/history-lives.json
   and history-records.json too (the owner's wording now).
+  Sent Dec 16 (rashab.mp4 v3, 1:42, commit 5da5d11b).
+- journey.html capLayout: balanced line breaks now for 2 to 4 lines (the Frierdiker Rebbe's Yud-Beis Tammuz caption had
+  "Tammuz" alone on its 4th line). Clips with 2-3 line captions are unchanged.
 - `work/video/design/journey/journeys/frierdiker_rebbe.py` → `frierdiker_rebbe.mp4` (1:56, Beis Nissan 5680 in Rostov to
   22 Tammuz 5689 in Riga, the day he sets out for Eretz Yisroel; rr1930 starts there): the timeline's captions 45-51 with
   their steps; journeys: Rostov to Leningrad 1924 (only the month shown), Leningrad to Kostroma and back 1927, Leningrad to
@@ -80,7 +83,7 @@ Pieces so far (one continuous film; each clip opens on the last picture of the o
   1929 from 30 Dec 1922, while the camera is close on Rostov). Country names its own (labels_add); USSR moves only while
   off the picture. Checks Dec 16: drawcheck clean (Leningrad and Riga grow to capital size, 1 s each, intended), capnames,
   dotcap and carrycheck none, no camera move under a caption; datenames only names sliding under the date while the
-  camera moves. The join with rashab is the same picture.
+  camera moves. The join with rashab is the same picture. Sent Dec 16 (commit bdb125a5), with the 4-line caption fix.
 - Still to make: the projection switch at Riga (rr1930 is on a Mercator map) (older WW2/1915/1929
   clips exist in `journeys/` — ru1915, il1929*, rr1930, us1930, pl1939, fr1940, chi1942, pa1947 — made before the
   current rules; they will need redoing to the same standard when the film reaches them).
