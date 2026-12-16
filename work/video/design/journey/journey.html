@@ -666,7 +666,7 @@ function labelTimeline() {
       if (ok && (soft || L.kind === 'town') && f > 0 && e < NF) { let n = 0; for (let k = f; k < e; k++) n += on[k]; if (n < 90) ok = false; }   // (and a town)
       // ('carry': on the first frame only what the clip before has on its last (and the name of the place he starts from, which
       //  comes in as that clip's line goes); a name of that picture that cannot stay goes with that line, over the same time)
-      const c0 = C.carry && f === 0 && on[0], cin = c0 && (CARRYN.has(L.text) || L.text === C.carry.first);
+      const c0 = C.carry && f === 0 && on[0], cin = c0 && (CARRYN.has(L.text) || L.text === C.carry.first || (C.carry.add || []).includes(L.text));   // ('add': see journey.py carry_from)
       if (c0 && (!cin || L.cfade)) ok = false;
       if (c0 && cin && !ok && L.kind !== 'place') { const h0 = Math.round(C.carry.hold * FPS), h1 = Math.round((C.carry.hold + C.carry.fade) * FPS);
         for (let k = f; k < Math.min(e, h1); k++) { v[k] = 1; if (on[k] && !glid(k)) at[k].push([xs[k], ys[k], L, [B0[k], B1[k], B2[k], B3[k]], mine(k)]); a[k] = k < h0 ? 1 : 1 - ease((k - h0) / (h1 - h0)); }
