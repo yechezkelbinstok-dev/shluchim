@@ -25,6 +25,7 @@ def _paced(a, b, path='out/zones1939_pace.json'):
         out.append((t.isoformat(timespec='minutes'), u.isoformat(timespec='minutes'), sp[min(k, len(sp) - 1)] * (u - t).total_seconds() / 86400)); t = u
     return out
 RAIL = {'rail': [('../ne_roads/rail_ru.geojson', 1.0), ('../ne_roads/rail_eu.geojson', 1.0), ('../ne_roads/rail_n.geojson', 1.0)]}
+GLIDE = '1931-08-01T00:00'   # (the names at the foot of rr1930's last picture go to the middle of their countries, out of sight)
 WAR = '1939-08-31T12:00'    # (the eve of the war: Germany's colour and name change here, the camera close on Otvotsk since 1935)
 # the colours of rr1930 (il1929common's TINT and rr1930's own), under this map's names, so nothing changes at the join; the war's
 # (pl1939, the owner, Dec 13) for Germany from the eve of the war ('tint_at'), the occupied lands and the Protectorate
@@ -46,6 +47,8 @@ JOURNEY = {
  # camera is the same and morph_join.py only blends the one look into the other while it holds still
  'carry': {'clip': 'rr1930', 'hold': 2.0, 'fade': 2.0},
  # (towns of that last picture this map has not, at rr1930's size classes)
+ # (Oslo left off: as the camera comes up over Riga its name stood in the top corner, just over the date; it has no part here)
+ 'towns_hide': ['Oslo'],
  'towns_add': [('Dvinsk', 26.54, 55.87, 2), ('Pskov', 28.33, 57.82, 2), ('Memel', 21.13, 55.71, 3), ('Leipzig', 12.369, 51.34, 2),
                ('Minsk', 27.567, 53.9, 2)],
  # (the Chabad capital of the time drawn biggest: Riga, as rr1930 ends; Warsaw once he settles there; Otvotsk, with the yeshiva,
@@ -53,15 +56,23 @@ JOURNEY = {
  'hq': [('1930-09-08T00:00', 'Riga'), ('1933-08-22T08:00', 'Warsaw'), ('1935-07-02T11:00', 'Otvotsk'), ('1940-03-19T09:00', 'New York')],
  'tint': TINT,
  'tint_at': {'Germany': [(WAR, '#8e9cb6')], 'Nazi Germany': [(WAR, '#8e9cb6')], 'Danzig': [(WAR, '#8e9cb6')]},
- # the country names where rr1930 leaves them (GERMANY and POLAND at the spots its map gives the parts on that picture, in the
- # middle of each); the ones of the later views as pl1939 has them
- 'label_xy': {'GERMANY': (11.6, 53.25), 'POLAND': (21.4, 53.08), 'SOVIET UNION': (29.0, 53.15), 'WHITE RUSSIA': (28.69, 54.08),
+ # the country names of the later views as pl1939 has them (GERMANY, POLAND and SOVIET UNION: 'labels_add')
+ 'label_xy': {'WHITE RUSSIA': (28.69, 54.08),
+
               'FINLAND': (25.5, 61.3), 'NORWAY': (8.8, 60.8),
               'IRELAND': (-8.2, 53.0), 'UNITED KINGDOM': (-1.6, 52.6)},
- 'labels_hide': ['UNITED STATES', 'CANADA', 'LATVIA', 'LITHUANIA', 'SWEDEN', 'ESTONIA'],
+ # (the map's regions, VOLHYNIA and PODOLIA, left off: at the trip of 1933 VOLHYNIA's A stood on the Soviet border, and a little
+ #  west it met NAZI-OCCUPIED POLAND in 1939 and was left off anyway)
+ 'labels_hide': ['UNITED STATES', 'CANADA', 'LATVIA', 'LITHUANIA', 'SWEDEN', 'ESTONIA', 'GERMANY', 'POLAND', 'SOVIET UNION',
+                 'VOLHYNIA', 'PODOLIA'],
  # (Germany named so until the eve of the war, then Nazi Germany (the owner, Dec 13), the change off the picture; Poland until
  # Warsaw falls, then Nazi-occupied Poland, as pl1939)
- 'labels_until': {'GERMANY': WAR, 'POLAND': '1939-09-28T12:00'},
+ # (GERMANY, POLAND and SOVIET UNION where rr1930 leaves them, at the foot of its last picture, in the middle of the part of
+ # each on it. The camera then comes up over Riga, so they slide off the foot of the picture, and there, out of sight, they
+ # go to the middle of each country as the trip of 1933 shows it (the owner, Dec 16, of that picture: "Why can't you just
+ # get the names right": POLAND stood in the north of Poland, by the line from Riga; SOVIET UNION's S stood in Poland; GERMANY
+ # in the north of Germany); SOVIET UNION in two lines, as one line it had no room between the border and the right edge)
+ 'labels_until': {},
  # (LATVIA and LITHUANIA where rr1930 leaves them, in the middle of each; in 1937, the camera close on Otvotsk, to where
  # they keep clear of the war's lines and names at its views further out: LATVIA in Latgale, as Riga is near the top of the
  # picture then, its name on the right, LITHUANIA east of the line from Berlin to Riga of Dec 1939, Lithuania with Vilna
@@ -72,6 +83,13 @@ JOURNEY = {
                 #  had them for the views of 1939-40, further north)
                 ('SWEDEN', 14.33, 57.03, '1930-09-08T00:00', [('1937-01-01T00:00', 15.0, 59.4)]),
                 ('ESTONIA', 26.0, 58.75, '1930-09-08T00:00', [('1937-01-01T00:00', 26.0, 58.3)]),
+                ('GERMANY', 11.6, 53.25, '1930-09-08T00:00', [(GLIDE, 10.2, 51.7)], WAR),
+                # (POLAND under Otvotsk's name at the trip of 1933, in the middle of the country, clear of the lines to Warsaw; far enough
+                #  south to be off the picture as the camera stands close over Otvotsk, 1935-39: a little further north it was
+                #  under the caption there, and left off the whole time)
+                ('POLAND', 21.4, 53.08, '1930-09-08T00:00', [(GLIDE, 22.3, 50.88)], '1939-09-28T12:00'),
+                ('SOVIET UNION', 29.0, 53.15, '1930-09-08T00:00', [], GLIDE),
+                ('SOVIET\nUNION', 30.1, 52.3, GLIDE),
                 ('NAZI GERMANY', 12.6, 51.45, WAR),
                 # (from 26 Oct 1939 in the General Government, between Otvotsk's name over it and the caption under it)
                 ('NAZI-OCCUPIED\nPOLAND', 20.9, 51.3, '1939-09-28T12:00', [('1939-10-26', 21.78, 51.09)]),
@@ -117,7 +135,7 @@ JOURNEY = {
  # (in New York on Tuesday 9 Adar II 5700, 19 March 1940, in the morning: his letter that day, "ביום הזה, בשלישי לסדר צו,
  # בתשיעי לחדש אדר שני באנו צלחה לנמל נויארק רבתי"; it had been the 18th, as pl1939)
  'holds': [('1930-09-08T08:00', 3.4), ('1939-12-14T20:00', 2.0), ('1940-03-19T09:00', 1.0)],
- 'spans': [('1930-09-08T09:00', '1933-03-09T06:00', 5.0),
+ 'spans': [('1930-09-08T09:00', '1933-03-09T06:00', 7.0),
            ('1933-03-09T06:00', '1933-03-09T18:00', 4.4),       # Paris (caption)
            ('1933-03-09T18:00', '1933-07-04T06:00', 2.0),
            ('1933-07-04T06:00', '1933-07-04T13:00', 1.6),       # the caption, in Riga
@@ -153,12 +171,13 @@ JOURNEY = {
  # outright (the same km to the pixel: 3.25 / 0.8); 'trip': Riga, Warsaw and Marienbad, centred lower than its box (at 48.6 N ESTONIA's name stood just over the top edge as the camera came to rest, cut off; at 49.2 N
  # Marienbad's name stood on the caption), its zoom given: further out Berlin, named on rr1930's last picture, is past the
  # zoom his stop there in 1939 is named at (2.6), and went as the camera opened out
- 'views': {'rr': (9.716, 52.78, 30.97, 59.428, 4.0625), 'trip': (11.6, 48.36, 26.0, 57.16, 2.75),
+ 'views': {'rr': (9.716, 52.78, 30.97, 59.428, 4.0625), 'riga': (9.716, 53.48, 30.97, 60.01, 4.0625), 'trip': (11.6, 48.36, 26.0, 57.16, 2.75),
            'otvotsk': (20.0, 51.7, 22.3, 52.6), 'poland': (14.3, 48.9, 27.2, 55.4), 'north': (12.2, 49.6, 26.0, 57.8), 'baltic': (4.0, 55.6, 25.5, 61.2),
            'atlantic': (-77.0, 38.5, 10.0, 62.5), 'harbor': (-75.6, 39.2, -66.8, 42.0)},
  # (out from rr1930's last picture to the trip of 1933 while the years in Riga go by, so the camera is still under the first
- #  caption: on rr1930's picture POLAND and SOVIET UNION stand where it goes)
- 'camera': [('1930-09-08T08:00', 'rr'), ('1932-06-01T00:00', 'trip', 1.0), ('1934-08-07T00:00', 'otvotsk'),
+ #  caption: on rr1930's picture POLAND and SOVIET UNION stand where it goes. First up a little, Riga to the middle of the
+ #  picture, so the names at its foot go off it and can move to the middle of their countries out of sight: 'labels_add')
+ 'camera': [('1930-09-08T08:00', 'rr'), ('1931-06-15T00:00', 'riga', 1.0), ('1933-01-15T00:00', 'trip', 1.0), ('1934-08-07T00:00', 'otvotsk'),
             ('1939-09-06T00:00', 'poland', 0.0), ('1939-11-13T00:00', 'north'), ('1940-01-25T00:00', 'baltic'),
             ('1940-03-09T20:00', 'atlantic', 0.1, 3.0), ('1940-03-19T03:00', 'harbor', 0.8, 3.0)],
  'cam_sigma2': 0.3, 'ydrop': 0, 'zmax': 60, 'fit': (0.8, 0.78),

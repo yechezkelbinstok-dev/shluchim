@@ -157,9 +157,18 @@ Pieces so far (one continuous film; each clip opens on the last picture of the o
   (24.5, 55.18) LATVIA met the right edge and LITHUANIA the flight caption in the 'baltic' view, 88-97 s, and a cut anywhere
   in a stretch drops the whole stretch: neither was named 52-98 s.) Camera: out from rr1930's picture to 'trip' while the
   years in Riga go by, so it is still under the first caption (Paris); 'safe_at' lets Riga stand near the top until he
-  leaves for Poland in 1933. NAZI-OCCUPIED POLAND glides on 26 Oct 1939 to (21.78, 51.09), between Otvotsk's name and the
+  leaves for Poland in 1933. Names on the trip of 1933 (owner, Dec 16, with a screenshot at 5 July 1933: "Why can't you
+  just fucking get the names right"): POLAND stood in Poland's north by the line from Riga, SOVIET UNION's S stood inside
+  Poland, VOLHYNIA's A on the Soviet border. Now: after the morph (still to 3.35 s) the camera eases up 100 px to centre
+  Riga ('riga' view, 3.35-5.55 s), so GERMANY, POLAND and SOVIET UNION (at the foot of rr1930's last picture) slide off
+  the bottom; on GLIDE (1 Aug 1931, ~5.9 s, off the picture) they move ('labels_add' with glides; the map's own names
+  hidden): GERMANY (10.2, 51.7), POLAND (22.3, 50.88) just under Otvotsk's name (at 51.15 it stood under the 1935 caption
+  in the close Otvotsk view and was dropped for the whole stretch), SOVIET UNION becomes two lines 'SOVIET\nUNION' at
+  (30.1, 52.3), wholly in the Soviet Union and 120 px in from the right edge; then the pull-out to 'trip' (7.2-10 s)
+  brings them back up from the bottom. VOLHYNIA and PODOLIA hidden; Oslo hidden ('towns_hide': it stood just over the
+  date after the pan). First span 5 → 7 s (clip now ~112 s). NAZI-OCCUPIED POLAND glides on 26 Oct 1939 to (21.78, 51.09), between Otvotsk's name and the
   caption. Arrival in New York on Tuesday 9 Adar II 5700, 19 March 1940, in the morning (his letter that day; it had been
-  the 18th, as in pl1939). Checks: drawcheck only the POLAND → NAZI-OCCUPIED POLAND change on its date (64.6 s, intended),
+  the 18th, as in pl1939). Checks: drawcheck only the POLAND → NAZI-OCCUPIED POLAND change on its date (66.6 s, intended),
   four capital-size changes (intended), the route behind the flight caption 88-97 s (as pl1939); carrycheck clean. The
   joins: frierdiker_rebbe → rr1930 and rr1930 → poland are map changes, made with morph_join.py (`out/poland_joinboxes.json`
   from `CLIP=poland node joinboxes.js`). Build order: rr1930, `CLIP=rr1930 node lastnames.js`, poland.
