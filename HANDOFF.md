@@ -248,6 +248,8 @@ Pieces so far (one continuous film; each clip opens on the last picture of the o
   - UNITED STATES was half off the left edge of the wide view, and a name half on an edge while the camera stands is
     dropped for the whole stretch, so it never showed. It is now on two lines ('rename' to 'UNITED\nSTATES'), placed in
     Kansas. 'label_xy' (and every other key) takes the name as renamed.
+  - TUNISIA is pinned ('label_xy' (9.5, 34.0)): on m1967 its default spot is 42 px higher than 6g's, and it showed twice
+    in the join's blend. Every other carried name lands on the same spot in both clips.
   - Kiryat Malachi and Assaf HaRofeh are not marked: at this distance they sit on Kfar Chabad's dot.
   - The join is from m1950 to m1967 (borders 1950 to 1967 change in the blend): `CLIP=mivtzoim node joinboxes.js`, then
     `python3 -I journey/morph_join.py nesius mivtzoim out/nesius.mp4 out/mivtzoim.mp4 journey/mivtzoim.mp4`.
