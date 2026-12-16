@@ -117,7 +117,9 @@ JOURNEY = {
  'cut_min': 20,
  'cam_sigma2': 0.3, 'ydrop': 0, 'zmax': 3.0, 'fit': (0.8, 0.78),
  'country_middle': False,
- 'towns_hide': ['Stockholm'],
+ # (and Mitau, a town of no part in the story, by Riga: on its last picture it went on into rr1930, which opens on that picture,
+ #  and there it had to fade out on the picture, its name in the way of Riga's as the camera pulls out for the trip south)
+ 'towns_hide': ['Stockholm', 'Mitau'],
  # (the map's own names are those of 1815 and of its regions: none of them stands in the 1920s)
  'labels_hide': ['RUSSIAN EMPIRE', 'PRUSSIA', 'AUSTRIA', 'LITHUANIA', 'WHITE RUSSIA', 'COURLAND', 'VOLHYNIA', 'PODOLIA', 'UKRAINE', 'GALICIA'],
  # (the countries' names, each clear of his routes; USSR moved only while it is off the picture, to the middle of the Soviet land

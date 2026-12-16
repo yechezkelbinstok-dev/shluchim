@@ -650,6 +650,10 @@ def carry_from(J, px):
     # (and where that clip's camera ended, so this one's first frame is its last picture; and where its region names stood then,
     #  each at the end of its last glide, so they start from there)
     c0 = P['frames']['cam'][-1]; cam = mv(c0[0], c0[1]) + [math.log(c0[2])]
+    # (that clip on another map, of another projection or scale: rr1930, in Mercator, after frierdiker_rebbe on w1813. The zoom
+    #  that gives the same kilometres to the pixel of the picture where the camera looks; both are turned north up there)
+    if P['canvas'] != J['canvas']:
+        p0_, p1_ = mv(c0[0], c0[1]), mv(c0[0] + 10, c0[1]); cam = list(p0_) + [math.log(c0[2] * 10 / math.hypot(p1_[0] - p0_[0], p1_[1] - p0_[1]))]
     spots = {}
     for q in P.get('labels_add', []):
         x_, y_ = q['x'], q['y']
@@ -658,7 +662,7 @@ def carry_from(J, px):
     # (the names on its last picture, from lastnames.js: on this clip's first frame only these are named)
     nf = f"out/{cr['clip']}_lastnames.json"
     if not os.path.exists(nf): sys.exit(f'carry: {nf} missing (CLIP={cr["clip"]} node lastnames.js)')
-    return {'segs': segs, 'dot': end, 'dot_col': cl.get('col') if cl else None, 'hold': cr.get('hold', 0.5), 'fade': cr.get('fade', 1.0), 'first': J.get('labels', {}).get(a, a),
+    return {'segs': segs, 'dot': end, 'dot_col': cl.get('col') if cl else None, 'hold': cr.get('hold', 0.5), 'fade': cr.get('fade', 1.0), 'pivot': cr.get('pivot', False), 'first': J.get('labels', {}).get(a, a),
             'cam': cam, 'spots': spots, 'names': json.load(open(nf)),
             # (and the side each of those names stood on there, from the same run of lastnames.js: kept at the join)
             'sides': json.load(open(sf_)) if os.path.exists(sf_ := f"out/{cr['clip']}_lastsides.json") else None}
@@ -1108,7 +1112,15 @@ def build(J):
         #  over from it as that clip's line goes)
         if CARRY:
             u_ = np.clip((np.arange(NF) / FPS - CARRY['hold']) / (CARRY['fade'] + 0.6), 0, 1); u_ = (u_ * u_ * (3 - 2 * u_))[:, None]
-            cam = np.array(CARRY['cam'])[None, :] * (1 - u_) + cam * u_
+            c0_ = np.array(CARRY['cam']); bl = c0_[None, :] * (1 - u_) + cam * u_
+            # ('pivot': the camera pulls out about the one point of the picture that stays put between the two views, so the map
+            #  only spreads from it, and nothing pans across the picture while it is still close in: rr1930, from frierdiker_rebbe's
+            #  Riga out to the Baltic. Its centre: from where it has to be at each zoom of the way)
+            if CARRY.get('pivot'):
+                Z0, Z1, Zu = math.exp(c0_[2]), np.exp(cam[:, 2]), np.exp(bl[:, 2]); ok_ = np.abs(Z0 - Z1) > 1e-3 * Z0
+                for c in range(2):
+                    Pc = (Z0 * c0_[c] - Z1 * cam[:, c]) / np.where(ok_, Z0 - Z1, 1.0); bl[:, c] = np.where(ok_, Pc - Z0 * (Pc - c0_[c]) / Zu, bl[:, c])
+            cam = bl
         out_cam = []
         for cx, cy, lz in cam:
             r = 0.0
@@ -1130,6 +1142,9 @@ def build(J):
             # the camera too: where the map slides faster than cam_speed px/s, the legs under way then get more time
             if J.get('cam_speed'):
                 fl = flow(out_cam); li = np.clip(np.searchsorted(LD0, dA, side='right') - 1, 0, len(legs) - 1)
+                # (not the camera taking over from the clip before's last picture, 'carry': no trip's time changes that. rr1930's pull
+                #  out from Riga had made the first trip 4 times slower; the earlier joins were all under cam_speed)
+                if CARRY: fl[:int((CARRY['hold'] + CARRY['fade'] + 0.6) * FPS) + 1] = 0
                 nxt = np.r_[[li[-1]] * 0, li].astype(int)
                 for f in range(NF):                     # while he stays, the camera is on its way to the next trip
                     if not mv[f] and f + 1 < NF: li[f] = min(len(legs) - 1, li[f] + (1 if dA[f] >= legs[li[f]]['d1'] - 1e-6 else 0))
@@ -1321,7 +1336,7 @@ def build(J):
         x0_, y0_ = px(*PO[O['legs'][0]['a']])
         others.append({'at': [round(x0_, 1), round(y0_, 1)], 'f0': fidx(O['from']), 'f1': fidx(O['until']) if O.get('until') else 10 ** 9,
                        'segs': segs, **({'col': O['col']} if O.get('col') else {})})
-    return {'canvas': J['canvas'], 'zones': zones, 'fills_add': fills_from(J), 'others': others, 'rename': rename, 'marks': marks, 'layers': [{k_: v for k_, v in L.items() if k_ in ('canvas', 's', 'x0', 'y0', 'z0')} for L in LAYERS], 'title': J.get('title', ''), 'tint': J.get('tint', {}), 'stop_date': J.get('stop_date'), 'town_from': town_from, 'town_visit': town_visit, 'name_scale': nsc, 'labels_add': labels_add, 'labels_slide': J.get('labels_slide', []), 'labels_hide': labels_hide, 'zfar': J.get('zfar', 2.5), 'labels_tight': J.get('labels_tight', []), 'labels_small': J.get('labels_small', []), 'town_zoom_slack': J.get('town_zoom_slack'), 'label_xy': label_xy, 'countries_more': countries_more, 'country_alts': country_alts, 'country_area': country_area, 'labels_until': labels_until, 'year_until': J.get('year_until'), 'full_dates': J.get('full_dates'), 'name_zone': nz, 'name_full': J.get('name_full', []), 'sides': {n_: (v_ if isinstance(v_, int) else [[fidx(d_), s_] for d_, s_ in v_]) for n_, v_ in J.get('sides', {}).items()}, 'month_only': J.get('month_only'), 'borders_base': J.get('borders_base', []),
+    return {'canvas': J['canvas'], 'zones': zones, 'fills_add': fills_from(J), 'others': others, 'towns_add': [[*[round(v_, 1) for v_ in px(lo_, la_)], n_, rk_] for n_, lo_, la_, rk_ in J.get('towns_add', [])], 'rename': rename, 'marks': marks, 'layers': [{k_: v for k_, v in L.items() if k_ in ('canvas', 's', 'x0', 'y0', 'z0')} for L in LAYERS], 'title': J.get('title', ''), 'tint': J.get('tint', {}), 'stop_date': J.get('stop_date'), 'town_from': town_from, 'town_visit': town_visit, 'name_scale': nsc, 'labels_add': labels_add, 'labels_slide': J.get('labels_slide', []), 'labels_hide': labels_hide, 'zfar': J.get('zfar', 2.5), 'labels_tight': J.get('labels_tight', []), 'labels_small': J.get('labels_small', []), 'town_zoom_slack': J.get('town_zoom_slack'), 'label_xy': label_xy, 'countries_more': countries_more, 'country_alts': country_alts, 'country_area': country_area, 'labels_until': labels_until, 'year_until': J.get('year_until'), 'full_dates': J.get('full_dates'), 'name_zone': nz, 'name_full': J.get('name_full', []), 'sides': {n_: (v_ if isinstance(v_, int) else [[fidx(d_), s_] for d_, s_ in v_]) for n_, v_ in J.get('sides', {}).items()}, 'month_only': J.get('month_only'), 'borders_base': J.get('borders_base', []),
             'path': [[round(p[0], 1), round(p[1], 1)] for p in path], 'pathd': [round(p[2], 1) for p in path],
             # ('route_fade': [hold, fade] seconds: each trip's line goes away once he is there, in a clip of separate trips years apart
             #  (the Alter Rebbe's; the owner, Dec 15: "Why can't he just go to a place and then the line goes away?"), not in a tour,

@@ -29,6 +29,16 @@ TINT = dict(c.TINT, **{'United Kingdom': '#dfe6d4', 'Irish Free State': '#d8e8d0
                        'Republic of Finland': '#e4e4d2', 'Estonia': '#e6d8c4', 'Kingdom of Iceland': '#d3e0ef'})
 JOURNEY = {
  'canvas': 'm1929', 'north_up': True,
+ # The film's one shot goes on from frierdiker_rebbe, which ends on Riga on 22 Tammuz 5689 on the w1813 map (conic). This clip
+ # opens on that same picture ('carry': the camera turned into this map at the same kilometres to the pixel, its names, each on
+ # its side), holds there while the one map gives way to the other (morph_join.py, on the rendered video: the camera still, each
+ # point of the picture gliding from where the conic map has it to where this map has it, up to 40 px at the corners, as the
+ # look changes), then pulls out over the Baltic; the first caption comes once the camera is still
+ 'carry': {'clip': 'frierdiker_rebbe', 'hold': 1.8, 'fade': 2.0, 'pivot': True},
+ # (towns of that last picture this map has not, at the size class they have there; the same places as on w1813)
+ 'towns_add': [('Dvinsk', 26.54, 55.87, 2), ('Pskov', 28.33, 57.82, 2), ('Shavel', 23.32, 55.93, 3), ('Memel', 21.13, 55.71, 3)],
+ # (Riga, where the Frierdiker Rebbe lives, the Chabad capital of the time: drawn biggest, as at the end of frierdiker_rebbe)
+ 'hq': [('1929-07-30T00:00', 'Riga')],
  # the sharper maps, by zoom over the main one (each about 2.56 times its zoom in il1929, whose main map was the Europe one)
  'layers': [('m1929eu', (1.0, 1.45)), ('m1930us', (1.3, 1.9)), ('m1929me', (2.56, 3.58)), ('m1929il', (8.18, 11.25)), ('m1929dan', (25.6, 32.0))],
  'sharp': 1.25, 'simplify': 0.12, 'smooth': 2,
@@ -47,7 +57,11 @@ JOURNEY = {
  # POLAND a little north of its middle (23.29, 51.37), still in the middle of the country: there, as the camera stands over
  # Riga at the end, it sat under the caption and was left off (the owner, Dec 14: "is the center of Poland not visible when
  # he goes back to Riga? Shouldn't the country name be shown?")
- 'label_xy': {'POLAND': (23.29, 51.8)},
+ 'label_xy': {'POLAND': (23.29, 51.8),
+              # (LATVIA where frierdiker_rebbe has it, on the picture at the join; LITHUANIA and ESTONIA just off it there, so they
+              #  come in at the edges as the camera pulls out. LITHUANIA east of where that clip has it: there the line to Tilsit
+              #  ran through it, over the whole Baltic view, and it was left off)
+              'LATVIA': (25.6, 57.25), 'LITHUANIA': (24.7, 55.3), 'ESTONIA': (26.0, 58.75)},
  # (Worcester in the stops' own type, not the smaller: the owner, Dec 14, "why is Worcester so small")
  # the sides of the names round Tel Aviv, so all five have room at the one zoom the camera keeps over Eretz Yisroel (Tel Aviv
  # upper left, Yaffo left, Mikveh Yisroel lower left, clear of the line to Lod, Bnei Brak lower right, Petach Tikva upper
@@ -85,10 +99,12 @@ JOURNEY = {
   dict(a='Berlin', b='Riga', mode='rail', back_of=[0], dep='1930-09-07T09:00', arr='1930-09-08T08:00'),
  ],
  # (the New York caption comes on arrival, so the stop there is a second longer than in us1930, to read it)
- 'holds': IL['holds'] + [('1929-08-06T14:00', 1.4), ('1929-08-23T10:00', 0.7)]
+ # (and 4.4 s on the first morning, the clock on an hour: the hold on frierdiker_rebbe's picture and the pull out over the Baltic)
+ 'holds': [('1929-07-30T06:00', 4.4)] + IL['holds'] + [('1929-08-06T14:00', 1.4), ('1929-08-23T10:00', 0.7)]
           + [(t, 3.6 if t == '1929-09-17T13:00' else h) for t, h in US['holds'][1:]] + [('1930-09-08T08:00', 2.0)],
  'stay': IL['stay'], 'speed': IL['speed'], 'cam_speed': IL['cam_speed'], 'passes': IL['passes'], 'z_guess': 7.67, 'ramp': IL['ramp'], 'run_floor': IL['run_floor'], 'tail': 3.0,
- 'captions': IL['captions'][:-1] + [dict(IL['captions'][-1], to='1929-09-17T13:00')]
+ # (the first from 7:00, once the camera has pulled out and is still: no camera move under a caption)
+ 'captions': [dict(IL['captions'][0], **{'from': '1929-07-30T07:00'})] + IL['captions'][1:-1] + [dict(IL['captions'][-1], to='1929-09-17T13:00')]
              + [dict(US['captions'][0], **{'from': '1929-09-17T13:00'})] + US['captions'][1:-1] + [dict(US['captions'][-1], to='1930-10-01T00:00')],
  # The camera closes in and pulls back only over open sea or desert, where there are no names to come and go on the picture:
  # into Eretz Yisroel over the Sinai (in to the closest the map there holds, 38.5, by El Arish, then along with him at that one

@@ -411,7 +411,9 @@ function buildLabels() {
       // (for its dot: the frames around his time there, and the first frame he is there)
       L.rch = reach.slice(); L.f1st = there.indexOf(1); } }
   // every map's own names, in main-map pixels, each kept to the zooms where its map is the one showing
-  const maps = [{ F, tr: (x, y) => [x, y], z0: 0 }, ...LAY.map(L => ({ F: L.F, tr: (x, y) => [L.x0 + L.s * x, L.y0 + L.s * y], z0: (L.z0[0] + L.z0[1]) / 2 }))];
+  // (with the clip's own towns, journey.py 'towns_add': names this map has not, which the clip before had on its last picture: rr1930
+  //  opens on frierdiker_rebbe's Riga, with Mitau, Shavel, Memel, Dvinsk and Pskov)
+  const maps = [{ F: C.towns_add && C.towns_add.length ? { ...F, towns: [...(F.towns || []), ...C.towns_add] } : F, tr: (x, y) => [x, y], z0: 0 }, ...LAY.map(L => ({ F: L.F, tr: (x, y) => [L.x0 + L.s * x, L.y0 + L.s * y], z0: (L.z0[0] + L.z0[1]) / 2 }))];
   const zr = i => [maps[i].z0, i + 1 < maps.length ? maps[i + 1].z0 : Infinity];
   const pts = [...C.places.map(q => [q.x, q.y]), ...(C.marks || []).map(q => [q.x, q.y])];
   const towns = new Map(), fold = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();

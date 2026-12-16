@@ -84,9 +84,28 @@ Pieces so far (one continuous film; each clip opens on the last picture of the o
   off the picture. Checks Dec 16: drawcheck clean (Leningrad and Riga grow to capital size, 1 s each, intended), capnames,
   dotcap and carrycheck none, no camera move under a caption; datenames only names sliding under the date while the
   camera moves. The join with rashab is the same picture. Sent Dec 16 (commit bdb125a5), with the 4-line caption fix.
-- Still to make: the projection switch at Riga (rr1930 is on a Mercator map) (older WW2/1915/1929
-  clips exist in `journeys/` — ru1915, il1929*, rr1930, us1930, pl1939, fr1940, chi1942, pa1947 — made before the
-  current rules; they will need redoing to the same standard when the film reaches them).
+  Dec 16, later: Mitau hidden in it ('towns_hide'): on its last picture Mitau went on into rr1930, where it could only fade
+  out on the picture (its name in the way of Riga's as the camera pulls out). Re-rendered; otherwise frame for frame the same.
+- **The join at Riga, frierdiker_rebbe (w1813, conic) → rr1930 (m1929, Mercator), Dec 16.** rr1930 opens on frierdiker_rebbe's
+  last picture: 'carry' now works across maps of other projections (journey.py carry_from: the camera's zoom turned so the
+  picture has the same km to the pixel where it looks; both north up). The names of that picture are rr1930's too:
+  'towns_add' (Dvinsk, Pskov, Shavel, Memel at w1813's spots and size classes), LATVIA at the same spot ('label_xy'), Riga
+  capital size ('hq'), each name on its side (lastsides). It holds still 1.8 s; `morph_join.py` blends the two renders there,
+  on the video: each point of the picture glides from where the conic map has it to where Mercator has it (40 px at the
+  corners at most, ~0 at Riga), each name whole with its dot (`joinboxes.js` gives the boxes), none under the date, over 1.5 s,
+  as the one look gives way to the other. Then the camera pulls out over the Baltic about the point that stays put ('carry'
+  'pivot'), 2.6 s, and only then the first caption (its 'from' 7:00; 'holds' 4.4 s at 6:00). rr1930 is 197.2 s (was 193.9).
+  journey.py: the camera's flow during a carry no longer slows the first trip (it had made it 4 times slower; the earlier
+  joins were under cam_speed, so they build as before). LITHUANIA at (24.7, 55.3): at frierdiker_rebbe's spot the line to
+  Tilsit ran through it and it was left off the whole Baltic part. Checks: drawcheck 0 fades (the rest as before: Alexandria
+  cut off, Bnei Brak, the route behind the caption in Eretz Yisroel and over the sea, as in the version the owner saw);
+  carrycheck clean. Steps: build frierdiker_rebbe, `CLIP=frierdiker_rebbe node lastnames.js`, build rr1930,
+  `CLIP=rr1930 node joinboxes.js`, render both, then in WORK/design `python3 -I REPO/work/video/design/journey/morph_join.py
+  frierdiker_rebbe rr1930 out/frierdiker_rebbe.mp4 out/rr1930.mp4 REPO/work/video/design/journey/rr1930.mp4` (it encodes
+  as the clips are compressed).
+- Still to make: the rest of rr1930 is as the owner last saw it (Dec 14), on the older rules in places (moves under
+  captions on the long journeys). Older WW2 clips exist in `journeys/` — us1930, pl1939, fr1940, chi1942, pa1947 — made
+  before the current rules; they will need redoing to the same standard when the film reaches them.
 
 ### OPEN (Dec 15)
 
