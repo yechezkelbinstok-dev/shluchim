@@ -6,7 +6,8 @@
 #   23 Jun 1794: Minsk, Volhynia, Podolia, Kiev, Chernigov and Poltava as well
 #   Lithuania (Vilna, Kovno, Grodno) from the third partition, 24 Oct 1795 (and Bialystok, Russian from 1807)
 #   and with them all the land of each partition, to the border of the time (OPENED below)
-#   (Bessarabia, Russian from May 1812, is left out: it was added to the Pale only later)
+#   Bessarabia from its annexation, 28 May 1812 (Jewish Encyclopedia, 'Bessarabia'; Jewish Virtual Library: included in the
+#   Pale on annexation). (It was left out here before, as added only later: wrong, and seen once rashab went to Nikolaev.)
 # Lines between provinces are not drawn, only the Pale's outline, so the 1897 inner borders do not show.
 # Output: out/CANVAS_pale.json, [{d: date the version comes, p: polygons in map pixels}]. Run from the work folder's design/:
 #   python3 -I journey/pale_dated.py w1745 /home/user/shetachim/data/history-pale-provinces-1897.geojson
@@ -23,12 +24,12 @@ def to_px(x, y, z=None):
 FROM = {'Mogilevskaya': '1791-12-23', 'Vitebskaya': '1791-12-23', 'Ekaterinoslavskaya': '1791-12-23', 'Khersonskaya': '1791-12-23',
         'Tavricheskaya': '1791-12-23', 'Minskaya': '1794-06-23', 'Volynskaya': '1794-06-23', 'Podolskaya': '1794-06-23',
         'Kiyevskaya': '1794-06-23', 'Chernigovskaya': '1794-06-23', 'Poltavskaya': '1794-06-23',
-        'Vilenskaya': '1795-10-24', 'Kovenskaya': '1795-10-24', 'Grodnenskaya': '1795-10-24'}
+        'Vilenskaya': '1795-10-24', 'Kovenskaya': '1795-10-24', 'Grodnenskaya': '1795-10-24', 'Bessarabskaya': '1812-05-28'}
 PROV = {}
 for f in json.load(open(src))['features']:
     nm = f['properties']['name'].split()[0]
     if nm in FROM: PROV[nm] = shapely.transform(shape(f['geometry']), lambda c: np.stack(to_px(c[:, 0], c[:, 1]), 1)).buffer(0)
-assert len(PROV) == 14, sorted(PROV)
+assert len(PROV) == 15, sorted(PROV)
 F = json.load(open(f'out/{cv}.json'))
 def geo(polys): return unary_union([Polygon(p[0], p[1:]).buffer(0) for p in polys]) if polys else Polygon()
 RU0 = geo([p for f in F['fills'] if f['n'] == 'Russian Empire' for p in f['p']])
@@ -58,7 +59,7 @@ def pale(d):
     if later: open_ = open_.difference(unary_union(later))
     # (a hair over Russia's edge, so the outline runs along its border rather than a pixel inside it)
     return open_.intersection(russia(d).buffer(1.5)).intersection(LAND).buffer(0)
-days = sorted({'1791-12-23', '1794-06-23'} | {e['d'] for e in EV if e['d'] > '1791-12-23' and e['d'] < '1812-01-01'})
+days = sorted({'1791-12-23', '1794-06-23', '1812-05-28'} | {e['d'] for e in EV if e['d'] > '1791-12-23' and e['d'] < '1812-01-01'})
 out, prev = [], None
 for d in days:
     g = pale(d).simplify(0.6)

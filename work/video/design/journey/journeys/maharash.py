@@ -17,6 +17,8 @@
 
 JOURNEY = {
  'canvas': 'w1813', 'north_up': True, 'sharp': 1.25, 'simplify': 0.4, 'smooth': 2,
+ # (the camera kept to the map's height when this piece was made: w1813 grew 400 px south later, extend_south.py)
+ 'clamp_h': 2656,
  'tint': {'Russian Empire': '#b9d2ac', 'Polish-Lithuanian Commonwealth': '#f1d0c2', 'Duchy of Warsaw': '#f1d0c2', 'Austria': '#efe0b4',
           'Kingdom of Prussia': '#c9d7ec', 'Duchy of Courland': '#e4e4d2', 'Kingdom of Sweden': '#e6dcef', 'Principality of Moldavia': '#e2d4ea',
           'Ottoman Empire': '#dccbe8', 'Crimean Khanate': '#e6d8c4',

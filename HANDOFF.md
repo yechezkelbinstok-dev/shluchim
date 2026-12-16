@@ -37,15 +37,28 @@ Pieces so far (one continuous film; each clip opens on the last picture of the o
 - `work/video/design/journey/journeys/maharash.py` → `maharash.mp4` (0:31, 1866-1882, no journey: his dot stays in
   Lubavitch; the timeline's four captions. His trips then (France 1868, Peterburg, spas) are not the kind the film shows,
   and he did not go to the Rashab's wedding in Avrutch (his health). Easy to add one if the owner wants)
-- `work/video/design/journey/journeys/rashab.py` → `rashab.mp4` (1:34, 1882-1920): the timeline's captions 37-43; one
-  journey, the 1915 move Lubavitch → Orel → Rostov (the same legs and days as ru1915). Still on the w1813 map, with the
-  1915 occupation borrowed from the w1915 map ('fills_add', zones1915 with 'canvas': w1915; same projection and scale, so
-  only shifted). The war is on the map only in 1915 (zones 'show': in while the camera is still on Lubavitch, out once it is
-  on Rostov). The T'chum ends 2 April 1917 ('pale_end'; off the picture). The map ends ~170 px south of Rostov, so the
-  end is close on Rostov (zoom 2.5): from further out the camera, kept on the map, left Rostov under the caption.
-  RUSSIAN EMPIRE glides, off the picture, to the middle of the war view and back east. Known: the line from Lubavitch to
-  Rudnia (NE) runs through Lubavitch's name for ~2 s as he leaves (as in ru1915); Rostov's name grows to capital size as
-  he settles there (1 s, intended, as Lubavitch's in mitteler_rebbe)
+- `work/video/design/journey/journeys/rashab.py` → `rashab.mp4` (1882-1920; 1:34 as sent Dec 16, ~1:43 after the Dec 16
+  fixes): the timeline's captions 37-43; one journey, the 1915 move Lubavitch → Orel → Rostov (the same legs and days as
+  ru1915). Still on the w1813 map, with the 1915 occupation borrowed from the w1915 map ('fills_add', zones1915 with
+  'canvas': w1915; same projection and scale, so only shifted). The war is on the map only in 1915 (zones 'show': in on
+  1 March 1915 with Galicia off the picture, out once the camera is on Rostov). RUSSIAN EMPIRE glides, off the picture, to
+  the middle of the war view and back east. Known: the line from Lubavitch to Rudnia (NE) runs through Lubavitch's name for
+  ~2 s as he leaves (as in ru1915); Rostov's name grows to capital size as he settles there (1 s, intended).
+  Owner, Dec 16, on the sent version: (1) "Why didn't you go to by where the Rebbe is born and when the family moved when
+  father became rabbi": the camera now goes out wide and down to Nikolaev for the birth caption (1902), on to
+  Yekaterinoslav for the 1909 one, then out to the war (views nik, yek and the wide in-betweens swide, ewide; 'safe_at'
+  lets his dot, in Lubavitch, be off the picture then). No line is drawn (the dot is the Rebbe Rashab's; easy to add one).
+  Nikolaev and Yekaterinoslav are map towns from 1897 (TOWN_FROM), middle size. w1813 was 20 px too short for Nikolaev:
+  extend_south.py made it 400 px taller at the bottom without moving anything (older pieces keep 'clamp_h': 2656).
+  (2) "why when it zooms in the German color disappears": the October 1915 areas ('fills_add') were painted under the
+  map's own dated pieces, which covered them once the advance ended (the zone masks stop then); journey.html now paints
+  them after the pieces. (3) "make the pale disappear when it was de facto gone": the T'chum's outline and name now go on
+  19 Aug 1915 (the wartime permit for Jews to live in towns outside it; design/README.md had settled this for the 1915
+  map), as the front comes east, in the war view.
+  Going south showed old faults of the map there, now fixed (fix_south.py): the coast from the Dniester to the Dnieper
+  still Ottoman and a patch between the Bug and the Dnieper in no country (both Russian from 1792), bits of Moldavia and
+  the Ottomans inside Bessarabia (Russian from 1812), border lines along them; and the T'chum now has Bessarabia (in it
+  from 1812; pale_dated.py had left it out).
 - Still to make: the Frierdiker Rebbe (from Rostov 1920; needs a post-1918 map) (older WW2/1915/1929
   clips exist in `journeys/` — ru1915, il1929*, rr1930, us1930, pl1939, fr1940, chi1942, pa1947 — made before the
   current rules; they will need redoing to the same standard when the film reaches them).
@@ -184,8 +197,10 @@ timeout 2500 python3 -I journey.py rashab           # needs out/zones1915.bin (p
   --pieces 32` → WORK/design/out/X.mp4 (a 404 for w1813_wateralpha.png is harmless); compress with
   `ffmpeg -c:v libx264 -preset slow -crf 22 -pix_fmt yuv420p -movflags +faststart`, copy into
   work/video/design/journey/, commit, send.
-- The maps, if they ever need remaking: `dated_clio.py REPO w1745|w1813` and
-  `journey/pale_dated.py w1745 data/history-pale-provinces-1897.geojson`, run in WORK/design.
+- The maps, if they ever need remaking: `dated_clio.py REPO w1745|w1813`, then for w1813 `fix_south.py w1813`, then
+  `journey/pale_dated.py w1745|w1813 data/history-pale-provinces-1897.geojson`, then `dated_1920s.py w1813` (the borders of
+  1929 on 30 Dec 1922, for the Frierdiker Rebbe's pieces), run in WORK/design. `journey/extend_south.py w1813 400` made the
+  map taller (Dec 16; frames.json has the new size and centre). The tar in built/ has the maps as they now are.
 
 ## 4. Other parts of the project (not active now)
 - **The live map site** (`web/`, built by `scripts/`): see `docs/PLAN.md` and the archive for its rules (head shliach

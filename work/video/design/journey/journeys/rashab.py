@@ -60,10 +60,10 @@ JOURNEY = {
            ('1893-09-11T18:00', '1897-09-10T06:00', 2.2), ('1897-09-10T06:00', '1897-09-10T18:00', 1.0),
            ('1897-09-10T18:00', '1897-09-12T06:00', 0.6), ('1897-09-12T06:00', '1897-09-12T18:00', 1.0),
            ('1897-09-12T18:00', '1897-09-14T06:00', 0.6), ('1897-09-14T06:00', '1897-09-14T18:00', 1.0),
-           ('1897-09-14T18:00', '1902-04-18T06:00', 2.4), ('1902-04-18T06:00', '1902-04-18T18:00', 1.0),
-           ('1902-04-18T18:00', '1909-03-01T00:00', 2.2), ('1909-03-01T00:00', '1909-09-01T00:00', 4.2),
+           ('1897-09-14T18:00', '1902-04-18T06:00', 6.4), ('1902-04-18T06:00', '1902-04-18T18:00', 1.0),
+           ('1902-04-18T18:00', '1909-03-01T00:00', 4.0), ('1909-03-01T00:00', '1909-09-01T00:00', 4.2),
            # (out to the war in the first half of 1915, then the advance at a steady pace, in 10-day pieces as in ru1915)
-           ('1909-09-01T00:00', '1915-03-01T00:00', 2.2), ('1915-03-01T00:00', '1915-07-10T00:00', 3.8)] +
+           ('1909-09-01T00:00', '1915-03-01T00:00', 4.4), ('1915-03-01T00:00', '1915-07-10T00:00', 4.2)] +
           [(f'1915-{a}T00:00', f'1915-{b}T00:00', 8.0 / 9) for a, b in zip(['07-10', '07-20', '07-30', '08-09', '08-19', '08-29', '09-08', '09-18', '09-28'],
                                                                             ['07-20', '07-30', '08-09', '08-19', '08-29', '09-08', '09-18', '09-28', '10-08'])] +
           [('1915-10-08T00:00', '1915-10-20T00:00', 3.0), ('1915-10-20T00:00', '1915-10-24T11:00', 5.4),
@@ -92,10 +92,20 @@ JOURNEY = {
  # move under a caption, and none of the names round Lubavitch stands under the date: Dvinsk did in a wider view of the
  # way to Orel, and went at the join)
  'views': {'lub': (29.4, 54.5, 31.8, 55.7, 2.0), 'war': (22.35, 51.32, 32.95, 56.58),
-           'orel': (35.2, 52.2, 36.9, 53.7, 2.1), 'south': (34.0, 49.0, 39.5, 53.4), 'rostov': (38.3, 46.9, 41.0, 48.1, 2.5)},
- 'camera': [('1882-09-26T12:00', 'lub'), ('1915-03-01T00:00', 'lub', 0.0), ('1915-07-10T00:00', 'war', 1.0),
+           'orel': (35.2, 52.2, 36.9, 53.7, 2.1),
+           # (Nikolaev for the Rebbe's birth, Yekaterinoslav for the family's move there: the owner, Dec 16, "Why didn't you go to
+           #  by where the Rebbe is born and when the family moved when father became rabbi")
+           'nik': (30.6, 46.2, 33.4, 47.6, 1.8), 'yek': (33.9, 47.95, 36.2, 49.15, 2.1),
+           # (out wide on the way from Lubavitch to Nikolaev, and from Yekaterinoslav to the war: a close camera sweeping the
+           #  whole way took 9-10 s; the second far enough east that Galicia, where the war comes onto the map on 1 March 1915,
+           #  is off the picture then)
+           'swide': (30.4, 50.3, 32.6, 51.5, 1.0), 'ewide': (31.9, 50.6, 34.1, 51.8, 1.3), 'south': (34.0, 49.0, 39.5, 53.4), 'rostov': (38.3, 46.9, 41.0, 48.1, 2.5)},
+ 'camera': [('1882-09-26T12:00', 'lub'), ('1900-01-01T00:00', 'swide', 0.5), ('1902-04-18T06:00', 'nik', 1.0), ('1909-03-01T00:00', 'yek', 1.0),
+            ('1913-09-01T00:00', 'ewide', 0.5), ('1915-07-10T00:00', 'war', 1.0),
             ('1915-10-08T00:00', 'war', 0.0), ('1915-10-20T00:00', 'lub', 1.0), ('1915-10-24T11:00', 'orel', 0.0),
             ('1915-11-02T14:00', 'south', 0.0), ('1915-11-03T10:00', 'rostov', 1.0)],
+ # (his dot stays in Lubavitch while the camera is away at Nikolaev and Yekaterinoslav: not pulled back to it then)
+ 'safe_at': [('1897-09-14T18:00', '1915-07-10T00:00', (-9, -9, 10, 10))],
  'cut_min': 20,
  'cam_sigma2': 0.3, 'ydrop': 0, 'zmax': 3.0, 'fit': (0.8, 0.78),
  'country_middle': False,
@@ -108,15 +118,17 @@ JOURNEY = {
  #  country is clearly on the picture)
  'labels_add': [('RUSSIAN EMPIRE', 36.887, 56.223, '1882-09-26T00:00', [('1915-04-01T00:00', 28.3, 52.3), ('1915-10-22T00:00', 36.0, 53.9)]),
                 ('GERMAN EMPIRE', 21.395, 54.351, '1882-09-26T00:00'), ('AUSTRIA-HUNGARY', 22.601, 48.601, '1882-09-26T00:00'),
-                ('T’CHUM HAMOSHAV', 30.1, 51.2, '1882-09-26T00:00', [], '1917-04-02T00:00')],
- # (the T'chum ends with the Provisional Government's decree of 20 March 1917 (2 April in today's calendar): its outline and name
- #  go then, off the picture, which is on Rostov)
- 'pale': 'out/w1813_pale.json', 'labels_style': {'T’CHUM HAMOSHAV': 'pale'}, 'pale_end': '1917-04-02',
+                ('T’CHUM HAMOSHAV', 30.1, 51.2, '1882-09-26T00:00', [], '1915-08-19T00:00')],
+ # (the T'chum ends in effect on 19 August 1915, when, the war having driven Jews east in their hundreds of thousands, the
+ #  Ministry of the Interior lets them live in the towns outside it (Wikipedia, Pale of Settlement; formally abolished only in
+ #  1917): its outline and name go then, as the front comes east (the owner, Dec 16: "make the pale disappear when it was de
+ #  facto gone"; design/README.md had it so for the 1915 map)
+ 'pale': 'out/w1813_pale.json', 'labels_style': {'T’CHUM HAMOSHAV': 'pale'}, 'pale_end': '1915-08-19',
  'pale_fixed': True,
  'key': ['Lubavitch', 'Rostov'],
  # (the Chabad capital, drawn biggest: Lubavitch, then Rostov from when he settles there)
  'hq': [('1882-09-26T00:00', 'Lubavitch'), ('1915-11-03T10:00', 'Rostov')],
  'importance': ['Lubavitch', 'Rostov', 'Orel'],
- 'tiers': {'Lubavitch': 'mid', 'Liozna': 'mid', 'Vitebsk': 'mid', 'Liadi': 'mid', 'Moskva': 'mid', 'Peterburg': 'mid'},
+ 'tiers': {'Nikolaev': 'mid', 'Yekaterinoslav': 'mid', 'Lubavitch': 'mid', 'Liozna': 'mid', 'Vitebsk': 'mid', 'Liadi': 'mid', 'Moskva': 'mid', 'Peterburg': 'mid'},
  'small': ['Orel'],
 }

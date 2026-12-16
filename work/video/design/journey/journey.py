@@ -20,6 +20,10 @@ TOWN_FROM = {
     # founded 18 Feb 1929 by about forty young settlers of Bnei Binyamin (Wikipedia; Encyclopaedia Judaica): in the summer of
     # 1929 a new moshava, not yet a town; left off the maps of that year
     'Netanya': '1930-01-01',
+    # the Rebbe's birthplace (11 Nissan 5662) and his family's town from 1909 (his father Rav there): rashab goes to each for
+    # its caption (the owner, Dec 16); named from just after the Tomchei Tmimim captions, while the camera is still on
+    # Lubavitch, far from both (so they never come in on the picture), and not at all on the maps of the pieces before
+    'Nikolaev': '1897-09-15', 'Yekaterinoslav': '1897-09-15',
 }
 
 # Towns on the 1929-30 maps only because he passed them once (the owner, Dec 14: Le Havre "should not always be marked as an
@@ -732,6 +736,9 @@ def tier_sched(J, stops):
 
 def build(J):
     S = {s['name']: s for s in json.load(open('frames.json'))}[J['canvas']]; W, H = S['W'], S['H']
+    # (the height the camera may use: the map's own, or less for a piece made before the map grew (extend_south.py: w1813 400 px
+    #  taller for Nikolaev, Dec 16; mitteler_rebbe, tzemach_tzedek and maharash keep the old 2656 so they stay as rendered))
+    HC = J.get('clamp_h', H)
     T = Transformer.from_crs('EPSG:4326', S['proj'], always_xy=True); xc, yc = T.transform(*S['center']); k = S['k'] / 1000
     I = Transformer.from_crs(S['proj'], 'EPSG:4326', always_xy=True)
     def lonlat(x, y): return I.transform((x - W / 2) / k + xc, yc - (y - H / 2) / k)
@@ -1004,7 +1011,7 @@ def build(J):
         return z
     def box_cam(b):
         bw, bh = max(b[2] - b[0], 1), max(b[3] - b[1], 1); fw, fh = J.get('fit', (0.72, 0.62)); z = min(SW * fw / bw, SH * fh / bh)
-        z = min(max(z, max(SW / W, SH / H)), J.get('zmax', 1.5), zcap((b[0] + b[2]) / 2, (b[1] + b[3]) / 2))
+        z = min(max(z, max(SW / W, SH / HC)), J.get('zmax', 1.5), zcap((b[0] + b[2]) / 2, (b[1] + b[3]) / 2))
         return np.array([(b[0] + b[2]) / 2, (b[1] + b[3]) / 2 + J.get('ydrop', 40) / z, math.log(z)])
     LB = [box_cam(J.get('box_override', {}).get(i, L['box'])) for i, L in enumerate(legs)]
     def trans_dur(a, b):                                # seconds a move from view a to view b needs (smoothstep), to stay under cam_speed
@@ -1036,9 +1043,9 @@ def build(J):
                 # kept to what the map can show (as the final camera is below), so a move never starts pinned at the map's edge
                 # and then rushes to catch up
                 if J.get('north_up'): lo_, la_ = lonlat(cx, cy); a_ = px(lo_, la_); b_ = px(lo_, la_ + 0.05); r = -math.atan2(b_[0] - a_[0], -(b_[1] - a_[1]))
-                cr, sr = abs(math.cos(r)), abs(math.sin(r)); z = max(math.exp(lz), (SW * cr + SH * sr) / W, (SW * sr + SH * cr) / H)
+                cr, sr = abs(math.cos(r)), abs(math.sin(r)); z = max(math.exp(lz), (SW * cr + SH * sr) / W, (SW * sr + SH * cr) / HC)
                 hx, hy = (SW / 2 * cr + SH / 2 * sr) / z, (SW / 2 * sr + SH / 2 * cr) / z
-                return np.array([min(max(cx, hx), W - hx), min(max(cy, hy), H - hy), math.log(z)])
+                return np.array([min(max(cx, hx), W - hx), min(max(cy, hy), HC - hy), math.log(z)])
             VS = [(D(e[0]), view(J['views'][e[1]])) for e in J['camera']]; LEAD = [e[2] if len(e) > 2 else 0.5 for e in J['camera']]
             # (a fourth number lets one move go faster than cam_speed, by that much: a zoom over open sea or desert, where nothing
             #  but the land itself slides by; the legs under way are then held to that move's own limit (camera.lim). rr1930:
@@ -1085,7 +1092,7 @@ def build(J):
                 cx, cy, lz = cam[:, 0], cam[:, 1], cam[:, 2]; r = np.zeros(NF)
                 if J.get('north_up'):
                     lo_, la_ = lonlat(cx, cy); a_ = np.array(px(lo_, la_)); b_ = np.array(px(lo_, np.asarray(la_) + 0.05)); r = -np.arctan2(b_[0] - a_[0], -(b_[1] - a_[1]))
-                cr, sr = np.abs(np.cos(r)), np.abs(np.sin(r)); z = np.maximum(np.exp(lz), np.maximum((SW * cr + SH * sr) / W, (SW * sr + SH * cr) / H))
+                cr, sr = np.abs(np.cos(r)), np.abs(np.sin(r)); z = np.maximum(np.exp(lz), np.maximum((SW * cr + SH * sr) / W, (SW * sr + SH * cr) / HC))
                 c_, s_ = np.cos(r), np.sin(r); dx, dy = hxy[:, 0] - cx, hxy[:, 1] - cy; x = z * (c_ * dx - s_ * dy); y = z * (s_ * dx + c_ * dy)
                 ex = np.where(x < bx0, bx0 - x, np.where(x > bx1, bx1 - x, 0.0)); ey = np.where(y < by0, by0 - y, np.where(y > by1, by1 - y, 0.0))
                 for m_, q_, bx_ in KI:
@@ -1108,8 +1115,8 @@ def build(J):
             if J.get('north_up'):                            # turn the map so north is up where the camera looks
                 lo_, la_ = lonlat(cx, cy); a_ = px(lo_, la_); b_ = px(lo_, la_ + 0.05); r = -math.atan2(b_[0] - a_[0], -(b_[1] - a_[1]))
             cr, sr = abs(math.cos(r)), abs(math.sin(r))
-            z = max(math.exp(lz), (SW * cr + SH * sr) / W, (SW * sr + SH * cr) / H); hx, hy = (SW / 2 * cr + SH / 2 * sr) / z, (SW / 2 * sr + SH / 2 * cr) / z
-            out_cam.append([round(min(max(cx, hx), W - hx), 2), round(min(max(cy, hy), H - hy), 2), round(z, 5), round(r, 5)])
+            z = max(math.exp(lz), (SW * cr + SH * sr) / W, (SW * sr + SH * cr) / HC); hx, hy = (SW / 2 * cr + SH / 2 * sr) / z, (SW / 2 * sr + SH / 2 * cr) / z
+            out_cam.append([round(min(max(cx, hx), W - hx), 2), round(min(max(cy, hy), HC - hy), 2), round(z, 5), round(r, 5)])
         return out_cam
 
     CARRY = carry_from(J, px)
