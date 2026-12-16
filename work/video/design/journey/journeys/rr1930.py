@@ -58,17 +58,19 @@ JOURNEY = {
  # Riga at the end, it sat under the caption and was left off (the owner, Dec 14: "is the center of Poland not visible when
  # he goes back to Riga? Shouldn't the country name be shown?")
  'label_xy': {'POLAND': (23.29, 51.8),
-              # (LATVIA where frierdiker_rebbe has it, on the picture at the join; LITHUANIA and ESTONIA just off it there, so they
-              #  come in at the edges as the camera pulls out. LITHUANIA east of where that clip has it: there the line to Tilsit
-              #  ran through it, over the whole Baltic view, and it was left off)
+              # (ESTONIA just off the picture at the join with frierdiker_rebbe, so it comes in at the edge as the camera pulls out)
               'ESTONIA': (26.0, 58.75)},
  # (LATVIA and LITHUANIA there at the start, and from 15 Aug 1929, the camera over Eretz Yisroel, where they stand as he comes
- #  home to Riga: LATVIA east of Riga, where Riga's name, the capital's size, had taken its spot, and LITHUANIA east of the line
- #  from Berlin. So both are on the last picture, which journeys/poland.py opens on: a name not on it could only come in on the
+ #  home to Riga: LATVIA in the east of the country (Latgale), clear of Riga's name, the capital's size, which takes its middle
+ #  (at (26.5, 56.6) and (26.95, 56.3) the two still met as the camera came in far out), and LITHUANIA in the middle of the
+ #  country, just east of the line from Berlin (the owner, Dec 16, of it at (25.0, 55.45), against the border: "Why is this to
+ #  the side"). LITHUANIA spaced a little closer ('labels_tight'): at the usual spacing it is wider than the land between the
+ #  line and the border as the camera holds further out on the way in (186-188 s), and the line ran through its L. So both are on the last picture, which journeys/poland.py opens on: a name not on it could only come in on the
  #  picture there, and Latvia is on it until 1933)
  'labels_hide': ['LATVIA', 'LITHUANIA'],
- 'labels_add': [('LATVIA', 25.6, 57.25, IL['start'], [('1929-08-15T00:00', 26.5, 56.6)]),
-                ('LITHUANIA', 24.7, 55.3, IL['start'], [('1929-08-15T00:00', 25.0, 55.45)])],
+ 'labels_add': [('LATVIA', 25.6, 57.25, IL['start'], [('1929-08-15T00:00', 27.0, 56.2)]),
+                ('LITHUANIA', 24.7, 55.3, IL['start'], [('1929-08-15T00:00', 24.5, 55.18)])],
+ 'labels_tight': ['LITHUANIA'],
  # (Worcester in the stops' own type, not the smaller: the owner, Dec 14, "why is Worcester so small")
  # the sides of the names round Tel Aviv, so all five have room at the one zoom the camera keeps over Eretz Yisroel (Tel Aviv
  # upper left, Yaffo left, Mikveh Yisroel lower left, clear of the line to Lod, Bnei Brak lower right, Petach Tikva upper

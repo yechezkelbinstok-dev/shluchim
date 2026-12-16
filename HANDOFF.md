@@ -115,7 +115,12 @@ Pieces so far (one continuous film; each clip opens on the last picture of the o
   colour from a date on (planned: Germany rr1930's blue until the eve of the war, then the war's steel grey, the change made
   with the camera close on Otvotsk). (3) rr1930: LATVIA and LITHUANIA were off its last picture (Riga's capital-size name
   took LATVIA's spot, the Berlin line ran through LITHUANIA), so both now glide while the camera is over Eretz Yisroel
-  (15 Aug 1929) to (26.5, 56.6) and (25.0, 55.45); rr1930 is rebuilt with this but NOT re-rendered: re-render it, re-run the
+  (15 Aug 1929) to (27.0, 56.2), Latgale, clear of Riga's name even as the camera comes in far out, and (24.5, 55.18), the
+  middle of Lithuania just east of the line (the owner, Dec 16, of it at (25.0, 55.45) against the border: "Why is this to
+  the side"), with LITHUANIA spaced closer ('labels_tight') so the line misses its L at 186-188 s. Its last picture is then
+  Berlin, Dvinsk, GERMANY, Königsberg, LATVIA, LITHUANIA, Leipzig, Memel, POLAND, Pskov, Riga, SOVIET UNION, Vilna, WHITE
+  RUSSIA (Vilna in place of Kovno). Spots were tried on copies of the built clip (patch the last glide in
+  out/rr1930_clip.json, run labdbg and shootj on the copy) rather than rebuilding for each; rr1930 is rebuilt with this but NOT re-rendered: re-render it, re-run the
   morph from frierdiker_rebbe, then the 6a→rr1930 join is as before (their start spots are unchanged). Plan for poland.py:
   canvas w1939, layers as pl1939 but w1939pl at (3.9, 5.0); carry from rr1930 (towns_add Dvinsk, Pskov, Memel, Leipzig);
   same colours as rr1930; captions 54 (Paris, caption only), 55's three steps, then pl1939's five as the owner approved
