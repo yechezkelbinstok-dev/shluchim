@@ -934,6 +934,19 @@ function dashLeg(d0, e, s, P_, len) { if (e - d0 < 1e-6) return;
   // (a dot line's new dots, the flight's, grow in size: a dash that short is all round cap, so it came in whole and went out
   // whole each time the zoom crossed the point, flickering along the 1947 flight as the camera moved on the way home)
   g.stroke(full); if (gr > 0.01) { const lw = g.lineWidth; if (len < 1) g.lineWidth = lw * gr; g.stroke(part); g.lineWidth = lw; } }
+// (dashLeg's dashes along a line of map points of its own, the carried line of the clip before ('carry'), from its start as
+// dashLeg's are from the leg's: the same dashes as on that clip's last picture)
+function dashPts(P0, s, P_, len) { if (P0.length < 2) return; const cum = [0]; for (let i = 1; i < P0.length; i++) cum.push(cum[i - 1] + Math.hypot(P0[i][0] - P0[i - 1][0], P0[i][1] - P0[i - 1][1]));
+  const e = cum[cum.length - 1], Lm = 2 ** Math.ceil(Math.log2(P_ / s)), gr = ease((Lm * s - 1.375 * P_) / (0.625 * P_)), h = len / 2 / s;
+  const at = d => { let i = 1; while (i < cum.length - 1 && cum[i] < d) i++; const u = (d - cum[i - 1]) / Math.max(1e-9, cum[i] - cum[i - 1]); return W2S(lerp(P0[i - 1][0], P0[i][0], u), lerp(P0[i - 1][1], P0[i][1], u)); };
+  const full = new Path2D(), part = new Path2D();
+  const add = (q, a, b) => { a = Math.max(a, 0); b = Math.min(b, e); if (b - a < 1e-6) return; const p0 = at(a); q.moveTo(p0[0], p0[1]);
+    for (let i = 0; i < cum.length; i++) if (cum[i] > a && cum[i] < b) { const p = W2S(P0[i][0], P0[i][1]); q.lineTo(p[0], p[1]); }
+    const p1 = at(b); q.lineTo(p1[0], p1[1]); };
+  for (let k = Math.ceil(-h / Lm); k * Lm <= e + h; k++) { const c = k * Lm; const p = at(Math.min(e, Math.max(0, c)));
+    if (p[0] < -60 || p[0] > SW + 60 || p[1] < -60 || p[1] > SH + 60) continue;
+    if (k % 2) { if (gr > 0.01) add(part, c - h * gr, c + h * gr); } else add(full, c - h, c + h); }
+  g.stroke(full); if (gr > 0.01) { const lw = g.lineWidth; if (len < 1) g.lineWidth = lw * gr; g.stroke(part); g.lineWidth = lw; } }
 // how much of a leg's line is drawn at frame f: all of it, or, in a clip with 'route_fade' [hold, fade] (s), going once its
 // trip is done: held for 'hold' after he gets to the end of the trip's last leg, then faded out over 'fade'
 let RF = null;
@@ -979,6 +992,8 @@ function draw(t) {
   const C1 = C.carry && (() => { const [x0, y0] = pointAt(C.frames.dist[0]); return Math.hypot(x0 - C.carry.dot[0], y0 - C.carry.dot[1]) < 1.5 && !C.carry.dot_col; })();
   if (CA > 0.004) { g.save(); g.lineCap = 'round'; g.lineJoin = 'round'; g.globalAlpha = CA;
     for (const sg of C.carry.segs) { const pts = sg.pts.map(p => W2S(p[0], p[1]));
+      if (sg.mode === 'sea' || sg.mode === 'air') { const sea = sg.mode === 'sea'; g.shadowColor = 'rgba(40,18,10,0.3)'; g.shadowBlur = 5; g.shadowOffsetY = 1.5;
+        g.strokeStyle = sg.col || ROUTE; g.lineWidth = sea ? 4 : 4.5; dashPts(sg.pts, s, sea ? 8 : 6, sea ? 10 : 0.01); continue; }
       g.shadowColor = 'transparent'; g.strokeStyle = 'rgba(250,247,240,0.6)'; g.lineWidth = 10; line(g, pts); g.stroke();
       g.shadowColor = 'rgba(40,18,10,0.3)'; g.shadowBlur = 5; g.shadowOffsetY = 1.5; g.strokeStyle = sg.col || ROUTE; g.lineWidth = 5.5; line(g, pts); g.stroke(); }
     g.restore(); }

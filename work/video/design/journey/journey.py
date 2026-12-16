@@ -702,7 +702,9 @@ def carry_from(J, px):
         # (none if that clip lets its last trip's line go too, 'fade_last': tzemach_tzedek ends with no line on the map)
         if str(L['trip']) != str(cr.get('trip')) or P.get('fade_last'): continue
         pts = [mv(*p) for p, d in zip(P['path'], D) if L['d0'] - 1e-6 <= d <= L['d1'] + 1e-6]
-        if len(pts) > 1: segs.append({'pts': [[round(a, 1), round(b, 1)] for a, b in pts], 'col': L.get('col')})
+        # (with the leg's way of going: a sea or air leg stays dashed, as it is on that clip's last picture; 6c's ship into New
+        #  York came over solid into 6d)
+        if len(pts) > 1: segs.append({'pts': [[round(a, 1), round(b, 1)] for a, b in pts], 'col': L.get('col'), 'mode': L.get('mode')})
     # (his dot where that clip leaves it, in the colour it is drawn in there: a leg's own colour only while under way along it, as
     #  journey.html draws it; alter_rebbe's grey dot is red again once at Haditch, and mitteler_rebbe opened with it grey, Dec 15)
     de = P['frames']['dist'][-1]; k = min(max(1, int(np.searchsorted(D, de))), len(D) - 1)

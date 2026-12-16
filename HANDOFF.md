@@ -175,6 +175,19 @@ Pieces so far (one continuous film; each clip opens on the last picture of the o
   four capital-size changes (intended), the route behind the flight caption 88-97 s (as pl1939); carrycheck clean. The
   joins: frierdiker_rebbe → rr1930 and rr1930 → poland are map changes, made with morph_join.py (`out/poland_joinboxes.json`
   from `CLIP=poland node joinboxes.js`). Build order: rr1930, `CLIP=rr1930 node lastnames.js`, poland.
+- **6d, france (journeys/france.py, Dec 16), made from fr1940.py:** the Rebbe and Rebbetzin flee Paris (timeline 58-60,
+  and 59, the Frierdiker Rebbe moves into 770). Opens on 6c's last picture (New York harbor, 19 March 1940, 'carry' from
+  poland, trip 'war'), holds 3 s, then one move out over the Atlantic and into France (2-10 s; 'over' and 'france' overlap,
+  so it never stops out at sea: a stop there had FRANCE's name cut off at the right edge, and the page dropped it until the
+  armistice). 'safe_at' turns off the pull towards his dot in Paris until the camera is over France (from 2 s it dragged
+  the camera, still close on New York, across the ocean in a second). Philadelphia added ('towns_add': 6c's map has it, this
+  one not). FRANCE at (1.2, 47.3) (at the map's spot it met Vichy's name coming in); ITALY at (12.5, 43.0) (in the north it
+  stood cut off in the Spain view's top corner and was never shown). 770's caption 22 Sep-15 Nov 1940 gets a 3 s span (at
+  the plain pace it was up 0.7 s). The carried line keeps its leg's way of going: journey.py's carry segs carry 'mode', and
+  journey.html draws a sea or air leg dashed (dashPts, the same dashes as dashLeg's on that clip's last picture). Checks:
+  drawcheck only FRANCE going as VICHY FRANCE and NAZI-OCCUPIED FRANCE come on 28 June (34.5 s, intended); carrycheck
+  clean. Same projection and scale as 6c (w1939/w1940, k=0.2), so the join (morph_join.py poland france) only blends the
+  looks. Build order: poland, `CLIP=poland node lastnames.js`, france.
 - Still to make: the rest of rr1930 is as the owner last saw it (Dec 14), on the older rules in places (moves under
   captions on the long journeys). Older WW2 clips exist in `journeys/` — us1930, pl1939, fr1940, chi1942, pa1947 — made
   before the current rules; they will need redoing to the same standard when the film reaches them.
