@@ -53,14 +53,21 @@ def field(camB):
         dx, dy = dx * (1 - w) + dx[cy_, cx_] * w, dy * (1 - w) + dy[cy_, cx_] * w
     return dx * m, dy * m
 
-last = subprocess.run(['ffmpeg', '-v', 'error', '-sseof', '-0.1', '-i', pv, '-update', '1', '-f', 'image2pipe', '-vcodec', 'png', '-'], capture_output=True, check=True).stdout
-A = cv2.imdecode(np.frombuffer(last, np.uint8), cv2.IMREAD_COLOR).astype(np.float32)
-cap = cv2.VideoCapture(nv); enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{SW}x{SH}', '-r', str(FPS), '-i', '-',
-    '-c:v', 'libx264', '-preset', 'slow', '-crf', '22', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', outp], stdin=subprocess.PIPE)
+# (decoded and encoded with swscale's exact rounding and the renders' own colour space, BT.601, TV range, tagged so: with the
+#  defaults every frame came back 2 levels darker, and the cut from the clip before showed, Dec 16)
+FL = 'accurate_rnd+full_chroma_int+bitexact'
+def decoder(path, extra=()):
+    return subprocess.Popen(['ffmpeg', '-v', 'error', *extra, '-i', path, '-sws_flags', FL, '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-'], stdout=subprocess.PIPE)
+def frame(p_):
+    b = p_.stdout.read(SW * SH * 3); return np.frombuffer(b, np.uint8).reshape(SH, SW, 3) if len(b) == SW * SH * 3 else None
+pa = decoder(pv, ('-sseof', '-0.5')); A = None
+while (q := frame(pa)) is not None: A = q
+pa.wait(); A = A.astype(np.float32)
+dec = decoder(nv); enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{SW}x{SH}', '-r', str(FPS), '-i', '-',
+    '-sws_flags', FL, '-vf', 'scale=out_color_matrix=bt601:out_range=tv', '-colorspace', 'bt470bg', '-color_range', 'tv', '-color_primaries', 'bt470bg',
+    '-color_trc', 'smpte170m', '-c:v', 'libx264', '-preset', 'slow', '-crf', '22', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', outp], stdin=subprocess.PIPE)
 f, worst, fd = 0, 0.0, None
-while True:
-    ok, B = cap.read()
-    if not ok: break
+while (B := frame(dec)) is not None:
     if f < N:
         camB = PB['frames']['cam'][f]
         if fd is None or camB != PB['frames']['cam'][f - 1]: fd = field(camB); worst = max(worst, float(np.hypot(*fd).max()))
@@ -69,5 +76,5 @@ while True:
         Bw = cv2.remap(B.astype(np.float32), X - (1 - s) * dx, Y - (1 - s) * dy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
         B = np.clip((1 - s) * Aw + s * Bw + 0.5, 0, 255).astype(np.uint8)
     enc.stdin.write(B.tobytes()); f += 1
-enc.stdin.close(); enc.wait(); cap.release()
+enc.stdin.close(); enc.wait(); dec.wait()
 print(f'{outp}: {f} frames, the first {N} blended from {prev}; the most a point glides: {worst:.1f} px')

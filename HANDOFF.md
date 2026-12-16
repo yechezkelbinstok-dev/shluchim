@@ -102,7 +102,11 @@ Pieces so far (one continuous film; each clip opens on the last picture of the o
   carrycheck clean. Steps: build frierdiker_rebbe, `CLIP=frierdiker_rebbe node lastnames.js`, build rr1930,
   `CLIP=rr1930 node joinboxes.js`, render both, then in WORK/design `python3 -I REPO/work/video/design/journey/morph_join.py
   frierdiker_rebbe rr1930 out/frierdiker_rebbe.mp4 out/rr1930.mp4 REPO/work/video/design/journey/rr1930.mp4` (it encodes
-  as the clips are compressed).
+  as the clips are compressed). Colour: ffmpeg's default RGB round trip darkened the blended clip by ~2 levels, so the cut
+  from 6a showed (mean difference 2.2 against 0.0-0.2 between frames). morph_join.py now decodes and encodes with
+  `-sws_flags accurate_rnd+full_chroma_int+bitexact`, BT.601 TV range, tagged bt470bg/smpte170m; the round trip is then
+  0.05 of a level. 6a (frierdiker_rebbe.mp4) re-rendered with Mitau hidden (it faded on screen at the start of rr1930
+  as the camera pulled out, under Riga's name).
 - Still to make: the rest of rr1930 is as the owner last saw it (Dec 14), on the older rules in places (moves under
   captions on the long journeys). Older WW2 clips exist in `journeys/` — us1930, pl1939, fr1940, chi1942, pa1947 — made
   before the current rules; they will need redoing to the same standard when the film reaches them.
