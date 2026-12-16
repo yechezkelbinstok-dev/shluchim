@@ -26,7 +26,10 @@ JOURNEY = {
  'canvas': 'w1813', 'north_up': True, 'sharp': 1.25, 'simplify': 0.4, 'smooth': 2,
  # (the camera kept to the map's height when this piece was made: w1813 grew 400 px south later, extend_south.py)
  'clamp_h': 2656,
- 'tint': {'Russian Empire': '#b9d2ac', 'Polish-Lithuanian Commonwealth': '#f1d0c2', 'Duchy of Warsaw': '#f1d0c2', 'Austria': '#efe0b4',
+ # (the Kingdom of Poland, 1815 to the Germans' coming in 1915: Russia's, the Tsar its king, but its own kingdom with its own
+ #  laws, outside the T'chum; in Russia's colour a shade lighter, with its own border and name (the owner, Dec 16))
+ 'own': [('1815-06-09', 'Duchy of Warsaw', 'Russian Empire', 'Kingdom of Poland', None)],
+ 'tint': {'Russian Empire': '#b9d2ac', 'Kingdom of Poland': '#d3e3c6', 'Polish-Lithuanian Commonwealth': '#f1d0c2', 'Duchy of Warsaw': '#f1d0c2', 'Austria': '#efe0b4',
           'Kingdom of Prussia': '#c9d7ec', 'Duchy of Courland': '#e4e4d2', 'Kingdom of Sweden': '#e6dcef', 'Principality of Moldavia': '#e2d4ea',
           'Ottoman Empire': '#dccbe8', 'Crimean Khanate': '#e6d8c4',
           'Kingdom of Saxony': '#e6dcef', 'Kingdom of Bavaria': '#f1d0c2', 'Free City of Krakow': '#e4e4d2'},
@@ -121,7 +124,9 @@ JOURNEY = {
  'towns_hide': ['Stockholm'],
  'labels_hide': ['RUSSIAN EMPIRE'],
  'labels_add': [('RUSSIAN EMPIRE', 36.887, 56.223, '1827-11-28T00:00'),
-                ('T’CHUM HAMOSHAV', 30.1, 51.2, '1827-11-28T00:00')],
+                ('T’CHUM HAMOSHAV', 30.1, 51.2, '1827-11-28T00:00'),
+                # (the Kingdom of Poland's name in the part of it on the picture, north-west of Warsaw)
+                ('KINGDOM OF\nPOLAND', 20.4, 52.85, '1827-11-28T00:00')],
  'pale': 'out/w1813_pale.json', 'labels_style': {'T’CHUM HAMOSHAV': 'pale'},
  'pale_fixed': True,
  'key': ['Lubavitch', 'Haditch'],

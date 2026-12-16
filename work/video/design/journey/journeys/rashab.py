@@ -24,7 +24,10 @@
 
 JOURNEY = {
  'canvas': 'w1813', 'north_up': True, 'sharp': 1.25, 'simplify': 0.4, 'smooth': 2,
- 'tint': {'Russian Empire': '#b9d2ac', 'Polish-Lithuanian Commonwealth': '#f1d0c2', 'Duchy of Warsaw': '#f1d0c2', 'Austria': '#efe0b4',
+ # (the Kingdom of Poland, 1815 to the Germans' coming in 1915: Russia's, the Tsar its king, but its own kingdom with its own
+ #  laws, outside the T'chum; in Russia's colour a shade lighter, with its own border and name (the owner, Dec 16))
+ 'own': [('1815-06-09', 'Duchy of Warsaw', 'Russian Empire', 'Kingdom of Poland', '1918-11-11')],
+ 'tint': {'Russian Empire': '#b9d2ac', 'Kingdom of Poland': '#d3e3c6', 'Polish-Lithuanian Commonwealth': '#f1d0c2', 'Duchy of Warsaw': '#f1d0c2', 'Austria': '#efe0b4',
           'Kingdom of Prussia': '#c9d7ec', 'Duchy of Courland': '#e4e4d2', 'Kingdom of Sweden': '#e6dcef', 'Principality of Moldavia': '#e2d4ea',
           'Ottoman Empire': '#dccbe8', 'Crimean Khanate': '#e6d8c4',
           'Kingdom of Saxony': '#e6dcef', 'Kingdom of Bavaria': '#f1d0c2', 'Free City of Krakow': '#e4e4d2',

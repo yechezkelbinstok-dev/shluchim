@@ -171,6 +171,10 @@ function drawWorld(c, m, Fx, base, water, sc) {
     //  the advance ended, when the occupier's colour stops being drawn from the zone masks, which come after the pieces))
     for (const fl of Fx.fills) { let col = tintOf(fl.n); if (!col || !fl.add || WV <= 0) continue;
       if (zo && OCC[fl.n]) col = (C.tint || {})['Russian Empire'] || col; q.globalAlpha = WV; q.fillStyle = soft(col, 0.45); path(q, fl.p); q.fill('evenodd'); }
+    // (a piece drawn as an area of its own ('own'), over the pieces and the 1915 areas in the old holder's colour, under the
+    //  occupier's colour coming in from the zone masks)
+    for (const e of Fx.ev || []) { if (!e.own) continue; const a = evT(e.fe) * (isFinite(e.ownEnd) ? 1 - evT(e.ownEnd) : 1), col = tintOf(e.own);
+      if (a <= 0.002 || !col) continue; q.globalAlpha = a; q.fillStyle = soft(col, 0.45); path(q, e.ownP || e.p); q.fill('evenodd'); }
     q.globalAlpha = 1;
     if (zo) for (const fl of Fx.fills) { if (!OCC[fl.n]) continue; const col = tintOf(fl.n); if (!col) continue;
       zc.setTransform(1, 0, 0, 1, 0, 0); zc.clearRect(0, 0, SW, SH); zc.setTransform(...m); zc.fillStyle = soft(col, 0.45); path(zc, fl.p); zc.fill('evenodd'); zmask(zc, zo[OCC[fl.n]]);
@@ -1109,8 +1113,11 @@ async function init() {
       // (a piece that came to its holder by an earlier change on this map is not painted in that holder's colour before it came:
       // the fills and the earlier change colour it till then. The Prussian partition lands, Prussian from 1793 and 1795, went on
       // to the Duchy of Warsaw in 1807, and the Alter Rebbe's map had all western Poland in Prussia's colour from 1745)
-      for (const e of Fx.ev) e.later = !!e.base && e.from !== e.base && Fx.ev.some(o => o.d < e.d && o.to === e.from); }
-    if (Fx.bver) Fx.bv = Fx.bver.map(v => ({ b: v.b, d: v.d, fe: v.d ? fe(v.d) : -1e9 })); }
+      for (const e of Fx.ev) e.later = !!e.base && e.from !== e.base && Fx.ev.some(o => o.d < e.d && o.to === e.from);
+      // ('own': a piece of the map's own drawn as an area of its own, the Kingdom of Poland from 1815 (journey.py own_from))
+      if (nm === C.canvas) for (const o of C.own || []) for (const e of Fx.ev) if (e.d === o.d && e.from === o.from && e.to === o.to) { e.own = o.as; e.ownP = o.p; e.ownEnd = o.until ? evFrame(o.until) : Infinity; } }
+    if (Fx.bver) { Fx.bv = Fx.bver.map(v => ({ b: v.b, d: v.d, fe: v.d ? fe(v.d) : -1e9 }));
+      if (nm === C.canvas) for (const o of C.own || []) for (const v of Fx.bv) if (v.d === o.d) v.b = v.b.concat(o.b); } }
   if (C.pale && C.pale.length) PV = C.pale.map(v => ({ p: v.p, d: v.d, fe: evFrame(v.d) }));
   // (the pushes' windows: from the day ('after') or ending on it ('before'); the border version and the T'chum's line of that
   // day come with the push, the T'chum's as the push ends)

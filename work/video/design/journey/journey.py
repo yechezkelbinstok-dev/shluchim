@@ -622,6 +622,69 @@ def fills_from(J):
     return {'fills': [{'n': f['n'], 'p': [[[[round(x + ox, 1), round(y + oy, 1)] for x, y in r] for r in poly] for poly in f['p']]} for f in F['fills'] if f['n'] in fa['names']],
             'lines': {k_: [[[round(x + ox, 1), round(y + oy, 1)] for x, y in l] for l in F.get(k_) or []] for k_ in fa.get('lines', [])}}
 
+def own_from(J):
+    """'own': [(date, from, to, name, until)]: a piece of the map's own (a dated change, by its day and the holders it went from and to)
+    drawn as an area of its own in that holder's colour family, named 'name' in 'tint', from the change until 'until' (or for
+    good): the Kingdom of Poland (Congress Poland), the Duchy of Warsaw's land that went to Russia on 9 June 1815, the Tsar its
+    king but its own kingdom with its own laws, outside the T'chum (the owner, Dec 16: "If it's the Kingdom of Poland, then why
+    the fuck does it look like it's the same country?"; "It's fine to be Russia's color, just a bit of a different shade").
+    Its new border is the stretch of the piece's edge far (> 60 px) from every line of the map's border version of that day:
+    the line with the holder (Russia); the stretches where the piece's edge only runs a little off the drawn lines with
+    Prussia, Austria and Krakow (its source differs from theirs by up to 26 px) and its two slivers are left out. The area
+    drawn is the face those lines and the new border close, so its colour ends on the lines as drawn."""
+    from shapely.geometry import LineString, Point, Polygon
+    from shapely.ops import unary_union, polygonize, nearest_points
+    out = []
+    if not J.get('own'): return out
+    CV = json.load(open(f"out/{J['canvas']}.json"))
+    for d, fr, to, name, until in J['own']:
+        E = [e for e in CV.get('events', []) if e['d'] == d and e['from'] == fr and e['to'] == to]
+        assert E, (d, fr, to)
+        BL = [LineString(l) for v in CV.get('bver', []) if v['d'] == d for l in v['b'] if len(l) > 1]
+        B = unary_union(BL)
+        runs = []
+        for e in E:
+            for poly in e['p']:
+                for r in poly[:1]:                  # (its outer edge: the holes in it are slivers of its source)
+                    cur = []
+                    for i in range(len(r) - 1):
+                        a_, b_ = Point(r[i]), Point(r[i + 1])
+                        if B.distance(a_) < 2 and B.distance(b_) < 2 and B.distance(LineString([r[i], r[i + 1]]).interpolate(0.5, normalized=True)) < 2:
+                            if len(cur) > 1: runs.append(cur)
+                            cur = []; continue
+                        if not cur: cur = [list(r[i])]
+                        cur.append(list(r[i + 1]))
+                    if len(cur) > 1: runs.append(cur)
+        runs = [q for q in runs if LineString(q).length > 60 and max(B.distance(Point(p_)) for p_ in q) > 60]
+        ch = True                                   # (runs split where the ring starts, joined again)
+        while ch:
+            ch = False
+            for a_ in runs:
+                for b_ in runs:
+                    if a_ is not b_ and np.hypot(a_[-1][0] - b_[0][0], a_[-1][1] - b_[0][1]) < 0.01:
+                        a_ += b_[1:]; runs.remove(b_); ch = True; break
+                if ch: break
+        lines = []
+        for q in runs:                              # (each end on the drawn line it meets, and a hair past it, so the faces close)
+            for k_, k2 in ((0, 1), (-1, -2)):
+                if B.distance(Point(q[k_])) < 60:
+                    sp = nearest_points(B, Point(q[k_]))[0]; q[k_] = [sp.x, sp.y]
+            ext = [list(q[0]), *q, list(q[-1])]
+            for k_, k2 in ((0, 1), (-1, -2)):
+                dx, dy = q[k_][0] - q[k2][0], q[k_][1] - q[k2][1]; n_ = math.hypot(dx, dy) or 1
+                ext[k_] = [q[k_][0] + 2 * dx / n_, q[k_][1] + 2 * dy / n_]
+            lines.append(ext)
+        piece = unary_union([Polygon(poly[0]) for e in E for poly in e['p'] if len(poly[0]) > 3]).buffer(0)
+        faces = list(polygonize(unary_union(BL + [LineString(q) for q in lines])))
+        K = unary_union([f for f in faces if f.intersection(piece).area > 0.5 * f.area])
+        print(f"own {name}: area {K.area:.0f} against the piece's {piece.area:.0f}, border {sum(LineString(q).length for q in runs):.0f} px")
+        assert abs(K.area / piece.area - 1) < 0.1, 'the face does not match the piece'
+        polys = [K] if K.geom_type == 'Polygon' else list(K.geoms)
+        out.append({'d': d, 'from': fr, 'to': to, 'as': name, 'until': until,
+                    'p': [[[[round(x, 1), round(y, 1)] for x, y in g.exterior.coords]] for g in polys],
+                    'b': [[[round(x, 1), round(y, 1)] for x, y in q] for q in runs]})
+    return out
+
 def carry_from(J, px):
     """'carry': {'clip': NAME, 'trip': TRIP, 'hold': s, 'fade': s}: the clip before this one in the film ends with the line of
     its last trip and its man's dot still drawn. This clip opens on that same picture, so its first frame takes them over
@@ -1336,7 +1399,7 @@ def build(J):
         x0_, y0_ = px(*PO[O['legs'][0]['a']])
         others.append({'at': [round(x0_, 1), round(y0_, 1)], 'f0': fidx(O['from']), 'f1': fidx(O['until']) if O.get('until') else 10 ** 9,
                        'segs': segs, **({'col': O['col']} if O.get('col') else {})})
-    return {'canvas': J['canvas'], 'zones': zones, 'fills_add': fills_from(J), 'others': others, 'towns_add': [[*[round(v_, 1) for v_ in px(lo_, la_)], n_, rk_] for n_, lo_, la_, rk_ in J.get('towns_add', [])], 'rename': rename, 'marks': marks, 'layers': [{k_: v for k_, v in L.items() if k_ in ('canvas', 's', 'x0', 'y0', 'z0')} for L in LAYERS], 'title': J.get('title', ''), 'tint': J.get('tint', {}), 'tint_at': {n_: [[fidx(d_), c_] for d_, c_ in v_] for n_, v_ in J.get('tint_at', {}).items()}, 'stop_date': J.get('stop_date'), 'town_from': town_from, 'town_visit': town_visit, 'name_scale': nsc, 'labels_add': labels_add, 'labels_slide': J.get('labels_slide', []), 'labels_hide': labels_hide, 'zfar': J.get('zfar', 2.5), 'labels_tight': J.get('labels_tight', []), 'labels_small': J.get('labels_small', []), 'town_zoom_slack': J.get('town_zoom_slack'), 'label_xy': label_xy, 'countries_more': countries_more, 'country_alts': country_alts, 'country_area': country_area, 'labels_until': labels_until, 'year_until': J.get('year_until'), 'full_dates': J.get('full_dates'), 'name_zone': nz, 'name_full': J.get('name_full', []), 'sides': {n_: (v_ if isinstance(v_, int) else [[fidx(d_), s_] for d_, s_ in v_]) for n_, v_ in J.get('sides', {}).items()}, 'month_only': J.get('month_only'), 'borders_base': J.get('borders_base', []),
+    return {'canvas': J['canvas'], 'zones': zones, 'fills_add': fills_from(J), 'own': own_from(J), 'others': others, 'towns_add': [[*[round(v_, 1) for v_ in px(lo_, la_)], n_, rk_] for n_, lo_, la_, rk_ in J.get('towns_add', [])], 'rename': rename, 'marks': marks, 'layers': [{k_: v for k_, v in L.items() if k_ in ('canvas', 's', 'x0', 'y0', 'z0')} for L in LAYERS], 'title': J.get('title', ''), 'tint': J.get('tint', {}), 'tint_at': {n_: [[fidx(d_), c_] for d_, c_ in v_] for n_, v_ in J.get('tint_at', {}).items()}, 'stop_date': J.get('stop_date'), 'town_from': town_from, 'town_visit': town_visit, 'name_scale': nsc, 'labels_add': labels_add, 'labels_slide': J.get('labels_slide', []), 'labels_hide': labels_hide, 'zfar': J.get('zfar', 2.5), 'labels_tight': J.get('labels_tight', []), 'labels_small': J.get('labels_small', []), 'town_zoom_slack': J.get('town_zoom_slack'), 'label_xy': label_xy, 'countries_more': countries_more, 'country_alts': country_alts, 'country_area': country_area, 'labels_until': labels_until, 'year_until': J.get('year_until'), 'full_dates': J.get('full_dates'), 'name_zone': nz, 'name_full': J.get('name_full', []), 'sides': {n_: (v_ if isinstance(v_, int) else [[fidx(d_), s_] for d_, s_ in v_]) for n_, v_ in J.get('sides', {}).items()}, 'month_only': J.get('month_only'), 'borders_base': J.get('borders_base', []),
             'path': [[round(p[0], 1), round(p[1], 1)] for p in path], 'pathd': [round(p[2], 1) for p in path],
             # ('route_fade': [hold, fade] seconds: each trip's line goes away once he is there, in a clip of separate trips years apart
             #  (the Alter Rebbe's; the owner, Dec 15: "Why can't he just go to a place and then the line goes away?"), not in a tour,
