@@ -188,6 +188,21 @@ Pieces so far (one continuous film; each clip opens on the last picture of the o
   drawcheck only FRANCE going as VICHY FRANCE and NAZI-OCCUPIED FRANCE come on 28 June (34.5 s, intended); carrycheck
   clean. Same projection and scale as 6c (w1939/w1940, k=0.2), so the join (morph_join.py poland france) only blends the
   looks. Build order: poland, `CLIP=poland node lastnames.js`, france.
+- **6e, chicago (journeys/chicago.py, Dec 16), from chi1942.py:** opens on 6d's last picture (New York harbor, 23 June 1941,
+  'carry' from france, trip 6, the Serpa Pinto's line). The timeline's 61, Merkos and Machne Israel, word for word, with the
+  date showing the month only (Tammuz 5701: the timeline has no day), while the camera holds on New York; then the camera
+  pulls out to the whole line to Chicago (after the caption, before the first Chicago one) as the months to the winter go by;
+  then chi1942's visit and captions. Each train ride 2.5 s ('ride': at the plain pace 5.3 s, and the captions over them stood
+  8.7 and 13 s). The last caption ends on his return. UNITED STATES over West Virginia (chi1942's spot), CANADA unnamed.
+  Map m1929 + m1930us (the same look as 6d's last picture there), so the join (morph_join.py france chicago, after
+  `CLIP=france node lastnames.js` and `CLIP=chicago node joinboxes.js`) only blends.
+- **6f, paris (journeys/paris.py, Dec 16), from pa1947.py:** opens on 6e's last picture (same map, m1929: nothing to blend);
+  the five years to 1947 go by in 6 s with the year alone on the date ('full_dates'), the camera closing in on New York
+  (6d's last picture) so the inland towns slide off before the flight's pull-out (from the whole Chicago line they crowded
+  together, the flight's line ran through Boston, and the page let them all go at the start, fading). Then pa1947 as it was.
+  'named': ['Chicago'] keeps Chicago a stop, bold, until the camera leaves it (as a plain town the join blended its bold name
+  into the town's smaller one); 'country_alts': False (UNITED STATES's second spot was drawn on the first frame too, and
+  faded). Checks clean (drawcheck's 'Chicago not named while he is there' is the 'named' stop, which he is not at).
 - Still to make: the rest of rr1930 is as the owner last saw it (Dec 14), on the older rules in places (moves under
   captions on the long journeys). Older WW2 clips exist in `journeys/` — us1930, pl1939, fr1940, chi1942, pa1947 — made
   before the current rules; they will need redoing to the same standard when the film reaches them.
