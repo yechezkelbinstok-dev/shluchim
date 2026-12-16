@@ -228,6 +228,29 @@ Pieces so far (one continuous film; each clip opens on the last picture of the o
     out/paris.mp4 out/nesius.mp4 journey/nesius.mp4`.
   - The next piece (68 on, from 1967) opens on this wide view. If it starts there, it must redraw the two blue lines as
     'others', with dep and arr before its start.
+- **6h, mivtzoim (journeys/mivtzoim.py, Dec 16), the timeline's 68-71 (1952-1969):** opens on 6g's last picture (the
+  wide view, 1 June 1952; 'carry' from nesius with `'trip': None`: nesius has no path, so carry_from now puts his dot at
+  its 'home') and redraws 6g's two blue lines as 'others' (dep and arr before the start). journey.html now draws such lines
+  whole from frame 0 (it was `f <= sg.fa`, which hid them on the first frame). The clock runs 1952 to 1967 in 8 s, then
+  four captions word for word (68 Mivtza Tefillin, 69 Mivtza Chanukah at Assaf HaRofeh, 70 the first Chabad House near
+  UCLA, 71 Nachalat Har Chabad in Kiryat Malachi). The camera stays on 6g's view, goes to the United States ('usa', zoom 1.17) between
+  captions 69 and 70 for UCLA, and comes back for 71 (moves of 2.9 s, none under a caption). A single view from Los Angeles
+  to Eretz Yisroel was tried first (zoom 0.42): Europe's names crowded and eight carried names faded.
+  - Map m1967 (new; the same projection and k as m1950, W 5275 H 2800, reaching Los Angeles; Constantinople is Istanbul;
+    Los Angeles added). Set C1967 = CShapes on 1 June 1967. The repo's CShapes cut stopped at units that started by 1950,
+    so there is now a second cut, data/history-borders-cshapes-late.geojson (1951-2019, `python3 -I
+    work/history/cut_cshapes.py cshapes2.geojson data/history-borders-cshapes-late.geojson 1951 2019 -180 -60 180 84`),
+    and cshapes_sets.py names states after 1950 with `late_name` (colonies under their empire until independence, INDEP
+    and PORT; renamed states in its dict L). To build: `cp bak/film_before_c1967.json ../film/film.json` (or any film.json
+    without C1967), `python3 -I cshapes_sets.py /home/user/shetachim land.json ../film/film.json C1967=1967-06-01
+    BOX=-170,5,75,80` (BOX= is new; the default box stops at -130), `bash build_canvas.sh m1967`, then `python3 -I
+    journey/main1929/fix_border_ends.py m1967`. Names in labels.py 'm1967' (m1950's plus MEXICO and four Sahel states).
+  - UNITED STATES was half off the left edge of the wide view, and a name half on an edge while the camera stands is
+    dropped for the whole stretch, so it never showed. It is now on two lines ('rename' to 'UNITED\nSTATES'), placed in
+    Kansas. 'label_xy' (and every other key) takes the name as renamed.
+  - Kiryat Malachi and Assaf HaRofeh are not marked: at this distance they sit on Kfar Chabad's dot.
+  - The join is from m1950 to m1967 (borders 1950 to 1967 change in the blend): `CLIP=mivtzoim node joinboxes.js`, then
+    `python3 -I journey/morph_join.py nesius mivtzoim out/nesius.mp4 out/mivtzoim.mp4 journey/mivtzoim.mp4`.
 - Still to make: the rest of rr1930 is as the owner last saw it (Dec 14), on the older rules in places (moves under
   captions on the long journeys). Older WW2 clips exist in `journeys/` — us1930, pl1939, fr1940, chi1942, pa1947 — made
   before the current rules; they will need redoing to the same standard when the film reaches them.

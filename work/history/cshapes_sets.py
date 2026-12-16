@@ -33,6 +33,7 @@ def ok(day, a, b): return D(a) <= day < D(b)
 
 def name_of(cs, day):
     """CShapes' name for a unit -> the name the clips use, on that day."""
+    if day > D('1950-12-31'): return late_name(cs, day)
     E = lambda s: day < D(s)
     if cs == 'Germany (Prussia)': return 'German Empire' if E('1918-11-09') else 'Weimar Republic' if E('1933-01-30') else 'Nazi Germany'
     if cs == 'Russia (Soviet Union)': return 'Russian Empire' if E('1917-11-07') else 'Russian SFSR' if E('1922-12-30') else 'Union of Soviet Socialist Republics'
@@ -81,9 +82,65 @@ SAME = {'Austria-Hungary': 'Austria-Hungary', 'Rumania': 'Kingdom of Romania', '
                                              'Burkina Faso (Upper Volta)', 'Djibouti', 'Benin', "Cote D'Ivoire")},
         **{c: 'British Africa|' + c for c in ('Gambia', 'Nigeria', 'British Somaliland (Somaliland Republic)', 'Sierra Leone', 'Ghana', 'Kenya', 'Uganda')}}
 
+# ---- after 1950 (the film from 6h on): units from data/history-borders-cshapes-late.geojson, named here, apart from the rules
+# above so that the sets up to 1950 come out as before (C1950 keeps 'Kingdom of Romania', 'British Raj' ...: names only the
+# tints use, never shown). A colony is its empire's unit ('French Africa|Algeria') until the day it became independent, when
+# CShapes starts its unit afresh; then it is its own name.
+INDEP = {**{c: ('French Africa', d) for c, d in (('Algeria', '1962-07-05'), ('Tunisia', '1956-03-20'), ('Morocco', '1956-03-02'),
+            ('Mauritania', '1960-11-28'), ('Mali', '1960-06-20'), ('Senegal', '1960-06-20'), ('Niger', '1960-08-03'), ('Chad', '1960-08-11'),
+            ('Guinea', '1958-10-02'), ('Burkina Faso (Upper Volta)', '1960-08-05'), ('Djibouti', '1977-06-27'), ('Benin', '1960-08-01'),
+            ("Cote D'Ivoire", '1960-08-07'), ('Cameroon', '1960-01-01'), ('Togo', '1960-04-27'), ('Central African Republic', '1960-08-13'),
+            ('Gabon', '1960-08-17'), ('Congo', '1960-08-15'), ('Madagascar (Malagasy)', '1960-06-26'), ('Comoros', '1975-07-06'))},
+         **{c: ('British Africa', d) for c, d in (('Gambia', '1965-02-18'), ('Nigeria', '1960-10-01'), ('Sierra Leone', '1961-04-27'),
+            ('British Somaliland (Somaliland Republic)', '1960-06-26'), ('Ghana', '1957-03-06'), ('Kenya', '1963-12-12'), ('Uganda', '1962-10-09'),
+            ('Sudan', '1956-01-01'), ('Tanzania (Tanganyika)', '1961-12-09'), ('Zambia', '1964-10-24'), ('Malawi', '1964-07-06'),
+            ('Zimbabwe (Rhodesia)', '1965-11-11'), ('Botswana', '1966-09-30'), ('Lesotho', '1966-10-04'), ('Swaziland (Eswatini)', '1968-09-06'),
+            ('Mauritius', '1968-03-12'), ('Kuwait', '1961-06-19'), ('Bahrain', '1971-08-15'), ('Qatar', '1971-09-03'),
+            ('United Arab Emirates', '1971-12-02'))},
+         **{c: ('British Colonial Empire', d) for c, d in (('Cyprus', '1960-08-16'), ('Malta', '1964-09-21'), ('Bahamas', '1973-07-10'),
+            ('Barbados', '1966-11-30'), ('Belize', '1981-09-21'), ('Jamaica', '1962-08-06'), ('Trinidad and Tobago', '1962-08-31'),
+            ('Guyana', '1966-05-26'), ('Aden', '1967-11-30'), ('East Aden Protectorate', '1967-11-30'), ('Federation of South Arabia', '1967-11-30'),
+            ('Zanzibar', '1963-12-10'), ('Sabah (North Borneo)', '1963-09-16'), ('Sarawak', '1963-09-16'), ('Federation of Rhodesia and Nyasaland', '1964-01-01'),
+            ('British Cameroons', '1961-10-01'), ('British Togoland', '1957-03-06'))},
+         **{c: ('Dutch Colonial Empire', d) for c, d in (('Surinam', '1975-11-25'), ('West Irian (Dutch New Guinea)', '1962-10-01'))},
+         **{c: ('Italian Africa', d) for c, d in (('Libya', '1951-12-24'), ('Italian Somaliland', '1960-07-01'), ('Somalia', '1960-07-01'))},
+         **{c: ('Belgian Colonial Empire', d) for c, d in (('Congo, Democratic Republic of (Zaire)', '1960-06-30'), ('Rwanda', '1962-07-01'),
+            ('Burundi', '1962-07-01'), ('Rwanda-Urundi', '1962-07-01'))}}
+PORT = {'Cape Verde': '1975-07-05', 'Guinea-Bissau': '1974-09-10', 'Angola': '1975-11-11', 'Mozambique': '1975-06-25', 'Sao Tome and Principe': '1975-07-12'}
+def late_name(cs, day):
+    E = lambda s: day < D(s)
+    if cs in INDEP and E(INDEP[cs][1]): return INDEP[cs][0] + '|' + cs
+    if cs in PORT and E(PORT[cs]): return late_name('Portugal', day) + '|' + cs
+    if cs in ('Guadeloupe', 'Martinique', 'French Guyana', 'Reunion', 'French Polynesia', 'New Caledonia and Dependencies'): return late_name('France', day) + '|' + cs
+    if cs in ('Spanish Morocco', 'Southern zone of Spanish Morocco', 'Spanish West Africa', 'Spanish Sahara'): return late_name('Spain', day) + '|' + cs
+    if cs == 'Puerto Rico': return 'United States of America|Puerto Rico'
+    L = {'Russia (Soviet Union)': 'Union of Soviet Socialist Republics' if E('1991-12-21') else 'Russian Federation',
+         'France': 'French Fourth Republic' if E('1958-10-04') else 'French Fifth Republic',
+         'Spain': 'Francoist Spain' if E('1975-11-22') else 'Kingdom of Spain',
+         'Portugal': 'Estado Novo' if E('1974-04-25') else 'Portuguese Republic',
+         'Greece': 'Kingdom of Greece' if E('1973-06-01') else 'Hellenic Republic',
+         'Egypt': 'Kingdom of Egypt' if E('1953-06-18') else 'Egypt',
+         'Iraq': 'Kingdom of Iraq' if E('1958-07-14') else 'Iraq',
+         'Iran (Persia)': 'Pahlavi Dynasty' if E('1979-02-11') else 'Islamic Republic of Iran',
+         'Afghanistan': 'Kingdom of Afghanistan' if E('1973-07-17') else 'Afghanistan',
+         'Bulgaria': "People's Republic of Bulgaria" if E('1990-11-15') else 'Bulgaria',
+         'Yugoslavia': 'Socialist Federal Republic of Yugoslavia' if E('1992-04-27') else 'Federal Republic of Yugoslavia',
+         'German Federal Republic': 'German Federal Republic' if E('1990-10-03') else 'Germany',
+         'Turkey (Ottoman Empire)': 'Republic of Turkey', 'Italy/Sardinia': 'Republic of Italy', 'Rumania': 'Romania',
+         'Austria': 'Second Republic of Austria', 'Iceland': 'Republic of Iceland', 'Ireland': 'Ireland', 'Jordan': 'Kingdom of Jordan',
+         'Alaska': 'United States of America', 'Hawaii': 'United States of America', 'India': 'India',
+         'Ethiopia': 'Ethiopian Empire' if E('1974-09-12') else 'Ethiopia',
+         'Yemen (Arab Republic of Yemen)': 'Kingdom of Yemen' if E('1962-09-26') else 'Yemen Arab Republic' if E('1990-05-22') else 'Yemen',
+         'Oman': 'Sultanate of Muscat and Oman' if E('1970-08-09') else 'Oman'}
+    if cs in L: return L[cs]
+    n = SAME.get(cs, cs)
+    return cs if '|' in n else n           # (a colony of SAME's, independent by 1951 or gone: its own name)
+
 class Sets:
     def __init__(self, repo, land=None):
         self.cs = [(f['properties'], shape(f['geometry']).buffer(0)) for f in json.load(open(os.path.join(repo, 'data/history-borders-cshapes.geojson')))['features']]
+        lp = os.path.join(repo, 'data/history-borders-cshapes-late.geojson')   # (units alive 1951-2019, the whole world)
+        self.late = [(f['properties'], shape(f['geometry']).buffer(0)) for f in json.load(open(lp))['features']] if os.path.exists(lp) else []
         self.clio = self._topo(os.path.join(repo, 'data/history-borders.topojson'))
         self.stan = self._topo(os.path.join(repo, 'data/history-borders-ww2.topojson'))
         self.hatay = shape(json.load(open(os.path.join(repo, 'data/shapes/hatay-sanjak-1938.geojson')))['features'][0]['geometry'])
@@ -114,7 +171,7 @@ class Sets:
     def polities(self, day):
         """{name: shapely geometry, lon/lat} on that day (1886-1950)."""
         P = {}
-        for p, g in self.cs:
+        for p, g in (self.cs if day <= D('1950-12-31') else self.late):
             if D(p['start']) <= day <= D(p['end']):
                 n = name_of(p['name'], day); P[n] = P[n].union(g) if n in P else g
         GIVEN = []
@@ -220,11 +277,15 @@ def make_set(P, land, BB=box(-130, 10, 75, 75)):
     return {'f': fills, 'b': lines, 'l': []}
 
 if __name__ == '__main__':
+    # (BOX=W,S,E,N among the sets: the region to make them for, lon/lat; 130W-75E, 10N-75N by default. C1967, for m1967 out
+    #  to Los Angeles: BOX=-170,5,75,80)
     repo, landp, filmp = sys.argv[1:4]
-    land = unary_union([shape(f['geometry']).buffer(0) for f in json.load(open(landp))['features']]).intersection(box(-130, 10, 75, 75)).buffer(0)
+    bx = next((box(*map(float, a.split('=')[1].split(','))) for a in sys.argv[4:] if a.startswith('BOX=')), box(-130, 10, 75, 75))
+    land = unary_union([shape(f['geometry']).buffer(0) for f in json.load(open(landp))['features']]).intersection(bx).buffer(0)
     S = Sets(repo, land)
     film = json.load(open(filmp)) if os.path.exists(filmp) else {'sets': {}}
     for kv in sys.argv[4:]:
-        key, day = kv.split('='); P = S.polities(D(day)); film['sets'][key] = make_set(P, land)
+        if kv.startswith('BOX='): continue
+        key, day = kv.split('='); P = S.polities(D(day)); film['sets'][key] = make_set(P, land, bx)
         print(key, day, len(film['sets'][key]['f']), 'fills', len(film['sets'][key]['b']), 'border lines', flush=True)
     json.dump(film, open(filmp, 'w'), separators=(',', ':'))

@@ -1012,9 +1012,9 @@ function draw(t) {
   //  rashab: the Rebbe, Nikolaev to Yekaterinoslav, 1909)
   const OTH = (C.others || []).filter(o => f >= o.f0 && f < o.f1).map(o => {
     let at = W2S(o.at[0], o.at[1]); const lines = [];
-    for (const sg of o.segs) { if (f <= sg.fa) break;
+    for (const sg of o.segs) { if (f < sg.fa) break;   // (from its start: a line whose way is all before the clip began, mivtzoim's two from 6g, is there on the first frame too)
       if (!sg.cum) { sg.cum = [0]; for (let i = 1; i < sg.pts.length; i++) sg.cum.push(sg.cum[i - 1] + Math.hypot(sg.pts[i][0] - sg.pts[i - 1][0], sg.pts[i][1] - sg.pts[i - 1][1])); }
-      const tot = sg.cum[sg.cum.length - 1], dd = tot * ease((f - sg.fa) / Math.max(1, sg.fb - sg.fa)), pts = [W2S(sg.pts[0][0], sg.pts[0][1])];
+      const tot = sg.cum[sg.cum.length - 1], dd = tot * (sg.fb <= sg.fa ? 1 : ease((f - sg.fa) / (sg.fb - sg.fa))), pts = [W2S(sg.pts[0][0], sg.pts[0][1])];
       let i = 1; for (; i < sg.pts.length && sg.cum[i] <= dd; i++) pts.push(W2S(sg.pts[i][0], sg.pts[i][1]));
       if (i < sg.pts.length) { const u = (dd - sg.cum[i - 1]) / Math.max(1e-9, sg.cum[i] - sg.cum[i - 1]);
         pts.push(W2S(lerp(sg.pts[i - 1][0], sg.pts[i][0], u), lerp(sg.pts[i - 1][1], sg.pts[i][1], u))); }

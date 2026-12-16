@@ -709,9 +709,12 @@ def carry_from(J, px):
         if len(pts) > 1: segs.append({'pts': [[round(a, 1), round(b, 1)] for a, b in pts], 'col': L.get('col'), 'mode': L.get('mode')})
     # (his dot where that clip leaves it, in the colour it is drawn in there: a leg's own colour only while under way along it, as
     #  journey.html draws it; alter_rebbe's grey dot is red again once at Haditch, and mitteler_rebbe opened with it grey, Dec 15)
-    de = P['frames']['dist'][-1]; k = min(max(1, int(np.searchsorted(D, de))), len(D) - 1)
-    u = 0.0 if D[k] <= D[k - 1] else min(1.0, max(0.0, (de - D[k - 1]) / (D[k] - D[k - 1])))
-    end = [round(v, 1) for v in mv(*[(1 - u) * a + u * b for a, b in zip(P['path'][k - 1][:2], P['path'][k][:2])])] if len(D) > 1 else [round(v, 1) for v in mv(*P['path'][0][:2])]
+    de = P['frames']['dist'][-1]
+    if not D: end = [round(v, 1) for v in mv(*P['home'])]   # (that clip had no journey of his, nesius: his dot where he lives)
+    else:
+        k = min(max(1, int(np.searchsorted(D, de))), len(D) - 1)
+        u = 0.0 if D[k] <= D[k - 1] else min(1.0, max(0.0, (de - D[k - 1]) / (D[k] - D[k - 1])))
+        end = [round(v, 1) for v in mv(*[(1 - u) * a + u * b for a, b in zip(P['path'][k - 1][:2], P['path'][k][:2])])] if len(D) > 1 else [round(v, 1) for v in mv(*P['path'][0][:2])]
     cl = next((L for L in P['legs'] if de > L['d0'] + 1e-6 and de <= L['d1'] + 1e-6), None)
     a = J['legs'][0]['a'] if J['legs'] else J['hq'][0][1]   # (a clip with no journey of his own, nesius: where he lives)
     # (and where that clip's camera ended, so this one's first frame is its last picture; and where its region names stood then,

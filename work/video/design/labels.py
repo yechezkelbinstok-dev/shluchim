@@ -44,6 +44,16 @@ L = {
                   (44.0, 24.0, 'SAUDI ARABIA', 'c'), (25.2, 45.8, 'ROMANIA', 'c'), (25.0, 42.7, 'BULGARIA', 'c'), (16.4, 49.5, 'CZECHOSLOVAKIA', 'c'), (14.6, 47.4, 'AUSTRIA', 'c'),
                   (19.6, 46.9, 'HUNGARY', 'c'), (8.2, 46.8, 'SWITZERLAND', 'c'), (4.6, 50.6, 'BELGIUM', 'c'), (5.6, 52.3, 'NETHERLANDS', 'c'), (15.5, 62.5, 'SWEDEN', 'c'),
                   (9.0, 61.5, 'NORWAY', 'c'), (9.2, 56.1, 'DENMARK', 'c'), (26.5, 62.6, 'FINLAND', 'c'), (20.0, 41.1, 'ALBANIA', 'c'), (30.0, 15.5, 'SUDAN', 'c')],
+ # (the 1967 map: m1950's, out to Los Angeles, and the states of the Sahel, independent by then)
+ 'm1967':        [(-91.0, 36.0, 'UNITED STATES', 'c'), (-80.0, 50.5, 'CANADA', 'c'), (-2.0, 52.6, 'UNITED KINGDOM', 'c'), (-8.0, 53.2, 'IRELAND', 'c'),
+                  (2.5, 46.8, 'FRANCE', 'c'), (-3.8, 39.6, 'SPAIN', 'c'), (-8.0, 39.8, 'PORTUGAL', 'c'), (9.3, 50.3, 'WEST GERMANY', 'c'), (12.6, 52.3, 'EAST GERMANY', 'c'),
+                  (19.0, 52.0, 'POLAND', 'c'), (12.4, 43.3, 'ITALY', 'c'), (31.5, 53.6, 'SOVIET UNION', 'c'), (33.0, 39.2, 'TURKEY', 'c'), (30.4, 27.5, 'EGYPT', 'c'),
+                  (-5.5, 31.5, 'MOROCCO', 'c'), (2.5, 29.0, 'ALGERIA', 'c'), (9.5, 34.0, 'TUNISIA', 'c'), (17.0, 27.0, 'LIBYA', 'c'), (21.8, 39.6, 'GREECE', 'c'),
+                  (19.6, 43.6, 'YUGOSLAVIA', 'c'), (34.85, 30.9, 'ERETZ YISROEL', 'c'), (36.8, 31.2, 'JORDAN', 'c'), (38.5, 35.0, 'SYRIA', 'c'), (44.0, 33.0, 'IRAQ', 'c'),
+                  (44.0, 24.0, 'SAUDI ARABIA', 'c'), (25.2, 45.8, 'ROMANIA', 'c'), (25.0, 42.7, 'BULGARIA', 'c'), (16.4, 49.5, 'CZECHOSLOVAKIA', 'c'), (14.6, 47.4, 'AUSTRIA', 'c'),
+                  (19.6, 46.9, 'HUNGARY', 'c'), (8.2, 46.8, 'SWITZERLAND', 'c'), (4.6, 50.6, 'BELGIUM', 'c'), (5.6, 52.3, 'NETHERLANDS', 'c'), (15.5, 62.5, 'SWEDEN', 'c'),
+                  (9.0, 61.5, 'NORWAY', 'c'), (9.2, 56.1, 'DENMARK', 'c'), (26.5, 62.6, 'FINLAND', 'c'), (20.0, 41.1, 'ALBANIA', 'c'), (30.0, 15.5, 'SUDAN', 'c'),
+                  (-102.5, 24.5, 'MEXICO', 'c'), (-10.5, 20.5, 'MAURITANIA', 'c'), (-2.0, 17.5, 'MALI', 'c'), (9.0, 17.5, 'NIGER', 'c'), (18.8, 15.5, 'CHAD', 'c')],
  'w1915':         [(38.6, 53.6, 'RUSSIAN EMPIRE', 'c'), (21.4, 54.35, 'GERMAN EMPIRE', 'c'), (22.6, 48.6, 'AUSTRIA-HUNGARY', 'c')],
  'w1745':        [(34.0, 56.2, 'RUSSIAN EMPIRE', 'c'), (22.31, 56.97, 'COURLAND', 'c'), (21.2, 54.35, 'PRUSSIA', 'c'), (21.0, 47.49, 'AUSTRIA', 'c')],
  # (the Mitteler Rebbe's map: w1745 out to Bohemia, for his journey to Karlsbad in 1825)
