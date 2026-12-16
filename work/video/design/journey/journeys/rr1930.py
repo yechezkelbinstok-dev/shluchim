@@ -57,19 +57,29 @@ JOURNEY = {
  # POLAND a little north of its middle (23.29, 51.37), still in the middle of the country: there, as the camera stands over
  # Riga at the end, it sat under the caption and was left off (the owner, Dec 14: "is the center of Poland not visible when
  # he goes back to Riga? Shouldn't the country name be shown?")
- 'label_xy': {'POLAND': (23.29, 51.8),
+ # (SOVIET UNION west of the map's own spot, for the closer last view: at 30.4 E it ran off the right edge. POLAND at the
+ # end in the middle of the part on the picture, clear of the caption under it and of East Prussia over it, and where
+ # journeys/poland.py keeps it, clear of the line of 1933 from Bialystok to Warsaw)
+ 'label_xy': {'POLAND': (21.4, 53.08), 'SOVIET UNION': (29.0, 53.15),
               # (ESTONIA just off the picture at the join with frierdiker_rebbe, so it comes in at the edge as the camera pulls out)
-              'ESTONIA': (26.0, 58.75)},
+              'ESTONIA': (26.0, 58.75),
+              # (GERMANY in the north of it, where it is in the middle of the part on the picture both as the camera holds over
+              # Germany on the way home and at the end, Riga, with the north of Germany at the foot of the picture; at the map's
+              # spot, 9.9 E 51.7 N, it was named over Germany and slid off the foot of the picture with the camera, and the
+              # last picture had no GERMANY; journeys/poland.py opens with it here too)
+              'GERMANY': (11.6, 53.25)},
  # (LATVIA and LITHUANIA there at the start, and from 15 Aug 1929, the camera over Eretz Yisroel, where they stand as he comes
- #  home to Riga: LATVIA in the east of the country (Latgale), clear of Riga's name, the capital's size, which takes its middle
- #  (at (26.5, 56.6) and (26.95, 56.3) the two still met as the camera came in far out), and LITHUANIA in the middle of the
- #  country, just east of the line from Berlin (the owner, Dec 16, of it at (25.0, 55.45), against the border: "Why is this to
- #  the side"). LITHUANIA spaced a little closer ('labels_tight'): at the usual spacing it is wider than the land between the
- #  line and the border as the camera holds further out on the way in (186-188 s), and the line ran through its L. So both are on the last picture, which journeys/poland.py opens on: a name not on it could only come in on the
+ #  home to Riga: each in the middle of its country (the owner, Dec 16: "Why is this to the side", and of LATVIA under the
+ #  Daugava and LITHUANIA east: "THEY'RE STILL NOT BOTH IN THE MIDDLE OF THE COUNTRY"): LATVIA just north-east of Riga, in
+ #  the middle of the land east of the gulf, clear of Riga's name, upper left over the gulf from then (see 'sides'), and of
+ #  the line of 1933 along the Daugava in journeys/poland.py; LITHUANIA by the country's middle (23.65, 55.45), just east of
+ #  the line from Berlin, which runs through the middle itself. LITHUANIA spaced a little closer ('labels_tight'). So both are on the last picture, which journeys/poland.py opens on: a name not on it could only come in on the
  #  picture there, and Latvia is on it until 1933)
- 'labels_hide': ['LATVIA', 'LITHUANIA'],
- 'labels_add': [('LATVIA', 25.6, 57.25, IL['start'], [('1929-08-15T00:00', 27.0, 56.2)]),
-                ('LITHUANIA', 24.7, 55.3, IL['start'], [('1929-08-15T00:00', 24.5, 55.18)])],
+ # (WHITE RUSSIA, the region, left off: it came onto the last picture only, by Minsk, and as journeys/poland.py opens out from
+ #  there for the trip of 1933 the two meet)
+ 'labels_hide': ['LATVIA', 'LITHUANIA', 'WHITE RUSSIA'],
+ 'labels_add': [('LATVIA', 25.6, 57.25, IL['start'], [('1929-08-15T00:00', 25.65, 57.15)]),
+                ('LITHUANIA', 24.7, 55.3, IL['start'], [('1929-08-15T00:00', 23.95, 55.25)])],
  'labels_tight': ['LITHUANIA'],
  # (Worcester in the stops' own type, not the smaller: the owner, Dec 14, "why is Worcester so small")
  # the sides of the names round Tel Aviv, so all five have room at the one zoom the camera keeps over Eretz Yisroel (Tel Aviv
@@ -81,9 +91,13 @@ JOURNEY = {
  # through it, and lower right it is cut off at the edge as the camera comes in, so is left off too; above, it slides in at
  # the right edge over half a second at 228 s), and Alexandria (upper right, clear of the caption's text as the ship leaves it,
  # and of the sea lane in and the line on to Kantara). Indices into journey.html's SIDE: 0 right, 1 left, 2 upper right, 3 upper
- # left, 4 lower right, 5 lower left, 6 above, 7 below
- 'sides': {'Tel Aviv': 3, 'Yaffo': 1, 'Mikveh Yisroel': 5, 'Bnei Brak': 4, 'Petach Tikva': 2, 'Springfield': 4, 'Baltimore': 4, NY: 3, 'Migdal Eder': 0,
-          'Berlin': 6, 'Venice': 1, 'Alexandria': 2},
+ # left, 4 lower right, 5 lower left, 6 above, 7 below. Riga upper left, over the gulf, from 15 Aug 1929, the camera over Eretz
+# Yisroel, so it stands there at the end, which journeys/poland.py opens on: there the line of 1933 leaves Riga east along
+# the Daugava (through the name on the right), and LATVIA stands north-east of the dot (upper right it met the name). Kovno
+# on the left: on the right, as journeys/poland.py opens out for the trip of 1933, it met Vilna
+ 'sides': {'Riga': [('1929-01-01T00:00', 0), ('1929-08-15T00:00', 3)], 'Kovno': 1,
+           'Tel Aviv': 3, 'Yaffo': 1, 'Mikveh Yisroel': 5, 'Bnei Brak': 4, 'Petach Tikva': 2, 'Springfield': 4, 'Baltimore': 4, NY: 3, 'Migdal Eder': 0,
+           'Berlin': 6, 'Venice': 1, 'Alexandria': 2},
  # (Alexandria a stop of its own, not passed through: he met people there, overnight on the way in (the owner, Dec 14), and a
  # few hours on the way back before the ship)
  'through': [x for x in IL['through'] if x != 'Alexandria'] + ['Bremerhaven', 'Hannover', 'Marienbad'],
@@ -114,16 +128,32 @@ JOURNEY = {
  'stay': IL['stay'], 'speed': IL['speed'], 'cam_speed': IL['cam_speed'], 'passes': IL['passes'], 'z_guess': 7.67, 'ramp': IL['ramp'], 'run_floor': IL['run_floor'], 'tail': 3.0,
  # (the first from 7:00, once the camera has pulled out and is still: no camera move under a caption)
  'captions': [dict(IL['captions'][0], **{'from': '1929-07-30T07:00'})] + IL['captions'][1:-1] + [dict(IL['captions'][-1], to='1929-09-17T13:00')]
-             + [dict(US['captions'][0], **{'from': '1929-09-17T13:00'})] + US['captions'][1:-1] + [dict(US['captions'][-1], to='1930-10-01T00:00')],
+             + [dict(US['captions'][0], **{'from': '1929-09-17T13:00'})] + US['captions'][1:-1] + [dict(US['captions'][-1], to='1930-09-07T16:00')],
+ # (the last one gone as the camera comes to rest over Riga, on the train home: POLAND's name, in the middle of the part of
+ #  Poland on the last picture, is just over the caption's place there, and no name may stand under a caption)
  # The camera closes in and pulls back only over open sea or desert, where there are no names to come and go on the picture:
  # into Eretz Yisroel over the Sinai (in to the closest the map there holds, 38.5, by El Arish, then along with him at that one
  # zoom for all of Eretz Yisroel, out again over the Sinai on the way back), and to America mid-ocean ('midatl': closer in
  # mid-Atlantic, then west with the ship, so New York, Boston and the rest come onto the picture at the edge, already named;
  # the same on the way home). A fifth number is the view's zoom, given outright (out over the sea, where only water is to see)
- 'views': {**IL['views'], **US['views'], 'atlantic': (-76.0, 38.0, 2.0, 52.0), 'home': (7.0, 48.5, 26.0, 58.0),
+ 'views': {**IL['views'], **US['views'], 'atlantic': (-76.0, 38.0, 2.0, 52.0),
+           # (back in Germany, Bremerhaven to Berlin and Marienbad: at the last view's zoom, centred 12 E 52 N, so Latvia and
+           # Lithuania are off the picture until the camera goes east with him to Riga at that zoom; held further out, over
+           # the Baltic too, their names had to keep clear of Riga's and of the line from Berlin there, and stood at their
+           # edges (the owner, Dec 16: "THEY'RE STILL NOT BOTH IN THE MIDDLE OF THE COUNTRY"))
+           'home': (1.39, 48.4, 22.61, 55.45, 3.25),
            # (home in Riga: il1929's 'baltic' 2.95 degrees further east, so Berlin and the lines south of it, to Marienbad and
            # Vienna, are left of the caption, not through its "He")
            'riga': (14.95, 51.6, 29.15, 57.4),
+           # (and the last view a tenth closer, centred 1.7 degrees further west, its zoom given: the picture journeys/poland.py
+           # opens on, whose 1939 maps end about 31 E, so its right edge (31.0 E) must be inside them; at 'riga' it reached
+           # 33.7 E, and there the camera of that clip was pushed back 60 px off the picture here, with the coarse world map
+           # and the map's edge showing at the right. Berlin's lines south stay left of the caption. Its foot at 52.78 N, just
+           # north of Warsaw (its name upper right of it in journeys/poland.py, and over 40 px off the picture, or it counts as
+           # on it) and Otvotsk: on the picture here, their dots and
+           # names had no way into that clip but to appear on it as the camera opened out for 1933; from just under it they
+           # slide in. Berlin's dot just under it too, with its name off as it comes to the foot of the picture)
+           'home2': (9.74, 52.77, 30.96, 59.433, 3.25),
            # (a little further south than in us1930, which dropped every view; so St. Louis stays clear of the caption)
            'midwest': (-91.0, 37.7, -81.6, 43.4),
            'sinai': (33.1, 30.9, 33.9, 31.3, 38.5), 'sinai2': (32.6, 30.9, 33.4, 31.3, 38.5), 'exit': (34.2, 31.2, 35.0, 31.75, 38.5),
@@ -155,7 +185,7 @@ JOURNEY = {
            + [('1929-09-11T13:00', 'atlantic', 0.1, 3.0), ('1929-09-15T06:00', 'midatl', 0.5, 3.0), ('1929-09-17T13:00', 'harbor', 0.95, 3.0), ('1929-09-17T14:00', 'east', 0.0)]
            # (not us1930's last view, the harbour, as he sails home: there Washington's name stood cut off at the left edge)
            + US['camera'][2:-1]
-           + [('1930-07-18T00:00', 'east2', 1.0, 3.0), ('1930-07-18T18:00', 'midatl2', 0.5, 3.0), ('1930-07-20T00:00', 'atlantic', 0.5, 3.0), ('1930-07-23T08:00', 'home', 0.95, 3.0), ('1930-09-07T09:00', 'riga', 0.2)],
+           + [('1930-07-18T00:00', 'east2', 1.0, 3.0), ('1930-07-18T18:00', 'midatl2', 0.5, 3.0), ('1930-07-20T00:00', 'atlantic', 0.5, 3.0), ('1930-07-23T08:00', 'home', 0.95, 3.0), ('1930-09-07T09:00', 'home2', 0.2)],
  'cam_sigma': IL['cam_sigma'], 'ydrop': 0, 'zmax': 38.5, 'fit': IL['fit'],
  'key': IL['key'] + US['key'],
  'importance': IL['importance'] + [NY, 'Chicago', 'Washington', 'Philadelphia', 'Baltimore', 'Boston', 'Detroit', 'St. Louis', 'Milwaukee', 'Springfield'],
