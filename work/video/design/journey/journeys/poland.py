@@ -87,12 +87,17 @@ JOURNEY = {
                 # (POLAND under Otvotsk's name at the trip of 1933, in the middle of the country, clear of the lines to Warsaw; far enough
                 #  south to be off the picture as the camera stands close over Otvotsk, 1935-39: a little further north it was
                 #  under the caption there, and left off the whole time)
-                ('POLAND', 21.4, 53.08, '1930-09-08T00:00', [(GLIDE, 22.3, 50.88)], '1939-09-28T12:00'),
+                # (in 1937, the camera close on Otvotsk and POLAND off the foot of the picture, to just under where
+                #  NAZI-OCCUPIED POLAND comes: its second line, POLAND, stands on this one, so as Warsaw falls only NAZI-
+                #  OCCUPIED comes in over the same word (16.25 px over it at the war's zoom, 3.57: 4.55 px of the map))
+                ('POLAND', 21.4, 53.08, '1930-09-08T00:00', [(GLIDE, 22.3, 50.88), ('1937-01-01T00:00', 21.78, 50.959)], '1939-09-28T12:00'),
                 ('SOVIET UNION', 29.0, 53.15, '1930-09-08T00:00', [], GLIDE),
                 ('SOVIET\nUNION', 30.1, 52.3, GLIDE),
                 ('NAZI GERMANY', 12.6, 51.45, WAR),
-                # (from 26 Oct 1939 in the General Government, between Otvotsk's name over it and the caption under it)
-                ('NAZI-OCCUPIED\nPOLAND', 20.9, 51.3, '1939-09-28T12:00', [('1939-10-26', 21.78, 51.09)]),
+                # (in what becomes the General Government, between Otvotsk's name over it and the caption under it, from the
+                #  start: it had come in further west (20.9, 51.3) and glided here on 26 Oct, on the picture as the camera
+                #  pulled out to the north)
+                ('NAZI-OCCUPIED\nPOLAND', 21.78, 51.09, '1939-09-28T12:00'),
                 ('NAZI-OCCUPIED\nCZECHIA', 15.05, 49.85, '1939-08-31T18:00')],
  'labels_tight': ['LITHUANIA'],
  'labels_slide': ['NAZI-OCCUPIED\nCZECHIA'],
@@ -170,9 +175,10 @@ JOURNEY = {
  # 'rr': rr1930's last picture (its camera there, 20.343 E 56.13 N at 3.25, as the box it shows), its zoom on this map given
  # outright (the same km to the pixel: 3.25 / 0.8); 'trip': Riga, Warsaw and Marienbad, centred lower than its box (at 48.6 N ESTONIA's name stood just over the top edge as the camera came to rest, cut off; at 49.2 N
  # Marienbad's name stood on the caption), its zoom given: further out Berlin, named on rr1930's last picture, is past the
- # zoom his stop there in 1939 is named at (2.6), and went as the camera opened out
+ # zoom his stop there in 1939 is named at (2.6), and went as the camera opened out; 'otvotsk' a little north of the box
+ # round Warsaw and Otvotsk (51.7 to 52.6 N), so POLAND, just under the foot of the picture, is off it the whole time
  'views': {'rr': (9.716, 52.78, 30.97, 59.428, 4.0625), 'riga': (9.716, 53.48, 30.97, 60.01, 4.0625), 'trip': (11.6, 48.36, 26.0, 57.16, 2.75),
-           'otvotsk': (20.0, 51.7, 22.3, 52.6), 'poland': (14.3, 48.9, 27.2, 55.4), 'north': (12.2, 49.6, 26.0, 57.8), 'baltic': (4.0, 55.6, 25.5, 61.2),
+           'otvotsk': (20.0, 51.82, 22.3, 52.70), 'poland': (14.3, 48.9, 27.2, 55.4), 'north': (12.2, 49.6, 26.0, 57.8), 'baltic': (4.0, 55.6, 25.5, 61.2),
            'atlantic': (-77.0, 38.5, 10.0, 62.5), 'harbor': (-75.6, 39.2, -66.8, 42.0)},
  # (out from rr1930's last picture to the trip of 1933 while the years in Riga go by, so the camera is still under the first
  #  caption: on rr1930's picture POLAND and SOVIET UNION stand where it goes. First up a little, Riga to the middle of the

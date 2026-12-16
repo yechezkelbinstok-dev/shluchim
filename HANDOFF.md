@@ -166,8 +166,11 @@ Pieces so far (one continuous film; each clip opens on the last picture of the o
   in the close Otvotsk view and was dropped for the whole stretch), SOVIET UNION becomes two lines 'SOVIET\nUNION' at
   (30.1, 52.3), wholly in the Soviet Union and 120 px in from the right edge; then the pull-out to 'trip' (7.2-10 s)
   brings them back up from the bottom. VOLHYNIA and PODOLIA hidden; Oslo hidden ('towns_hide': it stood just over the
-  date after the pan). First span 5 → 7 s (clip now ~112 s). NAZI-OCCUPIED POLAND glides on 26 Oct 1939 to (21.78, 51.09), between Otvotsk's name and the
-  caption. Arrival in New York on Tuesday 9 Adar II 5700, 19 March 1940, in the morning (his letter that day; it had been
+  date after the pan). First span 5 → 7 s (clip now ~112 s). POLAND glides once more on 1 Jan 1937 (camera close on Otvotsk) to (21.78, 50.959), and
+  NAZI-OCCUPIED POLAND starts on 28 Sep 1939 at (21.78, 51.09) without a glide: its second line POLAND stands exactly on
+  the old POLAND, so on that date only NAZI-OCCUPIED fades in above it (the old way it glided on 26 Oct, on the picture).
+  The 'otvotsk' view moved north (51.82-52.70) so POLAND is off the close view (40-52 s), where it would stand under the
+  1935 caption and be dropped. Arrival in New York on Tuesday 9 Adar II 5700, 19 March 1940, in the morning (his letter that day; it had been
   the 18th, as in pl1939). Checks: drawcheck only the POLAND → NAZI-OCCUPIED POLAND change on its date (66.6 s, intended),
   four capital-size changes (intended), the route behind the flight caption 88-97 s (as pl1939); carrycheck clean. The
   joins: frierdiker_rebbe → rr1930 and rr1930 → poland are map changes, made with morph_join.py (`out/poland_joinboxes.json`
