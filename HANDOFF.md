@@ -262,14 +262,27 @@ Pieces so far (one continuous film; each clip opens on the last picture of the o
   - UNITED STATES was half off the left edge of the wide view, and a name half on an edge while the camera stands is
     dropped for the whole stretch, so it never showed. It is now on two lines ('rename' to 'UNITED\nSTATES'), placed in
     Kansas. 'label_xy' (and every other key) takes the name as renamed.
-  - LIBYA is placed west ((14.5, 27.0)): coming back from the United States it took the place first and EGYPT (named since
-    6g) was left off. Kfar Chabad's side is pinned ('sides' 1, left): the carried side held only until the camera left.
+  - LIBYA is placed west and a little north ((14.5, 28.0)): coming back from the United States it took the place first and
+    EGYPT (named since 6g) was left off; at 27.0 the three-line captions of 6j reached up over it, and it was dropped there. Kfar Chabad's side is pinned ('sides' 1, left): the carried side held only until the camera left.
   - Not marked: Assaf HaRofeh, Kiryat Malachi, Maalot, Yerushalayim, Tzfas: at this distance they sit on Kfar Chabad's dot.
     Naming them needs a closer view, and m1967 is sharp only to about zoom 1.2, so that means a detail layer ('layers').
   - Not on the map: Spanish Sahara to Morocco and Mauritania (Feb 1976) and Cape Verde (1975), small changes at the bottom
     of the view; C1967W keeps June 1967 there.
   - Join: `CLIP=chabad_house node joinboxes.js`, then `python3 -I journey/morph_join.py mivtzoim chabad_house
     out/mivtzoim.mp4 out/chabad_house.mp4 journey/chabad_house.mp4`.
+- **6j, hakhel (journeys/hakhel.py, Dec 16), the timeline's 75-82 (26 May 1979 to 3 October 1990):** opens on 6i's last
+  picture and stays on that view. Map m1979 (m1967 with set C1979 = CShapes 26 May 1979: Sinai Egypt's again; built as
+  m1967w, with `L['m1979'] = L['m1967']`). In CShapes Greece, Spain and Portugal have new names after 1967 (Hellenic Republic,
+  Kingdom of Spain, Portuguese Republic): TINT has them in the same colours. Eight captions word for word; the year alone for
+  Tzivos Hashem (5741) and the seforim (winter 5745), the month for Chanukah 5740, the day for the other five. Washington is
+  not marked (a few px from New York at this distance). Not drawn: Mauritania's part of the Western Sahara going to Morocco
+  (5 Aug 1979). It ends on 3 October 1990 (Germany one again).
+  - Join: `CLIP=hakhel node joinboxes.js`, then `python3 -I journey/morph_join.py chabad_house hakhel out/chabad_house.mp4
+    out/hakhel.mp4 journey/hakhel.mp4`.
+  - Next: CShapes changes in view after that: the USSR's end (Belarus and Moldova 25 Aug 1991, the Baltic states and Georgia
+    6 Sep 1991, Ukraine 26 Dec 1991), Macedonia 20 Nov 1991, Slovenia, Croatia and Bosnia 27 Apr 1992, the Czech Republic and
+    Slovakia 1 Jan 1993. Each change is a join between two pieces, at a moment the date shows the year alone and the camera
+    stands still; changes close together can share one join.
 - Still to make: the rest of rr1930 is as the owner last saw it (Dec 14), on the older rules in places (moves under
   captions on the long journeys). Older WW2 clips exist in `journeys/` — us1930, pl1939, fr1940, chi1942, pa1947 — made
   before the current rules; they will need redoing to the same standard when the film reaches them.

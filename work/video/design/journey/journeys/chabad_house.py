@@ -53,7 +53,7 @@ JOURNEY = {
  # (UNITED STATES in the middle of the country, Kansas, for the United States view; on two lines, so that from 6g's view it is
  #  wholly off the picture: on one line it stood half on the left edge there all the while, and was left off for the whole clip)
  'rename': {'UNITED STATES': 'UNITED\nSTATES'},
- 'label_xy': {'MOROCCO': (-6.3, 30.4), 'FRANCE': (2.4, 46.4), 'WEST GERMANY': (11.2, 49.6), 'TUNISIA': (9.5, 34.0), 'LIBYA': (14.5, 27.0), 'UNITED\nSTATES': (-98.5, 39.3)},   # (by its name as renamed)
+ 'label_xy': {'MOROCCO': (-6.3, 30.4), 'FRANCE': (2.4, 46.4), 'WEST GERMANY': (11.2, 49.6), 'TUNISIA': (9.5, 34.0), 'LIBYA': (14.5, 28.0), 'UNITED\nSTATES': (-98.5, 39.3)},   # (by its name as renamed)
  'tint': TINT,
  'networks': {}, 'box': (-125, 25, 42, 55),
  'places': {NY: (-73.991, 40.771)},
