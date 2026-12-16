@@ -1287,7 +1287,41 @@ def build(J):
             if ev and f0_ is None: f0_ = f_
             if not ev and f0_ is not None: heve.append([f0_, f_]); f0_ = None
         if f0_ is not None: heve.append([f0_, len(dates)])
-    return {'canvas': J['canvas'], 'zones': zones, 'fills_add': fills_from(J), 'rename': rename, 'marks': marks, 'layers': [{k_: v for k_, v in L.items() if k_ in ('canvas', 's', 'x0', 'y0', 'z0')} for L in LAYERS], 'title': J.get('title', ''), 'tint': J.get('tint', {}), 'stop_date': J.get('stop_date'), 'town_from': town_from, 'town_visit': town_visit, 'name_scale': nsc, 'labels_add': labels_add, 'labels_slide': J.get('labels_slide', []), 'labels_hide': labels_hide, 'zfar': J.get('zfar', 2.5), 'labels_tight': J.get('labels_tight', []), 'labels_small': J.get('labels_small', []), 'town_zoom_slack': J.get('town_zoom_slack'), 'label_xy': label_xy, 'countries_more': countries_more, 'country_alts': country_alts, 'country_area': country_area, 'labels_until': labels_until, 'year_until': J.get('year_until'), 'full_dates': J.get('full_dates'), 'name_zone': nz, 'name_full': J.get('name_full', []), 'sides': {n_: (v_ if isinstance(v_, int) else [[fidx(d_), s_] for d_, s_ in v_]) for n_, v_ in J.get('sides', {}).items()}, 'month_only': J.get('month_only'), 'borders_base': J.get('borders_base', []),
+    # ('others': someone else's journey, with his own dot and line (rashab: the Rebbe, from Nikolaev, where he is born, to
+    #  Yekaterinoslav when his father becomes Rav there in 1909; the owner, Dec 16: "why don't you show physically the Rebbe moving
+    #  from Nikolaev to Yekaterinoslav"). Each: {'places': {name: (lon, lat)}, 'legs': [dict(a, b, mode, via, dep, arr)], 'from':
+    #  date, 'until': date}: his dot is at the first leg's start from 'from' and goes along each leg from dep to arr (easing in and
+    #  out, on the clip's own clock), its line drawn behind it; dot and line go at 'until'. Both dates are for when that spot is
+    #  off the picture: nothing of it comes or goes on screen)
+    others = []
+    for O in J.get('others', []):
+        PO = {**P, **O.get('places', {})}; segs = []
+        for L in O['legs']:
+            seq = [L['a'], *L.get('via', []), L['b']]; pts = []
+            for a, b in zip(seq, seq[1:]):
+                A, B = tuple(PO[a]), tuple(PO[b]); r = nets[L['mode']].route(A, B)[0] if L['mode'] in nets else None
+                if r is None: r = [list(A), list(B)]
+                pts += r if not pts else r[1:]
+            # (no in-and-out spur: where the way goes to a town it only passes and comes back along the same track, as at the
+            #  junction short of Dolinskaya, the loop is cut where it comes back within 4 km of itself)
+            i = 0
+            while i < len(pts) - 2:
+                cum, j_cut = 0.0, None
+                for j in range(i + 1, len(pts)):
+                    cum += hav(pts[j - 1], pts[j])
+                    if cum > 80: break
+                    if cum > 6 and hav(pts[i], pts[j]) < 4.0: j_cut = j
+                if j_cut: pts = pts[:i + 1] + pts[j_cut:]
+                i += 1
+            xy = [list(c) for c in LineString([px(*p) for p in pts]).simplify(J.get('simplify', 0.6)).coords]
+            xy = chaikin(xy, J.get('smooth', 0))
+            segs.append({'pts': [[round(x_, 1), round(y_, 1)] for x_, y_ in xy], 'fa': fidx(L['dep']), 'fb': fidx(L['arr'])})
+            print(f"  others: {L['a']} -> {L['b']} {L['mode']} {sum(hav(p, q) for p, q in zip(pts, pts[1:])):.0f} km, "
+                  f"{segs[-1]['fa'] / FPS:.2f}-{segs[-1]['fb'] / FPS:.2f}s")
+        x0_, y0_ = px(*PO[O['legs'][0]['a']])
+        others.append({'at': [round(x0_, 1), round(y0_, 1)], 'f0': fidx(O['from']), 'f1': fidx(O['until']) if O.get('until') else 10 ** 9,
+                       'segs': segs, **({'col': O['col']} if O.get('col') else {})})
+    return {'canvas': J['canvas'], 'zones': zones, 'fills_add': fills_from(J), 'others': others, 'rename': rename, 'marks': marks, 'layers': [{k_: v for k_, v in L.items() if k_ in ('canvas', 's', 'x0', 'y0', 'z0')} for L in LAYERS], 'title': J.get('title', ''), 'tint': J.get('tint', {}), 'stop_date': J.get('stop_date'), 'town_from': town_from, 'town_visit': town_visit, 'name_scale': nsc, 'labels_add': labels_add, 'labels_slide': J.get('labels_slide', []), 'labels_hide': labels_hide, 'zfar': J.get('zfar', 2.5), 'labels_tight': J.get('labels_tight', []), 'labels_small': J.get('labels_small', []), 'town_zoom_slack': J.get('town_zoom_slack'), 'label_xy': label_xy, 'countries_more': countries_more, 'country_alts': country_alts, 'country_area': country_area, 'labels_until': labels_until, 'year_until': J.get('year_until'), 'full_dates': J.get('full_dates'), 'name_zone': nz, 'name_full': J.get('name_full', []), 'sides': {n_: (v_ if isinstance(v_, int) else [[fidx(d_), s_] for d_, s_ in v_]) for n_, v_ in J.get('sides', {}).items()}, 'month_only': J.get('month_only'), 'borders_base': J.get('borders_base', []),
             'path': [[round(p[0], 1), round(p[1], 1)] for p in path], 'pathd': [round(p[2], 1) for p in path],
             # ('route_fade': [hold, fade] seconds: each trip's line goes away once he is there, in a clip of separate trips years apart
             #  (the Alter Rebbe's; the owner, Dec 15: "Why can't he just go to a place and then the line goes away?"), not in a tour,

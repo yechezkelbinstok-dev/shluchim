@@ -59,7 +59,20 @@ Pieces so far (one continuous film; each clip opens on the last picture of the o
   still Ottoman and a patch between the Bug and the Dnieper in no country (both Russian from 1792), bits of Moldavia and
   the Ottomans inside Bessarabia (Russian from 1812), border lines along them; and the T'chum now has Bessarabia (in it
   from 1812; pale_dated.py had left it out).
-  Sent Dec 16 (rashab.mp4, 1:43, commit 20101e20).
+  Sent Dec 16 (rashab.mp4, 1:43, commit 20101e20). The owner's second round, Dec 16, done the same day:
+  (1) "why don't you show physically the Rebbe moving from Nikolaev to Yekaterinoslav": a new clip key 'others' (journey.py
+  and journey.html): someone else's dot and line. The Rebbe's dot is at Nikolaev from before the camera gets there, rides by
+  rail (Nikolaev-Dolinskaya-Krivoy Rog-Yekaterinoslav, the lines of the day; not recorded) during the 1909 caption, in a view
+  of both towns ('ny'), and goes with its line in Feb 1915, off the picture (back on it only at 82 s). journey.py cuts an
+  in-and-out spur where the way comes back within 4 km of itself (the junction short of Dolinskaya).
+  (2) "the Russian Empire label jumps": its glide to the war view's middle ran as the camera pulled out to the war; now at
+  1905 (camera in the south), and the move east in two glides round the south of the Lubavitch view; each glide checked to be
+  300+ px off the picture (scratchpad glidesearch.py/glide2.py logic: simulate the 48-frame glide against the camera).
+  (3) "Why does the path to orel disappear once he gets there it's one continuous journey": the three legs are one 'trip'.
+  The Orel view moved east (Orel on the left) so the line, now up while he is there, comes in below the date, not behind it.
+  (4) Captions: "...the Frierdiker Rebbe among them" (no "for Orel") and "The community of Rostov invites him to come live
+  there, at its expense, and he accepts" (no "In Orel,"): changed in work/history/captions.py and data/history-lives.json
+  and history-records.json too (the owner's wording now).
 - `work/video/design/journey/journeys/frierdiker_rebbe.py` → `frierdiker_rebbe.mp4` (1:56, Beis Nissan 5680 in Rostov to
   22 Tammuz 5689 in Riga, the day he sets out for Eretz Yisroel; rr1930 starts there): the timeline's captions 45-51 with
   their steps; journeys: Rostov to Leningrad 1924 (only the month shown), Leningrad to Kostroma and back 1927, Leningrad to

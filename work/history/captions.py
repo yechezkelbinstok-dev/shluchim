@@ -453,9 +453,9 @@ VOICE = {
              place='ליובאוויטש', date='1897-09-12', heb='ט"ו אלול תרנ"ז'),
         dict(text='He chooses its first 18 talmidim', place='ליובאוויטש', date='1897-09-14', heb='י"ז אלול תרנ"ז')]),
     'vey-route-move1915': dict(en='The Rebbe Rashab leaves Lubavitch for Rostov', steps=[
-        dict(text='With the German army approaching, the Rebbe Rashab leaves Lubavitch with his family, the Frierdiker Rebbe among them, for Orel',
+        dict(text='With the German army approaching, the Rebbe Rashab leaves Lubavitch with his family, the Frierdiker Rebbe among them',
              place='ליובאוויטש', to='אראל', date='1915-10-24', heb='ט"ז מרחשון תרע"ו'),
-        dict(text='In Orel, the community of Rostov invites him to come live there, at its expense, and he accepts', place='אראל',
+        dict(text='The community of Rostov invites him to come live there, at its expense, and he accepts', place='אראל',
              date='1915-10-28', heb='כ\' מרחשון תרע"ו'),
         dict(text='He arrives in Rostov, and settles there', place='אראל', to='רוסטוב', date='1915-11-03', heb='כ"ו מרחשון תרע"ו')]),
     'new:rashab-passing': 'Beis Nissan: histalkus of the Rebbe Rashab in Rostov, where he is buried',

@@ -981,6 +981,21 @@ function draw(t) {
     g.shadowColor = 'transparent'; g.strokeStyle = 'rgba(250,247,240,0.6)'; g.lineWidth = 10; line(g, pts); g.stroke();
     g.shadowColor = 'rgba(40,18,10,0.3)'; g.strokeStyle = RC; g.lineWidth = 5.5; line(g, pts); g.stroke(); g.shadowColor = 'transparent'; }
   g.setLineDash([]); g.globalAlpha = 1; g.restore();
+  // (someone else's journey, journey.py 'others': his line as far as he has come, in the route's style, and his dot further down;
+  //  rashab: the Rebbe, Nikolaev to Yekaterinoslav, 1909)
+  const OTH = (C.others || []).filter(o => f >= o.f0 && f < o.f1).map(o => {
+    let at = W2S(o.at[0], o.at[1]); const lines = [];
+    for (const sg of o.segs) { if (f <= sg.fa) break;
+      if (!sg.cum) { sg.cum = [0]; for (let i = 1; i < sg.pts.length; i++) sg.cum.push(sg.cum[i - 1] + Math.hypot(sg.pts[i][0] - sg.pts[i - 1][0], sg.pts[i][1] - sg.pts[i - 1][1])); }
+      const tot = sg.cum[sg.cum.length - 1], dd = tot * ease((f - sg.fa) / Math.max(1, sg.fb - sg.fa)), pts = [W2S(sg.pts[0][0], sg.pts[0][1])];
+      let i = 1; for (; i < sg.pts.length && sg.cum[i] <= dd; i++) pts.push(W2S(sg.pts[i][0], sg.pts[i][1]));
+      if (i < sg.pts.length) { const u = (dd - sg.cum[i - 1]) / Math.max(1e-9, sg.cum[i] - sg.cum[i - 1]);
+        pts.push(W2S(lerp(sg.pts[i - 1][0], sg.pts[i][0], u), lerp(sg.pts[i - 1][1], sg.pts[i][1], u))); }
+      lines.push(pts); at = pts[pts.length - 1]; }
+    return { at, lines, col: o.col || ROUTE }; });
+  for (const o of OTH) for (const pts of o.lines) { if (pts.length < 2) continue; g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
+    g.shadowColor = 'transparent'; g.strokeStyle = 'rgba(250,247,240,0.6)'; g.lineWidth = 10; line(g, pts); g.stroke();
+    g.shadowColor = 'rgba(40,18,10,0.3)'; g.shadowBlur = 5; g.shadowOffsetY = 1.5; g.strokeStyle = o.col; g.lineWidth = 5.5; line(g, pts); g.stroke(); g.restore(); }
   // the caption this frame, and the date (only the year until C.year_until, then the full date, cross-faded)
   const cap = capAt(f), capA = cap ? cap.a : 0, capLines = cap ? cap.lines : [], fa = dateFa(f);
   // dots of the places he has reached, then the names, then where he is now (labelsAt: what each is drawn at, this frame)
@@ -997,6 +1012,8 @@ function draw(t) {
     // (his dot in the colour of a leg he is on, once under way along it)
     const cl = C.legs.find(L => dist > L.d0 + 1e-6 && dist <= L.d1 + 1e-6);
     g.shadowColor = 'transparent'; g.fillStyle = (cl && cl.col) || ROUTE; g.beginPath(); g.arc(x, y, 7, 0, 7); g.fill(); g.fillStyle = '#fbf9f4'; g.beginPath(); g.arc(x, y, 2.6, 0, 7); g.fill(); g.restore(); }
+  for (const o of OTH) { const [x, y] = o.at; g.save(); g.shadowColor = 'rgba(0,0,0,0.35)'; g.shadowBlur = 5; g.fillStyle = '#fbf9f4'; g.beginPath(); g.arc(x, y, 9.5, 0, 7); g.fill();
+    g.shadowColor = 'transparent'; g.fillStyle = o.col; g.beginPath(); g.arc(x, y, 7, 0, 7); g.fill(); g.fillStyle = '#fbf9f4'; g.beginPath(); g.arc(x, y, 2.6, 0, 7); g.fill(); g.restore(); }
   for (const { L, x, y, kz, a } of vis) { if (a < 0.01) continue; const st = kz !== 1 ? scaledSt(sty(L), Math.round(kz * 100) / 100) : sty(L);
     g.save(); g.globalAlpha = CF && L.kind === 'place' && L.text === CF ? a * (1 - CA) : a; g.font = st.font; g.letterSpacing = st.ls + 'px';
     if (L.al === 'center') { g.textAlign = 'center'; const ls = L.text.split('\n');
