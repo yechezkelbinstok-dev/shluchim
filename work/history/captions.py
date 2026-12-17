@@ -541,7 +541,7 @@ VOICE = {
         dict(text='They sail from Lisbon on the Serpa Pinto', place='ליסבון', to='ניו יורק', date='1941-06-12', heb='י"ז סיון תש"א'),
         dict(text='Chof-Ches Sivan: the Rebbe and Rebbetzin arrive in New York', place='ניו יורק', date='1941-06-23', heb='כ"ח סיון תש"א')]),
     'new:rebbe-morocco': dict(en="The Rebbe's first shliach", steps=[
-        dict(text='Ten days after Yud Shevat, the Rebbe sends his first shliach, Reb Michoel Lipsker, from Paris to Morocco, as the Frierdiker Rebbe had wanted',
+        dict(text='Ten days after Yud Shevat, the Rebbe writes to Reb Michoel Lipsker in Paris that the Frierdiker Rebbe wanted him in Morocco',
              place='פריז', date='1950-02-07', heb='כ\' שבט תש"י'),
         dict(text='Reb Michoel Lipsker arrives in Meknes, and opens a yeshiva there', place='פריז', to='מקנס',
              date='1950-05', heb='אייר תש"י')]),

@@ -402,7 +402,12 @@ through the other captions for the same kind of extra commentary or wrong words 
 before."** History: Dec 11 first version (commit 65128e8c) "Chof Shevat, ten days after Yud Shevat: the Rebbe writes to Reb
 Michoel Lipsker in Paris that the Frierdiker Rebbe wanted him in Morocco"; the same day's second review (9c3b2b84) made it
 "... the Rebbe sends his first shliach, Reb Michoel Lipsker, from Paris to Morocco, as the Frierdiker Rebbe had wanted";
-6g (Dec 16) dropped "Chof Shevat,". Asked the owner which wording they locked; not changed until they say.
+6g (Dec 16) dropped "Chof Shevat,". The owner then said the locked one was the first ("he was sent there ... how the
+Frierdiker Rebbe wanted him there"): now everywhere "Ten days after Yud Shevat, the Rebbe writes to Reb Michoel Lipsker in Paris that the Frierdiker Rebbe wanted him in Morocco" ("Chof Shevat" left off: no dates but yomei d'pagra).
+**Checking frames (owner, Dec 17: "Do you not look at a frame and analyze it like a human would and just say, what in this
+frame is wrong?").** Before sending anything: stills every few seconds and at every caption, and for each one list
+everything on it (every line, dot, name, colour) and ask whether it belongs there on that date. Matching the piece before
+is not enough: the Morocco lines matched at every join and were wrong for 40 years.
 
 ### OPEN (Dec 15)
 

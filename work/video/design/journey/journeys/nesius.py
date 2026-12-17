@@ -98,7 +98,7 @@ JOURNEY = {
        **{'from': '1949-05-20T00:00', 'to': '1949-06-20T00:00'}),
   dict(text='Yud Shevat: histalkus of the Frierdiker Rebbe in 770. He is buried in Queens, at what becomes the Ohel',
        **{'from': '1950-01-28T08:00', 'to': '1950-02-07T12:00'}),
-  dict(text='Ten days after Yud Shevat, the Rebbe sends his first shliach, Reb Michoel Lipsker, from Paris to Morocco, as the Frierdiker Rebbe had wanted',
+  dict(text='Ten days after Yud Shevat, the Rebbe writes to Reb Michoel Lipsker in Paris that the Frierdiker Rebbe wanted him in Morocco',
        **{'from': '1950-02-07T12:00', 'to': '1950-05-01T00:00'}),
   dict(text='Reb Michoel Lipsker arrives in Meknes, and opens a yeshiva there', **{'from': '1950-05-01T00:00', 'to': '1950-06-05T00:00'}),
   dict(text='Yud Shevat: the Rebbe accepts the nesius with the maamar Basi Legani', **{'from': '1951-01-17T00:00', 'to': '1951-01-24T00:00'}),
