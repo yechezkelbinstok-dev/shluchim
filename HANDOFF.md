@@ -398,6 +398,11 @@ The plan (all defaults, easy to change; the owner has not seen it in detail):
 us to do all we can to bring Moshiach` (the owner: "It isn't a shlichus"); 87 is now "5760: Berel Lazar, the Rebbe's
 shliach to Russia, becomes Chief Rabbi of Russia" (the owner called the old ending "cringe"). Promised the owner: go
 through the other captions for the same kind of extra commentary or wrong words and list what is found.
+**Caption 64 (owner, Dec 17, angry): "what the fuck, as the Friedrich Rebbe had wanted? We had another wording locked down
+before."** History: Dec 11 first version (commit 65128e8c) "Chof Shevat, ten days after Yud Shevat: the Rebbe writes to Reb
+Michoel Lipsker in Paris that the Frierdiker Rebbe wanted him in Morocco"; the same day's second review (9c3b2b84) made it
+"... the Rebbe sends his first shliach, Reb Michoel Lipsker, from Paris to Morocco, as the Frierdiker Rebbe had wanted";
+6g (Dec 16) dropped "Chof Shevat,". Asked the owner which wording they locked; not changed until they say.
 
 ### OPEN (Dec 15)
 
