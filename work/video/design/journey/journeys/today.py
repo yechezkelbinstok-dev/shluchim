@@ -81,9 +81,10 @@ JOURNEY = {
   dict(text="V'hu yig'aleinu v'yolicheinu komemiyus l'artzeinu, teikef u'miyad mamash",
        **{'from': '2026-11-08T00:00', 'to': '2026-12-16T00:00'}),
  ],
- # (the piece before's last picture, 'world0' (6g's 'world': the same map scale, the same zoom), the United States for the fifty states)
+ # (the piece before's last picture, 'world0' (6g's 'world': the same map scale, the same zoom), the United States for the fifty
+ #  states; each move ends about half a second before its caption, so the camera never moves under one)
  'views': {'world0': (-91.1, 20.5, 37.5, 60.0, 0.536), 'usa': (-126.0, 25.0, -64.0, 50.5, 1.17)},
- 'camera': [('2014-03-18T00:00', 'world0'), ('2016-11-10T00:00', 'usa', 1.0, 2.6), ('2026-08-01T00:00', 'world0', 1.0, 2.6)],
+ 'camera': [('2014-03-18T00:00', 'world0'), ('2016-08-01T00:00', 'usa', 1.0, 2.6), ('2026-04-01T00:00', 'world0', 1.0, 2.6)],
  'cam_sigma2': 0.3, 'ydrop': 0, 'zmax': 60, 'fit': (0.8, 0.78),
  'key': [NY], 'importance': [NY],
 }
