@@ -340,10 +340,13 @@ The plan (all defaults, easy to change; the owner has not seen it in detail):
 - **De facto borders** (owner). CShapes 2.0 (to 2019) already has Crimea Russian from 18 March 2014. After 2019 (and
   CShapes stops at 2019): Russia's annexation of the occupied parts of four Ukrainian regions on 30 Sept 2022, as the area
   held then, then Kherson's west bank back on 11 Nov 2022, then the line at the start of each later year and today. Data:
-  DeepState's occupied-area polygons, archived daily as GeoJSON by github.com/cyterat/deepstate-map-data (GPL-3.0;
-  `deepstate-map-data.geojson.gz` at the repo root holds every day with a 'date' column; daily files
-  `data/deepstatemap_data_<date>.geojson`, not checked). DeepStateMap.live's licence allows use with a text credit or link
-  (add "Front line: DeepStateMap.live" to the film's credits). Not fetched yet. Default: Donbas held by the separatists
+  **already in the repo** (the owner, Dec 17: "you already have deep state map API data in there"): the website's
+  `data/shapes/ukraine-occupied.geojson` (today's line, from DeepStateMap's API `deepstatemap.live/api/history/last`, made
+  by `node scripts/occupation-line.mjs`, which also keeps the areas held since 2014 and Crimea and gives stranded bits of
+  Ukraine to the held land; see docs/HANDOFF_HISTORY.md "OCCUPIED UKRAINE AND CRIMEA"). Use it for today. For the earlier
+  dates use the same API's history (`deepstatemap.live/api/history/...`, reachable from the sandbox) and the same script's
+  rules. DeepStateMap.live's licence allows use with a text credit or link (add "Front line: DeepStateMap.live" to the
+  film's credits). Default: Donbas held by the separatists
   2014-22 (not annexed) stays Ukrainian until 2022 (easy to change). Other de facto areas (N. Cyprus, Transnistria,
   Abkhazia, Karabakh) are a few pixels at the world view: not done.
 - **No Palestine anywhere** (owner). CShapes' 'Palestine' unit is only the British Mandate, 1923 to 13 May 1948: named
@@ -367,7 +370,7 @@ The plan (all defaults, easy to change; the owner has not seen it in detail):
   [0, 34.35175578598779], SS 1, **Z 5** (base.py now takes 'Z': the DEM zoom; the default would be z7, a 3 GB mosaic),
   river_rank 5, set G1947 (made: `python3 -I cshapes_sets.py /home/user/shetachim land.json ../film/film.json
   G1947=1947-06-16 BOX=-180,-60,180,82 WORLD=1`, 171 fills, 300 lines). Canvas build (`bash build_canvas.sh g1947`) was
-  running Dec 17 (design, terrain, lakes, rivers, borders and labels done; base.py fetching z5 DEM tiles). Then
+  **built Dec 17** in the work folder ($S/jw/design/out/g1947*; the work folder is not kept: rebuild it there). Then
   `python3 -I journey/main1929/fix_border_ends.py g1947`. Its towns: New York, Boston, Washington, Philadelphia only (the
   clip adds the others).
 **Still to do, in order:**
