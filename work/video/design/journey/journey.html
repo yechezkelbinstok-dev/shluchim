@@ -1010,7 +1010,7 @@ function draw(t) {
   g.setLineDash([]); g.globalAlpha = 1; g.restore();
   // (someone else's journey, journey.py 'others': his line as far as he has come, in the route's style, and his dot further down;
   //  rashab: the Rebbe, Nikolaev to Yekaterinoslav, 1909)
-  const OTH = (C.others || []).filter(o => f >= o.f0 && f < o.f1).map(o => {
+  const OTH = (C.others || []).filter(o => f >= o.f0 && f < o.f1 + (o.fade || 0)).map(o => {
     let at = W2S(o.at[0], o.at[1]); const lines = [];
     for (const sg of o.segs) { if (f < sg.fa) break;   // (from its start: a line whose way is all before the clip began, mivtzoim's two from 6g, is there on the first frame too)
       if (!sg.cum) { sg.cum = [0]; for (let i = 1; i < sg.pts.length; i++) sg.cum.push(sg.cum[i - 1] + Math.hypot(sg.pts[i][0] - sg.pts[i - 1][0], sg.pts[i][1] - sg.pts[i - 1][1])); }
@@ -1019,8 +1019,8 @@ function draw(t) {
       if (i < sg.pts.length) { const u = (dd - sg.cum[i - 1]) / Math.max(1e-9, sg.cum[i] - sg.cum[i - 1]);
         pts.push(W2S(lerp(sg.pts[i - 1][0], sg.pts[i][0], u), lerp(sg.pts[i - 1][1], sg.pts[i][1], u))); }
       lines.push(pts); at = pts[pts.length - 1]; }
-    return { at, lines, col: o.col || ROUTE, nodot: o.nodot }; });
-  for (const o of OTH) for (const pts of o.lines) { if (pts.length < 2) continue; g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
+    return { at, lines, col: o.col || ROUTE, nodot: o.nodot, a: o.fade && f >= o.f1 ? 1 - ease((f - o.f1) / o.fade) : 1 }; });
+  for (const o of OTH) for (const pts of o.lines) { if (pts.length < 2) continue; g.save(); g.globalAlpha = o.a; g.lineCap = 'round'; g.lineJoin = 'round';
     g.shadowColor = 'transparent'; g.strokeStyle = 'rgba(250,247,240,0.6)'; g.lineWidth = 10; line(g, pts); g.stroke();
     g.shadowColor = 'rgba(40,18,10,0.3)'; g.shadowBlur = 5; g.shadowOffsetY = 1.5; g.strokeStyle = o.col; g.lineWidth = 5.5; line(g, pts); g.stroke(); g.restore(); }
   // the caption this frame, and the date (only the year until C.year_until, then the full date, cross-faded)
@@ -1132,7 +1132,7 @@ async function init() {
       for (const e of Fx.ev) e.later = !!e.base && e.from !== e.base && Fx.ev.some(o => o.d < e.d && o.to === e.from);
       // ('own': a piece of the map's own drawn as an area of its own, the Kingdom of Poland from 1815 (journey.py own_from))
       if (nm === C.canvas) for (const o of C.own || []) for (const e of Fx.ev) if (e.d === o.d && e.from === o.from && e.to === o.to) { e.own = o.as; e.ownP = o.p; e.ownEnd = o.until ? evFrame(o.until) : Infinity; } }
-    if (Fx.bver) { Fx.bv = Fx.bver.map(v => ({ b: v.b, d: v.d, fe: v.d ? fe(v.d) : -1e9 }));
+    if (Fx.bver) { Fx.bv = Fx.bver.map(v => ({ b: Fx.bpool ? v.b.map(i => Fx.bpool[i]) : v.b, d: v.d, fe: v.d ? fe(v.d) : -1e9 }));
       if (nm === C.canvas) for (const o of C.own || []) for (const v of Fx.bv) if (v.d === o.d) v.b = v.b.concat(o.b); } }
   if (C.pale && C.pale.length) PV = C.pale.map(v => ({ p: v.p, d: v.d, fe: evFrame(v.d) }));
   // (the pushes' windows: from the day ('after') or ending on it ('before'); the border version and the T'chum's line of that

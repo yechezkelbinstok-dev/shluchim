@@ -31,6 +31,7 @@ def frame(n):
     lo, la = I.transform(xc + (gx - W / 2) / k, yc - (gy - H / 2) / k); lo, la = np.asarray(lo), np.asarray(la)
     need = 1000 / s['k'] / 1.5                               # metres a tile pixel may cover
     Z = int(min(10, max(7, math.ceil(math.log2(156543 * math.cos(math.radians(s['center'][1])) / need)))))
+    Z = s.get('Z', Z)                                         # (the world map, g1947: z5, about as fine as its own pixels)
     tx, ty = tile_xy(lo, la, Z)
     x0, x1, y0, y1 = int(tx.min()), int(tx.max()), int(ty.min()), int(ty.max())
     fetch([(x, y) for x in range(x0, x1 + 1) for y in range(y0, y1 + 1)], Z)

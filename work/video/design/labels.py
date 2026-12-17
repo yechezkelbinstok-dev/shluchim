@@ -76,6 +76,7 @@ L['m1993'] = [t for t in L['m1992'] if t[2] != 'CZECHOSLOVAKIA'] + [(15.3, 49.8,
 L['m2006'] = [t for t in L['m1993'] if t[2] != 'YUGOSLAVIA'] + [(20.8, 43.9, 'SERBIA', 'c'), (19.3, 42.8, 'MONTENEGRO', 'c')]
 L['m2008'] = L['m2006'] + [(20.9, 42.6, 'KOSOVO', 'c')]
 L['m2014'] = L['m2008']
+L['g1947'] = []   # (the world map: its countries are named by the clip as they come and go, world_borders.py)
 REGIONS = [(24.6, 55.35, 'LITHUANIA', 0), (28.7, 54.05, 'WHITE RUSSIA', 0), (23.0, 56.72, 'COURLAND', 0), (26.3, 50.85, 'VOLHYNIA', 0),
            (27.8, 48.95, 'PODOLIA', 0), (33.4, 50.45, 'UKRAINE', 0), (24.2, 49.6, 'GALICIA', 1772)]
 SPECS = {s['name']: s for s in json.load(open('frames.json'))}

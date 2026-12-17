@@ -1,4 +1,4 @@
-# Handoff (current as of Dec 16)
+# Handoff (current as of Dec 17)
 
 Read this whole file before doing anything. It is kept short on purpose: only what is true now. Older notes are in
 `docs/HANDOFF_HISTORY.md` (an archive, much of it out of date; this file wins where they differ).
@@ -309,6 +309,92 @@ Pieces so far (one continuous film; each clip opens on the last picture of the o
 - Still to make: the rest of rr1930 is as the owner last saw it (Dec 14), on the older rules in places (moves under
   captions on the long journeys). Older WW2 clips exist in `journeys/` — us1930, pl1939, fr1940, chi1942, pa1947 — made
   before the current rules; they will need redoing to the same standard when the film reaches them.
+
+### NOW (Dec 17): 1947 to today redone as ONE clip on a WORLD map (task in progress)
+**Why (the owner, Dec 17):** "FREEZING ON EACH YEAR FOR LIKE 5 SECONDS" (6g-6r were 12 pieces; each border change was a
+join, with a 1 s tail and a 1.6 s hold, so the clock stopped at every one); "the whole world needs to be shown for the rest
+of it as we see the expansion of the dots ... But then zoom in on New York when things happen, like the first Kinus"; the
+blue Paris->Meknes and Marseille->Casablanca lines stayed on the map 1952-today (copied into every later piece: a mistake);
+street level inside cities "isn't a priority right now". Then: **"Use de facto tho like when Russia annexes Ukraine parts"**
+and **"THERE IS NO PALESTINE!!!"**.
+The plan (all defaults, easy to change; the owner has not seen it in detail):
+- **One clip from 6f's end (16 June 1947, New York harbour, 'carry' from paris) to today**, replacing nesius (6g) through
+  today (6r). Captions 62-89 word for word from data/history-lives.json (83 and 87 were reworded Dec 17, see below). No joins
+  inside, so no freezes: the clock slows only to read a caption. Camera: the whole world (full width, about lat -57..78),
+  going in to New York (the m1930us layer, 1.3-1.9) for the New York events (Yud Shevat 5710 and 5711, the heart attack,
+  Sunday dollars, Didan Notzach, the first Kinus HaShluchim, Chof-Beis Shevat, Tut altz, the strokes, Gimmel Tammuz; close
+  ones in one visit) and back out. Eretz Yisroel, Morocco, Los Angeles, Washington, Moscow: marked on the world view (no
+  zoom planned there yet).
+- **Chabad House dots by founding year** (data/founding-years.json 'centers' x web/data/centers.geojson: 3,680 with a year
+  and a spot, lat -43..67, lon -159..175; 27 before 1948, which grow in at the start). A dot grows in over ~18 frames from its
+  day (the year only: a fixed day within the year from its id; 'date' YYYY-MM where known). To add: journey.py passes
+  `C.dots` = [[x, y, f0], ...] sorted by f0; journey.html draws them in screen space right after `// ---- screen space from
+  here` (two passes: light outlines, then fills; radius ~2.6 px at the world view, a little bigger closer in). Colour not
+  chosen yet (the web growth map uses #163e74 dark blue / #c8952a gold).
+- **The Morocco lines go after their captions:** 'others' now take `'until'` + `'fade'` (seconds): journey.py passes
+  `fade` frames, journey.html draws the line until f1+fade with its alpha going down (done Dec 17, not yet used).
+- **Borders change on their own days while the clock runs** (the dated-change machinery of dated_borders.py: out/NAME.json
+  'events' [{d, from, to, base, p}] and 'bver' [{d, b}], journey.html paints each piece in its new holder's colour over EVF
+  frames and cross-fades the border versions). New: 'bpool' (one list of lines) with each version's 'b' a list of indices
+  into it (journey.html reads either form; done Dec 17), so 150 world versions don't repeat every line.
+- **De facto borders** (owner). CShapes 2.0 (to 2019) already has Crimea Russian from 18 March 2014. After 2019 (and
+  CShapes stops at 2019): Russia's annexation of the occupied parts of four Ukrainian regions on 30 Sept 2022, as the area
+  held then, then Kherson's west bank back on 11 Nov 2022, then the line at the start of each later year and today. Data:
+  DeepState's occupied-area polygons, archived daily as GeoJSON by github.com/cyterat/deepstate-map-data (GPL-3.0;
+  `deepstate-map-data.geojson.gz` at the repo root holds every day with a 'date' column; daily files
+  `data/deepstatemap_data_<date>.geojson`, not checked). DeepStateMap.live's licence allows use with a text credit or link
+  (add "Front line: DeepStateMap.live" to the film's credits). Not fetched yet. Default: Donbas held by the separatists
+  2014-22 (not annexed) stays Ukrainian until 2022 (easy to change). Other de facto areas (N. Cyprus, Transnistria,
+  Abkhazia, Karabakh) are a few pixels at the world view: not done.
+- **No Palestine anywhere** (owner). CShapes' 'Palestine' unit is only the British Mandate, 1923 to 13 May 1948: named
+  'British Africa|Palestine' (coloured as Britain's), and if it is ever named on the map it is ERETZ YISROEL, as in the
+  earlier pieces. 'Gaza' and 'West Bank' units (1948-67) are coloured as Egypt and Jordan (as 6g did) and never named.
+  From 10 June 1967 CShapes has it all as Israel (Sinai back to Egypt 26 May 1979). The label code must never print
+  PALESTINE, GAZA or WEST BANK.
+**Done so far (Dec 17):**
+- `data/history-borders-cshapes-world.geojson` (committed): CShapes units alive 1946-2019, whole world.
+- `work/history/cshapes_sets.py`: `Sets(repo, land, world=True)` uses the world file for every day and names units with
+  `world_name` (late_name on every day, so nothing is renamed at the turn of 1951, plus COLONY: the 1947 colonies late_name
+  does not know, under their empire until independence; Allied-occupied Germany until Sept/Oct 1949). CLI flag `WORLD=1`.
+  make_set is much faster (bounding-box checks; checked: C1950 comes out identical).
+- `work/history/world_sets.py REPO LAND OUT [workers]`: one border set per change day (147 days: 16 June 1947, each day a
+  CShapes unit starts or the day after one ends, plus 15 Sept 1947 and 29 Oct 1956 for the hand fixes) into OUT/DAY.json;
+  restartable (skips days done). Running Dec 17 into `$S/worldsets` (3 workers, ~100 s a day each: about 1.5 h). TO ADD
+  to its day list: the rename days (INDEP, PORT, COLONY dates; late_name's L dict dates such as 1958-10-04, 1991-12-21),
+  so independence names flip on the right day; then run it again (it only makes the missing days).
+- Map **g1947** (frames.json, frames_g1947.json; labels.py `L['g1947'] = []`): Mercator lon_0=0 (the seam on the
+  antimeridian, where Natural Earth splits), k 0.2, W 8015 (exactly 360 degrees) x H 5150 (lat -62..82), center
+  [0, 34.35175578598779], SS 1, **Z 5** (base.py now takes 'Z': the DEM zoom; the default would be z7, a 3 GB mosaic),
+  river_rank 5, set G1947 (made: `python3 -I cshapes_sets.py /home/user/shetachim land.json ../film/film.json
+  G1947=1947-06-16 BOX=-180,-60,180,82 WORLD=1`, 171 fills, 300 lines). Canvas build (`bash build_canvas.sh g1947`) was
+  running Dec 17 (design, terrain, lakes, rivers, borders and labels done; base.py fetching z5 DEM tiles). Then
+  `python3 -I journey/main1929/fix_border_ends.py g1947`. Its towns: New York, Boston, Washington, Philadelphia only (the
+  clip adds the others).
+**Still to do, in order:**
+1. `world_borders.py` (to write, in work/video/design, run in the work folder): from `$S/worldsets/*.json` make
+   out/g1947.json's events, bpool/bver and the country names. Per day: each name's fills to map px (pyproj, simplify
+   ~0.25 px, drop parts under 2 px2 and slivers thinner than ~1.5 px); events = for each name whose fills changed, the
+   pieces it took from each other name (prev ∩ new), 'base' = the 1947 owner; border lines from the day's 'b' (reuse a
+   line if unchanged), simplified ~0.3 px. Add the de facto Ukraine changes after 2019 (above).
+   Tints: keep the colours paris ends with for the United States and Canada (the join is at New York harbour) and 6g's
+   TINT for the rest; one colour per country across renames (Fourth/Fifth Republic, USSR/Russia, Egypt ...); all British
+   colonies one colour; colonies take their empire's colour (tintOf does 'Empire|Unit') and their own at independence;
+   new states coloured so no two neighbours match.
+   Names: the clip names every country itself with 'labels_add' [name, lon, lat, from, moves, until]: only those whose name
+   fits inside the country at the world view (zoom 1920/8015 = 0.2396; the usual type 25 px with 10 px spacing, else the
+   small type 20/6 → 'labels_small'; about 0.7 em a letter), at the country's middle (polylabel of its biggest piece),
+   from the day it exists to the day it ends; a move (glide) when its middle shifts a lot. CANADA never named. Dated names:
+   ZAIRE 1971-97, TANGANYIKA→TANZANIA 1964, RHODESIA→ZIMBABWE 1980, BURMA→MYANMAR 1989, CEYLON→SRI LANKA 1972,
+   GOLD COAST→GHANA 1957, BELGIAN CONGO→CONGO 1960, DUTCH EAST INDIES→INDONESIA 1949, USSR→RUSSIA (SOVIET UNION/RUSSIA) ...
+2. journey.py/html: the dots (above). Then journeys/world.py (from nesius.py and today.py: canvas g1947, layers m1930us,
+   carry from paris, views: harbor0 as paris ends (zoom 6.272 on m1950 = 7.84 on g1947), out to the world, NY in and out),
+   the captions 62-89, the two Morocco 'others' with until/fade.
+3. Build (`bash out/chain.sh paris world`), checks, stills, render on Modal, join from paris (`morph_join.py paris world`),
+   then journey/film.py with PIECES ending ... paris, world; send.
+**Caption fixes Dec 17 (committed):** 83 is now `Chof-Ches Nissan: "Tut altz vos ir kent." The Rebbe tells every one of
+us to do all we can to bring Moshiach` (the owner: "It isn't a shlichus"); 87 is now "5760: Berel Lazar, the Rebbe's
+shliach to Russia, becomes Chief Rabbi of Russia" (the owner called the old ending "cringe"). Promised the owner: go
+through the other captions for the same kind of extra commentary or wrong words and list what is found.
 
 ### OPEN (Dec 15)
 

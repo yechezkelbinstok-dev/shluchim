@@ -136,11 +136,37 @@ def late_name(cs, day):
     n = SAME.get(cs, cs)
     return cs if '|' in n else n           # (a colony of SAME's, independent by 1951 or gone: its own name)
 
+# ---- the whole world from 1947 on (the film from 1947 to today on one world map, g1947: the owner, Dec 17, "the whole world
+# needs to be shown for the rest of it"): units from data/history-borders-cshapes-world.geojson (1946-2019), named as after
+# 1950 (late_name) on every day, so that nothing is renamed at the turn of 1951, with the colonies of 1947 that late_name
+# does not know under their empire until independence
+COLONY = {'Myanmar (Burma)': ('British Colonial Empire', '1948-01-04'), 'Sri Lanka (Ceylon)': ('British Colonial Empire', '1948-02-04'),
+          'Malaysia': ('British Colonial Empire', '1957-08-31'), 'Singapore': ('British Colonial Empire', '1963-09-16'),
+          'Brunei': ('British Colonial Empire', '1984-01-01'), 'Fiji': ('British Colonial Empire', '1970-10-10'),
+          'Solomon Islands': ('British Colonial Empire', '1978-07-07'), 'Maldives': ('British Colonial Empire', '1965-07-26'),
+          'Newfoundland': ('British Colonial Empire', '1949-03-31'), 'Palestine': ('British Africa', '1948-05-14'),
+          'Eritrea': ('British Africa', '1952-09-15'), 'India': ('British Raj', '1947-08-15'),
+          'Vietnam (Annam/Cochin China/Tonkin)': ('French Colonial Empire', '1954-07-21'), 'Laos': ('French Colonial Empire', '1953-10-22'),
+          'Cambodia (Kampuchea)': ('French Colonial Empire', '1953-11-09'), 'Indonesia': ('Dutch Colonial Empire', '1949-12-27'),
+          'Namibia': ('South Africa', '1990-03-21'), 'Papua': ('Australia', '1975-09-16'),
+          'New Guinea (German New Guinea) (Kaiser Wilhelmsland)': ('Australia', '1975-09-16'), 'Papua New Guinea': ('Australia', '1975-09-16'),
+          'East Timor': ('Estado Novo', '1975-11-28'), 'Equatorial Guinea': ('Francoist Spain', '1968-10-12')}
+def world_name(cs, day):
+    if cs in COLONY and day < D(COLONY[cs][1]): return COLONY[cs][0] + ('' if cs == 'India' else '|' + cs)
+    if cs == 'German Federal Republic' and day < D('1949-09-21'): return 'Allied-occupied Germany|West'
+    if cs == 'German Democratic Republic' and day < D('1949-10-07'): return 'Allied-occupied Germany|East'
+    return late_name(cs, day)
+
 class Sets:
-    def __init__(self, repo, land=None):
-        self.cs = [(f['properties'], shape(f['geometry']).buffer(0)) for f in json.load(open(os.path.join(repo, 'data/history-borders-cshapes.geojson')))['features']]
-        lp = os.path.join(repo, 'data/history-borders-cshapes-late.geojson')   # (units alive 1951-2019, the whole world)
-        self.late = [(f['properties'], shape(f['geometry']).buffer(0)) for f in json.load(open(lp))['features']] if os.path.exists(lp) else []
+    def __init__(self, repo, land=None, world=False):
+        self.world = world
+        if world:                                   # (one set of units for every day, the world's)
+            wp = os.path.join(repo, 'data/history-borders-cshapes-world.geojson')
+            self.cs = self.late = [(f['properties'], shape(f['geometry']).buffer(0)) for f in json.load(open(wp))['features']]
+        else:
+            self.cs = [(f['properties'], shape(f['geometry']).buffer(0)) for f in json.load(open(os.path.join(repo, 'data/history-borders-cshapes.geojson')))['features']]
+            lp = os.path.join(repo, 'data/history-borders-cshapes-late.geojson')   # (units alive 1951-2019, the whole world)
+            self.late = [(f['properties'], shape(f['geometry']).buffer(0)) for f in json.load(open(lp))['features']] if os.path.exists(lp) else []
         self.clio = self._topo(os.path.join(repo, 'data/history-borders.topojson'))
         self.stan = self._topo(os.path.join(repo, 'data/history-borders-ww2.topojson'))
         self.hatay = shape(json.load(open(os.path.join(repo, 'data/shapes/hatay-sanjak-1938.geojson')))['features'][0]['geometry'])
@@ -173,7 +199,7 @@ class Sets:
         P = {}
         for p, g in (self.cs if day <= D('1950-12-31') else self.late):
             if D(p['start']) <= day <= D(p['end']):
-                n = name_of(p['name'], day); P[n] = P[n].union(g) if n in P else g
+                n = (world_name if self.world else name_of)(p['name'], day); P[n] = P[n].union(g) if n in P else g
         GIVEN = []
         def give(region, to):                       # region (lon/lat) to the unit 'to', taken from every other unit
             if region.is_empty: return
@@ -250,8 +276,11 @@ def rings(g):
 def make_set(P, land, BB=box(-130, 10, 75, 75)):
     P = {n: g.intersection(BB) for n, g in P.items()}; P = {n: g for n, g in P.items() if not g.is_empty and g.area > 0.0005}
     allp = unary_union(list(P.values())); X = {}
+    BX = {n: box(*g.bounds) for n, g in P.items()}
     for n, g in P.items():
-        others = unary_union([h for k, h in P.items() if k != n])
+        # (only the units near it can take anything from it: the same result as all the others, much faster on the world)
+        near = box(*g.buffer(0.25).bounds)
+        others = unary_union([h for k, h in P.items() if k != n and BX[k].intersects(near)])
         X[n] = g.union(g.buffer(0.2).difference(allp)).difference(others).intersection(land)
     # a gap between two units (where a hand fix's line, from another map, meets CShapes' line) is taken by both: each piece of
     # it goes to the one nearer, so no two countries overlap (the line between them was drawn twice, a little apart)
@@ -270,7 +299,7 @@ def make_set(P, land, BB=box(-130, 10, 75, 75)):
     for i in range(len(names)):
         for j in range(i + 1, len(names)):
             a, b = P[names[i]], P[names[j]]
-            if not a.buffer(0.05).intersects(b): continue
+            if not BX[names[i]].buffer(0.06).intersects(BX[names[j]]) or not a.buffer(0.05).intersects(b): continue
             s = a.boundary.intersection(b.buffer(0.03)).intersection(lb)
             for l in getattr(s, 'geoms', [s]):
                 if l.geom_type == 'LineString' and l.length > 0.3: lines.append([rnd(c) for c in l.coords])
@@ -282,10 +311,10 @@ if __name__ == '__main__':
     repo, landp, filmp = sys.argv[1:4]
     bx = next((box(*map(float, a.split('=')[1].split(','))) for a in sys.argv[4:] if a.startswith('BOX=')), box(-130, 10, 75, 75))
     land = unary_union([shape(f['geometry']).buffer(0) for f in json.load(open(landp))['features']]).intersection(bx).buffer(0)
-    S = Sets(repo, land)
+    S = Sets(repo, land, world='WORLD=1' in sys.argv[4:])   # (WORLD=1: the world's units and names, for g1947)
     film = json.load(open(filmp)) if os.path.exists(filmp) else {'sets': {}}
     for kv in sys.argv[4:]:
-        if kv.startswith('BOX='): continue
+        if kv.startswith('BOX=') or kv.startswith('WORLD='): continue
         key, day = kv.split('='); P = S.polities(D(day)); film['sets'][key] = make_set(P, land, bx)
         print(key, day, len(film['sets'][key]['f']), 'fills', len(film['sets'][key]['b']), 'border lines', flush=True)
     json.dump(film, open(filmp, 'w'), separators=(',', ':'))
