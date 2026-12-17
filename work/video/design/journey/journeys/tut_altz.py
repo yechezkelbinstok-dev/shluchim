@@ -70,7 +70,7 @@ JOURNEY = {
  'clock_smooth': 0.6,
  'stay': (0.4, 0.45), 'speed': 300, 'cam_speed': 450, 'passes': 8, 'ramp': 0.6, 'run_floor': 1.6, 'tail': 1.0,
  'captions': [
-  dict(text='Chof-Ches Nissan: "Tut altz vos ir kent." The Rebbe gives over to every one of us the shlichus of bringing Moshiach',
+  dict(text='Chof-Ches Nissan: "Tut altz vos ir kent." The Rebbe tells every one of us to do all we can to bring Moshiach',
        **{'from': '1991-04-12T08:00', 'to': '1991-04-12T17:00'}),
  ],
  # (6j's last picture, 'world0' (6g's 'world': the same map scale, the same zoom), to the end)

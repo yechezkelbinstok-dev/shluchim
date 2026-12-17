@@ -80,7 +80,7 @@ JOURNEY = {
        **{'from': '1994-03-10T12:00', 'to': '1994-03-10T16:00'}),
   dict(text='Gimmel Tammuz: histalkus of the Rebbe. He is buried at the Ohel, beside the Frierdiker Rebbe',
        **{'from': '1994-06-12T02:00', 'to': '1994-06-12T16:00'}),
-  dict(text="5760: Berel Lazar, the Rebbe's shliach to Russia, becomes Chief Rabbi of Russia, the land where the Rebbeim were arrested and exiled",
+  dict(text="5760: Berel Lazar, the Rebbe's shliach to Russia, becomes Chief Rabbi of Russia",
        **{'from': '2000-06-01T00:00', 'to': '2000-08-01T00:00'}),
  ],
  # (the piece before's last picture, 'world0' (6g's 'world': the same map scale, the same zoom))

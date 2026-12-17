@@ -565,7 +565,7 @@ VOICE = {
     'new:rebbe-white-house': 'Chanukah 5740: President Carter takes part in the lighting of a public menorah across from the White House',
     'new:rebbe-parades': 'At the Rebbe\'s call, Lag BaOmer parades are held around the world',
     'new:rebbe-tzivos': 'The Rebbe founds Tzivos Hashem',
-    'new:rebbe-28nissan': 'Chof-Ches Nissan: "Tut altz vos ir kent." The Rebbe gives over to every one of us the shlichus of bringing Moshiach',
+    'new:rebbe-28nissan': 'Chof-Ches Nissan: "Tut altz vos ir kent." The Rebbe tells every one of us to do all we can to bring Moshiach',
     'new:shlichus-ucla': 'Near UCLA in Los Angeles, Shlomo Cunin, the Rebbe\'s shliach to California, opens the world\'s first Chabad House. The Rebbe says it should be the model for the whole world',
     'new:shlichus-eretz5736': dict(en='The shluchim to Eretz Yisroel of 5736', steps=[
         dict(text='The Rebbe sends 22 young shluchim to Eretz Yisroel, eleven to Yerushalayim and eleven to Tzfas', place='770 איסטרן פארקוויי', to='ירושלים', date='1976-01-13', heb='י"א שבט תשל"ו'),
@@ -573,7 +573,7 @@ VOICE = {
     'new:shlichus-kinus': '5748, the year of Hakhel: the first worldwide Kinus HaShluchim brings shluchim from all over the world to 770',
     'new:rebbe-rebbetzin': 'Chof-Beis Shevat: histalkus of Rebbetzin Chaya Mushka',
     'new:rebbe-gimmel-tammuz': 'Gimmel Tammuz: histalkus of the Rebbe. He is buried at the Ohel, beside the Frierdiker Rebbe',
-    'new:after-lazar': "5760: Berel Lazar, the Rebbe's shliach to Russia, becomes Chief Rabbi of Russia, the land where the Rebbeim were arrested and exiled",
+    'new:after-lazar': "5760: Berel Lazar, the Rebbe's shliach to Russia, becomes Chief Rabbi of Russia",
     'new:after-50states': '5777: with shluchim named to South Dakota, there are now shluchim in all fifty states',
     'new:after-today': dict(en='The shluchim today, and Moshiach', steps=[
         dict(text="Today, thousands of shluchim carry the Rebbe's shlichus to every corner of the world", place='770 איסטרן פארקוויי', date='2026', heb='תשפ"ז'),
