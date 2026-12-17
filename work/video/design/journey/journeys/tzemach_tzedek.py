@@ -121,7 +121,9 @@ JOURNEY = {
  # (as on mitteler_rebbe's last picture: RUSSIAN EMPIRE at one spot north of Moskva; the T'chum's name in the middle of its part
  # on the picture)
  # (Stockholm, cut off at the picture's edge and under the date as the camera opens out for the way to Peterburg: left off)
- 'towns_hide': ['Stockholm'],
+ # (Minsk, no place of his: it stood on the last picture at the bottom left, and came over into maharash, whose captions run
+ #  over it; it would have had to fade there)
+ 'towns_hide': ['Stockholm', 'Minsk'],
  'labels_hide': ['RUSSIAN EMPIRE'],
  'labels_add': [('RUSSIAN EMPIRE', 36.887, 56.223, '1827-11-28T00:00'),
                 ('T’CHUM HAMOSHAV', 30.1, 51.2, '1827-11-28T00:00'),

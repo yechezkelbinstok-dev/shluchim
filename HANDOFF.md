@@ -299,6 +299,13 @@ Pieces so far (one continuous film; each clip opens on the last picture of the o
   - His dot stays at New York (770) after Gimmel Tammuz ('hq'); nothing else marks it.
   - Joins as before: `CLIP=X node joinboxes.js`, then `python3 -I journey/morph_join.py PREV X out/PREV.mp4 out/X.mp4
     journey/X.mp4`; `CLIP=PREV node lastnames.js` before building X.
+- **The whole film (Dec 17): `python3 -I journey/film.py OUT.mp4`** (from work/video/design) checks every seam (a piece's
+  first picture must be the last of the piece before) and joins the 23 pieces' joined videos into one. Re-rendering a piece
+  after the next was joined to it breaks that seam: re-run `lastnames.js` on it, rebuild, render and join the next piece, and
+  the one after if the next one's ending changed. Dec 17: tzemach_tzedek (rendered again for the asifa captions) had come to
+  end with Minsk and Shklov instead of Orsha; Minsk is now hidden there ('towns_hide': no place of his, and maharash's
+  captions ran over it), and maharash and rashab were rebuilt, rendered and joined again on the new ending (rashab still ends
+  on Rostov alone, so frierdiker_rebbe's join holds).
 - Still to make: the rest of rr1930 is as the owner last saw it (Dec 14), on the older rules in places (moves under
   captions on the long journeys). Older WW2 clips exist in `journeys/` — us1930, pl1939, fr1940, chi1942, pa1947 — made
   before the current rules; they will need redoing to the same standard when the film reaches them.
