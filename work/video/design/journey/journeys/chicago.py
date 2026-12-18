@@ -61,6 +61,8 @@ JOURNEY = {
  'spans': [('1941-06-23T11:30', '1941-06-26T00:00', 1.2), ('1941-06-26T00:00', '1941-07-25T00:00', 5.5),
            ('1941-07-25T00:00', '1942-01-24T18:00', 8.0)],
  'stay': (0.4, 0.45), 'speed': 300, 'cam_speed': 450, 'passes': 8, 'ramp': 0.6, 'run_floor': 1.6, 'tail': 3.0,
+ # (the train by the shore of Lake Erie at Buffalo: the map's coarse outline of the lake put the line in the water, as rr1930)
+ 'dry': [('m1930us', 14, (-79.2, 42.55, -78.6, 43.05))],
  'captions': [
   # (the timeline's 61, word for word, while the camera holds on New York)
   dict(text="The Frierdiker Rebbe founds Merkos L'Inyonei Chinuch and Machne Israel, and puts the Rebbe at their head", **{'from': '1941-06-26T00:00', 'to': '1941-07-25T00:00'}),

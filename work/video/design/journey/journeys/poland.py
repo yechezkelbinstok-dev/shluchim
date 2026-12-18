@@ -171,6 +171,8 @@ JOURNEY = {
  'month_only': [('1930-09-08T00:00', '1930-10-01T00:00'), ('1933-07-08T00:00', '1933-08-20T00:00')],
  'full_dates': [('1933-03-08T23:00', '1933-03-10T00:00'), ('1933-07-03T23:00', '1933-07-08T00:00'), ('1933-08-20T23:00', '1933-09-14T00:00'),
                 ('1935-07-01T23:00', '1935-07-04T00:00'), ('1939-08-30T23:00', '1940-03-20T00:00')],
+ # (each caption up only as long as it takes to read, as rr1930: the Warsaw bombing caption was up 19 s for 29 words)
+ 'cap_read': (2.8, 1.5, 3.5),
  'captions': [
   dict(text='After Hitler comes to power, the Rebbe and Rebbetzin move to Paris', **{'from': '1933-03-09T06:00', 'to': '1933-03-09T18:00'}),
   dict(text='After years of requests from the chassidim in Poland, the Frierdiker Rebbe leaves Riga to move there', **{'from': '1933-07-04T06:00', 'to': '1933-07-08T00:00'}),

@@ -1091,6 +1091,27 @@ def build(J):
         if os.path.exists(f'out/{name}_feather.png'):
             from PIL import Image
             LAYERS[-1]['fea'] = np.asarray(Image.open(f'out/{name}_feather.png'))[:, :, 3] / 255.0
+    # ('dry': [(layer, margin in its px, (lon0, lat0, lon1, lat1))]: a road along a shore that the map's coarse outline of the
+    #  water puts in the lake (Natural Earth's Kinneret, 23 points, and its generalized road beside it, Tzfas to Teveria: the
+    #  owner, Dec 18, "I'm pretty sure there's no roads in lakes"): the route's points in that box, on journeys by land, each
+    #  moved to the nearest spot that far from the water on that layer's map)
+    for cv, mg, bx in J.get('dry', []):
+        from PIL import Image
+        from scipy import ndimage
+        L = next(L_ for L_ in LAYERS if L_['canvas'] == cv)
+        (ax, ay), (bx_, by_) = px(bx[0], bx[3]), px(bx[2], bx[1])
+        c0, r0 = max(0, int((ax - L['x0']) / L['s']) - 4 * mg), max(0, int((ay - L['y0']) / L['s']) - 4 * mg)
+        c1, r1 = int((bx_ - L['x0']) / L['s']) + 4 * mg, int((by_ - L['y0']) / L['s']) + 4 * mg
+        wet = np.asarray(Image.open(f'out/{cv}_water.png'))[r0:r1, c0:c1] > 128
+        near = ndimage.distance_transform_edt(~wet) < mg
+        _, (iy, ix) = ndimage.distance_transform_edt(near, return_indices=True)
+        sea = [(Lg['d0'], Lg['d1']) for Lg in legs if Lg['mode'] in ('ship', 'sea', 'air')]
+        n_ = 0
+        for p in path:
+            if not (ax <= p[0] <= bx_ and ay <= p[1] <= by_) or any(a_ <= p[2] <= b_ for a_, b_ in sea): continue
+            i, j = int(round((p[1] - L['y0']) / L['s'])) - r0, int(round((p[0] - L['x0']) / L['s'])) - c0
+            if near[i, j]: p[0], p[1] = L['x0'] + L['s'] * (c0 + ix[i, j]), L['y0'] + L['s'] * (r0 + iy[i, j]); n_ += 1
+        print(f'dry {cv}: {n_} route points moved out of the water')
     def zcap(x, y):                                     # never closer than the sharpest map under the camera can show crisply
         z = J.get('sharp', 99)
         for L in LAYERS:
@@ -1247,6 +1268,11 @@ def build(J):
     caps = []
     for c in J['captions']:
         a = int(np.searchsorted(sec, (D(c['from']) - D(J['start'])).total_seconds())); b = int(np.searchsorted(sec, (D(c['to']) - D(J['start'])).total_seconds()))
+        # ('cap_read': (words a second, seconds more, fewest seconds): up no longer than it takes to read, though the journey it
+        #  tells of goes on: the owner, Dec 18, of the caption up the whole way from Lod to New York, "Why does it stay on screen
+        #  so freaking damn long?")
+        if J.get('cap_read'):
+            wps, pad, lo = J['cap_read']; b = min(b, a + int(round(60 * max(lo, len(c['text'].split()) / wps + pad))))
         caps.append({'text': c['text'], 'f0': a, 'f1': b})
     # ---- places: every arrival and departure is a visit
     visits = []

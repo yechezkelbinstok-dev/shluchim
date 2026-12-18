@@ -140,6 +140,17 @@ JOURNEY = {
           + [(t, 3.6 if t == '1929-09-17T13:00' else h) for t, h in US['holds'][1:]] + [('1930-09-08T08:00', 2.0)],
  'stay': IL['stay'], 'speed': IL['speed'], 'cam_speed': IL['cam_speed'], 'passes': IL['passes'], 'z_guess': 7.67, 'ramp': IL['ramp'], 'run_floor': IL['run_floor'], 'tail': 3.0,
  # (the first from 7:00, once the camera has pulled out and is still: no camera move under a caption)
+ # (each caption up only as long as it takes to read, at about 2.8 words a second, and a second and a half more, though the
+ # journey it tells of goes on: the owner, Dec 18, of the caption up the whole way from Lod to New York, 34 s, "Why does it
+ # stay on screen so freaking damn long?"; the tour of Eretz Yisroel, Tel Aviv, America and the way home were 13-18 s)
+ 'cap_read': (2.8, 1.5, 3.5),
+ # (the road from Tzfas down to the Kinneret and along its shore to Teveria, both ways: Natural Earth's road and its coarse
+ # outline of the lake (23 points) put the line in the water there; the owner, Dec 18, "I'm pretty sure there's no roads in
+ # lakes". The same where the train runs by the shore of the Vistula Lagoon, Elbing to Königsberg, and of Lake Erie at
+ # Buffalo. Every other point of the route on the water is where he really crosses it: the canal at Kantara, the port of
+ # Yaffo, the Susquehanna, the Connecticut, the Harlem and the East River)
+ 'dry': [('m1929il', 8, (35.40, 32.65, 35.70, 32.95)), ('m1929eu', 8, (19.2, 54.1, 20.6, 54.8)),
+         ('m1930us', 14, (-79.2, 42.55, -78.6, 43.05))],
  'captions': [dict(IL['captions'][0], **{'from': '1929-07-30T07:00'})] + IL['captions'][1:-1] + [dict(IL['captions'][-1], to='1929-09-17T13:00')]
              + [dict(US['captions'][0], **{'from': '1929-09-17T13:00'})] + US['captions'][1:-1] + [dict(US['captions'][-1], to='1930-09-07T16:00')],
  # (the last one gone as the camera comes to rest over Riga, on the train home: POLAND's name, in the middle of the part of
