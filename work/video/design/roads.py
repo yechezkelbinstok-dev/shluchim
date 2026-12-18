@@ -11,7 +11,12 @@ def hav(a, b):
     h = math.sin((la2 - la1) / 2) ** 2 + math.cos(la1) * math.cos(la2) * math.sin((lo2 - lo1) / 2) ** 2
     return 12742 * math.asin(math.sqrt(h))
 class Net:
-    def __init__(self, files, box=None):
+    # ends_km: road ends this near a town are joined to its centre. true_ends: only real dead ends count as ends (a traced
+    # network split into pieces at every junction, as data/roads_1933_palestine is, would otherwise have an 'end' at every
+    # junction, each joined straight to towns up to ends_km off and across small gaps to other roads: the 1929 rides took
+    # those straight links instead of the roads)
+    # gap_km: line ends bridged to other lines this near; hub_km: roads passing this near a town go through its centre
+    def __init__(self, files, box=None, ends_km=12.0, true_ends=False, gap_km=GAP_KM, hub_km=2.5):
         ids, P, E, ends = {}, [], [], []
         def nid(c):
             k = (round(c[0], 3), round(c[1], 3))
@@ -34,19 +39,23 @@ class Net:
                         if prev is not None and prev != n: E.append((prev, n, hav(P[prev], P[n]) * w))
                         prev = n
                     ends += [nid(L[0]), nid(L[-1])]
+        if true_ends:
+            nb = {}
+            for a_, b_, _ in E: nb.setdefault(a_, set()).add(b_); nb.setdefault(b_, set()).add(a_)
+            ends = [e for e in ends if len(nb.get(e, ())) <= 1]
         self.P = np.array(P); self.tree = cKDTree(self.P * [math.cos(math.radians(54)), 1])
         # bridge small gaps: each line end to the nearest point of another line nearby
         for e in set(ends):
             q = self.P[e] * [math.cos(math.radians(54)), 1]
-            for j in self.tree.query_ball_point(q, GAP_KM / 111):
+            for j in self.tree.query_ball_point(q, gap_km / 111):
                 if j != e: E.append((e, j, hav(self.P[e], self.P[j]) * 1.5))
         # towns: roads on old atlases often stop at a town's edge; join every road end near a town centre to that centre
         raw = cKDTree(np.array(P) * [math.cos(math.radians(54)), 1])
         for lo, la in HUBS:
             q = np.array([lo, la]) * [math.cos(math.radians(54)), 1]
-            near = set(raw.query_ball_point(q, 2.5 / 111))                     # roads through the town
+            near = set(raw.query_ball_point(q, hub_km / 111))                  # roads through the town
             dd, j = raw.query(q); near.add(int(j)) if dd * 111 < 30 else None   # or the nearest road, if not too far
-            near |= {e for e in set(ends) if hav(P[e], (lo, la)) < 12}        # and roads that stop at its edge
+            near |= {e for e in set(ends) if hav(P[e], (lo, la)) < ends_km}        # and roads that stop at its edge
             h = nid([lo, la])
             for e in near: E.append((e, h, hav(P[e], (lo, la))))
         self.P = np.array(P); self.tree = cKDTree(self.P * [math.cos(math.radians(54)), 1])

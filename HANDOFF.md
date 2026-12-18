@@ -1,4 +1,4 @@
-# Handoff (current as of Dec 17)
+# Handoff (current as of Dec 18)
 
 Read this whole file before doing anything. It is kept short on purpose: only what is true now. Older notes are in
 `docs/HANDOFF_HISTORY.md` (an archive, much of it out of date; this file wins where they differ).
@@ -360,6 +360,24 @@ Eretz Yisroel. Second batch:
 - Side folder for building while renders run: scratchpad jw/design2 (symlinks to jw/design, with its own out/ files for
   the clips being built; delete a clip's linked out/ files before building there, as writes through a link land in
   jw/design). scratchpad jw/buildchain2.sh builds there and runs drawcheck, capspeed and lastnames.
+- **Third batch (Dec 18, later):** Liadi grows to capital size off the picture ('hq' Liadi from 1801-03-25, the camera on
+  Peterburg), New York in poland.py from 1940-03-11 12:00 (mid-Atlantic); the 1812 flight after Moscow about 1.6x
+  quicker (alter_rebbe PACE1812 from 09-02, waits halved); **captions up only as long as it takes to read them**
+  (journey.py `'cap_read': (words per s, pad s, least s)`, used as (2.8, 1.5, 3.5) in rr1930 and poland: "He leaves Eretz
+  Yisroel..." was up 34 s); **no roads in lakes** (journey.py `'dry': [(canvas, margin px, (lon0, lat0, lon1, lat1))]`
+  moves land-route points within the margin of the canvas's water mask out onto land: the Kinneret, the Vistula Lagoon,
+  Lake Erie at Buffalo; scratchpad wetscan.py lists route points in water per clip).
+- **Proper roads in Eretz Yisroel** (owner: "What did you even use for the roads in Israel? ... I want you to use proper
+  data"): before, Natural Earth's present-day world-scale roads. Now the 1929 car rides run on the motor roads of the
+  Survey of Palestine Motor Map, 2nd ed. 1933 (Stanford scan), traced and georeferenced on its printed Palestine Grid:
+  data/roads_1933_palestine (README tells how; tools/ re-make it from the scan, which is not kept in the repo). WORK
+  name ne_roads/roads_il1933.geojson. The Tel Aviv-area hops (Rechovos-Mikveh Yisroel, Yaffo-Petach Tikva and so on)
+  were drawn curves ('lane', 'bow'): now on the roads too. Searched for ready-made historical road data first (Palestine
+  Open Maps has 1940s map sheets, no vector roads of the time).
+- **Waiting on the owner's yes** (asked; not started): "Reb Menachem Mendel of Vitebsk" → Reb Mendel Horodoker in the
+  captions (alter_rebbe.py lines ~164-170, history-lives.json, history-records.json, captions.py), and POLAND–LITHUANIA
+  shown in the 1772 founding shot (alter_rebbe holds it off at 43.3-53.2 s and 86.55-92.63 s where it meets the caption:
+  needs a spot per wide view, as RUSSIAN EMPIRE/PRUSSIA have).
 
 ### NOW (Dec 17): 1947 to today redone as ONE clip on a WORLD map (task in progress)
 **Why (the owner, Dec 17):** "FREEZING ON EACH YEAR FOR LIKE 5 SECONDS" (6g-6r were 12 pieces; each border change was a

@@ -47,6 +47,10 @@ JOURNEY = {
  # (the car rides on the motor roads of the Survey of Palestine Motor Map, 1933, the nearest official road map to 1929, traced
  # into data/roads_1933_palestine; before, Natural Earth's present-day world-scale roads. The owner, Dec 18: "What did you even
  # use for the roads in Israel? ... I want you to use proper data for that")
+ # (the traced roads are in pieces split at each junction: only real dead ends are joined on, to a town within 1.5 km, and
+ # across gaps of up to 2 km (where the trace breaks at a fold of the paper map); a road goes through a town's centre if it
+ # passes within 1.2 km. With the defaults made for the 1820s atlas the rides took straight shortcuts between the roads)
+ 'net_opts': {'car': {'true_ends': True, 'ends_km': 1.5, 'gap_km': 2.0, 'hub_km': 1.2}},
  'box': (-96, 29, 37, 58.5),
  'places': dict(c.PLACES, **US['places'], **{'Bremerhaven': (8.58, 53.54), 'Hannover': (9.73, 52.37), 'Marienbad': (12.70, 49.96)}),
  # (the Rebbe's dot, in Berlin, where he lives from January 1929 (frierdiker_rebbe ends with it there); the owner, Dec 18: "you
@@ -109,7 +113,7 @@ JOURNEY = {
 # the Daugava (through the name on the right), and LATVIA stands north-east of the dot (upper right it met the name). Kovno
 # on the left: on the right, as journeys/poland.py opens out for the trip of 1933, it met Vilna
  'sides': {'Riga': [('1929-01-01T00:00', 0), ('1929-08-15T00:00', 3)], 'Kovno': 1,
-           'Tel Aviv': 3, 'Yaffo': 1, 'Mikveh Yisroel': 5, 'Bnei Brak': 4, 'Petach Tikva': 2, 'Springfield': 4, 'Baltimore': 4, NY: 3, 'Migdal Eder': 0,
+           'Tel Aviv': 3, 'Yaffo': 1, 'Mikveh Yisroel': 5, 'Bnei Brak': 4, 'Petach Tikva': 2, 'Rechovos': 1, 'Springfield': 4, 'Baltimore': 4, NY: 3, 'Migdal Eder': 0,
            'Berlin': 6, 'Venice': 1, 'Alexandria': 2,
            # (Dvinsk and Memel on the left, where they stood at the end before frierdiker_rebbe's last view changed and they no
            #  longer came in named from it: chosen afresh they went to the right, and journeys/poland.py opens on them)
@@ -118,7 +122,8 @@ JOURNEY = {
  # few hours on the way back before the ship)
  'through': [x for x in IL['through'] if x != 'Alexandria'] + ['Bremerhaven', 'Hannover', 'Marienbad'],
  # (and Be’er Yaakov, a station he passes, unnamed here: at the one zoom the camera keeps over Eretz Yisroel the line from
- # Rechovos to Mikveh Yisroel runs through its name on every side it could take)
+ # Rechovos to Mikveh Yisroel runs through its name on every side it could take.
+ # Rechovos on the left: on the 1933 roads the ride in from Motza comes from the east, along its name on the right)
  'unlabelled': IL['unlabelled'] + ['Be’er Yaakov'],
  'month_only': ('1930-08-03T00:00', '1930-10-01T00:00'),
  'start': IL['start'],

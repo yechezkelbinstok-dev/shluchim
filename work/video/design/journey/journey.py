@@ -839,7 +839,7 @@ def build(J):
     # a town, so a town that is not a hub joins nothing; tzemach_tzedek's way to Peterburg by Vitebsk, not a stop, went from the
     # stand-in road's end in Vitebsk back through Lubavitch and round by Orsha to reach the road north)
     P = J['places']; HUBS[:] = [tuple(v) for v in P.values()] + [tuple(h) for h in J.get('hubs', [])]
-    nets = {m: Net(files, box=J['box']) for m, files in J['networks'].items()}
+    nets = {m: Net(files, box=J['box'], **J.get('net_opts', {}).get(m, {})) for m, files in J['networks'].items()}   # 'net_opts': roads.py Net's ends_km, true_ends per network
     # ---- the route
     path, legs, LXY = [], [], []
     def chaikin(xy, n):
