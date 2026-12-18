@@ -43,7 +43,10 @@ JOURNEY = {
  'layers': [('m1929eu', (1.0, 1.45)), ('m1930us', (1.3, 1.9)), ('m1929me', (2.56, 3.58)), ('m1929il', (8.18, 11.25)), ('m1929dan', (25.6, 32.0))],
  'sharp': 1.25, 'simplify': 0.12, 'smooth': 2,
  'tint': TINT,
- 'networks': {'rail': [('../ne_roads/rail_eu.geojson', 1.0), ('../ne_roads/rail_box.geojson', 1.0)], 'car': [('../ne_roads/roads_il.geojson', 1.0)]},
+ 'networks': {'rail': [('../ne_roads/rail_eu.geojson', 1.0), ('../ne_roads/rail_box.geojson', 1.0)], 'car': [('../ne_roads/roads_il1933.geojson', 1.0)]},
+ # (the car rides on the motor roads of the Survey of Palestine Motor Map, 1933, the nearest official road map to 1929, traced
+ # into data/roads_1933_palestine; before, Natural Earth's present-day world-scale roads. The owner, Dec 18: "What did you even
+ # use for the roads in Israel? ... I want you to use proper data for that")
  'box': (-96, 29, 37, 58.5),
  'places': dict(c.PLACES, **US['places'], **{'Bremerhaven': (8.58, 53.54), 'Hannover': (9.73, 52.37), 'Marienbad': (12.70, 49.96)}),
  # (the Rebbe's dot, in Berlin, where he lives from January 1929 (frierdiker_rebbe ends with it there); the owner, Dec 18: "you

@@ -27,5 +27,5 @@ TINT = {'Weimar Republic': '#c9d7ec', 'Free City of Danzig': '#c9d7ec', 'Second 
         'Kingdom of Romania': '#e6dcef', 'Kingdom of Bulgaria': '#f0d6c0', 'Kingdom of Belgium': '#e4e4d2', 'Netherlands': '#e4e4d2', 'Luxembourg': '#e4e4d2',
         'Albania': '#ead8d8', 'French Mandate for Syria and Lebanon': '#e2dcea', 'Kingdom of Hejaz and Nejd': '#efe4d0', 'Italian Africa': '#d6e4d0', 'Swiss Confederation': '#ecd6d6'}
 NETS_EU = {'rail': [('../ne_roads/rail_eu.geojson', 1.0)]}
-NETS_IL = {'rail': [('../ne_roads/rail_eu.geojson', 1.0)], 'car': [('../ne_roads/roads_il.geojson', 1.0)]}
+NETS_IL = {'rail': [('../ne_roads/rail_eu.geojson', 1.0)], 'car': [('../ne_roads/roads_il1933.geojson', 1.0)]}   # motor roads of 1933 (data/roads_1933_palestine)
 LEAVE = 'He leaves Eretz Yisroel, and travels through Europe to sail for America'

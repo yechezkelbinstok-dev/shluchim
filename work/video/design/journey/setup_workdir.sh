@@ -25,6 +25,7 @@ cp "$D/flight1812/jumps.py" "$W/design/"
 N=$R/data/naturalearth_roads
 cp "$N/railroads_europe_egypt_palestine.geojson" "$W/ne_roads/rail_eu.geojson"
 cp "$N/roads_eretz_yisroel.geojson" "$W/ne_roads/roads_il.geojson"
+cp "$R/data/roads_1933_palestine/motor_roads_1933.geojson" "$W/ne_roads/roads_il1933.geojson"   # (the motor roads of 1933, for the 1929 rides)
 cp "$N/railroads_northeast_us.geojson" "$W/ne_roads/rail_box.geojson"
 cp "$N/railroads_russia_ukraine.geojson" "$W/ne_roads/rail_ru.geojson"
 cp "$N/railroads_north_central_europe.geojson" "$W/ne_roads/rail_n.geojson"
