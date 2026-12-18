@@ -341,8 +341,25 @@ Eretz Yisroel. Second batch:
   so mivtzoim and chabad_house were rebuilt. tut_altz and gimmel_tammuz rebuilt for the Dec 17 wording of captions 83, 87.
 - Kept, easy to change: the kriah/Kosel caption and the Tel Aviv caption in il1929 (the owner's "un cringe a lot of the
   Israel stuff" was met by dropping "prays at kevarim" and the list of places).
-- Open from these notes: wider shots on other long journeys (#111, at my discretion; done for 1924 and 1801); PRUSSIA in
-  the middle of Prussia was done in alter_rebbe; check tzemach_tzedek/mitteler_rebbe's PRUSSIA if the owner raises it.
+- Open from these notes: PRUSSIA in the middle of Prussia was done in alter_rebbe; check tzemach_tzedek/mitteler_rebbe's
+  PRUSSIA if the owner raises it.
+- **Wider shots (#111), third batch:** 1915 (rashab): wide 'lo' over Lubavitch-Orel as he leaves (the leaving caption over
+  the whole ride: 'ride' 5.6 s on the first leg of the run, since a run's time comes from its first leg, not 'spans'), in on
+  Orel, wide 'or' over Orel-Rostov before he leaves, in on Rostov as he comes to it (camera moves with speedmult 1.5-2: at
+  the usual pace the long zoom out and back in overlapped and never went out). RUSSIAN EMPIRE now stays at 33.55E 55.83N
+  through the war view and 'lo', then goes in four off-picture glides round the east of the Orel picture to 40.6E 51.0N
+  for 'or' (its old 1905 and Oct 1915 moves glided across the picture once 'lo' showed both spots). Lutzk hidden in
+  rashab (on the bottom edge). 1927 (frierdiker_rebbe): wide 'kos' before the Gimmel Tammuz caption, 'kosc' after, 'kos'
+  before the return, 'len' as he comes to Leningrad, 'exit' before the expulsion caption, 'riga' after it has gone; each
+  move with speedmult 1.5, between captions, never under one (checked with scratchpad capmoves.py on out/CLIP_clip.json).
+- **"USSR should rather be Soviet Union"** (owner, Dec 18): frierdiker_rebbe's USSR is now SOVIET UNION (every later piece
+  already had it), at 41.0E 52.3N in 1924 (three times as long: at 38.6E the 1924 line ran through it).
+- frierdiker_rebbe's end changed (Dvinsk, Shavel, Memel stand under the expulsion caption in 'exit', so are left off from
+  then), so rr1930 was rebuilt with the new carry and given 'sides' Dvinsk 1, Memel 1, so its end (names and sides) is as
+  before and poland on is unchanged.
+- Side folder for building while renders run: scratchpad jw/design2 (symlinks to jw/design, with its own out/ files for
+  the clips being built; delete a clip's linked out/ files before building there, as writes through a link land in
+  jw/design). scratchpad jw/buildchain2.sh builds there and runs drawcheck, capspeed and lastnames.
 
 ### NOW (Dec 17): 1947 to today redone as ONE clip on a WORLD map (task in progress)
 **Why (the owner, Dec 17):** "FREEZING ON EACH YEAR FOR LIKE 5 SECONDS" (6g-6r were 12 pieces; each border change was a

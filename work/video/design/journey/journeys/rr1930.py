@@ -107,7 +107,10 @@ JOURNEY = {
 # on the left: on the right, as journeys/poland.py opens out for the trip of 1933, it met Vilna
  'sides': {'Riga': [('1929-01-01T00:00', 0), ('1929-08-15T00:00', 3)], 'Kovno': 1,
            'Tel Aviv': 3, 'Yaffo': 1, 'Mikveh Yisroel': 5, 'Bnei Brak': 4, 'Petach Tikva': 2, 'Springfield': 4, 'Baltimore': 4, NY: 3, 'Migdal Eder': 0,
-           'Berlin': 6, 'Venice': 1, 'Alexandria': 2},
+           'Berlin': 6, 'Venice': 1, 'Alexandria': 2,
+           # (Dvinsk and Memel on the left, where they stood at the end before frierdiker_rebbe's last view changed and they no
+           #  longer came in named from it: chosen afresh they went to the right, and journeys/poland.py opens on them)
+           'Dvinsk': 1, 'Memel': 1},
  # (Alexandria a stop of its own, not passed through: he met people there, overnight on the way in (the owner, Dec 14), and a
  # few hours on the way back before the ship)
  'through': [x for x in IL['through'] if x != 'Alexandria'] + ['Bremerhaven', 'Hannover', 'Marienbad'],

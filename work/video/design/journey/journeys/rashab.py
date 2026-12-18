@@ -52,9 +52,9 @@ JOURNEY = {
  'legs': [
   # (one journey, its line up from Lubavitch until he is in Rostov: 'trip' (the owner, Dec 16: "Why does the path to orel
   #  disappear once he gets there it's one continuous journey"))
-  dict(a='Lubavitch', b='Rudnia', mode='wagon', dep='1915-10-24T11:00', arr='1915-10-24T13:30', trip=1),          # arrival hour worked out
+  dict(a='Lubavitch', b='Rudnia', mode='wagon', dep='1915-10-24T11:00', arr='1915-10-24T13:30', trip=1, ride=5.6, ease=True),   # (the whole way to Orel: long enough for the leaving caption over it, about 3.3 words a second)          # arrival hour worked out
   dict(a='Rudnia', b='Orel', mode='rail', via=['Smolensk', 'Roslavl', 'Bryansk'], dep='1915-10-24T14:00', arr='1915-10-25T19:00', trip=1),
-  dict(a='Orel', b='Rostov', mode='rail', via=['Kursk', 'Kharkov'], dep='1915-11-02T14:00', arr='1915-11-03T10:00', trip=1),  # departure hour worked out
+  dict(a='Orel', b='Rostov', mode='rail', via=['Kursk', 'Kharkov'], dep='1915-11-02T14:00', arr='1915-11-03T10:00', trip=1, ride=5.0, ease=True),  # departure hour worked out
  ],
  # (the Rebbe's own dot and line: at Nikolaev, where he is born, and by rail to Yekaterinoslav as the 1909 caption is up (the
  #  owner, Dec 16: "why don't you show physically the Rebbe moving from Nikolaev to Yekaterinoslav"). The way is not recorded:
@@ -80,10 +80,10 @@ JOURNEY = {
            ('1909-09-01T00:00', '1915-03-01T00:00', 4.4), ('1915-03-01T00:00', '1915-07-10T00:00', 4.2)] +
           [(f'1915-{a}T00:00', f'1915-{b}T00:00', 8.0 / 9) for a, b in zip(['07-10', '07-20', '07-30', '08-09', '08-19', '08-29', '09-08', '09-18', '09-28'],
                                                                             ['07-20', '07-30', '08-09', '08-19', '08-29', '09-08', '09-18', '09-28', '10-08'])] +
-          [('1915-10-08T00:00', '1915-10-20T00:00', 3.0), ('1915-10-20T00:00', '1915-10-24T11:00', 6.2),
+          [('1915-10-08T00:00', '1915-10-20T00:00', 3.0), ('1915-10-20T00:00', '1915-10-24T11:00', 0.8),
            # (in Orel: the camera comes in with him, and the caption once it is still)
-           ('1915-10-25T19:00', '1915-10-26T00:00', 0.6), ('1915-10-26T00:00', '1915-10-27T06:00', 1.0), ('1915-10-27T06:00', '1915-11-02T08:00', 1.4),
-           ('1915-11-02T08:00', '1915-11-02T14:00', 0.4),
+           ('1915-10-25T19:00', '1915-10-26T00:00', 1.6), ('1915-10-26T00:00', '1915-10-27T06:00', 1.4), ('1915-10-27T06:00', '1915-11-02T08:00', 1.4),
+           ('1915-11-02T08:00', '1915-11-02T14:00', 3.4),
            ('1915-11-03T10:00', '1915-11-04T00:00', 1.0), ('1915-11-04T00:00', '1920-03-21T06:00', 3.6)],
  # (the fast captions held or ridden longer, to about 3.3 words a second: the owner, Dec 18, "why do they go by so fast?")
  'holds': [('1882-09-26T12:00', 1.6), ('1893-09-11T12:00', 3.0), ('1897-09-10T12:00', 2.6), ('1897-09-12T12:00', 5.7),
@@ -96,13 +96,17 @@ JOURNEY = {
   dict(text='He chooses its first 18 talmidim', **{'from': '1897-09-14T06:00', 'to': '1897-09-14T18:00'}),
   dict(text='The Rebbe is born in Nikolaev to Reb Levi Yitzchak and Rebbetzin Chana', **{'from': '1902-04-18T06:00', 'to': '1902-04-18T18:00'}),
   dict(text='Reb Levi Yitzchak becomes Rav of Yekaterinoslav, and the family moves there', **{'from': '1909-03-01T00:00', 'to': '1909-09-01T00:00'}),
-  dict(text='With the German army approaching, the Rebbe Rashab leaves Lubavitch with his family, the Frierdiker Rebbe among them', **{'from': '1915-10-20T12:00', 'to': '1915-10-24T10:00'}),
+  # (as he sets out, over the way to Orel: the owner, Dec 18, "show the caption as the journey begins, not show the caption
+  #  and only then show the journey")
+  dict(text='With the German army approaching, the Rebbe Rashab leaves Lubavitch with his family, the Frierdiker Rebbe among them', **{'from': '1915-10-24T11:00', 'to': '1915-10-25T19:00'}),
   dict(text='The community of Rostov invites him to come live there, at its expense, and he accepts', **{'from': '1915-10-27T06:00', 'to': '1915-11-02T08:00'}),
   dict(text='He arrives in Rostov, and settles there', **{'from': '1915-11-03T10:30', 'to': '1915-11-04T00:00'}),
   dict(text='Beis Nissan: histalkus of the Rebbe Rashab in Rostov, where he is buried', **{'from': '1920-03-21T06:00', 'to': '1920-03-22T00:00'}),
  ],
- # (the camera: on Lubavitch, as maharash leaves it, until 1915; out to the war for the summer's advance; back on Lubavitch as
- # the army nears, for the caption; with him to Orel, close; south with the train; then close on Rostov to the end, as the map
+ # (the camera: on Lubavitch, as maharash leaves it, until 1915; out to the war for the summer's advance; out of it, as
+ # the army nears, (Dec 18) wide over the way to Orel as he leaves, the caption over the ride; in on Orel once there; wide over
+ # the way to Rostov before he leaves, in on Rostov as he comes to it (these moves quicker than usual: at the usual pace the
+ # long zoom out to Orel-Rostov and back in overlapped and never went out); then close on Rostov to the end, as the map
  # ends just south of it and the camera, kept on the map, would leave Rostov under the caption from further out. No camera
  # move under a caption, and none of the names round Lubavitch stands under the date: Dvinsk did in a wider view of the
  # way to Orel, and went at the join)
@@ -116,29 +120,36 @@ JOURNEY = {
            # (out wide on the way from Lubavitch to Nikolaev, and from Yekaterinoslav to the war: a close camera sweeping the
            #  whole way took 9-10 s; the second far enough east that Galicia, where the war comes onto the map on 1 March 1915,
            #  is off the picture then)
-           'swide': (30.4, 50.3, 32.6, 51.5, 1.0), 'ewide': (31.9, 50.6, 34.1, 51.8, 1.3), 'south': (34.0, 49.0, 39.5, 53.4), 'rostov': (38.3, 46.9, 41.0, 48.1, 2.5)},
+           'swide': (30.4, 50.3, 32.6, 51.5, 1.0), 'ewide': (31.9, 50.6, 34.1, 51.8, 1.3), 'rostov': (38.3, 46.9, 41.0, 48.1, 2.5),
+           # (1915, wide over each part of the move before he sets out and still while he goes, in on Orel once he is there and
+           #  on Rostov as he comes to it: the owner, Dec 18, of 1924, "It should be more zoomed out and show him going from
+           #  Rostov to Leningrad", and "only zoom in, you know, once he approaches and gets there". 'lo': Lubavitch to Orel;
+           #  'or': Orel to Rostov, Lubavitch just off the top so its name is not under the date)
+           'lo': (30.4, 52.4, 36.8, 55.4), 'or': (34.9, 47.0, 40.6, 53.0, 0.72)},
  'camera': [('1882-09-26T12:00', 'lub'), ('1900-01-01T00:00', 'swide', 0.5), ('1902-04-18T06:00', 'nik', 1.0), ('1909-03-01T00:00', 'ny', 1.0),
             ('1913-09-01T00:00', 'ewide', 0.5), ('1915-07-10T00:00', 'war', 1.0),
-            ('1915-10-08T00:00', 'war', 0.0), ('1915-10-20T00:00', 'lub', 1.0), ('1915-10-24T11:00', 'orel', 0.0),
-            ('1915-11-02T14:00', 'south', 0.0), ('1915-11-03T10:00', 'rostov', 1.0)],
+            ('1915-10-08T00:00', 'war', 0.0), ('1915-10-20T00:00', 'lo', 1.0), ('1915-10-25T19:00', 'orel', 0.0, 1.5),
+            ('1915-11-02T08:00', 'or', 0.0, 2.0), ('1915-11-03T10:00', 'rostov', 1.0, 2.0)],
  # (his dot stays in Lubavitch while the camera is away at Nikolaev and Yekaterinoslav: not pulled back to it then)
  'safe_at': [('1897-09-14T18:00', '1915-07-10T00:00', (-9, -9, 10, 10))],
  'cut_min': 20,
  'cam_sigma2': 0.3, 'ydrop': 0, 'zmax': 3.0, 'fit': (0.8, 0.78),
  'country_middle': False,
- 'towns_hide': ['Stockholm'],
+ # (Lutzk: left standing on the bottom edge through the summer's war view once the camera went wide over the way to Orel)
+ 'towns_hide': ['Stockholm', 'Lutzk'],
  # (the names of 1915: GERMAN EMPIRE and AUSTRIA-HUNGARY at the w1915 map's spots; RUSSIAN EMPIRE where the pieces before have it)
  'labels_hide': ['RUSSIAN EMPIRE', 'PRUSSIA', 'AUSTRIA'],
- # (RUSSIAN EMPIRE where the pieces before have it, off the picture on Lubavitch; in the middle of the Russian land the war view
- #  shows, moved there before the camera pulls out to it; and over to the east, north of Orel and clear of his route, moved
- #  there once the camera is back on Lubavitch, so it never moves on the picture: the owner, on names missing while the
- #  country is clearly on the picture). Each glide (0.8 s) is wholly off the picture: the first while the camera is in the south
- #  (Dec 16: it had glided in as the camera pulled out to the war, "the Russian Empire label jumps"), the second in two steps,
- #  round the south of the Lubavitch view, as a straight glide would cross its corner; checked with the off-picture search)
+ # (RUSSIAN EMPIRE where the pieces before have it, east of Lubavitch toward Smolensk, through the war view (upper right of
+ #  the Russian land) and the wide view of the way to Orel (top middle, above his line), which both show it; then, while the
+ #  camera is in on Orel and it is off the picture, over to the east of the way to Rostov, for the wide view of that, in four
+ #  glides of 0.8 s round the east of the Orel picture, every step off it (checked frame by frame): the owner, Dec 16, "the
+ #  Russian Empire label jumps", and Dec 18, on the wide views. Its old moves, to the south-west for the war view and to the
+ #  east in October 1915, glided across the picture once the way to Orel was shown wide)
  # (RUSSIAN EMPIRE east of Lubavitch, toward Smolensk, at the top right of the close picture of Lubavitch that runs from the
  #  Tzemach Tzedek's last years through maharash to rashab's first: the owner, Dec 18, "why do I never see the words Russian
  #  Empire, like, ever?" Where it stood, past Moscow's way, it was never on these pictures)
- 'labels_add': [('RUSSIAN EMPIRE', 33.55, 55.83, '1882-09-26T00:00', [('1905-01-01T00:00', 28.3, 52.3), ('1915-10-20T00:00', 38.5, 51.0), ('1915-10-22T00:00', 37.6, 53.7)]),
+ 'labels_add': [('RUSSIAN EMPIRE', 33.55, 55.83, '1882-09-26T00:00', [('1915-10-28T12:08', 42.5, 55.0), ('1915-10-28T12:24', 46.0, 53.0),
+                                                                              ('1915-10-28T12:32', 42.5, 51.0), ('1915-10-28T12:41', 40.6, 51.0)]),
                 ('GERMAN EMPIRE', 21.395, 54.351, '1882-09-26T00:00'), ('AUSTRIA-HUNGARY', 22.601, 48.601, '1882-09-26T00:00'),
                 ('T’CHUM HAMOSHAV', 30.1, 51.2, '1882-09-26T00:00', [], '1915-08-19T00:00')],
  # (the T'chum ends in effect on 19 August 1915, when, the war having driven Jews east in their hundreds of thousands, the

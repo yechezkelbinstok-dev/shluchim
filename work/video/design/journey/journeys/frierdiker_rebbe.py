@@ -70,9 +70,9 @@ JOURNEY = {
   dict(a='Rostov', b='Kharkov', trip='1924', mode='rail', dep='1924-06-03T12:00', arr='1924-06-04T02:00'),
   dict(a='Kharkov', b='Moskva', trip='1924', mode='rail', via=['Kursk', 'Orel', 'Tula'], dep='1924-06-04T02:00', arr='1924-06-04T18:00'),
   dict(a='Moskva', b='Leningrad', trip='1924', mode='rail', via=['Tver', 'Bologoye'], dep='1924-06-04T20:00', arr='1924-06-05T10:00'),
-  dict(a='Leningrad', b='Kostroma', mode='rail', via=['Bologoye', 'Rybinsk', 'Yaroslavl'], dep='1927-07-03T19:30', arr='1927-07-04T21:00'),
-  dict(a='Kostroma', b='Leningrad', mode='rail', via=['Yaroslavl', 'Rybinsk', 'Bologoye'], dep='1927-07-14T08:00', arr='1927-07-15T09:00'),
-  dict(a='Leningrad', b='Riga', mode='rail', via=['Pskov', 'Ostrov', 'Ritupe', 'Rezekne', 'Krustpils'], dep='1927-10-20T15:00', arr='1927-10-21T10:00'),
+  dict(a='Leningrad', b='Kostroma', mode='rail', via=['Bologoye', 'Rybinsk', 'Yaroslavl'], dep='1927-07-03T19:30', arr='1927-07-04T21:00', ride=3.0, ease=True),
+  dict(a='Kostroma', b='Leningrad', mode='rail', via=['Yaroslavl', 'Rybinsk', 'Bologoye'], dep='1927-07-14T08:00', arr='1927-07-15T09:00', ride=4.5, ease=True),
+  dict(a='Leningrad', b='Riga', mode='rail', via=['Pskov', 'Ostrov', 'Ritupe', 'Rezekne', 'Krustpils'], dep='1927-10-20T15:00', arr='1927-10-21T10:00', ride=3.0, ease=True),
  ],
  # (the Rebbe: two entries, each line going once he is there and his dot staying; the second takes over from the first at Riga,
  #  under the Frierdiker Rebbe's dot, where the two are one)
@@ -94,12 +94,12 @@ JOURNEY = {
            # (the captions at about three words a second, as in the pieces before: the owner, Dec 18, "Why do they go by so fast?")
            ('1927-06-15T00:00', '1927-06-15T12:00', 10.0), ('1927-06-15T12:00', '1927-06-16T00:00', 6.3),
            ('1927-06-16T00:00', '1927-06-20T06:00', 0.6), ('1927-06-20T06:00', '1927-06-20T18:00', 6.2),
-           ('1927-06-20T18:00', '1927-07-03T06:00', 0.8), ('1927-07-03T06:00', '1927-07-03T19:30', 7.5),
-           ('1927-07-04T21:00', '1927-07-12T06:00', 1.2), ('1927-07-12T06:00', '1927-07-13T18:00', 12.5),
-           ('1927-07-13T18:00', '1927-07-14T08:00', 0.4),
-           ('1927-07-15T09:00', '1927-07-15T21:00', 2.6), ('1927-07-15T21:00', '1927-10-19T12:00', 2.0),
-           ('1927-10-19T12:00', '1927-10-20T15:00', 4.8),
-           ('1927-10-21T10:00', '1927-10-22T00:00', 0.6), ('1927-10-22T00:00', '1927-10-25T08:00', 0.6),
+           ('1927-06-20T18:00', '1927-07-03T06:00', 3.4), ('1927-07-03T06:00', '1927-07-03T19:30', 4.0),
+           ('1927-07-04T21:00', '1927-07-12T06:00', 3.4), ('1927-07-12T06:00', '1927-07-13T18:00', 12.5),
+           ('1927-07-13T18:00', '1927-07-14T08:00', 3.2),
+           ('1927-07-15T09:00', '1927-07-15T21:00', 2.6), ('1927-07-15T21:00', '1927-10-19T12:00', 3.2),
+           ('1927-10-19T12:00', '1927-10-20T15:00', 1.6),
+           ('1927-10-21T10:00', '1927-10-22T00:00', 2.0), ('1927-10-22T00:00', '1927-10-25T08:00', 0.6),
            ('1927-10-25T08:00', '1927-10-26T03:00', 2.4), ('1927-10-26T03:00', '1928-11-27T06:00', 2.6),
            ('1928-11-27T06:00', '1928-11-27T22:00', 4.6), ('1928-11-27T22:00', '1929-01-21T12:00', 4.6),
            ('1929-01-21T12:00', '1929-01-22T08:00', 3.4), ('1929-01-22T08:00', '1929-07-30T06:00', 2.8)],
@@ -112,10 +112,10 @@ JOURNEY = {
   dict(text='For years the Frierdiker Rebbe has been sending chassidim all over the Soviet Union to keep chadarim, yeshivos and mikvaos going, at the risk of their lives. The GPU arrests him in Leningrad', **{'from': '1927-06-15T00:00', 'to': '1927-06-15T12:00'}),
   dict(text='In the Spalerka prison, after hours of interrogation, a GPU agent tells him he will be shot within 24 hours', **{'from': '1927-06-15T12:00', 'to': '1927-06-16T00:00'}),
   dict(text='The death sentence is lifted, and changed to ten years of exile in a prison camp in the far north', **{'from': '1927-06-20T06:00', 'to': '1927-06-20T18:00'}),
-  dict(text='Gimmel Tammuz: the sentence is changed again, to three years of exile in Kostroma, and he leaves Spalerka', **{'from': '1927-07-03T06:00', 'to': '1927-07-03T19:00'}),
+  dict(text='Gimmel Tammuz: the sentence is changed again, to three years of exile in Kostroma, and he leaves Spalerka', **{'from': '1927-07-03T06:00', 'to': '1927-07-04T21:00'}),
   dict(text='Yud-Beis Tammuz, his birthday: when he comes to report to the GPU in Kostroma, as he must every week, he is told the order has come to free him. Because of a local holiday, he is formally released only the next day, Yud-Gimmel Tammuz', **{'from': '1927-07-12T06:00', 'to': '1927-07-13T18:00'}),
   dict(text='He comes home to Leningrad', **{'from': '1927-07-15T09:30', 'to': '1927-07-15T21:00'}),
-  dict(text='The Soviets expel the Frierdiker Rebbe, and he leaves for Riga', **{'from': '1927-10-19T12:00', 'to': '1927-10-20T14:30'}),
+  dict(text='The Soviets expel the Frierdiker Rebbe, and he leaves for Riga', **{'from': '1927-10-19T12:00', 'to': '1927-10-21T10:00'}),
   dict(text='The Rebbe marries Rebbetzin Chaya Mushka, the Frierdiker Rebbe’s daughter, in Warsaw', **{'from': '1928-11-27T06:00', 'to': '1928-11-27T22:00'}),
   dict(text='The Rebbe and Rebbetzin move to Berlin', **{'from': '1929-01-21T12:00', 'to': '1929-01-22T08:00'}),
  ],
@@ -124,7 +124,13 @@ JOURNEY = {
  #  middle of the journey, the caption came before the journey, the ride took too long and the camera was too close. The map
  #  ends just east of Rostov: 'move24' is as far out as it lets the camera go, at its east edge, Leningrad at the top of the
  #  picture and Rostov at the bottom right, clear of the caption, and his dot may go that near the edges ('safe_at'), so the
- #  camera stands still all the way)
+ #  camera stands still all the way. 1927 the same way (the owner, Dec 18, "Maybe it should be the same for other places
+ #  too"): out to the whole way to Kostroma before the Gimmel Tammuz caption, which runs on over the ride; in on Kostroma once
+ #  he is there; out again before he leaves, in on Leningrad as he comes to it; out to Leningrad and Riga before the
+ #  expulsion caption, which runs on over the ride; in on Riga once he is there, a little after the
+ #  caption has gone. The 1927 moves a third quicker than usual, each between two captions, never under one. Dvinsk, Shavel and Memel stand under that caption in the wide view, so are left off from then on; with
+ #  the view higher, to keep them under the picture, Riga came below his dot's safe box and the camera slid down under the
+ #  caption)
  'views': {'rostov': (38.3, 46.9, 41.0, 48.1, 2.5), 'move24': (24.52, 53.84, 24.54, 53.86, 0.42),
            'len': (29.3, 59.35, 31.4, 60.45, 2.0), 'kos': (29.8, 57.2, 41.6, 60.2), 'kosc': (40.0, 57.35, 41.8, 58.2, 2.2),
            'exit': (23.4, 56.2, 31.0, 60.3), 'riga': (23.2, 56.5, 25.0, 57.4, 2.2),
@@ -132,26 +138,30 @@ JOURNEY = {
            'berlin29': (11.8, 51.4, 25.6, 57.6)},
  'camera': [('1920-03-21T12:00', 'rostov'), ('1923-01-02T00:00', 'move24', 0.0, 4.0),
             ('1924-06-05T10:00', 'len', 0.0, 3.0),
-            ('1927-07-03T19:30', 'kos', 0.0), ('1927-07-04T21:00', 'kosc', 1.0), ('1927-07-14T08:00', 'kos', 0.0), ('1927-07-15T09:00', 'len', 1.0),
-            ('1927-10-20T15:00', 'exit', 0.0), ('1927-10-21T10:00', 'riga', 1.0),
+            ('1927-07-03T06:00', 'kos', 1.0, 1.5), ('1927-07-04T21:00', 'kosc', 0.0, 1.5), ('1927-07-13T18:00', 'kos', 0.0, 1.5), ('1927-07-15T09:00', 'len', 1.0, 1.5),
+            ('1927-10-19T12:00', 'exit', 1.0, 1.5), ('1927-10-21T15:00', 'riga', 0.0),
             ('1929-01-21T12:00', 'berlin29', 1.0, 1.7), ('1929-01-22T08:00', 'riga', 0.0, 1.7)],
  'cut_min': 20,
  'cam_sigma2': 0.3, 'ydrop': 0, 'zmax': 3.0, 'fit': (0.8, 0.78),
- 'safe_at': [('1920-04-01T00:00', '1924-06-06T00:00', (0.08, 0.05, 0.93, 0.96))],
+ 'safe_at': [('1920-04-01T00:00', '1924-06-06T00:00', (0.08, 0.05, 0.93, 0.96)),
+             # (and on the way out to Riga, by Rezekne, a little lower than the usual box, so the camera does not slide under the caption)
+             ('1927-10-19T12:00', '1927-10-21T15:00', (0.16, 0.19, 0.84, 0.87))],
  'country_middle': False, 'labels_tight': ['LITHUANIA'],
  # (and Mitau, a town of no part in the story, by Riga: on its last picture it went on into rr1930, which opens on that picture,
  #  and there it had to fade out on the picture, its name in the way of Riga's as the camera pulls out for the trip south)
  'towns_hide': ['Stockholm', 'Mitau'],
  # (the map's own names are those of 1815 and of its regions: none of them stands in the 1920s)
  'labels_hide': ['RUSSIAN EMPIRE', 'PRUSSIA', 'AUSTRIA', 'LITHUANIA', 'WHITE RUSSIA', 'COURLAND', 'VOLHYNIA', 'PODOLIA', 'UKRAINE', 'GALICIA'],
- # (the countries' names, each clear of his routes; USSR moved only while it is off the picture, to the middle of the Soviet land
+ # (the countries' names, each clear of his routes; SOVIET UNION moved only while it is off the picture, to the middle of the Soviet land
  #  each view shows: east of the 1924 line, north of the Kostroma line, east of the line to Riga, and in White Russia)
- # (the owner, Dec 18, saw USSR go by "almost out of frame" before the expulsion: it moves once now, while the whole glide is
+ # (the owner, Dec 18, saw the name go by "almost out of frame" before the expulsion: it moves once now, while the whole glide is
  #  off the picture (checked frame by frame, movecheck.py), with the camera in on Leningrad, to one spot below the Kostroma line,
  #  the same on the way there and back and on the way to Riga. GERMANY goes from East Prussia to west of Berlin while the
  #  camera is in on Riga, for the Rebbe's move to Berlin, which shows the two; LITHUANIA a little east and closer set, so the
  #  line to Berlin, by Tauroggen, is clear of it)
- 'labels_add': [('USSR', 38.6, 52.4, '1922-12-30T12:00', [('1927-01-01T00:00', 33.5, 57.4)]),
+ # (SOVIET UNION, not USSR: the owner, Dec 18, "USSR should rather be Soviet Union", as every later piece has it. Three times
+ #  as long, so further east in 1924, clear of the line through Orel and Tula and of the right edge)
+ 'labels_add': [('SOVIET UNION', 41.0, 52.3, '1922-12-30T12:00', [('1927-01-01T00:00', 33.5, 57.4)]),
                 ('POLAND', 21.6, 53.05, '1920-01-01T00:00'), ('LATVIA', 25.6, 57.25, '1920-01-01T00:00'),
                 ('LITHUANIA', 24.5, 55.3, '1920-01-01T00:00'), ('ESTONIA', 26.0, 58.75, '1920-01-01T00:00'),
                 ('GERMANY', 21.3, 54.2, '1920-01-01T00:00', [('1928-06-01T00:00', 11.9, 52.9)]), ('FINLAND', 29.6, 60.55, '1920-01-01T00:00')],
