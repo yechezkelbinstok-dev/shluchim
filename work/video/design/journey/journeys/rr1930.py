@@ -113,7 +113,8 @@ JOURNEY = {
 # the Daugava (through the name on the right), and LATVIA stands north-east of the dot (upper right it met the name). Kovno
 # on the left: on the right, as journeys/poland.py opens out for the trip of 1933, it met Vilna
  'sides': {'Riga': [('1929-01-01T00:00', 0), ('1929-08-15T00:00', 3)], 'Kovno': 1,
-           'Tel Aviv': 3, 'Yaffo': 1, 'Mikveh Yisroel': 5, 'Bnei Brak': 4, 'Petach Tikva': 2, 'Rechovos': 1, 'Springfield': 4, 'Baltimore': 4, NY: 3, 'Migdal Eder': 0,
+           'Tel Aviv': 3, 'Yaffo': 1, 'Mikveh Yisroel': 5, 'Bnei Brak': 4, 'Petach Tikva': 2, 'Rechovos': 3, 'Springfield': 4, 'Baltimore': 4, NY: 3, 'Migdal Eder': 1,
+           'Tzfas': 5,
            'Berlin': 6, 'Venice': 1, 'Alexandria': 2,
            # (Dvinsk and Memel on the left, where they stood at the end before frierdiker_rebbe's last view changed and they no
            #  longer came in named from it: chosen afresh they went to the right, and journeys/poland.py opens on them)
@@ -123,7 +124,10 @@ JOURNEY = {
  'through': [x for x in IL['through'] if x != 'Alexandria'] + ['Bremerhaven', 'Hannover', 'Marienbad'],
  # (and Be’er Yaakov, a station he passes, unnamed here: at the one zoom the camera keeps over Eretz Yisroel the line from
  # Rechovos to Mikveh Yisroel runs through its name on every side it could take.
- # Rechovos on the left: on the 1933 roads the ride in from Motza comes from the east, along its name on the right)
+ # On the 1933 roads: Rechovos upper left (the train passes just west of it and loops back east of it from Lod, and the
+ # road north to Mikveh Yisroel and the ride from Motza run just right of that corner, the only clear one);
+ # Migdal Eder on the left (the Chevron road runs 2 km east of it); Tzfas lower left (the road comes up from the
+ # Kinneret from the south-east, the one to Meron leaves to the north-west, and Meron's name is on the left))
  'unlabelled': IL['unlabelled'] + ['Be’er Yaakov'],
  'month_only': ('1930-08-03T00:00', '1930-10-01T00:00'),
  'start': IL['start'],

@@ -373,7 +373,11 @@ Eretz Yisroel. Second batch:
   data/roads_1933_palestine (README tells how; tools/ re-make it from the scan, which is not kept in the repo). WORK
   name ne_roads/roads_il1933.geojson. The Tel Aviv-area hops (Rechovos-Mikveh Yisroel, Yaffo-Petach Tikva and so on)
   were drawn curves ('lane', 'bow'): now on the roads too. Searched for ready-made historical road data first (Palestine
-  Open Maps has 1940s map sheets, no vector roads of the time).
+  Open Maps has 1940s map sheets, no vector roads of the time). The traced roads come as chains broken at every junction,
+  so roads.py Net got options, set per network in a journey's `'net_opts'` (journey.py passes them): `true_ends` (only
+  real dead ends get linked to towns, not every junction), `ends_km`, `gap_km` (bridging gaps), `hub_km` (town links).
+  rr1930 uses {'true_ends': True, 'ends_km': 1.5, 'gap_km': 2.0, 'hub_km': 1.2}; other clips keep the old defaults.
+  Name sides that changed with the new routes (rr1930 'sides'): Rechovos 3, Migdal Eder 1, Tzfas 5.
 - **Waiting on the owner's yes** (asked; not started): "Reb Menachem Mendel of Vitebsk" → Reb Mendel Horodoker in the
   captions (alter_rebbe.py lines ~164-170, history-lives.json, history-records.json, captions.py), and POLAND–LITHUANIA
   shown in the 1772 founding shot (alter_rebbe holds it off at 43.3-53.2 s and 86.55-92.63 s where it meets the caption:
