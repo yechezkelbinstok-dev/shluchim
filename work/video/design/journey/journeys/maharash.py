@@ -61,7 +61,10 @@ JOURNEY = {
  'country_middle': False,
  'towns_hide': ['Stockholm'],
  'labels_hide': ['RUSSIAN EMPIRE'],
- 'labels_add': [('RUSSIAN EMPIRE', 36.887, 56.223, '1866-03-29T00:00'),
+ # (RUSSIAN EMPIRE east of Lubavitch, toward Smolensk, at the top right of the close picture of Lubavitch that runs from the
+ #  Tzemach Tzedek's last years through maharash to rashab's first: the owner, Dec 18, "why do I never see the words Russian
+ #  Empire, like, ever?" Where it stood, past Moscow's way, it was never on these pictures)
+ 'labels_add': [('RUSSIAN EMPIRE', 33.55, 55.83, '1866-03-29T00:00'),
                 ('T’CHUM HAMOSHAV', 30.1, 51.2, '1866-03-29T00:00')],
  'pale': 'out/w1813_pale.json', 'labels_style': {'T’CHUM HAMOSHAV': 'pale'},
  'pale_fixed': True,

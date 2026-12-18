@@ -80,13 +80,14 @@ JOURNEY = {
            ('1909-09-01T00:00', '1915-03-01T00:00', 4.4), ('1915-03-01T00:00', '1915-07-10T00:00', 4.2)] +
           [(f'1915-{a}T00:00', f'1915-{b}T00:00', 8.0 / 9) for a, b in zip(['07-10', '07-20', '07-30', '08-09', '08-19', '08-29', '09-08', '09-18', '09-28'],
                                                                             ['07-20', '07-30', '08-09', '08-19', '08-29', '09-08', '09-18', '09-28', '10-08'])] +
-          [('1915-10-08T00:00', '1915-10-20T00:00', 3.0), ('1915-10-20T00:00', '1915-10-24T11:00', 5.4),
+          [('1915-10-08T00:00', '1915-10-20T00:00', 3.0), ('1915-10-20T00:00', '1915-10-24T11:00', 6.2),
            # (in Orel: the camera comes in with him, and the caption once it is still)
            ('1915-10-25T19:00', '1915-10-26T00:00', 0.6), ('1915-10-26T00:00', '1915-10-27T06:00', 1.0), ('1915-10-27T06:00', '1915-11-02T08:00', 1.4),
            ('1915-11-02T08:00', '1915-11-02T14:00', 0.4),
            ('1915-11-03T10:00', '1915-11-04T00:00', 1.0), ('1915-11-04T00:00', '1920-03-21T06:00', 3.6)],
- 'holds': [('1882-09-26T12:00', 1.6), ('1893-09-11T12:00', 3.0), ('1897-09-10T12:00', 2.6), ('1897-09-12T12:00', 3.6),
-           ('1897-09-14T12:00', 2.0), ('1902-04-18T12:00', 3.0), ('1915-10-24T11:00', 1.0), ('1915-10-28T12:00', 2.5),
+ # (the fast captions held or ridden longer, to about 3.3 words a second: the owner, Dec 18, "why do they go by so fast?")
+ 'holds': [('1882-09-26T12:00', 1.6), ('1893-09-11T12:00', 3.0), ('1897-09-10T12:00', 2.6), ('1897-09-12T12:00', 5.7),
+           ('1897-09-14T12:00', 2.0), ('1902-04-18T12:00', 3.0), ('1915-10-24T11:00', 1.0), ('1915-10-28T12:00', 3.5),
            ('1915-11-03T12:00', 2.0), ('1920-03-21T12:00', 4.4)],
  'captions': [
   dict(text="Eleven years after the Rebbe Maharash's histalkus, the Rebbe Rashab fully accepts the nesius", **{'from': '1893-09-11T06:00', 'to': '1893-09-11T18:00'}),
@@ -134,7 +135,10 @@ JOURNEY = {
  #  country is clearly on the picture). Each glide (0.8 s) is wholly off the picture: the first while the camera is in the south
  #  (Dec 16: it had glided in as the camera pulled out to the war, "the Russian Empire label jumps"), the second in two steps,
  #  round the south of the Lubavitch view, as a straight glide would cross its corner; checked with the off-picture search)
- 'labels_add': [('RUSSIAN EMPIRE', 36.887, 56.223, '1882-09-26T00:00', [('1905-01-01T00:00', 28.3, 52.3), ('1915-10-20T00:00', 38.5, 51.0), ('1915-10-22T00:00', 37.6, 53.7)]),
+ # (RUSSIAN EMPIRE east of Lubavitch, toward Smolensk, at the top right of the close picture of Lubavitch that runs from the
+ #  Tzemach Tzedek's last years through maharash to rashab's first: the owner, Dec 18, "why do I never see the words Russian
+ #  Empire, like, ever?" Where it stood, past Moscow's way, it was never on these pictures)
+ 'labels_add': [('RUSSIAN EMPIRE', 33.55, 55.83, '1882-09-26T00:00', [('1905-01-01T00:00', 28.3, 52.3), ('1915-10-20T00:00', 38.5, 51.0), ('1915-10-22T00:00', 37.6, 53.7)]),
                 ('GERMAN EMPIRE', 21.395, 54.351, '1882-09-26T00:00'), ('AUSTRIA-HUNGARY', 22.601, 48.601, '1882-09-26T00:00'),
                 ('T’CHUM HAMOSHAV', 30.1, 51.2, '1882-09-26T00:00', [], '1915-08-19T00:00')],
  # (the T'chum ends in effect on 19 August 1915, when, the war having driven Jews east in their hundreds of thousands, the

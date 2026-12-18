@@ -61,7 +61,8 @@ JOURNEY = {
   dict(a='Le Havre', b=(-1.6, 49.75), mode='sea', via=[(-0.3, 49.55), (-1.0, 49.68)], dep='1929-09-11T13:00', arr='1929-09-11T18:00'),
  ],
  # (shorter: arriving in Yerushalayim 4.2 s with its caption, Tzfas and Chevron half a second: the owner, Dec 14)
- 'holds': [('1929-07-30T08:00', 1.6), ('1929-08-08T11:00', 4.2), ('1929-08-11T14:00', 0.6), ('1929-08-13T10:30', 0.5)],
+ # (the kriah caption, 23 words, held 7 s, where it was 4.7: the owner, Dec 18, "why do they go by so fast?")
+ 'holds': [('1929-07-30T08:00', 1.6), ('1929-08-08T11:00', 6.5), ('1929-08-11T14:00', 0.6), ('1929-08-13T10:30', 0.5)],
  # every trip at one calm speed on screen (px/s), easing only where he stops; no trip shorter than run_floor seconds
  # (shorter hops and stays round Eretz Yisroel: no trip under 1.1 s, where it was 1.6, and a little less at each stop; 18 stops
  # took 48 s: the owner, Dec 14, "some of the stops in Israel he is at for too long")
@@ -72,8 +73,10 @@ JOURNEY = {
   dict(text='He arrives in Eretz Yisroel. At his first sight of Yerushalayim he tears kriah, and that same day he goes to the Kosel', **{'from': '1929-08-08T11:00', 'to': '1929-08-11T05:00'}),
   # (owner, Dec 18: no "prays at the kevarim", no list of places: the map shows where he goes)
   dict(text='He travels across Eretz Yisroel', **{'from': '1929-08-11T12:00', 'to': '1929-08-19T10:00'}),
-  dict(text='In Tel Aviv and the moshavos, thousands come to hear him', **{'from': '1929-08-19T10:00', 'to': '1929-08-22T07:00'}),
-  dict(text=c.LEAVE, **{'from': '1929-08-22T07:00', 'to': '1929-09-12T00:00'}),
+  # (owner, Dec 18: "He should only leave Eretz Yisroel caption AFTER he departs lod for the final time": so it comes once
+  # the train has pulled out of Lod, at 9:30, and the one before it stays up over the drive from Tel Aviv to Lod)
+  dict(text='In Tel Aviv and the moshavos, thousands come to hear him', **{'from': '1929-08-19T10:00', 'to': '1929-08-22T09:45'}),
+  dict(text=c.LEAVE, **{'from': '1929-08-22T09:45', 'to': '1929-09-12T00:00'}),
  ],
  'views': {'baltic': (12.0, 51.6, 26.2, 57.4), 'central': (11.2, 45.2, 18.6, 53.0), 'sea': (12.5, 30.0, 33.0, 46.0), 'egypt': (29.0, 29.7, 35.6, 32.6),
            'south': (34.0, 31.15, 35.45, 32.15), 'jlm': (34.494, 31.478, 35.294, 31.928), 'north': (35.0, 31.72, 35.72, 33.14), 'chevron': (34.621, 31.458, 35.221, 31.898), 'galil': (35.2, 32.62, 35.75, 33.08), 'samaria': (34.95, 32.0, 35.65, 32.6),

@@ -106,12 +106,20 @@ JOURNEY = {
            'occ': {1: 'Germany', 2: 'Soviet Union', 3: 'Germany', 4: 'Soviet Union', 5: 'Soviet Union', 6: 'Germany'},
            'fade_out': {3: '1939-10-26', 4: '1939-10-28', 2: '1939-11-01', 5: '1939-11-02', 6: '1939-11-21'},
            'whole': {'Protectorate of Bohemia and Moravia': '1939-03-15'}},
- 'networks': RAIL, 'box': (3, 47, 32, 62),
+ 'networks': RAIL, 'box': (1.5, 47, 32, 62),
  'places': {'Riga': (24.105, 56.949), 'Krustpils': (25.86, 56.51), 'Dvinsk': (26.54, 55.87), 'Vilna': (25.28, 54.687), 'Grodno': (23.83, 53.68),
             'Bialystok': (23.16, 53.13), 'Warsaw': (21.012, 52.23), 'Otvotsk': (21.26, 52.105),
             'Katowice': (19.02, 50.26), 'Oderberg': (18.357, 49.904), 'Prague': (14.42, 50.087), 'Pilsen': (13.378, 49.747), 'Marienbad': (12.70, 49.96),
             'Berlin': (13.405, 52.52), 'Königsberg': (20.511, 54.71), 'Tilsit': (21.88, 55.08), 'Shavel': (23.32, 55.93), 'Mitau': (23.72, 56.65),
-            'Stockholm': (18.069, 59.329), 'Göteborg': (11.974, 57.709), 'Bergen': (5.322, 60.391), 'New York': (-73.991, 40.771)},
+            'Stockholm': (18.069, 59.329), 'Göteborg': (11.974, 57.709), 'Bergen': (5.322, 60.391), 'New York': (-73.991, 40.771),
+            'Paris': (2.352, 48.857)},
+ # (the Rebbe's dot: in Berlin, as rr1930 ends, and to Paris with the Rebbetzin on 9 March 1933 (the caption), the line going
+ # once they are there and the dot staying, as the Frierdiker Rebbe's own lines go once he has moved; the owner, Dec 18: "you
+ # should show them moving to Berlin or whatever. Same when they move to other places. You know you should show the Rebbe as
+ # well as the Frierdiker Rebbe". The train's hours are ours, the day is the caption's. The camera out west to Paris for it
+ # ('paris33'), and back for the Frierdiker Rebbe's move to Warsaw; the network's box west to Paris)
+ 'others': [dict(legs=[dict(a='Berlin', b='Paris', mode='rail', dep='1933-03-09T07:00', arr='1933-03-09T17:00')],
+                 line_until='1933-04-20T00:00', **{'from': '1930-09-08T08:00'})],
  'unlabelled': ['Krustpils', 'Grodno', 'Bialystok', 'Katowice', 'Oderberg', 'Prague', 'Pilsen', 'Königsberg', 'Tilsit', 'Shavel', 'Mitau'],
  'through': ['Bergen'],
  # (Berlin and Marienbad in the towns' type, as on rr1930's last picture, where they are the map's own towns)
@@ -139,10 +147,11 @@ JOURNEY = {
  # (on rr1930's picture while the one map gives way to the other, then the years in Riga)
  # (in New York on Tuesday 9 Adar II 5700, 19 March 1940, in the morning: his letter that day, "ביום הזה, בשלישי לסדר צו,
  # בתשיעי לחדש אדר שני באנו צלחה לנמל נויארק רבתי"; it had been the 18th, as pl1939)
- 'holds': [('1930-09-08T08:00', 3.4), ('1939-12-14T20:00', 2.0), ('1940-03-19T09:00', 1.0)],
+ # (the invasion caption, 19 words, and the rescue's, 35, each held longer: the owner, Dec 18, "why do they go by so fast?")
+ 'holds': [('1930-09-08T08:00', 3.4), ('1939-08-31T18:00', 2.0), ('1939-12-14T20:00', 3.3), ('1940-03-19T09:00', 1.0)],
  'spans': [('1930-09-08T09:00', '1933-03-09T06:00', 7.0),
            ('1933-03-09T06:00', '1933-03-09T18:00', 4.4),       # Paris (caption)
-           ('1933-03-09T18:00', '1933-07-04T06:00', 2.0),
+           ('1933-03-09T18:00', '1933-07-04T06:00', 4.0),       # (the camera back from Paris)
            ('1933-07-04T06:00', '1933-07-04T13:00', 1.6),       # the caption, in Riga
            ('1933-07-05T07:00', '1933-07-06T18:00', 1.0),       # Warsaw, the yeshiva
            ('1933-07-07T11:30', '1933-08-21T14:00', 2.2),       # Marienbad
@@ -177,19 +186,24 @@ JOURNEY = {
  # Marienbad's name stood on the caption), its zoom given: further out Berlin, named on rr1930's last picture, is past the
  # zoom his stop there in 1939 is named at (2.6), and went as the camera opened out; 'otvotsk' a little north of the box
  # round Warsaw and Otvotsk (51.7 to 52.6 N), so POLAND, just under the foot of the picture, is off it the whole time
- 'views': {'rr': (9.716, 52.78, 30.97, 59.428, 4.0625), 'riga': (9.716, 53.48, 30.97, 60.01, 4.0625), 'trip': (11.6, 48.36, 26.0, 57.16, 2.75),
+ 'views': {'rr': (9.716, 52.78, 30.97, 59.428, 4.0625), 'riga': (9.716, 53.48, 30.97, 60.01, 4.0625), 'trip': (11.6, 48.36, 26.0, 57.16, 2.75), 'paris33': (6.2, 49.4, 8.2, 50.4, 3.62),
            'otvotsk': (20.0, 51.82, 22.3, 52.70), 'poland': (14.3, 48.9, 27.2, 55.4), 'north': (12.2, 49.6, 26.0, 57.8), 'baltic': (4.0, 55.6, 25.5, 61.2),
            'atlantic': (-77.0, 38.5, 10.0, 62.5), 'harbor': (-75.6, 39.2, -66.8, 42.0)},
+ # ('paris33': Berlin to Paris, for the Rebbe's move of 1933; the Frierdiker Rebbe's dot, in Riga, left off the picture
+ #  for it ('safe_at'): held in, the camera stayed on Riga and Paris stood at the very left edge, the Rebbe's dot going off it;
+ #  out far enough for both, LATVIA's name, by Riga, was under Riga's and left off. Centred on 7.2 E 49.9 N, its zoom given:
+ #  the one picture of those tried where no town's name stands cut off at its edges (Warsaw, Königsberg, Otvotsk and Kovno
+ #  each did at one or another, and so were left off from the start, fading))
  # (out from rr1930's last picture to the trip of 1933 while the years in Riga go by, so the camera is still under the first
  #  caption: on rr1930's picture POLAND and SOVIET UNION stand where it goes. First up a little, Riga to the middle of the
  #  picture, so the names at its foot go off it and can move to the middle of their countries out of sight: 'labels_add')
- 'camera': [('1930-09-08T08:00', 'rr'), ('1931-06-15T00:00', 'riga', 1.0), ('1933-01-15T00:00', 'trip', 1.0), ('1934-08-07T00:00', 'otvotsk'),
+ 'camera': [('1930-09-08T08:00', 'rr'), ('1931-06-15T00:00', 'riga', 1.0), ('1933-03-09T06:00', 'paris33', 1.0), ('1933-03-09T18:00', 'trip', 0.0), ('1934-08-07T00:00', 'otvotsk'),
             ('1939-09-06T00:00', 'poland', 0.0), ('1939-11-13T00:00', 'north'), ('1940-01-25T00:00', 'baltic'),
             ('1940-03-09T20:00', 'atlantic', 0.1, 3.0), ('1940-03-19T03:00', 'harbor', 0.8, 3.0)],
  'cam_sigma2': 0.3, 'ydrop': 0, 'zmax': 60, 'fit': (0.8, 0.78),
  # (in Riga until the trip of 1933 his dot may stand near the top of the picture: held to the usual box, the camera came
  #  down to it and went back once he left, under the caption)
- 'safe_at': [('1930-09-08T00:00', '1933-07-05T07:00', (0.16, 0.08, 0.84, 0.79))],
+ 'safe_at': [('1930-09-08T00:00', '1933-07-05T07:00', (0.16, 0.08, 0.84, 0.79)), ('1931-07-01T00:00', '1933-06-15T00:00', (-9, -9, 10, 10))],
  'key': ['Warsaw', 'Riga', 'New York', 'Berlin', 'Otvotsk', 'Stockholm', 'Göteborg', 'Marienbad'],
  'importance': ['Warsaw', 'Riga', 'New York', 'Berlin', 'Stockholm', 'Göteborg', 'Otvotsk', 'Marienbad'],
   # (Warsaw's name upper left: clear of every line to it, from Riga (north-east), Marienbad (south-west), Otvotsk (south-east)

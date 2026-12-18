@@ -64,7 +64,7 @@ JOURNEY = {
   # (the way there under the caption that calls him there, slowly enough to read it: the owner, Dec 16, "shouldn't the start
   # of it be as he's going to peterburg? Why do people have to finish reading it and then only then does he travel")
   dict(a='Lubavitch', b='Peterburg', mode='wagon', trip='1843a', via=[LIOZNA, VITEBSK], dep='1843-06-06T08:00', arr='1843-06-15T16:00',
-       ride=8.6, ease=True),
+       ride=10.6, ease=True),
   dict(a='Peterburg', b='Pskov', mode='wagon', trip='1843b', dep='1843-08-22T08:00', arr='1843-08-25T14:00'),
   dict(a='Pskov', b='Lubavitch', mode='wagon', trip='1843b', via=[VITEBSK, LIOZNA], dep='1843-08-27T08:00', arr='1843-08-31T16:00'),
  ],
@@ -79,12 +79,13 @@ JOURNEY = {
  'spans': [('1827-11-28T12:00', '1829-06-04T06:00', 5.4), ('1829-06-04T06:00', '1829-06-04T18:00', 1.0),
            ('1829-06-04T18:00', '1834-05-11T06:00', 2.6), ('1834-05-11T06:00', '1834-05-11T18:00', 1.0),
            ('1834-05-11T18:00', '1843-06-01T00:00', 3.0), ('1843-06-01T00:00', '1843-06-06T08:00', 2.4),
-           ('1843-06-15T16:00', '1843-06-20T00:00', 4.4), ('1843-06-20T00:00', '1843-07-25T00:00', 6.6),
-           ('1843-07-25T00:00', '1843-08-20T00:00', 8.0), ('1843-08-20T00:00', '1843-08-22T08:00', 1.0),
+           ('1843-06-15T16:00', '1843-06-20T00:00', 4.4), ('1843-06-20T00:00', '1843-07-25T00:00', 9.1),
+           ('1843-07-25T00:00', '1843-08-20T00:00', 10.0), ('1843-08-20T00:00', '1843-08-22T08:00', 1.0),
            ('1843-08-31T16:00', '1843-09-25T00:00', 3.0),
            ('1843-09-25T00:00', '1860-11-05T06:00', 3.6), ('1860-11-05T06:00', '1860-11-05T15:00', 1.0),
            ('1860-11-05T15:00', '1866-03-29T06:00', 2.6)],
  # (Tes Kislev held while the Mitteler Rebbe's last journey goes and the Tzemach Tzedek's dot comes in; then each caption's day)
+ # (the fast captions held or ridden longer, to about 3.3 words a second: the owner, Dec 18, "why do they go by so fast?")
  'holds': [('1827-11-28T12:00', 2.2), ('1829-06-04T12:00', 3.0), ('1834-05-11T12:00', 3.2), ('1843-08-22T08:00', 1.2),
            ('1843-08-31T16:00', 1.2), ('1860-11-05T10:00', 3.2), ('1866-03-29T12:00', 4.6)],
  'captions': [
@@ -125,7 +126,11 @@ JOURNEY = {
  #  over it; it would have had to fade there)
  'towns_hide': ['Stockholm', 'Minsk'],
  'labels_hide': ['RUSSIAN EMPIRE'],
- 'labels_add': [('RUSSIAN EMPIRE', 36.887, 56.223, '1827-11-28T00:00'),
+ # (RUSSIAN EMPIRE east of Lubavitch, toward Smolensk, at the top right of the close picture of Lubavitch that runs from the
+ #  Tzemach Tzedek's last years through maharash to rashab's first: the owner, Dec 18, "why do I never see the words Russian
+ #  Empire, like, ever?" Where it stood, past Moscow's way, it was never on these pictures. A little east of where it first
+#  went, so the 1843 road to Peterburg passes west of it, not through its first letters)
+ 'labels_add': [('RUSSIAN EMPIRE', 33.55, 55.83, '1827-11-28T00:00'),
                 ('T’CHUM HAMOSHAV', 30.1, 51.2, '1827-11-28T00:00'),
                 # (the Kingdom of Poland's name in the part of it on the picture, north-west of Warsaw)
                 ('KINGDOM OF\nPOLAND', 20.4, 52.85, '1827-11-28T00:00')],

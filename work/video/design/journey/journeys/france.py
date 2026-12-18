@@ -94,7 +94,9 @@ JOURNEY = {
             'New York': (-73.991, 40.771)},
  # Marseille's name below and left of its dot: clear of Nice's while the camera is still over all of France (on the left), and
  # of the line on to Toulouse and Spain, which ran through it on the left for 10 s (Dec 14 check)
- 'sides': {'Marseille': 5},
+ # (New York to the right of its dot all through, as 6c leaves it: chosen afresh after the join, it went to the left and stood
+ #  cut off at the left edge as the camera crossed the Atlantic toward it)
+ 'sides': {'Marseille': 5, 'New York': 0},
  'unlabelled': ['Lyon', 'Toulouse', 'Cerbère', 'Barcelona', 'Madrid'],
  # (sat cut off at the left edge for a second, the map near still, as the ship nears America: Dec 14 check)
  'towns_hide': ['Chicoutimi'],

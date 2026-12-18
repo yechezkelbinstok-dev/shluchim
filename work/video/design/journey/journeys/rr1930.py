@@ -46,6 +46,16 @@ JOURNEY = {
  'networks': {'rail': [('../ne_roads/rail_eu.geojson', 1.0), ('../ne_roads/rail_box.geojson', 1.0)], 'car': [('../ne_roads/roads_il.geojson', 1.0)]},
  'box': (-96, 29, 37, 58.5),
  'places': dict(c.PLACES, **US['places'], **{'Bremerhaven': (8.58, 53.54), 'Hannover': (9.73, 52.37), 'Marienbad': (12.70, 49.96)}),
+ # (the Rebbe's dot, in Berlin, where he lives from January 1929 (frierdiker_rebbe ends with it there); the owner, Dec 18: "you
+ # should show the Rebbe as well as the Frierdiker Rebbe". In Berlin he joins the Frierdiker Rebbe and travels with him as far
+ # as Italy (the first caption); they part at Brindisi. Not drawn as a second dot riding along: a dot of another's moves at its
+ # own pace and the two would drift apart, so his dot goes under the Frierdiker Rebbe's as they leave Berlin together and comes
+ # out from under it at Brindisi as the ship sails. His way back to Berlin (the days are not known) while the camera is far off
+ # in Eretz Yisroel, and the line gone before it comes back; his dot in Berlin from then on, as poland.py has it)
+ 'others': [dict(legs=[dict(a='Berlin', b='Berlin', mode='stay', dep='1929-07-30T06:00', arr='1929-07-30T06:00')],
+                 **{'from': '1929-07-30T06:00', 'until': '1929-07-31T22:50'}),
+            dict(legs=[dict(a='Brindisi', b='Berlin', mode='rail', dep='1929-08-08T08:00', arr='1929-08-10T08:00')],
+                 line_until='1929-08-12T00:00', **{'from': '1929-08-04T12:00'})],
  # names one steady size everywhere (no 'name_scale': the owner, Dec 14, "why does eretz Yisroel do this weird shrinking thing");
  # his stops in Eretz Yisroel a fifth smaller (but not Yerushalayim), in America a little smaller (0.85). From far out his stops
  # are not named at all (journey.html: only with the camera about as close as it is around his time there)

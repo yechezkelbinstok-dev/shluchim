@@ -310,6 +310,40 @@ Pieces so far (one continuous film; each clip opens on the last picture of the o
   captions on the long journeys). Older WW2 clips exist in `journeys/` — us1930, pl1939, fr1940, chi1942, pa1947 — made
   before the current rules; they will need redoing to the same standard when the film reaches them.
 
+### Dec 18: the owner's notes while watching the whole film from the start (two batches)
+The owner is watching `film_part1` / `film_part2` from the start and sending notes as they go ("Just keep those noted").
+First batch (commit "Film: owner's Dec 18 notes, first batch"): 1924 Rostov→Leningrad wide and one line with the caption
+as he leaves; arrest captions slower; no Warsaw wedding trip; "Warsaw"; the Rebbe's own moves (Leningrad→Riga, Riga→Berlin
+with the Rebbetzin; 'others' with line_until); the family's line to Yekaterinoslav goes once they are there; 1801 Peterburg
+→Liadi wide then in; the Haditch Rosh Hashana caption no longer repeats; no "prays at kevarim", no list of places in
+Eretz Yisroel. Second batch:
+- **Captions too fast** ("Why do they go by so fast? I've never seen captions go by so fast before"): `capspeed.py CLIP`
+  lists captions over 3.6 words/s and the time each needs for 3.3; holds, spans and leg 'ride' lengthened in alter_rebbe,
+  mitteler_rebbe, tzemach_tzedek, rashab, il1929, poland, chicago, paris, nesius until none is over 3.6.
+- **"He should only leave Eretz Yisroel caption AFTER he departs lod for the final time"**: il1929's Tel Aviv caption
+  runs to 22 Aug 09:45, the leaving caption from then (the train leaves Lod 09:30).
+- **"why do I never see the words Russian Empire, like, ever?"**: RUSSIAN EMPIRE at (33.55E, 55.83N), east of Lubavitch,
+  top right of the close picture of Lubavitch, from mitteler_rebbe (glides there off the picture in May 1813) through
+  tzemach_tzedek, maharash and rashab's first part (rashab's moves after that kept). Checked with `spotsearch.py` (no
+  other name under it) and `namescan.js` (where it is drawn). The first spot (32.93E) had the 1843 road to Peterburg
+  through its first letters. mitteler_rebbe's 1827 view l1 moved a little south (it stood half over the top edge there and
+  so was left off everywhere); Lutzk hidden there (only ever half under the bottom edge).
+  **Lesson: each piece starts with only the names on the last picture of the one before (`out/PREV_lastnames.json` from
+  `lastnames.js`); a name added to the end of a piece needs `lastnames.js` run again and the next piece rebuilt, or the
+  next piece leaves the name off for its whole first stretch.** Re-run `lastnames.js` after every rebuild and compare.
+- The Rebbe's own moves, 1929: his dot waits in Berlin, under the Frierdiker Rebbe's from Berlin to Brindisi, and back to
+  Berlin by rail (rr1930 'others'); 1933: Berlin→Paris with the Rebbetzin (poland 'others', caption "After Hitler comes to
+  power, the Rebbe and Rebbetzin move to Paris"). poland's view 'paris33' (7.2E 49.9N, zoom 3.62) found with a search
+  for a center where no name stands cut at the edges or under the date; 'safe_at' frees the camera from the Riga dot
+  1931-07-01 to 1933-06-15.
+- Joins re-checked: poland now ends without Philadelphia (it would stand on New York's name), so france was rebuilt
+  ('sides' New York 0: chosen afresh it went left and stood cut off at the left edge in 1941); nesius now ends with SUDAN,
+  so mivtzoim and chabad_house were rebuilt. tut_altz and gimmel_tammuz rebuilt for the Dec 17 wording of captions 83, 87.
+- Kept, easy to change: the kriah/Kosel caption and the Tel Aviv caption in il1929 (the owner's "un cringe a lot of the
+  Israel stuff" was met by dropping "prays at kevarim" and the list of places).
+- Open from these notes: wider shots on other long journeys (#111, at my discretion; done for 1924 and 1801); PRUSSIA in
+  the middle of Prussia was done in alter_rebbe; check tzemach_tzedek/mitteler_rebbe's PRUSSIA if the owner raises it.
+
 ### NOW (Dec 17): 1947 to today redone as ONE clip on a WORLD map (task in progress)
 **Why (the owner, Dec 17):** "FREEZING ON EACH YEAR FOR LIKE 5 SECONDS" (6g-6r were 12 pieces; each border change was a
 join, with a 1 s tail and a 1.6 s hold, so the clock stopped at every one); "the whole world needs to be shown for the rest

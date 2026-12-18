@@ -87,7 +87,8 @@ JOURNEY = {
  'full_dates': [('1942-01-01T00:00', '1942-02-05T00:00'), ('1947-03-10T00:00', '1947-12-31T00:00')],
  'holds': [('1942-02-02T08:20', 2.0), ('1947-03-17T08:00', 2.0), ('1947-03-18T14:00', 3.0), ('1947-06-16T09:00', 1.0)],
  # the three months in Paris with the clock always moving, slowly enough for each caption to be read
- 'spans': [('1942-02-02T08:30', '1947-03-17T08:00', 6.0), ('1947-03-18T14:00', '1947-04-15T00:00', 3.0), ('1947-04-15T00:00', '1947-05-25T00:00', 5.0), ('1947-05-25T00:00', '1947-06-09T09:00', 4.0)],
+ # (the first and the farewell captions, 22 and 25 words, a little longer: the owner, Dec 18, "why do they go by so fast?")
+ 'spans': [('1942-02-02T08:30', '1947-03-17T08:00', 6.0), ('1947-03-18T14:00', '1947-04-15T00:00', 3.8), ('1947-04-15T00:00', '1947-05-25T00:00', 5.0), ('1947-05-25T00:00', '1947-06-09T09:00', 5.4)],
  'clock_smooth': 0.6,
  'stay': (0.4, 0.45), 'speed': 300, 'cam_speed': 450, 'passes': 8, 'ramp': 0.6, 'run_floor': 1.6, 'tail': 3.0,
  'captions': [

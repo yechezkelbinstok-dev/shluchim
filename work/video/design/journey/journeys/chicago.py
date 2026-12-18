@@ -56,7 +56,8 @@ JOURNEY = {
  # (the carried picture held while 6d's look gives way to this map's; then the months to the winter go by while the camera pulls
  #  out to New York and Chicago; then short stops so the captions can be read: before he sets out, on arrival in Chicago, on
  #  the Shabbos)
- 'holds': [('1941-06-23T11:00', 2.0), ('1942-01-24T18:00', 2.6), ('1942-01-25T16:40', 3.0), ('1942-01-31T11:00', 4.0)],
+ # (in Chicago, 23 words, held 6 s, where it was 3: the owner, Dec 18, "why do they go by so fast?")
+ 'holds': [('1941-06-23T11:00', 2.0), ('1942-01-24T18:00', 2.6), ('1942-01-25T16:40', 6.0), ('1942-01-31T11:00', 4.0)],
  'spans': [('1941-06-23T11:30', '1941-06-26T00:00', 1.2), ('1941-06-26T00:00', '1941-07-25T00:00', 5.5),
            ('1941-07-25T00:00', '1942-01-24T18:00', 8.0)],
  'stay': (0.4, 0.45), 'speed': 300, 'cam_speed': 450, 'passes': 8, 'ramp': 0.6, 'run_floor': 1.6, 'tail': 3.0,

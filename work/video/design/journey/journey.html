@@ -644,7 +644,9 @@ function labelTimeline() {
       // (a country's name at one of its other spots: never while the name is on the picture somewhere else)
       // (both truly on the picture, not just within the margin: EGYPT going out at the bottom as another EGYPT comes in)
       const pic = (x, y, b) => x + b[2] > 0 && x + b[0] < SW && y + b[3] > 0 && y + b[1] < SH;
-      const twin = k => pic(xs[k], ys[k], [B0[k], B1[k], B2[k], B3[k]]) && at[k].some(r => r[2] !== L && r[2].text === L.text && (r[2].kind === 'country' || r[2].kind === 'region') && pic(r[0], r[1], r[3]));
+      // (but not the one it hands over to on the day, which cross-fades with it: the T'chum's name of 1791, north of Vitebsk, and
+      // of 1794, by Kiev, the decree of 1794 widening it; with the 1791 name still fading out the new one was left off to 1812)
+      const twin = k => pic(xs[k], ys[k], [B0[k], B1[k], B2[k], B3[k]]) && at[k].some(r => r[2] !== L && !swap(r[2]) && r[2].text === L.text && (r[2].kind === 'country' || r[2].kind === 'region') && pic(r[0], r[1], r[3]));
       for (let k = f; k < e; k++) fits[k] = !on[k] || (zok[k] && (glid(k) || (edge(k) ? roomEdge(k) : room(k))) && !(soft && twin(k)));
       let w1 = null;
       for (let k = f; k < e; k++) if (!fits[k]) { ok = false;   // (why, for checking: the first frame that fails, and on what)

@@ -78,7 +78,8 @@ JOURNEY = {
   dict(a='Liozna', b='Minsk', trip='1783', mode='wagon', dep='1783-08-02T08:00', arr='1783-08-09T12:00'),
   dict(a='Minsk', b='Liozna', trip='1783', mode='wagon', dep='1783-08-19T08:00', arr='1783-08-26T12:00'),
   # the arrest: taken from Liozna on 24 Tishrei 5559, in the Petropavlovsk fortress on 8 Cheshvan
-  dict(a='Liozna', b='Peterburg', mode='wagon', via=['Vitebsk'], dep='1798-10-04T12:00', arr='1798-10-18T12:00'),
+  # (the ride under the arrest caption, 25 words, 6.3 s, where it took 4: the owner, Dec 18, "why do they go by so fast?")
+  dict(a='Liozna', b='Peterburg', mode='wagon', via=['Vitebsk'], dep='1798-10-04T12:00', arr='1798-10-18T12:00', ride=6.3, ease=True),
   dict(a='Peterburg', b='Liozna', mode='wagon', via=['Vitebsk'], dep='1798-12-01T12:00', arr='1798-12-16T12:00'),
   dict(a='Liozna', b='Peterburg', mode='wagon', via=['Vitebsk'], dep='1800-10-13T12:00', arr='1800-10-17T12:00'),
   # (6.6 s on the road: out to the whole of it as he sets out, a moment there, and in on Liadi as he comes to it)
@@ -125,7 +126,7 @@ JOURNEY = {
            # (in prison: the days run by evenly under the vision, from the day he is in the fortress to Yud-Tes Kislev; the owner,
            # Dec 15: "who said that the Maggid and the Baal Shem Tov told him that one day before he was released? ... have it as the
            # date moves throughout his 53 days")
-           ('1798-10-18T12:00', '1798-10-28T00:00', 4.0), ('1798-10-28T00:00', '1798-11-25T00:00', 11.5),
+           ('1798-10-18T12:00', '1798-10-28T00:00', 4.0), ('1798-10-28T00:00', '1798-11-25T00:00', 15.2),
            ('1798-11-25T00:00', '1798-11-27T06:00', 1.2), ('1798-11-27T06:00', '1798-11-28T12:00', 1.4), ('1798-11-28T12:00', '1798-12-01T12:00', 0.6),
            ('1798-12-16T12:00', '1800-10-12T12:00', 1.6), ('1800-10-12T12:00', '1800-10-13T12:00', 1.4), ('1800-10-17T12:00', '1800-12-13T12:00', 3.6),
            ('1800-12-15T12:00', '1801-03-22T12:00', 1.0), ('1801-03-25T00:00', '1801-07-19T12:00', 6.5), ('1801-07-19T12:00', '1801-07-20T08:00', 0.6),
@@ -134,12 +135,13 @@ JOURNEY = {
            # smooth curve, the same while he travels and while he stays: PACE1812 below)
            ('1812-06-23T18:00', '1812-06-25T00:00', 1.8)],
  # (each caption up about as long as it takes to read, no longer: the owner, Dec 15, "a lot of the captions are on for too long")
- 'holds': [('1745-09-15T12:00', 8.4), ('1760-07-25T12:00', 2.6), ('1772-08-05T00:00', 1.2), ('1772-12-15T12:00', 2.9), ('1772-12-16T12:00', 5.6),
+ # (and none faster than about 3.3 words a second: the owner, Dec 18, "why do they go by so fast? ... take a little bit more time")
+ 'holds': [('1745-09-15T12:00', 8.4), ('1760-07-25T12:00', 2.6), ('1772-08-05T00:00', 1.2), ('1772-12-15T12:00', 2.9), ('1772-12-16T12:00', 6.2),
            ('1773-11-24T12:00', 4.5), ('1776-11-30T12:00', 3.0), ('1777-06-05T12:00', 6.6), ('1783-08-12T12:00', 1.6), ('1789-09-20T12:00', 5.8),
            ('1796-12-20T12:00', 2.6), ('1798-05-19T12:00', 10.0), ('1798-10-18T12:00', 1.9),
            # (Peterburg, Kislev 5559: the release on 19 Kislev at Minchah; Notkin's three hours, from then until after sunset; the
            # chassidim find him once it is Chof Kislev)
-           ('1798-11-27T12:30', 3.6), ('1798-11-27T13:45', 13.4), ('1798-11-27T17:00', 8.4),
+           ('1798-11-27T12:30', 3.6), ('1798-11-27T13:45', 15.1), ('1798-11-27T17:00', 8.4),
            ('1800-10-17T12:00', 0.6), ('1800-12-14T12:00', 6.0), ('1801-03-23T20:00', 10.2), ('1801-07-24T12:00', 6.6),
            ('1803-11-20T12:00', 4.6), ('1812-12-27T12:00', 3.8)],
  'stop_date': '1812-12-27T12:00',
@@ -248,10 +250,14 @@ JOURNEY = {
  # to Peterburg, in 1798 and 1800, its dot stood in the caption's text, under 'is')
  'sides': {'Minsk': [('1745-09-15T00:00', 1), ('1798-07-01T00:00', -1)], 'Liozna': 2, 'Lubavitch': 0, 'Vitebsk': 5, 'Horodok': 3, 'Mezhibuzh': 3, 'Mezritch': 5, 'Haditch': 3},
  # (Mezhibuzh above left: clear of the birth caption; Mezritch below left, clear of the way home from Mohilev, east of it)
- # (RUSSIAN EMPIRE named only from 1801, north of Moskva, between Tver and Vladimir, clear of the road to Moscow and its towns in
- # 1812, and wholly on the picture or wholly off it in each view; it comes in while the camera is close on Peterburg, far from it. Before that no one spot works: between the views out to the partitions
- # and the close views of Liozna every spot tried was cut off at an edge of the picture, or sat across the border)
- 'labels_hide': ['RUSSIAN EMPIRE'],
+ # (RUSSIAN EMPIRE and PRUSSIA set here (labels_add), not at the map's own spots: the owner, Dec 18: "why do I never see the
+ # words Russian Empire, like, ever? And why is Prussia all the way to the side of Prussia when it should be more in the
+ # center?". No one spot works for the whole clip (each was cut off at an edge of the picture in some view, and so left off
+ # throughout, or sat across the border), so each view out wide has its own: the spot nearest the middle of the country's part
+ # on the picture there, wholly on the picture, clear of the names, the date and the caption, and the name glides to the next
+ # one while the camera is close on Liozna, Mezritch or Peterburg and it is off the picture all the way (spots found by
+ # spotsearch.py, glide times by glides.py, both checked with namescan.js: drawn in every view out wide, never left off))
+ 'labels_hide': ['RUSSIAN EMPIRE', 'PRUSSIA'],
  # (Kremenchug, no place of his, stood cut off at the right edge under the 1793 caption: named only at the end, round Haditch,
  # where the Mitteler Rebbe's clip has it from its first picture (the news reaches him there); left off, it came onto the picture
  # at the join from nowhere. 'end' half a degree further south (in both clips) so it stands above the last caption)
@@ -260,14 +266,30 @@ JOURNEY = {
  # Polotsk, and the new lands by the Black Sea), growing with the land Russia takes in 1793 and 1795 and with Bialystok in 1807;
  # each line the 1897 provinces of its years and the partitions' land, cut to Russia's land on the day: out/w1745_pale.json,
  # from pale_dated.py). Named T’CHUM HAMOSHAV (the owner, Dec 15: "tchum not pale", "T'chum"), in the middle of the part of it on the
- # picture, as a country is (journey.py country_spots, '_regions'), from the decree of 1794 that opens White Russia's new land
+ # picture, as a country is (journey.py country_spots, '_regions'), from the decree of 1791 (see labels_add)
  'pale': 'out/w1745_pale.json', 'labels_style': {'T’CHUM HAMOSHAV': 'pale'},
  # (the name at one spot, the middle of the T'chum, going with the map: the owner, Dec 15: "It should be one place and stay there")
  'pale_fixed': True,
- 'labels_add': [('RUSSIAN EMPIRE', 36.887, 56.223, '1801-02-15T00:00'),
+ 'labels_add': [# (between Kaluga, Tula and Bryansk as the clip opens and in Mezritch's view; by Bryansk in the view of 1772 (by
+                #  way of a spot below the picture, so it is off the picture all the way); by Orel and Kursk in the views south to
+                #  Mohilev on the Dniester; by Roslavl in the views of the partitions; between Tver and Moskva from Peterburg's
+                #  view on and in 1812 (the spot it had from 1801 before), by way of a spot east of the picture)
+                ('RUSSIAN EMPIRE', 36.299, 53.836, '1745-09-15T00:00',
+                 [('1767-04-02T10:40', 36.076, 52.666), ('1767-06-05T17:45', 33.698, 52.804), ('1773-11-24T12:15', 35.547, 52.154),
+                  ('1777-06-05T12:22', 35.607, 51.694), ('1788-11-02T07:50', 33.595, 53.173), ('1798-05-19T12:03', 40.395, 52.656),
+                  ('1798-05-19T12:22', 36.887, 56.223)]),
+                # (in the middle of East Prussia, then, from 1773, further west, by Deutsch Eylau, the middle of East and West
+                #  Prussia and of the lands Prussia takes in 1793 and 1795; back in East Prussia, by Insterburg, from Peterburg's
+                #  view on, where only its corner is on the picture)
+                ('PRUSSIA', 20.397, 53.597, '1745-09-15T00:00', [('1773-11-24T12:08', 19.508, 53.446), ('1798-05-19T12:10', 21.81, 54.405)]),
                 # (the middle of the T'chum, between Mozyr and Kiev: the spot farthest inside it both in 1794 and from 1795,
                 #  about 415 map px from its outline in each, and clear of Kiev's, Tchernigov's and Zhitomir's names; the owner,
                 #  Dec 15: "why is the tchum label weirdly on the side" (it stood at 28.0, 51.8, by its western edge in 1794))
+                # (and from Catherine's decree of 23 December 1791, when the T'chum is White Russia (and the new lands by the
+                #  Black Sea, off the picture): named there, at the one spot of that narrow land where the whole name fits inside
+                #  it, north of Vitebsk, until the decree of 1794 widens it and the name comes in at the middle of the wider
+                #  T'chum; the owner, Dec 18: "Are you telling me the Pale of Settlement didn't exist until the final partition?")
+                ('T’CHUM HAMOSHAV', 29.12, 56.0, '1791-12-23T00:00', [], '1794-06-23T00:00'),
                 ('T’CHUM HAMOSHAV', 30.1, 51.2, '1794-06-23T00:00'),
                 ('POLAND–LITHUANIA', 24.6, 52.6, '1745-09-15T00:00', [('1793-01-23T00:00', 23.4, 52.6)], '1795-10-24T00:00'),
                 ('DUCHY OF WARSAW', 20.3, 52.4, '1807-07-09T00:00', [('1809-10-14T00:00', 20.6, 51.9)])],

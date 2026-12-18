@@ -79,9 +79,10 @@ JOURNEY = {
  # (quicker than the Alter Rebbe's clip)
  'stay': (0.15, 0.08), 'speed': 420, 'cam_speed': 450, 'passes': 8, 'ramp': 0.4, 'run_floor': 0.7, 'tail': 3.0,
  # (the long stays with a caption up: as long as it takes to read it)
+ # (the fast captions held or ridden longer, to about 3.3 words a second: the owner, Dec 18, "why do they go by so fast?")
  'spans': [('1812-12-28T12:00', '1813-06-01T00:00', 4.0), ('1813-06-01T00:00', '1813-06-07T08:00', 4.8), ('1813-07-01T16:00', '1813-09-10T08:00', 1.6), ('1813-09-13T12:00', '1813-09-13T13:00', 1.4), ('1813-09-13T13:00', '1813-09-13T17:30', 1.0),
            ('1813-09-14T12:00', '1821-01-01T00:00', 2.4), ('1821-01-01T00:00', '1821-05-01T08:00', 3.4), ('1821-05-01T08:00', '1825-08-30T16:00', 2.4),
-           ('1825-08-30T16:00', '1825-09-02T08:00', 6.6), ('1825-11-22T16:00', '1827-07-01T08:00', 2.4),
+           ('1825-08-30T16:00', '1825-09-02T08:00', 8.8), ('1825-11-22T16:00', '1827-07-01T08:00', 2.4),
            ('1825-10-11T16:00', '1825-11-19T12:00', 4.0), ('1827-09-15T16:00', '1827-10-16T08:00', 1.8), ('1827-10-20T16:00', '1827-11-27T12:00', 1.6)],
  # (24 Teves held while the Alter Rebbe's last trip goes and the Mitteler Rebbe's dot comes in, the date as the clip before left it)
  'holds': [('1812-12-27T12:00', 2.2), ('1813-09-13T13:00', 3.0), ('1825-10-10T09:00', 2.0), ('1825-11-20T12:00', 2.8),
@@ -105,7 +106,10 @@ JOURNEY = {
  # then Homel to Haditch and Niezhin, the second move done as he comes to Haditch, before its caption)
  'views': {'end': (33.0, 49.3, 37.4, 51.7), 'kremen': (31.6, 48.52, 35.6, 50.92),
            'lub': (29.4, 54.5, 31.8, 55.7, 2.0),
-           'vitebsk': (29.4, 54.34, 31.8, 55.54, 2.2), 'l1': (29.6, 51.8, 33.0, 55.0), 'l2': (30.6, 50.2, 34.4, 53.0)},
+           'vitebsk': (29.4, 54.34, 31.8, 55.54, 2.2), 'l1': (29.6, 51.68, 33.0, 54.88), 'l2': (30.6, 50.2, 34.4, 53.0)},
+ # (l1 a little south of where it was, 51.8 to 55.0: there RUSSIAN EMPIRE, now shown over the close views of Lubavitch, stood
+ #  half over the top edge for two seconds as the camera settled in 1827, and so was left off for all its time on the picture.
+ #  Now it goes out over the top while the camera is still moving)
  'camera': [('1812-12-27T12:00', 'end'), ('1813-01-20T00:00', 'kremen'), ('1813-06-07T08:00', 'lub', 0.0),
             ('1825-08-31T00:00', 'vitebsk'), ('1827-06-15T00:00', 'l1'), ('1827-09-15T16:00', 'l2', 1.0)],
  # (a name stands cut off at an edge for at most a third of a second before the page leaves it off: Homel, just under the
@@ -128,8 +132,13 @@ JOURNEY = {
           'Kremenchug': 1},
  # (as on alter_rebbe's last picture: RUSSIAN EMPIRE north of Moskva, off this clip's views, until the journey west of 1825, when it
  # comes over Lithuania; the T'chum's name in the middle of its part on the picture)
+ # (Lutzk: on this clip only at the bottom left corner of l1, in 1827, half under the edge as the camera stands there)
+ 'towns_hide': ['Lutzk'],
  'labels_hide': ['RUSSIAN EMPIRE'],
- 'labels_add': [('RUSSIAN EMPIRE', 36.887, 56.223, '1812-12-27T00:00'),
+ # (RUSSIAN EMPIRE east of Lubavitch, toward Smolensk, from the first months, out of sight while the camera is at Kremenchug: on
+ #  the pictures of Lubavitch and Vitebsk, and on into tzemach_tzedek and maharash. Where it stood, past Moscow's way, it was
+ #  never on them: the owner, Dec 18, "why do I never see the words Russian Empire, like, ever?")
+ 'labels_add': [('RUSSIAN EMPIRE', 36.887, 56.223, '1812-12-27T00:00', [('1813-05-15T07:30', 33.55, 55.83)]),
                 # (the middle of the T'chum, as on alter_rebbe's last picture: Dec 15, "why is the tchum label weirdly on the side")
                 ('T’CHUM HAMOSHAV', 30.1, 51.2, '1812-12-27T00:00'),
                 ('DUCHY OF WARSAW', 20.6, 51.9, '1812-12-27T00:00', [], '1815-06-09T00:00')],
