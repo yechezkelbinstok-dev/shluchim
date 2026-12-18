@@ -685,6 +685,21 @@ def own_from(J):
                     'b': [[[round(x, 1), round(y, 1)] for x, y in q] for q in runs]})
     return out
 
+def over_of(path, legs, JL, i):
+    """the earlier leg of leg i's trip that leg i goes back along, point for point (a there and back: Liozna to Mohilev and home
+    the same way), or None"""
+    t = JL[i].get('trip', i)
+    pts = lambda L: np.array([p[:2] for p in path if L['d0'] - 1e-6 <= p[2] <= L['d1'] + 1e-6])
+    a = pts(legs[i])
+    if len(a) < 2: return None
+    for j in range(i - 1, -1, -1):
+        if JL[j].get('trip', j) != t or JL[j].get('col') != JL[i].get('col') or legs[j]['mode'] != legs[i]['mode']: continue
+        b = pts(legs[j])
+        if len(b) < 2 or abs((legs[j]['d1'] - legs[j]['d0']) - (legs[i]['d1'] - legs[i]['d0'])) > 2: continue
+        if np.hypot(*(a[0] - b[-1])) > 1.5 or np.hypot(*(a[-1] - b[0])) > 1.5: continue
+        if max(np.min(np.hypot(*(b - q).T)) for q in a) <= 1.5: return j
+    return None
+
 def carry_from(J, px):
     """'carry': {'clip': NAME, 'trip': TRIP, 'hold': s, 'fade': s}: the clip before this one in the film ends with the line of
     its last trip and its man's dot still drawn. This clip opens on that same picture, so its first frame takes them over
@@ -1437,7 +1452,11 @@ def build(J):
             # border change; 'labels_style': {name: 'pale'}, an added name drawn in the Pale's own warm italic)
             # ('pale_end': the day the T'chum ends, 'YYYY-MM-DD', its outline going as a border does: rashab, the Pale abolished in 1917)
             'pale': (json.load(open(J['pale'])) + ([{'d': J['pale_end'], 'p': []}] if J.get('pale_end') else [])) if J.get('pale') else None, 'labels_style': J.get('labels_style', {}),
-            'legs': [{'d0': round(L['d0'], 1), 'd1': round(L['d1'], 1), 'mode': L['mode'], 'trip': Lj.get('trip', i), **({'col': Lj['col']} if Lj.get('col') else {})} for i, (L, Lj) in enumerate(zip(legs, J['legs']))],
+            # ('over': the leg this one goes back along, an earlier leg of its trip; journey.html draws nothing more for it, the
+            #  line already there, his dot going home along it. The owner, Dec 18: "when it's there and back situations like
+            #  mohilev or minsk vikuach it should not fade till he's back same line")
+            'legs': [{'d0': round(L['d0'], 1), 'd1': round(L['d1'], 1), 'mode': L['mode'], 'trip': Lj.get('trip', i), **({'col': Lj['col']} if Lj.get('col') else {}),
+                      **({'over': over_of(path, legs, J['legs'], i)} if over_of(path, legs, J['legs'], i) is not None else {})} for i, (L, Lj) in enumerate(zip(legs, J['legs']))],
             'places': list(places.values()), 'captions': caps,
             'frames': {'date': [int((x - datetime.datetime(1970, 1, 1)).total_seconds() * 1000) for x in dates], 'dist': [round(v, 2) for v in dist], 'cam': out_cam, 'heve': heve},
             'T': round(NF / FPS, 3), 'kf': [[round(a, 2), b.isoformat()] for a, b in kf]}

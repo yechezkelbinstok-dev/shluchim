@@ -1000,6 +1000,9 @@ function draw(t) {
   // the route so far, leg by leg: rails and roads solid, sea lanes dashed
   g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
   for (const [li, L] of C.legs.entries()) { if (L.d0 >= dist) break; const e = Math.min(dist, L.d1), ra = rfA(li, f); if (ra < 0.004) continue; g.globalAlpha = ra;
+    // (a way home along the way there, 'over': that line is already drawn, and stays until he is back; drawn again on top, its
+    //  white edge would double and go brighter. Mohilev and Minsk, the owner, Dec 18)
+    if (L.over != null) continue;
     // (a leg's own colour, 'col': the Alter Rebbe's body carried to Haditch in grey; the owner, Dec 15)
     const RC = L.col || ROUTE; g.shadowColor = 'rgba(40,18,10,0.3)'; g.shadowBlur = 5; g.shadowOffsetY = 1.5; g.strokeStyle = RC;
     if (L.mode === 'sea' || L.mode === 'air') { g.lineWidth = L.mode === 'sea' ? 4 : 4.5; dashLeg(L.d0, e, s, L.mode === 'sea' ? 8 : 6, L.mode === 'sea' ? 10 : 0.01); g.shadowColor = 'transparent'; continue; }

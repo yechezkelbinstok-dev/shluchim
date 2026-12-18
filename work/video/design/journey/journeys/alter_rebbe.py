@@ -63,23 +63,23 @@ JOURNEY = {
                 ('1803-11-19T12:00', '1803-11-21T00:00'), ('1812-06-23T12:00', '1813-01-10T00:00')],
  'month_only': [('1777-05-08T00:00', '1778-02-08T00:00'), ('1798-11-30T00:00', '1798-12-20T00:00')],
  'legs': [
-  dict(a='Liozna', b='Lubavitch', mode='wagon', dep='1754-05-01T08:00', arr='1754-05-01T20:00', ride=1.6),
-  dict(a='Lubavitch', b='Liozna', mode='wagon', dep='1756-05-01T08:00', arr='1756-05-01T20:00', ride=1.4),
-  dict(a='Liozna', b='Vitebsk', mode='wagon', dep='1760-07-20T08:00', arr='1760-07-21T12:00', ride=1.6),
-  dict(a='Vitebsk', b='Mezritch', mode='wagon', dep='1764-05-01T08:00', arr='1764-05-20T12:00'),
-  dict(a='Mezritch', b='Vitebsk', mode='wagon', dep='1765-11-15T08:00', arr='1765-12-05T12:00'),
-  dict(a='Vitebsk', b='Liozna', mode='wagon', dep='1767-04-01T08:00', arr='1767-04-02T12:00', ride=1.4),
-  dict(a='Liozna', b='Vilna', mode='wagon', dep='1774-03-05T08:00', arr='1774-03-20T12:00'),
-  dict(a='Vilna', b='Liozna', mode='wagon', dep='1774-03-27T08:00', arr='1774-04-10T12:00'),
-  dict(a='Liozna', b='Horodok', mode='wagon', via=['Vitebsk'], dep='1776-11-26T08:00', arr='1776-11-28T16:00'),
-  dict(a='Horodok', b='Liozna', mode='wagon', via=['Vitebsk'], dep='1776-12-03T08:00', arr='1776-12-05T16:00'),
-  dict(a='Liozna', b='Mohilev-Podolsk', mode='wagon', dep='1777-05-10T08:00', arr='1777-06-05T12:00'),
-  dict(a='Mohilev-Podolsk', b='Liozna', mode='wagon', dep='1777-06-25T08:00', arr='1778-02-01T12:00'),
-  dict(a='Liozna', b='Minsk', mode='wagon', dep='1783-08-02T08:00', arr='1783-08-09T12:00'),
-  dict(a='Minsk', b='Liozna', mode='wagon', dep='1783-08-19T08:00', arr='1783-08-26T12:00'),
+  dict(a='Liozna', b='Lubavitch', trip='1754', mode='wagon', dep='1754-05-01T08:00', arr='1754-05-01T20:00', ride=1.6),
+  dict(a='Lubavitch', b='Liozna', trip='1754', mode='wagon', dep='1756-05-01T08:00', arr='1756-05-01T20:00', ride=1.4),
+  dict(a='Liozna', b='Vitebsk', trip='1760', mode='wagon', dep='1760-07-20T08:00', arr='1760-07-21T12:00', ride=1.6),
+  dict(a='Vitebsk', b='Mezritch', trip='1764', mode='wagon', dep='1764-05-01T08:00', arr='1764-05-20T12:00'),
+  dict(a='Mezritch', b='Vitebsk', trip='1764', mode='wagon', dep='1765-11-15T08:00', arr='1765-12-05T12:00'),
+  dict(a='Vitebsk', b='Liozna', trip='1760', mode='wagon', dep='1767-04-01T08:00', arr='1767-04-02T12:00', ride=1.4),
+  dict(a='Liozna', b='Vilna', trip='1774', mode='wagon', dep='1774-03-05T08:00', arr='1774-03-20T12:00'),
+  dict(a='Vilna', b='Liozna', trip='1774', mode='wagon', dep='1774-03-27T08:00', arr='1774-04-10T12:00'),
+  dict(a='Liozna', b='Horodok', trip='1776', mode='wagon', via=['Vitebsk'], dep='1776-11-26T08:00', arr='1776-11-28T16:00'),
+  dict(a='Horodok', b='Liozna', trip='1776', mode='wagon', via=['Vitebsk'], dep='1776-12-03T08:00', arr='1776-12-05T16:00'),
+  dict(a='Liozna', b='Mohilev-Podolsk', trip='1777', mode='wagon', dep='1777-05-10T08:00', arr='1777-06-05T12:00'),
+  dict(a='Mohilev-Podolsk', b='Liozna', trip='1777', mode='wagon', dep='1777-06-25T08:00', arr='1778-02-01T12:00'),
+  dict(a='Liozna', b='Minsk', trip='1783', mode='wagon', dep='1783-08-02T08:00', arr='1783-08-09T12:00'),
+  dict(a='Minsk', b='Liozna', trip='1783', mode='wagon', dep='1783-08-19T08:00', arr='1783-08-26T12:00'),
   # the arrest: taken from Liozna on 24 Tishrei 5559, in the Petropavlovsk fortress on 8 Cheshvan
-  dict(a='Liozna', b='Peterburg', mode='wagon', via=['Vitebsk'], dep='1798-10-04T12:00', arr='1798-10-18T12:00'),
-  dict(a='Peterburg', b='Liozna', mode='wagon', via=['Vitebsk'], dep='1798-12-01T12:00', arr='1798-12-16T12:00'),
+  dict(a='Liozna', b='Peterburg', trip='1798', mode='wagon', via=['Vitebsk'], dep='1798-10-04T12:00', arr='1798-10-18T12:00'),
+  dict(a='Peterburg', b='Liozna', trip='1798', mode='wagon', via=['Vitebsk'], dep='1798-12-01T12:00', arr='1798-12-16T12:00'),
   dict(a='Liozna', b='Peterburg', mode='wagon', via=['Vitebsk'], dep='1800-10-13T12:00', arr='1800-10-17T12:00'),
   dict(a='Peterburg', b='Liadi', mode='wagon', via=['Vitebsk'], dep='1801-07-20T08:00', arr='1801-07-24T12:00'),
   # 1812: the flight (veyadata azr1812: the days he reached each place; when he left each one, worked out)
@@ -102,6 +102,8 @@ JOURNEY = {
  ],
  # (each of his trips is its own: its line goes a second after he gets there, so the lines of sixty years don't pile up
  # round Liozna; the flight of 1812, Liadi to Piena and on to Haditch, is one trip, its line there until the end)
+ # (a there and back is one trip, 'trip': its line stays until he is home, and the way home goes back along it: Mohilev,
+ #  Minsk, Vilna, Horodok, Peterburg 1798, Mezritch, Lubavitch, and the Vitebsk years, 1760 to 1767; the owner, Dec 18)
  'route_fade': (0.6, 0.8),
  'through': ['Orel'],
  'spans': [('1745-09-16T12:00', '1754-04-20T00:00', 5.2), ('1754-04-20T00:00', '1754-05-01T08:00', 1.4), ('1754-05-01T20:00', '1754-06-01T00:00', 2.2),
@@ -186,7 +188,7 @@ JOURNEY = {
            'mezritch': (26.0, 50.6, 31.0, 54.6, 0.63), 'wide': (17.0, 48.6, 33.0, 56.6, 0.8), 'anipoli': (26.3, 50.5, 31.3, 54.5, 0.8),
            'vilna': (24.9, 54.0, 31.3, 55.9), 'horodok': (29.6, 54.8, 31.2, 55.8, 2.4), 'mohilev': (26.5, 46.57, 31.5, 55.11, 0.63),
            'minsk': (27.1, 53.5, 31.3, 55.4), 'parts': (17.0, 48.6, 33.0, 56.6, 0.8), 'slavita': (26.3, 50.4, 31.3, 54.4, 0.8),
-           'peterburg': (28.8, 53.65, 32.2, 59.95), 'inform': (29.6, 54.865, 31.8, 56.065, 2.2), 'pbclose': (29.4, 59.3, 31.3, 60.5, 2.0), 'liadi': (30.0, 54.0, 32.4, 55.4, 2.2),
+           'peterburg': (28.8, 53.65, 32.2, 59.95), 'inform': (29.6, 54.865, 31.8, 56.065, 2.2), 'pbclose': (29.4, 59.3, 31.3, 60.5, 2.0), 'pbstay': (33.76, 59.19, 33.78, 59.21, 2.0), 'liadi': (30.0, 54.0, 32.4, 55.4, 2.2),
            'pbmid': (30.771, 57.268, 30.791, 57.288, 1.7), 'mohclose': (27.78, 48.44, 27.80, 48.46, 1.4),
            'invade': (27.636, 54.810, 27.656, 54.830, 1.7), 'f1': (33.579, 55.236, 33.599, 55.256, 2.0),
            'f2': (38.535, 55.516, 38.555, 55.536, 1.7), 'f3': (37.873, 51.969, 37.893, 51.989, 1.7),
@@ -201,7 +203,9 @@ JOURNEY = {
             ('1780-06-01T00:00', 'minsk'), ('1785-06-01T00:00', 'home'), ('1789-09-21T00:00', 'parts', 0.0), ('1796-06-01T00:00', 'slavita'),
             ('1796-12-21T00:00', 'inform', 0.0),  # (straight after the Tanya caption, so the move is over, Minsk off the bottom, before the
            # informing caption comes up: started later, it brought Minsk up against the caption's text)
-            ('1798-10-04T12:00', 'peterburg', 0.2), ('1798-10-19T00:00', 'pbclose'),  # (in on Peterburg once he is there, between the captions: under one, the names round Liozna slid down through its text)
+            ('1798-10-04T12:00', 'peterburg', 0.2), ('1798-10-19T00:00', 'pbstay'),  # (in on Peterburg once he is there, between the captions: under one, the names round Liozna slid down through its text)
+           # ('pbstay': Peterburg at the left of the picture, so the line from Liozna, there until he is home (one trip, Dec 18),
+           #  leaves the picture to the left of the four-line captions of the prison weeks; centred, it ran down through them)
             ('1798-11-29T12:00', 'peterburg', 0.25),
             ('1798-12-16T12:00', 'home', 0.8), ('1800-10-13T12:00', 'peterburg', 0.2), ('1800-10-17T14:00', 'pbclose', 0.0),  # (in on Peterburg once he is there, between the captions, as in 1798: started
            # early, while he was still on the road, the pull-in brought Liozna's names down through the arrest caption)
