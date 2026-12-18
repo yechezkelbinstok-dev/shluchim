@@ -96,7 +96,7 @@ JOURNEY = {
   dict(text='Yud Kislev: the Mitteler Rebbe is released', **{'from': '1825-11-19T18:00', 'to': '1825-11-21T08:00'}),
   # (ours: "Beis Rebbi", in the introduction, p. 38)
   dict(text="The Mitteler Rebbe goes to the Alter Rebbe's ohel in Haditch for Rosh Hashana", **{'from': '1827-09-15T16:00', 'to': '1827-10-16T08:00'}),
-  dict(text="Tes Kislev: histalkus of the Mitteler Rebbe in Niezhin, on his 54th birthday, on the way back from the Alter Rebbe's ohel. He is buried in Niezhin", **{'from': '1827-11-27T18:00', 'to': '1827-12-01T00:00'}),
+  dict(text="Tes Kislev: on the way back, histalkus of the Mitteler Rebbe in Niezhin, on his 54th birthday. He is buried there", **{'from': '1827-11-27T18:00', 'to': '1827-12-01T00:00'}),
  ],
  # (no further out than 1.0, where the map's smaller towns are named: the towns named on the picture as the Alter Rebbe's clip
  # ends are named on into this one, and a name may not go while it is on the picture; so the camera goes along with him on the

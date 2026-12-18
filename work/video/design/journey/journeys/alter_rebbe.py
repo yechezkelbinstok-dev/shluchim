@@ -81,7 +81,8 @@ JOURNEY = {
   dict(a='Liozna', b='Peterburg', mode='wagon', via=['Vitebsk'], dep='1798-10-04T12:00', arr='1798-10-18T12:00'),
   dict(a='Peterburg', b='Liozna', mode='wagon', via=['Vitebsk'], dep='1798-12-01T12:00', arr='1798-12-16T12:00'),
   dict(a='Liozna', b='Peterburg', mode='wagon', via=['Vitebsk'], dep='1800-10-13T12:00', arr='1800-10-17T12:00'),
-  dict(a='Peterburg', b='Liadi', mode='wagon', via=['Vitebsk'], dep='1801-07-20T08:00', arr='1801-07-24T12:00'),
+  # (6.6 s on the road: out to the whole of it as he sets out, a moment there, and in on Liadi as he comes to it)
+  dict(a='Peterburg', b='Liadi', mode='wagon', via=['Vitebsk'], dep='1801-07-20T08:00', arr='1801-07-24T12:00', ride=6.6, ease=True),
   # 1812: the flight (veyadata azr1812: the days he reached each place; when he left each one, worked out)
   dict(a='Liadi', b='Krasne', trip='1812', mode='road', dep='1812-08-07T14:00', arr='1812-08-09T12:00', ride=1.4),
   dict(a='Krasne', b='Smolensk', trip='1812', mode='road', dep='1812-08-14T06:00', arr='1812-08-15T04:00'),
@@ -209,7 +210,10 @@ JOURNEY = {
             ('1798-12-16T12:00', 'home', 0.8), ('1800-10-13T12:00', 'peterburg', 0.2), ('1800-10-17T14:00', 'pbclose', 0.0),  # (in on Peterburg once he is there, between the captions, as in 1798: started
            # early, while he was still on the road, the pull-in brought Liozna's names down through the arrest caption)
            
-            ('1801-07-22T10:00', 'pbmid'), ('1801-07-24T12:00', 'liadi', 0.8), ('1808-01-01T00:00', 'invade'), ('1812-08-01T00:00', 'f1', 0.5, 0.95), ('1812-09-08T00:00', 'f2'),
+            # (1801: out to the whole road to Liadi as he leaves Peterburg, and in on Liadi only as he comes to it; the owner,
+            #  Dec 18: "When he goes from Petersburg to Liadi ... maybe that should actually be more zoomed out and only zoom in,
+            #  you know, once he approaches and gets there")
+            ('1801-07-20T08:00', 'peterburg', 0.0, 1.6), ('1801-07-24T12:00', 'liadi', 1.0, 1.5), ('1808-01-01T00:00', 'invade'), ('1812-08-01T00:00', 'f1', 0.5, 0.95), ('1812-09-08T00:00', 'f2'),
             ('1812-10-22T00:00', 'f3'), ('1812-11-25T00:00', 'end')],
  # ('close' sits west of Liozna, so RUSSIAN EMPIRE is wholly off the picture there, not cut off at its edge; 'mohilev' low
  # enough that Mohilev's name is clear of the two-line caption there; 'inform' takes Minsk off the bottom of the picture

@@ -70,8 +70,8 @@ JOURNEY = {
   dict(text='The Frierdiker Rebbe sets out from Riga for Eretz Yisroel. In Berlin the Rebbe joins him, and travels with him as far as Italy', **{'from': '1929-07-30T06:00', 'to': '1929-08-04T12:00'}),
   # shown only once he has reached Yerushalayim (owner: the kriah is not before he gets there)
   dict(text='He arrives in Eretz Yisroel. At his first sight of Yerushalayim he tears kriah, and that same day he goes to the Kosel', **{'from': '1929-08-08T11:00', 'to': '1929-08-11T05:00'}),
-  # (owner, Dec 13: he went to many more places than the kevarim; "hear him", not "greet him")
-  dict(text='He prays at the kevarim of tzaddikim from Tzfas and Meron to Chevron, and meets the rabbonim and yeshivos of Yerushalayim', **{'from': '1929-08-11T12:00', 'to': '1929-08-19T10:00'}),
+  # (owner, Dec 18: no "prays at the kevarim", no list of places: the map shows where he goes)
+  dict(text='He travels across Eretz Yisroel', **{'from': '1929-08-11T12:00', 'to': '1929-08-19T10:00'}),
   dict(text='In Tel Aviv and the moshavos, thousands come to hear him', **{'from': '1929-08-19T10:00', 'to': '1929-08-22T07:00'}),
   dict(text=c.LEAVE, **{'from': '1929-08-22T07:00', 'to': '1929-09-12T00:00'}),
  ],

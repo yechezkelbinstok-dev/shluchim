@@ -34746,7 +34746,7 @@
    "captionSource": "https://chabadpedia.co.il/wiki/%D7%90%D7%93%D7%9E%D7%95%22%D7%A8_%D7%94%D7%90%D7%9E%D7%A6%D7%A2%D7%99",
    "captionQuote": "יצא מליובאוויטש לציון אביו בהאדיטש. במהלך הדרך חזור חלה מאוד ... לקראת עלות השחר סיים את המאמר ... והסתלק בגיל 54",
    "captionPid": "per024",
-   "caption": "Tes Kislev: histalkus of the Mitteler Rebbe in Nezhin, on his 54th birthday, on the way back from the Alter Rebbe's ohel. He is buried in Nezhin",
+   "caption": "Tes Kislev: on the way back, histalkus of the Mitteler Rebbe in Nezhin, on his 54th birthday. He is buried there",
    "captionRole": "died",
    "type": "death",
    "rebbeim": [
@@ -108421,7 +108421,7 @@
    "captionSource": "veyadata.org: event e091; route ramam, stop 15",
    "captionQuote": "חתונת הרבנית חיה מושקא עם הרמ\"מ; החתונה בווארשא – ישיבת תומכי תמימים, ווארשא",
    "captionPid": "per007",
-   "caption": "The Rebbe marries Rebbetzin Chaya Mushka, the Frierdiker Rebbe's daughter, in Varsha",
+   "caption": "The Rebbe marries Rebbetzin Chaya Mushka, the Frierdiker Rebbe's daughter, in Warsaw",
    "type": "marriage",
    "rebbeim": [
     "the Rebbe"
@@ -254424,7 +254424,7 @@
      "heb": "ב' מנחם אב תרפ\"ט"
     },
     {
-     "text": "He prays at the kevarim of tzaddikim from Tzfas and Meron to Chevron, and meets the rabbonim and yeshivos of Yerushalayim",
+     "text": "He travels across Eretz Yisroel",
      "place": {
       "name": "Jerusalem",
       "name_he": "ירושלים",
@@ -261036,11 +261036,11 @@
    "captionSource": "https://chabadpedia.co.il/wiki/%D7%90%D7%93%D7%9E%D7%95%22%D7%A8_%D7%94%D7%A8%D7%99%D7%99%22%D7%A6; veyadata.org: route rescue",
    "captionQuote": "פעלו כל הזמן בניסיונות להבריח את אדמו\"ר הריי\"צ מתחומה של פולין. הם יצרו קשר עם אישים בממשל האמריקאי",
    "captionPid": "per001",
-   "captionLabel": "The Frierdiker Rebbe escapes Varsha and reaches America",
+   "captionLabel": "The Frierdiker Rebbe escapes Warsaw and reaches America",
    "captionNote": "dated at the outbreak of the war (the route's stop 1); the steps follow the route's stops to the ship",
    "captionSteps": [
     {
-     "text": "The war breaks out. Days later the Frierdiker Rebbe leaves Otvotsk for Varsha",
+     "text": "The war breaks out. Days later the Frierdiker Rebbe leaves Otvotsk for Warsaw",
      "place": {
       "name": "Otwock",
       "name_he": "אטוואצק",
@@ -261067,7 +261067,7 @@
      "heb": "כ' אלול תרצ\"ט"
     },
     {
-     "text": "German bombs set the house he is in on fire, and he escapes to another part of the city. He stays in Varsha through the siege and the bombing",
+     "text": "German bombs set the house he is in on fire, and he escapes to another part of the city. He stays in Warsaw through the siege and the bombing",
      "place": {
       "name": "Warsaw",
       "name_he": "ווארשא",
@@ -261083,7 +261083,7 @@
      "heb": "כ\"ט אלול תרצ\"ט"
     },
     {
-     "text": "After a huge rescue effort by chassidim in America, who reached the highest levels of the U.S. government, the Frierdiker Rebbe and his family are brought out of Nazi-occupied Varsha. Three days later they reach Riga",
+     "text": "After a huge rescue effort by chassidim in America, who reached the highest levels of the U.S. government, the Frierdiker Rebbe and his family are brought out of Nazi-occupied Warsaw. Three days later they reach Riga",
      "place": {
       "name": "Warsaw",
       "name_he": "ווארשא",
@@ -285686,7 +285686,7 @@
      "heb": "י\"א תמוז תרצ\"ג"
     },
     {
-     "text": "He settles in Varsha. Three weeks later his family joins him from Riga",
+     "text": "He settles in Warsaw. Three weeks later his family joins him from Riga",
      "place": {
       "name": "Mariánské Lázně",
       "name_he": "מריאנבאד",
@@ -285712,7 +285712,7 @@
      "heb": "ל' מנחם אב תרצ\"ג"
     },
     {
-     "text": "He moves to Otvotsk, near Varsha, and brings Tomchei Tmimim there with him",
+     "text": "He moves to Otvotsk, near Warsaw, and brings Tomchei Tmimim there with him",
      "place": {
       "name": "Warsaw",
       "name_he": "ווארשא",

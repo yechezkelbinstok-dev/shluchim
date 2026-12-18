@@ -59,11 +59,12 @@ JOURNEY = {
  # (the Rebbe's own dot and line: at Nikolaev, where he is born, and by rail to Yekaterinoslav as the 1909 caption is up (the
  #  owner, Dec 16: "why don't you show physically the Rebbe moving from Nikolaev to Yekaterinoslav"). The way is not recorded:
  #  drawn by the railways of the day, the Kharkov-Nikolaev line (1873) to Dolinskaya and the Catherine Railway (1884) by Krivoy
- #  Rog; only the year is shown, so the days are ours. His dot comes onto the map, and dot and line go, while that part of the map
- #  is off the picture)
+ #  Rog; only the year is shown, so the days are ours. His dot comes onto the map, and his dot goes, while that part of the map
+ #  is off the picture. The line goes once they are there, as his own lines do: the owner, Dec 18, "when the Rebbe family goes
+ #  to Yekaterinoslav, why do you keep the line there?")
  'others': [dict(places={'Nikolaev': (31.99, 46.97), 'Dolinskaya': (32.763, 48.11), 'Krivoy Rog': (33.39, 47.91), 'Yekaterinoslav': (35.04, 48.46)},
                  legs=[dict(a='Nikolaev', b='Yekaterinoslav', mode='rail', via=['Dolinskaya', 'Krivoy Rog'], dep='1909-04-01T00:00', arr='1909-08-01T00:00')],
-                 **{'from': '1900-01-01T00:00', 'until': '1915-02-01T00:00'})],
+                 line_until='1909-08-20T00:00', **{'from': '1900-01-01T00:00', 'until': '1915-02-01T00:00'})],
  # (on to the histalkus, Beis Nissan 5680)
  'end': '1920-03-21T12:00',
  'route_fade': (0.6, 0.8), 'fade_last': True,

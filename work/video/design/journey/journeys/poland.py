@@ -1,6 +1,6 @@
 # The Frierdiker Rebbe from Riga to New York, Elul 5690 - 9 Adar II 5700 (Sep 1930 - 19 Mar 1940), as one continuous shot: the
 # film's piece 6c. It opens on rr1930's last picture (Riga, Elul 5690) and replaces pl1939, whose war part it takes over as
-# the owner approved it (Dec 13-14), with "Varsha" in the captions (Warsaw on the map).
+# the owner approved it (Dec 13-14), with "Warsaw" in the captions (Warsaw on the map).
 # Timeline: 54 (the Rebbe and Rebbetzin to Paris, 9 Mar 1933: a caption only, as frierdiker_rebbe does for Berlin), 55 (to
 # Poland: three steps), 56 (the war and the rescue), 57 (New York).
 # 1933 (veyadata route poland): he left Riga Tuesday 10 Tammuz 5693 (4 Jul 1933), in Warsaw Wednesday morning 11 Tammuz, at
@@ -163,12 +163,12 @@ JOURNEY = {
  'captions': [
   dict(text='After Hitler comes to power, the Rebbe and Rebbetzin move to Paris', **{'from': '1933-03-09T06:00', 'to': '1933-03-09T18:00'}),
   dict(text='After years of requests from the chassidim in Poland, the Frierdiker Rebbe leaves Riga to move there', **{'from': '1933-07-04T06:00', 'to': '1933-07-08T00:00'}),
-  dict(text='He settles in Varsha. Three weeks later his family joins him from Riga', **{'from': '1933-08-22T08:00', 'to': '1933-09-13T00:00'}),
-  dict(text='He moves to Otvotsk, near Varsha, and brings Tomchei Tmimim there with him', **{'from': '1935-07-02T06:00', 'to': '1935-07-03T12:00'}),
+  dict(text='He settles in Warsaw. Three weeks later his family joins him from Riga', **{'from': '1933-08-22T08:00', 'to': '1933-09-13T00:00'}),
+  dict(text='He moves to Otvotsk, near Warsaw, and brings Tomchei Tmimim there with him', **{'from': '1935-07-02T06:00', 'to': '1935-07-03T12:00'}),
   # (the war: pl1939's, approved by the owner Dec 13, ending before the camera moves)
-  dict(text='The Nazis invade Poland, and the war begins. Days later the Frierdiker Rebbe moves from Otvotsk to nearby Varsha', **{'from': '1939-08-31T18:00', 'to': '1939-09-05T18:00'}),
-  dict(text='Nazi bombing sets the house he is in on fire, and he escapes to another part of the city. He stays in Varsha through the siege and the bombing', **{'from': '1939-09-13T00:00', 'to': '1939-10-13T18:00'}),
-  dict(text='After a huge rescue effort by chassidim in America, reaching the highest levels of the U.S. government, the Frierdiker Rebbe and his family are brought out of Nazi-occupied Varsha. Three days later they reach Riga', **{'from': '1939-12-14T12:00', 'to': '1939-12-19T00:00'}),
+  dict(text='The Nazis invade Poland, and the war begins. Days later the Frierdiker Rebbe moves from Otvotsk to nearby Warsaw', **{'from': '1939-08-31T18:00', 'to': '1939-09-05T18:00'}),
+  dict(text='Nazi bombing sets the house he is in on fire, and he escapes to another part of the city. He stays in Warsaw through the siege and the bombing', **{'from': '1939-09-13T00:00', 'to': '1939-10-13T18:00'}),
+  dict(text='After a huge rescue effort by chassidim in America, reaching the highest levels of the U.S. government, the Frierdiker Rebbe and his family are brought out of Nazi-occupied Warsaw. Three days later they reach Riga', **{'from': '1939-12-14T12:00', 'to': '1939-12-19T00:00'}),
   dict(text='He flies from Riga to Stockholm, and from there sails for New York', **{'from': '1940-03-04T06:00', 'to': '1940-03-09T12:00'}),
   dict(text='The Frierdiker Rebbe arrives in New York', **{'from': '1940-03-19T09:00', 'to': '1940-03-20T00:00'}),
  ],
