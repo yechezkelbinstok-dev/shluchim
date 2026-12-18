@@ -300,8 +300,10 @@ JOURNEY = {
  'push': [('1772-08-05', 'after'), ('1793-01-23', 'after'), ('1795-04-15', 'before'), ('1795-10-24', 'before')], 'push_s': 1.5,
  'labels_until': {'COURLAND': '1795-04-15T00:00'},
  'key': ['Liozna', 'Liadi', 'Peterburg', 'Haditch'],
- # (the Chabad capital, drawn biggest: Liozna from the founding of Chabad, Liadi from his arrival there with 5,000 chassidim)
- 'hq': [('1772-02-01T00:00', 'Liozna'), ('1801-07-24T12:00', 'Liadi')],
+ # (the Chabad capital, drawn biggest: Liozna from the founding of Chabad, Liadi from the prince's invitation, while the camera is
+ #  close on Peterburg and Liadi and Liozna are both off the picture, so Liadi is already big when he comes to it: the owner,
+ #  Dec 18, "It should fucking turn big off frame so it's big after prince invited him and he went")
+ 'hq': [('1772-02-01T00:00', 'Liozna'), ('1801-03-25T00:00', 'Liadi')],
  'importance': ['Liozna', 'Liadi', 'Peterburg', 'Haditch', 'Vitebsk', 'Mezritch', 'Lubavitch', 'Vilna', 'Horodok', 'Mohilev-Podolsk', 'Minsk'],
  # (the sizes, journey.py tier_sched: bold for a town that matters to Chabad at the time, the Maggid's Mezritch until his
  #  histalkus, 19 Kislev 5533, and Haditch, the Alter Rebbe's ohel; the middle size for a place in the story that is no centre
@@ -324,11 +326,14 @@ JOURNEY = {
 PACE1812 = [('1812-06-25T00:00', 2.0), ('1812-06-29T00:00', 4.5), ('1812-07-03T00:00', 7.0), ('1812-07-26T00:00', 7.0), ('1812-08-06T00:00', 2.0),
             ('1812-08-09T12:00', 2.0), ('1812-08-11T12:00', 2.4), ('1812-08-14T06:00', 0.78), ('1812-08-16T20:00', 0.78),
             ('1812-08-19T12:00', 3.0), ('1812-08-25T00:00', 3.0), ('1812-08-27T06:00', 2.4), ('1812-08-30T12:00', 2.4),
-            ('1812-09-02T06:00', 3.6), ('1812-09-15T12:00', 3.6), ('1812-09-18T00:00', 5.0), ('1812-09-27T12:00', 5.0),
-            ('1812-09-30T06:00', 3.0), ('1812-10-18T12:00', 3.0), ('1812-10-19T06:00', 1.45), ('1812-10-21T12:00', 1.45),
-            ('1812-10-22T06:00', 1.6), ('1812-10-25T12:00', 1.6),
-            ('1812-10-26T06:00', 2.0), ('1812-10-27T12:00', 2.0), ('1812-10-28T06:00', 2.4), ('1812-11-03T12:00', 2.4),
-            ('1812-11-06T00:00', 12.0), ('1812-11-16T12:00', 12.0), ('1812-11-19T08:00', 1.3), ('1812-11-20T12:00', 1.3),
+            # (from Mozhaisk on, past Moscow and town to town to Piena, about 1.6 times quicker than before, the waits in Vladimir
+            # and Kursk twice as quick: the owner, Dec 18, "after Moscow, when he goes from town to town ... it's overall going
+            # too slow")
+            ('1812-09-02T06:00', 5.4), ('1812-09-15T12:00', 5.4), ('1812-09-18T00:00', 10.0), ('1812-09-27T12:00', 10.0),
+            ('1812-09-30T06:00', 4.5), ('1812-10-18T12:00', 4.5), ('1812-10-19T06:00', 2.2), ('1812-10-21T12:00', 2.2),
+            ('1812-10-22T06:00', 2.4), ('1812-10-25T12:00', 2.4),
+            ('1812-10-26T06:00', 3.0), ('1812-10-27T12:00', 3.0), ('1812-10-28T06:00', 3.6), ('1812-11-03T12:00', 3.6),
+            ('1812-11-06T00:00', 20.0), ('1812-11-16T12:00', 20.0), ('1812-11-19T08:00', 2.0), ('1812-11-20T12:00', 2.0),
             # (Piena to the histalkus: slowing gently into 24 Teves (the owner, Dec 15: "the pacing of the dates is really weird ...
             # right before the alter rebbe dies"), but quicker than before through the weeks there, as through the stay in Kursk:
             # the owner, Dec 15, "Kursk and piena time is way too much" (Kursk 4 s, Piena 10 s then; now about 2 and 5))

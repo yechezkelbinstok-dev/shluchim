@@ -52,8 +52,10 @@ JOURNEY = {
  'towns_add': [('Dvinsk', 26.54, 55.87, 2), ('Pskov', 28.33, 57.82, 2), ('Memel', 21.13, 55.71, 3), ('Leipzig', 12.369, 51.34, 2),
                ('Minsk', 27.567, 53.9, 2)],
  # (the Chabad capital of the time drawn biggest: Riga, as rr1930 ends; Warsaw once he settles there; Otvotsk, with the yeshiva,
- # from 1935; New York from his arrival)
- 'hq': [('1930-09-08T00:00', 'Riga'), ('1933-08-22T08:00', 'Warsaw'), ('1935-07-02T11:00', 'Otvotsk'), ('1940-03-19T09:00', 'New York')],
+ # from 1935; New York from mid-Atlantic, below)
+ # (New York the capital from mid-Atlantic, while it and Otvotsk are both off the picture, so it is big when he comes to it, as
+ # Liadi in 1801: the owner, Dec 18, "It should ... turn big off frame")
+ 'hq': [('1930-09-08T00:00', 'Riga'), ('1933-08-22T08:00', 'Warsaw'), ('1935-07-02T11:00', 'Otvotsk'), ('1940-03-11T12:00', 'New York')],
  'tint': TINT,
  'tint_at': {'Germany': [(WAR, '#8e9cb6')], 'Nazi Germany': [(WAR, '#8e9cb6')], 'Danzig': [(WAR, '#8e9cb6')]},
  # the country names of the later views as pl1939 has them (GERMANY, POLAND and SOVIET UNION: 'labels_add')
