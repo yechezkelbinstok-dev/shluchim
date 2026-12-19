@@ -547,6 +547,15 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
 #card .cc-vaad:has(details.vaad-ph[open]) { align-items: flex-start; }
 #card .cc-vaad:has(details.vaad-ph[open]) .cc-hive { display: none; }
 #card .cc-vaad:has(details.vaad-ph[open]) .cc-vtext { flex: 1; }
+/* a head shliach who heads his vaad (Colorado): the vaad a box, its name on the edge, him in it at the top and its other
+   members under him; his face alone, ringed, by his name once they are opened */
+#card .cc-vframe { min-width: 0; margin: 2px 0 8px; padding: 4px 9px 9px; border: 1.5px solid color-mix(in srgb, var(--t) 60%, var(--panel-line));
+  border-radius: 12px; background: color-mix(in srgb, var(--t) 8%, var(--panel)); }
+#card .cc-vframe > legend { padding: 0 5px; margin-inline-start: -2px; color: color-mix(in srgb, var(--t) 40%, var(--ink)); font: 600 12px/1.3 var(--font-ui); }
+#card .cc-vframe .cc-vaad { margin-bottom: 0; gap: 12px; }
+#card .cc-hv .cc-hv-me { display: none; flex: none; width: 44px; height: 44px; border-radius: 50%; object-fit: cover; background: var(--panel);
+  box-shadow: 0 0 0 2px var(--panel), 0 0 0 3.5px color-mix(in srgb, var(--t) 75%, var(--ink) 25%), 0 1px 4px rgba(0,0,0,.2); }
+#card .cc-hv:has(details.vaad-ph[open]) .cc-hv-me { display: block; }
 #card details.vaad-ph ul { display: grid; gap: 8px; margin: 10px 0 2px; padding: 0; list-style: none; }
 #card details.vaad-ph li.vm { display: flex; flex-direction: row; align-items: center; gap: 10px; color: var(--ink); }
 #card details.vaad-ph .vm-ph { flex: none; width: 32px; height: 32px; border-radius: 50%; object-fit: cover; background: var(--tile);
@@ -1173,6 +1182,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
       dual(s, 'name', (h) => hs(s) && [hs(s).name]);
       if (s.altName) dual(s, 'altName', (h) => hs(s) && hs(s).altName ? [hs(s).altName] : null);
       dual(s, 'short', (h) => hs(s) && [hs(s).short]);
+      s.headEn = s.headShliach; // (his English name, kept: a vaad's members are named in English in both languages)
       dual(s, 'headShliach', (h) => hs(s) && [hs(s).headShliach]);
       dual(s, 'mapName', (h) => hs(s) && [hs(s).mapName]);
       dual(s, 'lastName', (h) => hs(s) && [hs(s).lastName]);
@@ -4158,7 +4168,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     return `<details class="vaad${photos ? ' vaad-ph' : ''}"><summary>${line}</summary><ul>${items}</ul></details>`;
   }
   const vaadHTML = (s) => membersHTML(s, `${tr('Leadership')}: ${esc(s.vaad)}`);
-  const VAAD_PHOTOS = {"florida": [{"file": "img/vaad/florida-raichik.jpg", "name": "Yosef Raichik", "role": "Head"}, {"file": "img/vaad/florida-biston.jpg", "name": "Yossie Biston"}, {"file": "img/vaad/florida-goldman.jpg", "name": "Berl Goldman"}, {"file": "img/vaad/florida-lipskar.jpg", "name": "Eli Lipskar"}, {"file": "img/vaad/florida-levitin.jpg", "name": "Zalman Levitin"}, {"file": "img/vaad/florida-kessler.jpg", "name": "Meir Kessler"}, {"file": "img/vaad/florida-zaklos.jpg", "name": "Fishel Zaklos"}, {"file": "img/vaad/florida-dubov.jpg", "name": "Sholom Dubov", "role": "Alternate"}], "new-jersey": [{"file": "img/vaad/new-jersey-lubin.jpg", "name": "Shalom Lubin"}, {"file": "img/vaad/new-jersey-richler.jpg", "name": "Avi Richler"}, {"file": "img/vaad/new-jersey-leverton.jpg", "name": "Sholly (Sholom) Leverton"}, {"file": "img/vaad/new-jersey-gourarie.jpg", "name": "Moshe Gourarie"}, {"file": "img/vaad/new-jersey-simon.jpg", "name": "Ephraim Simon"}], "united-kingdom": [{"file": "img/vaad/united-kingdom-angyalfi.jpg", "name": "Yeremiyahu Angyalfi"}, {"file": "img/vaad/united-kingdom-arkush.jpg", "name": "Shmuel Arkush"}, {"file": "img/vaad/united-kingdom-dubov.jpg", "name": "Nissan Dovid Dubov"}, {"file": "img/vaad/united-kingdom-efune.jpg", "name": "Pesach Efune"}, {"file": "img/vaad/united-kingdom-junik.jpg", "name": "Menachem Junik"}, {"file": "img/vaad/united-kingdom-katz.jpg", "name": "Dovid Katz"}, {"file": "img/vaad/united-kingdom-korer.jpg", "name": "Mendy Korer"}, {"file": "img/vaad/united-kingdom-lew.jpg", "name": "Shmuel Lew"}, {"file": "img/vaad/united-kingdom-pink.jpg", "name": "Yehuda Pink"}, {"file": "img/vaad/united-kingdom-sudak-leivi.jpg", "name": "Leivi Sudak"}, {"file": "img/vaad/united-kingdom-sudak-bentzi.jpg", "name": "Bentzi Sudak"}, {"file": "img/vaad/united-kingdom-sufrin.jpg", "name": "Aryeh M. Sufrin"}], "new-york-city": [{"file": "img/vaad/new-york-city-kastel.jpg", "name": "Kasriel Kastel"}, {"file": "img/vaad/new-york-city-friedman.jpg", "name": "Shlomo Friedman"}, {"file": "img/vaad/new-york-city-tenenbaum.jpg", "name": "Sholom Tenenbaum"}, {"file": "img/vaad/new-york-city-teldon.jpg", "name": "Tuvia Teldon"}, {"file": "img/vaad/new-york-city-baumgarten.jpg", "name": "Leibel Baumgarten"}], "colorado": [{"file": "img/vaad/colorado-popack.jpg", "name": "Mendel Popack", "role": "Head"}, {"file": "img/vaad/colorado-brackman.jpg", "name": "Benjy Brackman"}, {"file": "img/vaad/colorado-engel.jpg", "name": "Yisroel Engel"}, {"file": "img/vaad/colorado-mintz.jpg", "name": "Mendel Mintz"}]};
+  const VAAD_PHOTOS = {"florida": [{"file": "img/vaad/florida-raichik.jpg", "name": "Yosef Raichik", "role": "Head"}, {"file": "img/vaad/florida-biston.jpg", "name": "Yossie Biston"}, {"file": "img/vaad/florida-goldman.jpg", "name": "Berl Goldman"}, {"file": "img/vaad/florida-lipskar.jpg", "name": "Eli Lipskar"}, {"file": "img/vaad/florida-levitin.jpg", "name": "Zalman Levitin"}, {"file": "img/vaad/florida-kessler.jpg", "name": "Meir Kessler"}, {"file": "img/vaad/florida-zaklos.jpg", "name": "Fishel Zaklos"}, {"file": "img/vaad/florida-dubov.jpg", "name": "Sholom Dubov", "role": "Alternate"}], "new-jersey": [{"file": "img/vaad/new-jersey-lubin.jpg", "name": "Shalom Lubin"}, {"file": "img/vaad/new-jersey-richler.jpg", "name": "Avi Richler"}, {"file": "img/vaad/new-jersey-leverton.jpg", "name": "Sholly (Sholom) Leverton"}, {"file": "img/vaad/new-jersey-gourarie.jpg", "name": "Moshe Gourarie"}, {"file": "img/vaad/new-jersey-simon.jpg", "name": "Ephraim Simon"}], "united-kingdom": [{"file": "img/vaad/united-kingdom-angyalfi.jpg", "name": "Yeremiyahu Angyalfi"}, {"file": "img/vaad/united-kingdom-arkush.jpg", "name": "Shmuel Arkush"}, {"file": "img/vaad/united-kingdom-dubov.jpg", "name": "Nissan Dovid Dubov"}, {"file": "img/vaad/united-kingdom-efune.jpg", "name": "Pesach Efune"}, {"file": "img/vaad/united-kingdom-junik.jpg", "name": "Menachem Junik"}, {"file": "img/vaad/united-kingdom-katz.jpg", "name": "Dovid Katz"}, {"file": "img/vaad/united-kingdom-korer.jpg", "name": "Mendy Korer"}, {"file": "img/vaad/united-kingdom-lew.jpg", "name": "Shmuel Lew"}, {"file": "img/vaad/united-kingdom-pink.jpg", "name": "Yehuda Pink"}, {"file": "img/vaad/united-kingdom-sudak-leivi.jpg", "name": "Leivi Sudak"}, {"file": "img/vaad/united-kingdom-sudak-bentzi.jpg", "name": "Bentzi Sudak"}, {"file": "img/vaad/united-kingdom-sufrin.jpg", "name": "Aryeh M. Sufrin"}], "new-york-city": [{"file": "img/vaad/new-york-city-kastel.jpg", "name": "Kasriel Kastel"}, {"file": "img/vaad/new-york-city-friedman.jpg", "name": "Shlomo Friedman"}, {"file": "img/vaad/new-york-city-tenenbaum.jpg", "name": "Sholom Tenenbaum"}, {"file": "img/vaad/new-york-city-teldon.jpg", "name": "Tuvia Teldon"}, {"file": "img/vaad/new-york-city-baumgarten.jpg", "name": "Leibel Baumgarten"}], "colorado": [{"file": "img/vaad/colorado-popack.jpg", "name": "Mendel Popack", "role": "Head"}, {"file": "img/vaad/colorado-brackman.jpg", "name": "Benjy Brackman"}, {"file": "img/vaad/colorado-engel.jpg", "name": "Yisroel Engel"}, {"file": "img/vaad/colorado-mintz.jpg", "name": "Mendel Mintz"}, {"file": "img/vaad/colorado-sirota.jpg", "name": "Aharon Sirota"}]};
   // the faces in rows of a honeycomb (each row offset half a face from the next), its head in the middle
   const HIVE_ROWS = { 1: [1], 2: [2], 3: [2, 1], 4: [2, 2], 5: [2, 3], 6: [3, 3], 7: [2, 3, 2], 8: [3, 2, 3], 9: [3, 3, 3], 10: [3, 4, 3], 11: [4, 3, 4], 12: [4, 4, 4], 13: [4, 5, 4] };
   function hiveHTML(s, t) {
@@ -4185,6 +4195,20 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     const ph = (photosOn && VAAD_PHOTOS[s.id]) || null;
     return `<div class="cc-vaad" style="--t:${t}">${ph ? hiveHTML(s, t) : ''}<div class="cc-vtext"><span class="lbl">${label}</span><b>${name}</b>${
       membersHTML(s, n ? `${n} ${HE ? 'חברים' : 'members'}` : (HE ? 'חברים' : 'Members'), ph)}</div></div>`;
+  }
+  // a head shliach who heads his vaad himself (Colorado's Mendel Popack). Owner, Dec 19: a "Head" tag by his name with a
+  // separate "Head shliach" line "makes no ... sense since he's also va'ad head"; any tag by him is no better; him on top
+  // with the vaad under him "makes as if he doesn't sit on the vaad". So the vaad is a box, its name on the box's edge, and
+  // he sits in it, at its top, named once with his head shliach title as on any card; the box's other members under him
+  // ("4 more members", which opens to them). Its faces round his own where his photo would be; opened, his face alone
+  const ownVaadHead = (s) => (s.vaadMembers || []).find((m) => m.role === 'Head' && `${m.firstName} ${m.lastName}` === (s.headEn || s.headShliach));
+  function headVaadBlock(s, t) {
+    const me = ownVaadHead(s), others = { ...s, vaadMembers: s.vaadMembers.filter((m) => m !== me) };
+    const n = others.vaadMembers.filter((m) => m.role !== 'Alternate').length;
+    const ph = (photosOn && VAAD_PHOTOS[s.id]) || null, mine = ph && ph.find((p) => p.name && p.name.includes(me.lastName));
+    return `<fieldset class="cc-vframe" style="--t:${t}"><legend>${esc(s.vaad)}</legend><div class="cc-vaad cc-hv">${ph ? hiveHTML(s, t) : ''}${
+      mine ? `<img class="cc-hv-me" src="${mine.file}" alt="">` : ''}<div class="cc-vtext"><span class="lbl">${esc(s.headTitle || tr('Head shliach'))}</span><b>${headHTML(s.headShliach)}</b>${
+      membersHTML(others, HE ? `ועוד ${n} חברים` : `${n} more members`, ph)}</div></div></fieldset>`;
   }
   // the head shliach's mark on the "שליח ראשי:" line (owner, Nov 5: "the person icon next to shliach rooshi - maybe make a
   // custom one with like a hat and stuff? Still exact same minimalist style"): a fedora over a bearded face, drawn as
@@ -4214,6 +4238,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
       <div class="cc-body"><div class="cc-lead">${s.territoryOf && shetachById.get(s.territoryOf) ? (() => { const p = shetachById.get(s.territoryOf); return lead(HE ? 'בהנהגת' : 'Overseen by', p.headShliach, HEAD_PHOTO.has(p.id) ? p.id : ''); })()
         : s.noCentralLeadership ? `<p class="cc-sub">${tr('No centralized leadership')}</p>`
         : s.headShliach && / family$|^משפחת /.test(s.headShliach) ? lead(HE ? 'שלוחים' : 'Shluchim', s.headShliach)
+        : s.headShliach && s.vaad && ownVaadHead(s) ? headVaadBlock(s, t)
         : s.headShliach && s.vaad && s.vaadFirst ? `${vaadBlock(s, t)}${headRow(s)}`
         : s.headShliach && !s.vaad && s.vaadMembers && photosOn && VAAD_PHOTOS[s.id] ? vaadBlock(s, t, headHTML(s.headShliach), esc(s.headTitle || tr('Leadership')))
         : s.headShliach && !s.vaad && s.vaadMembers ? membersHTML(s, `${esc(s.headTitle || tr('Head shliach'))}: ${headHTML(s.headShliach)}`)

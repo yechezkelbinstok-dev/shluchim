@@ -1575,13 +1575,20 @@ thirteen no better recent photo has been found yet (the list is there, with what
        "Vaad of Chabad of Colorado" (coloradochabad.com, page of 29 May 2023): Mendel Popack, regional director and chairman, with
        Benjy Brackman (Westminster), Yisroel Engel (Denver), Mendel Mintz (Aspen), Aharon Sirota (Denver); the IJN (17 Apr 2025): since
        mid-2023 the regional director works with a "Vaad Hashluchim", five shluchim from across the state (chabad.org's listing still
-       shows the board, Dec 19). Shown like Florida's and NJ's (owner, Dec 19: "since it's a vaad with head shliach on top he can be
-       just like any other rosh havaad albeit he can still use head shliach title"): vaadFirst, Popack its Head, and the "Head shliach"
-       line under it. In data/shetachim.json,
+       shows the board, Dec 19). **How it shows** (owner, Dec 19, after four layouts turned down: a "Head" tag in the vaad with
+       a separate "Head shliach" line "makes no ... sense since he's also va'ad head"; any tag by his name "makes legit zero
+       sense"; him on top with the vaad under him "makes as if he doesn't sit on the vaad"; him on top and in the list again
+       was turned down too): the vaad is a box (fieldset .cc-vframe), its name on the box's edge (and its years, on the history
+       and growth pages); he sits in it, at its top, named once, with "Head shliach" above his name as on any card; under him
+       "4 more members" opens the other four, inside the same box. Closed, the box shows the vaad's five faces with his in
+       the middle; opened, his face alone. No tag by his name. Data: vaadFirst false, Popack role "Head" (code: ownVaadHead /
+       headVaadBlock in web/index.html, ownHead / headVaadBlock in web/history.html and web/growth.html; it applies wherever
+       a vaad's "Head" member is the shetach's head shliach). In data/shetachim.json,
        data/hebrew/shetachim.json, data/shetach-history.json `vaads` (sources there); web/data/shetachim.json patched by hand the
        way build-data writes it (the full build needs the boundary downloads in .cache/). Faces in data/vaad-photos.json and
-       web/img/vaad/colorado-*.jpg (VAAD_PHOTOS in web/index.html); Rabbi Aharon Sirota has none to be found (the captioned ones are
-       decades old or of his son Mendy), so his initials stand in. **Open:** a photo of Rabbi Aharon Sirota.
+       web/img/vaad/colorado-*.jpg (VAAD_PHOTOS in web/index.html); Rabbi Aharon Sirota's is the Rocky Mountain News photo of
+       22 Dec 2008 (owner sent it: "Use the decades ago one I guess"); Rabbi Mendel Mintz's re-cropped closer (owner picked
+       the crop, Dec 19).
     Test with the Playwright scripts in the scratchpad pattern (quick.js: groups per year, no page errors).
     Next: past heads' photos, the flagships still
     open, and the open questions. The founding years of Virginia

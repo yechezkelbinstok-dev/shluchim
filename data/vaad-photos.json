@@ -1,5 +1,5 @@
 {
- "about": "Faces of the members of a shetach's Vaad Hashluchim, for its card (owner, Nov 5: \"Where there's a Vaad ... all their faces somehow arranged ... not overlapping ... nicely done\"; \"if you have better pics of anshei havaad ... use them ... and as usual do proper editing\"). 160x160 JPEG in web/img/vaad/<shetach id>-<surname>.jpg, retouched by scripts/head-photos/retouch.py --keep; 'crop' as in head-photos.json (on the 'tile' of a collage where one is given). 'match': sure (his own center's photo or a caption), likely (looks like a captioned photo of him), guess (by elimination). Florida's are from each one's own photo where found, else from anash.org's collage of the vaad elected Feb 2023 (not in the article's name order). 'role' as in data/shetachim.json's vaadMembers (the alternate stays out of the honeycomb). Not on the live page yet. The UK's Hanholo (Nov 5, later session; owner: \"pls do uk hanholo next\"): its twelve living members, each from a photo of him alone; Rabbi Isaac Hirsh (Yitzchok 'Icky') Sufrin, on the Hanholo's list, passed away 3 Feb 2026 (anash.org; Companies House lists him, born Feb 1940, as a director of Lubavitch (UK) Ltd). Colorado's (Dec 19): its own vaad pages and the shluchim's own sites; Rabbi Aharon Sirota has none (the captioned ones found are decades old or of his son Rabbi Mendy Sirota), so his initials stand in.",
+ "about": "Faces of the members of a shetach's Vaad Hashluchim, for its card (owner, Nov 5: \"Where there's a Vaad ... all their faces somehow arranged ... not overlapping ... nicely done\"; \"if you have better pics of anshei havaad ... use them ... and as usual do proper editing\"). 160x160 JPEG in web/img/vaad/<shetach id>-<surname>.jpg, retouched by scripts/head-photos/retouch.py --keep; 'crop' as in head-photos.json (on the 'tile' of a collage where one is given). 'match': sure (his own center's photo or a caption), likely (looks like a captioned photo of him), guess (by elimination). Florida's are from each one's own photo where found, else from anash.org's collage of the vaad elected Feb 2023 (not in the article's name order). 'role' as in data/shetachim.json's vaadMembers (the alternate stays out of the honeycomb). Not on the live page yet. The UK's Hanholo (Nov 5, later session; owner: \"pls do uk hanholo next\"): its twelve living members, each from a photo of him alone; Rabbi Isaac Hirsh (Yitzchok 'Icky') Sufrin, on the Hanholo's list, passed away 3 Feb 2026 (anash.org; Companies House lists him, born Feb 1940, as a director of Lubavitch (UK) Ltd). Colorado's (Dec 19): its own vaad pages and the shluchim's own sites; Rabbi Aharon Sirota's from 2008, the newest captioned one found (owner, Dec 19: \"Use the decades ago one I guess\").",
  "vaads": {
   "florida": [
    {
@@ -490,11 +490,26 @@
     "page": "https://www.jccaspen.com/templates/articlecco_cdo/aid/7371353/jewish/July-8-For-All-Humankind-4-Week-Course-by-Rabbi-Mendel-Mintz.htm",
     "image": "https://w2.chabad.org/media/images/1372/aDbM13720687.jpeg",
     "crop": {
-     "cx": 0.5,
-     "cy": 0.5166,
-     "side": 0.9669
+     "cx": 0.551,
+     "cy": 0.46,
+     "side": 0.7
     },
+    "keep": true,
     "note": "May 2026, his own center's page for his course (Chabad Jewish Community Center, Aspen)"
+   },
+   {
+    "file": "img/vaad/colorado-sirota.jpg",
+    "name": "Aharon Sirota",
+    "match": "sure",
+    "page": "https://digital.denverlibrary.org/nodes/view/998173",
+    "image": "https://digital.denverlibrary.org/assets/display/2080041-max?u=f1f8bd91244b42c2b0f4d8d39225acd5",
+    "crop": {
+     "cx": 0.5098,
+     "cy": 0.1905,
+     "side": 0.2638
+    },
+    "keep": true,
+    "note": "22 Dec 2008, Rocky Mountain News (Dennis Schroeder), Denver Public Library: 'Rabbi Aaron Sirota laces up his skates with his daughter Sara ... Chanukah On Ice'; sent by the owner (the library's site asks for human verification); the newest captioned photo of him found"
    }
   ]
  }
