@@ -71,6 +71,11 @@ Read this whole file before doing anything. It is kept short on purpose: only wh
 - **Still open from the owner's Dec 19 notes (stopped mid-way, offer once):** Brindisi named in 1929 (not needed), the Riga
   freeze 1930-33 and something flashing by the date, POLAND placed at the top in rr1930.
 
+- **FIRST AFTER THE RESET (owner insists):** the w1813 map's borders stay as 1815 from 1815 to 1914 in the west: Germany's and
+  Italy's states (unified 1866-71) still have their old lines in rashab and frierdiker_rebbe; the 1915 war shot shows the old
+  Kingdom of Poland/Galicia line inside the occupied land. Add the 1866-1871 (and any other 1815-1914) changes as dated events
+  from the historical data (dated_borders/dated_clio machinery), then the approved 1915 Galicia fix.
+
 ## 1. The basics
 
 - **The project:** the owner's Chabad shetachim map (the live site, `web/`, data in `data/`) and, the current work,
