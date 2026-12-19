@@ -145,7 +145,7 @@ JOURNEY = {
  # (Lutzk: left standing on the bottom edge through the summer's war view once the camera went wide over the way to Orel)
  'towns_hide': ['Stockholm', 'Lutzk'],
  # (the names of 1915: GERMAN EMPIRE and AUSTRIA-HUNGARY at the w1915 map's spots; RUSSIAN EMPIRE where the pieces before have it)
- 'labels_hide': ['RUSSIAN EMPIRE', 'PRUSSIA', 'AUSTRIA'],
+ 'labels_hide': ['RUSSIAN EMPIRE', 'PRUSSIA', 'AUSTRIA', 'GALICIA'],   # (GALICIA, a province of Austria-Hungary, made it look like a country of its own in the 1915 war view: the owner, Dec 19)
  # (RUSSIAN EMPIRE where the pieces before have it, east of Lubavitch toward Smolensk, through the war view (upper right of
  #  the Russian land) and the wide view of the way to Orel (top middle, above his line), which both show it; then, while the
  #  camera is in on Orel and it is off the picture, over to the east of the way to Rostov, for the wide view of that, in four
