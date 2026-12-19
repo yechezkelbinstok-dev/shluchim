@@ -5,7 +5,7 @@
    "type": "Feature",
    "properties": {
     "name": "Southern Nevada",
-    "source": "Southern Nevada (owner, Dec 7: \"I don't like the new border because it's not a straight line. I feel like a straight line would be better\"): Nevada south of 38.5°N, halfway up the state (35°N to 42°N) and about where the county line before it ran (Clark, Nye, Lincoln and Esmeralda). Las Vegas, Pahrump, Tonopah, Goldfield, Beatty, Caliente, Pioche and Mesquite are south of it; Hawthorne, Ely, Fallon, Carson City, Reno and Lake Tahoe north. Chabad activity found outside the houses (Dec 7) is on the right side either way: Pahrump from Las Vegas (Rabbi Levi Wilhelm); Fernley, Fallon, Incline Village and the Carson Valley from Reno and Carson City. The shape runs on over California and Utah, which it never cuts: only Nevada's own land (US-NV) is."
+    "source": "Southern Nevada (owner, Dec 7: \"I don't like the new border because it's not a straight line. I feel like a straight line would be better\"; Dec 19: \"I don't love the current harlig Cunin line because the pointy part is way too close to northern Nevada situation which kinda makes no sense\"): below a straight line from the California border at 37.95°N (118.50°W) to the Utah border at 38.75°N, tilted so its western corner is far from Northern Nevada's Douglas County (the old line, 38.5°N flat, met California about 20 km south of it) and less sharp. Las Vegas, Pahrump, Tonopah, Goldfield, Beatty, Caliente, Pioche and Mesquite are south of it; Hawthorne, Mina, Ely, Fallon, Carson City, Reno and Lake Tahoe north. No Chabad house lies between the old line and the new. Chabad activity found outside the houses (Dec 7) is on the right side either way: Pahrump from Las Vegas (Rabbi Levi Wilhelm); Fernley, Fallon, Incline Village and the Carson Valley from Reno and Carson City. The shape runs on over California and Utah, which it never cuts: only Nevada's own land (US-NV) is."
    },
    "geometry": {
     "type": "Polygon",
@@ -13,7 +13,7 @@
      [
       [
        -120.3,
-       38.5
+       37.6271
       ],
       [
        -120.3,
@@ -25,11 +25,11 @@
       ],
       [
        -113.8,
-       38.5
+       38.7948
       ],
       [
        -120.3,
-       38.5
+       37.6271
       ]
      ]
     ]

@@ -909,6 +909,12 @@ Owner, Dec 9: "WHY IS YOUR PROGRESS SO SHIT ... FIND ANYTHING ... BATCHES AND 20
   rough on common names) went medium → low with a note. TRI years now: 829 medium, 388 low (Dec 10: all low, see Round 7).
 
 ## ▶ Dec 7: Southern Nevada a shetach of its own, Shea Harlig: Nevada south of 38.5°N (LIVE)
+- Dec 19, the line tilted (owner: "the pointy part is way too close to northern Nevada situation which kinda makes no
+  sense"): now a straight line from the California border at 37.95°N to the Utah border at 38.75°N, so the western
+  corner sits level with Mammoth Lakes, far from Douglas County, and is less sharp; Tonopah and Pioche stay south,
+  Hawthorne and Ely north, no house moves. The shape file is redrawn; with no .cache here, web/data/geo.json,
+  web/data/history-geo.json and data/world-all.json were patched by hand (the shared line arc replaced, the California
+  and Utah border arcs split at the new ends; rings checked closed). A full build from the shape file gives the same.
 - Owner: "Shia harlig does not answer actually de facto to Cunin, but of course Northern does". First built on county
   lines from a mock-up (Clark, Nye, Lincoln, Esmeralda); then (owner, same day) "I don't like the new border because
   it's not a straight line": now a shape, data/shapes/southern-nevada.geojson, Nevada south of 38.5°N (halfway up the
