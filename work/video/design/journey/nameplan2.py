@@ -15,6 +15,11 @@ CLIP, CFG = sys.argv[1], json.load(open(sys.argv[2]))
 J_DIR = os.environ.get('JDIR', '/home/user/shetachim/work/video/design/journey')
 C = json.load(open(f'out/{CLIP}_clip.json')); CV = json.load(open(f"out/{C['canvas']}.json"))
 cam = np.array([c[:3] for c in C['frames']['cam']], float); D = np.array(C['frames']['date'], dtype=np.int64); NF = len(cam)
+# (the camera's turn, as journey.html draws it: the conic maps of part 1 are turned a little, about 6 degrees)
+ROT = np.array([(c[3] if len(c) > 3 else 0.0) for c in C['frames']['cam']], float); COS, SIN = np.cos(ROT), np.sin(ROT)
+def scr(x, y):
+    dx, dy = x - cam[:, 0], y - cam[:, 1]
+    return 960 + cam[:, 2] * (COS * dx - SIN * dy), 540 + cam[:, 2] * (SIN * dx + COS * dy)
 sz = cam[:, 2]; DR = json.load(open(f'out/draw_{CLIP}.json'))
 key = lambda t: t.replace('\n', ' ').replace('– ', '–').strip()
 PLANNED = {key(q['name']) for q in CFG['names']} | {key(h) for q in CFG['names'] for h in q.get('hide', [])}
@@ -65,7 +70,8 @@ if CFG.get('prev') and os.path.exists(f"out/{CFG['prev']}_clip.json"):
     pplan = {key(q[0]): q for q in (json.load(open(f"{J_DIR}/journeys/names/{CFG['prev']}.json")) if os.path.exists(f"{J_DIR}/journeys/names/{CFG['prev']}.json") else []) if not q[5]}
     for n in last['n']:
         if key(n[0]) in PLANNED:
-            X, Y = (n[2] + n[4]) / 2, (n[3] + n[5]) / 2; mx, my = cp[0] + (X - 960) / cp[2], cp[1] + (Y - 540) / cp[2]
+            X, Y = (n[2] + n[4]) / 2, (n[3] + n[5]) / 2; r_ = cp[3] if len(cp) > 3 else 0.0; u_, v_ = (X - 960) / cp[2], (Y - 540) / cp[2]
+            mx, my = cp[0] + math.cos(r_) * u_ + math.sin(r_) * v_, cp[1] - math.sin(r_) * u_ + math.cos(r_) * v_
             q = pplan.get(key(n[0]))
             START[key(n[0])] = (q[1], q[2], q[0], q[6]) if q else (*llp(mx, my), n[0], {})
 # ---- a name's box on the picture, for its text, type size and letter spacing (journey.html's country styles)
@@ -134,13 +140,13 @@ for spec in CFG['names']:
     PR = None
     def evaluate(x, y, var):
         text, size, ls = var; HW, UP, DN = boxof(text, size, ls)
-        X = sz * (x - cam[:, 0]) + 960; Y = sz * (y - cam[:, 1]) + 540
+        X, Y = scr(x, y)
         near = (X + HW > -300) & (X - HW < 2220) & (Y + DN > -300) & (Y - UP < 1380); near[:F0] = False; near[F1:] = False
         on = (X + HW > -40) & (X - HW < 1960) & (Y + DN > -40) & (Y - UP < 1120)
         anyon = (X + HW > 0) & (X - HW < 1920) & (Y + DN > 0) & (Y - UP < 1080)
         whole = (X - HW >= 0) & (X + HW <= 1920) & (Y - UP >= 0) & (Y + DN <= 1080)
         spd = np.r_[0.0, np.abs(np.diff(X)) + np.abs(np.diff(Y))]; still = np.r_[False, spd[1:] < 1.3]
-        def meets(rows, PD_=10):   # (journey.html keeps 7 px between names (PAD); a little more, for the frames between the samples)
+        def meets(rows, PD_=7.5):   # (journey.html keeps 7 px between names (PAD); a little more, for the frames between the samples)
             fo = rows[:, 0].astype(int); m = (X[fo] - HW - PD_ < rows[:, 3]) & (X[fo] + HW + PD_ > rows[:, 1]) & (Y[fo] - UP - PD_ < rows[:, 4]) & (Y[fo] + DN + PD_ > rows[:, 2])
             out = np.zeros(NF + STEPF + 1, bool)
             for f in np.unique(fo[m]): out[f:f + STEPF] = True
@@ -161,9 +167,9 @@ for spec in CFG['names']:
         thru = np.zeros(NF, bool); Rm = np.hypot(P[:, 0] - x, P[:, 1] - y) < (HW + 20) / max(sz[F0:F1].min(), 0.2)
         if Rm.any():
             pp, pd = P[Rm], PD[Rm]
-            fs = np.flatnonzero(on[F0:F1:6]) * 6 + F0; sf = sz[fs][None, :]
-            m = ((pd[:, None] <= dist[fs][None, :] + 1e-6) & (np.abs(pp[:, 0] - x)[:, None] < (HW - 3) / sf)
-                 & (pp[:, 1][:, None] > y - (UP - 3) / sf) & (pp[:, 1][:, None] < y + (DN - 3) / sf)).any(axis=0)
+            fs = np.flatnonzero(on[F0:F1:6]) * 6 + F0; sf = sz[fs][None, :]; cs, sn = COS[fs][None, :], SIN[fs][None, :]
+            du = (pp[:, 0] - x)[:, None] * cs - (pp[:, 1] - y)[:, None] * sn; dv = (pp[:, 0] - x)[:, None] * sn + (pp[:, 1] - y)[:, None] * cs
+            m = ((pd[:, None] <= dist[fs][None, :] + 1e-6) & (np.abs(du) < (HW - 3) / sf) & (dv > -(UP - 3) / sf) & (dv < (DN - 3) / sf)).any(axis=0)
             for f in fs[m]: thru[f:f + 6] = True
         runs = []; f = F0
         while f < F1:
@@ -247,7 +253,7 @@ for spec in CFG['names']:
         xy, vi, runs, anyon, whole = SP[i]; z = t if t is not None else F1
         for f, ee, ok, val in runs:
             if ok and f < z and ee > a: COV[max(f, a):min(ee, z)] |= whole[max(f, a):min(ee, z)]
-        HW, UP, DN = boxof(*VAR[vi]); X = sz * (xy[0] - cam[:, 0]) + 960; Y = sz * (xy[1] - cam[:, 1]) + 540
+        HW, UP, DN = boxof(*VAR[vi]); X, Y = scr(xy[0], xy[1])
         for f in range(a, z, STEPF):
             if COV[f]: obr.append((f, X[f] - HW, Y[f] - UP, X[f] + HW, Y[f] + DN))
     gaps = []; f = F0
