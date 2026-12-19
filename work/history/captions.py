@@ -380,7 +380,7 @@ VOICE = {
     'vey-e3929': "At a gathering in Horodok, the Maggid's talmidim make the Alter Rebbe nasi of the chassidim in Lithuania",
     'vey-e3934': dict(en='The Alter Rebbe sets out for Eretz Yisroel with Reb Mendel Horodoker, and turns back at Mohilev', steps=[
         dict(text='The Alter Rebbe sets out for Eretz Yisroel with Reb Mendel Horodoker', place='ויטבסק', to='מוהילוב־פודולסק'),
-        dict(text="At the Ottoman border, Reb Mendel Horodoker and Reb Avraham Kalisker send him back, to spread the Baal Shem Tov's teachings in Lithuania as the Maggid charged him", place='מוהילוב־פודולסק'),
+        dict(text="At the Ottoman border, Reb Mendel Horodoker and Reb Avraham Kalisker send him back", place='מוהילוב־פודולסק'),
         dict(text='Reb Mendel goes on with 300 chassidim and settles in Tzfas', place='מוהילוב־פודולסק', to='צפת')]),
     'vey-e4369': "At the great vikuach in Minsk, the Alter Rebbe defeats the gedolei haMisnagdim",
     'new:azr-rebbe': "At the urging of Reb Mendel Horodoker, who led the chassidim in Russia from Teveria, the Alter Rebbe accepts the nesius",
@@ -435,7 +435,7 @@ VOICE = {
     'cpd-tt-petersburg-1843': dict(en='The asifas harabbonim in Peterburg: the Tzemach Tzedek stands firm and the gezeiros are dropped', steps=[
         dict(text='The government calls the Tzemach Tzedek to the asifas harabbonim in Peterburg. Pushed by the Maskilim, it wants the rabbonim to sign its "tikkunim": secular studies for Jewish children, and a ban on learning Chassidus',
              place='ליובאוויטש', to='פטרבורג', date='1843-06', heb='אחרי שבועות תר"ג'),
-        dict(text='For the three months of the asifa he refuses to sign, and he is put under house arrest 22 times',
+        dict(text='For the three months of the asifa he refuses to sign. He is put under house arrest 22 times, each time held a few days and let go, and the asifa goes on',
              place='פטרבורג', date='1843-07', heb='תמוז–אב תר"ג'),
         dict(text='The minister calls him a rebel against the Czar. He answers: a rebel against the king pays with his body, a rebel against the King of Kings pays with his neshama. Which is the greater rebellion?',
              place='פטרבורג', date='1843-07', heb='תמוז–אב תר"ג'),

@@ -79,7 +79,7 @@ JOURNEY = {
  'spans': [('1827-11-28T12:00', '1829-06-04T06:00', 5.4), ('1829-06-04T06:00', '1829-06-04T18:00', 1.0),
            ('1829-06-04T18:00', '1834-05-11T06:00', 2.6), ('1834-05-11T06:00', '1834-05-11T18:00', 1.0),
            ('1834-05-11T18:00', '1843-06-01T00:00', 3.0), ('1843-06-01T00:00', '1843-06-06T08:00', 2.4),
-           ('1843-06-15T16:00', '1843-06-20T00:00', 7.6), ('1843-06-20T00:00', '1843-07-25T00:00', 6.2),
+           ('1843-06-15T16:00', '1843-06-20T00:00', 7.6), ('1843-06-20T00:00', '1843-07-25T00:00', 8.6),
            ('1843-07-25T00:00', '1843-08-20T00:00', 10.0), ('1843-08-20T00:00', '1843-08-22T08:00', 1.0),
            ('1843-08-31T16:00', '1843-09-25T00:00', 3.0),
            ('1843-09-25T00:00', '1860-11-05T06:00', 3.6), ('1860-11-05T06:00', '1860-11-05T15:00', 1.0),
@@ -92,7 +92,7 @@ JOURNEY = {
   dict(text='After a year and a half of refusing, the Tzemach Tzedek accepts the nesius', **{'from': '1829-06-04T06:00', 'to': '1829-06-04T18:00'}),
   dict(text='The Rebbe Maharash is born in Lubavitch, the seventh son of the Tzemach Tzedek', **{'from': '1834-05-11T06:00', 'to': '1834-05-11T18:00'}),
   dict(text='The government calls the Tzemach Tzedek to the asifas harabbonim in Peterburg. Pushed by the Maskilim, it wants the rabbonim to sign its "tikkunim": secular studies for Jewish children, and a ban on learning Chassidus', **{'from': '1843-06-06T08:00', 'to': '1843-06-19T00:00'}),
-  dict(text='For the three months of the asifa he refuses to sign, and he is put under house arrest 22 times', **{'from': '1843-06-20T00:00', 'to': '1843-07-25T00:00'}),
+  dict(text='For the three months of the asifa he refuses to sign. He is put under house arrest 22 times, each time held a few days and let go, and the asifa goes on', **{'from': '1843-06-20T00:00', 'to': '1843-07-25T00:00'}),
   # (the answer to the minister left out: the owner, Dec 16, "that's ridiculous take that out unnecessary"; and the gezeiros
   # dropped at the end of the asifa, in Peterburg, before he leaves on 26 Av: the owner, Dec 16, "When the gezeira is dropped
   # shouldn't that be still in Peterburg". The asifa ran from May to August 1843 (chabad.org, "The 1843 Battle Over Jewish
