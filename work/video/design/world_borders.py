@@ -245,7 +245,7 @@ def splits(t):
         best = min(range(1, len(ws)), key=lambda k: abs(len(' '.join(ws[:k])) - len(' '.join(ws[k:]))))
         out.append([' '.join(ws[:best]), ' '.join(ws[best:])])
     return out
-OVER = 0.33
+OVER, RX = 0.33, 0
 def fit_scale(poly, w, h, m, zmax_n, own=None):
     """the largest scale s at which a w x h box (and m all round) fits inside poly near its middle: the name at zoom 1/s. With
     'own' (the country) poly is where the name may stand (the country and the sea beside it): the box then also covers own
@@ -257,7 +257,7 @@ def fit_scale(poly, w, h, m, zmax_n, own=None):
     def fits(s):
         bw, bh = (w + 2 * m) * s / 2, (h + 2 * m) * s / 2
         # (the middle first, then spots around it, never more than about a third of the country's size away)
-        R = 0.3 * math.sqrt(base_.area) + (bh if own is not None else 0); st = max(bh / 2, 1.0)
+        R = 0.3 * math.sqrt(base_.area) + (bh if own is not None else 0) + RX; st = max(bh / 2, 1.0)
         for r in [0] + [st * k for k in range(1, 24) if st * k <= R]:
             for a in ([0] if r == 0 else np.linspace(0, 2 * math.pi, 16, endpoint=False)):
                 x, y = c.x + r * math.cos(a), c.y + r * math.sin(a); b = sbox(x - bw, y - bh, x + bw, y + bh)
@@ -273,12 +273,14 @@ def fit_scale(poly, w, h, m, zmax_n, own=None):
     return lo, fits(lo)
 SEA = 16                                                         # screen px of sea beside its coast a name may stand over
 # (ERETZ YISROEL, far too narrow for its name at any but the closest zoom: over the sea off its coast, touching its land)
-SEA_N = {'ERETZ YISROEL': (90, 0.05)}
+SEA_N = {'ERETZ YISROEL': (300, 0.04, 160)}       # (sea px, least share over its land, how far from its middle, map px)
 def sea_room(t, v):
     """where the name may stand at ZATL when it does not fit inside its country there: the country and the sea within SEA px of
     it, not another country's land (UNITED KINGDOM over Britain and a little of the sea round it, never over Ireland or France)"""
     g = v[2]; big = max(getattr(g, 'geoms', [g]), key=lambda q: q.area); reach = big.buffer(SEA_N.get(t, (SEA,))[0] / ZATL)
-    others = [q for n, (h, q) in DAYU[v[0]].items() if display(n) != t and q.envelope.intersects(reach.envelope)]
+    # (the West Bank and Gaza are no other country's land for ERETZ YISROEL's name: there is no Palestine)
+    also = {'Gaza', 'West Bank'} if t == 'ERETZ YISROEL' else set()
+    others = [q for n, (h, q) in DAYU[v[0]].items() if display(n) != t and n not in also and q.envelope.intersects(reach.envelope)]
     room = reach.difference(unary_union(others).buffer(MARGIN / ZATL)) if others else reach
     return big, room
 # each name's shapes over time
@@ -296,7 +298,7 @@ for i, u in enumerate(DAYU):
         else: L.append([i, i + 1, g, key])
 LAB = []
 for t, vs in ver.items():
-    globals()['OVER'] = 0.33
+    globals()['OVER'], globals()['RX'] = 0.33, 0
     # one size for the name all its life: the one that fits in all its shapes at the furthest-out zoom
     # (the biggest type that fits at the whole world's zoom; else the biggest that fits at the zoom of the view from America to
     #  Eretz Yisroel (ZATL), the name coming in as the camera goes in that far; else the biggest that fits at a close view
@@ -316,7 +318,7 @@ for t, vs in ver.items():
         if ok: best = max(ok, key=lambda o: (o[1], -len(o[3]))); break
     if best is None:
         # (too small for its name inside it at ZATL: over the sea beside it, if that is free of other countries; an island country)
-        rooms = [sea_room(t, v) for v in vs]; ok = []; globals()['OVER'] = SEA_N.get(t, (None, 0.33))[1]
+        rooms = [sea_room(t, v) for v in vs]; ok = []; globals()['OVER'] = SEA_N.get(t, (None, 0.33, 0))[1]; globals()['RX'] = SEA_N.get(t, (None, 0.33, 0))[2]
         for size, ls in STYLES:
             for lines in splits(t):
                 w, h = box_wh(lines, size, ls); zs = []
@@ -324,7 +326,7 @@ for t, vs in ver.items():
                     s_, _ = fit_scale(rm, w, h, MARGIN, zmax_n, own=big); zs.append(1 / s_ if s_ else math.inf)
                 if max(zs) <= ZATL: ok.append((max(zs), size, ls, lines))
         if ok: best = max(ok, key=lambda o: (o[1], -len(o[3]))); room = rooms
-        else: globals()['OVER'] = 0.33
+        else: globals()['OVER'], globals()['RX'] = 0.33, 0
     if best is None:
         for zl in (ZCLOSE, zmax_n):
             ok = [o for o in opts if o[0] <= zl]

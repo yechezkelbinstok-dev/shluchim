@@ -61,7 +61,16 @@ const dlc = document.createElement('canvas'); dlc.width = SW; dlc.height = SH; c
 // reaches 1) the map is exactly the October 1915 map.
 const OCC = { 'Held by Germany': 'mG', 'Held by Austria-Hungary': 'mA' };
 const zcv = document.createElement('canvas'); zcv.width = SW; zcv.height = SH; const zc = zcv.getContext('2d');
-function zmask(q, cvm) { const o = C.zones.off || [0, 0]; q.save(); q.globalCompositeOperation = 'destination-in'; q.transform(1 / ZN.R, 0, 0, 1 / ZN.R, o[0], o[1]);   // (the grid may start off the map's corner: 'off')
+const zm2c = document.createElement('canvas'); zm2c.width = SW; zm2c.height = SH; const zm2 = zm2c.getContext('2d');
+function zmask(q, cvm) { const o = C.zones.off || [0, 0];
+  // ('outside': land beyond the grid's edge counts as held all along: on a wider map than the grid's (rashab, w1813), the
+  //  strip of the Kingdom of Poland west of the 1915 map, held by the Germans since 1914, showed through as a hole; the owner,
+  //  Dec 19, "Glitch holes")
+  if (C.zones.outside) { const t = q.getTransform(); zm2.setTransform(1, 0, 0, 1, 0, 0); zm2.clearRect(0, 0, SW, SH); zm2.setTransform(t); zm2.transform(1 / ZN.R, 0, 0, 1 / ZN.R, o[0], o[1]);
+    zm2.imageSmoothingEnabled = true; zm2.imageSmoothingQuality = 'high'; zm2.drawImage(cvm, -0.5, -0.5);
+    zm2.beginPath(); zm2.rect(-1e5, -1e5, 2e5 + cvm.width, 2e5 + cvm.height); zm2.rect(-0.5, -0.5, cvm.width, cvm.height); zm2.fillStyle = '#000'; zm2.fill('evenodd');
+    q.save(); q.setTransform(1, 0, 0, 1, 0, 0); q.globalCompositeOperation = 'destination-in'; q.drawImage(zm2c, 0, 0); q.restore(); return; }
+  q.save(); q.globalCompositeOperation = 'destination-in'; q.transform(1 / ZN.R, 0, 0, 1 / ZN.R, o[0], o[1]);   // (the grid may start off the map's corner: 'off')
   q.imageSmoothingEnabled = true; q.imageSmoothingQuality = 'high'; q.drawImage(cvm, -0.5, -0.5); q.restore(); }
 // WW2 (zones with 'land'): the same look on every map (the zone masks sit on the screen, so a sharper map coming in matches):
 // land the Germans (or Soviets) hold this moment in the occupier's colour, finely hatched (fixed to the ground), the moving
@@ -169,12 +178,16 @@ function drawWorld(c, m, Fx, base, water, sc) {
     // (areas from another map ('fills_add': the land held in October 1915) over the map's own dated pieces, which would
     //  otherwise cover them: the owner, Dec 16, on rashab, "why when it zooms in the German color disappears" (it went as
     //  the advance ended, when the occupier's colour stops being drawn from the zone masks, which come after the pieces))
-    for (const fl of Fx.fills) { let col = tintOf(fl.n); if (!col || !fl.add || WV <= 0) continue;
-      if (zo && OCC[fl.n]) col = (C.tint || {})['Russian Empire'] || col; q.globalAlpha = WV; q.fillStyle = soft(col, 0.45); path(q, fl.p); q.fill('evenodd'); }
-    // (a piece drawn as an area of its own ('own'), over the pieces and the 1915 areas in the old holder's colour, under the
-    //  occupier's colour coming in from the zone masks)
+    // (a piece drawn as an area of its own ('own'), over the pieces, under the 1915 areas and the occupier's colour coming in
+    //  from the zone masks: drawn over them, the Kingdom of Poland showed in its own shade through the German-held land once the
+    //  advance was over (the owner, Dec 19, "Glitch holes"))
     for (const e of Fx.ev || []) { if (!e.own) continue; const a = evT(e.fe) * (isFinite(e.ownEnd) ? 1 - evT(e.ownEnd) : 1), col = tintOf(e.own);
       if (a <= 0.002 || !col) continue; q.globalAlpha = a; q.fillStyle = soft(col, 0.45); path(q, e.ownP || e.p); q.fill('evenodd'); }
+    q.globalAlpha = 1;
+    // (while the advance runs, the held areas are left to the zone masks: the land under them keeps its own colour, Russia's or
+    //  the Kingdom of Poland's, until the occupier's comes)
+    for (const fl of Fx.fills) { let col = tintOf(fl.n); if (!col || !fl.add || WV <= 0) continue;
+      if (zo && OCC[fl.n]) continue; q.globalAlpha = WV; q.fillStyle = soft(col, 0.45); path(q, fl.p); q.fill('evenodd'); }
     q.globalAlpha = 1;
     if (zo) for (const fl of Fx.fills) { if (!OCC[fl.n]) continue; const col = tintOf(fl.n); if (!col) continue;
       zc.setTransform(1, 0, 0, 1, 0, 0); zc.clearRect(0, 0, SW, SH); zc.setTransform(...m); zc.fillStyle = soft(col, 0.45); path(zc, fl.p); zc.fill('evenodd'); zmask(zc, zo[OCC[fl.n]]);
@@ -439,7 +452,7 @@ function buildLabels() {
       // (a middle-size town, 'town_tier', is placed before the plain towns, which give way to it: mit's Liadi, left off for Orsha)
       if (!t) towns.set(n, { kind: 'town', text: n, x, y, prio: (C.town_tier || {})[n] === 'mid' ? 2.5 : 3, rank: rk, mid: (C.town_tier || {})[n] === 'mid', zmin, zmax: Infinity, f0: tf > 0 ? tf : undefined, tv, mi: i });
       else { t.zmin = Math.min(t.zmin, zmin); t.x = x; t.y = y; } } });
-  for (const t of towns.values()) add(t);
+  for (const t of towns.values()) { const w = (C.town_win || {})[t.text]; if (w) t.win = w; add(t); }
   const byName = new Map();
   maps.forEach((m, i) => { for (const [x0, y0, n0, k] of m.F.labels || []) { const [x, y] = m.tr(x0, y0), n = (C.rename || {})[n0] || n0; const kind = k === 'region' ? 'region' : 'country';
       if (!byName.has(n)) byName.set(n, []); byName.get(n).push({ kind, text: n, x, y, prio: kind === 'country' ? 1 : 4, rank: 0, al: 'center', i }); } });

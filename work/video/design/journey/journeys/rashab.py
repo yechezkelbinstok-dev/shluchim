@@ -36,7 +36,7 @@ JOURNEY = {
  'fills_add': {'canvas': 'w1915', 'names': ['Held by Germany', 'Held by Austria-Hungary', 'Held by Russia'], 'lines': ['front', 'zone_lines']},
  # (the war on the map only in 1915: it comes in as the camera is still on Lubavitch, far from the front, and goes once the
  #  camera is on Rostov, far from it again; the borders under it are those of before the war)
- 'zones': {'bin': 'zones1915', 'style': 'occupied', 'canvas': 'w1915', 'show': [('1915-03-01T00:00', 0.6), ('1915-11-04T00:00', 0.6)]},
+ 'zones': {'bin': 'zones1915', 'style': 'occupied', 'canvas': 'w1915', 'show': [('1915-03-01T00:00', 0.6), ('1915-11-04T00:00', 0.6)], 'outside': True},
  'networks': {'rail': [('../ne_roads/rail_ru.geojson', 1.0)]}, 'box': (24, 44, 46, 58.5),
  'places': {'Lubavitch': (30.956, 54.833), 'Rudnia': (31.10, 54.94), 'Smolensk': (32.045, 54.782), 'Roslavl': (32.86, 53.95),
             'Bryansk': (34.36, 53.25), 'Orel': (36.07, 52.97), 'Kursk': (36.19, 51.73), 'Kharkov': (36.23, 49.99), 'Rostov': (39.72, 47.23)},
@@ -82,12 +82,12 @@ JOURNEY = {
                                                                             ['07-20', '07-30', '08-09', '08-19', '08-29', '09-08', '09-18', '09-28', '10-08'])] +
           [('1915-10-08T00:00', '1915-10-20T00:00', 3.0), ('1915-10-20T00:00', '1915-10-24T11:00', 0.8),
            # (in Orel: the camera comes in with him, and the caption once it is still)
-           ('1915-10-25T19:00', '1915-10-26T00:00', 1.6), ('1915-10-26T00:00', '1915-10-27T06:00', 1.4), ('1915-10-27T06:00', '1915-11-02T08:00', 1.4),
-           ('1915-11-02T08:00', '1915-11-02T14:00', 3.4),
+           ('1915-10-25T19:00', '1915-10-26T00:00', 0.8), ('1915-10-26T00:00', '1915-10-27T06:00', 0.8), ('1915-10-27T06:00', '1915-11-02T08:00', 1.4),
+           ('1915-11-02T08:00', '1915-11-02T14:00', 0.4),
            ('1915-11-03T10:00', '1915-11-04T00:00', 1.0), ('1915-11-04T00:00', '1920-03-21T06:00', 3.6)],
  # (the fast captions held or ridden longer, to about 3.3 words a second: the owner, Dec 18, "why do they go by so fast?")
  'holds': [('1882-09-26T12:00', 1.6), ('1893-09-11T12:00', 3.0), ('1897-09-10T12:00', 2.6), ('1897-09-12T12:00', 5.7),
-           ('1897-09-14T12:00', 2.0), ('1902-04-18T12:00', 3.0), ('1915-10-24T11:00', 1.0), ('1915-10-28T12:00', 3.5),
+           ('1897-09-14T12:00', 2.0), ('1902-04-18T12:00', 3.0), ('1915-10-24T11:00', 1.0), ('1915-10-28T12:00', 2.6),
            ('1915-11-03T12:00', 2.0), ('1920-03-21T12:00', 4.4)],
  'captions': [
   dict(text="Eleven years after the Rebbe Maharash's histalkus, the Rebbe Rashab fully accepts the nesius", **{'from': '1893-09-11T06:00', 'to': '1893-09-11T18:00'}),
@@ -99,7 +99,7 @@ JOURNEY = {
   # (as he sets out, over the way to Orel: the owner, Dec 18, "show the caption as the journey begins, not show the caption
   #  and only then show the journey")
   dict(text='With the German army approaching, the Rebbe Rashab leaves Lubavitch with his family, the Frierdiker Rebbe among them', **{'from': '1915-10-24T11:00', 'to': '1915-10-25T19:00'}),
-  dict(text='The community of Rostov invites him to come live there, at its expense, and he accepts', **{'from': '1915-10-27T06:00', 'to': '1915-11-02T08:00'}),
+  dict(text='The community of Rostov invites him to live there, and he accepts', **{'from': '1915-10-27T06:00', 'to': '1915-11-02T08:00'}),
   dict(text='He arrives in Rostov, and settles there', **{'from': '1915-11-03T10:30', 'to': '1915-11-04T00:00'}),
   dict(text='Beis Nissan: the Rebbe Rashab is nistalek in Rostov, where he is buried', **{'from': '1920-03-21T06:00', 'to': '1920-03-22T00:00'}),
  ],
@@ -125,11 +125,14 @@ JOURNEY = {
            #  on Rostov as he comes to it: the owner, Dec 18, of 1924, "It should be more zoomed out and show him going from
            #  Rostov to Leningrad", and "only zoom in, you know, once he approaches and gets there". 'lo': Lubavitch to Orel;
            #  'or': Orel to Rostov, Lubavitch just off the top so its name is not under the date)
-           'lo': (30.4, 52.4, 36.8, 55.4), 'or': (34.9, 47.0, 40.6, 53.0, 0.72)},
+           'lo': (30.4, 52.4, 36.8, 55.4), 'or': (34.9, 47.0, 40.6, 53.0, 0.72),
+           # (the whole move in one picture, Lubavitch to Rostov, from before he sets out until he is there; no going in on Orel:
+           #  the owner, Dec 19, "it should be one journey Lubavitch to rostov with the whole journey in frame whole time")
+           'move': (29.8, 46.6, 41.2, 55.6)},
  'camera': [('1882-09-26T12:00', 'lub'), ('1900-01-01T00:00', 'swide', 0.5), ('1902-04-18T06:00', 'nik', 1.0), ('1909-03-01T00:00', 'ny', 1.0),
             ('1913-09-01T00:00', 'ewide', 0.5), ('1915-07-10T00:00', 'war', 1.0),
-            ('1915-10-08T00:00', 'war', 0.0), ('1915-10-20T00:00', 'lo', 1.0), ('1915-10-25T19:00', 'orel', 0.0, 1.5),
-            ('1915-11-02T08:00', 'or', 0.0, 2.0), ('1915-11-03T10:00', 'rostov', 1.0, 2.0)],
+            ('1915-10-08T00:00', 'war', 0.0), ('1915-10-20T00:00', 'move', 1.0),
+            ('1915-11-04T00:00', 'rostov', 1.0, 2.0)],
  # (his dot stays in Lubavitch while the camera is away at Nikolaev and Yekaterinoslav: not pulled back to it then)
  'safe_at': [('1897-09-14T18:00', '1915-07-10T00:00', (-9, -9, 10, 10))],
  'cut_min': 20,
@@ -151,12 +154,14 @@ JOURNEY = {
  'labels_add': [('RUSSIAN EMPIRE', 33.55, 55.83, '1882-09-26T00:00', [('1915-10-28T12:08', 42.5, 55.0), ('1915-10-28T12:24', 46.0, 53.0),
                                                                               ('1915-10-28T12:32', 42.5, 51.0), ('1915-10-28T12:41', 40.6, 51.0)]),
                 ('GERMAN EMPIRE', 21.395, 54.351, '1882-09-26T00:00'), ('AUSTRIA-HUNGARY', 22.601, 48.601, '1882-09-26T00:00'),
-                ('T’CHUM HAMOSHAV', 30.1, 51.2, '1882-09-26T00:00', [], '1915-08-19T00:00')],
+                ('T’CHUM HAMOSHAV', 30.1, 51.2, '1882-09-26T00:00', [], '1915-01-01T00:00')],
  # (the T'chum ends in effect on 19 August 1915, when, the war having driven Jews east in their hundreds of thousands, the
  #  Ministry of the Interior lets them live in the towns outside it (Wikipedia, Pale of Settlement; formally abolished only in
  #  1917): its outline and name go then, as the front comes east (the owner, Dec 16: "make the pale disappear when it was de
  #  facto gone"; design/README.md had it so for the 1915 map)
- 'pale': 'out/w1813_pale.json', 'labels_style': {'T’CHUM HAMOSHAV': 'pale'}, 'pale_end': '1915-08-19',
+ # (and now gone as 1915 begins, before the camera goes west to the war: the owner, Dec 19, "Tchum hamoshav should already be
+ #  gone at begining of 1915, maybe BEFORE it pans over from yekotrinuslov to the German invasion")
+ 'pale': 'out/w1813_pale.json', 'labels_style': {'T’CHUM HAMOSHAV': 'pale'}, 'pale_end': '1915-01-01',
  'pale_fixed': True,
  'key': ['Lubavitch', 'Rostov'],
  # (the Chabad capital, drawn biggest: Lubavitch, then Rostov from when he settles there)

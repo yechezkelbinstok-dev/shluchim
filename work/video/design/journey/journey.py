@@ -826,6 +826,66 @@ def tier_sched(J, stops):
         if len(sch) > 1 or sch[0][1] != 1.0: out[n] = sch
     return out or None
 
+PALETTE = ['#b9d2ac', '#c9d7ec', '#d3e0ef', '#d6e4d0', '#d8e8d0', '#d9d2e4', '#dccbe8', '#dfe6d4', '#e2d4ea', '#e2dcea', '#e4e4d2',
+           '#e6d8c4', '#e6dbe2', '#e6dcef', '#e9e2c4', '#ead8d8', '#ecd6d6', '#ece4d4', '#efd9cf', '#efe0b4', '#efe4d0', '#f0d6c0',
+           '#f0dcc4', '#f0e0cc', '#f0e2c4', '#f0e6d2', '#f1d0c2']
+def auto_tint(J, canvases):
+    """Every country on the map in a colour, and no two that touch in the same one (the owner, Dec 19: "some like France aren't
+    even fucking shaded even if the name doesn't have to be there. Countries next to each other like the low countries also
+    throughout this video wrongly share colors"). The clip's own colours stay where they work; a country with none, or with its
+    neighbour's, gets one of the palette's that none of its neighbours has. A colony keeps its empire's colour (tintOf), and the
+    same land under two names (a country and the state before it) is no pair of neighbours: it keeps one colour across eras.
+    Returns the clip's 'tint' with what is added or changed."""
+    from shapely.geometry import Polygon
+    from shapely.ops import unary_union
+    T = dict(J.get('tint', {}))
+    if J.get('auto_tint') is False: return T
+    keep = set(J.get('tint_keep', []))
+    def tint(n):
+        if n in T: return T[n]
+        if n and '|' in n: return tint(n.split('|')[0])
+        return None
+    root = lambda n: n.split('|')[0]
+    added, changed = [], []
+    for cv in canvases:
+        if not os.path.exists(f'out/{cv}.json'): continue
+        CV = json.load(open(f'out/{cv}.json')); sh = {}
+        for f in CV.get('fills', []) or []:
+            if f.get('n'): sh.setdefault(f['n'], []).extend(f['p'])
+        for e in CV.get('events', []) or []:
+            if e.get('to'): sh.setdefault(e['to'], []).extend(e['p'])
+        G = {}
+        for n, P in sh.items():
+            ps = []
+            for poly in P:
+                try:
+                    q = Polygon(poly[0], poly[1:]).buffer(0)
+                    if q.area > 1: ps.append(q)
+                except Exception: pass
+            if ps: G[n] = unary_union(ps).simplify(1.0)
+        names = sorted(G, key=lambda n: -G[n].area)
+        nb = {n: set() for n in names}
+        for i, a in enumerate(names):
+            ga = G[a].buffer(2.5)
+            for b in names[i + 1:]:
+                if root(a) == root(b) or not ga.intersects(G[b]): continue
+                ov = G[a].intersection(G[b]).area
+                if ov > 0.2 * min(G[a].area, G[b].area): continue        # (the same land under two names: one country across eras)
+                nb[a].add(b); nb[b].add(a)
+        use = {}
+        for n in names:
+            c = tint(n)
+            if c: use[c] = use.get(c, 0) + 1
+        for n in names:                                            # (biggest first: the small one gives way)
+            c = tint(n); taken = {tint(m) for m in nb[n] if tint(m)}
+            if '|' in n and tint(root(n)): continue               # (a colony: its empire's colour)
+            if c and (c not in taken or n in keep): continue
+            free = [p for p in PALETTE if p not in taken] or PALETTE
+            c2 = min(free, key=lambda p: (use.get(p, 0), PALETTE.index(p)))
+            (changed if c else added).append(f'{n} {c or "-"}->{c2}'); T[n] = c2; use[c2] = use.get(c2, 0) + 1
+    if added or changed: print(f'  colours: {len(added)} added, {len(changed)} changed (neighbours alike): ' + '; '.join(changed[:12]), file=sys.stderr)
+    return T
+
 def dots_of(J, px, fidx, NF):
     D = json.load(open(J['dots']))['dots']; out = []
     for lo, la, d, sure in D:
@@ -1475,12 +1535,15 @@ def build(J):
                        # ('line_until': his line alone fades from that date, over 'line_fade' seconds, and his dot stays: a move,
                        #  as his own lines fade once he is there; the owner, Dec 18, the Rebbe and Rebbetzin moving to Berlin)
                        **({'l1': fidx(O['line_until']), 'lf': int(round(O.get('line_fade', 0.8) * FPS))} if O.get('line_until') else {})})
-    return {'canvas': J['canvas'], 'zones': zones, 'fills_add': fills_from(J), 'own': own_from(J), 'others': others, 'towns_add': [[*[round(v_, 1) for v_ in px(lo_, la_)], n_, rk_] for n_, lo_, la_, rk_ in J.get('towns_add', [])], 'rename': rename, 'marks': marks, 'layers': [{k_: v for k_, v in L.items() if k_ in ('canvas', 's', 'x0', 'y0', 'z0')} for L in LAYERS], 'title': J.get('title', ''), 'tint': J.get('tint', {}), 'tint_at': {n_: [[fidx(d_), c_] for d_, c_ in v_] for n_, v_ in J.get('tint_at', {}).items()}, 'stop_date': J.get('stop_date'), 'town_from': town_from, 'town_visit': town_visit, 'name_scale': nsc, 'labels_add': labels_add, 'labels_slide': J.get('labels_slide', []), 'labels_hide': labels_hide, 'zfar': J.get('zfar', 2.5), 'labels_tight': J.get('labels_tight', []), 'labels_small': J.get('labels_small', []), 'town_zoom_slack': J.get('town_zoom_slack'), 'label_xy': label_xy, 'countries_more': countries_more, 'country_alts': country_alts, 'country_area': country_area, 'labels_until': labels_until, 'year_until': J.get('year_until'), 'full_dates': J.get('full_dates'), 'name_zone': nz, 'name_full': J.get('name_full', []), 'sides': {n_: (v_ if isinstance(v_, int) else [[fidx(d_), s_] for d_, s_ in v_]) for n_, v_ in J.get('sides', {}).items()}, 'month_only': J.get('month_only'), 'borders_base': J.get('borders_base', []),
+    return {'canvas': J['canvas'], 'zones': zones, 'fills_add': fills_from(J), 'own': own_from(J), 'others': others, 'towns_add': [[*[round(v_, 1) for v_ in px(lo_, la_)], n_, rk_] for n_, lo_, la_, rk_ in J.get('towns_add', [])], 'rename': rename, 'marks': marks, 'layers': [{k_: v for k_, v in L.items() if k_ in ('canvas', 's', 'x0', 'y0', 'z0')} for L in LAYERS], 'title': J.get('title', ''), 'tint': auto_tint(J, [J['canvas']] + [L['canvas'] for L in LAYERS]), 'tint_at': {n_: [[fidx(d_), c_] for d_, c_ in v_] for n_, v_ in J.get('tint_at', {}).items()}, 'stop_date': J.get('stop_date'), 'town_from': town_from, 'town_visit': town_visit, 'name_scale': nsc, 'labels_add': labels_add, 'labels_slide': J.get('labels_slide', []), 'labels_hide': labels_hide, 'zfar': J.get('zfar', 2.5), 'labels_tight': J.get('labels_tight', []), 'labels_small': J.get('labels_small', []), 'town_zoom_slack': J.get('town_zoom_slack'), 'label_xy': label_xy, 'countries_more': countries_more, 'country_alts': country_alts, 'country_area': country_area, 'labels_until': labels_until, 'year_until': J.get('year_until'), 'full_dates': J.get('full_dates'), 'name_zone': nz, 'name_full': J.get('name_full', []), 'sides': {n_: (v_ if isinstance(v_, int) else [[fidx(d_), s_] for d_, s_ in v_]) for n_, v_ in J.get('sides', {}).items()}, 'month_only': J.get('month_only'), 'borders_base': J.get('borders_base', []),
             'path': [[round(p[0], 1), round(p[1], 1)] for p in path], 'pathd': [round(p[2], 1) for p in path],
             # ('dots': the Chabad houses, each spot from the day its first center began (world_dots.py), growing in on its day;
             #  'states_style': [alpha, width] of the US state lines, stronger once shluchim go to every state)
             **({'dots': dots_of(J, px, fidx, len(dates))} if J.get('dots') else {}),
             **({'states_style': J['states_style']} if J.get('states_style') else {}),
+            # ('town_win': {town: (from, to)}: a town named only between those dates, a clip with no journey of his own, where
+            #  'town_at' (by the distance along his way) cannot tell one moment from another: the world piece)
+            **({'town_win': {n_: [fidx(a_), fidx(b_)] for n_, (a_, b_) in J['town_win'].items()}} if J.get('town_win') else {}),
             # (no journey of his own, nesius: his dot stays where he lives)
             **({'home': [round(v, 1) for v in px(*P[J['hq'][0][1]])]} if not path and J.get('hq') else {}),
             # ('route_fade': [hold, fade] seconds: each trip's line goes away once he is there, in a clip of separate trips years apart
