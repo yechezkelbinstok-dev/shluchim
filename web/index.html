@@ -547,21 +547,17 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
 #card .cc-vaad:has(details.vaad-ph[open]) { align-items: flex-start; }
 #card .cc-vaad:has(details.vaad-ph[open]) .cc-hive { display: none; }
 #card .cc-vaad:has(details.vaad-ph[open]) .cc-vtext { flex: 1; }
-/* a head shliach who heads his vaad (Colorado): the vaad a box, its name on the edge, him in it at the top and its other
-   members under him; his face alone, ringed, by his name once they are opened */
+/* a head shliach who heads his vaad (Colorado): the vaad a box, its name on the edge; opened, his name above the list
+   gives way to his row in it, the same size as the others' (his face ringed), his title above his name */
 #card .cc-vframe { min-width: 0; margin: 2px 0 8px; padding: 4px 9px 9px; border: 1.5px solid color-mix(in srgb, var(--t) 60%, var(--panel-line));
   border-radius: 12px; background: color-mix(in srgb, var(--t) 8%, var(--panel)); }
 #card .cc-vframe > legend { padding: 0 5px; margin-inline-start: -2px; color: color-mix(in srgb, var(--t) 40%, var(--ink)); font: 600 12px/1.3 var(--font-ui); }
 #card .cc-vframe .cc-vaad { margin-bottom: 0; gap: 12px; }
-#card .cc-hv .cc-hv-me { display: none; flex: none; width: 44px; height: 44px; border-radius: 50%; object-fit: cover; background: var(--panel);
-  box-shadow: 0 0 0 2px var(--panel), 0 0 0 3.5px color-mix(in srgb, var(--t) 75%, var(--ink) 25%), 0 1px 4px rgba(0,0,0,.2); }
-#card .cc-hv:has(details.vaad-ph[open]) .cc-hv-me { display: block; }
-/* opened, his row the same size as theirs (owner, Dec 19: "his card thingy is much bigger than all theirs"): his face as
-   theirs, ringed; his name as theirs; their rows in one column with his */
-#card .cc-hv:has(details.vaad-ph[open]) { gap: 10px; }
-#card .cc-hv:has(details.vaad-ph[open]) .cc-hv-me { width: 32px; height: 32px; margin-top: 3px; }
-#card .cc-hv:has(details.vaad-ph[open]) .cc-vtext > b { font-size: 14px; }
-#card .cc-hv details.vaad-ph ul { margin-inline-start: -42px; }
+#card .cc-hv:has(details.vaad[open]) .cc-vtext > .lbl, #card .cc-hv:has(details.vaad[open]) .cc-vtext > b { display: none; }
+#card .cc-hv:has(details.vaad[open]) .cc-vtext details.vaad { margin-top: 0; }
+#card .cc-hv details.vaad-ph li.hd .vm-ph { width: 32px; height: 32px; margin-inline: 0; }
+#card details.vaad .vm-lbl { display: block; color: var(--muted); font: 700 10px/1.4 var(--font-map); letter-spacing: .08em; text-transform: uppercase; }
+:root[lang="he"] #card details.vaad .vm-lbl { font-size: 11px; letter-spacing: 0; }
 #card details.vaad-ph ul { display: grid; gap: 8px; margin: 10px 0 2px; padding: 0; list-style: none; }
 #card details.vaad-ph li.vm { display: flex; flex-direction: row; align-items: center; gap: 10px; color: var(--ink); }
 #card details.vaad-ph .vm-ph { flex: none; width: 32px; height: 32px; border-radius: 50%; object-fit: cover; background: var(--tile);
@@ -4147,7 +4143,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
   // With its members' faces (`photos`: a vaad that leads, Florida, New Jersey) it opens to a row per member, his photo by
   // his name and town (owner, Nov 5: "once you click to expand the va'ad then the layout should change to each member of
   // the vaad with their pic"); the honeycomb gives way to it (CSS, details.vaad-ph)
-  function membersHTML(s, line, photos = null) {
+  function membersHTML(s, line, photos = null, me = null, meLbl = '') {
     if (!s.vaadMembers || !s.vaadMembers.length) return `<p>${line}</p>`;
     const town = (m) => {
       if (!m.town) return '';
@@ -4167,9 +4163,9 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
       return p ? `<img class="vm-ph" src="${p.file}" alt="">` : `<span class="vm-ph vm-av">${esc(initials(firstOf(m), lastOf(m)))}</span>`; };
     // the chairman's role as a small tag by his name; the alternate's in the grey line under it, with his town
     const row = (m) => { const sub = [alt(m) ? role(m) : '', m.town ? esc(town(m)) : ''].filter(Boolean).join(' · ');
-      return `<li class="vm${alt(m) ? ' alt' : ''}${m.role === 'Head' ? ' hd' : ''}">${face(m)}<span class="vm-t"><span class="vm-n"><b>${esc(personName(m))}</b>${
-        m.role && !alt(m) ? `<span class="vm-role">${role(m)}</span>` : ''}</span>${sub ? `<span class="vm-town">${sub}</span>` : ''}</span></li>`; };
-    const item = photos ? row : (m) => `<li${alt(m) ? ' class="alt"' : ''}>${esc(personName(m))}${m.role ? ` <span class="meta">(${role(m)})</span>` : ''}${m.town ? `<span class="meta"> · ${esc(town(m))}</span>` : ''}</li>`;
+      return `<li class="vm${alt(m) ? ' alt' : ''}${m.role === 'Head' ? ' hd' : ''}">${face(m)}<span class="vm-t">${m === me ? `<span class="vm-lbl">${meLbl}</span>` : ''}<span class="vm-n"><b>${esc(personName(m))}</b>${
+        m.role && !alt(m) && m !== me ? `<span class="vm-role">${role(m)}</span>` : ''}</span>${sub ? `<span class="vm-town">${sub}</span>` : ''}</span></li>`; };
+    const item = photos ? row : (m) => `<li${alt(m) ? ' class="alt"' : ''}>${esc(personName(m))}${m === me ? ` <span class="meta">(${meLbl})</span>` : m.role ? ` <span class="meta">(${role(m)})</span>` : ''}${m.town ? `<span class="meta"> · ${esc(town(m))}</span>` : ''}</li>`;
     const items = [...s.vaadMembers.filter((m) => !alt(m)), ...s.vaadMembers.filter(alt)].map(item).join('');
     return `<details class="vaad${photos ? ' vaad-ph' : ''}"><summary>${line}</summary><ul>${items}</ul></details>`;
   }
@@ -4203,18 +4199,17 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
       membersHTML(s, n ? `${n} ${HE ? 'חברים' : 'members'}` : (HE ? 'חברים' : 'Members'), ph)}</div></div>`;
   }
   // a head shliach who heads his vaad himself (Colorado's Mendel Popack). Owner, Dec 19: a "Head" tag by his name with a
-  // separate "Head shliach" line "makes no ... sense since he's also va'ad head"; any tag by him is no better; him on top
-  // with the vaad under him "makes as if he doesn't sit on the vaad". So the vaad is a box, its name on the box's edge, and
-  // he sits in it, at its top, named once with his head shliach title as on any card; the box's other members under him
-  // ("4 more members", which opens to them). Its faces round his own where his photo would be; opened, his face alone
+  // separate "Head shliach" line "makes no ... sense since he's also va'ad head"; him on top with the vaad under him "makes
+  // as if he doesn't sit on the vaad"; "the whole thing should be collectively collapsible like any vaad". So the vaad is a
+  // box, its name on the box's edge; closed, its faces (his in the middle), his head shliach title and name, and "5
+  // members" as any vaad has; opened, all its members in one list, his row first, as theirs (his face ringed), his title
+  // above his name, no tag by it; his name above the list goes, so he is named once
   const ownVaadHead = (s) => (s.vaadMembers || []).find((m) => m.role === 'Head' && `${m.firstName} ${m.lastName}` === (s.headEn || s.headShliach));
   function headVaadBlock(s, t) {
-    const me = ownVaadHead(s), others = { ...s, vaadMembers: s.vaadMembers.filter((m) => m !== me) };
-    const n = others.vaadMembers.filter((m) => m.role !== 'Alternate').length;
-    const ph = (photosOn && VAAD_PHOTOS[s.id]) || null, mine = ph && ph.find((p) => p.name && p.name.includes(me.lastName));
-    return `<fieldset class="cc-vframe" style="--t:${t}"><legend>${esc(s.vaad)}</legend><div class="cc-vaad cc-hv">${ph ? hiveHTML(s, t) : ''}${
-      mine ? `<img class="cc-hv-me" src="${mine.file}" alt="">` : ''}<div class="cc-vtext"><span class="lbl">${esc(s.headTitle || tr('Head shliach'))}</span><b>${headHTML(s.headShliach)}</b>${
-      membersHTML(others, HE ? `ועוד ${n} חברים` : `${n} more members`, ph)}</div></div></fieldset>`;
+    const me = ownVaadHead(s), n = s.vaadMembers.filter((m) => m.role !== 'Alternate').length;
+    const ph = (photosOn && VAAD_PHOTOS[s.id]) || null, lbl = esc(s.headTitle || tr('Head shliach'));
+    return `<fieldset class="cc-vframe" style="--t:${t}"><legend>${esc(s.vaad)}</legend><div class="cc-vaad cc-hv">${ph ? hiveHTML(s, t) : ''}<div class="cc-vtext"><span class="lbl">${lbl}</span><b>${headHTML(s.headShliach)}</b>${
+      membersHTML(s, `${n} ${HE ? 'חברים' : 'members'}`, ph, me, lbl)}</div></div></fieldset>`;
   }
   // the head shliach's mark on the "שליח ראשי:" line (owner, Nov 5: "the person icon next to shliach rooshi - maybe make a
   // custom one with like a hat and stuff? Still exact same minimalist style"): a fedora over a bearded face, drawn as
