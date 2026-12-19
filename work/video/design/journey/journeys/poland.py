@@ -57,7 +57,10 @@ JOURNEY = {
  # Liadi in 1801: the owner, Dec 18, "It should ... turn big off frame")
  'hq': [('1930-09-08T00:00', 'Riga'), ('1933-08-22T08:00', 'Warsaw'), ('1935-07-02T11:00', 'Otvotsk'), ('1940-03-11T12:00', 'New York')],
  'tint': TINT,
- 'tint_at': {'Germany': [(WAR, '#8e9cb6')], 'Nazi Germany': [(WAR, '#8e9cb6')], 'Danzig': [(WAR, '#8e9cb6')]},
+ # (Germany's war colour from the day Hitler comes to power, 30 Jan 1933, as the caption tells of it, not from the eve of the war:
+ #  the owner, Dec 19, "Why does German color suddenly change ... Maybe to change when Nazis take over"; Danzig from the war, when
+ #  it is annexed)
+ 'tint_at': {'Germany': [('1933-01-30T12:00', '#8e9cb6')], 'Nazi Germany': [('1933-01-30T12:00', '#8e9cb6')], 'Danzig': [(WAR, '#8e9cb6')]},
  # the country names of the later views as pl1939 has them (GERMANY, POLAND and SOVIET UNION: 'labels_add')
  'label_xy': {'WHITE RUSSIA': (28.69, 54.08),
 
@@ -74,7 +77,7 @@ JOURNEY = {
  # go to the middle of each country as the trip of 1933 shows it (the owner, Dec 16, of that picture: "Why can't you just
  # get the names right": POLAND stood in the north of Poland, by the line from Riga; SOVIET UNION's S stood in Poland; GERMANY
  # in the north of Germany); SOVIET UNION in two lines, as one line it had no room between the border and the right edge)
- 'labels_until': {},
+ 'labels_until': {'GERMANY': '1933-01-30T12:00'},
  # (LATVIA and LITHUANIA where rr1930 leaves them, in the middle of each; in 1937, the camera close on Otvotsk, to where
  # they keep clear of the war's lines and names at its views further out: LATVIA in Latgale, as Riga is near the top of the
  # picture then, its name on the right, LITHUANIA east of the line from Berlin to Riga of Dec 1939, Lithuania with Vilna
@@ -95,7 +98,7 @@ JOURNEY = {
                 ('POLAND', 21.4, 53.08, '1930-09-08T00:00', [(GLIDE, 22.3, 50.88), ('1937-01-01T00:00', 21.78, 50.959)], '1939-09-28T12:00'),
                 ('SOVIET UNION', 29.0, 53.15, '1930-09-08T00:00', [], GLIDE),
                 ('SOVIET\nUNION', 30.1, 52.3, GLIDE),
-                ('NAZI GERMANY', 12.6, 51.45, WAR),
+                ('NAZI GERMANY', 12.6, 51.45, '1933-01-30T12:00'),   # (named so with its colour, from Hitler's coming to power)
                 # (in what becomes the General Government, between Otvotsk's name over it and the caption under it, from the
                 #  start: it had come in further west (20.9, 51.3) and glided here on 26 Oct, on the picture as the camera
                 #  pulled out to the north)
