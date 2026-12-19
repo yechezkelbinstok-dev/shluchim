@@ -58,6 +58,11 @@ Read this whole file before doing anything. It is kept short on purpose: only wh
 - **Backlog (owner, Dec 19):** "continuously show the tomchei tmimim branches branching out but not to do it in a way that
   makes it like the main thing over the Rebbeim": research the branches and their founding years (1897 Lubavitch on), then
   propose a low-key look (small marks) before building.
+- **Owner, Dec 19, on the Oct 1915 view (Galicia circled, "Da fuck is goin on here"):** three things mix there: Austria-Hungary's
+  own Galicia (light khaki), the Russian Poland land Austria took in 1915 (darker, hatched khaki, Lublin), and the strip of east
+  Galicia Russia still held (green, 'Held by Russia', by Tarnopol), plus the 1815 map's old Kingdom of Poland line. Done: GALICIA's
+  name hidden in rashab. Proposed, waiting for the owner: drop the old 1815 lines inside the held areas, make the two khakis
+  clearly different (own land plain, held land hatched), keep or drop the Russian-held strip.
 - **Still open from the owner's Dec 19 notes (stopped mid-way, offer once):** Brindisi named in 1929 (not needed), the Riga
   freeze 1930-33 and something flashing by the date, POLAND placed at the top in rr1930.
 
