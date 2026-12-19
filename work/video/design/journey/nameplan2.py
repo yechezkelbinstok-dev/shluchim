@@ -83,7 +83,8 @@ for spec in CFG['names']:
     for f in range(F0, F1):
         if not segs or segs[-1][0] != nev[f]: segs.append([nev[f], f, f + 1])
         else: segs[-1][2] = f + 1
-    GS = {k: unary_union([state(k).get(n, Polygon()) for n in FILLS]) for k, a, e in segs}
+    # (the fills of one name joined, the seams between them closed: Moldavia and the Ottoman Empire, Austria and Hungary)
+    GS = {k: (lambda g: g.buffer(3).buffer(-3) if len(FILLS) > 1 and not g.is_empty else g)(unary_union([state(k).get(n, Polygon()) for n in FILLS])) for k, a, e in segs}
     if all(g.is_empty for g in GS.values()): print(NAME, ': no land'); continue
     U = unary_union([g for g in GS.values() if not g.is_empty])
     # how much of the picture it covers, every half second
@@ -132,7 +133,7 @@ for spec in CFG['names']:
         on = (X + HW > -40) & (X - HW < 1960) & (Y + DN > -40) & (Y - UP < 1120)
         anyon = (X + HW > 0) & (X - HW < 1920) & (Y + DN > 0) & (Y - UP < 1080)
         whole = (X - HW >= 0) & (X + HW <= 1920) & (Y - UP >= 0) & (Y + DN <= 1080)
-        still = np.r_[False, np.abs(np.diff(X)) + np.abs(np.diff(Y)) < 1.3]
+        spd = np.r_[0.0, np.abs(np.diff(X)) + np.abs(np.diff(Y))]; still = np.r_[False, spd[1:] < 1.3]
         def meets(rows):
             fo = rows[:, 0].astype(int); m = (X[fo] - HW - 4 < rows[:, 3]) & (X[fo] + HW + 4 > rows[:, 1]) & (Y[fo] - UP - 4 < rows[:, 4]) & (Y[fo] + DN + 4 > rows[:, 2])
             out = np.zeros(NF + STEPF + 1, bool)
@@ -141,9 +142,16 @@ for spec in CFG['names']:
         bad = meets(OBn) & on
         cut = (anyon & ~whole & still) | (meets(TX) & still & on)
         out_ = np.zeros(NF, bool)
+        OFS = np.array([0, 4, 8, 14, 22, 34, 50, 75, 110, 160, 240])
         for k, a, e in segs:
-            h = hr_at(k, x, y); hv = min(h, hr_at(k, x, y - UP / max(sz[a:e].min(), .05) * .5), hr_at(k, x, y + DN / max(sz[a:e].min(), .05) * .5)) if h >= 0 else -1
-            out_[a:e] = whole[a:e] & (HW * 0.92 / sz[a:e] > hv)
+            h = hr_at(k, x, y)
+            if h < 0: out_[a:e] = whole[a:e]; continue
+            # (the line through the middle and, at the zoom of each frame, the lines through the top and the foot of the letters)
+            hu = np.array([min(h, hr_at(k, x, y - o), hr_at(k, x, y + o)) for o in OFS])
+            ix = np.minimum(np.searchsorted(OFS, max(UP, DN) * 0.6 / sz[a:e]), len(OFS) - 1)
+            # (counted with the camera at rest or slow: zooming out fast, a name may reach over a border for a moment)
+            out_[a:e] = whole[a:e] & (HW * 0.92 / sz[a:e] > hu[ix]) & (spd[a:e] < 3.0)
+            if os.environ.get('DBGXY') == '%d,%d' % (x, y) and a <= DBGT < e: print('  inside', var, k, h, list(hu), HW, sz[DBGT], ix[DBGT - a])
         thru = np.zeros(NF, bool); Rm = np.hypot(P[:, 0] - x, P[:, 1] - y) < (HW + 20) / max(sz[F0:F1].min(), 0.2)
         if Rm.any():
             pp, pd = P[Rm], PD[Rm]
@@ -164,7 +172,9 @@ for spec in CFG['names']:
             runs.append((f, e, ok, float((W8[f:e] * whole[f:e]).sum())))
             if DBGN == NAME and f <= DBGT < e and whole[DBGT]:
                 rs = []
-                if cl: rs.append('cut')
+                if cl:
+                    ix2 = np.flatnonzero(np.diff(np.r_[0, c.astype(np.int8), 0])); L2 = ix2[1::2] - ix2[::2]; k2 = int(np.argmax(L2))
+                    rs.append('cut %.1f-%.1f' % ((f + ix2[::2][k2]) / 60, (f + ix2[1::2][k2]) / 60))
                 if bad[f:e].any(): rs.append('names %.0f-%.0f' % (np.flatnonzero(bad[f:e])[0] / 60 + f / 60, np.flatnonzero(bad[f:e])[-1] / 60 + f / 60))
                 if thru[f:e].sum() > 30: rs.append('route')
                 if out_[f:e].sum() > 60: rs.append('outside %d' % out_[f:e].sum())

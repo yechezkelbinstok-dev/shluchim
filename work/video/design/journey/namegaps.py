@@ -30,7 +30,7 @@ for f in range(0, NF, 120):
     cx, cy, s, *r = C['frames']['cam'][f]; rot = r[0] if r else 0; c, sn = math.cos(rot), math.sin(rot)
     def m2s(x, y): dx, dy = x - cx, y - cy; return 960 + s * (c * dx - sn * dy), 540 + s * (sn * dx + c * dy)
     fd = min(DR, key=lambda k: abs(k - f)); drawn = [n for n in DR[fd]['n'] if n[1] in ('country', 'add', 'region')] if fd is not None else []
-    names = {n[0].replace('\n', ' ') for n in drawn}
+    names = {n[0].replace('\n', ' ').replace('– ', '–').replace('- ', '-') for n in drawn}
     for n, g in G.items():
         if g.is_empty: continue
         sg = unary_union([Polygon([m2s(x, y) for x, y in q.exterior.coords]).buffer(0) for q in getattr(g, 'geoms', [g]) if q.geom_type == 'Polygon'])

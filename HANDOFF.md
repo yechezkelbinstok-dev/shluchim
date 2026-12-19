@@ -5,6 +5,21 @@ Read this whole file before doing anything. It is kept short on purpose: only wh
 
 ## 0. Dec 19 (read first)
 
+### COUNTRY NAMES OVERHAUL (Dec 19, the owner: "You really need a name label systemic overhaul"; "make Poland Lithuania work")
+- journey/nameplan2.py plans EVERY country name of a piece at once: spots in the middle of the country's part on the picture,
+  inside it (letters' line, at each frame's zoom), clear of drawn names, route, date and standing captions; never cut off still;
+  hand-overs between spots ONLY while both are off the picture (no fades/pops); smaller (21px) and two-line forms
+  (POLAND–\nLITHUANIA, RUSSIAN\nEMPIRE...) where the full name does not fit. Config per piece: journeys/names/cfg/CLIP.json
+  (names, fills, from/until, two-line form, min share of picture). Output journeys/names/CLIP.json, read by journey.py
+  with_names() (replaces the piece's own labels_add for those names, hides the map's own); each entry carries 'show' windows =
+  the only stretches journey.html may name it in (L.wins).
+- Pipeline: bash $S/jw/planclip.sh CLIP (build, dumpdraw, plan, buildchain2, dumpdraw, namegaps). Pieces in order
+  (the start of each follows the end of the one before: 'prev' in the config). Part 1 run Dec 19: alter_rebbe first, then
+  $S/jw/chain_rest.sh for mitteler..frierdiker (logs $S/pc_CLIP.log).
+- Alter Rebbe first result: POLAND–LITHUANIA 130 of 162 s named (was ~96), RUSSIAN EMPIRE 247/339. Mohilev views lowered so
+  the OTTOMAN EMPIRE fits over Moldavia (owner asked). Next: the same configs for part 2 and part 3 pieces.
+
+
 - **This round only (owner, Dec 19; not a standing rule):** the owner allowed rendering each part once all of that part's
   backlog is fixed (part 1, then 2, then 3), so something is done if usage runs out. Otherwise:
   **NOTHING IS TO BE RENDERED until the owner says so** (owner, Dec 19: "DON'T RENDER ANYTHING TILL I FUCKING SAY").
