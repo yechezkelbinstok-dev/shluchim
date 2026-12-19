@@ -52,6 +52,9 @@ def border_lines(F, k, fills=None):
         if len(keep) < len(groups[g]): G[g] = unary_union(keep) if keep else None
     for h, q in moved: G[h] = G[h].union(q) if G.get(h) is not None else q
     G = {g: v for g, v in G.items() if v is not None and not v.is_empty}
+    # (polygons only: a union that left a stray line or point is a collection, which has no outline)
+    G = {g: unary_union([q for q in getattr(v, 'geoms', [v]) if q.geom_type in ('Polygon', 'MultiPolygon')]) for g, v in G.items()}
+    G = {g: v for g, v in G.items() if not v.is_empty}
     lines = unary_union([G[g].boundary.intersection(unary_union([G[h] for h in G if h != g]).buffer(tol)) for g in G])
     coast = landA.boundary                                                          # (lakes kept: a border may run through one)
     lines = lines.difference(coast.buffer(6.7 * k)).intersection(box(-50, -50, W + 50, H + 50))   # 6.7 km: as merge_borders' 0.06 deg
