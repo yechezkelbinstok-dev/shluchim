@@ -271,11 +271,12 @@
     "page": "https://www.federation.org.uk/people/rabbi-menachem-junik/",
     "image": "https://www.federation.org.uk/wp-content/uploads/2017/07/rabbi-Junik-1-1.jpg",
     "crop": {
-     "cx": 0.5,
-     "cy": 0.4565,
-     "side": 0.7502
+     "cx": 0.488,
+     "cy": 0.315,
+     "side": 0.56
     },
-    "note": "the Federation of Synagogues' page on him (Beis Gavriel), July 2017"
+    "keep": true,
+    "note": "the Federation of Synagogues' page on him (Beis Gavriel), July 2017; cropped closer Dec 19 (owner: 'way too zoomed out of their faces')"
    },
    {
     "file": "img/vaad/united-kingdom-katz.jpg",
@@ -298,10 +299,11 @@
     "image": "https://media.licdn.com/dms/image/v2/D4E03AQHzH35VTuX-2g/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1694705904913?e=2147483647&v=beta&t=hZVgu60-Xq2XGV9I8quMhOfRS53tI4elmY3qHels2-s",
     "crop": {
      "cx": 0.5,
-     "cy": 0.5,
-     "side": 1.0
+     "cy": 0.31,
+     "side": 0.58
     },
-    "note": "his LinkedIn photo (Sep 2023, 200 px); Islington Now's March 2024 copy of it (islingtonnow.co.uk) wouldn't download"
+    "keep": true,
+    "note": "his LinkedIn photo (Sep 2023, 200 px), cropped closer Dec 19 (owner: 'way too zoomed out of their faces'); Islington Now's March 2024 copy of it (islingtonnow.co.uk) wouldn't download"
    },
    {
     "file": "img/vaad/united-kingdom-lew.jpg",
