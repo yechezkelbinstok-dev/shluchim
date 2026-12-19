@@ -5,7 +5,7 @@
 # It opens on 6f's last picture (New York harbour, the 'carry' of 6f's ship line), and while the two years to 1949 go by (the
 # year alone on the date) the camera pulls out once to the whole of it: New York on the left, Eretz Yisroel on the right, France
 # and Morocco between. From there it does not move: one steady picture for the five years, nothing coming or going on it but the
-# two shluchim's lines.
+# two shluchim's dots, each growing in on the town he went to as he gets there (no lines: the owner, Dec 19).
 # The map: m1950, the same Mercator as 6c-6f (lon_0=-25, k=0.25) with the borders of June 1950 (CShapes, work/history/
 # cshapes_sets.py C1950=1950-06-01): Israel and Jordan as the 1949 armistice left them (the West Bank and Gaza drawn in
 # Jordan's and Egypt's colours, unnamed), the two Germanys, Morocco a French protectorate with the Spanish zone and Tangier.
@@ -17,9 +17,8 @@
 # with the city's Rav, Rabbi Refael Baruch Toledano (Chabadpedia; Torah Recordings; Derher, Tishrei 5778, has "by the beginning
 # of Sivan"); Yud Shevat 5711; Reb Shlomo Matusof, in Marseille for the Lubavitch office in Europe, set out with his wife for
 # Casablanca in early 1951 (Chabad.org, "A Chassid Riding a Donkey": February 1951; the timeline: Shevat 5711).
-# Not recorded, so not shown as known: how either of them travelled (ship, train or plane). Each line is drawn as a plain bow
-# from the town he set out from to the one he came to, not along any road, sea lane or flight path; the day each set out (the
-# date shows only the month while their lines are drawn).
+# Not recorded: how either of them travelled (ship, train or plane), and the day each set out (the date shows only the month
+# then). Neither way is drawn: a dot in the shluchim's blue on the town he came to, from when he is there.
 import math
 NY, KFAR = 'New York', 'Kfar Chabad'
 PARIS, MEKNES, MARSEILLE, CASA = (2.352, 48.857), (-5.555, 33.895), (5.37, 43.30), (-7.59, 33.57)
@@ -76,10 +75,13 @@ JOURNEY = {
  'heb_sunset': True,
  'legs': [],
  # (the two shluchim's lines, each drawn from the town he set out from as he goes, with no dot of its own: see the notes above)
- 'others': [dict(legs=[dict(a='Paris', b='Meknes', mode='bow', via=_bow(PARIS, MEKNES, -0.36), dep='1950-02-07T18:00', arr='1950-05-01T00:00')],
-                 places={'Paris': PARIS, 'Meknes': MEKNES}, col=SHLIACH, nodot=True, **{'from': '1950-02-01T00:00'}),
-            dict(legs=[dict(a='Marseille', b='Casablanca', mode='bow', via=_bow(MARSEILLE, CASA, 0.05), dep='1951-01-25T00:00', arr='1951-02-04T00:00')],
-                 places={'Marseille': MARSEILLE, 'Casablanca': CASA}, col=SHLIACH, nodot=True, **{'from': '1951-01-01T00:00'})],
+ # (the two shluchim as a dot each in the shluchim's blue, at the town he went to, from when he is there: no line from where he
+ #  set out (the owner, Dec 19, of the lines to Morocco: "DITCH THE FUCKING LINES ... REPRESENT THEM WITH SOME OTHER WAY LIKE
+ #  DOT"); in 1950-51 (nesius) each dot grows in on its town as he arrives, with the caption ('grow', seconds)
+ 'others': [dict(legs=[dict(a='Meknes', b='Meknes', mode='stay', dep='1950-05-01T00:00', arr='1950-05-01T00:00')],
+                 places={'Meknes': MEKNES}, col=SHLIACH, grow=0.8, **{'from': '1950-05-01T00:00'}),
+            dict(legs=[dict(a='Casablanca', b='Casablanca', mode='stay', dep='1951-02-04T00:00', arr='1951-02-04T00:00')],
+                 places={'Casablanca': CASA}, col=SHLIACH, grow=0.8, **{'from': '1951-02-04T00:00'})],
  'end': '1952-06-01T00:00',
  # (the dates: the year alone between the captions; the full date for the captions that have a day; the month while a line is
  #  drawn and for Shevat 5711, whose day is not recorded)

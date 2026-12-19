@@ -1024,7 +1024,7 @@ function draw(t) {
       if (i < sg.pts.length) { const u = (dd - sg.cum[i - 1]) / Math.max(1e-9, sg.cum[i] - sg.cum[i - 1]);
         pts.push(W2S(lerp(sg.pts[i - 1][0], sg.pts[i][0], u), lerp(sg.pts[i - 1][1], sg.pts[i][1], u))); }
       lines.push(pts); at = pts[pts.length - 1]; }
-    return { at, lines, col: o.col || ROUTE, nodot: o.nodot, a: o.fade && f >= o.f1 ? 1 - ease((f - o.f1) / o.fade) : 1,
+    return { at, lines, col: o.col || ROUTE, nodot: o.nodot, a: o.fade && f >= o.f1 ? 1 - ease((f - o.f1) / o.fade) : 1, gs: o.grow ? ease(Math.min(1, Math.max(0, f - o.f0) / o.grow)) : 1,
       la: o.l1 != null && f >= o.l1 ? Math.max(0, 1 - ease(Math.min(1, (f - o.l1) / Math.max(1, o.lf)))) : 1 }; });
   for (const o of OTH) for (const pts of o.lines) { if (pts.length < 2 || o.a * o.la < 0.01) continue; g.save(); g.globalAlpha = o.a * o.la; g.lineCap = 'round'; g.lineJoin = 'round';
     g.shadowColor = 'transparent'; g.strokeStyle = 'rgba(250,247,240,0.6)'; g.lineWidth = 10; line(g, pts); g.stroke();
@@ -1039,8 +1039,9 @@ function draw(t) {
     g.fillStyle = '#fbf9f4'; g.beginPath(); g.arc(x, y, st.dot, 0, 7); g.fill(); g.shadowColor = 'transparent';
     g.fillStyle = townish(L) ? 'rgba(33,29,26,0.8)' : INK; g.beginPath(); g.arc(x, y, townish(L) ? st.dot * 0.75 : st.dot * 0.58, 0, 7); g.fill(); g.restore(); }
   // (someone else's dot under his own, so where the two are at one place it is one dot: the Rebbe at Riga, frierdiker_rebbe)
-  for (const o of OTH) { if (o.nodot) continue; const [x, y] = o.at; g.save(); g.shadowColor = 'rgba(0,0,0,0.35)'; g.shadowBlur = 5; g.fillStyle = '#fbf9f4'; g.beginPath(); g.arc(x, y, 9.5, 0, 7); g.fill();
-    g.shadowColor = 'transparent'; g.fillStyle = o.col; g.beginPath(); g.arc(x, y, 7, 0, 7); g.fill(); g.fillStyle = '#fbf9f4'; g.beginPath(); g.arc(x, y, 2.6, 0, 7); g.fill(); g.restore(); }
+  // (a dot that grows in on its town, 'grow': the shluchim, nesius)
+  for (const o of OTH) { if (o.nodot || o.gs < 0.01) continue; const [x, y] = o.at, k = o.gs; g.save(); g.shadowColor = 'rgba(0,0,0,0.35)'; g.shadowBlur = 5; g.fillStyle = '#fbf9f4'; g.beginPath(); g.arc(x, y, 9.5 * k, 0, 7); g.fill();
+    g.shadowColor = 'transparent'; g.fillStyle = o.col; g.beginPath(); g.arc(x, y, 7 * k, 0, 7); g.fill(); g.fillStyle = '#fbf9f4'; g.beginPath(); g.arc(x, y, 2.6 * k, 0, 7); g.fill(); g.restore(); }
   if (CA > 0.004 && !C1) { const [x, y] = W2S(...C.carry.dot); g.save(); g.globalAlpha = CA; g.shadowColor = 'rgba(0,0,0,0.35)'; g.shadowBlur = 5; g.fillStyle = '#fbf9f4'; g.beginPath(); g.arc(x, y, 9.5, 0, 7); g.fill();
     g.shadowColor = 'transparent'; g.fillStyle = C.carry.dot_col || ROUTE; g.beginPath(); g.arc(x, y, 7, 0, 7); g.fill(); g.fillStyle = '#fbf9f4'; g.beginPath(); g.arc(x, y, 2.6, 0, 7); g.fill(); g.restore(); }
   // (and his own dot, with the name of the place he starts from, comes in as that one goes)

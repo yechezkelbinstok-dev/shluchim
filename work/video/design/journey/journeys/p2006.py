@@ -58,10 +58,13 @@ JOURNEY = {
  'heb_sunset': True,
  'legs': [],
  # (6g's two lines, as they stand at its end)
- 'others': [dict(legs=[dict(a='Paris', b='Meknes', mode='bow', via=_bow(PARIS, MEKNES, -0.36), dep='1950-02-07T18:00', arr='1950-05-01T00:00')],
-                 places={'Paris': PARIS, 'Meknes': MEKNES}, col=SHLIACH, nodot=True, **{'from': '1950-02-01T00:00'}),
-            dict(legs=[dict(a='Marseille', b='Casablanca', mode='bow', via=_bow(MARSEILLE, CASA, 0.05), dep='1951-01-25T00:00', arr='1951-02-04T00:00')],
-                 places={'Marseille': MARSEILLE, 'Casablanca': CASA}, col=SHLIACH, nodot=True, **{'from': '1951-01-01T00:00'})],
+ # (the two shluchim as a dot each in the shluchim's blue, at the town he went to, from when he is there: no line from where he
+ #  set out (the owner, Dec 19, of the lines to Morocco: "DITCH THE FUCKING LINES ... REPRESENT THEM WITH SOME OTHER WAY LIKE
+ #  DOT"); in 1950-51 (nesius) each dot grows in on its town as he arrives, with the caption ('grow', seconds)
+ 'others': [dict(legs=[dict(a='Meknes', b='Meknes', mode='stay', dep='1950-05-01T00:00', arr='1950-05-01T00:00')],
+                 places={'Meknes': MEKNES}, col=SHLIACH, grow=0.8, **{'from': '1950-05-01T00:00'}),
+            dict(legs=[dict(a='Casablanca', b='Casablanca', mode='stay', dep='1951-02-04T00:00', arr='1951-02-04T00:00')],
+                 places={'Casablanca': CASA}, col=SHLIACH, grow=0.8, **{'from': '1951-02-04T00:00'})],
  'end': '2008-02-17T00:00',
  'full_dates': [],
  'holds': [('2006-06-03T00:00', 1.6)],

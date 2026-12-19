@@ -1457,6 +1457,9 @@ def build(J):
                        # ('fade': seconds the line takes to go from 'until', on the picture: the two shluchim's lines to Morocco,
                        #  which the owner, Dec 17, saw "stuck there" from 1952 to today)
                        **({'fade': int(round(O['fade'] * FPS))} if O.get('fade') else {}),
+                       # ('grow': seconds his dot takes to grow in on its town at 'from', when that is inside the clip: the
+                       #  shluchim's dots, nesius, the owner, Dec 19, dots instead of lines; before the clip, there from its start)
+                       **({'grow': int(round(O['grow'] * FPS))} if O.get('grow') and fidx(O['from']) > 0 else {}),
                        # ('line_until': his line alone fades from that date, over 'line_fade' seconds, and his dot stays: a move,
                        #  as his own lines fade once he is there; the owner, Dec 18, the Rebbe and Rebbetzin moving to Berlin)
                        **({'l1': fidx(O['line_until']), 'lf': int(round(O.get('line_fade', 0.8) * FPS))} if O.get('line_until') else {})})
