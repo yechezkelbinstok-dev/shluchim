@@ -67,7 +67,7 @@ Read this whole file before doing anything. It is kept short on purpose: only wh
   the work folder; the world map 1947-48 too), then ISRAEL from 14 May 1948; captions keep "Eretz Yisroel". Rebuild the 1929-47
   pieces and check the longer name fits. The 1915 fix the owner stopped (red: 'Held by Russia' drawn over Russia itself and cut at
   the w1915 map's edge; pink: the Austrian-held area overlapping Galicia because the w1915 border differs from w1813's): plan was
-  to clip fills_add to the base map's Russian land ('clip_to') and drop 'Held by Russia'. Not done: offered to the owner.
+  to clip fills_add to the base map's Russian land ('clip_to') and drop 'Held by Russia'. APPROVED by the owner: do it first next session, with the Galicia cleanup (own land plain, held land hatched, no 1815 lines inside).
 - **Still open from the owner's Dec 19 notes (stopped mid-way, offer once):** Brindisi named in 1929 (not needed), the Riga
   freeze 1930-33 and something flashing by the date, POLAND placed at the top in rr1930.
 
