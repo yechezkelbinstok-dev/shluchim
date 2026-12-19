@@ -174,7 +174,7 @@ JOURNEY = {
  # (each caption up only as long as it takes to read, as rr1930: the Warsaw bombing caption was up 19 s for 29 words)
  'cap_read': (2.8, 1.5, 3.5),
  'captions': [
-  dict(text='After Hitler comes to power, the Rebbe and Rebbetzin move to Paris', **{'from': '1933-03-09T06:00', 'to': '1933-03-09T18:00'}),
+  dict(text='After Hitler ימ״ש comes to power, the Rebbe and Rebbetzin move to Paris', **{'from': '1933-03-09T06:00', 'to': '1933-03-09T18:00'}),
   dict(text='After years of requests from the chassidim in Poland, the Frierdiker Rebbe leaves Riga to move there', **{'from': '1933-07-04T06:00', 'to': '1933-07-08T00:00'}),
   dict(text='He settles in Warsaw. Three weeks later his family joins him from Riga', **{'from': '1933-08-22T08:00', 'to': '1933-09-13T00:00'}),
   dict(text='He moves to Otvotsk, near Warsaw, and brings Tomchei Tmimim there with him', **{'from': '1935-07-02T06:00', 'to': '1935-07-03T12:00'}),

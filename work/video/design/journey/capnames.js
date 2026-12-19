@@ -7,7 +7,7 @@ const CLIP = process.env.CLIP, MIN = +(process.env.MIN || 0.2);
 (async () => { const b = await chromium.launch({ args: ['--allow-file-access-from-files'] }); const p = await b.newPage({ viewport: { width: 1920, height: 1080 } });
   await p.goto('file://' + process.cwd() + '/journey.html?clip=' + CLIP); await p.waitForFunction(() => window.READY, null, { timeout: 180000 });
   const R = await p.evaluate(MIN => { const NF = C.frames.cam.length, runs = new Map(), out = [], ST = 3;
-    g.save(); g.font = `500 42px ${SANS}`; const W = new Map(), wid = t => { if (!W.has(t)) W.set(t, g.measureText(t).width); return W.get(t); };
+    g.save(); g.font = `500 42px ${SANS}, ${HEB}`; const W = new Map(), wid = t => { if (!W.has(t)) W.set(t, g.measureText(t).width); return W.get(t); };
     for (let f = 0; f < NF; f += ST) { const c = capAt(f); if (!c || c.a < 0.5) continue; const n = c.lines.length;
       const LB = c.lines.map((t, i) => { const y = SH - 64 - (n - 1) * 56 + i * 56, w = wid(t); return [SW / 2 - w / 2 - 6, y - 36, SW / 2 + w / 2 + 6, y + 12]; });
       const hit = (a) => LB.some(l => a[0] < l[2] && a[2] > l[0] && a[1] < l[3] && a[3] > l[1]);

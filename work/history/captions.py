@@ -262,7 +262,7 @@ S = [
       'At his father-in-law\'s direction he studies at the university.', RBE,
       'בי\' שבט תרפ"ט עזב הרבי את לטביה, ונסע לברלין ... בהוראת חמיו, החל הרבי ללמוד לימודים אקדמאיים באוניברסיטת ברלין',
       title='הרמ"מ והרבנית עוברים לברלין', type='move'),
-    c('new:rebbe-paris', 'per007', '1933-03-09', 'י"א אדר תרצ"ג', 'ברלין → פריז', "After Hitler's rise to power, the Rebbe and Rebbetzin move to Paris",
+    c('new:rebbe-paris', 'per007', '1933-03-09', 'י"א אדר תרצ"ג', 'ברלין → פריז', "After Hitler ימ״ש comes to power, the Rebbe and Rebbetzin move to Paris",
       'They live there until the Germans reach Paris in 1940.', RBE + '; ' + VEY + ': route ramam',
       'בעקבות המצב הקשה והאנטישמיות שהייתה בגרמניה ... עזבו הרבי והרבנית את ברלין והיגרו לפריז', title='הרמ"מ והרבנית עוברים מברלין לפריז', type='move',
       note="dated by veyadata's route of the Rebbe (stop 32, entering France on 1933-03-09); Chabadpedia says Nissan 5693"),
@@ -527,7 +527,7 @@ VOICE = {
     'new:rebbe-yekaterinoslav': 'Reb Levi Yitzchak becomes Rav of Yekaterinoslav, and the family moves there',
     'vey-e091': "The Rebbe marries Rebbetzin Chaya Mushka, the Frierdiker Rebbe's daughter, in Warsaw",
     'new:rebbe-berlin': 'The Rebbe and Rebbetzin move to Berlin',
-    'new:rebbe-paris': 'After Hitler comes to power, the Rebbe and Rebbetzin move to Paris',
+    'new:rebbe-paris': 'After Hitler ימ״ש comes to power, the Rebbe and Rebbetzin move to Paris',
     'new:rebbe-flight-1940': dict(en='The Rebbe and Rebbetzin flee Paris', steps=[
         dict(text='As the Germans close in on Paris, the Rebbe and Rebbetzin flee by train to Vichy', place='פריז', to='ווישי',
              date='1940-06-11', heb='ה\' סיון ת"ש'),

@@ -703,7 +703,7 @@ const gap = (a, b) => Math.max(b[0] - a[2], a[0] - b[2], b[1] - a[3], a[1] - b[3
 // labelTimeline never leaves a name standing under their text (as cut off at the edge of the picture), and drawcheck.js lists
 // any it could not keep clear.
 function capLayout(c) { if (c.lines) return c;
-  g.save(); g.font = `500 42px ${SANS}`; const words = c.text.split(' '), N = words.length, MW_ = 1560, wd = (i, j) => g.measureText(words.slice(i, j).join(' ')).width;
+  g.save(); g.font = `500 42px ${SANS}, ${HEB}`; const words = c.text.split(' '), N = words.length, MW_ = 1560, wd = (i, j) => g.measureText(words.slice(i, j).join(' ')).width;
   const pen = i => /[.!?]$/.test(words[i - 1]) ? 0 : /[,;:]$/.test(words[i - 1]) ? 120 : 300;      // a break before word i
   let ls = [], l = ''; for (const w of words) { const tt = l ? l + ' ' + w : w; if (l && g.measureText(tt).width > MW_) { ls.push(l); l = w; } else l = tt; } ls.push(l);
   // (balanced lines for two to four: a four-line caption was filled greedily and left "Tammuz" alone on its last line,
@@ -1073,7 +1073,7 @@ function draw(t) {
     g.direction = 'rtl'; g.font = `600 64px ${HEB}`; halo(g, dateHe(hebMs(f, shown), shown), 64, 108, INK, 0.9, 12); g.direction = 'ltr';
     g.font = `400 30px ${SANS}`; halo(g, dateEn(shown), 66, 156, 'rgba(33,29,26,0.8)', 0.95, 12); g.restore(); }
   // caption
-  if (cap) { g.save(); g.globalAlpha = capA; g.font = `500 42px ${SANS}`; g.textAlign = 'center';
+  if (cap) { g.save(); g.globalAlpha = capA; g.font = `500 42px ${SANS}, ${HEB}`; g.textAlign = 'center';
     let y = SH - 64 - (capLines.length - 1) * 56; for (const ln of capLines) { halo(g, ln, SW / 2, y, INK, 0.94, 13); y += 56; } g.restore(); }
 }
 async function loadImg(src) { const im = new Image(); im.src = src; await im.decode(); return im; }
@@ -1081,7 +1081,7 @@ function feather(B) { const c = document.createElement('canvas'); c.width = 256;
   for (let y = 0; y < c.height; y++) for (let i = 0; i < c.width; i++) { const e = Math.min(i, y, c.width - 1 - i, c.height - 1 - y) / (0.08 * c.width); id.data[(y * c.width + i) * 4 + 3] = Math.round(255 * ease(e)); }
   x.putImageData(id, 0, 0); return c; }
 async function init() {
-  for (const f of [`400 20px ${SANS}`, `500 20px ${SANS}`, `600 20px ${SANS}`, `italic 500 20px ${SANS}`, `600 20px ${HEB}`]) await document.fonts.load(f, f.includes('Hebrew') ? 'א' : 'a');
+  for (const f of [`400 20px ${SANS}`, `500 20px ${SANS}`, `600 20px ${SANS}`, `italic 500 20px ${SANS}`, `500 20px ${HEB}`, `600 20px ${HEB}`]) await document.fonts.load(f, f.includes('Hebrew') ? 'א' : 'a');
   const clip = new URLSearchParams(location.search).get('clip') || 'us1930';
   C = await (await fetch(`out/${clip}_clip.json`)).json(); F = await (await fetch(`out/${C.canvas}.json`)).json();
   if (C.fills_add) { F.fills.push(...C.fills_add.fills.map(f => ({ ...f, add: 1 }))); Object.assign(F, C.fills_add.lines); }   // (areas and lines from another map of the same projection: journey.py 'fills_add')
