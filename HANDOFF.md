@@ -85,6 +85,15 @@ Read this whole file before doing anything. It is kept short on purpose: only wh
   main roads where the atlas has none; Eretz Yisroel 1929 the 1933 motor map; ships drawn water routes. The owner is in
   EST (not Pacific).
 
+- **Part 2 backlog (owner, Dec 19, while watching part 2):** (a) DONE in code: Germany's war colour and NAZI GERMANY from
+  30 Jan 1933 (poland.py tint_at, labels_until), not suddenly on the eve of the war; (b) TO DO: the camera wide when the
+  Nazis invade (1 Sep 1939, poland.py), not zoomed in on Otvotsk/Warsaw; the move to Warsaw inside the wide shot.
+- **The Rebbe's movements (research so far, Chabad.org timeline):** Yekaterinoslav to 1927 (Tishrei 5688 there); 1923 a trip
+  to Rostov to meet the Frierdiker Rebbe; after Sukkos 5688 with his mother to Kursk and Leningrad; to Riga (veyadata: five
+  days after the Frierdiker Rebbe, 25-26 Oct 1927); before Pesach 1928 to Berlin; wedding 14 Kislev 5689 (27 Nov 1928) in
+  Warsaw; Shevat 1929 back to Berlin with the Rebbetzin. To build in frierdiker_rebbe 'others' with short captions (no second
+  line drawn on the Frierdiker Rebbe's Riga line).
+
 ## 1. The basics
 
 - **The project:** the owner's Chabad shetachim map (the live site, `web/`, data in `data/`) and, the current work,
