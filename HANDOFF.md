@@ -55,6 +55,9 @@ Read this whole file before doing anything. It is kept short on purpose: only wh
   names in every part 1 view; rr1930 Riga freeze 1930-33 + the flash by the date + POLAND at the top (label_xy (21.4, 53.08),
   kept for poland.py's line of 1933); world piece checks (town_win, ey zoom 1.4, Ukraine de facto after 2019) and stills of
   every change (1915 holes, Rostov move, Kostroma/Riga timing, 1924 names, colours).
+- **Backlog (owner, Dec 19):** "continuously show the tomchei tmimim branches branching out but not to do it in a way that
+  makes it like the main thing over the Rebbeim": research the branches and their founding years (1897 Lubavitch on), then
+  propose a low-key look (small marks) before building.
 - **Still open from the owner's Dec 19 notes (stopped mid-way, offer once):** Brindisi named in 1929 (not needed), the Riga
   freeze 1930-33 and something flashing by the date, POLAND placed at the top in rr1930.
 
