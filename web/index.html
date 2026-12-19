@@ -4126,7 +4126,8 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     return shetachHTML(s, zoomBtn);
   }
   // A vaad on a shetach's card: "Leadership: …", which opens to its members and their towns (owner, Oct 13)
-  const VAAD_ROLE_HE = { Head: 'ראש הוועד', Alternate: 'ממלא מקום' }; // owner, Nov 9: the head is "Rosh HaVaad", not Yor
+  const VAAD_ROLE_HE = { Head: 'ראש הוועד', Chairman: 'ראש הוועד', Alternate: 'ממלא מקום' }; // owner, Nov 9: the head is "Rosh HaVaad", not Yor
+  const vaadHead = (m) => m.role === 'Head' || m.role === 'Chairman'; // Colorado's "chairman of the board" is its vaad's head
   // a board's members (a vaad, or a board at the head: the UK's Hanholo, NYC's Tzach), under a line that opens to them.
   // With its members' faces (`photos`: a vaad that leads, Florida, New Jersey) it opens to a row per member, his photo by
   // his name and town (owner, Nov 5: "once you click to expand the va'ad then the layout should change to each member of
@@ -4151,7 +4152,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
       return p ? `<img class="vm-ph" src="${p.file}" alt="">` : `<span class="vm-ph vm-av">${esc(initials(firstOf(m), lastOf(m)))}</span>`; };
     // the chairman's role as a small tag by his name; the alternate's in the grey line under it, with his town
     const row = (m) => { const sub = [alt(m) ? role(m) : '', m.town ? esc(town(m)) : ''].filter(Boolean).join(' · ');
-      return `<li class="vm${alt(m) ? ' alt' : ''}${m.role === 'Head' ? ' hd' : ''}">${face(m)}<span class="vm-t"><span class="vm-n"><b>${esc(personName(m))}</b>${
+      return `<li class="vm${alt(m) ? ' alt' : ''}${vaadHead(m) ? ' hd' : ''}">${face(m)}<span class="vm-t"><span class="vm-n"><b>${esc(personName(m))}</b>${
         m.role && !alt(m) ? `<span class="vm-role">${role(m)}</span>` : ''}</span>${sub ? `<span class="vm-town">${sub}</span>` : ''}</span></li>`; };
     const item = photos ? row : (m) => `<li${alt(m) ? ' class="alt"' : ''}>${esc(personName(m))}${m.role ? ` <span class="meta">(${role(m)})</span>` : ''}${m.town ? `<span class="meta"> · ${esc(town(m))}</span>` : ''}</li>`;
     const items = [...s.vaadMembers.filter((m) => !alt(m)), ...s.vaadMembers.filter(alt)].map(item).join('');
@@ -4162,7 +4163,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
   // the faces in rows of a honeycomb (each row offset half a face from the next), its head in the middle
   const HIVE_ROWS = { 1: [1], 2: [2], 3: [2, 1], 4: [2, 2], 5: [2, 3], 6: [3, 3], 7: [2, 3, 2], 8: [3, 2, 3], 9: [3, 3, 3], 10: [3, 4, 3], 11: [4, 3, 4], 12: [4, 4, 4], 13: [4, 5, 4] };
   function hiveHTML(s, t) {
-    const ph = (VAAD_PHOTOS[s.id] || []).filter((p) => p.role !== 'Alternate'), head = (s.vaadMembers || []).find((m) => m.role === 'Head');
+    const ph = (VAAD_PHOTOS[s.id] || []).filter((p) => p.role !== 'Alternate'), head = (s.vaadMembers || []).find(vaadHead);
     const hn = head ? `${head.firstName} ${head.lastName}` : '';
     const hi = ph.findIndex((p) => p.name && hn && p.name.includes(head.lastName));
     const rows = HIVE_ROWS[ph.length] || [ph.length], F = 34, P = 39, V = 34;

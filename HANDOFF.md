@@ -1571,6 +1571,14 @@ thirteen no better recent photo has been found yet (the list is there, with what
        of their own (P in history.html borrows it): find since when they were his, or leave them blank.
     6. **Done Nov 9** (`nameHe` on the 18 past flagships, `cityHe` where he.json has no town; the page uses them). Was: Hebrew names for the flagships (`nameHe`): none yet; the page shows the English name in Hebrew for past ones.
     7. Florida's 2023 vaad and New Jersey's: Simon's one-year term (June 2025) may have ended: check. (Nov 9: no change reported for either; Simon kept, as the main map has him.)
+    7a. **Dec 19: Colorado's vaad added** (owner: "look into if Colorado has publicly a shluchim va'ad ... like nj and fl"). The
+       "Vaad of Chabad of Colorado" (coloradochabad.com, page of 29 May 2023): Mendel Popack, regional director and chairman, with
+       Benjy Brackman (Westminster), Yisroel Engel (Denver), Mendel Mintz (Aspen), Aharon Sirota (Denver); the IJN (17 Apr 2025): since
+       mid-2023 the regional director works with a "Vaad Hashluchim", five shluchim from across the state. Shown beside Popack, under
+       his name (vaadFirst false: he chairs it); role "Chairman" (ראש הוועד in Hebrew, like a vaad's Head). In data/shetachim.json,
+       data/hebrew/shetachim.json, data/shetach-history.json `vaads` (sources there); web/data/shetachim.json patched by hand the
+       way build-data writes it (the full build needs the boundary downloads in .cache/). **Still to do:** the members' photos
+       (data/vaad-photos.json, web/img/vaad/colorado-*.jpg), as Florida's and New Jersey's.
     Test with the Playwright scripts in the scratchpad pattern (quick.js: groups per year, no page errors).
     Next: past heads' photos, the flagships still
     open, and the open questions. The founding years of Virginia

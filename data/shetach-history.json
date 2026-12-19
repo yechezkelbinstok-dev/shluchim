@@ -4807,6 +4807,62 @@
     ],
     "note": "Today's vaad (web/data/shetachim.json). Simon's one-year term would have ended about June 2026; no successor reported (searched Nov 9 2026), so he stays as the main map has him."
    }
+  ],
+  "colorado": [
+   {
+    "from": "2023-05",
+    "name": "Vaad of Chabad of Colorado",
+    "nameHe": "ועד חב״ד בקולורדו",
+    "vaadFirst": false,
+    "members": [
+     {
+      "firstName": "Mendel",
+      "lastName": "Popack",
+      "town": "Denver",
+      "role": "Chairman"
+     },
+     {
+      "firstName": "Benjy",
+      "lastName": "Brackman",
+      "town": "Westminster"
+     },
+     {
+      "firstName": "Yisroel",
+      "lastName": "Engel",
+      "town": "Denver"
+     },
+     {
+      "firstName": "Mendel",
+      "lastName": "Mintz",
+      "town": "Aspen"
+     },
+     {
+      "firstName": "Aharon",
+      "lastName": "Sirota",
+      "town": "Denver"
+     }
+    ],
+    "sources": [
+     {
+      "url": "https://www.coloradochabad.com/templates/articlecco_cdo/aid/5971746/jewish/Vaad-of-Chabad-of-Colorado.htm",
+      "title": "Vaad of Chabad of Colorado (Chabad Lubavitch of Colorado, its own site)",
+      "date": "2023-05-29",
+      "quote": "Regional director, chairman of the board: Rabbi Mendel Popack. Executive board: Rabbi Benjy Brackman, Rabbi Yisroel Engel, Rabbi Mendel Mintz, Rabbi Mendel Popack, Rabbi Aaron Sirota"
+     },
+     {
+      "url": "https://www.ijn.com/new-regional-director-chabad-colorado-mendel-popack-stresses-collaboration/",
+      "title": "New regional director of Chabad of Colorado stresses collaboration (Intermountain Jewish News, Shana Goldberg)",
+      "date": "2025-04-17",
+      "quote": "Since mid-2023, Rabbi Mendel Popack, who leads Chabad of Denver North with wife Estee, is the outreach organization’s new regional director for the Centennial state. ... In a departure from the previous leadership structure, comprised of the founding and senior emissaries — the late Rabbi Yisroel Popack, Elka Popack and Rabbi Yisroel and Leah Engel — the regional director works together with a “Vaad Hashluchim,” a board comprised of five emissaries from across the state."
+     },
+     {
+      "url": "https://www.chabad.org/jewish-centers/5964928/Denver/Synagogue/Chabad-Lubavitch-of-Colorado",
+      "title": "Chabad Lubavitch of Colorado (chabad.org listing)",
+      "quote": "Rabbi Mendel Popack - Regional Director, Chairman of the Executive Board; Rabbi Benjy Brackman, Rabbi Yisroel Engel, Rabbi Mendel Mintz, Rabbi Aharon Sirota - Executive Board Member"
+     }
+    ],
+    "note": "Since mid-2023, after Rabbi Yisroel Meir Popack (founder, 1978) died in April 2022: his son Mendel Popack is regional director and chairs it, so it is shown under his name, beside him, not over him (vaadFirst false). The page is dated 29 May 2023, so the vaad existed by then. Five members, Popack among them (the board as the page lists it; the IJN: \"five emissaries\"). Towns from each one’s own center on chabad.org: Popack, Chabad Denver North (The Jewish Life Center); Brackman, Chabad Westminster; Engel, Bais Menachem, Denver; Mintz, Chabad of Aspen; Sirota, the Western Center for Russian Jewry, Denver (the vaad page spells him Aaron, chabad.org Aharon). The rest of the IJN article is for subscribers and was not read. No photos yet."
+   }
   ]
  },
  "names": {

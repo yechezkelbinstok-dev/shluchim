@@ -354,6 +354,36 @@
    "name": "Colorado",
    "short": "CO",
    "headShliach": "Mendel Popack",
+   "vaad": "Vaad of Chabad of Colorado",
+   "vaadFirst": false,
+   "vaadMembers": [
+    {
+     "firstName": "Mendel",
+     "lastName": "Popack",
+     "town": "Denver",
+     "role": "Chairman"
+    },
+    {
+     "firstName": "Benjy",
+     "lastName": "Brackman",
+     "town": "Westminster"
+    },
+    {
+     "firstName": "Yisroel",
+     "lastName": "Engel",
+     "town": "Denver"
+    },
+    {
+     "firstName": "Mendel",
+     "lastName": "Mintz",
+     "town": "Aspen"
+    },
+    {
+     "firstName": "Aharon",
+     "lastName": "Sirota",
+     "town": "Denver"
+    }
+   ],
    "capital": {
     "centerId": "5964928",
     "name": "Chabad Lubavitch of Colorado",
