@@ -106,6 +106,8 @@ JOURNEY = {
  #  New York, across the ocean in a second)
  'safe_at': [('1940-03-19T00:00', '1940-05-09T18:00', (-99, -99, 99, 99))],
  'start': '1940-03-19T10:00',
+ # (the Hebrew date turns at sunset where he is, as in the other pieces: the backlog's sunset audit, Dec 19)
+ 'heb_sunset': True,
  # (6c's last picture: New York harbor, the Frierdiker Rebbe's line from Bergen and his dot there going as the camera holds)
  'carry': {'clip': 'poland', 'trip': 'war', 'hold': 2.0, 'fade': 2.0},
  # (New York, where the Frierdiker Rebbe now lives, drawn biggest, as 6c ends)

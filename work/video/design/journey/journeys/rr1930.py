@@ -141,6 +141,8 @@ JOURNEY = {
  'unlabelled': IL['unlabelled'] + ['Be’er Yaakov', 'Brindisi'],
  'month_only': ('1930-08-03T00:00', '1930-10-01T00:00'),
  'start': IL['start'],
+ # (the Hebrew date turns at sunset where he is, as in the other pieces: the backlog's sunset audit, Dec 19)
+ 'heb_sunset': True,
  # (the trains across the Sinai and up the coast, there and back, a third quicker on the picture than the usual pace: the camera
  # is closer in over the Sinai than before (so it goes into Eretz Yisroel at the one zoom it stays at there), and at the usual
  # pace those rides took 10 and 8 seconds longer. They come from il1929 as they are otherwise. 'through' joins them into one
