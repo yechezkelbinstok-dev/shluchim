@@ -1,0 +1,120 @@
+{
+ "prev": "rr1930",
+ "names": [
+  {
+   "name": "POLAND",
+   "fill": [
+    "Poland"
+   ],
+   "min": 0.04,
+   "until": "1939-09-28T12:00"
+  },
+  {
+   "name": "GERMANY",
+   "fill": [
+    "Germany"
+   ],
+   "min": 0.04,
+   "until": "1933-01-30T12:00"
+  },
+  {
+   "name": "NAZI GERMANY",
+   "fill": [
+    "Germany"
+   ],
+   "from": "1933-01-30T12:00",
+   "two": "NAZI\nGERMANY",
+   "min": 0.04
+  },
+  {
+   "name": "SOVIET UNION",
+   "fill": [
+    "Soviet Union"
+   ],
+   "min": 0.04,
+   "two": "SOVIET\nUNION",
+   "small": true
+  },
+  {
+   "name": "SWEDEN",
+   "fill": [
+    "Sweden"
+   ],
+   "min": 0.04
+  },
+  {
+   "name": "LATVIA",
+   "fill": [
+    "Latvia"
+   ],
+   "min": 0.04
+  },
+  {
+   "name": "LITHUANIA",
+   "fill": [
+    "Lithuania"
+   ],
+   "min": 0.04
+  },
+  {
+   "name": "ESTONIA",
+   "fill": [
+    "Estonia"
+   ],
+   "min": 0.03
+  },
+  {
+   "name": "NORWAY",
+   "fill": [
+    "Norway"
+   ],
+   "min": 0.03
+  },
+  {
+   "name": "FINLAND",
+   "fill": [
+    "Finland"
+   ],
+   "min": 0.03
+  },
+  {
+   "name": "FRANCE",
+   "fill": [
+    "France"
+   ],
+   "min": 0.03
+  },
+  {
+   "name": "UNITED KINGDOM",
+   "fill": [
+    "United Kingdom"
+   ],
+   "min": 0.03,
+   "two": "UNITED\nKINGDOM",
+   "small": true
+  },
+  {
+   "name": "NETHERLANDS",
+   "fill": [
+    "Netherlands"
+   ],
+   "min": 0.03
+  },
+  {
+   "name": "UNITED STATES",
+   "fill": [
+    "United States of America"
+   ],
+   "min": 0.03,
+   "two": "UNITED\nSTATES",
+   "small": true
+  },
+  {
+   "name": "DENMARK",
+   "fill": [
+    "Denmark"
+   ],
+   "min": 0.03
+  }
+ ]
+}

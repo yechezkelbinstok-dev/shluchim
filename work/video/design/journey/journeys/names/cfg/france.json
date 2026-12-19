@@ -1,0 +1,64 @@
+{
+ "prev": "poland",
+ "names": [
+  {
+   "name": "FRANCE",
+   "fill": [
+    "France"
+   ],
+   "min": 0.04
+  },
+  {
+   "name": "ITALY",
+   "fill": [
+    "Italy"
+   ],
+   "min": 0.04
+  },
+  {
+   "name": "SPAIN",
+   "fill": [
+    "Spain"
+   ],
+   "min": 0.04
+  },
+  {
+   "name": "NAZI GERMANY",
+   "fill": [
+    "Germany"
+   ],
+   "min": 0.04,
+   "two": "NAZI\nGERMANY"
+  },
+  {
+   "name": "YUGOSLAVIA",
+   "fill": [
+    "Yugoslavia"
+   ],
+   "min": 0.04
+  },
+  {
+   "name": "SWITZERLAND",
+   "fill": [
+    "Switzerland"
+   ],
+   "min": 0.04
+  },
+  {
+   "name": "UNITED STATES",
+   "fill": [
+    "United States of America"
+   ],
+   "min": 0.03,
+   "two": "UNITED\nSTATES",
+   "small": true
+  },
+  {
+   "name": "PORTUGAL",
+   "fill": [
+    "Portugal"
+   ],
+   "min": 0.03
+  }
+ ]
+}

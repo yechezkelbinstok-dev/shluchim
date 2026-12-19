@@ -1,0 +1,44 @@
+{
+ "prev": "chicago",
+ "names": [
+  {
+   "name": "FRANCE",
+   "fill": [
+    "French Third Republic"
+   ],
+   "min": 0.04
+  },
+  {
+   "name": "GERMANY",
+   "fill": [
+    "Weimar Republic"
+   ],
+   "min": 0.03
+  },
+  {
+   "name": "UNITED STATES",
+   "fill": [
+    "United States of America"
+   ],
+   "min": 0.03,
+   "two": "UNITED\nSTATES",
+   "small": true
+  },
+  {
+   "name": "SWITZERLAND",
+   "fill": [
+    "Swiss Confederation"
+   ],
+   "min": 0.03
+  },
+  {
+   "name": "UNITED KINGDOM",
+   "fill": [
+    "United Kingdom"
+   ],
+   "min": 0.03,
+   "two": "UNITED\nKINGDOM",
+   "small": true
+  }
+ ]
+}

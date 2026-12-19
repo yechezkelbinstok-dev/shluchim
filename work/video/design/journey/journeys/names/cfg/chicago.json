@@ -1,0 +1,14 @@
+{
+ "prev": "france",
+ "names": [
+  {
+   "name": "UNITED STATES",
+   "fill": [
+    "United States of America"
+   ],
+   "min": 0.04,
+   "two": "UNITED\nSTATES",
+   "small": true
+  }
+ ]
+}

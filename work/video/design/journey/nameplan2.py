@@ -74,6 +74,11 @@ def boxof(text, size, ls):
     h = size * (1 + 1.32 * (len(L) - 1)) / 2
     return (w, h * 1.44 + 2, h * 0.56 + 2) if len(L) == 1 else (w, h + 2, h + 2)
 DBGN = os.environ.get('DBGN'); DBGT = int(float(os.environ.get('DBGT', 0)) * 60)
+BLOCK = []
+if os.path.exists(f'out/whys_{CLIP}.json') and os.environ.get('FEEDBACK', '1') == '1':
+    for r in json.load(open(f'out/whys_{CLIP}.json')):
+        for w in r['w']:
+            if w[2] == 'no': BLOCK.append((r['t'], r['x'], r['y'], int(float(w[0]) * 60), int(float(w[1]) * 60)))
 PLAN = []
 for spec in CFG['names']:
     NAME = spec['name']; FILLS = spec['fill']; MIN = spec.get('min', 0.06)
@@ -134,13 +139,13 @@ for spec in CFG['names']:
         anyon = (X + HW > 0) & (X - HW < 1920) & (Y + DN > 0) & (Y - UP < 1080)
         whole = (X - HW >= 0) & (X + HW <= 1920) & (Y - UP >= 0) & (Y + DN <= 1080)
         spd = np.r_[0.0, np.abs(np.diff(X)) + np.abs(np.diff(Y))]; still = np.r_[False, spd[1:] < 1.3]
-        def meets(rows):
-            fo = rows[:, 0].astype(int); m = (X[fo] - HW - 4 < rows[:, 3]) & (X[fo] + HW + 4 > rows[:, 1]) & (Y[fo] - UP - 4 < rows[:, 4]) & (Y[fo] + DN + 4 > rows[:, 2])
+        def meets(rows, PD_=10):   # (journey.html keeps 7 px between names (PAD); a little more, for the frames between the samples)
+            fo = rows[:, 0].astype(int); m = (X[fo] - HW - PD_ < rows[:, 3]) & (X[fo] + HW + PD_ > rows[:, 1]) & (Y[fo] - UP - PD_ < rows[:, 4]) & (Y[fo] + DN + PD_ > rows[:, 2])
             out = np.zeros(NF + STEPF + 1, bool)
             for f in np.unique(fo[m]): out[f:f + STEPF] = True
             return out[:NF]
         bad = meets(OBn) & on
-        cut = (anyon & ~whole & still) | (meets(TX) & still & on)
+        cut = (anyon & ~whole & still) | (meets(TX, 1) & still & on)
         out_ = np.zeros(NF, bool)
         OFS = np.array([0, 4, 8, 14, 22, 34, 50, 75, 110, 160, 240])
         for k, a, e in segs:
@@ -168,6 +173,7 @@ for spec in CFG['names']:
             if c.any():
                 ix = np.flatnonzero(np.diff(np.r_[0, c.astype(np.int8), 0])); cl = (ix[1::2] - ix[::2]).max() > 30
             ok = not cl and not bad[f:e].any() and thru[f:e].sum() <= 30 and out_[f:e].sum() <= 60
+            if ok and any(t_ == text and abs(bx_ - x) < 2 and abs(by_ - y) < 2 and b0_ < e and b1_ > f for t_, bx_, by_, b0_, b1_ in BLOCK): ok = False
             if ok and anyon[f:e].sum() < 90 and f > 0 and e < NF: ok = False
             runs.append((f, e, ok, float((W8[f:e] * whole[f:e]).sum())))
             if DBGN == NAME and f <= DBGT < e and whole[DBGT]:

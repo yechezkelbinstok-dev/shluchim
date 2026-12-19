@@ -218,7 +218,9 @@ JOURNEY = {
  #  caption: on rr1930's picture POLAND and SOVIET UNION stand where it goes. First up a little, Riga to the middle of the
  #  picture, so the names at its foot go off it and can move to the middle of their countries out of sight: 'labels_add')
  'camera': [('1930-09-08T08:00', 'rr'), ('1931-06-15T00:00', 'riga', 1.0), ('1933-03-09T06:00', 'paris33', 1.0), ('1933-03-09T18:00', 'trip', 0.0), ('1934-08-07T00:00', 'otvotsk'),
-            ('1939-09-06T00:00', 'poland', 0.0), ('1939-11-13T00:00', 'north'), ('1940-01-25T00:00', 'baltic'),
+            # (out to the whole of Poland before the invasion, in the years before the war while no caption is up, and the move
+            #  to Warsaw seen inside that wide picture: the owner, Dec 19, "why is it zoomed in at all when Nazis invade")
+            ('1939-08-31T12:00', 'poland', 1.0), ('1939-11-13T00:00', 'north'), ('1940-01-25T00:00', 'baltic'),
             ('1940-03-09T20:00', 'atlantic', 0.1, 3.0), ('1940-03-19T03:00', 'harbor', 0.8, 3.0)],
  'cam_sigma2': 0.3, 'ydrop': 0, 'zmax': 60, 'fit': (0.8, 0.78),
  # (in Riga until the trip of 1933 his dot may stand near the top of the picture: held to the usual box, the camera came

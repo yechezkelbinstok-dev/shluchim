@@ -1,0 +1,180 @@
+{
+ "prev": "frierdiker_rebbe",
+ "names": [
+  {
+   "name": "UNITED STATES",
+   "fill": [
+    "United States of America"
+   ],
+   "min": 0.04,
+   "two": "UNITED\nSTATES",
+   "small": true
+  },
+  {
+   "name": "GERMANY",
+   "fill": [
+    "Weimar Republic"
+   ],
+   "min": 0.04
+  },
+  {
+   "name": "POLAND",
+   "fill": [
+    "Second Polish Republic"
+   ],
+   "min": 0.04
+  },
+  {
+   "name": "SOVIET UNION",
+   "fill": [
+    "Union of Soviet Socialist Republics"
+   ],
+   "min": 0.04,
+   "two": "SOVIET\nUNION",
+   "small": true
+  },
+  {
+   "name": "EGYPT",
+   "fill": [
+    "Kingdom of Egypt"
+   ],
+   "min": 0.04
+  },
+  {
+   "name": "FRANCE",
+   "fill": [
+    "French Third Republic"
+   ],
+   "min": 0.04
+  },
+  {
+   "name": "LITHUANIA",
+   "fill": [
+    "Republic of Lithuania"
+   ],
+   "min": 0.03
+  },
+  {
+   "name": "LATVIA",
+   "fill": [
+    "Republic of Latvia"
+   ],
+   "min": 0.03
+  },
+  {
+   "name": "ITALY",
+   "fill": [
+    "Kingdom of Italy"
+   ],
+   "min": 0.03
+  },
+  {
+   "name": "SWEDEN",
+   "fill": [
+    "Kingdom of Sweden"
+   ],
+   "min": 0.03
+  },
+  {
+   "name": "CZECHOSLOVAKIA",
+   "fill": [
+    "Czechoslovakia"
+   ],
+   "min": 0.03,
+   "small": true
+  },
+  {
+   "name": "YUGOSLAVIA",
+   "fill": [
+    "Kingdom of Yugoslavia"
+   ],
+   "min": 0.03
+  },
+  {
+   "name": "ESTONIA",
+   "fill": [
+    "Estonia"
+   ],
+   "min": 0.03
+  },
+  {
+   "name": "AUSTRIA",
+   "fill": [
+    "Republic of Austria"
+   ],
+   "min": 0.03
+  },
+  {
+   "name": "TURKEY",
+   "fill": [
+    "Republic of Turkey"
+   ],
+   "min": 0.03
+  },
+  {
+   "name": "DENMARK",
+   "fill": [
+    "Denmark"
+   ],
+   "min": 0.03
+  },
+  {
+   "name": "ROMANIA",
+   "fill": [
+    "Kingdom of Romania"
+   ],
+   "min": 0.03
+  },
+  {
+   "name": "HUNGARY",
+   "fill": [
+    "Kingdom of Hungary"
+   ],
+   "min": 0.03
+  },
+  {
+   "name": "UNITED KINGDOM",
+   "fill": [
+    "United Kingdom"
+   ],
+   "min": 0.03,
+   "two": "UNITED\nKINGDOM",
+   "small": true
+  },
+  {
+   "name": "NETHERLANDS",
+   "fill": [
+    "Netherlands"
+   ],
+   "min": 0.03
+  },
+  {
+   "name": "GREECE",
+   "fill": [
+    "Second Hellenic Republic"
+   ],
+   "min": 0.03
+  },
+  {
+   "name": "SWITZERLAND",
+   "fill": [
+    "Swiss Confederation"
+   ],
+   "min": 0.03
+  },
+  {
+   "name": "BULGARIA",
+   "fill": [
+    "Kingdom of Bulgaria"
+   ],
+   "min": 0.03
+  },
+  {
+   "name": "SPAIN",
+   "fill": [
+    "Kingdom of Spain"
+   ],
+   "min": 0.03
+  }
+ ]
+}
