@@ -141,7 +141,7 @@ JOURNEY = {
  'clock_smooth': 0.6,   # (journey.py: the clock's speed changes smoothly, never overshooting)
  'stay': (0.4, 0.45), 'speed': 300, 'cam_speed': 450, 'passes': 8, 'ramp': 0.6, 'run_floor': 1.6, 'tail': 3.5,
  'captions': [
-  dict(text='As the Nazis close in on Paris, the Rebbe and Rebbetzin flee by train to Vichy', **{'from': '1940-06-05T00:00', 'to': '1940-06-22T00:00'}),
+  dict(text='As the Nazis close in on Paris, the Rebbe and Rebbetzin escape the city', **{'from': '1940-06-05T00:00', 'to': '1940-06-22T00:00'}),
   dict(text='They move on to Nice, where they wait almost a year for visas', **{'from': '1940-08-21T00:00', 'to': '1940-09-18T00:00'}),
   # (the timeline's 59, on its day, 19 Elul 5700, while the camera stays over France)
   dict(text='The Frierdiker Rebbe moves into 770', **{'from': '1940-09-22T00:00', 'to': '1940-11-15T00:00'}),

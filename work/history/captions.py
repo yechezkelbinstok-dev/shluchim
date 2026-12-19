@@ -529,7 +529,7 @@ VOICE = {
     'new:rebbe-berlin': 'The Rebbe and Rebbetzin move to Berlin',
     'new:rebbe-paris': 'After Hitler ימ״ש comes to power, the Rebbe and Rebbetzin move to Paris',
     'new:rebbe-flight-1940': dict(en='The Rebbe and Rebbetzin flee Paris', steps=[
-        dict(text='As the Germans close in on Paris, the Rebbe and Rebbetzin flee by train to Vichy', place='פריז', to='ווישי',
+        dict(text='As the Nazis close in on Paris, the Rebbe and Rebbetzin escape the city', place='פריז', to='ווישי',
              date='1940-06-11', heb='ה\' סיון ת"ש'),
         dict(text='They move on to Nice, where they wait almost a year for visas', place='ווישי', to='ניס', date='1940-08-29',
              heb='כ"ה מנחם אב ת"ש')]),
