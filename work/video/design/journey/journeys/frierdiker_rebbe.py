@@ -58,6 +58,7 @@ JOURNEY = {
             'Rybinsk': (38.83, 58.05), 'Yaroslavl': (39.89, 57.63), 'Kostroma': (40.926, 57.768),
             'Pskov': (28.33, 57.82), 'Ostrov': (28.354, 57.344), 'Ritupe': (28.072, 57.154), 'Rezekne': (27.333, 56.51), 'Krustpils': (25.86, 56.51),
             'Riga': (24.11, 56.95)},
+ 'towns_add': [('Yekaterinoslav', 35.04, 48.46, 1)],
  'unlabelled': ['Kharkov', 'Kursk', 'Orel', 'Tula', 'Moskva', 'Tver', 'Bologoye', 'Rybinsk', 'Yaroslavl', 'Pskov', 'Ostrov', 'Ritupe', 'Rezekne',
                 'Krustpils'],
  'through': ['Kharkov', 'Moskva'],
@@ -82,18 +83,32 @@ JOURNEY = {
   #  caption appears rather than waiting so long")
   dict(a='Leningrad', b='Riga', mode='rail', via=['Pskov', 'Ostrov', 'Ritupe', 'Rezekne', 'Krustpils'], dep='1927-10-20T15:00', arr='1927-10-21T10:00', ride=3.0, ease=True),
  ],
- # (the Rebbe: two entries, each line going once he is there and his dot staying; the second takes over from the first at Riga,
- #  under the Frierdiker Rebbe's dot, where the two are one)
- 'others': [# (the Rebbe's own way to Riga, five days later on the same line, is not drawn: it showed the expulsion twice (the
-            #  owner, Dec 19, "the riga jirney is shown twice"); his dot is under the Frierdiker Rebbe's in Riga from then on)
-            dict(legs=[dict(a='Riga', b='Riga', mode='stay', dep='1927-10-21T10:00', arr='1927-10-21T10:00')], places={'Riga': (24.11, 56.95)},
-                 **{'from': '1927-10-21T10:00', 'until': '1928-06-01T00:00'}),
-            dict(places={'Mitau': (23.72, 56.65), 'Shavli': (23.316, 55.934), 'Tauroggen': (22.29, 55.25), 'Tilsit': (21.88, 55.08),
+ # (the Rebbe's own way, so he does not just appear (the owner, Dec 19, "there's like no fucking proper movement of the Rebbe
+ #  like he just appears in Warsaw... Where was he till then? Where in Ukraine ... did he come from?"). Chabad.org's timeline of
+ #  the Rebbe: in Yekaterinoslav, where his father is Rav, until after Sukkos 5688; then with his mother to Kursk and on to
+ #  Leningrad; to Riga five days after the Frierdiker Rebbe (veyadata); to Berlin to study before Pesach 1928; the wedding in
+ #  Warsaw, 14 Kislev 5689; with the Rebbetzin from Riga to Berlin, 10 Shevat 5689. The days of the Berlin trip of 1928, of the
+ #  trip to Warsaw and of the way back to Riga are not recorded (ours: mid-March, the week before the wedding, mid-December)
+ 'others': [dict(places={'Yekaterinoslav': (35.04, 48.46), 'Kharkov': (36.23, 49.99), 'Kursk': (36.19, 51.73), 'Orel': (36.07, 52.97),
+                         'Tula': (37.62, 54.19), 'Moskva': (37.62, 55.75), 'Tver': (35.9, 56.86), 'Bologoye': (34.05, 57.88), 'Leningrad': (30.315, 59.939),
+                         'Pskov': (28.33, 57.82), 'Ostrov': (28.354, 57.344), 'Ritupe': (28.072, 57.154), 'Rezekne': (27.333, 56.51),
+                         'Krustpils': (25.86, 56.51), 'Riga': (24.11, 56.95)},
+                 legs=[dict(a='Yekaterinoslav', b='Leningrad', mode='rail', via=['Kharkov', 'Kursk', 'Orel', 'Tula', 'Moskva', 'Tver', 'Bologoye'],
+                            dep='1927-10-19T10:00', arr='1927-10-21T08:00'),
+                       # (on the Frierdiker Rebbe's line to Riga: his dot along it, no second line over it)
+                       dict(a='Leningrad', b='Riga', mode='rail', via=['Pskov', 'Ostrov', 'Ritupe', 'Rezekne', 'Krustpils'], dep='1927-10-25T08:00', arr='1927-10-26T03:00')],
+                 line_until='1927-10-25T08:00', **{'from': '1920-03-21T00:00', 'until': '1928-03-14T00:00'}),
+            dict(places={'Riga': (24.11, 56.95), 'Mitau': (23.72, 56.65), 'Shavli': (23.316, 55.934), 'Tauroggen': (22.29, 55.25), 'Tilsit': (21.88, 55.08),
                          'Konigsberg': (20.51, 54.71), 'Elbing': (19.40, 54.16), 'Marienburg': (19.03, 54.04), 'Dirschau': (18.78, 54.09),
-                         'Konitz': (17.56, 53.70), 'Schneidemuhl': (16.74, 53.15), 'Kustrin': (14.63, 52.59), 'Berlin': (13.405, 52.52)},
+                         'Konitz': (17.56, 53.70), 'Schneidemuhl': (16.74, 53.15), 'Kustrin': (14.63, 52.59), 'Berlin': (13.405, 52.52),
+                         'Posen': (16.93, 52.41), 'Warsaw': (21.01, 52.23), 'Vilna': (25.28, 54.69), 'Dvinsk': (26.53, 55.87)},
                  legs=[dict(a='Riga', b='Berlin', mode='rail', via=['Mitau', 'Shavli', 'Tauroggen', 'Tilsit', 'Konigsberg', 'Elbing', 'Marienburg',
+                                                                    'Dirschau', 'Konitz', 'Schneidemuhl', 'Kustrin'], dep='1928-03-14T12:00', arr='1928-03-15T08:00'),
+                       dict(a='Berlin', b='Warsaw', mode='rail', via=['Kustrin', 'Posen'], dep='1928-11-23T08:00', arr='1928-11-23T20:00'),
+                       dict(a='Warsaw', b='Riga', mode='rail', via=['Vilna', 'Dvinsk'], dep='1928-12-12T08:00', arr='1928-12-13T08:00'),
+                       dict(a='Riga', b='Berlin', mode='rail', via=['Mitau', 'Shavli', 'Tauroggen', 'Tilsit', 'Konigsberg', 'Elbing', 'Marienburg',
                                                                     'Dirschau', 'Konitz', 'Schneidemuhl', 'Kustrin'], dep='1929-01-21T12:00', arr='1929-01-22T08:00')],
-                 line_until='1929-03-01T00:00', **{'from': '1928-06-01T00:00'})],
+                 line_until='1929-03-01T00:00', **{'from': '1928-03-14T00:00'})],
  'end': '1929-07-30T06:00',
  'route_fade': (0.6, 0.8), 'fade_last': True,
  'heb_sunset': True,
@@ -110,7 +125,8 @@ JOURNEY = {
            ('1927-07-15T09:00', '1927-07-15T21:00', 2.6), ('1927-07-15T21:00', '1927-10-19T12:00', 3.2),
            ('1927-10-19T12:00', '1927-10-20T15:00', 0.5),
            ('1927-10-21T10:00', '1927-10-22T00:00', 2.0), ('1927-10-22T00:00', '1927-10-25T08:00', 0.6),
-           ('1927-10-25T08:00', '1927-10-26T03:00', 0.3), ('1927-10-26T03:00', '1928-11-27T06:00', 2.6),
+           ('1927-10-25T08:00', '1927-10-26T03:00', 2.6), ('1927-10-26T03:00', '1928-03-14T00:00', 1.6), ('1928-03-14T00:00', '1928-03-16T12:00', 2.0),
+           ('1928-03-16T12:00', '1928-11-23T00:00', 1.2), ('1928-11-23T00:00', '1928-11-27T06:00', 1.4),
            ('1928-11-27T06:00', '1928-11-27T22:00', 4.6), ('1928-11-27T22:00', '1929-01-21T12:00', 4.6),
            ('1929-01-21T12:00', '1929-01-22T08:00', 3.4), ('1929-01-22T08:00', '1929-07-30T06:00', 2.8)],
  'holds': [('1920-03-21T12:00', 1.2), ('1920-03-27T12:00', 3.4), ('1924-06-03T12:00', 0.4), ('1927-06-15T06:00', 1.0),
@@ -126,6 +142,8 @@ JOURNEY = {
   dict(text='Yud-Beis Tammuz, his birthday: when he comes to report to the GPU in Kostroma, as he must every week, he is told the order has come to free him. Because of a local holiday, he is formally released only the next day, Yud-Gimmel Tammuz', **{'from': '1927-07-12T06:00', 'to': '1927-07-13T18:00'}),
   dict(text='He comes home to Leningrad', **{'from': '1927-07-15T09:30', 'to': '1927-07-15T21:00'}),
   dict(text='The Soviets expel the Frierdiker Rebbe, and he leaves for Riga', **{'from': '1927-10-19T12:00', 'to': '1927-10-21T10:00'}),
+  dict(text='Five days later, the Rebbe follows him to Riga', **{'from': '1927-10-25T08:00', 'to': '1927-10-26T03:00'}),
+  dict(text='The Rebbe goes to Berlin to study', **{'from': '1928-03-14T00:00', 'to': '1928-03-16T12:00'}),
   dict(text='The Rebbe marries Rebbetzin Chaya Mushka, the Frierdiker Rebbe’s daughter, in Warsaw', **{'from': '1928-11-27T06:00', 'to': '1928-11-27T22:00'}),
   dict(text='The Rebbe and Rebbetzin move to Berlin', **{'from': '1929-01-21T12:00', 'to': '1929-01-22T08:00'}),
  ],
@@ -149,8 +167,8 @@ JOURNEY = {
  'camera': [('1920-03-21T12:00', 'rostov'), ('1923-01-02T00:00', 'move24', 0.0, 4.0),
             ('1924-06-05T10:00', 'len', 0.0, 3.0),
             ('1927-07-03T06:00', 'kos', 1.0, 1.5), ('1927-07-06T12:00', 'kosc', 0.0, 1.5), ('1927-07-13T18:00', 'kos', 0.0, 1.5), ('1927-07-15T09:00', 'len', 1.0, 1.5),
-            ('1927-10-19T12:00', 'exit', 1.0, 1.5), ('1927-10-21T15:00', 'riga', 0.0),
-            ('1929-01-21T12:00', 'berlin29', 1.0, 1.7), ('1929-01-22T08:00', 'riga', 0.0, 1.7)],
+            ('1927-10-19T12:00', 'move24', 1.0, 1.5), ('1927-10-26T06:00', 'riga', 0.0),   # (out wide enough for the Rebbe's way up from Yekaterinoslav too, in on Riga once he is there)
+            ('1928-03-10T00:00', 'berlin29', 1.0, 1.7), ('1929-01-22T08:00', 'riga', 0.0, 1.7)],
  'cut_min': 20,
  'cam_sigma2': 0.3, 'ydrop': 0, 'zmax': 3.0, 'fit': (0.8, 0.78),
  'safe_at': [('1920-04-01T00:00', '1924-06-06T00:00', (0.08, 0.05, 0.93, 0.96)),
