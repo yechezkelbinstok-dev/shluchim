@@ -4176,7 +4176,11 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     // (his first name too, where two share his last name: the UK's Leivi and Bentzi Sudak)
     const byLast = (p) => p.name && hn && p.name.includes(head.lastName);
     const hi = ph.findIndex((p) => byLast(p) && p.name.includes(head.firstName)) >= 0 ? ph.findIndex((p) => byLast(p) && p.name.includes(head.firstName)) : ph.findIndex(byLast);
-    const rows = HIVE_ROWS[ph.length] || [ph.length], F = 34, P = 39, V = 34;
+    // an even number with a head (the UK's 12): rows that leave him a middle spot with six faces right round him, the two
+    // sides matching (owner, Dec 19: his off-centre spot in 4-4-4 was "Beyond horrible and assymentrucal"; a circle round
+    // him, him bigger, was "goofy")
+    const HEAD_ROWS = { 8: [2, 3, 2, 1], 10: [2, 3, 2, 3], 12: [2, 3, 4, 3] };
+    const rows = (hi >= 0 && HEAD_ROWS[ph.length]) || HIVE_ROWS[ph.length] || [ph.length], F = 34, P = 39, V = 34;
     const widest = Math.max(...rows), W = F + (widest - 1) * P + (rows.some((r) => r !== widest) ? 0 : P / 2), H = F + (rows.length - 1) * V;
     const spots = [];
     const even = rows.every((r) => r === widest);
