@@ -119,7 +119,8 @@ for spec in CFG['names']:
     # the forms to try: the full name, then smaller, then on two lines
     VAR = [(NAME, 25, 10), (NAME, 21, 7)]
     if spec.get('two'): VAR += [(spec['two'], 25, 3), (spec['two'], 21, 2)]
-    if spec.get('small'): VAR += [(NAME, 18, 5)]
+    # (and, last of all, small: in a crowded picture a small name is better than none; weighed down so it is the last choice)
+    if spec.get('small', True): VAR += [(NAME, 18, 5)] + ([(spec['two'], 18, 2)] if spec.get('two') else [])
     # (spots only where the country is on the picture while it is a good part of it: the Ottoman Empire reaches to Egypt,
     #  but only Moldavia is on the pictures)
     VIS = unary_union([GS[nev[f]].intersection(box(cam[f][0] - 960 / sz[f], cam[f][1] - 540 / sz[f], cam[f][0] + 960 / sz[f], cam[f][1] + 540 / sz[f]))
@@ -202,9 +203,11 @@ for spec in CFG['names']:
         return c / n if n else 999
     IV = []
     for i, (xy, vi, runs, anyon, whole) in enumerate(SP):
-        text, size, ls = VAR[vi]; wgt = (size / 25) * (1.0 if '\n' not in text else 0.85)
+        text, size, ls = VAR[vi]; wgt = (size / 25) ** 1.5 * (1.0 if '\n' not in text else 0.85)
         for f, e, ok, val in runs:
             if not ok or val <= 0: continue
+            # ('end': 'none': the piece after cannot carry it on, so it is not on the last picture)
+            if spec.get('end') == 'none' and e >= NF - 1 and anyon[NF - 1]: continue
             if f <= F0 + 1 and anyon[F0] and F0 == 0 and CFG.get('prev') is not None:
                 if not st0 or xy != s0 or text != st0[2]: continue
             IV.append((f, e, i, val / 60 * wgt * 100 - centre(xy, f, e) * 0.05 * (e - f) / 60))
@@ -268,7 +271,10 @@ for spec in CFG['names']:
                 b_ = min(ee, z)
                 while b_ < NF - 1 and not inc[b_]: b_ += 1
                 wins.append([iso(max(f, a)), iso(b_) if b_ < NF - 1 else iso(NF - 1)[:4] + '-12-31T23:59'])
+        # (and as frames: a date inside a hold names the hold's first frame, so the build takes these, exact, when its
+        #  frames are the same)
         sty['show'] = wins
+        sty['showf'] = [[int(max(f, a)), int(min(ee, z))] for f, ee, ok, val in SP[i][2] if ok and f < z and ee > a]; sty['nf'] = int(NF)
         q = [text, round(lo, 3), round(la, 3), iso(a) if a > 0 else iso(0)[:10] + 'T00:00', [], iso(t) if t is not None else None, sty, spec.get('hide', [])]
         print('   ', json.dumps(q, ensure_ascii=False), f'# {a / 60:.1f}-{(t if t is not None else F1) / 60:.1f}s')
         ent_out.append(q)

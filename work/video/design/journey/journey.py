@@ -1455,7 +1455,8 @@ def build(J):
                    #  size that fits inside its country))
                    **({k_: q[6][k_] for k_ in ('size', 'ls', 'zmin') if k_ in q[6]} if len(q) > 6 and q[6] else {}),
                    # ('show': the stretches nameplan2.py checked it for, the only ones it may be named in)
-                   **({'wins': [[fidx(a_), fidx(b_)] for a_, b_ in q[6]['show']]} if len(q) > 6 and q[6] and q[6].get('show') else {})}
+                   **({'wins': q[6]['showf']} if len(q) > 6 and q[6] and q[6].get('showf') and q[6].get('nf') == len(dates) else
+                      {'wins': [[fidx(a_), fidx(b_)] for a_, b_ in q[6]['show']]} if len(q) > 6 and q[6] and q[6].get('show') else {})}
                   for q in J.get('labels_add', [])]
     # (a region named over a dated outline goes along with the camera, in the middle of the part on the picture: region_moves)
     # ('pale_fixed': the name stays at its one spot, in the middle of the region, and goes with the map: the owner, Dec 15:

@@ -205,7 +205,7 @@ JOURNEY = {
  # starts as the one before goes (0.0), in a longer gap between the two ('spans'))
  'camera': [('1745-09-15T00:00', 'birth'), ('1750-01-01T00:00', 'home', 0.5), ('1754-03-01T00:00', 'close'), ('1757-01-01T00:00', 'home'),
             ('1764-04-20T00:00', 'mezritch', 1.0), ('1766-06-01T00:00', 'home'), ('1772-02-01T00:00', 'wide', 1.0), ('1772-11-20T00:00', 'anipoli'),
-            ('1772-12-17T00:00', 'home', 0.0), ('1774-02-01T00:00', 'vilna'), ('1775-06-01T00:00', 'horodok'), ('1777-05-08T00:00', 'mohilev', 1.0), ('1777-06-05T12:00', 'mohclose', 0.8), ('1777-06-25T08:00', 'mohilev', 0.2),
+            ('1772-12-17T00:00', 'home', 0.0), ('1774-02-01T00:00', 'vilna'), ('1775-06-01T00:00', 'horodok'), ('1777-05-08T00:00', 'mohilev', 1.0), ('1777-06-05T12:00', 'mohclose', 0.8, 2.0), ('1777-06-25T08:00', 'mohilev', 0.2),
             ('1780-06-01T00:00', 'minsk'), ('1785-06-01T00:00', 'home'), ('1789-09-21T00:00', 'parts', 0.0), ('1796-06-01T00:00', 'slavita'),
             ('1796-12-21T00:00', 'inform', 0.0),  # (straight after the Tanya caption, so the move is over, Minsk off the bottom, before the
            # informing caption comes up: started later, it brought Minsk up against the caption's text)
