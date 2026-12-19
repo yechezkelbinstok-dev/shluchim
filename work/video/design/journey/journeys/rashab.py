@@ -158,7 +158,11 @@ JOURNEY = {
  # (RUSSIAN EMPIRE east of Lubavitch, toward Smolensk, at the top right of the close picture of Lubavitch that runs from the
  #  Tzemach Tzedek's last years through maharash to rashab's first: the owner, Dec 18, "why do I never see the words Russian
  #  Empire, like, ever?" Where it stood, past Moscow's way, it was never on these pictures)
- 'labels_add': [('RUSSIAN EMPIRE', 33.55, 55.83, '1882-09-26T00:00', [('1915-10-28T12:08', 42.5, 55.0), ('1915-10-28T12:24', 46.0, 53.0),
+ # (Dec 19: and while the camera is in the south, with the Rebbe's family at Nikolaev and Yekaterinoslav, east of Nikolaev,
+ #  in the middle of the part of the empire on those pictures; each spot handed over while both are off the picture)
+ 'labels_add': [('RUSSIAN EMPIRE', 33.55, 55.83, '1882-09-26T00:00', [], '1898-12-29T02:00'),
+                ('RUSSIAN EMPIRE', 32.5, 47.68, '1899-02-03T03:00', [], '1914-05-07T06:00'),
+                ('RUSSIAN EMPIRE', 33.55, 55.83, '1914-06-22T09:00', [('1915-10-28T12:08', 42.5, 55.0), ('1915-10-28T12:24', 46.0, 53.0),
                                                                               ('1915-10-28T12:32', 42.5, 51.0), ('1915-10-28T12:41', 40.6, 51.0)]),
                 ('GERMAN EMPIRE', 21.395, 54.351, '1882-09-26T00:00'), ('AUSTRIA-HUNGARY', 22.601, 48.601, '1882-09-26T00:00'),
                 ('T’CHUM HAMOSHAV', 30.1, 51.2, '1882-09-26T00:00', [], '1915-08-19T00:00')],

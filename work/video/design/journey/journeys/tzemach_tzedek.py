@@ -79,7 +79,7 @@ JOURNEY = {
  'spans': [('1827-11-28T12:00', '1829-06-04T06:00', 5.4), ('1829-06-04T06:00', '1829-06-04T18:00', 1.0),
            ('1829-06-04T18:00', '1834-05-11T06:00', 2.6), ('1834-05-11T06:00', '1834-05-11T18:00', 1.0),
            ('1834-05-11T18:00', '1843-06-01T00:00', 3.0), ('1843-06-01T00:00', '1843-06-06T08:00', 2.4),
-           ('1843-06-15T16:00', '1843-06-20T00:00', 7.6), ('1843-06-20T00:00', '1843-07-25T00:00', 8.6),
+           ('1843-06-15T16:00', '1843-06-20T00:00', 7.9), ('1843-06-20T00:00', '1843-07-25T00:00', 10.0),
            ('1843-07-25T00:00', '1843-08-20T00:00', 10.0), ('1843-08-20T00:00', '1843-08-22T08:00', 1.0),
            ('1843-08-31T16:00', '1843-09-25T00:00', 3.0),
            ('1843-09-25T00:00', '1860-11-05T06:00', 3.6), ('1860-11-05T06:00', '1860-11-05T15:00', 1.0),
@@ -91,7 +91,7 @@ JOURNEY = {
  'captions': [
   dict(text='After a year and a half of refusing, the Tzemach Tzedek accepts the nesius', **{'from': '1829-06-04T06:00', 'to': '1829-06-04T18:00'}),
   dict(text='The Rebbe Maharash is born in Lubavitch, the seventh son of the Tzemach Tzedek', **{'from': '1834-05-11T06:00', 'to': '1834-05-11T18:00'}),
-  dict(text='The government calls the Tzemach Tzedek to the asifas harabbonim in Peterburg. Pushed by the Maskilim, it wants the rabbonim to sign its "tikkunim": secular studies for Jewish children, and a ban on learning Chassidus', **{'from': '1843-06-06T08:00', 'to': '1843-06-19T00:00'}),
+  dict(text='The government calls the Tzemach Tzedek to the asifas harabbonim in Peterburg. Pushed by the Maskilim, it wants the rabbonim to sign its "tikkunim": secular studies for Jewish children, and a ban on learning Chassidus', **{'from': '1843-06-06T08:00', 'to': '1843-06-20T00:00'}),
   dict(text='For the three months of the asifa he refuses to sign. He is put under house arrest 22 times, each time held a few days and let go, and the asifa goes on', **{'from': '1843-06-20T00:00', 'to': '1843-07-25T00:00'}),
   # (the answer to the minister left out: the owner, Dec 16, "that's ridiculous take that out unnecessary"; and the gezeiros
   # dropped at the end of the asifa, in Peterburg, before he leaves on 26 Av: the owner, Dec 16, "When the gezeira is dropped
@@ -130,7 +130,10 @@ JOURNEY = {
  #  Tzemach Tzedek's last years through maharash to rashab's first: the owner, Dec 18, "why do I never see the words Russian
  #  Empire, like, ever?" Where it stood, past Moscow's way, it was never on these pictures. A little east of where it first
 #  went, so the 1843 road to Peterburg passes west of it, not through its first letters)
- 'labels_add': [('RUSSIAN EMPIRE', 33.55, 55.83, '1827-11-28T00:00'),
+ # (Dec 19: from the first picture, where mitteler_rebbe leaves it, west of Kiev, until the camera has left it; then this spot,
+ #  each coming in and going out off the picture)
+ 'labels_add': [('RUSSIAN EMPIRE', 30.332, 50.277, '1827-11-28T00:00', [], '1827-12-09T09:00'),
+                ('RUSSIAN EMPIRE', 33.55, 55.83, '1827-12-11T21:00'),
                 ('T’CHUM HAMOSHAV', 30.1, 51.2, '1827-11-28T00:00'),
                 # (the Kingdom of Poland's name in the part of it on the picture, north-west of Warsaw)
                 ('KINGDOM OF\nPOLAND', 20.4, 52.85, '1827-11-28T00:00')],

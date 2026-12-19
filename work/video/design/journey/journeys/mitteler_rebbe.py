@@ -138,10 +138,14 @@ JOURNEY = {
  # (Lutzk: on this clip only at the bottom left corner of l1, in 1827, half under the edge as the camera stands there)
  'towns_hide': ['Lutzk'],
  'labels_hide': ['RUSSIAN EMPIRE'],
- # (RUSSIAN EMPIRE east of Lubavitch, toward Smolensk, from the first months, out of sight while the camera is at Kremenchug: on
- #  the pictures of Lubavitch and Vitebsk, and on into tzemach_tzedek and maharash. Where it stood, past Moscow's way, it was
- #  never on them: the owner, Dec 18, "why do I never see the words Russian Empire, like, ever?")
- 'labels_add': [('RUSSIAN EMPIRE', 36.887, 56.223, '1812-12-27T00:00', [('1813-05-15T07:30', 33.55, 55.83)]),
+ # (Dec 19: in the middle of the part of the empire on each picture, moved only while both spots are off it: east of the
+ #  Dnieper by Zolotonosha (clear of the road to Haditch) while the camera is at Kremenchug; east of Velizh, toward Bely, on the pictures of Lubavitch and
+ #  Vitebsk (going out at the top as the camera turns south, just before the next comes in at the bottom); west of Kiev, below the
+ #  T'chum's name and clear of the road, for the last trip, to Haditch and Niezhin. Before, it stood off every picture of this piece)
+ 'labels_add': [('RUSSIAN EMPIRE', 32.067, 49.887, '1812-12-27T00:00', [], '1813-06-19T15:00'),
+                # (each one's second of coming in or going out while it is off the picture)
+                ('RUSSIAN EMPIRE', 33.799, 55.321, '1813-06-19T21:00', [], '1827-09-07T15:40'),
+                ('RUSSIAN EMPIRE', 30.332, 50.277, '1827-07-31T15:00'),
                 # (the middle of the T'chum, as on alter_rebbe's last picture: Dec 15, "why is the tchum label weirdly on the side")
                 ('T’CHUM HAMOSHAV', 30.1, 51.2, '1812-12-27T00:00'),
                 ('DUCHY OF WARSAW', 20.6, 51.9, '1812-12-27T00:00', [], '1815-06-09T00:00')],

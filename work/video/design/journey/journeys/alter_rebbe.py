@@ -279,7 +279,10 @@ JOURNEY = {
                 ('RUSSIAN EMPIRE', 36.299, 53.836, '1745-09-15T00:00',
                  [('1767-04-02T10:40', 36.076, 52.666), ('1767-06-05T17:45', 33.698, 52.804), ('1773-11-24T12:15', 35.547, 52.154),
                   ('1777-06-05T12:22', 35.607, 51.694), ('1788-11-02T07:50', 33.595, 53.173), ('1798-05-19T12:03', 40.395, 52.656),
-                  ('1798-05-19T12:22', 36.887, 56.223)]),
+                  ('1798-05-19T12:22', 36.887, 56.223)], '1812-10-26T15:00'),
+                # (Dec 19: and for the flight of 1812, from the view of Piena on, east of the Dnieper by Zolotonosha, clear of the names and roads, where
+                #  mitteler_rebbe goes on with it; switched while both spots are off the picture)
+                ('RUSSIAN EMPIRE', 32.067, 49.887, '1812-10-26T15:00'),
                 # (in the middle of East Prussia, then, from 1773, further west, by Deutsch Eylau, the middle of East and West
                 #  Prussia and of the lands Prussia takes in 1793 and 1795; back in East Prussia, by Insterburg, from Peterburg's
                 #  view on, where only its corner is on the picture)
