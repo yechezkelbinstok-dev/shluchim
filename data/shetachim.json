@@ -1609,7 +1609,7 @@
         {"firstName": "Shmuel", "lastName": "Lew", "town": "London"},
         {"firstName": "Yehuda", "lastName": "Pink", "town": "Solihull"},
         {"firstName": "Leivi", "lastName": "Sudak", "town": "Edgware"},
-        {"firstName": "Bentzi", "lastName": "Sudak", "town": "London"},
+        {"firstName": "Bentzi", "lastName": "Sudak", "town": "London", "role": "Chief executive"},
         {"firstName": "Aryeh M.", "lastName": "Sufrin", "town": "Woodford Green", "townHe": "וודפורד גרין"}
       ],
       "territory": [
