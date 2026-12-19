@@ -137,11 +137,23 @@ JOURNEY = {
   dict(a='Warsaw', b='Berlin', mode='rail', dep='1939-12-14T20:00', arr='1939-12-15T14:00', trip='war'),
   dict(a='Berlin', b='Riga', mode='rail', via=['Königsberg', 'Tilsit', 'Shavel', 'Mitau'], dep='1939-12-16T19:00', arr='1939-12-17T19:00', trip='war'),
   dict(a='Riga', b='Stockholm', mode='air', bow=0.12, lane=True, dep='1940-03-04T10:00', arr='1940-03-04T13:00', trip='war'),
-  dict(a='Stockholm', b='Göteborg', mode='rail', dep='1940-03-05T08:00', arr='1940-03-05T15:00', trip='war'),
-  dict(a='Göteborg', b='Bergen', mode='sea', via=[(11.2, 57.55), (10.0, 57.75), (8.0, 57.85), (6.3, 58.25), (5.2, 59.1), (4.9, 60.1)],
-       dep='1940-03-07T12:00', arr='1940-03-08T12:00', trip='war'),
-  dict(a='Bergen', b='New York', mode='sea', secs=8, via=[(4.6, 60.5), (0.5, 60.0), (-4.0, 59.6), (-10.0, 59.2), (-20.0, 57.6), (-30.0, 54.8), (-40.0, 51.0),
-       (-50.0, 46.6), (-60.0, 42.9), (-68.0, 40.9), (-73.0, 40.35), (-74.02, 40.55), (-74.03, 40.69), (-74.017, 40.73)], dep='1940-03-09T20:00', arr='1940-03-19T09:00', trip='war'),
+  # (the night train from Stockholm, in Göteborg at 7 in the morning, straight to the port; the Drottningholm sailed Thursday
+  # 27 Adar I (7 Mar) at 11, anchored off Bergen Friday 28 Adar I and left midday Shabbos, docked in New York Monday 8 Adar II
+  # (18 Mar; he came off it Tuesday 9 Adar II, and wrote that day "באנו צלחה לנמל נויארק רבתי", so the line comes in on the
+  # 19th, as below): veyadata, route rescue, from his letters. The hours of the train's leaving and of Bergen are ours.
+  # The ship's track is not recorded: drawn the shortest way through the water on this map's own coast (searoute.py, a few km
+  # off it where there is room), round the Skaw, along the Norwegian coast inside the islands into Bergen, out again west and
+  # north of Scotland, and in by the Ambrose Channel and the Narrows; before, straight lines between points that ran over the
+  # tip of Norway, Jæren, Karmøy and the islands off Bergen (the owner, Dec 19: "The boat path legit goes over Nordic land"))
+  dict(a='Stockholm', b='Göteborg', mode='rail', dep='1940-03-05T22:00', arr='1940-03-06T07:00', trip='war'),
+  dict(a='Göteborg', b='Bergen', mode='sea', via=[(11.891, 57.691), (11.857, 57.691), (11.823, 57.691), (11.801, 57.679), (11.734, 57.679), (11.655, 57.655),
+       (9.668, 57.877), (6.9, 57.88), (6.45, 58.05), (5.591, 58.547), (5.423, 58.763), (5.12, 59.192), (4.884, 60.342), (4.906, 60.459), (4.985, 60.47), (5.097, 60.381),
+       (5.12, 60.386), (5.142, 60.392), (5.165, 60.398), (5.187, 60.403), (5.21, 60.409), (5.232, 60.409), (5.243, 60.403), (5.277, 60.398)],
+       dep='1940-03-07T11:00', arr='1940-03-08T12:00', trip='war'),
+  dict(a='Bergen', b='New York', mode='sea', secs=8, via=[(5.277, 60.398), (5.243, 60.403), (5.21, 60.409), (5.187, 60.403), (5.165, 60.403), (5.142, 60.392),
+       (5.12, 60.386), (5.086, 60.386), (4.985, 60.47), (3.0, 60.3), (0.5, 60.0), (-4.0, 59.6), (-10.0, 59.2), (-20.0, 57.6), (-30.0, 54.8), (-40.0, 51.0),
+       (-50.0, 46.6), (-60.0, 42.9), (-68.0, 40.9), (-73.3, 40.38), (-73.982, 40.551), (-74.014, 40.576), (-74.042, 40.598), (-74.048, 40.612), (-74.046, 40.632), (-74.036, 40.668), (-74.006, 40.765)],
+       dep='1940-03-09T13:00', arr='1940-03-19T09:00', trip='war'),
  ],
  # (each trip's line goes once he is there, as in frierdiker_rebbe: the 1933 journeys before the camera closes in on Otvotsk;
  # the war's stays, the clip's last trip)
@@ -182,7 +194,8 @@ JOURNEY = {
   dict(text='The Nazis invade Poland, and the war begins. Days later the Frierdiker Rebbe moves from Otvotsk to nearby Warsaw', **{'from': '1939-08-31T18:00', 'to': '1939-09-05T18:00'}),
   dict(text='Nazi bombing sets the house he is in on fire, and he escapes to another part of the city. He stays in Warsaw through the siege and the bombing', **{'from': '1939-09-13T00:00', 'to': '1939-10-13T18:00'}),
   dict(text='After a huge rescue effort by chassidim in America, reaching the highest levels of the U.S. government, the Frierdiker Rebbe and his family are brought out of Nazi-occupied Warsaw. Three days later they reach Riga', **{'from': '1939-12-14T12:00', 'to': '1939-12-19T00:00'}),
-  dict(text='He flies from Riga to Stockholm, and from there sails for New York', **{'from': '1940-03-04T06:00', 'to': '1940-03-09T12:00'}),
+  # (not "and from there sails": the owner, Dec 19, "he doesn't go by boat from stockholm so the caption is misleading")
+  dict(text='He flies from Riga to Stockholm, goes on by train to Göteborg, and sails from there for New York', **{'from': '1940-03-04T06:00', 'to': '1940-03-09T12:00'}),
   dict(text='The Frierdiker Rebbe arrives in New York', **{'from': '1940-03-19T09:00', 'to': '1940-03-20T00:00'}),
  ],
  # 'rr': rr1930's last picture (its camera there, 20.343 E 56.13 N at 3.25, as the box it shows), its zoom on this map given
