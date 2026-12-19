@@ -380,7 +380,7 @@ VOICE = {
     'vey-e3929': "At a gathering in Horodok, the Maggid's talmidim make the Alter Rebbe nasi of the chassidim in Lithuania",
     'vey-e3934': dict(en='The Alter Rebbe sets out for Eretz Yisroel with Reb Mendel Horodoker, and turns back at Mohilev', steps=[
         dict(text='The Alter Rebbe sets out for Eretz Yisroel with Reb Mendel Horodoker', place='ויטבסק', to='מוהילוב־פודולסק'),
-        dict(text="At the Ottoman border, Reb Mendel Horodoker and Reb Avraham Kalisker send him back", place='מוהילוב־פודולסק'),
+        dict(text="At the Ottoman border, Reb Mendel Horodoker and Reb Avraham Kalisker tell him not to continue, but to go back and lead the chassidim in Russia", place='מוהילוב־פודולסק'),
         dict(text='Reb Mendel goes on with 300 chassidim and settles in Tzfas', place='מוהילוב־פודולסק', to='צפת')]),
     'vey-e4369': "At the great vikuach in Minsk, the Alter Rebbe defeats the gedolei haMisnagdim",
     'new:azr-rebbe': "At the urging of Reb Mendel Horodoker, who led the chassidim in Russia from Teveria, the Alter Rebbe accepts the nesius",

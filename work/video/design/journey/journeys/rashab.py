@@ -158,14 +158,13 @@ JOURNEY = {
  'labels_add': [('RUSSIAN EMPIRE', 33.55, 55.83, '1882-09-26T00:00', [('1915-10-28T12:08', 42.5, 55.0), ('1915-10-28T12:24', 46.0, 53.0),
                                                                               ('1915-10-28T12:32', 42.5, 51.0), ('1915-10-28T12:41', 40.6, 51.0)]),
                 ('GERMAN EMPIRE', 21.395, 54.351, '1882-09-26T00:00'), ('AUSTRIA-HUNGARY', 22.601, 48.601, '1882-09-26T00:00'),
-                ('T’CHUM HAMOSHAV', 30.1, 51.2, '1882-09-26T00:00', [], '1915-01-01T00:00')],
+                ('T’CHUM HAMOSHAV', 30.1, 51.2, '1882-09-26T00:00', [], '1915-08-19T00:00')],
  # (the T'chum ends in effect on 19 August 1915, when, the war having driven Jews east in their hundreds of thousands, the
  #  Ministry of the Interior lets them live in the towns outside it (Wikipedia, Pale of Settlement; formally abolished only in
  #  1917): its outline and name go then, as the front comes east (the owner, Dec 16: "make the pale disappear when it was de
  #  facto gone"; design/README.md had it so for the 1915 map)
- # (and now gone as 1915 begins, before the camera goes west to the war: the owner, Dec 19, "Tchum hamoshav should already be
- #  gone at begining of 1915, maybe BEFORE it pans over from yekotrinuslov to the German invasion")
- 'pale': 'out/w1813_pale.json', 'labels_style': {'T’CHUM HAMOSHAV': 'pale'}, 'pale_end': '1915-01-01',
+ # (back on its real day after a day at 1 Jan 1915: the owner, Dec 19, "The tchum was still enforced in full force till August")
+ 'pale': 'out/w1813_pale.json', 'labels_style': {'T’CHUM HAMOSHAV': 'pale'}, 'pale_end': '1915-08-19',
  'pale_fixed': True,
  'key': ['Lubavitch', 'Rostov'],
  # (the Chabad capital, drawn biggest: Lubavitch, then Rostov from when he settles there)

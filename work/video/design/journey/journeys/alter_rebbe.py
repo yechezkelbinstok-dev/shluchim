@@ -137,7 +137,7 @@ JOURNEY = {
  # (each caption up about as long as it takes to read, no longer: the owner, Dec 15, "a lot of the captions are on for too long")
  # (and none faster than about 3.3 words a second: the owner, Dec 18, "why do they go by so fast? ... take a little bit more time")
  'holds': [('1745-09-15T12:00', 8.4), ('1760-07-25T12:00', 2.6), ('1772-08-05T00:00', 1.2), ('1772-12-15T12:00', 2.9), ('1772-12-16T12:00', 6.2),
-           ('1773-11-24T12:00', 4.5), ('1776-11-30T12:00', 3.0), ('1777-06-05T12:00', 4.6), ('1783-08-12T12:00', 1.6), ('1789-09-20T12:00', 5.8),
+           ('1773-11-24T12:00', 4.5), ('1776-11-30T12:00', 3.0), ('1777-06-05T12:00', 7.0), ('1783-08-12T12:00', 1.6), ('1789-09-20T12:00', 5.8),
            ('1796-12-20T12:00', 2.6), ('1798-05-19T12:00', 10.0), ('1798-10-18T12:00', 1.9),
            # (the Peterburg captions cut down and their holds with them: the owner, Dec 19, "the Alter Rebbe peterburg prison
            #  situation kinda like too long captions ... You can speed up the imprisonment tekufah a bit")
@@ -166,7 +166,7 @@ JOURNEY = {
   dict(text='The Alter Rebbe and Reb Mendel Horodoker go to Vilna to make peace with the Vilna Gaon, who refuses to see them', **{'from': '1774-03-01T00:00', 'to': '1774-04-10T12:00'}),
   dict(text="At a gathering in Horodok, the Maggid's talmidim make the Alter Rebbe nasi of the chassidim in Lithuania", **{'from': '1776-11-26T08:00', 'to': '1776-12-03T08:00'}),
   dict(text='The Alter Rebbe sets out for Eretz Yisroel with Reb Mendel Horodoker', **{'from': '1777-05-08T00:00', 'to': '1777-06-05T12:00'}),
-  dict(text="At the Ottoman border, Reb Mendel Horodoker and Reb Avraham Kalisker send him back", **{'from': '1777-06-05T12:00', 'to': '1777-06-05T13:00'}),
+  dict(text="At the Ottoman border, Reb Mendel Horodoker and Reb Avraham Kalisker tell him not to continue, but to go back and lead the chassidim in Russia", **{'from': '1777-06-05T12:00', 'to': '1777-06-05T13:00'}),
   dict(text='Reb Mendel goes on with 300 chassidim and settles in Tzfas', **{'from': '1777-06-05T13:00', 'to': '1777-06-25T08:00'}),
   dict(text='At the great vikuach in Minsk, the Alter Rebbe defeats the gedolei haMisnagdim', **{'from': '1783-08-02T08:00', 'to': '1783-08-16T00:00'}),
   dict(text='At the urging of Reb Mendel Horodoker, leader of the chassidim in Russia from Teveria, the Alter Rebbe accepts the nesius', **{'from': '1788-01-01T00:00', 'to': '1789-01-01T00:00'}),
