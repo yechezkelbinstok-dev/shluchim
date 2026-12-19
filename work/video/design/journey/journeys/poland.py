@@ -194,8 +194,8 @@ JOURNEY = {
   dict(text='The Nazis invade Poland, and the war begins. Days later the Frierdiker Rebbe moves from Otvotsk to nearby Warsaw', **{'from': '1939-08-31T18:00', 'to': '1939-09-05T18:00'}),
   dict(text='Nazi bombing sets the house he is in on fire, and he escapes to another part of the city. He stays in Warsaw through the siege and the bombing', **{'from': '1939-09-13T00:00', 'to': '1939-10-13T18:00'}),
   dict(text='After a huge rescue effort by chassidim in America, reaching the highest levels of the U.S. government, the Frierdiker Rebbe and his family are brought out of Nazi-occupied Warsaw. Three days later they reach Riga', **{'from': '1939-12-14T12:00', 'to': '1939-12-19T00:00'}),
-  # (not "and from there sails": the owner, Dec 19, "he doesn't go by boat from stockholm so the caption is misleading")
-  dict(text='He flies from Riga to Stockholm, goes on by train to Göteborg, and sails from there for New York', **{'from': '1940-03-04T06:00', 'to': '1940-03-09T12:00'}),
+  # (Sweden, not Stockholm or Göteborg: the owner, Dec 19, "he doesn't go by boat from stockholm so the caption is misleading"; "I don't want Gothenburg in there maybe just overall just say Sweden to cover both")
+  dict(text='He flies from Riga to Sweden, and sails from there for New York', **{'from': '1940-03-04T06:00', 'to': '1940-03-09T12:00'}),
   dict(text='The Frierdiker Rebbe arrives in New York', **{'from': '1940-03-19T09:00', 'to': '1940-03-20T00:00'}),
  ],
  # 'rr': rr1930's last picture (its camera there, 20.343 E 56.13 N at 3.25, as the box it shows), its zoom on this map given

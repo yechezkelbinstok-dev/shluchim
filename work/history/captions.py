@@ -516,7 +516,7 @@ VOICE = {
              place='ווארשא', date='1939-09-13', heb='כ"ט אלול תרצ"ט'),
         dict(text='After a huge rescue effort by chassidim in America, who reached the highest levels of the U.S. government, the Frierdiker Rebbe and his family are brought out of Nazi-occupied Warsaw. Three days later they reach Riga',
              place='ווארשא', to='ריגא', via=['ברלין'], date='1939-12-14', heb='ב\' טבת ת"ש'),
-        dict(text='He flies from Riga to Stockholm, goes on by train to Göteborg, and sails from there for New York', place='ריגא', to='ניו יורק',
+        dict(text='He flies from Riga to Sweden, and sails from there for New York', place='ריגא', to='ניו יורק',
              via=['שטוקהולם', 'גוטבורג', 'בערגען (ברגן)'], date='1940-03-04', heb='כ"ד אדר א\' ת"ש')]),
     'vey-e271': 'The Frierdiker Rebbe arrives in New York',
     'new:rayatz-770': 'The Frierdiker Rebbe moves into 770',
