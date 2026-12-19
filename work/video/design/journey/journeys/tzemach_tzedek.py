@@ -61,10 +61,10 @@ JOURNEY = {
   # (by Liozna and Vitebsk, as points on the way, not stops: the stand-in road from Liozna ends in Vitebsk, and the atlas's
   # roads begin some km out of it, so only a route that goes into Vitebsk joins the two; without it the way to Peterburg went
   # south from Liozna to Orsha and up to Vitebsk, and the way home round by Orsha)
-  # (the way there under the caption that calls him there, slowly enough to read it: the owner, Dec 16, "shouldn't the start
-  # of it be as he's going to peterburg? Why do people have to finish reading it and then only then does he travel")
-  dict(a='Lubavitch', b='Peterburg', mode='wagon', trip='1843a', via=[LIOZNA, VITEBSK], dep='1843-06-06T08:00', arr='1843-06-15T16:00',
-       ride=10.6, ease=True),
+  # (the caption that calls him there starts as he sets out (the owner, Dec 16, "shouldn't the start of it be as he's going to
+  # peterburg?"), and the way there at the plain pace, the caption running on after he is there: the owner, Dec 19, "the route
+  # there takes too long ... part of the caption can just play once he's there ... Should be normal speed")
+  dict(a='Lubavitch', b='Peterburg', mode='wagon', trip='1843a', via=[LIOZNA, VITEBSK], dep='1843-06-06T08:00', arr='1843-06-15T16:00'),
   dict(a='Peterburg', b='Pskov', mode='wagon', trip='1843b', dep='1843-08-22T08:00', arr='1843-08-25T14:00'),
   dict(a='Pskov', b='Lubavitch', mode='wagon', trip='1843b', via=[VITEBSK, LIOZNA], dep='1843-08-27T08:00', arr='1843-08-31T16:00'),
  ],
@@ -79,7 +79,7 @@ JOURNEY = {
  'spans': [('1827-11-28T12:00', '1829-06-04T06:00', 5.4), ('1829-06-04T06:00', '1829-06-04T18:00', 1.0),
            ('1829-06-04T18:00', '1834-05-11T06:00', 2.6), ('1834-05-11T06:00', '1834-05-11T18:00', 1.0),
            ('1834-05-11T18:00', '1843-06-01T00:00', 3.0), ('1843-06-01T00:00', '1843-06-06T08:00', 2.4),
-           ('1843-06-15T16:00', '1843-06-20T00:00', 4.4), ('1843-06-20T00:00', '1843-07-25T00:00', 9.1),
+           ('1843-06-15T16:00', '1843-06-20T00:00', 7.6), ('1843-06-20T00:00', '1843-07-25T00:00', 6.2),
            ('1843-07-25T00:00', '1843-08-20T00:00', 10.0), ('1843-08-20T00:00', '1843-08-22T08:00', 1.0),
            ('1843-08-31T16:00', '1843-09-25T00:00', 3.0),
            ('1843-09-25T00:00', '1860-11-05T06:00', 3.6), ('1860-11-05T06:00', '1860-11-05T15:00', 1.0),
@@ -91,15 +91,15 @@ JOURNEY = {
  'captions': [
   dict(text='After a year and a half of refusing, the Tzemach Tzedek accepts the nesius', **{'from': '1829-06-04T06:00', 'to': '1829-06-04T18:00'}),
   dict(text='The Rebbe Maharash is born in Lubavitch, the seventh son of the Tzemach Tzedek', **{'from': '1834-05-11T06:00', 'to': '1834-05-11T18:00'}),
-  dict(text='The government calls the Tzemach Tzedek to the asifas harabbonim in Peterburg. Pushed by the Maskilim, it wants the rabbonim to sign its "tikkunim": secular studies for Jewish children, and a ban on learning Chassidus', **{'from': '1843-06-06T08:00', 'to': '1843-06-15T16:00'}),
-  dict(text='For the three months of the asifa he refuses to sign. He is arrested 22 times, each time held a few days and let go, and the asifa goes on', **{'from': '1843-06-20T00:00', 'to': '1843-07-25T00:00'}),
+  dict(text='The government calls the Tzemach Tzedek to the asifas harabbonim in Peterburg. Pushed by the Maskilim, it wants the rabbonim to sign its "tikkunim": secular studies for Jewish children, and a ban on learning Chassidus', **{'from': '1843-06-06T08:00', 'to': '1843-06-19T00:00'}),
+  dict(text='For the three months of the asifa he refuses to sign, and he is put under house arrest 22 times', **{'from': '1843-06-20T00:00', 'to': '1843-07-25T00:00'}),
   # (the answer to the minister left out: the owner, Dec 16, "that's ridiculous take that out unnecessary"; and the gezeiros
   # dropped at the end of the asifa, in Peterburg, before he leaves on 26 Av: the owner, Dec 16, "When the gezeira is dropped
   # shouldn't that be still in Peterburg". The asifa ran from May to August 1843 (chabad.org, "The 1843 Battle Over Jewish
   # Education"); the day of its outcome is not given)
   dict(text='Yidden across Russia fast and daven for him, and in the end the government gives in. The ban on Chassidus is dropped, and the decree forcing secular studies on Jewish children is cancelled', **{'from': '1843-07-25T00:00', 'to': '1843-08-20T00:00'}),
   dict(text='The Rebbe Rashab is born in Lubavitch to the Rebbe Maharash and Rebbetzin Rivkah', **{'from': '1860-11-05T06:00', 'to': '1860-11-05T15:00'}),
-  dict(text='Yud-Gimmel Nissan: histalkus of the Tzemach Tzedek in Lubavitch, where he is buried', **{'from': '1866-03-29T06:00', 'to': '1866-03-30T00:00'}),
+  dict(text='Yud-Gimmel Nissan: the Tzemach Tzedek is nistalek in Lubavitch, where he is buried', **{'from': '1866-03-29T06:00', 'to': '1866-03-30T00:00'}),
  ],
  # (the camera: from mitteler_rebbe's last picture to Lubavitch in the year and a half before the first caption; out to the
  # way to Peterburg before he sets out, so it holds still under the caption that calls him there as he goes; in on Peterburg

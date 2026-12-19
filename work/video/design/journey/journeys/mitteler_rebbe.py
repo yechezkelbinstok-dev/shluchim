@@ -80,24 +80,27 @@ JOURNEY = {
  'stay': (0.15, 0.08), 'speed': 420, 'cam_speed': 450, 'passes': 8, 'ramp': 0.4, 'run_floor': 0.7, 'tail': 3.0,
  # (the long stays with a caption up: as long as it takes to read it)
  # (the fast captions held or ridden longer, to about 3.3 words a second: the owner, Dec 18, "why do they go by so fast?")
- 'spans': [('1812-12-28T12:00', '1813-06-01T00:00', 4.0), ('1813-06-01T00:00', '1813-06-07T08:00', 4.8), ('1813-07-01T16:00', '1813-09-10T08:00', 1.6), ('1813-09-13T12:00', '1813-09-13T13:00', 1.4), ('1813-09-13T13:00', '1813-09-13T17:30', 1.0),
+ 'spans': [('1812-12-28T12:00', '1813-06-01T00:00', 4.0), ('1813-06-01T00:00', '1813-06-07T08:00', 2.6), ('1813-07-01T16:00', '1813-09-10T08:00', 1.6), ('1813-09-13T12:00', '1813-09-13T13:00', 1.4), ('1813-09-13T13:00', '1813-09-13T17:30', 1.0),
            ('1813-09-14T12:00', '1821-01-01T00:00', 2.4), ('1821-01-01T00:00', '1821-05-01T08:00', 3.4), ('1821-05-01T08:00', '1825-08-30T16:00', 2.4),
            ('1825-08-30T16:00', '1825-09-02T08:00', 8.8), ('1825-11-22T16:00', '1827-07-01T08:00', 2.4),
-           ('1825-10-11T16:00', '1825-11-19T12:00', 4.0), ('1827-09-15T16:00', '1827-10-16T08:00', 1.8), ('1827-10-20T16:00', '1827-11-27T12:00', 1.6)],
+           ('1825-10-11T16:00', '1825-11-19T12:00', 4.0), ('1827-09-15T16:00', '1827-10-16T08:00', 1.8), ('1827-10-20T16:00', '1827-11-27T12:00', 1.6),
+           # (Shklov and Homel on the way to Haditch, passed through without a stop: the owner, Dec 19, "the stops along the way
+           #  when he goes to haditch for rush hashana no need to stop the video for them")
+           ('1827-07-03T16:00', '1827-07-28T08:00', 0.12), ('1827-08-01T16:00', '1827-09-05T08:00', 0.12)],
  # (24 Teves held while the Alter Rebbe's last trip goes and the Mitteler Rebbe's dot comes in, the date as the clip before left it)
- 'holds': [('1812-12-27T12:00', 2.2), ('1813-09-13T13:00', 3.0), ('1825-10-10T09:00', 2.0), ('1825-11-20T12:00', 2.8),
+ 'holds': [('1812-12-27T12:00', 2.2), ('1813-09-13T13:00', 1.2), ('1825-10-10T09:00', 2.0), ('1825-11-20T12:00', 2.8),
            ('1827-09-15T16:00', 3.0), ('1827-11-28T12:00', 4.6)],
  'captions': [
   dict(text='The Mitteler Rebbe accepts the nesius in Kremenchug', **{'from': '1812-12-28T12:00', 'to': '1813-06-01T00:00'}),
-  dict(text='The Mitteler Rebbe leaves Kremenchug for White Russia, saying maamarim in town after town', **{'from': '1813-06-01T06:00', 'to': '1813-06-07T08:00'}),
-  dict(text='Ches-Yud Elul: the Mitteler Rebbe settles in Lubavitch', **{'from': '1813-09-13T13:00', 'to': '1813-09-13T17:30'}),
+  dict(text='The Mitteler Rebbe leaves Kremenchug for White Russia', **{'from': '1813-06-01T06:00', 'to': '1813-06-07T08:00'}),
+  dict(text='The Mitteler Rebbe settles in Lubavitch', **{'from': '1813-09-13T13:00', 'to': '1813-09-13T17:30'}),
   dict(text='The Mitteler Rebbe establishes a Chabad community in Chevron', **{'from': '1821-01-01T00:00', 'to': '1821-05-01T08:00'}),
   dict(text="An informer from Vitebsk sends the government false accusations against the Mitteler Rebbe: that he keeps tzedakah money for himself, and that he helps the Ottoman Empire, Russia's enemy", **{'from': '1825-08-30T16:00', 'to': '1825-09-02T08:00'}),
   dict(text='The Mitteler Rebbe is taken from Lubavitch to Vitebsk, to the governor of the province, and held there under guard while he is questioned', **{'from': '1825-10-10T00:00', 'to': '1825-11-19T12:00'}),
   dict(text='Yud Kislev: the Mitteler Rebbe is released', **{'from': '1825-11-19T18:00', 'to': '1825-11-21T08:00'}),
   # (ours: "Beis Rebbi", in the introduction, p. 38)
   dict(text="The Mitteler Rebbe goes to the Alter Rebbe's ohel in Haditch for Rosh Hashana", **{'from': '1827-09-15T16:00', 'to': '1827-10-16T08:00'}),
-  dict(text="Tes Kislev: on the way back, histalkus of the Mitteler Rebbe in Niezhin, on his 54th birthday. He is buried there", **{'from': '1827-11-27T18:00', 'to': '1827-12-01T00:00'}),
+  dict(text="Tes Kislev: on the way back, the Mitteler Rebbe is nistalek in Niezhin, on his 54th birthday. He is buried there", **{'from': '1827-11-27T18:00', 'to': '1827-12-01T00:00'}),
  ],
  # (no further out than 1.0, where the map's smaller towns are named: the towns named on the picture as the Alter Rebbe's clip
  # ends are named on into this one, and a name may not go while it is on the picture; so the camera goes along with him on the

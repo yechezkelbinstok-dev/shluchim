@@ -126,7 +126,7 @@ JOURNEY = {
            # (in prison: the days run by evenly under the vision, from the day he is in the fortress to Yud-Tes Kislev; the owner,
            # Dec 15: "who said that the Maggid and the Baal Shem Tov told him that one day before he was released? ... have it as the
            # date moves throughout his 53 days")
-           ('1798-10-18T12:00', '1798-10-28T00:00', 4.0), ('1798-10-28T00:00', '1798-11-25T00:00', 15.2),
+           ('1798-10-18T12:00', '1798-10-28T00:00', 4.0), ('1798-10-28T00:00', '1798-11-25T00:00', 9.4),
            ('1798-11-25T00:00', '1798-11-27T06:00', 1.2), ('1798-11-27T06:00', '1798-11-28T12:00', 1.4), ('1798-11-28T12:00', '1798-12-01T12:00', 0.6),
            ('1798-12-16T12:00', '1800-10-12T12:00', 1.6), ('1800-10-12T12:00', '1800-10-13T12:00', 1.4), ('1800-10-17T12:00', '1800-12-13T12:00', 3.6),
            ('1800-12-15T12:00', '1801-03-22T12:00', 1.0), ('1801-03-25T00:00', '1801-07-19T12:00', 6.5), ('1801-07-19T12:00', '1801-07-20T08:00', 0.6),
@@ -137,12 +137,14 @@ JOURNEY = {
  # (each caption up about as long as it takes to read, no longer: the owner, Dec 15, "a lot of the captions are on for too long")
  # (and none faster than about 3.3 words a second: the owner, Dec 18, "why do they go by so fast? ... take a little bit more time")
  'holds': [('1745-09-15T12:00', 8.4), ('1760-07-25T12:00', 2.6), ('1772-08-05T00:00', 1.2), ('1772-12-15T12:00', 2.9), ('1772-12-16T12:00', 6.2),
-           ('1773-11-24T12:00', 4.5), ('1776-11-30T12:00', 3.0), ('1777-06-05T12:00', 6.6), ('1783-08-12T12:00', 1.6), ('1789-09-20T12:00', 5.8),
+           ('1773-11-24T12:00', 4.5), ('1776-11-30T12:00', 3.0), ('1777-06-05T12:00', 8.4), ('1783-08-12T12:00', 1.6), ('1789-09-20T12:00', 5.8),
            ('1796-12-20T12:00', 2.6), ('1798-05-19T12:00', 10.0), ('1798-10-18T12:00', 1.9),
+           # (the Peterburg captions cut down and their holds with them: the owner, Dec 19, "the Alter Rebbe peterburg prison
+           #  situation kinda like too long captions ... You can speed up the imprisonment tekufah a bit")
            # (Peterburg, Kislev 5559: the release on 19 Kislev at Minchah; Notkin's three hours, from then until after sunset; the
            # chassidim find him once it is Chof Kislev)
-           ('1798-11-27T12:30', 3.6), ('1798-11-27T13:45', 15.1), ('1798-11-27T17:00', 8.4),
-           ('1800-10-17T12:00', 0.6), ('1800-12-14T12:00', 6.0), ('1801-03-23T20:00', 10.2), ('1801-07-24T12:00', 6.6),
+           ('1798-11-27T12:30', 3.6), ('1798-11-27T13:45', 8.4), ('1798-11-27T17:00', 6.4),
+           ('1800-10-17T12:00', 0.6), ('1800-12-14T12:00', 4.4), ('1801-03-23T20:00', 5.0), ('1801-07-24T12:00', 6.6),
            ('1803-11-20T12:00', 4.6), ('1812-12-27T12:00', 3.8)],
  'stop_date': '1812-12-27T12:00',
  # (the Hebrew date turns at sunset where he is, so the nights of Yud-Tes Kislev, Chof Kislev and Yud Nissan show their own day)
@@ -164,7 +166,7 @@ JOURNEY = {
   dict(text='The Alter Rebbe and Reb Mendel Horodoker go to Vilna to make peace with the Vilna Gaon, who refuses to see them', **{'from': '1774-03-01T00:00', 'to': '1774-04-10T12:00'}),
   dict(text="At a gathering in Horodok, the Maggid's talmidim make the Alter Rebbe nasi of the chassidim in Lithuania", **{'from': '1776-11-26T08:00', 'to': '1776-12-03T08:00'}),
   dict(text='The Alter Rebbe sets out for Eretz Yisroel with Reb Mendel Horodoker', **{'from': '1777-05-08T00:00', 'to': '1777-06-05T12:00'}),
-  dict(text='At Mohilev, Reb Mendel tells him not to continue, but to go back and lead the chassidim in Russia', **{'from': '1777-06-05T12:00', 'to': '1777-06-05T13:00'}),
+  dict(text="At the Ottoman border, Reb Mendel Horodoker and Reb Avraham Kalisker send him back, to spread the Baal Shem Tov's teachings in Lithuania as the Maggid charged him", **{'from': '1777-06-05T12:00', 'to': '1777-06-05T13:00'}),
   dict(text='Reb Mendel goes on with 300 chassidim and settles in Tzfas', **{'from': '1777-06-05T13:00', 'to': '1777-06-25T08:00'}),
   dict(text='At the great vikuach in Minsk, the Alter Rebbe defeats the gedolei haMisnagdim', **{'from': '1783-08-02T08:00', 'to': '1783-08-16T00:00'}),
   dict(text='At the urging of Reb Mendel Horodoker, leader of the chassidim in Russia from Teveria, the Alter Rebbe accepts the nesius', **{'from': '1788-01-01T00:00', 'to': '1789-01-01T00:00'}),
@@ -173,20 +175,20 @@ JOURNEY = {
   dict(text='Russia conquers the rest of White Russia and Lithuania', **{'from': '1793-01-15T00:00', 'to': '1795-11-01T00:00'}),
   dict(text='The Tanya is printed in Slavita', **{'from': '1796-12-19T16:00', 'to': '1796-12-20T15:00'}),
   dict(text="The Misnagdim inform on the Alter Rebbe to the Czarist authorities, accusing him of treason: they claim the tzedakah he sends to the chassidim in Eretz Yisroel is funding the Ottoman Empire, Russia's enemy", **{'from': '1798-05-18T21:00', 'to': '1798-05-19T19:30'}),
-  dict(text='The Alter Rebbe is arrested in Liozna and taken to Peterburg, where he is held in the Petropavlovsk fortress as a rebel against the crown', **{'from': '1798-10-04T00:00', 'to': '1798-10-18T12:00'}),
-  dict(text='In his cell, the Baal Shem Tov and the Maggid come to the Alter Rebbe. They tell him the arrest came from a kitrug milemaalah against his teaching Chassidus so openly. He asks whether, once freed, he should stop; on the contrary, they tell him, he should spread it even more', **{'from': '1798-10-28T00:00', 'to': '1798-11-25T12:00'}),
+  dict(text='The Alter Rebbe is arrested in Liozna and taken to the Petropavlovsk fortress in Peterburg', **{'from': '1798-10-04T00:00', 'to': '1798-10-18T12:00'}),
+  dict(text='In his cell, the Baal Shem Tov and the Maggid tell him the arrest came from a kitrug against his teaching Chassidus, and that he should spread it even more', **{'from': '1798-10-28T00:00', 'to': '1798-11-25T12:00'}),
   dict(text='Yud-Tes Kislev: after 53 days in prison, the Alter Rebbe is released', **{'from': '1798-11-26T15:00', 'to': '1798-11-27T13:30'}),
-  dict(text='He asks to be taken to the chassid Reb Mordechai of Liepli, but he is brought by mistake to the apartment below it, of Nota Notkin, one of the Misnagdim behind the informing. Notkin seats him and serves him tea, then rails against Chassidus and against the Alter Rebbe himself', **{'from': '1798-11-27T13:30', 'to': '1798-11-27T14:50'}),
-  dict(text='Chof Kislev: the chassidim go looking for him, hear the shouting, and burst in. Those three hours, the Alter Rebbe tells them, were harder than all his days in prison', **{'from': '1798-11-27T15:30', 'to': '1798-11-27T19:00'}),
+  dict(text='He is brought by mistake to the apartment of Nota Notkin, one of the Misnagdim behind the informing, who rails against Chassidus and against the Alter Rebbe himself', **{'from': '1798-11-27T13:30', 'to': '1798-11-27T14:50'}),
+  dict(text='Chof Kislev: the chassidim find him there. Those three hours, he tells them, were harder than all his days in prison', **{'from': '1798-11-27T15:30', 'to': '1798-11-27T19:00'}),
   dict(text='The Alter Rebbe is arrested a second time, on graver charges, and taken to Peterburg', **{'from': '1800-10-13T06:00', 'to': '1800-10-17T12:00'}),
-  dict(text='Freed, he is ordered by the government to live in Peterburg, far from his chassidim, while the Senate decides his case', **{'from': '1800-12-14T00:00', 'to': '1800-12-14T14:30'}),
-  dict(text='On the night of Yud Nissan, Czar Paul is assassinated and his son Alexander takes the throne. That Nissan the new Czar gives the Alter Rebbe a certificate of complete freedom: he may live wherever he wishes', **{'from': '1801-03-23T18:40', 'to': '1801-03-24T06:00'}),
+  dict(text='Freed, he is ordered to stay in Peterburg while the Senate decides his case', **{'from': '1800-12-14T00:00', 'to': '1800-12-14T14:30'}),
+  dict(text='Czar Paul is assassinated, and the new Czar, Alexander, frees the Alter Rebbe to leave Peterburg', **{'from': '1801-03-23T18:40', 'to': '1801-03-24T06:00'}),
   dict(text='Prince Lubomirski, a Polish nobleman, invites the Alter Rebbe to settle in one of his towns, and the Alter Rebbe chooses Liadi', **{'from': '1801-03-25T00:00', 'to': '1801-07-19T12:00'}),
   dict(text='The prince has houses built in Liadi for the Alter Rebbe and his chassidim, and the Alter Rebbe arrives there with 5,000 chassidim', **{'from': '1801-07-24T12:00', 'to': '1801-07-24T19:00'}),
   dict(text="The Tzemach Tzedek marries Rebbetzin Chaya Mushka, the Mitteler Rebbe's daughter, in Liadi", **{'from': '1803-11-19T12:00', 'to': '1803-11-20T15:00'}),
   dict(text='Napoleon invades Russia. The Alter Rebbe backs the Czar: a French victory, he writes, would make Yidden richer but cut their hearts off from Hashem', **{'from': '1812-06-23T18:00', 'to': '1812-08-01T00:00'}),
   dict(text='As the French close in on Liadi, he flees east with 300 families, having his house burned so nothing of his is left for Napoleon', **{'from': '1812-08-04T00:00', 'to': '1812-08-15T12:00'}),
-  dict(text='Chof-Daled Teves: histalkus of the Alter Rebbe on the road, in the village of Piena. He is buried in Haditch', **{'from': '1812-12-27T00:00', 'to': '1813-01-02T12:00'}),
+  dict(text='Chof-Daled Teves: the Alter Rebbe is nistalek on the road, in the village of Piena. He is buried in Haditch', **{'from': '1812-12-27T00:00', 'to': '1813-01-02T12:00'}),
  ],
  'views': {'birth': (26.0, 46.6, 32.2, 55.4, 0.64), 'home': (29.7, 54.32, 31.9, 55.52, 2.2), 'close': (29.78, 54.6, 30.98, 55.35, 3.0),
            'mezritch': (26.0, 50.6, 31.0, 54.6, 0.63), 'wide': (17.0, 48.6, 33.0, 56.6, 0.8), 'anipoli': (26.3, 50.5, 31.3, 54.5, 0.8),
@@ -292,7 +294,10 @@ JOURNEY = {
                 ('T’CHUM HAMOSHAV', 29.12, 56.0, '1791-12-23T00:00', [], '1794-06-23T00:00'),
                 ('T’CHUM HAMOSHAV', 30.1, 51.2, '1794-06-23T00:00'),
                 ('POLAND–LITHUANIA', 24.6, 52.6, '1745-09-15T00:00', [('1793-01-23T00:00', 23.4, 52.6)], '1795-10-24T00:00'),
-                ('DUCHY OF WARSAW', 20.3, 52.4, '1807-07-09T00:00', [('1809-10-14T00:00', 20.6, 51.9)])],
+                ('DUCHY OF WARSAW', 20.3, 52.4, '1807-07-09T00:00', [('1809-10-14T00:00', 20.6, 51.9)]),
+                # (across the Dniester from Mohilev, where he turns back, above the caption: the owner, Dec 19, "shouldn't the
+                #  Ottoman Empire be shown in that shot definetely?" (Moldavia, an Ottoman vassal, held that bank))
+                ('OTTOMAN EMPIRE', 28.51, 48.11, '1745-09-15T00:00')],
  # (the partitions as a push, no occupation look (the owner, Dec 15: "a push into it. And then the annexation", "It's an
  # immediate annexation so there's no occupation"): the new holder's colour sweeps in from its old border over 1.5 s, the
  # border line moving with it (journey.py push_data). 1772 and 1793 from the day on, under their captions; Courland and the

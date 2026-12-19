@@ -46,12 +46,12 @@ JOURNEY = {
            ('1866-08-01T00:00', '1875-09-11T06:00', 3.6), ('1875-09-11T06:00', '1875-09-11T18:00', 1.0),
            ('1875-09-11T18:00', '1880-06-21T06:00', 2.8), ('1880-06-21T06:00', '1880-06-21T18:00', 1.0),
            ('1880-06-21T18:00', '1882-09-26T06:00', 2.6)],
- 'holds': [('1866-03-29T12:00', 1.6), ('1875-09-11T12:00', 2.8), ('1880-06-21T12:00', 3.0), ('1882-09-26T12:00', 4.0)],
+ 'holds': [('1866-03-29T12:00', 1.6), ('1875-09-11T12:00', 1.4), ('1880-06-21T12:00', 3.0), ('1882-09-26T12:00', 4.0)],
  'captions': [
   dict(text="The Rebbe Maharash, the Tzemach Tzedek's youngest son, takes on the nesius in Lubavitch", **{'from': '1866-05-01T00:00', 'to': '1866-08-01T00:00'}),
-  dict(text='The Rebbe Rashab marries Rebbetzin Shterna Sarah in Avrutch', **{'from': '1875-09-11T06:00', 'to': '1875-09-11T18:00'}),
+  dict(text='The Rebbe Rashab marries Rebbetzin Shterna Sarah', **{'from': '1875-09-11T06:00', 'to': '1875-09-11T18:00'}),
   dict(text="The Frierdiker Rebbe is born in Lubavitch, the Rebbe Rashab's only son", **{'from': '1880-06-21T06:00', 'to': '1880-06-21T18:00'}),
-  dict(text='Yud-Gimmel Tishrei: histalkus of the Rebbe Maharash in Lubavitch, at 48. He is buried in Lubavitch, beside the Tzemach Tzedek in his ohel', **{'from': '1882-09-26T06:00', 'to': '1882-09-27T00:00'}),
+  dict(text='Yud-Gimmel Tishrei: the Rebbe Maharash is nistalek in Lubavitch. He is buried beside the Tzemach Tzedek in his ohel', **{'from': '1882-09-26T06:00', 'to': '1882-09-27T00:00'}),
  ],
  # (the camera: where tzemach_tzedek leaves it, on Lubavitch, all along)
  'views': {'lub': (29.4, 54.5, 31.8, 55.7, 2.0)},

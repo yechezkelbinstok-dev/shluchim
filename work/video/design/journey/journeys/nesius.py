@@ -99,7 +99,7 @@ JOURNEY = {
  'captions': [
   dict(text="Kfar Chabad is founded at the Frierdiker Rebbe's directive, to settle the chassidim who got out of the Soviet Union after the war",
        **{'from': '1949-05-20T00:00', 'to': '1949-06-20T00:00'}),
-  dict(text='Yud Shevat: histalkus of the Frierdiker Rebbe in 770. He is buried in Queens, at what becomes the Ohel',
+  dict(text='Yud Shevat: the Frierdiker Rebbe is nistalek in 770. He is buried in Queens, at what becomes the Ohel',
        **{'from': '1950-01-28T08:00', 'to': '1950-02-07T12:00'}),
   dict(text='Ten days after Yud Shevat, the Rebbe writes to Reb Michoel Lipsker in Paris that the Frierdiker Rebbe wanted him in Morocco',
        **{'from': '1950-02-07T12:00', 'to': '1950-05-01T00:00'}),
