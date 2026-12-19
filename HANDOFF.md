@@ -76,7 +76,8 @@ Read this whole file before doing anything. It is kept short on purpose: only wh
   Kingdom of Poland/Galicia line inside the occupied land. Add the 1866-1871 (and any other 1815-1914) changes as dated events
   from the historical data (dated_borders/dated_clio machinery), then the approved 1915 Galicia fix.
 
-- **Owner, Dec 19: train routes.** Every train trip is routed on Natural Earth's railways (today's lines), not the railways
+- **Owner, Dec 19: routes on period roads and rails EVERYWHERE possible** ("all possible places you can use accurate to the
+  time roads and stuff u do it"): research historical rail/road networks by year and re-route. **Train routes.** Every train trip is routed on Natural Earth's railways (today's lines), not the railways
   of the year; the owner asked. To do: check each train route against the network of its year (and use historical rail
   data where it exists). Wagon trips in the Russian Empire use the 1820s GARE atlas (historical); 1812/mit partly today's
   main roads where the atlas has none; Eretz Yisroel 1929 the 1933 motor map; ships drawn water routes. The owner is in

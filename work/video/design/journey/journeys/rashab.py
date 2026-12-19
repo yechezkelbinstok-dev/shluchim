@@ -37,7 +37,10 @@ JOURNEY = {
           'Kingdom of Saxony': '#e6dcef', 'Kingdom of Bavaria': '#f1d0c2', 'Free City of Krakow': '#e4e4d2',
           'Held by Germany': '#c9d7ec', 'Held by Austria-Hungary': '#efe0b4', 'Held by Russia': '#b9d2ac'},
  # (the land the Germans and Austrians hold by October 1915, and its front, from the w1915 map)
- 'fills_add': {'canvas': 'w1915', 'names': ['Held by Germany', 'Held by Austria-Hungary', 'Held by Russia'], 'lines': ['front', 'zone_lines']},
+ 'fills_add': {'canvas': 'w1915', 'names': ['Held by Germany', 'Held by Austria-Hungary'], 'lines': ['front', 'zone_lines'],
+               # (only on Russia's own land as it was before the war, and no 'Held by Russia' over Russia itself: drawn again over
+               #  Russia's colour, it showed as a darker strip cut off where the w1915 map ends (the owner, Dec 19))
+               'clip_to': (['Russian Empire'], '1914-08-01')},
  # (the war on the map only in 1915: it comes in as the camera is still on Lubavitch, far from the front, and goes once the
  #  camera is on Rostov, far from it again; the borders under it are those of before the war)
  'zones': {'bin': 'zones1915', 'style': 'occupied', 'canvas': 'w1915', 'show': [('1915-03-01T00:00', 0.6), ('1915-11-04T00:00', 0.6)], 'outside': True},

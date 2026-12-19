@@ -618,8 +618,30 @@ def fills_from(J):
     fa = J.get('fills_add')
     if not fa: return None
     ox, oy = canvas_offset(J['canvas'], fa['canvas']); F = json.load(open(f"out/{fa['canvas']}.json"))
+    fills = [{'n': f['n'], 'p': [[[[round(x + ox, 1), round(y + oy, 1)] for x, y in r] for r in poly] for poly in f['p']]} for f in F['fills'] if f['n'] in fa['names']]
+    # ('clip_to': (holders, date): each area only on the land those held on this map that day: the land the Germans and Austrians
+    #  took in 1915 was Russia's, and the w1915 map's borders run a little off this map's, so its areas spilled into Austria's own
+    #  Galicia (the owner, Dec 19, "what appears to be occupied territory INSIDE of Austrian borders"))
+    if fa.get('clip_to'):
+        from shapely.geometry import Polygon
+        from shapely.ops import unary_union
+        who, day = fa['clip_to']; CV = json.load(open(f"out/{J['canvas']}.json"))
+        P_ = lambda P: unary_union([Polygon(r[0], r[1:]).buffer(0) for r in P if len(r[0]) >= 3])
+        G = {}
+        for fl in CV['fills']: G[fl['n']] = unary_union([G.get(fl['n'], Polygon()), P_(fl['p'])])
+        for e in sorted([e for e in CV.get('events', []) if e['d'] <= day], key=lambda e: e['d']):
+            q = P_(e['p'])
+            for n in G: G[n] = G[n].difference(q)
+            G[e['to']] = G.get(e['to'], Polygon()).union(q)
+        land = unary_union([G[n] for n in who if n in G]).buffer(1.0)
+        out = []
+        for f in fills:
+            g = P_(f['p']).intersection(land)
+            ps = [q for q in getattr(g, 'geoms', [g]) if q.geom_type == 'Polygon' and q.area > 2]
+            out.append({'n': f['n'], 'p': [[[[round(x, 1), round(y, 1)] for x, y in q.exterior.coords]] + [[[round(x, 1), round(y, 1)] for x, y in i.coords] for i in q.interiors] for q in ps]})
+        fills = out
     # (and its lines, 'lines': the October 1915 front and the line between the German and Austrian zones)
-    return {'fills': [{'n': f['n'], 'p': [[[[round(x + ox, 1), round(y + oy, 1)] for x, y in r] for r in poly] for poly in f['p']]} for f in F['fills'] if f['n'] in fa['names']],
+    return {'fills': fills,
             'lines': {k_: [[[round(x + ox, 1), round(y + oy, 1)] for x, y in l] for l in F.get(k_) or []] for k_ in fa.get('lines', [])}}
 
 def own_from(J):

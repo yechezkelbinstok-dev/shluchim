@@ -79,8 +79,10 @@ for name in sys.argv[2:]:
     R = unary_union(list(G.values())).buffer(0); G0 = {fl['n']: poly(fl['p']) for fl in F['fills']}
     thin = max(0.7, 0.35 * k); bb = box(*[v for v in (lambda b: b)(transform(lambda x, y, z=None: lonlat(np.asarray(x), np.asarray(y)), box(0, 0, W, H)).bounds)])
     prev = year_set(Y0 - 1); out = {}
-    for y in range(Y0, Y1 + 1):
-        cur = year_set(y); d = DATES.get(y) or f'{y}-01-01'; moved = []
+    # (only the years of known changes, each compared with the last one before it: CShapes' small year-to-year differences in
+    #  between, slivers where its lines move a little, are no change of holder)
+    for y in sorted(DATES):
+        cur = year_set(y); d = DATES[y]; moved = []
         for b, gb in cur.items():
             for a, ga in prev.items():
                 if a == b or not ga.intersects(gb): continue
