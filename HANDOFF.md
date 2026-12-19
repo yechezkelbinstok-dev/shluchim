@@ -5,8 +5,8 @@ Read this whole file before doing anything. It is kept short on purpose: only wh
 
 ## 0. Dec 19 (read first)
 
-- **RENDER RULE (owner, Dec 19, later):** render a part only once EVERY item of its backlog is fixed: finish all of part 1's,
-  render part 1; then part 2's, render; then part 3's, render (so something is done if usage runs out). Before that:
+- **This round only (owner, Dec 19; not a standing rule):** the owner allowed rendering each part once all of that part's
+  backlog is fixed (part 1, then 2, then 3), so something is done if usage runs out. Otherwise:
   **NOTHING IS TO BE RENDERED until the owner says so** (owner, Dec 19: "DON'T RENDER ANYTHING TILL I FUCKING SAY").
   Builds, checks and stills are fine. When rendering resumes: the film is **three videos** now (owner: "from now on yud
   shevat to today is the third video"): part 1 alter_rebbe..frierdiker_rebbe, part 2 rr1930..up to Yud Shevat 5710, part 3
