@@ -39,6 +39,10 @@ RAIL = {'rail': [('../ne_roads/rail_ru.geojson', 1.0), ('../ne_roads/rail_eu.geo
 JOURNEY = {
  'canvas': 'w1813', 'north_up': True, 'sharp': 1.25, 'simplify': 0.4, 'smooth': 2,
  # (the colours of the pieces before, and for the new countries those of the 1929 maps, il1929common's)
+ # (the German states in Germany's colour (Prussia's on this map) and the Italian ones in Italy's: one country each in these
+ #  years; journey.py auto_tint gives every other country a colour of its own, no two neighbours alike (the owner, Dec 19))
+ 'tint_same': {'Kingdom of Prussia': ['Anhalt-Bernberg', 'Anhalt-Dessau', 'Baden', 'Bremen', 'Brunswick', 'Frankfurt', 'Hesse-Darmstadt', 'Hesse-Homburg', 'Hesse-Kassel', 'Hohenzollern-Hechingen', 'Hohenzollern-Sigmaringen', 'Holy Roman Empire Minor States', 'Kingdom of Bavaria', 'Kingdom of Hanover', 'Kingdom of Saxony', 'Kingdom of Württemberg', 'Lippe-Detmold', 'Mecklenburg-Schwerin', 'Mecklenburg-Strelitz', 'Nassau', 'Oldenburg', 'Reuss', 'Saxe-Coburg-Saalfeld', 'Saxe-Gotha-Altenberg', 'Saxe-Hildburgchausen', 'Saxe-Meiningen', 'Saxe-Weimar', 'Schaumburg Lippe', 'Waldeck'],
+               'Kingdom of Italy': ['Kingdom of Sardinia', 'Kingdom of Naples', 'Papal States', 'Parma', 'Modena', 'Lucca', 'Massa', 'Republic of Genoa', 'Republic of Venice']},
  'tint': {'Russian Empire': '#b9d2ac', 'Polish-Lithuanian Commonwealth': '#f1d0c2', 'Duchy of Warsaw': '#f1d0c2', 'Austria': '#efe0b4',
           'Kingdom of Prussia': '#c9d7ec', 'Duchy of Courland': '#e4e4d2', 'Kingdom of Sweden': '#d3e0ef', 'Principality of Moldavia': '#e2d4ea',
           'Ottoman Empire': '#dccbe8', 'Crimean Khanate': '#e6d8c4', 'Kingdom of Saxony': '#e6dcef', 'Kingdom of Bavaria': '#f1d0c2',

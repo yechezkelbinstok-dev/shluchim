@@ -34,6 +34,16 @@ Read this whole file before doing anything. It is kept short on purpose: only wh
   - Next: build world (`python3 -I journey.py world` in WORK/design), drawcheck, stills every few seconds and at every
     caption; check names, dots, borders (Ukraine de facto after 2019 still to add: see the plan below); then show the owner
     stills (no render).
+- **Owner's Dec 19 review list (sent to the owner for confirmation; done = in the build, nothing rendered):** done: POLAND–LITHUANIA
+  in alter_rebbe; Reb Mendel Horodoker; turn-back "At the Ottoman border, Reb Mendel Horodoker and Reb Avraham Kalisker send him
+  back..." + OTTOMAN EMPIRE label; Peterburg captions shorter/quicker; release caption without "wherever he wishes"; Lubavitch
+  without date; no "maamarim in town after town"; Shklov/Homel passed through 1827; "is nistalek" (Gimmel Tammuz and Rebbetzin
+  Chaya Mushka left as histalkus: asked); asifa "house arrest 22 times", trip at plain pace; no "at 48", no Avrutch; T'chum ends
+  1 Jan 1915 (rashab); 1915 holes fixed (journey.html zmask 'outside', 'own' under the held areas); Rostov move one shot
+  ('move' view); Kostroma and Riga trips start with their captions; Riga line once; 1924 names (POLAND, LATVIA, GERMANY,
+  CZECHOSLOVAKIA, SWEDEN); journey.py auto_tint (every country coloured, no neighbours alike; 'tint_same' for German/Italian
+  states in rashab and frierdiker_rebbe). To do: the Rebbe's own moves 1909-1929 (task: from Yekaterinoslav; Warsaw wedding);
+  names in other views of part 1; the stopped rr1930 notes (Brindisi, Riga freeze/flash, POLAND); the world piece checks.
 - **Still open from the owner's Dec 19 notes (stopped mid-way, offer once):** Brindisi named in 1929 (not needed), the Riga
   freeze 1930-33 and something flashing by the date, POLAND placed at the top in rr1930.
 

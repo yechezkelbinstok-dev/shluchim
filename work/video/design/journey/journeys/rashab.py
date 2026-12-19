@@ -27,7 +27,11 @@ JOURNEY = {
  # (the Kingdom of Poland, 1815 to the Germans' coming in 1915: Russia's, the Tsar its king, but its own kingdom with its own
  #  laws, outside the T'chum; in Russia's colour a shade lighter, with its own border and name (the owner, Dec 16))
  'own': [('1815-06-09', 'Duchy of Warsaw', 'Russian Empire', 'Kingdom of Poland', '1918-11-11')],
- 'tint': {'Russian Empire': '#b9d2ac', 'Kingdom of Poland': '#d3e3c6', 'Polish-Lithuanian Commonwealth': '#f1d0c2', 'Duchy of Warsaw': '#f1d0c2', 'Austria': '#efe0b4',
+ # (the German states in Germany's colour (Prussia's on this map) and the Italian ones in Italy's: one country each in these
+ #  years; journey.py auto_tint gives every other country a colour of its own, no two neighbours alike (the owner, Dec 19))
+ 'tint_same': {'Kingdom of Prussia': ['Anhalt-Bernberg', 'Anhalt-Dessau', 'Baden', 'Bremen', 'Brunswick', 'Frankfurt', 'Hesse-Darmstadt', 'Hesse-Homburg', 'Hesse-Kassel', 'Hohenzollern-Hechingen', 'Hohenzollern-Sigmaringen', 'Holy Roman Empire Minor States', 'Kingdom of Bavaria', 'Kingdom of Hanover', 'Kingdom of Saxony', 'Kingdom of Württemberg', 'Lippe-Detmold', 'Mecklenburg-Schwerin', 'Mecklenburg-Strelitz', 'Nassau', 'Oldenburg', 'Reuss', 'Saxe-Coburg-Saalfeld', 'Saxe-Gotha-Altenberg', 'Saxe-Hildburgchausen', 'Saxe-Meiningen', 'Saxe-Weimar', 'Schaumburg Lippe', 'Waldeck'],
+               'Kingdom of Italy': ['Kingdom of Sardinia', 'Kingdom of Naples', 'Papal States', 'Parma', 'Modena', 'Lucca', 'Massa', 'Republic of Genoa', 'Republic of Venice']},
+ 'tint': {'Kingdom of Italy': '#d6e4d0', 'Russian Empire': '#b9d2ac', 'Kingdom of Poland': '#d3e3c6', 'Polish-Lithuanian Commonwealth': '#f1d0c2', 'Duchy of Warsaw': '#f1d0c2', 'Austria': '#efe0b4',
           'Kingdom of Prussia': '#c9d7ec', 'Duchy of Courland': '#e4e4d2', 'Kingdom of Sweden': '#e6dcef', 'Principality of Moldavia': '#e2d4ea',
           'Ottoman Empire': '#dccbe8', 'Crimean Khanate': '#e6d8c4',
           'Kingdom of Saxony': '#e6dcef', 'Kingdom of Bavaria': '#f1d0c2', 'Free City of Krakow': '#e4e4d2',

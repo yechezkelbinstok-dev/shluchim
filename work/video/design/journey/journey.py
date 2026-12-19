@@ -841,6 +841,15 @@ def auto_tint(J, canvases):
     T = dict(J.get('tint', {}))
     if J.get('auto_tint') is False: return T
     keep = set(J.get('tint_keep', []))
+    # ('tint_same': {country: [names]}: the old map's pieces that are one country by the clip's years, in its colour and no pair
+    #  of neighbours: the German states in Germany's from 1871, the Italian ones in Italy's)
+    grp = {}
+    for k_, ms_ in (J.get('tint_same') or {}).items():
+        grp[k_] = k_
+        for m_ in ms_: grp[m_] = k_
+        if T.get(k_):
+            for m_ in ms_: T[m_] = T[k_]
+    keep |= set(grp)
     def tint(n):
         if n in T: return T[n]
         if n and '|' in n: return tint(n.split('|')[0])
@@ -868,7 +877,7 @@ def auto_tint(J, canvases):
         for i, a in enumerate(names):
             ga = G[a].buffer(2.5)
             for b in names[i + 1:]:
-                if root(a) == root(b) or not ga.intersects(G[b]): continue
+                if root(a) == root(b) or (a in grp and grp.get(b) == grp[a]) or not ga.intersects(G[b]): continue
                 ov = G[a].intersection(G[b]).area
                 if ov > 0.2 * min(G[a].area, G[b].area): continue        # (the same land under two names: one country across eras)
                 nb[a].add(b); nb[b].add(a)
