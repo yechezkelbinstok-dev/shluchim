@@ -161,13 +161,13 @@ JOURNEY = {
   dict(text='Yud-Tes Kislev: the Maggid is nistalek in Anipoli', **{'from': '1772-12-14T16:00', 'to': '1772-12-15T14:00'}),
   dict(text='His talmidim set up a vaad to lead the chassidim against the Misnagdim, and choose the Alter Rebbe to head it', **{'from': '1772-12-15T14:00', 'to': '1772-12-17T00:00'}),
   dict(text='Dovber, the Mitteler Rebbe, is born in Liozna to the Alter Rebbe and Rebbetzin Sterna', **{'from': '1773-11-23T16:00', 'to': '1773-11-24T15:00'}),
-  dict(text='The Alter Rebbe and Reb Menachem Mendel of Vitebsk go to Vilna to make peace with the Vilna Gaon, who refuses to see them', **{'from': '1774-03-01T00:00', 'to': '1774-04-10T12:00'}),
+  dict(text='The Alter Rebbe and Reb Mendel Horodoker go to Vilna to make peace with the Vilna Gaon, who refuses to see them', **{'from': '1774-03-01T00:00', 'to': '1774-04-10T12:00'}),
   dict(text="At a gathering in Horodok, the Maggid's talmidim make the Alter Rebbe nasi of the chassidim in Lithuania", **{'from': '1776-11-26T08:00', 'to': '1776-12-03T08:00'}),
-  dict(text='The Alter Rebbe sets out for Eretz Yisroel with Reb Menachem Mendel of Vitebsk', **{'from': '1777-05-08T00:00', 'to': '1777-06-05T12:00'}),
-  dict(text='At Mohilev, Reb Menachem Mendel tells him not to continue, but to go back and lead the chassidim in Russia', **{'from': '1777-06-05T12:00', 'to': '1777-06-05T13:00'}),
-  dict(text='Reb Menachem Mendel goes on with 300 chassidim and settles in Tzfas', **{'from': '1777-06-05T13:00', 'to': '1777-06-25T08:00'}),
+  dict(text='The Alter Rebbe sets out for Eretz Yisroel with Reb Mendel Horodoker', **{'from': '1777-05-08T00:00', 'to': '1777-06-05T12:00'}),
+  dict(text='At Mohilev, Reb Mendel tells him not to continue, but to go back and lead the chassidim in Russia', **{'from': '1777-06-05T12:00', 'to': '1777-06-05T13:00'}),
+  dict(text='Reb Mendel goes on with 300 chassidim and settles in Tzfas', **{'from': '1777-06-05T13:00', 'to': '1777-06-25T08:00'}),
   dict(text='At the great vikuach in Minsk, the Alter Rebbe defeats the gedolei haMisnagdim', **{'from': '1783-08-02T08:00', 'to': '1783-08-16T00:00'}),
-  dict(text='At the urging of Reb Menachem Mendel of Vitebsk, leader of the chassidim in Russia from Teveria, the Alter Rebbe accepts the nesius', **{'from': '1788-01-01T00:00', 'to': '1789-01-01T00:00'}),
+  dict(text='At the urging of Reb Mendel Horodoker, leader of the chassidim in Russia from Teveria, the Alter Rebbe accepts the nesius', **{'from': '1788-01-01T00:00', 'to': '1789-01-01T00:00'}),
   dict(text="The Tzemach Tzedek is born in Liozna to Rebbetzin Devorah Leah, the Alter Rebbe's daughter, and Reb Shalom Shachna", **{'from': '1789-09-19T18:30', 'to': '1789-09-20T17:30'}),
   # (ours: the second and third partitions)
   dict(text='Russia conquers the rest of White Russia and Lithuania', **{'from': '1793-01-15T00:00', 'to': '1795-11-01T00:00'}),
@@ -308,7 +308,7 @@ JOURNEY = {
  # (the sizes, journey.py tier_sched: bold for a town that matters to Chabad at the time, the Maggid's Mezritch until his
  #  histalkus, 19 Kislev 5533, and Haditch, the Alter Rebbe's ohel; the middle size for a place in the story that is no centre
  #  of Chabad then: Liozna before and after its years as the capital, Lubavitch where he is sent to learn as a child, Vitebsk
- #  (Reb Menachem Mendel of Vitebsk; his wedding), Horodok (the gathering that makes him nasi), Peterburg (the arrests); the
+ #  (Reb Mendel Horodoker; his wedding), Horodok (the gathering that makes him nasi), Peterburg (the arrests); the
  #  regular size for the rest: Vilna, Minsk and Mohilev-Podolsk, the towns of the flight, and Piena (the owner, Dec 15: "the town
  #  doesn't actually have any significance ... it just happens to be where he died"))
  'tiers': {'Liozna': 'mid', 'Liadi': 'mid', 'Lubavitch': 'mid', 'Vitebsk': 'mid', 'Horodok': 'mid', 'Peterburg': 'mid', 'Moskva': 'mid',

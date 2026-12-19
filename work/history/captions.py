@@ -73,7 +73,7 @@ S = [
       AZR, 'ביום י"ט בכסלו תקל"ג, הסתלק המגיד ... הוחלט למנות ועד הנהגה והיו"ר שלו יהיה מוסמך לתת פקודות לכל מרכזי החסידים ... '
       'כיו"ר נבחר אדמו"ר הזקן. בתפקיד זה היה אדמו"ר הזקן במשך שלוש שנים', title='הסתלקות המגיד; אדמו"ר הזקן נבחר ליו"ר ועד ההנהגה',
       type='leadership'),
-    c('vey-e4368', 'per025', '1774', 'תקל"ד', 'ווילנא', 'With Rabbi Menachem Mendel of Vitebsk, Shneur Zalman goes to Vilna to make peace with the Vilna Gaon',
+    c('vey-e4368', 'per025', '1774', 'תקל"ד', 'ווילנא', 'With Reb Mendel Horodoker, Shneur Zalman goes to Vilna to make peace with the Vilna Gaon',
       'The Gaon shuts the door on them twice and leaves the city until they are gone; the war on the chassidim goes on.', AZR,
       'וסגר הדלת בעדנו פעמיים ... חלף והלך לו ונסע מן העיר ושהה שם עד יום נסיעתנו מן העיר ... ומלחמת המתנגדים נמשכה במלוא עוזה'),
     c('vey-e3929', 'per025', '1776-11-30', 'י"ט כסלו תקל"ז', 'גורודוק',
@@ -81,15 +81,15 @@ S = [
       'The chevraya kadisha of Horodok lays the leadership on him.', VEY + ': event e3929; ' + CHAD,
       'החבריא קדישא בהורודוק מטילה על אדמו"ר הזקן את הנשיאות על ליטא; לאחר הכתרת אדמו"ר הזקן באסיפת תלמידי המגיד לנשיא ליטא'),
     c('vey-e3934', 'per025', '1777-05', 'אייר תקל"ז', 'ויטבסק → מוהילוב־פודולסק',
-      'Setting out with Rabbi Menachem Mendel of Vitebsk for the Holy Land, he turns back at Mohilev on the Dniester',
-      'Rabbi Menachem Mendel and 300 chassidim go on to settle in Safed; Shneur Zalman stays to lead the chassidim at home.',
+      'Setting out with Reb Mendel Horodoker for the Holy Land, he turns back at Mohilev on the Dniester',
+      'Reb Mendel and 300 chassidim go on to settle in Safed; Shneur Zalman stays to lead the chassidim at home.',
       VEY + ': events e3934, e4556; ' + AZR, 'בשנת תקל"ז נסע ר\' מנחם מענדל מוויטבסק יחד עם שלוש מאות איש לארץ ישראל ... '
       'אדמו"ר הזקן יוצא לארץ ישראל וחוזר מפודוליה בעצת ר\' מנחם מענדל'),
     c('vey-e4369', 'per025', '1783-08-12', 'י"ד מנחם אב תקמ"ג', 'מינסק', 'In the great debate in Minsk, Shneur Zalman answers the Misnagdim\'s leading scholars',
       'The ban on the Maggid\'s disciples is lifted for the debate; afterwards hundreds of young scholars come over to Chassidus.', MINSK,
       'הוויכוח יערך ביום שלישי י"ד מנחם אב ... להתיר את החרם והנידוי שעשו על תלמידי המגיד ממעזריטש ... בעקבות ויכוח זה התקרבו מאות אברכים'),
     c('new:azr-rebbe', 'per025', '1788', 'תקמ"ח', 'ליאזנא', 'Fifteen years after the Maggid\'s passing, Shneur Zalman formally becomes Rebbe',
-      'Rabbi Menachem Mendel of Vitebsk had written from Tiberias demanding he take it on; Rabbi Menachem Mendel passes away there on 1 Iyar 5548.',
+      'Reb Mendel Horodoker had written from Tiberias demanding he take it on; Reb Mendel passes away there on 1 Iyar 5548.',
       AZR, 'בשנת תקמ"ו שלח רבי מנחם מענדל מוויטבסק מכתב ... שהגיע הזמן שיקבל על עצמו את הנהגת החסידים ברוסיה ושיהיה \'רבי\' ... '
       'רק לאחר חמש-עשרה שנה מהסתלקות הרב המגיד, בשנת תקמ"ח קיבל אדמו"ר הזקן על עצמו להיות רבם ומנהיגם הרשמי של החסידים',
       title='אדמו"ר הזקן מקבל על עצמו את הנשיאות', type='leadership'),
@@ -144,7 +144,7 @@ S = [
       'יצא מליובאוויטש לציון אביו בהאדיטש. במהלך הדרך חזור חלה מאוד ... לקראת עלות השחר סיים את המאמר ... והסתלק בגיל 54', role='died'),
     # ---- the Tzemach Tzedek
     c('vey-e4570', 'per023', '1789-09-20', 'כ"ט אלול תקמ"ט', 'ליאזנא', 'Menachem Mendel, the Tzemach Tzedek, is born in Liozna',
-      "To Rebbetzin Devorah Leah, the Alter Rebbe's daughter, and Rabbi Shalom Shachna. He is named for Rabbi Menachem Mendel of Vitebsk, who passed away the year before.",
+      "To Rebbetzin Devorah Leah, the Alter Rebbe's daughter, and Rabbi Shalom Shachna. He is named for Reb Mendel Horodoker, who passed away the year before.",
       TT, 'נולד ביום ראשון, כ"ט באלול תקמ"ט בליאזנא, לר\' שלום שכנא והרבנית דבורה לאה ... קראו לו "מנחם מענדל" על שם רבי מנחם מענדל מויטבסק',
       role='born'),
     c('cpd-tt-wedding', 'per023', '1803-11-20', 'ה\' כסלו תקס"ד', None, "At 14, the Tzemach Tzedek marries Chaya Mushka, the Mitteler Rebbe's daughter, in Liadi",
@@ -376,14 +376,14 @@ VOICE = {
     'new:azr-maggid': dict(en='Yud-Tes Kislev: the Maggid is nistalek in Anipoli, and his talmidim choose the Alter Rebbe to head their vaad', steps=[
         dict(text='Yud-Tes Kislev: the Maggid is nistalek in Anipoli', place='אניפולי'),
         dict(text='His talmidim set up a vaad to lead the chassidim against the Misnagdim, and choose the Alter Rebbe to head it', place='אניפולי')]),
-    'vey-e4368': 'The Alter Rebbe and Reb Menachem Mendel of Vitebsk go to Vilna to make peace with the Vilna Gaon, who refuses to see them',
+    'vey-e4368': 'The Alter Rebbe and Reb Mendel Horodoker go to Vilna to make peace with the Vilna Gaon, who refuses to see them',
     'vey-e3929': "At a gathering in Horodok, the Maggid's talmidim make the Alter Rebbe nasi of the chassidim in Lithuania",
-    'vey-e3934': dict(en='The Alter Rebbe sets out for Eretz Yisroel with Reb Menachem Mendel of Vitebsk, and turns back at Mohilev', steps=[
-        dict(text='The Alter Rebbe sets out for Eretz Yisroel with Reb Menachem Mendel of Vitebsk', place='ויטבסק', to='מוהילוב־פודולסק'),
-        dict(text='At Mohilev, Reb Menachem Mendel tells him not to continue, but to go back and lead the chassidim in Russia', place='מוהילוב־פודולסק'),
-        dict(text='Reb Menachem Mendel goes on with 300 chassidim and settles in Tzfas', place='מוהילוב־פודולסק', to='צפת')]),
+    'vey-e3934': dict(en='The Alter Rebbe sets out for Eretz Yisroel with Reb Mendel Horodoker, and turns back at Mohilev', steps=[
+        dict(text='The Alter Rebbe sets out for Eretz Yisroel with Reb Mendel Horodoker', place='ויטבסק', to='מוהילוב־פודולסק'),
+        dict(text='At Mohilev, Reb Mendel tells him not to continue, but to go back and lead the chassidim in Russia', place='מוהילוב־פודולסק'),
+        dict(text='Reb Mendel goes on with 300 chassidim and settles in Tzfas', place='מוהילוב־פודולסק', to='צפת')]),
     'vey-e4369': "At the great vikuach in Minsk, the Alter Rebbe defeats the gedolei haMisnagdim",
-    'new:azr-rebbe': "At the urging of Reb Menachem Mendel of Vitebsk, who led the chassidim in Russia from Teveria, the Alter Rebbe accepts the nesius",
+    'new:azr-rebbe': "At the urging of Reb Mendel Horodoker, who led the chassidim in Russia from Teveria, the Alter Rebbe accepts the nesius",
     'vey-e4371': 'The Tanya is printed in Slavita',
     'vey-e4666': dict(en='Informed on by the Misnagdim, the Alter Rebbe is arrested and taken to Peterburg', steps=[
         dict(text="The Misnagdim inform on the Alter Rebbe to the Czarist authorities, accusing him of treason: they claim the tzedakah he sends to the chassidim in Eretz Yisroel is funding the Ottoman Empire, Russia's enemy",
