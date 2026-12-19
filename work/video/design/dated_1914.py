@@ -47,6 +47,20 @@ DATES = {1831: '1831-01-20',   # Belgium: the London conference recognises it, 2
          1909: '1908-10-06',
          1913: '1913-05-30',   # the treaty of London: the Ottomans lose the Balkans west of Enos-Midia
          1914: '1913-08-10'}   # the treaty of Bucharest: Macedonia divided, southern Dobruja to Romania
+def allowed(a, b, km2, d):
+    """the real changes only: CShapes Europe also has the Danubian principalities Russian in 1829-34 (an occupation after the
+    war, not an annexation), Bosnia and Herzegovina as countries of their own in 1885-1908 (Austria held them from 1878), the
+    Caucasus by year, and small swaps where its lines move a little between years"""
+    BEL, NL = 'Kingdom of Belgium', 'United Kingdom of the Netherlands'
+    if d in ('1831-01-20', '1839-04-19'): return BEL in (a, b) and NL in (a, b) or (d == '1839-04-19' and BEL in (a, b) and km2 > 300)
+    if d == '1846-11-16': return a == 'Free City of Krakow'
+    if d == '1856-03-30': return False                      # (southern Bessarabia, 1856-78: back to Russia before any clip shows it)
+    if d == '1885-09-18': return b == 'Kingdom of Bulgaria'
+    if b in ('Bosnia', 'Herzegovina'): return False
+    if b == 'Kingdom of Prussia' and d in ('1864-10-30', '1866-10-12', '1871-01-18', '1871-05-10'): return True
+    if b == 'Kingdom of Italy' or (a == 'Kingdom of Sardinia' and b == 'France'): return km2 > 100
+    if 'Russian Empire' in (a, b) and d < '1878': return False
+    return km2 >= 1000
 def parts(g): return [q for q in getattr(g, 'geoms', [g]) if q.geom_type == 'Polygon' and not q.is_empty]
 def polys(g): return [[[[round(x, 1), round(y, 1)] for x, y in q.exterior.coords]] + [[[round(x, 1), round(y, 1)] for x, y in i.coords] for i in q.interiors] for q in parts(g)]
 poly = lambda P: unary_union([Polygon(r[0], r[1:]).buffer(0) for r in P if len(r[0]) >= 3])
@@ -93,7 +107,7 @@ for name in sys.argv[2:]:
                 for a2, g2 in list(G.items()):
                     piece = px_.intersection(g2).buffer(0)
                     piece = unary_union([q for q in parts(piece) if q.area >= 1.0 and not q.buffer(-thin).is_empty])
-                    if piece.is_empty or piece.area / k / k < 50 or a2 == b: continue
+                    if piece.is_empty or piece.area / k / k < 50 or a2 == b or not allowed(a2, b, piece.area / k / k, d): continue
                     base = max(G0, key=lambda n: piece.intersection(G0[n]).area)
                     F['events'].append({'d': d, 'from': a2, 'to': b, 'base': base, 'p': polys(piece)}); moved.append((a2, b, piece))
                     G[a2] = G[a2].difference(piece).buffer(0); G[b] = G.get(b, Polygon()).union(piece).buffer(0)

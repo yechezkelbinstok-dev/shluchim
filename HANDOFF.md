@@ -94,6 +94,12 @@ Read this whole file before doing anything. It is kept short on purpose: only wh
   Warsaw; Shevat 1929 back to Berlin with the Rebbetzin. To build in frierdiker_rebbe 'others' with short captions (no second
   line drawn on the Frierdiker Rebbe's Riga line).
 
+- **Country names everywhere (owner, Dec 19: "the country name placing has just been sooooooo goddamn sloppy like Spain is
+  shit for example by the serpa pinto thingy"):** go through every piece of every part: each name in the middle of the part of
+  its country on the picture, fitting inside (size as world_borders.py's fit rule), never cut off, never over a neighbour.
+  France 1941 (SPAIN by the Serpa Pinto, Lisbon) is one example.
+- France 1940 caption DONE: "As the Nazis close in on Paris, the Rebbe and Rebbetzin escape the city" (no train, no Vichy).
+
 ## 1. The basics
 
 - **The project:** the owner's Chabad shetachim map (the live site, `web/`, data in `data/`) and, the current work,
