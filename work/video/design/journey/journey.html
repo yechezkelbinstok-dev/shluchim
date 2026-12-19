@@ -247,6 +247,8 @@ function path(c, polys) { c.beginPath(); for (const p of polys) for (const r of 
 function line(c, l) { c.beginPath(); l.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); }
 // text with a soft paper glow, no boxes
 const PAPER = 'rgba(244,241,233,';
+// ships' names, set in italics in the captions (journey.py 'ships' adds to them)
+const SHIPS = ['Serpa Pinto', 'Drottningholm', 'Ile de France', 'Île de France', 'Mouzinho', 'Nyassa', ...((typeof C !== 'undefined' && C && C.ships) || [])];
 function halo(c, t, x, y, fill, a, blur) { c.save(); c.fillStyle = fill; c.shadowColor = PAPER + a + ')'; c.shadowBlur = blur; c.fillText(t, x, y); c.fillText(t, x, y); c.shadowColor = 'transparent'; c.fillText(t, x, y); c.restore(); }
 const SIDES = [[12, 7, 'left'], [-12, 7, 'right'], [9, -9, 'left'], [-9, -9, 'right'], [9, 22, 'left'], [-9, 22, 'right']];
 function pointAt(d) { const P = C.path, D = C.pathd; if (!P.length) return C.home; if (D.length < 2) return [P[0][0], P[0][1]]; let lo = 1, hi = D.length - 1; while (lo < hi) { const m = (lo + hi) >> 1; if (D[m] < d) lo = m + 1; else hi = m; }
@@ -1096,8 +1098,18 @@ function draw(t) {
     g.direction = 'rtl'; g.font = `600 64px ${HEB}`; halo(g, dateHe(hebMs(f, shown), shown), 64, 108, INK, 0.9, 12); g.direction = 'ltr';
     g.font = `400 30px ${SANS}`; halo(g, dateEn(shown), 66, 156, 'rgba(33,29,26,0.8)', 0.95, 12); g.restore(); }
   // caption
-  if (cap) { g.save(); g.globalAlpha = capA; g.font = `500 42px ${SANS}, ${HEB}`; g.textAlign = 'center';
-    let y = SH - 64 - (capLines.length - 1) * 56; for (const ln of capLines) { halo(g, ln, SW / 2, y, INK, 0.94, 13); y += 56; } g.restore(); }
+  // (a ship's name in italics: the owner, Dec 19, "ship names italic pls")
+  if (cap) { g.save(); g.globalAlpha = capA; const FN = `500 42px ${SANS}, ${HEB}`, FI = `italic 500 42px ${SANS}, ${HEB}`; g.font = FN; g.textAlign = 'center';
+    let y = SH - 64 - (capLines.length - 1) * 56;
+    for (const ln of capLines) { const sh = SHIPS.find(n => ln.includes(n));
+      if (!sh) { halo(g, ln, SW / 2, y, INK, 0.94, 13); y += 56; continue; }
+      // (the line in runs, the ship's name in the italic face, centred as a whole)
+      const runs = []; let rest = ln;
+      while (rest.length) { const n = SHIPS.find(m => rest.includes(m)), i = n ? rest.indexOf(n) : -1;
+        if (i < 0) { runs.push([rest, FN]); break; } if (i > 0) runs.push([rest.slice(0, i), FN]); runs.push([n, FI]); rest = rest.slice(i + n.length); }
+      const ws = runs.map(([t, fo]) => { g.font = fo; return g.measureText(t).width; }); let x = SW / 2 - ws.reduce((a, b) => a + b, 0) / 2;
+      g.textAlign = 'left'; runs.forEach(([t, fo], k) => { g.font = fo; halo(g, t, x, y, INK, 0.94, 13); x += ws[k]; }); g.textAlign = 'center'; g.font = FN; y += 56; }
+    g.restore(); }
 }
 async function loadImg(src) { const im = new Image(); im.src = src; await im.decode(); return im; }
 function feather(B) { const c = document.createElement('canvas'); c.width = 256; c.height = Math.round(256 * B.height / B.width); const x = c.getContext('2d'), id = x.createImageData(c.width, c.height);
