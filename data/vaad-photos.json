@@ -460,14 +460,16 @@
     "file": "img/vaad/colorado-brackman.jpg",
     "name": "Benjy Brackman",
     "match": "sure",
-    "page": "https://www.jewishwesty.com/templates/blog/default_cdo/aid/582668/jewish/The-Rabbis-Blog.htm",
-    "image": "https://w2.chabad.org/media/images/696/VorN6964422.jpg",
+    "page": "https://www.youtube.com/watch?v=B5_w3Rtyf68",
+    "image": "https://i.ytimg.com/vi/B5_w3Rtyf68/maxresdefault.jpg",
     "crop": {
-     "cx": 0.3875,
-     "cy": 0.5,
-     "side": 1.0
+     "cx": 0.43,
+     "cy": 0.37,
+     "side": 0.56
     },
-    "note": "the picture of his own blog on Chabad Westminster's site ('Insights from Rabbi Benjy Brackman'); a small source (160x115), so framed tight"
+    "keep": true,
+    "edit": "the TV set's backdrop (with 'ST' of its 'FIRST AT 4' lettering) replaced inside the crop by a smooth surface fitted to the backdrop, his edge kept by a soft key on its colour; after retouch.py, the backdrop calmed (less purple, lighter behind his head) and a soft key light on his face, a touch warmer and crisper (owner, Dec 19: 'Make nice lighting and other stuff ... you should always touch up'; the crop his pick)",
+    "note": "CBS Colorado's interview, 'Rabbi Benjy Brackman discusses Hanukkah traditions, Jessica Ridgeway menorah lighting', him alone in the studio (the video's still, 1280x720). Replaces his blog's picture (160x115, cut close round his face: owner, Dec 19, 'why ... is Benjy brackman so zoomed in')"
    },
    {
     "file": "img/vaad/colorado-engel.jpg",
