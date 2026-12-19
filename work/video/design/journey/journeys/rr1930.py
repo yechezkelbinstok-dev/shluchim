@@ -128,7 +128,8 @@ JOURNEY = {
  # road north to Mikveh Yisroel and the ride from Motza run just right of that corner, the only clear one);
  # Migdal Eder on the left (the Chevron road runs 2 km east of it); Tzfas lower left (the road comes up from the
  # Kinneret from the south-east, the one to Meron leaves to the north-west, and Meron's name is on the left))
- 'unlabelled': IL['unlabelled'] + ['Be’er Yaakov'],
+ # (Brindisi, where the ship only puts in, unnamed: the owner, Dec 19, "Birindsi or whatever is not a city that needs to be shown")
+ 'unlabelled': IL['unlabelled'] + ['Be’er Yaakov', 'Brindisi'],
  'month_only': ('1930-08-03T00:00', '1930-10-01T00:00'),
  'start': IL['start'],
  # (the trains across the Sinai and up the coast, there and back, a third quicker on the picture than the usual pace: the camera

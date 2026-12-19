@@ -44,6 +44,17 @@ Read this whole file before doing anything. It is kept short on purpose: only wh
   CZECHOSLOVAKIA, SWEDEN); journey.py auto_tint (every country coloured, no neighbours alike; 'tint_same' for German/Italian
   states in rashab and frierdiker_rebbe). To do: the Rebbe's own moves 1909-1929 (task: from Yekaterinoslav; Warsaw wedding);
   names in other views of part 1; the stopped rr1930 notes (Brindisi, Riga freeze/flash, POLAND); the world piece checks.
+- **Later Dec 19 (owner):** turn-back caption back to "...tell him not to continue, but to go back and lead the chassidim in
+  Russia" (with both names and "At the Ottoman border"); asifa caption keeps "each time held a few days and let go"; T'chum back
+  to 19 Aug 1915; "is nistalek" for the Rebbeim (Gimmel Tammuz and Chof-Beis Shevat left as "histalkus of"; owner asked why all
+  were changed: asked whether to keep, no answer yet); the state of Israel named ISRAEL on the world map (owner: "You can use
+  Israel for modern day Israel"; 1947-48 Mandate still ERETZ YISROEL); Brindisi unnamed in rr1930 ('unlabelled').
+  ISRAEL/ERETZ YISROEL's sea-room placement in world_borders.py (SEA_N) did not take for ERETZ YISROEL (fit only from zoom
+  5.3): check $S/wb8.log for ISRAEL; if it still fails, debug fit_scale with own= (room polygon validity, the search radius RX).
+  Owner at ~87% usage: small jobs first. Still to do (owner's list): the Rebbe's own movements 1909-1929 (research veyadata);
+  names in every part 1 view; rr1930 Riga freeze 1930-33 + the flash by the date + POLAND at the top (label_xy (21.4, 53.08),
+  kept for poland.py's line of 1933); world piece checks (town_win, ey zoom 1.4, Ukraine de facto after 2019) and stills of
+  every change (1915 holes, Rostov move, Kostroma/Riga timing, 1924 names, colours).
 - **Still open from the owner's Dec 19 notes (stopped mid-way, offer once):** Brindisi named in 1929 (not needed), the Riga
   freeze 1930-33 and something flashing by the date, POLAND placed at the top in rr1930.
 
