@@ -170,8 +170,9 @@ JOURNEY = {
  # (in New York on Tuesday 9 Adar II 5700, 19 March 1940, in the morning: his letter that day, "ביום הזה, בשלישי לסדר צו,
  # בתשיעי לחדש אדר שני באנו צלחה לנמל נויארק רבתי"; it had been the 18th, as pl1939)
  # (the invasion caption, 19 words, and the rescue's, 35, each held longer: the owner, Dec 18, "why do they go by so fast?")
- 'holds': [('1930-09-08T08:00', 3.4), ('1939-08-31T18:00', 2.0), ('1939-12-14T20:00', 3.3), ('1940-03-19T09:00', 1.0)],
- 'spans': [('1930-09-08T09:00', '1933-03-09T06:00', 7.0),
+ 'holds': [('1930-09-08T08:00', 2.4), ('1939-08-31T18:00', 2.0), ('1939-12-14T20:00', 3.3), ('1940-03-19T09:00', 1.0)],
+ # (the Riga years, 1930 to 1933, quicker: the owner, Dec 19, on the picture standing still there; 7 s and a 3.4 s hold before)
+ 'spans': [('1930-09-08T09:00', '1933-03-09T06:00', 4.6),
            ('1933-03-09T06:00', '1933-03-09T18:00', 4.4),       # Paris (caption)
            ('1933-03-09T18:00', '1933-07-04T06:00', 4.0),       # (the camera back from Paris)
            ('1933-07-04T06:00', '1933-07-04T13:00', 1.6),       # the caption, in Riga
