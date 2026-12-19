@@ -826,6 +826,15 @@ def tier_sched(J, stops):
         if len(sch) > 1 or sch[0][1] != 1.0: out[n] = sch
     return out or None
 
+def dots_of(J, px, fidx, NF):
+    D = json.load(open(J['dots']))['dots']; out = []
+    for lo, la, d, sure in D:
+        f = fidx(d + 'T12:00')
+        if f >= NF: continue
+        x, y = px(lo, la); out.append([round(float(x), 1), round(float(y), 1), int(f)])
+    out.sort(key=lambda q: q[2]); print(f'  dots: {len(out)}, {sum(q[2] == 0 for q in out)} there from the start', file=sys.stderr)
+    return out
+
 def build(J):
     S = {s['name']: s for s in json.load(open('frames.json'))}[J['canvas']]; W, H = S['W'], S['H']
     # (the height the camera may use: the map's own, or less for a piece made before the map grew (extend_south.py: w1813 400 px
@@ -1337,7 +1346,10 @@ def build(J):
     # (a sixth item ends it, the name going at that date as a map's own name does with 'labels_until': Poland-Lithuania, 1795)
     labels_add = [{'name': q[0], 'x': round(float(px(q[1], q[2])[0]), 1), 'y': round(float(px(q[1], q[2])[1]), 1), 'f0': fidx(q[3]),
                    'moves': [[fidx(d), round(float(px(lo, la)[0]), 1), round(float(px(lo, la)[1]), 1)] for d, lo, la in (q[4] if len(q) > 4 else [])],
-                   **({'f1': fidx(q[5])} if len(q) > 5 and q[5] else {})}
+                   **({'f1': fidx(q[5])} if len(q) > 5 and q[5] else {}),
+                   # (a seventh item: its own type size and spacing, and the zoom it is named from (world_borders.py: each name the
+                   #  size that fits inside its country))
+                   **({k_: q[6][k_] for k_ in ('size', 'ls', 'zmin') if k_ in q[6]} if len(q) > 6 and q[6] else {})}
                   for q in J.get('labels_add', [])]
     # (a region named over a dated outline goes along with the camera, in the middle of the part on the picture: region_moves)
     # ('pale_fixed': the name stays at its one spot, in the middle of the region, and goes with the map: the owner, Dec 15:
@@ -1465,6 +1477,10 @@ def build(J):
                        **({'l1': fidx(O['line_until']), 'lf': int(round(O.get('line_fade', 0.8) * FPS))} if O.get('line_until') else {})})
     return {'canvas': J['canvas'], 'zones': zones, 'fills_add': fills_from(J), 'own': own_from(J), 'others': others, 'towns_add': [[*[round(v_, 1) for v_ in px(lo_, la_)], n_, rk_] for n_, lo_, la_, rk_ in J.get('towns_add', [])], 'rename': rename, 'marks': marks, 'layers': [{k_: v for k_, v in L.items() if k_ in ('canvas', 's', 'x0', 'y0', 'z0')} for L in LAYERS], 'title': J.get('title', ''), 'tint': J.get('tint', {}), 'tint_at': {n_: [[fidx(d_), c_] for d_, c_ in v_] for n_, v_ in J.get('tint_at', {}).items()}, 'stop_date': J.get('stop_date'), 'town_from': town_from, 'town_visit': town_visit, 'name_scale': nsc, 'labels_add': labels_add, 'labels_slide': J.get('labels_slide', []), 'labels_hide': labels_hide, 'zfar': J.get('zfar', 2.5), 'labels_tight': J.get('labels_tight', []), 'labels_small': J.get('labels_small', []), 'town_zoom_slack': J.get('town_zoom_slack'), 'label_xy': label_xy, 'countries_more': countries_more, 'country_alts': country_alts, 'country_area': country_area, 'labels_until': labels_until, 'year_until': J.get('year_until'), 'full_dates': J.get('full_dates'), 'name_zone': nz, 'name_full': J.get('name_full', []), 'sides': {n_: (v_ if isinstance(v_, int) else [[fidx(d_), s_] for d_, s_ in v_]) for n_, v_ in J.get('sides', {}).items()}, 'month_only': J.get('month_only'), 'borders_base': J.get('borders_base', []),
             'path': [[round(p[0], 1), round(p[1], 1)] for p in path], 'pathd': [round(p[2], 1) for p in path],
+            # ('dots': the Chabad houses, each spot from the day its first center began (world_dots.py), growing in on its day;
+            #  'states_style': [alpha, width] of the US state lines, stronger once shluchim go to every state)
+            **({'dots': dots_of(J, px, fidx, len(dates))} if J.get('dots') else {}),
+            **({'states_style': J['states_style']} if J.get('states_style') else {}),
             # (no journey of his own, nesius: his dot stays where he lives)
             **({'home': [round(v, 1) for v in px(*P[J['hq'][0][1]])]} if not path and J.get('hq') else {}),
             # ('route_fade': [hold, fade] seconds: each trip's line goes away once he is there, in a clip of separate trips years apart

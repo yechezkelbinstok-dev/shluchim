@@ -1,7 +1,41 @@
-# Handoff (current as of Dec 18)
+# Handoff (current as of Dec 19)
 
 Read this whole file before doing anything. It is kept short on purpose: only what is true now. Older notes are in
 `docs/HANDOFF_HISTORY.md` (an archive, much of it out of date; this file wins where they differ).
+
+## 0. Dec 19 (read first)
+
+- **NOTHING IS TO BE RENDERED until the owner says so** (owner, Dec 19: "DON'T RENDER ANYTHING TILL I FUCKING SAY").
+  Builds, checks and stills are fine. When rendering resumes: the film is **three videos** now (owner: "from now on yud
+  shevat to today is the third video"): part 1 alter_rebbe..frierdiker_rebbe, part 2 rr1930..up to Yud Shevat 5710, part 3
+  Yud Shevat 5710 to today (cut the world piece at the Yud Shevat caption, 1950-01-28T08:00).
+- **Done Dec 19 (committed, built, not rendered):** Hitler ימ״ש in the caption (poland); the 1940 crossing: flight Riga to
+  Stockholm, train to Göteborg, ship Göteborg-Bergen-New York through the water (veyadata routes.txt; tools
+  $S/tools/seascan.py and searoute.py: points of a ship line on land; least-cost water path), caption now "He flies from Riga
+  to Sweden, and sails from there for New York" (owner: just say Sweden); the Morocco shluchim as dots, no lines (others
+  'grow'); Reb Mendel Horodoker (not Menachem Mendel of Vitebsk) in every caption; POLAND–LITHUANIA shows in every wide view
+  of alter_rebbe in the current build (the v3 video was older).
+- **The world piece (task in progress):** `journeys/world.py` replaces nesius..today with ONE clip on g1947, the whole world:
+  captions/spans/dates read from the twelve old pieces; camera harbor0 → nyout → atl (America to Eretz Yisroel, 0.67) →
+  world (0.2396) from 1953 → usa (1969) → world → ey (1975-76) → world → usa (2016) → world.
+  - `work/video/design/world_borders.py SETS NE_ADMIN1 FONT TINTS` (run in WORK/design): out/g1947.json 'events' (242
+    pieces), 'bpool'/'bver' (55 versions), 'states' (US); out/g1947_world.json 'tint' + 'labels' (each name the biggest size
+    that fits inside its country at the world zoom, else at 0.67 (zmin), else over its own sea (UK, Ireland, Japan, Cuba,
+    Morocco), else closer; NAMES_ONLY=1 redoes only the names). Inputs: $S/worldsets (148 CShapes day sets),
+    .cache/ne_10m_admin_1_states_provinces.geojson, fonts/plex/...SD2FlzAA.ttf (Plex Sans Medium), $S/tint_all.json (the
+    old pieces' TINT dicts merged).
+  - `journey/world_dots.py REPO out/world_dots.json`: 3,852 spots, each from its first center's day; high/medium years as
+    they are, low as they are (low before 1940 outside Eretz Yisroel = no year), no year → drawn from its shetach's (else
+    country's) dated years, >= 1940 and >= its country's first dated year, <= 'by'/'listed'. Meknes 1950-05-01 and
+    Casablanca 1951-02-04 fixed to the captions; no Morocco dot before 1950-05-01.
+  - journey.py/html: 'dots' (C.dots [x, y, f0], grow 18 frames, r 2.2-4.6 px by zoom, blue #2d5f8a with a light ring),
+    'states_style' [alpha, width], labels_add's 7th item {size, ls, zmin} (L.fit style).
+  - g1947 base: the Dec 17 build stopped at one missing DEM tile (5_29_8, fetched Dec 19); `base.py g1947` + wateralpha.
+  - Next: build world (`python3 -I journey.py world` in WORK/design), drawcheck, stills every few seconds and at every
+    caption; check names, dots, borders (Ukraine de facto after 2019 still to add: see the plan below); then show the owner
+    stills (no render).
+- **Still open from the owner's Dec 19 notes (stopped mid-way, offer once):** Brindisi named in 1929 (not needed), the Riga
+  freeze 1930-33 and something flashing by the date, POLAND placed at the top in rr1930.
 
 ## 1. The basics
 

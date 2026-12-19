@@ -38,6 +38,8 @@ def draw(i):
     #  the area has centers from then)
     if any(y >= 1940 for y in ys): ys = [y for y in ys if y >= 1940]
     lo = ys[0]
+    # (and never before the first dated center of its own country: none in Uzbekistan before the 1990s)
+    if by_co.get(where.get(i)): lo = max(lo, min(by_co[where[i]]))
     if v.get('after'): lo = max(lo, int(v['after']))
     pool = [y for y in ys if lo <= y <= hi] or [min(max(lo, ys[0]), hi)]
     return pool[int(h(i, 'y') * len(pool)) % len(pool)]
@@ -59,6 +61,20 @@ for i, (lo, la) in spot.items():
     dd = day_of(i, y, v.get('date') if v.get('year') == y else None)
     key = (lo, la)
     if key not in per or dd < per[key][2]: per[key] = [lo, la, dd, sure]
+# (the first two shluchim's spots on their days, as the captions have them: Reb Michoel Lipsker in Meknes, Iyar 5710; Reb Shlomo
+#  Matusof in Casablanca, Shevat 5711; and no dot in Morocco before the first of them)
+import datetime as dt
+FIRST = [((-5.555, 33.895), '1950-05-01'), ((-7.59, 33.57), '1951-02-04')]
+FLOOR = {'MAR': '1950-05-01'}
+cof = {}
+for i, (lo, la) in spot.items(): cof[(lo, la)] = where.get(i)
+for (x, y), d in FIRST:
+    k = min(per, key=lambda q: (q[0] - x) ** 2 + (q[1] - y) ** 2)
+    if (k[0] - x) ** 2 + (k[1] - y) ** 2 < 0.15 ** 2: per[k][2] = d
+for k, q in per.items():
+    fl = FLOOR.get(cof.get(k))
+    if fl and q[2] < fl and (q[0], q[1]) not in [p for p, _ in FIRST]:
+        q[2] = (dt.date.fromisoformat(fl) + dt.timedelta(days=60 + int(h(str(k), 'm') * 300))).isoformat()
 dots = sorted(per.values(), key=lambda q: q[2])
 json.dump({'dots': dots, 'counts': dict(cnt)}, open(OUT, 'w'))
 yc = collections.Counter(int(q[2][:4]) // 10 * 10 for q in dots)

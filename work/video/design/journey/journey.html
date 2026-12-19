@@ -187,7 +187,7 @@ function drawWorld(c, m, Fx, base, water, sc) {
   c.setTransform(...m); c.save(); c.lineJoin = 'round'; c.lineCap = 'round';
   for (const [rk, l] of Fx.rivers2) { c.strokeStyle = rk <= 4 ? 'rgba(62,108,142,0.85)' : 'rgba(70,115,148,0.6)'; c.lineWidth = (rk <= 2 ? 2.1 : rk <= 4 ? 1.6 : rk <= 6 ? 1.05 : 0.8) / sc; line(c, l); c.stroke(); }
   c.restore(); c.save(); path(c, Fx.lakes); c.clip('nonzero'); c.drawImage(base, 0, 0); c.restore();
-  if (Fx.states && Fx.states.length) layer(q => { q.strokeStyle = 'rgba(60,52,46,0.22)'; q.lineWidth = 1 / sc; for (const l of Fx.states) { line(q, l); q.stroke(); } }, 'source-over', m, water, c);
+  if (Fx.states && Fx.states.length) layer(q => { const ss = C.states_style || [0.22, 1]; q.strokeStyle = `rgba(60,52,46,${ss[0]})`; q.lineWidth = ss[1] / sc; for (const l of Fx.states) { line(q, l); q.stroke(); } }, 'source-over', m, water, c);
   // (in the WW2 clips the borders are a little stronger, so they still read through the occupiers' colour and hatching)
   const bw = ZN && ZN.w2 ? [0.75, 1.9] : [0.55, 1.3];
   drawBorders(c, m, Fx, bw[0], bw[1] / sc); c.setTransform(...m);
@@ -297,7 +297,9 @@ ST.pale = { ...ST.country, font: `italic 500 22px ${SANS}`, size: 22, ls: 5, fil
 ST.pale2 = { ...ST.pale, ls: 3 };
 // (journey.py 'town_tier' 'mid': a town that is no stop of his but has a place in the story, the middle size: a stop's name at 0.82)
 ST.mid = { ...ST.place, font: `600 ${(34 * 0.82).toFixed(1)}px ${SANS}`, size: 34 * 0.82, a: 0.93, blur: 9, dot: 4.5 };
-const townish = L => (L.kind === 'town' && !L.mid) || !!(L.q && L.q.small), sty = L => scaledSt(L.q && L.q.small ? ST.town : L.mid ? ST.mid : L.pale ? (L.text.includes('\n') ? ST.pale2 : ST.pale) : L.kind === 'country' && L.text.includes('\n') ? ST.country2
+// (a country's name in its own size, 'fit' [size, spacing]: world_borders.py, the size that fits inside the country)
+const FST = {}, fitSt = ([sz, ls]) => (FST[sz + '/' + ls] ||= { ...ST.country, font: `500 ${sz}px ${SANS}`, size: sz, ls });
+const townish = L => (L.kind === 'town' && !L.mid) || !!(L.q && L.q.small), sty = L => scaledSt(L.fit ? fitSt(L.fit) : L.q && L.q.small ? ST.town : L.mid ? ST.mid : L.pale ? (L.text.includes('\n') ? ST.pale2 : ST.pale) : L.kind === 'country' && L.text.includes('\n') ? ST.country2
   : L.kind === 'country' && (C.labels_small || []).includes(L.text) ? ST.countryS
   : L.kind === 'country' && (C.labels_tight || []).includes(L.text) ? ST.countryN : ST[L.kind], L.zf ??= zoneF(L));
 // sides for a name next to its dot: right, left, upper right, upper left, lower right, lower left
@@ -465,7 +467,8 @@ function buildLabels() {
       f0: m ? m.f0 : qa && qa.f0 > 0 ? qa.f0 : undefined, f1: m ? m.f1 : qa && qa.f1 ? qa.f1 : u, pale: (C.labels_style || {})[n] === 'pale' })); }
   // a country's name that comes onto the map at a date (journey.py 'labels_add': Vichy France once the armistice is in force)
   // (one that moves later ('moves': [frame, x, y]) glides there over GLIDE frames; xf, yf: where it is at each frame)
-  for (const q of C.labels_add || []) { const o = { kind: 'country', text: q.name, x: q.x, y: q.y, prio: 1, rank: 0, al: 'center', zmin: 0, zmax: Infinity, f0: q.f0 > 0 ? q.f0 : undefined, f1: q.f1,
+  for (const q of C.labels_add || []) { const o = { kind: 'country', text: q.name, x: q.x, y: q.y, prio: 1, rank: 0, al: 'center', zmin: q.zmin || 0, zmax: Infinity, f0: q.f0 > 0 ? q.f0 : undefined, f1: q.f1,
+      fit: q.size ? [q.size, q.ls] : undefined,
       // (journey.py 'labels_slide': one that may slide under the caption as the camera moves, fading as it goes, like a stop's)
       slide: (C.labels_slide || []).includes(q.name), pale: (C.labels_style || {})[q.name] === 'pale' };
     if (q.moves && q.moves.length) { const NF = C.frames.date.length; o.xf = new Float32Array(NF); o.yf = new Float32Array(NF);
@@ -982,6 +985,12 @@ function draw(t) {
     g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a; g.drawImage(dlc, 0, 0); g.restore(); }
   // ---- screen space from here
   g.setTransform(1, 0, 0, 1, 0, 0);
+  // the Chabad houses ('dots', journey.py dots_of): each grows in on its day over DOTF frames; a little bigger closer in
+  if (C.dots) { const DOTF = 18, r0 = Math.max(2.2, Math.min(4.6, 2.4 + 1.3 * Math.log2(Math.max(s, 0.1) / 0.24))), P_ = [];
+    for (const [x, y, f0] of C.dots) { if (f0 > f) break; const k = f0 <= 0 ? 1 : ease((f - f0) / DOTF); if (k < 0.02) continue;
+      const [sx, sy] = W2S(x, y); if (sx < -10 || sx > SW + 10 || sy < -10 || sy > SH + 10) continue; P_.push([sx, sy, r0 * k]); }
+    g.save(); g.fillStyle = 'rgba(251,249,244,0.9)'; g.beginPath(); for (const [x, y, r] of P_) { g.moveTo(x + r + 1.1, y); g.arc(x, y, r + 1.1, 0, 7); } g.fill();
+    g.fillStyle = '#2d5f8a'; g.beginPath(); for (const [x, y, r] of P_) { g.moveTo(x + r, y); g.arc(x, y, r, 0, 7); } g.fill(); g.restore(); }
   const P = C.path, D = C.pathd, [hx, hy] = pointAt(dist);
   // (the clip before this one's last trip and its man's dot, 'carry': on the first frame as that clip left them, then going
   // as a trip's line goes)
@@ -1055,7 +1064,7 @@ function draw(t) {
     if (L.al === 'center') { g.textAlign = 'center'; const ls = L.text.split('\n');
       // (a two-line country name: only the long first line, NAZI-OCCUPIED, is set tighter; the country's own name below keeps
       // the usual spacing, so where a plain name hands over in place (Belgium) it stays the same word)
-      const ls2 = st === ST.country2 || (L.kind === 'country' && ls.length > 1) ? st.ls * ST.country.ls / ST.country2.ls : st.ls;
+      const ls2 = L.fit ? st.ls : st === ST.country2 || (L.kind === 'country' && ls.length > 1) ? st.ls * ST.country.ls / ST.country2.ls : st.ls;
       ls.forEach((t, i) => { g.letterSpacing = (i > 0 ? ls2 : st.ls) + 'px'; halo(g, t, x, y + (i - (ls.length - 1) / 2) * LH * st.size, st.fill, st.a, st.blur); }); }
     else { const [dx, dy, al] = L.sd; g.textAlign = al; halo(g, L.text, x + dx * kz, y + dy * kz, st.fill, st.a, st.blur * Math.max(0.4, kz)); }
     g.restore(); }

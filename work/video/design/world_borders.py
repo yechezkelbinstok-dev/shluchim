@@ -180,9 +180,10 @@ for l in getattr(inner, 'geoms', [inner]):
     if len(c) > 1: STATES.append(c)
 print(f'{len(STATES)} state lines', file=sys.stderr)
 
-M = json.load(open(f'out/{NAME}.json'))
-M['events'] = EV; M['bpool'] = POOL; M['bver'] = BV; M['states'] = STATES
-json.dump(M, open(f'out/{NAME}.json', 'w'), separators=(',', ':'))
+M = json.load(open(f'out/{NAME}.json')) if not os.environ.get('NAMES_ONLY') else None
+if M is not None:
+    M['events'] = EV; M['bpool'] = POOL; M['bver'] = BV; M['states'] = STATES
+    json.dump(M, open(f'out/{NAME}.json', 'w'), separators=(',', ':'))
 
 # ---- the names
 # what each unit is called on the map (None: not named). No PALESTINE, GAZA or WEST BANK ever: the land is ERETZ YISROEL
@@ -244,17 +245,22 @@ def splits(t):
         best = min(range(1, len(ws)), key=lambda k: abs(len(' '.join(ws[:k])) - len(' '.join(ws[k:]))))
         out.append([' '.join(ws[:best]), ' '.join(ws[best:])])
     return out
-def fit_scale(poly, w, h, m, zmax_n):
-    """the largest scale s at which a w x h box (and m all round) fits inside poly near its middle: the name at zoom 1/s"""
-    pp = prep(poly); c = polylabel(poly, tolerance=1.0); minx, miny, maxx, maxy = poly.bounds
+def fit_scale(poly, w, h, m, zmax_n, own=None):
+    """the largest scale s at which a w x h box (and m all round) fits inside poly near its middle: the name at zoom 1/s. With
+    'own' (the country) poly is where the name may stand (the country and the sea beside it): the box then also covers own
+    for at least a third of it, around own's middle"""
+    pp = prep(poly); base_ = own if own is not None else poly; c = polylabel(base_, tolerance=1.0)
+    # (the middle to the eye, the centroid, where it is well inside: polylabel alone put WEST GERMANY down in Bavaria's bulge)
+    ce = base_.centroid
+    if base_.contains(ce) and base_.exterior.distance(ce) >= 0.4 * base_.exterior.distance(c): c = ce
     def fits(s):
         bw, bh = (w + 2 * m) * s / 2, (h + 2 * m) * s / 2
-        # (the middle first, then spots around it, never more than a fifth of the country's size away)
-        R = 0.2 * math.sqrt(poly.area); st = max(bh, 1.0)
-        for r in [0] + [st * k for k in range(1, 12) if st * k <= R]:
-            for a in ([0] if r == 0 else np.linspace(0, 2 * math.pi, 12, endpoint=False)):
-                x, y = c.x + r * math.cos(a), c.y + r * math.sin(a)
-                if pp.contains(sbox(x - bw, y - bh, x + bw, y + bh)): return (x, y)
+        # (the middle first, then spots around it, never more than about a third of the country's size away)
+        R = 0.3 * math.sqrt(base_.area) + (bh if own is not None else 0); st = max(bh / 2, 1.0)
+        for r in [0] + [st * k for k in range(1, 24) if st * k <= R]:
+            for a in ([0] if r == 0 else np.linspace(0, 2 * math.pi, 16, endpoint=False)):
+                x, y = c.x + r * math.cos(a), c.y + r * math.sin(a); b = sbox(x - bw, y - bh, x + bw, y + bh)
+                if pp.contains(b) and (own is None or b.intersection(own).area >= 0.33 * b.area): return (x, y)
         return None
     lo, hi = 0.0, 1.0 / 0.05
     if not fits(1 / zmax_n): return None, None
@@ -264,6 +270,14 @@ def fit_scale(poly, w, h, m, zmax_n):
         if fits(mid): lo = mid
         else: hi = mid
     return lo, fits(lo)
+SEA = 16                                                         # screen px of sea beside its coast a name may stand over
+def sea_room(t, v):
+    """where the name may stand at ZATL when it does not fit inside its country there: the country and the sea within SEA px of
+    it, not another country's land (UNITED KINGDOM over Britain and a little of the sea round it, never over Ireland or France)"""
+    g = v[2]; big = max(getattr(g, 'geoms', [g]), key=lambda q: q.area); reach = big.buffer(SEA / ZATL)
+    others = [q for n, (h, q) in DAYU[v[0]].items() if display(n) != t and q.envelope.intersects(reach.envelope)]
+    room = reach.difference(unary_union(others).buffer(MARGIN / ZATL)) if others else reach
+    return big, room
 # each name's shapes over time
 ver = {}                    # text -> list of [day index from, day index until, geometry]
 for i, u in enumerate(DAYU):
@@ -292,17 +306,32 @@ for t, vs in ver.items():
                 g = v[2]; big = max(getattr(g, 'geoms', [g]), key=lambda q: q.area)
                 s, _ = fit_scale(big, w, h, MARGIN, zmax_n); zs.append(1 / s if s else math.inf)
             opts.append((max(zs), size, ls, lines))
-    best = None
-    for zl in (ZWORLD, ZATL, ZCLOSE, zmax_n):
+    best = None; room = None
+    for zl in (ZWORLD, ZATL):
         ok = [o for o in opts if o[0] <= zl]
         if ok: best = max(ok, key=lambda o: (o[1], -len(o[3]))); break
+    if best is None:
+        # (too small for its name inside it at ZATL: over the sea beside it, if that is free of other countries; an island country)
+        rooms = [sea_room(t, v) for v in vs]; ok = []
+        for size, ls in STYLES:
+            for lines in splits(t):
+                w, h = box_wh(lines, size, ls); zs = []
+                for big, rm in rooms:
+                    s_, _ = fit_scale(rm, w, h, MARGIN, zmax_n, own=big); zs.append(1 / s_ if s_ else math.inf)
+                if max(zs) <= ZATL: ok.append((max(zs), size, ls, lines))
+        if ok: best = max(ok, key=lambda o: (o[1], -len(o[3]))); room = rooms
+    if best is None:
+        for zl in (ZCLOSE, zmax_n):
+            ok = [o for o in opts if o[0] <= zl]
+            if ok: best = max(ok, key=lambda o: (o[1], -len(o[3]))); break
     if best is None: print(f'  {t!r:28} not named (fits only closer than {zmax_n})', file=sys.stderr); continue
     z, size, ls, lines = best
     text = '\n'.join(lines)
     pts = []
-    for v in vs:
+    for iv, v in enumerate(vs):
         g = v[2]; big = max(getattr(g, 'geoms', [g]), key=lambda q: q.area)
-        w, h = box_wh(lines, size, ls); s, at = fit_scale(big, w, h, MARGIN, zmax_n)
+        w, h = box_wh(lines, size, ls)
+        s, at = fit_scale(room[iv][1], w, h, MARGIN, zmax_n, own=room[iv][0]) if room else fit_scale(big, w, h, MARGIN, zmax_n)
         if at is None: at = (polylabel(big, 1.0).x, polylabel(big, 1.0).y)
         pts.append((v[0], v[1], at))
     lo, la = lonlat(*pts[0][2]); moves = []
@@ -312,6 +341,6 @@ for t, vs in ver.items():
     until = DAYS[vs[-1][1]] + 'T00:00' if vs[-1][1] < len(DAYS) else None
     LAB.append([text, round(lo, 3), round(la, 3), DAYS[vs[0][0]] + 'T00:00', moves, until,
                 {'size': size, 'ls': ls, 'zmin': round(z * 1.04, 3) if z > ZWORLD else 0}])
-    print(f'  {text!r:28} {size}px {"%.2f" % z if z > ZWORLD else "all zooms"} {DAYS[vs[0][0]]}..{until or ""}', file=sys.stderr)
+    print(f'  {text!r:28} {size}px {"%.2f" % z if z > ZWORLD else "all zooms"}{" (over the sea beside it)" if room else ""} {DAYS[vs[0][0]]}..{until or ""}', file=sys.stderr)
 json.dump({'tint': TINT, 'labels': LAB}, open(f'out/{NAME}_world.json', 'w'), ensure_ascii=False, indent=0)
 print(f'{len(LAB)} names', file=sys.stderr)
