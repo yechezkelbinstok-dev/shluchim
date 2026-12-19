@@ -189,7 +189,7 @@ if M is not None:
 # what each unit is called on the map (None: not named). No PALESTINE, GAZA or WEST BANK ever: the land is ERETZ YISROEL
 DISPLAY = {
     'United States of America': 'UNITED STATES', 'Canada': None, 'Union of Soviet Socialist Republics': 'SOVIET UNION', 'Russian Federation': 'RUSSIA',
-    'Israel': 'ISRAEL', 'British Africa|Palestine': 'ERETZ YISROEL',   # (the state as ISRAEL: the owner, Dec 19, "You can use Israel for modern day Israel") 'Gaza': None, 'West Bank': None,
+    'Israel': 'ISRAEL', 'British Africa|Palestine': 'BRITISH MANDATE',   # (not ERETZ YISROEL turning into ISRAEL in 1948, as if the state replaced it: the owner, Dec 19, "Maybe just British Mandate")   # (the state as ISRAEL: the owner, Dec 19, "You can use Israel for modern day Israel") 'Gaza': None, 'West Bank': None,
     'French Fourth Republic': 'FRANCE', 'French Fifth Republic': 'FRANCE', 'Francoist Spain': 'SPAIN', 'Kingdom of Spain': 'SPAIN',
     'Estado Novo': 'PORTUGAL', 'Portuguese Republic': 'PORTUGAL', 'Allied-occupied Germany|West': 'GERMANY', 'Allied-occupied Germany|East': None,
     'German Federal Republic': 'WEST GERMANY', 'German Democratic Republic': 'EAST GERMANY', 'Germany': 'GERMANY',
@@ -233,7 +233,7 @@ MARGIN = 3                                                       # screen px kep
 ZWORLD = 1920 / W                                                # the whole world on the picture
 ZATL = 0.67                                                      # the view from America to Eretz Yisroel
 ZCLOSE = 1.5                                                     # a close view (Europe, the United States)
-ZMAXN = {None: 2.2, 'ERETZ YISROEL': 6.0, 'ISRAEL': 6.0}                        # a name that fits only closer than this: not named
+ZMAXN = {None: 2.2, 'BRITISH MANDATE': 6.0, 'ISRAEL': 6.0}                        # a name that fits only closer than this: not named
 def box_wh(lines, size, ls):
     w = max(F.getlength(t) * size / 100 + ls * (len(t) - 1) for t in lines)
     h = size * (0.72 + 1.3 * (len(lines) - 1))                     # (capitals: 0.72 em; two lines 1.3 em apart)
@@ -273,13 +273,13 @@ def fit_scale(poly, w, h, m, zmax_n, own=None):
     return lo, fits(lo)
 SEA = 16                                                         # screen px of sea beside its coast a name may stand over
 # (ERETZ YISROEL, far too narrow for its name at any but the closest zoom: over the sea off its coast, touching its land)
-SEA_N = {'ERETZ YISROEL': (300, 0.04, 160), 'ISRAEL': (300, 0.04, 160)}       # (sea px, least share over its land, how far from its middle, map px)
+SEA_N = {'BRITISH MANDATE': (300, 0.04, 160), 'ISRAEL': (300, 0.04, 160)}       # (sea px, least share over its land, how far from its middle, map px)
 def sea_room(t, v):
     """where the name may stand at ZATL when it does not fit inside its country there: the country and the sea within SEA px of
     it, not another country's land (UNITED KINGDOM over Britain and a little of the sea round it, never over Ireland or France)"""
     g = v[2]; big = max(getattr(g, 'geoms', [g]), key=lambda q: q.area); reach = big.buffer(SEA_N.get(t, (SEA,))[0] / ZATL)
     # (the West Bank and Gaza are no other country's land for ERETZ YISROEL's name: there is no Palestine)
-    also = {'Gaza', 'West Bank'} if t in ('ERETZ YISROEL', 'ISRAEL') else set()
+    also = {'Gaza', 'West Bank'} if t in ('BRITISH MANDATE', 'ISRAEL') else set()
     others = [q for n, (h, q) in DAYU[v[0]].items() if display(n) != t and n not in also and q.envelope.intersects(reach.envelope)]
     room = reach.difference(unary_union(others).buffer(MARGIN / ZATL)) if others else reach
     return big, room
