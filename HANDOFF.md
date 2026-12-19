@@ -1578,12 +1578,12 @@ thirteen no better recent photo has been found yet (the list is there, with what
        shows the board, Dec 19). **How it shows** (owner, Dec 19, after four layouts turned down: a "Head" tag in the vaad with
        a separate "Head shliach" line "makes no ... sense since he's also va'ad head"; any tag by his name "makes legit zero
        sense"; him on top with the vaad under him "makes as if he doesn't sit on the vaad"; him on top and in the list again
-       was turned down too): the vaad is a box (fieldset .cc-vframe), its name on the box's edge (and its years, on the history
-       and growth pages). The whole of it opens and closes together, like any vaad (owner: "Scrap the 4 more members setup the whole
-       thing should be collectively collapsible like any vaad"): closed, the five faces (his in the middle), "Head shliach",
-       his name, and "5 members"; opened, his name above goes and all five are in one list, his row first and the same size as
-       theirs (his face ringed: "his card thingy is much bigger than all theirs"), "Head shliach" above his name in it. No tag by his name. Data: vaadFirst false, Popack role "Head" (code: ownVaadHead /
-       headVaadBlock in web/index.html, ownHead / headVaadBlock in web/history.html and web/growth.html; it applies wherever
+       was turned down too; a box round him and the vaad too): it is "leadership va'ad like all the other vaads", the whole of it
+       opening and closing together, and "same on the state on map" (the map's label the vaad, his name under it). Closed:
+       "Leadership", its name, the five faces (his in the middle), "5 members". Opened: all five, his row first with both his
+       titles, "Head shliach" above his name and the Rosh HaVaad tag by it as any vaad's head has ("he should be head shliach
+       and rosh havaad both / But Not the horrible ai • dot situation"); no separate head shliach line. Data: vaadFirst true, Popack role "Head" (code: ownVaadHead in
+       web/index.html, ownHead in web/history.html and web/growth.html, with vaadBlock/membersHTML's me and meLbl; it applies wherever
        a vaad's "Head" member is the shetach's head shliach). In data/shetachim.json,
        data/hebrew/shetachim.json, data/shetach-history.json `vaads` (sources there); web/data/shetachim.json patched by hand the
        way build-data writes it (the full build needs the boundary downloads in .cache/). Faces in data/vaad-photos.json and

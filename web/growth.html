@@ -215,13 +215,6 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
 #card.hc .cc-vaad:has(details.vaad[open]) { align-items: flex-start; }
 #card.hc .cc-vaad:has(details.vaad[open]) .cc-hive { display: none; }
 #card.hc .cc-vaad:has(details.vaad[open]) .cc-vtext { flex: 1; }
-#card.hc .cc-vframe { min-width: 0; margin: 2px 0 8px; padding: 4px 9px 9px; border: 1.5px solid color-mix(in srgb, var(--t) 60%, var(--panel-line));
-  border-radius: 12px; background: color-mix(in srgb, var(--t) 8%, var(--panel)); }
-#card.hc .cc-vframe > legend { padding: 0 5px; margin-inline-start: -2px; color: color-mix(in srgb, var(--t) 40%, var(--ink)); font: 600 12px/1.3 var(--font); }
-#card.hc .cc-vframe > legend .pos { color: var(--muted); font-weight: 500; }
-#card.hc .cc-vframe .cc-vaad { margin-bottom: 0; gap: 12px; }
-#card.hc .cc-hv:has(details.vaad[open]) .cc-vtext > .lbl, #card.hc .cc-hv:has(details.vaad[open]) .cc-vtext > b, #card.hc .cc-hv:has(details.vaad[open]) .cc-vtext > .pos { display: none; }
-#card.hc .cc-hv:has(details.vaad[open]) .cc-vtext details.vaad { margin-top: 0; }
 #card.hc details.vaad .vm-lbl { display: block; color: var(--muted); font: 700 10px/1.4 var(--font); letter-spacing: .08em; text-transform: uppercase; }
 :root[lang="he"] #card.hc details.vaad .vm-lbl { font-size: 11px; letter-spacing: 0; }
 #card.hc details.vaad ul { display: grid; gap: 8px; margin: 10px 0 2px; padding: 0; list-style: none; }
@@ -670,7 +663,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     const row = (m) => { const sub = [alt(m) ? memberRole(m) : '', townOf(m), m === me ? meSub : ''].filter(Boolean).map(esc).join(' · ');
       const face = m.photo ? `<img class="vm-ph" src="${esc(m.photo)}" alt="">` : `<span class="vm-ph vm-av" style="--t:${t}">${esc(initialsOf(memberName(m)))}</span>`;
       return `<li class="vm${alt(m) ? ' alt' : ''}${m.role === 'Head' ? ' hd' : ''}">${face}<span class="vm-t">${m === me ? `<span class="vm-lbl">${esc(meLbl)}</span>` : ''}<span class="vm-n"><b>${esc(memberName(m))}</b>${
-        m.role && !alt(m) && m !== me ? `<span class="vm-role">${esc(memberRole(m))}</span>` : ''}</span>${sub ? `<span class="vm-town">${sub}</span>` : ''}</span></li>`; };
+        m.role && !alt(m) ? `<span class="vm-role">${esc(memberRole(m))}</span>` : ''}</span>${sub ? `<span class="vm-town">${sub}</span>` : ''}</span></li>`; };
     return `<details class="vaad"><summary>${line}</summary><ul>${[...list.filter((m) => !alt(m)), ...list.filter(alt)].map(row).join('')}</ul></details>`;
   }
   // its faces in rows of a honeycomb (each row offset half a face from the next), its chairman in the middle; only where
@@ -694,33 +687,27 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   const ORD = [['First', 'ראשון'], ['Second', 'שני'], ['Third', 'שלישי'], ['Fourth', 'רביעי']];
   const vaadWhen = (vz) => { const o = ORD[vz.n]; return [o ? L(`${o[0]} vaad`, `ועד ${o[1]}`) : '', yearsOf(vz.from, vz.to)].filter(Boolean).join(' · '); };
   // a vaad that leads: its faces, "Leadership", its name and years, its members
-  function vaadBlock(vz, t) {
+  function vaadBlock(vz, t, me = null, meLbl = '', meSub = '') {
     const list = vz.v.membersKnown === false ? [] : vz.v.members || [], full = list.filter((m) => m.role !== 'Alternate');
     const hive = full.length && full.every((m) => m.photo) ? hiveHTML(full, t) : '';
     return `<div class="cc-vaad" style="--t:${t}">${hive}<div class="cc-vtext"><span class="lbl">${L('Leadership', 'הנהלה')}</span><b>${vaadName(vz.v)}</b><span class="pos">${esc(vaadWhen(vz))}</span>${
-      list.length ? membersHTML(list, full.length ? L(`${full.length} members`, `${full.length} חברים`) : L('Members', 'חברים'), t) : ''}</div></div>`;
+      list.length ? membersHTML(list, full.length ? L(`${full.length} members`, `${full.length} חברים`) : L('Members', 'חברים'), t, me, meLbl, meSub) : ''}</div></div>`;
   }
   // the head shliach under a vaad that leads: one line, his mark a fedora over a bearded face (the main map's)
   const HEAD_ICON = '<svg class="pi" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.8 6.2C4.9 5.3 11.1 5.3 14.2 6.2M4.9 5.6C4.8 3.6 5.4 2 6.6 1.9C7.3 1.8 7.6 2.4 8 2.4S8.7 1.8 9.4 1.9C10.6 2 11.2 3.6 11.1 5.6M4.9 7.4C4.9 10.6 6 13.1 7.3 14C7.7 14.3 8.3 14.3 8.7 14C10 13.1 11.1 10.6 11.1 7.4M6.6 10C7.5 10.6 8.5 10.6 9.4 10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const headRow = (sid, h) => `<div class="cc-flagrow cc-headrow">${HEAD_ICON}<span><span class="lbl">${esc(roleOf(h))}:</span> ${esc(headName(sid, h))} <span class="pos">· ${esc(yearsOf(h.from, h.to))}</span></span></div>`;
-  // a head shliach who also heads his vaad (Colorado), as on the main map: the vaad a box, its name and years on its edge;
-  // closed, its faces (his in the middle), his title, name and years, and "5 members"; opened, all its members in one list,
-  // his row first, as theirs, his title above his name, his years by his town; his name above the list goes (owner, Dec 19)
-  const ownHead = (vz, h) => vz && !vz.v.vaadFirst && vz.v.membersKnown !== false && (vz.v.members || []).find((m) => m.role === 'Head' && sameMan(`${m.firstName} ${m.lastName}`, h.x.head));
-  function headVaadBlock(sid, h, vz, me, t) {
-    const list = vz.v.members, full = list.filter((m) => m.role !== 'Alternate'), hive = full.every((m) => m.photo) ? hiveHTML(full, t) : '';
-    return `<fieldset class="cc-vframe" style="--t:${t}"><legend>${vaadName(vz.v)} <span class="pos">· ${esc(yearsOf(vz.from, vz.to))}</span></legend><div class="cc-vaad cc-hv">${hive}<div class="cc-vtext"><span class="lbl">${esc(roleOf(h))}</span><b>${esc(headName(sid, h))}</b><span class="pos">${esc(yearsOf(h.from, h.to))}</span>${
-      membersHTML(list, L(`${full.length} members`, `${full.length} חברים`), t, me, roleOf(h), yearsOf(h.from, h.to))}</div></div></fieldset>`;
-  }
+  // a head shliach who also heads his vaad (Colorado), as on the main map: the vaad as any vaad that leads, and in its list
+  // his row first, his head shliach title above his name, his years by his town; no separate head shliach line (owner, Dec 19)
+  const ownHead = (vz, h) => vz && vz.v.membersKnown !== false && (vz.v.members || []).find((m) => m.role === 'Head' && sameMan(`${m.firstName} ${m.lastName}`, h.x.head));
   // the head and the vaad that year: a vaad that leads above him (vaadFirst), any other under him
   function leadHTML(sid, h, t, big, Y) {
     // an organisation that leads (Greater New York's Tzach): as the main map shows it, "Leadership" (הנהלה), its name, its
     // years; its members' faces only in the present year (today's, from the main map: when each joined is not known)
     if (h.x.org) return vaadBlock({ v: { name: h.x.head, nameHe: h.x.he, members: Y >= NOW ? h.x.members || [] : [] }, n: -1, from: h.from, to: h.to }, t);
     const vz = vaadAt(sid, Y);
-    if (vz && vz.v.vaadFirst) return `${vaadBlock(vz, t)}${headRow(sid, h)}`;
     const me = ownHead(vz, h);
-    if (me) return headVaadBlock(sid, h, vz, me, t);
+    if (me) return vaadBlock(vz, t, me, roleOf(h), yearsOf(h.from, h.to));
+    if (vz && vz.v.vaadFirst) return `${vaadBlock(vz, t)}${headRow(sid, h)}`;
     if (!vz) return headBlock(sid, h, t, big, Y);
     const list = vz.v.membersKnown === false ? [] : vz.v.members || [];
     const line = `<span class="lbl">${L('Leadership', 'הנהלה')}:</span> ${vaadName(vz.v)} <span class="pos">· ${esc(vaadWhen(vz))}</span>`;
