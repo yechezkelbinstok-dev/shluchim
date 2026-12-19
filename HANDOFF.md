@@ -1581,7 +1581,8 @@ thirteen no better recent photo has been found yet (the list is there, with what
        was turned down too): the vaad is a box (fieldset .cc-vframe), its name on the box's edge (and its years, on the history
        and growth pages); he sits in it, at its top, named once, with "Head shliach" above his name as on any card; under him
        "4 more members" opens the other four, inside the same box. Closed, the box shows the vaad's five faces with his in
-       the middle; opened, his face alone. No tag by his name. Data: vaadFirst false, Popack role "Head" (code: ownVaadHead /
+       the middle; opened, his row is the same size as theirs (his face ringed), in one column with them (owner: "his card
+       thingy is much bigger than all theirs"). No tag by his name. Data: vaadFirst false, Popack role "Head" (code: ownVaadHead /
        headVaadBlock in web/index.html, ownHead / headVaadBlock in web/history.html and web/growth.html; it applies wherever
        a vaad's "Head" member is the shetach's head shliach). In data/shetachim.json,
        data/hebrew/shetachim.json, data/shetach-history.json `vaads` (sources there); web/data/shetachim.json patched by hand the

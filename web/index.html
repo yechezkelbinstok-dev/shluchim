@@ -556,6 +556,12 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
 #card .cc-hv .cc-hv-me { display: none; flex: none; width: 44px; height: 44px; border-radius: 50%; object-fit: cover; background: var(--panel);
   box-shadow: 0 0 0 2px var(--panel), 0 0 0 3.5px color-mix(in srgb, var(--t) 75%, var(--ink) 25%), 0 1px 4px rgba(0,0,0,.2); }
 #card .cc-hv:has(details.vaad-ph[open]) .cc-hv-me { display: block; }
+/* opened, his row the same size as theirs (owner, Dec 19: "his card thingy is much bigger than all theirs"): his face as
+   theirs, ringed; his name as theirs; their rows in one column with his */
+#card .cc-hv:has(details.vaad-ph[open]) { gap: 10px; }
+#card .cc-hv:has(details.vaad-ph[open]) .cc-hv-me { width: 32px; height: 32px; margin-top: 3px; }
+#card .cc-hv:has(details.vaad-ph[open]) .cc-vtext > b { font-size: 14px; }
+#card .cc-hv details.vaad-ph ul { margin-inline-start: -42px; }
 #card details.vaad-ph ul { display: grid; gap: 8px; margin: 10px 0 2px; padding: 0; list-style: none; }
 #card details.vaad-ph li.vm { display: flex; flex-direction: row; align-items: center; gap: 10px; color: var(--ink); }
 #card details.vaad-ph .vm-ph { flex: none; width: 32px; height: 32px; border-radius: 50%; object-fit: cover; background: var(--tile);

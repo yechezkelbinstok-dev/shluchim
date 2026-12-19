@@ -165,6 +165,12 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
 #card .cc-hv .cc-hv-me { display: none; flex: none; width: 44px; height: 44px; border-radius: 50%; object-fit: cover; background: var(--panel);
   box-shadow: 0 0 0 2px var(--panel), 0 0 0 3.5px color-mix(in srgb, var(--t) 75%, var(--ink) 25%), 0 1px 4px rgba(0,0,0,.2); }
 #card .cc-hv .cc-hv-me.on, #card .cc-hv:has(details.vaad[open]) .cc-hv-me { display: block; }
+/* opened, his row the same size as theirs (owner, Dec 19: "his card thingy is much bigger than all theirs"): his face as
+   theirs, ringed; his name as theirs; their rows in one column with his */
+#card .cc-hv:has(details.vaad[open]) { gap: 10px; }
+#card .cc-hv:has(details.vaad[open]) .cc-hv-me { width: 32px; height: 32px; margin-top: 3px; }
+#card .cc-hv:has(details.vaad[open]) .cc-vtext > b { font-size: 14px; }
+#card .cc-hv details.vaad ul { margin-inline-start: -42px; }
 #card details.vaad ul { display: grid; gap: 8px; margin: 10px 0 2px; padding: 0; list-style: none; }
 #card details.vaad li.vm { display: flex; flex-direction: row; align-items: center; gap: 10px; color: var(--ink); animation: vm-in .2s ease-out both; }
 #card details.vaad .vm-ph { flex: none; width: 32px; height: 32px; border-radius: 50%; object-fit: cover; background: var(--tile);
