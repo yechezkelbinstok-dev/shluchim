@@ -2634,8 +2634,10 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     const head = HE ? s.headHe || s.head : s.head;
     const mini = parent ? miniMap(parent.pieces, `s:${parent.id}`, tintOf(parent), dot ? [{ lon: dot.lon, lat: dot.lat, kind: 'star' }] : []) : '';
     return `${ccHead({ cls: 'sub', t: 'var(--sub)', mini, kick: `<p class="cc-kick sub">${tr('Sub-shetach')}</p>`, title: esc(HE ? s.nameHe || s.name : s.name), sub: headCount(n, m, k, f), big: true })}
-      <div class="cc-body"><div class="cc-lead">${s.vaad ? membersHTML({ vaadMembers: s.vaadMembers, states: new Set(s.parts.map((p) => p.state)) }, `${tr('Regional leadership')}: ${esc(HE ? s.vaadHe || s.vaad : s.vaad)}`) // (a vaad leads it, as a shetach's vaad is shown: Queens; owner, Nov 3: "regional leadership instead of leadership")
-        : personRow(initialsOf(head), `${esc(head)}${s.headDisputed ? ` <span class="flag">(${HE ? 'במחלוקת' : 'disputed'})</span>` : ''}`, '', 'var(--sub)', HE && /^Mrs\.? /.test(s.head) ? 'שלוחה אזורית' : tr('Regional director'), true)}</div>${
+      <div class="cc-body"><div class="cc-lead">${s.vaad && s.head === s.vaad ? membersHTML({ vaadMembers: s.vaadMembers, states: new Set(s.parts.map((p) => p.state)) }, `${tr('Regional leadership')}: ${esc(HE ? s.vaadHe || s.vaad : s.vaad)}`) // (a vaad leads it, as a shetach's vaad is shown: Queens; owner, Nov 3: "regional leadership instead of leadership")
+        : personRow(initialsOf(head), `${esc(head)}${s.headDisputed ? ` <span class="flag">(${HE ? 'במחלוקת' : 'disputed'})</span>` : ''}`, '', 'var(--sub)', HE && /^Mrs\.? /.test(s.head) ? 'שלוחה אזורית' : tr('Regional director'), true)}${
+        // a vaad under its regional director (Long Island's under Rabbi Teldon, as Israel's is under Rabbi Aharonov: owner, Dec 19)
+        s.vaad && s.head !== s.vaad ? `<div style="margin-top:11px">${membersHTML({ vaadMembers: s.vaadMembers, states: new Set(s.parts.map((p) => p.state)) }, `${tr('Leadership')}: ${esc(HE ? s.vaadHe || s.vaad : s.vaad)}`)}</div>` : ''}</div>${
         c ? `<div class="cc-flagrow">${icon('star')}<span><span class="lbl">${tr('Flagship')}:</span> ${esc(c.name)}${c.city ? `, ${esc(c.city)}` : ''}</span></div>` : ''}
       ${ccTiles(n, m, k, f)}${parent ? ctxRow(parent, shetachWithHead(parent)) : ''}</div>`;
   }

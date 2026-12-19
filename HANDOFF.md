@@ -1590,6 +1590,14 @@ thirteen no better recent photo has been found yet (the list is there, with what
        web/img/vaad/colorado-*.jpg (VAAD_PHOTOS in web/index.html); Rabbi Aharon Sirota's is the Rocky Mountain News photo of
        22 Dec 2008 (owner sent it: "Use the decades ago one I guess"); Rabbi Mendel Mintz's re-cropped closer (owner picked
        the crop, Dec 19).
+    7b. **Dec 19: Long Island's vaad, under Rabbi Teldon** (owner: "Long island has a vaad now / I think Al derech aharonov
+       it seems / So teldon stays regional head shliach above them"): data/sub-shetachim.json long-island has `vaad`
+       "Vaad HaShluchim of Long Island" / "ועד השלוחים דלונג איילנד" (web/data/sub.json patched to match, as build-sub.mjs
+       writes it); the sub-shetach card shows "Leadership: …" under its regional director when `vaad` differs from `head`
+       (Queens, whose head is its vaad, as before). Sources in its `source`. **Open:** its members (the COLlive and Anash
+       reports that name it are behind bot checks). UK (same day): Rabbi Bentzi Sudak tagged "Chief executive" (מנכ״ל) and
+       shown as the Hanholo's head (`VAAD_LEADS`), its faces in rows 2-3-4-3 round him (`HEAD_ROWS`); a vaad head is
+       "Rosh HaVa’ad" in English too.
     Test with the Playwright scripts in the scratchpad pattern (quick.js: groups per year, no page errors).
     Next: past heads' photos, the flagships still
     open, and the open questions. The founding years of Virginia
