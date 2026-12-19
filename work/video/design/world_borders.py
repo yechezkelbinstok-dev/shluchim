@@ -233,6 +233,7 @@ MARGIN = 3                                                       # screen px kep
 ZWORLD = 1920 / W                                                # the whole world on the picture
 ZATL = 0.67                                                      # the view from America to Eretz Yisroel
 ZCLOSE = 1.5                                                     # a close view (Europe, the United States)
+ZEY = 1.35                                                       # the view of Eretz Yisroel (world.py 'ey', 1.4)
 ZMAXN = {None: 2.2, 'BRITISH MANDATE': 6.0, 'ISRAEL': 6.0}                        # a name that fits only closer than this: not named
 def box_wh(lines, size, ls):
     w = max(F.getlength(t) * size / 100 + ls * (len(t) - 1) for t in lines)
@@ -324,7 +325,13 @@ for t, vs in ver.items():
                 w, h = box_wh(lines, size, ls); zs = []
                 for big, rm in rooms:
                     s_, _ = fit_scale(rm, w, h, MARGIN, zmax_n, own=big); zs.append(1 / s_ if s_ else math.inf)
-                if max(zs) <= ZATL: ok.append((max(zs), size, ls, lines))
+                ok.append((max(zs), size, ls, lines))
+        # (at the view from America to Eretz Yisroel if it can; else, ISRAEL and the BRITISH MANDATE, at the close view of Eretz
+        #  Yisroel (ZEY): the owner, Dec 19, on ISRAEL never named)
+        for zl in ((ZATL, ZEY) if t in ('ISRAEL', 'BRITISH MANDATE') else (ZATL,)):
+            ok_ = [o for o in ok if o[0] <= zl]
+            if ok_: break
+        ok = ok_
         if ok: best = max(ok, key=lambda o: (o[1], -len(o[3]))); room = rooms
         else: globals()['OVER'], globals()['RX'] = 0.33, 0
     if best is None:
