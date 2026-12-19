@@ -355,13 +355,13 @@
    "short": "CO",
    "headShliach": "Mendel Popack",
    "vaad": "Vaad of Chabad of Colorado",
-   "vaadFirst": false,
+   "vaadFirst": true,
    "vaadMembers": [
     {
      "firstName": "Mendel",
      "lastName": "Popack",
      "town": "Denver",
-     "role": "Chairman"
+     "role": "Head"
     },
     {
      "firstName": "Benjy",

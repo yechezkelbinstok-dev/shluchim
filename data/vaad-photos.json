@@ -1,5 +1,5 @@
 {
- "about": "Faces of the members of a shetach's Vaad Hashluchim, for its card (owner, Nov 5: \"Where there's a Vaad ... all their faces somehow arranged ... not overlapping ... nicely done\"; \"if you have better pics of anshei havaad ... use them ... and as usual do proper editing\"). 160x160 JPEG in web/img/vaad/<shetach id>-<surname>.jpg, retouched by scripts/head-photos/retouch.py --keep; 'crop' as in head-photos.json (on the 'tile' of a collage where one is given). 'match': sure (his own center's photo or a caption), likely (looks like a captioned photo of him), guess (by elimination). Florida's are from each one's own photo where found, else from anash.org's collage of the vaad elected Feb 2023 (not in the article's name order). 'role' as in data/shetachim.json's vaadMembers (the alternate stays out of the honeycomb). Not on the live page yet. The UK's Hanholo (Nov 5, later session; owner: \"pls do uk hanholo next\"): its twelve living members, each from a photo of him alone; Rabbi Isaac Hirsh (Yitzchok 'Icky') Sufrin, on the Hanholo's list, passed away 3 Feb 2026 (anash.org; Companies House lists him, born Feb 1940, as a director of Lubavitch (UK) Ltd).",
+ "about": "Faces of the members of a shetach's Vaad Hashluchim, for its card (owner, Nov 5: \"Where there's a Vaad ... all their faces somehow arranged ... not overlapping ... nicely done\"; \"if you have better pics of anshei havaad ... use them ... and as usual do proper editing\"). 160x160 JPEG in web/img/vaad/<shetach id>-<surname>.jpg, retouched by scripts/head-photos/retouch.py --keep; 'crop' as in head-photos.json (on the 'tile' of a collage where one is given). 'match': sure (his own center's photo or a caption), likely (looks like a captioned photo of him), guess (by elimination). Florida's are from each one's own photo where found, else from anash.org's collage of the vaad elected Feb 2023 (not in the article's name order). 'role' as in data/shetachim.json's vaadMembers (the alternate stays out of the honeycomb). Not on the live page yet. The UK's Hanholo (Nov 5, later session; owner: \"pls do uk hanholo next\"): its twelve living members, each from a photo of him alone; Rabbi Isaac Hirsh (Yitzchok 'Icky') Sufrin, on the Hanholo's list, passed away 3 Feb 2026 (anash.org; Companies House lists him, born Feb 1940, as a director of Lubavitch (UK) Ltd). Colorado's (Dec 19): its own vaad pages and the shluchim's own sites; Rabbi Aharon Sirota has none (the captioned ones found are decades old or of his son Rabbi Mendy Sirota), so his initials stand in.",
  "vaads": {
   "florida": [
    {
@@ -439,6 +439,62 @@
      "side": 0.4391
     },
     "note": "The East Hampton Press, May 2023 (Chabad of the Hamptons' new Torah), in his tallis at the Torah; the same man as Patch's 2016 photo named for him (patch.com, leibel_c_richard_lewin_70)"
+   }
+  ],
+  "colorado": [
+   {
+    "file": "img/vaad/colorado-popack.jpg",
+    "name": "Mendel Popack",
+    "role": "Head",
+    "match": "sure",
+    "page": "https://www.ijn.com/new-regional-director-chabad-colorado-mendel-popack-stresses-collaboration/",
+    "image": "https://www.ijn.com/wp-content/uploads/2025/04/Chabad_Colorado_Mendel_Popack.png",
+    "crop": {
+     "cx": 0.565,
+     "cy": 0.45,
+     "side": 0.8
+    },
+    "note": "April 2025, captioned; the same photo and crop as his head-shliach photo (data/head-photos.json)"
+   },
+   {
+    "file": "img/vaad/colorado-brackman.jpg",
+    "name": "Benjy Brackman",
+    "match": "sure",
+    "page": "https://www.jewishwesty.com/templates/blog/default_cdo/aid/582668/jewish/The-Rabbis-Blog.htm",
+    "image": "https://w2.chabad.org/media/images/696/VorN6964422.jpg",
+    "crop": {
+     "cx": 0.3875,
+     "cy": 0.5,
+     "side": 1.0
+    },
+    "note": "the picture of his own blog on Chabad Westminster's site ('Insights from Rabbi Benjy Brackman'); a small source (160x115), so framed tight"
+   },
+   {
+    "file": "img/vaad/colorado-engel.jpg",
+    "name": "Yisroel Engel",
+    "match": "sure",
+    "page": "https://www.chabad.org/news/article_cdo/aid/2796479/jewish/QA-Pressing-Issues-Squeezing-Out-the-Last-Drop-of-Olive-Oil-for-Your-Menorah.htm",
+    "image": "https://w2.chabad.org/media/images/860/AsDq8606220.jpg",
+    "crop": {
+     "cx": 0.7,
+     "cy": 0.317,
+     "side": 0.414
+    },
+    "keep": true,
+    "note": "December 2014, captioned 'Rabbi Yisroel and Leah Engel' (Chabad.org); his wife out of the crop"
+   },
+   {
+    "file": "img/vaad/colorado-mintz.jpg",
+    "name": "Mendel Mintz",
+    "match": "sure",
+    "page": "https://www.jccaspen.com/templates/articlecco_cdo/aid/7371353/jewish/July-8-For-All-Humankind-4-Week-Course-by-Rabbi-Mendel-Mintz.htm",
+    "image": "https://w2.chabad.org/media/images/1372/aDbM13720687.jpeg",
+    "crop": {
+     "cx": 0.5,
+     "cy": 0.5166,
+     "side": 0.9669
+    },
+    "note": "May 2026, his own center's page for his course (Chabad Jewish Community Center, Aspen)"
    }
   ]
  }

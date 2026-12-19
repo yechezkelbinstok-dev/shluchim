@@ -136,9 +136,9 @@
       "name": "Colorado",
       "headShliach": "Mendel Popack",
       "vaad": "Vaad of Chabad of Colorado",
-      "vaadFirst": false,
+      "vaadFirst": true,
       "vaadMembers": [
-        {"firstName": "Mendel", "lastName": "Popack", "town": "Denver", "role": "Chairman"},
+        {"firstName": "Mendel", "lastName": "Popack", "town": "Denver", "role": "Head"},
         {"firstName": "Benjy", "lastName": "Brackman", "town": "Westminster"},
         {"firstName": "Yisroel", "lastName": "Engel", "town": "Denver"},
         {"firstName": "Mendel", "lastName": "Mintz", "town": "Aspen"},

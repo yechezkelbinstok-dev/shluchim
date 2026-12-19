@@ -652,7 +652,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   // ---------- a vaad on a card, as on the main map ----------
   const memberName = (m) => { const n = `${m.firstName} ${m.lastName}`; return HE ? heWords(n) : n; };
   const townOf = (m) => (m.town ? (HE && he && he.cities && (he.cities[`${m.town}|${m.state || ''}`] || he.cities[m.town])) || m.town : '');
-  const ROLE = { Head: ['Head', 'ראש הוועד'], Chairman: ['Chairman', 'ראש הוועד'], Alternate: ['Alternate', 'ממלא מקום'] }; // owner, Nov 9: "Rosh HaVaad", not Yor
+  const ROLE = { Head: ['Head', 'ראש הוועד'], Alternate: ['Alternate', 'ממלא מקום'] }; // owner, Nov 9: "Rosh HaVaad", not Yor
   const memberRole = (m) => { const r = ROLE[m.role]; return r ? L(r[0], r[1]) : m.role || ''; };
   // its members, a row each (his photo or his initials, his name, his town); the chairman's role a tag by his name; an
   // alternate after the rest, apart and smaller (owner, Oct 13: "shouldn't have the same prominence")
@@ -660,7 +660,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     const alt = (m) => m.role === 'Alternate';
     const row = (m) => { const sub = [alt(m) ? memberRole(m) : '', townOf(m)].filter(Boolean).map(esc).join(' · ');
       const face = m.photo ? `<img class="vm-ph" src="${esc(m.photo)}" alt="">` : `<span class="vm-ph vm-av" style="--t:${t}">${esc(initialsOf(memberName(m)))}</span>`;
-      return `<li class="vm${alt(m) ? ' alt' : ''}${m.role === 'Head' || m.role === 'Chairman' ? ' hd' : ''}">${face}<span class="vm-t"><span class="vm-n"><b>${esc(memberName(m))}</b>${
+      return `<li class="vm${alt(m) ? ' alt' : ''}${m.role === 'Head' ? ' hd' : ''}">${face}<span class="vm-t"><span class="vm-n"><b>${esc(memberName(m))}</b>${
         m.role && !alt(m) ? `<span class="vm-role">${esc(memberRole(m))}</span>` : ''}</span>${sub ? `<span class="vm-town">${sub}</span>` : ''}</span></li>`; };
     return `<details class="vaad"><summary>${line}</summary><ul>${[...list.filter((m) => !alt(m)), ...list.filter(alt)].map(row).join('')}</ul></details>`;
   }
@@ -674,7 +674,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     const spots = [];
     rows.forEach((r, ri) => { for (let i = 0; i < r; i++) spots.push({ x: even ? i * P + (ri % 2 ? P / 2 : 0) : (W - (F + (r - 1) * P)) / 2 + i * P, y: ri * V }); });
     const d = (p) => Math.hypot(p.x - (W - F) / 2, p.y - (H - F) / 2);
-    const mid = spots.reduce((b, p, i) => (d(p) < d(spots[b]) ? i : b), 0), hi = list.findIndex((m) => m.role === 'Head' || m.role === 'Chairman');
+    const mid = spots.reduce((b, p, i) => (d(p) < d(spots[b]) ? i : b), 0), hi = list.findIndex((m) => m.role === 'Head');
     const order = hi >= 0 ? [hi, ...list.map((_, i) => i).filter((i) => i !== hi)] : list.map((_, i) => i);
     const at = hi >= 0 ? [mid, ...spots.map((_, i) => i).filter((i) => i !== mid)] : spots.map((_, i) => i);
     return `<div class="cc-hive" style="width:${W}px;height:${H}px;--t:${t}">${order.map((mi, k) => { const m = list[mi], sp = spots[at[k]];

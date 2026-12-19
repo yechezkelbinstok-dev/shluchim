@@ -4813,28 +4813,32 @@
     "from": "2023-05",
     "name": "Vaad of Chabad of Colorado",
     "nameHe": "ועד חב״ד בקולורדו",
-    "vaadFirst": false,
+    "vaadFirst": true,
     "members": [
      {
       "firstName": "Mendel",
       "lastName": "Popack",
       "town": "Denver",
-      "role": "Chairman"
+      "role": "Head",
+      "photo": "img/vaad/colorado-popack.jpg"
      },
      {
       "firstName": "Benjy",
       "lastName": "Brackman",
-      "town": "Westminster"
+      "town": "Westminster",
+      "photo": "img/vaad/colorado-brackman.jpg"
      },
      {
       "firstName": "Yisroel",
       "lastName": "Engel",
-      "town": "Denver"
+      "town": "Denver",
+      "photo": "img/vaad/colorado-engel.jpg"
      },
      {
       "firstName": "Mendel",
       "lastName": "Mintz",
-      "town": "Aspen"
+      "town": "Aspen",
+      "photo": "img/vaad/colorado-mintz.jpg"
      },
      {
       "firstName": "Aharon",
@@ -4861,7 +4865,7 @@
       "quote": "Rabbi Mendel Popack - Regional Director, Chairman of the Executive Board; Rabbi Benjy Brackman, Rabbi Yisroel Engel, Rabbi Mendel Mintz, Rabbi Aharon Sirota - Executive Board Member"
      }
     ],
-    "note": "Since mid-2023, after Rabbi Yisroel Meir Popack (founder, 1978) died in April 2022: his son Mendel Popack is regional director and chairs it, so it is shown under his name, beside him, not over him (vaadFirst false). The page is dated 29 May 2023, so the vaad existed by then. Five members, Popack among them (the board as the page lists it; the IJN: \"five emissaries\"). Towns from each one’s own center on chabad.org: Popack, Chabad Denver North (The Jewish Life Center); Brackman, Chabad Westminster; Engel, Bais Menachem, Denver; Mintz, Chabad of Aspen; Sirota, the Western Center for Russian Jewry, Denver (the vaad page spells him Aaron, chabad.org Aharon). The rest of the IJN article is for subscribers and was not read. No photos yet."
+    "note": "Since mid-2023, after Rabbi Yisroel Meir Popack (founder, 1978) died in April 2022: his son Mendel Popack is regional director and chairs it, and is its head (owner, Dec 19: \"since it's a vaad with head shliach on top he can be just like any other rosh havaad albeit he can still use head shliach title\": vaadFirst, Popack its Head, and still the head shliach). The page is dated 29 May 2023, so the vaad existed by then. Five members, Popack among them (the board as the page lists it; the IJN: \"five emissaries\"). Towns from each one’s own center on chabad.org: Popack, Chabad Denver North (The Jewish Life Center); Brackman, Chabad Westminster; Engel, Bais Menachem, Denver; Mintz, Chabad of Aspen; Sirota, the Western Center for Russian Jewry, Denver (the vaad page spells him Aaron, chabad.org Aharon). The rest of the IJN article is for subscribers and was not read. Faces: data/vaad-photos.json (Sirota has none found; his initials stand in)."
    }
   ]
  },
