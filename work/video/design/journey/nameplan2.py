@@ -233,10 +233,16 @@ for spec in CFG['names']:
             if best[k] is None or e2 > f: continue
             if i2 == i: t = None; tot = best[k][0] + v
             else:
-                if f - 60 <= e2: continue
-                okk = np.flatnonzero(inc[e2:f - 60] & off(i2)[e2:f - 60] & off(i)[e2:f - 60])
-                if not len(okk): continue
-                t = e2 + int(okk[0]); tot = best[k][0] + v - 20
+                # (the one goes at a frame from which it is off the picture for the second it fades over, the other comes at
+                #  a frame before it is on the picture by that second: each fades only off the picture, and the two are never
+                #  on it together; they may both be about at once, the one leaving at an edge as the other comes in at another)
+                if f < e2: continue
+                g1 = np.flatnonzero(inc[e2:min(NF, e2 + 900)] & off(i2)[e2:min(NF, e2 + 900)])
+                if not len(g1): continue
+                tB = e2 + int(g1[0]); lo = max(F0, f - 900)
+                g2 = np.flatnonzero(inc[lo:f - 60] & off(i)[lo:f - 60]) if f - 60 > lo else []
+                if not len(g2): continue
+                tC = lo + int(g2[-1]); t = (tB, tC); tot = best[k][0] + v - 20
             if tot > cand[0]: cand = (tot, k, t)
         best[j] = cand
     if not IV: print(NAME, ': no spot works anywhere'); continue
@@ -245,8 +251,8 @@ for spec in CFG['names']:
     chain.reverse(); ents = []
     for (f, e, i, v), t in chain:
         if ents and ents[-1][0] == i: ents[-1][2] = e; continue
-        if ents: ents[-1][3] = t
-        ents.append([i, t if t is not None else F0, e, None])
+        if ents: ents[-1][3] = t[0]
+        ents.append([i, t[1] if t is not None else F0, e, None])
     # what it covers (where each spot is whole on the picture and its stretch is shown) and the boxes it takes
     COV = np.zeros(NF, bool); obr = []
     for i, a, e, t in ents:
