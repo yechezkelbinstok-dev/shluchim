@@ -33,6 +33,19 @@ TOWN_FROM = {
 TOWN_VISIT = {'Le Havre', 'Brindisi', 'Baden-Baden', 'Marienbad', 'Bremerhaven'}
 VISIT_MAPS = {'m1929', 'm1929eu', 'w1929eu'}
 
+def with_names(J, name):
+    """The country names nameplan.py planned for the piece (journeys/names/NAME.json: [name, lon, lat, from, moves, until, style]),
+    in place of the piece's own entries for those names, and the map's own names for them left off. The owner, Dec 19: "You
+    really need a name label systemic overhaul": every country on the picture named, in the middle of its part on the picture,
+    inside it, clear of the other names, the route and the date and caption, handed from spot to spot only off the picture"""
+    f = f'journeys/names/{name}.json'
+    if not os.path.exists(f): return J
+    P = json.load(open(f)); key = lambda t: t.replace('\n', ' ').replace('– ', '–').strip()
+    names = {key(q[0]) for q in P} | {key(q) for q in [n for q in P for n in (q[7] if len(q) > 7 else [])]}
+    J = dict(J); J['labels_add'] = [q for q in J.get('labels_add', []) if key(q[0]) not in names] + [tuple(q[:7]) for q in P]
+    J['labels_hide'] = list(J.get('labels_hide', [])) + sorted(names | {q[0] for q in P})
+    return J
+
 def load(name):
     spec = importlib.util.spec_from_file_location(name, f'journeys/{name}.py'); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m.JOURNEY
 
@@ -1440,7 +1453,9 @@ def build(J):
                    **({'f1': fidx(q[5])} if len(q) > 5 and q[5] else {}),
                    # (a seventh item: its own type size and spacing, and the zoom it is named from (world_borders.py: each name the
                    #  size that fits inside its country))
-                   **({k_: q[6][k_] for k_ in ('size', 'ls', 'zmin') if k_ in q[6]} if len(q) > 6 and q[6] else {})}
+                   **({k_: q[6][k_] for k_ in ('size', 'ls', 'zmin') if k_ in q[6]} if len(q) > 6 and q[6] else {}),
+                   # ('show': the stretches nameplan2.py checked it for, the only ones it may be named in)
+                   **({'wins': [[fidx(a_), fidx(b_)] for a_, b_ in q[6]['show']]} if len(q) > 6 and q[6] and q[6].get('show') else {})}
                   for q in J.get('labels_add', [])]
     # (a region named over a dated outline goes along with the camera, in the middle of the part on the picture: region_moves)
     # ('pale_fixed': the name stays at its one spot, in the middle of the region, and goes with the map: the owner, Dec 15:
@@ -1604,7 +1619,7 @@ def build(J):
             'T': round(NF / FPS, 3), 'kf': [[round(a, 2), b.isoformat()] for a, b in kf]}
 
 if __name__ == '__main__':
-    J = load(sys.argv[1]); C = build(J)
+    J = load(sys.argv[1]); C = build(with_names(J, sys.argv[1]))
     json.dump(C, open(f'out/{sys.argv[1]}_clip.json', 'w'), separators=(',', ':'), ensure_ascii=False)
     print(sys.argv[1], 'length', C['T'], 's', len(C['path']), 'route points', len(C['legs']), 'legs')
     for L, M in zip(J['legs'], C['legs']): print(f"  {L['a']} -> {L['b']} {L['mode']} {L['dep']} -> {L['arr']}  {round(M['d1'] - M['d0'])} px")

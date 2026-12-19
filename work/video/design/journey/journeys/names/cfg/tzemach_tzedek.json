@@ -1,0 +1,6 @@
+{"prev": "mitteler_rebbe", "names": [
+ {"name": "RUSSIAN EMPIRE", "fill": ["Russian Empire"], "two": "RUSSIAN\nEMPIRE"},
+ {"name": "PRUSSIA", "fill": ["Kingdom of Prussia"], "min": 0.04},
+ {"name": "AUSTRIA", "fill": ["Austria"], "min": 0.04},
+ {"name": "SWEDEN", "fill": ["Kingdom of Sweden"], "min": 0.05}
+]}

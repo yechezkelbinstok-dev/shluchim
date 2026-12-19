@@ -195,7 +195,7 @@ JOURNEY = {
            'vilna': (24.9, 54.0, 31.3, 55.9), 'horodok': (29.6, 54.8, 31.2, 55.8, 2.4), 'mohilev': (26.5, 46.57, 31.5, 55.11, 0.63),
            'minsk': (27.1, 53.5, 31.3, 55.4), 'parts': (17.0, 48.6, 33.0, 56.6, 0.8), 'slavita': (26.3, 50.4, 31.3, 54.4, 0.8),
            'peterburg': (28.8, 53.65, 32.2, 59.95), 'inform': (29.6, 54.865, 31.8, 56.065, 2.2), 'pbclose': (29.4, 59.3, 31.3, 60.5, 2.0), 'liadi': (30.0, 54.0, 32.4, 55.4, 2.2),
-           'pbmid': (30.771, 57.268, 30.791, 57.288, 1.7), 'mohclose': (27.78, 48.44, 27.80, 48.46, 1.4),
+           'pbmid': (30.771, 57.268, 30.791, 57.288, 1.7), 'mohclose': (27.78, 47.94, 27.80, 47.96, 1.4),
            'invade': (27.636, 54.810, 27.656, 54.830, 1.7), 'f1': (33.579, 55.236, 33.599, 55.256, 2.0),
            'f2': (38.535, 55.516, 38.555, 55.536, 1.7), 'f3': (37.873, 51.969, 37.893, 51.989, 1.7),
            'end': (33.0, 49.3, 37.4, 51.7)},
@@ -219,7 +219,9 @@ JOURNEY = {
             #  you know, once he approaches and gets there")
             ('1801-07-20T08:00', 'peterburg', 0.0, 1.6), ('1801-07-24T12:00', 'liadi', 1.0, 1.5), ('1808-01-01T00:00', 'invade'), ('1812-08-01T00:00', 'f1', 0.5, 0.95), ('1812-09-08T00:00', 'f2'),
             ('1812-10-22T00:00', 'f3'), ('1812-11-25T00:00', 'end')],
- # ('close' sits west of Liozna, so RUSSIAN EMPIRE is wholly off the picture there, not cut off at its edge; 'mohilev' low
+ # ('mohclose' half a degree south of Mohilev, so Moldavia is on the picture above the caption and the OTTOMAN EMPIRE named
+#  there: the owner, Dec 19, "shouldn't the Ottoman Empire be shown in that shot definetely?")
+# ('close' sits west of Liozna, so RUSSIAN EMPIRE is wholly off the picture there, not cut off at its edge; 'mohilev' low
  # enough that Mohilev's name is clear of the two-line caption there; 'inform' takes Minsk off the bottom of the picture
  # under the three-line caption. Out to the whole road to Peterburg only while he is on it (out as he leaves, in on Liozna,
  # Peterburg or Liadi as he gets there), and the captions of the second arrest and of the move to Liadi where he is, not on the

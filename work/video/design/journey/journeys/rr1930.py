@@ -95,7 +95,7 @@ JOURNEY = {
  # (WHITE RUSSIA, the region, left off: it came onto the last picture only, by Minsk, and as journeys/poland.py opens out from
  #  there for the trip of 1933 the two meet)
  'labels_hide': ['LATVIA', 'LITHUANIA', 'WHITE RUSSIA'],
- 'labels_add': [('LATVIA', 25.6, 57.25, IL['start'], [('1929-08-15T00:00', 25.65, 57.15)]),
+ 'labels_add': [('LATVIA', 25.997, 57.419, IL['start'], [('1929-08-15T00:00', 25.65, 57.15)]),   # (the start: where frierdiker_rebbe leaves it)
                 ('LITHUANIA', 24.7, 55.3, IL['start'], [('1929-08-15T00:00', 23.95, 55.25)])],
  'labels_tight': ['LITHUANIA'],
  # (Worcester in the stops' own type, not the smaller: the owner, Dec 14, "why is Worcester so small")

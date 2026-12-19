@@ -97,7 +97,8 @@ JOURNEY = {
                             dep='1927-10-19T10:00', arr='1927-10-21T08:00'),
                        # (on the Frierdiker Rebbe's line to Riga: his dot along it, no second line over it)
                        dict(a='Leningrad', b='Riga', mode='rail', via=['Pskov', 'Ostrov', 'Ritupe', 'Rezekne', 'Krustpils'], dep='1927-10-25T08:00', arr='1927-10-26T03:00')],
-                 line_until='1927-10-25T08:00', **{'from': '1920-03-21T00:00', 'until': '1928-03-14T00:00'}),
+                 # (the line of his ride to Riga drawn as he goes, and gone with the rest once he is there)
+                 line_until='1927-10-26T12:00', **{'from': '1920-03-21T00:00', 'until': '1928-03-14T00:00'}),
             dict(places={'Riga': (24.11, 56.95), 'Mitau': (23.72, 56.65), 'Shavli': (23.316, 55.934), 'Tauroggen': (22.29, 55.25), 'Tilsit': (21.88, 55.08),
                          'Konigsberg': (20.51, 54.71), 'Elbing': (19.40, 54.16), 'Marienburg': (19.03, 54.04), 'Dirschau': (18.78, 54.09),
                          'Konitz': (17.56, 53.70), 'Schneidemuhl': (16.74, 53.15), 'Kustrin': (14.63, 52.59), 'Berlin': (13.405, 52.52),
@@ -126,8 +127,12 @@ JOURNEY = {
            ('1927-10-19T12:00', '1927-10-20T15:00', 0.5),
            ('1927-10-21T10:00', '1927-10-22T00:00', 2.0), ('1927-10-22T00:00', '1927-10-25T08:00', 0.6),
            ('1927-10-25T08:00', '1927-10-26T03:00', 2.6), ('1927-10-26T03:00', '1928-03-14T00:00', 1.6), ('1928-03-14T00:00', '1928-03-16T12:00', 2.0),
-           ('1928-03-16T12:00', '1928-11-23T00:00', 1.2), ('1928-11-23T00:00', '1928-11-27T06:00', 1.4),
-           ('1928-11-27T06:00', '1928-11-27T22:00', 4.6), ('1928-11-27T22:00', '1929-01-21T12:00', 4.6),
+           ('1928-03-16T12:00', '1928-11-23T00:00', 1.2),
+           # (the Rebbe's rides to Warsaw for the wedding and back to Riga after it, each a second of its own: drawn in a
+           #  fifteenth of a second, the lines just appeared)
+           ('1928-11-23T00:00', '1928-11-23T08:00', 0.2), ('1928-11-23T08:00', '1928-11-23T20:00', 1.0), ('1928-11-23T20:00', '1928-11-27T06:00', 0.6),
+           ('1928-11-27T06:00', '1928-11-27T22:00', 4.6), ('1928-11-27T22:00', '1928-12-12T08:00', 1.6),
+           ('1928-12-12T08:00', '1928-12-13T08:00', 1.2), ('1928-12-13T08:00', '1929-01-21T12:00', 2.4),
            ('1929-01-21T12:00', '1929-01-22T08:00', 3.4), ('1929-01-22T08:00', '1929-07-30T06:00', 2.8)],
  'holds': [('1920-03-21T12:00', 1.2), ('1920-03-27T12:00', 3.4), ('1924-06-03T12:00', 0.4), ('1927-06-15T06:00', 1.0),
            ('1927-07-12T12:00', 2.0), 
@@ -167,7 +172,10 @@ JOURNEY = {
  'camera': [('1920-03-21T12:00', 'rostov'), ('1923-01-02T00:00', 'move24', 0.0, 4.0),
             ('1924-06-05T10:00', 'len', 0.0, 3.0),
             ('1927-07-03T06:00', 'kos', 1.0, 1.5), ('1927-07-06T12:00', 'kosc', 0.0, 1.5), ('1927-07-13T18:00', 'kos', 0.0, 1.5), ('1927-07-15T09:00', 'len', 1.0, 1.5),
-            ('1927-10-19T12:00', 'move24', 1.0, 1.5), ('1927-10-26T06:00', 'riga', 0.0),   # (out wide enough for the Rebbe's way up from Yekaterinoslav too, in on Riga once he is there)
+            ('1927-10-19T12:00', 'move24', 1.0, 1.5),
+            # (in to Leningrad and Riga once the expulsion caption has gone, before the Rebbe's own ride there: in the wide view
+            #  Leningrad's name stood cut off at the top of the picture all through it)
+            ('1927-10-21T12:00', 'exit', 0.0, 1.5), ('1927-10-26T06:00', 'riga', 0.0),   # (out wide enough for the Rebbe's way up from Yekaterinoslav too, in on Riga once he is there)
             ('1928-03-10T00:00', 'berlin29', 1.0, 1.7), ('1929-01-22T08:00', 'riga', 0.0, 1.7)],
  'cut_min': 20,
  'cam_sigma2': 0.3, 'ydrop': 0, 'zmax': 3.0, 'fit': (0.8, 0.78),
@@ -195,7 +203,10 @@ JOURNEY = {
                 #  not East Prussia's; each to its later spot while the camera is in on Leningrad: the owner, Dec 19, "Poland at
                 #  top of country weirdly, Latvia too, a ton of countries don't even show name like Germany and others")
                 ('POLAND', 23.34, 51.41, '1920-01-01T00:00', [('1925-06-01T00:00', 21.6, 53.05)]),
-                ('LATVIA', 26.64, 56.72, '1920-01-01T00:00', [('1925-06-01T00:00', 25.6, 57.25)]),
+                # (Dec 19: LATVIA at one spot for the whole piece, north-east of Riga, clear of every line into Riga and of the
+                #  names, and in the middle of the part of Latvia on each picture: nameplan.py. It was left off from 1927 on,
+                #  the lines to Riga running through its letters; rr1930 starts with it here too)
+                ('LATVIA', 25.997, 57.419, '1920-01-01T00:00'),
                 ('CZECHOSLOVAKIA', 14.43, 49.89, '1920-01-01T00:00'), ('SWEDEN', 14.46, 57.32, '1920-01-01T00:00'),
                 ('LITHUANIA', 24.5, 55.3, '1920-01-01T00:00'), ('ESTONIA', 26.0, 58.75, '1920-01-01T00:00'),
                 ('GERMANY', 11.6, 52.11, '1920-01-01T00:00', [('1928-06-01T00:00', 11.9, 52.9)]), ('FINLAND', 29.6, 60.55, '1920-01-01T00:00')],

@@ -482,7 +482,7 @@ function buildLabels() {
       f0: m ? m.f0 : qa && qa.f0 > 0 ? qa.f0 : undefined, f1: m ? m.f1 : qa && qa.f1 ? qa.f1 : u, pale: (C.labels_style || {})[n] === 'pale' })); }
   // a country's name that comes onto the map at a date (journey.py 'labels_add': Vichy France once the armistice is in force)
   // (one that moves later ('moves': [frame, x, y]) glides there over GLIDE frames; xf, yf: where it is at each frame)
-  for (const q of C.labels_add || []) { const o = { kind: 'country', text: q.name, x: q.x, y: q.y, prio: 1, rank: 0, al: 'center', zmin: q.zmin || 0, zmax: Infinity, f0: q.f0 > 0 ? q.f0 : undefined, f1: q.f1,
+  for (const q of C.labels_add || []) { const o = { kind: 'country', text: q.name, x: q.x, y: q.y, prio: 1, rank: 0, al: 'center', zmin: q.zmin || 0, zmax: Infinity, f0: q.f0 > 0 ? q.f0 : undefined, f1: q.f1, wins: q.wins,
       fit: q.size ? [q.size, q.ls] : undefined,
       // (journey.py 'labels_slide': one that may slide under the caption as the camera moves, fading as it goes, like a stop's)
       slide: (C.labels_slide || []).includes(q.name), pale: (C.labels_style || {})[q.name] === 'pale' };
@@ -550,7 +550,9 @@ function labelTimeline() {
       on[f] = x + B2[f] > -IN && x + B0[f] < SW + IN && y + B3[f] > -IN && y + B1[f] < SH + IN; }
     // (a town on the map only for his passing it once, Le Havre or Brindisi: only the times it is near the picture that hold his
     // time there; the owner, Dec 14: "it should not always be marked as an important city just because he sailed from there once")
-    if (L.win) for (let f = 0; f < NF; f++) if (f < L.win[0] || f >= L.win[1]) near[f] = 0;   // (a stop's name for one side: its own time only)
+    if (L.win) for (let f = 0; f < NF; f++) if (f < L.win[0] || f >= L.win[1]) near[f] = 0;
+    // (a planned country name: only in the stretches nameplan2.py checked it for, inside its country, clear of the route)
+    if (L.wins) { const m = new Uint8Array(NF); for (const [a, b] of L.wins) m.fill(1, Math.max(0, a), Math.min(NF, b)); for (let f = 0; f < NF; f++) if (!m[f]) near[f] = 0; }   // (a stop's name for one side: its own time only)
     if (L.tv) { const hv = new Uint8Array(NF);
       for (const d of L.tv) { let any = false, be = Infinity, bf = 0;
         for (let f = 0; f < NF; f++) { const e_ = Math.abs(C.frames.dist[f] - d); if (e_ < 0.05) { hv[f] = 1; any = true; } if (e_ < be) { be = e_; bf = f; } }

@@ -1,0 +1,6 @@
+{"prev": "tzemach_tzedek", "names": [
+ {"name": "RUSSIAN EMPIRE", "fill": ["Russian Empire"], "two": "RUSSIAN\nEMPIRE"},
+ {"name": "PRUSSIA", "fill": ["Kingdom of Prussia"], "until": "1871-01-18T00:00", "min": 0.04},
+ {"name": "GERMAN EMPIRE", "fill": ["Kingdom of Prussia"], "from": "1871-01-18T00:00", "two": "GERMAN\nEMPIRE", "min": 0.04},
+ {"name": "AUSTRIA", "fill": ["Austria"], "min": 0.04}
+]}

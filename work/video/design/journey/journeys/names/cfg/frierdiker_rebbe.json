@@ -1,0 +1,12 @@
+{"prev": "rashab", "names": [
+ {"name": "SOVIET UNION", "fill": ["Russian Empire"], "from": "1922-12-30T12:00", "two": "SOVIET\nUNION"},
+ {"name": "POLAND", "fill": ["Second Polish Republic"], "min": 0.03},
+ {"name": "GERMANY", "fill": ["Kingdom of Prussia"], "min": 0.03},
+ {"name": "LATVIA", "fill": ["Republic of Latvia"], "min": 0.015},
+ {"name": "LITHUANIA", "fill": ["Republic of Lithuania"], "min": 0.015},
+ {"name": "ESTONIA", "fill": ["Estonia"], "min": 0.015},
+ {"name": "CZECHOSLOVAKIA", "fill": ["Czechoslovakia"], "two": "CZECHO-\nSLOVAKIA", "small": true, "min": 0.02},
+ {"name": "FINLAND", "fill": ["Republic of Finland"], "min": 0.03},
+ {"name": "SWEDEN", "fill": ["Kingdom of Sweden"], "min": 0.03},
+ {"name": "ROMANIA", "fill": ["Kingdom of Romania"], "min": 0.03}
+]}

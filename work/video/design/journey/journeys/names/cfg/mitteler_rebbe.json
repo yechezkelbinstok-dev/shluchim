@@ -1,0 +1,7 @@
+{"prev": "alter_rebbe", "names": [
+ {"name": "RUSSIAN EMPIRE", "fill": ["Russian Empire"], "two": "RUSSIAN\nEMPIRE"},
+ {"name": "DUCHY OF WARSAW", "fill": ["Duchy of Warsaw"], "until": "1815-06-09T00:00", "two": "DUCHY OF\nWARSAW", "min": 0.03},
+ {"name": "AUSTRIA", "fill": ["Austria"], "min": 0.04},
+ {"name": "PRUSSIA", "fill": ["Kingdom of Prussia"], "min": 0.04},
+ {"name": "OTTOMAN EMPIRE", "fill": ["Ottoman Empire", "Principality of Moldavia", "Principality of Wallachia"], "two": "OTTOMAN\nEMPIRE", "min": 0.04}
+]}
