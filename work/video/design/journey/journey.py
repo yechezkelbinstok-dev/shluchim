@@ -638,7 +638,10 @@ def fills_from(J):
     if fa.get('clip_to'):
         from shapely.geometry import Polygon
         from shapely.ops import unary_union
-        who, day = fa['clip_to']; CV = json.load(open(f"out/{J['canvas']}.json"))
+        # (or {area: (holders, date)}, each area on its own holders' land: 'Held by Russia', the corner of Austria's Galicia Russia
+        #  still holds in 1915, only on Austria's land, as the German and Austrian areas only on Russia's)
+        CT = fa['clip_to'] if isinstance(fa['clip_to'], dict) else {f['n']: fa['clip_to'] for f in fills}
+        day = max(v[1] for v in CT.values()); CV = json.load(open(f"out/{J['canvas']}.json"))
         P_ = lambda P: unary_union([Polygon(r[0], r[1:]).buffer(0) for r in P if len(r[0]) >= 3])
         G = {}
         for fl in CV['fills']: G[fl['n']] = unary_union([G.get(fl['n'], Polygon()), P_(fl['p'])])
@@ -646,9 +649,10 @@ def fills_from(J):
             q = P_(e['p'])
             for n in G: G[n] = G[n].difference(q)
             G[e['to']] = G.get(e['to'], Polygon()).union(q)
-        land = unary_union([G[n] for n in who if n in G]).buffer(1.0)
         out = []
         for f in fills:
+            if f['n'] not in CT: out.append(f); continue
+            land = unary_union([G[n] for n in CT[f['n']][0] if n in G]).buffer(1.0)
             g = P_(f['p']).intersection(land)
             ps = [q for q in getattr(g, 'geoms', [g]) if q.geom_type == 'Polygon' and q.area > 2]
             out.append({'n': f['n'], 'p': [[[[round(x, 1), round(y, 1)] for x, y in q.exterior.coords]] + [[[round(x, 1), round(y, 1)] for x, y in i.coords] for i in q.interiors] for q in ps]})
