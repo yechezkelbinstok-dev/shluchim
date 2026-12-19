@@ -38,6 +38,11 @@ TINT = {'Germany': '#c9d7ec', 'Nazi Germany': '#c9d7ec', 'Danzig': '#c9d7ec', 'P
         'Portugal': '#e2dcea', 'Estado Novo': '#e2dcea', 'French Africa': '#f0e6d2', 'Norway': '#e6dcef', 'Kingdom of Norway': '#e6dcef',
         'Sweden': '#d3e0ef', 'Denmark': '#efd9cf', 'Finland': '#e4e4d2', 'Iceland': '#d3e0ef', 'Kingdom of Iceland': '#d3e0ef',
         'occupied:Germany': '#bcc6d8', 'Protectorate of Bohemia and Moravia': '#bcc6d8', 'Canada': '#e6dbe2', 'Dominion of Canada': '#e6dbe2'}
+# (the lines of the time, Dec 19, the owner: "all possible places you can use accurate to the time roads and stuff u do it":
+#  Berlin to Paris in 1933 by the Nord Express's way, Hannover, Cologne, Aachen, Liege, Namur, Maubeuge and Saint-Quentin; Warsaw
+#  to Berlin in 1939 by Kutno, Posen and Frankfurt on the Oder, the main line of the time, not the shortest way over today's)
+NORD = [(9.738, 52.376), (6.958, 50.942), (6.083, 50.776), (5.567, 50.633), (4.867, 50.465), (3.973, 50.278), (3.287, 49.847)]
+POSEN = [(19.357, 52.231), (16.925, 52.406), (14.551, 52.342)]
 JOURNEY = {
  'canvas': 'w1939', 'north_up': True, 'sharp': 1.25, 'simplify': 0.15, 'smooth': 2,
  # (as pl1939; Poland's sharp map only from 4.3, so the opening view, rr1930's last (4.06 here), and the trip of 1933 (about
@@ -123,7 +128,7 @@ JOURNEY = {
  # should show them moving to Berlin or whatever. Same when they move to other places. You know you should show the Rebbe as
  # well as the Frierdiker Rebbe". The train's hours are ours, the day is the caption's. The camera out west to Paris for it
  # ('paris33'), and back for the Frierdiker Rebbe's move to Warsaw; the network's box west to Paris)
- 'others': [dict(legs=[dict(a='Berlin', b='Paris', mode='rail', dep='1933-03-09T07:00', arr='1933-03-09T17:00')],
+ 'others': [dict(legs=[dict(a='Berlin', b='Paris', mode='rail', via=NORD, dep='1933-03-09T07:00', arr='1933-03-09T17:00')],
                  line_until='1933-04-20T00:00', **{'from': '1930-09-08T08:00'})],
  'unlabelled': ['Krustpils', 'Grodno', 'Bialystok', 'Katowice', 'Oderberg', 'Prague', 'Pilsen', 'Königsberg', 'Tilsit', 'Shavel', 'Mitau'],
  'through': ['Bergen'],
@@ -137,7 +142,7 @@ JOURNEY = {
   dict(a='Warsaw', b='Otvotsk', mode='car', dep='1935-07-02T10:00', arr='1935-07-02T11:00', trip='1935'),
   # (the war as pl1939: the drive at the invasion's own pace; the escape's line stays drawn to the end, the clip's last trip)
   dict(a='Otvotsk', b='Warsaw', mode='car', dep='1939-09-04T15:00', arr='1939-09-05T15:00', paced=True, trip='war'),
-  dict(a='Warsaw', b='Berlin', mode='rail', dep='1939-12-14T20:00', arr='1939-12-15T14:00', trip='war'),
+  dict(a='Warsaw', b='Berlin', mode='rail', via=POSEN, dep='1939-12-14T20:00', arr='1939-12-15T14:00', trip='war'),
   dict(a='Berlin', b='Riga', mode='rail', via=['Königsberg', 'Tilsit', 'Shavel', 'Mitau'], dep='1939-12-16T19:00', arr='1939-12-17T19:00', trip='war'),
   dict(a='Riga', b='Stockholm', mode='air', bow=0.12, lane=True, dep='1940-03-04T10:00', arr='1940-03-04T13:00', trip='war'),
   # (the night train from Stockholm, in Göteborg at 7 in the morning, straight to the port; the Drottningholm sailed Thursday

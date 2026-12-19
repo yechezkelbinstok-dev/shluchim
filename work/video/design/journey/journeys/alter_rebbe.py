@@ -137,7 +137,7 @@ JOURNEY = {
  # (each caption up about as long as it takes to read, no longer: the owner, Dec 15, "a lot of the captions are on for too long")
  # (and none faster than about 3.3 words a second: the owner, Dec 18, "why do they go by so fast? ... take a little bit more time")
  'holds': [('1745-09-15T12:00', 8.4), ('1760-07-25T12:00', 2.6), ('1772-08-05T00:00', 1.2), ('1772-12-15T12:00', 2.9), ('1772-12-16T12:00', 6.2),
-           ('1773-11-24T12:00', 4.5), ('1776-11-30T12:00', 3.0), ('1777-06-05T12:00', 7.0), ('1783-08-12T12:00', 1.6), ('1789-09-20T12:00', 5.8),
+           ('1773-11-24T12:00', 4.5), ('1776-11-30T12:00', 3.0), ('1777-06-05T12:00', 8.0), ('1783-08-12T12:00', 1.6), ('1789-09-20T12:00', 5.8),
            ('1796-12-20T12:00', 2.6), ('1798-05-19T12:00', 10.0), ('1798-10-18T12:00', 1.9),
            # (the Peterburg captions cut down and their holds with them: the owner, Dec 19, "the Alter Rebbe peterburg prison
            #  situation kinda like too long captions ... You can speed up the imprisonment tekufah a bit")

@@ -27,6 +27,15 @@ EAST = [(-74.015, 40.700), (-74.035, 40.665), (-74.04, 40.606), (-73.83, 40.46),
 TINT = dict(c.TINT, **{'United Kingdom': '#dfe6d4', 'Irish Free State': '#d8e8d0', 'Kingdom of Spain': '#f0e2c4', 'Estado Novo': '#e2dcea',
                        'French Africa': '#f0e6d2', 'Kingdom of Norway': '#e6dcef', 'Kingdom of Sweden': '#d3e0ef', 'Denmark': '#efd9cf',
                        'Republic of Finland': '#e4e4d2', 'Estonia': '#e6d8c4', 'Kingdom of Iceland': '#d3e0ef'})
+# (the lines of the time, Dec 19, the owner: "all possible places you can use accurate to the time roads and stuff u do it":
+#  with no towns to go by, a ride took the shortest way over today's lines. Each now by the main line of 1929-30, all open by
+#  then: Brindisi up the Adriatic line (1865) to Bologna, Verona (the direct line, 1924), over the Brenner (1867) to Munich, and
+#  by Nuremberg, Saalfeld and Halle to Berlin; Bremerhaven by Bremen (1862) to Hannover; Berlin by Leipzig, Plauen and Eger
+#  (Hof-Eger 1865, Eger-Marienbad 1872) to Marienbad. Hannover-Berlin by the Lehrte line (1871), the way the express ran)
+BRENNER = [(16.871, 41.117), (13.505, 43.617), (11.342, 44.494), (10.993, 45.438), (11.508, 47.003), (11.404, 47.263),
+           (11.558, 48.140), (11.082, 49.452), (11.364, 50.649), (11.970, 51.482)]
+EGER = [(12.374, 51.340), (12.138, 50.495), (12.371, 50.080)]
+LEHRTE = [(9.970, 52.373), (10.977, 52.431), (11.858, 52.603), (12.340, 52.603)]
 JOURNEY = {
  'canvas': 'm1929', 'north_up': True,
  # The film's one shot goes on from frierdiker_rebbe, which ends on Riga on 22 Tammuz 5689 on the w1813 map (conic). This clip
@@ -61,7 +70,7 @@ JOURNEY = {
  # in Eretz Yisroel, and the line gone before it comes back; his dot in Berlin from then on, as poland.py has it)
  'others': [dict(legs=[dict(a='Berlin', b='Berlin', mode='stay', dep='1929-07-30T06:00', arr='1929-07-30T06:00')],
                  **{'from': '1929-07-30T06:00', 'until': '1929-07-31T22:50'}),
-            dict(legs=[dict(a='Brindisi', b='Berlin', mode='rail', dep='1929-08-08T08:00', arr='1929-08-10T08:00')],
+            dict(legs=[dict(a='Brindisi', b='Berlin', mode='rail', via=BRENNER, dep='1929-08-08T08:00', arr='1929-08-10T08:00')],
                  line_until='1929-08-12T00:00', **{'from': '1929-08-04T12:00'})],
  # names one steady size everywhere (no 'name_scale': the owner, Dec 14, "why does eretz Yisroel do this weird shrinking thing");
  # his stops in Eretz Yisroel a fifth smaller (but not Yerushalayim), in America a little smaller (0.85). From far out his stops
@@ -141,10 +150,10 @@ JOURNEY = {
   dict(a='Le Havre', b=NY, mode='sea', via=WEST, secs=8, dep='1929-09-11T13:00', arr='1929-09-17T13:00'),
  ] + US['legs'][1:-1] + [
   dict(a=NY, b='Bremerhaven', mode='sea', via=EAST, secs=8, dep='1930-07-17T12:00', arr='1930-07-23T08:00'),
-  dict(a='Bremerhaven', b='Hannover', mode='rail', dep='1930-07-23T11:00', arr='1930-07-23T14:30'),
-  dict(a='Hannover', b='Berlin', mode='rail', dep='1930-07-23T16:30', arr='1930-07-23T18:30'),
-  dict(a='Berlin', b='Marienbad', mode='rail', dep='1930-08-10T09:00', arr='1930-08-10T17:00'),       # the days are not known
-  dict(a='Marienbad', b='Berlin', mode='rail', dep='1930-08-31T09:00', arr='1930-08-31T17:00'),
+  dict(a='Bremerhaven', b='Hannover', mode='rail', via=[(8.807, 53.083)], dep='1930-07-23T11:00', arr='1930-07-23T14:30'),
+  dict(a='Hannover', b='Berlin', mode='rail', via=LEHRTE, dep='1930-07-23T16:30', arr='1930-07-23T18:30'),
+  dict(a='Berlin', b='Marienbad', mode='rail', via=EGER, dep='1930-08-10T09:00', arr='1930-08-10T17:00'),       # the days are not known
+  dict(a='Marienbad', b='Berlin', mode='rail', via=EGER[::-1], dep='1930-08-31T09:00', arr='1930-08-31T17:00'),
   dict(a='Berlin', b='Riga', mode='rail', back_of=[0], dep='1930-09-07T09:00', arr='1930-09-08T08:00'),
  ],
  # (the New York caption comes on arrival, so the stop there is a second longer than in us1930, to read it)
