@@ -1,0 +1,33 @@
+== rashab build 1
+exit 0
+== rashab plan 1
+GERMAN EMPIRE: named 28 of the 30 s it is a good part of the picture; left off at 51.0-52.4s
+AUSTRIA-HUNGARY: named 18 of the 19 s it is a good part of the picture; left off at 80.1-81.5s
+ROMANIA : no spot works anywhere
+wrote /home/user/shetachim/work/video/design/journey/journeys/names/rashab.json
+== rashab plan 2
+GERMAN EMPIRE: named 28 of the 30 s it is a good part of the picture; left off at 51.0-52.4s
+AUSTRIA-HUNGARY: named 18 of the 19 s it is a good part of the picture; left off at 80.1-81.5s
+ROMANIA : no spot works anywhere
+wrote /home/user/shetachim/work/video/design/journey/journeys/names/rashab.json
+== rashab
+exit 0
+  others: Nikolaev -> Yekaterinoslav rail 400 km, 40.02-43.42s
+rashab: 1 name fades/pops on the picture, 0 dot fades/pops
+56.10-57.03s  T’CHUM HAMOSHAV (country) name 1.00->0.00 on [its date, plan, date/caption, size] at 1208,993
+
+names changing size on the picture (seconds, smallest, largest):
+Rostov: 1.0 s, 1.00-1.30
+
+names left cut off at an edge, the map still (0):
+
+names the route runs through (0):
+
+the route behind the date's or the caption's text (0):
+
+stops not named while he is there (1):
+28.58-65.35s  Lubavitch (place) named 41% of the time, from zoom 0.5
+lastnames: ["Rostov"] {"Rostov":0}
+Russian Empire (RUSSIAN EMPIRE/SOVIET UNION): on the picture at 49 samples, unnamed at 9: 28.0-28.0s, 48.0-48.0s, 84.0-96.0s
+Kingdom of Prussia (PRUSSIA/GERMAN EMPIRE/GERMANY): on the picture at 15 samples, unnamed at 0: 
+Austria (AUSTRIA/HABSBURG MONARCHY/AUSTRIAN EMPIRE/AUSTRIA-HUNGARY): on the picture at 9 samples, unnamed at 0: 
