@@ -9,8 +9,6 @@ JEWISH = {
     'Moskva': 'Moscow', 'Kopys': 'Kopust', 'Mstislavl': 'Amtchislav',
     # (the owner, Dec 20: Breslov, not Bratslav)
     'Bratslav': 'Breslov', 'Bracław': 'Breslov',
-    # (the owner, Dec 20: Posen in every piece, the Alter Rebbe's too)
-    'Poznan': 'Posen', 'Poznań': 'Posen',
     'Polotsk': 'Polotzk', 'Slutsk': 'Slutzk', 'Lutsk': 'Lutzk', 'Korets': 'Koretz', 'Kremenets': 'Kremenitz',
     'Kamenets': 'Kaminetz', 'Rechitsa': 'Rechitza', 'Yanovichi': 'Yanovitch', 'Babinovichi': 'Babinovitch',
     'Chernigov': 'Tchernigov', 'Otwock': 'Otvotsk', 'Nezhin': 'Niezhin', 'Ekaterinoslav': 'Yekaterinoslav',

@@ -324,6 +324,8 @@ JOURNEY = {
  #  doesn't actually have any significance ... it just happens to be where he died"))
  'tiers': {'Liozna': 'mid', 'Liadi': 'mid', 'Lubavitch': 'mid', 'Vitebsk': 'mid', 'Horodok': 'mid', 'Peterburg': 'mid', 'Moscow': 'mid',
            'Mezritch': [('1745-01-01T00:00', 'bold'), ('1772-12-15T00:00', 'mid')]},
+ # (Posen, as tzemach_tzedek has it: the owner, Dec 20, "I guess posen")
+ 'rename': {'Poznan': 'Posen'},
  'small': ['Krasne', 'Dorogobuzh', 'Sapozhok', 'Livni', 'Yeletz', 'Mozhaisk', 'Vyazma', 'Riazan', 'Tambov', 'Vladimir', 'Orel', 'Smolensk', 'Kursk', 'Piena',
            'Vilna', 'Minsk', 'Mohilev-Podolsk'],
 }
