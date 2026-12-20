@@ -1,15 +1,13 @@
 == maharash build 1
 exit 0
 == maharash plan 1
-  (RUSSIAN EMPIRE: 1015 closer spots tried where it is left off)
-RUSSIAN EMPIRE : no spot works anywhere
+RUSSIAN EMPIRE: named 30 of the 30 s it is a good part of the picture; left off at none
 PRUSSIA : not a good part of the picture anywhere
 GERMAN EMPIRE : not a good part of the picture anywhere
 AUSTRIA : not a good part of the picture anywhere
 wrote /home/user/shetachim/work/video/design/journey/journeys/names/maharash.json
 == maharash plan 2
-  (RUSSIAN EMPIRE: 1015 closer spots tried where it is left off)
-RUSSIAN EMPIRE : no spot works anywhere
+RUSSIAN EMPIRE: named 30 of the 30 s it is a good part of the picture; left off at none
 PRUSSIA : not a good part of the picture anywhere
 GERMAN EMPIRE : not a good part of the picture anywhere
 AUSTRIA : not a good part of the picture anywhere
