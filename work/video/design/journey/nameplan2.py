@@ -149,7 +149,9 @@ for spec in CFG['names']:
         X, Y = scr(x, y)
         near = (X + HW > -300) & (X - HW < 2220) & (Y + DN > -300) & (Y - UP < 1380); near[:F0] = False; near[F1:] = False
         on = (X + HW > -40) & (X - HW < 1960) & (Y + DN > -40) & (Y - UP < 1120)
-        anyon = (X + HW > 0) & (X - HW < 1920) & (Y + DN > 0) & (Y - UP < 1080)
+        # (on the picture, with 30 px to spare: the estimate of the name's box is a little tight against the page's own
+        #  measure and its halo, and a name taken for off the picture faded half on it at an edge, Dec 20)
+        anyon = (X + HW > -30) & (X - HW < 1950) & (Y + DN > -30) & (Y - UP < 1110)
         whole = (X - HW >= 0) & (X + HW <= 1920) & (Y - UP >= 0) & (Y + DN <= 1080)
         spd = np.r_[0.0, np.abs(np.diff(X)) + np.abs(np.diff(Y))]; still = np.r_[False, spd[1:] < 1.3]
         def meets(rows, PD_=7.5):   # (journey.html keeps 7 px between names (PAD); a little more, for the frames between the samples)
