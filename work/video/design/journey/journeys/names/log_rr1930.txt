@@ -1,36 +1,100 @@
 == rr1930 build 1
 exit 0
 == rr1930 plan 1
-Traceback (most recent call last):
-  File "/home/user/shetachim/work/video/design/journey/nameplan2.py", line 315, in <module>
-    if t is None: t = glide(i2, i, lo2, hi2)
-                      ~~~~~^^^^^^^^^^^^^^^^^
-  File "/home/user/shetachim/work/video/design/journey/nameplan2.py", line 281, in glide
-    bestd = d; res = ('g', tG, i_to)
-            ^
-UnboundLocalError: cannot access local variable 'd' where it is not associated with a value
+  (UNITED STATES: 5681 closer spots tried where it is left off)
+UNITED STATES: named 59 of the 74 s it is a good part of the picture; left off at 115.0-127.3s, 180.8-182.5s
+  (GERMANY: 313 closer spots tried where it is left off)
+GERMANY: named 31 of the 34 s it is a good part of the picture; left off at 12.5-14.0s
+  (POLAND: 130 closer spots tried where it is left off)
+POLAND: named 25 of the 26 s it is a good part of the picture; left off at none
+  (SOVIET UNION: 261 closer spots tried where it is left off)
+SOVIET UNION: named 16 of the 24 s it is a good part of the picture; left off at 0.0-2.8s, 11.0-16.0s
+  (EGYPT: 4628 closer spots tried where it is left off)
+EGYPT: named 14 of the 24 s it is a good part of the picture; left off at 23.4-29.5s, 77.5-82.0s
+FRANCE: named 23 of the 24 s it is a good part of the picture; left off at none
+  (LITHUANIA: 280 closer spots tried where it is left off)
+LITHUANIA: named 17 of the 20 s it is a good part of the picture; left off at 0.0-2.2s
+LATVIA: named 18 of the 18 s it is a good part of the picture; left off at none
+  (ITALY: 152 closer spots tried where it is left off)
+ITALY: named 13 of the 16 s it is a good part of the picture; left off at 16.4-17.5s, 92.5-94.3s
+  (SWEDEN: 31 closer spots tried where it is left off)
+SWEDEN: named 15 of the 15 s it is a good part of the picture; left off at none
+  (CZECHOSLOVAKIA: 26 closer spots tried where it is left off)
+CZECHOSLOVAKIA: named 13 of the 14 s it is a good part of the picture; left off at 99.0-100.5s
+YUGOSLAVIA: named 10 of the 11 s it is a good part of the picture; left off at none
+  (ESTONIA: 91 closer spots tried where it is left off)
+ESTONIA: named 7 of the 10 s it is a good part of the picture; left off at 0.0-3.0s
+AUSTRIA: named 9 of the 9 s it is a good part of the picture; left off at none
+TURKEY: named 10 of the 10 s it is a good part of the picture; left off at none
+  (DENMARK: 214 closer spots tried where it is left off)
+DENMARK: named 6 of the 8 s it is a good part of the picture; left off at 195.5-197.5s
+ROMANIA: named 8 of the 8 s it is a good part of the picture; left off at none
+  (HUNGARY: 28 closer spots tried where it is left off)
+HUNGARY: named 6 of the 6 s it is a good part of the picture; left off at 98.5-99.5s
+  (UNITED KINGDOM: 18 closer spots tried where it is left off)
+UNITED KINGDOM: named 6 of the 7 s it is a good part of the picture; left off at none
+  (NETHERLANDS: 122 closer spots tried where it is left off)
+NETHERLANDS : no spot works anywhere
+  (GREECE: 37 closer spots tried where it is left off)
+GREECE: named 5 of the 6 s it is a good part of the picture; left off at 17.0-18.0s
+  (SWITZERLAND: 162 closer spots tried where it is left off)
+SWITZERLAND : no spot works anywhere
+BULGARIA: named 2 of the 2 s it is a good part of the picture; left off at none
+SPAIN: named 2 of the 2 s it is a good part of the picture; left off at none
+wrote /home/user/shetachim/work/video/design/journey/journeys/names/rr1930.json
 == rr1930 plan 2
-Traceback (most recent call last):
-  File "/home/user/shetachim/work/video/design/journey/nameplan2.py", line 315, in <module>
-    if t is None: t = glide(i2, i, lo2, hi2)
-                      ~~~~~^^^^^^^^^^^^^^^^^
-  File "/home/user/shetachim/work/video/design/journey/nameplan2.py", line 281, in glide
-    bestd = d; res = ('g', tG, i_to)
-            ^
-UnboundLocalError: cannot access local variable 'd' where it is not associated with a value
+  (UNITED STATES: 5681 closer spots tried where it is left off)
+UNITED STATES: named 59 of the 74 s it is a good part of the picture; left off at 115.0-127.3s, 180.8-182.5s
+  (GERMANY: 313 closer spots tried where it is left off)
+GERMANY: named 31 of the 34 s it is a good part of the picture; left off at 12.5-14.0s
+  (POLAND: 130 closer spots tried where it is left off)
+POLAND: named 25 of the 26 s it is a good part of the picture; left off at none
+  (SOVIET UNION: 261 closer spots tried where it is left off)
+SOVIET UNION: named 16 of the 24 s it is a good part of the picture; left off at 0.0-2.8s, 11.0-16.0s
+  (EGYPT: 4628 closer spots tried where it is left off)
+EGYPT: named 14 of the 24 s it is a good part of the picture; left off at 23.4-29.5s, 77.5-82.0s
+FRANCE: named 23 of the 24 s it is a good part of the picture; left off at none
+  (LITHUANIA: 280 closer spots tried where it is left off)
+LITHUANIA: named 17 of the 20 s it is a good part of the picture; left off at 0.0-2.2s
+LATVIA: named 18 of the 18 s it is a good part of the picture; left off at none
+  (ITALY: 152 closer spots tried where it is left off)
+ITALY: named 13 of the 16 s it is a good part of the picture; left off at 16.4-17.5s, 92.5-94.3s
+  (SWEDEN: 31 closer spots tried where it is left off)
+SWEDEN: named 15 of the 15 s it is a good part of the picture; left off at none
+  (CZECHOSLOVAKIA: 26 closer spots tried where it is left off)
+CZECHOSLOVAKIA: named 13 of the 14 s it is a good part of the picture; left off at 99.0-100.5s
+YUGOSLAVIA: named 10 of the 11 s it is a good part of the picture; left off at none
+  (ESTONIA: 91 closer spots tried where it is left off)
+ESTONIA: named 7 of the 10 s it is a good part of the picture; left off at 0.0-3.0s
+AUSTRIA: named 9 of the 9 s it is a good part of the picture; left off at none
+TURKEY: named 10 of the 10 s it is a good part of the picture; left off at none
+  (DENMARK: 214 closer spots tried where it is left off)
+DENMARK: named 6 of the 8 s it is a good part of the picture; left off at 195.5-197.5s
+ROMANIA: named 8 of the 8 s it is a good part of the picture; left off at none
+  (HUNGARY: 28 closer spots tried where it is left off)
+HUNGARY: named 6 of the 6 s it is a good part of the picture; left off at 98.5-99.5s
+  (UNITED KINGDOM: 18 closer spots tried where it is left off)
+UNITED KINGDOM: named 6 of the 7 s it is a good part of the picture; left off at none
+  (NETHERLANDS: 122 closer spots tried where it is left off)
+NETHERLANDS : no spot works anywhere
+  (GREECE: 37 closer spots tried where it is left off)
+GREECE: named 5 of the 6 s it is a good part of the picture; left off at 17.0-18.0s
+  (SWITZERLAND: 162 closer spots tried where it is left off)
+SWITZERLAND : no spot works anywhere
+BULGARIA: named 2 of the 2 s it is a good part of the picture; left off at none
+SPAIN: named 2 of the 2 s it is a good part of the picture; left off at none
+wrote /home/user/shetachim/work/video/design/journey/journeys/names/rr1930.json
 == rr1930
 exit 0
   others: Berlin -> Berlin stay 0 km, 0.00-0.00s
   others: Brindisi -> Berlin rail 1943 km, 30.38-39.20s
-rr1930: 1 name fades/pops on the picture, 0 dot fades/pops
-180.73-181.17s  UNITED STATES (country) name 1.00->0.00 on [its date, plan] at 556,682
+rr1930: 0 name fades/pops on the picture, 0 dot fades/pops
 
 names changing size on the picture (seconds, smallest, largest):
 
 names left cut off at an edge, the map still (0):
 
-names the route runs through (1):
-14.55-15.75s  AUSTRIA (country) at 704,112
+names the route runs through (0):
 
 the route behind the date's or the caption's text (8):
 16.40-19.15s  the date
@@ -43,7 +107,7 @@ the route behind the date's or the caption's text (8):
 180.80-181.75s  the date
 
 stops not named while he is there (0):
-lastnames: ["Danzig","Dvinsk","ESTONIA","Hamburg","Kovno","Königsberg","LATVIA","LITHUANIA","Memel","Minsk","Pskov","Riga","SOVIET\nUNION","SWEDEN","Shavel","Vilna"] {"Danzig":1,"Dvinsk":1,"Hamburg":0,"Kovno":1,"Königsberg":3,"Memel":1,"Minsk":0,"Pskov":0,"Riga":3,"Shavel":1,"Vilna":0}
+lastnames: ["Danzig","Dvinsk","ESTONIA","GERMANY","Hamburg","Kovno","Königsberg","LATVIA","LITHUANIA","Memel","Minsk","POLAND","Pskov","Riga","SOVIET\nUNION","SWEDEN","Shavel","Vilna"] {"Danzig":1,"Dvinsk":1,"Hamburg":0,"Kovno":1,"Königsberg":3,"Memel":1,"Minsk":0,"Pskov":0,"Riga":3,"Shavel":1,"Vilna":0}
 United States of America (UNITED STATES OF AMERICA): on the picture at 37 samples, unnamed at 37: 110.0-182.0s
 British Africa (BRITISH AFRICA): on the picture at 33 samples, unnamed at 33: 20.0-24.0s, 28.0-78.0s, 82.0-88.0s
 Weimar Republic (WEIMAR REPUBLIC): on the picture at 17 samples, unnamed at 17: 4.0-12.0s, 98.0-102.0s, 188.0-204.0s
@@ -52,9 +116,9 @@ Kingdom of Egypt (KINGDOM OF EGYPT): on the picture at 11 samples, unnamed at 11
 Republic of Latvia (LATVIA): on the picture at 10 samples, unnamed at 0: 
 Republic of Lithuania (LITHUANIA): on the picture at 10 samples, unnamed at 1: 0.0-0.0s
 French Third Republic (FRENCH THIRD REPUBLIC): on the picture at 10 samples, unnamed at 10: 12.0-14.0s, 96.0-104.0s, 188.0-192.0s
-Second Polish Republic (POLAND): on the picture at 9 samples, unnamed at 4: 190.0-196.0s
+Second Polish Republic (POLAND): on the picture at 9 samples, unnamed at 0: 
 Kingdom of Sweden (SWEDEN): on the picture at 7 samples, unnamed at 0: 
-Czechoslovakia (CZECHOSLOVAKIA): on the picture at 5 samples, unnamed at 4: 12.0-12.0s, 190.0-194.0s
+Czechoslovakia (CZECHOSLOVAKIA): on the picture at 5 samples, unnamed at 0: 
 Republic of Turkey (REPUBLIC OF TURKEY): on the picture at 5 samples, unnamed at 5: 14.0-18.0s, 92.0-94.0s
 British Colonial Empire (BRITISH COLONIAL EMPIRE): on the picture at 5 samples, unnamed at 5: 106.0-106.0s, 130.0-136.0s
 French Mandate for Syria and Lebanon (FRENCH MANDATE FOR SYRIA AND LEBANON): on the picture at 4 samples, unnamed at 4: 44.0-50.0s
