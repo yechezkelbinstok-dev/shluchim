@@ -1,29 +1,26 @@
 == chicago build 1
-exit 1
+exit 0
 == chicago plan 1
-Traceback (most recent call last):
-  File "/home/user/shetachim/work/video/design/journey/nameplan2.py", line 16, in <module>
-    C = json.load(open(f'out/{CLIP}_clip.json')); CV = json.load(open(f"out/{C['canvas']}.json"))
-                  ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: 'out/chicago_clip.json'
+  (UNITED STATES: 1656 closer spots tried where it is left off)
+UNITED STATES: named 27 of the 39 s it is a good part of the picture; left off at 0.0-11.9s
+wrote /home/user/shetachim/work/video/design/journey/journeys/names/chicago.json
 == chicago plan 2
-Traceback (most recent call last):
-  File "/home/user/shetachim/work/video/design/journey/nameplan2.py", line 16, in <module>
-    C = json.load(open(f'out/{CLIP}_clip.json')); CV = json.load(open(f"out/{C['canvas']}.json"))
-                  ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: 'out/chicago_clip.json'
+  (UNITED STATES: 1656 closer spots tried where it is left off)
+UNITED STATES: named 27 of the 39 s it is a good part of the picture; left off at 0.0-11.9s
+wrote /home/user/shetachim/work/video/design/journey/journeys/names/chicago.json
 == chicago
-exit 1
-sed: can't read out/drawcheck_chicago.txt: No such file or directory
-Traceback (most recent call last):
-  File "/tmp/claude-0/s/744041121381/scratchpad/jw/design/capspeed.py", line 4, in <module>
-    c=json.load(open(f'out/{clip}_clip.json')); D=c['frames']['date']
-                ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: 'out/chicago_clip.json'
-cat: out/chicago_lastnames.json: No such file or directory
-lastnames:  
-Traceback (most recent call last):
-  File "/home/user/shetachim/work/video/design/journey/namegaps.py", line 9, in <module>
-    C = json.load(open(f'out/{CLIP}_clip.json')); DR = {d['f']: d for d in json.load(open(f'out/draw_{CLIP}.json'))}
-                  ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: 'out/chicago_clip.json'
+exit 0
+chicago: 0 name fades/pops on the picture, 0 dot fades/pops
+
+names changing size on the picture (seconds, smallest, largest):
+
+names left cut off at an edge, the map still (0):
+
+names the route runs through (0):
+
+the route behind the date's or the caption's text (0):
+
+stops not named while he is there (0):
+lastnames: ["Boston","Buffalo","Burlington","Canton","Cedar Rapids","Chicago","Cincinnati","Cleveland","Columbus","Concord","Dayton","Detroit","Green Bay","Hamilton","Indianapolis","Lansing","Madison","Milwaukee","Montreal","New York","Ottawa","Peoria","Pittsburgh","Rochester","Saginaw","St. Louis","Toledo","Toronto","UNITED STATES","Windsor","Youngstown"] {"Boston":1,"Buffalo":1,"Burlington":0,"Canton":1,"Cedar Rapids":0,"Chicago":1,"Cincinnati":0,"Cleveland":4,"Columbus":0,"Concord":0,"Dayton":0,"Detroit":0,"Green Bay":0,"Hamilton":1,"Indianapolis":0,"Lansing":0,"Madison":0,"Milwaukee":0,"Montreal":0,"New York":0,"Ottawa":0,"Peoria":0,"Pittsburgh":0,"Rochester":3,"Saginaw":0,"St. Louis":0,"Toledo":2,"Toronto":0,"Windsor":1,"Youngstown":4}
+United States of America (UNITED STATES OF AMERICA): on the picture at 20 samples, unnamed at 20: 0.0-38.0s
+British Colonial Empire (BRITISH COLONIAL EMPIRE): on the picture at 14 samples, unnamed at 14: 12.0-38.0s
