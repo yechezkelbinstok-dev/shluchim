@@ -201,100 +201,189 @@ for spec in CFG['names']:
                 print('  dbg', var[0][:8], int(x), int(y), round(f / 60), round(e / 60), rs, 'W8', W8[DBGT])
             f = e
         return runs, anyon, whole
-    SP = []
-    for vi, var in enumerate(VAR):
-        for (x, y) in cands:
-            runs, anyon, whole = evaluate(x, y, var)
-            if any(r[2] and r[3] > 0 for r in runs): SP.append(((x, y), vi, runs, anyon, whole))
-    def centre(xy, a, e):
-        c = n = 0
-        for f in range(a, e, 60):
-            cx, cy, s = cam[f]; v = GS[nev[f]].intersection(box(cx - 960 / s, cy - 460 / s, cx + 960 / s, cy + 420 / s))
-            if v.is_empty: continue
-            m = v.centroid; c += math.hypot((xy[0] - m.x) * s, (xy[1] - m.y) * s); n += 1
-        return c / n if n else 999
-    IV = []
-    for i, (xy, vi, runs, anyon, whole) in enumerate(SP):
-        text, size, ls = VAR[vi]; wgt = (size / 25) ** 1.5 * (1.0 if '\n' not in text else 0.85)
-        for f, e, ok, val in runs:
-            if not ok or val <= 0: continue
-            # ('end': 'none': the piece after cannot carry it on, so it is not on the last picture)
-            if spec.get('end') == 'none' and e >= NF - 1 and anyon[NF - 1]: continue
-            if f <= F0 + 1 and anyon[F0] and F0 == 0 and CFG.get('prev') is not None:
-                if not st0 or xy != s0 or text != st0[2]: continue
-            IV.append((f, e, i, val / 60 * wgt * 100 - centre(xy, f, e) * 0.05 * (e - f) / 60))
-    bk = {}
-    for q in IV: bk.setdefault((q[0] // 300, q[1] // 300), []).append(q)
-    IV = sorted(q for v in bk.values() for q in sorted(v, key=lambda q: -q[3])[:5])
-    OFF = {}
-    def off(i):
-        if i not in OFF:
-            c = np.r_[0, np.cumsum(SP[i][3].astype(np.int32))]; t = np.arange(NF); OFF[i] = (c[np.minimum(t + 61, NF)] - c[t]) == 0
-        return OFF[i]
-    n = len(IV); best = [None] * n
-    for j in range(n):
-        f, e, i, v = IV[j]; cand = (v, None, None)
-        for k in range(j):
-            f2, e2, i2, v2 = IV[k]
-            if best[k] is None or e2 > f: continue
-            if i2 == i: t = None; tot = best[k][0] + v
-            else:
-                # (the one goes at a frame from which it is off the picture for the second it fades over, the other comes at
-                #  a frame before it is on the picture by that second: each fades only off the picture, and the two are never
-                #  on it together; they may both be about at once, the one leaving at an edge as the other comes in at another)
-                if f < e2: continue
-                g1 = np.flatnonzero(inc[e2:min(NF, e2 + 900)] & off(i2)[e2:min(NF, e2 + 900)])
-                if not len(g1): continue
-                tB = e2 + int(g1[0]); lo = max(F0, f - 900)
-                g2 = np.flatnonzero(inc[lo:f - 60] & off(i)[lo:f - 60]) if f - 60 > lo else []
-                if not len(g2): continue
-                tC = lo + int(g2[-1]); t = (tB, tC); tot = best[k][0] + v - 20
-            if tot > cand[0]: cand = (tot, k, t)
-        best[j] = cand
-    if not IV: print(NAME, ': no spot works anywhere'); continue
-    j = max(range(n), key=lambda q: best[q][0]); chain = []
-    while j is not None: chain.append((IV[j], best[j][2])); j = best[j][1]
-    chain.reverse(); ents = []
-    for (f, e, i, v), t in chain:
-        if ents and ents[-1][0] == i: ents[-1][2] = e; continue
-        if ents: ents[-1][3] = t[0]
-        ents.append([i, t[1] if t is not None else F0, e, None])
-    # what it covers (where each spot is whole on the picture and its stretch is shown) and the boxes it takes
-    COV = np.zeros(NF, bool); obr = []
-    for i, a, e, t in ents:
-        xy, vi, runs, anyon, whole = SP[i]; z = t if t is not None else F1
-        for f, ee, ok, val in runs:
-            if ok and f < z and ee > a: COV[max(f, a):min(ee, z)] |= whole[max(f, a):min(ee, z)]
-        HW, UP, DN = boxof(*VAR[vi]); X, Y = scr(xy[0], xy[1])
-        for f in range(a, z, STEPF):
-            if COV[f]: obr.append((f, X[f] - HW, Y[f] - UP, X[f] + HW, Y[f] + DN))
-    gaps = []; f = F0
-    while f < F1:
-        if W8[f] and not COV[f]:
-            e = f
-            while e < F1 and W8[e] and not COV[e]: e += 1
-            if e - f >= 60: gaps.append(f'{f / 60:.1f}-{e / 60:.1f}s')
-            f = e
-        else: f += 1
+    # (two rounds: the grid's spots first, then, where the name is still left off, spots much closer together on the very
+    #  pictures it is left off on: a narrow free strip, the foot of mitteler_rebbe's last view between its towns and the
+    #  caption, falls between the grid's spots, Dec 20)
+    SP = []; nc = 0; NOSPOT = False; CEN = {}
+    for rf in range(2):
+        for vi, var in enumerate(VAR):
+            for (x, y) in cands[nc:]:
+                runs, anyon, whole = evaluate(x, y, var)
+                if any(r[2] and r[3] > 0 for r in runs): SP.append(((x, y), vi, runs, anyon, whole))
+        # (the middle of the part of it on each picture, worked out once a frame, not again for every spot: Dec 20)
+        def cen(f):
+            if f not in CEN:
+                cx, cy, s = cam[f]; v = GS[nev[f]].intersection(box(cx - 960 / s, cy - 460 / s, cx + 960 / s, cy + 420 / s))
+                CEN[f] = None if v.is_empty else (v.centroid.x, v.centroid.y, s)
+            return CEN[f]
+        def centre(xy, a, e):
+            c = n = 0
+            for f in range(a, e, 60):
+                m = cen(f)
+                if m is None: continue
+                c += math.hypot((xy[0] - m[0]) * m[2], (xy[1] - m[1]) * m[2]); n += 1
+            return c / n if n else 999
+        IV = []
+        for i, (xy, vi, runs, anyon, whole) in enumerate(SP):
+            text, size, ls = VAR[vi]; wgt = (size / 25) ** 1.5 * (1.0 if '\n' not in text else 0.85)
+            for f, e, ok, val in runs:
+                if not ok or val <= 0: continue
+                # ('end': 'none': the piece after cannot carry it on, so it is not on the last picture)
+                if spec.get('end') == 'none' and e >= NF - 1 and anyon[NF - 1]: continue
+                if f <= F0 + 1 and anyon[F0] and F0 == 0 and CFG.get('prev') is not None:
+                    if not st0 or xy != s0 or text != st0[2]: continue
+                IV.append((f, e, i, val / 60 * wgt * 100 - centre(xy, f, e) * 0.05 * (e - f) / 60))
+        bk = {}
+        for q in IV: bk.setdefault((q[0] // 300, q[1] // 300), []).append(q)
+        IV = sorted(q for v in bk.values() for q in sorted(v, key=lambda q: -q[3])[:5])
+        OFF = {}
+        GL = 48   # (journey.html's GLIDE: a name's move takes 48 frames, eased)
+        GLC = {}
+        def glide(i2, i, lo2, hi2):
+            """(when neither a hand-over off the picture nor a slide past at opposite edges will do, the camera going from the
+            one's land to the other's with both on the picture: the name glides from the one spot to the other ('moves'), as
+            the Tchum HaMoshav goes along with the camera; at the frame the glide is shortest on the picture, where all the
+            way it stays clear of the other names and inside its land, and the same text and size at both ends)"""
+            if VAR[SP[i][1]] != VAR[SP[i2][1]]: return None
+            k_ = (i2, i, lo2, hi2)
+            if k_ in GLC: return GLC[k_]
+            (x0, y0), (x1, y1) = SP[i2][0], SP[i][0]; HW, UP, DN = boxof(*VAR[SP[i][1]])
+            X0, Y0 = scr(x0, y0); X1, Y1 = scr(x1, y1); res = None; bestd = 1e18
+            wo, wn = SP[i2][4], SP[i][4]
+            for tG in range(lo2, min(hi2, NF - GL), 3):
+                if not inc[tG] or not wo[tG] or not wn[min(NF - 1, tG + GL)]: continue
+                d = math.hypot(X1[tG] - X0[tG], Y1[tG] - Y0[tG])
+                if d >= bestd: continue
+                g = np.arange(tG, tG + GL); u = np.clip((g - tG) / GL, 0, 1); u = u * u * (3 - 2 * u)
+                mx, my = x0 + (x1 - x0) * u, y0 + (y1 - y0) * u
+                dx, dy = mx - cam[g, 0], my - cam[g, 1]
+                SXg = 960 + sz[g] * (COS[g] * dx - SIN[g] * dy); SYg = 540 + sz[g] * (SIN[g] * dx + COS[g] * dy)
+                # (inside its land: the middle and the two ends of the name)
+                land = GS[nev[tG]]; hw = HW / sz[g]
+                if not (shapely.contains_xy(land, mx, my).all() and shapely.contains_xy(land, mx - hw, my).all() and shapely.contains_xy(land, mx + hw, my).all()): continue
+                # (clear of the other names on the picture)
+                if len(OBn):
+                    rows = OBn[(OBn[:, 0] >= tG - STEPF) & (OBn[:, 0] < tG + GL)]
+                    if len(rows):
+                        fo = np.clip(rows[:, 0].astype(int), tG, tG + GL - 1) - tG
+                        if ((SXg[fo] - HW - 7.5 < rows[:, 3]) & (SXg[fo] + HW + 7.5 > rows[:, 1]) & (SYg[fo] - UP - 7.5 < rows[:, 4]) & (SYg[fo] + DN + 7.5 > rows[:, 2])).any(): continue
+                bestd = d; res = ('g', tG)
+            if os.environ.get('DBGG'): print('  glide?', NAME, i2, i, lo2, hi2, res)
+            GLC[k_] = res
+            return res
+        def off(i):
+            if i not in OFF:
+                c = np.r_[0, np.cumsum(SP[i][3].astype(np.int32))]; t = np.arange(NF); OFF[i] = (c[np.minimum(t + 61, NF)] - c[t]) == 0
+            return OFF[i]
+        n = len(IV); best = [None] * n
+        for j in range(n):
+            f, e, i, v = IV[j]; cand = (v, None, None)
+            for k in range(j):
+                f2, e2, i2, v2 = IV[k]
+                if best[k] is None or (e2 > f and (i2 == i or f2 >= f or e2 >= e)): continue
+                if i2 == i: t = None; tot = best[k][0] + v
+                else:
+                    # (the one goes at a frame from which it is off the picture for the second it fades over, the other comes at
+                    #  a frame before it is on the picture by that second: each fades only off the picture, and the two are never
+                    #  on it together; they may both be about at once, the one leaving at an edge as the other comes in at another)
+                    if f < e2:
+                        # (their stretches overlap: the camera moving from the one's land to the other's, the one going off at an
+                        #  edge as the other comes in. Hand over at a frame both are off the picture for the next second: the one
+                        #  goes there, the other comes there; or, if there's no such frame, the other comes in (faded in off the
+                        #  picture) and slides in at one edge as the one slides out at another, the two on the picture together
+                        #  half a second at most, each fading only off it (mitteler_rebbe's last view, Lubavitch to Haditch, Dec 20))
+                        lo2, hi2 = max(f, f2 + 60), min(e2, e - 60)
+                        if hi2 <= lo2: continue
+                        g = np.flatnonzero(inc[lo2:hi2] & off(i2)[lo2:hi2] & off(i)[lo2:hi2])
+                        if len(g): t0 = lo2 + int(g[0]); t = (t0, t0)
+                        else:
+                            t = None; both = SP[i][3] & SP[i2][3]
+                            for tC in (lo2 + np.flatnonzero(inc[lo2:hi2] & off(i)[lo2:hi2]))[::-1]:
+                                gB = np.flatnonzero(inc[tC:e2] & off(i2)[tC:e2])
+                                if len(gB) and both[tC:tC + int(gB[0])].sum() <= 30: t = (int(tC) + int(gB[0]), int(tC)); break
+                            if t is None: t = glide(i2, i, lo2, hi2)
+                            if t is None: continue
+                        # (each counted only for its own part: the one up to where it goes, the other from where it is named)
+                        tn = t[1] + GL if t[0] == 'g' else t[1]; to_ = t[1] if t[0] == 'g' else t[0]
+                        tot = best[k][0] - v2 * max(0, e2 - to_) / max(1, e2 - f2) + v * max(0, e - tn) / max(1, e - f) - 20
+                        if tot > cand[0]: cand = (tot, k, t)
+                        continue
+                    g1 = np.flatnonzero(inc[e2:min(NF, e2 + 900)] & off(i2)[e2:min(NF, e2 + 900)])
+                    if not len(g1): continue
+                    tB = e2 + int(g1[0]); lo = max(F0, f - 900)
+                    g2 = np.flatnonzero(inc[lo:f - 60] & off(i)[lo:f - 60]) if f - 60 > lo else []
+                    if not len(g2): continue
+                    tC = lo + int(g2[-1]); t = (tB, tC); tot = best[k][0] + v - 20
+                if tot > cand[0]: cand = (tot, k, t)
+            best[j] = cand
+        if not IV and rf == 1: print(NAME, ': no spot works anywhere'); NOSPOT = True; break
+        if not IV: gapf = [f for f in range(F0, F1, 60) if W8[f]]
+        else:
+            j = max(range(n), key=lambda q: best[q][0]); chain = []
+            while j is not None: chain.append((IV[j], best[j][2])); j = best[j][1]
+            chain.reverse(); ents = []   # each: [[spot, from], ...] (a glide to the next spot at its 'from'), its end
+            for (f, e, i, v), t in chain:
+                if ents and ents[-1]['segs'][-1][0] == i: ents[-1]['e'] = e; continue
+                if t is not None and t[0] == 'g': ents[-1]['segs'].append([i, t[1]]); ents[-1]['e'] = e; continue
+                if ents: ents[-1]['t'] = t[0]
+                ents.append({'segs': [[i, t[1] if t is not None else F0]], 'e': e, 't': None})
+            # what it covers (where each spot is whole on the picture and its stretch is shown) and the boxes it takes
+            COV = np.zeros(NF, bool); obr = []
+            for en in ents:
+                z = en['t'] if en['t'] is not None else F1; en['show'] = SH = np.zeros(NF, bool)
+                for k_, (i, a) in enumerate(en['segs']):
+                    xy, vi, runs, anyon, whole = SP[i]; zz = en['segs'][k_ + 1][1] if k_ + 1 < len(en['segs']) else z
+                    a0 = a + GL if k_ else a
+                    if k_: SH[a:a0] = True; COV[a:a0] |= W8[a:a0] > 0   # (the glide: named all the way)
+                    for f, ee, ok, val in runs:
+                        if ok and f < zz and ee > a0: COV[max(f, a0):min(ee, zz)] |= whole[max(f, a0):min(ee, zz)]; SH[max(f, a0):min(ee, zz)] = True
+                    HW, UP, DN = boxof(*VAR[vi]); X, Y = scr(xy[0], xy[1])
+                    for f in range(a, zz, STEPF):
+                        if COV[f]: obr.append((f, X[f] - HW, Y[f] - UP, X[f] + HW, Y[f] + DN))
+            gaps = []; f = F0
+            while f < F1:
+                if W8[f] and not COV[f]:
+                    e = f
+                    while e < F1 and W8[e] and not COV[e]: e += 1
+                    if e - f >= 60: gaps.append(f'{f / 60:.1f}-{e / 60:.1f}s')
+                    f = e
+                else: f += 1
+            gapf = [f for f in range(F0, F1, 60) if W8[f] and not COV[f]]
+        if rf == 1 or not gapf: break
+        # the closer spots: on a fine grid of the pictures it is left off on (one a second, forty at most), where its land is
+        nc = len(cands); seen = set(); fine = []
+        for f in gapf[:: max(1, len(gapf) // 40)]:
+            g = GS[nev[f]]
+            if g.is_empty: continue
+            SX, SY = np.meshgrid(np.arange(90, 1840, 50), np.arange(120, 990, 30))
+            u, v = (SX.ravel() - 960) / sz[f], (SY.ravel() - 540) / sz[f]
+            mx, my = cam[f, 0] + COS[f] * u + SIN[f] * v, cam[f, 1] - SIN[f] * u + COS[f] * v
+            inn = shapely.contains_xy(g, mx, my); q = 12 / sz[f]
+            for x_, y_ in zip(mx[inn], my[inn]):
+                kk = (round(x_ / q), round(y_ / q), round(sz[f], 1))
+                if kk not in seen: seen.add(kk); fine.append((float(x_), float(y_)))
+        cands = cands + fine[:: max(1, len(fine) // 3000)]
+        print(f'  ({NAME}: {len(cands) - nc} closer spots tried where it is left off)')
+    if NOSPOT: continue
     tot = W8[F0:F1].sum() / 60; cov = (W8[F0:F1] * COV[F0:F1]).sum() / 60
     print(f'{NAME}: named {cov:.0f} of the {tot:.0f} s it is a good part of the picture; left off at {", ".join(gaps) or "none"}')
     ent_out = []
-    for i, a, e, t in ents:
-        xy, vi = SP[i][0], SP[i][1]; text, size, ls = VAR[vi]; lo, la = ll(*xy)
+    for en in ents:
+        i, a = en['segs'][0]; t_ = en['t']; xy, vi = SP[i][0], SP[i][1]; text, size, ls = VAR[vi]; lo, la = ll(*xy)
         sty = {} if (size, ls) in ((25, 10), (25, 3)) else {'size': size, 'ls': ls}
         # (the stretches chosen for it, each ending at a frame the date moves on, so the build finds that very frame)
-        z = t if t is not None else F1; wins = []
-        for f, ee, ok, val in SP[i][2]:
-            if ok and f < z and ee > a:
-                b_ = min(ee, z)
-                while b_ < NF - 1 and not inc[b_]: b_ += 1
-                wins.append([iso(max(f, a)), iso(b_) if b_ < NF - 1 else iso(NF - 1)[:4] + '-12-31T23:59'])
+        SH = en['show']; ed = np.flatnonzero(np.diff(np.r_[0, SH.astype(np.int8), 0])); spans = list(zip(ed[::2], ed[1::2]))
+        wins = []
+        for f, b_ in spans:
+            while b_ < NF - 1 and not inc[b_]: b_ += 1
+            wins.append([iso(f), iso(b_) if b_ < NF - 1 else iso(NF - 1)[:4] + '-12-31T23:59'])
         # (and as frames: a date inside a hold names the hold's first frame, so the build takes these, exact, when its
         #  frames are the same)
         sty['show'] = wins
-        sty['showf'] = [[int(max(f, a)), int(min(ee, z))] for f, ee, ok, val in SP[i][2] if ok and f < z and ee > a]; sty['nf'] = int(NF)
-        q = [text, round(lo, 3), round(la, 3), iso(a) if a > 0 else iso(0)[:10] + 'T00:00', [], iso(t) if t is not None else None, sty, spec.get('hide', [])]
-        print('   ', json.dumps(q, ensure_ascii=False), f'# {a / 60:.1f}-{(t if t is not None else F1) / 60:.1f}s')
+        sty['showf'] = [[int(f), int(b_)] for f, b_ in spans]; sty['nf'] = int(NF)
+        mv = [[iso(s), *[round(v_, 3) for v_ in ll(*SP[j][0])]] for j, s in en['segs'][1:]]
+        q = [text, round(lo, 3), round(la, 3), iso(a) if a > 0 else iso(0)[:10] + 'T00:00', mv, iso(t_) if t_ is not None else None, sty, spec.get('hide', [])]
+        print('   ', json.dumps(q, ensure_ascii=False), f'# {a / 60:.1f}-{(t_ if t_ is not None else F1) / 60:.1f}s')
         ent_out.append(q)
     PLAN.append({'name': NAME, 'ents': ent_out, '_ob': np.array(obr, float).reshape(-1, 5)})
 out = f'{J_DIR}/journeys/names/{CLIP}.json'
