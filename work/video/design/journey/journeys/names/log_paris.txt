@@ -1,0 +1,29 @@
+== paris build 1
+exit 1
+== paris plan 1
+Traceback (most recent call last):
+  File "/home/user/shetachim/work/video/design/journey/nameplan2.py", line 16, in <module>
+    C = json.load(open(f'out/{CLIP}_clip.json')); CV = json.load(open(f"out/{C['canvas']}.json"))
+                  ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'out/paris_clip.json'
+== paris plan 2
+Traceback (most recent call last):
+  File "/home/user/shetachim/work/video/design/journey/nameplan2.py", line 16, in <module>
+    C = json.load(open(f'out/{CLIP}_clip.json')); CV = json.load(open(f"out/{C['canvas']}.json"))
+                  ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'out/paris_clip.json'
+== paris
+exit 1
+sed: can't read out/drawcheck_paris.txt: No such file or directory
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/744041121381/scratchpad/jw/design/capspeed.py", line 4, in <module>
+    c=json.load(open(f'out/{clip}_clip.json')); D=c['frames']['date']
+                ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'out/paris_clip.json'
+cat: out/paris_lastnames.json: No such file or directory
+lastnames:  
+Traceback (most recent call last):
+  File "/home/user/shetachim/work/video/design/journey/namegaps.py", line 9, in <module>
+    C = json.load(open(f'out/{CLIP}_clip.json')); DR = {d['f']: d for d in json.load(open(f'out/draw_{CLIP}.json'))}
+                  ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'out/paris_clip.json'
