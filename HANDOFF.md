@@ -5,7 +5,29 @@ Read this whole file before doing anything. It is kept short on purpose: only wh
 
 ## 0. Dec 19 (read first)
 
-### STATE Dec 20 (new machine; read first)
+### STATE Dec 20, evening (read first; newest)
+- **Renders: LOCAL only, never Modal** (the owner, Dec 20; the Modal token leaked from this public repo and was abused).
+  Never store any token in the repo. No render until the owner says so.
+- **Never restart the name chain** (owner, furious, Dec 20). Changes go straight into the repo files: pieces the chain has not
+  reached pick them up (planclip2.sh copies the piece and journey.py/html at each piece's start); pieces already done are rerun
+  alone at the end. Chain: `setsid nohup bash journey/chain.sh alter_rebbe ... paris` (11 pieces, ~4-5 h); a failed build
+  stops that piece and is not pushed (planclip2.sh); logs $S/pc_CLIP.log.
+- Planner (nameplan2.py) now: state() incremental; finer spots where a name is left off (2nd round); hand-overs across camera
+  moves (both off, or slide past at opposite edges <= 0.5 s), glides ('moves') when neither works, in time order; START from
+  the previous piece's glide end; off-picture with 30 px margin; centre() cached per frame.
+- Owner decisions Dec 20: OTTOMAN EMPIRE stays unnamed at Mohilev (no camera change); ROMANIA in rashab unnamed (sliver);
+  Moscow (not Moskva), Breslov, Mezhibuzh kept, Ostroh kept (Chabad.org spelling), Posen in alter_rebbe only (rename);
+  caption "The Alter Rebbe is born in Liozna ..."; T'chum name glides to its 1794 spot.
+- CHABAD_TOWNS in journey.py (researched on Chabadpedia): Nevel (from 1777 in alter, owner OK), Shklov, Polotzk, Dokshitz,
+  Yanovitch, Disna, Bychov, Dubrovna, Zhlobin, Kremenchug, Shchedrin, Rudnia, Klimovitch, Horodishtch, Rakshik, Malachovka;
+  rank 2, style ST.chabad (500 26.5px, a touch over plain towns; plain towns unchanged); no end dates (1941); start dates
+  moved off the picture where needed. No offshoot courts (Kopust, Rechitza, Bobruisk-Kopust).
+- Part 3 rebuilt: g1947 canvas, $S/worldsets (148 + 6 Ukraine days from DeepStateMap $S/dsm), tint_all.py (recipe now saved),
+  world_borders.py (257 pieces, 158 names), world_dots (3852). The world clip builds after paris (it carries from paris).
+- Still open: alter gaps (POLAND–LITHUANIA 110-124 s, 138-155 s; RUSSIAN EMPIRE 266-282 s; AUSTRIA 62-67 s); stills vs the
+  old renders (fetch with `git lfs fetch https://github.com/yechezkelbinstok-dev/shluchim`); checks list; nistalek question.
+
+### STATE Dec 20 (new machine)
 - The old machine's disk was lost. Rebuilt: setup_workdir.sh + built/maps_1745_1813.tar + built/workdir_regen.tar (pip installs
   listed in section Building). WORK = /tmp/claude-0/s/744041121381/scratchpad/jw (one build folder, design/).
 - Name runs: `bash journey/chain.sh PIECES...` (planclip2.sh per piece, pushes journeys/names/CLIP.json + log_CLIP.txt when done).
