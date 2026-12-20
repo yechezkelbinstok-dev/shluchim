@@ -25,5 +25,5 @@ names the route runs through (0):
 the route behind the date's or the caption's text (0):
 
 stops not named while he is there (0):
-lastnames: ["Dvinsk","Lubavitch","Polotzk","RUSSIAN EMPIRE","Shklov","Velikiye Luki","Vitebsk"] {"Dvinsk":0,"Lubavitch":0,"Polotzk":0,"Shklov":0,"Velikiye Luki":0,"Vitebsk":5}
+lastnames: ["Disna","Dubrovna","Dvinsk","Lubavitch","Nevel","Polotzk","RUSSIAN EMPIRE","Shklov","Velikiye Luki","Vitebsk","Yanovitch"] {"Disna":1,"Dubrovna":1,"Dvinsk":0,"Lubavitch":0,"Nevel":1,"Polotzk":0,"Shklov":0,"Velikiye Luki":0,"Vitebsk":5,"Yanovitch":0}
 Russian Empire (RUSSIAN EMPIRE/SOVIET UNION): on the picture at 16 samples, unnamed at 0: 
