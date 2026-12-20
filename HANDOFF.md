@@ -19,6 +19,9 @@ Read this whole file before doing anything. It is kept short on purpose: only wh
   world_borders.py rerun: 257 pieces); ISRAEL/BRITISH MANDATE named over the sea at ZEY 1.35; heb_sunset in rr1930, france.
 - Still to do: render Part 1 after pass 2 + stills; Part 2 after its chain + stills (and a 2nd pass after Part 1's end
   changes); world piece build + checks; Chassidishe spellings (ask the owner on unsure names); Tomchei Tmimim branches; sizing.
+- Tomchei Tmimim branches (backlog, after renders): sources chabadpedia.com/Tomchei_Temimim_Lubavitch (Lubavitch 15 Elul 5657;
+  left 5678 by Orel, Kremenchug to Rostov), branch pages Yeshivas_Tomchei_Temimim_Shchedrin (from 1909), Zembin, Batum (Georgia),
+  770 Brooklyn (1940); scraped copies in $S/tt. Plan: small dots by founding year, no names, low-key (owner Dec 19).
 - Open question to the owner: "is nistalek" for all, or "histalkus of" with only the Mitteler Rebbe's wording fixed.
 
 ### COUNTRY NAMES OVERHAUL (Dec 19, the owner: "You really need a name label systemic overhaul"; "make Poland Lithuania work")
