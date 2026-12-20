@@ -3,40 +3,37 @@ exit 0
 == alter_rebbe plan 1
   (POLAND–LITHUANIA: 4020 closer spots tried where it is left off)
 POLAND–LITHUANIA: named 131 of the 162 s it is a good part of the picture; left off at 109.5-123.6s, 137.6-155.2s
-  (RUSSIAN EMPIRE: 3483 closer spots tried where it is left off)
-RUSSIAN EMPIRE: named 305 of the 340 s it is a good part of the picture; left off at 109.1-125.2s, 265.6-282.0s, 292.4-293.6s
-  (AUSTRIA: 188 closer spots tried where it is left off)
-AUSTRIA: named 61 of the 66 s it is a good part of the picture; left off at 62.0-66.7s
+  (RUSSIAN EMPIRE: 3356 closer spots tried where it is left off)
+RUSSIAN EMPIRE: named 306 of the 340 s it is a good part of the picture; left off at 109.1-125.2s, 265.6-282.1s, 292.4-293.9s
+  (AUSTRIA: 243 closer spots tried where it is left off)
+AUSTRIA: named 60 of the 66 s it is a good part of the picture; left off at 62.0-67.2s
   (OTTOMAN EMPIRE: 331 closer spots tried where it is left off)
 OTTOMAN EMPIRE : no spot works anywhere
   (PRUSSIA: 237 closer spots tried where it is left off)
 PRUSSIA: named 79 of the 85 s it is a good part of the picture; left off at 9.0-11.0s, 127.8-129.0s, 167.9-169.0s
 DUCHY OF WARSAW: named 8 of the 8 s it is a good part of the picture; left off at none
-  (SWEDEN: 78 closer spots tried where it is left off)
-SWEDEN: named 50 of the 52 s it is a good part of the picture; left off at none
+SWEDEN: named 52 of the 52 s it is a good part of the picture; left off at none
 wrote /home/user/shetachim/work/video/design/journey/journeys/names/alter_rebbe.json
 == alter_rebbe plan 2
   (POLAND–LITHUANIA: 4020 closer spots tried where it is left off)
 POLAND–LITHUANIA: named 131 of the 162 s it is a good part of the picture; left off at 109.5-123.6s, 137.6-155.2s
-  (RUSSIAN EMPIRE: 3483 closer spots tried where it is left off)
-RUSSIAN EMPIRE: named 305 of the 340 s it is a good part of the picture; left off at 109.1-125.2s, 265.6-282.0s, 292.4-293.6s
-  (AUSTRIA: 188 closer spots tried where it is left off)
-AUSTRIA: named 61 of the 66 s it is a good part of the picture; left off at 62.0-66.7s
+  (RUSSIAN EMPIRE: 3356 closer spots tried where it is left off)
+RUSSIAN EMPIRE: named 306 of the 340 s it is a good part of the picture; left off at 109.1-125.2s, 265.6-282.1s, 292.4-293.9s
+  (AUSTRIA: 243 closer spots tried where it is left off)
+AUSTRIA: named 60 of the 66 s it is a good part of the picture; left off at 62.0-67.2s
   (OTTOMAN EMPIRE: 331 closer spots tried where it is left off)
 OTTOMAN EMPIRE : no spot works anywhere
   (PRUSSIA: 237 closer spots tried where it is left off)
 PRUSSIA: named 79 of the 85 s it is a good part of the picture; left off at 9.0-11.0s, 127.8-129.0s, 167.9-169.0s
 DUCHY OF WARSAW: named 8 of the 8 s it is a good part of the picture; left off at none
-  (SWEDEN: 78 closer spots tried where it is left off)
-SWEDEN: named 50 of the 52 s it is a good part of the picture; left off at none
+SWEDEN: named 52 of the 52 s it is a good part of the picture; left off at none
 wrote /home/user/shetachim/work/video/design/journey/journeys/names/alter_rebbe.json
 == alter_rebbe
 exit 0
-alter_rebbe: 4 name fades/pops on the picture, 0 dot fades/pops
+alter_rebbe: 3 name fades/pops on the picture, 0 dot fades/pops
 156.95-157.88s  T’CHUM HAMOSHAV (country) name 0.00->1.00 on [its date, plan, date/caption, size] at 1260,60
 162.02-162.40s  POLAND–LITHUANIA (country) name 1.00->0.00 on [plan] at 870,467
-292.38-292.77s  RUSSIAN EMPIRE (country) name 1.00->0.00 half on [plan] at 94,769
-319.02-319.38s  RUSSIAN EMPIRE (country) name 1.00->0.01 half on [plan] at 601,87
+292.38-292.70s  RUSSIAN EMPIRE (country) name 1.00->0.07 half on [plan] at 58,507
 
 names changing size on the picture (seconds, smallest, largest):
 Liozna: 1.0 s, 0.82-1.30
@@ -51,7 +48,7 @@ the route behind the date's or the caption's text (1):
 
 stops not named while he is there (1):
 300.75-300.88s  Smolensk (place) named 0% of the time, from zoom 0.7 (0.00 zoom 1144 238 0.6)
-lastnames: ["Belgorod","Bratslav","Cherkassy","Haditch","Kharkov","Kiev","Kremenchug","Kursk","Livni","Niezhin","Novgorod-Seversky","Piena","Poltava","RUSSIAN EMPIRE","Starodub","Tambov","Tchernigov","T’CHUM HAMOSHAV","Uman","Voronezh","Yeletz","Zhitomir"] {"Belgorod":0,"Bratslav":0,"Cherkassy":0,"Haditch":3,"Kharkov":0,"Kiev":0,"Kremenchug":0,"Kursk":3,"Livni":4,"Niezhin":0,"Novgorod-Seversky":0,"Piena":5,"Poltava":0,"Starodub":0,"Tambov":1,"Tchernigov":0,"Uman":0,"Voronezh":0,"Yeletz":6,"Zhitomir":0}
+lastnames: ["Belgorod","Breslov","Cherkassy","Haditch","Kharkov","Kiev","Kremenchug","Kursk","Livni","Niezhin","Novgorod-Seversky","Piena","Poltava","RUSSIAN EMPIRE","Starodub","Tambov","Tchernigov","T’CHUM HAMOSHAV","Uman","Voronezh","Yeletz","Zhitomir"] {"Belgorod":0,"Breslov":0,"Cherkassy":0,"Haditch":3,"Kharkov":0,"Kiev":0,"Kremenchug":0,"Kursk":3,"Livni":4,"Niezhin":0,"Novgorod-Seversky":0,"Piena":5,"Poltava":0,"Starodub":0,"Tambov":1,"Tchernigov":0,"Uman":0,"Voronezh":0,"Yeletz":6,"Zhitomir":0}
 Russian Empire (RUSSIAN EMPIRE/SOVIET UNION): on the picture at 170 samples, unnamed at 15: 110.0-124.0s, 268.0-280.0s
 Polish-Lithuanian Commonwealth (POLAND–LITHUANIA): on the picture at 82 samples, unnamed at 69: 0.0-122.0s, 140.0-152.0s
 Kingdom of Prussia (PRUSSIA/GERMAN EMPIRE/GERMANY): on the picture at 27 samples, unnamed at 0: 
