@@ -1,0 +1,118 @@
+== rr1930 build 1
+exit 1
+== rr1930 plan 1
+UNITED STATES: named 69 of the 86 s it is a good part of the picture; left off at 130.5-141.7s, 206.0-212.0s
+GERMANY: named 4 of the 35 s it is a good part of the picture; left off at 0.0-5.5s, 106.5-115.0s, 224.0-240.6s
+POLAND: named 19 of the 25 s it is a good part of the picture; left off at 0.0-5.1s
+SOVIET UNION: named 18 of the 25 s it is a good part of the picture; left off at 0.0-5.2s, 9.8-11.0s
+EGYPT: named 11 of the 20 s it is a good part of the picture; left off at 22.0-24.0s, 89.0-94.2s, 99.2-100.5s
+FRANCE: named 24 of the 27 s it is a good part of the picture; left off at 228.1-231.5s
+LITHUANIA : no spot works anywhere
+LATVIA: named 14 of the 15 s it is a good part of the picture; left off at none
+ITALY: named 9 of the 18 s it is a good part of the picture; left off at 12.4-13.5s, 107.0-114.5s
+SWEDEN : no spot works anywhere
+CZECHOSLOVAKIA: named 7 of the 14 s it is a good part of the picture; left off at 109.0-110.5s, 227.0-232.0s
+YUGOSLAVIA: named 10 of the 10 s it is a good part of the picture; left off at none
+ESTONIA : not a good part of the picture anywhere
+AUSTRIA: named 7 of the 10 s it is a good part of the picture; left off at 109.8-112.5s
+TURKEY: named 11 of the 12 s it is a good part of the picture; left off at none
+DENMARK : no spot works anywhere
+ROMANIA: named 8 of the 8 s it is a good part of the picture; left off at none
+HUNGARY: named 6 of the 6 s it is a good part of the picture; left off at none
+UNITED KINGDOM : no spot works anywhere
+NETHERLANDS : not a good part of the picture anywhere
+GREECE: named 7 of the 7 s it is a good part of the picture; left off at none
+SWITZERLAND : no spot works anywhere
+BULGARIA: named 3 of the 4 s it is a good part of the picture; left off at none
+SPAIN: named 4 of the 4 s it is a good part of the picture; left off at none
+wrote /home/user/shetachim/work/video/design/journey/journeys/names/rr1930.json
+== rr1930 plan 2
+UNITED STATES: named 69 of the 86 s it is a good part of the picture; left off at 130.5-141.7s, 206.0-212.0s
+GERMANY: named 4 of the 35 s it is a good part of the picture; left off at 0.0-5.5s, 106.5-115.0s, 224.0-240.6s
+POLAND: named 19 of the 25 s it is a good part of the picture; left off at 0.0-5.1s
+SOVIET UNION: named 18 of the 25 s it is a good part of the picture; left off at 0.0-5.2s, 9.8-11.0s
+EGYPT: named 11 of the 20 s it is a good part of the picture; left off at 22.0-24.0s, 89.0-94.2s, 99.2-100.5s
+FRANCE: named 24 of the 27 s it is a good part of the picture; left off at 228.1-231.5s
+LITHUANIA : no spot works anywhere
+LATVIA: named 14 of the 15 s it is a good part of the picture; left off at none
+ITALY: named 9 of the 18 s it is a good part of the picture; left off at 12.4-13.5s, 107.0-114.5s
+SWEDEN : no spot works anywhere
+CZECHOSLOVAKIA: named 7 of the 14 s it is a good part of the picture; left off at 109.0-110.5s, 227.0-232.0s
+YUGOSLAVIA: named 10 of the 10 s it is a good part of the picture; left off at none
+ESTONIA : not a good part of the picture anywhere
+AUSTRIA: named 7 of the 10 s it is a good part of the picture; left off at 109.8-112.5s
+TURKEY: named 11 of the 12 s it is a good part of the picture; left off at none
+DENMARK : no spot works anywhere
+ROMANIA: named 8 of the 8 s it is a good part of the picture; left off at none
+HUNGARY: named 6 of the 6 s it is a good part of the picture; left off at none
+UNITED KINGDOM : no spot works anywhere
+NETHERLANDS : not a good part of the picture anywhere
+GREECE: named 7 of the 7 s it is a good part of the picture; left off at none
+SWITZERLAND : no spot works anywhere
+BULGARIA: named 3 of the 4 s it is a good part of the picture; left off at none
+SPAIN: named 4 of the 4 s it is a good part of the picture; left off at none
+wrote /home/user/shetachim/work/video/design/journey/journeys/names/rr1930.json
+== rr1930
+exit 1
+rr1930: 0 name fades/pops on the picture, 0 dot fades/pops
+
+names changing size on the picture (seconds, smallest, largest):
+
+names left cut off at an edge, the map still (3):
+136.13-139.50s  Washington (place) at -66,922
+180.52-183.58s  Raleigh (town) at 1207,1068
+211.38-214.15s  Boston (place) at -1,560
+
+names the route runs through (4):
+156.05-164.15s  Springfield (place) at 1734,389
+179.35-187.15s  Springfield (place) at 2038,374
+179.50-184.55s  Chicago (place) at 593,411
+207.35-208.55s  Springfield (place) at 397,326
+
+the route behind the date's or the caption's text (9):
+11.70-16.45s  the date
+34.30-39.75s  the caption
+46.85-58.15s  the caption
+71.15-86.30s  the caption
+86.50-88.95s  the caption
+98.20-109.70s  the caption
+99.45-104.55s  the date
+186.70-207.50s  the date
+225.85-240.45s  the caption
+
+stops not named while he is there (12):
+62.32-62.98s  Kever Rochel (place) named 0% of the time, from zoom 2.0 (10.27 zoom 1711 1127 1.7)
+71.58-71.78s  Motza (place) named 0% of the time, from zoom 2.0 (10.25 zoom 1712 1128 1.7)
+74.03-74.58s  Rechovos (place) named 0% of the time, from zoom 2.0 (10.17 zoom 1712 1148 1.8)
+75.90-76.55s  Mikveh Yisroel (place) named 0% of the time, from zoom 2.0 (10.20 zoom 1703 1130 1.7)
+77.70-78.72s  Tel Aviv (place) named 0% of the time, from zoom 2.0 (10.13 zoom 1716 1149 1.8)
+85.67-86.63s  Tel Aviv (place) named 0% of the time, from zoom 2.0 (10.13 zoom 1716 1149 1.8)
+82.00-82.68s  Petach Tikva (place) named 0% of the time, from zoom 2.0 (10.20 zoom 1709 1127 1.7)
+83.67-84.42s  Bnei Brak (place) named 0% of the time, from zoom 2.0 (10.20 zoom 1706 1127 1.7)
+87.92-88.50s  Lod (place) named 0% of the time, from zoom 2.0 (10.22 zoom 1706 1129 1.7)
+142.22-142.27s  Philadelphia (place) named 0% of the time, from zoom 0.7 (119.38 another name -192 752 Washington)
+192.02-192.43s  Worcester (place) named 0% of the time, from zoom 2.6 (179.87 another name 1892 382 Springfield)
+43.12-43.12s  Shechem (mark) named 0% of the time, from zoom 1.6 (101.90 another name 1736 866 Afula's dot)
+rr1930 34.2s 1929-08-08T11:00 23w 5.6s 4.09w/s need +1.4s :: He arrives in Eretz Yisroel. At his first sight of Yerushalayim he tea
+lastnames: ["Kovno","Minsk","POLAND","Riga"] {"Kovno":0,"Minsk":4,"Riga":3}
+British Africa (BRITISH AFRICA): on the picture at 41 samples, unnamed at 41: 18.0-98.0s
+United States of America (UNITED STATES OF AMERICA): on the picture at 40 samples, unnamed at 40: 132.0-210.0s
+British Colonial Empire (BRITISH COLONIAL EMPIRE): on the picture at 20 samples, unnamed at 20: 120.0-130.0s, 156.0-164.0s, 180.0-184.0s, 212.0-222.0s
+Weimar Republic (WEIMAR REPUBLIC): on the picture at 17 samples, unnamed at 17: 0.0-8.0s, 108.0-114.0s, 226.0-240.0s
+Second Polish Republic (POLAND): on the picture at 13 samples, unnamed at 5: 0.0-8.0s
+Union of Soviet Socialist Republics (UNION OF SOVIET SOCIALIST REPUBLICS): on the picture at 12 samples, unnamed at 12: 0.0-6.0s, 10.0-10.0s, 228.0-240.0s
+French Third Republic (FRENCH THIRD REPUBLIC): on the picture at 9 samples, unnamed at 9: 8.0-10.0s, 106.0-116.0s, 226.0-226.0s
+Kingdom of Egypt (KINGDOM OF EGYPT): on the picture at 8 samples, unnamed at 8: 18.0-22.0s, 90.0-98.0s
+Republic of Latvia (LATVIA): on the picture at 7 samples, unnamed at 4: 234.0-240.0s
+Republic of Lithuania (LITHUANIA): on the picture at 7 samples, unnamed at 7: 0.0-4.0s, 234.0-240.0s
+French Mandate for Syria and Lebanon (FRENCH MANDATE FOR SYRIA AND LEBANON): on the picture at 6 samples, unnamed at 6: 46.0-56.0s
+Republic of Turkey (REPUBLIC OF TURKEY): on the picture at 5 samples, unnamed at 5: 10.0-14.0s, 102.0-104.0s
+Kingdom of Italy (KINGDOM OF ITALY): on the picture at 4 samples, unnamed at 4: 10.0-10.0s, 104.0-108.0s
+Czechoslovakia (CZECHOSLOVAKIA): on the picture at 3 samples, unnamed at 3: 6.0-8.0s, 108.0-108.0s
+Kingdom of Romania (ROMANIA): on the picture at 3 samples, unnamed at 0: 
+Italian Africa (ITALIAN AFRICA): on the picture at 2 samples, unnamed at 2: 16.0-16.0s, 100.0-100.0s
+Kingdom of Yugoslavia (KINGDOM OF YUGOSLAVIA): on the picture at 2 samples, unnamed at 2: 106.0-108.0s
+United Kingdom (UNITED KINGDOM): on the picture at 2 samples, unnamed at 2: 112.0-112.0s, 228.0-228.0s
+French Africa (FRENCH AFRICA): on the picture at 1 samples, unnamed at 1: 12.0-12.0s
+Republic of Austria (REPUBLIC OF AUSTRIA): on the picture at 1 samples, unnamed at 1: 108.0-108.0s
+Kingdom of Hungary (HUNGARY): on the picture at 1 samples, unnamed at 0: 
