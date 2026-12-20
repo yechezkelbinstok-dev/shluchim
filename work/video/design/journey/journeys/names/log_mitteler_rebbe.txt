@@ -1,0 +1,33 @@
+== mitteler_rebbe build 1
+exit 0
+== mitteler_rebbe plan 1
+RUSSIAN EMPIRE: named 49 of the 73 s it is a good part of the picture; left off at 11.2-14.1s, 52.0-72.9s
+DUCHY OF WARSAW : not a good part of the picture anywhere
+AUSTRIA : not a good part of the picture anywhere
+PRUSSIA : not a good part of the picture anywhere
+OTTOMAN EMPIRE : not a good part of the picture anywhere
+wrote /home/user/shetachim/work/video/design/journey/journeys/names/mitteler_rebbe.json
+== mitteler_rebbe plan 2
+RUSSIAN EMPIRE: named 49 of the 73 s it is a good part of the picture; left off at 11.2-14.1s, 52.0-72.9s
+DUCHY OF WARSAW : not a good part of the picture anywhere
+AUSTRIA : not a good part of the picture anywhere
+PRUSSIA : not a good part of the picture anywhere
+OTTOMAN EMPIRE : not a good part of the picture anywhere
+wrote /home/user/shetachim/work/video/design/journey/journeys/names/mitteler_rebbe.json
+== mitteler_rebbe
+exit 0
+mitteler_rebbe: 0 name fades/pops on the picture, 0 dot fades/pops
+
+names changing size on the picture (seconds, smallest, largest):
+Lubavitch: 1.0 s, 0.82-1.30
+
+names left cut off at an edge, the map still (0):
+
+names the route runs through (1):
+9.25-11.25s  Kremenchug (place) at 930,698
+
+the route behind the date's or the caption's text (0):
+
+stops not named while he is there (0):
+lastnames: ["Anipoli","Belgorod","Bobruisk","Bryansk","Chudnov","Haditch","Homel","Kharkov","Kiev","Kursk","Mezritch","Mozyr","Niezhin","Novgorod-Seversky","Ostroh","Pinsk","Polonne","Rechitza","Slavita","Starodub","Tchernigov","T’CHUM HAMOSHAV","UKRAINE","VOLHYNIA","Zhitomir"] {"Anipoli":0,"Belgorod":1,"Bobruisk":0,"Bryansk":0,"Chudnov":0,"Haditch":0,"Homel":0,"Kharkov":1,"Kiev":1,"Kursk":0,"Mezritch":0,"Mozyr":0,"Niezhin":0,"Novgorod-Seversky":1,"Ostroh":1,"Pinsk":0,"Polonne":1,"Rechitza":1,"Slavita":0,"Starodub":1,"Tchernigov":1,"Zhitomir":1}
+Russian Empire (RUSSIAN EMPIRE/SOVIET UNION): on the picture at 37 samples, unnamed at 9: 12.0-12.0s, 58.0-72.0s
