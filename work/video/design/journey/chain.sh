@@ -3,7 +3,8 @@
 # (kept in the repo; logs in $S/pc_CLIP.log)
 S=/tmp/claude-0/s/744041121381/scratchpad; J=/home/user/shetachim/work/video/design/journey
 for c in "$@"; do
-  bash $J/planclip2.sh $c > $S/pc_$c.log 2>&1
+  # (a piece whose build fails is reported and not saved as done)
+  if ! bash $J/planclip2.sh $c > $S/pc_$c.log 2>&1; then echo "FAILED: $c (see $S/pc_$c.log)"; continue; fi
   cp $S/pc_$c.log $J/journeys/names/log_$c.txt
   ( flock 9; cd /home/user/shetachim && git add work/video/design/journey/journeys/names && \
     git commit -q -m "Name plan and checks: $c
