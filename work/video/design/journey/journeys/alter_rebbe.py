@@ -151,7 +151,7 @@ JOURNEY = {
  'heb_sunset': True,
  'stay': (0.3, 0.2), 'speed': 300, 'cam_speed': 450, 'passes': 8, 'ramp': 0.6, 'run_floor': 1.4, 'tail': 2.0,
  'captions': [
-  dict(text='Shneur Zalman is born in Liozna to Reb Baruch and Rebbetzin Rivkah; in Mezhibuzh, the Baal Shem Tov tells his talmidim that a neshama chadasha has entered the world', **{'from': '1745-09-15T00:00', 'to': '1745-09-15T16:00'}),
+  dict(text='The Alter Rebbe is born in Liozna to Reb Baruch and Rebbetzin Rivkah; in Mezhibuzh, the Baal Shem Tov tells his talmidim that a neshama chadasha has entered the world', **{'from': '1745-09-15T00:00', 'to': '1745-09-15T16:00'}),
   dict(text='At nine, the Alter Rebbe is sent to Lubavitch to learn under Reb Yissachar Ber', **{'from': '1754-04-20T00:00', 'to': '1754-06-01T00:00'}),
   dict(text='The Alter Rebbe marries Rebbetzin Sterna, daughter of Reb Yehuda Leib Segal of Vitebsk', **{'from': '1760-07-20T08:00', 'to': '1760-07-25T19:00'}),
   dict(text='The Alter Rebbe goes to Mezritch to learn from the Maggid, and stays a year and a half', **{'from': '1764-04-20T00:00', 'to': '1764-08-01T00:00'}),

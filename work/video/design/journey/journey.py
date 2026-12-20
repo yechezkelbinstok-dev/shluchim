@@ -27,7 +27,7 @@ CHABAD_TOWNS = {
     #   (from 1777: its part of the map is on alter_rebbe's picture from then on, so a later start would come in on it)
     'Bychov': (30.245, 53.521, '1792-01-01'),      # chassidim from the start; the Alter Rebbe's messenger in 5552
     'Nevel': (29.92, 56.02, '1777-07-22'),         # the Alter Rebbe's Shabbos by Nevel on the way to Peterburg (1798); Tomchei Tmimim to 1939
-    #   (from 1777, not 1798, for now: its part of the map is on alter_rebbe's picture from then on; asked the owner, Dec 20)
+    #   (from 1777, not 1798: its part of the map is on alter_rebbe's picture from then on; the owner, Dec 20: "It can start from alter Rebbe")
     'Dubrovna': (30.685, 54.575, '1801-01-01'),    # a Chassidic centre by Liadi; a branch of the Tzemach Tzedek's yeshiva from 1844
     'Zhlobin': (30.024, 52.893, '1807-01-01'),     # the great wedding of 5567; Reb Moshe Axelrod its rav; a Tomchei Tmimim branch
     'Kremenchug': (33.42, 49.07, '1812-09-01'),    # where the Alter Rebbe meant to settle; the Mitteler Rebbe's months there
