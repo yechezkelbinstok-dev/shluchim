@@ -678,6 +678,11 @@ function labelTimeline() {
       // of 1794, by Kiev, the decree of 1794 widening it; with the 1791 name still fading out the new one was left off to 1812)
       const twin = k => pic(xs[k], ys[k], [B0[k], B1[k], B2[k], B3[k]]) && at[k].some(r => r[2] !== L && !swap(r[2]) && r[2].text === L.text && (r[2].kind === 'country' || r[2].kind === 'region') && pic(r[0], r[1], r[3]));
       for (let k = f; k < e; k++) fits[k] = !on[k] || (zok[k] && (glid(k) || (edge(k) ? roomEdge(k) : room(k))) && !(soft && twin(k)));
+      // (a planned country name brushing another name for a moment, a fifth of a second at most in the whole stretch, the camera
+      //  moving: let it be rather than lose the name for minutes. RUSSIAN EMPIRE grazed Peterburg's for two frames at 191.7 s of
+      //  alter_rebbe and was left off from 0 to 266 s, Dec 20)
+      if (L.wins) { let nb = 0, hard = false; for (let k = f; k < e; k++) if (!fits[k]) { nb++; if (!zok[k] || (soft && twin(k))) hard = true; }
+        if (nb > 0 && nb <= 12 && !hard) for (let k = f; k < e; k++) fits[k] = 1; }
       let w1 = null;
       for (let k = f; k < e; k++) if (!fits[k]) { ok = false;   // (why, for checking: the first frame that fails, and on what)
         const w = [(k / 60).toFixed(2), !zok[k] ? 'zoom' : 'another name', Math.round(xs[k]), Math.round(ys[k])];

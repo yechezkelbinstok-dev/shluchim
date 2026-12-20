@@ -188,7 +188,8 @@ for spec in CFG['names']:
             if c.any():
                 ix = np.flatnonzero(np.diff(np.r_[0, c.astype(np.int8), 0])); cl = (ix[1::2] - ix[::2]).max() > 30
             ok = not cl and not bad[f:e].any() and thru[f:e].sum() <= 30 and out_[f:e].sum() <= 60
-            if ok and any(t_ == text and abs(bx_ - x) < 2 and abs(by_ - y) < 2 and b0_ < e and b1_ > f for t_, bx_, by_, b0_, b1_ in BLOCK): ok = False
+            # (and the spots round it too: a spot 15 px off the one the page would not show failed the same way, Dec 20)
+            if ok and any(t_ == text and abs(bx_ - x) < 40 and abs(by_ - y) < 40 and b0_ < e and b1_ > f for t_, bx_, by_, b0_, b1_ in BLOCK): ok = False
             if ok and anyon[f:e].sum() < 90 and f > 0 and e < NF: ok = False
             runs.append((f, e, ok, float((W8[f:e] * whole[f:e]).sum())))
             if DBGN == NAME and f <= DBGT < e and whole[DBGT]:
