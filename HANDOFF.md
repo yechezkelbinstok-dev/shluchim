@@ -5,7 +5,21 @@ Read this whole file before doing anything. It is kept short on purpose: only wh
 
 ## 0. Dec 19 (read first)
 
-### STATE Dec 20, evening (read first; newest)
+### STATE Dec 20, night (read first; newest)
+- Name runs DONE for all 11 pieces (Part 1 + Part 2, pushed). alter_rebbe got 2 extra passes (pass4 log in journeys/names):
+  the page had left POLAND–LITHUANIA off 0-110 s (a clash with Vitebsk) and RUSSIAN EMPIRE 0-266 s (2 frames by Peterburg).
+  Every planned stretch is now shown by the page (whys_all) except france's UNITED STATES 80-87 s (left: france's end carries
+  into chicago). Drawcheck: no pops except events on their day (T'chum 1791 / 1915, POLAND–LITHUANIA 1795, SOVIET UNION 1922,
+  NAZI GERMANY 1933, NAZI-OCCUPIED POLAND 1939, VICHY/NAZI-OCCUPIED FRANCE 1940) and tzemach's Bychov carry-fade 0.7-1.75 s
+  (under a caption at 24 s, so the page drops it for the scene and lets it go with mitteler's line).
+- Page (journey.html): planned names run on until wholly off at a window's edge (no edge fades); may brush another name for
+  <= 0.2 s. zones1940_d regenerated (france needed it: `zones_dated.py 1940`).
+- World clip BUILT (346.8 s, 3852 dots). Its drawcheck: 58 name fades, mostly zoom-based group fades at 55.5 s and 124.4 s
+  (names shown only from the zoom they fit): a design question for the owner.
+- Gaps left in alter: POLAND–LITHUANIA between its stretches (12.9-28.4, 43-53, 80-85, 94-101, 111-122, 139-153 s), AUSTRIA
+  62-67 s, RUSSIAN EMPIRE 266-282 s; OTTOMAN (owner: leave), ROMANIA in rashab (sliver).
+
+### STATE Dec 20, evening
 - **Renders: LOCAL only, never Modal** (the owner, Dec 20; the Modal token leaked from this public repo and was abused).
   Never store any token in the repo. No render until the owner says so.
 - **Never restart the name chain** (owner, furious, Dec 20). Changes go straight into the repo files: pieces the chain has not
