@@ -79,7 +79,7 @@ if CFG.get('prev') and os.path.exists(f"out/{CFG['prev']}_clip.json"):
             X, Y = (n[2] + n[4]) / 2, (n[3] + n[5]) / 2; r_ = cp[3] if len(cp) > 3 else 0.0; u_, v_ = (X - 960) / cp[2], (Y - 540) / cp[2]
             mx, my = cp[0] + math.cos(r_) * u_ + math.sin(r_) * v_, cp[1] - math.sin(r_) * u_ + math.cos(r_) * v_
             q = pplan.get(key(n[0]))
-            START[key(n[0])] = (q[1], q[2], q[0], q[6]) if q else (*llp(mx, my), n[0], {})
+            START[key(n[0])] = ((q[4][-1][1], q[4][-1][2]) if q[4] else (q[1], q[2])) + (q[0], q[6]) if q else (*llp(mx, my), n[0], {})
 # ---- a name's box on the picture, for its text, type size and letter spacing (journey.html's country styles)
 def boxof(text, size, ls):
     L = text.split('\n'); w = max(len(l) for l in L) * (0.62 * size + ls) / 2 + 2
@@ -277,11 +277,11 @@ for spec in CFG['names']:
             return OFF[i]
         n = len(IV); best = [None] * n
         for j in range(n):
-            f, e, i, v = IV[j]; cand = (v, None, None)
+            f, e, i, v = IV[j]; cand = (v, None, None, f)
             for k in range(j):
                 f2, e2, i2, v2 = IV[k]
                 if best[k] is None or (e2 > f and (i2 == i or f2 >= f or e2 >= e)): continue
-                if i2 == i: t = None; tot = best[k][0] + v
+                if i2 == i: t = None; tot = best[k][0] + v; ts = best[k][3]
                 else:
                     # (the one goes at a frame from which it is off the picture for the second it fades over, the other comes at
                     #  a frame before it is on the picture by that second: each fades only off the picture, and the two are never
@@ -292,7 +292,7 @@ for spec in CFG['names']:
                         #  goes there, the other comes there; or, if there's no such frame, the other comes in (faded in off the
                         #  picture) and slides in at one edge as the one slides out at another, the two on the picture together
                         #  half a second at most, each fading only off it (mitteler_rebbe's last view, Lubavitch to Haditch, Dec 20))
-                        lo2, hi2 = max(f, f2 + 60), min(e2, e - 60)
+                        lo2, hi2 = max(f, f2 + 60, best[k][3] + 120), min(e2, e - 60)   # (and a second at least after the one itself came: in order, Dec 20)
                         if hi2 <= lo2: continue
                         g = np.flatnonzero(inc[lo2:hi2] & off(i2)[lo2:hi2] & off(i)[lo2:hi2])
                         if len(g): t0 = lo2 + int(g[0]); t = (t0, t0)
@@ -305,16 +305,16 @@ for spec in CFG['names']:
                             if t is None: continue
                         # (each counted only for its own part: the one up to where it goes, the other from where it is named)
                         tn = t[1] + GL if t[0] == 'g' else t[1]; to_ = t[1] if t[0] == 'g' else t[0]
-                        tot = best[k][0] - v2 * max(0, e2 - to_) / max(1, e2 - f2) + v * max(0, e - tn) / max(1, e - f) - 20
-                        if tot > cand[0]: cand = (tot, k, t)
+                        ts = tn; tot = best[k][0] - v2 * max(0, e2 - to_) / max(1, e2 - f2) + v * max(0, e - tn) / max(1, e - f) - 20
+                        if tot > cand[0]: cand = (tot, k, t, ts)
                         continue
                     g1 = np.flatnonzero(inc[e2:min(NF, e2 + 900)] & off(i2)[e2:min(NF, e2 + 900)])
                     if not len(g1): continue
                     tB = e2 + int(g1[0]); lo = max(F0, f - 900)
                     g2 = np.flatnonzero(inc[lo:f - 60] & off(i)[lo:f - 60]) if f - 60 > lo else []
                     if not len(g2): continue
-                    tC = lo + int(g2[-1]); t = (tB, tC); tot = best[k][0] + v - 20
-                if tot > cand[0]: cand = (tot, k, t)
+                    tC = lo + int(g2[-1]); t = (tB, tC); tot = best[k][0] + v - 20; ts = tC
+                if tot > cand[0]: cand = (tot, k, t, ts)
             best[j] = cand
         if not IV and rf == 1: print(NAME, ': no spot works anywhere'); NOSPOT = True; break
         if not IV: gapf = [f for f in range(F0, F1, 60) if W8[f]]
