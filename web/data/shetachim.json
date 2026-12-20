@@ -3171,7 +3171,8 @@
   },
   {
    "id": "victoria",
-   "name": "Victoria",
+   "name": "Australia",
+   "short": "Aus.",
    "headShliach": "Chaim Tzvi Groner; Yoselle Gutnick",
    "capital": {
     "centerId": "117782",
@@ -3197,121 +3198,6 @@
      "city": "East St. Kilda",
      "lat": -37.86722,
      "lon": 145.00387
-    }
-   ],
-   "labelState": "AU-VIC"
-  },
-  {
-   "id": "brisbane",
-   "name": "Brisbane",
-   "short": "Bris.",
-   "headShliach": "Levi Jaffe",
-   "capital": {
-    "centerId": "118204",
-    "name": "Chabad Brisbane",
-    "city": "Brisbane",
-    "lat": -27.50705,
-    "lon": 153.10308
-   },
-   "capitals": [
-    {
-     "centerId": "118204",
-     "name": "Chabad Brisbane",
-     "city": "Brisbane",
-     "lat": -27.50705,
-     "lon": 153.10308
-    }
-   ]
-  },
-  {
-   "id": "north-queensland",
-   "name": "North Queensland",
-   "short": [
-    "N. Queensland",
-    "NQ"
-   ],
-   "headShliach": "Ari Rubin",
-   "capital": {
-    "centerId": "3345551",
-    "name": "Chabad of Northern Queensland",
-    "city": "Cairns",
-    "lat": -16.79097,
-    "lon": 145.68104
-   },
-   "capitals": [
-    {
-     "centerId": "3345551",
-     "name": "Chabad of Northern Queensland",
-     "city": "Cairns",
-     "lat": -16.79097,
-     "lon": 145.68104
-    }
-   ]
-  },
-  {
-   "id": "rara",
-   "name": "RARA",
-   "short": "RARA",
-   "headShliach": "Chabad of RARA",
-   "headTitle": "Leadership",
-   "capital": {
-    "centerId": "252052",
-    "name": "Chabad of Rural and Regional Australia",
-    "city": "Caulfield North",
-    "lat": -37.86901,
-    "lon": 145.00988
-   },
-   "capitals": [
-    {
-     "centerId": "252052",
-     "name": "Chabad of Rural and Regional Australia",
-     "city": "Caulfield North",
-     "lat": -37.86901,
-     "lon": 145.00988
-    }
-   ]
-  },
-  {
-   "id": "south-australia",
-   "name": "South Australia",
-   "short": "SA",
-   "headShliach": "Yossi Engel",
-   "capital": {
-    "centerId": "118614",
-    "name": "Chabad of South Australia",
-    "city": "Adelaide",
-    "lat": -34.91627,
-    "lon": 138.55885
-   },
-   "capitals": [
-    {
-     "centerId": "118614",
-     "name": "Chabad of South Australia",
-     "city": "Adelaide",
-     "lat": -34.91627,
-     "lon": 138.55885
-    }
-   ]
-  },
-  {
-   "id": "western-australia",
-   "name": "Western Australia",
-   "short": "WA",
-   "headShliach": "Shalom White",
-   "capital": {
-    "centerId": "273337",
-    "name": "Chabad of Western Australia",
-    "city": "Perth",
-    "lat": -31.8775,
-    "lon": 115.8935
-   },
-   "capitals": [
-    {
-     "centerId": "273337",
-     "name": "Chabad of Western Australia",
-     "city": "Perth",
-     "lat": -31.8775,
-     "lon": 115.8935
     }
    ]
   },
