@@ -206,7 +206,7 @@ for spec in CFG['names']:
     # (two rounds: the grid's spots first, then, where the name is still left off, spots much closer together on the very
     #  pictures it is left off on: a narrow free strip, the foot of mitteler_rebbe's last view between its towns and the
     #  caption, falls between the grid's spots, Dec 20)
-    SP = []; nc = 0; NOSPOT = False; CEN = {}
+    SP = []; nc = 0; NOSPOT = False; CEN = {}; ALT = {}
     for rf in range(2):
         for vi, var in enumerate(VAR):
             for (x, y) in cands[nc:]:
@@ -246,14 +246,27 @@ for spec in CFG['names']:
             one's land to the other's with both on the picture: the name glides from the one spot to the other ('moves'), as
             the Tchum HaMoshav goes along with the camera; at the frame the glide is shortest on the picture, where all the
             way it stays clear of the other names and inside its land, and the same text and size at both ends)"""
-            if VAR[SP[i][1]] != VAR[SP[i2][1]]: return None
             k_ = (i2, i, lo2, hi2)
             if k_ in GLC: return GLC[k_]
-            (x0, y0), (x1, y1) = SP[i2][0], SP[i][0]; HW, UP, DN = boxof(*VAR[SP[i][1]])
+            i_to = i
+            if VAR[SP[i][1]] != VAR[SP[i2][1]]:
+                # (the other spot in this one's form, where that fits there too: a glide keeps the name's text, and a zoom into
+                #  Mohilev took POLAND–LITHUANIA from two lines in the wide view to where only one-line spots had been checked, Dec 20)
+                kk = (SP[i][0], SP[i2][1])
+                if kk not in ALT:
+                    runs_, anyon_, whole_ = evaluate(SP[i][0][0], SP[i][0][1], VAR[SP[i2][1]])
+                    ALT[kk] = None
+                    if any(r[2] for r in runs_): SP.append((SP[i][0], SP[i2][1], runs_, anyon_, whole_)); ALT[kk] = len(SP) - 1
+                i_to = ALT[kk]
+                if i_to is None: GLC[k_] = None; return None
+            (x0, y0), (x1, y1) = SP[i2][0], SP[i_to][0]; HW, UP, DN = boxof(*VAR[SP[i_to][1]])
             X0, Y0 = scr(x0, y0); X1, Y1 = scr(x1, y1); res = None; bestd = 1e18
-            wo, wn = SP[i2][4], SP[i][4]
+            wo, wn = SP[i2][4], SP[i_to][4]
+            # (in the other form, it must be fine there from the glide on: one of its checked stretches running on to this one's end)
+            okr = [(f_, e_) for f_, e_, o_, v_ in SP[i_to][2] if o_]
             for tG in range(lo2, min(hi2, NF - GL), 3):
                 if not inc[tG] or not wo[tG] or not wn[min(NF - 1, tG + GL)]: continue
+                if i_to != i and not any(f_ <= tG + GL and e_ >= hi2 for f_, e_ in okr): continue
                 d = math.hypot(X1[tG] - X0[tG], Y1[tG] - Y0[tG])
                 if d >= bestd: continue
                 g = np.arange(tG, tG + GL); u = np.clip((g - tG) / GL, 0, 1); u = u * u * (3 - 2 * u)
@@ -263,13 +276,9 @@ for spec in CFG['names']:
                 # (inside its land: the middle and the two ends of the name)
                 land = GS[nev[tG]]; hw = HW / sz[g]
                 if not (shapely.contains_xy(land, mx, my).all() and shapely.contains_xy(land, mx - hw, my).all() and shapely.contains_xy(land, mx + hw, my).all()): continue
-                # (clear of the other names on the picture)
-                if len(OBn):
-                    rows = OBn[(OBn[:, 0] >= tG - STEPF) & (OBn[:, 0] < tG + GL)]
-                    if len(rows):
-                        fo = np.clip(rows[:, 0].astype(int), tG, tG + GL - 1) - tG
-                        if ((SXg[fo] - HW - 7.5 < rows[:, 3]) & (SXg[fo] + HW + 7.5 > rows[:, 1]) & (SYg[fo] - UP - 7.5 < rows[:, 4]) & (SYg[fo] + DN + 7.5 > rows[:, 2])).any(): continue
-                bestd = d; res = ('g', tG)
+                # (it may pass over other names on its way, as the page lets a gliding name do (the T'chum's glide): it only has to
+                #  start and end clear of them, which its two spots' own checks see to)
+                bestd = d; res = ('g', tG, i_to)
             if os.environ.get('DBGG'): print('  glide?', NAME, i2, i, lo2, hi2, res)
             GLC[k_] = res
             return res
@@ -325,8 +334,9 @@ for spec in CFG['names']:
             while j is not None: chain.append((IV[j], best[j][2])); j = best[j][1]
             chain.reverse(); ents = []   # each: [[spot, from], ...] (a glide to the next spot at its 'from'), its end
             for (f, e, i, v), t in chain:
-                if ents and ents[-1]['segs'][-1][0] == i: ents[-1]['e'] = e; continue
-                if t is not None and t[0] == 'g': ents[-1]['segs'].append([i, t[1]]); ents[-1]['e'] = e; continue
+                if ents and (ents[-1]['segs'][-1][0] == i or ents[-1].get('as') == i): ents[-1]['e'] = e; continue
+                if t is not None and t[0] == 'g':
+                    j_ = t[2] if len(t) > 2 else i; ents[-1]['segs'].append([j_, t[1]]); ents[-1]['e'] = e; ents[-1]['as'] = i if j_ != i else None; continue
                 if ents: ents[-1]['t'] = t[0]
                 ents.append({'segs': [[i, t[1] if t is not None else F0]], 'e': e, 't': None})
             # what it covers (where each spot is whole on the picture and its stretch is shown) and the boxes it takes
