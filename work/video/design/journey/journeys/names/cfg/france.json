@@ -6,7 +6,8 @@
    "fill": [
     "France"
    ],
-   "min": 0.04
+   "min": 0.04,
+   "until": "1940-06-28T00:00"
   },
   {
    "name": "ITALY",
