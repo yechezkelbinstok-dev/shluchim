@@ -5,6 +5,16 @@ Read this whole file before doing anything. It is kept short on purpose: only wh
 
 ## 0. Dec 19 (read first)
 
+### STATE Dec 20 (new machine; read first)
+- The old machine's disk was lost. Rebuilt: setup_workdir.sh + built/maps_1745_1813.tar + built/workdir_regen.tar (pip installs
+  listed in section Building). WORK = /tmp/claude-0/s/744041121381/scratchpad/jw (one build folder, design/).
+- Name runs: `bash journey/chain.sh PIECES...` (planclip2.sh per piece, pushes journeys/names/CLIP.json + log_CLIP.txt when done).
+  Started Dec 20: Part 1 (alter..frierdiker) and Part 2 (rr1930, poland, france, chicago, paris). Done and pushed so far:
+  alter_rebbe, mitteler_rebbe, rr1930. Known gaps: OTTOMAN EMPIRE at the Mohilev scene (no spot), mitteler_rebbe last view
+  52-73 s (RUSSIAN EMPIRE), SWITZERLAND in rr1930. Next: stills of each piece vs the old renders, fix gaps, render Part 1.
+- Not rebuilt yet: the Part 3 world map (world_sets.py + ukraine_sets.py with DeepStateMap history + world_borders.py; needs
+  tint_all.json, the old pieces' TINT dicts merged); the Modal login for renders (gone with the old machine).
+
 ### STATE Dec 19 night (read first)
 - Name pipeline: $S/jw/planclip2.sh CLIP (build, dumpdraw, plan, build, whys_all, plan again, buildchain2, namegaps).
   nameplan2.py now: camera turn (rot) in all mapping; PAD 7.5; hand-over = one spot leaves (off for its fade) while the next
