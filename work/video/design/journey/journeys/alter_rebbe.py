@@ -160,7 +160,7 @@ JOURNEY = {
   dict(text='The Alter Rebbe founds Chassidus Chabad', **{'from': '1772-02-01T00:00', 'to': '1772-07-01T00:00'}),
   # (ours: the first partition, which the map shows that day; in the owner's words, Dec 15: conquered, about the region)
   dict(text='Russia conquers Liozna and the land around it', **{'from': '1772-08-04T00:00', 'to': '1772-10-15T00:00'}),
-  dict(text='Yud-Tes Kislev: the Maggid is nistalek in Anipoli', **{'from': '1772-12-14T16:00', 'to': '1772-12-15T14:00'}),
+  dict(text='Yud-Tes Kislev: histalkus of the Maggid in Anipoli', **{'from': '1772-12-14T16:00', 'to': '1772-12-15T14:00'}),
   dict(text='His talmidim set up a vaad to lead the chassidim against the Misnagdim, and choose the Alter Rebbe to head it', **{'from': '1772-12-15T14:00', 'to': '1772-12-17T00:00'}),
   dict(text='Dovber, the Mitteler Rebbe, is born in Liozna to the Alter Rebbe and Rebbetzin Sterna', **{'from': '1773-11-23T16:00', 'to': '1773-11-24T15:00'}),
   dict(text='The Alter Rebbe and Reb Mendel Horodoker go to Vilna to make peace with the Vilna Gaon, who refuses to see them', **{'from': '1774-03-01T00:00', 'to': '1774-04-10T12:00'}),
@@ -188,7 +188,7 @@ JOURNEY = {
   dict(text="The Tzemach Tzedek marries Rebbetzin Chaya Mushka, the Mitteler Rebbe's daughter, in Liadi", **{'from': '1803-11-19T12:00', 'to': '1803-11-20T15:00'}),
   dict(text='Napoleon invades Russia. The Alter Rebbe backs the Czar: a French victory, he writes, would make Yidden richer but cut their hearts off from Hashem', **{'from': '1812-06-23T18:00', 'to': '1812-08-01T00:00'}),
   dict(text='As the French close in on Liadi, he flees east with 300 families, having his house burned so nothing of his is left for Napoleon', **{'from': '1812-08-04T00:00', 'to': '1812-08-15T12:00'}),
-  dict(text='Chof-Daled Teves: the Alter Rebbe is nistalek on the road, in the village of Piena. He is buried in Haditch', **{'from': '1812-12-27T00:00', 'to': '1813-01-02T12:00'}),
+  dict(text='Chof-Daled Teves: histalkus of the Alter Rebbe on the road, in the village of Piena. He is buried in Haditch', **{'from': '1812-12-27T00:00', 'to': '1813-01-02T12:00'}),
  ],
  'views': {'birth': (26.0, 46.6, 32.2, 55.4, 0.64), 'home': (29.7, 54.32, 31.9, 55.52, 2.2), 'close': (29.78, 54.6, 30.98, 55.35, 3.0),
            'mezritch': (26.0, 50.6, 31.0, 54.6, 0.63), 'wide': (17.0, 48.6, 33.0, 56.6, 0.8), 'anipoli': (26.3, 50.5, 31.3, 54.5, 0.8),

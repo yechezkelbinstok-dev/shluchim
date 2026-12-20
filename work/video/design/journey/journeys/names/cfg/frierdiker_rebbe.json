@@ -1,4 +1,5 @@
 {"prev": "rashab", "names": [
+ {"name": "RUSSIA", "fill": ["Russian Empire"], "until": "1922-12-30T12:00"},
  {"name": "SOVIET UNION", "fill": ["Russian Empire"], "from": "1922-12-30T12:00", "two": "SOVIET\nUNION"},
  {"name": "POLAND", "fill": ["Second Polish Republic"], "min": 0.03},
  {"name": "GERMANY", "fill": ["Kingdom of Prussia"], "min": 0.03},

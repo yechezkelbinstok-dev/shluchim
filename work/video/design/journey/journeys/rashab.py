@@ -111,7 +111,7 @@ JOURNEY = {
   dict(text='With the German army approaching, the Rebbe Rashab leaves Lubavitch with his family, the Frierdiker Rebbe among them', **{'from': '1915-10-24T11:00', 'to': '1915-10-25T19:00'}),
   dict(text='The community of Rostov invites him to live there, and he accepts', **{'from': '1915-10-27T06:00', 'to': '1915-11-02T08:00'}),
   dict(text='He arrives in Rostov, and settles there', **{'from': '1915-11-03T10:30', 'to': '1915-11-04T00:00'}),
-  dict(text='Beis Nissan: the Rebbe Rashab is nistalek in Rostov, where he is buried', **{'from': '1920-03-21T06:00', 'to': '1920-03-22T00:00'}),
+  dict(text='Beis Nissan: histalkus of the Rebbe Rashab in Rostov, where he is buried', **{'from': '1920-03-21T06:00', 'to': '1920-03-22T00:00'}),
  ],
  # (the camera: on Lubavitch, as maharash leaves it, until 1915; out to the war for the summer's advance; out of it, as
  # the army nears, (Dec 18) wide over the way to Orel as he leaves, the caption over the ride; in on Orel once there; wide over

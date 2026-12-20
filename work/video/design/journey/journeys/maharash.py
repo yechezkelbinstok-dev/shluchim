@@ -51,7 +51,7 @@ JOURNEY = {
   dict(text="The Rebbe Maharash, the Tzemach Tzedek's youngest son, takes on the nesius in Lubavitch", **{'from': '1866-05-01T00:00', 'to': '1866-08-01T00:00'}),
   dict(text='The Rebbe Rashab marries Rebbetzin Shterna Sarah', **{'from': '1875-09-11T06:00', 'to': '1875-09-11T18:00'}),
   dict(text="The Frierdiker Rebbe is born in Lubavitch, the Rebbe Rashab's only son", **{'from': '1880-06-21T06:00', 'to': '1880-06-21T18:00'}),
-  dict(text='Yud-Gimmel Tishrei: the Rebbe Maharash is nistalek in Lubavitch. He is buried beside the Tzemach Tzedek in his ohel', **{'from': '1882-09-26T06:00', 'to': '1882-09-27T00:00'}),
+  dict(text='Yud-Gimmel Tishrei: histalkus of the Rebbe Maharash in Lubavitch. He is buried beside the Tzemach Tzedek in his ohel', **{'from': '1882-09-26T06:00', 'to': '1882-09-27T00:00'}),
  ],
  # (the camera: where tzemach_tzedek leaves it, on Lubavitch, all along)
  'views': {'lub': (29.4, 54.5, 31.8, 55.7, 2.0)},

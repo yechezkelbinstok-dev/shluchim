@@ -99,7 +99,7 @@ JOURNEY = {
   # Education"); the day of its outcome is not given)
   dict(text='Yidden across Russia fast and daven for him, and in the end the government gives in. The ban on Chassidus is dropped, and the decree forcing secular studies on Jewish children is cancelled', **{'from': '1843-07-25T00:00', 'to': '1843-08-20T00:00'}),
   dict(text='The Rebbe Rashab is born in Lubavitch to the Rebbe Maharash and Rebbetzin Rivkah', **{'from': '1860-11-05T06:00', 'to': '1860-11-05T15:00'}),
-  dict(text='Yud-Gimmel Nissan: the Tzemach Tzedek is nistalek in Lubavitch, where he is buried', **{'from': '1866-03-29T06:00', 'to': '1866-03-30T00:00'}),
+  dict(text='Yud-Gimmel Nissan: histalkus of the Tzemach Tzedek in Lubavitch, where he is buried', **{'from': '1866-03-29T06:00', 'to': '1866-03-30T00:00'}),
  ],
  # (the camera: from mitteler_rebbe's last picture to Lubavitch in the year and a half before the first caption; out to the
  # way to Peterburg before he sets out, so it holds still under the caption that calls him there as he goes; in on Peterburg

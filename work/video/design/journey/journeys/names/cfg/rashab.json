@@ -1,4 +1,6 @@
 {"prev": "maharash", "names": [
+ {"name": "RUSSIAN EMPIRE", "fill": ["Russian Empire"], "until": "1917-03-15T12:00", "two": "RUSSIAN\nEMPIRE"},
+ {"name": "RUSSIA", "fill": ["Russian Empire"], "from": "1917-03-15T12:00"},
  {"name": "GERMAN EMPIRE", "fill": ["Kingdom of Prussia"], "two": "GERMAN\nEMPIRE", "min": 0.04},
  {"name": "AUSTRIA-HUNGARY", "fill": ["Austria", "Kingdom of Hungary"], "two": "AUSTRIA-\nHUNGARY", "min": 0.04},
  {"name": "ROMANIA", "fill": ["Kingdom of Romania"], "min": 0.03}
