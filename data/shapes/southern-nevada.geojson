@@ -5,31 +5,195 @@
    "type": "Feature",
    "properties": {
     "name": "Southern Nevada",
-    "source": "Southern Nevada (owner, Dec 7: \"I don't like the new border because it's not a straight line. I feel like a straight line would be better\"; Dec 19: \"I don't love the current harlig Cunin line because the pointy part is way too close to northern Nevada situation which kinda makes no sense\"): below a straight line from the California border at 37.95°N (118.50°W) to the Utah border at 38.75°N, tilted so its western corner is far from Northern Nevada's Douglas County (the old line, 38.5°N flat, met California about 20 km south of it) and less sharp. Las Vegas, Pahrump, Tonopah, Goldfield, Beatty, Caliente, Pioche and Mesquite are south of it; Hawthorne, Mina, Ely, Fallon, Carson City, Reno and Lake Tahoe north. No Chabad house lies between the old line and the new. Chabad activity found outside the houses (Dec 7) is on the right side either way: Pahrump from Las Vegas (Rabbi Levi Wilhelm); Fernley, Fallon, Incline Village and the Carson Valley from Reno and Carson City. The shape runs on over California and Utah, which it never cuts: only Nevada's own land (US-NV) is."
+    "source": "Southern Nevada (owner, Dec 7: \"I don't like the new border because it's not a straight line. I feel like a straight line would be better\"; Dec 19: \"I don't love the current harlig Cunin line because the pointy part is way too close to northern Nevada situation which kinda makes no sense\"; Dec 20: \"It's still horrendously sharp. I don't like the overall sharp shape, so fix that\"): below a rounded line that leaves the California border at 37.70°N (118.16°W) square to it, heading northeast, and bends round to meet the Utah border level at 38.75°N (a cubic curve, tangents 150 km and 160 km long), so the western end is a right angle, not a point, and far from Northern Nevada's Douglas County. Las Vegas, Pahrump, Tonopah, Goldfield, Beatty, Caliente, Pioche and Mesquite are south of it; Hawthorne, Mina, Gabbs, Ely, Fallon, Carson City, Reno and Lake Tahoe north. No Chabad house lies between any of the lines tried (38.5°N flat, Dec 7; 37.95°N to 38.75°N straight, Dec 19; this one). Chabad activity found outside the houses (Dec 7) is on the right side either way: Pahrump from Las Vegas (Rabbi Levi Wilhelm); Fernley, Fallon, Incline Village and the Carson Valley from Reno and Carson City. The shape runs on over California and Utah, which it never cuts: only Nevada's own land (US-NV) is."
    },
    "geometry": {
     "type": "Polygon",
     "coordinates": [
      [
       [
-       -120.3,
-       37.6271
+       -118.6309,
+       37.307
       ],
       [
-       -120.3,
-       34.8
+       -118.1571,
+       37.6998
+      ],
+      [
+       -118.0689,
+       37.7718
+      ],
+      [
+       -117.9807,
+       37.8402
+      ],
+      [
+       -117.8925,
+       37.9059
+      ],
+      [
+       -117.8043,
+       37.968
+      ],
+      [
+       -117.7161,
+       38.0265
+      ],
+      [
+       -117.6279,
+       38.0832
+      ],
+      [
+       -117.5397,
+       38.1363
+      ],
+      [
+       -117.4515,
+       38.1858
+      ],
+      [
+       -117.3615,
+       38.2335
+      ],
+      [
+       -117.2733,
+       38.2785
+      ],
+      [
+       -117.1833,
+       38.3199
+      ],
+      [
+       -117.0933,
+       38.3595
+      ],
+      [
+       -117.0033,
+       38.3964
+      ],
+      [
+       -116.9115,
+       38.4315
+      ],
+      [
+       -116.8197,
+       38.4639
+      ],
+      [
+       -116.7261,
+       38.4936
+      ],
+      [
+       -116.6325,
+       38.5215
+      ],
+      [
+       -116.5389,
+       38.5476
+      ],
+      [
+       -116.4435,
+       38.571
+      ],
+      [
+       -116.3463,
+       38.5935
+      ],
+      [
+       -116.2473,
+       38.6133
+      ],
+      [
+       -116.1483,
+       38.6313
+      ],
+      [
+       -116.0475,
+       38.6484
+      ],
+      [
+       -115.9449,
+       38.6628
+      ],
+      [
+       -115.8423,
+       38.6763
+      ],
+      [
+       -115.7361,
+       38.6889
+      ],
+      [
+       -115.6299,
+       38.6997
+      ],
+      [
+       -115.5201,
+       38.7087
+      ],
+      [
+       -115.4103,
+       38.7168
+      ],
+      [
+       -115.2969,
+       38.724
+      ],
+      [
+       -115.1835,
+       38.7303
+      ],
+      [
+       -115.0665,
+       38.7348
+      ],
+      [
+       -114.9477,
+       38.7393
+      ],
+      [
+       -114.8271,
+       38.7429
+      ],
+      [
+       -114.7029,
+       38.7456
+      ],
+      [
+       -114.5769,
+       38.7474
+      ],
+      [
+       -114.4491,
+       38.7483
+      ],
+      [
+       -114.3195,
+       38.7492
+      ],
+      [
+       -114.1863,
+       38.7501
+      ],
+      [
+       -114.0495,
+       38.7501
+      ],
+      [
+       -113.8,
+       38.7501
       ],
       [
        -113.8,
        34.8
       ],
       [
-       -113.8,
-       38.7948
+       -118.6309,
+       34.8
       ],
       [
-       -120.3,
-       37.6271
+       -118.6309,
+       37.307
       ]
      ]
     ]

@@ -909,6 +909,11 @@ Owner, Dec 9: "WHY IS YOUR PROGRESS SO SHIT ... FIND ANYTHING ... BATCHES AND 20
   rough on common names) went medium → low with a note. TRI years now: 829 medium, 388 low (Dec 10: all low, see Round 7).
 
 ## ▶ Dec 7: Southern Nevada a shetach of its own, Shea Harlig: Nevada south of 38.5°N (LIVE)
+- Dec 20, the line rounded (owner: "It's still horrendously sharp. I don't like the overall sharp shape, so fix that"):
+  it leaves the California border at 37.7°N square to it, heading northeast, and bends round to meet the Utah border
+  level at 38.75°N (a cubic curve, tangents 150 and 160 km), so the western end is a right angle, not a point. Same
+  towns each side, no house moves. Patched by hand the same way (scratchpad patch2.py: the Dec 19 straight arc swapped
+  for the 41-point curve, from the pre-Dec-19 files); the shape file carries the same curve.
 - Dec 19, the line tilted (owner: "the pointy part is way too close to northern Nevada situation which kinda makes no
   sense"): now a straight line from the California border at 37.95°N to the Utah border at 38.75°N, so the western
   corner sits level with Mammoth Lakes, far from Douglas County, and is less sharp; Tonopah and Pioche stay south,
