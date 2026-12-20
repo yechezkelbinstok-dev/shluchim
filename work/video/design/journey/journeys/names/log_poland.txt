@@ -1,29 +1,66 @@
 == poland build 1
-exit 1
+exit 0
 == poland plan 1
+  (POLAND: 702 closer spots tried where it is left off)
+POLAND: named 55 of the 67 s it is a good part of the picture; left off at 0.0-4.4s, 4.8-12.8s
+  (GERMANY: 217 closer spots tried where it is left off)
+GERMANY: named 3 of the 7 s it is a good part of the picture; left off at 0.0-3.4s
 Traceback (most recent call last):
-  File "/home/user/shetachim/work/video/design/journey/nameplan2.py", line 16, in <module>
-    C = json.load(open(f'out/{CLIP}_clip.json')); CV = json.load(open(f"out/{C['canvas']}.json"))
-                  ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: 'out/poland_clip.json'
+  File "/home/user/shetachim/work/video/design/journey/nameplan2.py", line 315, in <module>
+    if t is None: t = glide(i2, i, lo2, hi2)
+                      ~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/user/shetachim/work/video/design/journey/nameplan2.py", line 281, in glide
+    bestd = d; res = ('g', tG, i_to)
+            ^
+UnboundLocalError: cannot access local variable 'd' where it is not associated with a value
 == poland plan 2
+  (POLAND: 702 closer spots tried where it is left off)
+POLAND: named 55 of the 67 s it is a good part of the picture; left off at 0.0-4.4s, 4.8-12.8s
+  (GERMANY: 217 closer spots tried where it is left off)
+GERMANY: named 3 of the 7 s it is a good part of the picture; left off at 0.0-3.4s
 Traceback (most recent call last):
-  File "/home/user/shetachim/work/video/design/journey/nameplan2.py", line 16, in <module>
-    C = json.load(open(f'out/{CLIP}_clip.json')); CV = json.load(open(f"out/{C['canvas']}.json"))
-                  ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: 'out/poland_clip.json'
+  File "/home/user/shetachim/work/video/design/journey/nameplan2.py", line 315, in <module>
+    if t is None: t = glide(i2, i, lo2, hi2)
+                      ~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/user/shetachim/work/video/design/journey/nameplan2.py", line 281, in glide
+    bestd = d; res = ('g', tG, i_to)
+            ^
+UnboundLocalError: cannot access local variable 'd' where it is not associated with a value
 == poland
-exit 1
-sed: can't read out/drawcheck_poland.txt: No such file or directory
-Traceback (most recent call last):
-  File "/tmp/claude-0/s/744041121381/scratchpad/jw/design/capspeed.py", line 4, in <module>
-    c=json.load(open(f'out/{clip}_clip.json')); D=c['frames']['date']
-                ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: 'out/poland_clip.json'
-cat: out/poland_lastnames.json: No such file or directory
-lastnames:  
-Traceback (most recent call last):
-  File "/home/user/shetachim/work/video/design/journey/namegaps.py", line 9, in <module>
-    C = json.load(open(f'out/{CLIP}_clip.json')); DR = {d['f']: d for d in json.load(open(f'out/draw_{CLIP}.json'))}
-                  ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: 'out/poland_clip.json'
+exit 0
+  others: Berlin -> Paris rail 1032 km, 7.38-11.05s
+poland: 3 name fades/pops on the picture, 0 dot fades/pops
+6.87-7.80s  NAZI GERMANY (country) name 0.00->1.00 on [its date, plan, date/caption, size] at 1373,308
+67.43-68.37s  NAZI-OCCUPIED POLAND (country) name 0.00->1.00 on [its date, plan, date/caption, size] at 1042,691
+67.53-67.92s  POLAND (country) name 1.00->0.00 on [plan] at 1176,519
+
+names changing size on the picture (seconds, smallest, largest):
+Warsaw: 1.9 s, 1.00-1.30
+Riga: 1.0 s, 1.00-1.30
+Otvotsk: 1.0 s, 1.00-1.30
+
+names left cut off at an edge, the map still (0):
+
+names the route runs through (0):
+
+the route behind the date's or the caption's text (1):
+92.15-98.10s  the caption
+
+stops not named while he is there (2):
+0.00-5.52s  Riga (place) named 82% of the time, from zoom 3.6
+5.53-17.05s  Riga (place) named 28% of the time, from zoom 2.6
+lastnames: ["Boston","New York","Trenton","UNITED\nSTATES"] {"Boston":0,"New York":0,"Trenton":0}
+Germany (GERMANY): on the picture at 42 samples, unnamed at 42: 0.0-36.0s, 46.0-90.0s
+Poland (POLAND): on the picture at 37 samples, unnamed at 8: 0.0-4.0s, 68.0-76.0s
+Soviet Union (SOVIET UNION): on the picture at 36 samples, unnamed at 0: 
+Sweden (SWEDEN): on the picture at 10 samples, unnamed at 0: 
+Norway (NORWAY): on the picture at 6 samples, unnamed at 0: 
+Finland (FINLAND): on the picture at 5 samples, unnamed at 0: 
+France (FRANCE): on the picture at 4 samples, unnamed at 0: 
+United Kingdom (UNITED KINGDOM): on the picture at 4 samples, unnamed at 0: 
+United States of America (UNITED STATES OF AMERICA): on the picture at 4 samples, unnamed at 4: 108.0-114.0s
+Latvia (LATVIA): on the picture at 3 samples, unnamed at 0: 
+Lithuania (LITHUANIA): on the picture at 3 samples, unnamed at 0: 
+Canada (CANADA): on the picture at 2 samples, unnamed at 2: 106.0-108.0s
+General Government (GENERAL GOVERNMENT): on the picture at 1 samples, unnamed at 1: 76.0-76.0s
+British Colonial Empire (BRITISH COLONIAL EMPIRE): on the picture at 1 samples, unnamed at 1: 106.0-106.0s
