@@ -1,29 +1,41 @@
 == paris build 1
-exit 1
+exit 0
 == paris plan 1
-Traceback (most recent call last):
-  File "/home/user/shetachim/work/video/design/journey/nameplan2.py", line 16, in <module>
-    C = json.load(open(f'out/{CLIP}_clip.json')); CV = json.load(open(f"out/{C['canvas']}.json"))
-                  ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: 'out/paris_clip.json'
+FRANCE: named 22 of the 22 s it is a good part of the picture; left off at none
+GERMANY : not a good part of the picture anywhere
+  (UNITED STATES: 2794 closer spots tried where it is left off)
+UNITED STATES: named 10 of the 19 s it is a good part of the picture; left off at 4.8-12.5s
+  (SWITZERLAND: 44 closer spots tried where it is left off)
+SWITZERLAND : no spot works anywhere
+  (UNITED KINGDOM: 37 closer spots tried where it is left off)
+UNITED KINGDOM: named 2 of the 2 s it is a good part of the picture; left off at none
+wrote /home/user/shetachim/work/video/design/journey/journeys/names/paris.json
 == paris plan 2
-Traceback (most recent call last):
-  File "/home/user/shetachim/work/video/design/journey/nameplan2.py", line 16, in <module>
-    C = json.load(open(f'out/{CLIP}_clip.json')); CV = json.load(open(f"out/{C['canvas']}.json"))
-                  ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: 'out/paris_clip.json'
+FRANCE: named 22 of the 22 s it is a good part of the picture; left off at none
+GERMANY : not a good part of the picture anywhere
+  (UNITED STATES: 2794 closer spots tried where it is left off)
+UNITED STATES: named 10 of the 19 s it is a good part of the picture; left off at 4.8-12.5s
+  (SWITZERLAND: 44 closer spots tried where it is left off)
+SWITZERLAND : no spot works anywhere
+  (UNITED KINGDOM: 37 closer spots tried where it is left off)
+UNITED KINGDOM: named 2 of the 2 s it is a good part of the picture; left off at none
+wrote /home/user/shetachim/work/video/design/journey/journeys/names/paris.json
 == paris
-exit 1
-sed: can't read out/drawcheck_paris.txt: No such file or directory
-Traceback (most recent call last):
-  File "/tmp/claude-0/s/744041121381/scratchpad/jw/design/capspeed.py", line 4, in <module>
-    c=json.load(open(f'out/{clip}_clip.json')); D=c['frames']['date']
-                ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: 'out/paris_clip.json'
-cat: out/paris_lastnames.json: No such file or directory
-lastnames:  
-Traceback (most recent call last):
-  File "/home/user/shetachim/work/video/design/journey/namegaps.py", line 9, in <module>
-    C = json.load(open(f'out/{CLIP}_clip.json')); DR = {d['f']: d for d in json.load(open(f'out/draw_{CLIP}.json'))}
-                  ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: 'out/paris_clip.json'
+exit 0
+paris: 0 name fades/pops on the picture, 0 dot fades/pops
+
+names changing size on the picture (seconds, smallest, largest):
+
+names left cut off at an edge, the map still (0):
+
+names the route runs through (0):
+
+the route behind the date's or the caption's text (0):
+
+stops not named while he is there (2):
+0.00-4.58s  Chicago (place) named 79% of the time, from zoom 3.0
+4.60-10.25s  Chicago (place) named 0% of the time, from zoom 3.0
+lastnames: ["Boston","New York","Philadelphia","UNITED\nSTATES"] {"Boston":0,"New York":1,"Philadelphia":0}
+French Third Republic (FRENCH THIRD REPUBLIC): on the picture at 11 samples, unnamed at 11: 16.0-36.0s
+United States of America (UNITED STATES OF AMERICA): on the picture at 9 samples, unnamed at 9: 0.0-10.0s, 44.0-48.0s
+British Colonial Empire (BRITISH COLONIAL EMPIRE): on the picture at 6 samples, unnamed at 6: 0.0-4.0s, 12.0-12.0s, 40.0-42.0s
