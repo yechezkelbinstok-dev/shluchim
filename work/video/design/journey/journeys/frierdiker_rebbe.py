@@ -54,14 +54,14 @@ JOURNEY = {
           'United Kingdom': '#dfe6d4'},
  'networks': RAIL, 'box': (18, 44, 46, 61),
  'places': {'Rostov': (39.72, 47.23), 'Kharkov': (36.23, 49.99), 'Kursk': (36.19, 51.73), 'Orel': (36.07, 52.97), 'Tula': (37.62, 54.19),
-            'Moskva': (37.62, 55.75), 'Tver': (35.9, 56.86), 'Bologoye': (34.05, 57.88), 'Leningrad': (30.315, 59.939),
+            'Moscow': (37.62, 55.75), 'Tver': (35.9, 56.86), 'Bologoye': (34.05, 57.88), 'Leningrad': (30.315, 59.939),
             'Rybinsk': (38.83, 58.05), 'Yaroslavl': (39.89, 57.63), 'Kostroma': (40.926, 57.768),
             'Pskov': (28.33, 57.82), 'Ostrov': (28.354, 57.344), 'Ritupe': (28.072, 57.154), 'Rezekne': (27.333, 56.51), 'Krustpils': (25.86, 56.51),
             'Riga': (24.11, 56.95)},
  'towns_add': [('Yekaterinoslav', 35.04, 48.46, 1)],
- 'unlabelled': ['Kharkov', 'Kursk', 'Orel', 'Tula', 'Moskva', 'Tver', 'Bologoye', 'Rybinsk', 'Yaroslavl', 'Pskov', 'Ostrov', 'Ritupe', 'Rezekne',
+ 'unlabelled': ['Kharkov', 'Kursk', 'Orel', 'Tula', 'Moscow', 'Tver', 'Bologoye', 'Rybinsk', 'Yaroslavl', 'Pskov', 'Ostrov', 'Ritupe', 'Rezekne',
                 'Krustpils'],
- 'through': ['Kharkov', 'Moskva'],
+ 'through': ['Kharkov', 'Moscow'],
  'rename': {'Petersburg': 'Leningrad'},
  'start': '1920-03-21T12:00',
  # (the film's join: rashab's last picture, close on Rostov)
@@ -73,8 +73,8 @@ JOURNEY = {
  'legs': [
   # (by Taganrog and the Donets line to Kharkov, as the Kursk-Kharkov-Azov railway ran; the hours on the way are ours)
   dict(a='Rostov', b='Kharkov', trip='1924', mode='rail', dep='1924-06-03T12:00', arr='1924-06-04T02:00'),
-  dict(a='Kharkov', b='Moskva', trip='1924', mode='rail', via=['Kursk', 'Orel', 'Tula'], dep='1924-06-04T02:00', arr='1924-06-04T18:00'),
-  dict(a='Moskva', b='Leningrad', trip='1924', mode='rail', via=['Tver', 'Bologoye'], dep='1924-06-04T20:00', arr='1924-06-05T10:00'),
+  dict(a='Kharkov', b='Moscow', trip='1924', mode='rail', via=['Kursk', 'Orel', 'Tula'], dep='1924-06-04T02:00', arr='1924-06-04T18:00'),
+  dict(a='Moscow', b='Leningrad', trip='1924', mode='rail', via=['Tver', 'Bologoye'], dep='1924-06-04T20:00', arr='1924-06-05T10:00'),
   # (on his way as the Gimmel Tammuz caption comes up, the caption running on after he is there: the owner, Dec 19, "do it
   #  instead like the journey to kostroma AS HE FUCKING MOVES TO THERE don't wait till after the caption is there for a bit")
   dict(a='Leningrad', b='Kostroma', mode='rail', via=['Bologoye', 'Rybinsk', 'Yaroslavl'], dep='1927-07-03T19:30', arr='1927-07-04T21:00', ride=3.0, ease=True),
@@ -90,10 +90,10 @@ JOURNEY = {
  #  Warsaw, 14 Kislev 5689; with the Rebbetzin from Riga to Berlin, 10 Shevat 5689. The days of the Berlin trip of 1928, of the
  #  trip to Warsaw and of the way back to Riga are not recorded (ours: mid-March, the week before the wedding, mid-December)
  'others': [dict(places={'Yekaterinoslav': (35.04, 48.46), 'Kharkov': (36.23, 49.99), 'Kursk': (36.19, 51.73), 'Orel': (36.07, 52.97),
-                         'Tula': (37.62, 54.19), 'Moskva': (37.62, 55.75), 'Tver': (35.9, 56.86), 'Bologoye': (34.05, 57.88), 'Leningrad': (30.315, 59.939),
+                         'Tula': (37.62, 54.19), 'Moscow': (37.62, 55.75), 'Tver': (35.9, 56.86), 'Bologoye': (34.05, 57.88), 'Leningrad': (30.315, 59.939),
                          'Pskov': (28.33, 57.82), 'Ostrov': (28.354, 57.344), 'Ritupe': (28.072, 57.154), 'Rezekne': (27.333, 56.51),
                          'Krustpils': (25.86, 56.51), 'Riga': (24.11, 56.95)},
-                 legs=[dict(a='Yekaterinoslav', b='Leningrad', mode='rail', via=['Kharkov', 'Kursk', 'Orel', 'Tula', 'Moskva', 'Tver', 'Bologoye'],
+                 legs=[dict(a='Yekaterinoslav', b='Leningrad', mode='rail', via=['Kharkov', 'Kursk', 'Orel', 'Tula', 'Moscow', 'Tver', 'Bologoye'],
                             dep='1927-10-19T10:00', arr='1927-10-21T08:00'),
                        # (on the Frierdiker Rebbe's line to Riga: his dot along it, no second line over it)
                        dict(a='Leningrad', b='Riga', mode='rail', via=['Pskov', 'Ostrov', 'Ritupe', 'Rezekne', 'Krustpils'], dep='1927-10-25T08:00', arr='1927-10-26T03:00')],
@@ -214,5 +214,5 @@ JOURNEY = {
  # (the Chabad capital, drawn biggest: Rostov, then Leningrad from when he settles there, then Riga)
  'hq': [('1920-03-21T00:00', 'Rostov'), ('1924-06-05T10:00', 'Leningrad'), ('1927-10-21T10:00', 'Riga')],
  'importance': ['Rostov', 'Leningrad', 'Kostroma', 'Riga'],
- 'tiers': {'Lubavitch': 'mid', 'Liozna': 'mid', 'Vitebsk': 'mid', 'Liadi': 'mid', 'Moskva': 'mid', 'Leningrad': 'mid'},
+ 'tiers': {'Lubavitch': 'mid', 'Liozna': 'mid', 'Vitebsk': 'mid', 'Liadi': 'mid', 'Moscow': 'mid', 'Leningrad': 'mid'},
 }

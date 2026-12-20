@@ -72,5 +72,5 @@ JOURNEY = {
  # (the Chabad capital, drawn biggest: Lubavitch)
  'hq': [('1866-03-29T00:00', 'Lubavitch')],
  'importance': ['Lubavitch'],
- 'tiers': {'Lubavitch': 'mid', 'Liozna': 'mid', 'Vitebsk': 'mid', 'Liadi': 'mid', 'Moskva': 'mid', 'Peterburg': 'mid'},
+ 'tiers': {'Lubavitch': 'mid', 'Liozna': 'mid', 'Vitebsk': 'mid', 'Liadi': 'mid', 'Moscow': 'mid', 'Peterburg': 'mid'},
 }

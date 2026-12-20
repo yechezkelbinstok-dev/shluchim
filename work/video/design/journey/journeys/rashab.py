@@ -180,6 +180,6 @@ JOURNEY = {
  # (the Chabad capital, drawn biggest: Lubavitch, then Rostov from when he settles there)
  'hq': [('1882-09-26T00:00', 'Lubavitch'), ('1915-11-03T10:00', 'Rostov')],
  'importance': ['Lubavitch', 'Rostov', 'Orel'],
- 'tiers': {'Nikolaev': 'mid', 'Yekaterinoslav': 'mid', 'Lubavitch': 'mid', 'Liozna': 'mid', 'Vitebsk': 'mid', 'Liadi': 'mid', 'Moskva': 'mid', 'Peterburg': 'mid'},
+ 'tiers': {'Nikolaev': 'mid', 'Yekaterinoslav': 'mid', 'Lubavitch': 'mid', 'Liozna': 'mid', 'Vitebsk': 'mid', 'Liadi': 'mid', 'Moscow': 'mid', 'Peterburg': 'mid'},
  'small': ['Orel'],
 }

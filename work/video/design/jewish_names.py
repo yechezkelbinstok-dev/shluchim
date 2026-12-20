@@ -5,7 +5,10 @@
 # stays Warsaw (not Varsha); they say Otvotsk.
 JEWISH = {
     'Petersburg': 'Peterburg', 'St Petersburg': 'Peterburg', 'Saint Petersburg': 'Peterburg',
-    'Moscow': 'Moskva', 'Kopys': 'Kopust', 'Mstislavl': 'Amtchislav',
+    # (Moscow, as chassidim say it in English: the owner, Dec 20, "Moscow"; maps built with Moskva get it back by name)
+    'Moskva': 'Moscow', 'Kopys': 'Kopust', 'Mstislavl': 'Amtchislav',
+    # (the owner, Dec 20: Breslov, not Bratslav)
+    'Bratslav': 'Breslov', 'Bracław': 'Breslov',
     'Polotsk': 'Polotzk', 'Slutsk': 'Slutzk', 'Lutsk': 'Lutzk', 'Korets': 'Koretz', 'Kremenets': 'Kremenitz',
     'Kamenets': 'Kaminetz', 'Rechitsa': 'Rechitza', 'Yanovichi': 'Yanovitch', 'Babinovichi': 'Babinovitch',
     'Chernigov': 'Tchernigov', 'Otwock': 'Otvotsk', 'Nezhin': 'Niezhin', 'Ekaterinoslav': 'Yekaterinoslav',

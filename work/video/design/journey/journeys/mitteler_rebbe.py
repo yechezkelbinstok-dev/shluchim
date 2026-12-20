@@ -130,7 +130,7 @@ JOURNEY = {
            # (Homel right: the road runs north and south through it; named as the Alter Rebbe's clip leaves it, then, from when
            # it is off the picture in 1813, no name until his first trip there, 1823: just under the home view, it peeked in
            # each time the camera moved, and its name would only stand cut off there)
-          'Homel': [('1812-12-27T00:00', 0), ('1813-08-05T00:00', -1), ('1826-06-01T00:00', 0)], 'Bratslav': 0, 'Vitebsk': 3,
+          'Homel': [('1812-12-27T00:00', 0), ('1813-08-05T00:00', -1), ('1826-06-01T00:00', 0)], 'Breslov': 0, 'Vitebsk': 3,
           # (Kremenchug to the left: the road of 1813 leaves it to the north-east, through a name on the right)
           'Kremenchug': 1},
  # (as on alter_rebbe's last picture: RUSSIAN EMPIRE north of Moskva, off this clip's views, until the journey west of 1825, when it
@@ -165,6 +165,6 @@ JOURNEY = {
  #  (in the middle size it came in larger at the join, Dec 15); the middle size for Liozna and
  #  Liadi, the capitals before, Vitebsk, where he is held and questioned in 1825-26, and Lubavitch before it is the capital; the
  #  regular size for the towns he goes to say maamarim, the towns of the trip to the doctors, and Niezhin, where he passes away)
- 'tiers': {'Lubavitch': 'mid', 'Liozna': 'mid', 'Vitebsk': 'mid', 'Liadi': 'mid', 'Moskva': 'mid'},
+ 'tiers': {'Lubavitch': 'mid', 'Liozna': 'mid', 'Vitebsk': 'mid', 'Liadi': 'mid', 'Moscow': 'mid'},
  'small': ['Niezhin', 'Homel', 'Shklov', 'Kremenchug'],
 }
