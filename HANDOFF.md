@@ -31,6 +31,22 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
 
 **No deploy checks after research pushes (owner, Dec 8: "I don't want you to be checking every time now. Page deploying ... I don't want that to become a new step of the research").** Push and report; don't poll GitHub Actions or Pages.
 
+## ▶ Dec 20: Chabad Georgetown's directors; Rabbi Yudi Steiner (GW) not moved to Maryland (open)
+- Owner: Georgetown "doesn't have names because there was politics ... I think steiner and then Kaplan came in against
+  Levi shemtov ... and let steiner be under him so steiner is now an extension of Maryland". Found: Chabad Georgetown
+  (3077645, nameless on chabad.org) is Rabbi Menachem and Racheli Shemtov's (its brochure: "Directors Chabad
+  Georgetown", "a project of American Friends of Lubavitch"; begun 2020), Rabbi Levi Shemtov's son (JTA, Jan 2024).
+  Their names added (extra-centers.json fixes; web/data/centers.geojson patched by hand, no .cache).
+- Rabbi Yudi Steiner was at GW (George Washington University), placed there by Rabbi Levi Shemtov in 2008, fired
+  2014; court fight (DC Court of Appeals, Feb 1 2018, vacated the modified injunction and remanded). In his 2014-15
+  court answer he argued Rabbi Shmuel Kaplan of Maryland "has a prior and more authoritative claim" on DC campus
+  Chabad (CrownHeights.info, as quoted in search results). But the Vaad Rabbonei Lubavitch (Rabbis Oberlander,
+  Rabinovitch, Kuperman) ruled DC's Chabad activities fall entirely under Rabbi Levi Shemtov, ending his dispute with
+  Rabbi Kaplan, and both signed it (COLlive, "Chabad Bais Din Rules on DC"; CrownHeights.info, "Top Chabad Court: D.C.
+  Is Shemtov's Exclusive Domain"; dates not read). Nothing found saying Steiner is now under Kaplan. Steiner isn't on
+  chabad.org, so not on the map; his group later went by Jewish Colonials / the Rohr Chabad Center at GW (GW Hatchet
+  2016; Jewish Journal). Nothing changed for him: asked the owner how to show it.
+
 ## ▶ Dec 20: sub-shetachim restyled; Scotland a sub-shetach (LIVE)
 - Owner: the sub-shetachim "look unnecessarily ... messy". The dotted purple outline ran round every coast and along
   every border the map already draws (Baja, Long Island, Vancouver Island, Mexico's states). Now each is drawn with a

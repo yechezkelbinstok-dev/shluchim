@@ -4120,6 +4120,13 @@
     }
   ],
   "fixes": {
+    "3077645": {
+      "personnel": [
+        { "title": "Rabbi", "firstName": "Menachem", "lastName": "Shemtov", "position": "Co-director", "isDirector": true },
+        { "title": "Mrs.", "firstName": "Racheli", "lastName": "Shemtov", "position": "Co-director", "isDirector": false }
+      ],
+      "why": "chabad.org lists no one at Chabad Georgetown. Its own brochure (American Friends of Lubavitch, on issuu: \"Directors Chabad Georgetown\", Rabbi Menachem and Racheli Shemtov; begun in 2020 in a rented house in Georgetown, then a house of its own; \"a project of American Friends of Lubavitch (Chabad)\"); JTA (Jan 29 2024) calls Rabbi Menachem Shemtov a \"Chabad scion\", Rabbi Levi Shemtov's son. Owner, Dec 20 2026, thought it Rabbi Yudi Steiner's: his was GW's, not Georgetown's (see HANDOFF)."
+    },
     "237954": {
       "personnel": [
         { "title": "Rabbi", "firstName": "Yisroel", "lastName": "Wilhelm" }
