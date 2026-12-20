@@ -3390,7 +3390,9 @@ fetching can't reach.
     ("more respect, burial place of …"); no "His resting place is here" ("horrible"); a name never twice. Hebrew:
     ציון / ציוני, not מקום מנוחתו ("is that really a used word in chabad?"): "ציוני כ״ק אדמו״ר הריי״צ זי״ע וכ״ק אדמו״ר
     זי״ע" — since Nov 24 **the Rebbe is just כ״ק אדמו״ר זי״ע** everywhere (owner: "Rebbe is just chak admur ziyyah"; it
-    had been the whole title, כ״ק אדמו״ר נשיא דורנו זצוקללה״ה נבג״מ זי״ע, as on 770's card).
+    had been the whole title, כ״ק אדמו״ר נשיא דורנו זצוקללה״ה נבג״מ זי״ע, as on 770's card). Dec 20, owner: "Ohel
+    hakdoisha not tzeiyunei": the two cards with two Rebbeim (the Ohel, Lubavitch's) now say "אוהל הקדושה של …"; the
+    one-Rebbe ones (Haditch, Nezhin, Rostov) still ציון.
 - With **Mushrooms** on, a card's count shows the centers and the mushrooms apart — "120 centers · 3 mushrooms" /
   "120 מוסדות · 3 פטריות" (shetach, country/state cards, city search results; `counts`, `mushroomsIn`).
 - **City cards off** (owner: "get rid of that useless card", kept switchable): `CITY_CARDS = false` in web/index.html;
