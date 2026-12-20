@@ -11,7 +11,7 @@
   h1 { font-size: 1.4rem; font-weight: 600; margin: 0 0 4px; }
   p { margin: 0 0 16px; color: #aaa; }
   .player { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 8px; overflow: hidden; }
-  .player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .player iframe, .player video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 </style>
 </head>
 <body>
@@ -20,10 +20,8 @@
     <h1>The brutal story of the gay Hamas commander</h1>
     <p>Hasmonean historian</p>
     <div class="player">
-      <iframe src="https://www.youtube.com/embed/suBNwUz8Lvs?rel=0"
-        title="The brutal story of the gay Hamas commander" loading="lazy"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      <video src="gay-hamas-commander.mp4" poster="gay-hamas-commander.jpg" controls preload="metadata" playsinline
+        title="The brutal story of the gay Hamas commander"></video>
     </div>
   </section>
   <section>
