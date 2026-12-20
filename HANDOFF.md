@@ -724,6 +724,9 @@ is not enough: the Morocco lines matched at every join and were wrong for 40 yea
 ```
 bash work/video/design/journey/setup_workdir.sh WORK
 tar xf work/video/design/journey/built/maps_1745_1813.tar -C WORK/design/out   # the built 1745 and 1813 maps
+tar xf work/video/design/journey/built/workdir_regen.tar -C WORK   # (Dec 20) the 1813 map with the 1831-1885 and 1922 changes,
+#   every front-line file (zones*.bin/json), film.json (set C1929) and land.json (Natural Earth 10m land); over the tar above
+#   pip install shapely pyproj numpy scipy pillow opencv-python-headless pyshp   (a new machine has none of them)
 # (setup_workdir.sh also unpacks the 1820s roads to WORK/roads and copies roads_extra/)
 cp work/video/design/journey/{journey.html,journey.py,lastnames.js,pale_dated.py,carrycheck.js,probexy.js,dotcap.js,seqj.js,datecheck.js,capnames.js,capcheck.js,datenames.js,drawcheck.js,shootj.js,capmoves.py} WORK/design/
 cp work/video/design/journey/journeys/*.py WORK/design/journeys/
