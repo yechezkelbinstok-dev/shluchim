@@ -1,0 +1,32 @@
+== tzemach_tzedek build 1
+exit 0
+== tzemach_tzedek plan 1
+RUSSIAN EMPIRE: named 50 of the 82 s it is a good part of the picture; left off at 0.0-2.0s, 27.3-56.9s
+PRUSSIA: named 7 of the 8 s it is a good part of the picture; left off at none
+AUSTRIA : not a good part of the picture anywhere
+SWEDEN: named 4 of the 4 s it is a good part of the picture; left off at none
+wrote /home/user/shetachim/work/video/design/journey/journeys/names/tzemach_tzedek.json
+== tzemach_tzedek plan 2
+RUSSIAN EMPIRE: named 50 of the 82 s it is a good part of the picture; left off at 0.0-2.0s, 27.3-56.9s
+PRUSSIA: named 7 of the 8 s it is a good part of the picture; left off at none
+AUSTRIA : not a good part of the picture anywhere
+SWEDEN: named 4 of the 4 s it is a good part of the picture; left off at none
+wrote /home/user/shetachim/work/video/design/journey/journeys/names/tzemach_tzedek.json
+== tzemach_tzedek
+exit 0
+tzemach_tzedek: 0 name fades/pops on the picture, 0 dot fades/pops
+
+names changing size on the picture (seconds, smallest, largest):
+
+names left cut off at an edge, the map still (0):
+
+names the route runs through (0):
+
+the route behind the date's or the caption's text (0):
+
+stops not named while he is there (3):
+0.00-23.65s  Lubavitch (place) named 88% of the time, from zoom 0.6
+0.00-3.15s  Haditch (place) named 81% of the time, from zoom 1.2
+3.17-23.65s  Haditch (place) named 0% of the time, from zoom 0.6
+lastnames: ["Dvinsk","Lubavitch","Polotzk","RUSSIAN EMPIRE","Shklov","Velikiye Luki","Vitebsk"] {"Dvinsk":0,"Lubavitch":0,"Polotzk":0,"Shklov":0,"Velikiye Luki":0,"Vitebsk":5}
+Russian Empire (RUSSIAN EMPIRE/SOVIET UNION): on the picture at 41 samples, unnamed at 29: 0.0-56.0s
