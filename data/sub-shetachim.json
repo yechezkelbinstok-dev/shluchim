@@ -1117,6 +1117,18 @@
       "outline": "areas"
     },
     {
+      "id": "scotland",
+      "parent": "united-kingdom",
+      "name": "Scotland",
+      "nameHe": "סקוטלנד",
+      "head": "Chaim Jacobs",
+      "headHe": "חיים יעקבס",
+      "capital": "117868",
+      "membersIn": [{"shape": "scotland"}],
+      "source": "The owner, Dec 20: \"why the hell did you not add Scotland as a sub-territory?\" Rabbi Chaim Jacobs, Lubavitch of Scotland (Glasgow): chabad.org's directory gives his position as \"Scottish Regional Director\"; he and his wife Sora \"arrived in Scotland\" in December 1969, when Lubavitch of Scotland opened in Giffnock (chabadinfo.com, \"Forty Five Years of Lubavitch in Scotland\"), and were \"co-directors of Lubavitch of Scotland for the past 45 years\" in May 2014 (chabad.org, \"A Young Chassid's Involvement in the Tefillin Campaign\"). Still in the UK shetach, under the Hanholo of Chabad Lubavitch UK. Members: the UK shetach's houses in Scotland: Lubavitch of Scotland and The Shul in The Park (Rabbi Mendel Jacobs) in Glasgow, and Chabad of Edinburgh (Rabbi Pinny Weinman), which is in Scotland; that Edinburgh answers to Rabbi Jacobs isn't stated in what was read. Outline: Scotland whole (data/shapes/scotland.geojson: Scotland and its seas, on GADM's England–Scotland line, cut to the map's UK).",
+      "outline": "areas"
+    },
+    {
       "id": "luxembourg",
       "parent": "belgium",
       "name": "Luxembourg",

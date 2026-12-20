@@ -515,10 +515,8 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
 .legend-asp { vertical-align: -2px; flex: none; color: #4d9a2a; }
 #card .kicker-mushroom { color: #b3261e; font-weight: 700; letter-spacing: 0.06em; }
 #sub-row { margin-top: 8px; }
-.legend-sub { display: inline-block; width: 15px; border-top: 3px dotted #59408f; vertical-align: middle; } /* the sub-shetachim's outline */
+.legend-sub { display: inline-block; width: 15px; border-top: 2px solid currentColor; opacity: 0.5; vertical-align: middle; } /* the sub-shetachim's line: a darker shade of the shetach's own colour */
 .legend-states { display: inline-block; width: 15px; border-top: 1.5px dashed hsl(0, 0%, 52%); vertical-align: middle; } /* a state line */
-:root[data-theme="dark"] .legend-sub { border-top-color: #c3aef0; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .legend-sub { border-top-color: #c3aef0; } }
 :root[data-theme="dark"] #card .kicker-mushroom { color: #f2857a; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #card .kicker-mushroom { color: #f2857a; } }
 #card .person { font-size: 13px; margin: 2px 0 0; }
@@ -2467,8 +2465,9 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
   // ---------- sub-shetachim (owner, Oct 26) ----------
   // A regional director's area under a head shliach (data/sub-shetachim.json, made into web/data/sub.json by
   // scripts/build-sub.mjs). Shown only with the Sub-shetachim switch, never on the head shluchim's own map (owner: "a
-  // separate thing to toggle to see sub shetachim not in the head shluchim part"): each outlined with a dotted line and
-  // lightly shaded over its shetach, named by its regional director (Head shliach) or by its own name (Shetach name),
+  // separate thing to toggle to see sub shetachim not in the head shluchim part"): each lightly shaded over its shetach,
+  // with a thin line only where it divides its shetach's land (owner, Dec 20, of the dotted purple outlines round every
+  // coast: "messy"; the line a darker shade of the shetach's own colour, as a state's county lines are), named by its regional director (Head shliach) or by its own name (Shetach name),
   // with a card of its own. Most shetachim have none, and none fills its shetach: the rest is the head shliach's own.
   let subOn = false, SUB = null, subLoad = null;
   try { subOn = localStorage.getItem('shetachim-sub') === 'on'; } catch (e) {}
@@ -2478,14 +2477,14 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     .then((g) => {
       // (a border two regions share comes once, with the first of them; the other has it apart, dup, for its own outline
       // when it's picked: two dotted lines on one border read as a solid one)
-      const linesOf = (dup) => new Map(g.features.filter((f) => f.geometry.type === 'MultiLineString' && !!f.properties.dup === dup).map((f) => [`${f.properties.id}|${f.properties.state}`, f.geometry]));
-      const lines = linesOf(false), dups = linesOf(true);
+      // (and its lines inland, inner: what the map draws; scripts/sub-inner.mjs)
+      const linesOf = (dup, inner) => new Map(g.features.filter((f) => f.geometry.type === 'MultiLineString' && !!f.properties.dup === dup && !!f.properties.inner === inner).map((f) => [`${f.properties.id}|${f.properties.state}`, f.geometry]));
+      const lines = linesOf(false, false), dups = linesOf(true, false), inners = linesOf(false, true);
       SUB = [...d3.group(g.features.filter((f) => f.geometry.type !== 'MultiLineString'), (f) => f.properties.id).values()]
-        .map((fs) => ({ ...fs[0].properties, parts: fs.map((f) => { const k = `${f.properties.id}|${f.properties.state}`; return { state: f.properties.state, geometry: f.geometry, line: lines.get(k), dup: dups.get(k) }; }) }));
+        .map((fs) => ({ ...fs[0].properties, parts: fs.map((f) => { const k = `${f.properties.id}|${f.properties.state}`; return { state: f.properties.state, geometry: f.geometry, line: lines.get(k), dup: dups.get(k), inner: inners.get(k) }; }) }));
     })
     .catch((e) => { console.error(e); SUB = []; }));
   const subPolys = (s) => s.parts.flatMap((p) => (p.geometry.type === 'Polygon' ? [p.geometry.coordinates] : p.geometry.coordinates));
-  const SUB_INK = ['#59408f', '#c3aef0']; // (its outline and names: light map, dark map)
   // its parts in the view as S draws them (flat: in the view's projection)
   function subShape(S, s) {
     const states = new Set(V.main.map((g) => g.properties.state));
@@ -2495,10 +2494,10 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     });
   }
   // its outline in the view (its parts' outer edges; all: with the borders a neighbour draws, for its own when picked)
-  function subLine(S, s, all) {
+  function subLine(S, s, all, inner) {
     const states = new Set(V.main.map((g) => g.properties.state));
     return within(S, () => {
-      const gs = s.parts.filter((p) => states.has(p.state)).flatMap((p) => [p.line, all && p.dup]).filter(Boolean).map((l) => (S.flat ? projGeom(l) : l)).filter(Boolean);
+      const gs = s.parts.filter((p) => states.has(p.state)).flatMap((p) => (inner ? [p.inner] : [p.line, all && p.dup])).filter(Boolean).map((l) => (S.flat ? projGeom(l) : l)).filter(Boolean);
       return gs.length ? { type: 'MultiLineString', coordinates: gs.flatMap((g) => (g.type === 'LineString' ? [g.coordinates] : g.coordinates)) } : null;
     });
   }
@@ -2509,7 +2508,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
       const g = subShape(S, s);
       if (!g) continue;
       out.push(feature(g, { id: s.id }));
-      const line = subLine(S, s);
+      const line = subLine(S, s, false, true);
       if (line) out.push(feature(line, { id: s.id }));
       // its name in the middle of the whole region, not of its biggest state (owner, Nov 3: "Why not centered" — Zalmy
       // Srugo's was in a corner of Nuevo León, the middle of Chihuahua), clear of its head shliach's name, which stays
@@ -3445,10 +3444,12 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
       show(id('sub-names'), on && subOn && state.labels !== 'off');
       paint(id('sub-fill'), 'fill-color', pal.ink);
       paint(id('sub-fill'), 'fill-opacity', 0.07);
-      paint(id('sub-line'), 'line-color', SUB_INK[pal.dark ? 1 : 0]);
-      paint(id('sub-line'), 'line-width', ['interpolate', ['linear'], ['zoom'], 3, 1.6, 8, 2.6, 12, 3.2]);
-      paint(id('sub-line'), 'line-dasharray', [0.2, 1.8]);
-      paint(id('sub-names'), 'text-color', SUB_INK[pal.dark ? 1 : 0]);
+      // (the line and the names in the map's ink, see-through: on any shetach's colour, a darker shade of it)
+      paint(id('sub-line'), 'line-color', pal.ink);
+      paint(id('sub-line'), 'line-opacity', 0.42);
+      paint(id('sub-line'), 'line-width', ['interpolate', ['linear'], ['zoom'], 3, 0.9, 8, 1.5, 12, 2.2]);
+      paint(id('sub-names'), 'text-color', pal.ink);
+      paint(id('sub-names'), 'text-opacity', 0.72);
       paint(id('sub-names'), 'text-halo-color', pal.halo);
       paint(id('sub-names'), 'text-halo-width', 1.5);
       if (map.getLayer(id('sub-names'))) map.setLayoutProperty(id('sub-names'), 'text-field', ['get', `${state.labels === 'name' ? 'name' : 'head'}${HE ? 'He' : ''}`]);

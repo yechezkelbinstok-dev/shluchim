@@ -31,6 +31,23 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
 
 **No deploy checks after research pushes (owner, Dec 8: "I don't want you to be checking every time now. Page deploying ... I don't want that to become a new step of the research").** Push and report; don't poll GitHub Actions or Pages.
 
+## ▶ Dec 20: sub-shetachim restyled; Scotland a sub-shetach (LIVE)
+- Owner: the sub-shetachim "look unnecessarily ... messy". The dotted purple outline ran round every coast and along
+  every border the map already draws (Baja, Long Island, Vancouver Island, Mexico's states). Now each is drawn with a
+  thin solid line only where it divides its shetach's land, from the head shliach's own or from another region, in the
+  map's ink at 42% (a darker shade of whatever the shetach's colour is), and its name in the same ink at 72%, not
+  purple. The light shade over it is as before. The lines inland come from scripts/sub-inner.mjs, which runs after
+  build-sub.mjs (in npm run build): it keeps each region's outline less the stretches on its shetach's outer edge
+  (within 50 m of it), and writes them into web/data/sub.json as features with `inner`. The whole outlines stay, for a
+  picked region's outline and for placing names. Vancouver Island and Staten Island have no line at all now (all coast
+  or the next shetach), only the shade.
+- Owner: "why the hell did you not add Scotland as a sub-territory?" `scotland`, parent united-kingdom, Rabbi Chaim
+  Jacobs ("Scottish Regional Director" on chabad.org; Lubavitch of Scotland since Dec 1969), capital 117868, members
+  the UK's houses in Scotland (two in Glasgow, Edinburgh), outline Scotland whole: data/shapes/scotland.geojson (from
+  GADM's England–Scotland line). With no .cache here, its part in sub.json was made by hand: the map's own UK cut by
+  that shape (same rounding and winding as build-sub's tidy), then sub-inner.mjs run.
+- Still to do from the owner's "I want all possible sub shatachim": Eretz Yisroel has none yet; France, Ukraine.
+
 ## ▶ The video captions (pointer updated Dec 15)
 - The captions are whatever is in `work/history/captions.py` at the head of this branch; there is no separate "latest version" commit. 89 moments (Dec 15). The owner reviewed 65128e8c (94 moments), which led to bce40d9b (Dec 11). The video work changed them 7 more times, up to 3c69b6d1 (Dec 13): the histalkus in Pena; Jewish town names; no dates on screen except the major yomei d'pagra; 1915 in three steps; the kevarim caption split in two; the America captions start on arrival; chassidishe spellings. Find the newest with `git log -- work/history/captions.py`.
 - The words are in `work/history/captions.py` (`S` and `VOICE`); the built order is `timeline` in `data/history-lives.json`.
