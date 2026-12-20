@@ -43,11 +43,17 @@ days = [dt.datetime.fromtimestamp(x / 1000, dt.timezone.utc).strftime('%Y-%m-%d'
 nev = np.array([sum(1 for e in EV if e['d'] <= dd) for dd in days])
 _st = {}
 def state(k):
+    # (built on the nearest day before that's already worked out, one event at a time: the same steps in the same order as
+    #  from the start each time, but frierdiker_rebbe's 1918-1922 map has so many events that redoing them all for every
+    #  day ran past the pipeline's time limit, Dec 20)
     if k not in _st:
-        G = dict(fills)
-        for e in EV[:k]:
-            q = P_(e['p'])
-            for n in list(G): G[n] = G[n].difference(q)
+        j = max([i for i in _st if i < k], default=0); G = dict(_st[j]) if j in _st else dict(fills)
+        for e in EV[j:k]:
+            q = P_(e['p']); qb = q.bounds
+            for n in list(G):
+                b = G[n].bounds
+                if G[n].is_empty or b[0] > qb[2] or b[2] < qb[0] or b[1] > qb[3] or b[3] < qb[1]: continue   # (nowhere near: unchanged)
+                G[n] = G[n].difference(q)
             G[e['to']] = G.get(e['to'], Polygon()).union(q)
         _st[k] = G
     return _st[k]
