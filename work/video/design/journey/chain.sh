@@ -10,5 +10,5 @@ for c in "$@"; do
     git commit -q -m "Name plan and checks: $c
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01TCiTaECoXvYgttnoE9QoUQ" && timeout 600 git push -q -u origin HEAD:ccr-af8db310-68mmhz ) 9>/tmp/claude-0/s/744041121381/scratchpad/git.lock
+Claude-Session: https://claude.ai/code/session_01TCiTaECoXvYgttnoE9QoUQ" && timeout 600 git push -q https://github.com/yechezkelbinstok-dev/shluchim HEAD:ccr-af8db310-68mmhz ) 9>/tmp/claude-0/s/744041121381/scratchpad/git.lock
 done
