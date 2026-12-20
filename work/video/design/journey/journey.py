@@ -874,7 +874,7 @@ def push_data(J):
 
 def tier_sched(J, stops):
     """name -> [[iso, k], ...]: each stop's size against a plain stop's (1.0) from each date on, the first from before the clip"""
-    hq = sorted(J.get('hq', [])); tiers = {n: t for n, t in J.get('tiers', {}).items() if n in stops}
+    hq = sorted(J.get('hq', [])); tiers = {n: t for n, t in J.get('tiers', {}).items() if n in stops and t != 'chabad'}   # (a stop keeps a stop's size)
     def base(n, d):
         t = tiers.get(n, 'bold')
         if isinstance(t, str): return TIERK[t]
@@ -1655,6 +1655,8 @@ if __name__ == '__main__':
     J = load(sys.argv[1])
     if J['canvas'] in CHABAD_MAPS:   # (CHABAD_TOWNS, at rank 2; a town already on the map is named from the wider zoom)
         J = dict(J); J['towns_add'] = list(J.get('towns_add', [])) + [(n_, lo_, la_, 2) for n_, (lo_, la_, d_) in CHABAD_TOWNS.items()]
+        # (and a touch more prominent than a plain town: 'chabad' in town_tier, unless the piece gives it a tier of its own)
+        J['tiers'] = {**{n_: 'chabad' for n_ in CHABAD_TOWNS}, **J.get('tiers', {})}
     C = build(with_names(J, sys.argv[1]))
     json.dump(C, open(f'out/{sys.argv[1]}_clip.json', 'w'), separators=(',', ':'), ensure_ascii=False)
     print(sys.argv[1], 'length', C['T'], 's', len(C['path']), 'route points', len(C['legs']), 'legs')

@@ -312,9 +312,13 @@ ST.pale = { ...ST.country, font: `italic 500 22px ${SANS}`, size: 22, ls: 5, fil
 ST.pale2 = { ...ST.pale, ls: 3 };
 // (journey.py 'town_tier' 'mid': a town that is no stop of his but has a place in the story, the middle size: a stop's name at 0.82)
 ST.mid = { ...ST.place, font: `600 ${(34 * 0.82).toFixed(1)}px ${SANS}`, size: 34 * 0.82, a: 0.93, blur: 9, dot: 4.5 };
+// (a town that mattered to Lubavitch chassidim (journey.py CHABAD_TOWNS: Nevel, Shklov, Dubrovna ...): a touch more than a plain
+//  town, less than a stop or a 'mid' town; the plain towns stay as they are (the owner, Dec 20: "just the ones to have slight
+//  prominence"))
+ST.chabad = { ...ST.town, font: `500 26.5px ${SANS}`, size: 26.5, fill: 'rgba(36,31,28,0.9)', a: 0.92, dot: 3.8 };
 // (a country's name in its own size, 'fit' [size, spacing]: world_borders.py, the size that fits inside the country)
 const FST = {}, fitSt = ([sz, ls]) => (FST[sz + '/' + ls] ||= { ...ST.country, font: `500 ${sz}px ${SANS}`, size: sz, ls });
-const townish = L => (L.kind === 'town' && !L.mid) || !!(L.q && L.q.small), sty = L => scaledSt(L.fit ? fitSt(L.fit) : L.q && L.q.small ? ST.town : L.mid ? ST.mid : L.pale ? (L.text.includes('\n') ? ST.pale2 : ST.pale) : L.kind === 'country' && L.text.includes('\n') ? ST.country2
+const townish = L => (L.kind === 'town' && !L.mid) || !!(L.q && L.q.small), sty = L => scaledSt(L.fit ? fitSt(L.fit) : L.q && L.q.small ? ST.town : L.mid ? ST.mid : L.ch ? ST.chabad : L.pale ? (L.text.includes('\n') ? ST.pale2 : ST.pale) : L.kind === 'country' && L.text.includes('\n') ? ST.country2
   : L.kind === 'country' && (C.labels_small || []).includes(L.text) ? ST.countryS
   : L.kind === 'country' && (C.labels_tight || []).includes(L.text) ? ST.countryN : ST[L.kind], L.zf ??= zoneF(L));
 // sides for a name next to its dot: right, left, upper right, upper left, lower right, lower left
@@ -452,7 +456,7 @@ function buildLabels() {
       // Dec 14, had both names side by side on one dot): one town, under the first map's name
       if (!t) for (const u of towns.values()) if (u.mi !== i && Math.hypot(u.x - x, u.y - y) < 3 && (fold(u.text).startsWith(fold(n)) || fold(n).startsWith(fold(u.text)))) { t = u; break; }
       // (a middle-size town, 'town_tier', is placed before the plain towns, which give way to it: mit's Liadi, left off for Orsha)
-      if (!t) towns.set(n, { kind: 'town', text: n, x, y, prio: (C.town_tier || {})[n] === 'mid' ? 2.5 : 3, rank: rk, mid: (C.town_tier || {})[n] === 'mid', zmin, zmax: Infinity, f0: tf > 0 ? tf : undefined, tv, mi: i });
+      if (!t) towns.set(n, { kind: 'town', text: n, x, y, prio: (C.town_tier || {})[n] === 'mid' ? 2.5 : (C.town_tier || {})[n] === 'chabad' ? 2.8 : 3, rank: rk, mid: (C.town_tier || {})[n] === 'mid', ch: (C.town_tier || {})[n] === 'chabad', zmin, zmax: Infinity, f0: tf > 0 ? tf : undefined, tv, mi: i });
       else { t.zmin = Math.min(t.zmin, zmin); t.x = x; t.y = y; } } });
   for (const t of towns.values()) { const w = (C.town_win || {})[t.text]; if (w) t.win = w; add(t); }
   const byName = new Map();
