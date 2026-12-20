@@ -18,7 +18,8 @@ OTTOMAN EMPIRE : not a good part of the picture anywhere
 wrote /home/user/shetachim/work/video/design/journey/journeys/names/mitteler_rebbe.json
 == mitteler_rebbe
 exit 0
-mitteler_rebbe: 0 name fades/pops on the picture, 0 dot fades/pops
+mitteler_rebbe: 1 name fades/pops on the picture, 0 dot fades/pops
+12.77-13.15s  RUSSIAN EMPIRE (country) name 1.00->0.00 half on [plan] at 1955,958
 
 names changing size on the picture (seconds, smallest, largest):
 Lubavitch: 1.0 s, 0.82-1.30
