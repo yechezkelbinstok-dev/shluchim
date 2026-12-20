@@ -1,24 +1,54 @@
 == france build 1
 exit 0
 == france plan 1
-Traceback (most recent call last):
-  File "/home/user/shetachim/work/video/design/journey/nameplan2.py", line 23, in <module>
-    sz = cam[:, 2]; DR = json.load(open(f'out/draw_{CLIP}.json'))
-                                   ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: 'out/draw_france.json'
+FRANCE: named 26 of the 26 s it is a good part of the picture; left off at none
+ITALY: named 58 of the 58 s it is a good part of the picture; left off at none
+  (SPAIN: 52 closer spots tried where it is left off)
+SPAIN: named 46 of the 46 s it is a good part of the picture; left off at none
+  (NAZI GERMANY: 130 closer spots tried where it is left off)
+NAZI GERMANY: named 33 of the 34 s it is a good part of the picture; left off at 42.0-43.0s
+YUGOSLAVIA : not a good part of the picture anywhere
+  (SWITZERLAND: 225 closer spots tried where it is left off)
+SWITZERLAND : no spot works anywhere
+UNITED STATES: named 13 of the 14 s it is a good part of the picture; left off at none
+  (PORTUGAL: 299 closer spots tried where it is left off)
+PORTUGAL : no spot works anywhere
+wrote /home/user/shetachim/work/video/design/journey/journeys/names/france.json
 == france plan 2
-Traceback (most recent call last):
-  File "/home/user/shetachim/work/video/design/journey/nameplan2.py", line 23, in <module>
-    sz = cam[:, 2]; DR = json.load(open(f'out/draw_{CLIP}.json'))
-                                   ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: 'out/draw_france.json'
+FRANCE: named 26 of the 26 s it is a good part of the picture; left off at none
+ITALY: named 58 of the 58 s it is a good part of the picture; left off at none
+  (SPAIN: 52 closer spots tried where it is left off)
+SPAIN: named 46 of the 46 s it is a good part of the picture; left off at none
+  (NAZI GERMANY: 130 closer spots tried where it is left off)
+NAZI GERMANY: named 33 of the 34 s it is a good part of the picture; left off at 42.0-43.0s
+YUGOSLAVIA : not a good part of the picture anywhere
+  (SWITZERLAND: 225 closer spots tried where it is left off)
+SWITZERLAND : no spot works anywhere
+UNITED STATES: named 13 of the 14 s it is a good part of the picture; left off at none
+  (PORTUGAL: 299 closer spots tried where it is left off)
+PORTUGAL : no spot works anywhere
+wrote /home/user/shetachim/work/video/design/journey/journeys/names/france.json
 == france
 exit 0
-sed: can't read out/drawcheck_france.txt: No such file or directory
-cat: out/france_lastnames.json: No such file or directory
-lastnames:  
-Traceback (most recent call last):
-  File "/home/user/shetachim/work/video/design/journey/namegaps.py", line 9, in <module>
-    C = json.load(open(f'out/{CLIP}_clip.json')); DR = {d['f']: d for d in json.load(open(f'out/draw_{CLIP}.json'))}
-                                                                                     ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: 'out/draw_france.json'
+france: 3 name fades/pops on the picture, 0 dot fades/pops
+34.43-35.37s  VICHY FRANCE (country) name 0.00->1.00 on [its date, plan, date/caption, size] at 986,737
+34.43-35.37s  NAZI-OCCUPIED FRANCE (country) name 0.00->1.00 on [its date, plan, date/caption, size] at 840,456
+34.52-34.90s  FRANCE (country) name 1.00->0.00 on [plan] at 920,505
+
+names changing size on the picture (seconds, smallest, largest):
+
+names left cut off at an edge, the map still (0):
+
+names the route runs through (0):
+
+the route behind the date's or the caption's text (0):
+
+stops not named while he is there (1):
+0.00-22.43s  Paris (place) named 66% of the time, from zoom 1.4
+lastnames: ["Boston","New York"] {"Boston":1,"New York":0}
+France (FRANCE): on the picture at 33 samples, unnamed at 20: 36.0-74.0s
+Italy (ITALY): on the picture at 28 samples, unnamed at 0: 
+Germany (GERMANY): on the picture at 17 samples, unnamed at 17: 10.0-42.0s
+Spain (SPAIN): on the picture at 6 samples, unnamed at 0: 
+United States of America (UNITED STATES OF AMERICA): on the picture at 5 samples, unnamed at 5: 0.0-2.0s, 82.0-86.0s
+Canada (CANADA): on the picture at 2 samples, unnamed at 2: 78.0-80.0s
