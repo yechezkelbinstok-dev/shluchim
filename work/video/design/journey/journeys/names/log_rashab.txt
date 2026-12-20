@@ -1,13 +1,19 @@
 == rashab build 1
 exit 0
 == rashab plan 1
-GERMAN EMPIRE: named 28 of the 30 s it is a good part of the picture; left off at 51.0-52.4s
-AUSTRIA-HUNGARY: named 18 of the 19 s it is a good part of the picture; left off at 80.1-81.5s
+  (GERMAN EMPIRE: 104 closer spots tried where it is left off)
+GERMAN EMPIRE: named 28 of the 30 s it is a good part of the picture; left off at 51.0-52.3s
+  (AUSTRIA-HUNGARY: 95 closer spots tried where it is left off)
+AUSTRIA-HUNGARY: named 18 of the 19 s it is a good part of the picture; left off at 80.2-81.5s
+  (ROMANIA: 34 closer spots tried where it is left off)
 ROMANIA : no spot works anywhere
 wrote /home/user/shetachim/work/video/design/journey/journeys/names/rashab.json
 == rashab plan 2
-GERMAN EMPIRE: named 28 of the 30 s it is a good part of the picture; left off at 51.0-52.4s
-AUSTRIA-HUNGARY: named 18 of the 19 s it is a good part of the picture; left off at 80.1-81.5s
+  (GERMAN EMPIRE: 104 closer spots tried where it is left off)
+GERMAN EMPIRE: named 28 of the 30 s it is a good part of the picture; left off at 51.0-52.3s
+  (AUSTRIA-HUNGARY: 95 closer spots tried where it is left off)
+AUSTRIA-HUNGARY: named 18 of the 19 s it is a good part of the picture; left off at 80.2-81.5s
+  (ROMANIA: 34 closer spots tried where it is left off)
 ROMANIA : no spot works anywhere
 wrote /home/user/shetachim/work/video/design/journey/journeys/names/rashab.json
 == rashab
