@@ -13,10 +13,38 @@ D = lambda s: datetime.datetime.fromisoformat(s)
 # A town is named on a map only from the time it became a place worth naming, on every map of the film: a town that mattered
 # only later is left off before then, and one that comes to matter during a clip comes in at that moment. (Cities, and towns
 # that mattered long before the first clip, need no entry.)
+# The towns that mattered to Lubavitch chassidim, named on the Russian Empire maps (w1745, w1813) from when they came to matter
+# (the owner, Dec 20: "you probably never did properly ... which cities were important to chassidim which period. Like nevel,
+# poltava. Do proper research"; the offshoot courts left out: "did they matter to Lubavitch even???"). Chabadpedia's pages for
+# each town, Dec 20. Each: (lon, lat, from). Named at rank 2, from zoom 0.7 (a map town of rank 3 is only named from 1.2,
+# which kept Nevel, Dubrovna and Disna, on these maps all along, off every wide view).
+CHABAD_TOWNS = {
+    'Shklov': (30.287, 54.213, '1772-01-01'),      # the Alter Rebbe, sent by the Maggid with Reb Mendel Horodoker, before its misnagdim
+    'Polotzk': (28.78, 55.48, '1772-01-01'),       # its rabbonim Reb Yona and Reb Nosson Horowitz, chassidim of the Alter Rebbe
+    'Dokshitz': (27.767, 54.892, '1772-01-01'),    # chassidim of the Alter Rebbe there (Reb Zelig of Dokshitz, in Beis Rebbi)
+    'Yanovitch': (30.69, 55.28, '1772-01-01'),     # its rav, the Alter Rebbe's brother the Maharil; Reuven the sofer
+    'Disna': (28.21, 55.57, '1777-07-13'),         # a centre the Alter Rebbe opened; two of its chassidim signed the Takanos of Liozna (1790)
+    #   (from 1777: its part of the map is on alter_rebbe's picture from then on, so a later start would come in on it)
+    'Bychov': (30.245, 53.521, '1792-01-01'),      # chassidim from the start; the Alter Rebbe's messenger in 5552
+    'Nevel': (29.92, 56.02, '1777-07-22'),         # the Alter Rebbe's Shabbos by Nevel on the way to Peterburg (1798); Tomchei Tmimim to 1939
+    #   (from 1777, not 1798, for now: its part of the map is on alter_rebbe's picture from then on; asked the owner, Dec 20)
+    'Dubrovna': (30.685, 54.575, '1801-01-01'),    # a Chassidic centre by Liadi; a branch of the Tzemach Tzedek's yeshiva from 1844
+    'Zhlobin': (30.024, 52.893, '1807-01-01'),     # the great wedding of 5567; Reb Moshe Axelrod its rav; a Tomchei Tmimim branch
+    'Kremenchug': (33.42, 49.07, '1812-09-01'),    # where the Alter Rebbe meant to settle; the Mitteler Rebbe's months there
+    'Shchedrin': (29.554, 52.889, '1839-01-01'),   # the Tzemach Tzedek's farming settlement (5599); a Tomchei Tmimim branch from 1909
+    'Rudnia': (31.093, 54.947, '1843-08-22'),      # a branch of the Tzemach Tzedek's yeshiva, 5604-05 (from the end of 5603: off the picture then)
+    'Klimovitch': (31.959, 53.608, '1843-08-23'),  # a Chassidic town before the Maharash, more chassidim in his days; ten of the first
+    #   talmidim of Tomchei Tmimim (from 1843: off tzemach_tzedek's picture then, on it from then on)
+    'Horodishtch': (26.011, 53.325, '1901-01-01'), # a Tomchei Tmimim branch from 5661
+    'Rakshik': (25.595, 55.959, '1906-01-01'),     # Reb Shmuel Levitin its rav, 5666-75, and a Tomchei Tmimim branch
+    'Malachovka': (38.025, 55.648, '1927-07-01'),  # where the Frierdiker Rebbe stayed after Kostroma, summer 5687
+}
+CHABAD_MAPS = ('w1745', 'w1813')
+
 TOWN_FROM = {
-    # Chabad history: the Tomchei Temimim branch from Iyar 5684, then the centre of the underground yeshivos and the Beis
-    # HaRabbonim, 1925-29 (veyadata, in data/history-records.json); a short-lived branch in 5661-62 before that
-    'Nevel': '1924-05-01',
+    # (the Chassidic towns of CHABAD_TOWNS below, each from when it came to matter to Lubavitch; none goes again before 1941,
+    #  after the last of these pieces, so none goes on the picture: the owner, Dec 20, "you might as well also have it till 41")
+    **{n_: d_ for n_, (lo_, la_, d_) in CHABAD_TOWNS.items()},
     # founded 18 Feb 1929 by about forty young settlers of Bnei Binyamin (Wikipedia; Encyclopaedia Judaica): in the summer of
     # 1929 a new moshava, not yet a town; left off the maps of that year
     'Netanya': '1930-01-01',
@@ -1624,7 +1652,10 @@ def build(J):
             'T': round(NF / FPS, 3), 'kf': [[round(a, 2), b.isoformat()] for a, b in kf]}
 
 if __name__ == '__main__':
-    J = load(sys.argv[1]); C = build(with_names(J, sys.argv[1]))
+    J = load(sys.argv[1])
+    if J['canvas'] in CHABAD_MAPS:   # (CHABAD_TOWNS, at rank 2; a town already on the map is named from the wider zoom)
+        J = dict(J); J['towns_add'] = list(J.get('towns_add', [])) + [(n_, lo_, la_, 2) for n_, (lo_, la_, d_) in CHABAD_TOWNS.items()]
+    C = build(with_names(J, sys.argv[1]))
     json.dump(C, open(f'out/{sys.argv[1]}_clip.json', 'w'), separators=(',', ':'), ensure_ascii=False)
     print(sys.argv[1], 'length', C['T'], 's', len(C['path']), 'route points', len(C['legs']), 'legs')
     for L, M in zip(J['legs'], C['legs']): print(f"  {L['a']} -> {L['b']} {L['mode']} {L['dep']} -> {L['arr']}  {round(M['d1'] - M['d0'])} px")
