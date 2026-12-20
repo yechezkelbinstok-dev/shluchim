@@ -327,12 +327,14 @@ for spec in CFG['names']:
                     tC = lo + int(g2[-1]); t = (tB, tC); tot = best[k][0] + v - 20; ts = tC
                 if tot > cand[0]: cand = (tot, k, t, ts)
             best[j] = cand
+            if os.environ.get('DBGG') and cand[2] is not None and cand[2][0] == 'g': print('  dp glide', NAME, j, IV[j][:3], round(cand[0], 1), cand[1], cand[2])
         if not IV and rf == 1: print(NAME, ': no spot works anywhere'); NOSPOT = True; break
         if not IV: gapf = [f for f in range(F0, F1, 60) if W8[f]]
         else:
             j = max(range(n), key=lambda q: best[q][0]); chain = []
             while j is not None: chain.append((IV[j], best[j][2])); j = best[j][1]
-            chain.reverse(); ents = []   # each: [[spot, from], ...] (a glide to the next spot at its 'from'), its end
+            chain.reverse(); ents = []
+            if os.environ.get('DBGG'): print('  chain', NAME, [(c[0][0], c[0][1], c[0][2], round(c[0][3], 1), c[1]) for c in chain], 'best', round(max(b_[0] for b_ in best), 1))   # each: [[spot, from], ...] (a glide to the next spot at its 'from'), its end
             for (f, e, i, v), t in chain:
                 if ents and (ents[-1]['segs'][-1][0] == i or ents[-1].get('as') == i): ents[-1]['e'] = e; continue
                 if t is not None and t[0] == 'g':
