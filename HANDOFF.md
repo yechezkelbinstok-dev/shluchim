@@ -5,7 +5,45 @@ Read this whole file before doing anything. It is kept short on purpose: only wh
 
 ## 0. Dec 19 (read first)
 
-### STATE Dec 20, night (read first; newest)
+### NEXT SESSION, Dec 21 (read first; a NEW machine on another account)
+**Rebuild the work folder (WORK = any folder; scratchpad recommended):**
+1. `pip install shapely pyproj numpy scipy pillow opencv-python-headless pyshp`; `git lfs fetch https://github.com/yechezkelbinstok-dev/shluchim`
+   then `git lfs checkout` (LFS objects live with shluchim, NOT shetachim).
+2. `bash work/video/design/journey/setup_workdir.sh WORK`; in WORK/design: `tar xf <repo>/work/video/design/journey/built/maps_1745_1813.tar -C out`,
+   `tar xf .../built/workdir_regen.tar -C WORK` (w1813 map, zones, film.json, land.json), and `tar xf .../built/workdir_regen2.tar`
+   (Dec 21: design/ = g1947 world canvas + g1947_world.json + world_dots.json + zones1940_d + lakes/rivers/states jsons; extra/ =
+   DeepStateMap snapshots dsm/ and tint_all.json): extract it in WORK and move design/* into WORK/design.
+3. Water masks: for every out/*_wateralpha.png without *_water.png, write its alpha channel as *_water.png (exact; see Dec 20).
+4. Edit the hard-coded paths: chain.sh (S=...), planclip2.sh / buildchain2.sh (W=...) point at /tmp/claude-0/s/744041121381/...;
+   change them to the new WORK. Push only to https://github.com/yechezkelbinstok-dev/shluchim (chain.sh does it by address;
+   the checkout's origin keeps getting reset to shetachim, which has no LFS objects and refuses pushes).
+5. Building a piece: in WORK/design `python3 -I journey.py PIECE` (copy the repo's journey.py/html/journeys/*.py and
+   journeys/names/*.json in first, as planclip2.sh does). Checks: `CLIP=PIECE node drawcheck.js`, `node whys_all.js`.
+
+**Where things stand (Dec 21, ~01:00):** ALL name plans done and pushed for Part 1 (alter..frierdiker) and Part 2 (rr1930,
+poland, france, chicago, paris). World clip (Part 3) builds (346.8 s) after paris. NOTHING rendered yet.
+- Owner's latest decisions: captions "histalkus of ..." for all EXCEPT the Mitteler Rebbe's ("on the way back, the Mitteler
+  Rebbe is nistalek in Niezhin"); RUSSIAN EMPIRE to 15 Mar 1917 then RUSSIA to 30 Dec 1922 (then SOVIET UNION); Bychov
+  carry-fade in tzemach: owner doesn't care (left as is); OTTOMAN at Mohilev and ROMANIA in rashab stay unnamed.
+- RENDER: LOCAL here or on a NEW Modal account the owner is making (key: owner may paste it in chat; never print/commit it;
+  put it only in ~/.modal.toml or env; owner sets a spend limit first; delete the token after rendering). Old Modal account
+  (yechezkelbinstok-dev) was abused via a token leaked in this public repo: refunded $130; owner told to stop modal-fleet-kb.
+- **To do before rendering Part 1** (owner approved rendering once done): rebuild alter_rebbe, mitteler_rebbe, tzemach_tzedek,
+  maharash with the new captions and check (whys_all: no planned stretch refused; drawcheck: only the event fades). Then
+  render Part 1 (render_journey.js per piece; join as before) and push the videos (LFS) to shluchim.
+- Part 2 before rendering: checks (invasion camera, Riga, SPAIN by the Serpa Pinto, BRITISH MANDATE fit); france's
+  UNITED STATES 80-87 s refused by the page (left: france's end carries into chicago).
+- Part 3: world drawcheck shows 58 zoom-based group name fades (55.5 s, 124.4 s): owner to decide (keep zmin fades, or all
+  names at a smaller size); stills.
+- Owner asked about Russian Civil War shifting borders (1917-22, end of rashab / start of frierdiker). Found so far: CShapes
+  (recognised states only, day dates: outer border only); Cliopatria in data/ (yearly: Russian Republic, Russian State
+  (Kolchak), UPR 1919, Caucasus); an ArcGIS Online item "Russian Revolution and Civil War 1917-1922" (snapshot layers, e.g.
+  Bolshevik control Oct 1919); mapsofhistory.com "Russian Revolution" atlas (monthly; data/licence unknown); militera.org
+  scans. Owner believes a day-by-day dataset must exist: search properly (academic GIS, Russian sources) before building.
+- Owner rules (hard): never restart a running pipeline; never lose work (push everything); short plain messages; no
+  render without the owner's go; no tokens in the repo.
+
+### STATE Dec 20, night
 - Name runs DONE for all 11 pieces (Part 1 + Part 2, pushed). alter_rebbe got 2 extra passes (pass4 log in journeys/names):
   the page had left POLAND–LITHUANIA off 0-110 s (a clash with Vitebsk) and RUSSIAN EMPIRE 0-266 s (2 frames by Peterburg).
   Every planned stretch is now shown by the page (whys_all) except france's UNITED STATES 80-87 s (left: france's end carries
