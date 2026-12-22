@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chabad Shetachim Map – Downloads</title>
+<title>Chabad Shluchim Map – Downloads</title>
 <style>
   body { margin: 0; padding: 24px 16px 48px; background: #f1f3f0; color: #1e2b32; font: 17px/1.4 system-ui, sans-serif; }
   main { max-width: 900px; margin: 0 auto; }
@@ -22,7 +22,7 @@
 <script>
 // Every map, with buttons to open it (view) and to save it (download), as SVG and as PNG. ?lang=he: in Hebrew.
 const HE = new URLSearchParams(location.search).get('lang') === 'he';
-if (HE) { document.documentElement.lang = 'he'; document.documentElement.dir = 'rtl'; document.title = 'מפת שטחי חב״ד – הורדות'; }
+if (HE) { document.documentElement.lang = 'he'; document.documentElement.dir = 'rtl'; document.title = 'מפת שלוחי חב״ד – הורדות'; }
 const T = HE
   ? { title: 'הורדת מפות', back: '→ חזרה למפה', viewSvg: 'צפייה ב־<bdi>SVG</bdi>', viewPng: 'צפייה ב־<bdi>PNG</bdi>', getSvg: 'הורדת SVG', getPng: 'הורדת PNG' }
   : { title: 'Download maps', back: '← Back to the map', viewSvg: 'View SVG', viewPng: 'View PNG', getSvg: 'Download SVG', getPng: 'Download PNG' };

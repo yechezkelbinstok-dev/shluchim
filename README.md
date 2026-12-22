@@ -1,4 +1,4 @@
-# Shetachim map
+# Chabad Shluchim map
 
 An interactive map of Chabad shetachim (regions under a head shliach), with borders drawn
 by shetach rather than by country/state, plus a faint dot for every Chabad center, the cities

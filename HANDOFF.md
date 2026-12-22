@@ -3469,6 +3469,18 @@ fetching can't reach.
   f9XMPE2U7hECnxyvDkQOWfLaLUJl5Fj8vvGpM0fGWpQJfnDz6t` (from its web bundle) lists every Nusach Ari shul (938, 10 a page;
   also `radius-search?lat=&lng=&distance=`), each with address, coordinates and rabbi — to compare with chabad.org.
 
+## ▶ Dec 22: renamed "Chabad Shluchim"; a region is its own map, alone
+- Owner: "change the name of this from chabad shetachim to just Shluchim or Chabad Shluchim". The site is now "Chabad
+  Shluchim" (h1, titles, Hebrew "שלוחי חב״ד" / "מפת שלוחי חב״ד"; root index, download, next, preview-cards, README).
+  The word shetach/shetachim stays where it names the regions themselves (the Shetachim borders, the stats, history.html).
+- Owner: "the map for USA or USA Canada or FSU should be using specific maps of those things rather than just the whole
+  world map and only that part colored ... proper projections with only those stuff shown and not stuff around it".
+  Picking any region view now switches the Streets map to the political one, in the view's own projection
+  (`autoPolitical`; back to World goes back to Streets; the street map is still the button over the +). In a region's
+  flat map (`alone` in apply()) nothing round the region is drawn: no faded or grey land, no other shetachim, no sea or
+  sea names, a plain ground (`--bg`) behind it and the Alaska/Hawaii boxes; only the view's own land no shetach covers
+  (Canada's north) stays. The Blue sea switch is hidden there. World is unchanged.
+
 ## ▶ Oct 21: every view in its own projection (political map)
 - Owner: "It's meant to be diff maps for the diff views like FSU should be an FSU projection for example, us Canada as
   well etc etc etc". The political map now draws each view in its own projection (`VIEWS[*].projection`, `flatFor`):

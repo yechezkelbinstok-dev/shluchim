@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- page head -->
-<title>Chabad Shetachim Map</title>
+<title>Chabad Shluchim Map</title>
 <link rel="icon" href="data:,">
 <script>try { const t = localStorage.getItem('shetachim-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}</script>
 <script>// Hebrew (?lang=he, or picked before): the whole page right to left
-try { const q = new URLSearchParams(location.search).get('lang'); if (q) localStorage.setItem('shetachim-lang', q); if ((q || localStorage.getItem('shetachim-lang')) === 'he') { document.documentElement.lang = 'he'; document.documentElement.dir = 'rtl'; document.title = 'מפת שטחי חב״ד'; } } catch (e) {}</script>
+try { const q = new URLSearchParams(location.search).get('lang'); if (q) localStorage.setItem('shetachim-lang', q); if ((q || localStorage.getItem('shetachim-lang')) === 'he') { document.documentElement.lang = 'he'; document.documentElement.dir = 'rtl'; document.title = 'מפת שלוחי חב״ד'; } } catch (e) {}</script>
 <script>// The map's data and the street map's style, asked for at once, while the page and the map library still load.
 // Every data file is checked with the site each time (an unchanged one then comes from the browser's cache, a new
 // version at once: never an old map after an update). With ?v= in the address (the refresh button) all of it is
@@ -590,12 +590,12 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
 </head>
 <body>
 <div id="app">
-  <div id="basemap" role="img" aria-label="Map of Chabad shetachim and centers"></div>
+  <div id="basemap" role="img" aria-label="Map of Chabad shluchim and centers"></div>
 
   <aside id="panel" class="collapsed" aria-label="Map options">
     <header class="p-head">
       <div>
-        <h1>Chabad Shetachim</h1>
+        <h1>Chabad Shluchim</h1>
         <p class="sub" id="view-name">World</p>
       </div>
       <div class="p-actions">
@@ -937,7 +937,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
   // Hebrew name is used where chabad.org has one; other centers keep their names.
   let HE = document.documentElement.lang === 'he';
   const HE_TEXT = {
-    'Chabad Shetachim': 'שטחי חב״ד', Options: 'אפשרויות', Close: 'סגירה', Shetachim: 'שטחים', Centers: 'מוסדות', Dots: 'נקודות', 'Dot color': 'צבע הנקודות', Gold: 'זהב', Red: 'אדום', Black: 'שחור', Navy: 'כחול כהה', Green: 'ירוק', Purple: 'סגול',
+    'Chabad Shluchim': 'שלוחי חב״ד', Options: 'אפשרויות', Close: 'סגירה', Shetachim: 'שטחים', Centers: 'מוסדות', Dots: 'נקודות', 'Dot color': 'צבע הנקודות', Gold: 'זהב', Red: 'אדום', Black: 'שחור', Navy: 'כחול כהה', Green: 'ירוק', Purple: 'סגול',
     Show: 'תצוגה', World: 'עולם', Europe: 'אירופה', FSU: 'חבר העמים', Israel: 'ארץ ישראל', 'Middle East': 'המזרח התיכון', Asia: 'אסיה',
     Africa: 'אפריקה', Oceania: 'אוקיאניה', 'Latin America': 'אמריקה הלטינית', 'US & Canada': 'ארה״ב וקנדה', USA: 'ארה״ב', Canada: 'קנדה',
     'United States & Canada': 'ארצות הברית וקנדה', 'United States': 'ארצות הברית', 'Former Soviet Union': 'ברית המועצות לשעבר',
@@ -947,7 +947,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     'More options': 'אפשרויות נוספות', 'Regions & countries': 'אזורים ומדינות', 'Chabad centers': 'מוסדות חב״ד', 'Cities with shluchim': 'ערים עם שלוחים', 'Shetach capitals': 'בירות השטחים', 'Shetach flagships': 'המוסדות המרכזיים', Mushrooms: 'פטריות', Photos: 'תמונות', 'On the map': 'על המפה', Markers: 'סימונים', Cards: 'כרטיסים', Mushroom: 'פטרייה', 'Mushroom marker': 'סימון פטריות', 'Mushroom networks': 'רשתות פטריות', 'Kicked off Merkos': 'סולקו ממרכז', Dot: 'נקודה', 'Sub-shetachim': 'תת־שטחים', 'Sub-shetach': 'תת־שטח', Shetach: 'שטח', 'Regional director': 'שליח אזורי', 'Rest of the world': 'שאר העולם', 'Borders of the rest of the world': 'גבולות שאר העולם', 'Held by Israel': 'בשליטת ישראל', 'Blue sea': 'ים כחול', Streets: 'רחובות',
     Alaska: 'אלסקה', 'In a box': 'במסגרת', 'In place': 'במקומה', Colors: 'צבעים', Colorful: 'צבעוני', Plain: 'אחיד', Dots: 'נקודות', Solid: 'מלאות', 'See-through': 'שקופות', Classic: 'קלאסיות',
     'Zoom in': 'התקרבות', 'Zoom out': 'התרחקות', 'Show all': 'הצגת הכול', 'Load the latest version': 'טעינת הגרסה העדכנית', Zoom: 'זום', 'Shetachim by year': 'השטחים לפי שנה',
-    'Download maps (SVG, PNG)': 'הורדת מפות (SVG, PNG)', 'Map options': 'אפשרויות המפה', 'Map of Chabad shetachim and centers': 'מפת שטחי חב״ד ומוסדותיה', 'Light mode': 'מצב בהיר', 'Dark mode': 'מצב כהה',
+    'Download maps (SVG, PNG)': 'הורדת מפות (SVG, PNG)', 'Map options': 'אפשרויות המפה', 'Map of Chabad shluchim and centers': 'מפת שלוחי חב״ד ומוסדותיהם', 'Light mode': 'מצב בהיר', 'Dark mode': 'מצב כהה',
     'Loading…': 'טוען…', "This browser can't show the physical map.": 'הדפדפן הזה לא יכול להציג את המפה הפיזית.', "The physical map couldn't load.": 'המפה הפיזית לא נטענה.', "The street map couldn't load.": 'מפת הרחובות לא נטענה.',
     'Open on chabad.org': 'לעמוד ב-chabad.org', 'World Headquarters': 'המטה העולמי', 'Same address': 'אותה כתובת', City: 'עיר', Population: 'אוכלוסייה',
     Province: 'פרובינציה', State: 'מדינה', Country: 'ארץ', Capital: 'בירה', Flagship: 'מוסד מרכזי', 'No centralized leadership': 'אין הנהגה מרכזית', Leadership: 'הנהלה', 'Regional leadership': 'הנהלה אזורית',
@@ -3174,10 +3174,14 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     const inView = ['in', ['get', 'country'], ['literal', V.view.countries]];
     // the street map: its own look for each of ours
     lookBase(physical ? 'physical' : pal.dark ? 'dark' : 'light', G);
-    $('#sea-row').hidden = physical;
+    // a region's own (flat) map shows only the region: no land or sea round it, a plain ground (owner, Dec 22: "only those
+    // stuff shown and not stuff around it"); the World map keeps its seas and the rest of the world
+    const alone = !street && !!S.flat && V.view !== VIEWS.world;
+    const inViewC = ['in', ['coalesce', ['get', 'country'], ''], ['literal', V.view.countries]];
+    $('#sea-row').hidden = physical || alone;
     feedSet(S);
     show('pol-bg', !street);
-    paint('pol-bg', 'background-color', G.water);
+    paint('pol-bg', 'background-color', alone ? pal.bg : G.water);
     for (const [id, vis] of BASE) {
       const layer = map.getLayer(id);
       let on = street && vis !== 'none';
@@ -3199,18 +3203,18 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
       // fills: shetachim (blank parts of states stay land), or every state with States borders; strong zoomed out, and
       // see-through at street level so the streets show
       show(id('land-view'), on && !street);
-      map.setFilter(id('land-view'), rest() ? null : inView);
+      map.setFilter(id('land-view'), rest() && !alone ? null : inView);
       paint(id('land-view'), 'fill-color', G.land);
-      show(id('land'), on && !street && rest() && !T.wholeAreas);
+      show(id('land'), on && !street && rest() && !T.wholeAreas && !alone);
       // the land round the view, faded: its colour mixed with the sea's (drawn see-through, a shape that overlaps itself
       // where it's simplified zoomed out showed a lighter patch, Tamaulipas in the USA view)
       const faded = d3.interpolateRgb(G.water, G.land)(0.4);
-      show(id('land-rest'), on && !street && !rest());
+      show(id('land-rest'), on && !street && !rest() && !alone);
       map.setFilter(id('land-rest'), ['!', inView]);
       paint(id('land-rest'), 'fill-color', faded);
       paint(id('land-rest'), 'fill-opacity', state.sea ? 1 : 0);
       for (const n of ['box-bg', 'box-line', 'box-name']) show(id(n), on && !street && !!T.boxed);
-      paint(id('box-bg'), 'fill-color', G.water);
+      paint(id('box-bg'), 'fill-color', alone ? pal.bg : G.water);
       paint(id('box-line'), 'line-color', G.grey);
       paint(id('box-line'), 'line-width', 1);
       paint(id('box-line'), 'line-opacity', 0.6);
@@ -3220,6 +3224,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
       map.setLayoutProperty(id('box-name'), 'text-offset', HE ? [-0.5, 0.45] : [0.5, 0.45]);
       paint(id('land'), 'fill-color', G.land);
       show(id('land-all'), on && !street && !rest());
+      map.setFilter(id('land-all'), alone ? inViewC : null); // (alone: only the view's own land no shetach covers, Canada's north)
       paint(id('land-all'), 'fill-color', faded);
       paint(id('land-all'), 'fill-opacity', state.sea ? 1 : 0);
       show(id('fill'), polOn);
@@ -3242,7 +3247,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
       if (wo && !OUTSIDE.hi.done) outsideReady('hi'); // (for its outline round all of it)
       // (in just the shade of the rest of it: political, the countries' colour over the land, solid; on the street maps
       // the countries' colour over the streets, without the grey of the land no shetach covers under it)
-      map.setFilter(id('out-fill'), wo && street ? ['!', ['in', ['coalesce', ['get', 'country'], ''], ['literal', [...OUT_OF]]]] : null);
+      map.setFilter(id('out-fill'), wo && street ? ['!', ['in', ['coalesce', ['get', 'country'], ''], ['literal', [...OUT_OF]]]] : alone ? inViewC : null);
       show(id('whole-out'), wo && rest());
       show(id('whole-land'), wo && !rest());
       if (wo) for (const n of ['whole-out', 'whole-land']) {
@@ -3285,7 +3290,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
       }
       map.setFilter(id('names'), nameFilter(0));
       map.setFilter(id('names-alt'), nameFilter(1));
-      show(id('out-line'), polOn && rest());
+      show(id('out-line'), polOn && rest() && !alone);
       map.setFilter(id('out-line'), state.borders === 'shetach' && !state.restBorders ? ['==', ['get', 'k'], 'coast'] : null); // (its countries' borders with Countries, Both, or its borders option)
       paint(id('out-line'), 'line-color', G.grey);
       paint(id('out-line'), 'line-width', 0.7);
@@ -3429,7 +3434,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
         paint(id(lid), 'text-halo-width', /^names/.test(lid) ? 1.6 : 1.2);
         paint(id(lid), 'text-halo-blur', 0.8);
       }
-      show(id('seas'), on && T.flat);
+      show(id('seas'), on && T.flat && !alone);
       paint(id('seas'), 'text-color', G.seaText || (pal.dark ? '#7f9cc0' : '#4a6390'));
       paint(id('seas'), 'text-halo-color', G.water);
       paint(id('seas'), 'text-halo-width', 1);
@@ -4317,6 +4322,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     b.setAttribute('aria-pressed', String(on));
     apply();
   });
+  let autoPolitical = false; // (the political map came on with a region, not picked: World goes back to the street map)
   document.querySelectorAll('.seg').forEach((seg) => seg.addEventListener('click', (e) => {
     if (seg.dataset.multi) return; // (its own handler)
     const b = e.target.closest('button');
@@ -4331,6 +4337,16 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     $('#base-msg').hidden = true;
     pressed(name, b.dataset.value);
     state[name] = b.dataset.value;
+    // A region (USA, US & Canada, FSU…) is its own map in its own projection, only it on a plain ground, not the world's
+    // street map zoomed in (owner, Dec 22: "should be using specific maps of those things rather than just the whole
+    // world map and only that part colored"); the street map stays a button away. Back to World, back to the street map.
+    if (name === 'view') {
+      const region = b.dataset.value !== 'world';
+      if (region && state.base === 'streets') { state.base = 'political'; pressed('base', 'political'); autoPolitical = true; }
+      else if (!region && autoPolitical && state.base === 'political') { state.base = 'streets'; pressed('base', 'streets'); }
+      if (!region) autoPolitical = false;
+    }
+    if (name === 'base') autoPolitical = false;
     if (name === 'mushroomLook') try { localStorage.setItem('shetachim-mushroom-look', state.mushroomLook); } catch (err) { /* not remembered */ }
     if (name === 'view' || name === 'alaska') { hideCard(); showView(name === 'view'); return; }
     if (name === 'base' && glOK) {
@@ -4522,7 +4538,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     history.replaceState(null, '', `${location.pathname}${q.toString() ? `?${q}` : ''}${location.hash}`);
     document.documentElement.lang = lang;
     document.documentElement.dir = he ? 'rtl' : 'ltr';
-    document.title = he ? 'מפת שטחי חב״ד' : 'Chabad Shetachim Map';
+    document.title = he ? 'מפת שלוחי חב״ד' : 'Chabad Shluchim Map';
     pageWords();
     searchWords();
     netListUI();
