@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- page head -->
 <title>Chabad Shluchim Map</title>
-<link rel="icon" href="data:,">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>try { const t = localStorage.getItem('shetachim-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}</script>
 <script>// Hebrew (?lang=he, or picked before): the whole page right to left
 try { const q = new URLSearchParams(location.search).get('lang'); if (q) localStorage.setItem('shetachim-lang', q); if ((q || localStorage.getItem('shetachim-lang')) === 'he') { document.documentElement.lang = 'he'; document.documentElement.dir = 'rtl'; document.title = 'מפת שלוחי חב״ד'; } } catch (e) {}</script>
@@ -3804,7 +3806,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
   // otherwise (Shea for Sheya, Joseph for Yosef), or his middle name's initial (Boruch S. Cunin for Shlomo Cunin)
   const NAME_FORMS = [['avrohom', 'avraham', 'avremel', 'avremi'], ['yisroel', 'yisrael'], ['sheya', 'shea'], ['mendel', 'mendy', 'menachem'],
     ['yaakov', 'yakov', 'jacob'], ['pinchas', 'pinny', 'pini'], ['aryeh', 'arie', 'arye'], ['boruch', 'baruch'], ['sholom', 'shalom'],
-    ['yosef', 'joseph', 'yossi'], ['yitzchok', 'yitzchak', 'yitzi'], ['shmukler', 'schmukler'], ['lowenthal', 'loewenthal']];
+    ['yosef', 'joseph', 'yossi', 'yoselle'], ['yitzchok', 'yitzchak', 'yitzi'], ['shmukler', 'schmukler'], ['lowenthal', 'loewenthal']];
   const nameForm = (w) => { const n = String(w || '').toLowerCase().normalize('NFD').replace(/[^a-z]/g, ''); const f = NAME_FORMS.find((g) => g.includes(n)); return f ? f[0] : n; };
   const isHead = (man, head) => {
     const h = String(head || '').split(/\s+/).filter(Boolean), last = h.pop(), given = h.map(nameForm);
@@ -3812,8 +3814,16 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     const ws = String(man.firstName || '').split(/\s+/).filter(Boolean), full = ws.find((w) => nameForm(w).length > 1);
     return (full && given.includes(nameForm(full))) || ws.some((w) => nameForm(w).length === 1 && given[0][0] === nameForm(w));
   };
-  const photoIf = (s, list) => { if (!s || s.vaadFirst || !HEAD_PHOTO.has(s.id) || !list) return ''; const p = list.filter((x) => !x.isDeceased).find(isMale);
-    return isHead(p, s._enHead || s.headShliach) ? s.id : ''; };
+  // (owner, Dec 22, on Rabbi Chaim Tzvi Groner at Beis Chabad Ohel Devorah: "you have a pic of him"): beside the head on any
+  // card he leads, not only at his flagship; a two-head shetach's (Australia's) each beside his own
+  const photoIf = (s, list) => {
+    if (!s || s.vaadFirst || !list) return '';
+    const p = leadOf(list.filter((x) => !x.isDeceased));
+    if (!p || !isMale(p)) return '';
+    if (HEAD_PHOTO.has(s.id)) return isHead(p, s._enHead || s.headShliach) ? s.id : '';
+    const files = HEADS_PHOTOS[s.id] || [], i = files.length ? headsIn(s._enHead || s.headShliach).findIndex((n) => isHead(p, n)) : -1;
+    return i >= 0 && files[i] ? files[i] : '';
+  };
   const personRow = (ini, name, pos, t, label = '', big = false, photo = '') => {
     if (!photosOn) photo = '';
     const v = document.documentElement.dataset.ps || 'initials';
@@ -3829,7 +3839,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
   function peopleBlock(list, t, photo = '') {
     if (!list || !list.length) return '';
     const living = list.filter((p) => !p.isDeceased), passed = list.filter((p) => p.isDeceased);
-    const primary = living.find(isMale), woman = !primary && living.find((p) => !isMale(p) && p.lastName), widowed = woman && passed.some(isMale);
+    const primary = leadOf(living), woman = !primary && living.find((p) => !isMale(p) && p.lastName), widowed = woman && passed.some(isMale);
     const who = primary || woman;
     const name = primary ? personName(primary) : widowed ? (HE ? `משפחת ${lastOf(woman)}` : `${woman.lastName} family`) : woman ? personName(woman) : '';
     const pos = primary ? positionOf(primary) : widowed ? '' : woman ? positionOf(woman) : '';
@@ -3887,6 +3897,9 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
   // away in a "Deceased" section, each with obm / ע״ה after the name. Men and women are told apart by title (Mrs., Ms., Miss, Rebbetzin = women).
   const FEMALE = /^(mrs|ms|miss|rebbetzin|rebbitzen|mme|madame|sra|frau)\.?$/i;
   const isMale = (p) => !FEMALE.test((p.title || '').trim());
+  // who a card leads with: the person a center marks `head` (its own website's head; owner, Dec 22: Ohel Chana's
+  // Director, Mrs Rivkah Groner), else the owner's rule, the first man listed who's alive
+  const leadOf = (living) => living.find((p) => p.head) || living.find(isMale);
   // a person's name and position in the page's language (Hebrew: first names word by word, the last name whole; a
   // position has a man's and a woman's form where Hebrew needs them)
   const heFirst = (n) => (n || '').trim().split(/\s+/).filter(Boolean).map((w) => (heData && heData.first && heData.first[w]) || w).join(' ');
@@ -3914,7 +3927,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
   function personnelHTML(list) {
     if (!list || !list.length) return '';
     const living = list.filter((p) => !p.isDeceased), passed = list.filter((p) => p.isDeceased);
-    const primary = living.find(isMale);
+    const primary = leadOf(living);
     const woman = !primary && living.find((p) => !isMale(p) && p.lastName);
     const widowed = woman && passed.some(isMale);
     const head = primary ? personLine(primary) : widowed ? esc(HE ? `משפחת ${lastOf(woman)}` : `${woman.lastName} family`) : woman ? personLine(woman) : '';
@@ -3958,7 +3971,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
       const c = d.centers[0];
       return `${ccHead({ cls: c.formerly ? 'former' : c.mushroom ? 'mush' : '', t, mini, kick: c.formerly ? formerKick(c) : c.mushroom ? mushKick(c) : flag ? `<p class="cc-kick flag">${icon('star')}${capKicker(cap1)}</p>` : '', crumb: flag ? '' : crumb,
         title: esc(c.name), sub: esc([c.type, c.city].filter(Boolean).join(' · ')), act: pageChip(c) })}
-        <div class="cc-body">${(c.mushroom || c.formerly) && c.network ? netBox(c) : ''}${memorialHTML(c)}${peopleBlock(c.personnel, c.formerly ? 'var(--former-av)' : c.mushroom ? 'var(--mush-av)' : t, flag ? photoIf(s, c.personnel) : '')}${flag ? ctxRow(s, shetachLine(d.piece, true)) : ''}</div>`;
+        <div class="cc-body">${(c.mushroom || c.formerly) && c.network ? netBox(c) : ''}${memorialHTML(c)}${peopleBlock(c.personnel, c.formerly ? 'var(--former-av)' : c.mushroom ? 'var(--mush-av)' : t, c.mushroom || c.formerly ? '' : photoIf(s, c.personnel))}${flag ? ctxRow(s, shetachLine(d.piece, true)) : ''}</div>`;
     }
     const rows = d.centers.map((c) => {
       const cap = capitalOfCenter.get(c.id);
@@ -4061,7 +4074,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
   function staffHTML(c) {
     const list = (c && c.personnel) || [];
     const living = list.filter((p) => !p.isDeceased), passed = list.filter((p) => p.isDeceased && !p.hyd);
-    const primary = living.find(isMale);
+    const primary = leadOf(living);
     const order = primary ? [primary, ...living.filter((p) => p !== primary)] : living;
     const obm = passed.length
       ? `<details class="personnel"><summary>${HE ? 'נפטרו' : 'Deceased'} (${passed.length})</summary>${passed.map((p) => `<div class="pother">${personLine(p)}</div>`).join('')}</details>` : '';
@@ -4080,7 +4093,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     // each of them a row (its name, what it is, who heads it) that opens to everyone listed there and its page (owner,
     // Nov 4: "a bunch of moisdois listed under 770 but no way to see the personnel of those moisdois")
     const others = c.world ? ((dotOfCenter.get(c.centerId) || {}).centers || []).filter((x) => x.id !== c.centerId) : [];
-    const head = (x) => { const living = (x.personnel || []).filter((p) => !p.isDeceased); const p = living.find(isMale) || living[0]; return p ? personName(p) : ''; };
+    const head = (x) => { const living = (x.personnel || []).filter((p) => !p.isDeceased); const p = leadOf(living) || living[0]; return p ? personName(p) : ''; };
     const atAddress = others.length ? `<details class="at-address"><summary>${HE ? `${others.length} מוסדות נוספים בכתובת זו` : `${others.length} more listings at this address`}</summary>
       <div class="mosdos">${others.map((x) => `<details class="mosad" data-id="${esc(x.id)}"><summary><strong>${esc(x.name)}</strong><span class="meta">${esc([x.type, head(x)].filter(Boolean).join(' · '))}</span></summary>
         <div class="mosad-body">${staffHTML(x)}${chabadLink(x)}</div></details>`).join('')}</div></details>` : '';
@@ -4697,7 +4710,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
       out.push({ kind: 'center', d, c, text: both(() => [c.name, c.city, c.nativeName].join(' ')) });
       // who runs it: its directors, and the shliach the card shows (first living man, else the first woman)
       const living = (c.personnel || []).filter((p) => !p.isDeceased);
-      const primary = living.find(isMale) || living.find((p) => p.lastName);
+      const primary = leadOf(living) || living.find((p) => p.lastName);
       const runners = [...new Set([...living.filter((p) => p.isDirector), ...(primary ? [primary] : [])])].filter((p) => p.lastName);
       for (const p of runners) {
         HE = false; const en = lastOf(p); let he = ''; if (heData) { HE = true; he = lastOf(p); } HE = was;

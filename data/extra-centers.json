@@ -4120,6 +4120,36 @@
     }
   ],
   "fixes": {
+    "118439": {
+      "personnel": [
+        {"title": "Rabbi", "firstName": "Chaim Tzvi", "lastName": "Groner", "position": "Rabbi", "isDirector": true}
+      ],
+      "why": "chabad.org lists Rabbi Chaim Tzvi Groner (Rabbi) and Rabbi Yoni Reyder (Shliach); the owner, Dec 22: \"Bais chabad ohel Deborah is just chaim tzvi groner\"."
+    },
+    "117779": {
+      "personnel": [
+        {"title": "Mrs.", "firstName": "Rivkah", "lastName": "Groner", "position": "Director", "isDirector": true, "head": true},
+        {"title": "Mrs.", "firstName": "Hadassah", "lastName": "Gestetner", "position": "Administrator"},
+        {"title": "Mrs.", "firstName": "Miri", "lastName": "Loebenstein", "position": "Principal"},
+        {"title": "Mrs.", "firstName": "Rivky", "lastName": "Gopin", "position": "Informal Education Director; Teacher: Parsha & Moadim"},
+        {"title": "Mrs.", "firstName": "Miriam", "lastName": "Broh", "position": "Teacher: Chassidic Fundamentals"},
+        {"title": "Mrs.", "firstName": "Zisi", "lastName": "Zirkind", "position": "Teacher: Chavrusah"},
+        {"title": "Rabbi", "firstName": "Ari", "lastName": "Schachter", "position": "Teacher: Practical Halacha"},
+        {"title": "Rabbi", "firstName": "Dan", "lastName": "Goldhirsch", "position": "Teacher: Chumash"},
+        {"title": "Mrs.", "firstName": "Chaya", "lastName": "Barber", "position": "Teacher: Humans 101"},
+        {"title": "Mrs.", "firstName": "Rochel", "lastName": "Tilson", "position": "Teacher: A'gadata & Shaar Habitachon"},
+        {"title": "Mrs.", "firstName": "Chanchkie", "lastName": "Slavin", "position": "Teacher: Nigleh"},
+        {"title": "Rabbi", "firstName": "A.", "lastName": "Glick", "position": "Teacher: Tanya"},
+        {"title": "Rabbi", "firstName": "Z.", "lastName": "Telsner", "position": "Teacher: History of Chassidus"},
+        {"title": "Mrs.", "firstName": "Dina", "lastName": "Kahn", "position": "Teacher: Bayis Yehudi"},
+        {"title": "Mrs.", "firstName": "Ella", "lastName": "Wilhelm", "position": "Teacher: Women in Chazal"},
+        {"title": "Rabbi", "firstName": "Y.", "lastName": "Glasman", "position": "Teacher: Ask the Rabbi"},
+        {"title": "Rabbi", "firstName": "L.", "lastName": "Tenenbaum", "position": "Teacher: Rashi Sichos"},
+        {"title": "Rabbi", "firstName": "M.", "lastName": "Wolf", "position": "Teacher: Spiritual Judaism"},
+        {"title": "Rabbi", "firstName": "Velly", "lastName": "Slavin", "position": "Teacher: Posuk to Practice"}
+      ],
+      "why": "Its own website's team page (ohelchana.edu.au/the-team, Dec 22, 2026) in place of chabad.org's list (Rabbi Levy Tenenbaum as Dean, Rabbis Mordechai Szmerling and Yanki Glasman as teachers): the owner, Dec 22: \"The staff it's completely wrong go on their website and fix it from there\", \"just do only from the website and take away what's off\". In the website's order: its heads (Mrs Rivkah Groner, Director; Mrs Hadassah Gestetner, Administrator; Mrs Miri Loebenstein, Principal; Mrs Rivky Gopin, Informal Education Director), then the faculty (Mrs Groner marked `head`: the card leads with her, the site's Director, not with the first man listed), each with the subject the site gives. Left off: Rabbi Menachem & Mrs. Miri Lipskier, the site's Shlichus Directors, and Rabbi M Lipskier (Maamorim) (owner: \"You don't have to put the lipskiers\"); Rabbi M Guth (Deep Chassidus) (owner: \"guth is not there anymore\"). The site gives only initials for some; first names from its own photo names where it has them (miriam broh, Zisi Z, Ari S, dan goldhirsch, Chaya Barber, Rochel T, Chanchkie Slavin, Dina Kahn, Ella W, Velly Slavin), initials otherwise (A. Glick, Z. Telsner, Y. Glasman, L. Tenenbaum, M. Wolf)."
+    },
     "3077645": {
       "personnel": [
         { "title": "Rabbi", "firstName": "Menachem", "lastName": "Shemtov", "position": "Co-director", "isDirector": true },

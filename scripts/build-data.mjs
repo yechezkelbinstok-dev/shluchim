@@ -1448,7 +1448,8 @@ async function main() {
   // sandbox can't reach chabad.org). Optional: the map works without it.
   const personnelFile = at('data', 'raw', 'chabad-personnel.json');
   const personnelById = fs.existsSync(personnelFile) ? new Map(Object.entries(readJSON(personnelFile).personnel || {})) : new Map();
-  for (const c of centers) { const p = personnelById.get(c.id); if (p && p.length) c.personnel = p; }
+  // (a fix's own personnel wins: the center's own website over chabad.org's list, Ohel Chana's, owner Dec 22)
+  for (const c of centers) { const p = personnelById.get(c.id); if (p && p.length && !(fixes[c.id] || {}).personnel) c.personnel = p; }
   if (personnelById.size) console.log(`personnel: ${personnelById.size} of ${centers.length} centers`);
   // fixes' "rename": show a listed person under another name ("First Last" -> {firstName, lastName}), after the join above
   for (const c of centers) {

@@ -3469,6 +3469,21 @@ fetching can't reach.
   f9XMPE2U7hECnxyvDkQOWfLaLUJl5Fj8vvGpM0fGWpQJfnDz6t` (from its web bundle) lists every Nusach Ari shul (938, 10 a page;
   also `radius-search?lat=&lng=&distance=`), each with address, coordinates and rabbi — to compare with chabad.org.
 
+## ▶ Dec 22: Ohel Chana and Ohel Devorah staff; head photos on any card; a favicon
+- **Ohel Chana Seminary (117779):** staff from its own website only (ohelchana.edu.au/the-team), owner: "The staff it's
+  completely wrong go on their website and fix it from there", "just do only from the website and take away what's off",
+  no Lipskiers, "guth is not there anymore". A fix's `personnel` now wins over chabad.org's list (build-data.mjs; the
+  three earlier personnel fixes are at centers chabad.org lists no one at, so unchanged). A person may be marked `head`:
+  the card leads with them instead of the first living man (`leadOf` in web/index.html); Mrs Rivkah Groner, Director.
+- **Beis Chabad Ohel Devorah (118439):** only Rabbi Chaim Tzvi Groner (owner: "is just chaim tzvi groner"; chabad.org
+  also lists Rabbi Yoni Reyder).
+- **Head photos** (owner: "you have a pic of him bro"): beside the head on any single-listing card he leads, not only at
+  his flagship; a two-head shetach's (`HEADS_PHOTOS`, Australia) each beside his own; Yoselle = Yosef in `NAME_FORMS`.
+- **Favicon** (owner: "I should have a favicon no?"): web/favicon.svg (the map's four pastel regions round a navy dot),
+  favicon-32.png, apple-touch-icon.png (square: phones round it), on every page.
+- **Not done, waiting:** Bentche added to the six (`secret: "six"`, Cincinnati Yeshiva Gedolah) was made, then stopped by
+  the owner before it was checked or published; it is not in the repo.
+
 ## ▶ Dec 22: Australia brought to the live site (it had been left on another branch)
 - Owner: "Why was the Australia never done as I asked?" The Dec 20 change (e7320e7d: "Make the the entire Australia
   sans tasmania and nsw under gutnick and groner, rename to Australia, and make current shetachim (besides for Victoria
