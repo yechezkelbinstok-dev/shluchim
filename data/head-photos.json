@@ -21,12 +21,13 @@
    "page": "https://anash.org/alaska-shliach-delivers-weekly-moshiach-shiur/",
    "image": "https://i.ytimg.com/vi/mMdIs7RUrXk/maxresdefault.jpg",
    "crop": {
-    "cx": 0.746,
-    "cy": 0.372,
-    "side": 0.67
+    "cx": 0.7431,
+    "cy": 0.3893,
+    "side": 0.534
    },
-   "note": "still from his weekly shiur video (2025); a microphone in front Re-cropped tighter Dec 8 2026 (owner: 'Why is it so damn zoomed out?'): the face about 46% of the frame across, a little below the middle so the hat fits (was cx 0.773, cy 0.417, side 0.806); kept as cropped.",
-   "keep": true
+   "note": "still from his weekly shiur video (2025); a microphone in front Re-cropped tighter Dec 8 2026 (owner: 'Why is it so damn zoomed out?'): the face about 46% of the frame across, a little below the middle so the hat fits (was cx 0.773, cy 0.417, side 0.806); kept as cropped. Re-cropped tighter Dec 22 2026 (owner: \"Ppl like bruk and feller are too zoomed out\"): the face about 58% of the frame across (the face finder's box), from the source (was cx 0.746, cy 0.372, side 0.67)",
+   "keep": true,
+   "source": "work/head-photos/candidates/round2/alaska/c5.jpg"
   },
   {
    "id": "washington",
@@ -34,13 +35,14 @@
    "file": "img/heads/washington.jpg",
    "page": "https://collive.com/who-is-destroying-my-buildings/",
    "image": "https://collive.com/wp-content/uploads/2024/01/Untitled-3.jpg",
-   "note": "the photo with a story he told, Jan 2024 (the inset) Re-cropped tighter Dec 8 2026 (owner: 'Why is it so damn zoomed out?'): the face about 46% of the frame across, a little below the middle so the hat fits (was cx 0.8, cy 0.68, side 0.455); kept as cropped.",
+   "note": "the photo with a story he told, Jan 2024 (the inset) Re-cropped tighter Dec 8 2026 (owner: 'Why is it so damn zoomed out?'): the face about 46% of the frame across, a little below the middle so the hat fits (was cx 0.8, cy 0.68, side 0.455); kept as cropped. Re-cropped tighter Dec 22 2026 (owner: \"Ppl like bruk and feller are too zoomed out\"): the face about 58% of the frame across (the face finder's box), from the source (was cx 0.811, cy 0.641, side 0.371)",
    "crop": {
-    "cx": 0.811,
-    "cy": 0.641,
-    "side": 0.371
+    "cx": 0.8147,
+    "cy": 0.6459,
+    "side": 0.3084
    },
-   "keep": true
+   "keep": true,
+   "source": "work/head-photos/candidates/round2/washington/c7.jpg"
   },
   {
    "id": "oregon",
@@ -49,12 +51,13 @@
    "page": "https://anash.org/oregon-shliach-composes-song-of-gratitude-after-transplant/",
    "image": "https://files.anash.org/uploads/2026/08/IMG-20260618-WA00471-1024x1024.jpg",
    "crop": {
-    "cx": 0.477,
-    "cy": 0.231,
-    "side": 0.357
+    "cx": 0.4772,
+    "cy": 0.24,
+    "side": 0.2963
    },
    "keep": true,
-   "note": " Re-cropped tighter Dec 8 2026 (owner: 'Why is it so damn zoomed out?'): the face about 46% of the frame across, a little below the middle so the hat fits (was cx 0.43, cy 0.32, side 0.55); kept as cropped."
+   "note": " Re-cropped tighter Dec 8 2026 (owner: 'Why is it so damn zoomed out?'): the face about 46% of the frame across, a little below the middle so the hat fits (was cx 0.43, cy 0.32, side 0.55); kept as cropped. Re-cropped tighter Dec 22 2026 (owner: \"Ppl like bruk and feller are too zoomed out\"): the face about 58% of the frame across (the face finder's box), from the source (was cx 0.477, cy 0.231, side 0.357)",
+   "source": "work/head-photos/candidates/round1/oregon/c2.jpg"
   },
   {
    "id": "hawaii",
@@ -62,12 +65,14 @@
    "file": "img/heads/hawaii.jpg",
    "page": "https://www.youtube.com/watch?v=t_kBJF2cb8k",
    "image": "https://i.ytimg.com/vi/t_kBJF2cb8k/maxresdefault.jpg",
-   "note": "the portrait on the title card of his class, Oct 2026 (small)",
+   "note": "the portrait on the title card of his class, Oct 2026 (small) Re-cropped tighter Dec 22 2026 (owner: \"Ppl like bruk and feller are too zoomed out\"): the face about 58% of the frame across (the face finder's box), from the source (was cx 0.148, cy 0.49, side 0.245)",
    "crop": {
-    "cx": 0.148,
-    "cy": 0.49,
-    "side": 0.245
-   }
+    "cx": 0.1279,
+    "cy": 0.4702,
+    "side": 0.2131
+   },
+   "keep": true,
+   "source": "work/head-photos/candidates/round2/hawaii/c2.jpg"
   },
   {
    "id": "idaho",
@@ -89,12 +94,12 @@
    "page": "https://www.bigskychathouse.com/p/rabbi-chaim-bruks-fierce-support",
    "image": "https://substack-post-media.s3.amazonaws.com/public/images/f8448112-4aac-4eb7-b8e5-0516b2feb844_3893x2936.jpeg",
    "crop": {
-    "cx": 0.694,
-    "cy": 0.325,
-    "side": 0.651
+    "cx": 0.6937,
+    "cy": 0.2126,
+    "side": 0.387
    },
    "keep": true,
-   "note": " Re-cropped tighter Dec 8 2026 (owner: 'Why is it so damn zoomed out?'): the face about 46% of the frame across, a little below the middle so the hat fits (was cx 0.7, cy 0.48, side 0.9); kept as cropped."
+   "note": " Re-cropped tighter Dec 8 2026 (owner: 'Why is it so damn zoomed out?'): the face about 46% of the frame across, a little below the middle so the hat fits (was cx 0.7, cy 0.48, side 0.9); kept as cropped. Re-cropped tighter Dec 22 2026 (owner: \"Ppl like bruk and feller are too zoomed out\"): the face about 58% of the frame across (the face finder's box), from the source (was cx 0.694, cy 0.325, side 0.651)"
   },
   {
    "id": "wyoming",
@@ -103,11 +108,13 @@
    "page": "https://cowboystatedaily.com/2023/12/11/war-on-israel-galvanizes-wyoming-at-capitols-largest-chanukah-turnout-ever/",
    "image": "https://cowboystatedaily.imgix.net/Cheyenne-Chanukah-at-capitol-4-12.11.23.JPG",
    "crop": {
-    "cx": 0.536,
-    "cy": 0.333,
-    "side": 0.622
+    "cx": 0.5161,
+    "cy": 0.2935,
+    "side": 0.5211
    },
-   "note": "speaking at the Wyoming Capitol, Dec 2023"
+   "note": "speaking at the Wyoming Capitol, Dec 2023 Re-cropped tighter Dec 22 2026 (owner: \"Ppl like bruk and feller are too zoomed out\"): the face about 58% of the frame across (the face finder's box), from the source (was cx 0.536, cy 0.333, side 0.622)",
+   "keep": true,
+   "source": "work/head-photos/candidates/round2/wyoming/c2.jpg"
   },
   {
    "id": "utah",
@@ -116,12 +123,13 @@
    "page": "https://www.instagram.com/p/DVopYL2j8VV/",
    "image": "Instagram post (The Jew Project, Mar 2026), photo 3",
    "crop": {
-    "cx": 0.543,
-    "cy": 0.327,
-    "side": 0.654
+    "cx": 0.5428,
+    "cy": 0.3395,
+    "side": 0.5141
    },
-   "note": "studio portrait by The Jew Project, March 2026 Re-cropped tighter Dec 8 2026 (owner: 'Why is it so damn zoomed out?'): the face about 46% of the frame across, a little below the middle so the hat fits (was cx 0.552, cy 0.425, side 0.85); kept as cropped.",
-   "keep": true
+   "note": "studio portrait by The Jew Project, March 2026 Re-cropped tighter Dec 8 2026 (owner: 'Why is it so damn zoomed out?'): the face about 46% of the frame across, a little below the middle so the hat fits (was cx 0.552, cy 0.425, side 0.85); kept as cropped. Re-cropped tighter Dec 22 2026 (owner: \"Ppl like bruk and feller are too zoomed out\"): the face about 58% of the frame across (the face finder's box), from the source (was cx 0.543, cy 0.327, side 0.654)",
+   "keep": true,
+   "source": "work/head-photos/instagram/images/DVopYL2j8VV_2.jpg"
   },
   {
    "id": "colorado",
@@ -130,10 +138,13 @@
    "page": "https://www.ijn.com/new-regional-director-chabad-colorado-mendel-popack-stresses-collaboration/",
    "image": "https://www.ijn.com/wp-content/uploads/2025/04/Chabad_Colorado_Mendel_Popack.png",
    "crop": {
-    "cx": 0.565,
-    "cy": 0.45,
-    "side": 0.8
-   }
+    "cx": 0.5183,
+    "cy": 0.3969,
+    "side": 0.6437
+   },
+   "keep": true,
+   "source": "work/head-photos/candidates/round1/colorado/c6.png",
+   "note": " Re-cropped tighter Dec 22 2026 (owner: \"Ppl like bruk and feller are too zoomed out\"): the face about 58% of the frame across (the face finder's box), from the source (was cx 0.565, cy 0.45, side 0.8)"
   },
   {
    "id": "arizona",
@@ -142,10 +153,13 @@
    "page": "https://azjewishpost.com/2017/chabad-to-celebrate-40-years-of-ever-expanding-service-in-arizona/",
    "image": "https://cdn-15011.jigsawanalyticsgroup.cloud/20240223080855/Rabbi-Levertov-2.jpg",
    "crop": {
-    "cx": 0.5,
-    "cy": 0.42,
-    "side": 0.75
-   }
+    "cx": 0.4336,
+    "cy": 0.3499,
+    "side": 0.6505
+   },
+   "keep": true,
+   "source": "work/head-photos/candidates/round1/arizona/c1.jpg",
+   "note": " Re-cropped tighter Dec 22 2026 (owner: \"Ppl like bruk and feller are too zoomed out\"): the face about 58% of the frame across (the face finder's box), from the source (was cx 0.5, cy 0.42, side 0.75)"
   },
   {
    "id": "new-mexico",
@@ -177,13 +191,14 @@
    "file": "img/heads/upper-midwest.jpg",
    "page": "https://collive.com/what-merited-3-thank-yous-from-the-rebbe/",
    "image": "https://collive.com/wp-content/uploads/2025/09/660.-ki-seitzei-5785-1.jpg",
-   "note": "JEM \"Here's My Story\" still (the inset) Re-cropped tighter Dec 8 2026 (owner: 'Why is it so damn zoomed out?'): the face about 46% of the frame across, a little below the middle so the hat fits (was cx 0.796, cy 0.3, side 0.45); kept as cropped.",
+   "note": "JEM \"Here's My Story\" still (the inset) Re-cropped tighter Dec 8 2026 (owner: 'Why is it so damn zoomed out?'): the face about 46% of the frame across, a little below the middle so the hat fits (was cx 0.796, cy 0.3, side 0.45); kept as cropped. Re-cropped tighter Dec 22 2026 (owner: \"Ppl like bruk and feller are too zoomed out\"): the face about 58% of the frame across (the face finder's box), from the source (was cx 0.789, cy 0.233, side 0.396)",
    "crop": {
-    "cx": 0.789,
-    "cy": 0.233,
-    "side": 0.396
+    "cx": 0.7878,
+    "cy": 0.2416,
+    "side": 0.3178
    },
-   "keep": true
+   "keep": true,
+   "source": "work/head-photos/candidates/round1/upper-midwest/c8.jpg"
   },
   {
    "id": "iowa",
@@ -204,10 +219,13 @@
    "page": "https://www.chabadwi.org/about-us",
    "image": "https://static.wixstatic.com/media/2afef2_03fee18277114e70829cc0886ba64a2f~mv2.png",
    "crop": {
-    "cx": 0.49,
-    "cy": 0.3,
-    "side": 0.6
-   }
+    "cx": 0.4826,
+    "cy": 0.2721,
+    "side": 0.4789
+   },
+   "keep": true,
+   "source": "work/head-photos/candidates/round1/wisconsin/c1.jpg",
+   "note": " Re-cropped tighter Dec 22 2026 (owner: \"Ppl like bruk and feller are too zoomed out\"): the face about 58% of the frame across (the face finder's box), from the source (was cx 0.49, cy 0.3, side 0.6)"
   },
   {
    "id": "illinois",
@@ -216,11 +234,13 @@
    "page": "https://chicago.suntimes.com/authors/rabbi-meir-moscowitz",
    "image": "https://chorus-production-cst-web.s3.us-east-1.amazonaws.com/brightspot/75/83/a1d51dda44f98ed039220a12fa60/2-20240418-082449-0001.png",
    "crop": {
-    "cx": 0.5,
-    "cy": 0.395,
-    "side": 0.75
+    "cx": 0.4206,
+    "cy": 0.429,
+    "side": 0.5994
    },
-   "note": "his Chicago Sun-Times author photo, 2024"
+   "note": "his Chicago Sun-Times author photo, 2024 Re-cropped tighter Dec 22 2026 (owner: \"Ppl like bruk and feller are too zoomed out\"): the face about 58% of the frame across (the face finder's box), from the source (was cx 0.5, cy 0.395, side 0.75)",
+   "keep": true,
+   "source": "work/head-photos/candidates/round2/illinois/c2.jpg"
   },
   {
    "id": "michigan",
@@ -280,13 +300,14 @@
    "file": "img/heads/indiana.jpg",
    "page": "https://www.chabad.org/news/article_cdo/aid/2891751/jewish/Building-for-the-Future-After-34-Years-New-Home-for-Indiana-Jewish-Community.htm",
    "image": "https://w2.chabad.org/media/images/881/HlHP8815794.jpg",
-   "note": "speaking with a hand microphone; replace if a cleaner portrait turns up Re-cropped tighter Dec 8 2026 (owner: 'Why is it so damn zoomed out?'): the face about 46% of the frame across, a little below the middle so the hat fits (was cx 0.5, cy 0.43, side 0.85); kept as cropped.",
+   "note": "speaking with a hand microphone; replace if a cleaner portrait turns up Re-cropped tighter Dec 8 2026 (owner: 'Why is it so damn zoomed out?'): the face about 46% of the frame across, a little below the middle so the hat fits (was cx 0.5, cy 0.43, side 0.85); kept as cropped. Re-cropped tighter Dec 22 2026 (owner: \"Ppl like bruk and feller are too zoomed out\"): the face about 58% of the frame across (the face finder's box), from the source (was cx 0.506, cy 0.321, side 0.642)",
    "crop": {
-    "cx": 0.506,
-    "cy": 0.321,
-    "side": 0.642
+    "cx": 0.5074,
+    "cy": 0.3238,
+    "side": 0.5411
    },
-   "keep": true
+   "keep": true,
+   "source": "work/head-photos/candidates/round1/indiana/c1.jpg"
   },
   {
    "id": "kentucky",
@@ -295,10 +316,13 @@
    "page": "https://jewishlouisville.org/word-of-the-month-the-holiday-of-chanukah-a-lesson-in-jewish-unity/",
    "image": "https://jewishlouisville.org/wp-content/uploads/2025/12/Avrohom-Livin-updated-pic-scaled.jpg",
    "crop": {
-    "cx": 0.5,
-    "cy": 0.41,
-    "side": 0.82
-   }
+    "cx": 0.4915,
+    "cy": 0.3811,
+    "side": 0.6456
+   },
+   "keep": true,
+   "source": "work/head-photos/candidates/round1/kentucky/c2.jpg",
+   "note": " Re-cropped tighter Dec 22 2026 (owner: \"Ppl like bruk and feller are too zoomed out\"): the face about 58% of the frame across (the face finder's box), from the source (was cx 0.5, cy 0.41, side 0.82)"
   },
   {
    "id": "tennessee",
@@ -307,10 +331,13 @@
    "page": "https://tamimacademy.org/team/rabbi-levi-klein/",
    "image": "https://tamimacademy.org/wp-content/uploads/2020/05/bio_levi_long.jpg",
    "crop": {
-    "cx": 0.5,
-    "cy": 0.42,
-    "side": 0.65
-   }
+    "cx": 0.4862,
+    "cy": 0.3617,
+    "side": 0.5203
+   },
+   "keep": true,
+   "source": "work/head-photos/candidates/round1/tennessee/c1.jpg",
+   "note": " Re-cropped tighter Dec 22 2026 (owner: \"Ppl like bruk and feller are too zoomed out\"): the face about 58% of the frame across (the face finder's box), from the source (was cx 0.5, cy 0.42, side 0.65)"
   },
   {
    "id": "oklahoma",
@@ -333,12 +360,13 @@
    "page": "https://www.arkansasonline.com/news/2025/apr/04/arkansas-rabbi-delivers-morning-prayer-for-us/",
    "image": "https://wehco.media.clients.ellingtoncms.com/img/photos/2025/04/04/Rabbi_Ciment_Christmas_t800.jpg",
    "crop": {
-    "cx": 0.587,
-    "cy": 0.379,
-    "side": 0.714
+    "cx": 0.5855,
+    "cy": 0.3931,
+    "side": 0.5517
    },
    "keep": true,
-   "note": " Re-cropped tighter Dec 8 2026 (owner: 'Why is it so damn zoomed out?'): the face about 46% of the frame across, a little below the middle so the hat fits (was cx 0.586, cy 0.56, side 0.85); kept as cropped."
+   "note": " Re-cropped tighter Dec 8 2026 (owner: 'Why is it so damn zoomed out?'): the face about 46% of the frame across, a little below the middle so the hat fits (was cx 0.586, cy 0.56, side 0.85); kept as cropped. Re-cropped tighter Dec 22 2026 (owner: \"Ppl like bruk and feller are too zoomed out\"): the face about 58% of the frame across (the face finder's box), from the source (was cx 0.587, cy 0.379, side 0.714)",
+   "source": "work/head-photos/candidates/round1/arkansas/c2.jpg"
   },
   {
    "id": "texas",
@@ -372,13 +400,14 @@
    "file": "img/heads/alabama.jpg",
    "page": "https://www.chabadofalabama.com/templates/articlecco_cdo/aid/2341680/jewish/The-Living-Talmud.htm",
    "image": "http://chabadofalabama.com/media/images/775/KsBe7751824.jpg",
-   "note": "small (115 px); replace if a bigger portrait turns up Re-cropped tighter Dec 8 2026 (owner: 'Why is it so damn zoomed out?'): the face about 46% of the frame across, a little below the middle so the hat fits (was cx 0.5, cy 0.5, side 1.0); kept as cropped.",
+   "note": "small (115 px); replace if a bigger portrait turns up Re-cropped tighter Dec 8 2026 (owner: 'Why is it so damn zoomed out?'): the face about 46% of the frame across, a little below the middle so the hat fits (was cx 0.5, cy 0.5, side 1.0); kept as cropped. Re-cropped tighter Dec 22 2026 (owner: \"Ppl like bruk and feller are too zoomed out\"): the face about 58% of the frame across (the face finder's box), from the source (was cx 0.535, cy 0.444, side 0.888)",
    "crop": {
-    "cx": 0.535,
-    "cy": 0.444,
-    "side": 0.888
+    "cx": 0.5475,
+    "cy": 0.3712,
+    "side": 0.7046
    },
-   "keep": true
+   "keep": true,
+   "source": "work/head-photos/candidates/round1/alabama/c8.jpg"
   },
   {
    "id": "georgia",
@@ -412,13 +441,14 @@
    "page": "https://www.chabad.org/news/article_cdo/aid/6839597/jewish/Third-and-Fourth-Generation-Emissaries-Set-Up-Shop-in-Charlotte-NC.htm",
    "image": "https://w2.chabad.org/media/images/1316/ceWu13165161.png",
    "crop": {
-    "cx": 0.7463,
-    "cy": 0.2778,
-    "side": 0.2519
+    "cx": 0.7486,
+    "cy": 0.3084,
+    "side": 0.2312
    },
-   "note": "early 2025 (chabad.org, Mar 2025; the plaque behind him is dated Dec 2023); the great-grandchild he was holding and a wall sign painted out (owner, Nov 5: \"add this\")",
+   "note": "early 2025 (chabad.org, Mar 2025; the plaque behind him is dated Dec 2023); the great-grandchild he was holding and a wall sign painted out (owner, Nov 5: \"add this\") Re-cropped tighter Dec 22 2026 (owner: \"Ppl like bruk and feller are too zoomed out\"): the face about 58% of the frame across (the face finder's box), from the source (was cx 0.7463, cy 0.2778, side 0.2519)",
    "edit": "--axis 807 --mirror \"630,452 652,444 680,450 705,462 735,482 755,505 764,530 768,575 630,575\" --fill 630,192,700,214 --fill 630,256,722,274 --fill 706,192,722,274 --dot 700,241,14",
-   "keep": true
+   "keep": true,
+   "source": "work/head-photos/candidates/round3/the-carolinas/c3.jpg"
   },
   {
    "id": "virginia",
@@ -442,10 +472,13 @@
    "page": "https://newsinteractive.post-gazette.com/callings-portraits-of-pittsburgh-area-faith-leaders/",
    "image": "https://newsinteractive.post-gazette.com/media/2020/06/callings/Rabbi_Rosenfeld.jpg",
    "crop": {
-    "cx": 0.489,
-    "cy": 0.435,
-    "side": 0.835
-   }
+    "cx": 0.5623,
+    "cy": 0.45,
+    "side": 0.6771
+   },
+   "keep": true,
+   "source": "work/head-photos/candidates/round1/western-pennsylvania/c4.jpg",
+   "note": " Re-cropped tighter Dec 22 2026 (owner: \"Ppl like bruk and feller are too zoomed out\"): the face about 58% of the frame across (the face finder's box), from the source (was cx 0.489, cy 0.435, side 0.835)"
   },
   {
    "id": "pennsylvania",
@@ -479,11 +512,13 @@
    "page": "https://anash.org/maryland-shliach-turns-everyday-life-into-500-word-lessons/",
    "image": "https://files.anash.org/uploads/2026/09/Eclectic-1-1024x767.jpg",
    "crop": {
-    "cx": 0.576,
-    "cy": 0.274,
-    "side": 0.495
+    "cx": 0.5747,
+    "cy": 0.2561,
+    "side": 0.4383
    },
-   "note": "Sep 2026, holding his new book"
+   "note": "Sep 2026, holding his new book Re-cropped tighter Dec 22 2026 (owner: \"Ppl like bruk and feller are too zoomed out\"): the face about 58% of the frame across (the face finder's box), from the source (was cx 0.576, cy 0.274, side 0.495)",
+   "keep": true,
+   "source": "work/head-photos/candidates/round1/maryland/c4.jpg"
   },
   {
    "id": "washington-dc",
@@ -491,13 +526,14 @@
    "file": "img/heads/washington-dc.jpg",
    "page": "https://en.wikipedia.org/wiki/Levi_Shemtov",
    "image": "https://upload.wikimedia.org/wikipedia/commons/7/76/Rabbi_Levi_Shemtov.jpg",
-   "note": "Wikimedia Commons Re-cropped tighter Dec 8 2026 (owner: 'Why is it so damn zoomed out?'): the face about 46% of the frame across, a little below the middle so the hat fits (was cx 0.5, cy 0.468, side 0.7); kept as cropped.",
+   "note": "Wikimedia Commons Re-cropped tighter Dec 8 2026 (owner: 'Why is it so damn zoomed out?'): the face about 46% of the frame across, a little below the middle so the hat fits (was cx 0.5, cy 0.468, side 0.7); kept as cropped. Re-cropped tighter Dec 22 2026 (owner: \"Ppl like bruk and feller are too zoomed out\"): the face about 58% of the frame across (the face finder's box), from the source (was cx 0.483, cy 0.476, side 0.615)",
    "crop": {
-    "cx": 0.483,
-    "cy": 0.476,
-    "side": 0.615
+    "cx": 0.485,
+    "cy": 0.4869,
+    "side": 0.481
    },
-   "keep": true
+   "keep": true,
+   "source": "work/head-photos/candidates/round1/washington-dc/c1.jpg"
   },
   {
    "id": "rockland",
@@ -506,11 +542,13 @@
    "page": "https://anash.org/rockland-congressman-proclaims-education-day-on-the-house-floor/",
    "image": "https://files.anash.org/uploads/2024/04/IMG-20240418-WA0139.jpg",
    "crop": {
-    "cx": 0.647,
-    "cy": 0.309,
-    "side": 0.478
+    "cx": 0.6498,
+    "cy": 0.2849,
+    "side": 0.4023
    },
-   "note": "April 2024, with a congressional proclamation for Chabad of Rockland"
+   "note": "April 2024, with a congressional proclamation for Chabad of Rockland Re-cropped tighter Dec 22 2026 (owner: \"Ppl like bruk and feller are too zoomed out\"): the face about 58% of the frame across (the face finder's box), from the source (was cx 0.647, cy 0.309, side 0.478)",
+   "keep": true,
+   "source": "work/head-photos/candidates/round3/rockland/c1.jpg"
   },
   {
    "id": "upstate-new-york",
@@ -533,12 +571,13 @@
    "page": "https://www.pressherald.com/2022/04/12/portland-neighbors-concerned-about-religious-centers-plans-for-gatherings/",
    "image": "https://www.pressherald.com/wp-content/uploads/sites/4/2022/04/29944451_20220411_chabad_0004-1649773372.jpg",
    "crop": {
-    "cx": 0.467,
-    "cy": 0.301,
-    "side": 0.43
+    "cx": 0.4657,
+    "cy": 0.3097,
+    "side": 0.331
    },
    "keep": true,
-   "note": " Re-cropped tighter Dec 8 2026 (owner: 'Why is it so damn zoomed out?'): the face about 46% of the frame across, a little below the middle so the hat fits (was cx 0.477, cy 0.41, side 0.62); kept as cropped."
+   "note": " Re-cropped tighter Dec 8 2026 (owner: 'Why is it so damn zoomed out?'): the face about 46% of the frame across, a little below the middle so the hat fits (was cx 0.477, cy 0.41, side 0.62); kept as cropped. Re-cropped tighter Dec 22 2026 (owner: \"Ppl like bruk and feller are too zoomed out\"): the face about 58% of the frame across (the face finder's box), from the source (was cx 0.467, cy 0.301, side 0.43)",
+   "source": "work/head-photos/candidates/round1/maine/c1.jpg"
   },
   {
    "id": "vermont",
@@ -547,10 +586,13 @@
    "page": "https://www.chabad.org/news/article_cdo/aid/4239655/jewish/After-100-Years-Vermonts-Little-Jerusalem-Comes-Full-Circle.htm",
    "image": "https://w2.chabad.org/media/images/1074/pVeh10748016.JPG",
    "crop": {
-    "cx": 0.336,
-    "cy": 0.37,
-    "side": 0.546
-   }
+    "cx": 0.3542,
+    "cy": 0.2674,
+    "side": 0.4067
+   },
+   "keep": true,
+   "source": "work/head-photos/candidates/round1/vermont/c3.jpg",
+   "note": " Re-cropped tighter Dec 22 2026 (owner: \"Ppl like bruk and feller are too zoomed out\"): the face about 58% of the frame across (the face finder's box), from the source (was cx 0.336, cy 0.37, side 0.546)"
   },
   {
    "id": "central-massachusetts",
@@ -559,10 +601,13 @@
    "page": "https://www.jewishledger.com/2022/02/chanis-kosher-take-out-beats-out-the-competition-in-worcester/",
    "image": "https://www.jewishledger.com/wp-content/uploads/2022/02/Rabbi-Mendel-Fogelman.jpg",
    "crop": {
-    "cx": 0.606,
-    "cy": 0.344,
-    "side": 0.669
-   }
+    "cx": 0.6005,
+    "cy": 0.29,
+    "side": 0.5801
+   },
+   "keep": true,
+   "source": "work/head-photos/candidates/round1/central-massachusetts/c1.jpg",
+   "note": " Re-cropped tighter Dec 22 2026 (owner: \"Ppl like bruk and feller are too zoomed out\"): the face about 58% of the frame across (the face finder's box), from the source (was cx 0.606, cy 0.344, side 0.669)"
   },
   {
    "id": "connecticut",
@@ -584,10 +629,13 @@
    "page": "https://www.schacademy.org/about",
    "image": "https://static.wixstatic.com/media/b0c66a_316d2d53f28743c6ac78ed312d231eb8~mv2.jpg",
    "crop": {
-    "cx": 0.5,
-    "cy": 0.394,
-    "side": 0.67
-   }
+    "cx": 0.4841,
+    "cy": 0.3559,
+    "side": 0.5994
+   },
+   "keep": true,
+   "source": "work/head-photos/candidates/round1/new-haven/c1.jpg",
+   "note": " Re-cropped tighter Dec 22 2026 (owner: \"Ppl like bruk and feller are too zoomed out\"): the face about 58% of the frame across (the face finder's box), from the source (was cx 0.5, cy 0.394, side 0.67)"
   },
   {
    "id": "south-area",
@@ -625,12 +673,13 @@
    "page": "https://01907themagazine.com/rabbis-combating-antisemitism-by-helping-others-discover-their-jewish-pride/",
    "image": "https://01907themagazine.com/wp-content/uploads/2023/02/01907_Spring23_rabbis_14-scaled.jpg",
    "crop": {
-    "cx": 0.491,
-    "cy": 0.746,
-    "side": 0.169
+    "cx": 0.4911,
+    "cy": 0.7489,
+    "side": 0.1464
    },
-   "note": "spring 2023, a magazine portrait in his shul (01907 The Magazine, captioned) Re-cropped tighter Dec 8 2026 (owner: 'Why is it so damn zoomed out?'): the face about 46% of the frame across, a little below the middle so the hat fits (was cx 0.483, cy 0.763, side 0.232); kept as cropped.",
-   "keep": true
+   "note": "spring 2023, a magazine portrait in his shul (01907 The Magazine, captioned) Re-cropped tighter Dec 8 2026 (owner: 'Why is it so damn zoomed out?'): the face about 46% of the frame across, a little below the middle so the hat fits (was cx 0.483, cy 0.763, side 0.232); kept as cropped. Re-cropped tighter Dec 22 2026 (owner: \"Ppl like bruk and feller are too zoomed out\"): the face about 58% of the frame across (the face finder's box), from the source (was cx 0.491, cy 0.746, side 0.169)",
+   "keep": true,
+   "source": "work/head-photos/candidates/round1/north-shore-of-massachusetts/c3.jpg"
   },
   {
    "id": "alberta",
@@ -652,13 +701,14 @@
    "file": "img/heads/manitoba-saskatchewan.jpg",
    "page": "https://www.cbc.ca/news/canada/manitoba/winnipeg-jewish-community-bondi-beach-9.7015419",
    "image": "https://i.cbc.ca/ais/f1bb4f9e-5f9c-4f7f-9441-f03be1692181,1765737523521/full/max/0/default.jpg",
-   "note": "December 2025 (CBC News photo, captioned)",
+   "note": "December 2025 (CBC News photo, captioned) Re-cropped tighter Dec 22 2026 (owner: \"Ppl like bruk and feller are too zoomed out\"): the face about 58% of the frame across (the face finder's box), from the source (was cx 0.278, cy 0.198, side 0.396)",
    "crop": {
-    "cx": 0.278,
-    "cy": 0.198,
-    "side": 0.396
+    "cx": 0.2756,
+    "cy": 0.1649,
+    "side": 0.2838
    },
-   "keep": true
+   "keep": true,
+   "source": "work/head-photos/candidates/round3/manitoba-saskatchewan/c4.jpg"
   },
   {
    "id": "ontario",
@@ -680,12 +730,14 @@
    "file": "img/heads/newfoundland-and-labrador.jpg",
    "page": "https://www.cbc.ca/news/canada/newfoundland-labrador/author/rabbi-chanan-chernitsky-1.6307119",
    "image": "https://i.cbc.ca/ais/1.6307251,1701904347000/full/max/0/default.jpg",
-   "note": "December 2023, his CBC author photo",
+   "note": "December 2023, his CBC author photo Re-cropped tighter Dec 22 2026 (owner: \"Ppl like bruk and feller are too zoomed out\"): the face about 58% of the frame across (the face finder's box), from the source (was cx 0.483, cy 0.43, side 0.586)",
    "crop": {
-    "cx": 0.483,
-    "cy": 0.43,
-    "side": 0.586
-   }
+    "cx": 0.431,
+    "cy": 0.4014,
+    "side": 0.463
+   },
+   "keep": true,
+   "source": "work/head-photos/candidates/round3/newfoundland-and-labrador/c1.jpg"
   },
   {
    "id": "austria",
@@ -693,12 +745,14 @@
    "file": "img/heads/austria.jpg",
    "page": "https://collive.com/new-chabad-seminary-to-open-in-austria/",
    "image": "https://collive.com/wp-content/uploads/photos/2023/11/Rabbi-Yaakov-Biderman.jpg",
-   "note": "COLlive portrait, Nov 2023 (the watermark on his tie left out)",
+   "note": "COLlive portrait, Nov 2023 (the watermark on his tie left out) Re-cropped tighter Dec 22 2026 (owner: \"Ppl like bruk and feller are too zoomed out\"): the face about 58% of the frame across (the face finder's box), from the source (was cx 0.48, cy 0.42, side 0.6)",
    "crop": {
-    "cx": 0.48,
-    "cy": 0.42,
-    "side": 0.6
-   }
+    "cx": 0.4971,
+    "cy": 0.4419,
+    "side": 0.4731
+   },
+   "keep": true,
+   "source": "work/head-photos/candidates/eu/austria/c1.jpg"
   },
   {
    "id": "belgium",
@@ -706,13 +760,14 @@
    "file": "img/heads/belgium.jpg",
    "page": "https://anash.org/the-rebbes-advice-for-stuttering-changed-my-life/",
    "image": "https://files.anash.org/uploads/2025/04/640.jpg",
-   "note": "still from his My Encounter interview (recorded 2018, published Apr 2025) Re-cropped tighter Dec 8 2026 (owner: 'Why is it so damn zoomed out?'): the face about 46% of the frame across, a little below the middle so the hat fits (was cx 0.515, cy 0.5, side 1.0); kept as cropped.",
+   "note": "still from his My Encounter interview (recorded 2018, published Apr 2025) Re-cropped tighter Dec 8 2026 (owner: 'Why is it so damn zoomed out?'): the face about 46% of the frame across, a little below the middle so the hat fits (was cx 0.515, cy 0.5, side 1.0); kept as cropped. Re-cropped tighter Dec 22 2026 (owner: \"Ppl like bruk and feller are too zoomed out\"): the face about 58% of the frame across (the face finder's box), from the source (was cx 0.542, cy 0.416, side 0.833)",
    "crop": {
-    "cx": 0.542,
-    "cy": 0.416,
-    "side": 0.833
+    "cx": 0.5449,
+    "cy": 0.3643,
+    "side": 0.7054
    },
-   "keep": true
+   "keep": true,
+   "source": "work/head-photos/candidates/eu/belgium/c1.jpg"
   },
   {
    "id": "bulgaria",
@@ -720,13 +775,14 @@
    "file": "img/heads/bulgaria.jpg",
    "page": "https://embassies.gov.il/bulgaria/en/news/rabbi-salomon-visited-embassy",
    "image": "https://embassies.gov.il/sites/default/files/styles/ckeditor_landscape_image/public/2025-04/490773895_1088926316603476_5293231234462664782_n.jpg?itok=zr_zrIeT",
-   "note": "at the Israeli embassy before Pesach, Apr 2025: he is on the left (told from the other rabbi by his BNR photo) Re-cropped tighter Dec 8 2026 (owner: 'Why is it so damn zoomed out?'): the face about 46% of the frame across, a little below the middle so the hat fits (was cx 0.232, cy 0.331, side 0.4); kept as cropped.",
+   "note": "at the Israeli embassy before Pesach, Apr 2025: he is on the left (told from the other rabbi by his BNR photo) Re-cropped tighter Dec 8 2026 (owner: 'Why is it so damn zoomed out?'): the face about 46% of the frame across, a little below the middle so the hat fits (was cx 0.232, cy 0.331, side 0.4); kept as cropped. Re-cropped tighter Dec 22 2026 (owner: \"Ppl like bruk and feller are too zoomed out\"): the face about 58% of the frame across (the face finder's box), from the source (was cx 0.231, cy 0.302, side 0.307)",
    "crop": {
-    "cx": 0.231,
-    "cy": 0.302,
-    "side": 0.307
+    "cx": 0.2321,
+    "cy": 0.3099,
+    "side": 0.2479
    },
-   "keep": true
+   "keep": true,
+   "source": "work/head-photos/candidates/eu/bulgaria/c1.jpg"
   },
   {
    "id": "croatia",
@@ -734,11 +790,11 @@
    "file": "img/heads/croatia.jpg",
    "page": "https://zagreb.hr/en/paljenje-prve-svijece-na-menori/153630",
    "image": "https://zagreb.hr/UserDocsImages//fotogalerija/gradske%20vijesti/191222_menora2.JPG",
-   "note": "Dec 2022, at the lighting of the first Chanukah candle on Ban Jelačić Square (City of Zagreb's photo): cropped to him from the group. The old one was his own selfie from 2020",
+   "note": "Dec 2022, at the lighting of the first Chanukah candle on Ban Jelačić Square (City of Zagreb's photo): cropped to him from the group. The old one was his own selfie from 2020 Re-cropped tighter Dec 22 2026 (owner: \"Ppl like bruk and feller are too zoomed out\"): the face about 58% of the frame across (the face finder's box), from the source (was cx 0.2247, cy 0.277, side 0.228)",
    "crop": {
-    "cx": 0.2247,
-    "cy": 0.277,
-    "side": 0.228
+    "cx": 0.2281,
+    "cy": 0.2811,
+    "side": 0.1804
    },
    "keep": true,
    "source": "work/head-photos/candidates/eu/croatia/c2.jpg"
@@ -762,13 +818,14 @@
    "file": "img/heads/czech-republic.jpg",
    "page": "https://www.youtube.com/watch?v=AgJopg5IwpU",
    "image": "https://i.ytimg.com/vi/AgJopg5IwpU/maxresdefault.jpg",
-   "note": "still from a TV interview (Studio 6); the caption bar left out Re-cropped tighter Dec 8 2026 (owner: 'Why is it so damn zoomed out?'): the face about 46% of the frame across, a little below the middle so the hat fits (was cx 0.674, cy 0.36, side 0.73); kept as cropped.",
+   "note": "still from a TV interview (Studio 6); the caption bar left out Re-cropped tighter Dec 8 2026 (owner: 'Why is it so damn zoomed out?'): the face about 46% of the frame across, a little below the middle so the hat fits (was cx 0.674, cy 0.36, side 0.73); kept as cropped. Re-cropped tighter Dec 22 2026 (owner: \"Ppl like bruk and feller are too zoomed out\"): the face about 58% of the frame across (the face finder's box), from the source (was cx 0.677, cy 0.288, side 0.577)",
    "crop": {
-    "cx": 0.677,
-    "cy": 0.288,
-    "side": 0.577
+    "cx": 0.6768,
+    "cy": 0.2268,
+    "side": 0.4478
    },
-   "keep": true
+   "keep": true,
+   "source": "work/head-photos/candidates/eu/czech-republic/c1.jpg"
   },
   {
    "id": "denmark",
@@ -792,13 +849,14 @@
    "file": "img/heads/estonia.jpg",
    "page": "https://www.ohtuleht.ee/952234/eesti-pearabi-teotaja-nabiti-kinni-juudi-kogukonna-juht-rabi-solvamine-on-meie-jaoks-vaga-valulik",
    "image": "https://p.ohtuleht.ee/webp/58/i/2019/3/18/1ac2otns.e0q.jpg",
-   "note": "Ohtuleht, Mar 2019 Re-cropped tighter Dec 8 2026 (owner: 'Why is it so damn zoomed out?'): the face about 46% of the frame across, a little below the middle so the hat fits (was cx 0.553, cy 0.5, side 1.0); kept as cropped.",
+   "note": "Ohtuleht, Mar 2019 Re-cropped tighter Dec 8 2026 (owner: 'Why is it so damn zoomed out?'): the face about 46% of the frame across, a little below the middle so the hat fits (was cx 0.553, cy 0.5, side 1.0); kept as cropped. Re-cropped tighter Dec 22 2026 (owner: \"Ppl like bruk and feller are too zoomed out\"): the face about 58% of the frame across (the face finder's box), from the source (was cx 0.576, cy 0.469, side 0.789)",
    "crop": {
-    "cx": 0.576,
-    "cy": 0.469,
-    "side": 0.789
+    "cx": 0.5621,
+    "cy": 0.4908,
+    "side": 0.6591
    },
-   "keep": true
+   "keep": true,
+   "source": "work/head-photos/candidates/eu/estonia/c1.webp"
   },
   {
    "id": "finland",
@@ -806,12 +864,14 @@
    "file": "img/heads/finland.jpg",
    "page": "https://fi.linkedin.com/in/rabbi-benyamin-wolff-87ab151a0",
    "image": "https://media.licdn.com/dms/image/v2/C4D03AQEGc0j949EuZQ/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1579862329643?e=2147483647&v=beta&t=wnTBXSUqhSou0AxFYU0ijGBKUjUuDyW9TPiD8AYo8Hw",
-   "note": "his LinkedIn photo (Jan 2020; 200 px, soft: the only portrait of him alone found. Not the late Rabbi Binyamin Wolff of Hanover)",
+   "note": "his LinkedIn photo (Jan 2020; 200 px, soft: the only portrait of him alone found. Not the late Rabbi Binyamin Wolff of Hanover) Re-cropped tighter Dec 22 2026 (owner: \"Ppl like bruk and feller are too zoomed out\"): the face about 58% of the frame across (the face finder's box), from the source (was cx 0.5, cy 0.36, side 0.56)",
    "crop": {
-    "cx": 0.5,
-    "cy": 0.36,
-    "side": 0.56
-   }
+    "cx": 0.6375,
+    "cy": 0.3228,
+    "side": 0.4741
+   },
+   "keep": true,
+   "source": "work/head-photos/candidates/eu/finland/c1.jpg"
   },
   {
    "id": "france",
@@ -833,13 +893,14 @@
    "file": "img/heads/germany.jpg",
    "page": "https://rabbinerrat.de/mitglieder/",
    "image": "https://rabbinerrat.de/wp-content/uploads/2017/11/Diskin-e1510713492681-600x600.jpg",
-   "note": "Deutscher Rabbinerrat members page (2017): the most recent portrait of him alone found Re-cropped tighter Dec 8 2026 (owner: 'Why is it so damn zoomed out?'): the face about 46% of the frame across, a little below the middle so the hat fits (was cx 0.5, cy 0.5, side 1.0); kept as cropped.",
+   "note": "Deutscher Rabbinerrat members page (2017): the most recent portrait of him alone found Re-cropped tighter Dec 8 2026 (owner: 'Why is it so damn zoomed out?'): the face about 46% of the frame across, a little below the middle so the hat fits (was cx 0.5, cy 0.5, side 1.0); kept as cropped. Re-cropped tighter Dec 22 2026 (owner: \"Ppl like bruk and feller are too zoomed out\"): the face about 58% of the frame across (the face finder's box), from the source (was cx 0.447, cy 0.469, side 0.87)",
    "crop": {
-    "cx": 0.447,
-    "cy": 0.469,
-    "side": 0.87
+    "cx": 0.4462,
+    "cy": 0.4896,
+    "side": 0.6868
    },
-   "keep": true
+   "keep": true,
+   "source": "work/head-photos/candidates/eu/germany/c1.jpg"
   },
   {
    "id": "greece",
@@ -847,12 +908,14 @@
    "file": "img/heads/greece.jpg",
    "page": "https://www.instagram.com/p/Dauo-FuCDcx/",
    "image": "Instagram post (Chabad of Greece, July 2026: his 50th birthday), photo 3",
-   "note": "at his 50th birthday, July 2026",
+   "note": "at his 50th birthday, July 2026 Re-cropped tighter Dec 22 2026 (owner: \"Ppl like bruk and feller are too zoomed out\"): the face about 58% of the frame across (the face finder's box), from the source (was cx 0.45, cy 0.486, side 0.521)",
    "crop": {
-    "cx": 0.45,
-    "cy": 0.486,
-    "side": 0.521
-   }
+    "cx": 0.4524,
+    "cy": 0.458,
+    "side": 0.4436
+   },
+   "keep": true,
+   "source": "work/head-photos/instagram/images/Dauo-FuCDcx_2.jpg"
   },
   {
    "id": "hungary",
@@ -890,13 +953,14 @@
    "file": "img/heads/ireland.jpg",
    "page": "http://www.patrickcomerford.com/2019/04/interfaith-consultation-with-jewish.html",
    "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgMCDSdXGMpE3jgKgasUgowvEqWU_Y-i8GC-pZZXZ-yhoB-UIQfGjDt9nLwXbdOQcNzOco0ESWihsOSixjIx5MwxySLNAyYmUw3q6Zj3nEV5aKd4umgWUd4oOyFZlbw8Gbdf2qMcO5QYZw/s1600/1%252C+Canon+Patrick+Comerford%252C+Rabbi+Zalman+Lent+and+Bishop+Kenneth+Kearon+at+the+interfaith+consultation+in+the+Church+of+Ireland+Theological+Institute+%2528Photograph+Georgina+Copty%2529.jpg",
-   "note": "Apr 2019, the middle of three (\"Canon Patrick Comerford, Rabbi Zalman Lent and Bishop Kenneth Kearon\") Re-cropped tighter Dec 8 2026 (owner: 'Why is it so damn zoomed out?'): the face about 46% of the frame across, a little below the middle so the hat fits (was cx 0.526, cy 0.3, side 0.607); kept as cropped.",
+   "note": "Apr 2019, the middle of three (\"Canon Patrick Comerford, Rabbi Zalman Lent and Bishop Kenneth Kearon\") Re-cropped tighter Dec 8 2026 (owner: 'Why is it so damn zoomed out?'): the face about 46% of the frame across, a little below the middle so the hat fits (was cx 0.526, cy 0.3, side 0.607); kept as cropped. Re-cropped tighter Dec 22 2026 (owner: \"Ppl like bruk and feller are too zoomed out\"): the face about 58% of the frame across (the face finder's box), from the source (was cx 0.526, cy 0.223, side 0.445)",
    "crop": {
-    "cx": 0.526,
-    "cy": 0.223,
-    "side": 0.445
+    "cx": 0.5257,
+    "cy": 0.2068,
+    "side": 0.349
    },
-   "keep": true
+   "keep": true,
+   "source": "work/head-photos/candidates/eu/ireland/c1.jpg"
   },
   {
    "id": "israel",
@@ -904,7 +968,7 @@
    "file": "img/heads/israel.jpg",
    "page": "https://www.chabad.org/news/",
    "image": "(sent by the owner, Dec 12 2026)",
-   "note": "Dec 12 2026: a Chabad.org/News photo the owner sent (its watermark; the article was not traced), 685x456, him beside another man at a hall full of chassidim; the other man's shoulder painted out (edit), the source not kept in the repo. Before: Wikimedia Commons portrait (the 960 px copy), crop 0.5,0.54,0.75.",
+   "note": "Dec 12 2026: a Chabad.org/News photo the owner sent (its watermark; the article was not traced), 685x456, him beside another man at a hall full of chassidim; the other man's shoulder painted out (edit), the source not kept in the repo. Before: Wikimedia Commons portrait (the 960 px copy), crop 0.5,0.54,0.75. Re-cropped tighter Dec 22 2026 (owner: \"Ppl like bruk and feller are too zoomed out\"): its source not kept, so cut from the photo then on the site (web/img/heads/israel.jpg, 320 px) to the square at 63,49 side 241 px and enlarged, not retouched again",
    "crop": {
     "cx": 0.34,
     "cy": 0.402,
@@ -918,12 +982,14 @@
    "file": "img/heads/italy.jpg",
    "page": "https://milano.corriere.it/notizie/cronaca/17_ottobre_19/milano-via-poerio-casa-770-edificio-ebraico-16-repliche-copie-brooklyn-1a7f87b2-b434-11e7-b73f-b517701f3ad7.shtml",
    "image": "https://milano.corriere.it/methode_image/2017/10/12/Milano/Foto%20Gallery/9093117.jpg",
-   "note": "Corriere della Sera, Oct 2017 (\"il rabbino Avraham\" at Milan's 770): the clearest photo of him alone found",
+   "note": "Corriere della Sera, Oct 2017 (\"il rabbino Avraham\" at Milan's 770): the clearest photo of him alone found Re-cropped tighter Dec 22 2026 (owner: \"Ppl like bruk and feller are too zoomed out\"): the face about 58% of the frame across (the face finder's box), from the source (was cx 0.565, cy 0.5, side 0.3)",
    "crop": {
-    "cx": 0.565,
-    "cy": 0.5,
-    "side": 0.3
-   }
+    "cx": 0.5856,
+    "cy": 0.4562,
+    "side": 0.212
+   },
+   "keep": true,
+   "source": "work/head-photos/candidates/eu/italy/c1.jpg"
   },
   {
    "id": "latvia",
@@ -959,13 +1025,14 @@
    "file": "img/heads/lower-balkans.jpg",
    "page": "https://www.youtube.com/watch?v=t0K0VU0fHD0",
    "image": "https://i.ytimg.com/vi/t0K0VU0fHD0/maxresdefault.jpg",
-   "note": "still from an Albanian TV interview (\"Kryerabini i Shqiperise, Yoel Kaplan\"); the caption bar left out Re-cropped tighter Dec 8 2026 (owner: 'Why is it so damn zoomed out?'): the face about 46% of the frame across, a little below the middle so the hat fits (was cx 0.531, cy 0.394, side 0.69); kept as cropped.",
+   "note": "still from an Albanian TV interview (\"Kryerabini i Shqiperise, Yoel Kaplan\"); the caption bar left out Re-cropped tighter Dec 8 2026 (owner: 'Why is it so damn zoomed out?'): the face about 46% of the frame across, a little below the middle so the hat fits (was cx 0.531, cy 0.394, side 0.69); kept as cropped. Re-cropped tighter Dec 22 2026 (owner: \"Ppl like bruk and feller are too zoomed out\"): the face about 58% of the frame across (the face finder's box), from the source (was cx 0.533, cy 0.348, side 0.51)",
    "crop": {
-    "cx": 0.533,
-    "cy": 0.348,
-    "side": 0.51
+    "cx": 0.5306,
+    "cy": 0.3592,
+    "side": 0.3951
    },
-   "keep": true
+   "keep": true,
+   "source": "work/head-photos/candidates/eu/lower-balkans/c1.jpg"
   },
   {
    "id": "malta",
@@ -1015,12 +1082,14 @@
    "file": "img/heads/netherlands.jpg",
    "page": "https://www.trouw.nl/religie-filosofie/opperrabbijn-binyomin-jacobs-is-vijftig-jaar-in-functie-joden-zijn-de-kanarie-in-de-kolenmijn~b203c528/",
    "image": "https://image.trouw.nl/263166501/feature-crop/1200/675/opperrabbijn-binyomin-jacobs",
-   "note": "Trouw portrait (his fifty years in office)",
+   "note": "Trouw portrait (his fifty years in office) Re-cropped tighter Dec 22 2026 (owner: \"Ppl like bruk and feller are too zoomed out\"): the face about 58% of the frame across (the face finder's box), from the source (was cx 0.511, cy 0.5, side 1.0)",
    "crop": {
-    "cx": 0.511,
-    "cy": 0.5,
-    "side": 1.0
-   }
+    "cx": 0.516,
+    "cy": 0.4702,
+    "side": 0.7586
+   },
+   "keep": true,
+   "source": "work/head-photos/candidates/eu/netherlands/c1.jpg"
   },
   {
    "id": "norway",
@@ -1041,13 +1110,14 @@
    "file": "img/heads/poland.jpg",
    "page": "https://www.rp.pl/plus-minus/art39458041-rabin-stambler-solidarnosc-polakow-z-izraelem-rozgrzewa-moje-serce",
    "image": "https://i.gremicdn.pl/image/free/d0773ec06eb00bcff071dc68e0f73af0/?t=resize:fill:1200:750,enlarge:1",
-   "note": "Rzeczpospolita interview, 2023 Re-cropped tighter Dec 8 2026 (owner: 'Why is it so damn zoomed out?'): the face about 46% of the frame across, a little below the middle so the hat fits (was cx 0.605, cy 0.3, side 0.6); kept as cropped.",
+   "note": "Rzeczpospolita interview, 2023 Re-cropped tighter Dec 8 2026 (owner: 'Why is it so damn zoomed out?'): the face about 46% of the frame across, a little below the middle so the hat fits (was cx 0.605, cy 0.3, side 0.6); kept as cropped. Re-cropped tighter Dec 22 2026 (owner: \"Ppl like bruk and feller are too zoomed out\"): the face about 58% of the frame across (the face finder's box), from the source (was cx 0.655, cy 0.23, side 0.461)",
    "crop": {
-    "cx": 0.655,
-    "cy": 0.23,
-    "side": 0.461
+    "cx": 0.6551,
+    "cy": 0.2175,
+    "side": 0.3816
    },
-   "keep": true
+   "keep": true,
+   "source": "work/head-photos/candidates/eu/poland/c1.jpg"
   },
   {
    "id": "portugal",
@@ -1055,13 +1125,14 @@
    "file": "img/heads/portugal.jpg",
    "page": "https://portuguesejewishnews.com/news/interview-with-the-rabbi-eli-rosenfeld-chabad-portugal/",
    "image": "https://portuguesejewishnews.com/media/105lcvce/eli-rosenfeld.jpg",
-   "note": "Portuguese Jewish News interview Re-cropped tighter Dec 8 2026 (owner: 'Why is it so damn zoomed out?'): the face about 46% of the frame across, a little below the middle so the hat fits (was cx 0.452, cy 0.31, side 0.66); kept as cropped.",
+   "note": "Portuguese Jewish News interview Re-cropped tighter Dec 8 2026 (owner: 'Why is it so damn zoomed out?'): the face about 46% of the frame across, a little below the middle so the hat fits (was cx 0.452, cy 0.31, side 0.66); kept as cropped. Re-cropped tighter Dec 22 2026 (owner: \"Ppl like bruk and feller are too zoomed out\"): the face about 58% of the frame across (the face finder's box), from the source (was cx 0.453, cy 0.269, side 0.497)",
    "crop": {
-    "cx": 0.453,
-    "cy": 0.269,
-    "side": 0.497
+    "cx": 0.4551,
+    "cy": 0.2826,
+    "side": 0.4079
    },
-   "keep": true
+   "keep": true,
+   "source": "work/head-photos/candidates/eu/portugal/c1.jpg"
   },
   {
    "id": "qatar",
@@ -1069,12 +1140,14 @@
    "file": "img/heads/qatar.jpg",
    "page": "",
    "image": "owner's image (Dec 8 2026), work/head-photos/candidates/eu/qatar/c2.jpg",
-   "note": "chosen by the owner, Dec 8 2026 ('Chitrik qatar'): lighting a menorah at a Chanukah event, dark suit and hat. Replaces the New York Post's Nov 2022 World Cup photo (https://nypost.com/2022/11/29/rabbi-serves-kosher-food-to-jewish-travelers-at-world-cup/, work/head-photos/candidates/eu/qatar/c1.jpg)",
+   "note": "chosen by the owner, Dec 8 2026 ('Chitrik qatar'): lighting a menorah at a Chanukah event, dark suit and hat. Replaces the New York Post's Nov 2022 World Cup photo (https://nypost.com/2022/11/29/rabbi-serves-kosher-food-to-jewish-travelers-at-world-cup/, work/head-photos/candidates/eu/qatar/c1.jpg) Re-cropped tighter Dec 22 2026 (owner: \"Ppl like bruk and feller are too zoomed out\"): the face about 58% of the frame across (the face finder's box), from the source (was cx 0.19, cy 0.29, side 0.6)",
    "crop": {
-    "cx": 0.19,
-    "cy": 0.29,
-    "side": 0.6
-   }
+    "cx": 0.1869,
+    "cy": 0.2445,
+    "side": 0.35
+   },
+   "keep": true,
+   "source": "work/head-photos/candidates/eu/qatar/c2.jpg"
   },
   {
    "id": "russia",
@@ -1140,13 +1213,14 @@
    "file": "img/heads/turkey.jpg",
    "page": "https://en.wikipedia.org/wiki/Mendy_Chitrik",
    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Mendy_Chitrik_Istanbul_2026.jpg/960px-Mendy_Chitrik_Istanbul_2026.jpg",
-   "note": "Wikimedia Commons, Istanbul 2026 (the 960 px copy) Re-cropped tighter Dec 8 2026 (owner: 'Why is it so damn zoomed out?'): the face about 46% of the frame across, a little below the middle so the hat fits (was cx 0.5, cy 0.5, side 0.851); kept as cropped.",
+   "note": "Wikimedia Commons, Istanbul 2026 (the 960 px copy) Re-cropped tighter Dec 8 2026 (owner: 'Why is it so damn zoomed out?'): the face about 46% of the frame across, a little below the middle so the hat fits (was cx 0.5, cy 0.5, side 0.851); kept as cropped. Re-cropped tighter Dec 22 2026 (owner: \"Ppl like bruk and feller are too zoomed out\"): the face about 58% of the frame across (the face finder's box), from the source (was cx 0.49, cy 0.435, side 0.675)",
    "crop": {
-    "cx": 0.49,
-    "cy": 0.435,
-    "side": 0.675
+    "cx": 0.4924,
+    "cy": 0.4503,
+    "side": 0.535
    },
-   "keep": true
+   "keep": true,
+   "source": "work/head-photos/candidates/eu/turkey/c1.jpg"
   },
   {
    "id": "united-arab-emirates",
@@ -1170,13 +1244,14 @@
    "file": "img/heads/saudi-arabia.jpg",
    "page": "https://anash.org/lchaim-garelik-belinow/",
    "image": "https://files.anash.org/uploads/2022/09/DSC_9047.jpg",
-   "note": "at his L'Chaim (Garelik - Belinow, Sept 2022), posing with a friend: the friend at his right painted over with the curtain behind them (the kept source, work/head-photos/candidates/eu/saudi-arabia/c1.png, is the cleaned one; the original beside it). Identified by the owner and checked: the same man sits in the chassan's seat at the head table (COLlive 7N0A6153) and is lifted at the wedding (Anash's lead photo, DSC00176)",
+   "note": "at his L'Chaim (Garelik - Belinow, Sept 2022), posing with a friend: the friend at his right painted over with the curtain behind them (the kept source, work/head-photos/candidates/eu/saudi-arabia/c1.png, is the cleaned one; the original beside it). Identified by the owner and checked: the same man sits in the chassan's seat at the head table (COLlive 7N0A6153) and is lifted at the wedding (Anash's lead photo, DSC00176) Re-cropped tighter Dec 22 2026 (owner: \"Ppl like bruk and feller are too zoomed out\"): the face about 58% of the frame across (the face finder's box), from the source (was cx 0.5525, cy 0.2594, side 0.3195)",
    "crop": {
-    "cx": 0.5525,
-    "cy": 0.2594,
-    "side": 0.3195
+    "cx": 0.535,
+    "cy": 0.2736,
+    "side": 0.2787
    },
-   "keep": true
+   "keep": true,
+   "source": "work/head-photos/candidates/eu/saudi-arabia/c1.png"
   },
   {
    "id": "south-africa",
@@ -1184,13 +1259,14 @@
    "file": "img/heads/south-africa.jpg",
    "page": "https://www.sajr.co.za/author/rabbi-mendel-lipskar/",
    "image": "https://www.sajr.co.za/wp-content/uploads/2025/12/Rabbi-Mendel-Lipskar-scaled.jpg",
-   "note": "his SA Jewish Report author portrait, Dec 2025 (Rabbi Mendel Lipskar of Johannesburg, not his brother Sholom of Florida)",
+   "note": "his SA Jewish Report author portrait, Dec 2025 (Rabbi Mendel Lipskar of Johannesburg, not his brother Sholom of Florida) Re-cropped tighter Dec 22 2026 (owner: \"Ppl like bruk and feller are too zoomed out\"): the face about 58% of the frame across (the face finder's box), from the source (was cx 0.47, cy 0.41, side 0.64)",
    "crop": {
-    "cx": 0.47,
-    "cy": 0.41,
-    "side": 0.64
+    "cx": 0.5235,
+    "cy": 0.3951,
+    "side": 0.5078
    },
-   "keep": true
+   "keep": true,
+   "source": "work/head-photos/candidates/africa/south-africa/c1.jpg"
   },
   {
    "id": "central-africa",
@@ -1198,13 +1274,14 @@
    "file": "img/heads/central-africa.jpg",
    "page": "https://col.org.il/news/138011",
    "image": "https://media.col.org.il/files/uploads/crop/2022/04/626022b5bf4de_1650467509_news_main_gallery.jpg",
-   "note": "COL, Apr 2022: the photo with his own column on his wife's first yahrzeit (a microphone beside him, left out) Re-cropped tighter Dec 8 2026 (owner: 'Why is it so damn zoomed out?'): the face about 46% of the frame across, a little below the middle so the hat fits (was cx 0.45, cy 0.43, side 0.8); kept as cropped.",
+   "note": "COL, Apr 2022: the photo with his own column on his wife's first yahrzeit (a microphone beside him, left out) Re-cropped tighter Dec 8 2026 (owner: 'Why is it so damn zoomed out?'): the face about 46% of the frame across, a little below the middle so the hat fits (was cx 0.45, cy 0.43, side 0.8); kept as cropped. Re-cropped tighter Dec 22 2026 (owner: \"Ppl like bruk and feller are too zoomed out\"): the face about 58% of the frame across (the face finder's box), from the source (was cx 0.462, cy 0.351, side 0.702)",
    "crop": {
-    "cx": 0.462,
-    "cy": 0.351,
-    "side": 0.702
+    "cx": 0.4622,
+    "cy": 0.3528,
+    "side": 0.6189
    },
-   "keep": true
+   "keep": true,
+   "source": "work/head-photos/candidates/africa/central-africa/c1.jpg"
   },
   {
    "id": "mauritius",
@@ -1244,13 +1321,14 @@
    "file": "img/heads/thailand.jpg",
    "page": "https://www.timesofisrael.com/thai-pm-revokes-chief-rabbis-citizenship-over-use-of-us-passport-report/",
    "image": "https://static-cdn.toi-media.com/www/uploads/2026/10/Screenshot-2026-10-29-145920.jpg",
-   "note": "Times of Israel, Oct 2026 (the citizenship story); cropped short of his raised hand",
+   "note": "Times of Israel, Oct 2026 (the citizenship story); cropped short of his raised hand Re-cropped tighter Dec 22 2026 (owner: \"Ppl like bruk and feller are too zoomed out\"): the face about 58% of the frame across (the face finder's box), from the source (was cx 0.455, cy 0.258, side 0.47)",
    "crop": {
-    "cx": 0.455,
-    "cy": 0.258,
-    "side": 0.47
+    "cx": 0.4749,
+    "cy": 0.2595,
+    "side": 0.4095
    },
-   "keep": true
+   "keep": true,
+   "source": "work/head-photos/candidates/asia/thailand/c1.jpg"
   },
   {
    "id": "singapore",
@@ -1300,13 +1378,14 @@
    "file": "img/heads/kazakhstan.jpg",
    "page": "https://www.rabbisalliance.org/about/the-rabbis/",
    "image": "https://www.rabbisalliance.org/wp-content/uploads/2022/01/Chief-Rabbi-Yeshaya-Cohen-Kazakhstan.jpg",
-   "note": "the Alliance of Rabbis in Islamic States' portrait, 2022",
+   "note": "the Alliance of Rabbis in Islamic States' portrait, 2022 Re-cropped tighter Dec 22 2026 (owner: \"Ppl like bruk and feller are too zoomed out\"): the face about 58% of the frame across (the face finder's box), from the source (was cx 0.5, cy 0.46, side 0.72)",
    "crop": {
-    "cx": 0.5,
-    "cy": 0.46,
-    "side": 0.72
+    "cx": 0.476,
+    "cy": 0.4254,
+    "side": 0.6621
    },
-   "keep": true
+   "keep": true,
+   "source": "work/head-photos/candidates/asia/kazakhstan/c1.jpg"
   },
   {
    "id": "azerbaijan",
@@ -1314,13 +1393,14 @@
    "file": "img/heads/azerbaijan.jpg",
    "page": "https://www.rabbisalliance.org/about/the-rabbis/",
    "image": "https://www.rabbisalliance.org/wp-content/uploads/2022/01/Chief-Rabbi-Shneur-Segal-Azerbaijan.jpg",
-   "note": "the Alliance of Rabbis in Islamic States' portrait, 2022 (Washington Jewish Week's July 2025 close-up cut his hat off)",
+   "note": "the Alliance of Rabbis in Islamic States' portrait, 2022 (Washington Jewish Week's July 2025 close-up cut his hat off) Re-cropped tighter Dec 22 2026 (owner: \"Ppl like bruk and feller are too zoomed out\"): the face about 58% of the frame across (the face finder's box), from the source (was cx 0.48, cy 0.336, side 0.547)",
    "crop": {
-    "cx": 0.48,
-    "cy": 0.336,
-    "side": 0.547
+    "cx": 0.4805,
+    "cy": 0.3,
+    "side": 0.4483
    },
-   "keep": true
+   "keep": true,
+   "source": "work/head-photos/candidates/asia/azerbaijan/c1.jpg"
   },
   {
    "id": "kyrgyzstan",
@@ -1328,13 +1408,14 @@
    "file": "img/heads/kyrgyzstan.jpg",
    "page": "https://www.rabbisalliance.org/about/the-rabbis/",
    "image": "https://www.rabbisalliance.org/wp-content/uploads/2022/01/Chief-Rabbi-Arie-Reichman-Kyrgyz-Republic.jpg",
-   "note": "the Alliance of Rabbis in Islamic States' portrait, 2022",
+   "note": "the Alliance of Rabbis in Islamic States' portrait, 2022 Re-cropped tighter Dec 22 2026 (owner: \"Ppl like bruk and feller are too zoomed out\"): the face about 58% of the frame across (the face finder's box), from the source (was cx 0.476, cy 0.383, side 0.667)",
    "crop": {
-    "cx": 0.476,
-    "cy": 0.383,
-    "side": 0.667
+    "cx": 0.4725,
+    "cy": 0.3424,
+    "side": 0.5103
    },
-   "keep": true
+   "keep": true,
+   "source": "work/head-photos/candidates/asia/kyrgyzstan/c1.jpg"
   },
   {
    "id": "armenia",
@@ -1342,13 +1423,14 @@
    "file": "img/heads/armenia.jpg",
    "page": "https://civilnet.am/en/video/760838",
    "image": "https://civilnet.am/wp-content/uploads/2023/12/JEWISH-LIFE-IN-ARMENIA.jpg",
-   "note": "a still of CivilNet's interview 'A conversation with Armenia's chief rabbi', Dec 2023 (its title text left out)",
+   "note": "a still of CivilNet's interview 'A conversation with Armenia's chief rabbi', Dec 2023 (its title text left out) Re-cropped tighter Dec 22 2026 (owner: \"Ppl like bruk and feller are too zoomed out\"): the face about 58% of the frame across (the face finder's box), from the source (was cx 0.552, cy 0.36, side 0.68)",
    "crop": {
-    "cx": 0.552,
-    "cy": 0.36,
-    "side": 0.68
+    "cx": 0.5514,
+    "cy": 0.3133,
+    "side": 0.5747
    },
-   "keep": true
+   "keep": true,
+   "source": "work/head-photos/candidates/asia/armenia/c1.jpg"
   },
   {
    "id": "georgia-country",
@@ -1412,11 +1494,11 @@
    "file": "img/heads/south-australia.jpg",
    "page": "https://www.abc.net.au/listen/programs/adelaide-breakfast/rabbi-yossi-engel/106143562",
    "image": "https://live-production.wcms.abc-cdn.net.au/8f43e9bc50068f1dac3b71094be5ccb2?impolicy=wcms_crop_resize&cropH=366&cropW=366&xPos=109&yPos=0&width=862&height=862",
-   "note": "ABC Radio Adelaide (Dec 2025: \"Adelaide Rabbi encourages Australians to 'bring light' in the wake of Bondi darkness\") Re-cropped tighter Dec 8 2026 (owner: 'Why is it so damn zoomed out?'): the face about 46% of the frame across, a little below the middle so the hat fits (was cx 0.47, cy 0.42, side 0.78); kept as cropped.",
+   "note": "ABC Radio Adelaide (Dec 2025: \"Adelaide Rabbi encourages Australians to 'bring light' in the wake of Bondi darkness\") Re-cropped tighter Dec 8 2026 (owner: 'Why is it so damn zoomed out?'): the face about 46% of the frame across, a little below the middle so the hat fits (was cx 0.47, cy 0.42, side 0.78); kept as cropped. Re-cropped tighter Dec 22 2026 (owner: \"Ppl like bruk and feller are too zoomed out\"): the face about 58% of the frame across (the face finder's box), from the source (was cx 0.472, cy 0.37, side 0.636)",
    "crop": {
-    "cx": 0.472,
-    "cy": 0.37,
-    "side": 0.636
+    "cx": 0.475,
+    "cy": 0.3816,
+    "side": 0.5135
    },
    "source": "work/head-photos/candidates/au/south-australia/c1.jpg",
    "keep": true
@@ -1427,13 +1509,14 @@
    "file": "img/heads/western-australia.jpg",
    "page": "https://www.instagram.com/rabbiwhite/",
    "image": "Instagram @rabbiwhite, post of Mar 13, 2026 (him with a police officer at the shul)",
-   "note": "his own Instagram (Mar 2026), cut to him alone; his Nov 2026 Kinus post is an AI-drawn graphic, not a photo, so not used",
+   "note": "his own Instagram (Mar 2026), cut to him alone; his Nov 2026 Kinus post is an AI-drawn graphic, not a photo, so not used Re-cropped tighter Dec 22 2026 (owner: \"Ppl like bruk and feller are too zoomed out\"): the face about 58% of the frame across (the face finder's box), from the source (was cx 0.37, cy 0.27, side 0.4)",
    "crop": {
-    "cx": 0.37,
-    "cy": 0.27,
-    "side": 0.4
+    "cx": 0.4104,
+    "cy": 0.2779,
+    "side": 0.2973
    },
-   "source": "work/head-photos/candidates/au/western-australia/ig-2026-03-13.jpg"
+   "source": "work/head-photos/candidates/au/western-australia/ig-2026-03-13.jpg",
+   "keep": true
   },
   {
    "id": "victoria-groner",
@@ -1441,13 +1524,14 @@
    "file": "img/heads/victoria-groner.jpg",
    "page": "the owner (Dec 22, 2026: \"Better pic … Left is groner right is feldman\")",
    "image": "owner upload (a COLlive photo of the two together)",
-   "note": "The owner sent it, Dec 22, 2026, in place of the 2017 Australian Jewish News photo: the left one of the two, clear of the COLLIVE mark",
+   "note": "The owner sent it, Dec 22, 2026, in place of the 2017 Australian Jewish News photo: the left one of the two, clear of the COLLIVE mark Re-cropped tighter Dec 22 2026 (owner: \"Ppl like bruk and feller are too zoomed out\"): the face about 58% of the frame across (the face finder's box), from the source (was cx 0.365, cy 0.478, side 0.55)",
    "crop": {
-    "cx": 0.365,
-    "cy": 0.478,
-    "side": 0.55
+    "cx": 0.3635,
+    "cy": 0.4373,
+    "side": 0.3158
    },
-   "source": "work/head-photos/candidates/au/collive-groner-feldman/c1.png"
+   "source": "work/head-photos/candidates/au/collive-groner-feldman/c1.png",
+   "keep": true
   },
   {
    "id": "victoria-gutnick",

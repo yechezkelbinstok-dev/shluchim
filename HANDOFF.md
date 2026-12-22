@@ -3493,6 +3493,11 @@ fetching can't reach.
 - **Rabbi Yossel Kranz's photo** (Virginia; owner: "Use this for Kranz"): the one the owner sent, its orange ring filled in
   from the backdrop before the crop (data/head-photos.json).
 - **Video page:** Audio (the Yud Alef Nissan nigun 5786) and Videos each fold away, closed to start; each video folds too.
+- **Head photos tightened** (owner: "Ppl like bruk and feller are too zoomed out"; Dec 8's 46% wasn't enough): every
+  head whose face (OpenCV's face box) was under 52% of the frame across, re-cut from its source to about 58%, the face a
+  little above the middle (56 of them, Qatar's a little wider as its source is small, and Israel's from the site's own
+  copy as its source wasn't kept). Left as they were: Oklahoma and Singapore (the face finder misread them; framed fine),
+  and the side views (Idaho, Iowa, Texas, Pennsylvania). New crops in data/head-photos.json.
 - **Favicon** (owner: "I should have a favicon no?"): web/favicon.svg (the map's four pastel regions round a navy dot),
   favicon-32.png, apple-touch-icon.png (square: phones round it), on every page.
 - **Not done, waiting:** Bentche added to the six (`secret: "six"`, Cincinnati Yeshiva Gedolah) was made, then stopped by
