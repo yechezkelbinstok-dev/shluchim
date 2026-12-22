@@ -31,7 +31,7 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
 
 **No deploy checks after research pushes (owner, Dec 8: "I don't want you to be checking every time now. Page deploying ... I don't want that to become a new step of the research").** Push and report; don't poll GitHub Actions or Pages.
 
-## ▶ Dec 22: wives' maiden names, the head shluchim pilot (LIVE)
+## ▶ Dec 22: wives' maiden names, the head shluchim pilot and every other couple found (LIVE)
 
 Owner: "Also I wanna at some point do maiden name research so like I wanna add nee to shlucha's", then "do the maiden
 name pilot on the head shluchim's wives". `data/maiden-names.json` (`wives`: husband and wife exactly as listed,
@@ -40,6 +40,15 @@ search list show "Chiena Lazaroff (née Schapiro)", Hebrew "חיינה לזרו�
 index.html). Both names must match exactly: chabad.org lists another Zalman and Esther Grossbaum at Chabad of
 Livingston (a son's wife, not the Toronto rebbetzin), and a first pass that matched the wife's name at any center
 picked up the wrong women (Colorado "Avigail" from Cape Town, Maryland "Batya" from Tel Aviv, and others).
+- **Then every other couple found on the way (owner, same day: "The ones you found from other places ... why didn't you just put
+  them in? ... All data is good data")**: 84 more, from the ~1,000 Hebrew and English Chabadpedia articles already
+  downloaded: a shliach's own marriage line ("נישא ל... בת הרב X"), and fathers' family lists ("חתנו, הרב Y - שליח ב...",
+  "בתו מרת Z, רעיית הרב Y"), whose wife is née the father's surname. Kept only where the article line names this man's
+  city or country and the wife is the one listed by name or right after him; same-named men elsewhere (a Melbourne
+  Hecht, a London Gordon, an older Moshe Hecht, the Kiryat Gat Butman) left out. Two listings were ambiguous: Ashkelon
+  lists one Chana Lieberman, next to Levi Yitzchak (née Kaplan), so Shneur Zalman Lieberman's Chana (née Deren) is
+  out; at the Shul @ Hyde Park, Leah is Levi Lipskar's (née Altein, they're listed alone together at Raedene), so
+  Mendel Lipskar's wife is Mashi (née Popack). 124 wives in all, marked at 145 listings.
 - **40 of 141 heads done.** 103 heads have a wife listed on the map at all (38 have none: Cunin, Levitin, Shmukler,
   Feller, Lazar, Gutnick, Lipskar, …). Sources: Chabadpedia (Hebrew, through its api.php via Firecrawl, since direct
   fetches get 403; the English chabadpedia.com has the same API and gave the English spellings), Wikipedia for

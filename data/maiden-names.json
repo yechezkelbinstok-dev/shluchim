@@ -1,5 +1,5 @@
 {
- "_about": "Head shluchim's wives' maiden names, shown on the map as \"née X\" (Hebrew \"לבית X\") after the name. Owner, Dec 22: \"do the maiden name pilot on the head shluchim's wives\". scripts/build-data.mjs marks the wife (exact first and last name as listed) at every center where she and her husband (exact name) are both listed, and warns if none. nee is the English spelling, neeHe the Hebrew as the source writes it; father is who the source names her as the daughter of; source is where it was found (Chabadpedia is chabadpedia.co.il unless it says English, chabadpedia.com). Only ones whose source names this shliach (his city or country in the article) are in; heads whose wife isn't listed on the map, or whose match was a same-named couple elsewhere, are left out (HANDOFF.md).",
+ "_about": "Shluchos' maiden names, shown on the map as \"née X\" (Hebrew \"לבית X\") after the name. Owner, Dec 22: \"do the maiden name pilot on the head shluchim's wives\", then, about the others found on the way: \"why didn't you just put them in? ... All data is good data.\" The first entries (with shetach) are head shluchim's wives; the rest (with city) are every other couple on the map found in the same Chabadpedia articles: a shliach's own marriage line, or a father's list of sons-in-law and daughters. scripts/build-data.mjs marks the wife (exact first and last name as listed) at every center where she and her husband (exact name) are both listed, and warns if none. nee is the English spelling (the map's own spelling of that surname where it has one), neeHe the Hebrew as the source writes it; source is the article (Chabadpedia is chabadpedia.co.il unless it says English, chabadpedia.com). Only matches where the article names this man's city or country are in (HANDOFF.md).",
  "wives": [
   {
    "shetach": "texas",
@@ -355,6 +355,679 @@
    "neeHe": "חיטריק",
    "father": "Rabbi Tzvi Hirsh Chitrik of Brazil",
    "source": "Chabadpedia (English), Eliezer Shemtov"
+  },
+  {
+   "husband": "Dovid Holtzberg",
+   "wife": "Binie Holtzberg",
+   "city": "Pacific Grove",
+   "nee": "Harlig",
+   "neeHe": "הרליג",
+   "source": "Chabadpedia, מאיר הרליג"
+  },
+  {
+   "husband": "Chaim Shaul Brook",
+   "wife": "Rachel Brook",
+   "city": "S. Petersburg",
+   "nee": "Peterburgsky",
+   "neeHe": "פטרבורסקי",
+   "source": "Chabadpedia, חיים שאול ברוק (פטרבורג)"
+  },
+  {
+   "husband": "Chananel Pizem",
+   "wife": "Tzivia Pizem",
+   "city": "Sderot",
+   "nee": "Brook",
+   "neeHe": "ברוק",
+   "source": "Chabadpedia, יוסף ברוק"
+  },
+  {
+   "husband": "Levi Brook",
+   "wife": "Hadas Brook",
+   "city": "Rishon Lezion",
+   "nee": "Rosenfeld",
+   "neeHe": "רוזנפלד",
+   "source": "Chabadpedia, לוי יצחק ברוק"
+  },
+  {
+   "husband": "Binyamin Mendelson",
+   "wife": "Shevi Mendelson",
+   "city": "Beit Shemesh",
+   "nee": "Kirschenbaum",
+   "neeHe": "קירשנבוים",
+   "source": "Chabadpedia, בנימין מנדלסון"
+  },
+  {
+   "husband": "Mendel Lipskar",
+   "wife": "Mashi Lipskar",
+   "city": "Hyde Park",
+   "nee": "Popack",
+   "neeHe": "פופאק",
+   "source": "Chabadpedia, אהרן פופאק",
+   "shetach": "south-africa"
+  },
+  {
+   "husband": "Yosef Levin",
+   "wife": "Dena Levin",
+   "city": "Palo Alto",
+   "nee": "Popack",
+   "neeHe": "פופאק",
+   "source": "Chabadpedia, שלום דובער פופאק"
+  },
+  {
+   "husband": "Yona Matusof",
+   "wife": "Faygie Matusof",
+   "city": "Madison",
+   "nee": "Popack",
+   "neeHe": "פופאק",
+   "source": "Chabadpedia, שלום דובער פופאק"
+  },
+  {
+   "husband": "Menachem M. Lieberman",
+   "wife": "Yehudis Lieberman",
+   "city": "Ashkelon",
+   "nee": "Levertov",
+   "neeHe": "לברטוב",
+   "source": "Chabadpedia, שלום לברטוב"
+  },
+  {
+   "husband": "Noach Gansburg",
+   "wife": "Pessy Gansburg",
+   "city": "S. Paulo",
+   "nee": "Katzman",
+   "neeHe": "כצמן",
+   "source": "Chabadpedia, הלל כצמן"
+  },
+  {
+   "husband": "Mendel Kalmenson",
+   "wife": "Chana Kalmenson",
+   "city": "London",
+   "nee": "Katzman",
+   "neeHe": "כצמן",
+   "source": "Chabadpedia, יוסף יצחק כצמן"
+  },
+  {
+   "husband": "Shmuel Katzman",
+   "wife": "Sara Katzman",
+   "city": "The Hague",
+   "nee": "Forst",
+   "neeHe": "פורסט",
+   "source": "Chabadpedia, שמואל כצמן (הולנד)"
+  },
+  {
+   "husband": "Boruch Susman",
+   "wife": "Chaya Susman",
+   "city": "Louisville",
+   "nee": "Litvin",
+   "neeHe": "ליטווין",
+   "source": "Chabadpedia, אברהם ליטווין"
+  },
+  {
+   "husband": "Yaakov Biggs",
+   "wife": "Sheina Biggs",
+   "city": "Louisville",
+   "nee": "Litvin",
+   "neeHe": "ליטווין",
+   "source": "Chabadpedia, אברהם ליטווין"
+  },
+  {
+   "husband": "Aryeh Weg",
+   "wife": "Leah Weg",
+   "city": "Kfar Baruch",
+   "nee": "Grossman",
+   "neeHe": "גרוסמן",
+   "source": "Chabadpedia, אריה זבולון וועג"
+  },
+  {
+   "husband": "Boaz Klein",
+   "wife": "Shifrah Klein",
+   "city": "San Carlos de Bariloche",
+   "nee": "Weg",
+   "neeHe": "וועג",
+   "source": "Chabadpedia, אריה זבולון וועג"
+  },
+  {
+   "husband": "Mendy Rivkin",
+   "wife": "Sheiny Rivkin",
+   "city": "Towson",
+   "nee": "Shpringer",
+   "neeHe": "שפרינגר",
+   "source": "Chabadpedia, מנחם מענדל ריבקין"
+  },
+  {
+   "husband": "Yisroel Levin",
+   "wife": "Leah Levin",
+   "city": "Charlotte",
+   "nee": "Groner",
+   "neeHe": "גרונר",
+   "source": "Chabadpedia, יוסף יצחק גרונר"
+  },
+  {
+   "husband": "David Rosenfeld",
+   "wife": "Hanna Rosenfeld",
+   "city": "Karmei Tzur",
+   "nee": "Ctorza",
+   "neeHe": "קטורזה",
+   "source": "Chabadpedia, דוד סנדר רוזנפלד"
+  },
+  {
+   "husband": "Menachem Rivkin",
+   "wife": "Chaya Rivkin",
+   "city": "Hillsboro",
+   "nee": "Kaplan",
+   "neeHe": "קפלן",
+   "source": "Chabadpedia, אריה לייב קפלן (מונטריאול)"
+  },
+  {
+   "husband": "Yosef Yitzchak Kaplan",
+   "wife": "Rivka Kaplan",
+   "city": "Sitriya",
+   "nee": "Ashkenazi",
+   "neeHe": "אשכנזי",
+   "source": "Chabadpedia, יוסף יצחק קפלן"
+  },
+  {
+   "husband": "Levi Yitzchak Lieberman",
+   "wife": "Chana Lieberman",
+   "city": "Ashkelon",
+   "nee": "Kaplan",
+   "neeHe": "קפלן",
+   "source": "Chabadpedia, יוסף יצחק קפלן"
+  },
+  {
+   "husband": "Leib Shtrasberg",
+   "wife": "Yehudit Shtrasberg",
+   "city": "Be'er Yaakov",
+   "nee": "Kaplan",
+   "neeHe": "קפלן",
+   "source": "Chabadpedia, יוסף יצחק קפלן"
+  },
+  {
+   "husband": "Yishaya Benjaminson",
+   "wife": "Sara Benjaminson",
+   "city": "Glenview",
+   "nee": "Kotlarsky",
+   "neeHe": "קוטלרסקי",
+   "source": "Chabadpedia, משה יהודה קוטלרסקי"
+  },
+  {
+   "husband": "Baruch Greenberg",
+   "wife": "Nechama Greenberg",
+   "city": "Vista",
+   "nee": "Kotlarsky",
+   "neeHe": "קוטלרסקי",
+   "source": "Chabadpedia, משה יהודה קוטלרסקי"
+  },
+  {
+   "husband": "Yossie Shemtov",
+   "wife": "Chanie Shemtov",
+   "city": "Tucson",
+   "nee": "Kotlarsky",
+   "neeHe": "קוטלרסקי",
+   "source": "Chabadpedia, צבי יוסף קוטלרסקי"
+  },
+  {
+   "husband": "Dovid Vigler",
+   "wife": "Chana Vigler",
+   "city": "Palm Beach Gardens",
+   "nee": "Krinsky",
+   "neeHe": "קרינסקי",
+   "source": "Chabadpedia, הלל דוד קרינסקי"
+  },
+  {
+   "husband": "Hilel Raskin",
+   "wife": "Lea Raskin",
+   "city": "New York",
+   "nee": "Shemtov",
+   "neeHe": "שם טוב",
+   "source": "Chabadpedia, הלל רסקין"
+  },
+  {
+   "husband": "Yisroel Gurevitz",
+   "wife": "Rivka Gurevitz",
+   "city": "Ramat Gan",
+   "nee": "Prus",
+   "neeHe": "פרוס",
+   "source": "Chabadpedia, חיים פרוס"
+  },
+  {
+   "husband": "Sholom Eidelman",
+   "wife": "Gittel Eidelman",
+   "city": "Casablanca",
+   "nee": "Gurkow",
+   "neeHe": "גורקוב",
+   "source": "Chabadpedia, יעקב יוסף גורקוב"
+  },
+  {
+   "husband": "Shlomi Lewin",
+   "wife": "Mussi Lewin",
+   "city": "Cabourg",
+   "nee": "Lipsker",
+   "neeHe": "ליפסקר",
+   "source": "Chabadpedia, נפתלי ליפסקר"
+  },
+  {
+   "husband": "Shlomo Chaim Lison",
+   "wife": "Malka Lison",
+   "city": "Haifa",
+   "nee": "Alperowitz",
+   "neeHe": "אלפרוביץ",
+   "source": "Chabadpedia, יוסף אלפרוביץ"
+  },
+  {
+   "husband": "Menachem Mendel Kaploun",
+   "wife": "Chaya Musia Kaploun",
+   "city": "Karmiel",
+   "nee": "Alperowitz",
+   "neeHe": "אלפרוביץ'",
+   "source": "Chabadpedia, מנחם מענדל אלפרוביץ' (מוגילוב)"
+  },
+  {
+   "husband": "Levi Yitzchak Shpringer",
+   "wife": "Mushka Shpringer",
+   "city": "Kohav Ya'ir",
+   "nee": "Laufer",
+   "neeHe": "לאופר",
+   "source": "Chabadpedia, מרדכי מנשה לאופר"
+  },
+  {
+   "husband": "Reuven Kiel",
+   "wife": "Tsivia Kiel",
+   "city": "Mandelieu-la-Napoule",
+   "nee": "Matusof",
+   "neeHe": "מטוסוב",
+   "source": "Chabadpedia, יהודה לייב מטוסוב"
+  },
+  {
+   "husband": "Laibel Hanoka",
+   "wife": "Menucha Baila Hanoka",
+   "city": "Pasadena",
+   "nee": "Matusof",
+   "neeHe": "מטוסוב",
+   "source": "Chabadpedia, יונה מטוסוב"
+  },
+  {
+   "husband": "Moshe Gurary",
+   "wife": "Chaya Gurary",
+   "city": "Toulouse",
+   "nee": "Matusof",
+   "neeHe": "מטוסוב",
+   "source": "Chabadpedia, יוסף יצחק מטוסוב"
+  },
+  {
+   "husband": "Efraim Zaltzman",
+   "wife": "Hannah Zaltzman",
+   "city": "Brooklyn",
+   "nee": "Matusof",
+   "neeHe": "מטוסוב",
+   "source": "Chabadpedia, יוסף יצחק מטוסוב"
+  },
+  {
+   "husband": "Zalmy Levin",
+   "wife": "Brochie Levin",
+   "city": "Calgary",
+   "nee": "Matusof",
+   "neeHe": "מטוסוב",
+   "source": "Chabadpedia, מנחם מענדל מטוסוב"
+  },
+  {
+   "husband": "Mendy Greenberg",
+   "wife": "Chaya Greenberg",
+   "city": "Palmer",
+   "nee": "Altein",
+   "neeHe": "אלטיין",
+   "source": "Chabadpedia, יעקב יהודה לייב אלטיין"
+  },
+  {
+   "husband": "Levi Lipskar",
+   "wife": "Leah Lipskar",
+   "city": "Raedene",
+   "nee": "Altein",
+   "neeHe": "אלטיין",
+   "source": "Chabadpedia, יעקב יהודה לייב אלטיין"
+  },
+  {
+   "husband": "Yossef Yitschok Pinson",
+   "wife": "Shterna Sara Pinson",
+   "city": "Nice",
+   "nee": "Altein",
+   "neeHe": "אלטיין",
+   "source": "Chabadpedia, מרדכי דוב אלטיין"
+  },
+  {
+   "husband": "Shmulik Greenberg",
+   "wife": "Tzivie Greenberg",
+   "city": "Vancouver",
+   "nee": "Wolff",
+   "neeHe": "וולף",
+   "source": "Chabadpedia, אליקים וולף"
+  },
+  {
+   "husband": "Chaim Kaplan",
+   "wife": "Sarah Kaplan",
+   "city": "Safed",
+   "nee": "Wolff",
+   "neeHe": "וולף",
+   "source": "Chabadpedia, אליקים וולף"
+  },
+  {
+   "husband": "Levi Friedman",
+   "wife": "Sashie Friedman",
+   "city": "Miami",
+   "nee": "Wolff",
+   "neeHe": "וולף",
+   "source": "Chabadpedia, אליקים וולף"
+  },
+  {
+   "husband": "Menachem Mendel Moskovitz",
+   "wife": "Chana Moskovitz",
+   "city": "Kiryat Gat",
+   "nee": "Wolff",
+   "neeHe": "וולף",
+   "source": "Chabadpedia, זלמן וולף"
+  },
+  {
+   "husband": "Chaim Segal",
+   "wife": "Chaya Mushka Segal",
+   "city": "Sliema",
+   "nee": "Hendel",
+   "neeHe": "הנדל",
+   "source": "Chabadpedia, ישראל יוסף הנדל"
+  },
+  {
+   "husband": "Asher Zeev Deitsch",
+   "wife": "Nechama Dina Deitsch",
+   "city": "Petach Tikva",
+   "nee": "Hendel",
+   "neeHe": "הנדל",
+   "source": "Chabadpedia, שניאור זלמן אליהו הנדל"
+  },
+  {
+   "husband": "Yosef Yizchak Shlomo Pevzner",
+   "wife": "Shifra Pevzner",
+   "city": "Klaipeda",
+   "nee": "Glazman",
+   "neeHe": "גלזמן",
+   "source": "Chabadpedia, מרדכי גלזמן"
+  },
+  {
+   "husband": "Yosef Yitschok Halperin",
+   "wife": "Chana Ruth Halperin",
+   "city": "Meron",
+   "nee": "Segal",
+   "neeHe": "סגל",
+   "source": "Chabadpedia, פנחס דוד סגל"
+  },
+  {
+   "husband": "Shmuel Kaminezki",
+   "wife": "Chana Kaminezki",
+   "city": "Dnepr",
+   "nee": "Lipsker",
+   "neeHe": "ליפסקר",
+   "source": "Chabadpedia, שמואל קמינצקי"
+  },
+  {
+   "husband": "Yitzchok Goldstein",
+   "wife": "Meyta Shifra Goldstein",
+   "city": "Madrid",
+   "nee": "Greenberg",
+   "neeHe": "גרינברג",
+   "source": "Chabadpedia, יצחק גולדשטיין"
+  },
+  {
+   "husband": "Israel Kozlovsky",
+   "wife": "Chaya Kozlovsky",
+   "city": "Mumbai",
+   "nee": "Bergman",
+   "neeHe": "ברגמן",
+   "source": "Chabadpedia, ישראל קוזלובסקי"
+  },
+  {
+   "husband": "Arieh Raichman",
+   "wife": "Dvorah Lea Raichman",
+   "city": "Manaus",
+   "nee": "Zagury",
+   "neeHe": "זגורי",
+   "source": "Chabadpedia, אריה רייכמן"
+  },
+  {
+   "husband": "Mordechai Mendelson",
+   "wife": "Yehudit Mendelson",
+   "city": "Karlsruhe",
+   "nee": "Raichman",
+   "neeHe": "רייכמן",
+   "source": "Chabadpedia, יחזקאל רייכמן"
+  },
+  {
+   "husband": "Sholem Ber Chazan",
+   "wife": "Henny Chazan",
+   "city": "Shenzhen",
+   "nee": "Sudakevich",
+   "neeHe": "סודקביץ'",
+   "source": "Chabadpedia, גרשון סודקביץ'"
+  },
+  {
+   "husband": "Reuven Schneerson",
+   "wife": "Rivka Leah Schneerson",
+   "city": "Kiryat Gat",
+   "nee": "Litzman",
+   "neeHe": "ליצמן",
+   "source": "Chabadpedia, טוביה ליצמן"
+  },
+  {
+   "husband": "Yossi Posner",
+   "wife": "Fruma Posner",
+   "city": "Birmingham",
+   "nee": "Gordon",
+   "neeHe": "גורדון",
+   "source": "Chabadpedia, שלום דובער גורדון"
+  },
+  {
+   "husband": "Shimon Pelman",
+   "wife": "Michal Pelman",
+   "city": "Santo Domingo",
+   "nee": "Kot",
+   "neeHe": "קוט",
+   "source": "Chabadpedia, שמעון פלמן"
+  },
+  {
+   "husband": "Nechemia Schusterman",
+   "wife": "Baila Raizel Schusterman",
+   "city": "Peabody",
+   "nee": "Spalter",
+   "neeHe": "שפלטר",
+   "source": "Chabadpedia, שלום שפלטר"
+  },
+  {
+   "husband": "Yehoshua Dovid Rosenblum",
+   "wife": "Chana Rosenblum",
+   "city": "Caracas",
+   "nee": "Perman",
+   "neeHe": "פרמן",
+   "source": "Chabadpedia, משה פרמן"
+  },
+  {
+   "husband": "Menachem Mendel Levanoni",
+   "wife": "Chaya Mushka Levanoni",
+   "city": "Ramat Gan",
+   "nee": "Feigelstock",
+   "neeHe": "פייגלשטוק",
+   "source": "Chabadpedia, יוסף יצחק פייגלשטוק"
+  },
+  {
+   "husband": "Elchonon Cohen",
+   "wife": "Pnina Cohen",
+   "city": "Kiryat Malachi",
+   "nee": "Segal",
+   "neeHe": "סגל",
+   "source": "Chabadpedia, בנימין זאב סגל"
+  },
+  {
+   "husband": "Mayer Menachem Mendel Glitzenstein",
+   "wife": "Chana Glitzenstein",
+   "city": "Ma'ale Efrayim",
+   "nee": "Alevsky",
+   "neeHe": "אלבסקי",
+   "source": "Chabadpedia, יהודה לייב אלבסקי"
+  },
+  {
+   "husband": "Moshe Freedman",
+   "wife": "Sarah Freedman",
+   "city": "Bahia Blanca",
+   "nee": "Alevsky",
+   "neeHe": "אלבסקי",
+   "source": "Chabadpedia, יהודה לייב אלבסקי"
+  },
+  {
+   "husband": "Zushe Greenberg",
+   "wife": "Miriam Greenberg",
+   "city": "Solon",
+   "nee": "Alevsky",
+   "neeHe": "אלבסקי",
+   "source": "Chabadpedia, יהודה לייב אלבסקי"
+  },
+  {
+   "husband": "Shalom D. Greenberg",
+   "wife": "Dinie Greenberg",
+   "city": "Shanghai",
+   "nee": "Alevsky",
+   "neeHe": "אלבסקי",
+   "source": "Chabadpedia, יהודה לייב אלבסקי"
+  },
+  {
+   "husband": "Yossi Marozov",
+   "wife": "Estie Marozov",
+   "city": "Pepper Pike",
+   "nee": "Alevsky",
+   "neeHe": "אלבסקי",
+   "source": "Chabadpedia, יהודה לייב אלבסקי"
+  },
+  {
+   "husband": "Shmuli Friedman",
+   "wife": "Rivky Friedman",
+   "city": "Cleveland",
+   "nee": "Alevsky",
+   "neeHe": "אלבסקי",
+   "source": "Chabadpedia, יהודה לייב אלבסקי"
+  },
+  {
+   "husband": "Mordechai Farkash",
+   "wife": "Rochel Farkash",
+   "city": "Bellevue",
+   "nee": "Levitin",
+   "neeHe": "לויטין",
+   "source": "Chabadpedia, שלום דובער לויטין"
+  },
+  {
+   "husband": "Mordechai Newman",
+   "wife": "Yehudis Newman",
+   "city": "Arlington",
+   "nee": "Butman",
+   "neeHe": "בוטמן",
+   "source": "Chabadpedia, שמואל מנחם מענדל בוטמן"
+  },
+  {
+   "husband": "Yehuda Heber",
+   "wife": "Hadassah Heber",
+   "city": "Yorktown Heights",
+   "nee": "Butman",
+   "neeHe": "בוטמן",
+   "source": "Chabadpedia, שמואל מנחם מענדל בוטמן"
+  },
+  {
+   "husband": "Yisroel Rosenfeld",
+   "wife": "Blumi Rosenfeld",
+   "city": "Pittsburgh",
+   "nee": "Deren",
+   "neeHe": "דרן",
+   "source": "Chabadpedia (English), Yechezkel Deren"
+  },
+  {
+   "husband": "Shneur Zalmen Greenberg",
+   "wife": "Sima Chasya Greenberg",
+   "city": "Novosibirsk",
+   "nee": "Zaklas",
+   "neeHe": "זקלס",
+   "source": "Chabadpedia (English), Shneur Zalman Zaklas"
+  },
+  {
+   "husband": "Dovid Greene",
+   "wife": "Chanie Greene",
+   "city": "Rochester",
+   "nee": "Raskin",
+   "neeHe": "רסקין",
+   "source": "Chabadpedia (English), Berel Raskin"
+  },
+  {
+   "husband": "Shmuel Avtzon",
+   "wife": "Mushka Avtzon",
+   "city": "Brooklyn",
+   "nee": "Munitz",
+   "neeHe": "מוניץ",
+   "source": "Chabadpedia (English), Shmuel Avtzon"
+  },
+  {
+   "husband": "Levi Shemtov",
+   "wife": "Sorah Shemtov",
+   "city": "Riverdale",
+   "nee": "Feldman",
+   "neeHe": "פלדמן",
+   "source": "Chabadpedia (English), Moshe Feldman"
+  },
+  {
+   "husband": "Akiva Kramer",
+   "wife": "Chaya Kramer",
+   "city": "Riga",
+   "nee": "Glazman",
+   "neeHe": "גלזמן",
+   "source": "Chabadpedia (English), Mordechai Glazman"
+  },
+  {
+   "husband": "Dan Krichevsky",
+   "wife": "Chana Krichevsky",
+   "city": "Ufa",
+   "nee": "Kaminetzky",
+   "neeHe": "קמינצקי",
+   "source": "Chabadpedia (English), Yosef Yitzchak Kaminetzky"
+  },
+  {
+   "husband": "Yisroel Goldberg",
+   "wife": "Shoshana Goldberg",
+   "city": "Jerusalem",
+   "nee": "Hartman",
+   "neeHe": "הרטמן",
+   "source": "Chabadpedia (English), Refael Tzvi Hartman"
+  },
+  {
+   "husband": "Asher Deren",
+   "wife": "Zeesy Deren",
+   "city": "Bloubergrant",
+   "nee": "Goldman",
+   "neeHe": "גולדמן",
+   "source": "Chabadpedia (English), Asher Deren"
+  },
+  {
+   "husband": "Betzalel Wilschanski",
+   "wife": "Rivka Wilschanski",
+   "city": "Kenosha",
+   "nee": "Matusof",
+   "neeHe": "מטוסוב",
+   "source": "Chabadpedia (English), Yonah Matusof"
+  },
+  {
+   "husband": "Meir Rapoport",
+   "wife": "Shaina Rapoport",
+   "city": "Galloway",
+   "nee": "Matusof",
+   "neeHe": "מטוסוב",
+   "source": "Chabadpedia (English), Yonah Matusof"
+  },
+  {
+   "husband": "Yisroel Gurevitch",
+   "wife": "Risha Gurevitch",
+   "city": "Dnepr",
+   "nee": "Kaminetzky",
+   "neeHe": "קמינצקי",
+   "source": "Chabadpedia (English), Shmuel Kaminetzky"
   }
  ]
 }
