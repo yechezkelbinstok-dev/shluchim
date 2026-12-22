@@ -3490,6 +3490,9 @@ fetching can't reach.
 - **Tzach's faces re-cropped tighter** (owner: "some guys on Tzach aren't zoomed in nearly enough"): Kastel, Baumgarten
   and Teldon, from the sources kept in work/head-photos/vaad/nov5-later/candidates/nyc/, to match Friedman's and Tenenbaum's
   (crops in data/vaad-photos.json).
+- **Rabbi Yossel Kranz's photo** (Virginia; owner: "Use this for Kranz"): the one the owner sent, its orange ring filled in
+  from the backdrop before the crop (data/head-photos.json).
+- **Video page:** Audio (the Yud Alef Nissan nigun 5786) and Videos each fold away, closed to start; each video folds too.
 - **Favicon** (owner: "I should have a favicon no?"): web/favicon.svg (the map's four pastel regions round a navy dot),
   favicon-32.png, apple-touch-icon.png (square: phones round it), on every page.
 - **Not done, waiting:** Bentche added to the six (`secret: "six"`, Cincinnati Yeshiva Gedolah) was made, then stopped by

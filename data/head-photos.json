@@ -424,13 +424,16 @@
    "id": "virginia",
    "head": "Yossel Kranz",
    "file": "img/heads/virginia.jpg",
-   "page": "https://chabadofva.org/",
-   "image": "https://chabadofva.org/wp-content/uploads/2025/12/yossel2-223x300-1.png",
+   "page": "the owner (Dec 22, 2026: \"Use this for Kranz\")",
+   "image": "owner upload (a round portrait with an orange ring)",
    "crop": {
-    "cx": 0.5,
-    "cy": 0.5,
-    "side": 1.0
-   }
+    "cx": 0.47,
+    "cy": 0.445,
+    "side": 0.84
+   },
+   "note": "The owner sent it, Dec 22, 2026, in place of chabadofva.org's black-and-white one. The ring and the black outside it filled in from the backdrop (work/head-photos/candidates/us/virginia/prepared.png, made from owner-2026-12-22.png) before the crop",
+   "keep": true,
+   "source": "work/head-photos/candidates/us/virginia/prepared.png"
   },
   {
    "id": "western-pennsylvania",
