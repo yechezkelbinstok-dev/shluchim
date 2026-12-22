@@ -26,6 +26,10 @@
   details.group > summary:hover { background: #242424; }
   details.group > summary .n { font-weight: 400; color: #999; font-size: 1rem; margin-left: 6px; }
   details.group > .inner { padding-top: 16px; }
+  details.group { margin-bottom: 16px; }
+  section.track { margin: 0 0 16px; }
+  section.track h2 { font-size: 1.15rem; font-weight: 600; margin: 0 0 2px; }
+  section.track p { margin: 0 0 10px; }
   details.vid { margin-bottom: 16px; background: #1a1a1a; border-radius: 8px; }
   details.vid > summary { list-style: none; cursor: pointer; padding: 14px 16px 14px 44px; position: relative; border-radius: 8px; }
   details.vid > summary::-webkit-details-marker { display: none; }
@@ -40,14 +44,19 @@
 </head>
 <body>
 <main>
-  <section>
-    <h1>The Rebbe's Kapitel: Yud Alef Nissan Nigun 5786</h1>
-    <p lang="he" dir="rtl" style="text-align: left">ניגון י״א ניסן תשפ״ו</p>
-    <div class="audio">
-      <audio src="yud-alef-nissan-nigun-5786.mp3" controls preload="metadata"
-        title="The Rebbe's Kapitel: Yud Alef Nissan Nigun 5786"></audio>
+  <details class="group">
+    <summary>Audio<span class="n">(1)</span></summary>
+    <div class="inner">
+      <section class="track">
+        <h2>The Rebbe's Kapitel: Yud Alef Nissan Nigun 5786</h2>
+        <p lang="he" dir="rtl" style="text-align: left">ניגון י״א ניסן תשפ״ו</p>
+        <div class="audio">
+          <audio src="yud-alef-nissan-nigun-5786.mp3" controls preload="metadata"
+            title="The Rebbe's Kapitel: Yud Alef Nissan Nigun 5786"></audio>
+        </div>
+      </section>
     </div>
-  </section>
+  </details>
   <details class="group">
     <summary>Videos<span class="n">(3)</span></summary>
     <div class="inner">
@@ -85,6 +94,7 @@
     if (d.open) return;
     for (const v of d.querySelectorAll('video')) v.pause();
     for (const f of d.querySelectorAll('iframe')) f.src = f.src;
+    for (const x of d.querySelectorAll('audio')) x.pause();
   });
 </script>
 </body>

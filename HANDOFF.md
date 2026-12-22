@@ -3480,9 +3480,10 @@ fetching can't reach.
 - **Head photos** (owner: "you have a pic of him bro"): beside the head on any single-listing card he leads, not only at
   his flagship; a two-head shetach's (`HEADS_PHOTOS`, Australia) each beside his own.
 - **Heads by the names they go by** (owner: "It's Yosel gutnick not yoselle", "more nicknames pls … shimkeh lazaroff,
-  avremel shemtov … Yosel Aharonov, Yoske Greenberg, Yoske Mayzletch"): Yosel Gutnick, Shimkeh Lazaroff (שימקע), Yoske
+  avremel shemtov … Yosel Aharonov, Yoske Greenberg, Yoske Mayzletch"): Yosel Gutnick, Shimke Lazaroff (שימקע; "no h", owner), Avremel Gurary
+  (Upstate New York, owner: "avremel not avrohom gurary"; אברמל), Yoske
   Greenberg and Yoske Mayzlesh (יוסקע); Avremel Shemtov and Yosel Aharonov were already so. `NAME_FORMS` knows Yosel,
-  Yoske = Yosef and Shimkeh = Shimon, so the photo still finds him on his center's card.
+  Yoske = Yosef and Shimke = Shimon, so the photo still finds him on his center's card.
 - **New photos of Rabbi Chaim Tzvi Groner and Rabbi Pinchus Feldman** (owner: "Better pic", a COLlive photo of the two,
   "Left is groner right is feldman"): web/img/heads/victoria-groner.jpg and new-south-wales.jpg, cropped from it with
   retouch.py (crops in data/head-photos.json; the photo kept in work/head-photos/candidates/au/collive-groner-feldman/).
