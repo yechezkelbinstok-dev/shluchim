@@ -46,7 +46,7 @@
     {
       "id": "alaska",
       "name": "Alaska",
-      "headShliach": "Yosef Greenberg",
+      "headShliach": "Yoske Greenberg",
       "territory": [
         "US-AK"
       ],
@@ -393,7 +393,7 @@
     {
       "id": "texas",
       "name": "Texas",
-      "headShliach": "Shimon Lazaroff",
+      "headShliach": "Shimkeh Lazaroff",
       "territory": [
         "US-TX"
       ],
@@ -1995,7 +1995,7 @@
       "id": "victoria",
       "name": "Australia",
       "short": "Aus.",
-      "headShliach": "Chaim Tzvi Groner; Yoselle Gutnick",
+      "headShliach": "Chaim Tzvi Groner; Yosel Gutnick",
       "territory": [
         "AU-VIC",
         "AU-QLD",
@@ -2010,7 +2010,7 @@
         },
         {
           "centerId": "117777",
-          "for": "Yoselle Gutnick"
+          "for": "Yosel Gutnick"
         }
       ]
     },
@@ -2053,7 +2053,7 @@
       "id": "mexico",
       "name": "Mexico",
       "short": "Mex.",
-      "headShliach": "Yosef Mayzlesh",
+      "headShliach": "Yoske Mayzlesh",
       "territory": [
         "MX-CMX",
         "MX-MEX",

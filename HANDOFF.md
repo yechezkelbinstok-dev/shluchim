@@ -3478,7 +3478,11 @@ fetching can't reach.
 - **Beis Chabad Ohel Devorah (118439):** only Rabbi Chaim Tzvi Groner (owner: "is just chaim tzvi groner"; chabad.org
   also lists Rabbi Yoni Reyder).
 - **Head photos** (owner: "you have a pic of him bro"): beside the head on any single-listing card he leads, not only at
-  his flagship; a two-head shetach's (`HEADS_PHOTOS`, Australia) each beside his own; Yoselle = Yosef in `NAME_FORMS`.
+  his flagship; a two-head shetach's (`HEADS_PHOTOS`, Australia) each beside his own.
+- **Heads by the names they go by** (owner: "It's Yosel gutnick not yoselle", "more nicknames pls … shimkeh lazaroff,
+  avremel shemtov … Yosel Aharonov, Yoske Greenberg, Yoske Mayzletch"): Yosel Gutnick, Shimkeh Lazaroff (שימקע), Yoske
+  Greenberg and Yoske Mayzlesh (יוסקע); Avremel Shemtov and Yosel Aharonov were already so. `NAME_FORMS` knows Yosel,
+  Yoske = Yosef and Shimkeh = Shimon, so the photo still finds him on his center's card.
 - **Favicon** (owner: "I should have a favicon no?"): web/favicon.svg (the map's four pastel regions round a navy dot),
   favicon-32.png, apple-touch-icon.png (square: phones round it), on every page.
 - **Not done, waiting:** Bentche added to the six (`secret: "six"`, Cincinnati Yeshiva Gedolah) was made, then stopped by

@@ -3805,8 +3805,8 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
   // Yeshaya Cohen's beside Elchanan Cohen): the same surname and the same given name, as chabad.org may spell it
   // otherwise (Shea for Sheya, Joseph for Yosef), or his middle name's initial (Boruch S. Cunin for Shlomo Cunin)
   const NAME_FORMS = [['avrohom', 'avraham', 'avremel', 'avremi'], ['yisroel', 'yisrael'], ['sheya', 'shea'], ['mendel', 'mendy', 'menachem'],
-    ['yaakov', 'yakov', 'jacob'], ['pinchas', 'pinny', 'pini'], ['aryeh', 'arie', 'arye'], ['boruch', 'baruch'], ['sholom', 'shalom'],
-    ['yosef', 'joseph', 'yossi', 'yoselle'], ['yitzchok', 'yitzchak', 'yitzi'], ['shmukler', 'schmukler'], ['lowenthal', 'loewenthal']];
+    ['yaakov', 'yakov', 'jacob'], ['shimon', 'shimkeh', 'shimke'], ['pinchas', 'pinny', 'pini'], ['aryeh', 'arie', 'arye'], ['boruch', 'baruch'], ['sholom', 'shalom'],
+    ['yosef', 'joseph', 'yossi', 'yosel', 'yoske'], ['yitzchok', 'yitzchak', 'yitzi'], ['shmukler', 'schmukler'], ['lowenthal', 'loewenthal']];
   const nameForm = (w) => { const n = String(w || '').toLowerCase().normalize('NFD').replace(/[^a-z]/g, ''); const f = NAME_FORMS.find((g) => g.includes(n)); return f ? f[0] : n; };
   const isHead = (man, head) => {
     const h = String(head || '').split(/\s+/).filter(Boolean), last = h.pop(), given = h.map(nameForm);
