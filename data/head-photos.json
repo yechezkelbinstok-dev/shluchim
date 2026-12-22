@@ -1379,15 +1379,15 @@
    "id": "new-south-wales",
    "head": "Pinchus Feldman",
    "file": "img/heads/new-south-wales.jpg",
-   "page": "https://collive.com/winning-over-down-under/",
-   "image": "https://collive.com/wp-content/uploads/2025/01/627.-shemos-5785-1.jpg",
-   "note": "COLlive's Here's My Story (Jan 2025, Shemos 5785), a still of him at home; cut above the COLLIVE mark and clear of the logo",
+   "page": "the owner (Dec 22, 2026: \"Better pic … Left is groner right is feldman\")",
+   "image": "owner upload (a COLlive photo of the two together)",
+   "note": "The owner sent it, Dec 22, 2026, in place of the Here's My Story still: the right one of the two, clear of the COLLIVE mark",
    "crop": {
-    "cx": 0.38,
-    "cy": 0.4,
-    "side": 0.72
+    "cx": 0.746,
+    "cy": 0.478,
+    "side": 0.47
    },
-   "source": "work/head-photos/candidates/au/new-south-wales/c1.jpg"
+   "source": "work/head-photos/candidates/au/collive-groner-feldman/c1.png"
   },
   {
    "id": "north-queensland",
@@ -1436,16 +1436,15 @@
    "id": "victoria-groner",
    "head": "Chaim Tzvi Groner",
    "file": "img/heads/victoria-groner.jpg",
-   "page": "https://www.australianjewishnews.com/groner-not-aware-shunning/",
-   "image": "https://static.timesofisrael.com/ajn/uploads/2017/03/10369015.jpeg",
-   "note": "The Australian Jewish News (Mar 2017): no recent portrait of him alone found; the owner, Nov 7: \"just use the older one so you can do both\". One of Victoria's two claimants (DISPUTED_PHOTOS in web/index.html)",
+   "page": "the owner (Dec 22, 2026: \"Better pic … Left is groner right is feldman\")",
+   "image": "owner upload (a COLlive photo of the two together)",
+   "note": "The owner sent it, Dec 22, 2026, in place of the 2017 Australian Jewish News photo: the left one of the two, clear of the COLLIVE mark",
    "crop": {
-    "cx": 0.48,
-    "cy": 0.42,
-    "side": 0.72
+    "cx": 0.365,
+    "cy": 0.478,
+    "side": 0.55
    },
-   "keep": true,
-   "source": "work/head-photos/candidates/au/victoria/groner-ajn-2017.jpg"
+   "source": "work/head-photos/candidates/au/collive-groner-feldman/c1.png"
   },
   {
    "id": "victoria-gutnick",

@@ -3483,6 +3483,9 @@ fetching can't reach.
   avremel shemtov … Yosel Aharonov, Yoske Greenberg, Yoske Mayzletch"): Yosel Gutnick, Shimkeh Lazaroff (שימקע), Yoske
   Greenberg and Yoske Mayzlesh (יוסקע); Avremel Shemtov and Yosel Aharonov were already so. `NAME_FORMS` knows Yosel,
   Yoske = Yosef and Shimkeh = Shimon, so the photo still finds him on his center's card.
+- **New photos of Rabbi Chaim Tzvi Groner and Rabbi Pinchus Feldman** (owner: "Better pic", a COLlive photo of the two,
+  "Left is groner right is feldman"): web/img/heads/victoria-groner.jpg and new-south-wales.jpg, cropped from it with
+  retouch.py (crops in data/head-photos.json; the photo kept in work/head-photos/candidates/au/collive-groner-feldman/).
 - **Favicon** (owner: "I should have a favicon no?"): web/favicon.svg (the map's four pastel regions round a navy dot),
   favicon-32.png, apple-touch-icon.png (square: phones round it), on every page.
 - **Not done, waiting:** Bentche added to the six (`secret: "six"`, Cincinnati Yeshiva Gedolah) was made, then stopped by
