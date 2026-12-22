@@ -1110,11 +1110,11 @@
    "file": "img/heads/poland.jpg",
    "page": "https://www.rp.pl/plus-minus/art39458041-rabin-stambler-solidarnosc-polakow-z-izraelem-rozgrzewa-moje-serce",
    "image": "https://i.gremicdn.pl/image/free/d0773ec06eb00bcff071dc68e0f73af0/?t=resize:fill:1200:750,enlarge:1",
-   "note": "Rzeczpospolita interview, 2023 Re-cropped tighter Dec 8 2026 (owner: 'Why is it so damn zoomed out?'): the face about 46% of the frame across, a little below the middle so the hat fits (was cx 0.605, cy 0.3, side 0.6); kept as cropped. Re-cropped tighter Dec 22 2026 (owner: \"Ppl like bruk and feller are too zoomed out\"): the face about 58% of the frame across (the face finder's box), from the source (was cx 0.655, cy 0.23, side 0.461)",
+   "note": "Rzeczpospolita interview, 2023 Re-cropped tighter Dec 8 2026 (owner: 'Why is it so damn zoomed out?'): the face about 46% of the frame across, a little below the middle so the hat fits (was cx 0.605, cy 0.3, side 0.6); kept as cropped. Re-cropped tighter Dec 22 2026 (owner: \"Ppl like bruk and feller are too zoomed out\"): the face about 58% of the frame across (the face finder's box), from the source (was cx 0.655, cy 0.23, side 0.461); then re-cut the same day to show the whole beard (owner: \"what's the problem with seeing a full beard?\")",
    "crop": {
-    "cx": 0.6551,
-    "cy": 0.2175,
-    "side": 0.3816
+    "cx": 0.64,
+    "cy": 0.225,
+    "side": 0.42
    },
    "keep": true,
    "source": "work/head-photos/candidates/eu/poland/c1.jpg"
@@ -1259,11 +1259,11 @@
    "file": "img/heads/south-africa.jpg",
    "page": "https://www.sajr.co.za/author/rabbi-mendel-lipskar/",
    "image": "https://www.sajr.co.za/wp-content/uploads/2025/12/Rabbi-Mendel-Lipskar-scaled.jpg",
-   "note": "his SA Jewish Report author portrait, Dec 2025 (Rabbi Mendel Lipskar of Johannesburg, not his brother Sholom of Florida) Re-cropped tighter Dec 22 2026 (owner: \"Ppl like bruk and feller are too zoomed out\"): the face about 58% of the frame across (the face finder's box), from the source (was cx 0.47, cy 0.41, side 0.64)",
+   "note": "his SA Jewish Report author portrait, Dec 2025 (Rabbi Mendel Lipskar of Johannesburg, not his brother Sholom of Florida) Re-cropped tighter Dec 22 2026 (owner: \"Ppl like bruk and feller are too zoomed out\"): the face about 58% of the frame across (the face finder's box), from the source (was cx 0.47, cy 0.41, side 0.64); then re-cut the same day to show the whole beard (owner: \"what's the problem with seeing a full beard?\")",
    "crop": {
-    "cx": 0.5235,
-    "cy": 0.3951,
-    "side": 0.5078
+    "cx": 0.5,
+    "cy": 0.39,
+    "side": 0.664
    },
    "keep": true,
    "source": "work/head-photos/candidates/africa/south-africa/c1.jpg"
@@ -1274,11 +1274,11 @@
    "file": "img/heads/central-africa.jpg",
    "page": "https://col.org.il/news/138011",
    "image": "https://media.col.org.il/files/uploads/crop/2022/04/626022b5bf4de_1650467509_news_main_gallery.jpg",
-   "note": "COL, Apr 2022: the photo with his own column on his wife's first yahrzeit (a microphone beside him, left out) Re-cropped tighter Dec 8 2026 (owner: 'Why is it so damn zoomed out?'): the face about 46% of the frame across, a little below the middle so the hat fits (was cx 0.45, cy 0.43, side 0.8); kept as cropped. Re-cropped tighter Dec 22 2026 (owner: \"Ppl like bruk and feller are too zoomed out\"): the face about 58% of the frame across (the face finder's box), from the source (was cx 0.462, cy 0.351, side 0.702)",
+   "note": "COL, Apr 2022: the photo with his own column on his wife's first yahrzeit (a microphone beside him, left out) Re-cropped tighter Dec 8 2026 (owner: 'Why is it so damn zoomed out?'): the face about 46% of the frame across, a little below the middle so the hat fits (was cx 0.45, cy 0.43, side 0.8); kept as cropped. Re-cropped tighter Dec 22 2026 (owner: \"Ppl like bruk and feller are too zoomed out\"): the face about 58% of the frame across (the face finder's box), from the source (was cx 0.462, cy 0.351, side 0.702); then re-cut the same day to show the whole beard (owner: \"what's the problem with seeing a full beard?\")",
    "crop": {
-    "cx": 0.4622,
-    "cy": 0.3528,
-    "side": 0.6189
+    "cx": 0.475,
+    "cy": 0.335,
+    "side": 0.66
    },
    "keep": true,
    "source": "work/head-photos/candidates/africa/central-africa/c1.jpg"
@@ -1423,11 +1423,11 @@
    "file": "img/heads/armenia.jpg",
    "page": "https://civilnet.am/en/video/760838",
    "image": "https://civilnet.am/wp-content/uploads/2023/12/JEWISH-LIFE-IN-ARMENIA.jpg",
-   "note": "a still of CivilNet's interview 'A conversation with Armenia's chief rabbi', Dec 2023 (its title text left out) Re-cropped tighter Dec 22 2026 (owner: \"Ppl like bruk and feller are too zoomed out\"): the face about 58% of the frame across (the face finder's box), from the source (was cx 0.552, cy 0.36, side 0.68)",
+   "note": "a still of CivilNet's interview 'A conversation with Armenia's chief rabbi', Dec 2023 (its title text left out) Re-cropped tighter Dec 22 2026 (owner: \"Ppl like bruk and feller are too zoomed out\"): the face about 58% of the frame across (the face finder's box), from the source (was cx 0.552, cy 0.36, side 0.68); then re-cut the same day to show the whole beard and less above his head (owner: \"what's the problem with seeing a full beard?\")",
    "crop": {
-    "cx": 0.5514,
-    "cy": 0.3133,
-    "side": 0.5747
+    "cx": 0.562,
+    "cy": 0.355,
+    "side": 0.57
    },
    "keep": true,
    "source": "work/head-photos/candidates/asia/armenia/c1.jpg"
@@ -1524,14 +1524,13 @@
    "file": "img/heads/victoria-groner.jpg",
    "page": "the owner (Dec 22, 2026: \"Better pic … Left is groner right is feldman\")",
    "image": "owner upload (a COLlive photo of the two together)",
-   "note": "The owner sent it, Dec 22, 2026, in place of the 2017 Australian Jewish News photo: the left one of the two, clear of the COLLIVE mark Re-cropped tighter Dec 22 2026 (owner: \"Ppl like bruk and feller are too zoomed out\"): the face about 58% of the frame across (the face finder's box), from the source (was cx 0.365, cy 0.478, side 0.55)",
+   "note": "The owner sent it, Dec 22, 2026, in place of the 2017 Australian Jewish News photo: the left one of the two, clear of the COLLIVE mark",
    "crop": {
-    "cx": 0.3635,
-    "cy": 0.4373,
-    "side": 0.3158
+    "cx": 0.365,
+    "cy": 0.478,
+    "side": 0.55
    },
-   "source": "work/head-photos/candidates/au/collive-groner-feldman/c1.png",
-   "keep": true
+   "source": "work/head-photos/candidates/au/collive-groner-feldman/c1.png"
   },
   {
    "id": "victoria-gutnick",
