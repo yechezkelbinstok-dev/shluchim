@@ -3486,6 +3486,9 @@ fetching can't reach.
 - **New photos of Rabbi Chaim Tzvi Groner and Rabbi Pinchus Feldman** (owner: "Better pic", a COLlive photo of the two,
   "Left is groner right is feldman"): web/img/heads/victoria-groner.jpg and new-south-wales.jpg, cropped from it with
   retouch.py (crops in data/head-photos.json; the photo kept in work/head-photos/candidates/au/collive-groner-feldman/).
+- **Tzach's faces re-cropped tighter** (owner: "some guys on Tzach aren't zoomed in nearly enough"): Kastel, Baumgarten
+  and Teldon, from the sources kept in work/head-photos/vaad/nov5-later/candidates/nyc/, to match Friedman's and Tenenbaum's
+  (crops in data/vaad-photos.json).
 - **Favicon** (owner: "I should have a favicon no?"): web/favicon.svg (the map's four pastel regions round a navy dot),
   favicon-32.png, apple-touch-icon.png (square: phones round it), on every page.
 - **Not done, waiting:** Bentche added to the six (`secret: "six"`, Cincinnati Yeshiva Gedolah) was made, then stopped by
