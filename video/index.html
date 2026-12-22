@@ -17,6 +17,16 @@
   .player iframe, .player video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   .audio { background: #1c1c1c; border-radius: 8px; padding: 16px; }
   .audio audio { display: block; width: 100%; color-scheme: dark; }
+  details.vid { margin-bottom: 16px; background: #1a1a1a; border-radius: 8px; }
+  details.vid > summary { list-style: none; cursor: pointer; padding: 14px 16px 14px 44px; position: relative; border-radius: 8px; }
+  details.vid > summary::-webkit-details-marker { display: none; }
+  details.vid > summary::before { content: ""; position: absolute; left: 18px; top: 50%; width: 8px; height: 8px; margin-top: -6px;
+    border: solid #bbb; border-width: 0 2px 2px 0; transform: rotate(-45deg); transition: transform .15s; }
+  details.vid[open] > summary::before { transform: rotate(45deg); margin-top: -8px; }
+  details.vid > summary:hover { background: #222; }
+  details.vid > summary h2 { font-size: 1.15rem; font-weight: 600; margin: 0 0 2px; }
+  details.vid > summary p { margin: 0; }
+  details.vid > .player { border-radius: 0 0 8px 8px; }
 </style>
 </head>
 <body>
@@ -29,34 +39,39 @@
         title="The Rebbe's Kapitel: Yud Alef Nissan Nigun 5786"></audio>
     </div>
   </section>
-  <section>
-    <h1>The brutal story of the gay Hamas commander</h1>
-    <p>Hasmonean historian</p>
+  <details class="vid">
+    <summary><h2>The brutal story of the gay Hamas commander</h2><p>Hasmonean historian</p></summary>
     <div class="player">
       <video src="gay-hamas-commander.mp4" poster="gay-hamas-commander.jpg" controls preload="metadata" playsinline
         title="The brutal story of the gay Hamas commander"></video>
     </div>
-  </section>
-  <section>
-    <h1>The disturbing world of Hamas kids content</h1>
-    <p>Hasmonean historian</p>
+  </details>
+  <details class="vid">
+    <summary><h2>The disturbing world of Hamas kids content</h2><p>Hasmonean historian</p></summary>
     <div class="player">
       <iframe src="https://www.youtube.com/embed/8yYE3tfT49I?rel=0"
         title="The disturbing world of Hamas kids content" loading="lazy"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
         referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
     </div>
-  </section>
-  <section>
-    <h1>The Orthodox Jewish Music Rabbit Hole</h1>
-    <p>Hasmonean historian</p>
+  </details>
+  <details class="vid">
+    <summary><h2>The Orthodox Jewish Music Rabbit Hole</h2><p>Hasmonean historian</p></summary>
     <div class="player">
       <iframe src="https://www.youtube.com/embed/KLWtrPtVtXA?rel=0"
         title="The Orthodox Jewish Music Rabbit Hole" loading="lazy"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
         referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
     </div>
-  </section>
+  </details>
 </main>
+<script>
+  // folding a video away stops it (a YouTube one is reloaded, which stops it too)
+  for (const d of document.querySelectorAll('details.vid')) d.addEventListener('toggle', () => {
+    if (d.open) return;
+    const v = d.querySelector('video'); if (v) v.pause();
+    const f = d.querySelector('iframe'); if (f) f.src = f.src;
+  });
+</script>
 </body>
 </html>
