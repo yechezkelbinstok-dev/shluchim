@@ -3469,6 +3469,18 @@ fetching can't reach.
   f9XMPE2U7hECnxyvDkQOWfLaLUJl5Fj8vvGpM0fGWpQJfnDz6t` (from its web bundle) lists every Nusach Ari shul (938, 10 a page;
   also `radius-search?lat=&lng=&distance=`), each with address, coordinates and rabbi — to compare with chabad.org.
 
+## ▶ Dec 22: Australia brought to the live site (it had been left on another branch)
+- Owner: "Why was the Australia never done as I asked?" The Dec 20 change (e7320e7d: "Make the the entire Australia
+  sans tasmania and nsw under gutnick and groner, rename to Australia, and make current shetachim (besides for Victoria
+  and rara) sub shetachim now") was made in the video session and committed only on its branch `ccr-af8db310-68mmhz`,
+  which is never published. Its source edits (data/shetachim.json, data/sub-shetachim.json, data/hebrew/shetachim.json)
+  were applied here and the site rebuilt (`npm run build`, `npm run hebrew`): 149 shetachim; Australia (id `victoria`)
+  = VIC, QLD, NT, SA, WA; Brisbane, North Queensland, South Australia, Western Australia its sub-shetachim; RARA gone.
+- **The live site is served from `claude/bold-albattani-aqfnj9`** (the default branch). Work on any other branch is not
+  live until it is brought there. That video branch still holds video work (captions, name plans) not on it.
+- Build note: build-sub.mjs's fetch of the L.A. Times neighbourhoods file got 403 here while curl got it; put it in
+  .cache/ by curl (la-county-neighborhoods-v6.geojson) and run build-sub.mjs and sub-inner.mjs again.
+
 ## ▶ Dec 22: renamed "Chabad Shluchim"; a region is its own map, alone
 - Owner: "change the name of this from chabad shetachim to just Shluchim or Chabad Shluchim". The site is now "Chabad
   Shluchim" (h1, titles, Hebrew "שלוחי חב״ד" / "מפת שלוחי חב״ד"; root index, download, next, preview-cards, README).

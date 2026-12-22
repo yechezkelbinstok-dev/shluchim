@@ -1151,6 +1151,54 @@
       "areas": ["SVN"],
       "source": "The owner, Nov 19: \"I change my mind krinsky is under Italy but it's a tat shetach now\" (on Nov 15 the owner had made Slovenia its own shetach). Rabbi Yossi and Rochele Krinsky, Slovenia's first resident shluchim, announced at the Kinus banquet on 8 Nov 2026 (Chabad.org on CrownHeights.info, COLlive, ChabadInfo), in Ljubljana. Slovenia is back in Rabbi Avraham Chazan's Italy shetach. Outline: the country.",
       "outline": "areas"
+    },
+    {
+      "id": "brisbane",
+      "parent": "victoria",
+      "name": "Brisbane",
+      "nameHe": "בריסביין",
+      "head": "Levi Jaffe",
+      "headHe": "לוי יפה",
+      "capital": "118204",
+      "membersIn": [{ "shape": "brisbane-metro" }],
+      "source": "The owner, Dec 20: \"Make the the entire Australia sans tasmania and nsw under gutnick and groner, rename to Australia, and make current shetachim (besides for Victoria and rara) sub shetachim now\". Was its own shetach: the five metropolitan councils (City of Brisbane, Ipswich, Logan, Moreton Bay, Redland).",
+      "outline": "areas"
+    },
+    {
+      "id": "north-queensland",
+      "parent": "victoria",
+      "name": "North Queensland",
+      "nameHe": "צפון קווינסלנד",
+      "head": "Ari Rubin",
+      "headHe": "ארי רובין",
+      "capital": "3345551",
+      "membersIn": [{ "shape": "north-queensland" }],
+      "source": "The owner, Dec 20: \"Make the the entire Australia sans tasmania and nsw under gutnick and groner, rename to Australia, and make current shetachim (besides for Victoria and rara) sub shetachim now\". Was its own shetach: Mackay and north, Mount Isa, Cloncurry and the Gulf (37 local government areas).",
+      "outline": "areas"
+    },
+    {
+      "id": "south-australia",
+      "parent": "victoria",
+      "name": "South Australia",
+      "nameHe": "דרום אוסטרליה",
+      "head": "Yossi Engel",
+      "headHe": "יוסי אנגל",
+      "capital": "118614",
+      "areas": ["AU-SA"],
+      "source": "The owner, Dec 20: \"Make the the entire Australia sans tasmania and nsw under gutnick and groner, rename to Australia, and make current shetachim (besides for Victoria and rara) sub shetachim now\". Was its own shetach: the whole state.",
+      "outline": "areas"
+    },
+    {
+      "id": "western-australia",
+      "parent": "victoria",
+      "name": "Western Australia",
+      "nameHe": "מערב אוסטרליה",
+      "head": "Shalom White",
+      "headHe": "שלום וייט",
+      "capital": "273337",
+      "areas": ["AU-WA"],
+      "source": "The owner, Dec 20: \"Make the the entire Australia sans tasmania and nsw under gutnick and groner, rename to Australia, and make current shetachim (besides for Victoria and rara) sub shetachim now\". Was its own shetach: the whole state.",
+      "outline": "areas"
     }
   ]
 }

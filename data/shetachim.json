@@ -1993,17 +1993,16 @@
     },
     {
       "id": "victoria",
-      "name": "Victoria",
+      "name": "Australia",
+      "short": "Aus.",
       "headShliach": "Chaim Tzvi Groner; Yoselle Gutnick",
       "territory": [
         "AU-VIC",
-        {
-          "state": "AU-QLD",
-          "shape": "gold-coast-lga",
-          "name": "The City of Gold Coast: an exclave of the Victoria (Melbourne) shetach"
-        }
+        "AU-QLD",
+        "AU-NT",
+        "AU-SA",
+        "AU-WA"
       ],
-      "labelState": "AU-VIC",
       "capital": [
         {
           "centerId": "117782",
@@ -2014,77 +2013,6 @@
           "for": "Yoselle Gutnick"
         }
       ]
-    },
-    {
-      "id": "brisbane",
-      "name": "Brisbane",
-      "short": "Bris.",
-      "headShliach": "Levi Jaffe",
-      "territory": [
-        {
-          "state": "AU-QLD",
-          "shape": "brisbane-metro",
-          "name": "The five metropolitan councils: City of Brisbane, Ipswich, Logan, Moreton Bay, Redland"
-        }
-      ],
-      "capital": {
-        "centerId": "118204"
-      }
-    },
-    {
-      "id": "north-queensland",
-      "name": "North Queensland",
-      "short": [
-        "N. Queensland",
-        "NQ"
-      ],
-      "headShliach": "Ari Rubin",
-      "territory": [
-        {
-          "state": "AU-QLD",
-          "shape": "north-queensland",
-          "name": "Mackay and north, Mount Isa, Cloncurry and the Gulf: 37 local government areas (Mackay, Whitsunday, Burdekin, Townsville, Charters Towers, Cairns, Douglas, Cook, Torres, Mount Isa, Cloncurry, McKinlay, Richmond, Flinders and the rest north of them); Isaac, Winton, Boulia and south stay with RARA"
-        }
-      ],
-      "capital": {
-        "centerId": "3345551"
-      }
-    },
-    {
-      "id": "rara",
-      "name": "RARA",
-      "headShliach": "Chabad of RARA",
-      "headTitle": "Leadership",
-      "territory": [
-        "AU-NT",
-        "AU-QLD"
-      ],
-      "short": "RARA",
-      "capital": {
-        "centerId": "252052"
-      }
-    },
-    {
-      "id": "south-australia",
-      "name": "South Australia",
-      "headShliach": "Yossi Engel",
-      "territory": [
-        "AU-SA"
-      ],
-      "capital": {
-        "centerId": "118614"
-      }
-    },
-    {
-      "id": "western-australia",
-      "name": "Western Australia",
-      "headShliach": "Shalom White",
-      "territory": [
-        "AU-WA"
-      ],
-      "capital": {
-        "centerId": "273337"
-      }
     },
     {
       "id": "tasmania",
