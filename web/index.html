@@ -3904,7 +3904,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
   // position has a man's and a woman's form where Hebrew needs them)
   const heFirst = (n) => (n || '').trim().split(/\s+/).filter(Boolean).map((w) => (heData && heData.first && heData.first[w]) || w).join(' ');
   const heLast = (n) => (heData && heData.last && heData.last[(n || '').trim()]) || n;
-  const firstOf = (p) => (HE ? heFirst(p.firstName) : p.firstName);
+  const firstOf = (p) => (HE ? p.firstNameHe || heFirst(p.firstName) : p.firstName);
   const lastOf = (p) => (HE ? heLast(p.lastName) : p.lastName);
   const positionOf = (p) => {
     if (p.role) return HE ? p.role[1] : p.role[0]; // (a role given on the page, both languages: the ohalim's caretakers)

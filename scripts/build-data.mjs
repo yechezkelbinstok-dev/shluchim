@@ -1484,17 +1484,37 @@ async function main() {
   const maidenFile = at('data', 'maiden-names.json');
   if (fs.existsSync(maidenFile)) {
     const key = (p) => `${(p.firstName || '').trim()} ${(p.lastName || '').trim()}`;
+    const wives = readJSON(maidenFile).wives || [];
+    // A wife chabad.org doesn't list (the owner, Dec 22: "If chabad org doesn't list it then add the wife why wouldn't
+    // you!!!"): an entry with `add` puts her in, right after her husband, at each center it names (by id, so another
+    // man of the same name elsewhere doesn't get her)
+    let added = 0;
+    for (const m of wives) {
+      if (!m.add) continue;
+      for (const id of m.centers || []) {
+        const c = centers.find((x) => x.id === id);
+        const pos = c && c.personnel ? c.personnel.findIndex((p) => key(p) === m.husband) : -1;
+        if (pos < 0) { console.warn(`maiden-names: ${m.husband} isn't at center ${id}`); continue; }
+        if (c.personnel.some((p) => key(p) === m.wife)) continue;
+        c.personnel = [...c.personnel.slice(0, pos + 1),
+          { title: 'Mrs.', firstName: m.add.firstName, firstNameHe: m.add.firstNameHe, lastName: c.personnel[pos].lastName,
+            position: null, isDirector: false, isDeceased: !!m.add.isDeceased, added: true },
+          ...c.personnel.slice(pos + 1)];
+        added++;
+      }
+    }
     let marked = 0;
-    for (const m of readJSON(maidenFile).wives || []) {
+    for (const m of wives) {
       let hits = 0;
       for (const c of centers) {
-        if (!c.personnel || !c.personnel.some((p) => key(p) === m.husband)) continue;
+        // `centers` on a plain entry: she's listed there without him (Rivkah Groner at Ohel Chana)
+        if (!c.personnel || !(m.add || !m.centers ? c.personnel.some((p) => key(p) === m.husband) : m.centers.includes(c.id))) continue;
         c.personnel = c.personnel.map((p) => (key(p) === m.wife ? (hits++, { ...p, nee: m.nee, neeHe: m.neeHe }) : p));
       }
       if (!hits) console.warn(`maiden-names: ${m.wife} (wife of ${m.husband}) isn't listed with him anywhere`);
       else marked++;
     }
-    console.log(`maiden names: ${marked} wives`);
+    console.log(`maiden names: ${marked} wives (${added} of them added where chabad.org doesn't list her)`);
   }
 
   const shetachData = readJSON(at('data', 'shetachim.json'));

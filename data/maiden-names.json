@@ -1,5 +1,5 @@
 {
- "_about": "Shluchos' maiden names, shown on the map as \"née X\" (Hebrew \"לבית X\") after the name. Owner, Dec 22: \"do the maiden name pilot on the head shluchim's wives\", then, about the others found on the way: \"why didn't you just put them in? ... All data is good data.\" The first entries (with shetach) are head shluchim's wives; the rest (with city) are every other couple on the map found in the same Chabadpedia articles: a shliach's own marriage line, or a father's list of sons-in-law and daughters. scripts/build-data.mjs marks the wife (exact first and last name as listed) at every center where she and her husband (exact name) are both listed, and warns if none. nee is the English spelling (the map's own spelling of that surname where it has one), neeHe the Hebrew as the source writes it; source is the article (Chabadpedia is chabadpedia.co.il unless it says English, chabadpedia.com). Only matches where the article names this man's city or country are in (HANDOFF.md).",
+ "_about": "Shluchos' maiden names, shown on the map as \"née X\" (Hebrew \"לבית X\") after the name. Owner, Dec 22: \"do the maiden name pilot on the head shluchim's wives\", then, about the others found on the way: \"why didn't you just put them in? ... All data is good data.\" The first entries (with shetach) are head shluchim's wives; the rest (with city) are every other couple on the map found in the same Chabadpedia articles: a shliach's own marriage line, or a father's list of sons-in-law and daughters. scripts/build-data.mjs marks the wife (exact first and last name as listed) at every center where she and her husband (exact name) are both listed, and warns if none. nee is the English spelling (the map's own spelling of that surname where it has one), neeHe the Hebrew as the source writes it; source is the article (Chabadpedia is chabadpedia.co.il unless it says English, chabadpedia.com). Only matches where the article names this man's city or country are in (HANDOFF.md). Then (owner: \"If chabad org doesn't list it then add the wife why wouldn't you!!!\"): an entry with `add` is a wife chabad.org doesn't list; the build puts her in right after her husband at the centers named by id (firstNameHe is her name as the article spells it). A plain entry with `centers` marks her at those centers, where she's listed without him.",
  "wives": [
   {
    "shetach": "texas",
@@ -1028,6 +1028,709 @@
    "nee": "Kaminetzky",
    "neeHe": "קמינצקי",
    "source": "Chabadpedia (English), Shmuel Kaminetzky"
+  },
+  {
+   "city": "Brooklyn",
+   "husband": "Chaim Shaul Brook",
+   "wife": "Bluma Gittel Brook",
+   "nee": "Rubinstein",
+   "neeHe": "רובינשטיין",
+   "add": {
+    "firstName": "Bluma Gittel",
+    "firstNameHe": "בלומא גיטל"
+   },
+   "centers": [
+    "118193"
+   ],
+   "source": "Chabadpedia, חיים שאול ברוק (קראון הייטס) (the Vaad Hanochos director; the map has two other Chaim Shaul Brooks, with their own wives)"
+  },
+  {
+   "city": "Moscow",
+   "husband": "Mendel Mondshine",
+   "wife": "Shterna Sara Mondshine",
+   "nee": "Brook",
+   "neeHe": "ברוק",
+   "add": {
+    "firstName": "Shterna Sara",
+    "firstNameHe": "שטערנא שרה"
+   },
+   "centers": [
+    "249438"
+   ],
+   "source": "Chabadpedia, חיים שאול ברוק (קראון הייטס)"
+  },
+  {
+   "city": "West Hollywood",
+   "husband": "Yosef Brod",
+   "wife": "Rivka Brod",
+   "nee": "Popack",
+   "neeHe": "פופאק",
+   "add": {
+    "firstName": "Rivka",
+    "firstNameHe": "רבקה"
+   },
+   "centers": [
+    "117558"
+   ],
+   "source": "Chabadpedia, שלום דובער פופאק"
+  },
+  {
+   "city": "MIgdal Haemek",
+   "husband": "Yisroel Yosef Hendel",
+   "wife": "Toiba Frida Hendel",
+   "nee": "Popack",
+   "neeHe": "פופאק",
+   "add": {
+    "firstName": "Toiba Frida",
+    "firstNameHe": "טויבא פרידא"
+   },
+   "centers": [
+    "5693038"
+   ],
+   "source": "Chabadpedia, ישראל יוסף הנדל"
+  },
+  {
+   "city": "Beit Shemesh",
+   "husband": "Moshe Rivkin",
+   "wife": "Chana Rivkin",
+   "nee": "Kaplan",
+   "neeHe": "קפלן",
+   "add": {
+    "firstName": "Chana",
+    "firstNameHe": "חנה"
+   },
+   "centers": [
+    "118039"
+   ],
+   "source": "Chabadpedia, משה ריבקין"
+  },
+  {
+   "city": "East St. Kilda",
+   "husband": "Binyomin Cohen",
+   "wife": "Shaina Rivka Cohen",
+   "nee": "Rivkin",
+   "neeHe": "ריבקין",
+   "add": {
+    "firstName": "Shaina Rivka",
+    "firstNameHe": "שיינא רבקה"
+   },
+   "centers": [
+    "117775"
+   ],
+   "source": "Chabadpedia, יקותיאל זוסמן ריבקין"
+  },
+  {
+   "city": "Kiryat Gat",
+   "husband": "Mendel Groner",
+   "wife": "Esther Groner",
+   "nee": "Liberow",
+   "neeHe": "ליברוב",
+   "add": {
+    "firstName": "Esther",
+    "firstNameHe": "אסתר"
+   },
+   "centers": [
+    "119334"
+   ],
+   "source": "Chabadpedia, מנחם מענדל גרונר"
+  },
+  {
+   "city": "Safed",
+   "husband": "Yosef Rosenfeld",
+   "wife": "Rochel Leah Rosenfeld",
+   "nee": "Rubashkin",
+   "neeHe": "רובשקין",
+   "add": {
+    "firstName": "Rochel Leah",
+    "firstNameHe": "רחל לאה"
+   },
+   "centers": [
+    "118275"
+   ],
+   "source": "Chabadpedia, יוסף רוזנפלד (צפת)"
+  },
+  {
+   "city": "Kingston",
+   "husband": "Zvi Perlman",
+   "wife": "Sara Perlman",
+   "nee": "Kotlarsky",
+   "neeHe": "קוטלרסקי",
+   "add": {
+    "firstName": "Sara",
+    "firstNameHe": "שרה"
+   },
+   "centers": [
+    "117714"
+   ],
+   "source": "Chabadpedia, צבי יוסף קוטלרסקי"
+  },
+  {
+   "city": "Brooklyn",
+   "husband": "Hillel D. Krinsky",
+   "wife": "Sterna Sara Krinsky",
+   "nee": "Garelik",
+   "neeHe": "גרליק",
+   "add": {
+    "firstName": "Sterna Sara",
+    "firstNameHe": "שטרנא שרה"
+   },
+   "centers": [
+    "118186"
+   ],
+   "source": "Chabadpedia, הלל דוד קרינסקי"
+  },
+  {
+   "city": "Brooklyn",
+   "husband": "Yosef B. Friedman",
+   "wife": "Shaina Baila Friedman",
+   "nee": "Krinsky",
+   "neeHe": "קרינסקי",
+   "add": {
+    "firstName": "Shaina Baila",
+    "firstNameHe": "שיינא ביילא"
+   },
+   "centers": [
+    "118192",
+    "119732"
+   ],
+   "source": "Chabadpedia, חיים יהודה קרינסקי"
+  },
+  {
+   "city": "London",
+   "husband": "Levi Yitzchok Raskin",
+   "wife": "Batya Raskin",
+   "nee": "Sudak",
+   "neeHe": "סודק",
+   "add": {
+    "firstName": "Batya",
+    "firstNameHe": "בתיה"
+   },
+   "centers": [
+    "117824"
+   ],
+   "source": "Chabadpedia, לוי יצחק רסקין"
+  },
+  {
+   "city": "Düsseldorf",
+   "husband": "Levi Yitschak Hefer",
+   "wife": "Dina Hefer",
+   "nee": "Raskin",
+   "neeHe": "רסקין",
+   "add": {
+    "firstName": "Dina",
+    "firstNameHe": "דינה"
+   },
+   "centers": [
+    "118498"
+   ],
+   "source": "Chabadpedia, שלמה רסקין (פרנקפורט)"
+  },
+  {
+   "city": "Ashdod",
+   "husband": "Mordechai Laufer",
+   "wife": "Leah Laufer",
+   "nee": "Blau",
+   "neeHe": "בלוי",
+   "add": {
+    "firstName": "Leah",
+    "firstNameHe": "לאה"
+   },
+   "centers": [
+    "118028"
+   ],
+   "source": "Chabadpedia, מרדכי מנשה לאופר"
+  },
+  {
+   "city": "Toulouse",
+   "husband": "Yosef Y. Matusof",
+   "wife": "Esther Matusof",
+   "nee": "Azimov",
+   "neeHe": "אזימוב",
+   "add": {
+    "firstName": "Esther",
+    "firstNameHe": "אסתר"
+   },
+   "centers": [
+    "117851",
+    "119001",
+    "120226",
+    "119000"
+   ],
+   "source": "Chabadpedia, חיים הלל אזימוב"
+  },
+  {
+   "city": "Paris",
+   "husband": "Reuven Matusof",
+   "wife": "Tzipora Matusof",
+   "nee": "Zaks",
+   "neeHe": "זקס",
+   "add": {
+    "firstName": "Tzipora",
+    "firstNameHe": "ציפורה"
+   },
+   "centers": [
+    "117846"
+   ],
+   "source": "Chabadpedia, ראובן מטוסוב"
+  },
+  {
+   "city": "Brooklyn",
+   "husband": "Leib Altein",
+   "wife": "Chava Altein",
+   "nee": "Deren",
+   "neeHe": "דרן",
+   "add": {
+    "firstName": "Chava",
+    "firstNameHe": "חוה"
+   },
+   "centers": [
+    "118011"
+   ],
+   "source": "Chabadpedia, יעקב יהודה לייב אלטיין"
+  },
+  {
+   "city": "Budapest",
+   "husband": "Yosef Yitzchok Feldman",
+   "wife": "Chaya Mushka Feldman",
+   "nee": "Oberlander",
+   "neeHe": "אוברלנדר",
+   "add": {
+    "firstName": "Chaya Mushka",
+    "firstNameHe": "חיה מושקא"
+   },
+   "centers": [
+    "117858"
+   ],
+   "source": "Chabadpedia, יוסף יצחק פלדמן"
+  },
+  {
+   "city": "Kremenchug",
+   "husband": "Shlomo Salamon",
+   "wife": "Nechama Dina Salamon",
+   "nee": "Lipsker",
+   "neeHe": "ליפסקר",
+   "add": {
+    "firstName": "Nechama Dina",
+    "firstNameHe": "נחמה דינה"
+   },
+   "centers": [
+    "118460"
+   ],
+   "source": "Chabadpedia, שלמה סלמון"
+  },
+  {
+   "city": "Tel Aviv",
+   "husband": "Levi Yitzchak Wolff",
+   "wife": "Devorah Leah Wolff",
+   "nee": "Azimov",
+   "neeHe": "אזימוב",
+   "add": {
+    "firstName": "Devorah Leah",
+    "firstNameHe": "דבורה לאה"
+   },
+   "centers": [
+    "429942"
+   ],
+   "source": "Chabadpedia, משה ניסן אזימוב"
+  },
+  {
+   "city": "Giv'at Ada",
+   "husband": "Menachem M. Levitin",
+   "wife": "Chaya Chiena Levitin",
+   "nee": "Azimov",
+   "neeHe": "אזימוב",
+   "add": {
+    "firstName": "Chaya Chiena",
+    "firstNameHe": "חיה חיענא"
+   },
+   "centers": [
+    "118259"
+   ],
+   "source": "Chabadpedia, משה ניסן אזימוב"
+  },
+  {
+   "city": "Tel Aviv",
+   "husband": "Menachem Mendel Goodman",
+   "wife": "Feyga Goodman",
+   "nee": "Azimov",
+   "neeHe": "אזימוב",
+   "add": {
+    "firstName": "Feyga",
+    "firstNameHe": "פייגא"
+   },
+   "centers": [
+    "118171"
+   ],
+   "source": "Chabadpedia, משה ניסן אזימוב"
+  },
+  {
+   "city": "Ashkelon",
+   "husband": "Yehuda Arie Prus",
+   "wife": "Mushka Prus",
+   "nee": "Azimov",
+   "neeHe": "אזימוב",
+   "add": {
+    "firstName": "Mushka",
+    "firstNameHe": "מושקא"
+   },
+   "centers": [
+    "118032"
+   ],
+   "source": "Chabadpedia, משה ניסן אזימוב"
+  },
+  {
+   "city": "Lod",
+   "husband": "Elyokim Wolff",
+   "wife": "Sonia Wolff",
+   "nee": "Deren",
+   "neeHe": "דרן",
+   "add": {
+    "firstName": "Sonia",
+    "firstNameHe": "סאניא"
+   },
+   "centers": [
+    "117958"
+   ],
+   "source": "Chabadpedia, אליקים וולף"
+  },
+  {
+   "city": "Or Yehuda",
+   "husband": "Sholom Dovber Hendel",
+   "wife": "Dobrushe Hendel",
+   "nee": "Liberow",
+   "neeHe": "ליברוב",
+   "add": {
+    "firstName": "Dobrushe",
+    "firstNameHe": "דאברושע"
+   },
+   "centers": [
+    "118019"
+   ],
+   "source": "Chabadpedia, שלום דובער הנדל"
+  },
+  {
+   "city": "Rishon Lezion",
+   "husband": "Eliyahu Segal",
+   "wife": "Chana Segal",
+   "nee": "Hendel",
+   "neeHe": "הנדל",
+   "add": {
+    "firstName": "Chana",
+    "firstNameHe": "חנה",
+    "isDeceased": true
+   },
+   "centers": [
+    "118156"
+   ],
+   "source": "Chabadpedia, שניאור זלמן אליהו הנדל"
+  },
+  {
+   "city": "Afula",
+   "husband": "Yosef Yitzchak Segal",
+   "wife": "Chaya Mushka Segal",
+   "nee": "Karasik",
+   "neeHe": "קרסיק",
+   "add": {
+    "firstName": "Chaya Mushka",
+    "firstNameHe": "חיה מושקא"
+   },
+   "centers": [
+    "118135"
+   ],
+   "source": "Chabadpedia, יוסף יצחק סגל (עפולה)"
+  },
+  {
+   "city": "Migdal ha-Emek",
+   "husband": "Yosef Y. Segal",
+   "wife": "Rivka Segal",
+   "nee": "Levin",
+   "neeHe": "לוין",
+   "add": {
+    "firstName": "Rivka",
+    "firstNameHe": "רבקה"
+   },
+   "centers": [
+    "119338"
+   ],
+   "source": "Chabadpedia, יוסף יצחק סגל"
+  },
+  {
+   "city": "Pushkar",
+   "husband": "Shimshon Goldshtein",
+   "wife": "Zelda Goldshtein",
+   "nee": "Lerner",
+   "neeHe": "לרנר",
+   "add": {
+    "firstName": "Zelda",
+    "firstNameHe": "זלדה"
+   },
+   "centers": [
+    "extra-india-pushkar"
+   ],
+   "source": "Chabadpedia, שמשון גולדשטיין"
+  },
+  {
+   "city": "Cincinnati",
+   "husband": "Gershon Avtzon",
+   "wife": "Fruma Avtzon",
+   "nee": "Simpson",
+   "neeHe": "סימפסון",
+   "add": {
+    "firstName": "Fruma",
+    "firstNameHe": "פרומה"
+   },
+   "centers": [
+    "extra-us-cincinnati-yeshivas-lubavitch",
+    "extra-us-cincinnati-yeshiva-gedolah"
+   ],
+   "source": "Chabadpedia, גרשון אבצן (סינסינטי)"
+  },
+  {
+   "city": "São Paulo",
+   "husband": "Yacov Gerenstadt",
+   "wife": "Bella Rochel Gerenstadt",
+   "nee": "Litzman",
+   "neeHe": "ליצמן",
+   "add": {
+    "firstName": "Bella Rochel",
+    "firstNameHe": "בלה רחל"
+   },
+   "centers": [
+    "extra-brazil-sao-paulo-brooklin"
+   ],
+   "source": "Chabadpedia, טוביה ליצמן"
+  },
+  {
+   "city": "Kiryat Malachi",
+   "husband": "Yosef Hartman",
+   "wife": "Matya Hartman",
+   "nee": "Lehrer",
+   "neeHe": "לרר",
+   "add": {
+    "firstName": "Matya",
+    "firstNameHe": "מתיה"
+   },
+   "centers": [
+    "119208"
+   ],
+   "source": "Chabadpedia, יוסף הרטמן"
+  },
+  {
+   "city": "Atlanta",
+   "husband": "Yossi New",
+   "wife": "Dassie New",
+   "nee": "Spalter",
+   "neeHe": "שפלטר",
+   "add": {
+    "firstName": "Dassie",
+    "firstNameHe": "דסי"
+   },
+   "centers": [
+    "117607"
+   ],
+   "source": "Chabadpedia, אברהם שמואל שפלטר"
+  },
+  {
+   "city": "Capital Federal",
+   "husband": "Yosef Feigelstock",
+   "wife": "Sara Feigelstock",
+   "nee": "Binjamini",
+   "neeHe": "בנימיני",
+   "add": {
+    "firstName": "Sara",
+    "firstNameHe": "שרה"
+   },
+   "centers": [
+    "119909"
+   ],
+   "source": "Chabadpedia, יוסף יצחק פייגלשטוק"
+  },
+  {
+   "city": "Pittsburgh",
+   "husband": "Yossi Rosenblum",
+   "wife": "Chana Rosenblum",
+   "nee": "Laine",
+   "neeHe": "ליין",
+   "add": {
+    "firstName": "Chana",
+    "firstNameHe": "חנה"
+   },
+   "centers": [
+    "119653"
+   ],
+   "source": "Chabadpedia, יוסף יצחק רוזנבלום"
+  },
+  {
+   "city": "Migdal ha-Emek",
+   "husband": "Aharon Moshkovitz",
+   "wife": "Chana Michla Moshkovitz",
+   "nee": "Segal",
+   "neeHe": "סגל",
+   "add": {
+    "firstName": "Chana Michla",
+    "firstNameHe": "חנה מיכלא"
+   },
+   "centers": [
+    "119338"
+   ],
+   "source": "Chabadpedia, יוסף יצחק סגל"
+  },
+  {
+   "city": "East St. Kilda",
+   "husband": "Yosef Gutnick",
+   "wife": "Shterna Gutnick",
+   "nee": "New",
+   "neeHe": "ניו",
+   "add": {
+    "firstName": "Shterna",
+    "firstNameHe": "שטערנא"
+   },
+   "centers": [
+    "117777"
+   ],
+   "source": "Chabadpedia, מנחם מענדל ניו"
+  },
+  {
+   "city": "West S. Paul",
+   "husband": "Asher Zeilingold",
+   "wife": "Seema Nechama Zeilingold",
+   "nee": "Hecht",
+   "neeHe": "העכט",
+   "add": {
+    "firstName": "Seema Nechama",
+    "firstNameHe": "סימה נחמה"
+   },
+   "centers": [
+    "117647"
+   ],
+   "source": "Chabadpedia, משה יצחק העכט"
+  },
+  {
+   "city": "Brooklyn",
+   "husband": "Nochem Kaplan",
+   "wife": "Esther Kaplan",
+   "nee": "Hecht",
+   "neeHe": "העכט",
+   "add": {
+    "firstName": "Esther",
+    "firstNameHe": "אסתר"
+   },
+   "centers": [
+    "118568"
+   ],
+   "source": "Chabadpedia, נחום יצחק קפלן"
+  },
+  {
+   "city": "Amberley Village",
+   "husband": "Sholom DovBer Kalmanson",
+   "wife": "Shterna Sara Kalmanson",
+   "nee": "Ceitlin",
+   "neeHe": "צייטלין",
+   "add": {
+    "firstName": "Shterna Sara",
+    "firstNameHe": "שטערנא שרה"
+   },
+   "centers": [
+    "extra-chabad-southern-ohio"
+   ],
+   "source": "Chabadpedia, שלום דובער קלמנסון"
+  },
+  {
+   "city": "Bogotá",
+   "husband": "Yehoshua Rosenfeld",
+   "wife": "Rivka Rosenfeld",
+   "nee": "Schwei",
+   "neeHe": "שווי",
+   "add": {
+    "firstName": "Rivka",
+    "firstNameHe": "רבקה"
+   },
+   "centers": [
+    "117813"
+   ],
+   "source": "Chabadpedia, יהושע בנימין רוזנפלד"
+  },
+  {
+   "city": "Brooklyn",
+   "husband": "Moshe Kotlarsky",
+   "wife": "Rivka Kotlarsky",
+   "nee": "Kazen",
+   "neeHe": "קייזן",
+   "add": {
+    "firstName": "Rivka",
+    "firstNameHe": "רבקה"
+   },
+   "centers": [
+    "117670",
+    "118590"
+   ],
+   "source": "Chabadpedia, משה יהודה קוטלרסקי"
+  },
+  {
+   "city": "San Bernardino",
+   "husband": "Moshe Perman",
+   "wife": "Chaya Perman",
+   "nee": "Parshan",
+   "neeHe": "פרשן",
+   "add": {
+    "firstName": "Chaya",
+    "firstNameHe": "חיה"
+   },
+   "centers": [
+    "117879"
+   ],
+   "source": "Chabadpedia, משה פרמן"
+  },
+  {
+   "city": "Seattle",
+   "husband": "Sholom Ber Levitin",
+   "wife": "Chana Levitin",
+   "nee": "Weiss",
+   "neeHe": "וויס",
+   "add": {
+    "firstName": "Chana",
+    "firstNameHe": "חנה"
+   },
+   "centers": [
+    "117737",
+    "118400"
+   ],
+   "source": "Chabadpedia, שלום דובער לויטין"
+  },
+  {
+   "city": "East St. Kilda",
+   "husband": "Yitzchok D. Groner",
+   "wife": "Devorah Groner",
+   "nee": "Konikov",
+   "neeHe": "קוניקוב",
+   "add": {
+    "firstName": "Devorah",
+    "firstNameHe": "דבורה",
+    "isDeceased": true
+   },
+   "centers": [
+    "117782"
+   ],
+   "source": "Chabadpedia, יצחק דוד גרונר"
+  },
+  {
+   "city": "Monte Carlo",
+   "husband": "Tanhoum Matusof",
+   "wife": "Chani Matusof",
+   "nee": "Raskin",
+   "neeHe": "רסקין",
+   "source": "Chabadpedia, תנחום מטוסוב"
+  },
+  {
+   "city": "East St. Kilda",
+   "husband": "Chaim Tzvi Groner",
+   "wife": "Rivkah Groner",
+   "nee": "Gordon",
+   "neeHe": "גורדון",
+   "centers": [
+    "117779"
+   ],
+   "source": "Chabadpedia, חיים צבי גרונר (she runs Ohel Chana, where chabad.org lists her without him)"
   }
  ]
 }

@@ -56,8 +56,28 @@ picked up the wrong women (Colorado "Avigail" from Cape Town, Maryland "Batya" f
 - **English spellings that are only transliterations** of the Hebrew, unconfirmed: Roston (Wyoming), Chadad (Taiwan),
   Deitsch (Vietnam), Marmulstein (Latvia), Ben Tov (Albania/Greece), Landa (Northern Cyprus). Finland's (Rosenfeld)
   is from a Chabadpedia user's draft page.
-- **Map data that looks wrong, found on the way:** Atlanta's flagship lists no wife for Yossi New (Chabadpedia: Hadassa
-  née Spalter); DC's Levi Shemtov's wife is Nechama on chabad.org and Chana on Chabadpedia (same woman, née Feldman).
+- **Wives chabad.org doesn't list, added (owner, same day: "If chabad org doesn't list it then add the wife why wouldn't
+  you!!! What the hell!!")**: 45 wives, put in at 52 listings, e.g. Atlanta's Dassie New (née Spalter, from her
+  father's family list), Seattle's Chana Levitin (née Weiss), Southern Ohio's Shterna Sara Kalmanson (née Ceitlin),
+  Merkos's Rivka Kotlarsky (née Kazen), JEM's Sterna Sara Krinsky (née Garelik). An entry with `add` in
+  `data/maiden-names.json` names the centers by id; the build puts her right after her husband, as "Mrs.", with
+  `added: true`, and `firstNameHe` (her name as the article spells it) is what the Hebrew page shows. Two have passed
+  away and show obm: Devorah Groner (née Konikov, 5778) and Chana Segal (née Hendel, 5778). Added only where no woman
+  of his surname is listed at any of his centers. Where she is listed elsewhere she isn't added again. Chaim Tzvi
+  Groner's wife is listed as Rivkah Groner at Ohel Chana, so she is marked née Gordon there (a plain entry with
+  `centers`). Ohel Devorah stays only Groner, as the owner asked. Same-named men stay out: the map has three Chaim
+  Shaul Brooks, so Bluma Gittel (née Rubinstein) is at Lahak Hanochos only; she isn't at Northridge or St. Pete, which
+  have their own wives. Likewise Yosef Brod's Rivka (née Popack) is at West Hollywood only, not the two Israeli Yosef
+  Brods. English first names follow the map's most common spelling of that Hebrew name. Where no woman on the map has
+  the name, it's a transliteration: Bluma Gittel, Toiba Frida, Sterna Sara, Chaya Chiena, Sonia, Dobrushe, Zelda,
+  Fruma, Matya. Surnames likewise: Azimov, Schwei, Kazen, Parshan, Weiss. Left out as not sure it's the same man:
+  Sholom Avtzon (Suffield; the article's Avtzon is a Crown Heights historian), Mendel Gordon (London). Men whose
+  father-in-law's list gives no wife's name ("חתנו, הרב Y") aren't added yet: about 40, e.g. London's Yitzchok Hertz
+  (née Wilhelm), Miami's Bentzion Korf (née Butman).
+  This pass also found two more listed wives: Monaco's Chani Matusof (née Raskin) and Rivkah Groner (above). **Totals:
+  171 wives, 199 listings with née, 52 of them wives added.**
+- **Map data that looks wrong, found on the way:** DC's Levi Shemtov's wife is Nechama on chabad.org and Chana on
+  Chabadpedia (same woman, née Feldman).
 - **Not found / not sure (left out):** Tennessee Klein (a Levi Yitzchak Klein married a Goldberg; maybe another man),
   Guatemala Pelman (a Pelman married "Michal", the map says Yael), New Haven Hecht, and the rest of the 103.
   Scratch work (lists, scripts) was in the session's scratchpad, not kept.
