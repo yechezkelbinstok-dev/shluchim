@@ -1,0 +1,360 @@
+{
+ "_about": "Head shluchim's wives' maiden names, shown on the map as \"née X\" (Hebrew \"לבית X\") after the name. Owner, Dec 22: \"do the maiden name pilot on the head shluchim's wives\". scripts/build-data.mjs marks the wife (exact first and last name as listed) at every center where she and her husband (exact name) are both listed, and warns if none. nee is the English spelling, neeHe the Hebrew as the source writes it; father is who the source names her as the daughter of; source is where it was found (Chabadpedia is chabadpedia.co.il unless it says English, chabadpedia.com). Only ones whose source names this shliach (his city or country in the article) are in; heads whose wife isn't listed on the map, or whose match was a same-named couple elsewhere, are left out (HANDOFF.md).",
+ "wives": [
+  {
+   "shetach": "texas",
+   "husband": "Shimon Lazaroff",
+   "wife": "Chiena Lazaroff",
+   "nee": "Schapiro",
+   "neeHe": "שפירא",
+   "source": "Wikipedia, Shimon Lazaroff"
+  },
+  {
+   "shetach": "alaska",
+   "husband": "Yosef Greenberg",
+   "wife": "Esther Greenberg",
+   "nee": "Shemtov",
+   "neeHe": "שם טוב",
+   "father": "Rabbi Sholom Dovber Shemtov",
+   "source": "Chabadpedia, יוסף יצחק גרינברג"
+  },
+  {
+   "shetach": "montana",
+   "husband": "Chaim Bruk",
+   "wife": "Chavie Bruk",
+   "nee": "Block",
+   "neeHe": "בלוק",
+   "source": "Chabadpedia, חיים ברוק"
+  },
+  {
+   "shetach": "the-carolinas",
+   "husband": "Yossi Groner",
+   "wife": "Mariashi Groner",
+   "nee": "Shemtov",
+   "neeHe": "שם טוב",
+   "father": "Rabbi Sholom Dovber Shemtov",
+   "source": "Chabadpedia"
+  },
+  {
+   "shetach": "washington-dc",
+   "husband": "Levi Shemtov",
+   "wife": "Nechama Shemtov",
+   "nee": "Feldman",
+   "neeHe": "פלדמן",
+   "father": "Rabbi Pinchus Feldman of Sydney",
+   "source": "Chabadpedia, לוי שם טוב"
+  },
+  {
+   "shetach": "new-south-wales",
+   "husband": "Pinchus Feldman",
+   "wife": "Pnina Feldman",
+   "nee": "Gutnick",
+   "neeHe": "גוטניק",
+   "father": "Rabbi Chaim Gutnick",
+   "source": "Chabadpedia"
+  },
+  {
+   "shetach": "ontario",
+   "husband": "Zalman Aaron Grossbaum",
+   "wife": "Esther Rochel Grossbaum",
+   "nee": "Schildkraut",
+   "neeHe": "שילדקרויט",
+   "father": "Rabbi Zev Schildkraut",
+   "source": "Chabadpedia, זלמן אהרן גרוסבאום"
+  },
+  {
+   "shetach": "connecticut",
+   "husband": "Yisrael Deren",
+   "wife": "Shifra Aviva Deren",
+   "nee": "Posner",
+   "neeHe": "פוזנר",
+   "father": "Rabbi Yitzchak Zalman Posner of Nashville",
+   "source": "Chabadpedia, ישראל דערען"
+  },
+  {
+   "shetach": "croatia",
+   "husband": "Pinchas Zaklas",
+   "wife": "Raizel Zaklas",
+   "nee": "Glauberman",
+   "neeHe": "גלויברמן",
+   "father": "Rabbi Shmuel Glauberman",
+   "source": "Chabadpedia, Pinchas Yeruchom Fishel Zaklas"
+  },
+  {
+   "shetach": "cyprus",
+   "husband": "Arie Zeev Raskin",
+   "wife": "Shaindel Raskin",
+   "nee": "Farkash",
+   "neeHe": "פרקש",
+   "father": "Rabbi Yekusiel Farkash",
+   "source": "Chabadpedia"
+  },
+  {
+   "shetach": "northern-cyprus",
+   "husband": "Chaim Hillel Azimov",
+   "wife": "Devora Leah Azimov",
+   "nee": "Landa",
+   "neeHe": "לנדא",
+   "source": "Chabadpedia"
+  },
+  {
+   "shetach": "finland",
+   "husband": "Benyamin Wolff",
+   "wife": "Fruma Ita Wolff",
+   "nee": "Rosenfeld",
+   "neeHe": "רוזנפלד",
+   "source": "Chabadpedia (a draft page)"
+  },
+  {
+   "shetach": "hungary",
+   "husband": "Boruch Oberlander",
+   "wife": "Batsheva Oberlander",
+   "nee": "Lazar",
+   "neeHe": "לאזאר",
+   "father": "Rabbi Moshe Lazar of Milan",
+   "source": "Chabadpedia, ברוך אוברלנדר"
+  },
+  {
+   "shetach": "switzerland",
+   "husband": "Mendel Rosenfeld",
+   "wife": "Deby Rosenfeld",
+   "nee": "Sandhaus",
+   "neeHe": "סנדהויז",
+   "source": "Chabadpedia, מנחם מענדל רוזנפלד"
+  },
+  {
+   "shetach": "oklahoma",
+   "husband": "Yehuda Weg",
+   "wife": "Etel Devorah Weg",
+   "nee": "Liberow",
+   "neeHe": "ליברוב",
+   "father": "Rabbi Alexander Sender Liberow of Manchester",
+   "source": "Chabadpedia, יהודה וועג"
+  },
+  {
+   "shetach": "thailand",
+   "husband": "Yosef Chaim Kantor",
+   "wife": "Nechama Dina Kantor",
+   "nee": "Shmukler",
+   "neeHe": "שמוקלר",
+   "father": "Rabbi Shneur Zalman Shmukler",
+   "source": "Chabadpedia, יוסף חיים קנטור"
+  },
+  {
+   "shetach": "nepal",
+   "husband": "Chezky Lifshitz",
+   "wife": "Chani Lifshitz",
+   "nee": "Fleishman",
+   "neeHe": "פליישמן",
+   "father": "the mohel Menachem Fleishman",
+   "source": "Chabadpedia, יחזקאל ליפשיץ"
+  },
+  {
+   "shetach": "nicaragua",
+   "husband": "David Atar",
+   "wife": "Chana Atar",
+   "nee": "Piamenta",
+   "neeHe": "פיאמנטה",
+   "father": "Avi Piamenta",
+   "source": "web search"
+  },
+  {
+   "shetach": "wyoming",
+   "husband": "Zalman Mendelsohn",
+   "wife": "Raizy Mendelsohn",
+   "nee": "Roston",
+   "neeHe": "רוסטון",
+   "father": "Rabbi Avraham Mordechai Roston of Beit Shemesh",
+   "source": "Chabadpedia, זלמן מנדלסון"
+  },
+  {
+   "shetach": "kentucky",
+   "husband": "Avrohom Litvin",
+   "wife": "Goldie Litvin",
+   "nee": "Weiss",
+   "neeHe": "וייס",
+   "father": "Rabbi Kehos Weiss",
+   "source": "Chabadpedia, אברהם ליטווין"
+  },
+  {
+   "shetach": "rhode-island",
+   "husband": "Yehoshua Laufer",
+   "wife": "Michla Laufer",
+   "nee": "Grossbaum",
+   "neeHe": "גרוסבוים",
+   "father": "Rabbi Yehuda Grossbaum",
+   "source": "Chabadpedia, יהושע חנא לאופר"
+  },
+  {
+   "shetach": "alberta",
+   "husband": "Menachem M. Matusof",
+   "wife": "Rochel Leah Matusof",
+   "nee": "Zaltzman",
+   "neeHe": "זלצמן",
+   "father": "Rabbi Berel Zaltzman",
+   "source": "Chabadpedia, מנחם מענדל מטוסוב; COLlive"
+  },
+  {
+   "shetach": "bulgaria",
+   "husband": "Yosef Salamon",
+   "wife": "Tamar Salamon",
+   "nee": "Bergman",
+   "neeHe": "ברגמן",
+   "father": "Rabbi Yaakov Bergman of Jerusalem",
+   "source": "Chabadpedia, יוסף סלמון"
+  },
+  {
+   "shetach": "estonia",
+   "husband": "Shmuel Kot",
+   "wife": "Chana Kot",
+   "nee": "Lasker",
+   "neeHe": "לסקר",
+   "father": "Rabbi Avraham Lasker",
+   "source": "Chabadpedia, אפרים שמואל קוט"
+  },
+  {
+   "shetach": "germany",
+   "husband": "Yisroel Diskin",
+   "wife": "Chana Diskin",
+   "nee": "Sternberg",
+   "neeHe": "שטרנברג",
+   "father": "Rabbi Menachem Nochum Sternberg",
+   "source": "Chabadpedia, ישראל דיסקין"
+  },
+  {
+   "shetach": "lower-balkans",
+   "husband": "Yoel Kaplan",
+   "wife": "Ruth Kaplan",
+   "nee": "Ben Tov",
+   "neeHe": "בן טוב",
+   "father": "the mekubal Rabbi Moshe Ben Tov",
+   "source": "Chabadpedia, יואל קפלן"
+  },
+  {
+   "shetach": "latvia",
+   "husband": "Mordechai Glazman",
+   "wife": "Rivkah Glazman",
+   "nee": "Marmulstein",
+   "neeHe": "מרמולשטיין",
+   "father": "Rabbi Shmuel HaKohen Marmulstein",
+   "source": "Chabadpedia, מרדכי גלזמן"
+  },
+  {
+   "shetach": "serbia",
+   "husband": "Yehoshua Kaminetzky",
+   "wife": "Miri Kaminetzky",
+   "nee": "Fleishman",
+   "neeHe": "פליישמן",
+   "father": "Rabbi Shlomo Shmuel Fleishman",
+   "source": "Chabadpedia, יהושע קמינצקי"
+  },
+  {
+   "shetach": "kazakhstan",
+   "husband": "Yeshaya Elazar Cohen",
+   "wife": "Leah Chana Perl Cohen",
+   "nee": "Horowitz",
+   "neeHe": "הורוביץ",
+   "father": "Rabbi Yaakov Horowitz",
+   "source": "Chabadpedia, ישעיה אלעזר כהן"
+  },
+  {
+   "shetach": "china",
+   "husband": "Mordechai Avtzon",
+   "wife": "Goldie Avtzon",
+   "nee": "Shemtov",
+   "neeHe": "שם טוב",
+   "father": "Rabbi Avraham Yitzchak Shemtov",
+   "source": "Chabadpedia, מרדכי אבצן"
+  },
+  {
+   "shetach": "south-korea",
+   "husband": "Osher Litzman",
+   "wife": "Mussy Litzman",
+   "nee": "Halperin",
+   "neeHe": "הלפרין",
+   "father": "Rabbi Aharon Dov Halperin",
+   "source": "Chabadpedia, אשר ליצמן"
+  },
+  {
+   "shetach": "taiwan",
+   "husband": "Shlomi Tabib",
+   "wife": "Racheli Tabib",
+   "nee": "Chadad",
+   "neeHe": "חדד",
+   "father": "Michael Chadad of Kfar Chabad",
+   "source": "Chabadpedia, שלמה טביב"
+  },
+  {
+   "shetach": "vietnam",
+   "husband": "Menachem Hartman",
+   "wife": "Rachel Hartman",
+   "nee": "Deitsch",
+   "neeHe": "דייטש",
+   "father": "Rabbi Moshe Deitsch",
+   "source": "Chabadpedia, מנחם מענדל הרטמן"
+  },
+  {
+   "shetach": "paraguay",
+   "husband": "Levi Feigelstock",
+   "wife": "Miriam Feigelstock",
+   "nee": "Starkes",
+   "neeHe": "שטארקס",
+   "father": "Rabbi Yosef Yitzchak Starkes",
+   "source": "Chabadpedia, לוי פייגלשטוק (פרגאווי)"
+  },
+  {
+   "shetach": "eastern-massachusetts",
+   "husband": "Chaim Prus",
+   "wife": "Nechama Prus",
+   "nee": "Kosofsky",
+   "neeHe": "קוסופסקי",
+   "father": "Rabbi Yitzchak Kosofsky",
+   "source": "Chabadpedia, חיים פרוס (בוסטון)"
+  },
+  {
+   "shetach": "maryland",
+   "husband": "Shmuel Kaplan",
+   "wife": "Rochel Kaplan",
+   "nee": "Hecht",
+   "neeHe": "הכט",
+   "father": "Rabbi Peretz Hecht",
+   "source": "Chabadpedia, שמואל קפלן"
+  },
+  {
+   "shetach": "ecuador",
+   "husband": "Mendy Fried",
+   "wife": "Menucha Rochel Fried",
+   "nee": "Cohen",
+   "neeHe": "כהן",
+   "father": "Rabbi Shlomo Ephraim Cohen of Charlotte",
+   "source": "Chabadpedia, מנחם מענדל פריעד"
+  },
+  {
+   "shetach": "mexico",
+   "husband": "Yosef Y Mayzlesh",
+   "wife": "Tova Mayzlesh",
+   "nee": "Metzger",
+   "neeHe": "מצגר",
+   "father": "Rabbi Alter Ben Zion Metzger",
+   "source": "Chabadpedia, יוסף יצחק מייזליש"
+  },
+  {
+   "shetach": "hawaii",
+   "husband": "Itchel Krasnjansky",
+   "wife": "Pearl Krasnjansky",
+   "nee": "Rotenstreich",
+   "neeHe": "רוטנשטרייך",
+   "father": "Rabbi Meir Rotenstreich",
+   "source": "Chabadpedia, יצחק קראסניאנסקי"
+  },
+  {
+   "shetach": "uruguay",
+   "husband": "Eliezer Shemtov",
+   "wife": "Rochel Shemtov",
+   "nee": "Chitrik",
+   "neeHe": "חיטריק",
+   "father": "Rabbi Tzvi Hirsh Chitrik of Brazil",
+   "source": "Chabadpedia (English), Eliezer Shemtov"
+  }
+ ]
+}

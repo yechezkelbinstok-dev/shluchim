@@ -1478,6 +1478,24 @@ async function main() {
     }
     c.memorial = { en: h.memorial, he: h.memorialHe };
   }
+  // Wives' maiden names (data/maiden-names.json; the owner, Dec 22: "do the maiden name pilot on the head shluchim's
+  // wives"): née X / לבית X after her name, at every center where she and her husband are both listed by those names
+  // (both names exact, so a same-named couple's daughter-in-law at another center isn't marked)
+  const maidenFile = at('data', 'maiden-names.json');
+  if (fs.existsSync(maidenFile)) {
+    const key = (p) => `${(p.firstName || '').trim()} ${(p.lastName || '').trim()}`;
+    let marked = 0;
+    for (const m of readJSON(maidenFile).wives || []) {
+      let hits = 0;
+      for (const c of centers) {
+        if (!c.personnel || !c.personnel.some((p) => key(p) === m.husband)) continue;
+        c.personnel = c.personnel.map((p) => (key(p) === m.wife ? (hits++, { ...p, nee: m.nee, neeHe: m.neeHe }) : p));
+      }
+      if (!hits) console.warn(`maiden-names: ${m.wife} (wife of ${m.husband}) isn't listed with him anywhere`);
+      else marked++;
+    }
+    console.log(`maiden names: ${marked} wives`);
+  }
 
   const shetachData = readJSON(at('data', 'shetachim.json'));
   const { pieces, split, key: geoKey } = await geometry(shetachData);

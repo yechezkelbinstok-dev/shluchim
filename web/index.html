@@ -3915,7 +3915,9 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     return Array.isArray(h) ? h[isMale(p) ? 0 : 1] : h;
   };
   // shluchim murdered al kiddush Hashem (hyd, data/extra-centers.json): HY"D / הי״ד instead
-  const personName = (p) => `${[firstOf(p), lastOf(p)].filter(Boolean).join(' ')}${p.isDeceased ? (p.hyd ? (HE ? ' הי״ד' : ' HY"D') : HE ? ' ע״ה' : ' obm') : ''}`;
+  // a wife's maiden name (data/maiden-names.json): née X / לבית X
+  const neeOf = (p) => (p.nee ? (HE ? ` (לבית ${p.neeHe || heLast(p.nee)})` : ` (née ${p.nee})`) : '');
+  const personName = (p) => `${[firstOf(p), lastOf(p)].filter(Boolean).join(' ')}${neeOf(p)}${p.isDeceased ? (p.hyd ? (HE ? ' הי״ד' : ' HY"D') : HE ? ' ע״ה' : ' obm') : ''}`;
   // The center in Lubavitch (opened 2008 near the Rebbeim's graves; not on chabad.org's locator, so given here), shown
   // on Lubavitch's card as a center of its own, under a divider
   const LUBAVITCH_CENTER_PEOPLE = [{ title: 'Rabbi', firstName: 'Gavriel', lastName: 'Gordon', position: 'Director', isDirector: true, isDeceased: false }];

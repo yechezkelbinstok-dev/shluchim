@@ -31,6 +31,28 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
 
 **No deploy checks after research pushes (owner, Dec 8: "I don't want you to be checking every time now. Page deploying ... I don't want that to become a new step of the research").** Push and report; don't poll GitHub Actions or Pages.
 
+## ▶ Dec 22: wives' maiden names, the head shluchim pilot (LIVE)
+
+Owner: "Also I wanna at some point do maiden name research so like I wanna add nee to shlucha's", then "do the maiden
+name pilot on the head shluchim's wives". `data/maiden-names.json` (`wives`: husband and wife exactly as listed,
+`nee`, `neeHe`, `father`, `source`); the build marks her at every center where both are listed, and the card and the
+search list show "Chiena Lazaroff (née Schapiro)", Hebrew "חיינה לזרוף (לבית שפירא)" (`neeOf` in
+index.html). Both names must match exactly: chabad.org lists another Zalman and Esther Grossbaum at Chabad of
+Livingston (a son's wife, not the Toronto rebbetzin), and a first pass that matched the wife's name at any center
+picked up the wrong women (Colorado "Avigail" from Cape Town, Maryland "Batya" from Tel Aviv, and others).
+- **40 of 141 heads done.** 103 heads have a wife listed on the map at all (38 have none: Cunin, Levitin, Shmukler,
+  Feller, Lazar, Gutnick, Lipskar, …). Sources: Chabadpedia (Hebrew, through its api.php via Firecrawl, since direct
+  fetches get 403; the English chabadpedia.com has the same API and gave the English spellings), Wikipedia for
+  Lazaroff. Only articles about this shliach (his city or country in the article) were used.
+- **English spellings that are only transliterations** of the Hebrew, unconfirmed: Roston (Wyoming), Chadad (Taiwan),
+  Deitsch (Vietnam), Marmulstein (Latvia), Ben Tov (Albania/Greece), Landa (Northern Cyprus). Finland's (Rosenfeld)
+  is from a Chabadpedia user's draft page.
+- **Map data that looks wrong, found on the way:** Atlanta's flagship lists no wife for Yossi New (Chabadpedia: Hadassa
+  née Spalter); DC's Levi Shemtov's wife is Nechama on chabad.org and Chana on Chabadpedia (same woman, née Feldman).
+- **Not found / not sure (left out):** Tennessee Klein (a Levi Yitzchak Klein married a Goldberg; maybe another man),
+  Guatemala Pelman (a Pelman married "Michal", the map says Yael), New Haven Hecht, and the rest of the 103.
+  Scratch work (lists, scripts) was in the session's scratchpad, not kept.
+
 ## ▶ Dec 20: Chabad Georgetown's directors; Rabbi Yudi Steiner (GW) not moved to Maryland (open)
 - Owner: Georgetown "doesn't have names because there was politics ... I think steiner and then Kaplan came in against
   Levi shemtov ... and let steiner be under him so steiner is now an extension of Maryland". Found: Chabad Georgetown
