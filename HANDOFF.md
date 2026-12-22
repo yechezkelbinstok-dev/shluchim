@@ -3501,6 +3501,10 @@ fetching can't reach.
   Then (owner: "What the fuck did you do to Groner", "what's the problem with seeing a full beard?"): Groner back to
   the morning's crop of the owner's photo; South Africa, Central Africa, Armenia and Poland re-cut to show the whole beard
   (Armenia lower, less above his head; Poland a little looser). **Rule: never cut off a beard to get the face bigger.**
+  Then the rest of the batch the same way (owner: "Anything else that needs to still be fixed should be fixed"): each
+  photo's head top and beard bottom read off its source; where the tight crop cut either, the square grown (never
+  shrunk) and moved to hold both, the face kept centred across (42 photos; Feller's halfway, his hat whole and nearly
+  all his beard, as his source is a small video still and he was one the owner found too far out).
 - **Favicon** (owner: "I should have a favicon no?"): web/favicon.svg (the map's four pastel regions round a navy dot),
   favicon-32.png, apple-touch-icon.png (square: phones round it), on every page.
 - **Not done, waiting:** Bentche added to the six (`secret: "six"`, Cincinnati Yeshiva Gedolah) was made, then stopped by
