@@ -18,3 +18,7 @@ Times are in the film named. Status: open until fixed and checked in a render.
    consistent speed. Measured in Part 1: the red line runs anywhere from 52 to 680 px/s on the picture (mostly 300 or
    420; the flight of 1812 500-680; Kostroma 650; Rostov 76-186), camera moves last 2-10 s with pans of 75-380 px/s.
    Make one standard pace for lines and camera moves, keep only the deliberate exceptions, and list those. (open)
+6. **Part 1, ~1:39-1:45** (the pan away from Liozna and Horodok before he sets out for Eretz Yisroel): looks glitchy
+   (the owner will check another player too). Measured: 5.8 s, zoom 2.39 -> 0.64, pans to 230 px/s. Check this one for
+   shimmer in the terrain and thin lines while zooming out (that looks glitchy even with smooth frames). (open)
+7. **Pace overall: "a little too fast"**, not slow, just a bit slower than now (with item 5's uniform pace). (open)
