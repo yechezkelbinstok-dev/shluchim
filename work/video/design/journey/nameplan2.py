@@ -152,7 +152,9 @@ for spec in CFG['names']:
         # (on the picture, with 30 px to spare: the estimate of the name's box is a little tight against the page's own
         #  measure and its halo, and a name taken for off the picture faded half on it at an edge, Dec 20)
         anyon = (X + HW > -30) & (X - HW < 1950) & (Y + DN > -30) & (Y - UP < 1110)
-        whole = (X - HW >= 0) & (X + HW <= 1920) & (Y - UP >= 0) & (Y + DN <= 1080)
+        # (whole on the picture with 16 px to spare: POLAND hugging the foot of rr1930's last picture could not be taken over by
+        #  poland, whose first picture then lacked it, a jump at the seam, Dec 23)
+        whole = (X - HW >= 16) & (X + HW <= 1904) & (Y - UP >= 16) & (Y + DN <= 1064)
         spd = np.r_[0.0, np.abs(np.diff(X)) + np.abs(np.diff(Y))]; still = np.r_[False, spd[1:] < 1.3]
         def meets(rows, PD_=7.5):   # (journey.html keeps 7 px between names (PAD); a little more, for the frames between the samples)
             fo = rows[:, 0].astype(int); m = (X[fo] - HW - PD_ < rows[:, 3]) & (X[fo] + HW + PD_ > rows[:, 1]) & (Y[fo] - UP - PD_ < rows[:, 4]) & (Y[fo] + DN + PD_ > rows[:, 2])
