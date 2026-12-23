@@ -215,6 +215,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
 #card.hc .cc-flagrow .ic { flex: none; width: 14px; height: 14px; margin-top: 2px; color: var(--accent); }
 #card.hc .cc-flagrow .lbl { color: var(--muted); }
 #card.hc .cc-flagrow .cc-at { display: block; margin-top: 1px; color: var(--muted); }
+#card.hc .cc-firstin { margin: 3px 0 0; color: var(--accent); font: 600 12.5px/1.4 var(--font); }
 /* a vaad, as on the main map: where it leads (Florida, New Jersey) its faces in a honeycomb, "Leadership", its name, and
    its members (a row each, with his photo); the head shliach on a line under it */
 #card.hc .cc-vaad { display: flex; align-items: center; gap: 15px; margin-bottom: 4px; }
@@ -511,7 +512,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   for (const d of DOTS) if (d.st && !d.late && (FIRST[d.st] == null || d.y0 < FIRST[d.st])) { FIRST[d.st] = d.y0; FIRST_BY[d.st] = { kind: 'dot', d }; }
   for (const [r, [iso, heb, kind, ref, label]] of Object.entries(data.first || {})) {
     const y = slotOf(iso, +String(iso).slice(0, 4), heb);
-    if (FIRST[r] == null || y < FIRST[r]) { FIRST[r] = y; FIRST_BY[r] = { kind, ref, label, y }; }
+    if (FIRST[r] == null || y <= FIRST[r]) { FIRST[r] = y; FIRST_BY[r] = { kind, ref, label, y }; } // (a tie: the history's, with its own card)
   }
   // what is counted: 50 states and 10 provinces (Washington DC counted with the states it sits among, not on its own), or
   // the world's countries (the US and Canada one each); a "First in …" for each
@@ -554,7 +555,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     else if (e != null) solid = gone = Math.max(s, e);
     else { solid = s + 5; gone = s + 10; }
     return { id: m.id, lon: m.lon, lat: m.lat, s, solid, gone, e, ea, f, k: m.k, t: m.t || '', w: m.w || [], sb: m.sb || '', p: m.p || '', pl: m.pl || '', plh: m.plh || '',
-      r: m.r || '', hd: m.hd >= 0 ? DOT_AT.get(m.hd) || null : null, hf: m.hf ? slotS(m.hf, 0) : null, v: !!m.v, x: 0, yy: 0, placed: m.lat != null && !f.includes('r') };
+      r: m.r || '', hd: m.hd >= 0 ? DOT_AT.get(m.hd) || null : null, hf: m.hf ? slotS(m.hf, 0) : null, v: !!m.v, c: m.c || null, x: 0, yy: 0, placed: m.lat != null && !f.includes('r') };
   }).filter((m) => m.s != null).sort((a, b) => a.s - b.s);
   const MARK_BY = new Map(MARKS.map((m) => [m.id, m]));
   const markAt = (m, Y) => (m.s > Y || Y > m.gone ? 0 : Y > m.solid ? 1 : 2); // (0 not there, 1 faded, 2 there)
@@ -751,6 +752,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   // ("Chabad House in Brooklyn", "בית חב״ד בברוקלין")
   const typeIn = (type, city) => (type && city ? L(`${type} in ${city}`, `${type} ${inPlace(city)}`) : type || city || '');
   // (in Hebrew, ב before a name: בריגא, but ב־770, ב־Yerres)
+  const COARSE = matchMedia('(pointer: coarse)').matches;
   const inPlace = (n) => (/^[\u0590-\u05ff]/.test(n) ? `ב${n}` : `ב־${n}`);
   // ---------- a vaad on a card, as on the main map ----------
   const memberName = (m) => { const n = `${m.firstName} ${m.lastName}`; return HE ? heWords(n) : n; };
@@ -1484,17 +1486,22 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   }
   const townEn = (m) => { const t = townPart(m.pl); return /[\u0590-\u05ff]/.test(t) ? '' : t; };
   function placeOf(m) {
+    if (m.t.startsWith(MOR_SCHOOL)) { const t = morTown(m), h = (m.plh || '').split(' / ')[0].trim();
+      if (HE) return h || t; const near = /\(([A-Z][^)]*)\)/.exec(m.pl); return /[\u0590-\u05ff]/.test(t) ? `${t.replace(/\s*\(.*$/, '')}${near ? `, near ${near[1]}` : ''}` : t; }
     const en = townEn(m); if (!HE) return en || m.pl || m.plh || '';
+    if (m.c && m.c.plh) return m.c.plh;
     const h = townPart(m.plh); // (veyadata's Hebrew name; for 770 it has the country)
     return (h && !/^ארה["״]ב$/.test(h) && h) || (he && he.cities && he.cities[en]) || en || m.pl || '';
   }
-  // the network in Morocco and its schools, written in English by the research: in Hebrew, their names as they were
-  const MOR_HE = 'אהלי יוסף יצחק ליובאוויטש';
+  // (a village school of the network: "School in Missour"; a village known only by the book's Hebrew name, "Village school")
+  const MOR_SCHOOL = 'Oholei Yosef Yitzchak Lubavitch school in ';
+  const morTown = (m) => townPart(m.pl).replace(/, not .*$/, '');
   function titleOf(m) {
-    if (HE && !/[\u0590-\u05ff]/.test(m.t.slice(0, 24))) {
-      if (m.id === 'mor-network') return [MOR_HE, 'רשת בתי הספר של חב״ד במרוקו: כחמישים בתי ספר בשנתה הראשונה, ובמשך הזמן מוסדות בכשבעים ערים, עיירות וכפרים (מרכזים בקזבלנקה, במקנס ובאגדיר). רובם נסגרו עם עליית יהודי מרוקו; בקזבלנקה היא פועלת עד היום'];
-      const place = m.plh && m.plh.split(' / ')[0].trim();
-      if (place && m.t.startsWith('Oholei Yosef Yitzchak Lubavitch school in ')) return [`${MOR_HE} ב${place}`, 'מבתי הספר של הרשת בערים, בעיירות ובכפרים'];
+    // (written by hand, data/history-cards.json: owner, Dec 23, "This should be a proper, nice, professional situation")
+    if (m.c && m.c.n) return [L(m.c.n[0], m.c.n[1]), m.c.d ? L(m.c.d[0], m.c.d[1]) : ''];
+    if (m.t.startsWith(MOR_SCHOOL)) {
+      const he1 = (m.plh || '').split(' / ')[0].trim(), en1 = morTown(m);
+      return [HE ? `בית הספר ${inPlace(he1 || en1)}` : /[\u0590-\u05ff]/.test(en1) ? 'Village school' : `School in ${en1}`, ''];
     }
     // (a shliach of the Frierdiker Rebbe's in veyadata's route of them: the man, and what he did there, its caption without
     // the place it starts with, "נעוול: מנהל בית המדרש לרבנים", which is under the title already)
@@ -1519,27 +1526,64 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   function markYears(m) {
     const a = yearText(m.s);
     if (m.f.includes('o')) return L(`Since ${a}`, `מאז ${a}`);
-    if (m.e != null && m.ea != null) return L(`From ${a}, closed between ${yearText(m.solid)} and ${yearText(m.gone)}`, `משנת ${a}, נסגר בין ${yearText(m.solid)} ${toYear(m.gone)}`);
-    if (m.e != null && m.f.includes('p')) return L(`${a} to ${yearText(m.gone)} at the latest`, `${a} עד ${yearText(m.gone)} לכל המאוחר`);
+    // (an end known only between two dates, or only a stand-in: "5711 to 5720 at the latest"; the two in one year, that year)
+    if (m.e != null && (m.ea != null || m.f.includes('p')) && yearText(m.solid) !== yearText(m.gone)) return L(`${a} to ${yearText(m.gone)} at the latest`, `${a} עד ${yearText(m.gone)} לכל המאוחר`);
     if (m.e != null) return m.gone > m.s ? `${a}–${yearText(m.gone)}` : a;
     return L(`From ${a}`, `משנת ${a}`);
+  }
+  // a person with a card of his own, by name: his card, while it is on the map that year
+  const PEOPLE_HE = data.peopleHe || {};
+  const heP = (n) => (HE && PEOPLE_HE[n]) || n;
+  const PERSON = new Map();
+  for (const m of MARKS) if (m.k === 's') for (const n of m.w) { if (!PERSON.has(n)) PERSON.set(n, []); PERSON.get(n).push(m); }
+  const personHTML = (n, self) => { const q = (PERSON.get(n) || []).find((x) => x !== self && markAt(x, Y) > 0 && !(self && x.w[0] === self.w[0] && self.k === 's'));
+    return q ? `<button type="button" class="cc-link" data-mark="${esc(q.id)}" dir="auto">${esc(heP(n))}</button>` : `<bdi>${esc(heP(n))}</bdi>`; };
+  // names, all of them: past four, "and 3 more", which opens the rest (owner, Dec 23: "2 more not even being able to be clicked")
+  const namesHTML = (ns, self) => { const all = ns.map((n) => personHTML(n, self)); if (all.length <= 5) return all.join(', ');
+    return `${all.slice(0, 4).join(', ')} <button type="button" class="cc-link" data-more>${esc(L(`and ${all.length - 4} more`, `ועוד ${all.length - 4}`))}</button><span hidden>, ${all.slice(4).join(', ')}</span>`; };
+  const row = (lbl, html) => `<div class="cc-flagrow"><span><span class="lbl">${esc(lbl)}</span> ${html}</span></div>`;
+  // what it was the first of: "The first shliach in Uzbekistan" (owner, Dec 23: "it's about him ... You can make a small
+  // little thing ... that he was first")
+  function firstIn(m) {
+    const rs = Object.keys(FIRST_BY).filter((r) => FIRST_BY[r].kind === 'h' && FIRST_BY[r].ref === m.id && unitOf(r) === r);
+    if (!rs.length) return '';
+    const where = rs.map((r) => stateName(r)).join(L(' and ', ' ו'));
+    const two = m.w.length > 1;
+    const w = m.k === 's' ? (two ? ['The first shluchim in', 'השלוחים הראשונים'] : ['The first shliach in', 'השליח הראשון']) : m.k === 'y' ? ['The first yeshiva in', 'הישיבה הראשונה']
+      : m.k === 'c' ? ['The first Chabad community in', 'קהילת חב״ד הראשונה'] : ['The first in', 'הראשון'];
+    return `<p class="cc-firstin">${esc(HE ? `${w[1]} ${inPlace(where)}` : `${w[0]} ${where}`)}</p>`;
   }
   function markCard(m) {
     const place = placeOf(m), [title, rest] = titleOf(m), yrs = markYears(m);
     const when = place && !title.includes(place) ? `${place}, ${HE ? yrs : yrs[0].toLowerCase() + yrs.slice(1)}` : yrs;
-    // (a long description: its first part, and the rest under "More")
+    // (a long description from the research: its first part, and the rest under "More"; one written by hand, whole)
     let desc = '';
-    if (rest) { const cut = rest.length > 150 && /(: |; |\. )/.exec(rest.slice(15)), i = cut ? 15 + cut.index : -1;
+    if (rest && m.c) desc = `<p class="cc-desc" dir="auto">${esc(rest)}</p>`;
+    else if (rest) { const cut = rest.length > 150 && /(: |; |\. )/.exec(rest.slice(15)), i = cut ? 15 + cut.index : -1;
       desc = i > 0 && i < 120 ? `<p class="cc-desc" dir="auto">${esc(rest.slice(0, i))}</p><details class="cc-more"><summary>${esc(L('More', 'עוד'))}</summary><p class="cc-desc" dir="auto">${esc(rest.slice(i + 2))}</p></details>`
         : `<p class="cc-desc" dir="auto">${esc(rest)}</p>`; }
-    const head = `<header class="cc-head" style="--t:var(--tile)"><div class="cc-htext"><h2 class="cc-title" dir="auto">${esc(title)}</h2><p class="cc-sub">${esc(when)}</p>${desc}</div></header>`;
-    const rows = [], named = (n) => (`${m.t} ${title}`.includes(n.split(' ').pop())); // (a name the title already has: not again)
-    const who = [...new Set(m.w)], more = who.length > 5 ? who.length - 4 : 0;
-    if (who.length && !who.every(named)) rows.push(`<div class="cc-flagrow"><span><span class="lbl">${esc(m.k === 's' ? (who.length > 1 ? L('Shluchim:', 'השלוחים:') : L('Shliach:', 'השליח:')) : L('People:', 'אישים:'))}</span> <bdi>${esc((more ? who.slice(0, 4) : who).join(', '))}</bdi>${more ? ` ${esc(L(`and ${more} more`, `ועוד ${more}`))}` : ''}</span></div>`);
-    if (m.sb) rows.push(`<div class="cc-flagrow"><span><span class="lbl">${esc(m.k === 's' || SENT_TO.has(m.id) ? L('Sent by:', 'נשלח ע״י:') : L('Established by:', 'נוסד ע״י:'))}</span> ${sentHTML(m.sb)}</span></div>`);
+    const head = `<header class="cc-head" style="--t:var(--tile)"><div class="cc-htext"><h2 class="cc-title" dir="auto">${esc(title)}</h2><p class="cc-sub">${esc(when)}</p>${firstIn(m)}${desc}</div></header>`;
+    const rows = [];
+    // its people: as written by hand where there is a card (none when the card names them), else the research's
+    if (m.c) { for (const [en, he1, ns] of m.c.who || []) rows.push(row(L(en, he1), namesHTML(ns, m))); }
+    else { const named = (n) => (`${m.t} ${title}`.includes(n.split(' ').pop())), who = [...new Set(m.w)]; // (a name the title has: not again)
+      if (who.length && !who.every(named)) rows.push(row(m.k === 's' ? (who.length > 1 ? L('Shluchim:', 'השלוחים:') : L('Shliach:', 'השליח:')) : L('People:', 'אישים:'), namesHTML(who, m))); }
+    // who sent him (a shliach, shluchim), or established it (a yeshiva, a school, a network)
+    const sb = m.c && m.c.sb != null ? m.c.sb : m.sb;
+    if (sb) rows.push(row(m.k === 's' || SENT_TO.has(m.id) ? L('Sent by:', 'נשלח ע״י:') : L('Established by:', 'נוסד ע״י:'),
+      Array.isArray(sb) ? `<bdi>${esc(L(sb[0], sb[1]))}</bdi>` : SENT[sb] ? sentHTML(sb) : personHTML(sb, m)));
+    // what it belongs to: its network, the yeshiva it is a branch of, the shliach who set it up, his posting before this one
     const q = m.p && MARK_BY.get(m.p);
-    const qt = q && titleOf(q)[0], rel = !q ? null : q.k === 'w' ? ['Part of:', 'חלק מ:'] : q.k === 'y' && m.k === 'y' ? ['A branch of:', 'סניף של:'] : ['See also:', 'ראו גם:'];
-    if (q) rows.push(`<div class="cc-flagrow"><span><span class="lbl">${esc(L(rel[0], rel[1]))}</span> <button type="button" class="cc-link" data-mark="${esc(q.id)}" dir="auto">${esc(qt)}${placeOf(q) && !qt.includes(placeOf(q)) ? `, ${esc(placeOf(q))}` : ''}</button></span></div>`);
+    if (q) {
+      const on = markAt(q, Y) > 0, link = (t) => (on ? `<button type="button" class="cc-link" data-mark="${esc(q.id)}" dir="auto">${esc(t)}</button>` : `<bdi>${esc(t)}</bdi>`);
+      const qt = titleOf(q)[0], qp = placeOf(q);
+      if (q.k === 'w') rows.push(row(L('Part of:', 'חלק מ:'), link(qt)));
+      else if (q.k === 'y' && m.k === 'y') rows.push(row(L('A branch of:', 'סניף של:'), link(qp && !qt.includes(qp) ? `${qt}, ${qp}` : qt)));
+      else if (q.k === 's' && m.k === 's' && q.w[0] && q.w[0] === m.w[0]) rows.push(row(L('Before that:', 'לפני כן:'), link(`${qp}, ${markYears(q).replace(/^\w/, (c) => (HE ? c : c.toLowerCase()))}`)));
+      else if (q.k === 's' && m.k === 's') { if (m.c && m.c.rel) rows.push(row(L(m.c.rel[0], m.c.rel[1]), link(qt))); } // (another's posting: only as its card says)
+      else if (q.k === 's') rows.push(row(L('Set up by:', 'הוקם ע״י:'), link(qt)));
+      else rows.push(row(L('See also:', 'ראו גם:'), link(qp && !qt.includes(qp) ? `${qt}, ${qp}` : qt)));
+    }
     // (a network's schools, a yeshiva's branches: how many were open that year; its shluchim aren't places)
     const kids = MARKS.filter((x) => x.p === m.id && x.k !== 's'), now = kids.filter((x) => markAt(x, Y) > 0).length;
     const of = m.k === 'w' ? ['schools', 'מבתי הספר שלה'] : m.k === 'y' ? ['branches', 'מסניפיה'] : ['places', 'ממוסדותיו'];
@@ -1612,6 +1656,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     if (card.dataset.html !== html || card.hidden) {
       card.innerHTML = html + CLOSE; card.dataset.html = html; card.querySelector('.close').addEventListener('click', closeCard);
       for (const b of card.querySelectorAll('[data-mark]')) b.addEventListener('click', () => { const q = MARK_BY.get(b.dataset.mark); if (q && markAt(q, Y) > 0) openOther({ mark: q }); });
+      for (const b of card.querySelectorAll('[data-more]')) b.addEventListener('click', () => { b.nextElementSibling.hidden = false; b.remove(); });
     }
     card.className = 'hc'; card.hidden = false;
     kick(); glSel();
@@ -1637,10 +1682,10 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     const flagNear = (pad) => { let fl = null, fd = Infinity; for (const f of FLAGS) { const dd = (f.x - mx) ** 2 + (f.y - my) ** 2; if (dd < (f.r + pad) ** 2 && dd < fd) { fd = dd; fl = f; } } return fl; };
     let fl = flagNear(2); if (fl) return openPick(fl.sid, true);
     if (SEAT_AT && (SEAT_AT.x - mx) ** 2 + (SEAT_AT.y - my) ** 2 < (SEAT_AT.r + 2) ** 2) return openOther({ seat: SEAT_AT.se });
-    let best = null, bd = 14 * 14;
+    let best = null, bd = (COARSE ? 22 : 14) ** 2;
     for (const d of DOTS) { if (d.y > Y) break; if (d.away && awayAt(d)) continue; const dx = d.x * T.k + T.x - mx, dy = d.yy * T.k + T.y - my, dd = dx * dx + dy * dy; if (dd < bd) { bd = dd; best = d; } }
     // (a place of the history: by one nearer than the nearest center)
-    let bm = null, bmd = 12 * 12;
+    let bm = null, bmd = (COARSE ? 22 : 12) ** 2; // (a finger's width on a phone: owner, Dec 23, tapping him gave the country)
     for (const m of MARKS) { if (m.s > Y) break; if (!markShown(m, Y)) continue; const dx = m.x * T.k + T.x - mx, dy = m.yy * T.k + T.y - my, dd = dx * dx + dy * dy; if (dd < bmd && dd < bd) { bmd = dd; bm = m; } }
     if (bm) return openOther({ mark: bm });
     if (best) return openCard(best);
@@ -1898,7 +1943,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
       for (const f of near('hit', 12)) { const d = DOTS[f.properties.i]; if (!d) continue; const dd = dist(d.lon, d.lat); if (dd < bd) { bd = dd; best = d; } }
       // (a place of the history: by one nearer than the nearest center)
       let bm = null, bmd = Infinity;
-      for (const f of near('hmarks', 10)) { const m = MARKS[f.properties.i]; if (!m) continue; const dd = dist(m.lon, m.lat); if (dd < bmd) { bmd = dd; bm = m; } }
+      for (const f of near('hmarks', COARSE ? 22 : 10)) { const m = MARKS[f.properties.i]; if (!m) continue; const dd = dist(m.lon, m.lat); if (dd < bmd) { bmd = dd; bm = m; } }
       if (bm && (!best || bmd < bd)) return openOther({ mark: bm });
       if (best) return openCard(best);
       fl = flagNear(11); if (fl) return openPick(fl.properties.sid, true);
@@ -1928,7 +1973,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   if (Q.get('play') === '1') setPlaying(true);
   window.__growth = { setYear: (y) => setYear(y, false), setMode, setView, pick: (i) => openCard(DOTS[i]), pickSid: (sid, flag) => openPick(sid, !!flag), pickId: (id) => { const d = DOTS.find((x) => x.L.some((j) => LIST[j][0] === String(id))); if (d) openCard(d); return !!d; }, flags: () => flagList(), glReady: () => glReady && gl && gl.loaded(), map: () => gl, ready: true,
     zoomTo: (lon, lat, k) => { const q = proj([lon, lat]); d3.select(stage).call(zoom.transform, d3.zoomIdentity.translate(W / 2 - q[0] * k, H / 2 - q[1] * k).scale(k)); },
-    world: WORLD, pickMark: (id) => { const m = MARK_BY.get(id); if (m) openOther({ mark: m }); return !!m; }, pickSeat: () => { const se = seatAt(Y); if (se) openOther({ seat: se }); return !!se; }, pickRegion: (r) => openOther({ region: r }),
+    world: WORLD, markPt: (id) => { const m = MARK_BY.get(id); if (!m) return null; if (VIEW === 'streets') { const q = gl.project([m.lon, m.lat]); return [q.x, q.y]; } return [m.x * T.k + T.x, m.yy * T.k + T.y]; }, pickMark: (id) => { const m = MARK_BY.get(id); if (m) openOther({ mark: m }); return !!m; }, pickSeat: () => { const se = seatAt(Y); if (se) openOther({ seat: se }); return !!se; }, pickRegion: (r) => openOther({ region: r }),
     first: (r) => { const f = regionFirst(r); return [FIRST[r], f && (f.roll ? 'roll call' : `${f.lbl[0]} ${f.name}, ${f.where || ''}`)]; }, counts: () => $('#count').textContent, marks: () => MARKS.filter((m) => markShown(m, Y)).length };
 })();
 </script>

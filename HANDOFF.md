@@ -43,6 +43,22 @@ who it was").** "First shliach: Rabbi Shlomo Yehuda Leib Eliezrov" (a link to hi
 "Samarkand, 5650"; "First center:", "First yeshiva:", "First community:", "First: Seat of the Mitteler Rebbe";
 "Shluchim since: 5709", then "By the roll call at the Kinus HaShluchim" (regionFirst in growth.html).
 
+**The history's cards on the growth map are written by hand, in English and Hebrew (owner, Dec 23, on Morocco: "This
+should be a proper, nice, professional situation. Not an alpha version crude").** data/history-cards.json: for each of our
+own-research places (Morocco, Samarkand, Tashkent, Almaty, Georgia, Moldova) its title (n), a plain description (d), its
+people by role (who), who sent him where the research's words are notes (sb), its Hebrew place (plh), and the label to a
+shliach before him (rel); `people` has the Hebrew names. scripts/build-growth.py puts each in growth-world.json (key c,
+and peopleHe). A card is: the title (the man, or the place's name), its place and years, then a small line where it was
+its country's first ("The first shliach in Uzbekistan": owner, "it's about him ... a small little thing ... that he was
+first"), then the description; then Sent by (a shliach) or Established by (a yeshiva, a school, a network), and what it
+belongs to: Part of (its network), A branch of (a yeshiva), Set up by (the shliach who set it up), Before that (his own
+posting before), named on the card only when it says so. Every name is shown: past four, "and N more" opens the rest
+(owner: "2 more not even being able to be clicked"); a name with a card of its own on the map that year opens it. An end
+known only between two dates, or a stand-in, is "5711 to 5720 at the latest". The network's village schools: "School in
+Missour", or "Village school" with the book's Hebrew name where that is all there is. On a phone a tap within 22px opens
+the place, not its country (owner: tapping Eliezrov gave the Uzbekistan card). On a tie for a country's first, the
+shliach is the first (Morocco: Rabbi Lipsker, 5710).
+
 **No AI slop (owner, Dec 23: "But it's also AI slop. What's the difference? And also the whole way you do the multiple
 stuff with the dot in the middle. That's so much slop ... stop using AI slop").** On anything the site shows:
 no middle dots (·) stringing facts together: write them as words ("Chabad in 4 countries, with 4 centers", "Chabad House

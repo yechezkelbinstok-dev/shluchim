@@ -32,6 +32,7 @@ SHAPES = os.path.join(ROOT, 'data/world-all.json')
 RECORDS = os.path.join(ROOT, 'data/history-records.json')
 HIST = os.path.join(ROOT, 'data/shetach-history.json')
 LIVES = os.path.join(ROOT, 'data/history-lives.json')
+CARDS = os.path.join(ROOT, 'data/history-cards.json')
 ROLL = os.path.join(ROOT, 'web/data/roll-call.json')
 OUT = os.path.join(ROOT, 'web/data/growth.json')
 OUT_WORLD = os.path.join(ROOT, 'web/data/growth-world.json')
@@ -294,6 +295,7 @@ def history(records, shapes):
     """The history's places that are there for a while, each a mark from its start to its end (or, with no end known,
     for a few years: the page fades it). Unplaced ones (no point) are kept for their network's counts."""
     by_id = {r['id']: r for r in records}
+    cards = json.load(open(CARDS, encoding='utf-8'))['cards']  # (each's card as written by hand, where there is one)
     out = []
     for r in records:
         if r.get('show') != 'dot' or r['id'] in NOT_A_PLACE:
@@ -315,7 +317,8 @@ def history(records, shapes):
                     # (less a note of the research's own: '(closed; when, from the Joint's files, is in endHow)')
                     'f': flags, 'k': kind, 't': re.sub(r'\s*\([^()]*endHow[^()]*\)', '', r.get('title') or ''), 'w': r.get('who') or [], 'sb': r.get('sentBy') or '',
                     'p': r.get('sentByRecord') or '', 'pl': pl.get('label') or pl.get('name') or '', 'plh': pl.get('name_he') or '',
-                    'n': r.get('network') or '', 'r': reg, 'v': 1 if str(r.get('via') or '').startswith('veyadata') else 0})
+                    'n': r.get('network') or '', 'r': reg, 'v': 1 if str(r.get('via') or '').startswith('veyadata') else 0,
+                    'c': cards.get(r['id']) or 0})
     ids = {m['id']: m for m in out}
     for m in out:  # (no point: its network's country)
         if m['r'] is None and m['p'] in ids:
@@ -360,7 +363,7 @@ def earliest(firsts, region, iso, heb, kind, ref, label):
         firsts[region] = [iso, heb, kind, ref, label]
 
 
-HISTORY_KEYS = ['id', 'lon', 'lat', 's', 'sh', 'e', 'eh', 'ea', 'f', 'k', 't', 'w', 'sb', 'p', 'pl', 'plh', 'n', 'r', 'hd', 'hf', 'v']
+HISTORY_KEYS = ['id', 'lon', 'lat', 's', 'sh', 'e', 'eh', 'ea', 'f', 'k', 't', 'w', 'sb', 'p', 'pl', 'plh', 'n', 'r', 'hd', 'hf', 'v', 'c']
 
 
 def marks_for(marks, dots, flags):
@@ -406,7 +409,7 @@ def main():
         if usca(reg):
             earliest(first, reg, start, 0, 'f', sid, ', '.join(x for x in (name, city) if x))
     us_marks = [m for m in marks if usca(m['r'])]
-    for m in us_marks:
+    for m in sorted(us_marks, key=lambda m: m['k'] != 's'):  # (on a tie, the shliach is the first)
         earliest(first, m['r'], m['s'], m['sh'], 'h', m['id'], m['pl'])
     joined_later(dots, first)
     by_dot = {}
@@ -418,7 +421,7 @@ def main():
                     'listings); first: each state\'s or province\'s first mark that is not a dot (data/shetach-history.json\'s '
                     'flagships, data/history-records.json), [date, Hebrew year, kind (f flagship, h history), its id, its '
                     'name]; history: data/history-records.json (credit veyadata.org for its records), rows of historyKeys.',
-           'dots': dots, 'listings': listings, 'first': dict(sorted(first.items())), 'historyKeys': HISTORY_KEYS,
+           'dots': dots, 'listings': listings, 'first': dict(sorted(first.items())), 'historyKeys': HISTORY_KEYS, 'peopleHe': json.load(open(CARDS, encoding='utf-8'))['people'],
            'history': marks_for(us_marks, dots, flags), 'seats': []}
     with open(OUT, 'w', encoding='utf-8') as fh:
         json.dump(out, fh, ensure_ascii=False, separators=(',', ':'))
@@ -433,7 +436,7 @@ def main():
     firsts = {}
     for sid, start, lon, lat, name, city, kind in flags:
         earliest(firsts, shapes.region(lon, lat), start, 0, 'f', sid, ', '.join(x for x in (name, city) if x))
-    for m in marks:
+    for m in sorted(marks, key=lambda m: m['k'] != 's'):  # (on a tie, the shliach: Morocco's is Rabbi Lipsker, 5710)
         earliest(firsts, m['r'], m['s'], m['sh'], 'h', m['id'], m['pl'])
     seat = seats(json.load(open(LIVES, encoding='utf-8')), shapes)
     for a, b, name, nhe, lon, lat, who, reg in seat:
@@ -458,7 +461,7 @@ def main():
                      'Kinus roll call\'s year established, web/data/roll-call.json); history as in growth.json, worldwide; '
                      'seats: where each Rebbe sat while he led [from, to, place, its Hebrew name, lon, lat, who]; pieces: the '
                      'US\'s and Canada\'s pieces (web/data/history-geo.json) for their shetachim by year.',
-            'dots': wdots, 'listings': wlist, 'first': dict(sorted(firsts.items())), 'historyKeys': HISTORY_KEYS,
+            'dots': wdots, 'listings': wlist, 'first': dict(sorted(firsts.items())), 'historyKeys': HISTORY_KEYS, 'peopleHe': json.load(open(CARDS, encoding='utf-8'))['people'],
             'history': marks_for(marks, wdots, flags), 'seats': [s[:7] for s in seat], 'pieces': pieces}
     with open(OUT_WORLD, 'w', encoding='utf-8') as fh:
         json.dump(wout, fh, ensure_ascii=False, separators=(',', ':'))
