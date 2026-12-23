@@ -2,7 +2,7 @@
 exit 0
 == mitteler_rebbe plan 1
   (RUSSIAN EMPIRE: 5075 closer spots tried where it is left off)
-RUSSIAN EMPIRE: named 55 of the 73 s it is a good part of the picture; left off at 11.2-12.5s, 56.1-72.9s
+RUSSIAN EMPIRE: named 55 of the 73 s it is a good part of the picture; left off at 11.2-12.5s, 56.2-72.9s
 DUCHY OF WARSAW : not a good part of the picture anywhere
 AUSTRIA : not a good part of the picture anywhere
 PRUSSIA : not a good part of the picture anywhere
@@ -10,7 +10,7 @@ OTTOMAN EMPIRE : not a good part of the picture anywhere
 wrote /home/user/shetachim/work/video/design/journey/journeys/names/mitteler_rebbe.json
 == mitteler_rebbe plan 2
   (RUSSIAN EMPIRE: 5075 closer spots tried where it is left off)
-RUSSIAN EMPIRE: named 55 of the 73 s it is a good part of the picture; left off at 11.2-12.5s, 56.1-72.9s
+RUSSIAN EMPIRE: named 55 of the 73 s it is a good part of the picture; left off at 11.2-12.5s, 56.2-72.9s
 DUCHY OF WARSAW : not a good part of the picture anywhere
 AUSTRIA : not a good part of the picture anywhere
 PRUSSIA : not a good part of the picture anywhere
