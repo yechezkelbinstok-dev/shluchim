@@ -101,6 +101,18 @@ Times are in the film named. Status: open until fixed and checked in a render.
    once the camera has settled. Check both rules on every country name in all three films.
    Also seen there, 9:24-9:29: the family's red line runs straight through the name (between EM and PIRE). nameplan2.py does
    not know someone else's journey ('others'): add those lines to what a name keeps clear of. (open)
+20. **Part 1, ~9:36-10:05** (1915, the German and Austrian occupations): the zones do not fit the borders. Seen at full size at
+   9:52: (a) a yellow-green strip of Poland left uncovered all along the German border, from Kalisz past the Vistula; (b) the
+   same along the Austrian border: a blue-green patch by the Vistula and the San, a square block beside it, a thin strip east
+   of it; (c) a short line sticking up into the Austrian zone from the border, ending in nothing; (d) that border running in
+   square steps while the others follow the land; (e) east of the front, the part of Austrian Galicia the Russians still held is a
+   dark green scrap with a stray diagonal line through its bottom and a bare sliver under it; (f) small leftover bits where
+   the front ends by Bukovina. Cause: rashab draws two maps over each other, its own (w1813, the borders of 1815) and the
+   war's (w1915), whose borders do not agree. Do: one set of borders for both; every bit of Russian land west of the front
+   belongs to one zone or the other, right up to the border, no gap or overlap; no line that ends in nothing; the
+   Russian-held part of Galicia clean, with the front as its edge. Check by machine (land west of the front in no zone = 0
+   pixels, on every day) and at full size, not on small sheets: this was missed in the Dec 23 check. The same check on every
+   occupation in Part 2 (1939, 1940) and on 1812. (open)
 
 Asked, no answer yet:
 - Part 1, 2:42: POLAND–LITHUANIA stays up about a second after Poland's last land is gone. Take it off with the land?
