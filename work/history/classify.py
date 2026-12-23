@@ -93,7 +93,10 @@ def label(p, when=None):
 
 # veyadata coordinates checked and corrected (veyadata place id: lat, lon, how)
 COORD_FIX = {'p5168': (50.4526, 26.8975, 'OpenStreetMap: Ганнопіль, Шепетівський район (Anipoli, where the Maggid passed away; veyadata had 50.15, 26.67, "not checked")'),
-             'p5172': (51.0724, 35.9146, 'OpenStreetMap: Пены, Беловский район, Курская область (veyadata had 51.07, 36.3, "not checked on a map")')}
+             'p5172': (51.0724, 35.9146, 'OpenStreetMap: Пены, Беловский район, Курская область (veyadata had 51.07, 36.3, "not checked on a map")'),
+             # (veyadata's point is 2 km east of the town, across the border in Russia: the growth map put the Alter
+             # Rebbe's Liadi in Russia)
+             'p5137': (54.6003, 31.1678, 'Wikipedia, "Lyady, Vitebsk Region": 54°36′1″N 31°10′4″E; Yad Vashem\'s community page 54.602, 31.172 (veyadata had 54.597, 31.197, 2 km east, in Russia)')}
 # places missing from a Rebbe's birth or passing in veyadata's events (event id: veyadata place id, source)
 EVENT_PLACE = {'vey-e3896': ('ליאזנא', 'Chabadpedia, "אדמו\"ר האמצעי": "נולד בט\' בכסלו תקל\"ד בעיר ליאזנא"')}
 PIDS_PLACE = {}  # set by finish(): veyadata person id -> (born place, died place)
