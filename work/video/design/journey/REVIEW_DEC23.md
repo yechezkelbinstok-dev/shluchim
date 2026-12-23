@@ -135,12 +135,12 @@ Times are in the film named. Status: open until fixed and checked in a render.
    picture has its name in the middle of it, full stop; a close view with only a piece of it gets its own spot, or no name.
    The planner may never trade the middle in one view for being seen in another. Then measure every country name in every
    view of the three films against the middle of its land there, and go through the worst ones by eye at full size. (open)
-24. **Part 1, 10:47-10:55** (the arrest of 15 Sivan 5687): the caption should say he is arrested for keeping Yiddishkeit alive, not
-   "For years ... The GPU arrests him". A Dec 11 wording had this ("for his work keeping Yiddishkeit alive in Russia"); it was
-   reworded the same day. The owner turned down a long version ("AI slop cringe": the chadarim, yeshivos and mikvaos his
-   chassidim run at the risk of their lives): short and plain. Now: "The Frierdiker Rebbe is arrested in Leningrad for keeping
-   Yiddishkeit alive in Russia". Its time on screen shorter to match (10 s now). Change it in frierdiker_rebbe.py,
-   work/history/captions.py, data/history-lives.json and history-records.json. (open)
+24. **Part 1, 10:47-10:55** (the arrest of 15 Sivan 5687): the caption should say what he is arrested for, not "For years ... The
+   GPU arrests him". Turned down by the owner: a long version ("AI slop cringe"), and any "keeping Yiddishkeit alive"
+   ("fucking horrible"). Plain and concrete, no slogans. Put to the owner, not answered yet: "The Frierdiker Rebbe is arrested
+   in Leningrad for opening chadarim, yeshivos and mikvaos all over Russia". Its time on screen shorter to match (10 s now).
+   Change it in frierdiker_rebbe.py, work/history/captions.py, data/history-lives.json and history-records.json. (open: the
+   wording needs the owner's yes)
 
 Asked, no answer yet:
 - Part 1, 2:42: POLAND–LITHUANIA stays up about a second after Poland's last land is gone. Take it off with the land?
