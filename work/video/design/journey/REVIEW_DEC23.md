@@ -142,6 +142,13 @@ Times are in the film named. Status: open until fixed and checked in a render.
    does for Yiddishkeit in Russia", "for spreading Yiddishkeit in Russia"). Its time on screen shorter to match (10 s now).
    Change it in frierdiker_rebbe.py, work/history/captions.py, data/history-lives.json and history-records.json. (open: the
    wording needs the owner's yes)
+25. **Part 1, 10:45-11:12** (Leningrad close up, 1924-27): borders and the name. Seen: Estonia's border with Russia stops short of
+   Narva Bay; Finland's stops short of the Gulf by Leningrad; both run in straight pieces and square corners, and the line over
+   Lake Peipus is a rough loop, over Ladoga a few straight strokes; the coast is blocky (item 9). SOVIET UNION comes off this
+   view (item 21). The same border fault as items 1, 2, 10 and 20, so fix it once for every map and year: every border
+   between two countries runs all the way to the sea or to another border, on the coastline the picture draws; each is as
+   detailed as the coast beside it (a better source, or the rivers and treaty lines it followed), not straight pieces; over
+   a lake a proper line. Check by machine for border ends that touch nothing, in every border set of the three films. (open)
 
 Asked, no answer yet:
 - Part 1, 2:42: POLAND–LITHUANIA stays up about a second after Poland's last land is gone. Take it off with the land?
