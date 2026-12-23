@@ -135,13 +135,12 @@ Times are in the film named. Status: open until fixed and checked in a render.
    picture has its name in the middle of it, full stop; a close view with only a piece of it gets its own spot, or no name.
    The planner may never trade the middle in one view for being seen in another. Then measure every country name in every
    view of the three films against the middle of its land there, and go through the worst ones by eye at full size. (open)
-24. **Part 1, 10:47-10:55** (the arrest of 15 Sivan 5687): the caption should say what he is arrested for, not "For years ... The
-   GPU arrests him". Turned down by the owner: a long version ("AI slop cringe"), any "keeping Yiddishkeit alive" ("fucking
-   horrible"), and a list of what he opened (wants it "more broad like efforts to do smth like mitzad yiddishkeit"). Put to the
-   owner: "The Frierdiker Rebbe is arrested in Leningrad for his efforts to strengthen Yiddishkeit in Russia" (or "for all he
-   does for Yiddishkeit in Russia", "for spreading Yiddishkeit in Russia"). Its time on screen shorter to match (10 s now).
-   Change it in frierdiker_rebbe.py, work/history/captions.py, data/history-lives.json and history-records.json. (open: the
-   wording needs the owner's yes)
+24. **Part 1, 10:47-10:55** (the arrest of 15 Sivan 5687): the owner's pick, "For now but I'll prob have you change later": "The
+   Frierdiker Rebbe is arrested in Leningrad for spreading Yiddishkeit in Russia", in place of "For years ... The GPU arrests
+   him". Turned down: a long version ("AI slop cringe"), any "keeping Yiddishkeit alive" ("fucking horrible"), a list of what he
+   opened (too narrow). Its time on screen shorter to match (10 s now). Change it in frierdiker_rebbe.py,
+   work/history/captions.py, data/history-lives.json and history-records.json. Before the final render, ask whether the owner
+   still wants this wording. (open)
 25. **Part 1, 10:45-11:12** (Leningrad close up, 1924-27): borders and the name. Seen: Estonia's border with Russia stops short of
    Narva Bay; Finland's stops short of the Gulf by Leningrad; both run in straight pieces and square corners, and the line over
    Lake Peipus is a rough loop, over Ladoga a few straight strokes; the coast is blocky (item 9). SOVIET UNION comes off this
