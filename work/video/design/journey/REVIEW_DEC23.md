@@ -128,6 +128,13 @@ Times are in the film named. Status: open until fixed and checked in a render.
    sovrhistory.ru events only). So: trace the fronts from dated maps, closer together where they moved fast, each checked
    against the dates towns changed hands (Rostov itself first), and move smoothly between them; the same smoothness and
    no-gaps checks as items 12-14 and 20. The biggest job on the list. (open)
+23. **Part 1, 10:37-10:45** (1924, Rostov to Leningrad, the wide view): ESTONIA stands up by its north coast, not in its middle.
+   Cause: nameplan2.py gave it one spot (59.2 N) for 10:37-11:20, chosen because the close view of Leningrad right after
+   (10:45-11:20) shows only Estonia's north. In the later wide view (11:45) it is in the middle (58.7 N). The same fault as item
+   11, the other way round. Do: in every view that holds still, a country whose whole (or nearly whole) land is on the
+   picture has its name in the middle of it, full stop; a close view with only a piece of it gets its own spot, or no name.
+   The planner may never trade the middle in one view for being seen in another. Then measure every country name in every
+   view of the three films against the middle of its land there, and go through the worst ones by eye at full size. (open)
 
 Asked, no answer yet:
 - Part 1, 2:42: POLAND–LITHUANIA stays up about a second after Poland's last land is gone. Take it off with the land?
