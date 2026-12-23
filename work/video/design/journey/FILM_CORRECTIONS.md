@@ -78,3 +78,93 @@ The owner had just thought of one more thing at the end of this message and did 
 - Also found, not said by the owner in this review: at 3:31.1 Germany goes dark in a single frame.
 
 56. "And also the border gore down in that lake." (The lake in the photo of note 55.)
+
+## Part 2 from 1931, and Part 3 (sent in one long message, about 21:35 UTC; the end of the review: "Alright, I'm out")
+
+57. (Photo 21:32 UTC.) "This weird thing ... the picture with the hole above Bialystok. What's going on there?" Seen in the photo: a small
+    sliver of a hole with a black outline, grey inside, in the green Soviet land between Bialystok and Lithuania.
+58. "What is that flash by 1931 to the new video? ... This is meant to be a consistent thing."
+59. "Where's Denmark? I'm in 1931. No Denmark ... Where's Belgium? Where's the Netherlands?" (their names)
+60. "Why is United Kingdom all the way on one side of the United Kingdom?"
+61. "Why does Germany flash right to Nazi Germany instead of slowly fading into the darker thing for Nazi Germany?"
+62. The Rebbe's dot there before he gets there: "I might have been wrong about that one ... It's fine. Leave it." NO CHANGE.
+63. "Why is Otvotsk already massive? There's no reason for that ... Otvotsk should not be a thing until he actually moves there." "When
+    he actually brings Tomchei Tmimim there, that's one thing."
+64. The trip to Marienbad: "I'm on the fence ... you don't really explain what the trip is ... I have a feeling it's something mundane and
+    not important, and therefore maybe that trip shouldn't be shown. Maybe it's just like he settles in Warsaw."
+65. The invasion of Poland: "stuttery ... non-smooth, non-fluid sweeping in of the Nazis. Really, really bad. Same from the Russian side."
+66. "When the Nazis move into that area on top of Bialystok, between Bialystok and Kovno ... that's pretty jumpy over there. That ain't fluid."
+67. "When the borders finalized between the Nazi-occupied Poland and Soviet-occupied Poland, that last final push that pushes the borders
+    into their permanence, that's not so great."
+68. "Why don't you have a thing for Soviet-occupied Poland, even though it didn't last that long? Maybe it should exist. What do you think?"
+69. "Leipzig and Nazi Germany are on top of each other ... by 14th of December, 1939."
+70. "As the camera pans up to the Nordics, Sweden pretty much stays locked in place on the screen at the top ... It should be in one place. You
+    don't necessarily have to see it all the way from down there ... when he actually goes to Sweden, then you could see Sweden."
+71. "When he goes into Bergen, there's this weird fast motion thing of him quickly going in and out of Bergen."
+72. "The United States shows on top of Maine, then it shows in upstate New York right away ... Maybe there even shouldn't be United States. I
+    don't know, honestly ... It should be maybe further inland."
+73. "Why did it just suddenly change from green to blue around March 1940?" (America)
+74. "Why is Switzerland overlapping into France?"
+75. "Why is France ... not in the center of the country, the label?" "And France, not in France."
+76. "Spain all the way on the top of Spain ... by Asturias ... It should be in the middle of the country."
+77. "More stuttery, non-fluid, non-smooth invasions by the Nazis of the Low Countries and France."
+78. A question: "How is it possible the Rebbe was still in Vichy if the Nazis literally invaded Vichy, or did they not invade Vichy?"
+79. "Vichy, Marseille, and Nice do not need to be that big. They can be much smaller. Paris is fine."
+80. "When they pull back from the Lyon area, there's some weird holey stuttering there." (smooth it; nothing said about cutting it)
+81. "The move into 770 thing I'm not too sure about ... you don't actually see the location. The whole point is this is a mapping video. The same
+    about Chevron earlier in the video when they first established it" (Part 1, the Mitteler Rebbe). "Maybe just take them out, honestly."
+82. The visas in Marseille: "I was just going to say about the dating there, but I think it's right. Never mind." NO CHANGE.
+83. "Portugal also is somewhat going out into the ocean ... I don't know if it's the biggest deal, but still."
+84. "Why are the Azores and, like, Bermuda? We don't need that stuff. Those places aren't important."
+85. "The United States showing over New England in a weird two-line fashion."
+86. "Machne Yisroel, not Machne Israel."
+87. The Frierdiker Rebbe going to Chicago (1942): "it looks like the United States is the name for the state of Pennsylvania."
+88. "He goes horrendously fast to Chicago. Remember my earlier complaint that you have no consistency in ... speeds."
+89. "You have to use period-accurate railroad tracks, not just being lazy and using OpenStreetMap. If they basically are almost identical, then
+    you can use OpenStreetMap just to get more fine-grained details. But if they're very different, then for sure you have to use historical data."
+90. "Why does it take so long for the journey line to fade away of him going back to New York for the funeral? ... like 2 years, meaning real
+    lifetime."
+91. "When he does the Great Circle route from New York to Paris to get his mother, I think you should very, very extremely briefly have him stop at
+    those 2 stops that the plane stops in to refuel ... for a fraction of a second. Nothing major."
+92. "Right by 16 June 1947, why do you immediately shift to a new map? It looks horrendous. It should be a continuous thing."
+93. "Why do you only start the dots then? You're telling me that in that year, all those new places were founded. In Boston ... makes no sense."
+94. "The dots don't make sense. They just start appearing. Nobody explains them. There's no legend telling you what they mean ... The first one that
+    comes up, you have to zoom in and explain it." "The ones in New York ... an Anshe Lubavitch that existed for 100 years ... shouldn't even be
+    there. Definitely not in 1947. That's misleading." "In the later years doesn't matter as much ... In those early years when the Frierdiker
+    Rebbe was still alive, every dot makes a difference." "You can zoom in and say, or you can have the 4 dots appear and say he founds the
+    yeshivas in these places." (Tomchei Tmimim earlier in the film: "I'm still not sure about.")
+95. "When you zoom out into the whole world in 1948, the state borders, I don't know what you did to them. Earlier on, I forgot to tell you, the
+    Great Lakes were screwed up in some of the shots. The lines by the Great Lakes as well as the state borders."
+96. "You need to switch to a nice, beautiful, proper political map going forward ... from when the Rebbe arrives in New York ... his second time
+    after going to get his mother." "There's no reason anymore to use a map as we've been using."
+97. "I think you have to have a mini-map for the NYC Metro, maybe, as well as for Israel, somewhere. So you can see their growth as well." "The dots
+    in crowded places like Israel, it looks disastrous." "Maybe there can be more mini-maps. You can decide ... based on the congestion."
+98. Morocco: "You could just do something simple, like the Rebbe sends his first shliach to Morocco, as per the Frierdiker Rebbe's instructions
+    before he passed away, or whatever." "Why do I have to know that the guy moved from Marseille to Morocco?"
+99. "Why you're not zooming into places and properly showing them as milestones ... in a proper way."
+100. "Why is New York so massive?" "The New York dot is too big, as well as the size of the New York."
+101. "It looks so bad when it's zoomed out with all the dark rivers in the whole world."
+102. Los Angeles: "You could have just said, Shlomo Cunin, the Rebbe's shliach to California, opens the world's first Chabad House in Los Angeles.
+    That's all that needed to be said." ("Near UCLA": out.)
+103. "The state lines are horrendous. Half of them aren't even showing."
+104. "Blue is not Chabad center ... No, they're not centers. So maybe you can name them moisdois. I don't know. Maybe there's another word ... people
+    are going to see center, they're going to imagine a modern Chabad house center."
+105. "I don't think Nachlas Har Chabad needs to be included."
+106. "We have to just properly look into Hayom Yom and see what we actually want to include, because every single year there is something in Hayom
+    Yom for that year."
+107. "The thing about the 22 young shluchim, I don't know how much that's important."
+108. "Don't say the Rebbe refuses to go to the hospital. Just say that for more than a month he's treated in 770 ... in his room."
+109. "Not at the Rebbe's call, Lag BaOmer parades. Just say the Rebbe institutes ... the practice of holding them or whatever."
+110. The library: "Not it turns out. It is discovered, maybe. I don't know."
+111. Sunday dollars: "We know what Sunday dollars are. That second sentence isn't necessary."
+112. "I don't even think you have to explain the thing on 12 April 1991. You can just say the date and the quote."
+113. "What was that Soviet Union bounce? ... After the Soviet Union falls, it bounces first, and then it turns into Russia."
+114. "Why are there countries next to Russia with the same color?"
+115. "Take out that weird Chief Rabbi caption and the weird South Dakota zoom-in caption ... It can just be the Rebbe passes away, and then today
+    thousands of shluchim is the next one after that."
+116. "You need to fully rebuild Part 3 from scratch ... I don't believe Part 3 is fixable ... There was nothing good about it."
+117. All three: "The country thing, you claimed you were doing it so meticulously ... I found mistakes up the wall." "I'm sure there's problems I
+    didn't even mention."
+
+The owner's captions are to be plain ("AI slop" is the complaint in 98, 102, 109, 110, 111). What the owner left open ("maybe", "I don't know"): 53, 64,
+68, 72, 81, 83, 94 (Tomchei Tmimim), 104, 106, 107.

@@ -6,11 +6,10 @@ Read this whole file before doing anything. It is kept short on purpose: only wh
 ## 0. Dec 19 (read first)
 
 ### STATE Dec 23, 20:00 UTC (newest; read first)
-- **The owner reviewed all three films: nothing is approved.** Every note is in work/video/design/journey/FILM_FIX_LIST.md (a copy
-  of the owner's Claude Docs document, artifact c7ebf434-4e12-458a-b284-7b21c20dc568: the owner says it misrepresents them, so
-  follow only what FILM_CORRECTIONS.md confirms) and
-  REVIEW_DEC23.md (26 numbered items; its top says which the document replaced). Part 3 starts from scratch. No full render until
-  the stills and test clips of a part are approved.
+- **The owner reviewed all three films, twice; nothing is approved.** The review is REVIEW_DEC23.md (items 1-26, Part 1 to Kostroma) and
+  FILM_CORRECTIONS.md (27-117, the rest, in the owner's own words), both in work/video/design/journey/. Finished 21:40 UTC. Work only from these.
+  FILM_FIX_LIST.md is an old summary that misrepresents the owner. Part 3 is rebuilt from scratch; Part 1 from Kostroma to its end is redone. Show
+  stills and short clips before any full render. Never turn "put it in the middle" into "remove it".
 - The review went on after item 26 in this chat from the website on a computer (the owner's word); this session's record has none
   of those messages (18:54-19:56 UTC, reason not known), only the document. Write every note into the repo as it comes.
 - Modal: the new account's token is in /root/.modal.toml only (never in the repo); nothing has run on it yet.
