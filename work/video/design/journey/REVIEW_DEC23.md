@@ -136,9 +136,10 @@ Times are in the film named. Status: open until fixed and checked in a render.
    The planner may never trade the middle in one view for being seen in another. Then measure every country name in every
    view of the three films against the middle of its land there, and go through the worst ones by eye at full size. (open)
 24. **Part 1, 10:47-10:55** (the arrest of 15 Sivan 5687): the caption should say what he is arrested for, not "For years ... The
-   GPU arrests him". Turned down by the owner: a long version ("AI slop cringe"), and any "keeping Yiddishkeit alive"
-   ("fucking horrible"). Plain and concrete, no slogans. Put to the owner, not answered yet: "The Frierdiker Rebbe is arrested
-   in Leningrad for opening chadarim, yeshivos and mikvaos all over Russia". Its time on screen shorter to match (10 s now).
+   GPU arrests him". Turned down by the owner: a long version ("AI slop cringe"), any "keeping Yiddishkeit alive" ("fucking
+   horrible"), and a list of what he opened (wants it "more broad like efforts to do smth like mitzad yiddishkeit"). Put to the
+   owner: "The Frierdiker Rebbe is arrested in Leningrad for his efforts to strengthen Yiddishkeit in Russia" (or "for all he
+   does for Yiddishkeit in Russia", "for spreading Yiddishkeit in Russia"). Its time on screen shorter to match (10 s now).
    Change it in frierdiker_rebbe.py, work/history/captions.py, data/history-lives.json and history-records.json. (open: the
    wording needs the owner's yes)
 
