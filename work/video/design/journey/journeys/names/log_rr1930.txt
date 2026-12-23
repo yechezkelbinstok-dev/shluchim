@@ -19,13 +19,13 @@ LATVIA: named 18 of the 18 s it is a good part of the picture; left off at none
 ITALY: named 13 of the 16 s it is a good part of the picture; left off at 92.5-94.3s
   (SWEDEN: 31 closer spots tried where it is left off)
 SWEDEN: named 15 of the 15 s it is a good part of the picture; left off at none
-  (CZECHOSLOVAKIA: 332 closer spots tried where it is left off)
-CZECHOSLOVAKIA: named 9 of the 14 s it is a good part of the picture; left off at 10.0-14.0s, 99.0-100.5s
+  (CZECHOSLOVAKIA: 26 closer spots tried where it is left off)
+CZECHOSLOVAKIA: named 13 of the 14 s it is a good part of the picture; left off at 99.0-100.5s
 YUGOSLAVIA: named 10 of the 11 s it is a good part of the picture; left off at none
   (ESTONIA: 91 closer spots tried where it is left off)
 ESTONIA: named 7 of the 10 s it is a good part of the picture; left off at 0.0-3.0s
-  (AUSTRIA: 456 closer spots tried where it is left off)
-AUSTRIA : no spot works anywhere
+  (AUSTRIA: 148 closer spots tried where it is left off)
+AUSTRIA: named 6 of the 9 s it is a good part of the picture; left off at 11.0-13.5s
 TURKEY: named 9 of the 10 s it is a good part of the picture; left off at none
   (DENMARK: 214 closer spots tried where it is left off)
 DENMARK: named 6 of the 8 s it is a good part of the picture; left off at 195.5-197.5s
@@ -33,16 +33,16 @@ DENMARK: named 6 of the 8 s it is a good part of the picture; left off at 195.5-
 ROMANIA: named 7 of the 8 s it is a good part of the picture; left off at 11.0-12.1s
   (HUNGARY: 172 closer spots tried where it is left off)
 HUNGARY: named 3 of the 6 s it is a good part of the picture; left off at 11.0-13.5s
-  (UNITED KINGDOM: 239 closer spots tried where it is left off)
-UNITED KINGDOM: named 2 of the 7 s it is a good part of the picture; left off at 99.5-104.0s
+  (UNITED KINGDOM: 18 closer spots tried where it is left off)
+UNITED KINGDOM: named 6 of the 7 s it is a good part of the picture; left off at none
   (NETHERLANDS: 122 closer spots tried where it is left off)
 NETHERLANDS : no spot works anywhere
   (GREECE: 37 closer spots tried where it is left off)
 GREECE: named 5 of the 6 s it is a good part of the picture; left off at 17.0-18.0s
   (SWITZERLAND: 162 closer spots tried where it is left off)
 SWITZERLAND : no spot works anywhere
-  (BULGARIA: 113 closer spots tried where it is left off)
-BULGARIA : no spot works anywhere
+  (BULGARIA: 35 closer spots tried where it is left off)
+BULGARIA: named 2 of the 2 s it is a good part of the picture; left off at none
 SPAIN: named 2 of the 2 s it is a good part of the picture; left off at none
   (BRITISH MANDATE: 3509 closer spots tried where it is left off)
 BRITISH MANDATE: named 41 of the 68 s it is a good part of the picture; left off at 18.5-24.5s, 26.5-31.0s, 41.6-51.5s, 77.5-80.0s, 81.5-82.8s, 86.8-90.0s
@@ -66,13 +66,13 @@ LATVIA: named 18 of the 18 s it is a good part of the picture; left off at none
 ITALY: named 13 of the 16 s it is a good part of the picture; left off at 92.5-94.3s
   (SWEDEN: 31 closer spots tried where it is left off)
 SWEDEN: named 15 of the 15 s it is a good part of the picture; left off at none
-  (CZECHOSLOVAKIA: 332 closer spots tried where it is left off)
-CZECHOSLOVAKIA: named 9 of the 14 s it is a good part of the picture; left off at 10.0-14.0s, 99.0-100.5s
+  (CZECHOSLOVAKIA: 26 closer spots tried where it is left off)
+CZECHOSLOVAKIA: named 13 of the 14 s it is a good part of the picture; left off at 99.0-100.5s
 YUGOSLAVIA: named 10 of the 11 s it is a good part of the picture; left off at none
   (ESTONIA: 91 closer spots tried where it is left off)
 ESTONIA: named 7 of the 10 s it is a good part of the picture; left off at 0.0-3.0s
-  (AUSTRIA: 456 closer spots tried where it is left off)
-AUSTRIA : no spot works anywhere
+  (AUSTRIA: 148 closer spots tried where it is left off)
+AUSTRIA: named 6 of the 9 s it is a good part of the picture; left off at 11.0-13.5s
 TURKEY: named 9 of the 10 s it is a good part of the picture; left off at none
   (DENMARK: 214 closer spots tried where it is left off)
 DENMARK: named 6 of the 8 s it is a good part of the picture; left off at 195.5-197.5s
@@ -80,16 +80,16 @@ DENMARK: named 6 of the 8 s it is a good part of the picture; left off at 195.5-
 ROMANIA: named 7 of the 8 s it is a good part of the picture; left off at 11.0-12.1s
   (HUNGARY: 172 closer spots tried where it is left off)
 HUNGARY: named 3 of the 6 s it is a good part of the picture; left off at 11.0-13.5s
-  (UNITED KINGDOM: 239 closer spots tried where it is left off)
-UNITED KINGDOM: named 2 of the 7 s it is a good part of the picture; left off at 99.5-104.0s
+  (UNITED KINGDOM: 18 closer spots tried where it is left off)
+UNITED KINGDOM: named 6 of the 7 s it is a good part of the picture; left off at none
   (NETHERLANDS: 122 closer spots tried where it is left off)
 NETHERLANDS : no spot works anywhere
   (GREECE: 37 closer spots tried where it is left off)
 GREECE: named 5 of the 6 s it is a good part of the picture; left off at 17.0-18.0s
   (SWITZERLAND: 162 closer spots tried where it is left off)
 SWITZERLAND : no spot works anywhere
-  (BULGARIA: 113 closer spots tried where it is left off)
-BULGARIA : no spot works anywhere
+  (BULGARIA: 35 closer spots tried where it is left off)
+BULGARIA: named 2 of the 2 s it is a good part of the picture; left off at none
 SPAIN: named 2 of the 2 s it is a good part of the picture; left off at none
   (BRITISH MANDATE: 3509 closer spots tried where it is left off)
 BRITISH MANDATE: named 41 of the 68 s it is a good part of the picture; left off at 18.5-24.5s, 26.5-31.0s, 41.6-51.5s, 77.5-80.0s, 81.5-82.8s, 86.8-90.0s
@@ -128,7 +128,7 @@ Republic of Lithuania (LITHUANIA): on the picture at 10 samples, unnamed at 1: 0
 French Third Republic (FRENCH THIRD REPUBLIC): on the picture at 10 samples, unnamed at 10: 12.0-14.0s, 96.0-104.0s, 188.0-192.0s
 Second Polish Republic (POLAND): on the picture at 9 samples, unnamed at 0: 
 Kingdom of Sweden (SWEDEN): on the picture at 7 samples, unnamed at 0: 
-Czechoslovakia (CZECHOSLOVAKIA): on the picture at 5 samples, unnamed at 1: 12.0-12.0s
+Czechoslovakia (CZECHOSLOVAKIA): on the picture at 5 samples, unnamed at 0: 
 Republic of Turkey (REPUBLIC OF TURKEY): on the picture at 5 samples, unnamed at 5: 14.0-18.0s, 92.0-94.0s
 British Colonial Empire (BRITISH COLONIAL EMPIRE): on the picture at 5 samples, unnamed at 5: 106.0-106.0s, 130.0-136.0s
 French Mandate for Syria and Lebanon (FRENCH MANDATE FOR SYRIA AND LEBANON): on the picture at 4 samples, unnamed at 4: 44.0-50.0s
@@ -137,6 +137,6 @@ Kingdom of Italy (KINGDOM OF ITALY): on the picture at 3 samples, unnamed at 3: 
 French Africa (FRENCH AFRICA): on the picture at 2 samples, unnamed at 2: 16.0-16.0s, 94.0-94.0s
 Italian Africa (ITALIAN AFRICA): on the picture at 2 samples, unnamed at 2: 18.0-18.0s, 90.0-90.0s
 Kingdom of Yugoslavia (KINGDOM OF YUGOSLAVIA): on the picture at 2 samples, unnamed at 2: 96.0-98.0s
-United Kingdom (UNITED KINGDOM): on the picture at 2 samples, unnamed at 1: 102.0-102.0s
+United Kingdom (UNITED KINGDOM): on the picture at 2 samples, unnamed at 0: 
 Republic of Austria (REPUBLIC OF AUSTRIA): on the picture at 1 samples, unnamed at 1: 98.0-98.0s
 Kingdom of Hungary (HUNGARY): on the picture at 1 samples, unnamed at 0: 
