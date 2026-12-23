@@ -1,5 +1,12 @@
 # The owner's corrections to the film fix list, in the owner's own words
 
+**Before anything else (the owner, Dec 23, about 22:05 UTC):** "You make these weird rules, and then much later down the line ... you stop doing a
+rational thing because there was some random rule that happened years ago ... you turn things into rules."
+So: nothing in these notes, or in the code's comments ("the owner, Dec ..."), is a law. The aim is a map that looks right to a normal person
+watching it. What was said about one scene is about that scene unless the owner says it is for the whole film. Where following an old instruction
+looks wrong on the screen, do what makes sense and say so, or ask. (RUSSIAN EMPIRE forced into every view after one question on Dec 18 is how it came
+to stand by Rostov.) The owner said yes to the plan under "How to use these notes" below, with this as the condition.
+
 The owner is going over the document (FILM_FIX_LIST.md) again: it was a summary, and it put words in their mouth. The numbers are
 those of the list read out in chat on Dec 23 (1-138, the document in order). Each correction is written here as it is said. What
 is neither confirmed nor corrected here is NOT an instruction: ask.
@@ -187,7 +194,7 @@ case based on what I said is not going to fix that problem. It's a systemic prob
 still going through these rounds every time."
 
 So: the notes are examples of what is broken, not a list to tick off. Rework the system behind them, then use the notes as tests of it, and look for the
-same fault everywhere they did not mention. The plan put to the owner (not approved yet):
+same fault everywhere they did not mention. The plan (the owner: "Yes", with the condition at the top of this file):
 - Country names: drop the planner (nameplan2.py) that moves a name about to suit each view. Each country gets one fixed place, its real middle, chosen
   and looked at by eye, for as long as its borders stay the same. The name shows when that place is well inside the picture, and does not show when it is
   not. It never moves. A route or a town in the way: the town's name gives way, not the country. Small countries get smaller type, not no name.
