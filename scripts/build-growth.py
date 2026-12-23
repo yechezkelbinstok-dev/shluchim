@@ -36,6 +36,27 @@ CARDS = os.path.join(ROOT, 'data/history-cards.json')
 ROLL = os.path.join(ROOT, 'web/data/roll-call.json')
 OUT = os.path.join(ROOT, 'web/data/growth.json')
 OUT_WORLD = os.path.join(ROOT, 'web/data/growth-world.json')
+TODAY_GEO = os.path.join(ROOT, 'web/data/growth-world-geo.json')
+PAST_GEO = os.path.join(ROOT, 'web/data/growth-world-past.json')
+PAST_NAMES = os.path.join(ROOT, 'data/growth-past-names.json')
+# the countries year by year (scripts/build-growth-past.py) until today's map, which takes over on the last change: the
+# day Russia signed the annexation decrees for Donetsk, Luhansk, Zaporizhzhia and Kherson (owner, Dec 23: "you have to
+# factor in when the Ukraine situation happened, so the year that Russia signed the annexation decrees"); and on today's
+# map, the days Israel took the ground it holds in Lebanon (its ground operation) and Syria (the buffer zone)
+PAST_END = '2022-09-30'
+HELD_FROM = {'HELD-LBN': '2024-10-01', 'HELD-SYR': '2024-12-08'}
+PAST_NEAR = 0.3
+# (CShapes' borders are a few km off here and there: from the end of the Soviet Union, when the borders were today's but
+# for Crimea and the decrees, a place within this many degrees of a border is in the country it is in today: Liadi in
+# Belarus, not Russia)
+PAST_BORDER = 0.08
+PAST_TODAY_FROM = '1991-01-01'
+# a place CShapes puts on the wrong side of a border then: its id, the country it is not in (Gleditsch-Ward code), the
+# one it is in
+PAST_SIDE = {
+    # (Kublichy was on the Soviet side of the 1921 border: the Soviet census of 1926 counted its Jews, 546)
+    'vey-ysh093': (290, 365),
+}  # degrees: a point on a coast the past's outline misses takes the unit nearest it
 CONF = {'high': 'h', 'medium': 'm', 'low': 'l'}
 START_US = 1940  # the US page's first year (the Frierdiker Rebbe came to America); its older dots show from it
 
@@ -390,6 +411,120 @@ def marks_for(marks, dots, flags):
     return rows
 
 
+def topo_shapes(path, obj):
+    """A TopoJSON object's geometries as (properties, shapely geometry)."""
+    from shapely.geometry import Polygon, MultiPolygon
+    t = json.load(open(path, encoding='utf-8'))
+    tr, arcs = t.get('transform'), []
+    for a in t['arcs']:
+        x = y = 0
+        pts = []
+        for p in a:
+            x += p[0]; y += p[1]
+            pts.append((x * tr['scale'][0] + tr['translate'][0], y * tr['scale'][1] + tr['translate'][1]))
+        arcs.append(pts)
+
+    def ring(r):
+        out = []
+        for i in r:
+            a = arcs[i] if i >= 0 else arcs[~i][::-1]
+            out.extend(a if not out else a[1:])
+        return out
+    out = []
+    for g in t['objects'][obj]['geometries']:
+        if g['type'] == 'Polygon':
+            s = Polygon(ring(g['arcs'][0]), [ring(r) for r in g['arcs'][1:]])
+        elif g['type'] == 'MultiPolygon':
+            s = MultiPolygon([Polygon(ring(p[0]), [ring(r) for r in p[1:]]) for p in g['arcs']])
+        else:
+            s = None
+        out.append((g.get('properties') or {}, s.buffer(0) if s is not None else None))
+    return out
+
+
+def past_units(dots, flags, marks, seat, roll, shapes):
+    """What reached each of the past's countries (web/data/growth-world-past.json, in its order), as 'first' does today's:
+    [the dots in it (all of them, those that joined later too), the dots of an area drawn as it was until a day, Hong
+    Kong's in China, each [dot, that day], its first mark that is not a dot ([date, Hebrew year, kind, its id, its name],
+    or 0)]. A point in it; one on a coast its outline misses, in each span of years the unit nearest it then (PAST_NEAR).
+    Today's areas drawn as they are (Monaco, Greenland...) and the US's and Canada's are their own, as today."""
+    import datetime
+    from shapely.geometry import Point
+    from shapely.prepared import prep
+    from shapely.strtree import STRtree
+    units = topo_shapes(PAST_GEO, 'past')
+    old = {g['properties']['r']: g['properties']['old'] for g in json.load(open(TODAY_GEO, encoding='utf-8'))['objects']['regions']['geometries'] if g['properties'].get('old')}
+    geoms = [g for p, g in units]
+    tree, preps = STRtree(geoms), [prep(g) for g in geoms]
+    span = [(p['a'], p.get('b') or '9999-12-31') for p, g in units]
+    gw = [p['g'] for p, g in units]
+    g_of = {p['iso']: p['g'] for p, g in units if p.get('iso') and not p.get('b') and p['g']}
+    after = lambda d: (datetime.date.fromisoformat(d) + datetime.timedelta(days=1)).isoformat()
+
+    def side(i, pt, r, ref, dist):
+        # the unit it is in, or the one across the border it is in instead
+        if ref in PAST_SIDE and gw[i] == PAST_SIDE[ref][0]:
+            j = [j for j in dist if gw[j] == PAST_SIDE[ref][1] and span[j][0] <= span[i][1] and span[i][0] <= span[j][1]]
+            return j or [i]
+        g = g_of.get(r)
+        if g and gw[i] != g and span[i][0] >= PAST_TODAY_FROM:
+            for j in dist:
+                if gw[j] == g and dist[j] <= PAST_BORDER and span[j][0] <= span[i][0] and span[i][1] <= span[j][1] \
+                        and geoms[i].boundary.intersection(geoms[j].buffer(0.005)).distance(pt) <= PAST_BORDER:
+                    return [j]
+        return [i]
+
+    def where(lon, lat, r, ref=None):
+        if lon is None or not r or r[:3] in ('US-', 'CA-') or old.get(r) == 1:
+            return []
+        pt = Point(lon, lat)
+        dist = {}
+        for i in tree.query(pt.buffer(PAST_NEAR)):
+            d = 0 if preps[i].contains(pt) else geoms[i].distance(pt)
+            if d <= PAST_NEAR:
+                dist[int(i)] = d
+        # (in a unit, it is that unit's; on no unit's land at any time, it is the nearest's; land that is no unit's for
+        # a while, between two of CShapes' units, is no one's then)
+        inside = [i for i in dist if dist[i] == 0]
+        if inside:
+            return sorted({j for i in inside for j in side(i, pt, r, ref, dist)})
+        edges = sorted({span[i][0] for i in dist} | {after(span[i][1]) for i in dist if span[i][1] < '9999'})
+        out = set()
+        for t in edges:
+            alive = [i for i in dist if span[i][0] <= t <= span[i][1]]
+            if alive:
+                out.add(min(alive, key=lambda i: (dist[i], i)))
+        return sorted(out)
+
+    rows = [[[], [], 0] for _ in units]
+    for i, d in enumerate(dots):
+        until = old.get(d[4]) if isinstance(old.get(d[4]), str) else None
+        for u in where(d[0], d[1], d[4]):
+            (rows[u][1].append([i, until]) if until else rows[u][0].append(i))
+    first = {}
+
+    def add(lon, lat, r, iso, heb, kind, ref, label, id=None):
+        until = old.get(r)
+        if isinstance(until, str) and iso < until:
+            iso, heb = until, 0
+        for u in where(lon, lat, r, id):
+            if iso <= span[u][1]:  # (not what came after it was gone: Potsdam's of 1996 is not East Germany's)
+                earliest(first, u, iso, heb, kind, ref, label)
+    for sid, start, lon, lat, name, city, kind in flags:
+        add(lon, lat, shapes.region(lon, lat), start, 0, 'f', sid, ', '.join(x for x in (name, city) if x))
+    for m in sorted(marks, key=lambda m: m['k'] != 's'):
+        add(m['lon'], m['lat'], m['r'], m['s'], m['sh'], 'h', m['id'], m['pl'], m['id'])
+    for a, b, name, nhe, lon, lat, who, reg in seat:
+        add(lon, lat, reg, a, 0, 'b', who, name)
+    for c, since, name in roll:
+        at = min((d for d in dots if d[4] == c and not d[11]), key=lambda d: d[2], default=None)
+        if at:
+            add(at[0], at[1], c, since, 0, 'r', '', name)
+    for u, f in first.items():
+        rows[u][2] = f
+    return rows
+
+
 def main():
     geo = json.load(open(CENTERS, encoding='utf-8'))
     fy = json.load(open(YEARS, encoding='utf-8'))['centers']
@@ -444,6 +579,7 @@ def main():
     # (the roll call's year a country's shlichus was established: one that names several, China with Hong Kong and
     # Macau, goes to the one whose center is oldest)
     roll = json.load(open(ROLL, encoding='utf-8'))
+    rolls = []
     oldest = {}
     for d in wdots:
         if not d[11]:
@@ -453,6 +589,7 @@ def main():
         if e.get('since') and codes:
             c = min(codes, key=lambda c: oldest.get(c, 9999))
             earliest(firsts, c, str(e['since']), 0, 'r', '', e['name'])
+            rolls.append((c, str(e['since']), e['name']))
     joined_later(wdots, firsts)
     # (the US's and Canada's pieces, for the shetach each center was in that year: the history's, as on the US page)
     pieces = [g['properties'] for g in json.load(open(os.path.join(ROOT, 'web/data/history-geo.json'), encoding='utf-8'))['objects']['areas']['geometries']]
@@ -462,7 +599,9 @@ def main():
                      'seats: where each Rebbe sat while he led [from, to, place, its Hebrew name, lon, lat, who]; pieces: the '
                      'US\'s and Canada\'s pieces (web/data/history-geo.json) for their shetachim by year.',
             'dots': wdots, 'listings': wlist, 'first': dict(sorted(firsts.items())), 'historyKeys': HISTORY_KEYS, 'peopleHe': json.load(open(CARDS, encoding='utf-8'))['people'],
-            'history': marks_for(marks, wdots, flags), 'seats': [s[:7] for s in seat], 'pieces': pieces}
+            'history': marks_for(marks, wdots, flags), 'seats': [s[:7] for s in seat], 'pieces': pieces,
+            'past': {'end': PAST_END, 'held': HELD_FROM, 'names': json.load(open(PAST_NAMES, encoding='utf-8'))['units'],
+                     'rows': past_units(wdots, flags, marks, seat, rolls, shapes)}}
     with open(OUT_WORLD, 'w', encoding='utf-8') as fh:
         json.dump(wout, fh, ensure_ascii=False, separators=(',', ':'))
     rows = [dict(zip(HISTORY_KEYS, h)) for h in wout['history']]

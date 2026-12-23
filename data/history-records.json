@@ -1946,7 +1946,7 @@
    "network": "ר' שמחה גורודצקי – באקו, קרים, סמרקנד",
    "place": {
     "name": "Crimea",
-    "name_he": "קרים (המושבות",
+    "name_he": "קרים (המושבות)",
     "lat": 44.9521,
     "lon": 34.1024,
     "coordHow": "alias table (work/history/classify.py)",
@@ -2977,7 +2977,7 @@
    ],
    "place": {
     "name": "Oryol",
-    "name_he": "אראל (אוריול",
+    "name_he": "אראל (אוריול)",
     "country_he": "רוסיה",
     "lat": 52.9651,
     "lon": 36.0785,
@@ -4707,7 +4707,7 @@
    ],
    "place": {
     "name": "Novohrad-Volynskyi (Zviahel)",
-    "name_he": "זוויהל (נובוגרד-וולינסק",
+    "name_he": "זוויהל (נובוגרד-וולינסק)",
     "country_he": "אוקראינה",
     "lat": 50.5833,
     "lon": 27.6167,
@@ -7162,7 +7162,7 @@
    ],
    "place": {
     "name": "Tashkent",
-    "name_he": "טאשקענט (טשקנט",
+    "name_he": "טאשקענט (טשקנט)",
     "country_he": "אוזבקיסטן",
     "lat": 41.2995,
     "lon": 69.2401,
@@ -9750,7 +9750,7 @@
    ],
    "place": {
     "name": "Kublichy",
-    "name_he": "קובליץ (פלך ויטבסק",
+    "name_he": "קובליץ (פלך ויטבסק)",
     "lat": 55.1575,
     "lon": 28.3394,
     "coordHow": "alias table (work/history/classify.py)"
@@ -39532,7 +39532,7 @@
    ],
    "place": {
     "name": "France",
-    "name_he": "חוץ לארץ (אשכנז וצרפת",
+    "name_he": "חוץ לארץ (אשכנז וצרפת)",
     "lat": 48.8566,
     "lon": 2.3522,
     "coordHow": "alias table (work/history/classify.py)",
@@ -41611,7 +41611,7 @@
    "placeText": "חרקוב → סבסטופול → יאלטה (קרים)",
    "to": {
     "name": "Yalta",
-    "name_he": "יאלטה (קרים",
+    "name_he": "יאלטה (קרים)",
     "country_he": "אוקראינה (קרים)",
     "lat": 44.4952,
     "lon": 34.1663,
@@ -41908,7 +41908,7 @@
    ],
    "place": {
     "name": "Lyubavichi",
-    "name_he": "ליובאוויטש (הילד",
+    "name_he": "ליובאוויטש (הילד)",
     "country_he": "רוסיה",
     "lat": 54.8334,
     "lon": 30.9564,
@@ -41941,7 +41941,7 @@
    "alsoAt": [
     {
      "name": "חוץ לארץ (ההורים",
-     "name_he": "חוץ לארץ (ההורים",
+     "name_he": "חוץ לארץ (ההורים)",
      "coordHow": "unplaced"
     }
    ],
@@ -45265,7 +45265,7 @@
    ],
    "place": {
     "name": "יער מאזינקעס (סביבת ליובאוויטש",
-    "name_he": "יער מאזינקעס (סביבת ליובאוויטש",
+    "name_he": "יער מאזינקעס (סביבת ליובאוויטש)",
     "coordHow": "unplaced"
    },
    "from": "1891-07",
@@ -47554,7 +47554,7 @@
    ],
    "place": {
     "name": "Балевка / Болеевка (פולווארק; לא קיים היום) – ליד Красное, Krasninsky District",
-    "name_he": "באליווקע (נאות דשא",
+    "name_he": "באליווקע (נאות דשא)",
     "country_he": "רוסיה",
     "lat": 54.7015,
     "lon": 31.03,
@@ -48225,7 +48225,7 @@
    ],
    "place": {
     "name": "Балевка / Болеевка (פולווארק; לא קיים היום) – ליד Красное, Krasninsky District",
-    "name_he": "באליווקע (נאות דשא",
+    "name_he": "באליווקע (נאות דשא)",
     "country_he": "רוסיה",
     "lat": 54.7015,
     "lon": 31.03,
@@ -53280,7 +53280,7 @@
    ],
    "place": {
     "name": "סערעברינקא (היקש",
-    "name_he": "סערעברינקא (היקש",
+    "name_he": "סערעברינקא (היקש)",
     "coordHow": "unplaced"
    },
    "from": "1900-07",
@@ -53350,7 +53350,7 @@
    ],
    "place": {
     "name": "Rudnya",
-    "name_he": "סערעברינקא (נאות דשא ליד רודניה",
+    "name_he": "סערעברינקא (נאות דשא ליד רודניה)",
     "country_he": "רוסיה",
     "lat": 54.947,
     "lon": 31.093,
@@ -55162,7 +55162,7 @@
    ],
    "place": {
     "name": "Lviv",
-    "name_he": "לבוב (למברג",
+    "name_he": "לבוב (למברג)",
     "country_he": "אוקראינה",
     "lat": 49.8419,
     "lon": 24.0315,
@@ -57008,7 +57008,7 @@
    ],
    "place": {
     "name": "Yelnya",
-    "name_he": "יעלניא (פלך סמולנסק",
+    "name_he": "יעלניא (פלך סמולנסק)",
     "lat": 54.5765,
     "lon": 33.1892,
     "coordHow": "alias table (work/history/classify.py)"
@@ -58847,7 +58847,7 @@
    ],
    "place": {
     "name": "Serebryanka? (לא זוהה; ליד Rudnya)",
-    "name_he": "סערעברענקע (נאות דשא",
+    "name_he": "סערעברענקע (נאות דשא)",
     "country_he": "רוסיה",
     "lat": 54.95,
     "lon": 31.09,
@@ -61806,7 +61806,7 @@
    ],
    "place": {
     "name": "Hannopil (Anipoli)",
-    "name_he": "אנופול (ווהלין",
+    "name_he": "אנופול (ווהלין)",
     "lat": 50.4526,
     "lon": 26.8975,
     "coordHow": "alias table (work/history/classify.py)",
@@ -66932,7 +66932,7 @@
    ],
    "place": {
     "name": "Saint Petersburg",
-    "name_he": "פטרבורג (לנינגראד",
+    "name_he": "פטרבורג (לנינגראד)",
     "country_he": "רוסיה",
     "lat": 59.939,
     "lon": 30.315,
@@ -69336,7 +69336,7 @@
    "alsoAt": [
     {
      "name": "Menton",
-     "name_he": "מענטאן (תחנת הרכבת",
+     "name_he": "מענטאן (תחנת הרכבת)",
      "country_he": "צרפת",
      "lat": 43.776,
      "lon": 7.503,
@@ -69370,7 +69370,7 @@
    ],
    "place": {
     "name": "Berlin",
-    "name_he": "רכבת פריז–פטרבורג (דרך פרנקפורט וברלין",
+    "name_he": "רכבת פריז–פטרבורג (דרך פרנקפורט וברלין)",
     "country_he": "גרמניה",
     "lat": 52.52,
     "lon": 13.405,
@@ -73023,7 +73023,7 @@
    "alsoAt": [
     {
      "name": "Zaolsha (Zavoĺša), Liozna District (זיהוי משוער)",
-     "name_he": "זאאלשע (היקש",
+     "name_he": "זאאלשע (היקש)",
      "country_he": "בלארוס",
      "lat": 54.9884,
      "lon": 30.9401,
@@ -73198,7 +73198,7 @@
    ],
    "place": {
     "name": "Saint Petersburg",
-    "name_he": "פטרבורג (פטרוגרד",
+    "name_he": "פטרבורג (פטרוגרד)",
     "country_he": "רוסיה",
     "lat": 59.939,
     "lon": 30.315,
@@ -73761,7 +73761,7 @@
     },
     {
      "name": "Romny",
-     "name_he": "ראמען (רומני",
+     "name_he": "ראמען (רומני)",
      "country_he": "אוקראינה",
      "lat": 50.751,
      "lon": 33.475,
@@ -75218,7 +75218,7 @@
    ],
    "place": {
     "name": "Saint Petersburg",
-    "name_he": "פטרוגרד (לנינגראד",
+    "name_he": "פטרוגרד (לנינגראד)",
     "country_he": "רוסיה",
     "lat": 59.939,
     "lon": 30.315,
@@ -75331,7 +75331,7 @@
    ],
    "place": {
     "name": "Jewish Historical Institute, Tłomackie 3/5, Warsaw",
-    "name_he": "פלך וואראניז' (אסטראגאזשסק, באבראוו, וואלויקי ועוד",
+    "name_he": "פלך וואראניז' (אסטראגאזשסק, באבראוו, וואלויקי ועוד)",
     "country_he": "פולין",
     "lat": 52.2447,
     "lon": 21.0022,
@@ -77057,7 +77057,7 @@
    "alsoAt": [
     {
      "name": "Ukraine",
-     "name_he": "ערי אוקראינה (למשל לאזאוואיע",
+     "name_he": "ערי אוקראינה (למשל לאזאוואיע)",
      "lat": 50.4501,
      "lon": 30.5234,
      "coordHow": "alias table, a name inside a longer place",
@@ -93027,7 +93027,7 @@
    ],
    "place": {
     "name": "England",
-    "name_he": "אנגליה (לונדון, מנצ'סטר",
+    "name_he": "אנגליה (לונדון, מנצ'סטר)",
     "lat": 51.5074,
     "lon": -0.1278,
     "coordHow": "alias table (work/history/classify.py)",
@@ -93408,7 +93408,7 @@
    ],
    "place": {
     "name": "Saint Petersburg",
-    "name_he": "לנינגראד (היקש",
+    "name_he": "לנינגראד (היקש)",
     "country_he": "רוסיה",
     "lat": 59.939,
     "lon": 30.315,
@@ -94091,7 +94091,7 @@
    ],
    "place": {
     "name": "Saint Petersburg",
-    "name_he": "לנינגראד (תחנת ניקולאייבסקי",
+    "name_he": "לנינגראד (תחנת ניקולאייבסקי)",
     "country_he": "רוסיה",
     "lat": 59.939,
     "lon": 30.315,
@@ -95508,7 +95508,7 @@
    ],
    "place": {
     "name": "Saint Petersburg",
-    "name_he": "בית הסוהר שפאלערקע, לנינגראד (\"בית הפקידות\", אולם הרישום",
+    "name_he": "בית הסוהר שפאלערקע, לנינגראד (\"בית הפקידות\", אולם הרישום)",
     "lat": 59.9343,
     "lon": 30.3351,
     "coordHow": "alias table, a name inside a longer place",
@@ -96443,7 +96443,7 @@
    ],
    "place": {
     "name": "Saint Petersburg",
-    "name_he": "בית הסוהר שפאלערקע, לנינגראד (המבוא המואר",
+    "name_he": "בית הסוהר שפאלערקע, לנינגראד (המבוא המואר)",
     "lat": 59.9343,
     "lon": 30.3351,
     "coordHow": "alias table, a name inside a longer place",
@@ -96486,7 +96486,7 @@
    ],
    "place": {
     "name": "Saint Petersburg",
-    "name_he": "בית הסוהר שפאלערקע, לנינגראד (\"בית הפקידות\", אולם הרישום",
+    "name_he": "בית הסוהר שפאלערקע, לנינגראד (\"בית הפקידות\", אולם הרישום)",
     "lat": 59.9343,
     "lon": 30.3351,
     "coordHow": "alias table, a name inside a longer place",
@@ -96534,7 +96534,7 @@
    ],
    "place": {
     "name": "Saint Petersburg",
-    "name_he": "בית הסוהר שפאלערקע, לנינגראד (המדרגות לקומה הראשונה – \"קונטרול\"",
+    "name_he": "בית הסוהר שפאלערקע, לנינגראד (המדרגות לקומה הראשונה – \"קונטרול\")",
     "lat": 59.9343,
     "lon": 30.3351,
     "coordHow": "alias table, a name inside a longer place",
@@ -96577,7 +96577,7 @@
    ],
    "place": {
     "name": "Saint Petersburg",
-    "name_he": "בית הסוהר שפאלערקע, לנינגראד (\"מדור שני\": חדר ההמתנה הסגור",
+    "name_he": "בית הסוהר שפאלערקע, לנינגראד (\"מדור שני\": חדר ההמתנה הסגור)",
     "lat": 59.9343,
     "lon": 30.3351,
     "coordHow": "alias table, a name inside a longer place",
@@ -99370,7 +99370,7 @@
    ],
    "place": {
     "name": "Russia",
-    "name_he": "רוסיה (המקום לא צוין",
+    "name_he": "רוסיה (המקום לא צוין)",
     "lat": 55.7558,
     "lon": 37.6173,
     "coordHow": "alias table (work/history/classify.py)",
@@ -113923,7 +113923,7 @@
    ],
    "place": {
     "name": "בים התיכון, בדרך לטריאסט (היקש",
-    "name_he": "בים התיכון, בדרך לטריאסט (היקש",
+    "name_he": "בים התיכון, בדרך לטריאסט (היקש)",
     "atSea": true,
     "coordHow": "on the way (no point)"
    },
@@ -113965,7 +113965,7 @@
    ],
    "place": {
     "name": "Trieste",
-    "name_he": "בים התיכון (אלכסנדריה–טריאסט",
+    "name_he": "בים התיכון (אלכסנדריה–טריאסט)",
     "country_he": "איטליה",
     "lat": 45.65,
     "lon": 13.777,
@@ -115006,7 +115006,7 @@
    ],
    "place": {
     "name": "באונייה \"פראנס\", בדרך לניו יורק (היקש",
-    "name_he": "באונייה \"פראנס\", בדרך לניו יורק (היקש",
+    "name_he": "באונייה \"פראנס\", בדרך לניו יורק (היקש)",
     "atSea": true,
     "coordHow": "on the way (no point)"
    },
@@ -115052,7 +115052,7 @@
    ],
    "place": {
     "name": "באונייה \"פראנסע\" (היקש",
-    "name_he": "באונייה \"פראנסע\" (היקש",
+    "name_he": "באונייה \"פראנסע\" (היקש)",
     "atSea": true,
     "coordHow": "on the way (no point)"
    },
@@ -118749,7 +118749,7 @@
    ],
    "place": {
     "name": "Berlin",
-    "name_he": "ברלין (היקש",
+    "name_he": "ברלין (היקש)",
     "country_he": "גרמניה",
     "lat": 52.52,
     "lon": 13.405,
@@ -120122,7 +120122,7 @@
    ],
    "place": {
     "name": "אוניית \"ברעמען\" (בדרך מניו יורק לאירופה",
-    "name_he": "אוניית \"ברעמען\" (בדרך מניו יורק לאירופה",
+    "name_he": "אוניית \"ברעמען\" (בדרך מניו יורק לאירופה)",
     "atSea": true,
     "coordHow": "on the way (no point)"
    },
@@ -125525,7 +125525,7 @@
    ],
    "place": {
     "name": "Poland",
-    "name_he": "פולין (ווארשא ואטוואצק",
+    "name_he": "פולין (ווארשא ואטוואצק)",
     "lat": 52.2297,
     "lon": 21.0122,
     "coordHow": "alias table (work/history/classify.py)",
@@ -125723,7 +125723,7 @@
    ],
    "place": {
     "name": "Poland",
-    "name_he": "פולין (אטוואצק – היקש",
+    "name_he": "פולין (אטוואצק – היקש)",
     "lat": 52.2297,
     "lon": 21.0122,
     "coordHow": "alias table (work/history/classify.py)",
@@ -126261,7 +126261,7 @@
    ],
    "place": {
     "name": "Kamyanyets / Kamieniec Litewski, Belarus",
-    "name_he": "קאמעניץ (ליטא",
+    "name_he": "קאמעניץ (ליטא)",
     "country_he": "בלארוס",
     "lat": 52.4017,
     "lon": 23.8211,
@@ -126819,7 +126819,7 @@
    "placeText": "בריה\"מ → חו\"ל (בסוף ארץ ישראל)",
    "to": {
     "name": "Eretz Yisroel",
-    "name_he": "חו\"ל (בסוף ארץ ישראל",
+    "name_he": "חו\"ל (בסוף ארץ ישראל)",
     "lat": 31.7683,
     "lon": 35.2137,
     "coordHow": "alias table, a name inside a longer place",
@@ -131539,7 +131539,7 @@
    "category": "סיוע לרוסיה",
    "place": {
     "name": "USSR",
-    "name_he": "ברית המועצות (הגבול עם פולין",
+    "name_he": "ברית המועצות (הגבול עם פולין)",
     "lat": 55.7558,
     "lon": 37.6173,
     "coordHow": "alias table (work/history/classify.py)",
@@ -135613,7 +135613,7 @@
    "placeText": "מריאנבאד → ווארשא (היקש)",
    "to": {
     "name": "Warsaw",
-    "name_he": "ווארשא (היקש",
+    "name_he": "ווארשא (היקש)",
     "country_he": "פולין",
     "lat": 52.23,
     "lon": 21.011,
@@ -137391,7 +137391,7 @@
    "alsoAt": [
     {
      "name": "Dorchester, Boston, MA",
-     "name_he": "דורצ'סטר (בוסטון",
+     "name_he": "דורצ'סטר (בוסטון)",
      "country_he": "ארצות הברית",
      "lat": 42.3,
      "lon": -71.067,
@@ -139196,7 +139196,7 @@
    ],
    "place": {
     "name": "USA",
-    "name_he": "ארה\"ב (פילדלפיה – היקש",
+    "name_he": "ארה\"ב (פילדלפיה – היקש)",
     "lat": 40.7128,
     "lon": -74.006,
     "coordHow": "alias table (work/history/classify.py)",
@@ -140054,7 +140054,7 @@
    "alsoAt": [
     {
      "name": "New York",
-     "name_he": "ניו יורק (היקש",
+     "name_he": "ניו יורק (היקש)",
      "country_he": "ארצות הברית",
      "lat": 40.713,
      "lon": -74.006,
@@ -141589,7 +141589,7 @@
    ],
    "place": {
     "name": "Mariánské Lázně",
-    "name_he": "מריאנבאד (היקש",
+    "name_he": "מריאנבאד (היקש)",
     "country_he": "צ'כיה",
     "lat": 49.965,
     "lon": 12.701,
@@ -142976,7 +142976,7 @@
    ],
    "place": {
     "name": "Poland",
-    "name_he": "פולין (ווארשא / גור",
+    "name_he": "פולין (ווארשא / גור)",
     "lat": 52.2297,
     "lon": 21.0122,
     "coordHow": "alias table (work/history/classify.py)",
@@ -146958,7 +146958,7 @@
    ],
    "place": {
     "name": "Otwock",
-    "name_he": "אטוואצק (היקש",
+    "name_he": "אטוואצק (היקש)",
     "country_he": "פולין",
     "lat": 52.106,
     "lon": 21.262,
@@ -147262,7 +147262,7 @@
    ],
    "place": {
     "name": "France",
-    "name_he": "צרפת (מקום הנופש לא נמסר",
+    "name_he": "צרפת (מקום הנופש לא נמסר)",
     "lat": 48.8566,
     "lon": 2.3522,
     "coordHow": "alias table (work/history/classify.py)",
@@ -150153,7 +150153,7 @@
    "alsoAt": [
     {
      "name": "Passaic, New Jersey",
-     "name_he": "פאסייק (ניו ג'רזי",
+     "name_he": "פאסייק (ניו ג'רזי)",
      "country_he": "ארצות הברית",
      "lat": 40.857,
      "lon": -74.128,
@@ -152743,7 +152743,7 @@
    "alsoAt": [
     {
      "name": "Vienna",
-     "name_he": "וינה (הפגישה",
+     "name_he": "וינה (הפגישה)",
      "country_he": "אוסטריה",
      "lat": 48.208,
      "lon": 16.373,
@@ -154177,7 +154177,7 @@
    ],
    "place": {
     "name": "Kazakhstan",
-    "name_he": "קזחסטן (מקום הגלות",
+    "name_he": "קזחסטן (מקום הגלות)",
     "lat": 43.2389,
     "lon": 76.8897,
     "coordHow": "alias table (work/history/classify.py)",
@@ -157646,7 +157646,7 @@
    ],
    "place": {
     "name": "Mozhaysk",
-    "name_he": "יאמסקאיה סלאבודה (מוזייסק",
+    "name_he": "יאמסקאיה סלאבודה (מוזייסק)",
     "lat": 55.5065,
     "lon": 36.0213,
     "coordHow": "alias table, a name inside a longer place"
@@ -158059,7 +158059,7 @@
    "alsoAt": [
     {
      "name": "נדבורנא (לפי מפתח הרמ\"מ",
-     "name_he": "נדבורנא (לפי מפתח הרמ\"מ",
+     "name_he": "נדבורנא (לפי מפתח הרמ\"מ)",
      "coordHow": "unplaced"
     }
    ],
@@ -159742,7 +159742,7 @@
    ],
    "place": {
     "name": "Mozhaysk",
-    "name_he": "טשערטאנאווא (אזור מאזשאיסק",
+    "name_he": "טשערטאנאווא (אזור מאזשאיסק)",
     "lat": 55.5065,
     "lon": 36.0213,
     "coordHow": "alias table, a name inside a longer place"
@@ -161959,7 +161959,7 @@
    ],
    "place": {
     "name": "Eretz Yisroel",
-    "name_he": "ארץ ישראל (ירושלים, תל אביב",
+    "name_he": "ארץ ישראל (ירושלים, תל אביב)",
     "lat": 31.7683,
     "lon": 35.2137,
     "coordHow": "alias table (work/history/classify.py)",
@@ -162378,7 +162378,7 @@
    ],
    "place": {
     "name": "Khabarovsk",
-    "name_he": "המזרח הרחוק (אזור חאבארובסק",
+    "name_he": "המזרח הרחוק (אזור חאבארובסק)",
     "lat": 48.4813,
     "lon": 135.0763,
     "coordHow": "alias table, a name inside a longer place"
@@ -162449,7 +162449,7 @@
    "alsoAt": [
     {
      "name": "וילה רובר-לינדה 7 (הרובע ה-15",
-     "name_he": "וילה רובר-לינדה 7 (הרובע ה-15",
+     "name_he": "וילה רובר-לינדה 7 (הרובע ה-15)",
      "coordHow": "unplaced"
     }
    ],
@@ -163250,7 +163250,7 @@
    ],
    "place": {
     "name": "Germany",
-    "name_he": "קו מאז'ינו (גבול צרפת–גרמניה",
+    "name_he": "קו מאז'ינו (גבול צרפת–גרמניה)",
     "lat": 52.52,
     "lon": 13.405,
     "coordHow": "alias table (work/history/classify.py)",
@@ -163293,7 +163293,7 @@
    ],
    "place": {
     "name": "Eretz Yisroel",
-    "name_he": "ארץ ישראל (מקום הנמענים – היקש",
+    "name_he": "ארץ ישראל (מקום הנמענים – היקש)",
     "lat": 31.7683,
     "lon": 35.2137,
     "coordHow": "alias table (work/history/classify.py)",
@@ -163365,7 +163365,7 @@
    "alsoAt": [
     {
      "name": "Warsaw",
-     "name_he": "ווארשא (המכינה",
+     "name_he": "ווארשא (המכינה)",
      "country_he": "פולין",
      "lat": 52.23,
      "lon": 21.011,
@@ -167650,7 +167650,7 @@
    ],
    "place": {
     "name": "Pushkino",
-    "name_he": "פושקינו (ליד מוסקבה",
+    "name_he": "פושקינו (ליד מוסקבה)",
     "lat": 56.0104,
     "lon": 37.8462,
     "coordHow": "alias table (work/history/classify.py)"
@@ -168145,7 +168145,7 @@
    "alsoAt": [
     {
      "name": "Australia",
-     "name_he": "אוסטרליה (סידני",
+     "name_he": "אוסטרליה (סידני)",
      "lat": -37.8136,
      "lon": 144.9631,
      "coordHow": "alias table (work/history/classify.py)",
@@ -168252,7 +168252,7 @@
    "placeText": "פריז → \"נאות דשא\" (המקום לא נמסר)",
    "to": {
     "name": "\"נאות דשא\" (המקום לא נמסר",
-    "name_he": "\"נאות דשא\" (המקום לא נמסר",
+    "name_he": "\"נאות דשא\" (המקום לא נמסר)",
     "coordHow": "unplaced"
    },
    "type": "journey",
@@ -171314,7 +171314,7 @@
    ],
    "place": {
     "name": "Vilnius",
-    "name_he": "איווישאק (פלך ווילנא",
+    "name_he": "איווישאק (פלך ווילנא)",
     "country_he": "ליטא",
     "lat": 54.687,
     "lon": 25.28,
@@ -171418,7 +171418,7 @@
    ],
    "place": {
     "name": "Poland",
-    "name_he": "פולין (המקום לא נמסר",
+    "name_he": "פולין (המקום לא נמסר)",
     "lat": 52.2297,
     "lon": 21.0122,
     "coordHow": "alias table (work/history/classify.py)",
@@ -173266,7 +173266,7 @@
    ],
    "place": {
     "name": "USA",
-    "name_he": "ארה\"ב (היקש",
+    "name_he": "ארה\"ב (היקש)",
     "lat": 40.7128,
     "lon": -74.006,
     "coordHow": "alias table (work/history/classify.py)",
@@ -179538,7 +179538,7 @@
    "alsoAt": [
     {
      "name": "Morosaglia, Haute-Corse",
-     "name_he": "מורוסאליה (קורסיקה",
+     "name_he": "מורוסאליה (קורסיקה)",
      "country_he": "צרפת",
      "lat": 42.435,
      "lon": 9.3,
@@ -181397,7 +181397,7 @@
    ],
    "place": {
     "name": "770 Eastern Parkway, Brooklyn",
-    "name_he": "ברוקלין (ניו יורק",
+    "name_he": "ברוקלין (ניו יורק)",
     "country_he": "ארצות הברית",
     "lat": 40.669,
     "lon": -73.9428,
@@ -182238,7 +182238,7 @@
    ],
    "place": {
     "name": "770 Eastern Parkway, Brooklyn",
-    "name_he": "ברוקלין (ניו יורק",
+    "name_he": "ברוקלין (ניו יורק)",
     "country_he": "ארצות הברית",
     "lat": 40.669,
     "lon": -73.9428,
@@ -182447,7 +182447,7 @@
    ],
    "place": {
     "name": "770 Eastern Parkway, Brooklyn",
-    "name_he": "ברוקלין (ניו יורק",
+    "name_he": "ברוקלין (ניו יורק)",
     "country_he": "ארצות הברית",
     "lat": 40.669,
     "lon": -73.9428,
@@ -182722,7 +182722,7 @@
    ],
    "place": {
     "name": "770 Eastern Parkway, Brooklyn",
-    "name_he": "ברוקלין (ניו יורק",
+    "name_he": "ברוקלין (ניו יורק)",
     "country_he": "ארצות הברית",
     "lat": 40.669,
     "lon": -73.9428,
@@ -183395,7 +183395,7 @@
    ],
    "place": {
     "name": "Brooklyn",
-    "name_he": "ניו יורק (ברוקלין",
+    "name_he": "ניו יורק (ברוקלין)",
     "lat": 40.669,
     "lon": -73.9425,
     "coordHow": "alias table (work/history/classify.py)"
@@ -185127,7 +185127,7 @@
    ],
    "place": {
     "name": "Lyubavichi",
-    "name_he": "ליובאוויטש (היעד",
+    "name_he": "ליובאוויטש (היעד)",
     "country_he": "רוסיה",
     "lat": 54.8334,
     "lon": 30.9564,
@@ -185671,7 +185671,7 @@
    ],
    "place": {
     "name": "Tsuruga",
-    "name_he": "נמל ביפן (כנראה צורוגה",
+    "name_he": "נמל ביפן (כנראה צורוגה)",
     "lat": 35.6445,
     "lon": 136.0735,
     "coordHow": "alias table, a name inside a longer place"
@@ -187589,7 +187589,7 @@
    ],
    "place": {
     "name": "Eretz Yisroel",
-    "name_he": "ארץ ישראל (היקש",
+    "name_he": "ארץ ישראל (היקש)",
     "lat": 31.7683,
     "lon": 35.2137,
     "coordHow": "alias table (work/history/classify.py)",
@@ -193900,7 +193900,7 @@
    ],
    "place": {
     "name": "Brooklyn",
-    "name_he": "ניו יורק (ברוקלין",
+    "name_he": "ניו יורק (ברוקלין)",
     "lat": 40.669,
     "lon": -73.9425,
     "coordHow": "alias table (work/history/classify.py)"
@@ -199675,7 +199675,7 @@
    "alsoAt": [
     {
      "name": "Newark, NJ",
-     "name_he": "נוארק (היקש",
+     "name_he": "נוארק (היקש)",
      "country_he": "ארצות הברית",
      "lat": 40.736,
      "lon": -74.172,
@@ -200495,7 +200495,7 @@
    ],
    "place": {
     "name": "USA",
-    "name_he": "ארצות הברית (העיר אינה נזכרת",
+    "name_he": "ארצות הברית (העיר אינה נזכרת)",
     "lat": 40.7128,
     "lon": -74.006,
     "coordHow": "alias table (work/history/classify.py)",
@@ -200651,7 +200651,7 @@
    "alsoAt": [
     {
      "name": "Roxbury, Boston, Massachusetts",
-     "name_he": "ראקסבערי (מסצ'וסטס",
+     "name_he": "ראקסבערי (מסצ'וסטס)",
      "country_he": "ארצות הברית",
      "lat": 42.3152,
      "lon": -71.0914,
@@ -209202,7 +209202,7 @@
    "placeText": "ניו יורק (הכותב); פיטסבורג (הנמענות)",
    "to": {
     "name": "Pittsburgh, Pennsylvania",
-    "name_he": "פיטסבורג (הנמענות",
+    "name_he": "פיטסבורג (הנמענות)",
     "country_he": "ארצות הברית",
     "lat": 40.4406,
     "lon": -79.9959,
@@ -210173,7 +210173,7 @@
    "alsoAt": [
     {
      "name": "Dorchester, Boston, MA",
-     "name_he": "דורצ'סטר (בוסטון",
+     "name_he": "דורצ'סטר (בוסטון)",
      "country_he": "ארצות הברית",
      "lat": 42.3,
      "lon": -71.067,
@@ -210449,7 +210449,7 @@
    "alsoAt": [
     {
      "name": "Chicago",
-     "name_he": "שיקגו (היקש",
+     "name_he": "שיקגו (היקש)",
      "country_he": "ארצות הברית",
      "lat": 41.878,
      "lon": -87.63,
@@ -211473,7 +211473,7 @@
    "alsoAt": [
     {
      "name": "Montreal",
-     "name_he": "מונטריאל (היקש",
+     "name_he": "מונטריאל (היקש)",
      "country_he": "קנדה",
      "lat": 45.502,
      "lon": -73.567,
@@ -212255,7 +212255,7 @@
    "alsoAt": [
     {
      "name": "Pittsburgh, Pennsylvania",
-     "name_he": "פיטסבורג (ישיבה",
+     "name_he": "פיטסבורג (ישיבה)",
      "country_he": "ארצות הברית",
      "lat": 40.4406,
      "lon": -79.9959,
@@ -212573,7 +212573,7 @@
    "alsoAt": [
     {
      "name": "New York",
-     "name_he": "ניו יורק (המכון",
+     "name_he": "ניו יורק (המכון)",
      "country_he": "ארצות הברית",
      "lat": 40.713,
      "lon": -74.006,
@@ -215170,7 +215170,7 @@
    "alsoAt": [
     {
      "name": "Shanghai",
-     "name_he": "שנגחאי (התלמידים",
+     "name_he": "שנגחאי (התלמידים)",
      "country_he": "סין",
      "lat": 31.23,
      "lon": 121.474,
@@ -215969,7 +215969,7 @@
    "alsoAt": [
     {
      "name": "Chicago",
-     "name_he": "שיקגו (ועד הישיבות",
+     "name_he": "שיקגו (ועד הישיבות)",
      "country_he": "ארצות הברית",
      "lat": 41.878,
      "lon": -87.63,
@@ -216404,7 +216404,7 @@
    "alsoAt": [
     {
      "name": "Montreal",
-     "name_he": "מונטריאל (המגבית",
+     "name_he": "מונטריאל (המגבית)",
      "country_he": "קנדה",
      "lat": 45.502,
      "lon": -73.567,
@@ -218492,7 +218492,7 @@
    "alsoAt": [
     {
      "name": "Tel Aviv",
-     "name_he": "תל אביב (מושב האגודה",
+     "name_he": "תל אביב (מושב האגודה)",
      "country_he": "ישראל",
      "lat": 32.066,
      "lon": 34.777,
@@ -219770,7 +219770,7 @@
    "alsoAt": [
     {
      "name": "Zembin",
-     "name_he": "זעמבין (נושא הכתיבה",
+     "name_he": "זעמבין (נושא הכתיבה)",
      "country_he": "בלארוס",
      "lat": 54.359,
      "lon": 28.22,
@@ -220970,7 +220970,7 @@
    "alsoAt": [
     {
      "name": "Washington, DC",
-     "name_he": "וושינגטון (המשלחת",
+     "name_he": "וושינגטון (המשלחת)",
      "country_he": "ארצות הברית",
      "lat": 38.898,
      "lon": -77.037,
@@ -221809,7 +221809,7 @@
    "alsoAt": [
     {
      "name": "Oswego, New York (Fort Ontario refugee shelter)",
-     "name_he": "מחנה הפליטים באסוועגא, ניו יורק (עילת האגרת",
+     "name_he": "מחנה הפליטים באסוועגא, ניו יורק (עילת האגרת)",
      "country_he": "ארצות הברית",
      "lat": 43.4645,
      "lon": -76.5095,
@@ -221866,7 +221866,7 @@
    "alsoAt": [
     {
      "name": "Jerusalem",
-     "name_he": "ירושלים (היקש",
+     "name_he": "ירושלים (היקש)",
      "country_he": "ישראל",
      "lat": 31.778,
      "lon": 35.222,
@@ -221928,7 +221928,7 @@
    "alsoAt": [
     {
      "name": "Kremenchuk",
-     "name_he": "קרמנצ'וג (הסיפור",
+     "name_he": "קרמנצ'וג (הסיפור)",
      "country_he": "אוקראינה",
      "lat": 49.068,
      "lon": 33.42,
@@ -222129,7 +222129,7 @@
    "alsoAt": [
     {
      "name": "Washington, DC",
-     "name_he": "וושינגטון (השגרירות הסובייטית",
+     "name_he": "וושינגטון (השגרירות הסובייטית)",
      "country_he": "ארצות הברית",
      "lat": 38.898,
      "lon": -77.037,
@@ -222562,7 +222562,7 @@
    "alsoAt": [
     {
      "name": "Washington, DC",
-     "name_he": "וושינגטון (מחלקת המלחמה",
+     "name_he": "וושינגטון (מחלקת המלחמה)",
      "country_he": "ארצות הברית",
      "lat": 38.898,
      "lon": -77.037,
@@ -224484,7 +224484,7 @@
    "placeText": "ניו יורק (הכותב); בוסטון (נמעני ב'תקעז)",
    "to": {
     "name": "Boston",
-    "name_he": "בוסטון (נמעני ב'תקעז",
+    "name_he": "בוסטון (נמעני ב'תקעז)",
     "country_he": "ארצות הברית",
     "lat": 42.36,
     "lon": -71.059,
@@ -226947,7 +226947,7 @@
    ],
    "place": {
     "name": "Newark, NJ",
-    "name_he": "נוארק (חנוכת הבית",
+    "name_he": "נוארק (חנוכת הבית)",
     "country_he": "ארצות הברית",
     "lat": 40.736,
     "lon": -74.172,
@@ -227564,7 +227564,7 @@
    ],
    "place": {
     "name": "Jerusalem",
-    "name_he": "ירושלים (העיר העתיקה",
+    "name_he": "ירושלים (העיר העתיקה)",
     "country_he": "ישראל",
     "lat": 31.778,
     "lon": 35.222,
@@ -231280,7 +231280,7 @@
    "alsoAt": [
     {
      "name": "סלווינו (היקש",
-     "name_he": "סלווינו (היקש",
+     "name_he": "סלווינו (היקש)",
      "coordHow": "unplaced"
     }
    ],
@@ -233857,7 +233857,7 @@
    ],
    "place": {
     "name": "Lviv",
-    "name_he": "לבוב (הנכדה",
+    "name_he": "לבוב (הנכדה)",
     "country_he": "אוקראינה",
     "lat": 49.8419,
     "lon": 24.0315,
@@ -233882,7 +233882,7 @@
    "alsoAt": [
     {
      "name": "Jerusalem",
-     "name_he": "ירושלים (הסב",
+     "name_he": "ירושלים (הסב)",
      "country_he": "ישראל",
      "lat": 31.778,
      "lon": 35.222,
@@ -234996,7 +234996,7 @@
    ],
    "place": {
     "name": "Hallein, Salzburg state",
-    "name_he": "מחנות העקורים שטייער והאליין (אוסטריה",
+    "name_he": "מחנות העקורים שטייער והאליין (אוסטריה)",
     "country_he": "אוסטריה",
     "lat": 47.6833,
     "lon": 13.0972,
@@ -237384,7 +237384,7 @@
    "alsoAt": [
     {
      "name": "London",
-     "name_he": "לונדון (היקש",
+     "name_he": "לונדון (היקש)",
      "country_he": "בריטניה",
      "lat": 51.507,
      "lon": -0.128,
@@ -239641,7 +239641,7 @@
    "placeText": "פריז ← אירלנד (דבלין)",
    "to": {
     "name": "Dublin",
-    "name_he": "אירלנד (דבלין",
+    "name_he": "אירלנד (דבלין)",
     "country_he": "אירלנד",
     "lat": 53.3498,
     "lon": -6.2603,
@@ -246001,7 +246001,7 @@
    ],
    "place": {
     "name": "זמיווקא (כפר, לא זוהה",
-    "name_he": "זמיווקא (כפר, לא זוהה",
+    "name_he": "זמיווקא (כפר, לא זוהה)",
     "coordHow": "unplaced"
    },
    "from": "1812-11-14",
@@ -246037,7 +246037,7 @@
    ],
    "place": {
     "name": "יסיווקא (כפר, לא זוהה",
-    "name_he": "יסיווקא (כפר, לא זוהה",
+    "name_he": "יסיווקא (כפר, לא זוהה)",
     "coordHow": "unplaced"
    },
    "from": "1812-11-19",
@@ -247598,7 +247598,7 @@
      "prev": 34,
      "place": {
       "name": "Crimea",
-      "name_he": "קרים (המושבות",
+      "name_he": "קרים (המושבות)",
       "lat": 44.9521,
       "lon": 34.1024,
       "coordHow": "alias table (work/history/classify.py)",
@@ -261167,7 +261167,7 @@
       },
       {
        "name": "Bergen",
-       "name_he": "בערגען (ברגן",
+       "name_he": "בערגען (ברגן)",
        "country_he": "נורווגיה",
        "lat": 60.3929,
        "lon": 5.3242,
@@ -261494,7 +261494,7 @@
      "n": 13,
      "place": {
       "name": "Kherson",
-      "name_he": "בערעזנעגאוואטע (פלך חרסון",
+      "name_he": "בערעזנעגאוואטע (פלך חרסון)",
       "country_he": "אוקראינה",
       "lat": 46.635,
       "lon": 32.617,
@@ -261835,7 +261835,7 @@
      "prev": 27,
      "place": {
       "name": "Eretz Yisroel",
-      "name_he": "ארץ ישראל (העיר לא נמסרה",
+      "name_he": "ארץ ישראל (העיר לא נמסרה)",
       "lat": 31.7683,
       "lon": 35.2137,
       "coordHow": "alias table (work/history/classify.py)",
@@ -261993,7 +261993,7 @@
      "n": 35,
      "place": {
       "name": "ראשון לציון → ראזעל (ניו ג'רזי",
-      "name_he": "ראשון לציון → ראזעל (ניו ג'רזי",
+      "name_he": "ראשון לציון → ראזעל (ניו ג'רזי)",
       "coordHow": "unplaced"
      },
      "date": "1926-08-25",
@@ -267328,7 +267328,7 @@
      "prev": 54,
      "place": {
       "name": "Vilnius",
-      "name_he": "איווישאק (פלך ווילנא",
+      "name_he": "איווישאק (פלך ווילנא)",
       "country_he": "ליטא",
       "lat": 54.687,
       "lon": 25.28,
@@ -267352,7 +267352,7 @@
      "n": 56,
      "place": {
       "name": "Poland",
-      "name_he": "גבול פולין הסובייטית (ניסיון כושל",
+      "name_he": "גבול פולין הסובייטית (ניסיון כושל)",
       "lat": 52.2297,
       "lon": 21.0122,
       "coordHow": "alias table, a name inside a longer place",

@@ -59,6 +59,14 @@ Missour", or "Village school" with the book's Hebrew name where that is all ther
 the place, not its country (owner: tapping Eliezrov gave the Uzbekistan card). On a tie for a country's first, the
 shliach is the first (Morocco: Rabbi Lipsker, 5710).
 
+**The world growth map has each year's countries (owner, Dec 23: "You should be using year by year maps of the world";
+then "Before 1886, specifically for Europe, you can use C shapes, I think all the way back to 1816. But for everywhere
+else, it would have to be Cleopatra"; then "There were country changes all the way up to today. You can use today's map
+from when the last country changes. Also, you have to factor in when the Ukraine situation happened, so the year that
+Russia signed the annexation decrees").** Done, see the Dec 23 section below ("Year by year"). Today's map is used from
+30 September 2022 (the annexation decrees); before it, CShapes 2.0. The page starts at 5650 (1890), so CShapes-Europe
+(1816-1885) and Cliopatria aren't used; they'd be the sources if the start moved earlier.
+
 **No veyadata on the cards (owner, Dec 23: "DONT PUT VEYADATA ON THE CARD").** The growth page's cards had "From
 veyadata.org" at the bottom; it is gone. This replaces the earlier "credit veyadata.org as plain text" for the cards.
 
@@ -85,6 +93,38 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
 **No deploy checks after research pushes (owner, Dec 8: "I don't want you to be checking every time now. Page deploying ... I don't want that to become a new step of the research").** Push and report; don't poll GitHub Actions or Pages.
 
 ## ▶ Dec 23: the growth map for the whole world; states and countries shaded from their first shliach (LIVE)
+- **Year by year (owner, Dec 23, the rule at the top):** each year of web/growth.html shows the world's countries as
+  they stood at the end of that year (a change counts in the year it was made, Hebrew or Gregorian), shaded from the
+  first shliach, center or roll-call year inside them: the Russian Empire, then the Soviet Union, then Russia; the
+  Ottoman Empire; the Land of Israel; Judea and Samaria 1948-67; East and West Germany; Zaire; and so on. Counts, "First
+  in …", the country cards and taps are by that year's countries; a picked country's card follows it through the years
+  (by its code: the Soviet Union's becomes Russia's) and closes when it is gone.
+  - **Sources:** CShapes 2.0 (ETH Zurich ICR; Schvitz, Girardin, Ruegger, Weidmann, Cederman and Gleditsch 2022; CC
+    BY-NC-SA 4.0; https://icr.ethz.ch/data/cshapes/; no link on the page, as the owner wants none there), 1886-2019,
+    borders as held (Crimea Russia's from 18 March 2014; Israel's Gaza, Judea and Samaria and the Golan from 1967).
+    From **30 September 2022** (PAST_END in build-growth.py: the decrees for Donetsk, Luhansk, Zaporizhzhia and
+    Kherson) today's map, on which Israel's held ground in Lebanon is Lebanon's until 1 October 2024 and in Syria
+    Syria's until 8 December 2024 (HELD_FROM). The US's states and Canada's provinces are today's in every year.
+  - **Names:** data/growth-past-names.json, by CShapes' code, English and Hebrew, each from the day it took the name;
+    without an entry, the name of the area of today's map it is most of. **Judea and Samaria is CShapes' unit 6631 and
+    is never given another name; Mandatory Palestine is the Land of Israel (ארץ ישראל).** Raw CShapes names never go into
+    the output.
+  - **Drawn as today in every year:** today's areas CShapes leaves out (Monaco, Andorra, Greenland, the small islands:
+    `old` 1 in growth-world-geo.json); Hong Kong and Macau until 1 July 1997 and 20 December 1999 (their centers are
+    China's from then).
+  - **The coast is today's:** each CShapes unit is cut to today's land as the map draws it; the strips and islands it
+    misses go to the unit nearest them then; land that was no country's (inner Africa and Arabia before they were
+    divided) is left unshaded.
+  - **Places near a border:** from 1991 on, a place within 0.08° of a border is in the country it is in today
+    (PAST_BORDER: Liadi in Belarus, not Russia); by hand, PAST_SIDE in build-growth.py (Kublichy on the Soviet side of
+    the 1921 border: the Soviet census of 1926 counted its Jews). A country's first never comes after it was gone
+    (Potsdam's center of 5756 is not East Germany's).
+  - **Build:** `node scripts/build-growth-geo.mjs` (about 2.5 minutes; needs shapely, `pip install shapely`; downloads
+    CShapes into .cache/ the first time; runs scripts/build-growth-past.py) writes web/data/growth-world-geo.json and
+    web/data/growth-world-past.json (764 units, 985 KB); then `python3 -I scripts/build-growth.py` puts each unit's
+    centers and first into growth-world.json (`past`).
+  - Also fixed on the way: 121 Hebrew place names in data/history-records.json had lost their closing parenthesis
+    ("קובליץ (פלך ויטבסק").
 - **No lines between the history's places (owner, Dec 23, a phone screenshot of Morocco in 5718 with a line from
   Casablanca to every school: "Why don't the Morocco schools just look normal in terms of not having like a line or
   whatever"):** the network's lines, the yeshivas' lines to their central yeshiva and the shluchim's lines to whoever
