@@ -32,6 +32,22 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
 **No deploy checks after research pushes (owner, Dec 8: "I don't want you to be checking every time now. Page deploying ... I don't want that to become a new step of the research").** Push and report; don't poll GitHub Actions or Pages.
 
 ## ▶ Dec 23: the growth map for the whole world; states and countries shaded from their first shliach (LIVE)
+- **Fixed after "Slop ugh" (owner, Dec 23, on the phone at 5666 with Lubavitch's card open; circled were the card's
+  kicker "THE REBBE'S SEAT" and the count's second line "5 yeshivas, shluchim & schools of the time"):**
+  - The seat card is now the main map's card of the Rebbeim's towns (index.html honorHead/rebbeimHTML, its words):
+    no kicker; the place as the title; "Seat of the Rebbeim, 5573–5676" (or "Seat of the Frierdiker Rebbe, 5688–5693"
+    for one Rebbe, each stay listed: Warsaw "5693–5695, 5699–5700"); then "Rebbeim in Lubavitch" with each Rebbe's
+    portrait, name, "Rabbi …" name and years there. "The Rebbe's seat" was my own wording, and wrong for the earlier
+    Rebbeim. The big blue-edged card only for Lubavitch (as on the main map). Hebrew: the page's forms, מוהרש״ב and
+    מוהריי״צ (the 770 card's), זי״ע for the Frierdiker Rebbe and the Rebbe only.
+  - The count is one line again ("4 centers · 4 countries"); the history's places are counted nowhere apart (not in
+    the count, not in a country's card): they show on the map, in their cards and in the bars.
+  - Cards of the history's places: the town in the head, not veyadata's street or building ("ul. Mławska 7" now
+    "ul. Mławska 7, Warsaw" in data/history-records.json); each person once, and past five, four "and N more"; a long
+    description's first part, the rest under "More"; "Part of" only for the Morocco network, "A branch of" for a
+    yeshiva's, otherwise "See also"; "65 of its 82 schools open in 5715", shown only once one was open.
+  - Still English in Hebrew: the places from our own research (Morocco's shluchim, Samarkand's, Moldova's) have no
+    Hebrew text anywhere on the site yet (the history page shows the same English).
 - **Asked (owner, Dec 23):** "I think it's time to make a worldwide version of the growth map / But done properly there
   were a lot of mistakes like for example states not being shaded when the first shliach came down by the USA Canada one".
   Also the Dec 11 asks: the Morocco schools appearing and disappearing, and "obviously the network needs to be shown".
