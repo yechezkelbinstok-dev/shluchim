@@ -5,7 +5,26 @@ Read this whole file before doing anything. It is kept short on purpose: only wh
 
 ## 0. Dec 19 (read first)
 
-### STATE Dec 23 (newest; read first)
+### STATE Dec 23, 10:15 UTC (newest; read first)
+- The machine restarted at ~08:49 UTC: the Part 3 render then running was lost (Part 2 was already pushed).
+- **Speed:** journey.html drew paths with closePath per ring; for fills/clips that was 94% of the world clip's 5 s a frame.
+  Now path() has no closePath (pathC for the 4 stroked outlines): pixel-identical (checked world, rr1930, frierdiker,
+  rashab), world 0.2-0.5 s a frame (Part 3 rendered in 39 min), others 1.5-3x faster.
+- **Names (owner, 3:17 am: "goofy Russian empire jump"; UNITED STATES "on New England"):** nameplan2.py glides at most
+  380 px, 48-144 frames (~150 px/s, 4th item of a plan move; journey.py/html read it), clear of other names over 100 px,
+  cost 0.1/px; the centre measure normalised by the visible land's size, value x (1 - 0.8 x off). The 16 px margin of
+  this morning only on a piece's last picture (on every frame it lost SWEDEN in alter_rebbe, 52 s -> 0). T'CHUM HAMOSHAV's
+  hand glide in alter_rebbe.py: 144 frames. namecentre.py measures how far names sit from the middle.
+- **World:** new founding years (only data/founding-years.json taken from main 9375952b; a full merge of main conflicts in
+  the site's generated data: its own job); world_dots rebuilt (106 dots re-dated). nesius caption fixed (the work folder had
+  an old nesius.py). New York's name above its dot ('sides': {NY: 6}, 'carry_sides_drop': [NY]; journey.py honours it);
+  UNITED STATES at -98.5, 35.5 (SPOT in world.py; WSPOT env to try others). CANADA stays unnamed (owner's rule).
+- **Running (scratchpad):** chains2.sh = chain.sh over Part 1 and Part 2 side by side (logs chain_p1.log, chain_p2.log,
+  pc_CLIP.log); rqueue.sh renders each piece when its plan log lands (renders/v2/, render_range.cjs with PD parts dirs,
+  2 workers); world_v2.sh rebuilds and renders the world after paris. Then: joins (morph_join), cut world at frame 1102,
+  film_part1/2/3, watch them (sheets.py), push, send.
+
+### STATE Dec 23 (earlier)
 - **Part 1 RENDERED here** (01:35-02:45): the six pieces joined with morph_join (seams 16-22 px), work/video/design/journey/
   {alter_rebbe,...,frierdiker_rebbe}.mp4 and film_part1.mp4 (12:26), pushed (LFS confirmed) and sent to the owner.
   alter_rebbe.mp4 was re-encoded like the joined pieces (x264 slow crf 22, bt601) so the concat is uniform.
