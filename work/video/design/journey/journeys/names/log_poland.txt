@@ -12,8 +12,7 @@ SOVIET UNION: named 65 of the 72 s it is a good part of the picture; left off at
 SWEDEN: named 17 of the 30 s it is a good part of the picture; left off at 78.0-90.0s
   (LATVIA: 246 closer spots tried where it is left off)
 LATVIA: named 16 of the 16 s it is a good part of the picture; left off at none
-  (LITHUANIA: 121 closer spots tried where it is left off)
-LITHUANIA: named 4 of the 8 s it is a good part of the picture; left off at 34.0-35.0s, 76.0-77.0s
+LITHUANIA: named 7 of the 8 s it is a good part of the picture; left off at none
   (ESTONIA: 159 closer spots tried where it is left off)
 ESTONIA: named 4 of the 15 s it is a good part of the picture; left off at 90.5-102.0s
 NORWAY: named 13 of the 14 s it is a good part of the picture; left off at none
@@ -41,8 +40,7 @@ SOVIET UNION: named 65 of the 72 s it is a good part of the picture; left off at
 SWEDEN: named 17 of the 30 s it is a good part of the picture; left off at 78.0-90.0s
   (LATVIA: 246 closer spots tried where it is left off)
 LATVIA: named 16 of the 16 s it is a good part of the picture; left off at none
-  (LITHUANIA: 121 closer spots tried where it is left off)
-LITHUANIA: named 4 of the 8 s it is a good part of the picture; left off at 34.0-35.0s, 76.0-77.0s
+LITHUANIA: named 7 of the 8 s it is a good part of the picture; left off at none
   (ESTONIA: 159 closer spots tried where it is left off)
 ESTONIA: named 4 of the 15 s it is a good part of the picture; left off at 90.5-102.0s
 NORWAY: named 13 of the 14 s it is a good part of the picture; left off at none
