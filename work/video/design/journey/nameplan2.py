@@ -105,12 +105,13 @@ for spec in CFG['names']:
     if all(g.is_empty for g in GS.values()): print(NAME, ': no land'); continue
     U = unary_union([g for g in GS.values() if not g.is_empty])
     # how much of the picture it covers, every half second
-    SCR = box(0, 80, 1920, 960).area; W8 = np.zeros(NF)
+    SCR = box(0, 80, 1920, 960).area; W8 = np.zeros(NF); VF = np.ones(NF)
     for f in range(F0, F1, 30):
         g = GS[nev[f]]; cx, cy, s = cam[f]
         if g.is_empty: continue
-        v = g.intersection(box(cx - 960 / s, cy - 460 / s, cx + 960 / s, cy + 420 / s)).area * s * s / SCR
+        gv = g.intersection(box(cx - 960 / s, cy - 460 / s, cx + 960 / s, cy + 420 / s)); v = gv.area * s * s / SCR
         W8[f:min(F1, f + 30)] = 1.0 if v >= MIN else 0.0
+        VF[f:min(F1, f + 30)] = gv.area / g.area   # (how much of the country's own land is on the picture)
     if W8.sum() < 60: print(NAME, ': not a good part of the picture anywhere'); continue
     # inside: for each day's country, on a grid, how far a line through each point stays inside it, left and right
     x0, y0, x1, y1 = U.bounds; R = 6.0
@@ -197,7 +198,9 @@ for spec in CFG['names']:
             #  its land as the camera brings it in. UNITED STATES stood in the Maine corner of the Atlantic view as the Rebbe and
             #  his mother's ship comes to New York, the United States 1-4% of the picture there: the owner, Dec 23, "on New
             #  England when the Rebbe and his mother are coming to NYC")
-            if ok and (whole[f:e] & (W8[f:e] < 0.5)).sum() > 30: ok = False
+            # (a sliver: under its share of the picture with most of its land off it. Not a small country wholly on it:
+            #  AUSTRIA and BULGARIA in rr1930 lost their names to the rule without this, Dec 23)
+            if ok and (whole[f:e] & (W8[f:e] < 0.5) & (VF[f:e] < 0.5)).sum() > 30: ok = False
             if ok and e >= NF and anyon[NF - 1] and not whole16_end: ok = False   # (on the last picture: 16 px to spare)
             # (and the spots round it too: a spot 15 px off the one the page would not show failed the same way, Dec 20)
             if ok and any(t_ == text and abs(bx_ - x) < 40 and abs(by_ - y) < 40 and b0_ < e and b1_ > f for t_, bx_, by_, b0_, b1_ in BLOCK): ok = False
