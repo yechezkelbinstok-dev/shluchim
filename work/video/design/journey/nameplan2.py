@@ -139,7 +139,7 @@ for spec in CFG['names']:
                        for f in range(F0, F1, 60) if W8[f] and not GS[nev[f]].is_empty])
     STEP = max(10.0, math.sqrt(max(VIS.area, 1)) / 50); vx0, vy0, vx1, vy1 = VIS.bounds
     cands = [(x, y) for x in np.arange(vx0, vx1, STEP) for y in np.arange(vy0, vy1, STEP) if VIS.contains(Point(x, y))]
-    st0 = START.get(key(NAME))
+    st0 = START.get(key(NAME)); TRUNC = set()
     if st0: s0 = px(st0[0], st0[1]); cands.append(s0)
     # names planned before this one keep it off their spots
     OBn = np.concatenate([OB] + [q['_ob'] for q in PLAN]) if PLAN else OB
@@ -205,6 +205,26 @@ for spec in CFG['names']:
                 if anyon[f:e].sum() < 90: rs.append('short')
                 print('  dbg', var[0][:8], int(x), int(y), round(f / 60), round(e / 60), rs, 'W8', W8[DBGT])
             f = e
+        # (the carried spot, where its whole stretch will not do: also the part of it from the first picture up to where it first
+        #  fails, to be handed over from there to a spot whose stretch overlaps it (a glide or a slide past), never to end on
+        #  the picture. poland could not take over rr1930's POLAND, its spot cut at an edge 40 s on, and its first picture
+        #  lacked the name, a jump at the seam, Dec 23)
+        if st0 and F0 == 0 and abs(x - s0[0]) < 1e-6 and abs(y - s0[1]) < 1e-6 and runs and runs[0][0] == 0 and not runs[0][2]:
+            f, e = runs[0][0], runs[0][1]
+            def okpart(b):
+                c = cut[f:b]
+                if c.any():
+                    ix = np.flatnonzero(np.diff(np.r_[0, c.astype(np.int8), 0]))
+                    if (ix[1::2] - ix[::2]).max() > 30: return False
+                if bad[f:b].any() or thru[f:b].sum() > 30 or out_[f:b].sum() > 60: return False
+                return not any(t_ == text and abs(bx_ - x) < 40 and abs(by_ - y) < 40 and b0_ < b and b1_ > f for t_, bx_, by_, b0_, b1_ in BLOCK)
+            b = None
+            for b_ in range(f + 180, e, 30):
+                if not okpart(b_): break
+                b = b_
+            if b is not None:
+                runs.append((f, b, True, float((W8[f:b] * whole[f:b]).sum()))); TRUNC.add((round(x, 3), round(y, 3), f, b))
+                if DBGN == NAME: print('  carried part', var[0][:8], int(x), int(y), round(f / 60, 1), round(b / 60, 1))
         return runs, anyon, whole
     # (two rounds: the grid's spots first, then, where the name is still left off, spots much closer together on the very
     #  pictures it is left off on: a narrow free strip, the foot of mitteler_rebbe's last view between its towns and the
@@ -290,11 +310,13 @@ for spec in CFG['names']:
                 c = np.r_[0, np.cumsum(SP[i][3].astype(np.int32))]; t = np.arange(NF); OFF[i] = (c[np.minimum(t + 61, NF)] - c[t]) == 0
             return OFF[i]
         n = len(IV); best = [None] * n
+        istr = lambda q: (round(SP[IV[q][2]][0][0], 3), round(SP[IV[q][2]][0][1], 3), IV[q][0], IV[q][1]) in TRUNC
         for j in range(n):
             f, e, i, v = IV[j]; cand = (v, None, None, f)
             for k in range(j):
                 f2, e2, i2, v2 = IV[k]
                 if best[k] is None or (e2 > f and (i2 == i or f2 >= f or e2 >= e)): continue
+                if istr(k) and f >= e2: continue   # (the carried part goes only by a hand-over within it)
                 if i2 == i: t = None; tot = best[k][0] + v; ts = best[k][3]
                 else:
                     # (the one goes at a frame from which it is off the picture for the second it fades over, the other comes at
@@ -334,7 +356,8 @@ for spec in CFG['names']:
         if not IV and rf == 1: print(NAME, ': no spot works anywhere'); NOSPOT = True; break
         if not IV: gapf = [f for f in range(F0, F1, 60) if W8[f]]
         else:
-            j = max(range(n), key=lambda q: best[q][0]); chain = []
+            pool = [q for q in range(n) if not istr(q)] or list(range(n))   # (nor does the name end with the carried part)
+            j = max(pool, key=lambda q: best[q][0]); chain = []
             while j is not None: chain.append((IV[j], best[j][2])); j = best[j][1]
             chain.reverse(); ents = []
             if os.environ.get('DBGG'): print('  chain', NAME, [(c[0][0], c[0][1], c[0][2], round(c[0][3], 1), c[1]) for c in chain], 'best', round(max(b_[0] for b_ in best), 1))   # each: [[spot, from], ...] (a glide to the next spot at its 'from'), its end
