@@ -48,6 +48,16 @@ Times are in the film named. Status: open until fixed and checked in a render.
    sharp point, rounded, then square-cornered at the bottom). Make it one even shape that grows smoothly from the border,
    its outline whole on every frame (zones1812.py). This morning's check covered only names that move, not the fronts:
    go through every front frame by frame, 1812 (to the end), 1915, 1939 and 1940. (open)
+13. **Part 1, 4:55-5:12** (he flees Liadi, Napoleon closes in, the push east along the road): still jumpy, not fluid; the
+   owner has asked for this repeatedly. Seen and measured: (a) the front runs up to Liadi, stops dead at 4:55.3 for about
+   1.5 s, then creeps on in uneven steps (some frames nothing, some several times the average) to about 5:04; (b) his red
+   line goes in starts and stops from 4:59.5 to 5:03: about 150, 390 and 290 px/s with a halt between each, then still
+   for 4.5 s; (c) at 5:04.2, as the road push begins, a small knob pops out of the front's tip, and at 5:04.9 a second
+   bulge swells above it, two shapes growing at different speeds; the knob runs ahead all the way past Dorogobuzh.
+   Make the front and his line each one continuous movement, starting and stopping gently, the front drawing out into the
+   road corridor as one shape with no knob (zones1812.py: the change from the August front to the road corridor), true to
+   the dates. Accept it only on two checks: the ground taken per frame changes evenly, and the frames watched one by
+   one. (open)
 
 Asked, no answer yet:
 - Part 1, 2:42: POLAND–LITHUANIA stays up about a second after Poland's last land is gone. Take it off with the land?
