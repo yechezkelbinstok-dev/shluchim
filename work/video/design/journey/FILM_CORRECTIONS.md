@@ -65,3 +65,14 @@ The owner had just thought of one more thing at the end of this message and did 
     making closed loops and a green box at the lake's north end and in the lake, and another tangle at the lake's south end by
     Pskov; Latvia's border with the Soviet Union in straight pieces. The same place as item 25, worse here. One border, the real
     one, once.
+
+### Checked after notes 39, 45, 54 and 55 (findings, not the owner's words)
+
+- 39: the car rides were traced from a real Survey of Palestine map, but the small-scale one (Motor Map, 1933, 1:500,000; 2,851 points
+  for the whole country), so not in high detail. Redo from the detailed sheets of the survey.
+- 45: the owner is right. The train tracks are today's (Natural Earth, not OpenStreetMap), in Europe and America, only routed by way
+  of chosen stations. The owner asked for period lines on Dec 19. Redo on railways of the year.
+- 54 and 55: one cause. At 3:24-3:26 the film fades from one map to another (rr1930's rough borders to poland's detailed ones): Germany
+  turns from tan to blue-grey, the lakes fade, SOVIET UNION shrinks, and for about two seconds both sets of borders show at once,
+  which is the tangle in the photo. One map for the whole film, so nothing changes at a join.
+- Also found, not said by the owner in this review: at 3:31.1 Germany goes dark in a single frame.
