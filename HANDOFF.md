@@ -18,6 +18,12 @@ fucking firecrawl idiot for when web fetch doesn't work" — anash.org answers W
 a page, go to Firecrawl at once (its image search finds photos with their pages; a page screenshot shows a blocked
 site's picture), don't keep retrying with curl (the classifier also blocks that as bot-check circumvention).
 
+**זי״ע only after the Rebbe, and only in Hebrew (owner, Dec 23: "Why the fuck is the friederker Rebbe ziya / Also ziya
+doesn't work in freaking English anyways so remove for Rebbe too").** No זי״ע for the Frierdiker Rebbe or any other Rebbe,
+and no zy"a in English for anyone, the Rebbe included: on the growth and history pages (honor(who)) and the main map (770's
+"Leader" line, the Rebbeim's town cards, the ohalim's "Burial place of …"). The Rebbe in Hebrew is כ״ק אדמו״ר זי״ע. This
+replaces Nov 24's "after both Rebbeim, in both languages" (the earlier "Ziyah is just for the Rebbe" was never done).
+
 **No AI slop (owner, Dec 23: "But it's also AI slop. What's the difference? And also the whole way you do the multiple
 stuff with the dot in the middle. That's so much slop ... stop using AI slop").** On anything the site shows:
 no middle dots (·) stringing facts together: write them as words ("Chabad in 4 countries, with 4 centers", "Chabad House
@@ -57,7 +63,7 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
     for one Rebbe, each stay listed: Warsaw "5693–5695, 5699–5700"); then "Rebbeim in Lubavitch" with each Rebbe's
     portrait, name, "Rabbi …" name and years there. "The Rebbe's seat" was my own wording, and wrong for the earlier
     Rebbeim. The big blue-edged card only for Lubavitch (as on the main map). Hebrew: the page's forms, מוהרש״ב and
-    מוהריי״צ (the 770 card's), זי״ע for the Frierdiker Rebbe and the Rebbe only.
+    מוהריי״צ (the 770 card's); זי״ע after the Rebbe only, in Hebrew only (the rule at the top).
   - The count is one line again ("4 centers · 4 countries"); the history's places are counted nowhere apart (not in
     the count, not in a country's card): they show on the map, in their cards and in the bars.
   - Cards of the history's places: the town in the head, not veyadata's street or building ("ul. Mławska 7" now
@@ -1681,7 +1687,7 @@ thirteen no better recent photo has been found yet (the list is there, with what
     that fit the year, no area-by-area history list). Its shapes: `web/data/history-geo.json`
     (`scripts/build-history-geo.py`; rebuild when geo.json changes). Redrawn on canvases for speed (it was slow and
     crashed on phones), its cards made like the main map's, 770's with the Rebbeim's portraits (README: Drawing, Cards);
-    settings: Hebrew years (default in Hebrew), Full provinces. **Both Rebbeim just זי״ע**: the Rebbe is כ״ק אדמו״ר זי״ע and
+    settings: Hebrew years (default in Hebrew), Full provinces. **(Replaced Dec 23: זי״ע after the Rebbe only, in Hebrew only; see the top.)** Was: **Both Rebbeim just זי״ע**: the Rebbe is כ״ק אדמו״ר זי״ע and
     the Frierdiker Rebbe כ״ק אדמו״ר מוהריי״צ זי״ע, in both languages, with no switch (owner, Nov 24: "Rebbe is just chak admur
     ziyyah", then "also ziyyah for friederker he doesn't keep full that's stupid"; this replaces Nov 12's full
     זצוקללה״ה נבג״מ זי״ע), on the history and growth pages and everywhere on the main map.

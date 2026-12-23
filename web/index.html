@@ -3925,7 +3925,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
   // 770, Chabad Lubavitch Headquarters: the Rebbe as its leader, first and bigger than any shliach's line (owner,
   // Oct 13: "the Rebbe as the leader … def bigger than other shluchim", not in a box of his own)
   const WORLD_HQ = '117678';
-  const rebbeHTML = (c) => (c && c.id === WORLD_HQ ? `<p class="rebbe"><span class="role">${HE ? 'נשיא הדור:' : 'Leader:'}</span> ${HE ? 'כ״ק אדמו״ר זי״ע' : 'The Lubavitcher Rebbe, zy"a'}</p>` : '');
+  const rebbeHTML = (c) => (c && c.id === WORLD_HQ ? `<p class="rebbe"><span class="role">${HE ? 'נשיא הדור:' : 'Leader:'}</span> ${HE ? 'כ״ק אדמו״ר זי״ע' : 'The Lubavitcher Rebbe'}</p>` : '');
   function personnelHTML(list) {
     if (!list || !list.length) return '';
     const living = list.filter((p) => !p.isDeceased), passed = list.filter((p) => p.isDeceased);
@@ -4000,10 +4000,12 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
   const ALTER_REBBE = ['The Alter Rebbe', 'Rabbi Schneur Zalman', 'כ״ק אדמו״ר הזקן', 'רבי שניאור זלמן'];
   // A Rebbe resting in the town: under his own name in the list, with his yahrzeit (the 7th field; owner, Oct 26: not a
   // separate list, no name twice); where there's no list (Haditch, Nezhin, the Ohel), one line, burial, said with
+  // (זי״ע only after the Rebbe, and only in Hebrew: owner, Dec 23, "Why the fuck is the friederker Rebbe ziya / Also
+  // ziya doesn't work in freaking English anyways so remove for Rebbe too")
   // respect — in Hebrew ציון (Chabad's word; not מקום מנוחתו, owner, Oct 26); where two Rebbeim rest, אוהל הקדושה של …,
   // not ציוני (owner, Dec 20: "Ohel hakdoisha not tzeiyunei")
-  const HADITCH_BURIAL = { burial: ['Burial place of the Alter Rebbe, Rabbi Schneur Zalman of Liadi, zy"a', 'ציון כ״ק אדמו״ר הזקן, רבי שניאור זלמן מליאדי, זי״ע'], yahrzeit: ['Histalkus: 24 Teves 5573 (1812)', 'הסתלקות: כ״ד טבת תקע״ג'], portraits: ['alter-rebbe'] };
-  const NEZHIN_BURIAL = { burial: ['Burial place of the Mitteler Rebbe, Rabbi DovBer, zy"a', 'ציון כ״ק אדמו״ר האמצעי, רבי דובער, זי״ע'], yahrzeit: ['Histalkus: 9 Kislev 5588 (1827)', 'הסתלקות: ט׳ כסלו תקפ״ח'], portraits: ['mitteler-rebbe'] };
+  const HADITCH_BURIAL = { burial: ['Burial place of the Alter Rebbe, Rabbi Schneur Zalman of Liadi', 'ציון כ״ק אדמו״ר הזקן, רבי שניאור זלמן מליאדי'], yahrzeit: ['Histalkus: 24 Teves 5573 (1812)', 'הסתלקות: כ״ד טבת תקע״ג'], portraits: ['alter-rebbe'] };
+  const NEZHIN_BURIAL = { burial: ['Burial place of the Mitteler Rebbe, Rabbi DovBer', 'ציון כ״ק אדמו״ר האמצעי, רבי דובער'], yahrzeit: ['Histalkus: 9 Kislev 5588 (1827)', 'הסתלקות: ט׳ כסלו תקפ״ח'], portraits: ['mitteler-rebbe'] };
   const HONOR_CARDS = {
     // the towns
     lubavitch: { seat: ['Seat of the Rebbeim, 1813–1915', 'מקום מושב הרביים, תקע״ג–תרע״ה'], title: ['Rebbeim in Lubavitch', 'נשיאי חב״ד בליובאוויטש'], rebbeim: LUBAVITCH_REBBEIM },
@@ -4020,20 +4022,20 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     haditch: HADITCH_BURIAL,
     nezhin: NEZHIN_BURIAL,
     // the mosdos in them
-    'lubavitch-ohel': { portraits: ['tzemach-tzedek', 'rebbe-maharash'], burial: ['Burial place of the Tzemach Tzedek, Rabbi Menachem Mendel, zy"a, and the Rebbe Maharash, Rabbi Shmuel, zy"a', 'אוהל הקדושה של כ״ק אדמו״ר הצמח צדק, רבי מנחם מענדל, זי״ע, וכ״ק אדמו״ר מהר״ש, רבי שמואל, זי״ע'],
+    'lubavitch-ohel': { portraits: ['tzemach-tzedek', 'rebbe-maharash'], burial: ['Burial place of the Tzemach Tzedek, Rabbi Menachem Mendel, and the Rebbe Maharash, Rabbi Shmuel', 'אוהל הקדושה של כ״ק אדמו״ר הצמח צדק, רבי מנחם מענדל, וכ״ק אדמו״ר מהר״ש, רבי שמואל'],
       yahrzeit: ['Histalkus: 13 Nissan 5626 (1866) · 13 Tishrei 5643 (1882)', 'הסתלקות: י״ג ניסן תרכ״ו · י״ג תשרי תרמ״ג'] },
     // (the center in Lubavitch, opened 2008, not on chabad.org's locator: its wording is the owner's, Oct 7; ask him before
     // changing it)
     'lubavitch-chatzer': { place: ['Heritage center · Lubavitch', 'מרכז מורשת · ליובאוויטש'], people: LUBAVITCH_CENTER_PEOPLE },
     // (chabad.org, June 17 2026: "Rabbi Danziger is responsible for maintaining the Rebbe Rashab's resting place")
-    'rostov-ohel': { portraits: ['rebbe-rashab'], burial: ['Burial place of the Rebbe Rashab, Rabbi Sholom DovBer, zy"a', 'ציון כ״ק אדמו״ר הרש״ב, רבי שלום דובער, זי״ע'], yahrzeit: ['Histalkus: 2 Nissan 5680 (1920)', 'הסתלקות: ב׳ ניסן תר״פ'],
+    'rostov-ohel': { portraits: ['rebbe-rashab'], burial: ['Burial place of the Rebbe Rashab, Rabbi Sholom DovBer', 'ציון כ״ק אדמו״ר הרש״ב, רבי שלום דובער'], yahrzeit: ['Histalkus: 2 Nissan 5680 (1920)', 'הסתלקות: ב׳ ניסן תר״פ'],
       people: [{ title: 'Rabbi', firstName: 'Chaim', lastName: 'Danzinger', role: ["In charge of the Rebbe Rashab's Ohel", 'אחראי על אוהל אדמו״ר הרש״ב'], isDirector: true, isDeceased: false }] },
     // (Rabbi Deitsch, "השליח והאחראי על המקומות הקדושים בהאדיטש ובניעז'ין": JDN, Dec 4 2022; chabad.org lists him at the
     // Heichel without a position)
     'haditch-ohel': { ...HADITCH_BURIAL, roles: { Deutsh: ['In charge of the Heichal', 'אחראי על ההיכל'] } },
     'nezhin-ohel': { ...NEZHIN_BURIAL, people: [{ title: 'Rabbi', firstName: 'Shneor Zalman', lastName: 'Deutsh', role: ['In charge of the Ohel', 'אחראי על האוהל'], isDirector: true, isDeceased: false }] },
     // (the Rebbe with his whole title, as on 770's card; owner, Oct 26)
-    ohel: { portraits: ['frierdiker-rebbe', 'the-rebbe'], burial: ['Burial place of the Frierdiker Rebbe, zy"a, and the Lubavitcher Rebbe, zy"a', 'אוהל הקדושה של כ״ק אדמו״ר הריי״צ זי״ע וכ״ק אדמו״ר זי״ע'], yahrzeit: ['Histalkus: 10 Shevat 5710 (1950) · 3 Tammuz 5754 (1994)', 'הסתלקות: י׳ שבט תש״י · ג׳ תמוז תשנ״ד'] },
+    ohel: { portraits: ['frierdiker-rebbe', 'the-rebbe'], burial: ['Burial place of the Frierdiker Rebbe and the Lubavitcher Rebbe', 'אוהל הקדושה של כ״ק אדמו״ר הריי״צ וכ״ק אדמו״ר זי״ע'], yahrzeit: ['Histalkus: 10 Shevat 5710 (1950) · 3 Tammuz 5754 (1994)', 'הסתלקות: י׳ שבט תש״י · ג׳ תמוז תשנ״ד'] },
   };
   // The honorary cards, designed (owner, Nov 4: "designed nicely and properly not just a bunch of ugly text"): a header
   // (the town above a mosad's name, the title, its seat or place under it), the Rebbeim as a timeline (each Rebbe's years
@@ -4064,7 +4066,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     return r && r.img ? `<span class="rb-pic" style="--w:${w}px"><img src="img/rebbeim/${k}.jpg" alt="${esc(alt)}" title="${esc(alt)}" loading="lazy"></span>` : ''; };
   const rebbeimHTML = ({ title, rebbeim }) => `<section class="hc-sec"><h3 class="hc-label">${esc(HE ? title[1] : title[0])}</h3><ol class="tl">${
     rebbeim.map(([en, enName, he, heName, years, heYears, rest]) => { const pic = rebbePic(REBBE_KEY[en], 50);
-      return `<li class="${[rest ? 'at-rest' : '', pic ? 'has-pic' : ''].join(' ').trim()}">${pic}<div class="tl-txt"><strong class="tl-name">${esc(HE ? `${he} זי״ע` : `${en}, zy"a`)}</strong>
+      return `<li class="${[rest ? 'at-rest' : '', pic ? 'has-pic' : ''].join(' ').trim()}">${pic}<div class="tl-txt"><strong class="tl-name">${esc(HE && REBBE_KEY[en] === 'the-rebbe' ? `${he} זי״ע` : HE ? he : en)}</strong>
       <span class="tl-sub"><span>${esc(HE ? heName : enName)}</span><span class="tl-when">${esc(HE ? heYears : years)}</span></span>${
       rest ? `<span class="tl-rest"><b>${HE ? 'ציונו הק׳' : 'Ohel'}</b><span>${esc(HE ? `הסתלקות: ${rest[1]}` : `Histalkus: ${rest[0]}`)}</span></span>` : ''}</div></li>`; }).join('')}</ol></section>`;
   // (two dates, two Rebbeim: each date kept whole on its line)

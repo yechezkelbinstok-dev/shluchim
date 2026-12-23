@@ -710,14 +710,13 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     return rows.map((r) => `<div class="cc-people" style="--t:${t}">${r}</div>`).join('');
   }
   // 770: the Rebbe its leader, as on the main map; before 10 Shevat 5711 the Frierdiker Rebbe, the Rebbe under him
-  // (no "zy"a" in English: owner, Nov 8; זי״ע after both Rebbeim, in both languages, with no switch: owner, Nov 24, "Rebbe is
-  // just chak admur ziyyah" and "also ziyyah for friederker he doesn't keep full", which replaces Nov 12's full
-  // זצוקללה״ה נבג״מ זי״ע)
+  // (זי״ע only after the Rebbe, and only in Hebrew: owner, Dec 23, "Why the fuck is the friederker Rebbe ziya / Also ziya
+  // doesn't work in freaking English anyways so remove for Rebbe too"; it replaces Nov 24's "after both Rebbeim")
   const REBBE = { 'frierdiker-rebbe': ['The Frierdiker Rebbe', 'כ״ק אדמו״ר מוהריי״צ'], 'the-rebbe': ['The Lubavitcher Rebbe', 'כ״ק אדמו״ר'] };
   const UNDER = { 'the-rebbe': ['The Rebbe', 'כ״ק אדמו״ר'] };
   const HONOR = 'זי״ע';
   const TITLES = true;
-  const honor = () => (!TITLES ? '' : HE ? ` <span class="hon">${HONOR}</span>` : ` <bdi class="hon" lang="he">${HONOR}</bdi>`);
+  const honor = (who) => (TITLES && HE && who === 'the-rebbe' ? ` <span class="hon">${HONOR}</span>` : '');
   const ALT = { 'frierdiker-rebbe': ['The Frierdiker Rebbe', 'אדמו״ר הריי״צ'], 'the-rebbe': ['The Rebbe', 'כ״ק אדמו״ר'] };
   // the Rebbe's picture by the year on the map, as he got older (owner, Nov 9; data/rebbeim-portraits.json says which is which)
   const agedPic = (k, Y) => k !== 'the-rebbe' ? k : Y < 1960 ? 'the-rebbe-1950s' : Y < 1972 ? 'the-rebbe-1960s' : Y < 1984 ? 'the-rebbe-1970s' : Y < 1990 ? 'the-rebbe-1980s' : k;
@@ -726,11 +725,11 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     const h = headAt(sid, Y), f = flagAt(sid, Y), c = centerOf(f), rows = [];
     if (h) {
       const t = REBBE[h.x.portrait];
-      rows.push(`<div class="rebbe-row">${h.x.portrait ? rbPic(h.x.portrait, 64, Y) : ''}<p class="rebbe"><span class="role">${L('Leader:', 'נשיא הדור:')}</span> ${esc(t ? L(t[0], t[1]) : headName(sid, h))}${t ? honor() : ''}</p></div>`);
+      rows.push(`<div class="rebbe-row">${h.x.portrait ? rbPic(h.x.portrait, 64, Y) : ''}<p class="rebbe"><span class="role">${L('Leader:', 'נשיא הדור:')}</span> ${esc(t ? L(t[0], t[1]) : headName(sid, h))}${t ? honor(h.x.portrait) : ''}</p></div>`);
       for (const w of h.x.with || []) {
         const st = startOf(w); if (st && st.y > Y) continue;
         const n = UNDER[w.portrait];
-        rows.push(`<div class="rebbe-row under">${w.portrait ? rbPic(w.portrait, 48, Y) : ''}<div class="rb-txt"><p class="rebbe sm">${esc(n ? L(n[0], n[1]) : HE && w.he ? w.he : w.name)}${n ? honor() : ''}</p>${
+        rows.push(`<div class="rebbe-row under">${w.portrait ? rbPic(w.portrait, 48, Y) : ''}<div class="rb-txt"><p class="rebbe sm">${esc(n ? L(n[0], n[1]) : HE && w.he ? w.he : w.name)}${n ? honor(w.portrait) : ''}</p>${
           w.role ? `<p class="meta">${esc(HE && w.roleHe ? w.roleHe : w.role)}</p>` : ''}</div></div>`);
       }
     }
@@ -1471,9 +1470,9 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   // ---------- a place of the history, a Rebbe's seat, a state or country: their cards ----------
   const KIND_M = { y: ['Yeshiva', 'ישיבה'], s: ['Shlichus', 'שליחות'], n: ["A school of the network", 'בית ספר ברשת'], i: ['Institution', 'מוסד'],
     o: ['Organization', 'ארגון'], c: ['Community', 'קהילה'], w: ['Network', 'רשת'] };
-  // who sent him or set it up, as on the cards of 770 (זי״ע after both Rebbeim: owner, Nov 24)
-  const SENT = { 'the Rebbe Rayatz': ['the Frierdiker Rebbe', 'כ״ק אדמו״ר מוהריי״צ', 1], 'the Rebbe Rashab': ['the Rebbe Rashab', 'כ״ק אדמו״ר מוהרש״ב', 0], 'the Rebbe': ['the Rebbe', 'כ״ק אדמו״ר', 1] };
-  const sentHTML = (sb) => { const t = SENT[sb]; return t ? `${esc(L(t[0], t[1]))}${t[2] ? honor() : ''}` : esc(sb); };
+  // who sent him or set it up, as on the cards of 770 (זי״ע after the Rebbe, in Hebrew)
+  const SENT = { 'the Rebbe Rayatz': ['the Frierdiker Rebbe', 'כ״ק אדמו״ר מוהריי״צ', 'frierdiker-rebbe'], 'the Rebbe Rashab': ['the Rebbe Rashab', 'כ״ק אדמו״ר מוהרש״ב', 'rashab'], 'the Rebbe': ['the Rebbe', 'כ״ק אדמו״ר', 'the-rebbe'] };
+  const sentHTML = (sb) => { const t = SENT[sb]; return t ? `${esc(L(t[0], t[1]))}${honor(t[2])}` : esc(sb); };
   // (a Hebrew name with its other spellings after a slash: the first; else the city's name in Hebrew, if we have it)
   // (the town of a place of the history, for its card: veyadata's place is at times a building or a street, "ישיבת תומכי
   // תמימים, ווארשא", "ul. Południowa 25, Łódź": then the town is its last part)
@@ -1554,7 +1553,6 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     rashab: ['The Rebbe Rashab', 'כ״ק אדמו״ר מוהרש״ב', 'Rabbi Sholom DovBer', 'רבי שלום דובער', 'אדמו״ר מוהרש״ב', 'rebbe-rashab'],
     'frierdiker-rebbe': ['The Frierdiker Rebbe', 'כ״ק אדמו״ר מוהריי״צ', 'Rabbi Yosef Yitzchak', 'רבי יוסף יצחק', 'אדמו״ר מוהריי״צ', 'frierdiker-rebbe'],
     'the-rebbe': ['The Rebbe', 'כ״ק אדמו״ר', 'Rabbi Menachem Mendel', 'רבי מנחם מענדל', 'כ״ק אדמו״ר', 'the-rebbe'] };
-  const HONORED = new Set(['frierdiker-rebbe', 'the-rebbe']);
   const BIG_SEAT = new Set(['Lubavitch', '770 Eastern Parkway']); // (the big card, as on the main map)
   function seatCard(se) {
     const here = SEATS.filter((x) => x.name === se.name && x.a <= Y), place = HE ? (SEATS.find((x) => x.name === se.name) || se).nhe || se.name : se.name;
@@ -1564,7 +1562,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     const seat = one ? L(`Seat of ${one[0].replace(/^The /, 'the ')}, ${stays(here)}`, `מקום מושב ${one[4]}, ${stays(here)}`) : L(`Seat of the Rebbeim, ${span(here)}`, `מקום מושב הרביים, ${span(here)}`);
     const rows = whos.map((w) => { const rb = RB[w] || [w, w, '', '', w, w], stints = here.filter((x) => x.who === w);
       const when = stays(stints);
-      return `<li><span class="rb-pic" style="--w:46px"><img src="img/rebbeim/${esc(agedPic(rb[5], Y))}.jpg" alt="${esc(L(rb[0], rb[1]))}"></span><div class="rb-txt"><strong class="rb-name">${esc(L(rb[0], rb[1]))}${HONORED.has(w) ? honor() : ''}</strong>`
+      return `<li><span class="rb-pic" style="--w:46px"><img src="img/rebbeim/${esc(agedPic(rb[5], Y))}.jpg" alt="${esc(L(rb[0], rb[1]))}"></span><div class="rb-txt"><strong class="rb-name">${esc(L(rb[0], rb[1]))}${honor(w)}</strong>`
         + `<span class="rb-sub"><span>${esc(L(rb[2], rb[3]))}</span><span class="rb-when">${esc(when)}</span></span></div></li>`; }).join('');
     return `<header class="hc-head"><h2 class="${BIG_SEAT.has(se.name) ? 'honor-h' : 'honor-m'}">${esc(place)}</h2><p class="hc-sub">${esc(seat)}</p></header><ul class="rb-list">${rows}</ul>`;
   }
