@@ -21,6 +21,7 @@ try { const q = new URLSearchParams(location.search).get('theme'); const t = q |
   --bar-past: #1d4f8f; --bar-future: #c9d2d7; --chip: #fff7e4; --chip-ink: #6b4a0f; --chip-line: #ecd59c;
   --tile: #eef1f3; --honor: #8a6a1e; --honor-line: #c39a3e; --honor-soft: #f6efdc;
   --pick-fill: rgb(29 79 143 / .10); --name-ink: rgb(30 43 50 / .85);
+  --mark: #8a3fa8; --mark-edge: rgb(255 255 255 / .92); --net: rgb(138 63 168 / .5); --reached-w: #c6d7ee;
   --font: "Inter", "Heebo", "Segoe UI", system-ui, -apple-system, sans-serif;
   --shadow: 0 1px 2px rgb(20 35 45 / .08), 0 6px 20px rgb(20 35 45 / .10);
 }
@@ -33,6 +34,7 @@ try { const q = new URLSearchParams(location.search).get('theme'); const t = q |
     --bar-past: #f1cf78; --bar-future: #33434a; --chip: #2c2716; --chip-ink: #f3dc9a; --chip-line: #5a4a1e;
     --tile: #1e2b31; --honor: #e0c278; --honor-line: #c9a24a; --honor-soft: #2b2a20;
     --pick-fill: rgb(147 184 236 / .13); --name-ink: rgb(230 237 240 / .88);
+    --mark: #cfa6ff; --mark-edge: rgb(11 17 20 / .85); --net: rgb(207 166 255 / .45); --reached-w: #27445f;
     --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 8px 24px rgb(0 0 0 / .35);
     color-scheme: dark;
   }
@@ -45,6 +47,7 @@ try { const q = new URLSearchParams(location.search).get('theme'); const t = q |
   --bar-past: #f1cf78; --bar-future: #33434a; --chip: #2c2716; --chip-ink: #f3dc9a; --chip-line: #5a4a1e;
   --tile: #1e2b31; --honor: #e0c278; --honor-line: #c9a24a; --honor-soft: #2b2a20;
   --pick-fill: rgb(147 184 236 / .13); --name-ink: rgb(230 237 240 / .88);
+  --mark: #cfa6ff; --mark-edge: rgb(11 17 20 / .85); --net: rgb(207 166 255 / .45); --reached-w: #27445f;
   --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 8px 24px rgb(0 0 0 / .35);
   color-scheme: dark;
 }
@@ -74,6 +77,10 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
 .year[dir="rtl"] { letter-spacing: 0; }
 .count { margin-top: 6px; font: 600 14px/1.3 var(--font); color: var(--muted); text-shadow: 0 0 6px var(--bg), 0 0 2px var(--bg); font-variant-numeric: tabular-nums; }
 .count b { color: var(--ink); font-weight: 750; }
+/* the history's places there that year (a purple dot before them, as on the map) */
+.count .more { display: block; margin-top: 2px; font-weight: 600; }
+.count .more b { color: var(--mark); }
+.count .more i { display: inline-block; width: 7px; height: 7px; margin-inline-end: 5px; border-radius: 50%; background: var(--mark); vertical-align: 1px; }
 .firsts { margin-top: 10px; display: flex; flex-direction: column; align-items: flex-start; gap: 5px; }
 .first { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 8px; border-radius: 13px; background: var(--chip); color: var(--chip-ink);
   border: 1px solid var(--chip-line); font: 650 12.5px/1.2 var(--font); box-shadow: var(--shadow); animation: firstIn .45s cubic-bezier(.2, .8, .2, 1) both; }
@@ -97,6 +104,8 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   border-radius: 17px; box-shadow: var(--shadow); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; box-sizing: border-box;
   -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
 .chip svg { width: 17px; height: 17px; fill: currentColor; }
+/* the switch between the US & Canada and the world: its globe, and its name where there is room */
+.chip .lbl { margin-inline-start: 6px; }
 .seg { display: inline-flex; padding: 3px; gap: 2px; border: 1px solid var(--panel-line); background: var(--panel); border-radius: 17px; box-shadow: var(--shadow);
   -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
 .seg button { appearance: none; border: 0; background: transparent; color: var(--muted); font: 650 13px var(--font); height: 28px; padding: 0 12px; border-radius: 14px; cursor: pointer; white-space: nowrap; }
@@ -166,6 +175,11 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
 #card.hc .cc-kick { margin: 0 0 4px; color: color-mix(in srgb, var(--ink) 58%, transparent); font: 700 10px/1.35 var(--font); letter-spacing: .09em; text-transform: uppercase; }
 :root[lang="he"] #card.hc .cc-kick { font-size: 11px; letter-spacing: 0; }
 #card.hc .cc-kick.flag { color: var(--accent); }
+#card.hc .cc-kick.mark { color: var(--mark); }
+#card.hc .cc-desc { margin: 4px 0 0; color: var(--ink); font-size: 13px; line-height: 1.45; }
+#card.hc .cc-link { appearance: none; border: 0; padding: 0; background: none; color: var(--accent); font: inherit; text-align: start; cursor: pointer; }
+#card.hc .cc-link:hover { text-decoration: underline; }
+#card.hc .credit { margin: 10px 0 0; padding-top: 8px; border-top: 1px solid var(--panel-line); color: var(--muted); font-size: 11.5px; }
 #card.hc .cc-kick .ic { display: inline-block; width: 10px; height: 10px; margin-inline-end: 4px; vertical-align: -1px; }
 #card.hc h2.cc-title { margin: 0; color: var(--ink); font: 650 17.5px/1.22 var(--font); letter-spacing: -.01em; text-wrap: balance; }
 #card.hc h2.cc-title.big { font-size: 22px; line-height: 1.12; }
@@ -285,6 +299,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
 @media (max-width: 640px) {
   .year { font-size: 40px; }
   .chip { height: 32px; min-width: 32px; padding: 0 8px; font-size: 12px; }
+  .chip .lbl { display: none; }
   .row { gap: 5px; }
   .count { font-size: 12.5px; max-width: 58vw; }
   #mode { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(max(12px, env(safe-area-inset-bottom)) + 86px); }
@@ -314,6 +329,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
       <button class="chip" id="theme" type="button" aria-label="Light or dark"><svg viewBox="0 0 24 24"><path id="themeIcon" d=""/></svg></button>
       <button class="chip" id="gear" type="button" aria-label="Settings" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.06-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54A.484.484 0 0 0 14 2h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.81 8.47a.49.49 0 0 0 .12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.49.49 0 0 0-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"/></svg></button>
       <button class="chip" id="lang" type="button"></button>
+      <a class="chip" id="scope" href="growth.html?scope=world"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-2.95a15.7 15.7 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.9 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14A8.2 8.2 0 0 1 4 12c0-.69.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.99 7.99 0 0 1 5.08 16zm2.95-8H5.08a7.99 7.99 0 0 1 4.33-3.56A15.65 15.65 0 0 0 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2s.07-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z"/></svg><span class="lbl"></span></a>
       <a class="chip" id="home" href="./" aria-label="Map"><svg viewBox="0 0 24 24"><path d="M15 5.1 9 3 3 5v16l6-2.1 6 2.1 6-2V3l-6 2.1zM10 5.4l4 1.4v11.8l-4-1.4V5.4zM5 6.4l3-1v11.8l-3 1V6.4zm14 11.2-3 1V6.8l3-1v11.8z"/></svg></a>
     </div>
     <div class="seg" id="view"><button type="button" data-v="streets"></button><button type="button" data-v="political"></button></div>
@@ -341,23 +357,28 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   const L = (en, hb) => (HE ? hb : en);
   const Q = new URLSearchParams(location.search);
   const get = (u) => fetch(u, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(`${u}: ${r.status}`); return r.json(); });
+  // the whole world (?scope=world; owner, Dec 23: "it's time to make a worldwide version of the growth map"), or the US
+  // and Canada: the world's countries, the US's states and Canada's provinces each their own, from the history's first
+  // places (the Rebbeim's seats, the yeshivas and shluchim of the old network) to today
+  const WORLD = Q.get('scope') === 'world';
   let topo, sfile, hist, data, he = null, photos = { photos: [] }, centers = {};
   try {
-    [topo, sfile, hist, data, he, photos, centers] = await Promise.all([get('data/history-geo.json'), get('data/shetachim.json'), get('../data/shetach-history.json'),
-      get('data/growth.json'), HE ? get('data/he.json').catch(() => null) : null, get('../data/head-photos.json').catch(() => ({ photos: [] })),
+    [topo, sfile, hist, data, he, photos, centers] = await Promise.all([get(WORLD ? 'data/growth-world-geo.json' : 'data/history-geo.json'), get('data/shetachim.json'), get('../data/shetach-history.json'),
+      get(WORLD ? 'data/growth-world.json' : 'data/growth.json'), HE ? get('data/he.json').catch(() => null) : null, get('../data/head-photos.json').catch(() => ({ photos: [] })),
       get('data/history-centers.json').catch(() => ({}))]);
   } catch (err) {
     const e = $('#err'); e.hidden = false; e.textContent = L("The data didn't load", 'הנתונים לא נטענו'); return;
   }
 
   // ---------- the shapes (as on the history page: shared lines, long straight edges given points so the projection bends them) ----------
-  (function decodeArcs(t) {
+  // (the world's are drawn through d3's projection itself, which bends and cuts them where the map ends)
+  if (!WORLD) (function decodeArcs(t) {
     if (!t.transform) return;
     const { scale: [kx, ky], translate: [dx, dy] } = t.transform;
     for (const arc of t.arcs) { let x = 0, y = 0; for (const p of arc) { x += p[0]; y += p[1]; p[0] = x * kx + dx; p[1] = y * ky + dy; } }
     delete t.transform;
   })(topo);
-  topo.arcs = topo.arcs.map((arc) => {
+  if (!WORLD) topo.arcs = topo.arcs.map((arc) => {
     let out = null;
     for (let k = 1; k < arc.length; k++) {
       const [x0, y0] = arc[k - 1], [x1, y1] = arc[k];
@@ -367,8 +388,18 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     }
     return out || arc;
   });
-  const pieces = topo.objects.areas.geometries, outside = topo.objects.outside.geometries;
-  const isHI = (g) => g.properties && g.properties.state === 'US-HI';
+  // (the world: the US's and Canada's pieces only for their shetachim by year, their shapes not drawn: data.pieces)
+  const pieces = WORLD ? (data.pieces || []).map((p) => ({ properties: p })) : topo.objects.areas.geometries, outside = WORLD ? [] : topo.objects.outside.geometries;
+  const isHI = (g) => !WORLD && g.properties && g.properties.state === 'US-HI';
+  // the world's areas: each country, each state and province of the US and Canada (`r`); Israel's held ground a piece of
+  // Israel's (`held`). d3 wants an outer ring wound the other way from the file's where it's not: each piece's put right.
+  const REG = WORLD ? topo.objects.regions : null;
+  const fixRings = (rings) => (d3.geoArea({ type: 'Polygon', coordinates: rings }) > 2 * Math.PI ? rings.map((r) => r.slice().reverse()) : rings);
+  const RF = WORLD ? REG.geometries.map((g) => { const f = topojson.feature(topo, g), q = f.geometry;
+    if (q && q.type === 'Polygon') q.coordinates = fixRings(q.coordinates); else if (q && q.type === 'MultiPolygon') q.coordinates = q.coordinates.map(fixRings);
+    return f; }) : [];
+  const MESH = WORLD ? { borders: topojson.mesh(topo, REG, (a, b) => a !== b && a.properties.r !== b.properties.r),
+    held: topojson.mesh(topo, REG, (a, b) => a !== b && a.properties.r === b.properties.r), coast: topojson.mesh(topo, REG, (a, b) => a === b) } : null;
 
   // ---------- Hebrew years (owner, Nov 12: "why isn't this Hebrew dates?????"), as on the history page: a date counts in the
   // Hebrew year it fell in and the timeline goes by Hebrew years. A year's slot is its Hebrew year less 3760 (5746's is
@@ -396,6 +427,8 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     return s.length > 1 ? `${s.slice(0, -1)}״${s.slice(-1)}` : `${s}׳`;
   }
   const yearText = (y) => (y == null ? '' : !HY ? String(y) : HE ? gem((y + 3760) % 1000) : String(y + 3760));
+  // ("in the year": בתש״ה, but ב־1945)
+  const inYear = (y) => (HE && HY ? `ב${yearText(y)}` : `ב־${yearText(y)}`), toYear = (y) => (HE && HY ? `ל${yearText(y)}` : `ל־${yearText(y)}`);
 
   // ---------- the shetachim by year (data/shetach-history.json, read as the history page reads it) ----------
   function startOf(p) {
@@ -440,12 +473,19 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
 
   // ---------- the centers ----------
   const NOW = HY ? hebYear(new Date()) - 3760 : new Date().getFullYear();
-  const START = 1940; // the Frierdiker Rebbe came to America in 1940; the few older (a shul founded earlier, later Lubavitch) are there from the start
+  // the US and Canada: from 1940, when the Frierdiker Rebbe came to America; the world: from 1890, when the Rebbe Rashab
+  // sent Rabbi Shlomo Leib Eliezrov to Samarkand, the first of the history's places that is not a Rebbe's own seat (the
+  // few older centers, Colel Chabad's 1788 among them, are there from the start)
+  const START = WORLD ? 1890 : 1940;
   // (with the Hebrew years, the Hebrew year the source gives, where it gives one: 5760 is the slot 2000; owner, Nov 15:
   // "if it's a Hebrew year that's better because I mostly use Hebrew years option anyways")
   const slotOf = (date, year, heb) => { if (HY && heb) return heb - 3760; const t = date ? yr(date) : NaN; return Number.isFinite(t) ? t : year; };
-  const DOTS = data.dots.map((d) => { const s = slotOf(d[7], d[2], d[9]); return { lon: d[0], lat: d[1], y: Math.max(START, s), y0: s, c: d[3], st: d[4], sh: d[5], L: d[6], pid: d[8] || '', x: 0, yy: 0, hi: d[4] === 'US-HI' }; })
+  // (a listing whose year is a shul's own, from before it was Chabad's, Fair Lawn's of 1909, appears with its state's or
+  // country's first other mark, d[10], and is never its first, d[11]: scripts/build-growth.py, JOINED_LATER)
+  const DOTS = data.dots.map((d, i) => { const s = slotOf(d[7], d[2], d[9]), a = d[10] ? slotOf(d[10], +String(d[10]).slice(0, 4), 0) : -Infinity;
+    return { i, lon: d[0], lat: d[1], y: Math.max(START, s, a), y0: s, late: !!d[11], c: d[3], st: d[4], sh: d[5], L: d[6], pid: d[8] || '', x: 0, yy: 0, hi: !WORLD && d[4] === 'US-HI' }; })
     .sort((a, b) => a.y - b.y);
+  const DOT_AT = new Map(DOTS.map((d) => [d.i, d])); // (by its place in the file: a place of the history drawn as it)
   const LIST = data.listings;
   const PIDX = new Map(pieces.map((g, i) => [g.properties.id, i]));
   for (const d of DOTS) d.pi = PIDX.get(d.pid);
@@ -463,14 +503,82 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     (d.away || (d.away = [])).push([st.y, nx ? nx.y : Infinity]);
   });
   const awayAt = (d) => !!d.away && d.away.some(([a, b]) => a <= Y && Y < b);
-  const FIRST = {}; // the year each state or province got its first center
-  for (const d of DOTS) if (d.st && (FIRST[d.st] == null || d.y0 < FIRST[d.st])) FIRST[d.st] = d.y0;
-  const NREG = 60; // 50 states and 10 provinces (Washington DC counted with the states it sits among, not on its own)
-  const regionsBy = (Y) => { let n = 0; for (const [r, y] of Object.entries(FIRST)) if (r !== 'US-DC' && Math.max(START, y) <= Y) n++; return n; };
+  // the year each state or province (each country, on the world's map) was reached: when the first shliach came, not only
+  // its first center listed today (owner, Dec 23: "states not being shaded when the first shliach came"): its first
+  // center, or what came before it, data.first: a flagship or first place of the history (Nashville's Sherith Israel,
+  // 1949), a place of the history there (Chicago's yeshiva of Kislev 5701), a Rebbe's seat, or the year the Kinus
+  // HaShluchim's roll call gives a country's shlichus (scripts/build-growth.py)
+  const FIRST = {}, FIRST_BY = {};
+  for (const d of DOTS) if (d.st && !d.late && (FIRST[d.st] == null || d.y0 < FIRST[d.st])) { FIRST[d.st] = d.y0; FIRST_BY[d.st] = { kind: 'dot', d }; }
+  for (const [r, [iso, heb, kind, ref, label]] of Object.entries(data.first || {})) {
+    const y = slotOf(iso, +String(iso).slice(0, 4), heb);
+    if (FIRST[r] == null || y < FIRST[r]) { FIRST[r] = y; FIRST_BY[r] = { kind, ref, label, y }; }
+  }
+  // what is counted: 50 states and 10 provinces (Washington DC counted with the states it sits among, not on its own), or
+  // the world's countries (the US and Canada one each); a "First in …" for each
+  const unitOf = (r) => (WORLD && /^(US|CA)-/.test(r) ? r.slice(0, 2) : r);
+  const UNIT = new Map();
+  for (const [r, y] of Object.entries(FIRST)) { if (!WORLD && r === 'US-DC') continue; const u = unitOf(r), k = Math.max(START, y); if (!UNIT.has(u) || k < UNIT.get(u)) UNIT.set(u, k); }
+  const regionsBy = (Y) => { let n = 0; for (const y of UNIT.values()) if (y <= Y) n++; return n; };
   const perYear = new Map(); for (const d of DOTS) perYear.set(d.y, (perYear.get(d.y) || 0) + 1);
   const cum = new Map(); { let n = 0; for (let y = START; y <= NOW; y++) { n += perYear.get(y) || 0; cum.set(y, n); } }
-  const firstsIn = new Map(); for (const [r, y] of Object.entries(FIRST)) { const k = Math.max(START, y); if (r !== 'US-DC') (firstsIn.get(k) || firstsIn.set(k, []).get(k)).push(r); }
-  const stateName = (r) => { const t = HE && he && he.areas && he.areas[r]; if (t) return t; const g = pieces.find((x) => x.properties.state === r); return g ? g.properties.name : r; };
+  const firstsIn = new Map(); for (const [u, k] of UNIT) (firstsIn.get(k) || firstsIn.set(k, []).get(k)).push(u);
+  const flashIn = new Map(); for (const [r, y] of Object.entries(FIRST)) { const k = Math.max(START, y); (flashIn.get(k) || flashIn.set(k, []).get(k)).push(r); }
+  // a state's, province's or country's name (the world's: its area's; Israel's held ground isn't Israel's name)
+  const AREA_NAME = new Map();
+  if (WORLD) for (const g of REG.geometries) { if (!g.properties.held && !AREA_NAME.has(g.properties.r)) AREA_NAME.set(g.properties.r, g.properties.name); }
+  else for (const g of pieces) if (!AREA_NAME.has(g.properties.state)) AREA_NAME.set(g.properties.state, g.properties.name);
+  const WHOLE = { US: ['the United States', 'ארצות הברית'], CA: ['Canada', 'קנדה'] };
+  // (Australia and Mexico: the main map has them by state, so their Hebrew names as a whole are here)
+  const HE_WHOLE = { AUS: 'אוסטרליה', MEX: 'מקסיקו' };
+  const stateName = (r) => { if (WHOLE[r] && WORLD) return L(WHOLE[r][0], WHOLE[r][1]); const t = HE && ((he && he.areas && he.areas[r]) || HE_WHOLE[r]); if (t) return t; return AREA_NAME.get(r) || r; };
+  // ("First in the United Kingdom": in English, a country that takes "the"; the states' islands don't)
+  const THE = /^(United |Republic |Democratic |Central African|Czech Republic|Dominican Republic|Netherlands|Philippines|Bahamas|Gambia|Maldives|Seychelles|Comoros|Isle of )|( Virgin| Cayman| Faroe| Falkland| Marshall| Solomon| Mariana| Pitcairn| Caicos) Islands$/;
+  const inName = (r) => { const n = stateName(r); return !HE && !r.startsWith('US-') && !r.startsWith('CA-') && THE.test(n) ? `the ${n}` : n; };
+
+  // ---------- the history's places (data/history-records.json, most from veyadata.org): the yeshivas, the shluchim, the
+  // network's schools and the rest that were there for a while, each from its start to its end (owner, Dec 11: the Morocco
+  // schools appearing and disappearing). Faded where its end is not known: closed between two dates, faded between them;
+  // an end that is only a stand-in (his passing), solid five years and faded until it; none, solid five years, faded five
+  // more. A place at a center already there, or founded with it, is that center's dot, and one a flagship marks that
+  // flagship (not drawn twice). The network: a line from each to the one that ran it (owner, Dec 11: "obviously the
+  // network needs to be shown in some sort of way") ----------
+  const HK = data.historyKeys || [];
+  const slotS = (iso, heb) => (iso ? slotOf(iso, +String(iso).slice(0, 4), heb) : null);
+  const MARKS = (data.history || []).map((row) => {
+    const m = Object.fromEntries(HK.map((k, j) => [k, row[j]]));
+    const s = slotS(m.s, m.sh), e = m.e ? slotS(m.e, m.eh) : null, ea = m.ea ? slotS(m.ea, 0) : null, f = m.f || '';
+    let solid, gone; // (the last year solid, the last year there)
+    if (f.includes('o')) solid = gone = Infinity;
+    else if (e != null && ea != null) { solid = Math.max(s, ea); gone = Math.max(solid, e); }
+    else if (e != null && f.includes('p')) { solid = Math.min(e, s + 5); gone = Math.max(s, e); }
+    else if (e != null) solid = gone = Math.max(s, e);
+    else { solid = s + 5; gone = s + 10; }
+    return { id: m.id, lon: m.lon, lat: m.lat, s, solid, gone, e, ea, f, k: m.k, t: m.t || '', w: m.w || [], sb: m.sb || '', p: m.p || '', pl: m.pl || '', plh: m.plh || '',
+      r: m.r || '', hd: m.hd >= 0 ? DOT_AT.get(m.hd) || null : null, hf: m.hf ? slotS(m.hf, 0) : null, v: !!m.v, x: 0, yy: 0, placed: m.lat != null && !f.includes('r') };
+  }).filter((m) => m.s != null).sort((a, b) => a.s - b.s);
+  const MARK_BY = new Map(MARKS.map((m) => [m.id, m]));
+  const markAt = (m, Y) => (m.s > Y || Y > m.gone ? 0 : Y > m.solid ? 1 : 2); // (0 not there, 1 faded, 2 there)
+  // (drawn as itself: not its center's dot or a flagship)
+  const markOwn = (m, Y) => !(m.hf != null && m.hf <= Y) && !(m.hd && m.hd.y <= Y);
+  const markShown = (m, Y) => m.placed && markOwn(m, Y) && markAt(m, Y) > 0;
+  const marksThen = (Y) => MARKS.reduce((n, m) => n + (markAt(m, Y) > 0 && markOwn(m, Y) ? 1 : 0), 0);
+  // the network that year: [a place, the one that ran it, 2 both there or 1 one faded]
+  function netLines(Y) {
+    const out = [];
+    for (const m of MARKS) {
+      if (m.s > Y) break;
+      if (!m.placed || !m.p) continue;
+      const a = markAt(m, Y); if (!a) continue;
+      const q = MARK_BY.get(m.p); if (!q || !q.placed) continue;
+      const b = markAt(q, Y); if (b) out.push([m, q, Math.min(a, b)]);
+    }
+    return out;
+  }
+  const marksPer = new Map(); for (const m of MARKS) { const k = Math.max(START, m.s); marksPer.set(k, (marksPer.get(k) || 0) + 1); }
+  // the Rebbe's seat: where each sat while he led (data/history-lives.json), the year's the last he came to by then
+  const SEATS = (data.seats || []).map(([a, b, name, nhe, lon, lat, who]) => ({ a: slotS(a, 0), b: b ? slotS(b, 0) : Infinity, name, nhe, lon, lat, who, x: 0, yy: 0 }));
+  const seatAt = (Y) => { let s = null; for (const x of SEATS) if (x.a <= Y && Y <= x.b) s = x; return s; };
   const heName = (n) => (HE && he && he.centers && he.centers[n]) || n;
   const heCity = (n) => (HE && he && he.cities && he.cities[n]) || n;
   const SH = new Map(sfile.shetachim.map((s) => [s.id, s]));
@@ -726,7 +834,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   // ---------- drawing ----------
   const stage = $('#stage'), base = $('#map'), over = $('#over');
   const bctx = base.getContext('2d'), octx = over.getContext('2d');
-  stage.setAttribute('aria-label', L("Map of Chabad's centers in the US and Canada by year", 'מפת מוסדות חב״ד בארה״ב ובקנדה לפי שנה'));
+  stage.setAttribute('aria-label', WORLD ? L("Map of Chabad's centers around the world by year", 'מפת מוסדות חב״ד בעולם לפי שנה') : L("Map of Chabad's centers in the US and Canada by year", 'מפת מוסדות חב״ד בארה״ב ובקנדה לפי שנה'));
   const GEOMS = [...pieces, ...outside], NP = pieces.length, NA = topo.arcs.length;
   for (const g of GEOMS) g.rings = g.type === 'Polygon' ? g.arcs : g.type === 'MultiPolygon' ? g.arcs.flat() : [];
   const sideA = new Int32Array(NA).fill(-1), sideB = new Int32Array(NA).fill(-1), arcHI = new Uint8Array(NA);
@@ -739,7 +847,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   let T = d3.zoomIdentity;
   const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
   let COL = {};
-  const palette = () => { COL = Object.fromEntries(['--bg', '--land', '--land-edge', '--line', '--state-line', '--reached', '--reached-new', '--dot', '--dot-halo', '--pop', '--star', '--star-edge', '--bar-past', '--bar-future', '--muted', '--ink', '--accent', '--halo', '--pick-fill', '--name-ink'].map((n) => [n.slice(2), css(n)])); };
+  const palette = () => { COL = Object.fromEntries(['--bg', '--land', '--land-edge', '--line', '--state-line', '--reached', '--reached-new', '--dot', '--dot-halo', '--pop', '--star', '--star-edge', '--bar-past', '--bar-future', '--muted', '--ink', '--accent', '--halo', '--pick-fill', '--name-ink', '--mark', '--mark-edge', '--net', '--reached-w'].map((n) => [n.slice(2), css(n)])); };
 
   function thin(r, tol) {
     const n = r.length >> 1; if (n <= 2) return r;
@@ -789,12 +897,40 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     const p = new Path2D(); for (const [j, k] of n) if (k === 1 && PA[l][j] && PA[l][j].length) addArc(p, PA[l][j]); return p;
   });
   const statePath = (r, l) => cached(`sf${l}|${r}`, () => { const p = new Path2D(); pieces.forEach((g) => { if (g.properties.state === r) for (const ring of g.rings) addRing(p, ring, PA[l]); }); return p; });
+  // the world's shapes, drawn once for each size of the window (the land, each area, the borders, Israel's held ground's
+  // dashed line, the coast, the globe's edge)
+  let WP = null;
+  function worldPaths() {
+    const draw = (geo, p = new Path2D()) => { d3.geoPath(proj, p)(geo); return p; };
+    const land = new Path2D(), byR = new Map();
+    for (const f of RF) { const r = f.properties.r; draw(f, land); draw(f, byR.get(r) || byR.set(r, new Path2D()).get(r)); }
+    WP = { land, byR, borders: draw(MESH.borders), held: draw(MESH.held), coast: draw(MESH.coast), sphere: draw({ type: 'Sphere' }) };
+  }
+  // the area under a point: a state or province (the US and Canada's states), a country or a state (the world)
+  function regionAtPoint(mx, my) {
+    const px = (mx - T.x) / T.k, py = (my - T.y) / T.k, l = levelFor(T.k);
+    bctx.save(); bctx.setTransform(1, 0, 0, 1, 0, 0);
+    let hit = null;
+    if (WORLD) { for (const [r, p] of WP.byR) if (bctx.isPointInPath(p, px, py)) { hit = r; break; } }
+    else for (const r of STATES) if (bctx.isPointInPath(statePath(r, l), px, py)) { hit = r; break; }
+    bctx.restore(); return hit;
+  }
 
   function layout() {
     W = innerWidth; H = innerHeight; DPR = Math.min(window.devicePixelRatio || 1, 2.5);
     for (const cv of [base, over]) { cv.width = Math.max(1, Math.round(W * DPR)); cv.height = Math.max(1, Math.round(H * DPR)); }
     const narrow = W < 700;
     const top = narrow ? 128 : 70, bottom = narrow ? 140 : 100, pad = narrow ? 4 : 24;
+    if (WORLD) {
+      // (the world as on the main map's World view: Natural Earth, Europe and Africa in the middle)
+      proj = d3.geoNaturalEarth1().rotate([-11, 0]).precision(0.3);
+      proj.fitExtent([[pad, narrow ? 150 : top], [W - pad, H - bottom]], { type: 'FeatureCollection', features: RF });
+      projHI = proj; BOX = null; CACHE.clear(); worldPaths();
+      for (const d of DOTS) { const q = proj([d.lon, d.lat]) || [-99, -99]; d.x = q[0]; d.yy = q[1]; }
+      for (const m of [...MARKS, ...SEATS]) { if (m.lat == null) continue; const q = proj([m.lon, m.lat]) || [-99, -99]; m.x = q[0]; m.yy = q[1]; }
+      drawHist(); drawBase(); drawOver();
+      return;
+    }
     const fc = (gs) => ({ type: 'FeatureCollection', features: gs.map((g) => topojson.feature(topo, g)) });
     const lower48 = mainGeoms.filter((g) => g.properties.country === 'US' && g.properties.state !== 'US-AK');
     // the map fitted to where the centers are: the lower 48 and the south of Canada up to the 55th parallel (Alaska and
@@ -816,6 +952,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     BOX = { x: boxX, y: boxY, w: bw, h: boxH };
     projectArcs(); CACHE.clear();
     for (const d of DOTS) { const q = (d.hi ? projHI : proj)([d.lon, d.lat]) || [-99, -99]; d.x = q[0]; d.yy = q[1]; }
+    for (const m of [...MARKS, ...SEATS]) { if (m.lat == null) continue; const q = (m.lat < 25 && m.lon < -150 ? projHI : proj)([m.lon, m.lat]) || [-99, -99]; m.x = q[0]; m.yy = q[1]; }
     drawHist(); drawBase(); drawOver();
   }
 
@@ -891,10 +1028,13 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   // be an option to turn off milestones")
   let MS = (() => { const q = Q.get('ms'); if (q === '1' || q === '0') return q === '1'; try { const v = localStorage.getItem('growth-ms'); return v == null ? true : v === '1'; } catch (e) { return true; } })();
   let VIEW = (() => { const q = Q.get('view'); if (q === 'streets' || q === 'political') return q; try { return localStorage.getItem('growth-view') || 'streets'; } catch (e) { return 'streets'; } })();
-  let MODE = (() => { const q = Q.get('base'); if (q === 'states' || q === 'shetachim') return q; try { return localStorage.getItem('growth-base') || 'shetachim'; } catch (e) { return 'shetachim'; } })();
-  let Y = (() => { const q = +Q.get('year'); return q >= START && q <= NOW ? q : NOW; })();
+  // (the world has no shetachim of the history's: its areas are its states and countries)
+  let MODE = WORLD ? 'states' : (() => { const q = Q.get('base'); if (q === 'states' || q === 'shetachim') return q; try { return localStorage.getItem('growth-base') || 'shetachim'; } catch (e) { return 'shetachim'; } })();
+  let Y = (() => { const q = +Q.get('year'); return q ? Math.max(START, Math.min(NOW, q)) : NOW; })();
   let playing = false, speed = 1, timer = null, selected = null;
   let pick = null; // a shetach or a flagship picked (its card as on the history page): { sid, flag }
+  let other = null; // a place of the history, a Rebbe's seat or an area picked: { mark } | { seat } | { region }
+  let SEAT_AT = null; // the seat's star where it was drawn
   let FLAGS = []; // the flagships (or first places) on the plain map, where they were drawn
   const pops = []; // the centers appearing: { d, t0 }
   const regionFlash = new Map(); // a state or province reached: its fill eases in
@@ -906,6 +1046,21 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     bctx.setTransform(1, 0, 0, 1, 0, 0);
     bctx.fillStyle = COL.bg; bctx.fillRect(0, 0, base.width, base.height);
     bctx.setTransform(DPR * k, 0, 0, DPR * k, DPR * T.x, DPR * T.y);
+    if (WORLD) { // the globe's edge, the land, the areas reached, their borders (Israel's held ground's dashed), the coast
+      bctx.strokeStyle = COL['land-edge']; bctx.lineWidth = 0.8 / k; bctx.stroke(WP.sphere);
+      bctx.fillStyle = COL.land; bctx.fill(WP.land);
+      for (const [r, y] of Object.entries(FIRST)) {
+        if (Math.max(START, y) > Y) continue;
+        const p = WP.byR.get(r); if (!p) continue;
+        const f = regionFlash.get(r); let col = COL['reached-w'];
+        if (f) { const t = Math.min(1, (now - f) / 1600); col = d3.interpolateRgb(COL['reached-new'], COL['reached-w'])(d3.easeCubicIn(t)); bctx.globalAlpha = Math.min(1, (now - f) / 260); }
+        bctx.fillStyle = col; bctx.fill(p); bctx.globalAlpha = 1;
+      }
+      bctx.lineJoin = 'round'; bctx.strokeStyle = COL['state-line']; bctx.lineWidth = 0.6 / k; bctx.stroke(WP.borders);
+      bctx.setLineDash([2.5 / k, 2 / k]); bctx.stroke(WP.held); bctx.setLineDash([]);
+      bctx.strokeStyle = COL['land-edge']; bctx.lineWidth = 0.6 / k; bctx.stroke(WP.coast);
+      return;
+    }
     if (BOX) { // Hawaii's box
       bctx.save(); bctx.strokeStyle = COL['land-edge']; bctx.lineWidth = 1 / k; bctx.setLineDash([3 / k, 3 / k]);
       const r = 6; bctx.beginPath(); bctx.roundRect ? bctx.roundRect(BOX.x, BOX.y, BOX.w, BOX.h, r) : bctx.rect(BOX.x, BOX.y, BOX.w, BOX.h); bctx.stroke(); bctx.restore();
@@ -931,13 +1086,50 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.45 : r; ctx.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); }
     ctx.closePath();
   }
+  // a place of the history (purple, the centers' size): a shliach a ring, a school of a network a small diamond, a network
+  // a dot in a ring, a yeshiva or anything else a dot; faded (st 1) where it may already have closed
+  function drawMark(ctx, m, x, y, st, r) {
+    ctx.globalAlpha = st === 2 ? 1 : 0.4; ctx.lineJoin = 'round';
+    if (m.k === 's') {
+      ctx.beginPath(); ctx.arc(x, y, r * 1.05, 0, 2 * Math.PI);
+      ctx.lineWidth = 3; ctx.strokeStyle = COL['mark-edge']; ctx.stroke(); ctx.lineWidth = 1.6; ctx.strokeStyle = COL.mark; ctx.stroke();
+      ctx.globalAlpha = 1; return;
+    }
+    ctx.beginPath();
+    if (m.k === 'n') { const q = r * 1.15; ctx.moveTo(x, y - q); ctx.lineTo(x + q, y); ctx.lineTo(x, y + q); ctx.lineTo(x - q, y); ctx.closePath(); }
+    else ctx.arc(x, y, m.k === 'w' ? r * 1.15 : r, 0, 2 * Math.PI);
+    ctx.fillStyle = COL.mark; ctx.strokeStyle = COL['mark-edge']; ctx.lineWidth = 0.9; ctx.stroke(); ctx.fill();
+    if (m.k === 'w') { ctx.beginPath(); ctx.arc(x, y, r * 2.1, 0, 2 * Math.PI); ctx.lineWidth = 1.3; ctx.strokeStyle = COL.mark; ctx.stroke(); }
+    ctx.globalAlpha = 1;
+  }
   let dotR = 2.3;
   function drawOver() {
     const now = performance.now();
     octx.setTransform(DPR, 0, 0, DPR, 0, 0);
     octx.clearRect(0, 0, W, H);
-    const k = T.k, small = W < 700; dotR = Math.min(4.4, (small ? 1.9 : 2.35) + 0.5 * Math.log2(Math.max(1, k)));
+    const k = T.k, small = W < 700; dotR = Math.min(4.4, (WORLD ? (small ? 1.5 : 1.8) : small ? 1.9 : 2.35) + 0.5 * Math.log2(Math.max(1, k)));
     const sx = (d) => d.x * k + T.x, sy = (d) => d.yy * k + T.y;
+    // the area picked: its outline
+    if (other && other.region) {
+      octx.setTransform(DPR * k, 0, 0, DPR * k, DPR * T.x, DPR * T.y);
+      const p = WORLD ? WP.byR.get(other.region) : statePath(other.region, levelFor(k));
+      if (p) { octx.fillStyle = COL['pick-fill']; octx.fill(p); octx.strokeStyle = COL.accent; octx.lineWidth = 1.6 / k; octx.lineJoin = 'round'; octx.stroke(p); }
+      octx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    }
+    // the network's lines (each place to the one that ran it), then the history's places, under the centers
+    if (MARKS.length) {
+      octx.strokeStyle = COL.net; octx.lineWidth = Math.min(1.4, 0.8 + 0.15 * Math.log2(Math.max(1, k)));
+      for (const [a, b, st] of netLines(Y)) { octx.globalAlpha = st === 2 ? 1 : 0.45; octx.beginPath(); octx.moveTo(sx(a), sy(a)); octx.lineTo(sx(b), sy(b)); octx.stroke(); }
+      octx.globalAlpha = 1;
+      for (const m of MARKS) {
+        if (m.s > Y) break;
+        if (!markShown(m, Y)) continue;
+        if (pops.length && m.s === Y && pops.some((p) => p.d === m && now - p.t0 < 700)) continue;
+        const x = sx(m), y = sy(m); if (x < -8 || y < -8 || x > W + 8 || y > H + 8) continue;
+        drawMark(octx, m, x, y, markAt(m, Y), dotR);
+      }
+      octx.globalAlpha = 1;
+    }
     // the centers
     octx.fillStyle = COL.dot; octx.strokeStyle = COL['dot-halo']; octx.lineWidth = 0.9;
     octx.beginPath();
@@ -956,9 +1148,11 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
       if (t < 0) continue;
       const x = sx(p.d), y = sy(p.d);
       const ring = d3.easeCubicOut(t);
-      octx.globalAlpha = (1 - t) * 0.9; octx.strokeStyle = COL.pop; octx.lineWidth = 1.6 * (1 - t) + 0.4;
+      // (a place of the history: its own colour, and it grows in as itself)
+      octx.globalAlpha = (1 - t) * 0.9; octx.strokeStyle = p.mark ? COL.mark : COL.pop; octx.lineWidth = 1.6 * (1 - t) + 0.4;
       octx.beginPath(); octx.arc(x, y, dotR + 12 * ring, 0, 2 * Math.PI); octx.stroke();
       const g = Math.min(1, t / 0.5), r = dotR * (1 + 0.9 * Math.sin(Math.PI * Math.min(1, g)) * (1 - t));
+      if (p.mark) { octx.globalAlpha = 1; drawMark(octx, p.d, x, y, 2, r * d3.easeBackOut(g)); continue; }
       octx.globalAlpha = 1; octx.fillStyle = t < 0.55 ? COL.pop : COL.dot; octx.strokeStyle = COL['dot-halo']; octx.lineWidth = 0.9;
       octx.beginPath(); octx.arc(x, y, r * d3.easeBackOut(g), 0, 2 * Math.PI); octx.stroke(); octx.fill();
     }
@@ -980,6 +1174,21 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
         octx.fillStyle = COL.star; octx.strokeStyle = COL['star-edge']; octx.lineWidth = 0.8; octx.lineJoin = 'round'; octx.fill(); octx.stroke();
         if (pick && pick.flag && pick.sid === f.sid) { octx.strokeStyle = COL.ink; octx.lineWidth = 1.6; octx.beginPath(); octx.arc(f.x, f.y, f.r + 4, 0, 2 * Math.PI); octx.stroke(); }
       }
+      // the Rebbe's seat that year: a star as 770's (where 770's own star is, that one)
+      const se = seatAt(Y); SEAT_AT = null;
+      if (se) {
+        const x = sx(se), y = sy(se), r = R * 1.55;
+        if (!FLAGS.some((f) => f.big && Math.abs(f.x - x) < 4 && Math.abs(f.y - y) < 4)) {
+          star(octx, x, y, r); octx.fillStyle = COL.star; octx.strokeStyle = COL['star-edge']; octx.lineWidth = 0.8; octx.lineJoin = 'round'; octx.fill(); octx.stroke();
+          SEAT_AT = { se, x, y, r };
+          if (other && other.seat === se) { octx.strokeStyle = COL.ink; octx.lineWidth = 1.6; octx.beginPath(); octx.arc(x, y, r + 4, 0, 2 * Math.PI); octx.stroke(); }
+        }
+      }
+    }
+    // a place of the history picked
+    if (other && other.mark && other.mark.placed) {
+      const x = sx(other.mark), y = sy(other.mark);
+      octx.strokeStyle = COL.ink; octx.lineWidth = 1.6; octx.beginPath(); octx.arc(x, y, dotR + 4.5, 0, 2 * Math.PI); octx.stroke();
     }
     // the shetachim's names that year (Shetachim), as on the history page
     if (MODE === 'shetachim') drawNames(octx, k);
@@ -994,10 +1203,12 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   const fmt = new Intl.NumberFormat(HE ? 'he' : 'en');
   function showYear(animate) {
     const ye = $('#year'); ye.textContent = yearText(Y); ye.dir = HE && HY ? 'rtl' : 'ltr';
-    const n = cum.get(Y) || 0, r = regionsBy(Y);
-    $('#count').innerHTML = HE
-      ? `<b>${fmt.format(n)}</b> מוסדות · <b>${r}</b> מדינות`
-      : `<b>${fmt.format(n)}</b> ${n === 1 ? 'center' : 'centers'} · <b>${r}</b> ${r === 1 ? 'state' : 'states'}`;
+    const n = cum.get(Y) || 0, r = regionsBy(Y), m = marksThen(Y);
+    // (and the history's places there that year, apart: they're not today's centers)
+    $('#count').innerHTML = (HE
+      ? `<b>${fmt.format(n)}</b> מוסדות · <b>${r}</b> ${WORLD ? 'ארצות' : 'מדינות'}`
+      : `<b>${fmt.format(n)}</b> ${n === 1 ? 'center' : 'centers'} · <b>${r}</b> ${WORLD ? (r === 1 ? 'country' : 'countries') : r === 1 ? 'state' : 'states'}`)
+      + (m ? `<span class="more"><i></i>${HE ? `<b>${fmt.format(m)}</b> ישיבות, שלוחים ובתי ספר של אז` : `<b>${fmt.format(m)}</b> ${m === 1 ? 'yeshiva, shliach or school' : 'yeshivas, shluchim & schools'} of the time`}</span>` : '');
     const sl = $('#slider'); sl.value = Y; sl.style.setProperty('--p', `${(100 * (Y - START)) / (NOW - START)}%`);
     drawHist();
     if (animate) {
@@ -1007,9 +1218,11 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
       if (MS) {
         const fresh = DOTS.filter((d) => d.y === Y && !(d.away && awayAt(d)));
         fresh.forEach((d, i) => pops.push({ d, t0: now + Math.min(600, i * (600 / Math.max(1, fresh.length))) }));
+        const freshM = MARKS.filter((m) => Math.max(START, m.s) === Y && markShown(m, Y));
+        freshM.forEach((d, i) => pops.push({ d, mark: true, t0: now + Math.min(600, i * (600 / Math.max(1, freshM.length))) }));
         for (const reg of firstsIn.get(Y) || []) addFirst(reg);
       }
-      for (const reg of firstsIn.get(Y) || []) regionFlash.set(reg, now);
+      for (const reg of flashIn.get(Y) || []) regionFlash.set(reg, now);
       kick();
     }
   }
@@ -1017,7 +1230,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     const box = $('#firsts'), el = document.createElement('div');
     el.className = 'first';
     el.innerHTML = `<svg viewBox="0 0 24 24"><path d="M12 2 14.9 8.6 22 9.3l-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.3l7.1-.7z"/></svg><span></span>`;
-    el.querySelector('span').textContent = L(`First in ${stateName(reg)}`, `הראשון ב${stateName(reg)}`);
+    el.querySelector('span').textContent = L(`First in ${inName(reg)}`, `הראשון ב${stateName(reg)}`);
     box.prepend(el);
     while (box.children.length > 4) box.lastElementChild.remove();
     setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 520); }, playing ? 2600 / speed + 600 : 3200);
@@ -1029,18 +1242,20 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     const dpr = DPR; if (histCv.width !== Math.round(w * dpr)) { histCv.width = Math.round(w * dpr); histCv.height = Math.round(h * dpr); }
     hctx.setTransform(dpr, 0, 0, dpr, 0, 0); hctx.clearRect(0, 0, w, h);
     const n = NOW - START + 1, pad = 9, bw = (w - 2 * pad) / n; let max = 0;
-    for (let y = START; y <= NOW; y++) max = Math.max(max, perYear.get(y) || 0);
+    for (let y = START; y <= NOW; y++) max = Math.max(max, (perYear.get(y) || 0) + (marksPer.get(y) || 0));
+    // (the history's places that began that year on top of the centers, in their purple)
     for (let y = START; y <= NOW; y++) {
-      const v = perYear.get(y) || 0; if (!v) continue;
-      const bh = Math.max(1.5, (h - 2) * Math.sqrt(v / max));
-      hctx.fillStyle = y <= Y ? COL['bar-past'] : COL['bar-future']; hctx.globalAlpha = y === Y ? 1 : y <= Y ? 0.55 : 0.9;
-      hctx.fillRect(pad + (y - START) * bw + bw * 0.12, h - bh, Math.max(1, bw * 0.76), bh);
+      const v = perYear.get(y) || 0, mv = marksPer.get(y) || 0; if (!v && !mv) continue;
+      const bh = Math.max(1.5, (h - 2) * Math.sqrt((v + mv) / max)), vh = v ? Math.max(1.5, bh * v / (v + mv)) : 0, x = pad + (y - START) * bw + bw * 0.12, bwid = Math.max(1, bw * 0.76);
+      hctx.globalAlpha = y === Y ? 1 : y <= Y ? 0.55 : 0.9;
+      if (vh) { hctx.fillStyle = y <= Y ? COL['bar-past'] : COL['bar-future']; hctx.fillRect(x, h - vh, bwid, vh); }
+      if (bh > vh) { hctx.fillStyle = y <= Y ? COL.mark : COL['bar-future']; hctx.fillRect(x, h - bh, bwid, bh - vh); }
     }
     hctx.globalAlpha = 1;
   }
   function ticks() {
     const t = $('#ticks'); t.innerHTML = '';
-    for (let y = 1950; y <= NOW; y += W < 560 ? 20 : 10) { const s = document.createElement('span'); s.textContent = HY ? (HE ? gem((y + 3760) % 1000) : String(y + 3760)) : HE ? y : `’${String(y).slice(2)}`; s.style.left = `${(100 * (y - START)) / (NOW - START)}%`; t.appendChild(s); }
+    for (let y = WORLD ? 1900 : 1950; y <= NOW; y += WORLD ? (W < 560 ? 40 : 20) : W < 560 ? 20 : 10) { const s = document.createElement('span'); s.textContent = HY ? (HE ? gem((y + 3760) % 1000) : String(y + 3760)) : HE ? y : `’${String(y).slice(2)}`; s.style.left = `${(100 * (y - START)) / (NOW - START)}%`; t.appendChild(s); }
   }
 
   // ---------- the animation loop: runs only while something moves ----------
@@ -1064,8 +1279,8 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     if (MODE === 'states') needBase = true;
     showYear(animate && Y === prev + 1);
     needBase = true; kick(); glYear();
-    if (pick) showPick(); else if (selected) { if (selected.y > Y) closeCard(); else showCenter(); }
-    try { history.replaceState(null, '', `?${new URLSearchParams({ ...Object.fromEntries(Q), year: Y, base: MODE, view: VIEW })}`); } catch (e) {}
+    if (pick) showPick(); else if (other) showOther(); else if (selected) { if (selected.y > Y) closeCard(); else showCenter(); }
+    try { history.replaceState(null, '', `?${new URLSearchParams({ ...Object.fromEntries(Q), year: Y, ...(WORLD ? {} : { base: MODE }), view: VIEW })}`); } catch (e) {}
   }
 
   // ---------- play ----------
@@ -1080,7 +1295,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     if (!playing) return;
     if (Y >= NOW) { setPlaying(false); return; }
     setYear(Y + 1, true);
-    const n = perYear.get(Y) || 0;
+    const n = (perYear.get(Y) || 0) + (marksPer.get(Y) || 0) + (firstsIn.has(Y) ? 1 : 0);
     timer = setTimeout(step, (n ? 900 : 380) / speed);
   }
   $('#play').addEventListener('click', () => setPlaying(!playing));
@@ -1102,9 +1317,11 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   // ---------- the backgrounds ----------
   const segBtns = [...document.querySelectorAll('#mode button')];
   segBtns[0].textContent = L('Shetachim', 'שטחים'); segBtns[1].textContent = L('States & provinces', 'מדינות ופרובינציות');
+  if (WORLD) $('#mode').hidden = true; // (the world: its countries, and the US's and Canada's states, only)
   function setMode(m) {
+    if (WORLD) m = 'states';
     MODE = m; segBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.m === m)));
-    try { localStorage.setItem('growth-base', m); } catch (e) {}
+    if (!WORLD) try { localStorage.setItem('growth-base', m); } catch (e) {}
     needBase = true; kick(); glKey = null; glYear(); glSel();
   }
   segBtns.forEach((b) => b.addEventListener('click', () => setMode(b.dataset.m)));
@@ -1135,6 +1352,13 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   $('#lang').textContent = HE ? 'EN' : 'עב';
   $('#lang').addEventListener('click', () => { const u = new URL(location.href); u.searchParams.set('lang', HE ? 'en' : 'he'); u.searchParams.set('year', Y); u.searchParams.set('base', MODE); u.searchParams.set('view', VIEW); location.href = u.toString(); });
   $('#home').setAttribute('aria-label', L('The map', 'המפה'));
+  // the US and Canada, or the whole world: the other one, at the same year (as near as it goes) and on the same map
+  const scopeA = $('#scope');
+  scopeA.querySelector('.lbl').textContent = WORLD ? L('US & Canada', 'ארה״ב וקנדה') : L('World', 'העולם');
+  scopeA.setAttribute('aria-label', WORLD ? L('The US and Canada', 'ארה״ב וקנדה') : L('The whole world', 'העולם כולו'));
+  scopeA.title = scopeA.getAttribute('aria-label');
+  scopeA.addEventListener('click', (e) => { e.preventDefault(); const u = new URL(location.href); if (WORLD) u.searchParams.delete('scope'); else u.searchParams.set('scope', 'world');
+    u.searchParams.set('year', Y); u.searchParams.set('view', VIEW); u.searchParams.delete('base'); location.href = u.toString(); });
   $('#speed').setAttribute('aria-label', L('Speed', 'מהירות'));
 
   // ---------- the card: what is at a dot ----------
@@ -1225,7 +1449,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   }
   // a shetach or a flagship: its card as on the history page (its name that year, its head and his photo, its vaad, its
   // flagship or first place; 770's as the world headquarters), and here how many centers it had by then
-  function openPick(sid, flag) { selected = null; pick = { sid, flag }; $('#card').dataset.html = ''; showPick(); reveal(); }
+  function openPick(sid, flag) { selected = null; other = null; pick = { sid, flag }; $('#card').dataset.html = ''; showPick(); reveal(); }
   function showPick() {
     if (!pick) return;
     const c = config(Y), sid = pick.sid;
@@ -1257,13 +1481,123 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     card.className = 'hc'; card.hidden = false;
   }
   function openCard(d) {
-    selected = d; pick = null; $('#card').dataset.html = '';
+    selected = d; pick = null; other = null; $('#card').dataset.html = '';
     showCenter(); kick(); glSel(); reveal();
   }
-  function closeCard() { selected = null; pick = null; const card = $('#card'); card.hidden = true; card.className = ''; card.dataset.html = ''; kick(); glSel(); }
+  function closeCard() { selected = null; pick = null; other = null; const card = $('#card'); card.hidden = true; card.className = ''; card.dataset.html = ''; kick(); glSel(); }
+
+  // ---------- a place of the history, a Rebbe's seat, a state or country: their cards ----------
+  const KIND_M = { y: ['Yeshiva', 'ישיבה'], s: ['Shlichus', 'שליחות'], n: ["A school of the network", 'בית ספר ברשת'], i: ['Institution', 'מוסד'],
+    o: ['Organization', 'ארגון'], c: ['Community', 'קהילה'], w: ['Network', 'רשת'] };
+  // who sent him or set it up, as on the cards of 770 (זי״ע after both Rebbeim: owner, Nov 24)
+  const SENT = { 'the Rebbe Rayatz': ['the Frierdiker Rebbe', 'כ״ק אדמו״ר מוהריי״צ', 1], 'the Rebbe Rashab': ['the Rebbe Rashab', 'כ״ק אדמו״ר מוהרש״ב', 0], 'the Rebbe': ['the Rebbe', 'כ״ק אדמו״ר', 1] };
+  const sentHTML = (sb) => { const t = SENT[sb]; return t ? `${esc(L(t[0], t[1]))}${t[2] ? honor() : ''}` : esc(sb); };
+  // (a Hebrew name with its other spellings after a slash: the first; else the city's name in Hebrew, if we have it)
+  const placeOf = (m) => (HE ? (m.plh || (he && he.cities && he.cities[m.pl]) || m.pl).split(' / ')[0].trim() : m.pl || m.plh);
+  // the network in Morocco and its schools, written in English by the research: in Hebrew, their names as they were
+  const MOR_HE = 'אהלי יוסף יצחק ליובאוויטש';
+  function titleOf(m) {
+    if (HE && !/[\u0590-\u05ff]/.test(m.t.slice(0, 24))) {
+      if (m.id === 'mor-network') return [MOR_HE, 'רשת בתי הספר של חב״ד במרוקו: כחמישים בתי ספר בשנתה הראשונה, ובמשך הזמן מוסדות בכשבעים ערים, עיירות וכפרים (מרכזים בקזבלנקה, במקנס ובאגדיר). רובם נסגרו עם עליית יהודי מרוקו; בקזבלנקה היא פועלת עד היום'];
+      const place = m.plh && m.plh.split(' / ')[0].trim();
+      if (place && m.t.startsWith('Oholei Yosef Yitzchak Lubavitch school in ')) return [`${MOR_HE} ב${place}`, 'מבתי הספר של הרשת בערים, בעיירות ובכפרים'];
+    }
+    // (and in English, the yeshivas veyadata names in Hebrew: their name in English, the Hebrew under it)
+    if (!HE) { const y = /^("?אחי תמימים"?|תומכי תמימים|ישיבה קטנה) – /.exec(m.t), c = y && cityOf(m.pl);
+      if (c) return [`${{ 'תומכי תמימים': 'Tomchei Tmimim', 'ישיבה קטנה': 'Yeshiva Ketana' }[y[1]] || 'Achei Tmimim'} in ${c}`, m.t]; }
+    return splitTitle(m.t);
+  }
+  // (a city's name out of a place as the research gives it: "Pocking, Bavaria (DP camp)" Pocking, "ul. Południowa 25, Łódź" Łódź)
+  function cityOf(pl) {
+    const t = (pl || '').replace(/\s*\([^)]*\)/g, '').trim(); if (!t || /[\u0590-\u05ff]/.test(t)) return '';
+    const parts = t.split(', '); if (/\d|^ul\. /.test(parts[0])) return parts.length > 1 ? parts[parts.length - 1] : '';
+    return parts[0];
+  }
+  // (a long title, as the research wrote it: its first part the title, the rest under it)
+  function splitTitle(t) {
+    if (t.length <= 72) return [t, ''];
+    const m = /(, |; |: | \()/.exec(t.slice(18)); if (!m) return [t, ''];
+    const i = 18 + m.index, head = t.slice(0, i), rest = t.slice(i + (m[1] === ' (' ? 1 : m[1].length)).trim();
+    return head.length > 110 ? [t, ''] : [head, rest];
+  }
+  function markYears(m) {
+    const a = yearText(m.s);
+    if (m.f.includes('o')) return L(`Since ${a}`, `מאז ${a}`);
+    if (m.e != null && m.ea != null) return L(`${a} · closed between ${yearText(m.solid)} and ${yearText(m.gone)}`, `${a} · נסגר בין ${yearText(m.solid)} ${toYear(m.gone)}`);
+    if (m.e != null && m.f.includes('p')) return L(`${a} · until ${yearText(m.gone)} at the latest`, `${a} · עד ${yearText(m.gone)} לכל המאוחר`);
+    if (m.e != null) return m.gone > m.s ? `${a}–${yearText(m.gone)}` : a;
+    return L(`From ${a}`, `משנת ${a}`);
+  }
+  function markCard(m) {
+    const kind = KIND_M[m.k] || KIND_M.i, place = placeOf(m), [title, rest] = titleOf(m);
+    const kick = `<p class="cc-kick mark">${esc(L(kind[0], kind[1]))}${place ? ` · ${esc(place)}` : ''}</p>`;
+    const head = `<header class="cc-head" style="--t:var(--tile)"><div class="cc-htext">${kick}<h2 class="cc-title" dir="auto">${esc(title)}</h2>${rest ? `<p class="cc-desc" dir="auto">${esc(rest)}</p>` : ''}<p class="cc-sub">${esc(markYears(m))}</p></div></header>`;
+    const rows = [];
+    if (m.w.length) rows.push(`<div class="cc-flagrow"><span><span class="lbl">${esc(m.k === 's' ? (m.w.length > 1 ? L('Shluchim:', 'השלוחים:') : L('Shliach:', 'השליח:')) : L('People:', 'אישים:'))}</span> <bdi>${esc(m.w.join(', '))}</bdi></span></div>`);
+    if (m.sb) rows.push(`<div class="cc-flagrow"><span><span class="lbl">${esc(L('Sent by:', 'נשלח ע״י:'))}</span> ${sentHTML(m.sb)}</span></div>`);
+    const q = m.p && MARK_BY.get(m.p);
+    const qt = q && titleOf(q)[0];
+    if (q) rows.push(`<div class="cc-flagrow"><span><span class="lbl">${esc(L('Part of:', 'חלק מ:'))}</span> <button type="button" class="cc-link" data-mark="${esc(q.id)}" dir="auto">${esc(qt)}${placeOf(q) && !qt.includes(placeOf(q)) ? `, ${esc(placeOf(q))}` : ''}</button></span></div>`);
+    const kids = MARKS.filter((x) => x.p === m.id), now = kids.filter((x) => markAt(x, Y) > 0).length;
+    if (kids.length) rows.push(`<p class="cc-count">${HE ? `<b>${fmt.format(now)}</b> ממוסדותיה פעלו ${esc(inYear(Y))} (מתוך ${fmt.format(kids.length)})` : `<b>${fmt.format(now)}</b> of its ${fmt.format(kids.length)} places there in ${esc(yearText(Y))}`}</p>`);
+    // (credit, no link: owner, Nov 12, "absolutely not a link to the data source")
+    const credit = m.v ? `<p class="credit">${esc(L('From veyadata.org', 'מתוך וידעת (veyadata.org)'))}</p>` : '';
+    return `${head}${rows.length || credit ? `<div class="cc-body">${rows.join('')}${credit}</div>` : ''}`;
+  }
+  // the Rebbeim, for their seats (their portraits in img/rebbeim)
+  const RB = { 'alter-rebbe': ['The Alter Rebbe', 'כ״ק אדמו״ר הזקן', 'alter-rebbe'], 'mitteler-rebbe': ['The Mitteler Rebbe', 'כ״ק אדמו״ר האמצעי', 'mitteler-rebbe'],
+    'tzemach-tzedek': ['The Tzemach Tzedek', 'כ״ק אדמו״ר הצמח צדק', 'tzemach-tzedek'], maharash: ['The Rebbe Maharash', 'כ״ק אדמו״ר מהר״ש', 'rebbe-maharash'],
+    rashab: ['The Rebbe Rashab', 'כ״ק אדמו״ר מוהרש״ב', 'rebbe-rashab'], 'frierdiker-rebbe': ['The Frierdiker Rebbe', 'כ״ק אדמו״ר מוהריי״צ', 'frierdiker-rebbe'], 'the-rebbe': ['The Rebbe', 'כ״ק אדמו״ר', 'the-rebbe'] };
+  const HONORED = new Set(['frierdiker-rebbe', 'the-rebbe']);
+  function seatCard(se) {
+    const rb = RB[se.who] || [se.who, se.who, se.who], pic = `<span class="rb-pic" style="--w:64px"><img src="img/rebbeim/${esc(agedPic(rb[2], Y))}.jpg" alt="${esc(L(rb[0], rb[1]))}"></span>`;
+    const years = se.b === Infinity ? L(`Since ${yearText(se.a)}`, `מאז ${yearText(se.a)}`) : `${yearText(se.a)}–${yearText(se.b)}`;
+    return `<header class="hc-head"><span class="kicker kicker-world">${esc(L("The Rebbe's seat", 'מקום מושבו של הרבי'))}</span><h2 class="honor-h">${esc(HE ? se.nhe || se.name : se.name)}</h2></header>`
+      + `<div class="rebbe-row">${pic}<div class="rb-txt"><p class="rebbe">${esc(L(rb[0], rb[1]))}${HONORED.has(se.who) ? honor() : ''}</p><p class="meta">${esc(years)}</p></div></div>`;
+  }
+  // what reached a state or country first, and when
+  function firstWhat(r) {
+    const b = FIRST_BY[r]; if (!b) return '';
+    if (b.kind === 'dot') { const row = b.d.L.map((i) => LIST[i]).filter((x) => x[4]).sort((x, z) => sinceOf(x) - sinceOf(z))[0] || LIST[b.d.L[0]]; return [heName(row[1]), heCity(row[3])].filter(Boolean).join(', '); }
+    if (b.kind === 'f') { const list = (hist.flagships || {})[b.ref] || [], f = list.find((x) => { const st = startOf(x); return st && st.y === b.y; }) || list[0];
+      return f ? [(HE && f.nameHe) || f.name || f.where, f.city ? (HE && ((he && he.cities && he.cities[f.city]) || f.cityHe)) || f.city : ''].filter(Boolean).join(', ') : b.label; }
+    if (b.kind === 'h') { const m = MARK_BY.get(b.ref); if (!m) return b.label; const t = titleOf(m)[0]; return t.includes(placeOf(m)) ? t : `${t}, ${placeOf(m)}`; }
+    if (b.kind === 'b') { const rb = RB[b.ref], se = SEATS.find((x) => x.who === b.ref && (x.name === b.label)); return rb ? L(`${rb[0].replace(/^The /, 'the ')}'s seat, ${b.label}`, `מקום מושבו של ${rb[1]}, ${se ? se.nhe : b.label}`) : b.label; }
+    if (b.kind === 'r') return L("so the roll call at the Kinus HaShluchim gives it", 'לפי קריאת השמות בכינוס השלוחים');
+    return b.label || '';
+  }
+  function regionCard(r) {
+    const name = stateName(r), sub = WORLD ? (r.startsWith('US-') ? L('United States', 'ארצות הברית') : r.startsWith('CA-') ? L('Canada', 'קנדה') : '') : '';
+    const y = FIRST[r], what = firstWhat(r);
+    const line = y == null ? `<div class="cc-flagrow"><span class="lbl">${esc(L('No center on the map yet', 'עוד אין מוסד במפה'))}</span></div>`
+      : FIRST_BY[r] && FIRST_BY[r].kind === 'r' ? `<div class="cc-flagrow"><span class="lbl">${esc(L(`Shlichus here since ${yearText(y)}, by the roll call at the Kinus HaShluchim`, `שליחות כאן מאז ${yearText(y)}, לפי קריאת השמות בכינוס השלוחים`))}</span></div>`
+      : `<div class="cc-flagrow"><span><span class="lbl">${esc(L(`First, ${yearText(y)}:`, `לראשונה, ${inYear(y)}:`))}</span> <bdi>${esc(what)}</bdi></span></div>`;
+    const n = DOTS.reduce((a, d) => a + (d.st === r && d.y <= Y && !(d.away && awayAt(d)) ? 1 : 0), 0);
+    const m = MARKS.reduce((a, x) => a + (x.r === r && markAt(x, Y) > 0 && markOwn(x, Y) ? 1 : 0), 0);
+    // (today's centers there by then, and the history's places there then; none of either, nothing: a "0" by a flagship's dot misleads)
+    const parts = [];
+    if (n) parts.push(HE ? (n === 1 ? `מוסד <b>אחד</b> עד ${esc(yearText(Y))}` : `<b>${fmt.format(n)}</b> מוסדות עד ${esc(yearText(Y))}`) : `<b>${fmt.format(n)}</b> ${n === 1 ? 'center' : 'centers'} by ${esc(yearText(Y))}`);
+    if (m) parts.push(HE ? `<b>${fmt.format(m)}</b> ישיבות, שלוחים ובתי ספר ${esc(inYear(Y))}` : `<b>${fmt.format(m)}</b> ${m === 1 ? 'yeshiva, shliach or school' : 'yeshivas, shluchim & schools'} in ${esc(yearText(Y))}`);
+    const count = parts.length ? `<p class="cc-count">${parts.join(' · ')}</p>` : '';
+    return `${ccHead({ t: 'var(--tile)', title: esc(name), sub: esc(sub), big: true })}<div class="cc-body">${line}${count}</div>`;
+  }
+  function showOther() {
+    if (!other) return;
+    if (other.mark && markAt(other.mark, Y) === 0) return closeCard();
+    if (other.seat && seatAt(Y) !== other.seat) { const se = seatAt(Y); if (!se) return closeCard(); other.seat = se; }
+    const html = other.mark ? markCard(other.mark) : other.seat ? seatCard(other.seat) : regionCard(other.region);
+    const card = $('#card');
+    if (card.dataset.html !== html || card.hidden) {
+      card.innerHTML = html + CLOSE; card.dataset.html = html; card.querySelector('.close').addEventListener('click', closeCard);
+      for (const b of card.querySelectorAll('[data-mark]')) b.addEventListener('click', () => { const q = MARK_BY.get(b.dataset.mark); if (q && markAt(q, Y) > 0) openOther({ mark: q }); });
+    }
+    card.className = other.seat ? 'hc world' : 'hc'; card.hidden = false;
+    kick(); glSel();
+  }
+  function openOther(o) { selected = null; pick = null; other = o; $('#card').dataset.html = ''; showOther(); if (!o.region) reveal(); }
 
   // ---------- moving the map: drag, pinch, wheel; a tap picks a center ----------
-  const zoom = d3.zoom().scaleExtent([1, 40]).on('start', () => stage.classList.add('dragging'))
+  const zoom = d3.zoom().scaleExtent([1, WORLD ? 120 : 40]).on('start', () => stage.classList.add('dragging'))
     .on('zoom', (e) => { T = e.transform; needBase = true; kick(); })
     .on('end', () => stage.classList.remove('dragging'));
   d3.select(stage).call(zoom).on('dblclick.zoom', null);
@@ -1280,11 +1614,18 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     const r = stage.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
     const flagNear = (pad) => { let fl = null, fd = Infinity; for (const f of FLAGS) { const dd = (f.x - mx) ** 2 + (f.y - my) ** 2; if (dd < (f.r + pad) ** 2 && dd < fd) { fd = dd; fl = f; } } return fl; };
     let fl = flagNear(2); if (fl) return openPick(fl.sid, true);
+    if (SEAT_AT && (SEAT_AT.x - mx) ** 2 + (SEAT_AT.y - my) ** 2 < (SEAT_AT.r + 2) ** 2) return openOther({ seat: SEAT_AT.se });
     let best = null, bd = 14 * 14;
     for (const d of DOTS) { if (d.y > Y) break; if (d.away && awayAt(d)) continue; const dx = d.x * T.k + T.x - mx, dy = d.yy * T.k + T.y - my, dd = dx * dx + dy * dy; if (dd < bd) { bd = dd; best = d; } }
+    // (a place of the history: by one nearer than the nearest center)
+    let bm = null, bmd = 12 * 12;
+    for (const m of MARKS) { if (m.s > Y) break; if (!markShown(m, Y)) continue; const dx = m.x * T.k + T.x - mx, dy = m.yy * T.k + T.y - my, dd = dx * dx + dy * dy; if (dd < bmd && dd < bd) { bmd = dd; bm = m; } }
+    if (bm) return openOther({ mark: bm });
     if (best) return openCard(best);
     fl = flagNear(9); if (fl) return openPick(fl.sid, true);
+    if (SEAT_AT && (SEAT_AT.x - mx) ** 2 + (SEAT_AT.y - my) ** 2 < (SEAT_AT.r + 9) ** 2) return openOther({ seat: SEAT_AT.se });
     if (MODE === 'shetachim') { const sid = sidAtPoint(mx, my); if (sid) return openPick(sid, false); }
+    else { const r = regionAtPoint(mx, my); if (r) return openOther({ region: r }); }
     closeCard();
   });
 
@@ -1293,7 +1634,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   // centers, the shetachim's borders of the year or the states reached, and the flagships over it ----------
   const GL_STYLE = { light: 'https://tiles.openfreemap.org/styles/liberty', dark: 'https://tiles.openfreemap.org/styles/dark' };
   let gl = null, glReady = false, glDark = null, glKey = null;
-  const ALL = { type: 'GeometryCollection', geometries: [...pieces, ...outside] };
+  const ALL = { type: 'GeometryCollection', geometries: [...pieces, ...outside] }; // (the US and Canada's)
   const GI = new Map(pieces.map((g, i) => [g, i]));
   const EMPTY = { type: 'FeatureCollection', features: [] };
   const feat = (geometry, properties = {}) => ({ type: 'Feature', properties, geometry });
@@ -1305,12 +1646,20 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   }
   let STATE_MESH = null;
   const stOf = (g) => (g.properties && g.properties.state) || 'XX';
-  const stateMesh = () => STATE_MESH || (STATE_MESH = feat(topojson.mesh(topo, ALL, (a, b) => a !== b && stOf(a) !== stOf(b))));
+  const stateMesh = () => STATE_MESH || (STATE_MESH = feat(WORLD ? MESH.borders : topojson.mesh(topo, ALL, (a, b) => a !== b && stOf(a) !== stOf(b))));
   const STATE_SHAPE = new Map();
-  const stateShape = (r) => { let g = STATE_SHAPE.get(r); if (!g) { g = topojson.merge(topo, pieces.filter((x) => x.properties.state === r)); STATE_SHAPE.set(r, g); } return g; };
-  // (states and provinces. Light: those not reached yet under a veil, so the map lights up as they're reached. Dark: those
-  // reached tinted, as a veil doesn't show on a dark map. Either way a state reached this year tinted brighter.)
-  const STATES = [...new Set(pieces.map((g) => g.properties.state).filter(Boolean))];
+  const stateShape = (r) => { let g = STATE_SHAPE.get(r); if (!g) { g = topojson.merge(topo, WORLD ? REG.geometries.filter((x) => x.properties.r === r) : pieces.filter((x) => x.properties.state === r)); STATE_SHAPE.set(r, g); } return g; };
+  // (states and provinces, or the world's areas. Light: those not reached yet under a veil, so the map lights up as they're
+  // reached. Dark: those reached tinted, as a veil doesn't show on a dark map. Either way one reached this year tinted brighter.)
+  const STATES = WORLD ? [...new Set(REG.geometries.map((g) => g.properties.r))] : [...new Set(pieces.map((g) => g.properties.state).filter(Boolean))];
+  let REGIONS_FC = null; // (each, to tap)
+  const regionsFC = () => REGIONS_FC || (REGIONS_FC = { type: 'FeatureCollection', features: STATES.map((r) => feat(stateShape(r), { r })) });
+  // the history's places that year, the network's lines and the Rebbe's seat, for the street map
+  MARKS.forEach((m, i) => { m.ix = i; });
+  const marksFC = () => ({ type: 'FeatureCollection', features: MARKS.filter((m) => m.s <= Y && markShown(m, Y)).map((m) => feat({ type: 'Point', coordinates: [m.lon, m.lat] }, { i: m.ix, k: m.k, st: markAt(m, Y) })) });
+  const netFC = () => ({ type: 'FeatureCollection', features: netLines(Y).map(([a, b, st]) => feat({ type: 'LineString', coordinates: [[a.lon, a.lat], [b.lon, b.lat]] }, { st })) });
+  const seatFC = () => { const se = seatAt(Y); if (!se || flagList().some((f) => f.big && Math.abs(f.lon - se.lon) < 0.01 && Math.abs(f.lat - se.lat) < 0.01)) return EMPTY;
+    return { type: 'FeatureCollection', features: [feat({ type: 'Point', coordinates: [se.lon, se.lat] })] }; };
   function reachedFC() {
     const fs = [], dark = isDark();
     for (const r of STATES) {
@@ -1378,23 +1727,38 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     gl.addImage('gdot', dotImage(dark ? '#fff8e6' : '#c8952a', dark ? '#b8892a' : '#6b4a0f'), { pixelRatio: 2 });
     // only the US and Canada (owner, Nov 12: "It should only show the US and Canada"): the rest of the world, its land,
     // seas and names, under the sea's own colour, over the street map and under everything of ours; gone by the time a
-    // city fills the screen (the outline is the plain map's, too coarse for a coast up close)
-    gl.addSource('mask', { type: 'geojson', data: maskShape(), tolerance: 0.15 });
-    gl.addLayer({ id: 'mask', type: 'fill', source: 'mask', paint: { 'fill-color': dark ? 'rgb(27,27,29)' : 'rgb(158,189,255)', 'fill-antialias': false,
-      'fill-opacity': ['interpolate', ['linear'], ['zoom'], 7, 1, 9.5, 0] } });
-    for (const id of ['reached', 'areas', 'lines', 'dots', 'pops', 'names', 'flags', 'sel']) gl.addSource(id, { type: 'geojson', data: id === 'dots' ? dotsFC : EMPTY });
-    const accent = dark ? '#93b8ec' : '#1d4f8f';
+    // city fills the screen (the outline is the plain map's, too coarse for a coast up close). (The world's: all of it.)
+    if (!WORLD) {
+      gl.addSource('mask', { type: 'geojson', data: maskShape(), tolerance: 0.15 });
+      gl.addLayer({ id: 'mask', type: 'fill', source: 'mask', paint: { 'fill-color': dark ? 'rgb(27,27,29)' : 'rgb(158,189,255)', 'fill-antialias': false,
+        'fill-opacity': ['interpolate', ['linear'], ['zoom'], 7, 1, 9.5, 0] } });
+    }
+    for (const id of ['reached', 'rhit', 'rsel', 'areas', 'lines', 'net', 'hmarks', 'dots', 'pops', 'names', 'flags', 'seat', 'sel']) gl.addSource(id, { type: 'geojson', data: id === 'dots' ? dotsFC : id === 'rhit' ? regionsFC() : EMPTY });
+    const accent = dark ? '#93b8ec' : '#1d4f8f', MK = dark ? '#cfa6ff' : '#8a3fa8', MKE = dark ? 'rgba(11,17,20,0.85)' : '#ffffff';
     gl.addLayer({ id: 'reached', type: 'fill', source: 'reached', paint: { 'fill-color': ['case', ['==', ['get', 'n'], 1], dark ? '#6aa2dc' : '#3f7cc4', dark ? '#3b6a96' : '#e9eef0'],
       'fill-opacity': ['case', ['==', ['get', 'n'], 1], dark ? 0.5 : 0.32, dark ? 0.3 : 0.7] } });
+    // (a state or country to tap, and the one picked)
+    gl.addLayer({ id: 'rhit', type: 'fill', source: 'rhit', paint: { 'fill-color': '#000', 'fill-opacity': 0 } });
+    gl.addLayer({ id: 'rsel', type: 'fill', source: 'rsel', paint: { 'fill-color': accent, 'fill-opacity': dark ? 0.16 : 0.11 } });
+    gl.addLayer({ id: 'rsel-line', type: 'line', source: 'rsel', layout: { 'line-join': 'round' }, paint: { 'line-color': accent, 'line-width': 2 } });
     gl.addLayer({ id: 'area-hit', type: 'fill', source: 'areas', paint: { 'fill-color': '#000', 'fill-opacity': 0 } });
     gl.addLayer({ id: 'area-sel', type: 'fill', source: 'areas', filter: ['==', ['get', 'sid'], ''], paint: { 'fill-color': accent, 'fill-opacity': dark ? 0.16 : 0.11 } });
     gl.addLayer({ id: 'lines', type: 'line', source: 'lines', layout: { 'line-join': 'round', 'line-cap': 'round' },
-      paint: { 'line-color': dark ? 'rgba(225,238,244,0.55)' : 'rgba(35,52,64,0.62)', 'line-width': ['interpolate', ['linear'], ['zoom'], 3, 1, 8, 1.7, 12, 2.6] } });
+      paint: { 'line-color': dark ? `rgba(225,238,244,${WORLD ? 0.4 : 0.55})` : `rgba(35,52,64,${WORLD ? 0.45 : 0.62})`, 'line-width': ['interpolate', ['linear'], ['zoom'], 1, WORLD ? 0.5 : 1, 3, WORLD ? 0.7 : 1, 8, 1.7, 12, 2.6] } });
     gl.addLayer({ id: 'area-sel-line', type: 'line', source: 'areas', filter: ['==', ['get', 'sid'], ''], layout: { 'line-join': 'round' }, paint: { 'line-color': accent, 'line-width': 2.2 } });
+    // (the network's lines and the history's places, in their purple, under the centers: a shliach a ring, a school of
+    // a network smaller, a network in a ring of its own; faded where it may already have closed)
+    const scaled = (f) => DOT_R.map((v, i) => (i >= 4 && i % 2 === 0 ? ['*', f, v] : v));
+    const faded = (a) => ['case', ['==', ['get', 'st'], 2], a, a * 0.4];
+    gl.addLayer({ id: 'net', type: 'line', source: 'net', layout: { 'line-cap': 'round' }, paint: { 'line-color': MK, 'line-opacity': faded(0.55), 'line-width': ['interpolate', ['linear'], ['zoom'], 3, 0.8, 10, 1.6] } });
+    gl.addLayer({ id: 'hmarks-ring', type: 'circle', source: 'hmarks', filter: ['==', ['get', 'k'], 'w'], paint: { 'circle-radius': scaled(2.1), 'circle-color': 'rgba(0,0,0,0)', 'circle-stroke-color': MK, 'circle-stroke-width': 1.3, 'circle-stroke-opacity': faded(1) } });
+    gl.addLayer({ id: 'hmarks', type: 'circle', source: 'hmarks', paint: { 'circle-radius': scaled(['match', ['get', 'k'], 'n', 0.8, 'w', 1.15, 1]),
+      'circle-color': ['match', ['get', 'k'], 's', 'rgba(0,0,0,0)', MK], 'circle-opacity': faded(1),
+      'circle-stroke-color': ['match', ['get', 'k'], 's', MK, MKE], 'circle-stroke-width': ['match', ['get', 'k'], 's', 1.8, 1], 'circle-stroke-opacity': faded(1) } });
     gl.addLayer({ id: 'dots', type: 'circle', source: 'dots', filter: dotFilter(),
       paint: { 'circle-radius': DOT_R, 'circle-color': dark ? '#f1cf78' : '#163e74',
         'circle-stroke-color': dark ? 'rgba(11,17,20,0.9)' : '#ffffff', 'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 3, 0.9, 12, 1.8] } });
-    gl.addLayer({ id: 'pops', type: 'circle', source: 'pops', paint: { 'circle-radius': ['get', 'r'], 'circle-color': 'rgba(0,0,0,0)', 'circle-stroke-color': dark ? '#ffe7a3' : '#d29b2a', 'circle-stroke-width': ['get', 'w'], 'circle-stroke-opacity': ['get', 'a'] } });
+    gl.addLayer({ id: 'pops', type: 'circle', source: 'pops', paint: { 'circle-radius': ['get', 'r'], 'circle-color': 'rgba(0,0,0,0)', 'circle-stroke-color': ['case', ['==', ['get', 'm'], 1], MK, dark ? '#ffe7a3' : '#d29b2a'], 'circle-stroke-width': ['get', 'w'], 'circle-stroke-opacity': ['get', 'a'] } });
     // (the shetachim's names, as on the history page: the biggest placed first; gone at street level)
     gl.addLayer({ id: 'names', type: 'symbol', source: 'names', maxzoom: 9, layout: { 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Bold'],
       'text-size': ['interpolate', ['linear'], ['zoom'], 3, 11, 6, 14, 8, 16], 'text-max-width': 8, 'text-padding': 4, 'symbol-sort-key': ['-', 0, ['get', 'area']] },
@@ -1404,6 +1768,9 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
       paint: { 'circle-radius': DOT_R, 'circle-color': dark ? '#fff8e6' : '#c8952a', 'circle-stroke-color': dark ? '#b8892a' : '#6b4a0f', 'circle-stroke-width': 1 } });
     gl.addLayer({ id: 'flags', type: 'symbol', source: 'flags', filter: ['==', ['get', 'big'], 1], layout: { 'icon-image': 'gstar', 'icon-allow-overlap': true, 'icon-ignore-placement': true,
       'icon-size': ['interpolate', ['linear'], ['zoom'], 2, 0.5, 4, 0.62, 10, 0.9] } });
+    // (the Rebbe's seat: a star as 770's)
+    gl.addLayer({ id: 'seat', type: 'symbol', source: 'seat', layout: { 'icon-image': 'gstar', 'icon-allow-overlap': true, 'icon-ignore-placement': true,
+      'icon-size': ['interpolate', ['linear'], ['zoom'], 0, 0.45, 2, 0.5, 4, 0.62, 10, 0.9] } });
     gl.addLayer({ id: 'sel', type: 'circle', source: 'sel', paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 3, 7.5, 14, 13], 'circle-color': 'rgba(0,0,0,0)', 'circle-stroke-color': dark ? '#e6edf0' : '#1e2b32', 'circle-stroke-width': 2 } });
     gl.addLayer({ id: 'hit', type: 'circle', source: 'dots', filter: dotFilter(), paint: { 'circle-radius': 12, 'circle-opacity': 0 } });
     glReady = true; glKey = null; glNames = null; glYear(); glSel();
@@ -1412,6 +1779,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     if (!glReady) return;
     gl.setFilter('dots', dotFilter()); gl.setFilter('hit', dotFilter());
     gl.getSource('flags').setData(flagsFC());
+    gl.getSource('hmarks').setData(marksFC()); gl.getSource('net').setData(netFC()); gl.getSource('seat').setData(seatFC());
     const c = config(Y), k = `${MODE}|${MODE === 'states' ? Y : c.id}`;
     if (k !== glKey) {
       glKey = k;
@@ -1429,7 +1797,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
       const p = pops[i], t = (now - p.t0) / 1300;
       if (t >= 1) { pops.splice(i, 1); continue; }
       if (t < 0) continue;
-      fs.push(feat({ type: 'Point', coordinates: [p.d.lon, p.d.lat] }, { r: base + 14 * d3.easeCubicOut(t), a: (1 - t) * 0.9, w: 1.8 * (1 - t) + 0.4 }));
+      fs.push(feat({ type: 'Point', coordinates: [p.d.lon, p.d.lat] }, { r: base + 14 * d3.easeCubicOut(t), a: (1 - t) * 0.9, w: 1.8 * (1 - t) + 0.4, m: p.mark ? 1 : 0 }));
     }
     gl.getSource('pops').setData({ type: 'FeatureCollection', features: fs });
   }
@@ -1446,7 +1814,8 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   }
   function reveal() {
     let ll = null, hi = false;
-    if (selected) { ll = [selected.lon, selected.lat]; hi = selected.hi; } else if (pick) { const f = flagAt(pick.sid, Y), d = f && f.lon == null ? DOT_OF.get(flagId(f)) : null; if (f && f.lon != null) ll = [f.lon, f.lat]; else if (d) ll = [d.lon, d.lat];
+    if (selected) { ll = [selected.lon, selected.lat]; hi = selected.hi; } else if (other && other.mark && other.mark.placed) ll = [other.mark.lon, other.mark.lat];
+    else if (other && other.seat) ll = [other.seat.lon, other.seat.lat]; else if (pick) { const f = flagAt(pick.sid, Y), d = f && f.lon == null ? DOT_OF.get(flagId(f)) : null; if (f && f.lon != null) ll = [f.lon, f.lat]; else if (d) ll = [d.lon, d.lat];
       else { const idx = config(Y).groups.get(pick.sid); if (idx) ll = d3.geoCentroid(topojson.merge(topo, idx.map((i) => pieces[i]))); } } // (no flagship then: the shetach's middle)
     if (!ll) return;
     requestAnimationFrame(() => {
@@ -1460,8 +1829,11 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     if (!glReady) return;
     let pt = null;
     if (selected) pt = [selected.lon, selected.lat];
+    else if (other && other.mark && other.mark.placed) pt = [other.mark.lon, other.mark.lat];
+    else if (other && other.seat) pt = [other.seat.lon, other.seat.lat];
     else if (pick && pick.flag) { const f = flagAt(pick.sid, Y), d = f && f.lon == null ? DOT_OF.get(flagId(f)) : null; if (f && f.lon != null) pt = [f.lon, f.lat]; else if (d) pt = [d.lon, d.lat]; }
     gl.getSource('sel').setData(pt ? { type: 'FeatureCollection', features: [feat({ type: 'Point', coordinates: pt })] } : EMPTY);
+    gl.getSource('rsel').setData(other && other.region ? { type: 'FeatureCollection', features: [feat(stateShape(other.region))] } : EMPTY);
     const sid = pick && !pick.flag && MODE === 'shetachim' ? pick.sid : '';
     gl.setFilter('area-sel', ['==', ['get', 'sid'], sid]); gl.setFilter('area-sel-line', ['==', ['get', 'sid'], sid]);
   }
@@ -1482,14 +1854,15 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     glDark = isDark(); $('#gl').classList.toggle('gl-dark', glDark);
     const narrow = innerWidth < 700;
     gl = new maplibregl.Map({ container: 'gl', style: glDark ? GL_STYLE.dark : GL_STYLE.light,
-      bounds: narrow ? [[-124.8, 24.4], [-66.9, 49.4]] : [[-127, 24.4], [-60, 53]],
+      // (the world: from the Americas to Australia)
+      bounds: WORLD ? [[-128, -42], [154, 62]] : narrow ? [[-124.8, 24.4], [-66.9, 49.4]] : [[-127, 24.4], [-60, 53]],
       fitBoundsOptions: { padding: { top: narrow ? 130 : 96, bottom: narrow ? 150 : 104, left: 14, right: 14 } },
-      maxBounds: [[-180, 2], [-20, 85]], // (around the US and Canada: nothing else is shown)
-      attributionControl: false, keyboard: false, dragRotate: false, pitchWithRotate: false, touchPitch: false, maxZoom: 18, minZoom: 1.5, fadeDuration: 200,
+      ...(WORLD ? {} : { maxBounds: [[-180, 2], [-20, 85]] }), // (around the US and Canada: nothing else is shown)
+      attributionControl: false, keyboard: false, dragRotate: false, pitchWithRotate: false, touchPitch: false, maxZoom: 18, minZoom: WORLD ? 0 : 1.5, fadeDuration: 200,
       pixelRatio: Math.min(window.devicePixelRatio || 1, 2) });
     gl.touchZoomRotate.disableRotation();
     // (a phone held upright: the lower 48 just above the controls, Canada above them, as on the plain map)
-    if (narrow) { const yb = gl.project([-98, 24.4]).y, want = innerHeight - 146; if (yb < want) gl.panBy([0, yb - want], { duration: 0 }); }
+    if (narrow && !WORLD) { const yb = gl.project([-98, 24.4]).y, want = innerHeight - 146; if (yb < want) gl.panBy([0, yb - want], { duration: 0 }); }
     gl.addControl(new maplibregl.AttributionControl({ compact: true }), 'bottom-right');
     gl.once('style.load', glLayers);
     if (narrow) gl.once('load', () => { const at = document.querySelector('#gl .maplibregl-ctrl-attrib'); if (at) at.classList.remove('maplibregl-compact-show'); });
@@ -1500,15 +1873,21 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
       const dist = (lon, lat) => { const q = gl.project([lon, lat]); return (q.x - e.point.x) ** 2 + (q.y - e.point.y) ** 2; };
       const flagNear = (r) => { let fl = null, fd = Infinity; for (const f of near(['flags', 'flagdots'], r)) { const dd = dist(...f.geometry.coordinates); if (dd < fd) { fd = dd; fl = f; } } return fl; };
       let fl = flagNear(7); if (fl) return openPick(fl.properties.sid, true);
+      const seat = () => { const se = seatAt(Y); return se && near('seat', 9).length ? se : null; };
+      if (seat()) return openOther({ seat: seat() });
       let best = null, bd = Infinity;
       for (const f of near('hit', 12)) { const d = DOTS[f.properties.i]; if (!d) continue; const dd = dist(d.lon, d.lat); if (dd < bd) { bd = dd; best = d; } }
+      // (a place of the history: by one nearer than the nearest center)
+      let bm = null, bmd = Infinity;
+      for (const f of near('hmarks', 10)) { const m = MARKS[f.properties.i]; if (!m) continue; const dd = dist(m.lon, m.lat); if (dd < bmd) { bmd = dd; bm = m; } }
+      if (bm && (!best || bmd < bd)) return openOther({ mark: bm });
       if (best) return openCard(best);
       fl = flagNear(11); if (fl) return openPick(fl.properties.sid, true);
       if (MODE === 'shetachim') { const a = gl.queryRenderedFeatures(e.point, { layers: ['area-hit'] })[0]; if (a) return openPick(a.properties.sid, false); }
+      else { const a = gl.queryRenderedFeatures(e.point, { layers: ['rhit'] })[0]; if (a) return openOther({ region: a.properties.r }); }
       closeCard();
     });
-    gl.on('mouseenter', 'hit', () => { gl.getCanvas().style.cursor = 'pointer'; });
-    gl.on('mouseleave', 'hit', () => { gl.getCanvas().style.cursor = ''; });
+    for (const id of ['hit', 'hmarks', 'seat']) { gl.on('mouseenter', id, () => { gl.getCanvas().style.cursor = 'pointer'; }); gl.on('mouseleave', id, () => { gl.getCanvas().style.cursor = ''; }); }
     if (VIEW !== 'streets') gl.resize();
   }
   const viewBtns = [...document.querySelectorAll('#view button')];
@@ -1528,7 +1907,10 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   addEventListener('resize', () => { layout(); ticks(); });
   layout(); showYear(false); setView(VIEW);
   if (Q.get('play') === '1') setPlaying(true);
-  window.__growth = { setYear: (y) => setYear(y, false), setMode, setView, pick: (i) => openCard(DOTS[i]), pickSid: (sid, flag) => openPick(sid, !!flag), pickId: (id) => { const d = DOTS.find((x) => x.L.some((j) => LIST[j][0] === String(id))); if (d) openCard(d); return !!d; }, flags: () => flagList(), glReady: () => glReady && gl && gl.loaded(), map: () => gl, ready: true };
+  window.__growth = { setYear: (y) => setYear(y, false), setMode, setView, pick: (i) => openCard(DOTS[i]), pickSid: (sid, flag) => openPick(sid, !!flag), pickId: (id) => { const d = DOTS.find((x) => x.L.some((j) => LIST[j][0] === String(id))); if (d) openCard(d); return !!d; }, flags: () => flagList(), glReady: () => glReady && gl && gl.loaded(), map: () => gl, ready: true,
+    zoomTo: (lon, lat, k) => { const q = proj([lon, lat]); d3.select(stage).call(zoom.transform, d3.zoomIdentity.translate(W / 2 - q[0] * k, H / 2 - q[1] * k).scale(k)); },
+    world: WORLD, pickMark: (id) => { const m = MARK_BY.get(id); if (m) openOther({ mark: m }); return !!m; }, pickSeat: () => { const se = seatAt(Y); if (se) openOther({ seat: se }); return !!se; }, pickRegion: (r) => openOther({ region: r }),
+    first: (r) => [FIRST[r], firstWhat(r)], counts: () => $('#count').textContent, marks: () => MARKS.filter((m) => markShown(m, Y)).length };
 })();
 </script>
 </body>

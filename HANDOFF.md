@@ -31,6 +31,44 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
 
 **No deploy checks after research pushes (owner, Dec 8: "I don't want you to be checking every time now. Page deploying ... I don't want that to become a new step of the research").** Push and report; don't poll GitHub Actions or Pages.
 
+## ▶ Dec 23: the growth map for the whole world; states and countries shaded from their first shliach (LIVE)
+- **Asked (owner, Dec 23):** "I think it's time to make a worldwide version of the growth map / But done properly there
+  were a lot of mistakes like for example states not being shaded when the first shliach came down by the USA Canada one".
+  Also the Dec 11 asks: the Morocco schools appearing and disappearing, and "obviously the network needs to be shown".
+- **Where:** the same page, `web/growth.html?scope=world` (live: https://yechezkelbinstok-dev.github.io/shluchim/web/growth.html?scope=world).
+  A globe chip at the top switches between "World" and "US & Canada", keeping the year and the view. The world has no
+  shetachim mode (countries, and the US's states and Canada's provinces); it starts in 1890 (Samarkand's shliach).
+- **Data:** `python3 -I scripts/build-growth.py` now writes both web/data/growth.json and web/data/growth-world.json;
+  `node scripts/build-growth-geo.mjs` writes web/data/growth-world-geo.json from data/world-all.json (countries, US states,
+  Canadian provinces; occupied Ukraine with Russia as on the main map; Israel's held ground dashed inside Israel; no
+  Antarctica). **Rerun build-growth.py after any change to** data/founding-years.json, data/history-records.json,
+  data/shetach-history.json, data/history-lives.json or web/data/roll-call.json.
+- **Shaded from the first shliach, not the first listed center (both pages).** A state or country is reached at the
+  earliest of: its first listed center; the history's flagship there (shetach-history flagships); its first place in
+  data/history-records.json (show:'dot'); and, on the world page only, a Rebbe's seat (history-lives) and the Kinus
+  HaShluchim roll call's "since" (outside the US and Canada). growth*.json's `first` says which. US changes: DC 1992→1980,
+  Illinois 1958→1941 (Chicago's yeshiva ketana), Missouri 1980→1970, New Jersey 1956→1942 (Newark's Achei Tmimim), New
+  Mexico 1984→1981, New York 1940→1924, Rhode Island 1979→1945, Tennessee 1994→1949. Ontario stays 1974 (Rabbi Grossbaum;
+  the 1941-44 Toronto records are visits).
+- **Joined later (JOINED_LATER in build-growth.py):** Mahané Israel, Yerres (1884) and Anshei Lubavitch, Fair Lawn (1909,
+  founded in Paterson; when it came under a Chabad rabbi is not found) keep their year on the card but appear on the map
+  only from their country's or state's first other mark (France 1946, NJ 1942), never reaching it first.
+- **Not places (NOT_A_PLACE):** vey-shluchim-7, 13, 20, 25, 41, 42, 44, 47 (an arrest, exile, prison, escape or visit).
+- **The history's places, in purple** (269 on the world page, 22 in the US and Canada; a second line under the count, a
+  purple share of each year's bar, purple pops under the milestones switch): a ring is a shliach, a diamond a school of a
+  network, a dot in a ring a network, a dot the rest; lines join a network's schools to it. Each is shown from its start
+  to its end; closed between two dates (endAfter–end), faded between them (the Morocco villages: never endEstimate,
+  "Don't make up an order for the villages"); an end that is only a stand-in, solid five years and faded until it; no end
+  known, solid five years and faded five more. One at a listed center's dot, or a flagship's, is drawn as that.
+- **The Rebbe's seat:** a star that moves with the Rebbe (Lubavitch, Rostov, Leningrad, Riga, Warsaw, Otwock, 770),
+  hidden under 770's flagship star.
+- **Cards:** a place of the history (kind and place, title, years, shliach or people, sent by, "Part of" its network,
+  how many of a network's places ran that year, "From veyadata.org" as plain text, no link); the seat (the Rebbe, his
+  portrait for the year, the years); a state or country (what reached it first and when; its centers and places then).
+- **Hebrew:** the Morocco schools' names are written out (אהלי יוסף יצחק ליובאוויטש ב…, from the records' Hebrew place
+  names); in English, veyadata's Hebrew-only yeshivas read "Tomchei Tmimim in X" (or Achei Tmimim, Yeshiva Ketana) with
+  the Hebrew under it. Other records written only in English stay as written.
+
 ## ▶ Dec 23: The Rebbe's Impact matched again outside Eretz Yisroel (batch world-01, 75 LOW years)
 - **Asked (owner, Dec 23):** match The Rebbe's Impact to the current listings more carefully, France first, then the US and
   Canada, Latin America and the FSU, including the obvious case of one place on the site and one listing in town. Tools and
@@ -179,7 +217,8 @@ picked up the wrong women (Colorado "Avigail" from Cape Town, Maryland "Batya" f
 - **The video must show the network** (owner: "obviously the network needs to be shown in some sort of way"). The
   Morocco schools should appear and then disappear. Nothing in web/ draws `data/history-records.json` on a map yet; only
   research.html lists the records. He wants a whole-world version of the US/Canada growth map (growth.html; owner:
-  "even that's a little broken, but whatever") with the schools appearing and disappearing in it.
+  "even that's a little broken, but whatever") with the schools appearing and disappearing in it. **Done Dec 23:
+  growth.html?scope=world (above).**
 - **Closed places elsewhere** (owner: "I'm also wondering if there's other places in the world we've missed ... where
   places have closed, since we've only been focusing on dating present places"). New research: Chabad houses and
   schools that closed (outside Morocco), each with a start and end, into `data/history-records.json`.
