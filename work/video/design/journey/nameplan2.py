@@ -198,9 +198,10 @@ for spec in CFG['names']:
             #  its land as the camera brings it in. UNITED STATES stood in the Maine corner of the Atlantic view as the Rebbe and
             #  his mother's ship comes to New York, the United States 1-4% of the picture there: the owner, Dec 23, "on New
             #  England when the Rebbe and his mother are coming to NYC")
-            # (a sliver: under its share of the picture with most of its land off it. Not a small country wholly on it:
+            # (a sliver: under its share of the picture with under a fifth of its land on it. Not a small country wholly on it,
+            #  nor a big one half on it (ITALY over its north in france lost 25 s, POLAND the first 13 s of poland at half),
             #  AUSTRIA and BULGARIA in rr1930 lost their names to the rule without this, Dec 23)
-            if ok and (whole[f:e] & (W8[f:e] < 0.5) & (VF[f:e] < 0.5)).sum() > 30: ok = False
+            if ok and (whole[f:e] & (W8[f:e] < 0.5) & (VF[f:e] < 0.2)).sum() > 30: ok = False
             if ok and e >= NF and anyon[NF - 1] and not whole16_end: ok = False   # (on the last picture: 16 px to spare)
             # (and the spots round it too: a spot 15 px off the one the page would not show failed the same way, Dec 20)
             if ok and any(t_ == text and abs(bx_ - x) < 40 and abs(by_ - y) < 40 and b0_ < e and b1_ > f for t_, bx_, by_, b0_, b1_ in BLOCK): ok = False
@@ -275,14 +276,19 @@ for spec in CFG['names']:
                 if f <= F0 + 1 and anyon[F0] and F0 == 0 and CFG.get('prev') is not None:
                     if not st0 or xy != s0 or text != st0[2]: continue
                 # (its worth: the seconds it is named, less the farther it stands from the middle: 0.5 off keeps 60% of it)
-                IV.append((f, e, i, val / 60 * wgt * 100 * (1 - 0.8 * centre(xy, f, e))))
+                # (and the name carried over the join on the first picture counts heavily: without it the name went at the join,
+                #  a jump there (POLAND at rr1930 -> poland, its carried stretch worth little against the middle-of-the-land
+                #  weighting, Dec 23))
+                cb = 400 if (F0 == 0 and f == 0 and st0 and xy == s0 and anyon[0]) else 0
+                IV.append((f, e, i, val / 60 * wgt * 100 * (1 - 0.8 * centre(xy, f, e)) + cb))
         bk = {}
         for q in IV: bk.setdefault((q[0] // 300, q[1] // 300), []).append(q)
         IV = sorted(q for v in bk.values() for q in sorted(v, key=lambda q: -q[3])[:5])
         OFF = {}
         GL = 48   # (journey.html's GLIDE: a name's move takes 48 frames, eased, unless the plan gives it its own length)
-        # (a longer move takes longer, at about 150 px a second on the picture, up to 2.4 s; none longer than GMAX)
-        GMAX = 380; glen = lambda d: int(min(144, max(GL, round(d / 2.6))))
+        # (a longer move takes longer, at about 185 px a second on the picture, up to 3.3 s; none longer than GMAX: 380 px
+        #  lost POLAND at the join of rr1930 and poland, carried there and moved 594 px, now over 3.2 s, Dec 23)
+        GMAX = 650; glen = lambda d: int(min(200, max(GL, round(d / 3.25))))
         GLC = {}
         def glide(i2, i, lo2, hi2):
             """(when neither a hand-over off the picture nor a slide past at opposite edges will do, the camera going from the
@@ -312,25 +318,28 @@ for spec in CFG['names']:
                 #  3:17 am: "The fuck is this goofy Russian empire jump": RUSSIAN EMPIRE glided 643 px in 48 frames across
                 #  Tchernigov and Niezhin in alter_rebbe; 21 such glides of 270-1140 px in Parts 1-2))
                 d = math.hypot(X1[tG] - X0[tG], Y1[tG] - Y0[tG])
+                if os.environ.get('DBGG2') and tG % 30 == 0: print('   gl-try', NAME, i2, i_to, tG, round(d), 'inc', bool(inc[tG]), 'wo', bool(wo[tG]), 'wn', [bool(wn[min(NF - 1, tG + q)]) for q in (48, 90, 183)])
                 if d >= bestd or d > GMAX: continue
-                gl = glen(d)
-                if tG + gl >= NF or not inc[tG] or not wo[tG] or not wn[min(NF - 1, tG + gl)]: continue
-                if i_to != i and not any(f_ <= tG + gl and e_ >= hi2 for f_, e_ in okr): continue
-                g = np.arange(tG, tG + gl); u = np.clip((g - tG) / gl, 0, 1); u = u * u * (3 - 2 * u)
-                mx, my = x0 + (x1 - x0) * u, y0 + (y1 - y0) * u
-                dx, dy = mx - cam[g, 0], my - cam[g, 1]
-                SXg = 960 + sz[g] * (COS[g] * dx - SIN[g] * dy); SYg = 540 + sz[g] * (SIN[g] * dx + COS[g] * dy)
-                # (inside its land: the middle and the two ends of the name)
-                land = GS[nev[tG]]; hw = HW / sz[g]
-                if not (shapely.contains_xy(land, mx, my).all() and shapely.contains_xy(land, mx - hw, my).all() and shapely.contains_xy(land, mx + hw, my).all()): continue
-                # (and, unless it only shifts a little, clear of the other names all the way: a name sliding over towns reads as a
-                #  glitch (Dec 23); a short shift may brush one, as the page lets a gliding name do)
-                if d > 100:
-                    R_ = OBn[(OBn[:, 0] >= tG) & (OBn[:, 0] < tG + gl)]
-                    if len(R_):
-                        kq = (R_[:, 0] - tG).astype(int)
-                        if ((SXg[kq] - HW - 4 < R_[:, 3]) & (SXg[kq] + HW + 4 > R_[:, 1]) & (SYg[kq] - UP - 4 < R_[:, 4]) & (SYg[kq] + DN + 4 > R_[:, 2])).any(): continue
-                bestd = d; res = ('g', tG, i_to, gl, d)
+                # (the slow length first; where the camera's move makes that one fail (the name's ends over the border as it zooms
+                #  out), shorter ones, but never faster than 400 px a second: POLAND's hand-over from its carried spot, Dec 23)
+                for gl in sorted({glen(d), max(GL, int(glen(d) * 0.66)), max(GL, int(math.ceil(d * 60 / 400)))}, reverse=True):
+                    if tG + gl >= NF or not inc[tG] or not wo[tG] or not wn[min(NF - 1, tG + gl)]: continue
+                    if i_to != i and not any(f_ <= tG + gl and e_ >= hi2 for f_, e_ in okr): continue
+                    g = np.arange(tG, tG + gl); u = np.clip((g - tG) / gl, 0, 1); u = u * u * (3 - 2 * u)
+                    mx, my = x0 + (x1 - x0) * u, y0 + (y1 - y0) * u
+                    dx, dy = mx - cam[g, 0], my - cam[g, 1]
+                    SXg = 960 + sz[g] * (COS[g] * dx - SIN[g] * dy); SYg = 540 + sz[g] * (SIN[g] * dx + COS[g] * dy)
+                    # (inside its land: the middle and the two ends of the name)
+                    land = GS[nev[tG]]; hw = HW / sz[g]
+                    if not (shapely.contains_xy(land, mx, my).all() and shapely.contains_xy(land, mx - hw, my).all() and shapely.contains_xy(land, mx + hw, my).all()): continue
+                    # (and, unless it only shifts a little, clear of the other names all the way: a name sliding over towns reads as
+                    #  a glitch (Dec 23); a short shift may brush one, as the page lets a gliding name do)
+                    if d > 100:
+                        R_ = OBn[(OBn[:, 0] >= tG) & (OBn[:, 0] < tG + gl)]
+                        if len(R_):
+                            kq = (R_[:, 0] - tG).astype(int)
+                            if ((SXg[kq] - HW - 4 < R_[:, 3]) & (SXg[kq] + HW + 4 > R_[:, 1]) & (SYg[kq] - UP - 4 < R_[:, 4]) & (SYg[kq] + DN + 4 > R_[:, 2])).any(): continue
+                    bestd = d; res = ('g', tG, i_to, gl, d); break
             if os.environ.get('DBGG'): print('  glide?', NAME, i2, i, lo2, hi2, res)
             GLC[k_] = res
             return res
