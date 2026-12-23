@@ -2,8 +2,8 @@
 exit 0
 == france plan 1
 FRANCE: named 26 of the 26 s it is a good part of the picture; left off at none
-  (ITALY: 812 closer spots tried where it is left off)
-ITALY: named 33 of the 58 s it is a good part of the picture; left off at 42.4-67.0s
+  (ITALY: 330 closer spots tried where it is left off)
+ITALY: named 53 of the 58 s it is a good part of the picture; left off at 62.9-67.0s
   (SPAIN: 152 closer spots tried where it is left off)
 SPAIN: named 45 of the 46 s it is a good part of the picture; left off at none
   (NAZI GERMANY: 130 closer spots tried where it is left off)
@@ -18,8 +18,8 @@ PORTUGAL : no spot works anywhere
 wrote /home/user/shetachim/work/video/design/journey/journeys/names/france.json
 == france plan 2
 FRANCE: named 26 of the 26 s it is a good part of the picture; left off at none
-  (ITALY: 812 closer spots tried where it is left off)
-ITALY: named 33 of the 58 s it is a good part of the picture; left off at 42.4-67.0s
+  (ITALY: 330 closer spots tried where it is left off)
+ITALY: named 53 of the 58 s it is a good part of the picture; left off at 62.9-67.0s
   (SPAIN: 152 closer spots tried where it is left off)
 SPAIN: named 45 of the 46 s it is a good part of the picture; left off at none
   (NAZI GERMANY: 130 closer spots tried where it is left off)
