@@ -241,15 +241,18 @@ for spec in CFG['names']:
         def cen(f):
             if f not in CEN:
                 cx, cy, s = cam[f]; v = GS[nev[f]].intersection(box(cx - 960 / s, cy - 460 / s, cx + 960 / s, cy + 420 / s))
-                CEN[f] = None if v.is_empty else (v.centroid.x, v.centroid.y, s)
+                CEN[f] = None if v.is_empty or v.area * s * s < 2000 else (v.centroid.x, v.centroid.y, s, math.sqrt(v.area) * s)
             return CEN[f]
+        # (how far from the middle of its land on the picture, in units of that land's size there (its area's square root):
+        #  0 in the middle, 0.5 well to one side. The owner, Dec 23: UNITED STATES "on New England when the Rebbe and his
+        #  mother are coming to NYC" (0.53 by this measure; the old weight, 0.05 a pixel, hardly counted against it))
         def centre(xy, a, e):
             c = n = 0
             for f in range(a, e, 60):
                 m = cen(f)
                 if m is None: continue
-                c += math.hypot((xy[0] - m[0]) * m[2], (xy[1] - m[1]) * m[2]); n += 1
-            return c / n if n else 999
+                c += min(1.0, math.hypot((xy[0] - m[0]) * m[2], (xy[1] - m[1]) * m[2]) / m[3]); n += 1
+            return c / n if n else 1.0
         IV = []
         for i, (xy, vi, runs, anyon, whole) in enumerate(SP):
             text, size, ls = VAR[vi]; wgt = (size / 25) ** 1.5 * (1.0 if '\n' not in text else 0.85)
@@ -259,12 +262,15 @@ for spec in CFG['names']:
                 if spec.get('end') == 'none' and e >= NF - 1 and anyon[NF - 1]: continue
                 if f <= F0 + 1 and anyon[F0] and F0 == 0 and CFG.get('prev') is not None:
                     if not st0 or xy != s0 or text != st0[2]: continue
-                IV.append((f, e, i, val / 60 * wgt * 100 - centre(xy, f, e) * 0.05 * (e - f) / 60))
+                # (its worth: the seconds it is named, less the farther it stands from the middle: 0.5 off keeps 60% of it)
+                IV.append((f, e, i, val / 60 * wgt * 100 * (1 - 0.8 * centre(xy, f, e))))
         bk = {}
         for q in IV: bk.setdefault((q[0] // 300, q[1] // 300), []).append(q)
         IV = sorted(q for v in bk.values() for q in sorted(v, key=lambda q: -q[3])[:5])
         OFF = {}
-        GL = 48   # (journey.html's GLIDE: a name's move takes 48 frames, eased)
+        GL = 48   # (journey.html's GLIDE: a name's move takes 48 frames, eased, unless the plan gives it its own length)
+        # (a longer move takes longer, at about 150 px a second on the picture, up to 2.4 s; none longer than GMAX)
+        GMAX = 380; glen = lambda d: int(min(144, max(GL, round(d / 2.6))))
         GLC = {}
         def glide(i2, i, lo2, hi2):
             """(when neither a hand-over off the picture nor a slide past at opposite edges will do, the camera going from the
@@ -290,20 +296,29 @@ for spec in CFG['names']:
             # (in the other form, it must be fine there from the glide on: one of its checked stretches running on to this one's end)
             okr = [(f_, e_) for f_, e_, o_, v_ in SP[i_to][2] if o_]
             for tG in range(lo2, min(hi2, NF - GL), 3):
-                if not inc[tG] or not wo[tG] or not wn[min(NF - 1, tG + GL)]: continue
-                if i_to != i and not any(f_ <= tG + GL and e_ >= hi2 for f_, e_ in okr): continue
+                # (how far it goes on the picture, against the map: at most GMAX, and the farther, the slower (the owner, Dec 23,
+                #  3:17 am: "The fuck is this goofy Russian empire jump": RUSSIAN EMPIRE glided 643 px in 48 frames across
+                #  Tchernigov and Niezhin in alter_rebbe; 21 such glides of 270-1140 px in Parts 1-2))
                 d = math.hypot(X1[tG] - X0[tG], Y1[tG] - Y0[tG])
-                if d >= bestd: continue
-                g = np.arange(tG, tG + GL); u = np.clip((g - tG) / GL, 0, 1); u = u * u * (3 - 2 * u)
+                if d >= bestd or d > GMAX: continue
+                gl = glen(d)
+                if tG + gl >= NF or not inc[tG] or not wo[tG] or not wn[min(NF - 1, tG + gl)]: continue
+                if i_to != i and not any(f_ <= tG + gl and e_ >= hi2 for f_, e_ in okr): continue
+                g = np.arange(tG, tG + gl); u = np.clip((g - tG) / gl, 0, 1); u = u * u * (3 - 2 * u)
                 mx, my = x0 + (x1 - x0) * u, y0 + (y1 - y0) * u
                 dx, dy = mx - cam[g, 0], my - cam[g, 1]
                 SXg = 960 + sz[g] * (COS[g] * dx - SIN[g] * dy); SYg = 540 + sz[g] * (SIN[g] * dx + COS[g] * dy)
                 # (inside its land: the middle and the two ends of the name)
                 land = GS[nev[tG]]; hw = HW / sz[g]
                 if not (shapely.contains_xy(land, mx, my).all() and shapely.contains_xy(land, mx - hw, my).all() and shapely.contains_xy(land, mx + hw, my).all()): continue
-                # (it may pass over other names on its way, as the page lets a gliding name do (the T'chum's glide): it only has to
-                #  start and end clear of them, which its two spots' own checks see to)
-                bestd = d; res = ('g', tG, i_to)
+                # (and, unless it only shifts a little, clear of the other names all the way: a name sliding over towns reads as a
+                #  glitch (Dec 23); a short shift may brush one, as the page lets a gliding name do)
+                if d > 100:
+                    R_ = OBn[(OBn[:, 0] >= tG) & (OBn[:, 0] < tG + gl)]
+                    if len(R_):
+                        kq = (R_[:, 0] - tG).astype(int)
+                        if ((SXg[kq] - HW - 4 < R_[:, 3]) & (SXg[kq] + HW + 4 > R_[:, 1]) & (SYg[kq] - UP - 4 < R_[:, 4]) & (SYg[kq] + DN + 4 > R_[:, 2])).any(): continue
+                bestd = d; res = ('g', tG, i_to, gl, d)
             if os.environ.get('DBGG'): print('  glide?', NAME, i2, i, lo2, hi2, res)
             GLC[k_] = res
             return res
@@ -342,8 +357,9 @@ for spec in CFG['names']:
                             if t is None: t = glide(i2, i, lo2, hi2)
                             if t is None: continue
                         # (each counted only for its own part: the one up to where it goes, the other from where it is named)
-                        tn = t[1] + GL if t[0] == 'g' else t[1]; to_ = t[1] if t[0] == 'g' else t[0]
-                        ts = tn; tot = best[k][0] - v2 * max(0, e2 - to_) / max(1, e2 - f2) + v * max(0, e - tn) / max(1, e - f) - 20
+                        tn = t[1] + t[3] if t[0] == 'g' else t[1]; to_ = t[1] if t[0] == 'g' else t[0]
+                        # (a glide costs more the farther it goes: a name that stays put is better than one that moves)
+                        ts = tn; tot = best[k][0] - v2 * max(0, e2 - to_) / max(1, e2 - f2) + v * max(0, e - tn) / max(1, e - f) - 20 - (0.1 * t[4] if t[0] == 'g' else 0)
                         if tot > cand[0]: cand = (tot, k, t, ts)
                         continue
                     g1 = np.flatnonzero(inc[e2:min(NF, e2 + 900)] & off(i2)[e2:min(NF, e2 + 900)])
@@ -366,16 +382,17 @@ for spec in CFG['names']:
             for (f, e, i, v), t in chain:
                 if ents and (ents[-1]['segs'][-1][0] == i or ents[-1].get('as') == i): ents[-1]['e'] = e; continue
                 if t is not None and t[0] == 'g':
-                    j_ = t[2] if len(t) > 2 else i; ents[-1]['segs'].append([j_, t[1]]); ents[-1]['e'] = e; ents[-1]['as'] = i if j_ != i else None; continue
+                    j_ = t[2] if len(t) > 2 else i; ents[-1]['segs'].append([j_, t[1], t[3]]); ents[-1]['e'] = e; ents[-1]['as'] = i if j_ != i else None; continue
                 if ents: ents[-1]['t'] = t[0]
                 ents.append({'segs': [[i, t[1] if t is not None else F0]], 'e': e, 't': None})
             # what it covers (where each spot is whole on the picture and its stretch is shown) and the boxes it takes
             COV = np.zeros(NF, bool); obr = []
             for en in ents:
                 z = en['t'] if en['t'] is not None else F1; en['show'] = SH = np.zeros(NF, bool)
-                for k_, (i, a) in enumerate(en['segs']):
+                for k_, sg in enumerate(en['segs']):
+                    i, a = sg[0], sg[1]
                     xy, vi, runs, anyon, whole = SP[i]; zz = en['segs'][k_ + 1][1] if k_ + 1 < len(en['segs']) else z
-                    a0 = a + GL if k_ else a
+                    a0 = a + (sg[2] if len(sg) > 2 else GL) if k_ else a
                     if k_: SH[a:a0] = True; COV[a:a0] |= W8[a:a0] > 0   # (the glide: named all the way)
                     for f, ee, ok, val in runs:
                         if ok and f < zz and ee > a0: COV[max(f, a0):min(ee, zz)] |= whole[max(f, a0):min(ee, zz)]; SH[max(f, a0):min(ee, zz)] = True
@@ -423,7 +440,8 @@ for spec in CFG['names']:
         #  frames are the same)
         sty['show'] = wins
         sty['showf'] = [[int(f), int(b_)] for f, b_ in spans]; sty['nf'] = int(NF)
-        mv = [[iso(s), *[round(v_, 3) for v_ in ll(*SP[j][0])]] for j, s in en['segs'][1:]]
+        # (each glide: when, where to, and its length in frames when not the page's 48)
+        mv = [[iso(sg[1]), *[round(v_, 3) for v_ in ll(*SP[sg[0]][0])]] + ([int(sg[2])] if len(sg) > 2 and sg[2] != GL else []) for sg in en['segs'][1:]]
         q = [text, round(lo, 3), round(la, 3), iso(a) if a > 0 else iso(0)[:10] + 'T00:00', mv, iso(t_) if t_ is not None else None, sty, spec.get('hide', [])]
         print('   ', json.dumps(q, ensure_ascii=False), f'# {a / 60:.1f}-{(t_ if t_ is not None else F1) / 60:.1f}s')
         ent_out.append(q)
