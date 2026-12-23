@@ -26,6 +26,15 @@ Times are in the film named. Status: open until fixed and checked in a render.
    Cause: nameplan2.py has no check for lakes (a lake inside a country counts as its land). The same view at 4:05-4:21
    has the name on open land south-east of Peterburg (screen 1250,683): use that. Add lakes to the planner as places a
    name may not stand, then check every country name in all three films for water under it. (open)
+   Also (the owner): the first arrest and the second have the name in different places in the same view. When the camera
+   comes back to a view it had before, a country's name stands where it stood the first time, unless something is in the way.
+9. **All films: the background map is blurry** while the names are sharp. Cause (measured): each background is one fixed
+   picture (w1745 3700 x 2656, w1813 4600 x 3056) that the camera enlarges: over 1x for 66-100% of the time in every Part 1
+   piece, 2x at Peterburg, 3x in the closest Liozna view. Redraw the backgrounds (terrain, rivers, coast, borders) at
+   about 3x from the elevation tiles, or close-up pictures for the close views; check Part 2, which has some close-up
+   pictures already. The world map is mostly under 1x. Changes every picture: a full re-render, on Modal. (open)
+10. **Part 1, 4:03** (14 December 1800, north-west of Peterburg): the border of Russia with Swedish Finland stops before the
+   sea. The same fault as item 2. (open)
 
 Asked, no answer yet:
 - Part 1, 2:42: POLAND–LITHUANIA stays up about a second after Poland's last land is gone. Take it off with the land?
