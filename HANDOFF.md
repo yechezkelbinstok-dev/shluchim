@@ -41,6 +41,11 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
 **No deploy checks after research pushes (owner, Dec 8: "I don't want you to be checking every time now. Page deploying ... I don't want that to become a new step of the research").** Push and report; don't poll GitHub Actions or Pages.
 
 ## ▶ Dec 23: the growth map for the whole world; states and countries shaded from their first shliach (LIVE)
+- **No lines between the history's places (owner, Dec 23, a phone screenshot of Morocco in 5718 with a line from
+  Casablanca to every school: "Why don't the Morocco schools just look normal in terms of not having like a line or
+  whatever"):** the network's lines, the yeshivas' lines to their central yeshiva and the shluchim's lines to whoever
+  sent them are gone, on both views; the schools and the network are plain purple dots like the rest (no diamonds, no
+  ring). What belongs to what is on the cards ("Part of", "65 of its 82 schools open in 5715"). Shluchim keep their ring.
 - **Slop pass (owner, Dec 23, the rule at the top):** every card on growth.html now has its title first and plain lines
   under it; the count reads "Chabad in 4 countries, with 4 centers" ("4 centers in 4 countries" would be false in
   5666: all four were in Jerusalem); a country's card says "The first was the seat of the Mitteler Rebbe in

@@ -559,17 +559,6 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   const markOwn = (m, Y) => !(m.hf != null && m.hf <= Y) && !(m.hd && m.hd.y <= Y);
   const markShown = (m, Y) => m.placed && markOwn(m, Y) && markAt(m, Y) > 0;
   // the network that year: [a place, the one that ran it, 2 both there or 1 one faded]
-  function netLines(Y) {
-    const out = [];
-    for (const m of MARKS) {
-      if (m.s > Y) break;
-      if (!m.placed || !m.p) continue;
-      const a = markAt(m, Y); if (!a) continue;
-      const q = MARK_BY.get(m.p); if (!q || !q.placed) continue;
-      const b = markAt(q, Y); if (b) out.push([m, q, Math.min(a, b)]);
-    }
-    return out;
-  }
   const marksPer = new Map(); for (const m of MARKS) { const k = Math.max(START, m.s); marksPer.set(k, (marksPer.get(k) || 0) + 1); }
   // the Rebbe's seat: where each sat while he led (data/history-lives.json), the year's the last he came to by then
   const SEATS = (data.seats || []).map(([a, b, name, nhe, lon, lat, who]) => ({ a: slotS(a, 0), b: b ? slotS(b, 0) : Infinity, name, nhe, lon, lat, who, x: 0, yy: 0 }));
@@ -1086,8 +1075,9 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.45 : r; ctx.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); }
     ctx.closePath();
   }
-  // a place of the history (purple, the centers' size): a shliach a ring, a school of a network a small diamond, a network
-  // a dot in a ring, a yeshiva or anything else a dot; faded (st 1) where it may already have closed
+  // a place of the history (purple, the centers' size): a shliach a ring, anything else a plain dot (the Morocco schools
+  // and their network too: owner Dec 23, "Why don't the Morocco schools just look normal"); faded (st 1) where it may
+  // already have closed
   function drawMark(ctx, m, x, y, st, r) {
     ctx.globalAlpha = st === 2 ? 1 : 0.4; ctx.lineJoin = 'round';
     if (m.k === 's') {
@@ -1096,10 +1086,8 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
       ctx.globalAlpha = 1; return;
     }
     ctx.beginPath();
-    if (m.k === 'n') { const q = r * 1.15; ctx.moveTo(x, y - q); ctx.lineTo(x + q, y); ctx.lineTo(x, y + q); ctx.lineTo(x - q, y); ctx.closePath(); }
-    else ctx.arc(x, y, m.k === 'w' ? r * 1.15 : r, 0, 2 * Math.PI);
+    ctx.arc(x, y, r, 0, 2 * Math.PI);
     ctx.fillStyle = COL.mark; ctx.strokeStyle = COL['mark-edge']; ctx.lineWidth = 0.9; ctx.stroke(); ctx.fill();
-    if (m.k === 'w') { ctx.beginPath(); ctx.arc(x, y, r * 2.1, 0, 2 * Math.PI); ctx.lineWidth = 1.3; ctx.strokeStyle = COL.mark; ctx.stroke(); }
     ctx.globalAlpha = 1;
   }
   let dotR = 2.3;
@@ -1116,11 +1104,8 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
       if (p) { octx.fillStyle = COL['pick-fill']; octx.fill(p); octx.strokeStyle = COL.accent; octx.lineWidth = 1.6 / k; octx.lineJoin = 'round'; octx.stroke(p); }
       octx.setTransform(DPR, 0, 0, DPR, 0, 0);
     }
-    // the network's lines (each place to the one that ran it), then the history's places, under the centers
+    // the history's places, under the centers (no lines between them: what belongs to what is on their cards, owner Dec 23)
     if (MARKS.length) {
-      octx.strokeStyle = COL.net; octx.lineWidth = Math.min(1.4, 0.8 + 0.15 * Math.log2(Math.max(1, k)));
-      for (const [a, b, st] of netLines(Y)) { octx.globalAlpha = st === 2 ? 1 : 0.45; octx.beginPath(); octx.moveTo(sx(a), sy(a)); octx.lineTo(sx(b), sy(b)); octx.stroke(); }
-      octx.globalAlpha = 1;
       for (const m of MARKS) {
         if (m.s > Y) break;
         if (!markShown(m, Y)) continue;
@@ -1684,7 +1669,6 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   // the history's places that year, the network's lines and the Rebbe's seat, for the street map
   MARKS.forEach((m, i) => { m.ix = i; });
   const marksFC = () => ({ type: 'FeatureCollection', features: MARKS.filter((m) => m.s <= Y && markShown(m, Y)).map((m) => feat({ type: 'Point', coordinates: [m.lon, m.lat] }, { i: m.ix, k: m.k, st: markAt(m, Y) })) });
-  const netFC = () => ({ type: 'FeatureCollection', features: netLines(Y).map(([a, b, st]) => feat({ type: 'LineString', coordinates: [[a.lon, a.lat], [b.lon, b.lat]] }, { st })) });
   const seatFC = () => { const se = seatAt(Y); if (!se || flagList().some((f) => f.big && Math.abs(f.lon - se.lon) < 0.01 && Math.abs(f.lat - se.lat) < 0.01)) return EMPTY;
     return { type: 'FeatureCollection', features: [feat({ type: 'Point', coordinates: [se.lon, se.lat] })] }; };
   function reachedFC() {
@@ -1760,7 +1744,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
       gl.addLayer({ id: 'mask', type: 'fill', source: 'mask', paint: { 'fill-color': dark ? 'rgb(27,27,29)' : 'rgb(158,189,255)', 'fill-antialias': false,
         'fill-opacity': ['interpolate', ['linear'], ['zoom'], 7, 1, 9.5, 0] } });
     }
-    for (const id of ['reached', 'rhit', 'rsel', 'areas', 'lines', 'net', 'hmarks', 'dots', 'pops', 'names', 'flags', 'seat', 'sel']) gl.addSource(id, { type: 'geojson', data: id === 'dots' ? dotsFC : id === 'rhit' ? regionsFC() : EMPTY });
+    for (const id of ['reached', 'rhit', 'rsel', 'areas', 'lines', 'hmarks', 'dots', 'pops', 'names', 'flags', 'seat', 'sel']) gl.addSource(id, { type: 'geojson', data: id === 'dots' ? dotsFC : id === 'rhit' ? regionsFC() : EMPTY });
     const accent = dark ? '#93b8ec' : '#1d4f8f', MK = dark ? '#cfa6ff' : '#8a3fa8', MKE = dark ? 'rgba(11,17,20,0.85)' : '#ffffff';
     gl.addLayer({ id: 'reached', type: 'fill', source: 'reached', paint: { 'fill-color': ['case', ['==', ['get', 'n'], 1], dark ? '#6aa2dc' : '#3f7cc4', dark ? '#3b6a96' : '#e9eef0'],
       'fill-opacity': ['case', ['==', ['get', 'n'], 1], dark ? 0.5 : 0.32, dark ? 0.3 : 0.7] } });
@@ -1777,9 +1761,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     // a network smaller, a network in a ring of its own; faded where it may already have closed)
     const scaled = (f) => DOT_R.map((v, i) => (i >= 4 && i % 2 === 0 ? ['*', f, v] : v));
     const faded = (a) => ['case', ['==', ['get', 'st'], 2], a, a * 0.4];
-    gl.addLayer({ id: 'net', type: 'line', source: 'net', layout: { 'line-cap': 'round' }, paint: { 'line-color': MK, 'line-opacity': faded(0.55), 'line-width': ['interpolate', ['linear'], ['zoom'], 3, 0.8, 10, 1.6] } });
-    gl.addLayer({ id: 'hmarks-ring', type: 'circle', source: 'hmarks', filter: ['==', ['get', 'k'], 'w'], paint: { 'circle-radius': scaled(2.1), 'circle-color': 'rgba(0,0,0,0)', 'circle-stroke-color': MK, 'circle-stroke-width': 1.3, 'circle-stroke-opacity': faded(1) } });
-    gl.addLayer({ id: 'hmarks', type: 'circle', source: 'hmarks', paint: { 'circle-radius': scaled(['match', ['get', 'k'], 'n', 0.8, 'w', 1.15, 1]),
+    gl.addLayer({ id: 'hmarks', type: 'circle', source: 'hmarks', paint: { 'circle-radius': scaled(1),
       'circle-color': ['match', ['get', 'k'], 's', 'rgba(0,0,0,0)', MK], 'circle-opacity': faded(1),
       'circle-stroke-color': ['match', ['get', 'k'], 's', MK, MKE], 'circle-stroke-width': ['match', ['get', 'k'], 's', 1.8, 1], 'circle-stroke-opacity': faded(1) } });
     gl.addLayer({ id: 'dots', type: 'circle', source: 'dots', filter: dotFilter(),
@@ -1806,7 +1788,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     if (!glReady) return;
     gl.setFilter('dots', dotFilter()); gl.setFilter('hit', dotFilter());
     gl.getSource('flags').setData(flagsFC());
-    gl.getSource('hmarks').setData(marksFC()); gl.getSource('net').setData(netFC()); gl.getSource('seat').setData(seatFC());
+    gl.getSource('hmarks').setData(marksFC()); gl.getSource('seat').setData(seatFC());
     const c = config(Y), k = `${MODE}|${MODE === 'states' ? Y : c.id}`;
     if (k !== glKey) {
       glKey = k;
