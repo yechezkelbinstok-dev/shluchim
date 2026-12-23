@@ -24,6 +24,15 @@ Read this whole file before doing anything. It is kept short on purpose: only wh
   whole-world view (zoom 0.24); it moves right only after the camera has been to Eretz Yisroel (NY off the picture). Fix needs
   NY's name on the right from the start (also on paris's last picture, over the start of the sea routes): owner's call.
   Also the paris -> world seam: paris ends with UNITED STATES named, world starts without it (the morph fades it out).
+- Audit of the owner's lists (Dec 16-19), done Dec 23 at the owner's ask: all done except (a) Part 1's 15 train legs
+  (rashab 1915: 3; frierdiker_rebbe 1924-29: 12) go through the main-line stations of their day ('via') but are drawn on
+  today's Natural Earth tracks between them, not checked against period rail maps (owner wanted period routes everywhere;
+  only the 1929-39 European rides have period lines); (b) Tomchei Tmimim branches (backlog); (c) Part 3 checks.
+  Missed and fixed: Part 2 runs to Yud Shevat 5710 = the world clip's first 18.37 s (render_p2.sh cuts world.mp4 at
+  1950-01-28T08:00 into world_part2.mp4 / world_part3.mp4).
+- Known at the Part 1/2 seam: LITHUANIA (frierdiker's last picture) is not carried by rr1930 (no hand-over from the carried
+  spot works; 'outside' its land within 12 s): it fades in morph_join's 1.5 s map blend. Same for UNITED STATES paris->world.
+- Part 2 render started 04:17 UTC (render_p2.sh, log renders/p2.log); rr1930 renders at ~4-5 fps (heavy page).
 - Civil War data: civilwarmap.sovrhistory.ru has events and places only (no fronts); the ArcGIS item is one textbook
   snapshot (Oct 1919). No day-by-day dataset found.
 
