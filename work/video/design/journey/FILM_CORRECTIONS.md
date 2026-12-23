@@ -209,3 +209,5 @@ same fault everywhere they did not mention. The plan (the owner: "Yes", with the
     three to nine years early: the scene of 1933 shows it plainly. The map before it (m1929) has them right but is the low-poly one. Needs one
     detailed map of 1929-38, then each change on its day (Austria 13 Mar 1938, the Sudetenland Oct 1938, Bohemia, Slovakia and Memel Mar 1939).
     Check the dates of every other map against its scenes the same way.
+    The same map also has Estonia without Petseri and the land east of Narva, Latvia without Abrene (both today's borders, not 1920-1944) and Fiume in
+    Yugoslavia instead of Italy (1924-1947), and it lacks the big lakes (Ladoga, Peipus, Vanern). For the border work.
