@@ -1636,6 +1636,9 @@ def build(J):
             # (the partitions' sweep: push_data)
             'push': push_data(J),
             'tierk': tier_sched(J, set(places)),
+            # ('stops_any_zoom': his stops named at any zoom, not only from about as close as around his times there: Berlin, where
+            #  the Rebbe lives 1928-33, in poland's wide view of 1932, Dec 23)
+            'stops_any_zoom': J.get('stops_any_zoom', []),
             'town_tier': {n_: t_ for n_, t_ in J.get('tiers', {}).items() if n_ not in places and isinstance(t_, str) and t_ != 'bold'},
             'route_fade': J.get('route_fade'), 'fade_last': bool(J.get('fade_last')), 'carry': {k_: v_ for k_, v_ in CARRY.items() if k_ not in ('cam', 'spots')} if CARRY else None,
             # ('pale': the Pale of Settlement's outline, version by version (pale_dated.py), each coming in on its date like a

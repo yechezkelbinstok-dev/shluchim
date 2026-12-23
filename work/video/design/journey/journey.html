@@ -435,7 +435,7 @@ function buildLabels() {
       for (let f = 0; f < NF; f++) reach[f] = there[f] || (f > 0 && reach[f - 1] && nearPic(L, f));
       for (let f = NF - 2; f >= 0; f--) if (!reach[f] && reach[f + 1] && nearPic(L, f) && nearPic(L, f + 1)) reach[f] = 1;
       let zm = Infinity; L.vf = []; for (let f = 0; f < NF; f++) if (reach[f]) { zm = Math.min(zm, ZC[f][2]); if (f % 12 === 0) L.vf.push(f); }
-      L.zmin = zm / 1.05;
+      L.zmin = (C.stops_any_zoom || []).includes(L.text) ? 0 : zm / 1.05;   // ('stops_any_zoom': Berlin in poland, Dec 23)
       // (for its dot: the frames around his time there, and the first frame he is there)
       L.rch = reach.slice(); L.f1st = there.indexOf(1); } }
   // every map's own names, in main-map pixels, each kept to the zooms where its map is the one showing
@@ -614,7 +614,7 @@ function labelTimeline() {
     // stays there, or his passing the station), so a stop he comes to is named from when it comes onto the picture, whatever the
     // zoom then; anywhere else only with the camera at least about as close as the closest it is on the picture in those
     // stretches, so from far out (a stop over the Atlantic) it is not named at all
-    if (stop) { let zm = Infinity; const vs = [];
+    if (stop && !(C.stops_any_zoom || []).includes(L.text)) { let zm = Infinity; const vs = [];
       for (let f = 0; f < NF;) { if (!near[f]) { f++; continue; } let e = f, hv = false; while (e < NF && near[e]) { hv = hv || !!there[e]; e++; }
         if (hv) { vs.push([f, e]); for (let k = f; k < e; k++) if (on[k]) zm = Math.min(zm, SC[k]); } f = e; }
       if (zm < Infinity) L.zmin = zm / 1.05;

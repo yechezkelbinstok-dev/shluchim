@@ -134,6 +134,9 @@ JOURNEY = {
  'through': ['Bergen'],
  # (Berlin and Marienbad in the towns' type, as on rr1930's last picture, where they are the map's own towns)
  'small': ['Berlin', 'Marienbad'],
+ # (Berlin named in the wide views too, the Rebbe's dot there to 9 March 1933: as a stop of 1939 it was named only from
+ #  about as close as the camera comes then, so in 1932 his dot stood in Berlin unnamed, Dec 23)
+ 'stops_any_zoom': ['Berlin'],
  'start': '1930-09-08T08:00',
  'legs': [
   dict(a='Riga', b='Warsaw', mode='rail', via=['Krustpils', 'Dvinsk', 'Vilna', 'Grodno', 'Bialystok'], dep='1933-07-04T13:00', arr='1933-07-05T07:00', trip='1933'),

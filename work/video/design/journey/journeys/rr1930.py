@@ -139,6 +139,8 @@ JOURNEY = {
  # Kinneret from the south-east, the one to Meron leaves to the north-west, and Meron's name is on the left))
  # (Brindisi, where the ship only puts in, unnamed: the owner, Dec 19, "Birindsi or whatever is not a city that needs to be shown")
  'unlabelled': IL['unlabelled'] + ['Be’er Yaakov', 'Brindisi'],
+ # (Berlin, where the Rebbe lives, named at any zoom, so it is on the last picture and poland carries it on into 1933, Dec 23)
+ 'stops_any_zoom': ['Berlin'],
  'month_only': ('1930-08-03T00:00', '1930-10-01T00:00'),
  'start': IL['start'],
  # (the Hebrew date turns at sunset where he is, as in the other pieces: the backlog's sunset audit, Dec 19)
