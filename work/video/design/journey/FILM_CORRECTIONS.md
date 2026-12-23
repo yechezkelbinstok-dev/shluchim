@@ -168,3 +168,13 @@ The owner had just thought of one more thing at the end of this message and did 
 
 The owner's captions are to be plain ("AI slop" is the complaint in 98, 102, 109, 110, 111). What the owner left open ("maybe", "I don't know"): 53, 64,
 68, 72, 81, 83, 94 (Tomchei Tmimim), 104, 106, 107.
+
+Added after checking these notes sentence by sentence against the owner's messages (23 Dec, 21:55 UTC):
+- to 63 (Otvotsk): "I don't know why it's such an important place. I don't think it was an important place unless I'm wrong."
+- to 94 (the dots): "You took the dots and you said it's just data to dump on the map. No, that makes no sense."
+- to 96 and 101 (the map for Part 3): "Maybe you could do like this and just if you fixed it, but I don't know. Maybe you should just use a
+  political map going forward, but a nice, proper political map."
+- 44 (United States), same message: "I guess that part's fine" was about the boat's zoom (43), not the name.
+
+The photos (14 of the film, Dec 23, 18:17-21:49 UTC) are not in the repo: it is public. They are in the chat and on this machine
+(/root/.claude/uploads/8b929c7b-b716-5996-b14d-06dc4cddbb01/); what each one shows is written in its item.
