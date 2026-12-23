@@ -227,3 +227,12 @@ year's borders; 3. the written plan of Part 3; 4. period railroads and roads, an
 125. SYSTEMIC: "you being very low poly with your stuff, which just ended up with lines not going to the exact coastline ... stuff didn't go to coastlines.
     That's another massive systemic problem." Norway and Sweden at the fjord, and probably Denmark's staircase, are the same thing. Every border, every map.
 126. Crossing Spain, the caption up with no red line on the screen: "I wouldn't be surprised if 8 also ... I guess." Check it, with 121.
+
+# Work log (from the owner's "go", Dec 23, about 23:00 UTC)
+
+- **Borders: OpenHistoricalMap** (overpass-api.openhistoricalmap.org, CC0): national borders (admin_level 2) as relations with exact start and end days,
+  detailed, 1745 to today, e.g. Poland-Lithuania 1686/1773/1793/1795, Duchy of Warsaw 1807-09-15, Austria to 1938-03-13, Czechoslovakia 1918-39,
+  Danzig, Memel, General Government of Warsaw / of Lublin 1915-16 (the German and Austrian zones), the RSFSR and Soviet Union by the day. To replace
+  Cliopatria, CShapes and the old map files' fills in Parts 1 and 2. Scripts: work/video/design/journey/borders/.
+- The first pages of names (1770, 1812, 1897 drawn, not sent) showed how bad the old borders are: square steps, scraps, stray lines. The pages wait for
+  the new borders. Europe 1929-38 was sent on the old map and is to be redrawn on the new one with the same places.
