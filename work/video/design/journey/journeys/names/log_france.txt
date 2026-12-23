@@ -3,29 +3,29 @@ exit 0
 == france plan 1
 FRANCE: named 26 of the 26 s it is a good part of the picture; left off at none
 ITALY: named 58 of the 58 s it is a good part of the picture; left off at none
-  (SPAIN: 52 closer spots tried where it is left off)
+  (SPAIN: 152 closer spots tried where it is left off)
 SPAIN: named 46 of the 46 s it is a good part of the picture; left off at none
   (NAZI GERMANY: 130 closer spots tried where it is left off)
-NAZI GERMANY: named 33 of the 34 s it is a good part of the picture; left off at 41.9-43.0s
+NAZI GERMANY: named 33 of the 34 s it is a good part of the picture; left off at 41.8-43.0s
 YUGOSLAVIA : not a good part of the picture anywhere
   (SWITZERLAND: 225 closer spots tried where it is left off)
 SWITZERLAND : no spot works anywhere
-UNITED STATES: named 12 of the 14 s it is a good part of the picture; left off at none
+UNITED STATES: named 13 of the 14 s it is a good part of the picture; left off at none
   (PORTUGAL: 299 closer spots tried where it is left off)
 PORTUGAL : no spot works anywhere
 wrote /home/user/shetachim/work/video/design/journey/journeys/names/france.json
 == france plan 2
 FRANCE: named 26 of the 26 s it is a good part of the picture; left off at none
 ITALY: named 58 of the 58 s it is a good part of the picture; left off at none
-  (SPAIN: 52 closer spots tried where it is left off)
+  (SPAIN: 152 closer spots tried where it is left off)
 SPAIN: named 46 of the 46 s it is a good part of the picture; left off at none
   (NAZI GERMANY: 130 closer spots tried where it is left off)
-NAZI GERMANY: named 33 of the 34 s it is a good part of the picture; left off at 41.9-43.0s
+NAZI GERMANY: named 33 of the 34 s it is a good part of the picture; left off at 41.8-43.0s
 YUGOSLAVIA : not a good part of the picture anywhere
   (SWITZERLAND: 225 closer spots tried where it is left off)
 SWITZERLAND : no spot works anywhere
   (UNITED STATES: 744 closer spots tried where it is left off)
-UNITED STATES: named 8 of the 14 s it is a good part of the picture; left off at 81.3-86.7s
+UNITED STATES: named 8 of the 14 s it is a good part of the picture; left off at 81.4-86.7s
   (PORTUGAL: 299 closer spots tried where it is left off)
 PORTUGAL : no spot works anywhere
 wrote /home/user/shetachim/work/video/design/journey/journeys/names/france.json
