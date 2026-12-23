@@ -10,8 +10,8 @@ Read this whole file before doing anything. It is kept short on purpose: only wh
   of the owner's Claude Docs document, artifact c7ebf434-4e12-458a-b284-7b21c20dc568, which is the one to follow) and
   REVIEW_DEC23.md (26 numbered items; its top says which the document replaced). Part 3 starts from scratch. No full render until
   the stills and test clips of a part are approved.
-- The document was made in another chat of the owner's (not seen from here), where the review went on after item 26. Nothing was
-  lost from this session: it was idle and its machine asleep from 18:58 to 19:55 UTC. Write every note into the repo as it comes.
+- The review went on after item 26 in this chat from the website on a computer (the owner's word); this session's record has none
+  of those messages (18:54-19:56 UTC, reason not known), only the document. Write every note into the repo as it comes.
 - Modal: the new account's token is in /root/.modal.toml only (never in the repo); nothing has run on it yet.
 
 ### STATE Dec 23, 17:00 UTC
