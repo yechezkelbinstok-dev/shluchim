@@ -193,6 +193,11 @@ for spec in CFG['names']:
             if c.any():
                 ix = np.flatnonzero(np.diff(np.r_[0, c.astype(np.int8), 0])); cl = (ix[1::2] - ix[::2]).max() > 30
             ok = not cl and not bad[f:e].any() and thru[f:e].sum() <= 30 and out_[f:e].sum() <= 60
+            # (and not on the picture, for more than half a second, while its country is only a sliver of it: it comes in with
+            #  its land as the camera brings it in. UNITED STATES stood in the Maine corner of the Atlantic view as the Rebbe and
+            #  his mother's ship comes to New York, the United States 1-4% of the picture there: the owner, Dec 23, "on New
+            #  England when the Rebbe and his mother are coming to NYC")
+            if ok and (whole[f:e] & (W8[f:e] < 0.5)).sum() > 30: ok = False
             if ok and e >= NF and anyon[NF - 1] and not whole16_end: ok = False   # (on the last picture: 16 px to spare)
             # (and the spots round it too: a spot 15 px off the one the page would not show failed the same way, Dec 20)
             if ok and any(t_ == text and abs(bx_ - x) < 40 and abs(by_ - y) < 40 and b0_ < e and b1_ > f for t_, bx_, by_, b0_, b1_ in BLOCK): ok = False
