@@ -5,7 +5,31 @@ Read this whole file before doing anything. It is kept short on purpose: only wh
 
 ## 0. Dec 19 (read first)
 
-### STATE Dec 23, 10:15 UTC (newest; read first)
+### STATE Dec 23, 17:00 UTC (newest; read first)
+- **All three films re-rendered, watched (sheets every 3 s), pushed and sent:** film_part1.mp4 (12:26), film_part2.mp4
+  (8:31), film_part3.mp4 (5:28), work/video/design/journey/ (LFS confirmed). Seams 5-48 px.
+- **Glides:** glidecheck.py (run in the work folder: `python3 -I glidecheck.py PIECE...`) lists every planned glide's
+  length and speed on the picture. Part 1 had RUSSIAN EMPIRE at 400-560 px/s (alter_rebbe 190.8 s, tzemach_tzedek 24.7 s
+  and 59.5 s): split_glides.py turned each into a hand-over (the name stays on the map until it is off the picture, the
+  next spot's name comes on there). T'CHUM HAMOSHAV (alter_rebbe.py) no longer glides: one label with 'show' windows,
+  gone at the decree of 1794, back 0.8 s later in the middle (as two labels Tchernigov's side changed all through).
+  Now only AUSTRIA-HUNGARY (rashab, 48 px) and SWEDEN (poland, 320 px in 1.45 s) glide on the picture.
+- **journey.py with_names:** a piece's own labels_add entry for a planned name is matched ignoring line breaks and
+  hyphens (frierdiker_rebbe's CZECHOSLOVAKIA stood beside the plan's CZECHO-\nSLOVAKIA at 87-91 s). Only that piece had it.
+- **Fixes were spliced, not re-rendered whole:** render_range.cjs over the keyframe-aligned stretch (raw keyframes every
+  600 frames from each part's start), the film piece re-encoded only between its own keyframes (every 250), segment
+  muxer + concat -c copy. alter_rebbe.mp4 was encoded with `-sws_flags` BEFORE `-i` (1 level darker than the exact path):
+  match that for its segments; the morph-joined pieces use the exact flags. renders/v2/fix/ holds the parts.
+- **Known, left for the owner's review:** New York's name cross-fades from beside its dot to above it at the paris ->
+  world join (8:12 of Part 2, ~1 s); POLAND unnamed for poland's first 13 s; POLAND-LITHUANIA unnamed in the close
+  Liozna views (12-28 s, 43-53 s; same last night: plan 2 drops what the page would not name); SWEDEN and OTTOMAN
+  EMPIRE "no spot works" in alter_rebbe; RUSSIAN EMPIRE / SOVIET UNION unnamed in some close views (5:18-5:24,
+  10:06-10:09, 11:21-11:33 of Part 1); LATVIA ~90 px lower at Part 1's end than at Part 2's start (rr1930 was joined
+  from last night's frierdiker end). BRITISH MANDATE 41/68, EGYPT 6/24 in rr1930. CANADA unnamed (owner's rule).
+- The owner is getting a new Modal account (token to be kept only on the machine, never in the repo); fly.io still on
+  its free trial (no card), no paid machine started.
+
+### STATE Dec 23, 10:15 UTC
 - The machine restarted at ~08:49 UTC: the Part 3 render then running was lost (Part 2 was already pushed).
 - **Speed:** journey.html drew paths with closePath per ring; for fills/clips that was 94% of the world clip's 5 s a frame.
   Now path() has no closePath (pathC for the 4 stroked outlines): pixel-identical (checked world, rr1930, frierdiker,
