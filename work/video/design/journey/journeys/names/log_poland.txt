@@ -2,55 +2,57 @@
 exit 0
 == poland plan 1
   (POLAND: 702 closer spots tried where it is left off)
-POLAND: named 55 of the 67 s it is a good part of the picture; left off at 0.0-4.4s, 4.8-12.8s
+POLAND: named 55 of the 67 s it is a good part of the picture; left off at 0.0-4.4s, 4.7-12.8s
 GERMANY: named 7 of the 7 s it is a good part of the picture; left off at none
   (NAZI GERMANY: 837 closer spots tried where it is left off)
-NAZI GERMANY: named 75 of the 79 s it is a good part of the picture; left off at 35.5-37.8s
-  (SOVIET UNION: 489 closer spots tried where it is left off)
-SOVIET UNION: named 66 of the 72 s it is a good part of the picture; left off at 33.3-35.0s, 89.5-91.5s
-  (SWEDEN: 71 closer spots tried where it is left off)
+NAZI GERMANY: named 74 of the 79 s it is a good part of the picture; left off at 35.5-37.8s
+  (SOVIET UNION: 187 closer spots tried where it is left off)
+SOVIET UNION: named 67 of the 72 s it is a good part of the picture; left off at 33.1-35.0s, 90.4-91.5s
+  (SWEDEN: 136 closer spots tried where it is left off)
 SWEDEN: named 17 of the 30 s it is a good part of the picture; left off at 78.0-90.0s
   (LATVIA: 246 closer spots tried where it is left off)
 LATVIA: named 16 of the 16 s it is a good part of the picture; left off at none
   (LITHUANIA: 121 closer spots tried where it is left off)
 LITHUANIA: named 4 of the 8 s it is a good part of the picture; left off at 34.0-35.0s, 76.0-77.0s
 ESTONIA: named 15 of the 15 s it is a good part of the picture; left off at none
+  (NORWAY: 88 closer spots tried where it is left off)
 NORWAY: named 13 of the 14 s it is a good part of the picture; left off at none
   (FINLAND: 46 closer spots tried where it is left off)
 FINLAND: named 11 of the 12 s it is a good part of the picture; left off at none
 FRANCE: named 10 of the 10 s it is a good part of the picture; left off at none
-  (UNITED KINGDOM: 23 closer spots tried where it is left off)
+  (UNITED KINGDOM: 45 closer spots tried where it is left off)
 UNITED KINGDOM: named 9 of the 10 s it is a good part of the picture; left off at none
   (NETHERLANDS: 166 closer spots tried where it is left off)
 NETHERLANDS : no spot works anywhere
-UNITED STATES: named 7 of the 7 s it is a good part of the picture; left off at none
+UNITED STATES: named 6 of the 7 s it is a good part of the picture; left off at none
   (DENMARK: 63 closer spots tried where it is left off)
 DENMARK: named 1 of the 2 s it is a good part of the picture; left off at none
 wrote /home/user/shetachim/work/video/design/journey/journeys/names/poland.json
 == poland plan 2
   (POLAND: 702 closer spots tried where it is left off)
-POLAND: named 55 of the 67 s it is a good part of the picture; left off at 0.0-4.4s, 4.8-12.8s
+POLAND: named 55 of the 67 s it is a good part of the picture; left off at 0.0-4.4s, 4.7-12.8s
 GERMANY: named 7 of the 7 s it is a good part of the picture; left off at none
   (NAZI GERMANY: 837 closer spots tried where it is left off)
-NAZI GERMANY: named 75 of the 79 s it is a good part of the picture; left off at 35.5-37.8s
-  (SOVIET UNION: 489 closer spots tried where it is left off)
-SOVIET UNION: named 66 of the 72 s it is a good part of the picture; left off at 33.3-35.0s, 89.5-91.5s
-  (SWEDEN: 71 closer spots tried where it is left off)
+NAZI GERMANY: named 74 of the 79 s it is a good part of the picture; left off at 35.5-37.8s
+  (SOVIET UNION: 187 closer spots tried where it is left off)
+SOVIET UNION: named 67 of the 72 s it is a good part of the picture; left off at 33.1-35.0s, 90.4-91.5s
+  (SWEDEN: 136 closer spots tried where it is left off)
 SWEDEN: named 17 of the 30 s it is a good part of the picture; left off at 78.0-90.0s
   (LATVIA: 246 closer spots tried where it is left off)
 LATVIA: named 16 of the 16 s it is a good part of the picture; left off at none
   (LITHUANIA: 121 closer spots tried where it is left off)
 LITHUANIA: named 4 of the 8 s it is a good part of the picture; left off at 34.0-35.0s, 76.0-77.0s
 ESTONIA: named 15 of the 15 s it is a good part of the picture; left off at none
+  (NORWAY: 88 closer spots tried where it is left off)
 NORWAY: named 13 of the 14 s it is a good part of the picture; left off at none
   (FINLAND: 46 closer spots tried where it is left off)
 FINLAND: named 11 of the 12 s it is a good part of the picture; left off at none
 FRANCE: named 10 of the 10 s it is a good part of the picture; left off at none
-  (UNITED KINGDOM: 23 closer spots tried where it is left off)
+  (UNITED KINGDOM: 45 closer spots tried where it is left off)
 UNITED KINGDOM: named 9 of the 10 s it is a good part of the picture; left off at none
   (NETHERLANDS: 166 closer spots tried where it is left off)
 NETHERLANDS : no spot works anywhere
-UNITED STATES: named 7 of the 7 s it is a good part of the picture; left off at none
+UNITED STATES: named 6 of the 7 s it is a good part of the picture; left off at none
   (DENMARK: 63 closer spots tried where it is left off)
 DENMARK: named 1 of the 2 s it is a good part of the picture; left off at none
 wrote /home/user/shetachim/work/video/design/journey/journeys/names/poland.json
