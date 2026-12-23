@@ -21,18 +21,17 @@ ITALY: named 13 of the 16 s it is a good part of the picture; left off at 92.5-9
 SWEDEN: named 15 of the 15 s it is a good part of the picture; left off at none
   (CZECHOSLOVAKIA: 26 closer spots tried where it is left off)
 CZECHOSLOVAKIA: named 13 of the 14 s it is a good part of the picture; left off at 99.0-100.5s
-YUGOSLAVIA: named 10 of the 11 s it is a good part of the picture; left off at none
+  (YUGOSLAVIA: 59 closer spots tried where it is left off)
+YUGOSLAVIA: named 10 of the 11 s it is a good part of the picture; left off at 98.7-100.0s
   (ESTONIA: 91 closer spots tried where it is left off)
 ESTONIA: named 7 of the 10 s it is a good part of the picture; left off at 0.0-3.0s
-  (AUSTRIA: 148 closer spots tried where it is left off)
-AUSTRIA: named 6 of the 9 s it is a good part of the picture; left off at 11.0-13.5s
+AUSTRIA: named 9 of the 9 s it is a good part of the picture; left off at none
 TURKEY: named 9 of the 10 s it is a good part of the picture; left off at none
   (DENMARK: 214 closer spots tried where it is left off)
 DENMARK: named 6 of the 8 s it is a good part of the picture; left off at 195.5-197.5s
-  (ROMANIA: 172 closer spots tried where it is left off)
-ROMANIA: named 7 of the 8 s it is a good part of the picture; left off at 11.0-12.1s
-  (HUNGARY: 172 closer spots tried where it is left off)
-HUNGARY: named 3 of the 6 s it is a good part of the picture; left off at 11.0-13.5s
+ROMANIA: named 8 of the 8 s it is a good part of the picture; left off at none
+  (HUNGARY: 28 closer spots tried where it is left off)
+HUNGARY: named 6 of the 6 s it is a good part of the picture; left off at none
   (UNITED KINGDOM: 18 closer spots tried where it is left off)
 UNITED KINGDOM: named 6 of the 7 s it is a good part of the picture; left off at none
   (NETHERLANDS: 122 closer spots tried where it is left off)
@@ -68,18 +67,17 @@ ITALY: named 13 of the 16 s it is a good part of the picture; left off at 92.5-9
 SWEDEN: named 15 of the 15 s it is a good part of the picture; left off at none
   (CZECHOSLOVAKIA: 26 closer spots tried where it is left off)
 CZECHOSLOVAKIA: named 13 of the 14 s it is a good part of the picture; left off at 99.0-100.5s
-YUGOSLAVIA: named 10 of the 11 s it is a good part of the picture; left off at none
+  (YUGOSLAVIA: 59 closer spots tried where it is left off)
+YUGOSLAVIA: named 10 of the 11 s it is a good part of the picture; left off at 98.7-100.0s
   (ESTONIA: 91 closer spots tried where it is left off)
 ESTONIA: named 7 of the 10 s it is a good part of the picture; left off at 0.0-3.0s
-  (AUSTRIA: 148 closer spots tried where it is left off)
-AUSTRIA: named 6 of the 9 s it is a good part of the picture; left off at 11.0-13.5s
+AUSTRIA: named 9 of the 9 s it is a good part of the picture; left off at none
 TURKEY: named 9 of the 10 s it is a good part of the picture; left off at none
   (DENMARK: 214 closer spots tried where it is left off)
 DENMARK: named 6 of the 8 s it is a good part of the picture; left off at 195.5-197.5s
-  (ROMANIA: 172 closer spots tried where it is left off)
-ROMANIA: named 7 of the 8 s it is a good part of the picture; left off at 11.0-12.1s
-  (HUNGARY: 172 closer spots tried where it is left off)
-HUNGARY: named 3 of the 6 s it is a good part of the picture; left off at 11.0-13.5s
+ROMANIA: named 8 of the 8 s it is a good part of the picture; left off at none
+  (HUNGARY: 28 closer spots tried where it is left off)
+HUNGARY: named 6 of the 6 s it is a good part of the picture; left off at none
   (UNITED KINGDOM: 18 closer spots tried where it is left off)
 UNITED KINGDOM: named 6 of the 7 s it is a good part of the picture; left off at none
   (NETHERLANDS: 122 closer spots tried where it is left off)
