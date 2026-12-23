@@ -58,6 +58,15 @@ Times are in the film named. Status: open until fixed and checked in a render.
    road corridor as one shape with no knob (zones1812.py: the change from the August front to the road corridor), true to
    the dates. Accept it only on two checks: the ground taken per frame changes evenly, and the frames watched one by
    one. (open)
+14. **Part 1, 4:44 to the end of 1812** (the owner: "shouldn't Napoleon's army properly be following the roads rather than a low
+   poly smoothed line"): yes. Now the strip to Moscow runs along 11 hand-placed points joined by straight lines (ROAD in
+   zones1812.py), while the Alter Rebbe's red line is on the real road, so the two drift apart; and west of Smolensk the
+   front is 24 shapes drawn by hand (held_1812.json) blended into each other, following no road. Do: the strip built on
+   the same road as his line (roads.py's network), point for point, the buffer kept around it; the summer advance led by
+   the columns on their own roads with their dates (sources first, no guessing), the land between filling in behind them;
+   kept as one smooth shape (item 13), not thin fingers. This is also where item 13's knob comes from: the strip's head is
+   drawn at 4 km wide and the land beside it fills out over the next four days. While there: the retreat runs back along
+   the same road, check the turn by Maloyaroslavets. The other fronts (1915, 1939, 1940) are to be looked at too. (open)
 
 Asked, no answer yet:
 - Part 1, 2:42: POLAND–LITHUANIA stays up about a second after Poland's last land is gone. Take it off with the land?
