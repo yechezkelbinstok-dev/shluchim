@@ -1,26 +1,23 @@
 == poland build 1
 exit 0
 == poland plan 1
-  (POLAND: 353 closer spots tried where it is left off)
-POLAND: named 59 of the 67 s it is a good part of the picture; left off at 4.7-12.8s
+  (POLAND: 702 closer spots tried where it is left off)
+POLAND: named 55 of the 67 s it is a good part of the picture; left off at 0.0-4.4s, 4.8-12.8s
 GERMANY: named 7 of the 7 s it is a good part of the picture; left off at none
   (NAZI GERMANY: 837 closer spots tried where it is left off)
-NAZI GERMANY: named 74 of the 79 s it is a good part of the picture; left off at 35.5-37.8s
-  (SOVIET UNION: 187 closer spots tried where it is left off)
-SOVIET UNION: named 67 of the 72 s it is a good part of the picture; left off at 33.1-35.0s, 90.4-91.5s
-  (SWEDEN: 136 closer spots tried where it is left off)
-SWEDEN: named 17 of the 30 s it is a good part of the picture; left off at 78.0-90.0s
+NAZI GERMANY: named 75 of the 79 s it is a good part of the picture; left off at 35.5-37.8s
+  (SOVIET UNION: 489 closer spots tried where it is left off)
+SOVIET UNION: named 65 of the 72 s it is a good part of the picture; left off at 33.2-35.0s, 89.5-91.5s
+SWEDEN: named 29 of the 30 s it is a good part of the picture; left off at none
   (LATVIA: 246 closer spots tried where it is left off)
 LATVIA: named 16 of the 16 s it is a good part of the picture; left off at none
-  (LITHUANIA: 121 closer spots tried where it is left off)
-LITHUANIA: named 4 of the 8 s it is a good part of the picture; left off at 34.0-35.0s, 76.0-77.0s
+LITHUANIA: named 7 of the 8 s it is a good part of the picture; left off at none
 ESTONIA: named 15 of the 15 s it is a good part of the picture; left off at none
-  (NORWAY: 88 closer spots tried where it is left off)
 NORWAY: named 13 of the 14 s it is a good part of the picture; left off at none
   (FINLAND: 46 closer spots tried where it is left off)
 FINLAND: named 11 of the 12 s it is a good part of the picture; left off at none
 FRANCE: named 10 of the 10 s it is a good part of the picture; left off at none
-  (UNITED KINGDOM: 45 closer spots tried where it is left off)
+  (UNITED KINGDOM: 23 closer spots tried where it is left off)
 UNITED KINGDOM: named 9 of the 10 s it is a good part of the picture; left off at none
   (NETHERLANDS: 166 closer spots tried where it is left off)
 NETHERLANDS : no spot works anywhere
@@ -29,26 +26,23 @@ UNITED STATES: named 6 of the 7 s it is a good part of the picture; left off at 
 DENMARK: named 1 of the 2 s it is a good part of the picture; left off at none
 wrote /home/user/shetachim/work/video/design/journey/journeys/names/poland.json
 == poland plan 2
-  (POLAND: 353 closer spots tried where it is left off)
-POLAND: named 59 of the 67 s it is a good part of the picture; left off at 4.7-12.8s
+  (POLAND: 702 closer spots tried where it is left off)
+POLAND: named 55 of the 67 s it is a good part of the picture; left off at 0.0-4.4s, 4.8-12.8s
 GERMANY: named 7 of the 7 s it is a good part of the picture; left off at none
   (NAZI GERMANY: 837 closer spots tried where it is left off)
-NAZI GERMANY: named 74 of the 79 s it is a good part of the picture; left off at 35.5-37.8s
-  (SOVIET UNION: 187 closer spots tried where it is left off)
-SOVIET UNION: named 67 of the 72 s it is a good part of the picture; left off at 33.1-35.0s, 90.4-91.5s
-  (SWEDEN: 136 closer spots tried where it is left off)
-SWEDEN: named 17 of the 30 s it is a good part of the picture; left off at 78.0-90.0s
+NAZI GERMANY: named 75 of the 79 s it is a good part of the picture; left off at 35.5-37.8s
+  (SOVIET UNION: 489 closer spots tried where it is left off)
+SOVIET UNION: named 65 of the 72 s it is a good part of the picture; left off at 33.2-35.0s, 89.5-91.5s
+SWEDEN: named 29 of the 30 s it is a good part of the picture; left off at none
   (LATVIA: 246 closer spots tried where it is left off)
 LATVIA: named 16 of the 16 s it is a good part of the picture; left off at none
-  (LITHUANIA: 121 closer spots tried where it is left off)
-LITHUANIA: named 4 of the 8 s it is a good part of the picture; left off at 34.0-35.0s, 76.0-77.0s
+LITHUANIA: named 7 of the 8 s it is a good part of the picture; left off at none
 ESTONIA: named 15 of the 15 s it is a good part of the picture; left off at none
-  (NORWAY: 88 closer spots tried where it is left off)
 NORWAY: named 13 of the 14 s it is a good part of the picture; left off at none
   (FINLAND: 46 closer spots tried where it is left off)
 FINLAND: named 11 of the 12 s it is a good part of the picture; left off at none
 FRANCE: named 10 of the 10 s it is a good part of the picture; left off at none
-  (UNITED KINGDOM: 45 closer spots tried where it is left off)
+  (UNITED KINGDOM: 23 closer spots tried where it is left off)
 UNITED KINGDOM: named 9 of the 10 s it is a good part of the picture; left off at none
   (NETHERLANDS: 166 closer spots tried where it is left off)
 NETHERLANDS : no spot works anywhere
@@ -61,7 +55,7 @@ exit 0
   others: Berlin -> Paris rail 1032 km, 7.38-11.05s
 poland: 4 name fades/pops on the picture, 0 dot fades/pops
 6.87-7.80s  NAZI GERMANY (country) name 0.00->1.00 on [its date, plan, date/caption, size] at 1373,308
-6.93-7.32s  GERMANY (country) name 1.00->0.00 on [plan] at 1565,131
+6.93-7.32s  GERMANY (country) name 1.00->0.00 on [plan] at 1594,102
 67.43-68.37s  NAZI-OCCUPIED POLAND (country) name 0.00->1.00 on [its date, plan, date/caption, size] at 1042,691
 67.52-67.90s  POLAND (country) name 1.00->0.00 on [plan] at 1212,519
 
@@ -82,7 +76,7 @@ stops not named while he is there (2):
 5.53-17.05s  Riga (place) named 28% of the time, from zoom 2.6
 lastnames: ["Boston","New York","Trenton","UNITED\nSTATES"] {"Boston":0,"New York":0,"Trenton":0}
 Germany (GERMANY): on the picture at 42 samples, unnamed at 38: 8.0-36.0s, 46.0-90.0s
-Poland (POLAND): on the picture at 37 samples, unnamed at 6: 6.0-6.0s, 68.0-76.0s
+Poland (POLAND): on the picture at 37 samples, unnamed at 9: 0.0-6.0s, 68.0-76.0s
 Soviet Union (SOVIET UNION): on the picture at 36 samples, unnamed at 0: 
 Sweden (SWEDEN): on the picture at 10 samples, unnamed at 0: 
 Norway (NORWAY): on the picture at 6 samples, unnamed at 0: 
