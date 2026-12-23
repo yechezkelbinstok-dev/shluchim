@@ -1,22 +1,23 @@
 == paris build 1
 exit 0
 == paris plan 1
-FRANCE: named 21 of the 22 s it is a good part of the picture; left off at none
-GERMANY : not a good part of the picture anywhere
-  (UNITED STATES: 2794 closer spots tried where it is left off)
-UNITED STATES: named 10 of the 19 s it is a good part of the picture; left off at 4.8-12.5s
-SWITZERLAND: named 18 of the 18 s it is a good part of the picture; left off at none
-  (UNITED KINGDOM: 50 closer spots tried where it is left off)
-UNITED KINGDOM: named 2 of the 2 s it is a good part of the picture; left off at none
-wrote /home/user/shetachim/work/video/design/journey/journeys/names/paris.json
-== paris plan 2
-FRANCE: named 21 of the 22 s it is a good part of the picture; left off at none
+FRANCE: named 22 of the 22 s it is a good part of the picture; left off at none
 GERMANY : not a good part of the picture anywhere
   (UNITED STATES: 2794 closer spots tried where it is left off)
 UNITED STATES: named 10 of the 19 s it is a good part of the picture; left off at 4.8-12.5s
   (SWITZERLAND: 44 closer spots tried where it is left off)
 SWITZERLAND : no spot works anywhere
-  (UNITED KINGDOM: 50 closer spots tried where it is left off)
+  (UNITED KINGDOM: 37 closer spots tried where it is left off)
+UNITED KINGDOM: named 2 of the 2 s it is a good part of the picture; left off at none
+wrote /home/user/shetachim/work/video/design/journey/journeys/names/paris.json
+== paris plan 2
+FRANCE: named 22 of the 22 s it is a good part of the picture; left off at none
+GERMANY : not a good part of the picture anywhere
+  (UNITED STATES: 2794 closer spots tried where it is left off)
+UNITED STATES: named 10 of the 19 s it is a good part of the picture; left off at 4.8-12.5s
+  (SWITZERLAND: 44 closer spots tried where it is left off)
+SWITZERLAND : no spot works anywhere
+  (UNITED KINGDOM: 37 closer spots tried where it is left off)
 UNITED KINGDOM: named 2 of the 2 s it is a good part of the picture; left off at none
 wrote /home/user/shetachim/work/video/design/journey/journeys/names/paris.json
 == paris
