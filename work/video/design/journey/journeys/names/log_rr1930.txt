@@ -2,34 +2,35 @@
 exit 0
 == rr1930 plan 1
   (UNITED STATES: 5302 closer spots tried where it is left off)
-UNITED STATES: named 59 of the 74 s it is a good part of the picture; left off at 114.8-127.3s, 180.7-182.5s
+UNITED STATES: named 60 of the 74 s it is a good part of the picture; left off at 115.4-127.3s, 180.8-182.5s
   (GERMANY: 313 closer spots tried where it is left off)
 GERMANY: named 31 of the 34 s it is a good part of the picture; left off at 12.4-14.0s
   (POLAND: 130 closer spots tried where it is left off)
 POLAND: named 25 of the 26 s it is a good part of the picture; left off at none
   (SOVIET UNION: 261 closer spots tried where it is left off)
-SOVIET UNION: named 15 of the 24 s it is a good part of the picture; left off at 0.0-2.9s, 10.7-16.0s
-  (EGYPT: 4689 closer spots tried where it is left off)
-EGYPT: named 13 of the 24 s it is a good part of the picture; left off at 23.4-29.5s, 77.5-82.0s
-  (FRANCE: 134 closer spots tried where it is left off)
+SOVIET UNION: named 16 of the 24 s it is a good part of the picture; left off at 0.0-2.8s, 11.0-16.0s
+  (EGYPT: 4628 closer spots tried where it is left off)
+EGYPT: named 14 of the 24 s it is a good part of the picture; left off at 23.4-29.5s, 77.5-82.0s
 FRANCE: named 23 of the 24 s it is a good part of the picture; left off at none
   (LITHUANIA: 280 closer spots tried where it is left off)
-LITHUANIA: named 17 of the 20 s it is a good part of the picture; left off at 0.0-2.3s
+LITHUANIA: named 17 of the 20 s it is a good part of the picture; left off at 0.0-2.4s
 LATVIA: named 18 of the 18 s it is a good part of the picture; left off at none
-  (ITALY: 140 closer spots tried where it is left off)
-ITALY: named 14 of the 16 s it is a good part of the picture; left off at 92.5-94.2s
+  (ITALY: 152 closer spots tried where it is left off)
+ITALY: named 13 of the 16 s it is a good part of the picture; left off at 16.4-17.5s, 92.5-94.3s
   (SWEDEN: 31 closer spots tried where it is left off)
 SWEDEN: named 15 of the 15 s it is a good part of the picture; left off at none
-  (CZECHOSLOVAKIA: 121 closer spots tried where it is left off)
+  (CZECHOSLOVAKIA: 26 closer spots tried where it is left off)
 CZECHOSLOVAKIA: named 13 of the 14 s it is a good part of the picture; left off at 99.0-100.5s
-YUGOSLAVIA: named 10 of the 11 s it is a good part of the picture; left off at none
+  (YUGOSLAVIA: 59 closer spots tried where it is left off)
+YUGOSLAVIA: named 10 of the 11 s it is a good part of the picture; left off at 98.7-100.0s
   (ESTONIA: 91 closer spots tried where it is left off)
 ESTONIA: named 7 of the 10 s it is a good part of the picture; left off at 0.0-3.0s
 AUSTRIA: named 9 of the 9 s it is a good part of the picture; left off at none
-TURKEY: named 10 of the 10 s it is a good part of the picture; left off at none
+TURKEY: named 9 of the 10 s it is a good part of the picture; left off at none
   (DENMARK: 214 closer spots tried where it is left off)
 DENMARK: named 6 of the 8 s it is a good part of the picture; left off at 195.5-197.5s
 ROMANIA: named 8 of the 8 s it is a good part of the picture; left off at none
+  (HUNGARY: 28 closer spots tried where it is left off)
 HUNGARY: named 6 of the 6 s it is a good part of the picture; left off at none
   (UNITED KINGDOM: 18 closer spots tried where it is left off)
 UNITED KINGDOM: named 6 of the 7 s it is a good part of the picture; left off at none
@@ -42,38 +43,39 @@ SWITZERLAND : no spot works anywhere
 BULGARIA: named 2 of the 2 s it is a good part of the picture; left off at none
 SPAIN: named 2 of the 2 s it is a good part of the picture; left off at none
   (BRITISH MANDATE: 3115 closer spots tried where it is left off)
-BRITISH MANDATE: named 56 of the 68 s it is a good part of the picture; left off at 18.5-19.7s, 22.5-24.5s, 26.5-31.8s, 77.4-80.0s
+BRITISH MANDATE: named 47 of the 68 s it is a good part of the picture; left off at 18.5-19.6s, 22.6-24.5s, 26.5-31.0s, 41.6-51.5s, 77.5-80.0s
 wrote /home/user/shetachim/work/video/design/journey/journeys/names/rr1930.json
 == rr1930 plan 2
   (UNITED STATES: 5302 closer spots tried where it is left off)
-UNITED STATES: named 59 of the 74 s it is a good part of the picture; left off at 114.8-127.3s, 180.7-182.5s
+UNITED STATES: named 60 of the 74 s it is a good part of the picture; left off at 115.4-127.3s, 180.8-182.5s
   (GERMANY: 313 closer spots tried where it is left off)
 GERMANY: named 31 of the 34 s it is a good part of the picture; left off at 12.4-14.0s
   (POLAND: 130 closer spots tried where it is left off)
 POLAND: named 25 of the 26 s it is a good part of the picture; left off at none
   (SOVIET UNION: 261 closer spots tried where it is left off)
-SOVIET UNION: named 15 of the 24 s it is a good part of the picture; left off at 0.0-2.9s, 10.7-16.0s
-  (EGYPT: 4689 closer spots tried where it is left off)
-EGYPT: named 13 of the 24 s it is a good part of the picture; left off at 23.4-29.5s, 77.5-82.0s
-  (FRANCE: 134 closer spots tried where it is left off)
+SOVIET UNION: named 16 of the 24 s it is a good part of the picture; left off at 0.0-2.8s, 11.0-16.0s
+  (EGYPT: 4628 closer spots tried where it is left off)
+EGYPT: named 14 of the 24 s it is a good part of the picture; left off at 23.4-29.5s, 77.5-82.0s
 FRANCE: named 23 of the 24 s it is a good part of the picture; left off at none
   (LITHUANIA: 280 closer spots tried where it is left off)
-LITHUANIA: named 17 of the 20 s it is a good part of the picture; left off at 0.0-2.3s
+LITHUANIA: named 17 of the 20 s it is a good part of the picture; left off at 0.0-2.4s
 LATVIA: named 18 of the 18 s it is a good part of the picture; left off at none
-  (ITALY: 140 closer spots tried where it is left off)
-ITALY: named 14 of the 16 s it is a good part of the picture; left off at 92.5-94.2s
+  (ITALY: 152 closer spots tried where it is left off)
+ITALY: named 13 of the 16 s it is a good part of the picture; left off at 16.4-17.5s, 92.5-94.3s
   (SWEDEN: 31 closer spots tried where it is left off)
 SWEDEN: named 15 of the 15 s it is a good part of the picture; left off at none
-  (CZECHOSLOVAKIA: 121 closer spots tried where it is left off)
+  (CZECHOSLOVAKIA: 26 closer spots tried where it is left off)
 CZECHOSLOVAKIA: named 13 of the 14 s it is a good part of the picture; left off at 99.0-100.5s
-YUGOSLAVIA: named 10 of the 11 s it is a good part of the picture; left off at none
+  (YUGOSLAVIA: 59 closer spots tried where it is left off)
+YUGOSLAVIA: named 10 of the 11 s it is a good part of the picture; left off at 98.7-100.0s
   (ESTONIA: 91 closer spots tried where it is left off)
 ESTONIA: named 7 of the 10 s it is a good part of the picture; left off at 0.0-3.0s
 AUSTRIA: named 9 of the 9 s it is a good part of the picture; left off at none
-TURKEY: named 10 of the 10 s it is a good part of the picture; left off at none
+TURKEY: named 9 of the 10 s it is a good part of the picture; left off at none
   (DENMARK: 214 closer spots tried where it is left off)
 DENMARK: named 6 of the 8 s it is a good part of the picture; left off at 195.5-197.5s
 ROMANIA: named 8 of the 8 s it is a good part of the picture; left off at none
+  (HUNGARY: 28 closer spots tried where it is left off)
 HUNGARY: named 6 of the 6 s it is a good part of the picture; left off at none
   (UNITED KINGDOM: 18 closer spots tried where it is left off)
 UNITED KINGDOM: named 6 of the 7 s it is a good part of the picture; left off at none
@@ -86,7 +88,7 @@ SWITZERLAND : no spot works anywhere
 BULGARIA: named 2 of the 2 s it is a good part of the picture; left off at none
 SPAIN: named 2 of the 2 s it is a good part of the picture; left off at none
   (BRITISH MANDATE: 3366 closer spots tried where it is left off)
-BRITISH MANDATE: named 53 of the 68 s it is a good part of the picture; left off at 18.5-24.5s, 26.5-31.8s, 77.4-80.0s
+BRITISH MANDATE: named 44 of the 68 s it is a good part of the picture; left off at 18.5-24.5s, 26.5-31.0s, 41.6-51.5s, 77.5-80.0s
 wrote /home/user/shetachim/work/video/design/journey/journeys/names/rr1930.json
 == rr1930
 exit 0
