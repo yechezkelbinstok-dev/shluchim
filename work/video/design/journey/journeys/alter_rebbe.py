@@ -299,7 +299,12 @@ JOURNEY = {
                 #  T'chum; the owner, Dec 18: "Are you telling me the Pale of Settlement didn't exist until the final partition?")
                 # (one name gliding there, not two: the switch was on the picture, the one going as the other came, Dec 20)
                 # (the glide 144 frames, 2.4 s, not 48: 683 px in 0.8 s across Vitebsk read as a jump, Dec 23)
-                ('T’CHUM HAMOSHAV', 29.12, 56.0, '1791-12-23T00:00', [('1794-06-23T00:00', 30.1, 51.2, 144)]),
+                # (and no glide at all: slow, it still slid through Vitebsk's name. The name goes at the decree and comes
+                #  back two thirds of a second later in the middle of the wider T'chum, Dec 23)
+                #  (one name still, shown up to the decree and from just after it, moved while it is not shown: as two names
+                #  Tchernigov's took another side all through the clip)
+                ('T’CHUM HAMOSHAV', 29.12, 56.0, '1791-12-23T00:00', [('1794-10-07T21:17:41.783', 30.1, 51.2, 2)], None,
+                 {'show': [['1791-12-23T00:00', '1794-06-23T00:00'], ['1795-01-24T16:59:29.269', '1813-01-02T12:30:00.495']]}),
                 ('POLAND–LITHUANIA', 24.6, 52.6, '1745-09-15T00:00', [('1793-01-23T00:00', 23.4, 52.6)], '1795-10-24T00:00'),
                 ('DUCHY OF WARSAW', 20.3, 52.4, '1807-07-09T00:00', [('1809-10-14T00:00', 20.6, 51.9)]),
                 # (across the Dniester from Mohilev, where he turns back, above the caption: the owner, Dec 19, "shouldn't the

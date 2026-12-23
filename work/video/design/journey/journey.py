@@ -1,7 +1,7 @@
 # A journey as a clip, worked out frame by frame for journey.html: the route along rails, roads or shipping lanes,
 # when he is where (from the dated legs), one smooth clock (monotone cubic through dated keyframes), the camera, the captions.
 # python3 -I journey.py us1930      (reads journeys/us1930.py's JOURNEY, writes out/<name>_clip.json)
-import json, sys, os, math, datetime, importlib.util, numpy as np
+import json, sys, os, re, math, datetime, importlib.util, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from pyproj import Transformer
 from shapely.geometry import LineString
@@ -70,8 +70,12 @@ def with_names(J, name):
     if not os.path.exists(f): return J
     P = json.load(open(f)); key = lambda t: t.replace('\n', ' ').replace('– ', '–').strip()
     names = {key(q[0]) for q in P} | {key(q) for q in [n for q in P for n in (q[7] if len(q) > 7 else [])]}
-    J = dict(J); J['labels_add'] = [q for q in J.get('labels_add', []) if key(q[0]) not in names] + [tuple(q[:7]) for q in P]
-    J['labels_hide'] = list(J.get('labels_hide', [])) + sorted(names | {q[0] for q in P})
+    # (the piece's own entry for a planned name goes whatever its line break and hyphens: frierdiker_rebbe's CZECHOSLOVAKIA
+    # stood beside the plan's CZECHO-\nSLOVAKIA, the one name twice over Czechoslovakia at 87-91 s, Dec 23)
+    loose = lambda t: re.sub(r'[\s\-–]', '', t); ln = {loose(n) for n in names}
+    own = [q for q in J.get('labels_add', []) if loose(q[0]) in ln]
+    J = dict(J); J['labels_add'] = [q for q in J.get('labels_add', []) if loose(q[0]) not in ln] + [tuple(q[:7]) for q in P]
+    J['labels_hide'] = list(J.get('labels_hide', [])) + sorted(names | {q[0] for q in P} | {q[0] for q in own})
     return J
 
 def load(name):
