@@ -7,8 +7,8 @@ Read this whole file before doing anything. It is kept short on purpose: only wh
 
 ### STATE Dec 23, 20:00 UTC (newest; read first)
 - **The owner reviewed all three films, twice; nothing is approved.** The review is REVIEW_DEC23.md (items 1-26, Part 1 to Kostroma) and
-  FILM_CORRECTIONS.md (27-117, the rest, in the owner's own words), both in work/video/design/journey/. Finished 21:40 UTC. Work only from these.
-  FILM_FIX_LIST.md is an old summary that misrepresents the owner. Part 3 is rebuilt from scratch; Part 1 from Kostroma to its end is redone. Show
+  FILM_CORRECTIONS.md (27-126, the rest, in the owner's own words), both in work/video/design/journey/. Finished 21:40 UTC. Work only from these.
+  The old summary document is archived (docs/archive/, DO NOT USE: it misrepresents the owner). Part 3 is rebuilt from scratch; Part 1 from Kostroma to its end is redone. Show
   stills and short clips before any full render. Never turn "put it in the middle" into "remove it".
 - **No rule is a law** (top of FILM_CORRECTIONS.md): the aim is a map that looks right. Old "the owner, Dec ..." comments in the code are about their own
   scene; question them when the result looks wrong. In hand: one page per period with every country's name in its place, for the owner to approve.

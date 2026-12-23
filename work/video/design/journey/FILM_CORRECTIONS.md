@@ -7,13 +7,8 @@ watching it. What was said about one scene is about that scene unless the owner 
 looks wrong on the screen, do what makes sense and say so, or ask. (RUSSIAN EMPIRE forced into every view after one question on Dec 18 is how it came
 to stand by Rostov.) The owner said yes to the plan under "How to use these notes" below, with this as the condition.
 
-The owner is going over the document (FILM_FIX_LIST.md) again: it was a summary, and it put words in their mouth. The numbers are
-those of the list read out in chat on Dec 23 (1-138, the document in order). Each correction is written here as it is said. What
-is neither confirmed nor corrected here is NOT an instruction: ask.
-
-- **60 (United Kingdom): WRONG.** "I never said to remove UK. I just said make it normally in the middle of the country."
-- **3 (almost no country names): cannot stand as written**, since 60 says a country keeps its name, in its middle. To be asked.
-- **2 (three place names at most), 137 (anything not in the document gets deleted): not confirmed.** Do not act on them.
+The first review's second half was lost with an hour of chat and survived only in a summary document that misrepresented the owner. It is archived
+(docs/archive/) and not to be used. The owner watched it all again: that is what follows. (UNITED KINGDOM keeps its name, in the middle.)
 
 # The second review, from Kostroma on (Dec 23, from about 20:50 UTC)
 
@@ -218,3 +213,17 @@ same fault everywhere they did not mention. The plan (the owner: "Yes", with the
 
 Order of work told to the owner (not started: "don't go till I say go"): 1. the other pages of country names; 2. one accurate, sharp map with each
 year's borders; 3. the written plan of Part 3; 4. period railroads and roads, and the fronts, as test clips; 5. everything else, then a still of every scene.
+
+## Eight points asked about by name (the owner's answers, Dec 23, about 22:40 UTC); with these the old document is done with
+
+120. Battir: "I never said Battir, but it's up to you based on how important you think it is." Decided: the name goes; its place stays for the caption
+    of the kriah, which happened there (his first sight of Yerushalayim, from the train).
+121. "The Tel Aviv situation ... I don't know why it comes up before he even gets to Tel Aviv. It's ridiculous. And that area." The caption of Tel
+    Aviv and the moshavos comes when he is there. Look at every other caption for the same.
+122. The two Washington trips: "I'm pretty sure that's just about ... the different trips not being the same exact road." So it is note 46, nothing more.
+123. The caption on leaving Spalerka: the owner asked to have it explained. Put to the owner: "The sentence is changed again, and he leaves Spalerka for
+    three years of exile in Kostroma" (now it ends on "and he leaves Spalerka", not on where he goes). Needs a yes.
+124. "That Belgium thing is true, I think. I remember that." (a dash in the middle of Belgium before the invasion)
+125. SYSTEMIC: "you being very low poly with your stuff, which just ended up with lines not going to the exact coastline ... stuff didn't go to coastlines.
+    That's another massive systemic problem." Norway and Sweden at the fjord, and probably Denmark's staircase, are the same thing. Every border, every map.
+126. Crossing Spain, the caption up with no red line on the screen: "I wouldn't be surprised if 8 also ... I guess." Check it, with 121.

@@ -1,5 +1,8 @@
 # Film fix list: parts 1, 2 and 3
 
+**ARCHIVED, DO NOT USE.** The owner, Dec 23: "I think it misrepresented me, so I'm scared to have that document factored into what we're doing now."
+Kept only so that nothing is deleted. The review is in work/video/design/journey/REVIEW_DEC23.md and FILM_CORRECTIONS.md.
+
 (A copy of the owner's Claude Docs document "Film fix list: parts 1, 2 and 3", as saved Dec 23, 19:45 UTC. The owner went
 through it on Dec 23 at about 20:40 UTC and says it "disastrously misrepresented me in many areas". DO NOT FOLLOW IT AS IT STANDS:
 only what FILM_CORRECTIONS.md confirms. REPLACED on Dec 23, 21:40 UTC: the owner watched it all again and the second review there takes its
