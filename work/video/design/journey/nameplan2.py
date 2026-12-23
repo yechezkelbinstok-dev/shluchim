@@ -209,7 +209,9 @@ for spec in CFG['names']:
         #  fails, to be handed over from there to a spot whose stretch overlaps it (a glide or a slide past), never to end on
         #  the picture. poland could not take over rr1930's POLAND, its spot cut at an edge 40 s on, and its first picture
         #  lacked the name, a jump at the seam, Dec 23)
-        if st0 and F0 == 0 and abs(x - s0[0]) < 1e-6 and abs(y - s0[1]) < 1e-6 and runs and runs[0][0] == 0 and not runs[0][2]:
+        # (only for a name on the first picture: rr1930 leaves NETHERLANDS drawn off its last picture, and its carried part in
+        #  poland ended on the picture, a fade at 7.6 s)
+        if st0 and F0 == 0 and anyon[0] and abs(x - s0[0]) < 1e-6 and abs(y - s0[1]) < 1e-6 and runs and runs[0][0] == 0 and not runs[0][2]:
             f, e = runs[0][0], runs[0][1]
             def okpart(b):
                 c = cut[f:b]
