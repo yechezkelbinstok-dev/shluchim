@@ -236,3 +236,9 @@ year's borders; 3. the written plan of Part 3; 4. period railroads and roads, an
   Cliopatria, CShapes and the old map files' fills in Parts 1 and 2. Scripts: work/video/design/journey/borders/.
 - The first pages of names (1770, 1812, 1897 drawn, not sent) showed how bad the old borders are: square steps, scraps, stray lines. The pages wait for
   the new borders. Europe 1929-38 was sent on the old map and is to be redrawn on the new one with the same places.
+- The owner on seeing the working drafts of the name pages (Dec 23, about 23:50 UTC): the German Empire has "weird, horrendous green stuff inside of it" (scraps
+  of the old border data: that data is out). "Are you telling me you're going to be using this political map? ... The political map is from like 1947 or
+  1948 or 1949 ... Do you really think I want a political map for now?" So: Parts 1 and 2 stay on the natural map (terrain); political from June 1947.
+- **New renderer: work/video/atlas/** (atlas.py: every frame drawn from the data at its own scale; shade.py hillshade; prep.py coast from OpenStreetMap,
+  rivers from HydroRIVERS, lakes from HydroLAKES without reservoirs; borders.py OpenHistoricalMap by day; still.py one picture). Data in the scratch
+  folder (atlas/, coast/, ohm/), all of it downloadable again with dem_get.py, ohm_get.py and the addresses in prep.py.
