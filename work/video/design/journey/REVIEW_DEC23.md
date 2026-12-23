@@ -86,6 +86,12 @@ Times are in the film named. Status: open until fixed and checked in a render.
    dot, while the way back goes right to it. Route the way there through Niezhin itself, with no stop (the owner, Dec 19: no
    stops on the way to Haditch); the 1813 leg Haditch to Shklov (5:50) misses it by the same 5.7 km: the same. Then look for
    other legs whose line passes just beside a named town on their road, in all three films. (open)
+18. **Part 1, ~7:36-7:42** (the end of the asifa, 1843): one word for both gezeiros. The caption has the ban on Chassidus
+   "dropped" and the secular studies decree "cancelled", as if they ended differently; the source says one thing of both
+   (Chabadpedia: the minister withdrew all his proposals). Wording put to the owner: "Yidden across Russia fast and daven for
+   him, and in the end the government gives in and drops both gezeiros: the forced secular studies and the ban on learning
+   Chassidus". Change it in tzemach_tzedek.py, work/history/captions.py and data/history-lives.json, history-records.json
+   (the site's timeline has the same line). (open)
 
 Asked, no answer yet:
 - Part 1, 2:42: POLAND–LITHUANIA stays up about a second after Poland's last land is gone. Take it off with the land?
