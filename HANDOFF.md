@@ -33,6 +33,17 @@ Read this whole file before doing anything. It is kept short on purpose: only wh
 - Known at the Part 1/2 seam: LITHUANIA (frierdiker's last picture) is not carried by rr1930 (no hand-over from the carried
   spot works; 'outside' its land within 12 s): it fades in morph_join's 1.5 s map blend. Same for UNITED STATES paris->world.
 - Part 2 render started 04:17 UTC (render_p2.sh, log renders/p2.log); rr1930 renders at ~4-5 fps (heavy page).
+- Part 2 render progress: rr1930 2864 s, poland 1782 s, france 1056 s, chicago 473 s, paris 668 s (all exit 0). The world
+  clip (346.8 s, 20810 frames, the whole film's tail) renders here at only ~0.6 fps with 3 workers (~10 h): it would have hit
+  render_p2.sh's 20000 s limit at 11:46 and lost everything, so at 07:35 only the `timeout` wrapper was killed and node keeps
+  running (pid 27224, log renders/world.log, done ~16:30 UTC). scratchpad/finish_p2.sh (log renders/finish_p2.log) then joins
+  world from paris, cuts at Yud Shevat (world_part2/world_part3.mp4), checks the seams and concatenates film_part2.mp4
+  (rr1930, poland, france, chicago, paris, world_part2). Then: copy into journey/, push (LFS), send to the owner.
+- fly.io (instead of Modal): work/video/design/journey/fly/ (boot.sh, server.py, render_range.js, fly_render.py; no secrets).
+  Token in ~/.fly/token only (NEVER in the repo; the repo is public), key in ~/.fly/render_key. Uses the Machines REST API and
+  GraphQL directly (flyctl's download is blocked here). 16-core performance machines (32 GB); one machine renders a clip's
+  frame range and is destroyed after. Waiting on the owner: card added, plan Free -> Developer, $20 billing alert yes/no. No
+  paid machine has been started yet; first step after that is one short test (chicago) to measure the real cost and speed.
 - Civil War data: civilwarmap.sovrhistory.ru has events and places only (no fronts); the ArcGIS item is one textbook
   snapshot (Oct 1919). No day-by-day dataset found.
 
