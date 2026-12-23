@@ -3,9 +3,8 @@
 **Read FILM_FIX_LIST.md too.** It copies a document made on Dec 23 between about 19:00 and 19:50 UTC, when the owner went on with the
 review after item 26, in this chat, from the website on a computer (the owner's word). This session's record has no message
 between 18:53:39 and 19:56:43 UTC; why is not known. The owner is looking for those messages on that computer. The document is a
-summary and has almost none of the 26 items here. Where the two differ, the document wins (it says so itself):
-its rule that no country is named but the Soviet Union and Latvia at the expulsion, Nazi Germany and the two zones of Poland
-replaces items 8, 11, 19, 21 and 23 here, and its caption for the exile replaces item 26's. What only this list has still
+summary and has almost none of the 26 items here. **The owner says the document misrepresents
+them in many areas (Dec 23, about 20:40 UTC): it does not win over anything here.** Go by FILM_CORRECTIONS.md, then this list. What only this list has still
 stands: the borders to the sea, the blur, the pace, 1812 on its roads, Haditch's grey dot, Kremenchug and Poltava, Niezhin, the two
 gezeiros, 1915's zones, the Civil War, the arrest caption.
 

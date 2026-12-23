@@ -7,7 +7,8 @@ Read this whole file before doing anything. It is kept short on purpose: only wh
 
 ### STATE Dec 23, 20:00 UTC (newest; read first)
 - **The owner reviewed all three films: nothing is approved.** Every note is in work/video/design/journey/FILM_FIX_LIST.md (a copy
-  of the owner's Claude Docs document, artifact c7ebf434-4e12-458a-b284-7b21c20dc568, which is the one to follow) and
+  of the owner's Claude Docs document, artifact c7ebf434-4e12-458a-b284-7b21c20dc568: the owner says it misrepresents them, so
+  follow only what FILM_CORRECTIONS.md confirms) and
   REVIEW_DEC23.md (26 numbered items; its top says which the document replaced). Part 3 starts from scratch. No full render until
   the stills and test clips of a part are approved.
 - The review went on after item 26 in this chat from the website on a computer (the owner's word); this session's record has none
