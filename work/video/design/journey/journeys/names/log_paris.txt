@@ -3,8 +3,8 @@ exit 0
 == paris plan 1
 FRANCE: named 22 of the 22 s it is a good part of the picture; left off at none
 GERMANY : not a good part of the picture anywhere
-  (UNITED STATES: 2865 closer spots tried where it is left off)
-UNITED STATES: named 9 of the 17 s it is a good part of the picture; left off at 4.8-11.5s, 43.0-44.3s
+  (UNITED STATES: 779 closer spots tried where it is left off)
+UNITED STATES: named 14 of the 17 s it is a good part of the picture; left off at 10.0-11.5s, 43.0-44.3s
   (SWITZERLAND: 44 closer spots tried where it is left off)
 SWITZERLAND : no spot works anywhere
   (UNITED KINGDOM: 37 closer spots tried where it is left off)
@@ -13,8 +13,8 @@ wrote /home/user/shetachim/work/video/design/journey/journeys/names/paris.json
 == paris plan 2
 FRANCE: named 22 of the 22 s it is a good part of the picture; left off at none
 GERMANY : not a good part of the picture anywhere
-  (UNITED STATES: 2865 closer spots tried where it is left off)
-UNITED STATES: named 9 of the 17 s it is a good part of the picture; left off at 4.8-11.5s, 43.0-44.3s
+  (UNITED STATES: 779 closer spots tried where it is left off)
+UNITED STATES: named 14 of the 17 s it is a good part of the picture; left off at 10.0-11.5s, 43.0-44.3s
   (SWITZERLAND: 44 closer spots tried where it is left off)
 SWITZERLAND : no spot works anywhere
   (UNITED KINGDOM: 37 closer spots tried where it is left off)
