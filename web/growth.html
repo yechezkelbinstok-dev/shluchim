@@ -1588,9 +1588,8 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     const kids = MARKS.filter((x) => x.p === m.id && x.k !== 's'), now = kids.filter((x) => markAt(x, Y) > 0).length;
     const of = m.k === 'w' ? ['schools', 'מבתי הספר שלה'] : m.k === 'y' ? ['branches', 'מסניפיה'] : ['places', 'ממוסדותיו'];
     if (kids.length > 1 && now && m.k !== 's') rows.push(`<p class="cc-count">${HE ? `<b>${fmt.format(now)}</b> ${of[1]} פעלו ${esc(inYear(Y))} (מתוך ${fmt.format(kids.length)})` : `<b>${fmt.format(now)}</b> of its ${fmt.format(kids.length)} ${of[0]} open in ${esc(yearText(Y))}`}</p>`);
-    // (credit, no link: owner, Nov 12, "absolutely not a link to the data source")
-    const credit = m.v ? `<p class="credit">${esc(L('From veyadata.org', 'מתוך וידעת (veyadata.org)'))}</p>` : '';
-    return `${head}${rows.length || credit ? `<div class="cc-body">${rows.join('')}${credit}</div>` : ''}`;
+    // (no source on the card: owner, Dec 23, "DONT PUT VEYADATA ON THE CARD")
+    return `${head}${rows.length ? `<div class="cc-body">${rows.join('')}</div>` : ''}`;
   }
   // The Rebbeim's towns, as the main map's cards of them are (index.html, honorHead and rebbeimHTML; its wording, owner
   // Oct 7 and Oct 26; its design, Nov 4): the place as the title, "Seat of the Rebbeim" and its years under it, then the

@@ -59,6 +59,9 @@ Missour", or "Village school" with the book's Hebrew name where that is all ther
 the place, not its country (owner: tapping Eliezrov gave the Uzbekistan card). On a tie for a country's first, the
 shliach is the first (Morocco: Rabbi Lipsker, 5710).
 
+**No veyadata on the cards (owner, Dec 23: "DONT PUT VEYADATA ON THE CARD").** The growth page's cards had "From
+veyadata.org" at the bottom; it is gone. This replaces the earlier "credit veyadata.org as plain text" for the cards.
+
 **No AI slop (owner, Dec 23: "But it's also AI slop. What's the difference? And also the whole way you do the multiple
 stuff with the dot in the middle. That's so much slop ... stop using AI slop").** On anything the site shows:
 no middle dots (·) stringing facts together: write them as words ("Chabad in 4 countries, with 4 centers", "Chabad House
@@ -430,7 +433,7 @@ picked up the wrong women (Colorado "Avigail" from Cape Town, Maryland "Batya" f
   listings at the place). A record that ended simply ends. Missing or guessed dates are flagged (`endIsPlaceholder`,
   `fromIsPlaceholder`, `endHow`) and listed in `revisit`.
 - 127 records so far, former Soviet Union: the Rebbe Rayatz's shluchim network (veyadata route, 52), Tomchei Tmimim
-  branches (veyadata, 70), our own research (Samarkand, Tashkent, Almaty, Georgia). Credit veyadata.org wherever used.
+  branches (veyadata, 70), our own research (Samarkand, Tashkent, Almaty, Georgia). Credit veyadata.org wherever used (but not on the cards: owner, Dec 23).
 - `python3 -I work/history/build_records.py`, then `python3 -I scripts/build-research.py`.
 - Also Dec 9: batch fsu-02 (Moldova from chabad.md, its own WordPress JSON): Bender 2022 low, Kishinev's synagogue 1989
   low, notes on 10 more; Abelsky's path (Romania 1948, Israel, Kishinev 1989) and Gotzel in Bender as history records
