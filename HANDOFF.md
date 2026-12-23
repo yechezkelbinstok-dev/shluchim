@@ -69,6 +69,8 @@ Russia signed the annexation decrees").** Done, see the Dec 23 section below ("Y
 
 **No veyadata on the cards (owner, Dec 23: "DONT PUT VEYADATA ON THE CARD").** The growth page's cards had "From
 veyadata.org" at the bottom; it is gone. This replaces the earlier "credit veyadata.org as plain text" for the cards.
+**No source on any card, the Kinus roll call included (owner, Dec 23: "Why the hell did you mention the Kinus roll call
+... on a card?").** The country card's "By the roll call at the Kinus HaShluchim" line is gone; "Shluchim since:" stays.
 
 **No AI slop (owner, Dec 23: "But it's also AI slop. What's the difference? And also the whole way you do the multiple
 stuff with the dot in the middle. That's so much slop ... stop using AI slop").** On anything the site shows:

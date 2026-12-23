@@ -1745,7 +1745,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     const y = FIRST[r], f = y == null ? null : regionFirst(r);
     // (its name a link to its card while it is on the map; where and when under it)
     const first = !f ? `<p class="cc-line">${esc(L('No center on the map yet.', 'עוד אין מוסד במפה.'))}</p>`
-      : f.roll ? `<div class="cc-flagrow"><span><span class="lbl">${esc(L('Shluchim since:', 'שלוחים מאז:'))}</span> ${esc(yearText(y))}<span class="cc-at">${esc(L('By the roll call at the Kinus HaShluchim', 'לפי קריאת השמות בכינוס השלוחים'))}</span></span></div>`
+      : f.roll ? `<div class="cc-flagrow"><span><span class="lbl">${esc(L('Shluchim since:', 'שלוחים מאז:'))}</span> ${esc(yearText(y))}</span></div>`
       : `<div class="cc-flagrow"><span><span class="lbl">${esc(L(f.lbl[0], f.lbl[1]))}</span> ${f.mark && markAt(f.mark, Y) > 0 ? `<button type="button" class="cc-link" data-mark="${esc(f.mark.id)}" dir="auto">${esc(f.name)}</button>` : `<bdi>${esc(f.name)}</bdi>`}`
         + `<span class="cc-at">${esc(f.where && !f.name.includes(f.where) ? `${f.where}, ${yearText(y)}` : yearText(y))}</span></span></div>`;
     const n = isPast(r) ? pastDots(r).reduce((a, [d, u]) => a + (d && Math.max(d.y, u) <= Y && !(d.away && awayAt(d)) ? 1 : 0), 0)
