@@ -35,6 +35,12 @@ Times are in the film named. Status: open until fixed and checked in a render.
    pictures already. The world map is mostly under 1x. Changes every picture: a full re-render, on Modal. (open)
 10. **Part 1, 4:03** (14 December 1800, north-west of Peterburg): the border of Russia with Swedish Finland stops before the
    sea. The same fault as item 2. (open)
+11. **Part 1, 4:21-4:26** (July 1801, Peterburg to Liadi): RUSSIAN EMPIRE stays up beside Peterburg after the camera pulls
+   back; right for the close view, wrong for the wide one, where the empire fills the picture. The same at 3:57 (the second
+   arrest, on the way there) and about 7:50 (the Tzemach Tzedek's way home, since this morning's hand-over fix). Each view
+   gets the spot nearest the middle of the country in that view; between two views the name fades out as the camera starts
+   to move and in at the new spot, never sliding across the map (the owner's 3:17 am note). Look for every wide view that
+   keeps a close view's spot, in all three films. (open)
 
 Asked, no answer yet:
 - Part 1, 2:42: POLAND–LITHUANIA stays up about a second after Poland's last land is gone. Take it off with the land?
