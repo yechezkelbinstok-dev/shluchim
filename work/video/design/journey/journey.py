@@ -820,7 +820,10 @@ def carry_from(J, px):
             #  3 Oct 1990): drawn from the first frame, so they come in in the join's blend as the old name there goes)
             'add': cr.get('add', []),
             # (and the side each of those names stood on there, from the same run of lastnames.js: kept at the join)
-            'sides': json.load(open(sf_)) if os.path.exists(sf_ := f"out/{cr['clip']}_lastsides.json") else None}
+            # (but not for a name this clip sets apart ('carry_sides_drop'): New York in world, whose name left of its dot stood cut
+            #  off at the left edge of the Atlantic view ("w York"), and over the United States in the whole world's: it changes
+            #  side in the join's blend instead, Dec 23)
+            'sides': {k_: v_ for k_, v_ in json.load(open(sf_)).items() if k_ not in J.get('carry_sides_drop', [])} if os.path.exists(sf_ := f"out/{cr['clip']}_lastsides.json") else None}
 
 # the sizes of the names (the owner, Dec 15: "Big needs to be for towns that were actually important to chabad at the time"; and
 # "maybe smth between regular and bold for example Lubavitch where the alter Rebbe was sent as a child ... or maybe Peterburg also

@@ -152,9 +152,12 @@ for spec in CFG['names']:
         # (on the picture, with 30 px to spare: the estimate of the name's box is a little tight against the page's own
         #  measure and its halo, and a name taken for off the picture faded half on it at an edge, Dec 20)
         anyon = (X + HW > -30) & (X - HW < 1950) & (Y + DN > -30) & (Y - UP < 1110)
-        # (whole on the picture with 16 px to spare: POLAND hugging the foot of rr1930's last picture could not be taken over by
-        #  poland, whose first picture then lacked it, a jump at the seam, Dec 23)
-        whole = (X - HW >= 16) & (X + HW <= 1904) & (Y - UP >= 16) & (Y + DN <= 1064)
+        whole = (X - HW >= 0) & (X + HW <= 1920) & (Y - UP >= 0) & (Y + DN <= 1080)
+        # (and on the piece's last picture whole with 16 px to spare: POLAND hugging the foot of rr1930's last picture could not
+        #  be taken over by poland, whose first picture then lacked it, a jump at the seam, Dec 23. Only there: as a rule for
+        #  every frame it counted names near an edge as cut off and lost spots that read well (SWEDEN, all 52 s of it in
+        #  alter_rebbe, Dec 23))
+        whole16_end = bool((X[NF - 1] - HW >= 16) & (X[NF - 1] + HW <= 1904) & (Y[NF - 1] - UP >= 16) & (Y[NF - 1] + DN <= 1064))
         spd = np.r_[0.0, np.abs(np.diff(X)) + np.abs(np.diff(Y))]; still = np.r_[False, spd[1:] < 1.3]
         def meets(rows, PD_=7.5):   # (journey.html keeps 7 px between names (PAD); a little more, for the frames between the samples)
             fo = rows[:, 0].astype(int); m = (X[fo] - HW - PD_ < rows[:, 3]) & (X[fo] + HW + PD_ > rows[:, 1]) & (Y[fo] - UP - PD_ < rows[:, 4]) & (Y[fo] + DN + PD_ > rows[:, 2])
@@ -190,6 +193,7 @@ for spec in CFG['names']:
             if c.any():
                 ix = np.flatnonzero(np.diff(np.r_[0, c.astype(np.int8), 0])); cl = (ix[1::2] - ix[::2]).max() > 30
             ok = not cl and not bad[f:e].any() and thru[f:e].sum() <= 30 and out_[f:e].sum() <= 60
+            if ok and e >= NF and anyon[NF - 1] and not whole16_end: ok = False   # (on the last picture: 16 px to spare)
             # (and the spots round it too: a spot 15 px off the one the page would not show failed the same way, Dec 20)
             if ok and any(t_ == text and abs(bx_ - x) < 40 and abs(by_ - y) < 40 and b0_ < e and b1_ > f for t_, bx_, by_, b0_, b1_ in BLOCK): ok = False
             if ok and anyon[f:e].sum() < 90 and f > 0 and e < NF: ok = False

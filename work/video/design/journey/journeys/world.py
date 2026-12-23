@@ -35,11 +35,21 @@ for n in PIECES:
 #  first hundred dots come in around it: 12 s)
 SPANS = [(a, b, 12.0) if (a, b) == ('1952-06-01T00:00', '1967-06-02T00:00') else (a, b, s) for a, b, s in SPANS]
 _W = json.load(open('out/g1947_world.json')) if os.path.exists('out/g1947_world.json') else {'tint': {}, 'labels': []}
+# (a name's spot set here in place of world_borders.py's, the middle of its biggest piece: UNITED STATES there, in Nebraska,
+#  stood cut off at the left edge as the camera pulls back from New York (6.3 s) and lost its whole stretch to 124 s, and
+#  in the whole world's view it met New York's name: a spot further south-west is off the picture whole as the camera
+#  pulls back and clear of New York, Dec 23)
+SPOT = json.loads(os.environ['WSPOT']) if os.environ.get('WSPOT') else {'UNITED\nSTATES': [-98.5, 35.5]}
+_W['labels'] = [[q[0], *SPOT[q[0]], *q[3:]] if q[0] in SPOT else q for q in _W['labels']]
 JOURNEY = {
  'canvas': 'g1947', 'north_up': False, 'sharp': 1.25, 'simplify': 0.15, 'smooth': 2,
  # (New York close in, as 'paris' ends: the 1930 map of the American east, sharper, from 1.6 on (1.3-1.9 on m1950's scale))
  'layers': [('m1930us', (1.63, 2.38))],
  'country_middle': False, 'country_alts': False,
+ # (New York's name straight above its dot (side 6), not left of it: there it stood cut off at the left edge of the Atlantic
+ #  view for the first half minute ('w York') and lay over the United States in the whole world's view, so UNITED STATES
+ #  went unnamed until 1977; not the side 'paris' leaves it on (it changes in the join's blend), Dec 23)
+ 'sides': {NY: 6}, 'carry_sides_drop': [NY],
  'labels_add': [tuple(q) for q in _W['labels']],
  'tint': _W['tint'],
  'states_style': [0.42, 1.15],
