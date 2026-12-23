@@ -201,3 +201,11 @@ same fault everywhere they did not mention. The plan (the owner: "Yes", with the
 - One page to approve: every country of each period with its name in place, before anything is animated.
 - Part 3: planned from the beginning on paper (what each moment shows and why), then stills, then built.
 - The same for borders, fronts, routes, speeds and captions: one method for each, checked across the whole film.
+
+## Found while making the first page of names (not the owner's words)
+
+118. **Part 2 from 3:26 (1930) to the war: the borders are those of 1939.** The map w1939 is drawn from September 1930 on, so Austria is part of
+    Germany, Czechoslovakia does not exist (its west is Germany's or a Protectorate, its east Slovakia's and Hungary's) and Memel is Germany's, all of it
+    three to nine years early: the scene of 1933 shows it plainly. The map before it (m1929) has them right but is the low-poly one. Needs one
+    detailed map of 1929-38, then each change on its day (Austria 13 Mar 1938, the Sudetenland Oct 1938, Bohemia, Slovakia and Memel Mar 1939).
+    Check the dates of every other map against its scenes the same way.
