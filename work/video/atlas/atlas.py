@@ -14,9 +14,10 @@ def lpath(lines):
     p = skia.Path()
     for l in lines: p.addPoly([skia.Point(float(a), float(b)) for a, b in l], False)
     return p
+def level(area, sc): ks = sorted(pc.LOD[area]); return next((k for k in ks if k >= sc * 0.98), ks[-1])
 class Atlas:
     def __init__(s, area='east'):
-        pc.AREA = area; s.area = area; s.J = {int(k): v for k, v in json.load(open(f'{D}/shade/shade.json')).items()}; s.M = {z: np.load(f'{D}/shade/shade_{z}.npy', mmap_mode='r') for z in s.J}
+        pc.AREA = area; s.area = area; s.J = {int(k): v for k, v in json.load(open(f'{D}/shade/shade.json')).items()}; s.M = {(z, q[0]): np.load(f'{D}/shade/{q[0]}_{z}.npy', mmap_mode='r') for z, v in s.J.items() for q in v}
         s.land = {k: path(v) for k, v in pickle.load(open(f'{D}/{area}/land.pkl', 'rb')).items()}
         f = f'{D}/{area}/lakes.pkl'; s.lakes = {k: path(v) for k, v in pickle.load(open(f, 'rb')).items()} if os.path.exists(f) else None
         s.rivers = {k: lpath(v) for k, v in pickle.load(open(f'{D}/{area}/rivers.pkl', 'rb')).items()}
@@ -31,15 +32,23 @@ class Atlas:
     def ground(s, W, H, cx, cy, sc, rot):
         st = 8; gx, gy = np.meshgrid(np.arange(0, W + st, st, np.float64), np.arange(0, H + st, st, np.float64)); u, v = (gx - W / 2) / sc, (gy - H / 2) / sc; c, n = math.cos(rot), math.sin(rot)
         lo, la = pc.tr(s.area)[1].transform((cx + u * c + v * n) * 1000, -(cy - u * n + v * c) * 1000); up = lambda a: cv2.resize(a.astype(np.float32), None, fx=st, fy=st, interpolation=cv2.INTER_LINEAR)
-        mx = (lo + 180) / 360; my = (1 - np.log(np.tan(np.radians(la)) + 1 / np.cos(np.radians(la))) / math.pi) / 2; lat = float(la[la.shape[0] // 2, la.shape[1] // 2])
-        want = math.log2(156.543034 * math.cos(math.radians(lat)) * sc) + 0.15; zs = sorted(s.J); z0 = min(max(math.floor(want), zs[0]), zs[-1]); z1 = min(z0 + 1, zs[-1]); f = min(max(want - z0, 0), 1)
-        def one(z):
-            x0, y0, w, h = s.J[z]; px, py = mx * 2 ** z * 256 - x0 * 256 - .5, my * 2 ** z * 256 - y0 * 256 - .5; a, b = max(0, int(px.min()) - 3), max(0, int(py.min()) - 3); A = np.asarray(s.M[z][b:int(py.max()) + 4, a:int(px.max()) + 4])
-            if A.size == 0: return None
-            # (cell corners of the coarse grid to pixel centres)
-            m1, m2 = np.float32(px - a), np.float32(py - b); X = cv2.warpAffine(m1, np.float32([[st, 0, 0], [0, st, 0]]), (W, H), flags=cv2.INTER_LINEAR); Y = cv2.warpAffine(m2, np.float32([[st, 0, 0], [0, st, 0]]), (W, H), flags=cv2.INTER_LINEAR)
-            return cv2.remap(A, X, Y, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE).astype(np.float32) / 128
-        g = one(z0) if f < 0.98 or z1 == z0 else None; h = one(z1) if z1 != z0 and f > 0.02 else None; m = g if h is None else h if g is None else g * (1 - f) + h * f
+        mx = (lo + 180) / 360; my = (1 - np.log(np.tan(np.radians(la)) + 1 / np.cos(np.radians(la))) / math.pi) / 2; a, b = mx.shape[0] // 2, mx.shape[1] // 2
+        want = 0.15 - math.log2(256 * math.sqrt(abs((mx[a, b + 1] - mx[a, b]) * (my[a + 1, b] - my[a, b]) - (mx[a + 1, b] - mx[a, b]) * (my[a, b + 1] - my[a, b]))) / st); zs = sorted(s.J); z0 = min(max(math.floor(want), zs[0]), zs[-1]); z1 = min(z0 + 1, zs[-1]); f = min(max(want - z0, 0), 1)
+        def fine(g, inter=cv2.INTER_LINEAR): return cv2.warpAffine(np.float32(g), np.float32([[st, 0, 0], [0, st, 0]]), (W, H), flags=inter)   # (the coarse grid's corners to pixels)
+        def one(z):                                                    # a level of relief: its pieces, feathered into the level below where there are none
+            P = []
+            for name, x0, y0, w, h in s.J[z]:
+                px, py = mx * 2 ** z * 256 - x0 * 256 - .5, my * 2 ** z * 256 - y0 * 256 - .5; e = np.minimum(np.minimum(px, w - 1 - px), np.minimum(py, h - 1 - py)); c = np.clip(e / 90, 0, 1)
+                if c.max() <= 0: continue
+                a, b = min(max(0, int(px.min()) - 3), w - 8), min(max(0, int(py.min()) - 3), h - 8); A = np.asarray(s.M[z, name][b:max(b + 8, int(py.max()) + 4), a:max(a + 8, int(px.max()) + 4)])
+                im = cv2.remap(A, fine(px - a), fine(py - b), cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE).astype(np.float32) / 128
+                if c.min() >= 1: return im
+                P.append((im, fine(c)))
+            r = one(z - 1) if z - 1 in s.J else np.ones((H, W), np.float32)
+            for im, c in P: r = r * (1 - c) + im * c
+            return r
+        m = one(z0) if f < 0.02 or z1 == z0 else one(z1) if f > 0.98 else one(z0) * (1 - f) + one(z1) * f
+        m = 1 + (m - 1) * float(np.interp(want, [5.3, 8.2], [0.58, 1.0]))   # (high mountains calmer from afar, so the names on them read)
         k = s.C.shape[1] / 360; cs = cv2.remap(s.C, np.float32((lo + 180) * k - .5), np.float32((90 - la) * k - .5), cv2.INTER_LINEAR); cs = cv2.warpAffine(cs, np.float32([[st, 0, 0], [0, st, 0]]), (W, H), flags=cv2.INTER_LINEAR).astype(np.float32) / 255
         L = cs @ np.array([.114, .587, .299], np.float32); cs = cs * .7 + L[..., None] * .3; cs = cs * (0.70 / 0.62); cs = cs * .55 + np.array([.75, .79, .82], np.float32) * .45; cs = cs * .9 + np.array([.086, .088, .089], np.float32)
         return cs * m[..., None]
@@ -50,6 +59,7 @@ class Atlas:
         lp, kp = s.lod(s.land, sc), s.lod(s.lakes, sc) if s.lakes else None; P = skia.Paint(AntiAlias=True, Color=0xFF000000)
         clear = skia.Paint(AntiAlias=True, BlendMode=skia.BlendMode.kClear); a = mask(lambda c: (c.drawPath(lp, P), kp and c.drawPath(kp, clear)))
         f = skia.Surface(W, H); c = f.getCanvas(); c.clear(0xFFFFFFFF); c.concat(M)
+        for col, p in fills: c.drawPath(p, skia.Paint(AntiAlias=False, Style=skia.Paint.kStroke_Style, StrokeWidth=9, Color=soft(col, 0.45)))   # (km: the colour carried on to the water's edge)
         for col, p in fills: c.drawPath(p, skia.Paint(AntiAlias=False, Color=soft(col, 0.45)))
         t = np.array(f.makeImageSnapshot().toarray(colorType=skia.kBGRA_8888_ColorType))[..., :3].astype(np.float32) / 255; land = np.clip(G * t, 0, 1)
         q = cv2.resize(a, (W // 4, H // 4), interpolation=cv2.INTER_AREA); near = np.clip(sum(cv2.GaussianBlur(q, (0, 0), r) * w for r, w in ((3, .5), (9, .55), (20, .5))) * 1.25, 0, 1); near = cv2.resize(near, (W, H), interpolation=cv2.INTER_CUBIC)[..., None]
@@ -62,7 +72,7 @@ class Atlas:
         c.restore()
         if kp: c.drawPath(kp, skia.Paint(AntiAlias=True, Color=skia.ColorSetARGB(255, 168, 194, 209))); c.drawPath(kp, st(skia.ColorSetARGB(110, 59, 92, 117), 0.9))
         c.drawPath(lp, st(skia.ColorSetARGB(150, 59, 92, 117), 1.1))
-        if lines is not None: c.drawPath(lines, st(skia.ColorSetARGB(165, 62, 50, 44), 1.7))
+        if lines is not None: c.save(); c.clipPath(lp, skia.ClipOp.kIntersect, True); c.drawPath(lines, st(skia.ColorSetARGB(165, 62, 50, 44), 1.7)); c.restore()
         if over: over(c, M, sc)
         v = f.makeImageSnapshot().toarray(colorType=skia.kBGRA_8888_ColorType).astype(np.float32) / 255; al = v[..., 3:]; o = o * (1 - al) + v[..., :3] * al
         return np.clip(o * 255, 0, 255).astype(np.uint8), M

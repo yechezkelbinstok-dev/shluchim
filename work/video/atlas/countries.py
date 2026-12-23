@@ -3,16 +3,38 @@
 HABS = ['Kingdom of Hungary', 'Croatia', 'Kingdom of Slavonia', 'Kingdom of Croatia', 'Transylvania', 'Banat of Temeswar', 'Military Frontier', 'Galicia and Lodomeria', 'West Galicia', 'Bukovina', 'Austrian Empire', 'Austria-Hungary', 'Austrian Netherlands', 'Lands of the Bohemian Crown', 'Archduchy of Austria']
 GROUP = {**{n: 'Austria' for n in HABS}, 'Poland-Lithuania': 'Poland', 'Sweden–Norway': 'Sweden', 'Denmark–Norway': 'Denmark', 'Kingdom of Prussia': 'Prussia', 'North German Confederation': 'Prussia', 'German Reich': 'Germany',
          'Kingdom of Poland': 'Russian Empire', 'Russian Republic': 'Russian Empire', 'Russian Soviet Federative Socialist Republic': 'Soviet', 'Ukrainian SSR': 'Soviet', 'Soviet Union': 'Soviet', 'Kingdom of Romania': 'Romania', 'United Romanian Principalities': 'Romania'}
-COL = {'Russian Empire': '#b9d2ac', 'Poland': '#f1d0c2', 'Duchy of Warsaw': '#f1d0c2', 'Austria': '#efe0b4', 'Prussia': '#c9d7ec', 'Germany': '#c9d7ec', 'Sweden': '#e6dcef', 'Denmark': '#d3e0ef', 'Ottoman Empire': '#dccbe8', 'Crimean Khanate': '#e6d8c4',
-       'Moldavia': '#e2d4ea', 'Wallachia': '#e4e4d2', 'Holy Roman Empire': '#d6e4dc', 'Electorate of Saxony': '#e4e4d2', 'Kingdom of Saxony': '#e4e4d2', 'Soviet': '#b9d2ac', 'Romania': '#e2d4ea', 'Courland': '#e4e4d2'}
-OTHER = ['#e4e4d2', '#e2d4ea', '#d6e4dc', '#f0e2c4', '#ecd6d6']
-# from, to, text, lon, lat, size, spacing
-NAMES = [
- ('1745-01-01', '1795-10-24', 'POLAND–LITHUANIA', 24.6, 52.75, 30, 12), ('1745-01-01', '1793-01-23', 'RUSSIAN EMPIRE', 37.6, 54.4, 32, 14), ('1793-01-23', '1917-09-14', 'RUSSIAN EMPIRE', 34.6, 54.0, 32, 14),
- ('1745-01-01', '1804-08-11', 'AUSTRIA', 18.6, 47.9, 28, 12), ('1804-08-11', '1867-05-29', 'AUSTRIAN EMPIRE', 18.6, 47.9, 28, 12), ('1867-05-29', '1918-10-31', 'AUSTRIA–HUNGARY', 18.4, 47.7, 28, 10),
- ('1745-01-01', '1772-08-05', 'PRUSSIA', 21.2, 54.15, 22, 6), ('1772-08-05', '1871-01-18', 'PRUSSIA', 18.6, 53.4, 26, 9), ('1871-01-18', '1918-11-11', 'GERMANY', 13.2, 52.0, 28, 12),
- ('1745-01-01', '1795-03-28', 'COURLAND', 22.6, 56.75, 19, 4), ('1745-01-01', '1918-01-01', 'SWEDEN', 15.4, 59.7, 26, 9), ('1807-07-09', '1815-06-09', 'DUCHY OF\nWARSAW', 20.4, 52.1, 24, 6), ('1745-01-01', '1859-01-24', 'MOLDAVIA', 27.2, 47.1, 19, 4)]
+GROUP.update({n: 'United Kingdom' for n in ('Guernsey', 'Jersey', 'Isle of Man')}); GROUP.update({n: 'Syria' for n in ('State of Syria', 'Syrian Republic', 'Alawite State', 'Jabal al-Druze', 'Hatay State')}); GROUP.update({n: 'France' for n in ('French Republic', 'French State')})
+GROUP.update({'Dominion of Canada': 'Canada', 'Dominion of Newfoundland': 'Newfoundland', 'Commission Government of Newfoundland': 'Newfoundland', 'Lebanese Republic': 'Lebanon', 'Palestine Mandate': 'Palestine', 'Emirate of Transjordan': 'Transjordan', 'Mandatory Iraq': 'Iraq', 'Hashemite Kingdom of Iraq': 'Iraq', 'Persia': 'Iran',
+    'Kingdom of Nejd and Hejaz': 'Saudi Arabia', 'Kingdom of Serbs, Croats and Slovenes': 'Yugoslavia', 'Kingdom of Yugoslavia': 'Yugoslavia', 'Kingdom of the Netherlands': 'Netherlands', 'Tsardom of Bulgaria': 'Bulgaria', 'Principality of Bulgaria': 'Bulgaria', 'Albanian Kingdom': 'Albania', 'Italian protectorate of Albania': 'Albania', 'Irish Free State': 'Ireland',
+    'Kingdom of Egypt': 'Egypt', 'Revolutionary Catalonia': 'Spain', 'Slovak Republic': 'Slovakia', 'Slovak State': 'Slovakia', 'Italian Tripolitania': 'Libya', 'Italian Cyrenaica': 'Libya', 'Italian Libya': 'Libya', 'Estonia SSR': 'Soviet', 'Latvian Soviet Socialist Republic': 'Soviet', 'Lithuanian SSR': 'Soviet', 'Czechoslovak Republic': 'Czechoslovakia',
+    'Kingdom of Serbia': 'Serbia', 'French Empire': 'France', 'Kingdom of France': 'France', 'Swiss Confederacy': 'Switzerland', 'Klaipėda Region': 'Klaipėda', 'Hungarian Republic': 'Kingdom of Hungary'})
+# ten quiet colours, dealt by eye so that no two neighbours share one at any time
+C_ = {'g': '#b9d2ac', 'p': '#f1d0c2', 'b': '#c9d7ec', 'y': '#efe0b4', 'l': '#e2d4ea', 's': '#e4e4d2', 'm': '#d0e2d8', 'r': '#ecd0d0', 'o': '#f0dcb8', 'v': '#dccbe8'}
+COL = {n: C_[k] for k, v in {'g': 'Russian Empire|Soviet', 'p': 'Poland|Duchy of Warsaw', 'b': 'Prussia|Germany', 'y': 'Austria|Estonia|Czechoslovakia|Yugoslavia|Belgium|Finland|Palestine|Iraq|Slovakia', 'l': 'Sweden|Moldavia|Romania|Latvia|France|Canada|Transjordan|Iran|French West Africa',
+    's': 'Courland|Electorate of Saxony|Kingdom of Saxony|Free City of Danzig|Austria 1920|Netherlands|Albania|United States|Egypt|Saudi Arabia|Serbia|Wallachia', 'm': 'Holy Roman Empire|Lithuania|Italy|Kingdom of Italy|Bulgaria|Norway|Luxembourg|Portugal|Ireland|Syria|Libya|Kingdom of Bavaria',
+    'r': 'Denmark|Kingdom of Hungary|Turkey|United Kingdom|Newfoundland|Lebanon|British Cyprus|French protectorate of Tunisia|Kingdom of Westphalia|Klaipėda|Hanover', 'o': 'Crimean Khanate|Switzerland|Greece|Spain|Mexico|French protectorate in Morocco', 'v': 'Ottoman Empire'}.items() for n in v.split('|')}
+OTHER = [C_[k] for k in 'smor']
+def colour(k, day): return COL['Austria 1920'] if k == 'Austria' and day > '1918-10-30' else COL.get(k) or OTHER[sum(map(ord, k)) % len(OTHER)]
+# from, to, text, lon, lat, size, spacing. The country's real middle, by eye, on that time's borders; a place changes only when the borders do. The two maps share them.
+_E = '1947-06-16'; NAMES = [
+ ('1745-01-01', '1793-01-23', 'POLAND–LITHUANIA', 24.6, 52.75, 30, 12), ('1793-01-23', '1795-10-24', 'POLAND–LITHUANIA', 23.7, 52.75, 26, 5), ('1807-07-09', '1815-06-09', 'DUCHY OF\nWARSAW', 20.4, 52.1, 24, 6), ('1920-01-10', '1939-09-28', 'POLAND', 21.6, 51.75, 28, 13),
+ ('1745-01-01', '1793-01-23', 'RUSSIAN EMPIRE', 37.6, 54.4, 32, 14), ('1793-01-23', '1917-09-14', 'RUSSIAN EMPIRE', 34.6, 54.0, 32, 14), ('1917-09-14', '1917-11-07', 'RUSSIA', 34.6, 54.0, 32, 14), ('1917-11-07', '1922-12-30', 'SOVIET RUSSIA', 37.6, 54.4, 32, 14), ('1922-12-30', _E, 'SOVIET UNION', 34.6, 54.0, 32, 14),
+ ('1745-01-01', '1804-08-11', 'AUSTRIA', 18.6, 47.9, 28, 12), ('1804-08-11', '1867-05-29', 'AUSTRIAN EMPIRE', 18.6, 47.9, 28, 12), ('1867-05-29', '1918-10-31', 'AUSTRIA–HUNGARY', 18.4, 47.7, 28, 10), ('1918-11-12', '1938-03-13', 'AUSTRIA', 14.6, 47.5, 21, 5), ('1920-06-04', _E, 'HUNGARY', 19.35, 47.05, 22, 6),
+ ('1745-01-01', '1772-08-05', 'PRUSSIA', 21.72, 54.3, 19, 3), ('1772-08-05', '1807-07-09', 'PRUSSIA', 18.6, 53.4, 26, 9), ('1807-07-09', '1815-06-09', 'PRUSSIA', 21.0, 54.05, 20, 5), ('1815-06-09', '1871-01-18', 'PRUSSIA', 15.8, 52.6, 26, 9), ('1871-01-18', '1919-06-28', 'GERMANY', 13.2, 52.0, 30, 13), ('1919-06-28', _E, 'GERMANY', 11.2, 51.75, 30, 13),
+ ('1745-01-01', _E, 'SWEDEN', 15.2, 60.2, 26, 9), ('1745-01-01', _E, 'DENMARK', 9.35, 55.95, 19, 2), ('1905-06-07', _E, 'NORWAY', 9.3, 60.7, 24, 7), ('1917-12-06', _E, 'FINLAND', 26.2, 62.6, 26, 9),
+ ('1745-01-01', '1791-12-26', 'OTTOMAN\nEMPIRE', 31.0, 47.35, 20, 4), ('1745-01-01', '1783-04-19', 'CRIMEAN KHANATE', 35.0, 46.6, 20, 3), ('1745-01-01', '1812-05-28', 'MOLDAVIA', 27.4, 47.2, 20, 4), ('1812-05-28', '1859-01-24', 'MOLDAVIA', 26.95, 46.75, 19, 3), ('1862-02-05', '1918-04-09', 'ROMANIA', 26.6, 45.6, 22, 5), ('1918-04-09', _E, 'ROMANIA', 24.9, 45.85, 26, 9),
+ ('1918-02-24', '1940-07-21', 'ESTONIA', 25.75, 58.75, 22, 5), ('1918-11-18', '1940-07-21', 'LATVIA', 25.4, 56.85, 22, 6), ('1918-11-11', '1940-07-21', 'LITHUANIA', 23.75, 55.4, 21, 4),
+ ('1918-10-28', '1939-03-15', 'CZECHOSLOVAKIA', 16.9, 49.05, 20, 4), ('1918-12-01', '1941-04-18', 'YUGOSLAVIA', 18.7, 44.05, 24, 7), ('1918-11-11', _E, 'BULGARIA', 25.2, 42.65, 22, 6), ('1918-11-11', _E, 'GREECE', 21.75, 39.5, 20, 4), ('1920-01-01', _E, 'ALBANIA', 20.05, 41.05, 17, 1), ('1923-10-29', _E, 'TURKEY', 33.4, 39.0, 28, 12),
+ ('1861-03-17', _E, 'ITALY', 12.35, 42.95, 24, 7), ('1815-06-09', _E, 'SWITZERLAND', 8.2, 46.8, 18, 2), ('1815-06-09', '1940-06-25', 'FRANCE', 2.45, 46.75, 30, 14), ('1745-01-01', _E, 'SPAIN', -3.6, 40.1, 30, 14), ('1745-01-01', _E, 'PORTUGAL', -8.12, 39.75, 17, 1), ('1831-07-21', _E, 'BELGIUM', 4.75, 50.6, 19, 3), ('1815-06-09', _E, 'NETHERLANDS', 5.6, 52.2, 18, 1),
+ ('1801-01-01', _E, 'UNITED\nKINGDOM', -1.55, 53.0, 22, 4), ('1922-12-06', _E, 'IRELAND', -7.9, 53.15, 20, 4), ('1776-07-04', _E, 'UNITED STATES', -84.2, 39.7, 32, 14), ('1867-07-01', _E, 'CANADA', -78.0, 46.6, 30, 14),
+ ('1922-02-28', _E, 'EGYPT', 30.0, 28.6, 26, 9), ('1923-05-25', _E, 'TRANSJORDAN', 36.45, 31.35, 20, 4), ('1923-09-29', _E, 'SYRIA', 38.2, 35.0, 24, 8), ('1923-09-29', _E, 'LEBANON', 35.85, 33.95, 17, 1)]
 AUSTRIA_1816 = '2692025'
 SKIP = {'Circassia', 'Kazakh Khanate', 'Gibraltar', 'Pyrmont', 'Boundary  Finland-USSR 1917-1940, 1944', 'Граница СССР-Финляндия', 'German Occupation', 'Regency Kingdom of Poland', 'German occupation of Italy', 'Couto Misto'}
 # land OpenHistoricalMap leaves wrong, given to a country by hand: (country, from, to, why, [(lon, lat), ...])
 PATCH = []
+# an outline left open in the data -> the same country's next whole one (what was disputed is its own country over it: Central Lithuania)
+INSTEAD = {'2855671': '2855672'}
+# dates put right: Hungary's shape of July 1921 is the one it had from the Treaty of Trianon
+DATES = {'2693462': ('1920-06-04', '1921-11-10'), '2704702': ('1920-01-01', '1940-07-21'), '2704716': ('1939-10-06', '1940-05-18'), '2704709': ('1939-03-22', '1939-10-06')}   # and those whose next state starts days or weeks later: held until it does
+# land with no state of its own in the data for a while: (relation, name, whose, from, to)
+ALSO = [('2849498', 'Russian Empire', '1783-04-08', '1792-01-08')]
