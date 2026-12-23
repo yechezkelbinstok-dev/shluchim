@@ -8,3 +8,13 @@ Times are in the film named. Status: open until fixed and checked in a render.
    Prussia stop short of the coast, and the country colours leave a strip of land along the sea. The owner expects
    this all over. Likely one cause (the country shapes coarser than the coastline): fix at the source for every border
    set, then check every coast in all three films. (open)
+3. **Part 1, ~1:24-1:31** (Liozna to Vilna, to make peace with the Vilna Gaon): the journey does not feel fluid,
+   "somewhat glitchy"; it should feel beautiful and smooth. Measured: no dropped or doubled frames, the camera and the
+   red line speed up and slow down smoothly, text moves by fractions of a pixel. So the roughness is the pacing (items
+   4-5): short camera swoops (2-4 s, pans up to 380 px/s, quick zooms) between stops, lines at different speeds. (open)
+4. **Part 1, ~1:33-1:37** (1776, Liozna to Horodok, nasi of the chassidim in Lithuania): an insanely fast jump. Measured:
+   a 3.4 s zoom in (1.26 -> 2.39) straight into a 1.8 s line, then a zoom back out 3 s later. (open)
+5. **All films: uniform pace.** Ordinary journeys (no caption or discussed reason to differ) should go at one
+   consistent speed. Measured in Part 1: the red line runs anywhere from 52 to 680 px/s on the picture (mostly 300 or
+   420; the flight of 1812 500-680; Kostroma 650; Rostov 76-186), camera moves last 2-10 s with pans of 75-380 px/s.
+   Make one standard pace for lines and camera moves, keep only the deliberate exceptions, and list those. (open)
