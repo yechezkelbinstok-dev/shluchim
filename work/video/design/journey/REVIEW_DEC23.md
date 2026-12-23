@@ -67,6 +67,20 @@ Times are in the film named. Status: open until fixed and checked in a render.
    kept as one smooth shape (item 13), not thin fingers. This is also where item 13's knob comes from: the strip's head is
    drawn at 4 km wide and the land beside it fills out over the next four days. While there: the retreat runs back along
    the same road, check the turn by Maloyaroslavets. The other fronts (1915, 1939, 1940) are to be looked at too. (open)
+15. **Part 1, 5:36-5:41** (the Alter Rebbe's body brought to Haditch): the dot is grey at Piena from the histalkus and all the
+   way, then turns red on reaching Haditch. No reason for it: journey.html gives a leg's own colour ('col') to the dot only
+   while it is on that leg. Keep it grey at Haditch until it fades; the Mitteler Rebbe's own red dot comes in at
+   Kremenchug (journey.py's carry copies the red: change both). (open)
+16. **Town sizes, Kremenchug and Poltava** (the owner: the size of a somewhat important chassidishe town, only if it was one then).
+   Kremenchug: CHABAD_TOWNS has it from Sept 1812 (the Alter Rebbe sent the Mitteler Rebbe there to find homes, meaning to
+   settle; the Mitteler Rebbe's months there). Nothing found of a Chabad community before that (Chabadpedia: the first
+   known chassid there is the Alter Rebbe's grandson Reb Aharon, later its rav). alter_rebbe draws it in the chassidishe size,
+   but mitteler_rebbe has it under 'small', so it shrinks at the join (5:39-5:42). Take it out of 'small' (not the capital
+   size: the owner, Dec 15). 'small' overrides Shklov there the same way: the same fix.
+   Poltava: plain is right in 1812-13, nothing found of a Chabad community there then. Its Chabad rav, Reb Yaakov Mordechai
+   Bezpalov, served over 30 years until 5676, so from about 1885 at the latest; in 5651 (1891) chassidim proposed that the
+   Rashab move to Kremenchug, Poltava or Tchernigov. Never put in CHABAD_TOWNS, though the owner named it on Dec 20: add it
+   from about 1885 (on screen in rashab, 9:12), with the start off the picture; look into Tchernigov for the same years. (open)
 
 Asked, no answer yet:
 - Part 1, 2:42: POLAND–LITHUANIA stays up about a second after Poland's last land is gone. Take it off with the land?
