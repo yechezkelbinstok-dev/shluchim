@@ -92,6 +92,15 @@ Times are in the film named. Status: open until fixed and checked in a render.
    him, and in the end the government gives in and drops both gezeiros: the forced secular studies and the ban on learning
    Chassidus". Change it in tzemach_tzedek.py, work/history/captions.py and data/history-lives.json, history-records.json
    (the site's timeline has the same line). (open)
+19. **Part 1, 9:13-9:33** (Nikolaev, the Rebbe's birth, 1902, and the move to Yekaterinoslav, 1909): RUSSIAN EMPIRE looks silly
+   there. Seen: it slides off the top as the camera leaves Lubavitch (9:12), and a second later the same name rides up from
+   the bottom edge and settles just over Nikolaev, at the empire's southern tip, as if it were a local name. The planner puts a
+   name in the middle of the land on the picture, whatever part of the country that is. Do: where the country runs on past
+   the picture, its name leans toward the side the rest of it lies on (here up, in the open land in the upper part of the
+   picture, not at its edge); and a name never leaves at one edge and comes in at another within one camera move: it fades in
+   once the camera has settled. Check both rules on every country name in all three films.
+   Also seen there, 9:24-9:29: the family's red line runs straight through the name (between EM and PIRE). nameplan2.py does
+   not know someone else's journey ('others'): add those lines to what a name keeps clear of. (open)
 
 Asked, no answer yet:
 - Part 1, 2:42: POLAND–LITHUANIA stays up about a second after Poland's last land is gone. Take it off with the land?
