@@ -211,3 +211,10 @@ same fault everywhere they did not mention. The plan (the owner: "Yes", with the
     Check the dates of every other map against its scenes the same way.
     The same map also has Estonia without Petseri and the land east of Narva, Latvia without Abrene (both today's borders, not 1920-1944) and Fiume in
     Yugoslavia instead of Italy (1924-1947), and it lacks the big lakes (Ladoga, Peipus, Vanern). For the border work.
+
+119. (The third time: items 9 and 47.) "Also high quality basemap when zoomed in because it looks horrible zoomed in currently." Part of the one new map
+    (step 2 of the order of work): drawn so that it is sharp at the closest zoom of every scene, not only on average. Stills of the closest views at
+    full size to the owner before anything is animated on it.
+
+Order of work told to the owner (not started: "don't go till I say go"): 1. the other pages of country names; 2. one accurate, sharp map with each
+year's borders; 3. the written plan of Part 3; 4. period railroads and roads, and the fronts, as test clips; 5. everything else, then a still of every scene.
