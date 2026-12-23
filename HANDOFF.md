@@ -39,6 +39,16 @@ Read this whole file before doing anything. It is kept short on purpose: only wh
   running (pid 27224, log renders/world.log, done ~16:30 UTC). scratchpad/finish_p2.sh (log renders/finish_p2.log) then joins
   world from paris, cuts at Yud Shevat (world_part2/world_part3.mp4), checks the seams and concatenates film_part2.mp4
   (rr1930, poland, france, chicago, paris, world_part2). Then: copy into journey/, push (LFS), send to the owner.
+- **Part 2 DONE 08:31 UTC**: film_part2.mp4 (8:31; rr1930, poland, france, chicago, paris, world_part2), seams 3-46 px,
+  pushed (LFS 7/7) and sent. The world clip's first 1162 frames were cut out of the running full render's out/part0.mp4 (mdat
+  NALs + rr1930_raw's SPS/PPS, scratchpad/extract/), so Part 2 did not wait for it; early_p2.sh did the join/cut/concat.
+- The work folder had an OLD journeys/nesius.py ('the Frierdiker Rebbe is nistalek in 770'; the repo has 'histalkus of the
+  Frierdiker Rebbe in 770', Dec 20): the running world render has the old caption at Yud Shevat (Part 3's start). Fixed in the
+  work folder; after the world render, rebuild world and re-render only that caption's frames, splice into world_part3.
+- Owner, Dec 23 3:17 am: "goofy Russian empire jump" (film_part1 1:46, alter_rebbe 106.4 s: RUSSIAN EMPIRE glides 643 px in
+  0.8 s across Tchernigov/Niezhin). nameplan2.py glide(): GL = 48 frames whatever the distance, may pass over names. 21 such
+  glides of 270-1140 px on the picture in Parts 1-2 (list: scratchpad/glides_all.txt; Part 2: BRITISH MANDATE x2, POLAND,
+  FRANCE, SWEDEN, ROMANIA). Plan: show the owner a sample (slow glide vs crossfade), then fix all and re-render.
 - fly.io (instead of Modal): work/video/design/journey/fly/ (boot.sh, server.py, render_range.js, fly_render.py; no secrets).
   Token in ~/.fly/token only (NEVER in the repo; the repo is public), key in ~/.fly/render_key. Uses the Machines REST API and
   GraphQL directly (flyctl's download is blocked here). 16-core performance machines (32 GB); one machine renders a clip's
