@@ -113,6 +113,21 @@ Times are in the film named. Status: open until fixed and checked in a render.
    Russian-held part of Galicia clean, with the front as its edge. Check by machine (land west of the front in no zone = 0
    pixels, on every day) and at full size, not on small sheets: this was missed in the Dec 23 check. The same check on every
    occupation in Part 2 (1939, 1940) and on 1812. (open)
+21. **All of Part 1: RUSSIAN EMPIRE / RUSSIA / SOVIET UNION, the whole placement** (the owner: "you fucked up on your Russia
+   placement judgement ... Maybe it doesn't always actually have to be in frame"). RUSSIA by Rostov goes (rashab 10:10-10:20,
+   frierdiker_rebbe 10:20-10:34). The rule from now on, over items 8, 11 and 19 where they differ: Russia is named when the
+   picture shows a good part of it, or it stands beside another country; there it sits in the middle of its land on the
+   picture. A close view wholly inside Russia has no name for it: Peterburg, Lubavitch, Liozna after 1793, Nikolaev, Rostov,
+   Kostroma. It comes back each time the camera pulls back (the owner, Dec 18, wanted it seen, so every wide view has it).
+   Told the owner that this takes it off the long Lubavitch views too. (open)
+22. **The Russian Civil War, proper moving borders** (the owner, again: "I still rlly want proper civil war border moving
+   situation"; first asked Dec 21). Now 1917-1920 goes by in about two seconds at 10:10, close in on Rostov, where no front
+   could be seen: it needs its own time and a wide view, from the winter of 1917-18 to the spring of 1920, with the Rashab in
+   Rostov all through, and on to 1921-22 at the start of frierdiker_rebbe. No ready day-by-day data was found (Dec 21 and 23:
+   Cliopatria one shape a year with no Denikin; CShapes outer borders only; the ArcGIS map one snapshot, Oct 1919;
+   sovrhistory.ru events only). So: trace the fronts from dated maps, closer together where they moved fast, each checked
+   against the dates towns changed hands (Rostov itself first), and move smoothly between them; the same smoothness and
+   no-gaps checks as items 12-14 and 20. The biggest job on the list. (open)
 
 Asked, no answer yet:
 - Part 1, 2:42: POLAND–LITHUANIA stays up about a second after Poland's last land is gone. Take it off with the land?
