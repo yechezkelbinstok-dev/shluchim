@@ -11,7 +11,7 @@ SOVIET UNION: named 65 of the 72 s it is a good part of the picture; left off at
   (SWEDEN: 71 closer spots tried where it is left off)
 SWEDEN: named 17 of the 30 s it is a good part of the picture; left off at 78.0-90.0s
   (LATVIA: 246 closer spots tried where it is left off)
-LATVIA: named 4 of the 16 s it is a good part of the picture; left off at 90.0-102.0s
+LATVIA: named 16 of the 16 s it is a good part of the picture; left off at none
   (LITHUANIA: 121 closer spots tried where it is left off)
 LITHUANIA: named 4 of the 8 s it is a good part of the picture; left off at 34.0-35.0s, 76.0-77.0s
   (ESTONIA: 159 closer spots tried where it is left off)
@@ -21,8 +21,8 @@ NORWAY: named 13 of the 14 s it is a good part of the picture; left off at none
 FINLAND: named 11 of the 12 s it is a good part of the picture; left off at none
   (FRANCE: 138 closer spots tried where it is left off)
 FRANCE: named 8 of the 10 s it is a good part of the picture; left off at 12.9-15.0s
-  (UNITED KINGDOM: 99 closer spots tried where it is left off)
-UNITED KINGDOM: named 8 of the 10 s it is a good part of the picture; left off at 102.0-104.0s
+  (UNITED KINGDOM: 23 closer spots tried where it is left off)
+UNITED KINGDOM: named 9 of the 10 s it is a good part of the picture; left off at none
   (NETHERLANDS: 166 closer spots tried where it is left off)
 NETHERLANDS : no spot works anywhere
 UNITED STATES: named 6 of the 6 s it is a good part of the picture; left off at none
@@ -40,7 +40,7 @@ SOVIET UNION: named 65 of the 72 s it is a good part of the picture; left off at
   (SWEDEN: 71 closer spots tried where it is left off)
 SWEDEN: named 17 of the 30 s it is a good part of the picture; left off at 78.0-90.0s
   (LATVIA: 246 closer spots tried where it is left off)
-LATVIA: named 4 of the 16 s it is a good part of the picture; left off at 90.0-102.0s
+LATVIA: named 16 of the 16 s it is a good part of the picture; left off at none
   (LITHUANIA: 121 closer spots tried where it is left off)
 LITHUANIA: named 4 of the 8 s it is a good part of the picture; left off at 34.0-35.0s, 76.0-77.0s
   (ESTONIA: 159 closer spots tried where it is left off)
@@ -50,8 +50,8 @@ NORWAY: named 13 of the 14 s it is a good part of the picture; left off at none
 FINLAND: named 11 of the 12 s it is a good part of the picture; left off at none
   (FRANCE: 138 closer spots tried where it is left off)
 FRANCE: named 8 of the 10 s it is a good part of the picture; left off at 12.9-15.0s
-  (UNITED KINGDOM: 99 closer spots tried where it is left off)
-UNITED KINGDOM: named 8 of the 10 s it is a good part of the picture; left off at 102.0-104.0s
+  (UNITED KINGDOM: 23 closer spots tried where it is left off)
+UNITED KINGDOM: named 9 of the 10 s it is a good part of the picture; left off at none
   (NETHERLANDS: 166 closer spots tried where it is left off)
 NETHERLANDS : no spot works anywhere
 UNITED STATES: named 6 of the 6 s it is a good part of the picture; left off at none
