@@ -46,7 +46,7 @@ class Atlas:
     def frame(s, lon, lat, sc, fills=(), lines=None, rot=0, W=1920, H=1080, over=None, SS=1):
         cx, cy = pc.ll2(lon, lat, s.area); M = skia.Matrix(); M.setTranslate(-cx, -cy); M.postRotate(math.degrees(rot)); M.postScale(sc, sc); M.postTranslate(W / 2, H / 2); G = s.ground(W, H, cx, cy, sc, rot)
         def mask(draw):
-            f = skia.Surface.MakeRaster(skia.ImageInfo.Make(W, H, skia.kAlpha_8_ColorType, skia.kPremul_AlphaType)); c = f.getCanvas(); c.clear(0); c.concat(M); draw(c); return np.array(f.makeImageSnapshot().toarray(colorType=skia.kAlpha_8_ColorType))[..., 0].astype(np.float32) / 255
+            f = skia.Surface.MakeRaster(skia.ImageInfo.Make(W, H, skia.kAlpha_8_ColorType, skia.kPremul_AlphaType)); c = f.getCanvas(); c.clear(0); c.concat(M); draw(c); return np.frombuffer(f.makeImageSnapshot().tobytes(), np.uint8).reshape(H, -1)[:, :W].astype(np.float32) / 255
         lp, kp = s.lod(s.land, sc), s.lod(s.lakes, sc) if s.lakes else None; P = skia.Paint(AntiAlias=True, Color=0xFF000000)
         clear = skia.Paint(AntiAlias=True, BlendMode=skia.BlendMode.kClear); a = mask(lambda c: (c.drawPath(lp, P), kp and c.drawPath(kp, clear)))
         f = skia.Surface(W, H); c = f.getCanvas(); c.clear(0xFFFFFFFF); c.concat(M)
@@ -57,12 +57,12 @@ class Atlas:
         f = skia.Surface.MakeRasterN32Premul(W, H); c = f.getCanvas(); c.clear(0); c.concat(M); st = lambda col, w: skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, Color=col, StrokeWidth=w / sc, StrokeJoin=skia.Paint.kRound_Join, StrokeCap=skia.Paint.kRound_Cap)
         c.save(); c.clipPath(lp, skia.ClipOp.kIntersect, True)
         for k, p in s.rivers.items():                                 # a river's width by its water; the small ones come in as the camera nears
-            v = 0.42 * 2 ** (k * 0.47) * (sc / 2.4) ** 0.38; al = min(1, max(0, (v - 0.42) / 0.5))
+            v = 0.62 * 2 ** (k * 0.40) * (sc / 2.4) ** 0.45; al = min(1, max(0, (v - 0.62) / 0.35))
             if al > 0.03: c.drawPath(p, st(skia.ColorSetARGB(int(215 * al), 70, 114, 148), max(0.7, v)))
         c.restore()
         if kp: c.drawPath(kp, skia.Paint(AntiAlias=True, Color=skia.ColorSetARGB(255, 168, 194, 209))); c.drawPath(kp, st(skia.ColorSetARGB(110, 59, 92, 117), 0.9))
         c.drawPath(lp, st(skia.ColorSetARGB(150, 59, 92, 117), 1.1))
         if lines is not None: c.drawPath(lines, st(skia.ColorSetARGB(165, 62, 50, 44), 1.7))
         if over: over(c, M, sc)
-        v = np.array(f.makeImageSnapshot().toarray(colorType=skia.kBGRA_8888_ColorType, alphaType=skia.kPremul_AlphaType) if False else f.toarray(colorType=skia.kBGRA_8888_ColorType)).astype(np.float32) / 255; al = v[..., 3:]; o = o * (1 - al) + v[..., :3] * al
+        v = f.makeImageSnapshot().toarray(colorType=skia.kBGRA_8888_ColorType).astype(np.float32) / 255; al = v[..., 3:]; o = o * (1 - al) + v[..., :3] * al
         return np.clip(o * 255, 0, 255).astype(np.uint8), M
