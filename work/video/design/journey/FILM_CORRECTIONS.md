@@ -76,3 +76,5 @@ The owner had just thought of one more thing at the end of this message and did 
   turns from tan to blue-grey, the lakes fade, SOVIET UNION shrinks, and for about two seconds both sets of borders show at once,
   which is the tangle in the photo. One map for the whole film, so nothing changes at a join.
 - Also found, not said by the owner in this review: at 3:31.1 Germany goes dark in a single frame.
+
+56. "And also the border gore down in that lake." (The lake in the photo of note 55.)
