@@ -1481,7 +1481,9 @@ def build(J):
     fidx = lambda d: int(np.searchsorted(np.array(dates, dtype='datetime64[ms]'), np.datetime64(D(d))))
     # (a sixth item ends it, the name going at that date as a map's own name does with 'labels_until': Poland-Lithuania, 1795)
     labels_add = [{'name': q[0], 'x': round(float(px(q[1], q[2])[0]), 1), 'y': round(float(px(q[1], q[2])[1]), 1), 'f0': fidx(q[3]),
-                   'moves': [[fidx(d), round(float(px(lo, la)[0]), 1), round(float(px(lo, la)[1]), 1)] for d, lo, la in (q[4] if len(q) > 4 else [])],
+                   # (a glide's own length in frames, when nameplan2.py gives one: a longer move takes longer, Dec 23)
+                   'moves': [[fidx(m_[0]), round(float(px(m_[1], m_[2])[0]), 1), round(float(px(m_[1], m_[2])[1]), 1)] + ([int(m_[3])] if len(m_) > 3 else [])
+                             for m_ in (q[4] if len(q) > 4 else [])],
                    **({'f1': fidx(q[5])} if len(q) > 5 and q[5] else {}),
                    # (a seventh item: its own type size and spacing, and the zoom it is named from (world_borders.py: each name the
                    #  size that fits inside its country))

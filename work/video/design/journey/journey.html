@@ -77,7 +77,7 @@ function zmask(q, cvm) { const o = C.zones.off || [0, 0];
 // front where held land meets occupied land, and a thin line where the two occupiers meet.
 function zmaskW(q, cvm) { q.save(); q.globalCompositeOperation = 'destination-in'; q.setTransform(...ZMD);
   q.imageSmoothingEnabled = true; q.imageSmoothingQuality = 'high'; q.drawImage(cvm, -0.5, -0.5); q.restore(); }
-function landPath(q, Fx) { q.beginPath(); const add = P => { for (const p of P) for (const r of p) { r.forEach((v, i) => i ? q.lineTo(v[0], v[1]) : q.moveTo(v[0], v[1])); q.closePath(); } };
+function landPath(q, Fx) { q.beginPath(); const add = P => { for (const p of P) for (const r of p) { r.forEach((v, i) => i ? q.lineTo(v[0], v[1]) : q.moveTo(v[0], v[1])); } };   // (filled or clipped only: no closePath)
   for (const fl of Fx.fills) if (ZN.land.includes(fl.n)) add(fl.p);
   for (const e of Fx.ev || []) if (e.base && ZN.land.includes(e.from) && !ZN.land.includes(e.base)) add(e.p);   // (a piece the map's fills already give away: Eupen-Malmedy)
   // (and a piece that has come to it by this frame: the Russian Empire of 1812 on the Alter Rebbe's map, whose fill is the
@@ -130,14 +130,14 @@ function pushBorders(c, m, Fx, a, w, t, act) {
     clr(pM);
     for (const e of evs(k)) { const r = e.pu.r * puR(e.pu);
       clr(pT); pT.setTransform(...m); pT.fillStyle = pT.strokeStyle = '#000'; pT.lineJoin = pT.lineCap = 'round';
-      path(pT, e.p); pT.fill('evenodd'); pT.lineWidth = 2 * w; pT.stroke();
+      pathC(pT, e.p); pT.fill('evenodd'); pT.lineWidth = 2 * w; pT.stroke();
       pT.globalCompositeOperation = 'destination-in'; edgePath(pT, e.pu.edge); pT.lineWidth = 2 * r + 2 * w; pT.stroke();
       put(pM, pTc, 'source-over'); }
     clr(bB); bB.setTransform(...m); strokeLines(bB, V[k].b, a, w); put(bB, pMc, 'destination-in'); put(bB, zcv, 'destination-out'); put(bA, bBc, 'source-over');
     put(zc, pMc, 'source-over'); }
   clr(bB); bB.setTransform(...m); strokeLines(bB, V[kb].b, a, w); put(bB, zcv, 'destination-out'); put(bA, bBc, 'source-over');
   for (const k of act) for (const e of evs(k)) { const r = e.pu.r * puR(e.pu);
-    clr(pM); pM.setTransform(...m); pM.fillStyle = pM.strokeStyle = '#000'; pM.lineJoin = 'round'; path(pM, e.p); pM.fill('evenodd'); pM.lineWidth = w; pM.stroke();
+    clr(pM); pM.setTransform(...m); pM.fillStyle = pM.strokeStyle = '#000'; pM.lineJoin = 'round'; pathC(pM, e.p); pM.fill('evenodd'); pM.lineWidth = w; pM.stroke();
     clr(pT); pT.setTransform(...m); pT.lineJoin = pT.lineCap = 'round'; pT.strokeStyle = `rgba(62,50,44,${a})`;
     edgePath(pT, e.pu.edge); pT.lineWidth = 2 * r + w; pT.stroke();
     if (2 * r - w > 0) { pT.globalCompositeOperation = 'destination-out'; pT.strokeStyle = '#000'; pT.lineWidth = 2 * r - w; pT.stroke(); }
@@ -158,8 +158,8 @@ function drawBorders(c, m, Fx, a, w) {
 // the Pale of Settlement (the clip's 'pale', pale_dated.py): not a country, so a warm line with a faint band inside it and
 // no fill, as in the design frames; each version comes in over the one before as a border change does (drawBorders)
 let PV = null;
-function paleOne(q, P, sc) { q.save(); path(q, P); q.clip('evenodd'); q.lineJoin = 'round'; q.strokeStyle = 'rgba(178,116,24,0.13)'; q.lineWidth = 12 / sc; path(q, P); q.stroke(); q.restore();
-  q.lineJoin = 'round'; q.strokeStyle = 'rgba(160,100,20,0.85)'; q.lineWidth = 2 / sc; path(q, P); q.stroke(); }
+function paleOne(q, P, sc) { q.save(); path(q, P); q.clip('evenodd'); q.lineJoin = 'round'; q.strokeStyle = 'rgba(178,116,24,0.13)'; q.lineWidth = 12 / sc; pathC(q, P); q.stroke(); q.restore();
+  q.lineJoin = 'round'; q.strokeStyle = 'rgba(160,100,20,0.85)'; q.lineWidth = 2 / sc; pathC(q, P); q.stroke(); }
 function drawPale(c, m, sc) {
   const t = PV.map(v => evT(v.fe)), wt = t.map((x, k) => x - (k + 1 < t.length ? t[k + 1] : 0)), on = wt.map((x, k) => [x, k]).filter(([x]) => x > 0.002);
   if (!on.length) return;
@@ -243,7 +243,10 @@ function drawWorld(c, m, Fx, base, water, sc) {
     layer(q => { q.lineJoin = 'round'; q.lineCap = 'round'; q.strokeStyle = 'rgba(255,255,255,0.55)'; q.lineWidth = 6 / sc; for (const l of Fx.front) { line(q, l); q.stroke(); }
       q.strokeStyle = 'rgba(34,28,26,0.92)'; q.lineWidth = 3 / sc; for (const l of Fx.front) { line(q, l); q.stroke(); } if (zo) zmask(q, zo.mF); }, 'source-over', m, water, c, WV); }
 }
-function path(c, polys) { c.beginPath(); for (const p of polys) for (const r of p) { r.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); c.closePath(); } }
+// (for a fill or a clip each ring closes of itself: no closePath, which in a path of thousands of rings cost Chrome more than
+// everything else on the picture together, 94% of the world clip's ~5 s a frame, Dec 23. pathC closes them, for a stroke)
+function path(c, polys) { c.beginPath(); for (const p of polys) for (const r of p) r.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); }
+function pathC(c, polys) { c.beginPath(); for (const p of polys) for (const r of p) { r.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); c.closePath(); } }
 function line(c, l) { c.beginPath(); l.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); }
 // text with a soft paper glow, no boxes
 const PAPER = 'rgba(244,241,233,';
@@ -491,7 +494,8 @@ function buildLabels() {
       // (journey.py 'labels_slide': one that may slide under the caption as the camera moves, fading as it goes, like a stop's)
       slide: (C.labels_slide || []).includes(q.name), pale: (C.labels_style || {})[q.name] === 'pale' };
     if (q.moves && q.moves.length) { const NF = C.frames.date.length; o.xf = new Float32Array(NF); o.yf = new Float32Array(NF);
-      for (let f = 0; f < NF; f++) { let x = q.x, y = q.y; for (const [fm, x1, y1] of q.moves) { if (f < fm) break; const u = ease((f - fm) / GLIDE); x += (x1 - x) * u; y += (y1 - y) * u; }
+      // (a move may give its own length in frames, a fourth item: a longer move takes longer, Dec 23)
+      for (let f = 0; f < NF; f++) { let x = q.x, y = q.y; for (const [fm, x1, y1, gd] of q.moves) { if (f < fm) break; const u = ease((f - fm) / (gd || GLIDE)); x += (x1 - x) * u; y += (y1 - y) * u; }
         o.xf[f] = x; o.yf[f] = y; } }
     add(o); }
   // ('carry': a stop's or a town's name on the clip before's last picture keeps the side it stood on there (out/CLIP_lastsides.json)
