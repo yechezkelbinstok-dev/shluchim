@@ -1471,7 +1471,11 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   const KIND_M = { y: ['Yeshiva', 'ישיבה'], s: ['Shlichus', 'שליחות'], n: ["A school of the network", 'בית ספר ברשת'], i: ['Institution', 'מוסד'],
     o: ['Organization', 'ארגון'], c: ['Community', 'קהילה'], w: ['Network', 'רשת'] };
   // who sent him or set it up, as on the cards of 770 (זי״ע after the Rebbe, in Hebrew)
-  const SENT = { 'the Rebbe Rayatz': ['the Frierdiker Rebbe', 'כ״ק אדמו״ר מוהריי״צ', 'frierdiker-rebbe'], 'the Rebbe Rashab': ['the Rebbe Rashab', 'כ״ק אדמו״ר מוהרש״ב', 'rashab'], 'the Rebbe': ['the Rebbe', 'כ״ק אדמו״ר', 'the-rebbe'] };
+  const SENT = { 'the Rebbe Rayatz': ['the Frierdiker Rebbe', 'כ״ק אדמו״ר מוהריי״צ', 'frierdiker-rebbe'], 'the Rebbe Rashab': ['the Rebbe Rashab', 'כ״ק אדמו״ר מוהרש״ב', 'rashab'], 'the Rebbe': ['the Rebbe', 'כ״ק אדמו״ר', 'the-rebbe'],
+    'the Rebbe Rashab, then the Rebbe Rayatz': ['the Rebbe Rashab, then the Frierdiker Rebbe', 'כ״ק אדמו״ר מוהרש״ב, ואחריו כ״ק אדמו״ר מוהריי״צ', ''] };
+  // (a shliach, or a network of shluchim, was sent; a yeshiva, a school, a network of schools was established: owner, Dec 23,
+  // "you said sent by even though when it's a Yeshiva it should be established by")
+  const SENT_TO = new Set(['geo-shluchim']);
   const sentHTML = (sb) => { const t = SENT[sb]; return t ? `${esc(L(t[0], t[1]))}${honor(t[2])}` : esc(sb); };
   // (a Hebrew name with its other spellings after a slash: the first; else the city's name in Hebrew, if we have it)
   // (the town of a place of the history, for its card: veyadata's place is at times a building or a street, "ישיבת תומכי
@@ -1495,6 +1499,13 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
       if (m.id === 'mor-network') return [MOR_HE, 'רשת בתי הספר של חב״ד במרוקו: כחמישים בתי ספר בשנתה הראשונה, ובמשך הזמן מוסדות בכשבעים ערים, עיירות וכפרים (מרכזים בקזבלנקה, במקנס ובאגדיר). רובם נסגרו עם עליית יהודי מרוקו; בקזבלנקה היא פועלת עד היום'];
       const place = m.plh && m.plh.split(' / ')[0].trim();
       if (place && m.t.startsWith('Oholei Yosef Yitzchak Lubavitch school in ')) return [`${MOR_HE} ב${place}`, 'מבתי הספר של הרשת בערים, בעיירות ובכפרים'];
+    }
+    // (a shliach of the Frierdiker Rebbe's in veyadata's route of them: the man, and what he did there, its caption without
+    // the place it starts with, "נעוול: מנהל בית המדרש לרבנים", which is under the title already)
+    if (m.id.startsWith('vey-shluchim-') && m.w.length && /^ר' /.test(m.w[0])) {
+      const who = m.w[0]; let t = m.t.startsWith(who) ? m.t.slice(who.length).replace(/^\s*[–:]\s*/, '') : m.t;
+      t = t.replace(/^[^:"]{2,20}: /, '');
+      return [who, t];
     }
     // (and in English, the yeshivas veyadata names in Hebrew: their name in English, the Hebrew under it)
     if (!HE) { const y = /^("?אחי תמימים"?|תומכי תמימים|ישיבה קטנה) – /.exec(m.t), c = y && townEn(m);
@@ -1526,10 +1537,10 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
       desc = i > 0 && i < 120 ? `<p class="cc-desc" dir="auto">${esc(rest.slice(0, i))}</p><details class="cc-more"><summary>${esc(L('More', 'עוד'))}</summary><p class="cc-desc" dir="auto">${esc(rest.slice(i + 2))}</p></details>`
         : `<p class="cc-desc" dir="auto">${esc(rest)}</p>`; }
     const head = `<header class="cc-head" style="--t:var(--tile)"><div class="cc-htext"><h2 class="cc-title" dir="auto">${esc(title)}</h2><p class="cc-sub">${esc(when)}</p>${desc}</div></header>`;
-    const rows = [], named = (n) => (m.t.includes(n.split(' ').pop())); // (a name the title already has: not again)
+    const rows = [], named = (n) => (`${m.t} ${title}`.includes(n.split(' ').pop())); // (a name the title already has: not again)
     const who = [...new Set(m.w)], more = who.length > 5 ? who.length - 4 : 0;
     if (who.length && !who.every(named)) rows.push(`<div class="cc-flagrow"><span><span class="lbl">${esc(m.k === 's' ? (who.length > 1 ? L('Shluchim:', 'השלוחים:') : L('Shliach:', 'השליח:')) : L('People:', 'אישים:'))}</span> <bdi>${esc((more ? who.slice(0, 4) : who).join(', '))}</bdi>${more ? ` ${esc(L(`and ${more} more`, `ועוד ${more}`))}` : ''}</span></div>`);
-    if (m.sb) rows.push(`<div class="cc-flagrow"><span><span class="lbl">${esc(L('Sent by:', 'נשלח ע״י:'))}</span> ${sentHTML(m.sb)}</span></div>`);
+    if (m.sb) rows.push(`<div class="cc-flagrow"><span><span class="lbl">${esc(m.k === 's' || SENT_TO.has(m.id) ? L('Sent by:', 'נשלח ע״י:') : L('Established by:', 'נוסד ע״י:'))}</span> ${sentHTML(m.sb)}</span></div>`);
     const q = m.p && MARK_BY.get(m.p);
     const qt = q && titleOf(q)[0], rel = !q ? null : q.k === 'w' ? ['Part of:', 'חלק מ:'] : q.k === 'y' && m.k === 'y' ? ['A branch of:', 'סניף של:'] : ['See also:', 'ראו גם:'];
     if (q) rows.push(`<div class="cc-flagrow"><span><span class="lbl">${esc(L(rel[0], rel[1]))}</span> <button type="button" class="cc-link" data-mark="${esc(q.id)}" dir="auto">${esc(qt)}${placeOf(q) && !qt.includes(placeOf(q)) ? `, ${esc(placeOf(q))}` : ''}</button></span></div>`);

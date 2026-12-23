@@ -58,6 +58,19 @@ NOT_A_PLACE = {
     'vey-shluchim-42': 'prison in Kharkiv',
     'vey-shluchim-44': 'exile in Siberia',
     'vey-shluchim-47': 'his arrest, and exile to Kotlas',
+    # (owner, Dec 23, of #5: "חזרה דרך קראסנאיע לאורשה ולוויטבסק that's a like shliach or whatever??": veyadata's route of
+    # the Frierdiker Rebbe's shluchim is captions of each man's story; only where he was placed is a place here)
+    'vey-shluchim-1': "Reb Eli' Ever's journey of 5681, a few weeks: its start in Haradok",
+    'vey-shluchim-2': "Reb Eli' Ever's journey of 5681: Vitebsk",
+    'vey-shluchim-3': "Reb Eli' Ever's journey of 5681: Liozna, Rudnya, a Sunday in Lubavitch",
+    'vey-shluchim-4': "Reb Eli' Ever's journey of 5681: Smolensk",
+    'vey-shluchim-5': "Reb Eli' Ever's journey of 5681: the way back through Krasnoye to Orsha and Vitebsk (its end a placeholder, his death)",
+    'vey-shluchim-26': 'a stop in Rostov at the shochet Vilshansky',
+    'vey-shluchim-27': 'travels under another name through Novorossiysk, Stavropol, Armavir, Maykop and more',
+    'vey-shluchim-28': 'his leaving Batumi for Kharkiv (its end a placeholder, his death)',
+    'vey-shluchim-35': 'five months going round the colonies of Crimea',
+    'vey-shluchim-40': 'a visit to Rabbi Kipnis in Korosten',
+    'vey-shluchim-52': 'a farbrengen with the students in Montreal: an event, not a posting (its end a placeholder, his death)',
 }
 
 MONTHS = {m: i + 1 for i, m in enumerate(['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'])}

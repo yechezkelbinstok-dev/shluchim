@@ -24,6 +24,13 @@ and no zy"a in English for anyone, the Rebbe included: on the growth and history
 "Leader" line, the Rebbeim's town cards, the ohalim's "Burial place of …"). The Rebbe in Hebrew is כ״ק אדמו״ר זי״ע. This
 replaces Nov 24's "after both Rebbeim, in both languages" (the earlier "Ziyah is just for the Rebbe" was never done).
 
+**Sent by is for shluchim; a yeshiva, school or network of schools is "Established by" (owner, Dec 23: "you said sent by
+even though when it's a Yeshiva it should be established by").** And only a posting is a place: veyadata's route of the
+Frierdiker Rebbe's shluchim also has trip stops, visits and events (owner, of "חזרה דרך קראסנאיע לאורשה ולוויטבסק": "that's a
+like shliach or whatever??"); those are left out in build-growth.py's NOT_A_PLACE, and a shliach's card is titled by his
+name, with what he did there under it. Who established each veyadata yeshiva is set by its date in
+work/history/build_records.py (the Rebbe Rashab before 1920, the Frierdiker Rebbe after); veyadata doesn't say it outright.
+
 **No AI slop (owner, Dec 23: "But it's also AI slop. What's the difference? And also the whole way you do the multiple
 stuff with the dot in the middle. That's so much slop ... stop using AI slop").** On anything the site shows:
 no middle dots (·) stringing facts together: write them as words ("Chabad in 4 countries, with 4 centers", "Chabad House
