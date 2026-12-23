@@ -2,33 +2,31 @@
 exit 0
 == alter_rebbe plan 1
   (POLAND–LITHUANIA: 4020 closer spots tried where it is left off)
-POLAND–LITHUANIA: named 130 of the 162 s it is a good part of the picture; left off at 109.5-123.7s, 137.5-155.2s
+POLAND–LITHUANIA: named 131 of the 162 s it is a good part of the picture; left off at 109.5-123.6s, 137.6-155.2s
   (RUSSIAN EMPIRE: 3383 closer spots tried where it is left off)
-RUSSIAN EMPIRE: named 283 of the 340 s it is a good part of the picture; left off at 13.8-22.3s, 109.5-125.3s, 229.7-236.5s, 265.6-282.0s, 292.4-293.7s, 319.2-326.8s
-  (AUSTRIA: 140 closer spots tried where it is left off)
-AUSTRIA: named 55 of the 66 s it is a good part of the picture; left off at 66.0-77.0s
+RUSSIAN EMPIRE: named 283 of the 340 s it is a good part of the picture; left off at 13.9-22.2s, 109.5-125.2s, 229.0-236.6s, 265.6-282.0s, 292.4-293.6s, 319.2-326.8s
+  (AUSTRIA: 573 closer spots tried where it is left off)
+AUSTRIA: named 54 of the 66 s it is a good part of the picture; left off at 62.0-67.2s, 162.8-168.5s
   (OTTOMAN EMPIRE: 331 closer spots tried where it is left off)
 OTTOMAN EMPIRE : no spot works anywhere
-  (PRUSSIA: 296 closer spots tried where it is left off)
-PRUSSIA: named 80 of the 85 s it is a good part of the picture; left off at 127.7-129.0s, 167.6-169.0s
-  (DUCHY OF WARSAW: 25 closer spots tried where it is left off)
-DUCHY OF WARSAW: named 7 of the 8 s it is a good part of the picture; left off at none
+  (PRUSSIA: 313 closer spots tried where it is left off)
+PRUSSIA: named 79 of the 85 s it is a good part of the picture; left off at 127.7-129.0s, 167.6-169.0s
+DUCHY OF WARSAW: named 8 of the 8 s it is a good part of the picture; left off at none
   (SWEDEN: 254 closer spots tried where it is left off)
 SWEDEN : no spot works anywhere
 wrote /home/user/shetachim/work/video/design/journey/journeys/names/alter_rebbe.json
 == alter_rebbe plan 2
   (POLAND–LITHUANIA: 3488 closer spots tried where it is left off)
-POLAND–LITHUANIA: named 91 of the 162 s it is a good part of the picture; left off at 12.4-28.4s, 43.1-53.5s, 79.1-85.0s, 94.3-101.7s, 110.0-123.7s, 137.5-155.2s
+POLAND–LITHUANIA: named 92 of the 162 s it is a good part of the picture; left off at 12.5-28.4s, 43.1-53.5s, 79.1-84.9s, 94.3-101.6s, 110.0-123.6s, 137.6-155.2s
   (RUSSIAN EMPIRE: 3383 closer spots tried where it is left off)
-RUSSIAN EMPIRE: named 291 of the 340 s it is a good part of the picture; left off at 109.0-125.3s, 229.7-236.5s, 265.6-282.0s, 292.4-293.7s, 319.2-326.8s
-  (AUSTRIA: 140 closer spots tried where it is left off)
-AUSTRIA: named 55 of the 66 s it is a good part of the picture; left off at 66.0-77.0s
+RUSSIAN EMPIRE: named 291 of the 340 s it is a good part of the picture; left off at 109.1-125.2s, 229.0-236.6s, 265.6-282.0s, 292.4-293.6s, 319.2-326.8s
+  (AUSTRIA: 573 closer spots tried where it is left off)
+AUSTRIA: named 54 of the 66 s it is a good part of the picture; left off at 62.0-67.2s, 162.8-168.5s
   (OTTOMAN EMPIRE: 331 closer spots tried where it is left off)
 OTTOMAN EMPIRE : no spot works anywhere
-  (PRUSSIA: 296 closer spots tried where it is left off)
-PRUSSIA: named 80 of the 85 s it is a good part of the picture; left off at 127.7-129.0s, 167.6-169.0s
-  (DUCHY OF WARSAW: 25 closer spots tried where it is left off)
-DUCHY OF WARSAW: named 7 of the 8 s it is a good part of the picture; left off at none
+  (PRUSSIA: 313 closer spots tried where it is left off)
+PRUSSIA: named 79 of the 85 s it is a good part of the picture; left off at 127.7-129.0s, 167.6-169.0s
+DUCHY OF WARSAW: named 8 of the 8 s it is a good part of the picture; left off at none
   (SWEDEN: 254 closer spots tried where it is left off)
 SWEDEN : no spot works anywhere
 wrote /home/user/shetachim/work/video/design/journey/journeys/names/alter_rebbe.json
@@ -57,4 +55,3 @@ Polish-Lithuanian Commonwealth (POLAND–LITHUANIA): on the picture at 82 sample
 Kingdom of Prussia (PRUSSIA/GERMAN EMPIRE/GERMANY): on the picture at 27 samples, unnamed at 0: 
 Austria (AUSTRIA/HABSBURG MONARCHY/AUSTRIAN EMPIRE/AUSTRIA-HUNGARY): on the picture at 13 samples, unnamed at 0: 
 Principality of Moldavia (OTTOMAN EMPIRE/MOLDAVIA): on the picture at 6 samples, unnamed at 6: 112.0-122.0s
-exit 0 3472 s
