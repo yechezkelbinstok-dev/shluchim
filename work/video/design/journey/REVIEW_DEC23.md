@@ -148,6 +148,11 @@ Times are in the film named. Status: open until fixed and checked in a render.
    between two countries runs all the way to the sea or to another border, on the coastline the picture draws; each is as
    detailed as the coast beside it (a better source, or the rivers and treaty lines it followed), not straight pieces; over
    a lake a proper line. Check by machine for border ends that touch nothing, in every border set of the three films. (open)
+26. **Part 1, 11:14-11:20** (1927, exile to Kostroma): take "Gimmel Tammuz:" off the caption (the owner's reason: not to hand the
+   meshichistim a link to Gimmel Tammuz 5754). New: "The sentence is changed again, to three years of exile in Kostroma, and he
+   leaves Spalerka". Change it in frierdiker_rebbe.py, work/history/captions.py, data/history-lives.json and
+   history-records.json. The 1994 caption (Part 3, the histalkus) keeps its date. The running date in the corner shows
+   3 Tammuz 5687 for about a second there as it counts through the days: told the owner, left as it is unless they say. (open)
 
 Asked, no answer yet:
 - Part 1, 2:42: POLAND–LITHUANIA stays up about a second after Poland's last land is gone. Take it off with the land?
