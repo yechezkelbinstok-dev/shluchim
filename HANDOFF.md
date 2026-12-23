@@ -5,7 +5,15 @@ Read this whole file before doing anything. It is kept short on purpose: only wh
 
 ## 0. Dec 19 (read first)
 
-### STATE Dec 23, 17:00 UTC (newest; read first)
+### STATE Dec 23, 20:00 UTC (newest; read first)
+- **The owner reviewed all three films: nothing is approved.** Every note is in work/video/design/journey/FILM_FIX_LIST.md (a copy
+  of the owner's Claude Docs document, artifact c7ebf434-4e12-458a-b284-7b21c20dc568, which is the one to follow) and
+  REVIEW_DEC23.md (26 numbered items; its top says which the document replaced). Part 3 starts from scratch. No full render until
+  the stills and test clips of a part are approved.
+- An hour of chat (18:54-19:56 UTC) was lost when the machine restarted at 19:55. Write every note into the repo as it comes.
+- Modal: the new account's token is in /root/.modal.toml only (never in the repo); nothing has run on it yet.
+
+### STATE Dec 23, 17:00 UTC
 - **All three films re-rendered, watched (sheets every 3 s), pushed and sent:** film_part1.mp4 (12:26), film_part2.mp4
   (8:31), film_part3.mp4 (5:28), work/video/design/journey/ (LFS confirmed). Seams 5-48 px.
 - **Glides:** glidecheck.py (run in the work folder: `python3 -I glidecheck.py PIECE...`) lists every planned glide's

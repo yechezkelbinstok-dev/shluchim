@@ -1,5 +1,12 @@
 # The owner's review of the Dec 23 films (film_part1/2/3.mp4): every item, in the order sent
 
+**Read FILM_FIX_LIST.md too.** The chat lost everything between 18:54 and 19:56 UTC on Dec 23 (the machine restarted at 19:55);
+the owner's notes of that hour survive in the document it copies. Where the two differ, the document wins (it says so itself):
+its rule that no country is named but the Soviet Union and Latvia at the expulsion, Nazi Germany and the two zones of Poland
+replaces items 8, 11, 19, 21 and 23 here, and its caption for the exile replaces item 26's. What only this list has still
+stands: the borders to the sea, the blur, the pace, 1812 on its roads, Haditch's grey dot, Kremenchug and Poltava, Niezhin, the two
+gezeiros, 1915's zones, the Civil War, the arrest caption.
+
 Times are in the film named. Status: open until fixed and checked in a render.
 
 1. **Part 1, 1:08** (19 Kislev 5533, 15 December 1772): border lines in Prussia are broken: a short line stands
