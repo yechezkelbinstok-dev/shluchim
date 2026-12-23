@@ -31,6 +31,18 @@ like shliach or whatever??"); those are left out in build-growth.py's NOT_A_PLAC
 name, with what he did there under it. Who established each veyadata yeshiva is set by its date in
 work/history/build_records.py (the Rebbe Rashab before 1920, the Frierdiker Rebbe after); veyadata doesn't say it outright.
 
+**The growth page is the world (owner, Dec 23: "the main one should be the world ... there's no reason to do just us in
+Canada that was the old version ... keep it somewhere but you know put it away").** web/growth.html opens on the world;
+the US and Canada version is kept at growth.html?scope=us with no button to it (the scope chip is gone). The main map's
+clock button now goes to growth.html (it went to history.html, the shetachim by year: "replace what I currently have
+there for the territories map"); history.html is still there, with no link to it.
+
+**A country's card gives its first as a thing, not a sentence (owner, Dec 23, of "The first was Rabbi Shlomo Yehuda Leib
+Eliezrov in Samarkand, in 5650.": "such a weird slop. It should be more official, like what the moised ... was ... Or
+who it was").** "First shliach: Rabbi Shlomo Yehuda Leib Eliezrov" (a link to his card while it is on the map), then
+"Samarkand, 5650"; "First center:", "First yeshiva:", "First community:", "First: Seat of the Mitteler Rebbe";
+"Shluchim since: 5709", then "By the roll call at the Kinus HaShluchim" (regionFirst in growth.html).
+
 **No AI slop (owner, Dec 23: "But it's also AI slop. What's the difference? And also the whole way you do the multiple
 stuff with the dot in the middle. That's so much slop ... stop using AI slop").** On anything the site shows:
 no middle dots (·) stringing facts together: write them as words ("Chabad in 4 countries, with 4 centers", "Chabad House

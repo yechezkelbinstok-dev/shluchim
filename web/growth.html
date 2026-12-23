@@ -214,6 +214,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
 #card.hc .cc-flagrow { display: flex; align-items: flex-start; gap: 9px; margin-top: 12px; color: var(--ink); font-size: 13px; line-height: 1.4; }
 #card.hc .cc-flagrow .ic { flex: none; width: 14px; height: 14px; margin-top: 2px; color: var(--accent); }
 #card.hc .cc-flagrow .lbl { color: var(--muted); }
+#card.hc .cc-flagrow .cc-at { display: block; margin-top: 1px; color: var(--muted); }
 /* a vaad, as on the main map: where it leads (Florida, New Jersey) its faces in a honeycomb, "Leadership", its name, and
    its members (a row each, with his photo); the head shliach on a line under it */
 #card.hc .cc-vaad { display: flex; align-items: center; gap: 15px; margin-bottom: 4px; }
@@ -325,7 +326,6 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
       <button class="chip" id="theme" type="button" aria-label="Light or dark"><svg viewBox="0 0 24 24"><path id="themeIcon" d=""/></svg></button>
       <button class="chip" id="gear" type="button" aria-label="Settings" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.06-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54A.484.484 0 0 0 14 2h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.81 8.47a.49.49 0 0 0 .12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.49.49 0 0 0-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"/></svg></button>
       <button class="chip" id="lang" type="button"></button>
-      <a class="chip" id="scope" href="growth.html?scope=world"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-2.95a15.7 15.7 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.9 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14A8.2 8.2 0 0 1 4 12c0-.69.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.99 7.99 0 0 1 5.08 16zm2.95-8H5.08a7.99 7.99 0 0 1 4.33-3.56A15.65 15.65 0 0 0 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2s.07-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z"/></svg><span class="lbl"></span></a>
       <a class="chip" id="home" href="./" aria-label="Map"><svg viewBox="0 0 24 24"><path d="M15 5.1 9 3 3 5v16l6-2.1 6 2.1 6-2V3l-6 2.1zM10 5.4l4 1.4v11.8l-4-1.4V5.4zM5 6.4l3-1v11.8l-3 1V6.4zm14 11.2-3 1V6.8l3-1v11.8z"/></svg></a>
     </div>
     <div class="seg" id="view"><button type="button" data-v="streets"></button><button type="button" data-v="political"></button></div>
@@ -356,7 +356,10 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   // the whole world (?scope=world; owner, Dec 23: "it's time to make a worldwide version of the growth map"), or the US
   // and Canada: the world's countries, the US's states and Canada's provinces each their own, from the history's first
   // places (the Rebbeim's seats, the yeshivas and shluchim of the old network) to today
-  const WORLD = Q.get('scope') === 'world';
+  // (the world is the page, and the US and Canada are put away at ?scope=us with no button to them: owner, Dec 23, "the
+  // main one should be the world ... there's no reason to do just us in Canada that was the old version ... keep it
+  // somewhere but you know put it away")
+  const WORLD = Q.get('scope') !== 'us';
   let topo, sfile, hist, data, he = null, photos = { photos: [] }, centers = {};
   try {
     [topo, sfile, hist, data, he, photos, centers] = await Promise.all([get(WORLD ? 'data/growth-world-geo.json' : 'data/history-geo.json'), get('data/shetachim.json'), get('../data/shetach-history.json'),
@@ -1333,13 +1336,6 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   $('#lang').textContent = HE ? 'EN' : 'עב';
   $('#lang').addEventListener('click', () => { const u = new URL(location.href); u.searchParams.set('lang', HE ? 'en' : 'he'); u.searchParams.set('year', Y); u.searchParams.set('base', MODE); u.searchParams.set('view', VIEW); location.href = u.toString(); });
   $('#home').setAttribute('aria-label', L('The map', 'המפה'));
-  // the US and Canada, or the whole world: the other one, at the same year (as near as it goes) and on the same map
-  const scopeA = $('#scope');
-  scopeA.querySelector('.lbl').textContent = WORLD ? L('US & Canada', 'ארה״ב וקנדה') : L('World', 'העולם');
-  scopeA.setAttribute('aria-label', WORLD ? L('The US and Canada', 'ארה״ב וקנדה') : L('The whole world', 'העולם כולו'));
-  scopeA.title = scopeA.getAttribute('aria-label');
-  scopeA.addEventListener('click', (e) => { e.preventDefault(); const u = new URL(location.href); if (WORLD) u.searchParams.delete('scope'); else u.searchParams.set('scope', 'world');
-    u.searchParams.set('year', Y); u.searchParams.set('view', VIEW); u.searchParams.delete('base'); location.href = u.toString(); });
   $('#speed').setAttribute('aria-label', L('Speed', 'מהירות'));
 
   // ---------- the card: what is at a dot ----------
@@ -1577,30 +1573,35 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
         + `<span class="rb-sub"><span>${esc(L(rb[2], rb[3]))}</span><span class="rb-when">${esc(when)}</span></span></div></li>`; }).join('');
     return `<header class="hc-head"><h2 class="${BIG_SEAT.has(se.name) ? 'honor-h' : 'honor-m'}">${esc(place)}</h2><p class="hc-sub">${esc(seat)}</p></header><ul class="rb-list">${rows}</ul>`;
   }
-  // what reached a state or country first, and when
-  function firstWhat(r) {
-    const b = FIRST_BY[r]; if (!b) return '';
-    // ("Les Institutions Beth Rivkah in Yerres", "the seat of the Mitteler Rebbe in Lubavitch")
-    const at = (what, where) => (!where || what.includes(where) ? what : L(`${what} in ${where}`, `${what} ${inPlace(where)}`));
-    if (b.kind === 'dot') { const row = b.d.L.map((i) => LIST[i]).filter((x) => x[4]).sort((x, z) => sinceOf(x) - sinceOf(z))[0] || LIST[b.d.L[0]]; return at(heName(row[1]), heCity(row[3])); }
+  // what reached a state or country first: what it was, or who, its name, where and when, as the other cards give a thing
+  // (owner, Dec 23, of "The first was Rabbi Shlomo Yehuda Leib Eliezrov in Samarkand, in 5650.": "such a weird slop. It
+  // should be more official, like what the moised or whatever was ... Or who it was")
+  function regionFirst(r) {
+    const b = FIRST_BY[r]; if (!b) return null;
+    const C = ['First center:', 'המוסד הראשון:'];
+    if (b.kind === 'dot') { const row = b.d.L.map((i) => LIST[i]).filter((x) => x[4]).sort((x, z) => sinceOf(x) - sinceOf(z))[0] || LIST[b.d.L[0]]; return { lbl: C, name: heName(row[1]), where: heCity(row[3]) }; }
     if (b.kind === 'f') { const list = (hist.flagships || {})[b.ref] || [], f = list.find((x) => { const st = startOf(x); return st && st.y === b.y; }) || list[0];
-      return f ? at((HE && f.nameHe) || f.name || f.where, f.city ? (HE && ((he && he.cities && he.cities[f.city]) || f.cityHe)) || f.city : '') : b.label; }
-    if (b.kind === 'h') { const m = MARK_BY.get(b.ref); if (!m) return b.label; return at(titleOf(m)[0], placeOf(m)); }
-    if (b.kind === 'b') { const rb = RB[b.ref], se = SEATS.find((x) => x.who === b.ref && (x.name === b.label)); return rb ? at(L(`the seat of ${rb[0].replace(/^The /, 'the ')}`, `מקום מושב ${rb[4]}`), HE ? (se ? se.nhe : b.label) : b.label) : b.label; }
-    if (b.kind === 'r') return L("so the roll call at the Kinus HaShluchim gives it", 'לפי קריאת השמות בכינוס השלוחים');
-    return b.label || '';
+      return f ? { lbl: C, name: (HE && f.nameHe) || f.name || f.where, where: f.city ? (HE && ((he && he.cities && he.cities[f.city]) || f.cityHe)) || f.city : '' } : { lbl: C, name: b.label }; }
+    if (b.kind === 'h') { const m = MARK_BY.get(b.ref); if (!m) return { lbl: C, name: b.label };
+      const lbl = m.k === 's' ? ['First shliach:', 'השליח הראשון:'] : m.k === 'y' ? ['First yeshiva:', 'הישיבה הראשונה:'] : m.k === 'c' ? ['First community:', 'הקהילה הראשונה:'] : C;
+      return { lbl, name: titleOf(m)[0], where: placeOf(m), mark: m }; }
+    if (b.kind === 'b') { const rb = RB[b.ref], se = SEATS.find((x) => x.who === b.ref && (x.name === b.label));
+      return { lbl: ['First:', 'הראשון:'], name: rb ? L(`Seat of ${rb[0].replace(/^The /, 'the ')}`, `מקום מושב ${rb[4]}`) : b.label, where: HE ? (se ? se.nhe : b.label) : b.label }; }
+    if (b.kind === 'r') return { roll: true };
+    return { lbl: C, name: b.label || '' };
   }
   function regionCard(r) {
     const name = stateName(r), sub = WORLD ? (r.startsWith('US-') ? L('United States', 'ארצות הברית') : r.startsWith('CA-') ? L('Canada', 'קנדה') : '') : '';
-    const y = FIRST[r], what = firstWhat(r);
-    // (in a sentence: "The first was Les Institutions Beth Rivkah in Yerres, in 5706.")
-    const line = `<p class="cc-line">${y == null ? esc(L('No center on the map yet.', 'עוד אין מוסד במפה.'))
-      : FIRST_BY[r] && FIRST_BY[r].kind === 'r' ? esc(L(`Shluchim here since ${yearText(y)}, by the roll call at the Kinus HaShluchim.`, `שלוחים כאן מאז ${yearText(y)}, לפי קריאת השמות בכינוס השלוחים.`))
-      : HE ? `הראשון היה <bdi>${esc(what)}</bdi>, ${esc(inYear(y))}.` : `The first was <bdi>${esc(what)}</bdi>, in ${esc(yearText(y))}.`}</p>`;
+    const y = FIRST[r], f = y == null ? null : regionFirst(r);
+    // (its name a link to its card while it is on the map; where and when under it)
+    const first = !f ? `<p class="cc-line">${esc(L('No center on the map yet.', 'עוד אין מוסד במפה.'))}</p>`
+      : f.roll ? `<div class="cc-flagrow"><span><span class="lbl">${esc(L('Shluchim since:', 'שלוחים מאז:'))}</span> ${esc(yearText(y))}<span class="cc-at">${esc(L('By the roll call at the Kinus HaShluchim', 'לפי קריאת השמות בכינוס השלוחים'))}</span></span></div>`
+      : `<div class="cc-flagrow"><span><span class="lbl">${esc(L(f.lbl[0], f.lbl[1]))}</span> ${f.mark && markAt(f.mark, Y) > 0 ? `<button type="button" class="cc-link" data-mark="${esc(f.mark.id)}" dir="auto">${esc(f.name)}</button>` : `<bdi>${esc(f.name)}</bdi>`}`
+        + `<span class="cc-at">${esc(f.where && !f.name.includes(f.where) ? `${f.where}, ${yearText(y)}` : yearText(y))}</span></span></div>`;
     const n = DOTS.reduce((a, d) => a + (d.st === r && d.y <= Y && !(d.away && awayAt(d)) ? 1 : 0), 0);
     // (its centers by then, as the count at the top says them; none, nothing: a "0" next to a flagship's dot misleads)
     const count = n ? `<p class="cc-count">${HE ? (n === 1 ? `מוסד <b>אחד</b> עד ${esc(yearText(Y))}` : `<b>${fmt.format(n)}</b> מוסדות עד ${esc(yearText(Y))}`) : `<b>${fmt.format(n)}</b> ${n === 1 ? 'center' : 'centers'} by ${esc(yearText(Y))}`}</p>` : '';
-    return `${ccHead({ t: 'var(--tile)', title: esc(name), sub: esc(sub), big: true })}<div class="cc-body">${line}${count}</div>`;
+    return `${ccHead({ t: 'var(--tile)', title: esc(name), sub: esc(sub), big: true })}<div class="cc-body">${first}${count}</div>`;
   }
   function showOther() {
     if (!other) return;
@@ -1928,7 +1929,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   window.__growth = { setYear: (y) => setYear(y, false), setMode, setView, pick: (i) => openCard(DOTS[i]), pickSid: (sid, flag) => openPick(sid, !!flag), pickId: (id) => { const d = DOTS.find((x) => x.L.some((j) => LIST[j][0] === String(id))); if (d) openCard(d); return !!d; }, flags: () => flagList(), glReady: () => glReady && gl && gl.loaded(), map: () => gl, ready: true,
     zoomTo: (lon, lat, k) => { const q = proj([lon, lat]); d3.select(stage).call(zoom.transform, d3.zoomIdentity.translate(W / 2 - q[0] * k, H / 2 - q[1] * k).scale(k)); },
     world: WORLD, pickMark: (id) => { const m = MARK_BY.get(id); if (m) openOther({ mark: m }); return !!m; }, pickSeat: () => { const se = seatAt(Y); if (se) openOther({ seat: se }); return !!se; }, pickRegion: (r) => openOther({ region: r }),
-    first: (r) => [FIRST[r], firstWhat(r)], counts: () => $('#count').textContent, marks: () => MARKS.filter((m) => markShown(m, Y)).length };
+    first: (r) => { const f = regionFirst(r); return [FIRST[r], f && (f.roll ? 'roll call' : `${f.lbl[0]} ${f.name}, ${f.where || ''}`)]; }, counts: () => $('#count').textContent, marks: () => MARKS.filter((m) => markShown(m, Y)).length };
 })();
 </script>
 </body>
