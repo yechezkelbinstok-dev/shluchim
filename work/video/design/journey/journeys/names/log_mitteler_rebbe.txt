@@ -1,16 +1,16 @@
 == mitteler_rebbe build 1
 exit 0
 == mitteler_rebbe plan 1
-  (RUSSIAN EMPIRE: 2030 closer spots tried where it is left off)
-RUSSIAN EMPIRE: named 71 of the 73 s it is a good part of the picture; left off at 11.8-13.6s
+  (RUSSIAN EMPIRE: 5075 closer spots tried where it is left off)
+RUSSIAN EMPIRE: named 55 of the 73 s it is a good part of the picture; left off at 11.2-12.5s, 56.1-72.9s
 DUCHY OF WARSAW : not a good part of the picture anywhere
 AUSTRIA : not a good part of the picture anywhere
 PRUSSIA : not a good part of the picture anywhere
 OTTOMAN EMPIRE : not a good part of the picture anywhere
 wrote /home/user/shetachim/work/video/design/journey/journeys/names/mitteler_rebbe.json
 == mitteler_rebbe plan 2
-  (RUSSIAN EMPIRE: 2030 closer spots tried where it is left off)
-RUSSIAN EMPIRE: named 71 of the 73 s it is a good part of the picture; left off at 11.8-13.6s
+  (RUSSIAN EMPIRE: 5075 closer spots tried where it is left off)
+RUSSIAN EMPIRE: named 55 of the 73 s it is a good part of the picture; left off at 11.2-12.5s, 56.1-72.9s
 DUCHY OF WARSAW : not a good part of the picture anywhere
 AUSTRIA : not a good part of the picture anywhere
 PRUSSIA : not a good part of the picture anywhere
@@ -18,8 +18,7 @@ OTTOMAN EMPIRE : not a good part of the picture anywhere
 wrote /home/user/shetachim/work/video/design/journey/journeys/names/mitteler_rebbe.json
 == mitteler_rebbe
 exit 0
-mitteler_rebbe: 1 name fades/pops on the picture, 0 dot fades/pops
-12.78-13.08s  RUSSIAN EMPIRE (country) name 1.00->0.11 half on [plan] at 1951,988
+mitteler_rebbe: 0 name fades/pops on the picture, 0 dot fades/pops
 
 names changing size on the picture (seconds, smallest, largest):
 Lubavitch: 1.0 s, 0.82-1.30
@@ -32,5 +31,5 @@ names the route runs through (1):
 the route behind the date's or the caption's text (0):
 
 stops not named while he is there (0):
-lastnames: ["Anipoli","Belgorod","Bobruisk","Bryansk","Bychov","Chudnov","Haditch","Homel","Kharkov","Kiev","Kursk","Mezritch","Mozyr","Niezhin","Novgorod-Seversky","Ostroh","Pinsk","Polonne","RUSSIAN EMPIRE","Rechitza","Slavita","Starodub","Tchernigov","T’CHUM HAMOSHAV","UKRAINE","VOLHYNIA","Zhitomir","Zhlobin"] {"Anipoli":0,"Belgorod":1,"Bobruisk":0,"Bryansk":0,"Bychov":0,"Chudnov":0,"Haditch":0,"Homel":0,"Kharkov":1,"Kiev":1,"Kursk":0,"Mezritch":0,"Mozyr":0,"Niezhin":0,"Novgorod-Seversky":1,"Ostroh":1,"Pinsk":0,"Polonne":1,"Rechitza":1,"Slavita":0,"Starodub":1,"Tchernigov":1,"Zhitomir":1,"Zhlobin":0}
+lastnames: ["Anipoli","Belgorod","Bobruisk","Bryansk","Bychov","Chudnov","Haditch","Homel","Kharkov","Kiev","Kursk","Mezritch","Mozyr","Niezhin","Novgorod-Seversky","Ostroh","Pinsk","Polonne","Rechitza","Slavita","Starodub","Tchernigov","T’CHUM HAMOSHAV","UKRAINE","VOLHYNIA","Zhitomir","Zhlobin"] {"Anipoli":0,"Belgorod":1,"Bobruisk":0,"Bryansk":0,"Bychov":0,"Chudnov":0,"Haditch":0,"Homel":0,"Kharkov":1,"Kiev":1,"Kursk":0,"Mezritch":0,"Mozyr":0,"Niezhin":0,"Novgorod-Seversky":1,"Ostroh":1,"Pinsk":0,"Polonne":1,"Rechitza":1,"Slavita":0,"Starodub":1,"Tchernigov":1,"Zhitomir":1,"Zhlobin":0}
 Russian Empire (RUSSIAN EMPIRE/SOVIET UNION): on the picture at 37 samples, unnamed at 0: 
