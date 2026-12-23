@@ -178,3 +178,19 @@ Added after checking these notes sentence by sentence against the owner's messag
 
 The photos (14 of the film, Dec 23, 18:17-21:49 UTC) are not in the repo: it is public. They are in the chat and on this machine
 (/root/.claude/uploads/8b929c7b-b716-5996-b14d-06dc4cddbb01/); what each one shows is written in its item.
+
+# How to use these notes (the owner, Dec 23, about 22:00 UTC)
+
+"Sometimes there's an individual failure and sometimes there's a systemic failure ... Part 3 was ... a complete and total failure. So that
+probably has to be redone." "The countries was very much a systemic failure ... there were many places where they were fine ... So doing case by
+case based on what I said is not going to fix that problem. It's a systemic problem that you just need to rework." "This is ridiculous that we're
+still going through these rounds every time."
+
+So: the notes are examples of what is broken, not a list to tick off. Rework the system behind them, then use the notes as tests of it, and look for the
+same fault everywhere they did not mention. The plan put to the owner (not approved yet):
+- Country names: drop the planner (nameplan2.py) that moves a name about to suit each view. Each country gets one fixed place, its real middle, chosen
+  and looked at by eye, for as long as its borders stay the same. The name shows when that place is well inside the picture, and does not show when it is
+  not. It never moves. A route or a town in the way: the town's name gives way, not the country. Small countries get smaller type, not no name.
+- One page to approve: every country of each period with its name in place, before anything is animated.
+- Part 3: planned from the beginning on paper (what each moment shows and why), then stills, then built.
+- The same for borders, fronts, routes, speeds and captions: one method for each, checked across the whole film.
