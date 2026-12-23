@@ -1,9 +1,31 @@
-# Handoff (current as of Dec 19)
+# Handoff (current as of Dec 23)
 
 Read this whole file before doing anything. It is kept short on purpose: only what is true now. Older notes are in
 `docs/HANDOFF_HISTORY.md` (an archive, much of it out of date; this file wins where they differ).
 
 ## 0. Dec 19 (read first)
+
+### STATE Dec 23 (newest; read first)
+- **Part 1 RENDERED here** (01:35-02:45): the six pieces joined with morph_join (seams 16-22 px), work/video/design/journey/
+  {alter_rebbe,...,frierdiker_rebbe}.mp4 and film_part1.mp4 (12:26), pushed (LFS confirmed) and sent to the owner.
+  alter_rebbe.mp4 was re-encoded like the joined pieces (x264 slow crf 22, bt601) so the concat is uniform.
+- Render scripts (scratchpad): render_p1.sh / render_p1b.sh; render_p2.sh (Part 2: build + render 5 pieces, 3 workers, then
+  morph joins from frierdiker_rebbe). Local speed: ~11 s of film a minute incl. joins.
+- Owner's Dec 19 notes found lost with the old machine and now done: BRITISH MANDATE in rr1930 (cfg names; its fill in
+  Cliopatria 1929 is 'British Africa'; from 2 Aug to 26 Aug 1929, the land off the picture at both ends); Brindisi unnamed and
+  the date flash were already fixed.
+- Berlin named at any zoom in rr1930 and poland ('stops_any_zoom' in the piece; journey.py passes it, journey.html sets zmin 0).
+  In poland it still shows only from 44.8 s: before that Berlin is not one of the Rebbe's visits there (the 1933 leg is in
+  'others'), so the stop's window does not cover 1930-33. Left.
+- nameplan2.py: names whole on the picture with 16 px to spare; and a carried name (START) whose stretch fails later keeps
+  its first part (TRUNC) and must hand over within it (glide/slide), never end on the picture. Fixes POLAND vanishing at
+  rr1930 -> poland. Part 2 re-planned with it (chain_p2c), then render Part 2.
+- World (Part 3): UNITED STATES unnamed until 142 s (1977) because New York's name sits LEFT of its dot over the whole US in the
+  whole-world view (zoom 0.24); it moves right only after the camera has been to Eretz Yisroel (NY off the picture). Fix needs
+  NY's name on the right from the start (also on paris's last picture, over the start of the sea routes): owner's call.
+  Also the paris -> world seam: paris ends with UNITED STATES named, world starts without it (the morph fades it out).
+- Civil War data: civilwarmap.sovrhistory.ru has events and places only (no fronts); the ArcGIS item is one textbook
+  snapshot (Oct 1919). No day-by-day dataset found.
 
 ### NEXT SESSION, Dec 21 (read first; a NEW machine on another account)
 **Rebuild the work folder (WORK = any folder; scratchpad recommended):**
