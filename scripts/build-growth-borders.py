@@ -297,8 +297,15 @@ def atoms_of(R, partitions):
     codes in all of them are one atom. Returns [(geom, codes tuple)]."""
     if all(len(P) == 1 for P in partitions):
         return [(R, tuple(next(iter(P)) for P in partitions))]
-    lines = [R.boundary] + [g.boundary for P in partitions for g in P.values()]
-    cells = [clean(c) for c in polygonize(unary_union(lines))]
+    # (each different shape's outline once)
+    seen, lines = set(), [R.boundary]
+    for P in partitions:
+        for g in P.values():
+            h = (round(g.area, 9), tuple(round(v, 6) for v in g.bounds))
+            if h not in seen:
+                seen.add(h)
+                lines.append(g.boundary)
+    cells = [clean(c) for c in polygonize(shapely.union_all(lines, grid_size=GRID))]
     shapely.prepare(R)
     cells = [c for c in cells if not c.is_empty and R.contains(c.representative_point())]
     # (specks between two near lines go to the cell beside them)
@@ -315,13 +322,20 @@ def atoms_of(R, partitions):
             groups.append([c])    # (an island: its own cell)
         else:
             groups[j].append(c)
-    cells = [join(g) for g in groups]
+    # (a cell's code in each partition: the one its main piece's inner point is in)
+    for P in partitions:
+        for g in P.values():
+            shapely.prepare(g)
     by = defaultdict(list)
-    for c in cells:
+    for g in groups:
+        pt = g[0].representative_point()
         codes = []
         for P in partitions:
-            codes.append(max(P, key=lambda k: P[k].intersection(c).area))
-        by[tuple(codes)].append(c)
+            k = next((k for k, x in P.items() if x.covers(pt)), None)
+            if k is None:
+                k = max(P, key=lambda k: P[k].intersection(g[0]).area)
+            codes.append(k)
+        by[tuple(codes)].append(join(g))
     return [(join(cs), codes) for codes, cs in by.items()]
 
 

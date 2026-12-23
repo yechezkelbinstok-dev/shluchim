@@ -1,0 +1,249 @@
+{
+  "about": "Chabad places that are gone, for the growth map: each from the year it opened to the year it closed, with the place, the people and the source. moves: a listing of today that was somewhere else before (the dot is there until 'to', then at today's place). fixes: a listing's opening year, corrected. open: what is still being looked for. A place goes on the map only with a source for when it opened and when it closed; 'lastSeen' (with no 'to') is the last year a source shows it open, when nothing says when it closed.",
+  "places": [
+    {
+      "id": "nz-christchurch",
+      "kind": "chabad-house",
+      "name": "Chabad House of Christchurch",
+      "nameHe": "בית חב״ד קרייסטצ'רץ'",
+      "people": [
+        "Rabbi Mendel Goldstein",
+        "Mrs. Sara Goldstein",
+        "Rabbi Shmuel Friedman"
+      ],
+      "sentBy": "the Rebbe's shluchim office (Chabad of New Zealand)",
+      "place": {
+        "name": "Christchurch",
+        "nameHe": "קרייסטצ'רץ'",
+        "lat": -43.5321,
+        "lon": 172.6362
+      },
+      "from": "2008",
+      "to": "2011-02-22",
+      "fromNote": "open by May 2008: the kosher restaurant was planned 'on the first floor of the Chabad center's rented building in the city's center'",
+      "toNote": "destroyed in the earthquake of 22 Feb 2011; razed after Dec 2011; its work moved to Queenstown",
+      "sources": [
+        "https://www.lubavitch.com/chabad-to-open-kosher-restaurant-in-christchurch-nz/",
+        "https://www.algemeiner.com/2011/02/22/4849/",
+        "https://jwire.com.au/chabad-nz-to-quit-christchurch"
+      ],
+      "quote": "J-Wire, 25 Dec 2011: 'The South Island Chabad House based in Christchurch will be razed and its operations will be temporarily relocated \"in the very near future\" to Queenstown.'"
+    },
+    {
+      "id": "it-ladispoli",
+      "kind": "chabad-house",
+      "name": "Chabad House of Ladispoli, for the emigrants from the Soviet Union",
+      "nameHe": "בית חב״ד לאדיספולי, למהגרים מברית המועצות",
+      "people": [
+        "Rabbi Hirsch Rabiski"
+      ],
+      "place": {
+        "name": "Ladispoli",
+        "nameHe": "לאדיספולי",
+        "lat": 41.9539,
+        "lon": 12.0745
+      },
+      "from": "1984",
+      "to": "1991",
+      "fromNote": "listed in the 1984 Jewish Directory and Almanac: 'Chabad, Via Genova 26, Ladispoli'",
+      "toNote": "the emigrants' transit through Italy ended; Chabad.org: 'until the fall of the Soviet Union in 1991'",
+      "sources": [
+        "work/founding-years/olddir/almanac-1984.tsv",
+        "https://www.jta.org/archive/in-ladispoli-mayor-is-worried-about-the-influx-of-soviet-jews",
+        "https://www.chabad.org/library/article_cdo/aid/3824808/jewish/Overview-Underground-Aid-Aboveground-Inspiration.htm"
+      ],
+      "quote": "JTA, 1989: the Lubavitch movement dedicated a new center for immigrants in Ladispoli, directed by Rabbi Hirsch Rabiski, himself an immigrant from the Soviet Union.",
+      "revisit": "The rabbi's name and the end year: check the Chabad.org overview article itself."
+    },
+    {
+      "id": "dk-copenhagen-chaikin",
+      "kind": "shlichus",
+      "name": "Rabbi Azriel Chaikin, the Rebbe's shliach in Denmark",
+      "nameHe": "הרב עזריאל חייקין, שליח הרבי בדנמרק",
+      "people": [
+        "Rabbi Azriel Chaikin"
+      ],
+      "sentBy": "the Rebbe",
+      "place": {
+        "name": "Copenhagen",
+        "nameHe": "קופנהגן",
+        "lat": 55.6761,
+        "lon": 12.5683
+      },
+      "from": "1958",
+      "to": "1968",
+      "fromNote": "sent in 1958 to run the Beth HaTalmud Yeshurun yeshiva in Copenhagen; a year later the community made him its chief rabbi, for ten years",
+      "toNote": "in 1968 he became the rabbi of Brussels",
+      "sources": [
+        "https://he.wikipedia.org/wiki/%D7%A2%D7%96%D7%A8%D7%99%D7%90%D7%9C_%D7%97%D7%99%D7%99%D7%A7%D7%99%D7%9F",
+        "https://en.wikipedia.org/wiki/Azriel_Chaikin",
+        "https://chabadinfo.com/?p=383400"
+      ],
+      "quote": "Hebrew Wikipedia: 'ב-1958, הרבי מלובביץ' הציע לרב חייקין לשמש כשליח בדנמרק לנהל שם ישיבה, את בית התלמוד ישורון בקופנהגן, עבור יהודי סקנדינביה. שנה לאחר מכן הקהילה היהודית בקופנהגן הציעה לו להתמנות לרב ראשי, תפקיד בו שימש במשך עשור.'",
+      "note": "He ran the Beth HaTalmud Yeshurun yeshiva and was chief rabbi of Copenhagen.",
+      "noteHe": "ניהל את ישיבת בית התלמוד ישורון, ורב ראשי של קופנהגן."
+    },
+    {
+      "id": "be-brussels-chaikin",
+      "kind": "shlichus",
+      "name": "Rabbi Azriel Chaikin, rabbi of Brussels",
+      "nameHe": "הרב עזריאל חייקין, רב העיר בריסל",
+      "people": [
+        "Rabbi Azriel Chaikin"
+      ],
+      "sentBy": "the Rebbe",
+      "place": {
+        "name": "Brussels",
+        "nameHe": "בריסל",
+        "lat": 50.8467,
+        "lon": 4.3525
+      },
+      "from": "1968",
+      "to": "2008",
+      "fromNote": "rabbi of Brussels and av beis din from 1968; chief rabbi of Belgium from 1992",
+      "toNote": "chief rabbi of Ukraine 2003 to May 2008, then moved to Crown Heights",
+      "sources": [
+        "https://he.wikipedia.org/wiki/%D7%A2%D7%96%D7%A8%D7%99%D7%90%D7%9C_%D7%97%D7%99%D7%99%D7%A7%D7%99%D7%9F",
+        "https://en.wikipedia.org/wiki/Azriel_Chaikin"
+      ],
+      "quote": "'ב-1968 מונה לרב העיר בריסל ... ב-1992 היה לרבה הראשי של בלגיה.'"
+    },
+    {
+      "id": "tn-djerba-yeshiva",
+      "kind": "yeshiva",
+      "name": "Oholei Yosef Yitzchak Lubavitch yeshiva, Djerba",
+      "nameHe": "ישיבת אהלי יוסף יצחק ליובאוויטש, ג'רבה",
+      "people": [
+        "Rabbi Nissan Pinson"
+      ],
+      "sentBy": "the Rebbe",
+      "place": {
+        "name": "Djerba",
+        "nameHe": "ג'רבה",
+        "lat": 33.8076,
+        "lon": 10.8451
+      },
+      "from": "1960",
+      "lastSeen": "1962",
+      "fromNote": "Rabbi Pinson was sent to Tunisia on 11 Teves 5720 and began in Djerba; in Adar 5720 he first met Rabbi Matzliach Mazuz there",
+      "toNote": "about 200 students at the end of 5722",
+      "sources": [
+        "https://chabadpedia.co.il/index.php/%D7%AA%D7%95%D7%A0%D7%99%D7%A1%D7%99%D7%94",
+        "https://www.hamichlol.org.il/%D7%A8%D7%91%D7%99_%D7%A0%D7%99%D7%A1%D7%9F_%D7%A4%D7%99%D7%A0%D7%A1%D7%95%D7%9F"
+      ],
+      "quote": "Chabadpedia: 'הרב ניסן פינסון כאשר הגיע ממרוקו למדינת תוניסיה, פתח את הפעילות שלו בעיר ג'רבא ... הרב פינסון הקים ישיבה בבית כנסת גדול'; 'מלבד הישיבה בג'רבא שמנתה אז כ-200 תלמידים'.",
+      "revisit": "When the Djerba yeshiva closed."
+    },
+    {
+      "id": "tn-tunis-yeshiva",
+      "kind": "yeshiva",
+      "name": "Oholei Yosef Yitzchak Lubavitch yeshiva, Tunis",
+      "nameHe": "ישיבת אהלי יוסף יצחק ליובאוויטש, תוניס",
+      "people": [
+        "Rabbi Nissan Pinson"
+      ],
+      "sentBy": "the Rebbe",
+      "place": {
+        "name": "Tunis",
+        "nameHe": "תוניס",
+        "lat": 36.8065,
+        "lon": 10.1815
+      },
+      "from": "1962-01-16",
+      "lastSeen": "1962",
+      "fromNote": "founded 11 Shevat 5722 at 13 rue Bertholon; about fifty students by the end of 5722; Rabbi Meir Mazuz taught there",
+      "sources": [
+        "https://chabadpedia.co.il/index.php/%D7%AA%D7%95%D7%A0%D7%99%D7%A1%D7%99%D7%94",
+        "https://www.lubavitch.com/while-tunisian-jewry-dwindles-many-recall-a-leader-with-love-and-awe/"
+      ],
+      "quote": "Chabadpedia: 'וביום י\"א שבט הקים הרב פינסון את 'אהלי יוסף יצחק ליובאוויטש' ברחוב בירטולון 13 ... ולקראת סוף שנת תשכ\"ב מנתה הישיבה כחמישים תלמידים'.",
+      "revisit": "When it closed. Lubavitch.com, 2007: the Tunis schools had 300 students at their peak."
+    },
+    {
+      "id": "tn-tunis-beis-rivkah",
+      "kind": "school",
+      "name": "Beis Rivkah girls' school, Tunis",
+      "nameHe": "בית רבקה, תוניס",
+      "people": [
+        "Rabbi Nissan Pinson"
+      ],
+      "sentBy": "the Rebbe",
+      "place": {
+        "name": "Tunis",
+        "nameHe": "תוניס",
+        "lat": 36.8065,
+        "lon": 10.1815
+      },
+      "from": "1961-12",
+      "lastSeen": "1962",
+      "fromNote": "founded in the winter of 5722; the farbrengen of 10 Shevat 5722 was held in it",
+      "sources": [
+        "https://chabadpedia.co.il/index.php/%D7%AA%D7%95%D7%A0%D7%99%D7%A1%D7%99%D7%94"
+      ],
+      "quote": "Chabadpedia: 'בחורף תשכ\"ב ייסד בית רבקה בעיר תוניס'.",
+      "revisit": "When it closed."
+    }
+  ],
+  "moves": [
+    {
+      "listing": "118117",
+      "name": "Chabad of Chevel Azza",
+      "before": [
+        {
+          "place": {
+            "name": "Neve Dekalim",
+            "nameHe": "נווה דקלים",
+            "lat": 31.3567,
+            "lon": 34.275
+          },
+          "to": "2005-08-17"
+        }
+      ],
+      "people": [
+        "Rabbi Yigal Kirshenzaft",
+        "Mrs. Tzipora Kirshenzaft"
+      ],
+      "sentBy": "the Rebbe",
+      "note": "The Chabad house of Gush Katif, in Neve Dekalim, until the evacuation of August 2005; since then in Nitzan. Sent by the Rebbe after the evacuation of Yamit.",
+      "sources": [
+        "https://lubavitch.com/three-years-later-israels-evacuees-dodge-rockets-long-to-return",
+        "https://www.chabad.org/news/article_cdo/aid/620448/jewish/Books-on-Wheels.htm"
+      ],
+      "quote": "Lubavitch.com: 'Rabbi Yigal Kirschnzaft of Nitsan who was the Chabad representative in Gush Katif since 1982'. Chabad.org (2008): 'Rabbi Yigal and Tzipora Kirshnzaft – who arrived in the now non-existent Neve Dekalim 25 years ago'."
+    }
+  ],
+  "fixes": [
+    {
+      "listing": "117877",
+      "name": "Chabad Lubavitch of Tunisia",
+      "from": "1960-01-10",
+      "was": 1951,
+      "why": "Rabbi Nissan Pinson was sent to Tunisia on 11 Teves 5720; nothing puts Chabad in Tunisia in 1951 (Rabbi Binyomin Gorodetsky's visits began in 5712).",
+      "sources": [
+        "https://www.hamichlol.org.il/%D7%A8%D7%91%D7%99_%D7%A0%D7%99%D7%A1%D7%9F_%D7%A4%D7%99%D7%A0%D7%A1%D7%95%D7%9F",
+        "https://chabadpedia.co.il/index.php/%D7%AA%D7%95%D7%A0%D7%99%D7%A1%D7%99%D7%94"
+      ],
+      "quote": "Hamichlol: 'ומאוחר יותר, בי\"א בטבת ה'תש\"כ נשלח לתוניסיה'."
+    },
+    {
+      "listing": "118117",
+      "name": "Chabad of Chevel Azza",
+      "from": "1982",
+      "was": 1983,
+      "why": "Lubavitch.com: the Chabad representative in Gush Katif since 1982.",
+      "sources": [
+        "https://lubavitch.com/three-years-later-israels-evacuees-dodge-rockets-long-to-return"
+      ]
+    }
+  ],
+  "open": [
+    "Yamit: was there a Chabad house before the evacuation of April 1982 (Rabbi Kirshenzaft lived there)?",
+    "The Tomchei Tmimim branch opened in Neve Dekalim in 2005, before the evacuation: its month and source.",
+    "Laos: Rabbi Shalom Ber and Tehila Marzel, 2006 to 2008 (JTA 25 Aug 2006; Chabad.org 2017): which town.",
+    "Queenstown: Rabbi Shmuel Koppel, from 2011; not among today's listings: when it closed.",
+    "Wellington, 1984: 'Lubavitch, 43 Thompson Street' in the 1984 almanac: who, and when.",
+    "Panama: Rabbi Zushe Wilhelm left in March 1988; who was at Beth El after him.",
+    "Iran: Rabbis Sholom Ber Hecht and Hertzel Illulian went in 1978 on a Merkos visit, not a posting.",
+    "Djerba and the Tunis schools: when each closed."
+  ]
+}
