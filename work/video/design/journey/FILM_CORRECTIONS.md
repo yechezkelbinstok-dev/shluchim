@@ -59,3 +59,9 @@ comes, in the owner's own words, with the film and the time, and is pushed befor
 The owner had just thought of one more thing at the end of this message and did not say what: ask.
 
 "You made up stuff I never said ... I don't even know how much you should trust the document anymore."
+
+55. (Photo 21:03 UTC, Part 2 ~3:20-3:35, over Estonia, Latvia and Pskov.) "What the hell is that border gore in that link between Estonia
+    and the Soviet Union?" Seen in the photo: two different border lines drawn over each other from Narva down through Lake Peipus,
+    making closed loops and a green box at the lake's north end and in the lake, and another tangle at the lake's south end by
+    Pskov; Latvia's border with the Soviet Union in straight pieces. The same place as item 25, worse here. One border, the real
+    one, once.
