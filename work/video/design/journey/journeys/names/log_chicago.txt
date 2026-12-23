@@ -2,11 +2,11 @@
 exit 0
 == chicago plan 1
   (UNITED STATES: 1656 closer spots tried where it is left off)
-UNITED STATES: named 27 of the 39 s it is a good part of the picture; left off at 0.0-11.9s
+UNITED STATES: named 27 of the 39 s it is a good part of the picture; left off at 0.0-12.0s
 wrote /home/user/shetachim/work/video/design/journey/journeys/names/chicago.json
 == chicago plan 2
   (UNITED STATES: 1656 closer spots tried where it is left off)
-UNITED STATES: named 27 of the 39 s it is a good part of the picture; left off at 0.0-11.9s
+UNITED STATES: named 27 of the 39 s it is a good part of the picture; left off at 0.0-12.0s
 wrote /home/user/shetachim/work/video/design/journey/journeys/names/chicago.json
 == chicago
 exit 0
