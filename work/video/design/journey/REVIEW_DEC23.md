@@ -22,3 +22,12 @@ Times are in the film named. Status: open until fixed and checked in a render.
    (the owner will check another player too). Measured: 5.8 s, zoom 2.39 -> 0.64, pans to 230 px/s. Check this one for
    shimmer in the terrain and thin lines while zooming out (that looks glitchy even with smooth frames). (open)
 7. **Pace overall: "a little too fast"**, not slow, just a bit slower than now (with item 5's uniform pace). (open)
+8. **Part 1, 3:14-3:46** (the Alter Rebbe in Peterburg, 1798): RUSSIAN EMPIRE runs over Lake Ladoga; bad placement.
+   Cause: nameplan2.py has no check for lakes (a lake inside a country counts as its land). The same view at 4:05-4:21
+   has the name on open land south-east of Peterburg (screen 1250,683): use that. Add lakes to the planner as places a
+   name may not stand, then check every country name in all three films for water under it. (open)
+
+Asked, no answer yet:
+- Part 1, 2:42: POLAND–LITHUANIA stays up about a second after Poland's last land is gone. Take it off with the land?
+
+Taken back by the owner: PRUSSIA off centre at Part 1, 2:42 (the camera pans right after; leave it).
