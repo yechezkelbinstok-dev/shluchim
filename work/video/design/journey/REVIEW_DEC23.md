@@ -41,6 +41,13 @@ Times are in the film named. Status: open until fixed and checked in a render.
    gets the spot nearest the middle of the country in that view; between two views the name fades out as the camera starts
    to move and in at the new spot, never sliding across the map (the owner's 3:17 am note). Look for every wide view that
    keeps a close view's spot, in all three films. (open)
+12. **Part 1, 4:45-4:47** (Napoleon invades, 24-26 June 1812, above the Duchy of Warsaw): the front is jumpy as it starts.
+   Seen frame by frame: (a) a small patch with a broken bit of outline sits by itself at the Duchy's north-west corner
+   from 4:45.0 to 4:46.2; (b) at 4:46.3-4:46.5 it shoots up into a hump, a second bit of line shows above the Duchy, and
+   the two pieces snap together along its north edge in about 0.2 s; (c) the main piece changes shape as it grows (sliver,
+   sharp point, rounded, then square-cornered at the bottom). Make it one even shape that grows smoothly from the border,
+   its outline whole on every frame (zones1812.py). This morning's check covered only names that move, not the fronts:
+   go through every front frame by frame, 1812 (to the end), 1915, 1939 and 1940. (open)
 
 Asked, no answer yet:
 - Part 1, 2:42: POLAND–LITHUANIA stays up about a second after Poland's last land is gone. Take it off with the land?
