@@ -81,6 +81,11 @@ Times are in the film named. Status: open until fixed and checked in a render.
    Bezpalov, served over 30 years until 5676, so from about 1885 at the latest; in 5651 (1891) chassidim proposed that the
    Rashab move to Kremenchug, Poltava or Tchernigov. Never put in CHABAD_TOWNS, though the owner named it on Dec 20: add it
    from about 1885 (on screen in rashab, 9:12), with the start off the picture; look into Tchernigov for the same years. (open)
+17. **Part 1, 6:34-6:37** (1827, Homel to Haditch): the Mitteler Rebbe's way there should go through Niezhin, as his way back
+   does (the owner's reasoning; the sources name no road). It is on the same road already but passes 5.7 km beside the town's
+   dot, while the way back goes right to it. Route the way there through Niezhin itself, with no stop (the owner, Dec 19: no
+   stops on the way to Haditch); the 1813 leg Haditch to Shklov (5:50) misses it by the same 5.7 km: the same. Then look for
+   other legs whose line passes just beside a named town on their road, in all three films. (open)
 
 Asked, no answer yet:
 - Part 1, 2:42: POLAND–LITHUANIA stays up about a second after Poland's last land is gone. Take it off with the land?
