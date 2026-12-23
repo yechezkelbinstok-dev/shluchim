@@ -310,6 +310,11 @@ def history(records, shapes):
     return out
 
 
+# a seat on a border, its country by hand: Liadi is in Belarus, on the Mereya, the border with Russia, and the map's
+# border runs west of veyadata's point for it
+SEAT_REGION = {'Liadi': 'BLR'}
+
+
 def seats(lives, shapes):
     """Where each Rebbe sat while he led: (from, to, name, name in Hebrew, lon, lat, who, region)."""
     out = []
@@ -323,7 +328,7 @@ def seats(lives, shapes):
                 continue
             pl = s['place']
             name = pl.get('label') or ('770 Eastern Parkway' if '770' in (pl.get('name') or '') else pl.get('name'))
-            out.append([a, '' if r['id'] == 'the-rebbe' else b, name, pl.get('name_he') or '', pl['lon'], pl['lat'], r['id'], shapes.region(pl['lon'], pl['lat'])])
+            out.append([a, '' if r['id'] == 'the-rebbe' else b, name, pl.get('name_he') or '', pl['lon'], pl['lat'], r['id'], SEAT_REGION.get(name) or shapes.region(pl['lon'], pl['lat'])])
     out.sort()
     return out
 

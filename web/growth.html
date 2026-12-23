@@ -135,45 +135,33 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
 #card .close { appearance: none; border: 0; background: transparent; color: var(--muted); width: 26px; height: 26px; border-radius: 13px; cursor: pointer; display: grid; place-items: center; flex: none; }
 #card .close svg { width: 16px; height: 16px; fill: currentColor; }
 #card.hc { padding: 10px 12px; font-size: 14px; line-height: 1.4; }
-#card.hc.world { border-color: var(--accent); box-shadow: var(--shadow), 0 0 0 1px var(--accent); }
 #card.hc .close { position: absolute; top: 6px; inset-inline-end: 6px; z-index: 2; display: grid; place-items: center; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--ink); cursor: pointer; }
 #card.hc .close:hover { background: var(--accent-soft); }
 #card.hc h2 { margin: 0 0 4px; margin-inline-end: 22px; font: 700 16px/1.25 var(--font); text-wrap: balance; }
 #card.hc p, #card .meta { margin: 0; color: var(--muted); font-size: 13px; }
 #card.hc a { color: var(--accent); font-size: 13px; }
-#card.hc .kicker { display: block; margin-bottom: 2px; color: var(--muted); font: 600 10px var(--font); letter-spacing: .08em; text-transform: uppercase; }
-#card.hc .kicker-world { color: var(--accent); font-weight: 700; }
-#card.world .kicker-world { font-size: 14px; letter-spacing: .06em; margin-bottom: 2px; }
-:root[lang="he"] #card.hc .kicker { letter-spacing: 0; }
 #card.hc h2.honor-h { font-size: 30px; line-height: 1.1; margin-bottom: 6px; }
 #card.hc h2.honor-m { font-size: 22px; line-height: 1.15; margin-bottom: 5px; }
-/* the Rebbeim's towns, as on the main map: "Seat of the Rebbeim" under a short gold rule, and the Rebbeim as a timeline */
-#card.hc .hc-sub { margin: 0; color: var(--muted); font: 500 13.5px/1.35 var(--font); }
-#card.hc .hc-sub::before { content: ''; display: block; width: 30px; height: 2px; margin: 8px 0 7px; border-radius: 2px; background: var(--honor-line); }
-#card.hc .hc-label { margin: 0 0 10px; color: var(--muted); font: 700 10.5px/1.2 var(--font); letter-spacing: .09em; text-transform: uppercase; }
-:root[lang="he"] #card.hc .hc-label { font-size: 12.5px; letter-spacing: 0; }
-#card.hc ol.tl { list-style: none; margin: 0; padding: 0; display: block; }
-#card.hc ol.tl > li { display: block; position: relative; padding-inline-start: 22px; padding-bottom: 12px; }
-#card.hc ol.tl > li:last-child { padding-bottom: 2px; }
-#card.hc ol.tl > li::before { content: ''; position: absolute; inset-inline-start: 1px; top: 5px; width: 11px; height: 11px; box-sizing: border-box; border-radius: 50%; border: 2px solid var(--honor-line); background: var(--panel); }
-#card.hc ol.tl > li:not(:last-child)::after { content: ''; position: absolute; inset-inline-start: 6px; top: 20px; bottom: -1px; width: 1px; background: var(--panel-line); }
-#card.hc ol.tl > li.has-pic { display: flex; flex-direction: row; align-items: flex-start; gap: 11px; }
-#card.hc ol.tl > li.has-pic .tl-txt { flex: 1; min-width: 0; }
-#card.hc .tl-name { display: block; color: var(--ink); font: 700 16px/1.3 var(--font); }
-#card.hc .tl-sub { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-top: 1px; color: var(--muted); font: 400 13px/1.3 var(--font); }
-#card.hc .tl-when { flex: none; color: var(--honor); font: 600 12.5px/1.3 var(--font); font-variant-numeric: tabular-nums; }
-#card.hc .hc-head { margin: -10px -12px 12px; padding: 13px 14px 12px; border-bottom: 1px solid var(--panel-line); border-radius: 9px 9px 0 0; background: linear-gradient(180deg, var(--honor-soft), var(--panel) 92%); }
-#card.hc .hc-head .kicker { padding-inline-end: 22px; color: var(--honor); font-weight: 700; margin-bottom: 3px; }
+/* a plain line under a title */
+#card.hc .hc-sub { margin: 4px 0 0; color: var(--muted); font: 500 13.5px/1.35 var(--font); }
+/* the Rebbeim at one of their towns: a plain list, each with his portrait, his name and his years there */
+#card.hc ul.rb-list { list-style: none; margin: 0; padding: 0; }
+#card.hc ul.rb-list > li { display: flex; align-items: center; gap: 12px; padding: 9px 0; }
+#card.hc ul.rb-list > li:first-child { padding-top: 0; }
+#card.hc ul.rb-list > li + li { border-top: 1px solid var(--panel-line); }
+#card.hc .rb-list .rb-txt { flex: 1; min-width: 0; }
+#card.hc .rb-name { display: block; color: var(--ink); font: 700 15.5px/1.3 var(--font); }
+#card.hc .rb-sub { display: flex; justify-content: space-between; gap: 10px; margin-top: 1px; color: var(--muted); font-size: 13px; line-height: 1.3; }
+#card.hc .rb-when { flex: none; color: var(--ink); font-variant-numeric: tabular-nums; }
+#card.hc .hc-head { margin: -10px -12px 12px; padding: 13px 14px 12px; border-bottom: 1px solid var(--panel-line); border-radius: 9px 9px 0 0; background: var(--honor-soft); }
 #card.hc .hc-head h2 { margin-bottom: 0; letter-spacing: -.01em; }
 #card.hc .rebbe { margin: 4px 0 2px; color: var(--ink); font: 700 18px/1.25 var(--font); }
 #card.hc .rebbe .role { white-space: nowrap; font-weight: 600; color: var(--muted); }
 #card.hc .rebbe.sm { font-size: 15.5px; }
 #card.hc .rebbe .hon { white-space: nowrap; }
 :root:not([lang="he"]) #card.hc .rebbe .hon { font-size: .88em; }
-#card.hc .rb-pic { flex: none; display: block; width: var(--w, 50px); aspect-ratio: 4 / 5; box-sizing: border-box; padding: 3px; border-radius: 2px;
-  background: linear-gradient(135deg, #f7e8bb 0%, #c99e47 24%, #f2d998 46%, #9b7428 72%, #dcbb6e 100%);
-  box-shadow: 0 2px 6px -1px rgba(60, 40, 8, .45), inset 0 0 0 1px rgba(255, 244, 210, .55); }
-#card.hc .rb-pic img { display: block; width: 100%; height: 100%; object-fit: cover; box-shadow: 0 0 0 1px rgba(70, 48, 10, .7); }
+#card.hc .rb-pic { flex: none; display: block; width: var(--w, 50px); aspect-ratio: 4 / 5; overflow: hidden; border-radius: 3px; border: 1px solid var(--panel-line); }
+#card.hc .rb-pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
 #card.hc .rebbe-row { display: flex; flex-direction: row; align-items: center; gap: 12px; margin: 4px 0 2px; }
 #card.hc .rebbe-row .rebbe { margin: 0; }
 #card.hc .rebbe-row.under { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--panel-line); }
@@ -182,13 +170,11 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
 #card.hc .hc-city { margin-top: 10px; }
 #card.hc .foot { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--panel-line); }
 #card.hc .cc-head { --t: var(--tile); position: relative; display: flex; align-items: center; gap: 13px; margin: -10px -12px 0; padding: 14px; border-radius: 9px 9px 0 0;
-  background: var(--tile); background: linear-gradient(150deg, color-mix(in srgb, var(--t) 52%, var(--panel)) 0%, color-mix(in srgb, var(--t) 18%, var(--panel)) 100%);
+  background: var(--tile); background: color-mix(in srgb, var(--t) 30%, var(--panel));
   border-bottom: 1px solid color-mix(in srgb, var(--t) 45%, var(--panel-line)); }
 #card.hc .cc-htext { flex: 1; min-width: 0; padding-inline-end: 22px; }
-#card.hc .cc-kick { margin: 0 0 4px; color: color-mix(in srgb, var(--ink) 58%, transparent); font: 700 10px/1.35 var(--font); letter-spacing: .09em; text-transform: uppercase; }
-:root[lang="he"] #card.hc .cc-kick { font-size: 11px; letter-spacing: 0; }
-#card.hc .cc-kick.flag { color: var(--accent); }
-#card.hc .cc-kick.mark { color: var(--mark); }
+#card.hc .cc-kick { margin: 3px 0 0; color: var(--muted); font-size: 13px; line-height: 1.35; }
+#card.hc .cc-line { margin: 10px 0 0; color: var(--ink); font-size: 13.5px; line-height: 1.45; }
 #card.hc .cc-desc { margin: 4px 0 0; color: var(--ink); font-size: 13px; line-height: 1.45; }
 #card.hc .cc-more summary { width: fit-content; margin-top: 3px; color: var(--accent); font: 600 12.5px var(--font); cursor: pointer; }
 #card.hc .cc-link { appearance: none; border: 0; padding: 0; background: none; color: var(--accent); font: inherit; text-align: start; cursor: pointer; }
@@ -220,7 +206,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   box-shadow: 0 0 0 2px var(--panel), 0 0 0 3.5px color-mix(in srgb, var(--t, var(--tile)) 75%, var(--ink) 25%), 0 2px 6px rgba(0,0,0,.18); }
 #card.hc .cc-person.big .cc-ph { width: 66px; height: 66px; }
 #card.hc .cc-ptext { min-width: 0; }
-#card.hc .cc-ptext .lbl { display: block; margin-bottom: 1px; color: var(--muted); font: 700 10px/1.4 var(--font); letter-spacing: .08em; text-transform: uppercase; }
+#card.hc .cc-ptext .lbl { display: block; margin-bottom: 1px; color: var(--muted); font: 600 12.5px/1.4 var(--font); }
 :root[lang="he"] #card.hc .cc-ptext .lbl { font-size: 11px; letter-spacing: 0; }
 #card.hc .cc-ptext b { display: block; color: var(--ink); font: 600 14.5px/1.25 var(--font); }
 #card.hc .cc-person.big .cc-ptext b { font-size: 16px; }
@@ -236,7 +222,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   box-shadow: 0 0 0 2px var(--panel), 0 1px 4px rgba(0,0,0,.22); }
 #card.hc .cc-hive img.hd { box-shadow: 0 0 0 2px var(--panel), 0 0 0 3.5px color-mix(in srgb, var(--t) 75%, var(--ink) 25%), 0 1px 4px rgba(0,0,0,.22); }
 #card.hc .cc-vtext { min-width: 0; }
-#card.hc .cc-vtext > .lbl { display: block; margin-bottom: 1px; color: var(--muted); font: 700 10px/1.4 var(--font); letter-spacing: .08em; text-transform: uppercase; }
+#card.hc .cc-vtext > .lbl { display: block; margin-bottom: 1px; color: var(--muted); font: 600 12.5px/1.4 var(--font); }
 :root[lang="he"] #card.hc .cc-vtext > .lbl { font-size: 11px; letter-spacing: 0; }
 #card.hc .cc-vtext > b { display: block; color: var(--ink); font: 600 16px/1.25 var(--font); }
 #card.hc .cc-vtext > .pos { display: block; margin-top: 1px; color: var(--muted); font-size: 12.5px; font-variant-numeric: tabular-nums; }
@@ -246,7 +232,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
 #card.hc .cc-vaad:has(details.vaad[open]) { align-items: flex-start; }
 #card.hc .cc-vaad:has(details.vaad[open]) .cc-hive { display: none; }
 #card.hc .cc-vaad:has(details.vaad[open]) .cc-vtext { flex: 1; }
-#card.hc details.vaad .vm-lbl { display: block; color: var(--muted); font: 700 10px/1.4 var(--font); letter-spacing: .08em; text-transform: uppercase; }
+#card.hc details.vaad .vm-lbl { display: block; color: var(--muted); font: 600 12.5px/1.4 var(--font); }
 :root[lang="he"] #card.hc details.vaad .vm-lbl { font-size: 11px; letter-spacing: 0; }
 #card.hc details.vaad ul { display: grid; gap: 8px; margin: 10px 0 2px; padding: 0; list-style: none; }
 #card.hc details.vaad li.vm { display: flex; flex-direction: row; align-items: center; gap: 10px; color: var(--ink); animation: vm-in .2s ease-out both; }
@@ -269,7 +255,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
 #card.hc .cc-headrow .pos { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 #card.hc .cc-vline { margin-top: 11px; }
 #card.hc .cc-grp { margin: 0 0 8px; }
-#card.hc .cc-grp .lbl { color: var(--muted); font: 700 10px/1.4 var(--font); letter-spacing: .08em; text-transform: uppercase; }
+#card.hc .cc-grp .lbl { color: var(--muted); font: 600 12.5px/1.4 var(--font); }
 :root[lang="he"] #card.hc .cc-grp .lbl { font-size: 11px; letter-spacing: 0; }
 #card.hc .cc-grp .pos { color: var(--muted); font-size: 12.5px; }
 #card.hc .cc-grp ~ .cc-people + .cc-people { margin-top: 7px; }
@@ -279,7 +265,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
 #card.hc .cc-count b { color: var(--ink); }
 /* a center's card: its header as on the main map; who ran it, year by year, down a line (each year at its dot; today's
    staff last; what came after the year on the map faded) */
-#card.hc .cc-crumb { margin: 0 0 3px; color: color-mix(in srgb, var(--ink) 60%, transparent); font-size: 11.5px; line-height: 1.35; }
+#card.hc .cc-crumb { margin: 3px 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.35; }
 #card.hc .cc-row { padding: 12px 0; }
 #card.hc .cc-row + .cc-row { border-top: 1px solid var(--panel-line); }
 #card.hc .cc-row:first-child { padding-top: 0; }
@@ -292,13 +278,9 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
 #card.hc .tl li:last-child { padding-bottom: 0; }
 #card.hc .tl .y { color: var(--ink); font: 700 12.5px/1.5 var(--font); font-variant-numeric: tabular-nums; text-align: end; white-space: nowrap; }
 #card.hc .tl .t { position: relative; min-width: 0; color: var(--ink); font-size: 13.5px; line-height: 1.45; overflow-wrap: anywhere; }
-#card.hc .tl .t::before { content: ''; position: absolute; z-index: 1; inset-inline-start: calc(var(--gap) / -2 - 4px); top: 6px; width: 8px; height: 8px; border-radius: 50%;
-  background: var(--accent); box-shadow: 0 0 0 2.5px var(--panel); }
-#card.hc .tl li:not(:last-child) .t::after { content: ''; position: absolute; inset-inline-start: calc(var(--gap) / -2 - .75px); top: 10px; bottom: -19px; width: 1.5px; background: var(--panel-line); }
 #card.hc .tl .t .lbl { color: var(--muted); }
 #card.hc .tl .t b { font-weight: 600; }
 #card.hc .tl li.today .y { color: var(--accent); }
-#card.hc .tl li.today .t::before { background: var(--panel); box-shadow: 0 0 0 2.5px var(--panel), inset 0 0 0 2px var(--accent); }
 #card.hc .tl li.later { opacity: .45; }
 #card.hc .tl .person { margin: 0; color: var(--ink); font-weight: 600; }
 #card.hc .tl .person .meta { font-weight: 400; }
@@ -712,7 +694,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   const flagName = (sid, f) => { const c = isNow(sid, f) && centerOf(f); return c ? cName(c) : (HE && f.nameHe) || f.name || f.where; };
   const flagCity = (sid, f) => { const c = isNow(sid, f) && centerOf(f), city = c ? c.city : f.city; return city ? (HE && ((!c && f.cityHe) || (he && he.cities && he.cities[city]))) || city : ''; };
   const yearsOf = (from, to) => (from == null ? '' : to != null ? `${yearText(from)}–${yearText(to)}` : L(`Since ${yearText(from)}`, `מאז ${yearText(from)}`));
-  const ccHead = ({ t, kick = '', title, sub = '', big = false, act = '' }) => `<header class="cc-head" style="--t:${t}"><div class="cc-htext">${kick}<h2 class="cc-title${big ? ' big' : ''}">${title}</h2>${
+  const ccHead = ({ t, kick = '', title, sub = '', big = false, act = '' }) => `<header class="cc-head" style="--t:${t}"><div class="cc-htext"><h2 class="cc-title${big ? ' big' : ''}">${title}</h2>${kick}${
     act ? `<div class="cc-subrow">${sub ? `<p class="cc-sub">${sub}</p>` : ''}${act}</div>` : sub ? `<p class="cc-sub">${sub}</p>` : ''}</div></header>`;
   const personRow = ({ ini, name, pos = '', t, label = '', big = false, photo = '' }) => {
     const txt = `<span class="cc-ptext">${label ? `<span class="lbl">${label}</span>` : ''}<b>${name}</b>${pos ? `<span class="pos">${esc(pos)}</span>` : ''}</span>`;
@@ -764,17 +746,21 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
       }
     }
     // (no chabad.org link on 770's card: owner, Nov 8)
-    return `<header class="hc-head"><span class="kicker kicker-world">${L('World Headquarters', 'המטה העולמי')}</span><h2 class="honor-h">${esc(c ? cName(c) : L('Chabad Lubavitch Headquarters', 'בית אגודת חסידי חב״ד'))}</h2></header>${rows.join('')}${
+    return `<header class="hc-head"><h2 class="honor-h">${esc(c ? cName(c) : L('Chabad Lubavitch Headquarters', 'בית אגודת חסידי חב״ד'))}</h2><p class="hc-sub">${L('World Headquarters', 'המטה העולמי')}</p></header>${rows.join('')}${
       c && c.city ? `<p class="hc-city">${esc(cCity(c))}</p>` : ''}<div class="foot"><span class="meta">${esc(nameOf(sid, Y))}</span></div>`;
   }
   // a flagship: its shetach's colour, "<shetach> flagship center" and its years there, its name, what it is and where, its
   // page; the head that year
   function flagCard(sid, Y) {
     const f = flagAt(sid, Y), c = centerOf(f), t = colourOf(sid, Y), h = headAt(sid, Y), sp = flagSpan(sid, Y), nm = nameOf(sid, Y);
-    const kick = `<p class="cc-kick flag">${f.kind ? '' : icon(String(f.centerId) === WORLD_HQ ? 'star' : 'dot')}${esc(f.kind ? kindOf(f) : L(`${nm} flagship center`, `המוסד המרכזי של ${nm}`))}${sp.from != null ? ` · ${esc(yearsOf(sp.from, sp.to))}` : ''}</p>`;
+    const kick = `<p class="cc-kick flag">${f.kind ? '' : icon(String(f.centerId) === WORLD_HQ ? 'star' : 'dot')}${esc(f.kind ? kindOf(f) : L(`${nm} flagship center`, `המוסד המרכזי של ${nm}`))}${sp.from != null ? `, ${esc(yearsOf(sp.from, sp.to))}` : ''}</p>`;
     const now = isNow(sid, f), url = '' /* (no links on this page: owner, Nov 12) */, act = url ? `<a class="cc-chip cc-icon" href="${esc(url)}" target="_blank" rel="noopener" title="${ON_ORG}" aria-label="${ON_ORG}">${icon('ext')}</a>` : '';
-    return `${ccHead({ t, kick, title: esc(flagName(sid, f)), sub: esc([now && c ? cType(c) : '', flagCity(sid, f)].filter(Boolean).join(' · ')), act })}${h ? `<div class="cc-body">${leadHTML(sid, h, t, false, Y)}</div>` : ''}`;
+    return `${ccHead({ t, kick, title: esc(flagName(sid, f)), sub: esc(typeIn(now && c ? cType(c) : '', flagCity(sid, f))), act })}${h ? `<div class="cc-body">${leadHTML(sid, h, t, false, Y)}</div>` : ''}`;
   }
+  // ("Chabad House in Brooklyn", "בית חב״ד בברוקלין")
+  const typeIn = (type, city) => (type && city ? L(`${type} in ${city}`, `${type} ${inPlace(city)}`) : type || city || '');
+  // (in Hebrew, ב before a name: בריגא, but ב־770, ב־Yerres)
+  const inPlace = (n) => (/^[\u0590-\u05ff]/.test(n) ? `ב${n}` : `ב־${n}`);
   // ---------- a vaad on a card, as on the main map ----------
   const memberName = (m) => { const n = `${m.firstName} ${m.lastName}`; return HE ? heWords(n) : n; };
   const townOf = (m) => (m.town ? (HE && he && he.cities && (he.cities[`${m.town}|${m.state || ''}`] || he.cities[m.town])) || m.town : '');
@@ -784,7 +770,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   // alternate after the rest, apart and smaller (owner, Oct 13: "shouldn't have the same prominence")
   function membersHTML(list, line, t, me = null, meLbl = '', meSub = '') {
     const alt = (m) => m.role === 'Alternate';
-    const row = (m) => { const sub = [alt(m) ? memberRole(m) : '', townOf(m), m === me ? meSub : ''].filter(Boolean).map(esc).join(' · ');
+    const row = (m) => { const sub = [alt(m) ? memberRole(m) : '', townOf(m), m === me ? meSub : ''].filter(Boolean).map(esc).join(', ');
       const face = m.photo ? `<img class="vm-ph" src="${esc(m.photo)}" alt="">` : `<span class="vm-ph vm-av" style="--t:${t}">${esc(initialsOf(memberName(m)))}</span>`;
       return `<li class="vm${alt(m) ? ' alt' : ''}${m.role === 'Head' ? ' hd' : ''}">${face}<span class="vm-t">${m === me ? `<span class="vm-lbl">${esc(meLbl)}</span>` : ''}<span class="vm-n"><b>${esc(memberName(m))}</b>${
         m.role && !alt(m) ? `<span class="vm-role">${esc(memberRole(m))}</span>` : ''}</span>${sub ? `<span class="vm-town">${sub}</span>` : ''}</span></li>`; };
@@ -809,7 +795,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   const vaadName = (v) => esc((HE && v.nameHe) || v.name);
   // which vaad it is (owner, Nov 9: "add like first or second to show diff sessions"), and its years
   const ORD = [['First', 'ראשון'], ['Second', 'שני'], ['Third', 'שלישי'], ['Fourth', 'רביעי']];
-  const vaadWhen = (vz) => { const o = ORD[vz.n]; return [o ? L(`${o[0]} vaad`, `ועד ${o[1]}`) : '', yearsOf(vz.from, vz.to)].filter(Boolean).join(' · '); };
+  const vaadWhen = (vz) => { const o = ORD[vz.n]; return [o ? L(`${o[0]} vaad`, `ועד ${o[1]}`) : '', yearsOf(vz.from, vz.to)].filter(Boolean).join(', '); };
   // a vaad that leads: its faces, "Leadership", its name and years, its members
   function vaadBlock(vz, t, me = null, meLbl = '', meSub = '') {
     const list = vz.v.membersKnown === false ? [] : vz.v.members || [], full = list.filter((m) => m.role !== 'Alternate');
@@ -819,7 +805,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   }
   // the head shliach under a vaad that leads: one line, his mark a fedora over a bearded face (the main map's)
   const HEAD_ICON = '<svg class="pi" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.8 6.2C4.9 5.3 11.1 5.3 14.2 6.2M4.9 5.6C4.8 3.6 5.4 2 6.6 1.9C7.3 1.8 7.6 2.4 8 2.4S8.7 1.8 9.4 1.9C10.6 2 11.2 3.6 11.1 5.6M4.9 7.4C4.9 10.6 6 13.1 7.3 14C7.7 14.3 8.3 14.3 8.7 14C10 13.1 11.1 10.6 11.1 7.4M6.6 10C7.5 10.6 8.5 10.6 9.4 10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  const headRow = (sid, h) => `<div class="cc-flagrow cc-headrow">${HEAD_ICON}<span><span class="lbl">${esc(roleOf(h))}:</span> ${esc(headName(sid, h))} <span class="pos">· ${esc(yearsOf(h.from, h.to))}</span></span></div>`;
+  const headRow = (sid, h) => `<div class="cc-flagrow cc-headrow">${HEAD_ICON}<span><span class="lbl">${esc(roleOf(h))}:</span> ${esc(headName(sid, h))}<span class="pos">, ${esc(yearsOf(h.from, h.to))}</span></span></div>`;
   // a head shliach who also heads his vaad (Colorado), as on the main map: the vaad as any vaad that leads, and in its list
   // his row first, his head shliach title above his name, his years by his town; no separate head shliach line (owner, Dec 19)
   const ownHead = (vz, h) => vz && vz.v.membersKnown !== false && (vz.v.members || []).find((m) => m.role === 'Head' && sameMan(`${m.firstName} ${m.lastName}`, h.x.head));
@@ -834,7 +820,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     if (vz && vz.v.vaadFirst) return `${vaadBlock(vz, t)}${headRow(sid, h)}`;
     if (!vz) return headBlock(sid, h, t, big, Y);
     const list = vz.v.membersKnown === false ? [] : vz.v.members || [];
-    const line = `<span class="lbl">${L('Leadership', 'הנהלה')}:</span> ${vaadName(vz.v)} <span class="pos">· ${esc(vaadWhen(vz))}</span>`;
+    const line = `<span class="lbl">${L('Leadership', 'הנהלה')}:</span> ${vaadName(vz.v)}<span class="pos">, ${esc(vaadWhen(vz))}</span>`;
     return `${headBlock(sid, h, t, big, Y)}<div class="cc-vline">${list.length ? membersHTML(list, line, t) : `<div class="cc-flagrow cc-headrow" style="margin-top:0"><span>${line}</span></div>`}</div>`;
   }
   // a shetach: its colour, its name that year big; its head (and vaad) that year; its flagship
@@ -1218,9 +1204,8 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   function showYear(animate) {
     const ye = $('#year'); ye.textContent = yearText(Y); ye.dir = HE && HY ? 'rtl' : 'ltr';
     const n = cum.get(Y) || 0, r = regionsBy(Y);
-    $('#count').innerHTML = HE
-      ? `<b>${fmt.format(n)}</b> מוסדות · <b>${r}</b> ${WORLD ? 'ארצות' : 'מדינות'}`
-      : `<b>${fmt.format(n)}</b> ${n === 1 ? 'center' : 'centers'} · <b>${r}</b> ${WORLD ? (r === 1 ? 'country' : 'countries') : r === 1 ? 'state' : 'states'}`;
+    const where = HE ? `חב״ד ב־<b>${r}</b> ${WORLD ? (r === 1 ? 'ארץ' : 'ארצות') : r === 1 ? 'מדינה' : 'מדינות'}` : `Chabad in <b>${r}</b> ${WORLD ? (r === 1 ? 'country' : 'countries') : r === 1 ? 'state' : 'states'}`;
+    $('#count').innerHTML = !n ? where : HE ? `${where}, ובהן ${n === 1 ? 'מוסד <b>אחד</b>' : `<b>${fmt.format(n)}</b> מוסדות`}` : `${where}, with <b>${fmt.format(n)}</b> ${n === 1 ? 'center' : 'centers'}`;
     const sl = $('#slider'); sl.value = Y; sl.style.setProperty('--p', `${(100 * (Y - START)) / (NOW - START)}%`);
     drawHist();
     if (animate) {
@@ -1385,7 +1370,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   const lastOf = (p) => (HE ? heLast(p.lastName) : p.lastName);
   const positionOf = (p) => { const pos = (p.position || '').trim(); if (!HE || !pos) return pos; const h = he && he.positions && he.positions[pos]; if (h === undefined) return pos; return Array.isArray(h) ? h[isMale(p) ? 0 : 1] : h; };
   const personName = (p) => `${[firstOf(p), lastOf(p)].filter(Boolean).join(' ')}${p.isDeceased ? (p.hyd ? (HE ? ' הי״ד' : ' HY"D') : HE ? ' ע״ה' : ' obm') : ''}`;
-  const personLine = (p) => { const pos = positionOf(p); return `${esc(personName(p))}${pos ? ` <span class="meta">· ${esc(pos)}</span>` : ''}`; };
+  const personLine = (p) => { const pos = positionOf(p); return `${esc(personName(p))}${pos ? `<span class="meta">, ${esc(pos)}</span>` : ''}`; };
   const personOf = (r) => ({ title: r[0], firstName: r[1], lastName: r[2], position: r[3], isDirector: r[4].includes('d'), isDeceased: r[4].includes('x'), hyd: r[4].includes('h') });
   function personnelHTML(rows) {
     if (!rows || !rows.length) return '';
@@ -1454,10 +1439,10 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     const f = sid && one ? flagAt(sid, Y) : null, flag = !!f && flagId(f) === String(r[0]), then = flag && String(f.centerId || '') !== String(r[0]);
     const kick = flag ? `<p class="cc-kick flag">${icon(String(r[0]) === WORLD_HQ ? 'star' : 'dot')}${esc(L(`${nameOf(sid, Y)} flagship center`, `המוסד המרכזי של ${nameOf(sid, Y)}`))}</p>` : '';
     const thenAt = then ? [(HE && f.nameHe) || f.name || f.where, f.city ? (HE && ((he && he.cities && he.cities[f.city]) || f.cityHe)) || f.city : ''].filter(Boolean).join(', ') : '';
-    const crumb = flag ? '' : [sid ? nameOf(sid, Y) : stateName(d.st), h ? headName(sid, h) : ''].filter(Boolean).join(' · ');
+    const crumb = flag ? '' : sid ? (h ? `${nameOf(sid, Y)} (${headName(sid, h)})` : nameOf(sid, Y)) : stateName(d.st);
     const title = one ? heName(r[1]) : heCity(r[3]) || L('One address', 'כתובת אחת');
-    const sub = one ? [typeText(r[2]), thenAt ? L(`then at ${thenAt}`, `אז ב${thenAt}`) : heCity(r[3])].filter(Boolean).join(' · ') : HE ? `${rows.length} מוסדות בכתובת זו` : `${rows.length} centers at this address`;
-    return `<header class="cc-head" style="--t:var(--tile)"><div class="cc-htext">${kick}${crumb ? `<p class="cc-crumb">${esc(crumb)}</p>` : ''}<h2 class="cc-title">${esc(title)}</h2>${sub ? `<p class="cc-sub">${esc(sub)}</p>` : ''}</div></header>`;
+    const sub = one ? (thenAt ? [typeText(r[2]), L(`then at ${thenAt}`, `אז ב${thenAt}`)].filter(Boolean).join(', ') : typeIn(typeText(r[2]), heCity(r[3]))) : HE ? `${rows.length} מוסדות בכתובת זו` : `${rows.length} centers at this address`;
+    return `<header class="cc-head" style="--t:var(--tile)"><div class="cc-htext"><h2 class="cc-title">${esc(title)}</h2>${kick}${sub ? `<p class="cc-sub">${esc(sub)}</p>` : ''}${crumb ? `<p class="cc-crumb">${esc(crumb)}</p>` : ''}</div></header>`;
   }
   // a shetach or a flagship: its card as on the history page (its name that year, its head and his photo, its vaad, its
   // flagship or first place; 770's as the world headquarters), and here how many centers it had by then
@@ -1543,20 +1528,20 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   function markYears(m) {
     const a = yearText(m.s);
     if (m.f.includes('o')) return L(`Since ${a}`, `מאז ${a}`);
-    if (m.e != null && m.ea != null) return L(`${a} · closed between ${yearText(m.solid)} and ${yearText(m.gone)}`, `${a} · נסגר בין ${yearText(m.solid)} ${toYear(m.gone)}`);
-    if (m.e != null && m.f.includes('p')) return L(`${a} · until ${yearText(m.gone)} at the latest`, `${a} · עד ${yearText(m.gone)} לכל המאוחר`);
+    if (m.e != null && m.ea != null) return L(`From ${a}, closed between ${yearText(m.solid)} and ${yearText(m.gone)}`, `משנת ${a}, נסגר בין ${yearText(m.solid)} ${toYear(m.gone)}`);
+    if (m.e != null && m.f.includes('p')) return L(`${a} to ${yearText(m.gone)} at the latest`, `${a} עד ${yearText(m.gone)} לכל המאוחר`);
     if (m.e != null) return m.gone > m.s ? `${a}–${yearText(m.gone)}` : a;
     return L(`From ${a}`, `משנת ${a}`);
   }
   function markCard(m) {
-    const kind = KIND_M[m.k] || KIND_M.i, place = placeOf(m), [title, rest] = titleOf(m);
-    const kick = `<p class="cc-kick mark">${esc(L(kind[0], kind[1]))}${place ? ` · ${esc(place)}` : ''}</p>`;
+    const place = placeOf(m), [title, rest] = titleOf(m), yrs = markYears(m);
+    const when = place && !title.includes(place) ? `${place}, ${HE ? yrs : yrs[0].toLowerCase() + yrs.slice(1)}` : yrs;
     // (a long description: its first part, and the rest under "More")
     let desc = '';
     if (rest) { const cut = rest.length > 150 && /(: |; |\. )/.exec(rest.slice(15)), i = cut ? 15 + cut.index : -1;
       desc = i > 0 && i < 120 ? `<p class="cc-desc" dir="auto">${esc(rest.slice(0, i))}</p><details class="cc-more"><summary>${esc(L('More', 'עוד'))}</summary><p class="cc-desc" dir="auto">${esc(rest.slice(i + 2))}</p></details>`
         : `<p class="cc-desc" dir="auto">${esc(rest)}</p>`; }
-    const head = `<header class="cc-head" style="--t:var(--tile)"><div class="cc-htext">${kick}<h2 class="cc-title" dir="auto">${esc(title)}</h2>${desc}<p class="cc-sub">${esc(markYears(m))}</p></div></header>`;
+    const head = `<header class="cc-head" style="--t:var(--tile)"><div class="cc-htext"><h2 class="cc-title" dir="auto">${esc(title)}</h2><p class="cc-sub">${esc(when)}</p>${desc}</div></header>`;
     const rows = [], named = (n) => (m.t.includes(n.split(' ').pop())); // (a name the title already has: not again)
     const who = [...new Set(m.w)], more = who.length > 5 ? who.length - 4 : 0;
     if (who.length && !who.every(named)) rows.push(`<div class="cc-flagrow"><span><span class="lbl">${esc(m.k === 's' ? (who.length > 1 ? L('Shluchim:', 'השלוחים:') : L('Shliach:', 'השליח:')) : L('People:', 'אישים:'))}</span> <bdi>${esc((more ? who.slice(0, 4) : who).join(', '))}</bdi>${more ? ` ${esc(L(`and ${more} more`, `ועוד ${more}`))}` : ''}</span></div>`);
@@ -1586,39 +1571,38 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     'the-rebbe': ['The Rebbe', 'כ״ק אדמו״ר', 'Rabbi Menachem Mendel', 'רבי מנחם מענדל', 'כ״ק אדמו״ר', 'the-rebbe'] };
   const HONORED = new Set(['frierdiker-rebbe', 'the-rebbe']);
   const BIG_SEAT = new Set(['Lubavitch', '770 Eastern Parkway']); // (the big card, as on the main map)
-  // (in Hebrew, ב before a name: בריגא, but ב־770)
-  const inPlace = (n) => (/^\d/.test(n) ? `ב־${n}` : `ב${n}`);
   function seatCard(se) {
     const here = SEATS.filter((x) => x.name === se.name && x.a <= Y), place = HE ? (SEATS.find((x) => x.name === se.name) || se).nhe || se.name : se.name;
     const whos = [...new Set(here.map((x) => x.who))], one = whos.length === 1 && RB[whos[0]];
     const span = (xs) => { const a = Math.min(...xs.map((x) => x.a)), b = Math.max(...xs.map((x) => x.b)); return b === Infinity ? L(`since ${yearText(a)}`, `מאז ${yearText(a)}`) : `${yearText(a)}–${yearText(b)}`; };
     const stays = (xs) => xs.map((x) => (x.b === Infinity ? L(`since ${yearText(x.a)}`, `מאז ${yearText(x.a)}`) : `${yearText(x.a)}–${yearText(x.b)}`)).join(', ');
     const seat = one ? L(`Seat of ${one[0].replace(/^The /, 'the ')}, ${stays(here)}`, `מקום מושב ${one[4]}, ${stays(here)}`) : L(`Seat of the Rebbeim, ${span(here)}`, `מקום מושב הרביים, ${span(here)}`);
-    const label = one ? L(`Rebbe in ${se.name}`, `נשיא חב״ד ${inPlace(place)}`) : L(`Rebbeim in ${se.name}`, `נשיאי חב״ד ${inPlace(place)}`);
     const rows = whos.map((w) => { const rb = RB[w] || [w, w, '', '', w, w], stints = here.filter((x) => x.who === w);
       const when = stays(stints);
-      return `<li class="has-pic"><span class="rb-pic" style="--w:50px"><img src="img/rebbeim/${esc(agedPic(rb[5], Y))}.jpg" alt="${esc(L(rb[0], rb[1]))}"></span><div class="tl-txt"><strong class="tl-name">${esc(L(rb[0], rb[1]))}${HONORED.has(w) ? honor() : ''}</strong>`
-        + `<span class="tl-sub"><span>${esc(L(rb[2], rb[3]))}</span><span class="tl-when">${esc(when)}</span></span></div></li>`; }).join('');
-    return `<header class="hc-head"><h2 class="${BIG_SEAT.has(se.name) ? 'honor-h' : 'honor-m'}">${esc(place)}</h2><p class="hc-sub">${esc(seat)}</p></header>`
-      + `<section class="hc-sec"><h3 class="hc-label">${esc(label)}</h3><ol class="tl">${rows}</ol></section>`;
+      return `<li><span class="rb-pic" style="--w:46px"><img src="img/rebbeim/${esc(agedPic(rb[5], Y))}.jpg" alt="${esc(L(rb[0], rb[1]))}"></span><div class="rb-txt"><strong class="rb-name">${esc(L(rb[0], rb[1]))}${HONORED.has(w) ? honor() : ''}</strong>`
+        + `<span class="rb-sub"><span>${esc(L(rb[2], rb[3]))}</span><span class="rb-when">${esc(when)}</span></span></div></li>`; }).join('');
+    return `<header class="hc-head"><h2 class="${BIG_SEAT.has(se.name) ? 'honor-h' : 'honor-m'}">${esc(place)}</h2><p class="hc-sub">${esc(seat)}</p></header><ul class="rb-list">${rows}</ul>`;
   }
   // what reached a state or country first, and when
   function firstWhat(r) {
     const b = FIRST_BY[r]; if (!b) return '';
-    if (b.kind === 'dot') { const row = b.d.L.map((i) => LIST[i]).filter((x) => x[4]).sort((x, z) => sinceOf(x) - sinceOf(z))[0] || LIST[b.d.L[0]]; return [heName(row[1]), heCity(row[3])].filter(Boolean).join(', '); }
+    // ("Les Institutions Beth Rivkah in Yerres", "the seat of the Mitteler Rebbe in Lubavitch")
+    const at = (what, where) => (!where || what.includes(where) ? what : L(`${what} in ${where}`, `${what} ${inPlace(where)}`));
+    if (b.kind === 'dot') { const row = b.d.L.map((i) => LIST[i]).filter((x) => x[4]).sort((x, z) => sinceOf(x) - sinceOf(z))[0] || LIST[b.d.L[0]]; return at(heName(row[1]), heCity(row[3])); }
     if (b.kind === 'f') { const list = (hist.flagships || {})[b.ref] || [], f = list.find((x) => { const st = startOf(x); return st && st.y === b.y; }) || list[0];
-      return f ? [(HE && f.nameHe) || f.name || f.where, f.city ? (HE && ((he && he.cities && he.cities[f.city]) || f.cityHe)) || f.city : ''].filter(Boolean).join(', ') : b.label; }
-    if (b.kind === 'h') { const m = MARK_BY.get(b.ref); if (!m) return b.label; const t = titleOf(m)[0]; return t.includes(placeOf(m)) ? t : `${t}, ${placeOf(m)}`; }
-    if (b.kind === 'b') { const rb = RB[b.ref], se = SEATS.find((x) => x.who === b.ref && (x.name === b.label)); return rb ? L(`Seat of ${rb[0].replace(/^The /, 'the ')}, ${b.label}`, `מקום מושב ${rb[4]}, ${se ? se.nhe : b.label}`) : b.label; }
+      return f ? at((HE && f.nameHe) || f.name || f.where, f.city ? (HE && ((he && he.cities && he.cities[f.city]) || f.cityHe)) || f.city : '') : b.label; }
+    if (b.kind === 'h') { const m = MARK_BY.get(b.ref); if (!m) return b.label; return at(titleOf(m)[0], placeOf(m)); }
+    if (b.kind === 'b') { const rb = RB[b.ref], se = SEATS.find((x) => x.who === b.ref && (x.name === b.label)); return rb ? at(L(`the seat of ${rb[0].replace(/^The /, 'the ')}`, `מקום מושב ${rb[4]}`), HE ? (se ? se.nhe : b.label) : b.label) : b.label; }
     if (b.kind === 'r') return L("so the roll call at the Kinus HaShluchim gives it", 'לפי קריאת השמות בכינוס השלוחים');
     return b.label || '';
   }
   function regionCard(r) {
     const name = stateName(r), sub = WORLD ? (r.startsWith('US-') ? L('United States', 'ארצות הברית') : r.startsWith('CA-') ? L('Canada', 'קנדה') : '') : '';
     const y = FIRST[r], what = firstWhat(r);
-    const line = y == null ? `<div class="cc-flagrow"><span class="lbl">${esc(L('No center on the map yet', 'עוד אין מוסד במפה'))}</span></div>`
-      : FIRST_BY[r] && FIRST_BY[r].kind === 'r' ? `<div class="cc-flagrow"><span class="lbl">${esc(L(`Shlichus here since ${yearText(y)}, by the roll call at the Kinus HaShluchim`, `שליחות כאן מאז ${yearText(y)}, לפי קריאת השמות בכינוס השלוחים`))}</span></div>`
-      : `<div class="cc-flagrow"><span><span class="lbl">${esc(L(`First, ${yearText(y)}:`, `לראשונה, ${inYear(y)}:`))}</span> <bdi>${esc(what)}</bdi></span></div>`;
+    // (in a sentence: "The first was Les Institutions Beth Rivkah in Yerres, in 5706.")
+    const line = `<p class="cc-line">${y == null ? esc(L('No center on the map yet.', 'עוד אין מוסד במפה.'))
+      : FIRST_BY[r] && FIRST_BY[r].kind === 'r' ? esc(L(`Shluchim here since ${yearText(y)}, by the roll call at the Kinus HaShluchim.`, `שלוחים כאן מאז ${yearText(y)}, לפי קריאת השמות בכינוס השלוחים.`))
+      : HE ? `הראשון היה <bdi>${esc(what)}</bdi>, ${esc(inYear(y))}.` : `The first was <bdi>${esc(what)}</bdi>, in ${esc(yearText(y))}.`}</p>`;
     const n = DOTS.reduce((a, d) => a + (d.st === r && d.y <= Y && !(d.away && awayAt(d)) ? 1 : 0), 0);
     // (its centers by then, as the count at the top says them; none, nothing: a "0" next to a flagship's dot misleads)
     const count = n ? `<p class="cc-count">${HE ? (n === 1 ? `מוסד <b>אחד</b> עד ${esc(yearText(Y))}` : `<b>${fmt.format(n)}</b> מוסדות עד ${esc(yearText(Y))}`) : `<b>${fmt.format(n)}</b> ${n === 1 ? 'center' : 'centers'} by ${esc(yearText(Y))}`}</p>` : '';
@@ -1634,7 +1618,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
       card.innerHTML = html + CLOSE; card.dataset.html = html; card.querySelector('.close').addEventListener('click', closeCard);
       for (const b of card.querySelectorAll('[data-mark]')) b.addEventListener('click', () => { const q = MARK_BY.get(b.dataset.mark); if (q && markAt(q, Y) > 0) openOther({ mark: q }); });
     }
-    card.className = other.seat && BIG_SEAT.has(other.seat.name) ? 'hc world' : 'hc'; card.hidden = false;
+    card.className = 'hc'; card.hidden = false;
     kick(); glSel();
   }
   function openOther(o) { selected = null; pick = null; other = o; $('#card').dataset.html = ''; showOther(); if (!o.region) reveal(); }

@@ -18,6 +18,15 @@ fucking firecrawl idiot for when web fetch doesn't work" — anash.org answers W
 a page, go to Firecrawl at once (its image search finds photos with their pages; a page screenshot shows a blocked
 site's picture), don't keep retrying with curl (the classifier also blocks that as bot-check circumvention).
 
+**No AI slop (owner, Dec 23: "But it's also AI slop. What's the difference? And also the whole way you do the multiple
+stuff with the dot in the middle. That's so much slop ... stop using AI slop").** On anything the site shows:
+no middle dots (·) stringing facts together: write them as words ("Chabad in 4 countries, with 4 centers", "Chabad House
+in Brooklyn", "Casablanca, since 5710"); no small spaced-out capital labels over or under titles (kickers, eyebrows,
+"REBBEIM IN LUBAVITCH"); no decoration for its own sake (short gold dashes under titles, gradient card heads, metallic
+frames, glow rings, timeline dots and lines); no phrases of my own making when the owner's words exist. Title first,
+then plain lines. Done on growth.html on Dec 23; index.html and history.html still have them (44 and 7 dots, 27 and 12
+kicker classes) until the owner says to strip them there too.
+
 **Show the card after every head-photo change (owner, Dec 8, after Qatar's new photo: "Show me the card now. Every
 time").** Screenshot the shetach's card as the site draws it (copy web/ to a scratch folder, inject
 `window.__show = (id) => showCard({ shetach: shetachById.get(id) }, { clientX: 700, clientY: 120 }, true);` after
@@ -32,6 +41,10 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
 **No deploy checks after research pushes (owner, Dec 8: "I don't want you to be checking every time now. Page deploying ... I don't want that to become a new step of the research").** Push and report; don't poll GitHub Actions or Pages.
 
 ## ▶ Dec 23: the growth map for the whole world; states and countries shaded from their first shliach (LIVE)
+- **Slop pass (owner, Dec 23, the rule at the top):** every card on growth.html now has its title first and plain lines
+  under it; the count reads "Chabad in 4 countries, with 4 centers" ("4 centers in 4 countries" would be false in
+  5666: all four were in Jerusalem); a country's card says "The first was the seat of the Mitteler Rebbe in
+  Lubavitch, in 5573."; Liadi put in Belarus by hand (SEAT_REGION in build-growth.py), so Russia's first is Lubavitch.
 - **Fixed after "Slop ugh" (owner, Dec 23, on the phone at 5666 with Lubavitch's card open; circled were the card's
   kicker "THE REBBE'S SEAT" and the count's second line "5 yeshivas, shluchim & schools of the time"):**
   - The seat card is now the main map's card of the Rebbeim's towns (index.html honorHead/rebbeimHTML, its words):
