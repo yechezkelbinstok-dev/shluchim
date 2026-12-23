@@ -951,7 +951,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     Alaska: 'אלסקה', 'In a box': 'במסגרת', 'In place': 'במקומה', Colors: 'צבעים', Colorful: 'צבעוני', Plain: 'אחיד', Dots: 'נקודות', Solid: 'מלאות', 'See-through': 'שקופות', Classic: 'קלאסיות',
     'Zoom in': 'התקרבות', 'Zoom out': 'התרחקות', 'Show all': 'הצגת הכול', 'Load the latest version': 'טעינת הגרסה העדכנית', Zoom: 'זום', 'Shetachim by year': 'השטחים לפי שנה', "Chabad's growth": 'צמיחת חב״ד',
     'Download maps (SVG, PNG)': 'הורדת מפות (SVG, PNG)', 'Map options': 'אפשרויות המפה', 'Map of Chabad shluchim and centers': 'מפת שלוחי חב״ד ומוסדותיהם', 'Light mode': 'מצב בהיר', 'Dark mode': 'מצב כהה',
-    'Loading…': 'טוען…', "This browser can't show the physical map.": 'הדפדפן הזה לא יכול להציג את המפה הפיזית.', "The physical map couldn't load.": 'המפה הפיזית לא נטענה.', "The street map couldn't load.": 'מפת הרחובות לא נטענה.',
+    'Loading…': 'טוען…', "This browser can't show the physical map.": 'הדפדפן הזה לא יכול להציג את המפה הפיזית.', "The physical map couldn't load.": 'המפה הפיזית לא נטענה.', "The street map couldn't load.": 'מפת הרחובות לא נטענה.', 'The street map needs graphics acceleration, which is off in this browser.': 'מפת הרחובות צריכה האצת גרפיקה, והיא כבויה בדפדפן הזה.',
     'Open on chabad.org': 'לעמוד ב-chabad.org', 'World Headquarters': 'המטה העולמי', 'Same address': 'אותה כתובת', City: 'עיר', Population: 'אוכלוסייה',
     Province: 'פרובינציה', State: 'מדינה', Country: 'ארץ', Capital: 'בירה', Flagship: 'מוסד מרכזי', 'No centralized leadership': 'אין הנהגה מרכזית', Leadership: 'הנהלה', 'Regional leadership': 'הנהלה אזורית',
     // center types (chabad.org's)
@@ -2785,9 +2785,35 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     make('honor-mosad', 10, (g) => { g.beginPath(); g.moveTo(0, -3.4); g.lineTo(3.4, 0); g.lineTo(0, 3.4); g.lineTo(-3.4, 0); g.closePath(); g.lineJoin = 'round'; g.lineWidth = 2; g.strokeStyle = pal.halo; g.stroke(); g.fillStyle = pal.ink; g.fill(); });
   }
 
+  // Whether this browser can draw with WebGL at all (the street map needs it; the political map doesn't)
+  let NO_GL = /[?&]nogl\b/.test(location.search);
+  function webglWorks() {
+    try {
+      const c = document.createElement('canvas');
+      const gl = c.getContext('webgl2') || c.getContext('webgl') || c.getContext('experimental-webgl');
+      if (!gl) return false;
+      const lose = gl.getExtension('WEBGL_lose_context');
+      if (lose) lose.loseContext();
+      return true;
+    } catch (e) { return false; }
+  }
+  let Map2D = null;
+  async function startMap2D() {
+    NO_GL = true;
+    if (!Map2D) ({ Map2D } = await import('./map2d.js'));
+    physicalOK = false;
+    map = new Map2D({ container: 'basemap', style: { version: 8, sources: {}, layers: [{ id: 'pol-bg', type: 'background', paint: { 'background-color': GROUND.light.water } }] }, renderWorldCopies: true, maxZoom: MAX_Z });
+    map.addControl({ options: { customAttribution: 'Boundaries: US Census, GADM, Natural Earth, OpenStreetMap, DeepStateMap' } });
+    await withTimeout(new Promise((resolve) => map.once('load', resolve)), 30000, 'the map took too long');
+    lineBefore = waterBefore = undefined;
+    addLayers();
+  }
+
   let visibilityWired = false;
   async function startMap() {
-    if (!window.maplibregl) throw new Error('the map library did not load');
+    // No WebGL in this browser (graphics acceleration off, a blocked graphics card, a remote desktop): the map drawn in 2D
+    // instead, the political map only (owner, Dec 23: "The map didn't load ... Could not create a WebGL context").
+    if (!window.maplibregl || NO_GL || !webglWorks()) return startMap2D();
     // Hebrew: the right-to-left text support, loaded before the map starts, so every layer's Hebrew is shaped from the first
     if (HE) await (rtlLoad || (rtlLoad = loadRTL()));
     let liberty = null;
@@ -2800,12 +2826,19 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
       style.layers.push({ ...l, layout: { ...(l.layout || {}), visibility: 'none' } });
     }
     physicalOK = !!liberty;
-    map = new maplibregl.Map({
-      container: 'basemap', style, attributionControl: false, renderWorldCopies: true, dragRotate: false, pitchWithRotate: false, touchPitch: false,
-      maxZoom: MAX_Z, fadeDuration: 250, pixelRatio: Math.min(window.devicePixelRatio || 1, 2),
-      cancelPendingTileRequestsWhileZooming: false, maxTileCacheSize: 600, maxTileCacheZoomLevels: 10,
-      validateStyle: false, // (the style and every change to it were checked each time: time a phone notices, at the start and on every option)
-    });
+    try {
+      map = new maplibregl.Map({
+        container: 'basemap', style, attributionControl: false, renderWorldCopies: true, dragRotate: false, pitchWithRotate: false, touchPitch: false,
+        maxZoom: MAX_Z, fadeDuration: 250, pixelRatio: Math.min(window.devicePixelRatio || 1, 2),
+        cancelPendingTileRequestsWhileZooming: false, maxTileCacheSize: 600, maxTileCacheZoomLevels: 10,
+        validateStyle: false, // (the style and every change to it were checked each time: time a phone notices, at the start and on every option)
+      });
+    } catch (err) {
+      // (the test above passed, but the map's own WebGL didn't start)
+      if (!/webgl/i.test(`${err && err.message} ${JSON.stringify(err)}`)) throw err;
+      NO_GL = true;
+      return startMap2D();
+    }
     // MapLibre checks each change to the style against the whole style, writing all of it out each time: hundreds of
     // times at the start, and again on every option (seconds on a phone). Our layers and sources are known good, so
     // they go in unchecked (MapLibre 4.7.1's own validate: false; addLayer and addSource don't pass it on themselves).
@@ -4346,10 +4379,10 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     const b = e.target.closest('button');
     if (!b) return;
     const name = seg.dataset.name;
-    if (name === 'base' && /^(physical|tinted)$/.test(b.dataset.value) && glOK && !physicalOK) {
+    if (name === 'base' && (NO_GL ? b.dataset.value !== 'political' : /^(physical|tinted)$/.test(b.dataset.value)) && glOK && !physicalOK) {
       $('#base-msg').hidden = false;
       $('#base-msg').className = 'error';
-      $('#base-msg').textContent = tr("The physical map couldn't load.");
+      $('#base-msg').textContent = tr(NO_GL ? 'The street map needs graphics acceleration, which is off in this browser.' : "The physical map couldn't load.");
       return;
     }
     $('#base-msg').hidden = true;
@@ -4598,7 +4631,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     pressed('base', 'political');
     $('#base-msg').hidden = false;
     $('#base-msg').className = 'error';
-    $('#base-msg').textContent = tr("The street map couldn't load.");
+    $('#base-msg').textContent = tr(NO_GL ? 'The street map needs graphics acceleration, which is off in this browser.' : "The street map couldn't load.");
   }
   // (a new map after the graphics memory was dropped is wired the same way: rebuildMap)
   function wireHover() {
