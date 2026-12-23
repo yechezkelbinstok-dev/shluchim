@@ -83,3 +83,17 @@ online directory), and the rest from 2005 on.
 - Rough guess: the ~23 listed 2005-2008 are probably much older than their listing; the ~45 from 2009 on are mostly
   close. Owner (Dec 8, then set aside for a later session): the ones likely wrong (batch uploads, branches, anything
   else suspect) should get their own category so that a later "just use what you have" never takes their listing year.
+
+## Dec 23: The Rebbe's Impact matched again (batch world-01; tools work/founding-years/tools/world-shluchim/)
+- 37 French listings with no year got a LOW one: 14 from the center's own record, 23 from the director's couple record.
+  The arrondissement numbers made the difference: "Beth Loubavitch Paris 14" and its record now match by the number
+  (Paris 1, 2, 6, 10, 12, 13 twice, 14, 17, 19; Marseille 1-2e, 5e, 6e, 10e, 11e). Also Ste-Geneviève-des-Bois twice (the
+  record titles, with and without hyphens, pick each), Levallois, Gournay, Nîmes, and 17 extra dots (Verrières, Rosny,
+  Pierrefitte, Créteil Nord, Kremlin-Bicêtre, Longjumeau, Colombes, Aulnay, Ivry, Villejuif, Sarcelles Flanades, Paris 9e
+  Chaptal, 10e Lariboisière, 10e Est, 10e Ouest, 11e Ouest, 19e Nord, 19e Quai).
+- Held back: Paris 4 (record 1962, before Rabbi Azimov came in 1968), Paris 5 and 5e (one house; records 2004 and 1996,
+  so the range "not before 1994, by 2004" stays), Paris 3, Clichy, Château-Gombert, Biarritz (records later than the
+  listing), Grenoble (couple 1979, but it existed by 1978), Paris 17e Monceau (Elmkies' 1995 record is Paris 17's),
+  Alfortville Quai (Schoukroun's 1995 fits Bobigny's 1995 too), Juan-les-Pins Beth Sarah (the Sebags' 2001 is Antibes'),
+  Arnouville and Goussainville (Habib's one record, 2009, went to Flanades, in Sarcelles, the town it names).
+

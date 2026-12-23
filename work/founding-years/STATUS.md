@@ -16,7 +16,7 @@ year of its listings, so `Dots missing` counts the points with no listing dated 
 | cape-cod-and-the-islands | 4 | 3 |  | 1 |  |  |  |  |  |  | 0 | 4 | 0 |
 | central-massachusetts | 13 | 4 | 5 | 4 |  |  |  |  |  |  | 0 | 11 | 0 |
 | central-ohio | 4 | 2 | 1 | 1 |  |  |  |  |  |  | 0 | 4 | 0 |
-| colorado | 22 | 7 | 10 | 4 |  | 1 |  |  |  |  | 1 | 20 | 1 |
+| colorado | 22 | 7 | 10 | 5 |  |  |  |  |  |  | 0 | 20 | 0 |
 | connecticut | 33 | 10 | 18 | 4 |  | 1 |  |  |  |  | 1 | 32 | 1 |
 | crown-heights | 12 | 10 | 2 |  |  |  |  |  |  |  | 0 | 5 | 0 |
 | delaware | 3 | 3 |  |  |  |  |  |  |  |  | 0 | 3 | 0 |
@@ -43,9 +43,9 @@ year of its listings, so `Dots missing` counts the points with no listing dated 
 | nebraska | 1 | 1 |  |  |  |  |  |  |  |  | 0 | 1 | 0 |
 | new-hampshire | 3 | 3 |  |  |  |  |  |  |  |  | 0 | 3 | 0 |
 | new-haven | 15 | 6 | 5 | 4 |  |  |  |  |  |  | 0 | 13 | 0 |
-| new-jersey | 88 | 63 | 6 | 16 | 1 | 1 |  | 1 |  |  | 3 | 82 | 2 |
+| new-jersey | 88 | 63 | 6 | 17 |  | 1 |  | 1 |  |  | 2 | 82 | 1 |
 | new-mexico | 5 | 4 | 1 |  |  |  |  |  |  |  | 0 | 5 | 0 |
-| new-york-city | 200 | 48 | 84 | 61 |  | 3 |  | 4 |  |  | 7 | 176 | 1 |
+| new-york-city | 200 | 48 | 84 | 62 |  | 3 |  | 3 |  |  | 6 | 176 | 0 |
 | newfoundland-and-labrador | 1 | 1 |  |  |  |  |  |  |  |  | 0 | 1 | 0 |
 | north-shore-of-massachusetts | 6 | 5 |  |  |  |  | 1 |  |  |  | 1 | 6 | 1 |
 | northeast-ohio | 27 | 20 | 3 | 3 | 1 |  |  |  |  |  | 1 | 23 | 0 |
@@ -68,10 +68,10 @@ year of its listings, so `Dots missing` counts the points with no listing dated 
 | utah | 4 | 3 | 1 |  |  |  |  |  |  |  | 0 | 4 | 0 |
 | vermont | 7 | 5 | 2 |  |  |  |  |  |  |  | 0 | 7 | 0 |
 | virginia | 19 | 15 | 1 | 3 |  |  |  |  |  |  | 0 | 19 | 0 |
-| washington | 32 | 17 | 6 | 7 |  | 1 |  | 1 |  |  | 2 | 31 | 2 |
+| washington | 32 | 17 | 6 | 8 |  |  |  | 1 |  |  | 1 | 31 | 1 |
 | washington-dc | 5 | 2 | 3 |  |  |  |  |  |  |  | 0 | 5 | 0 |
 | west-coast | 310 | 189 | 92 | 24 |  | 4 |  | 1 |  |  | 5 | 286 | 1 |
 | western-pennsylvania | 26 | 11 | 10 | 4 |  | 1 |  |  |  |  | 1 | 23 | 1 |
 | wisconsin | 22 | 10 | 6 | 6 |  |  |  |  |  |  | 0 | 19 | 0 |
 | wyoming | 2 | 2 |  |  |  |  |  |  |  |  | 0 | 2 | 0 |
-| **all** | 1900 | 1019 | 498 | 335 | 10 | 22 | 1 | 12 | 2 | 1 | 48 | 1719 | 25 |
+| **all** | 1900 | 1019 | 498 | 339 | 9 | 20 | 1 | 11 | 2 | 1 | 44 | 1719 | 21 |

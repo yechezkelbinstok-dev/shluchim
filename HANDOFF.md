@@ -31,6 +31,31 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
 
 **No deploy checks after research pushes (owner, Dec 8: "I don't want you to be checking every time now. Page deploying ... I don't want that to become a new step of the research").** Push and report; don't poll GitHub Actions or Pages.
 
+## ▶ Dec 23: The Rebbe's Impact matched again outside Eretz Yisroel (batch world-01, 75 LOW years)
+- **Asked (owner, Dec 23):** match The Rebbe's Impact to the current listings more carefully, France first, then the US and
+  Canada, Latin America and the FSU, including the obvious case of one place on the site and one listing in town. Tools and
+  rules: `work/founding-years/tools/world-shluchim/` (README). Records: a fresh capture of the site (9,382: 6,231 couple, 3,151
+  center). Targets: the 733 weakly dated listings outside Eretz Yisroel (low from a listing, fallback, by2004, batch, open, range).
+- **Result, 75 LOW years** (each note names the record, its kind and its doubts, then "Before: " and the old note):
+  France 37 (14 from the center's own record, 23 from the director's couple record), all of them listings with no year
+  before (fallback, batch, by2004, open): the Paris arrondissements (Paris 1, 2, 6, 10, 12, 13 twice, 14, 17, 19, by number,
+  which the Dec 7 pass never used as name words), Marseille 1-2e, 5e, 6e, 10e, 11e, Ste-Geneviève-des-Bois twice, Levallois,
+  Gournay, Nîmes and 17 of the 57 unresearched extra Paris-region dots. US and Canada 25 (5 given a year, 8 years moved
+  1-7 years earlier, 12 the same year now confirmed). FSU 5 (Moscow 3, Samarkand, Tashkent), Latin America 1 (Itaim, São
+  Paulo), elsewhere 7 (Mainz, Berlin-Steglitz, Lelystad, Milan, Budapest, London, Wellington NZ).
+- **The one-to-one rule** (town with one listing and one center on the site, same exact title): 5 (Vineland, Morganville,
+  Winter Haven, Aston, Lelystad). Only ~13 such towns exist among the weak listings; most have a record dated *after*
+  the listing (Teaneck 1988 vs listed 1981, Deerfield Beach 2004 vs 1996), which shows the site's center years can be late.
+- **Held back by hand:** Paris 4 (record 1962, before Rabbi Azimov came in 1968), Paris 5 and 5e (one house, records 2004
+  and 1996), Anshei Lubavitch Miami Beach (couple 1969, center record 1991, listed by 1987), Botafogo (moved there 2022).
+  Held back by the rules: Paris 3, Clichy, Château-Gombert, Biarritz, Grenoble (records after what we know), Paris 17e
+  Monceau and Alfortville Quai and Juan-les-Pins Beth Sarah and Amstelveen (the couple's record fits another house of
+  theirs nearby, same year), the Sarcelles couple's Arnouville and Goussainville (one record, three houses: Flanades,
+  the town the record names, got it).
+- **Why so few in Latin America and the FSU:** their weak listings are mostly schools, kindergartens, soup kitchens and
+  clubs next to a community house; the site has the community, not the branch, and a couple's record doesn't date a branch.
+  Only 18 Latin American and 50 FSU weak listings have a center record within 5 km at all.
+
 ## ▶ Dec 22: wives' maiden names, the head shluchim pilot and every other couple found (LIVE)
 
 Owner: "Also I wanna at some point do maiden name research so like I wanna add nee to shlucha's", then "do the maiden
@@ -139,10 +164,10 @@ picked up the wrong women (Colorado "Avigail" from Cape Town, Maryland "Batya" f
     maps rebuilt as sharper layers (design.py -> terrain.py -> fix_lakes/fix_rivers/merge_borders/labels -> base.py;
     needs ne/SR_HR.tif and ne/NE2_HR_LC_SR_W_DR.tif, and the elevation tiles base.py downloads). Captions: both
     clips' approved ones only.
-- **Dec 12, done for Eretz Yisroel (batch il-03, 72 LOW years; last-67.md "Batch il-03"):** undated houses matched to their own director's couple record in The Rebbe's Impact (spellings matched, the record naming the listing's town). Not done yet: the same pass outside Eretz Yisroel.
+- **Dec 12, done for Eretz Yisroel (batch il-03, 72 LOW years; last-67.md "Batch il-03"):** undated houses matched to their own director's couple record in The Rebbe's Impact (spellings matched, the record naming the listing's town). The same pass outside Eretz Yisroel: done Dec 23 (batch world-01, top of this file).
 - **Dec 12, the owner's idea:** many undated centers, in Eretz Yisroel
   and elsewhere, may lack a year only because the center is not matched to its shluchim in the emissary records (which
-  say when each shliach went out). Eretz Yisroel: done (above); the rest of the world not checked yet.
+  say when each shliach went out). Eretz Yisroel: done (above); the rest of the world done Dec 23 (batch world-01).
 - **"That many gone in 1 year?"** (asked about the 29 Morocco villages whose `endEstimate` is 1956; not answered yet).
   The honest answer: no source says they all went in 1956. The documents only say each was gone between Jan 1955 (or
   Feb 1954) and Oct 1959; 1956 for all 29 is my simplification from the Jewish Agency's emigration counts (1955 about
