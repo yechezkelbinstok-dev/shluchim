@@ -16,23 +16,61 @@ def bysize(polys):
     for q in polys:
         r = np.asarray(q[0], float); x, y = r[:, 0], r[:, 1]; a = abs(float(np.dot(x, np.roll(y, 1)) - np.dot(y, np.roll(x, 1)))) / 2; l = float(np.hypot(*np.diff(np.vstack([r, r[:1]]), axis=0).T).sum()); a *= min(1, max(.25, 12 * a / max(1e-9, l * l) * 3))   # (a thread of a lake counts for less)
         o.setdefault(int(math.floor(math.log2(max(a, 1e-4)))), []).append(q)
-    return {k: path(v) for k, v in sorted(o.items())}
+    return {k: Near(v, True) for k, v in sorted(o.items())}
 def lpath(lines):
     p = skia.Path()
     for l in lines: p.addPoly([skia.Point(float(a), float(b)) for a, b in l], False)
     return p
+class Near:
+    """lines, or whole shapes, of which only those by the picture are handed to the pen (the rest could not be seen, and took most of the time)"""
+    def __init__(s, lines, whole=False):
+        s.whole = whole; s.L = lines; s.got = None
+        if whole: s.B = np.array([(*np.min(q[0], 0), *np.max(q[0], 0)) for q in lines], float).reshape(-1, 4)
+        else: s.P = np.concatenate([np.asarray(l, float) for l in lines] or [np.zeros((0, 2))]); n = np.cumsum([len(l) for l in lines]); s.ok = np.ones(max(0, len(s.P) - 1), bool); s.ok[n[:-1] - 1] = False; s.lo, s.hi = np.minimum(s.P[:-1], s.P[1:]), np.maximum(s.P[:-1], s.P[1:])
+    def __call__(s, cx, cy, r):
+        """the path round (cx, cy) as far as r km; kept until the camera has gone on"""
+        if s.got and abs(cx - s.got[0]) + r < s.got[2] and abs(cy - s.got[1]) + r < s.got[2] and s.got[2] < 3.2 * r: return s.got[3]
+        R = 1.5 * r; a, b = np.array([cx - R, cy - R]), np.array([cx + R, cy + R])
+        if s.whole: p = path([s.L[i] for i in np.nonzero((s.B[:, 0] < b[0]) & (s.B[:, 2] > a[0]) & (s.B[:, 1] < b[1]) & (s.B[:, 3] > a[1]))[0]])
+        else:
+            m = np.r_[False, s.ok & (s.lo < b).all(1) & (s.hi > a).all(1), False]; e = np.nonzero(np.diff(m.astype(np.int8)))[0]; p = skia.Path()
+            for i, j in zip(e[::2], e[1::2]): p.addPoly([skia.Point(x, y) for x, y in s.P[i:j + 1].tolist()], False)
+        s.got = (cx, cy, R, p); return p
 OUT = [False]
 def wide(area, cx, cy, sc):
     """does the picture run out of the box where the map is drawn at its finest (km, px a km)? Then the level before it is used"""
     b = [v[1] for v in pc.LOD[area].values() if isinstance(v, tuple)]; r = 1110 / sc; OUT[0] = False
     if b: (x0, x1), (y0, y1) = pc.ll2(np.array(b[0][::2], float), np.array(b[0][1::2], float), area); OUT[0] = bool(cx - r < x0 or cx + r > x1 or cy - r < y1 or cy + r > y0)
 def level(area, sc): ks = sorted(k for k, v in pc.LOD[area].items() if not (OUT[0] and isinstance(v, tuple))); return next((k for k in ks if k >= sc * 0.98), ks[-1])
+import numba as nb
+@nb.njit(cache=True)
+def _tint(cs, m, o):                                                   # the land's colour, softened, times its relief
+    for y in range(o.shape[0]):
+        for x in range(o.shape[1]):
+            b, g, r = cs[y, x, 0] / nb.float32(255), cs[y, x, 1] / nb.float32(255), cs[y, x, 2] / nb.float32(255); L = nb.float32(.114) * b + nb.float32(.587) * g + nb.float32(.299) * r; q = m[y, x]
+            for k, v in ((0, b), (1, g), (2, r)):
+                v = (v * nb.float32(.7) + L * nb.float32(.3)) * nb.float32(0.70 / 0.62) * nb.float32(.55) + _P1[k]; o[y, x, k] = (v * nb.float32(.9) + _P2[k]) * q
+_P1, _P2 = tuple(np.float32(v * .45) for v in (.75, .79, .82)), tuple(np.float32(v) for v in (.086, .088, .089)); _W1, _W2 = tuple(np.float32(v) for v in (.74, .65, .53)), tuple(np.float32(v) for v in (.82, .76, .66))
+@nb.njit(cache=True)
+def _lay(G, t, a, near, o):                                            # the countries' colours on the land, and the water round it
+    I = nb.float32(1)
+    for y in range(o.shape[0]):
+        for x in range(o.shape[1]):
+            q, n = a[y, x], near[y, x]
+            for k in range(3): l = min(max(G[y, x, k] * t[y, x, k] / nb.float32(255), nb.float32(0)), I); o[y, x, k] = l * q + (_W1[k] * (I - n) + _W2[k] * n) * (I - q)
+@nb.njit(cache=True)
+def _top(o, v, r):                                                     # the lines and names (colour times strength) over it
+    I = nb.float32(1)
+    for y in range(o.shape[0]):
+        for x in range(o.shape[1]):
+            q = I - v[y, x, 3] / nb.float32(255)
+            for k in range(3): r[y, x, k] = np.uint8(min(max(o[y, x, k] * q * nb.float32(255) + v[y, x, k], nb.float32(0)), nb.float32(255)))
 class Atlas:
     def __init__(s, area='east'):
         pc.AREA = area; s.area = area; s.J = {int(k): v for k, v in json.load(open(f'{D}/shade/shade.json')).items()}; s.M = {(z, q[0]): np.load(f'{D}/shade/{q[0]}_{z}.npy', mmap_mode='r') for z, v in s.J.items() for q in v}
-        s.land = {k: path(v) for k, v in pickle.load(open(f'{D}/{area}/land.pkl', 'rb')).items()}
+        q = pickle.load(open(f'{D}/{area}/land.pkl', 'rb')); s.land = {k: path(v) for k, v in q.items()}; s.coast = {k: Near([np.vstack([r, r[:1]]) for g in v for r in g if len(r) > 1]) for k, v in q.items()}
         f = f'{D}/{area}/lakes.pkl'; s.lakes = {k: bysize(v) for k, v in pickle.load(open(f, 'rb')).items()} if os.path.exists(f) else None
-        s.rivers = {k: lpath(v) for k, v in pickle.load(open(f'{D}/{area}/rivers.pkl', 'rb')).items()}
+        s.rivers = {k: Near(v) for k, v in pickle.load(open(f'{D}/{area}/rivers.pkl', 'rb')).items()}
         f = f'{D}/colour.npy'
         if not os.path.exists(f):                                     # Natural Earth II's land colour as a soft field, its water and relief taken out
             C = cv2.resize(cv2.imread(NE2), (5400, 2700), interpolation=cv2.INTER_AREA); b, g, r = [C[..., i].astype(int) for i in range(3)]
@@ -61,16 +99,24 @@ class Atlas:
             return r
         m = one(z0) if f < 0.02 or z1 == z0 else one(z1) if f > 0.98 else one(z0) * (1 - f) + one(z1) * f
         m = 1 + (m - 1) * float(np.interp(want, [5.3, 8.2], [0.58, 1.0]))   # (high mountains calmer from afar, so the names on them read)
-        k = s.C.shape[1] / 360; cs = cv2.remap(s.C, np.float32((lo + 180) * k - .5), np.float32((90 - la) * k - .5), cv2.INTER_LINEAR); cs = cv2.warpAffine(cs, np.float32([[st, 0, 0], [0, st, 0]]), (W, H), flags=cv2.INTER_LINEAR).astype(np.float32) / 255
-        L = cs @ np.array([.114, .587, .299], np.float32); cs = cs * .7 + L[..., None] * .3; cs = cs * (0.70 / 0.62); cs = cs * .55 + np.array([.75, .79, .82], np.float32) * .45; cs = cs * .9 + np.array([.086, .088, .089], np.float32)
-        return cs * m[..., None]
+        k = s.C.shape[1] / 360; cs = cv2.remap(s.C, np.float32((lo + 180) * k - .5), np.float32((90 - la) * k - .5), cv2.INTER_LINEAR); cs = cv2.warpAffine(cs, np.float32([[st, 0, 0], [0, st, 0]]), (W, H), flags=cv2.INTER_LINEAR)
+        o = np.empty((H, W, 3), np.float32); _tint(cs, m.astype(np.float32), o); return o
     def frame(s, lon, lat, sc, fills=(), lines=None, rot=0, W=1920, H=1080, over=None, SS=1, fronts=(), mix=None, push=None):
-        cx, cy = pc.ll2(lon, lat, s.area); M = skia.Matrix(); M.setTranslate(-cx, -cy); M.postRotate(math.degrees(rot)); M.postScale(sc, sc); M.postTranslate(W / 2, H / 2); G = s.ground(W, H, cx, cy, sc, rot)
+        cx, cy = pc.ll2(lon, lat, s.area); K = s.__dict__.get('_view'); same = K is not None and K['at'][4:] == (W, H, OUT[0]) and math.hypot(cx - K['at'][0], cy - K['at'][1]) * sc < .01 and abs(sc / K['at'][2] - 1) * 960 < .01 and abs(rot - K['at'][3]) * 1100 < .01
+        if same: cx, cy, sc, rot = K['at'][:4]                          # (the camera is still: the map under the names is kept from the frame before)
+        else: K = s._view = {'at': (cx, cy, sc, rot, W, H, OUT[0])}
+        M = skia.Matrix(); M.setTranslate(-cx, -cy); M.postRotate(math.degrees(rot)); M.postScale(sc, sc); M.postTranslate(W / 2, H / 2)
+        def finish(o, f, c):
+            if over: over(c, M, sc)
+            v = np.empty((H, W, 4), np.uint8); f.makeImageSnapshot().readPixels(skia.ImageInfo.Make(W, H, skia.kBGRA_8888_ColorType, skia.kPremul_AlphaType), v, W * 4, 0, 0); r = np.empty((H, W, 3), np.uint8); _top(o, v, r); return r, M
+        mix = mix or [(1, fills, lines)]; whose = None if fronts or push else tuple((w, tuple((c, id(p)) for c, p in fi), id(li)) for w, fi, li in mix)
+        if whose is not None and K.get('whose') == whose: f = skia.Surface.MakeRasterN32Premul(W, H); c = f.getCanvas(); c.drawImage(K['img'], 0, 0, skia.SamplingOptions(), skia.Paint(BlendMode=skia.BlendMode.kSrc)); c.concat(M); return finish(K['o'], f, c)
+        G = K['G'] if same else K.setdefault('G', s.ground(W, H, cx, cy, sc, rot))
         def mask(draw):
             f = skia.Surface.MakeRaster(skia.ImageInfo.Make(W, H, skia.kAlpha_8_ColorType, skia.kPremul_AlphaType)); c = f.getCanvas(); c.clear(0); c.concat(M); draw(c); return np.frombuffer(f.makeImageSnapshot().tobytes(), np.uint8).reshape(H, -1)[:, :W].astype(np.float32) / 255
-        lp = s.lod(s.land, sc); kp = [(p, v) for k, p in s.lod(s.lakes, sc).items() for v in [min(1, max(0, (2. ** k * sc * sc - 26) / 26))] if v > .02] if s.lakes else []; P = skia.Paint(AntiAlias=True, Color=0xFF000000)
-        a = mask(lambda c: (c.drawPath(lp, P), [c.drawPath(p, skia.Paint(AntiAlias=True, BlendMode=skia.BlendMode.kDstOut, Color=skia.ColorSetARGB(round(255 * v), 0, 0, 0))) for p, v in kp]))
-        mix = mix or [(1, fills, lines)]; t = 0                          # (mix: more than one day's borders at once, one giving way to the next)
+        lp = s.lod(s.land, sc); r = 1115 / sc; kp = [(p(cx, cy, r), v) for k, p in s.lod(s.lakes, sc).items() for v in [min(1, max(0, (2. ** k * sc * sc - 26) / 26))] if v > .02] if s.lakes else []; P = skia.Paint(AntiAlias=True, Color=0xFF000000)
+        a = K['a'] if same else mask(lambda c: (c.drawPath(lp, P), [c.drawPath(p, skia.Paint(AntiAlias=True, BlendMode=skia.BlendMode.kDstOut, Color=skia.ColorSetARGB(round(255 * v), 0, 0, 0))) for p, v in kp]))
+        T = []                                                           # (mix: more than one day's borders at once, one giving way to the next)
         for w, fi, _ in mix:
             f = skia.Surface(W, H); c = f.getCanvas(); c.clear(0xFFFFFFFF); c.concat(M)
             for col, p in fi: c.drawPath(p, skia.Paint(AntiAlias=False, Style=skia.Paint.kStroke_Style, StrokeWidth=9, Color=soft(col, 0.45)))   # (km: the colour carried on to the water's edge)
@@ -81,18 +127,19 @@ class Atlas:
                     for col, p in push[1]: c.drawPath(p, skia.Paint(AntiAlias=False, Color=soft(col, 0.45)))
                     c.restore()
             for col, p, whole, dk, al, _ in fronts: q = soft(col, dk); c.save(); c.clipPath(whole, skia.ClipOp.kIntersect, True); c.drawPath(p, skia.Paint(AntiAlias=True, Color=skia.ColorSetA(q, round(255 * al)))); c.restore()   # (land an army holds: its colour over the country it is in)
-            t = t + w * np.array(f.makeImageSnapshot().toarray(colorType=skia.kBGRA_8888_ColorType))[..., :3].astype(np.float32) / 255
-        land = np.clip(G * t, 0, 1)
-        q = cv2.resize(a, (W // 4, H // 4), interpolation=cv2.INTER_AREA); near = np.clip(sum(cv2.GaussianBlur(q, (0, 0), r) * w for r, w in ((3, .5), (9, .55), (20, .5))) * 1.25, 0, 1); near = cv2.resize(near, (W, H), interpolation=cv2.INTER_CUBIC)[..., None]
-        water = np.array([.74, .65, .53], np.float32) * (1 - near) + np.array([.82, .76, .66], np.float32) * near; o = land * a[..., None] + water * (1 - a[..., None])
+            v = np.empty((H, W, 4), np.uint8); f.makeImageSnapshot().readPixels(skia.ImageInfo.Make(W, H, skia.kBGRA_8888_ColorType, skia.kPremul_AlphaType), v, W * 4, 0, 0); T.append((w, v))
+        t = T[0][1] if len(T) == 1 else sum(np.float32(w) * v for w, v in T)
+        if same: near = K['near']
+        else: q = cv2.resize(a, (W // 4, H // 4), interpolation=cv2.INTER_AREA); near = np.clip(sum(cv2.GaussianBlur(q, (0, 0), r) * w for r, w in ((3, .5), (9, .55), (20, .5))) * 1.25, 0, 1); near = cv2.resize(near, (W, H), interpolation=cv2.INTER_CUBIC)
+        K.update(a=a, near=near); o = np.empty((H, W, 3), np.float32); _lay(G, t, a, near.astype(np.float32), o)
         f = skia.Surface.MakeRasterN32Premul(W, H); c = f.getCanvas(); c.clear(0); c.concat(M); st = lambda col, w: skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, Color=col, StrokeWidth=w / sc, StrokeJoin=skia.Paint.kRound_Join, StrokeCap=skia.Paint.kRound_Cap)
         c.save(); c.clipPath(lp, skia.ClipOp.kIntersect, True)
         for k, p in s.rivers.items():                                 # a river's width by its water; the small ones come in as the camera nears
             v = 0.62 * 2 ** (k * 0.40) * (sc / 2.4) ** 0.45; al = min(1, max(0, (v - 0.62) / 0.35))
-            if al > 0.03: c.drawPath(p, st(skia.ColorSetARGB(int(215 * al), 70, 114, 148), max(0.7, v)))
+            if al > 0.03: c.drawPath(p(cx, cy, r), st(skia.ColorSetARGB(int(215 * al), 70, 114, 148), max(0.7, v)))
         c.restore()
         for p, v in kp: c.drawPath(p, skia.Paint(AntiAlias=True, Color=skia.ColorSetARGB(round(255 * v), 168, 194, 209))); c.drawPath(p, st(skia.ColorSetARGB(round(110 * v), 59, 92, 117), 0.9))
-        c.drawPath(lp, st(skia.ColorSetARGB(150, 59, 92, 117), 1.1))
+        c.drawPath(s.lod(s.coast, sc)(cx, cy, r), st(skia.ColorSetARGB(150, 59, 92, 117), 1.1))
         if push:
             ln = st(skia.ColorSetARGB(255, 62, 50, 44), 1.7); c.save(); c.clipPath(lp, skia.ClipOp.kIntersect, True); c.saveLayerAlpha(None, 165); c.drawPath(mix[0][2], ln)
             for p, clip in push[0]:                                     # (the old lines gone and the new ones there in the land taken so far, and a line on its edge)
@@ -110,6 +157,5 @@ class Atlas:
             c.saveLayer(None, None)
             for col, p, whole, dk, al, _ in [q for q in fronts if q[5] is not None]: c.save(); c.clipPath(lp, skia.ClipOp.kIntersect, True); c.clipPath(whole, skia.ClipOp.kIntersect, True); c.save(); c.clipPath(p, skia.ClipOp.kIntersect, True); c.drawColor(0, skia.BlendMode.kClear); c.restore(); c.drawPath(p, st(skia.ColorSetARGB(round(200 * al), 52, 44, 48), 2.6)); c.restore()
             c.restore()
-        if over: over(c, M, sc)
-        v = f.makeImageSnapshot().toarray(colorType=skia.kBGRA_8888_ColorType).astype(np.float32) / 255; al = v[..., 3:]; o = o * (1 - al) + v[..., :3] * al
-        return np.clip(o * 255, 0, 255).astype(np.uint8), M
+        if whose is not None: K.update(whose=whose, o=o, img=f.makeImageSnapshot())
+        return finish(o, f, c)
