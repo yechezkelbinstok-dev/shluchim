@@ -5,12 +5,12 @@ Read this whole file before doing anything. It is kept short on purpose: only wh
 
 ## 0. Dec 19 (read first)
 
-## STATE Dec 24, 15:21 UTC (newest)
+### STATE Dec 24, 15:21 UTC (newest; read first)
 - All six review copies of Parts 1 and 2 are with the owner (1a, 1b, 1c, 1d, 2a, 2b; 60 fps; scratchpad send_new/). The owner is reviewing. Change NOTHING in the film until they say they are done; every note goes first into work/video/design/journey/FILM_CORRECTIONS.md (now at 161), committed and pushed.
 - The good whole files: scratchpad review_new/w/rashab.mp4 (8883 frames) and review_new/w/part2.mp4; not review_new/part1.mp4 or part2.mp4 (they have the older Rebbe Rashab and Warsaw without its name).
 - Waiting to be done after the review: note 160 (East Yerushalayim Jordan's until 7 June 1967, big and small map), Aqaba before 1965, the line of 1949 from April 1949, Sinai back in two steps, and the other lines under "Found by me" in FILM_CORRECTIONS.md.
 
-### STATE Dec 24, 15:00 UTC (newest; read first)
+### STATE Dec 24, 15:00 UTC (older)
 - **The owner's second review is running** (note 159). Sent as new copies: Part 1a (Alter Rebbe), 1b (Mitteler Rebbe to the Rebbe Maharash), Part 2a, Part 2b. Every note they send: save it in FILM_CORRECTIONS.md first, change nothing in the film until they say they are done.
 - Still to send: Part_1c_Rebbe_Rashab, Part_1d_Frierdiker_Rebbe_to_1927 (scratchpad rashab_fix.sh makes both: 1918 drawn again from frozen9, laid into rashab at frames 5942-7912).
 - 1918 again: today's rule for Galicia had given Austria a strip 16 km wide along the whole German border (12 s of film); flow.py austrian() now; and the land round Lublin and Kielce stays Austria's until 11 November 1918 (it was, from 1915).
