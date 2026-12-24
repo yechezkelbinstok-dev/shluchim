@@ -26,7 +26,8 @@ def make():
     w = fill('1772-01-01', *PL).intersection(fill('1774-01-01', 'Russian Empire')); b2 = fill('1792-06-01', *PL).intersection(fill('1794-01-01', 'Russian Empire')); b3 = fill('1794-01-01', *PL).intersection(fill('1796-06-01', 'Russian Empire')).difference(G['Courland'].buffer(1.5)); by = fill('1807-06-20', 'Prussia').intersection(fill('1807-09-01', 'Russian Empire'))
     south = unary_union([G['Khersonskaya'].buffer(3), G['Ekaterinoslavskaya'].buffer(3), G['Taurida']]).difference(unary_union([G['Kharkov'], G['Poltava'], G['Kiev'], G['Podolia']])); land = lambda g: ok(g.buffer(2).buffer(-2))   # (the rough 1897 outlines give way to the sharp ones beside them)
     print('white russia', round(w.area), '1793', round(b2.area), '1795', round(b3.area), 'bialystok', round(by.area), 'south', round(south.area), flush=True)
-    a = land(unary_union([w, south])); b = land(unary_union([a, b2, G['Kiev'], G['Chernigov'], G['Poltava']])); c = land(unary_union([b, b3])); d = land(unary_union([c, by])); e = land(unary_union([d, G['Bessarabia']])); later = unary_union([b2])
+    gap = pc.pr(shapely.Polygon([(29.3, 47.5), (33.6, 47.5), (33.6, 49.3), (29.3, 49.3)]).segmentize(.05)).difference(G['Kharkov']); fr = lambda q: gap.intersection(fill(q, 'Russian Empire'))   # (between the rough outline of Kherson and the sharp one of Kiev: New Russia too)
+    a = land(unary_union([w, south, fr('1792-06-01').difference(G['Poltava'])])); b = land(unary_union([a, b2, fr('1794-07-01'), G['Kiev'], G['Chernigov'], G['Poltava']])); c = land(unary_union([b, b3])); d = land(unary_union([c, by])); e = land(unary_union([d, G['Bessarabia']])); later = unary_union([b2])
     V = [('1791-12-23', a), ('1792-01-09', a), ('1794-06-23', b), ('1795-10-24', c), ('1807-07-09', d), ('1812-07-05', e), ('1816-05-01', e)]; o = []
     for q, g in V:
         r = {}

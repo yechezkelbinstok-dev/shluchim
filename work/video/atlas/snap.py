@@ -103,7 +103,8 @@ def better(names, geo, day, area, net=[None]):
     segs = np.concatenate([np.concatenate([c[:-1], c[1:]], 1) for g in geo for x in parts(g) for r in (x.exterior, *x.interiors) for c in [np.asarray(r.coords)]])
     k = np.where((segs[:, 0] < segs[:, 2]) | ((segs[:, 0] == segs[:, 2]) & (segs[:, 1] <= segs[:, 3])), 1, 0)[:, None]; segs = np.where(k, segs, segs[:, [2, 3, 0, 1]]); u, c = np.unique(segs, axis=0, return_counts=True)
     join = lambda q: [np.asarray(l.coords) for l in getattr(shapely.line_merge(shapely.multilinestrings(q.reshape(-1, 2, 2))), 'geoms', [shapely.line_merge(shapely.multilinestrings(q.reshape(-1, 2, 2)))])] if len(q) else []
-    shared, alone = join(u[c > 1]), join(u[c == 1]); G = dict(zip(names, geo)); new, km, hand = [], 0, []; [shapely.prepare(g) for g in geo]
+    shared, alone = join(u[c > 1]), join(u[c == 1]); E = {tuple(q) for l in alone for q in (l[0], l[-1])}; shared = [x for l in shared for i in [[0] + [j for j in range(1, len(l) - 1) if tuple(l[j]) in E] + [len(l) - 1]] for a, b in zip(i, i[1:]) for x in [l[a:b + 1]]]   # (where another line comes in, the border keeps its point)
+    G = dict(zip(names, geo)); new, km, hand = [], 0, []; [shapely.prepare(g) for g in geo]
     todo = []
     for a, b, A, B, pts in HAND:
         if a <= day < b and A in G and B in G and area == 'east': todo.append((A, B, route(R, pts, area)))
@@ -122,9 +123,12 @@ def better(names, geo, day, area, net=[None]):
             o += list(X); t = b
         z = np.asarray(shapely.ops.substring(q, t, q.length).coords) if q.length > t + .01 else np.asarray(q.interpolate(q.length).coords); o += list(snap(z, R)[0]) if len(z) > 1 else list(z); o = np.array(o); o[0], o[-1] = l[0], l[-1]; new.append(o); hand.append(round(sum(b - a for a, b, _ in cut)))
     if not km and not hand: return names, geo, 0, hand
-    F = np.array(list(polygonize(unary_union([shapely.LineString(x) for x in alone + new if len(x) > 1])))); T = shapely.STRtree(np.array(geo)); own = np.full(len(F), -1); best = np.zeros(len(F))
+    F = np.array(list(polygonize(shapely.union_all([shapely.LineString(x) for x in alone + new if len(x) > 1], grid_size=1e-3))));   # (on a grid of a metre: otherwise a line that touches itself comes apart there)
+    T = shapely.STRtree(np.array(geo)); own = np.full(len(F), -1); best = np.zeros(len(F))
     P = [(j, x) for j, g in enumerate(geo) for x in parts(g)]; T = shapely.STRtree([x for _, x in P]); fi, pi = T.query(F, predicate='intersects'); ar = shapely.area(shapely.intersection(F[fi], T.geometries[pi])); tot = {}
     for f, q, a in zip(fi, pi, ar): tot[f, P[q][0]] = tot.get((f, P[q][0]), 0) + a
     for (f, j), a in tot.items():
         if a > best[f]: best[f], own[f] = a, j
-    keep = best > .3 * shapely.area(F); return names, [shapely.coverage_union_all(F[keep & (own == j)]) if (keep & (own == j)).any() else geo[j] for j in range(len(geo))], round(km), hand
+    keep = best > .3 * shapely.area(F); bad = [(names[j], round(geo[j].area), round(float(shapely.area(F[keep & (own == j)]).sum()))) for j in range(len(geo)) if geo[j].area > 1500 and abs(float(shapely.area(F[keep & (own == j)]).sum()) - geo[j].area) > .06 * geo[j].area + 900 and not hand]
+    if bad: print('BAD', day, bad, flush=True)                          # (a country must not get lost, or swallow its neighbour)
+    return names, [shapely.coverage_union_all(F[keep & (own == j)]) if (keep & (own == j)).any() else geo[j] for j in range(len(geo))], round(km), hand

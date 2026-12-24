@@ -1,7 +1,7 @@
 # A piece of the film on the new map: the camera, route, dates and captions of a journey clip (journey.py's JSON), everything drawn afresh a frame.
 #   python3 film.py CLIP FRAME OUT.png [FRAME OUT.png ...]
 import sys, os, re, json, math, pickle, datetime, numpy as np, cv2; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import skia, atlas as at, prep_common as pc, countries as co, borders as bo
+import skia, atlas as at, prep_common as pc, countries as co, borders as bo, cues
 from pyproj import Transformer
 J = at.D + '/../jw/design/'; INK, ROUTE = skia.Color(33, 29, 26), skia.Color(158, 44, 36); FD = J + 'fonts/plex/'
 TF = {k: skia.Typeface.MakeFromFile(FD + v) for k, v in {'r': 'zYXGKVElMYYaJe8bpLHnCwDKr932-G7dytD-Dmu1swZSAXcomDVmadSD6llzAA.ttf', 'm': 'zYXGKVElMYYaJe8bpLHnCwDKr932-G7dytD-Dmu1swZSAXcomDVmadSD2FlzAA.ttf', 's': 'zYXGKVElMYYaJe8bpLHnCwDKr932-G7dytD-Dmu1swZSAXcomDVmadSDNF5zAA.ttf',
@@ -29,6 +29,7 @@ def text(c, t, x, y, k, sz, col=INK, a=1.0, ls=0, al='l', glow=0.92, blur=10):
     for g in G: c.drawTextBlob(g, 0, 0, h); c.drawTextBlob(g, 0, 0, h)
     p = skia.Paint(AntiAlias=True, Color=skia.ColorSetA(col, int(skia.ColorGetA(col) * a)))
     for g in G: c.drawTextBlob(g, 0, 0, p)
+def blend(a, b, t): return a if t <= 0 else b if t >= 1 else '#' + ''.join('%02x' % round(int(a[i:i + 2], 16) * (1 - t) + int(b[i:i + 2], 16) * t) for i in (1, 3, 5))
 ease = lambda x: (lambda t: t * t * (3 - 2 * t))(min(1, max(0, x)))
 # the Hebrew date, by the calendar's own arithmetic (as journey.html)
 def _el(y): m = (235 * y - 234) // 19; p = 12084 + 13753 * m; d = 29 * m + p // 25920; return d + 1 if (3 * (d + 1)) % 7 < 3 else d
@@ -54,6 +55,7 @@ MO = 'January February March April May June July August September October Novemb
 PLACE = {'Teveria': (35.541, 32.7885)}                                 # where the old film had a town's dot off the town
 THROUGH = {'mitteler_rebbe': {7: (8, 31.89, 51.05), 1: (8, 31.89, 51.05)}}   # Homel - Haditch and Haditch - Shklov go through Niezhin itself
 FRONTS = {'alter_rebbe': ['1812'], 'rashab': ['1915'], 'poland': ['1939'], 'france': ['1940']}
+PARTS = 'alter_rebbe mitteler_rebbe tzemach_tzedek maharash rashab frierdiker_rebbe rr1930 poland france chicago paris'.split()   # the pieces in order
 NONAME = {'Brindisi', 'Le Havre'}                                      # only where he changed ships: no name (the owner)
 SMALL = {'Alexandria'}; PUSH_N = 90
 SHIPS = ('Serpa Pinto', 'Drottningholm', 'Île de France', 'Ile de France', 'Mauretania')
@@ -81,7 +83,7 @@ def unhook(P, d, keep=None, ratio=.45, most=45.):
 class Film:
     def spot(s, p): return np.array(pc.ll2(*PLACE[p['name']], s.area), float).ravel() if p['name'] in PLACE else s.km(p['xy'])[0]
     def __init__(s, clip, area=None):
-        s.C = C = json.load(open(f'{J}out/{clip}_clip.json')); F = {q['name']: q for q in json.load(open(J + 'frames.json'))}[C['canvas']]; area = area or ('west' if 'merc' in F['proj'] or C['frames']['date'][0] > -1275000000000 else 'east'); s.a = at.Atlas(area); s.area = area; s.M = json.load(open(f'{J}out/{C["canvas"]}.json'))
+        s.C = C = json.load(open(f'{J}out/{clip}_clip.json')); cues.first(C, clip); F = {q['name']: q for q in json.load(open(J + 'frames.json'))}[C['canvas']]; area = area or ('west' if 'merc' in F['proj'] or C['frames']['date'][0] > -1275000000000 else 'east'); s.a = at.Atlas(area); s.area = area; s.M = json.load(open(f'{J}out/{C["canvas"]}.json'))
         T = Transformer.from_crs('EPSG:4326', F['proj'], always_xy=True); I = Transformer.from_crs(F['proj'], 'EPSG:4326', always_xy=True); x0, y0 = T.transform(*F['center']); s.k = F['k']; same = pc.PROJ[area].replace(' +datum=WGS84', '') in F['proj']
         W, H = F.get('W', 1920), F.get('H', 1080)
         def km(P):                                                   # the clip's map px to the atlas's km
@@ -89,13 +91,14 @@ class Film:
             if same: return np.stack([X / 1000, -Y / 1000], 1)
             lo, la = I.transform(X, Y); return np.stack(pc.ll2(lo, la, area), 1)
         s.km = km; s.path = km(C['path']); s.pd = np.array(C['pathd']); s.cam = np.array([(c + [0])[:4] if len(c) < 4 else c[:4] for c in C['frames']['cam']], float); s.ck = km(s.cam[:, :2]); s.sc = s.cam[:, 2] * s.k; s.date = np.array(C['frames']['date'], np.int64); s.dist = np.array(C['frames']['dist'], float); s.clip = clip
-        s.S = json.load(open(f'{at.D}/{area}/states/states.json')); s.S0 = np.array([np.datetime64(a, 'ms').astype(np.int64) for a, _, _ in s.S], float); s._st = {}; s._own = {}; s._cap, s._w = {}, {}
+        s.S = json.load(open(f'{at.D}/{area}/states/states.json')); s.S0 = np.array([np.datetime64(a, 'ms').astype(np.int64) for a, _, _ in s.S], float); s._st = {}; s._own = {}; s._day = {}; s._cap, s._w = {}, {}
         ren = C.get('rename') or {}; tier = C.get('town_tier') or {}; seen = set(); s.T = []
         for p in C.get('places') or []: s.T.append((ren.get(p['name'], p['name']), *s.spot(p), 'town' if p['name'] in SMALL else 'place', p)); seen.add(ren.get(p['name'], p['name']))
         for x, y, n, r in [*(C.get('towns_add') or []), *s.M['towns']]:
             n = ren.get(n, n)
             if n not in seen and n not in NONAME: seen.add(n); s.T.append((n, *km([x, y])[0], tier.get(n, 'town' if n in ('Vilna', 'Warsaw', 'Kiev') else 'town'), r))
         if area == 'west': s.T += [(n, *pc.ll2(lo, la, area), 'town', 6) for n, lo, la in YISROEL if n not in seen]
+        s.before()
         s.rides(); s.pace()
         s.N = [(a, b, t, *pc.ll2(lo, la, area), sz, ls) for a, b, t, lo, la, sz, ls in co.NAMES];
         s.vis2 = [(g['fa'], g['fb'], *P) for o in s.C.get('others') or [] for g in o['segs'] if g['fb'] > g['fa'] for P in (g['pts'][0], g['pts'][-1])]
@@ -108,7 +111,7 @@ class Film:
         """his ways along the railways and roads of the time (rides.py, survey.py) in place of the old lines, eased onto the towns' dots at both ends"""
         import rides as rd; G = s.C['legs']; V = [(d, s.spot(p)) for p in s.C.get('places') or [] for d in p['visits']]; R = {}
         def get(k):
-            v = rd.way(s.clip, k)
+            v = rd.way(s.clip, (s.C.get('leg_was') or range(len(G)))[k])
             if v is None: return None
             v = np.array(v, float); return np.stack(pc.ll2(v[:, 0], v[:, 1], s.area), 1)
         for k in range(len(G)):
@@ -143,7 +146,7 @@ class Film:
                 g['pts'] = P; g['cum'] = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]
     def pace(s):
         """the clip's own time stretched where he or the camera goes faster than the one pace of the film, and nowhere else: everything (camera, dates, captions) stretches with it"""
-        n = len(s.date); at_ = np.array([s.at_d(d)[0] for d in s.dist]) if len(s.pd) > 1 else np.repeat(s.path[:1], n, 0); sc = s.sc; v = np.hypot(*np.diff(at_, axis=0).T) * sc[1:] * 60
+        n = len(s.date); keep = cues.before(s, n); at_ = np.array([s.at_d(d)[0] for d in s.dist]) if len(s.pd) > 1 else np.repeat(s.path[:1], n, 0); sc = s.sc; v = np.hypot(*np.diff(at_, axis=0).T) * sc[1:] * 60
         sea = np.zeros(n - 1, bool)
         for g in s.C['legs']:
             if g['mode'] in ('sea', 'air'): sea |= (s.dist[1:] > g['d0']) & (s.dist[1:] <= g['d1'])
@@ -155,7 +158,7 @@ class Film:
                 a, b = int(g['fa']), int(min(g['fb'], n - 1))
                 if b > a + 1 and a >= 0:                             # (only while he is on the picture)
                     t = (np.arange(a, b) - g['fa']) / (g['fb'] - g['fa']); u = g['cum'][-1] * t * t * (3 - 2 * t); p = np.stack([np.interp(u, g['cum'], g['pts'][:, i]) for i in (0, 1)], 1); see = (np.abs(p - s.ck[a:b]) * sc[a:b, None] < [1040, 640]).all(1); x[a:b] = np.maximum(x[a:b], see * g['cum'][-1] * 6 * t * (1 - t) / (g['fb'] - g['fa']) * 60 * sc[a:b] / s.PACE)
-        x = gf(mx(x, 9), 7, mode='nearest'); dt = (1 + x ** 6) ** (1 / 6); s.stretch = dt; T = np.r_[0, np.cumsum(dt)]; m = int(round(T[-1])) + 1; f = np.interp(np.linspace(0, T[-1], m), T, np.arange(n)); s.f_old = f
+        x = gf(mx(x, 9), 7, mode='nearest'); dt = (1 + x ** 6) ** (1 / 6) * keep[1:]; s.stretch = dt; T = np.r_[0, np.cumsum(dt)]; m = int(round(T[-1])) + 1; f = np.interp(np.linspace(0, T[-1], m), T, np.arange(n)); s.f_old = f
         for k in ('cam', 'ck'): a = getattr(s, k); setattr(s, k, np.stack([np.interp(f, np.arange(n), a[:, i]) for i in range(a.shape[1])], 1))
         s.sc = np.exp(np.interp(f, np.arange(n), np.log(sc))); s.dist = np.interp(f, np.arange(n), s.dist)
         # (the old camera's path was written down to a hundredth of its map's pixel: close in, the whole picture hopped a third of a pixel at a time instead of gliding)
@@ -166,7 +169,7 @@ class Film:
             for q in [o, *o['segs']]:
                 for k in ('f0', 'f1', 'fa', 'fb', 'l1'):
                     if k in q: q[k] = to(q[k])
-        s.to = to; s.trips(); s.days(n)
+        s.to = to; cues.after(s); s.trips(); s.days(n)
     def days(s, n):
         """the two lines of the date on every frame (settled Dec 15): the full date only in the clip's stretches ('full_dates'), months where the days are not known, else the year alone;
         a day changes once (the evening, already the next Hebrew day, shows the next day whole); a stretch begins and ends on a day that stays up"""
@@ -258,8 +261,18 @@ class Film:
     def state(s, day, sc):                                             # who holds what on a day (prep_states.py), at the level of detail for this scale
         n = next((k for a, b, k in s.S if a <= day < b), None); lod = at.level(s.area, sc)
         if (n, lod) not in s._st:
-            o = pickle.load(open(f'{at.D}/{s.area}/states/{n}.pkl', 'rb')); s._own[n, lod] = {}; [s._own[n, lod].setdefault(co.GROUP.get(k, k), []).append(g) for k, g in o['fills'][lod]]; s._st[n, lod] = ([(co.colour(co.GROUP.get(k, k) if n < '1918-10-30' or k not in co.HABS else k, n), at.path(g)) for k, g in o['fills'][lod]], at.lpath(o['lines'][lod]))
+            o = pickle.load(open(f'{at.D}/{s.area}/states/{n}.pkl', 'rb')); s._own[n, lod] = {}; [s._own[n, lod].setdefault(co.GROUP.get(k, k), []).append(g) for k, g in o['fills'][lod]]; s._st[n, lod] = ([(co.colour(co.GROUP.get(k, k) if n < '1918-10-30' or k not in co.HABS else k, n), at.path(g), co.GROUP.get(k, k)) for k, g in o['fills'][lod]], at.lpath(o['lines'][lod]))
         return s._st[n, lod]
+    def hue(s, k, col, f):
+        """a country's colour at a frame: Germany darkens slowly after January 1933, and the lands it takes whole go over to its colour"""
+        if s.area != 'west' or k not in co.DARK: return col
+        a = co.DARK[k]; h = lambda d, n: ease((f - s.day(d)) / n)
+        if k != 'Germany': return blend(col, blend(co.COL['Germany'], co.NAZI, 1), h(a[0], 130) * (1 - h(a[1], 130)))
+        return blend(col, co.NAZI, h(a[0], 260) * (1 - h(a[1], 130)))
+    def day(s, d):
+        if d not in s._day: t = np.datetime64(d, 'ms').astype(np.int64); i = int(np.searchsorted(s.date, t)); s._day[d] = -9999 if i == 0 else i if i < len(s.date) else 10 ** 9
+        return s._day[d]
+    def seen(s, day, sc, f): a, b = s.state(day, sc); return [(s.hue(k, c, f), p) for c, p, k in a], b
     def whole(s, name, day, sc):                                       # all of a country's land on a day, as one outline
         s.state(day, sc); n = next(k for a, b, k in s.S if a <= day < b); p = skia.Path(); lod = at.level(s.area, sc)
         if ('path', name, n, lod) not in s._own: [p.addPath(at.path(g)) for q in ((name,) if isinstance(name, str) else name) for g in s._own[n, lod][q]]; s._own['path', name, n, lod] = p
@@ -282,8 +295,18 @@ class Film:
         d = dot * .7 + 5; q = ((X + z, Y - sz * .5, X + z + w, Y + sz * .5), (X - z - w, Y - sz * .5, X - z, Y + sz * .5), (X - w / 2, Y - z - sz * .8, X + w / 2, Y - z), (X - w / 2, Y + z, X + w / 2, Y + z + sz * .8))
         return q + ((X + d, Y - d - sz * .8, X + d + w, Y - d), (X + d, Y + d, X + d + w, Y + d + sz * .8), (X - d - w, Y - d - sz * .8, X - d, Y - d), (X - d - w, Y + d, X - d, Y + d + sz * .8))   # right, left, above, below, and the four corners
     def w(s, t, k, sz, ls=0): return s._w.setdefault((t, k, sz, ls), width(t, k, sz, ls))
+    def before(s):
+        """what the piece before leaves on the picture: its names (side and look) stay as they are, its dot goes slowly"""
+        i = PARTS.index(s.clip) if s.clip in PARTS else 0; f = f'{at.D}/last/{PARTS[i - 1]}.json'; s.prev = json.load(open(f)) if i and os.path.exists(f) else None
+        if s.prev and s.prev['area'] != s.area: s.prev = None              # (Part 2 begins afresh)
+        have = {t[0] for t in s.T}
+        for n, q in (s.prev['towns'] if s.prev else {}).items():
+            if n not in have: s.T.append((n, *q['at'], 'place' if q['look'] == 'place' else q['look'], {'name': n, 'xy': [-1e9, -1e9], 'visits': []} if q['look'] == 'place' else q['w']))
     def plan(s):
-        import names; names.plan(s)
+        import names; names.plan(s, s.prev and {**{n: (q['side'], q['look']) for n, q in s.prev['towns'].items()}, **{n: (0, 'land') for n in s.prev['lands']}})
+        os.makedirs(f'{at.D}/last', exist_ok=True); T = {t[0]: t for t in s.T}; n = len(s.date) - 1; g = next((g for g in reversed(s.C['legs']) if g['d0'] < s.dist[n]), {})
+        json.dump({'area': s.area, 'date': int(s.date[n]), 'dot': [float(v) for v in (s.at_d(s.dist[n])[0] if len(s.pd) > 1 else s.path[0])], 'col': g.get('col'), 'lands': [k for k, v in s.last.items() if v[1] == 'land'],
+                   'towns': {k: {'side': int(v[0]), 'look': v[1], 'at': [float(x) for x in T[k][1:3]], 'w': T[k][4] if isinstance(T[k][4], (int, float)) else 9} for k, v in s.last.items() if v[1] != 'land'}}, open(f'{at.D}/last/{s.clip}.json', 'w'), ensure_ascii=False)
     @staticmethod
     def dense(P, step):
         q = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]; k = np.linspace(0, q[-1], max(2, int(q[-1] / step) + 1)); return np.stack([np.interp(k, q, P[:, i]) for i in (0, 1)], 1)
@@ -347,20 +370,24 @@ class Film:
                 if no or np.hypot(X - scr(here)[0], Y - scr(here)[1]) < 1: continue
                 for r, k in ((8.6, skia.Color(251, 249, 244)), (6.3, skia.Color(*[int(col[i:i + 2], 16) for i in (1, 3, 5)]) if col else ROUTE), (2.3, skia.Color(251, 249, 244))): c.drawCircle(X, Y, r, skia.Paint(AntiAlias=True, Color=skia.ColorSetA(k, int(255 * a))))
             X, Y = scr(here); col = next((g.get('col') for g in reversed(C['legs']) if g['d0'] < d), None)   # (a grey way keeps its grey dot at its end too)
-            for r, col in ((9.5, skia.Color(251, 249, 244)), (7, skia.Color(*[int(col[i:i + 2], 16) for i in (1, 3, 5)]) if col else ROUTE), (2.6, skia.Color(251, 249, 244))): c.drawCircle(X, Y, r, skia.Paint(AntiAlias=True, Color=col))
+            b_ = 1
+            if s.prev and np.hypot(*(np.array(s.prev['dot']) - here)) > 1 and f < 150:       # (at a join: the dot of the Rebbe before goes slowly, then this one comes)
+                b_ = ease((f - 60) / 45); x_, y_ = scr(s.prev['dot']); q = s.prev['col']
+                for r, k in ((9.5, skia.Color(251, 249, 244)), (7, skia.Color(*[int(q[i:i + 2], 16) for i in (1, 3, 5)]) if q else ROUTE), (2.6, skia.Color(251, 249, 244))): c.drawCircle(x_, y_, r, skia.Paint(AntiAlias=True, Color=skia.ColorSetA(k, int(255 * (1 - ease((f - 36) / 60))))))
+            for r, col in ((9.5, skia.Color(*[int(col[i:i + 2], 16) for i in (1, 3, 5)]) if col else ROUTE), (2.6, skia.Color(251, 249, 244))): c.drawCircle(X, Y, r, skia.Paint(AntiAlias=True, Color=skia.ColorSetA(col, int(255 * b_))))
             text(c, s.DS[f][0], 64, 108, 'h', 64, INK, 1, 0, 'l', .9, 12); text(c, s.DS[f][1], 66, 156, 'r', 30, skia.ColorSetARGB(215, 33, 29, 26), 1, 0, 'l', .95, 12)
             if cap:
                 al = ease((f - cap['f0']) / 30) * ease((cap['f1'] - f) / 30); L = s.caps(cap)[1]
                 for j, l in enumerate(L):                              # (a ship's name in italics)
                     q = [w for w in re.split('(' + '|'.join(SHIPS) + ')', l) if w]; x = W / 2 - sum(width(w, 'i' if w in SHIPS else 'm', 42) for w in q) / 2
                     for w in q: k = 'i' if w in SHIPS else 'm'; text(c, w, x, H - 64 - (len(L) - 1 - j) * 56, k, 42, INK, al, 0, 'l', .94, 13); x += width(w, k, 42)
-        fr = [(col, p, s.whole(over, x.on, sc), dk, al) for x in s.fronts for col, p, over, dk, al in x.at(f)]
-        q = s.date[np.clip(np.arange(f - 24, f + 25, 2), 0, len(s.date) - 1)]; n, k = np.unique(np.searchsorted(s.S0, q, 'right') - 1, return_counts=True); mix = [(m / 25, *s.state(s.S[max(0, i)][0], sc)) for i, m in zip(n, k)]   # (when borders change, the old give way to the new over most of a second)
+        fr = [(s.hue('Germany', col, f) if col == co.COL['Germany'] else col, p, s.whole(over, x.on, sc), dk, al) for x in s.fronts for col, p, over, dk, al in x.at(f)]
+        q = s.date[np.clip(np.arange(f - 24, f + 25, 2), 0, len(s.date) - 1)]; n, k = np.unique(np.searchsorted(s.S0, q, 'right') - 1, return_counts=True); mix = [(m / 25, *s.seen(s.S[max(0, i)][0], sc, f)) for i, m in zip(n, k)]   # (when borders change, the old give way to the new over most of a second)
         for p in s.push:
             q = p.at(f)
-            if q: return s.a.frame(lo, la, sc, (), None, rot, W, H, over, fronts=fr, mix=[(1, *s.state(p.old, sc))], push=(q, *s.state(p.new, sc)))[0]
-            if f >= p.f0 - 26 and f < p.f0: mix = [(1, *s.state(p.old, sc))]
-            elif p.f0 + PUSH_N <= f < p.f0 + PUSH_N + 26: mix = [(1, *s.state(p.new, sc))]
+            if q: return s.a.frame(lo, la, sc, (), None, rot, W, H, over, fronts=fr, mix=[(1, *s.seen(p.old, sc, f))], push=(q, *s.seen(p.new, sc, f)))[0]
+            if f >= p.f0 - 26 and f < p.f0: mix = [(1, *s.seen(p.old, sc, f))]
+            elif p.f0 + PUSH_N <= f < p.f0 + PUSH_N + 26: mix = [(1, *s.seen(p.new, sc, f))]
         return s.a.frame(lo, la, sc, (), None, rot, W, H, over, fronts=fr, mix=mix)[0]
 if __name__ == '__main__':
     import time; t = time.time(); F = Film(sys.argv[1]); print('ready', round(time.time() - t, 1), flush=True)

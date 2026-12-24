@@ -78,7 +78,7 @@ def held1812(Z, t):
 def rings(phi, G, up=2):
     """the land where phi > 0, as smooth outlines in the map's km"""
     from skimage.measure import find_contours
-    q = np.pad(phi, 1, constant_values=-9.); return [np.stack([(c[:, 1] - 1) * ST + G.x0, (c[:, 0] - 1) * ST + G.y0], 1) for c in find_contours(q, 0.0) if len(c) > 12]
+    q = np.pad(phi, 1, constant_values=-9.); return [np.stack([(c[:, 1] - 1) * ST + G.x0, (c[:, 0] - 1) * ST + G.y0], 1) for c in find_contours(q, 0.0) if len(c) > 12 and abs(np.dot(c[:-1, 0], c[1:, 1]) - np.dot(c[:-1, 1], c[1:, 0])) / 2 * ST * ST > 350]   # (no pinholes)
 def zone(G, name, frame):
     """the owner film's day-by-day maps (zones*.bin, made for the old map) on this grid: who holds each spot on the first day, who after, and the day it changes"""
     D = at.D + '/../jw/design/'; from pyproj import Transformer; S = {s['name']: s for s in json.load(open(D + 'frames.json'))}[frame]; z = json.load(open(D + f'out/{name}.json')); b = open(D + f'out/{name}.bin', 'rb').read(); W, H, R, last = np.frombuffer(b, np.int32, 4); n = int(W) * int(H); R = R / 1000
@@ -120,7 +120,8 @@ def held1915(Z, t):
     return [(c, 'Germany', 'Russian Empire'), (au, 'Austria', 'Russian Empire'), (r, 'Russia', 'Austria')]
 def sd(m): return (edt(m) - edt(~m)) * ST                              # km inside (above 0) or outside a shape
 def years1939():
-    G = Grid(13.8, 47.6, 29.2, 56.2, 'west'); PL = land(G, '1939-08-30', 'Poland'); SU = land(G, '1939-10-07', 'Soviet'); s0, ch, ok = zone(G, 'zones1939_d', 'w1939pl'); end = day('1939-10-05T12:00'); g = lambda v: np.isin(v, (1, 3, 6)); r = lambda v: np.isin(v, (2, 4, 5))
+    G = Grid(13.8, 47.6, 29.2, 56.2, 'west'); PL = land(G, '1939-08-30', 'Poland'); SU = land(G, '1939-10-07', 'Soviet') | (PL & land(G, '1939-10-07', 'Lithuania'));   # (Vilna and the land round it: taken by the Soviets on 18-19 September, given to Lithuania in October)
+    s0, ch, ok = zone(G, 'zones1939_d', 'w1939pl'); end = day('1939-10-05T12:00'); g = lambda v: np.isin(v, (1, 3, 6)); r = lambda v: np.isin(v, (2, 4, 5))
     T = np.full(PL.shape, np.inf); Si = T.copy(); So = T.copy(); cur = s0
     for t, v in ch:
         t = np.where(np.isfinite(t), np.minimum(t, end - .3), np.inf); f = np.isfinite(t) & (v != 255) & (v != cur); T = np.where(f & (g(v) | r(v)), np.minimum(T, t), T); Si = np.where(f & r(v), np.minimum(Si, t), Si); So = np.where(f & r(cur) & ~r(v), t, np.where(f & r(v), np.inf, So)); cur = np.where(f, v, cur)
@@ -142,7 +143,7 @@ def years1940():
     known = L & ok & (s0 != 255); fin = g(cur) & known; i = tuple(edt(~known, return_distances=False, return_indices=True)); T, To, fin = T[i], To[i], fin[i]
     # the line drawn by the armistice, from its own survey
     ln = shp(json.load(open(at.D + '/../jw/film/demarcation_1940.geojson'))['features'][0]['geometry']); ln = linemerge(ln) if ln.geom_type != 'LineString' else ln; q = G.px(np.array(ln.coords)[:, :2]); w = np.zeros((G.H, G.W), np.uint8)
-    u = lambda a, b: a + (a - b) / max(np.hypot(*(a - b)), 1e-6) * 60; q = np.vstack([u(q[0], q[min(len(q) - 1, 40)]), q, u(q[-1], q[-min(len(q), 40)])]); cv2.polylines(w, [np.round(q * 16).astype(np.int32)], False, 1, 1, cv2.LINE_8, 4)
+    q = q if np.hypot(*(q[0] - G.px([(-1.3113, 43.06996)])[0])) < 20 else q[::-1]; q = np.vstack([G.px([(-1.6, 41.9), (-1.45, 42.6)]), q, G.px([(6.15, 46.3), (6.5, 46.47), (6.9, 46.5), (7.6, 46.9), (8.4, 47.2)])]); cv2.polylines(w, [np.round(q * 16).astype(np.int32)], False, 1, 1, cv2.LINE_8, 4)
     _, lab = cv2.connectedComponents(((w == 0) & (FR | (edt(~FR) < 12))).astype(np.uint8), connectivity=4); OC = np.zeros_like(FR)
     for a, b in ((2.352, 48.857), (-0.579, 44.838), (-1.4, 43.6), (7.6, 48.4), (3.0, 50.6), (-4.2, 48.3)): x, y = G.px([(a, b)])[0].astype(int); OC |= lab == lab[y, x]
     free = [lab[tuple(G.px([p])[0].astype(int)[::-1])] for p in ((4.835, 45.76), (1.444, 43.6), (3.426, 46.128))]; print('occupied', round(OC[FR].mean(), 3), 'free parts apart', not any(OC[tuple(G.px([p])[0].astype(int)[::-1])] for p in ((4.835, 45.76), (1.444, 43.6), (3.426, 46.128)))); OC = OC | w.astype(bool) & (edt(~OC) < 3) | (L & ~FR)

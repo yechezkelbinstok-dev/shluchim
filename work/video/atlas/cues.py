@@ -1,0 +1,74 @@
+# The captions' words and moments, and the trips left out, over the old clip data (the owner's notes of Dec 23: work/video/design/journey/REVIEW_DEC23.md, FILM_CORRECTIONS.md).
+# (clip, how the old text begins) -> what is done to it:
+#   text   the new words            out   no caption, and the seconds its time shrinks to
+#   at     when it comes: (town, which visit) = as he gets there; ('by', lon, lat) = as he passes there
+#   split  a second caption: (the words, at)
+#   hold   stays up as long as it did (the histalkus captions do by themselves)
+EDIT = {
+ ('mitteler_rebbe', 'The Mitteler Rebbe establishes a Chabad community in Chevron'): dict(out=1.2),                                     # 81: nothing of it is seen
+ ('tzemach_tzedek', 'Yidden across Russia fast and daven'): dict(text='Yidden across Russia fast and daven for him, and in the end the government gives in and drops both gezeiros: the forced secular studies and the ban on learning Chassidus'),   # 18
+ ('frierdiker_rebbe', 'For years the Frierdiker Rebbe has been sending'): dict(text='The Frierdiker Rebbe is arrested in Leningrad for spreading Yiddishkeit in Russia'),   # 24
+ ('frierdiker_rebbe', 'Gimmel Tammuz: the sentence'): dict(text='The sentence is changed again, and he leaves Spalerka for three years of exile in Kostroma'),   # 26, 123
+ ('rr1930', 'The Frierdiker Rebbe sets out from Riga'): dict(text='The Frierdiker Rebbe sets out from Riga for Eretz Yisroel', split=('In Berlin the Rebbe joins him, and travels with him as far as Italy', ('by', 13.38, 52.52))),
+ ('rr1930', 'In Tel Aviv and the moshavos'): dict(at=('Tel Aviv', 0)),                                                                  # 121
+ ('poland', 'He settles in Warsaw'): dict(text='He settles in Warsaw, and his family joins him from Riga', at=('Warsaw', 0, 50)),
+ ('france', 'The Frierdiker Rebbe moves into 770'): dict(out=.4),                                                                       # 81
+ ('france', 'They cross Spain to Lisbon'): dict(at=('by', 3.16, 42.43)),                                                                # 126
+ ('france', 'They sail from Lisbon on the Serpa Pinto'): dict(at=('Lisbon', 0)),
+ ('chicago', 'The Frierdiker Rebbe founds Merkos'): dict(text='The Frierdiker Rebbe founds Merkos L’Inyonei Chinuch and Machne Yisroel, and puts the Rebbe at their head'),   # 86
+}
+# trips left out: (clip, first leg, last leg, seconds the time between them takes): from one stay to the next in the same town (64: Marienbad, summer 1933)
+CUT = {'poland': (1, 2, 5.0)}
+import numpy as np
+WPS, REST = 2.6, 1.8                                                     # a caption is up no longer than its words at an easy reading pace and a moment more; and no less than at a brisk one (LEAST)
+LEAST = lambda t: 60 * max(2.6, len(t.split()) / 3.1 + 1)
+def find(clip, t): return next((v for (c, b), v in EDIT.items() if c == clip and t.startswith(b)), {})
+def first(C, clip, fps=60):
+    """before anything else: a trip out of the data (its legs, its stretch of the path, its time)"""
+    if clip not in CUT: return
+    i, j, sec = CUT[clip]; L = C['legs']; d0, d1 = L[i]['d0'], L[j]['d1']; w = d1 - d0; F = C['frames']; dist = np.array(F['dist'], float); a, b = int(np.searchsorted(dist, d0 - .05)), int(np.searchsorted(dist, d1 + .05, 'right')); n = max(2, int(sec * fps))
+    b = max(b, a + 1); cam = np.array([(list(c) + [0])[:4] for c in F['cam']], float); a = max(a, 1); e = min(b + 40, len(dist) - 1); s = max(0, a - 40)       # (the camera from where it was a little before to where it is a little after, in one move)
+    m = n + (a - s) + (e - b); t = np.linspace(0, 1, m + 2)[1:-1]; t = t ** 3 * (t * (6 * t - 15) + 10); mid = cam[s] + (cam[e] - cam[s]) * t[:, None]; mid[:, 2] = np.exp(np.log(cam[s, 2]) + np.log(cam[e, 2] / cam[s, 2]) * t)
+    P, pd = np.array(C['path'], float), np.array(C['pathd'], float); k = (pd <= d0 + 1e-6) | (pd >= d1 - 1e-6); C['path'] = P[k].tolist(); C['pathd'] = np.where(pd[k] >= d1 - 1e-6, pd[k] - w, pd[k]).tolist()
+    date = np.array(F['date'], float); F['cam'] = np.vstack([cam[:s], mid, cam[e:]]).tolist(); da = date[s]; db = date[e]; F['date'] = np.r_[date[:s], np.linspace(da, db, m + 2)[1:-1], date[e:]].astype(np.int64).tolist()
+    dd = np.interp(np.arange(m), [0, max(1, a - s), m - (e - b) - 1, m - 1], [dist[s], d0, d0, dist[e] - w]); F['dist'] = np.r_[dist[:s], np.minimum.accumulate(dd[::-1])[::-1], dist[e:] - w].tolist(); cut = (e - s) - m
+    to = lambda f: f if f <= s else f - cut if f >= e else s + (f - s) * m / (e - s)
+    for q in C['captions']: q['f0'], q['f1'] = to(q['f0']), to(q['f1'])
+    for o in C.get('others') or []:
+        for q in [o, *o['segs']]:
+            for k_ in ('f0', 'f1', 'fa', 'fb', 'l1'):
+                if k_ in q and q[k_] < 1e8: q[k_] = int(round(to(q[k_])))
+    if F.get('heve'): F['heve'] = [[int(to(x)), int(to(y))] for x, y in F['heve'] if to(y) > to(x)]
+    C['legs'] = L[:i] + [{**g, 'd0': g['d0'] - w, 'd1': g['d1'] - w} for g in L[j + 1:]]; C['leg_was'] = list(range(i)) + list(range(j + 1, len(L)))
+    for p in C.get('places') or []: p['visits'] = [v if v <= d0 + .01 else v - w for v in p['visits'] if v <= d0 + .01 or v >= d1 - .01]
+    C['places'] = [p for p in C.get('places') or [] if p['visits']]
+def before(s, n):
+    """the words, and how much of each old frame's time stays (1 = all)"""
+    w = np.ones(n); K = []; cut = []
+    for q in s.C['captions']:
+        e = find(s.clip, q['text'])
+        if 'out' in e: a, b = int(q['f0']), int(min(q['f1'], n)); w[a:b] = min(1, e['out'] * 60 / max(1, b - a)); continue
+        q['ed'] = e
+        if 'text' in e: q['text'] = e['text']
+        K.append(q)
+    s.C['captions'] = K; return w
+def after(s):
+    """when each comes and goes, on the film's own time"""
+    n = len(s.date); at_ = None
+    def when(at, f0):
+        if at[0] == 'by':
+            import prep_common as pc; t = np.array(pc.ll2(at[1], at[2], s.area), float).ravel(); f = np.arange(int(max(0, f0 - 300)), int(min(n, f0 + 1800))); r = np.array([np.hypot(*(s.at_d(d)[0] - t)) for d in s.dist[f]]); return int(f[np.nonzero(r < r.min() + 4)[0][0]])
+        p = next(p for p in s.C['places'] if p['name'] == at[0]); v = [int(np.searchsorted(s.dist, d - .5)) for d in p['visits']]; v = sorted(x for x in v if x > f0 - 600); return v[at[1]] + (at[2] if len(at) > 2 else 0)
+    K = []
+    for q in s.C['captions']:
+        e = q.pop('ed', {})
+        if 'split' in e: K.append(dict(text=e['split'][0], f0=when(e['split'][1], q['f0']) + 6, f1=q['f1'], _s=1)); q['f1'] = min(q['f1'], K[-1]['f0'])
+        if 'at' in e: L = q['f1'] - q['f0']; q['f0'] = when(e['at'], q['f0']) + 6; q['f1'] = q['f0'] + max(L, 60 * (len(q['text'].split()) / WPS + REST))
+        q['_h'] = e.get('hold') or 'histalkus' in q['text'] or 'nistalek' in q['text']; K.append(q)
+    K.sort(key=lambda q: q['f0'])
+    for i, q in enumerate(K):
+        need = 60 * max(2.6, len(q['text'].split()) / WPS + REST); nx = K[i + 1]['f0'] if i + 1 < len(K) else n + 200
+        if not q.pop('_h', 0) and q['f1'] - q['f0'] > need + 40: q['f1'] = q['f0'] + need                                                # (no longer than it takes to read)
+        if q['f1'] - q['f0'] < LEAST(q['text']): q['f1'] = min(q['f0'] + LEAST(q['text']), nx)
+        q['f1'] = min(q['f1'], nx); q.pop('_s', 0)
+    s.C['captions'] = K

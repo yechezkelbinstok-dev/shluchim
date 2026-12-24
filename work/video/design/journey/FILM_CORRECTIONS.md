@@ -279,3 +279,6 @@ year's borders; 3. the written plan of Part 3; 4. period railroads and roads, an
    river, put it on the river (first: the piece round Kiev, 1667-1793: the Irpin and the Stuhna); keep only lines that really were drawn straight (1793, Druya to Pinsk).
 133. (Dec 23, about 8:35 pm, going to sleep) "just keep going ... until you're done everything. And if there's problems, you also keep going. And tomorrow I'm going to do a
    review." A scheduled message at 10:05 pm starts the work again if the usage ran out.
+134. (Dec 23, evening) "You can also do maybe for like 3:30 and also 4 o'clock, just in case ... if it gets triggered and you had already been done, then just don't do anything."
+   "when you do run overnight ... obviously don't stop to ask me questions because I'll be sleeping, so you just have to keep running continuously." What is decided without asking is
+   listed in docs/DECIDED_OVERNIGHT.md, for the owner to overrule.

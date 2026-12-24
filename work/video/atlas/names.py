@@ -5,6 +5,9 @@
 import math, numpy as np
 STRICT = 1                                                              # who may come or go in the middle of the picture during a zoom: 0 all, 1 not the plain towns, 2 only his stops of the moment
 EARLY = {'Haditch': '1812-12-15'}                                        # a town of no weight for Chabad until a day
+PLAIN = {'Göteborg', 'Stockholm', 'Vichy', 'Nice', 'Marseille', 'Lisbon'}   # stops on the way: a town like any other (the owner: they can be much smaller)
+WEIGHT = {'Kremenchug': [('1812-09-01', 'chabad')], 'Shklov': [('1772', 'chabad')], 'Poltava': [('1885', 'chabad')]}      # (Poltava: Reb Yaakov Mordechai Bezpalov, its Chabad rav for over 30 years until 5676)
+HIDE = {'Otvotsk': '1935-07-01'}                                        # not on the map before he moves there
 SIDE = (0, .03, .05, .06, .07, .08, .10, .11)                            # right of its dot if all else is equal, then left, above, below, the corners
 STEP, FADE = 6, 48                                                     # frames between looks; frames a name takes to come in the middle of the picture
 class Item: pass
@@ -26,6 +29,9 @@ def runs(x):
     d = np.diff(np.r_[0, x.astype(np.int8), 0]); return list(zip(np.nonzero(d == 1)[0], np.nonzero(d == -1)[0]))
 def tier(F, t, day):
     """the look of a town's name: by its weight for Chabad at the time, never by whether he is there just then"""
+    w = [v for d, v in WEIGHT.get(t[0], ()) if d <= day]
+    if w and (t[3] == 'town' or t[3] == 'place' and t[4].get('small')): return w[-1]
+    if t[3] == 'place' and t[4]['name'] in PLAIN: return 'town'
     if t[3] != 'place': return t[3]
     p = t[4]; k = None
     for d, v in (F.C.get('tierk') or {}).get(p['name'], []):
@@ -113,18 +119,22 @@ def plan(F, carry=None):
         if v is not None and t[3] != 'place':
             if v < 0: continue
             if v > 0: near &= fr >= F.to(v)
+        if t[0] in HIDE: near &= np.array([d >= HIDE[t[0]] for d in days])
         for a, b in runs(near):
             if not ((X[a:b] > 0) & (X[a:b] < 1920) & (Y[a:b] > 0) & (Y[a:b] < 1080)).any(): continue
-            q = Item(); q.i, q.a, q.b, q.X, q.Y, q.t = i, a, b, X[a:b], Y[a:b], t; q.k = tier(F, t, days[(a + b) // 2]); on = (q.X > 0) & (q.X < 1920) & (q.Y > 0) & (q.Y < 1080); q.on = int(on.sum()); q.stop = False
-            q.late = v is not None and v > 0 and t[3] != 'place' and a == int(np.searchsorted(fr, F.to(v)))
+            q = Item(); q.i, q.a, q.b, q.X, q.Y, q.t = i, a, b, X[a:b], Y[a:b], t; q.k = carry[t[0]][1] if a == 0 and t[0] in carry else tier(F, t, days[(a + b) // 2]); on = (q.X > 0) & (q.X < 1920) & (q.Y > 0) & (q.Y < 1080); q.on = int(on.sum()); q.stop = False
+            q.late = (v is not None and v > 0 and t[3] != 'place' and a == int(np.searchsorted(fr, F.to(v)))) or (t[0] in HIDE and a > 0 and days[a - 1] < HIDE[t[0]])
             if t[3] == 'place':
                 d = F.dist[fr[a:b]]; lo, hi = d[on].min() - 1, d[on].max() + 1; q.stop = any(lo <= w <= hi for w in t[4]['visits'])
             q.stop = q.stop or any(f0 - 60 <= fr[b - 1] and f1 + 60 >= fr[a] and abs(t[1] - x) + abs(t[2] - y) < 12 for f0, f1, x, y in F.vis2)
-            q.o = (0 if q.stop else 2, {'hq': 0, 'place': 1, 'mid': 1, 'chabad': 2, 'town': 3}[q.k], 0 if t[3] == 'place' else 1, 0 if t[0] in carry and a == 0 else 1, t[4].get('imp', 99) if t[3] == 'place' else t[4] if isinstance(t[4], (int, float)) else 9, -q.on); its.append(q)
+            q.keep = a == 0 and t[0] in carry; q.o = (0 if q.stop else .5 if q.keep else 2, {'hq': 0, 'place': 1, 'mid': 1, 'chabad': 2, 'town': 3}[q.k], 0 if t[3] == 'place' else 1, 0 if t[0] in carry and a == 0 else 1, t[4].get('imp', 99) if t[3] == 'place' else t[4] if isinstance(t[4], (int, float)) else 9, -q.on); its.append(q)
     for i, (d0, d1, txt, x, y, sz, ls) in enumerate(F.N):
         X, Y = scr(x, y); L = txt.split('\n'); w = max(F.w(v, 'm', sz, ls) for v in L); h = sz * 1.35 * len(L) - sz * .2; ok = np.array([d0 <= d < d1 for d in days]); near = ok & (X > -w / 2 - 60) & (X < 1920 + w / 2 + 60) & (Y > -h) & (Y < 1080 + h)
         for a, b in runs(near):
             q = Item(); q.i, q.a, q.b, q.X, q.Y, q.t, q.k, q.stop = i, a, b, X[a:b], Y[a:b], (txt,), 'land', False; q.box = np.stack([q.X - w / 2, q.Y - h / 2, q.X + w / 2, q.Y + h / 2], 1); q.born = a > 0 and not ok[a - 1]; q.dies = b < M and not ok[b]; q.o = (1, 0, 0, 0, -sz, 0); its.append(q)
+    def stay(B, q, D=None):
+        """a name the piece before left standing, which cannot stay to the end of its stretch: the look at which it is gone (it goes slowly, before anything gets in its way)"""
+        see, bad = faults(B, 0, q.X, q.Y, q.stop); bad = bad | (see & clash(B, 0, D)) | (online(B, 0) & see); n = np.nonzero(bad)[0]; k = int(n[0]) if len(n) else len(B); return int(min(len(B) - 1, max(60 // STEP, k)))
     def put(its):
         """names set down one after the other; what stands at the end is in F.P, F.PC and F.lost"""
         F.P, F.PC, F.lost = {}, {}, []; del done[:]
@@ -132,15 +142,22 @@ def plan(F, carry=None):
             first, last = q.a == 0 and (not carry or q.t[0] in carry), q.b == M
             if q.k == 'land':
                 see, bad = faults(q.box, q.a, q.X, q.Y, False); bad |= see & clash(q.box, q.a)
-                for x, y, sx, sy, on in windows(see, bad, q.a, first, last, q.born, q.dies, strict=STRICT > 1): F.PC.setdefault(q.i, []).append((int(fr[q.a + x]) if q.a + x else -99, int(fr[min(q.a + y, M - 1)]) if q.a + y < M else N + 99, 0, 'land', sx, sy)); done.append((q.a + x, q.a + y, q.box[x:y], None, q.t[0]))
+                W = windows(see, bad, q.a, first, last, q.born, q.dies, strict=STRICT > 1)
+                if q.a == 0 and q.t[0] in carry and see[0] and not (W and W[0][0] == 0):
+                    k = stay(q.box, q); F.PC.setdefault(q.i, []).append((-99, int(fr[k]), 0, 'land', False, True)); done.append((0, k, q.box[:k], None, q.t[0])); W = [(max(x, k + 4), y, sx or x < k + 4, sy, on) for x, y, sx, sy, on in W if y - max(x, k + 4) > 40]
+                for x, y, sx, sy, on in W: F.PC.setdefault(q.i, []).append((int(fr[q.a + x]) if q.a + x else -99, int(fr[min(q.a + y, M - 1)]) if q.a + y < M else N + 99, 0, 'land', sx, sy)); done.append((q.a + x, q.a + y, q.box[x:y], None, q.t[0]))
                 continue
             o = F.ST[q.k][2] + 1; D = np.stack([q.X - o, q.Y - o, q.X + o, q.Y + o], 1); best = None
             for side in range(8):
                 B = np.stack(F.boxes(q.t[0], q.k, q.X, q.Y)[side], 1); see, bad = faults(B, q.a, q.X, q.Y, q.stop); see = see | ((q.X > 0) & (q.X < 1920) & (q.Y > 0) & (q.Y < 1080)); c = see & clash(B, q.a, D); ln = online(B, q.a) & see
                 if not q.stop: c = c | ln
-                W = windows(see, bad | c, q.a, first, last, q.late, strict=not q.stop and (STRICT > 1 or STRICT and q.k == 'town')); on = sum(w[4] for w in W); score = (on - (1.0 * sum(int(ln[x:y].sum()) for x, y, *_ in W) if q.stop else 0) + (.15 * on if carry.get(q.t[0]) == side and q.a == 0 else 0) + (.25 * on if any(w[2] == side for w in F.P.get(q.i, ())) else 0) - SIDE[side] * on, )
+                W = windows(see, bad | c, q.a, first, last, q.late, strict=not q.stop and (STRICT > 1 or STRICT and q.k == 'town')); on = sum(w[4] for w in W); score = (on - (1.0 * sum(int(ln[x:y].sum()) for x, y, *_ in W) if q.stop else 0) + (9e3 if q.a == 0 and q.t[0] in carry and carry[q.t[0]][0] == side and W and W[0][0] == 0 else 0) + (.25 * on if any(w[2] == side for w in F.P.get(q.i, ())) else 0) - SIDE[side] * on, )
                 if on and (best is None or score > best[0]): best = (score, side, W, B)
                 if q.stop: q.alt = getattr(q, 'alt', []) + [(int((see & (bad | c)).sum()) + .5 * int(ln.sum()), side, B, see)]
+            if q.a == 0 and q.t[0] in carry and not (best and best[1] == carry[q.t[0]][0] and best[2][0][0] == 0):      # (it stood there when the piece before ended, and cannot stay: it goes slowly, and may come elsewhere later)
+                side = carry[q.t[0]][0]; B = np.stack(F.boxes(q.t[0], q.k, q.X, q.Y)[side], 1); k = stay(B, q, D); F.P.setdefault(q.i, []).append((-99, int(fr[k]), side, q.k, False, True)); done.append((0, k, B[:k], D[:k], q.t[0]))
+                if best: _, side, W, B = best; best = (0, side, [w for w in ((max(x, k + 4), y, True if x < k + 4 else sx, sy, on) for x, y, sx, sy, on in W) if w[1] - w[0] > 40], B)
+                if best and not best[2]: best = None
             if best is None:
                 if q.stop: F.lost.append((q.t[0], int(fr[q.a]), int(fr[q.b - 1]), min(q.alt)[0]))
                 continue
@@ -155,4 +172,4 @@ def plan(F, carry=None):
         stops = miss + [q for q in stops if q not in miss]
     for q in stops: q.alt = []
     put(best[1] + rest)
-    F.last = {F.T[i][0]: r[-1][2] for i, r in F.P.items() if r[-1][1] > N} | {F.N[i][2]: 0 for i, r in F.PC.items() if r[-1][1] > N}
+    [r.sort() for q in (F.P, F.PC) for r in q.values()]; F.last = {F.T[i][0]: r[-1][2:4] for i, r in F.P.items() if r[-1][1] > N} | {F.N[i][2]: (0, 'land') for i, r in F.PC.items() if r[-1][1] > N}
