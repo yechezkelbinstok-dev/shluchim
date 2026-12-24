@@ -12,7 +12,7 @@ ALL = ['Red'] + WHO; HERE = os.path.dirname(os.path.abspath(__file__))
 W_ = None; SOFT = 45.                                                      # km: how much the day a place is taken is evened out against its neighbours (no town falls as an island far behind the lines)
 def war():
     w = civil.War(); w.F = [(a, gf(T, SOFT / ST) if np.ptp(T) else T, I, b) for a, T, I, b in w.F]; return w
-SMALLS = ('Lithuania', 'Latvia', 'Estonia'); O_ = {}
+SMALLS = ('Romania', 'Lithuania', 'Latvia', 'Estonia'); O_ = {}
 def own(w):
     if w not in O_: G = civil.Grid(); O_[w] = civil.mask(G, w, '1921-04-10') | ~civil.mask(G, 'Soviet', '1917-12-06')
     return O_[w]
@@ -22,6 +22,13 @@ def rostov():
         G = civil.Grid(); y, x = np.mgrid[:G.H, :G.W]; q = {n: G.px([civil.TOWN[n]])[0] for n in ('Taganrog', 'Rostov', 'Bataisk', 'Novocherkassk')}; d = lambda c: np.hypot(x - c[0], y - c[1]) * ST
         O_['R'] = np.minimum.reduce([d(q['Taganrog'] * (1 - u) + q['Rostov'] * u) for u in np.linspace(0, 1, 9)] + [d(q['Bataisk'])]) < 30; O_['R'] &= d(q['Rostov']) < d(q['Novocherkassk']) * 1.5
     return O_['R']
+def suvalk():
+    if 'S' not in O_: G = civil.Grid(); O_['S'] = G.fill([(22.2, 53.6), (22.2, 54.7), (24.1, 54.7), (24.1, 53.6)]) & ~civil.mask(G, 'Lithuania', '1921-04-10') if hasattr(G, 'fill') else None
+    return O_['S']
+def past():
+    """past the land the war is on (the sea, East Prussia, Hungary) every spot goes with the nearest spot of that land, so a line runs straight on over the border, which cuts it"""
+    if 'P' not in O_: G = civil.Grid(); O_['P'] = tuple(edt(~(civil.mask(G, 'Soviet', '1917-12-06') | civil.mask(G, 'Poland', '1921-04-10'))[::2, ::2], return_distances=False, return_indices=True))
+    return O_['P']
 def who(t):
     """who holds each spot (8 km a cell) on a day; what is only a sliver goes to its neighbour"""
     global W_
@@ -29,8 +36,9 @@ def who(t):
     for i, w in enumerate(WHO):
         if w in SMALLS: h[w] = np.where(own(w), h[w], -8)                # (Lithuania, Latvia and Estonia only inside their own borders: Lithuania had Vilna in 1919 here, over Poland, and the map cut it off there, so it stayed red)
         m[h[w] > 0] = i + 1
+    if civil.day('1918-11-01') <= t < civil.day('1919-08-25'): m[suvalk() & (m == 0)] = 1 + WHO.index('Germany')          # (the corner by Suvalk: the Germans were there until August 1919)
     if civil.day('1918-05-08') <= t < civil.day('1918-11-28'): m[rostov() & np.isin(m, (0, 1 + WHO.index('White')))] = 1 + WHO.index('Germany')     # (the Germans in Rostov, with enough land round it to see: the line ran on the dot itself, while the caption tells of them)
-    m = m[::2, ::2].copy(); bad = np.zeros(m.shape, bool)
+    m = m[::2, ::2][past()].copy(); bad = np.zeros(m.shape, bool)
     for i in np.unique(m):
         if i == 0: continue
         d = edt(np.pad(m == i, 1, mode='edge'))[1:-1, 1:-1] * ST * 2; L, n = label(m == i)
