@@ -174,7 +174,7 @@ class Front:
         if s.R is None:                                                # (flow.py: the same war evened out over film time; made again whenever the clip's dates or the war change)
             import flow, pickle; q = pickle.load(open(f'{at.D}/fronts/flow_{s.clip}.pkl', 'rb')); assert q['key'] == flow.key(s.t), f'python3 flow.py {s.clip} first: the dates or the war have changed'; s.R = q['rings']
         H = dict(s.R[int(f)])
-        if day('1920-07-01') <= t < day('1920-10-20'): p = skia.Path(); x, y = pc.ll2(np.array([22., 27, 27, 22]), np.array([50.8, 50.8, 48, 48]), 'east'); p.addPoly([skia.Point(float(a), float(b)) for a, b in zip(x, y)], True); o.append((co.COL['Soviet'], p, 'Red', .45, 1, None))    # (the Red Army in eastern Galicia, which was never Russia's)
+        if day('1918-11-20') <= t < day('1920-10-20'): p = skia.Path(); x, y = pc.ll2(np.array([22., 27, 27, 22]), np.array([50.8, 50.8, 48, 48]), 'east'); p.addPoly([skia.Point(float(a), float(b)) for a, b in zip(x, y)], True); o.append((co.COL['Soviet'], p, 'Red', .45, 1, None))    # (under the others: the Red Army in eastern Galicia in the summer of 1920, which was never Russia's; without it a strip past a front lies there without a colour)
         for w in WHO:
             if w not in H or w == 'Romania' and t >= day('1918-12-15'): continue    # (by then the map's own borders have Bessarabia: they come in on 12 November, under this, so nothing flickers)
             p = skia.Path(); p.setFillType(skia.PathFillType.kEvenOdd); R = H[w]

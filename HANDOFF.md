@@ -5,7 +5,13 @@ Read this whole file before doing anything. It is kept short on purpose: only wh
 
 ## 0. Dec 19 (read first)
 
-### STATE Dec 24, 13:25 UTC (newest; read first)
+### STATE Dec 24, 14:10 UTC (newest; read first)
+- Note 158: the owner asked whether there was anything to do in the meantime; told: Part 3's dots.
+- **Part 3's dots are new** (a954cfff): J/world_dots.py DATA OUT.json, DATA = files of the website's branch (claude/bold-albattani-aqfnj9); result kept in J/world_dots_dec24.json; then `prep_part3.py dots` -> atlas/world/dots.pkl (now 5 fields: x, y, day, sure, day it goes). Towns' own years: J/towns_il.json. The list for the owner: docs/PART3_DOTS.md (J/world_dots_list.py). New York's small map only from scene 27 (s.mini_ny).
+- flow.py: every spot is somebody's now (the front of each side is taken against the largest of the others after smoothing), so no pale gaps where three sides meet; civil.py lays the Red Army of eastern Galicia under the others from 20 Nov 1918. Flow files must be made again after either changes (cw/fl3.sh), then frozen8, then the ten Civil War pieces (modal8.sh waits for cw/go8), then the top pass of rashab and frierdiker_rebbe (top_rest.sh).
+- Order of sending: Part 2's two files, Part 1's three, then a Part 3 copy (local, 60 fps).
+
+### STATE Dec 24, 13:25 UTC (older)
 The owner's notes run to 157 (FILM_CORRECTIONS.md). They said go on: the Soviet Union in red, Civil War fronts that flow, fewer names in the wide views, then NEW REVIEW COPIES of Parts 1 and 2. Nothing is final until they approve.
 - **How the film is made now (two layers).** The map alone is drawn once and kept in pieces of 500 frames (`layers.py map MAPDIR ...`, or on the owner's Modal account, about $0.40 for everything: `modal_map.py data`, then `modal_map.py map CODEDIR MAPDIR CLIP[:FROM-TO]...`); names, dots, lines and captions go over it (`layers.py top MAPDIR CLIP FROM TO OUT.mp4 4`, about 45 minutes for both parts). A change of a name, a dot or a caption needs only the second. A change of the map: delete the pieces it touches (tools/seen_land.py lists the ones a country is seen in) and draw those again. Kept map: SCRATCH/map (not in the repo; 3.5 GB).
 - **Before a top pass** all clips have to be planned in film order with the final code (each takes over its names from atlas/last/ of the one before), then the checks (tools/allchk.py).

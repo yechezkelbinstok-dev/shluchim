@@ -82,13 +82,15 @@ def make(clip, dates):
 def rings(f):
     """who stands where on one frame, as outlines (between two looks the distances run on evenly)"""
     import cv2; from skimage.measure import find_contours
-    k = min((f - FR[0]) // KEY, len(FR) - 2); u = np.float32((f - FR[k]) / KEY); a = P_[:, k].astype(np.float32) * (1 - u) + P_[:, k + 1].astype(np.float32) * u; s_ = np.partition(a[[i for i, w in enumerate(ALL) if w not in SMALLS]], -2, 0)[-2:]; o = []; x0, y0, H, Wd = WX
+    k = min((f - FR[0]) // KEY, len(FR) - 2); u = np.float32((f - FR[k]) / KEY); a = P_[:, k].astype(np.float32) * (1 - u) + P_[:, k + 1].astype(np.float32) * u; big = [i for i, w in enumerate(ALL) if w not in SMALLS]; s_ = np.partition(a[big], -2, 0)[-2:]; o = []; x0, y0, H, Wd = WX; M = {}
     for i, w in enumerate(ALL):
-        if not i: continue
         m = a[i] * 2 if w in SMALLS else a[i] - np.where(a[i] >= s_[1], s_[0], s_[1])
-        if m.max() <= 0: continue
-        m = cv2.warpAffine(gf(m, 1.1), np.float32([[2, 0, 0], [0, 2, 0]]), (Wd, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
-        r = [np.float32(np.stack([(c[:, 1] - 1) * ST + x0, (c[:, 0] - 1) * ST + y0], 1)) for c in find_contours(np.pad(gf(m, 1.), 1, constant_values=-99.), 0.) if len(c) > 8 and abs(np.dot(c[:-1, 0], c[1:, 1]) - np.dot(c[:-1, 1], c[1:, 0])) / 2 * ST * ST > 600]
+        if m.max() > 0: M[w] = gf(cv2.warpAffine(gf(m, 1.1), np.float32([[2, 0, 0], [0, 2, 0]]), (Wd, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE), 1.)
+    B = [w for w in M if w not in SMALLS]
+    for w in ALL[1:]:
+        if w not in M: continue
+        m = M[w] if w in SMALLS or len(B) < 2 else M[w] - np.max([M[v] for v in B if v != w], 0)      # (every spot is somebody's: no gap where three sides meet)
+        r = [np.float32(np.stack([(c[:, 1] - 1) * ST + x0, (c[:, 0] - 1) * ST + y0], 1)) for c in find_contours(np.pad(m, 1, constant_values=-99.), 0.) if len(c) > 8 and abs(np.dot(c[:-1, 0], c[1:, 1]) - np.dot(c[:-1, 1], c[1:, 0])) / 2 * ST * ST > 600]
         if r: o.append((w, r))
     return o
 def key(t): t = np.asarray(t, float); return hashlib.sha1(np.round(t[(t >= civil.A0) & (t < civil.Z0)], 3).tobytes() + open(os.path.join(HERE, 'civil.py'), 'rb').read()).hexdigest()

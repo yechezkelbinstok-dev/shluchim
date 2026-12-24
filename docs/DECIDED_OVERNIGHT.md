@@ -61,3 +61,6 @@
 - **Fewer town names in the wide views.** Zoomed far out only the main towns have a name; the smaller ones come in when the map is close. His own stops always have theirs. Which towns count as smaller is my list (town_years.py, NEAR).
 - **Town years.** Every town shows only in the years it mattered; the list with the reasons is docs/TOWN_YEARS.md.
 - **Latvia's name** stands a little further east, so Riga's name can stay beside its dot.
+- **The Civil War's borders.** Lithuania, Latvia, Estonia and Bessarabia lie on the map with their real borders, and the fronts run into them. The Red Army is not shown in eastern Galicia before the summer of 1920, because it wasn't there.
+- **Part 3's dots.** They are done over with stricter years, and New York's small map comes only at the end, from 1994. Every dot up to 1970, and what moved, is in docs/PART3_DOTS.md.
+- **The hidden Chabad shuls and chadorim of the Soviet years** are not dots in Part 3 (Moscow, Leningrad, Samarkand, Tashkent, Almaty). The website does show them. If you want them in the film too, tell me.

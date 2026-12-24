@@ -44,7 +44,7 @@ Then the view opens, and the others come in one after another, each with its nam
 **7. Yud Shevat 5711.** 770.
 "Yud Shevat: the Rebbe accepts the nesius"
 
-**8. 5711 to 5715.** Morocco first: the towns with Chabad schools come in, close to sixty in two years. When a school closed, its dot goes (from the Joint's own lists). Then the view opens to the whole world for the first time, and the two small maps come in. Melbourne, Cleveland and more, by name.
+**8. 5711 to 5715.** Morocco first: the towns with Chabad schools come in, close to sixty in two years. When a school closed, its dot goes (from the Joint's own lists). Then the view opens to the whole world for the first time, and the small map of Eretz Yisroel comes in. Melbourne, Cleveland and more, by name.
 "Chabad schools open in towns all over Morocco"
 
 **9. 5716, Kfar Chabad.**
