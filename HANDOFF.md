@@ -12,7 +12,7 @@ Read this whole file before doing anything. It is kept short on purpose: only wh
 - **Note 269 OPEN**: three ways of the lines sent (Trieste-Paris); flow.py WAYS = curve | mid | real; I advised 2 (mid). Nothing about the lines is final before they choose.
 - After any change of the camera or timing: `bash $S/cam/names.sh` whole (plan, room, plan).
 
-## STATE BEFORE Dec 24 2026, 21:45 UTC (newest; read first)
+### STATE BEFORE Dec 24 2026, 21:45 UTC (newest; read first)
 - **The owner's review of Parts 1 and 2 is finished** (notes 165-265), then 266 (Nazi colour) and 267 (Volyn, Podolye). Every note is in work/video/design/journey/FILM_CORRECTIONS.md: the only authority. A note is an example: the same fault is looked for everywhere in all three parts. No new copy is sent before the moving video has been watched from end to end.
 - **Sent**: the 1929 ride through Europe (no answer yet), two stills of the lighter Nazi shades (asked: good, or still too dark?). **Next to send, alone**: the Civil War (rashab 5950-9673 + frierdiker_rebbe 0-2330; scratchpad cam/war1.mp4 and war2.mp4, joined); say in the caption that the name GERMAN AND AUSTRIAN ARMIES is new.
 - **Waiting for the owner**: five captions (notes 187, 205, 225/226 twice, 254; wording under those notes), Part 3's captions (note 164), the Soviet red, the hidden shuls and chadorim, the Nazi shades.
