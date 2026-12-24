@@ -38,6 +38,31 @@ def column(G, P, D, W, lag, back=False):
         u = ((np.arange(a, b) - x) ** 2 + ((np.arange(c, e) - y) ** 2)[:, None]) / r ** 2; L = np.where(u < .995, lag * u / np.maximum(1 - u, .005), np.inf); v = T[c:e, a:b]
         T[c:e, a:b] = np.maximum(v, t - L) if back else np.minimum(v, t + L)
     return T
+import numba as nb, heapq
+@nb.njit(cache=True)
+def _march(T, src, v, st):
+    H, W = T.shape; o = np.full((H, W), np.inf); done = np.zeros((H, W), np.bool_); q = [(0.0, 0, 0)]; q.clear()
+    for y in range(H):
+        for x in range(W):
+            if src[y, x]: o[y, x] = T[y, x]; heapq.heappush(q, (o[y, x], y, x))
+    while len(q):
+        t, y, x = heapq.heappop(q)
+        if done[y, x]: continue
+        done[y, x] = True
+        for dy in (-1, 0, 1):
+            for dx in (-1, 0, 1):
+                a, b = y + dy, x + dx
+                if (dy or dx) and 0 <= a < H and 0 <= b < W and not done[a, b] and np.isfinite(T[a, b]):
+                    n = max(T[a, b], t + st * (dy * dy + dx * dx) ** .5 / v)
+                    if n < o[a, b]: o[a, b] = n; heapq.heappush(q, (n, a, b))
+    return o
+def march(T, src, v):
+    """the days T made into one advance out of src: no spot is taken before the line has come to it over land, and the line does no more than v km a day
+    (a patch ahead of the line, or a strip that goes all at once, was what jumped; the owner, notes 199, 244, 245). With T and v of the time run backwards: no hole is left behind but at src"""
+    return _march(np.asarray(T, float), np.asarray(src, bool), float(v), ST)
+def close(T, ends, v):
+    """the same from the other side: what is not yet taken always shrinks towards the places where it ends (ends: mask), at no more than v km a day"""
+    return -march(-T, ends, v)
 def years1812():
     import rail
     G = Grid(20, 51.3, 39.5, 58.3, 'east'); H = json.load(open('/home/user/shetachim/work/history/held_1812.json'))['keys']; sys.path.insert(0, at.D + '/../jw/design'); cw = os.getcwd(); os.chdir(at.D + '/../jw/design'); import front; aug = list(front.line([d for d in front.DEFS if d['held'] == 'Held by France'][0]).coords); os.chdir(cw); sys.path.pop(0)
@@ -74,9 +99,16 @@ def years1812():
 ISLES = [(20.5, 57.86), (22.0, 57.835), (22.7, 57.87), (22.95, 57.70), (23.55, 57.72), (23.5, 58.2), (23.44, 58.58), (23.42, 58.9), (23.3, 59.6), (20.5, 59.6)]
 def held1812(Z, t):
     """how far inside the land held at a time (days; above 0: held)"""
+    if 'on' in Z: return np.minimum(gf(np.clip(smin(smin(t - Z['on'], Z['off'] - t, .5), np.clip(Z['ever'] / 6, -40, 40), .5), -6, 6), 5 / ST), np.clip(Z['isles'] / 3, -6, 6))
     big = lambda T, v: np.where(np.isfinite(T), T, v); lim = np.clip(Z['inside'] / 6, -40, 40); a = smax(t - Z['Tin'] - 1.3, np.clip(t - big(Z['Tc'], 1e6), -60, 60), .5)
     a = smin(a, lim, .6); a = smin(a, Z['Tout'] - t, .6); m = np.clip(t - big(Z['Tm'], 1e6), -60, 60); m = smin(m, np.clip(big(Z['Tb'], -1e6) - t, -60, 60), .5); return np.minimum(gf(np.clip(smax(a, m, .8), -6, 6), 7 / ST), np.clip(Z['isles'] / 3, -6, 6))
 
+def one1812(Z, a, b, RU, v=30.):
+    """the whole of it as one advance and one going back, out of the border and into it again, never faster than v km a day: the head of a column, once it had its town, opened out ahead of the line (the jump to Moscow, note 199)"""
+    H, W = Z['Tin'].shape; on = np.full((H, W), np.inf); off = np.full((H, W), -np.inf)
+    for q in np.arange(a, b, .25): m = held1812(Z, q) > 0; on[m & ~np.isfinite(on)] = q; off[m] = q
+    e = np.isfinite(on); n, l, st, _ = cv2.connectedComponentsWithStats(e.astype(np.uint8)); e = l == 1 + np.argmax(st[1:, 4]); on = march(np.where(e, on, np.inf), e & (~RU | (on <= on[e].min() + .3)), v); x = -np.where(e, off, -np.inf); off = -march(x, e & (off >= off[e].max() - .3), v)
+    return dict(on=gf(spread(on), 5 / ST), off=gf(spread(np.where(np.isfinite(off), off, np.inf)), 5 / ST), ever=gf(sd(e), 5 / ST), isles=Z['isles'])
 def rings(phi, G, up=2):
     """the land where phi > 0, as smooth outlines in the map's km"""
     from skimage.measure import find_contours
@@ -195,7 +227,7 @@ class Front:
             o.append((s.w.get('tint', s.TINT)[who], p, over, s.w.get('dark', .62), a))
         return o
 if __name__ == '__main__':
-    os.makedirs(OUT, exist_ok=True); n = sys.argv[1]; w = Front.WARS[n]; G, Z, L = w['make'](); Z.update(isles=sd(~G.fill(ISLES))) if n in ('1812', '1915') else None; np.savez_compressed(f'{OUT}/{n}.npz', grid=np.array([G.x0, G.y0, ST]), area=G.area, **{k: v.astype(np.float32) for k, v in Z.items()}); I = []; a, b = day(w['ends'][0]), day(w['ends'][1]); lm = {}
+    os.makedirs(OUT, exist_ok=True); n = sys.argv[1]; w = Front.WARS[n]; G, Z, L = w['make'](); Z.update(isles=sd(~G.fill(ISLES))) if n in ('1812', '1915') else None; Z = one1812(Z, day(w['ends'][0]), day(w['ends'][1]), land(G, w['on'], 'Russian Empire')) if n == '1812' else Z; np.savez_compressed(f'{OUT}/{n}.npz', grid=np.array([G.x0, G.y0, ST]), area=G.area, **{k: v.astype(np.float32) for k, v in Z.items()}); I = []; a, b = day(w['ends'][0]), day(w['ends'][1]); lm = {}
     for q in [day(d) for d in sys.argv[2:]] or np.linspace(a, b, 24):
         m = np.full((G.H, G.W, 3), 255, np.uint8)
         for phi, who, over in w['held'](Z, q):

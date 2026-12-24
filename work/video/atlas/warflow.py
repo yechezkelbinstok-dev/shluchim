@@ -116,5 +116,5 @@ if __name__ == '__main__' and sys.argv[1] == 'pace':
         x, A = pace(a, b, n, first=first); o[clip] = [[int(k), str(np.datetime64(int(x[k] * 864e5), 'ms'))[:16]] for k in [*range(0, n - 1, 15), n - 1]]; print(clip, [(k, d[:10]) for k, d in o[clip][::6]], round(time.time() - z, 1), flush=True)
     json.dump(o, open(os.path.join(HERE, 'civil_pace.json'), 'w')); sys.exit()
 if __name__ == '__main__':
-    import film, names; film.at.Atlas = lambda a: None; film.FRONTS = {}; film.co.PUSH = []; names.plan = lambda F, c=None: [setattr(F, k, {}) for k in ('P', 'PC', 'last')]
+    import film, names; film.at.Atlas = lambda a: None; film.FRONTS = {}; film.co.PUSH = []; film.Film.plan = lambda s: None; names.plan = lambda F, c=None: [setattr(F, k, {}) for k in ('P', 'PC', 'last')]
     c = sys.argv[1]; import time; z = time.time(); F = film.Film(c); print('film', round(time.time() - z, 1), flush=True); o = make(c, np.array(F.date) / 86400000.); print(c, 0 if o is None else len(o), 'frames', round(time.time() - z, 1), 's')
