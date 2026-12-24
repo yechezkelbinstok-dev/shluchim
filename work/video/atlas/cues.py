@@ -39,7 +39,7 @@ def splice(C, a, b, cam, date, dist=None):
     F = C['frames']; m = len(date); n = len(F['date']); up = m - (b - a); c = [(list(x) + [0])[:4] for x in F['cam']]; d = list(F['dist'])
     F['cam'] = c[:a] + np.asarray(cam, float).tolist() + c[b:]; F['date'] = list(F['date'])[:a] + np.asarray(date).astype(np.int64).tolist() + list(F['date'])[b:]; F['dist'] = d[:a] + [d[a]] * m + d[b:]
     to = lambda f: f if f <= a else f + up if f >= b else a
-    for q in C['captions']: q['f0'], q['f1'] = to(q['f0']), to(q['f1'])
+    for q in C['captions']: q['f0'], q['f1'] = (q['f0'] + up, q['f1'] + up) if q['f0'] > a else (q['f0'], to(q['f1']))      # (one that begins inside the cut comes after it)
     for o in C.get('others') or []:
         for q in [o, *o['segs']]:
             for k in ('f0', 'f1', 'fa', 'fb', 'l1'):
@@ -60,11 +60,11 @@ def war(C, clip):
     """the Civil War from afar (the owner, note 22): the camera pulls back from Rostov, the fronts pass over it (civil.py), and it comes back for the histalkus; and the end of the war at the start of the Frierdiker Rebbe's years"""
     cam = lambda f: (list(C['frames']['cam'][f]) + [0])[:4]; out, back = 200, 200; W = seen_from(C, 33.6, 51.0, .80)
     if clip == 'rashab':
-        a, b = 5136, 5330; n = 1650; K = [(0, '1916-08-01'), (out - 40, '1917-11-10'), (out + 60, '1918-01-20'), (out + 100, '1918-02-17'), (out + 330, '1918-05-10'), (out + 600, '1918-11-08'), (out + 850, '1919-02-12'), (out + 990, '1919-05-18'), (out + 1290, '1919-10-14'), (out + 1540, '1920-01-10'), (out + n, '1920-02-25'), (out + n + back - 40, '1920-03-19'), (out + n + back, '1920-03-20T12:00')]
-        T = [(out - 110, 'Civil war breaks out across Russia'), ('1918-05-06', 'The German army comes as far as Rostov'), ('1918-11-26', 'The Germans leave, and the White Army holds the town'), ('1919-06-25', 'The Rebbe Rashab lives in Rostov all through the war'), ('1920-01-08', 'The Red Army takes Rostov')]; Z = move(W, cam(b), back)
+        a, b = 5136, 5300; n = 1650; K = [(0, '1916-08-01'), (out - 40, '1917-11-10'), (out + 60, '1918-01-20'), (out + 100, '1918-02-17'), (out + 330, '1918-05-10'), (out + 600, '1918-11-08'), (out + 850, '1919-02-12'), (out + 990, '1919-05-18'), (out + 1290, '1919-10-14'), (out + 1540, '1920-01-10'), (out + n, '1920-02-25'), (out + n + back - 40, '1920-03-19'), (out + n + back, '1920-03-20T12:00')]
+        T = [(out - 110, 'Civil war breaks out across Russia'), ('1918-05-06', 'The German army comes as far as Rostov'), ('1918-11-26', 'The Germans leave, and the White Army holds Rostov'), ('1919-06-25', 'The Rebbe Rashab lives in Rostov all through the war'), ('1920-01-08', 'The Red Army takes Rostov')]; Z = move(W, cam(b), back)
     else:
         a, b = 800, 1080; n = 700; back = 170; K = [(0, '1920-03-27'), (out, '1920-04-20'), (out + 90, '1920-05-10'), (out + 330, '1920-08-14'), (out + 560, '1920-10-20'), (out + 640, '1920-11-16'), (out + n, '1921-03-24'), (out + n + back, C['frames']['date'][b])]
-        K = [(k, d if isinstance(d, str) else str(np.datetime64(int(d), 'ms'))) for k, d in K]; T = [('1920-04-22', 'War with Poland follows'), ('1920-11-10', 'The war ends, and the new borders are set')]; Z = move(W, cam(b), back)
+        K = [(k, d if isinstance(d, str) else str(np.datetime64(int(d), 'ms'))) for k, d in K]; T = [('1920-04-22', 'War with Poland follows'), (out + 575, 'The war ends, and the new borders are set')]; Z = move(W, cam(b), back)
     m = out + n + back; date = clock(K, m); date = np.maximum.accumulate(np.clip(date, C['frames']['date'][a], C['frames']['date'][b])); splice(C, a, b, np.vstack([move(cam(a), W, out), np.repeat([W], n, 0), Z]), date)
     for t, x in T: f = a + (t if isinstance(t, int) else int(np.searchsorted(date, np.datetime64(t, 'ms').astype(np.int64)))); C['captions'].append(dict(text=x, f0=f, f1=f + 60 * (len(x.split()) / 2.6 + 1.8)))
     C['captions'].sort(key=lambda q: q['f0'])

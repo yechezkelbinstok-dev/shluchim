@@ -9,6 +9,7 @@ PLAIN = {'Göteborg', 'Stockholm', 'Vichy', 'Nice', 'Marseille', 'Lisbon'}   # s
 WEIGHT = {'Kremenchug': [('1812-09-01', 'chabad')], 'Shklov': [('1772', 'chabad')], 'Poltava': [('1885', 'chabad')]}      # (Poltava: Reb Yaakov Mordechai Bezpalov, its Chabad rav for over 30 years until 5676)
 HIDE = {'Otvotsk': '1935-07-01'}                                        # not on the map before he moves there
 SIDE = (0, .03, .05, .06, .07, .08, .10, .11)                            # right of its dot if all else is equal, then left, above, below, the corners
+FIRST = {'Lubavitch', 'Liadi'}                                         # of the towns of the same weight, these are set down first
 STEP, FADE = 6, 48                                                     # frames between looks; frames a name takes to come in the middle of the picture
 class Item: pass
 def looks(F):
@@ -127,7 +128,7 @@ def plan(F, carry=None):
             if t[3] == 'place':
                 d = F.dist[fr[a:b]]; lo, hi = d[on].min() - 1, d[on].max() + 1; q.stop = any(lo <= w <= hi for w in t[4]['visits'])
             q.stop = q.stop or any(f0 - 60 <= fr[b - 1] and f1 + 60 >= fr[a] and abs(t[1] - x) + abs(t[2] - y) < 12 for f0, f1, x, y in F.vis2)
-            q.keep = a == 0 and t[0] in carry; q.o = (0 if q.stop else .5 if q.keep else 2, {'hq': 0, 'place': 1, 'mid': 1, 'chabad': 2, 'town': 3}[q.k], 0 if t[3] == 'place' else 1, 0 if t[0] in carry and a == 0 else 1, t[4].get('imp', 99) if t[3] == 'place' else t[4] if isinstance(t[4], (int, float)) else 9, -q.on); its.append(q)
+            q.keep = a == 0 and t[0] in carry; q.o = (0 if q.stop else .5 if q.keep else 2, {'hq': 0, 'place': 1, 'mid': 1, 'chabad': 2, 'town': 3}[q.k], 0 if t[3] == 'place' or t[0] in FIRST else 1, 0 if t[0] in carry and a == 0 else 1, t[4].get('imp', 99) if t[3] == 'place' else t[4] if isinstance(t[4], (int, float)) else 9, -q.on); its.append(q)
     for i, (d0, d1, txt, x, y, sz, ls) in enumerate(F.N):
         X, Y = scr(x, y); L = txt.split('\n'); w = max(F.w(v, 'm', sz, ls) for v in L); h = sz * 1.35 * len(L) - sz * .2; ok = np.array([d0 <= d < d1 for d in days]); near = ok & (X > -w / 2 - 60) & (X < 1920 + w / 2 + 60) & (Y > -h) & (Y < 1080 + h)
         for a, b in runs(near):

@@ -108,7 +108,7 @@ class Atlas:
         c.restore()
         if fronts:
             c.saveLayer(None, None)
-            for col, p, whole, dk, al, _ in fronts: c.save(); c.clipPath(lp, skia.ClipOp.kIntersect, True); c.clipPath(whole, skia.ClipOp.kIntersect, True); c.save(); c.clipPath(p, skia.ClipOp.kIntersect, True); c.drawColor(0, skia.BlendMode.kClear); c.restore(); c.drawPath(p, st(skia.ColorSetARGB(round(200 * al), 52, 44, 48), 2.6)); c.restore()
+            for col, p, whole, dk, al, _ in [q for q in fronts if q[5] is not None]: c.save(); c.clipPath(lp, skia.ClipOp.kIntersect, True); c.clipPath(whole, skia.ClipOp.kIntersect, True); c.save(); c.clipPath(p, skia.ClipOp.kIntersect, True); c.drawColor(0, skia.BlendMode.kClear); c.restore(); c.drawPath(p, st(skia.ColorSetARGB(round(200 * al), 52, 44, 48), 2.6)); c.restore()
             c.restore()
         if over: over(c, M, sc)
         v = f.makeImageSnapshot().toarray(colorType=skia.kBGRA_8888_ColorType).astype(np.float32) / 255; al = v[..., 3:]; o = o * (1 - al) + v[..., :3] * al
