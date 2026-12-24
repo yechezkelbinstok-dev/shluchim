@@ -81,7 +81,7 @@ class Part3:
         s.scene('23 The former Soviet Union'); s.go('ussr', 4.2); s.date('1991-08-20'); s.ussr = [('Moscow', (37.62, 55.78), 'r'), ('Kiev', (30.52, 50.45), 'l'), ('Tashkent', (69.24, 41.30), 'r'), ('Kharkov', (36.23, 49.99), 'r'), ('Peterburg', (30.33, 59.93), 'r'), ('Dnepropetrovsk', (35.04, 48.46), 'r'), ('Odessa', (30.72, 46.48), 'dl'), ('Kishinev', (28.83, 47.01), 'l'), ('Almaty', (76.93, 43.25), 'r'), ('Samara', (50.15, 53.2), 'r'), ('Minsk', (27.56, 53.9), 'u'), ('Riga', (24.1, 56.95), 'l'), ('Vilna', (25.28, 54.69), 'l'), ('Tbilisi', (44.8, 41.7), 'u')]; s.ussr0 = s.f; s.cap('Shluchim go to the former Soviet Union', 5.2, 1.6); s.stay(3.2); s.date('1991-12-26'); s.stay(3.6); s.ussr1 = s.f + 30; s.date('1992-01-20')
         s.scene('25 Chof-Zayin Adar 5752, 5754'); s.go('ohel', 4.2); s.date('1992-03-02'); a = [s.tag('770', SEVEN, 'ur', -1), s.tag('*The Ohel', OHEL, 'r', -1)]; s.at_ohel = s.f; s.cap('Chof-Zayin Adar: the Rebbe has a stroke at the Ohel', 5, .2); s.stay(7); s.date('1992-03-03'); s.stay(2.2); s.date('1994-03-10'); s.cap('Chof-Zayin Adar: the Rebbe has a second stroke', 4.4, .1); s.stay(4.7); s.date('1994-03-11')
         s.scene('26 Gimmel Tammuz'); s.stay(1.4); s.date('1994-06-12'); s.cap('Gimmel Tammuz: histalkus of the Rebbe', 6.6, .1); s.way(s.ohel, 2, 3.2, grey=True, hold=1.2, rebbe=True, raw=True); s.last = s.f + 400; s.stay(7.4); s.off(a, .5); s.date('1994-06-13')
-        s.scene('27 Until today'); s.go('world', 4.4); s.date('1994-09-01'); s.stay(13); s.date('2016-01-01'); s.cap("Today, thousands of shluchim carry on the Rebbe's shlichus all over the world", 6.4, 4); s.stay(8); s.date('2026-12-24'); s.stay(3.4); s.cap('V’hu yig’aleinu v’yolicheinu komemiyus l’artzeinu', 5.6, 0); s.stay(6)
+        s.scene('27 Until today'); s.go('world', 4.4); s.mini_ny = s.f - 40; s.date('1994-09-01'); s.stay(13); s.date('2016-01-01'); s.cap("Today, thousands of shluchim carry on the Rebbe's shlichus all over the world", 6.4, 4); s.stay(8); s.date('2026-12-24'); s.stay(3.4); s.cap('V’hu yig’aleinu v’yolicheinu komemiyus l’artzeinu', 5.6, 0); s.stay(6)
     def clean(s, road): P = XY(road); return fm.unhook(P, np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))], ratio=.6)[0]
     def way(s, P, at, sec, grey=False, air=False, hold=1., rebbe=False, raw=False, planes=False):
         P = np.asarray(P, float) if raw else XY(P); q = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]; a = s.f + round(at * 60); s.ways.append({'P': P, 'q': q, 'a': a, 'b': a + round(sec * 60), 'c': a + round((sec + hold) * 60), 'grey': grey, 'air': air, 'planes': planes})
@@ -99,14 +99,14 @@ class Part3:
         for x, y, f in E: put(x, y, f)
         for x, y, a, b, _ in s.data['morocco']: put(x, y, first(day(a)), first(day(b)) if b else None)
         near = lambda x, y, q, km: math.hypot((x - q[0]) * math.cos(math.radians(y)), y - q[1]) * 111.2 < km
-        for x, y, d, sure in s.data['dots']:
+        for x, y, d, sure, out in s.data['dots']:
             if near(x, y, (-74.1, 40.9), 8) and d < '1930': continue      # (Anshe Lubavitch: not of this story)
             f = first(day(d)); g8 = s.scene_f('8 Mor') + 60 * 14
             if near(x, y, SEVEN, .5) and d < '1941': continue
             if any(near(x, y, e, 6) for e in E[2:]) and d < '1947-06': continue
             if near(x, y, (34.849, 31.990), 2) and d < '1949': continue  # (Kfar Chabad is of 5709)
             if d < '1950' and not near(x, y, (34.8931, 31.9515), 2) and not near(x, y, (34.849, 31.990), 2): f = s.scene_f('4 Lod') + 150 if near(x, y, (35.2137, 31.7934), .1) else g8 + (len(P) * 7) % 60   # (the rest of the early ones, which are not told of, when the whole world comes in)
-            put(x, y, f)
+            put(x, y, f, first(day(out)) if out else None)
         s.P = XY(P); s.F = np.array(F); s.G = np.array(G); o = np.argsort(s.F, kind='stable'); s.P, s.F, s.G = s.P[o], s.F[o], s.G[o]
         for d, name, ll, sd in s.named:
             f = max(first(d), s.scene_f('8 Mor') + 60 * 14); s.tags.append([name, *xy(*ll), sd, f, s.scene_f('9 K') + 60 if f < s.scene_f('9 K') else min(f + 330, s.scene_f('12 Vov') + 60), 22, 'world'])
@@ -255,8 +255,7 @@ class Part3:
     def tagbox(s, x, y, n, g, sz, sd):
         w = s._w.setdefault((n, sz), width(n, 's', sz)); dx, dy = s.seatat(n, sz, g, sd); return x + dx, y + dy - sz * .8, x + dx + w, y + dy + sz * .1
     def boxes(s, f):
-        o = [((40, 40, 470, 180), 1.)]; m = s.mini_a(f)
-        if m > .02: o += [((30, 512, 196, 968), m), ((200, 640, 482, 936), m)]
+        o = [((40, 40, 470, 180), 1.)] + [(b, m) for b, m in (((30, 512, 196, 968), s.mini_a(f)), ((200, 640, 482, 936), s.mini_a(f, 'nyc'))) if m > .02]
         for q in s.caps:
             if q['f0'] - 2 < f < q['f1'] + 2: w, L = s.cap_lines(q); o.append(((W / 2 - w / 2 - 20, H - 104 - 56 * (len(L) - 1), W / 2 + w / 2 + 20, H), s.fade(f, q['f0'], q['f1'])))
         cx, cy, sc = s.cam[f]; s._t = []
@@ -349,12 +348,13 @@ class Part3:
             if own and al > .02: c.drawCircle(x, y, 5.2, skia.Paint(AntiAlias=True, Color=skia.ColorSetARGB(round(255 * al), *PAPER))); c.drawCircle(x, y, 3.5, skia.Paint(AntiAlias=True, Color=skia.ColorSetARGB(round(225 * al), 33, 29, 26)))
             if al > .02: text(c, n, bx[0], bx[3] - sz * .1, 's', sz, INK, al, 0, 'l', .95, 10)
     MINI = {'nyc': ((206, 666, 476, 926), (-74.02, 40.80), 3.05, 'New York'), 'ey': ((40, 540, 190, 926), (35.06, 31.42), .735, 'Eretz Yisroel')}
-    def mini_a(s, f):
-        cx, cy, sc = s.cam[f]; return ease((f - s.mini + 40) / 60) * (1 - ease((math.log(sc) - math.log(.055)) / .28))
+    def mini_a(s, f, k='ey'):
+        cx, cy, sc = s.cam[f]; return ease((f - (s.mini_ny if k == 'nyc' else s.mini) + 40) / 60) * (1 - ease((math.log(sc) - math.log(.055)) / .28))
     def minis(s, c, f, mix):
-        a = s.mini_a(f)
-        if a < .02: return
+        """the small maps: Eretz Yisroel from the first view of the world on, New York from 1994 (there were four or five places in the whole city until 1970, 55 in 1994)"""
         for k, (b, ll, sc, n) in s.MINI.items():
+            a = s.mini_a(f, k)
+            if a < .02: continue
             w, h = b[2] - b[0], b[3] - b[1]; o = tuple((round(m, 2), d) for m, d in mix) if k == 'ey' else 0; q = ('mini', k, o); x, y = xy(*ll)
             if q not in s._c: s._c[q] = s.w.base(x, y, sc, mix, w * 2, h * 2, 2)[0].makeImageSnapshot()
             r = skia.Rect.MakeLTRB(*b); c.saveLayerAlpha(None, round(255 * a)); c.save(); c.clipRRect(skia.RRect.MakeRectXY(r, 5, 5), skia.ClipOp.kIntersect, True); c.drawImageRect(s._c[q], r, skia.SamplingOptions(skia.CubicResampler.Mitchell())); s.dots(c, f, x, y, sc, b, 2.7)

@@ -2,7 +2,7 @@
 
 For you to go over. Change, cut or add whatever you want. Nothing from the old Part 3 is reused.
 
-There is a first draft of the film built on this plan, so you can look at it while you read. It is only a draft: nothing in it is final.
+There is a first draft of the film built on this plan, so you can look at it while you read. It is only a draft: nothing in it is final. Every dot up to 1970 is listed in docs/PART3_DOTS.md.
 
 About 6 minutes, June 1947 to today.
 
@@ -13,9 +13,9 @@ About 6 minutes, June 1947 to today.
 - **Zooming in.** For a milestone the view goes to the place, stays, and only then goes on. Between milestones the view is wide and the date runs.
 - **Dots.** One dot is one place with Chabad mosdos. The first one is explained when it comes up. Until about 1960 every new place gets its name when its dot comes in. After that there are too many, and only the milestones get names.
 - **Size.** New York's dot is the same size as all the others, and so is its name.
-- **Two small maps** at the bottom left, where there is only ocean: the New York area, and Eretz Yisroel. They come in when the view goes wide for the first time, and go away when the big map is on that place itself.
+- **Two small maps** at the bottom left, where there is only ocean. Eretz Yisroel comes in when the view goes wide for the first time. The New York area comes in only at the end, from 1994: until 1970 there were only four or five places there, so there was nothing to show.
 - **Not shown:** the old Anshe Lubavitch shuls. They are not from this story.
-- **A line under the small maps** says what a dot is: "a place with Chabad mosdos".
+- **A line under the small maps** says what a dot is: "Chabad mosdos".
 - **Canada** has no name, as you said for the other parts. On a map of the whole world it may look like it was forgotten; tell me if you want it.
 
 ## Scene by scene

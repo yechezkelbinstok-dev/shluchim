@@ -18,8 +18,13 @@ for c, f, e, n in sorted(Q, key=lambda q: q[1]):
     if k is None: M.append([c, f, e, n])
     elif e is None or (k[2] and e > k[2]): k[2] = e
 print('Morocco', len(M), sum(m[1] < '1953' for m in M), [m[1:] for m in M][:12])
-D = [q for q in D if q[2] >= '1970' or q[3] or not any(m[2] and near(m[0], q) < 6 for m in M)]
-pickle.dump({'dots': [(x, y, d, bool(q)) for x, y, d, q in D], 'morocco': [(*c, f, e, n) for c, f, e, n in M]}, open(O + '/dots.pkl', 'wb'))
+T = []                                                                  # (a mosad of today in a town of that list: its dot goes on from where the school's ends, or it is the school's own)
+for x, y, d, q, *e in D:
+    m = next((m for m in M if near(m[0], (x, y)) < 6), None); d = max(d, '1950-05-01') if -13.5 < x < -.9 and 27 < y < 36 else d
+    if m and d < '1970' and not m[2]: continue
+    T.append((x, y, max(d, m[2]) if m and d < '1970' else d, bool(q), e[0] if e else None))
+pickle.dump({'dots': T, 'morocco': [(*c, f, e, n) for c, f, e, n in M]}, open(O + '/dots.pkl', 'wb'))
+if 'dots' in sys.argv: sys.exit()
 def city(C, B, area, side):
     st = collections.defaultdict(list); B = box(*B)
     for c in C:
