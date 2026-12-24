@@ -397,3 +397,4 @@ Posen and the strip to the sea: DONE in the code (16:30 UTC, civil.py WEST, TRIE
 Nothing in the film is changed until they say they are done.
 165. (Part 1a, the road from Liozna to Lubavitch) "Is the liozna Lubavitch road not too straight"
      (Seen: two straight pieces with a corner by Dobromysl, out of the 1820s road atlas, 24 points in all. Look for the same everywhere: every road in both parts whose pieces are long straight lines. To be done after the review.)
+166. (Part 1a, around 1772) "Was Lubavitch really important enough to be that big, like around 1772 or whatever? If it was, you can keep it. I'm just asking, though."
