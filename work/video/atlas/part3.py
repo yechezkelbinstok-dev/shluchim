@@ -50,7 +50,7 @@ class Part3:
         s.stay(2.4); s.off([*us, ny], 1.0)
         s.scene('3 France'); s.date('1947-06-16'); s.go('paris', 4.2); s.date('1947-08-17'); pa = s.tag('*Paris', (2.352, 48.857), 'ul', -1.4); br = s.tag('Brunoy', (2.4964, 48.6953), 'r', .3); s.pick['brunoy'] = s.f + 18; s.cap('Chassidim who got out of the Soviet Union open a yeshiva near Paris', 5.2, .3); s.stay(5.4)
         s.scene('4 Lod and Kfar Chabad'); s.date('1947-08-18'); s.off([pa, br], .5); s.go('ey', 4.2); s.date('1949-02-15'); e = [s.tag('Yerushalayim', (35.2137, 31.7934), 'r', -1.4), s.tag('Tel Aviv', (34.777, 32.066), 'l', -1.4), s.tag('Lod', (34.8931, 31.9515), 'dr', .3)]; s.stay(1.6); s.date('1949-02-16'); s.stay(1.2); s.date('1949-05-20'); e.append(s.tag('Kfar Chabad', (34.8491, 31.9901), 'ul', .2)); s.cap('The Frierdiker Rebbe founds Kfar Chabad, for chassidim who got out of the Soviet Union', 6.2, .2); s.stay(6.4)
-        s.scene('5 Yud Shevat 5710'); s.date('1949-05-21'); s.off(e, .5); s.go('ohel', 4.4); s.date('1950-01-28'); t7 = s.tag('770', SEVEN, 'l', -1.2); s.stay(.3); s.cap('Yud Shevat: histalkus of the Frierdiker Rebbe', 5.6); oh = s.tag('The Ohel', OHEL, 'r', 1.6); s.way(s.ohel, 1.2, 2.2, grey=True, hold=2.2, raw=True); s.stay(6)
+        s.scene('5 Yud Shevat 5710'); s.date('1949-05-21'); s.off(e, .5); s.go('ohel', 4.4); s.date('1950-01-28'); t7 = s.tag('770', SEVEN, 'l', -1.2); s.stay(.3); s.cap('Yud Shevat: histalkus of the Frierdiker Rebbe', 5.6); oh = s.tag('*The Ohel', OHEL, 'r', 1.6); s.way(s.ohel, 1.2, 2.2, grey=True, hold=2.2, raw=True); s.stay(6)
         s.scene('6 Morocco, the first shliach'); s.date('1950-01-29'); s.off([t7, oh], .5); s.go('ma1', 4.2); s.date('1950-02-07'); s.way(gc((2.352, 48.857), (-5.5473, 33.8935)), 0, 2.6, air=True, hold=2.4, raw=True); s.date('1950-05-01', 2.7); mk = s.tag('Meknes', (-5.5473, 33.8935), 'r', 2.7); s.cap("The Rebbe sends his first shliach to Morocco, as per the Frierdiker Rebbe's instructions", 6, .2); s.stay(6.2)
         s.scene('7 Yud Shevat 5711'); s.date('1950-05-02'); s.off(mk, .5); s.go('ohel', 4); s.date('1951-01-17'); t7 = s.tag('770', SEVEN, 'l', -1.2); s.cap('Yud Shevat: the Rebbe accepts the nesius', 4.8, .3); s.stay(5.2)
         s.scene('8 Morocco, then the world'); s.date('1951-01-18'); s.off(t7, .5); s.go('ma', 4); s.date('1951-03-01'); m = [s.tag(n, ll, sd, a) for n, ll, sd, a in (('Casablanca', (-7.5898, 33.5731), 'l', -1.2), ('Meknes', (-5.5473, 33.8935), 'u', -1.2), ('Marrakech', (-7.99, 31.63), 'l', 2.5), ('Erfoud', (-4.23, 31.44), 'r', 1.5), ('Sefrou', (-4.83, 33.83), 'r', 1.7), ('Zagora', (-5.84, 30.33), 'd', 3.0))]; s.cap('Chabad schools open in towns all over Morocco', 6, .2); s.stay(6.6); s.date('1952-12-31'); s.stay(.6); s.off(m, .4)
@@ -62,21 +62,21 @@ class Part3:
         s.scene('9 Kfar Chabad 5716'); s.go('ey', 4.4); s.date('1956-04-12'); k = s.tag('Kfar Chabad', (34.8491, 31.9901), 'l', -1.2); s.cap('Terrorists attack the school in Kfar Chabad. Five boys and their teacher are killed', 5.4, .2); s.stay(5.8); s.date('1956-04-13'); s.off(k, .6)
         s.scene('10 Camp Gan Israel 5716'); s.go('gi', 4.4); s.date('1956-06-25'); g = [s.tag('New York', SEVEN, 'r', -1), s.tag('*Ellenville', (-74.396, 41.717), 'r', -1)]; s.cap('The Rebbe visits Camp Gan Israel', 5, .4); road = [tuple(p) for p in ROADS['ellenville']]; road = s.clean(road); s.way(road, .5, 3.6, hold=1.2, rebbe=True, raw=True); s.stay(5.6); s.way(road[::-1], 0, 3, hold=.5, rebbe=True, raw=True); s.stay(3.5)
         s.date('1956-06-26'); s.off(g, .5); s.go('east', 3.6); s.date('1956-07-10'); s.cap('He sends a group of bochurim to Eretz Yisroel, to strengthen Kfar Chabad', 5.4, -.4); s.way(gc(SEVEN, (34.8491, 31.9901)), 0, 3.4, air=True, hold=1, raw=True); s.stay(5); s.date('1956-07-20')
-        s.scene('11 Ufaratzta 5718'); s.go('world', 2.6); s.date('1957-12-12'); s.cap('The Rebbe calls for Ufaratzta', 5.2, -.2); s.stay(9.5); s.date('1964-06-30'); s.stay(.3)
-        s.scene('12 Vov Tishrei 5725'); s.go('ohel', 4); s.date('1964-09-12'); t7 = s.tag('770', SEVEN, 'l', -1); s.cap("Vov Tishrei: histalkus of Rebbetzin Chana, the Rebbe's mother", 5, .3); s.stay(5.4); s.off(t7, .4); s.date('1964-09-13')
+        s.scene('11 Ufaratzta 5718'); s.go('world', 2.6); s.date('1957-12-12'); s.cap('The Rebbe calls for Ufaratzta', 3.8, -.2); s.stay(3.6); s.date('1958-09-10'); s.stay(5.9); s.date('1964-06-30'); s.stay(.3)
+        s.scene('12 Vov Tishrei 5725'); s.go('ohel', 4); s.date('1964-09-12'); t7 = s.tag('770', SEVEN, 'r', -1); s.cap("Vov Tishrei: histalkus of Rebbetzin Chana, the Rebbe's mother", 5, .3); s.stay(5.4); s.off(t7, .4); s.date('1964-09-13')
         s.scene('13 The Six-Day War'); s.go('eywar', 4.4); s.date('1967-06-03'); s.cap('Two days before the Six-Day War, the Rebbe launches Mivtza Tefillin', 5.4, .1); s.stay(5.6); s.date('1967-06-04'); s.stay(5.2); s.date('1967-06-10'); s.stay(1.6); s.date('1967-06-11')
         s.scene('14 Los Angeles 5729'); s.go('la', 4.8); s.date('1969-03-15'); l = s.tag('Los Angeles', (-118.445, 34.066), 'r', .2); s.pick['la'] = s.f + 12; s.cap("Shlomo Cunin, the Rebbe's shliach to California, opens the world's first Chabad House in Los Angeles", 6.6, .2); s.stay(6.8); s.off(l, .4); s.date('1969-03-25')
         s.scene('15 Mivtzoim 5734'); s.go('city', 4.6); s.date('1974-06-05'); b = [s.tag(n, ll, 'c', -1, sz=0) for n, ll in ()]; s.cap('The Rebbe launches more mivtzoim, and mitzvah tanks go out in New York', 5.6, .1); s.tanks = (s.f + 10, s.f + 360); s.stay(6); s.date('1974-06-25')
         s.scene('16 Shluchim to Eretz Yisroel 5736'); s.go('ey2', 4.4); s.date('1976-01-13'); y = [s.tag('Yerushalayim', (35.2261, 31.7806), 'r', -.6), s.tag('Tzfas', (35.4966, 32.9646), 'r', -.6)]; s.cap('The Rebbe sends shluchim to Yerushalayim and Tzfas', 5, .1); s.way(gc(SEVEN, (35.2261, 31.7806)), -.8, 2.6, air=True, hold=1.4, raw=True); s.way(gc(SEVEN, (35.4966, 32.9646)), -.5, 2.6, air=True, hold=1.4, raw=True); s.stay(5.4); s.off(y, .4); s.date('1976-01-20')
-        s.scene('17 Shemini Atzeres 5738'); s.go('ohel', 4.2); s.date('1977-10-04'); t7 = s.tag('770', SEVEN, 'l', -1); s.cap('Shemini Atzeres: the Rebbe has a heart attack during hakafos', 4.6, .2); s.stay(4.9); s.date('1977-10-05'); s.cap('For more than a month he is treated in 770, in his room', 4.4, .1); s.stay(4.7); s.date('1977-11-11'); s.cap('Rosh Chodesh Kislev: the Rebbe goes home', 3.8, .1); s.stay(4.1); s.off(t7, .4); s.date('1977-11-12')
+        s.scene('17 Shemini Atzeres 5738'); s.go('ohel', 4.2); s.date('1977-10-04'); t7 = s.tag('770', SEVEN, 'r', -1); s.cap('Shemini Atzeres: the Rebbe has a heart attack during hakafos', 4.6, .2); s.stay(4.9); s.date('1977-10-05'); s.cap('For more than a month he is treated in 770, in his room', 4.4, .1); s.stay(4.7); s.date('1977-11-11'); s.cap('Rosh Chodesh Kislev: the Rebbe goes home', 3.8, .1); s.stay(4.1); s.off(t7, .4); s.date('1977-11-12')
         s.scene('18 Iran 5739'); s.go('iran', 4); s.date('1979-01-10'); q = [s.tag('*Tehran', (51.39, 35.69), 'r', -.6), s.tag('New York', SEVEN, 'l', -.6)]; s.cap('The Rebbe has Jewish children brought out of Iran, over 1,800 of them', 5.6, .1); [s.way(np.vstack([gc((51.39, 35.69), (12.25, 41.8)), gc((12.25, 41.8), SEVEN)[1:]]), a, 3.4, air=True, hold=.5, raw=True, planes=True) for a in (0, 1.1, 2.2)]; s.stay(6.4); s.off(q, .4); s.date('1979-04-20')
         s.scene('19 Lag BaOmer, 20 Tzivos Hashem'); s.go('world', 3); s.date('1980-05-04'); s.cap('The Rebbe institutes Lag BaOmer parades all over the world', 4.8, 0); s.stay(5); s.date('1980-09-20'); s.cap('The Rebbe founds Tzivos Hashem', 4, .2); s.stay(4.4); s.date('1981-01-10'); s.stay(3.6); s.date('1985-04-20'); s.stay(.2)
-        s.scene('21 The seforim, dollars, Hei Teves'); s.go('ohel', 4.2); s.date('1985-07-01'); t7 = s.tag('770', SEVEN, 'l', -1); s.cap("It is discovered that seforim are being taken from the Frierdiker Rebbe's library", 5.2, .1); s.stay(5.5); s.date('1986-04-20'); s.cap('The Rebbe begins giving out dollars every Sunday', 4, .1); s.stay(4.3); s.date('1987-01-06'); s.cap('Hei Teves, Didan Notzach: the court rules that the library belongs to Agudas Chassidei Chabad', 5.8, .1); s.stay(6.1); s.off(t7, .4); s.date('1987-01-07')
-        s.scene('22 Kinus, Chof-Beis Shevat'); s.go('world', 3.6); s.date('1987-11-21'); s.kinus = (s.f - 20, s.f + 290); s.cap('The first worldwide Kinus HaShluchim', 4.8, -.2); s.stay(5.2); s.date('1987-11-22'); s.go('ohel', 4); s.date('1988-02-10'); t7 = s.tag('770', SEVEN, 'l', -1); s.cap('Chof-Beis Shevat: histalkus of Rebbetzin Chaya Mushka', 5, .2); s.stay(5.4); s.off(t7, .4); s.date('1988-02-11')
+        s.scene('21 The seforim, dollars, Hei Teves'); s.go('ohel', 4.2); s.date('1985-07-01'); t7 = s.tag('770', SEVEN, 'r', -1); s.cap("It is discovered that seforim are being taken from the Frierdiker Rebbe's library", 5.2, .1); s.stay(5.5); s.date('1986-04-20'); s.cap('The Rebbe begins giving out dollars every Sunday', 4, .1); s.stay(4.3); s.date('1987-01-06'); s.cap('Hei Teves, Didan Notzach: the court rules that the library belongs to Agudas Chassidei Chabad', 5.8, .1); s.stay(6.1); s.off(t7, .4); s.date('1987-01-07')
+        s.scene('22 Kinus, Chof-Beis Shevat'); s.go('world', 3.6); s.date('1987-11-21'); s.kinus = (s.f - 20, s.f + 290); s.cap('The first worldwide Kinus HaShluchim', 4.8, -.2); s.stay(5.2); s.date('1987-11-22'); s.go('ohel', 4); s.date('1988-02-10'); t7 = s.tag('770', SEVEN, 'r', -1); s.cap('Chof-Beis Shevat: histalkus of Rebbetzin Chaya Mushka', 5, .2); s.stay(5.4); s.off(t7, .4); s.date('1988-02-11')
         s.go('world', 3.4); s.date('1988-06-01'); s.stay(3.4); s.date('1991-02-20'); s.stay(.1)
-        s.scene('24 Chof-Ches Nissan 5751'); s.go('ohel', 4); s.date('1991-04-12'); t7 = s.tag('770', SEVEN, 'l', -1); s.cap('Chof-Ches Nissan: “Tut altz vos ir kent”', 5, .2); s.stay(5.6); s.off(t7, .4); s.date('1991-04-13')
+        s.scene('24 Chof-Ches Nissan 5751'); s.go('ohel', 4); s.date('1991-04-12'); t7 = s.tag('770', SEVEN, 'r', -1); s.cap('Chof-Ches Nissan: “Tut altz vos ir kent”', 5, .2); s.stay(5.6); s.off(t7, .4); s.date('1991-04-13')
         s.scene('23 The former Soviet Union'); s.go('ussr', 4.2); s.date('1991-08-20'); s.ussr = [('Moscow', (37.62, 55.78), 'r'), ('Kiev', (30.52, 50.45), 'l'), ('Tashkent', (69.24, 41.30), 'r'), ('Kharkov', (36.23, 49.99), 'r'), ('Peterburg', (30.33, 59.93), 'r'), ('Dnepropetrovsk', (35.04, 48.46), 'r'), ('Odessa', (30.72, 46.48), 'dl'), ('Kishinev', (28.83, 47.01), 'l'), ('Almaty', (76.93, 43.25), 'r'), ('Samara', (50.15, 53.2), 'r'), ('Minsk', (27.56, 53.9), 'u'), ('Riga', (24.1, 56.95), 'l'), ('Vilna', (25.28, 54.69), 'l'), ('Tbilisi', (44.8, 41.7), 'u')]; s.ussr0 = s.f; s.cap('Shluchim go to the former Soviet Union', 5.2, 1.6); s.stay(3.2); s.date('1991-12-26'); s.stay(3.6); s.ussr1 = s.f + 30; s.date('1992-01-20')
-        s.scene('25 Chof-Zayin Adar 5752, 5754'); s.go('ohel', 4.2); s.date('1992-03-02'); a = [s.tag('770', SEVEN, 'l', -1), s.tag('The Ohel', OHEL, 'r', -1)]; s.at_ohel = s.f; s.cap('Chof-Zayin Adar: the Rebbe has a stroke at the Ohel', 5, .2); s.stay(7); s.date('1992-03-03'); s.stay(2.2); s.date('1994-03-10'); s.cap('Chof-Zayin Adar: the Rebbe has a second stroke', 4.4, .1); s.stay(4.7); s.date('1994-03-11')
+        s.scene('25 Chof-Zayin Adar 5752, 5754'); s.go('ohel', 4.2); s.date('1992-03-02'); a = [s.tag('770', SEVEN, 'ur', -1), s.tag('*The Ohel', OHEL, 'r', -1)]; s.at_ohel = s.f; s.cap('Chof-Zayin Adar: the Rebbe has a stroke at the Ohel', 5, .2); s.stay(7); s.date('1992-03-03'); s.stay(2.2); s.date('1994-03-10'); s.cap('Chof-Zayin Adar: the Rebbe has a second stroke', 4.4, .1); s.stay(4.7); s.date('1994-03-11')
         s.scene('26 Gimmel Tammuz'); s.stay(1.4); s.date('1994-06-12'); s.cap('Gimmel Tammuz: histalkus of the Rebbe', 6.6, .1); s.way(s.ohel, 2, 3.2, grey=True, hold=1.2, rebbe=True, raw=True); s.last = s.f + 400; s.stay(7.4); s.off(a, .5); s.date('1994-06-13')
         s.scene('27 Until today'); s.go('world', 4.4); s.date('1994-09-01'); s.stay(13); s.date('2016-01-01'); s.cap("Today, thousands of shluchim carry on the Rebbe's shlichus all over the world", 6.4, 4); s.stay(8); s.date('2026-12-24'); s.stay(3.4); s.cap('V’hu yig’aleinu v’yolicheinu komemiyus l’artzeinu', 5.6, 0); s.stay(6)
     def clean(s, road): P = XY(road); return fm.unhook(P, np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))], ratio=.6)[0]
@@ -111,7 +111,7 @@ class Part3:
             q = xy(*ll); f = [g for g, p in zip(s.F, s.P) if np.hypot(*(p - q)) < 45]
             if f and min(f) < s.ussr1 - 60: s.tags.append([name, *q, sd, max(min(f), s.ussr0 - 40), s.ussr1, 24])
             print(name, iso(s.t[min(f)]) if f and min(f) < s.n else None)
-        s.changes(); s.spots(); s.trips()
+        s.changes(); s.spots(); s.trips(); s._put = []; s.seat()
     def scene_f(s, t): return next(f for f, q in s.scenes if q.startswith(t))
     def changes(s):                                                    # when the map changes hands, in frames; each over three quarters of a second
         D = [d for d in s.w.days if day(d) > s.t[0]]; s.st = [ow._] + s.w.days; f0 = [int(np.searchsorted(s.t, day(d))) if day(d) > s.t[0] else -10 ** 6 for d in s.w.days]; s.cf = np.array([-10 ** 7] + f0)
@@ -184,7 +184,8 @@ class Part3:
         for k, w, al, z in (('side', .55, 95, ease((sc - 34) / 40)), ('ave', 1.2, 170, ease((sc - 12) / 14) if k0 == 'nyc' else a * .8), ('S1200', 1.7, 215, a), ('S1100', 2.2, 215, a * (ease((y - 1957) / 6) if k0 == 'nyc' else 1))):   # (the highways are of the 50's and 60's)
             if z > .02 and k in q: c.drawPath(q[k], skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, Color=skia.ColorSetARGB(round(al * z), 253, 252, 246), StrokeWidth=w * (1 + .7 * ease((sc - 30) / 60)) / sc, StrokeCap=skia.Paint.kRound_Cap))
         c.restore()
-    def lands(s, c, f, cx, cy, sc, mix, X):
+    def countries(s, f, mix, X, sc):
+        """the countries' names on a frame: text, place, size, strength, box"""
         wt = {s.st.index(d): m for m, d in mix}
         for o, L in s.lab.items():
             B = {}
@@ -195,9 +196,36 @@ class Part3:
                 k = r / a * sc * .88; cap = 25 if o in ('USA', 'SUN', 'CAN', 'CHN', 'BRA', 'AUS', 'RUS', 'IND') else 21; z = min(cap * (1 + .5 * ease((sc - .15) / .7)), k); X0, Y0 = X((x, y)); al = a * ease((k - 10.5) / 3.5)
                 if o == 'FRA:MAR': al *= ease((sc - .3) / .4)
                 if al < .02 or not (30 < X0 < W - 30 and 30 < Y0 < H - 30): continue
-                w = w1 * z / 2; al *= ease((X0 - w - 4) / 60) * ease((W - 4 - X0 - w) / 60) * ease((Y0 - z - 4) / 40) * ease((H - 4 - Y0 - z) / 40) * s.dim(f, (X0 - w, Y0 - z * .7 * (1 + t.count('\n')), X0 + w, Y0 + z * .7 * (1 + t.count('\n'))), True)
-                for j, v in enumerate(t.split('\n')):
-                    if al > .02: text(c, v, X0, Y0 + (j - (t.count('\n')) / 2) * z * 1.3 + z * .36, 'm', round(z * 4) / 4, skia.ColorSetARGB(190, 52, 44, 42), al, z * .08, 'c', .55, 6)
+                w = w1 * z / 2; al *= ease((X0 - w - 4) / 60) * ease((W - 4 - X0 - w) / 60) * ease((Y0 - z - 4) / 40) * ease((H - 4 - Y0 - z) / 40)
+                yield t, X0, Y0, z, al, (X0 - w, Y0 - z * .7 * (1 + t.count('\n')), X0 + w, Y0 + z * .7 * (1 + t.count('\n')))
+    def lands(s, c, f, cx, cy, sc, mix, X):
+        for t, X0, Y0, z, al, b in s.countries(f, mix, X, sc):
+            al *= s.dim(f, b, True)
+            for j, v in enumerate(t.split('\n')):
+                if al > .02: text(c, v, X0, Y0 + (j - (t.count('\n')) / 2) * z * 1.3 + z * .36, 'm', round(z * 4) / 4, skia.ColorSetARGB(190, 52, 44, 42), al, z * .08, 'c', .55, 6)
+    def seat(s):
+        """the towns' names keep off the countries' names (the country stays, the town gives way): each takes the first free side for its whole time, or, on the world map, is left off"""
+        out = []
+        for q in sorted(s.tags, key=lambda q: q[4]):
+            n = q[0].lstrip('*'); w = width(n, 's', q[6]) if q[6] else 0; a, b = int(q[4]), int(min(q[5], s.n - 1, q[4] + 60 * 40)); best = None
+            if not w: out.append(q); continue
+            F = []
+            for f in range(a + 10, max(a + 11, b - 9), 12):
+                cx, cy, sc = s.cam[f]; X = lambda p: ((p[0] - cx) * sc + W / 2, (p[1] - cy) * sc + H / 2); x, y = X((q[1], q[2]))
+                if -20 < x < W + 20 and -20 < y < H + 20: F.append((x, y, s.radius(f, sc) + 8, [b_ for *_, al, b_ in s.countries(f, s.mix(f), X, sc) if al > .1], [o[-1](f) for o in s._put if o[0] < f < o[1]], (s.P[:bisect.bisect_right(s.F, f)] - (cx, cy)) * sc + (W / 2, H / 2)))
+            for i, sd in enumerate([q[3]] + [v for v in ('ul', 'dl', 'ur', 'dr', 'u', 'd', 'l', 'r') if v != q[3]]):
+                hit = lambda A, B, m: A[0] - m < B[2] and B[0] < A[2] + m and A[1] - m < B[3] and B[1] < A[3] + m; c1 = c2 = c3 = 0
+                for x, y, g, C, T, D in F: A = s.tagbox(x, y, g, w, q[6], sd); c1 += any(hit(A, v, 5) for v in C); c2 += any(hit(A, v, 3) for v in T); c3 += int(((D[:, 0] > A[0] - 3) & (D[:, 0] < A[2] + 3) & (D[:, 1] > A[1] - 3) & (D[:, 1] < A[3] + 3)).sum() > 0)
+                v = (100 * (c1 + c2) + 6 * c3) / max(1, len(F)) + .5 * i
+                if best is None or v < best[0]: best = (v, sd, c1 + c2)
+            if q[3] != best[1] or best[2]: print('name', n, iso(s.t[a]), q[3], '->', best[1], 'left off' if best[2] and len(q) > 7 else 'still touching' if best[2] else '')
+            if best[2] and len(q) > 7: continue
+            q[3] = best[1]; out.append(q)
+            def box(f, q=q, w=w, sd=best[1]): cx, cy, sc = s.cam[f]; return s.tagbox((q[1] - cx) * sc + W / 2, (q[2] - cy) * sc + H / 2, s.radius(f, sc) + 8, w, q[6], sd)
+            s._put.append((a, q[5], box))
+        s.tags[:] = out
+    def tagbox(s, x, y, g, w, sz, sd):
+        d = g * .72; tx, ty, h = {'r': (x + g, y + sz * .34, 'l'), 'l': (x - g, y + sz * .34, 'r'), 'u': (x, y - g - sz * .1, 'c'), 'd': (x, y + g + sz * .75, 'c'), 'ur': (x + d, y - d, 'l'), 'dr': (x + d, y + d + sz * .7, 'l'), 'ul': (x - d, y - d, 'r'), 'dl': (x - d, y + d + sz * .7, 'r')}[sd]; x0 = tx - (0 if h == 'l' else w if h == 'r' else w / 2); return x0, ty - sz * .8, x0 + w, ty + sz * .1
     def boxes(s, f):
         o = [((40, 40, 470, 180), 1.)]; m = s.mini_a(f)
         if m > .02: o += [((30, 512, 196, 968), m), ((200, 640, 482, 936), m)]
