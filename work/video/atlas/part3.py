@@ -8,6 +8,8 @@ W, H = 1920, 1080; BLUE = (28, 78, 128); PAPER = (251, 249, 244)
 D0 = datetime.date(1970, 1, 1); day = lambda s: (datetime.date.fromisoformat(s) - D0).days; iso = lambda n: (D0 + datetime.timedelta(days=math.floor(n))).isoformat()
 ROADS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'part3_roads.json')))
 SEVEN, TT, OHEL = (-73.9428, 40.6690), (-73.9545, 40.6776), (-73.7372, 40.6862)       # 770; the yeshiva at Bedford and Dean; the Ohel
+# Camp Gan Israel: Ellenville its first summer, Swan Lake from 1957, about ten years later Parksville (lubavitch.com, 23 June 2026; chabadcamps.com; the Rebbe's visit of 1957 at Swan Lake)
+GAN = [(-74.396, 41.717, '1956-06-10'), (-74.779, 41.753, '1957-06-20'), (-74.7507, 41.8448, '1967-06-20')]
 # where the camera stands: lon, lat, px a km of the projection at the equator
 V = {'end2': (-71.2, 40.615, 1.568), 'city': (-73.873, 40.682, 30), 'crown': (-73.9486, 40.6733, 95), 'ohel': (-73.84, 40.68, 32), 'us': (-79.3, 42.35, .74), 'paris': (3.3, 48.3, 1.35), 'ey': (34.93, 31.94, 10.5), 'ey2': (35.12, 32.30, 5.0), 'eywar': (34.4, 30.75, 2.25), 'ma': (-5.6, 32.2, 1.28), 'ma1': (-5.6, 32.9, 1.6),
      'world': (10, 31, .0482), 'gi': (-74.05, 41.2, 4.7), 'la': (-118.33, 34.02, 15), 'iran1': (53.5, 33.6, .62), 'iran': (-12, 42, .098), 'ussr': (62, 53.5, .135), 'east': (-20, 38, .09)}
@@ -63,7 +65,7 @@ class Part3:
         s.named = []                                                   # (the owner, note 139: no town names coming up while the whole world is in the picture; the list is kept for the places that get their own zoom)
         s.stay(3.4); s.date('1956-03-25'); s.stay(.3)
         s.scene('9 Kfar Chabad 5716'); s.go('ey', 4.4); s.date('1956-04-12'); k = s.tag('Kfar Chabad', (34.8491, 31.9901), 'l', -1.2); s.cap('Terrorists attack the school in Kfar Chabad. Five boys and their teacher are killed', 5.4, .2); s.stay(5.8); s.date('1956-04-13'); s.off(k, .6)
-        s.scene('10 Camp Gan Israel 5716'); s.go('gi', 4.4); s.date('1956-06-25'); g = [s.tag('New York', SEVEN, 'r', -1), s.tag('*Ellenville', (-74.396, 41.717), 'r', -1)]; s.cap('The Rebbe visits Camp Gan Israel', 5, .4); road = [tuple(p) for p in ROADS['ellenville']]; road = s.clean(road); s.way(road, .5, 3.6, hold=1.2, rebbe=True, raw=True); s.stay(5.6); s.way(road[::-1], 0, 3, hold=.5, rebbe=True, raw=True); s.stay(3.5)
+        s.scene('10 Camp Gan Israel 5716'); s.go('gi', 4.4); s.date('1956-06-25'); g = [s.tag('New York', SEVEN, 'r', -1), s.tag('Ellenville', (-74.396, 41.717), 'r', -1)]; s.cap('The Rebbe visits Camp Gan Israel', 5, .4); road = [tuple(p) for p in ROADS['ellenville']]; road = s.clean(road); s.way(road, .5, 3.6, hold=1.2, rebbe=True, raw=True); s.stay(5.6); s.way(road[::-1], 0, 3, hold=.5, rebbe=True, raw=True); s.stay(3.5)
         s.date('1956-06-26'); s.off(g, .5); s.go('east', 3.6); s.date('1956-07-10'); s.cap('He sends a group of bochurim to Eretz Yisroel, to strengthen Kfar Chabad', 5.4, -.4); s.way(gc(SEVEN, (34.8491, 31.9901)), 0, 3.4, air=True, hold=1, raw=True); s.stay(5); s.date('1956-07-20')
         s.scene('11 Ufaratzta 5718'); s.go('world', 2.6); s.date('1957-12-12'); s.cap('The Rebbe calls for Ufaratzta', 3.8, -.2); s.stay(3.6); s.date('1958-09-10'); s.stay(5.9); s.date('1964-06-30'); s.stay(.3)
         s.scene('12 Vov Tishrei 5725'); s.go('ohel', 4); s.date('1964-09-12'); t7 = s.tag('770', SEVEN, 'r', -1); s.cap("Vov Tishrei: histalkus of Rebbetzin Chana, the Rebbe's mother", 5, .3); s.stay(5.4); s.off(t7, .4); s.date('1964-09-13')
@@ -78,7 +80,7 @@ class Part3:
         s.scene('22 Kinus, Chof-Beis Shevat'); s.go('world', 3.6); s.date('1987-11-21'); s.kinus = (s.f - 20, s.f + 290); s.cap('The first worldwide Kinus HaShluchim', 4.8, -.2); s.stay(5.2); s.date('1987-11-22'); s.go('ohel', 4); s.date('1988-02-10'); t7 = s.tag('770', SEVEN, 'ur', -1); s.cap('Chof-Beis Shevat: histalkus of Rebbetzin Chaya Mushka', 5, .2); s.stay(5.4); s.off(t7, .4); s.date('1988-02-11')
         s.go('world', 3.4); s.date('1988-06-01'); s.stay(3.4); s.date('1991-02-20'); s.stay(.1)
         s.scene('24 Chof-Ches Nissan 5751'); s.go('ohel', 4); s.date('1991-04-12'); t7 = s.tag('770', SEVEN, 'ur', -1); s.cap('Chof-Ches Nissan: “Tut altz vos ir kent”', 5, .2); s.stay(5.6); s.off(t7, .4); s.date('1991-04-13')
-        s.scene('23 The former Soviet Union'); s.go('ussr', 4.2); s.date('1991-08-20'); s.ussr = [('Moscow', (37.62, 55.78), 'r'), ('Kiev', (30.52, 50.45), 'l'), ('Tashkent', (69.24, 41.30), 'r'), ('Kharkov', (36.23, 49.99), 'r'), ('Peterburg', (30.33, 59.93), 'r'), ('Dnepropetrovsk', (35.04, 48.46), 'r'), ('Odessa', (30.72, 46.48), 'dl'), ('Kishinev', (28.83, 47.01), 'l'), ('Almaty', (76.93, 43.25), 'r'), ('Samara', (50.15, 53.2), 'r'), ('Minsk', (27.56, 53.9), 'u'), ('Riga', (24.1, 56.95), 'l'), ('Vilna', (25.28, 54.69), 'l'), ('Tbilisi', (44.8, 41.7), 'u')]; s.ussr0 = s.f; s.cap('Shluchim go to the former Soviet Union', 5.2, 1.6); s.stay(3.2); s.date('1991-12-26'); s.stay(3.6); s.ussr1 = s.f + 30; s.date('1992-01-20')
+        s.scene('23 The former Soviet Union'); s.go('ussr', 4.2); s.date('1991-08-20'); s.ussr = [('Moscow', (37.62, 55.78), 'r'), ('Kiev', (30.52, 50.45), 'l'), ('Tashkent', (69.24, 41.30), 'r'), ('Kharkov', (36.23, 49.99), 'r'), ('Peterburg', (30.33, 59.93), 'r'), ('Dnepropetrovsk', (35.04, 48.46), 'r'), ('Odessa', (30.72, 46.48), 'dl'), ('Kishinev', (28.83, 47.01), 'l'), ('Almaty', (76.93, 43.25), 'r'), ('Samara', (50.15, 53.2), 'r'), ('Minsk', (27.56, 53.9), 'u'), ('Riga', (24.1, 56.95), 'l'), ('Vilna', (25.28, 54.69), 'l'), ('Tbilisi', (44.8, 41.7), 'u')]; s.ussr0 = s.f; s.stay(2.6); s.date('1991-12-26'); s.cap('Shluchim go to the former Soviet Union', 5.2, .4); s.stay(6); s.ussr1 = s.f + 30; s.date('1992-01-20')
         s.scene('25 Chof-Zayin Adar 5752, 5754'); s.go('ohel', 4.2); s.date('1992-03-02'); a = [s.tag('770', SEVEN, 'ur', -1), s.tag('*The Ohel', OHEL, 'r', -1)]; s.at_ohel = s.f; s.cap('Chof-Zayin Adar: the Rebbe has a stroke at the Ohel', 5, .2); s.stay(7); s.date('1992-03-03'); s.stay(2.2); s.date('1994-03-10'); s.cap('Chof-Zayin Adar: the Rebbe has a second stroke', 4.4, .1); s.stay(4.7); s.date('1994-03-11')
         s.scene('26 Gimmel Tammuz'); s.stay(1.4); s.date('1994-06-12'); s.cap('Gimmel Tammuz: histalkus of the Rebbe', 6.6, .1); s.way(s.ohel, 2, 3.2, grey=True, hold=1.2, rebbe=True, raw=True); s.last = s.f + 400; s.stay(7.4); s.off(a, .5); s.date('1994-06-13')
         s.scene('27 Until today'); s.go('world', 4.4); s.mini_ny = s.f - 40; s.date('1994-09-01'); s.stay(13); s.date('2016-01-01'); s.cap("Today, thousands of shluchim carry on the Rebbe's shlichus all over the world", 6.4, 4); s.stay(8); s.date('2026-12-24'); s.stay(3.4); s.cap('V’hu yig’aleinu v’yolicheinu komemiyus l’artzeinu', 5.6, 0); s.stay(6)
@@ -97,12 +99,14 @@ class Part3:
         def put(x, y, f, out=None): P.append((x, y)); F.append(f); G.append(10 ** 9 if out is None else out)
         E = [(*SEVEN, 236), (*TT, s.pick['tt']), *s.early, (2.4964, 48.6953, s.pick['brunoy']), (34.777, 32.066, s.scene_f('4 Lod') + 150)]
         for x, y, f in E: put(x, y, f)
+        for i, (x, y, a) in enumerate(GAN): put(x, y, first(day(a)), first(day(GAN[i + 1][2])) if i < 2 else None)
         for x, y, a, b, _ in s.data['morocco']: put(x, y, first(day(a)), first(day(b)) if b else None)
         near = lambda x, y, q, km: math.hypot((x - q[0]) * math.cos(math.radians(y)), y - q[1]) * 111.2 < km
         for x, y, d, sure, out in s.data['dots']:
             if near(x, y, (-74.1, 40.9), 8) and d < '1930': continue      # (Anshe Lubavitch: not of this story)
             f = first(day(d)); g8 = s.scene_f('8 Mor') + 60 * 14
-            if near(x, y, SEVEN, .5) and d < '1941': continue
+            if near(x, y, SEVEN, .5) and d < '1941' or .01 < math.hypot(x - SEVEN[0], y - SEVEN[1]) * 100 < .25: continue      # (what stands right beside 770: under its dot it looks like the point of a pin)
+            if near(x, y, GAN[2][:2], .5) and d < '1957': continue
             if any(near(x, y, e, 6) for e in E[2:]) and d < '1947-06': continue
             if near(x, y, (34.849, 31.990), 2) and d < '1949': continue  # (Kfar Chabad is of 5709)
             if d < '1950' and not near(x, y, (34.8931, 31.9515), 2) and not near(x, y, (34.849, 31.990), 2): f = s.scene_f('4 Lod') + 150 if near(x, y, (35.2137, 31.7934), .1) else g8 + (len(P) * 7) % 60   # (the rest of the early ones, which are not told of, when the whole world comes in)
