@@ -338,7 +338,7 @@ class Film:
         s.trip = []; day = lambda f: s.date[min(max(int(f), 0), len(s.date) - 1)] / 86400000; was = list(s.C.get('leg_was') or range(len(s.C['legs'])))
         for k, g in enumerate(s.C['legs']):
             if g['mode'] == 'stay' or g['d1'] - g['d0'] < 1e-6: continue
-            e = min(1., (g['d1'] - g['d0']) * .004); a = int(np.searchsorted(s.dist, g['d0'] + e)); b = int(np.searchsorted(s.dist, g['d1'] - e))   # (he creeps the last of the way in)
+            e = min(1., max(.08, (g['d1'] - g['d0']) * .004)); a = int(np.searchsorted(s.dist, g['d0'] + e)); b = int(np.searchsorted(s.dist, g['d1'] - e))   # (he creeps the last of the way in)
             if s.trip and was[k] not in BREAK.get(s.clip, ()) and day(a) - day(s.trip[-1]['b']) < s.AWAY: s.trip[-1].update(b=b, d1=g['d1']); s.trip[-1]['legs'].append(g)
             else: s.trip.append(dict(a=a, b=b, d0=g['d0'], d1=g['d1'], legs=[g]))
         for t, u in zip(s.trip, [*s.trip[1:], None]):

@@ -15,8 +15,8 @@ COL = {n: C_[k] for k, v in {'red': 'Soviet', 'g': 'Russian Empire', 'p': 'Polan
     'r': 'Denmark|Kingdom of Hungary|Turkey|United Kingdom|Newfoundland|Lebanon|British Cyprus|French protectorate of Tunisia|Kingdom of Westphalia|Klaipėda|Hanover', 'o': 'Crimean Khanate|Switzerland|Greece|Spain|Mexico|French protectorate in Morocco', 'v': 'Ottoman Empire'}.items() for n in v.split('|')}
 COL['Kingdom of Poland'] = '#cfe0c2'
 OTHER = [C_[k] for k in 'smor']
-OCCUPIED = '#a9bfe6'                                                    # what the German and Austrian armies held of Russia, 1915 to 1918
-def colour(k, day): return COL['Austria 1920'] if k == 'Austria' and day > '1918-10-30' else COL.get(k) or OTHER[sum(map(ord, k)) % len(OTHER)]
+OCCUPIED = '#cbd8f0'                                                    # what the German and Austrian armies held of Russia, 1915 to 1918: lighter than the German Empire itself (the owner, note 211)
+def colour(k, day): return COL['Austria 1920'] if k == 'Austria' and day > '1918-10-30' else '#94afe0' if k == 'Germany' and day < '1918-11-11' else COL.get(k) or OTHER[sum(map(ord, k)) % len(OTHER)]
 # from, to, text, lon, lat, size, spacing. The country's real middle, by eye, on that time's borders; a place changes only when the borders do. The two maps share them.
 _E = '1947-06-16'; NAMES = [
  ('1745-01-01', '1795-10-24', 'POLAND–LITHUANIA', 24.0, 52.75, 28, 8), ('1807-07-09', '1815-06-09', 'DUCHY OF\nWARSAW', 20.4, 52.1, 24, 6), ('1815-06-09', '1914-07-28', 'KINGDOM OF\nPOLAND', 20.7, 51.85, 21, 4), ('1918-11-11', '1939-10-07', 'POLAND', 22.4, 51.8, 28, 13), ('1939-10-07', '1944-07-22', 'NAZI-OCCUPIED\nPOLAND', 21.0, 51.1, 19, 2), ('1939-10-07', '1939-11-02', 'SOVIET-OCCUPIED\nPOLAND', 25.7, 52.1, 19, 2),

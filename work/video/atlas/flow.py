@@ -60,8 +60,16 @@ def sway(Y, sc, T):
     """an old wagon road: the atlas of the 1820s has it as a few straight pieces, so gentle bends, some three or four pixels to either side (the road is not known closer than that); note 165"""
     u = along(Y) * sc; L = u[-1]; h = u[1] - u[0]; d = np.gradient(Y, axis=0); N = np.stack([-d[:, 1], d[:, 0]], 1) / np.maximum(1e-9, hyp(d))[:, None]; q = abs(float(Y[0].sum() * 7.13 + Y[-1].sum() * 3.71)) % 6.28
     a = 2.9 * np.sin(u / 118 * 6.283 + q) + 1.9 * np.sin(u / 67 * 6.283 + 2.3 * q + 1); r = cKDTree(np.asarray(T, float)).query(Y)[0] * sc if len(T) else np.full(len(Y), 99.); k = np.clip(np.minimum(np.minimum(u, L - u), r) / 42, 0, 1); return Y + N * (a * k * k * (3 - 2 * k) / sc)[:, None]
+def pier(s):
+    """the Serpa Pinto tied up at Pier 8, Stapleton, on Staten Island (note 260): the sea line ends there, and from there it is a ride into the city"""
+    if s.clip != 'france' or s.C['legs'][-1]['mode'] != 'sea': return
+    import prep_common as pc
+    at = lambda lo, la: np.array(pc.ll2(lo, la, s.area), float).ravel(); g = s.C['legs'][-1]; m = np.nonzero((s.pd >= g['d0'] - 1e-6) & (s.pd <= g['d1'] + 1e-6))[0]; P = s.path[m]; Q = at(-74.07, 40.627); k = int(np.nonzero(hyp(P - Q) < 90)[0][0])
+    A = np.vstack([P[:k], at(-73.75, 40.44), at(-74.0, 40.53), at(-74.05, 40.6), Q]); B = np.linspace(Q, P[-1], 12); a, b = along(A), along(B); L = a[-1] + b[-1]; z = lambda u: g['d0'] + u / L * (g['d1'] - g['d0']); d = float(z(a[-1]))
+    s.path = np.concatenate([s.path[:m[0]], A, B]); s.pd = np.concatenate([s.pd[:m[0]], z(a), z(a[-1] + b)]); s.C['legs'].append(dict(g, d0=d, mode='car')); g['d1'] = d
 def film(s):
     """every ride of a clip as a flowing curve (his, and the others')"""
+    pier(s)
     G = s.C['legs']; T = np.array([t[1:3] for t in s.T], float); mem = []; seas = []; n = len(s.dist); new = {}
     leg = lambda k: s.path[(s.pd >= G[k]['d0'] - 1e-6) & (s.pd <= G[k]['d1'] + 1e-6)]
     PL = [(d, s.spot(p)) for p in s.C.get('places') or [] for d in p['visits']]

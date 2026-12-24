@@ -232,8 +232,8 @@ class Front:
         s.h, s.P = h, P; s.last = int(np.searchsorted(s.t, b))              # (the frame it is all over; then it gives way to the borders drawn on the map)
     def at(s, f):
         t = s.t[f]
-        if t < s.a - .5 or (t > s.b and not s.w.get('stay') and f > s.last + 45): return []
-        import skia; o = []; a = 1 if s.w.get('stay') else min(1, max(0, (s.last + 45 - f) / 45))
+        if t < s.a - .5 or (t > s.b and not s.w.get('stay') and f > s.last + 80): return []
+        import skia; o = []; a = 1 if s.w.get('stay') else min(1, max(0, (s.last + 80 - f) / 40))      # (it stays until the map under it has changed)
         for phi, who, over in s.w['held'](s.Z, min(t, s.b)):
             p = skia.Path(); p.setFillType(skia.PathFillType.kEvenOdd)
             for r in rings(phi, s.G): p.addPoly([skia.Point(float(x), float(y)) for x, y in r], True)

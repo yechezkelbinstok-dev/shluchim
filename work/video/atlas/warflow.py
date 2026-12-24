@@ -11,7 +11,11 @@ KEY = 3; FAR = 260.; EVEN = 34.; SMALL = 30.                               # fra
 ALL = ['Red'] + WHO + ['Old']; HERE = os.path.dirname(os.path.abspath(__file__))
 W_ = None; SOFT = 45.                                                      # km: how much the day a place is taken is evened out against its neighbours (no town falls as an island far behind the lines)
 def war():
-    w = civil.War(); w.old = gf(w.old, 30 / ST); w.F = [(a, gf(T, SOFT / ST) if np.ptp(T) else T, I, b) for a, T, I, b in w.F]; return w
+    w = civil.War(); w.old = gf(w.old, 30 / ST)
+    import fronts as fr; G = civil.Grid(); src = np.zeros(w.old.shape, bool)
+    for n in ('Petrograd', 'Moscow'): x, y = G.px([civil.TOWN[n]])[0].astype(int); src[y - 3:y + 4, x - 3:x + 4] = True
+    k = ST / fr.ST; w.old = fr.march(w.old, src, 260. / k); w.old = fr.close(w.old, w.old >= np.quantile(w.old, .985), 400. / k)      # (the Reds come on from Petrograd and Moscow, and leave no round spot of the old Russia standing behind them)
+    w.F = [(a, gf(T, SOFT / ST) if np.ptp(T) else T, I, b) for a, T, I, b in w.F]; return w
 SMALLS = ('Romania', 'Lithuania', 'Latvia', 'Estonia'); O_ = {}
 def own(w):
     if w not in O_: G = civil.Grid(); O_[w] = civil.mask(G, w, '1921-04-10') | ~civil.mask(G, 'Soviet', '1917-12-06')
@@ -25,6 +29,9 @@ def rostov():
 def suvalk():
     if 'S' not in O_: G = civil.Grid(); O_['S'] = G.fill([(22.2, 53.6), (22.2, 54.7), (24.1, 54.7), (24.1, 53.6)]) & ~civil.mask(G, 'Lithuania', '1921-04-10') if hasattr(G, 'fill') else None
     return O_['S']
+def bessarabia():
+    if 'B' not in O_: G = civil.Grid(); O_['B'] = civil.mask(G, 'Romania', '1918-11-12') & civil.mask(G, 'Soviet', '1917-12-06')
+    return O_['B']
 def galicia():
     """what Poland had in 1921 and Russia never did, and 16 km over"""
     if 'G' not in O_: G = civil.Grid(); O_['G'] = edt(~(civil.mask(G, 'Poland', '1921-04-10') & ~civil.mask(G, 'Soviet', '1917-12-06'))[::2, ::2]) <= 2
@@ -40,7 +47,12 @@ def who(t):
     for i, w in enumerate(WHO):
         if w in SMALLS: h[w] = np.where(own(w), h[w], -8)                # (Lithuania, Latvia and Estonia only inside their own borders: Lithuania had Vilna in 1919 here, over Poland, and the map cut it off there, so it stayed red)
         m[h[w] > 0] = i + 1
-    if t < civil.day('1918-04-01'): m[(m == 0) & (t < W_.old)] = 1 + len(WHO)      # (Russia's still: the Reds have not come to have it yet)
+    if t < civil.day('1918-04-01'):
+        m[(m == 0) & (t < W_.old)] = 1 + len(WHO)      # (Russia's still: the Reds have not come to have it yet)
+        m[bessarabia() & (m == 0)] = 1 + len(WHO)                          # (Bessarabia: the old Russia's until the Romanians come, January to March 1918)
+    if civil.day('1917-11-20') <= t < civil.day('1918-02-18'):           # (between the Germans' line and the Ukraine: the Ukraine's, not a thin strip of something else)
+        u = 1 + WHO.index('Ukraine'); G = civil.Grid(); f = np.isin(m, (0, 1 + len(WHO))) & ~bessarabia() & (np.arange(m.shape[0])[:, None] > G.px([(27., 52.)])[0, 1])
+        if (m == u).any(): m[f & (edt(m != u) * ST < 110) & (edt(m != 1 + WHO.index('Germany')) * ST < 110)] = u
     if civil.day('1918-11-01') <= t < civil.day('1919-08-25'): m[suvalk() & (m == 0)] = 1 + WHO.index('Germany')          # (the corner by Suvalk: the Germans were there until August 1919)
     if civil.day('1918-05-08') <= t < civil.day('1918-11-28'): m[rostov() & np.isin(m, (0, 1 + WHO.index('White')))] = 1 + WHO.index('Germany')     # (the Germans in Rostov, with enough land round it to see: the line ran on the dot itself, while the caption tells of them)
     m = m[::2, ::2][past()].copy()
@@ -96,13 +108,14 @@ def rings(f):
         r = [np.float32(np.stack([(c[:, 1] - 1) * ST + x0, (c[:, 0] - 1) * ST + y0], 1)) for c in find_contours(np.pad(m, 1, constant_values=-99.), 0.) if len(c) > 8 and abs(np.dot(c[:-1, 0], c[1:, 1]) - np.dot(c[:-1, 1], c[1:, 0])) / 2 * ST * ST > 600]
         if r: o.append((w, r))
     return o
-def key(t): t = np.asarray(t, float); return hashlib.sha1(np.round(t[(t >= civil.A0) & (t < civil.Z0)], 3).tobytes() + open(os.path.join(HERE, 'civil.py'), 'rb').read()).hexdigest()
+def _war(): return open(os.path.join(HERE, 'civil.py'), 'rb').read().split(b'\nclass Front:')[0]      # (the war itself, without how it is drawn)
+def key(t): t = np.asarray(t, float); return hashlib.sha1(np.round(t[(t >= civil.A0) & (t < civil.Z0)], 3).tobytes() + _war()).hexdigest()
 def rate(d): a, b = who(d), who(d + 1.); return float((a != b)[SEE].sum() * (2 * ST) ** 2)
 SEE = np.s_[:, :]
 def pace(d0, d1, n, still=.3, first=None):
     """a date for each of n frames: more of them where more land changes hands"""
     d = np.arange(day(d0), day(d1), 1.)
-    k = f'{at.D}/fronts/rate_{d0}_{hashlib.sha1(open(os.path.join(HERE, "civil.py"), "rb").read()).hexdigest()[:8]}.npy'
+    k = f'{at.D}/fronts/rate_{d0}_{hashlib.sha1(_war()).hexdigest()[:8]}.npy'
     if os.path.exists(k): A = np.load(k)
     else:
         with Pool(int(os.environ.get('N', 4))) as p: A = np.array(p.map(rate, d.tolist(), chunksize=len(d) // 16 + 1))

@@ -194,8 +194,12 @@ class Front:
             s.w_['G'] = at.path([[np.asarray(r.coords) for r in (p.exterior, *p.interiors)] for p in getattr(u, 'geoms', [u]) if p.geom_type == 'Polygon'])
         return s.w_['G']
     def at(s, f):
+        # (after its last day the drawing of the war stays until the borders of the map have changed under it, and only then goes: it went at once, and for a moment there was no Poland; the owner, note 218)
+        if s.W is None: return []
+        if not hasattr(s, 'end'): i = np.nonzero(s.t >= Z0)[0]; s.end = int(i[0]) if len(i) and i[0] else 10 ** 9
+        if s.end <= f < s.end + 100: u = np.clip((f - s.end - 60) / 40, 0, 1); u = 1 - u * u * (3 - 2 * u); return [(*q[:4], q[4] * float(u), q[5] if u > .5 else None) for q in s.at(s.end - 1)]
         t = s.t[f]
-        if s.W is None or not A0 <= t < Z0: return []
+        if not A0 <= t < Z0: return []
         import skia; o = []
         if s.R is None:                                                # (warflow.py: the same war evened out over film time; made again whenever the clip's dates or the war change)
             import warflow as flow, pickle; q = pickle.load(open(f'{at.D}/fronts/flow_{s.clip}.pkl', 'rb')); assert q['key'] == flow.key(s.t), f'python3 warflow.py {s.clip} first: the dates or the war have changed'; s.R = q['rings']
@@ -205,8 +209,8 @@ class Front:
         if t < day('1917-08-12'):                                       # (the strip of Galicia by Tarnopol that the Russians still had, until the Germans broke through on 19 July 1917)
             import fronts as fr
             if not hasattr(s, '_e'):
-                z = np.load(f'{at.D}/fronts/1915.npz'); Z = {k: z[k].astype(np.float64) for k in z.files if k not in ('grid', 'area')}; x0, y0, st = z['grid']; H, W = Z['Tin'].shape; g = type('g', (), dict(x0=x0, y0=y0, W=W, H=H)); (xa, xb), _ = pc.ll2(np.array([25.1, 26.3]), np.array([49.4, 49.4]), 'east')
-                u = np.clip((np.arange(W) * st + x0 - xa) / (xb - xa), -.5, 1.5)[None]; Z['Rout'] = np.where(Z['Rout'] > day('1916-01-01'), day('1917-07-19') + 9 * u, Z['Rout']); s._e = Z, g
+                z = np.load(f'{at.D}/fronts/1915.npz'); Z = {k: z[k].astype(np.float64) for k in z.files if k not in ('grid', 'area')}; x0, y0, st = z['grid']; g = type('g', (), dict(x0=x0, y0=y0, W=Z['Tin'].shape[1], H=Z['Tin'].shape[0])); (xa, xb), _ = pc.ll2(np.array([25.1, 26.3]), np.array([49.4, 49.4]), 'east')
+                u = np.clip((np.arange(g.W) * st + x0 - xa) / (xb - xa), -.5, 1.5)[None]; Z['Rout'] = np.where(Z['Rout'] > day('1916-01-01'), day('1917-07-19') + 9 * u, Z['Rout']); s._e = Z, g
             Z, g = s._e; p = skia.Path(); [p.addPoly([skia.Point(float(x), float(y)) for x, y in r], True) for r in fr.rings(fr.held1915(Z, t)[1][0], g)]; o.append((co.COL['Russian Empire'], p, 'Galicia', .62, 1, False))
         for w in ['Old'] + WHO:
             if w not in H or w == 'Romania' and t >= day('1918-12-15'): continue    # (by then the map's own borders have Bessarabia: they come in on 12 November, under this, so nothing flickers)
