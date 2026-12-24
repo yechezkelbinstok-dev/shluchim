@@ -25,6 +25,10 @@ def rostov():
 def suvalk():
     if 'S' not in O_: G = civil.Grid(); O_['S'] = G.fill([(22.2, 53.6), (22.2, 54.7), (24.1, 54.7), (24.1, 53.6)]) & ~civil.mask(G, 'Lithuania', '1921-04-10') if hasattr(G, 'fill') else None
     return O_['S']
+def galicia():
+    """what Poland had in 1921 and Russia never did, and 16 km over"""
+    if 'G' not in O_: G = civil.Grid(); O_['G'] = edt(~(civil.mask(G, 'Poland', '1921-04-10') & ~civil.mask(G, 'Soviet', '1917-12-06'))[::2, ::2]) <= 2
+    return O_['G']
 def past():
     """past the land the war is on (the sea, East Prussia, Hungary) every spot goes with the nearest spot of that land, so a line runs straight on over the border, which cuts it"""
     if 'P' not in O_: G = civil.Grid(); O_['P'] = tuple(edt(~(civil.mask(G, 'Soviet', '1917-12-06') | civil.mask(G, 'Poland', '1921-04-10'))[::2, ::2], return_distances=False, return_indices=True))
@@ -38,12 +42,16 @@ def who(t):
         m[h[w] > 0] = i + 1
     if civil.day('1918-11-01') <= t < civil.day('1919-08-25'): m[suvalk() & (m == 0)] = 1 + WHO.index('Germany')          # (the corner by Suvalk: the Germans were there until August 1919)
     if civil.day('1918-05-08') <= t < civil.day('1918-11-28'): m[rostov() & np.isin(m, (0, 1 + WHO.index('White')))] = 1 + WHO.index('Germany')     # (the Germans in Rostov, with enough land round it to see: the line ran on the dot itself, while the caption tells of them)
-    m = m[::2, ::2][past()].copy(); bad = np.zeros(m.shape, bool)
+    m = m[::2, ::2][past()].copy()
+    bad = np.zeros(m.shape, bool)
     for i in np.unique(m):
         if i == 0: continue
         d = edt(np.pad(m == i, 1, mode='edge'))[1:-1, 1:-1] * ST * 2; L, n = label(m == i)
         if n: top = np.zeros(n + 1); np.maximum.at(top, L.ravel(), d.ravel()); bad |= (top < SMALL)[L] & (L > 0)
     if bad.any(): j = edt(bad, return_distances=False, return_indices=True); m = m[tuple(j)]
+    if not civil.day('1920-07-01') <= t < civil.day('1920-10-20'):      # (eastern Galicia, never Russia's: the Red Army was in it only then; before and after it is whoever's stands nearest, else it lay there without a colour)
+        r = galicia() & (m == 0); ok = np.isin(m, [1 + WHO.index(w) for w in ('Austria', 'Ukraine', 'Poland', 'Germany')])
+        if r.any() and ok.any(): j = edt(~ok, return_distances=False, return_indices=True); m[r] = m[tuple(j)][r]
     return m
 def lands():
     """the land each of the four may cover, 8 km a cell: Lithuania's, Latvia's, Estonia's, and for Romania Bessarabia"""

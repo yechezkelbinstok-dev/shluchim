@@ -179,7 +179,7 @@ class Front:
             if w not in H or w == 'Romania' and t >= day('1918-12-15'): continue    # (by then the map's own borders have Bessarabia: they come in on 12 November, under this, so nothing flickers)
             p = skia.Path(); p.setFillType(skia.PathFillType.kEvenOdd); R = H[w]
             for r in R: p.addPoly([skia.Point(float(x), float(y)) for x, y in r], True)
-            if R: o.append((TINT[w], p, 'Austria late' if w == 'Austria' and t >= day('1918-11-20') else w, .62 if w not in STATE else .45, float(np.clip((day('1918-12-14') - t) / 22, 0, 1)) if w == 'Romania' and t < day('1919-01-01') else 1, (s.land('Bessarabia'),) if w == 'Romania' else w in STATE))
+            if R: o.append((TINT[w], p, 'Austria late' if w == 'Austria' and t >= day('1918-11-20') else w, .62 if w not in STATE else .45, float(np.clip((day('1918-12-14') - t) / 22, 0, 1)) if w == 'Romania' and t < day('1919-01-01') else 1, (s.land('Bessarabia'),) if w == 'Romania' else w in STATE or w == 'Ukraine'))
         return o
 class Towns(War):
     """the same war at the towns alone, to check every date"""
