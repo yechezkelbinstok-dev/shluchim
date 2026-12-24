@@ -365,3 +365,4 @@ Found by me after note 160 (Part 3's countries against CShapes 2.0 on 21 dates f
      - to look at: Saudi Arabia and Yemen before their border of 2000; Western Sahara 1976-1979 (part of it Mauritania's).
      - a choice for the owner, not a mistake to decide alone: Crimea after 2014 (the film has it with Ukraine); the same as on the website.
      - the dataset cannot show everything: it did not catch East Yerushalayim (too small for its check) nor Jordan and Saudi Arabia in 1965. So the places the camera goes close to are looked at by eye too: Eretz Yisroel, Germany, Morocco.
+162. (Dec 24, after the six files) "Give them all in a zip pls so I can email" -> one zip of the six review files.
