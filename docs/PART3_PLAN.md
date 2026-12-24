@@ -104,8 +104,8 @@ Then 770: "Chof-Beis Shevat: histalkus of Rebbetzin Chaya Mushka"
 "Shluchim go to the former Soviet Union"
 
 **25. Chof-Zayin Adar 5752 and 5754.** The Ohel, then New York.
-"The Rebbe has a stroke at the Ohel"
-"The Rebbe has a second stroke"
+"Chof-Zayin Adar: the Rebbe has a stroke at the Ohel"
+"Chof-Zayin Adar: the Rebbe has a second stroke"
 
 **26. Gimmel Tammuz.** 770, then the Ohel.
 "Gimmel Tammuz: histalkus of the Rebbe"
