@@ -300,3 +300,12 @@ year's borders; 3. the written plan of Part 3; 4. period railroads and roads, an
 135. "Do you not think in many instances the dots are sitting quite far from the labels or is it meant to be as such?" Not meant: beside the name the gap was about 11 px, above, below and
    diagonal up to 16. Now every name stands at one distance from its dot, measured from its nearest letter (film.py places(), boxes()): about 7 px from the dot; where his own red dot comes to stand, 15 from the
    middle, so that it fits. Everywhere, Part 3 too. A before-and-after picture was sent.
+## Owner, Dec 24 (about 6:07 am), looking at the stills of Part 3
+136. The line by the blue dot: "A place with chabad moisdois???? Huh? Maybe just without the whole a place bullshitcrapfuck" -> just "Chabad mosdos".
+137. "Also idk about the minimap anymore because it seems like chabad growth in the NYC metro didn't actually happen until later so idk honestly" (the small map of New York on the map of the world, there from 1954).
+138. (screenshot of 3 June 1967, the cluster of dots at Yerushalayim circled, some of them on Jordan's side of the line) "And this makes no sense how was this not flagged. These mosdos wouldn't have existed under Jordanian annexation".
+     -> every dot to be checked against whose land it stood on at the time, everywhere, not only there.
+139. (about 6:12 am) "Also in general if there's a peulah relating to a specific place like Chernobyl or Iran it should zoom in there rather than the weird place name appear while world still zoomed out situation which is off"
+     -> every peulah about one place gets its own zoom; no town names coming up on the map of the world.
+140. (on 138) "Also you idiot fuck that's not the brunt of the fucking issue asshole / The issue is that east Jerusalem was part of Jordan and any chabad moisdois there would have been disbanded during that period"
+     -> from the fall of the Old City (May 1948) to June 1967 no dot in East Yerushalayim or anywhere Jordan held; the Tzemach Tzedek shul comes back after the war.
