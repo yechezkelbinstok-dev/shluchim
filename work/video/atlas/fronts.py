@@ -167,12 +167,18 @@ def years1939():
     # the Soviet side comes in from its border as one line (it came up as a whole strip along it at once; note 150): 100 km a day from the morning of 17 September
     OLD = land(G, '1939-08-30', 'Soviet'); w = day('1939-09-17T03:00'); db = edt(~OLD) * ST; q = np.maximum(Si, w + db / 100); T = np.where(np.isfinite(Si) & (np.abs(T - Si) < 1e-6), q, T); Si = q
     T = np.where(PL, T, np.inf); Si = np.where(PL, Si, np.inf); q = w - edt(OLD) * ST / 100; T, Si = np.where(OLD, q, T), np.where(OLD, q, Si); never = PL & ~np.isfinite(Si); d = sd(SU & PL)
-    # the Soviet side at its furthest, and its going back to the line agreed on 28 September
-    reach = PL & np.isfinite(Si); lim = gf(np.minimum(sd(reach | ~PL & (edt(~(SU & PL)) < edt(~(PL & ~SU)))), 60), 7 / ST); So = np.where(np.isfinite(So), So, np.inf); So = np.where(reach & ~SU & ~np.isfinite(So), end - 1, So); Q = smooth(np.where(SU, np.inf, So), 8)
-    return G, dict(Tin=smooth(T, 9), Sin=smooth(Si, 9), Sout=np.where(d > 0, np.maximum(Q, end + d * .1), np.minimum(Q, end + d * .1 + 0.0)), reach=lim, line=d), []
+    # each side comes on as one line from its own border, and what is left shrinks evenly to where it ended: Warsaw with Modlin, one round spot until 28 September, and the country by Kotsk, the last (the owner, notes 244, 245: pockets with corners, holes, small bits).
+    # The Soviets go straight to the line agreed on 28 September (they were past it for ten days, and went back: two moves where one is understood)
+    yy, xx = np.mgrid[:G.H, :G.W]; km = lambda lo, la: np.hypot(xx - G.px([(lo, la)])[0, 0], yy - G.px([(lo, la)])[0, 1]) * ST; D = PL & SU; edge = lambda m, n: m & (edt(~n) < 1.6); ww = km(20.95, 52.27); kk = km(22.45, 51.64); fall = day('1939-09-28T06:00')
+    S = march(np.where(D, Si, np.inf), edge(D, OLD), 190.); S = np.where(D & np.isfinite(S), S, np.inf); S = np.where(D, close(S, edge(D, ~D & ~OLD), 300.), np.inf); sov = D & (S <= T + .3)      # (sov: where the Soviets came first)
+    T = np.where(D, np.minimum(T, S), T); T = np.where((ww < 100) & PL, np.minimum(T, day('1939-09-19T12:00')), T); T = np.where(PL, T, np.inf); far = kk < 5; T = np.where(far, fall - .3, T); T = np.where(PL, spread(T), np.inf)
+    e = PL & (kk < 260) & (T > day('1939-09-19T18:00')) & (ww > 40); T = np.where(e, .4 * T + .6 * (fall - .3 - (kk / 230) ** .9 * 8), T)      # (the last pocket: round)
+    T = np.where(PL, close(march(T, edge(PL, ~PL), 190.), far, 300.), np.inf)
+    T = np.where(PL, close(march(np.where(PL, gf(spread(T), 13 / ST), np.inf), edge(PL, ~PL), 400.), far, 400.), np.inf); T = np.where(ww < 34, np.maximum(T, fall - np.maximum(ww - 21, 0) ** 1.5 * .35 - .9 * np.minimum(ww / 21, 1) ** 2), T)      # (Warsaw and Modlin: round, and at once)
+    sov = whole(sov, 24); S = np.where(sov, T, np.maximum(S, T)); S = np.where(D, march(np.where(D, S, np.inf), edge(D, OLD), 400.), np.inf); T, S = np.where(OLD, q, T), np.where(OLD, q, S)
+    return G, dict(Tin=smooth(T, 5), Sin=smooth(S, 7), line=d), []
 def held1939(Z, t):
-    end = day('1939-10-05T12:00'); k = np.clip((end - t) / 3., 0, 1); any_ = gf(np.clip(t - Z['Tin'], -8, 8), 5 / ST); r = gf(np.clip(smin(smin(t - Z['Sin'], np.clip(Z['Sout'] - t, -60, 60), .6), np.clip(Z['reach'] / 6, -60, 60), .6), -8, 8), 5 / ST)
-    if k < 1: r = np.where(t - Z['Sin'] > 0, r * k + np.clip(Z['line'] / 4, -8, 8) * (1 - k), r)
+    any_ = gf(np.clip(t - Z['Tin'], -8, 8), 5 / ST); r = gf(np.clip(smin(t - Z['Sin'], np.clip(Z['line'] / 4, -60, 60), .6), -8, 8), 5 / ST)
     return [(any_, 'Germany', 'Poland'), (np.minimum(any_ + .5, r), 'Soviet Union', 'Poland')]
 def years1940():
     from shapely.geometry import shape as shp; from shapely.ops import linemerge
@@ -191,8 +197,15 @@ def years1940():
     # Lorraine and Alsace go in one sweep from the west to the Rhine (the pocket in the Vosges was a round hole in the picture, and the forts on the border a loose thread along it)
     (xa, _), (xb, ya) = G.px([(5.7, 48.5), (7.9, 47.35)]); yy, xx = np.mgrid[:G.H, :G.W]; e = FR & (xx > xa) & (yy < ya); w = day('1940-06-15T18:00'); h = FR & (T < w) & (xx < xa + 30 / ST); u = edt(~h); u = u / u[e].max(); T = np.where(e & ~h, w + 3.2 * u, np.where(FR & (yy < ya) & (xx > xa - 130 / ST) & ~h, np.minimum(T, w + 3.2 * u), T))
     T[tuple(np.nonzero(~L))] = np.nan; i = tuple(edt(np.isnan(T), return_distances=False, return_indices=True)); T = T[i]             # (past the border: as at the border, so the line begins on it)
+    # one advance out of the German border; the finger to the sea of 18 to 21 May as broad as an army; the pocket behind it closes evenly on Dunkirk, which fell on 4 June (the owner, notes 252, 255)
+    km = lambda lo, la: np.hypot(xx - G.px([(lo, la)])[0, 0], yy - G.px([(lo, la)])[0, 1]) * ST; dk = km(2.38, 51.03); bd = L & (edt(~land(G, on, 'Germany')) < 2.5); w0, w1, w2 = day('1940-05-16'), day('1940-05-25'), day('1940-06-04T08:00')
+    n = 2 * int(17 / ST) + 1; k_ = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (n, n)); e = cv2.erode(np.float32(T - w0), k_).astype(float) + w0; box = (km(3.0, 49.9) < 190); T = np.where(box & (e > w0) & (e < w1), np.minimum(T, e + .35), T)
+    P = [(4.95, 49.72, '1940-05-14T12:00'), (4.05, 49.85, '1940-05-17'), (3.3, 49.87, '1940-05-18T08:00'), (2.5, 49.95, '1940-05-19T14:00'), (1.85, 50.1, '1940-05-20T20:00'), (1.3, 50.25, '1940-05-21T22:00')]; T = np.minimum(T, column(G, G.px([q[:2] for q in P]), np.array([day(q[2]) for q in P]), np.array([70.] * 6), .9))
+    pk = L & (T >= day('1940-05-21T12:00')) & (dk < 190) & (yy < G.px([(2, 49.95)])[0, 1]); T = np.where(pk, np.minimum(T, w2) * .35 + .65 * (w2 - (dk / 130) ** .8 * 12.5), T); T = np.where(L & (dk < 6), w2, T)
+    T = np.where(L, march(np.where(L, T, np.inf), bd, 200.), np.inf); fin_ = L & ((d < -4) | (T > day('1940-06-25T12:00')) | ~np.isfinite(T)); T = np.where(L & ~np.isfinite(T), day('1940-06-27'), T); T = np.where(L, close(T, fin_ | L & (dk < 6), 300.), np.nan)
+    T = T[tuple(edt(np.isnan(T), return_distances=False, return_indices=True))]
     vx, vy = G.px([(3.426, 46.128)])[0]; v = np.exp(-(((xx - vx) ** 2 + (yy - vy) ** 2) * ST * ST) / 95. ** 2)     # Vichy: the Germans held it 19 to 25 June (CIERV, "19 juin 1940 : la premiere occupation de Vichy")
-    return G, dict(Tin=smooth(T, 9) - .4 * v, Tout=np.where(d > 0, np.maximum(Q, end + d * .1), np.minimum(Q, end + d * .1)) - 3.2 * v * (d < 0), reach=lim, line=d), []
+    return G, dict(Tin=smooth(T, 11) - .4 * v, Tout=np.where(d > 0, np.maximum(Q, end + d * .1), np.minimum(Q, end + d * .1)) - 3.2 * v * (d < 0), reach=lim, line=d), []
 def held1940(Z, t):
     end = day('1940-07-08'); k = np.clip((end - t) / 8., 0, 1); a = gf(np.clip(smin(smin(t - Z['Tin'], np.clip(Z['Tout'] - t, -60, 60), .5), np.clip(Z['reach'] / 6, -60, 60), .5), -8, 8), 5 / ST)
     if k < 1: a = np.where(t - Z['Tin'] > 0, a * k + np.clip(Z['line'] / 4, -8, 8) * (1 - k), a)
@@ -201,8 +214,8 @@ class Front:
     """one front in a clip: its outlines on every frame, and an even pace (the ground changing hands a frame changes gently, the front's own clock running a little before or behind the date)"""
     TINT = {'France': '#9fb4ea', 'Germany': co.OCCUPIED, 'Russia': '#b9d2ac', 'Soviet Union': '#e0a9a4'}
     WARS = {'1812': dict(make=years1812, held=lambda Z, t: [(held1812(Z, t), 'France', 'Russian Empire')], on='1812-07-05', ends=('1812-06-23T21:00', '1812-12-28')),
-            '1939': dict(make=years1939, held=held1939, on='1939-08-30', ends=('1939-08-31T20:00', '1939-10-05T12:00'), dark=.45, tint={'Germany': '#c9d7ec', 'Soviet Union': co.COL['Soviet']}),
-            '1940': dict(make=years1940, held=held1940, on='1940-05-09', ends=('1940-05-10T03:00', '1940-07-08'), dark=.45, tint={'Germany': '#c9d7ec'}, stay=True),
+            '1939': dict(make=years1939, held=held1939, on='1939-08-30', ends=('1939-08-31T20:00', '1939-10-05T12:00'), dark=.45, tint={'Germany': co.HELD_NAZI, 'Soviet Union': co.COL['Soviet']}),
+            '1940': dict(make=years1940, held=held1940, on='1940-05-09', ends=('1940-05-10T03:00', '1940-07-08'), dark=.45, tint={'Germany': co.HELD_NAZI}),
             '1915': dict(make=years1915, held=held1915, on='1914-08-01', ends=('1914-08-01', '1915-10-20'), stay=True)}
     def __init__(s, name, dates):
         z = np.load(f'{OUT}/{name}.npz'); s.Z = {k: z[k].astype(np.float64) for k in z.files if k not in ('grid', 'area')}; s.w = w = s.WARS[name]; x0, y0, _ = z['grid']; H, W = next(iter(s.Z.values())).shape; s.on = w['on']

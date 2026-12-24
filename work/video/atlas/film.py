@@ -416,7 +416,7 @@ class Film:
         """a country's colour at a frame: Germany darkens slowly after January 1933, and the lands it takes whole go over to its colour"""
         if s.area != 'west' or k not in co.DARK: return col
         a = co.DARK[k]; h = lambda d, n: ease((f - s.day(d)) / n)
-        if k != 'Germany': return blend(col, blend(co.COL['Germany'], co.NAZI, 1), h(a[0], 130) * (1 - h(a[1], 130)))
+        if k != 'Germany': return blend(col, a[2], h(a[0], 130) * (1 - h(a[1], 130)))
         return blend(col, co.NAZI, h(a[0], 260) * (1 - h(a[1], 130)))
     def day(s, d):
         if d not in s._day: t = np.datetime64(d, 'ms').astype(np.int64); i = int(np.searchsorted(s.date, t)); s._day[d] = -9999 if i == 0 else i if i < len(s.date) else 10 ** 9

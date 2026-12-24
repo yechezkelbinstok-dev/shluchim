@@ -26,6 +26,14 @@ def weight(r):
     g = shape_of(r[0])
     if g is None: return 0, 0
     return g.area, g.area if AREA != 'east' or r[2] > '1866' else shapely.clip_by_rect(g, -950, -5000, 9000, 9000).area   # (before 1866 nothing west of Berlin is ever in the picture)
+def unoccupied(F):
+    """the part of France the armistice of 1940 left free, by the surveyed line (demarcation_1940.geojson)"""
+    from shapely.geometry import shape as shp; l = shp(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'demarcation_1940.geojson')))['features'][0]['geometry']); l = shapely.ops.linemerge(l) if l.geom_type != 'LineString' else l; q = np.array(l.coords)[:, :2]
+    q = q if abs(q[0, 0] + 1.3113) < .4 else q[::-1]; l = pc.pr(shapely.LineString(np.vstack([[(-1.6, 41.9), (-1.45, 42.6)], q, [(6.15, 46.3), (6.5, 46.47), (6.9, 46.5), (7.6, 46.9), (8.4, 47.2)]]))); o = []
+    pts = [shapely.Point(*pc.pr(shapely.Point(p)).coords[0]) for p in ((4.835, 45.76), (1.444, 43.6), (3.426, 46.128), (7.2, 43.75), (9.1, 42.2))]
+    for g in polygonize(unary_union([shapely.boundary(F), l])):
+        if g.representative_point().within(F) and (any(g.contains(p) for p in pts) or g.centroid.y > pts[3].y - 60): o.append(g)      # (with the islands of the south, and Algeria)
+    return shapely.make_valid(unary_union(o))
 LAND = None
 def merged(S):
     """segments (n, 4) used by two countries -> lines"""
@@ -51,6 +59,7 @@ def one(a):
         if h is not None: G['Austria'] = unary_union([G.get('Austria', shapely.Polygon()), h.intersection(G['Holy Roman Empire'])])
     for nm, f, t, why, P in co.PATCH:                                      # corrections by hand: land given to a country for a time
         if f <= day < t: P = pc.pr(shapely.Polygon(P)); G = {k: v.difference(P) for k, v in G.items()}; G[nm] = unary_union([G.get(nm, shapely.Polygon()), P])
+    G = co.taken(G, day, shape_of, unoccupied)
     K = sorted(G, key=lambda k: (k == 'Holy Roman Empire', k == 'Austria' and 'Holy Roman Empire' in G, G[k].area)); lap('shapes')   # who comes first where two claim the same land: the smaller; the Empire last
     F = np.array(list(polygonize(unary_union([shapely.boundary(G[k]) for k in K])))); q = shapely.point_on_surface(F); own = np.full(len(F), -1); lap('cut')
     for j in range(len(K) - 1, -1, -1): shapely.prepare(G[K[j]]); own[shapely.contains(G[K[j]], q)] = j

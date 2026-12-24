@@ -40,18 +40,29 @@ PATCH = [('Poland', '1500', '1772-09-21', 'the old border east of Lubavitch and 
 INSTEAD = {'2855671': '2855672'}
 # dates put right: Hungary's shape of July 1921 is the one it had from the Treaty of Trianon
 CIVIL = ('1917-11-07', '1921-03-18')                                        # the Civil War: Russia's land whole underneath, who holds what drawn over it day by day (civil.py), then the borders of the Treaty of Riga
-OFF = {'2869933', '2852344', '2854274', '2850854', '2694815', '2957449', '2957452', '2891769', '2959041', '2959042', '2957450', '2851272', '2957566', '2854270', '2958036', '2957458', '2855675', '2855669', '2855670'}   # (the data's Soviet, Ukrainian, White and Polish states of those years: a few rough shapes, not the war)
+OFF = {'2869933', '2852344', '2854274', '2850854', '2694815', '2957449', '2957452', '2891769', '2959041', '2959042', '2957450', '2851272', '2957566', '2854270', '2958036', '2957458', '2855675', '2855669', '2855670', '2748553', '2748552'}   # (the data's Soviet, Ukrainian, White and Polish states of those years: a few rough shapes, not the war)
 DATES = {'2959040': (CIVIL[1], '1921-08-14'), '2848214': (CIVIL[1], '1922-12-30'), '2801387': (CIVIL[1], '1940-07-21'), '2693086': (CIVIL[1], '1923-01-23'), '2692361': ('1908-10-06', '1918-11-11'), '2693464': ('1918-11-11', '1921-01-01'), '2747877': ('1918-11-11', '1920-02-04'), '2747828': ('1918-11-11', '1922-10-01'), '2692711': ('1918-11-11', '1921-11-10'), '2747879': ('1918-10-29', '1918-10-30'), '2747878': ('1918-11-24', '1918-11-25'),
-         '2851158': ('1916-09-20', CIVIL[0]), '2691478': ('1920-12-24', '1939-10-06'), '2693462': ('1918-11-11', '1921-11-10'), '2704702': (CIVIL[1], '1940-07-21'), '2704716': ('1939-10-06', '1940-05-18'), '2704709': ('1939-03-22', '1939-10-06')}   # and those whose next state starts days or weeks later: held until it does
+         '2851158': ('1916-09-20', CIVIL[0]), '2691478': ('1920-12-24', '1939-10-06'), '2693462': ('1918-11-11', '1921-11-10'), '2704702': (CIVIL[1], '1940-07-21'), '2704716': ('1939-10-06', '1940-05-18'), '2704709': ('1939-03-22', '1939-10-06'), '2800293': ('1920-01-10', '1944-09-03'), '2748545': ('1840-09-12', '1942-08-30')}   # and those whose next state starts days or weeks later: held until it does
 # whose land it was in fact: the borders of a later day hold from an earlier one (the partitions: when the land was taken, not when Poland signed): (area, from, until, as on)
 WHEN = [('east', '1772-08-05', '1773-09-18', '1773-09-18'), ('east', '1793-01-23', '1793-09-23', '1793-09-23')]
 # the partitions, land taken in one sweep (push.py): from the day on, or ending on it
 PUSH = [('1772-08-05', 'after'), ('1793-01-23', 'after'), ('1795-10-24', 'before')]
 # land with no state of its own in the data for a while: (relation, name, whose, from, to)
-ALSO = [('2851294', 'Soviet', *CIVIL), ('2849498', 'Russian Empire', '1783-04-08', '1792-01-08'), ('2692576', 'Kingdom of Poland', '1867', '1915-08-05')]   # (the Kingdom of Poland, Russia's from 1815: its own shade and its border, the owner, Dec 16; its line stood on after 1867)
+ALSO = [('2851294', 'Soviet', *CIVIL), ('2849498', 'Russian Empire', '1783-04-08', '1792-01-08'), ('2692576', 'Kingdom of Poland', '1867', '1915-08-05'),
+        ('2693083', 'Occupied Poland', '1939-10-26', '1941-08-01'), ('2693084', 'Occupied Poland', '1941-08-01', '1945-01-19')]   # (the Kingdom of Poland, Russia's from 1815: its own shade and its border, the owner, Dec 16; its line stood on after 1867)
 # Germany from Hitler on, slowly darker (the owner, note 61), and the lands it took whole: (from, until)
-NAZI = '#8e9cb6'; DARK = {'Germany': ('1933-01-30', '1945-05-08'), 'Free City of Danzig': ('1939-09-01', '1945-05-08'), 'Denmark': ('1940-04-09', '1945-05-05'), 'Norway': ('1940-04-12', '1945-05-08')}
-GROUP.update({n + ' occupation zone in Germany': 'Germany' for n in ('American', 'British', 'French', 'Soviet')}); GROUP['Military Administration in Belgium and Northern France'] = 'Germany'
+NAZI = '#8e9cb6'; HELD_NAZI = '#b6c1d7'; VICHY = '#cbc8dd'      # (Germany itself; the lands it holds, lighter; and Vichy France, near to them; the owner, notes 211, 247, 256, 258)
+DARK = {'Germany': ('1933-01-30', '1945-05-08', NAZI), 'Free City of Danzig': ('1939-09-01', '1945-05-08', NAZI), 'Denmark': ('1940-04-09', '1945-05-05', HELD_NAZI), 'Norway': ('1940-04-12', '1945-05-08', HELD_NAZI),
+        'Netherlands': ('1940-05-15', '1945-05-05', HELD_NAZI), 'Belgium': ('1940-05-28', '1944-09-03', HELD_NAZI), 'Luxembourg': ('1940-05-11', '1944-09-10', HELD_NAZI)}
+COL.update({'Occupied Poland': HELD_NAZI, 'Occupied France': HELD_NAZI, 'Vichy France': VICHY})
+def taken(G, day, shape_of, cut):
+    """the lands Germany took, each with its whole border (the data has them inside Germany, or France in one): Poland's part, until the west of it was annexed on 26 October 1939 (from then the General Government, ALSO), and France in two from 25 June 1940, by the line of the armistice"""
+    if '1939-10-06' <= day < '1939-10-26' and 'Germany' in G: P = shape_of('2741574'); G['Occupied Poland'] = G['Germany'].intersection(P); G['Germany'] = G['Germany'].difference(P)
+    if '1940-06-25' <= day < '1942-11-11' and 'France' in G:
+        F = shape_of('2696299'); free = cut(F); G['France'] = G['France'].difference(F); G['Vichy France'] = free; r = F.difference(free); G['Occupied France'] = r.difference(G['Germany']) if day >= '1940-08-02' else r
+        if G['France'].area < 3000: del G['France']
+    return G
+GROUP.update({n + ' occupation zone in Germany': 'Germany' for n in ('American', 'British', 'French', 'Soviet')})
 def when(J, area):
     """the list of states [from, to, which] with WHEN applied"""
     for ar, a, b, k in WHEN:
