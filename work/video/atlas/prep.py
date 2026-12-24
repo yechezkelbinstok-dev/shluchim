@@ -6,6 +6,25 @@ from shapely.ops import polygonize, linemerge, unary_union
 from pyproj import Transformer
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import prep_common as pc
 D = os.environ.get('ATLAS_DATA', '/tmp/claude-0/s/744041121381/scratchpad'); AREA, what = sys.argv[1:3]; pc.AREA = AREA; W, S, E, N = pc.BOX[AREA]; LOD = pc.LOD[AREA]; OUT = f'{D}/atlas/{AREA}'; os.makedirs(OUT, exist_ok=True); T = pc.tr()[0]
+def scraps(O, OUT, least=25.):
+    """without the short pieces of river (km) that begin and end nowhere: not in the sea, a lake or another river"""
+    import pickle, numpy as np; from scipy.spatial import cKDTree
+    L = [(k, np.asarray(l, float)) for k, v in O.items() for l in v]; par = list(range(len(L)))
+    def f(i):
+        while par[i] != i: par[i] = par[par[i]]; i = par[i]
+        return i
+    V = np.concatenate([l for k, l in L]); W = np.concatenate([[i] * len(l) for i, (k, l) in enumerate(L)]); E = np.array([p for k, l in L for p in (l[0], l[-1])])
+    for i, q in enumerate(cKDTree(V).query_ball_point(E, .35)):
+        for o in set(W[q]): par[f(int(o))] = f(i // 2)
+    ln, near = {}, {}; T = [cKDTree(np.concatenate([np.asarray(r, float) for q in pickle.load(open(f'{OUT}/{n}.pkl', 'rb')).values() for g in q for r in g if len(r) > m])) for n, m in (('land', 0), ('lakes', 8))]
+    for i, (k, l) in enumerate(L): r = f(i); ln[r] = ln.get(r, 0) + np.hypot(*np.diff(l, axis=0).T).sum()
+    for i, (k, l) in enumerate(L):
+        r = f(i)
+        if ln[r] < least: near[r] = near.get(r, False) or T[0].query(l)[0].min() < 1.5 or T[1].query(l)[0].min() < .6
+    o = {k: [] for k in O}
+    for i, k, l in [(i, k, v) for i, (k, v) in enumerate((k, l) for k, q in O.items() for l in q)]:
+        if ln[f(i)] >= least or near[f(i)]: o[k].append(l)
+    print('scraps of river left out:', len(L) - sum(map(len, o.values()))); return o
 def pr(g): return shapely.transform(g, lambda c: np.stack(T.transform(c[:, 0], c[:, 1]), 1) / 1000 * [1, -1])   # km, y down
 def rings(g, out):
     for p in getattr(g, 'geoms', [g]):
@@ -96,5 +115,7 @@ elif what == 'rivers':
     if AREA == 'west':
         for n, _, l in json.load(open(f'{D}/atlas/yisroel.json'))['rivers']:   # (the dry wadis left out)
             if re.search('Jordan|Yarmuk|Yarkon|Kishon|Litani|Hasban|Snir|Nahal Dan|Zarqa', n): O.setdefault(1 if 'Jordan' in n else 0, []).append(np.asarray(pr(LineString(l)).coords, np.float32))
+        O[0].append(np.float32(pr(LineString([(35.16694, 32.642629), (35.1745, 32.6395), (35.183625, 32.636859)])).coords))   # (the Kishon has a gap in the source)
+    O = scraps(O, OUT)
     for k in sorted(O): print(f'class {k} ({12 * 2 ** k} m3/s and up): {len(O[k])} lines', flush=True)
     pickle.dump(O, open(f'{OUT}/rivers.pkl', 'wb'), 4)
