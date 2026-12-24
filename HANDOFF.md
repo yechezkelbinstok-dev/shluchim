@@ -19,6 +19,8 @@ Haditch's name sits above the road (SET in names.py). ontown.py = his line throu
 **07:00-07:25:** SWEDEN, ESTONIA (March 1940), OTTOMAN MOLDAVIA (1777) and RUSSIAN EMPIRE (the Mitteler Rebbe) show; tools/missing.py lists a country in the picture for six seconds or more with no name.
 **Being made (scratchpad, not in the repo: too big):** review copies. Part 3 is done and looked through (review3/part3.mp4, stills/part3_0N.jpg). Part 2: render2d.sh -> review/part2.mp4 (code frozen4).
 Part 1: render1.sh -> review1/part1.mp4 (frozen1), waits for part2.done. All in pieces with .ok marks: run the script again and it goes on where it stopped.
+**The code each review copy was drawn with** is kept in work/video/atlas/built/review_code_part1/2/3.tar.xz. Part 2's names.py is an older one (in the newest, New York's name in June 1941 goes to the
+left of its dot): for the final render of what the owner approves, use that part's own code, or draw all of a part again with one version.
 finish.sh waits for each part and makes its stills of every scene (stills/) and the copies to send (send/, 60 fps, split so each file is under about 220 MB); send/all.done = all made.
 **Then:** look at the finished pieces and stills; the morning message (short, plain): the three copies, stills, name pages, Part 3's plan, the list of decisions.
 **A new machine:** pip install skia-python osmium scikit-image numba; apt-get install libegl1 libgl1; unpack work/video/atlas/built/atlas_inputs.tar.xz and atlas_world.tar.xz into $ATLAS_DATA (the clips' data, the

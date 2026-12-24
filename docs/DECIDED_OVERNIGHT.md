@@ -42,3 +42,4 @@
 - **Country names and his line.** A few names (Latvia, Lithuania, Belgium, Spain, Czechoslovakia, Austria, Soviet Union) moved a little, so the red line never runs through them.
 - **"Ottoman Moldavia" in 1777.** When Reb Mendel Horodoker turns the Alter Rebbe back at the Ottoman border, the land across the river had no name. Now it has this one, for that trip only.
 - **Sweden and Estonia** have their names when the Frierdiker Rebbe goes that way in March 1940.
+- **"France" in spring 1940** stands a little to the left of its middle, so that his way from Paris to Vichy doesn't run through the word.
