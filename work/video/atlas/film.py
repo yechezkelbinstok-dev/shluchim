@@ -400,7 +400,7 @@ class Film:
             b_ = 1
             if s.prev and np.hypot(*(np.array(s.prev['dot']) - here)) > 1 and f < 150:       # (at a join: the dot of the Rebbe before goes slowly, then this one comes)
                 b_ = ease((f - 60) / 45); x_, y_ = scr(s.prev['dot']); q = s.prev['col']
-                for r, k in ((9.5, skia.Color(251, 249, 244)), (7, skia.Color(*[int(q[i:i + 2], 16) for i in (1, 3, 5)]) if q else ROUTE), (2.6, skia.Color(251, 249, 244))): c.drawCircle(x_, y_, r, skia.Paint(AntiAlias=True, Color=skia.ColorSetA(k, int(255 * (1 - ease((f - 36) / 60))))))
+                for r, k in ((9.5, skia.Color(*[int(q[i:i + 2], 16) for i in (1, 3, 5)]) if q else ROUTE), (2.6, skia.Color(251, 249, 244))): c.drawCircle(x_, y_, r, skia.Paint(AntiAlias=True, Color=skia.ColorSetA(k, int(255 * (1 - ease((f - 36) / 60))))))
             for r, col in ((9.5, skia.Color(*[int(col[i:i + 2], 16) for i in (1, 3, 5)]) if col else ROUTE), (2.6, skia.Color(251, 249, 244))): c.drawCircle(X, Y, r, skia.Paint(AntiAlias=True, Color=skia.ColorSetA(col, int(255 * b_))))
             text(c, s.DS[f][0], 64, 108, 'h', 64, INK, 1, 0, 'l', .9, 12); text(c, s.DS[f][1], 66, 156, 'r', 30, skia.ColorSetARGB(215, 33, 29, 26), 1, 0, 'l', .95, 12)
             if cap:
