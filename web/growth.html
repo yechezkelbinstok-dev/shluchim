@@ -77,6 +77,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
 .year[dir="rtl"] { letter-spacing: 0; }
 .count { margin-top: 6px; font: 600 14px/1.3 var(--font); color: var(--muted); text-shadow: 0 0 6px var(--bg), 0 0 2px var(--bg); font-variant-numeric: tabular-nums; }
 .count b { color: var(--ink); font-weight: 750; }
+.count .sent { display: block; margin-top: 2px; }
 /* the history's places there that year (a purple dot before them, as on the map) */
 .firsts { margin-top: 10px; display: flex; flex-direction: column; align-items: flex-start; gap: 5px; }
 .first { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 8px; border-radius: 13px; background: var(--chip); color: var(--chip-ink);
@@ -647,6 +648,29 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   const regionsBy = (Y) => yearly(Y).n;
   const perYear = new Map(); for (const d of DOTS) perYear.set(d.y, (perYear.get(d.y) || 0) + 1);
   const cum = new Map(); { let n = 0; for (let y = START; y <= NOW; y++) { n += perYear.get(y) || 0; cum.set(y, n); } }
+  // (the places none of whose listings has a year: no dot, but counted between the years they can have started, after its
+  // 'after' and by its 'by', as the dated places of its country (half) and of the world (half) started in those years;
+  // owner, Dec 24, "is there a way of somehow factoring that in without actually putting fake dots on the map")
+  const UND = new Map(), UND_R = new Map();
+  {
+    const perR = new Map(); for (const d of DOTS) { const m = perR.get(d.st) || perR.set(d.st, new Map()).get(d.st); m.set(d.y, (m.get(d.y) || 0) + 1); }
+    const since = (r) => (PRES[r] ? Math.min(...PRES[r].map(([a]) => a)) : reachedAt(r));
+    for (const [r, a, b] of data.undated || []) {
+      const hi = Math.min(NOW, b || NOW), lo = Math.min(hi, Math.max(START, a || 0, since(r)));
+      const pr = perR.get(r) || new Map(); let sr = 0, sw = 0;
+      for (let y = lo; y <= hi; y++) { sr += pr.get(y) || 0; sw += perYear.get(y) || 0; }
+      const m = UND_R.get(r) || UND_R.set(r, new Map()).get(r);
+      for (let y = lo; y <= hi; y++) {
+        const w = !sw ? 1 / (hi - lo + 1) : sr ? (0.5 * (pr.get(y) || 0)) / sr + (0.5 * (perYear.get(y) || 0)) / sw : (perYear.get(y) || 0) / sw;
+        if (w) { UND.set(y, (UND.get(y) || 0) + w); m.set(y, (m.get(y) || 0) + w); }
+      }
+    }
+  }
+  const undCum = new Map(); { let n = 0; for (let y = START; y <= NOW; y++) { n += UND.get(y) || 0; undCum.set(y, n); } }
+  const undIn = (r, Y) => { const m = UND_R.get(r); let n = 0; if (m) for (const [y, w] of m) if (y <= Y) n += w; return n; };
+  // (the shluchim sent that year, a couple once, in the year they were first sent: data/shluchim-sent.json; owner,
+  // Dec 24, "there should be some way of seeing how many shluchim were sent that year")
+  const SENT_N = new Map(Object.entries(data.sent || {}).map(([y, n]) => [+y, n]));
   // a state's, province's or country's name (the world's: its area's; Israel's held ground isn't Israel's name)
   const AREA_NAME = new Map();
   if (WORLD) for (const g of REG.geometries) { if (!g.properties.held && !AREA_NAME.has(g.properties.r)) AREA_NAME.set(g.properties.r, g.properties.name); }
@@ -849,7 +873,55 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   // a flagship as it was then: its name and town in the history; today's listing (its Hebrew name, what it is, its page)
   // only for the one that is still the flagship
   const isNow = (sid, f) => { const list = (hist.flagships || {})[sid] || []; return !!f && !!f.centerId && list[list.length - 1] === f; };
-  const flagName = (sid, f) => { const c = isNow(sid, f) && centerOf(f); return c ? cName(c) : (HE && (f.nameHe || (f.name && heName(f.name)))) || f.name || f.where; };
+  // an institution by the name it had that year, not today's (owner, Dec 24: Pittsburgh "was legitimately called something
+  // different ... Yeshivas Achei Tmimim"; Houston, "there's no way it was called regional headquarters then"): its names,
+  // [from, English, Hebrew, what it was, its city then], each until the next, the last until 'to' (else until today); then today's, the
+  // directory's. Where it was before its first name's date, that name (Blue Ash's from 1990)
+  const NAMES_THEN = {
+    // Yeshiva Achei T'mimim (Pittsburgh Jewish Chronicle, 9 Jan 2020); still that in the Fifth Avenue building bought in
+    // 1967 (Historic Pittsburgh's photograph: "Yeshiva Achei Tmimim (boys) and Nechama Minsky (girls) Schools on Fifth
+    // Avenue. Now the Yeshiva Schools of Pittsburgh") and in a Federation photograph of 13 Nov 1984 ("Yeshiva Achei
+    // Tmimim"); "Yeshiva Schools of Pittsburgh" by JTA, 29 June 1999 (its second Blue Ribbon). When between, not found
+    119653: { names: [['1942', 'Yeshiva Achei Tmimim', 'ישיבת אחי תמימים', 'yeshiva']], to: '1999-06' },
+    // the yeshiva of 12 Tammuz 5702 (A Chassidisher Derher, Tammuz 5785; veyadata), "the Yeshiva Achei Tmimim Academy in
+    // Worcester" (COLlive, 2013), today a department of Chabad Lubavitch of Central Massachusetts (chabad.org); that name
+    // by its listing, 2004 (when, not found)
+    117633: { names: [['1942-06-27', 'Yeshiva Achei Tmimim', 'ישיבת אחי תמימים', 'yeshiva']], to: '2004' },
+    // "Chabad of Texas was founded on May 10, 1972. Five years later ... the groundbreaking ceremony at 10900 Fondren Rd.,
+    // for the Houston Chabad House, to be known as Chabad Lubavitch Center" (Jewish Herald-Voice), open for the High
+    // Holidays of 1978
+    117731: { names: [['1972-05-10', 'Chabad of Texas', 'חב״ד טקסס'], ['1978', 'Chabad Lubavitch Center', 'מרכז חב״ד ליובאוויטש']] },
+    // Achei Tmimim New Haven, Rosh Chodesh Tammuz 5704 (veyadata); "the New Haven Hebrew Day School in the 1940s" (New
+    // Haven Register, 2007), the Hechts there from 1946; Southern Connecticut Hebrew Academy in Orange from 1970 (the
+    // shetach history's flagship)
+    117961: { names: [['1944-06-22', 'Yeshiva Achei Tmimim', 'ישיבת אחי תמימים', 'yeshiva', 'New Haven'], ['1946', 'New Haven Hebrew Day School', 'בית הספר העברי היומי של ניו הייבן', 'school', 'New Haven']], to: '1970' },
+    // the Lubavitch Foundation of Michigan, organized in 1959 (Detroit Jewish News), still that in Jan 1989 ("the Michigan
+    // Lubavitch Foundation"); Chabad Lubavitch of Michigan by 2003
+    117640: { names: [['1958', 'Lubavitch Foundation of Michigan', 'קרן ליובאוויטש של מישיגן']], to: '2003' },
+    // "set out to found Upper Midwest Merkos–Chabad Lubavitch in Minnesota in the winter of 1961" (Chabad.org, 2016); "In
+    // 1965, the Fellers opened the Lubavitch House in a 12-room home", in the Highland Park mansion from 1968; the West St.
+    // Paul building of 2000 under today's name
+    117647: { names: [['1961', 'Upper Midwest Merkos', 'מרכז לענייני חינוך המערב התיכון העליון'], ['1965', 'Lubavitch House', 'בית ליובאוויטש']], to: '2000' },
+    // the Grossbaums from 1981, from their home; the Chabad Center for Jewish Life, Carmel, from Purim 2015 (Chabad.org)
+    117619: { names: [['1981', 'Lubavitch of Indiana', 'ליובאוויטש אינדיאנה']], to: '2015-03' },
+    // (the shetach history's flagships: Toronto's Chabad Lubavitch on Bathurst Street, Albuquerque's student center, Blue
+    // Ash's own name, Montreal's yeshiva)
+    117797: { names: [['1974', 'Chabad Lubavitch', 'חב״ד ליובאוויטש']], to: '1982' },
+    117962: { names: [['1980-10', 'Chabad Jewish Student Center', 'המרכז היהודי לסטודנטים של חב״ד'], ['1985-03', 'Chabad Lubavitch of New Mexico', 'חב״ד ליובאוויטש ניו מקסיקו']], to: '1992' },
+    117703: { names: [['1990', 'Chabad of Blue Ash', 'חב״ד בלו אש']], to: '2004-09' },
+    117808: { names: [['1941-10', 'Yeshivas Tomchei Tmimim Lubavitch', 'ישיבת תומכי תמימים ליובאוויטש', 'yeshiva']] },
+  };
+  const atSlot = (iso) => slotOf(iso, +String(iso).slice(0, 4), 0);
+  const nameThen = (r, Y) => { const n = NAMES_THEN[r[0]]; if (!n || Y >= NOW || (n.to && Y >= atSlot(n.to))) return null;
+    let cur = n.names[0]; for (const x of n.names) if (atSlot(x[0]) <= Y) cur = x; return cur; };
+  // (a flagship's place then that is no name, "The Lazaroffs' apartment": where it was, under its name)
+  const PREMISES = /^(the|a|an)\s|['’]s\s(house|home|apartment)|\b(garage|mansion|apartment)\b/i;
+  // (by its name that year where it is one of today's listings under another name, NAMES_THEN; a place that is no name,
+  // "A mansion in Highland Park", by the listing's own name)
+  const flagName = (sid, f) => { const c = isNow(sid, f) && centerOf(f); if (c) return cName(c);
+    const id = flagId(f), t = id && nameThen([id], Y); if (t) return L(t[1], t[2]);
+    const row = id && PREMISES.test(f.name || '') ? LIST.find((x) => String(x[0]) === id) : null; if (row) return heName(row[1]);
+    return (HE && (f.nameHe || (f.name && heName(f.name)))) || f.name || f.where; };
   const flagCity = (sid, f) => { const c = isNow(sid, f) && centerOf(f), city = c ? c.city : f.city; return city ? (HE && ((!c && f.cityHe) || (he && he.cities && he.cities[city]))) || city : ''; };
   const yearsOf = (from, to) => (from == null ? '' : to != null ? `${yearText(from)}–${yearText(to)}` : L(`Since ${yearText(from)}`, `מאז ${yearText(from)}`));
   const ccHead = ({ t, kick = '', title, sub = '', big = false, act = '' }) => `<header class="cc-head" style="--t:${t}"><div class="cc-htext"><h2 class="cc-title${big ? ' big' : ''}">${title}</h2>${kick}${
@@ -862,6 +934,34 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   // who he was: 'Head shliach', or what he really was where he was not one (owner, Nov 9: "The guy was running a yeshiva,
   // the Kramer guy, right? That's not a head shliach"): heads' 'role' (Yeshiva director, Rav ...)
   const roleOf = (h) => (h.x.role ? (HE && h.x.roleHe) || h.x.role : L('Head shliach', 'שליח ראשי'));
+  // a state's or province's heads that year, as plain lines (owner, Dec 24: "you would show how Northern Nevada is under
+  // blank and Southern Nevada is under blank"): the whole state in one shetach, "Head shliach: Rabbi …"; split, each part
+  // by its name in the state, "Northern Nevada: Rabbi …"; a shetach all inside the state by its own name (Greater New
+  // York); never the name of a shetach that reaches past the state (not "West Coast", not "Pacific Northwest")
+  const STATE_PART = { 'US-NV:west-coast': ['Northern Nevada', 'צפון נבדה'] };
+  const partOf = (i) => { const pr = pieces[i].properties; return STATE_PART[pr.id] || PART[pr.id] || (partNames[pr.state] && partNames[pr.state][pr.shetach]) || null; };
+  const pieceName = (i) => { const pn = partOf(i); return pn ? L(pn[0], pn[1]) : todayName(pieces[i].properties.shetach); };
+  const rabbi = (n) => (/^(Rabbi|הרב)\b/.test(n) ? n : `${L('Rabbi', 'הרב')} ${n}`);
+  function stateHeads(r, Y) {
+    const c = config(Y), idx = piecesOfState.get(r) || [], out = [], sids = [...new Set(idx.map((i) => c.s[i]).filter(Boolean))];
+    const most = Math.max(...sids.map((sid) => idx.filter((i) => c.s[i] === sid).length));
+    for (const sid of sids) {
+      const h = headAt(sid, Y); if (!h || h.x.portrait) continue; // (Crown Heights: the Rebbe's seat, above)
+      const mine = idx.filter((i) => c.s[i] === sid), all = (c.groups.get(sid) || []).filter((i) => !P[i].sliver && !P[i].north);
+      // (one part with a name of its own, "Rest of Iowa"; a shetach all in the state by its name; three parts or more of a
+      // shetach that reaches past the state, the most of it, "Rest of Ohio"; else its parts)
+      const part = mine.length === idx.length ? '' : mine.length === 1 && partOf(mine[0]) ? pieceName(mine[0])
+        : all.every((i) => pieces[i].properties.state === r) ? nameOf(sid, Y)
+          : mine.length > 2 && mine.length === most ? L(`Rest of ${stateName(r)}`, `שאר ${stateName(r)}`) : join(mine.map(pieceName));
+      const role = h.x.org ? L('Leadership', 'הנהלה') : roleOf(h), years = yearsOf(h.from, h.to);
+      const names = h.x.group ? groupOf(h) : [h.x.org ? (HE && h.x.he) || h.x.head : rabbi(headName(sid, h)),
+        ...(h.x.with || []).filter((w) => { const st = startOf(w); return !st || st.y <= Y; }).map((w) => rabbi(HE && w.he ? w.he : w.name))];
+      if (h.x.group && names.length > 2) names.splice(0, names.length, join(names));
+      const at = part ? `${role}, ${HE ? years : years.replace(/^Since/, 'since')}` : years;
+      out.push(`<div class="cc-flagrow"><span><span class="lbl">${esc(part ? `${part}:` : `${role}:`)}</span> <bdi>${esc(join(names))}</bdi><span class="cc-at">${esc(at)}</span></span></div>`);
+    }
+    return out;
+  }
   // what a centre that is not a flagship was (flagships' 'kind')
   const KIND = { yeshiva: ['Yeshiva', 'ישיבה'], school: ['School', 'בית ספר'], shul: ['Shul', 'בית כנסת'] };
   const kindOf = (f) => { const k = KIND[f.kind]; return k ? L(k[0], k[1]) : f.kind; };
@@ -906,11 +1006,11 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     return `<header class="hc-head"><h2 class="honor-h">${esc(c ? cName(c) : L('Chabad Lubavitch Headquarters', 'בית אגודת חסידי חב״ד'))}</h2><p class="hc-sub">${L('World Headquarters', 'המטה העולמי')}</p></header>${rows.join('')}${
       c && c.city ? `<p class="hc-city">${esc(cCity(c))}</p>` : ''}<div class="foot"><span class="meta">${esc(nameOf(sid, Y))}</span></div>`;
   }
-  // a flagship: its shetach's colour, "<shetach> flagship center" and its years there, its name, what it is and where, its
+  // a flagship: its shetach's colour, "<shetach> flagship" and its years there, its name, what it is and where, its
   // page; the head that year
   function flagCard(sid, Y) {
     const f = flagAt(sid, Y), c = centerOf(f), t = colourOf(sid, Y), h = headAt(sid, Y), sp = flagSpan(sid, Y), nm = nameOf(sid, Y);
-    const kick = `<p class="cc-kick flag">${f.kind ? '' : icon(String(f.centerId) === WORLD_HQ ? 'star' : 'dot')}${esc(f.kind ? kindOf(f) : L(`${nm} flagship center`, `המוסד המרכזי של ${nm}`))}${sp.from != null ? `, ${esc(yearsOf(sp.from, sp.to))}` : ''}</p>`;
+    const kick = `<p class="cc-kick flag">${f.kind ? '' : icon(String(f.centerId) === WORLD_HQ ? 'star' : 'dot')}${esc(f.kind ? kindOf(f) : L(`${nm} flagship`, `המוסד המרכזי של ${nm}`))}${sp.from != null ? `, ${esc(yearsOf(sp.from, sp.to))}` : ''}</p>`;
     const now = isNow(sid, f), url = '' /* (no links on this page: owner, Nov 12) */, act = url ? `<a class="cc-chip cc-icon" href="${esc(url)}" target="_blank" rel="noopener" title="${ON_ORG}" aria-label="${ON_ORG}">${icon('ext')}</a>` : '';
     return `${ccHead({ t, kick, title: esc(flagName(sid, f)), sub: esc(typeIn(now && c ? cType(c) : '', flagCity(sid, f))), act })}${h ? `<div class="cc-body">${leadHTML(sid, h, t, false, Y)}</div>` : ''}`;
   }
@@ -1481,9 +1581,10 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   const fmt = new Intl.NumberFormat(HE ? 'he' : 'en');
   function showYear(animate) {
     const ye = $('#year'); ye.textContent = yearText(Y); ye.dir = HE && HY ? 'rtl' : 'ltr';
-    const n = (cum.get(Y) || 0) + openAt(Y), r = regionsBy(Y);
+    const n = (cum.get(Y) || 0) + openAt(Y) + Math.round(undCum.get(Y) || 0), r = regionsBy(Y), sent = SENT_N.get(Y) || 0;
     const where = HE ? `חב״ד ב־<b>${r}</b> ${WORLD ? (r === 1 ? 'ארץ' : 'ארצות') : r === 1 ? 'מדינה' : 'מדינות'}` : `Chabad in <b>${r}</b> ${WORLD ? (r === 1 ? 'country' : 'countries') : r === 1 ? 'state' : 'states'}`;
-    $('#count').innerHTML = !n ? where : HE ? `${where}, ובהן ${n === 1 ? 'מוסד <b>אחד</b>' : `<b>${fmt.format(n)}</b> מוסדות`}` : `${where}, with <b>${fmt.format(n)}</b> ${n === 1 ? 'institution' : 'institutions'}`;
+    $('#count').innerHTML = (!n ? where : HE ? `${where}, ובהן ${n === 1 ? 'מוסד <b>אחד</b>' : `<b>${fmt.format(n)}</b> מוסדות`}` : `${where}, with <b>${fmt.format(n)}</b> ${n === 1 ? 'institution' : 'institutions'}`)
+      + (sent ? `<span class="sent">${HE ? (sent === 1 ? 'נשלח שליח <b>אחד</b>' : `נשלחו <b>${fmt.format(sent)}</b> שלוחים`) : `<b>${fmt.format(sent)}</b> ${sent === 1 ? 'shliach' : 'shluchim'} sent`}</span>` : '');
     const sl = $('#slider'); sl.value = Y; sl.style.setProperty('--p', `${(100 * (Y - START)) / (NOW - START)}%`);
     drawHist();
     if (animate) {
@@ -1545,19 +1646,25 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     drawOver();
     if (pops.length || flashing) kick();
   }
-  let needBase = false;
+  let needBase = false, lastSig = null;
+  const baseSig = () => { if (WORLD) { const c = worldAt(Y); return `${c.key}|${c.list.filter((r) => present(r, Y)).join(',')}`; }
+    return MODE === 'states' ? `s|${Object.entries(FIRST).filter(([, y]) => Math.max(START, y) <= Y).map(([r]) => r).join(',')}` : `c|${config(Y).key}`; };
   function setYear(y, animate) {
     y = Math.max(START, Math.min(NOW, y));
     if (y === Y && !animate) return;
     const prev = Y; Y = y;
     if (WORLD && other && other.region) followRegion();
-    if (MODE === 'shetachim' && config(prev).key !== config(Y).key) needBase = true;
-    if (MODE === 'states') needBase = true;
     showYear(animate && Y === prev + 1);
-    needBase = true; kick(); glYear();
+    // (the land, its borders and the areas reached are drawn again only when they differ from the year before: most years
+    // they are the same, and drawing the whole world at every step of the slider froze a phone)
+    const sig = baseSig(); if (sig !== lastSig) { lastSig = sig; needBase = true; }
+    kick(); glYear();
     if (pick) showPick(); else if (other) showOther(); else if (selected) { if (selected.y > Y) closeCard(); else showCenter(); }
-    try { history.replaceState(null, '', `?${new URLSearchParams({ ...Object.fromEntries(Q), year: Y, ...(WORLD ? {} : { base: MODE }), view: VIEW })}`); } catch (e) {}
+    // (the address a moment after the last change: Chrome holds a page up that rewrites it many times a second)
+    clearTimeout(urlTimer);
+    urlTimer = setTimeout(() => { try { history.replaceState(null, '', `?${new URLSearchParams({ ...Object.fromEntries(Q), year: Y, ...(WORLD ? {} : { base: MODE }), view: VIEW })}`); } catch (e) {} }, 400);
   }
+  let urlTimer = 0;
 
   // ---------- play ----------
   const playIcon = $('#playIcon');
@@ -1582,7 +1689,10 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   const SPEEDS = [1, 2, 4];
   $('#speed').addEventListener('click', () => { speed = SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length]; $('#speed').textContent = `${speed}×`; });
   const slider = $('#slider'); slider.min = START; slider.max = NOW;
-  slider.addEventListener('input', () => { setPlaying(false); setYear(+slider.value, false); });
+  // (dragged: the latest year once a frame, not every year the thumb passed one after another, which froze a phone)
+  let slideTo = null;
+  slider.addEventListener('input', () => { setPlaying(false); const first = slideTo == null; slideTo = +slider.value;
+    if (first) requestAnimationFrame(() => { const y = slideTo; slideTo = null; setYear(y, false); }); });
   addEventListener('keydown', (e) => {
     if (e.target.closest && e.target.closest('input, button, a') && e.key !== ' ') return;
     if (e.key === ' ') { e.preventDefault(); setPlaying(!playing); }
@@ -1719,16 +1829,26 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     }).join('')}</ol>`;
   }
   const typeText = (t) => (t ? (HE && TYPE_HE[t]) || t : '');
+  const rowName = (r, Y) => { const t = nameThen(r, Y); return t ? L(t[1], t[2]) : heName(r[1]); };
+  const rowType = (r, Y) => { const t = nameThen(r, Y); return t && t[3] ? kindOf({ kind: t[3] }) : typeText(r[2]); };
+  // (and where it was that year: its city then by NAMES_THEN, else by the shetach history's flagship entries for it, the
+  // latest begun by then; Michigan's foundation in Detroit, not today's Oak Park)
+  let FLAG_ROWS = null;
+  const rowCity = (r, Y) => { const t = nameThen(r, Y); if (t && t[4]) return heCity(t[4]);
+    if (!FLAG_ROWS) { FLAG_ROWS = new Map(); for (const list of Object.values(hist.flagships || {})) for (const f of list) { const id = flagId(f), st = id && startOf(f); if (st) (FLAG_ROWS.get(id) || FLAG_ROWS.set(id, []).get(id)).push([st.y, f]); } }
+    const id = String(r[0]), all = (FLAG_ROWS.get(id) || []).slice().sort((x, z) => x[0] - z[0]), at = all.filter(([y]) => y <= Y).pop() || all[0], f = at && at[1];
+    return f && f.city && String(f.centerId || '') !== id ? (HE && ((he && he.cities && he.cities[f.city]) || f.cityHe)) || f.city : heCity(r[3]); };
   function centerHead(d, rows) {
     const c = config(Y), sid = d.pi != null ? c.s[d.pi] : null, h = sid ? headAt(sid, Y) : null, one = rows.length === 1, r = rows[0];
     const f = sid && one ? flagAt(sid, Y) : null, flag = !!f && flagId(f) === String(r[0]), then = flag && String(f.centerId || '') !== String(r[0]);
-    const kick = flag ? `<p class="cc-kick flag">${icon(String(r[0]) === WORLD_HQ ? 'star' : 'dot')}${esc(L(`${nameOf(sid, Y)} flagship center`, `המוסד המרכזי של ${nameOf(sid, Y)}`))}</p>` : '';
-    // (its name then and where; where only, when its name was the same: "then in Newark")
-    const thenCity = then && f.city ? (HE && ((he && he.cities && he.cities[f.city]) || f.cityHe)) || f.city : '', sameName = then && f.name === r[1];
-    const thenAt = then ? [sameName ? '' : (HE && (f.nameHe || heName(f.name || ''))) || f.name || f.where, thenCity].filter(Boolean).join(', ') : '';
+    const kick = flag ? `<p class="cc-kick flag">${icon(String(r[0]) === WORLD_HQ ? 'star' : 'dot')}${esc(L(`${nameOf(sid, Y)} flagship`, `המוסד המרכזי של ${nameOf(sid, Y)}`))}</p>` : '';
+    // (its name that year as the title; under it what it was and where it was then: "Chabad House, the Lazaroffs'
+    // apartment, Houston")
+    const thenCity = then && f.city ? (HE && ((he && he.cities && he.cities[f.city]) || f.cityHe)) || f.city : '';
+    const premises = then && f.name && PREMISES.test(f.name) ? (HE && f.nameHe) || f.name.replace(/^The /, 'the ').replace(/^A /, 'a ') : '';
     const crumb = flag ? '' : sid ? (h ? `${nameOf(sid, Y)} (${headName(sid, h)})` : nameOf(sid, Y)) : stateName(d.st);
-    const title = one ? heName(r[1]) : heCity(r[3]) || L('One address', 'כתובת אחת');
-    const sub = one ? (thenAt ? [typeText(r[2]), sameName ? L(`then in ${thenAt}`, `אז ב${thenAt}`) : L(`then at ${thenAt}`, `אז ב${thenAt}`)].filter(Boolean).join(', ') : typeIn(typeText(r[2]), heCity(r[3]))) : HE ? `${rows.length} מוסדות בכתובת זו` : `${rows.length} institutions at this address`;
+    const title = one ? rowName(r, Y) : heCity(r[3]) || L('One address', 'כתובת אחת');
+    const sub = one ? (then ? [rowType(r, Y), premises, thenCity || rowCity(r, Y)].filter(Boolean).join(', ') : typeIn(rowType(r, Y), rowCity(r, Y))) : HE ? `${rows.length} מוסדות בכתובת זו` : `${rows.length} institutions at this address`;
     return `<header class="cc-head" style="--t:var(--tile)"><div class="cc-htext"><h2 class="cc-title">${esc(title)}</h2>${kick}${sub ? `<p class="cc-sub">${esc(sub)}</p>` : ''}${crumb ? `<p class="cc-crumb">${esc(crumb)}</p>` : ''}</div></header>`;
   }
   // a shetach or a flagship: its card as on the history page (its name that year, its head and his photo, its vaad, its
@@ -1762,7 +1882,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     const d = selected; if (!d) return;
     const rows = rowsAt(d, selOnly); if (!rows.length) return closeCard();
     const body = rows.length === 1 ? timelineHTML(rows[0])
-      : rows.map((r) => `<section class="cc-row"><h3>${esc(heName(r[1]))}</h3>${r[2] ? `<p class="cc-sub">${esc(typeText(r[2]))}</p>` : ''}${timelineHTML(r)}</section>`).join('');
+      : rows.map((r) => { const t = rowType(r, Y); return `<section class="cc-row"><h3>${esc(rowName(r, Y))}</h3>${t ? `<p class="cc-sub">${esc(t)}</p>` : ''}${timelineHTML(r)}</section>`; }).join('');
     const html = centerHead(d, rows) + (body ? `<div class="cc-body">${body}</div>` : '');
     const card = $('#card');
     if (card.dataset.html !== html || card.hidden) { card.innerHTML = html + CLOSE; card.dataset.html = html; card.querySelector('.close').addEventListener('click', closeCard); }
@@ -1930,7 +2050,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     // ("institution", as the Hebrew has it, not "center": owner, Dec 23, "centers is a modern word ... Kolel Chabad and
     // Yeshivat Toret Emet in Jerusalem, those aren't centers. A center is a modern Chabad house")
     const C = ['First institution:', 'המוסד הראשון:'];
-    if (b.kind === 'dot') { const row = b.d.L.map((i) => LIST[i]).filter((x) => x[4]).sort((x, z) => sinceOf(x) - sinceOf(z))[0] || LIST[b.d.L[0]]; return { lbl: C, name: heName(row[1]), where: heCity(row[3]) }; }
+    if (b.kind === 'dot') { const row = b.d.L.map((i) => LIST[i]).filter((x) => x[4]).sort((x, z) => sinceOf(x) - sinceOf(z))[0] || LIST[b.d.L[0]]; return { lbl: C, name: rowName(row, sinceOf(row)), where: rowCity(row, sinceOf(row)) }; }
     if (b.kind === 'f') { const list = (hist.flagships || {})[b.ref] || [], f = list.find((x) => { const st = startOf(x); return st && st.y === b.y; }) || list[0];
       if (!f) return { lbl: C, name: b.label };
       const city = f.city ? (HE && ((he && he.cities && he.cities[f.city]) || f.cityHe)) || f.city : '';
@@ -1960,18 +2080,17 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     const se = WORLD ? seatAt(Y) : null;
     if (se && seatIn(se, r)) { const rb = RB[se.who] || [se.who, se.who, '', '', se.who];
       lines.push(`<div class="cc-flagrow"><span><span class="lbl">${esc(L(`Seat of ${rb[0].replace(/^The /, 'the ')}:`, `מקום מושב ${rb[4]}:`))}</span> <button type="button" class="cc-link" data-seat dir="auto">${esc(HE ? se.nhe || se.name : se.name)}</button></span></div>`); }
-    // (a state's or province's shetach that year and its head, as the shetachim map's card has them: owner, Dec 24, "why
-    // aren't individual states like by the old one where they show the head shliach or whatever it was at the time")
-    if (piecesOfState.has(r)) { const c = config(Y), sids = [...new Set(piecesOfState.get(r).map((i) => c.s[i]).filter(Boolean))];
-      for (const sid of sids) { const h = headAt(sid, Y); if (!h || h.x.portrait) continue; const t = colourOf(sid, Y); // (Crown Heights: the Rebbe's seat, above)
-        lines.push(`<div class="cc-flagrow"><span><span class="lbl">${esc(L('Shetach:', 'שטח:'))}</span> <bdi>${esc(nameOf(sid, Y))}</bdi></span></div>${leadHTML(sid, h, t, false, Y)}`); } }
+    // (a state's or province's head shliach that year: owner, Dec 24, "why aren't individual states like by the old one
+    // where they show the head shliach"; then, "It should just be listed as that thing without the shetach introduction")
+    if (piecesOfState.has(r)) lines.push(...stateHeads(r, Y));
     if (!on) { const e = f ? lastBefore(r, Y) : null;
       lines.push(`<p class="cc-line">${esc(e != null ? L(`No Chabad presence since ${yearText(e)}`, `אין נוכחות של חב״ד מאז ${yearText(e)}`) : L('No Chabad presence yet', 'עדיין אין נוכחות של חב״ד'))}</p>`); }
     else {
       let n = isPast(r) ? pastDots(r).reduce((a, [d, u]) => a + (d && Math.max(d.y, u) <= Y ? 1 : 0), 0)
         : DOTS.reduce((a, d) => a + (d.st === r && d.y <= Y ? 1 : 0), 0);
-      n += openIn(r, Y);
-      // (its centers by then and the institutions of the history open then, as the count at the top says them; none,
+      n += openIn(r, Y) + (isPast(r) ? 0 : Math.round(undIn(r, Y)));
+      // (its centers by then, its places with no year as counted between their years, and the institutions of the history
+      // open then, as the count at the top says them; none,
       // nothing: a "0" next to a flagship's dot misleads)
       if (n) lines.push(`<p class="cc-count">${HE ? (n === 1 ? `מוסד <b>אחד</b> עד ${esc(yearText(Y))}` : `<b>${fmt.format(n)}</b> מוסדות עד ${esc(yearText(Y))}`) : `<b>${fmt.format(n)}</b> ${n === 1 ? 'institution' : 'institutions'} by ${esc(yearText(Y))}`}</p>`);
     }
@@ -2077,23 +2196,19 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   const GL_TODAY = /^(boundary_2|boundary_disputed|boundary_country_z0-4|boundary_country_z5-|label_country_[123]|place_country_(other|minor|major))$/;
   // the history's places that year, the network's lines and the Rebbe's seat, for the street map
   MARKS.forEach((m, i) => { m.ix = i; });
-  const marksFC = () => ({ type: 'FeatureCollection', features: MARKS.filter((m) => m.s <= Y && markShown(m, Y)).map((m) => feat({ type: 'Point', coordinates: [m.lon, m.lat] }, { i: m.ix, k: m.k, e: m.edu ? 1 : 0, st: markAt(m, Y) })) });
+  const marksFC = (shown = MARKS.filter((m) => m.s <= Y && markShown(m, Y))) => ({ type: 'FeatureCollection', features: shown.map((m) => feat({ type: 'Point', coordinates: [m.lon, m.lat] }, { i: m.ix, k: m.k, e: m.edu ? 1 : 0, st: markAt(m, Y) })) });
   const seatFC = () => { const se = seatAt(Y); if (!se || flagList().some((f) => f.big && Math.abs(f.lon - se.lon) < 0.01 && Math.abs(f.lat - se.lat) < 0.01)) return EMPTY;
     return { type: 'FeatureCollection', features: [feat({ type: 'Point', coordinates: [se.lon, se.lat] })] }; };
-  function reachedFC() {
-    const fs = [], dark = isDark();
-    for (const r of statesNow()) {
-      const on = present(r, Y), fresh = on && startsAt(r, Y);
-      if (fresh) fs.push(feat(stateShape(r), { n: 1 }));
-      else if (dark ? on : !on) fs.push(feat(stateShape(r), { n: 0 }));
-    }
-    return { type: 'FeatureCollection', features: fs };
-  }
+  // (the areas shaded that year: in the dark theme those reached, in the light those not yet; and the ones reached that year)
+  const reachedNow = () => { const shown = [], fresh = []; if (MODE !== 'states') return { shown, fresh };
+    const dark = isDark();
+    for (const r of statesNow()) { const on = present(r, Y); if (on && startsAt(r, Y)) { fresh.push(r); shown.push(r); } else if (dark ? on : !on) shown.push(r); }
+    return { shown, fresh }; };
   const dotsFC = { type: 'FeatureCollection', features: DOTS.map((d, i) => feat({ type: 'Point', coordinates: [d.lon, d.lat] }, { i, y: d.y, e: d.edu == null ? 99999 : d.edu })) };
   const dotColor = () => { const dark = isDark(); return ['case', ['<=', ['get', 'e'], Y], dark ? '#cfa6ff' : '#8a3fa8', dark ? '#f1cf78' : '#163e74']; };
   const dotFilter = () => { const away = []; DOTS.forEach((d, i) => { if (d.away && d.y <= Y && awayAt(d)) away.push(i); });
     return away.length ? ['all', ['<=', ['get', 'y'], Y], ['!', ['in', ['get', 'i'], ['literal', away]]]] : ['<=', ['get', 'y'], Y]; };
-  const flagsFC = () => ({ type: 'FeatureCollection', features: flagList().map((f) => feat({ type: 'Point', coordinates: [f.lon, f.lat] }, { sid: f.sid, kind: f.kind, big: f.big ? 1 : 0 })) });
+  const flagsFC = (fl = flagList()) => ({ type: 'FeatureCollection', features: fl.map((f) => feat({ type: 'Point', coordinates: [f.lon, f.lat] }, { sid: f.sid, kind: f.kind, big: f.big ? 1 : 0 })) });
   // the year's shetachim as shapes (to tap one, and to light the one picked) and the spots for their names
   const AREAS = new Map();
   function areasFC(c) {
@@ -2168,10 +2283,11 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
       gl.addLayer({ id: 'mask', type: 'fill', source: 'mask', paint: { 'fill-color': dark ? 'rgb(27,27,29)' : 'rgb(158,189,255)', 'fill-antialias': false,
         'fill-opacity': ['interpolate', ['linear'], ['zoom'], 7, 1, 9.5, 0] } });
     }
-    for (const id of ['reached', 'rhit', 'rsel', 'areas', 'lines', 'hmarks', 'dots', 'pops', 'names', 'flags', 'seat', 'sel']) gl.addSource(id, { type: 'geojson', data: id === 'dots' ? dotsFC : id === 'rhit' ? regionsFC() : EMPTY });
+    for (const id of ['rhit', 'rsel', 'areas', 'lines', 'hmarks', 'dots', 'pops', 'names', 'flags', 'seat', 'sel']) gl.addSource(id, { type: 'geojson', data: id === 'dots' ? dotsFC : id === 'rhit' ? regionsFC() : EMPTY });
     const accent = dark ? '#93b8ec' : '#1d4f8f', MK = dark ? '#cfa6ff' : '#8a3fa8', MKE = dark ? 'rgba(11,17,20,0.85)' : '#ffffff';
-    gl.addLayer({ id: 'reached', type: 'fill', source: 'reached', paint: { 'fill-color': ['case', ['==', ['get', 'n'], 1], dark ? '#6aa2dc' : '#3f7cc4', dark ? '#3b6a96' : '#e9eef0'],
-      'fill-opacity': ['case', ['==', ['get', 'n'], 1], dark ? 0.5 : 0.32, dark ? 0.3 : 0.7] } });
+    // (the areas reached: the shapes the map already holds to tap, picked out by a filter; sending their shapes again each
+    // time one more was reached held a phone up)
+    gl.addLayer({ id: 'reached', type: 'fill', source: 'rhit', filter: ['in', ['get', 'r'], ['literal', []]], paint: { 'fill-color': dark ? '#3b6a96' : '#e9eef0', 'fill-opacity': dark ? 0.3 : 0.7 } });
     // (a state or country to tap, and the one picked)
     gl.addLayer({ id: 'rhit', type: 'fill', source: 'rhit', paint: { 'fill-color': '#000', 'fill-opacity': 0 } });
     gl.addLayer({ id: 'rsel', type: 'fill', source: 'rsel', paint: { 'fill-color': accent, 'fill-opacity': dark ? 0.16 : 0.11 } });
@@ -2208,19 +2324,32 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     gl.addLayer({ id: 'hit', type: 'circle', source: 'dots', filter: dotFilter(), paint: { 'circle-radius': 12, 'circle-opacity': 0 } });
     glReady = true; glKey = null; glWorld = null; glNames = null; glYear(); glSel();
   }
+  // (a source is sent to the map again only when what it holds changed: sending the year's borders and areas again at
+  // every step of the slider, the same as the year before, froze a phone; owner, Dec 24)
+  const GL_LAST = new Map();
+  const glSet = (id, key, make) => { if (GL_LAST.get(id) === key) return; GL_LAST.set(id, key); gl.getSource(id).setData(make()); };
   function glYear() {
     if (!glReady) return;
-    gl.setFilter('dots', dotFilter()); gl.setFilter('hit', dotFilter()); gl.setPaintProperty('dots', 'circle-color', dotColor());
-    gl.getSource('flags').setData(flagsFC());
-    gl.getSource('hmarks').setData(marksFC()); gl.getSource('seat').setData(seatFC());
+    if (glKey === null) GL_LAST.clear();
+    const fl = flagList(), shown = MARKS.filter((m) => m.s <= Y && markShown(m, Y)), se = seatAt(Y);
+    glSet('flags', fl.map((f) => `${f.sid}:${f.lon},${f.lat}`).join('|'), () => flagsFC(fl));
+    glSet('hmarks', shown.map((m) => `${m.ix}:${markAt(m, Y)}`).join('|'), () => marksFC(shown));
+    glSet('seat', se ? `${se.name}|${se.who}|${fl.length}` : '', seatFC);
+    const away = dotFilter(), ak = JSON.stringify(away);
+    if (GL_LAST.get('dotsF') !== ak) { GL_LAST.set('dotsF', ak); gl.setFilter('dots', away); gl.setFilter('hit', away); }
+    if (GL_LAST.get('dotsC') !== Y) { GL_LAST.set('dotsC', Y); gl.setPaintProperty('dots', 'circle-color', dotColor()); }
     const c = config(Y), k = `${MODE}|${MODE === 'states' ? Y : c.id}`;
     if (k !== glKey) {
       glKey = k;
       if (WORLD) { const w = worldAt(Y);
         if (w.key !== glWorld) { glWorld = w.key; gl.getSource('rhit').setData(regionsFC()); glSel();
           for (const l of gl.getStyle().layers) if (GL_TODAY.test(l.id)) gl.setLayoutProperty(l.id, 'visibility', w.past ? 'none' : 'visible'); } }
-      gl.getSource('reached').setData(MODE === 'states' ? reachedFC() : EMPTY);
-      gl.getSource('lines').setData(MODE === 'states' ? stateMesh() : shetachMesh(c));
+      const re = reachedNow(), rk = `${re.shown.join(',')}#${re.fresh.join(',')}`;
+      if (GL_LAST.get('reached') !== rk) { GL_LAST.set('reached', rk); const dark = isDark(), isNew = ['in', ['get', 'r'], ['literal', re.fresh]];
+        gl.setFilter('reached', ['in', ['get', 'r'], ['literal', re.shown]]);
+        gl.setPaintProperty('reached', 'fill-color', ['case', isNew, dark ? '#6aa2dc' : '#3f7cc4', dark ? '#3b6a96' : '#e9eef0']);
+        gl.setPaintProperty('reached', 'fill-opacity', ['case', isNew, dark ? 0.5 : 0.32, dark ? 0.3 : 0.7]); }
+      const ln = MODE === 'states' ? stateMesh() : shetachMesh(c); glSet('lines', ln, () => ln);
       gl.getSource('areas').setData(MODE === 'states' ? EMPTY : areasFC(c));
     }
     const nk = MODE === 'states' ? '' : `${c.id}#${[...c.groups.keys()].map((sid) => nameOf(sid, Y)).join('|')}`;
@@ -2366,6 +2495,23 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   if (NO_GL || !window.maplibregl) $('#view').hidden = true;
   layout(); showYear(false); setView(VIEW, false);
   if (Q.get('play') === '1') setPlaying(true);
+  // (the borders of every year worked out while nothing else is happening, the years nearest first: worked out only when
+  // the slider reached a year, each change of the borders held a phone up; owner, Dec 24, "some freezing happening for me
+  // just now when I was scrolling through the years")
+  if (WORLD) {
+    const ys = []; for (let y = START; y <= NOW; y++) ys.push(y);
+    ys.sort((a, b) => Math.abs(a - Y) - Math.abs(b - Y));
+    const done = new Set(), idle = window.requestIdleCallback ? (f) => requestIdleCallback(f, { timeout: 3000 }) : (f) => setTimeout(() => f(null), 60);
+    const warm = (dl) => {
+      const t0 = performance.now();
+      while (ys.length && (dl ? dl.timeRemaining() > 3 : performance.now() - t0 < 8)) {
+        const c = worldAt(ys.shift()); if (done.has(c.key)) continue; done.add(c.key);
+        worldLines(c, LO); if (VIEW !== 'streets' && LO.WP) linePaths(c);
+      }
+      if (ys.length) idle(warm);
+    };
+    setTimeout(() => idle(warm), 1500);
+  }
   window.__growth = { setYear: (y) => setYear(y, false), setMode, setView, pick: (i) => openCard(DOTS[i]), pickSid: (sid, flag) => openPick(sid, !!flag), pickId: (id) => { const d = DOTS.find((x) => x.L.some((j) => LIST[j][0] === String(id))); if (d) openCard(d); return !!d; }, flags: () => flagList(), glReady: () => glReady && gl && gl.loaded(), map: () => gl, ready: true,
     detail: () => (WORLD ? gs().id : ''),
     zoomTo: (lon, lat, k) => { if (VIEW === 'streets' && gl) return gl.jumpTo({ center: [lon, lat], zoom: 1 + Math.log2(k) }); const q = proj([lon, lat]); d3.select(stage).call(zoom.transform, d3.zoomIdentity.translate(W / 2 - q[0] * k, H / 2 - q[1] * k).scale(k)); },
