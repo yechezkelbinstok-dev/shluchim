@@ -48,7 +48,7 @@ class Part:
             if not (on & ok).any(): continue
             here = np.zeros(s.M, bool); rest = False                                 # he is there, or another of the Rebbeim: from when he comes near till he is well away
             for ci, F in enumerate(s.F):
-                m = np.nonzero(s.ci == ci)[0]; f = s.fr[m] - s.n0[ci]; H = np.stack([np.interp(F.dist[f], F.pd, F.path[:, k]) for k in (0, 1)], 1) if len(F.pd) > 1 else np.repeat(np.float64(F.path[:1]), len(f), 0); d = np.hypot(*(H - at[ci]).T) * F.sc[f] < 5
+                m = np.nonzero(s.ci == ci)[0]; f = s.fr[m] - s.n0[ci]; H = np.stack([np.interp(F.dist[f], F.pd, F.path[:, k]) for k in (0, 1)], 1) if len(F.pd) > 1 else np.repeat(np.float64(F.path[:1]), len(f), 0); e = np.hypot(*(H - at[ci]).T) * F.sc[f]; d = e < (13 if n in names.THERE else 5)      # (a look is every tenth of a second: he may pass a town he does not stop in between two of them)
                 w = np.ones(21); near = np.convolve(d, w, 'same') > .5; r = np.convolve(d, np.ones(5), 'same') > 4.5; here[m] |= near & bool(r.any() or q['place'] and d.any()); rest |= bool(r.any())      # (r: he halts there)
                 for f0, f1, x, y in F.vis2: here[m] |= (np.hypot(x - at[ci][0], y - at[ci][1]) < 12) & (f >= f0 - 60) & (f < f1 + 60)
             b = np.array([TY.look(n, d) for d in s.day]) if not s.small(n) else np.full(s.M, 'chabad'); q.update(X=X, Y=Y, ok=ok, on=on, here=here, stop=bool(here[on & ok].any()), kd=np.array([LOOKS.index(v) for v in b]), near=TY.NEAR.get(n, 0.) if not rest else 0., land=False); s.items.append(q)
