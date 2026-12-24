@@ -1000,3 +1000,6 @@ def main():
 
 if __name__ == '__main__':
     main()
+    # (and the main map's purple places, from the world file just written: scripts/build-chinuch.py)
+    import runpy
+    runpy.run_path(os.path.join(ROOT, 'scripts/build-chinuch.py'), run_name='__main__')

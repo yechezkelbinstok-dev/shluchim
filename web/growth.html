@@ -740,8 +740,9 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   // (a day school, a yeshiva, the Yeshiva Centre, a Hebrew school, São Paulo's Oholei Yosef Yitzchak school, Kyiv's Simcha
   // School, a preschool, that chabad.org types otherwise)
   const EDU_BY_HAND = new Set(['119602', '117831', '117752', '998343', '117769', '119608', '119943']);
-  // (a shul, a summer camp; Colel Chabad, the charity, not a kollel of learning; Dnipro's Menorah community)
-  const NOT_EDU_BY_HAND = new Set(['4443863', '465934', '119619', '7125662']);
+  // (a shul, a summer camp; Colel Chabad, the charity, not a kollel of learning; Dnipro's Menorah community; Jewish
+  // Educational Media, typed a preschool. The same lists in scripts/build-chinuch.py, for the main map: keep them in step)
+  const NOT_EDU_BY_HAND = new Set(['4443863', '465934', '119619', '7125662', '118186']);
   const isEduRow = (r) => !NOT_EDU_BY_HAND.has(String(r[0])) && (EDU_BY_HAND.has(String(r[0])) || (r[2] ? EDU_TYPE.test(r[2]) && !NOT_EDU_NAME.test(r[1] || '') : EDU_NAME.test(r[1] || '') && !NOT_EDU_NAME.test(r[1] || '')));
   for (const d of DOTS) {
     const rows = d.L.map((j) => LIST[j]), dated = rows.filter((r) => r[4]), y0 = dated.length ? Math.min(...dated.map((r) => r[4])) : null;

@@ -328,7 +328,14 @@ though obviously if you find new moisdois then of course they get added").
   network or in `CHINUCH` (build-growth.py; flag `e`); a shliach's ring, a mikvah, a community are blue. A listing's dot
   is purple when its oldest listing is chinuch by its chabad.org type (school, yeshiva, cheder, seminary, kollel,
   preschool) or, untyped, by its name; by hand both ways in web/growth.html (`EDU_BY_HAND`, `NOT_EDU_BY_HAND`: Colel
-  Chabad is the charity, blue).
+  Chabad is the charity, blue; Jewish Educational Media, typed a preschool, blue).
+  **The main map too (Dec 24, owner: "Make chinuch moisdois purple also on the main map").** scripts/build-chinuch.py
+  (run by build-growth.py at its end) writes web/data/chinuch.json, the centers at the main map's purple places: the
+  same rule on the main map's own dots (its centers at one address, by the oldest there, the years from
+  growth-world.json; a center with no year counts only where none there has one), and the places that a yeshiva or
+  school of the history is. It holds a copy of growth.html's lists: keep the two in step. index.html: `mOf` 3,
+  `CHINUCH_DOT` (#8a3fa8, dark #cfa6ff, the growth map's; navy when the centers' dots are set to purple), drawn over the
+  other dots. 387 of 3,852 places. Rebuild it after build-data.mjs (build-growth.py does).
 - **A state's or province's card has its shetach and head that year (Dec 24, owner: "why aren't individual states like by
   the old one where they show the head shliach or whatever it was at the time").** Each shetach the state is in that
   year, its name then and its head (and vaad), as the shetach card has them; Crown Heights left off (the Rebbe's seat is

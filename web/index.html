@@ -30,7 +30,7 @@ window.EARLY = (() => {
     }
     return files.get(url);
   };
-  ['data/geo.json', 'data/centers.geojson', 'data/shetachim.json', 'data/cities.json', 'data/outside-lo.json', 'data/roll-call.json'].forEach(bytes);
+  ['data/geo.json', 'data/centers.geojson', 'data/shetachim.json', 'data/cities.json', 'data/outside-lo.json', 'data/roll-call.json', 'data/chinuch.json'].forEach(bytes);
   if (document.documentElement.lang === 'he') bytes('data/he.json');
   const style = fetch('https://tiles.openfreemap.org/styles/liberty').then((r) => r.json());
   style.catch(() => {});
@@ -845,9 +845,9 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     for (let i = 0; i < t.length; i++) h = Math.imul(h ^ t.charCodeAt(i), 16777619);
     return (h >>> 0).toString(36);
   }
-  let topo, centersGeo, shetachFile, cityFile, rollFile;
+  let topo, centersGeo, shetachFile, cityFile, rollFile, chinuchFile;
   try {
-    [topo, centersGeo, shetachFile, cityFile, rollFile] = await Promise.all([get('data/geo.json'), get('data/centers.geojson'), get('data/shetachim.json'), get('data/cities.json').catch(() => []), get('data/roll-call.json').catch(() => ({ entries: [] }))]);
+    [topo, centersGeo, shetachFile, cityFile, rollFile, chinuchFile] = await Promise.all([get('data/geo.json'), get('data/centers.geojson'), get('data/shetachim.json'), get('data/cities.json').catch(() => []), get('data/roll-call.json').catch(() => ({ entries: [] })), get('data/chinuch.json').catch(() => ({ ids: [] }))]);
   } catch (err) {
     $('#panel').classList.remove('collapsed');
     $('#load-error').hidden = false;
@@ -2443,7 +2443,8 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
   function dotData(S) {
     // (a center that is an honorary place — the Heichel Admur Hazaken, the Ohel — is that place's marker, not a dot)
     return within(S, () => fc(V.dots.map((d, i) => (d.centers.every((c) => HONOR_BY_CENTER.has(c.id)) ? null
-      : feature({ type: 'Point', coordinates: P(d.lon, d.lat) }, { l: Math.log2(d.centers.length), i, m: mOf(d) }))).filter((f) => f && f.geometry.coordinates)));
+      : feature({ type: 'Point', coordinates: P(d.lon, d.lat) }, { l: Math.log2(d.centers.length), i, m: mOf(d) }))).filter((f) => f && f.geometry.coordinates)
+      .sort((a, b) => (a.properties.m === 3) - (b.properties.m === 3)))); // (chinuch's purple drawn over the others, as on the growth map)
   }
   // The seas and oceans (a flat view has no street map to name them), each from when it has room.
   const SEAS = [
@@ -2653,10 +2654,16 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
   const PHYS_TINTS = ['#e6c84a', '#8fc46a', '#e48a7e', '#7fa8de', '#eea25a', '#ad8fd0', '#5fbfae', '#c9b27e'];
   const MUSHROOM_DOT = '#c0392b'; // mushrooms' dots (owner, Oct 12: "clearly singled out")
   const ASPARAGUS_DOT = '#4d9a2a'; // the asparagus's dots (owner, Nov 23: "it can just be a green dot like the shrooms is red")
-  const asparagusDot = () => (state.dotColor === 'green' ? '#a3c413' : ASPARAGUS_DOT); // (a lighter green when the centers' dots are green)
+  const asparagusDot = () => (state.dotColor === 'green' ? '#a3c413' : ASPARAGUS_DOT);
+  // (chinuch's purple; navy when the centers' dots are purple)
+  const chinuchDot = (pal) => (state.dotColor === 'purple' ? DOT_COLORS.navy : CHINUCH_DOT)[pal.dark ? 1 : 0]; // (a lighter green when the centers' dots are green)
   // a dot's kind on the map: 2 its places all asparagus, formerly under Merkos (a green dot), 1 all outside official
   // Chabad with a mushroom among them (a red one), 0 any other
-  function mOf(d) { return d.centers.every((c) => c.formerly) ? 2 : d.centers.every((c) => c.mushroom || c.formerly) ? 1 : 0; }
+  // (3: chinuch, a school, a yeshiva, a cheder, a preschool, a kollel, in purple, the places the growth map draws in purple:
+  // web/data/chinuch.json, scripts/build-chinuch.py; owner, Dec 24: "Make chinuch moisdois purple also on the main map")
+  const CHINUCH = new Set((chinuchFile && chinuchFile.ids) || []);
+  function mOf(d) { return d.centers.every((c) => c.formerly) ? 2 : d.centers.every((c) => c.mushroom || c.formerly) ? 1 : d.centers.some((c) => !c.mushroom && !c.formerly && CHINUCH.has(String(c.id))) ? 3 : 0; }
+  const CHINUCH_DOT = ['#8a3fa8', '#cfa6ff']; // (the growth map's purple, light and dark)
   // the kicked-off places' symbol (owner, Nov 26: "Design some sort of like shoe kicking something or someone"; it was
   // an asparagus spear, then a hand-drawn boot kicking a house: "It looks horrible on so many levels"): a boot mid-kick,
   // its toe up, three speed lines behind it. The boot is Phosphor Icons' boot-fill (MIT, (c) 2023 Phosphor Icons), a
@@ -3425,7 +3432,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
       const radius = ['interpolate', ['exponential', 2 ** 0.35], ['zoom'], zf - 2, r(-2), zf + Math.log2(60), r(Math.log2(60))];
       show(id('dots'), on && state.dots);
       paint(id('dots'), 'circle-radius', radius);
-      paint(id('dots'), 'circle-color', ['match', ['get', 'm'], 1, state.dotColor === 'red' ? '#e67e22' : MUSHROOM_DOT, 2, asparagusDot(), ds.color === 'dot' ? pal.dot : pal.dotSolid]); // a mushroom's dot stands out in red, an asparagus's in green
+      paint(id('dots'), 'circle-color', ['match', ['get', 'm'], 1, state.dotColor === 'red' ? '#e67e22' : MUSHROOM_DOT, 2, asparagusDot(), 3, chinuchDot(pal), ds.color === 'dot' ? pal.dot : pal.dotSolid]); // a mushroom's dot stands out in red, an asparagus's in green
       // a mushroom as a little mushroom: 8 px tall when the view is framed, up to 18 close in; its dot unseen
       const mushIcon = mushroomsOn && state.mushroomLook === 'icon', isM = ['==', ['get', 'm'], 1];
       const aspIcon = formerOn && state.mushroomLook === 'icon', isA = ['==', ['get', 'm'], 2]; // (an asparagus the same way)
