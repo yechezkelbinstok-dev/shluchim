@@ -44,12 +44,13 @@ def shape(t, k, sz, ls=0):
         _G[q] = p
     return _G[q]
 HILLS = ('SWITZERLAND', 'AUSTRIA', 'NORWAY', 'SLOVAKIA', 'CZECHOSLOVAKIA', 'ITALY', 'YUGOSLAVIA', 'GREECE', 'BULGARIA', 'ROMANIA', 'LEBANON', 'VICHY FRANCE')      # their names stand on mountains: the land under them is calmed
-def name(c, t, x, y, k, sz, col=INK, a=1.0, ls=0, al='l', glow=0.92, blur=10, z=1., calm=0.):
+def name(c, t, x, y, k, sz, col=INK, a=1.0, ls=0, al='l', glow=0.92, blur=10, z=1., calm=0., halo=(244, 241, 233)):
     """text() for what moves with the map (z: grown or shrunk by so much, about its left end, middle or right end)"""
     w = width(t, k, sz, ls); p = shape(t, k, sz, ls); c.save(); c.translate(x, y); c.scale(z, z); c.translate(-w / 2 if al == 'c' else -w if al == 'r' else 0, 0)
     if calm: c.drawPath(p, skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=sz * .95, StrokeJoin=skia.Paint.kRound_Join, Color=skia.ColorSetARGB(int(255 * calm * a), 232, 229, 219), MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, sz * .34)))
-    h = skia.Paint(AntiAlias=True, Color=skia.ColorSetARGB(int(255 * glow * a), 244, 241, 233), MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, blur * 0.42)); c.drawPath(p, h); c.drawPath(p, h)
+    h = skia.Paint(AntiAlias=True, Color=skia.ColorSetARGB(int(255 * glow * a), *halo), MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, blur * 0.42)); c.drawPath(p, h); c.drawPath(p, h)
     c.drawPath(p, skia.Paint(AntiAlias=True, Color=skia.ColorSetA(col, int(skia.ColorGetA(col) * a)))); c.restore()
+UNDER = {'NAZI-OCCUPIED\nPOLAND': 'Occupied Poland', 'NAZI-OCCUPIED\nFRANCE': 'Occupied France', 'DENMARK': 'Denmark', 'NORWAY': 'Norway', 'NETHERLANDS': 'Netherlands', 'BELGIUM': 'Belgium', 'LUXEMBOURG': 'Luxembourg'}   # lands under the Nazis: the ground is darker, so the ink of their names is too
 _P = {}
 def places(n, k, sz, need):
     """the eight places of a name round its dot (right, left, above, below, the four corners), each with its nearest letter `need` px from the dot's middle: the text's left end and its baseline, from the dot"""
@@ -423,6 +424,17 @@ class Film:
     def day(s, d):
         if d not in s._day: t = np.datetime64(d, 'ms').astype(np.int64); i = int(np.searchsorted(s.date, t)); s._day[d] = -9999 if i == 0 else i if i < len(s.date) else 10 ** 9
         return s._day[d]
+    def inked(s, c, f, t, v, x, y, sz, a, ls):
+        """a line of a country's name in the ink that reads best on its land: light on Nazi Germany, darker on the lands it holds, the T'chum in its own colour"""
+        h = lambda d, n: ease((f - s.day(d)) / n)
+        if t.startswith('T’CHUM'): return name(c, v, x, y, 'i', sz, skia.ColorSetARGB(225, 134, 80, 10), a, ls, 'c', .8, 8)
+        hl = t in HILLS; al = 215 if hl else 180; q = co.DARK.get(UNDER.get(t, '')) if s.area == 'west' else None
+        if q: al += (240 - al) * h(q[0], 130) * (1 - h(q[1], 130))
+        elif t in UNDER and s.area == 'west': al = 240
+        u = 0.
+        if t == 'GERMANY' and s.area == 'west': q = co.DARK['Germany']; u = ease((f - s.day(q[0]) - 95) / 50) * (1 - ease((f - s.day(q[1]) - 40) / 50))      # (as its land turns dark the letters turn light, each with its own glow, so it can be read all the time; note 266)
+        if u < 1: name(c, v, x, y, 'm', sz, skia.ColorSetARGB(round(al), 48, 40, 36), a * (1 - u), ls, 'c', .8, 8, calm=.62 if hl else 0.)
+        if u > 0: name(c, v, x, y, 'm', sz, skia.ColorSetARGB(238, 243, 238, 228), a * u, ls, 'c', .7, 9, halo=(38, 34, 37))
     def seen(s, day, sc, f, lod=None): a, b = s.state(day, sc, lod); return [(s.hue(k, c, f), p) for c, p, k in a], b
     def along(s, day):
         """the rivers that the borders of a day run on, by class"""
@@ -518,12 +530,12 @@ class Film:
                 t, x, y, sz, ls = s.N[i][2:7]; X0, Y0 = scr((x, y)); q = t.split('\n'); w = max(s.w(v, 'm', sz, ls) for v in q); al = s.N[i][7] if len(s.N[i]) > 7 else 'c'
                 if len(al) > 1:                                         # (a name that only gains a word: the word it had stays where it was, never fading, and the new one comes before it; note 241)
                     v = t[:-len(al)]; o_ = next((show(q_) for j, q_ in s.PC.items() if j != i and s.N[j][2] == al), None); wv, wa = s.w(v, 'm', sz, ls), s.w(al, 'm', sz, ls)
-                    if -wv - wa < X0 < W + wv and -90 < Y0 < H + 90: name(c, v, X0 + wa / 2 - w / 2 - wa / 2, Y0 + sz * .36, 'm', sz, skia.ColorSetARGB(180, 48, 40, 36), r[2], ls, 'c', .8, 8); name(c, al, X0, Y0 + sz * .36, 'm', sz, skia.ColorSetARGB(180, 48, 40, 36), 1. if o_ and o_[2] > 0 else r[2], ls, 'c', .8, 8)
+                    if -wv - wa < X0 < W + wv and -90 < Y0 < H + 90: s.inked(c, f, 'GERMANY', v, X0 + wa / 2 - w / 2 - wa / 2, Y0 + sz * .36, sz, r[2], ls); s.inked(c, f, 'GERMANY', al, X0, Y0 + sz * .36, sz, 1. if o_ and o_[2] > 0 else r[2], ls)
                     continue
                 if any(len(s.N[j]) > 7 and s.N[j][7] == t and (q_ := show(R_)) and q_[2] > 0 for j, R_ in s.PC.items()): continue
                 X0 += {'l': w / 2, 'c': 0, 'r': -w / 2}[al]
                 if not (-w / 2 - 40 < X0 < W + w / 2 + 40 and -90 < Y0 < H + 90): continue
-                tch = t.startswith('T’CHUM'); hl = t in HILLS; [name(c, v, X0, Y0 + (j - (len(q) - 1) / 2) * sz * 1.35 + sz * .36, 'i' if tch else 'm', sz, skia.ColorSetARGB(225, 134, 80, 10) if tch else skia.ColorSetARGB(215 if hl else 180, 48, 40, 36), r[2], ls, 'c', .8, 8, calm=.62 if hl else 0.) for j, v in enumerate(q)]   # (the T'chum is no country: its own colour)
+                [s.inked(c, f, t, v, X0, Y0 + (j - (len(q) - 1) / 2) * sz * 1.35 + sz * .36, sz, r[2], ls) for j, v in enumerate(q)]   # (the T'chum is no country: its own colour)
             for i, R in s.P.items():
                 r = show(R)
                 if not r or r[2] < .01: continue

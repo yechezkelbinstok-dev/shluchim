@@ -29,7 +29,7 @@ _E = '1947-06-16'; NAMES = [
  ('1918-10-28', '1939-03-15', 'CZECHOSLOVAKIA', 17.45, 49.05, 20, 4), ('1918-12-01', '1941-04-18', 'YUGOSLAVIA', 18.7, 44.05, 24, 7), ('1918-11-11', _E, 'BULGARIA', 25.2, 42.65, 22, 6), ('1918-11-11', _E, 'GREECE', 21.75, 39.5, 20, 4), ('1920-01-01', _E, 'ALBANIA', 20.05, 41.05, 17, 1), ('1923-10-29', _E, 'TURKEY', 33.4, 39.0, 28, 12),
  ('1861-03-17', _E, 'ITALY', 12.35, 42.95, 24, 7), ('1815-06-09', _E, 'SWITZERLAND', 8.0, 46.85, 18, 2), ('1815-06-09', '1940-06-25', 'FRANCE', 2.9, 46.95, 30, 14), ('1940-06-25', '1944-08-25', 'NAZI-OCCUPIED\nFRANCE', 2.35, 47.75, 21, 3), ('1940-06-25', '1944-08-25', 'VICHY FRANCE', 2.35, 44.75, 21, 4), ('1944-08-25', _E, 'FRANCE', 2.9, 46.95, 30, 14), ('1745-01-01', '1941-01-01', 'SPAIN', -3.6, 40.1, 30, 14), ('1941-01-01', _E, 'SPAIN', -3.4, 39.45, 30, 14), ('1745-01-01', _E, 'PORTUGAL', -8.12, 39.75, 17, 1), ('1831-07-21', _E, 'BELGIUM', 4.5, 50.75, 19, 3), ('1815-06-09', _E, 'NETHERLANDS', 5.4, 52.25, 18, 1),
  ('1801-01-01', _E, 'UNITED\nKINGDOM', -1.55, 53.0, 22, 4), ('1922-12-06', _E, 'IRELAND', -7.9, 53.15, 20, 4), ('1776-07-04', _E, 'UNITED STATES', -86.2, 39.0, 32, 14), 
- ('1922-02-28', _E, 'EGYPT', 30.0, 28.6, 26, 9), ('1923-05-25', _E, 'TRANSJORDAN', 36.45, 31.35, 20, 4), ('1923-09-29', _E, 'SYRIA', 38.2, 35.0, 24, 8), ('1923-09-29', _E, 'LEBANON', 35.85, 33.95, 17, 1)]
+ ('1922-02-28', _E, 'EGYPT', 29.5, 30.2, 24, 7), ('1923-05-25', _E, 'TRANSJORDAN', 36.45, 31.35, 20, 4), ('1923-09-29', _E, 'SYRIA', 38.2, 35.0, 24, 8), ('1923-09-29', _E, 'LEBANON', 35.85, 33.95, 17, 1)]
 AUSTRIA_1816 = '2692025'
 SKIP = {'Circassia', 'Kazakh Khanate', 'Gibraltar', 'Pyrmont', 'Boundary  Finland-USSR 1917-1940, 1944', 'Граница СССР-Финляндия', 'German Occupation', 'Regency Kingdom of Poland', 'German occupation of Italy', 'Couto Misto'}
 # land OpenHistoricalMap leaves wrong, given to a country by hand: (country, from, to, why, [(lon, lat), ...])
@@ -51,10 +51,10 @@ PUSH = [('1772-08-05', 'after'), ('1793-01-23', 'after'), ('1795-10-24', 'before
 ALSO = [('2851294', 'Soviet', *CIVIL), ('2849498', 'Russian Empire', '1783-04-08', '1792-01-08'), ('2692576', 'Kingdom of Poland', '1867', '1915-08-05'),
         ('2693083', 'Occupied Poland', '1939-10-26', '1941-08-01'), ('2693084', 'Occupied Poland', '1941-08-01', '1945-01-19')]   # (the Kingdom of Poland, Russia's from 1815: its own shade and its border, the owner, Dec 16; its line stood on after 1867)
 # Germany from Hitler on, slowly darker (the owner, note 61), and the lands it took whole: (from, until)
-NAZI = '#8e9cb6'; HELD_NAZI = '#b6c1d7'; VICHY = '#c0c3d9'      # (Germany itself; the lands it holds, lighter; and Vichy France, near to them; the owner, notes 211, 247, 256, 258)
+NAZI = '#30262f'; HELD_NAZI = '#685a63'; VICHY = '#938891'      # (one dark family, charcoal: Germany itself; the lands it holds, a step lighter; its puppets, Vichy France and Slovakia, a step more; never a blue like a land at peace: the owner, notes 211, 247, 256, 258, 266)
 DARK = {'Germany': ('1933-01-30', '1945-05-08', NAZI), 'Free City of Danzig': ('1939-09-01', '1945-05-08', NAZI), 'Denmark': ('1940-04-09', '1945-05-05', HELD_NAZI), 'Norway': ('1940-04-12', '1945-05-08', HELD_NAZI),
         'Netherlands': ('1940-05-15', '1945-05-05', HELD_NAZI), 'Belgium': ('1940-05-28', '1944-09-03', HELD_NAZI), 'Luxembourg': ('1940-05-11', '1944-09-10', HELD_NAZI)}
-COL.update({'Occupied Poland': HELD_NAZI, 'Occupied France': HELD_NAZI, 'Vichy France': VICHY})
+COL.update({'Occupied Poland': HELD_NAZI, 'Occupied France': HELD_NAZI, 'Vichy France': VICHY, 'Slovakia': VICHY})
 def taken(G, day, shape_of, cut):
     """the lands Germany took, each with its whole border (the data has them inside Germany, or France in one): Poland's part, until the west of it was annexed on 26 October 1939 (from then the General Government, ALSO), and France in two from 25 June 1940, by the line of the armistice"""
     if '1939-10-06' <= day < '1939-10-26' and 'Germany' in G: P = shape_of('2741574'); G['Occupied Poland'] = G['Germany'].intersection(P); G['Germany'] = G['Germany'].difference(P)

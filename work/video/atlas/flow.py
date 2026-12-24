@@ -19,7 +19,7 @@ def curve(P, sg_km, towns=(), sea=None, tight=1.):
     Y = blur(blur(X, sg), sg * .5); T = cKDTree(X); fix = []
     for t in towns:                                                    # (a town the old way touched: the new one is drawn over to it, gently, over some three widths of the smoothing)
         r, i = T.query(t)
-        if r < min(6., .5 * sg[i] * h) and 3 * h < u[i] < L - 3 * h: fix.append((i, np.asarray(t, float)))
+        if r < min(6., .2 * sg[i] * h) and 3 * h < u[i] < L - 3 * h: fix.append((i, np.asarray(t, float)))
     for _ in range(6):
         for i, t in fix: w = np.exp(-.5 * ((np.arange(len(Y)) - i) / (1.15 * sg[i])) ** 2) * np.minimum(1, np.minimum(np.arange(len(Y)), np.arange(len(Y))[::-1]) / max(1., min(i, len(Y) - 1 - i, 2 * sg[i]))); Y = Y + np.outer(w, t - Y[i])
     if sea is not None:                                                 # (never out over the water where the road was on land: there less smoothing, till it is on land again)
@@ -88,18 +88,18 @@ def film(s):
         if mem and kind == 'land':                                       # (a road he has already ridden: the very same line)
             h = along(X)[1]; g = np.exp(np.interp(np.linspace(0, 1, len(X)), np.linspace(0, 1, len(sg)), np.log(sg))); k = max(3, int(g.mean() / h)); W = np.zeros(len(X)); D = np.zeros_like(X)
             for A, B, H in mem:                                           # (the longest ride first: what one already gave is not taken again from another)
-                r, i = cKDTree(A).query(X); m = (r < 1.6) & (np.abs(np.log(H[i] / g)) < .95); m = np.convolve(np.pad(m.astype(float), 6, 'edge'), np.ones(13) / 13, 'valid') > .6; e = np.diff(np.r_[0, m.astype(int), 0]); f = np.arange(len(X))
+                r, i = cKDTree(A).query(X); q = np.log(H[i] / g); m = (r < 1.6) & (q < 1.9) & (q > -.95); m = np.convolve(np.pad(m.astype(float), 6, 'edge'), np.ones(13) / 13, 'valid') > .6; e = np.diff(np.r_[0, m.astype(int), 0]); f = np.arange(len(X))
                 for a, b in zip(np.nonzero(e == 1)[0], np.nonzero(e == -1)[0]):
                     whole = a < k and b > len(X) - k
                     if b - a < (4 * k if not whole else 0): continue
                     lo = 1 if a < k else np.clip((f - a) / (3. * k), 0, 1); hi = 1 if b > len(X) - k else np.clip((b - f) / (3. * k), 0, 1); w = np.minimum(lo, hi) * ((f >= a - k) & (f < b + k)); w = w * w * (3 - 2 * w); w = w * (1 - W); d = B[i] - Y; d = np.stack([np.interp(f, f[a:b], d[a:b, j]) for j in (0, 1)], 1); D += d * w[:, None]; W += w
-            if W.max() > .5: D = blur(D, np.full(len(X), .3 * k)); D *= np.minimum(1, np.minimum(np.arange(len(X)), np.arange(len(X))[::-1]) / 4.)[:, None]; Y = Y + D
+            if W.max() > .5: D = blur(D, 1.5 + .3 * k * (1 - np.clip(W, 0, 1)) ** 2); D *= np.minimum(1, np.minimum(np.arange(len(X)), np.arange(len(X))[::-1]) / 4.)[:, None]; Y = Y + D
         if kind == 'land': mem.append((X, Y, np.exp(np.interp(np.linspace(0, 1, len(X)), np.linspace(0, 1, len(sg)), np.log(sg)))))
         return Y
     R = []
     for q in groups(s):
-        P = np.vstack([leg(k) for k in q]); d0, d1 = G[q[0]]['d0'], G[q[-1]]['d1']; f = np.clip(np.searchsorted(s.dist, np.linspace(d0, d1, 9)), 0, n - 1); R.append((q, ends(P, d0, d1), SMOOTH / s.sc[f] * (.62 if G[q[0]]['mode'] in ('wagon', 'road') and along(P)[-1] * s.sc[f].mean() < 420 else 1)))
-    for q, P, sg in sorted(R, key=lambda r: -along(r[1])[-1]):
+        P = np.vstack([leg(k) for k in q]); d0, d1 = G[q[0]]['d0'], G[q[-1]]['d1']; e = min(.5, .02 * (d1 - d0)); f = np.clip(np.searchsorted(s.dist, np.linspace(d0 + e, d1 - e, 9)), 0, n - 1); R.append((q, ends(P, d0, d1), SMOOTH / s.sc[f] * (.62 if G[q[0]]['mode'] in ('wagon', 'road') and along(P)[-1] * s.sc[f].mean() < 420 else 1)))
+    for q, P, sg in sorted(R, key=lambda r: -along(r[1])[-1] * (.5 if r[2].max() > 2.5 * r[2].min() else 1)):      # (the longest first; one on which the camera comes from close by to far off follows the line of the other)
         kind = KIND.get(G[q[0]]['mode'], 'land')
         if kind == 'air' and s.clip == 'paris': continue                  # (the flight of 1947: great circles between its halts)
         V = {round(d, 1) for p in s.C.get('places') or [] for d in p['visits']}; J = [leg(k)[-1] for k in q[:-1]]; Y = one(P, sg, kind, list(T) if kind == 'land' else [j for j, k in zip(J, q) if round(G[k]['d1'], 1) in V], G[q[0]]['mode'] in ('wagon', 'road'))
