@@ -218,14 +218,14 @@ class Film:
         import flow; s.raw = (s.path, s.pd); flow.film(s)
     def pace(s):
         """the clip's own time stretched where he or the camera goes faster than the one pace of the film, and nowhere else: everything (camera, dates, captions) stretches with it"""
-        n = len(s.date); keep = cues.before(s, n); at_ = np.array([s.at_d(d)[0] for d in s.dist]) if len(s.pd) > 1 else np.repeat(s.path[:1], n, 0); sc = s.sc; v = np.hypot(*np.diff(at_, axis=0).T) * sc[1:] * 60
+        n = len(s.date); keep = cues.before(s, n); import camera; s.ck, s.sc = camera.calm(s.ck, s.sc); at_ = np.array([s.at_d(d)[0] for d in s.dist]) if len(s.pd) > 1 else np.repeat(s.path[:1], n, 0); sc = s.sc; v = np.hypot(*np.diff(at_, axis=0).T) * sc[1:] * 60
         sea = np.zeros(n - 1, bool); G_ = s.C['legs']
         for g in s.C['legs']:
             if g['mode'] in ('sea', 'air'): sea |= (s.dist[1:] > g['d0']) & (s.dist[1:] <= g['d1'])
         cam = np.hypot(*np.diff(s.ck, axis=0).T) * sc[1:] * 60 + np.abs(np.diff(np.log(sc))) * 60 * 420
         from scipy.ndimage import gaussian_filter1d as gf, maximum_filter1d as mx
-        x = np.maximum(v / np.where(sea, s.SEA, s.PACE), cam / np.where(sea, s.SEA, s.PAN))
-        if s.clip in OPEN: a, b = (np.datetime64(q, 'ms').astype(np.int64) for q in OPEN[s.clip]); q = np.asarray(s.date).astype(np.int64)[1:]; x = np.where((q > a) & (q < b), cam / 620, x)
+        x = np.maximum(v / np.where(sea, s.SEA, s.PACE), cam / np.where(sea, 330, s.PAN))
+        if s.clip in OPEN: a, b = (np.datetime64(q, 'ms').astype(np.int64) for q in OPEN[s.clip]); q = np.asarray(s.date).astype(np.int64)[1:]; x = np.where((q > a) & (q < b), cam / 450, x)
         for o in s.C.get('others') or []:
             for g in o['segs']:
                 a, b = int(g['fa']), int(min(g['fb'], n - 1))
@@ -247,8 +247,8 @@ class Film:
         for k in ('cam', 'ck'): a = getattr(s, k); setattr(s, k, np.stack([np.interp(fc, np.arange(n), a[:, i]) for i in range(a.shape[1])], 1))
         s.sc = np.exp(np.interp(fc, np.arange(n), np.log(sc))); s.dist = np.interp(f, np.arange(n), s.dist)
         # (the old camera's path was written down to a hundredth of its map's pixel: close in, the whole picture hopped a third of a pixel at a time instead of gliding)
-        s.ck = gf(s.ck, 9, axis=0, mode='nearest'); s.sc = np.exp(gf(np.log(s.sc), 9, mode='nearest')); s.cam[:, 2] = s.sc / s.k; s.cam[:, 3] = gf(s.cam[:, 3], 9, mode='nearest'); s.dist = gf(s.dist, 5, mode='nearest')
-        s.room()
+        s.ck, s.sc, s.cam[:, 3] = camera.soft(s.ck, s.sc, s.cam[:, 3]); s.cam[:, 2] = s.sc / s.k; s.dist = gf(s.dist, 5, mode='nearest')
+        if not os.environ.get('NOROOM'): s.room()
         s.date = np.interp(f, np.arange(n), s.date.astype(float)).astype(np.int64); to = lambda q: float(np.interp(q, idx + np.arange(len(idx)) * 1e-9, T)) if q < n else q + T[-1] - n + 1
         for q in s.C['captions']: q['f0'], q['f1'] = to(q['f0']), to(q['f1'])
         for o in s.C.get('others') or []:
