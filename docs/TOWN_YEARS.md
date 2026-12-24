@@ -25,8 +25,8 @@ Where a source only says "in the Alter Rebbe's days" I used 1783, when he is bac
 - **Velizh**: 1783 to the end of Part 1. Most of its Jews Chabad; its head knew the Alter Rebbe (Chabadpedia, and Chabadpedia on the blood libel).
 - **Dokshitz**: 1783 to the end of Part 1. Chassidim of the Alter Rebbe, until the war (Chabadpedia).
 - **Yanovitch**: 1783 to the end of Part 1. The Maharil its rav to 5586; the Tzemach Tzedek's yeshiva 5604 (Chabadpedia).
-- **Disna**: 1783 to the end of Part 1. Chassidim of the Alter Rebbe; two signed the Takanos of 5550 (Chabadpedia).
-- **Dvinsk**: 1783 to the end of Part 1. Its first rav Reb Zalman Zezmer, chassid of the Alter Rebbe (Chabadpedia).
+- **Disna**: 1790 to the end of Part 1. Chassidim of the Alter Rebbe; two signed the Takanos of 5550 (Chabadpedia).
+- **Dvinsk**: 1750 to the end of Part 1. Chassidim there from the Baal Shem Tov's time; its first rav Reb Zalman Zezmer, chassid of the Alter Rebbe (Chabadpedia).
 - **Nevel**: 1783 to the end of Part 1. Made by the Alter Rebbe (Chabadpedia).
 - **Bychov**: 1783 to the end of Part 1. Chassidim from the beginning of Chabad; his messenger there 5552 (Chabadpedia).
 - **Orsha**: 1783 to the end of Part 1. The Alter Rebbe's brother Reb Mordechai Posner its rav (Chabadpedia).

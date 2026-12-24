@@ -11,7 +11,7 @@ WORTH = {'hq': 4., 'place': 3., 'mid': 2.6, 'chabad': 1.3, 'town': 1., 'land': 3
 STILL, MOVE, ZOOM, EDGE = 22., 12., 3., .4                                                                       # what it costs to come or to go: in a still picture, while the camera goes along, in a zoom, by the edge
 SIDE = np.array((0, .03, .05, .06, .07, .08, .10, .11))                                                         # right of its dot if all else is equal, then left, above, below, the corners
 LOOKS = ('hq', 'place', 'mid', 'chabad', 'town')
-SIDES = ('RED ARMY', 'WHITE ARMY', 'WHITE\nARMY', 'UKRAINE', 'GERMAN AND\nAUSTRIAN ARMIES')                       # each side of the Civil War has its name as soon as it has land, however short it is (note 214)
+SIDES = ('RED ARMY', 'WHITE ARMY', 'WHITE\nARMY', 'UKRAINE', 'GERMAN AND\nAUSTRIAN ARMIES', 'T’CHUM\nHAMOSHAV', 'T’CHUM HAMOSHAV')                       # each side of the Civil War has its name as soon as it has land, however short it is (note 214)
 class Part:
     def __init__(s, part):
         s.part = part; s.clips = film.PARTS[:6] if part == 1 else film.PARTS[6:]; plan = film.Film.plan; film.Film.plan = lambda F: None; hold = film.at.Atlas, film.FRONTS, film.co.PUSH
@@ -63,7 +63,7 @@ class Part:
             d0, d1, txt, x, y, sz, ls = q[:7]; al = q[7] if len(q) > 7 else 'c'; X, Y = s.scr(x, y); L = txt.split('\n'); w = max(F.w(v, 'm', sz, ls) for v in L); h = sz * 1.35 * len(L) - sz * .2; ok = (s.day >= d0) & (s.day < d1); x0 = {'l': 0, 'c': -w / 2, 'r': -w}[al] if len(al) == 1 else F.w(al, 'm', sz, ls) / 2 - w
             on = (X + x0 + w > -300) & (X + x0 < 2220) & (Y > -h - 200) & (Y < 1280 + h)
             if not (on & ok).any(): continue
-            s.items.append(dict(name=txt, i=i, X=X, Y=Y, ok=ok, on=on, here=np.zeros(s.M, bool), stop=False, kd=np.zeros(s.M, int), bi=np.zeros(s.M, int), near=0., land=True, B=np.array([[[x0, -h / 2, x0 + w, h / 2]]]), r=np.zeros(s.M), w=np.where(ok | (txt not in SIDES), max(WORTH['land'] * (1.2 if sz >= 26 else 1.), 80. * PER / max(4 * PER, (on & ok).sum()) if txt in SIDES else 0), 400.), pr=(1, -sz, 0, 0, txt)))
+            s.items.append(dict(name=txt, i=i, X=X, Y=Y, ok=ok, on=on, here=np.zeros(s.M, bool), stop=False, kd=np.zeros(s.M, int), bi=np.zeros(s.M, int), near=0., land=True, B=np.array([[[x0, -h / 2, x0 + w, h / 2]]]), r=np.zeros(s.M), w=np.full(s.M, max(WORTH['land'] * (1.2 if sz >= 26 else 1.), 160. * PER / max(4 * PER, (on & ok).sum()) if txt in SIDES else 0)), pr=(1, -sz, 0, 0, txt)))
     def ways(s):
         """the lines on the picture at each look, as points a few px apart, and where they run through a town's name on each of its sides"""
         import hashlib, pickle; h = hashlib.md5(b''.join([s.sc.tobytes(), s.ck.tobytes(), s.date.tobytes(), *[q['name'].encode() + q['X'].tobytes() + q['B'].tobytes() + q['bi'].tobytes() + q['ok'].tobytes() for q in s.items]])).hexdigest(); d = f'{film.at.D}/names_cache'; os.makedirs(d, exist_ok=True); cf = f'{d}/part{s.part}.pkl'
@@ -106,7 +106,7 @@ class Part:
         for j in range(n):
             g = np.nonzero(s.ok[j])[0]
             if not len(g): continue
-            m = np.arange(s.M); k = np.searchsorted(g, m); a = g[np.clip(k - 1, 0, len(g) - 1)]; b = g[np.clip(k, 0, len(g) - 1)]; near = lambda o: (np.abs(m - o) <= 20) & (np.abs(T - T[o]) < 183); s.w[j] = np.where(s.ok[j], s.w[j], np.where(near(a) | near(b), 1.5, 12.))
+            m = np.arange(s.M); k = np.searchsorted(g, m); a = g[np.clip(k - 1, 0, len(g) - 1)]; b = g[np.clip(k, 0, len(g) - 1)]; near = lambda o: (np.abs(m - o) <= 20) & (np.abs(T - T[o]) < 183); s.w[j] = np.where(s.ok[j], s.w[j], 400. if I[j]['name'] in SIDES[:5] else np.where(near(a) | near(b), 1.5, 12.))
         s.ln = np.zeros((n, 8, s.M), np.float32)
         for j, q in enumerate(I): s.ln[j, :s.ns[j]] = q['ln'] * (.35 if q['stop'] else .8) + q['tl'] * .5
         s.want = np.full(n, -1); hint = names.SET

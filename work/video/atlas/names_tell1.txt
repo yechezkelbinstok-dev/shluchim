@@ -1,0 +1,199 @@
+552 goes Mezhibuzh STILL alter_re 552 1745-10-25 1.07 739 835
+696 comes Dubrovna zoom alter_re 696 1750-02-09 1.92 929 302
+1782 comes Polotzk zoom alter_re 1782 1760-07-25 3.0 528 256
+1782 comes Shklov zoom alter_re 1782 1760-07-25 3.0 914 666
+1824 comes Bobruisk zoom alter_re 1824 1760-07-27 2.54 684 859
+1866 comes Homel zoom alter_re 1866 1760-11-24 2.09 1035 878
+1908 goes Dubrovna zoom alter_re 1908 1761-08-20 1.69 968 335
+2730 goes Homel zoom alter_re 2730 1765-12-05 1.57 1054 698
+2904 comes Dubrovna zoom alter_re 2904 1767-03-30 2.29 928 414
+2964 goes Bobruisk pan alter_re 2964 1767-04-02 2.84 624 962
+3582 comes Slutzk pan alter_re 3582 1770-12-20 2.67 604 917
+3636 comes Bobruisk zoom alter_re 3636 1771-02-13 2.26 1022 755
+3726 goes Dubrovna zoom alter_re 3726 1771-07-01 1.68 1307 300
+5046 comes Horodok zoom alter_re 5046 1773-03-08 1.46 1051 119
+5088 comes Dubrovna zoom alter_re 5088 1773-06-08 1.72 977 283
+5154 goes Bobruisk zoom alter_re 5154 1773-10-10 2.31 738 730
+6258 goes Shklov pan alter_re 6258 1776-08-28 3.29 1061 896
+6684 comes Shklov zoom alter_re 6684 1776-12-03 2.89 1001 644
+6726 comes Bobruisk zoom alter_re 6726 1776-12-04 2.44 740 802
+6810 goes Dubrovna zoom alter_re 6810 1776-12-21 1.65 953 281
+7212 goes PRUSSIA pan alter_re 7212 1777-05-31 1.18 367 119
+7260 goes POLAND–LITHUANIA zoom alter_re 7260 1777-06-04 1.48 319 153
+7320 goes Lublin zoom alter_re 7320 1777-06-05 1.93 238 160
+8124 comes Lublin zoom alter_re 8124 1777-06-28 1.88 251 186
+8190 comes POLAND–LITHUANIA zoom alter_re 8190 1777-08-08 1.42 331 185
+8406 comes PRUSSIA pan alter_re 8406 1778-03-31 1.13 369 267
+8514 goes Homel pan alter_re 8514 1782-03-19 1.62 1074 760
+8526 comes Disna pan alter_re 8526 1782-08-21 1.68 821 198
+8526 comes Dokshitz pan alter_re 8526 1782-08-21 1.68 754 323
+8526 comes Nevel pan alter_re 8526 1782-08-21 1.68 958 130
+8526 comes Rudnia pan alter_re 8526 1782-08-21 1.68 1166 343
+8526 comes Velizh pan alter_re 8526 1782-08-21 1.68 1098 196
+9102 comes Orsha zoom alter_re 9102 1783-08-31 2.21 1083 553
+9120 comes Dubrovna zoom alter_re 9120 1784-03-08 2.37 976 537
+9120 comes Yanovitch zoom alter_re 9120 1784-03-08 2.37 1100 345
+10134 comes Dvinsk pan alter_re 10134 1790-03-21 2.95 324 115
+10224 goes Orsha pan alter_re 10224 1790-12-18 2.27 1292 423
+10266 goes Yanovitch pan alter_re 10266 1791-05-20 1.98 1384 180
+10278 comes T’CHUM HAMOSHAV pan alter_re 10278 1791-07-06 1.9 1407 473
+10314 goes Dubrovna zoom alter_re 10314 1791-12-03 1.68 1306 301
+10548 goes T’CHUM HAMOSHAV STILL alter_re 10548 1794-06-30 1.28 1434 353
+10638 comes Warsaw pan alter_re 10638 1795-08-25 1.28 455 597
+10674 goes POLAND–LITHUANIA pan alter_re 10674 1796-05-03 1.28 536 523
+11016 comes Yanovitch zoom alter_re 11016 1797-08-09 1.91 1091 175
+11052 comes T’CHUM HAMOSHAV zoom alter_re 11052 1797-10-23 2.2 674 371
+11130 goes Shklov zoom alter_re 11130 1798-03-09 2.91 930 746
+12036 goes T’CHUM HAMOSHAV zoom alter_re 12036 1798-10-05 2.13 558 851
+12066 goes Yanovitch zoom alter_re 12066 1798-10-06 1.77 956 723
+12570 goes Novgorod zoom alter_re 12570 1798-10-20 2.42 1024 679
+14598 comes Novgorod zoom alter_re 14598 1798-12-01 2.47 1028 701
+14862 comes T’CHUM HAMOSHAV zoom alter_re 14862 1798-12-14 2.17 563 780
+15168 goes Shklov zoom alter_re 15168 1800-10-13 2.47 895 890
+15198 goes T’CHUM HAMOSHAV zoom alter_re 15198 1800-10-14 2.11 570 784
+15210 goes Minsk zoom alter_re 15210 1800-10-14 1.98 470 962
+15252 goes Dubrovna zoom alter_re 15252 1800-10-14 1.6 836 832
+15648 goes Novgorod zoom alter_re 15648 1800-12-08 2.56 1033 743
+16836 comes Novgorod zoom alter_re 16836 1801-07-20 2.53 1031 725
+17124 comes Liadi zoom alter_re 17124 1801-07-23 1.55 931 833
+17166 comes Yanovitch zoom alter_re 17166 1801-07-23 1.98 934 657
+17184 comes T’CHUM HAMOSHAV zoom alter_re 17184 1801-07-24 2.18 529 766
+18180 comes Dvinsk pan alter_re 18180 1808-03-11 3.08 373 173
+18246 comes Smolensk STILL alter_re 18246 1812-02-03 2.81 1672 535
+18708 comes Krasne pan alter_re 18708 1812-07-20 2.74 1551 612
+18810 goes Minsk pan alter_re 18810 1812-07-30 2.89 455 873
+20628 goes RUSSIAN EMPIRE pan alter_re 20628 1812-10-18 2.72 72 170
+20700 goes Dorogobuzh pan alter_re 20700 1812-10-20 2.72 60 315
+20700 goes Vyazma pan alter_re 20700 1812-10-20 2.72 309 236
+21414 comes Piena pan alter_re 21414 1812-11-20 2.67 636 764
+21504 comes Haditch pan alter_re 21504 1812-11-25 2.31 516 756
+22512 goes Kursk pan mitteler 220 1813-02-09 2.0 1180 127
+22524 goes Piena pan mitteler 232 1813-02-19 2.0 1247 258
+23160 comes Minsk pan mitteler 868 1813-06-22 2.66 121 182
+23232 comes T’CHUM HAMOSHAV pan mitteler 940 1813-06-26 2.86 353 181
+23274 comes Dokshitz pan mitteler 982 1813-06-27 2.97 258 239
+25584 comes Mohilev pan mitteler 3292 1827-01-02 3.12 715 764
+25638 goes Dubrovna pan mitteler 3346 1827-06-13 2.67 758 396
+25656 goes T’CHUM HAMOSHAV pan mitteler 3364 1827-06-30 2.52 452 317
+25680 goes Minsk pan mitteler 3388 1827-07-02 2.35 319 476
+27222 comes Minsk pan tzemach_ 164 1827-12-08 2.28 211 173
+27246 comes Dubrovna pan tzemach_ 188 1827-12-28 2.38 652 88
+27288 comes T’CHUM HAMOSHAV pan tzemach_ 230 1828-02-15 2.57 377 175
+27330 comes Dokshitz pan tzemach_ 272 1828-04-19 2.77 286 237
+27396 goes Mohilev pan tzemach_ 338 1828-08-28 3.06 748 825
+27402 comes Dvinsk STILL tzemach_ 344 1828-09-11 3.09 96 170
+28350 goes Surazh pan tzemach_ 1292 1842-10-06 2.47 982 530
+28350 goes T’CHUM HAMOSHAV pan tzemach_ 1292 1842-10-06 2.47 548 731
+28362 goes Dubrovna zoom tzemach_ 1304 1843-02-21 2.32 850 777
+28374 goes Rudnia zoom tzemach_ 1316 1843-05-13 2.17 1037 710
+28374 goes Yanovitch zoom tzemach_ 1316 1843-05-13 2.17 978 606
+28416 goes Borisov zoom tzemach_ 1358 1843-06-03 1.68 751 852
+28416 goes Dokshitz zoom tzemach_ 1358 1843-06-03 1.68 617 712
+28416 goes Kopust zoom tzemach_ 1358 1843-06-03 1.68 848 827
+28416 goes Liadi zoom tzemach_ 1358 1843-06-03 1.68 966 786
+28458 goes Disna zoom tzemach_ 1400 1843-06-05 1.31 747 622
+28458 goes Velizh zoom tzemach_ 1400 1843-06-05 1.31 946 623
+28470 goes Minsk zoom tzemach_ 1412 1843-06-05 1.23 654 866
+28470 goes Polotzk zoom tzemach_ 1412 1843-06-05 1.23 744 669
+28512 goes Horodok zoom tzemach_ 1454 1843-06-06 1.05 948 665
+28512 goes Shklov zoom tzemach_ 1454 1843-06-06 1.05 968 810
+28512 goes Vilna zoom tzemach_ 1454 1843-06-06 1.05 630 762
+28764 goes Lubavitch pan tzemach_ 1706 1843-06-16 1.13 840 844
+28782 goes Vitebsk pan tzemach_ 1724 1843-06-16 1.22 844 848
+28788 goes Liozna pan tzemach_ 1730 1843-06-16 1.25 1006 859
+28818 goes Dvinsk zoom tzemach_ 1760 1843-06-17 1.44 581 856
+28824 goes Nevel zoom tzemach_ 1766 1843-06-17 1.49 838 841
+28824 goes RUSSIAN EMPIRE zoom tzemach_ 1766 1843-06-17 1.49 1197 844
+28920 goes Pskov zoom tzemach_ 1862 1843-06-17 2.36 605 855
+28962 goes Novgorod zoom tzemach_ 1904 1843-06-17 2.76 1055 846
+30534 comes Novgorod zoom tzemach_ 3476 1843-08-22 2.74 1054 836
+30906 comes Orsha zoom tzemach_ 3848 1843-08-31 1.11 962 795
+30930 comes Velizh zoom tzemach_ 3872 1843-08-31 1.24 938 628
+30990 comes Dokshitz zoom tzemach_ 3932 1843-09-01 1.76 597 709
+30990 comes Liadi zoom tzemach_ 3932 1843-09-01 1.76 963 786
+30996 comes Yanovitch zoom tzemach_ 3938 1843-09-01 1.83 978 641
+31044 comes Dubrovna zoom tzemach_ 3986 1843-09-04 2.41 848 773
+31056 comes Surazh pan tzemach_ 3998 1843-09-06 2.56 981 517
+31056 comes T’CHUM HAMOSHAV pan tzemach_ 3998 1843-09-06 2.56 536 725
+31062 goes Mohilev zoom tzemach_ 4004 1843-09-06 2.64 804 956
+34926 goes Minsk STILL rashab 911 1897-09-12 3.2 230 939
+35622 goes Dvinsk STILL rashab 1607 1898-04-10 3.05 122 163
+37308 comes Bobruisk pan rashab 3293 1915-05-26 1.95 455 214
+37350 comes Minsk pan rashab 3335 1915-06-14 1.83 427 183
+37392 comes Vilna pan rashab 3377 1915-06-25 1.7 418 179
+38046 comes GERMAN AND AUSTRIAN ARMIES zoom rashab 4031 1915-10-13 1.35 455 657
+38112 goes Bialystok zoom rashab 4097 1915-10-16 1.01 642 475
+38112 goes Polotzk zoom rashab 4097 1915-10-16 1.01 969 248
+38136 goes Liozna zoom rashab 4121 1915-10-17 0.91 1193 256
+38154 goes Pinsk zoom rashab 4139 1915-10-18 0.85 894 531
+38154 goes Tchernigov zoom rashab 4139 1915-10-18 0.85 1087 594
+38640 comes Nikolaev STILL rashab 4625 1915-10-25 0.79 1158 945
+39168 goes Königsberg pan rashab 5153 1915-11-03 0.95 466 157
+39234 goes GERMAN AND AUSTRIAN ARMIES pan rashab 5219 1915-11-03 1.17 242 147
+39246 goes Brisk pan rashab 5231 1915-11-03 1.22 310 213
+39360 goes Kiev zoom rashab 5345 1915-11-03 1.81 357 171
+39444 goes Poltava zoom rashab 5429 1915-11-03 2.48 518 163
+39846 comes Poltava zoom rashab 5831 1917-03-03 2.25 261 167
+39906 comes Kiev zoom rashab 5891 1917-04-24 1.67 117 177
+39990 comes Brisk zoom rashab 5975 1917-07-09 1.11 110 176
+40014 comes GERMAN AND AUSTRIAN ARMIES pan rashab 5999 1917-08-05 0.99 128 168
+40050 goes ROMANIA zoom rashab 6035 1917-09-23 0.86 440 988
+40164 comes RED ARMY STILL rashab 6149 1917-11-16 0.8 977 84
+40236 comes WHITE ARMY STILL rashab 6221 1917-11-24 0.8 1427 758
+40266 comes UKRAINE STILL rashab 6251 1917-11-27 0.8 636 656
+40626 goes WHITE ARMY STILL rashab 6611 1918-02-03 0.8 1427 758
+40644 goes UKRAINE STILL rashab 6629 1918-02-06 0.8 636 656
+41502 goes GERMAN AND AUSTRIAN ARMIES STILL rashab 7487 1918-11-10 0.8 357 317
+41526 comes POLAND STILL rashab 7511 1918-11-11 0.8 263 410
+41598 comes HUNGARY STILL rashab 7583 1918-11-16 0.8 72 793
+41598 comes ROMANIA STILL rashab 7583 1918-11-16 0.8 390 912
+41730 comes UKRAINE STILL rashab 7715 1918-12-03 0.8 636 656
+42006 goes UKRAINE STILL rashab 7991 1919-02-14 0.8 636 656
+42306 comes LITHUANIA STILL rashab 8291 1919-06-01 0.8 446 87
+42924 goes Brisk zoom rashab 8909 1920-03-05 1.15 61 149
+43008 goes Kiev zoom rashab 8993 1920-03-09 1.72 58 153
+43068 goes Poltava zoom rashab 9053 1920-03-12 2.32 200 145
+44634 comes Poltava zoom frierdik 946 1920-04-05 2.23 243 175
+44694 comes Kiev zoom frierdik 1006 1920-04-07 1.65 112 186
+44778 comes Brisk zoom frierdik 1090 1920-04-11 1.1 118 184
+45858 goes ROMANIA STILL frierdik 2170 1921-12-12 0.79 456 943
+45900 goes Nikolaev pan frierdik 2212 1922-08-18 0.75 987 955
+45912 comes SOVIET UNION pan frierdik 2224 1922-10-21 0.74 1172 244
+45912 goes HUNGARY pan frierdik 2224 1922-10-21 0.74 366 948
+45918 goes Vitebsk pan frierdik 2230 1922-11-22 0.74 962 346
+45924 comes DENMARK pan frierdik 2236 1922-12-24 0.73 98 172
+45930 goes RED ARMY pan frierdik 2242 1923-01-25 0.73 1228 285
+45972 goes Dvinsk pan frierdik 2284 1923-10-06 0.7 1017 399
+46404 comes Vitebsk zoom frierdik 2716 1924-06-05 0.78 1167 561
+46464 goes SWEDEN zoom frierdik 2776 1924-07-06 1.01 371 132
+46674 goes Novgorod zoom frierdik 2986 1926-03-17 2.66 1174 836
+48282 comes Novgorod pan frierdik 4594 1927-06-25 2.8 790 881
+50946 comes Nevel zoom frierdik 7258 1927-07-17 1.6 1155 925
+50952 comes LITHUANIA zoom frierdik 7264 1927-07-18 1.55 572 973
+51036 comes SWEDEN zoom frierdik 7348 1927-08-19 1.03 359 107
+51096 goes Vitebsk zoom frierdik 7408 1927-09-22 0.8 1165 546
+51468 comes Vitebsk zoom frierdik 7780 1927-10-21 0.78 1193 492
+51510 comes Dvinsk zoom frierdik 7822 1927-10-22 0.96 1104 523
+51552 goes Bobruisk zoom frierdik 7864 1927-10-25 1.18 1275 976
+51552 goes Minsk zoom frierdik 7864 1927-10-25 1.18 1175 882
+51594 goes Vilna zoom frierdik 7906 1927-10-25 1.39 1099 969
+51600 goes Königsberg zoom frierdik 7912 1927-10-25 1.41 668 963
+51726 comes SWEDEN zoom frierdik 8038 1927-10-25 1.28 333 156
+51744 comes Königsberg zoom frierdik 8056 1927-10-25 1.2 715 935
+51750 comes Vilna zoom frierdik 8062 1927-10-25 1.17 1082 931
+51768 comes Minsk zoom frierdik 8080 1927-10-25 1.09 1149 937
+51768 comes Mohilev zoom frierdik 8080 1927-10-25 1.09 1322 924
+51792 comes Bobruisk zoom frierdik 8104 1927-10-25 0.98 1207 910
+51798 comes Homel zoom frierdik 8110 1927-10-25 0.96 1344 948
+51810 comes Warsaw pan frierdik 8122 1927-10-25 0.91 683 935
+51816 comes Brisk pan frierdik 8128 1927-10-25 0.88 977 928
+51822 comes POLAND pan frierdik 8134 1927-10-26 0.86 757 942
+51840 goes Vitebsk zoom frierdik 8152 1927-10-27 0.79 1194 572
+51930 comes Kiev pan frierdik 8242 1928-03-13 0.72 1306 898
+52056 comes Vitebsk STILL frierdik 8368 1928-03-14 0.88 1426 507
+52776 goes POLAND STILL frierdik 9088 1928-11-26 1.07 1113 908
+53076 comes POLAND STILL frierdik 9388 1928-11-27 1.07 1113 908
+53838 comes Kovno zoom frierdik 10150 1929-02-11 1.17 1357 543
+53880 comes Rakshik zoom frierdik 10192 1929-04-05 1.4 1387 419
+53922 comes Disna zoom frierdik 10234 1929-05-22 1.7 1754 496
+53922 comes Ponevezh zoom frierdik 10234 1929-05-22 1.7 1383 515
