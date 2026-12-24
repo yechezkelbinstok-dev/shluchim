@@ -28,6 +28,17 @@ def natural(rec, s):
     if v('Lake_area') > 60 and any(shape(s.__geo_interface__).buffer(0).contains(p) for p in KEEP if s.bbox[0] <= p.x <= s.bbox[2] and s.bbox[1] <= p.y <= s.bbox[3]): return True
     x, y = (s.bbox[0] + s.bbox[2]) / 2, (s.bbox[1] + s.bbox[3]) / 2                # (Scandinavia, New York and New England: the ice left the lakes there, and nearly all of them only have a gate at their end)
     return (4.5 < x < 31.5 and 56.5 < y < 67 or -79.8 < x < -66.9 and 41.9 < y < 47.5) and not re.search(MADE, str(v('Lake_name')).lower()) and not (20.5 < x < 32 and y < 59.9 or x > 27.6 and y < 60.5)   # (not the dams on the Dvina and the Narva)
+def shut(rec, b): return rec[F.index('Lake_type')] == 3 and rec[F.index('Lake_area')] > 15 and pc.HOLLAND[0] < b[0] and b[2] < pc.HOLLAND[2] and pc.HOLLAND[1] < b[1] and b[3] < pc.HOLLAND[3]
+def holland(G):
+    """the waters that were dammed off since, open to the sea again: out of the land, with their dams and with the land won from them"""
+    global F
+    r = shapefile.Reader(shp(f'{D}/coast/hydrolakes.zip'), encoding='latin1'); F = [f[0] for f in r.fields[1:]]; k = 1 if AREA == 'east' else 1 / np.cos(np.radians(52.5)); z = pr(shapely.segmentize(box(*pc.HOLLAND), .05))
+    L = unary_union([pr(shapely.make_valid(shape(s.__geo_interface__))) for s in r.iterShapes(bbox=pc.HOLLAND) if shut(r.record(s.oid), s.bbox)]); hit = [i for i, g in enumerate(G) if g.intersects(z)]; land = unary_union([G[i] for i in hit]).intersection(z)
+    P = pr(Polygon(pc.POLDER)); new = [g for g in getattr(land.difference(L.buffer(.02)), 'geoms', []) if g.contains(pr(shapely.Point(5.5, 52.45)))]; won = unary_union([L, P, *new]); print('Holland: shut waters', round(L.area / k ** 2), 'km2, land won', round(sum(g.area for g in new) / k ** 2), flush=True)
+    sea = unary_union([won, z.difference(land)]).buffer(.9 * k).buffer(-.9 * k).intersection(won.buffer(2.5 * k)); sea = unary_union([sea, won])
+    for i in hit:
+        g = G[i].difference(sea); G[i] = unary_union([q for q in getattr(g, 'geoms', [g]) if q.geom_type == 'Polygon' and (q.area > 1.5 * k * k or not q.intersects(sea.buffer(.05)))])
+    return G
 OLD = set()
 if what in ('land', 'lakes'):
     G = []; r = shapefile.Reader(shp(f'{D}/coast/' + ('land4326.zip' if what == 'land' else 'hydrolakes.zip')), encoding='latin1'); F = [f[0] for f in r.fields[1:]]
@@ -37,18 +48,19 @@ if what in ('land', 'lakes'):
         rec = r.record(s.oid) if what == 'lakes' else None
         if rec is not None and pc.YISROEL[0] < b[0] < pc.YISROEL[2] and pc.YISROEL[1] < b[1] < pc.YISROEL[3] and rec[F.index('Lake_name')] != 'Tiberias': continue   # (fishponds, the Dead Sea cut up; its old shape below)
         if rec is not None and (rec[F.index('Lake_type')] == 2 and not natural(rec, s) or rec[F.index('Lake_area')] < 0.6): continue   # (2: a reservoir, dammed since)
+        if rec is not None and shut(rec, b): continue
         g = shape(s.__geo_interface__); g = g if g.is_valid else shapely.make_valid(g); g = g.intersection(view) if not view.contains(box(*b)) else g
         if not g.is_empty:
             G.append(pr(g))
             if rec is not None and natural(rec, s): OLD.add(len(G) - 1)
     if what == 'land':
         t = shapely.STRtree(G)                                         # (the big continents are cut at each box's edge first: only what is in the box is worked on)
-        for q, k in [*pc.WALLS, (None, 0)]:
-            z = pr(shapely.segmentize(box(*q), 0.05)) if q else pr(Polygon(pc.POLDER)); k *= 1 if AREA == 'east' or not q else 1 / np.cos(np.radians(q[1]))
+        for q, k in pc.WALLS:
+            z = pr(shapely.segmentize(box(*q), 0.05)); k *= 1 if AREA == 'east' else 1 / np.cos(np.radians(q[1]))
             for i in t.query(z, predicate='intersects'):
-                g = G[i]; p = g.intersection(z.buffer(4 * k) if q else z); n = p.buffer(-k / 2).buffer(k / 2 * 1.02).intersection(p) if q else None; bad = p.difference(n).intersection(z) if q else p   # (worked out on a wider piece, or the box's own corners would be cut off as if they were walls)
+                g = G[i]; p = g.intersection(z.buffer(4 * k)); n = p.buffer(-k / 2).buffer(k / 2 * 1.02).intersection(p); bad = p.difference(n).intersection(z)   # (worked out on a wider piece, or the box's own corners would be cut off as if they were walls)
                 if not bad.is_empty: G[i] = g.difference(bad.buffer(0.001))
-        G = [g for g in G if not g.is_empty]
+        G = [g for g in holland(G) if not g.is_empty]
     elif AREA == 'west': Y = json.load(open(f'{D}/atlas/yisroel.json')); G += [pr(Polygon(Y['dead_sea'])).buffer(0), pr(Polygon(pc.HULA))]
     print(what, len(G), flush=True); O = {}; f = f'{D}/atlas/reservoirs_{AREA}.json'
     if what == 'lakes' and os.path.exists(f):                          # out with what was dammed in our time

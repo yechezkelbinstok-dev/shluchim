@@ -17,6 +17,7 @@ EDIT = {
  ('france', 'The Frierdiker Rebbe moves into 770'): dict(out=.4),                                                                       # 81
  ('france', 'They cross Spain to Lisbon'): dict(at=('by', 3.16, 42.43)),                                                                # 126
  ('france', 'They sail from Lisbon on the Serpa Pinto'): dict(at=('Lisbon', 0)),
+ ('paris', 'After Shavuos the chassidim make'): dict(text='After Shavuos there is a farewell farbrengen that goes on until morning, and that day he and his mother set out for New York'),
  ('chicago', 'The Frierdiker Rebbe founds Merkos'): dict(text='The Frierdiker Rebbe founds Merkos L’Inyonei Chinuch and Machne Yisroel, and puts the Rebbe at their head'),   # 86
 }
 # trips left out: (clip, first leg, last leg, seconds the time between them takes): from one stay to the next in the same town (64: Marienbad, summer 1933)

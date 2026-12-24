@@ -59,6 +59,7 @@ PASS = {'poland': [(9, -50, 58)]}                                      # Bergen 
 FLY = {'paris': {0: [('Gander', -54.57, 48.94), ('Shannon', -8.92, 52.70)]}}
 POLITICAL = {'paris': (2950, 3390)}                                    # Part 2's end: on the ship to New York the land goes over to the political map of Part 3 (world.py), under the same view (the owner, notes 92 and 96)
 FRONTS = {'alter_rebbe': ['1812'], 'rashab': ['1915'], 'poland': ['1939'], 'france': ['1940']}
+OPEN = {'france': ('1940-03-20', '1940-05-01')}                        # the picture alone crosses the ocean, from him to the Rebbe: nothing to look at there, so quicker
 PARTS = 'alter_rebbe mitteler_rebbe tzemach_tzedek maharash rashab frierdiker_rebbe rr1930 poland france chicago paris'.split()   # the pieces in order
 NONAME = {'Brindisi', 'Le Havre', 'Azores', 'Madeira', 'Bermuda'}                                      # only where he changed ships: no name (the owner)
 SMALL = {'Alexandria'}; PUSH_N = 90
@@ -165,6 +166,7 @@ class Film:
         cam = np.hypot(*np.diff(s.ck, axis=0).T) * sc[1:] * 60 + np.abs(np.diff(np.log(sc))) * 60 * 420
         from scipy.ndimage import gaussian_filter1d as gf, maximum_filter1d as mx
         x = np.maximum(v / np.where(sea, s.SEA, s.PACE), cam / np.where(sea, s.SEA, s.PAN))
+        if s.clip in OPEN: a, b = (np.datetime64(q, 'ms').astype(np.int64) for q in OPEN[s.clip]); q = np.asarray(s.date).astype(np.int64)[1:]; x = np.where((q > a) & (q < b), cam / 620, x)
         for o in s.C.get('others') or []:
             for g in o['segs']:
                 a, b = int(g['fa']), int(min(g['fb'], n - 1))
