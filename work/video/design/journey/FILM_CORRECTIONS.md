@@ -344,3 +344,6 @@ year's borders; 3. the written plan of Part 3; 4. period railroads and roads, an
 156. (Dec 24) On 5 and 7: "Yeah I guess fine" -> both approved as they are.
 157. (Dec 24) "Okay go I guess / My only concern is that I haven't fully reviewed all the footage yet / Btw how is the town density issue" -> go on 150 (fronts that flow), 154 (the Soviet Union in a soft red, map redrawn on their Modal account), new copies of Parts 1 and 2.
      Density: told the owner it is still too much in the wide views (46 names at once in the Civil War) and that zoomed far out only the main towns will show, the smaller ones close up.
+     On 150: done (flow.py, civil_pace.json; fronts.py for 1939): the war of 1917-1921 evened out over film time; 1812, 1915 and 1940 checked frame by frame (tools/frontchk.py), nothing jumps there; the Soviet entry of 17 September 1939 came up as a strip and now comes in from the border.
+     On 154: done: countries.py 'Soviet' #ee8a8c, owners.py PAL['R']; the red sent to the owner on Dec 24.
+     On 157, density: done: town_years.py NEAR (how near the map must be for a town's name). Most at once: Civil War 45 -> 23, the Alter Rebbe 28 -> 20.

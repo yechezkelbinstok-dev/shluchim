@@ -11,7 +11,7 @@
 - **1939 and 1940.** Two small pockets of land that held out for a few days (by Kotsk, and in Alsace) are closed together with the land around them, because they looked like holes in the map.
 - **Vichy.** The Germans held it from 19 to 25 June 1940 (from the town's history society); the front now follows that.
 - **Islands passed at sea** (Azores, Madeira, Bermuda) have no name.
-- **The Civil War, 1917 to 1921, is in the film.** It has its own stretch: about 34 seconds in Rostov (1917 to 1920) and about 18 seconds after it (the war with Poland, to 1921). I wrote its captions. The Reds keep Russia's green, the White Army is nearly white. The three days when the Whites took Rostov back (February 20 to 23, 1920) are left out, and so are the armies in the far north, which are off the picture. After the end of the World War in November 1918 the borders in Central Europe change on one day.
+- **The Civil War, 1917 to 1921, is in the film.** It has its own stretch: about 45 seconds in Rostov (1917 to 1920) and about 30 seconds after it (the war with Poland, to 1921). Its captions are the ones you approved. The Reds are red, the White Army is nearly white. The three days when the Whites took Rostov back (February 20 to 23, 1920) are left out, and so are the armies in the far north, which are off the picture. After the end of the World War in November 1918 the borders in Central Europe change on one day.
 - **Lubavitch and Liadi** get their names before other towns of the same importance, when there isn't room for all.
 - **October 1927.** The Rebbe's ride up to Leningrad is only his dot moving, with no line, so there are never two red lines meeting there.
 - **Eretz Yisroel in 1929** has no country name on the map, because the towns fill all of it.
@@ -50,3 +50,14 @@
 - **Part 3, the coasts.** Harbors built later are off the coast of Eretz Yisroel in the whole film (Ashdod, the marinas of Tel Aviv, Herzliya and Ashkelon). The marsh islands by New York are drawn as land.
 - **Part 3, names and dots.** A town's name never comes up before its dot. In Morocco four of them did.
 - **"United States" in summer 1930** (New York, Boston, Washington) stood right at the left edge of the picture. The camera there is moved a little to the west, so the name is well inside.
+
+## Added on Dec 24
+
+- **The Civil War flows.** The dates of the towns are real, but the fronts between them are evened out so that nothing jumps, so a town can change a few days (now and then a few weeks) off its date. The film only shows the year there. Busy months get more time and quiet months less.
+- **The first winter of the Civil War** (December 1917 to February 1918) is in: the White side takes Rostov on 15 December 1917, the Red Army takes it on 23 February 1918. So both sides are on the map while the first caption explains them. The stretch is 5 seconds longer for it.
+- **The Germans in Rostov, 1918.** They get a bit more land around the city than they had (30 kilometers), because the front ran right on the dot and you couldn't see that Rostov was theirs.
+- **The Soviet Union is red** from December 1917, on the terrain map and on the political one. No other country gets that color.
+- **September 1939.** The Soviet army comes in from its border as one line. Before, a whole strip came up at once.
+- **Fewer town names in the wide views.** Zoomed far out only the main towns have a name; the smaller ones come in when the map is close. His own stops always have theirs. Which towns count as smaller is my list (town_years.py, NEAR).
+- **Town years.** Every town shows only in the years it mattered; the list with the reasons is docs/TOWN_YEARS.md.
+- **Latvia's name** stands a little further east, so Riga's name can stay beside its dot.
