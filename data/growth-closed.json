@@ -30,6 +30,59 @@
       "quote": "J-Wire, 25 Dec 2011: 'The South Island Chabad House based in Christchurch will be razed and its operations will be temporarily relocated \"in the very near future\" to Queenstown.'"
     },
     {
+      "id": "nz-dunedin-kopel",
+      "kind": "shlichus",
+      "name": "Rabbi Shmuel Kopel, Dunedin",
+      "nameHe": "הרב שמואל קופל, דנידין",
+      "people": [
+        "Rabbi Shmuel Kopel"
+      ],
+      "sentBy": "the Rebbe's shluchim office (Chabad of New Zealand)",
+      "place": {
+        "name": "Dunedin",
+        "nameHe": "דנידין",
+        "lat": -45.8788,
+        "lon": 170.5028
+      },
+      "from": "2009-08",
+      "to": "2011-12",
+      "fromNote": "arrived in Dunedin with his family from New York by 25 Aug 2009, the first rabbi of its community since 1939",
+      "toNote": "by 25 Dec 2011 he headed Chabad of Queenstown, where Chabad of New Zealand moved its South Island work after the Christchurch earthquakes",
+      "sources": [
+        "https://collive.com/first-dunedin-rabbi-in-decades/",
+        "https://www.jwire.com.au/chabad-nz-to-quit-christchurch/"
+      ],
+      "quote": "COLlive, 25 Aug 2009 (from the Otago Daily Times): 'For the first time in over seventy years the Dunedin Jewish community ... has a leader. Rabbi Shmuel Kopel together with his wife and children moved to Dunedin from New York.'"
+    },
+    {
+      "id": "nz-queenstown",
+      "kind": "chabad-house",
+      "name": "Chabad House of Queenstown",
+      "nameHe": "בית חב״ד קווינסטאון",
+      "people": [
+        "Rabbi Shmuel Kopel"
+      ],
+      "sentBy": "the Rebbe's shluchim office (Chabad of New Zealand)",
+      "place": {
+        "name": "Queenstown",
+        "nameHe": "קווינסטאון",
+        "lat": -45.0312,
+        "lon": 168.6626
+      },
+      "from": "2011-12",
+      "lastSeen": "2012-01-16",
+      "fromNote": "J-Wire, 25 Dec 2011: Rabbi Shmuel Kopel 'heads Queenstown Chabad'; the lease on its house was signed in January 2012, and its first Shabbat meal was on 13 Jan 2012",
+      "toNote": "nothing later found of a Chabad house there; Chabad of New Zealand holds a Pesach seder in Queenstown today, with no center listed",
+      "sources": [
+        "https://www.jwire.com.au/chabad-nz-to-quit-christchurch/",
+        "https://collive.com/shabbat-in-an-empty-chabad-house/",
+        "https://www.jta.org/2012/01/16/global/a-year-after-quake-new-chabad-house-opens-in-new-zealand",
+        "https://www.chabadnz.com/templates/section_cdo/aid/6381003/jewish/Pesach.htm"
+      ],
+      "quote": "COLlive, 15 Jan 2012: 'Thirty seconds after signing a lease on what would be the first Jewish organization in Queenstown Rabbi Kopel was approached by a young Israeli.'",
+      "revisit": "When it closed."
+    },
+    {
       "id": "it-ladispoli",
       "kind": "chabad-house",
       "name": "Chabad House of Ladispoli",
@@ -151,15 +204,16 @@
         "lon": 10.1815
       },
       "from": "1961-12",
-      "lastSeen": "2007-12-18",
+      "lastSeen": "2010-04-29",
       "fromNote": "founded in the winter of 5722; the farbrengen of 10 Shevat 5722 was held in it",
       "sources": [
         "https://chabadpedia.co.il/index.php/%D7%AA%D7%95%D7%A0%D7%99%D7%A1%D7%99%D7%94",
-        "https://www.lubavitch.com/while-tunisian-jewry-dwindles-many-recall-a-leader-with-love-and-awe/"
+        "https://www.lubavitch.com/while-tunisian-jewry-dwindles-many-recall-a-leader-with-love-and-awe/",
+        "https://www.chabad.org/library/article_cdo/aid/1163700/jewish/Tunisias-Russian-Jewish-Leader.htm"
       ],
       "quote": "Chabadpedia: 'בחורף תשכ\"ב ייסד בית רבקה בעיר תוניס'.",
       "revisit": "When it closed, if it has.",
-      "toNote": "Lubavitch.com, 18 Dec 2007: Mrs. Pinson 'flies in to Tunis each month to run teachers' meetings, hire staff and keep tabs on the school she shepherded for decades'"
+      "toNote": "Chabad.org, 29 Apr 2010: Mrs. Pinson 'continues the work that she and her husband initiated, overseeing the school, hiring new staff'; 'the school that once boasted over 300 pupils is now down to 60' (Lubavitch.com, 18 Dec 2007: she 'flies in to Tunis each month')"
     },
     {
       "id": "gaza-neve-dekalim-tt",
@@ -251,11 +305,10 @@
     }
   ],
   "open": [
-    "Laos: Rabbi Shalom Ber and Tehila Marzel, 2006 to 2008 (JTA 25 Aug 2006; Chabad.org 2017): which town.",
-    "Queenstown: Rabbi Shmuel Koppel, from 2011; not among today's listings: when it closed.",
+    "Queenstown: Chabad House of Rabbi Shmuel Kopel, from Dec 2011; nothing found after January 2012: when it closed.",
     "Wellington, 1984: 'Lubavitch, 43 Thompson Street' in the 1984 almanac: who, and when.",
     "Iran: Rabbis Sholom Ber Hecht and Hertzel Illulian went in 1978 on a Merkos visit, not a posting.",
-    "Djerba and the Tunis girls' school: whether they are open today (the Tunis yeshiva is).",
+    "Djerba's Chabad yeshiva and the Tunis girls' school: whether they are open today. Last found: Djerba, Jan 2011 (closed a few days in the uprising); the girls' school, Apr 2010 (60 pupils). The Tunis yeshiva is open (Rabbi Binyamin Hattab, Chabadpedia).",
     "Yamit: nothing found of a Chabad house there before April 1982; Rabbi Kirshenzaft was the secretary of Hatzer Adar, near Yamit, in 1981 and 1982 (Wikipedia, Hatzer Adar), and was sent to Gush Katif in 1982.",
     "Neve Dekalim's Tomchei Tmimim, 2005: the Hebrew spelling of Rabbi Chaim Siewald's name, to add him."
   ],
@@ -270,7 +323,8 @@
     "Mrs. Tzipora Kirshenzaft": "הרבנית ציפורה קירשנזפט",
     "Rabbi Sholom Glitzenstein": "הרב שלום גליצנשטיין",
     "Mrs. Tamar Glitzenstein": "הרבנית תמר גליצנשטיין",
-    "Rabbi Eli Poltorak": "הרב אלי פולטורק"
+    "Rabbi Eli Poltorak": "הרב אלי פולטורק",
+    "Rabbi Shmuel Kopel": "הרב שמואל קופל"
   },
   "notListed": [
     {
