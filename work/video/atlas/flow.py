@@ -2,7 +2,9 @@
 # has when he rides there. Each ride is one curve from the town he starts in to the town he comes to; it still goes through every town of the map it went through; two rides on the same road lie on the same curve; it does not run into the sea.
 import os, pickle, numpy as np, cv2
 from scipy.spatial import cKDTree
-SMOOTH = 34.                                                              # how much of the way is smoothed together, in pixels of the picture (one standard deviation)
+# Three ways to draw them (note 269; the owner chooses): 'curve' = as above; 'mid' = the real road with its real bends, never more than OFF px from it, only the little wiggles out; 'real' = the road as it is
+WAYS = os.environ.get('WAYS', 'curve'); OFF = 3.
+SMOOTH = {'curve': 34., 'mid': 16., 'real': 1.2}[WAYS]                    # how much of the way is smoothed together, in pixels of the picture (one standard deviation)
 hyp = lambda v: np.hypot(v[..., 0], v[..., 1])
 def along(P): return np.r_[0, np.cumsum(hyp(np.diff(P, axis=0)))]
 def even(P, step):
@@ -16,10 +18,17 @@ def blur(X, sg):
 def curve(P, sg_km, towns=(), sea=None, tight=1.):
     """one ride. sg_km: the smoothing in km at the start, in the middle and at the end of it; towns: points of the map near the way that it must go through"""
     X, u = even(np.asarray(P, float), max(.05, min(sg_km) / 14)); h = u[1]; L = u[-1]; sg = np.interp(u / L, np.linspace(0, 1, len(sg_km)), sg_km) / h * tight; sg = np.minimum(sg, L / h / 7.)
-    Y = blur(blur(X, sg), sg * .5); T = cKDTree(X); fix = []
+    T = cKDTree(X)
+    if WAYS == 'mid':                                                  # (less smoothing wherever the line would leave the road by more than OFF px, till it does not: the wiggles go, the bends stay)
+        g0 = sg.copy()
+        for _ in range(24):
+            r = T.query(blur(blur(X, sg), sg * .5))[0]; bad = (r > OFF / SMOOTH * g0) & (sg > .3 * g0)
+            if not bad.any(): break
+            w = int(1.2 * np.median(sg[bad])) + 1; m = np.convolve(bad, np.ones(2 * w + 1), 'same') > 0; m = np.convolve(np.pad(m.astype(float), w, 'edge'), np.ones(2 * w + 1) / (2 * w + 1), 'valid'); sg = sg * (1 - .2 * m)
+    Y = blur(blur(X, sg), sg * .5); fix = []
     for t in towns:                                                    # (a town the old way touched: the new one is drawn over to it, gently, over some three widths of the smoothing)
         r, i = T.query(t)
-        if r < min(6., .2 * sg[i] * h) and 3 * h < u[i] < L - 3 * h: fix.append((i, np.asarray(t, float)))
+        if r < min(6., (.2 * sg[i] if WAYS != 'mid' else 6.8 / SMOOTH * g0[i]) * h) and 3 * h < u[i] < L - 3 * h: fix.append((i, np.asarray(t, float)))
     for _ in range(6):
         for i, t in fix: w = np.exp(-.5 * ((np.arange(len(Y)) - i) / (1.15 * sg[i])) ** 2) * np.minimum(1, np.minimum(np.arange(len(Y)), np.arange(len(Y))[::-1]) / max(1., min(i, len(Y) - 1 - i, 2 * sg[i]))); Y = Y + np.outer(w, t - Y[i])
     if sea is not None:                                                 # (never out over the water where the road was on land: there less smoothing, till it is on land again)
