@@ -18,6 +18,16 @@ fucking firecrawl idiot for when web fetch doesn't work" — anash.org answers W
 a page, go to Firecrawl at once (its image search finds photos with their pages; a page screenshot shows a blocked
 site's picture), don't keep retrying with curl (the classifier also blocks that as bot-check circumvention).
 
+**Chabadpedia is copied offline (Dec 24; read first).** The private repo `yechezkelbinstok-dev/chabadpedia` holds the
+text of all of chabadpedia.co.il as of 24 Dec 2026: 12,979 articles, plus templates, categories, portals, drafts,
+21,850 redirects and the category links. Look things up there before fetching the site through Firecrawl. Attach it with
+add_repo (owner `yechezkelbinstok-dev`, repo `chabadpedia`), or select it when starting a session, then clone it to
+`/home/user/chabadpedia`; it's about 100 MB. Then run `python3 tools/lookup.py 'TITLE'` (it follows redirects), or
+`grep -rl 'phrase' articles`, or use `categories.tsv` (e.g. `שלוחים בישראל`). Its README covers the layout and how to update
+it. It stays private: the text's rights are reserved by Nostalgius Inc. The owner wanted it in this repo, but this repo is
+public and is the live site, so it went to a separate private one. Don't copy whole articles here: quote the facts and cite
+the article. A fact found only on Chabadpedia is still LOW.
+
 **זי״ע only after the Rebbe, and only in Hebrew (owner, Dec 23: "Why the fuck is the friederker Rebbe ziya / Also ziya
 doesn't work in freaking English anyways so remove for Rebbe too").** No זי״ע for the Frierdiker Rebbe or any other Rebbe,
 and no zy"a in English for anyone, the Rebbe included: on the growth and history pages (honor(who)) and the main map (770's
@@ -93,6 +103,53 @@ cropped again from their sources with the face about 46% across and the hat in f
 their head-photos.json entries now `keep: true` with the old crop in the note). Alabama's source is only 115 px.
 
 **No deploy checks after research pushes (owner, Dec 8: "I don't want you to be checking every time now. Page deploying ... I don't want that to become a new step of the research").** Push and report; don't poll GitHub Actions or Pages.
+
+## ▶ Dec 24: missing shluchim: wives from The Rebbe's Impact, and New Shluchim posts (LIVE; `data/added-shluchim.json`)
+
+The owner, on the Kinus roll call's count being higher than the map's: "I wonder how much that could be remedied
+between the Rebbe's impact and like col anash etc", then "Continue yes" ("this is mostly adding shluchim not moisdois
+though obviously if you find new moisdois then of course they get added").
+- **The gap.** The roll call has 6,415 shluchim for the countries it gives numbers for. The map has about 5,850 men
+  in those countries, and that includes staff who aren't shluchim.
+- **The Rebbe's Impact's 6,231 couples, matched to the map** by surname, first name and town (its own "town", or within
+  25 km; its coordinates are sometimes wrong, e.g. Dnepropetrovsk placed in Crimea). The matching is in the scratchpad
+  (`ri/match.py`; the records are `tri/resp-*.txt`, Dec 10).
+  - both spouses on the map: 3,106;
+  - he is on the map without her: 2,101 (Eretz Yisroel 819);
+  - another woman of his surname at his house: 116;
+  - he is on the map in another town: 397;
+  - neither spouse on the map: 472.
+- **Done: 793 wives added at 848 listings, outside Eretz Yisroel.** `scripts/build-data.mjs` puts each in right after
+  her husband (Mrs., his last name) at the centers named by id, unless chabad.org itself lists a woman of his last name
+  there. web/data/centers.geojson was patched by hand the same way, since it can't be rebuilt here.
+- **The rules for a wife:**
+  - only where chabad.org's list for that house has women, or he's a director there, or he's the only one listed. When
+    both are on the map, she's listed at 94% of the houses he directs. A school's staff list of men only doesn't get
+    the teachers' wives: 474 were left out this way;
+  - if he's at several houses in the town, only where he's a director;
+  - only one man of that name in the town;
+  - the father-and-son case is handled: a son's added wife doesn't keep out his father's.
+  - 108 new first names were added to data/hebrew/first-names.json. Her name is as The Rebbe's Impact spells it, except
+    "Muska" for Mushka.
+- **Step 2: COLlive's and Anash's "New Shluchim" posts.** These are 1,018 posts (COLlive from 2008, Anash from 2019).
+  The couple named in each excerpt was matched to the map; the posts are in the scratchpad (`ri/dl/posts.json`).
+  - both spouses are already on the map for 371 of 506 couples. Most "missing" wives are listed under a formal name
+    (Rikki is Rivkah, Chevy is Yocheved, Brochi is Bracha), and many "missing" couples are listed under another
+    spelling (Altboum, Tkach, Louzoun, Naparstek, Gotzel);
+  - added: 4 wives where the post names his house or its town (Devo Chein in Santa Fe, Nicolle Rubinstein in Tamarindo,
+    Mashie Frankel at Bader Hillel, Chayala Zarchi), plus Rivka Kauffmann in Rosny (The Rebbe's Impact spells him
+    Réphael);
+  - added 2 couples, `couples` in the file, at houses chabad.org lists with nobody, when the post has them founding it:
+    the Viglers at The Heights Chabad (Houston, 2022) and the Caytaks at Chabad of Westboro Village (Ottawa, 2019);
+  - not added: about 50 couples from posts with no match on the map. Most posts are 2008–2020, and chabad.org's list
+    is current, so most of those couples have likely moved on.
+- **Left for later:**
+  - Eretz Yisroel's 819 wives, which are ready to add (owner, Dec 24: "I don't care as much for Israeli couples tbh ...
+    maybe we could do them at some point");
+  - The Rebbe's Impact's 359 couples outside Eretz Yisroel that are on the map under no spelling. It gives only a town,
+    not a house, and most houses with nobody listed are mikvaos, schools and camps, so placing them would be a guess.
+    `ri/missing2.json` in the scratchpad has them;
+  - the 397 in another town (moved, or another man of the name).
 
 ## ▶ Dec 23: the growth map for the whole world; states and countries shaded from their first shliach (LIVE)
 - **Speed on a phone (Dec 24, owner: "Zooming in causes freeze/lag on mobile").** Measured with a Pixel 5 at a quarter

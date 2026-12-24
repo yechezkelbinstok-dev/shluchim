@@ -1516,6 +1516,41 @@ async function main() {
     }
     console.log(`maiden names: ${marked} wives (${added} of them added where chabad.org doesn't list her)`);
   }
+  // Shluchos chabad.org doesn't list (data/added-shluchim.json; the owner, Dec 24, on the roll call's count being higher
+  // than the map's: "I wonder how much that could be remedied between the Rebbe's impact and like col anash etc"):
+  // a wife The Rebbe's Impact names, put in right after her husband at each center named by id, unless chabad.org lists
+  // a woman of his last name there already
+  const addedFile = at('data', 'added-shluchim.json');
+  if (fs.existsSync(addedFile)) {
+    const key = (p) => `${(p.firstName || '').trim()} ${(p.lastName || '').trim()}`;
+    let n = 0;
+    for (const w of readJSON(addedFile).wives || []) {
+      for (const id of w.centers || []) {
+        const c = centers.find((x) => x.id === id);
+        const pos = c && c.personnel ? c.personnel.findIndex((p) => key(p) === w.husband) : -1;
+        if (pos < 0) { console.warn(`added-shluchim: ${w.husband} isn't at center ${id}`); continue; }
+        const last = (c.personnel[pos].lastName || '').trim();
+        // (chabad.org's own women only: a son's wife added here doesn't keep out his father's)
+        if (c.personnel.some((p) => !p.added && /^(Mrs\.|Rebbetzin)$/.test(p.title || '') && (p.lastName || '').trim() === last)) continue;
+        c.personnel = [...c.personnel.slice(0, pos + 1),
+          { title: 'Mrs.', firstName: w.firstName, lastName: c.personnel[pos].lastName, position: null, isDirector: false, isDeceased: false, added: true },
+          ...c.personnel.slice(pos + 1)];
+        n++;
+      }
+    }
+    // a couple a news post names as the founders of a house chabad.org lists with nobody
+    let nc = 0;
+    for (const k of readJSON(addedFile).couples || []) {
+      const c = centers.find((x) => x.id === k.center);
+      if (!c) { console.warn(`added-shluchim: no center ${k.center}`); continue; }
+      if ((c.personnel || []).length) { console.warn(`added-shluchim: ${c.name} lists people now; check ${k.husband.lastName}`); continue; }
+      c.personnel = [
+        { title: k.husband.title || 'Rabbi', firstName: k.husband.firstName, lastName: k.husband.lastName, position: null, isDirector: true, isDeceased: false, added: true },
+        { title: 'Mrs.', firstName: k.wife.firstName, lastName: k.husband.lastName, position: null, isDirector: false, isDeceased: false, added: true }];
+      nc++;
+    }
+    console.log(`added shluchim: ${n} wives, ${nc} couples (The Rebbe's Impact, news posts)`);
+  }
 
   const shetachData = readJSON(at('data', 'shetachim.json'));
   const { pieces, split, key: geoKey } = await geometry(shetachData);
