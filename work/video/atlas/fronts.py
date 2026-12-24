@@ -149,6 +149,7 @@ def years1915():
     K = [(day(d), AH & ~trace(d)) for d in ('1915-05-01', '1915-05-12', '1915-05-22', '1915-06-04', '1915-06-14', '1915-06-22', '1915-07-01', '1915-08-26', '1915-09-10', '1915-10-06')]
     for i in range(len(K) - 2, -1, -1): K[i] = (K[i][0], K[i][1] | K[i + 1][1])
     Ro = -between([(-t, m) for t, m in K[::-1]], RU); Ro = np.where(K[-1][1], day('1918-02-19'), Ro); q = np.where(G0 & np.isfinite(Ro), np.minimum(Ro, day('1915-10-02')), np.inf); T = np.where((edt(~G0) * ST < 34) & np.isfinite(T), np.maximum(T, gf(spread(q), 6 / ST) + 1.5), T); ing = gf(np.where(G0, 1, np.where(AH, -1, 0)).astype(float), 8 / ST); a, b = edt(~G0), edt(~(AH & ~G0)); ing = gf((b - a) * ST, 8 / ST)
+    T = march(np.where(np.isfinite(T), T, 1e9), DE | AH, 38.); T = np.where(T > 1e8, np.inf, T)      # (one line, never a patch or a strip at once: by Riga it went 17 px in a frame)
     return G, dict(Tin=smooth(T, 9), inside=inside, part=part, Rin=smooth(Ri, 9), Rout=smooth(np.where(np.isfinite(Ro), Ro, np.inf), 9), ing=ing), []
 def held1915(Z, t):
     lim = np.clip(Z['inside'] / 5, -60, 60); c = np.minimum(gf(np.clip(smin(t - Z['Tin'], lim, .8), -8, 8), 5 / ST), np.clip(Z['isles'] / 3, -8, 8)); r = gf(np.clip(smin(smin(t - Z['Rin'], Z['Rout'] - t, .8), np.clip(Z['ing'] / 5, -60, 60), .8), -8, 8), 5 / ST)
