@@ -791,7 +791,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   // 770: the Rebbe its leader, as on the main map; before 10 Shevat 5711 the Frierdiker Rebbe, the Rebbe under him
   // (זי״ע only after the Rebbe, and only in Hebrew: owner, Dec 23, "Why the fuck is the friederker Rebbe ziya / Also ziya
   // doesn't work in freaking English anyways so remove for Rebbe too"; it replaces Nov 24's "after both Rebbeim")
-  const REBBE = { 'frierdiker-rebbe': ['The Frierdiker Rebbe', 'כ״ק אדמו״ר מוהריי״צ'], 'the-rebbe': ['The Lubavitcher Rebbe', 'כ״ק אדמו״ר'] };
+  const REBBE = { 'frierdiker-rebbe': ['The Frierdiker Rebbe', 'כ״ק אדמו״ר מוהריי״צ'], 'the-rebbe': ['The Rebbe', 'כ״ק אדמו״ר'] };
   const UNDER = { 'the-rebbe': ['The Rebbe', 'כ״ק אדמו״ר'] };
   const HONOR = 'זי״ע';
   const TITLES = true;
@@ -901,7 +901,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   // ---------- drawing ----------
   const stage = $('#stage'), base = $('#map'), over = $('#over');
   const bctx = base.getContext('2d'), octx = over.getContext('2d');
-  stage.setAttribute('aria-label', WORLD ? L("Map of Chabad's centers around the world by year", 'מפת מוסדות חב״ד בעולם לפי שנה') : L("Map of Chabad's centers in the US and Canada by year", 'מפת מוסדות חב״ד בארה״ב ובקנדה לפי שנה'));
+  stage.setAttribute('aria-label', WORLD ? L("Map of Chabad's institutions around the world by year", 'מפת מוסדות חב״ד בעולם לפי שנה') : L("Map of Chabad's institutions in the US and Canada by year", 'מפת מוסדות חב״ד בארה״ב ובקנדה לפי שנה'));
   const GEOMS = [...pieces, ...outside], NP = pieces.length, NA = topo.arcs.length;
   for (const g of GEOMS) g.rings = g.type === 'Polygon' ? g.arcs : g.type === 'MultiPolygon' ? g.arcs.flat() : [];
   const sideA = new Int32Array(NA).fill(-1), sideB = new Int32Array(NA).fill(-1), arcHI = new Uint8Array(NA);
@@ -1300,7 +1300,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     const ye = $('#year'); ye.textContent = yearText(Y); ye.dir = HE && HY ? 'rtl' : 'ltr';
     const n = cum.get(Y) || 0, r = regionsBy(Y);
     const where = HE ? `חב״ד ב־<b>${r}</b> ${WORLD ? (r === 1 ? 'ארץ' : 'ארצות') : r === 1 ? 'מדינה' : 'מדינות'}` : `Chabad in <b>${r}</b> ${WORLD ? (r === 1 ? 'country' : 'countries') : r === 1 ? 'state' : 'states'}`;
-    $('#count').innerHTML = !n ? where : HE ? `${where}, ובהן ${n === 1 ? 'מוסד <b>אחד</b>' : `<b>${fmt.format(n)}</b> מוסדות`}` : `${where}, with <b>${fmt.format(n)}</b> ${n === 1 ? 'center' : 'centers'}`;
+    $('#count').innerHTML = !n ? where : HE ? `${where}, ובהן ${n === 1 ? 'מוסד <b>אחד</b>' : `<b>${fmt.format(n)}</b> מוסדות`}` : `${where}, with <b>${fmt.format(n)}</b> ${n === 1 ? 'institution' : 'institutions'}`;
     const sl = $('#slider'); sl.value = Y; sl.style.setProperty('--p', `${(100 * (Y - START)) / (NOW - START)}%`);
     drawHist();
     if (animate) {
@@ -1475,7 +1475,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   // Batsheva Shemtov", "First director: …", with the year where the source gives it
   const ROLE_TXT = { founder: ['Founded by', 'ייסדו'], 'co-founder': ['Co-founded by', 'שותפים בייסוד'], 'first director': ['First director', 'מנהל ראשון'],
     director: ['Director', 'מנהל'], head: ['Headed by', 'בראשו'], principal: ['Principal', 'מנהל/ת'], rabbi: ['Rabbi', 'רב'] };
-  const HE_TITLE = { 'the Lubavitcher Rebbe': 'כ״ק אדמו״ר זי״ע', 'the Previous Lubavitcher Rebbe': 'הרבי הריי״צ' };
+  const HE_TITLE = { 'the Rebbe': 'כ״ק אדמו״ר זי״ע', 'the Lubavitcher Rebbe': 'כ״ק אדמו״ר זי״ע', 'the Frierdiker Rebbe': 'כ״ק אדמו״ר מוהריי״צ', 'the Previous Lubavitcher Rebbe': 'כ״ק אדמו״ר מוהריי״צ' };
   const heNameOf = (n) => { if (!HE) return n; if (HE_TITLE[n]) return HE_TITLE[n]; if (!he) return n; const w = n.split(/\s+/), out = []; for (let j = 0; j < w.length; j++) { const x = w[j];
     if (j === 0 && x === 'Rabbi') { out.push('הרב'); continue; } const t = j === w.length - 1 ? he.last && he.last[x] : he.first && he.first[x]; if (!t) return n; out.push(t); } return out.join(' '); };
   // ---------- a center's card, as on the main map: its shetach and head that year above its name (its flagship's star
@@ -1530,7 +1530,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     const thenAt = then ? [(HE && f.nameHe) || f.name || f.where, f.city ? (HE && ((he && he.cities && he.cities[f.city]) || f.cityHe)) || f.city : ''].filter(Boolean).join(', ') : '';
     const crumb = flag ? '' : sid ? (h ? `${nameOf(sid, Y)} (${headName(sid, h)})` : nameOf(sid, Y)) : stateName(d.st);
     const title = one ? heName(r[1]) : heCity(r[3]) || L('One address', 'כתובת אחת');
-    const sub = one ? (thenAt ? [typeText(r[2]), L(`then at ${thenAt}`, `אז ב${thenAt}`)].filter(Boolean).join(', ') : typeIn(typeText(r[2]), heCity(r[3]))) : HE ? `${rows.length} מוסדות בכתובת זו` : `${rows.length} centers at this address`;
+    const sub = one ? (thenAt ? [typeText(r[2]), L(`then at ${thenAt}`, `אז ב${thenAt}`)].filter(Boolean).join(', ') : typeIn(typeText(r[2]), heCity(r[3]))) : HE ? `${rows.length} מוסדות בכתובת זו` : `${rows.length} institutions at this address`;
     return `<header class="cc-head" style="--t:var(--tile)"><div class="cc-htext"><h2 class="cc-title">${esc(title)}</h2>${kick}${sub ? `<p class="cc-sub">${esc(sub)}</p>` : ''}${crumb ? `<p class="cc-crumb">${esc(crumb)}</p>` : ''}</div></header>`;
   }
   // a shetach or a flagship: its card as on the history page (its name that year, its head and his photo, its vaad, its
@@ -1546,7 +1546,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     let html = world ? worldCard(sid, Y) : pick.flag ? flagCard(sid, Y) : shetachCard(sid, Y);
     if (!world && !pick.flag) {
       const n = DOTS.reduce((a, d) => a + (d.y <= Y && d.pi != null && c.s[d.pi] === sid ? 1 : 0), 0);
-      html += `<p class="cc-count">${HE ? (n === 1 ? `מוסד <b>אחד</b> עד ${esc(yearText(Y))}` : `<b>${fmt.format(n)}</b> מוסדות עד ${esc(yearText(Y))}`) : `<b>${fmt.format(n)}</b> ${n === 1 ? 'center' : 'centers'} by ${esc(yearText(Y))}`}</p>`;
+      html += `<p class="cc-count">${HE ? (n === 1 ? `מוסד <b>אחד</b> עד ${esc(yearText(Y))}` : `<b>${fmt.format(n)}</b> מוסדות עד ${esc(yearText(Y))}`) : `<b>${fmt.format(n)}</b> ${n === 1 ? 'institution' : 'institutions'} by ${esc(yearText(Y))}`}</p>`;
     }
     const card = $('#card');
     if (card.dataset.html !== html || card.hidden) { card.innerHTML = html + CLOSE; card.dataset.html = html; card.querySelector('.close').addEventListener('click', closeCard); }
@@ -1698,10 +1698,9 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     // (no source on the card: owner, Dec 23, "DONT PUT VEYADATA ON THE CARD")
     return `${head}${rows.length ? `<div class="cc-body">${rows.join('')}</div>` : ''}`;
   }
-  // The Rebbeim's towns, as the main map's cards of them are (index.html, honorHead and rebbeimHTML; its wording, owner
-  // Oct 7 and Oct 26; its design, Nov 4): the place as the title, "Seat of the Rebbeim" and its years under it, then the
-  // Rebbeim who led from there by that year, each with his portrait, his name and his years. Their names as the main map
-  // has them; the Frierdiker Rebbe's as this page's 770 card has it.
+  // The Rebbeim's towns: the place as the title, and the Rebbe who leads from there that year, with his portrait, his name
+  // and his years there (owner, Dec 23: "Lubavitch should show who is currently the Rebbe there, not the weird list of
+  // them ... Same with Rostov"). Their names as the main map has them; the Frierdiker Rebbe's as this page's 770 card has it.
   const RB = {
     'alter-rebbe': ['The Alter Rebbe', 'כ״ק אדמו״ר הזקן', 'Rabbi Schneur Zalman', 'רבי שניאור זלמן', 'אדמו״ר הזקן', 'alter-rebbe'],
     'mitteler-rebbe': ['The Mitteler Rebbe', 'כ״ק אדמו״ר האמצעי', 'Rabbi DovBer', 'רבי דובער', 'אדמו״ר האמצעי', 'mitteler-rebbe'],
@@ -1712,23 +1711,24 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     'the-rebbe': ['The Rebbe', 'כ״ק אדמו״ר', 'Rabbi Menachem Mendel', 'רבי מנחם מענדל', 'כ״ק אדמו״ר', 'the-rebbe'] };
   const BIG_SEAT = new Set(['Lubavitch', '770 Eastern Parkway']); // (the big card, as on the main map)
   function seatCard(se) {
-    const here = SEATS.filter((x) => x.name === se.name && x.a <= Y), place = HE ? (SEATS.find((x) => x.name === se.name) || se).nhe || se.name : se.name;
-    const whos = [...new Set(here.map((x) => x.who))], one = whos.length === 1 && RB[whos[0]];
-    const span = (xs) => { const a = Math.min(...xs.map((x) => x.a)), b = Math.max(...xs.map((x) => x.b)); return b === Infinity ? L(`since ${yearText(a)}`, `מאז ${yearText(a)}`) : `${yearText(a)}–${yearText(b)}`; };
-    const stays = (xs) => xs.map((x) => (x.b === Infinity ? L(`since ${yearText(x.a)}`, `מאז ${yearText(x.a)}`) : `${yearText(x.a)}–${yearText(x.b)}`)).join(', ');
-    const seat = one ? L(`Seat of ${one[0].replace(/^The /, 'the ')}, ${stays(here)}`, `מקום מושב ${one[4]}, ${stays(here)}`) : L(`Seat of the Rebbeim, ${span(here)}`, `מקום מושב הרביים, ${span(here)}`);
-    const rows = whos.map((w) => { const rb = RB[w] || [w, w, '', '', w, w], stints = here.filter((x) => x.who === w);
-      const when = stays(stints);
-      return `<li><span class="rb-pic" style="--w:46px"><img src="img/rebbeim/${esc(agedPic(rb[5], Y))}.jpg" alt="${esc(L(rb[0], rb[1]))}"></span><div class="rb-txt"><strong class="rb-name">${esc(L(rb[0], rb[1]))}${honor(w)}</strong>`
-        + `<span class="rb-sub"><span>${esc(L(rb[2], rb[3]))}</span><span class="rb-when">${esc(when)}</span></span></div></li>`; }).join('');
-    return `<header class="hc-head"><h2 class="${BIG_SEAT.has(se.name) ? 'honor-h' : 'honor-m'}">${esc(place)}</h2><p class="hc-sub">${esc(seat)}</p></header><ul class="rb-list">${rows}</ul>`;
+    const place = HE ? (SEATS.find((x) => x.name === se.name) || se).nhe || se.name : se.name;
+    const rb = RB[se.who] || [se.who, se.who, '', '', se.who, se.who];
+    // (his years here, every stay of his up to this year: the Frierdiker Rebbe's two in Warsaw)
+    const stays = SEATS.filter((x) => x.name === se.name && x.who === se.who && x.a <= Y)
+      .map((x) => (x.b === Infinity ? L(`since ${yearText(x.a)}`, `מאז ${yearText(x.a)}`) : `${yearText(x.a)}–${yearText(x.b)}`)).join(', ');
+    const seat = L(`Seat of ${rb[0].replace(/^The /, 'the ')}, ${stays}`, `מקום מושב ${rb[4]}, ${stays}`);
+    const row = `<li><span class="rb-pic" style="--w:46px"><img src="img/rebbeim/${esc(agedPic(rb[5], Y))}.jpg" alt="${esc(L(rb[0], rb[1]))}"></span><div class="rb-txt"><strong class="rb-name">${esc(L(rb[0], rb[1]))}${honor(se.who)}</strong>`
+      + `<span class="rb-sub"><span>${esc(L(rb[2], rb[3]))}</span></span></div></li>`;
+    return `<header class="hc-head"><h2 class="${BIG_SEAT.has(se.name) ? 'honor-h' : 'honor-m'}">${esc(place)}</h2><p class="hc-sub">${esc(seat)}</p></header><ul class="rb-list">${row}</ul>`;
   }
   // what reached a state or country first: what it was, or who, its name, where and when, as the other cards give a thing
   // (owner, Dec 23, of "The first was Rabbi Shlomo Yehuda Leib Eliezrov in Samarkand, in 5650.": "such a weird slop. It
   // should be more official, like what the moised or whatever was ... Or who it was")
   function regionFirst(r) {
     const b = FIRST_BY[r]; if (!b) return null;
-    const C = ['First center:', 'המוסד הראשון:'];
+    // ("institution", as the Hebrew has it, not "center": owner, Dec 23, "centers is a modern word ... Kolel Chabad and
+    // Yeshivat Toret Emet in Jerusalem, those aren't centers. A center is a modern Chabad house")
+    const C = ['First institution:', 'המוסד הראשון:'];
     if (b.kind === 'dot') { const row = b.d.L.map((i) => LIST[i]).filter((x) => x[4]).sort((x, z) => sinceOf(x) - sinceOf(z))[0] || LIST[b.d.L[0]]; return { lbl: C, name: heName(row[1]), where: heCity(row[3]) }; }
     if (b.kind === 'f') { const list = (hist.flagships || {})[b.ref] || [], f = list.find((x) => { const st = startOf(x); return st && st.y === b.y; }) || list[0];
       return f ? { lbl: C, name: (HE && f.nameHe) || f.name || f.where, where: f.city ? (HE && ((he && he.cities && he.cities[f.city]) || f.cityHe)) || f.city : '' } : { lbl: C, name: b.label }; }
@@ -1742,16 +1742,18 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   }
   function regionCard(r) {
     const name = stateName(r), sub = WORLD ? (r.startsWith('US-') ? L('United States', 'ארצות הברית') : r.startsWith('CA-') ? L('Canada', 'קנדה') : '') : '';
-    const y = FIRST[r], f = y == null ? null : regionFirst(r);
+    // (nothing there yet that year: "No Chabad presence yet", whatever came later; owner, Dec 23, Korea in 5740 read
+    // "Shluchim since 5768")
+    const y = FIRST[r], f = y == null || reachedAt(r) > Y ? null : regionFirst(r);
     // (its name a link to its card while it is on the map; where and when under it)
-    const first = !f ? `<p class="cc-line">${esc(L('No center on the map yet.', 'עוד אין מוסד במפה.'))}</p>`
+    const first = !f ? `<p class="cc-line">${esc(L('No Chabad presence yet', 'עדיין אין נוכחות של חב״ד'))}</p>`
       : f.roll ? `<div class="cc-flagrow"><span><span class="lbl">${esc(L('Shluchim since:', 'שלוחים מאז:'))}</span> ${esc(yearText(y))}</span></div>`
       : `<div class="cc-flagrow"><span><span class="lbl">${esc(L(f.lbl[0], f.lbl[1]))}</span> ${f.mark && markAt(f.mark, Y) > 0 ? `<button type="button" class="cc-link" data-mark="${esc(f.mark.id)}" dir="auto">${esc(f.name)}</button>` : `<bdi>${esc(f.name)}</bdi>`}`
         + `<span class="cc-at">${esc(f.where && !f.name.includes(f.where) ? `${f.where}, ${yearText(y)}` : yearText(y))}</span></span></div>`;
     const n = isPast(r) ? pastDots(r).reduce((a, [d, u]) => a + (d && Math.max(d.y, u) <= Y && !(d.away && awayAt(d)) ? 1 : 0), 0)
       : DOTS.reduce((a, d) => a + (d.st === r && d.y <= Y && !(d.away && awayAt(d)) ? 1 : 0), 0);
     // (its centers by then, as the count at the top says them; none, nothing: a "0" next to a flagship's dot misleads)
-    const count = n ? `<p class="cc-count">${HE ? (n === 1 ? `מוסד <b>אחד</b> עד ${esc(yearText(Y))}` : `<b>${fmt.format(n)}</b> מוסדות עד ${esc(yearText(Y))}`) : `<b>${fmt.format(n)}</b> ${n === 1 ? 'center' : 'centers'} by ${esc(yearText(Y))}`}</p>` : '';
+    const count = n ? `<p class="cc-count">${HE ? (n === 1 ? `מוסד <b>אחד</b> עד ${esc(yearText(Y))}` : `<b>${fmt.format(n)}</b> מוסדות עד ${esc(yearText(Y))}`) : `<b>${fmt.format(n)}</b> ${n === 1 ? 'institution' : 'institutions'} by ${esc(yearText(Y))}`}</p>` : '';
     return `${ccHead({ t: 'var(--tile)', title: esc(name), sub: esc(sub), big: true })}<div class="cc-body">${first}${count}</div>`;
   }
   function showOther() {
