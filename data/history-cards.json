@@ -25,7 +25,7 @@
   "Rabbi Eliyahu Levin": "הרב אליהו לוין",
   "Rabbi Michoel Mishulovin": "הרב מיכאל מישולובין",
   "Rabbi Hillel Zaltzman": "הרב הלל זלצמן",
-  "Rabbi Mendel Futerfas": "ר' מענדל פוטרפס",
+  "Rabbi Mendel Futerfas": "ר׳ מענדל פוטרפס",
   "Rabbi Emanuel Shimonov": "הרב עמנואל שמעונוב",
   "Rabbi Shneur Zalman Garelik": "הרב שניאור זלמן גרליק",
   "Rabbi Yaakov Shneur Zalman Pevzner": "הרב יעקב שניאור זלמן פבזנר",
@@ -53,7 +53,19 @@
   "Rabbi Shlomo Zalman Hecht": "הרב שלמה זלמן העכט",
   "Rabbi Sholom Ber Kalmanson": "הרב שלום בער קלמנסון",
   "Rabbi Osher Feldman": "הרב אשר פלדמן",
-  "Rabbi Pini Hecht": "הרב פיני העכט"
+  "Rabbi Pini Hecht": "הרב פיני העכט",
+  "Reb Leibel Mochkin": "ר׳ לייבל מוצ׳קין",
+  "Reb Moshe Chaim Dubrowski": "ר׳ משה חיים דובראווסקי",
+  "Reb Yona Kahan": "ר׳ יונה כהן",
+  "Mrs. Tzipa Kozliner": "מרת ציפא קוזלינר",
+  "Reb Moshe Vishedsky": "ר׳ משה וישצקי",
+  "Reb Yoel Itkin": "ר׳ יואל איטקין",
+  "Reb Chaim Zalman Kozliner": "ר׳ חיים זלמן קוזלינר",
+  "Reb Hirshel Rabinovich": "ר׳ הירשל רבינוביץ",
+  "Reb Avraham Abba Rogalin": "ר׳ אברהם אבא רוגאלין",
+  "Rabbi Avraham Hecht": "הרב אברהם העכט",
+  "Rabbi Shmuel Pesach Bogomilsky": "הרב שמואל פסח בוגומילסקי",
+  "Rabbi Chaim Gutnick": "הרב חיים גוטניק"
  },
  "cards": {
   "mor-network": {
@@ -815,6 +827,102 @@
   },
   "vey-shluchim-17": {
    "plh": "טביליסי"
+  },
+  "lvov-escape": {
+   "n": [
+    "The Great Escape through Lvov",
+    "יציאת רוסיה דרך לבוב"
+   ],
+   "what": [
+    "About 1,200 Lubavitcher chassidim, on false Polish papers, into Poland",
+    "כ־1,200 חסידי חב״ד, בדרכונים פולניים מזויפים, לפולין"
+   ],
+   "who": [
+    [
+     "The committee:",
+     "הוועד:",
+     [
+      "Reb Leibel Mochkin",
+      "Rabbi Mendel Futerfas",
+      "Reb Moshe Chaim Dubrowski",
+      "Reb Yona Kahan",
+      "Mrs. Tzipa Kozliner"
+     ]
+    ]
+   ]
+  },
+  "cher-community": {
+   "n": [
+    "The Chabad community of Chernovtsy",
+    "קהילת חב״ד בצ׳רנוביץ"
+   ],
+   "what": [
+    "Chassidim who missed the escape through Lvov: a shul, a mikvah, a shochet",
+    "חסידים שלא הספיקו לצאת דרך לבוב: בית כנסת, מקווה ושוחט"
+   ],
+   "who": [
+    [
+     "People:",
+     "אישים:",
+     [
+      "Reb Moshe Vishedsky",
+      "Reb Yoel Itkin",
+      "Reb Chaim Zalman Kozliner",
+      "Rabbi Mendel Futerfas",
+      "Reb Hirshel Rabinovich"
+     ]
+    ]
+   ]
+  },
+  "khar-lifshitz": {
+   "n": [
+    "Reb Mottel Lifshitz",
+    "ר׳ מאטל ליפשיץ"
+   ],
+   "what": [
+    "Shochet in the market of Kharkov",
+    "שוחט בשוק של חרקוב"
+   ]
+  },
+  "dnep-rogalin": {
+   "n": [
+    "Reb Avraham Abba Rogalin",
+    "ר׳ אברהם אבא רוגאלין"
+   ],
+   "what": [
+    "Shochet, chazzan and gabbai of the shul he rebuilt",
+    "שוחט, חזן וגבאי בבית הכנסת ששיקם"
+   ]
+  },
+  "bk-avh-hecht": {
+   "n": [
+    "Rabbi Avraham Hecht",
+    "הרב אברהם העכט"
+   ],
+   "what": [
+    "Rav of the Syrian community: Bnai Magen David, then Shaare Zion",
+    "רב הקהילה הסורית: בני מגן דוד, ואחר כך שערי ציון"
+   ]
+  },
+  "nwk-bogomilsky": {
+   "n": [
+    "Rabbi Shmuel Pesach Bogomilsky",
+    "הרב שמואל פסח בוגומילסקי"
+   ],
+   "what": [
+    "Rav of Mount Sinai Congregation",
+    "רב קהילת הר סיני"
+   ]
+  },
+  "mel-gutnick": {
+   "n": [
+    "Rabbi Chaim Gutnick",
+    "הרב חיים גוטניק"
+   ],
+   "what": [
+    "Rav of the Elwood shul",
+    "רב בית הכנסת באלווד"
+   ]
   }
  },
  "peopleEn": {

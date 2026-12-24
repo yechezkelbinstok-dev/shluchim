@@ -30,7 +30,7 @@ window.EARLY = (() => {
     }
     return files.get(url);
   };
-  ['data/geo.json', 'data/centers.geojson', 'data/shetachim.json', 'data/cities.json', 'data/outside-lo.json', 'data/roll-call.json'].forEach(bytes);
+  ['data/geo.json', 'data/centers.geojson', 'data/shetachim.json', 'data/cities.json', 'data/outside-lo.json', 'data/roll-call.json', 'data/chinuch.json', 'data/head-ages.json'].forEach(bytes);
   if (document.documentElement.lang === 'he') bytes('data/he.json');
   const style = fetch('https://tiles.openfreemap.org/styles/liberty').then((r) => r.json());
   style.catch(() => {});
@@ -845,9 +845,9 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     for (let i = 0; i < t.length; i++) h = Math.imul(h ^ t.charCodeAt(i), 16777619);
     return (h >>> 0).toString(36);
   }
-  let topo, centersGeo, shetachFile, cityFile, rollFile;
+  let topo, centersGeo, shetachFile, cityFile, rollFile, chinuchFile, agesFile;
   try {
-    [topo, centersGeo, shetachFile, cityFile, rollFile] = await Promise.all([get('data/geo.json'), get('data/centers.geojson'), get('data/shetachim.json'), get('data/cities.json').catch(() => []), get('data/roll-call.json').catch(() => ({ entries: [] }))]);
+    [topo, centersGeo, shetachFile, cityFile, rollFile, chinuchFile, agesFile] = await Promise.all([get('data/geo.json'), get('data/centers.geojson'), get('data/shetachim.json'), get('data/cities.json').catch(() => []), get('data/roll-call.json').catch(() => ({ entries: [] })), get('data/chinuch.json').catch(() => ({ ids: [] })), get('data/head-ages.json').catch(() => ({ shetachim: {}, subs: {} }))]);
   } catch (err) {
     $('#panel').classList.remove('collapsed');
     $('#load-error').hidden = false;
@@ -2443,7 +2443,8 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
   function dotData(S) {
     // (a center that is an honorary place — the Heichel Admur Hazaken, the Ohel — is that place's marker, not a dot)
     return within(S, () => fc(V.dots.map((d, i) => (d.centers.every((c) => HONOR_BY_CENTER.has(c.id)) ? null
-      : feature({ type: 'Point', coordinates: P(d.lon, d.lat) }, { l: Math.log2(d.centers.length), i, m: mOf(d) }))).filter((f) => f && f.geometry.coordinates)));
+      : feature({ type: 'Point', coordinates: P(d.lon, d.lat) }, { l: Math.log2(d.centers.length), i, m: mOf(d) }))).filter((f) => f && f.geometry.coordinates)
+      .sort((a, b) => (a.properties.m === 3) - (b.properties.m === 3)))); // (chinuch's purple drawn over the others, as on the growth map)
   }
   // The seas and oceans (a flat view has no street map to name them), each from when it has room.
   const SEAS = [
@@ -2638,7 +2639,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     const mini = parent ? miniMap(parent.pieces, `s:${parent.id}`, tintOf(parent), dot ? [{ lon: dot.lon, lat: dot.lat, kind: 'star' }] : []) : '';
     return `${ccHead({ cls: 'sub', t: 'var(--sub)', mini, kick: `<p class="cc-kick sub">${tr('Sub-shetach')}</p>`, title: esc(HE ? s.nameHe || s.name : s.name), sub: headCount(n, m, k, f), big: true })}
       <div class="cc-body"><div class="cc-lead">${s.vaad && s.head === s.vaad ? membersHTML({ vaadMembers: s.vaadMembers, states: new Set(s.parts.map((p) => p.state)) }, `${tr('Regional leadership')}: ${esc(HE ? s.vaadHe || s.vaad : s.vaad)}`) // (a vaad leads it, as a shetach's vaad is shown: Queens; owner, Nov 3: "regional leadership instead of leadership")
-        : personRow(initialsOf(head), `${esc(head)}${s.headDisputed ? ` <span class="flag">(${HE ? 'במחלוקת' : 'disputed'})</span>` : ''}`, '', 'var(--sub)', HE && /^Mrs\.? /.test(s.head) ? 'שלוחה אזורית' : tr('Regional director'), true)}${
+        : personRow(initialsOf(head), `${esc(head)}${s.headDisputed ? ` <span class="flag">(${HE ? 'במחלוקת' : 'disputed'})</span>` : ''}`, ageOf(AGES.subs[s.id], s.head), 'var(--sub)', HE && /^Mrs\.? /.test(s.head) ? 'שלוחה אזורית' : tr('Regional director'), true)}${
         // a vaad under its regional director (Long Island's under Rabbi Teldon, as Israel's is under Rabbi Aharonov: owner, Dec 19)
         s.vaad && s.head !== s.vaad ? `<div style="margin-top:11px">${membersHTML({ vaadMembers: s.vaadMembers, states: new Set(s.parts.map((p) => p.state)) }, `${tr('Leadership')}: ${esc(HE ? s.vaadHe || s.vaad : s.vaad)}`)}</div>` : ''}</div>${
         c ? `<div class="cc-flagrow">${icon('star')}<span><span class="lbl">${tr('Flagship')}:</span> ${esc(c.name)}${c.city ? `, ${esc(c.city)}` : ''}</span></div>` : ''}
@@ -2653,10 +2654,32 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
   const PHYS_TINTS = ['#e6c84a', '#8fc46a', '#e48a7e', '#7fa8de', '#eea25a', '#ad8fd0', '#5fbfae', '#c9b27e'];
   const MUSHROOM_DOT = '#c0392b'; // mushrooms' dots (owner, Oct 12: "clearly singled out")
   const ASPARAGUS_DOT = '#4d9a2a'; // the asparagus's dots (owner, Nov 23: "it can just be a green dot like the shrooms is red")
-  const asparagusDot = () => (state.dotColor === 'green' ? '#a3c413' : ASPARAGUS_DOT); // (a lighter green when the centers' dots are green)
+  const asparagusDot = () => (state.dotColor === 'green' ? '#a3c413' : ASPARAGUS_DOT);
+  // (chinuch's purple; navy when the centers' dots are purple)
+  const chinuchDot = (pal) => (state.dotColor === 'purple' ? DOT_COLORS.navy : CHINUCH_DOT)[pal.dark ? 1 : 0]; // (a lighter green when the centers' dots are green)
   // a dot's kind on the map: 2 its places all asparagus, formerly under Merkos (a green dot), 1 all outside official
   // Chabad with a mushroom among them (a red one), 0 any other
-  function mOf(d) { return d.centers.every((c) => c.formerly) ? 2 : d.centers.every((c) => c.mushroom || c.formerly) ? 1 : 0; }
+  // (3: chinuch, a school, a yeshiva, a cheder, a preschool, a kollel, in purple, the places the growth map draws in purple:
+  // web/data/chinuch.json, scripts/build-chinuch.py; owner, Dec 24: "Make chinuch moisdois purple also on the main map")
+  const CHINUCH = new Set((chinuchFile && chinuchFile.ids) || []);
+  // a head shliach's age (owner, Dec 24: "And add ages of head shluchim"), from data/head-ages.json: his earliest and latest
+  // possible birth dates (one day when it's known); his age when both give it, "74 or 75" when they give two, "about 78" past that
+  const AGES = agesFile || { shetachim: {}, subs: {} };
+  const yearsSince = (iso) => { const [y, m, d] = iso.split('-').map(Number), now = new Date(), mo = now.getMonth() + 1;
+    return now.getFullYear() - y - (mo < m || (mo === m && now.getDate() < d) ? 1 : 0); };
+  const ageOf = (list, name) => {
+    const r = (list || []).find((x) => x[0] === name);
+    if (!r) return '';
+    const young = yearsSince(r[2]), old = yearsSince(r[1]);
+    if (young === old) return HE ? `בן ${young}` : `Age ${young}`;
+    if (old - young === 1) return HE ? `בן ${young} או ${old}` : `Age ${young} or ${old}`;
+    const mid = Math.round((young + old) / 2);
+    return HE ? `כבן ${mid}` : `Age about ${mid}`;
+  };
+  const enHeadOf = (s) => s._enHead ?? s.headShliach;
+  const headAge = (s, en) => ageOf(AGES.shetachim[s.id], en);
+  function mOf(d) { return d.centers.every((c) => c.formerly) ? 2 : d.centers.every((c) => c.mushroom || c.formerly) ? 1 : d.centers.some((c) => !c.mushroom && !c.formerly && CHINUCH.has(String(c.id))) ? 3 : 0; }
+  const CHINUCH_DOT = ['#8a3fa8', '#cfa6ff']; // (the growth map's purple, light and dark)
   // the kicked-off places' symbol (owner, Nov 26: "Design some sort of like shoe kicking something or someone"; it was
   // an asparagus spear, then a hand-drawn boot kicking a house: "It looks horrible on so many levels"): a boot mid-kick,
   // its toe up, three speed lines behind it. The boot is Phosphor Icons' boot-fill (MIT, (c) 2023 Phosphor Icons), a
@@ -3425,7 +3448,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
       const radius = ['interpolate', ['exponential', 2 ** 0.35], ['zoom'], zf - 2, r(-2), zf + Math.log2(60), r(Math.log2(60))];
       show(id('dots'), on && state.dots);
       paint(id('dots'), 'circle-radius', radius);
-      paint(id('dots'), 'circle-color', ['match', ['get', 'm'], 1, state.dotColor === 'red' ? '#e67e22' : MUSHROOM_DOT, 2, asparagusDot(), ds.color === 'dot' ? pal.dot : pal.dotSolid]); // a mushroom's dot stands out in red, an asparagus's in green
+      paint(id('dots'), 'circle-color', ['match', ['get', 'm'], 1, state.dotColor === 'red' ? '#e67e22' : MUSHROOM_DOT, 2, asparagusDot(), 3, chinuchDot(pal), ds.color === 'dot' ? pal.dot : pal.dotSolid]); // a mushroom's dot stands out in red, an asparagus's in green
       // a mushroom as a little mushroom: 8 px tall when the view is framed, up to 18 close in; its dot unseen
       const mushIcon = mushroomsOn && state.mushroomLook === 'icon', isM = ['==', ['get', 'm'], 1];
       const aspIcon = formerOn && state.mushroomLook === 'icon', isA = ['==', ['get', 'm'], 2]; // (an asparagus the same way)
@@ -4309,7 +4332,8 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
   // custom one with like a hat and stuff? Still exact same minimalist style"): a fedora over a bearded face, drawn as
   // PERSON_ICON is (stroke 1.4, round caps); 16 px, set in the 14 px the other rows' marks take
   const HEAD_ICON = '<svg class="pi hat" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.8 6.2C4.9 5.3 11.1 5.3 14.2 6.2M4.9 5.6C4.8 3.6 5.4 2 6.6 1.9C7.3 1.8 7.6 2.4 8 2.4S8.7 1.8 9.4 1.9C10.6 2 11.2 3.6 11.1 5.6M4.9 7.4C4.9 10.6 6 13.1 7.3 14C7.7 14.3 8.3 14.3 8.7 14C10 13.1 11.1 10.6 11.1 7.4M6.6 10C7.5 10.6 8.5 10.6 9.4 10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  const headRow = (s) => `<div class="cc-flagrow cc-headrow">${HEAD_ICON}<span><span class="lbl">${esc(s.headTitle || tr('Head shliach'))}:</span> ${headHTML(s.headShliach)}</span></div>`;
+  const headRow = (s) => { const age = headAge(s, enHeadOf(s));
+    return `<div class="cc-flagrow cc-headrow">${HEAD_ICON}<span><span class="lbl">${esc(s.headTitle || tr('Head shliach'))}:</span> ${headHTML(s.headShliach)}${age ? `, ${esc(HE ? age : age.replace(/^Age/, 'age'))}` : ''}</span></div>`; };
   // A shetach's card: its head (or "Overseen by" for a territory, "Shluchim: … family"), its capital(s), its centers
   function shetachHTML(s, zoomBtn) {
     // (the page's capitals, which hold both languages: name, town and claimant in Hebrew too)
@@ -4324,8 +4348,8 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     // with his photo, in the order of the head's list (owner, Nov 7: "just use the older one so you can do both")
     const headsLead = (s, t) => { const names = headsIn(s.headShliach);
       const label = DISPUTED.test(s.headShliach) ? `${esc(s.headTitle || tr('Head shliach'))} <span class="flag">(${HE ? 'במחלוקת' : 'disputed'})</span>` : esc(s.headTitle || (HE ? 'שלוחים ראשיים' : 'Head shluchim'));
-      return `<div class="cc-people cc-disputed" style="--t:${t}"><span class="cc-ptext"><span class="lbl">${label}</span></span>${names.map((n, i) => personRow(initialsOf(n), esc(n), '', t, '', true, (HEADS_PHOTOS[s.id] || [])[i] || '')).join('')}</div>`; };
-    const t = tintOf(s), lead = (label, name, photo = '') => `<div class="cc-people" style="--t:${t}">${personRow(initialsOf(name), headHTML(name), '', t, label, true, photo)}</div>`;
+      return `<div class="cc-people cc-disputed" style="--t:${t}"><span class="cc-ptext"><span class="lbl">${label}</span></span>${names.map((n, i) => personRow(initialsOf(n), esc(n), headAge(s, headsIn(enHeadOf(s))[i]), t, '', true, (HEADS_PHOTOS[s.id] || [])[i] || '')).join('')}</div>`; };
+    const t = tintOf(s), lead = (label, name, photo = '', age = '') => `<div class="cc-people" style="--t:${t}">${personRow(initialsOf(name), headHTML(name), age, t, label, true, photo)}</div>`;
     const mini = miniMap(s.pieces, `s:${s.id}`, t, caps.map((c) => ({ lon: c.lon, lat: c.lat, kind: 'star' })), 72);
     const nC = centersInShetach(s), nM = mushroomsInShetach(s), nF = formerInShetach(s), nS = shluchimInPieces(s.pieces);
     // (no "Shetach" over the name: owner, Nov 7, "get rid of the word shetach it makes no sense actually" — Crown Heights)
@@ -4338,7 +4362,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
         : s.headShliach && !s.vaad && s.vaadMembers && photosOn && VAAD_PHOTOS[s.id] ? vaadBlock(s, t, headHTML(s.headShliach), esc(s.headTitle || tr('Leadership')))
         : s.headShliach && !s.vaad && s.vaadMembers ? membersHTML(s, `${esc(s.headTitle || tr('Head shliach'))}: ${headHTML(s.headShliach)}`)
         : s.headShliach && HEADS_PHOTOS[s.id] && headsIn(s.headShliach).length > 1 ? headsLead(s, t)
-        : s.headShliach ? `${lead(esc(s.headTitle || tr('Head shliach')), s.headShliach, HEAD_PHOTO.has(s.id) ? s.id : '')}${s.vaad ? `<div style="margin-top:11px">${vaadHTML(s)}</div>` : ''}` : ''}</div>${capital}
+        : s.headShliach ? `${lead(esc(s.headTitle || tr('Head shliach')), s.headShliach, HEAD_PHOTO.has(s.id) ? s.id : '', headAge(s, enHeadOf(s)))}${s.vaad ? `<div style="margin-top:11px">${vaadHTML(s)}</div>` : ''}` : ''}</div>${capital}
       ${ccTiles(nC, nM, nS, nF)}</div>`; // (no "Zoom in" along its foot: owner, Nov 5, "Get rid of zoom in, takes up unnecessary space nobody needs it")
   }
 
@@ -4990,7 +5014,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
   if (phone()) { const at = document.querySelector('.maplibregl-ctrl-attrib'); if (at) at.classList.remove('maplibregl-compact-show'); }
   // ready: for tests and anyone curious
   window.__map = map;
-  window.__dbg = { keptCount: () => keptRead, capitals: () => capitals, map: () => map, showCard: (hit) => showCard(hit, { clientX: 400, clientY: 300 }, true), labelData, V: () => V, dotData, spotsFor, partsOf, polylabel, unlon, unlat, PX, setMode, centreLL, spanKm,
+  window.__dbg = { keptCount: () => keptRead, capitals: () => capitals, map: () => map, shetach: (id) => shetachById.get(id), sub: async (id) => { await loadSub(); return (SUB || []).find((x) => x.id === id); }, showCard: (hit) => showCard(hit, { clientX: 400, clientY: 300 }, true), labelData, V: () => V, dotData, spotsFor, partsOf, polylabel, unlon, unlat, PX, setMode, centreLL, spanKm,
     zoomTo: (st) => zoomToArea(pieces.find((g) => g.properties.state === st).properties.id),
     at: (lon, lat) => map.jumpTo({ center: within(V.cur, () => P(lon, lat)) }),
     // tap: what a tap at a place lands on, its card shown (the hit's kind returned)

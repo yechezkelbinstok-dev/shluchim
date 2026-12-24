@@ -1,0 +1,794 @@
+{
+ "about": "Head shluchim's birth dates, for their ages on the main map's shetach and sub-shetach cards. \"from\" and \"to\" are the earliest and latest Gregorian birth dates the sources allow (the same when the day is known); a card shows one age when both give the same age, else \"74 or 75\" or \"about 78\". Chabadpedia alone is one source (low confidence). Built to web/data/head-ages.json by scripts/build-head-ages.py.",
+ "heads": [
+  {
+   "kind": "shetach",
+   "id": "west-coast",
+   "name": "Shlomo Cunin",
+   "nameHe": "שלמה קונין",
+   "bornHe": "י״ד באלול ת״ש",
+   "from": "1940-09-17",
+   "to": "1940-09-17",
+   "sources": [
+    "Chabadpedia, 'שלמה קונין' (copy of 24 Dec 2026)",
+    "web search summary, 24 Dec 2026: a 2014 Jewish Journal article says he turns 74 on Sept. 17 (results: en.wikipedia.org/wiki/Shlomo_Cunin, jewishjournal.com)"
+   ],
+   "confidence": "two sources"
+  },
+  {
+   "kind": "shetach",
+   "id": "washington",
+   "name": "Sholom Ber Levitin",
+   "nameHe": "שלום בער לויטין",
+   "bornHe": "טבת תש״ז",
+   "from": "1946-12-24",
+   "to": "1947-01-21",
+   "sources": [
+    "Chabadpedia, 'שלום דובער לויטין' (copy of 24 Dec 2026)"
+   ],
+   "confidence": "one source"
+  },
+  {
+   "kind": "shetach",
+   "id": "alaska",
+   "name": "Yoske Greenberg",
+   "nameHe": "יוסקע גרינברג",
+   "bornHe": "תשכ״ה",
+   "from": "1964-09-07",
+   "to": "1965-09-26",
+   "sources": [
+    "Chabadpedia, 'יוסף יצחק גרינברג' (copy of 24 Dec 2026)"
+   ],
+   "confidence": "one source"
+  },
+  {
+   "kind": "shetach",
+   "id": "arizona",
+   "name": "Zalman Levertov",
+   "nameHe": "זלמן לברטוב",
+   "bornHe": "ניסן תשי״ב",
+   "from": "1952-03-27",
+   "to": "1952-04-25",
+   "sources": [
+    "Chabadpedia, 'שניאור זלמן לברטוב' (copy of 24 Dec 2026)"
+   ],
+   "confidence": "one source"
+  },
+  {
+   "kind": "shetach",
+   "id": "upper-midwest",
+   "name": "Moshe Feller",
+   "nameHe": "משה פלר",
+   "bornHe": "ט״ו בניסן תרצ״ז",
+   "from": "1937-03-27",
+   "to": "1937-03-27",
+   "sources": [
+    "Chabadpedia, 'משה פלר' (copy of 24 Dec 2026)"
+   ],
+   "confidence": "one source"
+  },
+  {
+   "kind": "shetach",
+   "id": "wisconsin",
+   "name": "Yisroel Shmotkin",
+   "nameHe": "ישראל שמוטקין",
+   "bornHe": "ד׳ בתשרי תש״ה",
+   "from": "1944-09-21",
+   "to": "1944-09-21",
+   "sources": [
+    "Chabadpedia, 'ישראל שמוטקין' (copy of 24 Dec 2026)"
+   ],
+   "confidence": "one source"
+  },
+  {
+   "kind": "shetach",
+   "id": "michigan",
+   "name": "Berel Shemtov",
+   "nameHe": "בערל שם טוב",
+   "bornHe": "א׳ במנחם אב תרצ״ג",
+   "from": "1933-07-24",
+   "to": "1933-07-24",
+   "sources": [
+    "Chabadpedia, 'שלום דובער שם טוב' (copy of 24 Dec 2026)",
+    "COLlive, \"Rabbi Berel Shemtov celebrates 90th birthday\" (collive.com/rabbi-berel-shemtov-celebrates-90th-birthday/), July 2023"
+   ],
+   "confidence": "two sources"
+  },
+  {
+   "kind": "shetach",
+   "id": "kentucky",
+   "name": "Avrohom Litvin",
+   "nameHe": "אברהם ליטווין",
+   "bornHe": "חורף תש״כ",
+   "from": "1959-11-02",
+   "to": "1960-03-28",
+   "sources": [
+    "Chabadpedia, 'אברהם ליטווין' (copy of 24 Dec 2026)"
+   ],
+   "confidence": "one source",
+   "note": "\"born in the winter of 5720\""
+  },
+  {
+   "kind": "shetach",
+   "id": "tennessee",
+   "name": "Levi Klein",
+   "nameHe": "לוי קליין",
+   "bornHe": "י״ב בתמוז תשכ״ז",
+   "from": "1967-07-20",
+   "to": "1967-07-20",
+   "sources": [
+    "Chabadpedia, 'לוי יצחק קליין' (copy of 24 Dec 2026)"
+   ],
+   "confidence": "one source"
+  },
+  {
+   "kind": "shetach",
+   "id": "georgia",
+   "name": "Yossi New",
+   "nameHe": "יוסי ניו",
+   "bornHe": "תשי״ט",
+   "from": "1958-09-15",
+   "to": "1959-10-02",
+   "sources": [
+    "Chabadpedia, 'יוסף יצחק ניו' (copy of 24 Dec 2026)"
+   ],
+   "confidence": "one source"
+  },
+  {
+   "kind": "shetach",
+   "id": "pennsylvania",
+   "name": "Avremel Shemtov",
+   "nameHe": "אברמל שם טוב",
+   "bornHe": "כ״ד במנחם אב תרצ״ז",
+   "from": "1937-02-16",
+   "to": "1937-08-01",
+   "sources": [
+    "Chabadpedia, 'אברהם יצחק שם טוב' (copy of 24 Dec 2026): 24 Av 5697, 1 Aug 1937",
+    "web search summary, 24 Dec 2026: Wikipedia, \"Abraham Shemtov\": 16 Feb 1937, Moscow"
+   ],
+   "confidence": "two sources",
+   "note": "the two disagree on the day, not the year"
+  },
+  {
+   "kind": "shetach",
+   "id": "washington-dc",
+   "name": "Levi Shemtov",
+   "nameHe": "לוי שם טוב",
+   "bornHe": "תשכ״ט",
+   "from": "1968-09-23",
+   "to": "1969-09-12",
+   "sources": [
+    "Chabadpedia, 'לוי שם טוב' (copy of 24 Dec 2026)"
+   ],
+   "confidence": "one source"
+  },
+  {
+   "kind": "shetach",
+   "id": "connecticut",
+   "name": "Yisroel Deren",
+   "nameHe": "ישראל דרן",
+   "bornHe": "חשון תשי״א",
+   "from": "1950-10-12",
+   "to": "1950-11-09",
+   "sources": [
+    "Chabadpedia, 'ישראל דערען' (copy of 24 Dec 2026)"
+   ],
+   "confidence": "one source"
+  },
+  {
+   "kind": "shetach",
+   "id": "rhode-island",
+   "name": "Yehoshua Laufer",
+   "nameHe": "יהושע לאופר",
+   "bornHe": "תש״ח",
+   "from": "1947-09-15",
+   "to": "1948-10-03",
+   "sources": [
+    "Chabadpedia, 'יהושע חנא לאופר' (copy of 24 Dec 2026)"
+   ],
+   "confidence": "one source"
+  },
+  {
+   "kind": "shetach",
+   "id": "alberta",
+   "name": "Menachem Matusof",
+   "nameHe": "מנחם מטוסוב",
+   "bornHe": "י״ד במנחם אב תשכ״ב",
+   "from": "1962-08-14",
+   "to": "1962-08-14",
+   "sources": [
+    "Chabadpedia, 'מנחם מענדל מטוסוב' (copy of 24 Dec 2026)"
+   ],
+   "confidence": "one source"
+  },
+  {
+   "kind": "shetach",
+   "id": "manitoba-saskatchewan",
+   "name": "Avrohom Altein",
+   "nameHe": "אברהם אלטיין",
+   "bornHe": "י״ח באדר תש״ז",
+   "from": "1947-03-10",
+   "to": "1947-03-10",
+   "sources": [
+    "Chabadpedia, 'אברהם אלטיין' (copy of 24 Dec 2026)"
+   ],
+   "confidence": "one source"
+  },
+  {
+   "kind": "shetach",
+   "id": "ontario",
+   "name": "Zalman Grossbaum",
+   "nameHe": "זלמן גרוסבאום",
+   "bornHe": "כ״ז בתשרי תש״י",
+   "from": "1949-10-20",
+   "to": "1949-10-20",
+   "sources": [
+    "Chabadpedia, 'זלמן אהרן גרוסבאום' (copy of 24 Dec 2026)"
+   ],
+   "confidence": "one source"
+  },
+  {
+   "kind": "shetach",
+   "id": "quebec",
+   "name": "Berel Mochkin",
+   "nameHe": "בערל מאצקין",
+   "bornHe": "ז׳ בשבט תרצ״ז",
+   "from": "1937-01-19",
+   "to": "1937-01-19",
+   "sources": [
+    "Chabadpedia, 'שלום דובער מאצקין' (copy of 24 Dec 2026)"
+   ],
+   "confidence": "one source"
+  },
+  {
+   "kind": "shetach",
+   "id": "austria",
+   "name": "Yaakov Yitzchak Biderman",
+   "nameHe": "יעקב יצחק בידרמן",
+   "bornHe": "ה׳ בכסלו תשי״ח",
+   "from": "1957-11-28",
+   "to": "1957-11-28",
+   "sources": [
+    "Chabadpedia, 'יעקב יצחק בידרמן' (copy of 24 Dec 2026)",
+    "web search summary, 24 Dec 2026: Wikipedia, \"Jacob Jizchak Biderman\": born 1957, Jerusalem"
+   ],
+   "confidence": "two sources"
+  },
+  {
+   "kind": "shetach",
+   "id": "belgium",
+   "name": "Shabtai Slavaticki",
+   "nameHe": "שבתי סלבטיצקי",
+   "bornHe": "א׳ בתמוז תשי״א",
+   "from": "1951-07-05",
+   "to": "1951-07-05",
+   "sources": [
+    "Chabadpedia, 'שבתי סלבטיצקי' (copy of 24 Dec 2026)"
+   ],
+   "confidence": "one source"
+  },
+  {
+   "kind": "shetach",
+   "id": "bulgaria",
+   "name": "Yosef Salamon",
+   "nameHe": "יוסף סלמון",
+   "bornHe": "י׳ בסיון תשל״ח",
+   "from": "1978-06-15",
+   "to": "1978-06-15",
+   "sources": [
+    "Chabadpedia, 'יוסף סלמון' (copy of 24 Dec 2026)"
+   ],
+   "confidence": "one source"
+  },
+  {
+   "kind": "shetach",
+   "id": "croatia",
+   "name": "Pinny Zaklas",
+   "nameHe": "פיני זקלס",
+   "bornHe": "כ״ז בטבת תש״מ",
+   "from": "1980-01-16",
+   "to": "1980-01-16",
+   "sources": [
+    "Chabadpedia, 'פנחס ירוחם פישל זקלס' (copy of 24 Dec 2026)"
+   ],
+   "confidence": "one source"
+  },
+  {
+   "kind": "shetach",
+   "id": "cyprus",
+   "name": "Aryeh Zeev Raskin",
+   "nameHe": "אריה זאב רסקין",
+   "bornHe": "תשל״ו",
+   "from": "1975-09-06",
+   "to": "1976-09-24",
+   "sources": [
+    "Chabadpedia, 'אריה זאב רסקין' (copy of 24 Dec 2026)"
+   ],
+   "confidence": "one source"
+  },
+  {
+   "kind": "shetach",
+   "id": "estonia",
+   "name": "Shmuel Kot",
+   "nameHe": "שמואל קוט",
+   "bornHe": "ג׳ בתשרי תשל״ח",
+   "from": "1977-09-15",
+   "to": "1977-09-15",
+   "sources": [
+    "Chabadpedia, 'אפרים שמואל קוט' (copy of 24 Dec 2026)",
+    "web search summary, 24 Dec 2026: JNS, \"Miracle in Tallinn\" (Dec 2025): \"Kot, 48\""
+   ],
+   "confidence": "two sources"
+  },
+  {
+   "kind": "shetach",
+   "id": "germany",
+   "name": "Yisroel Diskin",
+   "nameHe": "ישראל דיסקין",
+   "bornHe": "כ״ב בניסן תשכ״ד",
+   "from": "1964-04-04",
+   "to": "1964-04-04",
+   "sources": [
+    "Chabadpedia, 'ישראל דיסקין' (copy of 24 Dec 2026)"
+   ],
+   "confidence": "one source"
+  },
+  {
+   "kind": "shetach",
+   "id": "lower-balkans",
+   "name": "Yoel Kaplan",
+   "nameHe": "יואל קפלן",
+   "bornHe": "כ״ב בשבט תשל״ח",
+   "from": "1978-01-30",
+   "to": "1978-01-30",
+   "sources": [
+    "Chabadpedia, 'יואל קפלן' (copy of 24 Dec 2026)"
+   ],
+   "confidence": "one source"
+  },
+  {
+   "kind": "shetach",
+   "id": "hungary",
+   "name": "Baruch Oberlander",
+   "nameHe": "ברוך אוברלנדר",
+   "bornHe": "תשכ״ו",
+   "from": "1965-09-27",
+   "to": "1965-12-31",
+   "sources": [
+    "Chabadpedia, 'ברוך אוברלנדר' (copy of 24 Dec 2026): 5726",
+    "web search summary, 24 Dec 2026: Torah in Motion and others: born 1965, New York"
+   ],
+   "confidence": "two sources",
+   "note": "5726 and 1965 together: Tishrei-Tevet 5726"
+  },
+  {
+   "kind": "shetach",
+   "id": "latvia",
+   "name": "Mordechai Glazman",
+   "nameHe": "מרדכי גלזמן",
+   "bornHe": "כ׳ בתמוז תשכ״ה",
+   "from": "1965-07-20",
+   "to": "1965-07-20",
+   "sources": [
+    "Chabadpedia, 'מרדכי גלזמן' (copy of 24 Dec 2026)"
+   ],
+   "confidence": "one source"
+  },
+  {
+   "kind": "shetach",
+   "id": "moldova",
+   "name": "Zushe Abelsky",
+   "nameHe": "זושא אבלסקי",
+   "bornHe": "כ״ו בכסלו תשכ״ח",
+   "from": "1967-12-28",
+   "to": "1967-12-28",
+   "sources": [
+    "Chabadpedia, 'ישעיה זושא אבלסקי' (copy of 24 Dec 2026)"
+   ],
+   "confidence": "one source"
+  },
+  {
+   "kind": "shetach",
+   "id": "russia",
+   "name": "Berel Lazar",
+   "nameHe": "בערל לאזאר",
+   "bornHe": "ח׳ בסיון תשכ״ד",
+   "from": "1964-05-19",
+   "to": "1964-05-19",
+   "sources": [
+    "Chabadpedia, 'בערל לאזאר' (copy of 24 Dec 2026)",
+    "web search summary, 24 Dec 2026: Wikipedia, \"Berel Lazar\": 19 May 1964, Milan"
+   ],
+   "confidence": "two sources"
+  },
+  {
+   "kind": "shetach",
+   "id": "armenia",
+   "name": "Gershon Meir Burshtein",
+   "nameHe": "גרשון מאיר בורשטיין",
+   "bornHe": "תש״כ",
+   "from": "1959-10-03",
+   "to": "1960-09-21",
+   "sources": [
+    "Chabadpedia, 'גרשון מאיר בורשטיין' (copy of 24 Dec 2026)"
+   ],
+   "confidence": "one source"
+  },
+  {
+   "kind": "shetach",
+   "id": "kazakhstan",
+   "name": "Yeshaya Elazar Cohen",
+   "nameHe": "ישעיה אלעזר כהן",
+   "bornHe": "כ״ג בכסלו תשל״ב",
+   "from": "1971-12-11",
+   "to": "1971-12-11",
+   "sources": [
+    "Chabadpedia, 'ישעיה אלעזר כהן' (copy of 24 Dec 2026)"
+   ],
+   "confidence": "one source"
+  },
+  {
+   "kind": "shetach",
+   "id": "nepal",
+   "name": "Chezky Lifshitz",
+   "nameHe": "חזקי ליפשיץ",
+   "bornHe": "כ״ט בטבת תשל״ד",
+   "from": "1974-01-23",
+   "to": "1974-01-23",
+   "sources": [
+    "Chabadpedia, 'יחזקאל ליפשיץ' (copy of 24 Dec 2026)"
+   ],
+   "confidence": "one source"
+  },
+  {
+   "kind": "shetach",
+   "id": "thailand",
+   "name": "Yosef Chaim Kantor",
+   "nameHe": "יוסף חיים קנטור",
+   "bornHe": "תש״ל",
+   "from": "1969-09-13",
+   "to": "1970-09-30",
+   "sources": [
+    "Chabadpedia, 'יוסף חיים קנטור' (copy of 24 Dec 2026)"
+   ],
+   "confidence": "one source"
+  },
+  {
+   "kind": "shetach",
+   "id": "singapore",
+   "name": "Mordechai Abergel",
+   "nameHe": "מרדכי אברג'ל",
+   "bornHe": "תשכ״ח",
+   "from": "1968-01-01",
+   "to": "1968-09-22",
+   "sources": [
+    "Chabadpedia, 'מרדכי אברג'ל' (copy of 24 Dec 2026): 5728",
+    "web search summary, 24 Dec 2026: singaporejews.com, \"The Rabbi\": born in France in 1968"
+   ],
+   "confidence": "two sources",
+   "note": "5728 and 1968 together: Tevet-Elul 5728"
+  },
+  {
+   "kind": "shetach",
+   "id": "israel",
+   "name": "Yosel Aharonov",
+   "nameHe": "יוסל אהרונוב",
+   "bornHe": "ד׳ באלול תשי״ד",
+   "from": "1954-09-02",
+   "to": "1954-09-02",
+   "sources": [
+    "Chabadpedia, 'יוסף יצחק אהרונוב' (copy of 24 Dec 2026)"
+   ],
+   "confidence": "one source",
+   "note": "Chabadpedia also says he later formally stepped down from his posts"
+  },
+  {
+   "kind": "shetach",
+   "id": "turkey",
+   "name": "Mendy Chitrik",
+   "nameHe": "מנדי חיטריק",
+   "bornHe": "י״ב בניסן תשל״ז",
+   "from": "1977-03-31",
+   "to": "1977-03-31",
+   "sources": [
+    "Chabadpedia, 'מנחם מענדל חיטריק' (copy of 24 Dec 2026)",
+    "web search summary, 24 Dec 2026: Wikipedia, \"Mendy Chitrik\": 31 March 1977"
+   ],
+   "confidence": "two sources"
+  },
+  {
+   "kind": "shetach",
+   "id": "victoria",
+   "name": "Chaim Tzvi Groner",
+   "nameHe": "חיים צבי גרונר",
+   "bornHe": "תשי״ט",
+   "from": "1958-09-15",
+   "to": "1959-10-02",
+   "sources": [
+    "Chabadpedia, 'חיים צבי גרונר' (copy of 24 Dec 2026)"
+   ],
+   "confidence": "one source"
+  },
+  {
+   "kind": "shetach",
+   "id": "victoria",
+   "name": "Yosel Gutnick",
+   "nameHe": "יוסל גוטניק",
+   "bornHe": "י״ג בסיון תשי״ב",
+   "from": "1952-06-06",
+   "to": "1952-06-06",
+   "sources": [
+    "Chabadpedia, 'יוסף יצחק גוטניק' (copy of 24 Dec 2026)",
+    "web search summary, 24 Dec 2026: Wikipedia, \"Joseph Gutnick\": born 1952 (a mirror: June 1952)"
+   ],
+   "confidence": "two sources",
+   "note": "the Caulfield director; his wife Shterna, nee New, matches the article"
+  },
+  {
+   "kind": "shetach",
+   "id": "new-south-wales",
+   "name": "Pinchus Feldman",
+   "nameHe": "פנחס פלדמן",
+   "bornHe": "תש״ה",
+   "from": "1944-09-18",
+   "to": "1944-12-31",
+   "sources": [
+    "Chabadpedia, 'פנחס פלדמן' (copy of 24 Dec 2026): 5705",
+    "web search summary, 24 Dec 2026: Wikipedia, \"Pinchus Feldman\": born 1944"
+   ],
+   "confidence": "two sources",
+   "note": "5705 and 1944 together: Tishrei-Tevet 5705"
+  },
+  {
+   "kind": "shetach",
+   "id": "tasmania",
+   "name": "Yossi Gordon",
+   "nameHe": "יוסי גורדון",
+   "bornHe": "כ״ט באייר תשי״ד",
+   "from": "1954-06-01",
+   "to": "1954-06-01",
+   "sources": [
+    "Chabadpedia, 'יוסף יצחק גורדון' (copy of 24 Dec 2026)"
+   ],
+   "confidence": "one source"
+  },
+  {
+   "kind": "shetach",
+   "id": "mexico",
+   "name": "Yoske Mayzlesh",
+   "nameHe": "יוסקע מייזליש",
+   "bornHe": "כ״ד במנחם אב תשי״ט",
+   "from": "1959-08-28",
+   "to": "1959-08-28",
+   "sources": [
+    "Chabadpedia, 'יוסף יצחק מייזליש' (copy of 24 Dec 2026)"
+   ],
+   "confidence": "one source"
+  },
+  {
+   "kind": "shetach",
+   "id": "guatemala",
+   "name": "Shalom Pelman",
+   "nameHe": "שלום פלמן",
+   "bornHe": "ל׳ במנחם אב תשל״ה",
+   "from": "1975-08-07",
+   "to": "1975-08-07",
+   "sources": [
+    "Chabadpedia, 'שלום פלמן' (copy of 24 Dec 2026)"
+   ],
+   "confidence": "one source"
+  },
+  {
+   "kind": "shetach",
+   "id": "argentina",
+   "name": "Tzvi Grunblatt",
+   "nameHe": "צבי גרינבלט",
+   "bornHe": "תשי״ד",
+   "from": "1953-09-10",
+   "to": "1954-09-27",
+   "sources": [
+    "Chabadpedia, 'צבי יחיאל גרינבלט' (copy of 24 Dec 2026)"
+   ],
+   "confidence": "one source"
+  },
+  {
+   "kind": "shetach",
+   "id": "chile",
+   "name": "Menashe Perman",
+   "nameHe": "מנשה פרמן",
+   "bornHe": "ה׳ בתמוז תשי״ג",
+   "from": "1953-06-18",
+   "to": "1953-06-18",
+   "sources": [
+    "Chabadpedia, 'מנשה פרמן' (copy of 24 Dec 2026)"
+   ],
+   "confidence": "one source"
+  },
+  {
+   "kind": "shetach",
+   "id": "colombia",
+   "name": "Yehoshua Rosenfeld",
+   "nameHe": "יהושע רוזנפלד",
+   "bornHe": "תשי״ז",
+   "from": "1956-09-06",
+   "to": "1957-09-25",
+   "sources": [
+    "Chabadpedia, 'יהושע בנימין רוזנפלד' (copy of 24 Dec 2026)"
+   ],
+   "confidence": "one source"
+  },
+  {
+   "kind": "shetach",
+   "id": "uruguay",
+   "name": "Eliezer Shemtov",
+   "nameHe": "אליעזר שם טוב",
+   "bornHe": "תשכ״ב",
+   "from": "1961-09-11",
+   "to": "1962-09-28",
+   "sources": [
+    "Chabadpedia, 'אליעזר שם טוב' (copy of 24 Dec 2026)"
+   ],
+   "confidence": "one source"
+  },
+  {
+   "kind": "shetach",
+   "id": "venezuela",
+   "name": "Moshe Perman",
+   "nameHe": "משה פרמן",
+   "bornHe": "כ״א בכסלו תש״י",
+   "from": "1949-12-12",
+   "to": "1949-12-12",
+   "sources": [
+    "Chabadpedia, 'משה פרמן' (copy of 24 Dec 2026)"
+   ],
+   "confidence": "one source"
+  },
+  {
+   "kind": "shetach",
+   "id": "netherlands",
+   "name": "Binyomin Jacobs",
+   "nameHe": "בנימין יעקובס",
+   "bornHe": "כ״ט בשבט תש״ט",
+   "from": "1949-02-28",
+   "to": "1949-02-28",
+   "sources": [
+    "Chabadpedia, 'בנימין יעקובס' (copy of 24 Dec 2026)",
+    "web search summary, 24 Dec 2026: Wikipedia, \"Binyomin Jacobs\": born 1949, Amsterdam"
+   ],
+   "confidence": "two sources"
+  },
+  {
+   "kind": "shetach",
+   "id": "south-africa",
+   "name": "Mendel Lipskar",
+   "nameHe": "מענדל ליפסקר",
+   "bornHe": "",
+   "from": "1947-10-01",
+   "to": "1948-06-30",
+   "sources": [
+    "SAJR (sajr.co.za/?p=13005, March 2018): \"Rabbi Mendel Lipskar celebrates his 70th\" (via web search summary)"
+   ],
+   "confidence": "one source",
+   "note": "his age only, from a 70th-birthday report"
+  },
+  {
+   "kind": "sub",
+   "id": "san-diego-baja",
+   "name": "Yonah Fradkin",
+   "nameHe": "יונה פרדקין",
+   "bornHe": "תשי״ב",
+   "from": "1951-10-01",
+   "to": "1952-09-19",
+   "sources": [
+    "Chabadpedia, 'יונה פרדקין' (copy of 24 Dec 2026)"
+   ],
+   "confidence": "one source"
+  },
+  {
+   "kind": "sub",
+   "id": "petersburg",
+   "name": "Mendel Pewzner",
+   "nameHe": "מענדל פבזנר",
+   "bornHe": "תש״ל",
+   "from": "1969-09-13",
+   "to": "1970-09-30",
+   "sources": [
+    "Chabadpedia, 'מנחם מענדל פבזנר (פטרבורג)' (copy of 24 Dec 2026)"
+   ],
+   "confidence": "one source"
+  },
+  {
+   "kind": "sub",
+   "id": "long-island",
+   "name": "Tuvia Teldon",
+   "nameHe": "טוביה טלדון",
+   "bornHe": "אביב תשי״ב",
+   "from": "1952-03-27",
+   "to": "1952-07-22",
+   "sources": [
+    "Chabadpedia, 'טוביה טלדון' (copy of 24 Dec 2026)"
+   ],
+   "confidence": "one source",
+   "note": "\"born in the spring of 5712\""
+  },
+  {
+   "kind": "sub",
+   "id": "st-louis",
+   "name": "Yosef Landa",
+   "nameHe": "יוסף לנדא",
+   "bornHe": "תשט״ז",
+   "from": "1955-09-17",
+   "to": "1956-09-05",
+   "sources": [
+    "Chabadpedia, 'יוסף לנדא' (copy of 24 Dec 2026)"
+   ],
+   "confidence": "one source"
+  },
+  {
+   "kind": "sub",
+   "id": "sarasota-manatee",
+   "name": "Chaim Steinmetz",
+   "nameHe": "חיים שטיינמץ",
+   "bornHe": "י״ח באלול תשכ״ה",
+   "from": "1965-09-15",
+   "to": "1965-09-15",
+   "sources": [
+    "Chabadpedia, 'חיים שאול שטיינמץ' (copy of 24 Dec 2026)"
+   ],
+   "confidence": "one source"
+  },
+  {
+   "kind": "sub",
+   "id": "greater-hartford",
+   "name": "Yosef Gopin",
+   "nameHe": "יוסף גופין",
+   "bornHe": "תשי״ד",
+   "from": "1953-09-10",
+   "to": "1954-09-27",
+   "sources": [
+    "Chabadpedia, 'יוסף יצחק גופין (קונטיקט)' (copy of 24 Dec 2026)"
+   ],
+   "confidence": "one source"
+  },
+  {
+   "kind": "sub",
+   "id": "south-bay",
+   "name": "Eli Hecht",
+   "nameHe": "אלי העכט",
+   "bornHe": "תש״ח או תש״ט",
+   "from": "1947-09-15",
+   "to": "1949-09-23",
+   "sources": [
+    "Chabadpedia, 'אליהו (אלי) העכט' (copy of 24 Dec 2026)"
+   ],
+   "confidence": "one source",
+   "note": "\"born in 5708 or 5709\""
+  },
+  {
+   "kind": "sub",
+   "id": "aruba",
+   "name": "Ahron Blasberg",
+   "nameHe": "אהרן בלסברג",
+   "bornHe": "ח׳ באייר תשמ״ו",
+   "from": "1986-05-17",
+   "to": "1986-05-17",
+   "sources": [
+    "Chabadpedia, 'אהרן בלסברג' (copy of 24 Dec 2026)"
+   ],
+   "confidence": "one source"
+  },
+  {
+   "kind": "sub",
+   "id": "dominican-republic",
+   "name": "Shimon Pelman",
+   "nameHe": "שמעון פלמן",
+   "bornHe": "י״א במנחם אב תשמ״ב",
+   "from": "1982-07-31",
+   "to": "1982-07-31",
+   "sources": [
+    "Chabadpedia, 'שמעון פלמן' (copy of 24 Dec 2026)"
+   ],
+   "confidence": "one source"
+  }
+ ]
+}

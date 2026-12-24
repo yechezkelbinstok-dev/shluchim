@@ -280,6 +280,17 @@ though obviously if you find new moisdois then of course they get added").
   as before to within anti-aliasing (under 100 pixels in 344,000), and taps pick the same areas.
 - **The Hebrew-letters switch no longer reloads the page (Dec 24):** it writes the year, the timeline's years and the open
   card again. The Hebrew-years switch still reloads, since it moves every date into another year.
+- **Soviet Ukraine and Belarus after the war (Dec 24, owner: "Do the same for Ukraine and Belarus after the war").**
+  Ukraine had nothing from Oct 1941 to 1989, Belarus nothing from July 1941 to 1990. Four places added in Ukraine, the
+  same way (`SOVIET_UKRAINE` in work/history/build_records.py, by hand in data/history-records.json, cards in
+  data/history-cards.json): the Great Escape through Lvov (Sivan 5706 to 9 Teves 5707, its committee); the Chabad
+  community of Chernovtsy (from 5706; its end not found, last seen 14 Kislev 5728, Reb Hirshel Rabinovich's passing:
+  `endAfter`, "5706, open in 5728"); Reb Mottel Lifshitz, shochet in Kharkov (1949-1957, before Moscow); Reb Avraham
+  Abba Rogalin, shochet, chazzan and gabbai of the shul he rebuilt in Dnepropetrovsk (5705-5735). Sources: chabad.org
+  (Dovid Margolin on the MGB memo of 1950; the 2014 obituary of Reb Mottel), HaTamim no. 53 (Rogalin), Chabadpedia.
+  Ukraine is now shaded 5705-5735. Belarus still has none: Reb Efraim Fishel Demichovsky, mashpia in Minsk until his
+  passing in 5725, rests on Chabadpedia alone for what he did there (Geni has only that he died in Minsk), so he is
+  not in.
 - **Soviet Russia after the war (Dec 24, owner: "Was there really zero chabad in the Russian SFSR from the Holocaust till
   the lameds??? Even clandestine ones?").** There wasn't: Russia had nothing from Oct 1941 to 1984 because only the
   pre-war yeshivas and postings were in. Four places added, by hand in data/history-records.json and in
@@ -302,18 +313,52 @@ though obviously if you find new moisdois then of course they get added").
   earlier place hides only itself, not the other listings at today's address. Shluchim who were rabbis of shuls that were
   not Chabad are rings of their own, never gold: Rabbi Zalman Posner, Sherith Israel, Nashville (5709-5762); Rabbi
   Shlomo Zalman Hecht, Anshei Lubavitch, Lawndale, then Warsaw Bikur Cholim, Peterson Park (5703-5739); Rabbi Osher
-  Feldman, Gardens Shul, Cape Town (5767-); Rabbi Pini Hecht, Marais Road Shul, Sea Point (5773-). Kalmanson's Chabad
+  Feldman, Gardens Shul, Cape Town (5767-); Rabbi Pini Hecht, Marais Road Shul, Sea Point (5773-). Added in the sweep
+  (Dec 24, `SHUL_RABBIS_2`): Rabbi Avraham Hecht, Brooklyn's Syrian community, Bnai Magen David then Shaare Zion
+  (Oct 1945 to Nov 1995); Rabbi Shmuel Pesach Bogomilsky, Mount Sinai, Ivy Hill, Newark (Tammuz 5724-); Rabbi Chaim
+  Gutnick, Elwood, Melbourne (5718-5763). The modern ones (Israel's Sephardi shuls and the like) are centers already.
+  Chabadpedia (Bogomilsky): by the Rebbe's instruction, community rabbis were left out of Sefer HaShluchim. Kalmanson's Chabad
   House of Cincinnati (Reading Road 5735, Summit Road 5736; Congregation Lubavitch, open in 2008) is a place of its own.
   In scripts/build-growth.py: `HD_BY_HAND` (a history place drawn as a given listing's dot), `SAME_FOUNDING` (262675,
   the Montreal zal, the same yeshiva as 117808: no year of its own), `FOUNDED_BY_HAND` (117962 from Oct 1980, Drizin's
   student center at 1801 Sigma Chi, the place founding-years already gives it; 117966, American Friends of Lubavitch,
   from Dec 1979): to be carried into data/founding-years.json when it is next rebuilt.
+- **The Caribbean's countries are sub-shetachim under Rabbi Mendel Zarchi (Dec 24, owner: "please add the head shluchim
+  as like regional directors or whatever to the various Caribbean ... Fetterman in the Virgin Islands ... the guy in
+  Jamaica").** data/sub-shetachim.json: each country with a Chabad house of its own, the whole country (`areas`,
+  outline "areas", as Luxembourg), its head the director chabad.org lists at its house (the same house as
+  data/country-heads.json): Aruba (Ahron Blasberg), the Bahamas (Sholom Bluming), Barbados (Eli Chaikin), Bermuda (Chaim
+  Birnhack), the Cayman Islands (Berel Pewzner), Curaçao (Refoel Silver), the Dominican Republic (Shimon Pelman, with
+  Puerto Plata's house), Grenada (Boruch Rozmarin), Jamaica (Yaakov Raskin), St. Barts (Yitzchok Gurewitch), St. Lucia
+  (Avraham Super), St. Maarten & St. Martin (Moishe Chanowitz, both sides of the island), Turks and Caicos (Shmulik
+  Berkowitz), the U.S. Virgin Islands (Asher Federman; his house is listed in `members`, being just off the map's
+  coastline). Puerto Rico is Zarchi's own. The rest of the shetach's countries have no house.
+- **Head shluchim's ages (Dec 24, owner: "And add ages of head shluchim"):** `data/head-ages.json` holds 59 heads' birth
+  dates (50 shetach heads, 9 sub-shetach heads): the Hebrew date as the source gives it, the earliest and latest Gregorian
+  date it allows, and the sources. `scripts/build-head-ages.py` makes `web/data/head-ages.json`. The main map's shetach and
+  sub-shetach cards show "Age 86" (Hebrew "בן 86") under the head's name. When the sources give only a year or month, the
+  card says "Age 74 or 75", or "Age about 78" when the range covers three ages. Most dates come from Chabadpedia alone (one
+  source). 12 have a second source that agrees: Cunin, Berel Shemtov, Avremel Shemtov, Biderman, Kot, Oberlander, Lazar,
+  Abergel, Chitrik, Gutnick, Pinchus Feldman and Jacobs. Lipskar's is from a 70th-birthday report only. Not found: the heads
+  with no Chabadpedia article (most US state heads) and the articles with no date (Wineberg, Kaplan, Bruk, Lipskar's,
+  Duchman, Krinsky, Rosenfeld of Zurich, Avtzon, Hartman, Litzman, Feigelstock of Paraguay, Druk, Levertov of Austin, Dubov).
+  Chabadpedia says Yosel Aharonov later formally stepped down from his posts; the map still lists him as Israel's head.
 - **Purple is chinuch only (Dec 24, owner: "Why are non chinuch places in Morocco not blue"; "you have not properly made
   all chinuch places and yeshiva's etc purple").** A place of the history is purple when it is a yeshiva, a school of the
   network or in `CHINUCH` (build-growth.py; flag `e`); a shliach's ring, a mikvah, a community are blue. A listing's dot
-  is purple when its oldest listing is chinuch by its chabad.org type (school, yeshiva, cheder, seminary, kollel,
-  preschool) or, untyped, by its name; by hand both ways in web/growth.html (`EDU_BY_HAND`, `NOT_EDU_BY_HAND`: Colel
-  Chabad is the charity, blue).
+  is purple when ANY listing there is chinuch (owner, Dec 24: "Every single chinuch moisid should be purple"), from the
+  first of them with a year, by its chabad.org type (day school, preschool, Hebrew school, cheder, yeshiva, high school,
+  kollel, seminary, semicha, vocational school) or, untyped, by its name; by hand both ways in web/growth.html
+  (`EDU_BY_HAND`: kollelim typed a shul or a community center, Rechovot's Mosdos Chinuch, Machon Chaya Mushka, Ganei
+  Chabad Beit Shemesh; `NOT_EDU_BY_HAND`: Colel Chabad the charity, Jewish Educational Media typed a preschool, the
+  Shaloh yeshiva camp, Torat Chabad Lebenei Hayeshivot the publisher; camps, Merkos offices and seniors' kollelim are
+  blue; "Mikve ..." names are mikvaot).
+  **The main map too (Dec 24, owner: "Make chinuch moisdois purple also on the main map").** scripts/build-chinuch.py
+  (run by build-growth.py at its end) writes web/data/chinuch.json, the centers at the main map's purple places: the
+  same rule on the main map's own dots (its centers at one address: purple when any is chinuch), and the places that a
+  yeshiva or school of the history is. It holds a copy of growth.html's lists: keep the two in step. index.html: `mOf` 3,
+  `CHINUCH_DOT` (#8a3fa8, dark #cfa6ff, the growth map's; navy when the centers' dots are set to purple), drawn over the
+  other dots. 463 of 3,852 places. Rebuild it after build-data.mjs (build-growth.py does).
 - **A state's or province's card has its shetach and head that year (Dec 24, owner: "why aren't individual states like by
   the old one where they show the head shliach or whatever it was at the time").** Each shetach the state is in that
   year, its name then and its head (and vaad), as the shetach card has them; Crown Heights left off (the Rebbe's seat is

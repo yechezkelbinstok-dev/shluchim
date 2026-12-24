@@ -732,21 +732,27 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   // (a center of today that a yeshiva or school of the history is: purple from the yeshiva's year, as the yeshiva was)
   for (const m of MARKS) if (m.hd && m.edu) m.hd.edu = Math.min(m.hd.edu ?? Infinity, m.s);
   // (a center that is chinuch, a school, a yeshiva, a cheder, a preschool, a kollel, a seminary: purple from its year, as
-  // the history's are; where several are at one address, by the oldest there: owner, Dec 24, "you have not properly made
-  // all chinuch places and yeshiva's etc purple". By chabad.org's type; with none, by its name)
+  // the history's are: owner, Dec 24, "you have not properly made all chinuch places and yeshiva's etc purple". By
+  // chabad.org's type; with none, by its name)
   const EDU_TYPE = /School|Yeshiv|Cheder|Seminary|Semichah|Hebrew High|Kollel|Preschool/;
-  const EDU_NAME = /Yeshiv|Jeshiv|Cheder|Heder|Talmud Tor|Rivk[ah]|Mesivt|Tomchei|Temimim|School|Schule|Academy|Seminar|Kollel|Kolel|Kindergar|Creche|Crèche|Ohr Menachem|Oholei|Lev Tmimim/i;
-  const NOT_EDU_NAME = /^(Chabad (of|on|at)|Camp|C-teens)|Shul|Law School|Academic College|Summer Camp|Tiferet Z/i;
+  const EDU_NAME = /Yeshiv|Jeshiv|Ieshiv|Cheder|Heder|Talmud Tor|Rivk[ah]|Mesivt|Tomchei|Temimim|School|Schule|Academy|Seminar|Kollel|Kolel|Kindergar|Creche|Crèche|Ohr Menachem|Oholei|Lev Tmimim/i;
+  const NOT_EDU_NAME = /^(Chabad (of|on|at)|Camp|C-teens|Mikv)|Shul|Law School|Academic College|Summer Camp|Tiferet Z/i;
   // (a day school, a yeshiva, the Yeshiva Centre, a Hebrew school, São Paulo's Oholei Yosef Yitzchak school, Kyiv's Simcha
-  // School, a preschool, that chabad.org types otherwise)
-  const EDU_BY_HAND = new Set(['119602', '117831', '117752', '998343', '117769', '119608', '119943']);
-  // (a shul, a summer camp; Colel Chabad, the charity, not a kollel of learning; Dnipro's Menorah community)
-  const NOT_EDU_BY_HAND = new Set(['4443863', '465934', '119619', '7125662']);
+  // School, a preschool, that chabad.org types otherwise; kollelim typed a shul or a community center, Elad, Vienna, Panama;
+  // Rechovot's Mosdos Chinuch Chabad; Machon Chaya Mushka, the women's seminary in Jerusalem; Beit Shemesh's Ganei Chabad)
+  const EDU_BY_HAND = new Set(['119602', '117831', '117752', '998343', '117769', '119608', '119943', '1150876', '3369562', '5604369', '118428', '119030', '5071180']);
+  // (a shul, a summer camp; Colel Chabad, the charity, not a kollel of learning; Dnipro's Menorah community; Jewish
+  // Educational Media, typed a preschool; the Shaloh yeshiva camp; Torat Chabad Lebenei Hayeshivot, a publisher. The same
+  // lists in scripts/build-chinuch.py, for the main map: keep them in step)
+  const NOT_EDU_BY_HAND = new Set(['4443863', '465934', '119619', '7125662', '118186', '119804', '761582']);
   const isEduRow = (r) => !NOT_EDU_BY_HAND.has(String(r[0])) && (EDU_BY_HAND.has(String(r[0])) || (r[2] ? EDU_TYPE.test(r[2]) && !NOT_EDU_NAME.test(r[1] || '') : EDU_NAME.test(r[1] || '') && !NOT_EDU_NAME.test(r[1] || '')));
+  // (any of its listings chinuch: purple from the first of them that has a year, else from the place's own; owner, Dec 24:
+  // "Every single chinuch moisid should be purple")
   for (const d of DOTS) {
-    const rows = d.L.map((j) => LIST[j]), dated = rows.filter((r) => r[4]), y0 = dated.length ? Math.min(...dated.map((r) => r[4])) : null;
-    const oldest = y0 == null ? rows : dated.filter((r) => r[4] === y0);
-    if (oldest.some(isEduRow)) d.edu = Math.min(d.edu ?? Infinity, d.y);
+    const edu = d.L.map((j) => LIST[j]).filter(isEduRow);
+    if (!edu.length) continue;
+    const ys = edu.filter((r) => r[4]).map((r) => slotOf(r[6], r[4], r[9]));
+    d.edu = Math.min(d.edu ?? Infinity, Math.max(d.y, ys.length ? Math.min(...ys) : d.y));
   }
   const eduAt = (d, Y) => d.edu != null && d.edu <= Y;
   const markAt = (m, Y) => (m.s > Y || Y > m.gone ? 0 : Y > m.solid ? 1 : 2); // (0 not there, 1 faded, 2 there)
