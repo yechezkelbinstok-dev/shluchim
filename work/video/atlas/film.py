@@ -108,7 +108,7 @@ class Film:
         s.N = [(a, b, t, *pc.ll2(lo, la, area), sz, ls) for a, b, t, lo, la, sz, ls in co.NAMES];
         s.vis2 = [(g['fa'], g['fb'], *P) for o in s.C.get('others') or [] for g in o['segs'] if g['fb'] > g['fa'] for P in (g['pts'][0], g['pts'][-1])]
         f_ = f'{at.D}/{area}/tchum.pkl'; s.tch = [(np.datetime64(q, 'ms').astype(np.int64), {k: at.path(v) for k, v in r.items()}) for q, r in pickle.load(open(f_, 'rb'))] if os.path.exists(f_) else []; s.tch += [(np.datetime64('1915-08-19', 'ms').astype(np.int64), None)] if s.tch else []
-        import fronts as fr; s.fronts = [fr.Front(w, s.date) for w in FRONTS.get(clip, [])]
+        import fronts as fr, civil; s.fronts = [fr.Front(w, s.date) for w in FRONTS.get(clip, [])]; s.war = civil.Front(s.date) if area == 'east' else None
         import push; s.push = [q for q in (push.Push(s, d, w) for d, w in (co.PUSH if area == 'east' else ())) if q.f0 < 10 ** 8 and q.R]
         t0 = __import__('time').time(); s.plan(); print('names planned', round(__import__('time').time() - t0, 1), flush=True)
     PACE, SEA, PAN = 240, 480, 300                                     # px a second on the picture: his dot on land, his dot over the ocean, the camera by itself
@@ -395,7 +395,8 @@ class Film:
                 for j, l in enumerate(L):                              # (a ship's name in italics)
                     q = [w for w in re.split('(' + '|'.join(SHIPS) + ')', l) if w]; x = W / 2 - sum(width(w, 'i' if w in SHIPS else 'm', 42) for w in q) / 2
                     for w in q: k = 'i' if w in SHIPS else 'm'; text(c, w, x, H - 64 - (len(L) - 1 - j) * 56, k, 42, INK, al, 0, 'l', .94, 13); x += width(w, k, 42)
-        fr = [(s.hue('Germany', col, f) if col == co.COL['Germany'] else col, p, s.whole(over, x.on, sc), dk, al) for x in s.fronts for col, p, over, dk, al in x.at(f)]
+        fr = [(col, p, s.war.land(w), dk, al, st) for col, p, w, dk, al, st in s.war.at(f)] if s.war else []        # (the Civil War, civil.py; before it and after it the borders on the map)
+        fr = fr or [(s.hue('Germany', col, f) if col == co.COL['Germany'] else col, p, s.whole(over, x.on, sc), dk, al, False) for x in s.fronts for col, p, over, dk, al in x.at(f)]
         q = s.date[np.clip(np.arange(f - 24, f + 25, 2), 0, len(s.date) - 1)]; n, k = np.unique(np.searchsorted(s.S0, q, 'right') - 1, return_counts=True); mix = [(m / 25, *s.seen(s.S[max(0, i)][0], sc, f)) for i, m in zip(n, k)]   # (when borders change, the old give way to the new over most of a second)
         for p in s.push:
             q = p.at(f)

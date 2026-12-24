@@ -88,7 +88,7 @@ if __name__ == '__main__':
     for i, t in L.items():
         a, b = bo.day(t.get('start_date')) or '0000', bo.day(t.get('end_date')) or '9999'; n = t.get('name:en') or t.get('name') or '?'
         a, b = co.DATES.get(i, (a, b))
-        if b > A0 and a < Z0 and (a > '1450' or b < '9999') and n not in co.SKIP and os.path.exists(f'{O}/rel/{i}.json'): R.append((i, n, a, b))
+        if b > A0 and a < Z0 and (a > '1450' or b < '9999') and n not in co.SKIP and i not in co.OFF and os.path.exists(f'{O}/rel/{i}.json'): R.append((i, n, a, b))
     R += [(i, n, a, b) for i, n, a, b in co.ALSO if b > A0 and a < Z0]
     with mp.Pool(int(os.environ.get("JOBS", 4))) as p:
         Q = p.map(weight, R, 2); R, AREAS = [r for r, q in zip(R, Q) if q[0] > 60], [q[1] for q in Q if q[0] > 60]

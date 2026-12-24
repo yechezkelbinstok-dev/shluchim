@@ -34,12 +34,47 @@ def wedding(C):
     C['others'] = [C['others'][0], dict(o, segs=cp(), f1=6140), dict(o, segs=cp(), f0=6140, f1=6780, nodot=True), dict(o, segs=[dict(G[3])], f0=6780, at=G[3]['pts'][0])]
     d = np.array(F['date'], float); K = [(6018, d[6018]), (6066, ms('1928-11-08')), (6126, ms('1928-11-10')), (out, ms('1928-11-25T13:00')), (on, ms('1928-11-26T09:00')), (6232, ms('1928-11-27T01:00')), (6560, ms('1928-11-27T20:00')), (back, ms('1928-11-28T10:00')), (home, ms('1928-11-29T14:00')), (6712, ms('1928-12-20')), (6814, d[6814])]
     m = (f > 6018) & (f < 6814); d[m] = np.interp(f[m], *zip(*K)); F['date'] = d.astype(np.int64).tolist(); F['heve'] = [h for h in F.get('heve') or [] if h[1] <= 6018 or h[0] >= 6814]
+def splice(C, a, b, cam, date, dist=None):
+    """the clip's frames a to b (raw) give way to new ones; everything after moves along"""
+    F = C['frames']; m = len(date); n = len(F['date']); up = m - (b - a); c = [(list(x) + [0])[:4] for x in F['cam']]; d = list(F['dist'])
+    F['cam'] = c[:a] + np.asarray(cam, float).tolist() + c[b:]; F['date'] = list(F['date'])[:a] + np.asarray(date).astype(np.int64).tolist() + list(F['date'])[b:]; F['dist'] = d[:a] + [d[a]] * m + d[b:]
+    to = lambda f: f if f <= a else f + up if f >= b else a
+    for q in C['captions']: q['f0'], q['f1'] = to(q['f0']), to(q['f1'])
+    for o in C.get('others') or []:
+        for q in [o, *o['segs']]:
+            for k in ('f0', 'f1', 'fa', 'fb', 'l1'):
+                if k in q and q[k] < 1e8: q[k] = to(q[k])
+    if F.get('heve'): F['heve'] = [[to(x), to(y)] for x, y in F['heve'] if to(y) > to(x)]
+def seen_from(C, lo, la, scale):
+    """the clip's own camera for a place and a scale (px a km), north up"""
+    import json, math, atlas as at; from pyproj import Transformer; F = {q['name']: q for q in json.load(open(at.D + '/../jw/design/frames.json'))}[C['canvas']]; T = Transformer.from_crs('EPSG:4326', F['proj'], always_xy=True); x0, y0 = T.transform(*F['center']); x, y = T.transform(lo, la); x1, y1 = T.transform(lo, la + .1)
+    return [(x - x0) / 1000 * F['k'] + F.get('W', 1920) / 2, F.get('H', 1080) / 2 - (y - y0) / 1000 * F['k'], scale / F['k'], -math.atan2(x1 - x, y1 - y)]
+def move(A, B, n):
+    """from one camera to another in n frames, gently at both ends, the place under the zoom's still point"""
+    t = np.linspace(0, 1, n + 2)[1:-1]; t = t ** 3 * (t * (6 * t - 15) + 10); A, B = np.array(A, float), np.array(B, float); z = np.exp(np.log(A[2]) + np.log(B[2] / A[2]) * t); u = t if abs(np.log(B[2] / A[2])) < .05 else (1 / z - 1 / A[2]) / (1 / B[2] - 1 / A[2])
+    return np.stack([A[0] + (B[0] - A[0]) * u, A[1] + (B[1] - A[1]) * u, z, A[3] + (B[3] - A[3]) * u], 1)
+def clock(K, n):
+    """a date for each of n frames through [(frame, day), ...], its pace changing softly"""
+    from scipy.ndimage import gaussian_filter1d as g; x = np.interp(np.arange(-90, n + 90), [k for k, _ in K], [np.datetime64(d, 'ms').astype(np.int64) for _, d in K]); return g(x, 22)[90:-90]
+def war(C, clip):
+    """the Civil War from afar (the owner, note 22): the camera pulls back from Rostov, the fronts pass over it (civil.py), and it comes back for the histalkus; and the end of the war at the start of the Frierdiker Rebbe's years"""
+    cam = lambda f: (list(C['frames']['cam'][f]) + [0])[:4]; out, back = 200, 200; W = seen_from(C, 33.6, 51.0, .80)
+    if clip == 'rashab':
+        a, b = 5136, 5330; n = 1650; K = [(0, '1916-08-01'), (out - 40, '1917-11-10'), (out + 60, '1918-01-20'), (out + 100, '1918-02-17'), (out + 330, '1918-05-10'), (out + 600, '1918-11-08'), (out + 850, '1919-02-12'), (out + 990, '1919-05-18'), (out + 1290, '1919-10-14'), (out + 1540, '1920-01-10'), (out + n, '1920-02-25'), (out + n + back - 40, '1920-03-19'), (out + n + back, '1920-03-20T12:00')]
+        T = [(out - 110, 'Civil war breaks out across Russia'), ('1918-05-06', 'The German army comes as far as Rostov'), ('1918-11-26', 'The Germans leave, and the White Army holds the town'), ('1919-06-25', 'The Rebbe Rashab lives in Rostov all through the war'), ('1920-01-08', 'The Red Army takes Rostov')]; Z = move(W, cam(b), back)
+    else:
+        a, b = 800, 1080; n = 700; back = 170; K = [(0, '1920-03-27'), (out, '1920-04-20'), (out + 90, '1920-05-10'), (out + 330, '1920-08-14'), (out + 560, '1920-10-20'), (out + 640, '1920-11-16'), (out + n, '1921-03-24'), (out + n + back, C['frames']['date'][b])]
+        K = [(k, d if isinstance(d, str) else str(np.datetime64(int(d), 'ms'))) for k, d in K]; T = [('1920-04-22', 'War with Poland follows'), ('1920-11-10', 'The war ends, and the new borders are set')]; Z = move(W, cam(b), back)
+    m = out + n + back; date = clock(K, m); date = np.maximum.accumulate(np.clip(date, C['frames']['date'][a], C['frames']['date'][b])); splice(C, a, b, np.vstack([move(cam(a), W, out), np.repeat([W], n, 0), Z]), date)
+    for t, x in T: f = a + (t if isinstance(t, int) else int(np.searchsorted(date, np.datetime64(t, 'ms').astype(np.int64)))); C['captions'].append(dict(text=x, f0=f, f1=f + 60 * (len(x.split()) / 2.6 + 1.8)))
+    C['captions'].sort(key=lambda q: q['f0'])
 WPS, REST = 2.6, 1.8                                                     # a caption is up no longer than its words at an easy reading pace and a moment more; and no less than at a brisk one (LEAST)
 LEAST = lambda t: 60 * max(2.6, len(t.split()) / 3.1 + 1)
 def find(clip, t): return next((v for (c, b), v in EDIT.items() if c == clip and t.startswith(b)), {})
 def first(C, clip, fps=60):
     """before anything else: a trip out of the data (its legs, its stretch of the path, its time)"""
     if clip == 'frierdiker_rebbe': wedding(C)
+    if clip in ('rashab', 'frierdiker_rebbe'): war(C, clip)
     if clip not in CUT: return
     i, j, sec = CUT[clip]; L = C['legs']; d0, d1 = L[i]['d0'], L[j]['d1']; w = d1 - d0; F = C['frames']; dist = np.array(F['dist'], float); a, b = int(np.searchsorted(dist, d0 - .05)), int(np.searchsorted(dist, d1 + .05, 'right')); n = max(2, int(sec * fps))
     b = max(b, a + 1); cam = np.array([(list(c) + [0])[:4] for c in F['cam']], float); a = max(a, 1); e = min(b + 40, len(dist) - 1); s = max(0, a - 40)       # (the camera from where it was a little before to where it is a little after, in one move)

@@ -80,7 +80,7 @@ class Atlas:
                     c.save(); c.clipPath(clip, skia.ClipOp.kIntersect, True); c.clipPath(p_, skia.ClipOp.kIntersect, True)
                     for col, p in push[1]: c.drawPath(p, skia.Paint(AntiAlias=False, Color=soft(col, 0.45)))
                     c.restore()
-            for col, p, whole, dk, al in fronts: q = soft(col, dk); c.save(); c.clipPath(whole, skia.ClipOp.kIntersect, True); c.drawPath(p, skia.Paint(AntiAlias=True, Color=skia.ColorSetA(q, round(255 * al)))); c.restore()   # (land an army holds: its colour over the country it is in)
+            for col, p, whole, dk, al, _ in fronts: q = soft(col, dk); c.save(); c.clipPath(whole, skia.ClipOp.kIntersect, True); c.drawPath(p, skia.Paint(AntiAlias=True, Color=skia.ColorSetA(q, round(255 * al)))); c.restore()   # (land an army holds: its colour over the country it is in)
             t = t + w * np.array(f.makeImageSnapshot().toarray(colorType=skia.kBGRA_8888_ColorType))[..., :3].astype(np.float32) / 255
         land = np.clip(G * t, 0, 1)
         q = cv2.resize(a, (W // 4, H // 4), interpolation=cv2.INTER_AREA); near = np.clip(sum(cv2.GaussianBlur(q, (0, 0), r) * w for r, w in ((3, .5), (9, .55), (20, .5))) * 1.25, 0, 1); near = cv2.resize(near, (W, H), interpolation=cv2.INTER_CUBIC)[..., None]
@@ -98,10 +98,18 @@ class Atlas:
             for p, clip in push[0]:                                     # (the old lines gone and the new ones there in the land taken so far, and a line on its edge)
                 c.save(); c.clipPath(clip, skia.ClipOp.kIntersect, True); c.save(); c.clipPath(p, skia.ClipOp.kIntersect, True); c.drawColor(0, skia.BlendMode.kClear); c.drawPath(push[2], ln); c.restore(); c.drawPath(p, ln); c.restore()
             c.restore(); c.restore()
+        c.saveLayer(None, None)
+        if push: pass
         elif len(mix) == 1 and mix[0][2] is not None: c.save(); c.clipPath(lp, skia.ClipOp.kIntersect, True); c.drawPath(mix[0][2], st(skia.ColorSetARGB(165, 62, 50, 44), 1.7)); c.restore()
         elif len(mix) > 1:
             k = np.zeros((H, W, 4), np.uint8); k[..., :3] = (44, 50, 62); k[..., 3] = np.clip(sum(w * mask(lambda c: (c.clipPath(lp, skia.ClipOp.kIntersect, True), c.drawPath(l, st(0xFF000000, 1.7)))) for w, _, l in mix) * 165, 0, 255); c.save(); c.resetMatrix(); c.drawImage(skia.Image.fromarray(k, colorType=skia.kBGRA_8888_ColorType), 0, 0); c.restore()
-        for col, p, whole, dk, al in fronts: c.save(); c.clipPath(lp, skia.ClipOp.kIntersect, True); c.clipPath(whole, skia.ClipOp.kIntersect, True); c.drawPath(p, st(skia.ColorSetARGB(round(200 * al), 52, 44, 48), 2.6)); c.restore()
+        for i, (col, p, whole, dk, al, own) in enumerate(fronts):         # (a country come up in the war: the old borders inside it go, and its own real border stands round it)
+            if own: c.save(); c.clipPath(p, skia.ClipOp.kIntersect, True); c.save(); c.clipPath(whole, skia.ClipOp.kIntersect, True); c.drawColor(0, skia.BlendMode.kClear); c.restore(); c.clipPath(lp, skia.ClipOp.kIntersect, True); c.drawPath(whole, st(skia.ColorSetARGB(165, 62, 50, 44), 1.7)); c.restore()
+        c.restore()
+        if fronts:
+            c.saveLayer(None, None)
+            for col, p, whole, dk, al, _ in fronts: c.save(); c.clipPath(lp, skia.ClipOp.kIntersect, True); c.clipPath(whole, skia.ClipOp.kIntersect, True); c.save(); c.clipPath(p, skia.ClipOp.kIntersect, True); c.drawColor(0, skia.BlendMode.kClear); c.restore(); c.drawPath(p, st(skia.ColorSetARGB(round(200 * al), 52, 44, 48), 2.6)); c.restore()
+            c.restore()
         if over: over(c, M, sc)
         v = f.makeImageSnapshot().toarray(colorType=skia.kBGRA_8888_ColorType).astype(np.float32) / 255; al = v[..., 3:]; o = o * (1 - al) + v[..., :3] * al
         return np.clip(o * 255, 0, 255).astype(np.uint8), M
