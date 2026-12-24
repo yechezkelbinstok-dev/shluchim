@@ -282,3 +282,10 @@ year's borders; 3. the written plan of Part 3; 4. period railroads and roads, an
 134. (Dec 23, evening) "You can also do maybe for like 3:30 and also 4 o'clock, just in case ... if it gets triggered and you had already been done, then just don't do anything."
    "when you do run overnight ... obviously don't stop to ask me questions because I'll be sleeping, so you just have to keep running continuously." What is decided without asking is
    listed in docs/DECIDED_OVERNIGHT.md, for the owner to overrule.
+### Work log, the night of Dec 23-24 (what was done about the notes; nothing here is approved yet)
+- 56 (the lake): Peipus, Onega and other natural lakes had been thrown out with the modern dams; they are back, with the border through Peipus.
+- The same fault elsewhere: the Zuiderzee and Zeeland's inlets (closed off since) are open sea again, with their old shore.
+- Ships ran over Istria, the heel of Italy, the Cotentin, Staten Island and the Dutch islands: sail.py takes every ship round the land.
+- 93-117: Part 3 from scratch, by docs/PART3_PLAN.md; the way from 770 to the Ohel goes by the roads.
+- The empty pan over the ocean in spring 1940 took 15 seconds; now about 8.
+- Small towns' names keep off the T'chum's line.
