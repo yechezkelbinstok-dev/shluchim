@@ -45,10 +45,20 @@ def who(t):
         if n: top = np.zeros(n + 1); np.maximum.at(top, L.ravel(), d.ravel()); bad |= (top < SMALL)[L] & (L > 0)
     if bad.any(): j = edt(bad, return_distances=False, return_indices=True); m = m[tuple(j)]
     return m
+def lands():
+    """the land each of the four may cover, 8 km a cell: Lithuania's, Latvia's, Estonia's, and for Romania Bessarabia"""
+    if 'L' not in O_: G = civil.Grid(); O_['L'] = {w: (civil.mask(G, w, '1921-04-10') if w != 'Romania' else civil.mask(G, w, '1918-11-12') & civil.mask(G, 'Soviet', '1917-12-06'))[::2, ::2] for w in SMALLS}; O_['N'] = {w: edt(~q, return_indices=True) for w, q in O_['L'].items()}; O_['home'] = civil.mask(G, 'Romania', '1917-12-06')[::2, ::2]
+    return O_['L'], O_['N']
+def under(m):
+    """the four small ones lie over the rest and run on past their borders, which cut them (so no strip of another colour is left along a border, and no second line); under them the others run on"""
+    L, N = lands(); s = {}
+    for w in SMALLS:
+        d, j = N[w]; b = (m == 1 + WHO.index(w)); q = b[tuple(j)]; s[w] = q | (O_['home'] & (d * ST * 2 > 90)) if w == 'Romania' and q.any() else q
+    b = np.isin(m, [1 + WHO.index(w) for w in SMALLS]); return (m[tuple(edt(b, return_distances=False, return_indices=True))] if b.any() else m), s
 def dist(t):
-    m = who(t); o = np.empty((len(ALL),) + m.shape, np.int16)
-    for i in range(len(ALL)):
-        a = m == i; o[i] = np.int16(-FAR * 100) if not a.any() else np.clip(np.where(a, edt(a) if not a.all() else 1e3, -edt(~a)) * ST * 2, -FAR, FAR) * 100
+    m, s = under(who(t)); o = np.empty((len(ALL),) + m.shape, np.int16)
+    for i, w in enumerate(ALL):
+        a = s[w] if w in s else m == i; o[i] = np.int16(-FAR * 100) if not a.any() else np.clip(np.where(a, edt(a) if not a.all() else 1e3, -edt(~a)) * ST * 2, -FAR, FAR) * 100
     return o
 def make(clip, dates):
     """dates: the clip's, one a frame, in days"""
@@ -64,10 +74,10 @@ def make(clip, dates):
 def rings(f):
     """who stands where on one frame, as outlines (between two looks the distances run on evenly)"""
     import cv2; from skimage.measure import find_contours
-    k = min((f - FR[0]) // KEY, len(FR) - 2); u = np.float32((f - FR[k]) / KEY); a = P_[:, k].astype(np.float32) * (1 - u) + P_[:, k + 1].astype(np.float32) * u; s_ = np.partition(a, len(ALL) - 2, 0)[-2:]; o = []; x0, y0, H, Wd = WX
+    k = min((f - FR[0]) // KEY, len(FR) - 2); u = np.float32((f - FR[k]) / KEY); a = P_[:, k].astype(np.float32) * (1 - u) + P_[:, k + 1].astype(np.float32) * u; s_ = np.partition(a[[i for i, w in enumerate(ALL) if w not in SMALLS]], -2, 0)[-2:]; o = []; x0, y0, H, Wd = WX
     for i, w in enumerate(ALL):
         if not i: continue
-        m = a[i] - np.where(a[i] >= s_[1], s_[0], s_[1])
+        m = a[i] * 2 if w in SMALLS else a[i] - np.where(a[i] >= s_[1], s_[0], s_[1])
         if m.max() <= 0: continue
         m = cv2.warpAffine(gf(m, 1.1), np.float32([[2, 0, 0], [0, 2, 0]]), (Wd, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
         r = [np.float32(np.stack([(c[:, 1] - 1) * ST + x0, (c[:, 0] - 1) * ST + y0], 1)) for c in find_contours(np.pad(gf(m, 1.), 1, constant_values=-99.), 0.) if len(c) > 8 and abs(np.dot(c[:-1, 0], c[1:, 1]) - np.dot(c[:-1, 1], c[1:, 0])) / 2 * ST * ST > 600]

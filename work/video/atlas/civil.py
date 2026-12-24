@@ -163,9 +163,9 @@ class Front:
         """the land a colour may cover, with its true borders"""
         key = who
         if key not in s.w_:                                             # (Austria held the Khotin district, the north end of Bessarabia, to November 1918)
-            import shapely; who = who.split()[0]; g = lambda n, d: shapely.unary_union([shapely.make_valid(shapely.Polygon(p[0], p[1:])) for q in polys(n, d) for p in q]); A = [('Soviet', s.on)] if who in ('Germany', 'Austria', 'White') else [('Soviet', s.on), ('Poland', '1921-04-10')] if who in ('Poland', 'Ukraine') else [(who, '1921-04-10')] if who != 'Red' else [('Poland', '1921-04-10')]
+            import shapely; who = who.split()[0]; g = lambda n, d: shapely.unary_union([shapely.make_valid(shapely.Polygon(p[0], p[1:])) for q in polys(n, d) for p in q]); A = [('Soviet', s.on)] if who in ('Germany', 'Austria', 'White') else [('Soviet', s.on), ('Poland', '1921-04-10')] if who in ('Poland', 'Ukraine') else [(who, '1921-04-10')] if who not in ('Red', 'Bessarabia') else [('Poland', '1921-04-10')]
             B = g('Romania', '1918-11-12') if who not in ('Lithuania', 'Latvia', 'Estonia') else None      # (Bessarabia: Romania's from 1918)
-            u = shapely.unary_union([g(*a) for a in A]) if who != 'Romania' else shapely.unary_union([g(who, s.on), B.intersection(g('Soviet', s.on))]); u = u.buffer(.6).buffer(-.6) if len(A) > 1 or who == 'Romania' else u; u = u.difference(B.difference(shapely.Polygon(np.stack(pc.ll2(np.array([25.5, 28.2, 28.2, 25.5]), np.array([49., 49., 47.9, 47.9]), 'east'), 1))) if key == 'Austria' else B) if B is not None and who != 'Romania' else u; s.w_[key] = at.path([[np.asarray(r.coords) for r in (p.exterior, *p.interiors)] for p in getattr(u, 'geoms', [u]) if p.geom_type == 'Polygon'])
+            u = B.intersection(g('Soviet', s.on)) if who == 'Bessarabia' else shapely.unary_union([g(*a) for a in A]) if who != 'Romania' else shapely.unary_union([g(who, s.on), B.intersection(g('Soviet', s.on))]); u = u.buffer(.6).buffer(-.6) if len(A) > 1 or who == 'Romania' else u; u = u.difference(B.difference(shapely.Polygon(np.stack(pc.ll2(np.array([25.5, 28.2, 28.2, 25.5]), np.array([49., 49., 47.9, 47.9]), 'east'), 1))) if key == 'Austria' else B) if B is not None and who not in ('Romania', 'Bessarabia') else u; s.w_[key] = at.path([[np.asarray(r.coords) for r in (p.exterior, *p.interiors)] for p in getattr(u, 'geoms', [u]) if p.geom_type == 'Polygon'])
         return s.w_[key]
     def at(s, f):
         t = s.t[f]
@@ -179,7 +179,7 @@ class Front:
             if w not in H or w == 'Romania' and t >= day('1918-12-15'): continue    # (by then the map's own borders have Bessarabia: they come in on 12 November, under this, so nothing flickers)
             p = skia.Path(); p.setFillType(skia.PathFillType.kEvenOdd); R = H[w]
             for r in R: p.addPoly([skia.Point(float(x), float(y)) for x, y in r], True)
-            if R: o.append((TINT[w], p, 'Austria late' if w == 'Austria' and t >= day('1918-11-20') else w, .62 if w not in STATE else .45, float(np.clip((day('1918-12-14') - t) / 22, 0, 1)) if w == 'Romania' and t < day('1919-01-01') else 1, w in STATE))
+            if R: o.append((TINT[w], p, 'Austria late' if w == 'Austria' and t >= day('1918-11-20') else w, .62 if w not in STATE else .45, float(np.clip((day('1918-12-14') - t) / 22, 0, 1)) if w == 'Romania' and t < day('1919-01-01') else 1, (s.land('Bessarabia'),) if w == 'Romania' else w in STATE))
         return o
 class Towns(War):
     """the same war at the towns alone, to check every date"""
