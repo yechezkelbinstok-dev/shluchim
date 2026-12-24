@@ -1652,9 +1652,31 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     const now = performance.now();
     if (VIEW === 'streets') { glFrame(now); if (pops.length) kick(); return; }
     let flashing = false; for (const [r, t0] of regionFlash) { if (now - t0 > 1700) regionFlash.delete(r); else flashing = true; }
-    if (flashing || needBase) { drawBase(); needBase = false; }
+    if (moving && SNAP.t && !flashing && !needBase) drawMoved();
+    else if (flashing || needBase) { drawBase(); needBase = false; snapBase(); }
     drawOver();
     if (pops.length || flashing) kick();
+  }
+  // (while the map is dragged or zoomed, the land is the last full drawing moved and scaled, and it is drawn again in
+  // full once it stops: drawing the whole world at every step made panning and zooming slow and jumpy on a computer's
+  // big screen; owner, Dec 24, "Why the hell is the website on the computer going so damn slow when I pan around and
+  // when I zoom in and it's glitchy")
+  const SNAP = { c: document.createElement('canvas'), t: null };
+  let moving = false, settleT = 0;
+  function snapBase() {
+    const c = SNAP.c; if (c.width !== base.width || c.height !== base.height) { c.width = base.width; c.height = base.height; }
+    const x = c.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, c.width, c.height); x.drawImage(base, 0, 0);
+    SNAP.t = { k: T.k, x: T.x, y: T.y };
+  }
+  function drawMoved() {
+    const s = SNAP.t, r = T.k / s.k;
+    bctx.setTransform(1, 0, 0, 1, 0, 0); bctx.fillStyle = COL.bg; bctx.fillRect(0, 0, base.width, base.height);
+    bctx.setTransform(r, 0, 0, r, DPR * (T.x - r * s.x), DPR * (T.y - r * s.y)); bctx.imageSmoothingEnabled = true; bctx.drawImage(SNAP.c, 0, 0);
+    bctx.setTransform(1, 0, 0, 1, 0, 0);
+  }
+  function moved() {
+    moving = true; clearTimeout(settleT);
+    settleT = setTimeout(() => { moving = false; needBase = true; kick(); }, 140);
   }
   let needBase = false, lastSig = null;
   const baseSig = () => { if (WORLD) { const c = worldAt(Y); return `${c.key}|${c.list.filter((r) => present(r, Y)).join(',')}`; }
@@ -2137,7 +2159,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   // (owner, Dec 24: "there should be a way of zooming in more. Especially, because places like Israel and stuff are
   // dense": in to about 60 m a pixel)
   const zoom = d3.zoom().scaleExtent([1, WORLD ? 1600 : 400]).on('start', () => stage.classList.add('dragging'))
-    .on('zoom', (e) => { T = e.transform; needBase = true; if (T.k >= 0.8 * HI_K) loadHi(); kick(); })
+    .on('zoom', (e) => { T = e.transform; moved(); if (T.k >= 0.8 * HI_K) loadHi(); kick(); })
     .on('end', () => stage.classList.remove('dragging'));
   d3.select(stage).call(zoom).on('dblclick.zoom', null);
   // the shetach under a point (Shetachim)
