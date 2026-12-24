@@ -22,6 +22,7 @@ Part 1: render1.sh -> review1/part1.mp4 (frozen1), waits for part2.done. All in 
 **The code each review copy was drawn with** is kept in work/video/atlas/built/review_code_part1/2/3.tar.xz. Part 2's names.py is an older one (in the newest, New York's name in June 1941 goes to the
 left of its dot): for the final render of what the owner approves, use that part's own code, or draw all of a part again with one version.
 finish.sh waits for each part and makes its stills of every scene (stills/) and the copies to send (send/, 60 fps, split so each file is under about 220 MB); send/all.done = all made.
+**For the final version (small):** a little more glow under AUSTRIA, SWITZERLAND and NORWAY, whose names lie over mountains.
 **Then:** look at the finished pieces and stills; the morning message (short, plain): the three copies, stills, name pages, Part 3's plan, the list of decisions.
 **A new machine:** pip install skia-python osmium scikit-image numba; apt-get install libegl1 libgl1; unpack work/video/atlas/built/atlas_inputs.tar.xz and atlas_world.tar.xz into $ATLAS_DATA (the clips' data, the
 ways, the fronts, Part 3's world); map data again with dem_get.py, ohm_get, rail_get.py, rail_fill.py, rail_us.py, then prep.py (land, lakes, rivers; both areas), prep_states.py (both areas), civil.py
