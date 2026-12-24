@@ -9,7 +9,7 @@ PLAIN = {'Göteborg', 'Stockholm', 'Vichy', 'Nice', 'Marseille', 'Lisbon'}   # s
 WEIGHT = {'Kremenchug': [('1812-09-01', 'chabad')], 'Shklov': [('1772', 'chabad')], 'Poltava': [('1885', 'chabad')]}      # (Poltava: Reb Yaakov Mordechai Bezpalov, its Chabad rav for over 30 years until 5676)
 HIDE = {'Otvotsk': '1935-07-01'}                                        # not on the map before he moves there
 SIDE = (0, .03, .05, .06, .07, .08, .10, .11)                            # right of its dot if all else is equal, then left, above, below, the corners
-SET = {('alter_rebbe', 'Haditch'): 6}                                          # a side given by hand, where what comes in the next piece asks for it: the Mitteler Rebbe's way out of Haditch ran through the word
+SET = {('alter_rebbe', 'Haditch'): 6, ('alter_rebbe', 'Orel'): 1}                                          # a side given by hand, where what comes in the next piece asks for it: the Mitteler Rebbe's way out of Haditch ran through the word
 FIRST = {'Lubavitch', 'Liadi', 'Horodok'}                                         # of the towns of the same weight, these are set down first
 STEP, FADE = 6, 48                                                     # frames between looks; frames a name takes to come in the middle of the picture
 class Item: pass

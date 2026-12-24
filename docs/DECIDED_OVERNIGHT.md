@@ -38,3 +38,5 @@
 - **"Russian Empire" in the war of 1812.** While the French are in Russia the name stands further east (by Kaluga), so the map has a name while the Alter Rebbe flees. In its usual place it was off the picture for over a minute.
 - **"United States" in 1930.** It stood right under the line to St. Louis and never came up. It is a bit further east now, clear of all the trips.
 - **Towns put on their real spot.** Novgorod-Seversky was 80 kilometers off, Zaslav 12, Sergiev Posad 9. Liadi was 2 kilometers off, which put it on the wrong side of the border before 1772.
+- **Orel, October 1812.** The Alter Rebbe turned south there, and the line ran up to an empty spot. Orel (it is in the Mitteler Rebbe's letter) now has its dot and name.
+- **Country names and his line.** A few names (Latvia, Lithuania, Belgium, Spain, Czechoslovakia, Austria, Soviet Union) moved a little, so the red line never runs through them.
