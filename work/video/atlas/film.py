@@ -146,7 +146,7 @@ class Film:
         if area == 'west': s.T += [(n, *pc.ll2(lo, la, area), 'town', 6) for n, lo, la in YISROEL if n not in seen]
         s.before()
         s.rides(); s.pace()
-        s.N = [(a, b, t, *pc.ll2(lo, la, area), sz, ls) for a, b, t, lo, la, sz, ls in co.NAMES];
+        s.N = [(a, b, t, *pc.ll2(lo, la, area), sz, ls, *w) for a, b, t, lo, la, sz, ls, *w in co.NAMES];
         s.vis2 = [(g['fa'], g['fb'], *P) for o in s.C.get('others') or [] for g in o['segs'] if g['fb'] > g['fa'] for P in (g['pts'][0], g['pts'][-1])]
         f_ = f'{at.D}/{area}/tchum.pkl'; s.tch = [(np.datetime64(q, 'ms').astype(np.int64), {k: at.path(v) for k, v in r.items()}) for q, r in pickle.load(open(f_, 'rb'))] if os.path.exists(f_) else []; s.tchraw = {(np.datetime64(q, 'ms').astype(np.int64), k): [np.asarray(l, float) for g in v for l in g if len(l) > 1] for q, r in (pickle.load(open(f_, 'rb')) if s.tch else []) for k, v in r.items()}; s.tch += [(np.datetime64('1915-08-19', 'ms').astype(np.int64), None)] if s.tch else []
         import fronts as fr, civil; s.fronts = [fr.Front(w, s.date) for w in FRONTS.get(clip, [])]; s.war = civil.Front(s.date, clip) if area == 'east' else None

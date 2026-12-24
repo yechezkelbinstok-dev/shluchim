@@ -38,18 +38,19 @@ class Part:
         for n, q in T.items():
             if n in names.OUT: continue
             c = [ci for ci in range(len(s.F)) if ci in q['at']]; at = np.array([q['at'][min(c, key=lambda k: abs(k - ci))] for ci in range(len(s.F))]); X, Y = s.scr(at[s.ci, 0], at[s.ci, 1]); on = (X > -500) & (X < 2420) & (Y > -80) & (Y < 1160); q['at_'] = at
-            ok = np.isin(s.ci, c)                                      # (a town a clip leaves out on purpose)
+            ok = np.ones(s.M, bool)
             if n in TY.ONLY: W = TY.ONLY[n]; ok &= np.array([any(W[k] <= d < W[k + 1] for k in range(0, len(W), 2)) for d in s.day])
             if n in names.HIDE: ok &= s.day >= names.HIDE[n]
             for ci, F in enumerate(s.F):
                 v = {(F.C.get('rename') or {}).get(k, k): v for k, v in (F.C.get('town_from') or {}).items()}.get(n)
-                if v is not None and v < 0 and not any(t[0] == n and t[3] == 'place' for t in F.T) and n not in TY.ONLY: ok &= s.ci != ci
+                if v is not None and v < 0 and not any(t[0] == n and t[3] == 'place' for t in F.T) and n not in TY.ONLY and (s.part == 2 or n in ('Netanya', 'Malachovka', 'Stockholm')): ok &= s.ci != ci
             if not (on & ok).any(): continue
-            here = np.zeros(s.M, bool)                                 # he is there, or another of the Rebbeim: from when he comes near till he is well away
+            here = np.zeros(s.M, bool); rest = False                                 # he is there, or another of the Rebbeim: from when he comes near till he is well away
             for ci, F in enumerate(s.F):
-                m = np.nonzero(s.ci == ci)[0]; f = s.fr[m] - s.n0[ci]; H = np.stack([np.interp(F.dist[f], F.pd, F.path[:, k]) for k in (0, 1)], 1) if len(F.pd) > 1 else np.repeat(np.float64(F.path[:1]), len(f), 0); d = np.hypot(*(H - at[ci]).T) * F.sc[f]; here[m] |= d < 60
+                m = np.nonzero(s.ci == ci)[0]; f = s.fr[m] - s.n0[ci]; H = np.stack([np.interp(F.dist[f], F.pd, F.path[:, k]) for k in (0, 1)], 1) if len(F.pd) > 1 else np.repeat(np.float64(F.path[:1]), len(f), 0); d = np.hypot(*(H - at[ci]).T) * F.sc[f] < 5
+                w = np.ones(21); near = np.convolve(d, w, 'same') > .5; r = np.convolve(d, np.ones(5), 'same') > 4.5; here[m] |= near & bool(r.any() or q['place'] and d.any()); rest |= bool(r.any())      # (r: he halts there)
                 for f0, f1, x, y in F.vis2: here[m] |= (np.hypot(x - at[ci][0], y - at[ci][1]) < 12) & (f >= f0 - 60) & (f < f1 + 60)
-            b = np.array([TY.look(n, d) for d in s.day]) if not s.small(n) else np.full(s.M, 'chabad'); q.update(X=X, Y=Y, ok=ok, on=on, here=here, stop=bool(here[on & ok].any()), kd=np.array([LOOKS.index(v) for v in b]), near=TY.NEAR.get(n, 0.) if not here.any() else 0., land=False); s.items.append(q)
+            b = np.array([TY.look(n, d) for d in s.day]) if not s.small(n) else np.full(s.M, 'chabad'); q.update(X=X, Y=Y, ok=ok, on=on, here=here, stop=bool(here[on & ok].any()), kd=np.array([LOOKS.index(v) for v in b]), near=TY.NEAR.get(n, 0.) if not rest else 0., land=False); s.items.append(q)
         for q in s.items:                                              # the boxes of its eight places, for the look it has at the time (a town of his: far enough from its dot for his)
             n = q['name']; W = '+' * q['stop']; B = {k: np.array([[float(v) for v in b] for b in s.F[0].boxes(n, LOOKS[k] + W, 0., 0.)]) for k in set(q['kd'].tolist())}; q['B'] = np.stack([B[k] for k in range(5) if k in B]); q['bi'] = np.array([sorted(B).index(k) for k in q['kd']])
             q['r'] = np.array([s.F[0].ST[LOOKS[k]][2] for k in range(5)])[q['kd']] * 1. + (3. if q['stop'] else 0)
@@ -64,9 +65,9 @@ class Part:
             s.items.append(dict(name=txt, i=i, X=X, Y=Y, ok=ok, on=on, here=np.zeros(s.M, bool), stop=False, kd=np.zeros(s.M, int), bi=np.zeros(s.M, int), near=0., land=True, B=np.array([[[x0, -h / 2, x0 + w, h / 2]]]), r=np.zeros(s.M), w=np.full(s.M, WORTH['land'] * (1.2 if sz >= 26 else 1.)), pr=(1, -sz, 0, 0, txt)))
     def ways(s):
         """the lines on the picture at each look, as points a few px apart, and where they run through a town's name on each of its sides"""
-        import hashlib, pickle; h = hashlib.md5(b''.join([s.sc.tobytes(), s.ck.tobytes(), s.date.tobytes(), *[q['name'].encode() + q['X'].tobytes() + q['B'].tobytes() + q['bi'].tobytes() + q['ok'].tobytes() for q in s.items]])).hexdigest(); d = f'{film.at.D}/names_cache'; os.makedirs(d, exist_ok=True); d = f'{d}/part{s.part}.pkl'
-        if os.path.exists(d):                                          # (the slow part, kept for as long as neither the camera nor the towns change)
-            z = pickle.load(open(d, 'rb'))
+        import hashlib, pickle; h = hashlib.md5(b''.join([s.sc.tobytes(), s.ck.tobytes(), s.date.tobytes(), *[q['name'].encode() + q['X'].tobytes() + q['B'].tobytes() + q['bi'].tobytes() + q['ok'].tobytes() for q in s.items]])).hexdigest(); d = f'{film.at.D}/names_cache'; os.makedirs(d, exist_ok=True); cf = f'{d}/part{s.part}.pkl'
+        if os.path.exists(cf):                                          # (the slow part, kept for as long as neither the camera nor the towns change)
+            z = pickle.load(open(cf, 'rb'))
             if z['h'] == h: [q.update(ln=a, tl=b) for q, a, b in zip(s.items, z['ln'], z['tl'])]; return
         P, o = [], [0]
         for ci, f in zip(s.ci, s.fr - s.n0[s.ci]):
@@ -81,7 +82,7 @@ class Part:
             for t, r in F.tch: s.tl.append((t, None if r is None else np.vstack([F.dense(q, 1.) for q in F.tchraw[(t, max(r))]]) if F.tchraw[(t, max(r))] else None))
             break
         for q in s.items: q['ln'] = through(q['X'], q['Y'], q['on'], q['B'], q['bi'], s.P, s.o) if len(s.P) else np.zeros((len(q['B'][0]), s.M)); q['tl'] = s.tchum(q)
-        pickle.dump({'h': h, 'ln': [q['ln'] for q in s.items], 'tl': [q['tl'] for q in s.items]}, open(d, 'wb'))
+        pickle.dump({'h': h, 'ln': [q['ln'] for q in s.items], 'tl': [q['tl'] for q in s.items]}, open(cf, 'wb'))
     def tchum(s, q):
         o = np.zeros((q['B'].shape[1], s.M))
         if not s.tl or q['land']: return o
@@ -168,7 +169,11 @@ def lay(X, Y, on, ok, bi, r, w, here, land, near, stop, B, ns, ln, title, cap, s
     # (how much comes and goes at each look already: names should not all come at once)
     for i in range(n):
         bs = -1e18; keep = np.zeros(M, np.bool_); be = side[i]; bt = 0.
-        nb = 0; near_i = np.zeros(n, np.int64)
+        nb = 0; near_i = np.zeros(n, np.int64); nh = 0; here_i = np.zeros(n, np.int64)
+        for j in range(n):                                                         # (a name set down later, but where he is just then: this one makes way for it)
+            if j == i or land[j] or not stop[j]: continue
+            for m in range(0, M, 4):
+                if here[j, m] and ok[j, m] and on[i, m] and not here[i, m] and abs(X[i, m] - X[j, m]) < 640 and abs(Y[i, m] - Y[j, m]) < 130: here_i[nh] = j; nh += 1; break
         for j in range(i):
             for m in range(0, M, 4):
                 if up[j, m] and on[i, m] and on[j, m] and abs(X[i, m] - X[j, m]) < 640 and abs(Y[i, m] - Y[j, m]) < 130: near_i[nb] = j; nb += 1; break
@@ -197,9 +202,21 @@ def lay(X, Y, on, ok, bi, r, w, here, land, near, stop, B, ns, ln, title, cap, s
                 else: x = -14. * (1 - v) if see and not (dot and here[i, m]) else 0.
                 if hit(p, title[m], 6., 4.): x = -40. if hit(p, title[m], 0., 0.) else -6.
                 if hit(p, cap[m], 8., 4.): x = -40. if hit(p, cap[m], 0., 0.) else -6.
+                if not here[i, m]:
+                    for k in range(nh):
+                        j = here_i[k]
+                        if not here[j, m] or not ok[j, m]: continue
+                        b2 = B[j, bi[j, m], side[j]]; q[0] = X[j, m] + b2[0]; q[1] = Y[j, m] + b2[1]; q[2] = X[j, m] + b2[2]; q[3] = Y[j, m] + b2[3]; d = r[j, m]
+                        if q[0] < 0 or q[2] > 1920 or q[1] < 0 or q[3] > 1080: continue
+                        if hit(p, q, 9., 3.): x = min(x, -60.)
+                        q[0] = X[j, m] - d; q[1] = Y[j, m] - d; q[2] = X[j, m] + d; q[3] = Y[j, m] + d
+                        if hit(p, q, 2., 1.): x = min(x, -30.)
+                        if not land[i]:
+                            d = r[i, m]; a0 = X[j, m] + b2[0]; a1 = Y[j, m] + b2[1]; a2 = X[j, m] + b2[2]; a3 = Y[j, m] + b2[3]
+                            if X[i, m] - d < a2 + 2 and X[i, m] + d > a0 - 2 and Y[i, m] - d < a3 + 1 and Y[i, m] + d > a1 - 1: x = min(x, -30.)
                 for k in range(nb):
                     j = near_i[k]
-                    if not up[j, m] or not on[j, m]: continue
+                    if not up[j, m] or not on[j, m] or (here[i, m] and not here[j, m]): continue
                     b2 = B[j, bi[j, m], side[j]]; q[0] = X[j, m] + b2[0]; q[1] = Y[j, m] + b2[1]; q[2] = X[j, m] + b2[2]; q[3] = Y[j, m] + b2[3]
                     if hit(p, q, 9., 3.): 
                         x = min(x, -60. if hit(p, q, 1., -2.) else -9.)
@@ -227,5 +244,5 @@ def lay(X, Y, on, ok, bi, r, w, here, land, near, stop, B, ns, ln, title, cap, s
                 for h in range(max(0, m - 6), min(M, m + 7)): T[k, h] += 1
 if __name__ == '__main__':
     part = int(sys.argv[1]); rounds = int(sys.argv[2]) if len(sys.argv) > 2 else 300; t0 = time.time(); S = Part(part); print('part', part, len(S.items), 'names', S.M, 'looks', round(time.time() - t0, 1), 's', flush=True)
-    order = sorted(range(len(S.items)), key=lambda i: S.items[i]['pr']); I = S.pack(order); side = np.zeros(len(I), int); up, sc = S.go(side, True); print('first', round(sc.sum(), 1), round(time.time() - t0, 1), 's', flush=True)
+    order = sorted(range(len(S.items)), key=lambda i: S.items[i]['pr']); I = S.pack(order); side = np.zeros(len(I), int); S.go(side, True); up, sc = S.go(side, True); print('first', round(sc.sum(), 1), round(time.time() - t0, 1), 's', flush=True)
     up, sc = names.better(S, I, side, rounds, t0); S.write(I, side, up, sc)

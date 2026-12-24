@@ -494,3 +494,4 @@ The drawing of the new Part 3 copy was stopped at 16:29 UTC (a quarter done): th
 210. (Part 1c, after Yekaterinoslav) "After pan away from yekotrinuslov, tchum hamoshav flashes out and I[n]"
      (The names again: 194. In the new plan T'CHUM HAMOSHAV must stay up through that pan.)
 211. (Part 1c, 1915-18) "Shouldnt Germany proper be darker than its occupation color? Also it should be German empire idiot"
+     (True: in 1915-18 the occupied land is a darker blue than Germany and a darker yellow than Austria. The name is changed: GERMAN EMPIRE, 1871 to 9 November 1918. The colors after the review: the country itself the stronger, what it holds a lighter shade of it; the same in 1812, 1939 and 1940.)
