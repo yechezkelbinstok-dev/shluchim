@@ -167,6 +167,11 @@ class Front:
             B = g('Romania', '1918-11-12') if who not in ('Lithuania', 'Latvia', 'Estonia') else None      # (Bessarabia: Romania's from 1918)
             u = B.intersection(g('Soviet', s.on)) if who == 'Bessarabia' else shapely.unary_union([g(*a) for a in A]) if who != 'Romania' else shapely.unary_union([g(who, s.on), B.intersection(g('Soviet', s.on))]); u = u.buffer(.6).buffer(-.6) if len(A) > 1 or who == 'Romania' else u; u = u.difference(B.difference(shapely.Polygon(np.stack(pc.ll2(np.array([25.5, 28.2, 28.2, 25.5]), np.array([49., 49., 47.9, 47.9]), 'east'), 1))) if key == 'Austria' else B) if B is not None and who not in ('Romania', 'Bessarabia') else u; s.w_[key] = at.path([[np.asarray(r.coords) for r in (p.exterior, *p.interiors)] for p in getattr(u, 'geoms', [u]) if p.geom_type == 'Polygon'])
         return s.w_[key]
+    def galicia(s):
+        if 'G' not in s.w_:
+            import shapely; g = lambda n, d: shapely.unary_union([shapely.make_valid(shapely.Polygon(p[0], p[1:])) for q in polys(n, d) for p in q]); u = g('Austria', '1918-10-29').intersection(g('Poland', '1921-04-10'))
+            s.w_['G'] = at.path([[np.asarray(r.coords) for r in (p.exterior, *p.interiors)] for p in getattr(u, 'geoms', [u]) if p.geom_type == 'Polygon'])
+        return s.w_['G']
     def at(s, f):
         t = s.t[f]
         if s.W is None or not A0 <= t < Z0: return []
@@ -175,6 +180,7 @@ class Front:
             import flow, pickle; q = pickle.load(open(f'{at.D}/fronts/flow_{s.clip}.pkl', 'rb')); assert q['key'] == flow.key(s.t), f'python3 flow.py {s.clip} first: the dates or the war have changed'; s.R = q['rings']
         H = dict(s.R[int(f)])
         if day('1918-11-20') <= t < day('1920-10-20'): p = skia.Path(); x, y = pc.ll2(np.array([22., 27, 27, 22]), np.array([50.8, 50.8, 48, 48]), 'east'); p.addPoly([skia.Point(float(a), float(b)) for a, b in zip(x, y)], True); o.append((co.COL['Soviet'], p, 'Red', .45, 1, None))    # (under the others: the Red Army in eastern Galicia in the summer of 1920, which was never Russia's; without it a strip past a front lies there without a colour)
+        if day('1918-10-27') <= t < day('1918-11-20'): o.append((co.colour('Austria', '1918-10-29'), s.galicia(), 'Red', .45, 1, None))      # (under the others too: Galicia keeps Austria's colour until Poland and the Ukraine have walked over it; the map's own states have nobody there from 11 November, which showed as a pale land with a red rim)
         for w in WHO:
             if w not in H or w == 'Romania' and t >= day('1918-12-15'): continue    # (by then the map's own borders have Bessarabia: they come in on 12 November, under this, so nothing flickers)
             p = skia.Path(); p.setFillType(skia.PathFillType.kEvenOdd); R = H[w]
