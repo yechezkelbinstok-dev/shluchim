@@ -253,3 +253,21 @@ year's borders; 3. the written plan of Part 3; 4. period railroads and roads, an
 - **Lines:** a trip keeps one line; it goes about two seconds after he arrives (film.trips), so no old lines when he sets out again (notes 32, 50).
   The waiting dot in Berlin is out (33); Brindisi and Le Havre have no name (35, 42); Alexandria is small (36); Teveria's dot is on the town.
 - clip.py CLIP FROM TO OUT.mp4 draws a stretch as a film (about 6 frames a second on 4 cores).
+
+## Owner, Dec 24 (about 00:55 UTC), after seeing the two test clips
+127. On the 1929 Eretz Yisroel clip: "I just looked at the Israel, and the way the city names are clipping in and out is beyond horrible."
+128. On the 1812 clip: "right before, as the French closed in on Liadi, the Russian Empire just weirdly clips in and out."
+   Both the same fault, everywhere in the film: names were hidden by a caption, by his line or by a neighbour and came back a moment later, changed sides,
+   or changed size, in the middle of the picture. Do: a name stands in one spot, on one side, for as long as its place is on the picture; it comes and goes
+   with the camera (over the picture's edge), and in the middle of the picture only slowly and only when the zoom changes; never back for a moment between
+   two captions. A check that lists every coming, going, side and size change in the middle of the picture is run on every clip before anything is sent.
+129. "You've made cities get bigger and smaller as he flees" and, in Eretz Yisroel, "there was this one random city you made really big and different fonts" (Teveria
+   and Meron, big only while he was there). "City clipping ... a problem that we already fixed so many rounds ago." Cause: the new renderer's name code was written
+   from scratch without the settled rules of the old one (journey/README.md, "Names"; HANDOFF.md, "Settled"). Now atlas/names.py follows them: size by a town's weight
+   for Chabad at the time ('tierk', 'town_tier' in the clip data), never by whether he is there; one look for as long as it is on the picture; in Eretz Yisroel only
+   Yerushalayim is bigger. Before any clip goes out: names_chk.py on it. Then every settled point in HANDOFF.md is to be checked against the new renderer.
+130. "why don't you have the tchum hamoshav from when Catherine established it?" The new renderer dropped it (clip data 'pale', label 'T’CHUM HAMOSHAV'). Settled earlier
+   (HANDOFF.md, "Settled"): never "Pale"; its line from the decree of 23 Dec 1791, growing with 1794, 1795, 1807, 1812; name at one spot in its middle. To be put back in
+   atlas/, together with a check of everything else in the old clip data the new renderer does not read ('tint_at', 'full_dates', 'marks', 'push', 'own', 'fills_add' ...).
+   Done Dec 24: atlas/tchum.py. Found on the way: OpenHistoricalMap's 1772 border follows today's Russia-Belarus border by Lubavitch, Rudnia and Velizh, which were in
+   Poland-Lithuania, and afterwards in Mogilev and Vitebsk provinces, inside the T'chum: to be corrected in countries.py PATCH.

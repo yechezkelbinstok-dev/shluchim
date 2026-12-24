@@ -53,7 +53,7 @@ def gem(n):
 MO = 'January February March April May June July August September October November December'.split()
 PLACE = {'Teveria': (35.541, 32.7885)}                                 # where the old film had a town's dot off the town
 THROUGH = {'mitteler_rebbe': {7: (8, 31.89, 51.05), 1: (8, 31.89, 51.05)}}   # Homel - Haditch and Haditch - Shklov go through Niezhin itself
-FRONTS = {'alter_rebbe': ['1812'], 'rashab': ['1915'], 'poland': ['1939']}
+FRONTS = {'alter_rebbe': ['1812'], 'rashab': ['1915'], 'poland': ['1939'], 'france': ['1940']}
 NONAME = {'Brindisi', 'Le Havre'}                                      # only where he changed ships: no name (the owner)
 SMALL = {'Alexandria'}
 class Film:
@@ -75,6 +75,7 @@ class Film:
             if n not in seen and n not in NONAME: seen.add(n); s.T.append((n, *km([x, y])[0], tier.get(n, 'town' if n in ('Vilna', 'Warsaw', 'Kiev') else 'town'), r))
         s.N = [(a, b, t, *pc.ll2(lo, la, area), sz, ls) for a, b, t, lo, la, sz, ls in co.NAMES];
         s.vis2 = [(g['fa'], g['fb'], *P) for o in s.C.get('others') or [] for g in o['segs'] if g['fb'] > g['fa'] for P in (g['pts'][0], g['pts'][-1])]
+        f_ = f'{at.D}/{area}/tchum.pkl'; s.tch = [(np.datetime64(q, 'ms').astype(np.int64), {k: at.path(v) for k, v in r.items()}) for q, r in pickle.load(open(f_, 'rb'))] if os.path.exists(f_) else []; s.tch += [(np.datetime64('1915-08-19', 'ms').astype(np.int64), None)] if s.tch else []
         import fronts as fr; s.fronts = [fr.Front(w, s.date) for w in FRONTS.get(clip, [])]
         t0 = __import__('time').time(); s.plan(); print('names planned', round(__import__('time').time() - t0, 1), flush=True)
     PACE, SEA, PAN = 240, 480, 300                                     # px a second on the picture: his dot on land, his dot over the ocean, the camera by itself
@@ -181,9 +182,9 @@ class Film:
         return s._st[n, lod]
     def whole(s, name, day, sc):                                       # all of a country's land on a day, as one outline
         s.state(day, sc); n = next(k for a, b, k in s.S if a <= day < b); p = skia.Path(); lod = at.level(s.area, sc)
-        if ('path', name, n, lod) not in s._own: [p.addPath(at.path(g)) for g in s._own[n, lod][name]]; s._own['path', name, n, lod] = p
+        if ('path', name, n, lod) not in s._own: [p.addPath(at.path(g)) for q in ((name,) if isinstance(name, str) else name) for g in s._own[n, lod][q]]; s._own['path', name, n, lod] = p
         return s._own['path', name, n, lod]
-    ST = {'place': ('s', 33, 7, .98), 'mid': ('s', 28, 4.6, .95), 'chabad': ('m', 26, 4.2, .9), 'town': ('r', 24, 3.4, .82)}; STEP = 6
+    ST = {'hq': ('s', 36, 7, .98), 'place': ('s', 31, 5.6, .97), 'mid': ('s', 28, 4.8, .95), 'chabad': ('m', 26, 4.2, .9), 'town': ('r', 24, 3.4, .82)}; STEP = 6
     def view(s, f):
         sc = s.sc[f]; r = s.cam[f, 3]; cx, cy = s.ck[f]; a, b = math.cos(r) * sc, math.sin(r) * sc; return lambda P: np.stack([960 + a * (P[..., 0] - cx) - b * (P[..., 1] - cy), 540 + b * (P[..., 0] - cx) + a * (P[..., 1] - cy)], -1)
     def caps(s, cap):                                                  # a caption's lines, as even as they come, never over 1560 px
@@ -196,59 +197,12 @@ class Film:
                 n += 1
             s._cap[t] = best
         return s._cap[t]
-    def kind(s, t, d, f=None):                                         # a stop of his is big while he is there, comes from it or goes to it (so with the others)
-        if f is not None and any(a - 60 <= f <= b + 150 and abs(t[1] - x) + abs(t[2] - y) < 12 for a, b, x, y in s.vis2): return 'place'
-        if t[3] != 'place': return t[3]
-        v = t[4]['visits']; g = next((g for g in s.C['legs'] if g['d0'] - 1e-6 <= d <= g['d1'] + 1e-6), None)
-        return 'place' if min(abs(q - d) for q in v) < 1 or (g and any(abs(q - e) < 1 for q in v for e in (g['d0'], g['d1']))) else 'chabad'
     def boxes(s, n, kd, X, Y):
         k, sz, dot, _ = s.ST[kd]; w = s._w.setdefault((n, kd), width(n, k, sz)); z = dot + 8
         return ((X + z, Y - sz * .5, X + z + w, Y + sz * .5), (X - z - w, Y - sz * .5, X - z, Y + sz * .5), (X - w / 2, Y - z - sz * .8, X + w / 2, Y - z), (X - w / 2, Y + z, X + w / 2, Y + z + sz * .8))
+    def w(s, t, k, sz, ls=0): return s._w.setdefault((t, k, sz, ls), width(t, k, sz, ls))
     def plan(s):
-        """where every name stands and when, worked out once for the clip: a name keeps its side as long as it can, and never comes for less than a second"""
-        N = len(s.date); F_ = list(range(0, N, s.STEP)) + [N - 1]; XY = np.array([[t[1], t[2]] for t in s.T]); CX = np.array([[n[3], n[4]] for n in s.N]).reshape(-1, 2); S_ = np.full((len(F_), len(s.T)), -1, np.int8); V = np.zeros((len(F_), len(s.N)), bool); was = {}; KD = {}
-        for j, f in enumerate(F_):
-            v = s.view(f); d = s.dist[f]; day = str(np.datetime64(int(s.date[f]), 'ms'))[:10]; T = [(40, 40, 480, 180)]; hit = lambda b, P=6: any(b[0] < q[2] + P and b[2] > q[0] - P and b[1] < q[3] + P and b[3] > q[1] - P for q in T)
-            cap = next((q for q in s.C['captions'] if q['f0'] <= f < q['f1']), None)
-            if cap: w, L = s.caps(cap); T.append((960 - w / 2 - 26, 1016 - (len(L) - 1) * 56 - 50, 960 + w / 2 + 26, 1080))
-            h = v(s.at_d(d)[0]); R = [P for P, *_ in s.lines(f)] + [P for o in s.rest(f) for P, _ in o[1]]; g = next((g for g in s.C['legs'] if g['d0'] <= d + 1 and d < g['d1'] - .5), None)
-            if g: R.append(s.path[(s.pd >= g['d0']) & (s.pd <= g['d1'])])       # (and the road ahead of him)
-            R += [g['pts'] for o in s.C.get('others') or [] for g in o['segs'] if g['fa'] - 30 <= f < g['fb']]
-            R = v(np.vstack([s.dense(P[s.thin(P, .5 / s.sc[f])], 9 / s.sc[f]) for P in R])) if R else np.zeros((0, 2)); R = R[(R[:, 0] > 0) & (R[:, 0] < 1920) & (R[:, 1] > 0) & (R[:, 1] < 1080)]; p = v(XY); xy = v(CX); q_ = CX
-            for i, (a, b, t, _, _, sz, ls) in enumerate(s.N):
-                if not a <= day < b: continue
-                q = t.split('\n'); w = max(width(x, 'm', sz, ls) for x in q); hh = sz * 1.35 * len(q); X, Y = xy[i]; e = 40 if not V[j - 1, i] or j == 0 else 14; bx = (X - w / 2, Y - hh / 2, X + w / 2, Y + hh / 2)
-                if bx[0] > e and bx[2] < 1920 - e and bx[1] > e and bx[3] < 1080 - e and not hit(bx, 8): V[j, i] = True; T.append((bx[0], Y - hh * .4, bx[2], Y + hh * .4))
-            order = {'place': 0, 'mid': 1, 'chabad': 2, 'town': 3}; kd = [s.kind(t, d, f) for t in s.T]; vis = [i for i in range(len(s.T)) if 26 < p[i, 0] < 1894 and 26 < p[i, 1] < 1054]; vis.sort(key=lambda i: (order[kd[i]], 0 if s.T[i][3] == 'place' else 1, s.T[i][4].get('imp', 99) if s.T[i][3] == 'place' else 0, 0 if i in was else 1, s.T[i][4] if isinstance(s.T[i][4], int) else 0)); T.append((h[0] - 9, h[1] - 9, h[0] + 9, h[1] + 9))
-            for i in vis:
-                if order[kd[i]] < 3: T.append((*(p[i] - 5), *(p[i] + 5)))
-            now = {}
-            for i in vis:
-                X, Y = p[i]; o = s.ST[kd[i]][2]; dotb = (X - o, Y - o, X + o, Y + o)
-                if order[kd[i]] == 3 and hit(dotb, 2): continue
-                B = s.boxes(s.T[i][0], kd[i], X, Y); seq = [was[i]] + [q for q in range(4) if q != was[i]] if i in was else range(4); own = (*(p[i] - 5), *(p[i] + 5))
-                on = [int(((R[:, 0] > b[0] - 5) & (R[:, 0] < b[2] + 5) & (R[:, 1] > b[1] - 4) & (R[:, 1] < b[3] + 4)).sum()) if len(R) else 0 for b in B]; been = kd[i] == 'place' or (s.T[i][3] == 'place' and len(R) and np.hypot(*(R - p[i]).T).min() < 14)
-                if been: seq = sorted(seq, key=lambda q: (on[q] > 3, on[q] > 0 and not (i in was and was[i] == q), on[q]))   # (off his road where it can be; a stop on the way on the picture always has its name)
-                for q in seq:
-                    b = B[q]
-                    if b[0] < 20 or b[2] > 1900 or b[1] < 20 or b[3] > 1060 or any(b[0] < t[2] + 5 and b[2] > t[0] - 5 and b[1] < t[3] + 5 and b[3] > t[1] - 5 for t in T if t != own and not (been and t[2] - t[0] <= 19)): continue
-                    if not been and on[q]: continue
-                    now[i] = q; T += [b, dotb]; break
-            was = now
-            for i, q in now.items(): S_[j, i] = q
-        def runs_(x):
-            o = []; a = 0
-            for j in range(1, len(x) + 1):
-                if j == len(x) or x[j] != x[a]: o.append([a, j, x[a]]); a = j
-            return o
-        s.P, s.PC = {}, {}
-        for i in range(len(s.T)):                                       # runs of one side: (from, to, side) in frames; blinks left out
-            r = [q for q in runs_(S_[:, i]) if q[2] >= 0]
-            for a, b, q in r:
-                if b - a >= 10 or a == 0 or s.T[i][3] == 'place': s.P.setdefault(i, []).append((F_[a] if a else -99, F_[min(b, len(F_) - 1)] if b < len(F_) else N + 99, q))
-        for i in range(len(s.N)):
-            for a, b, q in runs_(V[:, i]):
-                if q and (b - a >= 10 or a == 0): s.PC.setdefault(i, []).append((F_[a] if a else -99, F_[min(b, len(F_) - 1)] if b < len(F_) else N + 99))
+        import names; names.plan(s)
     @staticmethod
     def dense(P, step):
         q = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]; k = np.linspace(0, q[-1], max(2, int(q[-1] / step) + 1)); return np.stack([np.interp(k, q, P[:, i]) for i in (0, 1)], 1)
@@ -267,6 +221,13 @@ class Film:
         scr = lambda p: (W / 2 + co_ * (p[0] - cx) - si_ * (p[1] - cy), H / 2 + si_ * (p[0] - cx) + co_ * (p[1] - cy)); d = s.dist[f]; here, hi = s.at_d(d) if len(s.pd) > 1 else (s.path[0], 0)
         def over(c, M, sc_):
             c.resetMatrix(); cap = next((q for q in C['captions'] if q['f0'] <= f < q['f1']), None); fade = lambda a, b: ease((f - a) / 21) * ease((b - f) / 21); X, Y = scr(here)
+            # the T'chum HaMoshav (tchum.py): a warm line with a soft band inside it; when a decree widens it, the old line gives way to the new
+            if s.tch:
+                q = np.searchsorted([t for t, _ in s.tch], s.date[np.clip(np.arange(f - 40, f + 41, 2), 0, len(s.date) - 1)], 'right') - 1
+                for i, m in zip(*np.unique(q, return_counts=True)):
+                    if i < 0 or s.tch[i][1] is None: continue
+                    p = s.tch[i][1][at.level(s.area, sc)]; al = m / len(q); st = lambda a, w: skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, Color=skia.ColorSetARGB(round(255 * a * al), 168, 104, 16), StrokeWidth=w / sc, StrokeJoin=skia.Paint.kRound_Join)
+                    c.save(); c.concat(M); c.clipPath(s.a.lod(s.a.land, sc), skia.ClipOp.kIntersect, True); c.save(); c.clipPath(p, skia.ClipOp.kIntersect, True); c.drawPath(p, st(.10, 34)); c.drawPath(p, st(.12, 18)); c.restore(); c.drawPath(p, st(.8, 2.6)); c.restore()
             # the way so far (one line for each trip, gone soon after he arrives), and the others' ways
             def way(P, mode, col, a):
                 P = P[s.thin(P, .3 / sc)]; Q = np.stack([W / 2 + co_ * (P[:, 0] - cx) - si_ * (P[:, 1] - cy), H / 2 + si_ * (P[:, 0] - cx) + co_ * (P[:, 1] - cy)], 1); p = skia.Path(); p.addPoly([skia.Point(float(x), float(y)) for x, y in Q], False)
@@ -279,18 +240,27 @@ class Film:
             for _, L, col, a, _ in others:
                 for P, b in L: way(P, 'rail', col, a * b)
             for P, m, col, a in s.lines(f): way(P, m, col, a)
+            # the names (names.py): each in its one spot; under the date or a caption, which it only ever slides past, it dims
+            import names; tx = [((40, 40, 480, 180), 1)] + ([((960 - s.caps(cap)[0] / 2 - 22, 1016 - (len(s.caps(cap)[1]) - 1) * 56 - 44, 960 + s.caps(cap)[0] / 2 + 22, 1090), ease((f - cap['f0']) / 30) * ease((cap['f1'] - f) / 30))] if cap else [])
+            def dim(b):
+                a = 1
+                for t, k in tx: q = math.hypot(max(t[0] - b[2], b[0] - t[2], 0), max(t[1] - b[3], b[1] - t[3], 0)); a *= 1 - k * (1 - min(1, q / 12))
+                return a
+            show = lambda R: next(((q, k, (ease((f - a) / names.FADE) if sa else 1) * (ease((b - f) / names.FADE) if sb else 1)) for a, b, q, k, sa, sb in R if a <= f < b), None)
             for i, R in s.PC.items():                                   # the countries: one place each
-                a = max(fade(*q) for q in R)
-                if a > .01:
-                    _, _, t, x, y, sz, ls = s.N[i]; X0, Y0 = scr((x, y)); q = t.split('\n')
-                    for j, v in enumerate(q): text(c, v, X0, Y0 + (j - (len(q) - 1) / 2) * sz * 1.35 + sz * .36, 'm', sz, skia.ColorSetARGB(180, 48, 40, 36), a, ls, 'c', .8, 8)
+                r = show(R)
+                if r:
+                    _, _, t, x, y, sz, ls = s.N[i]; X0, Y0 = scr((x, y)); q = t.split('\n'); w = max(s.w(v, 'm', sz, ls) for v in q); h = sz * 1.35 * len(q); al = r[2] * dim((X0 - w / 2, Y0 - h / 2, X0 + w / 2, Y0 + h / 2))
+                    if al > .01:
+                        tch = t.startswith('T’CHUM'); [text(c, v, X0, Y0 + (j - (len(q) - 1) / 2) * sz * 1.35 + sz * .36, 'i' if tch else 'm', sz, skia.ColorSetARGB(225, 134, 80, 10) if tch else skia.ColorSetARGB(180, 48, 40, 36), al, ls, 'c', .8, 8) for j, v in enumerate(q)]   # (the T'chum is no country: its own colour)
             for i, R in s.P.items():
-                for a, b, q in R:
-                    al = fade(a, b)
-                    if al < .01: continue
-                    n, x, y = s.T[i][:3]; kd = s.kind(s.T[i], d, f); k, sz, dot, o = s.ST[kd]; X0, Y0 = scr((x, y)); bx = s.boxes(n, kd, X0, Y0)[q]
-                    c.drawCircle(X0, Y0, dot, skia.Paint(AntiAlias=True, Color=skia.ColorSetARGB(int(255 * al), 251, 249, 244))); c.drawCircle(X0, Y0, dot * .68, skia.Paint(AntiAlias=True, Color=skia.ColorSetARGB(int(225 * al), 33, 29, 26)))
-                    text(c, n, (bx[0], bx[2], (bx[0] + bx[2]) / 2, (bx[0] + bx[2]) / 2)[q], (Y0 + sz * .34, Y0 + sz * .34, bx[3] - sz * .1, bx[3])[q], k, sz, INK, al * o, 0, 'lrcc'[q], .92, 9)
+                r = show(R)
+                if not r: continue
+                q, kd, al = r; n, x, y = s.T[i][:3]; k, sz, dot, o = s.ST[kd]; X0, Y0 = scr((x, y)); bx = s.boxes(n, kd, X0, Y0)[q]
+                if bx[2] < -40 or bx[0] > W + 40 or bx[3] < -40 or bx[1] > H + 40: continue
+                a2 = al * dim(bx); al *= dim((X0 - 5, Y0 - 5, X0 + 5, Y0 + 5))
+                if al > .01: c.drawCircle(X0, Y0, dot, skia.Paint(AntiAlias=True, Color=skia.ColorSetARGB(int(255 * al), 251, 249, 244))); c.drawCircle(X0, Y0, dot * .68, skia.Paint(AntiAlias=True, Color=skia.ColorSetARGB(int(225 * al), 33, 29, 26)))
+                if a2 > .01: text(c, n, (bx[0], bx[2], (bx[0] + bx[2]) / 2, (bx[0] + bx[2]) / 2)[q], (Y0 + sz * .34, Y0 + sz * .34, bx[3] - sz * .1, bx[3])[q], k, sz, INK, a2 * o, 0, 'lrcc'[q], .92, 9)
             for p, _, col, a, no in others:
                 X, Y = scr(p)
                 if no or np.hypot(X - scr(here)[0], Y - scr(here)[1]) < 1: continue

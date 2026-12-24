@@ -1,0 +1,145 @@
+# Which names are on the map, where and when. One rule: a name is on the map for the whole time its place is on the picture, in one spot, on one side of its
+# dot, at one size, or it is not there at all. It comes in and goes out over the picture's edge with the map. In the middle of the picture it may only come or go
+# while the camera is really zooming (slowly, once), or when the country itself begins or ends. A name that a caption would cover for more than a moment is
+# left off that whole stretch, so nothing pops back between two captions. His stops come first, then the countries, then the towns by weight.
+import math, numpy as np
+STRICT = 1                                                              # who may come or go in the middle of the picture during a zoom: 0 all, 1 not the plain towns, 2 only his stops of the moment
+EARLY = {'Haditch': '1812-12-15'}                                        # a town of no weight for Chabad until a day
+STEP, FADE = 6, 48                                                     # frames between looks; frames a name takes to come in the middle of the picture
+class Item: pass
+def looks(F):
+    """how the camera stands at each look: (frames, to-screen for points, zooming?)"""
+    N = len(F.date); fr = np.r_[np.arange(0, N - 1, STEP), N - 1]; sc, r = F.sc[fr], F.cam[fr, 3]; ck = F.ck[fr]; a, b = np.cos(r) * sc, np.sin(r) * sc
+    def scr(x, y): return 960 + a * (x - ck[:, 0]) - b * (y - ck[:, 1]), 540 + b * (x - ck[:, 0]) + a * (y - ck[:, 1])
+    ls = np.log(F.sc); rate = np.zeros(N); rate[10:-10] = np.abs(ls[20:] - ls[:-20]) * 3; z = rate > .07     # (more than 7% a second)
+    i = 0; big = np.zeros(N, bool)
+    while i < N:                                                       # (only a real zoom: by a quarter or more)
+        if z[i]:
+            j = i
+            while j < N and z[j]: j += 1
+            if abs(ls[min(j, N - 1)] - ls[i]) > .22: big[i:j] = True
+            i = j
+        else: i += 1
+    return fr, scr, big[fr]
+def runs(x):
+    d = np.diff(np.r_[0, x.astype(np.int8), 0]); return list(zip(np.nonzero(d == 1)[0], np.nonzero(d == -1)[0]))
+def tier(F, t, day):
+    """the look of a town's name: by its weight for Chabad at the time, never by whether he is there just then"""
+    if t[3] != 'place': return t[3]
+    p = t[4]; k = None
+    for d, v in (F.C.get('tierk') or {}).get(p['name'], []):
+        if d[:10] <= day: k = v
+    for x0, y0, x1, y1, v in F.C.get('name_zone') or []:
+        if x0 < p['xy'][0] < x1 and y0 < p['xy'][1] < y1 and p['name'] not in (F.C.get('name_full') or []) and (k or 1) <= 1: return 'chabad'
+    if k is None and p.get('small') or day < EARLY.get(p['name'], ''): return 'town'   # (a stop on the way that meant nothing to Chabad then looks like any town, Piena too: settled)
+    return 'hq' if k and k > 1.1 else 'mid' if k and k < .95 else 'place'
+def plan(F, carry=None):
+    """F.P: town -> [(from, to, side, look, comes slowly?, goes slowly?)], F.PC the same for the countries (side 0)"""
+    fr, scr, zoom = looks(F); M = len(fr); N = len(F.date); days = [str(np.datetime64(int(F.date[f]), 'ms'))[:10] for f in fr]; F.lost = []
+    # ---- the date's corner and the captions
+    title = np.array([40., 40., 480., 180.]); cap = np.full((M, 4), np.nan)
+    for q in F.C['captions']:
+        w, L = F.caps(q); m = (fr >= q['f0']) & (fr < q['f1']); cap[m] = (960 - w / 2 - 22, 1016 - (len(L) - 1) * 56 - 44, 960 + w / 2 + 22, 1090)
+    # ---- the lines on the picture at each look, as points a few px apart
+    R = []
+    for j, f in enumerate(fr):
+        d = F.dist[f]; o = [P for P, *_ in F.lines(f)] + [P for q in F.rest(f) for P, _ in q[1]]; g = next((g for g in F.C['legs'] if g['d0'] <= d + 1 and d < g['d1'] - .5), None)
+        if g: o.append(F.path[(F.pd >= g['d0']) & (F.pd <= g['d1'])])
+        o += [g['pts'] for q in F.C.get('others') or [] for g in q['segs'] if g['fa'] - 30 <= f < g['fb']]
+        if o: p = F.view(f)(np.vstack([F.dense(P[F.thin(P, .5 / F.sc[f])], 9 / F.sc[f]) for P in o])); p = p[(p[:, 0] > -200) & (p[:, 0] < 2120) & (p[:, 1] > -60) & (p[:, 1] < 1140)]
+        else: p = np.zeros((0, 2))
+        R.append(p)
+    def online(B, a):                                                  # looks at which a box has a line through it
+        o = np.zeros(len(B), bool)
+        for k in range(len(B)):
+            p = R[a + k]
+            if len(p): b = B[k]; o[k] = ((p[:, 0] > b[0] - 5) & (p[:, 0] < b[2] + 5) & (p[:, 1] > b[1] - 4) & (p[:, 1] < b[3] + 4)).any()
+        return o
+    done = []                                                          # what stands already: (first look, last look, boxes, dots or None, name)
+    def clash(B, a, dot=None):
+        o = np.zeros(len(B), bool); b = a + len(B)
+        for x, y, Q, D, _ in done:
+            u, v = max(a, x), min(b, y)
+            if u >= v: continue
+            p, q = B[u - a:v - a], Q[u - x:v - x]
+            if p[:, 0].min() > q[:, 2].max() + 5 or p[:, 2].max() < q[:, 0].min() - 5 or p[:, 1].min() > q[:, 3].max() + 5 or p[:, 3].max() < q[:, 1].min() - 5: hit = False
+            else: hit = (p[:, 0] < q[:, 2] + 5) & (p[:, 2] > q[:, 0] - 5) & (p[:, 1] < q[:, 3] + 3) & (p[:, 3] > q[:, 1] - 3)
+            if dot is not None: e = dot[u - a:v - a]; hit = hit | ((e[:, 0] < q[:, 2] + 3) & (e[:, 2] > q[:, 0] - 3) & (e[:, 1] < q[:, 3]) & (e[:, 3] > q[:, 1]))
+            if D is not None: e = D[u - x:v - x]; hit = hit | ((p[:, 0] < e[:, 2] + 1) & (p[:, 2] > e[:, 0] - 1) & (p[:, 1] < e[:, 3]) & (p[:, 3] > e[:, 1]))
+            o[u - a:v - a] |= hit
+        return o
+    def faults(B, a, X, Y, stop, line=True):
+        """looks at which a name in these boxes would be wrong: on another, on a line, cut off at rest, or long under the date or a caption"""
+        n = len(B); see = (B[:, 0] < 1920) & (B[:, 2] > 0) & (B[:, 1] < 1080) & (B[:, 3] > 0); v = np.hypot(np.gradient(X), np.gradient(Y)) * 60 / STEP if n > 2 else np.zeros(n)
+        cut = see & ((B[:, 0] < 10) | (B[:, 2] > 1910) | (B[:, 1] < 8) | (B[:, 3] > 1072)); bad = cut & (v < 45); most = int((150 if stop else 75) / STEP)
+        for q in runs(cut & ~bad):                                     # (sliding in or out is fine; half in and back again is not)
+            if q[1] - q[0] > 240 / STEP: bad[q[0]:q[1]] = True
+        for T in (np.broadcast_to(title, (n, 4)), cap[a:a + n]):
+            with np.errstate(invalid='ignore'): h = see & (B[:, 0] < T[:, 2] + 13) & (B[:, 2] > T[:, 0] - 13) & (B[:, 1] < T[:, 3] + 13) & (B[:, 3] > T[:, 1] - 13)
+            for q in runs(h):
+                if q[1] - q[0] > most or (v[q[0]:q[1]] < 45).any(): bad[q[0]:q[1]] = True
+        return see, bad
+    def windows(see, bad, a, first, last, born=False, dies=False, strict=False):
+        """the stretches a name may stand: they begin and end off the picture, in a real zoom, or at the clip's own ends"""
+        n = len(see); z = zoom[a:a + n] & (not strict); o = []
+        for x, y in runs(~bad):
+            sx = sy = False
+            if x > 0 or (a == 0 and not first) or (a > 0 and see[0] and not born):
+                if see[max(x - 1, 0)] or x == 0:
+                    if not born or x > 0:
+                        k = x
+                        while k < y and see[k] and not z[k]: k += 1
+                        sx = k < y and bool(see[k]); x = k
+            if born and x == 0 and see[0]: sx = True
+            if y < n or (not last and see[n - 1]) or dies:
+                if y < n and (see[min(y, n - 1)] or see[y - 1]) or (y == n and see[n - 1] and a + n < M and not dies):
+                    k = y
+                    while k > x and see[k - 1] and not z[k - 1]: k -= 1
+                    sy = k > x and bool(see[k - 1]); y = k
+                elif dies and y == n and see[n - 1]: sy = True
+            if y <= x: continue
+            on = int(see[x:y].sum())
+            if on * STEP < (240 if sx or sy else 40): continue
+            o.append((x, y, sx, sy, on))
+        return o
+    F.P, F.PC = {}, {}; carry = carry or {}
+    # ---- every stretch of every town on or near the picture
+    its = []; tf = {(F.C.get('rename') or {}).get(k, k): v for k, v in (F.C.get('town_from') or {}).items()}
+    vis = [(F.C['legs'][0]['d0'] if F.C['legs'] else 0)]
+    for i, t in enumerate(F.T):
+        X, Y = scr(t[1], t[2]); near = (X > -330) & (X < 2250) & (Y > -70) & (Y < 1150); v = tf.get(t[0])
+        if v is not None and t[3] != 'place':
+            if v < 0: continue
+            if v > 0: near &= fr >= F.to(v)
+        for a, b in runs(near):
+            if not ((X[a:b] > 0) & (X[a:b] < 1920) & (Y[a:b] > 0) & (Y[a:b] < 1080)).any(): continue
+            q = Item(); q.i, q.a, q.b, q.X, q.Y, q.t = i, a, b, X[a:b], Y[a:b], t; q.k = tier(F, t, days[(a + b) // 2]); on = (q.X > 0) & (q.X < 1920) & (q.Y > 0) & (q.Y < 1080); q.on = int(on.sum()); q.stop = False
+            q.late = v is not None and v > 0 and t[3] != 'place' and a == int(np.searchsorted(fr, F.to(v)))
+            if t[3] == 'place':
+                d = F.dist[fr[a:b]]; lo, hi = d[on].min() - 1, d[on].max() + 1; q.stop = any(lo <= w <= hi for w in t[4]['visits'])
+            q.stop = q.stop or any(f0 - 60 <= fr[b - 1] and f1 + 60 >= fr[a] and abs(t[1] - x) + abs(t[2] - y) < 12 for f0, f1, x, y in F.vis2)
+            q.o = (0 if q.stop else 2, {'hq': 0, 'place': 1, 'mid': 1, 'chabad': 2, 'town': 3}[q.k], 0 if t[3] == 'place' else 1, 0 if t[0] in carry and a == 0 else 1, t[4].get('imp', 99) if t[3] == 'place' else t[4] if isinstance(t[4], (int, float)) else 9, -q.on); its.append(q)
+    for i, (d0, d1, txt, x, y, sz, ls) in enumerate(F.N):
+        X, Y = scr(x, y); L = txt.split('\n'); w = max(F.w(v, 'm', sz, ls) for v in L); h = sz * 1.35 * len(L) - sz * .2; ok = np.array([d0 <= d < d1 for d in days]); near = ok & (X > -w / 2 - 60) & (X < 1920 + w / 2 + 60) & (Y > -h) & (Y < 1080 + h)
+        for a, b in runs(near):
+            q = Item(); q.i, q.a, q.b, q.X, q.Y, q.t, q.k, q.stop = i, a, b, X[a:b], Y[a:b], (txt,), 'land', False; q.box = np.stack([q.X - w / 2, q.Y - h / 2, q.X + w / 2, q.Y + h / 2], 1); q.born = a > 0 and not ok[a - 1]; q.dies = b < M and not ok[b]; q.o = (1, 0, 0, 0, -sz, 0); its.append(q)
+    its.sort(key=lambda q: q.o)
+    for q in its:
+        first, last = q.a == 0 and (not carry or q.t[0] in carry), q.b == M
+        if q.k == 'land':
+            see, bad = faults(q.box, q.a, q.X, q.Y, False); bad |= see & clash(q.box, q.a)
+            for x, y, sx, sy, on in windows(see, bad, q.a, first, last, q.born, q.dies, strict=STRICT > 1): F.PC.setdefault(q.i, []).append((int(fr[q.a + x]) if q.a + x else -99, int(fr[min(q.a + y, M - 1)]) if q.a + y < M else N + 99, 0, 'land', sx, sy)); done.append((q.a + x, q.a + y, q.box[x:y], None, q.t[0]))
+            continue
+        o = F.ST[q.k][2] + 1; D = np.stack([q.X - o, q.Y - o, q.X + o, q.Y + o], 1); best = None
+        for side in range(4):
+            B = np.stack(F.boxes(q.t[0], q.k, q.X, q.Y)[side], 1); see, bad = faults(B, q.a, q.X, q.Y, q.stop); see = see | ((q.X > 0) & (q.X < 1920) & (q.Y > 0) & (q.Y < 1080)); c = see & clash(B, q.a, D); ln = online(B, q.a) & see
+            if not q.stop: c = c | ln
+            W = windows(see, bad | c, q.a, first, last, q.late, strict=not q.stop and (STRICT > 1 or STRICT and q.k == 'town')); on = sum(w[4] for w in W); score = (on - (1.0 * sum(int(ln[x:y].sum()) for x, y, *_ in W) if q.stop else 0) + (.15 * on if carry.get(q.t[0]) == side and q.a == 0 else 0) + (.25 * on if any(w[2] == side for w in F.P.get(q.i, ())) else 0) - side * .02 * on, )
+            if on and (best is None or score > best[0]): best = (score, side, W, B)
+            if q.stop: q.alt = getattr(q, 'alt', []) + [(int((see & (bad | c)).sum()) + .5 * int(ln.sum()), side, B, see)]
+        if best is None:
+            if q.stop: F.lost.append((q.t[0], int(fr[q.a]), int(fr[q.b - 1]), min(q.alt)[0]))
+            continue
+        _, side, W, B = best
+        for x, y, sx, sy, on in W: F.P.setdefault(q.i, []).append((int(fr[q.a + x]) if q.a + x else -99, int(fr[min(q.a + y, M - 1)]) if q.a + y < M else N + 99, side, q.k, sx, sy)); done.append((q.a + x, q.a + y, B[x:y], D[x:y], q.t[0]))
+    F.last = {F.T[i][0]: r[-1][2] for i, r in F.P.items() if r[-1][1] > N} | {F.N[i][2]: 0 for i, r in F.PC.items() if r[-1][1] > N}

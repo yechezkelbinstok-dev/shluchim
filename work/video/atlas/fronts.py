@@ -55,7 +55,7 @@ def years1812():
     for i in range(len(B) - 2, -1, -1): B[i] = (B[i][0], B[i][1] | B[i + 1][1])
     Tout = -between([(-t, m) for t, m in B[::-1]], seed); Tout = gf(spread(np.where(LIM, Tout, np.inf)), 14 / ST)
     inside = gf(np.where(LIM, edt(LIM), -edt(~LIM)) * ST, 10 / ST)
-    R = rail.Rail(at.D + '/../gare', '1812-06-01', (19, 51, 40, 59)); C = json.load(open(at.D + '/../jw/design/out/alter_rebbe_clip.json')); import film; film.at.Atlas = lambda a: None; film.Film.plan = lambda s: None; F = film.Film('alter_rebbe'); g = C['legs']
+    R = rail.Rail(at.D + '/../gare', '1812-06-01', (19, 51, 40, 59)); C = json.load(open(at.D + '/../jw/design/out/alter_rebbe_clip.json')); import film; film.at.Atlas = lambda a: None; film.Film.plan = lambda s: None; film.FRONTS = {}; F = film.Film('alter_rebbe'); g = C['legs']
     his = F.path[(F.pd >= g[18]['d0'] - 1e-6) & (F.pd <= g[23]['d1'])]; lo, la = pc.tr('east')[1].transform(his[:, 0] * 1000, -his[:, 1] * 1000); his = np.stack([lo, la], 1); msk = int(np.argmin(rail.km(his, np.array([37.62, 55.75])))); his = his[:msk + 1]
     road = lambda *q: np.concatenate([R.ride([a, b])[0] for a, b in zip(q, q[1:])])
     def dated(P, K): i = [int(np.argmin(rail.km(P, np.array(q[:2])))) for q in K]; s = np.r_[0, np.cumsum(rail.km(P[1:], P[:-1]))]; return s, i
@@ -86,7 +86,8 @@ def zone(G, name, frame):
     xx, yy = np.meshgrid(np.arange(G.W) * ST + G.x0, np.arange(G.H) * ST + G.y0); lo, la = pc.tr(G.area)[1].transform(xx * 1000, -yy * 1000); T = Transformer.from_crs('EPSG:4326', S['proj'], always_xy=True); xc, yc = T.transform(*S['center']); k = S['k'] / 1000; x, y = T.transform(lo, la); off = z.get('off', [0, 0])
     X = np.round((S['W'] / 2 + (x - xc) * k - off[0]) * R).astype(int); Y = np.round((S['H'] / 2 - (y - yc) * k - off[1]) * R).astype(int); ok = (X >= 0) & (X < W) & (Y >= 0) & (Y < H); X, Y = X.clip(0, W - 1), Y.clip(0, H - 1); d0 = day(z['day0']) - .5
     g = lambda a, o: np.where(ok, a[Y, X], o); return g(s0, 255), [(np.where(g(t[i], 0) > 0, d0 + g(t[i], 0) / 100., np.inf), g(v[i], 255)) for i in range(3)], ok
-def land(G, day_, *names):                                              # countries of a day as a mask
+def land(G, day_, *names):
+    names = [q for n in names for q in ((n,) if isinstance(n, str) else n)]                                              # countries of a day as a mask
     import pickle; D = f'{at.D}/{G.area}/states/'; n = next(k for a, b, k in json.load(open(D + 'states.json')) if a <= day_ < b); o = pickle.load(open(D + n + '.pkl', 'rb'))['fills'][{'east': 2.6, 'west': 3.2}[G.area]]; m = np.zeros((G.H, G.W), np.uint8)
     for k, g in o:
         if k in names:
@@ -133,11 +134,30 @@ def held1939(Z, t):
     end = day('1939-10-05T12:00'); k = np.clip((end - t) / 3., 0, 1); any_ = gf(np.clip(t - Z['Tin'], -8, 8), 5 / ST); r = gf(np.clip(smin(smin(t - Z['Sin'], np.clip(Z['Sout'] - t, -60, 60), .6), np.clip(Z['reach'] / 6, -60, 60), .6), -8, 8), 5 / ST)
     if k < 1: r = np.where(t - Z['Sin'] > 0, r * k + np.clip(Z['line'] / 4, -8, 8) * (1 - k), r)
     return [(any_, 'Germany', 'Poland'), (np.minimum(any_ + .5, r), 'Soviet Union', 'Poland')]
+def years1940():
+    from shapely.geometry import shape as shp; from shapely.ops import linemerge
+    G = Grid(-5.6, 42.0, 8.6, 54.0, 'west'); on = '1940-05-09'; FR = land(G, on, 'France'); L = FR | land(G, on, 'Belgium', 'Netherlands', 'Luxembourg'); s0, ch, ok = zone(G, 'zones1940_d', 'w1940fr'); end = day('1940-07-08'); g = lambda v: np.isin(v, (1, 3, 4))
+    T = np.full(L.shape, np.inf); To = T.copy(); cur = np.where(s0 == 255, 0, s0)
+    for t, v in ch: f = np.isfinite(t) & (v != 255) & (v != cur); T = np.where(f & g(v), np.minimum(T, t), T); To = np.where(f & g(cur) & ~g(v), t, np.where(f & g(v), np.inf, To)); cur = np.where(f, v, cur)
+    known = L & ok & (s0 != 255); fin = g(cur) & known; i = tuple(edt(~known, return_distances=False, return_indices=True)); T, To, fin = T[i], To[i], fin[i]
+    # the line drawn by the armistice, from its own survey
+    ln = shp(json.load(open(at.D + '/../jw/film/demarcation_1940.geojson'))['features'][0]['geometry']); ln = linemerge(ln) if ln.geom_type != 'LineString' else ln; q = G.px(np.array(ln.coords)[:, :2]); w = np.zeros((G.H, G.W), np.uint8)
+    u = lambda a, b: a + (a - b) / max(np.hypot(*(a - b)), 1e-6) * 60; q = np.vstack([u(q[0], q[min(len(q) - 1, 40)]), q, u(q[-1], q[-min(len(q), 40)])]); cv2.polylines(w, [np.round(q * 16).astype(np.int32)], False, 1, 1, cv2.LINE_8, 4)
+    _, lab = cv2.connectedComponents(((w == 0) & (FR | (edt(~FR) < 12))).astype(np.uint8), connectivity=4); OC = np.zeros_like(FR)
+    for a, b in ((2.352, 48.857), (-0.579, 44.838), (-1.4, 43.6), (7.6, 48.4), (3.0, 50.6), (-4.2, 48.3)): x, y = G.px([(a, b)])[0].astype(int); OC |= lab == lab[y, x]
+    free = [lab[tuple(G.px([p])[0].astype(int)[::-1])] for p in ((4.835, 45.76), (1.444, 43.6), (3.426, 46.128))]; print('occupied', round(OC[FR].mean(), 3), 'free parts apart', not any(OC[tuple(G.px([p])[0].astype(int)[::-1])] for p in ((4.835, 45.76), (1.444, 43.6), (3.426, 46.128)))); OC = OC | w.astype(bool) & (edt(~OC) < 3) | (L & ~FR)
+    d = sd(np.where(L, OC, edt(~(L & OC)) < edt(~(L & ~OC)))); reach = np.isfinite(T); lim = gf(np.minimum(sd(reach | (d > 0)), 80), 7 / ST); To = np.where(reach & (d <= 0) & ~np.isfinite(To), end - 2, To); To = np.where(d > 0, np.inf, To); Q = smooth(np.minimum(To, end - .5) + np.where(np.isfinite(To), 0, np.inf), 10)
+    late = (d > 0) & ~reach; T = np.where(late, day('1940-06-26'), T); return G, dict(Tin=smooth(T, 9), Tout=np.where(d > 0, np.maximum(Q, end + d * .1), np.minimum(Q, end + d * .1)), reach=lim, line=d), []
+def held1940(Z, t):
+    end = day('1940-07-08'); k = np.clip((end - t) / 8., 0, 1); a = gf(np.clip(smin(smin(t - Z['Tin'], np.clip(Z['Tout'] - t, -60, 60), .5), np.clip(Z['reach'] / 6, -60, 60), .5), -8, 8), 5 / ST)
+    if k < 1: a = np.where(t - Z['Tin'] > 0, a * k + np.clip(Z['line'] / 4, -8, 8) * (1 - k), a)
+    return [(a, 'Germany', ('France', 'Belgium', 'Netherlands', 'Luxembourg'))]
 class Front:
     """one front in a clip: its outlines on every frame, and an even pace (the ground changing hands a frame changes gently, the front's own clock running a little before or behind the date)"""
     TINT = {'France': '#9fb4ea', 'Germany': '#a9bfe6', 'Austria': '#ecd08a', 'Russia': '#b9d2ac', 'Soviet Union': '#e0a9a4'}
     WARS = {'1812': dict(make=years1812, held=lambda Z, t: [(held1812(Z, t), 'France', 'Russian Empire')], on='1812-07-05', ends=('1812-06-23T21:00', '1812-12-28')),
             '1939': dict(make=years1939, held=held1939, on='1939-08-30', ends=('1939-08-31T20:00', '1939-10-05T12:00'), dark=.45, tint={'Germany': '#c9d7ec', 'Soviet Union': '#b9d2ac'}),
+            '1940': dict(make=years1940, held=held1940, on='1940-05-09', ends=('1940-05-10T03:00', '1940-07-08'), dark=.45, tint={'Germany': '#c9d7ec'}, stay=True),
             '1915': dict(make=years1915, held=held1915, on='1914-08-01', ends=('1914-08-01', '1915-10-20'), stay=True)}
     def __init__(s, name, dates):
         z = np.load(f'{OUT}/{name}.npz'); s.Z = {k: z[k].astype(np.float64) for k in z.files if k not in ('grid', 'area')}; s.w = w = s.WARS[name]; x0, y0, _ = z['grid']; H, W = next(iter(s.Z.values())).shape; s.on = w['on']
