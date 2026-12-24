@@ -3946,9 +3946,11 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
   const heLast = (n) => (heData && heData.last && heData.last[(n || '').trim()]) || n;
   const firstOf = (p) => (HE ? p.firstNameHe || heFirst(p.firstName) : p.firstName);
   const lastOf = (p) => (HE ? heLast(p.lastName) : p.lastName);
+  const OBM_ONLY = /^(of blessed memory|o\.?b\.?m\.?)$/i;
   const positionOf = (p) => {
     if (p.role) return HE ? p.role[1] : p.role[0]; // (a role given on the page, both languages: the ohalim's caretakers)
     const pos = (p.position || '').trim();
+    if (p.isDeceased && OBM_ONLY.test(pos)) return ''; // (chabad.org's "of blessed memory": the name says obm already)
     if (!HE || !pos) return pos;
     const h = heData && heData.positions && heData.positions[pos];
     if (h === undefined) return pos;

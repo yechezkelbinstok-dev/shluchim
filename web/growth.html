@@ -1523,7 +1523,9 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   const heLast = (n) => (he && he.last && he.last[(n || '').trim()]) || n;
   const firstOf = (p) => (HE ? heFirst(p.firstName) : p.firstName);
   const lastOf = (p) => (HE ? heLast(p.lastName) : p.lastName);
-  const positionOf = (p) => { const pos = (p.position || '').trim(); if (!HE || !pos) return pos; const h = he && he.positions && he.positions[pos]; if (h === undefined) return pos; return Array.isArray(h) ? h[isMale(p) ? 0 : 1] : h; };
+  // (chabad.org's "of blessed memory" as a position: the name says obm already)
+  const OBM_ONLY = /^(of blessed memory|o\.?b\.?m\.?)$/i;
+  const positionOf = (p) => { const pos = (p.position || '').trim(); if (p.isDeceased && OBM_ONLY.test(pos)) return ''; if (!HE || !pos) return pos; const h = he && he.positions && he.positions[pos]; if (h === undefined) return pos; return Array.isArray(h) ? h[isMale(p) ? 0 : 1] : h; };
   const personName = (p) => `${[firstOf(p), lastOf(p)].filter(Boolean).join(' ')}${p.isDeceased ? (p.hyd ? (HE ? ' הי״ד' : ' HY"D') : HE ? ' ע״ה' : ' obm') : ''}`;
   const personLine = (p) => { const pos = positionOf(p); return `${esc(personName(p))}${pos ? `<span class="meta">, ${esc(pos)}</span>` : ''}`; };
   const personOf = (r) => ({ title: r[0], firstName: r[1], lastName: r[2], position: r[3], isDirector: r[4].includes('d'), isDeceased: r[4].includes('x'), hyd: r[4].includes('h') });
