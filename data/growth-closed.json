@@ -1,5 +1,5 @@
 {
-  "about": "Chabad places that are gone, for the growth map: each from the year it opened to the year it closed, with the place, the people and the source. moves: a listing of today that was somewhere else before (the dot is there until 'to', then at today's place). fixes: a listing's opening year, corrected. open: what is still being looked for. A place goes on the map only with a source for when it opened and when it closed; 'lastSeen' (with no 'to') is the last year a source shows it open, when nothing says when it closed. peopleHe: the people's names in Hebrew. notListed: places open today that chabad.org's directory does not list, from when they opened.",
+  "about": "Chabad places that are gone, for the growth map: each from the year it opened to the year it closed, with the place, the people and the source. moves: a listing of today that was somewhere else before (the dot is there until 'to', then at today's place). (A listing's opening year corrected is corrected in data/founding-years.json: Tunisia's, Chevel Azza's and Panama's Beth El's were, Dec 24.) open: what is still being looked for. A place goes on the map only with a source for when it opened and when it closed; 'lastSeen' (with no 'to') is the last year a source shows it open, when nothing says when it closed. peopleHe: the people's names in Hebrew. notListed: places open today that chabad.org's directory does not list, from when they opened.",
   "places": [
     {
       "id": "nz-christchurch",
@@ -81,6 +81,37 @@
       ],
       "quote": "COLlive, 15 Jan 2012: 'Thirty seconds after signing a lease on what would be the first Jewish organization in Queenstown Rabbi Kopel was approached by a young Israeli.'",
       "revisit": "When it closed."
+    },
+    {
+      "id": "la-luang-prabang",
+      "kind": "chabad-house",
+      "name": "Chabad House of Luang Prabang",
+      "nameHe": "בית חב״ד לואנג פרבנג",
+      "people": [
+        "Rabbi Sholom Glitzenstein",
+        "Mrs. Tamar Glitzenstein",
+        "Rabbi Moshe Zeev Belinow",
+        "Mrs. Chaya Mushka Belinow"
+      ],
+      "sentBy": "the Rebbe",
+      "place": {
+        "name": "Luang Prabang",
+        "nameHe": "לואנג פרבנג",
+        "lat": 19.8845,
+        "lon": 102.138
+      },
+      "from": "2017",
+      "fromNote": "the Glitzensteins arrived at the start of 2017 to set up the Chabad house, where they live; Chabad's 92nd country (May 2017)",
+      "sources": [
+        "https://www.timesofisrael.com/chabad-opens-in-laos-its-92nd-country/",
+        "https://forward.com/fast-forward/373273/chabad-house-opens-in-laos-its-92nd-country/",
+        "https://powerbase.info/index.php/Chabad_Lubavitch_of_Laos",
+        "https://www.jewishthailand.com/templates/articlecco_cdo/aid/913657/jewish/Laos.htm",
+        "https://www.chabad.org/news/article_cdo/aid/7226446/jewish/New-Chabad-Center-in-the-Land-of-a-Million-Elephants.htm"
+      ],
+      "quote": "Times of Israel, May 2017: Rabbi Sholom Glitzenstein and his wife Tamar arrived at the beginning of the year to set up the Chabad House in Luang Prabang. Chabad of Thailand, its Laos page (read 24 Dec 2026): 'Updated June 2026: Chabad Laos is closed.'",
+      "to": "2026-06",
+      "toNote": "closed by June 2026 (Chabad of Thailand's Laos page). The Belinows were its shluchim last: 'the newest Chabad emissaries to Luang Prabang' (Chabad.org, 28 Jan 2026); the Glitzensteins are at Chabad of Phuket since"
     },
     {
       "id": "it-ladispoli",
@@ -268,42 +299,6 @@
       "nameHe": "חב״ד חבל עזה"
     }
   ],
-  "fixes": [
-    {
-      "listing": "117877",
-      "name": "Chabad Lubavitch of Tunisia",
-      "from": "1960-01-10",
-      "was": 1951,
-      "why": "Rabbi Nissan Pinson was sent to Tunisia on 11 Teves 5720; nothing puts Chabad in Tunisia in 1951 (Rabbi Binyomin Gorodetsky's visits began in 5712).",
-      "sources": [
-        "https://www.hamichlol.org.il/%D7%A8%D7%91%D7%99_%D7%A0%D7%99%D7%A1%D7%9F_%D7%A4%D7%99%D7%A0%D7%A1%D7%95%D7%9F",
-        "https://chabadpedia.co.il/index.php/%D7%AA%D7%95%D7%A0%D7%99%D7%A1%D7%99%D7%94"
-      ],
-      "quote": "Hamichlol: 'ומאוחר יותר, בי\"א בטבת ה'תש\"כ נשלח לתוניסיה'."
-    },
-    {
-      "listing": "118117",
-      "name": "Chabad of Chevel Azza",
-      "from": "1982",
-      "was": 1983,
-      "why": "Lubavitch.com: the Chabad representative in Gush Katif since 1982.",
-      "sources": [
-        "https://lubavitch.com/three-years-later-israels-evacuees-dodge-rockets-long-to-return"
-      ]
-    },
-    {
-      "listing": "extra-panama-beth-el",
-      "name": "Beth El Synagogue",
-      "from": "1994",
-      "was": 1986,
-      "why": "Rabbi Zushe Wilhelm, Panama's first (5746), left in April 1988, in the crisis; Rabbi Ari Laine came to Beth El in 1994. Rabbi Wilhelm's years are Panama's first, a place of its own.",
-      "sources": [
-        "https://collive.com/how-chabad-shluchim-endured-war-in-panama/",
-        "https://blogs.timesofisrael.com/exploring-the-jewish-community-in-panama-an-interview-with-rabbi-aaron-laine/"
-      ],
-      "quote": "COLlive: on March 16 the coup failed; 'Three weeks later, on a Thursday, the electrical grid in the country collapsed ... Rabbi Wilhelm made the difficult choice to leave.' Rabbi Laine: 'In 1994, I made my way to Panama, where the Ashkenazi community was on the lookout for a rabbi'."
-    }
-  ],
   "open": [
     "Queenstown: Chabad House of Rabbi Shmuel Kopel, from Dec 2011; nothing found after January 2012: when it closed.",
     "Wellington, 1984: 'Lubavitch, 43 Thompson Street' in the 1984 almanac: who, and when.",
@@ -324,34 +319,11 @@
     "Rabbi Sholom Glitzenstein": "הרב שלום גליצנשטיין",
     "Mrs. Tamar Glitzenstein": "הרבנית תמר גליצנשטיין",
     "Rabbi Eli Poltorak": "הרב אלי פולטורק",
-    "Rabbi Shmuel Kopel": "הרב שמואל קופל"
+    "Rabbi Shmuel Kopel": "הרב שמואל קופל",
+    "Rabbi Moshe Zeev Belinow": "הרב משה זאב בלינוב",
+    "Mrs. Chaya Mushka Belinow": "הרבנית חיה מושקא בלינוב"
   },
   "notListed": [
-    {
-      "id": "la-luang-prabang",
-      "kind": "chabad-house",
-      "name": "Chabad House of Luang Prabang",
-      "nameHe": "בית חב״ד לואנג פרבנג",
-      "people": [
-        "Rabbi Sholom Glitzenstein",
-        "Mrs. Tamar Glitzenstein"
-      ],
-      "sentBy": "the Rebbe",
-      "place": {
-        "name": "Luang Prabang",
-        "nameHe": "לואנג פרבנג",
-        "lat": 19.8856,
-        "lon": 102.1347
-      },
-      "from": "2017",
-      "fromNote": "the Glitzensteins arrived at the start of 2017 to set up the Chabad house, where they live; Chabad's 92nd country (May 2017)",
-      "sources": [
-        "https://www.timesofisrael.com/chabad-opens-in-laos-its-92nd-country/",
-        "https://forward.com/fast-forward/373273/chabad-house-opens-in-laos-its-92nd-country/",
-        "https://powerbase.info/index.php/Chabad_Lubavitch_of_Laos"
-      ],
-      "quote": "Times of Israel, May 2017: Rabbi Sholom Glitzenstein and his wife Tamar arrived at the beginning of the year to set up the Chabad House in Luang Prabang."
-    },
     {
       "id": "tn-tunis-yeshiva",
       "kind": "yeshiva",

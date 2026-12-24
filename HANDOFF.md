@@ -138,6 +138,16 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
     is also the day the army took its town (build-growth.py, CAPTURED: Vilnius, Riga, Orsha, Polotsk, Nevel,
     Kharkov and others, within 25 km), whichever comes first. No vector front lines were found (Wikimedia's
     Eastern Front maps were out of reach), so the zone itself is not drawn.
+  - **The count of institutions** (the line at the top, and "N institutions by" on a country's card): today's centers
+    there by then, and the history's institutions drawn open that year (owner, Dec 24: "If it was open that year then
+    yes"): yeshivas, schools, Chabad houses, a network's schools and organizations, not a shliach's posting, a
+    community or a network as a whole (INSTITUTION in build-growth.py, markOpen in the page; a past country's are in
+    its `past.rows` entry, sixth). One drawn faded (its end not known, past its last sighting) is not counted.
+  - **A listing's year corrected** by the growth map's research is corrected in data/founding-years.json, so the
+    research page has it too (Tunisia's Chabad 1960, Chevel Azza 1982, Panama's Beth El 1994, Dec 24);
+    data/growth-closed.json keeps only what has no listing: places that are gone, a listing's earlier town (moves),
+    and places open today that chabad.org does not list. Laos's Chabad house closed by June 2026 (Chabad of Thailand's
+    Laos page): it is a place that is gone, not on the main map.
   - **A first that is a place of the history** lasts as long as that place (Belarus's, Zembin's Tomchei Tmimim of
     1897, not for good). A country with none that year says "No Chabad presence since" the last year on the same land,
     across its earlier countries (Poland after the war: since the General Government's Radom ghetto yeshiva, 5702).

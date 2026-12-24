@@ -4120,6 +4120,15 @@
     }
   ],
   "fixes": {
+    "117877": {
+      "personnel": [
+        {"title": "Mrs.", "firstName": "Rochel", "lastName": "Pinson", "position": "Director", "isDirector": true, "isDeceased": true},
+        {"title": "Rabbi", "firstName": "Nisson", "lastName": "Pinson", "position": "of blessed memory", "isDirector": false, "isDeceased": true},
+        {"title": "Rabbi", "firstName": "Binyamin", "lastName": "Hattab", "position": null, "isDirector": false, "isDeceased": false},
+        {"title": "Mrs.", "firstName": "Massuda", "lastName": "Hattab", "position": null, "isDirector": false, "isDeceased": false}
+      ],
+      "why": "chabad.org still lists Mrs. Rochel Pinson as its living director; she passed away on 16 Shevat 5786 (3 Feb 2026), aged 102 (Chabad.org, https://www.chabad.org/news/article_cdo/aid/7240950; Lubavitch.com, https://www.lubavitch.com/mrs-rochel-pinson-102-oldest-chabad-shlucha/). Chabad-Lubavitch of Tunisia is 'served by Rabbi Binyamin and Massuda Hattab in the capital city of Tunis' (Chabad.org, 10 May 2023, https://www.chabad.org/news/article_cdo/aid/5949938); he directs its yeshiva, Oholei Yosef Yitzchak (Lubavitch.com, Jan 2011)."
+    },
     "118439": {
       "personnel": [
         {"title": "Rabbi", "firstName": "Chaim Tzvi", "lastName": "Groner", "position": "Rabbi", "isDirector": true}

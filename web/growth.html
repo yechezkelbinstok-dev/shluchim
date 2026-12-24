@@ -683,6 +683,13 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   // (drawn as itself: not its center's dot or a flagship)
   const markOwn = (m, Y) => !(m.hf != null && m.hf <= Y) && !(m.hd && m.hd.y <= Y);
   const markShown = (m, Y) => m.placed && markOwn(m, Y) && markAt(m, Y) > 0;
+  // (an institution of the history open that year, drawn as itself: counted with the centers; owner, Dec 24: "If it was
+  // open that year then yes". Not a shliach's posting, a community or a network as a whole: build-growth.py, INSTITUTION)
+  const markOpen = (m, Y) => m.placed && 'yihno'.includes(m.k) && markOwn(m, Y) && markAt(m, Y) === 2;
+  const OPEN_N = new Map();
+  const openAt = (Y) => { if (!OPEN_N.has(Y)) OPEN_N.set(Y, MARKS.reduce((a, m) => a + (markOpen(m, Y) ? 1 : 0), 0)); return OPEN_N.get(Y); };
+  const openIn = (r, Y) => (isPast(r) ? ((PAST.rows[+r.slice(1)] || [])[5] || []).map((id) => MARK_BY.get(id)).filter(Boolean) : MARKS.filter((m) => m.r === r))
+    .reduce((a, m) => a + (markOpen(m, Y) ? 1 : 0), 0);
   // the network that year: [a place, the one that ran it, 2 both there or 1 one faded]
   const marksPer = new Map(); for (const m of MARKS) { const k = Math.max(START, m.s); marksPer.set(k, (marksPer.get(k) || 0) + 1); }
   // the Rebbe's seat: where each sat while he led (data/history-lives.json), the year's the last he came to by then
@@ -1353,7 +1360,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   const fmt = new Intl.NumberFormat(HE ? 'he' : 'en');
   function showYear(animate) {
     const ye = $('#year'); ye.textContent = yearText(Y); ye.dir = HE && HY ? 'rtl' : 'ltr';
-    const n = cum.get(Y) || 0, r = regionsBy(Y);
+    const n = (cum.get(Y) || 0) + openAt(Y), r = regionsBy(Y);
     const where = HE ? `חב״ד ב־<b>${r}</b> ${WORLD ? (r === 1 ? 'ארץ' : 'ארצות') : r === 1 ? 'מדינה' : 'מדינות'}` : `Chabad in <b>${r}</b> ${WORLD ? (r === 1 ? 'country' : 'countries') : r === 1 ? 'state' : 'states'}`;
     $('#count').innerHTML = !n ? where : HE ? `${where}, ובהן ${n === 1 ? 'מוסד <b>אחד</b>' : `<b>${fmt.format(n)}</b> מוסדות`}` : `${where}, with <b>${fmt.format(n)}</b> ${n === 1 ? 'institution' : 'institutions'}`;
     const sl = $('#slider'); sl.value = Y; sl.style.setProperty('--p', `${(100 * (Y - START)) / (NOW - START)}%`);
@@ -1818,9 +1825,11 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     if (!on) { const e = f ? lastBefore(r, Y) : null;
       lines.push(`<p class="cc-line">${esc(e != null ? L(`No Chabad presence since ${yearText(e)}`, `אין נוכחות של חב״ד מאז ${yearText(e)}`) : L('No Chabad presence yet', 'עדיין אין נוכחות של חב״ד'))}</p>`); }
     else {
-      const n = isPast(r) ? pastDots(r).reduce((a, [d, u]) => a + (d && Math.max(d.y, u) <= Y && !(d.away && awayAt(d)) ? 1 : 0), 0)
+      let n = isPast(r) ? pastDots(r).reduce((a, [d, u]) => a + (d && Math.max(d.y, u) <= Y && !(d.away && awayAt(d)) ? 1 : 0), 0)
         : DOTS.reduce((a, d) => a + (d.st === r && d.y <= Y && !(d.away && awayAt(d)) ? 1 : 0), 0);
-      // (its centers by then, as the count at the top says them; none, nothing: a "0" next to a flagship's dot misleads)
+      n += openIn(r, Y);
+      // (its centers by then and the institutions of the history open then, as the count at the top says them; none,
+      // nothing: a "0" next to a flagship's dot misleads)
       if (n) lines.push(`<p class="cc-count">${HE ? (n === 1 ? `מוסד <b>אחד</b> עד ${esc(yearText(Y))}` : `<b>${fmt.format(n)}</b> מוסדות עד ${esc(yearText(Y))}`) : `<b>${fmt.format(n)}</b> ${n === 1 ? 'institution' : 'institutions'} by ${esc(yearText(Y))}`}</p>`);
     }
     return `${ccHead({ t: 'var(--tile)', title: esc(name), sub: esc(sub), big: true })}<div class="cc-body">${lines.join('')}</div>`;

@@ -462,9 +462,8 @@ def gone_marks(closed, fy, shapes):
         pl, people = p['place'], p.get('people') or []
         out.append(a_mark(p['id'], pl['name'], pl.get('nameHe') or '', pl['lon'], pl['lat'], p['from'], 0, '', GONE_KIND[p['kind']], p['name'],
                           p.get('nameHe') or p['name'], people, p.get('sentBy') or '', shapes.region(pl['lon'], pl['lat']), 'o'))
-    fixed = {x['listing']: x['from'] for x in closed.get('fixes') or []}
     for mv in closed.get('moves') or []:
-        s = fixed.get(mv['listing']) or str((fy.get(mv['listing']) or {}).get('year') or '')
+        s = str((fy.get(mv['listing']) or {}).get('year') or '')
         for i, b in enumerate(mv['before']):
             pl = b['place']
             out.append(a_mark(f"moved-{mv['listing']}-{i}", pl['name'], pl.get('nameHe') or '', pl['lon'], pl['lat'], s, 0, b['to'], 'h',
@@ -541,6 +540,10 @@ def spans_of(dots, marks, tab, firsts=None):
 # (the Nazi occupation on Stanford's month maps: the General Government, the Reichskommissariats, the occupied countries;
 # scripts/build-growth-borders.py's codes 9001 on and 20000 on)
 OCCUPATION = lambda g: 9001 <= g < 9100 or g >= 20000
+# The history's kinds that are institutions, counted with the centers in the years they were open: yeshivas, schools and
+# other institutions, a network's schools, Chabad houses, organizations (not a shliach's posting, a community or a
+# network as a whole)
+INSTITUTION = 'yihno'
 # The day the German army took each town of the Soviet Union of 1941 that has a place of the history (Odessa: the
 # Romanian army). Stanford's maps begin there on 30 Sept 1941, and have no zone for the land the army held itself (Nevel,
 # Kharkov). A place within CAPTURED_KM of one is taken as reached that day. (Each town's Wikipedia article.)
@@ -643,13 +646,14 @@ def topo_shapes(path, obj):
     return out
 
 
-def past_units(dots, spans, tab, seat, shapes):
+def past_units(dots, spans, tab, seat, shapes, marks=()):
     """What reached each of the past's countries (web/data/growth-world-past.json, in its order), as 'first' does today's:
     [the dots in it (all of them, those that joined later too), the dots of an area drawn as it was until a day, Hong
     Kong's in China, each [dot, that day], its first (the country of today whose first it is: the first of the country
     it became, if that is in it and from its time, the Russian Empire's Russia's; else the earliest first in it; or 0),
     its years with Chabad ([from, to ('' open)], each place's own years while it was there, a Rebbe's seat's too), the
-    Rebbeim's seats in it (their indexes in 'seats')]. A point in it; one on a coast its outline misses, in each span of years the unit nearest it then (PAST_NEAR).
+    Rebbeim's seats in it (their indexes in 'seats'), the institutions of the history in it (their ids: its count of
+    institutions takes them in the years they were open)]. A point in it; one on a coast its outline misses, in each span of years the unit nearest it then (PAST_NEAR).
     Today's areas drawn as they are (Monaco, Greenland...) and the US's and Canada's are their own, as today."""
     import datetime
     from shapely.geometry import Point
@@ -720,7 +724,7 @@ def past_units(dots, spans, tab, seat, shapes):
                 out.add(min(alive, key=lambda i: (dist[i], i)))
         return sorted(out)
 
-    rows = [[[], [], 0, [], []] for _ in units]
+    rows = [[[], [], 0, [], [], []] for _ in units]
     for i, d in enumerate(dots):
         until = old.get(d[4]) if isinstance(old.get(d[4]), str) else None
         for u in where(d[0], d[1], d[4], since=d[10] or d[7] or str(d[2])):
@@ -745,6 +749,11 @@ def past_units(dots, spans, tab, seat, shapes):
                 rows[u][4].append(j)
     for u in range(len(units)):
         rows[u][3] = merged(got[u])
+    for m in marks:
+        if m['k'] in INSTITUTION and m['lat'] is not None and 'r' not in (m['f'] or ''):
+            for u in where(m['lon'], m['lat'], m['r'], since=m['s']):
+                if alive(u, m['s'], m['e'] or m['ea'] or str(year_of(m['s']) + 10)):
+                    rows[u][5].append(m['id'])
     # (its first: the country's it became, Russia's in the Russian Empire; else the earliest in it then)
     inside = {}
     for r, f in tab.items():
@@ -801,12 +810,8 @@ def main():
     wkey = lambda p: (p.get('region') or '') if p.get('country') in ('US', 'CA') else (p.get('country') or '')
     closed = json.load(open(CLOSED, encoding='utf-8'))
     tab = json.load(open(FIRSTS, encoding='utf-8'))['countries']
-    # (a listing's year corrected, data/growth-closed.json's fixes: Tunisia's is 11 Teves 5720)
-    wfy = dict(fy)
-    for x in closed.get('fixes') or []:
-        e = {k: v for k, v in (wfy.get(x['listing']) or {}).items() if k != 'hebrewYear'}
-        e['year'], e['date'] = int(x['from'][:4]), x['from'] if len(x['from']) > 4 else ''
-        wfy[x['listing']] = e
+    # (a listing's year, as data/founding-years.json has it: the growth map's corrections are made there)
+    wfy = fy
     wdots, wlist, whidden = dots_of(geo, wfy, lambda p: True, wkey)
     # (a country with no first is a country with no Chabad: a listing there is not a place of Chabad's, Saudi Arabia's
     # "Chabad center" with no shliach; one from before its country's first appears with it)
@@ -869,7 +874,7 @@ def main():
             'historyKeys': HISTORY_KEYS, 'peopleHe': he_people, 'peopleEn': json.load(open(CARDS, encoding='utf-8'))['peopleEn'],
             'history': marks_for(wmarks, wdots, flags, wlist), 'seats': [s[:8] for s in seat], 'pieces': pieces,
             'past': {'end': PAST_END, 'held': HELD_FROM, 'names': json.load(open(PAST_NAMES, encoding='utf-8'))['units'],
-                     'rows': past_units(wdots, spans, tab, seat, shapes)}}
+                     'rows': past_units(wdots, spans, tab, seat, shapes, wmarks)}}
     with open(OUT_WORLD, 'w', encoding='utf-8') as fh:
         json.dump(wout, fh, ensure_ascii=False, separators=(',', ':'))
     rows = [dict(zip(HISTORY_KEYS, h)) for h in wout['history']]

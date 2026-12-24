@@ -42639,11 +42639,10 @@
    "name": "Beth El Synagogue",
    "city": "Panama City",
    "shetach": "panama",
-   "year": 1986,
-   "hebrewYear": 5746,
+   "year": 1994,
    "how": "stated",
-   "source": "https://collive.com/how-chabad-shluchim-endured-war-in-panama/",
-   "note": "'In 5746, the Ashkenazi Jewish community in Panama City (affiliated with the Beth E-l synagogue) sent a request to the Rebbe's office ... that they were looking for a new Rav'; Rabbi Hodakov sent Rabbi Zushe Wilhelm 'not only as a Rav of the community but also as the Shliach of the Rebbe'; he opened a Gan Israel day camp on arriving, made the shul Orthodox with a mechitzah, and 'The Wilhelms spent three successful years' until the 1988 crisis (COLlive, 14 Mar 2022, from Mrs. Wilhelm and her children). 'Thirty-five years ago, Rabbi Zushe Wilhelm a'h went on shlichus to Panama and was active in the Beit El shul' (ChabadInfo, 19 Dec 2022). High (raised Nov 15): the founders' family's own account gives the Hebrew year, 5746 (Oct 1985 to Sept 1986), which is the year on the map (owner, Nov 15: log the Hebrew year where the source gives it, not an English range); it had been medium only for the English year. Then Rabbi Aron (Ari) Laine, head shliach and Chief Ashkenazi Rabbi: 'In 1994, I made my way to Panama, where the Ashkenazi community was on the lookout for a rabbi' (interview, March 2025, https://blogs.timesofisrael.com/exploring-the-jewish-community-in-panama-an-interview-with-rabbi-aaron-laine/). Beth El's community dates from 1944; its Paitilla campus is from 2014, before that Obarrio. Kinus 5787 roll call: The Kinus HaShluchim roll call of Nov 2026 (5787), as the AI transcript of the video gives it (data/sources/kinus-5787-roll-call.json; unchecked against the video): Panama, established 1994, 18 shliachim. Ours is 1986, from COLlive. Not changed.",
+   "source": "https://blogs.timesofisrael.com/exploring-the-jewish-community-in-panama-an-interview-with-rabbi-aaron-laine/",
+   "note": "Rabbi Ari Laine: 'In 1994, I made my way to Panama, where the Ashkenazi community was on the lookout for a rabbi' (interview, March 2025); the Kinus 5787 roll call has Panama established 1994. Rabbi Zushe Wilhelm, Panama's first shliach (5746), left in April 1988, in the crisis ('Three weeks later, on a Thursday, the electrical grid in the country collapsed ... Rabbi Wilhelm made the difficult choice to leave', COLlive): his years, 5746 to 1988, are Panama's first, a posting of its own on the growth map (data/growth-firsts.json), not this shul's. Corrected Dec 24 from the growth map's research. Before: 1986 (5746, high). 'In 5746, the Ashkenazi Jewish community in Panama City (affiliated with the Beth E-l synagogue) sent a request to the Rebbe's office ... that they were looking for a new Rav'; Rabbi Hodakov sent Rabbi Zushe Wilhelm 'not only as a Rav of the community but also as the Shliach of the Rebbe'; he opened a Gan Israel day camp on arriving, made the shul Orthodox with a mechitzah, and 'The Wilhelms spent three successful years' until the 1988 crisis (COLlive, 14 Mar 2022, from Mrs. Wilhelm and her children). 'Thirty-five years ago, Rabbi Zushe Wilhelm a'h went on shlichus to Panama and was active in the Beit El shul' (ChabadInfo, 19 Dec 2022). High (raised Nov 15): the founders' family's own account gives the Hebrew year, 5746 (Oct 1985 to Sept 1986), which is the year on the map (owner, Nov 15: log the Hebrew year where the source gives it, not an English range); it had been medium only for the English year. Then Rabbi Aron (Ari) Laine, head shliach and Chief Ashkenazi Rabbi: 'In 1994, I made my way to Panama, where the Ashkenazi community was on the lookout for a rabbi' (interview, March 2025, https://blogs.timesofisrael.com/exploring-the-jewish-community-in-panama-an-interview-with-rabbi-aaron-laine/). Beth El's community dates from 1944; its Paitilla campus is from 2014, before that Obarrio. Kinus 5787 roll call: The Kinus HaShluchim roll call of Nov 2026 (5787), as the AI transcript of the video gives it (data/sources/kinus-5787-roll-call.json; unchecked against the video): Panama, established 1994, 18 shliachim. Ours is 1986, from COLlive. Not changed.",
    "confidence": "high",
    "earlier": [
     {
@@ -47540,12 +47539,15 @@
    "name": "Chabad Lubavitch of Tunisia",
    "city": "Tunis",
    "shetach": "tunisia",
-   "year": 1951,
-   "how": "list",
-   "source": "data/sources/kinus-5787-roll-call.json",
-   "confidence": "low",
-   "note": "Kinus roll calls 2024-2026: Tunisia, established 1951; taken as this center's year because it is the country's first center (owner, Dec 10: 'use the video for those ones. Keep it low because it doesn't necessarily establish a particular center. We're just assuming.'). Before: 1959 (low, https://therebbesimpact.com/). therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad Lubavitch of Tunisia' gives 1959 (the record's confidence: high). Low (owner, Dec 10: 'I think it should probably be low if it's from that website'; it was medium) until a source from the time turns up; no other source looked for yet. Kinus roll calls 2024-2026: the Kinus HaShluchim roll calls of 2024-2026, as the owner's merged AI transcript of the videos gives them (data/sources/kinus-5787-roll-call.json; unchecked against the videos): Tunisia, established 1951. Ours is 1959 (The Rebbe's Impact, low); Tunisia's one listing. Not changed.",
-   "people": []
+   "year": 1960,
+   "how": "stated",
+   "source": "https://www.hamichlol.org.il/%D7%A8%D7%91%D7%99_%D7%A0%D7%99%D7%A1%D7%9F_%D7%A4%D7%99%D7%A0%D7%A1%D7%95%D7%9F",
+   "confidence": "high",
+   "note": "Rabbi Nissan Pinson was sent to Tunisia on 11 Teves 5720 (Hamichlol: 'ומאוחר יותר, בי\"א בטבת ה'תש\"כ נשלח לתוניסיה'); Chabadpedia's Tunisia article the same. Nothing puts Chabad in Tunisia in 1951: Rabbi Binyomin Gorodetsky's visits began in 5712, visits, not a posting. The Djerba yeshiva (5720), the Tunis yeshiva Oholei Yosef Yitzchak (11 Shevat 5722) and the Beis Rivkah girls' school (5722) are his (data/growth-closed.json). Corrected Dec 24 from the growth map's research. Before: 1951 (low). Kinus roll calls 2024-2026: Tunisia, established 1951; taken as this center's year because it is the country's first center (owner, Dec 10: 'use the video for those ones. Keep it low because it doesn't necessarily establish a particular center. We're just assuming.'). Before: 1959 (low, https://therebbesimpact.com/). therebbesimpact.com, from Merkos L'Inyonei Chinuch's records (the site names Merkos as the source of its center and shliach records; owner, Dec 7: 'therebbes impact is takeh sourced form merkoz ... use that when there isn't currently a better source'): its 'Chabad Center' record 'Chabad Lubavitch of Tunisia' gives 1959 (the record's confidence: high). Low (owner, Dec 10: 'I think it should probably be low if it's from that website'; it was medium) until a source from the time turns up; no other source looked for yet. Kinus roll calls 2024-2026: the Kinus HaShluchim roll calls of 2024-2026, as the owner's merged AI transcript of the videos gives them (data/sources/kinus-5787-roll-call.json; unchecked against the videos): Tunisia, established 1951. Ours is 1959 (The Rebbe's Impact, low); Tunisia's one listing. Not changed.",
+   "people": [],
+   "hebrewYear": 5720,
+   "date": "1960-01-10",
+   "hebrewDate": "י\"א טבת תש\"כ"
   },
   "117882": {
    "name": "Chabad Lubavitch of Minsk",
@@ -70292,13 +70294,21 @@
    "name": "Chabad of Chevel Azza",
    "city": "Nitsan",
    "shetach": "israel",
-   "year": 1983,
-   "how": "list",
-   "source": "https://therebbesimpact.com/",
-   "confidence": "low",
-   "note": "The Rebbe's Impact (therebbesimpact.com; its Chabad Center and Shliach records come from Merkos's lists; owner, Dec 7: 'use that when there isn't currently a better source'), matched Dec 12 (the owner's idea: houses left undated because their shliach's own record was never matched to them): the couple record 'Yigal & Tzipora Chana Kirshnzaft' (Nitsan) gives 1983. The director's own couple record, matched by his first name and surname across spellings, at the listing's town. The house is named for Chevel Azza (Gush Katif), whose families were moved to Nitsan in 2005; the record's 1983 is from before that move. Low: from that website alone (owner, Dec 10), and a couple record's year can be when the couple began as shluchim rather than when this house opened (Akko: the Oirechmans' record says 1973, while Chabadpedia has him moving to Akko and opening its house in 5740). Before: No start year found: searched by COL's own search (Dec 9: its new-shluchim and anniversary announcements, the director's surname with the city, and the Hebrew place name), after the Dec 7 sweeps (Chabadpedia, research agents, COL, the amutot register, the Education Ministry's school data). Its chabad.org listing is in the first online directory (July 22 2004).",
+   "year": 1982,
+   "how": "stated",
+   "source": "https://lubavitch.com/three-years-later-israels-evacuees-dodge-rockets-long-to-return",
+   "confidence": "medium",
+   "note": "Lubavitch.com: 'Rabbi Yigal Kirschnzaft of Nitsan who was the Chabad representative in Gush Katif since 1982'. Chabad.org (2008, https://www.chabad.org/news/article_cdo/aid/620448/jewish/Books-on-Wheels.htm): the Kirshnzafts 'arrived in the now non-existent Neve Dekalim 25 years ago' (1983). Sent by the Rebbe after the evacuation of Yamit. The Chabad house was in Neve Dekalim until the evacuation of Gush Katif (17 Aug 2005), and is in Nitzan since. Medium: the two give 1982 and 1983. Corrected Dec 24 from the growth map's research. Before: 1983 (low). The Rebbe's Impact (therebbesimpact.com; its Chabad Center and Shliach records come from Merkos's lists; owner, Dec 7: 'use that when there isn't currently a better source'), matched Dec 12 (the owner's idea: houses left undated because their shliach's own record was never matched to them): the couple record 'Yigal & Tzipora Chana Kirshnzaft' (Nitsan) gives 1983. The director's own couple record, matched by his first name and surname across spellings, at the listing's town. The house is named for Chevel Azza (Gush Katif), whose families were moved to Nitsan in 2005; the record's 1983 is from before that move. Low: from that website alone (owner, Dec 10), and a couple record's year can be when the couple began as shluchim rather than when this house opened (Akko: the Oirechmans' record says 1973, while Chabadpedia has him moving to Akko and opening its house in 5740). Before: No start year found: searched by COL's own search (Dec 9: its new-shluchim and anniversary announcements, the director's surname with the city, and the Hebrew place name), after the Dec 7 sweeps (Chabadpedia, research agents, COL, the amutot register, the Education Ministry's school data). Its chabad.org listing is in the first online directory (July 22 2004).",
    "by": 2004,
-   "people": []
+   "people": [],
+   "earlier": [
+    {
+     "where": "Neve Dekalim, Gush Katif, until the evacuation",
+     "from": 1982,
+     "until": 2005,
+     "source": "https://lubavitch.com/three-years-later-israels-evacuees-dodge-rockets-long-to-return"
+    }
+   ]
   },
   "118130": {
    "name": "Chabad of Safsufa",
