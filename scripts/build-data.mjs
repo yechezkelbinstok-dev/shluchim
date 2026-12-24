@@ -1538,7 +1538,18 @@ async function main() {
         n++;
       }
     }
-    console.log(`added shluchim: ${n} wives from The Rebbe's Impact`);
+    // a couple a news post names as the founders of a house chabad.org lists with nobody
+    let nc = 0;
+    for (const k of readJSON(addedFile).couples || []) {
+      const c = centers.find((x) => x.id === k.center);
+      if (!c) { console.warn(`added-shluchim: no center ${k.center}`); continue; }
+      if ((c.personnel || []).length) { console.warn(`added-shluchim: ${c.name} lists people now; check ${k.husband.lastName}`); continue; }
+      c.personnel = [
+        { title: k.husband.title || 'Rabbi', firstName: k.husband.firstName, lastName: k.husband.lastName, position: null, isDirector: true, isDeceased: false, added: true },
+        { title: 'Mrs.', firstName: k.wife.firstName, lastName: k.husband.lastName, position: null, isDirector: false, isDeceased: false, added: true }];
+      nc++;
+    }
+    console.log(`added shluchim: ${n} wives, ${nc} couples (The Rebbe's Impact, news posts)`);
   }
 
   const shetachData = readJSON(at('data', 'shetachim.json'));

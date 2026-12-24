@@ -1,5 +1,5 @@
 {
- "_about": "Shluchim and shluchos that chabad.org's directory doesn't list, added to the centers where it does list them or their husbands. The owner, Dec 24, on the roll call's count being higher than the map's: \"I wonder how much that could be remedied between the Rebbe's impact and like col anash etc\", then \"Continue yes\"; and Dec 22: \"If chabad org doesn't list it then add the wife why wouldn't you!!!\". wives: a wife The Rebbe's Impact (therebbesimpact.com) names in its Shliach / Emissary couple records, whose husband chabad.org lists in that town without her; scripts/build-data.mjs puts her in right after him (title Mrs., his last name) at each center named by id, unless a woman of his last name is already listed there. Only where chabad.org's own list for that center has women, or he is a director there, or he is the only one listed (a school's staff list of men only doesn't get the teachers' wives); if he is at several centers in the town, only where he is a director. Only when one man of that name is on the map in that town. Eretz Yisroel's couples are left for later (owner, Dec 24: \"I don't care as much for Israeli couples tbh ... maybe we could do them at some point\"). year: the year The Rebbe's Impact gives for the couple's shlichus. firstName is as The Rebbe's Impact spells it, except a plain typo (Muska for Mushka), noted in source.",
+ "_about": "Shluchim and shluchos that chabad.org's directory doesn't list, added to the centers where it does list them or their husbands. The owner, Dec 24, on the roll call's count being higher than the map's: \"I wonder how much that could be remedied between the Rebbe's impact and like col anash etc\", then \"Continue yes\"; and Dec 22: \"If chabad org doesn't list it then add the wife why wouldn't you!!!\". wives: a wife The Rebbe's Impact (therebbesimpact.com) names in its Shliach / Emissary couple records, whose husband chabad.org lists in that town without her; scripts/build-data.mjs puts her in right after him (title Mrs., his last name) at each center named by id, unless a woman of his last name is already listed there. Only where chabad.org's own list for that center has women, or he is a director there, or he is the only one listed (a school's staff list of men only doesn't get the teachers' wives); if he is at several centers in the town, only where he is a director. Only when one man of that name is on the map in that town. Eretz Yisroel's couples are left for later (owner, Dec 24: \"I don't care as much for Israeli couples tbh ... maybe we could do them at some point\"). year: the year The Rebbe's Impact gives for the couple's shlichus. firstName is as The Rebbe's Impact spells it, except a plain typo (Muska for Mushka), noted in source. couples: a couple a news post names as the shluchim who set up a house that chabad.org lists with nobody; build-data puts him (Rabbi, as director, since the post has him found it) and her (Mrs.) in as the house's people. Wives from news posts (COLlive, Anash.org \"New Shluchim\" posts) are added the same way as The Rebbe's Impact's, when the post names the house or its town.",
  "wives": [
   {
    "country": "Argentina",
@@ -8778,6 +8778,93 @@
    ],
    "year": 1985,
    "source": "The Rebbe's Impact (therebbesimpact.com), Shliach / Emissary: \"Leibel & Hefziba Shuchat\", Caracas, Venezuela, from 1985; chabad.org lists him without her"
+  },
+  {
+   "country": "Argentina",
+   "city": "Santa Fe",
+   "husband": "Shamai Chein",
+   "firstName": "Devo",
+   "centers": [
+    "7447577"
+   ],
+   "year": 2026,
+   "source": "COLlive, \"New Shluchim to Santa Fe, Argentina\" (2026-10-22, https://collive.com/new-shluchim-to-santa-fe-argentina/): \"Rabbi Shamai and Devo Chein will be moving on shlichus to Santa Fe, Argentina, to establish its first Chabad house serving more than 3,000 Yidden.\"; chabad.org lists him without her"
+  },
+  {
+   "country": "Costa Rica",
+   "city": "Tamarindo",
+   "husband": "Yaakov Yehuda Rubinstein",
+   "firstName": "Nicolle",
+   "centers": [
+    "5701061"
+   ],
+   "year": 2023,
+   "source": "COLlive, \"New Shluchim to Tamarindo, Costa Rica\" (2023-06-11, https://collive.com/new-shluchim-to-tamarindo-costa-rica/): \"Rabbi Yaakov and Nicolle Rubinstein have recently been appointed as the new Shluchim to Tamarindo, Costa Rica.\"; chabad.org lists him without her"
+  },
+  {
+   "country": "United States",
+   "city": "Milwaukee",
+   "husband": "Zalmy Frankel",
+   "firstName": "Mashie",
+   "centers": [
+    "316577"
+   ],
+   "year": 2022,
+   "source": "Anash.org, \"New Shluchim to Milwaukee, Wisconsin\" (2022-07-25, https://anash.org/new-shluchim-to-milwaukee-wisconsin/): \"Rabbi Zalman and Mashie Frankel were recently appointed as shluchim to Milwaukee, Wisconsin, where they will teach at the Bader Hillel Academy and run Chabad House programming.\"; chabad.org lists him (Zalmy) without her"
+  },
+  {
+   "country": "Canada",
+   "city": "North York",
+   "husband": "Yehuda Zarchi",
+   "firstName": "Chayala",
+   "centers": [
+    "extra-ca-armour-heights"
+   ],
+   "year": 2011,
+   "source": "COLlive, \"Couple Begins Activity in Toronto\" (2011-08-11, https://collive.com/couple-begins-activity-in-toronto/): \"The new Shluchim to Markham’s Bayview-Steeles area in Ontario, Rabbi Yehuda and Chayala Zarchi are planning High Holiday services.\"; he is the only Yehuda Zarchi on the map"
+  },
+  {
+   "country": "France",
+   "city": "Rosny-sous-Bois",
+   "husband": "Raphael Kauffmann",
+   "firstName": "Rivka",
+   "centers": [
+    "extra-fr-rosny"
+   ],
+   "year": 2007,
+   "source": "The Rebbe's Impact (therebbesimpact.com), Shliach / Emissary: \"Réphael & Rivka Kauffmann\", Rosny-sous-Bois, France, from 2007; the map lists him (as Raphael) without her"
+  }
+ ],
+ "couples": [
+  {
+   "country": "United States",
+   "city": "Houston",
+   "center": "5554915",
+   "husband": {
+    "title": "Rabbi",
+    "firstName": "Sholem",
+    "lastName": "Vigler"
+   },
+   "wife": {
+    "firstName": "Aidele"
+   },
+   "year": 2022,
+   "source": "COLlive, \"New Shluchim to Open 14th Chabad Center in Houston\" (2022-09-28, https://collive.com/new-shluchim-to-open-14th-chabad-center-in-houston/): \"Rabbi Sholem and Aidele Vigler, along with their 3 children are heading out on shlichus to establish The Heights Chabad in Houston, Texas, the 14th Chabad Center in Houston.\"; chabad.org lists The Heights Chabad with nobody"
+  },
+  {
+   "country": "Canada",
+   "city": "Ottawa",
+   "center": "4406734",
+   "husband": {
+    "title": "Rabbi",
+    "firstName": "Dovid",
+    "lastName": "Caytak"
+   },
+   "wife": {
+    "firstName": "Mushky"
+   },
+   "year": 2019,
+   "source": "COLlive, \"New Shluchim to Ottawa, Canada\" (2019-06-03, https://collive.com/new-shluchim-to-ottawa-canada/): \"Rabbi Dovid and Mushky Caytak (nee Sirota), along with their family, are moving from Jerusalem to found Chabad of Westboro in Ottawa, Canada.\"; chabad.org lists Chabad of Westboro Village with nobody"
   }
  ]
 }

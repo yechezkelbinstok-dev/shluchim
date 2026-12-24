@@ -104,7 +104,7 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
 
 **No deploy checks after research pushes (owner, Dec 8: "I don't want you to be checking every time now. Page deploying ... I don't want that to become a new step of the research").** Push and report; don't poll GitHub Actions or Pages.
 
-## ▶ Dec 24: missing shluchim, step 1: wives from The Rebbe's Impact (LIVE; `data/added-shluchim.json`)
+## ▶ Dec 24: missing shluchim: wives from The Rebbe's Impact, and New Shluchim posts (LIVE; `data/added-shluchim.json`)
 
 The owner, on the Kinus roll call's count being higher than the map's: "I wonder how much that could be remedied
 between the Rebbe's impact and like col anash etc", then "Continue yes" ("this is mostly adding shluchim not moisdois
@@ -131,10 +131,24 @@ though obviously if you find new moisdois then of course they get added").
   - the father-and-son case is handled: a son's added wife doesn't keep out his father's.
   - 108 new first names were added to data/hebrew/first-names.json. Her name is as The Rebbe's Impact spells it, except
     "Muska" for Mushka.
+- **Step 2: COLlive's and Anash's "New Shluchim" posts.** These are 1,018 posts (COLlive from 2008, Anash from 2019).
+  The couple named in each excerpt was matched to the map; the posts are in the scratchpad (`ri/dl/posts.json`).
+  - both spouses are already on the map for 371 of 506 couples. Most "missing" wives are listed under a formal name
+    (Rikki is Rivkah, Chevy is Yocheved, Brochi is Bracha), and many "missing" couples are listed under another
+    spelling (Altboum, Tkach, Louzoun, Naparstek, Gotzel);
+  - added: 4 wives where the post names his house or its town (Devo Chein in Santa Fe, Nicolle Rubinstein in Tamarindo,
+    Mashie Frankel at Bader Hillel, Chayala Zarchi), plus Rivka Kauffmann in Rosny (The Rebbe's Impact spells him
+    Réphael);
+  - added 2 couples, `couples` in the file, at houses chabad.org lists with nobody, when the post has them founding it:
+    the Viglers at The Heights Chabad (Houston, 2022) and the Caytaks at Chabad of Westboro Village (Ottawa, 2019);
+  - not added: about 50 couples from posts with no match on the map. Most posts are 2008–2020, and chabad.org's list
+    is current, so most of those couples have likely moved on.
 - **Left for later:**
   - Eretz Yisroel's 819 wives, which are ready to add (owner, Dec 24: "I don't care as much for Israeli couples tbh ...
     maybe we could do them at some point");
-  - the 472 couples missing entirely (step 2, below);
+  - The Rebbe's Impact's 359 couples outside Eretz Yisroel that are on the map under no spelling. It gives only a town,
+    not a house, and most houses with nobody listed are mikvaos, schools and camps, so placing them would be a guess.
+    `ri/missing2.json` in the scratchpad has them;
   - the 397 in another town (moved, or another man of the name).
 
 ## ▶ Dec 23: the growth map for the whole world; states and countries shaded from their first shliach (LIVE)
