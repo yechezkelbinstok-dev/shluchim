@@ -91,6 +91,7 @@ JOINED_LATER = {
 HD_BY_HAND = {
     'vey-ysh086': '117808',  # (Tomchei Tmimim Montreal of 1941: the Rabbinical College of Canada, not the zal's listing)
     'vey-ysh100': '117633',  # (Achei Tmimim Worcester: 22 Newton Ave., today's Chabad of Central Massachusetts and its day school)
+    'vey-ysh088': '119341',  # (Toras Emes in Jerusalem from Teves 5682: today's Yeshivat Torat Emet, Rabbi Yehoshua Yusewitz's)
 }
 # a listing whose start the shetach history has from before data/founding-years.json's year (the same institution at an
 # earlier place, or by an earlier name): its date, confidence and why (to be carried into founding-years.json)
@@ -105,6 +106,19 @@ FOUNDED_BY_HAND = {
     '117966': ('1979-12', 'medium', "American Friends of Lubavitch, Washington: Rabbi Avremel Shemtov's, known there from "
                "the first National Menorah, Dec 1979 (data/shetach-history.json, heads, washington-dc); founding-years' "
                "1992 is Rabbi Levi Shemtov's start"),
+    '119341': ('1922-01-06', 'high', "Yeshivat Torat Emet, Jerusalem: The Rebbe's Impact's 1896 cannot be (owner, Dec 24, "
+               "of a year like it: 'You really have to get your fucking act together'). The Rebbe Rashab's Toras Emes began in "
+               "Hebron in 5672 and closed in the First World War; it opened again in Jerusalem when Rabbi Shlomo Zalman Havlin "
+               "came, Erev Shabbos 6 Teves 5682 (data/history-records.json, vey-ysh088: Toldos Chabad b'Eretz HaKodesh, ch. "
+               "31; Igros Kodesh of the Frierdiker Rebbe, vol. 1; Chabadpedia, 'ישיבה גדולה תורת אמת')"),
+}
+# a listing whose year from The Rebbe's Impact cannot be, with no year found in its place: no dot, counted between the
+# years it can have begun (after, by)
+UNDATED_BY_HAND = {
+    '119092': ('1980-05', '2004-07-22', "Eshel at the Western Wall by Colel Chabad: The Rebbe's Impact's 1889 cannot be; "
+               "Colel Chabad's Eshel began as 'Eshel Yerushalayim', a soup kitchen it decided on in Iyar 5740 (Chabadpedia, "
+               "'כולל חב\"ד בארץ הקודש', from Kfar Chabad weekly no. 37, p. 36); the stand at the Kotel's own year not "
+               "found; on chabad.org by 22 July 2004"),
 }
 # a listing whose founding is another's (the same institution, listed twice): no year of its own on the growth map
 SAME_FOUNDING = {
@@ -839,6 +853,8 @@ def main():
         fy[cid] = {**(fy.get(cid) or {}), 'year': int(date[:4]), 'date': date, 'confidence': conf, 'hebrewYear': None}
         if who:
             fy[cid]['people'] = who[0]
+    for cid, (after, by, why) in UNDATED_BY_HAND.items():
+        fy[cid] = {**(fy.get(cid) or {}), 'year': None, 'date': None, 'after': after, 'by': by, 'hebrewYear': None}
     hist = json.load(open(HIST, encoding='utf-8'))
     records = json.load(open(RECORDS, encoding='utf-8'))['records']
     shapes = Shapes(SHAPES)

@@ -256,6 +256,19 @@ though obviously if you find new moisdois then of course they get added").
   House 1965 to 2000), Indiana, Ontario, New Mexico, Blue Ash, Montreal. A flagship's place that is no name ("the Lazaroffs'
   apartment", `PREMISES`) shows under the name. A listing's city that year comes from the shetach history's flagship
   entries for it (Michigan's foundation in Detroit). "<shetach> flagship", no longer "flagship center".
+- **Wartime states have no inherited first (Dec 24, owner, of Ostland's "Tomchei Tmimim, Zembin, 5657" and the General
+  Government's "Warsaw, 5681": "ai data plotting slop").** A past country that lasted under 15 years (`brief`, its maps of
+  every year together by `g`) lists the places of Chabad open in it that year ("Yeshiva: Tomchei Tmimim in Radom,
+  5701-5702"), or "No Chabad presence since ...". Longer ones keep their land's first.
+- **Years from The Rebbe's Impact that cannot be (Dec 24, owner, of the Eshel at the Western Wall in 5676: "You really
+  have to get your fucking act together").** Yeshivat Torat Emet, Jerusalem: 1896 → 6 Teves 5682 (its reopening there,
+  `FOUNDED_BY_HAND`), and the history's Toras Emes tied to it (`HD_BY_HAND`), named a yeshiva in every year. The Eshel at
+  the Western Wall: 1889 → no year (`UNDATED_BY_HAND`): Colel Chabad's Eshel began in Iyar 5740; counted from then, no dot.
+  The other pre-1950 years from that list: Colel Chabad 1788 (right), Mahané Israel 1884 (a shul that joined later,
+  `JOINED_LATER`), Beth Rivkah Yerres 1946.
+- **Cards (Dec 24):** Tiferes Bachurim says what it was ("Groups of working young men who learned Torah an hour a day");
+  Marina Roshcha is "The shul in Marina Roshcha, Moscow" (5686 is right: Chabadpedia and Wikipedia have the wooden shul
+  built in 1926; the history has the 12 Tammuz 5695 farbrengen there).
 - **Speed on a phone (Dec 24, owner: "Zooming in causes freeze/lag on mobile").** Measured with a Pixel 5 at a quarter
   of the processor's speed: zooming past the full-detail switch froze the page for 30 s. Fixed: (1) no `closePath` into a
   Path2D (in Chrome it costs more with every ring already in the path: 16,000 rings took 6 s); d3 draws through `into()`,

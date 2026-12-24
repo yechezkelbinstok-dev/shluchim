@@ -387,8 +387,8 @@
   },
   "mos-marina": {
    "n": [
-    "Marina Roshcha, Moscow's Chabad shul",
-    "מארינה רושצ׳ה, בית הכנסת החב״די במוסקבה"
+    "The shul in Marina Roshcha, Moscow",
+    "בית הכנסת במארינה רושצ׳ה, מוסקבה"
    ],
    "d": [
     "The chassidim kept it open through the Soviet years, and the Rebbe's secret emissaries came there. Its underground mikvah, built in 5746, was destroyed by the KGB and reopened a year later.",
@@ -635,7 +635,11 @@
     "Tiferes Bachurim",
     "אגודות תפארת בחורים"
    ],
-   "plh": "מוסקבה"
+   "plh": "מוסקבה",
+   "what": [
+    "Groups of working young men who learned Torah an hour a day",
+    "חוגי צעירים עובדים שלמדו תורה שעה ביום"
+   ]
   },
   "vey-ysh016": {
    "n": [
@@ -752,6 +756,10 @@
    "n": [
     "Tiferes Bachurim",
     "קבוצת תפארת בחורים"
+   ],
+   "what": [
+    "A Tiferes Bachurim group: working young men who learned Torah an hour a day",
+    "קבוצת ״תפארת בחורים״: צעירים עובדים שלמדו תורה שעה ביום"
    ]
   },
   "vey-ysh085": {
