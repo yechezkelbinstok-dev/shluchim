@@ -146,7 +146,7 @@ class War:
             a = np.clip(smin(np.clip(t - T, -8, 8), np.clip(I, -8, 8), .4), -8, 8).astype(np.float32)
             for w in WHO:
                 if w == who: h[w] = np.maximum(h[w], a) if j < 2 else smax(h[w], a, .15).astype(np.float32)
-                elif frm is None or w in frm: h[w] = smin(h[w], -a + (.6 if who != 'Red' and WHO.index(w) < WHO.index(who) else 0), .15).astype(np.float32)
+                elif (frm is None or w in frm) and w != 'Romania': h[w] = smin(h[w], -a + (.6 if who != 'Red' and WHO.index(w) < WHO.index(who) else 0), .15).astype(np.float32)
         return h
     def rings(s, phi):
         from skimage.measure import find_contours
@@ -172,7 +172,7 @@ class Front:
             if h[w].max() <= 0 or w == 'Romania' and t >= day('1918-12-15'): continue    # (by then the map's own borders have Bessarabia: they come in on 12 November, under this, so nothing flickers)
             p = skia.Path(); p.setFillType(skia.PathFillType.kEvenOdd); R = s.W.rings(h[w])
             for r in R: p.addPoly([skia.Point(float(x), float(y)) for x, y in r], True)
-            if R: o.append((TINT[w], p, 'Austria late' if w == 'Austria' and t >= day('1918-11-20') else w, .62 if w not in STATE else .45, 1, w in STATE))
+            if R: o.append((TINT[w], p, 'Austria late' if w == 'Austria' and t >= day('1918-11-20') else w, .62 if w not in STATE else .45, float(np.clip((day('1918-12-14') - t) / 22, 0, 1)) if w == 'Romania' and t < day('1919-01-01') else 1, w in STATE))
         return o
 class Towns(War):
     """the same war at the towns alone, to check every date"""
