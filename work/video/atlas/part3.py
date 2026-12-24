@@ -233,11 +233,32 @@ class Part3:
                 al = sum(m for i, m in wt.items() if i in I) * ease(math.log(sc / lo) / .3) * ease(math.log(hi / sc) / .3) * (1 - up.get(o, 0)); X0, Y0 = X((x, y)); z = (25 if o in ('USA', 'SUN') else 21) * 1.5; w = w1 * z / 2
                 if al < .02 or not (30 < X0 < W - 30 and 30 < Y0 < H - 30): continue
                 al *= ease((X0 - w - 4) / 60) * ease((W - 4 - X0 - w) / 60) * ease((Y0 - z - 4) / 40) * ease((H - 4 - Y0 - z) / 40); yield t, X0, Y0, z, al, (X0 - w, Y0 - z * .7, X0 + w, Y0 + z * .7)
+    def planned(s):
+        """the plan of the countries' names, or None if there is none for this timing"""
+        if '_plan' not in s.__dict__:
+            import json, os, part3_names as pn; s._plan = None
+            if os.path.exists(pn.FILE) and not os.environ.get('NOPLAN3'):
+                J = json.load(open(pn.FILE))
+                if J['n'] != s.n: print('part 3: the names were planned for another timing: python3 part3_names.py', flush=True)
+                else:
+                    V = {}; [V.setdefault((o, t, round(x, 3), round(y, 3)), []).append((room, h1, st)) for o, L in s.lab.items() for t, x, y, room, w1, h1, st in L]; [V.setdefault((o, t, x, y, 1), []).append((0, h1, st)) for o, L in s.near.items() for t, x, y, lo, hi, w1, h1, st in L]
+                    s._plan = [{**q, 'V': V[(q['o'], q['t'], q['x'], q['y'], *([1] * q['near']))]} for q in J['names']]
+        return s._plan
     def crowd(s, f, b, cx, cy, sc):
         """how far a country's name lies under dots: once it can no longer be read it steps back (the United States from the 1980s, on the map of the world)"""
         P = (s.P - (cx, cy)) * sc + (W / 2, H / 2); m = (P[:, 0] > b[0]) & (P[:, 0] < b[2]) & (P[:, 1] > b[1] + 2) & (P[:, 1] < b[3] - 2); F, G = s.F[:len(P)][m], s.G[:len(P)][m]; R = s.radius(f, sc) + .9
         n = float((np.clip((f - F) / 120 + .5, 0, 1) * (G > f)).sum()); return ease((n * math.pi * R * R / ((b[2] - b[0]) * (b[3] - b[1])) - .09) / .12)
     def lands(s, c, f, cx, cy, sc, mix, X):
+        N = s.planned()
+        if N is not None:                                               # (as planned for the whole part: part3_names.py; it steps back for nothing, and is off before a caption comes, not under it)
+            import part3_names as pn
+            for q in N:
+                al = max((ease((f - a) / 60) if a >= 0 else 1) * (ease((b - f) / 60) if b < s.n else 1) for a, b in q['on'])
+                if al < .02: continue
+                X0, Y0 = X((q['x'], q['y'])); wt = {s.st.index(d): m for m, d in mix}; V = [(sum(m for i, m in wt.items() if i in st), room, h1) for room, h1, st in q['V']]; a, room, h1 = max(V); z = float(pn.look(s, q['o'], room, 0, h1, np.array([sc]), q['near'])[0][0])
+                if z < 6 or not (-300 < X0 < W + 300 and -60 < Y0 < H + 60): continue
+                for j, v in enumerate(q['t'].split('\n')): text(c, v, X0, Y0 + (j - (q['t'].count('\n')) / 2) * z * 1.3 + z * .36, 'm', round(z * 4) / 4, skia.ColorSetARGB(190, 52, 44, 42), al * min(1., sum(v_[0] for v_ in V)), z * .08, 'c', .55, 6)
+            return
         for t, X0, Y0, z, al, b in s.countries(f, mix, X, sc):
             al *= s.dim(f, b, True) * (1 - s.crowd(f, b, cx, cy, sc))
             for j, v in enumerate(t.split('\n')):
