@@ -149,7 +149,7 @@ def plan(F, carry=None):
     its = []; tf = {(F.C.get('rename') or {}).get(k, k): v for k, v in (F.C.get('town_from') or {}).items()}
     vis = [(F.C['legs'][0]['d0'] if F.C['legs'] else 0)]
     for i, t in enumerate(F.T):
-        X, Y = scr(t[1], t[2]); near = (X > -330) & (X < 2250) & (Y > -70) & (Y < 1150); v = tf.get(t[0])
+        X, Y = scr(t[1], t[2]); near = (X > -400) & (X < 2320) & (Y > -260) & (Y < 1340); v = tf.get(t[0])
         if v is not None and t[3] != 'place':
             if v < 0: continue
             if v > 0: near &= fr >= F.to(v)
@@ -170,7 +170,7 @@ def plan(F, carry=None):
                 h = [(min(z[1], fr[b - 1]) - max(z[0], fr[a]), z[2]) for z in kept['T'].get(f'{t[0]}|{t[1]:.0f}|{t[2]:.0f}', ())]; h = max(h) if h else (0, None); q.was = h[1] if h[0] > 0 else None
             q.keep = a == 0 and t[0] in carry; q.o = (0 if q.stop else .5 if q.keep else 2, {'hq': 0, 'place': 1, 'mid': 1, 'chabad': 2, 'town': 3}[q.k], 0 if t[3] == 'place' or t[0] in FIRST else 1, 0 if t[0] in carry and a == 0 else 1, t[4].get('imp', 99) if t[3] == 'place' else t[4] if isinstance(t[4], (int, float)) else 9, -q.on); its.append(q)
     for i, (d0, d1, txt, x, y, sz, ls) in enumerate(F.N):
-        X, Y = scr(x, y); L = txt.split('\n'); w = max(F.w(v, 'm', sz, ls) for v in L); h = sz * 1.35 * len(L) - sz * .2; ok = np.array([d0 <= d < d1 for d in days]); near = ok & (X > -w / 2 - 60) & (X < 1920 + w / 2 + 60) & (Y > -h) & (Y < 1080 + h)
+        X, Y = scr(x, y); L = txt.split('\n'); w = max(F.w(v, 'm', sz, ls) for v in L); h = sz * 1.35 * len(L) - sz * .2; ok = np.array([d0 <= d < d1 for d in days]); near = ok & (X > -w / 2 - 240) & (X < 2160 + w / 2) & (Y > -h - 240) & (Y < 1320 + h)      # (well past the edges: with the camera moving fast a name is on the picture two looks after it was off it, and was taken for one coming up out of nowhere)
         for a, b in runs(near):
             q = Item(); q.i, q.a, q.b, q.X, q.Y, q.t, q.k, q.stop = i, a, b, X[a:b], Y[a:b], (txt,), 'land', False; q.box = np.stack([q.X - w / 2, q.Y - h / 2, q.X + w / 2, q.Y + h / 2], 1); q.born = a > 0 and not ok[a - 1]; q.dies = b < M and not ok[b]; q.o = (1, 0, 0, 0, -sz, 0); its.append(q)
     def room(B, q):
