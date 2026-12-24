@@ -9,7 +9,7 @@ USE = ['atlas/*.npy', 'atlas/yisroel.json', 'atlas/rides/*', 'atlas/fronts/*.npz
        *(f'atlas/{a}/{f}' for a in ('east', 'west') for f in ('land.pkl', 'lakes.pkl', 'rivers.pkl', 'tchum.pkl', 'states/*'))]
 code = sys.argv[2] if modal.is_local() and len(sys.argv) > 2 else os.path.dirname(os.path.abspath(__file__))
 image = (modal.Image.from_registry('ubuntu:24.04', add_python='3.13').apt_install('ffmpeg', 'libegl1', 'libgl1', 'libfontconfig1', 'libglib2.0-0')
-         .pip_install('skia-python==144.1', 'numpy==2.5.3', 'scipy==1.18.1', 'shapely==2.2.0', 'opencv-python-headless==5.1.0.95', 'pyproj==3.8.0', 'pyshp==3.2.0', 'scikit-image==0.26.0', 'numba==0.68.1', 'pillow==13.0.0.post1'))
+         .pip_install('skia-python==144.1', 'numpy==2.5.3', 'scipy==1.18.1', 'shapely==2.2.0', 'opencv-python-headless==5.1.0.95', 'pyproj==3.8.0', 'pyshp==3.2.0', 'scikit-image==0.26.0', 'numba==0.68.1', 'pillow==13.0.0'))
 if modal.is_local(): image = image.add_local_dir(code, '/code', ignore=['**/__pycache__', 'pages', '*.jpg', '*.png'])
 app = modal.App('film-map'); vol = modal.Volume.from_name('film-atlas', create_if_missing=True)
 @app.function(image=image, volumes={'/data': vol}, cpu=1.0, memory=3072, timeout=1500, max_containers=95, retries=1, serialized=True)
