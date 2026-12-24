@@ -146,7 +146,7 @@ class Part:
                 if a['d'][1] == b['d'][0]:
                     for x in range(len(a['on'])):
                         for y in range(len(b['on'])):
-                            if a['on'][x][3] and b['on'][y][2] and abs(a['on'][x][1] - b['on'][y][0]) <= 2 * STEP: m = (a['on'][x][1] + b['on'][y][0]) // 2; a['on'][x] = (*a['on'][x][:1], m + names.TURN // 2, a['on'][x][2], names.TURN); b['on'][y] = (m - names.TURN // 2, b['on'][y][1], names.TURN, b['on'][y][3]); print('one after the other:', a['name'].replace('\n', ' '), '->', b['name'].replace('\n', ' '), m)
+                            if a['on'][x][3] and b['on'][y][2] and abs(a['on'][x][1] - b['on'][y][0]) <= 2 * STEP: w_ = np.arange(max(0, b['on'][y][0] - 240), min(s.N, a['on'][x][1] + 240)); m = int(w_[min(len(w_) - 1, int(np.searchsorted(s.date[w_], np.datetime64(b['d'][0], 'ms').astype(np.int64))))]); a['on'][x] = (*a['on'][x][:1], m + names.TURN // 2, a['on'][x][2], names.TURN); b['on'][y] = (m - names.TURN // 2, b['on'][y][1], names.TURN, b['on'][y][3]); print('one after the other:', a['name'].replace('\n', ' '), '->', b['name'].replace('\n', ' '), m)
         s.tell(I, side, up)
         os.makedirs(f'{A}/names_plan', exist_ok=True); json.dump(o, open(f'{A}/names_plan/part{s.part}.json', 'w'), ensure_ascii=False, indent=0); print('written', len(o['towns']), 'towns', len(o['lands']), 'countries')
 @njit(cache=True)
