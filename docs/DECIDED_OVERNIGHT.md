@@ -33,3 +33,5 @@
 - **The border of Poland and the Soviet Union, 1921 to 1939.** The source had it with long straight pieces. It now follows today's district lines in Belarus, which still keep the old border, and by Kletsk the river Moroch, as in the treaty. A short piece by Dokshitz is still rough, because the district lines there were changed later. The old eastern edge of Latvia and Estonia is as the source has it (partly straight lines).
 - **Part 3, names.** A country's name stays in its place, and a town's name gives way. On the world map of 1964 Amsterdam has no name, because it had no room without covering one.
 - **Part 3, Ufaratzta.** The caption goes off before the years run on.
+- **Part 3, "United States" on the world map.** From the 1990s it goes off slowly, because the dots cover its letters and it can't be read any more.
+- **Part 3, dots under words.** A dot that lies under a caption or under the date steps back while the words are there.

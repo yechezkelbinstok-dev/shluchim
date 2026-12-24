@@ -71,10 +71,10 @@ class Part3:
         s.scene('17 Shemini Atzeres 5738'); s.go('ohel', 4.2); s.date('1977-10-04'); t7 = s.tag('770', SEVEN, 'r', -1); s.cap('Shemini Atzeres: the Rebbe has a heart attack during hakafos', 4.6, .2); s.stay(4.9); s.date('1977-10-05'); s.cap('For more than a month he is treated in 770, in his room', 4.4, .1); s.stay(4.7); s.date('1977-11-11'); s.cap('Rosh Chodesh Kislev: the Rebbe goes home', 3.8, .1); s.stay(4.1); s.off(t7, .4); s.date('1977-11-12')
         s.scene('18 Iran 5739'); s.go('iran', 4); s.date('1979-01-10'); q = [s.tag('*Tehran', (51.39, 35.69), 'r', -.6), s.tag('New York', SEVEN, 'l', -.6)]; s.cap('The Rebbe has Jewish children brought out of Iran, over 1,800 of them', 5.6, .1); [s.way(np.vstack([gc((51.39, 35.69), (12.25, 41.8)), gc((12.25, 41.8), SEVEN)[1:]]), a, 3.4, air=True, hold=.5, raw=True, planes=True) for a in (0, 1.1, 2.2)]; s.stay(6.4); s.off(q, .4); s.date('1979-04-20')
         s.scene('19 Lag BaOmer, 20 Tzivos Hashem'); s.go('world', 3); s.date('1980-05-04'); s.cap('The Rebbe institutes Lag BaOmer parades all over the world', 4.8, 0); s.stay(5); s.date('1980-09-20'); s.cap('The Rebbe founds Tzivos Hashem', 4, .2); s.stay(4.4); s.date('1981-01-10'); s.stay(3.6); s.date('1985-04-20'); s.stay(.2)
-        s.scene('21 The seforim, dollars, Hei Teves'); s.go('ohel', 4.2); s.date('1985-07-01'); t7 = s.tag('770', SEVEN, 'r', -1); s.cap("It is discovered that seforim are being taken from the Frierdiker Rebbe's library", 5.2, .1); s.stay(5.5); s.date('1986-04-20'); s.cap('The Rebbe begins giving out dollars every Sunday', 4, .1); s.stay(4.3); s.date('1987-01-06'); s.cap('Hei Teves, Didan Notzach: the court rules that the library belongs to Agudas Chassidei Chabad', 5.8, .1); s.stay(6.1); s.off(t7, .4); s.date('1987-01-07')
-        s.scene('22 Kinus, Chof-Beis Shevat'); s.go('world', 3.6); s.date('1987-11-21'); s.kinus = (s.f - 20, s.f + 290); s.cap('The first worldwide Kinus HaShluchim', 4.8, -.2); s.stay(5.2); s.date('1987-11-22'); s.go('ohel', 4); s.date('1988-02-10'); t7 = s.tag('770', SEVEN, 'r', -1); s.cap('Chof-Beis Shevat: histalkus of Rebbetzin Chaya Mushka', 5, .2); s.stay(5.4); s.off(t7, .4); s.date('1988-02-11')
+        s.scene('21 The seforim, dollars, Hei Teves'); s.go('ohel', 4.2); s.date('1985-07-01'); t7 = s.tag('770', SEVEN, 'ur', -1); s.cap("It is discovered that seforim are being taken from the Frierdiker Rebbe's library", 5.2, .1); s.stay(5.5); s.date('1986-04-20'); s.cap('The Rebbe begins giving out dollars every Sunday', 4, .1); s.stay(4.3); s.date('1987-01-06'); s.cap('Hei Teves, Didan Notzach: the court rules that the library belongs to Agudas Chassidei Chabad', 5.8, .1); s.stay(6.1); s.off(t7, .4); s.date('1987-01-07')
+        s.scene('22 Kinus, Chof-Beis Shevat'); s.go('world', 3.6); s.date('1987-11-21'); s.kinus = (s.f - 20, s.f + 290); s.cap('The first worldwide Kinus HaShluchim', 4.8, -.2); s.stay(5.2); s.date('1987-11-22'); s.go('ohel', 4); s.date('1988-02-10'); t7 = s.tag('770', SEVEN, 'ur', -1); s.cap('Chof-Beis Shevat: histalkus of Rebbetzin Chaya Mushka', 5, .2); s.stay(5.4); s.off(t7, .4); s.date('1988-02-11')
         s.go('world', 3.4); s.date('1988-06-01'); s.stay(3.4); s.date('1991-02-20'); s.stay(.1)
-        s.scene('24 Chof-Ches Nissan 5751'); s.go('ohel', 4); s.date('1991-04-12'); t7 = s.tag('770', SEVEN, 'r', -1); s.cap('Chof-Ches Nissan: “Tut altz vos ir kent”', 5, .2); s.stay(5.6); s.off(t7, .4); s.date('1991-04-13')
+        s.scene('24 Chof-Ches Nissan 5751'); s.go('ohel', 4); s.date('1991-04-12'); t7 = s.tag('770', SEVEN, 'ur', -1); s.cap('Chof-Ches Nissan: “Tut altz vos ir kent”', 5, .2); s.stay(5.6); s.off(t7, .4); s.date('1991-04-13')
         s.scene('23 The former Soviet Union'); s.go('ussr', 4.2); s.date('1991-08-20'); s.ussr = [('Moscow', (37.62, 55.78), 'r'), ('Kiev', (30.52, 50.45), 'l'), ('Tashkent', (69.24, 41.30), 'r'), ('Kharkov', (36.23, 49.99), 'r'), ('Peterburg', (30.33, 59.93), 'r'), ('Dnepropetrovsk', (35.04, 48.46), 'r'), ('Odessa', (30.72, 46.48), 'dl'), ('Kishinev', (28.83, 47.01), 'l'), ('Almaty', (76.93, 43.25), 'r'), ('Samara', (50.15, 53.2), 'r'), ('Minsk', (27.56, 53.9), 'u'), ('Riga', (24.1, 56.95), 'l'), ('Vilna', (25.28, 54.69), 'l'), ('Tbilisi', (44.8, 41.7), 'u')]; s.ussr0 = s.f; s.cap('Shluchim go to the former Soviet Union', 5.2, 1.6); s.stay(3.2); s.date('1991-12-26'); s.stay(3.6); s.ussr1 = s.f + 30; s.date('1992-01-20')
         s.scene('25 Chof-Zayin Adar 5752, 5754'); s.go('ohel', 4.2); s.date('1992-03-02'); a = [s.tag('770', SEVEN, 'ur', -1), s.tag('*The Ohel', OHEL, 'r', -1)]; s.at_ohel = s.f; s.cap('Chof-Zayin Adar: the Rebbe has a stroke at the Ohel', 5, .2); s.stay(7); s.date('1992-03-03'); s.stay(2.2); s.date('1994-03-10'); s.cap('Chof-Zayin Adar: the Rebbe has a second stroke', 4.4, .1); s.stay(4.7); s.date('1994-03-11')
         s.scene('26 Gimmel Tammuz'); s.stay(1.4); s.date('1994-06-12'); s.cap('Gimmel Tammuz: histalkus of the Rebbe', 6.6, .1); s.way(s.ohel, 2, 3.2, grey=True, hold=1.2, rebbe=True, raw=True); s.last = s.f + 400; s.stay(7.4); s.off(a, .5); s.date('1994-06-13')
@@ -198,9 +198,13 @@ class Part3:
                 if al < .02 or not (30 < X0 < W - 30 and 30 < Y0 < H - 30): continue
                 w = w1 * z / 2; al *= ease((X0 - w - 4) / 60) * ease((W - 4 - X0 - w) / 60) * ease((Y0 - z - 4) / 40) * ease((H - 4 - Y0 - z) / 40)
                 yield t, X0, Y0, z, al, (X0 - w, Y0 - z * .7 * (1 + t.count('\n')), X0 + w, Y0 + z * .7 * (1 + t.count('\n')))
+    def crowd(s, f, b, cx, cy, sc):
+        """how far a country's name lies under dots: once it can no longer be read it steps back (the United States from the 1980s, on the map of the world)"""
+        P = (s.P - (cx, cy)) * sc + (W / 2, H / 2); m = (P[:, 0] > b[0]) & (P[:, 0] < b[2]) & (P[:, 1] > b[1] + 2) & (P[:, 1] < b[3] - 2); F, G = s.F[:len(P)][m], s.G[:len(P)][m]; R = s.radius(f, sc) + .9
+        n = float((np.clip((f - F) / 120 + .5, 0, 1) * (G > f)).sum()); return ease((n * math.pi * R * R / ((b[2] - b[0]) * (b[3] - b[1])) - .09) / .12)
     def lands(s, c, f, cx, cy, sc, mix, X):
         for t, X0, Y0, z, al, b in s.countries(f, mix, X, sc):
-            al *= s.dim(f, b, True)
+            al *= s.dim(f, b, True) * (1 - s.crowd(f, b, cx, cy, sc))
             for j, v in enumerate(t.split('\n')):
                 if al > .02: text(c, v, X0, Y0 + (j - (t.count('\n')) / 2) * z * 1.3 + z * .36, 'm', round(z * 4) / 4, skia.ColorSetARGB(190, 52, 44, 42), al, z * .08, 'c', .55, 6)
     def seat(s):
@@ -241,15 +245,22 @@ class Part3:
         for t, k in s._t if towns else []: q = math.hypot(max(t[0] - b[2], b[0] - t[2], 0), max(t[1] - b[3], b[1] - t[3], 0)); a *= 1 - k * (1 - min(1, q / 8))
         return a
     def radius(s, f, sc): y = 1970 + s.t[f] / 365.25; w = 3.5 - 1.1 * ease((y - 1965) / 40); return float(np.interp(math.log(sc), [math.log(v) for v in (.05, .16, .74, 3, 30, 95)], [w, w + .5, 5.6, 6.4, 7.4, 8.4]))
+    def under(s, f):
+        """where there are words over the map (the date, a caption): a dot there steps back, so that it does not show between the letters"""
+        o = [((64, 58, 66 + max(width(s.DS[f][0], 'h', 64), width(s.DS[f][1], 'r', 30)), 162), 1.)]
+        for q in s.caps:
+            if q['f0'] <= f < q['f1']: w, L = s.cap_lines(q); o.append(((W / 2 - w / 2, H - 98 - 56 * (len(L) - 1), W / 2 + w / 2, H - 50), s.fade(f, q['f0'], q['f1'])))
+        return o
     def dots(s, c, f, cx, cy, sc, box=None, r=None):
         x0, y0, x1, y1 = box or (0, 0, W, H); r = r or s.radius(f, sc); n = bisect.bisect_right(s.F, f); P = (s.P[:n] - (cx, cy)) * sc + ((x0 + x1) / 2, (y0 + y1) / 2); m = (P[:, 0] > x0 - 12) & (P[:, 0] < x1 + 12) & (P[:, 1] > y0 - 12) & (P[:, 1] < y1 + 12) & (s.G[:n] + 60 > f); I = np.nonzero(m)[0]
         rim, ink = skia.Paint(AntiAlias=True, Color=skia.Color(*PAPER)), skia.Paint(AntiAlias=True, Color=skia.Color(*BLUE)); old = [i for i in I if f - s.F[i] >= 70 and s.G[i] > f]; R = r + (1.5 if r > 4.5 else .9)
+        T = [] if box else s.under(f); U = {i: math.prod(1 - k * (1 - min(1, math.hypot(max(b[0] - P[i, 0], P[i, 0] - b[2], 0), max(b[1] - P[i, 1], P[i, 1] - b[3], 0)) / 10)) for b, k in T) for i in I if any(b[0] - 10 < P[i, 0] < b[2] + 10 and b[1] - 10 < P[i, 1] < b[3] + 10 for b, k in T)}; old = [i for i in old if i not in U]
         for x, y in P[old]: c.drawCircle(float(x), float(y), R, rim)
         for x, y in P[old]: c.drawCircle(float(x), float(y), r, ink)
         for i in I:
             t = f - s.F[i]
-            if t >= 70 and s.G[i] > f: continue
-            x, y = map(float, P[i]); a = ease(t / 24) * (1 - ease((f - s.G[i]) / 60)); k = 1 + .75 * math.sin(math.pi * min(1, t / 70)) ** 2 if t < 70 else 1
+            if t >= 70 and s.G[i] > f and i not in U: continue
+            x, y = map(float, P[i]); a = ease(t / 24) * (1 - ease((f - s.G[i]) / 60)) * U.get(i, 1); k = 1 + .75 * math.sin(math.pi * min(1, t / 70)) ** 2 if t < 70 else 1
             if t < 70: c.drawCircle(x, y, r * (1 + 3.2 * ease(t / 70)), skia.Paint(AntiAlias=True, Color=skia.ColorSetARGB(round(90 * a * (1 - ease(t / 70))), *BLUE)))
             c.drawCircle(x, y, R * k, skia.Paint(AntiAlias=True, Color=skia.ColorSetARGB(round(255 * a), *PAPER))); c.drawCircle(x, y, r * k, skia.Paint(AntiAlias=True, Color=skia.ColorSetARGB(round(255 * a), *BLUE)))
     def lines(s, c, f, sc, X):
@@ -257,7 +268,8 @@ class Part3:
         for w in s.ways:
             if not w['a'] <= f <= w['c'] + 40: continue
             u = ease((f - w['a']) / (w['b'] - w['a'])); L = w['q'][-1] * u; k = np.searchsorted(w['q'], L); P = w['P'][:max(1, k)]; e = np.array([np.interp(L, w['q'], w['P'][:, i]) for i in (0, 1)]); P = np.vstack([P, e]); a = 1 - ease((f - w['c']) / 36); p = skia.Path(); p.addPoly([skia.Point(*X(q)) for q in P], False); col = (112, 108, 104) if w['grey'] else BLUE if w['air'] else (158, 44, 36)
-            if w['air']: c.drawPath(p, st(PAPER, 5.6, .75 * a, PathEffect=skia.DashPathEffect.Make([.01, 10], 0))); c.drawPath(p, st(col, 3.6, a, PathEffect=skia.DashPathEffect.Make([.01, 10], 0)))
+            if w['air']:
+                c.save(); c.clipRect(skia.Rect(*s.under(f)[0][0]).makeOutset(9, 4), skia.ClipOp.kDifference); c.drawPath(p, st(PAPER, 5.6, .75 * a, PathEffect=skia.DashPathEffect.Make([.01, 10], 0))); c.drawPath(p, st(col, 3.6, a, PathEffect=skia.DashPathEffect.Make([.01, 10], 0))); c.restore()   # (not through the date)
             else: c.drawPath(p, st((250, 247, 240), 9.5, .6 * a)); c.drawPath(p, st(col, 5, a))
         a, b = s.kinus
         if a - 5 < f < b + 40:
