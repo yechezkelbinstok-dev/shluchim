@@ -491,3 +491,5 @@ The drawing of the new Part 3 copy was stopped at 16:29 UTC (a quarter done): th
      (Told them: the clipping is from my rebuilding of the names, looked at only on stills; I'd stop the review here, and the next copy has the names and their other notes done, gone through on the moving video from end to end first; or to go on and skip the names. Waiting for what they choose.)
 209. (Part 1b, Peterburg 1843) "And the asifa goes on feels like unesexary tacked on ai slop"
      (To be: "For the three months of the asifa he refuses to sign. He is put under house arrest 22 times, each time for a few days." Told the owner.)
+210. (Part 1c, after Yekaterinoslav) "After pan away from yekotrinuslov, tchum hamoshav flashes out and I[n]"
+     (The names again: 194. In the new plan T'CHUM HAMOSHAV must stay up through that pan.)
