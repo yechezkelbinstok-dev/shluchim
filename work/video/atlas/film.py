@@ -128,7 +128,10 @@ class Film:
                     t = (np.arange(a, b) - g['fa']) / (g['fb'] - g['fa']); u = g['cum'][-1] * t * t * (3 - 2 * t); p = np.stack([np.interp(u, g['cum'], g['pts'][:, i]) for i in (0, 1)], 1); see = (np.abs(p - s.ck[a:b]) * sc[a:b, None] < [1040, 640]).all(1); x[a:b] = np.maximum(x[a:b], see * g['cum'][-1] * 6 * t * (1 - t) / (g['fb'] - g['fa']) * 60 * sc[a:b] / s.PACE)
         x = gf(mx(x, 9), 7, mode='nearest'); dt = (1 + x ** 6) ** (1 / 6); s.stretch = dt; T = np.r_[0, np.cumsum(dt)]; m = int(round(T[-1])) + 1; f = np.interp(np.linspace(0, T[-1], m), T, np.arange(n)); s.f_old = f
         for k in ('cam', 'ck'): a = getattr(s, k); setattr(s, k, np.stack([np.interp(f, np.arange(n), a[:, i]) for i in range(a.shape[1])], 1))
-        s.sc = np.exp(np.interp(f, np.arange(n), np.log(sc))); s.cam[:, 2] = s.sc / s.k; s.dist = np.interp(f, np.arange(n), s.dist); s.date = np.interp(f, np.arange(n), s.date.astype(float)).astype(np.int64); to = lambda q: float(np.interp(q, np.arange(n), T)) if q < n else q + T[-1] - n + 1
+        s.sc = np.exp(np.interp(f, np.arange(n), np.log(sc))); s.dist = np.interp(f, np.arange(n), s.dist)
+        # (the old camera's path was written down to a hundredth of its map's pixel: close in, the whole picture hopped a third of a pixel at a time instead of gliding)
+        s.ck = gf(s.ck, 9, axis=0, mode='nearest'); s.sc = np.exp(gf(np.log(s.sc), 9, mode='nearest')); s.cam[:, 2] = s.sc / s.k; s.cam[:, 3] = gf(s.cam[:, 3], 9, mode='nearest'); s.dist = gf(s.dist, 5, mode='nearest')
+        s.date = np.interp(f, np.arange(n), s.date.astype(float)).astype(np.int64); to = lambda q: float(np.interp(q, np.arange(n), T)) if q < n else q + T[-1] - n + 1
         for q in s.C['captions']: q['f0'], q['f1'] = to(q['f0']), to(q['f1'])
         for o in s.C.get('others') or []:
             for q in [o, *o['segs']]:
