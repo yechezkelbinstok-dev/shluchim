@@ -52,7 +52,9 @@ def gem(n):
         while n >= v: o += c; n -= v
     return o[:-1] + '״' + o[-1] if len(o) > 1 else o + '׳'
 MO = 'January February March April May June July August September October November December'.split()
-PLACE = {'Teveria': (35.541, 32.7885)}                                 # where the old film had a town's dot off the town
+# where the old film had a town's dot off the town (checked against geonames.org; Novgorod-Seversky was 80 km off, and Liadi lay over the border of 1772)
+PLACE = {'Teveria': (35.541, 32.7885), 'Liadi': (31.1686, 54.6006), 'Novgorod-Seversky': (33.263, 52.007), 'Zaslav': (26.825, 50.12), 'Sergiev Posad': (38.139, 56.312), 'Bryansk': (34.33, 53.25), 'Kaluga': (36.27, 54.52), 'Krasne': (31.43, 54.566),
+         'Mozyr': (29.245, 52.045), 'Pinsk': (26.09, 52.115), 'Slutzk': (27.55, 53.022), 'Riazan': (39.72, 54.63), 'Velizh': (31.187, 55.606)}
 THROUGH = {'mitteler_rebbe': {7: (8, 31.89, 51.05), 1: (8, 31.89, 51.05)}}   # Homel - Haditch and Haditch - Shklov go through Niezhin itself
 PASS = {'poland': [(9, -50, 58)]}                                      # Bergen (the owner, note 71)
 # a flight by way of the places where the plane came down for fuel: a moment at each (leg: places; the owner, note 91)
@@ -102,7 +104,7 @@ class Film:
         for x, y, n, r in [*(C.get('towns_add') or []), *s.M['towns']]:
             n = ren.get(n, n)
             if n not in seen and any(np.hypot(*(km([x, y])[0] - t[1:3])) < 7 for t in s.T if t[3] == 'place'): continue      # (the same town under its other name: Peterburg beside Leningrad)
-            if n not in seen and n not in NONAME: seen.add(n); s.T.append((n, *km([x, y])[0], tier.get(n, 'town' if n in ('Vilna', 'Warsaw', 'Kiev') else 'town'), r))
+            if n not in seen and n not in NONAME: seen.add(n); s.T.append((n, *(np.array(pc.ll2(*PLACE[n], area), float).ravel() if n in PLACE else km([x, y])[0]), tier.get(n, 'town' if n in ('Vilna', 'Warsaw', 'Kiev') else 'town'), r))
         s.T += [(n, *np.array(pc.ll2(lo, la, area), float).ravel(), 'town', 6) for v in FLY.get(clip, {}).values() for n, lo, la in v if n not in seen]
         if area == 'west': s.T += [(n, *pc.ll2(lo, la, area), 'town', 6) for n, lo, la in YISROEL if n not in seen]
         s.before()
