@@ -611,3 +611,6 @@ The drawing of the new Part 3 copy was stopped at 16:29 UTC (a quarter done): th
 267. (Dec 24 2026) "Volyn not volozhyna come on man you screwed up with the spelling also the p starting region you have to do it how it was spelled by the Rebbeim"
      -> Volhynia is "Volyn" everywhere; the region beginning with P (Podolia) by the Rebbeim's own spelling (their seforim: to be looked up, not guessed); every other region's name too.
      Looked up: the Alter Rebbe, Igros Kodesh letter 103, writes "ופאדאלייע ורוב מדינות וואלין" -> VOLYN and PODOLYE. Changed in labels.py and flight1812/labels.py (the old maps); the film as it is now writes neither (countries.py has only countries, LITHUANIA and UKRAINE).
+
+268. (Dec 24 2026) "I feel you never explain what the Yellow Army is. I don't even know what it is. What the hell is it? Is it Ukrainian nationalists?"
+     -> Yes. The name on the yellow: UKRAINIAN NATIONALISTS (it was UKRAINE, for 6 s and 5 s only), as long as the land has room for it; and a new caption after the first of the war: "Ukrainian nationalists fight for a country of their own" (new wording: waits for the owner's yes). The same question for every side on the map: who is it, and does a person who does not know see it?

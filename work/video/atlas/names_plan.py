@@ -11,7 +11,7 @@ WORTH = {'hq': 4., 'place': 3., 'mid': 2.6, 'chabad': 1.3, 'town': 1., 'land': 3
 STILL, MOVE, ZOOM, EDGE = 22., 12., 3., .4                                                                       # what it costs to come or to go: in a still picture, while the camera goes along, in a zoom, by the edge
 SIDE = np.array((0, .03, .05, .06, .07, .08, .10, .11))                                                         # right of its dot if all else is equal, then left, above, below, the corners
 LOOKS = ('hq', 'place', 'mid', 'chabad', 'town')
-SIDES = ('RED ARMY', 'WHITE ARMY', 'WHITE\nARMY', 'UKRAINE', 'GERMAN AND\nAUSTRIAN ARMIES', 'T’CHUM\nHAMOSHAV', 'T’CHUM HAMOSHAV')                       # each side of the Civil War has its name as soon as it has land, however short it is (note 214)
+SIDES = ('RED ARMY', 'WHITE ARMY', 'WHITE\nARMY', 'UKRAINIAN\nNATIONALISTS', 'GERMAN AND\nAUSTRIAN ARMIES', 'T’CHUM\nHAMOSHAV', 'T’CHUM HAMOSHAV')                       # each side of the Civil War has its name as soon as it has land, however short it is (note 214)
 class Part:
     def __init__(s, part):
         s.part = part; s.clips = film.PARTS[:6] if part == 1 else film.PARTS[6:]; plan = film.Film.plan; film.Film.plan = lambda F: None; hold = film.at.Atlas, film.FRONTS, film.co.PUSH

@@ -97,8 +97,8 @@ FRONTS = {'alter_rebbe': ['1812'], 'rashab': ['1915'], 'poland': ['1939'], 'fran
 OPEN = {'france': ('1940-03-20', '1940-05-01')}                        # the picture alone crosses the ocean, from him to the Rebbe: nothing to look at there, so quicker
 PARTS = 'alter_rebbe mitteler_rebbe tzemach_tzedek maharash rashab frierdiker_rebbe rr1930 poland france chicago paris'.split()   # the pieces in order
 NONAME = {'Brindisi', 'Le Havre', 'Azores', 'Madeira', 'Bermuda'}                                      # only where he changed ships: no name (the owner)
-SMALL = {'Alexandria'}; PUSH_N = 90
-ALSO = {'alter_rebbe': [('Orel', 15210.8)]}                              # he turns south there in October 1812; the line ran up to a point with no dot and no name
+SMALL = {'Alexandria', 'Cairo'}; PUSH_N = 90
+ALSO = {'alter_rebbe': [('Orel', 15210.8)], 'rr1930': [('Cairo', 2046.4, 270)]}                              # he turns south there in October 1812; the line ran up to a point with no dot and no name
 SHIPS = ('Serpa Pinto', 'Drottningholm', 'Île de France', 'Ile de France', 'Mauretania')
 # towns of Eretz Yisroel he did not stop in, so the map there is not bare
 YISROEL = [('Chaifa', 34.992, 32.815), ('Akko', 35.076, 32.925), ('Shechem', 35.262, 32.221), ('Yericho', 35.455, 31.857), ('Aza', 34.462, 31.504), ('Be’er Sheva', 34.791, 31.243), ('Beis She’an', 35.499, 32.497)]
@@ -152,7 +152,8 @@ class Film:
             lo, la = I.transform(X, Y); return np.stack(pc.ll2(lo, la, area), 1)
         s.km = km; s.path = km(C['path']); s.pd = np.array(C['pathd']); s.cam = np.array([(c + [0])[:4] if len(c) < 4 else c[:4] for c in C['frames']['cam']], float); s.ck = km(s.cam[:, :2]); s.sc = s.cam[:, 2] * s.k; s.date = np.array(C['frames']['date'], np.int64); s.dist = np.array(C['frames']['dist'], float); s.clip = clip
         s.S = json.load(open(f'{at.D}/{area}/states/states.json')); s.S0 = np.array([np.datetime64(a, 'ms').astype(np.int64) for a, _, _ in s.S], float); s._st = {}; s._own = {}; s._day = {}; s._cap, s._w = {}, {}
-        for n, d in ALSO.get(clip, ()):                                # (a stop the clip's own list left out)
+        for n, d, *h in ALSO.get(clip, ()):                            # (a stop the clip's own list left out; a number: the ride ends there and another begins, else the line's turn is smoothed away short of the town; the two halves are rides n and n + 1 of rides.WAY)
+            if h: k = next(k for k, g in enumerate(C['legs']) if g['d0'] < d < g['d1']); g = C['legs'][k]; C['legs'][k:k + 1] = [dict(g, d1=d), dict(g, d0=d)]; w = list(C.get('leg_was') or range(len(C['legs']) - 1)); w[k:k + 1] = [h[0], h[0] + 1]; C['leg_was'] = w
             if not any(p['name'] == n for p in C['places']): x, y = (float(np.interp(d, C['pathd'], [q[k] for q in C['path']])) for k in (0, 1)); C['places'].append({'name': n, 'xy': [x, y], 'visits': [d], 'key': False, 'small': True, 'imp': 11, 'x': x, 'y': y})
         ren = C.get('rename') or {}; tier = C.get('town_tier') or {}; seen = set(); s.T = []
         for p in C.get('places') or []: s.T.append((ren.get(p['name'], p['name']), *s.spot(p), 'town' if p['name'] in SMALL else 'place', p)); seen.add(ren.get(p['name'], p['name']))
