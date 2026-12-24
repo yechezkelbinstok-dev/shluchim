@@ -35,3 +35,6 @@
 - **Part 3, Ufaratzta.** The caption goes off before the years run on.
 - **Part 3, "United States" on the world map.** From the 1990s it goes off slowly, because the dots cover its letters and it can't be read any more.
 - **Part 3, dots under words.** A dot that lies under a caption or under the date steps back while the words are there.
+- **"Russian Empire" in the war of 1812.** While the French are in Russia the name stands further east (by Kaluga), so the map has a name while the Alter Rebbe flees. In its usual place it was off the picture for over a minute.
+- **"United States" in 1930.** It stood right under the line to St. Louis and never came up. It is a bit further east now, clear of all the trips.
+- **Towns put on their real spot.** Novgorod-Seversky was 80 kilometers off, Zaslav 12, Sergiev Posad 9. Liadi was 2 kilometers off, which put it on the wrong side of the border before 1772.
