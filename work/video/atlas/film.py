@@ -95,7 +95,7 @@ FLY = {'paris': {0: [('Gander', -54.57, 48.94), ('Shannon', -8.92, 52.70)]}}
 POLITICAL = {'paris': (2950, 3390)}                                    # Part 2's end: on the ship to New York the land goes over to the political map of Part 3 (world.py), under the same view (the owner, notes 92 and 96)
 FRONTS = {'alter_rebbe': ['1812'], 'rashab': ['1915'], 'poland': ['1939'], 'france': ['1940']}
 OPEN = {'france': ('1940-03-20', '1940-05-01')}                        # the picture alone crosses the ocean, from him to the Rebbe: nothing to look at there, so quicker
-HAND = {'frierdiker_rebbe': [('The Rebbe marries', 0, -112)]}      # (by hand, px on the picture: in the view that has this caption all moves so much; Warsaw and POLAND come out from under the caption of the wedding, under which POLAND went off and came back)
+HAND = {'frierdiker_rebbe': [('The Rebbe marries', 0, -112)], 'tzemach_tzedek': [('The Rebbe Maharash is born', -62, 0), ('The Rebbe Rashab is born', -62, 0)], 'maharash': [('The Rebbe Rashab marries', -62, 0)], 'rashab': [('The Frierdiker Rebbe marries', -62, 0)]}      # (by hand, px on the picture: in the view that has this caption all moves so much; Warsaw and POLAND come out from under the caption of the wedding, under which POLAND went off and came back; and Minsk out from under the long caption on Tomchei Tmimim, in the view of Lubavitch from 1829 to 1897)
 PARTS = 'alter_rebbe mitteler_rebbe tzemach_tzedek maharash rashab frierdiker_rebbe rr1930 poland france chicago paris'.split()   # the pieces in order
 NONAME = {'Brindisi', 'Le Havre', 'Azores', 'Madeira', 'Bermuda'}                                      # only where he changed ships: no name (the owner)
 SMALL = {'Alexandria', 'Cairo'}; PUSH_N = 90

@@ -5,7 +5,14 @@ Read this whole file before doing anything. It is kept short on purpose: only wh
 
 ## 0. Dec 19 (read first)
 
-### STATE Dec 24 2026, 21:45 UTC (newest; read first)
+### STATE Dec 24 2026, 23:35 UTC (newest first)
+- **Notes 268-273** (FILM_CORRECTIONS.md). 273: the caption about the Ukrainians is OUT; no new wording goes in, not even into a review copy, before the owner has read it and said yes. The five other proposed wordings (187, 205, 225, 226, 254) are not in the film.
+- **Civil War** reworked for 270-272: a line round every side (also against the old Russia of 1917, and in Crimea; 3.6 px), the winter 1917-18 has 900 frames instead of 620 (warflow.py pace), the south falls January-March as it did, no yellow south of the Azov, WHITE ARMY / UKRAINIAN NATIONALISTS drift with their land (warnames.py -> war_names.json; run after warflow.py, before names_plan.py). rashab is 9993 frames now.
+- **Names**: none is up for less than 4 s (IN_ = 40 looks; 36 of them flashed for 1.5 s before), coming or going in a still picture costs 60, but a country's name comes at the very day the land changes hands for next to nothing (s.ev). film.py HAND: views moved by hand (the wedding in Warsaw; Lubavitch 1829-1897).
+- **Note 269 OPEN**: three ways of the lines sent (Trieste-Paris); flow.py WAYS = curve | mid | real; I advised 2 (mid). Nothing about the lines is final before they choose.
+- After any change of the camera or timing: `bash $S/cam/names.sh` whole (plan, room, plan).
+
+## STATE BEFORE Dec 24 2026, 21:45 UTC (newest; read first)
 - **The owner's review of Parts 1 and 2 is finished** (notes 165-265), then 266 (Nazi colour) and 267 (Volyn, Podolye). Every note is in work/video/design/journey/FILM_CORRECTIONS.md: the only authority. A note is an example: the same fault is looked for everywhere in all three parts. No new copy is sent before the moving video has been watched from end to end.
 - **Sent**: the 1929 ride through Europe (no answer yet), two stills of the lighter Nazi shades (asked: good, or still too dark?). **Next to send, alone**: the Civil War (rashab 5950-9673 + frierdiker_rebbe 0-2330; scratchpad cam/war1.mp4 and war2.mp4, joined); say in the caption that the name GERMAN AND AUSTRIAN ARMIES is new.
 - **Waiting for the owner**: five captions (notes 187, 205, 225/226 twice, 254; wording under those notes), Part 3's captions (note 164), the Soviet red, the hidden shuls and chadorim, the Nazi shades.
