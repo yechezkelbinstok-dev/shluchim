@@ -323,19 +323,32 @@ though obviously if you find new moisdois then of course they get added").
   the Montreal zal, the same yeshiva as 117808: no year of its own), `FOUNDED_BY_HAND` (117962 from Oct 1980, Drizin's
   student center at 1801 Sigma Chi, the place founding-years already gives it; 117966, American Friends of Lubavitch,
   from Dec 1979): to be carried into data/founding-years.json when it is next rebuilt.
+- **The Caribbean's countries are sub-shetachim under Rabbi Mendel Zarchi (Dec 24, owner: "please add the head shluchim
+  as like regional directors or whatever to the various Caribbean ... Fetterman in the Virgin Islands ... the guy in
+  Jamaica").** data/sub-shetachim.json: each country with a Chabad house of its own, the whole country (`areas`,
+  outline "areas", as Luxembourg), its head the director chabad.org lists at its house (the same house as
+  data/country-heads.json): Aruba (Ahron Blasberg), the Bahamas (Sholom Bluming), Barbados (Eli Chaikin), Bermuda (Chaim
+  Birnhack), the Cayman Islands (Berel Pewzner), Curaçao (Refoel Silver), the Dominican Republic (Shimon Pelman, with
+  Puerto Plata's house), Grenada (Boruch Rozmarin), Jamaica (Yaakov Raskin), St. Barts (Yitzchok Gurewitch), St. Lucia
+  (Avraham Super), St. Maarten & St. Martin (Moishe Chanowitz, both sides of the island), Turks and Caicos (Shmulik
+  Berkowitz), the U.S. Virgin Islands (Asher Federman; his house is listed in `members`, being just off the map's
+  coastline). Puerto Rico is Zarchi's own. The rest of the shetach's countries have no house.
 - **Purple is chinuch only (Dec 24, owner: "Why are non chinuch places in Morocco not blue"; "you have not properly made
   all chinuch places and yeshiva's etc purple").** A place of the history is purple when it is a yeshiva, a school of the
   network or in `CHINUCH` (build-growth.py; flag `e`); a shliach's ring, a mikvah, a community are blue. A listing's dot
-  is purple when its oldest listing is chinuch by its chabad.org type (school, yeshiva, cheder, seminary, kollel,
-  preschool) or, untyped, by its name; by hand both ways in web/growth.html (`EDU_BY_HAND`, `NOT_EDU_BY_HAND`: Colel
-  Chabad is the charity, blue; Jewish Educational Media, typed a preschool, blue).
+  is purple when ANY listing there is chinuch (owner, Dec 24: "Every single chinuch moisid should be purple"), from the
+  first of them with a year, by its chabad.org type (day school, preschool, Hebrew school, cheder, yeshiva, high school,
+  kollel, seminary, semicha, vocational school) or, untyped, by its name; by hand both ways in web/growth.html
+  (`EDU_BY_HAND`: kollelim typed a shul or a community center, Rechovot's Mosdos Chinuch, Machon Chaya Mushka, Ganei
+  Chabad Beit Shemesh; `NOT_EDU_BY_HAND`: Colel Chabad the charity, Jewish Educational Media typed a preschool, the
+  Shaloh yeshiva camp, Torat Chabad Lebenei Hayeshivot the publisher; camps, Merkos offices and seniors' kollelim are
+  blue; "Mikve ..." names are mikvaot).
   **The main map too (Dec 24, owner: "Make chinuch moisdois purple also on the main map").** scripts/build-chinuch.py
   (run by build-growth.py at its end) writes web/data/chinuch.json, the centers at the main map's purple places: the
-  same rule on the main map's own dots (its centers at one address, by the oldest there, the years from
-  growth-world.json; a center with no year counts only where none there has one), and the places that a yeshiva or
-  school of the history is. It holds a copy of growth.html's lists: keep the two in step. index.html: `mOf` 3,
+  same rule on the main map's own dots (its centers at one address: purple when any is chinuch), and the places that a
+  yeshiva or school of the history is. It holds a copy of growth.html's lists: keep the two in step. index.html: `mOf` 3,
   `CHINUCH_DOT` (#8a3fa8, dark #cfa6ff, the growth map's; navy when the centers' dots are set to purple), drawn over the
-  other dots. 387 of 3,852 places. Rebuild it after build-data.mjs (build-growth.py does).
+  other dots. 463 of 3,852 places. Rebuild it after build-data.mjs (build-growth.py does).
 - **A state's or province's card has its shetach and head that year (Dec 24, owner: "why aren't individual states like by
   the old one where they show the head shliach or whatever it was at the time").** Each shetach the state is in that
   year, its name then and its head (and vaad), as the shetach card has them; Crown Heights left off (the Rebbe's seat is

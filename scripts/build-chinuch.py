@@ -5,9 +5,9 @@ Run after scripts/build-growth.py (it reads web/data/growth-world.json for the y
 
     python3 -I scripts/build-chinuch.py
 
-A place (the main map's dot: its centers at one address) is chinuch (a school, a yeshiva, a cheder, a preschool, a
-kollel, a seminary) when its oldest center there is, by chabad.org's type, or by its name where it has no type; and a
-place that a yeshiva or school of the history is (data/history-records.json, drawn at that place). The same rule as
+A place (the main map's dot: its centers at one address) is chinuch when any center there is a school, a yeshiva, a
+cheder, a preschool, a kollel or a seminary, by chabad.org's type, or by its name where it has no type (owner, Dec 24:
+"Every single chinuch moisid should be purple"); and a place that a yeshiva or school of the history is (data/history-records.json, drawn at that place). The same rule as
 web/growth.html's isEduRow and its m.hd.edu: keep the two in step. The main map draws a dot purple when any of its
 centers is listed here (owner, Dec 24: "Make chinuch moisdois purple also on the main map").
 """
@@ -22,11 +22,15 @@ CENTERS = os.path.join(ROOT, 'web/data/centers.geojson')
 OUT = os.path.join(ROOT, 'web/data/chinuch.json')
 
 EDU_TYPE = re.compile(r'School|Yeshiv|Cheder|Seminary|Semichah|Hebrew High|Kollel|Preschool')
-EDU_NAME = re.compile(r'Yeshiv|Jeshiv|Cheder|Heder|Talmud Tor|Rivk[ah]|Mesivt|Tomchei|Temimim|School|Schule|Academy|Seminar|'
+EDU_NAME = re.compile(r'Yeshiv|Jeshiv|Ieshiv|Cheder|Heder|Talmud Tor|Rivk[ah]|Mesivt|Tomchei|Temimim|School|Schule|Academy|Seminar|'
                       r'Kollel|Kolel|Kindergar|Creche|Crèche|Ohr Menachem|Oholei|Lev Tmimim', re.I)
-NOT_EDU_NAME = re.compile(r'^(Chabad (of|on|at)|Camp|C-teens)|Shul|Law School|Academic College|Summer Camp|Tiferet Z', re.I)
-EDU_BY_HAND = {'119602', '117831', '117752', '998343', '117769', '119608', '119943'}
-NOT_EDU_BY_HAND = {'4443863', '465934', '119619', '7125662', '118186'}  # (and Jewish Educational Media, typed a preschool)
+NOT_EDU_NAME = re.compile(r'^(Chabad (of|on|at)|Camp|C-teens|Mikv)|Shul|Law School|Academic College|Summer Camp|Tiferet Z', re.I)
+# (and kollelim typed a shul or a community center: Elad, Vienna, Panama; Rechovot's Mosdos Chinuch Chabad; Machon Chaya
+# Mushka, the women's seminary in Jerusalem, typed adult education; Ganei Chabad, Beit Shemesh's preschools)
+EDU_BY_HAND = {'119602', '117831', '117752', '998343', '117769', '119608', '119943', '1150876', '3369562', '5604369', '118428',
+               '119030', '5071180'}
+# (and Jewish Educational Media, typed a preschool; the Shaloh yeshiva camp; Torat Chabad Lebenei Hayeshivot, a publisher)
+NOT_EDU_BY_HAND = {'4443863', '465934', '119619', '7125662', '118186', '119804', '761582'}
 
 
 def is_edu(r):
@@ -41,27 +45,23 @@ def is_edu(r):
 def main():
     g = json.load(open(WORLD, encoding='utf-8'))
     dots, rows, hk = g['dots'], g['listings'], g['historyKeys']
-    year = {str(r[0]): r[4] for r in rows}
     # (the growth map's places that a yeshiva or school of the history is)
     hd, f = hk.index('hd'), hk.index('f')
     by_history = {str(rows[j][0]) for m in g['history'] if m[hd] is not None and m[hd] >= 0 and 'e' in (m[f] or '')
                   for j in dots[m[hd]][6]}
     # (the main map's own dots, its centers at one address, mushrooms and the kicked off left out as the page leaves them
-    # out of the colour: by the oldest there, a center with no year counting only where none there has one)
+    # out of the colour: purple when any of them is chinuch, owner, Dec 24: "Every single chinuch moisid should be purple")
     centers = json.load(open(CENTERS, encoding='utf-8'))['features']
     ids, places = set(), 0
     for ft in centers:
         here = [c for c in ft['properties']['centers'] if not c.get('mushroom') and not c.get('formerly')]
-        dated = [c for c in here if year.get(str(c['id']))]
-        y0 = min(year[str(c['id'])] for c in dated) if dated else None
-        oldest = [c for c in dated if year[str(c['id'])] == y0] if dated else here
-        if any(is_edu([c['id'], c.get('name'), c.get('type')]) for c in oldest) or any(str(c['id']) in by_history for c in here):
+        if any(is_edu([c['id'], c.get('name'), c.get('type')]) for c in here) or any(str(c['id']) in by_history for c in here):
             places += 1
             ids.update(str(c['id']) for c in here)
     ids = sorted(ids, key=lambda x: (len(x), x))
     out = {'about': 'Built by scripts/build-chinuch.py from web/data/centers.geojson and web/data/growth-world.json (the '
-                    'years): the centers at the main map\'s places that are chinuch (a school, a yeshiva, a cheder, a '
-                    'preschool, a kollel, a seminary, by the oldest there), drawn purple as on the growth map.',
+                    'history\'s places): the centers at the main map\'s places that are chinuch (a school, a yeshiva, a cheder, a '
+                    'preschool, a kollel, a seminary, any there), drawn purple as on the growth map.',
            'ids': ids}
     with open(OUT, 'w', encoding='utf-8') as fh:
         json.dump(out, fh, ensure_ascii=False, separators=(',', ':'))
