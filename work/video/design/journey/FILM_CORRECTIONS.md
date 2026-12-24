@@ -493,3 +493,4 @@ The drawing of the new Part 3 copy was stopped at 16:29 UTC (a quarter done): th
      (To be: "For the three months of the asifa he refuses to sign. He is put under house arrest 22 times, each time for a few days." Told the owner.)
 210. (Part 1c, after Yekaterinoslav) "After pan away from yekotrinuslov, tchum hamoshav flashes out and I[n]"
      (The names again: 194. In the new plan T'CHUM HAMOSHAV must stay up through that pan.)
+211. (Part 1c, 1915-18) "Shouldnt Germany proper be darker than its occupation color? Also it should be German empire idiot"
