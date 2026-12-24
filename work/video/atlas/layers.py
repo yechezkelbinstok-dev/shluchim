@@ -4,7 +4,7 @@
 # A piece already there is left alone: to draw a stretch of the map again (new borders, camera or timing), delete its pieces.
 import sys, os, subprocess, multiprocessing as mp, time; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); N = 500
 if sys.argv[1:2] == ['map']: os.environ['MAPONLY'] = '1'
-import numpy as np, cv2, film
+import numpy as np, cv2, film; cv2.setNumThreads(1)      # (before the fork: threads do not come along, and the workers would wait for them for ever)
 W, H = 1920, 1080; RAW = ['-f', 'rawvideo', '-pix_fmt', 'bgr24']; TAG = ['-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709']; FL = 'flags=accurate_rnd+full_chroma_int+full_chroma_inp'
 def enc(p, *how): return subprocess.Popen(['ffmpeg', '-y', '-v', 'error', *RAW, '-s', f'{W}x{H}', '-r', '60', '-i', '-', *how, '-threads', '1', *TAG, '-f', 'mp4', p], stdin=subprocess.PIPE)
 def one(q):

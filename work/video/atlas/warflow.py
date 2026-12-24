@@ -8,10 +8,10 @@ from civil import WHO, ST, day
 from scipy.ndimage import gaussian_filter as gf, gaussian_filter1d as g1, distance_transform_edt as edt, label
 from multiprocessing import Pool
 KEY = 3; FAR = 260.; EVEN = 34.; SMALL = 30.                               # frames between two looks; km at which a distance stops counting; frames of evening out; land narrower than twice this is left to its neighbours
-ALL = ['Red'] + WHO; HERE = os.path.dirname(os.path.abspath(__file__))
+ALL = ['Red'] + WHO + ['Old']; HERE = os.path.dirname(os.path.abspath(__file__))
 W_ = None; SOFT = 45.                                                      # km: how much the day a place is taken is evened out against its neighbours (no town falls as an island far behind the lines)
 def war():
-    w = civil.War(); w.F = [(a, gf(T, SOFT / ST) if np.ptp(T) else T, I, b) for a, T, I, b in w.F]; return w
+    w = civil.War(); w.old = gf(w.old, 30 / ST); w.F = [(a, gf(T, SOFT / ST) if np.ptp(T) else T, I, b) for a, T, I, b in w.F]; return w
 SMALLS = ('Romania', 'Lithuania', 'Latvia', 'Estonia'); O_ = {}
 def own(w):
     if w not in O_: G = civil.Grid(); O_[w] = civil.mask(G, w, '1921-04-10') | ~civil.mask(G, 'Soviet', '1917-12-06')
@@ -29,11 +29,6 @@ def galicia():
     """what Poland had in 1921 and Russia never did, and 16 km over"""
     if 'G' not in O_: G = civil.Grid(); O_['G'] = edt(~(civil.mask(G, 'Poland', '1921-04-10') & ~civil.mask(G, 'Soviet', '1917-12-06'))[::2, ::2]) <= 2
     return O_['G']
-def austrian():
-    """Galicia, and 16 km over; and the part of Russia's Poland that Austria held from 1915, west of the Bug"""
-    if 'A' not in O_:
-        G = civil.Grid(); s = W_.start['Austria'] > 0; O_['A'] = (edt(~(civil.mask(G, 'Austria', '1918-10-29') & civil.mask(G, 'Poland', '1921-04-10'))[::2, ::2]) <= 2, (s & G.fill(civil.P('18.0,49.5 18.0,53.0 23.6,53.0 23.55,51.6 24.0,50.8 24.1,50.3 22.0,49.5')))[::2, ::2])
-    return O_['A']
 def past():
     """past the land the war is on (the sea, East Prussia, Hungary) every spot goes with the nearest spot of that land, so a line runs straight on over the border, which cuts it"""
     if 'P' not in O_: G = civil.Grid(); O_['P'] = tuple(edt(~(civil.mask(G, 'Soviet', '1917-12-06') | civil.mask(G, 'Poland', '1921-04-10'))[::2, ::2], return_distances=False, return_indices=True))
@@ -45,6 +40,7 @@ def who(t):
     for i, w in enumerate(WHO):
         if w in SMALLS: h[w] = np.where(own(w), h[w], -8)                # (Lithuania, Latvia and Estonia only inside their own borders: Lithuania had Vilna in 1919 here, over Poland, and the map cut it off there, so it stayed red)
         m[h[w] > 0] = i + 1
+    if t < civil.day('1918-04-01'): m[(m == 0) & (t < W_.old)] = 1 + len(WHO)      # (Russia's still: the Reds have not come to have it yet)
     if civil.day('1918-11-01') <= t < civil.day('1919-08-25'): m[suvalk() & (m == 0)] = 1 + WHO.index('Germany')          # (the corner by Suvalk: the Germans were there until August 1919)
     if civil.day('1918-05-08') <= t < civil.day('1918-11-28'): m[rostov() & np.isin(m, (0, 1 + WHO.index('White')))] = 1 + WHO.index('Germany')     # (the Germans in Rostov, with enough land round it to see: the line ran on the dot itself, while the caption tells of them)
     m = m[::2, ::2][past()].copy()
@@ -54,11 +50,10 @@ def who(t):
         d = edt(np.pad(m == i, 1, mode='edge'))[1:-1, 1:-1] * ST * 2; L, n = label(m == i)
         if n: top = np.zeros(n + 1); np.maximum.at(top, L.ravel(), d.ravel()); bad |= (top < SMALL)[L] & (L > 0)
     if bad.any(): j = edt(bad, return_distances=False, return_indices=True); m = m[tuple(j)]
-    a, g = 1 + WHO.index('Austria'), 1 + WHO.index('Germany')
-    if t < civil.day('1918-11-01'): m[austrian()[0] & np.isin(m, (0, g))] = a      # (Galicia was Austria's own until November 1918: the line between the two armies runs over the border, not inside it, where nothing of the Germans' is drawn)
-    if t < civil.day('1918-11-12'): m[austrian()[1] & (m == g)] = a                # (and the land round Lublin and Kielce, theirs from 1915 until Poland's on 11 November: the Germans' advance of February 1918 had run over it here)
-    if not civil.day('1920-07-01') <= t < civil.day('1920-10-20'):      # (eastern Galicia, never Russia's: the Red Army was in it only then; before and after it is whoever's stands nearest, else it lay there without a colour; nor were the Germans ever in it)
-        r = galicia() & np.isin(m, (0, g)) if t >= civil.day('1918-11-12') else galicia() & (m == 0) | austrian()[0] & (m == g); ok = np.isin(m, [1 + WHO.index(w) for w in ('Austria', 'Ukraine', 'Poland')])
+    g, old = 1 + WHO.index('Germany'), 1 + len(WHO)
+    if t < civil.day('1918-11-12'): m[galicia() & np.isin(m, (0, old))] = g         # (Galicia was Austria's own until November 1918, and nothing of this is drawn in it: the line runs over the border, which cuts it)
+    elif not civil.day('1920-07-01') <= t < civil.day('1920-10-20'):    # (eastern Galicia, never Russia's: the Red Army was in it only then; before and after it is whoever's stands nearest, else it lay there without a colour)
+        r = galicia() & np.isin(m, (0, g)); ok = np.isin(m, [1 + WHO.index(w) for w in ('Ukraine', 'Poland')])
         if r.any() and ok.any(): j = edt(~ok, return_distances=False, return_indices=True); m[r] = m[tuple(j)][r]
     return m
 def lands():
@@ -117,7 +112,7 @@ def pace(d0, d1, n, still=.3, first=None):
     c = np.r_[0, np.cumsum(w)]; x = np.interp(np.linspace(0, c[-1], n), c, np.r_[d, d[-1] + 1]); return g1(x, 14., mode='nearest'), A
 if __name__ == '__main__' and sys.argv[1] == 'pace':
     import time; z = time.time(); o = {}
-    for clip, a, b, n, first in (('rashab', '1917-12-22', '1920-02-25', 1930, ('1918-02-21', 230)), ('frierdiker_rebbe', '1920-04-15', '1920-11-22', 610, None)):
+    for clip, a, b, n, first in (('rashab', '1917-11-06', '1920-02-25', 2700, ('1918-02-18', 620)), ('frierdiker_rebbe', '1920-04-15', '1920-11-22', 860, None)):
         x, A = pace(a, b, n, first=first); o[clip] = [[int(k), str(np.datetime64(int(x[k] * 864e5), 'ms'))[:16]] for k in [*range(0, n - 1, 15), n - 1]]; print(clip, [(k, d[:10]) for k, d in o[clip][::6]], round(time.time() - z, 1), flush=True)
     json.dump(o, open(os.path.join(HERE, 'civil_pace.json'), 'w')); sys.exit()
 if __name__ == '__main__':

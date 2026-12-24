@@ -119,8 +119,8 @@ def years1915():
     Ro = -between([(-t, m) for t, m in K[::-1]], RU); Ro = np.where(K[-1][1], day('1918-02-19'), Ro); q = np.where(G0 & np.isfinite(Ro), np.minimum(Ro, day('1915-10-02')), np.inf); T = np.where((edt(~G0) * ST < 34) & np.isfinite(T), np.maximum(T, gf(spread(q), 6 / ST) + 1.5), T); ing = gf(np.where(G0, 1, np.where(AH, -1, 0)).astype(float), 8 / ST); a, b = edt(~G0), edt(~(AH & ~G0)); ing = gf((b - a) * ST, 8 / ST)
     return G, dict(Tin=smooth(T, 9), inside=inside, part=part, Rin=smooth(Ri, 9), Rout=smooth(np.where(np.isfinite(Ro), Ro, np.inf), 9), ing=ing), []
 def held1915(Z, t):
-    lim = np.clip(Z['inside'] / 5, -60, 60); c = np.minimum(gf(np.clip(smin(t - Z['Tin'], lim, .8), -8, 8), 5 / ST), np.clip(Z['isles'] / 3, -8, 8)); au = np.minimum(c, np.clip(Z['part'] / 2, -8, 8)); r = gf(np.clip(smin(smin(t - Z['Rin'], Z['Rout'] - t, .8), np.clip(Z['ing'] / 5, -60, 60), .8), -8, 8), 5 / ST)
-    return [(c, 'Germany', EMPIRE), (au, 'Austria', EMPIRE), (r, 'Russia', 'Austria')]
+    lim = np.clip(Z['inside'] / 5, -60, 60); c = np.minimum(gf(np.clip(smin(t - Z['Tin'], lim, .8), -8, 8), 5 / ST), np.clip(Z['isles'] / 3, -8, 8)); r = gf(np.clip(smin(smin(t - Z['Rin'], Z['Rout'] - t, .8), np.clip(Z['ing'] / 5, -60, 60), .8), -8, 8), 5 / ST)
+    return [(c, 'Germany', EMPIRE), (r, 'Russia', 'Austria')]          # (what Germany's army and Austria's held of Russia: one land; the owner, notes 216, 217)
 def sd(m): return (edt(m) - edt(~m)) * ST                              # km inside (above 0) or outside a shape
 def years1939():
     G = Grid(13.8, 47.6, 29.2, 56.2, 'west'); PL = land(G, '1939-08-30', 'Poland'); SU = land(G, '1939-10-07', 'Soviet') | (PL & land(G, '1939-10-07', 'Lithuania'));   # (Vilna and the land round it: taken by the Soviets on 18-19 September, given to Lithuania in October)
@@ -167,7 +167,7 @@ def held1940(Z, t):
     return [(a, 'Germany', ('France', 'Belgium', 'Netherlands', 'Luxembourg'))]
 class Front:
     """one front in a clip: its outlines on every frame, and an even pace (the ground changing hands a frame changes gently, the front's own clock running a little before or behind the date)"""
-    TINT = {'France': '#9fb4ea', 'Germany': '#a9bfe6', 'Austria': '#ecd08a', 'Russia': '#b9d2ac', 'Soviet Union': '#e0a9a4'}
+    TINT = {'France': '#9fb4ea', 'Germany': co.OCCUPIED, 'Russia': '#b9d2ac', 'Soviet Union': '#e0a9a4'}
     WARS = {'1812': dict(make=years1812, held=lambda Z, t: [(held1812(Z, t), 'France', 'Russian Empire')], on='1812-07-05', ends=('1812-06-23T21:00', '1812-12-28')),
             '1939': dict(make=years1939, held=held1939, on='1939-08-30', ends=('1939-08-31T20:00', '1939-10-05T12:00'), dark=.45, tint={'Germany': '#c9d7ec', 'Soviet Union': co.COL['Soviet']}),
             '1940': dict(make=years1940, held=held1940, on='1940-05-09', ends=('1940-05-10T03:00', '1940-07-08'), dark=.45, tint={'Germany': '#c9d7ec'}, stay=True),

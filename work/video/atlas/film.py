@@ -5,7 +5,7 @@ import skia, atlas as at, prep_common as pc, countries as co, borders as bo, cue
 from pyproj import Transformer
 J = at.D + '/../jw/design/'; INK, ROUTE = skia.Color(33, 29, 26), skia.Color(158, 44, 36); FD = J + 'fonts/plex/'
 TF = {k: skia.Typeface.MakeFromFile(FD + v) for k, v in {'r': 'zYXGKVElMYYaJe8bpLHnCwDKr932-G7dytD-Dmu1swZSAXcomDVmadSD6llzAA.ttf', 'm': 'zYXGKVElMYYaJe8bpLHnCwDKr932-G7dytD-Dmu1swZSAXcomDVmadSD2FlzAA.ttf', 's': 'zYXGKVElMYYaJe8bpLHnCwDKr932-G7dytD-Dmu1swZSAXcomDVmadSDNF5zAA.ttf',
-      'i': 'zYXEKVElMYYaJe8bpLHnCwDKhdTEG46kmUZQCX598fQbM4jw8V78x9OWIhqbQ6g9.ttf', 'h': 'BCa5qYENg9Kw1mpLpO0bGM5lfHAAZHhDXEV93n0_.ttf', 'hm': 'BCa5qYENg9Kw1mpLpO0bGM5lfHAAZHhDXEVR2X0_.ttf'}.items()}
+      'i': 'zYXEKVElMYYaJe8bpLHnCwDKhdTEG46kmUZQCX598fQbM4jw8V78x9OWIhqpQ6g9.ttf', 'h': 'BCa5qYENg9Kw1mpLpO0bGM5lfHAAZHhDXEV93n0_.ttf', 'hm': 'BCa5qYENg9Kw1mpLpO0bGM5lfHAAZHhDXEVR2X0_.ttf'}.items()}
 _F = {}
 def font(k, sz):
     q = (k, round(sz * 4))
@@ -319,6 +319,16 @@ class Film:
             b, cut = j, 0
             while b > a and j + 1 < len(R) and R[b][2] - R[b][1] < 60 and cut + R[b][2] - R[b][1] <= 90: cut += R[b][2] - R[b][1]; put(R[b], R[j + 1][0]); b -= 1
             i = j + 1
+        # (up to a histalkus the days are counted, one after the other without a break: not 'Teves' and then at once its 24th; and where there is no time for that, the day itself comes at once, without a moment of its month before it; the owner, note 201)
+        R = runs()
+        for q in C['captions']:
+            if 'istal' not in q['text']: continue
+            i = next((i for i, r in enumerate(R) if r[1] <= q['f0'] + 30 < r[2]), 0)
+            if not i or R[i][0][2] != 'd' or R[i - 1][0][2] != 'm' or R[i - 1][0][0].split()[0] not in R[i][0][0]: continue
+            _, a, b = R[i - 1]; n_ = int((D[b] - D[a]) // 86400000)
+            if n_ and (b - a) / n_ >= 5:
+                for f in range(a, b): S[f] = line(D[f] // 86400000 * 86400000, D[f], 'd')
+            elif b - a < 75: put(R[i - 1], R[i][0])
         s.DS = S; mw = {q[:2]: 64 + max(width(q[0], 'h', 64), 2 + width(q[1], 'r', 30)) + 14 for q in set(S)}; q = np.array([mw[k[:2]] for k in S]); n = len(q)   # how far the date reaches: names may stand beside a short one
         s.TW = np.convolve(np.pad(np.lib.stride_tricks.sliding_window_view(np.pad(q, 60, 'edge'), 121).max(1), 30, 'edge'), np.ones(61) / 61, 'valid')[:n] if n > 1 else q
     AWAY, HOLD, GO = 40, 110, 60                                       # days: a stay shorter than AWAY does not end a journey; frames: a journey's line stays HOLD after its end, and is gone GO later
