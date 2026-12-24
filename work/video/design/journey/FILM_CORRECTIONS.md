@@ -470,3 +470,4 @@ The drawing of the new Part 3 copy was stopped at 16:29 UTC (a quarter done): th
 199. (Part 1a, September 1812) "After Napoleonic armies advance from mohainsk there's a fucking MAJOR JUMP to Moscow / It's not even a fucking jump it's a fucking teleportation what the fuck"
 200. (Part 1a, November 1812) "Ugh Kursk also moves aside for him / I guess maybe I should stop mentioning all them?"
      (Yes: the names that move aside are 168, one and the same cause, and are being taken out everywhere.)
+201. (Part 1a, December 1812) "Why do you flash to teves then chof gimmel and then chof daled teves rather than fast going through the days as the alter Rebbe flees and ending with his death you don't even have to change speed or whatever you can speed up dates as you want to maintain speed if you wish but why would you flash to teves first also why is the dot grey BEFORE the histalkus caption on chof daled???!!!"
