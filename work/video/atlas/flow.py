@@ -49,8 +49,9 @@ def who(t):
         d = edt(np.pad(m == i, 1, mode='edge'))[1:-1, 1:-1] * ST * 2; L, n = label(m == i)
         if n: top = np.zeros(n + 1); np.maximum.at(top, L.ravel(), d.ravel()); bad |= (top < SMALL)[L] & (L > 0)
     if bad.any(): j = edt(bad, return_distances=False, return_indices=True); m = m[tuple(j)]
-    if not civil.day('1920-07-01') <= t < civil.day('1920-10-20'):      # (eastern Galicia, never Russia's: the Red Army was in it only then; before and after it is whoever's stands nearest, else it lay there without a colour)
-        r = galicia() & (m == 0); ok = np.isin(m, [1 + WHO.index(w) for w in ('Austria', 'Ukraine', 'Poland', 'Germany')])
+    if t < civil.day('1918-11-01'): m[galicia() & np.isin(m, (0, 1 + WHO.index('Germany')))] = 1 + WHO.index('Austria')      # (Galicia was Austria's own until November 1918: the line between the two armies runs over the border, not inside it, where nothing of the Germans' is drawn)
+    if not civil.day('1920-07-01') <= t < civil.day('1920-10-20'):      # (eastern Galicia, never Russia's: the Red Army was in it only then; before and after it is whoever's stands nearest, else it lay there without a colour; nor were the Germans ever in it)
+        r = galicia() & np.isin(m, (0, 1 + WHO.index('Germany'))); ok = np.isin(m, [1 + WHO.index(w) for w in ('Austria', 'Ukraine', 'Poland')])
         if r.any() and ok.any(): j = edt(~ok, return_distances=False, return_indices=True); m[r] = m[tuple(j)][r]
     return m
 def lands():
