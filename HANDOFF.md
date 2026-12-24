@@ -174,6 +174,33 @@ though obviously if you find new moisdois then of course they get added").
   work was in Samarkand and Tashkent, already in), Malakhovka's shul (not shown to be Chabad), Kol Yaakov (not Chabad).
   `build_records.py` no longer makes data/history-records.json byte for byte (later fixes were made in the file by
   hand, such as place labels), so add records to the file itself, not by running it.
+- **Flagships are each their own institution (Dec 24, owner: "you just have that one moised as one continuous thing even
+  when they are completely separate things like how shereith Israel becomes chabad of Tennessee"; "why the fuck are
+  yeshiva schools and yeshiva achei tememim seperate moisdois").** Each entry of `flagships` in data/shetach-history.json
+  now resolves to one thing: a listing (`centerId`, or `via` "<id> (earlier)" for the same institution at an earlier place
+  or name: Achei Tmimim Pittsburgh is Yeshiva Schools 119653, Worcester's is 117633, New Haven's day school 117961,
+  Montreal's Tomchei Tmimim 117808, Newark's RCA 425138, Albuquerque's student center 117962), or a place of the history
+  (`mark`). A tap on the gold mark opens that institution's own card ("Western Pennsylvania flagship center, then at
+  Yeshiva Achei Tmimim"); a year's flagship is the latest begun whose institution is there that year. A listing at its
+  earlier place hides only itself, not the other listings at today's address. Shluchim who were rabbis of shuls that were
+  not Chabad are rings of their own, never gold: Rabbi Zalman Posner, Sherith Israel, Nashville (5709-5762); Rabbi
+  Shlomo Zalman Hecht, Anshei Lubavitch, Lawndale, then Warsaw Bikur Cholim, Peterson Park (5703-5739); Rabbi Osher
+  Feldman, Gardens Shul, Cape Town (5767-); Rabbi Pini Hecht, Marais Road Shul, Sea Point (5773-). Kalmanson's Chabad
+  House of Cincinnati (Reading Road 5735, Summit Road 5736; Congregation Lubavitch, open in 2008) is a place of its own.
+  In scripts/build-growth.py: `HD_BY_HAND` (a history place drawn as a given listing's dot), `SAME_FOUNDING` (262675,
+  the Montreal zal, the same yeshiva as 117808: no year of its own), `FOUNDED_BY_HAND` (117962 from Oct 1980, Drizin's
+  student center at 1801 Sigma Chi, the place founding-years already gives it; 117966, American Friends of Lubavitch,
+  from Dec 1979): to be carried into data/founding-years.json when it is next rebuilt.
+- **Purple is chinuch only (Dec 24, owner: "Why are non chinuch places in Morocco not blue"; "you have not properly made
+  all chinuch places and yeshiva's etc purple").** A place of the history is purple when it is a yeshiva, a school of the
+  network or in `CHINUCH` (build-growth.py; flag `e`); a shliach's ring, a mikvah, a community are blue. A listing's dot
+  is purple when its oldest listing is chinuch by its chabad.org type (school, yeshiva, cheder, seminary, kollel,
+  preschool) or, untyped, by its name; by hand both ways in web/growth.html (`EDU_BY_HAND`, `NOT_EDU_BY_HAND`: Colel
+  Chabad is the charity, blue).
+- **A state's or province's card has its shetach and head that year (Dec 24, owner: "why aren't individual states like by
+  the old one where they show the head shliach or whatever it was at the time").** Each shetach the state is in that
+  year, its name then and its head (and vaad), as the shetach card has them; Crown Heights left off (the Rebbe's seat is
+  on the card). The first flagship's name is in Hebrew on the Hebrew page (he.json's centers).
 - **Year by year (owner, Dec 23, the rule at the top):** each year of web/growth.html shows the world's countries as
   they stood at the end of that year (a change counts in the year it was made, Hebrew or Gregorian), shaded from the
   first shliach, center or roll-call year inside them: the Russian Empire, then the Soviet Union, then Russia; the

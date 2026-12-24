@@ -3591,7 +3591,8 @@
     "name": "Congregation Sherith Israel",
     "city": "Nashville",
     "nameHe": "קהילת שארית ישראל",
-    "kind": "shul"
+    "kind": "shul",
+    "mark": "nash-posner"
    },
    {
     "from": "1994",
@@ -3614,7 +3615,8 @@
     "quote": "The Local Chabad House has been operating since September 1975, first at 7719 Reading Road, Roselawn, and since last July on Summit Road.",
     "name": "Chabad House on Reading Road",
     "city": "Cincinnati",
-    "nameHe": "בית חב״ד ברחוב רידינג"
+    "nameHe": "בית חב״ד ברחוב רידינג",
+    "mark": "cin-chabad-house"
    },
    {
     "from": "1976-07",
@@ -3624,14 +3626,15 @@
     "source": "https://www.cincinnatijudaicafund.com/Detail/objects/1593",
     "name": "Chabad House on Summit Road",
     "city": "Cincinnati",
-    "nameHe": "בית חב״ד ברחוב סאמיט"
+    "nameHe": "בית חב״ד ברחוב סאמיט",
+    "mark": "cin-chabad-house"
    },
    {
     "from": "1995",
     "where": "Chabad of Blue Ash: first the Mangels' apartment in Hunters Creek, then a building on Kenwood Road (when, not found)",
     "lat": 39.232,
     "lon": -84.3783,
-    "via": "data/founding-years.json, 117703",
+    "via": "data/founding-years.json, 117703; 117703 (earlier)",
     "note": "Rabbi Yisroel Mangel (in Cincinnati from 1990) head from 1995 (owner). Chabad.org News (Oct 2025): the Rebbe 'sent the Mangels to Cincinnati in 1990, where they established Chabad of Blue Ash'; its Hunt Road center from Sept 2004. The star is on Blue Ash until then.",
     "name": "Chabad of Blue Ash",
     "city": "Blue Ash",
@@ -3659,7 +3662,9 @@
     "via": "data/founding-years.json, 117950",
     "name": "Chabad House at Ohio State",
     "city": "Columbus",
-    "nameHe": "בית חב״ד באוניברסיטת אוהיו סטייט"
+    "nameHe": "בית חב״ד באוניברסיטת אוהיו סטייט",
+    "centerId": "349392",
+    "same": "its own listing 349392, not the later flagship (Dec 24)"
    },
    {
     "from": null,
@@ -3682,12 +3687,13 @@
     "where": "the Rabbinical College of America's first home, Newark (address not found)",
     "lat": 40.73566,
     "lon": -74.17237,
-    "via": "data/founding-years.json, 425138",
+    "via": "data/founding-years.json, 425138; 425138 (earlier)",
     "name": "Rabbinical College of America",
     "city": "Newark",
     "source": "https://anash.org/rabbi-moshe-herson-90-ah/",
     "quote": "In 5720 (1960), the Rebbe sent him to Newark, New Jersey, to serve as a mashpia in a newly-established yeshiva ... This yeshiva ... became a center for Chabad activities across the state. Later, the yeshiva relocated to Morristown",
-    "nameHe": "הישיבה הגדולה של אמריקה"
+    "nameHe": "הישיבה הגדולה של אמריקה",
+    "same": "the listing 425138 as it was then (Dec 24)"
    },
    {
     "from": "1971",
@@ -3801,7 +3807,9 @@
     "name": "Chabad House at UMass",
     "city": "Amherst, Mass.",
     "nameHe": "בית חב״ד באוניברסיטת מסצ׳וסטס",
-    "cityHe": "אמהרסט, מסצ׳וסטס"
+    "cityHe": "אמהרסט, מסצ׳וסטס",
+    "centerId": "117624",
+    "same": "its own listing 117624, not the later flagship (Dec 24)"
    },
    {
     "from": null,
@@ -3889,8 +3897,9 @@
     "nameHe": "ישיבת אחי תמימים",
     "city": "Worcester",
     "kind": "yeshiva",
-    "via": "data/shetach-history.json, areas US-MA:central-massachusetts",
-    "note": "The yeshiva Moshe Yitzchak Hecht opened on 12 Tammuz 5702 (the Derher there); the AFL list of about 1984 has it at 22 Newton Ave., today's Chabad Lubavitch of Central Massachusetts."
+    "via": "data/shetach-history.json, areas US-MA:central-massachusetts; 117633 (earlier)",
+    "note": "The yeshiva Moshe Yitzchak Hecht opened on 12 Tammuz 5702 (the Derher there); the AFL list of about 1984 has it at 22 Newton Ave., today's Chabad Lubavitch of Central Massachusetts.",
+    "same": "the listing 117633 as it was then (Dec 24)"
    },
    {
     "from": null,
@@ -4066,7 +4075,9 @@
     "city": "Albuquerque",
     "source": "https://digitalrepository.unm.edu/cgi/viewcontent.cgi?article=1093&context=daily_lobo_1980",
     "quote": "The center, located at 1801 Sigma Chi St., is scheduled to open on Oct.10.",
-    "note": "Opened by Drizin; 'Chabad House 1801 Sigma Chi NE' with him in Nov 1983."
+    "note": "Opened by Drizin; 'Chabad House 1801 Sigma Chi NE' with him in Nov 1983.",
+    "via": "117962 (earlier)",
+    "same": "the listing 117962 as it was then (Dec 24)"
    },
    {
     "from": null,
@@ -4081,7 +4092,9 @@
     "city": "Albuquerque",
     "source": "https://www.reaganlibrary.gov/sites/default/files/2025-09/40-219-6927379-032-026-2025.pdf",
     "quote": "Chabad Lubavitch of New Mexico, 4800 Eubank N.E., Albuquerque; Chabad House, 1801 Sigma Chi N.E., Albuquerque",
-    "note": "The AFL list of about 1984 puts the state organization at Eubank, the Chabad House at Sigma Chi."
+    "note": "The AFL list of about 1984 puts the state organization at Eubank, the Chabad House at Sigma Chi.",
+    "via": "117962 (earlier)",
+    "same": "the listing 117962 as it was then (Dec 24)"
    },
    {
     "from": "1992",
@@ -4418,7 +4431,8 @@
     "nameHe": "קהילת אנשי ליובאוויטש",
     "city": "Chicago",
     "source": "https://www.chabad.org/news/article_cdo/aid/4265602/jewish/The-150-Year-Old-Chicago-Synagogue-the-Rebbe-Didnt-Let-Die.htm",
-    "quote": "Regarding those years in Lawndale ... the bustle of Chassidic life that went on"
+    "quote": "Regarding those years in Lawndale ... the bustle of Chassidic life that went on",
+    "mark": "chi-hecht"
    },
    {
     "from": null,
@@ -4433,7 +4447,8 @@
     "nameHe": "קהילת ורשה ביקור חולים",
     "city": "Chicago",
     "source": "https://www.chabad.org/news/article_cdo/aid/4265602/jewish/The-150-Year-Old-Chicago-Synagogue-the-Rebbe-Didnt-Let-Die.htm",
-    "quote": "In the mid-1960s, Rabbi Hecht accepted a rabbinic position at the large and well-established Warsaw Bickur Cholim Congregation in Peterson Park."
+    "quote": "In the mid-1960s, Rabbi Hecht accepted a rabbinic position at the large and well-established Warsaw Bickur Cholim Congregation in Peterson Park.",
+    "mark": "chi-hecht-wbc"
    },
    {
     "from": "1979-08",
@@ -4446,7 +4461,9 @@
     "cityHe": "אוונסטון",
     "source": "https://www.reaganlibrary.gov/sites/default/files/2025-09/40-219-6927379-032-026-2025.pdf",
     "quote": "Chabad Lubavitch of Greater Chicago, Regional Center, 2014 Orrington St., Evanston",
-    "note": "From Moscowitz's start as head (Aug 1979): he founded the Northwestern Chabad House within a year of coming to Chicago (Chicago Tribune obituary), and it was the regional center by about 1984 (the AFL list). In the American Friends of Lubavitch list of about 1984. Moscowitz founded the Northwestern Chabad House there within a year of coming (Chicago Tribune obituary, 2014: 'Within a year he founded what became the Tannenbaum Chabad House at Northwestern University in Evanston'); since when it was the regional center is not found."
+    "note": "From Moscowitz's start as head (Aug 1979): he founded the Northwestern Chabad House within a year of coming to Chicago (Chicago Tribune obituary), and it was the regional center by about 1984 (the AFL list). In the American Friends of Lubavitch list of about 1984. Moscowitz founded the Northwestern Chabad House there within a year of coming (Chicago Tribune obituary, 2014: 'Within a year he founded what became the Tannenbaum Chabad House at Northwestern University in Evanston'); since when it was the regional center is not found.",
+    "centerId": "117614",
+    "same": "its own listing 117614, not the later flagship (Dec 24)"
    },
    {
     "from": "1995",
@@ -4473,7 +4490,9 @@
     "source": "https://jewishchronicle.timesofisrael.com/a-postcard-from-the-early-days-of-yeshiva-schools/",
     "quote": "By summer, Rabbi Mordechai Dov Altein had started Yeshiva Achei T'mimim, the first Lubavitch yeshiva in America outside of New York. The afterschool program was based in three places at once ... Over the fall, Rabbi Altein consolidated this sprawling operation into one school at Adath Israel.",
     "note": "Summer 1942 (before it, an afterschool program in a private home from Dec 1941). The star is on the city.",
-    "kind": "yeshiva"
+    "kind": "yeshiva",
+    "via": "119653 (earlier)",
+    "same": "the listing 119653 as it was then (Dec 24)"
    },
    {
     "from": "1943",
@@ -4486,7 +4505,9 @@
     "source": "https://jewishchronicle.timesofisrael.com/a-postcard-from-the-early-days-of-yeshiva-schools/",
     "quote": "Rabbi Sholom Posner arrived in Pittsburgh in the summer of 1943. He turned Yeshiva Achei T'mimim into the parochial school it is today ... The yeshiva soon moved into a house with a surprisingly expansive yard at 3329 Dawson Street in Oakland.",
     "note": "'Soon' after summer 1943; shown from Posner's start.",
-    "kind": "yeshiva"
+    "kind": "yeshiva",
+    "via": "119653 (earlier)",
+    "same": "the listing 119653 as it was then (Dec 24)"
    },
    {
     "from": null,
@@ -4515,7 +4536,9 @@
     "source": "https://collive.com/montreals-legendary-leader/",
     "quote": "A day after their arrival, Yeshivas Tomchei Tmimim Lubavitch of Montreal, the Rabbinical College of Canada, was established, and the next day, the first class was held in the Nusach Ari Synagogue on Pine Avenue.",
     "note": "Kramer's yeshiva (he directed it from the day it opened, 24 Oct 1941). The star is near Pine Avenue (the synagogue's address not found).",
-    "kind": "yeshiva"
+    "kind": "yeshiva",
+    "via": "117808 (earlier)",
+    "same": "the listing 117808 as it was then (Dec 24)"
    },
    {
     "from": null,
@@ -4562,7 +4585,9 @@
     "cityHe": "נורת׳ יורק",
     "source": "https://www.chabad.ca/templates/articlecco_cdo/aid/3583030/jewish/Our-History.htm",
     "quote": "It was in the year 1974 that Rabbi and Mrs. Zalman and Esther Grossbaum arrived in Toronto to undertake the newly established Chabad Lubavitch organization. Starting with a modest building on the corner of Bathurst and Edinburgh Drive in North York",
-    "note": "The star is at the corner (approximate)."
+    "note": "The star is at the corner (approximate).",
+    "via": "117797 (earlier)",
+    "same": "the listing 117797 as it was then (Dec 24)"
    },
    {
     "from": "1982",
@@ -4588,7 +4613,9 @@
     "cityHe": "ניו הייבן",
     "source": "https://howardblas.com/2005/03/16/new-haven-day-school-unveils-new-name-new-vision/",
     "quote": "New Haven Hebrew Day School was founded by Rabbi Sheya Hecht's father, Rabbi Moshe Hecht, in 1946.",
-    "note": "The star is on the city."
+    "note": "The star is on the city.",
+    "via": "117961 (earlier)",
+    "same": "the listing 117961 as it was then (Dec 24)"
    },
    {
     "from": "1970",

@@ -280521,6 +280521,177 @@
    "tier": 2
   },
   {
+   "id": "nash-posner",
+   "kind": "shlichus",
+   "title": "Rabbi Zalman Posner, sent by the Frierdiker Rebbe as rav of Congregation Sherith Israel in Nashville (not a Chabad shul), which he led for 53 years; he founded the Akiva day school",
+   "who": [
+    "Rabbi Zalman Posner"
+   ],
+   "sentBy": "the Rebbe Rayatz",
+   "place": {
+    "name": "Nashville",
+    "name_he": "נאשוויל",
+    "lat": 36.1316,
+    "lon": -86.8239,
+    "coordHow": "ours (Sherith Israel, West End Ave.)"
+   },
+   "from": "1949",
+   "end": "2002",
+   "sources": [
+    "https://www.chabad.org/news/article_cdo/aid/2561928/jewish/Rabbi-Zalman-I-Posner-Prolific-Author-Pioneer-in-Jewish-Outreach-87.htm",
+    "https://www.lubavitch.com/rabbi-zalman-i-posner-emissary-author-leader/",
+    "https://crownheights.info/notices/433746/boruch-dayan-hoemes-rabbi-zalman-posner-obm/",
+    "https://www.jewishledger.com/2014/04/zalman-posner-was-a-pioneer-in-jewish-outreach/",
+    "https://en.wikipedia.org/wiki/Zalman_I._Posner"
+   ],
+   "quote": "Chabad.org (2014): 'In 1949, he was told by the sixth Rebbe about a rabbinic post at Congregation Sherith Israel in Nashville, Tenn'. CrownHeights.info: 'sent as a Chabad Shliach to revitalize Jewish life in Tennessee by the Previous Lubavitcher Rebbe in 1949'. Lubavitch.com: 'In Nashville, Posner served as the rabbi of Congregation of Sherith Israel and the founder of Akiva Jewish day school.' Jewish Ledger: 'the Chabad rabbi in Nashville, Tenn. for 53 years'.",
+   "via": "our research",
+   "endNote": "53 years from 1949 (Jewish Ledger); he died on 23 Apr 2014",
+   "type": "shlichus",
+   "show": "dot",
+   "tier": 2
+  },
+  {
+   "id": "chi-hecht",
+   "kind": "shlichus",
+   "title": "Rabbi Shlomo Zalman Hecht, the Frierdiker Rebbe's choice as rav of Congregation Anshei Lubavitch in Lawndale, Chicago (from the end of 1942), until he took the Warsaw Bikur Cholim Congregation in the mid-1960s",
+   "who": [
+    "Rabbi Shlomo Zalman Hecht"
+   ],
+   "sentBy": "the Rebbe Rayatz",
+   "place": {
+    "name": "Chicago",
+    "name_he": "שיקגו",
+    "label": "Lawndale",
+    "lat": 41.8625,
+    "lon": -87.714,
+    "coordHow": "Lawndale (the shul's address not found: data/shetach-history.json, flagships, illinois)"
+   },
+   "from": "1942-12",
+   "end": "1967",
+   "sources": [
+    "https://www.chabad.org/news/article_cdo/aid/4265602/jewish/The-150-Year-Old-Chicago-Synagogue-the-Rebbe-Didnt-Let-Die.htm",
+    "https://www.juf.org/rabbi-daniel-moscowitz-regional-director-chabad-lubavitch-of-illinois-dies/"
+   ],
+   "quote": "Chabad.org: 'The candidate the Rebbe had in mind was none other than Rabbi Shlomo Zalman (Solomon S.) Hecht ... Finally, as 1942 came to a close, the Hechts relocated to Chicago.' JUF News: 'Rabbi Shlomo Zalman Hecht of Congregation Anshei Lubavitch, the Head Shliach of the state'.",
+   "via": "our research",
+   "endNote": "'In the mid-1960s' he took the Warsaw Bikur Cholim post (chabad.org): after 1963, by 1967",
+   "type": "shlichus",
+   "show": "dot",
+   "tier": 2,
+   "endAfter": "1963"
+  },
+  {
+   "id": "chi-hecht-wbc",
+   "kind": "shlichus",
+   "title": "Rabbi Shlomo Zalman Hecht, rav of the Warsaw Bikur Cholim Congregation in Peterson Park, Chicago (not a Chabad shul), from the mid-1960s until his passing",
+   "who": [
+    "Rabbi Shlomo Zalman Hecht"
+   ],
+   "place": {
+    "name": "Chicago",
+    "name_he": "שיקגו",
+    "label": "Peterson Park",
+    "lat": 41.9953,
+    "lon": -87.7262,
+    "coordHow": "Peterson Park (data/shetach-history.json, flagships, illinois)"
+   },
+   "from": "1967",
+   "fromNote": "by 1967: 'In the mid-1960s' (chabad.org)",
+   "end": "1979-08-17",
+   "sources": [
+    "https://www.chabad.org/news/article_cdo/aid/4265602/jewish/The-150-Year-Old-Chicago-Synagogue-the-Rebbe-Didnt-Let-Die.htm"
+   ],
+   "quote": "Chabad.org: 'In the mid-1960s, Rabbi Hecht accepted a rabbinic position at the large and well-established Warsaw Bickur Cholim Congregation in Peterson Park.'",
+   "via": "our research",
+   "sentByRecord": "chi-hecht",
+   "endNote": "his passing, 24 Menachem Av 5739",
+   "type": "shlichus",
+   "show": "dot",
+   "tier": 2
+  },
+  {
+   "id": "cin-chabad-house",
+   "kind": "institution",
+   "title": "The Chabad House of Cincinnati, Rabbi Sholom Ber Kalmanson's: from Sept 1975 at 7719 Reading Road, Roselawn, from July 1976 on Summit Road; it became Congregation Lubavitch, the regional headquarters of Chabad of Southern Ohio",
+   "who": [
+    "Rabbi Sholom Ber Kalmanson"
+   ],
+   "place": {
+    "name": "Cincinnati",
+    "name_he": "סינסינטי",
+    "lat": 39.19404,
+    "lon": -84.47409,
+    "coordHow": "Summit Road, Roselawn (data/shetach-history.json, flagships, southern-ohio)"
+   },
+   "from": "1975-09",
+   "endAfter": "2008",
+   "sources": [
+    "https://www.cincinnatijudaicafund.com/Detail/objects/1593",
+    "https://lukeford.net/blog/?p=2780"
+   ],
+   "quote": "Cincinnati Post (10 May 1977, the catalogue's description): 'The Local Chabad House has been operating since September 1975, first at 7719 Reading Road, Roselawn, and since last July on Summit Road.' Cincinnati Post (19 Sept 1998, quoted by Luke Ford, 2008): 'The small Chabad House on Summit Road later became Congregation Lubavitch and the regional headquarters for Chabad of Southern Ohio.' His biography (chabadoh.org, quoted there, 2008): 'At present, Rabbi Kalmanson serves as Executive Vice President, Chabad of Southern Ohio, and Spiritual Leader, Congregation Lubavitch'.",
+   "via": "our research",
+   "endNote": "open in 2008 (his biography of then); its own end not found",
+   "type": "institution",
+   "show": "dot",
+   "tier": 2
+  },
+  {
+   "id": "cpt-feldman",
+   "kind": "shlichus",
+   "title": "Rabbi Osher Feldman, a Chabad rabbi from Sydney, rabbi of the Gardens Shul (the Cape Town Hebrew Congregation, not a Chabad shul) since 2007",
+   "who": [
+    "Rabbi Osher Feldman"
+   ],
+   "place": {
+    "name": "Cape Town",
+    "name_he": "קייפטאון",
+    "lat": -33.9297,
+    "lon": 18.4172,
+    "coordHow": "ours (the Gardens Shul, 88 Hatfield St.)"
+   },
+   "from": "2007",
+   "ongoing": true,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Gardens_Shul",
+    "https://gardensshul.co.za/about/",
+    "https://www.sajr.co.za/cape-town-s-gardens-shul-glorious-past-bright-future/"
+   ],
+   "quote": "Wikipedia: 'In 2007, the congregation hired a 24-year old Chabad rabbi, Osher Feldman from Sydney as its new spiritual leader.' The shul: 'Rabbi Osher and Sarah Feldman have been at the Gardens Shul since 2007.' SA Jewish Report: 'In 2007 we hit the jackpot when we employed (then 24-year-old) Rabbi Oshie Feldman and his wife Sarah'.",
+   "via": "our research",
+   "type": "shlichus",
+   "show": "dot",
+   "tier": 2
+  },
+  {
+   "id": "cpt-hecht",
+   "kind": "shlichus",
+   "title": "Rabbi Pini Hecht at the Marais Road Shul (the Green & Sea Point Hebrew Congregation, not a Chabad shul): its assistant rabbi from 2013, its rabbi from 2022",
+   "who": [
+    "Rabbi Pini Hecht"
+   ],
+   "place": {
+    "name": "Cape Town",
+    "name_he": "קייפטאון",
+    "label": "Sea Point",
+    "lat": -33.9186,
+    "lon": 18.3866,
+    "coordHow": "ours (the Marais Road Shul, Sea Point)"
+   },
+   "from": "2013",
+   "ongoing": true,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Marais_Road_Shul",
+    "https://maraisroadshul.com/about/"
+   ],
+   "quote": "Wikipedia: 'Rabbi Pini Hecht, also from the Chabad movement, has been with the congregation since 2013 as an assistant rabbi, and as a rabbi since 2022.' The shul: 'Rabbi Pini and Rebbetzin Chani Hecht have been part of the Marais Road Shul community since 2013, with Rabbi Hecht now serving as Senior Rabbi.'",
+   "via": "our research",
+   "type": "shlichus",
+   "show": "dot",
+   "tier": 2
+  },
+  {
    "id": "geo-shluchim",
    "kind": "network",
    "title": "The Chabad shluchim in Georgia, from Levitin's first network to the 1946 exit",

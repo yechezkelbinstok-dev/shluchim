@@ -78,6 +78,32 @@ JOINED_LATER = {
 
 # History records shown as dots that are not a place a shliach was sent to (his arrest, prison, exile, an escape, a
 # visit): left off the map and out of the regions' first years
+# a place of the history that is a center of today the distance rule misses, or takes for another (its listing id)
+HD_BY_HAND = {
+    'vey-ysh086': '117808',  # (Tomchei Tmimim Montreal of 1941: the Rabbinical College of Canada, not the zal's listing)
+    'vey-ysh100': '117633',  # (Achei Tmimim Worcester: 22 Newton Ave., today's Chabad of Central Massachusetts and its day school)
+}
+# a listing whose start the shetach history has from before data/founding-years.json's year (the same institution at an
+# earlier place, or by an earlier name): its date, confidence and why (to be carried into founding-years.json)
+FOUNDED_BY_HAND = {
+    '117962': ('1980-10', 'medium', "Chabad of New Mexico: founding-years has its earlier place, the Chabad House at 1801 "
+               "Sigma Chi Road (1984 directory); the Daily Lobo (UNM, Oct 1980) has Rabbi Drizin's Chabad Jewish Student "
+               "Center opening there (data/shetach-history.json, flagships, new-mexico)",
+               # (who ran it then: Drizin, in the student paper to Nov 1983; the Schmuklers from 1992, its About page)
+               [{'name': 'Rabbi Chaim Itche Drizin', 'role': 'director', 'from': '1980-10', 'seen': '1983-11'},
+                {'name': 'Rabbi Chaim Schmukler', 'role': 'director', 'from': '1992'},
+                {'name': 'Devorah Leah Schmukler', 'role': 'director', 'from': '1992'}]),
+    '117966': ('1979-12', 'medium', "American Friends of Lubavitch, Washington: Rabbi Avremel Shemtov's, known there from "
+               "the first National Menorah, Dec 1979 (data/shetach-history.json, heads, washington-dc); founding-years' "
+               "1992 is Rabbi Levi Shemtov's start"),
+}
+# a listing whose founding is another's (the same institution, listed twice): no year of its own on the growth map
+SAME_FOUNDING = {
+    '262675': "the Rabbinical College of Quebec, Montreal's zal: its 1941 is Tomchei Tmimim Montreal's (117808), and its "
+              "'77 years' in 2020 the yeshiva's building of 5703; when the zal had a place of its own is not found",
+}
+# the history's institutions and networks that are chinuch (yeshivas and the network's schools always are): purple
+CHINUCH = {'mor-network', 'sam-shakarov', 'mor-midelt', 'mor-agadir-beisrivkah', 'tn-tunis-beis-rivkah'}
 NOT_A_PLACE = {
     'vey-shluchim-7': 'his arrest and three years of exile',
     'vey-shluchim-13': 'his arrest, and exile to Poltava',
@@ -279,7 +305,7 @@ def dots_of(geo, fy, keep, region_of):
             continue
         rows = []
         for c in cs:
-            e = fy.get(str(c['id'])) or {}
+            e = {} if str(c['id']) in SAME_FOUNDING else fy.get(str(c['id'])) or {}
             y = e.get('year')
             rows.append((y if y else 9999, str(c['id']), c, e))
         rows.sort(key=lambda r: (r[0], r[2].get('name') or ''))
@@ -311,6 +337,8 @@ def flagships(hist):
     out = []
     for sid, lst in (hist.get('flagships') or {}).items():
         for f in lst:
+            if f.get('mark'):  # (a place of the history of its own, Posner's posting at Sherith Israel: it is in the history)
+                continue
             b = f.get('fromBound') or {}
             start = f.get('from') or b.get('by') or b.get('after')
             if f.get('lon') is None or not start:
@@ -339,6 +367,10 @@ def history(records, shapes):
         par = by_id.get(r.get('sentByRecord') or '')
         kind = {'shlichus': 's', 'yeshiva': 'y', 'org': 'o', 'community': 'c', 'network': 'w'}.get(k) or \
             ('n' if k == 'institution' and not r.get('sentBy') and par and par.get('kind') == 'network' else 'i')
+        # (chinuch, purple: a yeshiva, a school, a Talmud Torah, a network of schools; the rest blue, as the centers:
+        # owner, Dec 24, "Why are non chinuch places in Morocco not blue")
+        if kind in 'yn' or r['id'] in CHINUCH:
+            flags += 'e'
         lon, lat = pl.get('lon'), pl.get('lat')
         reg = shapes.region(lon, lat) if lat is not None else None
         out.append({'id': r['id'], 'lon': lon, 'lat': lat, 's': start, 'sh': sh, 'e': end or '', 'eh': eh, 'ea': str(r.get('endAfter') or ''),
@@ -586,9 +618,11 @@ def occupation_ends(marks):
 def marks_for(marks, dots, flags, listings):
     """The history's marks as rows of HISTORY_KEYS; 'hd': the dot (its index) a mark is drawn as, where it is at a
     center already there or founded with it (within 1.5 km and by two years after it, or 15 km and two years either
-    way), and 'hf' the date of the flagship of the history that marks it (15 km, two years), from which it is that
-    flagship: not drawn twice."""
+    way, or by hand: HD_BY_HAND). 'hf' is no longer set: a place of the history is drawn as itself, and a flagship of the
+    history is the institution it was, its own listing or place (owner, Dec 24: "you just have that one moised as one
+    continuous thing even when they are completely separate things")."""
     rows = []
+    at_listing = {listings[j][0]: i for i, d in enumerate(dots) for j in d[6]}
     for m in marks:
         if 'hd' in m:  # (one of the map's own firsts: the center it becomes, already found)
             rows.append([dict(m, hf='')[k] for k in HISTORY_KEYS])
@@ -606,11 +640,10 @@ def marks_for(marks, dots, flags, listings):
             # Tomchei Tamimim purple, why does that change today?"; Jerusalem's yeshivas of the 1920s are not Colel Chabad)
             if best is not None and m['k'] in 'ynwi' and not any(LEARNING.search(listings[j][2] or '') for j in dots[best][6]):
                 best = None
+            if m['id'] in HD_BY_HAND:
+                best = at_listing.get(HD_BY_HAND[m['id']])
             if best is not None:
                 m['hd'] = best
-            near = [start for sid, start, lon, lat, n, c, k in flags if km(m['lon'], m['lat'], lon, lat) < 15 and abs(year_of(start) - y0) <= 2]
-            if near:
-                m['hf'] = min(near)
         rows.append([m[k] for k in HISTORY_KEYS])
     return rows
 
@@ -769,6 +802,10 @@ def past_units(dots, spans, tab, seat, shapes, marks=()):
 def main():
     geo = json.load(open(CENTERS, encoding='utf-8'))
     fy = json.load(open(YEARS, encoding='utf-8'))['centers']
+    for cid, (date, conf, why, *who) in FOUNDED_BY_HAND.items():
+        fy[cid] = {**(fy.get(cid) or {}), 'year': int(date[:4]), 'date': date, 'confidence': conf, 'hebrewYear': None}
+        if who:
+            fy[cid]['people'] = who[0]
     hist = json.load(open(HIST, encoding='utf-8'))
     records = json.load(open(RECORDS, encoding='utf-8'))['records']
     shapes = Shapes(SHAPES)

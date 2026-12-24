@@ -1,5 +1,5 @@
 {
- "about": "Hand-written cards for the history's places on the growth map (web/growth.html), in English and Hebrew, in place of the research's long titles (owner, Dec 23: \"This should be a proper, nice, professional situation. Not an alpha version crude\"). n: the card's title; d: its description; who: rows of people, [label en, label he, [names]]; sb: who sent him or set it up, when the research's own words for it are notes. rel: the label for the record it follows, where that is another shliach's posting (none: no row); plh: its place's name in Hebrew, where the map has none. Names in Hebrew: people. Built into web/data/growth-world.json by scripts/build-growth.py.",
+ "about": "Hand-written cards for the history's places on the growth map (web/growth.html), in English and Hebrew, in place of the research's long titles (owner, Dec 23: \"This should be a proper, nice, professional situation. Not an alpha version crude\"). n: the card's title; what: a short line under it, what he was there or what it was; d: its description; who: rows of people, [label en, label he, [names]]; sb: who sent him or set it up, when the research's own words for it are notes. rel: the label for the record it follows, where that is another shliach's posting (none: no row); plh: its place's name in Hebrew, where the map has none. Names in Hebrew: people. Built into web/data/growth-world.json by scripts/build-growth.py.",
  "people": {
   "Rabbi Shlomo Matusof": "הרב שלמה מטוסוב",
   "Rabbi Michoel Lipsker": "הרב מיכאל ליפסקר",
@@ -48,7 +48,12 @@
   "Rabbi Moshe Mordechai Epstein": "הרב משה מרדכי עפשטיין",
   "Rabbi Refoel Nimotin": "הרב רפאל נימוטין",
   "Reb Avraham Medalia": "ר׳ אברהם מדליה",
-  "Rabbi Yitzchok Kogan": "הרב יצחק קוגן"
+  "Rabbi Yitzchok Kogan": "הרב יצחק קוגן",
+  "Rabbi Zalman Posner": "הרב זלמן פוזנר",
+  "Rabbi Shlomo Zalman Hecht": "הרב שלמה זלמן העכט",
+  "Rabbi Sholom Ber Kalmanson": "הרב שלום בער קלמנסון",
+  "Rabbi Osher Feldman": "הרב אשר פלדמן",
+  "Rabbi Pini Hecht": "הרב פיני העכט"
  },
  "cards": {
   "mor-network": {
@@ -441,6 +446,102 @@
     "His home in Leningrad was its Chabad House under the Soviets: a minyan, shiurim, weddings and brissin in secret, and kosher food. He learned shechita when the city was left without kosher meat.",
     "ביתו בלנינגרד היה בית חב״ד תחת השלטון הסובייטי: מניין, שיעורים, חתונות ובריתות בסתר, ואוכל כשר. כשנשארה העיר בלי בשר כשר, למד שחיטה."
    ]
+  },
+  "nash-posner": {
+   "n": [
+    "Rabbi Zalman Posner",
+    "הרב זלמן פוזנר"
+   ],
+   "what": [
+    "Rav of Congregation Sherith Israel",
+    "רב קהילת שארית ישראל"
+   ],
+   "d": [
+    "Sent by the Frierdiker Rebbe in 1949 as rav of Sherith Israel, a shul that was not Chabad, and led it for 53 years. He founded the Akiva day school.",
+    "נשלח בידי אדמו״ר הריי״צ בתש״ט לכהן כרב קהילת שארית ישראל, בית כנסת שאינו חב״די, ועמד בראשה 53 שנה. ייסד את בית הספר ״עקיבא״."
+   ]
+  },
+  "chi-hecht": {
+   "n": [
+    "Rabbi Shlomo Zalman Hecht",
+    "הרב שלמה זלמן העכט"
+   ],
+   "what": [
+    "Rav of Congregation Anshei Lubavitch",
+    "רב קהילת אנשי ליובאוויטש"
+   ],
+   "plh": "לונדייל",
+   "d": [
+    "The Frierdiker Rebbe chose him as rav of Congregation Anshei Lubavitch in Lawndale.",
+    "אדמו״ר הריי״צ בחר בו לרב קהילת אנשי ליובאוויטש בלונדייל."
+   ]
+  },
+  "chi-hecht-wbc": {
+   "n": [
+    "Rabbi Shlomo Zalman Hecht",
+    "הרב שלמה זלמן העכט"
+   ],
+   "what": [
+    "Rav of the Warsaw Bikur Cholim Congregation",
+    "רב קהילת ורשה ביקור חולים"
+   ],
+   "plh": "פיטרסון פארק",
+   "d": [
+    "From the mid-1960s rav of the Warsaw Bikur Cholim Congregation in Peterson Park, a shul that was not Chabad, until his passing in Av 5739.",
+    "מאמצע שנות הכ״ף רב קהילת ורשה ביקור חולים בפיטרסון פארק, בית כנסת שאינו חב״די, עד פטירתו באב תשל״ט."
+   ]
+  },
+  "cin-chabad-house": {
+   "n": [
+    "Chabad House of Cincinnati",
+    "בית חב״ד בסינסינטי"
+   ],
+   "what": [
+    "Chabad House",
+    "בית חב״ד"
+   ],
+   "who": [
+    [
+     "Director:",
+     "מנהל:",
+     [
+      "Rabbi Sholom Ber Kalmanson"
+     ]
+    ]
+   ],
+   "d": [
+    "Rabbi Sholom Ber Kalmanson opened it in September 1975 on Reading Road and moved it to Summit Road in July 1976. It became Congregation Lubavitch, the regional headquarters of Chabad of Southern Ohio.",
+    "הרב שלום בער קלמנסון פתח אותו באלול תשל״ה ברחוב רידינג, ובתמוז תשל״ו העביר אותו לרחוב סאמיט. לימים היה לקהילת ליובאוויטש, המטה האזורי של חב״ד בדרום אוהיו."
+   ]
+  },
+  "cpt-feldman": {
+   "n": [
+    "Rabbi Osher Feldman",
+    "הרב אשר פלדמן"
+   ],
+   "what": [
+    "Rabbi of the Gardens Shul",
+    "רב בית הכנסת גרדנס"
+   ],
+   "d": [
+    "A Chabad rabbi from Sydney, rabbi of the Gardens Shul, the Cape Town Hebrew Congregation, since 2007.",
+    "רב חב״די מסידני, רב בית הכנסת גרדנס, קהילת קייפטאון העברית, מאז תשס״ז."
+   ]
+  },
+  "cpt-hecht": {
+   "n": [
+    "Rabbi Pini Hecht",
+    "הרב פיני העכט"
+   ],
+   "what": [
+    "Rabbi of the Marais Road Shul",
+    "רב בית הכנסת מארה רוד"
+   ],
+   "d": [
+    "Assistant rabbi of the Marais Road Shul, the Green & Sea Point Hebrew Congregation, from 2013, and its rabbi from 2022.",
+    "עוזר הרב בבית הכנסת מארה רוד, קהילת גרין וסי פוינט העברית, מתשע״ג, ורבו מתשפ״ב."
+   ],
+   "plh": "סי פוינט"
   },
   "geo-shluchim": {
    "n": [
