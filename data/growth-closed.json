@@ -1,11 +1,11 @@
 {
-  "about": "Chabad places that are gone, for the growth map: each from the year it opened to the year it closed, with the place, the people and the source. moves: a listing of today that was somewhere else before (the dot is there until 'to', then at today's place). fixes: a listing's opening year, corrected. open: what is still being looked for. A place goes on the map only with a source for when it opened and when it closed; 'lastSeen' (with no 'to') is the last year a source shows it open, when nothing says when it closed.",
+  "about": "Chabad places that are gone, for the growth map: each from the year it opened to the year it closed, with the place, the people and the source. moves: a listing of today that was somewhere else before (the dot is there until 'to', then at today's place). fixes: a listing's opening year, corrected. open: what is still being looked for. A place goes on the map only with a source for when it opened and when it closed; 'lastSeen' (with no 'to') is the last year a source shows it open, when nothing says when it closed. peopleHe: the people's names in Hebrew. notListed: places open today that chabad.org's directory does not list, from when they opened.",
   "places": [
     {
       "id": "nz-christchurch",
       "kind": "chabad-house",
       "name": "Chabad House of Christchurch",
-      "nameHe": "בית חב״ד קרייסטצ'רץ'",
+      "nameHe": "בית חב״ד קרייסטצ׳רץ׳",
       "people": [
         "Rabbi Mendel Goldstein",
         "Mrs. Sara Goldstein",
@@ -14,7 +14,7 @@
       "sentBy": "the Rebbe's shluchim office (Chabad of New Zealand)",
       "place": {
         "name": "Christchurch",
-        "nameHe": "קרייסטצ'רץ'",
+        "nameHe": "קרייסטצ׳רץ׳",
         "lat": -43.5321,
         "lon": 172.6362
       },
@@ -112,14 +112,14 @@
       "id": "tn-djerba-yeshiva",
       "kind": "yeshiva",
       "name": "Oholei Yosef Yitzchak Lubavitch yeshiva, Djerba",
-      "nameHe": "ישיבת אהלי יוסף יצחק ליובאוויטש, ג'רבה",
+      "nameHe": "ישיבת אהלי יוסף יצחק ליובאוויטש, ג׳רבה",
       "people": [
         "Rabbi Nissan Pinson"
       ],
       "sentBy": "the Rebbe",
       "place": {
         "name": "Djerba",
-        "nameHe": "ג'רבה",
+        "nameHe": "ג׳רבה",
         "lat": 33.8076,
         "lon": 10.8451
       },
@@ -209,7 +209,8 @@
         "https://lubavitch.com/three-years-later-israels-evacuees-dodge-rockets-long-to-return",
         "https://www.chabad.org/news/article_cdo/aid/620448/jewish/Books-on-Wheels.htm"
       ],
-      "quote": "Lubavitch.com: 'Rabbi Yigal Kirschnzaft of Nitsan who was the Chabad representative in Gush Katif since 1982'. Chabad.org (2008): 'Rabbi Yigal and Tzipora Kirshnzaft – who arrived in the now non-existent Neve Dekalim 25 years ago'."
+      "quote": "Lubavitch.com: 'Rabbi Yigal Kirschnzaft of Nitsan who was the Chabad representative in Gush Katif since 1982'. Chabad.org (2008): 'Rabbi Yigal and Tzipora Kirshnzaft – who arrived in the now non-existent Neve Dekalim 25 years ago'.",
+      "nameHe": "חב״ד חבל עזה"
     }
   ],
   "fixes": [
@@ -245,5 +246,44 @@
     "Panama: Rabbi Zushe Wilhelm left in March 1988; who was at Beth El after him.",
     "Iran: Rabbis Sholom Ber Hecht and Hertzel Illulian went in 1978 on a Merkos visit, not a posting.",
     "Djerba and the Tunis schools: when each closed."
+  ],
+  "peopleHe": {
+    "Rabbi Mendel Goldstein": "הרב מענדל גולדשטיין",
+    "Mrs. Sara Goldstein": "הרבנית שרה גולדשטיין",
+    "Rabbi Shmuel Friedman": "הרב שמואל פרידמן",
+    "Rabbi Hirsch Rabiski": "הרב הירש רביסקי",
+    "Rabbi Azriel Chaikin": "הרב עזריאל חייקין",
+    "Rabbi Nissan Pinson": "הרב ניסן פינסון",
+    "Rabbi Yigal Kirshenzaft": "הרב יגאל קירשנזפט",
+    "Mrs. Tzipora Kirshenzaft": "הרבנית ציפורה קירשנזפט",
+    "Rabbi Sholom Glitzenstein": "הרב שלום גליצנשטיין",
+    "Mrs. Tamar Glitzenstein": "הרבנית תמר גליצנשטיין"
+  },
+  "notListed": [
+    {
+      "id": "la-luang-prabang",
+      "kind": "chabad-house",
+      "name": "Chabad House of Luang Prabang",
+      "nameHe": "בית חב״ד לואנג פרבנג",
+      "people": [
+        "Rabbi Sholom Glitzenstein",
+        "Mrs. Tamar Glitzenstein"
+      ],
+      "sentBy": "the Rebbe",
+      "place": {
+        "name": "Luang Prabang",
+        "nameHe": "לואנג פרבנג",
+        "lat": 19.8856,
+        "lon": 102.1347
+      },
+      "from": "2017",
+      "fromNote": "the Glitzensteins arrived at the start of 2017 to set up the Chabad house, where they live; Chabad's 92nd country (May 2017)",
+      "sources": [
+        "https://www.timesofisrael.com/chabad-opens-in-laos-its-92nd-country/",
+        "https://forward.com/fast-forward/373273/chabad-house-opens-in-laos-its-92nd-country/",
+        "https://powerbase.info/index.php/Chabad_Lubavitch_of_Laos"
+      ],
+      "quote": "Times of Israel, May 2017: Rabbi Sholom Glitzenstein and his wife Tamar arrived at the beginning of the year to set up the Chabad House in Luang Prabang."
+    }
   ]
 }

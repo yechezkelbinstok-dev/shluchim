@@ -514,12 +514,24 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   // center, or what came before it, data.first: a flagship or first place of the history (Nashville's Sherith Israel,
   // 1949), a place of the history there (Chicago's yeshiva of Kislev 5701), a Rebbe's seat, or the year the Kinus
   // HaShluchim's roll call gives a country's shlichus (scripts/build-growth.py)
+  const slotS = (iso, heb) => (iso ? slotOf(iso, +String(iso).slice(0, 4), heb) : null);
   const FIRST = {}, FIRST_BY = {};
   for (const d of DOTS) if (d.st && !d.late && (FIRST[d.st] == null || d.y0 < FIRST[d.st])) { FIRST[d.st] = d.y0; FIRST_BY[d.st] = { kind: 'dot', d }; }
   for (const [r, [iso, heb, kind, ref, label]] of Object.entries(data.first || {})) {
     const y = slotOf(iso, +String(iso).slice(0, 4), heb);
     if (FIRST[r] == null || y <= FIRST[r]) { FIRST[r] = y; FIRST_BY[r] = { kind, ref, label, y }; } // (a tie: the history's, with its own card)
   }
+  // (the world's countries: each one's first, chosen by hand, data/growth-firsts.json: the first shliach, Chabad house,
+  // yeshiva or institution, never a Rebbe's seat, never only the roll call's year: owner, Dec 23, "Russia, first seat of
+  // the Mitteler Rebbe. Explain to me how the hell that makes sense"; a country with none has no Chabad yet)
+  const TFIRST = data.firsts || {};
+  const tFirst = (t) => ({ kind: 't', t, ref: t.mark || null, y: slotOf(t.date, +String(t.date).slice(0, 4), t.heb) });
+  if (WORLD) for (const r of Object.keys(FIRST)) if (!/^(US|CA)-/.test(r)) { delete FIRST[r]; delete FIRST_BY[r]; }
+  for (const [r, t] of Object.entries(TFIRST)) { FIRST_BY[r] = tFirst(t); FIRST[r] = FIRST_BY[r].y; }
+  // (the years each had Chabad, from its first: a country is shaded only while there is: owner, Dec 23, "Algeria has
+  // never had a Chabad house ... why was it even still there?"; Denmark from 5718 to 5728, and again from 5756)
+  const spansOf = (list) => (list || []).map(([a, b]) => [slotS(a, 0), b ? slotS(b, 0) : Infinity]);
+  const PRES = {}; for (const [r, list] of Object.entries(data.presence || {})) PRES[r] = spansOf(list);
   // ---------- the world's countries year by year (owner, Dec 23: "You should be using year by year maps of the world"):
   // the past's (CShapes 2.0) until today's map takes over on the last change (data.past.end: the annexation decrees of
   // 30 September 2022, owner: "use today's map from when the last country changes ... the year that Russia signed the
@@ -559,11 +571,9 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   // 1996 is not East Germany's)
   if (PAST) PU.forEach((g, i) => {
     if (!g.properties.g) return;
-    const [dl, du, f] = PAST.rows[i] || [[], [], 0], r = `p${i}`, end = g.properties.b ? PSPAN[i][1] : Infinity;
-    const take = (y, by) => { if (y < end && (FIRST[r] == null || y < FIRST[r] || (y === FIRST[r] && by.kind !== 'dot'))) { FIRST[r] = y; FIRST_BY[r] = by; } };
-    for (const j of dl) { const d = DOT_AT.get(j); if (d && !d.late) take(d.y0, { kind: 'dot', d }); }
-    for (const [j, u] of du) { const d = DOT_AT.get(j); if (d && !d.late) take(Math.max(d.y0, dslot(u)), { kind: 'dot', d }); }
-    if (f) { const [iso, heb, kind, ref, label] = f, y = slotOf(iso, +String(iso).slice(0, 4), heb); take(y, { kind, ref, label, y }); }
+    const [, , fr, pres] = PAST.rows[i] || [], r = `p${i}`;
+    if (fr && TFIRST[fr]) { FIRST_BY[r] = tFirst(TFIRST[fr]); FIRST[r] = FIRST_BY[r].y; }
+    PRES[r] = spansOf(pres);
   });
   // a past country's centers by a year (its dots; Hong Kong's from the handover)
   const pastDots = (r) => { const [dl, du] = PAST.rows[+r.slice(1)] || [[], []]; return [...dl.map((j) => [DOT_AT.get(j), -Infinity]), ...du.map(([j, u]) => [DOT_AT.get(j), dslot(u)])]; };
@@ -571,16 +581,22 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   // the world's countries of that year (the US and Canada one each); a "First in …" for each
   const unitOf = (r) => (WORLD && /^(US|CA)-/.test(r) ? r.slice(0, 2) : r);
   const reachedAt = (r) => (FIRST[r] == null ? Infinity : Math.max(START, FIRST[r]));
+  // (there that year: one of its years with Chabad; the US's states and Canada's provinces, from their first on)
+  const present = (r, Y) => (PRES[r] ? PRES[r].some(([a, b]) => Math.max(START, a) <= Y && Y <= b) : reachedAt(r) <= Y);
+  const startsAt = (r, Y) => (PRES[r] ? PRES[r].some(([a]) => Math.max(START, a) === Y) : reachedAt(r) === Y);
+  // (the last year it had Chabad before a year it had none)
+  const lastBefore = (r, Y) => { let e = null; for (const [, b] of PRES[r] || []) if (b < Y && (e == null || b > e)) e = b; return e; };
   const YEARLY = new Map();
-  function yearly(Y) { // { n: the countries (states) reached by then, firsts: those first reached that year, flash: the areas }
+  function yearly(Y) { // { n: the countries (states) with Chabad that year, firsts: those first reached that year, flash: the areas reached }
     let v = YEARLY.get(Y); if (v) return v;
     const units = new Map(), flash = [];
     for (const r of WORLD ? worldAt(Y).list : Object.keys(FIRST)) {
-      const k = reachedAt(r); if (k === Y) flash.push(r);
+      if (startsAt(r, Y)) flash.push(r);
       if (!WORLD && r === 'US-DC') continue;
-      const u = unitOf(r); if (!units.has(u) || k < units.get(u)) units.set(u, k);
+      const u = unitOf(r), x = units.get(u) || { k: Infinity, on: false };
+      x.k = Math.min(x.k, reachedAt(r)); x.on = x.on || present(r, Y); units.set(u, x);
     }
-    v = { n: [...units.values()].filter((k) => k <= Y).length, firsts: [...units].filter(([, k]) => k === Y).map(([u]) => u), flash };
+    v = { n: [...units.values()].filter((x) => x.on).length, firsts: [...units].filter(([, x]) => x.k === Y).map(([u]) => u), flash };
     YEARLY.set(Y, v); return v;
   }
   const regionsBy = (Y) => yearly(Y).n;
@@ -619,7 +635,6 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   // flagship (not drawn twice). The network: a line from each to the one that ran it (owner, Dec 11: "obviously the
   // network needs to be shown in some sort of way") ----------
   const HK = data.historyKeys || [];
-  const slotS = (iso, heb) => (iso ? slotOf(iso, +String(iso).slice(0, 4), heb) : null);
   const MARKS = (data.history || []).map((row) => {
     const m = Object.fromEntries(HK.map((k, j) => [k, row[j]]));
     const s = slotS(m.s, m.sh), e = m.e ? slotS(m.e, m.eh) : null, ea = m.ea ? slotS(m.ea, 0) : null, f = m.f || '';
@@ -640,7 +655,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   // the network that year: [a place, the one that ran it, 2 both there or 1 one faded]
   const marksPer = new Map(); for (const m of MARKS) { const k = Math.max(START, m.s); marksPer.set(k, (marksPer.get(k) || 0) + 1); }
   // the Rebbe's seat: where each sat while he led (data/history-lives.json), the year's the last he came to by then
-  const SEATS = (data.seats || []).map(([a, b, name, nhe, lon, lat, who]) => ({ a: slotS(a, 0), b: b ? slotS(b, 0) : Infinity, name, nhe, lon, lat, who, x: 0, yy: 0 }));
+  const SEATS = (data.seats || []).map(([a, b, name, nhe, lon, lat, who, reg], j) => ({ j, a: slotS(a, 0), b: b ? slotS(b, 0) : Infinity, name, nhe, lon, lat, who, reg, x: 0, yy: 0 }));
   const seatAt = (Y) => { let s = null; for (const x of SEATS) if (x.a <= Y && Y <= x.b) s = x; return s; };
   const heName = (n) => (HE && he && he.centers && he.centers[n]) || n;
   const heCity = (n) => (HE && he && he.cities && he.cities[n]) || n;
@@ -1149,7 +1164,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
       for (const r of c.list) {
         const p = regionPath(r, c); if (!p) continue;
         // (an area drawn as today over a past country, Hong Kong over China: its own colour, reached or not)
-        if (reachedAt(r) > Y) { if (c.past && c.regs.get(r).src === 't') { bctx.fillStyle = COL.land; bctx.fill(p); } continue; }
+        if (!present(r, Y)) { if (c.past && c.regs.get(r).src === 't') { bctx.fillStyle = COL.land; bctx.fill(p); } continue; }
         const f = regionFlash.get(r); let col = COL['reached-w'];
         if (f) { const t = Math.min(1, (now - f) / 1600); col = d3.interpolateRgb(COL['reached-new'], COL['reached-w'])(d3.easeCubicIn(t)); bctx.globalAlpha = Math.min(1, (now - f) / 260); }
         bctx.fillStyle = col; bctx.fill(p); bctx.globalAlpha = 1;
@@ -1197,7 +1212,9 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     }
     ctx.beginPath();
     ctx.arc(x, y, r, 0, 2 * Math.PI);
-    ctx.fillStyle = COL.mark; ctx.strokeStyle = COL['mark-edge']; ctx.lineWidth = 0.9; ctx.stroke(); ctx.fill();
+    // (a Chabad house that is gone, Christchurch's: a center's dot, while it was there)
+    if (m.k === 'h') { ctx.fillStyle = COL.dot; ctx.strokeStyle = COL['dot-halo']; } else { ctx.fillStyle = COL.mark; ctx.strokeStyle = COL['mark-edge']; }
+    ctx.lineWidth = 0.9; ctx.stroke(); ctx.fill();
     ctx.globalAlpha = 1;
   }
   let dotR = 2.3;
@@ -1652,12 +1669,12 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   // what it was the first of: "The first shliach in Uzbekistan" (owner, Dec 23: "it's about him ... You can make a small
   // little thing ... that he was first")
   function firstIn(m) {
-    const rs = Object.keys(FIRST_BY).filter((r) => FIRST_BY[r].kind === 'h' && FIRST_BY[r].ref === m.id && unitOf(r) === r);
+    const rs = Object.keys(FIRST_BY).filter((r) => (FIRST_BY[r].kind === 'h' || FIRST_BY[r].kind === 't') && FIRST_BY[r].ref === m.id && unitOf(r) === r && (!WORLD || worldAt(Y).regs.has(r)) && reachedAt(r) <= Y);
     if (!rs.length) return '';
-    const where = rs.map((r) => stateName(r)).join(L(' and ', ' ו'));
+    const where = rs.map((r) => (HE ? stateName(r) : inName(r))).join(L(' and ', ' ו'));
     const two = m.w.length > 1;
     const w = m.k === 's' ? (two ? ['The first shluchim in', 'השלוחים הראשונים'] : ['The first shliach in', 'השליח הראשון']) : m.k === 'y' ? ['The first yeshiva in', 'הישיבה הראשונה']
-      : m.k === 'c' ? ['The first Chabad community in', 'קהילת חב״ד הראשונה'] : ['The first in', 'הראשון'];
+      : m.k === 'c' ? ['The first Chabad community in', 'קהילת חב״ד הראשונה'] : m.k === 'h' ? ['The first Chabad house in', 'בית חב״ד הראשון'] : ['The first institution in', 'המוסד הראשון'];
     return `<p class="cc-firstin">${esc(HE ? `${w[1]} ${inPlace(where)}` : `${w[0]} ${where}`)}</p>`;
   }
   function markCard(m) {
@@ -1726,6 +1743,13 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   // should be more official, like what the moised or whatever was ... Or who it was")
   function regionFirst(r) {
     const b = FIRST_BY[r]; if (!b) return null;
+    // (a country's, by hand: what it was, its name, where)
+    if (b.kind === 't') {
+      const t = b.t, two = / and /.test(t.en);
+      const lbl = t.k === 's' ? (two ? ['First shluchim:', 'השלוחים הראשונים:'] : ['First shliach:', 'השליח הראשון:']) : t.k === 'y' ? ['First yeshiva:', 'הישיבה הראשונה:']
+        : t.k === 'h' ? ['First Chabad house:', 'בית חב״ד הראשון:'] : ['First institution:', 'המוסד הראשון:'];
+      return { lbl, name: L(t.en, t.he), where: L(t.place, t.placeHe), mark: b.ref ? MARK_BY.get(b.ref) || null : null };
+    }
     // ("institution", as the Hebrew has it, not "center": owner, Dec 23, "centers is a modern word ... Kolel Chabad and
     // Yeshivat Toret Emet in Jerusalem, those aren't centers. A center is a modern Chabad house")
     const C = ['First institution:', 'המוסד הראשון:'];
@@ -1740,21 +1764,28 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     if (b.kind === 'r') return { roll: true };
     return { lbl: C, name: b.label || '' };
   }
+  // (the Rebbe's seat that year, in a country: Lubavitch in the Russian Empire)
+  const seatIn = (se, r) => (isPast(r) ? ((PAST.rows[+r.slice(1)] || [])[4] || []).includes(se.j) : se.reg === r);
+  // a state's or country's card, one for all: its name; its first, once it came (its name a link to its card while it is
+  // on the map, where and when after it); the Rebbe's seat, where he sat that year; its institutions that year; or that
+  // it has no Chabad yet, or none since a year (owner, Dec 23: "the inconsistency ... You can just do no Chabad presence")
   function regionCard(r) {
     const name = stateName(r), sub = WORLD ? (r.startsWith('US-') ? L('United States', 'ארצות הברית') : r.startsWith('CA-') ? L('Canada', 'קנדה') : '') : '';
-    // (nothing there yet that year: "No Chabad presence yet", whatever came later; owner, Dec 23, Korea in 5740 read
-    // "Shluchim since 5768")
-    const y = FIRST[r], f = y == null || reachedAt(r) > Y ? null : regionFirst(r);
-    // (its name a link to its card while it is on the map; where and when under it)
-    const first = !f ? `<p class="cc-line">${esc(L('No Chabad presence yet', 'עדיין אין נוכחות של חב״ד'))}</p>`
-      : f.roll ? `<div class="cc-flagrow"><span><span class="lbl">${esc(L('Shluchim since:', 'שלוחים מאז:'))}</span> ${esc(yearText(y))}</span></div>`
-      : `<div class="cc-flagrow"><span><span class="lbl">${esc(L(f.lbl[0], f.lbl[1]))}</span> ${f.mark && markAt(f.mark, Y) > 0 ? `<button type="button" class="cc-link" data-mark="${esc(f.mark.id)}" dir="auto">${esc(f.name)}</button>` : `<bdi>${esc(f.name)}</bdi>`}`
-        + `<span class="cc-at">${esc(f.where && !f.name.includes(f.where) ? `${f.where}, ${yearText(y)}` : yearText(y))}</span></span></div>`;
-    const n = isPast(r) ? pastDots(r).reduce((a, [d, u]) => a + (d && Math.max(d.y, u) <= Y && !(d.away && awayAt(d)) ? 1 : 0), 0)
-      : DOTS.reduce((a, d) => a + (d.st === r && d.y <= Y && !(d.away && awayAt(d)) ? 1 : 0), 0);
-    // (its centers by then, as the count at the top says them; none, nothing: a "0" next to a flagship's dot misleads)
-    const count = n ? `<p class="cc-count">${HE ? (n === 1 ? `מוסד <b>אחד</b> עד ${esc(yearText(Y))}` : `<b>${fmt.format(n)}</b> מוסדות עד ${esc(yearText(Y))}`) : `<b>${fmt.format(n)}</b> ${n === 1 ? 'institution' : 'institutions'} by ${esc(yearText(Y))}`}</p>` : '';
-    return `${ccHead({ t: 'var(--tile)', title: esc(name), sub: esc(sub), big: true })}<div class="cc-body">${first}${count}</div>`;
+    const y = FIRST[r], f = y == null || reachedAt(r) > Y ? null : regionFirst(r), on = present(r, Y), lines = [];
+    if (f && !f.roll) lines.push(`<div class="cc-flagrow"><span><span class="lbl">${esc(L(f.lbl[0], f.lbl[1]))}</span> ${f.mark && markAt(f.mark, Y) > 0 ? `<button type="button" class="cc-link" data-mark="${esc(f.mark.id)}" dir="auto">${esc(f.name)}</button>` : `<bdi>${esc(f.name)}</bdi>`}`
+      + `<span class="cc-at">${esc(f.where && !f.name.includes(f.where) ? `${f.where}, ${yearText(y)}` : yearText(y))}</span></span></div>`);
+    const se = WORLD ? seatAt(Y) : null;
+    if (se && seatIn(se, r)) { const rb = RB[se.who] || [se.who, se.who, '', '', se.who];
+      lines.push(`<div class="cc-flagrow"><span><span class="lbl">${esc(L(`Seat of ${rb[0].replace(/^The /, 'the ')}:`, `מקום מושב ${rb[4]}:`))}</span> <button type="button" class="cc-link" data-seat dir="auto">${esc(HE ? se.nhe || se.name : se.name)}</button></span></div>`); }
+    if (!on) { const e = f ? lastBefore(r, Y) : null;
+      lines.push(`<p class="cc-line">${esc(e != null ? L(`No Chabad presence since ${yearText(e)}`, `אין נוכחות של חב״ד מאז ${yearText(e)}`) : L('No Chabad presence yet', 'עדיין אין נוכחות של חב״ד'))}</p>`); }
+    else {
+      const n = isPast(r) ? pastDots(r).reduce((a, [d, u]) => a + (d && Math.max(d.y, u) <= Y && !(d.away && awayAt(d)) ? 1 : 0), 0)
+        : DOTS.reduce((a, d) => a + (d.st === r && d.y <= Y && !(d.away && awayAt(d)) ? 1 : 0), 0);
+      // (its centers by then, as the count at the top says them; none, nothing: a "0" next to a flagship's dot misleads)
+      if (n) lines.push(`<p class="cc-count">${HE ? (n === 1 ? `מוסד <b>אחד</b> עד ${esc(yearText(Y))}` : `<b>${fmt.format(n)}</b> מוסדות עד ${esc(yearText(Y))}`) : `<b>${fmt.format(n)}</b> ${n === 1 ? 'institution' : 'institutions'} by ${esc(yearText(Y))}`}</p>`);
+    }
+    return `${ccHead({ t: 'var(--tile)', title: esc(name), sub: esc(sub), big: true })}<div class="cc-body">${lines.join('')}</div>`;
   }
   function showOther() {
     if (!other) return;
@@ -1766,6 +1797,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
       card.innerHTML = html + CLOSE; card.dataset.html = html; card.querySelector('.close').addEventListener('click', closeCard);
       for (const b of card.querySelectorAll('[data-mark]')) b.addEventListener('click', () => { const q = MARK_BY.get(b.dataset.mark); if (q && markAt(q, Y) > 0) openOther({ mark: q }); });
       for (const b of card.querySelectorAll('[data-more]')) b.addEventListener('click', () => { b.nextElementSibling.hidden = false; b.remove(); });
+      for (const b of card.querySelectorAll('[data-seat]')) b.addEventListener('click', () => { const se = seatAt(Y); if (se) openOther({ seat: se }); });
     }
     card.className = 'hc'; card.hidden = false;
     kick(); glSel();
@@ -1858,9 +1890,9 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   function reachedFC() {
     const fs = [], dark = isDark();
     for (const r of statesNow()) {
-      const k = reachedAt(r);
-      if (k === Y) fs.push(feat(stateShape(r), { n: 1 }));
-      else if (dark ? k < Y : k > Y) fs.push(feat(stateShape(r), { n: 0 }));
+      const on = present(r, Y), fresh = on && startsAt(r, Y);
+      if (fresh) fs.push(feat(stateShape(r), { n: 1 }));
+      else if (dark ? on : !on) fs.push(feat(stateShape(r), { n: 0 }));
     }
     return { type: 'FeatureCollection', features: fs };
   }
@@ -1946,8 +1978,8 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     const scaled = (f) => DOT_R.map((v, i) => (i >= 4 && i % 2 === 0 ? ['*', f, v] : v));
     const faded = (a) => ['case', ['==', ['get', 'st'], 2], a, a * 0.4];
     gl.addLayer({ id: 'hmarks', type: 'circle', source: 'hmarks', paint: { 'circle-radius': scaled(1),
-      'circle-color': ['match', ['get', 'k'], 's', 'rgba(0,0,0,0)', MK], 'circle-opacity': faded(1),
-      'circle-stroke-color': ['match', ['get', 'k'], 's', MK, MKE], 'circle-stroke-width': ['match', ['get', 'k'], 's', 1.8, 1], 'circle-stroke-opacity': faded(1) } });
+      'circle-color': ['match', ['get', 'k'], 's', 'rgba(0,0,0,0)', 'h', dark ? '#f1cf78' : '#163e74', MK], 'circle-opacity': faded(1),
+      'circle-stroke-color': ['match', ['get', 'k'], 's', MK, 'h', dark ? 'rgba(11,17,20,0.9)' : '#ffffff', MKE], 'circle-stroke-width': ['match', ['get', 'k'], 's', 1.8, 1], 'circle-stroke-opacity': faded(1) } });
     gl.addLayer({ id: 'dots', type: 'circle', source: 'dots', filter: dotFilter(),
       paint: { 'circle-radius': DOT_R, 'circle-color': dark ? '#f1cf78' : '#163e74',
         'circle-stroke-color': dark ? 'rgba(11,17,20,0.9)' : '#ffffff', 'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 3, 0.9, 12, 1.8] } });
@@ -2106,7 +2138,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   window.__growth = { setYear: (y) => setYear(y, false), setMode, setView, pick: (i) => openCard(DOTS[i]), pickSid: (sid, flag) => openPick(sid, !!flag), pickId: (id) => { const d = DOTS.find((x) => x.L.some((j) => LIST[j][0] === String(id))); if (d) openCard(d); return !!d; }, flags: () => flagList(), glReady: () => glReady && gl && gl.loaded(), map: () => gl, ready: true,
     zoomTo: (lon, lat, k) => { if (VIEW === 'streets' && gl) return gl.jumpTo({ center: [lon, lat], zoom: 1 + Math.log2(k) }); const q = proj([lon, lat]); d3.select(stage).call(zoom.transform, d3.zoomIdentity.translate(W / 2 - q[0] * k, H / 2 - q[1] * k).scale(k)); },
     world: WORLD, markPt: (id) => { const m = MARK_BY.get(id); if (!m) return null; if (VIEW === 'streets') { const q = gl.project([m.lon, m.lat]); return [q.x, q.y]; } return [m.x * T.k + T.x, m.yy * T.k + T.y]; }, pickMark: (id) => { const m = MARK_BY.get(id); if (m) openOther({ mark: m }); return !!m; }, pickSeat: () => { const se = seatAt(Y); if (se) openOther({ seat: se }); return !!se; }, pickRegion: (r) => openOther({ region: r }), regionAt: (lon, lat) => { const q = proj([lon, lat]); return regionAtPoint(q[0] * T.k + T.x, q[1] * T.k + T.y); }, cardText: () => { const c = $('#card'); return c.hidden ? '' : c.innerText.replace(/\n+/g, ' / '); }, firstsAt: (y) => yearly(y).firsts.map((r) => inName(r)),
-    first: (r) => { const f = regionFirst(r); return [FIRST[r], f && (f.roll ? 'roll call' : `${f.lbl[0]} ${f.name}, ${f.where || ''}`)]; }, counts: () => $('#count').textContent, marks: () => MARKS.filter((m) => markShown(m, Y)).length };
+    first: (r) => { const f = regionFirst(r); return [FIRST[r], f && (f.roll ? 'roll call' : `${f.lbl[0]} ${f.name}, ${f.where || ''}`)]; }, counts: () => $('#count').textContent, regionsNow: () => (WORLD ? worldAt(Y).list : Object.keys(FIRST)), presentNow: (r) => present(r, Y), nameNow: (r) => stateName(r), marks: () => MARKS.filter((m) => markShown(m, Y)).length };
 })();
 </script>
 </body>

@@ -39,6 +39,12 @@ OUT_WORLD = os.path.join(ROOT, 'web/data/growth-world.json')
 TODAY_GEO = os.path.join(ROOT, 'web/data/growth-world-geo.json')
 PAST_GEO = os.path.join(ROOT, 'web/data/growth-world-past.json')
 PAST_NAMES = os.path.join(ROOT, 'data/growth-past-names.json')
+FIRSTS = os.path.join(ROOT, 'data/growth-firsts.json')
+CLOSED = os.path.join(ROOT, 'data/growth-closed.json')
+# a past country where a country's places of today do not count: Jordan's Judea and Samaria and East Jerusalem, 1948 to
+# 1967 (its Gleditsch-Ward code; 663 once it is drawn as part of Jordan), had no Jews: the Old City's were driven out in
+# 1948, and its shul of the Tzemach Tzedek stood empty
+NOT_THERE = {6631: {'ISR'}, 663: {'ISR'}}
 # the countries year by year (scripts/build-growth-past.py) until today's map, which takes over on the last change: the
 # day Russia signed the annexation decrees for Donetsk, Luhansk, Zaporizhzhia and Kherson (owner, Dec 23: "you have to
 # factor in when the Ukraine situation happened, so the year that Russia signed the annexation decrees"); and on today's
@@ -387,6 +393,137 @@ def earliest(firsts, region, iso, heb, kind, ref, label):
 HISTORY_KEYS = ['id', 'lon', 'lat', 's', 'sh', 'e', 'eh', 'ea', 'f', 'k', 't', 'w', 'sb', 'p', 'pl', 'plh', 'n', 'r', 'hd', 'hf', 'v', 'c']
 
 
+# ---------- each country's first, by hand; the places that are gone; the years a country had Chabad ----------
+def lo(iso):
+    """A start date's (year, month, day): a year alone is its first day."""
+    p = [int(x) for x in str(iso).split('-')]
+    return tuple(p + [1] * (3 - len(p)))
+
+
+def hi(iso):
+    """An end date's (year, month, day): a year alone is its last day; none, open."""
+    if not iso:
+        return (9999, 12, 31)
+    p = [int(x) for x in str(iso).split('-')]
+    return tuple(p + [12, 31][len(p) - 1:]) if len(p) < 3 else tuple(p)
+
+
+def merged(spans):
+    """Spans [from, to ('' open)] put together where they meet."""
+    out = []
+    for a, b in sorted(spans, key=lambda s: lo(s[0])):
+        if out and lo(a) <= hi(out[-1][1]):
+            if hi(b) > hi(out[-1][1]):
+                out[-1][1] = b
+        else:
+            out.append([a, b])
+    return out
+
+
+OWN_AREAS = {'MTQ', 'GLP', 'REU', 'GUF', 'MYT', 'NCL', 'PYF', 'BLM', 'MAF', 'SPM', 'WLF', 'ABW', 'CUW', 'SXM', 'BES', 'BMU', 'CYM',
+             'TCA', 'VGB', 'GIB', 'IMN', 'JEY', 'GGY', 'FLK', 'AIA', 'MSR', 'PRI', 'VIR', 'GUM', 'ASM', 'MNP', 'HKG', 'MAC', 'GRL', 'FRO'}
+SENT_BY = {'the Rebbe', 'the Rebbe Rayatz', 'the Rebbe Rashab'}  # (the senders the page names; any other is left off)
+GONE_KIND = {'shlichus': 's', 'yeshiva': 'y', 'school': 'i', 'chabad-house': 'h'}
+
+
+def a_mark(id, pl, plh, lon, lat, s, sh, e, k, en, he, people, sb, r, flags=''):
+    """A place of the map's own (not from the history's records) as a mark of the history, with its card written here:
+    its name in English and Hebrew; a shliach's card is about him, his name the title."""
+    if k == 's':
+        who = [['Shluchim:', 'השלוחים:', people]] if len(people) > 1 else []
+    else:
+        who = [['Shluchim:' if len(people) > 1 else 'Shliach:', 'השלוחים:' if len(people) > 1 else 'השליח:', people]] if people else []
+    card = {'n': [en, he], 'plh': plh, 'who': who, 'sb': sb if sb in SENT_BY else ''}
+    return {'id': id, 'lon': lon, 'lat': lat, 's': s, 'sh': sh, 'e': e or '', 'eh': 0, 'ea': '', 'f': flags + ('' if e or 'o' in flags else 'u'),
+            'k': k, 't': en, 'w': people, 'sb': card['sb'], 'p': '', 'pl': pl, 'plh': plh, 'n': '', 'r': r, 'v': 0, 'c': card}
+
+
+def gone_marks(closed, fy, shapes):
+    """The places that are gone (data/growth-closed.json), and where a listing of today was before it moved, as marks."""
+    out = []
+    for p in closed['places']:
+        pl, people = p['place'], p.get('people') or []
+        k = GONE_KIND[p['kind']]
+        en, he = (people[0], closed['peopleHe'].get(people[0], people[0])) if k == 's' else (p['name'], p.get('nameHe') or p['name'])
+        out.append(a_mark(p['id'], pl['name'], pl.get('nameHe') or '', pl['lon'], pl['lat'], p['from'], 0, p.get('to') or '', k, en, he,
+                          people if k != 's' else people, p.get('sentBy') or '', shapes.region(pl['lon'], pl['lat'])))
+    # (a shliach's posting before this one, his own: Rabbi Chaikin's Copenhagen before Brussels)
+    for m in out:
+        if m['k'] == 's':
+            m['p'] = next((q['id'] for q in out if q is not m and q['k'] == 's' and q['w'][:1] == m['w'][:1] and q['e'] and q['e'][:4] == m['s'][:4]), '')
+    for p in closed.get('notListed') or []:  # (open today, not in the directory: Luang Prabang's)
+        pl, people = p['place'], p.get('people') or []
+        out.append(a_mark(p['id'], pl['name'], pl.get('nameHe') or '', pl['lon'], pl['lat'], p['from'], 0, '', GONE_KIND[p['kind']], p['name'],
+                          p.get('nameHe') or p['name'], people, p.get('sentBy') or '', shapes.region(pl['lon'], pl['lat']), 'o'))
+    fixed = {x['listing']: x['from'] for x in closed.get('fixes') or []}
+    for mv in closed.get('moves') or []:
+        s = fixed.get(mv['listing']) or str((fy.get(mv['listing']) or {}).get('year') or '')
+        for i, b in enumerate(mv['before']):
+            pl = b['place']
+            out.append(a_mark(f"moved-{mv['listing']}-{i}", pl['name'], pl.get('nameHe') or '', pl['lon'], pl['lat'], s, 0, b['to'], 'h',
+                              mv['name'], mv.get('nameHe') or mv['name'], mv.get('people') or [], mv.get('sentBy') or '', shapes.region(pl['lon'], pl['lat'])))
+            s = b['to']
+    for m in out:
+        m['hd'] = -1  # (drawn as themselves: none is a center of today)
+    return out
+
+
+FIRST_NEAR = 25  # km: a first is a dot or a place of the history already there within this, and a year of it
+MARK_KIND = {'s': 's', 'y': 'y', 'h': 'h', 'i': 'i'}
+
+
+def first_marks(tab, marks, dots):
+    """Each country's first (data/growth-firsts.json): the place of the history or the dot it is, or else a place of the
+    map's own, drawn until a center of today in its town takes over (a first that closed: until it closed). Returns the
+    new marks, and each country's first with the id of its mark (or none: a dot)."""
+    new, out = [], {}
+    for r, f in sorted(tab.items()):
+        y = year_of(f['date'])
+        rec = {k: f[k] for k in ('k', 'en', 'he', 'place', 'placeHe', 'date', 'heb', 'to') if f.get(k)}
+        near = lambda lon, lat: lon is not None and km(f['lon'], f['lat'], lon, lat) < FIRST_NEAR
+        # (the same kind of place; a shliach's first is also the Chabad house he opened, Christchurch's)
+        ok = lambda m: m['k'] == f['k'] or (f['k'] in 'hi' and m['k'] in 'hioncw') or (f['k'] == 's' and m['k'] == 'h')
+        ms = [m for m in marks if near(m['lon'], m['lat']) and abs(year_of(m['s']) - y) <= 1 and ok(m)]
+        if ms:
+            m = min(ms, key=lambda m: km(f['lon'], f['lat'], m['lon'], m['lat']))
+            rec['mark'] = m['id']
+            if f.get('to') and not m['e']:  # (its end, where the first's research found it: Pocking's camp closed in 1949)
+                m['e'], m['f'] = f['to'], m['f'].replace('u', '')
+        elif not any(near(d[0], d[1]) and abs(d[2] - y) <= 1 and not d[11] for d in dots):
+            later = [i for i, d in enumerate(dots) if d[4] == r and near(d[0], d[1]) and d[2] > y and not d[11]]
+            m = a_mark(f'first-{r}', f['place'], f['placeHe'], f['lon'], f['lat'], f['date'], f.get('heb') or 0, f.get('to') or '',
+                       MARK_KIND[f['k']], f['en'], f['he'], [f['en']] if f['k'] == 's' else [], '', r,
+                       'o' if later and not f.get('to') else '')
+            if later and not f.get('to'):
+                m['hd'] = min(later, key=lambda i: dots[i][2])
+            new.append(m)
+            rec['mark'] = m['id']
+        out[r] = rec
+    return new, out
+
+
+def spans_of(dots, marks, tab):
+    """What a country had, each [lon, lat, from, to ('' open), its country of today]: its first, its centers, the places
+    of the history (one with no end known, the ten years the page shows it), none from before its first."""
+    out = []
+    for r, f in tab.items():
+        out.append([f['lon'], f['lat'], f['date'], f.get('to') or '', r])
+    for d in dots:
+        out.append([d[0], d[1], d[10] or d[7] or str(d[2]), '', d[4]])
+    for m in marks:
+        if m['lat'] is None or m['r'] is None:
+            continue
+        e = m['e'] or ('' if 'o' in m['f'] else str(year_of(m['s']) + 10))
+        out.append([m['lon'], m['lat'], m['s'], e, m['r']])
+    keep = []
+    for lon, lat, a, b, r in out:
+        if r in tab:
+            a = max(a, tab[r]['date'], key=lo)
+            if not b or lo(a) <= hi(b):
+                keep.append([lon, lat, a, b, r])
+    return keep
+
+
 def marks_for(marks, dots, flags):
     """The history's marks as rows of HISTORY_KEYS; 'hd': the dot (its index) a mark is drawn as, where it is at a
     center already there or founded with it (within 1.5 km and by two years after it, or 15 km and two years either
@@ -394,6 +531,9 @@ def marks_for(marks, dots, flags):
     flagship: not drawn twice."""
     rows = []
     for m in marks:
+        if 'hd' in m:  # (one of the map's own firsts: the center it becomes, already found)
+            rows.append([dict(m, hf='')[k] for k in HISTORY_KEYS])
+            continue
         m = dict(m, hd=-1, hf='')
         if m['lat'] is not None:
             y0, best = year_of(m['s']), None
@@ -442,11 +582,13 @@ def topo_shapes(path, obj):
     return out
 
 
-def past_units(dots, flags, marks, seat, roll, shapes):
+def past_units(dots, spans, tab, seat, shapes):
     """What reached each of the past's countries (web/data/growth-world-past.json, in its order), as 'first' does today's:
     [the dots in it (all of them, those that joined later too), the dots of an area drawn as it was until a day, Hong
-    Kong's in China, each [dot, that day], its first mark that is not a dot ([date, Hebrew year, kind, its id, its name],
-    or 0)]. A point in it; one on a coast its outline misses, in each span of years the unit nearest it then (PAST_NEAR).
+    Kong's in China, each [dot, that day], its first (the country of today whose first it is: the first of the country
+    it became, if that is in it and from its time, the Russian Empire's Russia's; else the earliest first in it; or 0),
+    its years with Chabad ([from, to ('' open)], each place's own years while it was there, a Rebbe's seat's too), the
+    Rebbeim's seats in it (their indexes in 'seats')]. A point in it; one on a coast its outline misses, in each span of years the unit nearest it then (PAST_NEAR).
     Today's areas drawn as they are (Monaco, Greenland...) and the US's and Canada's are their own, as today."""
     import datetime
     from shapely.geometry import Point
@@ -461,7 +603,11 @@ def past_units(dots, flags, marks, seat, roll, shapes):
     g_of = {p['iso']: p['g'] for p, g in units if p.get('iso') and not p.get('b') and p['g']}
     after = lambda d: (datetime.date.fromisoformat(d) + datetime.timedelta(days=1)).isoformat()
 
-    def side(i, pt, r, ref, dist):
+    def near_border(i, j, pt):
+        edge = geoms[i].boundary.intersection(geoms[j].buffer(0.005))
+        return not edge.is_empty and edge.distance(pt) <= PAST_BORDER
+
+    def side(i, pt, r, ref, dist, since):
         # the unit it is in, or the one across the border it is in instead
         if ref in PAST_SIDE and gw[i] == PAST_SIDE[ref][0]:
             j = [j for j in dist if gw[j] == PAST_SIDE[ref][1] and span[j][0] <= span[i][1] and span[i][0] <= span[j][1]]
@@ -469,12 +615,24 @@ def past_units(dots, flags, marks, seat, roll, shapes):
         g = g_of.get(r)
         if g and gw[i] != g and span[i][0] >= PAST_TODAY_FROM:
             for j in dist:
-                if gw[j] == g and dist[j] <= PAST_BORDER and span[j][0] <= span[i][0] and span[i][1] <= span[j][1] \
-                        and geoms[i].boundary.intersection(geoms[j].buffer(0.005)).distance(pt) <= PAST_BORDER:
+                if gw[j] == g and dist[j] <= PAST_BORDER and span[j][0] <= span[i][0] and span[i][1] <= span[j][1] and near_border(i, j, pt):
                     return [j]
+        # (a place of its time, a few km over CShapes' border into the next country while its own country was there all
+        # along, every year from then: its own's; Kiryat Shmona and Metulla are Israel's, not Lebanon's)
+        if g and gw[i] != g and since:
+            t = max(since, span[i][0], key=lo)
+            js = sorted((j for j in dist if gw[j] == g and dist[j] <= PAST_BORDER and lo(span[j][0]) <= hi(span[i][1])
+                         and lo(t) <= hi(span[j][1]) and near_border(i, j, pt)), key=lambda j: lo(span[j][0]))
+            for j in js:
+                if lo(span[j][0]) > lo(t):
+                    break
+                t = '9999-12-31' if span[j][1] >= '9999' else max(t, after(span[j][1]), key=lo)
+            else:
+                if js and (t >= '9999' or lo(t) > hi(span[i][1])):
+                    return js
         return [i]
 
-    def where(lon, lat, r, ref=None):
+    def where(lon, lat, r, ref=None, since=None):
         if lon is None or not r or r[:3] in ('US-', 'CA-') or old.get(r) == 1:
             return []
         pt = Point(lon, lat)
@@ -487,7 +645,7 @@ def past_units(dots, flags, marks, seat, roll, shapes):
         # a while, between two of CShapes' units, is no one's then)
         inside = [i for i in dist if dist[i] == 0]
         if inside:
-            return sorted({j for i in inside for j in side(i, pt, r, ref, dist)})
+            return sorted({j for i in inside for j in side(i, pt, r, ref, dist, since)})
         edges = sorted({span[i][0] for i in dist} | {after(span[i][1]) for i in dist if span[i][1] < '9999'})
         out = set()
         for t in edges:
@@ -496,32 +654,40 @@ def past_units(dots, flags, marks, seat, roll, shapes):
                 out.add(min(alive, key=lambda i: (dist[i], i)))
         return sorted(out)
 
-    rows = [[[], [], 0] for _ in units]
+    rows = [[[], [], 0, [], []] for _ in units]
     for i, d in enumerate(dots):
         until = old.get(d[4]) if isinstance(old.get(d[4]), str) else None
-        for u in where(d[0], d[1], d[4]):
+        for u in where(d[0], d[1], d[4], since=d[10] or d[7] or str(d[2])):
             (rows[u][1].append([i, until]) if until else rows[u][0].append(i))
-    first = {}
-
-    def add(lon, lat, r, iso, heb, kind, ref, label, id=None):
+    # (its years with Chabad: each place in it while it was there and the country was, none of a country's own places of
+    # today where that country's were not, NOT_THERE)
+    alive = lambda u, a, b: lo(a) <= hi(span[u][1]) and lo(span[u][0]) <= hi(b)
+    got = [[] for _ in units]
+    for lon, lat, a, b, r in spans:
         until = old.get(r)
-        if isinstance(until, str) and iso < until:
-            iso, heb = until, 0
-        for u in where(lon, lat, r, id):
-            if iso <= span[u][1]:  # (not what came after it was gone: Potsdam's of 1996 is not East Germany's)
-                earliest(first, u, iso, heb, kind, ref, label)
-    for sid, start, lon, lat, name, city, kind in flags:
-        add(lon, lat, shapes.region(lon, lat), start, 0, 'f', sid, ', '.join(x for x in (name, city) if x))
-    for m in sorted(marks, key=lambda m: m['k'] != 's'):
-        add(m['lon'], m['lat'], m['r'], m['s'], m['sh'], 'h', m['id'], m['pl'], m['id'])
-    for a, b, name, nhe, lon, lat, who, reg in seat:
-        add(lon, lat, reg, a, 0, 'b', who, name)
-    for c, since, name in roll:
-        at = min((d for d in dots if d[4] == c and not d[11]), key=lambda d: d[2], default=None)
-        if at:
-            add(at[0], at[1], c, since, 0, 'r', '', name)
-    for u, f in first.items():
-        rows[u][2] = f
+        if isinstance(until, str):
+            a = max(a, until, key=lo)
+            if b and lo(a) > hi(b):
+                continue
+        for u in where(lon, lat, r, since=a):
+            if alive(u, a, b) and r not in NOT_THERE.get(gw[u], ()):
+                got[u].append([max(a, span[u][0], key=lo), b if b and hi(b) < hi(span[u][1]) else ('' if span[u][1] >= '9999' else span[u][1])])
+    for j, (a, b, name, nhe, lon, lat, who, reg) in enumerate(seat):
+        for u in where(lon, lat, reg):
+            if alive(u, a, b):
+                got[u].append([max(a, span[u][0], key=lo), b if b and hi(b) < hi(span[u][1]) else ('' if span[u][1] >= '9999' else span[u][1])])
+                rows[u][4].append(j)
+    for u in range(len(units)):
+        rows[u][3] = merged(got[u])
+    # (its first: the country's it became, Russia's in the Russian Empire; else the earliest in it then)
+    inside = {}
+    for r, f in tab.items():
+        for u in where(f['lon'], f['lat'], r, since=f['date']):
+            if lo(f['date']) <= hi(span[u][1]) and r not in NOT_THERE.get(gw[u], ()):
+                inside.setdefault(u, []).append(r)
+    for u, rs in inside.items():
+        same = [r for r in rs if g_of.get(r) == gw[u]]
+        rows[u][2] = same[0] if same else min(rs, key=lambda r: lo(tab[r]['date']))
     return rows
 
 
@@ -567,48 +733,87 @@ def main():
 
     # ---------- the world ----------
     wkey = lambda p: (p.get('region') or '') if p.get('country') in ('US', 'CA') else (p.get('country') or '')
-    wdots, wlist, whidden = dots_of(geo, fy, lambda p: True, wkey)
+    closed = json.load(open(CLOSED, encoding='utf-8'))
+    tab = json.load(open(FIRSTS, encoding='utf-8'))['countries']
+    # (a listing's year corrected, data/growth-closed.json's fixes: Tunisia's is 11 Teves 5720)
+    wfy = dict(fy)
+    for x in closed.get('fixes') or []:
+        e = {k: v for k, v in (wfy.get(x['listing']) or {}).items() if k != 'hebrewYear'}
+        e['year'], e['date'] = int(x['from'][:4]), x['from'] if len(x['from']) > 4 else ''
+        wfy[x['listing']] = e
+    wdots, wlist, whidden = dots_of(geo, wfy, lambda p: True, wkey)
+    # (a country with no first is a country with no Chabad: a listing there is not a place of Chabad's, Saudi Arabia's
+    # "Chabad center" with no shliach; one from before its country's first appears with it)
+    # (an island that is drawn on its own, a listing there under its country's name, Martinique's under France: the
+    # island's)
+    for d in wdots:
+        at = shapes.region(d[0], d[1])
+        if at in OWN_AREAS and at != d[4]:
+            d[4] = at
+    gone_dots = [d for d in wdots if not usca(d[4]) and d[4] not in tab]
+    wdots = [d for d in wdots if usca(d[4]) or d[4] in tab]
+    early = []
+    for d in wdots:
+        f = tab.get(d[4])
+        if f and lo(d[10] or d[7] or str(d[2])) < lo(f['date']):
+            d[10] = f['date']
+            early.append(f'{d[4]} {d[2]} {wlist[d[6][0]][1]}')
+    # (a listing of today that was somewhere else before: there from when it moved, data/growth-closed.json's moves)
+    for mv in closed.get('moves') or []:
+        for d in wdots:
+            if any(wlist[j][0] == mv['listing'] for j in d[6]):
+                d[10] = max(d[10] or '', mv['before'][-1]['to'], key=lambda x: lo(x) if x else (0,))
+    wmarks = marks + gone_marks(closed, wfy, shapes)
+    new_marks, wfirst = first_marks(tab, wmarks, wdots)
+    wmarks += new_marks
+    # (the US's states and Canada's provinces: as on the US map, their first flagship or place of the history)
     firsts = {}
     for sid, start, lon, lat, name, city, kind in flags:
-        earliest(firsts, shapes.region(lon, lat), start, 0, 'f', sid, ', '.join(x for x in (name, city) if x))
-    for m in sorted(marks, key=lambda m: m['k'] != 's'):  # (on a tie, the shliach: Morocco's is Rabbi Lipsker, 5710)
-        earliest(firsts, m['r'], m['s'], m['sh'], 'h', m['id'], m['pl'])
+        reg = shapes.region(lon, lat)
+        if usca(reg):
+            earliest(firsts, reg, start, 0, 'f', sid, ', '.join(x for x in (name, city) if x))
+    for m in sorted(wmarks, key=lambda m: m['k'] != 's'):
+        if usca(m['r']):
+            earliest(firsts, m['r'], m['s'], m['sh'], 'h', m['id'], m['pl'])
+    joined_later(wdots, {**firsts, **{r: [f['date']] for r, f in tab.items()}})
     seat = seats(json.load(open(LIVES, encoding='utf-8')), shapes)
-    for a, b, name, nhe, lon, lat, who, reg in seat:
-        earliest(firsts, reg, a, 0, 'b', who, name)
-    # (the roll call's year a country's shlichus was established: one that names several, China with Hong Kong and
-    # Macau, goes to the one whose center is oldest)
-    roll = json.load(open(ROLL, encoding='utf-8'))
-    rolls = []
-    oldest = {}
-    for d in wdots:
-        if not d[11]:
-            oldest[d[4]] = min(oldest.get(d[4], 9999), d[2])
-    for e in roll['entries']:
-        codes = [c for c in e['codes'] if c not in ('US', 'CA')]
-        if e.get('since') and codes:
-            c = min(codes, key=lambda c: oldest.get(c, 9999))
-            earliest(firsts, c, str(e['since']), 0, 'r', '', e['name'])
-            rolls.append((c, str(e['since']), e['name']))
-    joined_later(wdots, firsts)
+    spans = spans_of(wdots, wmarks, tab)
+    presence = {}
+    for lon, lat, a, b, r in spans:
+        presence.setdefault(r, []).append([a, b])
+    presence = {r: merged(v) for r, v in sorted(presence.items())}
+    he_people = dict(json.load(open(CARDS, encoding='utf-8'))['people'])
+    he_people.update(closed.get('peopleHe') or {})
+    for f in tab.values():
+        if f['k'] == 's':
+            he_people.setdefault(f['en'], f['he'])
     # (the US's and Canada's pieces, for the shetach each center was in that year: the history's, as on the US page)
     pieces = [g['properties'] for g in json.load(open(os.path.join(ROOT, 'web/data/history-geo.json'), encoding='utf-8'))['objects']['areas']['geometries']]
-    wout = {'about': 'Built by scripts/build-growth.py: dots and listings as in growth.json, worldwide; first: each region\'s first '
-                     'mark that is not a dot, as in growth.json, with b (a Rebbe\'s seat, data/history-lives.json) and r (the '
-                     'Kinus roll call\'s year established, web/data/roll-call.json); history as in growth.json, worldwide; '
-                     'seats: where each Rebbe sat while he led [from, to, place, its Hebrew name, lon, lat, who]; pieces: the '
-                     'US\'s and Canada\'s pieces (web/data/history-geo.json) for their shetachim by year.',
-            'dots': wdots, 'listings': wlist, 'first': dict(sorted(firsts.items())), 'historyKeys': HISTORY_KEYS, 'peopleHe': json.load(open(CARDS, encoding='utf-8'))['people'],
-            'history': marks_for(marks, wdots, flags), 'seats': [s[:7] for s in seat], 'pieces': pieces,
+    wout = {'about': 'Built by scripts/build-growth.py: dots and listings as in growth.json, worldwide; first: each US state\'s '
+                     'and Canadian province\'s first mark that is not a dot, as in growth.json; firsts: each country\'s first, by '
+                     'hand (data/growth-firsts.json, without its sources), with the place of the history it is (mark); '
+                     'presence: the years each country had Chabad, [from, to (\'\' open)]; history as in growth.json, '
+                     'worldwide, with the places that are gone (data/growth-closed.json) and the firsts that are no center of '
+                     'today; seats: where each Rebbe sat while he led [from, to, place, its Hebrew name, lon, lat, who, the '
+                     'country of today]; pieces: the US\'s and Canada\'s pieces (web/data/history-geo.json) for their '
+                     'shetachim by year.',
+            'dots': wdots, 'listings': wlist, 'first': dict(sorted(firsts.items())), 'firsts': wfirst, 'presence': presence,
+            'historyKeys': HISTORY_KEYS, 'peopleHe': he_people,
+            'history': marks_for(wmarks, wdots, flags), 'seats': [s[:8] for s in seat], 'pieces': pieces,
             'past': {'end': PAST_END, 'held': HELD_FROM, 'names': json.load(open(PAST_NAMES, encoding='utf-8'))['units'],
-                     'rows': past_units(wdots, flags, marks, seat, rolls, shapes)}}
+                     'rows': past_units(wdots, spans, tab, seat, shapes)}}
     with open(OUT_WORLD, 'w', encoding='utf-8') as fh:
         json.dump(wout, fh, ensure_ascii=False, separators=(',', ':'))
     rows = [dict(zip(HISTORY_KEYS, h)) for h in wout['history']]
     print(f'world: {len(wdots)} dots, {len(wlist)} listings, {len({d[4] for d in wdots})} regions with dots; {whidden} dots with no '
           f'year left out; {len(rows)} history places ({sum(1 for m in rows if m["lat"] is not None)} with a point, '
           f'{sum(1 for m in rows if m["hf"])} drawn as a flagship, {sum(1 for m in rows if m["hd"] >= 0)} at a center); '
-          f'{len(seat)} seats; {len(firsts)} regions with a first that is not a dot; {os.path.getsize(OUT_WORLD) // 1024} KB', file=sys.stderr)
+          f'{len(seat)} seats; {len(wfirst)} countries with a first ({len(new_marks)} of them places of the map\'s own); '
+          f'{os.path.getsize(OUT_WORLD) // 1024} KB', file=sys.stderr)
+    print(f'  left off, no Chabad in their country: ' + '; '.join(f'{d[4]} {wlist[d[6][0]][1]}' for d in gone_dots), file=sys.stderr)
+    print(f'  from before their country\'s first, shown from it: ' + '; '.join(early), file=sys.stderr)
+    print(f'  firsts that are a place of the history: ' + ', '.join(f'{r} {f["mark"]}' for r, f in wfirst.items() if f.get('mark') and not f['mark'].startswith('first-')), file=sys.stderr)
+    print(f'  firsts that are a center of today: ' + ', '.join(r for r, f in wfirst.items() if not f.get('mark')), file=sys.stderr)
     missing = sorted({m['id'] for m in marks if m['r'] is None})
     if missing:
         print(f'  no region for: {", ".join(missing)}', file=sys.stderr)

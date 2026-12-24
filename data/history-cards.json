@@ -1,430 +1,436 @@
 {
-  "about": "Hand-written cards for the history's places on the growth map (web/growth.html), in English and Hebrew, in place of the research's long titles (owner, Dec 23: \"This should be a proper, nice, professional situation. Not an alpha version crude\"). n: the card's title; d: its description; who: rows of people, [label en, label he, [names]]; sb: who sent him or set it up, when the research's own words for it are notes. rel: the label for the record it follows, where that is another shliach's posting (none: no row); plh: its place's name in Hebrew, where the map has none. Names in Hebrew: people. Built into web/data/growth-world.json by scripts/build-growth.py.",
-  "people": {
-    "Rabbi Shlomo Matusof": "הרב שלמה מטוסוב",
-    "Rabbi Michoel Lipsker": "הרב מיכאל ליפסקר",
-    "Rabbi Nissan Pinson": "הרב ניסן פינסון",
-    "Rabbi Leibel Raskin": "הרב לייבל רסקין",
-    "Rabbi Sholom Eidelman": "הרב שלום איידלמן",
-    "Rabbi Azriel Chaikin": "הרב עזריאל חייקין",
-    "Chaya Chaikin": "חיה חייקין",
-    "Rabbi Meir Abuchatzera": "רבי מאיר אבוחצירא",
-    "Rabbi Binyamin Eliyahu Gorodetsky": "הרב בנימין אליהו גורודצקי",
-    "Rabbi Leib Levin": "הרב לייב לוין",
-    "Avraham Ben Shoshan": "אברהם בן שושן",
-    "Chaim Elbaz": "חיים אלבז",
-    "Rabbi Saadia Liberow": "הרב סעדיה ליברוב",
-    "Miriam Liberow": "מרים ליברוב",
-    "Rabbi Makhlouf Crispin": "הרב מכלוף קריספין",
-    "Rabbi Mordechai Blinov": "הרב מרדכי בלינוב",
-    "Rabbi Avraham Maman": "הרב אברהם מאמאן",
-    "Rabbi Shlomo Yehuda Leib Eliezrov": "הרב שלמה יהודה לייב אליעזרוב",
-    "Rabbi Avraham Chaim Naeh": "הרב אברהם חיים נאה",
-    "Rabbi Chizkiyahu Kaikov": "הרב חזקיהו קייקוב",
-    "Rabbi Daniel Shakarov": "הרב דניאל שקרוב",
-    "Rabbi Eliyahu Levin": "הרב אליהו לוין",
-    "Rabbi Michoel Mishulovin": "הרב מיכאל מישולובין",
-    "Rabbi Hillel Zaltzman": "הרב הלל זלצמן",
-    "Rabbi Mendel Futerfas": "ר' מענדל פוטרפס",
-    "Rabbi Emanuel Shimonov": "הרב עמנואל שמעונוב",
-    "Rabbi Shneur Zalman Garelik": "הרב שניאור זלמן גרליק",
-    "Rabbi Yaakov Shneur Zalman Pevzner": "הרב יעקב שניאור זלמן פבזנר",
-    "Rabbi Aharon Chazan": "הרב אהרן חזן",
-    "Rabbi Mordechai Kozliner": "ר' מרדכי קוזלינר",
-    "Reb Shaul Moshe Klein": "ר' שאול משה קליין",
-    "Rabbi Shlomo Chaim Kesselman": "הרב שלמה חיים קסלמן",
-    "Rabbi Yona HaKohen": "הרב יונה הכהן",
-    "Rabbi Hillel Liberow": "הרב הלל ליברוב",
-    "Rabbi Yosef Nimotin": "הרב יוסף נימוטין",
-    "Rabbi Shmuel Levitin": "הרב שמואל לויטין",
-    "Rabbi Zalman Abelsky": "הרב זלמן אבלסקי",
-    "Leah Abelsky": "לאה אבלסקי",
-    "Rabbi Mendel Gotzel": "הרב מענדי גוצל",
-    "Leah Gotzel": "לאה גוצל"
+ "about": "Hand-written cards for the history's places on the growth map (web/growth.html), in English and Hebrew, in place of the research's long titles (owner, Dec 23: \"This should be a proper, nice, professional situation. Not an alpha version crude\"). n: the card's title; d: its description; who: rows of people, [label en, label he, [names]]; sb: who sent him or set it up, when the research's own words for it are notes. rel: the label for the record it follows, where that is another shliach's posting (none: no row); plh: its place's name in Hebrew, where the map has none. Names in Hebrew: people. Built into web/data/growth-world.json by scripts/build-growth.py.",
+ "people": {
+  "Rabbi Shlomo Matusof": "הרב שלמה מטוסוב",
+  "Rabbi Michoel Lipsker": "הרב מיכאל ליפסקר",
+  "Rabbi Nissan Pinson": "הרב ניסן פינסון",
+  "Rabbi Leibel Raskin": "הרב לייבל רסקין",
+  "Rabbi Sholom Eidelman": "הרב שלום איידלמן",
+  "Rabbi Azriel Chaikin": "הרב עזריאל חייקין",
+  "Chaya Chaikin": "חיה חייקין",
+  "Rabbi Meir Abuchatzera": "רבי מאיר אבוחצירא",
+  "Rabbi Binyamin Eliyahu Gorodetsky": "הרב בנימין אליהו גורודצקי",
+  "Rabbi Leib Levin": "הרב לייב לוין",
+  "Avraham Ben Shoshan": "אברהם בן שושן",
+  "Chaim Elbaz": "חיים אלבז",
+  "Rabbi Saadia Liberow": "הרב סעדיה ליברוב",
+  "Miriam Liberow": "מרים ליברוב",
+  "Rabbi Makhlouf Crispin": "הרב מכלוף קריספין",
+  "Rabbi Mordechai Blinov": "הרב מרדכי בלינוב",
+  "Rabbi Avraham Maman": "הרב אברהם מאמאן",
+  "Rabbi Shlomo Yehuda Leib Eliezrov": "הרב שלמה יהודה לייב אליעזרוב",
+  "Rabbi Avraham Chaim Naeh": "הרב אברהם חיים נאה",
+  "Rabbi Chizkiyahu Kaikov": "הרב חזקיהו קייקוב",
+  "Rabbi Daniel Shakarov": "הרב דניאל שקרוב",
+  "Rabbi Eliyahu Levin": "הרב אליהו לוין",
+  "Rabbi Michoel Mishulovin": "הרב מיכאל מישולובין",
+  "Rabbi Hillel Zaltzman": "הרב הלל זלצמן",
+  "Rabbi Mendel Futerfas": "ר' מענדל פוטרפס",
+  "Rabbi Emanuel Shimonov": "הרב עמנואל שמעונוב",
+  "Rabbi Shneur Zalman Garelik": "הרב שניאור זלמן גרליק",
+  "Rabbi Yaakov Shneur Zalman Pevzner": "הרב יעקב שניאור זלמן פבזנר",
+  "Rabbi Aharon Chazan": "הרב אהרן חזן",
+  "Rabbi Mordechai Kozliner": "ר' מרדכי קוזלינר",
+  "Reb Shaul Moshe Klein": "ר' שאול משה קליין",
+  "Rabbi Shlomo Chaim Kesselman": "הרב שלמה חיים קסלמן",
+  "Rabbi Yona HaKohen": "הרב יונה הכהן",
+  "Rabbi Hillel Liberow": "הרב הלל ליברוב",
+  "Rabbi Yosef Nimotin": "הרב יוסף נימוטין",
+  "Rabbi Shmuel Levitin": "הרב שמואל לויטין",
+  "Rabbi Zalman Abelsky": "הרב זלמן אבלסקי",
+  "Leah Abelsky": "לאה אבלסקי",
+  "Rabbi Mendel Gotzel": "הרב מענדי גוצל",
+  "Leah Gotzel": "לאה גוצל"
+ },
+ "cards": {
+  "mor-network": {
+   "n": [
+    "Oholei Yosef Yitzchak Lubavitch",
+    "אהלי יוסף יצחק ליובאוויטש"
+   ],
+   "d": [
+    "Chabad's school network in Morocco. About fifty schools opened in its first year, and in time it had institutions in some seventy cities, towns and villages. Most closed as Morocco's Jews emigrated; it still runs in Casablanca.",
+    "רשת מוסדות החינוך של חב״ד במרוקו. בשנתה הראשונה נפתחו כחמישים בתי ספר, ובמשך הזמן פעלו מוסדותיה בכשבעים ערים, עיירות וכפרים. רובם נסגרו עם עליית יהודי מרוקו; הרשת פועלת עד היום בקזבלנקה."
+   ],
+   "who": [
+    [
+     "Director:",
+     "מנהל:",
+     [
+      "Rabbi Shlomo Matusof"
+     ]
+    ],
+    [
+     "Shluchim:",
+     "שלוחים:",
+     [
+      "Rabbi Michoel Lipsker",
+      "Rabbi Azriel Chaikin",
+      "Rabbi Sholom Eidelman",
+      "Rabbi Nissan Pinson",
+      "Rabbi Leibel Raskin"
+     ]
+    ]
+   ]
   },
-  "cards": {
-    "mor-network": {
-      "n": [
-        "Oholei Yosef Yitzchak Lubavitch",
-        "אהלי יוסף יצחק ליובאוויטש"
-      ],
-      "d": [
-        "Chabad's school network in Morocco. About fifty schools opened in its first year, and in time it had institutions in some seventy cities, towns and villages. Most closed as Morocco's Jews emigrated; it still runs in Casablanca.",
-        "רשת מוסדות החינוך של חב״ד במרוקו. בשנתה הראשונה נפתחו כחמישים בתי ספר, ובמשך הזמן פעלו מוסדותיה בכשבעים ערים, עיירות וכפרים. רובם נסגרו עם עליית יהודי מרוקו; הרשת פועלת עד היום בקזבלנקה."
-      ],
-      "who": [
-        [
-          "Director:",
-          "מנהל:",
-          [
-            "Rabbi Shlomo Matusof"
-          ]
-        ],
-        [
-          "Shluchim:",
-          "שלוחים:",
-          [
-            "Rabbi Michoel Lipsker",
-            "Rabbi Azriel Chaikin",
-            "Rabbi Sholom Eidelman",
-            "Rabbi Nissan Pinson",
-            "Rabbi Leibel Raskin"
-          ]
-        ]
-      ]
-    },
-    "mor-meknes-lipsker": {
-      "n": [
-        "Rabbi Michoel Lipsker",
-        "הרב מיכאל ליפסקר"
-      ],
-      "d": [
-        "On arriving in 5710 he founded Tomchei Tmimim in Meknes, then Talmud Torahs, a girls' school and Tiferes Bachurim, evening learning for working youth.",
-        "עם הגעתו בתש״י ייסד את ישיבת תומכי תמימים במקנס, ואחריה תלמודי תורה, בית ספר לבנות ו״תפארת בחורים״, לימוד ערב לנוער עובד."
-      ]
-    },
-    "mor-midelt": {
-      "n": [
-        "Talmud Torah of Midelt",
-        "התלמוד תורה במידלט"
-      ],
-      "d": [
-        "Set up by Rabbi Michoel Lipsker at the community's request, with the community paying half, in the home and shul of the Chacham Rabbi Meir Abuchatzera. An evening yeshiva for the older youth ran with it.",
-        "הוקם בידי הרב מיכאל ליפסקר לבקשת הקהילה, שנשאה במחצית ההוצאות, בביתו ובבית הכנסת של החכם רבי מאיר אבוחצירא. לצדו פעלה ישיבת ערב לנוער המבוגר."
-      ],
-      "plh": "מידלט"
-    },
-    "mor-casablanca-matusof": {
-      "n": [
-        "Rabbi Shlomo Matusof",
-        "הרב שלמה מטוסוב"
-      ],
-      "d": [
-        "The Rebbe's shliach in Casablanca and the network's director. He built its central institutions in Casablanca and spread it to the towns and villages.",
-        "שליח הרבי בקזבלנקה ומנהל הרשת. הקים את מוסדותיה המרכזיים בקזבלנקה והפיץ אותה לערים, לעיירות ולכפרים."
-      ]
-    },
-    "mor-sidi-rahal": {
-      "n": [
-        "School in Sidi Rahal",
-        "בית הספר בסידי רחאל"
-      ],
-      "d": [
-        "One of the network's village schools. A Joint official called the work there \"a complete waste\".",
-        "מבתי הספר של הרשת בכפרים. פקיד של הג׳וינט כינה את הפעילות שם ״בזבוז גמור״."
-      ],
-      "plh": "סידי רחאל"
-    },
-    "mor-meknes-stam": {
-      "n": [
-        "Beis Medrash Chabad for STaM",
-        "בית מדרש חב״ד לענייני סת״ם"
-      ],
-      "d": [
-        "Morocco's central school for sofrim, in Meknes. Rabbi Binyamin Eliyahu Gorodetsky founded it and put Rabbi Leib Levin at its head.",
-        "בית המדרש המרכזי לענייני סת״ם במרוקו, במקנס. ייסד אותו הרב בנימין אליהו גורודצקי, והעמיד בראשו את הרב לייב לוין."
-      ]
-    },
-    "mor-agadir-yeshiva": {
-      "n": [
-        "Yeshivas Chabad in Agadir",
-        "ישיבת חב״ד באגדיר"
-      ],
-      "d": [
-        "Founded by the teacher Avraham Ben Shoshan, with a dormitory for boys from the villages. Rabbi Azriel Chaikin ran it, then Chaim Elbaz. Its building collapsed in the Agadir earthquake of 2 Adar 5720, and 25 of its students were killed.",
-        "ייסד אותה המורה אברהם בן שושן, ולצדה פנימייה לנערים מהכפרים. ניהל אותה הרב עזריאל חייקין, ואחריו חיים אלבז. ברעידת האדמה באגדיר, ב׳ באדר תש״כ, קרס בניינה ו־25 מתלמידיה נהרגו."
-      ]
-    },
-    "mor-agadir-chaikin": {
-      "n": [
-        "Rabbi Azriel and Chaya Chaikin",
-        "הרב עזריאל וחיה חייקין"
-      ],
-      "d": [
-        "The Rebbe's shluchim in Agadir; she is Rabbi Lipsker's daughter. They ran the yeshiva and opened the Beis Rivkah girls' school, until the Moroccan government expelled him in Shevat 5718.",
-        "שלוחי הרבי באגדיר; היא בתו של הרב ליפסקר. ניהלו את הישיבה ופתחו את בית הספר לבנות ״בית רבקה״, עד שממשלת מרוקו גירשה אותו בשבט תשי״ח."
-      ]
-    },
-    "mor-agadir-beisrivkah": {
-      "n": [
-        "Beis Rivkah in Agadir",
-        "בית רבקה באגדיר"
-      ],
-      "d": [
-        "A girls' school, opened by Rabbi Azriel and Chaya Chaikin. In 5717 the Rebbe wrote to him how urgent it was to open it for a full school day. The city was destroyed in the earthquake of 5720.",
-        "בית ספר לבנות, שפתחו הרב עזריאל וחיה חייקין. בתשי״ז כתב הרבי לרב חייקין על הדחיפות שבפתיחת בית רבקה ליום לימודים מלא. העיר נחרבה ברעידת האדמה בתש״כ."
-      ]
-    },
-    "mor-agadir-mikvah": {
-      "n": [
-        "The mikvah of Agadir",
-        "המקווה באגדיר"
-      ],
-      "d": [
-        "Built at the Rebbe's urging, with Rabbi Azriel Chaikin its moving spirit, and dedicated on 8 Teves 5717. In the desert heat it was filled with blocks of ice.",
-        "נבנה בעידוד הרבי, והרב עזריאל חייקין היה הרוח החיה במפעל. נחנך בח׳ בטבת תשי״ז. בחום המדברי מילאו אותו בגושי קרח."
-      ]
-    },
-    "mor-sefrou-beisrivkah": {
-      "n": [
-        "Beis Rivkah in Sefrou",
-        "בית רבקה בצפרו"
-      ],
-      "d": [
-        "The network's first school for girls. Rabbi Matusof began it on a visit in Elul 5711, with Rabbi Ovadia of Sefrou, and it opened at the end of Kislev 5712.",
-        "המוסד החב״די הראשון לבנות במרוקו. הרב מטוסוב החל בהקמתו בביקור באלול תשי״א, עם הרב עובדיה מצפרו, והוא נפתח בשלהי כסלו תשי״ב."
-      ],
-      "plh": "צפרו"
-    },
-    "mor-sefrou-liberow": {
-      "n": [
-        "Rabbi Saadia and Miriam Liberow",
-        "הרב סעדיה ומרים ליברוב"
-      ],
-      "d": [
-        "When the town's yeshiva passed to the network, they came to Sefrou at the end of Iyar 5714, and he reopened it in the spirit of Chabad with 32 students. Before that he had served in Midelt.",
-        "כשעברה ישיבת העיר לידי חב״ד, הגיעו לצפרו בשלהי אייר תשי״ד, והוא פתח אותה מחדש ברוח חב״ד עם 32 תלמידים. קודם לכן שימש במידלט."
-      ],
-      "plh": "צפרו"
-    },
-    "mor-erfoud-crispin": {
-      "n": [
-        "Rabbi Makhlouf Crispin",
-        "הרב מכלוף קריספין"
-      ],
-      "d": [
-        "Came to Erfoud in Sivan 5713 to run its Talmud Torah, and in time became director of Chabad's schools in the Tafilalt: Midelt, Tinjdad, Rich, Ksar es-Souk, Jorf and Rissani. A son-in-law of the Baba Meir.",
-        "הגיע לארפוד בסיון תשי״ג לנהל את התלמוד תורה, ובמשך הזמן מונה למנהל מוסדות חב״ד במחוז תפילאלת: מידלט, תינג׳דאד, ריש, קסר א־סוק, ג׳רף וריסאני. חתנו של הבאבא מאיר."
-      ],
-      "plh": "ארפוד"
-    },
-    "mor-marrakech-blinov": {
-      "n": [
-        "Rabbi Mordechai Blinov",
-        "הרב מרדכי בלינוב"
-      ],
-      "d": [
-        "The Rebbe's first permanent shliach in Marrakech, from the start of 5721. He founded a yeshiva with a dormitory and the Oholei Yosef Yitzchak Talmud Torah, and was expelled by the authorities at the start of Nissan 5721.",
-        "שליחו הקבוע הראשון של הרבי במרקש, מתחילת תשכ״א. ייסד ישיבה עם פנימייה ואת התלמוד תורה ״אהלי יוסף יצחק״, וגורש בידי השלטונות בתחילת ניסן תשכ״א."
-      ]
-    },
-    "mor-marrakech-crispin": {
-      "n": [
-        "Rabbi Makhlouf Crispin",
-        "הרב מכלוף קריספין"
-      ],
-      "d": [
-        "After Rabbi Blinov's expulsion he ran the yeshiva and Chabad's schools in Marrakech and around it for four years, until he moved to Israel in 5725. He was later rav of Kiryat Bialik.",
-        "לאחר גירוש הרב בלינוב ניהל ארבע שנים את הישיבה ואת מוסדות חב״ד במרקש וסביבותיה, עד שעלה לארץ בתשכ״ה. לימים רבה של קריית ביאליק."
-      ]
-    },
-    "mor-casablanca-shochtim": {
-      "n": [
-        "Beis Medrash for Shochtim",
-        "בית מדרש לשוחטים"
-      ],
-      "d": [
-        "Set up in 5724 by Rabbi Sholom Eidelman with Rabbi Matusof, as Morocco's shochtim left for Israel. The shochet Rabbi Avraham Maman taught its first twenty or so students. With the Beis Medrash for rabbis, which Rabbi Eidelman also headed, it is today's Beth Midrach LaRabanim VelaShochatin VelaSofrim.",
-        "נוסד בתשכ״ד בהנהלת הרב שלום איידלמן, שהקימו יחד עם הרב שלמה מטוסוב, כששוחטי מרוקו עלו לארץ. השוחט הרב אברהם מאמאן לימד בו, ובתחילה למדו בו כעשרים תלמידים. יחד עם בית המדרש לרבנים, שגם בראשו עמד הרב איידלמן, הוא היום בית המדרש לרבנים, לשוחטים ולסופרים."
-      ]
-    },
-    "mor-beni-mellal": {
-      "n": [
-        "School in Beni Mellal",
-        "בית הספר בבני מלאל"
-      ],
-      "d": [
-        "A yeshiva and a Beis Rivkah. When the Joint visited in 5729 it had 17 boys and 20 girls, and it was closed that year for lack of funds.",
-        "ישיבה ובית רבקה. בביקור הג׳וינט בתשכ״ט למדו בה 17 נערים ו־20 נערות, ובאותה שנה נסגרה מחוסר תקציב."
-      ],
-      "plh": "בני מלאל"
-    },
-    "sam-eliezrov": {
-      "n": [
-        "Rabbi Shlomo Yehuda Leib Eliezrov",
-        "הרב שלמה יהודה לייב אליעזרוב"
-      ],
-      "d": [
-        "Rav of Samarkand and of its Bukharan community, with a beis din. He was sent by Hebron's Sephardic community with the blessing of the Rebbe Rashab, and finished his shlichus in 5680.",
-        "רב העיר סמרקנד ורב הקהילה הבוכרית בה, עם בית דין. נשלח מטעם העדה הספרדית בחברון בברכת אדמו״ר מוהרש״ב, והשלים את שליחותו בתר״פ."
-      ],
-      "sb": [
-        "the Rebbe Rashab, and Hebron's Sephardic community",
-        "כ״ק אדמו״ר מוהרש״ב, והעדה הספרדית בחברון"
-      ]
-    },
-    "sam-naeh": {
-      "n": [
-        "Rabbi Avraham Chaim Naeh",
-        "הרב אברהם חיים נאה"
-      ],
-      "d": [
-        "Sent in 5671, at 21, to take the place of his uncle, Rabbi Eliezrov. He taught boys and men, put the shechita in order, and printed Chinuch LaNaar, the laws of tefillin in Hebrew and Bukhori.",
-        "יצא בתרע״א, בן 21, למלא את מקום דודו הרב אליעזרוב. לימד נערים ומבוגרים, הסדיר את השחיטה, והדפיס את ״חינוך לנער״, הלכות תפילין בעברית ובבוכרית."
-      ],
-      "rel": [
-        "In place of:",
-        "במקום:"
-      ]
-    },
-    "sam-kaikov": {
-      "n": [
-        "Rabbi Chizkiyahu Kaikov",
-        "הרב חזקיהו קייקוב"
-      ],
-      "d": [
-        "Rabbi Eliezrov's student, who sent him back in 5680 to be rav; later chief rabbi of Samarkand and a head of its Chabad group. He kept up underground chadarim, mikvaos and shochtim. Arrested and sentenced to 25 years, he was freed after Stalin's death.",
-        "תלמידו של הרב אליעזרוב, שהורה לו בתר״פ לחזור לסמרקנד ולכהן בה כרב; לימים רבה הראשי של סמרקנד ומראשי חבורת חב״ד בה. החזיק חדרים במחתרת, מקוואות ושוחטים. נעצר ונידון ל־25 שנה, ושוחרר לאחר מות סטלין."
-      ],
-      "sb": [
-        "Rabbi Eliezrov",
-        "הרב אליעזרוב"
-      ]
-    },
-    "sam-shakarov": {
-      "n": [
-        "Rabbi Daniel Shakarov's yeshiva",
-        "ישיבת הרב דניאל שקרוב"
-      ],
-      "d": [
-        "Rabbi Shakarov, a student of Rabbi Eliezrov, ran a yeshiva in Samarkand. When the government closed it he took it underground, with chadarim for Bukharan boys on a method made by Chabad: ten who each taught ten.",
-        "הרב שקרוב, תלמידו של הרב אליעזרוב, ניהל ישיבה בסמרקנד. כשסגרה אותה הממשלה העביר אותה למחתרת, עם חדרים לנערים בוכרים בשיטה של חב״ד: עשרה שכל אחד מהם מלמד עשרה."
-      ]
-    },
-    "sam-community": {
-      "n": [
-        "The Chabad community of Samarkand",
-        "קהילת חב״ד בסמרקנד"
-      ],
-      "d": [
-        "War refugees, and those who stayed on after the war. Three minyanim every Shabbos, farbrengens, and an underground yeshiva, refounded in the 5720s with ten students under Rabbi Michoel Mishulovin. Its rav was Rabbi Eliyahu Levin.",
-        "פליטי המלחמה, ומי שנשארו אחריה. שלושה מניינים בכל שבת, התוועדויות, וישיבה במחתרת, שנוסדה מחדש בשנות הכ״פים עם עשרה תלמידים בראשות הרב מיכאל מישולובין. רבה היה הרב אליהו לוין."
-      ]
-    },
-    "sam-shimonov": {
-      "n": [
-        "Rabbi Emanuel Shimonov",
-        "הרב עמנואל שמעונוב"
-      ],
-      "d": [
-        "The Rebbe's shliach and rav of the city. Born in Samarkand, he had taught in its underground cheder. He also served about three years as chief rabbi of Uzbekistan, from Tashkent.",
-        "שליח הרבי ורב העיר. יליד סמרקנד, לימד בחדר המחתרתי שלה. כיהן גם כשלוש שנים כרבה הראשי של אוזבקיסטן, מטשקנט."
-      ]
-    },
-    "tas-community": {
-      "n": [
-        "The Chabad community of Tashkent",
-        "קהילת חב״ד בטשקנט"
-      ],
-      "d": [
-        "War refugees from the summer of 5701, joined in 5702 by part of the Moscow community. A Chabad shul, an underground mikvah and chadarim. Its rav in the war was Rabbi Shneur Zalman Garelik, then Rabbi Yaakov Shneur Zalman Pevzner.",
-        "פליטי המלחמה מקיץ תש״א, ואליהם הצטרף בתש״ב חלק מקהילת מוסקבה. בית כנסת חב״די, מקווה במחתרת וחדרים. רבה בזמן המלחמה היה הרב שניאור זלמן גרליק, ואחריו הרב יעקב שניאור זלמן פבזנר."
-      ]
-    },
-    "tas-tt": {
-      "n": [
-        "Tomchei Tmimim in Tashkent",
-        "תומכי תמימים בטשקנט"
-      ],
-      "d": [
-        "About sixty boys learned there in the war years. It closed at the end of the 5720s.",
-        "כשישים תלמידים למדו בה בשנות המלחמה. נסגרה בשלהי שנות הכ״פים."
-      ],
-      "who": [
-        [
-          "People:",
-          "אישים:",
-          [
-            "Rabbi Shlomo Chaim Kesselman",
-            "Rabbi Yona HaKohen"
-          ]
-        ]
-      ]
-    },
-    "alm-shul": {
-      "n": [
-        "Almaty's Chabad shul",
-        "בית הכנסת החב״די באלמא אטא"
-      ],
-      "d": [
-        "Set up by the war refugees. By 5754 it was open only on Shabbos morning, with a gabbai and no rav.",
-        "הקימו אותו פליטי המלחמה. בתשנ״ד היה פתוח רק בשבת בבוקר, עם גבאי וללא רב."
-      ]
-    },
-    "alm-liberow": {
-      "n": [
-        "Rabbi Hillel Liberow",
-        "הרב הלל ליברוב"
-      ],
-      "d": [
-        "Rav and shochet of Almaty's community. The Rebbe told him to stay in Almaty, and he passed away there on 8 Cheshvan 5743.",
-        "רב הקהילה והשוחט באלמא אטא. הרבי הורה לו להישאר באלמא אטא, ושם נפטר בח׳ בחשוון תשמ״ג."
-      ],
-      "sb": "the Rebbe"
-    },
-    "alm-nimotin": {
-      "n": [
-        "Rabbi Yosef Nimotin",
-        "הרב יוסף נימוטין"
-      ],
-      "d": [
-        "He built a mikvah in his home and, after Rabbi Levi Yitzchak's passing, looked after his Ohel until he left Russia in 5739.",
-        "הקים מקווה טהרה בביתו, ולאחר פטירת ר׳ לוי יצחק עסק באחזקת הציון עד יציאתו מרוסיה בתשל״ט."
-      ]
-    },
-    "geo-shluchim": {
-      "n": [
-        "The Chabad shluchim in Georgia",
-        "שלוחי חב״ד בגאורגיה"
-      ],
-      "d": [
-        "Rabbi Shmuel Levitin was sent to Kutaisi in 5676 and brought about twenty more Chabad families, who became the communities' rabbis, melamdim and shochtim. The shluchim left Georgia in 5706.",
-        "הרב שמואל לויטין נשלח בתרע״ו לכותאיס, והביא אחריו כעשרים משפחות נוספות של חסידי חב״ד, שכיהנו בקהילות כרבנים, מלמדים ושוחטים. בתש״ו עזבו השלוחים את גאורגיה."
-      ]
-    },
-    "abelsky-romania": {
-      "n": [
-        "Rabbi Zalman Abelsky",
-        "הרב זלמן אבלסקי"
-      ],
-      "d": [
-        "Sent to Romania by the Frierdiker Rebbe from the yeshiva in the Waldstadt camp near Munich. For three years he worked in Jewish education in Bucharest and helped refugees across the border.",
-        "נשלח לרומניה בידי אדמו״ר מוהריי״צ מהישיבה במחנה ולדשטט שליד מינכן. שלוש שנים עסק בחינוך יהודי בבוקרשט ובהעברת פליטים את הגבול."
-      ]
-    },
-    "abelsky-israel": {
-      "n": [
-        "Rabbi Zalman Abelsky",
-        "הרב זלמן אבלסקי"
-      ],
-      "d": [
-        "A teacher, then director of the Chabad schools network, which opened in its first year in Jerusalem, Kfar Saba, Jaffa and Zarnuga. Then in Kiryat Gat, and later the kibbutzim.",
-        "מורה, ואחר כך מנהל רשת בתי הספר של חב״ד, שבשנתה הראשונה נפתחה בירושלים, בכפר סבא, ביפו ובזרנוגה. אחר כך בקריית גת, ולאחר מכן בקיבוצים."
-      ]
-    },
-    "abelsky-kishinev": {
-      "n": [
-        "Rabbi Zalman and Leah Abelsky",
-        "הרב זלמן ולאה אבלסקי"
-      ],
-      "d": [
-        "The Rebbe's shluchim to Moldova, chosen by Ezras Achim with the Rebbe's approval; he was chief rabbi of Moldova. They built up the Glazier Shul, a day school, Gan Yisroel, a mikvah, and communities in Tiraspol, Bender, Beltsy and Orhei. He passed away on 29 Sivan 5774.",
-        "שלוחי הרבי למולדובה, שנבחרו בידי ״עזרת אחים״ באישור הרבי; הוא כיהן כרבה הראשי של מולדובה. הקימו את בית הכנסת גלזייר, בית ספר יומי, גן ישראל, מקווה, וקהילות בטירספול, בנדר, בלץ ואורהיי. נפטר בכ״ט בסיון תשע״ד."
-      ]
-    },
-    "gotzel-bender": {
-      "n": [
-        "Rabbi Mendy and Leah Gotzel",
-        "הרב מענדי ולאה גוצל"
-      ],
-      "d": [
-        "Chabad's shluchim in Bender, in Transnistria. He came to Kishinev as a yeshiva student and was a shliach there with his wife from 5779; they held the holidays in Bender from Pesach 5779, and moved there in Shevat 5784, opening a kindergarten.",
-        "שלוחי חב״ד בבנדר שבטרנסניסטריה. הגיע לקישינב כתלמיד ישיבה, והיה בה שליח עם רעייתו מתשע״ט; מפסח תשע״ט ערכו את החגים בבנדר, ובשבט תשפ״ד עברו לגור בה ופתחו גן ילדים."
-      ],
-      "sb": [
-        "Chabad of Moldova",
-        "חב״ד מולדובה"
-      ]
-    }
+  "mor-meknes-lipsker": {
+   "n": [
+    "Rabbi Michoel Lipsker",
+    "הרב מיכאל ליפסקר"
+   ],
+   "d": [
+    "On arriving in 5710 he founded Tomchei Tmimim in Meknes, then Talmud Torahs, a girls' school and Tiferes Bachurim, evening learning for working youth.",
+    "עם הגעתו בתש״י ייסד את ישיבת תומכי תמימים במקנס, ואחריה תלמודי תורה, בית ספר לבנות ו״תפארת בחורים״, לימוד ערב לנוער עובד."
+   ]
+  },
+  "mor-midelt": {
+   "n": [
+    "Talmud Torah of Midelt",
+    "התלמוד תורה במידלט"
+   ],
+   "d": [
+    "Set up by Rabbi Michoel Lipsker at the community's request, with the community paying half, in the home and shul of the Chacham Rabbi Meir Abuchatzera. An evening yeshiva for the older youth ran with it.",
+    "הוקם בידי הרב מיכאל ליפסקר לבקשת הקהילה, שנשאה במחצית ההוצאות, בביתו ובבית הכנסת של החכם רבי מאיר אבוחצירא. לצדו פעלה ישיבת ערב לנוער המבוגר."
+   ],
+   "plh": "מידלט"
+  },
+  "mor-casablanca-matusof": {
+   "n": [
+    "Rabbi Shlomo Matusof",
+    "הרב שלמה מטוסוב"
+   ],
+   "d": [
+    "The Rebbe's shliach in Casablanca and the network's director. He built its central institutions in Casablanca and spread it to the towns and villages.",
+    "שליח הרבי בקזבלנקה ומנהל הרשת. הקים את מוסדותיה המרכזיים בקזבלנקה והפיץ אותה לערים, לעיירות ולכפרים."
+   ]
+  },
+  "mor-sidi-rahal": {
+   "n": [
+    "School in Sidi Rahal",
+    "בית הספר בסידי רחאל"
+   ],
+   "d": [
+    "One of the network's village schools. A Joint official called the work there \"a complete waste\".",
+    "מבתי הספר של הרשת בכפרים. פקיד של הג׳וינט כינה את הפעילות שם ״בזבוז גמור״."
+   ],
+   "plh": "סידי רחאל"
+  },
+  "mor-meknes-stam": {
+   "n": [
+    "Beis Medrash Chabad for STaM",
+    "בית מדרש חב״ד לענייני סת״ם"
+   ],
+   "d": [
+    "Morocco's central school for sofrim, in Meknes. Rabbi Binyamin Eliyahu Gorodetsky founded it and put Rabbi Leib Levin at its head.",
+    "בית המדרש המרכזי לענייני סת״ם במרוקו, במקנס. ייסד אותו הרב בנימין אליהו גורודצקי, והעמיד בראשו את הרב לייב לוין."
+   ]
+  },
+  "mor-agadir-yeshiva": {
+   "n": [
+    "Yeshivas Chabad in Agadir",
+    "ישיבת חב״ד באגדיר"
+   ],
+   "d": [
+    "Founded by the teacher Avraham Ben Shoshan, with a dormitory for boys from the villages. Rabbi Azriel Chaikin ran it, then Chaim Elbaz. Its building collapsed in the Agadir earthquake of 2 Adar 5720, and 25 of its students were killed.",
+    "ייסד אותה המורה אברהם בן שושן, ולצדה פנימייה לנערים מהכפרים. ניהל אותה הרב עזריאל חייקין, ואחריו חיים אלבז. ברעידת האדמה באגדיר, ב׳ באדר תש״כ, קרס בניינה ו־25 מתלמידיה נהרגו."
+   ]
+  },
+  "mor-agadir-chaikin": {
+   "n": [
+    "Rabbi Azriel and Chaya Chaikin",
+    "הרב עזריאל וחיה חייקין"
+   ],
+   "d": [
+    "The Rebbe's shluchim in Agadir; she is Rabbi Lipsker's daughter. They ran the yeshiva and opened the Beis Rivkah girls' school, until the Moroccan government expelled him in Shevat 5718.",
+    "שלוחי הרבי באגדיר; היא בתו של הרב ליפסקר. ניהלו את הישיבה ופתחו את בית הספר לבנות ״בית רבקה״, עד שממשלת מרוקו גירשה אותו בשבט תשי״ח."
+   ]
+  },
+  "mor-agadir-beisrivkah": {
+   "n": [
+    "Beis Rivkah in Agadir",
+    "בית רבקה באגדיר"
+   ],
+   "d": [
+    "A girls' school, opened by Rabbi Azriel and Chaya Chaikin. In 5717 the Rebbe wrote to him how urgent it was to open it for a full school day. The city was destroyed in the earthquake of 5720.",
+    "בית ספר לבנות, שפתחו הרב עזריאל וחיה חייקין. בתשי״ז כתב הרבי לרב חייקין על הדחיפות שבפתיחת בית רבקה ליום לימודים מלא. העיר נחרבה ברעידת האדמה בתש״כ."
+   ]
+  },
+  "mor-agadir-mikvah": {
+   "n": [
+    "The mikvah of Agadir",
+    "המקווה באגדיר"
+   ],
+   "d": [
+    "Built at the Rebbe's urging, with Rabbi Azriel Chaikin its moving spirit, and dedicated on 8 Teves 5717. In the desert heat it was filled with blocks of ice.",
+    "נבנה בעידוד הרבי, והרב עזריאל חייקין היה הרוח החיה במפעל. נחנך בח׳ בטבת תשי״ז. בחום המדברי מילאו אותו בגושי קרח."
+   ]
+  },
+  "mor-sefrou-beisrivkah": {
+   "n": [
+    "Beis Rivkah in Sefrou",
+    "בית רבקה בצפרו"
+   ],
+   "d": [
+    "The network's first school for girls. Rabbi Matusof began it on a visit in Elul 5711, with Rabbi Ovadia of Sefrou, and it opened at the end of Kislev 5712.",
+    "המוסד החב״די הראשון לבנות במרוקו. הרב מטוסוב החל בהקמתו בביקור באלול תשי״א, עם הרב עובדיה מצפרו, והוא נפתח בשלהי כסלו תשי״ב."
+   ],
+   "plh": "צפרו"
+  },
+  "mor-sefrou-liberow": {
+   "n": [
+    "Rabbi Saadia and Miriam Liberow",
+    "הרב סעדיה ומרים ליברוב"
+   ],
+   "d": [
+    "When the town's yeshiva passed to the network, they came to Sefrou at the end of Iyar 5714, and he reopened it in the spirit of Chabad with 32 students. Before that he had served in Midelt.",
+    "כשעברה ישיבת העיר לידי חב״ד, הגיעו לצפרו בשלהי אייר תשי״ד, והוא פתח אותה מחדש ברוח חב״ד עם 32 תלמידים. קודם לכן שימש במידלט."
+   ],
+   "plh": "צפרו"
+  },
+  "mor-erfoud-crispin": {
+   "n": [
+    "Rabbi Makhlouf Crispin",
+    "הרב מכלוף קריספין"
+   ],
+   "d": [
+    "Came to Erfoud in Sivan 5713 to run its Talmud Torah, and in time became director of Chabad's schools in the Tafilalt: Midelt, Tinjdad, Rich, Ksar es-Souk, Jorf and Rissani. A son-in-law of the Baba Meir.",
+    "הגיע לארפוד בסיון תשי״ג לנהל את התלמוד תורה, ובמשך הזמן מונה למנהל מוסדות חב״ד במחוז תפילאלת: מידלט, תינג׳דאד, ריש, קסר א־סוק, ג׳רף וריסאני. חתנו של הבאבא מאיר."
+   ],
+   "plh": "ארפוד"
+  },
+  "mor-marrakech-blinov": {
+   "n": [
+    "Rabbi Mordechai Blinov",
+    "הרב מרדכי בלינוב"
+   ],
+   "d": [
+    "The Rebbe's first permanent shliach in Marrakech, from the start of 5721. He founded a yeshiva with a dormitory and the Oholei Yosef Yitzchak Talmud Torah, and was expelled by the authorities at the start of Nissan 5721.",
+    "שליחו הקבוע הראשון של הרבי במרקש, מתחילת תשכ״א. ייסד ישיבה עם פנימייה ואת התלמוד תורה ״אהלי יוסף יצחק״, וגורש בידי השלטונות בתחילת ניסן תשכ״א."
+   ]
+  },
+  "mor-marrakech-crispin": {
+   "n": [
+    "Rabbi Makhlouf Crispin",
+    "הרב מכלוף קריספין"
+   ],
+   "d": [
+    "After Rabbi Blinov's expulsion he ran the yeshiva and Chabad's schools in Marrakech and around it for four years, until he moved to Israel in 5725. He was later rav of Kiryat Bialik.",
+    "לאחר גירוש הרב בלינוב ניהל ארבע שנים את הישיבה ואת מוסדות חב״ד במרקש וסביבותיה, עד שעלה לארץ בתשכ״ה. לימים רבה של קריית ביאליק."
+   ]
+  },
+  "mor-casablanca-shochtim": {
+   "n": [
+    "Beis Medrash for Shochtim",
+    "בית מדרש לשוחטים"
+   ],
+   "d": [
+    "Set up in 5724 by Rabbi Sholom Eidelman with Rabbi Matusof, as Morocco's shochtim left for Israel. The shochet Rabbi Avraham Maman taught its first twenty or so students. With the Beis Medrash for rabbis, which Rabbi Eidelman also headed, it is today's Beth Midrach LaRabanim VelaShochatin VelaSofrim.",
+    "נוסד בתשכ״ד בהנהלת הרב שלום איידלמן, שהקימו יחד עם הרב שלמה מטוסוב, כששוחטי מרוקו עלו לארץ. השוחט הרב אברהם מאמאן לימד בו, ובתחילה למדו בו כעשרים תלמידים. יחד עם בית המדרש לרבנים, שגם בראשו עמד הרב איידלמן, הוא היום בית המדרש לרבנים, לשוחטים ולסופרים."
+   ]
+  },
+  "mor-beni-mellal": {
+   "n": [
+    "School in Beni Mellal",
+    "בית הספר בבני מלאל"
+   ],
+   "d": [
+    "A yeshiva and a Beis Rivkah. When the Joint visited in 5729 it had 17 boys and 20 girls, and it was closed that year for lack of funds.",
+    "ישיבה ובית רבקה. בביקור הג׳וינט בתשכ״ט למדו בה 17 נערים ו־20 נערות, ובאותה שנה נסגרה מחוסר תקציב."
+   ],
+   "plh": "בני מלאל"
+  },
+  "sam-eliezrov": {
+   "n": [
+    "Rabbi Shlomo Yehuda Leib Eliezrov",
+    "הרב שלמה יהודה לייב אליעזרוב"
+   ],
+   "d": [
+    "Rav of Samarkand and of its Bukharan community, with a beis din. He was sent by Hebron's Sephardic community with the blessing of the Rebbe Rashab, and finished his shlichus in 5680.",
+    "רב העיר סמרקנד ורב הקהילה הבוכרית בה, עם בית דין. נשלח מטעם העדה הספרדית בחברון בברכת אדמו״ר מוהרש״ב, והשלים את שליחותו בתר״פ."
+   ],
+   "sb": [
+    "the Rebbe Rashab, and Hebron's Sephardic community",
+    "כ״ק אדמו״ר מוהרש״ב, והעדה הספרדית בחברון"
+   ]
+  },
+  "sam-naeh": {
+   "n": [
+    "Rabbi Avraham Chaim Naeh",
+    "הרב אברהם חיים נאה"
+   ],
+   "d": [
+    "Sent in 5671, at 21, to take the place of his uncle, Rabbi Eliezrov. He taught boys and men, put the shechita in order, and printed Chinuch LaNaar, the laws of tefillin in Hebrew and Bukhori.",
+    "יצא בתרע״א, בן 21, למלא את מקום דודו הרב אליעזרוב. לימד נערים ומבוגרים, הסדיר את השחיטה, והדפיס את ״חינוך לנער״, הלכות תפילין בעברית ובבוכרית."
+   ],
+   "rel": [
+    "In place of:",
+    "במקום:"
+   ]
+  },
+  "sam-kaikov": {
+   "n": [
+    "Rabbi Chizkiyahu Kaikov",
+    "הרב חזקיהו קייקוב"
+   ],
+   "d": [
+    "Rabbi Eliezrov's student, who sent him back in 5680 to be rav; later chief rabbi of Samarkand and a head of its Chabad group. He kept up underground chadarim, mikvaos and shochtim. Arrested and sentenced to 25 years, he was freed after Stalin's death.",
+    "תלמידו של הרב אליעזרוב, שהורה לו בתר״פ לחזור לסמרקנד ולכהן בה כרב; לימים רבה הראשי של סמרקנד ומראשי חבורת חב״ד בה. החזיק חדרים במחתרת, מקוואות ושוחטים. נעצר ונידון ל־25 שנה, ושוחרר לאחר מות סטלין."
+   ],
+   "sb": [
+    "Rabbi Eliezrov",
+    "הרב אליעזרוב"
+   ]
+  },
+  "sam-shakarov": {
+   "n": [
+    "Rabbi Daniel Shakarov's yeshiva",
+    "ישיבת הרב דניאל שקרוב"
+   ],
+   "d": [
+    "Rabbi Shakarov, a student of Rabbi Eliezrov, ran a yeshiva in Samarkand. When the government closed it he took it underground, with chadarim for Bukharan boys on a method made by Chabad: ten who each taught ten.",
+    "הרב שקרוב, תלמידו של הרב אליעזרוב, ניהל ישיבה בסמרקנד. כשסגרה אותה הממשלה העביר אותה למחתרת, עם חדרים לנערים בוכרים בשיטה של חב״ד: עשרה שכל אחד מהם מלמד עשרה."
+   ]
+  },
+  "sam-community": {
+   "n": [
+    "The Chabad community of Samarkand",
+    "קהילת חב״ד בסמרקנד"
+   ],
+   "d": [
+    "War refugees, and those who stayed on after the war. Three minyanim every Shabbos, farbrengens, and an underground yeshiva, refounded in the 5720s with ten students under Rabbi Michoel Mishulovin. Its rav was Rabbi Eliyahu Levin.",
+    "פליטי המלחמה, ומי שנשארו אחריה. שלושה מניינים בכל שבת, התוועדויות, וישיבה במחתרת, שנוסדה מחדש בשנות הכ״פים עם עשרה תלמידים בראשות הרב מיכאל מישולובין. רבה היה הרב אליהו לוין."
+   ]
+  },
+  "sam-shimonov": {
+   "n": [
+    "Rabbi Emanuel Shimonov",
+    "הרב עמנואל שמעונוב"
+   ],
+   "d": [
+    "The Rebbe's shliach and rav of the city. Born in Samarkand, he had taught in its underground cheder. He also served about three years as chief rabbi of Uzbekistan, from Tashkent.",
+    "שליח הרבי ורב העיר. יליד סמרקנד, לימד בחדר המחתרתי שלה. כיהן גם כשלוש שנים כרבה הראשי של אוזבקיסטן, מטשקנט."
+   ]
+  },
+  "tas-community": {
+   "n": [
+    "The Chabad community of Tashkent",
+    "קהילת חב״ד בטשקנט"
+   ],
+   "d": [
+    "War refugees from the summer of 5701, joined in 5702 by part of the Moscow community. A Chabad shul, an underground mikvah and chadarim. Its rav in the war was Rabbi Shneur Zalman Garelik, then Rabbi Yaakov Shneur Zalman Pevzner.",
+    "פליטי המלחמה מקיץ תש״א, ואליהם הצטרף בתש״ב חלק מקהילת מוסקבה. בית כנסת חב״די, מקווה במחתרת וחדרים. רבה בזמן המלחמה היה הרב שניאור זלמן גרליק, ואחריו הרב יעקב שניאור זלמן פבזנר."
+   ]
+  },
+  "tas-tt": {
+   "n": [
+    "Tomchei Tmimim in Tashkent",
+    "תומכי תמימים בטשקנט"
+   ],
+   "d": [
+    "About sixty boys learned there in the war years. It closed at the end of the 5720s.",
+    "כשישים תלמידים למדו בה בשנות המלחמה. נסגרה בשלהי שנות הכ״פים."
+   ],
+   "who": [
+    [
+     "People:",
+     "אישים:",
+     [
+      "Rabbi Shlomo Chaim Kesselman",
+      "Rabbi Yona HaKohen"
+     ]
+    ]
+   ]
+  },
+  "alm-shul": {
+   "n": [
+    "Almaty's Chabad shul",
+    "בית הכנסת החב״די באלמא אטא"
+   ],
+   "d": [
+    "Set up by the war refugees. By 5754 it was open only on Shabbos morning, with a gabbai and no rav.",
+    "הקימו אותו פליטי המלחמה. בתשנ״ד היה פתוח רק בשבת בבוקר, עם גבאי וללא רב."
+   ]
+  },
+  "alm-liberow": {
+   "n": [
+    "Rabbi Hillel Liberow",
+    "הרב הלל ליברוב"
+   ],
+   "d": [
+    "Rav and shochet of Almaty's community. The Rebbe told him to stay in Almaty, and he passed away there on 8 Cheshvan 5743.",
+    "רב הקהילה והשוחט באלמא אטא. הרבי הורה לו להישאר באלמא אטא, ושם נפטר בח׳ בחשוון תשמ״ג."
+   ],
+   "sb": "the Rebbe"
+  },
+  "alm-nimotin": {
+   "n": [
+    "Rabbi Yosef Nimotin",
+    "הרב יוסף נימוטין"
+   ],
+   "d": [
+    "He built a mikvah in his home and, after Rabbi Levi Yitzchak's passing, looked after his Ohel until he left Russia in 5739.",
+    "הקים מקווה טהרה בביתו, ולאחר פטירת ר׳ לוי יצחק עסק באחזקת הציון עד יציאתו מרוסיה בתשל״ט."
+   ]
+  },
+  "geo-shluchim": {
+   "n": [
+    "The Chabad shluchim in Georgia",
+    "שלוחי חב״ד בגאורגיה"
+   ],
+   "d": [
+    "Rabbi Shmuel Levitin was sent to Kutaisi in 5676 and brought about twenty more Chabad families, who became the communities' rabbis, melamdim and shochtim. The shluchim left Georgia in 5706.",
+    "הרב שמואל לויטין נשלח בתרע״ו לכותאיס, והביא אחריו כעשרים משפחות נוספות של חסידי חב״ד, שכיהנו בקהילות כרבנים, מלמדים ושוחטים. בתש״ו עזבו השלוחים את גאורגיה."
+   ]
+  },
+  "abelsky-romania": {
+   "n": [
+    "Rabbi Zalman Abelsky",
+    "הרב זלמן אבלסקי"
+   ],
+   "d": [
+    "Sent to Romania by the Frierdiker Rebbe from the yeshiva in the Waldstadt camp near Munich. For three years he worked in Jewish education in Bucharest and helped refugees across the border.",
+    "נשלח לרומניה בידי אדמו״ר מוהריי״צ מהישיבה במחנה ולדשטט שליד מינכן. שלוש שנים עסק בחינוך יהודי בבוקרשט ובהעברת פליטים את הגבול."
+   ]
+  },
+  "abelsky-israel": {
+   "n": [
+    "Rabbi Zalman Abelsky",
+    "הרב זלמן אבלסקי"
+   ],
+   "d": [
+    "A teacher, then director of the Chabad schools network, which opened in its first year in Jerusalem, Kfar Saba, Jaffa and Zarnuga. Then in Kiryat Gat, and later the kibbutzim.",
+    "מורה, ואחר כך מנהל רשת בתי הספר של חב״ד, שבשנתה הראשונה נפתחה בירושלים, בכפר סבא, ביפו ובזרנוגה. אחר כך בקריית גת, ולאחר מכן בקיבוצים."
+   ]
+  },
+  "abelsky-kishinev": {
+   "n": [
+    "Rabbi Zalman and Leah Abelsky",
+    "הרב זלמן ולאה אבלסקי"
+   ],
+   "d": [
+    "The Rebbe's shluchim to Moldova, chosen by Ezras Achim with the Rebbe's approval; he was chief rabbi of Moldova. They built up the Glazier Shul, a day school, Gan Yisroel, a mikvah, and communities in Tiraspol, Bender, Beltsy and Orhei. He passed away on 29 Sivan 5774.",
+    "שלוחי הרבי למולדובה, שנבחרו בידי ״עזרת אחים״ באישור הרבי; הוא כיהן כרבה הראשי של מולדובה. הקימו את בית הכנסת גלזייר, בית ספר יומי, גן ישראל, מקווה, וקהילות בטירספול, בנדר, בלץ ואורהיי. נפטר בכ״ט בסיון תשע״ד."
+   ]
+  },
+  "gotzel-bender": {
+   "n": [
+    "Rabbi Mendy and Leah Gotzel",
+    "הרב מענדי ולאה גוצל"
+   ],
+   "d": [
+    "Chabad's shluchim in Bender, in Transnistria. He came to Kishinev as a yeshiva student and was a shliach there with his wife from 5779; they held the holidays in Bender from Pesach 5779, and moved there in Shevat 5784, opening a kindergarten.",
+    "שלוחי חב״ד בבנדר שבטרנסניסטריה. הגיע לקישינב כתלמיד ישיבה, והיה בה שליח עם רעייתו מתשע״ט; מפסח תשע״ט ערכו את החגים בבנדר, ובשבט תשפ״ד עברו לגור בה ופתחו גן ילדים."
+   ],
+   "sb": [
+    "Chabad of Moldova",
+    "חב״ד מולדובה"
+   ]
+  },
+  "vey-org09": {
+   "n": [
+    "Agudas Chassidei Chabad of the United States",
+    "אגודת חסידי חב״ד בארה״ב"
+   ]
   }
+ }
 }
