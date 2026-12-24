@@ -408,3 +408,4 @@ The drawing of the new Part 3 copy was stopped at 16:29 UTC (a quarter done): th
 168. (Part 1a, 1764) "Why does mezritch shift to the left when the Alt[er] Rebbe gets there?"
      and right after: "And then I think it shifts back when he leaves. Also, it looks a little goofy."
      (Seen: his red dot is bigger than the town's dot, and the name moves about 3 px aside to make room for it, then back when he goes. It is so in every town he comes to, on purpose of mine, and it reads as a twitch. After the review: a name never moves; in a town he comes to it stands from the start where it clears his dot, without going so far off that note 135 comes back.)
+169. (Part 1a, about 1765-67) "I'm a little confused about the thing. Okay, so he goes back from Mezrich to Vitebsk, but it makes it look like it's one journey that ends in Lyozna, even though it's like 2 years that he spent in Vitebsk, right? Or did he not spend 2 years in Vitebsk, and is that wrong?"
