@@ -5,7 +5,7 @@
 //   Canada's provinces each their own (as on the US & Canada growth map), from the main map's world (data/world-all.json,
 //   scripts/build-data.mjs), at its detail. As on the main map's Countries map: occupied Ukraine is Russia's (`as`,
 //   owner, Oct 8), Mexico and Australia one country each (owner, Nov 7), and Israel's held ground (Gaza, Lebanon, Syria)
-//   a piece of its own that is Israel's (`r` ISR, `held`: drawn a lighter Israel, past a dashed line; `k`, its piece:
+//   a piece of its own that is Israel's (`r` ISR, `held`: no line between it and Israel on the page (owner, Dec 24); `k`, its piece:
 //   HELD-GAZA, HELD-LBN, HELD-SYR). Antarctica is on it (owner, Dec 23: "why is Antarctica cut out of the bottom of the
 //   projection? There's empty space there anyways"). `old`: an area the past's map leaves out, drawn as it is today in
 //   the years before today's map (Monaco, Greenland, Antarctica...: 1), or until a day (Hong Kong and Macau, until they
@@ -14,6 +14,7 @@
 //   (scripts/build-growth-borders.py: CShapes 2.0, and Stanford's month maps of the Nazi occupation, split on today's
 //   areas at full detail): `past`, each unit {g, a, b, iso} (g 0: land that was no country's then).
 // Run from the repository root:  node scripts/build-growth-geo.mjs   then  python3 -I scripts/build-growth.py
+// (it ends by running scripts/join-growth-edges.mjs on the four files)
 // The year-by-year borders take about ten minutes; they are made again only when .cache/growth-past.geojson is missing
 // or with --borders.
 import fs from 'node:fs';
@@ -72,3 +73,7 @@ for (const [a, b] of [[0, 1], [2, 3]]) {
     throw new Error(`${files[a][0]} and ${files[b][0]} differ`);
 }
 for (const [file, t, obj] of files) save(file, t, obj);
+// (a border two areas share made one line in the files, and the light files made again from the full ones: owner,
+// Dec 24, "why are borders coming out as not lines but rather broken"; scripts/join-growth-edges.mjs)
+const { joinEdges } = await import('./join-growth-edges.mjs');
+await joinEdges();

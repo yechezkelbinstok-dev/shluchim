@@ -18,6 +18,11 @@ fucking firecrawl idiot for when web fetch doesn't work" — anash.org answers W
 a page, go to Firecrawl at once (its image search finds photos with their pages; a page screenshot shows a blocked
 site's picture), don't keep retrying with curl (the classifier also blocks that as bot-check circumvention).
 
+**Finish what was asked, without asking to (owner, Dec 24: "why do you keep doing that? If there's something that I
+asked you to do that you haven't done yet, just because I interrupted you with something else, that does not mean you have
+to ask me to go on and do that thing").** When the owner breaks in with something new, do it, then go back to the earlier
+asks still open and finish them; don't ask whether to.
+
 **Chabadpedia is copied offline (Dec 24; read first).** The private repo `yechezkelbinstok-dev/chabadpedia` holds the
 text of all of chabadpedia.co.il as of 24 Dec 2026: 12,979 articles, plus templates, categories, portals, drafts,
 21,850 redirects and the category links. Look things up there before fetching the site through Firecrawl. Attach it with
@@ -103,6 +108,48 @@ cropped again from their sources with the face about 46% across and the hat in f
 their head-photos.json entries now `keep: true` with the old crop in the note). Alabama's source is only 115 px.
 
 **No deploy checks after research pushes (owner, Dec 8: "I don't want you to be checking every time now. Page deploying ... I don't want that to become a new step of the research").** Push and report; don't poll GitHub Actions or Pages.
+
+## ▶ Dec 24: whose wife is whose on the cards; the growth map's borders, zoom and Jordan's years (LIVE)
+
+- **A wife is shown as his wife (owner: "Now that we concretely know in the data who is whose wife in so many cases,
+  there should be some sort of visual indicator that she's married to him").** On the main map's cards a wife comes
+  right under her husband, with two rings before her name ("His wife" / "אשתו" for screen readers and on hover), in the
+  first row and in "+more". The data: each wife in web/data/centers.geojson has `husband` ("First Last", his name as
+  listed at that house), set by scripts/build-data.mjs from data/maiden-names.json, data/added-shluchim.json and the new
+  data/marriages.json (3,073 couples from The Rebbe's Impact whose husband and wife both matched a listing; a house where
+  two men matched one wife was left out). Set only where exactly one man and one woman at the house match. 5,285 wives
+  are marked (maiden-name couples 837, added wives 1,867, added couples 20, the RI couples 2,561). The geojson was patched
+  to match, as the build can't run here. web/growth.html's cards don't show it yet.
+- **Main map:** the "World" line under "Chabad Shluchim" is gone (owner: "that's AI slop"); so are the honorary cards in
+  Eastern Europe (owner: "get rid of all honorary cards on the main map in eastern Europe"): Lubavitch, Rostov, Liozna,
+  Liadi, Haditch, Nezhin and their ohalim and the chatzer. Only the Ohel in Queens is left in HONOR_PLACES.
+- **Growth map:**
+  - "No Chabad presence" (owner: "no Chabad presence yet makes no sense").
+  - **Borders are whole (owner: "why are borders coming out as not lines but rather broken").** A border two
+    countries share was often in the shape files twice, each country's own edge: the same line after rounding, or the
+    same line with a point one side had and the other didn't. The page draws a border only where a line is two areas'
+    edge, so about a tenth of each year's borders were missing. scripts/join-growth-edges.mjs puts each point that lies
+    on another edge onto it too, finds the lines again, and makes the light files again from the full ones;
+    build-growth-geo.mjs now runs it last. Each year's borders are 10-15% longer; today's map had no such gaps. No
+    shape changed (Jamaica's light outline moved a hair), and no place changed country.
+  - **No dashed line round Israel's held ground (owner: "there should not be a dotted line for the modern Gaza,
+    Lebanon, and Syria occupations").** The main map still has its dashed line and its "Part of Israel" choice; the
+    owner hasn't said about that one.
+  - **Zoom in further (owner: "there should be a way of zooming in more. Especially, because places like Israel and
+    stuff are dense"):** 1600 times on the world (was 120), 400 on the US and Canada (was 40).
+  - **Nothing of ours on Jordan's side of the line, 1948 to 1967 (owner: "Did I not fucking tell you that stuff that were
+    in the Old City or East Jerusalem should not be existing during the Jordanian rule? Because they clearly didn't
+    exist then. They had to evacuate").** NOT_THERE had kept them out of Jordan's count, but the dots still showed, and
+    a rule that keeps a place near a border in its own country counted them as Israel's. Now build-growth.py writes
+    `past.gone` (gone_in_past: an Israeli place inside Jordan's 1948-67 outline, CShapes' unit 663), and the page hides
+    those dots and leaves them out of the counts from 14 May 1948 until 9 June 1967: the Tzemach Tzedek shul (1879)
+    and the Eshel at the Kotel (1889) in the Old City, and Chabad of French Hill. CShapes' line through Jerusalem runs
+    about a km west of the real one, so a listing on Israel's side of the real line is kept by hand (NOT_THERE_KEEP):
+    Yeshivat Torat Emet and the Cheder Chabad at its address, which is in West Jerusalem.
+  - **To check:** Chabad of French Hill (118082, "Givha Tzarfatit") has 1963, from The Rebbe's Impact (LOW). French
+    Hill was on Jordan's side until 1967 and was built after it, so 1963 can't be that house's year there.
+  - **The owner asked (Dec 24) whether "the weird Shatach situation" was fixed.** Nothing about it is in this session's
+    messages or above; ask the owner what it was.
 
 ## ▶ Dec 24: missing shluchim: wives and couples from The Rebbe's Impact and New Shluchim posts (LIVE; `data/added-shluchim.json`)
 

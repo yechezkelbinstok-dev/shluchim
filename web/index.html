@@ -176,7 +176,6 @@ button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visibl
 }
 .p-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 14px 16px 10px; }
 .p-head h1 { margin: 0; font: 700 20px/1.1 var(--font-map); letter-spacing: -.01em; white-space: nowrap; }
-.p-head .sub { margin: 3px 0 0; color: var(--muted); font-size: 13px; }
 #panel-toggle { display: none; }
 .p-actions { display: flex; align-items: center; gap: 6px; flex: none; }
 #theme-toggle { width: 34px; height: 34px; padding: 0; border: 1px solid var(--panel-line); background: transparent; border-radius: 999px; cursor: pointer; display: grid; place-items: center; }
@@ -380,6 +379,14 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
 #card .cc-more summary::after { content: ''; width: 5px; height: 5px; margin-top: -3px; border-right: 1.4px solid currentColor; border-bottom: 1.4px solid currentColor; transform: rotate(45deg); }
 #card .cc-more[open] summary::after { margin-top: 2px; transform: rotate(-135deg); }
 #card .cc-more .pother { margin-top: 5px; padding: 0; color: var(--ink); font-size: 13px; }
+/* a wife right under her husband, with two rings (owner, Dec 24) */
+#card .wife { display: flex; align-items: baseline; gap: 5px; color: var(--ink); font-size: 13px; }
+#card .cc-ptext .wife { margin-top: 3px; font-weight: 400; }
+#card .wife .rings { flex: none; width: 15px; height: 11px; color: var(--accent); transform: translateY(1px); }
+#card .wife .meta { color: var(--muted); }
+#card .pother.wife-row { margin-top: 2px; }
+#card .person.wife-row { margin-top: 1px; }
+#card .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 #card .cc-net { display: flex; align-items: center; gap: 11px; margin: 0 0 13px; padding: 10px 12px; border-radius: 11px; background: color-mix(in srgb, var(--mush) 7%, var(--panel)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--mush) 22%, transparent); }
 #card .cc-net .rule { flex: none; width: 24px; border-top: 2px dashed var(--mush); }
 #card .cc-net .cc-ntext { flex: 1; min-width: 0; }
@@ -599,7 +606,6 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     <header class="p-head">
       <div>
         <h1>Chabad Shluchim</h1>
-        <p class="sub" id="view-name">World</p>
       </div>
       <div class="p-actions">
         <button id="lang-toggle" type="button"></button>
@@ -1129,21 +1135,10 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
   // Shown in every world/continent view, and in its own country's.
   const MOSAD_KMPX = 25;
   const HONOR_PLACES = [
-    { key: 'lubavitch', kind: 'city', name: 'Lubavitch', he: 'ליובאוויטש', lat: 54.8352, lon: 30.9632, country: 'RUS', kmPx: 0.07, untilKmPx: MOSAD_KMPX },
-    { key: 'rostov', kind: 'city', name: 'Rostov', he: 'רוסטוב', lat: 47.23135, lon: 39.72328, country: 'RUS', kmPx: 0.3 },
-    { key: 'liozna', kind: 'city', name: 'Liozna', he: 'ליאזנא', lat: 55.02321, lon: 30.79567, country: 'BLR', kmPx: 0.3, anchor: 'bottom' },
-    { key: 'liadi', kind: 'city', name: 'Liadi', he: 'ליאדי', lat: 54.60162, lon: 31.16877, country: 'BLR', kmPx: 0.3, anchor: 'top' },
-    { key: 'haditch', kind: 'city', name: 'Haditch', he: 'האדיטש', lat: 50.37112, lon: 33.99099, country: 'UKR', kmPx: 0.3 },
-    { key: 'nezhin', kind: 'city', name: 'Nezhin', he: 'נייז׳ין', lat: 51.04801, lon: 31.88688, country: 'UKR', kmPx: 0.3 },
-    { key: 'lubavitch-ohel', kind: 'mosad', town: 'lubavitch', name: 'Ohel of the Tzemach Tzedek and the Rebbe Maharash', he: 'אוהל הצמח צדק והמהר״ש',
-      title: 'Ohel of the Tzemach Tzedek and the Rebbe Maharash', titleHe: 'אוהל כ״ק אדמו״ר הצמח צדק וכ״ק אדמו״ר מהר״ש', lat: 54.83140, lon: 30.94726, country: 'RUS', kmPx: MOSAD_KMPX, anchor: 'right' },
-    { key: 'lubavitch-chatzer', kind: 'mosad', town: 'lubavitch', name: 'Hatzer Raboteinu Nesieinu', he: 'חצר רבותינו נשיאינו',
-      title: "Hatzer Raboteinu Nesieinu B'Lubavitch", titleHe: 'חצר רבותינו נשיאינו בליובאוויטש', lat: 54.8352, lon: 30.9632, country: 'RUS', kmPx: MOSAD_KMPX },
-    { key: 'rostov-ohel', kind: 'mosad', town: 'rostov', name: 'Ohel of the Rebbe Rashab', he: 'אוהל אדמו״ר הרש״ב',
-      title: 'Ohel of the Rebbe Rashab', titleHe: 'אוהל כ״ק אדמו״ר הרש״ב', lat: 47.23889, lon: 39.72158, country: 'RUS', kmPx: MOSAD_KMPX },
-    { key: 'haditch-ohel', kind: 'mosad', town: 'haditch', name: 'Ohel of the Alter Rebbe', he: 'אוהל אדמו״ר הזקן', center: '2122346', country: 'UKR', kmPx: MOSAD_KMPX, anchor: 'right' },
-    { key: 'nezhin-ohel', kind: 'mosad', town: 'nezhin', name: 'Ohel of the Mitteler Rebbe', he: 'אוהל אדמו״ר האמצעי',
-      title: 'Ohel Admur HaEmtzai', titleHe: 'אוהל אדמו״ר האמצעי', lat: 51.07398, lon: 31.91745, country: 'UKR', kmPx: MOSAD_KMPX },
+    // (the Rebbeim's towns and ohalim in Eastern Europe — Lubavitch, Rostov, Liozna, Liadi, Haditch, Nezhin — are off the
+    // main map: owner, Dec 24, "get rid of all honorary cards on the main map in eastern Europe". Their cards' text is
+    // still below, in HONOR_CARDS, if they come back; the Heichel over the Alter Rebbe's ohel in Haditch is a chabad.org
+    // listing, so it's an ordinary center again.)
     { key: 'ohel', kind: 'mosad', name: 'The Ohel', he: 'האוהל', center: '118002', country: 'US', kmPx: 0.3 },
   ];
   const HONOR_BY_CENTER = new Map(); // a chabad.org center id -> the honorary place it is
@@ -2175,7 +2170,6 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     Object.assign(V, SETS.get(setKey));
     V.cur = wantedSet();
     keptShapes(V.cur); // (a view's shapes read back from the last visit, if they're kept: the work in hand stops once they're in)
-    $('#view-name').textContent = tr(view.name);
     const regular = tr(view.world ? 'Countries' : 'States');
     document.querySelectorAll('[data-name="borders"] [data-value="regular"], [data-name="lighter"] [data-value="regular"]').forEach((btn) => { btn.textContent = regular; });
     $('#st-shetachim').textContent = fmt(new Set(shown.map((g) => g.properties.shetach).filter(Boolean)).size);
@@ -3864,10 +3858,10 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     const files = HEADS_PHOTOS[s.id] || [], i = files.length ? headsIn(s._enHead || s.headShliach).findIndex((n) => isHead(p, n)) : -1;
     return i >= 0 && files[i] ? files[i] : '';
   };
-  const personRow = (ini, name, pos, t, label = '', big = false, photo = '') => {
+  const personRow = (ini, name, pos, t, label = '', big = false, photo = '', extra = '') => {
     if (!photosOn) photo = '';
     const v = document.documentElement.dataset.ps || 'initials';
-    const txt = (lbl, p2) => `<span class="cc-ptext">${lbl ? `<span class="lbl">${lbl}</span>` : ''}<b>${name}</b>${p2 ? `<span class="pos">${esc(p2)}</span>` : ''}</span>`;
+    const txt = (lbl, p2) => `<span class="cc-ptext">${lbl ? `<span class="lbl">${lbl}</span>` : ''}<b>${name}</b>${p2 ? `<span class="pos">${esc(p2)}</span>` : ''}${extra}</span>`;
     if (photo) return `<div class="cc-person has-ph${big ? ' big' : ''}"><img class="cc-ph" src="img/heads/${photo}.jpg" alt="">${txt(label, pos)}</div>`;
     if (v === 'label') return `<div class="cc-person v-label${big ? ' big' : ''}">${txt(label || (pos ? esc(pos) : ''), label ? pos : '')}</div>`;
     if (v === 'icon') return `<div class="cc-person v-icon${big ? ' big' : ''}">${PERSON_ICON}${txt(label, pos)}</div>`;
@@ -3883,11 +3877,12 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     const who = primary || woman;
     const name = primary ? personName(primary) : widowed ? (HE ? `משפחת ${lastOf(woman)}` : `${woman.lastName} family`) : woman ? personName(woman) : '';
     const pos = primary ? positionOf(primary) : widowed ? '' : woman ? positionOf(woman) : '';
-    const others = living.filter((p) => p !== primary && !(woman && !widowed && p === woman));
-    const fold = (label, ps) => `<details class="cc-more"><summary>${label}</summary>${ps.map((p) => `<div class="pother">${personLine(p)}</div>`).join('')}</details>`;
+    const hisWife = wifeOf(primary, living);
+    const others = living.filter((p) => p !== primary && p !== hisWife && !(woman && !widowed && p === woman));
+    const fold = (label, ps, pair = false) => `<details class="cc-more"><summary>${label}</summary>${pair ? otherLines(ps) : ps.map((p) => `<div class="pother">${personLine(p)}</div>`).join('')}</details>`;
     const obm = passed.filter((p) => !p.hyd);
-    return `<div class="cc-people" style="--t:${t}">${name ? personRow(widowed ? lastOf(woman).trim().slice(0, 1) : initials(firstOf(who), lastOf(who)), esc(name), pos, t, '', false, primary ? photo : '') : ''}${
-      others.length ? fold(`+${others.length} ${HE ? 'נוספים' : 'more'}`, others) : ''}${obm.length ? fold(`${HE ? 'נפטרו' : 'Deceased'} (${obm.length})`, obm) : ''}</div>`;
+    return `<div class="cc-people" style="--t:${t}">${name ? personRow(widowed ? lastOf(woman).trim().slice(0, 1) : initials(firstOf(who), lastOf(who)), esc(name), pos, t, '', false, primary ? photo : '', hisWife ? wifeLine(hisWife) : '') : ''}${
+      others.length ? fold(`+${others.length} ${HE ? 'נוספים' : 'more'}`, others, true) : ''}${obm.length ? fold(`${HE ? 'נפטרו' : 'Deceased'} (${obm.length})`, obm) : ''}</div>`;
   }
   // the shetach a place is in, under its people: its colour, its name bold, its vaad and head
   const boldFirst = (line) => { const i = line.indexOf(' · '); return i > 0 ? `<b>${line.slice(0, i)}</b>${line.slice(i)}` : `<b>${line}</b>`; };
@@ -3964,6 +3959,26 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
   // on Lubavitch's card as a center of its own, under a divider
   const LUBAVITCH_CENTER_PEOPLE = [{ title: 'Rabbi', firstName: 'Gavriel', lastName: 'Gordon', position: 'Director', isDirector: true, isDeceased: false }];
   const personLine = (p) => { const pos = positionOf(p); return `${esc(personName(p))}${pos ? ` <span class="meta">· ${esc(pos)}</span>` : ''}`; };
+  // A wife whose husband is known (the build's `husband`, his name as listed there: data/marriages.json, maiden-names,
+  // added-shluchim) is shown right under him, with two rings (owner, Dec 24: "there should be some sort of visual
+  // indicator that she's married to him"); wives not known to be his stay in the list as they are
+  const keyOf = (p) => `${(p.firstName || '').trim()} ${(p.lastName || '').trim()}`;
+  const RINGS = `<svg class="ic rings" viewBox="0 0 20 14" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="13" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>`;
+  const wifeOf = (h, list) => (h && isMale(h) && !h.isDeceased ? list.find((p) => p.husband && !p.isDeceased && p.husband === keyOf(h) && !isMale(p)) : null);
+  const wifeLine = (w) => `<span class="wife" title="${HE ? 'אשתו' : 'His wife'}">${RINGS}<span class="sr">${HE ? 'אשתו: ' : 'his wife: '}</span>${personLine(w)}</span>`;
+  // a list with each known wife moved to right after her husband (and marked), the rest in their order
+  const withWives = (ps) => {
+    const wives = new Map(); // wife -> her husband
+    for (const h of ps) { const w = wifeOf(h, ps); if (w) wives.set(w, h); }
+    const out = [];
+    for (const p of ps) {
+      if (wives.has(p)) continue; // (shown under him)
+      out.push({ p });
+      const w = wifeOf(p, ps); if (w && wives.get(w) === p) out.push({ p: w, wife: true });
+    }
+    return out;
+  };
+  const otherLines = (ps) => withWives(ps).map((x) => (x.wife ? `<div class="pother wife-row">${wifeLine(x.p)}</div>` : `<div class="pother">${personLine(x.p)}</div>`)).join('');
   // 770, Chabad Lubavitch Headquarters: the Rebbe as its leader, first and bigger than any shliach's line (owner,
   // Oct 13: "the Rebbe as the leader … def bigger than other shluchim", not in a box of his own)
   const WORLD_HQ = '117678';
@@ -3975,13 +3990,14 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     const woman = !primary && living.find((p) => !isMale(p) && p.lastName);
     const widowed = woman && passed.some(isMale);
     const head = primary ? personLine(primary) : widowed ? esc(HE ? `משפחת ${lastOf(woman)}` : `${woman.lastName} family`) : woman ? personLine(woman) : '';
-    const others = living.filter((p) => p !== primary && !(woman && !widowed && p === woman)); // under "<name> family" she's still listed
+    const hisWife = wifeOf(primary, living);
+    const others = living.filter((p) => p !== primary && p !== hisWife && !(woman && !widowed && p === woman)); // under "<name> family" she's still listed
     const more = others.length
-      ? `<details class="personnel"><summary>+${others.length} ${HE ? 'נוספים' : 'more'}</summary>${others.map((p) => `<div class="pother">${personLine(p)}</div>`).join('')}</details>` : '';
+      ? `<details class="personnel"><summary>+${others.length} ${HE ? 'נוספים' : 'more'}</summary>${otherLines(others)}</details>` : '';
     const obmList = passed.filter((p) => !p.hyd); // (the kedoshim are at the top of the center, in memorialHTML)
     const obm = obmList.length
       ? `<details class="personnel"><summary>${HE ? 'נפטרו' : 'Deceased'} (${obmList.length})</summary>${obmList.map((p) => `<div class="pother">${personLine(p)}</div>`).join('')}</details>` : '';
-    return `${head ? `<p class="person">${head}</p>` : ''}${more}${obm}`;
+    return `${head ? `<p class="person">${head}</p>` : ''}${hisWife ? `<p class="person wife-row">${wifeLine(hisWife)}</p>` : ''}${more}${obm}`;
   }
 
   // A center's shluchim murdered al kiddush Hashem, at the top of its entry (owner, Oct 10: "prominently featured on
@@ -4604,7 +4620,6 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     if (sq.value) runSearch();
     showThemeButton();
     showPanelToggle();
-    $('#view-name').textContent = tr(V.view.name);
     const regular = tr(V.view.world ? 'Countries' : 'States');
     document.querySelectorAll('[data-name="borders"] [data-value="regular"], [data-name="lighter"] [data-value="regular"]').forEach((btn) => { btn.textContent = regular; });
     syncSheet();

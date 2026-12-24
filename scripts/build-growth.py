@@ -46,6 +46,14 @@ CLOSED = os.path.join(ROOT, 'data/growth-closed.json')
 # 1967 (its Gleditsch-Ward code; 663 once it is drawn as part of Jordan), had no Jews: the Old City's were driven out in
 # 1948, and its shul of the Tzemach Tzedek stood empty
 NOT_THERE = {6631: {'ISR'}, 663: {'ISR'}}
+# and a place of today's there is not on the map in those years (owner, Dec 24: "stuff that were in the Old City or East
+# Jerusalem should not be existing during the Jordanian rule? Because they clearly didn't exist then. They had to
+# evacuate"): data.past.gone, by the past country's own outline. CShapes' line through Jerusalem runs about a km west of
+# the real one, so a listing whose place is on Israel's side of the real line is kept here
+NOT_THERE_KEEP = {
+    '119341': "Yeshivat Torat Emet: its place is today's address, in West Jerusalem",
+    '119357': 'Cheder Chabad, at the same address',
+}
 # the countries year by year (scripts/build-growth-borders.py) until today's map, which takes over on the last change: the
 # day Russia signed the annexation decrees for Donetsk, Luhansk, Zaporizhzhia and Kherson (owner, Dec 23: "you have to
 # factor in when the Ukraine situation happened, so the year that Russia signed the annexation decrees"); and on today's
@@ -679,6 +687,23 @@ def topo_shapes(path, obj):
     return out
 
 
+def gone_in_past(dots, listings):
+    """The dots on land a past country held where that country's places of today were not (NOT_THERE): [the dot, that
+    country's first day, its last]; the page hides them in those years."""
+    from shapely.geometry import Point
+    from shapely.prepared import prep
+    out = []
+    for p, g in topo_shapes(PAST_GEO, 'past'):
+        if p['g'] not in NOT_THERE:
+            continue
+        inside, end = prep(g), int((p.get('b') or '9999')[:4])
+        for i, d in enumerate(dots):
+            if d[4] in NOT_THERE[p['g']] and d[2] <= end and inside.contains(Point(d[0], d[1])) \
+                    and not any(str(listings[j][0]) in NOT_THERE_KEEP for j in d[6]):
+                out.append([i, p['a'], p.get('b') or ''])
+    return out
+
+
 def past_units(dots, spans, tab, seat, shapes, marks=()):
     """What reached each of the past's countries (web/data/growth-world-past.json, in its order), as 'first' does today's:
     [the dots in it (all of them, those that joined later too), the dots of an area drawn as it was until a day, Hong
@@ -911,7 +936,7 @@ def main():
             'historyKeys': HISTORY_KEYS, 'peopleHe': he_people, 'peopleEn': json.load(open(CARDS, encoding='utf-8'))['peopleEn'],
             'history': marks_for(wmarks, wdots, flags, wlist), 'seats': [s[:8] for s in seat], 'pieces': pieces,
             'past': {'end': PAST_END, 'held': HELD_FROM, 'names': json.load(open(PAST_NAMES, encoding='utf-8'))['units'],
-                     'rows': past_units(wdots, spans, tab, seat, shapes, wmarks)}}
+                     'rows': past_units(wdots, spans, tab, seat, shapes, wmarks), 'gone': gone_in_past(wdots, wlist)}}
     with open(OUT_WORLD, 'w', encoding='utf-8') as fh:
         json.dump(wout, fh, ensure_ascii=False, separators=(',', ':'))
     rows = [dict(zip(HISTORY_KEYS, h)) for h in wout['history']]
@@ -920,6 +945,8 @@ def main():
           f'{sum(1 for m in rows if m["hf"])} drawn as a flagship, {sum(1 for m in rows if m["hd"] >= 0)} at a center); '
           f'{len(seat)} seats; {len(wfirst)} countries with a first ({len(new_marks)} of them places of the map\'s own); '
           f'{os.path.getsize(OUT_WORLD) // 1024} KB', file=sys.stderr)
+    print('  not there while a past country held their land (NOT_THERE): ' + '; '.join(
+        f'{wlist[wdots[i][6][0]][1]} {a[:4]}-{b[:4]}' for i, a, b in wout['past']['gone']), file=sys.stderr)
     print(f'  left off, no Chabad in their country: ' + '; '.join(f'{d[4]} {wlist[d[6][0]][1]}' for d in gone_dots), file=sys.stderr)
     print(f'  from before their country\'s first, shown from it: ' + '; '.join(early), file=sys.stderr)
     print(f'  firsts that are a place of the history: ' + ', '.join(f'{r} {f["mark"]}' for r, f in wfirst.items() if f.get('mark') and not f['mark'].startswith('first-')), file=sys.stderr)
