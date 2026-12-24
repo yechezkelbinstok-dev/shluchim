@@ -574,3 +574,5 @@ The drawing of the new Part 3 copy was stopped at 16:29 UTC (a quarter done): th
      249: Warsaw is the big name from 5 September to 14 December 1939, then Riga till 6 March 1940. In the names now.
 250. (Part 2b, February 1940) "Norway clips in, but I don't even know if I have to mention that because at this point you know that clipping in is a huge problem."
      (In the new names it still came in with the camera standing still, poland frame 5084: to be cured in the names now.)
+251. (Part 2b, March 1940, from New York over to France) "Why does the red dot disappear from New York in March 1940 as it's panning over to see what's going on with the Rebbe in France? The dot should stay there until it's fully out of frame. Or whatever."
+     What was found: the cause of 207: film.py `s.prev`, the dot of the clip before fades between frames 36 and 96 of the next one, whatever is in the picture. To do for both and at every such join: the old dot stays, at full strength, till it is out of the picture, and the other's dot is there when the picture comes to it.
