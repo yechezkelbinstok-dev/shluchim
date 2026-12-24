@@ -85,6 +85,14 @@ def rims(land):                                                        # a marsh
         if .3 < h.area < 3 and g.area < .16 * h.area and g.area / g.length < .03: g = max(shapely.get_parts(g.buffer(.35).buffer(-.35)), key=lambda z: z.area); q = [np.asarray(shapely.Polygon(g.exterior).exterior.coords, np.float32)]
         o.append(q)
     return o
+def yenisei(land):
+    """the river Yenisei: from afar its long mouth is a thin line down the middle of Russia, like a border. Land from Dudinka up"""
+    import world; a, b = world.xy(79.5, 70.6), world.xy(93, 58); B = box(min(a[0], b[0]), min(a[1], b[1]), max(a[0], b[0]), max(a[1], b[1])); t = shapely.Point(world.xy(92, 65)); o = []
+    for q in land:
+        g = shapely.Polygon(q[0], q[1:]); g = fix(g)
+        if not g.contains(t): o.append(q); continue
+        c = shapely.union_all([p for p in shapely.get_parts(shapely.intersection(g, B)) if p.geom_type == 'Polygon']); c = shapely.intersection(c.buffer(24, quad_segs=4).buffer(-24, quad_segs=4), B); g = shapely.union_all([g, c]); o += [[np.asarray(p.exterior.coords, np.float32)] + [np.asarray(r.coords, np.float32) for r in p.interiors] for p in shapely.get_parts(g) if p.geom_type == 'Polygon']
+    return o
 def build_land():
     z = zipfile.ZipFile(S + '/coast/gshhg.zip'); T = S + '/coast/gshhg'; land, lakes = {}, {}
     def get(res, lv):
@@ -107,6 +115,7 @@ def build_land():
         if src == 'osm': g = shapely.union_all([fix(shapely.intersection(fix(shape(q.__geo_interface__)), B)) for f in [S + '/coast/land4326'] for p in [next(os.path.join(d, x) for d, _, y in os.walk(f) for x in y if x.endswith('.shp'))] for q in shapefile.Reader(p).iterShapes(bbox=b)], grid_size=1e-7); G = [pr(g)]
         else: G = [shapely.intersection(g, c) for g in C[src][0] if shapely.intersects(g, c)]
         land[n] = [q for g in G for q in rings(shapely.simplify(g, tol), (tol * 3) ** 2)]; lakes[n] = [(float(g.area), q) for g in F2 if shapely.intersects(g, c) and g.area > (.3 if src == 'osm' else 4) for q in rings(shapely.simplify(shapely.intersection(g, c), tol))]; print(n, sum(len(x) for q in land[n] for x in q), flush=True)
+    land.update({k: yenisei(land[k]) for k in LOD})
     land['ey'] = shore(land['ey'])
     land['nyc'] = rims(land['nyc'])
     pickle.dump(land, open(O + '/land.pkl', 'wb')); pickle.dump(lakes, open(O + '/lakes.pkl', 'wb'))

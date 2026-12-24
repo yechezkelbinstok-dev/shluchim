@@ -34,10 +34,10 @@ def places(n, k, sz, need):
     """the eight places of a name round its dot (right, left, above, below, the four corners), each with its nearest letter `need` px from the dot's middle: the text's left end and its baseline, from the dot"""
     q = (n, k, sz, round(need, 2))
     if q not in _P:
-        w = width(n, k, sz); m = 3; f = skia.Surface(int((w + 24) * m), int(sz * 1.9 * m)); c = f.getCanvas(); c.clear(0); c.scale(m, m); text(c, n, 12, sz * 1.3, k, sz, skia.ColorBLACK, 1, 0, 'l', 0); y, x = np.nonzero(f.toarray()[..., 3] > 110); I = np.stack([(x + .5) / m - 12, (y + .5) / m - sz * 1.3], 1)
+        w = width(n, k, sz); m = 3; f = skia.Surface(int((w + 24) * m), int(sz * 1.9 * m)); c = f.getCanvas(); c.clear(0); c.scale(m, m); text(c, n, 12, sz * 1.3, k, sz, skia.ColorBLACK, 1, 0, 'l', 0); v = f.toarray()[..., 3] > 110; e = v.copy(); e[1:-1, 1:-1] &= ~(v[:-2, 1:-1] & v[2:, 1:-1] & v[1:-1, :-2] & v[1:-1, 2:]); y, x = np.nonzero(e); I = np.stack([(x + .5) / m - 12, (y + .5) / m - sz * 1.3], 1)
         t = np.arange(0, 60, .25); o = []; up = .7 * sz
         for g in (lambda t: (t, .34 * sz), lambda t: (-t - w, .34 * sz), lambda t: (-w / 2, -t), lambda t: (-w / 2, t), lambda t: (t, -t), lambda t: (t, t + up), lambda t: (-t - w, -t), lambda t: (-t - w, t + up)):
-            near = np.array([np.hypot(*(I + g(v)).T).min() for v in t]); bad = np.nonzero(near < need)[0]; o.append(g(t[bad[-1] + 1] if len(bad) else 0.))
+            near = lambda T: np.array([np.square(I + g(v)).sum(1).min() for v in T]) < need * need; b = np.nonzero(near(t[::6]))[0]; b = 6 * b[-1] if len(b) else 0; bad = np.nonzero(near(t[b:b + 7]))[0]; o.append(g(t[b + bad[-1] + 1] if len(bad) else 0.))
         _P[q] = o
     return _P[q]
 def blend(a, b, t): return a if t <= 0 else b if t >= 1 else '#' + ''.join('%02x' % round(int(a[i:i + 2], 16) * (1 - t) + int(b[i:i + 2], 16) * t) for i in (1, 3, 5))
@@ -128,6 +128,7 @@ class Film:
         f_ = f'{at.D}/{area}/tchum.pkl'; s.tch = [(np.datetime64(q, 'ms').astype(np.int64), {k: at.path(v) for k, v in r.items()}) for q, r in pickle.load(open(f_, 'rb'))] if os.path.exists(f_) else []; s.tchraw = {(np.datetime64(q, 'ms').astype(np.int64), k): [np.asarray(l, float) for g in v for l in g if len(l) > 1] for q, r in (pickle.load(open(f_, 'rb')) if s.tch else []) for k, v in r.items()}; s.tch += [(np.datetime64('1915-08-19', 'ms').astype(np.int64), None)] if s.tch else []
         import fronts as fr, civil; s.fronts = [fr.Front(w, s.date) for w in FRONTS.get(clip, [])]; s.war = civil.Front(s.date) if area == 'east' else None
         import push; s.push = [q for q in (push.Push(s, d, w) for d, w in (co.PUSH if area == 'east' else ())) if q.f0 < 10 ** 8 and q.R]
+        if os.environ.get('MAPONLY'): return
         t0 = __import__('time').time(); s.plan(); print('names planned', round(__import__('time').time() - t0, 1), flush=True)
     PACE, SEA, PAN = 240, 480, 300                                     # px a second on the picture: his dot on land, his dot over the ocean, the camera by itself
     def rides(s):
@@ -289,6 +290,21 @@ class Film:
                 if e < g['d1']: P = np.vstack([P, s.at_d(e)[0]])
                 if len(P) > 1: o.append((P, g['mode'], g.get('col'), a))
         return o
+    def staying(s, i, f):
+        """is he at this town now, for a while and not only passing (or another of the Rebbeim, on his own way)? 0 to 1: it comes and goes over half a second"""
+        if not hasattr(s, '_stay'):
+            N = len(s.dist); fr = np.arange(N); G = [(fr, np.stack([np.interp(s.dist, s.pd, s.path[:, k]) for k in (0, 1)], 1) if len(s.pd) > 1 else np.repeat(np.float64(s.path[:1]), N, 0))]; s._stay = {}
+            for q in s.C.get('others') or []:
+                g = np.arange(max(0, int(q['f0'])), min(N, int(q['f1'] + (q.get('fade') or 0))), 4); R = [[r[0] for r in s.rest(int(v))] for v in g]
+                for j in range(max(map(len, R), default=0)): m = [len(r) > j for r in R]; G.append((g[m], np.array([r[j] for r in R if len(r) > j], float)))
+            if s.prev and s.prev.get('dot') is not None: G.append((np.arange(0, 60), np.repeat(np.float64([s.prev['dot']]), 60, 0)))
+            s._stayers = G
+        if i not in s._stay:
+            L = s._stay[i] = []; N = len(s.dist); P = np.float64(s.T[i][1:3])
+            for g, Q in s._stayers:
+                if not len(g): continue
+                m = np.hypot(*(Q - P).T) * s.sc[g] < 4; e = np.diff(np.r_[0, m.astype(int), 0]); L += [(int(g[a]), int(g[b - 1])) for a, b in zip(np.nonzero(e == 1)[0], np.nonzero(e == -1)[0]) if g[b - 1] - g[a] >= 40]
+        return max((min(1 if a == 0 else ease((f - a + 22) / 30), 1 if b >= len(s.dist) - 5 else ease((b + 22 - f) / 30)) for a, b in s._stay[i]), default=0)
     def rest(s, f):
         """the others, where they are at a frame: [(place, [(points, strength)], colour, strength of the dot)]"""
         o = []
@@ -325,7 +341,7 @@ class Film:
     def view(s, f):
         sc = s.sc[f]; r = s.cam[f, 3]; cx, cy = s.ck[f]; a, b = math.cos(r) * sc, math.sin(r) * sc; return lambda P: np.stack([960 + a * (P[..., 0] - cx) - b * (P[..., 1] - cy), 540 + b * (P[..., 0] - cx) + a * (P[..., 1] - cy)], -1)
     def caps(s, cap):                                                  # a caption's lines, as even as they come, never over 1560 px
-        t = cap['text']
+        t = cap['text'].replace("'", '’')
         if t not in s._cap:
             from itertools import combinations; w = t.split(' '); n = max(1, math.ceil(width(t, 'm', 42) / 1560))
             while True:
@@ -335,9 +351,9 @@ class Film:
             s._cap[t] = best
         return s._cap[t]
     def boxes(s, n, kd, X, Y):
-        """the eight places of a name (right, left, above, below, the four corners); a look with + leaves room for his own dot, which comes to stand there"""
+        """the eight places of a name (right, left, above, below, the four corners); a look with +: farther out, for as long as his own dot, which is bigger, stands there (staying)"""
         wide = kd[-1] == '+'; kd = kd.rstrip('+'); k, sz, dot, _ = s.ST[kd]; w = s._w.setdefault((n, kd), width(n, k, sz)); o = []
-        for i, (x, y) in enumerate(places(n, k, sz, 15 if wide else dot * .68 + s.GAP[kd])):
+        for i, (x, y) in enumerate(places(n, k, sz, 14 if wide else dot * .68 + s.GAP[kd])):
             y1 = Y + sz * .5 if i < 2 else Y + y + (sz * .1 if i in (2, 4, 6) else 0); o.append((X + x, y1 - sz * (1 if i < 2 else .8), X + x + w, y1))
         return tuple(o)
     def w(s, t, k, sz, ls=0): return s._w.setdefault((t, k, sz, ls), width(t, k, sz, ls))
@@ -347,8 +363,7 @@ class Film:
         if s.prev and s.prev['area'] != s.area: s.prev = None              # (Part 2 begins afresh)
         have = {t[0] for t in s.T}
         for n, q in (s.prev['towns'] if s.prev else {}).items():
-            k = q['look'].rstrip('+')
-            if n not in have: s.T.append((n, *q['at'], k, {'name': n, 'xy': [-1e9, -1e9], 'visits': []} if k == 'place' else q['w']))
+            if n not in have: s.T.append((n, *q['at'], 'place' if q['look'] == 'place' else q['look'], {'name': n, 'xy': [-1e9, -1e9], 'visits': []} if q['look'] == 'place' else q['w']))
     def plan(s):
         import names; names.plan(s, s.prev and {**{n: (q['side'], q['look']) for n, q in s.prev['towns'].items()}, **{n: (0, 'land') for n in s.prev['lands']}})
         os.makedirs(f'{at.D}/last', exist_ok=True); T = {t[0]: t for t in s.T}; n = len(s.date) - 1; g = next((g for g in reversed(s.C['legs']) if g['d0'] < s.dist[n]), {})
@@ -367,7 +382,7 @@ class Film:
             if j < len(R): k[j] = True
         k[0] = k[-1] = True; return np.nonzero(k)[0]
     def at_d(s, d): i = min(max(np.searchsorted(s.pd, d), 1), len(s.pd) - 1); u = (d - s.pd[i - 1]) / max(1e-6, s.pd[i] - s.pd[i - 1]); return s.path[i - 1] + (s.path[i] - s.path[i - 1]) * min(1, max(0, u)), i
-    def draw(s, f, layers='all'):
+    def draw(s, f, layers='all', under=None):                          # layers='map': the map alone; under: a map drawn before, only what stands on it is drawn (layers.py)
         C = s.C; W, H = 1920, 1080; sc = s.sc[f]; rot = s.cam[f, 3]; cx, cy = s.ck[f]; ms = int(s.date[f]); day = str(np.datetime64(ms, 'ms'))[:10]; lo, la = pc.tr(s.area)[1].transform(cx * 1000, -cy * 1000); fills = lines = None; at.wide(s.area, cx, cy, sc); co_, si_ = math.cos(rot) * sc, math.sin(rot) * sc
         scr = lambda p: (W / 2 + co_ * (p[0] - cx) - si_ * (p[1] - cy), H / 2 + si_ * (p[0] - cx) + co_ * (p[1] - cy)); d = s.dist[f]; here, hi = s.at_d(d) if len(s.pd) > 1 else (s.path[0], 0)
         def over(c, M, sc_):
@@ -412,7 +427,8 @@ class Film:
             for i, R in s.P.items():
                 r = show(R)
                 if not r: continue
-                q, kd, al = r; n, x, y = s.T[i][:3]; k, sz, dot, o = s.ST[kd.rstrip('+')]; X0, Y0 = scr((x, y)); bx = s.boxes(n, kd, X0, Y0)[q]
+                q, kd, al = r; n, x, y = s.T[i][:3]; k, sz, dot, o = s.ST[kd]; X0, Y0 = scr((x, y)); bx = s.boxes(n, kd, X0, Y0)[q]; w = s.staying(i, f)
+                if w > 0: bx = tuple(a + (b - a) * w for a, b in zip(bx, s.boxes(n, kd + '+', X0, Y0)[q]))      # (his dot is bigger than the town's: the name makes room for it as he comes)
                 if bx[2] < -40 or bx[0] > W + 40 or bx[3] < -40 or bx[1] > H + 40: continue
                 a2 = al * dim(bx); al *= dim((X0 - 5, Y0 - 5, X0 + 5, Y0 + 5))
                 if al > .01: c.drawCircle(X0, Y0, dot, skia.Paint(AntiAlias=True, Color=skia.ColorSetARGB(int(255 * al), 251, 249, 244))); c.drawCircle(X0, Y0, dot * .68, skia.Paint(AntiAlias=True, Color=skia.ColorSetARGB(int(225 * al), 33, 29, 26)))
@@ -433,6 +449,10 @@ class Film:
                 for j, l in enumerate(L):                              # (a ship's name in italics)
                     q = [w for w in re.split('(' + '|'.join(SHIPS) + ')', l) if w]; x = W / 2 - sum(width(w, 'i' if w in SHIPS else 'm', 42) for w in q) / 2
                     for w in q: k = 'i' if w in SHIPS else 'm'; text(c, w, x, H - 64 - (len(L) - 1 - j) * 56, k, 42, INK, al, 0, 'l', .94, 13); x += width(w, k, 42)
+        if under is not None:
+            M = skia.Matrix(); M.setTranslate(-cx, -cy); M.postRotate(math.degrees(rot)); M.postScale(sc, sc); M.postTranslate(W / 2, H / 2); v = np.empty((H, W, 4), np.uint8); v[..., :3] = under; v[..., 3] = 255
+            sf = skia.Surface.MakeRasterDirect(skia.ImageInfo.Make(W, H, skia.kBGRA_8888_ColorType, skia.kPremul_AlphaType), v, W * 4); over(sf.getCanvas(), M, sc); sf.flushAndSubmit() if hasattr(sf, 'flushAndSubmit') else None; return v[..., :3]
+        if layers == 'map': over = None
         fr = [(col, p, s.war.land(w), dk, al, st) for col, p, w, dk, al, st in s.war.at(f)] if s.war else []        # (the Civil War, civil.py; before it and after it the borders on the map)
         fr = fr or [(s.hue('Germany', col, f) if col == co.COL['Germany'] else col, p, s.whole(over, x.on, sc), dk, al, False) for x in s.fronts for col, p, over, dk, al in x.at(f)]
         q = s.date[np.clip(np.arange(f - 24, f + 25, 2), 0, len(s.date) - 1)]; n, k = np.unique(np.searchsorted(s.S0, q, 'right') - 1, return_counts=True); mix = [(m / 25, *s.seen(s.S[max(0, i)][0], sc, f)) for i, m in zip(n, k)]   # (when borders change, the old give way to the new over most of a second)

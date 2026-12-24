@@ -309,3 +309,6 @@ year's borders; 3. the written plan of Part 3; 4. period railroads and roads, an
      -> every peulah about one place gets its own zoom; no town names coming up on the map of the world.
 140. (on 138) "Also you idiot fuck that's not the brunt of the fucking issue asshole / The issue is that east Jerusalem was part of Jordan and any chabad moisdois there would have been disbanded during that period"
      -> from the fall of the Old City (May 1948) to June 1967 no dot in East Yerushalayim or anywhere Jordan held; the Tzemach Tzedek shul comes back after the war.
+141. (about 6:14 am) "how is this project feasible when every fix takes hours on end / Is there really no way around that?????? No way to make some sort of pipeline to slash rebuild times???" -> the map drawn once and kept; a fix to names, dots or captions redraws only those.
+142. (about 6:18 am) "I don't know like fucking if the new setup looks horrible or not with the massive abundance of town names. Are they really all towns that mattered to Lubavitch/Chassidim or very important Jewish towns at the time???"
+     -> go over the whole list of towns, count how many are up at once, and take out what has no reason to be there.

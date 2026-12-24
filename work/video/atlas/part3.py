@@ -233,20 +233,27 @@ class Part3:
             F = []
             for f in range(a + 10, max(a + 11, b - 9), 12):
                 cx, cy, sc = s.cam[f]; X = lambda p: ((p[0] - cx) * sc + W / 2, (p[1] - cy) * sc + H / 2); x, y = X((q[1], q[2]))
-                if -20 < x < W + 20 and -20 < y < H + 20: F.append((x, y, s.radius(f, sc) + 8, [b_ for *_, al, b_ in s.countries(f, s.mix(f), X, sc) if al > .1], [o[-1](f) for o in s._put if o[0] < f < o[1]], (s.P[:bisect.bisect_right(s.F, f)] - (cx, cy)) * sc + (W / 2, H / 2)))
+                if -20 < x < W + 20 and -20 < y < H + 20: F.append((x, y, s.gap(f, sc, n), [b_ for *_, al, b_ in s.countries(f, s.mix(f), X, sc) if al > .1], [o[-1](f) for o in s._put if o[0] < f < o[1]], (s.P[:bisect.bisect_right(s.F, f)] - (cx, cy)) * sc + (W / 2, H / 2)))
             for i, sd in enumerate([q[3]] + [v for v in ('ul', 'dl', 'ur', 'dr', 'u', 'd', 'l', 'r') if v != q[3]]):
                 hit = lambda A, B, m: A[0] - m < B[2] and B[0] < A[2] + m and A[1] - m < B[3] and B[1] < A[3] + m; c1 = c2 = c3 = 0
-                for x, y, g, C, T, D in F: A = s.tagbox(x, y, g, w, q[6], sd); c1 += any(hit(A, v, 5) for v in C); c2 += any(hit(A, v, 3) for v in T); c3 += int(((D[:, 0] > A[0] - 3) & (D[:, 0] < A[2] + 3) & (D[:, 1] > A[1] - 3) & (D[:, 1] < A[3] + 3)).sum() > 0)
+                for x, y, g, C, T, D in F: A = s.tagbox(x, y, n, g, q[6], sd); c1 += any(hit(A, v, 5) for v in C); c2 += any(hit(A, v, 3) for v in T); c3 += int(((D[:, 0] > A[0] - 3) & (D[:, 0] < A[2] + 3) & (D[:, 1] > A[1] - 3) & (D[:, 1] < A[3] + 3)).sum() > 0)
                 v = (100 * (c1 + c2) + 6 * c3) / max(1, len(F)) + .5 * i
                 if best is None or v < best[0]: best = (v, sd, c1 + c2)
             if q[3] != best[1] or best[2]: print('name', n, iso(s.t[a]), q[3], '->', best[1], 'left off' if best[2] and len(q) > 7 else 'still touching' if best[2] else '')
             if best[2] and len(q) > 7: continue
             q[3] = best[1]; out.append(q)
-            def box(f, q=q, w=w, sd=best[1]): cx, cy, sc = s.cam[f]; return s.tagbox((q[1] - cx) * sc + W / 2, (q[2] - cy) * sc + H / 2, s.radius(f, sc) + 8, w, q[6], sd)
+            def box(f, q=q, n=n, sd=best[1]): cx, cy, sc = s.cam[f]; return s.tagbox((q[1] - cx) * sc + W / 2, (q[2] - cy) * sc + H / 2, n, s.gap(f, sc, n), q[6], sd)
             s._put.append((a, q[5], box))
         s.tags[:] = out
-    def tagbox(s, x, y, g, w, sz, sd):
-        d = g * .72; tx, ty, h = {'r': (x + g, y + sz * .34, 'l'), 'l': (x - g, y + sz * .34, 'r'), 'u': (x, y - g - sz * .1, 'c'), 'd': (x, y + g + sz * .75, 'c'), 'ur': (x + d, y - d, 'l'), 'dr': (x + d, y + d + sz * .7, 'l'), 'ul': (x - d, y - d, 'r'), 'dl': (x - d, y + d + sz * .7, 'r')}[sd]; x0 = tx - (0 if h == 'l' else w if h == 'r' else w / 2); return x0, ty - sz * .8, x0 + w, ty + sz * .1
+    def gap(s, f, sc, n):
+        """how far a name's nearest letter stands from the middle of its dot (the Rebbe's ring is bigger than a dot)"""
+        g = s.radius(f, sc) + 6.2; return max(g, s.ring(sc) + 5) if n in ('770', 'New York', 'The Ohel') else g
+    def ring(s, sc): return 9.5 * float(np.interp(math.log(sc), [math.log(.05), math.log(.7)], [.62, 1]))
+    def seatat(s, n, sz, g, sd):
+        """a name's left end and its baseline, from its dot (film.py places(); taken between two whole px, so that it glides while the camera zooms)"""
+        i = ('r', 'l', 'u', 'd', 'ur', 'dr', 'ul', 'dl').index(sd); a = math.floor(g); u = g - a; (x0, y0), (x1, y1) = (fm.places(n, 's', sz, v)[i] for v in (a, a + 1)); return x0 + (x1 - x0) * u, y0 + (y1 - y0) * u
+    def tagbox(s, x, y, n, g, sz, sd):
+        w = s._w.setdefault((n, sz), width(n, 's', sz)); dx, dy = s.seatat(n, sz, g, sd); return x + dx, y + dy - sz * .8, x + dx + w, y + dy + sz * .1
     def boxes(s, f):
         o = [((40, 40, 470, 180), 1.)]; m = s.mini_a(f)
         if m > .02: o += [((30, 512, 196, 968), m), ((200, 640, 482, 936), m)]
@@ -254,7 +261,7 @@ class Part3:
             if q['f0'] - 2 < f < q['f1'] + 2: w, L = s.cap_lines(q); o.append(((W / 2 - w / 2 - 20, H - 104 - 56 * (len(L) - 1), W / 2 + w / 2 + 20, H), s.fade(f, q['f0'], q['f1'])))
         cx, cy, sc = s.cam[f]; s._t = []
         for q in s.tags:
-            if q[4] < f < q[5]: n = q[0].lstrip('*'); w = s._w.setdefault((n, q[6]), width(n, 's', q[6])); x, y = W / 2 + (q[1] - cx) * sc, H / 2 + (q[2] - cy) * sc; x0 = x + 12 if 'r' in q[3] else x - 12 - w if 'l' in q[3] else x - w / 2; dy = -24 if 'u' in q[3] else 24 if 'd' in q[3] else 0; s._t.append(((x0, y + dy - 12, x0 + w, y + dy + 12), ease((f - q[4]) / 30) * ease((q[5] - f) / 30)))
+            if q[4] < f < q[5]: n = q[0].lstrip('*'); s._t.append((s.tagbox(W / 2 + (q[1] - cx) * sc, H / 2 + (q[2] - cy) * sc, n, s.gap(f, sc, n), q[6], q[3]), ease((f - q[4]) / 30) * ease((q[5] - f) / 30)))
         return o
     def dim(s, f, b, towns=False):
         a = 1.
@@ -277,7 +284,7 @@ class Part3:
         for i in I:
             t = f - s.F[i]
             if t >= 70 and s.G[i] > f and i not in U: continue
-            x, y = map(float, P[i]); a = ease(t / 24) * (1 - ease((f - s.G[i]) / 60)) * U.get(i, 1); k = 1 + .75 * math.sin(math.pi * min(1, t / 70)) ** 2 if t < 70 else 1
+            x, y = map(float, P[i]); a = ease(t / 24) * (1 - ease((f - s.G[i]) / 60)) * U.get(i, 1); k = 1 + .5 * math.sin(math.pi * min(1, t / 70)) ** 2 if t < 70 else 1
             if t < 70: c.drawCircle(x, y, r * (1 + 3.2 * ease(t / 70)), skia.Paint(AntiAlias=True, Color=skia.ColorSetARGB(round(90 * a * (1 - ease(t / 70))), *BLUE)))
             c.drawCircle(x, y, R * k, skia.Paint(AntiAlias=True, Color=skia.ColorSetARGB(round(255 * a), *PAPER))); c.drawCircle(x, y, r * k, skia.Paint(AntiAlias=True, Color=skia.ColorSetARGB(round(255 * a), *BLUE)))
     def lines(s, c, f, sc, X):
@@ -323,12 +330,12 @@ class Part3:
         if f >= s.at_ohel - 200 and f < s.at_ohel + 264: p = xy(*OHEL)                      # (home again the same day, before the date runs on)
         elif s.at_ohel + 264 <= f < s.at_ohel + 424: u = ease((f - s.at_ohel - 264) / 150); P = s.ohel[::-1]; q = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]; p = [float(np.interp(u * q[-1], q, P[:, i])) for i in (0, 1)]
         if a <= .01: return
-        k = float(np.interp(math.log(sc), [math.log(.05), math.log(.7)], [.62, 1])); x, y = X(p)
+        k = s.ring(sc) / 9.5; x, y = X(p)
         for r, col in ((9.5, (158, 44, 36)), (2.6, PAPER)): c.drawCircle(x, y, r * k, skia.Paint(AntiAlias=True, Color=skia.ColorSetARGB(round(255 * a), *col)))
-    JOIN = (('New York', (-73.991, 40.771), 'hq', 4, 30), ('Boston', (-71.06, 42.36), 'town', 0, 16), ('Philadelphia', (-75.16, 39.95), 'town', 3, 16))      # as Part 2 leaves them (film.py)
+    JOIN = (('New York', (-73.991, 40.771), 'hq+', 4, 30), ('Boston', (-71.06, 42.36), 'town', 0, 16), ('Philadelphia', (-75.16, 39.95), 'town', 3, 16))      # as Part 2 leaves them (film.py)
     def names(s, c, f, sc, X):
         for n, ll, kd, q, f0 in s.JOIN if f < 90 else ():
-            k, sz, dot, o = fm.Film.ST[kd]; X0, Y0 = X(xy(*ll)); bx = fm.Film.boxes(type('o', (), {'_w': s._w, 'ST': fm.Film.ST})(), n, kd, X0, Y0)[q]; al = 1 - ease((f - f0) / 40)
+            k, sz, dot, o = fm.Film.ST[kd.rstrip('+')]; X0, Y0 = X(xy(*ll)); bx = fm.Film.boxes(type('o', (), {'_w': s._w, 'ST': fm.Film.ST, 'GAP': fm.Film.GAP})(), n, kd, X0, Y0)[q]; al = 1 - ease((f - f0) / 40)
             for r, col in ((dot, (251, 249, 244, 255)), (dot * .68, (33, 29, 26, 225))) if n != 'New York' else ():    # (the Rebbe's own dot stands on New York)
                 c.drawCircle(X0, Y0, r, skia.Paint(AntiAlias=True, Color=skia.ColorSetARGB(round(col[3] * al), *col[:3])))
             text(c, n, (bx[0] + bx[2]) / 2, Y0 + sz * .34 if q < 2 else bx[3] - sz * .1 if q in (2, 4, 6) else bx[3], k, sz, INK, al * o, 0, 'c', .92, 9)
@@ -337,11 +344,10 @@ class Part3:
             if not a - 2 < f < b + 2 or not sz: continue
             al = ease((f - a) / 30) * (1 - ease((f - b + 30) / 30)); x, y = X((x, y))
             if len(q) > 7: al *= 1 - ease((math.log(sc) - math.log(.062)) / .5)
-            w = s._w.setdefault((n, sz), width(n, 's', sz)); g = s.radius(f, sc) + 8; d = g * .72
             if al < .02 or not (-20 < x < W + 20 and -20 < y < H + 20): continue
-            tx, ty, h = {'r': (x + g, y + sz * .34, 'l'), 'l': (x - g, y + sz * .34, 'r'), 'u': (x, y - g - sz * .1, 'c'), 'd': (x, y + g + sz * .75, 'c'), 'ur': (x + d, y - d, 'l'), 'dr': (x + d, y + d + sz * .7, 'l'), 'ul': (x - d, y - d, 'r'), 'dl': (x - d, y + d + sz * .7, 'r')}[sd]; x0 = tx - (0 if h == 'l' else w if h == 'r' else w / 2); al *= s.dim(f, (x0, ty - sz * .8, x0 + w, ty))
+            bx = s.tagbox(x, y, n, s.gap(f, sc, n), sz, sd); al *= s.dim(f, (bx[0], bx[1], bx[2], bx[3] - sz * .1))
             if own and al > .02: c.drawCircle(x, y, 5.2, skia.Paint(AntiAlias=True, Color=skia.ColorSetARGB(round(255 * al), *PAPER))); c.drawCircle(x, y, 3.5, skia.Paint(AntiAlias=True, Color=skia.ColorSetARGB(round(225 * al), 33, 29, 26)))
-            if al > .02: text(c, n, tx, ty, 's', sz, INK, al, 0, h, .95, 10)
+            if al > .02: text(c, n, bx[0], bx[3] - sz * .1, 's', sz, INK, al, 0, 'l', .95, 10)
     MINI = {'nyc': ((206, 666, 476, 926), (-74.02, 40.80), 3.05, 'New York'), 'ey': ((40, 540, 190, 926), (35.06, 31.42), .735, 'Eretz Yisroel')}
     def mini_a(s, f):
         cx, cy, sc = s.cam[f]; return ease((f - s.mini + 40) / 60) * (1 - ease((math.log(sc) - math.log(.055)) / .28))
