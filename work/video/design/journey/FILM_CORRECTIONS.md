@@ -606,3 +606,4 @@ The drawing of the new Part 3 copy was stopped at 16:29 UTC (a quarter done): th
 
 266. (Dec 24 2026, on a still of France in October 1940) "Wow, you're a genius. Let's just go ahead and make a literal Nazi-occupied place look blue like it's a normal country."
      -> Occupied France was a pale blue-green like any land. The Nazi color must be seen for what it is: Germany and all it occupies one dark family, on every map where it shows (Poland, Denmark, Norway, Belgium, Holland, Luxembourg, France), Vichy near it. Never a pretty blue.
+     (Same day, on the charcoal stills of France, October and July 1940: "I think maybe now it's excessively dark no? Or am I wrong?" -> all three shades lifted.)

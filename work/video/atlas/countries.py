@@ -51,7 +51,7 @@ PUSH = [('1772-08-05', 'after'), ('1793-01-23', 'after'), ('1795-10-24', 'before
 ALSO = [('2851294', 'Soviet', *CIVIL), ('2849498', 'Russian Empire', '1783-04-08', '1792-01-08'), ('2692576', 'Kingdom of Poland', '1867', '1915-08-05'),
         ('2693083', 'Occupied Poland', '1939-10-26', '1941-08-01'), ('2693084', 'Occupied Poland', '1941-08-01', '1945-01-19')]   # (the Kingdom of Poland, Russia's from 1815: its own shade and its border, the owner, Dec 16; its line stood on after 1867)
 # Germany from Hitler on, slowly darker (the owner, note 61), and the lands it took whole: (from, until)
-NAZI = '#30262f'; HELD_NAZI = '#685a63'; VICHY = '#938891'      # (one dark family, charcoal: Germany itself; the lands it holds, a step lighter; its puppets, Vichy France and Slovakia, a step more; never a blue like a land at peace: the owner, notes 211, 247, 256, 258, 266)
+NAZI = '#5c505a'; HELD_NAZI = '#8b7d86'; VICHY = '#b0a6ae'      # (one dark family, charcoal: Germany itself; the lands it holds, a step lighter; its puppets, Vichy France and Slovakia, a step more; never a blue like a land at peace: the owner, notes 211, 247, 256, 258, 266)
 DARK = {'Germany': ('1933-01-30', '1945-05-08', NAZI), 'Free City of Danzig': ('1939-09-01', '1945-05-08', NAZI), 'Denmark': ('1940-04-09', '1945-05-05', HELD_NAZI), 'Norway': ('1940-04-12', '1945-05-08', HELD_NAZI),
         'Netherlands': ('1940-05-15', '1945-05-05', HELD_NAZI), 'Belgium': ('1940-05-28', '1944-09-03', HELD_NAZI), 'Luxembourg': ('1940-05-11', '1944-09-10', HELD_NAZI)}
 COL.update({'Occupied Poland': HELD_NAZI, 'Occupied France': HELD_NAZI, 'Vichy France': VICHY, 'Slovakia': VICHY})
