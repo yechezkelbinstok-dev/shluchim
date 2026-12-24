@@ -6,6 +6,7 @@ from world import xy, XY, lpath, path
 from film import text, width, ease, heb, gem, MO, INK, ROUTE
 W, H = 1920, 1080; BLUE = (28, 78, 128); PAPER = (251, 249, 244)
 D0 = datetime.date(1970, 1, 1); day = lambda s: (datetime.date.fromisoformat(s) - D0).days; iso = lambda n: (D0 + datetime.timedelta(days=math.floor(n))).isoformat()
+ROADS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'part3_roads.json')))
 SEVEN, TT, OHEL = (-73.9428, 40.6690), (-73.9545, 40.6776), (-73.7372, 40.6862)       # 770; the yeshiva at Bedford and Dean; the Ohel
 # where the camera stands: lon, lat, px a km of the projection at the equator
 V = {'end2': (-71.2, 40.615, 1.568), 'city': (-73.873, 40.682, 30), 'crown': (-73.9486, 40.6733, 95), 'ohel': (-73.84, 40.68, 32), 'us': (-79.3, 42.35, .74), 'paris': (3.3, 48.3, 1.35), 'ey': (34.93, 31.94, 10.5), 'ey2': (35.12, 32.30, 5.0), 'eywar': (34.4, 30.75, 2.25), 'ma': (-5.6, 32.2, 1.28), 'ma1': (-5.6, 32.9, 1.6),
@@ -26,7 +27,7 @@ def gc(a, b, n=90):                                                    # a fligh
 class Part3:
     def __init__(s):
         s.w = wo.World(); s.cam = []; s.K = []; s.caps = []; s.scenes = []; s.tags = []; s.ways = []; s.reb = []; s.fl = []; s.pick = {}; s._w = {}; s._c = {}; d = pickle.load(open(wo.D + '/dots.pkl', 'rb')); s.data = d; s.nyc = pickle.load(open(wo.D + '/nyc.pkl', 'rb'))
-        s.view = V['end2']; v = s.view; s.v = (*xy(*v[:2]), v[2]); s.script(); s.n = len(s.cam); s.finish()
+        s.view = V['end2']; v = s.view; s.v = (*xy(*v[:2]), v[2]); s.ohel = np.asarray(XY([SEVEN, *map(tuple, ROADS['ohel']), OHEL]), float); s.script(); s.n = len(s.cam); s.finish()
     # ---- telling the story
     f = property(lambda s: len(s.cam))
     def scene(s, t): s.scenes.append((s.f, t))
@@ -49,7 +50,7 @@ class Part3:
         s.stay(2.4); s.off([*us, ny], 1.0)
         s.scene('3 France'); s.date('1947-06-16'); s.go('paris', 4.2); s.date('1947-08-17'); pa = s.tag('*Paris', (2.352, 48.857), 'ul', -1.4); br = s.tag('Brunoy', (2.4964, 48.6953), 'r', .3); s.pick['brunoy'] = s.f + 18; s.cap('Chassidim who got out of the Soviet Union open a yeshiva near Paris', 5.2, .3); s.stay(5.4)
         s.scene('4 Lod and Kfar Chabad'); s.date('1947-08-18'); s.off([pa, br], .5); s.go('ey', 4.2); s.date('1949-02-15'); e = [s.tag('Yerushalayim', (35.2137, 31.7934), 'r', -1.4), s.tag('Tel Aviv', (34.777, 32.066), 'l', -1.4), s.tag('Lod', (34.8931, 31.9515), 'dr', .3)]; s.stay(1.6); s.date('1949-02-16'); s.stay(1.2); s.date('1949-05-20'); e.append(s.tag('Kfar Chabad', (34.8491, 31.9901), 'ul', .2)); s.cap('The Frierdiker Rebbe founds Kfar Chabad, for chassidim who got out of the Soviet Union', 6.2, .2); s.stay(6.4)
-        s.scene('5 Yud Shevat 5710'); s.date('1949-05-21'); s.off(e, .5); s.go('ohel', 4.4); s.date('1950-01-28'); t7 = s.tag('770', SEVEN, 'l', -1.2); s.stay(.3); s.cap('Yud Shevat: histalkus of the Frierdiker Rebbe', 5.6); oh = s.tag('The Ohel', OHEL, 'r', 1.6); s.way([SEVEN, OHEL], 1.4, 1.6, grey=True, hold=2.6); s.stay(6)
+        s.scene('5 Yud Shevat 5710'); s.date('1949-05-21'); s.off(e, .5); s.go('ohel', 4.4); s.date('1950-01-28'); t7 = s.tag('770', SEVEN, 'l', -1.2); s.stay(.3); s.cap('Yud Shevat: histalkus of the Frierdiker Rebbe', 5.6); oh = s.tag('The Ohel', OHEL, 'r', 1.6); s.way(s.ohel, 1.2, 2.2, grey=True, hold=2.2, raw=True); s.stay(6)
         s.scene('6 Morocco, the first shliach'); s.date('1950-01-29'); s.off([t7, oh], .5); s.go('ma1', 4.2); s.date('1950-02-07'); s.way(gc((2.352, 48.857), (-5.5473, 33.8935)), 0, 2.6, air=True, hold=2.4, raw=True); s.date('1950-05-01', 2.7); mk = s.tag('Meknes', (-5.5473, 33.8935), 'r', 2.7); s.cap("The Rebbe sends his first shliach to Morocco, as per the Frierdiker Rebbe's instructions", 6, .2); s.stay(6.2)
         s.scene('7 Yud Shevat 5711'); s.date('1950-05-02'); s.off(mk, .5); s.go('ohel', 4); s.date('1951-01-17'); t7 = s.tag('770', SEVEN, 'l', -1.2); s.cap('Yud Shevat: the Rebbe accepts the nesius', 4.8, .3); s.stay(5.2)
         s.scene('8 Morocco, then the world'); s.date('1951-01-18'); s.off(t7, .5); s.go('ma', 4); s.date('1951-03-01'); m = [s.tag(n, ll, sd, a) for n, ll, sd, a in (('Casablanca', (-7.5898, 33.5731), 'l', -1.2), ('Meknes', (-5.5473, 33.8935), 'u', -1.2), ('Marrakech', (-7.99, 31.63), 'l', 2.5), ('Erfoud', (-4.23, 31.44), 'r', 1.5), ('Sefrou', (-4.83, 33.83), 'r', 1.7), ('Zagora', (-5.84, 30.33), 'd', 3.0))]; s.cap('Chabad schools open in towns all over Morocco', 6, .2); s.stay(6.6); s.date('1952-12-31'); s.stay(.6); s.off(m, .4)
@@ -59,7 +60,7 @@ class Part3:
         s.named = w
         s.stay(3.4); s.date('1956-03-25'); s.stay(.3)
         s.scene('9 Kfar Chabad 5716'); s.go('ey', 4.4); s.date('1956-04-12'); k = s.tag('Kfar Chabad', (34.8491, 31.9901), 'l', -1.2); s.cap('Terrorists attack the school in Kfar Chabad. Five boys and their teacher are killed', 5.4, .2); s.stay(5.8); s.date('1956-04-13'); s.off(k, .6)
-        s.scene('10 Camp Gan Israel 5716'); s.go('gi', 4.4); s.date('1956-06-25'); g = [s.tag('New York', SEVEN, 'r', -1), s.tag('*Ellenville', (-74.396, 41.717), 'r', -1)]; s.cap('The Rebbe visits Camp Gan Israel', 5, .4); road = [tuple(p) for p in json.load(open(wo.D + '/../../part3/ellenville.json'))['routes'][0]['geometry']['coordinates']]; road = s.clean(road); s.way(road, .5, 3.6, hold=1.2, rebbe=True, raw=True); s.stay(5.6); s.way(road[::-1], 0, 3, hold=.5, rebbe=True, raw=True); s.stay(3.5)
+        s.scene('10 Camp Gan Israel 5716'); s.go('gi', 4.4); s.date('1956-06-25'); g = [s.tag('New York', SEVEN, 'r', -1), s.tag('*Ellenville', (-74.396, 41.717), 'r', -1)]; s.cap('The Rebbe visits Camp Gan Israel', 5, .4); road = [tuple(p) for p in ROADS['ellenville']]; road = s.clean(road); s.way(road, .5, 3.6, hold=1.2, rebbe=True, raw=True); s.stay(5.6); s.way(road[::-1], 0, 3, hold=.5, rebbe=True, raw=True); s.stay(3.5)
         s.date('1956-06-26'); s.off(g, .5); s.go('east', 3.6); s.date('1956-07-10'); s.cap('He sends a group of bochurim to Eretz Yisroel, to strengthen Kfar Chabad', 5.4, -.4); s.way(gc(SEVEN, (34.8491, 31.9901)), 0, 3.4, air=True, hold=1, raw=True); s.stay(5); s.date('1956-07-20')
         s.scene('11 Ufaratzta 5718'); s.go('world', 2.6); s.date('1957-12-12'); s.cap('The Rebbe calls for Ufaratzta', 5.2, -.2); s.stay(9.5); s.date('1964-06-30'); s.stay(.3)
         s.scene('12 Vov Tishrei 5725'); s.go('ohel', 4); s.date('1964-09-12'); t7 = s.tag('770', SEVEN, 'l', -1); s.cap("Vov Tishrei: histalkus of Rebbetzin Chana, the Rebbe's mother", 5, .3); s.stay(5.4); s.off(t7, .4); s.date('1964-09-13')
@@ -75,8 +76,8 @@ class Part3:
         s.go('world', 3.4); s.date('1988-06-01'); s.stay(3.4); s.date('1991-02-20'); s.stay(.1)
         s.scene('24 Chof-Ches Nissan 5751'); s.go('ohel', 4); s.date('1991-04-12'); t7 = s.tag('770', SEVEN, 'l', -1); s.cap('Chof-Ches Nissan: “Tut altz vos ir kent”', 5, .2); s.stay(5.6); s.off(t7, .4); s.date('1991-04-13')
         s.scene('23 The former Soviet Union'); s.go('ussr', 4.2); s.date('1991-08-20'); s.ussr = [('Moscow', (37.62, 55.78), 'r'), ('Kiev', (30.52, 50.45), 'l'), ('Tashkent', (69.24, 41.30), 'r'), ('Kharkov', (36.23, 49.99), 'r'), ('Peterburg', (30.33, 59.93), 'r'), ('Dnepropetrovsk', (35.04, 48.46), 'r'), ('Odessa', (30.72, 46.48), 'dl'), ('Kishinev', (28.83, 47.01), 'l'), ('Almaty', (76.93, 43.25), 'r'), ('Samara', (50.15, 53.2), 'r'), ('Minsk', (27.56, 53.9), 'u'), ('Riga', (24.1, 56.95), 'l'), ('Vilna', (25.28, 54.69), 'l'), ('Tbilisi', (44.8, 41.7), 'u')]; s.ussr0 = s.f; s.cap('Shluchim go to the former Soviet Union', 5.2, 1.6); s.stay(3.2); s.date('1991-12-26'); s.stay(3.6); s.ussr1 = s.f + 30; s.date('1992-01-20')
-        s.scene('25 Chof-Zayin Adar 5752, 5754'); s.go('ohel', 4.2); s.date('1992-03-02'); a = [s.tag('770', SEVEN, 'l', -1), s.tag('The Ohel', OHEL, 'r', -1)]; s.at_ohel = s.f; s.cap('Chof-Zayin Adar: the Rebbe has a stroke at the Ohel', 5, .2); s.stay(5.4); s.date('1992-03-03'); s.stay(2.2); s.date('1994-03-10'); s.cap('Chof-Zayin Adar: the Rebbe has a second stroke', 4.4, .1); s.stay(4.7); s.date('1994-03-11')
-        s.scene('26 Gimmel Tammuz'); s.stay(1.4); s.date('1994-06-12'); s.cap('Gimmel Tammuz: histalkus of the Rebbe', 6.6, .1); s.way([SEVEN, OHEL], 2.2, 2.6, grey=True, hold=1.6, rebbe=True); s.last = s.f + 400; s.stay(7.4); s.off(a, .5); s.date('1994-06-13')
+        s.scene('25 Chof-Zayin Adar 5752, 5754'); s.go('ohel', 4.2); s.date('1992-03-02'); a = [s.tag('770', SEVEN, 'l', -1), s.tag('The Ohel', OHEL, 'r', -1)]; s.at_ohel = s.f; s.cap('Chof-Zayin Adar: the Rebbe has a stroke at the Ohel', 5, .2); s.stay(7); s.date('1992-03-03'); s.stay(2.2); s.date('1994-03-10'); s.cap('Chof-Zayin Adar: the Rebbe has a second stroke', 4.4, .1); s.stay(4.7); s.date('1994-03-11')
+        s.scene('26 Gimmel Tammuz'); s.stay(1.4); s.date('1994-06-12'); s.cap('Gimmel Tammuz: histalkus of the Rebbe', 6.6, .1); s.way(s.ohel, 2, 3.2, grey=True, hold=1.2, rebbe=True, raw=True); s.last = s.f + 400; s.stay(7.4); s.off(a, .5); s.date('1994-06-13')
         s.scene('27 Until today'); s.go('world', 4.4); s.date('1994-09-01'); s.stay(13); s.date('2016-01-01'); s.cap("Today, thousands of shluchim carry on the Rebbe's shlichus all over the world", 6.4, 4); s.stay(8); s.date('2026-12-24'); s.stay(3.4); s.cap('V’hu yig’aleinu v’yolicheinu komemiyus l’artzeinu', 5.6, 0); s.stay(6)
     def clean(s, road): P = XY(road); return fm.unhook(P, np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))], ratio=.6)[0]
     def way(s, P, at, sec, grey=False, air=False, hold=1., rebbe=False, raw=False, planes=False):
@@ -262,8 +263,8 @@ class Part3:
         if f < s.scene_f('2 A') + 200: u = ease((f - 60) / 170); q = xy(-73.991, 40.771); p = (q[0] + (p[0] - q[0]) * u, q[1] + (p[1] - q[1]) * u)
         for t0, t1, P, q in s.reb:
             if f >= t0 and (f <= t1 or t1 == s.reb[-1][1] or np.hypot(*(P[-1] - xy(*SEVEN))) > 1 and f < next((r[0] for r in s.reb if r[0] > t0), t1)): u = ease((f - t0) / (t1 - t0)) * q[-1]; p = [float(np.interp(u, q, P[:, i])) for i in (0, 1)]
-        if f >= s.at_ohel - 200 and f < s.at_ohel + 60 * 5: u = 1; p = xy(*OHEL) if f < s.at_ohel + 60 * 6.5 else p
-        elif s.at_ohel + 300 <= f < s.at_ohel + 420: u = ease((f - s.at_ohel - 300) / 110); q = xy(*OHEL); p = (q[0] + (p[0] - q[0]) * u, q[1] + (p[1] - q[1]) * u)
+        if f >= s.at_ohel - 200 and f < s.at_ohel + 264: p = xy(*OHEL)                      # (home again the same day, before the date runs on)
+        elif s.at_ohel + 264 <= f < s.at_ohel + 424: u = ease((f - s.at_ohel - 264) / 150); P = s.ohel[::-1]; q = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]; p = [float(np.interp(u * q[-1], q, P[:, i])) for i in (0, 1)]
         if a <= .01: return
         k = float(np.interp(math.log(sc), [math.log(.05), math.log(.7)], [.62, 1])); x, y = X(p)
         for r, col in ((9.5, (158, 44, 36)), (2.6, PAPER)): c.drawCircle(x, y, r * k, skia.Paint(AntiAlias=True, Color=skia.ColorSetARGB(round(255 * a), *col)))
