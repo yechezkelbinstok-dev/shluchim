@@ -83,6 +83,9 @@ NONE = {'Babinovitch', 'Danzig', 'Shavel', 'Helsingfors'}                # on th
 # how big its name is, from when: the small size of any town, or that of a Chabad town
 WEIGHT = {'Kremenchug': '1812-08-01', 'Shklov': '1772', 'Poltava': '1884', 'Homel': '1805', 'Niezhin': '1827-08-01', 'Bobruisk': '1802', 'Dvinsk': AR, 'Velizh': AR, 'Borisov': TT, 'Mohilev': '1813', 'Tchernigov': '1815',
     'Starodub': TT, 'Kharkov': '1915', 'Kopust': '1814', 'Mezhibuzh': '0', 'Rovno': '1770', 'Yekaterinoslav': '1909', 'Nikolaev': '1890'}   # (Reb Levik; Reb Meir Shlomo Yanovsky)
+# How near the map has to be (pixels to a kilometer) for a town to have its name: in the wide views only the main towns, the smaller ones close up (the owner, notes 142, 144, 157). His own stops always have theirs.
+NEAR = {**dict.fromkeys('Rudnia|Yanovitch|Velizh|Dokshitz|Disna|Bychov|Zhlobin|Klimovitch|Horodishtch|Shchedrin|Borisov|Dubrovna|Orsha|Kopust|Koretz|Slavita|Anipoli|Slonim|Ponevezh|Rakshik|Starodub|Surazh|Uman|Posen|Breslov|Brody|Kaminetz|Tulchin|Pskov'.split('|'), 1.7),
+        **dict.fromkeys('Shklov|Mohilev|Liadi|Polotzk|Slutzk|Pinsk|Grodno|Zhitomir|Berditchev|Tchernigov|Kovno|Bialystok|Orel|Horodok'.split('|'), 1.15)}
 ONLY = {k: v[:-1] for k, v in YEARS.items()}
 if __name__ == '__main__':
     for k, v in ONLY.items(): assert len(v) % 2 == 0 and all(a < b for a, b in zip(v, v[1:])), k

@@ -2,7 +2,7 @@
 # level line, so it moves on in one piece, never jumps, never leaves a knob, and starts at the border. The armies' columns lead along their real roads.
 #   python3 fronts.py 1812          -> $S/atlas/fronts/1812.npz (T_in, T_out, what limits them) and a check picture in $S/names
 import sys, os, json, math, datetime, numpy as np, cv2; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import atlas as at, prep_common as pc
+import atlas as at, prep_common as pc, countries as co
 from scipy.ndimage import gaussian_filter as gf, distance_transform_edt as edt
 OUT = f'{at.D}/fronts'; ST = 2.0                                       # km a cell
 day = lambda s: (datetime.datetime.fromisoformat(s if 'T' in s else s + 'T12:00') - datetime.datetime(1970, 1, 1)).total_seconds() / 86400
@@ -167,7 +167,7 @@ class Front:
     """one front in a clip: its outlines on every frame, and an even pace (the ground changing hands a frame changes gently, the front's own clock running a little before or behind the date)"""
     TINT = {'France': '#9fb4ea', 'Germany': '#a9bfe6', 'Austria': '#ecd08a', 'Russia': '#b9d2ac', 'Soviet Union': '#e0a9a4'}
     WARS = {'1812': dict(make=years1812, held=lambda Z, t: [(held1812(Z, t), 'France', 'Russian Empire')], on='1812-07-05', ends=('1812-06-23T21:00', '1812-12-28')),
-            '1939': dict(make=years1939, held=held1939, on='1939-08-30', ends=('1939-08-31T20:00', '1939-10-05T12:00'), dark=.45, tint={'Germany': '#c9d7ec', 'Soviet Union': '#b9d2ac'}),
+            '1939': dict(make=years1939, held=held1939, on='1939-08-30', ends=('1939-08-31T20:00', '1939-10-05T12:00'), dark=.45, tint={'Germany': '#c9d7ec', 'Soviet Union': co.COL['Soviet']}),
             '1940': dict(make=years1940, held=held1940, on='1940-05-09', ends=('1940-05-10T03:00', '1940-07-08'), dark=.45, tint={'Germany': '#c9d7ec'}, stay=True),
             '1915': dict(make=years1915, held=held1915, on='1914-08-01', ends=('1914-08-01', '1915-10-20'), stay=True)}
     def __init__(s, name, dates):

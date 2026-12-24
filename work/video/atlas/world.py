@@ -39,10 +39,10 @@ class World:
         col = dict(ow.FIX); al = sorted({root(ow.owner(u, d)) for u in s.U[.4][0] for d in [ow._] + s.days}); s.nb = nb
         for o in sorted([o for o in al if o not in col], key=lambda o: (-len(nb.get(o, {})), o)):
             used = [col[n] for n in nb.get(o, {}) if n in col]; near = [col[m] for n in nb.get(o, {}) for m in nb.get(n, {}) if m in col and m != o]
-            col[o] = min(ow.PAL, key=lambda k: (used.count(k), near.count(k) + .3 * list(col.values()).count(k) / 10, k))
+            col[o] = min(ow.PICK, key=lambda k: (used.count(k), near.count(k) + .3 * list(col.values()).count(k) / 10, k))
         for _r in range(4):                                             # (a clash with one of the fixed ones is worked out of the others)
             for o in al:
-                if o not in ow.FIX and any(col.get(n) == col[o] for n in nb.get(o, {})): col[o] = min(ow.PAL, key=lambda k: (sum(col.get(n) == k for n in nb.get(o, {})), k))
+                if o not in ow.FIX and any(col.get(n) == col[o] for n in nb.get(o, {})): col[o] = min(ow.PICK, key=lambda k: (sum(col.get(n) == k for n in nb.get(o, {})), k))
         s.col = col
     def color(s, o): r = o.split(':')[0]; h = ow.PAL[s.col[r]]; return tint(h, .42) if ':' in o else h
     # ---- the map of a day at a level of detail

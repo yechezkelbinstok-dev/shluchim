@@ -155,6 +155,7 @@ def plan(F, carry=None):
             if v > 0: near &= fr >= F.to(v)
         if t[0] in OUT: continue
         if t[0] in ONLY: W = ONLY[t[0]]; near &= np.array([any(W[k] <= d < W[k + 1] for k in range(0, len(W), 2)) for d in days])
+        if t[0] in TY.NEAR and t[3] != 'place': near &= F.sc[np.minimum(fr, len(F.sc) - 1)] >= TY.NEAR[t[0]]
         if t[0] in HIDE: near &= np.array([d >= HIDE[t[0]] for d in days])
         for a, b in runs(near):
             if not ((X[a:b] > 0) & (X[a:b] < 1920) & (Y[a:b] > 0) & (Y[a:b] < 1080)).any(): continue

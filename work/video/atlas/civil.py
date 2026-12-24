@@ -24,6 +24,7 @@ GMAX = P('22.0,60.4 28.0,60.0 28.35,59.35 28.1,58.9 27.9,58.4 28.4,58.0 28.8,57.
 AUST = P('23.9,50.75 25.8,50.45 27.7,49.98 29.3,49.05 30.8,48.65 31.8,49.0 33.3,48.95 34.8,49.02 36.5,48.92 38.35,48.95 38.65,48.3 38.3,47.4 38.1,46.6 36.9,46.4 35.9,47.1 34.6,47.35 33.6,46.95 32.9,46.3 31.0,45.4 28.0,45.2 26.4,47.6 23.9,48.4')
 BESS = P('26.0,49.2 27.6,48.8 28.9,48.3 29.6,47.7 30.0,47.0 30.4,46.6 31.0,46.3 31.0,45.2 30.0,43.0 20.0,43.0 20.0,48.6 25.0,48.6')
 DON = P('39.9,47.0 39.9,47.25 40.0,47.6 40.2,48.2 40.45,48.6 40.35,49.1 40.2,49.6 40.75,50.15 41.3,50.8 41.75,51.1 42.4,51.15 43.0,50.85 43.5,50.3 43.65,49.5 43.85,48.85 44.0,48.2 44.0,47.6 43.5,47.1 42.6,46.6 41.6,46.45 40.8,46.75')
+DON17 = P('38.35,47.0 38.4,47.5 39.0,47.9 39.6,48.5 40.0,49.1 40.9,49.2 41.8,48.7 42.3,48.1 42.2,47.5 41.4,47.1 40.4,46.8 39.7,46.8'); DON17X = P('37.4,46.4 37.4,48.0 38.6,49.4 40.5,50.2 42.8,49.5 43.6,48.0 43.0,46.6 41.0,46.0 39.0,46.2')
 KUBAN = P('38.0,46.95 39.1,47.02 39.9,47.12 41.0,47.0 42.0,46.75 43.2,46.8 44.6,46.6 45.6,45.9 46.7,45.2 47.6,44.6 48.3,43.2 48.3,42.2 43.0,42.2 39.0,43.0 36.4,44.6 36.4,45.4 37.4,46.2')
 ROSTOV = P('38.15,46.8 38.2,47.7 38.75,48.55 39.3,49.35 39.9,49.65 41.2,49.4 41.2,47.3 40.1,46.8')
 CRIMEA = P('32.0,46.05 33.3,46.25 34.2,46.35 35.1,46.2 35.9,45.7 37.2,45.8 37.2,44.6 34.0,43.7 31.8,44.8')
@@ -60,6 +61,9 @@ CAMP = [
  dict(who='Germany', area=GMAX, y=1918, at=G1, line=(LINE17, '1918-02-17T12:00')),
  dict(who='Austria', area=AUST, y=1918, at=G1, line=(LINE17, '1918-02-17T12:00')),
  dict(who='Romania', area=BESS, y=1918, frm=(), line=(P('26.6,48.2 27.0,47.7 27.6,47.0 28.0,46.4 28.1,45.6 28.6,45.1 26.0,46.5 25.0,45.0 27.0,44.5 22.5,45.0 24.0,44.0 28.3,44.0 26.0,43.8 25.5,47.4'), '1917-10-20'), at='Izmail 01-20|Kishinev 01-26|Beltsy 02-05|Bendery 02-07|Soroki 02-10|Yedintsy 02-20|Akkerman 03-08|Khotin 11-10'),
+ # (the first winter: the Don under Kaledin, and Rostov taken from the Reds on 15 December 1917 with the first of the Volunteer Army; the Reds take Taganrog on 10 February and Rostov on the 23rd (Wikipedia, Ice March, Kaledin): so both sides are on the map while the caption tells of them)
+ dict(who='White', area=DON17, y=1917, frm=(), at='Novocherkassk 11-14|Shakhty 11-16|Konstantinovsk 11-18|Kamensk 11-24|Millerovo 12-01|Morozovsk 11-28|Rostov 12-15|Bataisk 12-15|Taganrog 12-20'),
+ dict(who='Red', area=DON17X, y=1918, frm=('White',), at='Millerovo 01-24|Kamensk 01-30|Taganrog 02-10|Shakhty 02-16|Rostov 02-23|Bataisk 02-25|Novocherkassk 02-25|Morozovsk 02-24|Konstantinovsk 03-02'),
  dict(who='White', area=DON, y=1918, at='Novocherkassk 05-06|Shakhty 05-09|Konstantinovsk 05-14|Kamensk 05-12|Morozovsk 05-28|Veshenskaya 05-25|Millerovo 05-10|Velikoknyazh 06-28|Kotelnikovo 07-05|UstMedv 07-05|Uryupinsk 07-10|Mikhailovka 07-20|Kalach 08-01', frm=()),
  dict(who='White', area=KUBAN, y=1918, at='Torgovaya 06-25|Velikoknyazh 06-28|Tikhoretsk 07-14|Stavropol 07-21|Yeisk 08-05|Yekaterinodar 08-16|Novorossiysk 08-26|Maikop 09-20|Armavir 09-19|Elista 12-20|SvKrest +01-05|Pyatigorsk +01-20|Grozny +02-05|Vladikavkaz +02-10|Kizlyar +02-06|Petrovsk +02-20'),
  dict(who='White', area=KOMUCH, y=1918, at='Samara 06-08|Syzran 06-14|Simbirsk 07-22|Kazan 08-07|Khvalynsk 07-08|Volsk 07-10|Uralsk 06-01|Buzuluk 06-10|Pugachev 07-20|Ufa 07-05|Bugulma 07-12|Buguruslan 06-26'),
@@ -154,7 +158,7 @@ class War:
 class Front:
     """the same as fronts.Front for the film: at(frame) -> [(colour, path, whose land, strength, how much, country or not), ...]"""
     on = '1917-12-06'
-    def __init__(s, dates): s.t = dates / 86400000.; s.W = War() if ((s.t >= A0) & (s.t < Z0)).any() else None; s.w_ = {}
+    def __init__(s, dates, clip=None): s.t = dates / 86400000.; s.clip = clip; s.W = ((s.t >= A0) & (s.t < Z0)).any() or None; s.R = None; s.w_ = {}
     def land(s, who):
         """the land a colour may cover, with its true borders"""
         key = who
@@ -166,11 +170,14 @@ class Front:
     def at(s, f):
         t = s.t[f]
         if s.W is None or not A0 <= t < Z0: return []
-        import skia; o = []; h = s.W.held(t)
+        import skia; o = []
+        if s.R is None:                                                # (flow.py: the same war evened out over film time; made again whenever the clip's dates or the war change)
+            import flow, pickle; q = pickle.load(open(f'{at.D}/fronts/flow_{s.clip}.pkl', 'rb')); assert q['key'] == flow.key(s.t), f'python3 flow.py {s.clip} first: the dates or the war have changed'; s.R = q['rings']
+        H = dict(s.R[int(f)])
         if day('1920-07-01') <= t < day('1920-10-20'): p = skia.Path(); x, y = pc.ll2(np.array([22., 27, 27, 22]), np.array([50.8, 50.8, 48, 48]), 'east'); p.addPoly([skia.Point(float(a), float(b)) for a, b in zip(x, y)], True); o.append((co.COL['Soviet'], p, 'Red', .45, 1, None))    # (the Red Army in eastern Galicia, which was never Russia's)
         for w in WHO:
-            if h[w].max() <= 0 or w == 'Romania' and t >= day('1918-12-15'): continue    # (by then the map's own borders have Bessarabia: they come in on 12 November, under this, so nothing flickers)
-            p = skia.Path(); p.setFillType(skia.PathFillType.kEvenOdd); R = s.W.rings(h[w])
+            if w not in H or w == 'Romania' and t >= day('1918-12-15'): continue    # (by then the map's own borders have Bessarabia: they come in on 12 November, under this, so nothing flickers)
+            p = skia.Path(); p.setFillType(skia.PathFillType.kEvenOdd); R = H[w]
             for r in R: p.addPoly([skia.Point(float(x), float(y)) for x, y in r], True)
             if R: o.append((TINT[w], p, 'Austria late' if w == 'Austria' and t >= day('1918-11-20') else w, .62 if w not in STATE else .45, float(np.clip((day('1918-12-14') - t) / 22, 0, 1)) if w == 'Romania' and t < day('1919-01-01') else 1, w in STATE))
         return o

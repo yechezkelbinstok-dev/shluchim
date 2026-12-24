@@ -9,11 +9,13 @@ from scipy.ndimage import gaussian_filter as gf, gaussian_filter1d as g1, distan
 from multiprocessing import Pool
 KEY = 3; FAR = 260.; EVEN = 34.; SMALL = 30.                               # frames between two looks; km at which a distance stops counting; frames of evening out; land narrower than twice this is left to its neighbours
 ALL = ['Red'] + WHO; HERE = os.path.dirname(os.path.abspath(__file__))
-W_ = None
+W_ = None; SOFT = 45.                                                      # km: how much the day a place is taken is evened out against its neighbours (no town falls as an island far behind the lines)
+def war():
+    w = civil.War(); w.F = [(a, gf(T, SOFT / ST) if np.ptp(T) else T, I, b) for a, T, I, b in w.F]; return w
 def who(t):
     """who holds each spot (8 km a cell) on a day; what is only a sliver goes to its neighbour"""
     global W_
-    W_ = W_ or civil.War(); h = W_.held(t); m = np.zeros(h['Germany'].shape, np.int8)
+    W_ = W_ or war(); h = W_.held(t); m = np.zeros(h['Germany'].shape, np.int8)
     for i, w in enumerate(WHO): m[h[w] > 0] = i + 1
     m = m[::2, ::2].copy(); bad = np.zeros(m.shape, bool)
     for i in np.unique(m):
@@ -34,21 +36,35 @@ def make(clip, dates):
     import cv2; from skimage.measure import find_contours
     fr = np.arange(on[0], on[-1] + KEY, KEY); q = np.round(t[np.minimum(fr, on[-1])], 2); u, inv = np.unique(q, return_inverse=True); W = civil.War()
     with Pool(int(os.environ.get('N', 4))) as p: D = np.stack(p.map(dist, u.tolist(), chunksize=max(1, len(u) // 16 + 1)))
-    s = EVEN / KEY; best = None; P = []
-    for i in range(len(ALL)): P.append(g1(D[inv, i].astype(np.float32) / 100, s, axis=0, mode='nearest').astype(np.float16))
-    P = np.stack(P); o = {}; H, Wd = W.start['Germany'].shape
-    for k, f in enumerate(fr):
-        a = P[:, k].astype(np.float32); s_ = np.sort(a, 0)[::-1]; R = []
-        for i, w in enumerate(ALL):
-            if not i: continue
-            m = a[i] - np.where(a[i] >= s_[0], s_[1], s_[0])
-            if m.max() <= 0: continue
-            m = gf(m, 1.1); M = np.float32([[2, 0, .0], [0, 2, .0]]); m = cv2.warpAffine(m, M, (Wd, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
-            r = [np.float32(np.stack([(c[:, 1] - 1) * ST + W.x0, (c[:, 0] - 1) * ST + W.y0], 1)) for c in find_contours(np.pad(gf(m, 1.), 1, constant_values=-99.), 0.) if len(c) > 8 and abs(np.dot(c[:-1, 0], c[1:, 1]) - np.dot(c[:-1, 1], c[1:, 0])) / 2 * ST * ST > 900]
-            if r: R.append((w, r))
-        o[int(f)] = R
-    pickle.dump(dict(key=key(t), step=KEY, first=int(fr[0]), last=int(fr[-1]), rings=o), open(f'{at.D}/fronts/flow_{clip}.pkl', 'wb'), 4); return o
+    global P_, FR, WX; s = EVEN / KEY; P_ = np.stack([g1(D[inv, i].astype(np.float32) / 100, s, axis=0, mode='nearest').astype(np.float16) for i in range(len(ALL))]); FR = fr; WX = (W.x0, W.y0, *W.start['Germany'].shape)
+    al = np.arange(on[0], on[-1] + 1)
+    with Pool(int(os.environ.get('N', 4))) as p: R = p.map(rings, al.tolist(), chunksize=len(al) // 32 + 1)
+    pickle.dump(dict(key=key(t), rings=dict(zip(al.tolist(), R))), open(f'{at.D}/fronts/flow_{clip}.pkl', 'wb'), 4); return al
+def rings(f):
+    """who stands where on one frame, as outlines (between two looks the distances run on evenly)"""
+    import cv2; from skimage.measure import find_contours
+    k = min((f - FR[0]) // KEY, len(FR) - 2); u = np.float32((f - FR[k]) / KEY); a = P_[:, k].astype(np.float32) * (1 - u) + P_[:, k + 1].astype(np.float32) * u; s_ = np.partition(a, len(ALL) - 2, 0)[-2:]; o = []; x0, y0, H, Wd = WX
+    for i, w in enumerate(ALL):
+        if not i: continue
+        m = a[i] - np.where(a[i] >= s_[1], s_[0], s_[1])
+        if m.max() <= 0: continue
+        m = cv2.warpAffine(gf(m, 1.1), np.float32([[2, 0, 0], [0, 2, 0]]), (Wd, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+        r = [np.float32(np.stack([(c[:, 1] - 1) * ST + x0, (c[:, 0] - 1) * ST + y0], 1)) for c in find_contours(np.pad(gf(m, 1.), 1, constant_values=-99.), 0.) if len(c) > 8 and abs(np.dot(c[:-1, 0], c[1:, 1]) - np.dot(c[:-1, 1], c[1:, 0])) / 2 * ST * ST > 600]
+        if r: o.append((w, r))
+    return o
 def key(t): t = np.asarray(t, float); return hashlib.sha1(np.round(t[(t >= civil.A0) & (t < civil.Z0)], 3).tobytes() + open(os.path.join(HERE, 'civil.py'), 'rb').read()).hexdigest()
+def rate(d): a, b = who(d), who(d + 1.); return float((a != b)[SEE].sum() * (2 * ST) ** 2)
+SEE = np.s_[:, :]
+def pace(d0, d1, n, still=.3):
+    """a date for each of n frames: more of them where more land changes hands"""
+    d = np.arange(day(d0), day(d1), 1.)
+    with Pool(int(os.environ.get('N', 4))) as p: A = np.array(p.map(rate, d.tolist(), chunksize=len(d) // 16 + 1))
+    B = g1(A, 5., mode='nearest'); w = B + still * B.mean(); c = np.r_[0, np.cumsum(w)]; x = np.interp(np.linspace(0, c[-1], n), c, np.r_[d, d[-1] + 1]); return g1(x, 14., mode='nearest'), A
+if __name__ == '__main__' and sys.argv[1] == 'pace':
+    import time; z = time.time(); o = {}
+    for clip, a, b, n in (('rashab', '1917-12-22', '1920-02-25', 1630), ('frierdiker_rebbe', '1920-04-15', '1920-11-22', 610)):
+        x, A = pace(a, b, n); o[clip] = [[int(k), str(np.datetime64(int(x[k] * 864e5), 'ms'))[:16]] for k in [*range(0, n - 1, 15), n - 1]]; print(clip, [(k, d[:10]) for k, d in o[clip][::6]], round(time.time() - z, 1), flush=True)
+    json.dump(o, open(os.path.join(HERE, 'civil_pace.json'), 'w')); sys.exit()
 if __name__ == '__main__':
     import film, names; film.at.Atlas = lambda a: None; film.FRONTS = {}; film.co.PUSH = []; names.plan = lambda F, c=None: [setattr(F, k, {}) for k in ('P', 'PC', 'last')]
     c = sys.argv[1]; import time; z = time.time(); F = film.Film(c); print('film', round(time.time() - z, 1), flush=True); o = make(c, np.array(F.date) / 86400000.); print(c, len(o or ()), 'looks', round(time.time() - z, 1), 's')
