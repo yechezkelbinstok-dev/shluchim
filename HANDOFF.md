@@ -238,12 +238,24 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
 
 ## ▶ Dec 22: wives' maiden names, the head shluchim pilot and every other couple found (LIVE)
 
+- **Dec 24: 392 more from COLlive's L'Chaim and wedding posts (722 wives in all, 782 listings with née).** Owner:
+  "Lchaims and weddings don't work thru col u sure??" They do: the API's `content` is empty, but the names are in its
+  `excerpt` ("The L'Chaim of Yisroel Hurwitz of Crown Heights and Chana Galperin of Montreal ..."). The Dec 23 note
+  below saying COLlive has surnames only was wrong. `posts?categories=46&per_page=100&_fields=date,title,excerpt,link`,
+  47 pages, 4,650 posts, Sep 2008 to now (through Firecrawl). Same rules as Anash, plus: a couple whose names come with
+  two different kallah surnames is held (unless they're one name spelled two ways, Kalmanson/Kalmenson); a post that
+  fits two map couples goes to the one whose town agrees, or to both if they're in one state, else held; and a husband
+  the founding records put at that house before the wedding is out (Potomac's Mendel Kaplan, League City's Yitzchok
+  Schmukler, Orlando's Levik Dubov, Wheeling's Mendel Shmotkin, Brooklyn's Mendel Mann). 49 held back, e.g. the three
+  Yaakov Yosef and Chaya Mushka Raskins (Blumenfeld, Vaisfiche, Wilhelm, Shusterman all married one), the Kesselmans
+  (Azimov, Sasonkin), Basking Ridge's Mendel Shemtov (Herson, Minkowicz).
 - **Dec 23: 159 more from Anash.org's L'Chaim and wedding posts (330 wives in all, 363 listings with née).** Owner: "start
   doing more maiden name research ... For the last whatever years, it should be very easy. Just from like COL Live".
   What the sites hold: Anash.org's Simchas category (WP API `posts?categories=7`, through Firecrawl since plain fetches
   get 403) has 1,165 posts, Apr 2019 to Nov 2024 only, each "The L'Chaim of [groom] of [place] and [kallah] of [place]".
-  COLlive's L'Chaim category (`categories=46`) has about 4,300 posts, 2010 to now, but only the two surnames in the title
-  and photos (no first names), so it isn't used yet. CrownHeights.info has almost none. A test on 30 random couples
+  COLlive's L'Chaim category (`categories=46`) has 4,650 posts, 2008 to now, with both full names in the `excerpt`
+  field (the `content` field is empty; reading only that, this note first said wrongly "no first names": used Dec 24,
+  above). CrownHeights.info has almost none. A test on 30 random couples
   whose house opened since 2012 found 3 on Anash: most married before 2019.
   Kept: groom's first and last name and the kallah's first name all match a couple on the map (nicknames matched:
   Mushky/Mushka/Mussie, Mendy/Mendel, Yossi/Yosef ...), surname from the post title, and at least one of: her or his
