@@ -62,7 +62,10 @@
   "Reb Yoel Itkin": "ר׳ יואל איטקין",
   "Reb Chaim Zalman Kozliner": "ר׳ חיים זלמן קוזלינר",
   "Reb Hirshel Rabinovich": "ר׳ הירשל רבינוביץ",
-  "Reb Avraham Abba Rogalin": "ר׳ אברהם אבא רוגאלין"
+  "Reb Avraham Abba Rogalin": "ר׳ אברהם אבא רוגאלין",
+  "Rabbi Avraham Hecht": "הרב אברהם העכט",
+  "Rabbi Shmuel Pesach Bogomilsky": "הרב שמואל פסח בוגומילסקי",
+  "Rabbi Chaim Gutnick": "הרב חיים גוטניק"
  },
  "cards": {
   "mor-network": {
@@ -889,6 +892,36 @@
    "what": [
     "Shochet, chazzan and gabbai of the shul he rebuilt",
     "שוחט, חזן וגבאי בבית הכנסת ששיקם"
+   ]
+  },
+  "bk-avh-hecht": {
+   "n": [
+    "Rabbi Avraham Hecht",
+    "הרב אברהם העכט"
+   ],
+   "what": [
+    "Rav of the Syrian community: Bnai Magen David, then Shaare Zion",
+    "רב הקהילה הסורית: בני מגן דוד, ואחר כך שערי ציון"
+   ]
+  },
+  "nwk-bogomilsky": {
+   "n": [
+    "Rabbi Shmuel Pesach Bogomilsky",
+    "הרב שמואל פסח בוגומילסקי"
+   ],
+   "what": [
+    "Rav of Mount Sinai Congregation",
+    "רב קהילת הר סיני"
+   ]
+  },
+  "mel-gutnick": {
+   "n": [
+    "Rabbi Chaim Gutnick",
+    "הרב חיים גוטניק"
+   ],
+   "what": [
+    "Rav of the Elwood shul",
+    "רב בית הכנסת באלווד"
    ]
   }
  },

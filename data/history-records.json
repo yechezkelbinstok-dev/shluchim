@@ -280824,6 +280824,93 @@
    "tier": 2
   },
   {
+   "id": "bk-avh-hecht",
+   "kind": "shlichus",
+   "title": "Rabbi Avraham Hecht, rav of Brooklyn's Syrian community (not Chabad): from Oct 1945 at Bnai Magen David in Bensonhurst, which the Frierdiker Rebbe recommended he take, then Congregation Shaare Zion, which he made the largest Sephardi congregation in North America; on leave from Nov 1995",
+   "who": [
+    "Rabbi Avraham Hecht"
+   ],
+   "place": {
+    "name": "New York",
+    "name_he": "ברוקלין",
+    "label": "Brooklyn",
+    "lat": 40.6052,
+    "lon": -73.9677,
+    "coordHow": "ours (Shaare Zion, Ocean Parkway, Midwood; Bnai Magen David in Bensonhurst not placed)"
+   },
+   "from": "1945-10",
+   "end": "1995-11",
+   "sources": [
+    "https://chabadpedia.co.il/wiki/%D7%90%D7%91%D7%A8%D7%94%D7%9D_%D7%93%D7%95%D7%91_%D7%94%D7%A2%D7%9B%D7%98",
+    "https://crownheights.info/chabad-news/369070/a-chabad-rabbi-who-led-sephardic-congregations",
+    "https://www.jta.org/2013/01/06/ny/rabbi-abraham-b-hecht-sephardic-and-chabad-leader-dies-at-90",
+    "https://en.wikipedia.org/wiki/Abraham_Hecht"
+   ],
+   "quote": "Chabadpedia: 'נשיא הקהילה נפגש עם הרבי הריי\"צ, והתייעץ אודות המינוי. הרבי הריי\"צ המליץ בחום'; 'בחודש חשוון ה'תש\"ו מונה ר' אברהם באופן רשמי לרב קהילת בני מגן דוד, שבשכונת בנסונהרסט'. CrownHeights.info: 'In October he accepted the position of youth rabbi at the Bnai Magen David synagogue in the Bensonhurst neighborhood of Brooklyn, N.Y., and headed their school'; 'Hecht later became the rabbi of Congregation Shaare Zion, which he led to grow to over 3,500 families'. JTA (2013): 'leader of Congregation Shaare Zion in Midwood, Brooklyn for over 50 years'; 'In November, 1995, following the assassination of Prime Minister Yitzchak Rabin, Rabbi Hecht was placed on leave from Shaare Zion'. Wikipedia: 'He was subsequently let go from his position by the synagogue.'",
+   "via": "our research",
+   "fromNote": "October 1945 (CrownHeights.info); Cheshvan 5706 (Chabadpedia)",
+   "endNote": "placed on leave in Nov 1995, then let go (JTA, Wikipedia); rabbi emeritus at his death, 5 Jan 2013",
+   "type": "shlichus",
+   "show": "dot",
+   "tier": 2
+  },
+  {
+   "id": "nwk-bogomilsky",
+   "kind": "shlichus",
+   "title": "Rabbi Shmuel Pesach Bogomilsky, rav of Mount Sinai Congregation in Ivy Hill, Newark (not a Chabad shul), from his wedding in Tammuz 5724, with the Rebbe's guidance",
+   "who": [
+    "Rabbi Shmuel Pesach Bogomilsky"
+   ],
+   "place": {
+    "name": "Newark",
+    "name_he": "נוארק",
+    "lat": 40.7331,
+    "lon": -74.2475,
+    "coordHow": "Ivy Hill (the shul's address not found)"
+   },
+   "from": "1964-07",
+   "ongoing": true,
+   "sources": [
+    "https://chabadpedia.co.il/wiki/%D7%A9%D7%9E%D7%95%D7%90%D7%9C_%D7%A4%D7%A1%D7%97_%D7%91%D7%95%D7%92%D7%95%D7%9E%D7%99%D7%9C%D7%A1%D7%A7%D7%99",
+    "https://chabadinfo.com/?p=352690"
+   ],
+   "quote": "Chabadpedia: 'בשנת תשכ\"ד הקהילה האורתודוכסית באיווי היל, בעיר נוארק, שבניו ג'רזי חיפשה רב לקהילה ... התקבל כרב, ולאחר חתונתו בחודש תמוז תשכ\"ד התיישב במקום ... החל בפעילות משולבת של רבנות ושליחות עם הקהילה הלא חב\"דית'; 'בהוראת הרבי שרבני קהילות לא יוכנסו לספר השלוחים, הושמט שמו מהספר אף שפעל לאורך כל השנים בשליחות הרבי'. Beis Moshiach (Avrohom Rainitz, on chabadinfo.com): 'has been serving for almost sixty years as the rabbi of the Mount Sinai Congregation in the Ivy Hill section of Newark, New Jersey'; 'when he was appointed to the position of rabbi of the Mount Sinai Congregation ... he was privileged to receive instructions from the Rebbe in the field of rabbonus and shlichus'.",
+   "via": "our research",
+   "fromNote": "Tammuz 5724, after his wedding (Chabadpedia)",
+   "type": "shlichus",
+   "show": "dot",
+   "tier": 2
+  },
+  {
+   "id": "mel-gutnick",
+   "kind": "shlichus",
+   "title": "Rabbi Chaim Gutnick, rav of the Elwood Talmud Torah Hebrew Congregation in Melbourne from the seventh day of Pesach 5718 for some forty-five years; the Frierdiker Rebbe had told him to stay in Australia",
+   "who": [
+    "Rabbi Chaim Gutnick"
+   ],
+   "place": {
+    "name": "Melbourne",
+    "name_he": "מלבורן",
+    "lat": -37.8823,
+    "lon": 144.9874,
+    "coordHow": "Wikipedia (39 Dickens Street, Elwood), placed by hand"
+   },
+   "from": "1958-04",
+   "end": "2003",
+   "sources": [
+    "https://chabadpedia.co.il/wiki/%D7%97%D7%99%D7%99%D7%9D_%D7%92%D7%95%D7%98%D7%A0%D7%99%D7%A7",
+    "https://en.wikipedia.org/wiki/Elwood_Talmud_Torah_Hebrew_Congregation",
+    "https://en.wikipedia.org/wiki/Chaim_Gutnick"
+   ],
+   "quote": "Chabadpedia: 'אדמו\"ר הריי\"צ הורה להם להישאר באוסטרליה'; 'ובשביעי של פסח תשי\"ח מונה לרב קהילת \"אלווד\" במלבורן, שם כיהן ברבנות במשך כ-45 שנים'. Wikipedia (Elwood Talmud Torah Hebrew Congregation): 'A new synagogue building was constructed and dedicated at the site in 1957 ... The following year Rabbi Chaim Gutnick was appointed Chief Minister of the synagogue, a position he held for some forty-five years until his retirement in 2003.' Wikipedia (Chaim Gutnick): 'In 1958 Gutnick was offered the rabbinate of the newly constructed Elwood Talmud Torah Hebrew Congregation'.",
+   "via": "our research",
+   "fromNote": "the seventh day of Pesach 5718 (Chabadpedia)",
+   "endNote": "his retirement in 2003 (Wikipedia); he passed away on 29 Tishrei 5764",
+   "type": "shlichus",
+   "show": "dot",
+   "tier": 2
+  },
+  {
    "id": "geo-shluchim",
    "kind": "network",
    "title": "The Chabad shluchim in Georgia, from Levitin's first network to the 1946 exit",

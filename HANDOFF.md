@@ -313,7 +313,11 @@ though obviously if you find new moisdois then of course they get added").
   earlier place hides only itself, not the other listings at today's address. Shluchim who were rabbis of shuls that were
   not Chabad are rings of their own, never gold: Rabbi Zalman Posner, Sherith Israel, Nashville (5709-5762); Rabbi
   Shlomo Zalman Hecht, Anshei Lubavitch, Lawndale, then Warsaw Bikur Cholim, Peterson Park (5703-5739); Rabbi Osher
-  Feldman, Gardens Shul, Cape Town (5767-); Rabbi Pini Hecht, Marais Road Shul, Sea Point (5773-). Kalmanson's Chabad
+  Feldman, Gardens Shul, Cape Town (5767-); Rabbi Pini Hecht, Marais Road Shul, Sea Point (5773-). Added in the sweep
+  (Dec 24, `SHUL_RABBIS_2`): Rabbi Avraham Hecht, Brooklyn's Syrian community, Bnai Magen David then Shaare Zion
+  (Oct 1945 to Nov 1995); Rabbi Shmuel Pesach Bogomilsky, Mount Sinai, Ivy Hill, Newark (Tammuz 5724-); Rabbi Chaim
+  Gutnick, Elwood, Melbourne (5718-5763). The modern ones (Israel's Sephardi shuls and the like) are centers already.
+  Chabadpedia (Bogomilsky): by the Rebbe's instruction, community rabbis were left out of Sefer HaShluchim. Kalmanson's Chabad
   House of Cincinnati (Reading Road 5735, Summit Road 5736; Congregation Lubavitch, open in 2008) is a place of its own.
   In scripts/build-growth.py: `HD_BY_HAND` (a history place drawn as a given listing's dot), `SAME_FOUNDING` (262675,
   the Montreal zal, the same yeshiva as 117808: no year of its own), `FOUNDED_BY_HAND` (117962 from Oct 1980, Drizin's
