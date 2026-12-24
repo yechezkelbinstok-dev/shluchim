@@ -130,6 +130,8 @@ def years1939():
         t = np.where(np.isfinite(t), np.minimum(t, end - .3), np.inf); f = np.isfinite(t) & (v != 255) & (v != cur); T = np.where(f & (g(v) | r(v)), np.minimum(T, t), T); Si = np.where(f & r(v), np.minimum(Si, t), Si); So = np.where(f & r(cur) & ~r(v), t, np.where(f & r(v), np.inf, So)); cur = np.where(f, v, cur)
     i = edt(~(PL & np.isfinite(T)), return_distances=False, return_indices=True); i = tuple(np.where(np.isfinite(T), np.indices(T.shape)[k], i[k]) for k in (0, 1)); T, Si, So = T[i], Si[i], So[i]   # (spots the old map did not cover: as the nearest that it did)
     miss = PL & SU & ~np.isfinite(Si) & (edt(~(np.isfinite(Si) & SU & PL)) * ST < 60) & (edt(~(PL & ~SU)) * ST > 25); j = edt(~(PL & np.isfinite(Si)), return_distances=False, return_indices=True); Si = np.where(miss, Si[tuple(j)], Si); T = np.where(miss, np.minimum(T, Si), T)
+    w = day('1939-09-22'); T = np.where(~SU & np.isfinite(T) & (T > w), w + (T - w) * .42, T)          # (the last pocket, by Kotsk until 5 October, was a hole in the picture for days: it closes with the rest)
+    sv = G.fill([(22.3, 53.72), (22.3, 54.6), (23.9, 54.6), (23.9, 53.72)]) & np.isfinite(Si); T = np.where(sv, np.maximum(T, Si - .2), T)      # (the corner by Suvalk: one change, not two in two days)
     T = np.where(PL, T, np.inf); Si = np.where(PL, Si, np.inf); never = PL & ~np.isfinite(Si); d = sd(SU & PL)
     # the Soviet side at its furthest, and its going back to the line agreed on 28 September
     reach = PL & np.isfinite(Si); lim = gf(np.minimum(sd(reach | ~PL & (edt(~(SU & PL)) < edt(~(PL & ~SU)))), 60), 7 / ST); So = np.where(np.isfinite(So), So, np.inf); So = np.where(reach & ~SU & ~np.isfinite(So), end - 1, So); Q = smooth(np.where(SU, np.inf, So), 8)

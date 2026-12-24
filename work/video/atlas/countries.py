@@ -38,7 +38,7 @@ PATCH = [('Poland', '1500', '1772-09-21', 'the old border east of Lubavitch and 
 # an outline left open in the data -> the same country's next whole one (what was disputed is its own country over it: Central Lithuania)
 INSTEAD = {'2855671': '2855672'}
 # dates put right: Hungary's shape of July 1921 is the one it had from the Treaty of Trianon
-DATES = {'2693462': ('1920-06-04', '1921-11-10'), '2704702': ('1920-01-01', '1940-07-21'), '2704716': ('1939-10-06', '1940-05-18'), '2704709': ('1939-03-22', '1939-10-06')}   # and those whose next state starts days or weeks later: held until it does
+DATES = {'2691478': ('1920-12-24', '1939-10-06'), '2693462': ('1920-06-04', '1921-11-10'), '2704702': ('1920-01-01', '1940-07-21'), '2704716': ('1939-10-06', '1940-05-18'), '2704709': ('1939-03-22', '1939-10-06')}   # and those whose next state starts days or weeks later: held until it does
 # whose land it was in fact: the borders of a later day hold from an earlier one (the partitions: when the land was taken, not when Poland signed): (area, from, until, as on)
 WHEN = [('east', '1772-08-05', '1773-09-18', '1773-09-18'), ('east', '1793-01-23', '1793-09-23', '1793-09-23')]
 # the partitions, land taken in one sweep (push.py): from the day on, or ending on it

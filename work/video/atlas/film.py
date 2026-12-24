@@ -54,6 +54,7 @@ def gem(n):
 MO = 'January February March April May June July August September October November December'.split()
 PLACE = {'Teveria': (35.541, 32.7885)}                                 # where the old film had a town's dot off the town
 THROUGH = {'mitteler_rebbe': {7: (8, 31.89, 51.05), 1: (8, 31.89, 51.05)}}   # Homel - Haditch and Haditch - Shklov go through Niezhin itself
+PASS = {'poland': [(9, -50, 58)]}                                      # Bergen (the owner, note 71)
 # a flight by way of the places where the plane came down for fuel: a moment at each (leg: places; the owner, note 91)
 FLY = {'paris': {0: [('Gander', -54.57, 48.94), ('Shannon', -8.92, 52.70)]}}
 FRONTS = {'alter_rebbe': ['1812'], 'rashab': ['1915'], 'poland': ['1939'], 'france': ['1940']}
@@ -139,6 +140,9 @@ class Film:
             if g.get('mode') in ('wagon', 'road', 'rail') and not (s.area == 'west' and (np.abs(old - pc.ll2(33.5, 31.3, 'west')) < 420).all(1).any()): old, od = unhook(old, od, np.array([t[1:3] for t in s.T], float), ratio=.45 if k not in R else .28)
             path.append(old); pd.append(od)
         if path: s.path, s.pd = np.concatenate(path), np.concatenate(pd)
+        for k, a, b in PASS.get(s.clip, ()):                           # (a call at a harbour, in and straight out again: past it, out at sea)
+            d = G[list(s.C.get('leg_was') or range(len(G))).index(k)]['d1']; i, j = np.searchsorted(s.pd, [d + a, d + b]); P = s.path; A, Z = P[i], P[j]; t0, t1 = A - P[i - 2], P[j + 2] - Z; L = np.hypot(*(Z - A)) * .42; w = np.linspace(0, 1, 60)[:, None]
+            C = (1 - w) ** 3 * A + 3 * w * (1 - w) ** 2 * (A + t0 / np.hypot(*t0) * L) + 3 * w * w * (1 - w) * (Z - t1 / np.hypot(*t1) * L) + w ** 3 * Z; s.path = np.vstack([P[:i], C, P[j + 1:]]); s.pd = np.r_[s.pd[:i], np.linspace(s.pd[i], s.pd[j], 60), s.pd[j + 1:]]
         import glob; Q = [np.stack(pc.ll2(*np.array(json.load(open(p)), float).T, s.area), 1) for p in sorted(glob.glob(f'{at.D}/rides/*.json'))]
         for o in s.C.get('others') or []:                            # (another's journey: each stretch on the ride that joins the same two towns, turned round if need be)
             o['at'] = s.km(o['at'])[0]
@@ -330,7 +334,7 @@ class Film:
         k[0] = k[-1] = True; return np.nonzero(k)[0]
     def at_d(s, d): i = min(max(np.searchsorted(s.pd, d), 1), len(s.pd) - 1); u = (d - s.pd[i - 1]) / max(1e-6, s.pd[i] - s.pd[i - 1]); return s.path[i - 1] + (s.path[i] - s.path[i - 1]) * min(1, max(0, u)), i
     def draw(s, f, layers='all'):
-        C = s.C; W, H = 1920, 1080; sc = s.sc[f]; rot = s.cam[f, 3]; cx, cy = s.ck[f]; ms = int(s.date[f]); day = str(np.datetime64(ms, 'ms'))[:10]; lo, la = pc.tr(s.area)[1].transform(cx * 1000, -cy * 1000); fills = lines = None; co_, si_ = math.cos(rot) * sc, math.sin(rot) * sc
+        C = s.C; W, H = 1920, 1080; sc = s.sc[f]; rot = s.cam[f, 3]; cx, cy = s.ck[f]; ms = int(s.date[f]); day = str(np.datetime64(ms, 'ms'))[:10]; lo, la = pc.tr(s.area)[1].transform(cx * 1000, -cy * 1000); fills = lines = None; at.wide(s.area, cx, cy, sc); co_, si_ = math.cos(rot) * sc, math.sin(rot) * sc
         scr = lambda p: (W / 2 + co_ * (p[0] - cx) - si_ * (p[1] - cy), H / 2 + si_ * (p[0] - cx) + co_ * (p[1] - cy)); d = s.dist[f]; here, hi = s.at_d(d) if len(s.pd) > 1 else (s.path[0], 0)
         def over(c, M, sc_):
             c.resetMatrix(); cap = next((q for q in C['captions'] if q['f0'] <= f < q['f1']), None); fade = lambda a, b: ease((f - a) / 21) * ease((b - f) / 21); X, Y = scr(here)

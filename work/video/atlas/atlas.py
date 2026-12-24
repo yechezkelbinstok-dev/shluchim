@@ -21,7 +21,12 @@ def lpath(lines):
     p = skia.Path()
     for l in lines: p.addPoly([skia.Point(float(a), float(b)) for a, b in l], False)
     return p
-def level(area, sc): ks = sorted(pc.LOD[area]); return next((k for k in ks if k >= sc * 0.98), ks[-1])
+OUT = [False]
+def wide(area, cx, cy, sc):
+    """does the picture run out of the box where the map is drawn at its finest (km, px a km)? Then the level before it is used"""
+    b = [v[1] for v in pc.LOD[area].values() if isinstance(v, tuple)]; r = 1110 / sc; OUT[0] = False
+    if b: (x0, x1), (y0, y1) = pc.ll2(np.array(b[0][::2], float), np.array(b[0][1::2], float), area); OUT[0] = bool(cx - r < x0 or cx + r > x1 or cy - r < y1 or cy + r > y0)
+def level(area, sc): ks = sorted(k for k, v in pc.LOD[area].items() if not (OUT[0] and isinstance(v, tuple))); return next((k for k in ks if k >= sc * 0.98), ks[-1])
 class Atlas:
     def __init__(s, area='east'):
         pc.AREA = area; s.area = area; s.J = {int(k): v for k, v in json.load(open(f'{D}/shade/shade.json')).items()}; s.M = {(z, q[0]): np.load(f'{D}/shade/{q[0]}_{z}.npy', mmap_mode='r') for z, v in s.J.items() for q in v}
@@ -35,7 +40,7 @@ class Atlas:
             B = lambda x, k: cv2.GaussianBlur(x, (0, 0), k); small = B(C * a[..., None], 4) / np.maximum(B(a, 4), 1e-3)[..., None]; big = B(C * a[..., None], 30) / np.maximum(B(a, 30), 1e-3)[..., None]
             k = np.clip(B(a, 4) * 3, 0, 1)[..., None]; np.save(f, ((small * k + big * (1 - k)) * 255).astype(np.uint8))
         s.C = np.load(f)
-    def lod(s, X, sc): ks = sorted(X); return X[next((k for k in ks if k >= sc * 0.98), ks[-1])]
+    def lod(s, X, sc): ks = sorted(k for k in X if not (OUT[0] and isinstance(pc.LOD[s.area].get(k), tuple))); return X[next((k for k in ks if k >= sc * 0.98), ks[-1])]
     def ground(s, W, H, cx, cy, sc, rot):
         st = 8; gx, gy = np.meshgrid(np.arange(0, W + st, st, np.float64), np.arange(0, H + st, st, np.float64)); u, v = (gx - W / 2) / sc, (gy - H / 2) / sc; c, n = math.cos(rot), math.sin(rot)
         lo, la = pc.tr(s.area)[1].transform((cx + u * c + v * n) * 1000, -(cy - u * n + v * c) * 1000); up = lambda a: cv2.resize(a.astype(np.float32), None, fx=st, fy=st, interpolation=cv2.INTER_LINEAR)
