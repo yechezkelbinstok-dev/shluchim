@@ -109,6 +109,33 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
 
 **No deploy checks after research pushes (owner, Dec 8: "I don't want you to be checking every time now. Page deploying ... I don't want that to become a new step of the research").** Push and report; don't poll GitHub Actions or Pages.
 
+## ▶ Dec 24 (later): the world growth map by shetachim (LIVE)
+
+- **Shetachim on the world growth map (owner: "There should also be an option in the growth map to do by shetachim I
+  think"; asked how to date the shetachim outside the US and Canada, the owner chose "Research first").** web/growth.html
+  now has the Shetachim | Countries switch on the world too (default Countries; its own saved choice,
+  `growth-world-base`; `?base=shetachim`). Shetachim draws each year's shetachim as the US page does: their lines, their
+  names, a tap opens the shetach's card (its head that year, his years, its count of institutions).
+  - The data: **data/world-shetach-history.json**, in data/shetach-history.json's form, for the 82 shetachim outside the
+    US and Canada (Monsey left out, blank): `heads` (who, from when, how, confidence, sources) and `areas` (each map
+    piece's periods). Built by scripts/build-world-shetach-history.py, which holds the research (sources, quotes,
+    notes). A shetach starts when its first head began there. Other countries of a shetach of several (Central Africa,
+    the Caribbean, Singapore's, Russia's) are counted from its start: `how: assumed`, as when each joined is not known.
+    Occupied Ukraine is Ukraine's until 24 Feb 2022, then Russia's. India is "Overseen by" Thailand's head, from its
+    first dated center (2000). Ukraine: "No centralized leadership", from 1989. A gap (`shetach: null`: Panama after
+    Rabbi Wilhelm left in April 1988 until 1994; Brazil between the Chitriks and Rabbi Alpern) counts from the year after
+    its date. Today's heads are the main map's (and its Hebrew names).
+  - The shapes: **web/data/growth-world-shetach.json** (light, loaded when Shetachim is chosen) and **-hi.json** (once
+    zoomed in), from data/world-all.json with the US history's extra pieces (South Jersey, Southeast Ohio, Pittsburgh,
+    Montreal, Worcester) cut out of the same pieces, so every border is shared: scripts/build-growth-shetach-geo.py (it
+    runs join-growth-edges.mjs's new `joinFile` on them). Rebuild it after build-data.mjs changes world-all.json.
+  - Weak spots, LOW in the file: the UK Hanholo's start (after 15 June 2014), Italy's Chazan (after Feb 2021), Rabbi
+    Gutnick's start in Australia, Paraguay's Feigelstock (2004, a wiki), Qatar's and Saudi Arabia's dates, Reunion (RI's
+    2018 only), Azerbaijan's Rabbi Segal (2002–2010 in the sources), Japan (1998, 2000 or 2001), Morocco's Rabbi Raskin as
+    head from 5751 (our reading).
+  - Open questions for the owner (not asked yet): Rabbi Gorodetsky's Paris office for Europe and North Africa (5707–5755)
+    as an earlier shetach; Rabbi Avtzon as Asia's regional head; Rabbi Gurevitch as head of Central Asia.
+
 ## ▶ Dec 24: whose wife is whose on the cards; the growth map's borders, zoom and Jordan's years (LIVE)
 
 - **A wife is shown as his wife (owner: "Now that we concretely know in the data who is whose wife in so many cases,

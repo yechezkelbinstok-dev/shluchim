@@ -66,15 +66,18 @@ const meshLength = (t, layer) => { const m = topojson.mesh(t, t.objects[layer], 
 // (the properties as build-growth-geo.mjs writes them)
 const tidy = (t, layer) => { for (const g of t.objects[layer].geometries) { const p = g.properties; for (const k of Object.keys(p)) if (p[k] === undefined || p[k] === null || p[k] === '') delete p[k]; } return t; };
 
+// one pair of files: the full one's lines joined, the light one made again from it (`fresh`: the light one is new,
+// made here for the first time, as scripts/build-growth-shetach-geo.py has it)
+export async function joinFile(hiFile, loFile, layer, fresh = false) {
+  const hi = JSON.parse(fs.readFileSync(hiFile, 'utf8')), lo = fresh ? null : JSON.parse(fs.readFileSync(loFile, 'utf8'));
+  const before = [meshLength(hi, layer), lo ? meshLength(lo, layer) : 0];
+  const added = addPoints(hi);
+  const hi2 = tidy(await topo(asGeoJSON(hi, layer), layer, '', 1000000), layer); same(hi, hi2, layer);
+  const lo2 = tidy(await topo(asGeoJSON(hi2, layer), layer, LIGHT, 100000), layer); if (lo) same(lo, lo2, layer);
+  fs.writeFileSync(hiFile, JSON.stringify(hi2)); fs.writeFileSync(loFile, JSON.stringify(lo2));
+  console.log(`${layer}: ${added} points put on lines; borders ${before.map((x) => x.toFixed(0)).join(' / ')} -> ${[meshLength(hi2, layer), meshLength(lo2, layer)].map((x) => x.toFixed(0)).join(' / ')} degrees (full / light)`);
+}
 export async function joinEdges() {
-  for (const [hiFile, loFile, layer] of FILES) {
-    const hi = JSON.parse(fs.readFileSync(hiFile, 'utf8')), lo = JSON.parse(fs.readFileSync(loFile, 'utf8'));
-    const before = [meshLength(hi, layer), meshLength(lo, layer)];
-    const added = addPoints(hi);
-    const hi2 = tidy(await topo(asGeoJSON(hi, layer), layer, '', 1000000), layer); same(hi, hi2, layer);
-    const lo2 = tidy(await topo(asGeoJSON(hi2, layer), layer, LIGHT, 100000), layer); same(lo, lo2, layer);
-    fs.writeFileSync(hiFile, JSON.stringify(hi2)); fs.writeFileSync(loFile, JSON.stringify(lo2));
-    console.log(`${layer}: ${added} points put on lines; borders ${before.map((x) => x.toFixed(0)).join(' / ')} -> ${[meshLength(hi2, layer), meshLength(lo2, layer)].map((x) => x.toFixed(0)).join(' / ')} degrees (full / light)`);
-  }
+  for (const [hiFile, loFile, layer] of FILES) await joinFile(hiFile, loFile, layer);
 }
 if (import.meta.url === `file://${process.argv[1]}`) await joinEdges();

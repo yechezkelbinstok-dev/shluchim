@@ -425,6 +425,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   const HI_K = 3.5;
   const gs = () => (HI && (VIEW === 'streets' || T.k >= HI_K) ? HI : LO);
   function loadHi() {
+    if (WORLD && MODE === 'shetachim') loadShetachimHi();
     if (!WORLD || HI || hiAsk) return;
     hiAsk = Promise.all([get('data/growth-world-geo-hi.json'), ptopo ? get('data/growth-world-past-hi.json') : null]).then(([t, pt]) => {
       const RO = t.objects.regions;
@@ -475,17 +476,22 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     if (b.after) return { y: yr(b.after) };
     return null;
   }
-  const areaKeys = Object.keys(hist.areas);
-  const P = pieces.map((g) => {
+  let areaKeys = Object.keys(hist.areas);
+  // (a gap, a period of no shetach, the world's (data/world-shetach-history.json: Panama's after Rabbi Wilhelm left in
+  // April 1988): from the year after its date, the shetach still there the year its head left)
+  const gapStart = (p) => { const st = startOf(p); return st && !p.shetach ? { y: st.y + 1 } : st; };
+  const periodsOf = (g) => {
     const id = g.properties.id, sid = g.properties.shetach;
     if (g.properties.north) return { north: true, sliver: false, periods: [] };
     const key = hist.areas[id] ? id : areaKeys.find((k) => k.split(':')[1] === sid);
     const list = key ? hist.areas[key] : [];
     // ('sliver': the bit of New York the borders give to Southern Ontario's piece, left out of names, as on the history page)
-    return { sliver: !!key && key !== id && key.slice(0, 2) !== id.slice(0, 2), periods: list.map((p) => ({ sid: p.shetach || null, st: startOf(p) })).filter((q) => q.st) };
-  });
+    return { sliver: !!key && key !== id && key.slice(0, 2) !== id.slice(0, 2), periods: list.map((p) => ({ sid: p.shetach || null, st: gapStart(p) })).filter((q) => q.st) };
+  };
+  const P = pieces.map(periodsOf);
   const sidStart = new Map();
-  for (const a of P) for (const q of a.periods) if (q.sid && (!sidStart.has(q.sid) || q.st.y < sidStart.get(q.sid))) sidStart.set(q.sid, q.st.y);
+  const addStarts = (list) => { for (const a of list) for (const q of a.periods) if (q.sid && (!sidStart.has(q.sid) || q.st.y < sidStart.get(q.sid))) sidStart.set(q.sid, q.st.y); };
+  addStarts(P);
   const headsOf = (sid) => hist.heads[sid] || [];
   // the head that year, as on the history page: { x: the history's entry, last, from, to }
   function headAt(sid, Y) {
@@ -513,6 +519,69 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     const groups = new Map(); s.forEach((sid, i) => { if (sid) (groups.get(sid) || groups.set(sid, []).get(sid)).push(i); });
     c = { id: nCfg++, key, s, sids: [...groups.keys()], groups }; CFG.set(Y, c);
     return c;
+  }
+
+  // ---------- the world's shetachim (owner, Dec 24: "There should also be an option in the growth map to do by shetachim
+  // I think"): who headed each shetach outside the US and Canada and from when (data/world-shetach-history.json, in the
+  // US history's form), and the world's pieces of land, one shetach each (web/data/growth-world-shetach.json, its full
+  // detail -hi.json once the map is zoomed in: scripts/build-growth-shetach-geo.py), loaded when Shetachim is chosen ----------
+  let SW = null, swAsk = null, SW_HI = null, swHiAsk = null;
+  // (the shapes: each geometry's piece, `pi`, and each piece's geometry)
+  const swShapes = (t, id) => { const O = t.objects.pieces, by = new Map(); O.geometries.forEach((g) => { g.pi = PIDX.get(g.properties.id); if (g.pi != null) by.set(g.pi, g); }); return { id, topo: t, O, by, F: new Map() }; };
+  function loadShetachim() {
+    if (!WORLD || SW || swAsk) return swAsk;
+    swAsk = Promise.all([get('data/growth-world-shetach.json'), get('../data/world-shetach-history.json')]).then(([t, wh]) => {
+      Object.assign(hist.heads, wh.heads); Object.assign(hist.areas, wh.areas); areaKeys = Object.keys(hist.areas);
+      // (the world's pieces after the US and Canada's, which are kept as they are: the centers' pieces are theirs)
+      const added = [];
+      for (const g of t.objects.pieces.geometries) {
+        const pr = g.properties; if (PIDX.has(pr.id)) continue;
+        const piece = { properties: { id: pr.id, state: pr.r, name: pr.name, shetach: pr.s || '', world: true } };
+        PIDX.set(pr.id, pieces.length); pieces.push(piece); const a = periodsOf(piece); P.push(a); added.push(a);
+      }
+      addStarts(added);
+      pieces.forEach((g, i) => { if (!g.properties.world) return;
+        if (!P[i].sliver && !P[i].north) (piecesOfState.get(g.properties.state) || piecesOfState.set(g.properties.state, []).get(g.properties.state)).push(i);
+        (todayOf.get(g.properties.shetach) || todayOf.set(g.properties.shetach, new Set()).get(g.properties.shetach)).add(i); });
+      CFG.clear(); SPOT.clear(); AREAS.clear(); SHL.clear();
+      SW = swShapes(t, 'l');
+      lastSig = null; needBase = true; glKey = null; glNames = null; kick(); glYear(); glSel(); if (pick) showPick();
+      if (wantHi()) loadShetachimHi();
+    }).catch((e) => { swAsk = null; console.error('shetachim', e); });
+    return swAsk;
+  }
+  function loadShetachimHi() {
+    if (!SW || SW_HI || swHiAsk) return;
+    swHiAsk = get('data/growth-world-shetach-hi.json').then((t) => { SW_HI = swShapes(t, 'h'); needBase = true; glKey = null; kick(); glYear(); glSel(); })
+      .catch((e) => { swHiAsk = null; console.error('shetachim, full detail', e); });
+  }
+  const swG = () => (SW_HI && (VIEW === 'streets' || T.k >= HI_K) ? SW_HI : SW);
+  // (zoomed in as far as the full detail of the other view is loaded at)
+  const wantHi = () => (VIEW === 'streets' ? !!gl && gl.getZoom() >= 1 + Math.log2(0.8 * HI_K) : T.k >= 0.8 * HI_K);
+  // (a piece's shape, and the shape of a shetach's pieces together: its outline, no lines inside it)
+  const swFeat = (S, i) => { let f = S.F.get(i); if (!f) { const g = S.by.get(i); f = g ? fixFeat(topojson.feature(S.topo, g)) : null; S.F.set(i, f); } return f; };
+  const SWM = new Map();
+  const swMerge = (S, idx) => { const k = `${S.id}|${idx.join(',')}`; let m = SWM.get(k);
+    if (!m) { const gs = idx.map((i) => S.by.get(i)).filter(Boolean); m = gs.length === 1 ? (swFeat(S, gs[0].pi) || {}).geometry : gs.length ? fixFeat({ type: 'Feature', geometry: topojson.merge(S.topo, gs) }).geometry : null; SWM.set(k, m); }
+    return m || { type: 'MultiPolygon', coordinates: [] }; };
+  // the year's lines: where two pieces are in different shetachim (or one in none)
+  const SWL = new Map();
+  function swLines(c, S = swG()) {
+    const k = `${S.id}|${c.key}`; let m = SWL.get(k);
+    if (!m) { const sOf = (g) => (g.pi != null ? c.s[g.pi] : null); m = topojson.mesh(S.topo, S.O, (a, b) => a !== b && sOf(a) !== sOf(b)); SWL.set(k, m); }
+    return m;
+  }
+  // (the shetach under a place, from the light shapes)
+  const SWB = new Map();
+  function swAt(lonlat, c) {
+    for (const [sid, idx] of c.groups) for (const i of idx) {
+      const f = swFeat(SW, i); if (!f) continue;
+      let b = SWB.get(i); if (!b) SWB.set(i, (b = d3.geoBounds(f)));
+      const [[x0, y0], [x1, y1]] = b, [x, y] = lonlat;
+      if (y < y0 || y > y1 || (x0 <= x1 ? x < x0 || x > x1 : x < x0 && x > x1)) continue;
+      if (d3.geoContains(f, lonlat)) return sid;
+    }
+    return null;
   }
 
   // ---------- the centers ----------
@@ -1180,6 +1249,8 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     return d3.geoPath(proj, { moveTo(x, y) { sx = x; sy = y; p.moveTo(x, y); }, lineTo(x, y) { p.lineTo(x, y); }, closePath() { p.lineTo(sx, sy); }, arc(x, y, r, a0, a1) { p.arc(x, y, r, a0, a1); } }); };
   const draw = (geo, p = new Path2D()) => { if (geo) into(p)(geo); return p; };
   let GEN = 0; // (the window's size: paths drawn for another are drawn again)
+  const SWP = new WeakMap(); // (the world's shetachim: a shape or the year's lines, drawn)
+  const swPath = (geo) => { let e = SWP.get(geo); if (!e || e.gen !== GEN) SWP.set(geo, (e = { gen: GEN, p: draw(geo) })); return e.p; };
   function worldPaths() {
     GEN++;
     const land = new Path2D(), byR = new Map();
@@ -1339,7 +1410,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     const idx = (c.groups.get(sid) || []).filter((i) => !P[i].sliver && !P[i].north);
     let best = null;
     if (idx.length) {
-      const m = topojson.merge(topo, idx.map((i) => pieces[i])), polys = m.type === 'MultiPolygon' ? m.coordinates : m.type === 'Polygon' ? [m.coordinates] : [];
+      const m = WORLD ? (SW ? swMerge(SW, idx) : { type: 'MultiPolygon', coordinates: [] }) : topojson.merge(topo, idx.map((i) => pieces[i])), polys = m.type === 'MultiPolygon' ? m.coordinates : m.type === 'Polygon' ? [m.coordinates] : [];
       let bp = null, ba = -1;
       for (const poly of polys) {
         let f = { type: 'Polygon', coordinates: poly }, a = d3.geoArea(f);
@@ -1411,8 +1482,10 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   // be an option to turn off milestones")
   let MS = (() => { const q = Q.get('ms'); if (q === '1' || q === '0') return q === '1'; try { const v = localStorage.getItem('growth-ms'); return v == null ? true : v === '1'; } catch (e) { return true; } })();
   let VIEW = (() => { const q = Q.get('view'); if (q === 'streets' || q === 'political') return q; try { return localStorage.getItem('growth-view') || 'streets'; } catch (e) { return 'streets'; } })();
-  // (the world has no shetachim of the history's: its areas are its states and countries)
-  let MODE = WORLD ? 'states' : (() => { const q = Q.get('base'); if (q === 'states' || q === 'shetachim') return q; try { return localStorage.getItem('growth-base') || 'shetachim'; } catch (e) { return 'shetachim'; } })();
+  // (the world: its countries and the US's and Canada's states, or its shetachim, by its own choice; owner, Dec 24: "There
+  // should also be an option in the growth map to do by shetachim I think")
+  const MODE_KEY = WORLD ? 'growth-world-base' : 'growth-base';
+  let MODE = (() => { const q = Q.get('base'); if (q === 'states' || q === 'shetachim') return q; const d = WORLD ? 'states' : 'shetachim'; try { return localStorage.getItem(MODE_KEY) || d; } catch (e) { return d; } })();
   let Y = (() => { const q = +Q.get('year'); return q ? Math.max(START, Math.min(NOW, q)) : NOW; })();
   let playing = false, speed = 1, timer = null, selected = null;
   let pick = null; // a shetach or a flagship picked (its card as on the history page): { sid, flag }
@@ -1435,6 +1508,14 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
       if (k < 1.6) { bctx.globalAlpha = Math.min(1, (1.6 - k) / 0.5); bctx.strokeStyle = COL['land-edge']; bctx.lineWidth = 0.8 / k; bctx.stroke(WP.sphere); bctx.globalAlpha = 1; }
       bctx.fillStyle = COL.land;
       if (G === LO) bctx.fill(WP.land); else for (const [r, o] of landR()) if (hits(o.b, vb)) fillPieces(bctx, todayPieces(G, r), vb);
+      if (MODE === 'shetachim') { // (the year's shetachim: their lines, as on the US and Canada's map)
+        const S = swG();
+        bctx.lineJoin = 'round'; bctx.strokeStyle = COL.line; bctx.lineWidth = 0.8 / k;
+        if (S) { const m = swLines(config(Y), S); if (S === SW) bctx.stroke(swPath(m)); else strokePieces(bctx, linePieces(m), vb || viewBox()); }
+        bctx.strokeStyle = COL['land-edge']; bctx.lineWidth = 0.6 / k;
+        if (G === LO) bctx.stroke(WP.coast); else strokePieces(bctx, linePieces(G.MESH.coast), vb);
+        return;
+      }
       const c = worldAt(Y);
       for (const r of c.list) {
         if (vb && !hits(regionBox(r, c), vb)) continue;
@@ -1556,8 +1637,8 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     // a shetach picked (Shetachim): its shape lit
     if (pick && !pick.flag && MODE === 'shetachim' && config(Y).groups.has(pick.sid)) {
       octx.setTransform(DPR * k, 0, 0, DPR * k, DPR * T.x, DPR * T.y);
-      const sp = shetachPath(config(Y), pick.sid, levelFor(k));
-      octx.fillStyle = COL['pick-fill']; octx.fill(sp, 'evenodd'); octx.strokeStyle = COL.accent; octx.lineWidth = 2 / k; octx.lineJoin = 'round'; octx.stroke(shetachEdge(config(Y), pick.sid, levelFor(k)));
+      const S = WORLD ? swG() : null, sp = WORLD ? (S ? swPath(swMerge(S, config(Y).groups.get(pick.sid))) : null) : shetachPath(config(Y), pick.sid, levelFor(k));
+      if (sp) { octx.fillStyle = COL['pick-fill']; octx.fill(sp, 'evenodd'); octx.strokeStyle = COL.accent; octx.lineWidth = 2 / k; octx.lineJoin = 'round'; octx.stroke(WORLD ? sp : shetachEdge(config(Y), pick.sid, levelFor(k))); }
       octx.setTransform(DPR, 0, 0, DPR, 0, 0);
     }
     // the flagships of the shetachim that year, in both backgrounds: a star where the head's own center was, a round dot
@@ -1687,7 +1768,8 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     settleT = setTimeout(() => { moving = false; needBase = true; kick(); }, 140);
   }
   let needBase = false, lastSig = null;
-  const baseSig = () => { if (WORLD) { const c = worldAt(Y); return `${c.key}|${c.list.filter((r) => present(r, Y)).join(',')}`; }
+  const baseSig = () => { if (WORLD && MODE === 'shetachim') { const S = swG(); return `w|${S ? S.id : ''}|${config(Y).key}`; }
+    if (WORLD) { const c = worldAt(Y); return `${c.key}|${c.list.filter((r) => present(r, Y)).join(',')}`; }
     return MODE === 'states' ? `s|${Object.entries(FIRST).filter(([, y]) => Math.max(START, y) <= Y).map(([r]) => r).join(',')}` : `c|${config(Y).key}`; };
   function setYear(y, animate) {
     y = Math.max(START, Math.min(NOW, y));
@@ -1702,7 +1784,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     if (pick) showPick(); else if (other) showOther(); else if (selected) { if (selected.y > Y) closeCard(); else showCenter(); }
     // (the address a moment after the last change: Chrome holds a page up that rewrites it many times a second)
     clearTimeout(urlTimer);
-    urlTimer = setTimeout(() => { try { history.replaceState(null, '', `?${new URLSearchParams({ ...Object.fromEntries(Q), year: Y, ...(WORLD ? {} : { base: MODE }), view: VIEW })}`); } catch (e) {} }, 400);
+    urlTimer = setTimeout(() => { try { history.replaceState(null, '', `?${new URLSearchParams({ ...Object.fromEntries(Q), year: Y, base: MODE, view: VIEW })}`); } catch (e) {} }, 400);
   }
   let urlTimer = 0;
 
@@ -1742,13 +1824,12 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
 
   // ---------- the backgrounds ----------
   const segBtns = [...document.querySelectorAll('#mode button')];
-  segBtns[0].textContent = L('Shetachim', 'שטחים'); segBtns[1].textContent = L('States & provinces', 'מדינות ופרובינציות');
-  if (WORLD) $('#mode').hidden = true; // (the world: its countries, and the US's and Canada's states, only)
+  segBtns[0].textContent = L('Shetachim', 'שטחים'); segBtns[1].textContent = WORLD ? L('Countries', 'מדינות') : L('States & provinces', 'מדינות ופרובינציות');
   function setMode(m) {
-    if (WORLD) m = 'states';
     MODE = m; segBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.m === m)));
-    if (!WORLD) try { localStorage.setItem('growth-base', m); } catch (e) {}
-    needBase = true; kick(); glKey = null; glYear(); glSel();
+    try { localStorage.setItem(MODE_KEY, m); } catch (e) {}
+    if (WORLD && m === 'shetachim') { loadShetachim(); if (wantHi()) loadShetachimHi(); }
+    lastSig = null; needBase = true; kick(); glKey = null; glNames = null; glYear(); glSel();
   }
   segBtns.forEach((b) => b.addEventListener('click', () => setMode(b.dataset.m)));
 
@@ -1903,7 +1984,8 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     const world = pick.flag ? String(f.centerId) === WORLD_HQ : !!(h && h.x.portrait);
     let html = world ? worldCard(sid, Y) : pick.flag ? flagCard(sid, Y) : shetachCard(sid, Y);
     if (!world && !pick.flag) {
-      const n = DOTS.reduce((a, d) => a + (d.y <= Y && d.pi != null && c.s[d.pi] === sid ? 1 : 0), 0);
+      // (the world's centers by their pieces: theirs only for this count, their own cards as they were)
+      const n = DOTS.reduce((a, d) => { const pi = d.pi != null ? d.pi : WORLD && d.pid ? PIDX.get(d.pid) : null; return a + (d.y <= Y && pi != null && c.s[pi] === sid ? 1 : 0); }, 0);
       html += `<p class="cc-count">${HE ? (n === 1 ? `מוסד <b>אחד</b> עד ${esc(yearText(Y))}` : `<b>${fmt.format(n)}</b> מוסדות עד ${esc(yearText(Y))}`) : `<b>${fmt.format(n)}</b> ${n === 1 ? 'institution' : 'institutions'} by ${esc(yearText(Y))}`}</p>`;
     }
     const card = $('#card');
@@ -2133,7 +2215,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
       lines.push(`<div class="cc-flagrow"><span><span class="lbl">${esc(L(`Seat of ${rb[0].replace(/^The /, 'the ')}:`, `מקום מושב ${rb[4]}:`))}</span> <button type="button" class="cc-link" data-seat dir="auto">${esc(HE ? se.nhe || se.name : se.name)}</button></span></div>`); }
     // (a state's or province's head shliach that year: owner, Dec 24, "why aren't individual states like by the old one
     // where they show the head shliach"; then, "It should just be listed as that thing without the shetach introduction")
-    if (piecesOfState.has(r)) lines.push(...stateHeads(r, Y));
+    if (piecesOfState.has(r) && (!WORLD || /^(US|CA)-/.test(r))) lines.push(...stateHeads(r, Y));
     if (!on) { const e = f || war ? lastBefore(r, Y) : null;
       lines.push(`<p class="cc-line">${esc(e != null ? L(`No Chabad presence since ${yearText(e)}`, `אין נוכחות של חב״ד מאז ${yearText(e)}`) : L('No Chabad presence', 'אין נוכחות של חב״ד'))}</p>`); }
     else {
@@ -2182,6 +2264,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   d3.select(stage).call(zoom).on('dblclick.zoom', null);
   // the shetach under a point (Shetachim)
   function sidAtPoint(mx, my) {
+    if (WORLD) { if (!SW) return null; const q = proj.invert([(mx - T.x) / T.k, (my - T.y) / T.k]); return q && isFinite(q[0]) && isFinite(q[1]) ? swAt(q, config(Y)) : null; }
     const c = config(Y), l = levelFor(T.k), px = (mx - T.x) / T.k, py = (my - T.y) / T.k;
     bctx.save(); bctx.setTransform(1, 0, 0, 1, 0, 0);
     let hit = null; for (const sid of c.groups.keys()) if (bctx.isPointInPath(shetachPath(c, sid, l), px, py, 'evenodd')) { hit = sid; break; }
@@ -2218,7 +2301,9 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   const EMPTY = { type: 'FeatureCollection', features: [] };
   const feat = (geometry, properties = {}) => ({ type: 'Feature', properties, geometry });
   const SHL = new Map();
+  const NO_LINES = feat({ type: 'MultiLineString', coordinates: [] });
   function shetachMesh(c) { // a line where two pieces of land are in different shetachim that year (or one in none)
+    if (WORLD) { const S = swG(); if (!S) return NO_LINES; const k = `${S.id}|${c.key}`; let w = SHL.get(k); if (!w) SHL.set(k, (w = feat(swLines(c, S)))); return w; }
     let m = SHL.get(c.key); if (m) return m;
     m = feat(topojson.mesh(topo, ALL, (a, b) => { if (a === b) return false; const ia = GI.get(a), ib = GI.get(b); return (ia != null ? c.s[ia] : null) !== (ib != null ? c.s[ib] : null); }));
     SHL.set(c.key, m); return m;
@@ -2265,6 +2350,8 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   // the year's shetachim as shapes (to tap one, and to light the one picked) and the spots for their names
   const AREAS = new Map();
   function areasFC(c) {
+    if (WORLD) { const S = swG(); if (!S) return EMPTY; const k = `${S.id}|${c.id}`; let w = AREAS.get(k);
+      if (!w) AREAS.set(k, (w = { type: 'FeatureCollection', features: [...c.groups.keys()].map((sid) => feat(swMerge(S, c.groups.get(sid)), { sid })) })); return w; }
     let fc = AREAS.get(c.id);
     if (!fc) { fc = { type: 'FeatureCollection', features: [...c.groups.keys()].map((sid) => feat(topojson.merge(topo, c.groups.get(sid).map((i) => pieces[i])), { sid })) }; AREAS.set(c.id, fc); }
     return fc;
@@ -2391,7 +2478,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     const away = dotFilter(), ak = JSON.stringify(away);
     if (GL_LAST.get('dotsF') !== ak) { GL_LAST.set('dotsF', ak); gl.setFilter('dots', away); gl.setFilter('hit', away); }
     if (GL_LAST.get('dotsC') !== Y) { GL_LAST.set('dotsC', Y); gl.setPaintProperty('dots', 'circle-color', dotColor()); }
-    const c = config(Y), k = `${MODE}|${MODE === 'states' ? Y : c.id}`;
+    const c = config(Y), k = `${MODE}|${MODE === 'states' ? Y : `${c.id}|${WORLD && swG() ? swG().id : ''}`}`;
     if (k !== glKey) {
       glKey = k;
       if (WORLD) { const w = worldAt(Y);
@@ -2434,7 +2521,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     let ll = null, hi = false;
     if (selected) { const fl = selFlag(); ll = fl ? [fl.lon, fl.lat] : [selected.lon, selected.lat]; hi = selected.hi; } else if (other && other.mark && other.mark.placed) ll = [other.mark.lon, other.mark.lat];
     else if (other && other.seat) ll = [other.seat.lon, other.seat.lat]; else if (pick) { const f = flagAt(pick.sid, Y), d = f && f.lon == null ? DOT_OF.get(flagId(f)) : null; if (f && f.lon != null) ll = [f.lon, f.lat]; else if (d) ll = [d.lon, d.lat];
-      else { const idx = config(Y).groups.get(pick.sid); if (idx) ll = d3.geoCentroid(topojson.merge(topo, idx.map((i) => pieces[i]))); } } // (no flagship then: the shetach's middle)
+      else if (WORLD) { const sp = spotOf(config(Y), pick.sid); if (sp) ll = [sp.lon, sp.lat]; } else { const idx = config(Y).groups.get(pick.sid); if (idx) ll = d3.geoCentroid(topojson.merge(topo, idx.map((i) => pieces[i]))); } } // (no flagship then: the shetach's middle)
     if (!ll) return;
     requestAnimationFrame(() => {
       if (VIEW === 'streets') { if (!glReady) return; const p = gl.project(ll), dl = revealBy(p); if (dl) gl.panBy(dl, { duration: 450 }); return; }

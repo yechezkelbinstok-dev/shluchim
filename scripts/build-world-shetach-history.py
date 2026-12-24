@@ -143,7 +143,7 @@ put('argentina',
   H('Tzvi Grunblatt', '1978', he='צבי גרינבלט', sources=[cp('ארגנטינה', 'לאחר פטירת הרב בוימגרטן בחודש אדר תשל"ח נשלח הרב צבי יחיאל גרינבלט על ידי הרבי כדי להחליף את מקומו')]))
 put('brazil',
   H('Zvi Hirsch Chitrik', '1952-09-23', he='צבי הירש חיטריק', sources=[cp('צבי הירש חיטריק', 'בד\' תשרי תשי"ג הגיע בשליחות הרבי לעיר פאולו בברזיל')], note='Left for New York at the end of 5720 (1960).'),
-  H(GAP, '1960-09', how='stated', conf='medium', note='No shliach heading Brazil between the Chitriks\' leaving and Rabbi Alpern\'s coming, as far as found.'),
+  H(GAP, '1960-09', how='stated', conf='medium', note='The Chitriks left at the end of 5720 (Chabadpedia); no shliach heading Brazil until Rabbi Alpern came, as far as found.'),
   H('Shabsi Alpern', '1961', conf='medium', he='שבתי אלפרן', note='Arrived in Rio de Janeiro in 1961, then São Paulo (1963 in Chabadpedia\'s Brazil article) (search excerpts).'))
 put('chile', H('Menashe Perman', '1981', he='מנשה פרמן', sources=[src(None, "Lubavitch.com, 5 Mar 2010: 'In Chile since 1981'", **FY('117811'))], note='Chabadpedia: sent in 5742.'))
 put('colombia', H('Yehoshua Rosenfeld', '1981', he='יהושע רוזנפלד', sources=[src(None, "Lubavitch.com, 4 Feb 2003: 'directing Chabad activities there since 1981'", **FY('117813'))]))
@@ -169,6 +169,26 @@ put('ecuador',
   H('Mendy Fried', '2017', conf='medium', he='מענדי פריד', sources=[src('https://www.lubavitch.com/gateway-to-the-galapagos/', 'Lubavitch.com, 3 Sept 2020: the community appointed him in 2017')]))
 put('monsey', H(GAP, None, how='owner', note='Blank (owner, Nov 3: "don\'t make them their own thing just take them out").'))
 
+
+# as the main map shows them (data/shetachim.json, web/data/he.json): a leadership that is an organisation, two head
+# shluchim, a territory overseen by another's head, no central leadership; today's head by the main map's Hebrew name
+HEJ = json.load(open(f'{ROOT}/web/data/he.json'))['shetachim']
+for sid, hs in heads.items():
+    last = hs[-1]
+    if last['head'] and last['head'] == S[sid].get('headShliach') and (HEJ.get(sid) or {}).get('headShliach'):
+        last['he'] = HEJ[sid]['headShliach']
+def org(h, he, members=None):
+    h.update({'role': 'Leadership', 'roleHe': 'הנהלה', 'org': True, 'he': he})
+    if members: h['members'] = members
+org(heads['united-kingdom'][-1], 'הנהלת חב״ד ליובאוויטש בבריטניה', S['united-kingdom'].get('vaadMembers'))
+org(heads['israel'][0], 'ועד צעירי אגודת חב״ד')
+v = heads['victoria'][-1]
+v.update({'head': 'Chaim Tzvi Groner', 'he': 'חיים צבי גרונר', 'with': [{'name': 'Yosel Gutnick', 'he': 'יוסל גוטניק', 'role': 'Head shliach', 'roleHe': 'שליח ראשי'}]})
+u = heads['ukraine'][0]
+u.update({'head': 'No centralized leadership', 'he': 'אין הנהגה מרכזית', 'group': [], 'role': 'No centralized leadership', 'roleHe': 'אין הנהגה מרכזית'})
+i = heads['india'][0]
+i.update({'head': 'Yosef Chaim Kantor', 'he': 'יוסף חיים קנטור', 'role': 'Overseen by', 'roleHe': 'בהנהגת'})
+i['note'] = "A territory of Thailand's shetach (data/shetachim.json), overseen by its head, as the main map shows it. When it came under him is not found; counted from the first dated center in India in data/founding-years.json, Chabad Dharamsala (2000)."
 
 # gaps (no head on the ground) go on the areas, as a period with no shetach; the heads list holds real heads only
 GAPS = {}
@@ -216,7 +236,7 @@ for pc in pieces:
 about = ("The world's shetachim by year, outside the US and Canada (whose history is data/shetach-history.json), in the same form: "
   "'heads' is keyed by shetach id (data/shetachim.json), its heads oldest first, each {head, from, fromBound, fromHeb, how, confidence, sources, note, he}; "
   "'areas' is keyed by the map's piece id ('<country or state>:<shetach id>', as in web/data/geo.json), its periods oldest first, each {shetach, from, how, note}; "
-  "a period with shetach null is a gap (no shliach heading it then). Before the first period the area was in no shetach. "
+  "a period with shetach null is a gap (no shliach heading it then), dated when its head left: web/growth.html counts it from the year after, the shetach still there the year he left. Before the first period the area was in no shetach. "
   "A shetach starts when its first head began there. Researched Dec 24, 2026 (owner, Dec 24: 'There should also be an option in the growth map to do by shetachim'; "
   "asked how to date the shetachim outside the US and Canada, the owner chose 'Research first'). Sources: the Chabadpedia copy (24 Dec 2026), data/founding-years.json, "
   "and web searches; 'search excerpt' marks a quote read in a search result, its page not opened. Hebrew years are given as the slot h−3760 (5740 is 1980), with fromHeb. "

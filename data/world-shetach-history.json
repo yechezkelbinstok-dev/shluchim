@@ -1,5 +1,5 @@
 {
- "about": "The world's shetachim by year, outside the US and Canada (whose history is data/shetach-history.json), in the same form: 'heads' is keyed by shetach id (data/shetachim.json), its heads oldest first, each {head, from, fromBound, fromHeb, how, confidence, sources, note, he}; 'areas' is keyed by the map's piece id ('<country or state>:<shetach id>', as in web/data/geo.json), its periods oldest first, each {shetach, from, how, note}; a period with shetach null is a gap (no shliach heading it then). Before the first period the area was in no shetach. A shetach starts when its first head began there. Researched Dec 24, 2026 (owner, Dec 24: 'There should also be an option in the growth map to do by shetachim'; asked how to date the shetachim outside the US and Canada, the owner chose 'Research first'). Sources: the Chabadpedia copy (24 Dec 2026), data/founding-years.json, and web searches; 'search excerpt' marks a quote read in a search result, its page not opened. Hebrew years are given as the slot h−3760 (5740 is 1980), with fromHeb. how: stated (a source states it), news, list (a list or directory year: The Rebbe's Impact, the Kinus roll call; LOW), range (only bounds), assumed (our reading, not a source: mostly the other countries of a shetach with several, counted from its start), owner. Confidence as in data/founding-years.json.",
+ "about": "The world's shetachim by year, outside the US and Canada (whose history is data/shetach-history.json), in the same form: 'heads' is keyed by shetach id (data/shetachim.json), its heads oldest first, each {head, from, fromBound, fromHeb, how, confidence, sources, note, he}; 'areas' is keyed by the map's piece id ('<country or state>:<shetach id>', as in web/data/geo.json), its periods oldest first, each {shetach, from, how, note}; a period with shetach null is a gap (no shliach heading it then), dated when its head left: web/growth.html counts it from the year after, the shetach still there the year he left. Before the first period the area was in no shetach. A shetach starts when its first head began there. Researched Dec 24, 2026 (owner, Dec 24: 'There should also be an option in the growth map to do by shetachim'; asked how to date the shetachim outside the US and Canada, the owner chose 'Research first'). Sources: the Chabadpedia copy (24 Dec 2026), data/founding-years.json, and web searches; 'search excerpt' marks a quote read in a search result, its page not opened. Hebrew years are given as the slot h−3760 (5740 is 1980), with fromHeb. how: stated (a source states it), news, list (a list or directory year: The Rebbe's Impact, the Kinus roll call; LOW), range (only bounds), assumed (our reading, not a source: mostly the other countries of a shetach with several, counted from its start), owner. Confidence as in data/founding-years.json.",
  "heads": {
   "united-kingdom": [
    {
@@ -30,7 +30,75 @@
     },
     "how": "range",
     "confidence": "low",
-    "note": "The leadership board in place of a head shliach. When it took over is not found; it can only be after Rabbi Sudak's passing (15 June 2014). His son Rabbi Bentzi Sudak was then chief executive of Chabad Lubavitch UK (Jewish Journal, June 2014)."
+    "note": "The leadership board in place of a head shliach. When it took over is not found; it can only be after Rabbi Sudak's passing (15 June 2014). His son Rabbi Bentzi Sudak was then chief executive of Chabad Lubavitch UK (Jewish Journal, June 2014).",
+    "he": "הנהלת חב״ד ליובאוויטש בבריטניה",
+    "role": "Leadership",
+    "roleHe": "הנהלה",
+    "org": true,
+    "members": [
+     {
+      "firstName": "Yeremiyahu",
+      "lastName": "Angyalfi",
+      "town": "Leeds"
+     },
+     {
+      "firstName": "Shmuel",
+      "lastName": "Arkush",
+      "town": "Birmingham"
+     },
+     {
+      "firstName": "Nissan Dovid",
+      "lastName": "Dubov",
+      "town": "London"
+     },
+     {
+      "firstName": "Pesach",
+      "lastName": "Efune",
+      "town": "Brighton"
+     },
+     {
+      "firstName": "Menachem",
+      "lastName": "Junik",
+      "town": "London"
+     },
+     {
+      "firstName": "Dovid",
+      "lastName": "Katz",
+      "town": "London"
+     },
+     {
+      "firstName": "Mendy",
+      "lastName": "Korer",
+      "town": "London"
+     },
+     {
+      "firstName": "Shmuel",
+      "lastName": "Lew",
+      "town": "London"
+     },
+     {
+      "firstName": "Yehuda",
+      "lastName": "Pink",
+      "town": "Solihull"
+     },
+     {
+      "firstName": "Leivi",
+      "lastName": "Sudak",
+      "town": "Edgware"
+     },
+     {
+      "firstName": "Bentzi",
+      "lastName": "Sudak",
+      "town": "London",
+      "role": "Chief executive"
+     },
+     {
+      "firstName": "Aryeh M.",
+      "lastName": "Sufrin",
+      "town": "Woodford Green",
+      "townHe": "וודפורד גרין"
+     }
+    ]
    }
   ],
   "france": [
@@ -67,7 +135,7 @@
      }
     ],
     "note": "His son; no dated handover found, so from his father's passing.",
-    "he": "מענדי עזימוב"
+    "he": "מענדל עזימוב"
    }
   ],
   "italy": [
@@ -348,7 +416,7 @@
      }
     ],
     "note": "Lubavitch.com (2003) says 1997.",
-    "he": "יצחק לוונטל"
+    "he": "איצי לוונטל"
    }
   ],
   "romania": [
@@ -643,11 +711,15 @@
   ],
   "ukraine": [
    {
-    "head": null,
+    "head": "No centralized leadership",
     "from": "1989",
     "how": "list",
     "confidence": "medium",
-    "note": "No head (noCentralLeadership). Counted from the first Chabad center in Ukraine in data/founding-years.json: the Jewish Community of Ivano-Frankovsk, 1989 (medium; Dnepr's is 1990, high)."
+    "note": "No head (noCentralLeadership). Counted from the first Chabad center in Ukraine in data/founding-years.json: the Jewish Community of Ivano-Frankovsk, 1989 (medium; Dnepr's is 1990, high).",
+    "he": "אין הנהגה מרכזית",
+    "group": [],
+    "role": "No centralized leadership",
+    "roleHe": "אין הנהגה מרכזית"
    }
   ],
   "armenia": [
@@ -828,7 +900,7 @@
      }
     ],
     "note": "Others: arrived 1998 (Chabad.org); invited full time in 2001 by the regional director, Rabbi Mordechai Avtzon (Lubavitch.com).",
-    "he": "מענדי סודקביץ׳"
+    "he": "מענדל סודקביץ׳"
    }
   ],
   "nepal": [
@@ -894,11 +966,14 @@
   ],
   "india": [
    {
-    "head": null,
+    "head": "Yosef Chaim Kantor",
     "from": "2000",
     "how": "assumed",
     "confidence": "low",
-    "note": "A territory of Thailand's shetach (Rabbi Kantor). When it came under him is not found; counted from the first dated center in India in data/founding-years.json, Chabad Dharamsala (2000)."
+    "note": "A territory of Thailand's shetach (data/shetachim.json), overseen by its head, as the main map shows it. When it came under him is not found; counted from the first dated center in India in data/founding-years.json, Chabad Dharamsala (2000).",
+    "he": "יוסף חיים קנטור",
+    "role": "Overseen by",
+    "roleHe": "בהנהגת"
    }
   ],
   "israel": [
@@ -915,7 +990,10 @@
      }
     ],
     "note": "Organized in summer 5711. Its chairman before 5718 is not found.",
-    "he": "ועד צעירי אגודת חב״ד"
+    "he": "ועד צעירי אגודת חב״ד",
+    "role": "Leadership",
+    "roleHe": "הנהלה",
+    "org": true
    },
    {
     "head": "Yisrael Leibov",
@@ -964,7 +1042,7 @@
      }
     ],
     "note": "Rabbi of the Ashkenazi community from 2003.",
-    "he": "מענדי חיטריק"
+    "he": "מענדל חיטריק"
    }
   ],
   "united-arab-emirates": [
@@ -1172,7 +1250,7 @@
     "he": "יצחק דוד גרונר"
    },
    {
-    "head": "Chaim Tzvi Groner; Yosel Gutnick",
+    "head": "Chaim Tzvi Groner",
     "from": null,
     "fromBound": {
      "after": "2008-07-07"
@@ -1180,7 +1258,15 @@
     "how": "range",
     "confidence": "low",
     "note": "Rabbi Chaim Tzvi Groner replaced his father (Chabadpedia, English). When Rabbi Gutnick took his part is not found.",
-    "he": "חיים צבי גרונר; יוסל גוטניק"
+    "he": "חיים צבי גרונר",
+    "with": [
+     {
+      "name": "Yosel Gutnick",
+      "he": "יוסל גוטניק",
+      "role": "Head shliach",
+      "roleHe": "שליח ראשי"
+     }
+    ]
    }
   ],
   "new-south-wales": [
@@ -1486,7 +1572,7 @@
      }
     ],
     "note": "Chabad was in Mexico City by 1984 (an old directory, data/founding-years.json, 6260059) and Rabbi Chaim Swued was sent there, undated; who headed it then is not found. Tijuana (Rabbi Polichenco, 1993) is in the West Coast's shetach.",
-    "he": "יוסקה מייזליש"
+    "he": "יוסקע מייזליש"
    }
   ],
   "caribbean": [
@@ -1542,7 +1628,7 @@
       "title": "Lubavitch.com, 3 Sept 2020: the community appointed him in 2017"
      }
     ],
-    "he": "מענדי פריד"
+    "he": "מענדל פריד"
    }
   ]
  },
@@ -2424,7 +2510,7 @@
     "shetach": null,
     "from": "1960-09",
     "how": "stated",
-    "note": "No shliach heading Brazil between the Chitriks' leaving and Rabbi Alpern's coming, as far as found."
+    "note": "The Chitriks left at the end of 5720 (Chabadpedia); no shliach heading Brazil until Rabbi Alpern came, as far as found."
    },
    {
     "shetach": "brazil",
