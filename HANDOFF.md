@@ -112,9 +112,11 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
 ## ▶ Dec 24: whose wife is whose on the cards; the growth map's borders, zoom and Jordan's years (LIVE)
 
 - **A wife is shown as his wife (owner: "Now that we concretely know in the data who is whose wife in so many cases,
-  there should be some sort of visual indicator that she's married to him").** On the main map's cards a wife comes
-  right under her husband, with two rings before her name ("His wife" / "אשתו" for screen readers and on hover), in the
-  first row and in "+more". The data: each wife in web/data/centers.geojson has `husband` ("First Last", his name as
+  there should be some sort of visual indicator that she's married to him"; then, of rings before her name alone:
+  "there's nothing linking the two of them ... They have to be linked properly, the two of them, somehow visually").**
+  On the main map's cards a wife comes right under her husband, and the two are joined by a bracket down the side from
+  his name to hers, with two rings on it ("Married" / "נשואים" on hover; "his wife:" for screen readers), in the first
+  row and in "+more" (`.couple`, TIE in web/index.html). The data: each wife in web/data/centers.geojson has `husband` ("First Last", his name as
   listed at that house), set by scripts/build-data.mjs from data/maiden-names.json, data/added-shluchim.json and the new
   data/marriages.json (3,073 couples from The Rebbe's Impact whose husband and wife both matched a listing; a house where
   two men matched one wife was left out). Set only where exactly one man and one woman at the house match. 5,285 wives
@@ -125,6 +127,12 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
   Liadi, Haditch, Nezhin and their ohalim and the chatzer. Only the Ohel in Queens is left in HONOR_PLACES.
 - **Growth map:**
   - "No Chabad presence" (owner: "no Chabad presence yet makes no sense").
+  - **Smoother panning and zooming on the Political view (owner: "Why the hell is the website on the computer going
+    so damn slow when I pan around and when I zoom in and it's glitchy").** While the map is dragged or zoomed, the land
+    is the last full drawing moved and scaled (SNAP, drawMoved), and it is drawn in full 140 ms after it stops. In a
+    headless test at 1440x900 on a retina screen, the worst frame while panning went from 150 ms to 67 ms. The first
+    zoom past the light detail still pauses once while the full-detail files load. The Streets views and the main map
+    draw on the graphics card, which a headless test can't measure fairly; nothing in their own code was slow there.
   - **Borders are whole (owner: "why are borders coming out as not lines but rather broken").** A border two
     countries share was often in the shape files twice, each country's own edge: the same line after rounding, or the
     same line with a point one side had and the other didn't. The page draws a border only where a line is two areas'

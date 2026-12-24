@@ -380,12 +380,19 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
 #card .cc-more[open] summary::after { margin-top: 2px; transform: rotate(-135deg); }
 #card .cc-more .pother { margin-top: 5px; padding: 0; color: var(--ink); font-size: 13px; }
 /* a wife right under her husband, with two rings (owner, Dec 24) */
-#card .wife { display: flex; align-items: baseline; gap: 5px; color: var(--ink); font-size: 13px; }
-#card .cc-ptext .wife { margin-top: 3px; font-weight: 400; }
-#card .wife .rings { flex: none; width: 15px; height: 11px; color: var(--accent); transform: translateY(1px); }
+/* a husband and his wife, joined: a bracket down the side from his name to hers, the rings on it (owner, Dec 24: "They
+   have to be linked properly, the two of them, somehow visually") */
+#card .couple { position: relative; display: block; padding-inline-start: 19px; }
+#card .couple::before { content: ''; position: absolute; inset-inline-start: 6px; top: .62em; bottom: .62em; width: 8px;
+  border: 1.6px solid var(--accent); border-inline-end: 0; border-start-start-radius: 6px; border-end-start-radius: 6px; }
+#card .couple > .tie { position: absolute; inset-inline-start: -1px; top: 50%; transform: translateY(-50%); display: flex;
+  padding: 2px 0; background: var(--panel); color: var(--accent); line-height: 0; }
+#card .couple > .tie .rings { width: 15px; height: 11px; }
+#card .wife { display: block; color: var(--ink); font-size: 13px; }
+#card .cc-ptext .wife { margin-top: 4px; font-weight: 400; }
 #card .wife .meta { color: var(--muted); }
-#card .pother.wife-row { margin-top: 2px; }
-#card .person.wife-row { margin-top: 1px; }
+#card .couple > .pother + .pother, #card .couple > .person + .person { margin-top: 3px; }
+#card .cc-more .couple, #card details.personnel .couple { margin: 4px 0; }
 #card .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 #card .cc-net { display: flex; align-items: center; gap: 11px; margin: 0 0 13px; padding: 10px 12px; border-radius: 11px; background: color-mix(in srgb, var(--mush) 7%, var(--panel)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--mush) 22%, transparent); }
 #card .cc-net .rule { flex: none; width: 24px; border-top: 2px dashed var(--mush); }
@@ -3861,7 +3868,8 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
   const personRow = (ini, name, pos, t, label = '', big = false, photo = '', extra = '') => {
     if (!photosOn) photo = '';
     const v = document.documentElement.dataset.ps || 'initials';
-    const txt = (lbl, p2) => `<span class="cc-ptext">${lbl ? `<span class="lbl">${lbl}</span>` : ''}<b>${name}</b>${p2 ? `<span class="pos">${esc(p2)}</span>` : ''}${extra}</span>`;
+    // (extra: his wife, joined to him: the name, his position and hers in one bracket)
+    const txt = (lbl, p2) => `${lbl ? `<span class="cc-ptext">` : ''}${lbl ? `<span class="lbl">${lbl}</span>` : ''}<span class="cc-ptext${extra ? ' couple' : ''}"><b>${name}</b>${p2 ? `<span class="pos">${esc(p2)}</span>` : ''}${extra}${extra ? TIE : ''}</span>${lbl ? '</span>' : ''}`;
     if (photo) return `<div class="cc-person has-ph${big ? ' big' : ''}"><img class="cc-ph" src="img/heads/${photo}.jpg" alt="">${txt(label, pos)}</div>`;
     if (v === 'label') return `<div class="cc-person v-label${big ? ' big' : ''}">${txt(label || (pos ? esc(pos) : ''), label ? pos : '')}</div>`;
     if (v === 'icon') return `<div class="cc-person v-icon${big ? ' big' : ''}">${PERSON_ICON}${txt(label, pos)}</div>`;
@@ -3965,7 +3973,8 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
   const keyOf = (p) => `${(p.firstName || '').trim()} ${(p.lastName || '').trim()}`;
   const RINGS = `<svg class="ic rings" viewBox="0 0 20 14" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="13" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>`;
   const wifeOf = (h, list) => (h && isMale(h) && !h.isDeceased ? list.find((p) => p.husband && !p.isDeceased && p.husband === keyOf(h) && !isMale(p)) : null);
-  const wifeLine = (w) => `<span class="wife" title="${HE ? 'אשתו' : 'His wife'}">${RINGS}<span class="sr">${HE ? 'אשתו: ' : 'his wife: '}</span>${personLine(w)}</span>`;
+  const wifeLine = (w) => `<span class="wife"><span class="sr">${HE ? 'אשתו: ' : 'his wife: '}</span>${personLine(w)}</span>`;
+  const TIE = `<span class="tie" title="${HE ? 'נשואים' : 'Married'}">${RINGS}</span>`;
   // a list with each known wife moved to right after her husband (and marked), the rest in their order
   const withWives = (ps) => {
     const wives = new Map(); // wife -> her husband
@@ -3978,7 +3987,10 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     }
     return out;
   };
-  const otherLines = (ps) => withWives(ps).map((x) => (x.wife ? `<div class="pother wife-row">${wifeLine(x.p)}</div>` : `<div class="pother">${personLine(x.p)}</div>`)).join('');
+  const otherLines = (ps) => { const xs = withWives(ps), out = [];
+    xs.forEach((x, i) => { if (x.wife) return; const w = xs[i + 1] && xs[i + 1].wife ? xs[i + 1].p : null;
+      out.push(w ? `<div class="couple"><div class="pother">${personLine(x.p)}</div><div class="pother">${wifeLine(w)}</div>${TIE}</div>` : `<div class="pother">${personLine(x.p)}</div>`); });
+    return out.join(''); };
   // 770, Chabad Lubavitch Headquarters: the Rebbe as its leader, first and bigger than any shliach's line (owner,
   // Oct 13: "the Rebbe as the leader … def bigger than other shluchim", not in a box of his own)
   const WORLD_HQ = '117678';
@@ -3997,7 +4009,8 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     const obmList = passed.filter((p) => !p.hyd); // (the kedoshim are at the top of the center, in memorialHTML)
     const obm = obmList.length
       ? `<details class="personnel"><summary>${HE ? 'נפטרו' : 'Deceased'} (${obmList.length})</summary>${obmList.map((p) => `<div class="pother">${personLine(p)}</div>`).join('')}</details>` : '';
-    return `${head ? `<p class="person">${head}</p>` : ''}${hisWife ? `<p class="person wife-row">${wifeLine(hisWife)}</p>` : ''}${more}${obm}`;
+    const top = head && hisWife ? `<div class="couple"><p class="person">${head}</p><p class="person">${wifeLine(hisWife)}</p>${TIE}</div>` : head ? `<p class="person">${head}</p>` : '';
+    return `${top}${more}${obm}`;
   }
 
   // A center's shluchim murdered al kiddush Hashem, at the top of its entry (owner, Oct 10: "prominently featured on
