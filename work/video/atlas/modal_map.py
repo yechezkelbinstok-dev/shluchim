@@ -5,8 +5,8 @@
 # Signed in by /root/.modal.toml (never in the repo). The same Ubuntu, ffmpeg and library versions as the container here.
 import sys, os, glob, time, subprocess, json; import modal
 S = os.environ.get('ATLAS_DATA', '/tmp/claude-0/s/744041121381/scratchpad'); N = 500
-USE = ['atlas/*.npy', 'atlas/yisroel.json', 'atlas/rides/*', 'atlas/fronts/*.npz', 'atlas/fronts/flow_*.pkl', 'atlas/shade/*', 'atlas/last/*', 'jw/design/frames.json', 'jw/design/out/*_clip.json', 'jw/design/out/[wm]????.json', 'jw/design/fonts/plex/*',
-       *(f'atlas/{a}/{f}' for a in ('east', 'west') for f in ('land.pkl', 'lakes.pkl', 'rivers.pkl', 'tchum.pkl', 'states/*'))]
+USE = ['atlas/colour.npy', 'atlas/yisroel.json', 'atlas/rides/*', 'atlas/fronts/*.npz', 'atlas/fronts/flow_*.pkl', 'atlas/shade/*', 'atlas/last/*', 'jw/design/frames.json', 'jw/design/out/*_clip.json', 'jw/design/out/[wm]????.json', 'jw/design/fonts/plex/*',
+       *(f'atlas/{a}/{f}' for a in ('east', 'west') for f in ('land.pkl', 'lakes.pkl', 'rivers.pkl', 'tchum.pkl', 'land_size.pkl', 'lakes_size.pkl', 'states/*', 'along/*'))]
 code = sys.argv[2] if modal.is_local() and len(sys.argv) > 2 else os.path.dirname(os.path.abspath(__file__))
 image = (modal.Image.from_registry('ubuntu:24.04', add_python='3.13').apt_install('ffmpeg', 'libegl1', 'libgl1', 'libfontconfig1', 'libglib2.0-0')
          .pip_install('skia-python==144.1', 'numpy==2.5.3', 'scipy==1.18.1', 'shapely==2.2.0', 'opencv-python-headless==5.1.0.95', 'pyproj==3.8.0', 'pyshp==3.2.0', 'scikit-image==0.26.0', 'numba==0.68.1', 'pillow==13.0.0'))
@@ -24,8 +24,8 @@ if __name__ == '__main__':
     if sys.argv[1] == 'data':
         there = {}; F = files()
         for e in vol.iterdir('/', recursive=True):
-            if e.type == modal.volume.FileEntryType.FILE: there[e.path.lstrip('/')] = e.size
-        Q = [p for p in F if there.get(os.path.relpath(p, S)) != os.path.getsize(p) or '--all' in sys.argv]; print(len(F), 'files,', len(Q), 'to send,', round(sum(map(os.path.getsize, Q)) / 1e6), 'MB', flush=True)
+            if e.type == modal.volume.FileEntryType.FILE: there[e.path.lstrip('/')] = e.size, e.mtime
+        Q = [p for p in F if there.get(os.path.relpath(p, S), (0, 0))[0] != os.path.getsize(p) or os.path.getmtime(p) > there[os.path.relpath(p, S)][1] or '--all' in sys.argv]; print(len(F), 'files,', len(Q), 'to send,', round(sum(map(os.path.getsize, Q)) / 1e6), 'MB', flush=True)
         for i in range(0, len(Q), 60):
             with vol.batch_upload(force=True) as u: [u.put_file(p, '/' + os.path.relpath(p, S)) for p in Q[i:i + 60]]
             print(min(i + 60, len(Q)), round(time.time() - t), 's', flush=True)

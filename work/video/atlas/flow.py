@@ -2,8 +2,8 @@
 # has when he rides there. Each ride is one curve from the town he starts in to the town he comes to; it still goes through every town of the map it went through; two rides on the same road lie on the same curve; it does not run into the sea.
 import os, pickle, numpy as np, cv2
 from scipy.spatial import cKDTree
-# Three ways to draw them (note 269; the owner chooses): 'curve' = as above; 'mid' = the real road with its real bends, never more than OFF px from it, only the little wiggles out; 'real' = the road as it is
-WAYS = os.environ.get('WAYS', 'curve'); OFF = 3.
+# Three ways to draw them (note 269; the owner has not chosen yet, the copies are drawn with 'mid', what I advised): 'curve' = as above; 'mid' = the real road with its real bends, never more than OFF px from it, only the little wiggles out; 'real' = the road as it is
+WAYS = os.environ.get('WAYS', 'mid'); OFF = 3.
 SMOOTH = {'curve': 34., 'mid': 16., 'real': 1.2}[WAYS]                    # how much of the way is smoothed together, in pixels of the picture (one standard deviation)
 hyp = lambda v: np.hypot(v[..., 0], v[..., 1])
 def along(P): return np.r_[0, np.cumsum(hyp(np.diff(P, axis=0)))]
