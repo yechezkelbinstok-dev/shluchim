@@ -14,7 +14,9 @@ def war():
     w = civil.War(); w.old = gf(w.old, 30 / ST)
     import fronts as fr; G = civil.Grid(); src = np.zeros(w.old.shape, bool)
     for n in ('Petrograd', 'Moscow'): x, y = G.px([civil.TOWN[n]])[0].astype(int); src[y - 3:y + 4, x - 3:x + 4] = True
-    k = ST / fr.ST; w.old = fr.march(w.old, src, 260. / k); w.old = fr.close(w.old, w.old >= np.quantile(w.old, .985), 400. / k)      # (the Reds come on from Petrograd and Moscow, and leave no round spot of the old Russia standing behind them)
+    k = ST / fr.ST; w.old = fr.march(w.old, src, 260. / k); end = w.old >= np.quantile(w.old, .985)
+    for n in ('Simferopol', 'Yekaterinodar', 'Grozny', 'Astrakhan'): x, y = G.px([civil.TOWN[n]])[0].astype(int); end[y - 3:y + 4, x - 3:x + 4] = True      # (Crimea, the Kuban and the Caucasus end each by itself, January to March 1918: with Bessarabia as the one end of it all, the whole south went on 24 December in one leap; the owner, note 270)
+    w.old = fr.close(w.old, end, 400. / k)      # (the Reds come on from Petrograd and Moscow, and leave no round spot of the old Russia standing behind them)
     w.F = [(a, gf(T, SOFT / ST) if np.ptp(T) else T, I, b) for a, T, I, b in w.F]; return w
 SMALLS = ('Romania', 'Lithuania', 'Latvia', 'Estonia'); O_ = {}
 def own(w):
@@ -26,6 +28,10 @@ def rostov():
         G = civil.Grid(); y, x = np.mgrid[:G.H, :G.W]; q = {n: G.px([civil.TOWN[n]])[0] for n in ('Taganrog', 'Rostov', 'Bataisk', 'Novocherkassk')}; d = lambda c: np.hypot(x - c[0], y - c[1]) * ST
         O_['R'] = np.minimum.reduce([d(q['Taganrog'] * (1 - u) + q['Rostov'] * u) for u in np.linspace(0, 1, 9)] + [d(q['Bataisk'])]) < 30; O_['R'] &= d(q['Rostov']) < d(q['Novocherkassk']) * 1.5
     return O_['R']
+def notukr():
+    """Crimea south of Perekop, and the land east of the Sea of Azov, south of Rostov"""
+    if 'U' not in O_: G = civil.Grid(); O_['U'] = G.fill([(32.0, 46.12), (33.6, 46.12), (34.6, 46.0), (35.3, 45.75), (36.6, 45.6), (36.8, 44.0), (32.0, 44.0)]) | G.fill([(37.2, 46.4), (38.2, 46.95), (39.2, 47.12), (42.0, 47.1), (42.0, 43.0), (36.7, 43.5), (36.7, 45.6)])
+    return O_['U']
 def suvalk():
     if 'S' not in O_: G = civil.Grid(); O_['S'] = G.fill([(22.2, 53.6), (22.2, 54.7), (24.1, 54.7), (24.1, 53.6)]) & ~civil.mask(G, 'Lithuania', '1921-04-10') if hasattr(G, 'fill') else None
     return O_['S']
@@ -54,6 +60,7 @@ def who(t):
         u = 1 + WHO.index('Ukraine'); G = civil.Grid(); f = np.isin(m, (0, 1 + len(WHO))) & ~bessarabia() & civil.mask(G, 'Soviet', '1917-12-06') & (np.arange(m.shape[0])[:, None] > G.px([(27., 52.)])[0, 1])
         if (m == u).any(): q = m == u; f &= (edt(~q) * ST < 110) & (edt(m != 1 + WHO.index('Germany')) * ST < 110); L, n = label(q | f); m[f & np.isin(L, np.unique(L[q]))] = u      # (only what hangs together with it)
     if civil.day('1918-11-01') <= t < civil.day('1919-08-25'): m[suvalk() & (m == 0)] = 1 + WHO.index('Germany')          # (the corner by Suvalk: the Germans were there until August 1919)
+    if (m == 1 + WHO.index('Ukraine')).any(): z = notukr() & (m == 1 + WHO.index('Ukraine')); m[z] = (1 + WHO.index('White')) if t > civil.day('1918-11-01') else np.where(t < W_.old, 1 + len(WHO), 0)[z]     # (never the Ukraine's: Crimea and the Kuban's shore)
     if civil.day('1918-05-08') <= t < civil.day('1918-11-28'): m[rostov() & np.isin(m, (0, 1 + WHO.index('White')))] = 1 + WHO.index('Germany')     # (the Germans in Rostov, with enough land round it to see: the line ran on the dot itself, while the caption tells of them)
     m = m[::2, ::2][past()].copy()
     bad = np.zeros(m.shape, bool)
@@ -125,7 +132,7 @@ def pace(d0, d1, n, still=.3, first=None):
     c = np.r_[0, np.cumsum(w)]; x = np.interp(np.linspace(0, c[-1], n), c, np.r_[d, d[-1] + 1]); return g1(x, 14., mode='nearest'), A
 if __name__ == '__main__' and sys.argv[1] == 'pace':
     import time; z = time.time(); o = {}
-    for clip, a, b, n, first in (('rashab', '1917-11-06', '1920-02-25', 2700, ('1918-02-18', 620)), ('frierdiker_rebbe', '1920-04-15', '1920-11-22', 860, None)):
+    for clip, a, b, n, first in (('rashab', '1917-11-06', '1920-02-25', 3020, ('1918-02-18', 900)), ('frierdiker_rebbe', '1920-04-15', '1920-11-22', 860, None)):
         x, A = pace(a, b, n, first=first); o[clip] = [[int(k), str(np.datetime64(int(x[k] * 864e5), 'ms'))[:16]] for k in [*range(0, n - 1, 15), n - 1]]; print(clip, [(k, d[:10]) for k, d in o[clip][::6]], round(time.time() - z, 1), flush=True)
     json.dump(o, open(os.path.join(HERE, 'civil_pace.json'), 'w')); sys.exit()
 if __name__ == '__main__':

@@ -168,7 +168,7 @@ class Film:
         s.rides()
         if clip in APART: C.setdefault('others', []); C['others'].append(dict(f0=0, f1=1e9, at=np.array(next(t[1:3] for t in s.T if t[0] == 'New York'), float), segs=[], stay=True))      # (the Frierdiker Rebbe, in New York all the while; note 251)
         s.pace()
-        s.N = [(a, b, t, *pc.ll2(lo, la, area), sz, ls, *w) for a, b, t, lo, la, sz, ls, *w in co.NAMES];
+        s.N = [(a, b, t, *pc.ll2(lo, la, area), sz, ls, *w) for a, b, t, lo, la, sz, ls, *w in co.NAMES]; import warnames; s.mv = warnames.moving(s)      # (mv: the armies' names of the Civil War, which drift with their land)
         s.vis2 = [(g['fa'], g['fb'], *P) for o in s.C.get('others') or [] for g in o['segs'] if g['fb'] > g['fa'] for P in (g['pts'][0], g['pts'][-1])]
         f_ = f'{at.D}/{area}/tchum.pkl'; s.tch = [(np.datetime64(q, 'ms').astype(np.int64), {k: at.path(v) for k, v in r.items()}) for q, r in pickle.load(open(f_, 'rb'))] if os.path.exists(f_) else []; s.tchraw = {(np.datetime64(q, 'ms').astype(np.int64), k): [np.asarray(l, float) for g in v for l in g if len(l) > 1] for q, r in (pickle.load(open(f_, 'rb')) if s.tch else []) for k, v in r.items()}; s.tch += [(np.datetime64('1915-08-19', 'ms').astype(np.int64), None)] if s.tch else []
         import fronts as fr, civil; s.fronts = [fr.Front(w, s.date) for w in FRONTS.get(clip, [])]; s.war = civil.Front(s.date, clip) if area == 'east' else None
@@ -528,7 +528,7 @@ class Film:
             for i, R in s.PC.items():                                   # the countries: one place each
                 r = show(R)
                 if not r or r[2] < .01: continue
-                t, x, y, sz, ls = s.N[i][2:7]; X0, Y0 = scr((x, y)); q = t.split('\n'); w = max(s.w(v, 'm', sz, ls) for v in q); al = s.N[i][7] if len(s.N[i]) > 7 else 'c'
+                t, x, y, sz, ls = s.N[i][2:7]; x, y = s.mv[i][f] if i in s.mv else (x, y); X0, Y0 = scr((x, y)); q = t.split('\n'); w = max(s.w(v, 'm', sz, ls) for v in q); al = s.N[i][7] if len(s.N[i]) > 7 else 'c'
                 if len(al) > 1:                                         # (a name that only gains a word: the word it had stays where it was, never fading, and the new one comes before it; note 241)
                     v = t[:-len(al)]; o_ = next((show(q_) for j, q_ in s.PC.items() if j != i and s.N[j][2] == al), None); wv, wa = s.w(v, 'm', sz, ls), s.w(al, 'm', sz, ls)
                     if -wv - wa < X0 < W + wv and -90 < Y0 < H + 90: s.inked(c, f, 'GERMANY', v, X0 + wa / 2 - w / 2 - wa / 2, Y0 + sz * .36, sz, r[2], ls); s.inked(c, f, 'GERMANY', al, X0, Y0 + sz * .36, sz, 1. if o_ and o_[2] > 0 else r[2], ls)

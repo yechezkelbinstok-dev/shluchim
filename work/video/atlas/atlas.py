@@ -173,7 +173,7 @@ class Atlas:
         c.restore()
         if fronts:
             c.saveLayer(None, None)
-            for col, p, whole, dk, al, own in [q for q in fronts if q[5] not in (None, 'land')]: c.save(); c.clipPath(lp, skia.ClipOp.kIntersect, True); c.clipPath(whole, skia.ClipOp.kIntersect, True); c.save(); c.clipPath(p, skia.ClipOp.kIntersect, True); c.drawColor(0, skia.BlendMode.kClear); c.restore(); [c.clipPath(q, skia.ClipOp.kIntersect, True) for q in (own if isinstance(own, tuple) else ())]; c.drawPath(p, st(skia.ColorSetARGB(round(200 * al), 52, 44, 48), 2.6)); c.restore()
+            for col, p, whole, dk, al, own in [q for q in fronts if q[5] not in (None, 'land')]: c.save(); c.clipPath(lp, skia.ClipOp.kIntersect, True); c.clipPath(whole, skia.ClipOp.kIntersect, True); c.save(); c.clipPath(p, skia.ClipOp.kIntersect, True); c.drawColor(0, skia.BlendMode.kClear); c.restore(); [c.clipPath(q, skia.ClipOp.kIntersect, True) for q in (own if isinstance(own, tuple) else ())]; c.drawPath(p, st(skia.ColorSetARGB(round(222 * al), 52, 44, 48), 3.6)); c.restore()
             c.restore()
         if whose is not None: K.update(whose=whose, o=o, img=f.makeImageSnapshot())
         return finish(o, f, c)

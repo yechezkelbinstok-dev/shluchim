@@ -221,7 +221,7 @@ class Front:
                 k = [float(np.clip((t - day(x)) / (day(y) - day(x)), 0, 1)) for x, y in WEST]; k = [v * v * (3 - 2 * v) for v in k]; n = 1 if k[0] == 1 else 0; o.append((TINT[w], p, f'Poland {n}', .45, 1, True))
                 if k[n]: o.append((TINT[w], p, 'Poland 1' if n == 0 else 'Poland', .45, k[n], 'land'))
                 continue
-            if R: o.append((TINT[w], p, 'Austria' if w == 'Germany' and t < day('1918-11-20') else w, .62 if w not in STATE + ('Old',) else .45, float(np.clip((day('1918-12-14') - t) / 22, 0, 1)) if w == 'Romania' and t < day('1919-01-01') else 1, (s.land('Bessarabia'),) if w == 'Romania' else None if w == 'Old' else w in STATE or w == 'Ukraine'))
+            if R: o.append((TINT[w], p, 'Austria' if w == 'Germany' and t < day('1918-11-20') else w, .62 if w not in STATE + ('Old',) else .45, float(np.clip((day('1918-12-14') - t) / 22, 0, 1)) if w == 'Romania' and t < day('1919-01-01') else 1, (s.land('Bessarabia'),) if w == 'Romania' else False if w == 'Old' else w in STATE or w == 'Ukraine'))
         return o
 class Towns(War):
     """the same war at the towns alone, to check every date"""

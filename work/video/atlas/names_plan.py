@@ -57,10 +57,15 @@ class Part:
             q['r'] = np.array([s.F[0].ST[LOOKS[k]][2] for k in range(5)])[q['kd']] * 1. + (3. if q['stop'] else 0)
             q['w'] = np.array([WORTH[k] for k in LOOKS])[q['kd']] * (1.15 if n in names.FIRST else 1.); q['pr'] = (0 if q['stop'] else 2, min(q['kd'][q['on'] & q['ok']]), 0 if n in names.FIRST else 1, q['imp'], n)
     def small(s, n): return s.part == 2 and n in names.YISROEL
+    def room(s, q):
+        import warnames, json; K = json.load(open(warnames.FILE)).get(f'{q[2]}|{q[0]}') if s.part == 1 and os.path.exists(warnames.FILE) else None; d = s.date[s.fr] / 86400000.
+        return (d >= K[0][0]) & (d <= K[-1][0]) if K else np.ones(s.M, bool)
     def lands(s):
         F = s.F[0]
         for i, q in enumerate(F.N):
-            d0, d1, txt, x, y, sz, ls = q[:7]; al = q[7] if len(q) > 7 else 'c'; X, Y = s.scr(x, y); L = txt.split('\n'); w = max(F.w(v, 'm', sz, ls) for v in L); h = sz * 1.35 * len(L) - sz * .2; ok = (s.day >= d0) & (s.day < d1); x0 = {'l': 0, 'c': -w / 2, 'r': -w}[al] if len(al) == 1 else F.w(al, 'm', sz, ls) / 2 - w
+            d0, d1, txt, x, y, sz, ls = q[:7]; al = q[7] if len(q) > 7 else 'c'; mv = [G.mv.get(i) for G in s.F]
+            if any(v is not None for v in mv): at = np.array([mv[ci][f - s.n0[ci]] if mv[ci] is not None else (x, y) for ci, f in zip(s.ci, s.fr)]); x, y = at[:, 0], at[:, 1]      # (an army's name, which drifts with its land: warnames.py)
+            X, Y = s.scr(x, y); L = txt.split('\n'); w = max(F.w(v, 'm', sz, ls) for v in L); h = sz * 1.35 * len(L) - sz * .2; ok = (s.day >= d0) & (s.day < d1) & s.room(q); x0 = {'l': 0, 'c': -w / 2, 'r': -w}[al] if len(al) == 1 else F.w(al, 'm', sz, ls) / 2 - w
             on = (X + x0 + w > -300) & (X + x0 < 2220) & (Y > -h - 200) & (Y < 1280 + h)
             if not (on & ok).any(): continue
             s.items.append(dict(name=txt, i=i, X=X, Y=Y, ok=ok, on=on, here=np.zeros(s.M, bool), stop=False, kd=np.zeros(s.M, int), bi=np.zeros(s.M, int), near=0., land=True, B=np.array([[[x0, -h / 2, x0 + w, h / 2]]]), r=np.zeros(s.M), w=np.full(s.M, max(WORTH['land'] * (1.2 if sz >= 26 else 1.), 160. * PER / max(4 * PER, (on & ok).sum()) if txt in SIDES else 0)), pr=(1, -sz, 0, 0, txt)))
