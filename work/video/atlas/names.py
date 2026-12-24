@@ -8,7 +8,16 @@ import os, json, math, numpy as np
 STRICT = 1                                                              # who may come or go in the middle of the picture during a zoom: 0 all, 1 not the plain towns, 2 only his stops of the moment
 EARLY = {'Haditch': '1812-12-15'}                                        # a town of no weight for Chabad until a day
 PLAIN = {'Göteborg', 'Stockholm', 'Vichy', 'Nice', 'Marseille', 'Lisbon'}   # stops on the way: a town like any other (the owner: they can be much smaller)
-WEIGHT = {'Kremenchug': [('1812-09-01', 'chabad')], 'Shklov': [('1772', 'chabad')], 'Poltava': [('1885', 'chabad')]}      # (Poltava: Reb Yaakov Mordechai Bezpalov, its Chabad rav for over 30 years until 5676)
+WEIGHT = {'Kremenchug': [('1812-09-01', 'chabad')], 'Shklov': [('1772', 'chabad')], 'Poltava': [('1885', 'chabad')], 'Homel': [('1772', 'chabad')], 'Niezhin': [('1829', 'chabad')], 'Bobruisk': [('1829', 'chabad')],
+    'Dvinsk': [('1772', 'chabad')], 'Velizh': [('1772', 'chabad')], 'Borisov': [('1772', 'chabad')], 'Mohilev': [('1813', 'chabad')], 'Tchernigov': [('1844', 'chabad')], 'Starodub': [('1843', 'chabad')], 'Kharkov': [('1882', 'chabad')]}   # (the last two lines: big Chabad communities, Chabadpedia, read Dec 24)
+#      # (Poltava: Reb Yaakov Mordechai Bezpalov, its Chabad rav for over 30 years until 5676)
+# The owner, Dec 24: "Are they really all towns that mattered to Lubavitch/Chassidim or very important Jewish towns at the time???" They were not: about sixty had come
+# along with the base map. Gone over one by one (tools/towns_ved.py counts each in Vedaata's text, and Chabadpedia's pages of towns): OUT is off the film, ONLY is there just for its own time.
+OUT = set('''Maloyaroslavets Gzhatsk Kaluga Tula Voronezh Belgorod Bryansk Roslavl Tver Yaroslavl Cherkassy Memel Tilsit Stettin Breslau Dresden Mitau Reval Zaslav Lutzk Ostroh Kremenitz Chudnov
+    Krichev Kobrin Nesvizh Bar Tulchin Rechitza Mozyr Amtchislav Borodino Leipzig'''.split()) | {'Novgorod-Seversky', 'Velikiye Luki', 'Sergiev Posad'}
+ROAD = ('1801-08-01', '1813-01-20')                                    # his road of 1812: in Russia proper, where Jews could not live
+ONLY = {**{n: ROAD for n in 'Krasne Smolensk Dorogobuzh Vyazma Mozhaisk Vladimir Riazan Sapozhok Tambov Yeletz Livni Kursk'.split()}, 'Piena': ('1801-08-01', '1882'), 'Haditch': ('1801-08-01', '9'),
+    'Koretz': ('0', '1814'), 'Anipoli': ('0', '1814'), 'Polonne': ('0', '1814'), 'Slavita': ('0', '1828'), 'Posen': ('0', '1828'), 'Pskov': ('1843-01-01', '1844'), 'Nizhny Novgorod': ('1915', '9'), 'Kharkov': ('1860', '9'), 'Orel': (*ROAD, '1915', '1921'), 'Starodub': ('1843', '9'), 'Breslov': ('1802', '1828')}
 HIDE = {'Otvotsk': '1935-07-01'}                                        # not on the map before he moves there
 SIDE = (0, .03, .05, .06, .07, .08, .10, .11)                            # right of its dot if all else is equal, then left, above, below, the corners
 SET = {('alter_rebbe', 'Haditch'): 6, ('alter_rebbe', 'Orel'): 1}                                          # a side given by hand, where what comes in the next piece asks for it: the Mitteler Rebbe's way out of Haditch ran through the word
@@ -147,6 +156,8 @@ def plan(F, carry=None):
         if v is not None and t[3] != 'place':
             if v < 0: continue
             if v > 0: near &= fr >= F.to(v)
+        if t[0] in OUT: continue
+        if t[0] in ONLY: W = ONLY[t[0]]; near &= np.array([any(W[k] <= d < W[k + 1] for k in range(0, len(W), 2)) for d in days])
         if t[0] in HIDE: near &= np.array([d >= HIDE[t[0]] for d in days])
         for a, b in runs(near):
             if not ((X[a:b] > 0) & (X[a:b] < 1920) & (Y[a:b] > 0) & (Y[a:b] < 1080)).any(): continue

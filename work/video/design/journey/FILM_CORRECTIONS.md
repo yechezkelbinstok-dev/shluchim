@@ -312,3 +312,6 @@ year's borders; 3. the written plan of Part 3; 4. period railroads and roads, an
 141. (about 6:14 am) "how is this project feasible when every fix takes hours on end / Is there really no way around that?????? No way to make some sort of pipeline to slash rebuild times???" -> the map drawn once and kept; a fix to names, dots or captions redraws only those.
 142. (about 6:18 am) "I don't know like fucking if the new setup looks horrible or not with the massive abundance of town names. Are they really all towns that mattered to Lubavitch/Chassidim or very important Jewish towns at the time???"
      -> go over the whole list of towns, count how many are up at once, and take out what has no reason to be there.
+143. (about 6:31 am) "I thought you could use firecrawl for chabad pedia bro" -> yes: Chabadpedia is read through Firecrawl (its api.php too).
+     On 142: done in names.py (OUT, ONLY, WEIGHT). 36 towns off the film, the stops of 1812 only around 1812, ten towns now with the weight of a Chabad town.
+     On 141: done (layers.py): the map drawn once and kept, all names, dots, lines and captions drawn over it.
