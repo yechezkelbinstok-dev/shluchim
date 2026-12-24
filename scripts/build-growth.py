@@ -23,7 +23,7 @@ needs to be shown in some sort of way"), with the record that ran each (`sentByR
 where each Rebbe sat. Its shapes are web/data/growth-world-geo.json (scripts/build-growth-geo.mjs).
 Run from the repository root:  python3 -I scripts/build-growth.py
 """
-import json, math, os, re, sys
+import collections, json, math, os, re, sys
 
 ROOT = os.getcwd()
 CENTERS = os.path.join(ROOT, 'web/data/centers.geojson')
@@ -42,6 +42,7 @@ PAST_GEO = os.path.join(ROOT, 'web/data/growth-world-past-hi.json')
 PAST_NAMES = os.path.join(ROOT, 'data/growth-past-names.json')
 FIRSTS = os.path.join(ROOT, 'data/growth-firsts.json')
 CLOSED = os.path.join(ROOT, 'data/growth-closed.json')
+SENT = os.path.join(ROOT, 'data/shluchim-sent.json')
 # a past country where a country's places of today do not count: Jordan's Judea and Samaria and East Jerusalem, 1948 to
 # 1967 (its Gleditsch-Ward code; 663 once it is drawn as part of Jordan), had no Jews: the Old City's were driven out in
 # 1948, and its shul of the Tzemach Tzedek stood empty
@@ -301,7 +302,7 @@ def title_end(title):
 def dots_of(geo, fy, keep, region_of):
     """Each kept dot of the main map with a year: [lon, lat, year, conf, region, piece, listing indexes, date, piece id,
     Hebrew year, appears-after date, joined later], and its listings."""
-    listings, dots, hidden = [], [], 0
+    listings, dots, hidden, undated = [], [], 0, []
     for f in geo['features']:
         p = f['properties']
         if not keep(p):
@@ -319,6 +320,13 @@ def dots_of(geo, fy, keep, region_of):
         rows.sort(key=lambda r: (r[0], r[2].get('name') or ''))
         if rows[0][0] == 9999:
             hidden += 1
+            # (no listing there has a year: no dot, but the count has it between the years it can have started, owner,
+            # Dec 24, "is there a way of somehow factoring that in without actually putting fake dots on the map":
+            # after its 'after', by its 'by' or its chabad.org listing date, else by today)
+            his = [year_of(str(e.get('by'))) for _, _, _, e in rows if e.get('by')] + [year_of(str(e.get('listed'))) for _, _, _, e in rows if e.get('listed')]
+            los = [year_of(str(e.get('after'))) for _, _, _, e in rows if e.get('after')]
+            lon, lat = f['geometry']['coordinates'][:2]
+            undated.append([round(lon, 4), round(lat, 4), region_of(p), max(los) if los else 0, min(his) if his else 0])
             continue
         year, cid0, _, e0 = rows[0]
         idx = []
@@ -336,7 +344,7 @@ def dots_of(geo, fy, keep, region_of):
         dots.append([round(lon, 4), round(lat, 4), year, CONF.get(e0.get('confidence'), ''), region_of(p), piece, idx,
                      iso_date(e0.get('date')), p.get('piece') or '', hebrew_year(e0), '', 1 if cid0 in JOINED_LATER else 0])
     dots.sort(key=lambda d: (d[2], d[1]))
-    return dots, listings, hidden
+    return dots, listings, hidden, undated
 
 
 # ---------- the history's marks ----------
@@ -839,7 +847,15 @@ def main():
     usca = lambda r: bool(r) and r[:3] in ('US-', 'CA-')
 
     # ---------- the US and Canada ----------
-    dots, listings, hidden = dots_of(geo, fy, lambda p: p.get('country') in ('US', 'CA'), lambda p: p.get('region') or '')
+    dots, listings, hidden, undated = dots_of(geo, fy, lambda p: p.get('country') in ('US', 'CA'), lambda p: p.get('region') or '')
+    # (the shluchim sent each year, a couple once, in the year they were first sent: work/founding-years/shluchim_sent.py)
+    sent_rows = [(r[0], shapes.region(r[1], r[2])) for r in json.load(open(SENT, encoding='utf-8'))['couples']]
+    def per_year(rows):
+        # (the last years while their lists are far from full, this year's 19 against last year's 186: left out)
+        n = sorted(collections.Counter(y for y, _ in rows).items())
+        while len(n) > 1 and n[-1][1] < 0.4 * n[-2][1]:
+            n.pop()
+        return {str(y): k for y, k in n}
     # (what came before a state's first center: its first flagship or first place, or a record of the history there)
     first = {}
     for sid, start, lon, lat, name, city, kind in flags:
@@ -858,14 +874,18 @@ def main():
     out = {'about': 'Built by scripts/build-growth.py from web/data/centers.geojson and data/founding-years.json (dots, '
                     'listings); first: each state\'s or province\'s first mark that is not a dot (data/shetach-history.json\'s '
                     'flagships, data/history-records.json), [date, Hebrew year, kind (f flagship, h history), its id, its '
-                    'name]; history: data/history-records.json (credit veyadata.org for its records), rows of historyKeys.',
+                    'name]; history: data/history-records.json (credit veyadata.org for its records), rows of historyKeys; '
+                    'undated: the places none of whose listings has a year, no dot, [region, after, by] (0: not known), '
+                    'which the page counts between those years as the dated places there started; sent: the shluchim '
+                    'sent each year, a couple once (data/shluchim-sent.json), {year: couples}.',
            'dots': dots, 'listings': listings, 'first': dict(sorted(first.items())), 'historyKeys': HISTORY_KEYS, 'peopleHe': json.load(open(CARDS, encoding='utf-8'))['people'], 'peopleEn': json.load(open(CARDS, encoding='utf-8'))['peopleEn'],
-           'history': marks_for(us_marks, dots, flags, listings), 'seats': []}
+           'history': marks_for(us_marks, dots, flags, listings), 'seats': [],
+           'undated': [u[2:] for u in undated], 'sent': per_year([r for r in sent_rows if usca(r[1])])}
     with open(OUT, 'w', encoding='utf-8') as fh:
         json.dump(out, fh, ensure_ascii=False, separators=(',', ':'))
     earlier = sorted((r, by_dot.get(r), v[0][:4], v[4]) for r, v in first.items() if r not in by_dot or year_of(v[0]) < by_dot[r])
     print(f'{len(dots)} dots, {len(listings)} listings, {len(by_dot)} states and provinces with a dot; {hidden} dots with no year '
-          f'left out; {len(us_marks)} history places; {os.path.getsize(OUT) // 1024} KB', file=sys.stderr)
+          f'left out ({len(undated)} counted between their bounds); {len(us_marks)} history places; {os.path.getsize(OUT) // 1024} KB', file=sys.stderr)
     print(f'  reached before their first center: {len(earlier)}: ' + '; '.join(f'{r} {a or "never"} -> {b} ({c})' for r, a, b, c in earlier), file=sys.stderr)
 
     # ---------- the world ----------
@@ -874,7 +894,7 @@ def main():
     tab = json.load(open(FIRSTS, encoding='utf-8'))['countries']
     # (a listing's year, as data/founding-years.json has it: the growth map's corrections are made there)
     wfy = fy
-    wdots, wlist, whidden = dots_of(geo, wfy, lambda p: True, wkey)
+    wdots, wlist, whidden, wundated = dots_of(geo, wfy, lambda p: True, wkey)
     # (a country with no first is a country with no Chabad: a listing there is not a place of Chabad's, Saudi Arabia's
     # "Chabad center" with no shliach; one from before its country's first appears with it)
     # (an island that is drawn on its own, a listing there under its country's name, Martinique's under France: the
@@ -883,6 +903,11 @@ def main():
         at = shapes.region(d[0], d[1])
         if at in OWN_AREAS and at != d[4]:
             d[4] = at
+    for u in wundated:
+        at = shapes.region(u[0], u[1])
+        if at in OWN_AREAS and at != u[2]:
+            u[2] = at
+    wundated = [u for u in wundated if usca(u[2]) or u[2] in tab]
     gone_dots = [d for d in wdots if not usca(d[4]) and d[4] not in tab]
     wdots = [d for d in wdots if usca(d[4]) or d[4] in tab]
     early = []
@@ -927,7 +952,7 @@ def main():
     wout = {'about': 'Built by scripts/build-growth.py: dots and listings as in growth.json, worldwide; first: each US state\'s '
                      'and Canadian province\'s first mark that is not a dot, as in growth.json; firsts: each country\'s first, by '
                      'hand (data/growth-firsts.json, without its sources), with the place of the history it is (mark); '
-                     'presence: the years each country had Chabad, [from, to (\'\' open)]; history as in growth.json, '
+                     'presence: the years each country had Chabad, [from, to (\'\' open)]; undated and sent as in growth.json, worldwide; history as in growth.json, '
                      'worldwide, with the places that are gone (data/growth-closed.json) and the firsts that are no center of '
                      'today; seats: where each Rebbe sat while he led [from, to, place, its Hebrew name, lon, lat, who, the '
                      'country of today]; pieces: the US\'s and Canada\'s pieces (web/data/history-geo.json) for their '
@@ -936,12 +961,13 @@ def main():
             'historyKeys': HISTORY_KEYS, 'peopleHe': he_people, 'peopleEn': json.load(open(CARDS, encoding='utf-8'))['peopleEn'],
             'history': marks_for(wmarks, wdots, flags, wlist), 'seats': [s[:8] for s in seat], 'pieces': pieces,
             'past': {'end': PAST_END, 'held': HELD_FROM, 'names': json.load(open(PAST_NAMES, encoding='utf-8'))['units'],
-                     'rows': past_units(wdots, spans, tab, seat, shapes, wmarks), 'gone': gone_in_past(wdots, wlist)}}
+                     'rows': past_units(wdots, spans, tab, seat, shapes, wmarks), 'gone': gone_in_past(wdots, wlist)},
+            'undated': [u[2:] for u in wundated], 'sent': per_year(sent_rows)}
     with open(OUT_WORLD, 'w', encoding='utf-8') as fh:
         json.dump(wout, fh, ensure_ascii=False, separators=(',', ':'))
     rows = [dict(zip(HISTORY_KEYS, h)) for h in wout['history']]
     print(f'world: {len(wdots)} dots, {len(wlist)} listings, {len({d[4] for d in wdots})} regions with dots; {whidden} dots with no '
-          f'year left out; {len(rows)} history places ({sum(1 for m in rows if m["lat"] is not None)} with a point, '
+          f'year left out ({len(wundated)} counted between their bounds); {sum(per_year(sent_rows).values())} shluchim sent; {len(rows)} history places ({sum(1 for m in rows if m["lat"] is not None)} with a point, '
           f'{sum(1 for m in rows if m["hf"])} drawn as a flagship, {sum(1 for m in rows if m["hd"] >= 0)} at a center); '
           f'{len(seat)} seats; {len(wfirst)} countries with a first ({len(new_marks)} of them places of the map\'s own); '
           f'{os.path.getsize(OUT_WORLD) // 1024} KB', file=sys.stderr)

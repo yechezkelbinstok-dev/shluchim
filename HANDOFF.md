@@ -214,6 +214,40 @@ though obviously if you find new moisdois then of course they get added").
   - the 397 in another town (moved, or another man of the name).
 
 ## ▶ Dec 23: the growth map for the whole world; states and countries shaded from their first shliach (LIVE)
+- **Shluchim sent each year (Dec 24, owner: "there should be some way of seeing how many shluchim were sent that
+  year").** Under the count: "N shluchim sent" (נשלחו N שלוחים). From `work/founding-years/shluchim_sent.py`, which writes
+  `data/shluchim-sent.json` ([year, lon, lat, name, sources] per couple): The Rebbe's Impact's 'Shliach / Emissary' records
+  (6,226; the capture in `.cache/therebbesimpact`, gitignored, made with `work/founding-years/therebbesimpact-capture.mjs`),
+  our founders and first directors in data/founding-years.json (1,714) and the history's postings (75), each couple once
+  (same surname and a first name that fits, within 100 km; the same full name anywhere within 30 years; the Rebbeim left
+  out). 6,369 couples. build-growth.py counts them by year and drops a last year under 0.4 of the one before (the current
+  year, its list not in yet). Early years are short: the lists hold who is still there, or who founded a place that lasted.
+- **Undated places counted (Dec 24, owner: "is there a way of somehow factoring that in without actually putting fake dots
+  on the map?").** A dot with no year (330 in the world, 22 in the US & Canada) is not drawn but counted, spread over the
+  years between its bounds (after its latest `after`, by its earliest `by` or `listed`; from its region's first presence),
+  in the proportion the dated dots grew there. The world now reads 3,667 institutions for 5786, not 3,337. Kept in the
+  data as `undated` ([lon, lat, region, after, by]). Not in a past country's count.
+- **The slider no longer freezes (Dec 24, owner: "there was some freezing ... when I was scrolling through the years").**
+  One year drawn per frame while dragging; the URL written 400 ms after the last move; the political map's base drawn
+  again only when its shading changes (`baseSig`); on the street map, a source is sent again only when it changed
+  (`glSet`), and the "reached" shading is a filter on the areas, not a source rebuilt each year; the years' borders are
+  made while the page is idle, nearest years first.
+- **State and province cards: one line per part (Dec 24, owner: "I don't like how you put shetach before ... It should
+  just be listed as that thing ... Northern Nevada is under blank and Southern Nevada is under blank").** `stateHeads`:
+  "Western Pennsylvania: Rabbi Sholom Posner / Yeshiva director, 5703-5738"; one shetach over the whole state is just
+  "Head shliach: ...". A part is named by `STATE_PART`, `PART`, the shetachim's `partNames`, the shetach's own name when
+  it lies inside the state, or "Rest of <state>".
+- **Names of the time (Dec 24, owner: Pittsburgh "was legitimately called something different ... Yeshivas Achei
+  Teminim"; Houston 5734, "there's no way it was called regional headquarters then").** `NAMES_THEN` in growth.html: a
+  listing's names by year, [from, English, Hebrew, kind, city], until `to`, then today's. In: Pittsburgh (Yeshiva Achei
+  Tmimim to June 1999; still that in a photograph of Nov 1984; "Yeshiva Schools of Pittsburgh" in JTA, 29 June 1999),
+  Worcester (Yeshiva Achei Tmimim to 2004: today a department of Chabad of Central Massachusetts, same address; its own
+  sub-listing 119442 is not in centers.geojson), Houston (Chabad of Texas from 10 May 1972, Chabad Lubavitch Center from
+  1978; Jewish Herald-Voice), New Haven (Achei Tmimim 1944, New Haven Hebrew Day School 1946, both in New Haven, SCHA in
+  Orange from 1970), Michigan (Lubavitch Foundation of Michigan to 2003), Upper Midwest (Upper Midwest Merkos 1961, Lubavitch
+  House 1965 to 2000), Indiana, Ontario, New Mexico, Blue Ash, Montreal. A flagship's place that is no name ("the Lazaroffs'
+  apartment", `PREMISES`) shows under the name. A listing's city that year comes from the shetach history's flagship
+  entries for it (Michigan's foundation in Detroit). "<shetach> flagship", no longer "flagship center".
 - **Speed on a phone (Dec 24, owner: "Zooming in causes freeze/lag on mobile").** Measured with a Pixel 5 at a quarter
   of the processor's speed: zooming past the full-detail switch froze the page for 30 s. Fixed: (1) no `closePath` into a
   Path2D (in Chrome it costs more with every ring already in the path: 16,000 rings took 6 s); d3 draws through `into()`,
@@ -5798,6 +5832,10 @@ with things drawn on top. It starts with the US and Canada, then covers the worl
   (The owner didn't know the word; it was first built as a dark "street map", which was wrong.)
 
 ## Owner preferences and mistakes to avoid (important)
+
+**An interrupt is almost always a mistake: keep going (owner, Dec 24).** "You have to stop taking me stopping you as if I
+want you to stop. I rarely ever do it because I want you to stop." When a turn is cut off, pick the work up where it was
+and finish it, along with whatever the new message asks.
 
 The owner got very angry at the first version. The lessons:
 
