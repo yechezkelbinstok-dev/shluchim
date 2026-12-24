@@ -58,7 +58,7 @@ def who(t):
     if t < civil.day('1918-11-01'): m[austrian()[0] & np.isin(m, (0, g))] = a      # (Galicia was Austria's own until November 1918: the line between the two armies runs over the border, not inside it, where nothing of the Germans' is drawn)
     if t < civil.day('1918-11-12'): m[austrian()[1] & (m == g)] = a                # (and the land round Lublin and Kielce, theirs from 1915 until Poland's on 11 November: the Germans' advance of February 1918 had run over it here)
     if not civil.day('1920-07-01') <= t < civil.day('1920-10-20'):      # (eastern Galicia, never Russia's: the Red Army was in it only then; before and after it is whoever's stands nearest, else it lay there without a colour; nor were the Germans ever in it)
-        r = galicia() & (m == 0) | austrian()[0] & (m == g); ok = np.isin(m, [1 + WHO.index(w) for w in ('Austria', 'Ukraine', 'Poland')])
+        r = galicia() & np.isin(m, (0, g)) if t >= civil.day('1918-11-12') else galicia() & (m == 0) | austrian()[0] & (m == g); ok = np.isin(m, [1 + WHO.index(w) for w in ('Austria', 'Ukraine', 'Poland')])
         if r.any() and ok.any(): j = edt(~ok, return_distances=False, return_indices=True); m[r] = m[tuple(j)][r]
     return m
 def lands():
