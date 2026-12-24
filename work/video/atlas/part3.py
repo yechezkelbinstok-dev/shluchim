@@ -185,7 +185,7 @@ class Part3:
         return lo
     # ---- a frame
     def draw(s, f, sub=False):
-        cx, cy, sc = s.cam[f]; mix = s.mix(f); F, M = s.w.base(cx, cy, sc, mix); c = F.getCanvas(); X = lambda p: (W / 2 + (p[0] - cx) * sc, H / 2 + (p[1] - cy) * sc)
+        cx, cy, sc = s.cam[f]; mix = s.mix(f); s.w.now = 1970 + s.t[f] / 365.25; F, M = s.w.base(cx, cy, sc, mix); c = F.getCanvas(); X = lambda p: (W / 2 + (p[0] - cx) * sc, H / 2 + (p[1] - cy) * sc)
         k0 = next((k for k, p in (('nyc', SEVEN), ('ca', (-118.3, 34.03))) if sc > 4 and abs(cx - xy(*p)[0]) < 90 and abs(cy - xy(*p)[1]) < 90), None)
         if k0: s.streets(c, M, sc, f, k0)
         s.lands(c, f, cx, cy, sc, mix, X); s.lines(c, f, sc, X); s.dots(c, f, cx, cy, sc); s.rebbe(c, f, sc, X); s.names(c, f, sc, X); s.minis(c, f, mix); s.title(c, f); return F

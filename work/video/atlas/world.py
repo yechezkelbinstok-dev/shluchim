@@ -18,7 +18,18 @@ def lpath(L):
     return p
 hx = lambda h: tuple(int(h[i:i + 2], 16) for i in (1, 3, 5))
 def tint(h, a): return '#' + ''.join('%02x' % round(v + (250 - v) * a) for v in hx(h))
+# lakes made by dams since 1947: a point in each, and the year it filled (Natural Earth; the lakes that were there before their dam are not here)
+DAMS = [(48.65, 54.57, 1955), (32.73, 49.29, 1959), (34.1, 47.35, 1956), (-68.38, 51.34, 1968), (43.45, 48.52, 1952), (27.64, 67.97, 1967), (27.59, -17.23, 1959), (128.69, -16.43, 1972), (-55.11, 4.73, 1964), (77.63, 43.85, 1970), (30.5, 50.91, 1964), (-110.69, 37.42, 1966), (68.16, 41.13, 1965), (46.61, 40.92, 1953), (-103.49, 53.57, 1962), (70.18, 40.33, 1957), (146.2, -42.73, 1974), (76.18, 15.21, 1957), (-117.63, 51.77, 1973), (-94.38, 50.22, 1958), (75.49, 24.43, 1960), (25.59, -30.62, 1971),
+        (-109.78, 27.98, 1952), (-108.17, 43.32, 1952), (-121.48, 39.65, 1968), (-114.66, 35.49, 1950), (-111.1, 43.24, 1957), (-67.01, 9.83, 1967), (-104.96, 42.54, 1957), (-104.3, 32.68, 1980), (149.01, -33.95, 1971), (-103.47, 35.38, 1963)]
 class World:
+    now = None                                                         # (the year on the clock, for the lakes)
+    def filled(s, l):
+        def f():
+            import shapely; P = [shapely.Point(xy(lo, la)) for lo, la, _y in DAMS]; T = shapely.STRtree(P); o = []
+            for _A, p in s.lakes[l]:
+                g = shapely.make_valid(shapely.Polygon(p[0])); j = [j for j in T.query(g.buffer(6), predicate='intersects') if g.area < 9e4]; o.append(max((DAMS[j][2] for j in j), default=0))
+            return o
+        return s.c(('fill', l), f)
     def __init__(s):
         g = lambda f: pickle.load(open(f'{D}/{f}.pkl', 'rb')); s.U, s.land, s.lakes, s.states = g('units'), g('land'), g('lakes'), g('states'); s._ = {}; s.days = ow.days(); s.box = {k: [*xy(b[0], b[3]), *xy(b[2], b[1])] for k, (b, *_r) in REG.items()}; s.paint_colors()
     def c(s, k, f):
@@ -71,8 +82,8 @@ class World:
         ink = (92, 80, 76)
         if s.states[l] and sc > .035: c.drawPath(s.c(('st', l), lambda: lpath(s.states[l])), st(ink, .7 if sc < .1 else 1.0 if sc < 1 else 1.3, 95 if sc < .1 else 125))
         W0 = skia.ColorSetARGB(255, 168, 194, 209)
-        for A, p in s.c(('lk', l), lambda: [(A, path([p])) for A, p in s.lakes[l]]):
-            v = min(1, max(0, (A * sc * sc - 26) / 40))
+        for (A, p), yr in zip(s.c(('lk', l), lambda: [(A, path([p])) for A, p in s.lakes[l]]), s.filled(l)):
+            v = min(1, max(0, (A * sc * sc - 26) / 40)) * (1 if s.now is None or not yr else min(1, max(0, (s.now - yr) / .8)))
             if v > .02: c.drawPath(p, skia.Paint(AntiAlias=True, Color=skia.ColorSetA(W0, round(255 * v)))); c.drawPath(p, st((84, 116, 138), .9, 120 * v))
         for al, p in s.lines(l, mix): c.drawPath(p, st(ink, 1.25 if sc < .1 else 1.7, 215 * al))
         c.drawPath(inv, skia.Paint(AntiAlias=True, BlendMode=skia.BlendMode.kDstOut, Color=0xFF000000)); c.restore(); c.drawPath(land, st((84, 112, 132), .8 if sc < .1 else 1.15, 190)); c.restore(); return f, M
