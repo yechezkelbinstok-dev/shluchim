@@ -68,7 +68,7 @@ def war(C, clip):
         T = [(out - 170, 'Civil war breaks out in Russia between the communists, known as the Red Army, and their opponents, known as the White Army', 7.3), ('1918-05-06', 'The German army briefly occupies Rostov'), ('1918-11-26', 'The Germans leave Rostov, and the White Army takes over'), ('1920-01-08', 'The Red Army takes Rostov')]; Z = move(W, cam(b), back)
     else:
         a, b = 800, 1080; n = 700; back = 170; K = [(0, '1920-03-27'), (out, '1920-04-20'), (out + 90, '1920-05-10'), (out + 330, '1920-08-14'), (out + 560, '1920-10-20'), (out + 640, '1920-11-16'), (out + n, '1921-03-24'), (out + n + back, C['frames']['date'][b])]
-        K = [(k, d if isinstance(d, str) else str(np.datetime64(int(d), 'ms'))) for k, d in K]; T = [(out + 575, 'The Red Army wins, and Russia is left under communist rule')]; Z = move(W, cam(b), back)
+        K = [(k, d if isinstance(d, str) else str(np.datetime64(int(d), 'ms'))) for k, d in K]; T = [(out + 575, 'The Red Army wins, and Russia is now under communist rule')]; Z = move(W, cam(b), back)
     m = out + n + back; date = clock(K, m); date = np.maximum.accumulate(np.clip(date, C['frames']['date'][a], C['frames']['date'][b])); splice(C, a, b, np.vstack([move(cam(a), W, out), np.repeat([W], n, 0), Z]), date)
     for t, x, *z in T: f = a + (t if isinstance(t, int) else int(np.searchsorted(date, np.datetime64(t, 'ms').astype(np.int64)))); C['captions'].append(dict(text=x, f0=f, f1=f + 60 * (z[0] if z else len(x.split()) / 2.6 + 1.8)))
     C['captions'].sort(key=lambda q: q['f0'])

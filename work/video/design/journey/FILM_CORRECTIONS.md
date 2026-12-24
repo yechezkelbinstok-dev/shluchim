@@ -340,3 +340,4 @@ year's borders; 3. the written plan of Part 3; 4. period railroads and roads, an
      12 "is fine for now". 6, 8, 13, 14, 15, 16: nothing said against them.
      And: "Are they incapable of not having ai slop as I've seen by the civil war?" -> captions stay plain: one fact, the words a person would say.
 154. (Dec 24, about 8:20 am) "Also dyt reds/Soviet Union should be red or red-ish?" -> told the owner yes: a soft, dull red from November 1917 to the end of the Soviet Union, in all three parts, kept duller than his line (which is red too). A map change; waits, with 150, for their go.
+155. (Dec 24) On 10: "Is left under sounds... Idk", then their own words: "Russia is now under communist rule" -> "The Red Army wins, and Russia is now under communist rule".
