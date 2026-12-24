@@ -510,3 +510,4 @@ The drawing of the new Part 3 copy was stopped at 16:29 UTC (a quarter done): th
      To do: the Civil War once more from November 1917 to 1920, made for somebody who knows nothing of it: few sides (RED ARMY, WHITE ARMY, GERMAN and Austrian armies as one occupied land, UKRAINE, POLAND), each in a colour nobody mixes up, with its name on it as soon as it has land; the Austrian zone gone in November 1918; fewer changes at one time and more seconds for them; the days of the towns stay as they are. That stretch alone is shown to the owner first.
 218. (Part 1c or 1d, 1920-21, "The Red Army wins, and Russia is now under communist rule") "What the fuck was that weird flash in Poland by the red army wins caption"
 219. "And when the friederker Rebbe moves why is the Soviet union not further inland somewhat like the label"
+220. "Also Soviet Russia flips out and then union appears more near the border what the fuck was that goofy shit"
