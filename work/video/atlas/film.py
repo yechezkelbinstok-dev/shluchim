@@ -29,6 +29,25 @@ def text(c, t, x, y, k, sz, col=INK, a=1.0, ls=0, al='l', glow=0.92, blur=10):
     for g in G: c.drawTextBlob(g, 0, 0, h); c.drawTextBlob(g, 0, 0, h)
     p = skia.Paint(AntiAlias=True, Color=skia.ColorSetA(col, int(skia.ColorGetA(col) * a)))
     for g in G: c.drawTextBlob(g, 0, 0, p)
+_G = {}
+def shape(t, k, sz, ls=0):
+    """a name as one shape, its left end and its baseline at 0: drawn that way it goes along with the map evenly. (Letters set as type stand on whole pixels, up and down, and each on its own quarter pixel sideways: every name shook as the camera moved; notes 172, 178)"""
+    q = (t, k, sz, ls)
+    if q not in _G:
+        p = skia.Path(); x = 0.
+        for v, f in runs(t, k, sz):
+            g = f.textToGlyphs(v)
+            for i, w in zip(g, f.getWidths(g)):
+                o = f.getPath(i)
+                if o: p.addPath(o, x, 0)
+                x += w + ls
+        _G[q] = p
+    return _G[q]
+def name(c, t, x, y, k, sz, col=INK, a=1.0, ls=0, al='l', glow=0.92, blur=10, z=1.):
+    """text() for what moves with the map (z: grown or shrunk by so much, about its left end, middle or right end)"""
+    w = width(t, k, sz, ls); p = shape(t, k, sz, ls); c.save(); c.translate(x, y); c.scale(z, z); c.translate(-w / 2 if al == 'c' else -w if al == 'r' else 0, 0)
+    h = skia.Paint(AntiAlias=True, Color=skia.ColorSetARGB(int(255 * glow * a), 244, 241, 233), MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, blur * 0.42)); c.drawPath(p, h); c.drawPath(p, h)
+    c.drawPath(p, skia.Paint(AntiAlias=True, Color=skia.ColorSetA(col, int(skia.ColorGetA(col) * a)))); c.restore()
 _P = {}
 def places(n, k, sz, need):
     """the eight places of a name round its dot (right, left, above, below, the four corners), each with its nearest letter `need` px from the dot's middle: the text's left end and its baseline, from the dot"""
@@ -328,6 +347,10 @@ class Film:
         if ('path', name, n, lod) not in s._own: [p.addPath(at.path(g)) for q in ((name,) if isinstance(name, str) else name) for g in s._own[n, lod][q]]; s._own['path', name, n, lod] = p
         return s._own['path', name, n, lod]
     ST = {'hq': ('s', 36, 7, .98), 'place': ('s', 31, 5.6, .97), 'mid': ('s', 29, 5, .96), 'chabad': ('m', 26, 4.2, .9), 'town': ('r', 23.5, 3.4, .82)}; GAP = {'hq': 7.6, 'place': 7.1, 'mid': 7, 'chabad': 6.7, 'town': 6.4}; STEP = 6
+    def sized(s, i, f):
+        """how big a town's name is at a frame: [(look, strength)]"""
+        z = s.TS.get(i) or [(0, 'town')]; j = max([k for k, (g, _) in enumerate(z) if g <= f], default=0); g = ease((f - z[j][0]) / 90) if j else 1
+        return [(z[j][1], 1.)] if g > .995 or z[j][1] == z[j - 1][1] else [(z[j - 1][1], 1 - g), (z[j][1], g)]
     def view(s, f):
         sc = s.sc[f]; r = s.cam[f, 3]; cx, cy = s.ck[f]; a, b = math.cos(r) * sc, math.sin(r) * sc; return lambda P: np.stack([960 + a * (P[..., 0] - cx) - b * (P[..., 1] - cy), 540 + b * (P[..., 0] - cx) + a * (P[..., 1] - cy)], -1)
     def caps(s, cap):                                                  # a caption's lines, as even as they come, never over 1560 px
@@ -394,28 +417,25 @@ class Film:
             for _, L, col, a, _ in others:
                 for P, b in L: way(P, 'rail', col, a * b)
             for P, m, col, a in s.lines(f): way(P, m, col, a)
-            # the names (names.py): each in its one spot; under the date or a caption, which it only ever slides past, it dims
-            import names; tx = [((40, 40, s.TW[f], 180), 1)] + ([((960 - s.caps(cap)[0] / 2 - 22, 1016 - (len(s.caps(cap)[1]) - 1) * 56 - 44, 960 + s.caps(cap)[0] / 2 + 22, 1090), ease((f - cap['f0']) / 30) * ease((cap['f1'] - f) / 30))] if cap else [])
-            def dim(b):
-                a = 1
-                for t, k in tx: q = math.hypot(max(t[0] - b[2], b[0] - t[2], 0), max(t[1] - b[3], b[1] - t[3], 0)); a *= 1 - k * (1 - min(1, q / 12))
-                return a
-            show = lambda R: next(((q, k, (ease((f - a) / names.FADE) if sa else 1) * (ease((b - f) / names.FADE) if sb else 1)) for a, b, q, k, sa, sb in R if a <= f < b), None)
+            # the names (names_plan.py): each in its one spot, on its one side, for the whole part; it comes and goes slowly, and only where the plan says
+            import names; show = lambda R: next(((q, k, (ease((f - a) / names.FADE) if sa else 1) * (ease((b - f) / names.FADE) if sb else 1)) for a, b, q, k, sa, sb in R if a <= f < b), None)
             for i, R in s.PC.items():                                   # the countries: one place each
                 r = show(R)
-                if r:
-                    _, _, t, x, y, sz, ls = s.N[i]; X0, Y0 = scr((x, y)); q = t.split('\n'); w = max(s.w(v, 'm', sz, ls) for v in q); h = sz * 1.35 * len(q); al = r[2] * dim((X0 - w / 2, Y0 - h / 2, X0 + w / 2, Y0 + h / 2))
-                    if al > .01:
-                        tch = t.startswith('T’CHUM'); [text(c, v, X0, Y0 + (j - (len(q) - 1) / 2) * sz * 1.35 + sz * .36, 'i' if tch else 'm', sz, skia.ColorSetARGB(225, 134, 80, 10) if tch else skia.ColorSetARGB(180, 48, 40, 36), al, ls, 'c', .8, 8) for j, v in enumerate(q)]   # (the T'chum is no country: its own colour)
+                if not r or r[2] < .01: continue
+                t, x, y, sz, ls = s.N[i][2:7]; X0, Y0 = scr((x, y)); q = t.split('\n'); w = max(s.w(v, 'm', sz, ls) for v in q); X0 += {'l': w / 2, 'c': 0, 'r': -w / 2}[s.N[i][7] if len(s.N[i]) > 7 else 'c']
+                if not (-w / 2 - 40 < X0 < W + w / 2 + 40 and -90 < Y0 < H + 90): continue
+                tch = t.startswith('T’CHUM'); [name(c, v, X0, Y0 + (j - (len(q) - 1) / 2) * sz * 1.35 + sz * .36, 'i' if tch else 'm', sz, skia.ColorSetARGB(225, 134, 80, 10) if tch else skia.ColorSetARGB(180, 48, 40, 36), r[2], ls, 'c', .8, 8) for j, v in enumerate(q)]   # (the T'chum is no country: its own colour)
             for i, R in s.P.items():
                 r = show(R)
-                if not r: continue
-                q, kd, al = r; n, x, y = s.T[i][:3]; k, sz, dot, o = s.ST[kd]; X0, Y0 = scr((x, y)); bx = s.boxes(n, kd, X0, Y0)[q]; w = s.staying(i, f)
-                if w > 0: bx = tuple(a + (b - a) * w for a, b in zip(bx, s.boxes(n, kd + '+', X0, Y0)[q]))      # (his dot is bigger than the town's: the name makes room for it as he comes)
-                if bx[2] < -40 or bx[0] > W + 40 or bx[3] < -40 or bx[1] > H + 40: continue
-                a2 = al * dim(bx); al *= dim((X0 - 5, Y0 - 5, X0 + 5, Y0 + 5))
-                if al > .01: c.drawCircle(X0, Y0, dot, skia.Paint(AntiAlias=True, Color=skia.ColorSetARGB(int(255 * al), 251, 249, 244))); c.drawCircle(X0, Y0, dot * .68, skia.Paint(AntiAlias=True, Color=skia.ColorSetARGB(int(225 * al), 33, 29, 26)))
-                if a2 > .01: text(c, n, (bx[0] + bx[2]) / 2, Y0 + sz * .34 if q < 2 else bx[3] - sz * .1 if q in (2, 4, 6) else bx[3], k, sz, INK, a2 * o, 0, 'c', .92, 9)
+                if not r or r[2] < .01: continue
+                q, kd, al = r; n, x, y = s.T[i][:3]; X0, Y0 = scr((x, y)); wide = '+' * (kd[-1] == '+'); L = s.sized(i, f)
+                for kd, u in L:                                         # (a town whose size changes: from the one to the other over a second and a half)
+                    k, sz, dot, o = s.ST[kd]; bx = s.boxes(n, kd + wide, X0, Y0)[q]
+                    if len(L) == 1 and (bx[2] < -40 or bx[0] > W + 40 or bx[3] < -40 or bx[1] > H + 40): break
+                    if len(L) > 1: b2 = [s.boxes(n, v + wide, X0, Y0)[q] for v, _ in L]; g = L[1][1]; bx = tuple(p + (e - p) * g for p, e in zip(*b2)); z1 = s.ST[L[0][0]][1] + (s.ST[L[1][0]][1] - s.ST[L[0][0]][1]) * g; dot = s.ST[L[0][0]][2] + (s.ST[L[1][0]][2] - s.ST[L[0][0]][2]) * g
+                    else: z1 = sz
+                    if u is L[0][1]: c.drawCircle(X0, Y0, dot, skia.Paint(AntiAlias=True, Color=skia.ColorSetARGB(int(255 * al), 251, 249, 244))); c.drawCircle(X0, Y0, dot * .68, skia.Paint(AntiAlias=True, Color=skia.ColorSetARGB(int(225 * al), 33, 29, 26)))
+                    name(c, n, (bx[0] + bx[2]) / 2, Y0 + z1 * .34 if q < 2 else bx[3] - z1 * .1 if q in (2, 4, 6) else bx[3], k, sz, INK, al * o * u, 0, 'c', .92, 9, z1 / sz)
             for p, _, col, a, no in others:
                 X, Y = scr(p)
                 if no or np.hypot(X - scr(here)[0], Y - scr(here)[1]) < 1: continue

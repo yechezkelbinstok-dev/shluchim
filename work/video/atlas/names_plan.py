@@ -64,6 +64,10 @@ class Part:
             s.items.append(dict(name=txt, i=i, X=X, Y=Y, ok=ok, on=on, here=np.zeros(s.M, bool), stop=False, kd=np.zeros(s.M, int), bi=np.zeros(s.M, int), near=0., land=True, B=np.array([[[x0, -h / 2, x0 + w, h / 2]]]), r=np.zeros(s.M), w=np.full(s.M, WORTH['land'] * (1.2 if sz >= 26 else 1.)), pr=(1, -sz, 0, 0, txt)))
     def ways(s):
         """the lines on the picture at each look, as points a few px apart, and where they run through a town's name on each of its sides"""
+        import hashlib, pickle; h = hashlib.md5(b''.join([s.sc.tobytes(), s.ck.tobytes(), s.date.tobytes(), *[q['name'].encode() + q['X'].tobytes() + q['B'].tobytes() + q['bi'].tobytes() + q['ok'].tobytes() for q in s.items]])).hexdigest(); d = f'{film.at.D}/names_cache'; os.makedirs(d, exist_ok=True); d = f'{d}/part{s.part}.pkl'
+        if os.path.exists(d):                                          # (the slow part, kept for as long as neither the camera nor the towns change)
+            z = pickle.load(open(d, 'rb'))
+            if z['h'] == h: [q.update(ln=a, tl=b) for q, a, b in zip(s.items, z['ln'], z['tl'])]; return
         P, o = [], [0]
         for ci, f in zip(s.ci, s.fr - s.n0[s.ci]):
             F = s.F[ci]; d = F.dist[f]; L = [p for p, *_ in F.lines(f)] + [p for q in F.rest(f) for p, _ in q[1]]; g = next((g for g in F.C['legs'] if g['d0'] <= d + 1 and d < g['d1'] - .5), None)
@@ -77,6 +81,7 @@ class Part:
             for t, r in F.tch: s.tl.append((t, None if r is None else np.vstack([F.dense(q, 1.) for q in F.tchraw[(t, max(r))]]) if F.tchraw[(t, max(r))] else None))
             break
         for q in s.items: q['ln'] = through(q['X'], q['Y'], q['on'], q['B'], q['bi'], s.P, s.o) if len(s.P) else np.zeros((len(q['B'][0]), s.M)); q['tl'] = s.tchum(q)
+        pickle.dump({'h': h, 'ln': [q['ln'] for q in s.items], 'tl': [q['tl'] for q in s.items]}, open(d, 'wb'))
     def tchum(s, q):
         o = np.zeros((q['B'].shape[1], s.M))
         if not s.tl or q['land']: return o
@@ -105,6 +110,18 @@ class Part:
         return I
     def go(s, side, choose=False):
         n = len(side); up = np.zeros((n, s.M), np.bool_); sc = np.zeros(n); lay(s.X, s.Y, s.on, s.ok, s.bi, s.r, s.w, s.here, s.land, s.near, s.stop, s.B, s.ns, s.ln, s.title, s.cap, s.sc[s.fr], np.hypot(s.pan, np.abs(s.zoom) * 500), s.cost, side, up, sc, s.want, choose); return up, sc
+    def tell(s, I, side, up):
+        """every coming and going one can see, by how the camera goes just then, and names left off"""
+        L = []; c0 = s.cost
+        for j, q in enumerate(I):
+            for m in np.nonzero(np.diff(up[j].astype(int)))[0] + 1:
+                if not s.on[j, m]: continue
+                b = q['B'][q['bi'][m], side[j]]; p = (q['X'][m] + b[0], q['Y'][m] + b[1], q['X'][m] + b[2], q['Y'][m] + b[3]); g = min(p[0], 1920 - p[2], p[1], 1080 - p[3])
+                if g < 30: continue
+                k = 0 if up[j, m] else 1; c = c0[k, m]; ci = s.ci[m]; L.append((int(s.fr[m]), 'comes' if k == 0 else 'goes', q['name'].replace('\n', ' '), 'zoom' if c < 5.5 else 'pan' if c < 11 else 'STILL', s.clips[ci][:8], int(s.fr[m] - s.n0[ci]), s.day[m], round(float(s.sc[s.fr[m]]), 2), int(p[0]), int(p[1])))
+        L.sort(); open(f'{os.environ.get("OUT", A)}/names_tell{s.part}.txt', 'w').write('\n'.join(' '.join(map(str, q)) for q in L)); n = lambda w: sum(q[3] == w for q in L)
+        print('come or go inside the picture:', len(L), '| in a zoom', n('zoom'), '| with the camera moving', n('pan'), '| still', n('STILL')); full = [(q['name'], float(((s.on[j] & s.ok[j]) & (q['X'] > 40) & (q['X'] < 1880) & (q['Y'] > 40) & (q['Y'] < 1040)).sum()) / 10, float((up[j] & s.on[j]).sum()) / 10) for j, q in enumerate(I)]
+        print('least seen:', [(a.replace('\n', ' '), round(b), round(c)) for a, b, c in sorted(full, key=lambda q: q[2] - q[1])[:24]])
     def write(s, I, side, up, sc):
         """the plan, in frames of the whole part"""
         fr = s.fr; o = {'clips': {c: {'from': int(s.n0[i]), 'n': int(s.n0[i + 1] - s.n0[i])} for i, c in enumerate(s.clips)}, 'towns': {}, 'lands': {}}; s.report = []
@@ -112,10 +129,11 @@ class Part:
             d = np.diff(np.r_[0, up[j].astype(int), 0]); R = []
             for a, b in zip(np.nonzero(d == 1)[0], np.nonzero(d == -1)[0]):
                 if not (s.on[j, a:b]).any(): continue
-                R.append((int(fr[a]) if a else -99, int(fr[b]) if b < s.M else s.N + 99, bool(a), b < s.M))
+                R.append((int(fr[a]) if a else -99, int(fr[b]) if b < s.M else s.N + 99, bool(a), bool(b < s.M)))
             if not R: continue
             if q['land']: o['lands'][str(q['i'])] = {'name': q['name'], 'on': R}
             else: k = q['kd']; c = np.r_[0, np.nonzero(np.diff(k))[0] + 1]; ci = int(s.ci[np.nonzero(up[j] & s.on[j])[0][0]]); o['towns'][q['name']] = {'side': int(side[j]), 'stop': q['stop'], 'at': [float(v) for v in q['at_'][ci]], 'size': [(int(fr[m]) if m else 0, LOOKS[k[m]]) for m in c], 'on': R}
+        s.tell(I, side, up)
         os.makedirs(f'{A}/names_plan', exist_ok=True); json.dump(o, open(f'{A}/names_plan/part{s.part}.json', 'w'), ensure_ascii=False, indent=0); print('written', len(o['towns']), 'towns', len(o['lands']), 'countries')
 @njit(cache=True)
 def through(X, Y, on, B, bi, P, o):

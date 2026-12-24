@@ -490,3 +490,4 @@ The drawing of the new Part 3 copy was stopped at 16:29 UTC (a quarter done): th
 208. (Part 1b, after Niezhin) "Goddamut so much clipping happ nint / Listen I though this was gonna fucking be quote unquote high quality this time but you've introduced so many fucking issues / Every FUCKING TIME MORE ISSUES!!!!"
      (Told them: the clipping is from my rebuilding of the names, looked at only on stills; I'd stop the review here, and the next copy has the names and their other notes done, gone through on the moving video from end to end first; or to go on and skip the names. Waiting for what they choose.)
 209. (Part 1b, Peterburg 1843) "And the asifa goes on feels like unesexary tacked on ai slop"
+     (To be: "For the three months of the asifa he refuses to sign. He is put under house arrest 22 times, each time for a few days." Told the owner.)
