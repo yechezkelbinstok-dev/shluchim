@@ -1,5 +1,5 @@
 {
- "_about": "Shluchos' maiden names, shown on the map as \"née X\" (Hebrew \"לבית X\") after the name. Owner, Dec 22: \"do the maiden name pilot on the head shluchim's wives\", then, about the others found on the way: \"why didn't you just put them in? ... All data is good data.\" The first entries (with shetach) are head shluchim's wives; the rest (with city) are every other couple on the map found in the same Chabadpedia articles: a shliach's own marriage line, or a father's list of sons-in-law and daughters. scripts/build-data.mjs marks the wife (exact first and last name as listed) at every center where she and her husband (exact name) are both listed, and warns if none. nee is the English spelling (the map's own spelling of that surname where it has one), neeHe the Hebrew as the source writes it; source is the article (Chabadpedia is chabadpedia.co.il unless it says English, chabadpedia.com). Only matches where the article names this man's city or country are in (HANDOFF.md). Then (owner: \"If chabad org doesn't list it then add the wife why wouldn't you!!!\"): an entry with `add` is a wife chabad.org doesn't list; the build puts her in right after her husband at the centers named by id (firstNameHe is her name as the article spells it). A plain entry with `centers` marks her at those centers, where she's listed without him.",
+ "_about": "Shluchos' maiden names, shown on the map as \"née X\" (Hebrew \"לבית X\") after the name. Owner, Dec 22: \"do the maiden name pilot on the head shluchim's wives\", then, about the others found on the way: \"why didn't you just put them in? ... All data is good data.\" The first entries (with shetach) are head shluchim's wives; the rest (with city) are every other couple on the map found in the same Chabadpedia articles: a shliach's own marriage line, or a father's list of sons-in-law and daughters. scripts/build-data.mjs marks the wife (exact first and last name as listed) at every center where she and her husband (exact name) are both listed, and warns if none. nee is the English spelling (the map's own spelling of that surname where it has one), neeHe the Hebrew as the source writes it; source is the article (Chabadpedia is chabadpedia.co.il unless it says English, chabadpedia.com). Only matches where the article names this man's city or country are in (HANDOFF.md). Then (owner: \"If chabad org doesn't list it then add the wife why wouldn't you!!!\"): an entry with `add` is a wife chabad.org doesn't list; the build puts her in right after her husband at the centers named by id (firstNameHe is her name as the article spells it). A plain entry with `centers` marks her at those centers, where she's listed without him. Then (Dec 23, owner: \"start doing more maiden name research ... Just from like COL Live and stuff like that\"): entries whose source is Anash.org come from its L'Chaim and wedding announcements (2019-2024, the only years it posted them with first names): the groom's first and last name and the kallah's first name all match a couple on the map, and the kallah's surname is the title's. Kept only where her or his hometown agrees with the place, or the house (or his start there) is after the wedding, or no other man of his name on the map or groom of his name in those posts could be meant; same-named older couples found in the founding-year records were left out (HANDOFF.md).",
  "wives": [
   {
    "shetach": "texas",
@@ -1731,6 +1731,1119 @@
     "117779"
    ],
    "source": "Chabadpedia, חיים צבי גרונר (she runs Ohel Chana, where chabad.org lists her without him)"
+  },
+  {
+   "city": "Modi'in",
+   "husband": "Yosef Farkash",
+   "wife": "Riki Farkash",
+   "nee": "Goldschmidt",
+   "source": "Anash.org, 'L’Chaim: Farkash – Goldschmidt', 3 Aug 2020 (anash.org/lchaim-farkash-goldschmidt/): the groom of Buenos Aires, Argentina, the kallah Riki Goldschmidt of Kfar Chabad, Eretz Yisroel"
+  },
+  {
+   "city": "Paramus",
+   "husband": "Levi Marasow",
+   "wife": "Mussi Marasow",
+   "nee": "Grossbaum",
+   "source": "Anash.org, 'L’Chaim: Marasow – Grossbaum', 28 Oct 2021 (anash.org/lchaim-marasow-grossbaum/): the groom of Paris, France, the kallah Mussi Grossbaum of Paramus, NJ"
+  },
+  {
+   "city": "Denver",
+   "husband": "Yeruchem Engel",
+   "wife": "Mushky Engel",
+   "nee": "Goldberg",
+   "source": "Anash.org, 'L’Chaim: Engel – Goldberg', 19 Mar 2023 (anash.org/lchaim-engel-goldberg/): the groom of Denver, CO, the kallah Mushky Goldberg of Pomona, NY"
+  },
+  {
+   "city": "Columbia",
+   "husband": "Shneur Kagan",
+   "wife": "Rochel Kagan",
+   "nee": "Baron",
+   "source": "Anash.org, 'L’Chaim: Kagan – Baron', 17 Feb 2020 (anash.org/lchaim-kagan-baron/): the groom of Monsey, NY, the kallah Rochel Baron of Columbia, MD"
+  },
+  {
+   "city": "Beachwood",
+   "husband": "Yitzchak Chein",
+   "wife": "Chaya Chein",
+   "nee": "Lipszyc",
+   "source": "Anash.org, 'L’Chaim: Chein – Lipszyc', 19 Jun 2023 (anash.org/lchaim-chein-lipszyc/): the groom of Ottawa/Crown Heights, the kallah Chaya Lipszyc of Long Island, NY"
+  },
+  {
+   "city": "Philadelphia",
+   "husband": "Mendel Gansburg",
+   "wife": "Moussia Gansburg",
+   "nee": "Labkowski",
+   "source": "Anash.org, 'L’Chaim: Gansburg – Labkowski', 28 Aug 2019 (anash.org/lchaim-gansburg-labkowski/): the groom of Crown Heights, the kallah Moussia Labkowski of S. Paulo, Brazil"
+  },
+  {
+   "city": "Budapest",
+   "husband": "Sholom Ber Vechter",
+   "wife": "Shaindel Vechter",
+   "nee": "Gordon",
+   "source": "Anash.org, 'L’Chaim: Vechter – Gordon', 27 Jul 2021 (anash.org/lchaim-vechter-gordon/): the groom of Crown Heights, the kallah Shaindel Gordon of Melbourne, Australia"
+  },
+  {
+   "city": "Marietta",
+   "husband": "Avrohom Zaltzman",
+   "wife": "Mushky Zaltzman",
+   "nee": "Silverman",
+   "source": "Anash.org, 'L’Chaim: Zaltzman – Silverman', 24 Dec 2019 (anash.org/lchaim-zaltzman-silverman/): the groom of Totonto, the kallah Mushky Silverman of Marietta, GA"
+  },
+  {
+   "city": "Cambridge",
+   "husband": "Mendel Zarchi",
+   "wife": "Rivkah Zarchi",
+   "nee": "Katz",
+   "source": "Anash.org, 'L’Chaim: Zarchi – Katz', 28 Oct 2022 (anash.org/lchaim-zarchi-katz/): the groom of Cambridge, MA, the kallah Rivkah Katz of Crown Heights"
+  },
+  {
+   "city": "Caracas",
+   "husband": "Hillel Levinson",
+   "wife": "Mushky Levinson",
+   "nee": "Rosenblum",
+   "source": "Anash.org, 'L’Chaim: Levinson – Rosenblum', 27 Nov 2020 (anash.org/lchaim-levinson-rosenblum/): the groom of Kharkov, Ukraine, the kallah Mushka Rosenblum of Caracas, Venezuela"
+  },
+  {
+   "city": "Los Angeles",
+   "husband": "Menachem Mendel Piekarski",
+   "wife": "Sara Piekarski",
+   "nee": "Newman",
+   "source": "Anash.org, 'L’Chaim: Piekarski – Newman', 20 Dec 2021 (anash.org/lchaim-piekarski-newman/): the groom of Bogota, Colombia, the kallah Sara Newman of Los Angeles, California"
+  },
+  {
+   "city": "Scottsdale",
+   "husband": "Sruli Friedman",
+   "wife": "Chasi Friedman",
+   "nee": "Levertov",
+   "source": "Anash.org, 'L’Chaim: Friedman – Levertov', 12 Feb 2020 (anash.org/lchaim-friedman-levertov/): the groom of Birmingham, Alabama, the kallah Chasi Levertov of Scottsdale, Arizona"
+  },
+  {
+   "city": "New Orleans",
+   "husband": "Mendel Rivkin",
+   "wife": "Rivka Rivkin",
+   "nee": "Plotkin",
+   "source": "Anash.org, 'L’Chaim: Rivkin – Plotkin', 9 Apr 2022 (anash.org/lchaim-rivkin-plotkin/): the groom of New Orleans, Louisiana, the kallah Rivka Plotkin of Crown Heights"
+  },
+  {
+   "city": "New Orleans",
+   "husband": "Yisroel Slonim",
+   "wife": "Chaya Slonim",
+   "nee": "Rivkin",
+   "source": "Anash.org, 'L’Chaim: Slonim – Rivkin', 1 Jun 2022 (anash.org/lchaim-slonim-rivkin/): the groom of Binghamton, NY, the kallah Chaya Rivkin of New Orleans, LA"
+  },
+  {
+   "city": "Brookline",
+   "husband": "Mendel Schwartz",
+   "wife": "Shaina Schwartz",
+   "nee": "Brook",
+   "source": "Anash.org, 'L’Chaim: Schwartz – Brook', 10 Nov 2023 (anash.org/lchaim-schwartz-brook/): the groom of Boston, MA, the kallah Shaina Brook of Crown Heights"
+  },
+  {
+   "city": "Atlanta",
+   "husband": "Dovid Goldshmidt",
+   "wife": "Talya Goldshmidt",
+   "nee": "Portnoy",
+   "source": "Anash.org, 'L’Chaim: Goldshmidt – Portnoy', 5 Feb 2021 (anash.org/lchaim-goldshmidt-portnoy/): the groom of Chicago, IL, the kallah Talya Portnoy of Miami, FL"
+  },
+  {
+   "city": "S. Diego",
+   "husband": "Effy Kahn",
+   "wife": "Doba Kahn",
+   "nee": "Richler",
+   "source": "Anash.org, 'L’Chaim: Kahn – Richler', 11 May 2023 (anash.org/lchaim-kahn-richler/): the groom of Melbourne, Australia, the kallah Doba Richler of Los Angeles, CA"
+  },
+  {
+   "city": "S. Francisco",
+   "husband": "Mendel Perl",
+   "wife": "Tamar Perl",
+   "nee": "Riskin",
+   "source": "Anash.org, 'L’Chaim: Perl – Riskin', 11 Mar 2021 (anash.org/lchaim-perl-riskin/): the groom of Crown Heights, the kallah Tamar Riskin of S. Francisco, CA"
+  },
+  {
+   "city": "Fort Lauderdale",
+   "husband": "Menachem Mendel Fayershteyn",
+   "wife": "Gitty Fayershteyn",
+   "nee": "Lipszyc",
+   "source": "Anash.org, 'L’Chaim: Fayershteyn – Lipszyc', 10 Nov 2020 (anash.org/lchaim-fayershteyn-lipszyc/): the groom of Crown Heights, the kallah Gitty Lipszyc of Ft. Lauderdale, FL"
+  },
+  {
+   "city": "Sarasota",
+   "husband": "Mendy Steinmetz",
+   "wife": "Chaya Mushka Steinmetz",
+   "nee": "Lipskar",
+   "source": "Anash.org, 'L’Chaim: Steinmetz – Lipskar', 28 Dec 2023 (anash.org/lchaim-steinmetz-lipskar/): the groom of Sarasota, FL, the kallah Chaya Mushka Lipskar of Surfside, FL"
+  },
+  {
+   "city": "Satellite Beach",
+   "husband": "Mendel Osdoba",
+   "wife": "Chaya Osdoba",
+   "nee": "Konikov",
+   "source": "Anash.org, 'L’Chaim: Osdoba – Konikov', 7 Jul 2020 (anash.org/lchaim-osdoba-konikov/): the groom of Belle Harbor, NY, the kallah Chaya Konikov of Satellite Beach, FL"
+  },
+  {
+   "city": "Natick",
+   "husband": "Levi Naki",
+   "wife": "Batya Naki",
+   "nee": "Azoulay",
+   "source": "Anash.org, 'Wedding: Naki – Azoulay', 23 Dec 2022 (anash.org/wedding-naki-azoulay/): the groom of Herzliya, Israel, the kallah Batya Azoulay of Montreal, Canada"
+  },
+  {
+   "city": "Charlotte",
+   "husband": "Levi Cohen",
+   "wife": "Bluma Cohen",
+   "nee": "Bogomilsky",
+   "source": "Anash.org, 'L’Chaim: Cohen – Bogomilsky', 11 Feb 2021 (anash.org/lchaim-cohen-bogomilsky/): the groom of Charlotte, NC, the kallah Bluma Bogomilsky of Short Hills, NJ"
+  },
+  {
+   "city": "Omaha",
+   "husband": "Eli Tenenbaum",
+   "wife": "Mushka Tenenbaum",
+   "nee": "Katzman",
+   "source": "Anash.org, 'L’Chaim: Tenenbaum – Katzman', 21 Aug 2019 (anash.org/lchaim-tenenbaum-katzman/): the groom of Crown Heights, the kallah Mushka Katzman of Omaha, Nebraska"
+  },
+  {
+   "city": "Brooklyn",
+   "husband": "Isser Brikman",
+   "wife": "Chani Brikman",
+   "nee": "Hertz",
+   "source": "Anash.org, 'L’Chaim: Brikman – Hertz', 13 May 2021 (anash.org/lchaim-brikman-hertz/): the groom of Sea Gate, NY, the kallah Chani Hertz of Edegem, Belgium"
+  },
+  {
+   "city": "Mineola",
+   "husband": "Levi Sudak",
+   "wife": "Rivka Sudak",
+   "nee": "Goldberg",
+   "source": "Anash.org, 'L’Chaim: Sudak – Goldberg', 4 Jul 2023 (anash.org/lchaim-sudak-goldberg/): the groom of London, England, the kallah Rivkah Goldberg of Crown Heights"
+  },
+  {
+   "city": "Melville",
+   "husband": "Avromi Vaisfiche",
+   "wife": "Goldie Vaisfiche",
+   "nee": "Marasow",
+   "source": "Anash.org, 'L’Chaim: Vaisfiche – Marasow', 22 Dec 2023 (anash.org/lchaim-vaisfiche-marasow/): the groom of Melville, New York, the kallah Goldie Marasow of Montreal, Canada"
+  },
+  {
+   "city": "S. Antonio",
+   "husband": "Zelig Weiss",
+   "wife": "Devorah Weiss",
+   "nee": "Block",
+   "source": "Anash.org, 'L’Chaim: Weiss – Block', 28 Nov 2022 (anash.org/lchaim-weiss-block/): the groom of Charlotte, NC, the kallah Devorah Block of S. Antonio, TX"
+  },
+  {
+   "city": "Barranquilla",
+   "husband": "Shaya Liberow",
+   "wife": "Kraindy Liberow",
+   "nee": "Schapiro",
+   "source": "Anash.org, 'L’Chaim: Liberow – Schapiro', 23 Aug 2021 (anash.org/lchaim-liberow-schapiro/): the groom of Barranquilla, Columbia, the kallah Kraindy Schapiro of Manalapan, NJ"
+  },
+  {
+   "city": "Leeds",
+   "husband": "Shalom Kalmenson",
+   "wife": "Devorah Leah Kalmenson",
+   "nee": "Krinsky",
+   "source": "Anash.org, 'L’Chaim: Kalmenson – Krinsky', 27 Oct 2021 (anash.org/lchaim-kalmenson-krinsky/): the groom of Crown Heights, the kallah Devorah Leah Krinsky of Vilna, Lithuania"
+  },
+  {
+   "city": "Milan",
+   "husband": "Yekoutiel Cohen",
+   "wife": "Naomi Cohen",
+   "nee": "Bassali",
+   "source": "Anash.org, 'Wedding: Cohen – Bassali', 1 Jan 2024 (anash.org/wedding-cohen-bassali/): the groom of Montreal, Canada, the kallah Naomi Bassali of Milan, Italy"
+  },
+  {
+   "city": "Asuncion",
+   "husband": "Mendel Pink",
+   "wife": "Chanale Pink",
+   "nee": "Feigelstock",
+   "source": "Anash.org, 'L’Chaim: Pink – Feigelstock', 4 Jun 2023 (anash.org/lchaim-pink-feigelstock/): the groom of Leicester, UK, the kallah Chanale Feigelstock of Asuncion, Paraguay"
+  },
+  {
+   "city": "Genève",
+   "husband": "Levi Pevzner",
+   "wife": "Chana Pevzner",
+   "nee": "Sternberg",
+   "source": "Anash.org, 'L’Chaim: Pevzner – Sternberg', 12 Jun 2019 (anash.org/lchaim-pevzner-sternberg/): the groom of Geneva, Switzerland, the kallah Chana Sternberg of New London, Connecticut"
+  },
+  {
+   "city": "Jacksonville",
+   "husband": "Velvil Kahanov",
+   "wife": "Esther Rochel Kahanov",
+   "nee": "Brackman",
+   "source": "Anash.org, 'L’Chaim: Kahanov – Brackman', 9 Feb 2023 (anash.org/lchaim-kahanov-brackman/): the groom of Jacksonville, FL, the kallah Estie Brackman of Chicago, IL"
+  },
+  {
+   "city": "Salt Lake City",
+   "husband": "Moshe Nigri",
+   "wife": "Sarahle Nigri",
+   "nee": "Zippel",
+   "source": "Anash.org, 'L’Chaim: Nigri – Zippel', 24 Dec 2021 (anash.org/lchaim-nigri-zippel/): the groom of S. Paulo, Brazil, the kallah Sarahle Zippel of Salt Lake City, Utah"
+  },
+  {
+   "city": "Brooklyn",
+   "husband": "Moishy Teitelbaum",
+   "wife": "Chayale Teitelbaum",
+   "nee": "Cohen",
+   "source": "Anash.org, 'Wedding: Teitelbaum – Cohen', 4 Jul 2019 (anash.org/wedding-teitelbaum-cohen/): the groom of Buenos Aires, Argentina, the kallah Chayale Cohen of Brooklyn, NY"
+  },
+  {
+   "city": "Bloomington",
+   "husband": "Levi Cunin",
+   "wife": "Sheina Cunin",
+   "nee": "Chincholker",
+   "source": "Anash.org, 'L’Chaim: Cunin – Chincholker', 16 Dec 2019 (anash.org/lchaim-cunin-chincholker/): the groom of Larchmont, CA, the kallah Sheina Chincholker of Bloomington, Indiana"
+  },
+  {
+   "city": "Vaughan",
+   "husband": "Yaakov Landa",
+   "wife": "Rivka Landa",
+   "nee": "Axelrod",
+   "source": "Anash.org, 'L’Chaim: Landa – Axelrod', 11 May 2021 (anash.org/lchaim-landa-axelrod/): the groom of Thornhill, Ontario, the kallah Rivka Axelrod of Cherkassy, Ukraine"
+  },
+  {
+   "city": "Washington",
+   "husband": "Eli Shemtov",
+   "wife": "Ettie Shemtov",
+   "nee": "Fischer",
+   "source": "Anash.org, 'L’Chaim: Shemtov – Fischer', 23 Jun 2022 (anash.org/lchaim-shemtov-fischer/): the groom of Washington DC, the kallah Ettie Fischer of Miami, FL"
+  },
+  {
+   "city": "Augusta",
+   "husband": "Mendel Fischer",
+   "wife": "Sarah Fischer",
+   "nee": "Polter",
+   "source": "Anash.org, 'L’Chaim: Fischer – Polter', 5 Jul 2021 (anash.org/lchaim-fischer-polter/): the groom of Augusta, Georgia, the kallah Sarah Polter of Oak Park, Michigan"
+  },
+  {
+   "city": "Westport",
+   "husband": "Yisroel Luchins",
+   "wife": "Rivka Luchins",
+   "nee": "Kessler",
+   "source": "Anash.org, 'L’Chaim: Luchins – Kessler', 7 Mar 2020 (anash.org/lchaim-luchins-kessler/): the groom of Scranton, PA, the kallah Rivka Kessler of Montreal, Canada"
+  },
+  {
+   "city": "Santa Fe",
+   "husband": "Shmuel Itkin",
+   "wife": "Esther Itkin",
+   "nee": "Levertov",
+   "source": "Anash.org, 'L’Chaim: Itkin – Levertov', 21 Jun 2023 (anash.org/lchaim-itkin-levertov/): the groom of Scranton, PA, the kallah Esther Levertov of Santa Fe, NM"
+  },
+  {
+   "city": "Malibu",
+   "husband": "Dovid Cunin",
+   "wife": "Chana Cunin",
+   "nee": "Werde",
+   "source": "Anash.org, 'L’Chaim: Cunin – Werde', 10 Mar 2021 (anash.org/lchaim-cunin-werde/): the groom of Malibu, CA, the kallah Chana Werde of Crown Heights"
+  },
+  {
+   "city": "Oakland Gardens",
+   "husband": "Levi Schtroks",
+   "wife": "Rochel Schtroks",
+   "nee": "Zalmanov",
+   "source": "Anash.org, 'L’Chaim: Schtroks – Zalmanov', 1 Feb 2022 (anash.org/lchaim-schtroks-zalmanov/): the groom of Morristown, NJ, the kallah Rochel Zalmanov of Queens, NY"
+  },
+  {
+   "city": "Richmond",
+   "husband": "Menachem Wolf",
+   "wife": "Esther Miriam Wolf",
+   "nee": "Golomb",
+   "source": "Anash.org, 'L’Chaim: Wolf – Golomb', 27 Jun 2023 (anash.org/lchaim-wolf-golomb/): the groom of Melbourne, Australia, the kallah Esther Miriam Golomb of Sheffield, England"
+  },
+  {
+   "city": "West Bloomfield",
+   "husband": "Zelig Shemtov",
+   "wife": "Chanie Shemtov",
+   "nee": "Cunin",
+   "source": "Anash.org, 'L’Chaim: Shemtov – Cunin', 29 Apr 2022 (anash.org/lchaim-shemtov-cunin/): the groom of West Bloomfield, MI, the kallah Chanie Cunin of Pacific Palisades, CA"
+  },
+  {
+   "city": "Burbank",
+   "husband": "Moshe Kornfeld",
+   "wife": "Chayale Kornfeld",
+   "nee": "Levin",
+   "source": "Anash.org, 'L’Chaim: Kornfeld – Levin', 27 Jul 2022 (anash.org/lchaim-kornfeld-levin/): the groom of Burbank, CA, the kallah Chayale Levin of Crown Heights"
+  },
+  {
+   "city": "Thornhill",
+   "husband": "Shmuel Kaplan",
+   "wife": "Shani Kaplan",
+   "nee": "Azimov",
+   "source": "Anash.org, 'L’Chaim: Kaplan – Azimov', 24 Aug 2022 (anash.org/lchaim-kaplan-azimov/): the groom of Thornhill, Ontario, the kallah Shani Azimov of South Brunswick, NJ"
+  },
+  {
+   "city": "Gainesville",
+   "husband": "Meyer Brook",
+   "wife": "Mushka Brook",
+   "nee": "Goldman",
+   "source": "Anash.org, 'L’Chaim: Brook – Goldman', 10 Aug 2022 (anash.org/lchaim-brook-goldman/): the groom of Crown Heights, the kallah Mushka Goldman of Gainesville, FL"
+  },
+  {
+   "city": "Gainesville",
+   "husband": "Mendel Goldman",
+   "wife": "Chaya'le Goldman",
+   "nee": "Wilhelm",
+   "source": "Anash.org, 'Wedding: Goldman – Wilhelm', 12 Dec 2023 (anash.org/wedding-goldman-wilhelm/): the groom of Gainesville, FL, the kallah Chayale Wilhelm of Crown Heights"
+  },
+  {
+   "city": "Seattle",
+   "husband": "Yossi Rodal",
+   "wife": "Zelda Rodal",
+   "nee": "Amar",
+   "source": "Anash.org, 'L’Chaim: Rodal – Amar', 29 Aug 2022 (anash.org/lchaim-rodal-amar/): the groom of Johannesburg, South Africa, the kallah Zelda Amar of Seine et Marne, France"
+  },
+  {
+   "city": "Wellesley",
+   "husband": "Mendy Bleich",
+   "wife": "Mushka Bleich",
+   "nee": "Wineberg",
+   "source": "Anash.org, 'L’Chaim: Bleich – Wineberg', 17 Jun 2022 (anash.org/lchaim-bleich-wineberg/): the groom of Wellesley, MA, the kallah Mushky Wineberg of Manchester, UK"
+  },
+  {
+   "city": "Clarks Summit",
+   "husband": "Yosef Rapoport",
+   "wife": "Esther Rapoport",
+   "nee": "Weinstein",
+   "source": "Anash.org, 'L’Chaim: Rapoport – Weinstein', 29 Dec 2022 (anash.org/lchaim-rapoport-weinstein/): the groom of Clark Summit, PA, the kallah Esther Weinstein of New Hempstead, NY"
+  },
+  {
+   "city": "Woodland Hills",
+   "husband": "Mendel Gordon",
+   "wife": "Rena Gordon",
+   "nee": "Pinson",
+   "source": "Anash.org, 'L’Chaim: Gordon – Pinson', 19 Apr 2021 (anash.org/lchaim-gordon-pinson/): the groom of Woodland Hills, CA, the kallah Rena Pinson of Los Angeles, CA"
+  },
+  {
+   "city": "Knoxville",
+   "husband": "Nochum Eisenbach",
+   "wife": "Chani Eisenbach",
+   "nee": "Weber",
+   "source": "Anash.org, 'L’Chaim: Eisenbach – Weber', 22 Feb 2022 (anash.org/lchaim-eisenbach-weber/): the groom of Litchfield, CT, the kallah Chani Weber of Huntingdon Valley, PA"
+  },
+  {
+   "city": "Peachtree Corners",
+   "husband": "Mendel Lerman",
+   "wife": "Chana Lerman",
+   "nee": "Kantor",
+   "source": "Anash.org, 'Wedding: Lerman – Kantor', 2 Sep 2019 (anash.org/wedding-lerman-kantor/): the groom of Atlanta, GA, the kallah Chana Kantor of Bangkok, Thailand"
+  },
+  {
+   "city": "Merrick",
+   "husband": "Mendel Kramer",
+   "wife": "Esther Malka Kramer",
+   "nee": "Friedman",
+   "source": "Anash.org, 'L’Chaim: Kramer – Friedman', 18 Feb 2024 (anash.org/lchaim-kramer-friedman/): the groom of Merrick, NY, the kallah Esther Malka Friedman of Crown Heights"
+  },
+  {
+   "city": "Missouri City",
+   "husband": "Ari Feigenson",
+   "wife": "Bas Sheva Feigenson",
+   "nee": "Popack",
+   "source": "Anash.org, 'L’Chaim: Feigenson – Popack', 16 Jun 2022 (anash.org/lchaim-feigenson-popack/): the groom of Sugar Land, TX, the kallah Bas Sheva Popack of Irvine, CA"
+  },
+  {
+   "city": "St. Petersburg",
+   "husband": "Menachem Mendel Lebovics",
+   "wife": "Mushka Lebovics",
+   "nee": "Korf",
+   "source": "Anash.org, 'L’Chaim: Lebovics – Korf', 5 Oct 2021 (anash.org/lchaim-lebovics-korf/): the groom of Lauderhill, Florida, the kallah Mushkie Korf of S. Petersburg, Florida"
+  },
+  {
+   "city": "Sunnyvale",
+   "husband": "Shmuel Hecht",
+   "wife": "Chana Hecht",
+   "nee": "Simpson",
+   "source": "Anash.org, 'L’Chaim: Hecht – Simpson', 7 Apr 2024 (anash.org/lchaim-hecht-simpson/): the groom of Sunnyvale, CA, the kallah Chana Simpson of Cincinnati, Ohio"
+  },
+  {
+   "city": "Miami",
+   "husband": "Mendel Potash",
+   "wife": "Libby Potash",
+   "nee": "Gopin",
+   "source": "Anash.org, 'L’Chaim: Potash – Gopin', 19 Feb 2023 (anash.org/lchaim-potash-gopin/): the groom of London, UK, the kallah Libby Gopin of Miami, Florida"
+  },
+  {
+   "city": "Pittsburgh",
+   "husband": "Yehuda Gorkin",
+   "wife": "Nechama Gorkin",
+   "nee": "Herman",
+   "source": "Anash.org, 'L’Chaim: Gorkin – Herman', 12 Apr 2021 (anash.org/lchaim-gorkin-herman/): the groom of Crown Heights, the kallah Nechama Herman of Pittsburgh, PA"
+  },
+  {
+   "city": "Moorabbin",
+   "husband": "Shmuel Greenbaum",
+   "wife": "Mushka Greenbaum",
+   "nee": "Raskin",
+   "source": "Anash.org, 'L’Chaim: Greenbaum – Raskin', 4 Feb 2024 (anash.org/lchaim-greenbaum-raskin/): the groom of Melbourne, Australia, the kallah Mushka Raskin of London, England"
+  },
+  {
+   "city": "Richmond Hill",
+   "husband": "Naftoli Shanowitz",
+   "wife": "Chaya Mushka Shanowitz",
+   "nee": "Hecht",
+   "source": "Anash.org, 'L’Chaim: Shanowitz – Hecht', 29 Nov 2023 (anash.org/lchaim-shanowitz-hecht/): the groom of Westmount, Quebec, the kallah Mushkie Hecht of Toronto, Canada"
+  },
+  {
+   "city": "Laguna Niguel",
+   "husband": "Dovi Paltiel",
+   "wife": "Devorah Leah Paltiel",
+   "nee": "Konikov",
+   "source": "Anash.org, 'L’Chaim: Paltiel – Konikov', 15 Dec 2022 (anash.org/lchaim-paltiel-kanikov/): the groom of Laguna Niguel, CA, the kallah Devorah Leah Konikov of Satellite Beach, FL"
+  },
+  {
+   "city": "Shenzhen",
+   "husband": "‪Yehuda Levinger‬‏",
+   "wife": "Mushka Levinger‬‏",
+   "nee": "Kaplan",
+   "source": "Anash.org, 'L’Chaim: Levinger‬‏ – Kaplan', 15 Aug 2022 (anash.org/lchaim-levinger-kaplan/): the groom of Yerushalayim, the kallah Mushka Kaplan of Oak Park, MI"
+  },
+  {
+   "city": "Brooklyn",
+   "husband": "Yossi Eliav",
+   "wife": "Chaya Eliav",
+   "nee": "Raskin",
+   "source": "Anash.org, 'L’Chaim: Eliav – Raskin', 24 Jan 2020 (anash.org/lchaim-eliav-raskin/): the groom of Crown Heights, the kallah Chaya Raskin of Brooklyn Heights, NY"
+  },
+  {
+   "city": "Bozeman",
+   "husband": "Mendel Backman",
+   "wife": "Brocha Backman",
+   "nee": "Block",
+   "source": "Anash.org, 'L’Chaim: Backman – Block', 18 Jun 2023 (anash.org/lchaim-backman-block/): the groom of Glendale, CA, the kallah Brocha Block of S. Antonio, Texas"
+  },
+  {
+   "city": "London",
+   "husband": "Yossi Weisz",
+   "wife": "Raizel Weisz",
+   "nee": "Jedwab",
+   "source": "Anash.org, 'L’Chaim: Weisz – Jedwab', 14 Jul 2022 (anash.org/lchaim-weisz-jedwab/): the groom of London, England, the kallah Raizel Jedwab of Melbourne, Australia"
+  },
+  {
+   "city": "College Station",
+   "husband": "Menachem Lazaroff",
+   "wife": "Moussie Lazaroff",
+   "nee": "Feller",
+   "source": "Anash.org, 'L’Chaim: Lazaroff – Feller', 20 Sep 2022 (anash.org/lchaim-lazaroff-feller/): the groom of College Station, TX, the kallah Moussie Feller of Twin Cities, MN"
+  },
+  {
+   "city": "Toronto",
+   "husband": "Rafi Chemel",
+   "wife": "Baila Chemel",
+   "nee": "Vogel",
+   "source": "Anash.org, 'L’Chaim: Chemel – Vogel', 1 May 2023 (anash.org/lchaim-chemel-vogel/): the groom of Toronto, Ontario, the kallah Baila Vogel of London, England"
+  },
+  {
+   "city": "Boca Raton",
+   "husband": "Dovid Gutnick",
+   "wife": "Shaina Gutnick",
+   "nee": "Andrusier",
+   "source": "Anash.org, 'L’Chaim: Gutnick – Andrusier', 30 Jun 2023 (anash.org/lchaim-gutnick-andrusier/): the groom of Crown Heights, the kallah Shaina Andrusier of Pembroke Pines, Florida"
+  },
+  {
+   "city": "S. Francisco",
+   "husband": "Yakov Barber",
+   "wife": "Elisheva Barber",
+   "nee": "Hecht",
+   "source": "Anash.org, 'L’Chaim: Barber – Hecht', 8 Jan 2020 (anash.org/lchaim-barber-hecht/): the groom of Crown Heights, the kallah Elisheva Hecht of S. Francisco, CA"
+  },
+  {
+   "city": "Milwaukee",
+   "husband": "Lev Voskoboynik",
+   "wife": "Talia Voskoboynik",
+   "nee": "Lewis",
+   "source": "Anash.org, 'L’Chaim: Voskoboynik – Lewis', 8 Feb 2022 (anash.org/lchaim-voskoboynik-lewis/): the groom of Northridge, California, the kallah Talia Lewis of Camarillo, California"
+  },
+  {
+   "city": "Noord",
+   "husband": "Levi Bisk",
+   "wife": "Mimi Bisk",
+   "nee": "Blasberg",
+   "source": "Anash.org, 'Wedding: Bisk – Blasberg', 26 Feb 2023 (anash.org/wedding-bisk-blasberg/): the groom of Toronto, Canada, the kallah Mimi Blasberg of Crown Heights"
+  },
+  {
+   "city": "Glendale",
+   "husband": "Menachem Deren",
+   "wife": "Mussie Deren",
+   "nee": "Shmotkin",
+   "source": "Anash.org, 'L’Chaim: Deren – Shmotkin', 9 Mar 2020 (anash.org/lchaim-deren-shmotkin/): the groom of Greenwich, CT, the kallah Mussie Shmotkin of Milwaukee, WI"
+  },
+  {
+   "city": "Richmond",
+   "husband": "Menachem Mendel Lessoff",
+   "wife": "Daniela Lessoff",
+   "nee": "Brez",
+   "source": "Anash.org, 'L’Chaim: Lessoff – Brez', 21 Nov 2021 (anash.org/lchaim-lessoff-brez/): the groom of Kfar Chabad, Eretz Yisroel, the kallah Daniela Brez of Dnipro, Ukraine"
+  },
+  {
+   "city": "Brooklyn",
+   "husband": "Yanky Blasberg",
+   "wife": "Batsheva Blasberg",
+   "nee": "Rappaport",
+   "source": "Anash.org, 'L’Chaim: Blasberg – Rappaport', 28 Nov 2021 (anash.org/lchaim-blasberg-rappaport/): the groom of Crown Heights, the kallah Batsheva Rappaport of Toronto, Canada"
+  },
+  {
+   "city": "Manhasset",
+   "husband": "Levi Paltiel",
+   "wife": "Shani Paltiel",
+   "nee": "Werner",
+   "source": "Anash.org, 'L’Chaim: Paltiel – Werner', 13 Apr 2022 (anash.org/lchaim-paltiel-werner/): the groom of Port Washington, NY, the kallah Shani Werner of Detroit/Crown Heights"
+  },
+  {
+   "city": "McKinney",
+   "husband": "Eli Newman",
+   "wife": "Nechama Newman",
+   "nee": "Block",
+   "source": "Anash.org, 'L’Chaim: Newman – Block', 10 Dec 2022 (anash.org/lchaim-newman-block/): the groom of Alexandria, VA, the kallah Nechama Block of Plano, TX"
+  },
+  {
+   "city": "Freedom",
+   "husband": "Yossi Feller",
+   "wife": "Leah Feller",
+   "nee": "Deren",
+   "source": "Anash.org, 'L’Chaim: Feller – Deren', 25 Jun 2019 (anash.org/lchaim-feller-deren/): the groom of West S. Paul, Minnesota, the kallah Leah Deren of Pittsburgh, PA"
+  },
+  {
+   "city": "Studio City",
+   "husband": "Mendel Baitelman",
+   "wife": "Leah Baitelman",
+   "nee": "Harlig",
+   "source": "Anash.org, 'L’Chaim: Baitelman – Harlig', 25 Sep 2019 (anash.org/lchaim-baitelman-harlig/): the groom of Studio City, CA, the kallah Leah Harlig of Upland, CA"
+  },
+  {
+   "city": "Los Angeles",
+   "husband": "Mendy Ceitlin",
+   "wife": "Mushky Ceitlin",
+   "nee": "Korf",
+   "source": "Anash.org, 'L’Chaim: Ceitlin – Korf', 3 Jul 2020 (anash.org/lchaim-ceitlin-korf/): the groom of Montreal, Canada, the kallah Mushky Korf of Los Feliz, CA"
+  },
+  {
+   "city": "Los Angeles",
+   "husband": "Yigal Begun",
+   "wife": "Nechama Begun",
+   "nee": "Wagner",
+   "source": "Anash.org, 'L’Chaim: Begun – Wagner', 17 Dec 2019 (anash.org/lchaim-begun-wagner/): the groom of Cheviot Hills, CA, the kallah Nechama Wagner of Toronto, ON"
+  },
+  {
+   "city": "Seattle",
+   "husband": "Shneur Marasow",
+   "wife": "Rivkah Marasow",
+   "nee": "Posner",
+   "source": "Anash.org, 'L’Chaim: Marasow – Posner', 6 Oct 2019 (anash.org/lchaim-marasow-posner/): the groom of Seattle, Washington, the kallah Rivka Posner of Crown Heights"
+  },
+  {
+   "city": "Fort Wayne",
+   "husband": "Levi Danow",
+   "wife": "Leah Danow",
+   "nee": "Shemtov",
+   "source": "Anash.org, 'L’Chaim: Danow – Shemtov', 22 Jul 2020 (anash.org/lchaim-danow-shemtov/): the groom of Leeds, UK, the kallah Leah Shemtov of Crown Heights"
+  },
+  {
+   "city": "Orange",
+   "husband": "Shalom Cheruff",
+   "wife": "Bracha Cheruff",
+   "nee": "Hecht",
+   "source": "Anash.org, 'L’Chaim: Cheruff – Hecht', 24 Feb 2020 (anash.org/lchaim-cheruff-hecht/): the groom of Skokie, IL, the kallah Bracha Hecht of Orange, CT"
+  },
+  {
+   "city": "Dania Beach",
+   "husband": "Eli Eckstein",
+   "wife": "Mushka Eckstein",
+   "nee": "Butman",
+   "source": "Anash.org, 'L’Chaim: Eckstein – Butman', 21 Dec 2020 (anash.org/lchaim-eckstein-butman/): the groom of Miami, Florida, the kallah Mushka Butman of Crown Heights"
+  },
+  {
+   "city": "Los Angeles",
+   "husband": "Mendel Korf",
+   "wife": "Tonna Korf",
+   "nee": "Pewzner",
+   "source": "Anash.org, 'L’Chaim: Korf – Pewzner', 30 Jun 2020 (anash.org/lchaim-korf-pewzner/): the groom of Los Feliz, CA, the kallah Tonna Pewzner of Harrisburg, PA"
+  },
+  {
+   "city": "Fair Oaks",
+   "husband": "Levi Reizes",
+   "wife": "Chana Reizes",
+   "nee": "Vorst",
+   "source": "Anash.org, 'L’Chaim: Reizes – Vorst', 4 Aug 2020 (anash.org/lchaim-reizes-vorst/): the groom of Crown Heights, the kallah Chana Vorst of Yerres, France"
+  },
+  {
+   "city": "Hale",
+   "husband": "Mendel Chein",
+   "wife": "Rivkah Chein",
+   "nee": "Sternberg",
+   "source": "Anash.org, 'L’Chaim: Chein – Sternberg', 8 Nov 2019 (anash.org/lchaim-chein-sternberg/): the groom of Cheadle, England, the kallah Rivka Sternberg of New London, CT"
+  },
+  {
+   "city": "Vineyard Haven",
+   "husband": "Tzvi Alperowitz",
+   "wife": "Hadassah Alperowitz",
+   "nee": "Spalter",
+   "source": "Anash.org, 'L’Chaim: Alperowitz – Spalter', 29 Jun 2020 (anash.org/lchaim-alporovitz-spalter/): the groom of Bournemouth, England, the kallah Hadassah Spalter of Weston, Florida"
+  },
+  {
+   "city": "Chagrin Falls",
+   "husband": "Shneur Itzinger",
+   "wife": "Simi Itzinger",
+   "nee": "Greenberg",
+   "source": "Anash.org, 'L’Chaim: Itzinger – Greenberg', 28 Jul 2021 (anash.org/lchaim-itzinger-greenberg/): the groom of London, England, the kallah Simi Greenberg of Solon, Ohio"
+  },
+  {
+   "city": "Innisfil",
+   "husband": "Zevi Kaplan",
+   "wife": "Mussy Kaplan",
+   "nee": "Tiechtel",
+   "source": "Anash.org, 'L’Chaim: Kaplan – Tiechtel', 1 Jan 2020 (anash.org/lchaim-kaplan-tiechtel/): the groom of Toronto, Canada, the kallah Mussy Tiechtel of Berlin, Germany"
+  },
+  {
+   "city": "Billings",
+   "husband": "Shaul Shkedi",
+   "wife": "Mushky Shkedi",
+   "nee": "Amar",
+   "source": "Anash.org, 'L’Chaim: Shkedi – Amar', 13 Mar 2020 (anash.org/lchaim-shkedi-amar/): the groom of Pittsburgh, PA, the kallah Mushky Amar of Seine Et Marne, France"
+  },
+  {
+   "city": "Camp Hill",
+   "husband": "Nissen Pewzner",
+   "wife": "Chana Pewzner",
+   "nee": "Kosofsky",
+   "source": "Anash.org, 'L’Chaim: Pewzner – Kosofsky', 22 Feb 2021 (anash.org/lchaim-pewzner-kosofsky/): the groom of Harrisburg, PA, the kallah Chana Kosofsky of Longmeadow, MA"
+  },
+  {
+   "city": "Tiburon",
+   "husband": "Levi Mintz",
+   "wife": "Mirel Mintz",
+   "nee": "Wolvovsky",
+   "source": "Anash.org, 'L’Chaim: Mintz – Wolvovsky', 18 Mar 2021 (anash.org/lchaim-mintz-wolvovsky/): the groom of Crown Heights, the kallah Mirel Wolvovsky of Sonoma County, CA"
+  },
+  {
+   "city": "Ottawa",
+   "husband": "Moshe Caytak",
+   "wife": "Sheina Caytak",
+   "nee": "Amar",
+   "source": "Anash.org, 'L’Chaim: Caytak – Amar', 8 Mar 2021 (anash.org/lchaim-caytak-amar/): the groom of Ottawa, Canada, the kallah Sheina Amar of Pontault-Combault, France"
+  },
+  {
+   "city": "Boca Raton",
+   "husband": "Yosef New",
+   "wife": "Mushka New",
+   "nee": "Kaplan",
+   "source": "Anash.org, 'L’Chaim: New – Kaplan', 8 Jul 2021 (anash.org/lchaim-new-kaplan/): the groom of Boca Raton, FL, the kallah Mushka Kaplan of Franklin Lakes, NJ"
+  },
+  {
+   "city": "New York",
+   "husband": "Meir Lerman",
+   "wife": "Tani Lerman",
+   "nee": "Minkowitz",
+   "source": "Anash.org, 'L’Chaim: Lerman – Minkowitz', 28 Oct 2019 (anash.org/lchaim-lerman-minkowitz/): the groom of Crown Heights, the kallah Tani Minkowitz of Crown Heights"
+  },
+  {
+   "city": "Scottsdale",
+   "husband": "Shmuli Bronstein",
+   "wife": "Mushkie Bronstein",
+   "nee": "Newman",
+   "source": "Anash.org, 'L’Chaim: Bronstein – Newman', 29 Nov 2019 (anash.org/lchaim-bronstein-newman/): the groom of Crown Heights, the kallah Mushkie Newman of Alexandria, Virginia"
+  },
+  {
+   "city": "Phoenix",
+   "husband": "Levi Minsky",
+   "wife": "Chaya Minsky",
+   "nee": "Deitsch",
+   "source": "Anash.org, 'L’Chaim: Minsky – Deitsch', 15 Apr 2021 (anash.org/lchaim-minsky-deitsch/): the groom of Crown Heights, the kallah Chaya Deitsch of Chandler, AZ"
+  },
+  {
+   "city": "Lusaka",
+   "husband": "Mendy Hertzel",
+   "wife": "Rivky Hertzel",
+   "nee": "Greenberg",
+   "source": "Anash.org, 'L’Chaim: Hertzel – Greenberg', 7 Jan 2021 (anash.org/lchaim-hertzel-greenberg/): the groom of Ramat Hagolan, Eretz Yisroel, the kallah Rivky Greenberg of Anchorage, Alaska"
+  },
+  {
+   "city": "Lehi",
+   "husband": "Chaim Zippel",
+   "wife": "Esty Zippel",
+   "nee": "Peles",
+   "source": "Anash.org, 'L’Chaim: Zippel – Peles', 5 Jan 2021 (anash.org/lchaim-zippel-peles/): the groom of Salt Lake City, Utah, the kallah Esty Peles of Crown Heights"
+  },
+  {
+   "city": "Glen Cove",
+   "husband": "Sholom Heber",
+   "wife": "Miriam Heber",
+   "nee": "Wolowik",
+   "source": "Anash.org, 'L’Chaim: Heber – Wolowik', 1 Jun 2021 (anash.org/lchaim-heber-wolowik/): the groom of Brookville, Long Island, the kallah Miriam Wolowik of Baltimore, Maryland"
+  },
+  {
+   "city": "Hilo",
+   "husband": "Yeshaya Rotenberg",
+   "wife": "Hinda Rotenberg",
+   "nee": "Gurary",
+   "source": "Anash.org, 'L’Chaim: Rotenberg – Gurary', 29 Apr 2021 (anash.org/lchaim-rotenberg-gurary/): the groom of Crown Heights, the kallah Hinda Gurary of Montreal, Canada"
+  },
+  {
+   "city": "Phoenix",
+   "husband": "Emanuel Shimonov",
+   "wife": "Miriam Shimonov",
+   "nee": "Melamed",
+   "source": "Anash.org, 'L’Chaim: Shimonov – Melamed', 5 Aug 2021 (anash.org/lchaim-shimonov-melamed/): the groom of Calgary, Canada, the kallah Miriam Melamed of Chicago, IL"
+  },
+  {
+   "city": "Simi Valley",
+   "husband": "Mendel Gurary",
+   "wife": "Nechama Gurary",
+   "nee": "Naparstek",
+   "source": "Anash.org, 'L’Chaim: Gurary – Naparstek', 4 Aug 2021 (anash.org/lchaim-gurary-naparstek/): the groom of Simi Valley, CA, the kallah Nechama Naparstek of Paris, France"
+  },
+  {
+   "city": "Norman",
+   "husband": "Mendel Goldman",
+   "wife": "Basya Goldman",
+   "nee": "Alperowitz",
+   "source": "Anash.org, 'Wedding: Goldman – Alperowitz', 30 Jun 2022 (anash.org/wedding-goldman-alperowitz/): the groom of Oklahoma City, the kallah Bassie Alperowitz of Bournemouth, England"
+  },
+  {
+   "city": "Mount Vernon",
+   "husband": "Shmuel Silver",
+   "wife": "Shevy Silver",
+   "nee": "Weber",
+   "source": "Anash.org, 'Wedding: Silver – Weber', 18 Nov 2021 (anash.org/wedding-silver-weber/): the groom of Boro Park, NY, the kallah Shevy Weber of Pomona, NY"
+  },
+  {
+   "city": "Las Vegas",
+   "husband": "Mendy Schanowitz",
+   "wife": "Chaya Schanowitz",
+   "nee": "Gurevitz",
+   "source": "Anash.org, 'L’Chaim: Schanowitz – Gurevitz', 28 Jan 2022 (anash.org/lchaim-schanowitz-gurevitz/): the groom of Las Vegas, NV, the kallah Chaya Gurevitz of Philadelphia, PA"
+  },
+  {
+   "city": "Lake Zurich",
+   "husband": "Shmuel Kesselman",
+   "wife": "Rivka Kesselman",
+   "nee": "Katz",
+   "source": "Anash.org, 'L’Chaim: Kesselman – Katz', 2 Feb 2022 (anash.org/lchaim-kesselman-katz/): the groom of Oak Park, MI, the kallah Rivkie Katz of Buffalo Grove, IL"
+  },
+  {
+   "city": "Pacific Palisades",
+   "husband": "Avi Cunin",
+   "wife": "Ita Cunin",
+   "nee": "Hertz",
+   "source": "Anash.org, 'L’Chaim: Cunin – Hertz', 1 Sep 2021 (anash.org/lchaim-cunin-hertz/): the groom of Pacific Palisades, California, the kallah Ita Hertz of Chicago, Illinois"
+  },
+  {
+   "city": "Merced",
+   "husband": "Moishe Golomb",
+   "wife": "Chana Golomb",
+   "nee": "Engel",
+   "source": "Anash.org, 'L’Chaim: Golomb – Engel', 25 Mar 2022 (anash.org/lchaim-golomb-engel/): the groom of Crown Heights, the kallah Chana Engel of Montreal, Canada"
+  },
+  {
+   "city": "North Palm Beach",
+   "husband": "Fitzy Barrocas",
+   "wife": "Tova Barrocas",
+   "nee": "Cadaner",
+   "source": "Anash.org, 'Wedding: Barrocas – Cadaner', 5 Sep 2019 (anash.org/wedding-barrocas-cadaner/): the groom of Pittsburgh, PA, the kallah Tova Cadaner of Crown Heights"
+  },
+  {
+   "city": "St. Louis",
+   "husband": "Yankel Oster",
+   "wife": "Chana Oster",
+   "nee": "Jordan",
+   "source": "Anash.org, 'L’Chaim: Oster – Jordan', 22 Mar 2022 (anash.org/lchaim-oster-jordan/): the groom of Pittsburgh, PA, the kallah Chana Jordan of Monsey, NY"
+  },
+  {
+   "city": "Falmouth",
+   "husband": "Mendel Alperowitz",
+   "wife": "Rochel Alperowitz",
+   "nee": "Morozow",
+   "source": "Anash.org, 'L’Chaim: Alperowitz – Morozow', 13 Aug 2019 (anash.org/lchaim-alperowitz-morozow/): the groom of Cape Cod, MA, the kallah Rochel Morozow of Crown Heights"
+  },
+  {
+   "city": "Lubbock",
+   "husband": "Zalman Braun",
+   "wife": "Chana Liba Braun",
+   "nee": "Khusid",
+   "source": "Anash.org, 'L’Chaim: Braun – Khusid', 25 Jul 2022 (anash.org/lchaim-braun-khusid/): the groom of Crown Heights, the kallah Chana Liba Khusid of Detroit, Michigan"
+  },
+  {
+   "city": "Estado de Mexico",
+   "husband": "Sholom Dov Ber Mayzlesh",
+   "wife": "Rivkah Mayzlesh",
+   "nee": "Gurary",
+   "source": "Anash.org, 'L’Chaim: Mayzlesh – Gurary', 9 Jun 2022 (anash.org/lchaim-mayzlesh-gurary/): the groom of Mexico City, the kallah Rivky Gurary of Buffalo, NY"
+  },
+  {
+   "city": "Greenlawn",
+   "husband": "Shmuli Laufer",
+   "wife": "Rivky Laufer",
+   "nee": "Vaisfiche",
+   "source": "Anash.org, 'L’Chaim: Laufer – Vaisfiche', 7 Oct 2021 (anash.org/lchaim-laufer-vaisfiche/): the groom of Providence, RI, the kallah Rivky Vaisfiche of Melville, NY"
+  },
+  {
+   "city": "Jacksonville",
+   "husband": "Kalman Ezagui",
+   "wife": "Miri Ezagui",
+   "nee": "Shanowitz",
+   "source": "Anash.org, 'L’Chaim: Ezagui – Shanowitz', 20 Jan 2023 (anash.org/lchaim-ezagui-shanowitz/): the groom of Palm Beach, FL, the kallah Miri Shanowitz of Crown Heights"
+  },
+  {
+   "city": "Fernandina Beach",
+   "husband": "Levi Katz",
+   "wife": "Mindy Katz",
+   "nee": "Zucker",
+   "source": "Anash.org, 'L’Chaim: Katz – Zucker', 18 May 2023 (anash.org/lchaim-katz-zucker/): the groom of Surfside, FL, the kallah Mindy Zucker of Key West, FL"
+  },
+  {
+   "city": "Fredericksburg",
+   "husband": "Shaya Gourarie",
+   "wife": "Mushky Gourarie",
+   "nee": "Misholovin",
+   "source": "Anash.org, 'L’Chaim: Gourarie – Misholovin', 5 Mar 2020 (anash.org/lchaim-gourarie-misholovin/): the groom of Oak Park, MI, the kallah Mushky Misholovin of West Bloomfield, MI"
+  },
+  {
+   "city": "San Tan Valley",
+   "husband": "Mendel Wolowik",
+   "wife": "Rivky Wolowik",
+   "nee": "Levertov",
+   "source": "Anash.org, 'L’Chaim: Wolowik – Levertov', 5 Jul 2019 (anash.org/lchaim-wolowik-levertov/): the groom of Five Towns, NY, the kallah Rivky Levertov of Santa Fe, NM"
+  },
+  {
+   "city": "Pasadena",
+   "husband": "Mendel Mintz",
+   "wife": "Miriam Mintz",
+   "nee": "Fink",
+   "source": "Anash.org, 'L’Chaim: Mintz – Fink', 3 Mar 2022 (anash.org/lchaim-mintz-fink/): the groom of Crown Heights, the kallah Miriam Fink of Baltimore, MD"
+  },
+  {
+   "city": "Nantucket",
+   "husband": "Levi Alperowitz",
+   "wife": "Roza Alperowitz",
+   "nee": "Junik",
+   "source": "Anash.org, 'L’Chaim: Alperowitz – Junik', 27 Nov 2022 (anash.org/lchaim-alperowitz-junik/): the groom of Cape Cod, MA, the kallah Roza Junik of London, England"
+  },
+  {
+   "city": "Punta Gorda",
+   "husband": "Menachem Mendel Jacobson",
+   "wife": "Malky Jacobson",
+   "nee": "Chein",
+   "source": "Anash.org, 'L’Chaim: Jacobson – Chein', 5 May 2022 (anash.org/lchaim-jacobson-chein/): the groom of Toronto, Ontario, the kallah Malky Chein of Buenos Aires, Argentina"
+  },
+  {
+   "city": "Los Angeles",
+   "husband": "Michoel Zajac",
+   "wife": "Hindy Zajac",
+   "nee": "Geisinsky",
+   "source": "Anash.org, 'L’Chaim: Zajac – Geisinsky', 14 Feb 2022 (anash.org/lchaim-zajac-geisinsky/): the groom of London, England, the kallah Hindy Geisinsky of Five Towns, NY"
+  },
+  {
+   "city": "Brookline",
+   "husband": "Yisroel Posner",
+   "wife": "Zelda Posner",
+   "nee": "Minsky",
+   "source": "Anash.org, 'L’Chaim: Posner – Minsky', 9 Aug 2022 (anash.org/lchaim-posner-minsky/): the groom of Boston, MA, the kallah Zelda Minsky of Crown Heights"
+  },
+  {
+   "city": "Sonoma",
+   "husband": "Mendy Wenger",
+   "wife": "Chaya Wenger",
+   "nee": "Wolvovsky",
+   "source": "Anash.org, 'L’Chaim: Wenger – Wolvovsky', 21 Oct 2022 (anash.org/lchaim-wenger-wolvovsky/): the groom of Montreal, Canada, the kallah Chaya Wolvovsky of Somona, CA"
+  },
+  {
+   "city": "Menlo Park",
+   "husband": "Dovid Geisinsky",
+   "wife": "Esty Geisinsky",
+   "nee": "Levin",
+   "source": "Anash.org, 'L’Chaim: Geisinsky – Levin', 16 Aug 2022 (anash.org/lchaim-geisinsky-levin/): the groom of Crown Heights, the kallah Esty Levin of Palo Alto, CA"
+  },
+  {
+   "city": "Vilamoura",
+   "husband": "Menachem Wagner",
+   "wife": "Chana Wagner",
+   "nee": "Reiter",
+   "source": "Anash.org, 'L’Chaim: Wagner – Reiter', 15 Feb 2022 (anash.org/lchaim-wagner-reiter/): the groom of Johannesburg, SA, the kallah Chana Reiter of Roslyn, NY"
+  },
+  {
+   "city": "Manalapan",
+   "husband": "Mendy Rotenstreich",
+   "wife": "Rivka Rotenstreich",
+   "nee": "Stolik",
+   "source": "Anash.org, 'L’Chaim: Rotenstreich – Stolik', 11 Jan 2023 (anash.org/lchaim-rotenstreich-stolik/): the groom of New York, NY, the kallah Rivka Stolik of Lantana, FL"
+  },
+  {
+   "city": "Weston",
+   "husband": "Mendel Spalter",
+   "wife": "Yehudis Spalter",
+   "nee": "Kaplan",
+   "source": "Anash.org, 'L’Chaim: Spalter – Kaplan', 1 Oct 2021 (anash.org/lchaim-spalter-kaplan/): the groom of Weston, Florida, the kallah Yehudis Kaplan of Crown Heights"
+  },
+  {
+   "city": "Manchester",
+   "husband": "Menachem Mendel Vilenkin",
+   "wife": "Chaya Mushka Vilenkin",
+   "nee": "Chein",
+   "source": "Anash.org, 'L’Chaim: Vilenkin – Chein', 24 May 2023 (anash.org/lchaim-vilenkin-chein/): the groom of Crown Heights, the kallah Mushka Chein of Cheadle, UK"
+  },
+  {
+   "city": "Collingwood",
+   "husband": "Berel Shur",
+   "wife": "Sara Shur",
+   "nee": "Wilhelm",
+   "source": "Anash.org, 'L’Chaim: Shur – Wilhelm', 13 Jan 2020 (anash.org/lchaim-shur-wilhelm/): the groom of Toronto, Ontario, the kallah Sara Wilhelm of Crown Heights"
+  },
+  {
+   "city": "Nir Galim",
+   "husband": "Mendy Laufer",
+   "wife": "Rivka Laufer",
+   "nee": "Rodal",
+   "source": "Anash.org, 'L’Chaim: Laufer – Rodal', 20 Nov 2023 (anash.org/lchaim-laufer-rodal/): the groom of Warwick, RI, the kallah Rivky Rodal of Crown Heights"
+  },
+  {
+   "city": "Charlotte",
+   "husband": "Sholom Ber Pevzner",
+   "wife": "Mushka Pevzner",
+   "nee": "Vorst",
+   "source": "Anash.org, 'L’Chaim: Pevzner – Vorst', 14 Aug 2023 (anash.org/lchaim-pevzner-vorst/): the groom of Paris, France, the kallah Mushka Vorst of Charlotte, North Carolina"
+  },
+  {
+   "city": "Libertyville",
+   "husband": "Levi Krinsky",
+   "wife": "Mushka Krinsky",
+   "nee": "Tenenbaum",
+   "source": "Anash.org, 'L’Chaim: Krinsky – Tenenbaum', 13 Jul 2023 (anash.org/lchaim-krinsky-tenenbaum/): the groom of Vilna, Lithuania, the kallah Mushka Tenenbaum of Gurnee, IL"
+  },
+  {
+   "city": "London",
+   "husband": "Mendel Gurkow",
+   "wife": "Chani Gurkow",
+   "nee": "Shabtay",
+   "source": "Anash.org, 'L’Chaim: Gurkow – Shabtay', 15 Nov 2023 (anash.org/lchaim-gurkow-shabtay/): the groom of London, Ontario, the kallah Chani Shabtay of Sherman Oaks, California"
+  },
+  {
+   "city": "Stellenbosch",
+   "husband": "Chananyah Duthie",
+   "wife": "Eliana Duthie",
+   "nee": "Balazs",
+   "source": "Anash.org, 'L’Chaim: Duthie – Balazs', 22 Feb 2021 (anash.org/lchaim-duthie-balazs/): the groom of Cape Town, South Africa, the kallah Eliana Aviva Balazs of Brooklyn, NY"
+  },
+  {
+   "city": "Schaumburg",
+   "husband": "Menachem Mendel Greenberg",
+   "wife": "Miriam Greenberg",
+   "nee": "Katz",
+   "source": "Anash.org, 'L’Chaim: Greenberg – Katz', 19 Apr 2023 (anash.org/lchaim-greenberg-katz/): the groom of Shanghai, China, the kallah Miriam Katz of Buffalo Grove, IL"
+  },
+  {
+   "city": "Charlottesville",
+   "husband": "Reuvi Mayer",
+   "wife": "Shani Mayer",
+   "nee": "Weber",
+   "source": "Anash.org, 'L’Chaim: Mayer – Weber', 5 Mar 2024 (anash.org/lchaim-mayer-weber/): the groom of Charlottesville, VA, the kallah Shani Weber of Philadelphia, PA"
+  },
+  {
+   "city": "Whistler",
+   "husband": "Schneur Druk",
+   "wife": "Bina Druk",
+   "nee": "Gorman",
+   "source": "Anash.org, 'L’Chaim: Druk – Gorman', 16 Feb 2022 (anash.org/lchaim-druk-gorman/): the groom of Oak Park, MI, the kallah Bina Gorman of Toronto, Canada"
+  },
+  {
+   "city": "San Diego",
+   "husband": "Dovber Uzan",
+   "wife": "Sara Batya Uzan",
+   "nee": "Boudjnah",
+   "source": "Anash.org, 'L’Chaim: Uzan – Boudjnah', 21 Aug 2023 (anash.org/lchaim-uzan-boudjnah/): the groom of Los Angeles, CA, the kallah Batya Boudjnah of San Diego, CA"
+  },
+  {
+   "city": "Budapest",
+   "husband": "Aharon Yitzhak Keszler",
+   "wife": "Shaindel Keszler",
+   "nee": "Orenstein",
+   "source": "Anash.org, 'Wedding: Keszler – Orenstein', 27 Aug 2021 (anash.org/wedding-keszler-orenstein/): the groom of Budapest, Hungary, the kallah Shaindel Orenstein of Crown Heights"
+  },
+  {
+   "city": "Truckee",
+   "husband": "Chaim Kudan",
+   "wife": "Bassi Kudan",
+   "nee": "Cunin",
+   "source": "Anash.org, 'L’Chaim: Kudan – Cunin', 20 Dec 2023 (anash.org/lchaim-kudan-cunin/): the groom of Albany, NY, the kallah Bassi Cunin of Reno, Nevada"
+  },
+  {
+   "city": "Burlingame",
+   "husband": "Mendel Tuller",
+   "wife": "Chana Tuller",
+   "nee": "Marcus",
+   "source": "Anash.org, 'L’Chaim: Tuller – Marcus', 21 Dec 2022 (anash.org/lchaim-tuller-marcus/): the groom of North Holywood, CA, the kallah Chana Marcus of S. Mateo, CA"
+  },
+  {
+   "city": "Cincinnati",
+   "husband": "Levik Gourarie",
+   "wife": "Mushky Gourarie",
+   "nee": "Ezagui",
+   "source": "Anash.org, 'L’Chaim: Gourarie – Ezagui', 29 Sep 2022 (anash.org/lchaim-gourarie-ezagui/): the groom of Oak Park, MI, the kallah Mushky Ezagui of Montreal, Canada"
+  },
+  {
+   "city": "Beverly Hills",
+   "husband": "Moishy Serebryanski",
+   "wife": "Miriam Maryasha Serebryanski",
+   "nee": "Liberow",
+   "source": "Anash.org, 'L’Chaim: Serebryanski – Liberow', 22 Sep 2022 (anash.org/lchaim-serebryanski-liberow/): the groom of Toronto, Ontario, the kallah Miriam Maryasha Liberow of Boca Raton, FL"
+  },
+  {
+   "city": "Roselle park",
+   "husband": "Menachem Mendel Gurary",
+   "wife": "Zissel Gurary",
+   "nee": "Tenenbaum",
+   "source": "Anash.org, 'L’Chaim: Gurary – Tenenbaum', 8 Feb 2023 (anash.org/lchaim-gurary-tenenbaum/): the groom of Montreal, Canada, the kallah Zissel Tenenbaum of Morristown, NJ"
+  },
+  {
+   "city": "Margate",
+   "husband": "Mendel Denburg",
+   "wife": "Chaya Denburg",
+   "nee": "Barber",
+   "source": "Anash.org, 'L’Chaim: Denburg – Barber', 22 Nov 2023 (anash.org/lchaim-denburg-barber/): the groom of Coral Springs, FL, the kallah Chaya Barber of Crown Heights"
+  },
+  {
+   "city": "Bologna",
+   "husband": "Levi Braun",
+   "wife": "Menucha Braun",
+   "nee": "Kalmenson",
+   "source": "Anash.org, 'Wedding: Braun – Kalmenson', 13 Nov 2024 (anash.org/wedding-braun-kalmenson/): the groom of Crown Heights rov Harav Yosef Braun, the kallah Menucha Kalmenson of Aubervilliers, France, was"
+  },
+  {
+   "city": "Montanita",
+   "husband": "Yossi Hus",
+   "wife": "Henny Hus",
+   "nee": "Simon",
+   "source": "Anash.org, 'L’Chaim: Hus – Simon', 24 Jan 2023 (anash.org/lchaim-hus-simon/): the groom of Montreal, Canada, the kallah Henny Simon of Crown Heights"
+  },
+  {
+   "city": "Wadalba",
+   "husband": "Nosson Kornhauser",
+   "wife": "Bluma Kornhauser",
+   "nee": "Moss",
+   "source": "Anash.org, 'L’Chaim: Kornhauser – Moss', 31 Jan 2024 (anash.org/lchaim-kornhauser-moss/): the groom of Melbourne, Australia, the kallah Bluma Moss of Sydney, Australia"
+  },
+  {
+   "city": "Eden Prairie",
+   "husband": "Schneur Matusof",
+   "wife": "Sheina Matusof",
+   "nee": "Golomb",
+   "source": "Anash.org, 'L’Chaim: Matusof – Golomb', 4 Mar 2021 (anash.org/lchaim-matusof-golomb/): the groom of Madison, WI, the kallah Sheina Golomb of Sheffield, UK"
+  },
+  {
+   "city": "Golden",
+   "husband": "Yosef Stevenson",
+   "wife": "Basya Stevenson",
+   "nee": "Hans",
+   "source": "Anash.org, 'L’Chaim: Stevenson – Hans', 20 Aug 2021 (anash.org/lchaim-stevenson-hans/): the groom of Atlanta, GA, the kallah Basya Hans of Miami/New York"
+  },
+  {
+   "city": "Williamsville",
+   "husband": "Dovid Labkowski",
+   "wife": "Chayale Labkowski",
+   "nee": "Ashkenazi",
+   "source": "Anash.org, 'L’Chaim: Labkowski – Ashkenazi', 10 Aug 2020 (anash.org/lchaim-labkowski-ashkenazi/): the groom of Buffalo, NY, the kallah Chaya’le Ashkenazi of Yekaterinburg, Russia"
+  },
+  {
+   "city": "Mazatlán",
+   "husband": "Chaim Raitport",
+   "wife": "Tzirl Raitport",
+   "nee": "Reznik",
+   "source": "Anash.org, 'L’Chaim: Raitport – Reznik', 23 Jan 2024 (anash.org/lchaim-raitport-reznik/): the groom of Johannesburg, South Africa, the kallah Tzirl Reznik of Toronto, Canada"
   }
  ]
 }

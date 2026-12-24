@@ -216,6 +216,30 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
 
 ## ▶ Dec 22: wives' maiden names, the head shluchim pilot and every other couple found (LIVE)
 
+- **Dec 23: 159 more from Anash.org's L'Chaim and wedding posts (330 wives in all, 363 listings with née).** Owner: "start
+  doing more maiden name research ... For the last whatever years, it should be very easy. Just from like COL Live".
+  What the sites hold: Anash.org's Simchas category (WP API `posts?categories=7`, through Firecrawl since plain fetches
+  get 403) has 1,165 posts, Apr 2019 to Nov 2024 only, each "The L'Chaim of [groom] of [place] and [kallah] of [place]".
+  COLlive's L'Chaim category (`categories=46`) has about 4,300 posts, 2010 to now, but only the two surnames in the title
+  and photos (no first names), so it isn't used yet. CrownHeights.info has almost none. A test on 30 random couples
+  whose house opened since 2012 found 3 on Anash: most married before 2019.
+  Kept: groom's first and last name and the kallah's first name all match a couple on the map (nicknames matched:
+  Mushky/Mushka/Mussie, Mendy/Mendel, Yossi/Yosef ...), surname from the post title, and at least one of: her or his
+  hometown is the house's city or state (103), the house or his start there is after the wedding (founding-years.json),
+  or no other man of his name on the map and no other groom of his name in the posts. The `source` quotes the post.
+  Left out: Sacramento's Mendy and Dinie Cohen (founded it in 1994; the 2022 Mendy Cohen–Dina Stern is another couple),
+  Markham's Sholom Ber and Itta Plotkin (there since 1985; a 2024 Sholom Ber Plotkin married an Itta Gopin), UCR's
+  Mendel Kleyman (there since 2005; a 2022 Mendel Kleyman married a Chani Paul), Pisac's Tzikvashvilis (there by 2022,
+  JTA; the post is a June 2023 wedding), Metairie's Mendel and Chaya Mushka Ceitlin (the 2020 Ceitlin–Korf post is
+  Silverlake's Mendy and Mushky; the kallah is from Los Feliz). Held back, another man of the name could be meant:
+  Basking Ridge's Mendel Shemtov (Minkowicz?), Recoleta's Mendy Hendel (Rodal?), Oberlin's Yisroel Pinson (Wolfe?),
+  West Davie's Mendel Spalter (Brikman?), Panama's Mendel Chein (Banon?), Gateshead's Moshe Gurary (Gansburg?).
+  Same names, two couples: Chabadpedia's Mendy and Chaya Greenberg (née Altein) and the 2024 Anash Greenberg–Hecht.
+  Not done yet: Hebrew sites (COL, ChabadInfo engagement posts) for the Israeli couples; COLlive's surname pairs for
+  rare surnames; couples married before 2019 need Chabadpedia, obituaries ("daughter of") or New Shluchim posts.
+  Anash's page 2 at per_page=100 comes back broken (use 50 or 25); one slice of about 25 posts (mid 2023) wasn't read.
+  Scratch (post dump, matcher) was in the session's scratchpad, not kept.
+
 Owner: "Also I wanna at some point do maiden name research so like I wanna add nee to shlucha's", then "do the maiden
 name pilot on the head shluchim's wives". `data/maiden-names.json` (`wives`: husband and wife exactly as listed,
 `nee`, `neeHe`, `father`, `source`); the build marks her at every center where both are listed, and the card and the
@@ -257,8 +281,8 @@ picked up the wrong women (Colorado "Avigail" from Cape Town, Maryland "Batya" f
   Sholom Avtzon (Suffield; the article's Avtzon is a Crown Heights historian), Mendel Gordon (London). Men whose
   father-in-law's list gives no wife's name ("חתנו, הרב Y") aren't added yet: about 40, e.g. London's Yitzchok Hertz
   (née Wilhelm), Miami's Bentzion Korf (née Butman).
-  This pass also found two more listed wives: Monaco's Chani Matusof (née Raskin) and Rivkah Groner (above). **Totals:
-  171 wives, 199 listings with née, 52 of them wives added.**
+  This pass also found two more listed wives: Monaco's Chani Matusof (née Raskin) and Rivkah Groner (above). **Totals then:
+  171 wives, 199 listings with née, 52 of them wives added** (330 and 363 after Dec 23, above).
 - **Map data that looks wrong, found on the way:** DC's Levi Shemtov's wife is Nechama on chabad.org and Chana on
   Chabadpedia (same woman, née Feldman).
 - **Not found / not sure (left out):** Tennessee Klein (a Levi Yitzchak Klein married a Goldberg; maybe another man),
