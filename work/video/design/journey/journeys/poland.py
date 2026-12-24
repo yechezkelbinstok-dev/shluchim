@@ -74,7 +74,7 @@ JOURNEY = {
  # (the map's regions, VOLHYNIA and PODOLIA, left off: at the trip of 1933 VOLHYNIA's A stood on the Soviet border, and a little
  #  west it met NAZI-OCCUPIED POLAND in 1939 and was left off anyway)
  'labels_hide': ['UNITED STATES', 'CANADA', 'LATVIA', 'LITHUANIA', 'SWEDEN', 'ESTONIA', 'GERMANY', 'POLAND', 'SOVIET UNION',
-                 'VOLHYNIA', 'PODOLIA'],
+                 'VOLYN', 'PODOLYE'],
  # (Germany named so until the eve of the war, then Nazi Germany (the owner, Dec 13), the change off the picture; Poland until
  # Warsaw falls, then Nazi-occupied Poland, as pl1939)
  # (GERMANY, POLAND and SOVIET UNION where rr1930 leaves them, at the foot of its last picture, in the middle of the part of

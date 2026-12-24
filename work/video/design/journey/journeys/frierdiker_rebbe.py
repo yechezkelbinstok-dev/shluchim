@@ -188,7 +188,7 @@ JOURNEY = {
  'towns_hide': ['Stockholm', 'Mitau'],
  # (the map's own names are those of 1815 and of its regions: none of them stands in the 1920s)
  'labels_small': ['CZECHOSLOVAKIA'],
- 'labels_hide': ['RUSSIAN EMPIRE', 'PRUSSIA', 'AUSTRIA', 'LITHUANIA', 'WHITE RUSSIA', 'COURLAND', 'VOLHYNIA', 'PODOLIA', 'UKRAINE', 'GALICIA'],
+ 'labels_hide': ['RUSSIAN EMPIRE', 'PRUSSIA', 'AUSTRIA', 'LITHUANIA', 'WHITE RUSSIA', 'COURLAND', 'VOLYN', 'PODOLYE', 'UKRAINE', 'GALICIA'],
  # (the countries' names, each clear of his routes; SOVIET UNION moved only while it is off the picture, to the middle of the Soviet land
  #  each view shows: east of the 1924 line, north of the Kostroma line, east of the line to Riga, and in White Russia)
  # (the owner, Dec 18, saw the name go by "almost out of frame" before the expulsion: it moves once now, while the whole glide is

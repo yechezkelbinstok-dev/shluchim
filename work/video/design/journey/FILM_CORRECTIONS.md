@@ -607,3 +607,7 @@ The drawing of the new Part 3 copy was stopped at 16:29 UTC (a quarter done): th
 266. (Dec 24 2026, on a still of France in October 1940) "Wow, you're a genius. Let's just go ahead and make a literal Nazi-occupied place look blue like it's a normal country."
      -> Occupied France was a pale blue-green like any land. The Nazi color must be seen for what it is: Germany and all it occupies one dark family, on every map where it shows (Poland, Denmark, Norway, Belgium, Holland, Luxembourg, France), Vichy near it. Never a pretty blue.
      (Same day, on the charcoal stills of France, October and July 1940: "I think maybe now it's excessively dark no? Or am I wrong?" -> all three shades lifted.)
+
+267. (Dec 24 2026) "Volyn not volozhyna come on man you screwed up with the spelling also the p starting region you have to do it how it was spelled by the Rebbeim"
+     -> Volhynia is "Volyn" everywhere; the region beginning with P (Podolia) by the Rebbeim's own spelling (their seforim: to be looked up, not guessed); every other region's name too.
+     Looked up: the Alter Rebbe, Igros Kodesh letter 103, writes "ופאדאלייע ורוב מדינות וואלין" -> VOLYN and PODOLYE. Changed in labels.py and flight1812/labels.py (the old maps); the film as it is now writes neither (countries.py has only countries, LITHUANIA and UKRAINE).

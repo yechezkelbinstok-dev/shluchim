@@ -13,8 +13,8 @@ L = {
  'w1812':        [(38.6, 53.0, 'RUSSIAN EMPIRE', 'c'), (21.6, 52.2, 'DUCHY OF WARSAW', 'c'), (21.4, 54.35, 'PRUSSIA', 'c'), (23.4, 49.85, 'AUSTRIAN EMPIRE', 'c')],
  'p2_1915':       [(38.5, 53.2, 'RUSSIAN EMPIRE', 'c'), (21.4, 54.35, 'GERMAN EMPIRE', 'c'), (21.2, 48.75, 'AUSTRIA-HUNGARY', 'c')],
 }
-REGIONS = [(24.6, 55.35, 'LITHUANIA', 0), (28.7, 54.05, 'WHITE RUSSIA', 0), (23.0, 56.72, 'COURLAND', 0), (26.3, 50.85, 'VOLHYNIA', 0),
-           (27.8, 48.95, 'PODOLIA', 0), (33.4, 50.45, 'UKRAINE', 0), (24.2, 49.6, 'GALICIA', 1772)]
+REGIONS = [(24.6, 55.35, 'LITHUANIA', 0), (28.7, 54.05, 'WHITE RUSSIA', 0), (23.0, 56.72, 'COURLAND', 0), (26.3, 50.85, 'VOLYN', 0),
+           (27.8, 48.95, 'PODOLYE', 0), (33.4, 50.45, 'UKRAINE', 0), (24.2, 49.6, 'GALICIA', 1772)]
 SPECS = {s['name']: s for s in json.load(open('frames.json'))}
 for n in sys.argv[1:]:
     s = SPECS[n]; T = Transformer.from_crs('EPSG:4326', s['proj'], always_xy=True); xc, yc = T.transform(*s['center']); k = s['k'] / 1000
