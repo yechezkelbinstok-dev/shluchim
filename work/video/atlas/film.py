@@ -1,6 +1,6 @@
 # A piece of the film on the new map: the camera, route, dates and captions of a journey clip (journey.py's JSON), everything drawn afresh a frame.
 #   python3 film.py CLIP FRAME OUT.png [FRAME OUT.png ...]
-import sys, os, json, math, pickle, datetime, numpy as np, cv2; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import sys, os, re, json, math, pickle, datetime, numpy as np, cv2; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import skia, atlas as at, prep_common as pc, countries as co, borders as bo
 from pyproj import Transformer
 J = at.D + '/../jw/design/'; INK, ROUTE = skia.Color(33, 29, 26), skia.Color(158, 44, 36); FD = J + 'fonts/plex/'
@@ -55,9 +55,29 @@ PLACE = {'Teveria': (35.541, 32.7885)}                                 # where t
 THROUGH = {'mitteler_rebbe': {7: (8, 31.89, 51.05), 1: (8, 31.89, 51.05)}}   # Homel - Haditch and Haditch - Shklov go through Niezhin itself
 FRONTS = {'alter_rebbe': ['1812'], 'rashab': ['1915'], 'poland': ['1939'], 'france': ['1940']}
 NONAME = {'Brindisi', 'Le Havre'}                                      # only where he changed ships: no name (the owner)
-SMALL = {'Alexandria'}
+SMALL = {'Alexandria'}; PUSH_N = 90
+SHIPS = ('Serpa Pinto', 'Drottningholm', 'Île de France', 'Ile de France', 'Mauretania')
 # towns of Eretz Yisroel he did not stop in, so the map there is not bare
 YISROEL = [('Chaifa', 34.992, 32.815), ('Akko', 35.076, 32.925), ('Shechem', 35.262, 32.221), ('Yericho', 35.455, 31.857), ('Aza', 34.462, 31.504), ('Be’er Sheva', 34.791, 31.243), ('Beis She’an', 35.499, 32.497)]
+def unhook(P, d, keep=None, ratio=.45, most=45.):
+    """a road without its hairpins: where it runs off to a place and comes back beside itself, straight on (both ways the same line).
+    keep: towns on the map; a line that goes into one of them and out again stays"""
+    P, d = np.asarray(P, float), np.asarray(d, float)
+    for _ in range(12):
+        q = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]
+        if len(P) < 5 or q[-1] < 12: break
+        u = np.linspace(0, q[-1], max(8, int(q[-1] / .5))); X = np.stack([np.interp(u, q, P[:, 0]), np.interp(u, q, P[:, 1])], 1); h = u[1]; best = None
+        for n in range(int(4 / h), min(len(u) - 1, int(most / h)), max(1, int(.5 / h))):
+            e = np.hypot(*(X[n:] - X[:-n]).T); m = e < ratio * n * h
+            if m.any() and keep is not None:                           # (the far end of the hook, and is it a town?)
+                for i in np.nonzero(m)[0]:
+                    c = X[i:i + n + 1]; z = c[int(np.argmax(np.hypot(*(c - (c[0] + c[-1]) / 2).T)))]; m[i] = np.hypot(*(keep - z).T).min() > 4
+            if m.any(): i = int(np.argmin(np.where(m, e, 9e9))); gain = n * h - e[i]; best = max(best or (0,), (gain, i, n))
+        if best is None or best[0] < 2.5: break
+        i, j = best[1], best[1] + best[2]; r = int(3 / h); i, j = max(0, i - r), min(len(u) - 1, j + r); a, b = X[i], X[j]; L = np.hypot(*(b - a)) * .4; t0, t1 = X[i] - X[max(0, i - 3)], X[min(len(u) - 1, j + 3)] - X[j]
+        t0, t1 = (v / max(1e-6, np.hypot(*v)) * L for v in (t0, t1)); w = np.linspace(0, 1, 16)[:, None]; C = (1 - w) ** 3 * a + 3 * w * (1 - w) ** 2 * (a + t0) + 3 * w * w * (1 - w) * (b - t1) + w ** 3 * b
+        k0, k1 = q < u[i], q > u[j]; P = np.vstack([P[k0], C, P[k1]]); d = np.r_[d[k0], np.interp(u[i] + (u[j] - u[i]) * w[:, 0], q, d), d[k1]]
+    return P, d
 class Film:
     def spot(s, p): return np.array(pc.ll2(*PLACE[p['name']], s.area), float).ravel() if p['name'] in PLACE else s.km(p['xy'])[0]
     def __init__(s, clip, area=None):
@@ -68,7 +88,7 @@ class Film:
             P = np.asarray(P, float).reshape(-1, 2); X, Y = (P[:, 0] - W / 2) / s.k * 1000 + x0, y0 - (P[:, 1] - H / 2) / s.k * 1000
             if same: return np.stack([X / 1000, -Y / 1000], 1)
             lo, la = I.transform(X, Y); return np.stack(pc.ll2(lo, la, area), 1)
-        s.km = km; s.path = km(C['path']); s.pd = np.array(C['pathd']); s.cam = np.array([(c + [0])[:4] if len(c) < 4 else c[:4] for c in C['frames']['cam']], float); s.ck = km(s.cam[:, :2]); s.sc = s.cam[:, 2] * s.k; s.date = np.array(C['frames']['date'], np.int64); s.dist = np.array(C['frames']['dist'], float); s.clip = clip; s.rides(); s.pace()
+        s.km = km; s.path = km(C['path']); s.pd = np.array(C['pathd']); s.cam = np.array([(c + [0])[:4] if len(c) < 4 else c[:4] for c in C['frames']['cam']], float); s.ck = km(s.cam[:, :2]); s.sc = s.cam[:, 2] * s.k; s.date = np.array(C['frames']['date'], np.int64); s.dist = np.array(C['frames']['dist'], float); s.clip = clip
         s.S = json.load(open(f'{at.D}/{area}/states/states.json')); s.S0 = np.array([np.datetime64(a, 'ms').astype(np.int64) for a, _, _ in s.S], float); s._st = {}; s._own = {}; s._cap, s._w = {}, {}
         ren = C.get('rename') or {}; tier = C.get('town_tier') or {}; seen = set(); s.T = []
         for p in C.get('places') or []: s.T.append((ren.get(p['name'], p['name']), *s.spot(p), 'town' if p['name'] in SMALL else 'place', p)); seen.add(ren.get(p['name'], p['name']))
@@ -76,10 +96,12 @@ class Film:
             n = ren.get(n, n)
             if n not in seen and n not in NONAME: seen.add(n); s.T.append((n, *km([x, y])[0], tier.get(n, 'town' if n in ('Vilna', 'Warsaw', 'Kiev') else 'town'), r))
         if area == 'west': s.T += [(n, *pc.ll2(lo, la, area), 'town', 6) for n, lo, la in YISROEL if n not in seen]
+        s.rides(); s.pace()
         s.N = [(a, b, t, *pc.ll2(lo, la, area), sz, ls) for a, b, t, lo, la, sz, ls in co.NAMES];
         s.vis2 = [(g['fa'], g['fb'], *P) for o in s.C.get('others') or [] for g in o['segs'] if g['fb'] > g['fa'] for P in (g['pts'][0], g['pts'][-1])]
         f_ = f'{at.D}/{area}/tchum.pkl'; s.tch = [(np.datetime64(q, 'ms').astype(np.int64), {k: at.path(v) for k, v in r.items()}) for q, r in pickle.load(open(f_, 'rb'))] if os.path.exists(f_) else []; s.tch += [(np.datetime64('1915-08-19', 'ms').astype(np.int64), None)] if s.tch else []
         import fronts as fr; s.fronts = [fr.Front(w, s.date) for w in FRONTS.get(clip, [])]
+        import push; s.push = [q for q in (push.Push(s, d, w) for d, w in (co.PUSH if area == 'east' else ())) if q.f0 < 10 ** 8 and q.R]
         t0 = __import__('time').time(); s.plan(); print('names planned', round(__import__('time').time() - t0, 1), flush=True)
     PACE, SEA, PAN = 240, 480, 300                                     # px a second on the picture: his dot on land, his dot over the ocean, the camera by itself
     def rides(s):
@@ -105,6 +127,7 @@ class Film:
                 q = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]; L = q[-1]
                 for v, u in ((e[0], q), (e[1], L - q)): w = min(max(4., 7 * np.hypot(*v)), L * .5); x = np.clip(1 - u / w, 0, 1); P = P + np.outer(x * x * (3 - 2 * x), v)
                 q = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]; old, od = P, g['d0'] + q / q[-1] * (g['d1'] - g['d0'])
+            if g.get('mode') in ('wagon', 'road', 'rail') and not (s.area == 'west' and (np.abs(old - pc.ll2(33.5, 31.3, 'west')) < 420).all(1).any()): old, od = unhook(old, od, np.array([t[1:3] for t in s.T], float), ratio=.45 if k not in R else .28)
             path.append(old); pd.append(od)
         if path: s.path, s.pd = np.concatenate(path), np.concatenate(pd)
         import glob; Q = [np.stack(pc.ll2(*np.array(json.load(open(p)), float).T, s.area), 1) for p in sorted(glob.glob(f'{at.D}/rides/*.json'))]
@@ -143,7 +166,61 @@ class Film:
             for q in [o, *o['segs']]:
                 for k in ('f0', 'f1', 'fa', 'fb', 'l1'):
                     if k in q: q[k] = to(q[k])
-        s.to = to; s.trips()
+        s.to = to; s.trips(); s.days(n)
+    def days(s, n):
+        """the two lines of the date on every frame (settled Dec 15): the full date only in the clip's stretches ('full_dates'), months where the days are not known, else the year alone;
+        a day changes once (the evening, already the next Hebrew day, shows the next day whole); a stretch begins and ends on a day that stays up"""
+        C = s.C; N = len(s.date); D = s.date.astype(np.int64); M = lambda d: int(np.datetime64(d, 'ms').astype(np.int64)); D = np.minimum(D, M(C['stop_date'])) if C.get('stop_date') else D
+        eve = np.zeros(n, bool)
+        for a, b in C['frames'].get('heve') or []: eve[a:b] = True
+        eve = eve[np.clip(np.round(s.f_old).astype(int), 0, n - 1)] & (D == s.date) & (D % 86400000 > 43200000); w = np.r_[0, np.nonzero(np.diff(D // 86400000))[0] + 1, N]
+        for a, b in zip(w[:-1], w[1:]): eve[a:b] = np.maximum.accumulate(eve[a:b])          # (once evening, evening till midnight)
+        mo = C.get('month_only') or []; mo = [] if not mo else mo if isinstance(mo[0], list) else [mo]
+        full = np.ones(N, bool) if not C.get('full_dates') else np.zeros(N, bool); vag = np.zeros(N, bool)
+        for a, b in C.get('full_dates') or []: full |= (D >= M(a)) & (D < M(b))
+        for a, b in mo: q = (D >= M(a)) & (D < M(b)); vag |= q; full |= q
+        def line(h, d, k):
+            dd, m, y = heb(int(h)); e = datetime.date(1970, 1, 1) + datetime.timedelta(days=int(d) // 86400000)
+            return (gem(y % 1000), str(e.year), 'y') if k == 'y' else (f'{m} {gem(y % 1000)}', f'{MO[e.month - 1]} {e.year}', 'm') if k == 'm' else (f'{gem(dd)} {m} {gem(y % 1000)}', f'{e.day} {MO[e.month - 1]} {e.year}', 'd')
+        # (days that would fly by, each up for under a quarter of a second: their month)
+        q = np.r_[0, np.nonzero(np.diff(D // 86400000))[0] + 1, N]; quick = (np.diff(q) < 16) & (full & ~vag)[q[:-1]]; e = np.diff(np.r_[0, quick.astype(int), 0])
+        for a, b in zip(np.nonzero(e == 1)[0], np.nonzero(e == -1)[0]):
+            if q[b] - q[a] >= 60: vag[q[a]:q[b]] = True
+            elif b < len(q) - 1: D[q[a]:q[b]] = D[q[b]]; eve[q[a]:q[b]] = eve[q[b]]                       # (a few days gone in under a second: straight on to the day he stops at)
+        k = np.where(full, np.where(vag, 1, 2), 0); q = np.r_[0, np.nonzero(np.diff(k))[0] + 1, N]           # (a full day or a month that would show for under half a second between others: as its neighbour)
+        for a, b in zip(q[1:-2], q[2:-1]):
+            if b - a < 30 and k[a]: k[a:b] = k[a - 1] if k[a - 1] else k[b]
+        full, vag = k > 0, k == 1
+        mem = {}; S = []
+        for h, d, f, v in zip((D + eve * 86400000) // 86400000, D // 86400000, full, vag):
+            k = (h, d, 'y' if not f else 'm' if v else 'd')
+            if k not in mem: mem[k] = line(k[0] * 86400000, k[1] * 86400000, k[2])
+            S.append(mem[k])
+        def runs():
+            R = []
+            for f, q in enumerate(S):
+                if R and R[-1][0][:2] == q[:2]: R[-1][2] = f + 1
+                else: R.append([q, f, f + 1])
+            return R
+        def put(r, q): S[r[1]:r[2]] = [q] * (r[2] - r[1])
+        R = runs(); i = 1
+        while i + 1 < len(R):
+            p, r, q = R[i - 1][0], R[i], R[i + 1][0]; L = r[2] - r[1]
+            if r[0][2] != 'y' and q[2] == r[0][2]:
+                if (L < 45 and eve[r[1]] and r[0][0] == q[0]) if r[0][2] == 'd' else L < 12 and ((r[0][0] == q[0] and r[0][1] == p[1]) or (r[0][1] == q[1] and r[0][0] == p[0])): put(r, q); i += 1
+                elif r[0][2] == 'd' and L < 45 and eve[r[1]] and p[1] == r[0][1]: put(r, p)                    # (the evening before a jump of some days: no change)
+            i += 1
+        R = runs(); i = 0
+        while i < len(R):
+            if R[i][0][2] != 'd' or (i and R[i - 1][0][2] == 'd'): i += 1; continue
+            j = i
+            while j + 1 < len(R) and R[j + 1][0][2] == 'd': j += 1
+            a, cut = i, 0
+            while a < j and i > 0 and R[a][2] - R[a][1] < 60 and cut + R[a][2] - R[a][1] <= 90: cut += R[a][2] - R[a][1]; put(R[a], R[i - 1][0]); a += 1
+            b, cut = j, 0
+            while b > a and j + 1 < len(R) and R[b][2] - R[b][1] < 60 and cut + R[b][2] - R[b][1] <= 90: cut += R[b][2] - R[b][1]; put(R[b], R[j + 1][0]); b -= 1
+            i = j + 1
+        s.DS = S
     REST, HOLD, GO = 100, 75, 45                                       # frames: a halt shorter than REST does not end a trip; a trip's line stays HOLD after he arrives, and is gone GO later
     def trips(s):
         """[first d, last d, frame it starts to go]: the legs he does in one go keep one line"""
@@ -271,13 +348,19 @@ class Film:
                 for r, k in ((8.6, skia.Color(251, 249, 244)), (6.3, skia.Color(*[int(col[i:i + 2], 16) for i in (1, 3, 5)]) if col else ROUTE), (2.3, skia.Color(251, 249, 244))): c.drawCircle(X, Y, r, skia.Paint(AntiAlias=True, Color=skia.ColorSetA(k, int(255 * a))))
             X, Y = scr(here); col = next((g.get('col') for g in reversed(C['legs']) if g['d0'] < d), None)   # (a grey way keeps its grey dot at its end too)
             for r, col in ((9.5, skia.Color(251, 249, 244)), (7, skia.Color(*[int(col[i:i + 2], 16) for i in (1, 3, 5)]) if col else ROUTE), (2.6, skia.Color(251, 249, 244))): c.drawCircle(X, Y, r, skia.Paint(AntiAlias=True, Color=col))
-            dd, mo, hy = heb(ms); D_ = datetime.date(1970, 1, 1) + datetime.timedelta(days=ms // 86400000); mv = C.get('month_only') or []; vague = any(np.datetime64(a) <= np.datetime64(ms, 'ms') < np.datetime64(b) for a, b in (mv if mv and isinstance(mv[0], list) else [mv] if mv else []))
-            text(c, (f'{mo} ' if vague else f'{gem(dd)} {mo} ') + gem(hy % 1000), 64, 108, 'h', 64, INK, 1, 0, 'l', .9, 12); text(c, (f'{MO[D_.month - 1]} ' if vague else f'{D_.day} {MO[D_.month - 1]} ') + str(D_.year), 66, 156, 'r', 30, skia.ColorSetARGB(215, 33, 29, 26), 1, 0, 'l', .95, 12)
+            text(c, s.DS[f][0], 64, 108, 'h', 64, INK, 1, 0, 'l', .9, 12); text(c, s.DS[f][1], 66, 156, 'r', 30, skia.ColorSetARGB(215, 33, 29, 26), 1, 0, 'l', .95, 12)
             if cap:
                 al = ease((f - cap['f0']) / 30) * ease((cap['f1'] - f) / 30); L = s.caps(cap)[1]
-                for j, l in enumerate(L): text(c, l, W / 2, H - 64 - (len(L) - 1 - j) * 56, 'm', 42, INK, al, 0, 'c', .94, 13)
+                for j, l in enumerate(L):                              # (a ship's name in italics)
+                    q = [w for w in re.split('(' + '|'.join(SHIPS) + ')', l) if w]; x = W / 2 - sum(width(w, 'i' if w in SHIPS else 'm', 42) for w in q) / 2
+                    for w in q: k = 'i' if w in SHIPS else 'm'; text(c, w, x, H - 64 - (len(L) - 1 - j) * 56, k, 42, INK, al, 0, 'l', .94, 13); x += width(w, k, 42)
         fr = [(col, p, s.whole(over, x.on, sc), dk, al) for x in s.fronts for col, p, over, dk, al in x.at(f)]
         q = s.date[np.clip(np.arange(f - 24, f + 25, 2), 0, len(s.date) - 1)]; n, k = np.unique(np.searchsorted(s.S0, q, 'right') - 1, return_counts=True); mix = [(m / 25, *s.state(s.S[max(0, i)][0], sc)) for i, m in zip(n, k)]   # (when borders change, the old give way to the new over most of a second)
+        for p in s.push:
+            q = p.at(f)
+            if q: return s.a.frame(lo, la, sc, (), None, rot, W, H, over, fronts=fr, mix=[(1, *s.state(p.old, sc))], push=(q, *s.state(p.new, sc)))[0]
+            if f >= p.f0 - 26 and f < p.f0: mix = [(1, *s.state(p.old, sc))]
+            elif p.f0 + PUSH_N <= f < p.f0 + PUSH_N + 26: mix = [(1, *s.state(p.new, sc))]
         return s.a.frame(lo, la, sc, (), None, rot, W, H, over, fronts=fr, mix=mix)[0]
 if __name__ == '__main__':
     import time; t = time.time(); F = Film(sys.argv[1]); print('ready', round(time.time() - t, 1), flush=True)

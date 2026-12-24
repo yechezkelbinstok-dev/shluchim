@@ -107,7 +107,7 @@ if __name__ == '__main__':
             key = tuple(i for i, _ in ids if i in big)
             if key == last: J[-1][1] = b; continue
             last = key; J.append([a, b, a]); S_.append((a, a, ids))
-        print(len(S_), 'dates', flush=True); json.dump(J, open(f'{OUT}/states.json', 'w'))
+        print(len(S_), 'dates', flush=True); json.dump(co.when(J, AREA), open(f'{OUT}/states.json', 'w'))
         if 'count' in sys.argv: sys.exit()
         on = [x[3:] for x in sys.argv if x.startswith('on=')]; S_ = [q for q in S_ if not on or any(j[2] == q[0] and j[0] <= d < j[1] for d in on for j in J)]   # (on=DATE: only the states of those days)
         for r in p.imap_unordered(one, S_): print(*r, flush=True)

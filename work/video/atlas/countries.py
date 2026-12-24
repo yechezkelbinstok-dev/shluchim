@@ -18,7 +18,7 @@ def colour(k, day): return COL['Austria 1920'] if k == 'Austria' and day > '1918
 # from, to, text, lon, lat, size, spacing. The country's real middle, by eye, on that time's borders; a place changes only when the borders do. The two maps share them.
 _E = '1947-06-16'; NAMES = [
  ('1745-01-01', '1793-01-23', 'POLAND–LITHUANIA', 24.6, 52.75, 30, 12), ('1793-01-23', '1795-10-24', 'POLAND–LITHUANIA', 23.7, 52.75, 26, 5), ('1807-07-09', '1815-06-09', 'DUCHY OF\nWARSAW', 20.4, 52.1, 24, 6), ('1920-01-10', '1939-09-28', 'POLAND', 21.6, 51.75, 28, 13),
- ('1745-01-01', '1772-09-21', 'RUSSIAN EMPIRE', 37.6, 54.4, 32, 14), ('1772-09-21', '1917-09-14', 'RUSSIAN EMPIRE', 33.6, 55.85, 32, 14), ('1917-09-14', '1917-11-07', 'RUSSIA', 34.6, 54.0, 32, 14), ('1791-12-23', '1794-06-23', 'T’CHUM\nHAMOSHAV', 31.1, 53.4, 20, 3), ('1794-06-23', '1812-12-28', 'T’CHUM HAMOSHAV', 30.2, 53.0, 25, 6), ('1812-12-28', '1915-08-19', 'T’CHUM HAMOSHAV', 29.6, 51.8, 25, 6), ('1917-11-07', '1922-12-30', 'SOVIET RUSSIA', 37.6, 54.4, 32, 14), ('1922-12-30', _E, 'SOVIET UNION', 34.6, 54.0, 32, 14),
+ ('1745-01-01', '1772-08-05', 'RUSSIAN EMPIRE', 37.6, 54.4, 32, 14), ('1772-08-05', '1917-09-14', 'RUSSIAN EMPIRE', 33.6, 55.85, 32, 14), ('1917-09-14', '1917-11-07', 'RUSSIA', 34.6, 54.0, 32, 14), ('1791-12-23', '1794-06-23', 'T’CHUM\nHAMOSHAV', 31.1, 53.4, 20, 3), ('1794-06-23', '1812-12-28', 'T’CHUM HAMOSHAV', 30.2, 53.0, 25, 6), ('1812-12-28', '1915-08-19', 'T’CHUM HAMOSHAV', 29.6, 51.8, 25, 6), ('1917-11-07', '1922-12-30', 'SOVIET RUSSIA', 37.6, 54.4, 32, 14), ('1922-12-30', _E, 'SOVIET UNION', 34.6, 54.0, 32, 14),
  ('1745-01-01', '1804-08-11', 'AUSTRIA', 18.6, 47.9, 28, 12), ('1804-08-11', '1867-05-29', 'AUSTRIAN EMPIRE', 18.6, 47.9, 28, 12), ('1867-05-29', '1918-10-31', 'AUSTRIA–HUNGARY', 18.4, 47.7, 28, 10), ('1918-11-12', '1938-03-13', 'AUSTRIA', 14.6, 47.5, 21, 5), ('1920-06-04', _E, 'HUNGARY', 19.35, 47.05, 22, 6),
  ('1745-01-01', '1772-08-05', 'PRUSSIA', 21.72, 54.3, 19, 3), ('1772-08-05', '1807-07-09', 'PRUSSIA', 18.6, 53.4, 26, 9), ('1807-07-09', '1815-06-09', 'PRUSSIA', 21.0, 54.05, 20, 5), ('1815-06-09', '1871-01-18', 'PRUSSIA', 15.8, 52.6, 26, 9), ('1871-01-18', '1919-06-28', 'GERMANY', 13.2, 52.0, 30, 13), ('1919-06-28', _E, 'GERMANY', 11.2, 51.75, 30, 13),
  ('1745-01-01', _E, 'SWEDEN', 15.2, 60.2, 26, 9), ('1745-01-01', _E, 'DENMARK', 9.35, 55.95, 19, 2), ('1905-06-07', _E, 'NORWAY', 9.3, 60.7, 24, 7), ('1917-12-06', _E, 'FINLAND', 26.2, 62.6, 26, 9),
@@ -38,5 +38,20 @@ PATCH = [('Poland', '1500', '1772-09-21', 'the old border east of Lubavitch and 
 INSTEAD = {'2855671': '2855672'}
 # dates put right: Hungary's shape of July 1921 is the one it had from the Treaty of Trianon
 DATES = {'2693462': ('1920-06-04', '1921-11-10'), '2704702': ('1920-01-01', '1940-07-21'), '2704716': ('1939-10-06', '1940-05-18'), '2704709': ('1939-03-22', '1939-10-06')}   # and those whose next state starts days or weeks later: held until it does
+# whose land it was in fact: the borders of a later day hold from an earlier one (the partitions: when the land was taken, not when Poland signed): (area, from, until, as on)
+WHEN = [('east', '1772-08-05', '1773-09-18', '1773-09-18'), ('east', '1793-01-23', '1793-09-23', '1793-09-23')]
+# the partitions, land taken in one sweep (push.py): from the day on, or ending on it
+PUSH = [('1772-08-05', 'after'), ('1793-01-23', 'after'), ('1795-10-24', 'before')]
 # land with no state of its own in the data for a while: (relation, name, whose, from, to)
 ALSO = [('2849498', 'Russian Empire', '1783-04-08', '1792-01-08')]
+def when(J, area):
+    """the list of states [from, to, which] with WHEN applied"""
+    for ar, a, b, k in WHEN:
+        if ar != area: continue
+        J = [q for x, y, n in J for q in ([x, min(y, a), n], [max(x, b), y, n]) if q[0] < q[1]] + [[a, b, k]]; J.sort()
+        o = []
+        for q in J:
+            if o and o[-1][2] == q[2] and o[-1][1] == q[0]: o[-1][1] = q[1]
+            else: o.append(q)
+        J = o
+    return J
