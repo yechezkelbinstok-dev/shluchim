@@ -315,3 +315,6 @@ year's borders; 3. the written plan of Part 3; 4. period railroads and roads, an
 143. (about 6:31 am) "I thought you could use firecrawl for chabad pedia bro" -> yes: Chabadpedia is read through Firecrawl (its api.php too).
      On 142: done in names.py (OUT, ONLY, WEIGHT). 36 towns off the film, the stops of 1812 only around 1812, ten towns now with the weight of a Chabad town.
      On 141: done (layers.py): the map drawn once and kept, all names, dots, lines and captions drawn over it.
+144. (Dec 24, about 6:51 am, on 142) "Problem is I want you to accurately do for each appearing while they mattered so for example if zero lubavitchers or chassidim or it wasn't an important Jewish town or whatever in 1820 but it was in 1830 then in 1820 it shouldn't show / And also same about its importance ending for example"
+     -> every town its own start and end, from a dated source: shown only in the years there were Lubavitchers or chassidim there or it was an important Jewish town. All towns of Parts 1 and 2, not only the ones named.
+     (Same hour: "Yes use modal it's fine!!! That's a ton of time saved" -> the map of Parts 1 and 2 is drawn on their Modal account: modal_map.py.)
