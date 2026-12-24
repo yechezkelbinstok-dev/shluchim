@@ -140,10 +140,10 @@ JOURNEY = {
  'captions': [
   dict(text='In his tzavaah, the Rebbe Rashab names his only son to succeed him, and the Frierdiker Rebbe takes on the nesius in Rostov. On the last day of the shiva he says his first maamar as Rebbe', **{'from': '1920-03-27T06:00', 'to': '1920-03-27T18:00'}),
   dict(text='The Frierdiker Rebbe moves from Rostov to Leningrad', **{'from': '1924-06-03T12:00', 'to': '1924-06-05T10:00'}),
-  dict(text='For years the Frierdiker Rebbe has been sending chassidim all over the Soviet Union to keep chadarim, yeshivos and mikvaos going, at the risk of their lives. The GPU arrests him in Leningrad', **{'from': '1927-06-15T00:00', 'to': '1927-06-15T12:00'}),
+  dict(text='The Frierdiker Rebbe is arrested in Leningrad for spreading Yiddishkeit in Russia', **{'from': '1927-06-15T00:00', 'to': '1927-06-15T12:00'}),
   dict(text='In the Spalerka prison, after hours of interrogation, a GPU agent tells him he will be shot within 24 hours', **{'from': '1927-06-15T12:00', 'to': '1927-06-16T00:00'}),
   dict(text='The death sentence is lifted, and changed to ten years of exile in a prison camp in the far north', **{'from': '1927-06-20T06:00', 'to': '1927-06-20T18:00'}),
-  dict(text='Gimmel Tammuz: the sentence is changed again, to three years of exile in Kostroma, and he leaves Spalerka', **{'from': '1927-07-03T06:00', 'to': '1927-07-06T12:00'}),
+  dict(text='The sentence is changed again, and he leaves Spalerka for three years of exile in Kostroma', **{'from': '1927-07-03T06:00', 'to': '1927-07-06T12:00'}),
   dict(text='Yud-Beis Tammuz, his birthday: when he comes to report to the GPU in Kostroma, as he must every week, he is told the order has come to free him. Because of a local holiday, he is formally released only the next day, Yud-Gimmel Tammuz', **{'from': '1927-07-12T06:00', 'to': '1927-07-13T18:00'}),
   dict(text='He comes home to Leningrad', **{'from': '1927-07-15T09:30', 'to': '1927-07-15T21:00'}),
   dict(text='The Soviets expel the Frierdiker Rebbe, and he leaves for Riga', **{'from': '1927-10-19T12:00', 'to': '1927-10-21T10:00'}),
