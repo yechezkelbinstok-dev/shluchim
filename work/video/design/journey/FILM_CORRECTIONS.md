@@ -495,3 +495,7 @@ The drawing of the new Part 3 copy was stopped at 16:29 UTC (a quarter done): th
      (The names again: 194. In the new plan T'CHUM HAMOSHAV must stay up through that pan.)
 211. (Part 1c, 1915-18) "Shouldnt Germany proper be darker than its occupation color? Also it should be German empire idiot"
      (True: in 1915-18 the occupied land is a darker blue than Germany and a darker yellow than Austria. The name is changed: GERMAN EMPIRE, 1871 to 9 November 1918. The colors after the review: the country itself the stronger, what it holds a lighter shade of it; the same in 1812, 1939 and 1940.)
+212. (Part 1c, from November 1917) "What happened to saying red army rather than Soviet Russia"
+213. (with a photo of the screen, kept outside the repo: the front from Dvinsk past Brisk and Lemberg, Russia already red) "Also this suddenly appears like it suddenly switches borders"
+214. "Also you're telling me that almost all of Russia immediately became red controlled and only then did the whites start conquering like by rostov? I don't have a bekeius in that part of history so tell me pls if it's accurate for Russia to just suddenly change like that"
+215. (with a photo, "The German army briefly occupies Rostov": Germany in the north of the Crimea and in the Crimea, Austria between that and the rest of the German land) "The way you have Germany come in basically from the sea to occupy crimea area with Austria between their two zones that's accurate? And overall the way the advance to rostov happens it is all accurate or no??"
