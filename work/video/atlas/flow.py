@@ -47,10 +47,10 @@ def who(t):
     return m
 def lands():
     """the land each of the four may cover, 8 km a cell: Lithuania's, Latvia's, Estonia's, and for Romania Bessarabia"""
-    if 'L' not in O_: G = civil.Grid(); O_['L'] = {w: (civil.mask(G, w, '1921-04-10') if w != 'Romania' else civil.mask(G, w, '1918-11-12') & civil.mask(G, 'Soviet', '1917-12-06'))[::2, ::2] for w in SMALLS}; O_['N'] = {w: edt(~q, return_indices=True) for w, q in O_['L'].items()}; O_['home'] = civil.mask(G, 'Romania', '1917-12-06')[::2, ::2]
+    if 'L' not in O_: G = civil.Grid(); O_['L'] = {w: (civil.mask(G, w, '1921-04-10') if w != 'Romania' else civil.mask(G, w, '1918-11-12') & civil.mask(G, 'Soviet', '1917-12-06'))[::2, ::2] for w in SMALLS}; O_['N'] = {w: edt(edt(q) <= 3, return_indices=True) for w, q in O_['L'].items()}; O_['home'] = civil.mask(G, 'Romania', '1917-12-06')[::2, ::2]
     return O_['L'], O_['N']
 def under(m):
-    """the four small ones lie over the rest and run on past their borders, which cut them (so no strip of another colour is left along a border, and no second line); under them the others run on"""
+    """the four small ones lie over the rest and run on past their borders, which cut them (from 24 km inside, since the fronts were drawn a little short of the borders; so no strip of another colour is left along a border, and no second line); under them the others run on"""
     L, N = lands(); s = {}
     for w in SMALLS:
         d, j = N[w]; b = (m == 1 + WHO.index(w)); q = b[tuple(j)]; s[w] = q | (O_['home'] & (d * ST * 2 > 90)) if w == 'Romania' and q.any() else q
