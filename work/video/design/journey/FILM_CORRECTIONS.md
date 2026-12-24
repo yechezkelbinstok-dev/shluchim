@@ -396,3 +396,4 @@ Posen and the strip to the sea: DONE in the code (16:30 UTC, civil.py WEST, TRIE
 ## The owner's second review of Parts 1 and 2, on the six new files (began Dec 24, about 16:30 UTC, "Alright review starting")
 Nothing in the film is changed until they say they are done.
 165. (Part 1a, the road from Liozna to Lubavitch) "Is the liozna Lubavitch road not too straight"
+     (Seen: two straight pieces with a corner by Dobromysl, out of the 1820s road atlas, 24 points in all. Look for the same everywhere: every road in both parts whose pieces are long straight lines. To be done after the review.)
