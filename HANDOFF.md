@@ -5,7 +5,13 @@ Read this whole file before doing anything. It is kept short on purpose: only wh
 
 ## 0. Dec 19 (read first)
 
-### STATE Dec 24, 15:21 UTC (newest; read first)
+### STATE Dec 24, 16:20 UTC (newest; read first)
+- The owner can't review yet (note 163): the six files of Parts 1 and 2 (1a, 1b, 1c, 1d, 2a, 2b; also as two zips; scratchpad send_new/) stay as they are until they say they are done. Every note goes first into work/video/design/journey/FILM_CORRECTIONS.md (now at 163), committed and pushed.
+- Meanwhile **Part 3**: borders by date done (note 160 and the rest: owners.py, prep_world.py, world.py DAMS), Camp Gan Israel where it was each year, the Soviet caption after the map changes. A new review copy is being drawn from the frozen code scratchpad frozen11 (p3film.sh -> review_new/p3/part3.mp4, 23090 frames, then send_new/Part_3_1947_to_today.mp4; Part_3.ok when done). To be checked, then sent.
+- Part 3's 35 captions were sent to the owner to go over (Dec 24, 16:19 UTC): no answer yet. Also open with them: is the Soviet red right; should the hidden shuls and chadorim of the Soviet years be in Part 3.
+- For the next round of Parts 1 and 2 (found by me): Posen and the strip to the sea turn Polish in Nov 1918 (really winter 1918-19 and Jan 1920); the Civil War caption about 2 s before the date; SWITZERLAND, AUSTRIA, NORWAY faint over the mountains.
+
+### STATE Dec 24, 15:21 UTC (older)
 - All six review copies of Parts 1 and 2 are with the owner (1a, 1b, 1c, 1d, 2a, 2b; 60 fps; scratchpad send_new/). The owner is reviewing. Change NOTHING in the film until they say they are done; every note goes first into work/video/design/journey/FILM_CORRECTIONS.md (now at 161), committed and pushed.
 - The good whole files: scratchpad review_new/w/rashab.mp4 (8883 frames) and review_new/w/part2.mp4; not review_new/part1.mp4 or part2.mp4 (they have the older Rebbe Rashab and Warsaw without its name).
 - Waiting to be done after the review: note 160 (East Yerushalayim Jordan's until 7 June 1967, big and small map), Aqaba before 1965, the line of 1949 from April 1949, Sinai back in two steps, and the other lines under "Found by me" in FILM_CORRECTIONS.md.
