@@ -235,6 +235,17 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
 
 ## ▶ Dec 22: wives' maiden names, the head shluchim pilot and every other couple found (LIVE)
 
+- **Dec 24: 392 more from COLlive's L'Chaim and wedding posts (722 wives in all, 782 listings with née).** Owner:
+  "Lchaims and weddings don't work thru col u sure??" They do: the API's `content` is empty, but the names are in its
+  `excerpt` ("The L'Chaim of Yisroel Hurwitz of Crown Heights and Chana Galperin of Montreal ..."). The Dec 23 note
+  below saying COLlive has surnames only was wrong. `posts?categories=46&per_page=100&_fields=date,title,excerpt,link`,
+  47 pages, 4,650 posts, Sep 2008 to now (through Firecrawl). Same rules as Anash, plus: a couple whose names come with
+  two different kallah surnames is held (unless they're one name spelled two ways, Kalmanson/Kalmenson); a post that
+  fits two map couples goes to the one whose town agrees, or to both if they're in one state, else held; and a husband
+  the founding records put at that house before the wedding is out (Potomac's Mendel Kaplan, League City's Yitzchok
+  Schmukler, Orlando's Levik Dubov, Wheeling's Mendel Shmotkin, Brooklyn's Mendel Mann). 49 held back, e.g. the three
+  Yaakov Yosef and Chaya Mushka Raskins (Blumenfeld, Vaisfiche, Wilhelm, Shusterman all married one), the Kesselmans
+  (Azimov, Sasonkin), Basking Ridge's Mendel Shemtov (Herson, Minkowicz).
 - **Dec 23: 159 more from Anash.org's L'Chaim and wedding posts (330 wives in all, 363 listings with née).** Owner: "start
   doing more maiden name research ... For the last whatever years, it should be very easy. Just from like COL Live".
   What the sites hold: Anash.org's Simchas category (WP API `posts?categories=7`, through Firecrawl since plain fetches
