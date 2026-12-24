@@ -1,4 +1,4 @@
-# how the fronts of flow.py move:  flowchk.py CLIP [OUT.jpg]    the fastest any front goes (pixels a second at the wide view's scale), what comes up or goes, and a sheet of pictures
+# how the fronts of warflow.py move:  flowchk.py CLIP [OUT.jpg]    the fastest any front goes (pixels a second at the wide view's scale), what comes up or goes, and a sheet of pictures
 import sys,pickle,numpy as np,cv2; sys.path.insert(0,'/home/user/shetachim/work/video/atlas'); import atlas as at,civil
 from scipy.ndimage import distance_transform_edt as edt,label
 c=sys.argv[1]; R=pickle.load(open(f'{at.D}/fronts/flow_{c}.pkl','rb'))['rings']; G=civil.Grid(); fr=sorted(R); ST=8.; W,H=G.W//2,G.H//2; A=['Red']+civil.WHO; hx=lambda h:[int(h[i:i+2],16) for i in (5,3,1)]

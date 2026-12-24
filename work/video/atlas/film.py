@@ -225,7 +225,7 @@ class Film:
         cam = np.hypot(*np.diff(s.ck, axis=0).T) * sc[1:] * 60 + np.abs(np.diff(np.log(sc))) * 60 * 420
         from scipy.ndimage import gaussian_filter1d as gf, maximum_filter1d as mx
         x = np.maximum(v / np.where(sea, s.SEA, s.PACE), cam / np.where(sea, 330, s.PAN))
-        if s.clip in OPEN: a, b = (np.datetime64(q, 'ms').astype(np.int64) for q in OPEN[s.clip]); q = np.asarray(s.date).astype(np.int64)[1:]; x = np.where((q > a) & (q < b), cam / 450, x)
+        if s.clip in OPEN: a, b = (np.datetime64(q, 'ms').astype(np.int64) for q in OPEN[s.clip]); q = np.asarray(s.date).astype(np.int64)[1:]; x = np.where((q > a) & (q < b), cam / 350, x)
         for o in s.C.get('others') or []:
             for g in o['segs']:
                 a, b = int(g['fa']), int(min(g['fb'], n - 1))

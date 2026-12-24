@@ -15,7 +15,7 @@ def boxes(F, a, b):
         for r in R:
             t = min(b, r[1]) - max(a, r[0])
             if t < 30: continue
-            f = (max(a, r[0]) + min(b, r[1])) // 2; _, _, t, x, y, sz, ls = F.N[i]; X, Y = F.view(f)(np.array([[x, y]], float))[0]; q = t.split('\n'); w = max(F.w(u, 'm', sz, ls) for u in q) / 2; h = (sz * .8 + (len(q) - 1) * sz * 1.35) / 2
+            f = (max(a, r[0]) + min(b, r[1])) // 2; _, _, t, x, y, sz, ls = F.N[i][:7]; al = F.N[i][7] if len(F.N[i]) > 7 else 'c'; X, Y = F.view(f)(np.array([[x, y]], float))[0]; q = t.split('\n'); w = max(F.w(u, 'm', sz, ls) for u in q) / 2; X += {'l': w, 'r': -w}.get(al, 0); h = (sz * .8 + (len(q) - 1) * sz * 1.35) / 2
             if -w < X < 1920 + w and -h < Y < 1080 + h: o[i] = (t.replace('\n', ' '), float(X), float(Y), w, h)
     return o
 def solve(B):
