@@ -60,7 +60,7 @@ class Film:
             P = np.asarray(P, float).reshape(-1, 2); X, Y = (P[:, 0] - W / 2) / s.k * 1000 + x0, y0 - (P[:, 1] - H / 2) / s.k * 1000
             if same: return np.stack([X / 1000, -Y / 1000], 1)
             lo, la = I.transform(X, Y); return np.stack(pc.ll2(lo, la, area), 1)
-        s.km = km; s.path = km(C['path']); s.pd = np.array(C['pathd']); s.cam = np.array([(c + [0])[:4] if len(c) < 4 else c[:4] for c in C['frames']['cam']], float); s.ck = km(s.cam[:, :2]); s.sc = s.cam[:, 2] * s.k; s.date = np.array(C['frames']['date'], np.int64); s.dist = np.array(C['frames']['dist'], float)
+        s.km = km; s.path = km(C['path']); s.pd = np.array(C['pathd']); s.cam = np.array([(c + [0])[:4] if len(c) < 4 else c[:4] for c in C['frames']['cam']], float); s.ck = km(s.cam[:, :2]); s.sc = s.cam[:, 2] * s.k; s.date = np.array(C['frames']['date'], np.int64); s.dist = np.array(C['frames']['dist'], float); s.clip = clip; s.rides(); s.pace()
         s.S = json.load(open(f'{at.D}/{area}/states/states.json')); s._st = {}; s._cap, s._w = {}, {}
         ren = C.get('rename') or {}; tier = C.get('town_tier') or {}; seen = set(); s.T = []
         for p in C.get('places') or []: s.T.append((ren.get(p['name'], p['name']), *km(p['xy'])[0], 'place', p)); seen.add(ren.get(p['name'], p['name']))
@@ -68,7 +68,98 @@ class Film:
             n = ren.get(n, n)
             if n not in seen: seen.add(n); s.T.append((n, *km([x, y])[0], tier.get(n, 'town' if n in ('Vilna', 'Warsaw', 'Kiev') else 'town'), r))
         s.N = [(a, b, t, *pc.ll2(lo, la, area), sz, ls) for a, b, t, lo, la, sz, ls in co.NAMES];
+        s.vis2 = [(g['fa'], g['fb'], *P) for o in s.C.get('others') or [] for g in o['segs'] if g['fb'] > g['fa'] for P in (g['pts'][0], g['pts'][-1])]
         t0 = __import__('time').time(); s.plan(); print('names planned', round(__import__('time').time() - t0, 1), flush=True)
+    PACE, SEA, PAN = 240, 480, 300                                     # px a second on the picture: his dot on land, his dot over the ocean, the camera by itself
+    def rides(s):
+        """his ways along the railways and roads of the time (rides.py, survey.py) in place of the old lines, eased onto the towns' dots at both ends"""
+        import rides as rd; G = s.C['legs']; D_ = f'{at.D}/rides/{s.clip}.'; V = [(d, s.km(p['xy'])[0]) for p in s.C.get('places') or [] for d in p['visits']]; R = {}
+        def get(k):
+            v = rd.way(s.clip, k)
+            if v is None: return None
+            v = np.array(v, float); return np.stack(pc.ll2(v[:, 0], v[:, 1], s.area), 1)
+        for k in range(len(G)):
+            P = get(k)
+            if P is not None: R[k] = P
+        s.new = sorted(R); path, pd = [], []
+        for k, g in enumerate(G):
+            m = (s.pd >= g['d0'] - 1e-6) & (s.pd <= g['d1'] + 1e-6); old = s.path[m]; od = s.pd[m]
+            if k in R:
+                P = R[k]; e = []
+                for d, i, nb in ((g['d0'], 0, k - 1), (g['d1'], -1, k + 1)):
+                    t = min(V, key=lambda q: abs(q[0] - d), default=(9e9, None)); e.append((t[1] if abs(t[0] - d) < 1 else (P[i] + R[nb][-1 - i if i == 0 else 0]) / 2 if nb in R and abs(G[nb]['d1' if i == 0 else 'd0'] - d) < 1e-3 else P[i] if nb < 0 or nb >= len(G) else old[i]) - P[i])
+                q = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]; L = q[-1]
+                for v, u in ((e[0], q), (e[1], L - q)): w = min(max(4., 7 * np.hypot(*v)), L * .5); x = np.clip(1 - u / w, 0, 1); P = P + np.outer(x * x * (3 - 2 * x), v)
+                q = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]; old, od = P, g['d0'] + q / q[-1] * (g['d1'] - g['d0'])
+            path.append(old); pd.append(od)
+        if path: s.path, s.pd = np.concatenate(path), np.concatenate(pd)
+        import glob; Q = [np.stack(pc.ll2(*np.array(json.load(open(p)), float).T, s.area), 1) for p in sorted(glob.glob(f'{at.D}/rides/*.json'))]
+        for o in s.C.get('others') or []:                            # (another's journey: each stretch on the ride that joins the same two towns, turned round if need be)
+            o['at'] = s.km(o['at'])[0]
+            for g in o['segs']:
+                P = s.km(g['pts']); d = lambda a, b: np.hypot(*(a - b)); L = np.hypot(*np.diff(P, axis=0).T).sum()
+                c = min((max(d(q[0], P[0]), d(q[-1], P[-1])), i, q) for i, q in enumerate([*Q, *[q[::-1] for q in Q]])) if L > 50 else (99,)
+                if c[0] < 12:
+                    q = c[2]; r = np.r_[0, np.cumsum(np.hypot(*np.diff(q, axis=0).T))]
+                    for v, u in ((P[0] - q[0], r), (P[-1] - q[-1], r[-1] - r)): x = np.clip(1 - u / max(4., 7 * np.hypot(*v)), 0, 1); q = q + np.outer(x * x * (3 - 2 * x), v)
+                    P = q
+                g['pts'] = P; g['cum'] = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]
+    def pace(s):
+        """the clip's own time stretched where he or the camera goes faster than the one pace of the film, and nowhere else: everything (camera, dates, captions) stretches with it"""
+        n = len(s.date); at_ = np.array([s.at_d(d)[0] for d in s.dist]) if len(s.pd) > 1 else np.repeat(s.path[:1], n, 0); sc = s.sc; v = np.hypot(*np.diff(at_, axis=0).T) * sc[1:] * 60
+        sea = np.zeros(n - 1, bool)
+        for g in s.C['legs']:
+            if g['mode'] in ('sea', 'air'): sea |= (s.dist[1:] > g['d0']) & (s.dist[1:] <= g['d1'])
+        cam = np.hypot(*np.diff(s.ck, axis=0).T) * sc[1:] * 60 + np.abs(np.diff(np.log(sc))) * 60 * 420
+        from scipy.ndimage import gaussian_filter1d as gf, maximum_filter1d as mx
+        x = np.maximum(v / np.where(sea, s.SEA, s.PACE), cam / np.where(sea, s.SEA, s.PAN))
+        for o in s.C.get('others') or []:
+            for g in o['segs']:
+                a, b = int(g['fa']), int(min(g['fb'], n - 1))
+                if b > a + 1 and a >= 0:                             # (only while he is on the picture)
+                    t = (np.arange(a, b) - g['fa']) / (g['fb'] - g['fa']); u = g['cum'][-1] * t * t * (3 - 2 * t); p = np.stack([np.interp(u, g['cum'], g['pts'][:, i]) for i in (0, 1)], 1); see = (np.abs(p - s.ck[a:b]) * sc[a:b, None] < [1040, 640]).all(1); x[a:b] = np.maximum(x[a:b], see * g['cum'][-1] * 6 * t * (1 - t) / (g['fb'] - g['fa']) * 60 * sc[a:b] / s.PACE)
+        x = gf(mx(x, 9), 7, mode='nearest'); dt = (1 + x ** 6) ** (1 / 6); s.stretch = dt; T = np.r_[0, np.cumsum(dt)]; m = int(round(T[-1])) + 1; f = np.interp(np.linspace(0, T[-1], m), T, np.arange(n)); s.f_old = f
+        for k in ('cam', 'ck'): a = getattr(s, k); setattr(s, k, np.stack([np.interp(f, np.arange(n), a[:, i]) for i in range(a.shape[1])], 1))
+        s.sc = np.exp(np.interp(f, np.arange(n), np.log(sc))); s.cam[:, 2] = s.sc / s.k; s.dist = np.interp(f, np.arange(n), s.dist); s.date = np.interp(f, np.arange(n), s.date.astype(float)).astype(np.int64); to = lambda q: float(np.interp(q, np.arange(n), T)) if q < n else q + T[-1] - n + 1
+        for q in s.C['captions']: q['f0'], q['f1'] = to(q['f0']), to(q['f1'])
+        for o in s.C.get('others') or []:
+            for q in [o, *o['segs']]:
+                for k in ('f0', 'f1', 'fa', 'fb', 'l1'):
+                    if k in q: q[k] = to(q[k])
+        s.to = to; s.trips()
+    REST, HOLD, GO = 100, 75, 45                                       # frames: a halt shorter than REST does not end a trip; a trip's line stays HOLD after he arrives, and is gone GO later
+    def trips(s):
+        """[first d, last d, frame it starts to go]: the legs he does in one go keep one line"""
+        s.trip = []; n = len(s.dist)
+        for g in s.C['legs']:
+            if g['mode'] == 'stay' or g['d1'] - g['d0'] < 1e-6: continue
+            e = min(1., (g['d1'] - g['d0']) * .004); a = int(np.searchsorted(s.dist, g['d0'] + e)); b = int(np.searchsorted(s.dist, g['d1'] - e))   # (he creeps the last of the way in)
+            if s.trip and a - s.trip[-1]['b'] < s.REST and s.trip[-1]['col'] == g.get('col'): s.trip[-1].update(b=b, d1=g['d1']); s.trip[-1]['legs'].append(g)
+            else: s.trip.append(dict(a=a, b=b, d0=g['d0'], d1=g['d1'], col=g.get('col'), legs=[g]))
+    def lines(s, f):
+        """the lines on the picture at a frame: [(points in km, mode, colour, strength)]"""
+        o = []; d = s.dist[f]
+        for t in s.trip:
+            a = 1 - ease((f - t['b'] - s.HOLD) / s.GO)
+            if f < t['a'] or a < .01: continue
+            for g in t['legs']:
+                if g['d0'] >= d: break
+                e = min(d, g['d1']); m = (s.pd >= g['d0'] - 1e-6) & (s.pd <= e + 1e-6); P = s.path[m]
+                if e < g['d1']: P = np.vstack([P, s.at_d(e)[0]])
+                if len(P) > 1: o.append((P, g['mode'], g.get('col'), a))
+        return o
+    def rest(s, f):
+        """the others, where they are at a frame: [(place, [(points, strength)], colour, strength of the dot)]"""
+        o = []
+        for q in s.C.get('others') or []:
+            if not q['f0'] <= f < q['f1'] + (q.get('fade') or 0): continue
+            at_ = q['at']; L = []
+            for g in q['segs']:
+                if f < g['fa']: break
+                r = g['cum']; dd = r[-1] * (1 if g['fb'] <= g['fa'] else ease((f - g['fa']) / (g['fb'] - g['fa']))); i = max(1, int(np.searchsorted(r, dd))); i = min(i, len(r) - 1); u = min(1, max(0, (dd - r[i - 1]) / max(1e-9, r[i] - r[i - 1]))); at_ = g['pts'][i - 1] + (g['pts'][i] - g['pts'][i - 1]) * u; a = 1 - ease((f - g['fb'] - s.HOLD) / s.GO)
+                if a > .01 and g['fb'] > g['fa']: L.append((np.vstack([g['pts'][:i], at_]), a))
+            o.append((at_, L, q.get('col'), (1 - ease((f - q['f1']) / q['fade'])) if q.get('fade') and f >= q['f1'] else 1, bool(q.get('nodot'))))
+        return o
     def state(s, day, sc):                                             # who holds what on a day (prep_states.py), at the level of detail for this scale
         n = next((k for a, b, k in s.S if a <= day < b), None); lod = at.level(s.area, sc)
         if (n, lod) not in s._st:
@@ -87,7 +178,8 @@ class Film:
                 n += 1
             s._cap[t] = best
         return s._cap[t]
-    def kind(s, t, d):                                                 # a stop of his is big while he is there, comes from it or goes to it
+    def kind(s, t, d, f=None):                                         # a stop of his is big while he is there, comes from it or goes to it (so with the others)
+        if f is not None and any(a - 60 <= f <= b + 150 and abs(t[1] - x) + abs(t[2] - y) < 12 for a, b, x, y in s.vis2): return 'place'
         if t[3] != 'place': return t[3]
         v = t[4]['visits']; g = next((g for g in s.C['legs'] if g['d0'] - 1e-6 <= d <= g['d1'] + 1e-6), None)
         return 'place' if min(abs(q - d) for q in v) < 1 or (g and any(abs(q - e) < 1 for q in v for e in (g['d0'], g['d1']))) else 'chabad'
@@ -101,14 +193,15 @@ class Film:
             v = s.view(f); d = s.dist[f]; day = str(np.datetime64(int(s.date[f]), 'ms'))[:10]; T = [(40, 40, 480, 180)]; hit = lambda b, P=6: any(b[0] < q[2] + P and b[2] > q[0] - P and b[1] < q[3] + P and b[3] > q[1] - P for q in T)
             cap = next((q for q in s.C['captions'] if q['f0'] <= f < q['f1']), None)
             if cap: w, L = s.caps(cap); T.append((960 - w / 2 - 26, 1016 - (len(L) - 1) * 56 - 50, 960 + w / 2 + 26, 1080))
-            h = v(s.at_d(d)[0]); g = [q for q in s.C['legs'] if q['d0'] < d + 1][-2:]; m = np.zeros(len(s.pd), bool)
-            for q in g: m |= (s.pd >= q['d0']) & (s.pd <= q['d1'])
-            R = v(s.path[m]); R = R[(R[:, 0] > 0) & (R[:, 0] < 1920) & (R[:, 1] > 0) & (R[:, 1] < 1080)]; p = v(XY); xy = v(CX); q_ = CX
+            h = v(s.at_d(d)[0]); R = [P for P, *_ in s.lines(f)] + [P for o in s.rest(f) for P, _ in o[1]]; g = next((g for g in s.C['legs'] if g['d0'] <= d + 1 and d < g['d1'] - .5), None)
+            if g: R.append(s.path[(s.pd >= g['d0']) & (s.pd <= g['d1'])])       # (and the road ahead of him)
+            R += [g['pts'] for o in s.C.get('others') or [] for g in o['segs'] if g['fa'] - 30 <= f < g['fb']]
+            R = v(np.vstack([s.dense(P[s.thin(P, .5 / s.sc[f])], 9 / s.sc[f]) for P in R])) if R else np.zeros((0, 2)); R = R[(R[:, 0] > 0) & (R[:, 0] < 1920) & (R[:, 1] > 0) & (R[:, 1] < 1080)]; p = v(XY); xy = v(CX); q_ = CX
             for i, (a, b, t, _, _, sz, ls) in enumerate(s.N):
                 if not a <= day < b: continue
                 q = t.split('\n'); w = max(width(x, 'm', sz, ls) for x in q); hh = sz * 1.35 * len(q); X, Y = xy[i]; e = 40 if not V[j - 1, i] or j == 0 else 14; bx = (X - w / 2, Y - hh / 2, X + w / 2, Y + hh / 2)
                 if bx[0] > e and bx[2] < 1920 - e and bx[1] > e and bx[3] < 1080 - e and not hit(bx, 8): V[j, i] = True; T.append((bx[0], Y - hh * .4, bx[2], Y + hh * .4))
-            order = {'place': 0, 'mid': 1, 'chabad': 2, 'town': 3}; kd = [s.kind(t, d) for t in s.T]; vis = [i for i in range(len(s.T)) if 26 < p[i, 0] < 1894 and 26 < p[i, 1] < 1054]; vis.sort(key=lambda i: (order[kd[i]], 0 if i in was else 1, s.T[i][4] if isinstance(s.T[i][4], int) else 0)); T.append((h[0] - 9, h[1] - 9, h[0] + 9, h[1] + 9))
+            order = {'place': 0, 'mid': 1, 'chabad': 2, 'town': 3}; kd = [s.kind(t, d, f) for t in s.T]; vis = [i for i in range(len(s.T)) if 26 < p[i, 0] < 1894 and 26 < p[i, 1] < 1054]; vis.sort(key=lambda i: (order[kd[i]], 0 if i in was else 1, s.T[i][4] if isinstance(s.T[i][4], int) else 0)); T.append((h[0] - 9, h[1] - 9, h[0] + 9, h[1] + 9))
             for i in vis:
                 if order[kd[i]] < 3: T.append((*(p[i] - 5), *(p[i] + 5)))
             now = {}
@@ -137,21 +230,36 @@ class Film:
         for i in range(len(s.N)):
             for a, b, q in runs_(V[:, i]):
                 if q and (b - a >= 10 or a == 0): s.PC.setdefault(i, []).append((F_[a] if a else -99, F_[min(b, len(F_) - 1)] if b < len(F_) else N + 99))
+    @staticmethod
+    def dense(P, step):
+        q = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]; k = np.linspace(0, q[-1], max(2, int(q[-1] / step) + 1)); return np.stack([np.interp(k, q, P[:, i]) for i in (0, 1)], 1)
+    @staticmethod
+    def thin(P, tol):
+        """the points that matter at this scale (a line's shape kept to within `tol` km)"""
+        if len(P) < 60: return np.arange(len(P))
+        q = cv2.approxPolyDP((P * 64).astype(np.int32)[:, None], tol * 64, False)[:, 0]; k = np.zeros(len(P), bool); j = 0; R = (P * 64).astype(np.int32)
+        for v in q:
+            while j < len(R) and (R[j] != v).any(): j += 1
+            if j < len(R): k[j] = True
+        k[0] = k[-1] = True; return np.nonzero(k)[0]
     def at_d(s, d): i = min(max(np.searchsorted(s.pd, d), 1), len(s.pd) - 1); u = (d - s.pd[i - 1]) / max(1e-6, s.pd[i] - s.pd[i - 1]); return s.path[i - 1] + (s.path[i] - s.path[i - 1]) * min(1, max(0, u)), i
     def draw(s, f, layers='all'):
         C = s.C; W, H = 1920, 1080; sc = s.sc[f]; rot = s.cam[f, 3]; cx, cy = s.ck[f]; ms = int(s.date[f]); day = str(np.datetime64(ms, 'ms'))[:10]; lo, la = pc.tr(s.area)[1].transform(cx * 1000, -cy * 1000); fills, lines = s.state(day, sc); co_, si_ = math.cos(rot) * sc, math.sin(rot) * sc
         scr = lambda p: (W / 2 + co_ * (p[0] - cx) - si_ * (p[1] - cy), H / 2 + si_ * (p[0] - cx) + co_ * (p[1] - cy)); d = s.dist[f]; here, hi = s.at_d(d) if len(s.pd) > 1 else (s.path[0], 0)
         def over(c, M, sc_):
             c.resetMatrix(); cap = next((q for q in C['captions'] if q['f0'] <= f < q['f1']), None); fade = lambda a, b: ease((f - a) / 21) * ease((b - f) / 21); X, Y = scr(here)
-            # the way so far (his last ways fade as the next begins: only the leg under way and the one before it)
-            legs = [g for g in C['legs'] if g['d0'] < d]; rt = []
-            for g in legs[-2:]:
-                e = min(d, g['d1']); m = (s.pd >= g['d0'] - 1e-6) & (s.pd <= e + 1e-6); P = [scr(p) for p in s.path[m]]
-                if e < g['d1']: P.append(scr(here))
-                if len(P) > 1: rt.append((g, P))
-            for g, P in rt:
-                p = skia.Path(); p.addPoly([skia.Point(*q) for q in P], False); st = lambda col, w: skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, Color=col, StrokeWidth=w, StrokeJoin=skia.Paint.kRound_Join, StrokeCap=skia.Paint.kRound_Cap)
-                c.drawPath(p, st(skia.ColorSetARGB(150, 250, 247, 240), 9.5)); c.drawPath(p, st(ROUTE, 5))
+            # the way so far (one line for each trip, gone soon after he arrives), and the others' ways
+            def way(P, mode, col, a):
+                P = P[s.thin(P, .3 / sc)]; Q = np.stack([W / 2 + co_ * (P[:, 0] - cx) - si_ * (P[:, 1] - cy), H / 2 + si_ * (P[:, 0] - cx) + co_ * (P[:, 1] - cy)], 1); p = skia.Path(); p.addPoly([skia.Point(float(x), float(y)) for x, y in Q], False)
+                st = lambda c_, w, **k: skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, Color=c_, StrokeWidth=w, StrokeJoin=skia.Paint.kRound_Join, StrokeCap=skia.Paint.kRound_Cap, **k); c_ = skia.Color(*[int(col[i:i + 2], 16) for i in (1, 3, 5)]) if col else ROUTE; lay = a < .99
+                if lay: c.saveLayerAlpha(None, int(255 * a))
+                if mode in ('sea', 'air'): c.drawPath(p, st(c_, 4 if mode == 'sea' else 4.5, PathEffect=skia.DashPathEffect.Make([8, 10] if mode == 'sea' else [.01, 10], 0)))
+                else: c.drawPath(p, st(skia.ColorSetARGB(150, 250, 247, 240), 9.5)); c.drawPath(p, st(c_, 5))
+                if lay: c.restore()
+            others = s.rest(f)
+            for _, L, col, a, _ in others:
+                for P, b in L: way(P, 'rail', col, a * b)
+            for P, m, col, a in s.lines(f): way(P, m, col, a)
             for i, R in s.PC.items():                                   # the countries: one place each
                 a = max(fade(*q) for q in R)
                 if a > .01:
@@ -161,11 +269,15 @@ class Film:
                 for a, b, q in R:
                     al = fade(a, b)
                     if al < .01: continue
-                    n, x, y = s.T[i][:3]; kd = s.kind(s.T[i], d); k, sz, dot, o = s.ST[kd]; X0, Y0 = scr((x, y)); bx = s.boxes(n, kd, X0, Y0)[q]
+                    n, x, y = s.T[i][:3]; kd = s.kind(s.T[i], d, f); k, sz, dot, o = s.ST[kd]; X0, Y0 = scr((x, y)); bx = s.boxes(n, kd, X0, Y0)[q]
                     c.drawCircle(X0, Y0, dot, skia.Paint(AntiAlias=True, Color=skia.ColorSetARGB(int(255 * al), 251, 249, 244))); c.drawCircle(X0, Y0, dot * .68, skia.Paint(AntiAlias=True, Color=skia.ColorSetARGB(int(225 * al), 33, 29, 26)))
                     text(c, n, (bx[0], bx[2], (bx[0] + bx[2]) / 2, (bx[0] + bx[2]) / 2)[q], (Y0 + sz * .34, Y0 + sz * .34, bx[3] - sz * .1, bx[3])[q], k, sz, INK, al * o, 0, 'lrcc'[q], .92, 9)
-            X, Y = scr(here)
-            for r, col in ((9.5, skia.Color(251, 249, 244)), (7, ROUTE), (2.6, skia.Color(251, 249, 244))): c.drawCircle(X, Y, r, skia.Paint(AntiAlias=True, Color=col))
+            for p, _, col, a, no in others:
+                X, Y = scr(p)
+                if no or np.hypot(X - scr(here)[0], Y - scr(here)[1]) < 1: continue
+                for r, k in ((8.6, skia.Color(251, 249, 244)), (6.3, skia.Color(*[int(col[i:i + 2], 16) for i in (1, 3, 5)]) if col else ROUTE), (2.3, skia.Color(251, 249, 244))): c.drawCircle(X, Y, r, skia.Paint(AntiAlias=True, Color=skia.ColorSetA(k, int(255 * a))))
+            X, Y = scr(here); col = next((g.get('col') for g in reversed(C['legs']) if g['d0'] < d), None)   # (a grey way keeps its grey dot at its end too)
+            for r, col in ((9.5, skia.Color(251, 249, 244)), (7, skia.Color(*[int(col[i:i + 2], 16) for i in (1, 3, 5)]) if col else ROUTE), (2.6, skia.Color(251, 249, 244))): c.drawCircle(X, Y, r, skia.Paint(AntiAlias=True, Color=col))
             dd, mo, hy = heb(ms); D_ = datetime.date(1970, 1, 1) + datetime.timedelta(days=ms // 86400000); mv = C.get('month_only') or []; vague = any(np.datetime64(a) <= np.datetime64(ms, 'ms') < np.datetime64(b) for a, b in (mv if mv and isinstance(mv[0], list) else [mv] if mv else []))
             text(c, (f'{mo} ' if vague else f'{gem(dd)} {mo} ') + gem(hy % 1000), 64, 108, 'h', 64, INK, 1, 0, 'l', .9, 12); text(c, (f'{MO[D_.month - 1]} ' if vague else f'{D_.day} {MO[D_.month - 1]} ') + str(D_.year), 66, 156, 'r', 30, skia.ColorSetARGB(215, 33, 29, 26), 1, 0, 'l', .95, 12)
             if cap:
