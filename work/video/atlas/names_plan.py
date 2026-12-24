@@ -119,7 +119,7 @@ class Part:
                 if not s.on[j, m]: continue
                 b = q['B'][q['bi'][m], side[j]]; p = (q['X'][m] + b[0], q['Y'][m] + b[1], q['X'][m] + b[2], q['Y'][m] + b[3]); g = min(p[0], 1920 - p[2], p[1], 1080 - p[3])
                 if g < 30: continue
-                k = 0 if up[j, m] else 1; c = c0[k, m]; ci = s.ci[m]; L.append((int(s.fr[m]), 'comes' if k == 0 else 'goes', q['name'].replace('\n', ' '), 'zoom' if c < 5.5 else 'pan' if c < 11 else 'STILL', s.clips[ci][:8], int(s.fr[m] - s.n0[ci]), s.day[m], round(float(s.sc[s.fr[m]]), 2), int(p[0]), int(p[1])))
+                k = 0 if up[j, m] else 1; c = c0[k, m]; ci = s.ci[m]; L.append((int(s.fr[m]), 'comes' if k == 0 else 'goes', q['name'].replace('\n', ' '), 'zoom' if c < 5.5 else 'pan' if c < (MOVE + STILL) / 2 else 'STILL', s.clips[ci][:8], int(s.fr[m] - s.n0[ci]), s.day[m], round(float(s.sc[s.fr[m]]), 2), int(p[0]), int(p[1])))
         L.sort(); open(f'{os.environ.get("OUT", A)}/names_tell{s.part}.txt', 'w').write('\n'.join(' '.join(map(str, q)) for q in L)); n = lambda w: sum(q[3] == w for q in L)
         print('come or go inside the picture:', len(L), '| in a zoom', n('zoom'), '| with the camera moving', n('pan'), '| still', n('STILL')); full = [(q['name'], float(((s.on[j] & s.ok[j]) & (q['X'] > 40) & (q['X'] < 1880) & (q['Y'] > 40) & (q['Y'] < 1040)).sum()) / 10, float((up[j] & s.on[j]).sum()) / 10) for j, q in enumerate(I)]
         print('least seen:', [(a.replace('\n', ' '), round(b), round(c)) for a, b, c in sorted(full, key=lambda q: q[2] - q[1])[:24]])
@@ -132,8 +132,16 @@ class Part:
                 if not (s.on[j, a:b]).any(): continue
                 R.append((int(fr[a]) if a else -99, int(fr[b]) if b < s.M else s.N + 99, bool(a), bool(b < s.M)))
             if not R: continue
-            if q['land']: o['lands'][str(q['i'])] = {'name': q['name'], 'on': R}
+            if q['land']: o['lands'][str(q['i'])] = {'name': q['name'], 'on': R, 'd': [str(v)[:10] for v in s.F[0].N[q['i']][:2]]}
             else: k = q['kd']; c = np.r_[0, np.nonzero(np.diff(k))[0] + 1]; ci = int(s.ci[np.nonzero(up[j] & s.on[j])[0][0]]); o['towns'][q['name']] = {'side': int(side[j]), 'stop': q['stop'], 'at': [float(v) for v in q['at_'][ci]], 'size': [(int(fr[m]) if m else 0, LOOKS[k[m]]) for m in c], 'on': R}
+        # (one name after another for the same land: the one goes as the other comes, never a moment without)
+        V = [*o['lands'].values()]
+        for a in V:
+            for b in V:
+                if a['d'][1] == b['d'][0]:
+                    for x in range(len(a['on'])):
+                        for y in range(len(b['on'])):
+                            if a['on'][x][3] and b['on'][y][2] and abs(a['on'][x][1] - b['on'][y][0]) <= 2 * STEP: m = (a['on'][x][1] + b['on'][y][0]) // 2; a['on'][x] = (*a['on'][x][:1], m + names.FADE // 2, *a['on'][x][2:]); b['on'][y] = (m - names.FADE // 2, *b['on'][y][1:]); print('one after the other:', a['name'].replace('\n', ' '), '->', b['name'].replace('\n', ' '), m)
         s.tell(I, side, up)
         os.makedirs(f'{A}/names_plan', exist_ok=True); json.dump(o, open(f'{A}/names_plan/part{s.part}.json', 'w'), ensure_ascii=False, indent=0); print('written', len(o['towns']), 'towns', len(o['lands']), 'countries')
 @njit(cache=True)
