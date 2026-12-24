@@ -105,6 +105,18 @@ class Part:
         return I
     def go(s, side, choose=False):
         n = len(side); up = np.zeros((n, s.M), np.bool_); sc = np.zeros(n); lay(s.X, s.Y, s.on, s.ok, s.bi, s.r, s.w, s.here, s.land, s.near, s.stop, s.B, s.ns, s.ln, s.title, s.cap, s.sc[s.fr], np.hypot(s.pan, np.abs(s.zoom) * 500), s.cost, side, up, sc, s.want, choose); return up, sc
+    def write(s, I, side, up, sc):
+        """the plan, in frames of the whole part"""
+        fr = s.fr; o = {'clips': {c: {'from': int(s.n0[i]), 'n': int(s.n0[i + 1] - s.n0[i])} for i, c in enumerate(s.clips)}, 'towns': {}, 'lands': {}}; s.report = []
+        for j, q in enumerate(I):
+            d = np.diff(np.r_[0, up[j].astype(int), 0]); R = []
+            for a, b in zip(np.nonzero(d == 1)[0], np.nonzero(d == -1)[0]):
+                if not (s.on[j, a:b]).any(): continue
+                R.append((int(fr[a]) if a else -99, int(fr[b]) if b < s.M else s.N + 99, bool(a), b < s.M))
+            if not R: continue
+            if q['land']: o['lands'][str(q['i'])] = {'name': q['name'], 'on': R}
+            else: k = q['kd']; c = np.r_[0, np.nonzero(np.diff(k))[0] + 1]; ci = int(s.ci[np.nonzero(up[j] & s.on[j])[0][0]]); o['towns'][q['name']] = {'side': int(side[j]), 'stop': q['stop'], 'at': [float(v) for v in q['at_'][ci]], 'size': [(int(fr[m]) if m else 0, LOOKS[k[m]]) for m in c], 'on': R}
+        os.makedirs(f'{A}/names_plan', exist_ok=True); json.dump(o, open(f'{A}/names_plan/part{s.part}.json', 'w'), ensure_ascii=False, indent=0); print('written', len(o['towns']), 'towns', len(o['lands']), 'countries')
 @njit(cache=True)
 def through(X, Y, on, B, bi, P, o):
     n = B.shape[1]; M = len(X); R = np.zeros((n, M))
@@ -198,4 +210,4 @@ def lay(X, Y, on, ok, bi, r, w, here, land, near, stop, B, ns, ln, title, cap, s
 if __name__ == '__main__':
     part = int(sys.argv[1]); rounds = int(sys.argv[2]) if len(sys.argv) > 2 else 300; t0 = time.time(); S = Part(part); print('part', part, len(S.items), 'names', S.M, 'looks', round(time.time() - t0, 1), 's', flush=True)
     order = sorted(range(len(S.items)), key=lambda i: S.items[i]['pr']); I = S.pack(order); side = np.zeros(len(I), int); up, sc = S.go(side, True); print('first', round(sc.sum(), 1), round(time.time() - t0, 1), 's', flush=True)
-    names.better(S, I, side, rounds, t0)
+    up, sc = names.better(S, I, side, rounds, t0); S.write(I, side, up, sc)

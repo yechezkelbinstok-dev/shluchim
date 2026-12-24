@@ -99,6 +99,10 @@ def unhook(P, d, keep=None, ratio=.45, most=45.):
         t0, t1 = (v / max(1e-6, np.hypot(*v)) * L for v in (t0, t1)); w = np.linspace(0, 1, 16)[:, None]; C = (1 - w) ** 3 * a + 3 * w * (1 - w) ** 2 * (a + t0) + 3 * w * w * (1 - w) * (b - t1) + w ** 3 * b
         k0, k1 = q < u[i], q > u[j]; P = np.vstack([P[k0], C, P[k1]]); d = np.r_[d[k0], np.interp(u[i] + (u[j] - u[i]) * w[:, 0], q, d), d[k1]]
     return P, d
+def last(s):
+    """what the next piece needs of this one: where his dot stands at its end"""
+    os.makedirs(f'{at.D}/last', exist_ok=True); n = len(s.date) - 1; g = next((g for g in reversed(s.C['legs']) if g['d0'] < s.dist[n]), {})
+    json.dump({'area': s.area, 'date': int(s.date[n]), 'dot': [float(v) for v in (s.at_d(s.dist[n])[0] if len(s.pd) > 1 else s.path[0])], 'col': g.get('col')}, open(f'{at.D}/last/{s.clip}.json', 'w'))
 class Film:
     def spot(s, p): return np.array(pc.ll2(*PLACE[p['name']], s.area), float).ravel() if p['name'] in PLACE else s.km(p['xy'])[0]
     def __init__(s, clip, area=None):
@@ -291,21 +295,6 @@ class Film:
                 if e < g['d1']: P = np.vstack([P, s.at_d(e)[0]])
                 if len(P) > 1: o.append((P, g['mode'], g.get('col'), a))
         return o
-    def staying(s, i, f):
-        """is he at this town now, for a while and not only passing (or another of the Rebbeim, on his own way)? 0 to 1: it comes and goes over half a second"""
-        if not hasattr(s, '_stay'):
-            N = len(s.dist); fr = np.arange(N); G = [(fr, np.stack([np.interp(s.dist, s.pd, s.path[:, k]) for k in (0, 1)], 1) if len(s.pd) > 1 else np.repeat(np.float64(s.path[:1]), N, 0))]; s._stay = {}
-            for q in s.C.get('others') or []:
-                g = np.arange(max(0, int(q['f0'])), min(N, int(q['f1'] + (q.get('fade') or 0))), 4); R = [[r[0] for r in s.rest(int(v))] for v in g]
-                for j in range(max(map(len, R), default=0)): m = [len(r) > j for r in R]; G.append((g[m], np.array([r[j] for r in R if len(r) > j], float)))
-            if s.prev and s.prev.get('dot') is not None: G.append((np.arange(0, 60), np.repeat(np.float64([s.prev['dot']]), 60, 0)))
-            s._stayers = G
-        if i not in s._stay:
-            L = s._stay[i] = []; N = len(s.dist); P = np.float64(s.T[i][1:3])
-            for g, Q in s._stayers:
-                if not len(g): continue
-                m = np.hypot(*(Q - P).T) * s.sc[g] < 4; e = np.diff(np.r_[0, m.astype(int), 0]); L += [(int(g[a]), int(g[b - 1])) for a, b in zip(np.nonzero(e == 1)[0], np.nonzero(e == -1)[0]) if g[b - 1] - g[a] >= 40]
-        return max((min(1 if a == 0 else ease((f - a + 22) / 30), 1 if b >= len(s.dist) - 5 else ease((b + 22 - f) / 30)) for a, b in s._stay[i]), default=0)
     def rest(s, f):
         """the others, where they are at a frame: [(place, [(points, strength)], colour, strength of the dot)]"""
         o = []
@@ -362,14 +351,7 @@ class Film:
         """what the piece before leaves on the picture: its names (side and look) stay as they are, its dot goes slowly"""
         i = PARTS.index(s.clip) if s.clip in PARTS else 0; f = f'{at.D}/last/{PARTS[i - 1]}.json'; s.prev = json.load(open(f)) if i and os.path.exists(f) else None
         if s.prev and s.prev['area'] != s.area: s.prev = None              # (Part 2 begins afresh)
-        have = {t[0] for t in s.T}
-        for n, q in (s.prev['towns'] if s.prev else {}).items():
-            if n not in have: s.T.append((n, *q['at'], 'place' if q['look'] == 'place' else q['look'], {'name': n, 'xy': [-1e9, -1e9], 'visits': []} if q['look'] == 'place' else q['w']))
-    def plan(s):
-        import names; names.plan(s, s.prev and {**{n: (q['side'], q['look']) for n, q in s.prev['towns'].items()}, **{n: (0, 'land') for n in s.prev['lands']}})
-        os.makedirs(f'{at.D}/last', exist_ok=True); T = {t[0]: t for t in s.T}; n = len(s.date) - 1; g = next((g for g in reversed(s.C['legs']) if g['d0'] < s.dist[n]), {})
-        json.dump({'area': s.area, 'date': int(s.date[n]), 'dot': [float(v) for v in (s.at_d(s.dist[n])[0] if len(s.pd) > 1 else s.path[0])], 'col': g.get('col'), 'lands': [k for k, v in s.last.items() if v[1] == 'land'],
-                   'towns': {k: {'side': int(v[0]), 'look': v[1], 'at': [float(x) for x in T[k][1:3]], 'w': T[k][4] if isinstance(T[k][4], (int, float)) else 9} for k, v in s.last.items() if v[1] != 'land'}}, open(f'{at.D}/last/{s.clip}.json', 'w'), ensure_ascii=False)
+    def plan(s): import names; names.clip(s); last(s)
     @staticmethod
     def dense(P, step):
         q = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]; k = np.linspace(0, q[-1], max(2, int(q[-1] / step) + 1)); return np.stack([np.interp(k, q, P[:, i]) for i in (0, 1)], 1)
