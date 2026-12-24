@@ -15,4 +15,10 @@
 - **Lubavitch and Liadi** get their names before other towns of the same importance, when there isn't room for all.
 - **October 1927.** The Rebbe's ride up to Leningrad is only his dot moving, with no line, so there are never two red lines meeting there.
 - **Eretz Yisroel in 1929** has no country name on the map, because the towns fill all of it.
-- **Part 3:** the plan is in docs/PART3_PLAN.md. In it I left out the menorah by the White House, and put in five things from Hayom Yom.
+- **Part 3:** the plan is in docs/PART3_PLAN.md, and there is a first draft of the film on it, for you to look at. In it I left out the menorah by the White House, and put in five things from Hayom Yom.
+- **Part 2 now ends on the political map.** While the Rebbe and his mother are on the ship to New York, the land goes from terrain to the political map, and Part 3 starts from the same picture.
+- **Part 3, the dots.** Blue, all the same size. The line on the screen says "a place with Chabad mosdos", until you pick the word. The old places in New York, Paris and Eretz Yisroel that are not told about come in only when the whole world comes in.
+- **Part 3, the early yeshivas.** The ones from 5700 to 5705 stay on the map after that. When each of them closed I don't know.
+- **Part 3, Morocco.** A dot goes when its school closed, by the Joint's lists.
+- **Part 3, the borders.** After June 1967 all the land Israel held is in Israel's color; Sinai goes back in 1982. Crimea stays with Ukraine.
+- **Part 3, the children from Iran.** The line goes by way of Rome. That is a guess.

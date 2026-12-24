@@ -1,8 +1,10 @@
 # Part 3: the plan, from scratch
 
-For you to go over before anything is built. Change, cut or add whatever you want. Nothing from the old Part 3 is reused.
+For you to go over. Change, cut or add whatever you want. Nothing from the old Part 3 is reused.
 
-About 5 and a half minutes, June 1947 to today.
+There is a first draft of the film built on this plan, so you can look at it while you read. It is only a draft: nothing in it is final.
+
+About 6 minutes, June 1947 to today.
 
 ## How it looks
 
@@ -11,17 +13,20 @@ About 5 and a half minutes, June 1947 to today.
 - **Zooming in.** For a milestone the view goes to the place, stays, and only then goes on. Between milestones the view is wide and the date runs.
 - **Dots.** One dot is one place with Chabad mosdos. The first one is explained when it comes up. Until about 1960 every new place gets its name when its dot comes in. After that there are too many, and only the milestones get names.
 - **Size.** New York's dot is the same size as all the others, and so is its name.
-- **Two small maps** at the right side: the New York area, and Eretz Yisroel. They come in when the view goes wide for the first time, and go away when the big map is on that place itself.
+- **Two small maps** at the bottom left, where there is only ocean: the New York area, and Eretz Yisroel. They come in when the view goes wide for the first time, and go away when the big map is on that place itself.
 - **Not shown:** the old Anshe Lubavitch shuls. They are not from this story.
+- **A line under the small maps** says what a dot is: "a place with Chabad mosdos".
+- **Canada** has no name, as you said for the other parts. On a map of the whole world it may look like it was forgotten; tell me if you want it.
 
 ## Scene by scene
 
 The words in quotes are what would be written on the screen.
 
-**1. June 1947, the ship to New York.** The map changes on the way.
-"The Rebbe brings his mother to New York"
+**1. June 1947, the ship to New York.** The map changes on the way. This is the end of Part 2, and Part 3 starts from the same picture.
 
-**2. New York, then America.** The view goes in on Brooklyn, and one dot comes in with its name, Tomchei Tmimim. Then the view opens, and the others come in one after another, each with its name, in the order they opened: Montreal, Pittsburgh, Newark, Worcester, Buffalo, Rochester, Boston, Philadelphia, New Haven, Bridgeport, Chicago, Springfield, Providence.
+**2. New York, then America.** The view goes in on Brooklyn, and one dot comes in with its name.
+"Tomchei Tmimim, the first yeshiva the Frierdiker Rebbe founded in America"
+Then the view opens, and the others come in one after another, each with its name, in the order they opened: Montreal, Pittsburgh, Newark, Worcester, Buffalo, Rochester, Boston, Philadelphia, New Haven, Bridgeport, Chicago, Springfield, Providence.
 "The Frierdiker Rebbe has founded yeshivas in all these cities since he came to America"
 
 **3. Summer 1947, France.** One dot, Brunoy, near Paris.
@@ -33,20 +38,23 @@ The words in quotes are what would be written on the screen.
 **5. Yud Shevat 5710.** New York, 770. Then the Ohel in Queens.
 "Yud Shevat: histalkus of the Frierdiker Rebbe"
 
-**6. 5710, Morocco.** One dot, Meknes.
+**6. 5710, Morocco.** A line from Paris, and one dot, Meknes.
 "The Rebbe sends his first shliach to Morocco, as per the Frierdiker Rebbe's instructions"
 
 **7. Yud Shevat 5711.** 770.
 "Yud Shevat: the Rebbe accepts the nesius"
 
-**8. 5711 to 5715.** Morocco first: over sixty towns with Chabad schools come in, in two years. Then the view opens to the whole world for the first time, and the two small maps come in. Melbourne, Cleveland and more, by name.
+**8. 5711 to 5715.** Morocco first: the towns with Chabad schools come in, close to sixty in two years. When a school closed, its dot goes (from the Joint's own lists). Then the view opens to the whole world for the first time, and the two small maps come in. Melbourne, Cleveland and more, by name.
 "Chabad schools open in towns all over Morocco"
 
-**9. 5716, Kfar Chabad.** The attack on the school there, in which five boys and their teacher were killed.
-"After the attack in Kfar Chabad, the Rebbe sends a group of bochurim to Eretz Yisroel"
+**9. 5716, Kfar Chabad.**
+"Terrorists attack the school in Kfar Chabad. Five boys and their teacher are killed"
 
 **10. 5716, Camp Gan Israel.** The Rebbe's own trip, with a red line like in the first two parts. He went to the camp three times (5716, 5717, 5720), and I know of no other trip out of the city in all those years.
+The first time, the camp was in Ellenville.
 "The Rebbe visits Camp Gan Israel"
+Then a line goes from New York to Eretz Yisroel.
+"He sends a group of bochurim to Eretz Yisroel, to strengthen Kfar Chabad"
 
 **11. 5718, Ufaratzta.** The best scene for this map: the view opens from New York, and in the next few years the dots go to every side. Detroit, Buenos Aires, Milan, London, São Paulo, Miami, Minneapolis, by name.
 "The Rebbe calls for Ufaratzta"
@@ -60,7 +68,7 @@ The words in quotes are what would be written on the screen.
 **14. 5729, Los Angeles.** Zoomed in.
 "Shlomo Cunin, the Rebbe's shliach to California, opens the world's first Chabad House in Los Angeles"
 
-**15. 5734, New York.** Streets of the city from close.
+**15. 5734, New York.** The streets of the city, with little mitzvah tanks driving out from 770.
 "The Rebbe launches more mivtzoim, and mitzvah tanks go out in New York"
 
 **16. 5736, Eretz Yisroel.** Yerushalayim and Tzfas.
@@ -72,7 +80,7 @@ The words in quotes are what would be written on the screen.
 "Rosh Chodesh Kislev: the Rebbe goes home"
 
 **18. 5739, Iran.** From Tehran to New York.
-"The Rebbe has Jewish children brought out of Iran"
+"The Rebbe has Jewish children brought out of Iran, over 1,800 of them"
 
 **19. 5740.** The whole world.
 "The Rebbe institutes Lag BaOmer parades all over the world"
@@ -85,15 +93,15 @@ The words in quotes are what would be written on the screen.
 "The Rebbe begins giving out dollars every Sunday"
 "Hei Teves, Didan Notzach: the court rules that the library belongs to Agudas Chassidei Chabad"
 
-**22. 5748.** Shluchim from every side come to New York.
+**22. 5748.** Shluchim fly in to New York from every side.
 "The first worldwide Kinus HaShluchim"
 Then 770: "Chof-Beis Shevat: histalkus of Rebbetzin Chaya Mushka"
 
-**23. 5750 to 5752.** The Soviet Union comes apart into its countries, once, with no jump, and dots come in there: Moscow, Kiev, Tashkent and on.
-"Shluchim go to the former Soviet Union"
-
-**24. Chof-Ches Nissan 5751.** 770. Just the date and the quote.
+**23. Chof-Ches Nissan 5751.** 770. Just the date and the quote.
 "Tut altz vos ir kent"
+
+**24. 5750 to 5752.** The Soviet Union comes apart into its countries, once, with no jump, and dots come in there: Moscow, Kiev, Tashkent and on.
+"Shluchim go to the former Soviet Union"
 
 **25. Chof-Zayin Adar 5752 and 5754.** The Ohel, then New York.
 "The Rebbe has a stroke at the Ohel"
@@ -111,7 +119,7 @@ Then 770: "Chof-Beis Shevat: histalkus of Rebbetzin Chaya Mushka"
 I found the list from the front of Hayom Yom, in English, on chabad.org ("Timeline Sketch"), and went over every year. Most of it is things the Rebbe asked people to learn or do, which a map can't show. From it:
 
 - New in the film because of it: 9 (the bochurim to Eretz Yisroel), 10 (Gan Israel), 11 (Ufaratzta), 12 (Rebbetzin Chana), 18 (Iran).
-- Also in it, and already here: 6, 7, 13, 15, 16, 19, 20, 21, 22 (the Rebbetzin), 24, 26.
+- Also in it, and already here: 6, 7, 13, 15, 16, 19, 20, 21, 22 (the Rebbetzin), 23, 26.
 - Not in it, but kept: 14 (Los Angeles), 17 (the heart attack), 22 (the Kinus), 25 (the strokes).
 
 Good ones I left out, which you may want back:
@@ -138,4 +146,6 @@ Out by my own choice: the menorah by the White House (5740). It can come back.
 - The yeshivas of 1940 to 1945, Brunoy, Lod and Kfar Chabad: Vedaata, by day.
 - The dots: 3,852 places from your site's list, with 4,468 mosdos. For 2,145 of the mosdos the year is sure. For 1,588 it is known less surely. 735 have no year anywhere, and are spread out by area, the way you told me on December 19.
 - Iran: chabad.org says more than 1,800 children, 1978 to 1981.
-- Still to check before building: which camp grounds the Rebbe went to in 5716, and the places in Morocco that have no exact spot yet (12 of 85).
+- Ellenville: Lubavitch.com, June 2026.
+- New York's and Los Angeles's streets: the US Census. They are today's streets; the highways come in on the map around 1960.
+- Still open: the places in Morocco that have no exact spot yet (they are not on the map), and the way the children from Iran flew. The line goes by way of Rome, which is my guess.
