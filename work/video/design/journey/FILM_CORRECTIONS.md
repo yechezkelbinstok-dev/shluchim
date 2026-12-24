@@ -467,3 +467,6 @@ The drawing of the new Part 3 copy was stopped at 16:29 UTC (a quarter done): th
      (Seen for 197: the map is kept in three levels of detail for the East and five for the West, and goes from one to the next all at once, 87 times in Part 1 and the first piece of Part 2; islands, coast and lakes change in one frame. The same as 195. After the review: the next level comes in over the zoom, never in one frame.)
 198. (Part 1a, Liadi, about 1801-12, with a close photo of the screen, kept outside the repo: the black edge of the town's dot shows at the left of his red dot) "Look how the dot isn't properly over the dot"
      (Measured for 198, all clips of both parts, places where he stands still: Liadi 6.4 px off for 1704 frames from 17130, Krasne 7.8 px for 138 frames from 18936, Riazan 2.9 px from 20334; Chevron 2 px and Tzfas 1.1 px, 1929; all else under 1 px. Told the owner; to be lined up after the review.)
+199. (Part 1a, September 1812) "After Napoleonic armies advance from mohainsk there's a fucking MAJOR JUMP to Moscow / It's not even a fucking jump it's a fucking teleportation what the fuck"
+200. (Part 1a, November 1812) "Ugh Kursk also moves aside for him / I guess maybe I should stop mentioning all them?"
+     (Yes: the names that move aside are 168, one and the same cause, and are being taken out everywhere.)
