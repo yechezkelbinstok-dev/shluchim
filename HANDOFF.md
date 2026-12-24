@@ -163,6 +163,17 @@ though obviously if you find new moisdois then of course they get added").
   as before to within anti-aliasing (under 100 pixels in 344,000), and taps pick the same areas.
 - **The Hebrew-letters switch no longer reloads the page (Dec 24):** it writes the year, the timeline's years and the open
   card again. The Hebrew-years switch still reloads, since it moves every date into another year.
+- **Soviet Russia after the war (Dec 24, owner: "Was there really zero chabad in the Russian SFSR from the Holocaust till
+  the lameds??? Even clandestine ones?").** There wasn't: Russia had nothing from Oct 1941 to 1984 because only the
+  pre-war yeshivas and postings were in. Four places added, by hand in data/history-records.json and in
+  work/history/build_records.py (`SOVIET_RUSSIA`), with cards in data/history-cards.json: Marina Roshcha, Moscow's
+  Chabad shul (5686-5750, until Rabbi Berel Lazar; today's center); Reb Mottel Lifshitz, Moscow's shochet and mohel
+  (5727-5753); the Chabad community of Leningrad (5705 until Rabbi Mendel Pewzner, July 1992); Rabbi Yitzchok Kogan's
+  home in Leningrad (5736 to Nov 1986). Each has two sources or more (Chabadpedia with Derher 5785, Sichos in English,
+  Wikipedia, lubavitch.com, chabad.org, FEOR). Russia is now shaded from 1920 to today. Not added: Chamah (5716; its
+  work was in Samarkand and Tashkent, already in), Malakhovka's shul (not shown to be Chabad), Kol Yaakov (not Chabad).
+  `build_records.py` no longer makes data/history-records.json byte for byte (later fixes were made in the file by
+  hand, such as place labels), so add records to the file itself, not by running it.
 - **Year by year (owner, Dec 23, the rule at the top):** each year of web/growth.html shows the world's countries as
   they stood at the end of that year (a change counts in the year it was made, Hebrew or Gregorian), shaded from the
   first shliach, center or roll-call year inside them: the Russian Empire, then the Soviet Union, then Russia; the

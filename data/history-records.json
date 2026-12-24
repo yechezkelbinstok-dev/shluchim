@@ -280383,6 +280383,144 @@
    "tier": 2
   },
   {
+   "id": "mos-marina",
+   "kind": "community",
+   "title": "Marina Roshcha, the shul of Moscow's Chabad chassidim through the Soviet years: farbrengens, weddings and brissin, the Rebbe's secret emissaries; its underground mikvah (5746), destroyed by the KGB and reopened a year later",
+   "who": [
+    "Reb Avraham Genin",
+    "Rabbi Gershon Tzvi Rosenstein",
+    "Reb Sasha Lukatsky"
+   ],
+   "place": {
+    "name": "Moscow",
+    "name_he": "מוסקבה",
+    "lat": 55.7908,
+    "lon": 37.6081,
+    "veyadata": "p005",
+    "coordHow": "Wikipedia (5a Vtoroy Vysheslavtsev Lane)"
+   },
+   "from": "1926",
+   "end": "1990",
+   "sources": [
+    "https://chabadpedia.co.il/wiki/%D7%94%D7%9E%D7%A8%D7%9B%D7%96_%D7%94%D7%99%D7%94%D7%95%D7%93%D7%99_%D7%A7%D7%94%D7%99%D7%9C%D7%AA%D7%99_%D7%9E%D7%90%D7%A8%D7%99%D7%A0%D7%94_%D7%A8%D7%95%D7%A9%D7%A6%27%D7%94_%28%D7%9E%D7%95%D7%A1%D7%A7%D7%91%D7%94%29",
+    "https://en.wikipedia.org/wiki/Maryina_Roshcha_Synagogue",
+    "https://mikvah.org/article/thank-you-mr-brezhnev",
+    "https://chabadpedia.co.il/wiki/%D7%90%D7%91%D7%A8%D7%94%D7%9D_%D7%92%D7%A0%D7%99%D7%9F",
+    "https://chabadpedia.co.il/wiki/%D7%96%D7%90%D7%91_%D7%95%D7%95%D7%92%D7%A0%D7%A8",
+    "https://chabadpedia.co.il/wiki/%D7%91%D7%A2%D7%A8%D7%9C_%D7%9C%D7%90%D7%96%D7%90%D7%A8"
+   ],
+   "quote": "Chabadpedia: 'שמו של בנין בית הכנסת של חסידי חב\"ד בתקופת הקומוניזם במוסקבה'; 'שימש את הקהילה בתקופות החשוכות ביותר של השלטון, והיווה את מרכז העצבים של הפעילות החב\"דית'; 'אל בית כנסת זה נהגו להגיע שלוחיו החשאיים של הרבי'. Wikipedia: a Hasidic congregation 'established in 1925'. Sichos in English (mikvah.org): 'in 5746 (1986) the Chassidim decided to build a mikvah in Moscow's Chassidic shul, Marina Roscha'; the KGB destroyed it, and 'After a year ... the Russian authorities agreed to reopen the mikvah'. Genin came there after his wounding in 1943 (Chabadpedia); Wagner walked there every Shabbos in the 5730s (Chabadpedia). Rabbi Berel Lazar was sent in 5750 as its rav (Chabadpedia).",
+   "via": "our research",
+   "fromNote": "Chabadpedia: the land given in 5686; the building 1926-28 (founding-years note); Wikipedia: the congregation 'established in 1925'",
+   "endNote": "5750 (1990): Rabbi Berel Lazar sent as its rav; today's center",
+   "listings": [
+    "249438"
+   ],
+   "type": "community",
+   "show": "dot",
+   "tier": 2
+  },
+  {
+   "id": "mos-lifshitz",
+   "kind": "shlichus",
+   "title": "Reb Mottel Lifshitz ('der shochet'), shochet and mohel of Moscow; the Rebbe would not let him leave the city without a shochet",
+   "who": [
+    "Reb Mottel Lifshitz"
+   ],
+   "place": {
+    "name": "Moscow",
+    "name_he": "מוסקבה",
+    "lat": 55.752,
+    "lon": 37.617,
+    "veyadata": "p005",
+    "coordHow": "veyadata"
+   },
+   "from": "1967",
+   "end": "1993",
+   "sources": [
+    "https://chabadpedia.co.il/wiki/%D7%91%D7%A8%D7%95%D7%9A_%D7%9E%D7%A8%D7%93%D7%9B%D7%99_%D7%9C%D7%99%D7%A4%D7%A9%D7%99%D7%A5",
+    "https://derher.org/wp-content/uploads/5785-12-6.pdf"
+   ],
+   "quote": "Chabadpedia: 'בשנת תשכ\"ז עבר לגור במוסקבה שם התגורר למעלה מחצי יובל שנים'; 'הרבי לא אישר לו להשאיר את המקום בלי שוחט', the Rebbe writing in 5737: 'בכל העיר וסביבותיה נשארו רק מתי מספר ביותר כשוחט וכיוצא בזה - ואיך זה יעזבם'; his wife passed away in Shevat 5753 and a month later he left Russia. A Chassidisher Derher (5785): 'If the authorities find out I shechted here, they'll revoke my permit in Moscow.'",
+   "via": "our research",
+   "endNote": "a month after Shevat 5753",
+   "type": "shlichus",
+   "show": "dot",
+   "tier": 2
+  },
+  {
+   "id": "len-community",
+   "kind": "community",
+   "title": "The Chabad community of Leningrad after the war: small and underground; Rabbi Moshe Mordechai Epstein its unofficial rav; Rabbi Refoel Nimotin its shochet, with a mikvah in his home, kept there by the Rebbe",
+   "who": [
+    "Rabbi Moshe Mordechai Epstein",
+    "Rabbi Refoel Nimotin",
+    "Reb Avraham Medalia"
+   ],
+   "place": {
+    "name": "Saint Petersburg",
+    "name_he": "לנינגרד",
+    "label": "Leningrad",
+    "lat": 59.939,
+    "lon": 30.315,
+    "veyadata": "p006",
+    "coordHow": "veyadata"
+   },
+   "from": "1945",
+   "end": "1992-07",
+   "sources": [
+    "https://chabadpedia.co.il/wiki/%D7%A4%D7%98%D7%A8%D7%91%D7%95%D7%A8%D7%92",
+    "https://chabadpedia.co.il/wiki/%D7%9E%D7%A9%D7%94_%D7%9E%D7%A8%D7%93%D7%9B%D7%99_%D7%A2%D7%A4%D7%A9%D7%98%D7%99%D7%99%D7%9F",
+    "https://chabadpedia.co.il/wiki/%D7%A8%D7%A4%D7%90%D7%9C_%D7%A0%D7%99%D7%9E%D7%95%D7%98%D7%99%D7%9F",
+    "https://chabad.info/news/470742/",
+    "https://derher.org/wp-content/uploads/5785-12-6.pdf",
+    "https://feor.ru/administrative-units/sankt-peterburg/"
+   ],
+   "quote": "Chabadpedia (Petersburg): 'אחרי המלחמה, קהילת חב\"ד בעיר קמה בשנית, קטנה יותר, מחתרתית אבל חסידית ביותר'; Epstein was the unofficial rav of the Chabad chassidim from 5679 'עד עלייתו לארץ הקודש' (5736). Chabadpedia (Nimotin): 'החזיק בתוך ביתו מקווה טהרה ששימש יהודים מכל רחבי ברית-המועצות'; 'ביקש את רשות הרבי לעזוב את רוסיה, אך הרבי הורה לו להישאר' (Ki Karov 117); 'עם נפילת מסך הברזל, יצא'. A Chassidisher Derher (5785): most of the community that stayed 'left the Soviet Union in the years after the Six-Day War. Only a tiny handful of Chassidim remained'; Kogan became 'a close talmid of Reb Refoel Neymotin, an elderly Tomim from Lubavitch still living in Leningrad, and other Chassidim like Reb Avraham Medalia'. FEOR, Rabbi Mendel Pewzner's bio: 'С июля 1992г. – посланник Любавического Ребе в С.-Петербурге'; Chabadpedia (Petersburg): today he is 'רבה הראשי של פטרבורג ורב קהילת חב\"ד המקומית'.",
+   "via": "our research",
+   "fromNote": "'after the war'",
+   "type": "community",
+   "show": "dot",
+   "tier": 2,
+   "endNote": "July 1992: Rabbi Mendel Pewzner, the Rebbe's shliach, rav of the city's Chabad community (today's center)",
+   "listings": [
+    "117980"
+   ]
+  },
+  {
+   "id": "len-kogan",
+   "kind": "shlichus",
+   "title": "Rabbi Yitzchok Kogan's home in Leningrad, 'the Chabad House behind the Iron Curtain': a minyan, shiurim, weddings and brissin in secret, kosher food; he learned shechita when the city was left without kosher meat",
+   "who": [
+    "Rabbi Yitzchok Kogan"
+   ],
+   "place": {
+    "name": "Saint Petersburg",
+    "name_he": "לנינגרד",
+    "label": "Leningrad",
+    "lat": 59.939,
+    "lon": 30.315,
+    "veyadata": "p006",
+    "coordHow": "veyadata"
+   },
+   "from": "1976",
+   "end": "1986-11",
+   "sources": [
+    "https://derher.org/wp-content/uploads/5785-12-6.pdf",
+    "https://chabadpedia.co.il/wiki/%D7%99%D7%A6%D7%97%D7%A7_%D7%A7%D7%95%D7%92%D7%9F",
+    "https://chabadpedia.co.il/wiki/%D7%A4%D7%98%D7%A8%D7%91%D7%95%D7%A8%D7%92",
+    "https://www.lubavitch.com/profile-in-courage-the-tzadik-of-leningrad/",
+    "https://www.chabad.org/5387559"
+   ],
+   "quote": "A Chassidisher Derher (5785), on his coming to 770 in Kislev 5747: 'For the previous ten years, he had been responsible for a spiritual revolution in ... the city of Leningrad. His \"Chabad House\" had been operating right under the nose of the Soviet regime'; 'His home served as a shul and the central hub of Jewish life in Leningrad'; 'no kosher meat could be obtained in Leningrad for a full two years', so he learned shechita. Chabadpedia: 'היה מראשי פעילי חב\"ד בלנינגרד משנות הלמ\"דים המאוחרות'; (Petersburg) 'בעיקר בשנות בין השנים תש\"מ - תשמ\"ז'. Chabad.org: exit visas in 1986 after a 14-year wait.",
+   "via": "our research",
+   "fromNote": "the ten years before Kislev 5747 (Derher); Chabadpedia: from the late 5730s",
+   "endNote": "he left the Soviet Union in Nov 1986",
+   "type": "shlichus",
+   "show": "dot",
+   "tier": 2
+  },
+  {
    "id": "geo-shluchim",
    "kind": "network",
    "title": "The Chabad shluchim in Georgia, from Levitin's first network to the 1946 exit",

@@ -40,7 +40,15 @@
   "Rabbi Zalman Abelsky": "הרב זלמן אבלסקי",
   "Leah Abelsky": "לאה אבלסקי",
   "Rabbi Mendel Gotzel": "הרב מענדי גוצל",
-  "Leah Gotzel": "לאה גוצל"
+  "Leah Gotzel": "לאה גוצל",
+  "Reb Avraham Genin": "ר׳ אברהם גנין",
+  "Rabbi Gershon Tzvi Rosenstein": "הרב גרשון צבי רוזנשטיין",
+  "Reb Sasha Lukatsky": "ר׳ סאשה לוקצקי",
+  "Reb Mottel Lifshitz": "ר׳ מאטל ליפשיץ",
+  "Rabbi Moshe Mordechai Epstein": "הרב משה מרדכי עפשטיין",
+  "Rabbi Refoel Nimotin": "הרב רפאל נימוטין",
+  "Reb Avraham Medalia": "ר׳ אברהם מדליה",
+  "Rabbi Yitzchok Kogan": "הרב יצחק קוגן"
  },
  "cards": {
   "mor-network": {
@@ -370,6 +378,68 @@
    "d": [
     "He built a mikvah in his home and, after Rabbi Levi Yitzchak's passing, looked after his Ohel until he left Russia in 5739.",
     "הקים מקווה טהרה בביתו, ולאחר פטירת ר׳ לוי יצחק עסק באחזקת הציון עד יציאתו מרוסיה בתשל״ט."
+   ]
+  },
+  "mos-marina": {
+   "n": [
+    "Marina Roshcha, Moscow's Chabad shul",
+    "מארינה רושצ׳ה, בית הכנסת החב״די במוסקבה"
+   ],
+   "d": [
+    "The chassidim kept it open through the Soviet years, and the Rebbe's secret emissaries came there. Its underground mikvah, built in 5746, was destroyed by the KGB and reopened a year later.",
+    "החסידים החזיקו אותו בכל שנות השלטון הסובייטי, ואליו הגיעו שלוחיו החשאיים של הרבי. המקווה שנבנה בו במחתרת בתשמ״ו נהרס בידי הק.ג.ב. ונפתח מחדש כעבור שנה."
+   ],
+   "who": [
+    [
+     "People:",
+     "אישים:",
+     [
+      "Reb Avraham Genin",
+      "Rabbi Gershon Tzvi Rosenstein",
+      "Reb Sasha Lukatsky"
+     ]
+    ]
+   ]
+  },
+  "mos-lifshitz": {
+   "n": [
+    "Reb Mottel Lifshitz",
+    "ר׳ מאטל ליפשיץ"
+   ],
+   "d": [
+    "Shochet and mohel of Moscow from 5727. The Rebbe would not let him leave the city without a shochet, and he left Russia in 5753.",
+    "שוחט ומוהל במוסקבה מתשכ״ז. הרבי לא הסכים שיעזוב את העיר בלי שוחט, והוא יצא מרוסיה בתשנ״ג."
+   ]
+  },
+  "len-community": {
+   "n": [
+    "The Chabad community of Leningrad",
+    "קהילת חב״ד בלנינגרד"
+   ],
+   "d": [
+    "Small and underground after the war. Rabbi Moshe Mordechai Epstein was its unofficial rav. Rabbi Refoel Nimotin, its shochet, kept a mikvah in his home and stayed on at the Rebbe's word.",
+    "קטנה ומחתרתית לאחר המלחמה. הרב משה מרדכי עפשטיין היה רבה הבלתי רשמי. הרב רפאל נימוטין, השוחט, החזיק מקווה בביתו ונשאר בעיר בהוראת הרבי."
+   ],
+   "who": [
+    [
+     "People:",
+     "אישים:",
+     [
+      "Rabbi Moshe Mordechai Epstein",
+      "Rabbi Refoel Nimotin",
+      "Reb Avraham Medalia"
+     ]
+    ]
+   ]
+  },
+  "len-kogan": {
+   "n": [
+    "Rabbi Yitzchok Kogan",
+    "הרב יצחק קוגן"
+   ],
+   "d": [
+    "His home in Leningrad was its Chabad House under the Soviets: a minyan, shiurim, weddings and brissin in secret, and kosher food. He learned shechita when the city was left without kosher meat.",
+    "ביתו בלנינגרד היה בית חב״ד תחת השלטון הסובייטי: מניין, שיעורים, חתונות ובריתות בסתר, ואוכל כשר. כשנשארה העיר בלי בשר כשר, למד שחיטה."
    ]
   },
   "geo-shluchim": {
