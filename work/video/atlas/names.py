@@ -10,6 +10,7 @@ WEIGHT = {'Kremenchug': [('1812-09-01', 'chabad')], 'Shklov': [('1772', 'chabad'
 HIDE = {'Otvotsk': '1935-07-01'}                                        # not on the map before he moves there
 SIDE = (0, .03, .05, .06, .07, .08, .10, .11)                            # right of its dot if all else is equal, then left, above, below, the corners
 SET = {('alter_rebbe', 'Haditch'): 6, ('alter_rebbe', 'Orel'): 1}                                          # a side given by hand, where what comes in the next piece asks for it: the Mitteler Rebbe's way out of Haditch ran through the word
+GLIDE = {'alter_rebbe': (10415, 10485), 'frierdiker_rebbe': (1900, 2060)}                           # a pan in which a country's name may come in slowly, as in a zoom: Latvia and Lithuania come out from under the date there, and stayed without a name to 1927; Prussia goes in 1795 as the camera moves off it
 FIRST = {'Lubavitch', 'Liadi', 'Horodok'}                                         # of the towns of the same weight, these are set down first
 STEP, FADE = 6, 48                                                     # frames between looks; frames a name takes to come in the middle of the picture
 class Item: pass
@@ -102,9 +103,9 @@ def plan(F, carry=None):
             for q in runs(h):
                 if q[1] - q[0] > most or (v[q[0]:q[1]] < 45).any(): bad[q[0]:q[1]] = True
         return see, bad
-    def windows(see, bad, a, first, last, born=False, dies=False, strict=False):
+    def windows(see, bad, a, first, last, born=False, dies=False, strict=False, pan=None):
         """the stretches a name may stand: they begin and end off the picture, in a real zoom, or at the clip's own ends"""
-        n = len(see); z = zoom[a:a + n] & (not strict); o = []
+        n = len(see); z = zoom[a:a + n] & (not strict); o = []; z = z | pan[a:a + n] if pan is not None else z
         for x, y in runs(~bad):
             sx = sy = False
             if x > 0 or (a == 0 and not first) or (a > 0 and see[0] and not born):
@@ -160,7 +161,7 @@ def plan(F, carry=None):
             first, last = q.a == 0 and (not carry or q.t[0] in carry), q.b == M
             if q.k == 'land':
                 see, bad = faults(q.box, q.a, q.X, q.Y, False); bad |= see & clash(q.box, q.a)
-                W = windows(see, bad, q.a, first, last, q.born, q.dies, strict=STRICT > 1)
+                g = GLIDE.get(F.clip, (0, 0)); W = windows(see, bad, q.a, first, last, q.born, q.dies, strict=STRICT > 1, pan=(fr >= g[0]) & (fr < g[1]))
                 if q.a == 0 and q.t[0] in carry and see[0] and not (W and W[0][0] == 0):
                     k = stay(q.box, q); F.PC.setdefault(q.i, []).append((-99, int(fr[k]), 0, 'land', False, True)); done.append((0, k, q.box[:k], None, q.t[0])); W = [(x, y, sx, sy, on) for x, y, sx, sy, on in W if x >= k + 40]
                 for x, y, sx, sy, on in W: F.PC.setdefault(q.i, []).append((int(fr[q.a + x]) if q.a + x else -99, int(fr[min(q.a + y, M - 1)]) if q.a + y < M else N + 99, 0, 'land', sx, sy)); done.append((q.a + x, q.a + y, q.box[x:y], None, q.t[0]))

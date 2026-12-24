@@ -43,3 +43,6 @@
 - **"Ottoman Moldavia" in 1777.** When Reb Mendel Horodoker turns the Alter Rebbe back at the Ottoman border, the land across the river had no name. Now it has this one, for that trip only.
 - **Sweden and Estonia** have their names when the Frierdiker Rebbe goes that way in March 1940.
 - **"France" in spring 1940** stands a little to the left of its middle, so that his way from Paris to Vichy doesn't run through the word.
+- **The Civil War, a few days off.** Some towns were taken behind the lines days before the front got to them (Belaya Tserkov and Kharkov in November 1918, Zhitomir in June 1920). On the map that looked like bubbles popping up, so the front now takes them when it gets there. The film only shows the year at that point.
+- **Khotin, 1918.** The northern tip of Bessarabia is shown as Austria's until November 1918, then Romania's. Before, a green wedge of Soviet land was left there.
+- **Country names that were missing** are in: Austria-Hungary in 1915, Romania, Hungary and Czechoslovakia after 1918, Latvia and Lithuania in 1922 to 1924, Prussia in 1794. "White Army" stands further south, where the front never runs through it.
