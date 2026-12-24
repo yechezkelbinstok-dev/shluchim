@@ -327,3 +327,5 @@ year's borders; 3. the written plan of Part 3; 4. period railroads and roads, an
      -> a caption at the start of the war: the communist Red Army against the White Army.
 150. (same message) "Also that whole tekufah is insanely jumpy and non fluid" -> the whole stretch November 1917 to March 1921 (both clips): fronts that flow, nothing that jumps, pops up or changes color at once. The same fault to be looked for in every other moving front.
 151. (same message) "also you don't have to say that the Rebbe was there all throughout the war that's extremely unnecessary" -> "The Rebbe Rashab lives in Rostov all through the war" out.
+152. (Dec 24, about 8:05 am; they stopped the work on 150) "With that being said though I did not fully review your renders yet I'll do when I'm at my computer I guess / Also let's go through all these caption situations so I can try approving please"
+     -> 16 captions of Parts 1 and 2 put to the owner in the chat, numbered. 150 (flow.py, begun, not used anywhere yet), 149 and 151 wait: not in the film yet.
