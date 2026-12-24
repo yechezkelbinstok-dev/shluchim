@@ -439,7 +439,7 @@ VOICE = {
              place='פטרבורג', date='1843-07', heb='תמוז–אב תר"ג'),
         dict(text='The minister calls him a rebel against the Czar. He answers: a rebel against the king pays with his body, a rebel against the King of Kings pays with his neshama. Which is the greater rebellion?',
              place='פטרבורג', date='1843-07', heb='תמוז–אב תר"ג'),
-        dict(text='Yidden across Russia fast and daven for him, and in the end the government gives in and drops both gezeiros: the forced secular studies and the ban on learning Chassidus',
+        dict(text='Yidden across Russia fast and daven for him, and in the end the government gives in and drops both gezeiros',
              place='פטרבורג', date='1843-09', heb='אלול תר"ג')]),
     'vey-e4446': 'Yud-Gimmel Nissan: the Tzemach Tzedek is nistalek in Lubavitch, where he is buried',
     'new:mhs-birth': 'The Rebbe Maharash is born in Lubavitch, the seventh son of the Tzemach Tzedek',

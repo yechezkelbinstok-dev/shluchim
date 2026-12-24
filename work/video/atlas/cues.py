@@ -7,12 +7,13 @@
 #   hold   stays up as long as it did (the histalkus captions do by themselves)
 EDIT = {
  ('mitteler_rebbe', 'The Mitteler Rebbe establishes a Chabad community in Chevron'): dict(out=1.2),                                     # 81: nothing of it is seen
- ('tzemach_tzedek', 'Yidden across Russia fast and daven'): dict(text='Yidden across Russia fast and daven for him, and in the end the government gives in and drops both gezeiros: the forced secular studies and the ban on learning Chassidus'),   # 18
+ ('tzemach_tzedek', 'Yidden across Russia fast and daven'): dict(text='Yidden across Russia fast and daven for him, and in the end the government gives in and drops both gezeiros'),   # 18
  ('frierdiker_rebbe', 'For years the Frierdiker Rebbe has been sending'): dict(text='The Frierdiker Rebbe is arrested in Leningrad for spreading Yiddishkeit in Russia'),   # 24
  ('frierdiker_rebbe', 'Gimmel Tammuz: the sentence'): dict(text='The sentence is changed again, and he leaves Spalerka for three years of exile in Kostroma'),   # 26, 123
  ('rr1930', 'The Frierdiker Rebbe sets out from Riga'): dict(text='The Frierdiker Rebbe sets out from Riga for Eretz Yisroel', split=('In Berlin the Rebbe joins him, and travels with him as far as Italy', ('by', 13.38, 52.52))),
  ('rr1930', 'In Tel Aviv and the moshavos'): dict(at=('Tel Aviv', 0)),                                                                  # 121
  ('rr1930', 'The Frierdiker Rebbe arrives in New York'): dict(text='The Frierdiker Rebbe arrives in New York'),                          # 147
+ ('chicago', 'In Chicago he meets with the rabbonim'): dict(text='In Chicago he meets with the rabbonim about the state of Yiddishkeit'),      # 153
  ('poland', 'He settles in Warsaw'): dict(text='He settles in Warsaw, and his family joins him from Riga', at=('Warsaw', 0)),
  ('poland', 'After years of requests'): dict(shift=-1.2),
  ('france', 'The Frierdiker Rebbe moves into 770'): dict(out=.4),                                                                       # 81
@@ -64,12 +65,12 @@ def war(C, clip):
     cam = lambda f: (list(C['frames']['cam'][f]) + [0])[:4]; out, back = 200, 200; W = seen_from(C, 33.6, 51.0, .80)
     if clip == 'rashab':
         a, b = 5136, 5300; n = 1650; K = [(0, '1916-08-01'), (out - 40, '1917-11-10'), (out + 60, '1918-01-20'), (out + 100, '1918-02-17'), (out + 330, '1918-05-10'), (out + 600, '1918-11-08'), (out + 850, '1919-02-12'), (out + 990, '1919-05-18'), (out + 1290, '1919-10-14'), (out + 1540, '1920-01-10'), (out + n, '1920-02-25'), (out + n + back - 40, '1920-03-19'), (out + n + back, '1920-03-20T12:00')]
-        T = [(out - 110, 'Civil war breaks out across Russia'), ('1918-05-06', 'The German army briefly occupies Rostov'), ('1918-11-26', 'The Germans leave, and the White Army holds Rostov'), ('1919-06-25', 'The Rebbe Rashab lives in Rostov all through the war'), ('1920-01-08', 'The Red Army takes Rostov')]; Z = move(W, cam(b), back)
+        T = [(out - 170, 'Civil war breaks out in Russia between the communists, known as the Red Army, and their opponents, known as the White Army', 7.3), ('1918-05-06', 'The German army briefly occupies Rostov'), ('1918-11-26', 'The Germans leave Rostov, and the White Army takes over'), ('1920-01-08', 'The Red Army takes Rostov')]; Z = move(W, cam(b), back)
     else:
         a, b = 800, 1080; n = 700; back = 170; K = [(0, '1920-03-27'), (out, '1920-04-20'), (out + 90, '1920-05-10'), (out + 330, '1920-08-14'), (out + 560, '1920-10-20'), (out + 640, '1920-11-16'), (out + n, '1921-03-24'), (out + n + back, C['frames']['date'][b])]
-        K = [(k, d if isinstance(d, str) else str(np.datetime64(int(d), 'ms'))) for k, d in K]; T = [('1920-04-22', 'War with Poland follows'), (out + 575, 'The war ends, and the new borders are set')]; Z = move(W, cam(b), back)
+        K = [(k, d if isinstance(d, str) else str(np.datetime64(int(d), 'ms'))) for k, d in K]; T = [(out + 575, 'The Red Army wins, and Russia is left under communist rule')]; Z = move(W, cam(b), back)
     m = out + n + back; date = clock(K, m); date = np.maximum.accumulate(np.clip(date, C['frames']['date'][a], C['frames']['date'][b])); splice(C, a, b, np.vstack([move(cam(a), W, out), np.repeat([W], n, 0), Z]), date)
-    for t, x in T: f = a + (t if isinstance(t, int) else int(np.searchsorted(date, np.datetime64(t, 'ms').astype(np.int64)))); C['captions'].append(dict(text=x, f0=f, f1=f + 60 * (len(x.split()) / 2.6 + 1.8)))
+    for t, x, *z in T: f = a + (t if isinstance(t, int) else int(np.searchsorted(date, np.datetime64(t, 'ms').astype(np.int64)))); C['captions'].append(dict(text=x, f0=f, f1=f + 60 * (z[0] if z else len(x.split()) / 2.6 + 1.8)))
     C['captions'].sort(key=lambda q: q['f0'])
 WPS, REST = 2.6, 1.8                                                     # a caption is up no longer than its words at an easy reading pace and a moment more; and no less than at a brisk one (LEAST)
 LEAST = lambda t: 60 * max(2.6, len(t.split()) / 3.1 + 1)

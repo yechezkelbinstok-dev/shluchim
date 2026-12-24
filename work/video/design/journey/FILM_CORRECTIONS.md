@@ -329,3 +329,13 @@ year's borders; 3. the written plan of Part 3; 4. period railroads and roads, an
 151. (same message) "also you don't have to say that the Rebbe was there all throughout the war that's extremely unnecessary" -> "The Rebbe Rashab lives in Rostov all through the war" out.
 152. (Dec 24, about 8:05 am; they stopped the work on 150) "With that being said though I did not fully review your renders yet I'll do when I'm at my computer I guess / Also let's go through all these caption situations so I can try approving please"
      -> 16 captions of Parts 1 and 2 put to the owner in the chat, numbered. 150 (flow.py, begun, not used anywhere yet), 149 and 151 wait: not in the film yet.
+153. (Dec 24, about 8:15 am; the owner's answers on the 16 captions of 152, all put into cues.py; the map under them is unchanged)
+     1, 2, 3 "okay" -> kept whole: "where he stays until after Pesach", "in Elul he is home in Riga", "twelve years after his first visit" (told the owner it was read this way).
+     4 "cut" -> "In Chicago he meets with the rabbonim about the state of Yiddishkeit".
+     5 "Tf is that grammar ... Communists, known as the red army maybe something along those lines" -> "Civil war breaks out in Russia between the communists, known as the Red Army, and their opponents, known as the White Army".
+     7 "horrendous ... the white army holds it just makes no sense" -> "The Germans leave Rostov, and the White Army takes over".
+     9 "War with Poland follows??? ... Cut!!!" -> out.
+     10 "New borders are set? Idk something more al derech how Russia is now communist but absolutely not those words" -> "The Red Army wins, and Russia is left under communist rule". 5, 7 and 10 are new wording: need a yes.
+     11 "take that out and end it at gezeiros" -> ends "... and drops both gezeiros" (also in the project's own lists).
+     12 "is fine for now". 6, 8, 13, 14, 15, 16: nothing said against them.
+     And: "Are they incapable of not having ai slop as I've seen by the civil war?" -> captions stay plain: one fact, the words a person would say.

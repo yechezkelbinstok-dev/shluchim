@@ -97,7 +97,7 @@ JOURNEY = {
   # dropped at the end of the asifa, in Peterburg, before he leaves on 26 Av: the owner, Dec 16, "When the gezeira is dropped
   # shouldn't that be still in Peterburg". The asifa ran from May to August 1843 (chabad.org, "The 1843 Battle Over Jewish
   # Education"); the day of its outcome is not given)
-  dict(text='Yidden across Russia fast and daven for him, and in the end the government gives in and drops both gezeiros: the forced secular studies and the ban on learning Chassidus', **{'from': '1843-07-25T00:00', 'to': '1843-08-20T00:00'}),
+  dict(text='Yidden across Russia fast and daven for him, and in the end the government gives in and drops both gezeiros', **{'from': '1843-07-25T00:00', 'to': '1843-08-20T00:00'}),
   dict(text='The Rebbe Rashab is born in Lubavitch to the Rebbe Maharash and Rebbetzin Rivkah', **{'from': '1860-11-05T06:00', 'to': '1860-11-05T15:00'}),
   dict(text='Yud-Gimmel Nissan: histalkus of the Tzemach Tzedek in Lubavitch, where he is buried', **{'from': '1866-03-29T06:00', 'to': '1866-03-30T00:00'}),
  ],
