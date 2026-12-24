@@ -8,7 +8,7 @@ import sys, os, json, math, time, numpy as np; sys.path.insert(0, os.path.dirnam
 import film, names, town_years as TY; from numba import njit, prange
 A = os.path.dirname(os.path.abspath(__file__)); STEP = names.STEP; PER = 60 / STEP                                  # looks a second
 WORTH = {'hq': 4., 'place': 3., 'mid': 2.6, 'chabad': 1.3, 'town': 1., 'land': 3.}; HERE = 9.                   # a second of a name on the picture; where he is just then
-STILL, MOVE, ZOOM, EDGE = 14., 9., 3., .4                                                                       # what it costs to come or to go: in a still picture, while the camera goes along, in a zoom, by the edge
+STILL, MOVE, ZOOM, EDGE = 22., 12., 3., .4                                                                       # what it costs to come or to go: in a still picture, while the camera goes along, in a zoom, by the edge
 SIDE = np.array((0, .03, .05, .06, .07, .08, .10, .11))                                                         # right of its dot if all else is equal, then left, above, below, the corners
 LOOKS = ('hq', 'place', 'mid', 'chabad', 'town')
 class Part:
@@ -109,8 +109,8 @@ class Part:
         # what it costs to come or go at each look, but for where the name itself is: over the second in which it fades
         w = int(PER * 1.2); av = lambda v: np.stack([np.convolve(np.pad(np.abs(v), (0, w)), np.ones(w) / w, 'full')[w - 1:w - 1 + s.M], np.convolve(np.abs(v), np.ones(w) / w, 'full')[:s.M]]); z, p = av(s.zoom), av(s.pan); u = np.clip((z - .05) / .20, 0, 1); v = np.clip((p - 30) / 150, 0, 1); s.cost = (STILL + (MOVE - STILL) * v) * (1 - u) + ZOOM * u; s.cost[0, 0] = 0; s.cost[1, -1] = 0
         return I
-    def go(s, side, choose=False):
-        n = len(side); up = np.zeros((n, s.M), np.bool_); sc = np.zeros(n); lay(s.X, s.Y, s.on, s.ok, s.bi, s.r, s.w, s.here, s.land, s.near, s.stop, s.B, s.ns, s.ln, s.title, s.cap, s.sc[s.fr], np.hypot(s.pan, np.abs(s.zoom) * 500), s.cost, side, up, sc, s.want, choose); return up, sc
+    def go(s, side, choose=False, up=None, i0=0, i1=None):
+        n = len(side); up = np.zeros((n, s.M), np.bool_) if up is None else up; sc = np.zeros(n); lay(s.X, s.Y, s.on, s.ok, s.bi, s.r, s.w, s.here, s.land, s.near, s.stop, s.B, s.ns, s.ln, s.title, s.cap, s.sc[s.fr], np.hypot(s.pan, np.abs(s.zoom) * 500), s.cost, side, up, sc, s.want, choose, i0, n if i1 is None else i1); return up, sc
     def tell(s, I, side, up):
         """every coming and going one can see, by how the camera goes just then, and names left off"""
         L = []; c0 = s.cost
@@ -163,11 +163,11 @@ def walk(rew, cin, cout, off):
     for m in range(M - 1, -1, -1): o[m] = s == 1; s = F[m, s] if m else 0
     return max(a, b), o
 @njit(cache=True)
-def lay(X, Y, on, ok, bi, r, w, here, land, near, stop, B, ns, ln, title, cap, sc, vel, cost, side, up, score, want, choose):
+def lay(X, Y, on, ok, bi, r, w, here, land, near, stop, B, ns, ln, title, cap, sc, vel, cost, side, up, score, want, choose, i0, i1):
     """the names one after the other, each round those that stand already"""
     n, M = X.shape; rew = np.zeros(M); cin = np.zeros(M); cout = np.zeros(M); p = np.zeros(4); q = np.zeros(4); T = np.zeros((2, M)); PER = 10.
     # (how much comes and goes at each look already: names should not all come at once)
-    for i in range(n):
+    for i in range(i0, i1):
         bs = -1e18; keep = np.zeros(M, np.bool_); be = side[i]; bt = 0.
         nb = 0; near_i = np.zeros(n, np.int64); nh = 0; here_i = np.zeros(n, np.int64)
         for j in range(n):                                                         # (a name set down later, but where he is just then: this one makes way for it)
@@ -195,7 +195,7 @@ def lay(X, Y, on, ok, bi, r, w, here, land, near, stop, B, ns, ln, title, cap, s
                 cin[m] += .8 * f * T[0, m]; cout[m] += .8 * f * T[1, m]
                 v = min(1., vel[m] / 90.); u = w[i, m]
                 if here[i, m]: u = 9.
-                if not ok[i, m]: rew[m] = -5.; continue
+                if not ok[i, m]: rew[m] = -1.5; continue
                 if whole: 
                     x = u * (1 - ln[i, e, m])
                     if near[i] > 0 and sc[m] < near[i] and not here[i, m]: x = -.3 if sc[m] > near[i] * .55 else -.8
