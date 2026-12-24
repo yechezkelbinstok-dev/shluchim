@@ -59,7 +59,7 @@ PASS = {'poland': [(9, -50, 58)]}                                      # Bergen 
 FLY = {'paris': {0: [('Gander', -54.57, 48.94), ('Shannon', -8.92, 52.70)]}}
 FRONTS = {'alter_rebbe': ['1812'], 'rashab': ['1915'], 'poland': ['1939'], 'france': ['1940']}
 PARTS = 'alter_rebbe mitteler_rebbe tzemach_tzedek maharash rashab frierdiker_rebbe rr1930 poland france chicago paris'.split()   # the pieces in order
-NONAME = {'Brindisi', 'Le Havre'}                                      # only where he changed ships: no name (the owner)
+NONAME = {'Brindisi', 'Le Havre', 'Azores', 'Madeira', 'Bermuda'}                                      # only where he changed ships: no name (the owner)
 SMALL = {'Alexandria'}; PUSH_N = 90
 SHIPS = ('Serpa Pinto', 'Drottningholm', 'Île de France', 'Ile de France', 'Mauretania')
 # towns of Eretz Yisroel he did not stop in, so the map there is not bare

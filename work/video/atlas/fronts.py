@@ -153,7 +153,11 @@ def years1940():
     for a, b in ((2.352, 48.857), (-0.579, 44.838), (-1.4, 43.6), (7.6, 48.4), (3.0, 50.6), (-4.2, 48.3)): x, y = G.px([(a, b)])[0].astype(int); OC |= lab == lab[y, x]
     free = [lab[tuple(G.px([p])[0].astype(int)[::-1])] for p in ((4.835, 45.76), (1.444, 43.6), (3.426, 46.128))]; print('occupied', round(OC[FR].mean(), 3), 'free parts apart', not any(OC[tuple(G.px([p])[0].astype(int)[::-1])] for p in ((4.835, 45.76), (1.444, 43.6), (3.426, 46.128)))); OC = OC | w.astype(bool) & (edt(~OC) < 3) | (L & ~FR)
     d = sd(np.where(L, OC, edt(~(L & OC)) < edt(~(L & ~OC)))); reach = np.isfinite(T); lim = gf(np.minimum(sd(reach | (d > 0)), 80), 7 / ST); To = np.where(reach & (d <= 0) & ~np.isfinite(To), end - 2, To); To = np.where(d > 0, np.inf, To); Q = smooth(np.minimum(To, end - .5) + np.where(np.isfinite(To), 0, np.inf), 10)
-    late = (d > 0) & ~reach; T = np.where(late, day('1940-06-26'), T); return G, dict(Tin=smooth(T, 9), Tout=np.where(d > 0, np.maximum(Q, end + d * .1), np.minimum(Q, end + d * .1)), reach=lim, line=d), []
+    late = (d > 0) & ~reach; T = np.where(late, day('1940-06-26'), T); db = edt(~land(G, on, 'Germany')) * ST; T = np.where(L & ~FR & (db < 40), np.minimum(T, day('1940-05-10T02:00') + db / 45), T)      # (in from the German border as one line, not as spots behind it)
+    # Lorraine and Alsace go in one sweep from the west to the Rhine (the pocket in the Vosges was a round hole in the picture, and the forts on the border a loose thread along it)
+    (xa, _), (xb, ya) = G.px([(5.7, 48.5), (7.9, 47.35)]); yy, xx = np.mgrid[:G.H, :G.W]; e = FR & (xx > xa) & (yy < ya); w = day('1940-06-15T18:00'); h = FR & (T < w) & (xx < xa + 30 / ST); u = edt(~h); u = u / u[e].max(); T = np.where(e & ~h, w + 3.2 * u, np.where(FR & (yy < ya) & (xx > xa - 130 / ST) & ~h, np.minimum(T, w + 3.2 * u), T))
+    T[tuple(np.nonzero(~L))] = np.nan; i = tuple(edt(np.isnan(T), return_distances=False, return_indices=True)); T = T[i]             # (past the border: as at the border, so the line begins on it)
+    return G, dict(Tin=smooth(T, 9), Tout=np.where(d > 0, np.maximum(Q, end + d * .1), np.minimum(Q, end + d * .1)), reach=lim, line=d), []
 def held1940(Z, t):
     end = day('1940-07-08'); k = np.clip((end - t) / 8., 0, 1); a = gf(np.clip(smin(smin(t - Z['Tin'], np.clip(Z['Tout'] - t, -60, 60), .5), np.clip(Z['reach'] / 6, -60, 60), .5), -8, 8), 5 / ST)
     if k < 1: a = np.where(t - Z['Tin'] > 0, a * k + np.clip(Z['line'] / 4, -8, 8) * (1 - k), a)
