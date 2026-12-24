@@ -2,14 +2,16 @@
 # dot, at one size, or it is not there at all. It comes in and goes out over the picture's edge with the map. In the middle of the picture it may only come or go
 # while the camera is really zooming (slowly, once), or when the country itself begins or ends. A name that a caption would cover for more than a moment is
 # left off that whole stretch, so nothing pops back between two captions. His stops come first, then the countries, then the towns by weight.
-import math, numpy as np
+# names_kept.json (tools/keep.py) holds the plan of the copy that was looked at: a name keeps its place and side from there unless something is in its way, and no other small
+# names come in, so that a small change of the map does not shuffle the rest.
+import os, json, math, numpy as np
 STRICT = 1                                                              # who may come or go in the middle of the picture during a zoom: 0 all, 1 not the plain towns, 2 only his stops of the moment
 EARLY = {'Haditch': '1812-12-15'}                                        # a town of no weight for Chabad until a day
 PLAIN = {'Göteborg', 'Stockholm', 'Vichy', 'Nice', 'Marseille', 'Lisbon'}   # stops on the way: a town like any other (the owner: they can be much smaller)
 WEIGHT = {'Kremenchug': [('1812-09-01', 'chabad')], 'Shklov': [('1772', 'chabad')], 'Poltava': [('1885', 'chabad')]}      # (Poltava: Reb Yaakov Mordechai Bezpalov, its Chabad rav for over 30 years until 5676)
 HIDE = {'Otvotsk': '1935-07-01'}                                        # not on the map before he moves there
 SIDE = (0, .03, .05, .06, .07, .08, .10, .11)                            # right of its dot if all else is equal, then left, above, below, the corners
-SET = {('alter_rebbe', 'Haditch'): 6, ('alter_rebbe', 'Orel'): 1}                                          # a side given by hand, where what comes in the next piece asks for it: the Mitteler Rebbe's way out of Haditch ran through the word
+SET = {('alter_rebbe', 'Haditch'): 6, ('alter_rebbe', 'Orel'): 1, ('tzemach_tzedek', 'Dvinsk'): 3}                                          # a side given by hand, where what comes in the next piece asks for it: the Mitteler Rebbe's way out of Haditch ran through the word
 GLIDE = {'alter_rebbe': (10415, 10485), 'frierdiker_rebbe': (1900, 2060)}                           # a pan in which a country's name may come in slowly, as in a zoom: Latvia and Lithuania come out from under the date there, and stayed without a name to 1927; Prussia goes in 1795 as the camera moves off it
 FIRST = {'Lubavitch', 'Liadi', 'Horodok'}                                         # of the towns of the same weight, these are set down first
 STEP, FADE = 6, 48                                                     # frames between looks; frames a name takes to come in the middle of the picture
@@ -79,6 +81,9 @@ def plan(F, carry=None):
             if i < 0 or TL[i][1] is None: h.append(0.); continue
             p = F.view(f)(TL[i][1]); b = B[k]; p = p[(p[:, 0] > b[0] - 3) & (p[:, 0] < b[2] + 3) & (p[:, 1] > b[1] - 2) & (p[:, 1] < b[3] + 2)]; h.append(min(1., (len(p) and (np.ptp(p[:, 0]) + np.ptp(p[:, 1])) / (b[2] - b[0]))))
         return float(np.mean(h)) if h else 0.
+    kept = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'names_kept.json'); kept = json.load(open(kept)).get(F.clip) if os.path.exists(kept) else None
+    if kept and kept['n'] != N: kept = None                            # (the clip's timing has changed: planned afresh)
+    soon = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'names_soon.json'); soon = json.load(open(soon)).get(F.clip, []) if os.path.exists(soon) else []      # (names standing at this clip's end to which he comes in the next: tools/soon.py)
     done = []                                                          # what stands already: (first look, last look, boxes, dots or None, name)
     def clash(B, a, dot=None):
         o = np.zeros(len(B), bool); b = a + len(B)
@@ -86,10 +91,15 @@ def plan(F, carry=None):
             u, v = max(a, x), min(b, y)
             if u >= v: continue
             p, q = B[u - a:v - a], Q[u - x:v - x]
-            if p[:, 0].min() > q[:, 2].max() + 5 or p[:, 2].max() < q[:, 0].min() - 5 or p[:, 1].min() > q[:, 3].max() + 5 or p[:, 3].max() < q[:, 1].min() - 5: hit = False
+            if p[:, 0].min() > q[:, 2].max() + 26 or p[:, 2].max() < q[:, 0].min() - 26 or p[:, 1].min() > q[:, 3].max() + 5 or p[:, 3].max() < q[:, 1].min() - 5: hit = False
             else: hit = (p[:, 0] < q[:, 2] + 5) & (p[:, 2] > q[:, 0] - 5) & (p[:, 1] < q[:, 3] + 3) & (p[:, 3] > q[:, 1] - 3)
             if dot is not None: e = dot[u - a:v - a]; hit = hit | ((e[:, 0] < q[:, 2] + 3) & (e[:, 2] > q[:, 0] - 3) & (e[:, 1] < q[:, 3]) & (e[:, 3] > q[:, 1]))
             if D is not None: e = D[u - x:v - x]; hit = hit | ((p[:, 0] < e[:, 2] + 1) & (p[:, 2] > e[:, 0] - 1) & (p[:, 1] < e[:, 3]) & (p[:, 3] > e[:, 1]))
+            if dot is not None:                                        # (side by side on one line with no dot between them they read as one name: "GERMANY Posen")
+                l, r = np.minimum(p[:, 2], q[:, 2]), np.maximum(p[:, 0], q[:, 0]); d = [(z[:, 0] + z[:, 2]) / 2 for z in (dot[u - a:v - a], D[u - x:v - x] if D is not None else dot[u - a:v - a])]
+                c = (np.abs(p[:, 1] + p[:, 3] - q[:, 1] - q[:, 3]) < np.minimum(p[:, 3] - p[:, 1], q[:, 3] - q[:, 1])) & (r >= l) & (r - l < (26 if D is None else 13)) & ~np.any([(z > l - 4) & (z < r + 4) for z in d], 0)
+                for x1, y1 in runs(c): c[x1:y1] = y1 - x1 >= 60 / STEP     # (in passing, while the camera moves, it does not matter)
+                hit = hit | c
             o[u - a:v - a] |= hit
         return o
     def faults(B, a, X, Y, stop, line=True):
@@ -141,11 +151,16 @@ def plan(F, carry=None):
         if t[0] in HIDE: near &= np.array([d >= HIDE[t[0]] for d in days])
         for a, b in runs(near):
             if not ((X[a:b] > 0) & (X[a:b] < 1920) & (Y[a:b] > 0) & (Y[a:b] < 1080)).any(): continue
-            q = Item(); q.i, q.a, q.b, q.X, q.Y, q.t = i, a, b, X[a:b], Y[a:b], t; q.k = carry[t[0]][1] if a == 0 and t[0] in carry else tier(F, t, days[(a + b) // 2]); on = (q.X > 0) & (q.X < 1920) & (q.Y > 0) & (q.Y < 1080); q.on = int(on.sum()); q.stop = False
+            q = Item(); q.i, q.a, q.b, q.X, q.Y, q.t = i, a, b, X[a:b], Y[a:b], t; q.k = carry[t[0]][1] if a == 0 and t[0] in carry else tier(F, t, days[(a + b) // 2]); q.kk = q.k; q.k = q.k.rstrip('+'); on = (q.X > 0) & (q.X < 1920) & (q.Y > 0) & (q.Y < 1080); q.on = int(on.sum()); q.stop = False
             q.late = (v is not None and v > 0 and t[3] != 'place' and a == int(np.searchsorted(fr, F.to(v)))) or (t[0] in HIDE and a > 0 and days[a - 1] < HIDE[t[0]])
             if t[3] == 'place':
                 d = F.dist[fr[a:b]]; lo, hi = d[on].min() - 1, d[on].max() + 1; q.stop = any(lo <= w <= hi for w in t[4]['visits'])
             q.stop = q.stop or any(f0 - 60 <= fr[b - 1] and f1 + 60 >= fr[a] and abs(t[1] - x) + abs(t[2] - y) < 12 for f0, f1, x, y in F.vis2)
+            q.kk = q.k + '+' * bool(q.kk != q.k or q.stop or b == M and t[0] in soon)     # (his dot is bigger than the town's: where it comes to stand, the name leaves room for it from the start)
+            q.was = None
+            if kept:
+                h = [(min(z[1], fr[b - 1]) - max(z[0], fr[a]), z[2]) for z in kept['T'].get(f'{t[0]}|{t[1]:.0f}|{t[2]:.0f}', ())]; h = max(h) if h else (0, None); q.was = h[1] if h[0] > 0 else None
+                if q.was is None and not q.stop: continue
             q.keep = a == 0 and t[0] in carry; q.o = (0 if q.stop else .5 if q.keep else 2, {'hq': 0, 'place': 1, 'mid': 1, 'chabad': 2, 'town': 3}[q.k], 0 if t[3] == 'place' or t[0] in FIRST else 1, 0 if t[0] in carry and a == 0 else 1, t[4].get('imp', 99) if t[3] == 'place' else t[4] if isinstance(t[4], (int, float)) else 9, -q.on); its.append(q)
     for i, (d0, d1, txt, x, y, sz, ls) in enumerate(F.N):
         X, Y = scr(x, y); L = txt.split('\n'); w = max(F.w(v, 'm', sz, ls) for v in L); h = sz * 1.35 * len(L) - sz * .2; ok = np.array([d0 <= d < d1 for d in days]); near = ok & (X > -w / 2 - 60) & (X < 1920 + w / 2 + 60) & (Y > -h) & (Y < 1080 + h)
@@ -168,20 +183,21 @@ def plan(F, carry=None):
                 continue
             o = F.ST[q.k][2] + 1; D = np.stack([q.X - o, q.Y - o, q.X + o, q.Y + o], 1); best = None
             for side in range(8):
-                B = np.stack(F.boxes(q.t[0], q.k, q.X, q.Y)[side], 1); see, bad = faults(B, q.a, q.X, q.Y, q.stop); see = see | ((q.X > 0) & (q.X < 1920) & (q.Y > 0) & (q.Y < 1080)); c = see & clash(B, q.a, D); ln = online(B, q.a) & see
+                B = np.stack(F.boxes(q.t[0], q.kk, q.X, q.Y)[side], 1); see, bad = faults(B, q.a, q.X, q.Y, q.stop); see = see | ((q.X > 0) & (q.X < 1920) & (q.Y > 0) & (q.Y < 1080)); c = see & clash(B, q.a, D); ln = online(B, q.a) & see
                 if not q.stop: c = c | ln
-                W = windows(see, bad | c, q.a, first, last, q.late, strict=not q.stop and (STRICT > 1 or STRICT and q.k == 'town')); on = sum(w[4] for w in W); score = (on - (1.0 * sum(int(ln[x:y].sum()) for x, y, *_ in W) if q.stop else 0) + (9e3 if q.a == 0 and q.t[0] in carry and carry[q.t[0]][0] == side and W and W[0][0] == 0 else 0) + (.25 * on if any(w[2] == side for w in F.P.get(q.i, ())) else 0) + (9e3 if SET.get((F.clip, q.t[0])) == side else 0) - SIDE[side] * on - (.4 * pale(B, q.a) * on if on and q.k in ('town', 'chabad') and q.t[0] not in FIRST else 0), )
+                W = windows(see, bad | c, q.a, first, last, q.late, strict=not q.stop and (STRICT > 1 or STRICT and q.k == 'town')); on = sum(w[4] for w in W); score = (on - (1.0 * sum(int(ln[x:y].sum()) for x, y, *_ in W) if q.stop else 0) + (9e3 if q.a == 0 and q.t[0] in carry and carry[q.t[0]][0] == side and W and W[0][0] == 0 else 0) + (.25 * on if any(w[2] == side for w in F.P.get(q.i, ())) else 0) + (9e3 if SET.get((F.clip, q.t[0])) == side else 0) + (.35 * on if q.was == side else 0) - SIDE[side] * on - (.4 * pale(B, q.a) * on if on and q.k in ('town', 'chabad') and q.t[0] not in FIRST else 0), )
                 if on and (best is None or score > best[0]): best = (score, side, W, B)
                 if q.stop: q.alt = getattr(q, 'alt', []) + [(int((see & (bad | c)).sum()) + .5 * int(ln.sum()), side, B, see)]
             if q.a == 0 and q.t[0] in carry and not (best and best[1] == carry[q.t[0]][0] and best[2][0][0] == 0):      # (it stood there when the piece before ended, and cannot stay: it goes slowly, and may come elsewhere later)
-                side = carry[q.t[0]][0]; B = np.stack(F.boxes(q.t[0], q.k, q.X, q.Y)[side], 1); k = stay(B, q, D); F.P.setdefault(q.i, []).append((-99, int(fr[k]), side, q.k, False, True)); done.append((0, k, B[:k], D[:k], q.t[0]))
+                side = carry[q.t[0]][0]; B = np.stack(F.boxes(q.t[0], q.kk, q.X, q.Y)[side], 1); k = stay(B, q, D); F.P.setdefault(q.i, []).append((-99, int(fr[k]), side, q.kk, False, True)); done.append((0, k, B[:k], D[:k], q.t[0]))
                 if best: _, side, W, B = best; best = (0, side, [w for w in W if w[0] >= k + 40], B)     # (not back at once on the other side of its dot)
                 if best and not best[2]: best = None
             if best is None:
                 if q.stop: F.lost.append((q.t[0], int(fr[q.a]), int(fr[q.b - 1]), min(q.alt)[0]))
                 continue
             _, side, W, B = best
-            for x, y, sx, sy, on in W: F.P.setdefault(q.i, []).append((int(fr[q.a + x]) if q.a + x else -99, int(fr[min(q.a + y, M - 1)]) if q.a + y < M else N + 99, side, q.k, sx, sy)); done.append((q.a + x, q.a + y, B[x:y], D[x:y], q.t[0]))
+            for x, y, sx, sy, on in W: F.P.setdefault(q.i, []).append((int(fr[q.a + x]) if q.a + x else -99, int(fr[min(q.a + y, M - 1)]) if q.a + y < M else N + 99, side, q.kk, sx, sy)); done.append((q.a + x, q.a + y, B[x:y], D[x:y], q.t[0]))
+    F.first = {q.t[0]: (q.stop, q.b == M) for q in its if q.a == 0 and q.k != 'land'}
     its.sort(key=lambda q: q.o); stops = [q for q in its if q.stop]; rest = [q for q in its if not q.stop]; best = None
     for _ in range(5):                                                 # (a stop left without a name goes first and its neighbours move round it)
         for q in stops: q.alt = []

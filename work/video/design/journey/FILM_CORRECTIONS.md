@@ -296,3 +296,7 @@ year's borders; 3. the written plan of Part 3; 4. period railroads and roads, an
   missing.py (a country in the picture for six seconds or more with no name), chain.py (joins between clips). All in work/video/atlas/tools/.
 - Borders of 1754 and 1920-39, real rivers for the straight pieces, and towns on their real spots (Novgorod-Seversky, Zaslav, Sergiev Posad, Liadi).
 - Part 3 looked at in stills all the way through (about 390 pictures); Part 1 and Part 2 the same, from the code they are drawn with.
+## Owner, Dec 24 (about 5:55 am), while the review copies were being drawn
+135. "Do you not think in many instances the dots are sitting quite far from the labels or is it meant to be as such?" Not meant: beside the name the gap was about 11 px, above, below and
+   diagonal up to 16. Now every name stands at one distance from its dot, measured from its nearest letter (film.py places(), boxes()): about 7 px from the dot; where his own red dot comes to stand, 15 from the
+   middle, so that it fits. Everywhere, Part 3 too. A before-and-after picture was sent.

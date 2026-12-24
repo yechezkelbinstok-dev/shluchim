@@ -29,6 +29,17 @@ def text(c, t, x, y, k, sz, col=INK, a=1.0, ls=0, al='l', glow=0.92, blur=10):
     for g in G: c.drawTextBlob(g, 0, 0, h); c.drawTextBlob(g, 0, 0, h)
     p = skia.Paint(AntiAlias=True, Color=skia.ColorSetA(col, int(skia.ColorGetA(col) * a)))
     for g in G: c.drawTextBlob(g, 0, 0, p)
+_P = {}
+def places(n, k, sz, need):
+    """the eight places of a name round its dot (right, left, above, below, the four corners), each with its nearest letter `need` px from the dot's middle: the text's left end and its baseline, from the dot"""
+    q = (n, k, sz, round(need, 2))
+    if q not in _P:
+        w = width(n, k, sz); m = 3; f = skia.Surface(int((w + 24) * m), int(sz * 1.9 * m)); c = f.getCanvas(); c.clear(0); c.scale(m, m); text(c, n, 12, sz * 1.3, k, sz, skia.ColorBLACK, 1, 0, 'l', 0); y, x = np.nonzero(f.toarray()[..., 3] > 110); I = np.stack([(x + .5) / m - 12, (y + .5) / m - sz * 1.3], 1)
+        t = np.arange(0, 60, .25); o = []; up = .7 * sz
+        for g in (lambda t: (t, .34 * sz), lambda t: (-t - w, .34 * sz), lambda t: (-w / 2, -t), lambda t: (-w / 2, t), lambda t: (t, -t), lambda t: (t, t + up), lambda t: (-t - w, -t), lambda t: (-t - w, t + up)):
+            near = np.array([np.hypot(*(I + g(v)).T).min() for v in t]); bad = np.nonzero(near < need)[0]; o.append(g(t[bad[-1] + 1] if len(bad) else 0.))
+        _P[q] = o
+    return _P[q]
 def blend(a, b, t): return a if t <= 0 else b if t >= 1 else '#' + ''.join('%02x' % round(int(a[i:i + 2], 16) * (1 - t) + int(b[i:i + 2], 16) * t) for i in (1, 3, 5))
 ease = lambda x: (lambda t: t * t * (3 - 2 * t))(min(1, max(0, x)))
 # the Hebrew date, by the calendar's own arithmetic (as journey.html)
@@ -310,7 +321,7 @@ class Film:
         s.state(day, sc); n = next(k for a, b, k in s.S if a <= day < b); p = skia.Path(); lod = at.level(s.area, sc)
         if ('path', name, n, lod) not in s._own: [p.addPath(at.path(g)) for q in ((name,) if isinstance(name, str) else name) for g in s._own[n, lod][q]]; s._own['path', name, n, lod] = p
         return s._own['path', name, n, lod]
-    ST = {'hq': ('s', 36, 7, .98), 'place': ('s', 31, 5.6, .97), 'mid': ('s', 28, 4.8, .95), 'chabad': ('m', 26, 4.2, .9), 'town': ('r', 24, 3.4, .82)}; STEP = 6
+    ST = {'hq': ('s', 36, 7, .98), 'place': ('s', 31, 5.6, .97), 'mid': ('s', 28, 4.8, .95), 'chabad': ('m', 26, 4.2, .9), 'town': ('r', 24, 3.4, .82)}; GAP = {'hq': 7.6, 'place': 7.1, 'mid': 7, 'chabad': 6.7, 'town': 6.4}; STEP = 6
     def view(s, f):
         sc = s.sc[f]; r = s.cam[f, 3]; cx, cy = s.ck[f]; a, b = math.cos(r) * sc, math.sin(r) * sc; return lambda P: np.stack([960 + a * (P[..., 0] - cx) - b * (P[..., 1] - cy), 540 + b * (P[..., 0] - cx) + a * (P[..., 1] - cy)], -1)
     def caps(s, cap):                                                  # a caption's lines, as even as they come, never over 1560 px
@@ -324,9 +335,11 @@ class Film:
             s._cap[t] = best
         return s._cap[t]
     def boxes(s, n, kd, X, Y):
-        k, sz, dot, _ = s.ST[kd]; w = s._w.setdefault((n, kd), width(n, k, sz)); z = dot + 8
-        d = dot * .7 + 5; q = ((X + z, Y - sz * .5, X + z + w, Y + sz * .5), (X - z - w, Y - sz * .5, X - z, Y + sz * .5), (X - w / 2, Y - z - sz * .8, X + w / 2, Y - z), (X - w / 2, Y + z, X + w / 2, Y + z + sz * .8))
-        return q + ((X + d, Y - d - sz * .8, X + d + w, Y - d), (X + d, Y + d, X + d + w, Y + d + sz * .8), (X - d - w, Y - d - sz * .8, X - d, Y - d), (X - d - w, Y + d, X - d, Y + d + sz * .8))   # right, left, above, below, and the four corners
+        """the eight places of a name (right, left, above, below, the four corners); a look with + leaves room for his own dot, which comes to stand there"""
+        wide = kd[-1] == '+'; kd = kd.rstrip('+'); k, sz, dot, _ = s.ST[kd]; w = s._w.setdefault((n, kd), width(n, k, sz)); o = []
+        for i, (x, y) in enumerate(places(n, k, sz, 15 if wide else dot * .68 + s.GAP[kd])):
+            y1 = Y + sz * .5 if i < 2 else Y + y + (sz * .1 if i in (2, 4, 6) else 0); o.append((X + x, y1 - sz * (1 if i < 2 else .8), X + x + w, y1))
+        return tuple(o)
     def w(s, t, k, sz, ls=0): return s._w.setdefault((t, k, sz, ls), width(t, k, sz, ls))
     def before(s):
         """what the piece before leaves on the picture: its names (side and look) stay as they are, its dot goes slowly"""
@@ -334,7 +347,8 @@ class Film:
         if s.prev and s.prev['area'] != s.area: s.prev = None              # (Part 2 begins afresh)
         have = {t[0] for t in s.T}
         for n, q in (s.prev['towns'] if s.prev else {}).items():
-            if n not in have: s.T.append((n, *q['at'], 'place' if q['look'] == 'place' else q['look'], {'name': n, 'xy': [-1e9, -1e9], 'visits': []} if q['look'] == 'place' else q['w']))
+            k = q['look'].rstrip('+')
+            if n not in have: s.T.append((n, *q['at'], k, {'name': n, 'xy': [-1e9, -1e9], 'visits': []} if k == 'place' else q['w']))
     def plan(s):
         import names; names.plan(s, s.prev and {**{n: (q['side'], q['look']) for n, q in s.prev['towns'].items()}, **{n: (0, 'land') for n in s.prev['lands']}})
         os.makedirs(f'{at.D}/last', exist_ok=True); T = {t[0]: t for t in s.T}; n = len(s.date) - 1; g = next((g for g in reversed(s.C['legs']) if g['d0'] < s.dist[n]), {})
@@ -398,7 +412,7 @@ class Film:
             for i, R in s.P.items():
                 r = show(R)
                 if not r: continue
-                q, kd, al = r; n, x, y = s.T[i][:3]; k, sz, dot, o = s.ST[kd]; X0, Y0 = scr((x, y)); bx = s.boxes(n, kd, X0, Y0)[q]
+                q, kd, al = r; n, x, y = s.T[i][:3]; k, sz, dot, o = s.ST[kd.rstrip('+')]; X0, Y0 = scr((x, y)); bx = s.boxes(n, kd, X0, Y0)[q]
                 if bx[2] < -40 or bx[0] > W + 40 or bx[3] < -40 or bx[1] > H + 40: continue
                 a2 = al * dim(bx); al *= dim((X0 - 5, Y0 - 5, X0 + 5, Y0 + 5))
                 if al > .01: c.drawCircle(X0, Y0, dot, skia.Paint(AntiAlias=True, Color=skia.ColorSetARGB(int(255 * al), 251, 249, 244))); c.drawCircle(X0, Y0, dot * .68, skia.Paint(AntiAlias=True, Color=skia.ColorSetARGB(int(225 * al), 33, 29, 26)))
