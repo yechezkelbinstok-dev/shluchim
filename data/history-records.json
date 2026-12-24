@@ -4491,7 +4491,8 @@
     "lon": 31.547,
     "veyadata": "p550",
     "coordCertainty": "נמוכה",
-    "coordHow": "veyadata"
+    "coordHow": "veyadata",
+    "label": "Ostashkov, near Nikolaev"
    },
    "from": "1926",
    "end": "1926",
@@ -7614,7 +7615,8 @@
     "lon": 20.9945,
     "veyadata": "p401",
     "coordCertainty": "נמוכה",
-    "coordHow": "veyadata"
+    "coordHow": "veyadata",
+    "label": "Warsaw"
    },
    "from": "1931-10-25",
    "end": "1939-09",
@@ -276411,7 +276413,7 @@
     "veyadata": "p012",
     "coordCertainty": "גבוהה",
     "coordHow": "veyadata",
-    "label": "Vilna"
+    "label": "Vilnius"
    },
    "from": "1940-02",
    "fromHe": "ד' אדר א' ת\"ש",
@@ -281204,7 +281206,8 @@
     "lon": -4.398,
     "geo": "GeoNames 2544041 'Ksabi', beside Missour (listed with it); the book's 'קסארי' read as Ksabi; likely",
     "approx": true,
-    "coordHow": "ours"
+    "coordHow": "ours",
+    "label": "Ksari"
    },
    "from": "1951",
    "end": "1953-07",
@@ -281440,7 +281443,8 @@
    "place": {
     "name": "תמזא",
     "name_he": "תמזא",
-    "coordHow": "unplaced"
+    "coordHow": "unplaced",
+    "label": "Tamza"
    },
    "from": "1951",
    "end": "1953-01",
@@ -281514,7 +281518,8 @@
    "place": {
     "name": "אסלין",
     "name_he": "אסלין",
-    "coordHow": "unplaced"
+    "coordHow": "unplaced",
+    "label": "Aslin"
    },
    "from": "1951",
    "end": "1959-10",
@@ -281597,7 +281602,8 @@
    "place": {
     "name": "בריזה",
     "name_he": "בריזה",
-    "coordHow": "unplaced"
+    "coordHow": "unplaced",
+    "label": "Briza"
    },
    "from": "1951",
    "end": "1959-10",
@@ -281637,7 +281643,8 @@
    "place": {
     "name": "שדה חיים",
     "name_he": "שדה חיים",
-    "coordHow": "unplaced"
+    "coordHow": "unplaced",
+    "label": "Sde Chaim"
    },
    "from": "1951",
    "end": "1953-01",
@@ -281673,7 +281680,8 @@
     "lon": -6.893,
     "geo": "GeoNames 2540850 'Ouarzazate': the district the book names ('-אורזאזאת'); the village not found",
     "approx": true,
-    "coordHow": "ours"
+    "coordHow": "ours",
+    "label": "Tahasint (Ouarzazate)"
    },
    "from": "1952",
    "end": "1965-12",
@@ -281715,7 +281723,8 @@
     "lat": 30.904,
     "lon": -6.881,
     "geo": "GeoNames 11148634 'Talmasla', by Ouarzazate",
-    "coordHow": "ours"
+    "coordHow": "ours",
+    "label": "Talmasla (Ouarzazate)"
    },
    "from": "1952",
    "end": "1962-05",
@@ -281748,7 +281757,8 @@
     "lat": 30.713,
     "lon": -6.446,
     "geo": "GeoNames 2556895 'Asselîm', by Agdz (the book: 'אסלים אגדז')",
-    "coordHow": "ours"
+    "coordHow": "ours",
+    "label": "Aslim (Agdz)"
    },
    "from": "1952",
    "end": "1959-10",
@@ -281891,7 +281901,8 @@
     "lat": 30.58,
     "lon": -6.133,
     "geo": "GeoNames 2528143 'Timesla', by Tinzouline, beside Akhellouf (listed with it)",
-    "coordHow": "ours"
+    "coordHow": "ours",
+    "label": "Timsla"
    },
    "from": "1952",
    "end": "1959-10",
@@ -281934,7 +281945,8 @@
     "lat": 30.505,
     "lon": -6.068,
     "geo": "GeoNames 2558691 'Akhellouf', by Tinzouline (the book: 'אכללוף')",
-    "coordHow": "ours"
+    "coordHow": "ours",
+    "label": "Aklouf"
    },
    "from": "1952",
    "end": "1959-10",
@@ -281978,7 +281990,8 @@
     "lon": -5.8384,
     "geo": "GeoNames 2526452 'Zagora': the district the book names; the village not found",
     "approx": true,
-    "coordHow": "ours"
+    "coordHow": "ours",
+    "label": "Arwaiat (Zagora)"
    },
    "from": "1952",
    "end": "1961-12",
@@ -282059,7 +282072,8 @@
     "lat": 30.0,
     "lon": -5.55,
     "geo": "GeoNames 2555837 'Beni Hayyoum', by Tagounite (the Joint: 'Beni Haroum Tagounite')",
-    "coordHow": "ours"
+    "coordHow": "ours",
+    "label": "Beni Hayoun"
    },
    "from": "1952",
    "end": "1962-05",
@@ -282168,7 +282182,8 @@
     "lat": 31.1,
     "lon": -7.28,
     "geo": "GeoNames 2546175 'Mines de l'Imini' (the book's 'מין דלימיבי' read as 'Mine de l'Imini')",
-    "coordHow": "ours"
+    "coordHow": "ours",
+    "label": "Min Dlimibi"
    },
    "from": "1952",
    "end": "1961-12",
@@ -282350,7 +282365,8 @@
    "place": {
     "name": "אולאד בועאמיר / אולאד בו עאמיר",
     "name_he": "אולאד בועאמיר / אולאד בו עאמיר",
-    "coordHow": "unplaced"
+    "coordHow": "unplaced",
+    "label": "Ouled Bouamir"
    },
    "from": "1952",
    "end": "1965-12",
@@ -282387,7 +282403,8 @@
    "place": {
     "name": "לאארא / לחארא",
     "name_he": "לאארא / לחארא",
-    "coordHow": "unplaced"
+    "coordHow": "unplaced",
+    "label": "Lahara"
    },
    "from": "1952",
    "end": "1962-12",
@@ -282422,7 +282439,8 @@
     "lon": -6.59,
     "geo": "GeoNames 2558175 'Amakchoud' (the book: 'אמכסוד-ימיגראן', Amkessoud of the Imghrane; the Joint: \"Ouv'sscoud\"); likely",
     "approx": true,
-    "coordHow": "ours"
+    "coordHow": "ours",
+    "label": "Amksud (Imiguern)"
    },
    "from": "1952",
    "end": "1962-10",
@@ -282455,7 +282473,8 @@
     "lat": 31.265,
     "lon": -6.591,
     "geo": "GeoNames 2526713 'Toundout'",
-    "coordHow": "ours"
+    "coordHow": "ours",
+    "label": "Tondout"
    },
    "from": "1952",
    "end": "1954-02",
@@ -282491,7 +282510,8 @@
     "lon": -6.655,
     "geo": "GeoNames 2558811 'Aït Zarhar' (the tribe's land), beside Toundout (the Joint: 'Ait Zaguar'); likely",
     "approx": true,
-    "coordHow": "ours"
+    "coordHow": "ours",
+    "label": "Ait Zagar"
    },
    "from": "1952",
    "end": "1965-12",
@@ -282532,7 +282552,8 @@
     "lon": -6.521,
     "geo": "GeoNames 2588548 'Aligh n'Targa', by Toundout, beside the villages listed with it; several places are named Targa",
     "approx": true,
-    "coordHow": "ours"
+    "coordHow": "ours",
+    "label": "Targa"
    },
    "from": "1952",
    "end": "1962-12",
@@ -282567,7 +282588,8 @@
     "lon": -6.811,
     "geo": "GeoNames 10951230 'Ghassat' (Guessat), by Skoura (the Joint: 'Guessat', 'Guesmat'); likely",
     "approx": true,
-    "coordHow": "ours"
+    "coordHow": "ours",
+    "label": "Ksaat"
    },
    "from": "1952",
    "end": "1965-12",
@@ -282608,7 +282630,8 @@
     "lon": -5.988,
     "geo": "GeoNames 2554322 'Boumalne Dades': the valley the book names ('דאדש'); the village not found (the Joint: 'Tailit', 'Thilit')",
     "approx": true,
-    "coordHow": "ours"
+    "coordHow": "ours",
+    "label": "Tilit (Dades valley)"
    },
    "from": "1952",
    "end": "1965-12",
@@ -282649,7 +282672,8 @@
     "lon": -6.041,
     "geo": "GeoNames 2556954 'Assaka-n-Aït Ouzzine', by Kelaat M'Gouna; likely",
     "approx": true,
-    "coordHow": "ours"
+    "coordHow": "ours",
+    "label": "Ait Ouzzine"
    },
    "from": "1952",
    "end": "1953-07",
@@ -282685,7 +282709,8 @@
     "lon": -6.188,
     "geo": "GeoNames 2547556 'Iberkhoussene', by Boumalne Dades; likely",
     "approx": true,
-    "coordHow": "ours"
+    "coordHow": "ours",
+    "label": "Ibergouchen"
    },
    "from": "1952",
    "end": "1959-10",
@@ -282760,7 +282785,8 @@
     "lat": 31.286,
     "lon": -7.24,
     "geo": "GeoNames 2546376 'Ima Ouniyne', by Telouet (the book: 'ימאונין תלבאת')",
-    "coordHow": "ours"
+    "coordHow": "ours",
+    "label": "Imaounin Talbat"
    },
    "from": "1952",
    "end": "1959-10",
@@ -282800,7 +282826,8 @@
    "place": {
     "name": "יגיל לבייאן",
     "name_he": "יגיל לבייאן",
-    "coordHow": "unplaced"
+    "coordHow": "unplaced",
+    "label": "Igil Lbayan"
    },
    "from": "1952",
    "end": "1959-10",
@@ -282840,7 +282867,8 @@
    "place": {
     "name": "יוניק / יונין",
     "name_he": "יוניק / יונין",
-    "coordHow": "unplaced"
+    "coordHow": "unplaced",
+    "label": "Younin"
    },
    "from": "1952",
    "end": "1959-10",
@@ -282883,7 +282911,8 @@
     "lat": 31.304,
     "lon": -7.212,
     "geo": "GeoNames 2532188 'Tabougamt', by Telouet",
-    "coordHow": "ours"
+    "coordHow": "ours",
+    "label": "Tabougimt"
    },
    "from": "1952",
    "end": "1959-10",
@@ -282926,7 +282955,8 @@
     "lat": 31.297,
     "lon": -7.139,
     "geo": "GeoNames 2571860 'Ighriys', by Telouet",
-    "coordHow": "ours"
+    "coordHow": "ours",
+    "label": "Igraysh"
    },
    "from": "1952",
    "end": "1959-10",
@@ -283004,7 +283034,8 @@
     "lon": -5.533,
     "geo": "GeoNames 2527915 'Tinghir': the district the book names; the village not found there (an 'Asfalou' by Imini, 31.066 -7.143, is another place or this one)",
     "approx": true,
-    "coordHow": "ours"
+    "coordHow": "ours",
+    "label": "Asfalou (Tinghir)"
    },
    "from": "1952",
    "end": "1959-10",
@@ -283047,7 +283078,8 @@
     "lat": 31.289,
     "lon": -7.238,
     "geo": "GeoNames 2529019 'Telouet'",
-    "coordHow": "ours"
+    "coordHow": "ours",
+    "label": "Tizi Telouet"
    },
    "from": "1952",
    "end": "1953-01",
@@ -283127,7 +283159,8 @@
     "lon": -5.8384,
     "geo": "GeoNames 2526452 'Zagora': the district the book names; the village not found",
     "approx": true,
-    "coordHow": "ours"
+    "coordHow": "ours",
+    "label": "Astour (Zagora)"
    },
    "from": "1952",
    "end": "1955-01",
@@ -283235,7 +283268,8 @@
    "place": {
     "name": "תיזגין",
     "name_he": "תיזגין",
-    "coordHow": "unplaced"
+    "coordHow": "unplaced",
+    "label": "Tizgin"
    },
    "from": "1952",
    "end": "1959-10",
@@ -283321,7 +283355,8 @@
     "lat": 31.351,
     "lon": -4.287,
     "geo": "GeoNames 2532698 'Qçar As Sifa', in the Tafilalet",
-    "coordHow": "ours"
+    "coordHow": "ours",
+    "label": "Sifa"
    },
    "from": "1952",
    "end": "1959-10",
@@ -283482,7 +283517,8 @@
     "lat": 31.445,
     "lon": -7.392,
     "geo": "GeoNames 2548313 'Zerkten'",
-    "coordHow": "ours"
+    "coordHow": "ours",
+    "label": "Zerktan"
    },
    "from": "1952",
    "end": "1953-01",
@@ -283560,7 +283596,8 @@
     "lat": 31.441,
     "lon": -7.364,
     "geo": "GeoNames 2531700 'Tagmout', beside Zerkten",
-    "coordHow": "ours"
+    "coordHow": "ours",
+    "label": "Tagmout"
    },
    "from": "1952",
    "end": "1959-10",
@@ -283684,7 +283721,8 @@
    "place": {
     "name": "ברפאן",
     "name_he": "ברפאן",
-    "coordHow": "unplaced"
+    "coordHow": "unplaced",
+    "label": "Berfan"
    },
    "from": "1952",
    "end": "1953-01",
@@ -283716,7 +283754,8 @@
    "place": {
     "name": "אחכיר",
     "name_he": "אחכיר",
-    "coordHow": "unplaced"
+    "coordHow": "unplaced",
+    "label": "Achkir"
    },
    "from": "1952",
    "end": "1953-01",
@@ -283837,7 +283876,8 @@
     "lon": -7.198,
     "geo": "GeoNames 11354643 'Ait Rbaa' (an area); likely",
     "approx": true,
-    "coordHow": "ours"
+    "coordHow": "ours",
+    "label": "Ait Rba"
    },
    "from": "1952",
    "end": "1959-10",
@@ -283877,7 +283917,8 @@
    "place": {
     "name": "תיזגי",
     "name_he": "תיזגי",
-    "coordHow": "unplaced"
+    "coordHow": "unplaced",
+    "label": "Tizgi"
    },
    "from": "1952",
    "end": "1953-07",
@@ -283953,7 +283994,8 @@
     "lon": -5.8384,
     "geo": "GeoNames 2526452 'Zagora': the district the book names; the village not found (the Joint: 'Aromynat Zagna')",
     "approx": true,
-    "coordHow": "ours"
+    "coordHow": "ours",
+    "label": "Arimimt (Zagora)"
    },
    "from": "1952",
    "end": "1962-05",

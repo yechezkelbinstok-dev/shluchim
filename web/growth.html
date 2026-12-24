@@ -331,7 +331,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     </div>
     <div class="seg" id="view"><button type="button" data-v="streets"></button><button type="button" data-v="political"></button></div>
     <div class="seg" id="mode"><button type="button" data-m="shetachim"></button><button type="button" data-m="states"></button></div>
-    <div class="menu" id="menu" hidden><label class="opt"><span id="hyLbl"></span><input type="checkbox" id="hySw" role="switch"></label><label class="opt"><span id="msLbl"></span><input type="checkbox" id="msSw" role="switch"></label></div>
+    <div class="menu" id="menu" hidden><label class="opt"><span id="hyLbl"></span><input type="checkbox" id="hySw" role="switch"></label><label class="opt" id="hlOpt"><span id="hlLbl"></span><input type="checkbox" id="hlSw" role="switch"></label><label class="opt"><span id="msLbl"></span><input type="checkbox" id="msSw" role="switch"></label></div>
   </div>
   <div id="card" hidden></div>
   <div class="bar">
@@ -432,7 +432,10 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     s += hund[h] + (r === 15 ? 'טו' : r === 16 ? 'טז' : tens[Math.floor(r / 10)] + ones[r % 10]);
     return s.length > 1 ? `${s.slice(0, -1)}״${s.slice(-1)}` : `${s}׳`;
   }
-  const yearText = (y) => (y == null ? '' : !HY ? String(y) : HE ? gem((y + 3760) % 1000) : String(y + 3760));
+  // (and on the English page, the Hebrew year in its letters if asked, each one kept whole among the English: owner, Dec 23,
+  // "there should be a way to see the Hebrew years even when you're in English mode, meaning Hebrew in Hebrew")
+  const HL = !HE && (() => { const q = Q.get('hl'); if (q === '1' || q === '0') return q === '1'; try { return localStorage.getItem('growth-hl') === '1'; } catch (e) { return false; } })();
+  const yearText = (y) => (y == null ? '' : !HY ? String(y) : HE ? gem((y + 3760) % 1000) : HL ? `\u200e${gem((y + 3760) % 1000)}\u200e` : String(y + 3760));
   // ("in the year": בתש״ה, but ב־1945)
   const inYear = (y) => (HE && HY ? `ב${yearText(y)}` : `ב־${yearText(y)}`), toYear = (y) => (HE && HY ? `ל${yearText(y)}` : `ל־${yearText(y)}`);
 
@@ -648,6 +651,9 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
       r: m.r || '', hd: m.hd >= 0 ? DOT_AT.get(m.hd) || null : null, hf: m.hf ? slotS(m.hf, 0) : null, v: !!m.v, c: m.c || null, x: 0, yy: 0, placed: m.lat != null && !f.includes('r') };
   }).filter((m) => m.s != null).sort((a, b) => a.s - b.s);
   const MARK_BY = new Map(MARKS.map((m) => [m.id, m]));
+  // (a center of today that a yeshiva or school of the history is: purple from the yeshiva's year, as the yeshiva was)
+  for (const m of MARKS) if (m.hd && 'ynwi'.includes(m.k)) m.hd.edu = Math.min(m.hd.edu ?? Infinity, m.s);
+  const eduAt = (d, Y) => d.edu != null && d.edu <= Y;
   const markAt = (m, Y) => (m.s > Y || Y > m.gone ? 0 : Y > m.solid ? 1 : 2); // (0 not there, 1 faded, 2 there)
   // (drawn as itself: not its center's dot or a flagship)
   const markOwn = (m, Y) => !(m.hf != null && m.hf <= Y) && !(m.hd && m.hd.y <= Y);
@@ -1245,14 +1251,17 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     // the centers
     octx.fillStyle = COL.dot; octx.strokeStyle = COL['dot-halo']; octx.lineWidth = 0.9;
     octx.beginPath();
+    const edu = [];
     for (const d of DOTS) {
       if (d.y > Y) break;
       if (d.away && awayAt(d)) continue;
       if (pops.length && d.y === Y && pops.some((p) => p.d === d && now - p.t0 < 700)) continue;
       const x = sx(d), y = sy(d); if (x < -6 || y < -6 || x > W + 6 || y > H + 6) continue;
+      if (eduAt(d, Y)) { edu.push([x, y]); continue; }
       octx.moveTo(x + dotR, y); octx.arc(x, y, dotR, 0, 2 * Math.PI);
     }
     octx.stroke(); octx.fill();
+    if (edu.length) { octx.fillStyle = COL.mark; octx.strokeStyle = COL['mark-edge']; octx.beginPath(); for (const [x, y] of edu) { octx.moveTo(x + dotR, y); octx.arc(x, y, dotR, 0, 2 * Math.PI); } octx.stroke(); octx.fill(); }
     // the ones appearing this year: a dot that grows in, and a ring that spreads and fades
     for (let i = pops.length - 1; i >= 0; i--) {
       const p = pops[i], t = (now - p.t0) / 1300;
@@ -1364,7 +1373,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   }
   function ticks() {
     const t = $('#ticks'); t.innerHTML = '';
-    for (let y = WORLD ? 1900 : 1950; y <= NOW; y += WORLD ? (W < 560 ? 40 : 20) : W < 560 ? 20 : 10) { const s = document.createElement('span'); s.textContent = HY ? (HE ? gem((y + 3760) % 1000) : String(y + 3760)) : HE ? y : `’${String(y).slice(2)}`; s.style.left = `${(100 * (y - START)) / (NOW - START)}%`; t.appendChild(s); }
+    for (let y = WORLD ? 1900 : 1950; y <= NOW; y += WORLD ? (W < 560 ? 40 : 20) : W < 560 ? 20 : 10) { const s = document.createElement('span'); s.textContent = HY ? (HE || HL ? gem((y + 3760) % 1000) : String(y + 3760)) : HE ? y : `’${String(y).slice(2)}`; s.style.left = `${(100 * (y - START)) / (NOW - START)}%`; t.appendChild(s); }
   }
 
   // ---------- the animation loop: runs only while something moves ----------
@@ -1456,6 +1465,10 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   $('#hyLbl').textContent = L('Hebrew years', 'שנים עבריות');
   const hySw = $('#hySw'); hySw.checked = HY;
   hySw.addEventListener('change', () => { try { localStorage.setItem('growth-hy', hySw.checked ? '1' : '0'); } catch (e) {} const u = new URL(location.href); u.searchParams.set('hy', hySw.checked ? '1' : '0'); u.searchParams.set('year', Y); u.searchParams.set('base', MODE); u.searchParams.set('view', VIEW); location.href = u.toString(); });
+  $('#hlLbl').textContent = 'Years in Hebrew letters';
+  $('#hlOpt').hidden = HE || !HY;
+  const hlSw = $('#hlSw'); hlSw.checked = HL;
+  hlSw.addEventListener('change', () => { try { localStorage.setItem('growth-hl', hlSw.checked ? '1' : '0'); } catch (e) {} const u = new URL(location.href); u.searchParams.set('hl', hlSw.checked ? '1' : '0'); u.searchParams.set('year', Y); u.searchParams.set('base', MODE); u.searchParams.set('view', VIEW); location.href = u.toString(); });
   $('#msLbl').textContent = L('Milestones', 'ציוני דרך');
   const msSw = $('#msSw'); msSw.checked = MS;
   msSw.addEventListener('change', () => { MS = msSw.checked; try { localStorage.setItem('growth-ms', MS ? '1' : '0'); } catch (e) {} if (!MS) { $('#firsts').replaceChildren(); pops.length = 0; kick(); } });
@@ -1611,7 +1624,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   const townEn = (m) => { const t = townPart(m.pl); return /[\u0590-\u05ff]/.test(t) ? '' : t; };
   function placeOf(m) {
     if (m.t.startsWith(MOR_SCHOOL)) { const t = morTown(m), h = (m.plh || '').split(' / ')[0].trim();
-      if (HE) return h || t; const near = /\(([A-Z][^)]*)\)/.exec(m.pl); return /[\u0590-\u05ff]/.test(t) ? `${t.replace(/\s*\(.*$/, '')}${near ? `, near ${near[1]}` : ''}` : t; }
+      if (HE) return h || t; const near = /\(([A-Z][^)]*)\)/.exec(m.pl); return `${t.replace(/\s*\(.*$/, '')}${near ? `, near ${near[1].replace(/^Dades/, 'the Dades')}` : ''}`; }
     const en = townEn(m); if (!HE) return en || m.pl || m.plh || '';
     if (m.c && m.c.plh) return m.c.plh;
     const h = townPart(m.plh); // (veyadata's Hebrew name; for 770 it has the country)
@@ -1622,22 +1635,20 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   const morTown = (m) => townPart(m.pl).replace(/, not .*$/, '');
   function titleOf(m) {
     // (written by hand, data/history-cards.json: owner, Dec 23, "This should be a proper, nice, professional situation")
-    if (m.c && m.c.n) return [L(m.c.n[0], m.c.n[1]), m.c.d ? L(m.c.d[0], m.c.d[1]) : ''];
+    if (m.c && m.c.n) return [L(m.c.n[0], m.c.n[1]), ''];
     if (m.t.startsWith(MOR_SCHOOL)) {
       const he1 = (m.plh || '').split(' / ')[0].trim(), en1 = morTown(m);
       return [HE ? `בית הספר ${inPlace(he1 || en1)}` : /[\u0590-\u05ff]/.test(en1) ? 'Village school' : `School in ${en1}`, ''];
     }
     // (a shliach of the Frierdiker Rebbe's in veyadata's route of them: the man, and what he did there, its caption without
     // the place it starts with, "נעוול: מנהל בית המדרש לרבנים", which is under the title already)
-    if (m.id.startsWith('vey-shluchim-') && m.w.length && /^ר' /.test(m.w[0])) {
-      const who = m.w[0]; let t = m.t.startsWith(who) ? m.t.slice(who.length).replace(/^\s*[–:]\s*/, '') : m.t;
-      t = t.replace(/^[^:"]{2,20}: /, '');
-      return [who, t];
-    }
+    if (m.id.startsWith('vey-shluchim-') && m.w.length && /^ר' /.test(m.w[0])) return [heP(m.w[0]), ''];
     // (and in English, the yeshivas veyadata names in Hebrew: their name in English, the Hebrew under it)
     if (!HE) { const y = /^("?אחי תמימים"?|תומכי תמימים|ישיבה קטנה) – /.exec(m.t), c = y && townEn(m);
-      if (c) return [`${{ 'תומכי תמימים': 'Tomchei Tmimim', 'ישיבה קטנה': 'Yeshiva Ketana' }[y[1]] || 'Achei Tmimim'} in ${c}`, m.t]; }
-    return splitTitle(m.t);
+      if (c) return [`${{ 'תומכי תמימים': 'Tomchei Tmimim', 'ישיבה קטנה': 'Yeshiva Ketana' }[y[1]] || 'Achei Tmimim'} in ${c}`, '']; }
+    // (veyadata's Hebrew title: without its note in brackets, "תומכי תמימים – חרקוב (הסניף והכיתה השנייה, תרע"ו–תרע"ח)")
+    if (/[\u0590-\u05ff]/.test(m.t)) return [m.t.replace(/\s*\([^)]*\)\s*$/, '').replace(/(?<=[\u05d0-\u05ea])"(?=[\u05d0-\u05ea])/g, '״').replace(/"/g, ''), ''];
+    return [splitTitle(m.t)[0], ''];
   }
   // (a city's name out of a place as the research gives it: "Pocking, Bavaria (DP camp)" Pocking, "ul. Południowa 25, Łódź" Łódź)
   // (a long title, as the research wrote it: its first part the title, the rest under it)
@@ -1656,8 +1667,9 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     return L(`From ${a}`, `משנת ${a}`);
   }
   // a person with a card of his own, by name: his card, while it is on the map that year
-  const PEOPLE_HE = data.peopleHe || {};
-  const heP = (n) => (HE && PEOPLE_HE[n]) || n;
+  // (a name veyadata gives in Hebrew: in English on the English page, written by hand, data/history-cards.json)
+  const PEOPLE_HE = data.peopleHe || {}, PEOPLE_EN = data.peopleEn || {};
+  const heP = (n) => (PEOPLE_EN[n] ? PEOPLE_EN[n][HE ? 1 : 0] : (HE && PEOPLE_HE[n]) || n);
   const PERSON = new Map();
   for (const m of MARKS) if (m.k === 's') for (const n of m.w) { if (!PERSON.has(n)) PERSON.set(n, []); PERSON.get(n).push(m); }
   const personHTML = (n, self) => { const q = (PERSON.get(n) || []).find((x) => x !== self && markAt(x, Y) > 0 && !(self && x.w[0] === self.w[0] && self.k === 's'));
@@ -1678,40 +1690,27 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     return `<p class="cc-firstin">${esc(HE ? `${w[1]} ${inPlace(where)}` : `${w[0]} ${where}`)}</p>`;
   }
   function markCard(m) {
-    const place = placeOf(m), [title, rest] = titleOf(m), yrs = markYears(m);
-    const when = place && !title.includes(place) ? `${place}, ${HE ? yrs : yrs[0].toLowerCase() + yrs.slice(1)}` : yrs;
-    // (a long description from the research: its first part, and the rest under "More"; one written by hand, whole)
-    let desc = '';
-    if (rest && m.c) desc = `<p class="cc-desc" dir="auto">${esc(rest)}</p>`;
-    else if (rest) { const cut = rest.length > 150 && /(: |; |\. )/.exec(rest.slice(15)), i = cut ? 15 + cut.index : -1;
-      desc = i > 0 && i < 120 ? `<p class="cc-desc" dir="auto">${esc(rest.slice(0, i))}</p><details class="cc-more"><summary>${esc(L('More', 'עוד'))}</summary><p class="cc-desc" dir="auto">${esc(rest.slice(i + 2))}</p></details>`
-        : `<p class="cc-desc" dir="auto">${esc(rest)}</p>`; }
-    const head = `<header class="cc-head" style="--t:var(--tile)"><div class="cc-htext"><h2 class="cc-title" dir="auto">${esc(title)}</h2><p class="cc-sub">${esc(when)}</p>${firstIn(m)}${desc}</div></header>`;
+    const place = placeOf(m), [title] = titleOf(m), yrs = markYears(m);
+    // (a village's school, "School in Tahasint": the town it is near, "Near Ouarzazate, 5712 to 5726 at the latest")
+    const town = place.split(', ')[0], pl = place && title.includes(town) && town !== place ? place.slice(town.length + 2).replace(/^\w/, (c) => c.toUpperCase()) : place;
+    const when = pl && !title.includes(pl) ? `${pl}, ${HE ? yrs : yrs[0].toLowerCase() + yrs.slice(1)}` : yrs;
+    const head = `<header class="cc-head" style="--t:var(--tile)"><div class="cc-htext"><h2 class="cc-title" dir="auto">${esc(title)}</h2><p class="cc-sub">${esc(when)}</p>${firstIn(m)}</div></header>`;
     const rows = [];
     // its people: as written by hand where there is a card (none when the card names them), else the research's
-    if (m.c) { for (const [en, he1, ns] of m.c.who || []) rows.push(row(L(en, he1), namesHTML(ns, m))); }
-    else { const named = (n) => (`${m.t} ${title}`.includes(n.split(' ').pop())), who = [...new Set(m.w)]; // (a name the title has: not again)
-      if (who.length && !who.every(named)) rows.push(row(m.k === 's' ? (who.length > 1 ? L('Shluchim:', 'השלוחים:') : L('Shliach:', 'השליח:')) : L('People:', 'אישים:'), namesHTML(who, m))); }
+    if (m.c && m.c.who) { for (const [en, he1, ns] of m.c.who) rows.push(row(L(en, he1), namesHTML(ns, m))); }
+    else { const named = (n) => [n, heP(n)].some((x) => `${m.t} ${title}`.includes(x.split(' ').pop())), who = [...new Set(m.w)]; // (a name the title has: not again)
+      if (who.length && !who.every(named)) rows.push(row(m.k === 's' ? (who.length > 1 ? L('Shluchim:', 'השלוחים:') : L('Shliach:', 'השליח:')) : 'yni'.includes(m.k) ? L('Staff:', 'הצוות:') : L('People:', 'אישים:'), namesHTML(who, m))); }
     // who sent him (a shliach, shluchim), or established it (a yeshiva, a school, a network)
     const sb = m.c && m.c.sb != null ? m.c.sb : m.sb;
     if (sb) rows.push(row(m.k === 's' || SENT_TO.has(m.id) ? L('Sent by:', 'נשלח ע״י:') : L('Established by:', 'נוסד ע״י:'),
       Array.isArray(sb) ? `<bdi>${esc(L(sb[0], sb[1]))}</bdi>` : SENT[sb] ? sentHTML(sb) : personHTML(sb, m)));
-    // what it belongs to: its network, the yeshiva it is a branch of, the shliach who set it up, his posting before this one
+    // his posting before this one (the rest of what a place belongs to is not on its card: owner, Dec 23, "stop with this
+    // weird network thing")
     const q = m.p && MARK_BY.get(m.p);
-    if (q) {
-      const on = markAt(q, Y) > 0, link = (t) => (on ? `<button type="button" class="cc-link" data-mark="${esc(q.id)}" dir="auto">${esc(t)}</button>` : `<bdi>${esc(t)}</bdi>`);
-      const qt = titleOf(q)[0], qp = placeOf(q);
-      if (q.k === 'w') rows.push(row(L('Part of:', 'חלק מ:'), link(qt)));
-      else if (q.k === 'y' && m.k === 'y') rows.push(row(L('A branch of:', 'סניף של:'), link(qp && !qt.includes(qp) ? `${qt}, ${qp}` : qt)));
-      else if (q.k === 's' && m.k === 's' && q.w[0] && q.w[0] === m.w[0]) rows.push(row(L('Before that:', 'לפני כן:'), link(`${qp}, ${markYears(q).replace(/^\w/, (c) => (HE ? c : c.toLowerCase()))}`)));
-      else if (q.k === 's' && m.k === 's') { if (m.c && m.c.rel) rows.push(row(L(m.c.rel[0], m.c.rel[1]), link(qt))); } // (another's posting: only as its card says)
-      else if (q.k === 's') rows.push(row(L('Set up by:', 'הוקם ע״י:'), link(qt)));
-      else rows.push(row(L('See also:', 'ראו גם:'), link(qp && !qt.includes(qp) ? `${qt}, ${qp}` : qt)));
+    if (q && q.k === 's' && m.k === 's' && q.w[0] && q.w[0] === m.w[0]) {
+      const link = (t) => (markAt(q, Y) > 0 ? `<button type="button" class="cc-link" data-mark="${esc(q.id)}" dir="auto">${esc(t)}</button>` : `<bdi>${esc(t)}</bdi>`);
+      rows.push(row(L('Before that:', 'לפני כן:'), link(`${placeOf(q)}, ${markYears(q).replace(/^\w/, (c) => (HE ? c : c.toLowerCase()))}`)));
     }
-    // (a network's schools, a yeshiva's branches: how many were open that year; its shluchim aren't places)
-    const kids = MARKS.filter((x) => x.p === m.id && x.k !== 's'), now = kids.filter((x) => markAt(x, Y) > 0).length;
-    const of = m.k === 'w' ? ['schools', 'מבתי הספר שלה'] : m.k === 'y' ? ['branches', 'מסניפיה'] : ['places', 'ממוסדותיו'];
-    if (kids.length > 1 && now && m.k !== 's') rows.push(`<p class="cc-count">${HE ? `<b>${fmt.format(now)}</b> ${of[1]} פעלו ${esc(inYear(Y))} (מתוך ${fmt.format(kids.length)})` : `<b>${fmt.format(now)}</b> of its ${fmt.format(kids.length)} ${of[0]} open in ${esc(yearText(Y))}`}</p>`);
     // (no source on the card: owner, Dec 23, "DONT PUT VEYADATA ON THE CARD")
     return `${head}${rows.length ? `<div class="cc-body">${rows.join('')}</div>` : ''}`;
   }
@@ -1755,7 +1754,13 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     const C = ['First institution:', 'המוסד הראשון:'];
     if (b.kind === 'dot') { const row = b.d.L.map((i) => LIST[i]).filter((x) => x[4]).sort((x, z) => sinceOf(x) - sinceOf(z))[0] || LIST[b.d.L[0]]; return { lbl: C, name: heName(row[1]), where: heCity(row[3]) }; }
     if (b.kind === 'f') { const list = (hist.flagships || {})[b.ref] || [], f = list.find((x) => { const st = startOf(x); return st && st.y === b.y; }) || list[0];
-      return f ? { lbl: C, name: (HE && f.nameHe) || f.name || f.where, where: f.city ? (HE && ((he && he.cities && he.cities[f.city]) || f.cityHe)) || f.city : '' } : { lbl: C, name: b.label }; }
+      if (!f) return { lbl: C, name: b.label };
+      const city = f.city ? (HE && ((he && he.cities && he.cities[f.city]) || f.cityHe)) || f.city : '';
+      // (where it began in a home, a garage, an apartment: who began it, "First shliach: Rabbi Zalman Levertov, Phoenix")
+      const h0 = headsOf(b.ref)[0], premises = !f.centerId && !/Chabad|Lubavitch|Merkos|Cent(er|re)|Congregation|Yeshiv|School|Synagogue|Shul/i.test(f.name || '');
+      if (premises && h0 && h0.head) { const ws = h0.head.trim().split(/\s+/), last = ws.pop(), first = ws.join(' ');
+        return { lbl: ['First shliach:', 'השליח הראשון:'], name: HE ? `הרב ${heFirst(first)} ${heLast(last)}` : `Rabbi ${h0.head}`, where: city }; }
+      return { lbl: C, name: (HE && f.nameHe) || f.name || f.where, where: city }; }
     if (b.kind === 'h') { const m = MARK_BY.get(b.ref); if (!m) return { lbl: C, name: b.label };
       const lbl = m.k === 's' ? ['First shliach:', 'השליח הראשון:'] : m.k === 'y' ? ['First yeshiva:', 'הישיבה הראשונה:'] : m.k === 'c' ? ['First community:', 'הקהילה הראשונה:'] : C;
       return { lbl, name: titleOf(m)[0], where: placeOf(m), mark: m }; }
@@ -1896,7 +1901,8 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     }
     return { type: 'FeatureCollection', features: fs };
   }
-  const dotsFC = { type: 'FeatureCollection', features: DOTS.map((d, i) => feat({ type: 'Point', coordinates: [d.lon, d.lat] }, { i, y: d.y })) };
+  const dotsFC = { type: 'FeatureCollection', features: DOTS.map((d, i) => feat({ type: 'Point', coordinates: [d.lon, d.lat] }, { i, y: d.y, e: d.edu == null ? 99999 : d.edu })) };
+  const dotColor = () => { const dark = isDark(); return ['case', ['<=', ['get', 'e'], Y], dark ? '#cfa6ff' : '#8a3fa8', dark ? '#f1cf78' : '#163e74']; };
   const dotFilter = () => { const away = []; DOTS.forEach((d, i) => { if (d.away && d.y <= Y && awayAt(d)) away.push(i); });
     return away.length ? ['all', ['<=', ['get', 'y'], Y], ['!', ['in', ['get', 'i'], ['literal', away]]]] : ['<=', ['get', 'y'], Y]; };
   const flagsFC = () => ({ type: 'FeatureCollection', features: flagList().map((f) => feat({ type: 'Point', coordinates: [f.lon, f.lat] }, { sid: f.sid, kind: f.kind, big: f.big ? 1 : 0 })) });
@@ -1981,7 +1987,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
       'circle-color': ['match', ['get', 'k'], 's', 'rgba(0,0,0,0)', 'h', dark ? '#f1cf78' : '#163e74', MK], 'circle-opacity': faded(1),
       'circle-stroke-color': ['match', ['get', 'k'], 's', MK, 'h', dark ? 'rgba(11,17,20,0.9)' : '#ffffff', MKE], 'circle-stroke-width': ['match', ['get', 'k'], 's', 1.8, 1], 'circle-stroke-opacity': faded(1) } });
     gl.addLayer({ id: 'dots', type: 'circle', source: 'dots', filter: dotFilter(),
-      paint: { 'circle-radius': DOT_R, 'circle-color': dark ? '#f1cf78' : '#163e74',
+      paint: { 'circle-radius': DOT_R, 'circle-color': dotColor(),
         'circle-stroke-color': dark ? 'rgba(11,17,20,0.9)' : '#ffffff', 'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 3, 0.9, 12, 1.8] } });
     gl.addLayer({ id: 'pops', type: 'circle', source: 'pops', paint: { 'circle-radius': ['get', 'r'], 'circle-color': 'rgba(0,0,0,0)', 'circle-stroke-color': ['case', ['==', ['get', 'm'], 1], MK, dark ? '#ffe7a3' : '#d29b2a'], 'circle-stroke-width': ['get', 'w'], 'circle-stroke-opacity': ['get', 'a'] } });
     // (the shetachim's names, as on the history page: the biggest placed first; gone at street level)
@@ -2002,7 +2008,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   }
   function glYear() {
     if (!glReady) return;
-    gl.setFilter('dots', dotFilter()); gl.setFilter('hit', dotFilter());
+    gl.setFilter('dots', dotFilter()); gl.setFilter('hit', dotFilter()); gl.setPaintProperty('dots', 'circle-color', dotColor());
     gl.getSource('flags').setData(flagsFC());
     gl.getSource('hmarks').setData(marksFC()); gl.getSource('seat').setData(seatFC());
     const c = config(Y), k = `${MODE}|${MODE === 'states' ? Y : c.id}`;
@@ -2138,7 +2144,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   window.__growth = { setYear: (y) => setYear(y, false), setMode, setView, pick: (i) => openCard(DOTS[i]), pickSid: (sid, flag) => openPick(sid, !!flag), pickId: (id) => { const d = DOTS.find((x) => x.L.some((j) => LIST[j][0] === String(id))); if (d) openCard(d); return !!d; }, flags: () => flagList(), glReady: () => glReady && gl && gl.loaded(), map: () => gl, ready: true,
     zoomTo: (lon, lat, k) => { if (VIEW === 'streets' && gl) return gl.jumpTo({ center: [lon, lat], zoom: 1 + Math.log2(k) }); const q = proj([lon, lat]); d3.select(stage).call(zoom.transform, d3.zoomIdentity.translate(W / 2 - q[0] * k, H / 2 - q[1] * k).scale(k)); },
     world: WORLD, markPt: (id) => { const m = MARK_BY.get(id); if (!m) return null; if (VIEW === 'streets') { const q = gl.project([m.lon, m.lat]); return [q.x, q.y]; } return [m.x * T.k + T.x, m.yy * T.k + T.y]; }, pickMark: (id) => { const m = MARK_BY.get(id); if (m) openOther({ mark: m }); return !!m; }, pickSeat: () => { const se = seatAt(Y); if (se) openOther({ seat: se }); return !!se; }, pickRegion: (r) => openOther({ region: r }), regionAt: (lon, lat) => { const q = proj([lon, lat]); return regionAtPoint(q[0] * T.k + T.x, q[1] * T.k + T.y); }, cardText: () => { const c = $('#card'); return c.hidden ? '' : c.innerText.replace(/\n+/g, ' / '); }, firstsAt: (y) => yearly(y).firsts.map((r) => inName(r)),
-    first: (r) => { const f = regionFirst(r); return [FIRST[r], f && (f.roll ? 'roll call' : `${f.lbl[0]} ${f.name}, ${f.where || ''}`)]; }, counts: () => $('#count').textContent, regionsNow: () => (WORLD ? worldAt(Y).list : Object.keys(FIRST)), presentNow: (r) => present(r, Y), nameNow: (r) => stateName(r), marks: () => MARKS.filter((m) => markShown(m, Y)).length };
+    first: (r) => { const f = regionFirst(r); return [FIRST[r], f && (f.roll ? 'roll call' : `${f.lbl[0]} ${f.name}, ${f.where || ''}`)]; }, counts: () => $('#count').textContent, titles: () => MARKS.map((m) => [m.id, m.k, ...titleOf(m), placeOf(m), m.w.join('; ')]), regionsNow: () => (WORLD ? worldAt(Y).list : Object.keys(FIRST)), presentNow: (r) => present(r, Y), nameNow: (r) => stateName(r), marks: () => MARKS.filter((m) => markShown(m, Y)).length };
 })();
 </script>
 </body>

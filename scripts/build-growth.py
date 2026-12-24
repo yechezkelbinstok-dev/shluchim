@@ -422,6 +422,7 @@ def merged(spans):
 
 OWN_AREAS = {'MTQ', 'GLP', 'REU', 'GUF', 'MYT', 'NCL', 'PYF', 'BLM', 'MAF', 'SPM', 'WLF', 'ABW', 'CUW', 'SXM', 'BES', 'BMU', 'CYM',
              'TCA', 'VGB', 'GIB', 'IMN', 'JEY', 'GGY', 'FLK', 'AIA', 'MSR', 'PRI', 'VIR', 'GUM', 'ASM', 'MNP', 'HKG', 'MAC', 'GRL', 'FRO'}
+LEARNING = re.compile(r'School|Yeshiv|Cheder|Seminary|Semichah|Hebrew High|Kollel')
 SENT_BY = {'the Rebbe', 'the Rebbe Rayatz', 'the Rebbe Rashab'}  # (the senders the page names; any other is left off)
 GONE_KIND = {'shlichus': 's', 'yeshiva': 'y', 'school': 'i', 'chabad-house': 'h'}
 
@@ -524,7 +525,7 @@ def spans_of(dots, marks, tab):
     return keep
 
 
-def marks_for(marks, dots, flags):
+def marks_for(marks, dots, flags, listings):
     """The history's marks as rows of HISTORY_KEYS; 'hd': the dot (its index) a mark is drawn as, where it is at a
     center already there or founded with it (within 1.5 km and by two years after it, or 15 km and two years either
     way), and 'hf' the date of the flagship of the history that marks it (15 km, two years), from which it is that
@@ -542,6 +543,11 @@ def marks_for(marks, dots, flags):
                 if (dist < 1.5 and d[2] <= y0 + 2) or (dist < 15 and abs(d[2] - y0) <= 2):
                     if best is None or d[2] < dots[best][2]:
                         best = i
+            # (a yeshiva or a school of the history is drawn as a center of today only if that center is one: then that
+            # dot is purple, as the yeshiva was, to this day: owner, Dec 23, "if you're making schools in Morocco and
+            # Tomchei Tamimim purple, why does that change today?"; Jerusalem's yeshivas of the 1920s are not Colel Chabad)
+            if best is not None and m['k'] in 'ynwi' and not any(LEARNING.search(listings[j][2] or '') for j in dots[best][6]):
+                best = None
             if best is not None:
                 m['hd'] = best
             near = [start for sid, start, lon, lat, n, c, k in flags if km(m['lon'], m['lat'], lon, lat) < 15 and abs(year_of(start) - y0) <= 2]
@@ -722,8 +728,8 @@ def main():
                     'listings); first: each state\'s or province\'s first mark that is not a dot (data/shetach-history.json\'s '
                     'flagships, data/history-records.json), [date, Hebrew year, kind (f flagship, h history), its id, its '
                     'name]; history: data/history-records.json (credit veyadata.org for its records), rows of historyKeys.',
-           'dots': dots, 'listings': listings, 'first': dict(sorted(first.items())), 'historyKeys': HISTORY_KEYS, 'peopleHe': json.load(open(CARDS, encoding='utf-8'))['people'],
-           'history': marks_for(us_marks, dots, flags), 'seats': []}
+           'dots': dots, 'listings': listings, 'first': dict(sorted(first.items())), 'historyKeys': HISTORY_KEYS, 'peopleHe': json.load(open(CARDS, encoding='utf-8'))['people'], 'peopleEn': json.load(open(CARDS, encoding='utf-8'))['peopleEn'],
+           'history': marks_for(us_marks, dots, flags, listings), 'seats': []}
     with open(OUT, 'w', encoding='utf-8') as fh:
         json.dump(out, fh, ensure_ascii=False, separators=(',', ':'))
     earlier = sorted((r, by_dot.get(r), v[0][:4], v[4]) for r, v in first.items() if r not in by_dot or year_of(v[0]) < by_dot[r])
@@ -798,8 +804,8 @@ def main():
                      'country of today]; pieces: the US\'s and Canada\'s pieces (web/data/history-geo.json) for their '
                      'shetachim by year.',
             'dots': wdots, 'listings': wlist, 'first': dict(sorted(firsts.items())), 'firsts': wfirst, 'presence': presence,
-            'historyKeys': HISTORY_KEYS, 'peopleHe': he_people,
-            'history': marks_for(wmarks, wdots, flags), 'seats': [s[:8] for s in seat], 'pieces': pieces,
+            'historyKeys': HISTORY_KEYS, 'peopleHe': he_people, 'peopleEn': json.load(open(CARDS, encoding='utf-8'))['peopleEn'],
+            'history': marks_for(wmarks, wdots, flags, wlist), 'seats': [s[:8] for s in seat], 'pieces': pieces,
             'past': {'end': PAST_END, 'held': HELD_FROM, 'names': json.load(open(PAST_NAMES, encoding='utf-8'))['units'],
                      'rows': past_units(wdots, spans, tab, seat, shapes)}}
     with open(OUT_WORLD, 'w', encoding='utf-8') as fh:

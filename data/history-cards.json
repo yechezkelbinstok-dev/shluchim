@@ -380,7 +380,8 @@
    "d": [
     "Rabbi Shmuel Levitin was sent to Kutaisi in 5676 and brought about twenty more Chabad families, who became the communities' rabbis, melamdim and shochtim. The shluchim left Georgia in 5706.",
     "הרב שמואל לויטין נשלח בתרע״ו לכותאיס, והביא אחריו כעשרים משפחות נוספות של חסידי חב״ד, שכיהנו בקהילות כרבנים, מלמדים ושוחטים. בתש״ו עזבו השלוחים את גאורגיה."
-   ]
+   ],
+   "plh": "גאורגיה"
   },
   "abelsky-romania": {
    "n": [
@@ -424,13 +425,1103 @@
    "sb": [
     "Chabad of Moldova",
     "חב״ד מולדובה"
-   ]
+   ],
+   "plh": "בנדר"
   },
   "vey-org09": {
    "n": [
     "Agudas Chassidei Chabad of the United States",
     "אגודת חסידי חב״ד בארה״ב"
    ]
+  },
+  "vey-org06": {
+   "n": [
+    "Agudas HaTmimim",
+    "אגודת התמימים"
+   ],
+   "plh": "ליובאוויטש"
+  },
+  "vey-ysh090": {
+   "n": [
+    "Yeshivas Tzemach Tzedek",
+    "ישיבת צמח צדק"
+   ]
+  },
+  "vey-ysh009": {
+   "n": [
+    "Yeshiva and chadorim of Tomchei Tmimim",
+    "ישיבה וחדרים של תומכי תמימים"
+   ]
+  },
+  "vey-ysh088": {
+   "n": [
+    "Yeshivas Toras Emes",
+    "ישיבת תורת אמת"
+   ]
+  },
+  "vey-org35": {
+   "n": [
+    "Tiferes Bachurim",
+    "אגודות תפארת בחורים"
+   ],
+   "plh": "מוסקבה"
+  },
+  "vey-ysh016": {
+   "n": [
+    "Beis HaRabbanim",
+    "בית הרבנים"
+   ]
+  },
+  "vey-ysh089": {
+   "n": [
+    "Chadorim of Yeshivas Toras Emes",
+    "חדרי ישיבת תורת אמת"
+   ]
+  },
+  "vey-org07": {
+   "n": [
+    "Agudas HaTmimim in America",
+    "אגודת התמימים בארה״ב"
+   ]
+  },
+  "vey-ysh020": {
+   "n": [
+    "Tomchei Tmimim in Ostashkov",
+    "תומכי תמימים באסטאשקאוו"
+   ]
+  },
+  "vey-ysh021": {
+   "n": [
+    "Yeshivas Torah Temimah and Talmud Torah Ohalei Shem",
+    "ישיבת תורה תמימה ות״ת אהלי שם"
+   ]
+  },
+  "vey-ysh063": {
+   "n": [
+    "Tomchei Tmimim preparatory school",
+    "מכינת תומכי תמימים"
+   ]
+  },
+  "vey-org08": {
+   "n": [
+    "Chevras Beis Rebbe",
+    "חברת בית רבי"
+   ]
+  },
+  "vey-ysh023": {
+   "n": [
+    "Rabbi Shaul Bruk's yeshiva",
+    "ישיבת ר׳ שאול ברוק"
+   ]
+  },
+  "vey-ysh024": {
+   "n": [
+    "The secret chadorim of Rabbi Yaakov Zecharia Maskalik",
+    "החדרים החשאיים של ר׳ יעקב זכריה מאסקאליק"
+   ]
+  },
+  "vey-ysh066": {
+   "n": [
+    "Yeshivas Toras Emes",
+    "ישיבת תורת אמת"
+   ]
+  },
+  "vey-org11": {
+   "n": [
+    "Agudas Chabad in Poland",
+    "אגודת חב״ד בפולין"
+   ],
+   "plh": "ווארשא"
+  },
+  "vey-ysh062": {
+   "n": [
+    "Tomchei Tmimim preparatory school",
+    "מכינת תומכי תמימים"
+   ]
+  },
+  "vey-ysh078": {
+   "n": [
+    "Rabbi Pinchas Mordechai Teitz's yeshiva ketana",
+    "ישיבה קטנה של ר׳ פנחס מרדכי טייץ"
+   ]
+  },
+  "vey-org32": {
+   "n": [
+    "Igud Talmidei HaTmimim",
+    "איגוד תלמידי התמימים"
+   ],
+   "plh": "ווארשא"
+  },
+  "vey-ysh074": {
+   "n": [
+    "Achei Tmimim Lubavitch",
+    "אחי תמימים ליובאוויטש"
+   ]
+  },
+  "vey-ysh080": {
+   "n": [
+    "Yeshivas Zichron Yosef",
+    "ישיבת זכרון יוסף"
+   ]
+  },
+  "vey-org23": {
+   "n": [
+    "Achos Tmimim",
+    "אחות תמימים"
+   ],
+   "plh": "ריגא"
+  },
+  "vey-ysh049": {
+   "n": [
+    "A cheder for Anash's children",
+    "חדר לילדי אנ״ש"
+   ]
+  },
+  "vey-ysh051": {
+   "n": [
+    "Tiferes Bachurim",
+    "קבוצת תפארת בחורים"
+   ]
+  },
+  "vey-ysh085": {
+   "n": [
+    "Central Tomchei Tmimim",
+    "תומכי תמימים המרכזית"
+   ]
+  },
+  "vey-org34": {
+   "n": [
+    "Igud HaTalmidim MiGeza HaChassidim",
+    "איגוד התלמידים מגזע החסידים"
+   ],
+   "plh": "ווילנא"
+  },
+  "vey-ysh091": {
+   "n": [
+    "Yeshivas Achei Tmimim",
+    "ישיבת אחי תמימים"
+   ]
+  },
+  "vey-org30": {
+   "n": [
+    "Merkos L'Inyonei Chinuch",
+    "מרכז לעניני חינוך"
+   ]
+  },
+  "vey-org36": {
+   "n": [
+    "Kehot",
+    "קה״ת"
+   ]
+  },
+  "vey-ysh104": {
+   "n": [
+    "Ohel Moshe Achei Tmimim",
+    "אוהל משה אחי תמימים"
+   ]
+  },
+  "vey-ysh107": {
+   "n": [
+    "Achei Tmimim",
+    "אחי תמימים"
+   ]
+  },
+  "vey-shluchim-49": {
+   "n": [
+    "A shliach to the Mountain Jews",
+    "שליח ליהודי ההרים"
+   ],
+   "who": [],
+   "plh": "דרבנט"
+  },
+  "vey-shluchim-17": {
+   "plh": "טביליסי"
   }
+ },
+ "peopleEn": {
+  "בנו של הדיין מקאלושין": [
+   "The son of the dayan of Kałuszyn",
+   "בנו של הדיין מקאלושין"
+  ],
+  "הרב אברהם לוי סלאווין": [
+   "Rabbi Avraham Levi Slavin",
+   "הרב אברהם לוי סלאווין"
+  ],
+  "הרב אברהם מרדכי הרשברג": [
+   "Rabbi Avraham Mordechai Hershberg",
+   "הרב אברהם מרדכי הרשברג"
+  ],
+  "הרב בערל קורניצער": [
+   "Rabbi Berel Kurnitzer",
+   "הרב בערל קורניצער"
+  ],
+  "הרב בצלאל ווילשאנסקי": [
+   "Rabbi Betzalel Vilshansky",
+   "הרב בצלאל ווילשאנסקי"
+  ],
+  "הרב ברוך פרידמן": [
+   "Rabbi Boruch Friedman",
+   "הרב ברוך פרידמן"
+  ],
+  "הרב גוסטמן": [
+   "Rabbi Gustman",
+   "הרב גוסטמן"
+  ],
+  "הרב יהודה ליב דון יחייא": [
+   "Rabbi Yehuda Leib Don Yichya",
+   "הרב יהודה ליב דון יחייא"
+  ],
+  "הרב ישראל דזייקאבסאן": [
+   "Rabbi Yisroel Jacobson",
+   "הרב ישראל דזייקאבסאן"
+  ],
+  "הרב מאיר אשכנזי": [
+   "Rabbi Meir Ashkenazi",
+   "הרב מאיר אשכנזי"
+  ],
+  "הרב מרדכי מנטליק": [
+   "Rabbi Mordechai Mentlik",
+   "הרב מרדכי מנטליק"
+  ],
+  "הרב מרדכי פרלוב (חרסאנער)": [
+   "Rabbi Mordechai Perlov (Chersoner)",
+   "הרב מרדכי פרלוב (חרסאנער)"
+  ],
+  "הרב שלמה יוסף זוין": [
+   "Rabbi Shlomo Yosef Zevin",
+   "הרב שלמה יוסף זוין"
+  ],
+  "הרב שמואל לויטין": [
+   "Rabbi Shmuel Levitin",
+   "הרב שמואל לויטין"
+  ],
+  "הרב שניאור זלמן גוראריה": [
+   "Rabbi Shneur Zalman Gurary",
+   "הרב שניאור זלמן גוראריה"
+  ],
+  "הרש\"ג (ר' שמרי' גורארי')": [
+   "Rabbi Shmaryahu Gurary",
+   "הרש״ג (ר׳ שמרי׳ גורארי׳)"
+  ],
+  "הרש\"ז הבלין": [
+   "Rabbi Shlomo Zalman Havlin",
+   "הרש״ז הבלין"
+  ],
+  "צבי כהן": [
+   "Tzvi Cohen",
+   "צבי כהן"
+  ],
+  "ר' אבא פליסקין": [
+   "Rabbi Abba Pliskin",
+   "ר׳ אבא פליסקין"
+  ],
+  "ר' אברהם אבא רגולין": [
+   "Rabbi Avraham Abba Regolin",
+   "ר׳ אברהם אבא רגולין"
+  ],
+  "ר' אברהם אליהו אושרוב": [
+   "Rabbi Avraham Eliyahu Osherov",
+   "ר׳ אברהם אליהו אושרוב"
+  ],
+  "ר' אברהם אליהו אשעראוו": [
+   "Rabbi Avraham Eliyahu Osherov",
+   "ר׳ אברהם אליהו אשעראוו"
+  ],
+  "ר' אברהם אליהו פלוטקין": [
+   "Rabbi Avraham Eliyahu Plotkin",
+   "ר׳ אברהם אליהו פלוטקין"
+  ],
+  "ר' אברהם ברוך פעווזנער": [
+   "Rabbi Avraham Boruch Pevzner",
+   "ר׳ אברהם ברוך פעווזנער"
+  ],
+  "ר' אברהם גיטעליס": [
+   "Rabbi Avraham Gittelis",
+   "ר׳ אברהם גיטעליס"
+  ],
+  "ר' אברהם דוב העכט": [
+   "Rabbi Avraham Dov Hecht",
+   "ר׳ אברהם דוב העכט"
+  ],
+  "ר' אברהם דרייזין (מאיארער)": [
+   "Rabbi Avraham Dreizin (Maiorer)",
+   "ר׳ אברהם דרייזין (מאיארער)"
+  ],
+  "ר' אברהם זונשטיין": [
+   "Rabbi Avraham Sonnenstein",
+   "ר׳ אברהם זונשטיין"
+  ],
+  "ר' אברהם זעליג גנזבורג": [
+   "Rabbi Avraham Zelig Ginsburg",
+   "ר׳ אברהם זעליג גנזבורג"
+  ],
+  "ר' אברהם יצחק טבריסקי": [
+   "Rabbi Avraham Yitzchak Tavrisky",
+   "ר׳ אברהם יצחק טבריסקי"
+  ],
+  "ר' אברהם יצחק קורנבליט": [
+   "Rabbi Avraham Yitzchak Kornblit",
+   "ר׳ אברהם יצחק קורנבליט"
+  ],
+  "ר' אברהם לוי סלאווין": [
+   "Rabbi Avraham Levi Slavin",
+   "ר׳ אברהם לוי סלאווין"
+  ],
+  "ר' אברהם מאיליא": [
+   "Rabbi Avraham Mailia",
+   "ר׳ אברהם מאיליא"
+  ],
+  "ר' אברהם נפתלי הירצקא גולדברג (\"דער קלבוצ'קר\")": [
+   "Rabbi Avraham Naftali Hirtzka Goldberg",
+   "ר׳ אברהם נפתלי הירצקא גולדברג"
+  ],
+  "ר' אברהם שמעון ענגל-הורוביץ (\"ר' שימעלע זליכובר\")": [
+   "Rabbi Avraham Shimon Engel-Horowitz",
+   "ר׳ אברהם שמעון ענגל-הורוביץ"
+  ],
+  "ר' אהרן ערליך": [
+   "Rabbi Aharon Ehrlich",
+   "ר׳ אהרן ערליך"
+  ],
+  "ר' אלחנן מרוזוב": [
+   "Rabbi Elchonon Morozov",
+   "ר׳ אלחנן מרוזוב"
+  ],
+  "ר' אלטר שימחאוויץ": [
+   "Rabbi Alter Simchovitch",
+   "ר׳ אלטר שימחאוויץ"
+  ],
+  "ר' אלטר שימחוביץ": [
+   "Rabbi Alter Simchovitch",
+   "ר׳ אלטר שימחוביץ"
+  ],
+  "ר' אלטר שמחוביץ": [
+   "Rabbi Alter Simchovitch",
+   "ר׳ אלטר שמחוביץ"
+  ],
+  "ר' אלי' משה ליס": [
+   "Rabbi Eliyahu Moshe Lis",
+   "ר׳ אלי׳ משה ליס"
+  ],
+  "ר' אליהו ווייץ": [
+   "Rabbi Eliyahu Weitz",
+   "ר׳ אליהו ווייץ"
+  ],
+  "ר' אליעזר משה מאדיעווסקי": [
+   "Rabbi Eliezer Moshe Madievsky",
+   "ר׳ אליעזר משה מאדיעווסקי"
+  ],
+  "ר' אליעזר פינסקי": [
+   "Rabbi Eliezer Pinsky",
+   "ר׳ אליעזר פינסקי"
+  ],
+  "ר' אליעזר צ'יצ'ערסקער (דוואסקין)": [
+   "Rabbi Eliezer Dvoskin (Chicherisker)",
+   "ר׳ אליעזר צ׳יצ׳ערסקער (דוואסקין)"
+  ],
+  "ר' אליעזר קפלן": [
+   "Rabbi Eliezer Kaplan",
+   "ר׳ אליעזר קפלן"
+  ],
+  "ר' אלכסנדר יודאסין": [
+   "Rabbi Alexander Yudasin",
+   "ר׳ אלכסנדר יודאסין"
+  ],
+  "ר' אלעזר פנחס וויילר": [
+   "Rabbi Elazar Pinchas Weiler",
+   "ר׳ אלעזר פנחס וויילר"
+  ],
+  "ר' ארי' לייב קרעמער": [
+   "Rabbi Aryeh Leib Kremer",
+   "ר׳ ארי׳ לייב קרעמער"
+  ],
+  "ר' בנימין אסתרין": [
+   "Rabbi Binyomin Estrin",
+   "ר׳ בנימין אסתרין"
+  ],
+  "ר' בנימין גורודצקי": [
+   "Rabbi Binyomin Gorodetzky",
+   "ר׳ בנימין גורודצקי"
+  ],
+  "ר' בנימין ליפמן (ממינסק)": [
+   "Rabbi Binyomin Lipman (of Minsk)",
+   "ר׳ בנימין ליפמן (ממינסק)"
+  ],
+  "ר' בנציון מאראז": [
+   "Rabbi Bentzion Moraz",
+   "ר׳ בנציון מאראז"
+  ],
+  "ר' בנציון שמטוב": [
+   "Rabbi Bentzion Shemtov",
+   "ר׳ בנציון שמטוב"
+  ],
+  "ר' בערל קוזניצוב": [
+   "Rabbi Berel Kuznitzov",
+   "ר׳ בערל קוזניצוב"
+  ],
+  "ר' ברוך דוכמאן": [
+   "Rabbi Boruch Duchman",
+   "ר׳ ברוך דוכמאן"
+  ],
+  "ר' ברוך פוטרמן": [
+   "Rabbi Boruch Puterman",
+   "ר׳ ברוך פוטרמן"
+  ],
+  "ר' ברוך פרידמן": [
+   "Rabbi Boruch Friedman",
+   "ר׳ ברוך פרידמן"
+  ],
+  "ר' גרשון חן": [
+   "Rabbi Gershon Chen",
+   "ר׳ גרשון חן"
+  ],
+  "ר' דב קורניצער (גרפינקל)": [
+   "Rabbi Dov Kurnitzer (Garfinkel)",
+   "ר׳ דב קורניצער (גרפינקל)"
+  ],
+  "ר' דובער יצחק שניאורסאהן": [
+   "Rabbi DovBer Yitzchak Schneersohn",
+   "ר׳ דובער יצחק שניאורסאהן"
+  ],
+  "ר' דובער לוין": [
+   "Rabbi DovBer Levin",
+   "ר׳ דובער לוין"
+  ],
+  "ר' דובער ליווי": [
+   "Rabbi DovBer Levy",
+   "ר׳ דובער ליווי"
+  ],
+  "ר' דובער משה שמוטקין": [
+   "Rabbi DovBer Moshe Shmotkin",
+   "ר׳ דובער משה שמוטקין"
+  ],
+  "ר' דובער קורניצער (גארפינקל)": [
+   "Rabbi DovBer Kurnitzer (Garfinkel)",
+   "ר׳ דובער קורניצער (גארפינקל)"
+  ],
+  "ר' דוד איידלמן": [
+   "Rabbi Dovid Edelman",
+   "ר׳ דוד איידלמן"
+  ],
+  "ר' דוד טייבלום (\"ר' דוד ריקער\")": [
+   "Rabbi Dovid Teiblum",
+   "ר׳ דוד טייבלום"
+  ],
+  "ר' דוד פלדמן": [
+   "Rabbi Dovid Feldman",
+   "ר׳ דוד פלדמן"
+  ],
+  "ר' הירש לייב כהנא": [
+   "Rabbi Hirsh Leib Kahana",
+   "ר׳ הירש לייב כהנא"
+  ],
+  "ר' הלל ליברוב": [
+   "Rabbi Hillel Liberov",
+   "ר׳ הלל ליברוב"
+  ],
+  "ר' העניך רפופורט": [
+   "Rabbi Henach Rapoport",
+   "ר׳ העניך רפופורט"
+  ],
+  "ר' זאב סגל": [
+   "Rabbi Zev Segal",
+   "ר׳ זאב סגל"
+  ],
+  "ר' זאב שילדקרויט": [
+   "Rabbi Zev Schildkraut",
+   "ר׳ זאב שילדקרויט"
+  ],
+  "ר' זלמן": [
+   "Rabbi Zalman",
+   "ר׳ זלמן"
+  ],
+  "ר' זלמן אלפרוביץ (קורניצער)": [
+   "Rabbi Zalman Alperovitch (Kurnitzer)",
+   "ר׳ זלמן אלפרוביץ (קורניצער)"
+  ],
+  "ר' זלמן דוב שכטר": [
+   "Rabbi Zalman Dov Schechter",
+   "ר׳ זלמן דוב שכטר"
+  ],
+  "ר' זלמן לויטין": [
+   "Rabbi Zalman Levitin",
+   "ר׳ זלמן לויטין"
+  ],
+  "ר' זלמן לויטין (האדיטשער)": [
+   "Rabbi Zalman Levitin (Haditcher)",
+   "ר׳ זלמן לויטין (האדיטשער)"
+  ],
+  "ר' זלמן רעפקער שניאורסאהן": [
+   "Rabbi Zalman Schneersohn (Repker)",
+   "ר׳ זלמן רעפקער שניאורסאהן"
+  ],
+  "ר' זלמן שניאורסאהן": [
+   "Rabbi Zalman Schneersohn",
+   "ר׳ זלמן שניאורסאהן"
+  ],
+  "ר' חיים אליעזר הורוויץ": [
+   "Rabbi Chaim Eliezer Horowitz",
+   "ר׳ חיים אליעזר הורוויץ"
+  ],
+  "ר' חיים מאיר בוקיעט": [
+   "Rabbi Chaim Meir Bukiet",
+   "ר׳ חיים מאיר בוקיעט"
+  ],
+  "ר' חיים מאיר ליס": [
+   "Rabbi Chaim Meir Lis",
+   "ר׳ חיים מאיר ליס"
+  ],
+  "ר' חיים שאול ברוק": [
+   "Rabbi Chaim Shaul Bruk",
+   "ר׳ חיים שאול ברוק"
+  ],
+  "ר' טובי' בוקצין": [
+   "Rabbi Tuvia Boktzin",
+   "ר׳ טובי׳ בוקצין"
+  ],
+  "ר' יהודה ליב קאראסיק": [
+   "Rabbi Yehuda Leib Karasik",
+   "ר׳ יהודה ליב קאראסיק"
+  ],
+  "ר' יהודה לייב ציטעס": [
+   "Rabbi Yehuda Leib Tzittes",
+   "ר׳ יהודה לייב ציטעס"
+  ],
+  "ר' יהודה עבער": [
+   "Rabbi Yehuda Eber",
+   "ר׳ יהודה עבער"
+  ],
+  "ר' יהודה צבי פוגלמן": [
+   "Rabbi Yehuda Tzvi Fogelman",
+   "ר׳ יהודה צבי פוגלמן"
+  ],
+  "ר' יהודה צבי פוגלמן (תש\"ג)": [
+   "Rabbi Yehuda Tzvi Fogelman",
+   "ר׳ יהודה צבי פוגלמן"
+  ],
+  "ר' יהושע אייזיק בארוך": [
+   "Rabbi Yehoshua Eizik Baruch",
+   "ר׳ יהושע אייזיק בארוך"
+  ],
+  "ר' יהושע ארש": [
+   "Rabbi Yehoshua Ersh",
+   "ר׳ יהושע ארש"
+  ],
+  "ר' יהושע ארש (הדווינסקער)": [
+   "Rabbi Yehoshua Ersh (Dvinsker)",
+   "ר׳ יהושע ארש (הדווינסקער)"
+  ],
+  "ר' יהושע בער": [
+   "Rabbi Yehoshua Ber",
+   "ר׳ יהושע בער"
+  ],
+  "ר' יהושע קארף": [
+   "Rabbi Yehoshua Korf",
+   "ר׳ יהושע קארף"
+  ],
+  "ר' יונה הכהן": [
+   "Rabbi Yonah HaKohen",
+   "ר׳ יונה הכהן"
+  ],
+  "ר' יוסף בלומנפלד": [
+   "Rabbi Yosef Blumenfeld",
+   "ר׳ יוסף בלומנפלד"
+  ],
+  "ר' יוסף גולדברג": [
+   "Rabbi Yosef Goldberg",
+   "ר׳ יוסף גולדברג"
+  ],
+  "ר' יוסף גולדשטיין": [
+   "Rabbi Yosef Goldstein",
+   "ר׳ יוסף גולדשטיין"
+  ],
+  "ר' יוסף וויינברג": [
+   "Rabbi Yosef Weinberg",
+   "ר׳ יוסף וויינברג"
+  ],
+  "ר' יוסף מנחם מענדל טננבוים": [
+   "Rabbi Yosef Menachem Mendel Tenenbaum",
+   "ר׳ יוסף מנחם מענדל טננבוים"
+  ],
+  "ר' יוסף ראדאל": [
+   "Rabbi Yosef Rodal",
+   "ר׳ יוסף ראדאל"
+  ],
+  "ר' יחזקאל גרינפרס": [
+   "Rabbi Yechezkel Grinpres",
+   "ר׳ יחזקאל גרינפרס"
+  ],
+  "ר' יחזקאל הימלשטיין": [
+   "Rabbi Yechezkel Himelstein",
+   "ר׳ יחזקאל הימלשטיין"
+  ],
+  "ר' יחזקאל פייגין": [
+   "Rabbi Yechezkel Feigin",
+   "ר׳ יחזקאל פייגין"
+  ],
+  "ר' יחיאל מיכל רפופורט": [
+   "Rabbi Yechiel Michel Rapoport",
+   "ר׳ יחיאל מיכל רפופורט"
+  ],
+  "ר' יחיאל צבי (הירש) גורארי'": [
+   "Rabbi Yechiel Tzvi (Hirsh) Gurary",
+   "ר׳ יחיאל צבי (הירש) גורארי׳"
+  ],
+  "ר' יעקב ברוך קרסיק": [
+   "Rabbi Yaakov Boruch Karasik",
+   "ר׳ יעקב ברוך קרסיק"
+  ],
+  "ר' יעקב גורארי'": [
+   "Rabbi Yaakov Gurary",
+   "ר׳ יעקב גורארי׳"
+  ],
+  "ר' יעקב גורקאוו": [
+   "Rabbi Yaakov Gurkov",
+   "ר׳ יעקב גורקאוו"
+  ],
+  "ר' יעקב יצחק ראזענבוים": [
+   "Rabbi Yaakov Yitzchak Rosenbaum",
+   "ר׳ יעקב יצחק ראזענבוים"
+  ],
+  "ר' יעקב נוטיק": [
+   "Rabbi Yaakov Notik",
+   "ר׳ יעקב נוטיק"
+  ],
+  "ר' יעקב פאלקינפעלד": [
+   "Rabbi Yaakov Falkenfeld",
+   "ר׳ יעקב פאלקינפעלד"
+  ],
+  "ר' יעקב ש\"ץ": [
+   "Rabbi Yaakov Shatz",
+   "ר׳ יעקב ש״ץ"
+  ],
+  "ר' יצחק ארי' מנדלבוים": [
+   "Rabbi Yitzchak Aryeh Mandelbaum",
+   "ר׳ יצחק ארי׳ מנדלבוים"
+  ],
+  "ר' יצחק גולדין": [
+   "Rabbi Yitzchak Goldin",
+   "ר׳ יצחק גולדין"
+  ],
+  "ר' יצחק דובער אושפאל": [
+   "Rabbi Yitzchak DovBer Ushpol",
+   "ר׳ יצחק דובער אושפאל"
+  ],
+  "ר' יצחק דוד גרונר": [
+   "Rabbi Yitzchak Dovid Groner",
+   "ר׳ יצחק דוד גרונר"
+  ],
+  "ר' יצחק ליב נישעלער": [
+   "Rabbi Yitzchak Leib Nisheler",
+   "ר׳ יצחק ליב נישעלער"
+  ],
+  "ר' ירחמיאל בנימינסון": [
+   "Rabbi Yerachmiel Binyominson",
+   "ר׳ ירחמיאל בנימינסון"
+  ],
+  "ר' ירמיה אלאי": [
+   "Rabbi Yirmiyahu Alay",
+   "ר׳ ירמיה אלאי"
+  ],
+  "ר' ישעי' חנוך ברכהן": [
+   "Rabbi Yeshaya Chanoch Barkahan",
+   "ר׳ ישעי׳ חנוך ברכהן"
+  ],
+  "ר' ישראל גוסטמן": [
+   "Rabbi Yisroel Gustman",
+   "ר׳ ישראל גוסטמן"
+  ],
+  "ר' ישראל דזייקאבסאן (פארעצקין)": [
+   "Rabbi Yisroel Jacobson (Paretzkin)",
+   "ר׳ ישראל דזייקאבסאן (פארעצקין)"
+  ],
+  "ר' ישראל זובער": [
+   "Rabbi Yisroel Zuber",
+   "ר׳ ישראל זובער"
+  ],
+  "ר' ישראל יהודה לוין": [
+   "Rabbi Yisroel Yehuda Levin",
+   "ר׳ ישראל יהודה לוין"
+  ],
+  "ר' ישראל כהנסון": [
+   "Rabbi Yisroel Kahanson",
+   "ר׳ ישראל כהנסון"
+  ],
+  "ר' ישראל לוין (נעוולער)": [
+   "Rabbi Yisroel Levin (Neveler)",
+   "ר׳ ישראל לוין (נעוולער)"
+  ],
+  "ר' ישראל נח בליניצקי": [
+   "Rabbi Yisroel Noach Belinitzky",
+   "ר׳ ישראל נח בליניצקי"
+  ],
+  "ר' ליב קפלן ('הרב מקסברוב')": [
+   "Rabbi Leib Kaplan",
+   "ר׳ ליב קפלן ('הרב מקסברוב׳)"
+  ],
+  "ר' לייב ליפסקער": [
+   "Rabbi Leib Lipsker",
+   "ר׳ לייב ליפסקער"
+  ],
+  "ר' לייבוש שפיץ": [
+   "Rabbi Leibush Shpitz",
+   "ר׳ לייבוש שפיץ"
+  ],
+  "ר' מאיר אבצן": [
+   "Rabbi Meir Avtzon",
+   "ר׳ מאיר אבצן"
+  ],
+  "ר' מאיר בליזינסקי": [
+   "Rabbi Meir Blizinsky",
+   "ר׳ מאיר בליזינסקי"
+  ],
+  "ר' מאיר גלאזמן": [
+   "Rabbi Meir Glazman",
+   "ר׳ מאיר גלאזמן"
+  ],
+  "ר' מאיר הענדיל": [
+   "Rabbi Meir Hendel",
+   "ר׳ מאיר הענדיל"
+  ],
+  "ר' מאיר זרחי": [
+   "Rabbi Meir Zarchi",
+   "ר׳ מאיר זרחי"
+  ],
+  "ר' מיכאל טייטלבוים": [
+   "Rabbi Michoel Teitelbaum",
+   "ר׳ מיכאל טייטלבוים"
+  ],
+  "ר' מיכאל ליפסקער": [
+   "Rabbi Michoel Lipsker",
+   "ר׳ מיכאל ליפסקער"
+  ],
+  "ר' מנחם מענדל גריבוב (נעוולער)": [
+   "Rabbi Menachem Mendel Gribov (Neveler)",
+   "ר׳ מנחם מענדל גריבוב (נעוולער)"
+  ],
+  "ר' מנחם מענדל נאה": [
+   "Rabbi Menachem Mendel Naeh",
+   "ר׳ מנחם מענדל נאה"
+  ],
+  "ר' מנחם מענדל פוטרפאס": [
+   "Rabbi Menachem Mendel Futerfas",
+   "ר׳ מנחם מענדל פוטרפאס"
+  ],
+  "ר' מנחם מענדל רוזנמוטער": [
+   "Rabbi Menachem Mendel Rosenmuter",
+   "ר׳ מנחם מענדל רוזנמוטער"
+  ],
+  "ר' מרדכי אליעזר לאפאטאווסקי": [
+   "Rabbi Mordechai Eliezer Lapatovsky",
+   "ר׳ מרדכי אליעזר לאפאטאווסקי"
+  ],
+  "ר' מרדכי בריסקי": [
+   "Rabbi Mordechai Brisky",
+   "ר׳ מרדכי בריסקי"
+  ],
+  "ר' מרדכי דוב אלטיין": [
+   "Rabbi Mordechai Dov Altein",
+   "ר׳ מרדכי דוב אלטיין"
+  ],
+  "ר' מרדכי דובער לוקשין": [
+   "Rabbi Mordechai DovBer Lukshin",
+   "ר׳ מרדכי דובער לוקשין"
+  ],
+  "ר' מרדכי ליב גראסביין": [
+   "Rabbi Mordechai Leib Grossbein",
+   "ר׳ מרדכי ליב גראסביין"
+  ],
+  "ר' מרדכי מענטליק": [
+   "Rabbi Mordechai Mentlik",
+   "ר׳ מרדכי מענטליק"
+  ],
+  "ר' מרדכי פוגרמנסקי": [
+   "Rabbi Mordechai Pogramansky",
+   "ר׳ מרדכי פוגרמנסקי"
+  ],
+  "ר' מרדכי פישער": [
+   "Rabbi Mordechai Fisher",
+   "ר׳ מרדכי פישער"
+  ],
+  "ר' מרדכי פרלוב": [
+   "Rabbi Mordechai Perlov",
+   "ר׳ מרדכי פרלוב"
+  ],
+  "ר' מרדכי צבי חריטונוב": [
+   "Rabbi Mordechai Tzvi Charitonov",
+   "ר׳ מרדכי צבי חריטונוב"
+  ],
+  "ר' משה אהרן מארגעל": [
+   "Rabbi Moshe Aharon Margel",
+   "ר׳ משה אהרן מארגעל"
+  ],
+  "ר' משה אליהו גערליצקי": [
+   "Rabbi Moshe Eliyahu Gerlitzky",
+   "ר׳ משה אליהו גערליצקי"
+  ],
+  "ר' משה אקסלרוד": [
+   "Rabbi Moshe Axelrod",
+   "ר׳ משה אקסלרוד"
+  ],
+  "ר' משה ארי' ליב שפירא": [
+   "Rabbi Moshe Aryeh Leib Shapiro",
+   "ר׳ משה ארי׳ ליב שפירא"
+  ],
+  "ר' משה דובער ריבקין": [
+   "Rabbi Moshe DovBer Rivkin",
+   "ר׳ משה דובער ריבקין"
+  ],
+  "ר' משה הארנשטיין": [
+   "Rabbi Moshe Hornstein",
+   "ר׳ משה הארנשטיין"
+  ],
+  "ר' משה זלמן קמינצקי": [
+   "Rabbi Moshe Zalman Kaminetzky",
+   "ר׳ משה זלמן קמינצקי"
+  ],
+  "ר' משה חיים": [
+   "Rabbi Moshe Chaim",
+   "ר׳ משה חיים"
+  ],
+  "ר' משה יאטשמעניק": [
+   "Rabbi Moshe Yatchmenik",
+   "ר׳ משה יאטשמעניק"
+  ],
+  "ר' משה יצחק העכט": [
+   "Rabbi Moshe Yitzchak Hecht",
+   "ר׳ משה יצחק העכט"
+  ],
+  "ר' משה ליב רוטשטיין": [
+   "Rabbi Moshe Leib Rotstein",
+   "ר׳ משה ליב רוטשטיין"
+  ],
+  "ר' משה מרדכי עמרמי (פארלסקי)": [
+   "Rabbi Moshe Mordechai Amrami (Parlasky)",
+   "ר׳ משה מרדכי עמרמי (פארלסקי)"
+  ],
+  "ר' משה מרוזוב": [
+   "Rabbi Moshe Morozov",
+   "ר׳ משה מרוזוב"
+  ],
+  "ר' משה רובינסון": [
+   "Rabbi Moshe Robinson",
+   "ר׳ משה רובינסון"
+  ],
+  "ר' משה רובינסון (קאראלעוויצער)": [
+   "Rabbi Moshe Robinson (Korolevitzer)",
+   "ר׳ משה רובינסון (קאראלעוויצער)"
+  ],
+  "ר' משה רוזנבלום": [
+   "Rabbi Moshe Rosenblum",
+   "ר׳ משה רוזנבלום"
+  ],
+  "ר' משה רוינין": [
+   "Rabbi Moshe Roinin",
+   "ר׳ משה רוינין"
+  ],
+  "ר' נחום וולאסוב": [
+   "Rabbi Nochum Vlasov",
+   "ר׳ נחום וולאסוב"
+  ],
+  "ר' נחום לאבקובסקי": [
+   "Rabbi Nochum Labkovsky",
+   "ר׳ נחום לאבקובסקי"
+  ],
+  "ר' נחום שמריהו ששונקין": [
+   "Rabbi Nochum Shmaryahu Sasonkin",
+   "ר׳ נחום שמריהו ששונקין"
+  ],
+  "ר' ניסן מקאפוטקעוויטש": [
+   "Rabbi Nissan of Kapatkevichy",
+   "ר׳ ניסן מקאפוטקעוויטש"
+  ],
+  "ר' ניסן נמנוב": [
+   "Rabbi Nissan Nemenov",
+   "ר׳ ניסן נמנוב"
+  ],
+  "ר' ניסן נעמענוב": [
+   "Rabbi Nissan Nemenov",
+   "ר׳ ניסן נעמענוב"
+  ],
+  "ר' סימון יעקבאשווילי (יעקבסון)": [
+   "Rabbi Simon Yakobashvili (Jacobson)",
+   "ר׳ סימון יעקבאשווילי (יעקבסון)"
+  ],
+  "ר' פנחס מרדכי טייץ": [
+   "Rabbi Pinchas Mordechai Teitz",
+   "ר׳ פנחס מרדכי טייץ"
+  ],
+  "ר' פסח פריידקין": [
+   "Rabbi Pesach Freidkin",
+   "ר׳ פסח פריידקין"
+  ],
+  "ר' פתחי' מעלער": [
+   "Rabbi Pesachya Meller",
+   "ר׳ פתחי׳ מעלער"
+  ],
+  "ר' צבי מאיר": [
+   "Rabbi Tzvi Meir",
+   "ר׳ צבי מאיר"
+  ],
+  "ר' צבי שוסטרמן": [
+   "Rabbi Tzvi Shusterman",
+   "ר׳ צבי שוסטרמן"
+  ],
+  "ר' צמח גורוויץ": [
+   "Rabbi Tzemach Gurevitch",
+   "ר׳ צמח גורוויץ"
+  ],
+  "ר' רפאל הכהן (מנעוול)": [
+   "Rabbi Refael HaKohen (of Nevel)",
+   "ר׳ רפאל הכהן (מנעוול)"
+  ],
+  "ר' רפאל כהן": [
+   "Rabbi Refael Cohen",
+   "ר׳ רפאל כהן"
+  ],
+  "ר' שאול ברוק": [
+   "Rabbi Shaul Bruk",
+   "ר׳ שאול ברוק"
+  ],
+  "ר' שאול דב זיסלין": [
+   "Rabbi Shaul Dov Zislin",
+   "ר׳ שאול דב זיסלין"
+  ],
+  "ר' שאול דובער זיסלין": [
+   "Rabbi Shaul DovBer Zislin",
+   "ר׳ שאול דובער זיסלין"
+  ],
+  "ר' שאול ווילענסקי (קרופקער)": [
+   "Rabbi Shaul Vilensky (Krupker)",
+   "ר׳ שאול ווילענסקי (קרופקער)"
+  ],
+  "ר' שולזינגער": [
+   "Rabbi Schulsinger",
+   "ר׳ שולזינגער"
+  ],
+  "ר' שילם קוראטין": [
+   "Rabbi Shilem Kuratin",
+   "ר׳ שילם קוראטין"
+  ],
+  "ר' שלום בער פעווזנער": [
+   "Rabbi Sholom Ber Pevzner",
+   "ר׳ שלום בער פעווזנער"
+  ],
+  "ר' שלום דובער גורדון": [
+   "Rabbi Sholom DovBer Gordon",
+   "ר׳ שלום דובער גורדון"
+  ],
+  "ר' שלום ווילנקין": [
+   "Rabbi Sholom Vilenkin",
+   "ר׳ שלום ווילנקין"
+  ],
+  "ר' שלום מענדל קלמנסון": [
+   "Rabbi Sholom Mendel Kalmanson",
+   "ר׳ שלום מענדל קלמנסון"
+  ],
+  "ר' שלום מרוזוב (מתחילת קיץ ת\"ש)": [
+   "Rabbi Sholom Morozov",
+   "ר׳ שלום מרוזוב"
+  ],
+  "ר' שלום מרוזוב (תחילת ת\"ש)": [
+   "Rabbi Sholom Morozov",
+   "ר׳ שלום מרוזוב"
+  ],
+  "ר' שלמה אייטקין": [
+   "Rabbi Shlomo Aitkin",
+   "ר׳ שלמה אייטקין"
+  ],
+  "ר' שלמה זלמן הבלין": [
+   "Rabbi Shlomo Zalman Havlin",
+   "ר׳ שלמה זלמן הבלין"
+  ],
+  "ר' שלמה חיים קסלמן": [
+   "Rabbi Shlomo Chaim Kesselman",
+   "ר׳ שלמה חיים קסלמן"
+  ],
+  "ר' שלמה חיים קעסלמן": [
+   "Rabbi Shlomo Chaim Kesselman",
+   "ר׳ שלמה חיים קעסלמן"
+  ],
+  "ר' שלמה מטוסוב": [
+   "Rabbi Shlomo Matusof",
+   "ר׳ שלמה מטוסוב"
+  ],
+  "ר' שמואל בעזפאלאוו": [
+   "Rabbi Shmuel Bespalov",
+   "ר׳ שמואל בעזפאלאוו"
+  ],
+  "ר' שמואל גרונם אסתרמן": [
+   "Rabbi Shmuel Gronem Esterman",
+   "ר׳ שמואל גרונם אסתרמן"
+  ],
+  "ר' שמואל דוברוסקין": [
+   "Rabbi Shmuel Dubroskin",
+   "ר׳ שמואל דוברוסקין"
+  ],
+  "ר' שמואל דוד רייטשיק": [
+   "Rabbi Shmuel Dovid Raichik",
+   "ר׳ שמואל דוד רייטשיק"
+  ],
+  "ר' שמואל זלמנוב": [
+   "Rabbi Shmuel Zalmanov",
+   "ר׳ שמואל זלמנוב"
+  ],
+  "ר' שמואל לויטין": [
+   "Rabbi Shmuel Levitin",
+   "ר׳ שמואל לויטין"
+  ],
+  "ר' שמואל ליב לוין": [
+   "Rabbi Shmuel Leib Levin",
+   "ר׳ שמואל ליב לוין"
+  ],
+  "ר' שמואל ליב לוין (פאריטשער)": [
+   "Rabbi Shmuel Leib Levin (Paritcher)",
+   "ר׳ שמואל ליב לוין (פאריטשער)"
+  ],
+  "ר' שמואל לייב לוין": [
+   "Rabbi Shmuel Leib Levin",
+   "ר׳ שמואל לייב לוין"
+  ],
+  "ר' שמחה גורודצקי": [
+   "Rabbi Simcha Gorodetzky",
+   "ר׳ שמחה גורודצקי"
+  ],
+  "ר' שמעון גליצנשטיין": [
+   "Rabbi Shimon Glitzenstein",
+   "ר׳ שמעון גליצנשטיין"
+  ],
+  "ר' שמעון שטילרמן": [
+   "Rabbi Shimon Stillerman",
+   "ר׳ שמעון שטילרמן"
+  ],
+  "ר' שמריהו גורארי'": [
+   "Rabbi Shmaryahu Gurary",
+   "ר׳ שמריהו גורארי׳"
+  ],
+  "ר' שניאור זלמן אלפרוביץ (קורניצער)": [
+   "Rabbi Shneur Zalman Alperovitch (Kurnitzer)",
+   "ר׳ שניאור זלמן אלפרוביץ (קורניצער)"
+  ],
+  "ר' שניאור זלמן גורארי'": [
+   "Rabbi Shneur Zalman Gurary",
+   "ר׳ שניאור זלמן גורארי׳"
+  ],
+  "ר' שניאור זלמן סערעבריאנסקי": [
+   "Rabbi Shneur Zalman Serebryanski",
+   "ר׳ שניאור זלמן סערעבריאנסקי"
+  ],
+  "ר' שניאור זלמן שמוטקין": [
+   "Rabbi Shneur Zalman Shmotkin",
+   "ר׳ שניאור זלמן שמוטקין"
+  ],
+  "ר' שרגא פייוויש זלמנוב": [
+   "Rabbi Shraga Feivish Zalmanov",
+   "ר׳ שרגא פייוויש זלמנוב"
+  ],
+  "שלום בער אשעראוו": [
+   "Sholom Ber Osherov",
+   "שלום בער אשעראוו"
+  ]
  }
 }
