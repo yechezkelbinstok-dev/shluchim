@@ -1,8 +1,9 @@
 # Part 3's political map: the countries of 1947 to today out of Natural Earth's 1:10m units, joined and split by date (OWN below), coasts out of GSHHG and,
 # where the camera comes near, OpenStreetMap's land. -> $ATLAS_DATA/atlas/world/{units,land,lakes,states}.pkl.   python3 prep_world.py [units|land|all]
-import sys, os, pickle, zipfile, collections, numpy as np, shapefile, shapely; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import sys, os, json, pickle, zipfile, collections, numpy as np, shapefile, shapely; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from shapely.geometry import shape, box
 S = os.environ.get('ATLAS_DATA', '/tmp/claude-0/s/744041121381/scratchpad'); O = S + '/atlas/world'; os.makedirs(O, exist_ok=True); NE = S + '/ne10/'
+CSH = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../data/history-borders-cshapes-world.geojson')      # CShapes 2.0, 1946-2019
 R = 6378.137; LON0 = 10.                                               # Mercator in km at the equator, cut at 170 W
 E1 = 0.0818191908426                                                   # (the earth as in the maps of Parts 1 and 2, so the picture carries over to the pixel)
 def merc(la): f = np.radians(la); e = E1 * np.sin(f); return -R * np.log(np.tan(np.pi / 4 + f / 2) * ((1 - e) / (1 + e)) ** (E1 / 2))
@@ -34,13 +35,34 @@ def units():
     split('DEU', 'DDR', ['Sachsen', 'Brandenburg', 'Mecklenburg-Vorpommern', 'Thüringen', 'Sachsen-Anhalt', 'Berlin']); split('EGY', 'SINAI', geom=sinai()); split('YEM', 'YMD', ['Hadramawt', 'Al Mahrah', 'Lahij', '`Adan', 'Abyan', 'Shabwah', "Al Dali'"])
     split('MYS', 'BORNEO', ['Sabah', 'Sarawak', 'Labuan']); split('CAN', 'NFL', ['Newfoundland and Labrador']); split('IDN', 'WNG', ['Papua', 'Papua Barat'])
     split('VNM', 'VNS', geom=box(100, 5, 112, 17.0)); split('RUS', 'UKR', geom=shapely.union_all(D[('Crimea', 'RUS')])); split('ISR', 'GOLAN', geom=shapely.union_all(D[('Golan Heights', 'ISR')]))
+    # what was not Israel's between 1948 and June 1967: East Yerushalayim, and the strips between the two lines of 1949 there and at Latrun (the owner, notes 140 and 160). Mount Scopus, held inside Jordan's side, is too small to be read as anything but a mistake: with the rest
+    split('ISR', 'EJ', geom=shapely.union_all([g for k in ('East Jerusalem', "No Man's Land (Jerusalem)", "No Man's Land (Fort Latrun)", 'Mount Scopus') for g in D[(k, 'ISR')]]))
+    # Jordan and Saudi Arabia before their exchange of 1965: the Hadda Agreement of 1925 and the British note of 1927 (US State Department, International Boundary Study 60)
+    J = shapely.Polygon([(34.90, 29.4995), (34.98, 29.4968), (36.0, 29.29), (38, 29.5833), (38, 30), (37, 31.4167), (37, 31.5), (39, 32), (39.5, 32), (39.5, 34), (34.90, 34)])
+    split('JOR', 'JSA', geom=shapely.difference(U['JOR'], J)); split('SAU', 'JSB', geom=shapely.intersection(U['SAU'], shapely.intersection(J, box(34, 29, 38.1, 31.42))))
+    C = [(q['properties'], fix(shape(q['geometry']))) for q in json.load(open(CSH))['features']]; cs = lambda name, day: shapely.union_all([g for p, g in C if p['name'] == name and p['start'] <= day <= p['end']])
+    split('SINAI', 'SINAIW', geom=shapely.Polygon([(33.88, 31.6), (33.88, 31.13), (34.25, 27.6), (32, 27.2), (31.5, 31.6)]))      # (back with Egypt by January 1980, up to the line of the peace treaty from El Arish to Ras Muhammad; the rest in April 1982)
+    b = max(shapely.get_parts(shapely.intersection(cs('British Cameroons', '1950-01-01'), box(8, 3, 11.4, 7.3))), key=lambda q: q.area); split('CMR', 'CMS', geom=shapely.union_all([shapely.transform(b, lambda c, k=k: c - [k, 0]) for k in (0, .12, .24)]))
+    U['YEM'] = shapely.union_all([U['YEM'], U.pop('YMD')]); split('YEM', 'YMD', geom=shapely.intersection(U['YEM'], cs("Yemen, People's Republic of", '1970-01-01').buffer(.01)))
+    split('UKR', 'CRM', geom=shapely.union_all(D[('Crimea', 'RUS')])); split('UKR', 'UKE', geom=fix(shape(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ukraine_held.json'))))))      # (as on the website's map: Crimea from March 2014, the rest that Russia holds from the decrees of September 2022)
     return {k: v for k, v in U.items() if not v.is_empty}
 def sinai():                                                           # east of the Suez Canal, by the canal itself (OpenStreetMap's land is in two there)
     b = (31.9, 27.5, 35.2, 31.6); G = [shapely.intersection(fix(shape(q.__geo_interface__)), box(*b)) for q in shapefile.Reader(S + '/coast/land4326/land_polygons.shp').iterShapes(bbox=b)]; g = next(p for p in shapely.get_parts(shapely.union_all(G)) if p.contains(shapely.Point(33.5, 30.2)))
     a = shapely.segmentize(shapely.simplify(shapely.Polygon(g.exterior), .002), .004); e = [c for c in a.exterior.coords if 29.85 < c[1] < 31.3 and c[0] < 32.75]; w = [(min((c[0] for c in e if abs(c[1] - y) < .012), default=None), y) for y in np.arange(29.93, 31.26, .01)]; w = [q for q in w if q[0]]
     return shapely.Polygon([(32.56, 29.6), *w, (32.36, 31.6), (35.4, 31.6), (35.4, 27.4), (34.0, 27.4), (32.7, 29.0)])
+def one(G):
+    """the same land, with every border one line, point for point the same on its two sides (else a line has holes where a piece was cut out)"""
+    P = [(p, i) for i, g in enumerate(G) for p in shapely.get_parts(g) if p.geom_type == 'Polygon' and p.area > 0]; T = shapely.STRtree([p for p, _ in P]); F = shapely.get_parts(shapely.polygonize([q for q in shapely.get_parts(shapely.union_all([shapely.boundary(p) for p, _ in P], grid_size=.001))]))
+    a, b = T.query(shapely.point_on_surface(F), predicate='intersects'); own = {}
+    for i, j in zip(a, b): own[i] = min(own.get(i, 10 ** 9), P[j][1])
+    E = shapely.boundary(F); T = shapely.STRtree(F)                    # (a hair of land between two pieces that is in neither: to the one it touches most)
+    for i in range(len(F)):
+        if i in own or 2 * F[i].area / E[i].length > .1: continue
+        n = [(shapely.intersection(E[i], E[j]).length, own[j]) for j in T.query(F[i], predicate='intersects') if j in own]
+        if len({o for v, o in n if v > 0}) > 1: own[i] = max(n)[1]
+    H = collections.defaultdict(list); [H[o].append(F[i]) for i, o in own.items()]; print(len(F), 'faces', flush=True); return [shapely.coverage_union_all(H[i]) if H[i] else shapely.Polygon() for i in range(len(G))]
 def build_units():
-    U = units(); K = sorted(U); G = [pr(cut(U[k])) for k in K]; G = [poly(shapely.GeometryCollection([g])) for g in G]; G = [shapely.set_precision(g, .001) for g in G]; print(len(K), 'units', flush=True); out = {}
+    U = units(); K = sorted(U); G = [pr(cut(U[k])) for k in K]; G = [poly(shapely.GeometryCollection([g])) for g in G]; G = [shapely.set_precision(g, .001) for g in G]; print(len(K), 'units', flush=True); out = {}; G = one(G)
     P, own = [], []
     for i, g in enumerate(G):
         for p in shapely.get_parts(g):
