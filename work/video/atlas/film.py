@@ -95,6 +95,7 @@ FLY = {'paris': {0: [('Gander', -54.57, 48.94), ('Shannon', -8.92, 52.70)]}}
 POLITICAL = {'paris': (2950, 3390)}                                    # Part 2's end: on the ship to New York the land goes over to the political map of Part 3 (world.py), under the same view (the owner, notes 92 and 96)
 FRONTS = {'alter_rebbe': ['1812'], 'rashab': ['1915'], 'poland': ['1939'], 'france': ['1940']}
 OPEN = {'france': ('1940-03-20', '1940-05-01')}                        # the picture alone crosses the ocean, from him to the Rebbe: nothing to look at there, so quicker
+HAND = {'frierdiker_rebbe': [('The Rebbe marries', 0, -112)]}      # (by hand, px on the picture: in the view that has this caption all moves so much; Warsaw and POLAND come out from under the caption of the wedding, under which POLAND went off and came back)
 PARTS = 'alter_rebbe mitteler_rebbe tzemach_tzedek maharash rashab frierdiker_rebbe rr1930 poland france chicago paris'.split()   # the pieces in order
 NONAME = {'Brindisi', 'Le Havre', 'Azores', 'Madeira', 'Bermuda'}                                      # only where he changed ships: no name (the owner)
 SMALL = {'Alexandria', 'Cairo'}; PUSH_N = 90
@@ -252,7 +253,7 @@ class Film:
         s.sc = np.exp(np.interp(fc, np.arange(n), np.log(sc))); s.dist = np.interp(f, np.arange(n), s.dist)
         # (the old camera's path was written down to a hundredth of its map's pixel: close in, the whole picture hopped a third of a pixel at a time instead of gliding)
         s.ck, s.sc, s.cam[:, 3] = camera.soft(s.ck, s.sc, s.cam[:, 3]); s.cam[:, 2] = s.sc / s.k; s.dist = gf(s.dist, 5, mode='nearest')
-        if not os.environ.get('NOROOM'): s.room()
+        if not os.environ.get('NOROOM'): s.room(lambda q: float(np.interp(q, idx + np.arange(len(idx)) * 1e-9, T)))
         s.date = np.interp(f, np.arange(n), s.date.astype(float)).astype(np.int64); to = lambda q: float(np.interp(q, idx + np.arange(len(idx)) * 1e-9, T)) if q < n else q + T[-1] - n + 1
         for q in s.C['captions']: q['f0'], q['f1'] = to(q['f0']), to(q['f1'])
         for o in s.C.get('others') or []:
@@ -260,9 +261,10 @@ class Film:
                 for k in ('f0', 'f1', 'fa', 'fb', 'l1'):
                     if k in q: q[k] = to(q[k])
         s.to = to; cues.after(s); s.trips(); s.days(n)
-    def room(s):
+    def room(s, to):
         """the camera a little aside where it stands, so that no country's name is at the picture's edge (tools/room.py finds by how much); it goes there with the camera's own moves"""
         f = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'room.json'); R = json.load(open(f)).get(s.clip) if os.path.exists(f) else None
+        if R and not os.environ.get('NOROOM_HAND'): R = [[a, b, x + sum(q[1] for q in w), y + sum(q[2] for q in w), k] for a, b, x, y, k in R for w in [[q for q in HAND.get(s.clip, ()) for c in s.C['captions'] if c['text'].startswith(q[0]) and a <= to(c['f0']) <= b]]]
         if not R or not any(q[2:] != [0, 0, 1] for q in R): return
         n = len(s.ck); p = np.r_[0, np.cumsum(np.hypot(*np.diff(s.ck, axis=0).T) * s.sc[1:] + np.abs(np.diff(np.log(s.sc))) * 960)]; o = np.zeros((n, 3)); V = np.array([[x, y, math.log(k)] for _, _, x, y, k in R])
         for i, (a, b, *_) in enumerate(R):

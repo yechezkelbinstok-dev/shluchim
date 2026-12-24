@@ -8,7 +8,7 @@ import sys, os, json, math, time, numpy as np; sys.path.insert(0, os.path.dirnam
 import film, names, town_years as TY; from numba import njit, prange
 A = os.path.dirname(os.path.abspath(__file__)); STEP = names.STEP; PER = 60 / STEP                                  # looks a second
 WORTH = {'hq': 4., 'place': 3., 'mid': 2.6, 'chabad': 1.3, 'town': 1., 'land': 3.}; HERE = 9.                   # a second of a name on the picture; where he is just then
-STILL, MOVE, ZOOM, EDGE = 22., 12., 3., .4                                                                       # what it costs to come or to go: in a still picture, while the camera goes along, in a zoom, by the edge
+STILL, MOVE, ZOOM, EDGE = 60., 14., 3., .4                                                                       # what it costs to come or to go: in a still picture, while the camera goes along, in a zoom, by the edge
 SIDE = np.array((0, .03, .05, .06, .07, .08, .10, .11))                                                         # right of its dot if all else is equal, then left, above, below, the corners
 LOOKS = ('hq', 'place', 'mid', 'chabad', 'town')
 SIDES = ('RED ARMY', 'WHITE ARMY', 'WHITE\nARMY', 'UKRAINIAN\nNATIONALISTS', 'GERMAN AND\nAUSTRIAN ARMIES', 'T’CHUM\nHAMOSHAV', 'T’CHUM HAMOSHAV')                       # each side of the Civil War has its name as soon as it has land, however short it is (note 214)
@@ -115,13 +115,18 @@ class Part:
         s.ln = np.zeros((n, 8, s.M), np.float32)
         for j, q in enumerate(I): s.ln[j, :s.ns[j]] = q['ln'] * (.35 if q['stop'] else .8) + q['tl'] * .5
         s.want = np.full(n, -1); hint = names.SET
+        s.ev = np.ones((n, 2, s.M))                                    # (a country's name comes and goes with the land itself, at the very day it changes hands: that is no pop, it costs next to nothing just then)
+        for j, q in enumerate(I):
+            if not q['land']: continue
+            for k, e in ((0, np.nonzero(np.diff(s.ok[j].astype(int)) == 1)[0] + 1), (1, np.nonzero(np.diff(s.ok[j].astype(int)) == -1)[0] + 1)):
+                for m in e: s.ev[j, k, max(0, m - 3):m + 14] = .04
         for j, q in enumerate(I):
             if (s.part, q['name']) in hint: s.want[j] = hint[s.part, q['name']]
         # what it costs to come or go at each look, but for where the name itself is: over the second in which it fades
         w = int(PER * 1.2); av = lambda v: np.stack([np.convolve(np.pad(np.abs(v), (0, w)), np.ones(w) / w, 'full')[w - 1:w - 1 + s.M], np.convolve(np.abs(v), np.ones(w) / w, 'full')[:s.M]]); z, p = av(s.zoom), av(s.pan); u = np.clip((z - .05) / .20, 0, 1); v = np.clip((p - 30) / 150, 0, 1); s.cost = (STILL + (MOVE - STILL) * v) * (1 - u) + ZOOM * u; s.cost[0, 0] = 0; s.cost[1, -1] = 0
         return I
     def go(s, side, choose=False, up=None, i0=0, i1=None):
-        n = len(side); up = np.zeros((n, s.M), np.bool_) if up is None else up; sc = np.zeros(n); lay(s.X, s.Y, s.on, s.ok, s.bi, s.r, s.w, s.here, s.land, s.near, s.stop, s.B, s.ns, s.ln, s.title, s.cap, s.sc[s.fr], np.hypot(s.pan, np.abs(s.zoom) * 500), s.cost, side, up, sc, s.want, choose, i0, n if i1 is None else i1); return up, sc
+        n = len(side); up = np.zeros((n, s.M), np.bool_) if up is None else up; sc = np.zeros(n); lay(s.X, s.Y, s.on, s.ok, s.bi, s.r, s.w, s.here, s.land, s.near, s.stop, s.B, s.ns, s.ln, s.title, s.cap, s.sc[s.fr], np.hypot(s.pan, np.abs(s.zoom) * 500), s.cost, s.ev, side, up, sc, s.want, choose, i0, n if i1 is None else i1); return up, sc
     def tell(s, I, side, up):
         """every coming and going one can see, by how the camera goes just then, and names left off"""
         L = []; c0 = s.cost
@@ -194,7 +199,7 @@ def walk(rew, cin, cout, off):
         e = fl[k]; o[e:k] = True; k = fa[e - 1] if e > 0 else -1
     return v, o
 @njit(cache=True)
-def lay(X, Y, on, ok, bi, r, w, here, land, near, stop, B, ns, ln, title, cap, sc, vel, cost, side, up, score, want, choose, i0, i1):
+def lay(X, Y, on, ok, bi, r, w, here, land, near, stop, B, ns, ln, title, cap, sc, vel, cost, ev, side, up, score, want, choose, i0, i1):
     """the names one after the other, each round those that stand already"""
     n, M = X.shape; rew = np.zeros(M); cin = np.zeros(M); cout = np.zeros(M); p = np.zeros(4); q = np.zeros(4); T = np.zeros((2, M)); PER = 10.
     # (how much comes and goes at each look already: names should not all come at once)
@@ -222,7 +227,7 @@ def lay(X, Y, on, ok, bi, r, w, here, land, near, stop, B, ns, ln, title, cap, s
                     if not ok[i, m]: rew[m] = -5.
                     continue
                 g = min(p[0], 1920 - p[2], p[1], 1080 - p[3])                    # (how far inside the picture)
-                f = min(1., max(0., (g + 10) / 60.)); cin[m] = .4 + (cost[0, m] - .4) * f; cout[m] = .4 + (cost[1, m] - .4) * f
+                f = min(1., max(0., (g + 10) / 60.)); cin[m] = .4 + (cost[0, m] - .4) * f * ev[i, 0, m]; cout[m] = .4 + (cost[1, m] - .4) * f * ev[i, 1, m]
                 cin[m] += .8 * f * T[0, m]; cout[m] += .8 * f * T[1, m]
                 v = min(1., vel[m] / 90.); u = w[i, m]
                 if here[i, m]: u = 9.
