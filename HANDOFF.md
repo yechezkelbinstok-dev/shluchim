@@ -5,7 +5,12 @@ Read this whole file before doing anything. It is kept short on purpose: only wh
 
 ## 0. Dec 19 (read first)
 
-### STATE Dec 24, 14:35 UTC (newest; read first)
+### STATE Dec 24, 15:00 UTC (newest; read first)
+- **The owner's second review is running** (note 159). Sent as new copies: Part 1a (Alter Rebbe), 1b (Mitteler Rebbe to the Rebbe Maharash), Part 2a, Part 2b. Every note they send: save it in FILM_CORRECTIONS.md first, change nothing in the film until they say they are done.
+- Still to send: Part_1c_Rebbe_Rashab, Part_1d_Frierdiker_Rebbe_to_1927 (scratchpad rashab_fix.sh makes both: 1918 drawn again from frozen9, laid into rashab at frames 5942-7912).
+- 1918 again: today's rule for Galicia had given Austria a strip 16 km wide along the whole German border (12 s of film); flow.py austrian() now; and the land round Lublin and Kielce stays Austria's until 11 November 1918 (it was, from 1915).
+
+### STATE Dec 24, 14:35 UTC (older)
 - Sent to the owner: docs/PART3_DOTS.md and two stills of Part 3 (3 June 1967, today). Asked whether the hidden shuls and chadorim of the Soviet years should be in the film too (they are on the website, not in the film): no answer yet.
 - Part 2's copy: Warsaw's name was gone for 28 s in 1939 (names.py SET: up-left of the dot now); made again from frozen7w: poland whole and two stretches of rr1930, joined by part2_join.sh into review_new/w/part2.mp4 (not review_new/part2.mp4, which is the one without the name). tools/nameless.py CODEDIR CLIP... finds a stay in a town whose name is not shown; clean in all eleven clips now.
 - Civil War: the last pale spots are gone (civil.py galicia(), flow.py who()); frozen8 = that code; modal8.sh draws the ten map pieces, top_rest.sh the names over them, finish_p1.sh cuts Part 1's three files.
