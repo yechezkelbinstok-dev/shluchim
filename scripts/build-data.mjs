@@ -1532,6 +1532,7 @@ async function main() {
         const last = (c.personnel[pos].lastName || '').trim();
         // (chabad.org's own women only: a son's wife added here doesn't keep out his father's)
         if (c.personnel.some((p) => !p.added && /^(Mrs\.|Rebbetzin)$/.test(p.title || '') && (p.lastName || '').trim() === last)) continue;
+        if (c.personnel.some((p) => p.added && (p.firstName || '').trim() === w.firstName && (p.lastName || '').trim() === last)) continue;
         c.personnel = [...c.personnel.slice(0, pos + 1),
           { title: 'Mrs.', firstName: w.firstName, lastName: c.personnel[pos].lastName, position: null, isDirector: false, isDeceased: false, added: true },
           ...c.personnel.slice(pos + 1)];

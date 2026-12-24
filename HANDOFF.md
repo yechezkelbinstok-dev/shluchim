@@ -119,18 +119,23 @@ though obviously if you find new moisdois then of course they get added").
   - another woman of his surname at his house: 116;
   - he is on the map in another town: 397;
   - neither spouse on the map: 472.
-- **Done: 793 wives added at 848 listings, outside Eretz Yisroel.** `scripts/build-data.mjs` puts each in right after
-  her husband (Mrs., his last name) at the centers named by id, unless chabad.org itself lists a woman of his last name
-  there. web/data/centers.geojson was patched by hand the same way, since it can't be rebuilt here.
+- **Done: 1,758 wives added at 1,864 listings** (990 outside Eretz Yisroel, 768 in it). `scripts/build-data.mjs` puts
+  each in right after her husband (Mrs., his last name) at the centers named by id. It skips her where chabad.org itself
+  lists a woman of his last name there, or where she's already been added. web/data/centers.geojson was patched by hand
+  the same way, since it can't be rebuilt here.
 - **The rules for a wife:**
-  - only where chabad.org's list for that house has women, or he's a director there, or he's the only one listed. When
-    both are on the map, she's listed at 94% of the houses he directs. A school's staff list of men only doesn't get
-    the teachers' wives: 474 were left out this way;
+  - only where chabad.org's list for that house has women, or he's a director there, or he's the only one listed, or
+    it's a Chabad House, shul or community center. In Eretz Yisroel a city's Chabad House lists all its neighborhood
+    shluchim without wives, e.g. Chabad of Tiberias. A school's, yeshiva's or kollel's staff list of men only doesn't
+    get the teachers' wives: 324 were left out this way;
   - if he's at several houses in the town, only where he's a director;
   - only one man of that name in the town;
-  - the father-and-son case is handled: a son's added wife doesn't keep out his father's.
-  - 108 new first names were added to data/hebrew/first-names.json. Her name is as The Rebbe's Impact spells it, except
-    "Muska" for Mushka.
+  - a son's added wife doesn't keep out his father's.
+  - 234 new first names were added to data/hebrew/first-names.json; unclear ones (Beal, Lizon, Morikie) are written
+    out phonetically. Her name is as The Rebbe's Impact spells it, except "Muska" for Mushka.
+- **Owner, Dec 24, on Eretz Yisroel:** "I wasn't saying not to. I was saying just don't focus on that." So it's in, the
+  same as everywhere else.
+- **Maiden names now:** 795 of the 5,380 wives on the map (outside Eretz Yisroel 750 of 4,065; in it 45 of 1,315).
 - **Step 2: COLlive's and Anash's "New Shluchim" posts.** These are 1,018 posts (COLlive from 2008, Anash from 2019).
   The couple named in each excerpt was matched to the map; the posts are in the scratchpad (`ri/dl/posts.json`).
   - both spouses are already on the map for 371 of 506 couples. Most "missing" wives are listed under a formal name
@@ -144,10 +149,8 @@ though obviously if you find new moisdois then of course they get added").
   - not added: about 50 couples from posts with no match on the map. Most posts are 2008–2020, and chabad.org's list
     is current, so most of those couples have likely moved on.
 - **Left for later:**
-  - Eretz Yisroel's 819 wives, which are ready to add (owner, Dec 24: "I don't care as much for Israeli couples tbh ...
-    maybe we could do them at some point");
-  - The Rebbe's Impact's 359 couples outside Eretz Yisroel that are on the map under no spelling. It gives only a town,
-    not a house, and most houses with nobody listed are mikvaos, schools and camps, so placing them would be a guess.
+  - The Rebbe's Impact's 359 couples outside Eretz Yisroel (and about 90 in it) that are on the map under no spelling.
+    It gives only a town, not a house, and most houses with nobody listed are mikvaos, schools and camps, so placing them would be a guess.
     `ri/missing2.json` in the scratchpad has them;
   - the 397 in another town (moved, or another man of the name).
 
