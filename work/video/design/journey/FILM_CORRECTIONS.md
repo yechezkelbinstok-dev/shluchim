@@ -359,3 +359,9 @@ year's borders; 3. the written plan of Part 3; 4. period railroads and roads, an
      Checked: the two dots at Yerushalayim on 3 June 1967 are both west of the line (0.6 and 1.1 km), and all 13 dots up to then are inside the line of 1949.
      The same kind of fault, found while looking: Jordan's coast by Aqaba is today's, but it got most of it from Saudi Arabia only in August 1965; the line of 1949 stands on the map from 14 May 1948, while the one with Jordan was signed on 3 April 1949 (scene 4 is in February 1949).
 161. (Dec 24, about 10:14 am) "Alright, please send me the stuff to review. Just all in one message of what I have to review so far." -> the four finished files sent again in one message, in order: 1a, 1b, 2a, 2b.
+Found by me after note 160 (Part 3's countries against CShapes 2.0 on 21 dates from June 1947 to 2019: atlas/tools/borders_units.py, then borders_by_date.py DATE...; nothing changed yet):
+     - to fix: SINAI goes back to Egypt all at once on 25 April 1982; the bigger, western part (about 60,000 sq km) was already Egypt's again by January 1980. In two steps, with the line from El Arish to Ras Muhammad.
+     - to fix, small: the British Cameroons are drawn with the French ones from 1947 (the northern part went to Nigeria in 1961, the southern to Cameroon); Sudan's corner by Kenya; the thin pieces between East and West Germany (the Lander of today are not the exact line of 1949-1990).
+     - to look at: Saudi Arabia and Yemen before their border of 2000; Western Sahara 1976-1979 (part of it Mauritania's).
+     - a choice for the owner, not a mistake to decide alone: Crimea after 2014 (the film has it with Ukraine); the same as on the website.
+     - the dataset cannot show everything: it did not catch East Yerushalayim (too small for its check) nor Jordan and Saudi Arabia in 1965. So the places the camera goes close to are looked at by eye too: Eretz Yisroel, Germany, Morocco.
