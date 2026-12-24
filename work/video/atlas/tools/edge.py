@@ -12,7 +12,7 @@ for clip in sys.argv[1].split(','):
                 if a<=f<=b:
                     p=v(np.array([F.T[i][1:3]],float))[0]
                     B=[float(np.ravel(z)[0]) for z in F.boxes(F.T[i][0],look,np.array([p[0]]),np.array([p[1]]))[side]]
-                    if (B[0]<0<B[2]) or (B[0]<1920<B[2]) or (B[1]<0<B[3]) or (B[1]<1080<B[3]): bad.setdefault((F.T[i][0],look),[]).append(f)
+                    if B[0]<1920 and B[2]>0 and B[1]<1080 and B[3]>0 and (B[0]<0 or B[2]>1920 or B[1]<0 or B[3]>1080): bad.setdefault((F.T[i][0],look),[]).append(f)
     for i,b in sorted(bad.items(),key=lambda z:-len(z[1])):
         if len(b)*G>=45: print(clip,i,f'{len(b)*G/60:.1f}s',b[0],b[-1],flush=True)
     print(clip,'done',flush=True)
