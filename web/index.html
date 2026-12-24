@@ -2820,10 +2820,16 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     try { liberty = await withTimeout(window.EARLY.style, 12000, 'the street map took too long'); } catch (e) { liberty = null; }
     const style = { version: 8, glyphs: GLYPHS, sources: { ...(liberty ? liberty.sources : {}) }, layers: [{ id: 'pol-bg', type: 'background', paint: { 'background-color': GROUND.light.water } }] };
     if (liberty && liberty.sprite) style.sprite = liberty.sprite;
+    // (Judea and Samaria is Israel's: no country name of the street map's set in Judea and Samaria or Gaza, nor its line
+    // between Israel and the land it names otherwise, its borders with Israel on one side and no country on the other)
+    const ownLand = { type: 'MultiPolygon', coordinates: [[[[34.86, 31.33], [35.6, 31.33], [35.6, 32.56], [34.86, 32.56], [34.86, 31.33]]], [[[34.2, 31.2], [34.58, 31.2], [34.58, 31.62], [34.2, 31.62], [34.2, 31.2]]]] };
+    const notOtherName = ['!', ['within', ownLand]];
+    const notOtherLine = ['!', ['any', ['all', ['==', ['get', 'adm0_r'], 'ISR'], ['!', ['has', 'adm0_l']]], ['all', ['==', ['get', 'adm0_l'], 'ISR'], ['!', ['has', 'adm0_r']]]]];
     for (const l of liberty ? liberty.layers : []) {
       BASE.set(l.id, (l.layout && l.layout.visibility) || 'visible');
       BASE_PAINT.set(l.id, l.paint || {});
-      style.layers.push({ ...l, layout: { ...(l.layout || {}), visibility: 'none' } });
+      const own = l['source-layer'] === 'boundary' ? notOtherLine : l['source-layer'] === 'place' && l.type === 'symbol' && /"country"/.test(JSON.stringify(l.filter || '')) ? notOtherName : null;
+      style.layers.push({ ...l, ...(own ? { filter: ['all', l.filter || true, own] } : {}), layout: { ...(l.layout || {}), visibility: 'none' } });
     }
     physicalOK = !!liberty;
     try {

@@ -124,40 +124,16 @@
         "lon": 10.8451
       },
       "from": "1960",
-      "lastSeen": "1962",
+      "lastSeen": "2011-01-18",
       "fromNote": "Rabbi Pinson was sent to Tunisia on 11 Teves 5720 and began in Djerba; in Adar 5720 he first met Rabbi Matzliach Mazuz there",
-      "toNote": "about 200 students at the end of 5722",
+      "toNote": "about 200 students at the end of 5722; in January 2011 'the Chabad-run schools in Tunis and Djerba' were closed for a few days by the police during the uprising",
       "sources": [
         "https://chabadpedia.co.il/index.php/%D7%AA%D7%95%D7%A0%D7%99%D7%A1%D7%99%D7%94",
-        "https://www.hamichlol.org.il/%D7%A8%D7%91%D7%99_%D7%A0%D7%99%D7%A1%D7%9F_%D7%A4%D7%99%D7%A0%D7%A1%D7%95%D7%9F"
+        "https://www.hamichlol.org.il/%D7%A8%D7%91%D7%99_%D7%A0%D7%99%D7%A1%D7%9F_%D7%A4%D7%99%D7%A0%D7%A1%D7%95%D7%9F",
+        "https://www.lubavitch.com/chabad-schools-in-tunis-close-as-rioting-continues"
       ],
       "quote": "Chabadpedia: 'הרב ניסן פינסון כאשר הגיע ממרוקו למדינת תוניסיה, פתח את הפעילות שלו בעיר ג'רבא ... הרב פינסון הקים ישיבה בבית כנסת גדול'; 'מלבד הישיבה בג'רבא שמנתה אז כ-200 תלמידים'.",
-      "revisit": "When the Djerba yeshiva closed."
-    },
-    {
-      "id": "tn-tunis-yeshiva",
-      "kind": "yeshiva",
-      "name": "Oholei Yosef Yitzchak Lubavitch yeshiva, Tunis",
-      "nameHe": "ישיבת אהלי יוסף יצחק ליובאוויטש, תוניס",
-      "people": [
-        "Rabbi Nissan Pinson"
-      ],
-      "sentBy": "the Rebbe",
-      "place": {
-        "name": "Tunis",
-        "nameHe": "תוניס",
-        "lat": 36.8065,
-        "lon": 10.1815
-      },
-      "from": "1962-01-16",
-      "lastSeen": "1962",
-      "fromNote": "founded 11 Shevat 5722 at 13 rue Bertholon; about fifty students by the end of 5722; Rabbi Meir Mazuz taught there",
-      "sources": [
-        "https://chabadpedia.co.il/index.php/%D7%AA%D7%95%D7%A0%D7%99%D7%A1%D7%99%D7%94",
-        "https://www.lubavitch.com/while-tunisian-jewry-dwindles-many-recall-a-leader-with-love-and-awe/"
-      ],
-      "quote": "Chabadpedia: 'וביום י\"א שבט הקים הרב פינסון את 'אהלי יוסף יצחק ליובאוויטש' ברחוב בירטולון 13 ... ולקראת סוף שנת תשכ\"ב מנתה הישיבה כחמישים תלמידים'.",
-      "revisit": "When it closed. Lubavitch.com, 2007: the Tunis schools had 300 students at their peak."
+      "revisit": "When the Djerba school closed, if it has."
     },
     {
       "id": "tn-tunis-beis-rivkah",
@@ -175,13 +151,38 @@
         "lon": 10.1815
       },
       "from": "1961-12",
-      "lastSeen": "1962",
+      "lastSeen": "2007-12-18",
       "fromNote": "founded in the winter of 5722; the farbrengen of 10 Shevat 5722 was held in it",
       "sources": [
-        "https://chabadpedia.co.il/index.php/%D7%AA%D7%95%D7%A0%D7%99%D7%A1%D7%99%D7%94"
+        "https://chabadpedia.co.il/index.php/%D7%AA%D7%95%D7%A0%D7%99%D7%A1%D7%99%D7%94",
+        "https://www.lubavitch.com/while-tunisian-jewry-dwindles-many-recall-a-leader-with-love-and-awe/"
       ],
       "quote": "Chabadpedia: 'בחורף תשכ\"ב ייסד בית רבקה בעיר תוניס'.",
-      "revisit": "When it closed."
+      "revisit": "When it closed, if it has.",
+      "toNote": "Lubavitch.com, 18 Dec 2007: Mrs. Pinson 'flies in to Tunis each month to run teachers' meetings, hire staff and keep tabs on the school she shepherded for decades'"
+    },
+    {
+      "id": "gaza-neve-dekalim-tt",
+      "kind": "yeshiva",
+      "name": "Tomchei Tmimim in Neve Dekalim",
+      "nameHe": "תומכי תמימים בנווה דקלים",
+      "people": [
+        "Rabbi Eli Poltorak"
+      ],
+      "place": {
+        "name": "Neve Dekalim",
+        "nameHe": "נווה דקלים",
+        "lat": 31.3567,
+        "lon": 34.275
+      },
+      "from": "2005-07",
+      "to": "2005-08-18",
+      "fromNote": "opened in the last months before the expulsion, in a wing of the Torat HaChaim yeshiva, with ten bochurim, led by Rabbi Eli Poltorak and Rabbi Chaim Siewald, with the help of Rabbi Yigal Kirshenzaft; 'less than a month before the expulsion' Reb Leibel Mochkin came to 'the newly opened yeshiva'",
+      "toNote": "Neve Dekalim was evacuated on 17 and 18 August 2005",
+      "sources": [
+        "https://anash.org/mourning-20-years-since-the-gush-katif-expulsion/"
+      ],
+      "quote": "Anash.org, 3 Aug 2025: 'They decided to go to Gush Katif – not just to protest, but to open a yeshivah, a branch of Tomchei Temimim in the heart of Neve Dekalim ... Led by R' Eli Poltorak and R' Chaim Siewald and two older bochurim ... they found refuge in a wing of Rabbi Tal's \"Torat HaChaim\" Yeshiva ... with the help of local shliach Rabbi Yigal Kirshensaft and his family, the Chabad yeshivah opened its doors.'"
     }
   ],
   "moves": [
@@ -235,17 +236,28 @@
       "sources": [
         "https://lubavitch.com/three-years-later-israels-evacuees-dodge-rockets-long-to-return"
       ]
+    },
+    {
+      "listing": "extra-panama-beth-el",
+      "name": "Beth El Synagogue",
+      "from": "1994",
+      "was": 1986,
+      "why": "Rabbi Zushe Wilhelm, Panama's first (5746), left in April 1988, in the crisis; Rabbi Ari Laine came to Beth El in 1994. Rabbi Wilhelm's years are Panama's first, a place of its own.",
+      "sources": [
+        "https://collive.com/how-chabad-shluchim-endured-war-in-panama/",
+        "https://blogs.timesofisrael.com/exploring-the-jewish-community-in-panama-an-interview-with-rabbi-aaron-laine/"
+      ],
+      "quote": "COLlive: on March 16 the coup failed; 'Three weeks later, on a Thursday, the electrical grid in the country collapsed ... Rabbi Wilhelm made the difficult choice to leave.' Rabbi Laine: 'In 1994, I made my way to Panama, where the Ashkenazi community was on the lookout for a rabbi'."
     }
   ],
   "open": [
-    "Yamit: was there a Chabad house before the evacuation of April 1982 (Rabbi Kirshenzaft lived there)?",
-    "The Tomchei Tmimim branch opened in Neve Dekalim in 2005, before the evacuation: its month and source.",
     "Laos: Rabbi Shalom Ber and Tehila Marzel, 2006 to 2008 (JTA 25 Aug 2006; Chabad.org 2017): which town.",
     "Queenstown: Rabbi Shmuel Koppel, from 2011; not among today's listings: when it closed.",
     "Wellington, 1984: 'Lubavitch, 43 Thompson Street' in the 1984 almanac: who, and when.",
-    "Panama: Rabbi Zushe Wilhelm left in March 1988; who was at Beth El after him.",
     "Iran: Rabbis Sholom Ber Hecht and Hertzel Illulian went in 1978 on a Merkos visit, not a posting.",
-    "Djerba and the Tunis schools: when each closed."
+    "Djerba and the Tunis girls' school: whether they are open today (the Tunis yeshiva is).",
+    "Yamit: nothing found of a Chabad house there before April 1982; Rabbi Kirshenzaft was the secretary of Hatzer Adar, near Yamit, in 1981 and 1982 (Wikipedia, Hatzer Adar), and was sent to Gush Katif in 1982.",
+    "Neve Dekalim's Tomchei Tmimim, 2005: the Hebrew spelling of Rabbi Chaim Siewald's name, to add him."
   ],
   "peopleHe": {
     "Rabbi Mendel Goldstein": "הרב מענדל גולדשטיין",
@@ -257,7 +269,8 @@
     "Rabbi Yigal Kirshenzaft": "הרב יגאל קירשנזפט",
     "Mrs. Tzipora Kirshenzaft": "הרבנית ציפורה קירשנזפט",
     "Rabbi Sholom Glitzenstein": "הרב שלום גליצנשטיין",
-    "Mrs. Tamar Glitzenstein": "הרבנית תמר גליצנשטיין"
+    "Mrs. Tamar Glitzenstein": "הרבנית תמר גליצנשטיין",
+    "Rabbi Eli Poltorak": "הרב אלי פולטורק"
   },
   "notListed": [
     {
@@ -284,6 +297,31 @@
         "https://powerbase.info/index.php/Chabad_Lubavitch_of_Laos"
       ],
       "quote": "Times of Israel, May 2017: Rabbi Sholom Glitzenstein and his wife Tamar arrived at the beginning of the year to set up the Chabad House in Luang Prabang."
+    },
+    {
+      "id": "tn-tunis-yeshiva",
+      "kind": "yeshiva",
+      "name": "Oholei Yosef Yitzchak Lubavitch yeshiva, Tunis",
+      "nameHe": "ישיבת אהלי יוסף יצחק ליובאוויטש, תוניס",
+      "people": [
+        "Rabbi Nissan Pinson"
+      ],
+      "sentBy": "the Rebbe",
+      "place": {
+        "name": "Tunis",
+        "nameHe": "תוניס",
+        "lat": 36.8065,
+        "lon": 10.1815
+      },
+      "from": "1962-01-16",
+      "fromNote": "founded 11 Shevat 5722 at 13 rue Bertholon; about fifty students by the end of 5722; Rabbi Meir Mazuz taught there",
+      "sources": [
+        "https://chabadpedia.co.il/index.php/%D7%AA%D7%95%D7%A0%D7%99%D7%A1%D7%99%D7%94",
+        "https://www.lubavitch.com/while-tunisian-jewry-dwindles-many-recall-a-leader-with-love-and-awe/",
+        "https://www.lubavitch.com/chabad-schools-in-tunis-close-as-rioting-continues"
+      ],
+      "quote": "Chabadpedia: 'וביום י\"א שבט הקים הרב פינסון את 'אהלי יוסף יצחק ליובאוויטש' ברחוב בירטולון 13 ... ולקראת סוף שנת תשכ\"ב מנתה הישיבה כחמישים תלמידים'.",
+      "toNote": "still open: in January 2011 the Chabad-run schools in Tunis, run by Binyamin Hatab, were closed for a few days by the police during the uprising; Hatab is 'director of Yeshivah Oholei Yosef Yitzchak Lubavitch in Tunis'"
     }
   ]
 }

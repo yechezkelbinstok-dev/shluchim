@@ -399,13 +399,30 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     if (q && q.type === 'Polygon') q.coordinates = fixRings(q.coordinates); else if (q && q.type === 'MultiPolygon') q.coordinates = q.coordinates.map(fixRings);
     return f; };
   const RF = WORLD ? REG.geometries.map((g) => fixFeat(topojson.feature(topo, g))) : [];
-  const RFEAT = new Map(WORLD ? REG.geometries.map((g, i) => [g, RF[i]]) : []);
   // the past's countries, year by year until today's map (data/growth-world-past.json, scripts/build-growth-past.py): each
   // unit of CShapes 2.0 cut to today's land, {g: its code (0: land that was no country's), a: its first day, b: its last}
   const PU = WORLD && ptopo ? ptopo.objects.past.geometries : [];
   const PF = PU.map((g) => fixFeat(topojson.feature(ptopo, g)));
-  const MESH = WORLD ? { borders: topojson.mesh(topo, REG, (a, b) => a !== b && a.properties.r !== b.properties.r),
-    held: topojson.mesh(topo, REG, (a, b) => a !== b && a.properties.r === b.properties.r), coast: topojson.mesh(topo, REG, (a, b) => a === b) } : null;
+  const meshes = (t, RO) => ({ borders: topojson.mesh(t, RO, (a, b) => a !== b && a.properties.r !== b.properties.r),
+    held: topojson.mesh(t, RO, (a, b) => a !== b && a.properties.r === b.properties.r), coast: topojson.mesh(t, RO, (a, b) => a === b) });
+  if (WORLD) { REG.geometries.forEach((g, i) => { g.ix = i; }); PU.forEach((g, i) => { g.ix = i; }); }
+  // the shapes, light (the files above) and at full detail (data/growth-world-geo-hi.json, data/growth-world-past-hi.json:
+  // the same areas in the same order), which are loaded once the map is zoomed in, and on the street map kept (owner,
+  // Dec 23: "Your whole screw up was the fact that you did low poly ... you're gonna do this properly")
+  const LO = WORLD ? { id: 'l', topo, ptopo, RO: REG, RF, PF, MESH: meshes(topo, REG), WP: null } : null;
+  let HI = null, hiAsk = null;
+  const HI_K = 3.5;
+  const gs = () => (HI && (VIEW === 'streets' || T.k >= HI_K) ? HI : LO);
+  function loadHi() {
+    if (!WORLD || HI || hiAsk) return;
+    hiAsk = Promise.all([get('data/growth-world-geo-hi.json'), ptopo ? get('data/growth-world-past-hi.json') : null]).then(([t, pt]) => {
+      const RO = t.objects.regions;
+      HI = { id: 'h', topo: t, ptopo: pt, RO, RF: RO.geometries.map((g) => fixFeat(topojson.feature(t, g))), PF: pt ? pt.objects.past.geometries.map((g) => fixFeat(topojson.feature(pt, g))) : [], MESH: meshes(t, RO), WP: null };
+      if (proj) worldPaths();
+      if (glReady) { glKey = null; glWorld = null; glYear(); }
+      needBase = true; kick();
+    }).catch((e) => { hiAsk = null; console.error('full detail', e); });
+  }
 
   // ---------- Hebrew years (owner, Nov 12: "why isn't this Hebrew dates?????"), as on the history page: a date counts in the
   // Hebrew year it fell in and the timeline goes by Hebrew years. A year's slot is its Hebrew year less 3760 (5746's is
@@ -588,7 +605,14 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   const present = (r, Y) => (PRES[r] ? PRES[r].some(([a, b]) => Math.max(START, a) <= Y && Y <= b) : reachedAt(r) <= Y);
   const startsAt = (r, Y) => (PRES[r] ? PRES[r].some(([a]) => Math.max(START, a) === Y) : reachedAt(r) === Y);
   // (the last year it had Chabad before a year it had none)
-  const lastBefore = (r, Y) => { let e = null; for (const [, b] of PRES[r] || []) if (b < Y && (e == null || b > e)) e = b; return e; };
+  // (over the same land's countries before it: Poland after the war, since the General Government's Radom ghetto yeshiva)
+  let SAME_LAND = null;
+  const sameLand = (r) => {
+    if (!SAME_LAND) { SAME_LAND = new Map(); (PAST ? PAST.rows : []).forEach((row, i) => { const fr = row && row[2]; if (fr) SAME_LAND.set(fr, [...(SAME_LAND.get(fr) || []), `p${i}`]); }); }
+    const fr = /^p\d+$/.test(r) ? ((PAST.rows[+r.slice(1)] || [])[2] || '') : r;
+    return [...new Set([r, ...(fr && SAME_LAND.get(fr) || [])])];
+  };
+  const lastBefore = (r, Y) => { let e = null; for (const q of sameLand(r)) for (const [, b] of PRES[q] || []) if (b < Y && (e == null || b > e)) e = b; return e; };
   const YEARLY = new Map();
   function yearly(Y) { // { n: the countries (states) with Chabad that year, firsts: those first reached that year, flash: the areas reached }
     let v = YEARLY.get(Y); if (v) return v;
@@ -646,6 +670,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     else if (e != null && ea != null) { solid = Math.max(s, ea); gone = Math.max(solid, e); }
     else if (e != null && f.includes('p')) { solid = Math.min(e, s + 5); gone = Math.max(s, e); }
     else if (e != null) solid = gone = Math.max(s, e);
+    else if (ea != null) { solid = Math.max(s, ea); gone = solid + 5; } // (open still on a day, its end not known)
     else { solid = s + 5; gone = s + 10; }
     return { id: m.id, lon: m.lon, lat: m.lat, s, solid, gone, e, ea, f, k: m.k, t: m.t || '', w: m.w || [], sb: m.sb || '', p: m.p || '', pl: m.pl || '', plh: m.plh || '',
       r: m.r || '', hd: m.hd >= 0 ? DOT_AT.get(m.hd) || null : null, hf: m.hf ? slotS(m.hf, 0) : null, v: !!m.v, c: m.c || null, x: 0, yy: 0, placed: m.lat != null && !f.includes('r') };
@@ -987,39 +1012,41 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   const statePath = (r, l) => cached(`sf${l}|${r}`, () => { const p = new Path2D(); pieces.forEach((g) => { if (g.properties.state === r) for (const ring of g.rings) addRing(p, ring, PA[l]); }); return p; });
   // the world's shapes, drawn once for each size of the window (the land, each area, the borders, Israel's held ground's
   // dashed line, the coast, the globe's edge)
-  let WP = null;
   function worldPaths() {
     const draw = (geo, p = new Path2D()) => { d3.geoPath(proj, p)(geo); return p; };
-    const land = new Path2D(), byR = new Map();
-    for (const f of RF) { const r = f.properties.r; draw(f, land); draw(f, byR.get(r) || byR.set(r, new Path2D()).get(r)); }
-    WP = { land, byR, borders: draw(MESH.borders), held: draw(MESH.held), coast: draw(MESH.coast), sphere: draw({ type: 'Sphere' }) };
+    for (const G of HI ? [LO, HI] : [LO]) {
+      const land = new Path2D(), byR = new Map();
+      for (const f of G.RF) { const r = f.properties.r; draw(f, land); draw(f, byR.get(r) || byR.set(r, new Path2D()).get(r)); }
+      G.WP = { land, byR, borders: draw(G.MESH.borders), held: draw(G.MESH.held), coast: draw(G.MESH.coast), sphere: draw({ type: 'Sphere' }) };
+    }
     PPATH.clear();
   }
   // a year's area, drawn (a past country's own; today's as it is, or with Israel's held ground not yet held)
   const PPATH = new Map();
   function regionPath(r, c = worldAt(Y)) {
     const e = c.regs.get(r); if (!e) return null;
-    if (e.src === 't' && !c.mod.has(r)) return WP.byR.get(r);
-    const k = e.src === 'p' ? r : `${c.key}|${r}`; let p = PPATH.get(k);
-    if (!p) { p = new Path2D(); const gp = d3.geoPath(proj, p); for (const g of e.gs) gp(e.src === 'p' ? PF[PU.indexOf(g)] : RFEAT.get(g)); PPATH.set(k, p); }
+    const G = gs();
+    if (e.src === 't' && !c.mod.has(r)) return G.WP.byR.get(r);
+    const k = `${G.id}|${e.src === 'p' ? r : `${c.key}|${r}`}`; let p = PPATH.get(k);
+    if (!p) { p = new Path2D(); const gp = d3.geoPath(proj, p); for (const g of e.gs) gp(e.src === 'p' ? G.PF[g.ix] : G.RF[g.ix]); PPATH.set(k, p); }
     return p;
   }
   // a year's borders: today's as they are (Israel's held ground's dashed), or between the year's areas
-  function worldLines(c) {
-    if (c.lines) return c.lines;
-    if (!c.past && !c.mod.size) return (c.lines = { borders: MESH.borders, held: MESH.held });
+  function worldLines(c, G = gs()) {
+    const ls = c.lines || (c.lines = {}); if (ls[G.id]) return ls[G.id];
+    if (!c.past && !c.mod.size) return (ls[G.id] = { borders: G.MESH.borders, held: G.MESH.held });
     if (!c.past) { const reg = (g) => (c.off.includes(g.properties.k) ? g.properties.k.slice(5) : g.properties.r);
-      return (c.lines = { borders: topojson.mesh(topo, REG, (a, b) => a !== b && reg(a) !== reg(b)), held: topojson.mesh(topo, REG, (a, b) => a !== b && reg(a) === reg(b) && reg(a) === 'ISR') }); }
-    const on = [], keep = new Set();
-    for (const [r, e] of c.regs) if (e.src === 'p') on.push(...e.gs); else keep.add(r);
-    const pb = topojson.mesh(ptopo, { type: 'GeometryCollection', geometries: on }, (a, b) => a !== b);
-    const tb = topojson.mesh(topo, REG, (a, b) => a !== b && a.properties.r !== b.properties.r && (keep.has(a.properties.r) || keep.has(b.properties.r)));
-    return (c.lines = { borders: { type: 'MultiLineString', coordinates: [...pb.coordinates, ...tb.coordinates] }, held: null });
+      return (ls[G.id] = { borders: topojson.mesh(G.topo, G.RO, (a, b) => a !== b && reg(a) !== reg(b)), held: topojson.mesh(G.topo, G.RO, (a, b) => a !== b && reg(a) === reg(b) && reg(a) === 'ISR') }); }
+    const on = [], keep = new Set(), PG = G.ptopo.objects.past.geometries;
+    for (const [r, e] of c.regs) if (e.src === 'p') on.push(...e.gs.map((g) => PG[g.ix])); else keep.add(r);
+    const pb = topojson.mesh(G.ptopo, { type: 'GeometryCollection', geometries: on }, (a, b) => a !== b);
+    const tb = topojson.mesh(G.topo, G.RO, (a, b) => a !== b && a.properties.r !== b.properties.r && (keep.has(a.properties.r) || keep.has(b.properties.r)));
+    return (ls[G.id] = { borders: { type: 'MultiLineString', coordinates: [...pb.coordinates, ...tb.coordinates] }, held: null });
   }
   function linePaths(c) {
-    const k = `L|${c.key}`; let p = PPATH.get(k); if (p) return p;
-    const L = worldLines(c), draw = (geo) => { const q = new Path2D(); if (geo) d3.geoPath(proj, q)(geo); return q; };
-    p = !c.past && !c.mod.size ? { borders: WP.borders, held: WP.held } : { borders: draw(L.borders), held: draw(L.held) };
+    const G = gs(), k = `L|${G.id}|${c.key}`; let p = PPATH.get(k); if (p) return p;
+    const L = worldLines(c, G), draw = (geo) => { const q = new Path2D(); if (geo) d3.geoPath(proj, q)(geo); return q; };
+    p = !c.past && !c.mod.size ? { borders: G.WP.borders, held: G.WP.held } : { borders: draw(L.borders), held: draw(L.held) };
     PPATH.set(k, p); return p;
   }
   // the area under a point: a state or province (the US and Canada's states), a country or a state (the world: of the year)
@@ -1040,7 +1067,8 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     if (WORLD) {
       // (the world as on the main map's World view: Natural Earth, Europe and Africa in the middle)
       proj = d3.geoNaturalEarth1().rotate([-11, 0]).precision(0.3);
-      proj.fitExtent([[pad, narrow ? 150 : top], [W - pad, H - bottom]], { type: 'FeatureCollection', features: RF });
+      // (fitted without Antarctica, which fills the bottom of the globe: the rest no smaller for it)
+      proj.fitExtent([[pad, narrow ? 150 : top], [W - pad, H - bottom]], { type: 'FeatureCollection', features: RF.filter((f) => f.properties.r !== 'ATA') });
       projHI = proj; BOX = null; CACHE.clear(); worldPaths();
       for (const d of DOTS) { const q = proj([d.lon, d.lat]) || [-99, -99]; d.x = q[0]; d.yy = q[1]; }
       for (const m of [...MARKS, ...SEATS]) { if (m.lat == null) continue; const q = proj([m.lon, m.lat]) || [-99, -99]; m.x = q[0]; m.yy = q[1]; }
@@ -1164,6 +1192,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     bctx.setTransform(DPR * k, 0, 0, DPR * k, DPR * T.x, DPR * T.y);
     if (WORLD) { // the globe's edge, the land, the areas reached, their borders (Israel's held ground's dashed), the coast
       // (the globe's edge frames the whole world; zoomed in, it would only be a straight line across the screen: it fades out)
+      const WP = gs().WP;
       if (k < 1.6) { bctx.globalAlpha = Math.min(1, (1.6 - k) / 0.5); bctx.strokeStyle = COL['land-edge']; bctx.lineWidth = 0.8 / k; bctx.stroke(WP.sphere); bctx.globalAlpha = 1; }
       bctx.fillStyle = COL.land; bctx.fill(WP.land);
       const c = worldAt(Y);
@@ -1664,6 +1693,8 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     // (an end known only between two dates, or only a stand-in: "5711 to 5720 at the latest"; the two in one year, that year)
     if (m.e != null && (m.ea != null || m.f.includes('p')) && yearText(m.solid) !== yearText(m.gone)) return L(`${a} to ${yearText(m.gone)} at the latest`, `${a} עד ${yearText(m.gone)} לכל המאוחר`);
     if (m.e != null) return m.gone > m.s ? `${a}–${yearText(m.gone)}` : a;
+    // (its end not known, open still on a day: "5720, open in 5771")
+    if (m.ea != null && yearText(m.ea) !== yearText(m.s)) return L(`${a}, open in ${yearText(m.ea)}`, `${a}, פעל ב${yearText(m.ea)}`);
     return L(`From ${a}`, `משנת ${a}`);
   }
   // a person with a card of his own, by name: his card, while it is on the map that year
@@ -1820,7 +1851,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
 
   // ---------- moving the map: drag, pinch, wheel; a tap picks a center ----------
   const zoom = d3.zoom().scaleExtent([1, WORLD ? 120 : 40]).on('start', () => stage.classList.add('dragging'))
-    .on('zoom', (e) => { T = e.transform; needBase = true; kick(); })
+    .on('zoom', (e) => { T = e.transform; needBase = true; if (T.k >= 0.8 * HI_K) loadHi(); kick(); })
     .on('end', () => stage.classList.remove('dragging'));
   d3.select(stage).call(zoom).on('dblclick.zoom', null);
   // the shetach under a point (Shetachim)
@@ -1869,13 +1900,14 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   let STATE_MESH = null;
   const stOf = (g) => (g.properties && g.properties.state) || 'XX';
   const LINES_FC = new Map(); // (the world's: that year's borders)
-  const stateMesh = () => { if (WORLD) { const c = worldAt(Y); let m = LINES_FC.get(c.key); if (!m) { const L = worldLines(c); m = feat(L.borders); LINES_FC.set(c.key, m); } return m; }
+  const stateMesh = () => { if (WORLD) { const c = worldAt(Y), G = gs(), key = `${G.id}|${c.key}`; let m = LINES_FC.get(key); if (!m) { m = feat(worldLines(c, G).borders); LINES_FC.set(key, m); } return m; }
     return STATE_MESH || (STATE_MESH = feat(topojson.mesh(topo, ALL, (a, b) => a !== b && stOf(a) !== stOf(b)))); };
   const STATE_SHAPE = new Map();
   // (the world's: that year's area, a past country's own or today's as it is that year)
-  const stateShape = (r) => { const c = WORLD ? worldAt(Y) : null, e = c && c.regs.get(r), key = e && (e.src === 'p' ? r : c.mod.has(r) ? `${c.key}|${r}` : r) || r;
+  const stateShape = (r) => { const c = WORLD ? worldAt(Y) : null, e = c && c.regs.get(r), G = WORLD ? gs() : null;
+    const key = `${G ? G.id : ''}|${e && (e.src === 'p' ? r : c.mod.has(r) ? `${c.key}|${r}` : r) || r}`;
     let g = STATE_SHAPE.get(key);
-    if (!g) { g = WORLD ? (e ? (e.src === 'p' ? topojson.merge(ptopo, e.gs) : topojson.merge(topo, e.gs)) : { type: 'MultiPolygon', coordinates: [] }) : topojson.merge(topo, pieces.filter((x) => x.properties.state === r)); STATE_SHAPE.set(key, g); }
+    if (!g) { g = WORLD ? (e ? (e.src === 'p' ? topojson.merge(G.ptopo, e.gs.map((x) => G.ptopo.objects.past.geometries[x.ix])) : topojson.merge(G.topo, e.gs.map((x) => G.RO.geometries[x.ix]))) : { type: 'MultiPolygon', coordinates: [] }) : topojson.merge(topo, pieces.filter((x) => x.properties.state === r)); STATE_SHAPE.set(key, g); }
     return g; };
   // (states and provinces, or the world's areas of the year. Light: those not reached yet under a veil, so the map lights up
   // as they're reached. Dark: those reached tinted, as a veil doesn't show on a dark map. Either way one reached this year
@@ -1883,7 +1915,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   const STATES_US = WORLD ? [] : [...new Set(pieces.map((g) => g.properties.state).filter(Boolean))];
   const statesNow = () => (WORLD ? worldAt(Y).list : STATES_US);
   const REGIONS_FC = new Map(); // (each, to tap)
-  const regionsFC = () => { const k = WORLD ? worldAt(Y).key : ''; let fc = REGIONS_FC.get(k);
+  const regionsFC = () => { const k = WORLD ? `${gs().id}|${worldAt(Y).key}` : ''; let fc = REGIONS_FC.get(k);
     if (!fc) { fc = { type: 'FeatureCollection', features: statesNow().map((r) => feat(stateShape(r), { r })) }; REGIONS_FC.set(k, fc); } return fc; };
   // (the street map's own borders and countries' names are today's: in the past's years, ours in their place)
   const GL_TODAY = /^(boundary_2|boundary_disputed|boundary_country_z0-4|boundary_country_z5-|label_country_[123]|place_country_(other|minor|major))$/;
@@ -1950,9 +1982,23 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     const holes = polys.map((pl) => (area(pl[0]) > 0 ? pl[0].slice().reverse() : pl[0]));
     return (MASK = feat({ type: 'Polygon', coordinates: [[[-180, -85], [180, -85], [180, 85], [-180, 85], [-180, -85]], ...holes] }));
   }
+  // The street map's own country names and borders: Judea and Samaria is Israel's (owner: never another country's name
+  // there), so no country name of the street map's set in Judea and Samaria or Gaza, nor its line between Israel and
+  // the land it names otherwise (its borders with Israel on one side and no country on the other)
+  const OWN_LAND = { type: 'MultiPolygon', coordinates: [[[[34.86, 31.33], [35.6, 31.33], [35.6, 32.56], [34.86, 32.56], [34.86, 31.33]]], [[[34.2, 31.2], [34.58, 31.2], [34.58, 31.62], [34.2, 31.62], [34.2, 31.2]]]] };
+  const NOT_OTHER_NAME = ['!', ['within', OWN_LAND]];
+  const NOT_OTHER_LINE = ['!', ['any', ['all', ['==', ['get', 'adm0_r'], 'ISR'], ['!', ['has', 'adm0_l']]], ['all', ['==', ['get', 'adm0_l'], 'ISR'], ['!', ['has', 'adm0_r']]]]];
+  function glOwnLands() {
+    for (const l of gl.getStyle().layers) {
+      const f = l.filter || true;
+      if (l['source-layer'] === 'boundary') gl.setFilter(l.id, ['all', f, NOT_OTHER_LINE]);
+      else if (l['source-layer'] === 'place' && l.type === 'symbol' && /"country"/.test(JSON.stringify(l.filter || ''))) gl.setFilter(l.id, ['all', f, NOT_OTHER_NAME]);
+    }
+  }
   function glLayers() {
     if (gl.getSource('dots')) return; // (the style switched twice in a row: its layers are already there)
     const dark = isDark();
+    glOwnLands();
     glLanguage();
     if (gl.hasImage('gstar')) gl.removeImage('gstar');
     gl.addImage('gstar', starImage(dark ? '#fff8e6' : '#c8952a', dark ? '#b8892a' : '#6b4a0f'), { pixelRatio: 2 });
@@ -2084,9 +2130,28 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     glStarting = true;
     RTL.then(glStart);
   }
+  // No WebGL in this browser (graphics acceleration off, a blocked graphics card, a remote desktop): the political map
+  // alone, drawn without it, and no Streets button (as on the main map; owner, Dec 23: "The map didn't load ... Could not
+  // create a WebGL context"). ?nogl tries it.
+  let NO_GL = /[?&]nogl\b/.test(location.search) || !(() => {
+    try {
+      const c = document.createElement('canvas'), x = c.getContext('webgl2') || c.getContext('webgl') || c.getContext('experimental-webgl');
+      if (!x) return false; const lose = x.getExtension('WEBGL_lose_context'); if (lose) lose.loseContext(); return true;
+    } catch (e) { return false; }
+  })();
+  function noGL() {
+    NO_GL = true; glStarting = false;
+    if (gl) { try { gl.remove(); } catch (e) {} gl = null; } glReady = false;
+    $('#view').hidden = true; if (VIEW === 'streets') setView('political', false);
+  }
   function glStart() {
     glDark = isDark(); $('#gl').classList.toggle('gl-dark', glDark);
     const narrow = innerWidth < 700;
+    try { glMake(narrow); } catch (err) { console.error(err); return noGL(); }
+    // (the test above passed, but the map's own WebGL didn't start)
+    gl.on('error', (e) => { const err = e && e.error; if (/webgl/i.test(`${err && err.message}`)) noGL(); });
+  }
+  function glMake(narrow) {
     gl = new maplibregl.Map({ container: 'gl', style: glDark ? GL_STYLE.dark : GL_STYLE.light,
       // (the world: from the Americas to Australia)
       bounds: WORLD ? [[-128, -42], [154, 62]] : narrow ? [[-124.8, 24.4], [-66.9, 49.4]] : [[-127, 24.4], [-60, 53]],
@@ -2099,6 +2164,8 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     if (narrow && !WORLD) { const yb = gl.project([-98, 24.4]).y, want = innerHeight - 146; if (yb < want) gl.panBy([0, yb - want], { duration: 0 }); }
     gl.addControl(new maplibregl.AttributionControl({ compact: true }), 'bottom-right');
     gl.once('style.load', glLayers);
+    // (the shapes at full detail once the map is zoomed in, as on the political map)
+    if (WORLD) gl.on('zoomend', () => { if (gl.getZoom() >= 1 + Math.log2(0.8 * HI_K)) loadHi(); });
     if (narrow) gl.once('load', () => { const at = document.querySelector('#gl .maplibregl-ctrl-attrib'); if (at) at.classList.remove('maplibregl-compact-show'); });
     // a tap: a flagship's star right under it, else a center, else a star near it, else the shetach
     gl.on('click', (e) => {
@@ -2126,11 +2193,11 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   }
   const viewBtns = [...document.querySelectorAll('#view button')];
   viewBtns[0].textContent = L('Streets', 'רחובות'); viewBtns[1].textContent = L('Political', 'מדינית');
-  function setView(v) {
-    if (v === 'streets' && !window.maplibregl) v = 'political'; // (the street map's script didn't load: the plain map)
+  function setView(v, keep = true) {
+    if (v === 'streets' && (!window.maplibregl || NO_GL)) { v = 'political'; keep = false; } // (the street map's script didn't load, or no WebGL: the plain map)
     VIEW = v; viewBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
     $('#app').classList.toggle('streets', v === 'streets');
-    try { localStorage.setItem('growth-view', v); } catch (e) {}
+    if (keep) try { localStorage.setItem('growth-view', v); } catch (e) {}
     if (v === 'streets') { glInit(); if (gl) gl.resize(); glYear(); glSel(); } else { needBase = true; kick(); }
     try { history.replaceState(null, '', `?${new URLSearchParams({ ...Object.fromEntries(new URLSearchParams(location.search)), view: VIEW })}`); } catch (e) {}
   }
@@ -2139,9 +2206,11 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   // ---------- start ----------
   palette(); setThemeIcon(); setMode(MODE); ticks();
   addEventListener('resize', () => { layout(); ticks(); });
-  layout(); showYear(false); setView(VIEW);
+  if (NO_GL || !window.maplibregl) $('#view').hidden = true;
+  layout(); showYear(false); setView(VIEW, false);
   if (Q.get('play') === '1') setPlaying(true);
   window.__growth = { setYear: (y) => setYear(y, false), setMode, setView, pick: (i) => openCard(DOTS[i]), pickSid: (sid, flag) => openPick(sid, !!flag), pickId: (id) => { const d = DOTS.find((x) => x.L.some((j) => LIST[j][0] === String(id))); if (d) openCard(d); return !!d; }, flags: () => flagList(), glReady: () => glReady && gl && gl.loaded(), map: () => gl, ready: true,
+    detail: () => (WORLD ? gs().id : ''),
     zoomTo: (lon, lat, k) => { if (VIEW === 'streets' && gl) return gl.jumpTo({ center: [lon, lat], zoom: 1 + Math.log2(k) }); const q = proj([lon, lat]); d3.select(stage).call(zoom.transform, d3.zoomIdentity.translate(W / 2 - q[0] * k, H / 2 - q[1] * k).scale(k)); },
     world: WORLD, markPt: (id) => { const m = MARK_BY.get(id); if (!m) return null; if (VIEW === 'streets') { const q = gl.project([m.lon, m.lat]); return [q.x, q.y]; } return [m.x * T.k + T.x, m.yy * T.k + T.y]; }, pickMark: (id) => { const m = MARK_BY.get(id); if (m) openOther({ mark: m }); return !!m; }, pickSeat: () => { const se = seatAt(Y); if (se) openOther({ seat: se }); return !!se; }, pickRegion: (r) => openOther({ region: r }), regionAt: (lon, lat) => { const q = proj([lon, lat]); return regionAtPoint(q[0] * T.k + T.x, q[1] * T.k + T.y); }, cardText: () => { const c = $('#card'); return c.hidden ? '' : c.innerText.replace(/\n+/g, ' / '); }, firstsAt: (y) => yearly(y).firsts.map((r) => inName(r)),
     first: (r) => { const f = regionFirst(r); return [FIRST[r], f && (f.roll ? 'roll call' : `${f.lbl[0]} ${f.name}, ${f.where || ''}`)]; }, counts: () => $('#count').textContent, titles: () => MARKS.map((m) => [m.id, m.k, ...titleOf(m), placeOf(m), m.w.join('; ')]), regionsNow: () => (WORLD ? worldAt(Y).list : Object.keys(FIRST)), presentNow: (r) => present(r, Y), nameNow: (r) => stateName(r), marks: () => MARKS.filter((m) => markShown(m, Y)).length };

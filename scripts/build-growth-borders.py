@@ -51,6 +51,9 @@ GRID = 1e-6                   # degrees: every cut on this grid, so the pieces' 
 WW2_FROM, WW2_TO = '1938-02-28', '1945-05-07'
 # Judea and Samaria (CShapes' 6631) was Jordan's from the 1948 war to the Six-Day War
 AS_OF = {6631: 663}
+# Gaza: Israel's from the Six-Day War until the disengagement (its last soldiers left on 12 Sep 2005), then on its own,
+# as on today's map (CShapes keeps it in Israel); it has the code of the Gaza Strip of 1948-67, 6511
+GAZA_FROM, GAZA_CODE, GAZA_AREAS = '2005-09-12', 6511, ('GAZA', 'HELD-GAZA')
 
 # Stanford's names: the states CShapes has, by their code; the units that were no state; the microstates, which the
 # past leaves to today's map
@@ -145,12 +148,27 @@ def clean(g):
     return unary_union(polys(g) or [Polygon()]) if g.geom_type == 'GeometryCollection' else g
 
 
+def only_polys(g):
+    """g's polygons alone: a union on the grid can leave a sliver collapsed to a line beside them."""
+    return unary_union(polys(g) or [Polygon()]) if g.geom_type == 'GeometryCollection' else g
+
+
+def overlay(op, a, b):
+    """op on a and b on the grid; when GEOS finds a ring it cannot follow (a cut made by clip_by_rect, say), on the two
+    made valid on the grid first."""
+    a, b = only_polys(a), only_polys(b)
+    try:
+        return clean(op(a, b, grid_size=GRID))
+    except shapely.errors.GEOSException:
+        return clean(op(only_polys(clean(a)), only_polys(clean(b)), grid_size=GRID))
+
+
 def inter(a, b):
-    return clean(shapely.intersection(a, b, grid_size=GRID))
+    return overlay(shapely.intersection, a, b)
 
 
 def diff(a, b):
-    return clean(shapely.difference(a, b, grid_size=GRID))
+    return overlay(shapely.difference, a, b)
 
 
 def topo_shapes(t, obj):
@@ -214,6 +232,16 @@ def stanford_sets():
     return sets
 
 
+def ostland_ukraine(sets):
+    """Stanford's maps of September 1941 to July 1942 give the two Reichskommissariats each other's names (the one
+    named Ukraine holds Riga and Minsk): Ostland is the northern one, Ukraine the southern."""
+    out = []
+    for d, to, items, cov in sets:
+        fix = [(9003 if c in (9003, 9004) and g.centroid.y > 52.5 else 9004 if c in (9003, 9004) else c, g) for c, g in items]
+        out.append((d, to, fix, cov))
+    return out
+
+
 def stanford_sets_made():
     by = defaultdict(list)
     for p, g in topo_shapes(json.load(open(WW2, encoding='utf-8')), 'borders'):
@@ -245,7 +273,7 @@ def stanford_sets_made():
 def snap(R, Rkm, pieces):
     """pieces: [(code, geom)] inside R; the uncovered rest is code 0. Strips and specks go to the piece beside them.
     Returns {code: geom}."""
-    covered = shapely.union_all([g for _, g in pieces], grid_size=GRID) if pieces else Polygon()
+    covered = clean(shapely.union_all([g for _, g in pieces], grid_size=GRID)) if pieces else Polygon()
     rest = diff(R, covered) if not covered.is_empty else R
     parts = [(c, p) for c, g in pieces for p in polys(g)] + [(0, p) for p in polys(rest)]
     small = min(150.0, 0.05 * Rkm)
@@ -348,8 +376,15 @@ def main():
         regions.append((p['k'], p['r'], clean(shape(f['geometry']))))
     log(f'{len(regions)} areas of today\'s map')
     cs = cshapes_units()
+    gaza = unary_union([clean(shape(f['geometry'])) for f in json.load(open(REGIONS, encoding='utf-8'))['features'] if f['properties']['k'] in GAZA_AREAS])
+    for u in [u for u in cs if u['code'] == 666 and u['b'] >= GAZA_FROM and u['geom'].intersects(gaza)]:
+        if u['a'] < GAZA_FROM:
+            cs.append({'code': 666, 'a': u['a'], 'b': day_before(GAZA_FROM), 'geom': u['geom']})
+            u['a'] = GAZA_FROM
+        u['geom'] = diff(u['geom'], gaza)
+    cs.append({'code': GAZA_CODE, 'a': GAZA_FROM, 'b': PAST_END, 'geom': gaza})
     log(f'{len(cs)} CShapes units')
-    ww = stanford_sets()
+    ww = ostland_ukraine(stanford_sets())
     log(f'{len(ww)} Stanford month maps, {ww[0][0]} to {ww[-1][1]}')
     days = {FROM}
     for u in cs:

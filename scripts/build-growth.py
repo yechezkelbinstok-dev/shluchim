@@ -37,7 +37,8 @@ ROLL = os.path.join(ROOT, 'web/data/roll-call.json')
 OUT = os.path.join(ROOT, 'web/data/growth.json')
 OUT_WORLD = os.path.join(ROOT, 'web/data/growth-world.json')
 TODAY_GEO = os.path.join(ROOT, 'web/data/growth-world-geo.json')
-PAST_GEO = os.path.join(ROOT, 'web/data/growth-world-past.json')
+# (the full-detail file: which country a place was in is found on the real border, not on the page's light lines)
+PAST_GEO = os.path.join(ROOT, 'web/data/growth-world-past-hi.json')
 PAST_NAMES = os.path.join(ROOT, 'data/growth-past-names.json')
 FIRSTS = os.path.join(ROOT, 'data/growth-firsts.json')
 CLOSED = os.path.join(ROOT, 'data/growth-closed.json')
@@ -45,7 +46,7 @@ CLOSED = os.path.join(ROOT, 'data/growth-closed.json')
 # 1967 (its Gleditsch-Ward code; 663 once it is drawn as part of Jordan), had no Jews: the Old City's were driven out in
 # 1948, and its shul of the Tzemach Tzedek stood empty
 NOT_THERE = {6631: {'ISR'}, 663: {'ISR'}}
-# the countries year by year (scripts/build-growth-past.py) until today's map, which takes over on the last change: the
+# the countries year by year (scripts/build-growth-borders.py) until today's map, which takes over on the last change: the
 # day Russia signed the annexation decrees for Donetsk, Luhansk, Zaporizhzhia and Kherson (owner, Dec 23: "you have to
 # factor in when the Ukraine situation happened, so the year that Russia signed the annexation decrees"); and on today's
 # map, the days Israel took the ground it holds in Lebanon (its ground operation) and Syria (the buffer zone)
@@ -432,6 +433,8 @@ def a_mark(id, pl, plh, lon, lat, s, sh, e, k, en, he, people, sb, r, flags=''):
     its name in English and Hebrew; a shliach's card is about him, his name the title."""
     if k == 's':
         who = [['Shluchim:', 'השלוחים:', people]] if len(people) > 1 else []
+    elif k in 'yin' and sb not in SENT_BY:  # (a yeshiva or school no Rebbe sent anyone to: those who ran it)
+        who = [['Staff:', 'הצוות:', people]] if people else []
     else:
         who = [['Shluchim:' if len(people) > 1 else 'Shliach:', 'השלוחים:' if len(people) > 1 else 'השליח:', people]] if people else []
     card = {'n': [en, he], 'plh': plh, 'who': who, 'sb': sb if sb in SENT_BY else ''}
@@ -448,11 +451,14 @@ def gone_marks(closed, fy, shapes):
         en, he = (people[0], closed['peopleHe'].get(people[0], people[0])) if k == 's' else (p['name'], p.get('nameHe') or p['name'])
         out.append(a_mark(p['id'], pl['name'], pl.get('nameHe') or '', pl['lon'], pl['lat'], p['from'], 0, p.get('to') or '', k, en, he,
                           people if k != 's' else people, p.get('sentBy') or '', shapes.region(pl['lon'], pl['lat'])))
+        # (its end not known, but open still on a day: there until then, and faded five years from it)
+        if not p.get('to') and p.get('lastSeen'):
+            out[-1]['ea'] = p['lastSeen']
     # (a shliach's posting before this one, his own: Rabbi Chaikin's Copenhagen before Brussels)
     for m in out:
         if m['k'] == 's':
             m['p'] = next((q['id'] for q in out if q is not m and q['k'] == 's' and q['w'][:1] == m['w'][:1] and q['e'] and q['e'][:4] == m['s'][:4]), '')
-    for p in closed.get('notListed') or []:  # (open today, not in the directory: Luang Prabang's)
+    for p in closed.get('notListed') or []:  # (open today, not in the directory: Luang Prabang's, the Tunis yeshiva)
         pl, people = p['place'], p.get('people') or []
         out.append(a_mark(p['id'], pl['name'], pl.get('nameHe') or '', pl['lon'], pl['lat'], p['from'], 0, '', GONE_KIND[p['kind']], p['name'],
                           p.get('nameHe') or p['name'], people, p.get('sentBy') or '', shapes.region(pl['lon'], pl['lat']), 'o'))
@@ -503,19 +509,26 @@ def first_marks(tab, marks, dots):
     return new, out
 
 
-def spans_of(dots, marks, tab):
+def mark_end(m):
+    """The last day a place of the history is on the map: its end; none known, the ten years the page shows it."""
+    return m['e'] or ('' if 'o' in (m['f'] or '') else str(year_of(m['s']) + 10))
+
+
+def spans_of(dots, marks, tab, firsts=None):
     """What a country had, each [lon, lat, from, to ('' open), its country of today]: its first, its centers, the places
-    of the history (one with no end known, the ten years the page shows it), none from before its first."""
+    of the history (one with no end known, the ten years the page shows it), none from before its first. A first that is
+    a place of the history is there as long as it is (Belarus's, Zembin's Tomchei Tmimim of 1897, not for good)."""
     out = []
+    by_id = {m['id']: m for m in marks}
     for r, f in tab.items():
-        out.append([f['lon'], f['lat'], f['date'], f.get('to') or '', r])
+        m = by_id.get(((firsts or {}).get(r) or {}).get('mark'))
+        out.append([f['lon'], f['lat'], f['date'], f.get('to') or (mark_end(m) if m else ''), r])
     for d in dots:
         out.append([d[0], d[1], d[10] or d[7] or str(d[2]), '', d[4]])
     for m in marks:
         if m['lat'] is None or m['r'] is None:
             continue
-        e = m['e'] or ('' if 'o' in m['f'] else str(year_of(m['s']) + 10))
-        out.append([m['lon'], m['lat'], m['s'], e, m['r']])
+        out.append([m['lon'], m['lat'], m['s'], mark_end(m), m['r']])
     keep = []
     for lon, lat, a, b, r in out:
         if r in tab:
@@ -523,6 +536,34 @@ def spans_of(dots, marks, tab):
             if not b or lo(a) <= hi(b):
                 keep.append([lon, lat, a, b, r])
     return keep
+
+
+# (the Nazi occupation on Stanford's month maps: the General Government, the Reichskommissariats, the occupied countries;
+# scripts/build-growth-borders.py's codes 9001 on and 20000 on)
+OCCUPATION = lambda g: 9001 <= g < 9100 or g >= 20000
+
+
+def occupation_ends(marks):
+    """A place of the history whose end is not known (or only a stand-in, his passing) that the Nazi occupation reached
+    while it was there: there until the occupation at the latest (owner, Dec 23: "you absolutely screwed up during World
+    War II, as all those places are eradicated by the Nazis"). One whose end is known keeps it: the Radom ghetto's Tomchei
+    Tmimim, 1941 to 1942. Returns the ids changed."""
+    from shapely.geometry import Point
+    from shapely.prepared import prep
+    units = [(p, prep(g)) for p, g in topo_shapes(PAST_GEO, 'past') if g is not None and OCCUPATION(p['g'])]
+    out = []
+    for m in marks:
+        f = m['f'] or ''
+        if m['lat'] is None or 'o' in f or not ('u' in f or 'p' in f):
+            continue
+        end = m['e'] or str(year_of(m['s']) + 10)
+        pt = Point(m['lon'], m['lat'])
+        at = [p['a'] for p, g in units if lo(p['a']) > lo(m['s']) and lo(p['a']) <= hi(end) and g.contains(pt)]
+        if at:
+            m['e'], m['eh'], m['ea'] = min(at, key=lo), 0, ''
+            m['f'] = f.replace('u', '') + ('' if 'p' in f else 'p')
+            out.append(m['id'])
+    return out
 
 
 def marks_for(marks, dots, flags, listings):
@@ -606,7 +647,12 @@ def past_units(dots, spans, tab, seat, shapes):
     tree, preps = STRtree(geoms), [prep(g) for g in geoms]
     span = [(p['a'], p.get('b') or '9999-12-31') for p, g in units]
     gw = [p['g'] for p, g in units]
-    g_of = {p['iso']: p['g'] for p, g in units if p.get('iso') and not p.get('b') and p['g']}
+    # (each of today's countries, the country of the past that is it: the most of its land; Israel's is Israel, not the
+    # Gaza Strip, which is also on its land of today)
+    g_of = {}
+    for p, g in sorted(units, key=lambda u: u[1].area if u[1] is not None else 0):
+        if p.get('iso') and not p.get('b') and p['g']:
+            g_of[p['iso']] = p['g']
     after = lambda d: (datetime.date.fromisoformat(d) + datetime.timedelta(days=1)).isoformat()
 
     def near_border(i, j, pt):
@@ -772,6 +818,8 @@ def main():
     wmarks = marks + gone_marks(closed, wfy, shapes)
     new_marks, wfirst = first_marks(tab, wmarks, wdots)
     wmarks += new_marks
+    ended = occupation_ends(wmarks)
+    print(f'  ended by the Nazi occupation: {len(ended)}: {" ".join(ended)}')
     # (the US's states and Canada's provinces: as on the US map, their first flagship or place of the history)
     firsts = {}
     for sid, start, lon, lat, name, city, kind in flags:
@@ -783,7 +831,7 @@ def main():
             earliest(firsts, m['r'], m['s'], m['sh'], 'h', m['id'], m['pl'])
     joined_later(wdots, {**firsts, **{r: [f['date']] for r, f in tab.items()}})
     seat = seats(json.load(open(LIVES, encoding='utf-8')), shapes)
-    spans = spans_of(wdots, wmarks, tab)
+    spans = spans_of(wdots, wmarks, tab, wfirst)
     presence = {}
     for lon, lat, a, b, r in spans:
         presence.setdefault(r, []).append([a, b])

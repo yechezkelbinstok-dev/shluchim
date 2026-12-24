@@ -121,10 +121,29 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
     (PAST_BORDER: Liadi in Belarus, not Russia); by hand, PAST_SIDE in build-growth.py (Kublichy on the Soviet side of
     the 1921 border: the Soviet census of 1926 counted its Jews). A country's first never comes after it was gone
     (Potsdam's center of 5756 is not East Germany's).
-  - **Build:** `node scripts/build-growth-geo.mjs` (about 2.5 minutes; needs shapely, `pip install shapely`; downloads
-    CShapes into .cache/ the first time; runs scripts/build-growth-past.py) writes web/data/growth-world-geo.json and
-    web/data/growth-world-past.json (764 units, 985 KB); then `python3 -I scripts/build-growth.py` puts each unit's
-    centers and first into growth-world.json (`past`).
+  - **Build:** `node scripts/build-growth-geo.mjs` (needs shapely, `pip install shapely`; downloads CShapes into .cache/
+    the first time). It runs scripts/build-growth-borders.py (about ten minutes: CShapes 2.0 and Stanford's month maps
+    of the Nazi occupation, split on today's areas at full detail) only when .cache/growth-past.geojson is missing or
+    with `--borders`, and writes each map twice: web/data/growth-world-geo.json and growth-world-past.json, light
+    (lines within 6 km), which the page starts with, and growth-world-geo-hi.json and growth-world-past-hi.json, at
+    full detail, which it loads once the map is zoomed in (the same areas in the same order). Then
+    `python3 -I scripts/build-growth.py` puts each unit's centers and first into growth-world.json (`past`), finding
+    each place on the full-detail borders.
+  - **The Nazi occupation:** a place of the history whose end is not known (or only a stand-in) that the occupation
+    reached while it was there ends at the occupation "at the latest" (build-growth.py, occupation_ends: Stanford's
+    units 9001 on and 20000 on); one whose end is known keeps it (the Radom ghetto's Tomchei Tmimim, 1941 to 1942).
+    Stanford's maps of Sept 1941 to July 1942 give the two Reichskommissariats each other's names: the build puts
+    Ostland north and Ukraine south. Stanford has no zone for the Soviet land under the German army (Smolensk,
+    Kharkov, Rostov): it is the Soviet Union's there.
+  - **A first that is a place of the history** lasts as long as that place (Belarus's, Zembin's Tomchei Tmimim of
+    1897, not for good). A country with none that year says "No Chabad presence since" the last year on the same land,
+    across its earlier countries (Poland after the war: since the General Government's Radom ghetto yeshiva, 5702).
+  - **The street maps (growth and main):** no country name of the base map's is shown in Judea and Samaria or
+    Gaza, and its line between Israel and the land it names otherwise is filtered out (Judea and Samaria is Israel's). No WebGL: the growth map
+    is the political map alone, with no Streets button, as on the main map (?nogl tries it).
+  - **Gaza:** CShapes keeps the Gaza Strip Israel's from 1967 on; from the disengagement (12 Sept 2005) it is the Gaza
+    Strip's own (6511), so Neve Dekalim's places are Israel's until then. Antarctica is on the map; the world is
+    fitted without it, so the rest is no smaller for it.
   - Also fixed on the way: 121 Hebrew place names in data/history-records.json had lost their closing parenthesis
     ("קובליץ (פלך ויטבסק").
 - **No lines between the history's places (owner, Dec 23, a phone screenshot of Morocco in 5718 with a line from
@@ -4597,7 +4616,7 @@ finished step: commit, push both branches, tell the owner in plain words (he fol
 
 **The owner's last messages, in order (Oct 7–8):** (a) the blue screen / slow start / "whatever you institute … should
 not make that when the page gets updated it keeps old stuff" → done (SPEED). (b) "head shliach should still be available
-in countries view … Israel should be changed in countries view to eliminate the West Bank and make it part of Israel —
+in countries view … Israel should be changed in countries view to eliminate [Judea and Samaria as an area of its own] and make it part of Israel —
 the parts of Gaza Lebanon and Syria that are occupied should also be shown as such (not integrated into Israel fully
 though as is the case by shetachim). Also there should be an option when in shetachim to view the unshetached countries
 as just regular bordered countries" → done. (c) "country cards should show info like who is head shliach of that country
@@ -5469,7 +5488,7 @@ geometry. Built, and checked in headless Chromium on desktop (political map, lig
     part of Italy's shetach, so no split is needed.
   - Ukraine / Crimea: Crimea and Sevastopol (GADM UKR level 1) → Crimea. (Since Oct 7 Crimea and occupied Ukraine are
     Lazar's: see "OCCUPIED UKRAINE AND CRIMEA" at the top.)
-  - **Israel = one area**: Israel, Judea and Samaria (the West Bank) and the Golan Heights, as the list says. GADM's
+  - **Israel = one area**: Israel, Judea and Samaria and the Golan Heights, as the list says. GADM's
     Israel file already includes the Golan and East Jerusalem is in the Judea and Samaria region; the build takes that
     region from its GADM file and makes it **part of Israel itself** (state `ISR`, name Israel, no line between them in
     any border mode). Gaza isn't in the list; since Oct 7 the part of it Israel holds is drawn as Israel, and likewise its
@@ -5585,7 +5604,7 @@ The owner got very angry at the first version. The lessons:
    passes `withHead: false` to `shetachLine` for it) — keep that distinction if the card is reworked.
 
 10. **Judea and Samaria is Israel**: never any other country name or ISO code for it anywhere in the project, not
-    even in code, data, comments or commit messages. Israel is one area: Israel, Judea and Samaria (the West Bank) and the Golan Heights, no line between
+    even in code, data, comments or commit messages. Israel is one area: Israel, Judea and Samaria and the Golan Heights, no line between
     them, with the parts of Gaza, southern Lebanon and Syria it holds (Oct 7). The owner reacted very strongly to seeing it even as an internal code.
 11. When describing progress, be complete and exact (e.g. "Israel, Judea and Samaria and the Golan", not a partial
     list that sounds like something was left out). The owner reads quick status lines and reacts to omissions.

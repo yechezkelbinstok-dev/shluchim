@@ -99,7 +99,7 @@ const FROM_NATURAL_EARTH = ['CPV'];
 // Israel, as the shetach list has it: GADM's Israel (which already includes the Golan Heights) together with
 // Judea and Samaria, which GADM files as a region of a separate country code — only that region is taken, and
 // it becomes part of Israel itself (same area, same name, no border between them).
-const ISRAEL_EXTRA = { url: `${GADM}/Admin1/gadm36_PSE_1.json`, cache: 'gadm-hi-ISR-judea-samaria.json', region: 'West Bank' };
+const ISRAEL_EXTRA = { url: `${GADM}/Admin1/gadm36_PSE_1.json`, cache: 'gadm-hi-ISR-judea-samaria.json' };
 // The same file's other region, Gaza, isn't in any shetach: what Israel doesn't hold of it is land outside the map,
 // under its own name.
 const GAZA = { region: 'Gaza', code: 'GAZA', name: 'Gaza' };
@@ -971,7 +971,7 @@ async function worldLand(data, levels) {
           ...(levels.has(code) ? Object.fromEntries(d3range(level).map((i) => [`region${i + 1}`, regionKey(f.properties[`NAME_${i + 1}`] || '')])) : {}),
         }));
         if (code === 'ISR') {
-          const extra = readJSON(await download(ISRAEL_EXTRA.url, ISRAEL_EXTRA.cache)).features.filter((f) => f.properties.NAME_1 === ISRAEL_EXTRA.region);
+          const extra = readJSON(await download(ISRAEL_EXTRA.url, ISRAEL_EXTRA.cache)).features.filter((f) => f.properties.NAME_1 !== GAZA.region); // (the file's two regions: Gaza, and Judea and Samaria)
           if (!extra.length) throw new Error('Judea and Samaria is missing from its GADM file');
           features.push(...extra.map((f) => featureOf(f.geometry, props('Israel'))));
           // the parts of Gaza, Lebanon and Syria Israel holds, up to the lines as they actually run now (`HELD`)
