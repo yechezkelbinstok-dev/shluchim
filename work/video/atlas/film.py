@@ -53,6 +53,7 @@ def gem(n):
 MO = 'January February March April May June July August September October November December'.split()
 PLACE = {'Teveria': (35.541, 32.7885)}                                 # where the old film had a town's dot off the town
 THROUGH = {'mitteler_rebbe': {7: (8, 31.89, 51.05), 1: (8, 31.89, 51.05)}}   # Homel - Haditch and Haditch - Shklov go through Niezhin itself
+FRONTS = {'alter_rebbe': ['1812'], 'rashab': ['1915'], 'poland': ['1939']}
 NONAME = {'Brindisi', 'Le Havre'}                                      # only where he changed ships: no name (the owner)
 SMALL = {'Alexandria'}
 class Film:
@@ -66,7 +67,7 @@ class Film:
             if same: return np.stack([X / 1000, -Y / 1000], 1)
             lo, la = I.transform(X, Y); return np.stack(pc.ll2(lo, la, area), 1)
         s.km = km; s.path = km(C['path']); s.pd = np.array(C['pathd']); s.cam = np.array([(c + [0])[:4] if len(c) < 4 else c[:4] for c in C['frames']['cam']], float); s.ck = km(s.cam[:, :2]); s.sc = s.cam[:, 2] * s.k; s.date = np.array(C['frames']['date'], np.int64); s.dist = np.array(C['frames']['dist'], float); s.clip = clip; s.rides(); s.pace()
-        s.S = json.load(open(f'{at.D}/{area}/states/states.json')); s._st = {}; s._cap, s._w = {}, {}
+        s.S = json.load(open(f'{at.D}/{area}/states/states.json')); s.S0 = np.array([np.datetime64(a, 'ms').astype(np.int64) for a, _, _ in s.S], float); s._st = {}; s._own = {}; s._cap, s._w = {}, {}
         ren = C.get('rename') or {}; tier = C.get('town_tier') or {}; seen = set(); s.T = []
         for p in C.get('places') or []: s.T.append((ren.get(p['name'], p['name']), *s.spot(p), 'town' if p['name'] in SMALL else 'place', p)); seen.add(ren.get(p['name'], p['name']))
         for x, y, n, r in [*(C.get('towns_add') or []), *s.M['towns']]:
@@ -74,6 +75,7 @@ class Film:
             if n not in seen and n not in NONAME: seen.add(n); s.T.append((n, *km([x, y])[0], tier.get(n, 'town' if n in ('Vilna', 'Warsaw', 'Kiev') else 'town'), r))
         s.N = [(a, b, t, *pc.ll2(lo, la, area), sz, ls) for a, b, t, lo, la, sz, ls in co.NAMES];
         s.vis2 = [(g['fa'], g['fb'], *P) for o in s.C.get('others') or [] for g in o['segs'] if g['fb'] > g['fa'] for P in (g['pts'][0], g['pts'][-1])]
+        import fronts as fr; s.fronts = [fr.Front(w, s.date) for w in FRONTS.get(clip, [])]
         t0 = __import__('time').time(); s.plan(); print('names planned', round(__import__('time').time() - t0, 1), flush=True)
     PACE, SEA, PAN = 240, 480, 300                                     # px a second on the picture: his dot on land, his dot over the ocean, the camera by itself
     def rides(s):
@@ -145,7 +147,7 @@ class Film:
         for g in s.C['legs']:
             if g['mode'] == 'stay' or g['d1'] - g['d0'] < 1e-6: continue
             e = min(1., (g['d1'] - g['d0']) * .004); a = int(np.searchsorted(s.dist, g['d0'] + e)); b = int(np.searchsorted(s.dist, g['d1'] - e))   # (he creeps the last of the way in)
-            if s.trip and a - s.trip[-1]['b'] < s.REST and s.trip[-1]['col'] == g.get('col'): s.trip[-1].update(b=b, d1=g['d1']); s.trip[-1]['legs'].append(g)
+            if s.trip and (a - s.trip[-1]['b'] < s.REST or (isinstance(g.get('trip'), str) and g['trip'] == s.trip[-1]['legs'][-1].get('trip'))) and s.trip[-1]['col'] == g.get('col'): s.trip[-1].update(b=b, d1=g['d1']); s.trip[-1]['legs'].append(g)
             else: s.trip.append(dict(a=a, b=b, d0=g['d0'], d1=g['d1'], col=g.get('col'), legs=[g]))
     def lines(s, f):
         """the lines on the picture at a frame: [(points in km, mode, colour, strength)]"""
@@ -175,8 +177,12 @@ class Film:
     def state(s, day, sc):                                             # who holds what on a day (prep_states.py), at the level of detail for this scale
         n = next((k for a, b, k in s.S if a <= day < b), None); lod = at.level(s.area, sc)
         if (n, lod) not in s._st:
-            o = pickle.load(open(f'{at.D}/{s.area}/states/{n}.pkl', 'rb')); s._st[n, lod] = ([(co.colour(co.GROUP.get(k, k) if n < '1918-10-30' or k not in co.HABS else k, n), at.path(g)) for k, g in o['fills'][lod]], at.lpath(o['lines'][lod]))
+            o = pickle.load(open(f'{at.D}/{s.area}/states/{n}.pkl', 'rb')); s._own[n, lod] = {}; [s._own[n, lod].setdefault(co.GROUP.get(k, k), []).append(g) for k, g in o['fills'][lod]]; s._st[n, lod] = ([(co.colour(co.GROUP.get(k, k) if n < '1918-10-30' or k not in co.HABS else k, n), at.path(g)) for k, g in o['fills'][lod]], at.lpath(o['lines'][lod]))
         return s._st[n, lod]
+    def whole(s, name, day, sc):                                       # all of a country's land on a day, as one outline
+        s.state(day, sc); n = next(k for a, b, k in s.S if a <= day < b); p = skia.Path(); lod = at.level(s.area, sc)
+        if ('path', name, n, lod) not in s._own: [p.addPath(at.path(g)) for g in s._own[n, lod][name]]; s._own['path', name, n, lod] = p
+        return s._own['path', name, n, lod]
     ST = {'place': ('s', 33, 7, .98), 'mid': ('s', 28, 4.6, .95), 'chabad': ('m', 26, 4.2, .9), 'town': ('r', 24, 3.4, .82)}; STEP = 6
     def view(s, f):
         sc = s.sc[f]; r = s.cam[f, 3]; cx, cy = s.ck[f]; a, b = math.cos(r) * sc, math.sin(r) * sc; return lambda P: np.stack([960 + a * (P[..., 0] - cx) - b * (P[..., 1] - cy), 540 + b * (P[..., 0] - cx) + a * (P[..., 1] - cy)], -1)
@@ -257,7 +263,7 @@ class Film:
         k[0] = k[-1] = True; return np.nonzero(k)[0]
     def at_d(s, d): i = min(max(np.searchsorted(s.pd, d), 1), len(s.pd) - 1); u = (d - s.pd[i - 1]) / max(1e-6, s.pd[i] - s.pd[i - 1]); return s.path[i - 1] + (s.path[i] - s.path[i - 1]) * min(1, max(0, u)), i
     def draw(s, f, layers='all'):
-        C = s.C; W, H = 1920, 1080; sc = s.sc[f]; rot = s.cam[f, 3]; cx, cy = s.ck[f]; ms = int(s.date[f]); day = str(np.datetime64(ms, 'ms'))[:10]; lo, la = pc.tr(s.area)[1].transform(cx * 1000, -cy * 1000); fills, lines = s.state(day, sc); co_, si_ = math.cos(rot) * sc, math.sin(rot) * sc
+        C = s.C; W, H = 1920, 1080; sc = s.sc[f]; rot = s.cam[f, 3]; cx, cy = s.ck[f]; ms = int(s.date[f]); day = str(np.datetime64(ms, 'ms'))[:10]; lo, la = pc.tr(s.area)[1].transform(cx * 1000, -cy * 1000); fills = lines = None; co_, si_ = math.cos(rot) * sc, math.sin(rot) * sc
         scr = lambda p: (W / 2 + co_ * (p[0] - cx) - si_ * (p[1] - cy), H / 2 + si_ * (p[0] - cx) + co_ * (p[1] - cy)); d = s.dist[f]; here, hi = s.at_d(d) if len(s.pd) > 1 else (s.path[0], 0)
         def over(c, M, sc_):
             c.resetMatrix(); cap = next((q for q in C['captions'] if q['f0'] <= f < q['f1']), None); fade = lambda a, b: ease((f - a) / 21) * ease((b - f) / 21); X, Y = scr(here)
@@ -296,7 +302,9 @@ class Film:
             if cap:
                 al = ease((f - cap['f0']) / 30) * ease((cap['f1'] - f) / 30); L = s.caps(cap)[1]
                 for j, l in enumerate(L): text(c, l, W / 2, H - 64 - (len(L) - 1 - j) * 56, 'm', 42, INK, al, 0, 'c', .94, 13)
-        return s.a.frame(lo, la, sc, fills, lines, rot, W, H, over)[0]
+        fr = [(col, p, s.whole(over, x.on, sc), dk, al) for x in s.fronts for col, p, over, dk, al in x.at(f)]
+        q = s.date[np.clip(np.arange(f - 24, f + 25, 2), 0, len(s.date) - 1)]; n, k = np.unique(np.searchsorted(s.S0, q, 'right') - 1, return_counts=True); mix = [(m / 25, *s.state(s.S[max(0, i)][0], sc)) for i, m in zip(n, k)]   # (when borders change, the old give way to the new over most of a second)
+        return s.a.frame(lo, la, sc, (), None, rot, W, H, over, fronts=fr, mix=mix)[0]
 if __name__ == '__main__':
     import time; t = time.time(); F = Film(sys.argv[1]); print('ready', round(time.time() - t, 1), flush=True)
     for f, o in zip(sys.argv[2::2], sys.argv[3::2]): t = time.time(); cv2.imwrite(o, F.draw(int(f))); print(f, round(time.time() - t, 2), flush=True)

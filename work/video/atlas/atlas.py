@@ -52,16 +52,20 @@ class Atlas:
         k = s.C.shape[1] / 360; cs = cv2.remap(s.C, np.float32((lo + 180) * k - .5), np.float32((90 - la) * k - .5), cv2.INTER_LINEAR); cs = cv2.warpAffine(cs, np.float32([[st, 0, 0], [0, st, 0]]), (W, H), flags=cv2.INTER_LINEAR).astype(np.float32) / 255
         L = cs @ np.array([.114, .587, .299], np.float32); cs = cs * .7 + L[..., None] * .3; cs = cs * (0.70 / 0.62); cs = cs * .55 + np.array([.75, .79, .82], np.float32) * .45; cs = cs * .9 + np.array([.086, .088, .089], np.float32)
         return cs * m[..., None]
-    def frame(s, lon, lat, sc, fills=(), lines=None, rot=0, W=1920, H=1080, over=None, SS=1):
+    def frame(s, lon, lat, sc, fills=(), lines=None, rot=0, W=1920, H=1080, over=None, SS=1, fronts=(), mix=None):
         cx, cy = pc.ll2(lon, lat, s.area); M = skia.Matrix(); M.setTranslate(-cx, -cy); M.postRotate(math.degrees(rot)); M.postScale(sc, sc); M.postTranslate(W / 2, H / 2); G = s.ground(W, H, cx, cy, sc, rot)
         def mask(draw):
             f = skia.Surface.MakeRaster(skia.ImageInfo.Make(W, H, skia.kAlpha_8_ColorType, skia.kPremul_AlphaType)); c = f.getCanvas(); c.clear(0); c.concat(M); draw(c); return np.frombuffer(f.makeImageSnapshot().tobytes(), np.uint8).reshape(H, -1)[:, :W].astype(np.float32) / 255
         lp, kp = s.lod(s.land, sc), s.lod(s.lakes, sc) if s.lakes else None; P = skia.Paint(AntiAlias=True, Color=0xFF000000)
         clear = skia.Paint(AntiAlias=True, BlendMode=skia.BlendMode.kClear); a = mask(lambda c: (c.drawPath(lp, P), kp and c.drawPath(kp, clear)))
-        f = skia.Surface(W, H); c = f.getCanvas(); c.clear(0xFFFFFFFF); c.concat(M)
-        for col, p in fills: c.drawPath(p, skia.Paint(AntiAlias=False, Style=skia.Paint.kStroke_Style, StrokeWidth=9, Color=soft(col, 0.45)))   # (km: the colour carried on to the water's edge)
-        for col, p in fills: c.drawPath(p, skia.Paint(AntiAlias=False, Color=soft(col, 0.45)))
-        t = np.array(f.makeImageSnapshot().toarray(colorType=skia.kBGRA_8888_ColorType))[..., :3].astype(np.float32) / 255; land = np.clip(G * t, 0, 1)
+        mix = mix or [(1, fills, lines)]; t = 0                          # (mix: more than one day's borders at once, one giving way to the next)
+        for w, fi, _ in mix:
+            f = skia.Surface(W, H); c = f.getCanvas(); c.clear(0xFFFFFFFF); c.concat(M)
+            for col, p in fi: c.drawPath(p, skia.Paint(AntiAlias=False, Style=skia.Paint.kStroke_Style, StrokeWidth=9, Color=soft(col, 0.45)))   # (km: the colour carried on to the water's edge)
+            for col, p in fi: c.drawPath(p, skia.Paint(AntiAlias=False, Color=soft(col, 0.45)))
+            for col, p, whole, dk, al in fronts: q = soft(col, dk); c.save(); c.clipPath(whole, skia.ClipOp.kIntersect, True); c.drawPath(p, skia.Paint(AntiAlias=True, Color=skia.ColorSetA(q, round(255 * al)))); c.restore()   # (land an army holds: its colour over the country it is in)
+            t = t + w * np.array(f.makeImageSnapshot().toarray(colorType=skia.kBGRA_8888_ColorType))[..., :3].astype(np.float32) / 255
+        land = np.clip(G * t, 0, 1)
         q = cv2.resize(a, (W // 4, H // 4), interpolation=cv2.INTER_AREA); near = np.clip(sum(cv2.GaussianBlur(q, (0, 0), r) * w for r, w in ((3, .5), (9, .55), (20, .5))) * 1.25, 0, 1); near = cv2.resize(near, (W, H), interpolation=cv2.INTER_CUBIC)[..., None]
         water = np.array([.74, .65, .53], np.float32) * (1 - near) + np.array([.82, .76, .66], np.float32) * near; o = land * a[..., None] + water * (1 - a[..., None])
         f = skia.Surface.MakeRasterN32Premul(W, H); c = f.getCanvas(); c.clear(0); c.concat(M); st = lambda col, w: skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, Color=col, StrokeWidth=w / sc, StrokeJoin=skia.Paint.kRound_Join, StrokeCap=skia.Paint.kRound_Cap)
@@ -72,7 +76,10 @@ class Atlas:
         c.restore()
         if kp: c.drawPath(kp, skia.Paint(AntiAlias=True, Color=skia.ColorSetARGB(255, 168, 194, 209))); c.drawPath(kp, st(skia.ColorSetARGB(110, 59, 92, 117), 0.9))
         c.drawPath(lp, st(skia.ColorSetARGB(150, 59, 92, 117), 1.1))
-        if lines is not None: c.save(); c.clipPath(lp, skia.ClipOp.kIntersect, True); c.drawPath(lines, st(skia.ColorSetARGB(165, 62, 50, 44), 1.7)); c.restore()
+        if len(mix) == 1 and mix[0][2] is not None: c.save(); c.clipPath(lp, skia.ClipOp.kIntersect, True); c.drawPath(mix[0][2], st(skia.ColorSetARGB(165, 62, 50, 44), 1.7)); c.restore()
+        elif len(mix) > 1:
+            k = np.zeros((H, W, 4), np.uint8); k[..., :3] = (44, 50, 62); k[..., 3] = np.clip(sum(w * mask(lambda c: (c.clipPath(lp, skia.ClipOp.kIntersect, True), c.drawPath(l, st(0xFF000000, 1.7)))) for w, _, l in mix) * 165, 0, 255); c.save(); c.resetMatrix(); c.drawImage(skia.Image.fromarray(k, colorType=skia.kBGRA_8888_ColorType), 0, 0); c.restore()
+        for col, p, whole, dk, al in fronts: c.save(); c.clipPath(lp, skia.ClipOp.kIntersect, True); c.clipPath(whole, skia.ClipOp.kIntersect, True); c.drawPath(p, st(skia.ColorSetARGB(round(200 * al), 52, 44, 48), 2.6)); c.restore()
         if over: over(c, M, sc)
         v = f.makeImageSnapshot().toarray(colorType=skia.kBGRA_8888_ColorType).astype(np.float32) / 255; al = v[..., 3:]; o = o * (1 - al) + v[..., :3] * al
         return np.clip(o * 255, 0, 255).astype(np.uint8), M

@@ -1,0 +1,175 @@
+# The fronts of the wars, as one smooth field each: for every spot, the day the army reached it and the day it left. The front on any moment is that field's
+# level line, so it moves on in one piece, never jumps, never leaves a knob, and starts at the border. The armies' columns lead along their real roads.
+#   python3 fronts.py 1812          -> $S/atlas/fronts/1812.npz (T_in, T_out, what limits them) and a check picture in $S/names
+import sys, os, json, math, datetime, numpy as np, cv2; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import atlas as at, prep_common as pc
+from scipy.ndimage import gaussian_filter as gf, distance_transform_edt as edt
+OUT = f'{at.D}/fronts'; ST = 2.0                                       # km a cell
+day = lambda s: (datetime.datetime.fromisoformat(s if 'T' in s else s + 'T12:00') - datetime.datetime(1970, 1, 1)).total_seconds() / 86400
+class Grid:
+    def __init__(s, w, so, e, n, area):
+        X, Y = pc.ll2(np.r_[np.linspace(w, e, 60), np.linspace(w, e, 60), np.full(60, w), np.full(60, e)], np.r_[np.full(60, so), np.full(60, n), np.linspace(so, n, 60), np.linspace(so, n, 60)], area); s.area = area
+        s.x0, s.y0 = X.min(), Y.min(); s.W, s.H = int((X.max() - X.min()) / ST) + 1, int((Y.max() - Y.min()) / ST) + 1
+    def px(s, P): P = np.asarray(P, float); x, y = pc.ll2(P[:, 0], P[:, 1], s.area); return np.stack([(x - s.x0) / ST, (y - s.y0) / ST], 1)
+    def fill(s, P): m = np.zeros((s.H, s.W), np.uint8); cv2.fillPoly(m, [np.round(s.px(P) * 16).astype(np.int32)], 1, cv2.LINE_8, 4); return m > 0
+def smin(a, b, k): m = np.minimum(a, b); return m - k * np.log1p(np.exp(-np.abs(a - b) / k))
+def smax(a, b, k): return -smin(-a, -b, k)
+def chaikin(p, n):
+    p = np.asarray(p, float)
+    for _ in range(n): q = np.empty((2 * len(p) - 2, 2)); q[::2] = .75 * p[:-1] + .25 * p[1:]; q[1::2] = .25 * p[:-1] + .75 * p[1:]; p = np.vstack([p[:1], q, p[-1:]])
+    return p
+def spread(T):                                                         # (a field carried on past where it is known, from the nearest known spot)
+    bad = ~np.isfinite(T); i = edt(bad, return_distances=False, return_indices=True); return T[tuple(i)]
+def between(K, seed=None):
+    """K: [(day, mask)], each holding the one before it -> the day each spot is taken, even between one shape and the next"""
+    T = np.full(K[0][1].shape, np.inf); T[K[0][1]] = K[0][0]
+    for (t0, A), (t1, B) in zip(K, K[1:]):
+        g = B & ~A
+        if not g.any(): continue
+        a = edt(~A) if A.any() else edt(~seed); b = edt(B); u = a / np.maximum(a + b, 1e-6); T = np.where(g & ~np.isfinite(T), t0 + u * (t1 - t0), T)
+    return T
+def column(G, P, D, W, lag, back=False):
+    """along the road P (cells) reached on the days D at its points: the day each spot beside it is taken, the sides after the head (or, going back, before the tail); W: half width in km"""
+    s = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]; k = np.arange(0, s[-1] + 1, 1.0); Q = np.stack([np.interp(k, s, P[:, i]) for i in (0, 1)], 1); d = np.interp(k, s, D); w = np.interp(k, s, W) / ST; n = 25; d = np.convolve(np.pad(d, n, 'edge'), np.hanning(2 * n + 1) / np.hanning(2 * n + 1).sum(), 'valid') if len(d) > 60 else d
+    T = np.full((G.H, G.W), -np.inf if back else np.inf)
+    for (x, y), t, r in zip(Q, d, w):
+        a, b, c, e = max(0, int(x - r)), min(G.W, int(x + r) + 2), max(0, int(y - r)), min(G.H, int(y + r) + 2)
+        if a >= b or c >= e: continue
+        u = ((np.arange(a, b) - x) ** 2 + ((np.arange(c, e) - y) ** 2)[:, None]) / r ** 2; L = np.where(u < .995, lag * u / np.maximum(1 - u, .005), np.inf); v = T[c:e, a:b]
+        T[c:e, a:b] = np.maximum(v, t - L) if back else np.minimum(v, t + L)
+    return T
+def years1812():
+    import rail
+    G = Grid(20, 51.3, 39.5, 58.3, 'east'); H = json.load(open('/home/user/shetachim/work/history/held_1812.json'))['keys']; sys.path.insert(0, at.D + '/../jw/design'); cw = os.getcwd(); os.chdir(at.D + '/../jw/design'); import front; aug = list(front.line([d for d in front.DEFS if d['held'] == 'Held by France'][0]).coords); os.chdir(cw); sys.path.pop(0)
+    N = {}
+    for d, k in H:                                                      # the land held, from known positions (held_1812.json): west of each edge
+        if 'same' in k: N[d] = N[k['same']]; continue
+        if 'tiny' in k: N[d] = G.fill(np.array([(17.0, k['tiny'][0][1])] + k['tiny'] + [(17.0, k['tiny'][-1][1])])) if k['tiny'] else np.zeros((G.H, G.W), bool); continue
+        e = chaikin(aug if isinstance(k['edge'], str) else k['edge'], 4); N[d] = G.fill(np.vstack([[(12, 58.8), (e[0][0], 58.8)], e, [(19, e[-1][1]), (19, 45), (12, 45)]]))
+    IN = [(day('1812-06-23T21:00'), N['1812-06-23'])]; OFF = []
+    for d, _ in H[1:]:
+        if d <= '1812-08-18': IN.append((day(d), IN[-1][1] | (N[d] if d > '1812-08-13' else edt(N[d]) > 7 / ST)))   # (7 km short of the edge until he is out of Liadi: the smoothing carries it on a little)
+    seed = np.zeros((G.H, G.W), bool); x, y = G.px([(23.94, 54.885)])[0].astype(int); seed[y, x] = True; LIM = IN[-1][1]
+    Tin = between(IN, seed); Tin = gf(spread(Tin), 9 / ST)
+    B = [(day(d if d != '1812-10-19' else '1812-10-20'), N[d] & LIM) for d, _ in H if d >= '1812-10-19']
+    for i in range(len(B) - 2, -1, -1): B[i] = (B[i][0], B[i][1] | B[i + 1][1])
+    Tout = -between([(-t, m) for t, m in B[::-1]], seed); Tout = gf(spread(np.where(LIM, Tout, np.inf)), 14 / ST)
+    inside = gf(np.where(LIM, edt(LIM), -edt(~LIM)) * ST, 10 / ST)
+    R = rail.Rail(at.D + '/../gare', '1812-06-01', (19, 51, 40, 59)); C = json.load(open(at.D + '/../jw/design/out/alter_rebbe_clip.json')); import film; film.at.Atlas = lambda a: None; film.Film.plan = lambda s: None; F = film.Film('alter_rebbe'); g = C['legs']
+    his = F.path[(F.pd >= g[18]['d0'] - 1e-6) & (F.pd <= g[23]['d1'])]; lo, la = pc.tr('east')[1].transform(his[:, 0] * 1000, -his[:, 1] * 1000); his = np.stack([lo, la], 1); msk = int(np.argmin(rail.km(his, np.array([37.62, 55.75])))); his = his[:msk + 1]
+    road = lambda *q: np.concatenate([R.ride([a, b])[0] for a, b in zip(q, q[1:])])
+    def dated(P, K): i = [int(np.argmin(rail.km(P, np.array(q[:2])))) for q in K]; s = np.r_[0, np.cumsum(rail.km(P[1:], P[:-1]))]; return s, i
+    Vi, Ko, Mi, Bo, Mo, Or = (25.28, 54.687), (23.9, 54.89), (27.56, 53.9), (28.5, 54.23), (30.34, 53.9), (30.42, 54.51); Be, Vt, Gl, Sm = (29.46, 55.05), (30.2, 55.19), (27.69, 55.14), (32.05, 54.78)
+    COLS = [([Ko, Vi, Gl, Be, Vt], [(*Ko, '1812-06-23T22:00'), (*Vi, '1812-06-28'), (*Gl, '1812-07-17'), (*Be, '1812-07-24'), (*Vt, '1812-07-28')]), ([Vi, Mi, Bo, Or], [(*Vi, '1812-06-28'), (*Mi, '1812-07-08'), (*Bo, '1812-07-13'), (*Or, '1812-07-21')]), ([Bo, Mo], [(*Bo, '1812-07-13'), (*Mo, '1812-07-20')])]
+    Tc = np.full_like(Tin, np.inf); lines = []
+    for st, K in COLS:
+        P = road(*st); s, i = dated(P, K); lines.append(P); Tc = np.minimum(Tc, column(G, G.px(P), np.interp(s, s[i], [day(k[2]) for k in K]), np.interp(s[-1] - s, [0, 90], [13., 46.]), 3.0))   # (narrow at its head, so it does not reach past the town it took)
+    # the road to Moscow: the very road he fled by
+    P = np.concatenate([road(Or, tuple(his[0])), his]); GO = [(*Or, '1812-07-26'), (31.0, 54.6, '1812-08-12'), (31.2, 54.6, '1812-08-13T18:00'), (31.43, 54.56, '1812-08-14T16:00'), (*Sm, '1812-08-17T18:00'), (33.3, 54.91, '1812-08-25'), (34.3, 55.21, '1812-08-29'), (35.0, 55.55, '1812-09-01'), (35.82, 55.52, '1812-09-06'), (36.03, 55.5, '1812-09-09'), (37.62, 55.75, '1812-09-14')]
+    BACK = [(37.62, 55.75, '1812-10-19T18:00'), (36.03, 55.5, '1812-10-29'), (35.82, 55.52, '1812-10-30'), (35.0, 55.55, '1812-11-01'), (34.3, 55.21, '1812-11-03'), (33.3, 54.91, '1812-11-07'), (*Sm, '1812-11-15'), (31.43, 54.56, '1812-11-18'), (31.2, 54.6, '1812-11-19'), (*Or, '1812-11-21')]
+    s, i = dated(P, GO); w = np.interp(s, s[[i[0], i[2], i[4], i[5], i[6], i[7], i[9], i[10] - 1 - np.searchsorted((s[-1] - s)[::-1], 18), i[10]]], [13, 24, 38, 32, 24, 18, 15, 13, 24]); Tm = column(G, G.px(P), np.interp(s, s[i], [day(k[2]) for k in GO]), w, 5.5)
+    _, j = dated(P, BACK[::-1]); Tb = column(G, G.px(P), np.interp(s, s[j], [day(k[2]) for k in BACK[::-1]]), np.minimum(w, 24), 5.0, True); lines.append(P)
+    return G, dict(Tin=Tin, Tout=Tout, inside=inside, Tc=Tc, Tm=Tm, Tb=Tb), lines
+def held1812(Z, t):
+    """how far inside the land held at a time (days; above 0: held)"""
+    big = lambda T, v: np.where(np.isfinite(T), T, v); lim = np.clip(Z['inside'] / 6, -40, 40); a = smax(t - Z['Tin'] - 1.3, np.clip(t - big(Z['Tc'], 1e6), -60, 60), .5)
+    a = smin(a, lim, .6); a = smin(a, Z['Tout'] - t, .6); m = np.clip(t - big(Z['Tm'], 1e6), -60, 60); m = smin(m, np.clip(big(Z['Tb'], -1e6) - t, -60, 60), .5); return gf(np.clip(smax(a, m, .8), -6, 6), 7 / ST)
+
+def rings(phi, G, up=2):
+    """the land where phi > 0, as smooth outlines in the map's km"""
+    from skimage.measure import find_contours
+    q = np.pad(phi, 1, constant_values=-9.); return [np.stack([(c[:, 1] - 1) * ST + G.x0, (c[:, 0] - 1) * ST + G.y0], 1) for c in find_contours(q, 0.0) if len(c) > 12]
+def zone(G, name, frame):
+    """the owner film's day-by-day maps (zones*.bin, made for the old map) on this grid: who holds each spot on the first day, who after, and the day it changes"""
+    D = at.D + '/../jw/design/'; from pyproj import Transformer; S = {s['name']: s for s in json.load(open(D + 'frames.json'))}[frame]; z = json.load(open(D + f'out/{name}.json')); b = open(D + f'out/{name}.bin', 'rb').read(); W, H, R, last = np.frombuffer(b, np.int32, 4); n = int(W) * int(H); R = R / 1000
+    s0 = np.frombuffer(b, np.uint8, n, 16).reshape(H, W); t = np.frombuffer(b, np.uint16, 3 * n, 16 + n).reshape(3, H, W); v = np.frombuffer(b, np.uint8, 3 * n, 16 + 7 * n).reshape(3, H, W)
+    xx, yy = np.meshgrid(np.arange(G.W) * ST + G.x0, np.arange(G.H) * ST + G.y0); lo, la = pc.tr(G.area)[1].transform(xx * 1000, -yy * 1000); T = Transformer.from_crs('EPSG:4326', S['proj'], always_xy=True); xc, yc = T.transform(*S['center']); k = S['k'] / 1000; x, y = T.transform(lo, la); off = z.get('off', [0, 0])
+    X = np.round((S['W'] / 2 + (x - xc) * k - off[0]) * R).astype(int); Y = np.round((S['H'] / 2 - (y - yc) * k - off[1]) * R).astype(int); ok = (X >= 0) & (X < W) & (Y >= 0) & (Y < H); X, Y = X.clip(0, W - 1), Y.clip(0, H - 1); d0 = day(z['day0']) - .5
+    g = lambda a, o: np.where(ok, a[Y, X], o); return g(s0, 255), [(np.where(g(t[i], 0) > 0, d0 + g(t[i], 0) / 100., np.inf), g(v[i], 255)) for i in range(3)], ok
+def land(G, day_, *names):                                              # countries of a day as a mask
+    import pickle; D = f'{at.D}/{G.area}/states/'; n = next(k for a, b, k in json.load(open(D + 'states.json')) if a <= day_ < b); o = pickle.load(open(D + n + '.pkl', 'rb'))['fills'][{'east': 2.6, 'west': 3.2}[G.area]]; m = np.zeros((G.H, G.W), np.uint8)
+    for k, g in o:
+        if k in names:
+            for p in g:
+                for r in ([p] if not isinstance(p[0][0], (list, tuple, np.ndarray)) else p[:1]): cv2.fillPoly(m, [np.round((np.asarray(r, float)[:, :2] - (G.x0, G.y0)) / ST * 16).astype(np.int32)], 1, cv2.LINE_8, 4)
+    return m > 0
+def smooth(T, r, M=None):                                              # a field of days, evened out over r km; never-taken land pushes its edge the way a wall does
+    return gf(spread(T), r / ST)
+def whole(m, r):                                                       # a held area without its slivers and stray bits (thinner than 2r km)
+    k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * int(r / ST) + 1,) * 2); q = cv2.morphologyEx(np.pad(m.astype(np.uint8), 40, 'edge'), cv2.MORPH_OPEN, k)[40:-40, 40:-40]; _, l, st, _ = cv2.connectedComponentsWithStats(q); big = np.r_[False, st[1:, 4] * ST * ST > 6000]; l = big[l]; return m & (edt(~l) * ST < 1.2 * r)
+def years1915():
+    G = Grid(17, 46.5, 30.5, 58.8, 'east'); TR = {f['properties']['date']: f['geometry'] for f in json.load(open(at.D + '/../jw/film/front_1915_days.geojson'))['features']}
+    def trace(d):
+        g = TR[min(TR, key=lambda k: abs(day(k) - day(d)))]; m = np.zeros((G.H, G.W), np.uint8)
+        for p in (g['coordinates'] if g['type'] == 'MultiPolygon' else [g['coordinates']]): cv2.fillPoly(m, [np.round(G.px(r) * 16).astype(np.int32) for r in p], 1, cv2.LINE_8, 4)
+        return gf(m.astype(float), 8 / ST) > .5
+    RU, AH, DE = (land(G, '1914-08-01', n) for n in ('Russian Empire', 'Austria', 'Germany')); s0, ch, ok = zone(G, 'zones1915', 'w1915'); T1, v1 = ch[0]; tip = G.fill([(21, 57.3), (21, 57.95), (22.9, 57.9), (23.25, 57.2)]) & RU & ~((s0 == 1) | (s0 == 2)) & ~(np.isfinite(T1)); v1 = np.where(tip, 1, v1); T1 = np.where(tip, day('1915-07-19'), T1); own = np.where(np.isfinite(T1), v1, s0); FIN = (own == 1) | (own == 2)
+    out = ~RU & ~AH & ~DE; W0 = whole(trace('1915-04-26') & RU, 14);  H0 = (s0 == 1) | (s0 == 2); T1 = np.where(H0, day('1915-07-10'), T1); H0 = whole(H0, 12); near = edt(~(DE | AH)) * ST
+    E = DE | AH; NO = np.arange(G.H)[:, None] < G.px([(22.5, 55.2)])[0, 1]; T = between([(day('1914-08-03'), E), (day('1914-12-18'), E | W0), (day('1915-04-28'), E | W0), (day('1915-05-14'), E | W0 | (H0 & NO)), (day('1915-07-09'), E | W0 | H0)]); T = np.where(np.isfinite(T), T, np.where(FIN, T1, np.inf)); T = np.where((FIN | W0) & RU, T, np.inf)
+    lim = np.where(FIN | W0, 1, np.where(RU & (own == 0), -1, 0)); a, b = edt(lim != 1), edt(lim != -1); inside = gf((b - a) * ST, 7 / ST)               # (past the borders the front runs on, so it always meets them)
+    A = own == 2; B = own == 1; part = gf((edt(~B) - edt(~A)) * ST, 7 / ST)                                                          # above 0: Austria's part
+    # Galicia: the Russians in it from August 1914, pushed out from May 1915
+    G0 = AH & ~trace('1915-04-26'); G0 = (gf(G0.astype(float), 6 / ST) > .5).astype(np.uint8); _, q, st, _ = cv2.connectedComponentsWithStats(G0); G0 = q == 1 + np.argmax(st[1:, 4]); dr = edt(~RU) * ST; Ri = between([(day('1914-08-20'), G0 & (dr < 4)), (day('1914-09-05'), G0 & (dr < 115)), (day('1914-11-28'), G0)], RU)
+    K = [(day(d), AH & ~trace(d)) for d in ('1915-05-01', '1915-05-12', '1915-05-22', '1915-06-04', '1915-06-14', '1915-06-22', '1915-07-01', '1915-08-26', '1915-09-10', '1915-10-06')]
+    for i in range(len(K) - 2, -1, -1): K[i] = (K[i][0], K[i][1] | K[i + 1][1])
+    Ro = -between([(-t, m) for t, m in K[::-1]], RU); Ro = np.where(K[-1][1], day('1918-02-19'), Ro); q = np.where(G0 & np.isfinite(Ro), np.minimum(Ro, day('1915-10-02')), np.inf); T = np.where((edt(~G0) * ST < 34) & np.isfinite(T), np.maximum(T, gf(spread(q), 6 / ST) + 1.5), T); ing = gf(np.where(G0, 1, np.where(AH, -1, 0)).astype(float), 8 / ST); a, b = edt(~G0), edt(~(AH & ~G0)); ing = gf((b - a) * ST, 8 / ST)
+    return G, dict(Tin=smooth(T, 9), inside=inside, part=part, Rin=smooth(Ri, 9), Rout=smooth(np.where(np.isfinite(Ro), Ro, np.inf), 9), ing=ing), []
+def held1915(Z, t):
+    lim = np.clip(Z['inside'] / 5, -60, 60); c = gf(np.clip(smin(t - Z['Tin'], lim, .8), -8, 8), 5 / ST); au = np.minimum(c, np.clip(Z['part'] / 2, -8, 8)); r = gf(np.clip(smin(smin(t - Z['Rin'], Z['Rout'] - t, .8), np.clip(Z['ing'] / 5, -60, 60), .8), -8, 8), 5 / ST)
+    return [(c, 'Germany', 'Russian Empire'), (au, 'Austria', 'Russian Empire'), (r, 'Russia', 'Austria')]
+def sd(m): return (edt(m) - edt(~m)) * ST                              # km inside (above 0) or outside a shape
+def years1939():
+    G = Grid(13.8, 47.6, 29.2, 56.2, 'west'); PL = land(G, '1939-08-30', 'Poland'); SU = land(G, '1939-10-07', 'Soviet'); s0, ch, ok = zone(G, 'zones1939_d', 'w1939pl'); end = day('1939-10-05T12:00'); g = lambda v: np.isin(v, (1, 3, 6)); r = lambda v: np.isin(v, (2, 4, 5))
+    T = np.full(PL.shape, np.inf); Si = T.copy(); So = T.copy(); cur = s0
+    for t, v in ch:
+        t = np.where(np.isfinite(t), np.minimum(t, end - .3), np.inf); f = np.isfinite(t) & (v != 255) & (v != cur); T = np.where(f & (g(v) | r(v)), np.minimum(T, t), T); Si = np.where(f & r(v), np.minimum(Si, t), Si); So = np.where(f & r(cur) & ~r(v), t, np.where(f & r(v), np.inf, So)); cur = np.where(f, v, cur)
+    i = edt(~(PL & np.isfinite(T)), return_distances=False, return_indices=True); i = tuple(np.where(np.isfinite(T), np.indices(T.shape)[k], i[k]) for k in (0, 1)); T, Si, So = T[i], Si[i], So[i]   # (spots the old map did not cover: as the nearest that it did)
+    miss = PL & SU & ~np.isfinite(Si) & (edt(~(np.isfinite(Si) & SU & PL)) * ST < 60) & (edt(~(PL & ~SU)) * ST > 25); j = edt(~(PL & np.isfinite(Si)), return_distances=False, return_indices=True); Si = np.where(miss, Si[tuple(j)], Si); T = np.where(miss, np.minimum(T, Si), T)
+    T = np.where(PL, T, np.inf); Si = np.where(PL, Si, np.inf); never = PL & ~np.isfinite(Si); d = sd(SU & PL)
+    # the Soviet side at its furthest, and its going back to the line agreed on 28 September
+    reach = PL & np.isfinite(Si); lim = gf(np.minimum(sd(reach | ~PL & (edt(~(SU & PL)) < edt(~(PL & ~SU)))), 60), 7 / ST); So = np.where(np.isfinite(So), So, np.inf); So = np.where(reach & ~SU & ~np.isfinite(So), end - 1, So); Q = smooth(np.where(SU, np.inf, So), 8)
+    return G, dict(Tin=smooth(T, 9), Sin=smooth(Si, 9), Sout=np.where(d > 0, np.maximum(Q, end + d * .1), np.minimum(Q, end + d * .1 + 0.0)), reach=lim, line=d), []
+def held1939(Z, t):
+    end = day('1939-10-05T12:00'); k = np.clip((end - t) / 3., 0, 1); any_ = gf(np.clip(t - Z['Tin'], -8, 8), 5 / ST); r = gf(np.clip(smin(smin(t - Z['Sin'], np.clip(Z['Sout'] - t, -60, 60), .6), np.clip(Z['reach'] / 6, -60, 60), .6), -8, 8), 5 / ST)
+    if k < 1: r = np.where(t - Z['Sin'] > 0, r * k + np.clip(Z['line'] / 4, -8, 8) * (1 - k), r)
+    return [(any_, 'Germany', 'Poland'), (np.minimum(any_ + .5, r), 'Soviet Union', 'Poland')]
+class Front:
+    """one front in a clip: its outlines on every frame, and an even pace (the ground changing hands a frame changes gently, the front's own clock running a little before or behind the date)"""
+    TINT = {'France': '#9fb4ea', 'Germany': '#a9bfe6', 'Austria': '#ecd08a', 'Russia': '#b9d2ac', 'Soviet Union': '#e0a9a4'}
+    WARS = {'1812': dict(make=years1812, held=lambda Z, t: [(held1812(Z, t), 'France', 'Russian Empire')], on='1812-07-05', ends=('1812-06-23T21:00', '1812-12-28')),
+            '1939': dict(make=years1939, held=held1939, on='1939-08-30', ends=('1939-08-31T20:00', '1939-10-05T12:00'), dark=.45, tint={'Germany': '#c9d7ec', 'Soviet Union': '#b9d2ac'}),
+            '1915': dict(make=years1915, held=held1915, on='1914-08-01', ends=('1914-08-01', '1915-10-20'), stay=True)}
+    def __init__(s, name, dates):
+        z = np.load(f'{OUT}/{name}.npz'); s.Z = {k: z[k].astype(np.float64) for k in z.files if k not in ('grid', 'area')}; s.w = w = s.WARS[name]; x0, y0, _ = z['grid']; H, W = next(iter(s.Z.values())).shape; s.on = w['on']
+        class g: pass
+        s.G = g; g.x0, g.y0, g.W, g.H, g.area = x0, y0, W, H, str(z['area'])
+        t = dates / 86400000.; s.a, s.b = a, b = day(w['ends'][0]), day(w['ends'][1]); n = int((b - a) / max(.25, (b - a) / 700)); h = np.linspace(a, b, n); L = {}
+        def shape(q): return [np.where(L.setdefault(c, land(g, w['on'], c)), p > 0, False) for p, _, c in w['held'](s.Z, q)]
+        P, last = [0.], shape(h[0])
+        for q in h[1:]: m = shape(q); P.append(P[-1] + sum(int((u ^ v).sum()) for u, v in zip(m, last))); last = m
+        P = np.array(P); P = P + (h - a) / (b - a) * P[-1] * 2e-3; s.t = t.copy(); i = np.nonzero((t > a - 1) & (t < b + 1))[0]
+        if len(i):
+            from scipy.ndimage import gaussian_filter1d as g1
+            lo, hi = max(0, i[0] - 120), min(len(t), i[-1] + 120); sm = g1(np.interp(t[lo:hi], h, P), 26, mode='nearest'); s.t[lo:hi] = np.where(sm <= P[-1] * 1e-6, t[lo:hi], np.where(sm >= P[-1] * (1 - 1e-6), np.maximum(t[lo:hi], b), np.interp(sm, P, h)))
+        s.h, s.P = h, P; s.last = int(np.searchsorted(s.t, b))              # (the frame it is all over; then it gives way to the borders drawn on the map)
+    def at(s, f):
+        t = s.t[f]
+        if t < s.a - .5 or (t > s.b and not s.w.get('stay') and f > s.last + 45): return []
+        import skia; o = []; a = 1 if s.w.get('stay') else min(1, max(0, (s.last + 45 - f) / 45))
+        for phi, who, over in s.w['held'](s.Z, min(t, s.b)):
+            p = skia.Path(); p.setFillType(skia.PathFillType.kEvenOdd)
+            for r in rings(phi, s.G): p.addPoly([skia.Point(float(x), float(y)) for x, y in r], True)
+            o.append((s.w.get('tint', s.TINT)[who], p, over, s.w.get('dark', .62), a))
+        return o
+if __name__ == '__main__':
+    os.makedirs(OUT, exist_ok=True); n = sys.argv[1]; w = Front.WARS[n]; G, Z, L = w['make'](); np.savez_compressed(f'{OUT}/{n}.npz', grid=np.array([G.x0, G.y0, ST]), area=G.area, **{k: v.astype(np.float32) for k, v in Z.items()}); I = []; a, b = day(w['ends'][0]), day(w['ends'][1]); lm = {}
+    for q in [day(d) for d in sys.argv[2:]] or np.linspace(a, b, 24):
+        m = np.full((G.H, G.W, 3), 255, np.uint8)
+        for phi, who, over in w['held'](Z, q):
+            c = lm.setdefault(over, land(G, w['on'], over)); h = w.get('tint', Front.TINT)[who]; m[(phi > 0) & c] = [int(h[i:i + 2], 16) for i in (5, 3, 1)]; e = np.zeros((G.H, G.W), np.uint8)
+            for r in rings(phi, G): cv2.polylines(e, [np.round((r - (G.x0, G.y0)) / ST * 16).astype(np.int32)], True, 255, 1, cv2.LINE_AA, 4)
+            m = (m * (1 - (e * c / 255.)[..., None])).astype(np.uint8)
+        for c in lm.values(): m[cv2.morphologyEx(c.astype(np.uint8), cv2.MORPH_GRADIENT, np.ones((2, 2), np.uint8)) > 0] = (90, 90, 200)
+        for P in L: cv2.polylines(m, [np.round(G.px(P) * 16).astype(np.int32)], False, (60, 60, 200), 1, cv2.LINE_AA, 4)
+        cv2.putText(m, str(np.datetime64(int(q * 864e5), 'ms'))[:10], (8, 30), 0, 1, (0, 0, 0), 2); I.append(m)
+    k = 6; I += [np.full_like(I[0], 255)] * (-len(I) % k); cv2.imwrite(at.D + f'/../names/f{n}.jpg', cv2.resize(np.vstack([np.hstack(I[i:i + k]) for i in range(0, len(I), k)]), None, fx=.6, fy=.6, interpolation=cv2.INTER_AREA)); print('DONE', G.W, G.H)
