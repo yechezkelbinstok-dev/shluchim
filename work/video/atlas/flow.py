@@ -12,11 +12,24 @@ ALL = ['Red'] + WHO; HERE = os.path.dirname(os.path.abspath(__file__))
 W_ = None; SOFT = 45.                                                      # km: how much the day a place is taken is evened out against its neighbours (no town falls as an island far behind the lines)
 def war():
     w = civil.War(); w.F = [(a, gf(T, SOFT / ST) if np.ptp(T) else T, I, b) for a, T, I, b in w.F]; return w
+SMALLS = ('Lithuania', 'Latvia', 'Estonia'); O_ = {}
+def own(w):
+    if w not in O_: G = civil.Grid(); O_[w] = civil.mask(G, w, '1921-04-10') | ~civil.mask(G, 'Soviet', '1917-12-06')
+    return O_[w]
+def rostov():
+    """30 km round Taganrog, Rostov and Bataisk, but not by Novocherkassk, which the Cossacks had"""
+    if 'R' not in O_:
+        G = civil.Grid(); y, x = np.mgrid[:G.H, :G.W]; q = {n: G.px([civil.TOWN[n]])[0] for n in ('Taganrog', 'Rostov', 'Bataisk', 'Novocherkassk')}; d = lambda c: np.hypot(x - c[0], y - c[1]) * ST
+        O_['R'] = np.minimum.reduce([d(q['Taganrog'] * (1 - u) + q['Rostov'] * u) for u in np.linspace(0, 1, 9)] + [d(q['Bataisk'])]) < 30; O_['R'] &= d(q['Rostov']) < d(q['Novocherkassk']) * 1.5
+    return O_['R']
 def who(t):
     """who holds each spot (8 km a cell) on a day; what is only a sliver goes to its neighbour"""
     global W_
     W_ = W_ or war(); h = W_.held(t); m = np.zeros(h['Germany'].shape, np.int8)
-    for i, w in enumerate(WHO): m[h[w] > 0] = i + 1
+    for i, w in enumerate(WHO):
+        if w in SMALLS: h[w] = np.where(own(w), h[w], -8)                # (Lithuania, Latvia and Estonia only inside their own borders: Lithuania had Vilna in 1919 here, over Poland, and the map cut it off there, so it stayed red)
+        m[h[w] > 0] = i + 1
+    if civil.day('1918-05-08') <= t < civil.day('1918-11-28'): m[rostov() & np.isin(m, (0, 1 + WHO.index('White')))] = 1 + WHO.index('Germany')     # (the Germans in Rostov, with enough land round it to see: the line ran on the dot itself, while the caption tells of them)
     m = m[::2, ::2].copy(); bad = np.zeros(m.shape, bool)
     for i in np.unique(m):
         if i == 0: continue
