@@ -536,3 +536,6 @@ The drawing of the new Part 3 copy was stopped at 16:29 UTC (a quarter done): th
      231: right. It has a name in the new names plan, on from before he comes; to be seen on the moving picture.
 232. (with a photo, Part 2a, the train through Sinai, a small white break in the line circled) "And why is that fold in the Sinai still there"
 233. "and do we really need to zoom and have that zoomed in journey to Israel?"
+     What was found: 232: right, note 37 again and not cured. Each stretch of the ride is drawn by itself with its light edge, so the edge of the next stretch lies over the red end of the one before: a white nick wherever two stretches meet (El Arish, Kantara, everywhere). To do: all light edges first, then all the red, one line for the whole trip, in every clip; then looked for on the moving picture at every meeting point.
+     233: no, it is not needed: from Alexandria to Yerushalayim the film takes 19 s (film frames 1573 to 2700), most of it close up on empty sand. To do: the whole ride from a view that holds Egypt and Eretz Yisroel together, in one go, and near only as he comes to Yerushalayim; the same for the way back (frames 5977 to 7010, 17 s).
+234. (Part 2a, Egypt) "Why did you get rid of like the nile delta and I wonder if you did other stuff as well"
