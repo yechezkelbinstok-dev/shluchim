@@ -1,6 +1,6 @@
 # His ways as flowing curves (the owner, notes 165, 228, 236, 238: "not smooth", "turny bumpy"): the same roads and railways through the same towns, but every little kink taken out, as much as the eye can see at the distance the camera
 # has when he rides there. Each ride is one curve from the town he starts in to the town he comes to; it still goes through every town of the map it went through; two rides on the same road lie on the same curve; it does not run into the sea.
-import numpy as np
+import os, pickle, numpy as np, cv2
 from scipy.spatial import cKDTree
 SMOOTH = 34.                                                              # how much of the way is smoothed together, in pixels of the picture (one standard deviation)
 hyp = lambda v: np.hypot(v[..., 0], v[..., 1])
@@ -19,7 +19,7 @@ def curve(P, sg_km, towns=(), sea=None, tight=1.):
     Y = blur(blur(X, sg), sg * .5); T = cKDTree(X); fix = []
     for t in towns:                                                    # (a town the old way touched: the new one is drawn over to it, gently, over some three widths of the smoothing)
         r, i = T.query(t)
-        if r < 6. and 3 * h < u[i] < L - 3 * h: fix.append((i, np.asarray(t, float) if r < 3. else X[i]))
+        if r < min(6., .5 * sg[i] * h) and 3 * h < u[i] < L - 3 * h: fix.append((i, np.asarray(t, float)))
     for _ in range(6):
         for i, t in fix: w = np.exp(-.5 * ((np.arange(len(Y)) - i) / (1.15 * sg[i])) ** 2) * np.minimum(1, np.minimum(np.arange(len(Y)), np.arange(len(Y))[::-1]) / max(1., min(i, len(Y) - 1 - i, 2 * sg[i]))); Y = Y + np.outer(w, t - Y[i])
     if sea is not None:                                                 # (never out over the water where the road was on land: there less smoothing, till it is on land again)
@@ -34,3 +34,83 @@ def curve(P, sg_km, towns=(), sea=None, tight=1.):
 def turns(P, sc, over=28., px=26.):
     """how many sharp turns the eye sees: more than `over` degrees within `px` pixels, in this many seconds of riding"""
     Q, u = even(np.asarray(P, float) * sc, 2.); n = int(px / 2); d = Q[n:] - Q[:-n]; a = np.unwrap(np.arctan2(d[:, 1], d[:, 0])); t = np.abs(a[n:] - a[:-n]) > np.radians(over); return int((np.diff(np.r_[0, t.astype(int)]) == 1).sum()), u[-1] / 240
+
+_L = {}
+def land(area, box, more=0.):
+    """is a point on land? (the coast at its finest, on a small picture of the box round the ride)"""
+    import atlas as at
+    if area not in _L: q = pickle.load(open(f'{at.D}/{area}/land.pkl', 'rb')); v = q[max(q)] if area == 'east' else q[sorted(q)[-2] if len(q) > 1 else max(q)]; _L[area] = [(np.asarray(r[0]).min(0), np.asarray(r[0]).max(0), r) for r in v]
+    (x0, y0), (x1, y1) = box; k = 2400 / max(x1 - x0, y1 - y0); k = min(k, 4.); im = np.zeros((int((y1 - y0) * k) + 2, int((x1 - x0) * k) + 2), np.uint8)
+    for a, b, r in _L[area]:
+        if a[0] < x1 and b[0] > x0 and a[1] < y1 and b[1] > y0 and max(b - a) * k > 1: cv2.fillPoly(im, [np.round((np.asarray(q, float) - (x0, y0)) * k * 16).astype(np.int32) for q in r], 1, lineType=8, shift=4)
+    im = cv2.dilate(im, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * int(more * k + 1) + 1,) * 2))
+    return lambda P: im[np.clip(((P[:, 1] - y0) * k).astype(int), 0, im.shape[0] - 1), np.clip(((P[:, 0] - x0) * k).astype(int), 0, im.shape[1] - 1)] > 0
+KIND = {'sea': 'sea', 'air': 'air'}
+def groups(s):
+    """the rides: legs one after another with no stop between them (he only passes the place) are one ride"""
+    G = s.C['legs']; o = []
+    for k, g in enumerate(G):
+        if g['mode'] == 'stay' or g['d1'] - g['d0'] < 1e-6: continue
+        stop = (np.abs(s.dist - g['d0']) < .3).sum() > 14
+        if not stop and k: m = np.searchsorted(s.pd, g['d0']); A, B = s.path[max(0, m - 400):m][::-1], s.path[m:m + 400]; stop = len(A) > 3 and len(B) > 3 and hyp(A[np.argmin(np.abs(hyp(A - A[0]) - 25))] - B[np.argmin(np.abs(hyp(B - B[0]) - 25))]) < 12      # (back by the way he came: the town where he turns is an end)
+        if o and o[-1][-1] == k - 1 and not stop and KIND.get(G[k - 1]['mode'], 'land') == KIND.get(g['mode'], 'land') and G[k - 1].get('col') == g.get('col'): o[-1].append(k)
+        else: o.append([k])
+    return o
+def sway(Y, sc, T):
+    """an old wagon road: the atlas of the 1820s has it as a few straight pieces, so gentle bends, some three or four pixels to either side (the road is not known closer than that); note 165"""
+    u = along(Y) * sc; L = u[-1]; h = u[1] - u[0]; d = np.gradient(Y, axis=0); N = np.stack([-d[:, 1], d[:, 0]], 1) / np.maximum(1e-9, hyp(d))[:, None]; q = abs(float(Y[0].sum() * 7.13 + Y[-1].sum() * 3.71)) % 6.28
+    a = 2.9 * np.sin(u / 118 * 6.283 + q) + 1.9 * np.sin(u / 67 * 6.283 + 2.3 * q + 1); r = cKDTree(np.asarray(T, float)).query(Y)[0] * sc if len(T) else np.full(len(Y), 99.); k = np.clip(np.minimum(np.minimum(u, L - u), r) / 42, 0, 1); return Y + N * (a * k * k * (3 - 2 * k) / sc)[:, None]
+def film(s):
+    """every ride of a clip as a flowing curve (his, and the others')"""
+    G = s.C['legs']; T = np.array([t[1:3] for t in s.T], float); mem = []; seas = []; n = len(s.dist); new = {}
+    leg = lambda k: s.path[(s.pd >= G[k]['d0'] - 1e-6) & (s.pd <= G[k]['d1'] + 1e-6)]
+    PL = [(d, s.spot(p)) for p in s.C.get('places') or [] for d in p['visits']]
+    def ends(P, d0, d1):
+        """a ride begins and ends on the very dot of its town (note 198)"""
+        q = along(P); o = P.copy()
+        for d, i, u in ((d0, 0, q), (d1, -1, q[-1] - q)):
+            a, t = min(PL, key=lambda v: abs(v[0] - d), default=(9e9, None))
+            if abs(a - d) > 1.5 or hyp(t - P[i]) > 12: r = hyp(T - P[i]); j = int(r.argmin()); t = T[j] if r[j] < 2.5 else None
+            if t is not None: e = np.asarray(t, float) - P[i]; x = np.clip(1 - u / max(1., min(q[-1] * .5, 9 * hyp(e))), 0, 1); o += np.outer(x * x * (3 - 2 * x), e)
+        return o
+    def one(P, sg, kind, fix, road=False):
+        box = P.min(0) - 60, P.max(0) + 60; on = land(s.area, box, min(sg) * .3 if kind == 'land' else 0) if kind != 'air' else None; bad = None if on is None else (lambda Q: ~on(Q)) if kind == 'land' else on
+        X, _ = even(P, max(.05, min(sg) / 14)); Y = curve(P, sg, fix, bad)
+        if road: Y = sway(Y, SMOOTH / np.mean(sg), fix)
+        if mem and kind == 'land':                                       # (a road he has already ridden: the very same line)
+            h = along(X)[1]; g = np.exp(np.interp(np.linspace(0, 1, len(X)), np.linspace(0, 1, len(sg)), np.log(sg))); k = max(3, int(g.mean() / h)); W = np.zeros(len(X)); D = np.zeros_like(X)
+            for A, B, H in mem:                                           # (the longest ride first: what one already gave is not taken again from another)
+                r, i = cKDTree(A).query(X); m = (r < 1.6) & (np.abs(np.log(H[i] / g)) < .95); m = np.convolve(np.pad(m.astype(float), 6, 'edge'), np.ones(13) / 13, 'valid') > .6; e = np.diff(np.r_[0, m.astype(int), 0]); f = np.arange(len(X))
+                for a, b in zip(np.nonzero(e == 1)[0], np.nonzero(e == -1)[0]):
+                    whole = a < k and b > len(X) - k
+                    if b - a < (4 * k if not whole else 0): continue
+                    lo = 1 if a < k else np.clip((f - a) / (3. * k), 0, 1); hi = 1 if b > len(X) - k else np.clip((b - f) / (3. * k), 0, 1); w = np.minimum(lo, hi) * ((f >= a - k) & (f < b + k)); w = w * w * (3 - 2 * w); w = w * (1 - W); d = B[i] - Y; d = np.stack([np.interp(f, f[a:b], d[a:b, j]) for j in (0, 1)], 1); D += d * w[:, None]; W += w
+            if W.max() > .5: D = blur(D, np.full(len(X), .3 * k)); D *= np.minimum(1, np.minimum(np.arange(len(X)), np.arange(len(X))[::-1]) / 4.)[:, None]; Y = Y + D
+        if kind == 'land': mem.append((X, Y, np.exp(np.interp(np.linspace(0, 1, len(X)), np.linspace(0, 1, len(sg)), np.log(sg)))))
+        return Y
+    R = []
+    for q in groups(s):
+        P = np.vstack([leg(k) for k in q]); d0, d1 = G[q[0]]['d0'], G[q[-1]]['d1']; f = np.clip(np.searchsorted(s.dist, np.linspace(d0, d1, 9)), 0, n - 1); R.append((q, ends(P, d0, d1), SMOOTH / s.sc[f] * (.62 if G[q[0]]['mode'] in ('wagon', 'road') and along(P)[-1] * s.sc[f].mean() < 420 else 1)))
+    for q, P, sg in sorted(R, key=lambda r: -along(r[1])[-1]):
+        kind = KIND.get(G[q[0]]['mode'], 'land')
+        if kind == 'air' and s.clip == 'paris': continue                  # (the flight of 1947: great circles between its halts)
+        V = {round(d, 1) for p in s.C.get('places') or [] for d in p['visits']}; J = [leg(k)[-1] for k in q[:-1]]; Y = one(P, sg, kind, list(T) if kind == 'land' else [j for j, k in zip(J, q) if round(G[k]['d1'], 1) in V], G[q[0]]['mode'] in ('wagon', 'road'))
+        if kind == 'sea':                                                 # (there and back over the same sea: one line)
+            z = next((z for z in seas if hyp(z[0] - Y[-1]) < 15 and hyp(z[-1] - Y[0]) < 15), None)
+            if z is not None: Y = even(z[::-1], along(z)[-1] / (len(Y) - 1))[0]; [G[k].update(back=1) for k in q]
+            seas.append(Y)
+        c = along(Y); w = np.cumsum([along(leg(k))[-1] for k in q]); at = [0, *[int(round(v / w[-1] * (len(Y) - 1))) for v in w[:-1]], len(Y) - 1]
+        # the way's own measure: even all along it, but a town he is known to be in on a day keeps its place
+        mark = [(0, G[q[0]]['d0'])] + [(c[a], G[k]['d1']) for a, k in zip(at[1:-1], q[:-1]) if round(G[k]['d1'], 1) in V] + [(c[-1], G[q[-1]]['d1'])]; od = np.interp(c, *zip(*mark))
+        for a, k0, k1 in zip(at[1:-1], q[:-1], q[1:]): G[k0]['d1'] = G[k1]['d0'] = float(od[a])
+        new[q[0]] = (Y, od); [new.setdefault(k, None) for k in q[1:]]
+    path, pd = [], []
+    for k in range(len(G)):
+        if k in new:
+            if new[k]: path.append(new[k][0]); pd.append(new[k][1])
+        else: m = (s.pd >= G[k]['d0'] - 1e-6) & (s.pd <= G[k]['d1'] + 1e-6); path.append(s.path[m]); pd.append(s.pd[m])
+    if path: s.path, s.pd = np.concatenate(path), np.concatenate(pd)
+    for o in s.C.get('others') or []:
+        for g in o['segs']:
+            if g['fb'] <= g['fa'] or len(g['pts']) < 2 or along(np.asarray(g['pts'], float))[-1] < 5: continue
+            f = np.clip(np.linspace(g['fa'], g['fb'], 9).astype(int), 0, n - 1); g['pts'] = one(np.asarray(g['pts'], float), SMOOTH / s.sc[f], 'land', T); g['cum'] = along(g['pts'])

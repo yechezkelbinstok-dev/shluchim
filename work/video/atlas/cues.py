@@ -34,7 +34,7 @@ def wedding(C):
     k = len(C['legs']); C['legs'] += [dict(d0=D, d1=D + L, mode='rail', trip=k), dict(d0=D + L, d1=D + 2 * L, mode='rail', trip=k + 1)]; next(p for p in C['places'] if p['name'] == 'Riga')['visits'].append(D + 2 * L)
     C['places'].append(dict(name='Warsaw', xy=W[0].tolist(), visits=[D + L], key=True, small=False, imp=len(C['places']), x=W[0][0], y=W[0][1]))
     to = [dict(G[0]), dict(fa=6066, fb=6126, pts=B[::-1].tolist())]; cp = lambda: [dict(g, pts=list(g['pts'])) for g in to]
-    C['others'][0]['segs'][0]['noline'] = True                         # (the Rebbe's ride up from Yekaterinoslav in October 1927 is his dot alone: with its line there were two red lines meeting in Leningrad, note 27)
+    v = C['others'][0]; v['segs'] = v['segs'][1:]; v['f0'] = v['segs'][0]['fa'] - 70; v['at'] = v['segs'][0]['pts'][0]      # (his ride up from Yekaterinoslav in October 1927 is not in the film: a dot moving without a word was not understood; he is first seen in Leningrad, as the caption comes that he follows to Riga; notes 27, 221)
     C['others'] = [C['others'][0], dict(o, segs=cp(), f1=6140), dict(o, segs=cp(), f0=6140, f1=6780, nodot=True), dict(o, segs=[dict(G[3])], f0=6780, at=G[3]['pts'][0])]
     d = np.array(F['date'], float); K = [(6018, d[6018]), (6066, ms('1928-11-08')), (6126, ms('1928-11-10')), (out, ms('1928-11-25T13:00')), (on, ms('1928-11-26T09:00')), (6232, ms('1928-11-27T01:00')), (6560, ms('1928-11-27T20:00')), (back, ms('1928-11-28T10:00')), (home, ms('1928-11-29T14:00')), (6712, ms('1928-12-20')), (6814, d[6814])]
     m = (f > 6018) & (f < 6814); d[m] = np.interp(f[m], *zip(*K)); F['date'] = d.astype(np.int64).tolist(); F['heve'] = [h for h in F.get('heve') or [] if h[1] <= 6018 or h[0] >= 6814]

@@ -120,8 +120,23 @@ def unhook(P, d, keep=None, ratio=.45, most=45.):
     return P, d
 def last(s):
     """what the next piece needs of this one: where his dot stands at its end"""
-    os.makedirs(f'{at.D}/last', exist_ok=True); n = len(s.date) - 1; g = next((g for g in reversed(s.C['legs']) if g['d0'] < s.dist[n]), {})
-    json.dump({'area': s.area, 'date': int(s.date[n]), 'dot': [float(v) for v in (s.at_d(s.dist[n])[0] if len(s.pd) > 1 else s.path[0])], 'col': g.get('col')}, open(f'{at.D}/last/{s.clip}.json', 'w'))
+    os.makedirs(f'{at.D}/last', exist_ok=True); n = len(s.date) - 1; c = s.dcol[n]
+    L = [(np.round(np.asarray(P, float)[flow_thin(P)], 2).tolist(), m, q, next(t['go'] for t in reversed(s.trip) if t['go'] + s.GO > n) - n - 1) for P, m, q, a in s.lines(n) if a > .01] if any(t['go'] + s.GO > n for t in s.trip) else []
+    json.dump({'area': s.area, 'date': int(s.date[n]), 'dot': [float(v) for v in (s.at_d(s.dist[n])[0] if len(s.pd) > 1 else s.path[0])], 'col': '#%02x%02x%02x' % tuple(int(round(v)) for v in c), 'lines': L}, open(f'{at.D}/last/{s.clip}.json', 'w'))
+def flow_thin(P): P = np.asarray(P, float); return Film.thin(P, .15)
+REBBE = '#1f4f96'                                                        # the Rebbe's own colour, wherever he is apart from the Frierdiker Rebbe
+APART = ('france', 'paris')                                              # the pieces whose traveller is the Rebbe
+BREAK = {'rr1930': (39, 50)}                                             # a leg that begins a new journey though the stay before it was short: he had settled in Chicago till after Pesach (note 239); he sails home
+def skia_rgb(h): c = ROUTE if not h else None; return np.array([skia.ColorGetR(ROUTE), skia.ColorGetG(ROUTE), skia.ColorGetB(ROUTE)] if not h else [int(h[i:i + 2], 16) for i in (1, 3, 5)], float)
+def dashes(P, sc, scr, gap, long):
+    """a ship's or a flight's line: dashes that stand still on the map (note 230), a new one growing between two as the camera nears. P: the way in km from its start; scr: km to the picture; gap, long: px"""
+    P = np.asarray(P, float); r = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]; e = r[-1]; L = 2. ** math.ceil(math.log2(gap / sc)); g = ease((L * sc - 1.375 * gap) / (.625 * gap)); h = long / 2 / sc; Q = scr(P); on = (np.abs(Q - (960, 540)) < (1030, 610)).all(1); p, part = skia.Path(), skia.Path()
+    k = np.arange(0, int(e / L) + 1); C = scr(np.stack([np.interp(k * L, r, P[:, i]) for i in (0, 1)], 1)); see = (np.abs(C - (960, 540)) < (1010, 590)).all(1)
+    for j in k[see]:
+        w = h * (g if j % 2 else 1)
+        if w <= 0 or (j % 2 and g < .02): continue
+        a, b = max(0, j * L - w), min(e, j * L + w); u = np.linspace(a, b, 5); D = scr(np.stack([np.interp(u, r, P[:, i]) for i in (0, 1)], 1)); (part if j % 2 else p).addPoly([skia.Point(float(x), float(y)) for x, y in D], False)
+    return p, part, g
 class Film:
     def spot(s, p): return np.array(pc.ll2(*PLACE[p['name']], s.area), float).ravel() if p['name'] in PLACE else s.km(p['xy'])[0]
     def __init__(s, clip, area=None):
@@ -145,7 +160,10 @@ class Film:
         s.T += [(n, *np.array(pc.ll2(lo, la, area), float).ravel(), 'town', 6) for v in FLY.get(clip, {}).values() for n, lo, la in v if n not in seen]
         if area == 'west': s.T += [(n, *pc.ll2(lo, la, area), 'town', 6) for n, lo, la in YISROEL if n not in seen]
         s.before()
-        s.rides(); s.pace()
+        if clip == 'rr1930': C['others'] = []                          # (the Rebbe goes along as far as Italy: the caption says it; his dot was left standing in Brindisi, note 229)
+        s.rides()
+        if clip in APART: C.setdefault('others', []); C['others'].append(dict(f0=0, f1=1e9, at=np.array(next(t[1:3] for t in s.T if t[0] == 'New York'), float), segs=[], stay=True))      # (the Frierdiker Rebbe, in New York all the while; note 251)
+        s.pace()
         s.N = [(a, b, t, *pc.ll2(lo, la, area), sz, ls, *w) for a, b, t, lo, la, sz, ls, *w in co.NAMES];
         s.vis2 = [(g['fa'], g['fb'], *P) for o in s.C.get('others') or [] for g in o['segs'] if g['fb'] > g['fa'] for P in (g['pts'][0], g['pts'][-1])]
         f_ = f'{at.D}/{area}/tchum.pkl'; s.tch = [(np.datetime64(q, 'ms').astype(np.int64), {k: at.path(v) for k, v in r.items()}) for q, r in pickle.load(open(f_, 'rb'))] if os.path.exists(f_) else []; s.tchraw = {(np.datetime64(q, 'ms').astype(np.int64), k): [np.asarray(l, float) for g in v for l in g if len(l) > 1] for q, r in (pickle.load(open(f_, 'rb')) if s.tch else []) for k, v in r.items()}; s.tch += [(np.datetime64('1915-08-19', 'ms').astype(np.int64), None)] if s.tch else []
@@ -197,6 +215,7 @@ class Film:
                     for v, u in ((P[0] - q[0], r), (P[-1] - q[-1], r[-1] - r)): x = np.clip(1 - u / max(4., 7 * np.hypot(*v)), 0, 1); q = q + np.outer(x * x * (3 - 2 * x), v)
                     P = q
                 g['pts'] = P; g['cum'] = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]
+        import flow; s.raw = (s.path, s.pd); flow.film(s)
     def pace(s):
         """the clip's own time stretched where he or the camera goes faster than the one pace of the film, and nowhere else: everything (camera, dates, captions) stretches with it"""
         n = len(s.date); keep = cues.before(s, n); at_ = np.array([s.at_d(d)[0] for d in s.dist]) if len(s.pd) > 1 else np.repeat(s.path[:1], n, 0); sc = s.sc; v = np.hypot(*np.diff(at_, axis=0).T) * sc[1:] * 60
@@ -213,15 +232,24 @@ class Film:
                 if b > a + 1 and a >= 0:                             # (only while he is on the picture)
                     t = (np.arange(a, b) - g['fa']) / (g['fb'] - g['fa']); u = g['cum'][-1] * t * t * (3 - 2 * t); p = np.stack([np.interp(u, g['cum'], g['pts'][:, i]) for i in (0, 1)], 1); see = (np.abs(p - s.ck[a:b]) * sc[a:b, None] < [1040, 640]).all(1); x[a:b] = np.maximum(x[a:b], see * g['cum'][-1] * 6 * t * (1 - t) / (g['fb'] - g['fa']) * 60 * sc[a:b] / s.PACE)
         x = gf(mx(x, 9), 7, mode='nearest'); dt = (1 + x ** 6) ** (1 / 6) * keep[1:]
-        for k, w in FLY.get(s.clip, {}).items():                       # (down and up again: the dot slows to a halt for a moment and goes on)
-            for _, lo, la in w: r = np.hypot(*(at_ - np.array(pc.ll2(lo, la, s.area), float).ravel()).T) * sc; q = np.clip(r[1:] / 34, 0, 1); on = (s.dist[1:] > G_[k]['d0']) & (s.dist[1:] < G_[k]['d1']); dt = dt / np.where(on, .03 + .97 * q * q * (3 - 2 * q), 1)
-        s.stretch = dt; T = np.r_[0, np.cumsum(dt)]; m = int(round(T[-1])) + 1; f = np.interp(np.linspace(0, T[-1], m), T, np.arange(n)); s.f_old = f
-        for k in ('cam', 'ck'): a = getattr(s, k); setattr(s, k, np.stack([np.interp(f, np.arange(n), a[:, i]) for i in range(a.shape[1])], 1))
-        s.sc = np.exp(np.interp(f, np.arange(n), np.log(sc))); s.dist = np.interp(f, np.arange(n), s.dist)
+        halt = []                                                      # (raw frame, frames he stands there)
+        for k, w in FLY.get(s.clip, {}).items():                       # (down, a full stop of a quarter of a second, and up again; the plane slows over its last 60 px and gathers way again, and the camera glides on; note 264)
+            for _, lo, la in w:
+                r = np.hypot(*(at_ - np.array(pc.ll2(lo, la, s.area), float).ravel()).T) * sc; on = (s.dist > G_[k]['d0']) & (s.dist < G_[k]['d1']); r = np.where(on, r, 1e9); i = int(r.argmin()); halt.append((i, 16)); q = np.clip((r[1:] + r[:-1]) / 2 / 60, 0, 1); dt = dt / np.maximum(.22, np.sqrt(q))
+        for g, h in zip(G_, G_[1:]):                                   # (a stay of months or years that went by in a second or two: he is seen to stay, and the line of the way there goes before he sets out again; note 169)
+            i = np.nonzero(np.abs(s.dist - g['d1']) < .3)[0]
+            if len(i) > 2 and (s.date[i[-1]] - s.date[i[0]]) / 86400000 >= s.AWAY and dt[i[0]:i[-1]].sum() < 190: dt[i[0]:i[-1]] *= 190 / max(1, dt[i[0]:i[-1]].sum())
+        s.stretch = dt; T = np.r_[0, np.cumsum(dt)]; idx = np.arange(n, dtype=float)
+        for i, w in sorted(halt, reverse=True): T = np.r_[T[:i + 1], T[i:] + w]; idx = np.r_[idx[:i + 1], idx[i:]]
+        m = int(round(T[-1])) + 1; x = np.linspace(0, T[-1], m); f = np.interp(x, T, idx); fc = f
+        for i, w in halt: c = np.interp(i, idx, T) + w / 2; u = np.clip(1.6 - np.abs(x - c) / 170, 0, 1); u = u * u * (3 - 2 * u); fc = fc * (1 - u) + gf(fc, 34, mode='nearest') * u
+        s.f_old = f
+        for k in ('cam', 'ck'): a = getattr(s, k); setattr(s, k, np.stack([np.interp(fc, np.arange(n), a[:, i]) for i in range(a.shape[1])], 1))
+        s.sc = np.exp(np.interp(fc, np.arange(n), np.log(sc))); s.dist = np.interp(f, np.arange(n), s.dist)
         # (the old camera's path was written down to a hundredth of its map's pixel: close in, the whole picture hopped a third of a pixel at a time instead of gliding)
         s.ck = gf(s.ck, 9, axis=0, mode='nearest'); s.sc = np.exp(gf(np.log(s.sc), 9, mode='nearest')); s.cam[:, 2] = s.sc / s.k; s.cam[:, 3] = gf(s.cam[:, 3], 9, mode='nearest'); s.dist = gf(s.dist, 5, mode='nearest')
         s.room()
-        s.date = np.interp(f, np.arange(n), s.date.astype(float)).astype(np.int64); to = lambda q: float(np.interp(q, np.arange(n), T)) if q < n else q + T[-1] - n + 1
+        s.date = np.interp(f, np.arange(n), s.date.astype(float)).astype(np.int64); to = lambda q: float(np.interp(q, idx + np.arange(len(idx)) * 1e-9, T)) if q < n else q + T[-1] - n + 1
         for q in s.C['captions']: q['f0'], q['f1'] = to(q['f0']), to(q['f1'])
         for o in s.C.get('others') or []:
             for q in [o, *o['segs']]:
@@ -293,39 +321,81 @@ class Film:
             i = j + 1
         s.DS = S; mw = {q[:2]: 64 + max(width(q[0], 'h', 64), 2 + width(q[1], 'r', 30)) + 14 for q in set(S)}; q = np.array([mw[k[:2]] for k in S]); n = len(q)   # how far the date reaches: names may stand beside a short one
         s.TW = np.convolve(np.pad(np.lib.stride_tricks.sliding_window_view(np.pad(q, 60, 'edge'), 121).max(1), 30, 'edge'), np.ones(61) / 61, 'valid')[:n] if n > 1 else q
-    REST, HOLD, GO = 100, 75, 45                                       # frames: a halt shorter than REST does not end a trip; a trip's line stays HOLD after he arrives, and is gone GO later
+    AWAY, HOLD, GO = 40, 110, 60                                       # days: a stay shorter than AWAY does not end a journey; frames: a journey's line stays HOLD after its end, and is gone GO later
     def trips(s):
-        """[first d, last d, frame it starts to go]: the legs he does in one go keep one line"""
-        s.trip = []; n = len(s.dist)
-        for g in s.C['legs']:
+        """his journeys (notes 169, 239, 248, 259): a line stays as long as he is on the way, there and back, and goes only once he is home or has settled; after a histalkus it stays till the words about it have gone.
+        [legs, the frame he sets out, the frame he arrives, the frame the line starts to go]"""
+        s.trip = []; day = lambda f: s.date[min(max(int(f), 0), len(s.date) - 1)] / 86400000; was = list(s.C.get('leg_was') or range(len(s.C['legs'])))
+        for k, g in enumerate(s.C['legs']):
             if g['mode'] == 'stay' or g['d1'] - g['d0'] < 1e-6: continue
             e = min(1., (g['d1'] - g['d0']) * .004); a = int(np.searchsorted(s.dist, g['d0'] + e)); b = int(np.searchsorted(s.dist, g['d1'] - e))   # (he creeps the last of the way in)
-            if s.trip and (a - s.trip[-1]['b'] < s.REST or (isinstance(g.get('trip'), str) and g['trip'] == s.trip[-1]['legs'][-1].get('trip'))) and s.trip[-1]['col'] == g.get('col'): s.trip[-1].update(b=b, d1=g['d1']); s.trip[-1]['legs'].append(g)
-            else: s.trip.append(dict(a=a, b=b, d0=g['d0'], d1=g['d1'], col=g.get('col'), legs=[g]))
+            if s.trip and was[k] not in BREAK.get(s.clip, ()) and day(a) - day(s.trip[-1]['b']) < s.AWAY: s.trip[-1].update(b=b, d1=g['d1']); s.trip[-1]['legs'].append(g)
+            else: s.trip.append(dict(a=a, b=b, d0=g['d0'], d1=g['d1'], legs=[g]))
+        for t, u in zip(s.trip, [*s.trip[1:], None]):
+            t['go'] = t['b'] + s.HOLD; q = next((q for q in s.C['captions'] if 'istal' in q['text'] and t['b'] - 60 < q['f0'] < (u['a'] if u else 1e9) and day(q['f0']) - day(t['b']) < 120), None)
+            if q: t['go'] = max(t['go'], int(q['f1']) + 30)
+        for q in s.C.get('others') or []:                            # (another's: the same; and a line does not go while the other sets out from its end, note 223)
+            q.setdefault('col', None if q.get('stay') else REBBE)
+            for g, h in zip(q['segs'], [*q['segs'][1:], None]):
+                g['go'] = g['fb'] + s.HOLD
+                for t in s.trip:
+                    if g['fb'] - 30 <= t['a'] and day(t['a']) - day(g['fb']) < s.AWAY: g['go'] = max(g['go'], t['b'] + s.HOLD); break
+                if h and day(h['fa']) - day(g['fb']) < s.AWAY: g['go'] = max(g['go'], h['fb'] + s.HOLD)
+        # the colour of his dot: grey only once the words of the histalkus have come (note 207); the Rebbe's own colour whenever he is apart from the Frierdiker Rebbe (notes 224, 242)
+        n = len(s.dist); s.dcol = np.repeat([skia_rgb(REBBE if s.clip in APART else None)], n, 0).astype(float); f = np.arange(n)
+        ez = lambda x: (lambda u: u * u * (3 - 2 * u))(np.clip(x, 0, 1))[:, None]
+        if s.clip in APART:
+            r = skia_rgb(None); k = ez((f - s.trip[-1]['b'] - 8) / 50); s.dcol = s.dcol * (1 - k) + r * k
+            if s.clip == 'paris': k = ez((s.trip[0]['a'] - 6 - f) / 40); s.dcol = s.dcol * (1 - k) + r * k
+        for g in s.C['legs']:
+            if g.get('col'):
+                a = int(np.searchsorted(s.dist, g['d0'] + .5)); q = next((q['f0'] for q in s.C['captions'] if 'istal' in q['text'] and a - 900 < q['f0'] <= a + 30), a - 30); k = ez((f - q) / 50); s.dcol = s.dcol * (1 - k) + skia_rgb(g['col']) * k; break
+        if s.clip == 'rr1930':
+            L = s.C['legs']; e = int(np.searchsorted(s.dist, L[25]['d1'])); [L[k].update(gone=e) for k in range(8, 25)]
+        s.joins()
+    def joins(s):
+        """at a join: the dot of the piece before stands till it is out of the picture, and this one's is there when the picture comes to it (notes 207, 251)"""
+        s.pv = None; s.nw = None
+        if not s.prev: return
+        n = min(900, len(s.dist)); xy = lambda p, f: s.view(f)(np.asarray(p, float)[None])[0]; off = lambda p, f: not (-14 < xy(p, f)[0] < 1934 and -14 < xy(p, f)[1] < 1094); p = s.prev['dot']; h = s.at_d(s.dist[0])[0] if len(s.pd) > 1 else s.path[0]
+        if np.hypot(*(np.asarray(p) - h)) < 1: return
+        o = next((f for f in range(n) if off(p, f)), None); s.pv = (o, o + 1) if o else (60, 130)
+        if any(q.get('stay') and np.hypot(*(q['at'] - p)) < 3 for q in s.C.get('others') or []): s.pv = None
+        if not off(h, 0): s.nw = (60, 105)
     def lines(s, f):
-        """the lines on the picture at a frame: [(points in km, mode, colour, strength)]"""
+        """the lines on the picture at a frame: [(points in km, mode, colour, strength)]; legs one after another in the same way are one line"""
         o = []; d = s.dist[f]
         for t in s.trip:
-            a = 1 - ease((f - t['b'] - s.HOLD) / s.GO)
+            a = 1 - ease((f - t['go']) / s.GO)
             if f < t['a'] or a < .01: continue
+            last = None
             for g in t['legs']:
                 if g['d0'] >= d: break
-                e = min(d, g['d1']); m = (s.pd >= g['d0'] - 1e-6) & (s.pd <= e + 1e-6); P = s.path[m]
+                if g.get('gone') is not None and f > g['gone'] + s.GO: last = None; continue      # (the drives in Eretz Yisroel, once he has left it; note 239)
+                if g.get('back'): last = None; continue                # (back over the same sea: the line is there)
+                e = min(d, g['d1']); m = (s.pd >= g['d0'] - 1e-6) & (s.pd <= e + 1e-6); P = s.path[m]; k = (g['mode'] if g['mode'] in ('sea', 'air') else 'rail', g.get('col') or (REBBE if s.clip in APART else None))
                 if e < g['d1']: P = np.vstack([P, s.at_d(e)[0]])
-                if len(P) > 1: o.append((P, g['mode'], g.get('col'), a))
+                if len(P) < 2: continue
+                if g.get('gone') is not None: o.append((P, *k, a * (1 - ease((f - g['gone']) / s.GO)))); last = None; continue
+                if last == k: o[-1] = (np.vstack([o[-1][0], P]), *o[-1][1:])
+                else: o.append((P, *k, a)); last = k
+        if s.prev and f < s.HOLD + s.GO:                               # (what the piece before left on the picture goes as it would have there)
+            for P, m, c, go in s.prev.get('lines') or []:
+                a = 1 - ease((f - go) / s.GO)
+                if a > .01: o.insert(0, (np.asarray(P, float), m, c, a))
         return o
     def rest(s, f):
         """the others, where they are at a frame: [(place, [(points, strength)], colour, strength of the dot)]"""
         o = []
         for q in s.C.get('others') or []:
-            if not any(g['fb'] > g['fa'] for g in q['segs']): continue      # (someone only waiting is not shown: the caption says it)
+            if not (any(g['fb'] > g['fa'] for g in q['segs']) or q.get('stay')): continue      # (someone only waiting is not shown: the caption says it)
             if not q['f0'] <= f < q['f1'] + (q.get('fade') or 0): continue
             at_ = q['at']; L = []
             for g in q['segs']:
                 if f < g['fa']: break
-                r = g['cum']; dd = r[-1] * (1 if g['fb'] <= g['fa'] else ease((f - g['fa']) / (g['fb'] - g['fa']))); i = max(1, int(np.searchsorted(r, dd))); i = min(i, len(r) - 1); u = min(1, max(0, (dd - r[i - 1]) / max(1e-9, r[i] - r[i - 1]))); at_ = g['pts'][i - 1] + (g['pts'][i] - g['pts'][i - 1]) * u; a = 1 - ease((f - g['fb'] - s.HOLD) / s.GO)
-                if a > .01 and g['fb'] > g['fa'] and not g.get('noline'): L.append((np.vstack([g['pts'][:i], at_]), a))
-            o.append((at_, L, q.get('col'), (1 - ease((f - q['f1']) / q['fade'])) if q.get('fade') and f >= q['f1'] else 1, bool(q.get('nodot'))))
+                r = g['cum']; dd = r[-1] * (1 if g['fb'] <= g['fa'] else ease((f - g['fa']) / (g['fb'] - g['fa']))); i = max(1, int(np.searchsorted(r, dd))); i = min(i, len(r) - 1); u = min(1, max(0, (dd - r[i - 1]) / max(1e-9, r[i] - r[i - 1]))); at_ = g['pts'][i - 1] + (g['pts'][i] - g['pts'][i - 1]) * u; a = 1 - ease((f - g['go']) / s.GO)
+                if a > .01 and g['fb'] > g['fa']: L.append((np.vstack([g['pts'][:i], at_]), a))
+            o.append((at_, L, q.get('col'), ((1 - ease((f - q['f1']) / q['fade'])) if q.get('fade') and f >= q['f1'] else 1) * (ease((f - q['f0']) / 30) if q['f0'] > 1 and not q.get('on') else 1), bool(q.get('nodot'))))
         return o
     def state(s, day, sc):                                             # who holds what on a day (prep_states.py), at the level of detail for this scale
         n = next((k for a, b, k in s.S if a <= day < b), None); lod = at.level(s.area, sc)
@@ -405,18 +475,23 @@ class Film:
                     if i < 0 or s.tch[i][1] is None: continue
                     p = s.tch[i][1][at.level(s.area, sc)]; al = m / len(q); st = lambda a, w: skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, Color=skia.ColorSetARGB(round(255 * a * al), 168, 104, 16), StrokeWidth=w / sc, StrokeJoin=skia.Paint.kRound_Join)
                     c.save(); c.concat(M); c.clipPath(s.a.lod(s.a.land, sc), skia.ClipOp.kIntersect, True); c.save(); c.clipPath(p, skia.ClipOp.kIntersect, True); c.drawPath(p, st(.10, 34)); c.drawPath(p, st(.12, 18)); c.restore(); c.drawPath(p, st(.8, 2.6)); c.restore()
-            # the way so far (one line for each trip, gone soon after he arrives), and the others' ways
-            def way(P, mode, col, a):
-                P = P[s.thin(P, .3 / sc)]; Q = np.stack([W / 2 + co_ * (P[:, 0] - cx) - si_ * (P[:, 1] - cy), H / 2 + si_ * (P[:, 0] - cx) + co_ * (P[:, 1] - cy)], 1); p = skia.Path(); p.addPoly([skia.Point(float(x), float(y)) for x, y in Q], False)
-                st = lambda c_, w, **k: skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, Color=c_, StrokeWidth=w, StrokeJoin=skia.Paint.kRound_Join, StrokeCap=skia.Paint.kRound_Cap, **k); c_ = skia.Color(*[int(col[i:i + 2], 16) for i in (1, 3, 5)]) if col else ROUTE; lay = a < .99
-                if lay: c.saveLayerAlpha(None, int(255 * a))
-                if mode in ('sea', 'air'): c.drawPath(p, st(c_, 4 if mode == 'sea' else 4.5, PathEffect=skia.DashPathEffect.Make([8, 10] if mode == 'sea' else [.01, 10], 0)))
-                else: c.drawPath(p, st(skia.ColorSetARGB(150, 250, 247, 240), 9.5)); c.drawPath(p, st(c_, 5))
-                if lay: c.restore()
-            others = s.rest(f)
-            for _, L, col, a, _ in others:
-                for P, b in L: way(P, 'rail', col, a * b)
-            for P, m, col, a in s.lines(f): way(P, m, col, a)
+            # the way so far (one line for each journey), and the others' ways: first every line's light edge, then the lines, so that nothing breaks where two stretches meet (notes 232, 235)
+            tos = lambda P: np.stack([W / 2 + co_ * (P[:, 0] - cx) - si_ * (P[:, 1] - cy), H / 2 + si_ * (P[:, 0] - cx) + co_ * (P[:, 1] - cy)], 1)
+            st = lambda c_, w, **k: skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, Color=c_, StrokeWidth=w, StrokeJoin=skia.Paint.kRound_Join, StrokeCap=skia.Paint.kRound_Cap, **k); rgb = lambda h: skia.Color(*[int(v) for v in skia_rgb(h)])
+            others = s.rest(f); X_ = [(P, 'rail', col, round(a * b, 2)) for _, L, col, a, _ in others for P, b in L] + [(P, m, col, round(a, 2)) for P, m, col, a in s.lines(f)]
+            for a in sorted({q[3] for q in X_}):
+                if a < .99: c.saveLayerAlpha(None, int(255 * a))
+                R_ = []
+                for P, m, col, b in X_:
+                    if b != a: continue
+                    if m in ('sea', 'air'): R_.append((*dashes(P, sc, tos, 15 if m == 'sea' else 9, 8 if m == 'sea' else .02), m, col)); continue
+                    p = skia.Path(); p.addPoly([skia.Point(float(x), float(y)) for x, y in tos(P[s.thin(P, .2 / sc)])], False); R_.append((p, None, 1, m, col))
+                for p, _, _, m, col in R_:
+                    if m == 'rail': c.drawPath(p, st(skia.ColorSetARGB(150, 250, 247, 240), 9.5))
+                for p, q, g, m, col in R_:
+                    w = 4 if m == 'sea' else 4.5 if m == 'air' else 5; c.drawPath(p, st(rgb(col), w))
+                    if q is not None and g > .02: c.drawPath(q, st(rgb(col), w * (g if m == 'air' else 1)))
+                if a < .99: c.restore()
             # the names (names_plan.py): each in its one spot, on its one side, for the whole part; it comes and goes slowly, and only where the plan says
             import names; show = lambda R: next(((q, k, (ease((f - a) / (names.FADE if sa is True else sa)) if sa else 1) * (ease((b - f) / (names.FADE if sb is True else sb)) if sb else 1)) for a, b, q, k, sa, sb in R if a <= f < b), None)
             for i, R in s.PC.items():                                   # the countries: one place each
@@ -445,13 +520,12 @@ class Film:
             for p, _, col, a, no in others:
                 X, Y = scr(p)
                 if no or np.hypot(X - scr(here)[0], Y - scr(here)[1]) < 1: continue
-                for r, k in ((8.6, skia.Color(251, 249, 244)), (6.3, skia.Color(*[int(col[i:i + 2], 16) for i in (1, 3, 5)]) if col else ROUTE), (2.3, skia.Color(251, 249, 244))): c.drawCircle(X, Y, r, skia.Paint(AntiAlias=True, Color=skia.ColorSetA(k, int(255 * a))))
-            X, Y = scr(here); col = next((g.get('col') for g in reversed(C['legs']) if g['d0'] < d), None)   # (a grey way keeps its grey dot at its end too)
-            b_ = 1
-            if s.prev and np.hypot(*(np.array(s.prev['dot']) - here)) > 1 and f < 150:       # (at a join: the dot of the Rebbe before goes slowly, then this one comes)
-                b_ = ease((f - 60) / 45); x_, y_ = scr(s.prev['dot']); q = s.prev['col']
-                for r, k in ((9.5, skia.Color(*[int(q[i:i + 2], 16) for i in (1, 3, 5)]) if q else ROUTE), (2.6, skia.Color(251, 249, 244))): c.drawCircle(x_, y_, r, skia.Paint(AntiAlias=True, Color=skia.ColorSetA(k, int(255 * (1 - ease((f - 36) / 60))))))
-            for r, col in ((9.5, skia.Color(*[int(col[i:i + 2], 16) for i in (1, 3, 5)]) if col else ROUTE), (2.6, skia.Color(251, 249, 244))): c.drawCircle(X, Y, r, skia.Paint(AntiAlias=True, Color=skia.ColorSetA(col, int(255 * b_))))
+                for r, k in ((8.6, skia.Color(251, 249, 244)), (6.3, rgb(col)), (2.3, skia.Color(251, 249, 244))): c.drawCircle(X, Y, r, skia.Paint(AntiAlias=True, Color=skia.ColorSetA(k, int(255 * a))))
+            def dot(p, k, a):
+                X, Y = scr(p)
+                if a > .01: [c.drawCircle(X, Y, r, skia.Paint(AntiAlias=True, Color=skia.ColorSetA(q, int(255 * a)))) for r, q in ((9.5, skia.Color(*[int(round(v)) for v in k])), (2.6, skia.Color(251, 249, 244)))]
+            if s.pv and f < s.pv[1]: dot(s.prev['dot'], skia_rgb(s.prev['col']), 1 - ease((f - s.pv[0]) / (s.pv[1] - s.pv[0])) if s.pv[1] - s.pv[0] > 1 else 1)
+            dot(here, s.dcol[f], ease((f - s.nw[0]) / (s.nw[1] - s.nw[0])) if s.nw and f < s.nw[1] else 1)
             text(c, s.DS[f][0], 64, 108, 'h', 64, INK, 1, 0, 'l', .9, 12); text(c, s.DS[f][1], 66, 156, 'r', 30, skia.ColorSetARGB(215, 33, 29, 26), 1, 0, 'l', .95, 12)
             if cap:
                 al = ease((f - cap['f0']) / 30) * ease((cap['f1'] - f) / 30); L = s.caps(cap)[1]
