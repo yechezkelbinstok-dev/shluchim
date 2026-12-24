@@ -110,10 +110,16 @@ class Part3:
         s.P = XY(P); s.F = np.array(F); s.G = np.array(G); o = np.argsort(s.F, kind='stable'); s.P, s.F, s.G = s.P[o], s.F[o], s.G[o]
         for d, name, ll, sd in s.named:
             f = max(first(d), s.scene_f('8 Mor') + 60 * 14); s.tags.append([name, *xy(*ll), sd, f, s.scene_f('9 K') + 60 if f < s.scene_f('9 K') else min(f + 330, s.scene_f('12 Vov') + 60), 22, 'world'])
+        for q in s.tags:
+            if q[0] == 'Detroit': q[5] = first(day('1961-12-22'))         # (it stands over the dot of Minneapolis: it goes as that one comes)
         for name, ll, sd in s.ussr:
             q = xy(*ll); f = [g for g, p in zip(s.F, s.P) if np.hypot(*(p - q)) < 45]
             if f and min(f) < s.ussr1 - 60: s.tags.append([name, *q, sd, max(min(f), s.ussr0 - 40), s.ussr1, 24])
             print(name, iso(s.t[min(f)]) if f and min(f) < s.n else None)
+        for q in s.tags:                                               # (no name before its dot is there)
+            if q[0][0] == '*' or not q[6]: continue
+            m = (np.hypot(*(s.P - (q[1], q[2])).T) < 14) & (s.G > q[4]); f = s.F[m]
+            if len(f) and q[4] < f.min() < q[5]: q[4] = int(f.min())
         s.changes(); s.spots(); s.trips(); s._put = []; s.seat()
     def scene_f(s, t): return next(f for f, q in s.scenes if q.startswith(t))
     def changes(s):                                                    # when the map changes hands, in frames; each over three quarters of a second
@@ -323,7 +329,8 @@ class Part3:
     def names(s, c, f, sc, X):
         for n, ll, kd, q, f0 in s.JOIN if f < 90 else ():
             k, sz, dot, o = fm.Film.ST[kd]; X0, Y0 = X(xy(*ll)); bx = fm.Film.boxes(type('o', (), {'_w': s._w, 'ST': fm.Film.ST})(), n, kd, X0, Y0)[q]; al = 1 - ease((f - f0) / 40)
-            for r, col in ((dot, (251, 249, 244, 255)), (dot * .68, (33, 29, 26, 225))): c.drawCircle(X0, Y0, r, skia.Paint(AntiAlias=True, Color=skia.ColorSetARGB(round(col[3] * al), *col[:3])))
+            for r, col in ((dot, (251, 249, 244, 255)), (dot * .68, (33, 29, 26, 225))) if n != 'New York' else ():    # (the Rebbe's own dot stands on New York)
+                c.drawCircle(X0, Y0, r, skia.Paint(AntiAlias=True, Color=skia.ColorSetARGB(round(col[3] * al), *col[:3])))
             text(c, n, (bx[0] + bx[2]) / 2, Y0 + sz * .34 if q < 2 else bx[3] - sz * .1 if q in (2, 4, 6) else bx[3], k, sz, INK, al * o, 0, 'c', .92, 9)
         for q in s.tags:
             n, x, y, sd, a, b, sz = q[:7]; own = n[0] == '*'; n = n.lstrip('*')

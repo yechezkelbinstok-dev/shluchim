@@ -67,6 +67,24 @@ def build_units():
     for k, tol in list(LOD.items()) + [(n, v[1]) for n, v in REG.items()]:
         c = pr(box(*REG[k][0])) if k in REG else None; s[k] = [np.asarray(z.coords, np.float32) for _, l in L for q in [shapely.simplify(l if c is None else shapely.intersection(l, c), tol)] for z in shapely.get_parts(q) if z.geom_type == 'LineString' and len(z.coords) > 1]
     pickle.dump(s, open(O + '/states.pkl', 'wb')); print('states', {k: len(v) for k, v in s.items()})
+# harbors built since then, taken off the coast of Eretz Yisroel: between two latitudes the shore runs straight (Ashdod's port, the marinas of Ashkelon, Tel Aviv and Herzliya, Hadera's power station)
+SHORE = [(31.783, 31.875), (31.673, 31.697), (31.622, 31.652), (32.078, 32.101), (32.150, 32.178), (32.455, 32.482)]
+def shore(land):
+    """land: the 'ey' land as rings; the same with the harbors off"""
+    P = [fix(shapely.Polygon(q[0], q[1:])) for q in land]; i = max(range(len(P)), key=lambda j: P[j].contains(shapely.Point(pr(shapely.Point(35.0, 32.0)).coords[0]))); g = P[i]
+    for a, b in SHORE:
+        e = []
+        for la in (a, b): l = shapely.intersection(g, pr(shapely.LineString([(34.2, la), (35.0, la)]))); e.append((l.bounds[0], l.bounds[1]))
+        (x0, y0), (x1, y1) = e; z = shapely.box(min(x0, x1) - 6, min(y0, y1), max(x0, x1) + 3, max(y0, y1)); r = max(x0, x1) + 3; g = shapely.union(shapely.difference(g, z), shapely.Polygon([(x0, y0), (x1, y1), (r, y1), (r, y0)]), grid_size=1e-4)
+        P = [p if j == i or not p.intersects(z) else shapely.difference(p, z) for j, p in enumerate(P)]
+    P[i] = max(shapely.get_parts(g), key=lambda q: q.area); return [[np.asarray(q.exterior.coords, np.float32)] + [np.asarray(r.coords, np.float32) for r in q.interiors] for p in P for q in shapely.get_parts(p) if q.geom_type == 'Polygon' and not q.is_empty]
+def rims(land):                                                        # a marsh island of which only the rim is left today (Jamaica Bay): whole again
+    o = []
+    for q in land:
+        g = fix(shapely.Polygon(q[0], q[1:])); h = shapely.convex_hull(g)
+        if .3 < h.area < 3 and g.area < .16 * h.area and g.area / g.length < .03: g = max(shapely.get_parts(g.buffer(.35).buffer(-.35)), key=lambda z: z.area); q = [np.asarray(shapely.Polygon(g.exterior).exterior.coords, np.float32)]
+        o.append(q)
+    return o
 def build_land():
     z = zipfile.ZipFile(S + '/coast/gshhg.zip'); T = S + '/coast/gshhg'; land, lakes = {}, {}
     def get(res, lv):
@@ -89,6 +107,8 @@ def build_land():
         if src == 'osm': g = shapely.union_all([fix(shapely.intersection(fix(shape(q.__geo_interface__)), B)) for f in [S + '/coast/land4326'] for p in [next(os.path.join(d, x) for d, _, y in os.walk(f) for x in y if x.endswith('.shp'))] for q in shapefile.Reader(p).iterShapes(bbox=b)], grid_size=1e-7); G = [pr(g)]
         else: G = [shapely.intersection(g, c) for g in C[src][0] if shapely.intersects(g, c)]
         land[n] = [q for g in G for q in rings(shapely.simplify(g, tol), (tol * 3) ** 2)]; lakes[n] = [(float(g.area), q) for g in F2 if shapely.intersects(g, c) and g.area > (.3 if src == 'osm' else 4) for q in rings(shapely.simplify(shapely.intersection(g, c), tol))]; print(n, sum(len(x) for q in land[n] for x in q), flush=True)
+    land['ey'] = shore(land['ey'])
+    land['nyc'] = rims(land['nyc'])
     pickle.dump(land, open(O + '/land.pkl', 'wb')); pickle.dump(lakes, open(O + '/lakes.pkl', 'wb'))
 if __name__ == '__main__':
     w = sys.argv[1] if len(sys.argv) > 1 else 'all'

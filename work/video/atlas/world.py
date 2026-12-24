@@ -62,10 +62,11 @@ class World:
         n = np.clip(sum(cv2.GaussianBlur(a, (0, 0), r * up) * w for r, w in ((3, .5), (9, .55), (20, .5))) * 1.25, 0, 1); n = cv2.resize(n, (W, H), interpolation=cv2.INTER_CUBIC)[..., None]; w_ = np.array([.74, .65, .53, 1], np.float32) * (1 - n) + np.array([.82, .76, .66, 1], np.float32) * n
         f = skia.Surface.MakeRasterN32Premul(W, H); c = f.getCanvas(); c.drawImage(skia.Image.fromarray(np.ascontiguousarray((np.clip(w_, 0, 1) * 255).astype(np.uint8)), colorType=skia.kBGRA_8888_ColorType), 0, 0); c.save(); c.concat(M); w, h = W / 2 / S, H / 2 / S
         st = lambda col, w, al=255, **k: skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, Color=skia.ColorSetARGB(round(al), *col), StrokeWidth=w * up / S, StrokeJoin=skia.Paint.kRound_Join, StrokeCap=skia.Paint.kRound_Cap, **k); c.saveLayer(None, None); K = {}
-        for u in s.U[l][0]:                                            # (a country that changes hands: from the one color to the other)
+        for u in s.U[l][0]:                                            # (a country that changes hands: from the one color to the other. First each reaches 8 km out: islands and inlets its own shape leaves out are its land too)
             o = tuple(ow.owner(u, d) for _, d in mix)
             if o not in K: K[o] = skia.ColorSetARGB(255, *[round(v) for v in np.sum([np.array(hx(s.color(q))) * m for q, (m, _) in zip(o, mix)], 0) / sum(m for m, _ in mix)])
-            c.drawPath(s.unit(l, u), skia.Paint(AntiAlias=False, Color=K[o], Style=skia.Paint.kStroke_Style, StrokeWidth=max(1.2, 9 * min(1, S)) / S))
+            if S > .55: c.drawPath(s.unit(l, u), skia.Paint(AntiAlias=False, Color=K[o], Style=skia.Paint.kStroke_Style, StrokeWidth=16.))
+        for u in s.U[l][0]: c.drawPath(s.unit(l, u), skia.Paint(AntiAlias=False, Color=K[tuple(ow.owner(u, d) for _, d in mix)], Style=skia.Paint.kStroke_Style, StrokeWidth=max(1.2, 9 * min(1, S)) / S))
         for u in s.U[l][0]: c.drawPath(s.unit(l, u), skia.Paint(AntiAlias=False, Color=K[tuple(ow.owner(u, d) for _, d in mix)]))
         ink = (92, 80, 76)
         if s.states[l] and sc > .035: c.drawPath(s.c(('st', l), lambda: lpath(s.states[l])), st(ink, .7 if sc < .1 else 1.0 if sc < 1 else 1.3, 95 if sc < .1 else 125))
