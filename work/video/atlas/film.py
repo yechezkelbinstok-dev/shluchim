@@ -51,7 +51,12 @@ def gem(n):
         while n >= v: o += c; n -= v
     return o[:-1] + '״' + o[-1] if len(o) > 1 else o + '׳'
 MO = 'January February March April May June July August September October November December'.split()
+PLACE = {'Teveria': (35.541, 32.7885)}                                 # where the old film had a town's dot off the town
+THROUGH = {'mitteler_rebbe': {7: (8, 31.89, 51.05), 1: (8, 31.89, 51.05)}}   # Homel - Haditch and Haditch - Shklov go through Niezhin itself
+NONAME = {'Brindisi', 'Le Havre'}                                      # only where he changed ships: no name (the owner)
+SMALL = {'Alexandria'}
 class Film:
+    def spot(s, p): return np.array(pc.ll2(*PLACE[p['name']], s.area), float).ravel() if p['name'] in PLACE else s.km(p['xy'])[0]
     def __init__(s, clip, area=None):
         s.C = C = json.load(open(f'{J}out/{clip}_clip.json')); F = {q['name']: q for q in json.load(open(J + 'frames.json'))}[C['canvas']]; area = area or ('west' if 'merc' in F['proj'] or C['frames']['date'][0] > -1275000000000 else 'east'); s.a = at.Atlas(area); s.area = area; s.M = json.load(open(f'{J}out/{C["canvas"]}.json'))
         T = Transformer.from_crs('EPSG:4326', F['proj'], always_xy=True); I = Transformer.from_crs(F['proj'], 'EPSG:4326', always_xy=True); x0, y0 = T.transform(*F['center']); s.k = F['k']; same = pc.PROJ[area].replace(' +datum=WGS84', '') in F['proj']
@@ -63,17 +68,17 @@ class Film:
         s.km = km; s.path = km(C['path']); s.pd = np.array(C['pathd']); s.cam = np.array([(c + [0])[:4] if len(c) < 4 else c[:4] for c in C['frames']['cam']], float); s.ck = km(s.cam[:, :2]); s.sc = s.cam[:, 2] * s.k; s.date = np.array(C['frames']['date'], np.int64); s.dist = np.array(C['frames']['dist'], float); s.clip = clip; s.rides(); s.pace()
         s.S = json.load(open(f'{at.D}/{area}/states/states.json')); s._st = {}; s._cap, s._w = {}, {}
         ren = C.get('rename') or {}; tier = C.get('town_tier') or {}; seen = set(); s.T = []
-        for p in C.get('places') or []: s.T.append((ren.get(p['name'], p['name']), *km(p['xy'])[0], 'place', p)); seen.add(ren.get(p['name'], p['name']))
+        for p in C.get('places') or []: s.T.append((ren.get(p['name'], p['name']), *s.spot(p), 'town' if p['name'] in SMALL else 'place', p)); seen.add(ren.get(p['name'], p['name']))
         for x, y, n, r in [*(C.get('towns_add') or []), *s.M['towns']]:
             n = ren.get(n, n)
-            if n not in seen: seen.add(n); s.T.append((n, *km([x, y])[0], tier.get(n, 'town' if n in ('Vilna', 'Warsaw', 'Kiev') else 'town'), r))
+            if n not in seen and n not in NONAME: seen.add(n); s.T.append((n, *km([x, y])[0], tier.get(n, 'town' if n in ('Vilna', 'Warsaw', 'Kiev') else 'town'), r))
         s.N = [(a, b, t, *pc.ll2(lo, la, area), sz, ls) for a, b, t, lo, la, sz, ls in co.NAMES];
         s.vis2 = [(g['fa'], g['fb'], *P) for o in s.C.get('others') or [] for g in o['segs'] if g['fb'] > g['fa'] for P in (g['pts'][0], g['pts'][-1])]
         t0 = __import__('time').time(); s.plan(); print('names planned', round(__import__('time').time() - t0, 1), flush=True)
     PACE, SEA, PAN = 240, 480, 300                                     # px a second on the picture: his dot on land, his dot over the ocean, the camera by itself
     def rides(s):
         """his ways along the railways and roads of the time (rides.py, survey.py) in place of the old lines, eased onto the towns' dots at both ends"""
-        import rides as rd; G = s.C['legs']; D_ = f'{at.D}/rides/{s.clip}.'; V = [(d, s.km(p['xy'])[0]) for p in s.C.get('places') or [] for d in p['visits']]; R = {}
+        import rides as rd; G = s.C['legs']; V = [(d, s.spot(p)) for p in s.C.get('places') or [] for d in p['visits']]; R = {}
         def get(k):
             v = rd.way(s.clip, k)
             if v is None: return None
@@ -81,6 +86,9 @@ class Film:
         for k in range(len(G)):
             P = get(k)
             if P is not None: R[k] = P
+        for k, (back, lo, la) in THROUGH.get(s.clip, {}).items():        # (a ride the old roads took past a town: into it, and on by the very road of the ride that starts or ends there)
+            leg = lambda j: s.path[(s.pd >= G[j]['d0'] - 1e-6) & (s.pd <= G[j]['d1'] + 1e-6)]; P, B = leg(k), leg(back); t = np.array(pc.ll2(lo, la, s.area), float).ravel(); B = B[::-1] if np.hypot(*(B[-1] - t)) < np.hypot(*(B[0] - t)) else B; turn = np.hypot(*(P[0] - B[-1])) < np.hypot(*(P[-1] - B[-1])); P = P[::-1] if turn else P
+            r = np.hypot(*(P - t).T); n = int(r.argmin()); i = n - int(np.argmax(r[:n + 1][::-1] > 9)); u = np.linspace(0, 1, 14)[1:-1, None]; e = B[0] - P[i]; c = P[i] + (P[i] - P[i - 1]) / max(1e-6, np.hypot(*(P[i] - P[i - 1]))) * np.hypot(*e) * .45; P = np.vstack([P[:i + 1], (1 - u) ** 2 * P[i] + 2 * u * (1 - u) * c + u * u * B[0], B]); R[k] = P[::-1] if turn else P
         s.new = sorted(R); path, pd = [], []
         for k, g in enumerate(G):
             m = (s.pd >= g['d0'] - 1e-6) & (s.pd <= g['d1'] + 1e-6); old = s.path[m]; od = s.pd[m]
@@ -152,6 +160,7 @@ class Film:
         """the others, where they are at a frame: [(place, [(points, strength)], colour, strength of the dot)]"""
         o = []
         for q in s.C.get('others') or []:
+            if not any(g['fb'] > g['fa'] for g in q['segs']): continue      # (someone only waiting is not shown: the caption says it)
             if not q['f0'] <= f < q['f1'] + (q.get('fade') or 0): continue
             at_ = q['at']; L = []
             for g in q['segs']:
@@ -201,7 +210,7 @@ class Film:
                 if not a <= day < b: continue
                 q = t.split('\n'); w = max(width(x, 'm', sz, ls) for x in q); hh = sz * 1.35 * len(q); X, Y = xy[i]; e = 40 if not V[j - 1, i] or j == 0 else 14; bx = (X - w / 2, Y - hh / 2, X + w / 2, Y + hh / 2)
                 if bx[0] > e and bx[2] < 1920 - e and bx[1] > e and bx[3] < 1080 - e and not hit(bx, 8): V[j, i] = True; T.append((bx[0], Y - hh * .4, bx[2], Y + hh * .4))
-            order = {'place': 0, 'mid': 1, 'chabad': 2, 'town': 3}; kd = [s.kind(t, d, f) for t in s.T]; vis = [i for i in range(len(s.T)) if 26 < p[i, 0] < 1894 and 26 < p[i, 1] < 1054]; vis.sort(key=lambda i: (order[kd[i]], 0 if i in was else 1, s.T[i][4] if isinstance(s.T[i][4], int) else 0)); T.append((h[0] - 9, h[1] - 9, h[0] + 9, h[1] + 9))
+            order = {'place': 0, 'mid': 1, 'chabad': 2, 'town': 3}; kd = [s.kind(t, d, f) for t in s.T]; vis = [i for i in range(len(s.T)) if 26 < p[i, 0] < 1894 and 26 < p[i, 1] < 1054]; vis.sort(key=lambda i: (order[kd[i]], 0 if s.T[i][3] == 'place' else 1, s.T[i][4].get('imp', 99) if s.T[i][3] == 'place' else 0, 0 if i in was else 1, s.T[i][4] if isinstance(s.T[i][4], int) else 0)); T.append((h[0] - 9, h[1] - 9, h[0] + 9, h[1] + 9))
             for i in vis:
                 if order[kd[i]] < 3: T.append((*(p[i] - 5), *(p[i] + 5)))
             now = {}
@@ -209,11 +218,12 @@ class Film:
                 X, Y = p[i]; o = s.ST[kd[i]][2]; dotb = (X - o, Y - o, X + o, Y + o)
                 if order[kd[i]] == 3 and hit(dotb, 2): continue
                 B = s.boxes(s.T[i][0], kd[i], X, Y); seq = [was[i]] + [q for q in range(4) if q != was[i]] if i in was else range(4); own = (*(p[i] - 5), *(p[i] + 5))
-                if kd[i] == 'place' and len(R): seq = sorted(seq, key=lambda q: ((R[:, 0] > B[q][0] - 5) & (R[:, 0] < B[q][2] + 5) & (R[:, 1] > B[q][1] - 4) & (R[:, 1] < B[q][3] + 4)).any())   # (off his road where it can be)
+                on = [int(((R[:, 0] > b[0] - 5) & (R[:, 0] < b[2] + 5) & (R[:, 1] > b[1] - 4) & (R[:, 1] < b[3] + 4)).sum()) if len(R) else 0 for b in B]; been = kd[i] == 'place' or (s.T[i][3] == 'place' and len(R) and np.hypot(*(R - p[i]).T).min() < 14)
+                if been: seq = sorted(seq, key=lambda q: (on[q] > 3, on[q] > 0 and not (i in was and was[i] == q), on[q]))   # (off his road where it can be; a stop on the way on the picture always has its name)
                 for q in seq:
                     b = B[q]
-                    if b[0] < 20 or b[2] > 1900 or b[1] < 20 or b[3] > 1060 or any(b[0] < t[2] + 5 and b[2] > t[0] - 5 and b[1] < t[3] + 5 and b[3] > t[1] - 5 for t in T if t != own and not (kd[i] == 'place' and t[2] - t[0] <= 19)): continue
-                    if kd[i] != 'place' and len(R) and ((R[:, 0] > b[0] - 5) & (R[:, 0] < b[2] + 5) & (R[:, 1] > b[1] - 4) & (R[:, 1] < b[3] + 4)).any(): continue
+                    if b[0] < 20 or b[2] > 1900 or b[1] < 20 or b[3] > 1060 or any(b[0] < t[2] + 5 and b[2] > t[0] - 5 and b[1] < t[3] + 5 and b[3] > t[1] - 5 for t in T if t != own and not (been and t[2] - t[0] <= 19)): continue
+                    if not been and on[q]: continue
                     now[i] = q; T += [b, dotb]; break
             was = now
             for i, q in now.items(): S_[j, i] = q

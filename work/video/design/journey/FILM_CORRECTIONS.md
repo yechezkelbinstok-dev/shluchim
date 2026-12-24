@@ -242,3 +242,14 @@ year's borders; 3. the written plan of Part 3; 4. period railroads and roads, an
 - **New renderer: work/video/atlas/** (atlas.py: every frame drawn from the data at its own scale; shade.py hillshade; prep.py coast from OpenStreetMap,
   rivers from HydroRIVERS, lakes from HydroLAKES without reservoirs; borders.py OpenHistoricalMap by day; still.py one picture). Data in the scratch
   folder (atlas/, coast/, ohm/), all of it downloadable again with dem_get.py, ohm_get.py and the addresses in prep.py.
+- **Rides on the railways of the day (Dec 24, about 00:10 UTC; notes 17, 27, 31, 37-39, 45, 46, 51):** every rail leg is now routed over the lines open on its own
+  date, from OpenHistoricalMap (opening and closing dates); where OpenHistoricalMap has a line only roughly or not at all, today's OpenStreetMap / US DOT
+  track of the same line fills in the detail (Hudson line, Paris-Lyon-Marseille, Belgium, Sinai, Russia, Poland). rail.py, rides.py, rail_fill.py, rail_us.py.
+  The 1929 car rides follow the red roads of the Survey of Palestine 1:20,000 sheets themselves (survey.py), checked against the sheets by eye; the ride to
+  Tzfas had cut across the hills and missed Teveria, now it goes along the Kinneret, Majdal, Migdal, Jubb Yusuf, Rosh Pina. There and back is one and the
+  same line everywhere (rides.WAY). Homel-Haditch and Haditch-Shklov go through Niezhin (film.THROUGH). Part 1's wagon rides keep the 1820s atlas roads.
+- **One pace (notes 3-7, 30, 88):** film.py pace(): the clip's time is stretched wherever he would go faster than 240 px a second on the picture (480 over
+  the sea), or the camera faster than 300; dates, captions, camera all stretch together. Nothing is sped up.
+- **Lines:** a trip keeps one line; it goes about two seconds after he arrives (film.trips), so no old lines when he sets out again (notes 32, 50).
+  The waiting dot in Berlin is out (33); Brindisi and Le Havre have no name (35, 42); Alexandria is small (36); Teveria's dot is on the town.
+- clip.py CLIP FROM TO OUT.mp4 draws a stretch as a film (about 6 frames a second on 4 cores).

@@ -5,7 +5,16 @@ Read this whole file before doing anything. It is kept short on purpose: only wh
 
 ## 0. Dec 19 (read first)
 
-### STATE Dec 23, 20:00 UTC (newest; read first)
+### STATE Dec 24, 00:30 UTC (newest; read first)
+The owner reviewed all three films (126 notes: work/video/design/journey/REVIEW_DEC23.md and FILM_CORRECTIONS.md, the only authority; read the top and
+the work log at its end first) and said go. The film is being rebuilt on a new renderer, **work/video/atlas/** (film.py one frame, clip.py a stretch,
+page.py name pages, rides.py/rail.py/survey.py the routes, countries.py the country names and colours, prep*.py the map data). It reads the old
+clips' JSON (camera, dates, captions). Nothing is approved yet; nothing gets a full render before the owner approves stills and clips.
+A new machine: pip install skia-python osmium scikit-image; apt-get install libegl1 libgl1; data scripts dem_get.py, ohm_get.py, rail_get.py, rail_fill.py,
+rail_us.py, then prep.py, prep_states.py, shade.py.
+Order: country-name pages; map; Part 3 plan from scratch; railways and roads, fronts as test clips; the rest, then a still of every scene.
+
+### STATE Dec 23, 20:00 UTC (older)
 - **The owner reviewed all three films, twice; nothing is approved.** The review is REVIEW_DEC23.md (items 1-26, Part 1 to Kostroma) and
   FILM_CORRECTIONS.md (27-126, the rest, in the owner's own words), both in work/video/design/journey/. Finished 21:40 UTC. Work only from these.
   The old summary document is archived (docs/archive/, DO NOT USE: it misrepresents the owner). Part 3 is rebuilt from scratch; Part 1 from Kostroma to its end is redone. Show

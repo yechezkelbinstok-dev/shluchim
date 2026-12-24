@@ -34,7 +34,7 @@ if what in ('land', 'lakes'):
         for q, k in [*pc.WALLS, (None, 0)]:
             z = pr(shapely.segmentize(box(*q), 0.05)) if q else pr(Polygon(pc.POLDER)); k *= 1 if AREA == 'east' or not q else 1 / np.cos(np.radians(q[1]))
             for i in t.query(z, predicate='intersects'):
-                g = G[i]; p = g.intersection(z); n = p.buffer(-k / 2).buffer(k / 2 * 1.02).intersection(p) if q else None; bad = p.difference(n) if q else p
+                g = G[i]; p = g.intersection(z.buffer(4 * k) if q else z); n = p.buffer(-k / 2).buffer(k / 2 * 1.02).intersection(p) if q else None; bad = p.difference(n).intersection(z) if q else p   # (worked out on a wider piece, or the box's own corners would be cut off as if they were walls)
                 if not bad.is_empty: G[i] = g.difference(bad.buffer(0.001))
         G = [g for g in G if not g.is_empty]
     elif AREA == 'west': Y = json.load(open(f'{D}/atlas/yisroel.json')); G += [pr(Polygon(Y['dead_sea'])).buffer(0), pr(Polygon(pc.HULA))]
