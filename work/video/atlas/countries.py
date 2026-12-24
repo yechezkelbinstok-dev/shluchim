@@ -34,7 +34,7 @@ SKIP = {'Circassia', 'Kazakh Khanate', 'Gibraltar', 'Pyrmont', 'Boundary  Finlan
 # land OpenHistoricalMap leaves wrong, given to a country by hand: (country, from, to, why, [(lon, lat), ...])
 import json as _j, os as _o
 _P = lambda f, k='polygons': _j.load(open(_o.path.join(_o.path.dirname(_o.path.abspath(__file__)), f)))[k]
-PATCH = [('Poland', '1500', '1772-09-21', 'the old border east of Lubavitch and Velizh', p) for p in _P('poland1772.json')] + [(n, '1921-03-18', '1939-10-06', 'the border of the Treaty of Riga', p) for n, k in (('Poland', 'polygons'), ('Soviet', 'soviet')) for p in _P('riga1921.json', k)] + [('Latvia', '1921-03-18', '1939-10-06', 'the corner south of Dvinsk', p) for p in _P('latvia1920.json')]
+PATCH = [('Poland', '1500', '1772-09-21', 'the old border east of Lubavitch and Velizh', p) for p in _P('poland1772.json')] + [('Russian Empire', '1500', '1772-09-21', 'the same', p) for p in _P('poland1772.json', 'russia')] + [(n, '1921-03-18', '1939-10-06', 'the border of the Treaty of Riga', p) for n, k in (('Poland', 'polygons'), ('Soviet', 'soviet')) for p in _P('riga1921.json', k)] + [('Latvia', '1921-03-18', '1939-10-06', 'the corner south of Dvinsk', p) for p in _P('latvia1920.json')]
 # an outline left open in the data -> the same country's next whole one (what was disputed is its own country over it: Central Lithuania)
 INSTEAD = {'2855671': '2855672'}
 # dates put right: Hungary's shape of July 1921 is the one it had from the Treaty of Trianon
