@@ -1470,8 +1470,8 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     }
     // the shetachim's names that year (Shetachim), as on the history page
     if (MODE === 'shetachim') drawNames(octx, k);
-    // the one picked
-    if (selected) {
+    // the one picked (a flagship's listing picked on its gold mark: that mark's ring only, not its dot's at today's place too)
+    if (selected && !selFlag()) {
       const x = sx(selected), y = sy(selected);
       octx.strokeStyle = COL.ink; octx.lineWidth = 1.6; octx.beginPath(); octx.arc(x, y, dotR + 4.5, 0, 2 * Math.PI); octx.stroke();
     }
@@ -1757,6 +1757,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   const rowsAt = (d, only) => { const away = only ? null : awayIds(d);
     return d.L.map((i) => LIST[i]).filter((r) => (r[4] ? sinceOf(r) <= Y : Y >= NOW) && (only ? String(r[0]) === only : !away.has(String(r[0])))).sort((a, b) => sinceOf(a) - sinceOf(b)); };
   let selOnly = null;
+  const selFlag = () => (selected && selOnly ? flagList().find((x) => x.dot === selected && x.id === selOnly) || null : null);
   function showCenter() {
     const d = selected; if (!d) return;
     const rows = rowsAt(d, selOnly); if (!rows.length) return closeCard();
@@ -2249,7 +2250,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   }
   function reveal() {
     let ll = null, hi = false;
-    if (selected) { ll = [selected.lon, selected.lat]; hi = selected.hi; } else if (other && other.mark && other.mark.placed) ll = [other.mark.lon, other.mark.lat];
+    if (selected) { const fl = selFlag(); ll = fl ? [fl.lon, fl.lat] : [selected.lon, selected.lat]; hi = selected.hi; } else if (other && other.mark && other.mark.placed) ll = [other.mark.lon, other.mark.lat];
     else if (other && other.seat) ll = [other.seat.lon, other.seat.lat]; else if (pick) { const f = flagAt(pick.sid, Y), d = f && f.lon == null ? DOT_OF.get(flagId(f)) : null; if (f && f.lon != null) ll = [f.lon, f.lat]; else if (d) ll = [d.lon, d.lat];
       else { const idx = config(Y).groups.get(pick.sid); if (idx) ll = d3.geoCentroid(topojson.merge(topo, idx.map((i) => pieces[i]))); } } // (no flagship then: the shetach's middle)
     if (!ll) return;
@@ -2263,7 +2264,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   function glSel() {
     if (!glReady) return;
     let pt = null;
-    if (selected) { const fl = selOnly && flagList().find((x) => x.dot === selected && x.id === selOnly); pt = fl ? [fl.lon, fl.lat] : [selected.lon, selected.lat]; }
+    if (selected) { const fl = selFlag(); pt = fl ? [fl.lon, fl.lat] : [selected.lon, selected.lat]; }
     else if (other && other.mark && other.mark.placed) pt = [other.mark.lon, other.mark.lat];
     else if (other && other.seat) pt = [other.seat.lon, other.seat.lat];
     else if (pick && pick.flag) { const f = flagAt(pick.sid, Y), d = f && f.lon == null ? DOT_OF.get(flagId(f)) : null; if (f && f.lon != null) pt = [f.lon, f.lat]; else if (d) pt = [d.lon, d.lat]; }
