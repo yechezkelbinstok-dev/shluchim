@@ -352,9 +352,9 @@ class Film:
             s._cap[t] = best
         return s._cap[t]
     def boxes(s, n, kd, X, Y):
-        """the eight places of a name (right, left, above, below, the four corners); a look with +: farther out, for as long as his own dot, which is bigger, stands there (staying)"""
+        """the eight places of a name (right, left, above, below, the four corners); a look with +: a hair farther out, for the whole film, at a town where he stops: his dot is bigger than the town's, and the name never moves (notes 168, 185, 193, 200, 202)"""
         wide = kd[-1] == '+'; kd = kd.rstrip('+'); k, sz, dot, _ = s.ST[kd]; w = s._w.setdefault((n, kd), width(n, k, sz)); o = []
-        for i, (x, y) in enumerate(places(n, k, sz, 14 if wide else dot * .68 + s.GAP[kd])):
+        for i, (x, y) in enumerate(places(n, k, sz, max(12.6, dot * .68 + s.GAP[kd]) if wide else dot * .68 + s.GAP[kd])):
             y1 = Y + sz * .5 if i < 2 else Y + y + (sz * .1 if i in (2, 4, 6) else 0); o.append((X + x, y1 - sz * (1 if i < 2 else .8), X + x + w, y1))
         return tuple(o)
     def w(s, t, k, sz, ls=0): return s._w.setdefault((t, k, sz, ls), width(t, k, sz, ls))
