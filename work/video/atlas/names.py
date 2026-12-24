@@ -9,7 +9,7 @@ PLAIN = {'Göteborg', 'Stockholm', 'Vichy', 'Nice', 'Marseille', 'Lisbon'}   # s
 WEIGHT = {'Kremenchug': [('1812-09-01', 'chabad')], 'Shklov': [('1772', 'chabad')], 'Poltava': [('1885', 'chabad')]}      # (Poltava: Reb Yaakov Mordechai Bezpalov, its Chabad rav for over 30 years until 5676)
 HIDE = {'Otvotsk': '1935-07-01'}                                        # not on the map before he moves there
 SIDE = (0, .03, .05, .06, .07, .08, .10, .11)                            # right of its dot if all else is equal, then left, above, below, the corners
-FIRST = {'Lubavitch', 'Liadi'}                                         # of the towns of the same weight, these are set down first
+FIRST = {'Lubavitch', 'Liadi', 'Horodok'}                                         # of the towns of the same weight, these are set down first
 STEP, FADE = 6, 48                                                     # frames between looks; frames a name takes to come in the middle of the picture
 class Item: pass
 def looks(F):
@@ -63,6 +63,20 @@ def plan(F, carry=None):
             p = R[a + k]
             if len(p): b = B[k]; o[k] = ((p[:, 0] > b[0] - 5) & (p[:, 0] < b[2] + 5) & (p[:, 1] > b[1] - 4) & (p[:, 1] < b[3] + 4)).any()
         return o
+    # ---- the T'chum's line: a small town's name goes to the side where the line does not run through it, if there is one
+    TL = []
+    for t, r in F.tch:
+        if r is None: TL.append((t, None)); continue
+        g = max(r); P = F.tchraw[(t, g)]; TL.append((t, np.vstack([F.dense(q, 1.) for q in P]) if P else None))
+    def pale(B, a):
+        """how much of a name the T'chum's line runs through (0 to 1), over the looks at which it is seen"""
+        if not TL: return 0.
+        w = np.nonzero((B[:, 0] > 0) & (B[:, 2] < 1920) & (B[:, 1] > 0) & (B[:, 3] < 1080))[0]; h = []
+        for k in w[np.unique(np.linspace(0, len(w) - 1, min(9, len(w))).astype(int))] if len(w) else []:
+            f = int(fr[a + k]); i = np.searchsorted([t for t, _ in TL], F.date[f], 'right') - 1
+            if i < 0 or TL[i][1] is None: h.append(0.); continue
+            p = F.view(f)(TL[i][1]); b = B[k]; p = p[(p[:, 0] > b[0] - 3) & (p[:, 0] < b[2] + 3) & (p[:, 1] > b[1] - 2) & (p[:, 1] < b[3] + 2)]; h.append(min(1., (len(p) and (np.ptp(p[:, 0]) + np.ptp(p[:, 1])) / (b[2] - b[0]))))
+        return float(np.mean(h)) if h else 0.
     done = []                                                          # what stands already: (first look, last look, boxes, dots or None, name)
     def clash(B, a, dot=None):
         o = np.zeros(len(B), bool); b = a + len(B)
@@ -152,7 +166,7 @@ def plan(F, carry=None):
             for side in range(8):
                 B = np.stack(F.boxes(q.t[0], q.k, q.X, q.Y)[side], 1); see, bad = faults(B, q.a, q.X, q.Y, q.stop); see = see | ((q.X > 0) & (q.X < 1920) & (q.Y > 0) & (q.Y < 1080)); c = see & clash(B, q.a, D); ln = online(B, q.a) & see
                 if not q.stop: c = c | ln
-                W = windows(see, bad | c, q.a, first, last, q.late, strict=not q.stop and (STRICT > 1 or STRICT and q.k == 'town')); on = sum(w[4] for w in W); score = (on - (1.0 * sum(int(ln[x:y].sum()) for x, y, *_ in W) if q.stop else 0) + (9e3 if q.a == 0 and q.t[0] in carry and carry[q.t[0]][0] == side and W and W[0][0] == 0 else 0) + (.25 * on if any(w[2] == side for w in F.P.get(q.i, ())) else 0) - SIDE[side] * on, )
+                W = windows(see, bad | c, q.a, first, last, q.late, strict=not q.stop and (STRICT > 1 or STRICT and q.k == 'town')); on = sum(w[4] for w in W); score = (on - (1.0 * sum(int(ln[x:y].sum()) for x, y, *_ in W) if q.stop else 0) + (9e3 if q.a == 0 and q.t[0] in carry and carry[q.t[0]][0] == side and W and W[0][0] == 0 else 0) + (.25 * on if any(w[2] == side for w in F.P.get(q.i, ())) else 0) - SIDE[side] * on - (.4 * pale(B, q.a) * on if on and q.k in ('town', 'chabad') and q.t[0] not in FIRST else 0), )
                 if on and (best is None or score > best[0]): best = (score, side, W, B)
                 if q.stop: q.alt = getattr(q, 'alt', []) + [(int((see & (bad | c)).sum()) + .5 * int(ln.sum()), side, B, see)]
             if q.a == 0 and q.t[0] in carry and not (best and best[1] == carry[q.t[0]][0] and best[2][0][0] == 0):      # (it stood there when the piece before ended, and cannot stay: it goes slowly, and may come elsewhere later)
