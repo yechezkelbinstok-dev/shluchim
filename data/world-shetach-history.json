@@ -1,0 +1,3085 @@
+{
+ "about": "The world's shetachim by year, outside the US and Canada (whose history is data/shetach-history.json), in the same form: 'heads' is keyed by shetach id (data/shetachim.json), its heads oldest first, each {head, from, fromBound, fromHeb, how, confidence, sources, note, he}; 'areas' is keyed by the map's piece id ('<country or state>:<shetach id>', as in web/data/geo.json), its periods oldest first, each {shetach, from, how, note}; a period with shetach null is a gap (no shliach heading it then). Before the first period the area was in no shetach. A shetach starts when its first head began there. Researched Dec 24, 2026 (owner, Dec 24: 'There should also be an option in the growth map to do by shetachim'; asked how to date the shetachim outside the US and Canada, the owner chose 'Research first'). Sources: the Chabadpedia copy (24 Dec 2026), data/founding-years.json, and web searches; 'search excerpt' marks a quote read in a search result, its page not opened. Hebrew years are given as the slot h−3760 (5740 is 1980), with fromHeb. how: stated (a source states it), news, list (a list or directory year: The Rebbe's Impact, the Kinus roll call; LOW), range (only bounds), assumed (our reading, not a source: mostly the other countries of a shetach with several, counted from its start), owner. Confidence as in data/founding-years.json.",
+ "heads": {
+  "united-kingdom": [
+   {
+    "head": "Nachman Sudak",
+    "from": "1959",
+    "fromHeb": 5719,
+    "how": "stated",
+    "confidence": "high",
+    "sources": [
+     {
+      "url": "https://derher.org/wp-content/uploads/63-Kislev-5778-05.pdf",
+      "title": "A Chassidisher Derher, Kislev 5778, 'The Beis Chabad'",
+      "quote": "When Rabbi Nachman Sudak, a\"h, left for England in 5719, the Rebbe instructed him to establish a branch of Merkos"
+     },
+     {
+      "title": "Chabadpedia, \"נחמן סודק\" (copy of 24 Dec 2026)",
+      "quote": "הרב סודק הגיע לשליחות באנגליה בשנת תש\"כ ... והוא היה השליח הראשון"
+     }
+    ],
+    "note": "Chabadpedia has him arriving in 5720; the Derher has him leaving for England in 5719 (data/founding-years.json, 117824, 1959). Head shliach until his passing on 17 Sivan 5774 (15 June 2014; JTA, 16 June 2014).",
+    "he": "נחמן סודק"
+   },
+   {
+    "head": "Hanholo of Chabad Lubavitch UK",
+    "from": null,
+    "fromBound": {
+     "after": "2014-06-15"
+    },
+    "how": "range",
+    "confidence": "low",
+    "note": "The leadership board in place of a head shliach. When it took over is not found; it can only be after Rabbi Sudak's passing (15 June 2014). His son Rabbi Bentzi Sudak was then chief executive of Chabad Lubavitch UK (Jewish Journal, June 2014)."
+   }
+  ],
+  "france": [
+   {
+    "head": "Shmuel Azimov",
+    "from": "1968",
+    "how": "stated",
+    "confidence": "low",
+    "sources": [
+     {
+      "url": "https://www.lubavitch.com/leader-mentor-rabbi-shmuel-azimov-69-mourned-by-paris-jewish-community/",
+      "title": "Lubavitch.com, on his passing, Nov 2014"
+     },
+     {
+      "url": "https://crownheights.info/notices/457932/boruch-dayan-hoemes-reb-shmuel-azimov-69-obm",
+      "title": "CrownHeights.info notice, Nov 2014"
+     }
+    ],
+    "note": "Head shliach of Paris from 1968 until his passing on 5 Nov 2014 (search excerpts, the pages not opened). Low: 1968 is also the year Merkos's list gives his center (data/founding-years.json, 330228). Earlier Chabad in France (Rabbi Binyomin Gorodetsky's European office in Paris from 1947, the Brunoy yeshiva) is not counted as this shetach.",
+    "he": "שמואל עזימוב"
+   },
+   {
+    "head": "Mendy Azimov",
+    "from": null,
+    "fromBound": {
+     "after": "2014-11-05"
+    },
+    "how": "range",
+    "confidence": "medium",
+    "sources": [
+     {
+      "url": "https://www.chabad.org/2752911",
+      "title": "Chabad.org: 'his son and present head Shliach, Rabbi Mendel Azimov'"
+     }
+    ],
+    "note": "His son; no dated handover found, so from his father's passing.",
+    "he": "מענדי עזימוב"
+   }
+  ],
+  "italy": [
+   {
+    "head": "Gershon Mendel Garelik",
+    "from": "1958-12-01",
+    "how": "stated",
+    "confidence": "high",
+    "sources": [
+     {
+      "url": "https://www.chabad.org/news/article_cdo/aid/5045087",
+      "title": "Chabad.org News, his obituary, Feb 2021",
+      "quote": "On Dec. 1, that year corresponding to the 19th of Kislev, ... the Gareliks arrived in Milan to begin their work."
+     }
+    ],
+    "note": "Passed away 13 Feb 2021 (1 Adar 5781).",
+    "he": "גרשון מענדל גרליק"
+   },
+   {
+    "head": "Avraham Chazan",
+    "from": null,
+    "fromBound": {
+     "after": "2021-02-13"
+    },
+    "how": "range",
+    "confidence": "low",
+    "note": "Rabbi Garelik's son-in-law and a member of Milan's rabbinate (Hamichlol); named head shliach in an undated Anash.org report. When he became head is not found.",
+    "he": "אברהם חזן"
+   }
+  ],
+  "belgium": [
+   {
+    "head": "Shabtai Slavaticki",
+    "from": "1977",
+    "how": "stated",
+    "confidence": "medium",
+    "sources": [
+     {
+      "url": "https://chabadpedia.com/index.php/Antwerp",
+      "title": "Chabadpedia (English), Antwerp: sent by the Rebbe to Antwerp in 1977 (search excerpt)"
+     }
+    ],
+    "note": "Head shliach of Belgium and Luxembourg (Chabadpedia).",
+    "he": "שבתי סלבטיצקי"
+   }
+  ],
+  "netherlands": [
+   {
+    "head": "Yitzchak Vorst",
+    "from": "1964",
+    "how": "stated",
+    "confidence": "high",
+    "sources": [
+     {
+      "url": "https://www.chabad.org/article.asp?aid=6262962",
+      "title": "Chabad.org, on his passing, Sept 2023: he established Chabad in the Netherlands in 1964"
+     },
+     {
+      "title": "Chabadpedia, \"הולנד\" (copy of 24 Dec 2026)",
+      "quote": "השליח הראשון - הרב משה יצחק פורסט"
+     }
+    ],
+    "note": "Rabbi Moshe Yitzchak Vorst, the first shliach, in Amstelveen; passed away Sept 2023.",
+    "he": "יצחק פורסט"
+   },
+   {
+    "head": "Binyomin Jacobs",
+    "from": "1975",
+    "how": "stated",
+    "confidence": "low",
+    "sources": [
+     {
+      "url": "https://www.jta.org/2014/08/05/global/attacks-have-a-dutch-chief-rabbi-thinking-of-abandoning-holland",
+      "title": "JTA, 2014: 'who in 1975 was named Dutch emissary for the Chabad-Lubavitch movement'"
+     }
+    ],
+    "note": "Named the Dutch emissary in 1975; called head shliach by 2008 (CrownHeights.info, his installation as chief rabbi). When the lead passed from Rabbi Vorst to him is not stated: LOW.",
+    "he": "בנימין ג׳ייקובס"
+   }
+  ],
+  "austria": [
+   {
+    "head": "Yaakov Yitzchak Biderman",
+    "from": "1980",
+    "fromHeb": 5740,
+    "how": "stated",
+    "confidence": "medium",
+    "sources": [
+     {
+      "title": "Chabadpedia, \"יעקב יצחק בידרמן\" (copy of 24 Dec 2026)",
+      "quote": "בשנת תש\"מ ... נאמר לו כי נבחר לשמש כשליח הרבי לאוסטריה"
+     }
+    ],
+    "he": "יעקב יצחק בידרמן"
+   }
+  ],
+  "switzerland": [
+   {
+    "head": "Mendel Rosenfeld",
+    "from": "1982",
+    "fromHeb": 5742,
+    "how": "stated",
+    "confidence": "high",
+    "sources": [
+     {
+      "title": "Chabadpedia, \"מנחם מענדל רוזנפלד\" (copy of 24 Dec 2026)",
+      "quote": "בשנת תשמ\"ב הסכים להצעת מרכז לענייני חינוך לצאת לשליחות בשווייץ ויצא לציריך ... והיה השליח הראשון בשווייץ"
+     }
+    ],
+    "he": "מענדל רוזנפלד"
+   }
+  ],
+  "germany": [
+   {
+    "head": "Yisroel Diskin",
+    "from": "1989",
+    "how": "stated",
+    "confidence": "high",
+    "sources": [
+     {
+      "url": "https://derher.org/wp-content/uploads/5785-12-10.pdf",
+      "title": "A Chassidisher Derher, Elul 5785, 'Pinpoints – Munich'",
+      "quote": "The Rebbe's blessing came in the winter of 5749, and the first shluchim ever sent to Germany were on their way"
+     }
+    ],
+    "note": "Early 1989 (the Rebbe answered them on 7 Nissan 5749, after they arrived).",
+    "he": "ישראל דיסקין"
+   }
+  ],
+  "hungary": [
+   {
+    "head": "Baruch Oberlander",
+    "from": "1989",
+    "fromHeb": 5749,
+    "how": "stated",
+    "confidence": "high",
+    "sources": [
+     {
+      "title": "Chabadpedia, \"ברוך אוברלנדר\" (copy of 24 Dec 2026)",
+      "quote": "בקיץ תשמ\"ט ... נשלח לבודפשט על ידי הרבי"
+     }
+    ],
+    "he": "ברוך אוברלנדר"
+   }
+  ],
+  "moldova": [
+   {
+    "head": "Zalman Abelsky",
+    "from": "1989",
+    "fromHeb": 5749,
+    "how": "stated",
+    "confidence": "high",
+    "sources": [
+     {
+      "title": "Chabadpedia, \"זלמן טוביה אבלסקי\" (copy of 24 Dec 2026)",
+      "quote": "בקיץ תשמ\"ט פנו אליו אנשי עזרת אחים וביקשוהו לנסוע לשליחות לקישינב ומולדובה"
+     }
+    ],
+    "note": "Passed away 29 Sivan 5774 (27 June 2014).",
+    "he": "זלמן אבלסקי"
+   },
+   {
+    "head": "Zushe Abelsky",
+    "from": null,
+    "fromBound": {
+     "after": "2014-06-27"
+    },
+    "how": "range",
+    "confidence": "medium",
+    "note": "His son, head of Chabad's institutions in Moldova (Chabadpedia); no dated handover found.",
+    "he": "זושא אבלסקי"
+   }
+  ],
+  "russia": [
+   {
+    "head": "Berel Lazar",
+    "from": "1990",
+    "fromHeb": 5750,
+    "how": "stated",
+    "confidence": "high",
+    "sources": [
+     {
+      "title": "Chabadpedia, \"בערל לאזאר\" (copy of 24 Dec 2026)",
+      "quote": "בשנת תש\"נ קיבל את ברכתו של הרבי ונשלח ... כשליח הרבי למוסקבה"
+     }
+    ],
+    "he": "בערל לאזאר"
+   }
+  ],
+  "latvia": [
+   {
+    "head": "Mordechai Glazman",
+    "from": "1992",
+    "how": "stated",
+    "confidence": "high",
+    "sources": [
+     {
+      "title": "Lechaim, Feb 2000 (issue 94): 'С приездом в Ригу в 1992 году раввина Мордехая Глазмана'",
+      "via": "data/founding-years.json, 117907"
+     }
+    ],
+    "he": "מרדכי גלזמן"
+   }
+  ],
+  "slovakia": [
+   {
+    "head": "Baruch Myers",
+    "from": "1993",
+    "fromHeb": 5753,
+    "how": "stated",
+    "confidence": "high",
+    "sources": [
+     {
+      "title": "Shturem's ספר השלוחים און-ליין, 2016: 'מתי יצאתם לשליחות? בשנת תשנ\"ג'",
+      "via": "data/founding-years.json, 117972"
+     }
+    ],
+    "he": "ברוך מאיירס"
+   }
+  ],
+  "lithuania": [
+   {
+    "head": "Sholom Ber Krinsky",
+    "from": "1994",
+    "how": "stated",
+    "confidence": "high",
+    "sources": [
+     {
+      "title": "Chabadpedia, \"שלום דובער קרינסקי\" (copy of 24 Dec 2026)",
+      "quote": "בתחילת שנת תשנ\"ה יצא לפעול בשליחות הרבי בווילנה"
+     }
+    ],
+    "note": "The start of 5755: autumn 1994.",
+    "he": "שלום בער קרינסקי"
+   }
+  ],
+  "sweden": [
+   {
+    "head": "Alexander Namdar",
+    "from": "1991",
+    "how": "stated",
+    "confidence": "medium",
+    "sources": [
+     {
+      "url": "https://collive.com/swede-success/",
+      "title": "COLlive: the Rebbe sent them to Gothenburg in 1991, the first Chabad outpost in Scandinavia (search excerpt)"
+     }
+    ],
+    "note": "Lubavitch.com (2009): Leah Namdar 18 years in Gothenburg.",
+    "he": "אלכסנדר נמדר"
+   }
+  ],
+  "czech-republic": [
+   {
+    "head": "Manis Barash",
+    "from": "1996",
+    "how": "stated",
+    "confidence": "medium",
+    "sources": [
+     {
+      "url": "https://chabadprague.cz/en/en-about-us/",
+      "title": "Chabad Prague, About us: he came with his family in 1996 to open the Chabad Center (search excerpt)"
+     }
+    ],
+    "he": "מניס ברש"
+   }
+  ],
+  "denmark": [
+   {
+    "head": "Yitzi Lowenthal",
+    "from": "1996",
+    "how": "stated",
+    "confidence": "medium",
+    "sources": [
+     {
+      "url": "https://www.chabad.org/article.asp?aid=3515732",
+      "title": "Chabad.org: the Loewenthals came in 1996 (search excerpt)"
+     }
+    ],
+    "note": "Lubavitch.com (2003) says 1997.",
+    "he": "יצחק לוונטל"
+   }
+  ],
+  "romania": [
+   {
+    "head": "Naftali Deutsch",
+    "from": "1999",
+    "how": "stated",
+    "confidence": "high",
+    "sources": [
+     {
+      "url": "https://www.chabadromania.com/about",
+      "title": "Chabad-Lubavitch Romania, About: established in 1999 by Rabbi Naftali and Rebbetzin Risha Deutsch (search excerpt)"
+     }
+    ],
+    "he": "נפתלי דויטש"
+   }
+  ],
+  "bulgaria": [
+   {
+    "head": "Yosef Salamon",
+    "from": "2000-11-05",
+    "how": "stated",
+    "confidence": "high",
+    "sources": [
+     {
+      "title": "Shturem's ספר השלוחים און-ליין, 2016: 'בז' מר חשוון ה'תשס\"א ... יצאנו איש וביתו לבולגריה'",
+      "via": "data/founding-years.json, 118478"
+     }
+    ],
+    "he": "יוסף סלמון"
+   }
+  ],
+  "ireland": [
+   {
+    "head": "Zalman Lent",
+    "from": "2000",
+    "how": "stated",
+    "confidence": "medium",
+    "sources": [
+     {
+      "url": "https://www.chabad.org/library/article_cdo/aid/4679941/jewish/What-Its-Like-to-Be-Irelands-Only-Rebbetzin.htm",
+      "title": "Chabad.org, 'What It's Like to Be Ireland's Only Rebbetzin': in Ireland since 2000 (search excerpt)"
+     }
+    ],
+    "note": "Summer 2000, first as youth rabbi of the Dublin Hebrew Congregation.",
+    "he": "זלמן לנט"
+   }
+  ],
+  "estonia": [
+   {
+    "head": "Shmuel Kot",
+    "from": "2001",
+    "fromHeb": 5761,
+    "how": "stated",
+    "confidence": "high",
+    "sources": [
+     {
+      "title": "Chabadpedia, \"אפרים שמואל קוט\" (copy of 24 Dec 2026)",
+      "quote": "בשנת תשס\"א יצא עם רעייתו לפעול בשליחות הרבי, וייסד את בית חב\"ד בעיר טאלין"
+     }
+    ],
+    "he": "שמואל קוט"
+   }
+  ],
+  "greece": [
+   {
+    "head": "Mendel Hendel",
+    "from": "2001",
+    "how": "stated",
+    "confidence": "medium",
+    "sources": [
+     {
+      "url": "https://www.chabad.gr/66159",
+      "title": "Chabad of Greece, About: a permanent center in Athens from spring 2001, run by Rabbi Mendel and Nechama Hendel (search excerpt)"
+     }
+    ],
+    "he": "מענדל הנדל"
+   }
+  ],
+  "cyprus": [
+   {
+    "head": "Aryeh Zeev Raskin",
+    "from": "2002",
+    "fromHeb": 5762,
+    "how": "stated",
+    "confidence": "high",
+    "sources": [
+     {
+      "title": "Chabadpedia, \"אריה זאב רסקין\" (copy of 24 Dec 2026)",
+      "quote": "בשנת תשס\"ב יצא בשליחות הרבי לקפריסין"
+     }
+    ],
+    "he": "אריה זאב רסקין"
+   }
+  ],
+  "finland": [
+   {
+    "head": "Benyamin Wolff",
+    "from": "2003-09",
+    "how": "stated",
+    "confidence": "medium",
+    "sources": [
+     {
+      "url": "https://www.lubavitch.fi/templates/articlecco_cdo/aid/1173229/jewish/About-Chabad.htm",
+      "title": "Chabad of Finland, About: the Wolffs opened it in 2003 (search excerpt; September 2003 per Powerbase)"
+     }
+    ],
+    "he": "בנימין וולף"
+   }
+  ],
+  "norway": [
+   {
+    "head": "Shaul Wilhelm",
+    "from": "2004-06",
+    "how": "stated",
+    "confidence": "medium",
+    "sources": [
+     {
+      "url": "https://www.chabad.org/article.aspx?aid=2923784",
+      "title": "Chabad.org: the Wilhelms landed in Oslo in 2004 (search excerpt; June 2004 in another account)"
+     }
+    ],
+    "he": "שאול ווילהלם"
+   }
+  ],
+  "croatia": [
+   {
+    "head": "Pinny Zaklas",
+    "from": "2004",
+    "how": "stated",
+    "confidence": "medium",
+    "sources": [
+     {
+      "url": "https://lubavitch.com/the-lamplighters-of-zagreb/",
+      "title": "Lubavitch.com: Pini and Raizy Zaklas moved to Croatia in 2004 to found its first Chabad center (search excerpt)"
+     }
+    ],
+    "he": "פיני זקלס"
+   }
+  ],
+  "poland": [
+   {
+    "head": "Sholom Ber Stambler",
+    "from": "2005",
+    "how": "stated",
+    "confidence": "medium",
+    "sources": [
+     {
+      "url": "https://www.lubavitch.com/new-chabad-house-opens-in-warsaw/",
+      "title": "Lubavitch.com: the Stamblers came to Warsaw in late 2005 (search excerpt)"
+     }
+    ],
+    "note": "With his brother Mayer; JTA then: Chabad's first full-time center in Poland.",
+    "he": "שלום בער שטמבלר"
+   }
+  ],
+  "northern-cyprus": [
+   {
+    "head": "Chaim Hillel Azimov",
+    "from": "2008-03",
+    "how": "stated",
+    "confidence": "medium",
+    "sources": [
+     {
+      "url": "https://www.chabad.org/news/article_cdo/aid/995142/jewish/Community-Grows-in-North-Cyprus.htm",
+      "title": "Chabad.org, 'Community Grows in North Cyprus': the Azimovs moved to Kyrenia in March 2008 (search excerpt)"
+     }
+    ],
+    "note": "Powerbase: in Nov 2023 the authorities sealed the center and he left with his family; not checked.",
+    "he": "חיים הלל עזימוב"
+   }
+  ],
+  "lower-balkans": [
+   {
+    "head": "Yoel Kaplan",
+    "from": "2008",
+    "fromHeb": 5768,
+    "how": "stated",
+    "confidence": "high",
+    "sources": [
+     {
+      "title": "Chabadpedia, \"יואל קפלן\" (copy of 24 Dec 2026)",
+      "quote": "בשנת תשס\"ח החל לפעול בשליחות הרבי בסלוניקי שביוון"
+     }
+    ],
+    "note": "Crowned chief rabbi of Albania in 5770.",
+    "he": "יואל קפלן"
+   }
+  ],
+  "serbia": [
+   {
+    "head": "Yehoshua Kaminetzky",
+    "from": "2008",
+    "fromHeb": 5768,
+    "how": "stated",
+    "confidence": "high",
+    "sources": [
+     {
+      "title": "Chabadpedia, \"יהושע קמינצקי\" (copy of 24 Dec 2026)",
+      "quote": "בשנת תשס\"ח הקים את בית חב\"ד סרביה"
+     }
+    ],
+    "he": "יהושע קמינצקי"
+   }
+  ],
+  "portugal": [
+   {
+    "head": "Eli Rosenfeld",
+    "from": "2010",
+    "how": "stated",
+    "confidence": "high",
+    "sources": [
+     {
+      "url": "https://www.chabad.org/article.asp?aid=1745454",
+      "title": "Chabad.org: arrived at the end of 2010, the first full-time Chabad emissaries in Portugal (search excerpt)"
+     }
+    ],
+    "he": "אלי רוזנפלד"
+   }
+  ],
+  "malta": [
+   {
+    "head": "Chaim Segal",
+    "from": "2012-12",
+    "how": "stated",
+    "confidence": "high",
+    "sources": [
+     {
+      "title": "CrownHeights.info, 8 July 2013: 'The Segals ... moved to Malta in December'",
+      "via": "data/founding-years.json, 2015539"
+     }
+    ],
+    "he": "חיים סגל"
+   }
+  ],
+  "montenegro": [
+   {
+    "head": "Ari Edelkopf",
+    "from": "2017",
+    "how": "stated",
+    "confidence": "medium",
+    "sources": [
+     {
+      "url": "https://www.chabad.org/article.asp?aid=3850927",
+      "title": "Chabad.org: settled in Podgorica in time for the High Holidays of 2017 (search excerpt)"
+     }
+    ],
+    "he": "ארי אדלקופף"
+   }
+  ],
+  "iceland": [
+   {
+    "head": "Avraham Feldman",
+    "from": "2018",
+    "how": "stated",
+    "confidence": "medium",
+    "sources": [
+     {
+      "url": "https://www.jpost.com/diaspora/iceland-to-receive-1st-resident-rabbi-in-recent-history-542385",
+      "title": "Jerusalem Post, 2018: first visited in 2017, moved a year later (search excerpt)"
+     }
+    ],
+    "he": "אברהם פלדמן"
+   }
+  ],
+  "spain": [
+   {
+    "head": "Yitzchok Goldstein",
+    "from": "1977",
+    "how": "stated",
+    "confidence": "medium",
+    "sources": [
+     {
+      "url": "https://powerbase.info/index.php/Chabad_Lubavitch_of_Spain",
+      "title": "Powerbase, Chabad Lubavitch of Spain: the Rebbe sent him to Madrid in 1977, the first permanent Chabad emissaries in Spain (search excerpt)"
+     }
+    ],
+    "note": "A travel site has Malaga in 1977 and Madrid from 1979. Passed away Aug 2023 (CrownHeights.info, via Powerbase).",
+    "he": "יצחק גולדשטיין"
+   },
+   {
+    "head": "Shneur Zalman Goldstein",
+    "from": null,
+    "fromBound": {
+     "after": "2023-08"
+    },
+    "how": "range",
+    "confidence": "low",
+    "note": "His son, in Madrid from about 2017; no dated handover found.",
+    "he": "שניאור זלמן גולדשטיין"
+   }
+  ],
+  "ukraine": [
+   {
+    "head": null,
+    "from": "1989",
+    "how": "list",
+    "confidence": "medium",
+    "note": "No head (noCentralLeadership). Counted from the first Chabad center in Ukraine in data/founding-years.json: the Jewish Community of Ivano-Frankovsk, 1989 (medium; Dnepr's is 1990, high)."
+   }
+  ],
+  "armenia": [
+   {
+    "head": "Gershon Meir Burshtein",
+    "from": "1992",
+    "how": "list",
+    "confidence": "low",
+    "sources": [
+     {
+      "url": "data/sources/kinus-5787-roll-call.json",
+      "title": "Kinus HaShluchim roll call: Armenia, established 1992"
+     }
+    ],
+    "note": "Chabadpedia: 'in 5755 he returned to Armenia to serve as the Rebbe's shliach and chief rabbi', so he was there before 5755.",
+    "he": "גרשון מאיר בורשטיין"
+   }
+  ],
+  "kazakhstan": [
+   {
+    "head": "Yeshaya Elazar Cohen",
+    "from": "1994-08",
+    "how": "stated",
+    "confidence": "high",
+    "sources": [
+     {
+      "title": "Beis Moshiach, 31 Oct 2019: 'We arrived in Alma Ata exactly fifty years after the passing of R' Levi Yitzchok' (Av 5754)",
+      "via": "data/founding-years.json, 4936718"
+     }
+    ],
+    "note": "Recognized by Rabbi Berel Lazar as head shliach of Kazakhstan in 5781 (Chabadpedia).",
+    "he": "ישעיה אלעזר כהן"
+   }
+  ],
+  "uzbekistan": [
+   {
+    "head": "Abba Dovid Gurevitch",
+    "from": "1990",
+    "how": "stated",
+    "confidence": "medium",
+    "sources": [
+     {
+      "url": "https://www.jta.org/2008/04/13/default/uzbekistans-chief-rabbi-loses-accreditation",
+      "title": "JTA, 13 Apr 2008: in Tashkent since 1990 (search excerpt)"
+     },
+     {
+      "url": "https://anash.org/rabbi-abba-dovid-gurevitch-88-ah",
+      "title": "Anash.org obituary: 'Head Shliach of Central Asia' (search excerpt)"
+     }
+    ],
+    "note": "His visa was not renewed in 2008 and he had to leave.",
+    "he": "אבא דוד גורביץ"
+   },
+   {
+    "head": "Chaim Moshe Mordechai Shaikevitz",
+    "from": "2023",
+    "how": "list",
+    "confidence": "low",
+    "note": "The Rebbe's Impact's couple record (data/founding-years.json, 6656076). Between 2008 and then, Rabbi Gurevitch's grandson Rabbi Yisroel Ganzburg worked in Tashkent in his place (Anash.org); not counted as head.",
+    "he": "חיים משה מרדכי שייקביץ"
+   }
+  ],
+  "georgia-country": [
+   {
+    "head": "Meir Kozlovsky",
+    "from": "2005",
+    "fromHeb": 5765,
+    "how": "stated",
+    "confidence": "medium",
+    "sources": [
+     {
+      "url": "https://chabadtbilisi.ge/en/chabad-house/",
+      "title": "Chabad House Tbilisi: the Kozlovskys went to Tbilisi in 5765 (search excerpt)"
+     }
+    ],
+    "he": "מאיר קוזלובסקי"
+   }
+  ],
+  "kyrgyzstan": [
+   {
+    "head": "Arye Raichman",
+    "from": "2000",
+    "how": "stated",
+    "confidence": "medium",
+    "sources": [
+     {
+      "url": "https://www.chabad.org/article.asp?aid=1238721",
+      "title": "Chabad.org: Chabad sent him to Bishkek; Powerbase: founded 2000 by Arie and Esther Raichman (search excerpt)"
+     }
+    ],
+    "he": "אריה רייכמן"
+   }
+  ],
+  "azerbaijan": [
+   {
+    "head": "Meir Brook",
+    "from": "2001",
+    "how": "stated",
+    "confidence": "medium",
+    "sources": [
+     {
+      "title": "Lechaim, May 2007 (issue 181): 'шесть лет назад в Баку приехал раввин Меир Брук – посланник Любавичского Ребе'",
+      "via": "data/founding-years.json, 118599"
+     }
+    ],
+    "he": "מאיר ברוק"
+   },
+   {
+    "head": "Shneor Segal",
+    "from": null,
+    "fromBound": {
+     "after": "2002",
+     "by": "2010"
+    },
+    "how": "range",
+    "confidence": "low",
+    "note": "Head shliach and Ashkenazi chief rabbi of Azerbaijan. Sources disagree on when he came: 2002 (Chabad of Baku), 2003, about 2008 (Ynet, 2022), 2010 (JTA).",
+    "he": "שניאור סגל"
+   }
+  ],
+  "china": [
+   {
+    "head": "Mordechai Avtzon",
+    "from": "1986-09-05",
+    "how": "stated",
+    "confidence": "high",
+    "sources": [
+     {
+      "url": "https://derher.org/wp-content/uploads/80-nissan-5779-rabbi-mordechai-avtzon-on-his-shlichus-to-hong-kong.pdf",
+      "title": "A Chassidisher Derher, Nissan 5779",
+      "quote": "On Rosh Chodesh Elul that year (5746), we started \"Chabad of Hong Kong\""
+     }
+    ],
+    "note": "The Avtzons were in Hong Kong from 5745, within the community. He is called the regional director over Japan (Lubavitch.com) and oversaw the opening in Vietnam (Powerbase).",
+    "he": "מרדכי אבצן"
+   }
+  ],
+  "thailand": [
+   {
+    "head": "Yosef Chaim Kantor",
+    "from": "1993-05-05",
+    "how": "stated",
+    "confidence": "high",
+    "sources": [
+     {
+      "title": "Chabadpedia, \"יוסף חיים קנטור\" (copy of 24 Dec 2026)",
+      "quote": "בי\"ד אייר תשנ\"ג הגיע לתאילנד יחד עם זוגתו וייסד בה את בית חב\"ד"
+     }
+    ],
+    "he": "יוסף חיים קנטור"
+   }
+  ],
+  "singapore": [
+   {
+    "head": "Mordechai Abergel",
+    "from": "1994",
+    "how": "stated",
+    "confidence": "medium",
+    "sources": [
+     {
+      "url": "https://singaporejews.com/the-rabbi/",
+      "title": "Jewish Community of Singapore, The Rabbi: came in 1994 (search excerpt)"
+     }
+    ],
+    "he": "מרדכי אברג׳ל"
+   }
+  ],
+  "japan": [
+   {
+    "head": "Mendi Sudakevich",
+    "from": "2000",
+    "how": "stated",
+    "confidence": "low",
+    "sources": [
+     {
+      "url": "https://www.chabad.jp/templates/articlecco_cdo/aid/444010/jewish/About-Chabad-of-Japan.htm",
+      "title": "Chabad of Japan, About: the Tokyo center from 2000 (search excerpt)"
+     }
+    ],
+    "note": "Others: arrived 1998 (Chabad.org); invited full time in 2001 by the regional director, Rabbi Mordechai Avtzon (Lubavitch.com).",
+    "he": "מענדי סודקביץ׳"
+   }
+  ],
+  "nepal": [
+   {
+    "head": "Chezky Lifshitz",
+    "from": "2000",
+    "how": "stated",
+    "confidence": "medium",
+    "sources": [
+     {
+      "url": "https://www.jta.org/2016/03/28/united-states/the-worlds-largest-seder-in-nepal-will-go-on-despite-slow-earthquake-recovery",
+      "title": "JTA, 28 Mar 2016: opened the Chabad House in 2000, the first permanent envoy (search excerpt)"
+     }
+    ],
+    "note": "Some sources say 1999. Seders were held in Kathmandu from 1987-89 by visitors.",
+    "he": "חזקי ליפשיץ"
+   }
+  ],
+  "vietnam": [
+   {
+    "head": "Menachem Hartman",
+    "from": "2006-09",
+    "how": "stated",
+    "confidence": "medium",
+    "sources": [
+     {
+      "url": "https://www.jpost.com/travel/travel-news/article-252620",
+      "title": "Jerusalem Post: arrived in Saigon a few weeks before Rosh Hashanah (2006) (search excerpt)"
+     }
+    ],
+    "he": "מנחם הרטמן"
+   }
+  ],
+  "south-korea": [
+   {
+    "head": "Osher Litzman",
+    "from": "2008-04",
+    "how": "stated",
+    "confidence": "medium",
+    "sources": [
+     {
+      "url": "https://www.jta.org/archive/a-lubavitch-emissary-couple-arrived-in-seoul-recently",
+      "title": "JTA: arrived in Seoul to establish the first Chabad House in South Korea; spring 2008, just before Pesach (search excerpt)"
+     }
+    ],
+    "he": "אושר ליצמן"
+   }
+  ],
+  "taiwan": [
+   {
+    "head": "Shlomi Tabib",
+    "from": "2011-07-05",
+    "how": "stated",
+    "confidence": "high",
+    "sources": [
+     {
+      "title": "Shturem's ספר השלוחים און-ליין, 2016: 'מתי יצאתם לשליחות? ג' תמוז תשע\"א'",
+      "via": "data/founding-years.json, 2850083"
+     }
+    ],
+    "he": "שלומי טביב"
+   }
+  ],
+  "india": [
+   {
+    "head": null,
+    "from": "2000",
+    "how": "assumed",
+    "confidence": "low",
+    "note": "A territory of Thailand's shetach (Rabbi Kantor). When it came under him is not found; counted from the first dated center in India in data/founding-years.json, Chabad Dharamsala (2000)."
+   }
+  ],
+  "israel": [
+   {
+    "head": "Vaad of Tzeirei Agudas Chabad",
+    "from": "1951",
+    "how": "stated",
+    "confidence": "high",
+    "sources": [
+     {
+      "url": "https://chabadlibrary.org/books/1200780421",
+      "title": "Igros Kodesh vol 4, letter 1,184 (9 Elul 5711), to the 'ועד צעירי אגודת חב\"ד'",
+      "via": "data/founding-years.json, 118095"
+     }
+    ],
+    "note": "Organized in summer 5711. Its chairman before 5718 is not found.",
+    "he": "ועד צעירי אגודת חב״ד"
+   },
+   {
+    "head": "Yisrael Leibov",
+    "from": "1958",
+    "fromHeb": 5718,
+    "how": "stated",
+    "confidence": "high",
+    "sources": [
+     {
+      "title": "Chabadpedia, \"ישראל לייבוב\" (copy of 24 Dec 2026)",
+      "quote": "בשנת תשי\"ד, מונה למרכז הפעילות של צעירי אגודת חב\"ד, ובשנת ה'תשי\"ח הפך ליו\"ר"
+     }
+    ],
+    "note": "Chairman until his passing on 19 Adar 5754 (2 Mar 1994).",
+    "he": "ישראל לייבוב"
+   },
+   {
+    "head": "Yosel Aharonov",
+    "from": "1994-03",
+    "how": "stated",
+    "confidence": "medium",
+    "sources": [
+     {
+      "title": "Chabadpedia, \"יוסף יצחק אהרונוב\" (copy of 24 Dec 2026)",
+      "quote": "ובשנת תשמ\"ז מונה למנכ\"ל הארגון ולאחר מכן ליושב הראש שלו"
+     },
+     {
+      "url": "https://www.hamichlol.org.il/יוסף_יצחק_אהרונוב",
+      "title": "Hamichlol: chairman in 5754, after Rabbi Leibov's passing (search excerpt)"
+     }
+    ],
+    "note": "Director-general from 5747.",
+    "he": "יוסל אהרונוב"
+   }
+  ],
+  "turkey": [
+   {
+    "head": "Mendy Chitrik",
+    "from": "2001",
+    "how": "stated",
+    "confidence": "medium",
+    "sources": [
+     {
+      "url": "https://en.wikipedia.org/wiki/Mendy_Chitrik",
+      "title": "Wikipedia: moved to Istanbul in 2001 (search excerpt)"
+     }
+    ],
+    "note": "Rabbi of the Ashkenazi community from 2003.",
+    "he": "מענדי חיטריק"
+   }
+  ],
+  "united-arab-emirates": [
+   {
+    "head": "Levi Duchman",
+    "from": "2020-10",
+    "how": "stated",
+    "confidence": "high",
+    "sources": [
+     {
+      "title": "CrownHeights.info, 24 Oct 2020: 'the Chabad-Lubavitch movement announced its appointment of Rabbi Levi Duchman ... as the Chabad emissary to the UAE'",
+      "via": "data/founding-years.json, 4920073"
+     }
+    ],
+    "he": "לוי דוכמן"
+   }
+  ],
+  "qatar": [
+   {
+    "head": "Eli Chitrik",
+    "from": null,
+    "fromBound": {
+     "after": "2022-11",
+     "by": "2026-12-06"
+    },
+    "how": "range",
+    "confidence": "low",
+    "sources": [
+     {
+      "url": "https://timesofisrael.com/qatars-jewish-community-holds-its-first-public-hanukkah-lighting/",
+      "title": "Times of Israel (JTA), Dec 2026: 'the Chabad rabbi of Qatar's Jewish community' (search excerpt)"
+     }
+    ],
+    "note": "At the World Cup (Nov 2022) he ran a temporary kosher service and Qatar had no resident emissary (JTA, 22 Nov 2022).",
+    "he": "אלי חיטריק"
+   }
+  ],
+  "saudi-arabia": [
+   {
+    "head": "Peretz Garelik",
+    "from": null,
+    "fromBound": {
+     "after": "2021-12",
+     "by": "2026-11"
+    },
+    "how": "range",
+    "confidence": "low",
+    "sources": [
+     {
+      "url": "https://www.moroccoworldnews.com/2026/11/346760/husband-of-moroccos-first-female-head-of-government-prays-at-rebbes-ohel-in-new-york/",
+      "title": "Morocco World News, Nov 2026: 'his son, Rabbi Peretz Garelik, who is active in the Jewish community of Riyadh' (search excerpt)"
+     }
+    ],
+    "note": "In Dec 2021 a Chabad spokesman said there was no emissary to Saudi Arabia (Powerbase). Rabbi Yaakov Herzog, in Riyadh from 2021, was not appointed by Merkos.",
+    "he": "פרץ גרליק"
+   }
+  ],
+  "morocco": [
+   {
+    "head": "Shlomo Matusof",
+    "from": "1951",
+    "fromHeb": 5711,
+    "how": "stated",
+    "confidence": "high",
+    "sources": [
+     {
+      "title": "Chabadpedia, \"שלמה מטוסוב\" (copy of 24 Dec 2026)",
+      "quote": "בשנת תשי\"א נשלח על ידי הרבי למרוקו וניהל שם את מוסדות רשת אהלי יוסף יצחק עד לשנת תנש\"א"
+     },
+     {
+      "url": "https://derher.org/wp-content/uploads/61-Tishrei-5778-05.pdf",
+      "title": "A Chassidisher Derher, Tishrei 5778: 'The first one was Rabbi Matusof, who arrived in the beginning of 5711'"
+     }
+    ],
+    "note": "Directed the Oholei Yosef Yitzchak network until 5751. Rabbi Michoel Lipsker had come to Meknes in Iyar 5710, for its yeshiva.",
+    "he": "שלמה מטוסוב"
+   },
+   {
+    "head": "Yehuda Leib Raskin",
+    "from": "1991",
+    "fromHeb": 5751,
+    "how": "assumed",
+    "confidence": "low",
+    "note": "In Morocco from 5720 (Chabadpedia), until his passing in 2004. Counted as head from the end of Rabbi Matusof's tenure (5751): our reading, not a source.",
+    "he": "יהודה לייב רסקין"
+   },
+   {
+    "head": "Raizel Raskin",
+    "from": "2004",
+    "how": "stated",
+    "confidence": "medium",
+    "note": "His widow directs the operation (Chabad.org); she appointed the Banons.",
+    "he": "רייזל רסקין"
+   },
+   {
+    "head": "Levi Banon",
+    "from": "2008",
+    "how": "stated",
+    "confidence": "medium",
+    "sources": [
+     {
+      "url": "https://religionnews.com/2023/05/22/in-morocco-conference-brings-together-rabbis-from-three-continents/",
+      "title": "RNS, 22 May 2023: 'Rabbi Levi Banon ... who took over Raskin's work in 2008' (search excerpt)"
+     }
+    ],
+    "note": "Chabad.org: in Casablanca since 2009.",
+    "he": "לוי בנון"
+   }
+  ],
+  "tunisia": [
+   {
+    "head": "Nissan Pinson",
+    "from": "1960-01-10",
+    "how": "stated",
+    "confidence": "high",
+    "sources": [
+     {
+      "title": "Chabadpedia, \"ניסן פינסון\" (copy of 24 Dec 2026)",
+      "quote": "בי\"א טבת תש\"כ נשלח למדינת תוניסיה"
+     }
+    ],
+    "note": "Passed away 24 Kislev 5768 (4 Dec 2007).",
+    "he": "ניסן פינסון"
+   },
+   {
+    "head": "Pinson family",
+    "from": null,
+    "fromBound": {
+     "after": "2007-12-04"
+    },
+    "how": "range",
+    "confidence": "medium",
+    "he": "משפחת פינסון"
+   }
+  ],
+  "south-africa": [
+   {
+    "head": "Mendel Lipskar",
+    "from": "1972-02",
+    "how": "stated",
+    "confidence": "high",
+    "sources": [
+     {
+      "url": "https://www.sajr.co.za/lipskars-celebrate-50-years-of-following-their-calling/",
+      "title": "SA Jewish Report, 'Lipskars celebrate 50 years': arrived February 1972, the first Chabad rabbi sent as shliach to southern Africa (search excerpt)"
+     }
+    ],
+    "he": "מענדל ליפסקר"
+   }
+  ],
+  "central-africa": [
+   {
+    "head": "Shlomo Bentolila",
+    "from": "1991-01-16",
+    "how": "stated",
+    "confidence": "high",
+    "sources": [
+     {
+      "title": "Shturem's ספר השלוחים און-ליין, 2016: 'מתי יצאתם לשליחות? ר\"ח שבט ה'תשנ\"א'",
+      "via": "data/founding-years.json, 117894"
+     }
+    ],
+    "he": "שלמה בנטולילה"
+   }
+  ],
+  "mauritius": [
+   {
+    "head": "Laima Barber",
+    "from": "2011",
+    "how": "stated",
+    "confidence": "medium",
+    "sources": [
+     {
+      "url": "https://www.chabad.org/6839588",
+      "title": "Chabad.org: the Barbers have served Mauritius since 2011 (search excerpt)"
+     }
+    ],
+    "he": "ליימה ברבר"
+   }
+  ],
+  "reunion": [
+   {
+    "head": "Menahem Mendel Sibony",
+    "from": "2018",
+    "how": "list",
+    "confidence": "low",
+    "note": "The Rebbe's Impact's year for Chabad La Réunion (data/founding-years.json, 4379754). No other source found.",
+    "he": "מנחם מענדל סיבוני"
+   }
+  ],
+  "victoria": [
+   {
+    "head": "Yitzchak Dovid Groner",
+    "from": "1958",
+    "fromHeb": 5718,
+    "how": "stated",
+    "confidence": "high",
+    "sources": [
+     {
+      "title": "Chabadpedia, \"יצחק דוד גרונר\" (copy of 24 Dec 2026)",
+      "quote": "ובשנת תשי\"ח נשלח על ידי הרבי לאוסטרליה והקים שם מעצמה של מוסדות ופעילות"
+     }
+    ],
+    "note": "Passed away 4 Tammuz 5768 (7 July 2008).",
+    "he": "יצחק דוד גרונר"
+   },
+   {
+    "head": "Chaim Tzvi Groner; Yosel Gutnick",
+    "from": null,
+    "fromBound": {
+     "after": "2008-07-07"
+    },
+    "how": "range",
+    "confidence": "low",
+    "note": "Rabbi Chaim Tzvi Groner replaced his father (Chabadpedia, English). When Rabbi Gutnick took his part is not found.",
+    "he": "חיים צבי גרונר; יוסל גוטניק"
+   }
+  ],
+  "new-south-wales": [
+   {
+    "head": "Pinchus Feldman",
+    "from": "1968",
+    "fromHeb": 5728,
+    "how": "stated",
+    "confidence": "high",
+    "sources": [
+     {
+      "title": "Chabadpedia, \"פנחס פלדמן\" (copy of 24 Dec 2026)",
+      "quote": "בשנת תשכ\"ח נשלח על ידי הרבי לאוסטרליה"
+     }
+    ],
+    "he": "פנחס פלדמן"
+   }
+  ],
+  "tasmania": [
+   {
+    "head": "Yossi Gordon",
+    "from": "1984",
+    "how": "stated",
+    "confidence": "medium",
+    "sources": [
+     {
+      "url": "https://www.chabadtas.com/templates/articlecco_cdo/aid/3826619/jewish/Our-Team.htm",
+      "title": "Chabad of Tasmania, Our Team: founded in 1984 (search excerpt)"
+     }
+    ],
+    "note": "From Melbourne, as visiting rabbi; his son Rabbi Yochanan Gordon lives there from Sept 2011.",
+    "he": "יוסי גורדון"
+   }
+  ],
+  "new-zealand": [
+   {
+    "head": "Menachem Mendel Goldstein",
+    "from": "2007",
+    "how": "stated",
+    "confidence": "medium",
+    "sources": [
+     {
+      "url": "https://www.lubavitch.com/chabad-to-open-kosher-restaurant-in-christchurch-nz/",
+      "title": "CrownHeights.info/Lubavitch.com, 14 May 2008: 'Since their arrival from Brooklyn, NY, a year ago'",
+      "via": "data/founding-years.json, extra-chabad-new-zealand"
+     }
+    ],
+    "he": "מנחם מענדל גולדשטיין"
+   }
+  ],
+  "new-caledonia": [
+   {
+    "head": "Menachem Sabbach",
+    "from": "2017-01",
+    "how": "stated",
+    "confidence": "medium",
+    "sources": [
+     {
+      "url": "https://jta.org/?p=1329466",
+      "title": "JTA, 17 Feb 2017: Chabad New Caledonia opened (January 2017) (search excerpt)"
+     }
+    ],
+    "he": "מנחם סבח"
+   }
+  ],
+  "argentina": [
+   {
+    "head": "Berel Baumgarten",
+    "from": "1957",
+    "how": "stated",
+    "confidence": "high",
+    "sources": [
+     {
+      "title": "Itón Gadol, 7 Mar 2018: 'se estableció en Buenos Aires en 1957'",
+      "via": "data/founding-years.json, 117745"
+     }
+    ],
+    "note": "Chabadpedia: settled there in 5718. Passed away in Adar 5738.",
+    "he": "בערל בוימגרטן"
+   },
+   {
+    "head": "Tzvi Grunblatt",
+    "from": "1978",
+    "how": "stated",
+    "confidence": "high",
+    "sources": [
+     {
+      "title": "Chabadpedia, \"ארגנטינה\" (copy of 24 Dec 2026)",
+      "quote": "לאחר פטירת הרב בוימגרטן בחודש אדר תשל\"ח נשלח הרב צבי יחיאל גרינבלט על ידי הרבי כדי להחליף את מקומו"
+     }
+    ],
+    "he": "צבי גרינבלט"
+   }
+  ],
+  "brazil": [
+   {
+    "head": "Zvi Hirsch Chitrik",
+    "from": "1952-09-23",
+    "how": "stated",
+    "confidence": "high",
+    "sources": [
+     {
+      "title": "Chabadpedia, \"צבי הירש חיטריק\" (copy of 24 Dec 2026)",
+      "quote": "בד' תשרי תשי\"ג הגיע בשליחות הרבי לעיר פאולו בברזיל"
+     }
+    ],
+    "note": "Left for New York at the end of 5720 (1960).",
+    "he": "צבי הירש חיטריק"
+   },
+   {
+    "head": "Shabsi Alpern",
+    "from": "1961",
+    "how": "stated",
+    "confidence": "medium",
+    "note": "Arrived in Rio de Janeiro in 1961, then São Paulo (1963 in Chabadpedia's Brazil article) (search excerpts).",
+    "he": "שבתי אלפרן"
+   }
+  ],
+  "chile": [
+   {
+    "head": "Menashe Perman",
+    "from": "1981",
+    "how": "stated",
+    "confidence": "high",
+    "sources": [
+     {
+      "title": "Lubavitch.com, 5 Mar 2010: 'In Chile since 1981'",
+      "via": "data/founding-years.json, 117811"
+     }
+    ],
+    "note": "Chabadpedia: sent in 5742.",
+    "he": "מנשה פרמן"
+   }
+  ],
+  "colombia": [
+   {
+    "head": "Yehoshua Rosenfeld",
+    "from": "1981",
+    "how": "stated",
+    "confidence": "high",
+    "sources": [
+     {
+      "title": "Lubavitch.com, 4 Feb 2003: 'directing Chabad activities there since 1981'",
+      "via": "data/founding-years.json, 117813"
+     }
+    ],
+    "he": "יהושע רוזנפלד"
+   }
+  ],
+  "venezuela": [
+   {
+    "head": "Moshe Perman",
+    "from": "1975",
+    "fromHeb": 5735,
+    "how": "stated",
+    "confidence": "high",
+    "sources": [
+     {
+      "title": "Chabadpedia, \"משה פרמן\" (copy of 24 Dec 2026)",
+      "quote": "ובשנת תשל\"ה יצא בהוראת הרבי לשליחות הרבי לוונצואלה"
+     }
+    ],
+    "he": "משה פרמן"
+   }
+  ],
+  "uruguay": [
+   {
+    "head": "Eliezer Shemtov",
+    "from": "1985",
+    "how": "stated",
+    "confidence": "high",
+    "sources": [
+     {
+      "title": "the head center's year",
+      "via": "data/founding-years.json (1985, high)"
+     }
+    ],
+    "he": "אליעזר שם טוב"
+   }
+  ],
+  "costa-rica": [
+   {
+    "head": "Hershel Spalter",
+    "from": "1987",
+    "how": "stated",
+    "confidence": "medium",
+    "sources": [
+     {
+      "url": "https://www.hadassahmagazine.org/?p=7446",
+      "title": "Hadassah Magazine, Dec 2006: 'Chabad's Rabbi Hersh Spalter, who moved to Costa Rica in 1987'",
+      "via": "data/founding-years.json, 117814"
+     }
+    ],
+    "note": "Lubavitch.com (2010) says since 1989.",
+    "he": "הערשל שפלטר"
+   }
+  ],
+  "peru": [
+   {
+    "head": "Schneur Zalman Blumenfeld",
+    "from": "1987-11-08",
+    "how": "stated",
+    "confidence": "high",
+    "sources": [
+     {
+      "title": "Chabadpedia, \"שניאור זלמן בלומנפלד\" (copy of 24 Dec 2026)",
+      "quote": "בט\"ז מרחשון תשמ\"ח יצא לשליחות הרבי ללימה פרו"
+     }
+    ],
+    "note": "Passed away in 2021 (Chabad.org obituary, 1 Nov 2021).",
+    "he": "שניאור זלמן בלומנפלד"
+   },
+   {
+    "head": "Blumenfeld family",
+    "from": null,
+    "fromBound": {
+     "after": "2021-10"
+    },
+    "how": "range",
+    "confidence": "medium",
+    "he": "משפחת בלומנפלד"
+   }
+  ],
+  "paraguay": [
+   {
+    "head": "Yehoshua Forma",
+    "from": "1988",
+    "how": "stated",
+    "confidence": "high",
+    "sources": [
+     {
+      "title": "Lubavitch.com, 30 July 2003: 'Chabad representative to the country since 1988'",
+      "via": "data/founding-years.json, 117866"
+     }
+    ],
+    "he": "יהושע פורמה"
+   },
+   {
+    "head": "Levi Feigelstock",
+    "from": "2004",
+    "how": "list",
+    "confidence": "low",
+    "note": "Powerbase (a wiki): led by the Feigelstocks since 2004. Not checked.",
+    "he": "לוי פייגלשטוק"
+   }
+  ],
+  "panama": [
+   {
+    "head": "Zushe Wilhelm",
+    "from": "1986",
+    "fromHeb": 5746,
+    "how": "stated",
+    "confidence": "high",
+    "sources": [
+     {
+      "title": "COLlive: the first shliach, 5746, left in April 1988",
+      "via": "data/founding-years.json, extra-panama-beth-el"
+     }
+    ],
+    "he": "זושא ווילהלם"
+   },
+   {
+    "head": "Ari Laine",
+    "from": "1994",
+    "how": "stated",
+    "confidence": "high",
+    "sources": [
+     {
+      "url": "https://blogs.timesofisrael.com/exploring-the-jewish-community-in-panama-an-interview-with-rabbi-aaron-laine/",
+      "title": "Interview, March 2025: 'In 1994, I made my way to Panama'"
+     }
+    ],
+    "he": "ארי ליין"
+   }
+  ],
+  "guatemala": [
+   {
+    "head": "Shalom Pelman",
+    "from": "2000",
+    "fromHeb": 5760,
+    "how": "stated",
+    "confidence": "medium",
+    "sources": [
+     {
+      "title": "Chabadpedia, \"שלום פלמן\" (copy of 24 Dec 2026)",
+      "quote": "בשנת תש\"ס יצא יחד עם אשתו יעל לפעול בשליחות הרבי בגואטמלה"
+     }
+    ],
+    "he": "שלום פלמן"
+   }
+  ],
+  "mexico": [
+   {
+    "head": "Yoske Mayzlesh",
+    "from": "2000",
+    "fromHeb": 5760,
+    "how": "stated",
+    "confidence": "medium",
+    "sources": [
+     {
+      "title": "Chabadpedia, \"יוסף יצחק מייזליש\" (copy of 24 Dec 2026)",
+      "quote": "בשנת תש\"ס יצא בשליחות הרבי למקסיקו, שם פועל בעיר מקסיקו סיטי"
+     }
+    ],
+    "note": "Chabad was in Mexico City by 1984 (an old directory, data/founding-years.json, 6260059) and Rabbi Chaim Swued was sent there, undated; who headed it then is not found. Tijuana (Rabbi Polichenco, 1993) is in the West Coast's shetach.",
+    "he": "יוסקה מייזליש"
+   }
+  ],
+  "caribbean": [
+   {
+    "head": "Mendel Zarchi",
+    "from": "1999-01",
+    "how": "stated",
+    "confidence": "high",
+    "sources": [
+     {
+      "url": "https://www.jewishpuertorico.com/templates/articlecco_cdo/aid/2941853/jewish/The-Challenges-and-Joys-of-Building-A-Community-in-Puerto-Rico.htm",
+      "title": "Chabad of Puerto Rico: they came to Puerto Rico 'in the rainy January of 1999' (search excerpt)"
+     }
+    ],
+    "note": "The first permanent Chabad presence in the Caribbean; he helped open the houses in St. Maarten, the Dominican Republic, Martinique, Grenada, Jamaica and the Cayman Islands.",
+    "he": "מענדל זרחי"
+   }
+  ],
+  "nicaragua": [
+   {
+    "head": "David Atar",
+    "from": "2012",
+    "how": "stated",
+    "confidence": "high",
+    "sources": [
+     {
+      "url": "https://chabadnicaragua.com/about",
+      "title": "Its own site: 'נוסד על ידי הרב דוד עטר והרבנית חני עטר בשנת 2012'",
+      "via": "data/founding-years.json, 5544455"
+     }
+    ],
+    "note": "In July 2018 the unrest forced them to close and leave (ChabadInfo, 17 July 2018); later reports have him leading Chabad of Nicaragua again, undated.",
+    "he": "דוד עטר"
+   }
+  ],
+  "ecuador": [
+   {
+    "head": "Uri Tawil",
+    "from": "2012",
+    "how": "stated",
+    "confidence": "medium",
+    "note": "Guayaquil's first director (CrownHeights.info, Dec 2012; data/founding-years.json, 4211957). Whether he headed Ecuador is not stated.",
+    "he": "אורי טוויל"
+   },
+   {
+    "head": "Mendy Fried",
+    "from": "2017",
+    "how": "stated",
+    "confidence": "medium",
+    "sources": [
+     {
+      "url": "https://www.lubavitch.com/gateway-to-the-galapagos/",
+      "title": "Lubavitch.com, 3 Sept 2020: the community appointed him in 2017"
+     }
+    ],
+    "he": "מענדי פריד"
+   }
+  ]
+ },
+ "areas": {
+  "UKR:russia": [
+   {
+    "shetach": "ukraine",
+    "from": "1989",
+    "how": "list"
+   },
+   {
+    "shetach": "russia",
+    "from": "2022-02-24",
+    "how": "assumed",
+    "note": "Occupied Ukraine, shown as Russia's on the Countries map (data/shetachim.json): counted as Russia's shetach from the invasion of 24 Feb 2022. Crimea was taken in 2014; it is in the same piece."
+   }
+  ],
+  "RUS:russia": [
+   {
+    "shetach": "russia",
+    "from": "1990",
+    "how": "stated"
+   }
+  ],
+  "UKR:ukraine": [
+   {
+    "shetach": "ukraine",
+    "from": "1989",
+    "how": "list"
+   }
+  ],
+  "GRC:greece": [
+   {
+    "shetach": "greece",
+    "from": "2001",
+    "how": "stated"
+   }
+  ],
+  "GRC:lower-balkans": [
+   {
+    "shetach": "lower-balkans",
+    "from": "2008",
+    "how": "stated"
+   }
+  ],
+  "ALB:lower-balkans": [
+   {
+    "shetach": "lower-balkans",
+    "from": "2008",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Albania came under it is not found."
+   }
+  ],
+  "MKD:lower-balkans": [
+   {
+    "shetach": "lower-balkans",
+    "from": "2008",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when North Macedonia came under it is not found."
+   }
+  ],
+  "BGR:bulgaria": [
+   {
+    "shetach": "bulgaria",
+    "from": "2000-11-05",
+    "how": "stated"
+   }
+  ],
+  "TUR:turkey": [
+   {
+    "shetach": "turkey",
+    "from": "2001",
+    "how": "stated"
+   }
+  ],
+  "AUT:austria": [
+   {
+    "shetach": "austria",
+    "from": "1980",
+    "how": "stated"
+   }
+  ],
+  "DEU:germany": [
+   {
+    "shetach": "germany",
+    "from": "1989",
+    "how": "stated"
+   }
+  ],
+  "CZE:czech-republic": [
+   {
+    "shetach": "czech-republic",
+    "from": "1996",
+    "how": "stated"
+   }
+  ],
+  "SVK:slovakia": [
+   {
+    "shetach": "slovakia",
+    "from": "1993",
+    "how": "stated"
+   }
+  ],
+  "HUN:hungary": [
+   {
+    "shetach": "hungary",
+    "from": "1989",
+    "how": "stated"
+   }
+  ],
+  "SVN:italy": [
+   {
+    "shetach": "italy",
+    "from": "1958-12-01",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Slovenia came under it is not found."
+   }
+  ],
+  "ITA:italy": [
+   {
+    "shetach": "italy",
+    "from": "1958-12-01",
+    "how": "stated"
+   }
+  ],
+  "CHE:switzerland": [
+   {
+    "shetach": "switzerland",
+    "from": "1982",
+    "how": "stated"
+   }
+  ],
+  "BEL:belgium": [
+   {
+    "shetach": "belgium",
+    "from": "1977",
+    "how": "stated"
+   }
+  ],
+  "NLD:netherlands": [
+   {
+    "shetach": "netherlands",
+    "from": "1964",
+    "how": "stated"
+   }
+  ],
+  "LUX:belgium": [
+   {
+    "shetach": "belgium",
+    "from": "1977",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Luxembourg came under it is not found."
+   }
+  ],
+  "FRA:france": [
+   {
+    "shetach": "france",
+    "from": "1968",
+    "how": "stated"
+   }
+  ],
+  "SRB:serbia": [
+   {
+    "shetach": "serbia",
+    "from": "2008",
+    "how": "stated"
+   }
+  ],
+  "ROU:romania": [
+   {
+    "shetach": "romania",
+    "from": "1999",
+    "how": "stated"
+   }
+  ],
+  "HRV:croatia": [
+   {
+    "shetach": "croatia",
+    "from": "2004",
+    "how": "stated"
+   }
+  ],
+  "MNE:montenegro": [
+   {
+    "shetach": "montenegro",
+    "from": "2017",
+    "how": "stated"
+   }
+  ],
+  "BIH:lower-balkans": [
+   {
+    "shetach": "lower-balkans",
+    "from": "2008",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Bosnia and Herzegovina came under it is not found."
+   }
+  ],
+  "CYP:cyprus": [
+   {
+    "shetach": "cyprus",
+    "from": "2002",
+    "how": "stated"
+   }
+  ],
+  "XNC:northern-cyprus": [
+   {
+    "shetach": "northern-cyprus",
+    "from": "2008-03",
+    "how": "stated"
+   }
+  ],
+  "POL:poland": [
+   {
+    "shetach": "poland",
+    "from": "2005",
+    "how": "stated"
+   }
+  ],
+  "DNK:denmark": [
+   {
+    "shetach": "denmark",
+    "from": "1996",
+    "how": "stated"
+   }
+  ],
+  "EST:estonia": [
+   {
+    "shetach": "estonia",
+    "from": "2001",
+    "how": "stated"
+   }
+  ],
+  "LVA:latvia": [
+   {
+    "shetach": "latvia",
+    "from": "1992",
+    "how": "stated"
+   }
+  ],
+  "FIN:finland": [
+   {
+    "shetach": "finland",
+    "from": "2003-09",
+    "how": "stated"
+   }
+  ],
+  "SWE:sweden": [
+   {
+    "shetach": "sweden",
+    "from": "1991",
+    "how": "stated"
+   }
+  ],
+  "NOR:norway": [
+   {
+    "shetach": "norway",
+    "from": "2004-06",
+    "how": "stated"
+   }
+  ],
+  "ESP:spain": [
+   {
+    "shetach": "spain",
+    "from": "1977",
+    "how": "stated"
+   }
+  ],
+  "XKO:lower-balkans": [
+   {
+    "shetach": "lower-balkans",
+    "from": "2008",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Kosovo came under it is not found."
+   }
+  ],
+  "ISL:iceland": [
+   {
+    "shetach": "iceland",
+    "from": "2018",
+    "how": "stated"
+   }
+  ],
+  "IRL:ireland": [
+   {
+    "shetach": "ireland",
+    "from": "2000",
+    "how": "stated"
+   }
+  ],
+  "GBR:united-kingdom": [
+   {
+    "shetach": "united-kingdom",
+    "from": "1959",
+    "how": "stated"
+   }
+  ],
+  "BLR:russia": [
+   {
+    "shetach": "russia",
+    "from": "1990",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Belarus came under it is not found."
+   }
+  ],
+  "LTU:lithuania": [
+   {
+    "shetach": "lithuania",
+    "from": "1994",
+    "how": "stated"
+   }
+  ],
+  "MDA:moldova": [
+   {
+    "shetach": "moldova",
+    "from": "1989",
+    "how": "stated"
+   }
+  ],
+  "PRT:portugal": [
+   {
+    "shetach": "portugal",
+    "from": "2010",
+    "how": "stated"
+   }
+  ],
+  "KAZ:kazakhstan": [
+   {
+    "shetach": "kazakhstan",
+    "from": "1994-08",
+    "how": "stated"
+   }
+  ],
+  "CHN:china": [
+   {
+    "shetach": "china",
+    "from": "1986-09-05",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when China came under it is not found."
+   }
+  ],
+  "MNG:russia": [
+   {
+    "shetach": "russia",
+    "from": "1990",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Mongolia came under it is not found."
+   }
+  ],
+  "GEO:georgia-country": [
+   {
+    "shetach": "georgia-country",
+    "from": "2005",
+    "how": "stated"
+   }
+  ],
+  "AZE:azerbaijan": [
+   {
+    "shetach": "azerbaijan",
+    "from": "2001",
+    "how": "stated"
+   }
+  ],
+  "MAR:morocco": [
+   {
+    "shetach": "morocco",
+    "from": "1951",
+    "how": "stated"
+   }
+  ],
+  "ARM:armenia": [
+   {
+    "shetach": "armenia",
+    "from": "1992",
+    "how": "list"
+   }
+  ],
+  "KGZ:kyrgyzstan": [
+   {
+    "shetach": "kyrgyzstan",
+    "from": "2000",
+    "how": "stated"
+   }
+  ],
+  "UZB:uzbekistan": [
+   {
+    "shetach": "uzbekistan",
+    "from": "1990",
+    "how": "stated"
+   }
+  ],
+  "TJK:uzbekistan": [
+   {
+    "shetach": "uzbekistan",
+    "from": "1990",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Tajikistan came under it is not found."
+   }
+  ],
+  "NPL:nepal": [
+   {
+    "shetach": "nepal",
+    "from": "2000",
+    "how": "stated"
+   }
+  ],
+  "IND:india": [
+   {
+    "shetach": "india",
+    "from": "2000",
+    "how": "assumed"
+   }
+  ],
+  "VNM:vietnam": [
+   {
+    "shetach": "vietnam",
+    "from": "2006-09",
+    "how": "stated"
+   }
+  ],
+  "LAO:thailand": [
+   {
+    "shetach": "thailand",
+    "from": "1993-05-05",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Laos came under it is not found."
+   }
+  ],
+  "MMR:thailand": [
+   {
+    "shetach": "thailand",
+    "from": "1993-05-05",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Myanmar came under it is not found."
+   }
+  ],
+  "JPN:japan": [
+   {
+    "shetach": "japan",
+    "from": "2000",
+    "how": "stated"
+   }
+  ],
+  "KOR:south-korea": [
+   {
+    "shetach": "south-korea",
+    "from": "2008-04",
+    "how": "stated"
+   }
+  ],
+  "TWN:taiwan": [
+   {
+    "shetach": "taiwan",
+    "from": "2011-07-05",
+    "how": "stated"
+   }
+  ],
+  "THA:thailand": [
+   {
+    "shetach": "thailand",
+    "from": "1993-05-05",
+    "how": "stated"
+   }
+  ],
+  "KHM:thailand": [
+   {
+    "shetach": "thailand",
+    "from": "1993-05-05",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Cambodia came under it is not found."
+   }
+  ],
+  "MYS:singapore": [
+   {
+    "shetach": "singapore",
+    "from": "1994",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Malaysia came under it is not found."
+   }
+  ],
+  "IDN:singapore": [
+   {
+    "shetach": "singapore",
+    "from": "1994",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Indonesia came under it is not found."
+   }
+  ],
+  "ISR:israel": [
+   {
+    "shetach": "israel",
+    "from": "1951",
+    "how": "stated"
+   }
+  ],
+  "ARE:united-arab-emirates": [
+   {
+    "shetach": "united-arab-emirates",
+    "from": "2020-10",
+    "how": "stated"
+   }
+  ],
+  "SAU:saudi-arabia": [
+   {
+    "shetach": "saudi-arabia",
+    "from": "2026-11",
+    "how": "range"
+   }
+  ],
+  "QAT:qatar": [
+   {
+    "shetach": "qatar",
+    "from": "2026-12-06",
+    "how": "range"
+   }
+  ],
+  "TUN:tunisia": [
+   {
+    "shetach": "tunisia",
+    "from": "1960-01-10",
+    "how": "stated"
+   }
+  ],
+  "AGO:central-africa": [
+   {
+    "shetach": "central-africa",
+    "from": "1991-01-16",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Angola came under it is not found."
+   }
+  ],
+  "COG:central-africa": [
+   {
+    "shetach": "central-africa",
+    "from": "1991-01-16",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Republic of the Congo came under it is not found."
+   }
+  ],
+  "COD:central-africa": [
+   {
+    "shetach": "central-africa",
+    "from": "1991-01-16",
+    "how": "stated"
+   }
+  ],
+  "ZMB:central-africa": [
+   {
+    "shetach": "central-africa",
+    "from": "1991-01-16",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Zambia came under it is not found."
+   }
+  ],
+  "NAM:central-africa": [
+   {
+    "shetach": "central-africa",
+    "from": "1991-01-16",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Namibia came under it is not found."
+   }
+  ],
+  "BEN:central-africa": [
+   {
+    "shetach": "central-africa",
+    "from": "1991-01-16",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Benin came under it is not found."
+   }
+  ],
+  "TGO:central-africa": [
+   {
+    "shetach": "central-africa",
+    "from": "1991-01-16",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Togo came under it is not found."
+   }
+  ],
+  "BFA:central-africa": [
+   {
+    "shetach": "central-africa",
+    "from": "1991-01-16",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Burkina Faso came under it is not found."
+   }
+  ],
+  "NER:central-africa": [
+   {
+    "shetach": "central-africa",
+    "from": "1991-01-16",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Niger came under it is not found."
+   }
+  ],
+  "NGA:central-africa": [
+   {
+    "shetach": "central-africa",
+    "from": "1991-01-16",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Nigeria came under it is not found."
+   }
+  ],
+  "GHA:central-africa": [
+   {
+    "shetach": "central-africa",
+    "from": "1991-01-16",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Ghana came under it is not found."
+   }
+  ],
+  "CIV:central-africa": [
+   {
+    "shetach": "central-africa",
+    "from": "1991-01-16",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Côte d'Ivoire came under it is not found."
+   }
+  ],
+  "MLI:central-africa": [
+   {
+    "shetach": "central-africa",
+    "from": "1991-01-16",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Mali came under it is not found."
+   }
+  ],
+  "BDI:central-africa": [
+   {
+    "shetach": "central-africa",
+    "from": "1991-01-16",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Burundi came under it is not found."
+   }
+  ],
+  "RWA:central-africa": [
+   {
+    "shetach": "central-africa",
+    "from": "1991-01-16",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Rwanda came under it is not found."
+   }
+  ],
+  "TZA:central-africa": [
+   {
+    "shetach": "central-africa",
+    "from": "1991-01-16",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Tanzania came under it is not found."
+   }
+  ],
+  "CMR:central-africa": [
+   {
+    "shetach": "central-africa",
+    "from": "1991-01-16",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Cameroon came under it is not found."
+   }
+  ],
+  "GAB:central-africa": [
+   {
+    "shetach": "central-africa",
+    "from": "1991-01-16",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Gabon came under it is not found."
+   }
+  ],
+  "GNQ:central-africa": [
+   {
+    "shetach": "central-africa",
+    "from": "1991-01-16",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Equatorial Guinea came under it is not found."
+   }
+  ],
+  "LBR:central-africa": [
+   {
+    "shetach": "central-africa",
+    "from": "1991-01-16",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Liberia came under it is not found."
+   }
+  ],
+  "GIN:central-africa": [
+   {
+    "shetach": "central-africa",
+    "from": "1991-01-16",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Guinea came under it is not found."
+   }
+  ],
+  "UGA:central-africa": [
+   {
+    "shetach": "central-africa",
+    "from": "1991-01-16",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Uganda came under it is not found."
+   }
+  ],
+  "ERI:central-africa": [
+   {
+    "shetach": "central-africa",
+    "from": "1991-01-16",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Eritrea came under it is not found."
+   }
+  ],
+  "ETH:central-africa": [
+   {
+    "shetach": "central-africa",
+    "from": "1991-01-16",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Ethiopia came under it is not found."
+   }
+  ],
+  "KEN:central-africa": [
+   {
+    "shetach": "central-africa",
+    "from": "1991-01-16",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Kenya came under it is not found."
+   }
+  ],
+  "SLE:central-africa": [
+   {
+    "shetach": "central-africa",
+    "from": "1991-01-16",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Sierra Leone came under it is not found."
+   }
+  ],
+  "SEN:central-africa": [
+   {
+    "shetach": "central-africa",
+    "from": "1991-01-16",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Senegal came under it is not found."
+   }
+  ],
+  "ZAF:south-africa": [
+   {
+    "shetach": "south-africa",
+    "from": "1972-02",
+    "how": "stated"
+   }
+  ],
+  "ZWE:central-africa": [
+   {
+    "shetach": "central-africa",
+    "from": "1991-01-16",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Zimbabwe came under it is not found."
+   }
+  ],
+  "MUS:mauritius": [
+   {
+    "shetach": "mauritius",
+    "from": "2011",
+    "how": "stated"
+   }
+  ],
+  "REU:reunion": [
+   {
+    "shetach": "reunion",
+    "from": "2018",
+    "how": "list"
+   }
+  ],
+  "NZL:new-zealand": [
+   {
+    "shetach": "new-zealand",
+    "from": "2007",
+    "how": "stated"
+   }
+  ],
+  "NCL:new-caledonia": [
+   {
+    "shetach": "new-caledonia",
+    "from": "2017-01",
+    "how": "stated"
+   }
+  ],
+  "GTM:guatemala": [
+   {
+    "shetach": "guatemala",
+    "from": "2000",
+    "how": "stated"
+   }
+  ],
+  "MX-CHP:mexico": [
+   {
+    "shetach": "mexico",
+    "from": "2000",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Chiapas came under it is not found."
+   }
+  ],
+  "MX-TAB:mexico": [
+   {
+    "shetach": "mexico",
+    "from": "2000",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Tabasco came under it is not found."
+   }
+  ],
+  "MX-CAM:mexico": [
+   {
+    "shetach": "mexico",
+    "from": "2000",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Campeche came under it is not found."
+   }
+  ],
+  "NIC:nicaragua": [
+   {
+    "shetach": "nicaragua",
+    "from": "2012",
+    "how": "stated"
+   }
+  ],
+  "CRI:costa-rica": [
+   {
+    "shetach": "costa-rica",
+    "from": "1987",
+    "how": "stated"
+   }
+  ],
+  "PAN:panama": [
+   {
+    "shetach": "panama",
+    "from": "1986",
+    "how": "stated"
+   },
+   {
+    "shetach": null,
+    "from": "1988-04",
+    "how": "stated",
+    "note": "Rabbi Wilhelm left in the crisis, April 1988 (COLlive)."
+   },
+   {
+    "shetach": "panama",
+    "from": "1994",
+    "how": "stated"
+   }
+  ],
+  "COL:colombia": [
+   {
+    "shetach": "colombia",
+    "from": "1981",
+    "how": "stated"
+   }
+  ],
+  "ARG:argentina": [
+   {
+    "shetach": "argentina",
+    "from": "1957",
+    "how": "stated"
+   }
+  ],
+  "CHL:chile": [
+   {
+    "shetach": "chile",
+    "from": "1981",
+    "how": "stated"
+   }
+  ],
+  "PRY:paraguay": [
+   {
+    "shetach": "paraguay",
+    "from": "1988",
+    "how": "stated"
+   }
+  ],
+  "BRA:brazil": [
+   {
+    "shetach": "brazil",
+    "from": "1952-09-23",
+    "how": "stated"
+   },
+   {
+    "shetach": null,
+    "from": "1960-09",
+    "how": "stated",
+    "note": "No shliach heading Brazil between the Chitriks' leaving and Rabbi Alpern's coming, as far as found."
+   },
+   {
+    "shetach": "brazil",
+    "from": "1961",
+    "how": "stated"
+   }
+  ],
+  "URY:uruguay": [
+   {
+    "shetach": "uruguay",
+    "from": "1985",
+    "how": "stated"
+   }
+  ],
+  "PER:peru": [
+   {
+    "shetach": "peru",
+    "from": "1987-11-08",
+    "how": "stated"
+   }
+  ],
+  "VEN:venezuela": [
+   {
+    "shetach": "venezuela",
+    "from": "1975",
+    "how": "stated"
+   }
+  ],
+  "GUY:caribbean": [
+   {
+    "shetach": "caribbean",
+    "from": "1999-01",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Guyana came under it is not found."
+   }
+  ],
+  "ECU:ecuador": [
+   {
+    "shetach": "ecuador",
+    "from": "2012",
+    "how": "stated"
+   }
+  ],
+  "BHS:caribbean": [
+   {
+    "shetach": "caribbean",
+    "from": "1999-01",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Bahamas came under it is not found."
+   }
+  ],
+  "CUB:caribbean": [
+   {
+    "shetach": "caribbean",
+    "from": "1999-01",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Cuba came under it is not found."
+   }
+  ],
+  "DOM:caribbean": [
+   {
+    "shetach": "caribbean",
+    "from": "1999-01",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Dominican Republic came under it is not found."
+   }
+  ],
+  "HTI:caribbean": [
+   {
+    "shetach": "caribbean",
+    "from": "1999-01",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Haiti came under it is not found."
+   }
+  ],
+  "JAM:caribbean": [
+   {
+    "shetach": "caribbean",
+    "from": "1999-01",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Jamaica came under it is not found."
+   }
+  ],
+  "PRI:caribbean": [
+   {
+    "shetach": "caribbean",
+    "from": "1999-01",
+    "how": "stated"
+   }
+  ],
+  "TTO:caribbean": [
+   {
+    "shetach": "caribbean",
+    "from": "1999-01",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Trinidad and Tobago came under it is not found."
+   }
+  ],
+  "MX-ROO:mexico": [
+   {
+    "shetach": "mexico",
+    "from": "2000",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Quintana Roo came under it is not found."
+   }
+  ],
+  "AU-QLD:victoria": [
+   {
+    "shetach": "victoria",
+    "from": "1958",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Queensland came under it is not found."
+   }
+  ],
+  "MX-AGU:mexico": [
+   {
+    "shetach": "mexico",
+    "from": "2000",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Aguascalientes came under it is not found."
+   }
+  ],
+  "MX-ZAC:mexico": [
+   {
+    "shetach": "mexico",
+    "from": "2000",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Zacatecas came under it is not found."
+   }
+  ],
+  "MX-JAL:mexico": [
+   {
+    "shetach": "mexico",
+    "from": "2000",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Jalisco came under it is not found."
+   }
+  ],
+  "MX-SON:mexico": [
+   {
+    "shetach": "mexico",
+    "from": "2000",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Sonora came under it is not found."
+   }
+  ],
+  "MX-YUC:mexico": [
+   {
+    "shetach": "mexico",
+    "from": "2000",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Yucatán came under it is not found."
+   }
+  ],
+  "MX-OAX:mexico": [
+   {
+    "shetach": "mexico",
+    "from": "2000",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Oaxaca came under it is not found."
+   }
+  ],
+  "MX-VER:mexico": [
+   {
+    "shetach": "mexico",
+    "from": "2000",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Veracruz came under it is not found."
+   }
+  ],
+  "MX-CHH:mexico": [
+   {
+    "shetach": "mexico",
+    "from": "2000",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Chihuahua came under it is not found."
+   }
+  ],
+  "MX-SIN:mexico": [
+   {
+    "shetach": "mexico",
+    "from": "2000",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Sinaloa came under it is not found."
+   }
+  ],
+  "MX-COA:mexico": [
+   {
+    "shetach": "mexico",
+    "from": "2000",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Coahuila came under it is not found."
+   }
+  ],
+  "MX-DUR:mexico": [
+   {
+    "shetach": "mexico",
+    "from": "2000",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Durango came under it is not found."
+   }
+  ],
+  "MX-NLE:mexico": [
+   {
+    "shetach": "mexico",
+    "from": "2000",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Nuevo León came under it is not found."
+   }
+  ],
+  "MX-COL:mexico": [
+   {
+    "shetach": "mexico",
+    "from": "2000",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Colima came under it is not found."
+   }
+  ],
+  "MX-MIC:mexico": [
+   {
+    "shetach": "mexico",
+    "from": "2000",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Michoacán came under it is not found."
+   }
+  ],
+  "MX-MOR:mexico": [
+   {
+    "shetach": "mexico",
+    "from": "2000",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Morelos came under it is not found."
+   }
+  ],
+  "MX-MEX:mexico": [
+   {
+    "shetach": "mexico",
+    "from": "2000",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when State of Mexico came under it is not found."
+   }
+  ],
+  "MX-NAY:mexico": [
+   {
+    "shetach": "mexico",
+    "from": "2000",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Nayarit came under it is not found."
+   }
+  ],
+  "MX-GUA:mexico": [
+   {
+    "shetach": "mexico",
+    "from": "2000",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Guanajuato came under it is not found."
+   }
+  ],
+  "MX-SLP:mexico": [
+   {
+    "shetach": "mexico",
+    "from": "2000",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when San Luis Potosí came under it is not found."
+   }
+  ],
+  "MX-QUE:mexico": [
+   {
+    "shetach": "mexico",
+    "from": "2000",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Querétaro came under it is not found."
+   }
+  ],
+  "MX-GRO:mexico": [
+   {
+    "shetach": "mexico",
+    "from": "2000",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Guerrero came under it is not found."
+   }
+  ],
+  "MX-PUE:mexico": [
+   {
+    "shetach": "mexico",
+    "from": "2000",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Puebla came under it is not found."
+   }
+  ],
+  "MX-HID:mexico": [
+   {
+    "shetach": "mexico",
+    "from": "2000",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Hidalgo came under it is not found."
+   }
+  ],
+  "MX-TLA:mexico": [
+   {
+    "shetach": "mexico",
+    "from": "2000",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Tlaxcala came under it is not found."
+   }
+  ],
+  "MX-TAM:mexico": [
+   {
+    "shetach": "mexico",
+    "from": "2000",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Tamaulipas came under it is not found."
+   }
+  ],
+  "AU-ACT:new-south-wales": [
+   {
+    "shetach": "new-south-wales",
+    "from": "1968",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Australian Capital Territory came under it is not found."
+   }
+  ],
+  "AU-NSW:new-south-wales": [
+   {
+    "shetach": "new-south-wales",
+    "from": "1968",
+    "how": "stated"
+   }
+  ],
+  "AU-VIC:victoria": [
+   {
+    "shetach": "victoria",
+    "from": "1958",
+    "how": "stated"
+   }
+  ],
+  "AU-SA:victoria": [
+   {
+    "shetach": "victoria",
+    "from": "1958",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when South Australia came under it is not found."
+   }
+  ],
+  "AU-NT:victoria": [
+   {
+    "shetach": "victoria",
+    "from": "1958",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Northern Territory came under it is not found."
+   }
+  ],
+  "AU-WA:victoria": [
+   {
+    "shetach": "victoria",
+    "from": "1958",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Western Australia came under it is not found."
+   }
+  ],
+  "AU-TAS:tasmania": [
+   {
+    "shetach": "tasmania",
+    "from": "1984",
+    "how": "stated"
+   }
+  ],
+  "LIE:switzerland": [
+   {
+    "shetach": "switzerland",
+    "from": "1982",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Liechtenstein came under it is not found."
+   }
+  ],
+  "MCO:france": [
+   {
+    "shetach": "france",
+    "from": "1968",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Monaco came under it is not found."
+   }
+  ],
+  "AND:france": [
+   {
+    "shetach": "france",
+    "from": "1968",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Andorra came under it is not found."
+   }
+  ],
+  "FRO:iceland": [
+   {
+    "shetach": "iceland",
+    "from": "2018",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Faroe Islands came under it is not found."
+   }
+  ],
+  "VAT:italy": [
+   {
+    "shetach": "italy",
+    "from": "1958-12-01",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Vatican City came under it is not found."
+   }
+  ],
+  "SMR:italy": [
+   {
+    "shetach": "italy",
+    "from": "1958-12-01",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when San Marino came under it is not found."
+   }
+  ],
+  "MLT:malta": [
+   {
+    "shetach": "malta",
+    "from": "2012-12",
+    "how": "stated"
+   }
+  ],
+  "IMN:united-kingdom": [
+   {
+    "shetach": "united-kingdom",
+    "from": "1959",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Isle of Man came under it is not found."
+   }
+  ],
+  "MAC:china": [
+   {
+    "shetach": "china",
+    "from": "1986-09-05",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Macau came under it is not found."
+   }
+  ],
+  "HKG:china": [
+   {
+    "shetach": "china",
+    "from": "1986-09-05",
+    "how": "stated"
+   }
+  ],
+  "SGP:singapore": [
+   {
+    "shetach": "singapore",
+    "from": "1994",
+    "how": "stated"
+   }
+  ],
+  "HELD-GAZA:israel": [
+   {
+    "shetach": "israel",
+    "from": "1951",
+    "how": "stated"
+   }
+  ],
+  "HELD-LBN:israel": [
+   {
+    "shetach": "israel",
+    "from": "1951",
+    "how": "stated"
+   }
+  ],
+  "HELD-SYR:israel": [
+   {
+    "shetach": "israel",
+    "from": "1951",
+    "how": "stated"
+   }
+  ],
+  "AIA:caribbean": [
+   {
+    "shetach": "caribbean",
+    "from": "1999-01",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Anguilla came under it is not found."
+   }
+  ],
+  "ATG:caribbean": [
+   {
+    "shetach": "caribbean",
+    "from": "1999-01",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Antigua and Barbuda came under it is not found."
+   }
+  ],
+  "ABW:caribbean": [
+   {
+    "shetach": "caribbean",
+    "from": "1999-01",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Aruba came under it is not found."
+   }
+  ],
+  "BRB:caribbean": [
+   {
+    "shetach": "caribbean",
+    "from": "1999-01",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Barbados came under it is not found."
+   }
+  ],
+  "BES:caribbean": [
+   {
+    "shetach": "caribbean",
+    "from": "1999-01",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Bonaire, Sint Eustatius and Saba came under it is not found."
+   }
+  ],
+  "VGB:caribbean": [
+   {
+    "shetach": "caribbean",
+    "from": "1999-01",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when British Virgin Islands came under it is not found."
+   }
+  ],
+  "CYM:caribbean": [
+   {
+    "shetach": "caribbean",
+    "from": "1999-01",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Cayman Islands came under it is not found."
+   }
+  ],
+  "CUW:caribbean": [
+   {
+    "shetach": "caribbean",
+    "from": "1999-01",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Curaçao came under it is not found."
+   }
+  ],
+  "DMA:caribbean": [
+   {
+    "shetach": "caribbean",
+    "from": "1999-01",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Dominica came under it is not found."
+   }
+  ],
+  "GRD:caribbean": [
+   {
+    "shetach": "caribbean",
+    "from": "1999-01",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Grenada came under it is not found."
+   }
+  ],
+  "GLP:caribbean": [
+   {
+    "shetach": "caribbean",
+    "from": "1999-01",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Guadeloupe came under it is not found."
+   }
+  ],
+  "MTQ:caribbean": [
+   {
+    "shetach": "caribbean",
+    "from": "1999-01",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Martinique came under it is not found."
+   }
+  ],
+  "MSR:caribbean": [
+   {
+    "shetach": "caribbean",
+    "from": "1999-01",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Montserrat came under it is not found."
+   }
+  ],
+  "BLM:caribbean": [
+   {
+    "shetach": "caribbean",
+    "from": "1999-01",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Saint Barthélemy came under it is not found."
+   }
+  ],
+  "KNA:caribbean": [
+   {
+    "shetach": "caribbean",
+    "from": "1999-01",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Saint Kitts and Nevis came under it is not found."
+   }
+  ],
+  "LCA:caribbean": [
+   {
+    "shetach": "caribbean",
+    "from": "1999-01",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Saint Lucia came under it is not found."
+   }
+  ],
+  "MAF:caribbean": [
+   {
+    "shetach": "caribbean",
+    "from": "1999-01",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Saint Martin came under it is not found."
+   }
+  ],
+  "SXM:caribbean": [
+   {
+    "shetach": "caribbean",
+    "from": "1999-01",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Sint Maarten came under it is not found."
+   }
+  ],
+  "VCT:caribbean": [
+   {
+    "shetach": "caribbean",
+    "from": "1999-01",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Saint Vincent and the Grenadines came under it is not found."
+   }
+  ],
+  "TCA:caribbean": [
+   {
+    "shetach": "caribbean",
+    "from": "1999-01",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Turks and Caicos Islands came under it is not found."
+   }
+  ],
+  "VIR:caribbean": [
+   {
+    "shetach": "caribbean",
+    "from": "1999-01",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when U.S. Virgin Islands came under it is not found."
+   }
+  ],
+  "BMU:caribbean": [
+   {
+    "shetach": "caribbean",
+    "from": "1999-01",
+    "how": "assumed",
+    "note": "Counted from the shetach's start: when Bermuda came under it is not found."
+   }
+  ],
+  "MX-CMX:mexico": [
+   {
+    "shetach": "mexico",
+    "from": "2000",
+    "how": "stated"
+   }
+  ]
+ }
+}
