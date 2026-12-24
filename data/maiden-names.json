@@ -5588,6 +5588,630 @@
    "wife": "Rochele Krinsky",
    "nee": "Namdar",
    "source": "COLlive, 'L’Chaim: Krinsky – Namdar', 12 May 2025 (collive.com/lchaim-krinsky-namdar/): the groom of Vilnius, Lithuania, the kallah Rochele Namdar of Gothenburg, Sweden"
+  },
+  {
+   "city": "Moscow",
+   "husband": "Yosef Moshe Weissberg",
+   "wife": "Menucha Rachel Weissberg",
+   "nee": "Ruderman",
+   "source": "Anash.org, 'L’Chaim: Weisberg – Ruderman', 24 Jul 2019 (anash.org/lchaim-weisberg-ruderman/): the groom Yosef Moshe Weisberg of Moscow, Russia, the kallah Menucha Rochel Ruderman of Yerushalayim, Eretz Yisroel"
+  },
+  {
+   "city": "Paris",
+   "husband": "Menachem Mendel Isroel Erentroy",
+   "wife": "Chana Erentroy",
+   "nee": "Azimov",
+   "source": "COLlive, 'L’Chaim: Erentroi – Azimov', 14 Aug 2018 (collive.com/lchaim-erentroi-azimov/): the groom Mendy Erentroi of Zaporizhia, Ukraine, the kallah Chanie Azimov of Paris, France"
+  },
+  {
+   "city": "Berlin",
+   "husband": "Dovid Tiechtel",
+   "wife": "Mushka Tiechtel",
+   "nee": "Levertov",
+   "source": "COLlive, 'L’Chaim: Teichtel – Levertov', 6 Mar 2020 (collive.com/lchaim-teichtel-levertov/): the groom Dovid Teichtel of Berlin, Germany, the kallah Mushky Levertov of Aubervilliers, France"
+  },
+  {
+   "city": "Biarritz",
+   "husband": "Mendi Chein",
+   "wife": "Mussie Chein",
+   "nee": "Greenberg",
+   "source": "COLlive, 'Wedding: Chein – Greenberg', 22 Dec 2021 (collive.com/wedding-chein-greenberg/): the groom Mendi Chein of Toulouse, France, the kallah Mussie Greenberg of Commerce, MI"
+  },
+  {
+   "city": "Tucson",
+   "husband": "Yehuda Ceitlin",
+   "wife": "Feigie Ceitlin",
+   "nee": "Shemtov",
+   "source": "COLlive, 'L’Chaim: Ceitlin – Shemtov', 28 Oct 2008 (collive.com/lchaim-ceitlin-shemtov/): the groom Yehuda Ceitlin of Montreal, the kallah Feigie Shemtov of Tucson, Arizona"
+  },
+  {
+   "city": "Agoura Hills",
+   "husband": "Yossi Bryski",
+   "wife": "Leah Bryski",
+   "nee": "Wineberg",
+   "source": "COLlive, 'L’Chaim: Bryski – Wineberg', 14 Jan 2022 (collive.com/lchaim-bryski-wineberg/): the groom Yossi Bryski of Agoura Hills, CA, the kallah Leah Wineberg of Cape Town, South Africa"
+  },
+  {
+   "city": "Brooklyn",
+   "husband": "Shimon Silver",
+   "wife": "Sarah Silver",
+   "nee": "Winner",
+   "source": "COLlive, 'Wedding: Silver – Winner', 18 Mar 2009 (collive.com/wedding-silver-winner/): the groom Shimmy Silver of Crown Heights, the kallah Sara Winner of Brighton Beach, NY"
+  },
+  {
+   "city": "Marseille",
+   "husband": "Menahem Mendel Assouline",
+   "wife": "Chaya Mushka Assouline",
+   "nee": "Benzecry",
+   "source": "COLlive, 'L’Chaim: Assulin – Benzecry', 1 Feb 2010 (collive.com/lchaim-assulin-benzecry/): the groom Menachem Mendel Assulin of Paris, France, the kallah Chaya Mushka Benzecry of S. Paulo, Brazil"
+  },
+  {
+   "city": "Kent",
+   "husband": "Berel Sasonkin",
+   "wife": "Rochel Sasonkin",
+   "nee": "Danow",
+   "source": "Anash.org, 'L’Chaim: Sassonkin – Danow', 2 Dec 2019 (anash.org/lchaim-sassonkin-danow/): the groom Berel Sassonkin Sassonkin of Akron, Ohio, the kallah Rochel Danow of Leeds, UK"
+  },
+  {
+   "city": "Orlando",
+   "husband": "Levik Dubov",
+   "wife": "Slava Dubov",
+   "nee": "Edelman",
+   "source": "COLlive, 'L’Chaim: Dubov – Edelman', 25 Jan 2017 (collive.com/lchaim-dubov-edelman/): the groom Levik Dubov of Orlando, Florida, the kallah Slava Edelman of Paris, France; he opened the house in 2015, before the wedding (Heritage Florida Jewish News, 31 July 2015), and the founding record names only him"
+  },
+  {
+   "city": "Brooklyn",
+   "husband": "Mendy Weissberg",
+   "wife": "Sterny Weissberg",
+   "nee": "Holtzberg",
+   "source": "Anash.org, 'L’Chaim: Weisberg – Holtzberg', 5 Aug 2020 (anash.org/lchaim-weisberg-holtzberg/): the groom Mendy Weisberg of Moscow, Russia, the kallah Sterny Holtzberg of Georgetown, NY"
+  },
+  {
+   "city": "Redondo Beach",
+   "husband": "Mendel Mintz",
+   "wife": "Hindi Mintz",
+   "nee": "Medalie",
+   "source": "COLlive, 'Wedding: Mintz – Medalie', 10 Jan 2022 (collive.com/wedding-mintz-medalie/): the groom Mendel Mintz of Redondo Beach, CA, the kallah Hindi Medalie of Crown Heights"
+  },
+  {
+   "city": "Dallas",
+   "husband": "Aharon Simon",
+   "wife": "Rivka Simon",
+   "nee": "Felberman",
+   "add": {
+    "firstName": "Rivka"
+   },
+   "centers": [
+    "5112185"
+   ],
+   "source": "COLlive, 'L’Chaim: Simon – Felberman', 4 Jun 2016 (collive.com/lchaim-simon-felberman/): the groom Aharon Simon of Albany, NY, the kallah Rivka Felberman of Crown Heights; chabad.org lists him without her"
+  },
+  {
+   "city": "Rio de Janeiro",
+   "husband": "David Gazale",
+   "wife": "Malkie Gazale",
+   "nee": "Heidingsfeld",
+   "add": {
+    "firstName": "Malkie"
+   },
+   "centers": [
+    "117760"
+   ],
+   "source": "COLlive, 'Wedding: Gazale – Heidingsfeld', 27 Nov 2011 (collive.com/wedding-gazale-heidingsfeld/): the groom David Gazale of Rio de Janeiro, Brazil, the kallah Malkie Heidingsfeld of Melbourne, Australia; chabad.org lists him without her"
+  },
+  {
+   "city": "S. Petersburg",
+   "husband": "Yosef Carlebach",
+   "wife": "Bassie Carlebach",
+   "nee": "Pewzner",
+   "add": {
+    "firstName": "Bassie"
+   },
+   "centers": [
+    "117980"
+   ],
+   "source": "COLlive, 'L’Chaim: Carlebach – Pewzner', 20 Jul 2017 (collive.com/lchaim-carlebach-pewzner/): the groom Yosef Carlebach of S. Agathe, Canada, the kallah Bassie Pewzner of S. Petersburg, Russia; chabad.org lists him without her"
+  },
+  {
+   "city": "Hadera",
+   "husband": "Menachem Mendel Butman",
+   "wife": "Devorah Leah Butman",
+   "nee": "Segal",
+   "add": {
+    "firstName": "Devorah Leah"
+   },
+   "centers": [
+    "118064"
+   ],
+   "source": "COLlive, 'L’Chaim: Butman – Segal', 22 Oct 2023 (collive.com/lchaim-butman-segal/): the groom Menachem Mendel Butman of Chadera, Israel, the kallah Devorah Leah Segal of Rishon Lezion, Israel; chabad.org lists him without her"
+  },
+  {
+   "city": "Malakhovka",
+   "husband": "Moshe Lerman",
+   "wife": "Frady Lerman",
+   "nee": "Lazar",
+   "add": {
+    "firstName": "Frady"
+   },
+   "centers": [
+    "3726951"
+   ],
+   "source": "COLlive, 'L’Chaim: Lerman – Lazar', 10 Nov 2015 (collive.com/lchaim-lerman-lazar/): the groom Moishy Lerman of Norcross, GA, the kallah Frady Lazar of Moscow, Russia; chabad.org lists him without her"
+  },
+  {
+   "city": "Malakhovka",
+   "husband": "Yehoshua Blasenstein",
+   "wife": "Roizy Blasenstein",
+   "nee": "Stern",
+   "add": {
+    "firstName": "Roizy"
+   },
+   "centers": [
+    "3726951"
+   ],
+   "source": "COLlive, 'L’Chaim: Blasenstein – Stern', 20 Feb 2017 (collive.com/lchaim-blasenstein-stern/): the groom Yehoshua Blasenstein of Sydney, Australia, the kallah Roizy Stern of Boro Park, NY; chabad.org lists him without her"
+  },
+  {
+   "city": "Pittsburgh",
+   "husband": "Mendy Volfman",
+   "wife": "Chaya Volfman",
+   "nee": "Friedman",
+   "add": {
+    "firstName": "Chaya"
+   },
+   "centers": [
+    "6589811"
+   ],
+   "source": "Anash.org, 'L’Chaim: Volfman – Friedman', 22 Mar 2024 (anash.org/lchaim-volfman-friedman/): the groom Mendy Volfman of Monsey, NY, the kallah Chaya Friedman of Pittsburgh, PA, was; chabad.org lists him without her"
+  },
+  {
+   "city": "Morrisville",
+   "husband": "Gavi Schwei",
+   "wife": "Mushky Schwei",
+   "nee": "Gurary",
+   "add": {
+    "firstName": "Mushky"
+   },
+   "centers": [
+    "5585894"
+   ],
+   "source": "COLlive, 'L’Chaim: Schwei – Gurary', 21 Sep 2016 (collive.com/lchaim-schwei-gurary/): the groom Gavi Schwei of Luton, England, the kallah Mushky Gurary of Buffalo, NY; chabad.org lists him without her"
+  },
+  {
+   "city": "Glendale",
+   "husband": "Yisroel Bresinger",
+   "wife": "Chaya Bresinger",
+   "nee": "Chaikin",
+   "add": {
+    "firstName": "Chaya"
+   },
+   "centers": [
+    "7429629"
+   ],
+   "source": "COLlive, 'L’Chaim: Bresinger – Chaikin', 13 Sep 2022 (collive.com/lchaim-bresinger-chaikin/): the groom Sruli Bresinger of Montreal, Canada, the kallah Chaya Chaikin of Toronto, Canada; chabad.org lists him without her"
+  },
+  {
+   "city": "Agoura Hills",
+   "husband": "Leibel Kahanov",
+   "wife": "Chana Stery Kahanov",
+   "nee": "Bryski",
+   "add": {
+    "firstName": "Chana Stery"
+   },
+   "centers": [
+    "117541"
+   ],
+   "source": "COLlive, 'L’Chaim: Kahanov – Bryski', 20 Oct 2009 (collive.com/lchaim-kahanov-bryski/): the groom Leibel Kahanov of Jacksonville, Florida, the kallah Chana Stery Bryski of Agoura Hills, CA; chabad.org lists him without her"
+  },
+  {
+   "city": "Tarzana",
+   "husband": "Yehoshua Einbinder",
+   "wife": "Chaya Einbinder",
+   "nee": "Karnowsky",
+   "add": {
+    "firstName": "Chaya"
+   },
+   "centers": [
+    "117545"
+   ],
+   "source": "COLlive, 'L’Chaim: Einbinder – Karnowsky', 8 Jun 2010 (collive.com/lchaim-einbinder-karnowsky/): the groom Yehoshua Einbinder of Tarzana, CA, the kallah Chaya Karnowsky of London, UK; chabad.org lists him without her"
+  },
+  {
+   "city": "Des Plaines",
+   "husband": "Chaim Eliezer Hershkovich",
+   "wife": "Rivky Hershkovich",
+   "nee": "Keselman",
+   "add": {
+    "firstName": "Rivky"
+   },
+   "centers": [
+    "117613"
+   ],
+   "source": "COLlive, 'L’Chaim: Hershkovich – Keselman', 26 Jun 2015 (collive.com/lchaim-hershkovich-keselman/): the groom Lazer Hershkovich of Des Plaines, IL, the kallah Rivky Keselman of London, England; chabad.org lists him without her"
+  },
+  {
+   "city": "Rockaway",
+   "husband": "Mendel Stiefel",
+   "wife": "Chana Stiefel",
+   "nee": "Herson",
+   "add": {
+    "firstName": "Chana"
+   },
+   "centers": [
+    "117659"
+   ],
+   "source": "COLlive, 'L’Chaim: Stiefel – Herson', 26 Jun 2012 (collive.com/lchaim-stiefel-herson/): the groom Menachem Mendel Stiefel of Montreal, Canada, the kallah Chana Herson of Rockaway, NJ; chabad.org lists him without her"
+  },
+  {
+   "city": "Woodbury",
+   "husband": "Shalom Lipszyc",
+   "wife": "Rachel Leah Lipszyc",
+   "nee": "Cohen",
+   "add": {
+    "firstName": "Rachel Leah"
+   },
+   "centers": [
+    "117686"
+   ],
+   "source": "COLlive, 'L’Chaim: Lipszyc – Cohen', 27 Dec 2014 (collive.com/lchaim-lipszyc-cohen/): the groom Shalom Lipszyc of Woodbury, NY, the kallah Rachel Leah Cohen of Montreal, Canada; chabad.org lists him without her"
+  },
+  {
+   "city": "Montreal",
+   "husband": "Shmuel Shuchat",
+   "wife": "Sara Leah Shuchat",
+   "nee": "Spielman",
+   "add": {
+    "firstName": "Sara Leah"
+   },
+   "centers": [
+    "5688626"
+   ],
+   "source": "COLlive, 'L’Chaim: Shuchat – Spielman', 21 Nov 2014 (collive.com/lchaim-shuchat-spielman/): the groom Shmuli Shuchat of Toronto, Canada, the kallah Sara Leah Spielman of Crown Heights; chabad.org lists him without her"
+  },
+  {
+   "city": "Lyon",
+   "husband": "Sender Gurewitz",
+   "wife": "Malky Gurewitz",
+   "nee": "Lipsker",
+   "add": {
+    "firstName": "Malky"
+   },
+   "centers": [
+    "808601"
+   ],
+   "source": "COLlive, 'L’Chaim: Gurewitz – Lipsker', 19 Oct 2026 (collive.com/lchaim-gurewitz-lipsker-2/): the groom Sender Gurewitz of Lyon, France, the kallah Malky Lipsker of Petersburg, Russia; chabad.org lists him without her"
+  },
+  {
+   "city": "Samara",
+   "husband": "Menachem Mendel Deutch",
+   "wife": "Rivka Deutch",
+   "nee": "Kahn",
+   "add": {
+    "firstName": "Rivka"
+   },
+   "centers": [
+    "118246"
+   ],
+   "source": "Anash.org, 'L’Chaim: Deutch – Kahn', 13 Feb 2021 (anash.org/lchaim-deutch-kahn/): the groom Mendel Deutch of Samara, Russia, the kallah Rivka Kahn of Moscow; chabad.org lists him without her"
+  },
+  {
+   "city": "North Miami Beach",
+   "husband": "Eli Laufer",
+   "wife": "Musia Laufer",
+   "nee": "Marlow",
+   "add": {
+    "firstName": "Musia"
+   },
+   "centers": [
+    "118294"
+   ],
+   "source": "COLlive, 'L’Chaim: Laufer – Marlow', 18 Mar 2015 (collive.com/lchaim-laufer-marlow/): the groom Eli Laufer of Crown Heights, the kallah Musia Marlow of North Miami Beach, FL; chabad.org lists him without her"
+  },
+  {
+   "city": "Brooklyn",
+   "husband": "Shneur Zalman Bryski",
+   "wife": "Raizel Bryski",
+   "nee": "Eidelman",
+   "add": {
+    "firstName": "Raizel"
+   },
+   "centers": [
+    "4636347"
+   ],
+   "source": "COLlive, 'L’Chaim: Bryski – Eidelman', 21 Feb 2016 (collive.com/lchaim-bryski-eidelman/): the groom Shneur Zalman Bryski of Crown Heights, the kallah Raizel Eidelman of Brunoy, France; chabad.org lists him without her"
+  },
+  {
+   "city": "Monsey",
+   "husband": "Dovid Oberlander",
+   "wife": "Leah Gittel Oberlander",
+   "nee": "Steinmetz",
+   "add": {
+    "firstName": "Leah Gittel"
+   },
+   "centers": [
+    "1676572"
+   ],
+   "source": "COLlive, 'L’Chaim: Oberlander – Steinmetz', 17 Mar 2010 (collive.com/lchaim-oberlander-steinmetz/): the groom Dovid Oberlander of Monsey, NY, the kallah Leah Gittel Steinmetz of Southfield, MI; chabad.org lists him without her"
+  },
+  {
+   "city": "Spring Valley",
+   "husband": "Sender Lustig",
+   "wife": "Rochel Lustig",
+   "nee": "Weiser",
+   "add": {
+    "firstName": "Rochel"
+   },
+   "centers": [
+    "4173591"
+   ],
+   "source": "COLlive, 'L’Chaim: Lustig – Weiser', 6 Feb 2010 (collive.com/lchaim-lustig-weiser/): the groom Sender Lustig of Crown Heights, the kallah Rochel Weiser of Vienna, Austria; chabad.org lists him without her"
+  },
+  {
+   "city": "Delray Beach",
+   "husband": "Avrohom Chayempour",
+   "wife": "Chayele Chayempour",
+   "nee": "Vogel",
+   "add": {
+    "firstName": "Chayele"
+   },
+   "centers": [
+    "4540021"
+   ],
+   "source": "COLlive, 'L’Chaim: Chayempour – Vogel', 11 Dec 2016 (collive.com/lchaim-chayempour-vogel/): the groom Avrohom Chayempour of Toronto, Ontario, the kallah Chayele Vogel of London, England; chabad.org lists him without her"
+  },
+  {
+   "city": "Delray Beach",
+   "husband": "Mendel Greenwald",
+   "wife": "Tonni Greenwald",
+   "nee": "Shmukler",
+   "add": {
+    "firstName": "Tonni"
+   },
+   "centers": [
+    "4540021"
+   ],
+   "source": "COLlive, 'L’Chaim: Greenwald – Shmukler', 27 Dec 2017 (collive.com/lchaim-greenwald-shmukler/): the groom Mendel Greenwald of Flatbush, NY, the kallah Tonni Shmukler of Montreal Canada; chabad.org lists him without her"
+  },
+  {
+   "city": "Aubervilliers",
+   "husband": "Shmulik Tewel",
+   "wife": "Mushka Tewel",
+   "nee": "Nisilevitch",
+   "add": {
+    "firstName": "Mushka"
+   },
+   "centers": [
+    "4669173"
+   ],
+   "source": "COLlive, 'L’Chaim: Tevel – Nisilevitch', 31 Jan 2011 (collive.com/lchaim-tevel-nisilevitch/): the groom Shmuly Tevel of Crown Heights, the kallah Mushka Nisilevitch of Aubervilliers, France; chabad.org lists him without her"
+  },
+  {
+   "city": "Brooklyn",
+   "husband": "Yoel Naparstek",
+   "wife": "Chevi Naparstek",
+   "nee": "Gurary",
+   "add": {
+    "firstName": "Chevi"
+   },
+   "centers": [
+    "5487881"
+   ],
+   "source": "COLlive, 'L’Chaim: Naparstek – Gurary', 17 Jun 2009 (collive.com/lchaim-naparstek-gurary/): the groom Yoel Naparstek of Crown Heights, the kallah Chevi Gurary of Crown Heights; chabad.org lists him without her"
+  },
+  {
+   "city": "Suffield",
+   "husband": "Menachem Mendel Fogelman",
+   "wife": "Kaily Fogelman",
+   "nee": "Schneerson",
+   "add": {
+    "firstName": "Kaily"
+   },
+   "centers": [
+    "5696796"
+   ],
+   "source": "COLlive, 'L’Chaim: Fogelman – Schneerson', 8 Jan 2020 (collive.com/lchaim-fogelman-schneerson/): the groom Menachem Fogelman of Crown Heights, the kallah Kaily Schneerson of Los Angeles, CA; chabad.org lists him without her"
+  },
+  {
+   "city": "Suffield",
+   "husband": "Nissen Eichorn",
+   "wife": "Channy Eichorn",
+   "nee": "Souccar",
+   "add": {
+    "firstName": "Channy"
+   },
+   "centers": [
+    "5696796"
+   ],
+   "source": "COLlive, 'L’Chaim: Eichorn – Souccar', 19 Mar 2021 (collive.com/lchaim-eichorn-souccar/): the groom Nissen Eichorn of Crown Heights, the kallah Channy Souccar of S. Paulo, Brazil; chabad.org lists him without her"
+  },
+  {
+   "city": "Traverse City",
+   "husband": "Laibel Shemtov",
+   "wife": "Chaya Shemtov",
+   "nee": "Eber",
+   "add": {
+    "firstName": "Chaya"
+   },
+   "centers": [
+    "5764141"
+   ],
+   "source": "Anash.org, 'L’Chaim: Shemtov – Eber', 30 Mar 2022 (anash.org/lchaim-shemtov-eber/): the groom Laibel Shemtov of West Bloomfield, MI, the kallah Chaya Eber of S. Diego, CA; chabad.org lists him without her"
+  },
+  {
+   "city": "Vienna",
+   "husband": "Shmuli Michaan",
+   "wife": "Devorah Leah Michaan",
+   "nee": "Rosenfeld",
+   "add": {
+    "firstName": "Devorah Leah"
+   },
+   "centers": [
+    "5973774"
+   ],
+   "source": "COLlive, 'L’Chaim: Michaan – Rosenfeld', 10 Dec 2019 (collive.com/lchaim-michaan-rosenfeld/): the groom Shmuli Michaan of S. Paulo, Brazil, the kallah Devorah Leah Rosenfeld of Zurich, Switzerland; chabad.org lists him without her"
+  },
+  {
+   "city": "Philadelphia",
+   "husband": "Menachem Mendel Chesney",
+   "wife": "Chani Chesney",
+   "nee": "Spalter",
+   "add": {
+    "firstName": "Chani"
+   },
+   "centers": [
+    "6166219"
+   ],
+   "source": "COLlive, 'L’Chaim: Chesney – Spalter', 15 Apr 2016 (collive.com/lchaim-chesney-spalter/): the groom Mendy Chesney of Crown Heights, the kallah Chani Spalter of Mequon, Wisconsin; chabad.org lists him without her"
+  },
+  {
+   "city": "Philadelphia",
+   "husband": "Menachem Mendel Lishner",
+   "wife": "Layah Lishner",
+   "nee": "Zirkind",
+   "add": {
+    "firstName": "Layah"
+   },
+   "centers": [
+    "6166219"
+   ],
+   "source": "COLlive, 'L’Chaim: Lishner – Zirkind', 20 Aug 2018 (collive.com/lchaim-lishner-zirkind/): the groom Mendel Lishner of Crown Heights, the kallah Layah Zirkind of Weston, FL; chabad.org lists him without her"
+  },
+  {
+   "city": "Spring Valley",
+   "husband": "Menachem Mendel Reizes",
+   "wife": "Mirel Reizes",
+   "nee": "Zirkind",
+   "add": {
+    "firstName": "Mirel"
+   },
+   "centers": [
+    "6656482"
+   ],
+   "source": "COLlive, 'L’Chaim: Reizes – Zirkind', 15 Jun 2017 (collive.com/lchaim-reizes-zirkind/): the groom Menachem Mendel Reizes of Crown Heights, the kallah Mirel Zirkind of Weston, Florida; chabad.org lists him without her"
+  },
+  {
+   "city": "North Port",
+   "husband": "Srolik Sputz",
+   "wife": "Nechama Sputz",
+   "nee": "Schmerling",
+   "add": {
+    "firstName": "Nechama"
+   },
+   "centers": [
+    "7307637"
+   ],
+   "source": "COLlive, 'L’Chaim: Sputz – Schmerling', 6 Feb 2024 (collive.com/lchaim-sputz-schmerling/): the groom Srolik Sputz of Crown Heights, the kallah Nechama Schmerling of Venice, Florida; chabad.org lists him without her"
+  },
+  {
+   "city": "",
+   "husband": "Yisroel Gordon",
+   "wife": "Mushky Gordon",
+   "nee": "Reinitz",
+   "add": {
+    "firstName": "Mushky"
+   },
+   "centers": [
+    "7375651"
+   ],
+   "source": "COLlive, 'Wedding: Gordon – Reinitz', 29 Jan 2018 (collive.com/wedding-gordon-reinitz/): the groom Yisroel Gordon of Melbourne, Australia, the kallah Mushky Reinitz of New Haven, CT; chabad.org lists him without her"
+  },
+  {
+   "city": "Sausalito",
+   "husband": "Sholem Lebovics",
+   "wife": "Raizel Lebovics",
+   "nee": "Wilhelm",
+   "add": {
+    "firstName": "Raizel"
+   },
+   "centers": [
+    "7434852"
+   ],
+   "source": "COLlive, 'L’Chaim: Lebovics – Wilhelm', 9 Dec 2024 (collive.com/lchaim-lebovics-wilhelm/): the groom Sholom Lebovics of Lauderhill, FL, the kallah Raizel Wilhelm of Portland, Oregon; chabad.org lists him without her"
+  },
+  {
+   "city": "Fishers",
+   "husband": "Uri Libersohn",
+   "wife": "Yehudis Libersohn",
+   "nee": "Munitz",
+   "add": {
+    "firstName": "Yehudis"
+   },
+   "centers": [
+    "7492620"
+   ],
+   "source": "COLlive, 'Wedding: Libersohn – Munitz', 18 Nov 2024 (collive.com/wedding-libersohn-munitz/): the groom Uri Libersohn of Mexico City, Mexico, the kallah Yehudis Munitz of Crown Heights; chabad.org lists him without her"
+  },
+  {
+   "city": "Long Branch",
+   "husband": "Sholom Marasow",
+   "wife": "Chaya Marasow",
+   "nee": "Schapiro",
+   "add": {
+    "firstName": "Chaya"
+   },
+   "centers": [
+    "extra-us-long-branch-shore"
+   ],
+   "source": "Anash.org, 'L’Chaim: Marasow – Schapiro', 28 Nov 2023 (anash.org/lchaim-marasow-schapiro/): the groom Sholom Ber Marasow of Montreal, Canada, the kallah Chaya Schapiro of Deal, NJ; chabad.org lists him without her"
+  },
+  {
+   "city": "Cincinnati",
+   "husband": "Eli Landa",
+   "wife": "Mushka Landa",
+   "nee": "Schwei",
+   "add": {
+    "firstName": "Mushka"
+   },
+   "centers": [
+    "extra-us-cincinnati-yeshivas-lubavitch"
+   ],
+   "source": "COLlive, 'L’Chaim: Landa – Schwei', 8 Jan 2017 (collive.com/lchaim-landa-schwei/): the groom Eli Landa of Crown Heights, the kallah Mushka Schwei of London, England; chabad.org lists him without her"
+  },
+  {
+   "city": "Cincinnati",
+   "husband": "Shmuel Granovetter",
+   "wife": "Devory Granovetter",
+   "nee": "Jacobs",
+   "add": {
+    "firstName": "Devory"
+   },
+   "centers": [
+    "extra-us-cincinnati-yeshivas-lubavitch"
+   ],
+   "source": "COLlive, 'L’Chaim: Granovetter – Jacobs', 26 Oct 2017 (collive.com/lchaim-granovetter-jacobs/): the groom Shmuel Granovetter of Cincinnati, OH, the kallah Devory Jacobs of Cleveland, OH; chabad.org lists him without her"
+  },
+  {
+   "city": "Cincinnati",
+   "husband": "Levi Simpson",
+   "wife": "Chavie Simpson",
+   "nee": "Mangel",
+   "add": {
+    "firstName": "Chavie"
+   },
+   "centers": [
+    "extra-us-cincinnati-yeshivas-lubavitch"
+   ],
+   "source": "COLlive, 'L’Chaim: Simpson – Mangel', 29 May 2011 (collive.com/lchaim-simpson-mangel/): the groom Levi Simpson of Crown Heights, the kallah Chavie Mangel of Cincinnati, Ohio; chabad.org lists him without her"
+  },
+  {
+   "city": "Wheeling",
+   "husband": "Mendel Shmotkin",
+   "wife": "Mushky Shmotkin",
+   "nee": "Stern",
+   "source": "Anash.org, 'New Shluchim to Wheeling, Illinois', 5 Feb 2023 (anash.org/new-shluchim-to-wheeling-illinois/): 'Rabbi Mendel and Mushky Shmotkin (nee Stern), along with their baby Chana, are moving to the town of Wheeling' (not Northbrook's Mendel and Mushka Shmotkin, née Moscowitz, whose L'Chaim was in June 2024)"
+  },
+  {
+   "city": "Dubai",
+   "husband": "Levi Duchman",
+   "wife": "Lea Duchman",
+   "nee": "Hadad",
+   "add": {
+    "firstName": "Lea"
+   },
+   "centers": [
+    "4920073"
+   ],
+   "source": "COLlive, 'L’Chaim: Duchman – Hadad', 14 Jun 2022 (collive.com/lchaim-duchman-hadad/), and Anash.org the same day: the groom Levi Duchman of Abu Dhabi, UAE, the kallah Lea Hadad of Brussels, Belgium; chabad.org lists him without her. He was the UAE's rabbi before the wedding (the founding record has his appointment announced in Oct 2020)"
   }
  ]
 }

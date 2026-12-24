@@ -235,6 +235,27 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
 
 ## ▶ Dec 22: wives' maiden names, the head shluchim pilot and every other couple found (LIVE)
 
+- **Dec 24, second pass: 54 more (776 wives, 839 listings with née, 94 wives added where chabad.org lists only him).**
+  Owner: "are you confident you covered everything with the col and anash sweep? ... did it cause any discrepancies
+  with the founding year research". What was added: 49 Anash posts from Aug-Oct 2023 the first download lost (fetched
+  with `after`/`before`), 178 COLlive posts worded otherwise ("engagement party of", "to", "Thw", no "took place"),
+  read by finding the title's two surnames in the text, and the 3 COLlive weddings filed outside category 46 (in 413;
+  a search for "wedding of" outside 46 found no others). Surnames spelled two ways (Weissberg/Weisberg, Tiechtel/Teichtel,
+  Assouline/Assulin, Erentroy/Erentroi) now match, but only with a place or date tie. Husbands listed without a wife
+  (3,334 listings): a wife is added only where that house itself ties the post to him: it opened after the wedding or
+  he's there only since, with no other man of his name on the map; or her or his town is the house's own town, outside
+  the big communities (12+ houses in the city: Brooklyn, Los Angeles, Montreal, Toronto, Miami, Jerusalem, ...); or the
+  founding record names her. Held: 57 couples and 335 lone husbands with a post of their name but no such tie
+  (scratchpad pass2.json, not kept). Founding years: no year turned out wrong. Every couple was checked against the
+  founding records' people; each clash was another man of the name (Thornhill's Sholom Ber Plotkin there with Itta from
+  1985, League City's Yitzchok Schmukler with Malky from 2012, Potomac's Mendel Kaplan from 2005, Gerritsen Beach's Mendel
+  Mann with Brochy from 2022, La Jolla's Baruch Shalom Ezagui, London's Nissan Dovid Dubov, ...). Wheeling's Mendel and
+  Mushky Shmotkin (there from 2022) are not Northbrook's (L'Chaim June 2024, née Moscowitz): Anash, Feb 2023, has
+  Wheeling's as "(nee Stern)", now added. Two men opened before marrying, as their records say: Orlando's Levik Dubov
+  (Chabad of Downtown 2015, L'Chaim 2017, the record names only him) and the UAE's Levi Duchman (appointment Oct 2020,
+  L'Chaim June 2022). Not done: Israel (owner, Dec 24: "I don't care as much for Israeli couples tbh it's a diff
+  world/culture but maybe we could do them at some point"); couples married before 2008 (neither site has them); about
+  35 Anash posts still unread (1,249 in the category, 1,214 read), most also on COLlive; Anash posted none after Nov 2024.
 - **Dec 24: 392 more from COLlive's L'Chaim and wedding posts (722 wives in all, 782 listings with née).** Owner:
   "Lchaims and weddings don't work thru col u sure??" They do: the API's `content` is empty, but the names are in its
   `excerpt` ("The L'Chaim of Yisroel Hurwitz of Crown Heights and Chana Galperin of Montreal ..."). The Dec 23 note
