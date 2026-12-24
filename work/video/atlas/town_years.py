@@ -13,7 +13,8 @@ YEARS = {
     'Piena': ('1812-11-05', '1813-03-01', 'he was nistalek there; nothing after'),
     'Niezhin': ('1827-08-01', END, 'the Mitteler Rebbe\'s ohel, Kislev 5588; Reb Yisroel Noach there after (CP)'),
     'Rostov': ('1888', END, 'Reb Moshe Avigdor Chaikin its rav 5648 (CP); the Rebbe Rashab from 1915'),
-    'Peterburg': ('1790', END, 'the Alter Rebbe\'s arrests 1798, 1800; the merchants from Shklov before (CP)'),
+    'Leningrad': ('1924-01-26', END, 'the name from 26 January 1924'),
+    'Peterburg': ('1790', '1924-01-26', 'the Alter Rebbe\'s arrests 1798, 1800; the merchants from Shklov before (CP)'),
     # ---- towns of Chabad chassidim
     'Homel': (BST, END, 'talmidim of the Baal Shem Tov settle there (the Frierdiker Rebbe, in CP Bobruisk); Reb Aizik its rav from 5565'),
     'Bobruisk': (BST, END, 'the same; Reb Boruch Mordechai Ettinger its rav from 5562 (CP)'),
