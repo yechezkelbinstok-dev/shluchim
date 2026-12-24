@@ -541,6 +541,19 @@ def spans_of(dots, marks, tab, firsts=None):
 # (the Nazi occupation on Stanford's month maps: the General Government, the Reichskommissariats, the occupied countries;
 # scripts/build-growth-borders.py's codes 9001 on and 20000 on)
 OCCUPATION = lambda g: 9001 <= g < 9100 or g >= 20000
+# The day the German army took each town of the Soviet Union of 1941 that has a place of the history (Odessa: the
+# Romanian army). Stanford's maps begin there on 30 Sept 1941, and have no zone for the land the army held itself (Nevel,
+# Kharkov). A place within CAPTURED_KM of one is taken as reached that day. (Each town's Wikipedia article.)
+CAPTURED = [
+    ('Vilnius', 25.28, 54.69, '1941-06-24'), ('Kaunas', 23.90, 54.90, '1941-06-24'), ('Riga', 24.11, 56.95, '1941-07-01'),
+    ('Daugavpils', 26.54, 55.87, '1941-06-26'), ('Minsk', 27.56, 53.90, '1941-06-28'), ('Bobruisk', 29.22, 53.14, '1941-06-28'),
+    ('Vitebsk', 30.20, 55.19, '1941-07-11'), ('Polotsk', 28.78, 55.49, '1941-07-16'), ('Orsha', 30.43, 54.51, '1941-07-16'),
+    ('Nevel', 29.93, 56.02, '1941-07-16'), ('Smolensk', 32.05, 54.78, '1941-07-16'), ('Mogilev', 30.34, 53.91, '1941-07-26'),
+    ('Gomel', 31.01, 52.43, '1941-08-19'), ('Zhitomir', 28.66, 50.25, '1941-07-09'), ('Berdichev', 28.58, 49.90, '1941-07-07'),
+    ('Kiev', 30.52, 50.45, '1941-09-19'), ('Dnepropetrovsk', 35.05, 48.46, '1941-08-25'), ('Odessa', 30.73, 46.48, '1941-10-16'),
+    ('Kharkov', 36.23, 49.99, '1941-10-24'),
+]
+CAPTURED_KM = 25
 
 
 def occupation_ends(marks):
@@ -559,6 +572,7 @@ def occupation_ends(marks):
         end = m['e'] or str(year_of(m['s']) + 10)
         pt = Point(m['lon'], m['lat'])
         at = [p['a'] for p, g in units if lo(p['a']) > lo(m['s']) and lo(p['a']) <= hi(end) and g.contains(pt)]
+        at += [d for _, x, y, d in CAPTURED if km(m['lon'], m['lat'], x, y) <= CAPTURED_KM and lo(d) > lo(m['s']) and lo(d) <= hi(end)]
         if at:
             m['e'], m['eh'], m['ea'] = min(at, key=lo), 0, ''
             m['f'] = f.replace('u', '') + ('' if 'p' in f else 'p')

@@ -133,8 +133,11 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
     reached while it was there ends at the occupation "at the latest" (build-growth.py, occupation_ends: Stanford's
     units 9001 on and 20000 on); one whose end is known keeps it (the Radom ghetto's Tomchei Tmimim, 1941 to 1942).
     Stanford's maps of Sept 1941 to July 1942 give the two Reichskommissariats each other's names: the build puts
-    Ostland north and Ukraine south. Stanford has no zone for the Soviet land under the German army (Smolensk,
-    Kharkov, Rostov): it is the Soviet Union's there.
+    Ostland north and Ukraine south. Stanford's maps of the east begin on 30 Sept 1941 and have no zone for the Soviet
+    land under the German army (Smolensk, Kharkov, Rostov): it is the Soviet Union's there on the map. A place's end
+    is also the day the army took its town (build-growth.py, CAPTURED: Vilnius, Riga, Orsha, Polotsk, Nevel,
+    Kharkov and others, within 25 km), whichever comes first. No vector front lines were found (Wikimedia's
+    Eastern Front maps were out of reach), so the zone itself is not drawn.
   - **A first that is a place of the history** lasts as long as that place (Belarus's, Zembin's Tomchei Tmimim of
     1897, not for good). A country with none that year says "No Chabad presence since" the last year on the same land,
     across its earlier countries (Poland after the war: since the General Government's Radom ghetto yeshiva, 5702).

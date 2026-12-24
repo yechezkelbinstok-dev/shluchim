@@ -1695,6 +1695,8 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     if (m.e != null) return m.gone > m.s ? `${a}–${yearText(m.gone)}` : a;
     // (its end not known, open still on a day: "5720, open in 5771")
     if (m.ea != null && yearText(m.ea) !== yearText(m.s)) return L(`${a}, open in ${yearText(m.ea)}`, `${a}, פעל ב${yearText(m.ea)}`);
+    // (last found open the year it opened: that year, not "From", which reads as open still)
+    if (m.ea != null) return L(`Open in ${a}`, `פעל ב${a}`);
     return L(`From ${a}`, `משנת ${a}`);
   }
   // a person with a card of his own, by name: his card, while it is on the map that year
