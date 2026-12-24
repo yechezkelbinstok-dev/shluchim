@@ -8,7 +8,7 @@ import numpy as np, cv2, film; cv2.setNumThreads(1)      # (before the fork: thr
 W, H = 1920, 1080; RAW = ['-f', 'rawvideo', '-pix_fmt', 'bgr24']; TAG = ['-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709']; FL = 'flags=accurate_rnd+full_chroma_int+full_chroma_inp'
 def enc(p, *how): return subprocess.Popen(['ffmpeg', '-y', '-v', 'error', *RAW, '-s', f'{W}x{H}', '-r', '60', '-i', '-', *how, '-threads', '1', *TAG, '-f', 'mp4', p], stdin=subprocess.PIPE)
 def one(q):
-    global F; f, a, b, p = q; cv2.setNumThreads(1); w = enc(p + '.part', '-vf', f'scale=out_color_matrix=bt709:{FL}', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '8', '-pix_fmt', 'yuv444p')
+    global F; f, a, b, p = q; cv2.setNumThreads(1); w = enc(p + '.part', '-vf', f'scale=out_color_matrix=bt709:{FL}', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '6', '-x264-params', 'ipratio=1.05:pbratio=1.05', '-pix_fmt', 'yuv444p')
     for i in range(a, b): w.stdin.write(np.ascontiguousarray(F.draw(i, 'map')[..., :3]).tobytes())
     w.stdin.close(); assert w.wait() == 0; os.rename(p + '.part', p); return p
 def kept(d, clip, a, b):
@@ -18,7 +18,7 @@ def kept(d, clip, a, b):
         for _ in range(x, y): q = r.stdout.read(W * H * 3); assert len(q) == W * H * 3, f'{clip} {k * N}: the kept map is short'; yield np.frombuffer(q, np.uint8).reshape(H, W, 3)
         r.stdout.close(); r.wait()
 def top(F, d, a, b, p):
-    cv2.setNumThreads(1); w = enc(p, '-vf', 'scale=out_color_matrix=bt709', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p')
+    cv2.setNumThreads(1); w = enc(p, '-vf', 'scale=out_color_matrix=bt709', '-c:v', 'libx264', '-preset', 'medium', '-crf', '16', '-x264-params', 'keyint=300:ipratio=1.1:pbratio=1.1', '-pix_fmt', 'yuv420p')
     for f, u in zip(range(a, b), kept(d, F.clip, a, b)): w.stdin.write(np.ascontiguousarray(F.draw(f, under=u)).tobytes())
     w.stdin.close(); sys.exit(w.wait())
 if __name__ == '__main__':

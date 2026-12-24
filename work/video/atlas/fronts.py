@@ -155,6 +155,9 @@ def held1915(Z, t):
     lim = np.clip(Z['inside'] / 5, -60, 60); c = np.minimum(gf(np.clip(smin(t - Z['Tin'], lim, .8), -8, 8), 5 / ST), np.clip(Z['isles'] / 3, -8, 8)); r = gf(np.clip(smin(smin(t - Z['Rin'], Z['Rout'] - t, .8), np.clip(Z['ing'] / 5, -60, 60), .8), -8, 8), 5 / ST)
     return [(c, 'Germany', EMPIRE), (r, 'Russia', 'Austria')]          # (what Germany's army and Austria's held of Russia: one land; the owner, notes 216, 217)
 def sd(m): return (edt(m) - edt(~m)) * ST                              # km inside (above 0) or outside a shape
+def line1939(PL, SU, OLD):
+    """how far inside the Soviets' part of Poland; over the old border it runs on (it turned round on it, and bits of that edge stood there as a broken line when the border itself was gone)"""
+    d = sd((SU & PL) | OLD); i = edt(~(PL | OLD), return_distances=False, return_indices=True); return d[tuple(i)]
 def years1939():
     G = Grid(13.8, 47.6, 29.2, 56.2, 'west'); PL = land(G, '1939-08-30', 'Poland'); SU = land(G, '1939-10-07', 'Soviet') | (PL & land(G, '1939-10-07', 'Lithuania'));   # (Vilna and the land round it: taken by the Soviets on 18-19 September, given to Lithuania in October)
     s0, ch, ok = zone(G, 'zones1939_d', 'w1939pl'); end = day('1939-10-05T12:00'); g = lambda v: np.isin(v, (1, 3, 6)); r = lambda v: np.isin(v, (2, 4, 5))
@@ -177,10 +180,10 @@ def years1939():
     T = np.where(PL, close(march(T, edge(PL, ~PL), 190.), far, 300.), np.inf)
     T = np.where(PL, close(march(np.where(PL, gf(spread(T), 13 / ST), np.inf), edge(PL, ~PL), 400.), far, 400.), np.inf); T = np.where(ww < 34, np.maximum(T, fall - np.maximum(ww - 21, 0) ** 1.5 * .35 - .9 * np.minimum(ww / 21, 1) ** 2), T)      # (Warsaw and Modlin: round, and at once)
     sov = whole(sov, 24); S = np.where(sov, T, np.maximum(S, T)); S = np.where(D, march(np.where(D, S, np.inf), edge(D, OLD), 400.), np.inf); T, S = np.where(OLD, q, T), np.where(OLD, q, S)
-    return G, dict(Tin=smooth(T, 5), Sin=smooth(S, 7), line=d), []
+    return G, dict(Tin=smooth(T, 5), Sin=smooth(S, 7), line=line1939(PL, SU, OLD)), []
 def held1939(Z, t):
-    any_ = gf(np.clip(t - Z['Tin'], -8, 8), 5 / ST); r = gf(np.clip(smin(t - Z['Sin'], np.clip(Z['line'] / 4, -60, 60), .6), -8, 8), 5 / ST)
-    return [(any_, 'Germany', 'Poland'), (np.minimum(any_ + .5, r), 'Soviet Union', 'Poland')]
+    any_ = gf(np.clip(t - Z['Tin'], -8, 8), 5 / ST); s = Z['Sin'] - 2.5 * np.clip(.45 - (Z['Sin'] - Z['Tin']), 0, .2); r = gf(np.clip(smin(t - s, np.clip(Z['line'] / 4, -60, 60), .6), -8, 8), 5 / ST)
+    return [(any_, 'Germany', 'Poland'), (np.minimum(any_ + .5, r), 'Soviet Union', 'Poland')]      # (s: where the Soviets come first the land is theirs at once; for some hours a small spot of the Germans' color stood by the Latvian border)
 def years1940():
     from shapely.geometry import shape as shp; from shapely.ops import linemerge
     G = Grid(-5.6, 42.0, 8.6, 54.0, 'west'); on = '1940-05-09'; FR = land(G, on, 'France'); L = FR | land(G, on, 'Belgium', 'Netherlands', 'Luxembourg'); s0, ch, ok = zone(G, 'zones1940_d', 'w1940fr'); end = day('1940-07-08'); g = lambda v: np.isin(v, (1, 3, 4))

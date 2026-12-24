@@ -394,7 +394,7 @@ class Part3:
             al = s.fade(f, q['f0'], q['f1']); L = s.cap_lines(q)[1]
             for j, l in enumerate(L): text(c, l, W / 2, H - 64 - (len(L) - 1 - j) * 56, 'm', 42, INK, al, 0, 'c', .94, 13)
 def part(P, a, b, p):
-    import cv2, subprocess; cv2.setNumThreads(1); w = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '1920x1080', '-r', '60', '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-threads', '1', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-vf', 'scale=out_color_matrix=bt709', p], stdin=subprocess.PIPE)
+    import cv2, subprocess; cv2.setNumThreads(1); w = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '1920x1080', '-r', '60', '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '16', '-x264-params', 'keyint=300:ipratio=1.1:pbratio=1.1', '-threads', '1', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-vf', 'scale=out_color_matrix=bt709', p], stdin=subprocess.PIPE)
     for f in range(a, b): w.stdin.write(np.ascontiguousarray(P.draw(f).toarray(colorType=skia.kBGRA_8888_ColorType)[..., :3]).tobytes())
     w.stdin.close(); sys.exit(w.wait())
 if __name__ == '__main__':

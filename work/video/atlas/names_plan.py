@@ -35,7 +35,7 @@ class Part:
         T = {}; s.items = []
         for ci, F in enumerate(s.F):
             for t in F.T:
-                q = T.setdefault(t[0], dict(name=t[0], at={}, place=False, imp=99)); q['at'][ci] = (float(t[1]), float(t[2])); q['place'] |= t[3] == 'place'; q['imp'] = min(q['imp'], t[4].get('imp', 99) if t[3] == 'place' else t[4] if isinstance(t[4], (int, float)) else 9)
+                q = T.setdefault(t[0], dict(name=t[0], at={}, place=False, imp=99)); q['at'][ci] = (float(t[1]), float(t[2])); q['place'] |= t[3] == 'place' or t[0] in names.THERE; q['imp'] = min(q['imp'], t[4].get('imp', 99) if t[3] == 'place' else t[4] if isinstance(t[4], (int, float)) else 9)
         for n, q in T.items():
             if n in names.OUT: continue
             c = [ci for ci in range(len(s.F)) if ci in q['at']]; at = np.array([q['at'][min(c, key=lambda k: abs(k - ci))] for ci in range(len(s.F))]); X, Y = s.scr(at[s.ci, 0], at[s.ci, 1]); on = (X > -500) & (X < 2420) & (Y > -80) & (Y < 1160); q['at_'] = at
