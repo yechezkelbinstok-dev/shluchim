@@ -107,7 +107,7 @@ class Film:
         for x, y, n, r in [*(C.get('towns_add') or []), *s.M['towns']]:
             n = ren.get(n, n)
             if n not in seen and any(np.hypot(*(km([x, y])[0] - t[1:3])) < 7 for t in s.T if t[3] == 'place'): continue      # (the same town under its other name: Peterburg beside Leningrad)
-            if n not in seen and n not in NONAME: seen.add(n); s.T.append((n, *(np.array(pc.ll2(*PLACE[n], area), float).ravel() if n in PLACE else km([x, y])[0]), tier.get(n, 'town' if n in ('Vilna', 'Warsaw', 'Kiev') else 'town'), r))
+            if n not in seen and n not in NONAME and (clip, n) != ('rr1930', 'Toronto'): seen.add(n); s.T.append((n, *(np.array(pc.ll2(*PLACE[n], area), float).ravel() if n in PLACE else km([x, y])[0]), tier.get(n, 'town' if n in ('Vilna', 'Warsaw', 'Kiev') else 'town'), r))
         s.T += [(n, *np.array(pc.ll2(lo, la, area), float).ravel(), 'town', 6) for v in FLY.get(clip, {}).values() for n, lo, la in v if n not in seen]
         if area == 'west': s.T += [(n, *pc.ll2(lo, la, area), 'town', 6) for n, lo, la in YISROEL if n not in seen]
         s.before()
@@ -185,6 +185,7 @@ class Film:
         s.sc = np.exp(np.interp(f, np.arange(n), np.log(sc))); s.dist = np.interp(f, np.arange(n), s.dist)
         # (the old camera's path was written down to a hundredth of its map's pixel: close in, the whole picture hopped a third of a pixel at a time instead of gliding)
         s.ck = gf(s.ck, 9, axis=0, mode='nearest'); s.sc = np.exp(gf(np.log(s.sc), 9, mode='nearest')); s.cam[:, 2] = s.sc / s.k; s.cam[:, 3] = gf(s.cam[:, 3], 9, mode='nearest'); s.dist = gf(s.dist, 5, mode='nearest')
+        s.room()
         s.date = np.interp(f, np.arange(n), s.date.astype(float)).astype(np.int64); to = lambda q: float(np.interp(q, np.arange(n), T)) if q < n else q + T[-1] - n + 1
         for q in s.C['captions']: q['f0'], q['f1'] = to(q['f0']), to(q['f1'])
         for o in s.C.get('others') or []:
@@ -192,6 +193,16 @@ class Film:
                 for k in ('f0', 'f1', 'fa', 'fb', 'l1'):
                     if k in q: q[k] = to(q[k])
         s.to = to; cues.after(s); s.trips(); s.days(n)
+    def room(s):
+        """the camera a little aside where it stands, so that no country's name is at the picture's edge (tools/room.py finds by how much); it goes there with the camera's own moves"""
+        f = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'room.json'); R = json.load(open(f)).get(s.clip) if os.path.exists(f) else None
+        if not R or not any(q[2:] != [0, 0, 1] for q in R): return
+        n = len(s.ck); p = np.r_[0, np.cumsum(np.hypot(*np.diff(s.ck, axis=0).T) * s.sc[1:] + np.abs(np.diff(np.log(s.sc))) * 960)]; o = np.zeros((n, 3)); V = np.array([[x, y, math.log(k)] for _, _, x, y, k in R])
+        for i, (a, b, *_) in enumerate(R):
+            o[a:b + 1] = V[i]; e = R[i + 1][0] if i + 1 < len(R) else n
+            if e < n: u = (p[b + 1:e] - p[b]) / max(p[e] - p[b], 1e-6) if p[e] - p[b] > 60 else np.linspace(0, 1, e - b + 1)[1:-1]; o[b + 1:e] = V[i] + (V[i + 1] - V[i]) * (u * u * (3 - 2 * u))[:, None]
+            else: o[b + 1:] = V[i]
+        o[:R[0][0]] = V[0]; s.sc = s.sc * np.exp(o[:, 2]); r = s.cam[:, 3]; dx, dy = -o[:, 0] / s.sc, -o[:, 1] / s.sc; s.ck = s.ck + np.stack([np.cos(r) * dx + np.sin(r) * dy, -np.sin(r) * dx + np.cos(r) * dy], 1); s.cam[:, 2] = s.sc / s.k
     def days(s, n):
         """the two lines of the date on every frame (settled Dec 15): the full date only in the clip's stretches ('full_dates'), months where the days are not known, else the year alone;
         a day changes once (the evening, already the next Hebrew day, shows the next day whole); a stretch begins and ends on a day that stays up"""
