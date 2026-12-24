@@ -86,7 +86,9 @@ class Atlas:
             C = cv2.resize(cv2.imread(NE2), (5400, 2700), interpolation=cv2.INTER_AREA); b, g, r = [C[..., i].astype(int) for i in range(3)]
             w = cv2.dilate(((b > g + 8) & (b > r + 20)).astype(np.uint8), np.ones((3, 3), np.uint8)).astype(np.float32); a = 1 - w; C = C.astype(np.float32) / 255
             B = lambda x, k: cv2.GaussianBlur(x, (0, 0), k); small = B(C * a[..., None], 4) / np.maximum(B(a, 4), 1e-3)[..., None]; big = B(C * a[..., None], 30) / np.maximum(B(a, 30), 1e-3)[..., None]
-            k = np.clip(B(a, 4) * 3, 0, 1)[..., None]; np.save(f, ((small * k + big * (1 - k)) * 255).astype(np.uint8))
+            k = np.clip(B(a, 4) * 3, 0, 1)[..., None]; C = small * k + big * (1 - k)
+            from scipy.ndimage import distance_transform_edt as edt; far = B(a, 30) < .03; j = edt(far, return_distances=False, return_indices=True); u = np.clip(1 - B(a, 30) / .03, 0, 1)[..., None]; C = C * (1 - u) + B(C[tuple(j)], 12) * u      # (far islands, the Azores and Bermuda: the colour of the nearest land; they came out black)
+            np.save(f, (C * 255).astype(np.uint8))
         s.C = np.load(f)
     def ground(s, W, H, cx, cy, sc, rot, land=None):                   # (land: only where there is any is the relief worked out)
         blocks = [(slice(y, min(H, y + 135)), slice(x, min(W, x + 160))) for y in range(0, H, 135) for x in range(0, W, 160) if land is None or land[y:y + 135, x:x + 160].any()]

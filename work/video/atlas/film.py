@@ -43,9 +43,11 @@ def shape(t, k, sz, ls=0):
                 x += w + ls
         _G[q] = p
     return _G[q]
-def name(c, t, x, y, k, sz, col=INK, a=1.0, ls=0, al='l', glow=0.92, blur=10, z=1.):
+HILLS = ('SWITZERLAND', 'AUSTRIA', 'NORWAY', 'SLOVAKIA', 'CZECHOSLOVAKIA', 'ITALY', 'YUGOSLAVIA', 'GREECE', 'BULGARIA', 'ROMANIA', 'LEBANON', 'VICHY FRANCE')      # their names stand on mountains: the land under them is calmed
+def name(c, t, x, y, k, sz, col=INK, a=1.0, ls=0, al='l', glow=0.92, blur=10, z=1., calm=0.):
     """text() for what moves with the map (z: grown or shrunk by so much, about its left end, middle or right end)"""
     w = width(t, k, sz, ls); p = shape(t, k, sz, ls); c.save(); c.translate(x, y); c.scale(z, z); c.translate(-w / 2 if al == 'c' else -w if al == 'r' else 0, 0)
+    if calm: c.drawPath(p, skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=sz * .95, StrokeJoin=skia.Paint.kRound_Join, Color=skia.ColorSetARGB(int(255 * calm * a), 232, 229, 219), MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, sz * .34)))
     h = skia.Paint(AntiAlias=True, Color=skia.ColorSetARGB(int(255 * glow * a), 244, 241, 233), MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, blur * 0.42)); c.drawPath(p, h); c.drawPath(p, h)
     c.drawPath(p, skia.Paint(AntiAlias=True, Color=skia.ColorSetA(col, int(skia.ColorGetA(col) * a)))); c.restore()
 _P = {}
@@ -521,7 +523,7 @@ class Film:
                 if any(len(s.N[j]) > 7 and s.N[j][7] == t and (q_ := show(R_)) and q_[2] > 0 for j, R_ in s.PC.items()): continue
                 X0 += {'l': w / 2, 'c': 0, 'r': -w / 2}[al]
                 if not (-w / 2 - 40 < X0 < W + w / 2 + 40 and -90 < Y0 < H + 90): continue
-                tch = t.startswith('T’CHUM'); [name(c, v, X0, Y0 + (j - (len(q) - 1) / 2) * sz * 1.35 + sz * .36, 'i' if tch else 'm', sz, skia.ColorSetARGB(225, 134, 80, 10) if tch else skia.ColorSetARGB(180, 48, 40, 36), r[2], ls, 'c', .8, 8) for j, v in enumerate(q)]   # (the T'chum is no country: its own colour)
+                tch = t.startswith('T’CHUM'); hl = t in HILLS; [name(c, v, X0, Y0 + (j - (len(q) - 1) / 2) * sz * 1.35 + sz * .36, 'i' if tch else 'm', sz, skia.ColorSetARGB(225, 134, 80, 10) if tch else skia.ColorSetARGB(215 if hl else 180, 48, 40, 36), r[2], ls, 'c', .8, 8, calm=.62 if hl else 0.) for j, v in enumerate(q)]   # (the T'chum is no country: its own colour)
             for i, R in s.P.items():
                 r = show(R)
                 if not r or r[2] < .01: continue
