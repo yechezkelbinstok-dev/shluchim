@@ -15,7 +15,7 @@ WEIGHT = {k: [(d, 'chabad')] for k, d in TY.WEIGHT.items()}           # the bigg
 OUT = set('''Maloyaroslavets Gzhatsk Kaluga Tula Voronezh Belgorod Bryansk Roslavl Tver Yaroslavl Cherkassy Memel Tilsit Stettin Breslau Dresden Mitau Reval Zaslav Lutzk Ostroh Kremenitz Chudnov
     Krichev Kobrin Nesvizh Bar Tulchin Rechitza Mozyr Amtchislav Borodino Leipzig'''.split()) | {'Novgorod-Seversky', 'Velikiye Luki', 'Sergiev Posad'}
 OUT |= TY.NONE; ONLY = TY.ONLY
-HIDE = {'Otvotsk': '1935-07-01', 'Kostroma': '1927-06-12'}                                        # not on the map before he moves there
+HIDE = {'Otvotsk': '1935-07-01'}                                        # not on the map before he moves there
 SIDE = (0, .03, .05, .06, .07, .08, .10, .11)                            # right of its dot if all else is equal, then left, above, below, the corners
 SET = {('alter_rebbe', 'Haditch'): 6, ('alter_rebbe', 'Orel'): 1}                                          # a side given by hand, where what comes in the next piece asks for it: the Mitteler Rebbe's way out of Haditch ran through the word
 GLIDE = {'alter_rebbe': (10415, 10485), 'frierdiker_rebbe': (1900, 2060)}                           # a pan in which a country's name may come in slowly, as in a zoom: Latvia and Lithuania come out from under the date there, and stayed without a name to 1927; Prussia goes in 1795 as the camera moves off it
@@ -55,7 +55,7 @@ def plan(F, carry=None):
     """F.P: town -> [(from, to, side, look, comes slowly?, goes slowly?)], F.PC the same for the countries (side 0)"""
     fr, scr, zoom = looks(F); M = len(fr); N = len(F.date); days = [str(np.datetime64(int(F.date[f]), 'ms'))[:10] for f in fr]; F.lost = []
     # ---- the date's corner and the captions
-    title = np.array([40., 40., 480., 180.]); cap = np.full((M, 4), np.nan)
+    title = np.stack([np.full(M, 40.), np.full(M, 40.), np.maximum(F.TW[fr], np.maximum(F.TW[np.maximum(fr - 30, 0)], F.TW[np.minimum(fr + 30, N - 1)])), np.full(M, 180.)], 1); cap = np.full((M, 4), np.nan)
     for q in F.C['captions']:
         w, L = F.caps(q); m = (fr >= q['f0']) & (fr < q['f1']); cap[m] = (960 - w / 2 - 22, 1016 - (len(L) - 1) * 56 - 44, 960 + w / 2 + 22, 1090)
     # ---- the lines on the picture at each look, as points a few px apart
@@ -113,7 +113,7 @@ def plan(F, carry=None):
         cut = see & ((B[:, 0] < 10) | (B[:, 2] > 1910) | (B[:, 1] < 8) | (B[:, 3] > 1072)); bad = cut & (v < 45); most = int((150 if stop else 75) / STEP)
         for q in runs(cut & ~bad):                                     # (sliding in or out is fine; half in and back again is not)
             if q[1] - q[0] > 240 / STEP: bad[q[0]:q[1]] = True
-        for T in (np.broadcast_to(title, (n, 4)), cap[a:a + n]):
+        for T in (title[a:a + n], cap[a:a + n]):
             with np.errstate(invalid='ignore'): h = see & (B[:, 0] < T[:, 2] + 13) & (B[:, 2] > T[:, 0] - 13) & (B[:, 1] < T[:, 3] + 13) & (B[:, 3] > T[:, 1] - 13)
             for q in runs(h):
                 if q[1] - q[0] > most or (v[q[0]:q[1]] < 45).any(): bad[q[0]:q[1]] = True
@@ -163,6 +163,7 @@ def plan(F, carry=None):
             if t[3] == 'place':
                 d = F.dist[fr[a:b]]; lo, hi = d[on].min() - 1, d[on].max() + 1; q.stop = any(lo <= w <= hi for w in t[4]['visits'])
             q.stop = q.stop or any(f0 - 60 <= fr[b - 1] and f1 + 60 >= fr[a] and abs(t[1] - x) + abs(t[2] - y) < 12 for f0, f1, x, y in F.vis2)
+            if q.stop and t[0] in ONLY and a > 0 and any(days[a - 1] < w <= days[a] for w in ONLY[t[0]][::2]): q.late = True   # (a stop of his whose time begins on the picture comes in slowly: he is on his way there)
             q.kk = q.k + '+' * bool(q.stop)                            # (his dot is bigger than the town's: there is room for the name with his dot there too, film.py staying())
             q.was = None
             if kept:
@@ -172,6 +173,12 @@ def plan(F, carry=None):
         X, Y = scr(x, y); L = txt.split('\n'); w = max(F.w(v, 'm', sz, ls) for v in L); h = sz * 1.35 * len(L) - sz * .2; ok = np.array([d0 <= d < d1 for d in days]); near = ok & (X > -w / 2 - 60) & (X < 1920 + w / 2 + 60) & (Y > -h) & (Y < 1080 + h)
         for a, b in runs(near):
             q = Item(); q.i, q.a, q.b, q.X, q.Y, q.t, q.k, q.stop = i, a, b, X[a:b], Y[a:b], (txt,), 'land', False; q.box = np.stack([q.X - w / 2, q.Y - h / 2, q.X + w / 2, q.Y + h / 2], 1); q.born = a > 0 and not ok[a - 1]; q.dies = b < M and not ok[b]; q.o = (1, 0, 0, 0, -sz, 0); its.append(q)
+    def room(B, q):
+        """looks at which the name of a stop would take the place of each country's name (or stand right beside it on one line)"""
+        for l in its:
+            if l.k != 'land' or l.b <= q.a or l.a >= q.b: continue
+            u, v = max(l.a, q.a), min(l.b, q.b); p, r = B[u - q.a:v - q.a], l.box[u - l.a:v - l.a]; h = np.zeros(len(B), bool); m = 26 * (np.abs(p[:, 1] + p[:, 3] - r[:, 1] - r[:, 3]) < r[:, 3] - r[:, 1])
+            h[u - q.a:v - q.a] = (p[:, 0] < r[:, 2] + 5 + m) & (p[:, 2] > r[:, 0] - 5 - m) & (p[:, 1] < r[:, 3] + 3) & (p[:, 3] > r[:, 1] - 3) & (r[:, 0] > 8) & (r[:, 2] < 1912) & (r[:, 1] > 8) & (r[:, 3] < 1072); yield h
     def stay(B, q, D=None):
         """a name the piece before left standing, which cannot stay to the end of its stretch: the look at which it is gone (it goes slowly, before anything gets in its way)"""
         see, bad = faults(B, 0, q.X, q.Y, q.stop); bad = bad | (see & clash(B, 0, D)) | (online(B, 0) & see); n = np.nonzero(bad)[0]; k = int(n[0]) if len(n) else len(B); return int(min(len(B) - 1, max(60 // STEP, k)))
@@ -191,7 +198,8 @@ def plan(F, carry=None):
             for side in range(8):
                 B = np.stack(F.boxes(q.t[0], q.kk, q.X, q.Y)[side], 1); see, bad = faults(B, q.a, q.X, q.Y, q.stop); see = see | ((q.X > 0) & (q.X < 1920) & (q.Y > 0) & (q.Y < 1080)); c = see & clash(B, q.a, D); ln = online(B, q.a) & see
                 if not q.stop: c = c | ln
-                W = windows(see, bad | c, q.a, first, last, q.late, strict=not q.stop and (STRICT > 1 or STRICT and q.k == 'town')); on = sum(w[4] for w in W); score = (on - (1.0 * sum(int(ln[x:y].sum()) for x, y, *_ in W) if q.stop else 0) + (9e3 if q.a == 0 and q.t[0] in carry and carry[q.t[0]][0] == side and W and W[0][0] == 0 else 0) + (.25 * on if any(w[2] == side for w in F.P.get(q.i, ())) else 0) + (9e3 if SET.get((F.clip, q.t[0])) == side else 0) + (.12 * on if q.was == side else 0) - SIDE[side] * on - (.4 * pale(B, q.a) * on if on and q.k in ('town', 'chabad') and q.t[0] not in FIRST else 0), )
+                over = sum(int((h & see).sum()) for h in (room(B, q) if q.stop else ()))      # (of its sides the one that leaves the country's name its place: Riga stood on LATVIA)
+                W = windows(see, bad | c, q.a, first, last, q.late, strict=not q.stop and (STRICT > 1 or STRICT and q.k == 'town')); on = sum(w[4] for w in W); score = (on - (1.0 * sum(int(ln[x:y].sum()) for x, y, *_ in W) if q.stop else 0) - .5 * over + (9e3 if q.a == 0 and q.t[0] in carry and carry[q.t[0]][0] == side and W and W[0][0] == 0 else 0) + (.25 * on if any(w[2] == side for w in F.P.get(q.i, ())) else 0) + (9e3 if SET.get((F.clip, q.t[0])) == side else 0) + (.12 * on if q.was == side else 0) - SIDE[side] * on - (.4 * pale(B, q.a) * on if on and q.k in ('town', 'chabad') and q.t[0] not in FIRST else 0), )
                 if on and (best is None or score > best[0]): best = (score, side, W, B)
                 if q.stop: q.alt = getattr(q, 'alt', []) + [(int((see & (bad | c)).sum()) + .5 * int(ln.sum()), side, B, see)]
             if q.a == 0 and q.t[0] in carry and not (best and best[1] == carry[q.t[0]][0] and best[2][0][0] == 0):      # (it stood there when the piece before ended, and cannot stay: it goes slowly, and may come elsewhere later)

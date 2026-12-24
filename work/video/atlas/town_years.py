@@ -9,8 +9,8 @@ YEARS = {
     # ---- the Rebbeim's own towns
     'Liadi': ('1800-11-01', END, 'he settles there 14 Menachem Av 5561; CP names no chassidim there before'),
     'Horodok': ('1773', END, 'Reb Mendel Horodoker leads from there after the Maggid, the Alter Rebbe lives there 5541-43; Chabad mashpiim and rabbonim after (CP)'),
-    'Haditch': ('1801-08-01', END, 'the Alter Rebbe\'s ohel, Teves 5573 (small on the map before: names.py EARLY)'),
-    'Piena': ('1801-08-01', '1813-03-01', 'he was nistalek there; nothing after'),
+    'Haditch': ('1812-12-20', END, 'the Alter Rebbe\'s ohel, Teves 5573'),
+    'Piena': ('1812-11-05', '1813-03-01', 'he was nistalek there; nothing after'),
     'Niezhin': ('1827-08-01', END, 'the Mitteler Rebbe\'s ohel, Kislev 5588; Reb Yisroel Noach there after (CP)'),
     'Rostov': ('1888', END, 'Reb Moshe Avigdor Chaikin its rav 5648 (CP); the Rebbe Rashab from 1915'),
     'Peterburg': ('1790', END, 'the Alter Rebbe\'s arrests 1798, 1800; the merchants from Shklov before (CP)'),
@@ -47,6 +47,7 @@ YEARS = {
     'Poltava': ('1884', END, 'Reb Yaakov Mordechai Bezpalov its rav over thirty years to 5676 (CP)'),
     'Horodishtch': ('1901', '1920', 'a branch of Tomchei Tmimim from 5661 (CP)'),
     'Moscow': (*ROAD, '1865', END, 'Napoleon, 1812; Jews could not live there until the 1860s; Reb Chaim Yaakov Widerwitz rav of the chassidim (CP)'),
+    'Kostroma': ('1927-06-12', '1927-08-01', 'the Frierdiker Rebbe sent there, 3 to 13 Tammuz 5687'),
     'Orel': (*ROAD, '1915-05-01', '1918', 'his road of 1812; the Rebbe Rashab\'s first stop in 1915 (V)'),
     # ---- the great chassidim
     'Mezhibuzh': ('0', '1826', 'the Baal Shem Tov, his grandson Reb Boruch, the Apter Rov to 5585 (CP)'),
@@ -81,7 +82,7 @@ YEARS = {
 NONE = {'Babinovitch', 'Danzig', 'Shavel', 'Helsingfors'}                # on the old map, with nothing in Chabadpedia or Vedaata and never one of the great communities: off the film
 # how big its name is, from when: the small size of any town, or that of a Chabad town
 WEIGHT = {'Kremenchug': '1812-08-01', 'Shklov': '1772', 'Poltava': '1884', 'Homel': '1805', 'Niezhin': '1827-08-01', 'Bobruisk': '1802', 'Dvinsk': AR, 'Velizh': AR, 'Borisov': TT, 'Mohilev': '1813', 'Tchernigov': '1815',
-    'Starodub': TT, 'Kharkov': '1915'}
+    'Starodub': TT, 'Kharkov': '1915', 'Kopust': '1814', 'Mezhibuzh': '0', 'Rovno': '1770', 'Yekaterinoslav': '1909', 'Nikolaev': '1890'}   # (Reb Levik; Reb Meir Shlomo Yanovsky)
 ONLY = {k: v[:-1] for k, v in YEARS.items()}
 if __name__ == '__main__':
     for k, v in ONLY.items(): assert len(v) % 2 == 0 and all(a < b for a, b in zip(v, v[1:])), k

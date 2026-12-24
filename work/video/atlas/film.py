@@ -268,7 +268,8 @@ class Film:
             b, cut = j, 0
             while b > a and j + 1 < len(R) and R[b][2] - R[b][1] < 60 and cut + R[b][2] - R[b][1] <= 90: cut += R[b][2] - R[b][1]; put(R[b], R[j + 1][0]); b -= 1
             i = j + 1
-        s.DS = S
+        s.DS = S; mw = {q[:2]: 64 + max(width(q[0], 'h', 64), 2 + width(q[1], 'r', 30)) + 14 for q in set(S)}; q = np.array([mw[k[:2]] for k in S]); n = len(q)   # how far the date reaches: names may stand beside a short one
+        s.TW = np.convolve(np.pad(np.lib.stride_tricks.sliding_window_view(np.pad(q, 60, 'edge'), 121).max(1), 30, 'edge'), np.ones(61) / 61, 'valid')[:n] if n > 1 else q
     REST, HOLD, GO = 100, 75, 45                                       # frames: a halt shorter than REST does not end a trip; a trip's line stays HOLD after he arrives, and is gone GO later
     def trips(s):
         """[first d, last d, frame it starts to go]: the legs he does in one go keep one line"""
@@ -412,7 +413,7 @@ class Film:
                 for P, b in L: way(P, 'rail', col, a * b)
             for P, m, col, a in s.lines(f): way(P, m, col, a)
             # the names (names.py): each in its one spot; under the date or a caption, which it only ever slides past, it dims
-            import names; tx = [((40, 40, 480, 180), 1)] + ([((960 - s.caps(cap)[0] / 2 - 22, 1016 - (len(s.caps(cap)[1]) - 1) * 56 - 44, 960 + s.caps(cap)[0] / 2 + 22, 1090), ease((f - cap['f0']) / 30) * ease((cap['f1'] - f) / 30))] if cap else [])
+            import names; tx = [((40, 40, s.TW[f], 180), 1)] + ([((960 - s.caps(cap)[0] / 2 - 22, 1016 - (len(s.caps(cap)[1]) - 1) * 56 - 44, 960 + s.caps(cap)[0] / 2 + 22, 1090), ease((f - cap['f0']) / 30) * ease((cap['f1'] - f) / 30))] if cap else [])
             def dim(b):
                 a = 1
                 for t, k in tx: q = math.hypot(max(t[0] - b[2], b[0] - t[2], 0), max(t[1] - b[3], b[1] - t[3], 0)); a *= 1 - k * (1 - min(1, q / 12))

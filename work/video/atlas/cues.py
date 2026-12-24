@@ -63,7 +63,7 @@ def war(C, clip):
     cam = lambda f: (list(C['frames']['cam'][f]) + [0])[:4]; out, back = 200, 200; W = seen_from(C, 33.6, 51.0, .80)
     if clip == 'rashab':
         a, b = 5136, 5300; n = 1650; K = [(0, '1916-08-01'), (out - 40, '1917-11-10'), (out + 60, '1918-01-20'), (out + 100, '1918-02-17'), (out + 330, '1918-05-10'), (out + 600, '1918-11-08'), (out + 850, '1919-02-12'), (out + 990, '1919-05-18'), (out + 1290, '1919-10-14'), (out + 1540, '1920-01-10'), (out + n, '1920-02-25'), (out + n + back - 40, '1920-03-19'), (out + n + back, '1920-03-20T12:00')]
-        T = [(out - 110, 'Civil war breaks out across Russia'), ('1918-05-06', 'The German army comes as far as Rostov'), ('1918-11-26', 'The Germans leave, and the White Army holds Rostov'), ('1919-06-25', 'The Rebbe Rashab lives in Rostov all through the war'), ('1920-01-08', 'The Red Army takes Rostov')]; Z = move(W, cam(b), back)
+        T = [(out - 110, 'Civil war breaks out across Russia'), ('1918-05-06', 'The German army briefly occupies Rostov'), ('1918-11-26', 'The Germans leave, and the White Army holds Rostov'), ('1919-06-25', 'The Rebbe Rashab lives in Rostov all through the war'), ('1920-01-08', 'The Red Army takes Rostov')]; Z = move(W, cam(b), back)
     else:
         a, b = 800, 1080; n = 700; back = 170; K = [(0, '1920-03-27'), (out, '1920-04-20'), (out + 90, '1920-05-10'), (out + 330, '1920-08-14'), (out + 560, '1920-10-20'), (out + 640, '1920-11-16'), (out + n, '1921-03-24'), (out + n + back, C['frames']['date'][b])]
         K = [(k, d if isinstance(d, str) else str(np.datetime64(int(d), 'ms'))) for k, d in K]; T = [('1920-04-22', 'War with Poland follows'), (out + 575, 'The war ends, and the new borders are set')]; Z = move(W, cam(b), back)
