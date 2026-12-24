@@ -1550,6 +1550,18 @@ async function main() {
         { title: 'Mrs.', firstName: k.wife.firstName, lastName: k.husband.lastName, position: null, isDirector: false, isDeceased: false, added: true }];
       nc++;
     }
+    // a couple The Rebbe's Impact names in a town where chabad.org lists neither, at the town's only house (owner, Dec 24:
+    // "The town only has one thing, I guess, yeah ... all you have to do is add the couple"), at the end of its list
+    for (const k of readJSON(addedFile).townCouples || []) {
+      const c = centers.find((x) => x.id === k.center);
+      if (!c) { console.warn(`added-shluchim: no center ${k.center}`); continue; }
+      const name = `${k.husband.firstName} ${k.husband.lastName}`;
+      if ((c.personnel || []).some((p) => key(p) === name)) { console.warn(`added-shluchim: ${name} is at ${c.name} now`); continue; }
+      c.personnel = [...(c.personnel || []),
+        { title: k.husband.title || 'Rabbi', firstName: k.husband.firstName, lastName: k.husband.lastName, position: null, isDirector: false, isDeceased: false, added: true },
+        { title: 'Mrs.', firstName: k.wife.firstName, lastName: k.husband.lastName, position: null, isDirector: false, isDeceased: false, added: true }];
+      nc++;
+    }
     console.log(`added shluchim: ${n} wives, ${nc} couples (The Rebbe's Impact, news posts)`);
   }
 

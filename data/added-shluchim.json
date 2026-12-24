@@ -1,5 +1,5 @@
 {
- "_about": "Shluchim and shluchos that chabad.org's directory doesn't list, added to the centers where it does list them or their husbands. The owner, Dec 24, on the roll call's count being higher than the map's: \"I wonder how much that could be remedied between the Rebbe's impact and like col anash etc\", then \"Continue yes\"; and Dec 22: \"If chabad org doesn't list it then add the wife why wouldn't you!!!\". wives: a wife The Rebbe's Impact (therebbesimpact.com) names in its Shliach / Emissary couple records, whose husband chabad.org lists in that town without her; scripts/build-data.mjs puts her in right after him (title Mrs., his last name) at each center named by id, unless a woman of his last name is already listed there. Only where chabad.org's own list for that center has women, or he is a director there, or he is the only one listed, or it is a Chabad House, shul or community center (in Eretz Yisroel a city's Chabad House lists all its neighborhood shluchim, without wives); a school's, yeshiva's or kollel's staff list of men only doesn't get the teachers' wives. If he is at several centers in the town, only where he is a director. Only when one man of that name is on the map in that town. year: the year The Rebbe's Impact gives for the couple's shlichus. firstName is as The Rebbe's Impact spells it, except a plain typo (Muska for Mushka), noted in source. couples: a couple a news post names as the shluchim who set up a house that chabad.org lists with nobody; build-data puts him (Rabbi, as director, since the post has him found it) and her (Mrs.) in as the house's people. Wives from news posts (COLlive, Anash.org \"New Shluchim\" posts) are added the same way as The Rebbe's Impact's, when the post names the house or its town.",
+ "_about": "Shluchim and shluchos that chabad.org's directory doesn't list, added to the centers where it does list them or their husbands. The owner, Dec 24, on the roll call's count being higher than the map's: \"I wonder how much that could be remedied between the Rebbe's impact and like col anash etc\", then \"Continue yes\"; and Dec 22: \"If chabad org doesn't list it then add the wife why wouldn't you!!!\". wives: a wife The Rebbe's Impact (therebbesimpact.com) names in its Shliach / Emissary couple records, whose husband chabad.org lists in that town without her; scripts/build-data.mjs puts her in right after him (title Mrs., his last name) at each center named by id, unless a woman of his last name is already listed there. Only where chabad.org's own list for that center has women, or he is a director there, or he is the only one listed, or it is a Chabad House, shul or community center (in Eretz Yisroel a city's Chabad House lists all its neighborhood shluchim, without wives); a school's, yeshiva's or kollel's staff list of men only doesn't get the teachers' wives. If he is at several centers in the town, only where he is a director. Only when one man of that name is on the map in that town. year: the year The Rebbe's Impact gives for the couple's shlichus. firstName is as The Rebbe's Impact spells it, except a plain typo (Muska for Mushka), noted in source. couples: a couple a news post names as the shluchim who set up a house that chabad.org lists with nobody; build-data puts him (Rabbi, as director, since the post has him found it) and her (Mrs.) in as the house's people. Wives from news posts (COLlive, Anash.org \"New Shluchim\" posts) are added the same way as The Rebbe's Impact's, when the post names the house or its town. townCouples: a couple The Rebbe's Impact names as shluchim in a town where chabad.org lists neither of them, put at the town's only house on the map (owner, Dec 24: \"The town only has one thing, I guess, yeah ... all you have to do is add the couple\"); build-data adds him (Rabbi) and her (Mrs.) at the end of its list. Left out where the 'town' is a neighborhood of a big city with many houses nearby (Edgware, Bondi Junction, Randwick, North Bondi, CABA, Chadera), where they're already listed under a two-word surname, and where the record looks wrong (Simferopol from 1970) or he may be the man listed under another first name (Scheiman, Niles).",
  "wives": [
   {
    "country": "France",
@@ -19499,6 +19499,17 @@
    ],
    "year": 2007,
    "source": "The Rebbe's Impact (therebbesimpact.com), Shliach / Emissary: \"Réphael & Rivka Kauffmann\", Rosny-sous-Bois, France, from 2007; the map lists him (as Raphael) without her"
+  },
+  {
+   "country": "France",
+   "city": "Bondy",
+   "husband": "Mordechai Ben Nephtali",
+   "firstName": "Devorah Esther",
+   "centers": [
+    "extra-fr-bondy"
+   ],
+   "year": 1993,
+   "source": "The Rebbe's Impact (therebbesimpact.com), Shliach / Emissary: \"Mordehai & Devorah Esther Ben Nephtali\", Bondy, France, from 1993; chabad.org lists him (as Mordechai) without her"
   }
  ],
  "couples": [
@@ -19531,6 +19542,278 @@
    },
    "year": 2019,
    "source": "COLlive, \"New Shluchim to Ottawa, Canada\" (2019-06-03, https://collive.com/new-shluchim-to-ottawa-canada/): \"Rabbi Dovid and Mushky Caytak (nee Sirota), along with their family, are moving from Jerusalem to found Chabad of Westboro in Ottawa, Canada.\"; chabad.org lists Chabad of Westboro Village with nobody"
+  }
+ ],
+ "townCouples": [
+  {
+   "country": "Azerbaijan",
+   "city": "Baku",
+   "center": "118599",
+   "husband": {
+    "title": "Rabbi",
+    "firstName": "Arye Zeev",
+    "lastName": "Lipsker"
+   },
+   "wife": {
+    "firstName": "Ester Malka"
+   },
+   "year": 2015,
+   "source": "The Rebbe's Impact (therebbesimpact.com), Shliach / Emissary: \"Arye Zeev & Ester Malka Lipsker\", Baku, Azerbaijan, from 2015; chabad.org doesn't list them, and Jewish Community of Baku is the only house on the map in Baku"
+  },
+  {
+   "country": "United States",
+   "city": "College Park",
+   "center": "118183",
+   "husband": {
+    "title": "Rabbi",
+    "firstName": "Yudi",
+    "lastName": "Namdar"
+   },
+   "wife": {
+    "firstName": "Yehudis"
+   },
+   "year": 2025,
+   "source": "The Rebbe's Impact (therebbesimpact.com), Shliach / Emissary: \"Yudi & Yehudis Namdar\", College Park, United States, from 2025; chabad.org doesn't list them, and Bais Menachem Chabad Jewish Student Center is the only house on the map in College Park; COLlive/Anash \"New Shluchim to University of Maryland – College Park\" (2025): joining the team at Chabad at the University of Maryland"
+  },
+  {
+   "country": "Turkey",
+   "city": "Istanbul",
+   "center": "extra-istanbul-nisantasi",
+   "husband": {
+    "title": "Rabbi",
+    "firstName": "Mendy",
+    "lastName": "Chitrik"
+   },
+   "wife": {
+    "firstName": "Chaya G."
+   },
+   "year": 2001,
+   "source": "The Rebbe's Impact (therebbesimpact.com), Shliach / Emissary: \"Mendy & Chaya G. Chitrik\", Istanbul, Turkey, from 2001; chabad.org doesn't list them, and Chabad center is the only house on the map in Istanbul"
+  },
+  {
+   "country": "Turkey",
+   "city": "Istanbul",
+   "center": "extra-istanbul-nisantasi",
+   "husband": {
+    "title": "Rabbi",
+    "firstName": "Mendy",
+    "lastName": "Porush"
+   },
+   "wife": {
+    "firstName": "Miriam"
+   },
+   "year": 2010,
+   "source": "The Rebbe's Impact (therebbesimpact.com), Shliach / Emissary: \"Mendy & Miriam Porush\", Istanbul, Turkey, from 2010; chabad.org doesn't list them, and Chabad center is the only house on the map in Istanbul"
+  },
+  {
+   "country": "United States",
+   "city": "Longmeadow",
+   "center": "117628",
+   "husband": {
+    "title": "Rabbi",
+    "firstName": "Lavy",
+    "lastName": "Kosofsky"
+   },
+   "wife": {
+    "firstName": "Mushkie"
+   },
+   "year": 2014,
+   "source": "The Rebbe's Impact (therebbesimpact.com), Shliach / Emissary: \"Lavy & Mushkie Kosofsky\", Longmeadow, United States, from 2014; chabad.org doesn't list them, and Lubavitch Yeshiva Academy is the only house on the map in Longmeadow; COLlive \"New Shluchim to Massachusetts\" (2014): joined the Lubavitcher Yeshiva Academy staff in Greater Springfield"
+  },
+  {
+   "country": "United States",
+   "city": "Chandler",
+   "center": "118252",
+   "husband": {
+    "title": "Rabbi",
+    "firstName": "Tzemach",
+    "lastName": "Gelman"
+   },
+   "wife": {
+    "firstName": "Chaya Mushka"
+   },
+   "year": 2020,
+   "source": "The Rebbe's Impact (therebbesimpact.com), Shliach / Emissary: \"Tzemach & Chaya Mushka Gelman\", Chandler, United States, from 2020; chabad.org doesn't list them, and Chabad of the East Valley is the only house on the map in Chandler"
+  },
+  {
+   "country": "United States",
+   "city": "Cooper City",
+   "center": "117960",
+   "husband": {
+    "title": "Rabbi",
+    "firstName": "Yehuda",
+    "lastName": "Andrusier"
+   },
+   "wife": {
+    "firstName": "Nechama"
+   },
+   "year": 2004,
+   "source": "The Rebbe's Impact (therebbesimpact.com), Shliach / Emissary: \"Yehuda & Nechama Andrusier\", Cooper City, United States, from 2004; chabad.org doesn't list them, and Chabad Lubavitch of Southwest Broward is the only house on the map in Cooper City"
+  },
+  {
+   "country": "United States",
+   "city": "Huntington",
+   "center": "2613667",
+   "husband": {
+    "title": "Rabbi",
+    "firstName": "Isaac",
+    "lastName": "Hassine"
+   },
+   "wife": {
+    "firstName": "Rochel"
+   },
+   "year": 2014,
+   "source": "The Rebbe's Impact (therebbesimpact.com), Shliach / Emissary: \"Isaac & Rochel Hassine\", Huntington, United States, from 2014; chabad.org doesn't list them, and Chabad of Huntington Village is the only house on the map in Huntington"
+  },
+  {
+   "country": "United States",
+   "city": "Myrtle Beach",
+   "center": "117725",
+   "husband": {
+    "title": "Rabbi",
+    "firstName": "Yaakov",
+    "lastName": "Ginsburg"
+   },
+   "wife": {
+    "firstName": "Sara"
+   },
+   "year": 1997,
+   "source": "The Rebbe's Impact (therebbesimpact.com), Shliach / Emissary: \"Yaakov & Sara Ginsburg\", Myrtle Beach, United States, from 1997; chabad.org doesn't list them, and Chabad of Myrtle Beach is the only house on the map in Myrtle Beach"
+  },
+  {
+   "country": "United States",
+   "city": "Lone Tree",
+   "center": "118621",
+   "husband": {
+    "title": "Rabbi",
+    "firstName": "Zusya",
+    "lastName": "Kreitenberg"
+   },
+   "wife": {
+    "firstName": "Dini"
+   },
+   "year": 2024,
+   "source": "The Rebbe's Impact (therebbesimpact.com), Shliach / Emissary: \"Zusya & Dini Kreitenberg\", Lone Tree, United States, from 2024; chabad.org doesn't list them, and Chabad Jewish Center - South Metro Denver is the only house on the map in Lone Tree; COLlive \"New Shluchim to Colorado\" (2024): appointed shluchim to South Metro Denver"
+  },
+  {
+   "country": "United States",
+   "city": "Myrtle Beach",
+   "center": "117725",
+   "husband": {
+    "title": "Rabbi",
+    "firstName": "Menachem",
+    "lastName": "Aizenman"
+   },
+   "wife": {
+    "firstName": "Dina"
+   },
+   "year": 2010,
+   "source": "The Rebbe's Impact (therebbesimpact.com), Shliach / Emissary: \"Menachem & Dina Aizenman\", Myrtle Beach, United States, from 2010; chabad.org doesn't list them, and Chabad of Myrtle Beach is the only house on the map in Myrtle Beach"
+  },
+  {
+   "country": "United States",
+   "city": "Nyack",
+   "center": "118346",
+   "husband": {
+    "title": "Rabbi",
+    "firstName": "Levi",
+    "lastName": "Heller"
+   },
+   "wife": {
+    "firstName": "Estie"
+   },
+   "year": 2025,
+   "source": "The Rebbe's Impact (therebbesimpact.com), Shliach / Emissary: \"Levi & Estie Heller\", Nyack, United States, from 2025; chabad.org doesn't list them, and Chabad of The Nyacks is the only house on the map in Nyack"
+  },
+  {
+   "country": "United States",
+   "city": "Southfield",
+   "center": "117644",
+   "husband": {
+    "title": "Rabbi",
+    "firstName": "Dov",
+    "lastName": "Berkowitz"
+   },
+   "wife": {
+    "firstName": "Leah"
+   },
+   "year": 1978,
+   "source": "The Rebbe's Impact (therebbesimpact.com), Shliach / Emissary: \"Dov & Leah Berkowitz\", Southfield, United States, from 1978; chabad.org doesn't list them, and F.R.E.E. Russian Jewry Center is the only house on the map in Southfield"
+  },
+  {
+   "country": "Germany",
+   "city": "Hamburg",
+   "center": "118652",
+   "husband": {
+    "title": "Rabbi",
+    "firstName": "Arye",
+    "lastName": "Merkhasin"
+   },
+   "wife": {
+    "firstName": "Avital"
+   },
+   "year": 2015,
+   "source": "The Rebbe's Impact (therebbesimpact.com), Shliach / Emissary: \"Arye & Avital Merkhasin\", Hamburg, Germany, from 2015; chabad.org doesn't list them, and Chabad Lubawitch Hamburg is the only house on the map in Hamburg"
+  },
+  {
+   "country": "Israel",
+   "city": "Nesher",
+   "center": "118125",
+   "husband": {
+    "title": "Rabbi",
+    "firstName": "Oren",
+    "lastName": "Ben Amar"
+   },
+   "wife": {
+    "firstName": "Yael Ester"
+   },
+   "year": 2018,
+   "source": "The Rebbe's Impact (therebbesimpact.com), Shliach / Emissary: \"Oren & Yael Ester Ben Amar\", Nesher, Israel, from 2018; chabad.org doesn't list them, and Chabad of Nesher is the only house on the map in Nesher"
+  },
+  {
+   "country": "United States",
+   "city": "Teaneck",
+   "center": "117660",
+   "husband": {
+    "title": "Rabbi",
+    "firstName": "Moshe",
+    "lastName": "Kohn"
+   },
+   "wife": {
+    "firstName": "Faige"
+   },
+   "year": 1999,
+   "source": "The Rebbe's Impact (therebbesimpact.com), Shliach / Emissary: \"Moshe & Faige Kohn (Rosenberg)\", Teaneck, United States, from 1999; chabad.org doesn't list them, and Friends of Lubavitch of Bergen County is the only house on the map in Teaneck"
+  },
+  {
+   "country": "Israel",
+   "city": "Kfar Sitrin",
+   "center": "440913",
+   "husband": {
+    "title": "Rabbi",
+    "firstName": "Shaul Moshe",
+    "lastName": "Elituv"
+   },
+   "wife": {
+    "firstName": "Yona"
+   },
+   "year": 1987,
+   "source": "The Rebbe's Impact (therebbesimpact.com), Shliach / Emissary: \"Shaul Moshe & Yona Elituv\", Kfar Sitrin, Israel, from 1987; chabad.org doesn't list them, and Or Avner Kfar Sitrin is the only house on the map in Kfar Sitrin"
+  },
+  {
+   "country": "Israel",
+   "city": "Or Akiva",
+   "center": "5274139",
+   "husband": {
+    "title": "Rabbi",
+    "firstName": "Nechemya",
+    "lastName": "Ben Shahar"
+   },
+   "wife": {
+    "firstName": "Dvora"
+   },
+   "year": 2024,
+   "source": "The Rebbe's Impact (therebbesimpact.com), Shliach / Emissary: \"Nechemya & Dvora Ben Shahar\", Or Akiva, Israel, from 2024; chabad.org doesn't list them, and Chabad of Or Yam is the only house on the map in Or Akiva"
   }
  ]
 }

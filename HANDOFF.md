@@ -104,7 +104,7 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
 
 **No deploy checks after research pushes (owner, Dec 8: "I don't want you to be checking every time now. Page deploying ... I don't want that to become a new step of the research").** Push and report; don't poll GitHub Actions or Pages.
 
-## ▶ Dec 24: missing shluchim: wives from The Rebbe's Impact, and New Shluchim posts (LIVE; `data/added-shluchim.json`)
+## ▶ Dec 24: missing shluchim: wives and couples from The Rebbe's Impact and New Shluchim posts (LIVE; `data/added-shluchim.json`)
 
 The owner, on the Kinus roll call's count being higher than the map's: "I wonder how much that could be remedied
 between the Rebbe's impact and like col anash etc", then "Continue yes" ("this is mostly adding shluchim not moisdois
@@ -148,10 +148,22 @@ though obviously if you find new moisdois then of course they get added").
     the Viglers at The Heights Chabad (Houston, 2022) and the Caytaks at Chabad of Westboro Village (Ottawa, 2019);
   - not added: about 50 couples from posts with no match on the map. Most posts are 2008–2020, and chabad.org's list
     is current, so most of those couples have likely moved on.
+- **Step 3: couples at a town's only house** (`townCouples`; owner, Dec 24: "The town only has one thing, I guess, yeah
+  ... all you have to do is add the couple").
+  - The Rebbe's Impact has 434 couples that the map lists under no spelling; 33 of them are in a town with only one house.
+  - Added 18 couples, at the end of the house's list. Three of them are also confirmed by a New Shluchim post (Namdar,
+    Kosofsky, Kreitenberg). Istanbul's "Chabad center", which lists nobody, gets the Chitriks and the Porushes.
+  - Added 1 wife, Devorah Esther Ben Nephtali in Bondy; he's listed there as Mordechai.
+  - Left out:
+    - 5 already listed under a two-word surname (Bar Sela, Ben Maas, Ben Harosh, Mor Yosef, Cohen Suchayek);
+    - 7 in a "town" that is a neighborhood of a big city (Edgware, Bondi Junction, Randwick, North Bondi, CABA,
+      Chadera);
+    - Lipszyc ("Simferopol from 1970" looks wrong);
+    - Scheiman, who may be the Binyomin Scheiman listed at Niles.
 - **Left for later:**
-  - The Rebbe's Impact's 359 couples outside Eretz Yisroel (and about 90 in it) that are on the map under no spelling.
-    It gives only a town, not a house, and most houses with nobody listed are mikvaos, schools and camps, so placing them would be a guess.
-    `ri/missing2.json` in the scratchpad has them;
+  - the other ~400 couples of The Rebbe's Impact that the map lists under no spelling. 344 are in towns with several
+    houses and 57 in towns with none; it gives only a town, not a house. `ri/missing2-all.json` in the scratchpad has
+    them;
   - the 397 in another town (moved, or another man of the name).
 
 ## ▶ Dec 23: the growth map for the whole world; states and countries shaded from their first shliach (LIVE)
