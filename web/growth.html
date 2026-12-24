@@ -410,7 +410,9 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   const PU = WORLD && ptopo ? ptopo.objects.past.geometries : [];
   const PF = PU.map((g) => fixFeat(topojson.feature(ptopo, g)));
   const meshes = (t, RO) => ({ borders: topojson.mesh(t, RO, (a, b) => a !== b && a.properties.r !== b.properties.r),
-    held: topojson.mesh(t, RO, (a, b) => a !== b && a.properties.r === b.properties.r), coast: topojson.mesh(t, RO, (a, b) => a === b) });
+    // (no dashed line round Israel's held ground in Gaza, Lebanon and Syria: owner, Dec 24, "there should not be a dotted
+    // line for the modern Gaza, Lebanon, and Syria occupations")
+    held: null, coast: topojson.mesh(t, RO, (a, b) => a === b) });
   if (WORLD) { REG.geometries.forEach((g, i) => { g.ix = i; }); PU.forEach((g, i) => { g.ix = i; }); }
   // (an area's shape, made when first needed: at full detail, only those on the screen ever are)
   const rf = (G, i) => G.RF[i] || (G.RF[i] = fixFeat(topojson.feature(G.topo, G.RO.geometries[i])));
@@ -584,6 +586,14 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   const PAST_SLOT = PAST ? dslot(PAST.end) : -Infinity;
   const PSPAN = PU.map((g) => [dslot(g.properties.a), g.properties.b ? dslot(dayAfter(g.properties.b)) : PAST_SLOT]);
   const HELD_SLOT = {}; if (PAST) for (const [k, d] of Object.entries(PAST.held || {})) HELD_SLOT[k] = dslot(d);
+  // (a place on land a past country held where Jews could not be, Jordan's Judea and Samaria and East Jerusalem from 1948
+  // to 1967, is not on the map in those years: data.past.gone, scripts/build-growth.py NOT_THERE; owner, Dec 24, "stuff
+  // that were in the Old City or East Jerusalem should not be existing during the Jordanian rule ... They had to
+  // evacuate". Each of its listings is away then, so the dot is hidden, and it is not counted)
+  const goneAt = (d, Y) => !!d && !!d.gap && d.gap[0] <= Y && Y < d.gap[1];
+  if (PAST) for (const [i, a, b] of PAST.gone || []) { const d = DOT_AT.get(i); if (!d) continue;
+    d.gap = [dslot(a), b ? dslot(dayAfter(b)) : PAST_SLOT]; for (const j of d.L) (d.away || (d.away = [])).push([d.gap[0], d.gap[1], String(LIST[j][0])]); }
+  const GONE = DOTS.filter((d) => d.gap);
   const keepOn = (g, Y) => { const p = g.properties; return /^(US|CA)-/.test(p.r) || p.old === 1 || (typeof p.old === 'string' && Y < dslot(p.old)); };
   const CFGW = new Map(), CFGK = new Map();
   // a year's areas: { key, past, regs: area -> { gs: its pieces, src: 'p' the past's, 't' today's }, list: those to
@@ -1156,8 +1166,8 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     const p = new Path2D(); for (const [j, k] of n) if (k === 1 && PA[l][j] && PA[l][j].length) addArc(p, PA[l][j]); return p;
   });
   const statePath = (r, l) => cached(`sf${l}|${r}`, () => { const p = new Path2D(); pieces.forEach((g) => { if (g.properties.state === r) for (const ring of g.rings) addRing(p, ring, PA[l]); }); return p; });
-  // the world's shapes, drawn once for each size of the window (the land, each area, the borders, Israel's held ground's
-  // dashed line, the coast, the globe's edge)
+  // the world's shapes, drawn once for each size of the window (the land, each area, the borders, the coast, the globe's
+  // edge)
   // (d3 draws a ring's end with closePath, which in Chrome costs more with every ring already in a Path2D: the world's
   // land at full detail took half a minute on a phone. A fill closes each ring itself; a line goes back to the start.)
   const into = (p) => { let sx = 0, sy = 0;
@@ -1180,12 +1190,12 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     if (!p) { p = new Path2D(); const gp = into(p); for (const g of e.gs) gp(e.src === 'p' ? PF[g.ix] : RF[g.ix]); PPATH.set(k, p); }
     return p;
   }
-  // a year's borders: today's as they are (Israel's held ground's dashed), or between the year's areas
+  // a year's borders: today's as they are (none round Israel's held ground), or between the year's areas
   function worldLines(c, G = gs()) {
     const ls = c.lines || (c.lines = {}); if (ls[G.id]) return ls[G.id];
     if (!c.past && !c.mod.size) return (ls[G.id] = { borders: G.MESH.borders, held: G.MESH.held });
     if (!c.past) { const reg = (g) => (c.off.includes(g.properties.k) ? g.properties.k.slice(5) : g.properties.r);
-      return (ls[G.id] = { borders: topojson.mesh(G.topo, G.RO, (a, b) => a !== b && reg(a) !== reg(b)), held: topojson.mesh(G.topo, G.RO, (a, b) => a !== b && reg(a) === reg(b) && reg(a) === 'ISR') }); }
+      return (ls[G.id] = { borders: topojson.mesh(G.topo, G.RO, (a, b) => a !== b && reg(a) !== reg(b)), held: null }); }
     const on = [], keep = new Set(), PG = G.ptopo.objects.past.geometries;
     for (const [r, e] of c.regs) if (e.src === 'p') on.push(...e.gs.map((g) => PG[g.ix])); else keep.add(r);
     const pb = topojson.mesh(G.ptopo, { type: 'GeometryCollection', geometries: on }, (a, b) => a !== b);
@@ -1413,7 +1423,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     bctx.setTransform(1, 0, 0, 1, 0, 0);
     bctx.fillStyle = COL.bg; bctx.fillRect(0, 0, base.width, base.height);
     bctx.setTransform(DPR * k, 0, 0, DPR * k, DPR * T.x, DPR * T.y);
-    if (WORLD) { // the globe's edge, the land, the areas reached, their borders (Israel's held ground's dashed), the coast
+    if (WORLD) { // the globe's edge, the land, the areas reached, their borders, the coast
       // (the globe's edge frames the whole world; zoomed in, it would only be a straight line across the screen: it fades out)
       const G = gs(), WP = LO.WP, vb = G === HI ? viewBox() : null;
       if (k < 1.6) { bctx.globalAlpha = Math.min(1, (1.6 - k) / 0.5); bctx.strokeStyle = COL['land-edge']; bctx.lineWidth = 0.8 / k; bctx.stroke(WP.sphere); bctx.globalAlpha = 1; }
@@ -1583,7 +1593,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   const fmt = new Intl.NumberFormat(HE ? 'he' : 'en');
   function showYear(animate) {
     const ye = $('#year'); ye.textContent = yearText(Y); ye.dir = HE && HY ? 'rtl' : 'ltr';
-    const n = (cum.get(Y) || 0) + openAt(Y) + Math.round(undCum.get(Y) || 0), r = regionsBy(Y), sent = SENT_N.get(Y) || 0;
+    const n = (cum.get(Y) || 0) + openAt(Y) + Math.round(undCum.get(Y) || 0) - GONE.filter((d) => d.y <= Y && goneAt(d, Y)).length, r = regionsBy(Y), sent = SENT_N.get(Y) || 0;
     const where = HE ? `חב״ד ב־<b>${r}</b> ${WORLD ? (r === 1 ? 'ארץ' : 'ארצות') : r === 1 ? 'מדינה' : 'מדינות'}` : `Chabad in <b>${r}</b> ${WORLD ? (r === 1 ? 'country' : 'countries') : r === 1 ? 'state' : 'states'}`;
     $('#count').innerHTML = (!n ? where : HE ? `${where}, ובהן ${n === 1 ? 'מוסד <b>אחד</b>' : `<b>${fmt.format(n)}</b> מוסדות`}` : `${where}, with <b>${fmt.format(n)}</b> ${n === 1 ? 'institution' : 'institutions'}`)
       + (sent ? `<span class="sent">${HE ? (sent === 1 ? 'נשלח שליח <b>אחד</b>' : `נשלחו <b>${fmt.format(sent)}</b> שלוחים`) : `<b>${fmt.format(sent)}</b> ${sent === 1 ? 'shliach' : 'shluchim'} sent`}</span>` : '');
@@ -2071,9 +2081,6 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   }
   // (the Rebbe's seat that year, in a country: Lubavitch in the Russian Empire)
   const seatIn = (se, r) => (isPast(r) ? ((PAST.rows[+r.slice(1)] || [])[4] || []).includes(se.j) : se.reg === r);
-  // a state's or country's card, one for all: its name; its first, once it came (its name a link to its card while it is
-  // on the map, where and when after it); the Rebbe's seat, where he sat that year; its institutions that year; or that
-  // it has no Chabad yet, or none since a year (owner, Dec 23: "the inconsistency ... You can just do no Chabad presence")
   // a wartime state (an occupation, a puppet state: one that lasted under 15 years, its maps of every year together) has
   // no first of its own from its land's past (owner, Dec 24, of Ostland's "Tomchei Tmimim, Zembin, 5657" and the General
   // Government's "Warsaw, 5681": "ai data plotting slop"): its card lists the places of Chabad open in it that year
@@ -2082,6 +2089,10 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     if (!LIFE) { LIFE = new Map(); PU.forEach((g, i) => { const k = g.properties.g; if (!k) return; const [a, b] = PSPAN[i], o = LIFE.get(k); LIFE.set(k, o ? [Math.min(o[0], a), Math.max(o[1], b)] : [a, b]); }); }
     const life = LIFE.get(PU[+r.slice(1)].properties.g); return !!life && life[1] - life[0] < 15; };
   const KIND_LBL = { s: ['Shliach:', 'שליח:'], y: ['Yeshiva:', 'ישיבה:'], c: ['Community:', 'קהילה:'] };
+  // a state's or country's card, one for all: its name; its first, once it came (its name a link to its card while it is
+  // on the map, where and when after it); the Rebbe's seat, where he sat that year; its institutions that year; or that
+  // "No Chabad presence", or none since a year (owner, Dec 23: "the inconsistency ... You can just do no Chabad presence";
+  // Dec 24: "no Chabad presence yet makes no sense. It should be no Chabad presence")
   function regionCard(r) {
     const name = stateName(r), sub = WORLD ? (r.startsWith('US-') ? L('United States', 'ארצות הברית') : r.startsWith('CA-') ? L('Canada', 'קנדה') : '') : '';
     const war = brief(r), y = FIRST[r], f = war || y == null || reachedAt(r) > Y ? null : regionFirst(r), on = present(r, Y), lines = [];
@@ -2096,9 +2107,9 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     // where they show the head shliach"; then, "It should just be listed as that thing without the shetach introduction")
     if (piecesOfState.has(r)) lines.push(...stateHeads(r, Y));
     if (!on) { const e = f || war ? lastBefore(r, Y) : null;
-      lines.push(`<p class="cc-line">${esc(e != null ? L(`No Chabad presence since ${yearText(e)}`, `אין נוכחות של חב״ד מאז ${yearText(e)}`) : L('No Chabad presence yet', 'עדיין אין נוכחות של חב״ד'))}</p>`); }
+      lines.push(`<p class="cc-line">${esc(e != null ? L(`No Chabad presence since ${yearText(e)}`, `אין נוכחות של חב״ד מאז ${yearText(e)}`) : L('No Chabad presence', 'אין נוכחות של חב״ד'))}</p>`); }
     else {
-      let n = isPast(r) ? pastDots(r).reduce((a, [d, u]) => a + (d && Math.max(d.y, u) <= Y ? 1 : 0), 0)
+      let n = isPast(r) ? pastDots(r).reduce((a, [d, u]) => a + (d && Math.max(d.y, u) <= Y && !goneAt(d, Y) ? 1 : 0), 0)
         : DOTS.reduce((a, d) => a + (d.st === r && d.y <= Y ? 1 : 0), 0);
       n += openIn(r, Y) + (isPast(r) ? 0 : Math.round(undIn(r, Y)));
       // (its centers by then, its places with no year as counted between their years, and the institutions of the history
@@ -2135,7 +2146,9 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   function openOther(o) { selected = null; pick = null; other = o; $('#card').dataset.html = ''; showOther(); if (!o.region) reveal(); }
 
   // ---------- moving the map: drag, pinch, wheel; a tap picks a center ----------
-  const zoom = d3.zoom().scaleExtent([1, WORLD ? 120 : 40]).on('start', () => stage.classList.add('dragging'))
+  // (owner, Dec 24: "there should be a way of zooming in more. Especially, because places like Israel and stuff are
+  // dense": in to about 60 m a pixel)
+  const zoom = d3.zoom().scaleExtent([1, WORLD ? 1600 : 400]).on('start', () => stage.classList.add('dragging'))
     .on('zoom', (e) => { T = e.transform; needBase = true; if (T.k >= 0.8 * HI_K) loadHi(); kick(); })
     .on('end', () => stage.classList.remove('dragging'));
   d3.select(stage).call(zoom).on('dblclick.zoom', null);

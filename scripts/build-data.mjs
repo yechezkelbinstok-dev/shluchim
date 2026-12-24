@@ -6,6 +6,9 @@
 // In:
 //   data/raw/chabad-centers.json        chabad.org centers export ({ data: [...] })
 //   data/extra-centers.json             centers missing from chabad.org
+//   data/maiden-names.json              wives' maiden names (née X), and wives chabad.org doesn't list
+//   data/added-shluchim.json            shluchos and couples chabad.org doesn't list (The Rebbe's Impact, news posts)
+//   data/marriages.json                 who is married to whom, where chabad.org lists both
 //   data/shetachim.json                 the shetachim: name, head shliach, territory, capital
 //   data/shapes/*.geojson               boundary shapes a shetach can claim (Brisbane's urban area, the Gold Coast)
 // Out:
@@ -1498,7 +1501,7 @@ async function main() {
         if (c.personnel.some((p) => key(p) === m.wife)) continue;
         c.personnel = [...c.personnel.slice(0, pos + 1),
           { title: 'Mrs.', firstName: m.add.firstName, firstNameHe: m.add.firstNameHe, lastName: c.personnel[pos].lastName,
-            position: null, isDirector: false, isDeceased: !!m.add.isDeceased, added: true },
+            position: null, isDirector: false, isDeceased: !!m.add.isDeceased, added: true, husband: key(c.personnel[pos]) },
           ...c.personnel.slice(pos + 1)];
         added++;
       }
@@ -1509,7 +1512,9 @@ async function main() {
       for (const c of centers) {
         // `centers` on a plain entry: she's listed there without him (Rivkah Groner at Ohel Chana)
         if (!c.personnel || !(m.add || !m.centers ? c.personnel.some((p) => key(p) === m.husband) : m.centers.includes(c.id))) continue;
-        c.personnel = c.personnel.map((p) => (key(p) === m.wife ? (hits++, { ...p, nee: m.nee, neeHe: m.neeHe }) : p));
+        // (and whose wife she is, where he's listed there too)
+        const his = c.personnel.some((p) => key(p) === m.husband) ? { husband: m.husband } : {};
+        c.personnel = c.personnel.map((p) => (key(p) === m.wife ? (hits++, { ...p, nee: m.nee, neeHe: m.neeHe, ...his }) : p));
       }
       if (!hits) console.warn(`maiden-names: ${m.wife} (wife of ${m.husband}) isn't listed with him anywhere`);
       else marked++;
@@ -1534,7 +1539,7 @@ async function main() {
         if (c.personnel.some((p) => !p.added && /^(Mrs\.|Rebbetzin)$/.test(p.title || '') && (p.lastName || '').trim() === last)) continue;
         if (c.personnel.some((p) => p.added && (p.firstName || '').trim() === w.firstName && (p.lastName || '').trim() === last)) continue;
         c.personnel = [...c.personnel.slice(0, pos + 1),
-          { title: 'Mrs.', firstName: w.firstName, lastName: c.personnel[pos].lastName, position: null, isDirector: false, isDeceased: false, added: true },
+          { title: 'Mrs.', firstName: w.firstName, lastName: c.personnel[pos].lastName, position: null, isDirector: false, isDeceased: false, added: true, husband: key(c.personnel[pos]) },
           ...c.personnel.slice(pos + 1)];
         n++;
       }
@@ -1547,7 +1552,7 @@ async function main() {
       if ((c.personnel || []).length) { console.warn(`added-shluchim: ${c.name} lists people now; check ${k.husband.lastName}`); continue; }
       c.personnel = [
         { title: k.husband.title || 'Rabbi', firstName: k.husband.firstName, lastName: k.husband.lastName, position: null, isDirector: true, isDeceased: false, added: true },
-        { title: 'Mrs.', firstName: k.wife.firstName, lastName: k.husband.lastName, position: null, isDirector: false, isDeceased: false, added: true }];
+        { title: 'Mrs.', firstName: k.wife.firstName, lastName: k.husband.lastName, position: null, isDirector: false, isDeceased: false, added: true, husband: `${k.husband.firstName} ${k.husband.lastName}` }];
       nc++;
     }
     // a couple The Rebbe's Impact names in a town where chabad.org lists neither, at the town's only house (owner, Dec 24:
@@ -1559,10 +1564,31 @@ async function main() {
       if ((c.personnel || []).some((p) => key(p) === name)) { console.warn(`added-shluchim: ${name} is at ${c.name} now`); continue; }
       c.personnel = [...(c.personnel || []),
         { title: k.husband.title || 'Rabbi', firstName: k.husband.firstName, lastName: k.husband.lastName, position: null, isDirector: false, isDeceased: false, added: true },
-        { title: 'Mrs.', firstName: k.wife.firstName, lastName: k.husband.lastName, position: null, isDirector: false, isDeceased: false, added: true }];
+        { title: 'Mrs.', firstName: k.wife.firstName, lastName: k.husband.lastName, position: null, isDirector: false, isDeceased: false, added: true, husband: name }];
       nc++;
     }
     console.log(`added shluchim: ${n} wives, ${nc} couples (The Rebbe's Impact, news posts)`);
+  }
+
+  // Who's married to whom where chabad.org lists both but doesn't say so (data/marriages.json; owner, Dec 24: "there
+  // should be some sort of visual indicator that she's married to him"): the wife gets `husband`, his name as listed
+  // there, where exactly one man and one woman at the center have those names. (The wives in data/maiden-names.json and
+  // data/added-shluchim.json get it above, from those files.) The page puts her right under him, with two rings.
+  const marriagesFile = at('data', 'marriages.json');
+  if (fs.existsSync(marriagesFile)) {
+    const key = (p) => `${(p.firstName || '').trim()} ${(p.lastName || '').trim()}`;
+    let n = 0;
+    for (const m of readJSON(marriagesFile).couples || []) {
+      for (const id of m.centers || []) {
+        const c = centers.find((x) => x.id === id);
+        const ps = (c && c.personnel) || [];
+        const hs = ps.filter((p) => key(p) === m.husband), ws = ps.filter((p) => key(p) === m.wife);
+        if (hs.length !== 1 || ws.length !== 1) { console.warn(`marriages: ${m.husband} and ${m.wife} aren't both at center ${id} once`); continue; }
+        if (!ws[0].husband) { c.personnel = ps.map((p) => (p === ws[0] ? { ...p, husband: m.husband } : p)); n++; }
+      }
+    }
+    const all = centers.reduce((t, c) => t + (c.personnel || []).filter((p) => p.husband).length, 0);
+    console.log(`marriages: ${n} wives marked from data/marriages.json, ${all} in all`);
   }
 
   const shetachData = readJSON(at('data', 'shetachim.json'));
