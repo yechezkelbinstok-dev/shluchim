@@ -70,6 +70,9 @@ for (const person of [...centers.flatMap((c) => c.personnel || []), ...vaadPeopl
   }
   const last = (person.lastName || '').trim();
   if (last) { if (lastNames[last] !== undefined) out.last[last] = lastNames[last]; else missing.push(`last name ${last}`); }
+  // (a wife's maiden name, "לבית X": the source's own Hebrew where data/maiden-names.json has it, else the list's)
+  const nee = (person.nee || '').trim();
+  if (nee && !person.neeHe) { if (lastNames[nee] !== undefined) out.last[nee] = lastNames[nee]; else missing.push(`maiden name ${nee}`); }
   const pos = (person.position || '').trim();
   if (pos) { if (positions[pos] !== undefined) out.positions[pos] = positions[pos]; else missing.push(`position ${pos}`); }
 }

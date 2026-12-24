@@ -312,6 +312,10 @@ search list show "Chiena Lazaroff (née Schapiro)", Hebrew "חיינה לזרו�
 index.html). Both names must match exactly: chabad.org lists another Zalman and Esther Grossbaum at Chabad of
 Livingston (a son's wife, not the Toronto rebbetzin), and a first pass that matched the wife's name at any center
 picked up the wrong women (Colorado "Avigail" from Cape Town, Maryland "Batya" from Tel Aviv, and others).
+- **A maiden name in Hebrew:** `neeHe` where the source writes it, else data/hebrew/last-names.json; build-hebrew
+  takes each `nee` with no `neeHe` into he.json and stops on one the list doesn't have, as it does for every other
+  name (Dec 24: 54 added, Shmukler to Souccar, which had shown in English on the Hebrew page; and the first names
+  Frady, Chayele, Tonni, Chevi, Kaily).
 - **Then every other couple found on the way (owner, same day: "The ones you found from other places ... why didn't you just put
   them in? ... All data is good data")**: 84 more, from the ~1,000 Hebrew and English Chabadpedia articles already
   downloaded: a shliach's own marriage line ("נישא ל... בת הרב X"), and fathers' family lists ("חתנו, הרב Y - שליח ב...",
