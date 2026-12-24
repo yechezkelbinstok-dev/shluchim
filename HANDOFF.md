@@ -5,14 +5,18 @@ Read this whole file before doing anything. It is kept short on purpose: only wh
 
 ## 0. Dec 19 (read first)
 
-### STATE Dec 24, 00:30 UTC (newest; read first)
-The owner reviewed all three films (126 notes: work/video/design/journey/REVIEW_DEC23.md and FILM_CORRECTIONS.md, the only authority; read the top and
-the work log at its end first) and said go. The film is being rebuilt on a new renderer, **work/video/atlas/** (film.py one frame, clip.py a stretch,
-page.py name pages, rides.py/rail.py/survey.py the routes, countries.py the country names and colours, prep*.py the map data). It reads the old
-clips' JSON (camera, dates, captions). Nothing is approved yet; nothing gets a full render before the owner approves stills and clips.
-A new machine: pip install skia-python osmium scikit-image; apt-get install libegl1 libgl1; data scripts dem_get.py, ohm_get.py, rail_get.py, rail_fill.py,
-rail_us.py, then prep.py, prep_states.py, shade.py.
-Order: country-name pages; map; Part 3 plan from scratch; railways and roads, fronts as test clips; the rest, then a still of every scene.
+### STATE Dec 24, 02:00 UTC (newest; read first)
+The owner reviewed all three films and said go; asleep until the morning of Dec 24 (EST): "keep going until you're done everything", no questions overnight, then a review.
+**The notes:** work/video/design/journey/REVIEW_DEC23.md (1-26) and FILM_CORRECTIONS.md (27-134): the only authority, read the top first. What is decided without asking:
+docs/DECIDED_OVERNIGHT.md (send it with the review copies). Nothing is approved yet; the final (Modal) render waits for the owner's yes; local 60 fps review copies are fine.
+**The new renderer: work/video/atlas/** (film.py a clip, names.py the names, cues.py captions and cuts, countries.py names/colours/dates, snap.py borders onto rivers, prep_states.py who
+holds what each day, push.py partitions, tchum.py, fronts.py moving fronts, rides.py/rail.py/survey.py the ways, clip.py a stretch as mp4, page.py name pages). tools/ = the check scripts:
+allchk.sh (names on every clip), chain.sh (joins), capl.py (captions), vis.py (when he is where), stl.py (stills), dtl.py (dates).
+**A new machine:** pip install skia-python osmium scikit-image; apt-get install libegl1 libgl1; unpack work/video/atlas/built/atlas_inputs.tar.xz into $ATLAS_DATA (the old clips' data, the ways,
+the fronts); map data again with dem_get.py, ohm_get, rail_get.py, rail_fill.py, rail_us.py, then prep.py, prep_states.py (both areas), shade.py, tchum.py.
+**Done:** one map with each year's borders; names (no clipping, checked on all 11 clips); railways and roads; partitions, 1812, 1915, 1939, 1940 fronts; captions; joins; Germany darkens from 1933;
+Kingdom of Poland in its own shade; stops at Gander and Shannon. **Left, in this order:** look at 1812/1915 again on the new borders; rest of the notes (15, 27-32, 71, 78, 90, 95); the Civil War
+1917-20 by hand (22); review copies of Parts 1 and 2 (about 5 h on 4 cores, 3 processes) and a still of every scene; the written plan of Part 3 (93-117); country-name pages.
 
 ### STATE Dec 23, 20:00 UTC (older)
 - **The owner reviewed all three films, twice; nothing is approved.** The review is REVIEW_DEC23.md (items 1-26, Part 1 to Kostroma) and

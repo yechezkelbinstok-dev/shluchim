@@ -1,0 +1,1 @@
+cd /tmp/claude-0/s/744041121381/scratchpad; rm -f chain.done; bash chain.sh; timeout 100 python3 capl.py mitteler_rebbe,tzemach_tzedek,frierdiker_rebbe,rr1930,poland,france,chicago,paris 2>&1 | grep -v "onfig\|planned" > caps.txt
