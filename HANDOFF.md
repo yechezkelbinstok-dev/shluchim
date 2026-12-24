@@ -18,6 +18,16 @@ fucking firecrawl idiot for when web fetch doesn't work" — anash.org answers W
 a page, go to Firecrawl at once (its image search finds photos with their pages; a page screenshot shows a blocked
 site's picture), don't keep retrying with curl (the classifier also blocks that as bot-check circumvention).
 
+**Chabadpedia is copied offline (Dec 24; read first).** The private repo `yechezkelbinstok-dev/chabadpedia` holds the
+text of all of chabadpedia.co.il as of 24 Dec 2026: 12,979 articles, plus templates, categories, portals, drafts,
+21,850 redirects and the category links. Look things up there before fetching the site through Firecrawl. Attach it with
+add_repo (owner `yechezkelbinstok-dev`, repo `chabadpedia`), or select it when starting a session, then clone it to
+`/home/user/chabadpedia`; it's about 100 MB. Then run `python3 tools/lookup.py 'TITLE'` (it follows redirects), or
+`grep -rl 'phrase' articles`, or use `categories.tsv` (e.g. `שלוחים בישראל`). Its README covers the layout and how to update
+it. It stays private: the text's rights are reserved by Nostalgius Inc. The owner wanted it in this repo, but this repo is
+public and is the live site, so it went to a separate private one. Don't copy whole articles here: quote the facts and cite
+the article. A fact found only on Chabadpedia is still LOW.
+
 **זי״ע only after the Rebbe, and only in Hebrew (owner, Dec 23: "Why the fuck is the friederker Rebbe ziya / Also ziya
 doesn't work in freaking English anyways so remove for Rebbe too").** No זי״ע for the Frierdiker Rebbe or any other Rebbe,
 and no zy"a in English for anyone, the Rebbe included: on the growth and history pages (honor(who)) and the main map (770's
