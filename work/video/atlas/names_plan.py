@@ -101,6 +101,11 @@ class Part:
         k = max(q['B'].shape[0] for q in s.items); I = [s.items[i] for i in order]; n = len(I); s.B = np.zeros((n, k, 8, 4)); s.ns = np.zeros(n, int)
         for j, q in enumerate(I): b = q['B']; s.B[j, :len(b), :b.shape[1]] = b; s.ns[j] = b.shape[1]
         st = lambda k, t=float: np.stack([np.asarray(q[k], t) for q in I]); s.X, s.Y, s.on, s.ok, s.bi, s.r, s.w, s.here = st('X'), st('Y'), st('on', bool), st('ok', bool), st('bi', int), st('r'), st('w'), st('here', bool); s.land = np.array([q['land'] for q in I]); s.near = np.array([q['near'] for q in I]); s.stop = np.array([q['stop'] for q in I])
+        T = np.array([np.datetime64(d[:10]) for d in s.day]).astype(int)                # (a name may stand a moment past its day if it goes better then: no more than two seconds, or half a year)
+        for j in range(n):
+            g = np.nonzero(s.ok[j])[0]
+            if not len(g): continue
+            m = np.arange(s.M); k = np.searchsorted(g, m); a = g[np.clip(k - 1, 0, len(g) - 1)]; b = g[np.clip(k, 0, len(g) - 1)]; near = lambda o: (np.abs(m - o) <= 20) & (np.abs(T - T[o]) < 183); s.w[j] = np.where(s.ok[j], s.w[j], np.where(near(a) | near(b), 1.5, 12.))
         s.ln = np.zeros((n, 8, s.M), np.float32)
         for j, q in enumerate(I): s.ln[j, :s.ns[j]] = q['ln'] * (.35 if q['stop'] else .8) + q['tl'] * .5
         s.want = np.full(n, -1); hint = names.SET
@@ -203,7 +208,7 @@ def lay(X, Y, on, ok, bi, r, w, here, land, near, stop, B, ns, ln, title, cap, s
                 cin[m] += .8 * f * T[0, m]; cout[m] += .8 * f * T[1, m]
                 v = min(1., vel[m] / 90.); u = w[i, m]
                 if here[i, m]: u = 9.
-                if not ok[i, m]: rew[m] = -1.5; continue
+                if not ok[i, m]: rew[m] = -w[i, m]; continue
                 if whole: 
                     x = u * (1 - ln[i, e, m])
                     if near[i] > 0 and sc[m] < near[i] and not here[i, m]: x = -.3 if sc[m] > near[i] * .55 else -.8
