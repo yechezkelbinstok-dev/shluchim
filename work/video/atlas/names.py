@@ -145,7 +145,7 @@ def plan(F, carry=None):
                 see, bad = faults(q.box, q.a, q.X, q.Y, False); bad |= see & clash(q.box, q.a)
                 W = windows(see, bad, q.a, first, last, q.born, q.dies, strict=STRICT > 1)
                 if q.a == 0 and q.t[0] in carry and see[0] and not (W and W[0][0] == 0):
-                    k = stay(q.box, q); F.PC.setdefault(q.i, []).append((-99, int(fr[k]), 0, 'land', False, True)); done.append((0, k, q.box[:k], None, q.t[0])); W = [(max(x, k + 4), y, sx or x < k + 4, sy, on) for x, y, sx, sy, on in W if y - max(x, k + 4) > 40]
+                    k = stay(q.box, q); F.PC.setdefault(q.i, []).append((-99, int(fr[k]), 0, 'land', False, True)); done.append((0, k, q.box[:k], None, q.t[0])); W = [(x, y, sx, sy, on) for x, y, sx, sy, on in W if x >= k + 40]
                 for x, y, sx, sy, on in W: F.PC.setdefault(q.i, []).append((int(fr[q.a + x]) if q.a + x else -99, int(fr[min(q.a + y, M - 1)]) if q.a + y < M else N + 99, 0, 'land', sx, sy)); done.append((q.a + x, q.a + y, q.box[x:y], None, q.t[0]))
                 continue
             o = F.ST[q.k][2] + 1; D = np.stack([q.X - o, q.Y - o, q.X + o, q.Y + o], 1); best = None
@@ -157,7 +157,7 @@ def plan(F, carry=None):
                 if q.stop: q.alt = getattr(q, 'alt', []) + [(int((see & (bad | c)).sum()) + .5 * int(ln.sum()), side, B, see)]
             if q.a == 0 and q.t[0] in carry and not (best and best[1] == carry[q.t[0]][0] and best[2][0][0] == 0):      # (it stood there when the piece before ended, and cannot stay: it goes slowly, and may come elsewhere later)
                 side = carry[q.t[0]][0]; B = np.stack(F.boxes(q.t[0], q.k, q.X, q.Y)[side], 1); k = stay(B, q, D); F.P.setdefault(q.i, []).append((-99, int(fr[k]), side, q.k, False, True)); done.append((0, k, B[:k], D[:k], q.t[0]))
-                if best: _, side, W, B = best; best = (0, side, [w for w in ((max(x, k + 4), y, True if x < k + 4 else sx, sy, on) for x, y, sx, sy, on in W) if w[1] - w[0] > 40], B)
+                if best: _, side, W, B = best; best = (0, side, [w for w in W if w[0] >= k + 40], B)     # (not back at once on the other side of its dot)
                 if best and not best[2]: best = None
             if best is None:
                 if q.stop: F.lost.append((q.t[0], int(fr[q.a]), int(fr[q.b - 1]), min(q.alt)[0]))
