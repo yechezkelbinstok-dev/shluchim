@@ -95,6 +95,17 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
 **No deploy checks after research pushes (owner, Dec 8: "I don't want you to be checking every time now. Page deploying ... I don't want that to become a new step of the research").** Push and report; don't poll GitHub Actions or Pages.
 
 ## ▶ Dec 23: the growth map for the whole world; states and countries shaded from their first shliach (LIVE)
+- **Speed on a phone (Dec 24, owner: "Zooming in causes freeze/lag on mobile").** Measured with a Pixel 5 at a quarter
+  of the processor's speed: zooming past the full-detail switch froze the page for 30 s. Fixed: (1) no `closePath` into a
+  Path2D (in Chrome it costs more with every ring already in the path: 16,000 rings took 6 s); d3 draws through `into()`,
+  which goes back to a ring's start instead, as web/history.html and web/map2d.js do; (2) the full-detail shapes are made
+  only when drawn (`rf`, `pf`), and zoomed in they are drawn in 15°-by-15° pieces with boxes, only those on the screen
+  (`viewBox`, `fillPieces`, `strokePieces`); (3) a ring's winding read flat where it can be (`backwards`), the sphere's
+  area only near the 180th meridian and the poles; (4) the street map no longer merges an area of one shape. Now: the
+  switch 2.5 s (political) and under 1 s (street map), a zoom step 0.2-0.6 s, a year 0.2-0.5 s. The pictures are the same
+  as before to within anti-aliasing (under 100 pixels in 344,000), and taps pick the same areas.
+- **The Hebrew-letters switch no longer reloads the page (Dec 24):** it writes the year, the timeline's years and the open
+  card again. The Hebrew-years switch still reloads, since it moves every date into another year.
 - **Year by year (owner, Dec 23, the rule at the top):** each year of web/growth.html shows the world's countries as
   they stood at the end of that year (a change counts in the year it was made, Hebrew or Gregorian), shaded from the
   first shliach, center or roll-call year inside them: the Russian Empire, then the Soviet Union, then Russia; the
@@ -1667,6 +1678,11 @@ thirteen no better recent photo has been found yet (the list is there, with what
   Argentina lines have no footnote (only Grunblatt's start, to his own podcast, and Flores, to COL, Jan 2004). Earlier
   rounds: Mexico City (5760) rested on Chabadpedia alone and is now low; 770's yeshiva (1940) cites only Chabadpedia and
   wants a second source; Santiago's and Asuncion's Hebrew years are Chabadpedia's (their years are lubavitch.com's).
+- **Chabadpedia offline (Dec 24).** The owner's private repository yechezkelbinstok-dev/chabadpedia holds the whole
+  text of Chabadpedia as of 24 Dec 2026 (clone it to /home/user/chabadpedia; `python3 tools/lookup.py 'title'`, `-s` to
+  search titles, `grep -rl` the articles). Look there first; fetch the live site only for what may have changed since.
+  Keep it private: no whole articles copied into this public site. The rule above still holds: a line is only as good
+  as its footnote.
 - **Chabadpedia, how (Nov 15).** Its pages answer 403 to WebFetch; read them through Firecrawl's scrape (basic proxy) of
   its MediaWiki API, many pages per credit: `https://chabadpedia.co.il/api.php?action=query&format=json&prop=revisions&rvprop=content&rvslots=main&redirects=1&titles=A|B|C`
   (up to 50 titles), or a category's pages: `generator=categorymembers&gcmtitle=קטגוריה:שלוחים_באמריקה_הדרומית&gcmlimit=50`

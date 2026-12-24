@@ -78,7 +78,8 @@ function pathOf(f) {
     if (a.length < 4) continue;
     p.moveTo(a[0] - ox, a[1] - oy);
     for (let i = 2; i < a.length; i += 2) p.lineTo(a[i] - ox, a[i + 1] - oy);
-    if (closed) p.closePath();
+    // (no closePath: in Chrome it costs more with every ring already in the path; back to the start does the same)
+    if (closed) p.lineTo(a[0] - ox, a[1] - oy);
   }
   return (f.path = p);
 }

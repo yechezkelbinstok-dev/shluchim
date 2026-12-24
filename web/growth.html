@@ -394,7 +394,12 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   // the world's areas: each country, each state and province of the US and Canada (`r`); Israel's held ground a piece of
   // Israel's (`held`). d3 wants an outer ring wound the other way from the file's where it's not: each piece's put right.
   const REG = WORLD ? topo.objects.regions : null;
-  const fixRings = (rings) => (d3.geoArea({ type: 'Polygon', coordinates: rings }) > 2 * Math.PI ? rings.map((r) => r.slice().reverse()) : rings);
+  // (a ring's winding read flat, as it can be where the ring crosses neither the 180th meridian nor the polar circles' far
+  // north and south: the same answer as the sphere's area on every shape in the files, in a fifth of the time)
+  const backwards = (rings) => { const r = rings[0]; let a = 0;
+    for (let i = 0, n = r.length; i < n; i++) { const [x0, y0] = r[i], [x1, y1] = r[(i + 1) % n]; if (Math.abs(x1 - x0) > 180 || Math.abs(y0) > 80) return d3.geoArea({ type: 'Polygon', coordinates: rings }) > 2 * Math.PI; a += x0 * y1 - x1 * y0; }
+    return a > 0; };
+  const fixRings = (rings) => (backwards(rings) ? rings.map((r) => r.slice().reverse()) : rings);
   const fixFeat = (f) => { const q = f.geometry;
     if (q && q.type === 'Polygon') q.coordinates = fixRings(q.coordinates); else if (q && q.type === 'MultiPolygon') q.coordinates = q.coordinates.map(fixRings);
     return f; };
@@ -406,6 +411,9 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   const meshes = (t, RO) => ({ borders: topojson.mesh(t, RO, (a, b) => a !== b && a.properties.r !== b.properties.r),
     held: topojson.mesh(t, RO, (a, b) => a !== b && a.properties.r === b.properties.r), coast: topojson.mesh(t, RO, (a, b) => a === b) });
   if (WORLD) { REG.geometries.forEach((g, i) => { g.ix = i; }); PU.forEach((g, i) => { g.ix = i; }); }
+  // (an area's shape, made when first needed: at full detail, only those on the screen ever are)
+  const rf = (G, i) => G.RF[i] || (G.RF[i] = fixFeat(topojson.feature(G.topo, G.RO.geometries[i])));
+  const pf = (G, i) => G.PF[i] || (G.PF[i] = fixFeat(topojson.feature(G.ptopo, G.ptopo.objects.past.geometries[i])));
   // the shapes, light (the files above) and at full detail (data/growth-world-geo-hi.json, data/growth-world-past-hi.json:
   // the same areas in the same order), which are loaded once the map is zoomed in, and on the street map kept (owner,
   // Dec 23: "Your whole screw up was the fact that you did low poly ... you're gonna do this properly")
@@ -417,8 +425,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     if (!WORLD || HI || hiAsk) return;
     hiAsk = Promise.all([get('data/growth-world-geo-hi.json'), ptopo ? get('data/growth-world-past-hi.json') : null]).then(([t, pt]) => {
       const RO = t.objects.regions;
-      HI = { id: 'h', topo: t, ptopo: pt, RO, RF: RO.geometries.map((g) => fixFeat(topojson.feature(t, g))), PF: pt ? pt.objects.past.geometries.map((g) => fixFeat(topojson.feature(pt, g))) : [], MESH: meshes(t, RO), WP: null };
-      if (proj) worldPaths();
+      HI = { id: 'h', topo: t, ptopo: pt, RO, RF: [], PF: [], MESH: meshes(t, RO) };
       if (glReady) { glKey = null; glWorld = null; glYear(); }
       needBase = true; kick();
     }).catch((e) => { hiAsk = null; console.error('full detail', e); });
@@ -451,7 +458,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   }
   // (and on the English page, the Hebrew year in its letters if asked, each one kept whole among the English: owner, Dec 23,
   // "there should be a way to see the Hebrew years even when you're in English mode, meaning Hebrew in Hebrew")
-  const HL = !HE && (() => { const q = Q.get('hl'); if (q === '1' || q === '0') return q === '1'; try { return localStorage.getItem('growth-hl') === '1'; } catch (e) { return false; } })();
+  let HL = !HE && (() => { const q = Q.get('hl'); if (q === '1' || q === '0') return q === '1'; try { return localStorage.getItem('growth-hl') === '1'; } catch (e) { return false; } })();
   const yearText = (y) => (y == null ? '' : !HY ? String(y) : HE ? gem((y + 3760) % 1000) : HL ? `\u200e${gem((y + 3760) % 1000)}\u200e` : String(y + 3760));
   // ("in the year": בתש״ה, but ב־1945)
   const inYear = (y) => (HE && HY ? `ב${yearText(y)}` : `ב־${yearText(y)}`), toYear = (y) => (HE && HY ? `ל${yearText(y)}` : `ל־${yearText(y)}`);
@@ -1019,23 +1026,26 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   const statePath = (r, l) => cached(`sf${l}|${r}`, () => { const p = new Path2D(); pieces.forEach((g) => { if (g.properties.state === r) for (const ring of g.rings) addRing(p, ring, PA[l]); }); return p; });
   // the world's shapes, drawn once for each size of the window (the land, each area, the borders, Israel's held ground's
   // dashed line, the coast, the globe's edge)
+  // (d3 draws a ring's end with closePath, which in Chrome costs more with every ring already in a Path2D: the world's
+  // land at full detail took half a minute on a phone. A fill closes each ring itself; a line goes back to the start.)
+  const into = (p) => { let sx = 0, sy = 0;
+    return d3.geoPath(proj, { moveTo(x, y) { sx = x; sy = y; p.moveTo(x, y); }, lineTo(x, y) { p.lineTo(x, y); }, closePath() { p.lineTo(sx, sy); }, arc(x, y, r, a0, a1) { p.arc(x, y, r, a0, a1); } }); };
+  const draw = (geo, p = new Path2D()) => { if (geo) into(p)(geo); return p; };
+  let GEN = 0; // (the window's size: paths drawn for another are drawn again)
   function worldPaths() {
-    const draw = (geo, p = new Path2D()) => { d3.geoPath(proj, p)(geo); return p; };
-    for (const G of HI ? [LO, HI] : [LO]) {
-      const land = new Path2D(), byR = new Map();
-      for (const f of G.RF) { const r = f.properties.r; draw(f, land); draw(f, byR.get(r) || byR.set(r, new Path2D()).get(r)); }
-      G.WP = { land, byR, borders: draw(G.MESH.borders), held: draw(G.MESH.held), coast: draw(G.MESH.coast), sphere: draw({ type: 'Sphere' }) };
-    }
+    GEN++;
+    const land = new Path2D(), byR = new Map();
+    for (const f of LO.RF) { const r = f.properties.r; draw(f, land); draw(f, byR.get(r) || byR.set(r, new Path2D()).get(r)); }
+    LO.WP = { land, byR, borders: draw(LO.MESH.borders), held: draw(LO.MESH.held), coast: draw(LO.MESH.coast), sphere: draw({ type: 'Sphere' }) };
     PPATH.clear();
   }
   // a year's area, drawn (a past country's own; today's as it is, or with Israel's held ground not yet held)
   const PPATH = new Map();
   function regionPath(r, c = worldAt(Y)) {
     const e = c.regs.get(r); if (!e) return null;
-    const G = gs();
-    if (e.src === 't' && !c.mod.has(r)) return G.WP.byR.get(r);
-    const k = `${G.id}|${e.src === 'p' ? r : `${c.key}|${r}`}`; let p = PPATH.get(k);
-    if (!p) { p = new Path2D(); const gp = d3.geoPath(proj, p); for (const g of e.gs) gp(e.src === 'p' ? G.PF[g.ix] : G.RF[g.ix]); PPATH.set(k, p); }
+    if (e.src === 't' && !c.mod.has(r)) return LO.WP.byR.get(r);
+    const k = e.src === 'p' ? r : `${c.key}|${r}`; let p = PPATH.get(k);
+    if (!p) { p = new Path2D(); const gp = into(p); for (const g of e.gs) gp(e.src === 'p' ? PF[g.ix] : RF[g.ix]); PPATH.set(k, p); }
     return p;
   }
   // a year's borders: today's as they are (Israel's held ground's dashed), or between the year's areas
@@ -1051,17 +1061,82 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     return (ls[G.id] = { borders: { type: 'MultiLineString', coordinates: [...pb.coordinates, ...tb.coordinates] }, held: null });
   }
   function linePaths(c) {
-    const G = gs(), k = `L|${G.id}|${c.key}`; let p = PPATH.get(k); if (p) return p;
-    const L = worldLines(c, G), draw = (geo) => { const q = new Path2D(); if (geo) d3.geoPath(proj, q)(geo); return q; };
-    p = !c.past && !c.mod.size ? { borders: G.WP.borders, held: G.WP.held } : { borders: draw(L.borders), held: draw(L.held) };
+    const k = `L|${c.key}`; let p = PPATH.get(k); if (p) return p;
+    const L = worldLines(c, LO);
+    p = !c.past && !c.mod.size ? { borders: LO.WP.borders, held: LO.WP.held } : { borders: draw(L.borders), held: draw(L.held) };
     PPATH.set(k, p); return p;
+  }
+  // (zoomed in, the full detail is drawn in pieces of 15 degrees by 15, each with its box, and only the pieces on the screen:
+  // the whole world at full detail at every step of a pinch froze a phone. A box is in the map's own longitude, its edge
+  // at ±180, and a piece across that edge is as wide as the world.)
+  const sOf = (lon) => ((lon - 11 + 540) % 360) - 180;
+  const boxOf = (pts) => { let s0 = Infinity, s1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+    for (const [x, y] of pts) { const v = sOf(x); if (v < s0) s0 = v; if (v > s1) s1 = v; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+    return s1 - s0 > 180 ? [-180, y0, 180, y1] : [s0, y0, s1, y1]; };
+  const hits = (a, b) => !b || (a[0] <= b[2] && a[2] >= b[0] && a[1] <= b[3] && a[3] >= b[1]);
+  const grow = (a, b) => { a[0] = Math.min(a[0], b[0]); a[1] = Math.min(a[1], b[1]); a[2] = Math.max(a[2], b[2]); a[3] = Math.max(a[3], b[3]); return a; };
+  function piecesOf(items, type) {
+    const cells = new Map();
+    for (const [b, cs] of items) {
+      const k = b[2] - b[0] >= 360 ? `w${Math.floor((b[1] + b[3]) / 30)}` : `${Math.floor((b[0] + b[2]) / 30)}|${Math.floor((b[1] + b[3]) / 30)}`;
+      let c = cells.get(k); if (!c) cells.set(k, (c = { b: b.slice(), cs: [], type, p: null, gen: -1 })); else grow(c.b, b);
+      c.cs.push(cs);
+    }
+    return [...cells.values()];
+  }
+  const polysOf = (f) => { const q = f && f.geometry; return !q ? [] : q.type === 'Polygon' ? [q.coordinates] : q.type === 'MultiPolygon' ? q.coordinates : []; };
+  const areaPieces = (fs) => piecesOf(fs.flatMap((f) => polysOf(f).map((rings) => [boxOf(rings[0]), rings])), 'MultiPolygon');
+  const LPC = new WeakMap();
+  const linePieces = (geo) => { if (!geo) return []; let ps = LPC.get(geo); if (ps) return ps;
+    const items = []; for (const line of geo.coordinates) for (let i = 0; i < line.length - 1; i += 127) { const pc = line.slice(i, i + 128); items.push([boxOf(pc), pc]); }
+    LPC.set(geo, (ps = piecesOf(items, 'MultiLineString'))); return ps; };
+  const piecePath = (c) => { if (c.gen !== GEN) { c.gen = GEN; c.p = draw({ type: c.type, coordinates: c.cs }); } return c.p; };
+  const fillPieces = (ctx, ps, vb) => { for (const c of ps) if (hits(c.b, vb)) ctx.fill(piecePath(c)); };
+  const strokePieces = (ctx, ps, vb) => { for (const c of ps) if (hits(c.b, vb)) ctx.stroke(piecePath(c)); };
+  // (today's areas by name, with their boxes, from the light shapes)
+  let LAND_R = null;
+  const landR = () => { if (LAND_R) return LAND_R; LAND_R = new Map();
+    RF.forEach((f, i) => { const r = f.properties.r; let o = LAND_R.get(r); if (!o) LAND_R.set(r, (o = { ix: [], b: [Infinity, Infinity, -Infinity, -Infinity] })); o.ix.push(i); for (const rings of polysOf(f)) grow(o.b, boxOf(rings[0])); });
+    for (const o of LAND_R.values()) o.b = [o.b[0] - 0.5, o.b[1] - 0.5, o.b[2] + 0.5, o.b[3] + 0.5];
+    return LAND_R; };
+  const APC = new Map();
+  const todayPieces = (G, r) => { const k = `${G.id}|${r}`; let ps = APC.get(k); if (!ps) APC.set(k, (ps = areaPieces((landR().get(r) || { ix: [] }).ix.map((i) => rf(G, i))))); return ps; };
+  function regionPieces(r, c, G) {
+    const e = c.regs.get(r); if (!e) return [];
+    if (e.src === 't' && !c.mod.has(r)) return todayPieces(G, r);
+    const k = `${G.id}|${e.src === 'p' ? r : `${c.key}|${r}`}`; let ps = APC.get(k);
+    if (!ps) APC.set(k, (ps = areaPieces(e.gs.map((g) => (e.src === 'p' ? pf(G, g.ix) : rf(G, g.ix))))));
+    return ps;
+  }
+  function regionBox(r, c) {
+    const e = c.regs.get(r); if (!e) return [0, 0, 0, 0];
+    if (e.src === 't' && !c.mod.has(r)) return (landR().get(r) || { b: [0, 0, 0, 0] }).b;
+    if (!e.box) { const b = [Infinity, Infinity, -Infinity, -Infinity]; for (const g of e.gs) for (const rings of polysOf(e.src === 'p' ? PF[g.ix] : RF[g.ix])) grow(b, boxOf(rings[0]));
+      e.box = [b[0] - 0.5, b[1] - 0.5, b[2] + 0.5, b[3] + 0.5]; }
+    return e.box;
+  }
+  // the screen's box (null where it shows the globe's edge: then everything is drawn)
+  function viewBox() {
+    const k = T.k, out = [Infinity, Infinity, -Infinity, -Infinity];
+    for (let i = 0; i <= 6; i++) for (let j = 0; j <= 6; j++) {
+      const px = (W * i / 6 - T.x) / k, py = (H * j / 6 - T.y) / k, q = proj.invert([px, py]);
+      if (!q || !isFinite(q[0]) || !isFinite(q[1])) return null;
+      const back = proj(q); if (!back || Math.abs(back[0] - px) > 0.5 || Math.abs(back[1] - py) > 0.5) return null;
+      const v = sOf(q[0]); grow(out, [v, q[1], v, q[1]]);
+    }
+    const m = Math.max(2, (out[2] - out[0]) / 6), n = Math.max(2, (out[3] - out[1]) / 6);
+    return [out[0] - m, out[1] - n, out[2] + m, out[3] + n];
   }
   // the area under a point: a state or province (the US and Canada's states), a country or a state (the world: of the year)
   function regionAtPoint(mx, my) {
     const px = (mx - T.x) / T.k, py = (my - T.y) / T.k, l = levelFor(T.k);
     bctx.save(); bctx.setTransform(1, 0, 0, 1, 0, 0);
     let hit = null;
-    if (WORLD) { const c = worldAt(Y); for (let i = c.list.length - 1; i >= 0; i--) { const p = regionPath(c.list[i], c); if (p && bctx.isPointInPath(p, px, py)) { hit = c.list[i]; break; } } }
+    if (WORLD && gs() === HI) { const c = worldAt(Y), q = proj.invert([px, py]);
+      if (q) { const v = sOf(q[0]), pb = [v, q[1], v, q[1]];
+        for (let i = c.list.length - 1; i >= 0 && !hit; i--) { const r = c.list[i]; if (!hits(regionBox(r, c), pb)) continue;
+          for (const ce of regionPieces(r, c, HI)) if (hits(ce.b, pb) && bctx.isPointInPath(piecePath(ce), px, py)) { hit = r; break; } } } }
+    else if (WORLD) { const c = worldAt(Y); for (let i = c.list.length - 1; i >= 0; i--) { const p = regionPath(c.list[i], c); if (p && bctx.isPointInPath(p, px, py)) { hit = c.list[i]; break; } } }
     else for (const r of STATES_US) if (bctx.isPointInPath(statePath(r, l), px, py)) { hit = r; break; }
     bctx.restore(); return hit;
   }
@@ -1199,22 +1274,28 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     bctx.setTransform(DPR * k, 0, 0, DPR * k, DPR * T.x, DPR * T.y);
     if (WORLD) { // the globe's edge, the land, the areas reached, their borders (Israel's held ground's dashed), the coast
       // (the globe's edge frames the whole world; zoomed in, it would only be a straight line across the screen: it fades out)
-      const WP = gs().WP;
+      const G = gs(), WP = LO.WP, vb = G === HI ? viewBox() : null;
       if (k < 1.6) { bctx.globalAlpha = Math.min(1, (1.6 - k) / 0.5); bctx.strokeStyle = COL['land-edge']; bctx.lineWidth = 0.8 / k; bctx.stroke(WP.sphere); bctx.globalAlpha = 1; }
-      bctx.fillStyle = COL.land; bctx.fill(WP.land);
+      bctx.fillStyle = COL.land;
+      if (G === LO) bctx.fill(WP.land); else for (const [r, o] of landR()) if (hits(o.b, vb)) fillPieces(bctx, todayPieces(G, r), vb);
       const c = worldAt(Y);
       for (const r of c.list) {
-        const p = regionPath(r, c); if (!p) continue;
+        if (vb && !hits(regionBox(r, c), vb)) continue;
+        const paint = () => { if (G === LO) { const p = regionPath(r, c); if (p) bctx.fill(p); } else fillPieces(bctx, regionPieces(r, c, G), vb); };
         // (an area drawn as today over a past country, Hong Kong over China: its own colour, reached or not)
-        if (!present(r, Y)) { if (c.past && c.regs.get(r).src === 't') { bctx.fillStyle = COL.land; bctx.fill(p); } continue; }
+        if (!present(r, Y)) { if (c.past && c.regs.get(r).src === 't') { bctx.fillStyle = COL.land; paint(); } continue; }
         const f = regionFlash.get(r); let col = COL['reached-w'];
         if (f) { const t = Math.min(1, (now - f) / 1600); col = d3.interpolateRgb(COL['reached-new'], COL['reached-w'])(d3.easeCubicIn(t)); bctx.globalAlpha = Math.min(1, (now - f) / 260); }
-        bctx.fillStyle = col; bctx.fill(p); bctx.globalAlpha = 1;
+        bctx.fillStyle = col; paint(); bctx.globalAlpha = 1;
       }
-      const lp = linePaths(c);
-      bctx.lineJoin = 'round'; bctx.strokeStyle = COL['state-line']; bctx.lineWidth = 0.6 / k; bctx.stroke(lp.borders);
-      bctx.setLineDash([2.5 / k, 2 / k]); bctx.stroke(lp.held); bctx.setLineDash([]);
-      bctx.strokeStyle = COL['land-edge']; bctx.lineWidth = 0.6 / k; bctx.stroke(WP.coast);
+      bctx.lineJoin = 'round'; bctx.strokeStyle = COL['state-line']; bctx.lineWidth = 0.6 / k;
+      if (G === LO) { const lp = linePaths(c);
+        bctx.stroke(lp.borders); bctx.setLineDash([2.5 / k, 2 / k]); bctx.stroke(lp.held); bctx.setLineDash([]);
+        bctx.strokeStyle = COL['land-edge']; bctx.lineWidth = 0.6 / k; bctx.stroke(WP.coast);
+      } else { const L = worldLines(c, G);
+        strokePieces(bctx, linePieces(L.borders), vb); bctx.setLineDash([2.5 / k, 2 / k]); strokePieces(bctx, linePieces(L.held), vb); bctx.setLineDash([]);
+        bctx.strokeStyle = COL['land-edge']; bctx.lineWidth = 0.6 / k; strokePieces(bctx, linePieces(G.MESH.coast), vb);
+      }
       return;
     }
     if (BOX) { // Hawaii's box
@@ -1269,8 +1350,9 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     // the area picked: its outline
     if (other && other.region) {
       octx.setTransform(DPR * k, 0, 0, DPR * k, DPR * T.x, DPR * T.y);
-      const p = WORLD ? regionPath(other.region) : statePath(other.region, levelFor(k));
-      if (p) { octx.fillStyle = COL['pick-fill']; octx.fill(p); octx.strokeStyle = COL.accent; octx.lineWidth = 1.6 / k; octx.lineJoin = 'round'; octx.stroke(p); }
+      octx.fillStyle = COL['pick-fill']; octx.strokeStyle = COL.accent; octx.lineWidth = 1.6 / k; octx.lineJoin = 'round';
+      if (WORLD && gs() === HI) { const vb = viewBox(); for (const ce of regionPieces(other.region, worldAt(Y), HI)) if (hits(ce.b, vb)) { const p = piecePath(ce); octx.fill(p); octx.stroke(p); } }
+      else { const p = WORLD ? regionPath(other.region) : statePath(other.region, levelFor(k)); if (p) { octx.fill(p); octx.stroke(p); } }
       octx.setTransform(DPR, 0, 0, DPR, 0, 0);
     }
     // the history's places, under the centers (no lines between them: what belongs to what is on their cards, owner Dec 23)
@@ -1504,7 +1586,14 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   $('#hlLbl').textContent = 'Years in Hebrew letters';
   $('#hlOpt').hidden = HE || !HY;
   const hlSw = $('#hlSw'); hlSw.checked = HL;
-  hlSw.addEventListener('change', () => { try { localStorage.setItem('growth-hl', hlSw.checked ? '1' : '0'); } catch (e) {} const u = new URL(location.href); u.searchParams.set('hl', hlSw.checked ? '1' : '0'); u.searchParams.set('year', Y); u.searchParams.set('base', MODE); u.searchParams.set('view', VIEW); location.href = u.toString(); });
+  // (the letters only change how a year is written: the year, the timeline's years and the card written again, the map
+  // kept as it is)
+  hlSw.addEventListener('change', () => {
+    HL = hlSw.checked; try { localStorage.setItem('growth-hl', HL ? '1' : '0'); } catch (e) {}
+    try { const u = new URL(location.href); u.searchParams.set('hl', HL ? '1' : '0'); history.replaceState(null, '', u.toString()); } catch (e) {}
+    ticks(); showYear(false);
+    if (pick) showPick(); else if (other) showOther(); else if (selected) showCenter();
+  });
   $('#msLbl').textContent = L('Milestones', 'ציוני דרך');
   const msSw = $('#msSw'); msSw.checked = MS;
   msSw.addEventListener('change', () => { MS = msSw.checked; try { localStorage.setItem('growth-ms', MS ? '1' : '0'); } catch (e) {} if (!MS) { $('#firsts').replaceChildren(); pops.length = 0; kick(); } });
@@ -1920,7 +2009,9 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   const stateShape = (r) => { const c = WORLD ? worldAt(Y) : null, e = c && c.regs.get(r), G = WORLD ? gs() : null;
     const key = `${G ? G.id : ''}|${e && (e.src === 'p' ? r : c.mod.has(r) ? `${c.key}|${r}` : r) || r}`;
     let g = STATE_SHAPE.get(key);
-    if (!g) { g = WORLD ? (e ? (e.src === 'p' ? topojson.merge(G.ptopo, e.gs.map((x) => G.ptopo.objects.past.geometries[x.ix])) : topojson.merge(G.topo, e.gs.map((x) => G.RO.geometries[x.ix]))) : { type: 'MultiPolygon', coordinates: [] }) : topojson.merge(topo, pieces.filter((x) => x.properties.state === r)); STATE_SHAPE.set(key, g); }
+    // (an area of one shape needs no merging: at full detail, merging all of them held the street map up)
+    if (!g) { g = WORLD ? (e ? (e.gs.length === 1 ? (e.src === 'p' ? pf(G, e.gs[0].ix) : rf(G, e.gs[0].ix)).geometry || { type: 'MultiPolygon', coordinates: [] }
+      : e.src === 'p' ? topojson.merge(G.ptopo, e.gs.map((x) => G.ptopo.objects.past.geometries[x.ix])) : topojson.merge(G.topo, e.gs.map((x) => G.RO.geometries[x.ix]))) : { type: 'MultiPolygon', coordinates: [] }) : topojson.merge(topo, pieces.filter((x) => x.properties.state === r)); STATE_SHAPE.set(key, g); }
     return g; };
   // (states and provinces, or the world's areas of the year. Light: those not reached yet under a veil, so the map lights up
   // as they're reached. Dark: those reached tinted, as a veil doesn't show on a dark map. Either way one reached this year
