@@ -104,7 +104,7 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
 
 **No deploy checks after research pushes (owner, Dec 8: "I don't want you to be checking every time now. Page deploying ... I don't want that to become a new step of the research").** Push and report; don't poll GitHub Actions or Pages.
 
-## ▶ Dec 24: missing shluchim: wives from The Rebbe's Impact, and New Shluchim posts (LIVE; `data/added-shluchim.json`)
+## ▶ Dec 24: missing shluchim: wives and couples from The Rebbe's Impact and New Shluchim posts (LIVE; `data/added-shluchim.json`)
 
 The owner, on the Kinus roll call's count being higher than the map's: "I wonder how much that could be remedied
 between the Rebbe's impact and like col anash etc", then "Continue yes" ("this is mostly adding shluchim not moisdois
@@ -119,18 +119,23 @@ though obviously if you find new moisdois then of course they get added").
   - another woman of his surname at his house: 116;
   - he is on the map in another town: 397;
   - neither spouse on the map: 472.
-- **Done: 793 wives added at 848 listings, outside Eretz Yisroel.** `scripts/build-data.mjs` puts each in right after
-  her husband (Mrs., his last name) at the centers named by id, unless chabad.org itself lists a woman of his last name
-  there. web/data/centers.geojson was patched by hand the same way, since it can't be rebuilt here.
+- **Done: 1,758 wives added at 1,864 listings** (990 outside Eretz Yisroel, 768 in it). `scripts/build-data.mjs` puts
+  each in right after her husband (Mrs., his last name) at the centers named by id. It skips her where chabad.org itself
+  lists a woman of his last name there, or where she's already been added. web/data/centers.geojson was patched by hand
+  the same way, since it can't be rebuilt here.
 - **The rules for a wife:**
-  - only where chabad.org's list for that house has women, or he's a director there, or he's the only one listed. When
-    both are on the map, she's listed at 94% of the houses he directs. A school's staff list of men only doesn't get
-    the teachers' wives: 474 were left out this way;
+  - only where chabad.org's list for that house has women, or he's a director there, or he's the only one listed, or
+    it's a Chabad House, shul or community center. In Eretz Yisroel a city's Chabad House lists all its neighborhood
+    shluchim without wives, e.g. Chabad of Tiberias. A school's, yeshiva's or kollel's staff list of men only doesn't
+    get the teachers' wives: 324 were left out this way;
   - if he's at several houses in the town, only where he's a director;
   - only one man of that name in the town;
-  - the father-and-son case is handled: a son's added wife doesn't keep out his father's.
-  - 108 new first names were added to data/hebrew/first-names.json. Her name is as The Rebbe's Impact spells it, except
-    "Muska" for Mushka.
+  - a son's added wife doesn't keep out his father's.
+  - 234 new first names were added to data/hebrew/first-names.json; unclear ones (Beal, Lizon, Morikie) are written
+    out phonetically. Her name is as The Rebbe's Impact spells it, except "Muska" for Mushka.
+- **Owner, Dec 24, on Eretz Yisroel:** "I wasn't saying not to. I was saying just don't focus on that." So it's in, the
+  same as everywhere else.
+- **Maiden names now:** 795 of the 5,380 wives on the map (outside Eretz Yisroel 750 of 4,065; in it 45 of 1,315).
 - **Step 2: COLlive's and Anash's "New Shluchim" posts.** These are 1,018 posts (COLlive from 2008, Anash from 2019).
   The couple named in each excerpt was matched to the map; the posts are in the scratchpad (`ri/dl/posts.json`).
   - both spouses are already on the map for 371 of 506 couples. Most "missing" wives are listed under a formal name
@@ -143,12 +148,22 @@ though obviously if you find new moisdois then of course they get added").
     the Viglers at The Heights Chabad (Houston, 2022) and the Caytaks at Chabad of Westboro Village (Ottawa, 2019);
   - not added: about 50 couples from posts with no match on the map. Most posts are 2008–2020, and chabad.org's list
     is current, so most of those couples have likely moved on.
+- **Step 3: couples at a town's only house** (`townCouples`; owner, Dec 24: "The town only has one thing, I guess, yeah
+  ... all you have to do is add the couple").
+  - The Rebbe's Impact has 434 couples that the map lists under no spelling; 33 of them are in a town with only one house.
+  - Added 18 couples, at the end of the house's list. Three of them are also confirmed by a New Shluchim post (Namdar,
+    Kosofsky, Kreitenberg). Istanbul's "Chabad center", which lists nobody, gets the Chitriks and the Porushes.
+  - Added 1 wife, Devorah Esther Ben Nephtali in Bondy; he's listed there as Mordechai.
+  - Left out:
+    - 5 already listed under a two-word surname (Bar Sela, Ben Maas, Ben Harosh, Mor Yosef, Cohen Suchayek);
+    - 7 in a "town" that is a neighborhood of a big city (Edgware, Bondi Junction, Randwick, North Bondi, CABA,
+      Chadera);
+    - Lipszyc ("Simferopol from 1970" looks wrong);
+    - Scheiman, who may be the Binyomin Scheiman listed at Niles.
 - **Left for later:**
-  - Eretz Yisroel's 819 wives, which are ready to add (owner, Dec 24: "I don't care as much for Israeli couples tbh ...
-    maybe we could do them at some point");
-  - The Rebbe's Impact's 359 couples outside Eretz Yisroel that are on the map under no spelling. It gives only a town,
-    not a house, and most houses with nobody listed are mikvaos, schools and camps, so placing them would be a guess.
-    `ri/missing2.json` in the scratchpad has them;
+  - the other ~400 couples of The Rebbe's Impact that the map lists under no spelling. 344 are in towns with several
+    houses and 57 in towns with none; it gives only a town, not a house. `ri/missing2-all.json` in the scratchpad has
+    them;
   - the 397 in another town (moved, or another man of the name).
 
 ## ▶ Dec 23: the growth map for the whole world; states and countries shaded from their first shliach (LIVE)

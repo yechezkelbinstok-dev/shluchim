@@ -1532,6 +1532,7 @@ async function main() {
         const last = (c.personnel[pos].lastName || '').trim();
         // (chabad.org's own women only: a son's wife added here doesn't keep out his father's)
         if (c.personnel.some((p) => !p.added && /^(Mrs\.|Rebbetzin)$/.test(p.title || '') && (p.lastName || '').trim() === last)) continue;
+        if (c.personnel.some((p) => p.added && (p.firstName || '').trim() === w.firstName && (p.lastName || '').trim() === last)) continue;
         c.personnel = [...c.personnel.slice(0, pos + 1),
           { title: 'Mrs.', firstName: w.firstName, lastName: c.personnel[pos].lastName, position: null, isDirector: false, isDeceased: false, added: true },
           ...c.personnel.slice(pos + 1)];
@@ -1546,6 +1547,18 @@ async function main() {
       if ((c.personnel || []).length) { console.warn(`added-shluchim: ${c.name} lists people now; check ${k.husband.lastName}`); continue; }
       c.personnel = [
         { title: k.husband.title || 'Rabbi', firstName: k.husband.firstName, lastName: k.husband.lastName, position: null, isDirector: true, isDeceased: false, added: true },
+        { title: 'Mrs.', firstName: k.wife.firstName, lastName: k.husband.lastName, position: null, isDirector: false, isDeceased: false, added: true }];
+      nc++;
+    }
+    // a couple The Rebbe's Impact names in a town where chabad.org lists neither, at the town's only house (owner, Dec 24:
+    // "The town only has one thing, I guess, yeah ... all you have to do is add the couple"), at the end of its list
+    for (const k of readJSON(addedFile).townCouples || []) {
+      const c = centers.find((x) => x.id === k.center);
+      if (!c) { console.warn(`added-shluchim: no center ${k.center}`); continue; }
+      const name = `${k.husband.firstName} ${k.husband.lastName}`;
+      if ((c.personnel || []).some((p) => key(p) === name)) { console.warn(`added-shluchim: ${name} is at ${c.name} now`); continue; }
+      c.personnel = [...(c.personnel || []),
+        { title: k.husband.title || 'Rabbi', firstName: k.husband.firstName, lastName: k.husband.lastName, position: null, isDirector: false, isDeceased: false, added: true },
         { title: 'Mrs.', firstName: k.wife.firstName, lastName: k.husband.lastName, position: null, isDirector: false, isDeceased: false, added: true }];
       nc++;
     }
