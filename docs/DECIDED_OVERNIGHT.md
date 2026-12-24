@@ -26,3 +26,10 @@
 - **Part 3, dates.** Where only the month is known, the film shows the month. The bochurim of 5716 are shown leaving in July 1956; I didn't find the exact day.
 - **Lakes.** Some real lakes had been left off the map together with the modern dams: the big lake between Estonia and Russia (Peipus), Onega and others. They are back.
 - **Three captions** (the ones of notes 18, 24 and 26) are changed in the project's own lists too, so the old wording doesn't come back. On note 24 you weren't sure you still wanted that wording: say so before the final render.
+- **Holland's sea.** Before 1932 the big inland sea in Holland, and the inlets by Zeeland, are open water again. The map had shown today's dams and new land in 1929.
+- **Ships** go round the land everywhere. A few of the lines had cut across a corner of Italy, France, Denmark or Staten Island.
+- **The empty stretch of ocean** in spring 1940 goes by in about 8 seconds instead of 15.
+- **The farewell farbrengen in Paris** (caption): "After Shavuos there is a farewell farbrengen that goes on until morning, and that day he and his mother set out for New York". Before, it said "the chassidim make".
+- **The border of Poland and the Soviet Union, 1921 to 1939.** The source had it with long straight pieces. It now follows today's district lines in Belarus, which still keep the old border, and by Kletsk the river Moroch, as in the treaty. A short piece by Dokshitz is still rough, because the district lines there were changed later. The old eastern edge of Latvia and Estonia is as the source has it (partly straight lines).
+- **Part 3, names.** A country's name stays in its place, and a town's name gives way. On the world map of 1964 Amsterdam has no name, because it had no room without covering one.
+- **Part 3, Ufaratzta.** The caption goes off before the years run on.
