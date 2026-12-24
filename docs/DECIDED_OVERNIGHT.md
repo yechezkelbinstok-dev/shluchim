@@ -22,3 +22,7 @@
 - **Part 3, Morocco.** A dot goes when its school closed, by the Joint's lists.
 - **Part 3, the borders.** After June 1967 all the land Israel held is in Israel's color; Sinai goes back in 1982. Crimea stays with Ukraine.
 - **Part 3, the children from Iran.** The line goes by way of Rome. That is a guess.
+- **Part 3, from 770 to the Ohel.** The line goes along today's roads (the Belt Parkway). The exact way that was driven I don't know.
+- **Part 3, dates.** Where only the month is known, the film shows the month. The bochurim of 5716 are shown leaving in July 1956; I didn't find the exact day.
+- **Lakes.** Some real lakes had been left off the map together with the modern dams: the big lake between Estonia and Russia (Peipus), Onega and others. They are back.
+- **Three captions** (the ones of notes 18, 24 and 26) are changed in the project's own lists too, so the old wording doesn't come back. On note 24 you weren't sure you still wanted that wording: say so before the final render.
