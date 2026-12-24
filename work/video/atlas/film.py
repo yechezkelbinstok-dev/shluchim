@@ -57,6 +57,7 @@ THROUGH = {'mitteler_rebbe': {7: (8, 31.89, 51.05), 1: (8, 31.89, 51.05)}}   # H
 PASS = {'poland': [(9, -50, 58)]}                                      # Bergen (the owner, note 71)
 # a flight by way of the places where the plane came down for fuel: a moment at each (leg: places; the owner, note 91)
 FLY = {'paris': {0: [('Gander', -54.57, 48.94), ('Shannon', -8.92, 52.70)]}}
+POLITICAL = {'paris': (2950, 3390)}                                    # Part 2's end: on the ship to New York the land goes over to the political map of Part 3 (world.py), under the same view (the owner, notes 92 and 96)
 FRONTS = {'alter_rebbe': ['1812'], 'rashab': ['1915'], 'poland': ['1939'], 'france': ['1940']}
 PARTS = 'alter_rebbe mitteler_rebbe tzemach_tzedek maharash rashab frierdiker_rebbe rr1930 poland france chicago paris'.split()   # the pieces in order
 NONAME = {'Brindisi', 'Le Havre', 'Azores', 'Madeira', 'Bermuda'}                                      # only where he changed ships: no name (the owner)
@@ -338,7 +339,12 @@ class Film:
         C = s.C; W, H = 1920, 1080; sc = s.sc[f]; rot = s.cam[f, 3]; cx, cy = s.ck[f]; ms = int(s.date[f]); day = str(np.datetime64(ms, 'ms'))[:10]; lo, la = pc.tr(s.area)[1].transform(cx * 1000, -cy * 1000); fills = lines = None; at.wide(s.area, cx, cy, sc); co_, si_ = math.cos(rot) * sc, math.sin(rot) * sc
         scr = lambda p: (W / 2 + co_ * (p[0] - cx) - si_ * (p[1] - cy), H / 2 + si_ * (p[0] - cx) + co_ * (p[1] - cy)); d = s.dist[f]; here, hi = s.at_d(d) if len(s.pd) > 1 else (s.path[0], 0)
         def over(c, M, sc_):
-            c.resetMatrix(); cap = next((q for q in C['captions'] if q['f0'] <= f < q['f1']), None); fade = lambda a, b: ease((f - a) / 21) * ease((b - f) / 21); X, Y = scr(here)
+            c.resetMatrix(); pol = POLITICAL.get(s.clip); pv = ease((f - pol[0]) / (pol[1] - pol[0])) if pol else 0
+            if pv > 0:
+                import world
+                if not hasattr(s, '_pol'): s._pol = world.World()
+                c.drawImage(s._pol.base(*world.xy(lo, la), sc, '1947-06-16')[0].makeImageSnapshot(), 0, 0, skia.SamplingOptions(), skia.Paint(Alphaf=pv))
+            cap = next((q for q in C['captions'] if q['f0'] <= f < q['f1']), None); fade = lambda a, b: ease((f - a) / 21) * ease((b - f) / 21); X, Y = scr(here)
             # the T'chum HaMoshav (tchum.py): a warm line with a soft band inside it; when a decree widens it, the old line gives way to the new
             if s.tch:
                 q = np.searchsorted([t for t, _ in s.tch], s.date[np.clip(np.arange(f - 40, f + 41, 2), 0, len(s.date) - 1)], 'right') - 1
