@@ -46,3 +46,4 @@
 - **The Civil War, a few days off.** Some towns were taken behind the lines days before the front got to them (Belaya Tserkov and Kharkov in November 1918, Zhitomir in June 1920). On the map that looked like bubbles popping up, so the front now takes them when it gets there. The film only shows the year at that point.
 - **Khotin, 1918.** The northern tip of Bessarabia is shown as Austria's until November 1918, then Romania's. Before, a green wedge of Soviet land was left there.
 - **Country names that were missing** are in: Austria-Hungary in 1915, Romania, Hungary and Czechoslovakia after 1918, Latvia and Lithuania in 1922 to 1924, Prussia in 1794. "White Army" stands further south, where the front never runs through it.
+- **Part 3, names in the close-ups of Eretz Yisroel** (1949, 1956, 1967, 1976). Israel, Jordan, Syria, Egypt and Saudi Arabia have their names there too. Before, the ones whose usual place was out of the picture stood blank.

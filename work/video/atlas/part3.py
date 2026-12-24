@@ -24,6 +24,9 @@ def fly(a, b, least, rho=1.25, top=.046):
     return o
 def gc(a, b, n=90):                                                    # a flight's way
     from pyproj import Geod; return XY([a, *Geod(ellps='WGS84').npts(*a, *b, n), b])
+# a second spot for a country's name in a close-up, where its usual one is out of the picture: (country, spot, from and to which scale, from and to which day)
+NEAR = [('JOR', (35.47, 32.1), 6., 99., '1948', '1967-06-05'), ('ISR', (34.85, 31.76), 6., 99., '1948', '1967-06-05'), ('ISR', (35.27, 32.33), 3.4, 99., '1967-06-12', '2000'), ('JOR', (36.35, 32.05), 3.4, 99., '1967-06-12', '2000'), ('SYR', (36.45, 32.95), 3.4, 99., '1967-06-12', '2000'),
+        ('EGY', (31.4, 30.5), 1.1, 9., '1948', '2000'), ('SAU', (37.4, 29.5), 1.1, 9., '1948', '2000')]
 class Part3:
     def __init__(s):
         s.w = wo.World(); s.cam = []; s.K = []; s.caps = []; s.scenes = []; s.tags = []; s.ways = []; s.reb = []; s.fl = []; s.pick = {}; s._w = {}; s._c = {}; d = pickle.load(open(wo.D + '/dots.pkl', 'rb')); s.data = d; s.nyc = pickle.load(open(wo.D + '/nyc.pkl', 'rb'))
@@ -160,6 +163,9 @@ class Part3:
                 if inside(m) >= .93: lo = m
                 else: hi = m
             s.lab.setdefault(o, []).append((t, x, y, lo / w1, w1, h1, {i for i in I}))
+        s.near = {}
+        for o, ll, a, b, d0, d1 in NEAR:
+            I = {i for i, d in enumerate(s.st) if d0 <= d < d1}; t, w1, h1 = next((L[0], L[4], L[5]) for L in s.lab[o]); s.near.setdefault(o, []).append((t, *xy(*ll), a, b, w1, h1, I))
     def trips(s):                                                      # the first Kinus: from every place there is, to New York
         a, b = s.kinus; r = np.random.default_rng(3); T = xy(*SEVEN); K = [i for i in range(len(s.P)) if s.F[i] < a and s.G[i] > b and math.hypot(s.P[i][0] - T[0], s.P[i][1] - T[1]) > 500]; r.shuffle(K); inv = lambda p: (math.degrees(p[0] / wo.R) + wo.LON0, s.lat(p[1])); s.kin = []
         cell = set()
@@ -186,7 +192,7 @@ class Part3:
         c.restore()
     def countries(s, f, mix, X, sc):
         """the countries' names on a frame: text, place, size, strength, box"""
-        wt = {s.st.index(d): m for m, d in mix}
+        wt = {s.st.index(d): m for m, d in mix}; up = {}
         for o, L in s.lab.items():
             B = {}
             for t, x, y, room, w1, h1, I in L:
@@ -197,7 +203,12 @@ class Part3:
                 if o == 'FRA:MAR': al *= ease((sc - .3) / .4)
                 if al < .02 or not (30 < X0 < W - 30 and 30 < Y0 < H - 30): continue
                 w = w1 * z / 2; al *= ease((X0 - w - 4) / 60) * ease((W - 4 - X0 - w) / 60) * ease((Y0 - z - 4) / 40) * ease((H - 4 - Y0 - z) / 40)
-                yield t, X0, Y0, z, al, (X0 - w, Y0 - z * .7 * (1 + t.count('\n')), X0 + w, Y0 + z * .7 * (1 + t.count('\n')))
+                up[o] = max(up.get(o, 0), al); yield t, X0, Y0, z, al, (X0 - w, Y0 - z * .7 * (1 + t.count('\n')), X0 + w, Y0 + z * .7 * (1 + t.count('\n')))
+        for o, L in s.near.items():                                     # (close up, where the usual spot is out of the picture)
+            for t, x, y, lo, hi, w1, h1, I in L:
+                al = sum(m for i, m in wt.items() if i in I) * ease(math.log(sc / lo) / .3) * ease(math.log(hi / sc) / .3) * (1 - up.get(o, 0)); X0, Y0 = X((x, y)); z = (25 if o in ('USA', 'SUN') else 21) * 1.5; w = w1 * z / 2
+                if al < .02 or not (30 < X0 < W - 30 and 30 < Y0 < H - 30): continue
+                al *= ease((X0 - w - 4) / 60) * ease((W - 4 - X0 - w) / 60) * ease((Y0 - z - 4) / 40) * ease((H - 4 - Y0 - z) / 40); yield t, X0, Y0, z, al, (X0 - w, Y0 - z * .7, X0 + w, Y0 + z * .7)
     def crowd(s, f, b, cx, cy, sc):
         """how far a country's name lies under dots: once it can no longer be read it steps back (the United States from the 1980s, on the map of the world)"""
         P = (s.P - (cx, cy)) * sc + (W / 2, H / 2); m = (P[:, 0] > b[0]) & (P[:, 0] < b[2]) & (P[:, 1] > b[1] + 2) & (P[:, 1] < b[3] - 2); F, G = s.F[:len(P)][m], s.G[:len(P)][m]; R = s.radius(f, sc) + .9
