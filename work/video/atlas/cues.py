@@ -3,6 +3,7 @@
 #   text   the new words            out   no caption, and the seconds its time shrinks to
 #   at     when it comes: (town, which visit) = as he gets there; ('by', lon, lat) = as he passes there
 #   split  a second caption: (the words, at)
+#   shift  so many seconds later (or earlier)
 #   hold   stays up as long as it did (the histalkus captions do by themselves)
 EDIT = {
  ('mitteler_rebbe', 'The Mitteler Rebbe establishes a Chabad community in Chevron'): dict(out=1.2),                                     # 81: nothing of it is seen
@@ -11,7 +12,8 @@ EDIT = {
  ('frierdiker_rebbe', 'Gimmel Tammuz: the sentence'): dict(text='The sentence is changed again, and he leaves Spalerka for three years of exile in Kostroma'),   # 26, 123
  ('rr1930', 'The Frierdiker Rebbe sets out from Riga'): dict(text='The Frierdiker Rebbe sets out from Riga for Eretz Yisroel', split=('In Berlin the Rebbe joins him, and travels with him as far as Italy', ('by', 13.38, 52.52))),
  ('rr1930', 'In Tel Aviv and the moshavos'): dict(at=('Tel Aviv', 0)),                                                                  # 121
- ('poland', 'He settles in Warsaw'): dict(text='He settles in Warsaw, and his family joins him from Riga', at=('Warsaw', 0, 50)),
+ ('poland', 'He settles in Warsaw'): dict(text='He settles in Warsaw, and his family joins him from Riga', at=('Warsaw', 0)),
+ ('poland', 'After years of requests'): dict(shift=-1.2),
  ('france', 'The Frierdiker Rebbe moves into 770'): dict(out=.4),                                                                       # 81
  ('france', 'They cross Spain to Lisbon'): dict(at=('by', 3.16, 42.43)),                                                                # 126
  ('france', 'They sail from Lisbon on the Serpa Pinto'): dict(at=('Lisbon', 0)),
@@ -63,6 +65,7 @@ def after(s):
     for q in s.C['captions']:
         e = q.pop('ed', {})
         if 'split' in e: K.append(dict(text=e['split'][0], f0=when(e['split'][1], q['f0']) + 6, f1=q['f1'], _s=1)); q['f1'] = min(q['f1'], K[-1]['f0'])
+        if 'shift' in e: q['f0'] += 60 * e['shift']; q['f1'] += 60 * e['shift']
         if 'at' in e: L = q['f1'] - q['f0']; q['f0'] = when(e['at'], q['f0']) + 6; q['f1'] = q['f0'] + max(L, 60 * (len(q['text'].split()) / WPS + REST))
         q['_h'] = e.get('hold') or 'histalkus' in q['text'] or 'nistalek' in q['text']; K.append(q)
     K.sort(key=lambda q: q['f0'])

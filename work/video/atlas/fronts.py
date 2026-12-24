@@ -98,13 +98,14 @@ def smooth(T, r, M=None):                                              # a field
     return gf(spread(T), r / ST)
 def whole(m, r):                                                       # a held area without its slivers and stray bits (thinner than 2r km)
     k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * int(r / ST) + 1,) * 2); q = cv2.morphologyEx(np.pad(m.astype(np.uint8), 40, 'edge'), cv2.MORPH_OPEN, k)[40:-40, 40:-40]; _, l, st, _ = cv2.connectedComponentsWithStats(q); big = np.r_[False, st[1:, 4] * ST * ST > 6000]; l = big[l]; return m & (edt(~l) * ST < 1.2 * r)
+EMPIRE = ('Russian Empire', 'Kingdom of Poland')
 def years1915():
     G = Grid(17, 46.5, 30.5, 58.8, 'east'); TR = {f['properties']['date']: f['geometry'] for f in json.load(open(at.D + '/../jw/film/front_1915_days.geojson'))['features']}
     def trace(d):
         g = TR[min(TR, key=lambda k: abs(day(k) - day(d)))]; m = np.zeros((G.H, G.W), np.uint8)
         for p in (g['coordinates'] if g['type'] == 'MultiPolygon' else [g['coordinates']]): cv2.fillPoly(m, [np.round(G.px(r) * 16).astype(np.int32) for r in p], 1, cv2.LINE_8, 4)
         return gf(m.astype(float), 8 / ST) > .5
-    RU, AH, DE = (land(G, '1914-08-01', n) for n in ('Russian Empire', 'Austria', 'Germany')); s0, ch, ok = zone(G, 'zones1915', 'w1915'); T1, v1 = ch[0]; tip = G.fill([(21, 57.3), (21, 57.95), (22.9, 57.9), (23.25, 57.2)]) & RU & ~((s0 == 1) | (s0 == 2)) & ~(np.isfinite(T1)); v1 = np.where(tip, 1, v1); T1 = np.where(tip, day('1915-07-19'), T1); own = np.where(np.isfinite(T1), v1, s0); FIN = (own == 1) | (own == 2)
+    RU, AH, DE = (land(G, '1914-08-01', n) for n in (EMPIRE, 'Austria', 'Germany')); s0, ch, ok = zone(G, 'zones1915', 'w1915'); T1, v1 = ch[0]; tip = G.fill([(21, 57.3), (21, 57.95), (22.9, 57.9), (23.25, 57.2)]) & RU & ~((s0 == 1) | (s0 == 2)) & ~(np.isfinite(T1)); v1 = np.where(tip, 1, v1); T1 = np.where(tip, day('1915-07-19'), T1); own = np.where(np.isfinite(T1), v1, s0); FIN = (own == 1) | (own == 2)
     out = ~RU & ~AH & ~DE; W0 = whole(trace('1915-04-26') & RU, 14);  H0 = (s0 == 1) | (s0 == 2); T1 = np.where(H0, day('1915-07-10'), T1); H0 = whole(H0, 12); near = edt(~(DE | AH)) * ST
     E = DE | AH; NO = np.arange(G.H)[:, None] < G.px([(22.5, 55.2)])[0, 1]; T = between([(day('1914-08-03'), E), (day('1914-12-18'), E | W0), (day('1915-04-28'), E | W0), (day('1915-05-14'), E | W0 | (H0 & NO)), (day('1915-07-09'), E | W0 | H0)]); T = np.where(np.isfinite(T), T, np.where(FIN, T1, np.inf)); T = np.where((FIN | W0) & RU, T, np.inf)
     lim = np.where(FIN | W0, 1, np.where(RU & (own == 0), -1, 0)); a, b = edt(lim != 1), edt(lim != -1); inside = gf((b - a) * ST, 7 / ST)               # (past the borders the front runs on, so it always meets them)
@@ -117,7 +118,7 @@ def years1915():
     return G, dict(Tin=smooth(T, 9), inside=inside, part=part, Rin=smooth(Ri, 9), Rout=smooth(np.where(np.isfinite(Ro), Ro, np.inf), 9), ing=ing), []
 def held1915(Z, t):
     lim = np.clip(Z['inside'] / 5, -60, 60); c = gf(np.clip(smin(t - Z['Tin'], lim, .8), -8, 8), 5 / ST); au = np.minimum(c, np.clip(Z['part'] / 2, -8, 8)); r = gf(np.clip(smin(smin(t - Z['Rin'], Z['Rout'] - t, .8), np.clip(Z['ing'] / 5, -60, 60), .8), -8, 8), 5 / ST)
-    return [(c, 'Germany', 'Russian Empire'), (au, 'Austria', 'Russian Empire'), (r, 'Russia', 'Austria')]
+    return [(c, 'Germany', EMPIRE), (au, 'Austria', EMPIRE), (r, 'Russia', 'Austria')]
 def sd(m): return (edt(m) - edt(~m)) * ST                              # km inside (above 0) or outside a shape
 def years1939():
     G = Grid(13.8, 47.6, 29.2, 56.2, 'west'); PL = land(G, '1939-08-30', 'Poland'); SU = land(G, '1939-10-07', 'Soviet') | (PL & land(G, '1939-10-07', 'Lithuania'));   # (Vilna and the land round it: taken by the Soviets on 18-19 September, given to Lithuania in October)

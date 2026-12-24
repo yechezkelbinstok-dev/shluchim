@@ -54,6 +54,8 @@ def gem(n):
 MO = 'January February March April May June July August September October November December'.split()
 PLACE = {'Teveria': (35.541, 32.7885)}                                 # where the old film had a town's dot off the town
 THROUGH = {'mitteler_rebbe': {7: (8, 31.89, 51.05), 1: (8, 31.89, 51.05)}}   # Homel - Haditch and Haditch - Shklov go through Niezhin itself
+# a flight by way of the places where the plane came down for fuel: a moment at each (leg: places; the owner, note 91)
+FLY = {'paris': {0: [('Gander', -54.57, 48.94), ('Shannon', -8.92, 52.70)]}}
 FRONTS = {'alter_rebbe': ['1812'], 'rashab': ['1915'], 'poland': ['1939'], 'france': ['1940']}
 PARTS = 'alter_rebbe mitteler_rebbe tzemach_tzedek maharash rashab frierdiker_rebbe rr1930 poland france chicago paris'.split()   # the pieces in order
 NONAME = {'Brindisi', 'Le Havre'}                                      # only where he changed ships: no name (the owner)
@@ -97,6 +99,7 @@ class Film:
         for x, y, n, r in [*(C.get('towns_add') or []), *s.M['towns']]:
             n = ren.get(n, n)
             if n not in seen and n not in NONAME: seen.add(n); s.T.append((n, *km([x, y])[0], tier.get(n, 'town' if n in ('Vilna', 'Warsaw', 'Kiev') else 'town'), r))
+        s.T += [(n, *np.array(pc.ll2(lo, la, area), float).ravel(), 'town', 6) for v in FLY.get(clip, {}).values() for n, lo, la in v if n not in seen]
         if area == 'west': s.T += [(n, *pc.ll2(lo, la, area), 'town', 6) for n, lo, la in YISROEL if n not in seen]
         s.before()
         s.rides(); s.pace()
@@ -120,6 +123,9 @@ class Film:
         for k, (back, lo, la) in THROUGH.get(s.clip, {}).items():        # (a ride the old roads took past a town: into it, and on by the very road of the ride that starts or ends there)
             leg = lambda j: s.path[(s.pd >= G[j]['d0'] - 1e-6) & (s.pd <= G[j]['d1'] + 1e-6)]; P, B = leg(k), leg(back); t = np.array(pc.ll2(lo, la, s.area), float).ravel(); B = B[::-1] if np.hypot(*(B[-1] - t)) < np.hypot(*(B[0] - t)) else B; turn = np.hypot(*(P[0] - B[-1])) < np.hypot(*(P[-1] - B[-1])); P = P[::-1] if turn else P
             r = np.hypot(*(P - t).T); n = int(r.argmin()); i = n - int(np.argmax(r[:n + 1][::-1] > 9)); u = np.linspace(0, 1, 14)[1:-1, None]; e = B[0] - P[i]; c = P[i] + (P[i] - P[i - 1]) / max(1e-6, np.hypot(*(P[i] - P[i - 1]))) * np.hypot(*e) * .45; P = np.vstack([P[:i + 1], (1 - u) ** 2 * P[i] + 2 * u * (1 - u) * c + u * u * B[0], B]); R[k] = P[::-1] if turn else P
+        for k, v in FLY.get(s.clip, {}).items():
+            from pyproj import Geod; g = Geod(ellps='WGS84'); inv = pc.tr(s.area)[1]; m = (s.pd >= G[k]['d0'] - 1e-6) & (s.pd <= G[k]['d1'] + 1e-6); e = s.path[m]; q = [inv.transform(x * 1000, -y * 1000) for x, y in (e[0], e[-1])]; q = [q[0], *[(lo, la) for _, lo, la in v], q[1]]
+            P = np.array([x for a, b in zip(q, q[1:]) for x in [a, *g.npts(*a, *b, 120)]] + [q[-1]]); R[k] = np.stack(pc.ll2(P[:, 0], P[:, 1], s.area), 1)
         s.new = sorted(R); path, pd = [], []
         for k, g in enumerate(G):
             m = (s.pd >= g['d0'] - 1e-6) & (s.pd <= g['d1'] + 1e-6); old = s.path[m]; od = s.pd[m]
@@ -147,7 +153,7 @@ class Film:
     def pace(s):
         """the clip's own time stretched where he or the camera goes faster than the one pace of the film, and nowhere else: everything (camera, dates, captions) stretches with it"""
         n = len(s.date); keep = cues.before(s, n); at_ = np.array([s.at_d(d)[0] for d in s.dist]) if len(s.pd) > 1 else np.repeat(s.path[:1], n, 0); sc = s.sc; v = np.hypot(*np.diff(at_, axis=0).T) * sc[1:] * 60
-        sea = np.zeros(n - 1, bool)
+        sea = np.zeros(n - 1, bool); G_ = s.C['legs']
         for g in s.C['legs']:
             if g['mode'] in ('sea', 'air'): sea |= (s.dist[1:] > g['d0']) & (s.dist[1:] <= g['d1'])
         cam = np.hypot(*np.diff(s.ck, axis=0).T) * sc[1:] * 60 + np.abs(np.diff(np.log(sc))) * 60 * 420
@@ -158,7 +164,10 @@ class Film:
                 a, b = int(g['fa']), int(min(g['fb'], n - 1))
                 if b > a + 1 and a >= 0:                             # (only while he is on the picture)
                     t = (np.arange(a, b) - g['fa']) / (g['fb'] - g['fa']); u = g['cum'][-1] * t * t * (3 - 2 * t); p = np.stack([np.interp(u, g['cum'], g['pts'][:, i]) for i in (0, 1)], 1); see = (np.abs(p - s.ck[a:b]) * sc[a:b, None] < [1040, 640]).all(1); x[a:b] = np.maximum(x[a:b], see * g['cum'][-1] * 6 * t * (1 - t) / (g['fb'] - g['fa']) * 60 * sc[a:b] / s.PACE)
-        x = gf(mx(x, 9), 7, mode='nearest'); dt = (1 + x ** 6) ** (1 / 6) * keep[1:]; s.stretch = dt; T = np.r_[0, np.cumsum(dt)]; m = int(round(T[-1])) + 1; f = np.interp(np.linspace(0, T[-1], m), T, np.arange(n)); s.f_old = f
+        x = gf(mx(x, 9), 7, mode='nearest'); dt = (1 + x ** 6) ** (1 / 6) * keep[1:]
+        for k, w in FLY.get(s.clip, {}).items():                       # (down and up again: the dot slows to a halt for a moment and goes on)
+            for _, lo, la in w: r = np.hypot(*(at_ - np.array(pc.ll2(lo, la, s.area), float).ravel()).T) * sc; q = np.clip(r[1:] / 34, 0, 1); on = (s.dist[1:] > G_[k]['d0']) & (s.dist[1:] < G_[k]['d1']); dt = dt / np.where(on, .03 + .97 * q * q * (3 - 2 * q), 1)
+        s.stretch = dt; T = np.r_[0, np.cumsum(dt)]; m = int(round(T[-1])) + 1; f = np.interp(np.linspace(0, T[-1], m), T, np.arange(n)); s.f_old = f
         for k in ('cam', 'ck'): a = getattr(s, k); setattr(s, k, np.stack([np.interp(f, np.arange(n), a[:, i]) for i in range(a.shape[1])], 1))
         s.sc = np.exp(np.interp(f, np.arange(n), np.log(sc))); s.dist = np.interp(f, np.arange(n), s.dist)
         # (the old camera's path was written down to a hundredth of its map's pixel: close in, the whole picture hopped a third of a pixel at a time instead of gliding)
