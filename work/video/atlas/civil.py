@@ -96,6 +96,9 @@ CAMP = [
  dict(who='White', area=WRAN, y=1920, at='Perekop 06-07|Melitopol 06-12|Berdyansk 07-02|Aleksandrovsk 09-19|Mariupol 09-28|Simferopol 05-01|Kerch 05-01', frm=()),
  dict(who='Red', area=TAUR, y=1920, at='Mariupol 10-08|Aleksandrovsk 10-24|Berdyansk 10-20|Melitopol 10-30|Perekop 11-09|Simferopol 11-13|Feodosia 11-14|Sevastopol 11-15|Kerch 11-16'),
 ]
+# Posen and the strip to the sea were Germany's until long after 11 November 1918: Posen rose on 27 December 1918, and the line of Trier (16 February 1919) left the Poles what they held, but not Bromberg, Lissa or Rawitsch; those and the strip to the sea went over with the treaty, 10 January 1920.
+TRIER = P('18.75,52.70 18.55,52.83 18.30,52.93 18.12,53.00 17.95,53.02 17.74,53.05 17.49,53.03 17.09,53.01 16.92,52.95 16.56,52.94 16.20,52.88 15.60,52.75 15.40,52.30 15.60,52.10 16.15,51.98 16.57,51.90 16.86,51.66 17.15,51.60 17.44,51.62 17.62,51.52 17.86,51.38 18.10,51.25 18.70,51.20 19.2,52.0')
+WEST = [('1918-12-29', '1919-01-14'), ('1919-12-04', '1920-01-07')]      # Posen; the rest (the treaty's day is 10 January 1920, when the map's own Germany lets go of it: these days are the second of film in which it does, so no land is left without a colour)
 WHO = ['Germany', 'Austria', 'Ukraine', 'Romania', 'White', 'Poland', 'Lithuania', 'Latvia', 'Estonia']                  # drawn in this order; who takes land is above who loses it
 TINT = {'Germany': '#a9bfe6', 'Austria': '#ecd08a', 'Ukraine': '#ecc9a0', 'Romania': co.COL['Romania'], 'White': '#fbfaf5', 'Poland': co.COL['Poland'], 'Lithuania': co.COL['Lithuania'], 'Latvia': co.COL['Latvia'], 'Estonia': co.COL['Estonia']}
 STATE = ('Romania', 'Poland', 'Lithuania', 'Latvia', 'Estonia')         # a country: with its own colour, its real border as its edge, and the old borders inside it gone
@@ -165,6 +168,10 @@ class Front:
         if key not in s.w_:                                             # (Austria held the Khotin district, the north end of Bessarabia, to November 1918)
             import shapely; who = who.split()[0]; g = lambda n, d: shapely.unary_union([shapely.make_valid(shapely.Polygon(p[0], p[1:])) for q in polys(n, d) for p in q]); A = [('Soviet', s.on)] if who in ('Germany', 'Austria', 'White') else [('Soviet', s.on), ('Poland', '1921-04-10')] if who in ('Poland', 'Ukraine') else [(who, '1921-04-10')] if who not in ('Red', 'Bessarabia') else [('Poland', '1921-04-10')]
             B = g('Romania', '1918-11-12') if who not in ('Lithuania', 'Latvia', 'Estonia') else None      # (Bessarabia: Romania's from 1918)
+            if key in ('Poland 0', 'Poland 1'):                            # (Poland before Posen, and before the strip to the sea)
+                w = g('Germany', '1918-11-20'); T = np.stack(pc.ll2(*np.array(TRIER).T, 'east'), 1)
+                for _ in range(4): T = np.stack([T * .75 + np.roll(T, -1, 0) * .25, T * .25 + np.roll(T, -1, 0) * .75], 1).reshape(-1, 2)
+                w = w if key[-1] == '0' else w.difference(shapely.Polygon(T)); u = shapely.unary_union([g('Soviet', s.on), g('Poland', '1921-04-10')]); u = u.difference(B).buffer(.6).buffer(-.6).difference(w); u = u.buffer(-1.5).buffer(1.5); s.w_[key] = at.path([[np.asarray(r.coords) for r in (p.exterior, *p.interiors)] for p in getattr(u, 'geoms', [u]) if p.geom_type == 'Polygon' and p.area > 60]); return s.w_[key]
             u = B.intersection(g('Soviet', s.on)) if who == 'Bessarabia' else shapely.unary_union([g(*a) for a in A]) if who != 'Romania' else shapely.unary_union([g(who, s.on), B.intersection(g('Soviet', s.on))]); u = u.buffer(.6).buffer(-.6) if len(A) > 1 or who == 'Romania' else u; u = u.difference(B.difference(shapely.Polygon(np.stack(pc.ll2(np.array([25.5, 28.2, 28.2, 25.5]), np.array([49., 49., 47.9, 47.9]), 'east'), 1))) if key == 'Austria' else B) if B is not None and who not in ('Romania', 'Bessarabia') else u; s.w_[key] = at.path([[np.asarray(r.coords) for r in (p.exterior, *p.interiors)] for p in getattr(u, 'geoms', [u]) if p.geom_type == 'Polygon'])
         return s.w_[key]
     def galicia(s):
@@ -185,6 +192,10 @@ class Front:
             if w not in H or w == 'Romania' and t >= day('1918-12-15'): continue    # (by then the map's own borders have Bessarabia: they come in on 12 November, under this, so nothing flickers)
             p = skia.Path(); p.setFillType(skia.PathFillType.kEvenOdd); R = H[w]
             for r in R: p.addPoly([skia.Point(float(x), float(y)) for x, y in r], True)
+            if R and w == 'Poland' and t < day(WEST[1][1]):             # (the land taken from Germany comes in over the old border, which goes as it does; its front is drawn once)
+                k = [float(np.clip((t - day(x)) / (day(y) - day(x)), 0, 1)) for x, y in WEST]; k = [v * v * (3 - 2 * v) for v in k]; n = 1 if k[0] == 1 else 0; o.append((TINT[w], p, f'Poland {n}', .45, 1, True))
+                if k[n]: o.append((TINT[w], p, 'Poland 1' if n == 0 else 'Poland', .45, k[n], 'land'))
+                continue
             if R: o.append((TINT[w], p, 'Austria late' if w == 'Austria' and t >= day('1918-11-20') else w, .62 if w not in STATE else .45, float(np.clip((day('1918-12-14') - t) / 22, 0, 1)) if w == 'Romania' and t < day('1919-01-01') else 1, (s.land('Bessarabia'),) if w == 'Romania' else w in STATE or w == 'Ukraine'))
         return o
 class Towns(War):
