@@ -40,3 +40,5 @@
 - **Towns put on their real spot.** Novgorod-Seversky was 80 kilometers off, Zaslav 12, Sergiev Posad 9. Liadi was 2 kilometers off, which put it on the wrong side of the border before 1772.
 - **Orel, October 1812.** The Alter Rebbe turned south there, and the line ran up to an empty spot. Orel (it is in the Mitteler Rebbe's letter) now has its dot and name.
 - **Country names and his line.** A few names (Latvia, Lithuania, Belgium, Spain, Czechoslovakia, Austria, Soviet Union) moved a little, so the red line never runs through them.
+- **"Ottoman Moldavia" in 1777.** When Reb Mendel Horodoker turns the Alter Rebbe back at the Ottoman border, the land across the river had no name. Now it has this one, for that trip only.
+- **Sweden and Estonia** have their names when the Frierdiker Rebbe goes that way in March 1940.

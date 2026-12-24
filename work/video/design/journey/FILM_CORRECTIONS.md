@@ -289,3 +289,10 @@ year's borders; 3. the written plan of Part 3; 4. period railroads and roads, an
 - 93-117: Part 3 from scratch, by docs/PART3_PLAN.md; the way from 770 to the Ohel goes by the roads.
 - The empty pan over the ocean in spring 1940 took 15 seconds; now about 8.
 - Small towns' names keep off the T'chum's line.
+- 57, 70 and 87, country names and his line: spots moved so the red line never runs through a country's name (countries.py; tools/noland.py, why.py, tryspot.py). SWEDEN and ESTONIA show on the
+  trip of March 1940; OTTOMAN MOLDAVIA shows at "the Ottoman border" in 1777; RUSSIAN EMPIRE shows in the Mitteler Rebbe's years; UNITED STATES stands at one spot in 1929-47.
+- A town's name off the red line: Haditch and Orel (names.py SET); tools/ontown.py finds others. Orel is on the map as the place where the Alter Rebbe turned south (film.py ALSO).
+- Checks run on every clip before drawing: names_chk.py (names that come, go or jump), edge.py (cut by the picture's edge), ontown.py, online.py (his line through names),
+  missing.py (a country in the picture for six seconds or more with no name), chain.py (joins between clips). All in work/video/atlas/tools/.
+- Borders of 1754 and 1920-39, real rivers for the straight pieces, and towns on their real spots (Novgorod-Seversky, Zaslav, Sergiev Posad, Liadi).
+- Part 3 looked at in stills all the way through (about 390 pictures); Part 1 and Part 2 the same, from the code they are drawn with.
