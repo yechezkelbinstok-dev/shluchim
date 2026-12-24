@@ -86,6 +86,21 @@ WEIGHT = {'Kremenchug': '1812-08-01', 'Shklov': '1772', 'Poltava': '1884', 'Home
 # How near the map has to be (pixels to a kilometer) for a town to have its name: in the wide views only the main towns, the smaller ones close up (the owner, notes 142, 144, 157). His own stops always have theirs.
 NEAR = {**dict.fromkeys('Rudnia|Yanovitch|Velizh|Dokshitz|Disna|Bychov|Zhlobin|Klimovitch|Horodishtch|Shchedrin|Borisov|Dubrovna|Orsha|Kopust|Koretz|Slavita|Anipoli|Slonim|Ponevezh|Rakshik|Starodub|Surazh|Uman|Posen|Breslov|Brody|Kaminetz|Tulchin|Pskov'.split('|'), 1.7),
         **dict.fromkeys('Shklov|Mohilev|Liadi|Polotzk|Slutzk|Pinsk|Grodno|Zhitomir|Berditchev|Tchernigov|Kovno|Bialystok|Orel|Horodok'.split('|'), 1.15)}
+# The sizes, by the year (the owner, notes 166, 170, 183, 203; the list as sent to them is in FILM_CORRECTIONS.md): BIG only the town the Rebbe of the time led from; MID the great communities, and where he lived; the towns of
+# Chabad chassidim ('chabad', WEIGHT above) under those, a little bolder than any other town. town: [(from, look)], in order.
+B, M, S_ = 'hq', 'mid', 'chabad'
+SIZE = {'Mezhibuzh': [('0', B), ('1760-05-21', S_)], 'Mezritch': [('0', 'town'), ('1760-05-21', B), ('1772-12-15', S_)], 'Horodok': [('0', 'town'), ('1772-12-15', B), ('1777-03-01', S_)],
+        'Liozna': [('0', M), ('1778-06-01', B), ('1801-07-24', S_)], 'Liadi': [('0', S_), ('1801-07-24', B), ('1812-12-27', S_)], 'Lubavitch': [('0', S_), ('1813-09-13', B), ('1915-10-24', M)],
+        'Rostov': [('0', S_), ('1915-11-03', B), ('1924-06-05', M)], 'Peterburg': [('0', M)], 'Leningrad': [('0', M), ('1924-06-05', B), ('1927-10-21', M)], 'Riga': [('0', S_), ('1920', M), ('1927-10-21', B), ('1933-08-22', M)],
+        'Warsaw': [('0', M), ('1933-08-22', B), ('1935-07-02', M)], 'Otvotsk': [('0', 'town'), ('1935-07-02', B), ('1939-09-05', S_)], 'New York': [('0', M), ('1940-03-19', B)],
+        'Vitebsk': [('0', M)], 'Vilna': [('0', M)], 'Minsk': [('0', M)], 'Shklov': [('0', M), ('1827-11-28', S_)], 'Moscow': [('0', M)], 'Haditch': [('0', 'town'), ('1812-12-27', M)], 'Niezhin': [('0', 'town'), ('1827-11-28', M)],
+        'Kremenchug': [('0', 'town'), ('1812-08-01', M), ('1813-09-13', S_)], 'Kostroma': [('0', M)], 'Yerushalayim': [('0', M)], 'Chicago': [('0', M)], 'Paris': [('0', M)],
+        'Polotzk': [('0', S_)], 'Nevel': [('0', S_)], 'Dokshitz': [('0', S_)], 'Yanovitch': [('0', S_)], 'Disna': [('0', S_)], 'Dubrovna': [('0', S_)], 'Shchedrin': [('0', S_)], 'Rakshik': [('0', S_)], 'Rudnia': [('0', S_)], 'Zhlobin': [('0', S_)], 'Bychov': [('0', S_)], 'Klimovitch': [('0', S_)],
+        'Chevron': [('0', S_)], 'Tzfas': [('0', S_)], 'Teveria': [('0', S_)]}
+SIZE |= {k: [('0', 'town'), (v, S_)] for k, v in WEIGHT.items() if k not in SIZE}
+def look(n, day):
+    """how big a town's name is on a day"""
+    return [v for d, v in SIZE.get(n, [('0', 'town')]) if d <= day][-1]
 ONLY = {k: v[:-1] for k, v in YEARS.items()}
 if __name__ == '__main__':
     for k, v in ONLY.items(): assert len(v) % 2 == 0 and all(a < b for a, b in zip(v, v[1:])), k

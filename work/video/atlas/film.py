@@ -338,7 +338,7 @@ class Film:
         s.state(day, sc); n = next(k for a, b, k in s.S if a <= day < b); p = skia.Path(); lod = at.level(s.area, sc)
         if ('path', name, n, lod) not in s._own: [p.addPath(at.path(g)) for q in ((name,) if isinstance(name, str) else name) for g in s._own[n, lod][q]]; s._own['path', name, n, lod] = p
         return s._own['path', name, n, lod]
-    ST = {'hq': ('s', 36, 7, .98), 'place': ('s', 31, 5.6, .97), 'mid': ('s', 28, 4.8, .95), 'chabad': ('m', 26, 4.2, .9), 'town': ('r', 24, 3.4, .82)}; GAP = {'hq': 7.6, 'place': 7.1, 'mid': 7, 'chabad': 6.7, 'town': 6.4}; STEP = 6
+    ST = {'hq': ('s', 36, 7, .98), 'place': ('s', 31, 5.6, .97), 'mid': ('s', 29, 5, .96), 'chabad': ('m', 26, 4.2, .9), 'town': ('r', 23.5, 3.4, .82)}; GAP = {'hq': 7.6, 'place': 7.1, 'mid': 7, 'chabad': 6.7, 'town': 6.4}; STEP = 6
     def view(s, f):
         sc = s.sc[f]; r = s.cam[f, 3]; cx, cy = s.ck[f]; a, b = math.cos(r) * sc, math.sin(r) * sc; return lambda P: np.stack([960 + a * (P[..., 0] - cx) - b * (P[..., 1] - cy), 540 + b * (P[..., 0] - cx) + a * (P[..., 1] - cy)], -1)
     def caps(s, cap):                                                  # a caption's lines, as even as they come, never over 1560 px
