@@ -124,6 +124,8 @@ def plan(F, carry=None):
             on = int(see[x:y].sum())
             if on * STEP < (150 if born or dies else 240 if sx or sy else 40): continue
             o.append((x, y, sx, sy, on))
+        for p, q in list(zip(o, o[1:])):                               # (up for a few seconds, off for one, and back: then it only comes the second time)
+            if q[0] - p[1] < 240 / STEP: d = min(p, q, key=lambda w: w[1] - w[0]); o = [w for w in o if w is not d or (d[1] - d[0]) * STEP >= 420 or (a == 0 and d[0] == 0)]
         return o
     F.P, F.PC = {}, {}; carry = carry or {}
     # ---- every stretch of every town on or near the picture
