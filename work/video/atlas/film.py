@@ -407,8 +407,8 @@ class Film:
                 if a > .01 and g['fb'] > g['fa']: L.append((np.vstack([g['pts'][:i], at_]), a))
             o.append((at_, L, q.get('col'), ((1 - ease((f - q['f1']) / q['fade'])) if q.get('fade') and f >= q['f1'] else 1) * (ease((f - q['f0']) / 30) if q['f0'] > 1 and not q.get('on') else 1), bool(q.get('nodot'))))
         return o
-    def state(s, day, sc):                                             # who holds what on a day (prep_states.py), at the level of detail for this scale
-        n = next((k for a, b, k in s.S if a <= day < b), None); lod = at.level(s.area, sc)
+    def state(s, day, sc, lod=None):                                             # who holds what on a day (prep_states.py), at the level of detail for this scale
+        n = next((k for a, b, k in s.S if a <= day < b), None); lod = lod or at.level(s.area, sc)
         if (n, lod) not in s._st:
             o = pickle.load(open(f'{at.D}/{s.area}/states/{n}.pkl', 'rb')); s._own[n, lod] = {}; [s._own[n, lod].setdefault(co.GROUP.get(k, k), []).append(g) for k, g in o['fills'][lod]]; s._st[n, lod] = ([(co.colour(co.GROUP.get(k, k) if n < '1918-10-30' or k not in co.HABS else k, n), at.path(g), co.GROUP.get(k, k)) for k, g in o['fills'][lod]], at.lpath(o['lines'][lod]))
         return s._st[n, lod]
@@ -421,7 +421,12 @@ class Film:
     def day(s, d):
         if d not in s._day: t = np.datetime64(d, 'ms').astype(np.int64); i = int(np.searchsorted(s.date, t)); s._day[d] = -9999 if i == 0 else i if i < len(s.date) else 10 ** 9
         return s._day[d]
-    def seen(s, day, sc, f): a, b = s.state(day, sc); return [(s.hue(k, c, f), p) for c, p, k in a], b
+    def seen(s, day, sc, f, lod=None): a, b = s.state(day, sc, lod); return [(s.hue(k, c, f), p) for c, p, k in a], b
+    def along(s, day):
+        """the rivers that the borders of a day run on, by class"""
+        n = next((k for a, b, k in s.S if a <= day < b), None)
+        if ('along', n) not in s._own: f = f'{at.D}/{s.area}/along/{n}.pkl'; s._own['along', n] = {k: at.Near(v) for k, v in pickle.load(open(f, 'rb')).items()} if os.path.exists(f) else {}
+        return s._own['along', n]
     def whole(s, name, day, sc):                                       # all of a country's land on a day, as one outline
         s.state(day, sc); n = next(k for a, b, k in s.S if a <= day < b); p = skia.Path(); lod = at.level(s.area, sc)
         if ('path', name, n, lod) not in s._own: [p.addPath(at.path(g)) for q in ((name,) if isinstance(name, str) else name) for g in s._own[n, lod][q]]; s._own['path', name, n, lod] = p
@@ -483,8 +488,9 @@ class Film:
                 q = np.searchsorted([t for t, _ in s.tch], s.date[np.clip(np.arange(f - 40, f + 41, 2), 0, len(s.date) - 1)], 'right') - 1
                 for i, m in zip(*np.unique(q, return_counts=True)):
                     if i < 0 or s.tch[i][1] is None: continue
-                    p = s.tch[i][1][at.level(s.area, sc)]; al = m / len(q); st = lambda a, w: skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, Color=skia.ColorSetARGB(round(255 * a * al), 168, 104, 16), StrokeWidth=w / sc, StrokeJoin=skia.Paint.kRound_Join)
-                    c.save(); c.concat(M); c.clipPath(s.a.lod(s.a.land, sc), skia.ClipOp.kIntersect, True); c.save(); c.clipPath(p, skia.ClipOp.kIntersect, True); c.drawPath(p, st(.10, 34)); c.drawPath(p, st(.12, 18)); c.restore(); c.drawPath(p, st(.8, 2.6)); c.restore()
+                    for l, z in at.levels(s.area, cx, cy, sc):
+                        p = s.tch[i][1][l]; al = m / len(q); st = lambda a, w: skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, Color=skia.ColorSetARGB(round(255 * at.part(a * al, z)), 168, 104, 16), StrokeWidth=w / sc, StrokeJoin=skia.Paint.kRound_Join)
+                        c.save(); c.concat(M); c.clipPath(s.a.land[l], skia.ClipOp.kIntersect, True); c.save(); c.clipPath(p, skia.ClipOp.kIntersect, True); c.drawPath(p, st(.10, 34)); c.drawPath(p, st(.12, 18)); c.restore(); c.drawPath(p, st(.8, 2.6)); c.restore()
             # the way so far (one line for each journey), and the others' ways: first every line's light edge, then the lines, so that nothing breaks where two stretches meet (notes 232, 235)
             tos = lambda P: np.stack([W / 2 + co_ * (P[:, 0] - cx) - si_ * (P[:, 1] - cy), H / 2 + si_ * (P[:, 0] - cx) + co_ * (P[:, 1] - cy)], 1)
             st = lambda c_, w, **k: skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, Color=c_, StrokeWidth=w, StrokeJoin=skia.Paint.kRound_Join, StrokeCap=skia.Paint.kRound_Cap, **k); rgb = lambda h: skia.Color(*[int(v) for v in skia_rgb(h)])
@@ -550,13 +556,13 @@ class Film:
         fr = fr or [(s.hue('Germany', col, f) if col == co.COL['Germany'] else col, p, s.whole(over, x.on, sc), dk, al, False) for x in s.fronts for col, p, over, dk, al in x.at(f)]
         if not hasattr(s, '_hw'):
             from scipy.ndimage import gaussian_filter1d as gf; s._hw = gf(np.where((s.date > np.datetime64('1917-12-10', 'ms').astype(np.int64)) & (s.date < np.datetime64('1920-12-31', 'ms').astype(np.int64)), 60., 24.), 40)    # (slower in the Civil War, where so many change at once; note 150)
-        q = s.date[np.clip(np.round(f + np.linspace(-1, 1, 25) * s._hw[f]).astype(int), 0, len(s.date) - 1)]; n, k = np.unique(np.searchsorted(s.S0, q, 'right') - 1, return_counts=True); mix = [(m / 25, *s.seen(s.S[max(0, i)][0], sc, f)) for i, m in zip(n, k)]   # (when borders change, the old give way to the new over most of a second)
+        q = s.date[np.clip(np.round(f + np.linspace(-1, 1, 25) * s._hw[f]).astype(int), 0, len(s.date) - 1)]; n, k = np.unique(np.searchsorted(s.S0, q, 'right') - 1, return_counts=True); LV = at.levels(s.area, cx, cy, sc); mix = [(m / 25 * w, *s.seen(s.S[max(0, i)][0], sc, f, l)) for i, m in zip(n, k) for l, w in LV]; al_ = [(min(1, m / 12), s.along(s.S[max(0, i)][0])) for i, m in zip(n, k)]   # (when borders change, the old give way to the new over most of a second)
         for p in s.push:
             q = p.at(f)
-            if q: return s.a.frame(lo, la, sc, (), None, rot, W, H, over, fronts=fr, mix=[(1, *s.seen(p.old, sc, f))], push=(q, *s.seen(p.new, sc, f)))[0]
-            if f >= p.f0 - 26 and f < p.f0: mix = [(1, *s.seen(p.old, sc, f))]
-            elif p.f0 + PUSH_N <= f < p.f0 + PUSH_N + 26: mix = [(1, *s.seen(p.new, sc, f))]
-        return s.a.frame(lo, la, sc, (), None, rot, W, H, over, fronts=fr, mix=mix)[0]
+            if q: return s.a.frame(lo, la, sc, (), None, rot, W, H, over, fronts=fr, mix=[(1, *s.seen(p.old, sc, f))], push=(q, *s.seen(p.new, sc, f)), along=[(1 - ease(2 * (f - p.f0) / PUSH_N - 1), s.along(p.old)), (ease(2 * (f - p.f0) / PUSH_N), s.along(p.new))])[0]
+            if f >= p.f0 - 26 and f < p.f0: mix = [(w, *s.seen(p.old, sc, f, l)) for l, w in LV]; al_ = [(1., s.along(p.old))]
+            elif p.f0 + PUSH_N <= f < p.f0 + PUSH_N + 26: mix = [(w, *s.seen(p.new, sc, f, l)) for l, w in LV]; al_ = [(1., s.along(p.new))]
+        return s.a.frame(lo, la, sc, (), None, rot, W, H, over, fronts=fr, mix=mix, along=al_)[0]
 if __name__ == '__main__':
     import time; t = time.time(); F = Film(sys.argv[1]); print('ready', round(time.time() - t, 1), flush=True)
     for f, o in zip(sys.argv[2::2], sys.argv[3::2]): t = time.time(); cv2.imwrite(o, F.draw(int(f))); print(f, round(time.time() - t, 2), flush=True)

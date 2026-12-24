@@ -10,13 +10,13 @@ def path(polys):
     for q in polys:
         for r in q: p.addPoly([skia.Point(float(a), float(b)) for a, b in r], True)
     return p
-def bysize(polys):
-    """lakes by size (each class twice as big, km2): the small ones come in as the camera nears, so that a wide picture has no crumbs on it"""
+def bysize(polys, size):
+    """lakes and islands by size (each class twice as big, km2; prep.py sizes: one size for all the levels): the small ones come in as the camera nears, so that a wide picture has no crumbs on it, and none comes at once"""
     o = {}
-    for q in polys:
-        r = np.asarray(q[0], float); x, y = r[:, 0], r[:, 1]; a = abs(float(np.dot(x, np.roll(y, 1)) - np.dot(y, np.roll(x, 1)))) / 2; l = float(np.hypot(*np.diff(np.vstack([r, r[:1]]), axis=0).T).sum()); a *= min(1, max(.25, 12 * a / max(1e-9, l * l) * 3))   # (a thread of a lake counts for less)
-        o.setdefault(int(math.floor(math.log2(max(a, 1e-4)))), []).append(q)
-    return {k: Near(v, True) for k, v in sorted(o.items())}
+    for q, a in zip(polys, size): o.setdefault(int(math.floor(math.log2(max(float(a), 1e-4)))), []).append(q)
+    return dict(sorted(o.items()))
+def grow(k, sc, a, b): return min(1., max(0., (2. ** k * sc * sc - a) / b))      # how much of a lake or island of a class is there: from a square px to a + b
+def part(a, w): return 1 - (1 - a) ** w                                          # a line drawn twice over, at two levels: each one's strength, so that both together have the strength a
 def lpath(lines):
     p = skia.Path()
     for l in lines: p.addPoly([skia.Point(float(a), float(b)) for a, b in l], False)
@@ -41,6 +41,14 @@ def wide(area, cx, cy, sc):
     """does the picture run out of the box where the map is drawn at its finest (km, px a km)? Then the level before it is used"""
     b = [v[1] for v in pc.LOD[area].values() if isinstance(v, tuple)]; r = 1110 / sc; OUT[0] = False
     if b: (x0, x1), (y0, y1) = pc.ll2(np.array(b[0][::2], float), np.array(b[0][1::2], float), area); OUT[0] = bool(cx - r < x0 or cx + r > x1 or cy - r < y1 or cy + r > y0)
+def levels(area, cx, cy, sc):
+    """the levels of detail a picture is drawn at, and how much of each: the finer comes in over a stretch of the zoom, never at once (notes 195, 197)"""
+    ez = lambda u: (lambda u: u * u * (3 - 2 * u))(min(1., max(0., u))); A = pc.LOD[area]; ks = sorted(k for k, v in A.items() if not isinstance(v, tuple)); i = next((i for i, k in enumerate(ks) if k >= sc * .98), len(ks) - 1); w = ez((sc / ks[i] - .84) / .14); n = ks[i + 1] if i + 1 < len(ks) else None
+    if n is None and w > 0:
+        for k, v in A.items():
+            if isinstance(v, tuple): b = v[1]; (x0, x1), (y0, y1) = pc.ll2(np.array(b[::2], float), np.array(b[1::2], float), area); r = 1110 / sc; n = k; w *= ez(min(cx - r - x0, x1 - cx - r, cy - r - y1, y0 - cy - r) * sc / 200)
+    return [(ks[i], 1.)] if n is None or w < .004 else [(n, 1.)] if w > .996 else [(ks[i], 1 - w), (n, w)]
+def most(lv): return max(lv, key=lambda v: v[1])[0]
 def level(area, sc): ks = sorted(k for k, v in pc.LOD[area].items() if not (OUT[0] and isinstance(v, tuple))); return next((k for k in ks if k >= sc * 0.98), ks[-1])
 import numba as nb
 @nb.njit(cache=True)
@@ -68,8 +76,10 @@ def _top(o, v, r):                                                     # the lin
 class Atlas:
     def __init__(s, area='east'):
         pc.AREA = area; s.area = area; s.J = {int(k): v for k, v in json.load(open(f'{D}/shade/shade.json')).items()}; s.M = {(z, q[0]): np.load(f'{D}/shade/{q[0]}_{z}.npy', mmap_mode='r') for z, v in s.J.items() for q in v}
-        q = pickle.load(open(f'{D}/{area}/land.pkl', 'rb')); s.land = {k: path(v) for k, v in q.items()}; s.coast = {k: Near([np.vstack([r, r[:1]]) for g in v for r in g if len(r) > 1]) for k, v in q.items()}
-        f = f'{D}/{area}/lakes.pkl'; s.lakes = {k: bysize(v) for k, v in pickle.load(open(f, 'rb')).items()} if os.path.exists(f) else None
+        q = pickle.load(open(f'{D}/{area}/land.pkl', 'rb')); z = lambda n: pickle.load(open(f'{D}/{area}/{n}_size.pkl', 'rb')); Z = z('land'); s.land = {k: path(v) for k, v in q.items()}; s.main, s.isles, s.coast = {}, {}, {}; edge = lambda v: Near([np.vstack([r, r[:1]]) for g in v for r in g if len(r) > 1])
+        for k, v in q.items():                                         # (the land that is always there as one shape, and the small islands by size)
+            lo = max([.2] + [.84 * j for j in q if j < k]); o = bysize(v, Z[k]); big = [g for c, u in o.items() if grow(c, lo, 5, 9) >= 1 for g in u]; s.main[k] = path(big); s.coast[k] = edge(big); s.isles[k] = {c: (Near(u, True), edge(u)) for c, u in o.items() if grow(c, lo, 5, 9) < 1}
+        f = f'{D}/{area}/lakes.pkl'; s.lakes = (lambda Z: {k: {c: Near(u, True) for c, u in bysize(v, Z[k]).items()} for k, v in pickle.load(open(f, 'rb')).items()})(z('lakes')) if os.path.exists(f) else None
         s.rivers = {k: Near(v) for k, v in pickle.load(open(f'{D}/{area}/rivers.pkl', 'rb')).items()}
         f = f'{D}/colour.npy'
         if not os.path.exists(f):                                     # Natural Earth II's land colour as a soft field, its water and relief taken out
@@ -78,7 +88,6 @@ class Atlas:
             B = lambda x, k: cv2.GaussianBlur(x, (0, 0), k); small = B(C * a[..., None], 4) / np.maximum(B(a, 4), 1e-3)[..., None]; big = B(C * a[..., None], 30) / np.maximum(B(a, 30), 1e-3)[..., None]
             k = np.clip(B(a, 4) * 3, 0, 1)[..., None]; np.save(f, ((small * k + big * (1 - k)) * 255).astype(np.uint8))
         s.C = np.load(f)
-    def lod(s, X, sc): ks = sorted(k for k in X if not (OUT[0] and isinstance(pc.LOD[s.area].get(k), tuple))); return X[next((k for k in ks if k >= sc * 0.98), ks[-1])]
     def ground(s, W, H, cx, cy, sc, rot, land=None):                   # (land: only where there is any is the relief worked out)
         blocks = [(slice(y, min(H, y + 135)), slice(x, min(W, x + 160))) for y in range(0, H, 135) for x in range(0, W, 160) if land is None or land[y:y + 135, x:x + 160].any()]
         st = 8; gx, gy = np.meshgrid(np.arange(0, W + st, st, np.float64), np.arange(0, H + st, st, np.float64)); u, v = (gx - W / 2) / sc, (gy - H / 2) / sc; c, n = math.cos(rot), math.sin(rot)
@@ -103,10 +112,10 @@ class Atlas:
         m = 1 + (m - 1) * float(np.interp(want, [5.3, 8.2], [0.58, 1.0]))   # (high mountains calmer from afar, so the names on them read)
         k = s.C.shape[1] / 360; cs = cv2.remap(s.C, np.float32((lo + 180) * k - .5), np.float32((90 - la) * k - .5), cv2.INTER_LINEAR); cs = cv2.warpAffine(cs, np.float32([[st, 0, 0], [0, st, 0]]), (W, H), flags=cv2.INTER_LINEAR)
         o = np.empty((H, W, 3), np.float32); _tint(cs, m.astype(np.float32), o); return o
-    def frame(s, lon, lat, sc, fills=(), lines=None, rot=0, W=1920, H=1080, over=None, SS=1, fronts=(), mix=None, push=None):
-        cx, cy = pc.ll2(lon, lat, s.area); K = s.__dict__.get('_view'); same = K is not None and K['at'][4:] == (W, H, OUT[0]) and math.hypot(cx - K['at'][0], cy - K['at'][1]) * sc < .01 and abs(sc / K['at'][2] - 1) * 960 < .01 and abs(rot - K['at'][3]) * 1100 < .01
+    def frame(s, lon, lat, sc, fills=(), lines=None, rot=0, W=1920, H=1080, over=None, SS=1, fronts=(), mix=None, push=None, along=()):      # (along: the rivers the borders run on, (strength, {class of river: lines}))
+        cx, cy = pc.ll2(lon, lat, s.area); K = s.__dict__.get('_view'); same = K is not None and K['at'][4:] == (W, H) and math.hypot(cx - K['at'][0], cy - K['at'][1]) * sc < .01 and abs(sc / K['at'][2] - 1) * 960 < .01 and abs(rot - K['at'][3]) * 1100 < .01
         if same: cx, cy, sc, rot = K['at'][:4]                          # (the camera is still: the map under the names is kept from the frame before)
-        else: K = s._view = {'at': (cx, cy, sc, rot, W, H, OUT[0])}
+        else: K = s._view = {'at': (cx, cy, sc, rot, W, H)}
         M = skia.Matrix(); M.setTranslate(-cx, -cy); M.postRotate(math.degrees(rot)); M.postScale(sc, sc); M.postTranslate(W / 2, H / 2)
         def finish(o, f, c):
             if over: over(c, M, sc)
@@ -115,8 +124,10 @@ class Atlas:
         if whose is not None and K.get('whose') == whose: f = skia.Surface.MakeRasterN32Premul(W, H); c = f.getCanvas(); c.drawImage(K['img'], 0, 0, skia.SamplingOptions(), skia.Paint(BlendMode=skia.BlendMode.kSrc)); c.concat(M); return finish(K['o'], f, c)
         def mask(draw):
             f = skia.Surface.MakeRaster(skia.ImageInfo.Make(W, H, skia.kAlpha_8_ColorType, skia.kPremul_AlphaType)); c = f.getCanvas(); c.clear(0); c.concat(M); draw(c); return np.frombuffer(f.makeImageSnapshot().tobytes(), np.uint8).reshape(H, -1)[:, :W].astype(np.float32) / 255
-        lp = s.lod(s.land, sc); r = 1115 / sc; kp = [(p(cx, cy, r), v) for k, p in s.lod(s.lakes, sc).items() for v in [min(1, max(0, (2. ** k * sc * sc - 26) / 26))] if v > .02] if s.lakes else []; P = skia.Paint(AntiAlias=True, Color=0xFF000000)
-        a = K['a'] if same else mask(lambda c: (c.drawPath(lp, P), [c.drawPath(p, skia.Paint(AntiAlias=True, BlendMode=skia.BlendMode.kDstOut, Color=skia.ColorSetARGB(round(255 * v), 0, 0, 0))) for p, v in kp]))
+        LV = levels(s.area, cx, cy, sc); lp = s.land[most(LV)]; r = 1115 / sc; kp = {l: [(p(cx, cy, r), v) for k, p in s.lakes[l].items() for v in [grow(k, sc, 26, 26)] if v > .02] if s.lakes else [] for l, _ in LV}; isl = {l: [(p(cx, cy, r), e, v) for k, (p, e) in s.isles[l].items() for v in [grow(k, sc, 5, 9)] if v > .02] for l, _ in LV}
+        black = lambda v, m=skia.BlendMode.kSrcOver: skia.Paint(AntiAlias=True, BlendMode=m, Color=skia.ColorSetARGB(round(255 * v), 0, 0, 0))
+        def ground(l): return mask(lambda c: (c.drawPath(s.main[l], black(1)), [c.drawPath(p, black(v)) for p, _, v in isl[l]], [c.drawPath(p, black(v, skia.BlendMode.kDstOut)) for p, v in kp[l]]))
+        a = K['a'] if same else ground(LV[0][0]) if len(LV) == 1 else sum(np.float32(w) * ground(l) for l, w in LV)
         G = K['G'] if same else K.setdefault('G', s.ground(W, H, cx, cy, sc, rot, a))
         T = []                                                           # (mix: more than one day's borders at once, one giving way to the next)
         for w, fi, _ in mix:
@@ -135,13 +146,16 @@ class Atlas:
         else: q = cv2.resize(a, (W // 4, H // 4), interpolation=cv2.INTER_AREA); near = np.clip(sum(cv2.GaussianBlur(q, (0, 0), r) * w for r, w in ((3, .5), (9, .55), (20, .5))) * 1.25, 0, 1); near = cv2.resize(near, (W, H), interpolation=cv2.INTER_CUBIC)
         K.update(a=a, near=near); o = np.empty((H, W, 3), np.float32); _lay(G, t, a, near.astype(np.float32), o)
         f = skia.Surface.MakeRasterN32Premul(W, H); c = f.getCanvas(); c.clear(0); c.concat(M); st = lambda col, w: skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, Color=col, StrokeWidth=w / sc, StrokeJoin=skia.Paint.kRound_Join, StrokeCap=skia.Paint.kRound_Cap)
-        c.save(); c.clipPath(lp, skia.ClipOp.kIntersect, True)
+        c.save(); c.clipPath(lp, skia.ClipOp.kIntersect, True); c.saveLayer(None, None); wide_ = lambda k: 0.62 * 2 ** (k * 0.40) * (sc / 2.4) ** 0.45
         for k, p in s.rivers.items():                                 # a river's width by its water; the small ones come in as the camera nears
-            v = 0.62 * 2 ** (k * 0.40) * (sc / 2.4) ** 0.45; al = min(1, max(0, (v - 0.62) / 0.35))
+            v = wide_(k); al = min(1, max(0, (v - 0.62) / 0.35))
             if al > 0.03: c.drawPath(p(cx, cy, r), st(skia.ColorSetARGB(int(215 * al), 70, 114, 148), max(0.7, v)))
-        c.restore()
-        for p, v in kp: c.drawPath(p, skia.Paint(AntiAlias=True, Color=skia.ColorSetARGB(round(255 * v), 168, 194, 209))); c.drawPath(p, st(skia.ColorSetARGB(round(110 * v), 59, 92, 117), 0.9))
-        c.drawPath(s.lod(s.coast, sc)(cx, cy, r), st(skia.ColorSetARGB(150, 59, 92, 117), 1.1))
+        for w, A in along:                                            # (where a border runs on a river only the border is drawn, so that it is one line of one width all along; note 167)
+            for k, p in A.items(): q = st(skia.ColorSetARGB(round(255 * w), 0, 0, 0), max(.7, wide_(k)) + 1.6); q.setBlendMode(skia.BlendMode.kDstOut); q.setStrokeCap(skia.Paint.kButt_Cap); c.drawPath(p(cx, cy, r), q)
+        c.restore(); c.restore()
+        for l, w in LV:
+            for p, v in kp[l]: c.drawPath(p, skia.Paint(AntiAlias=True, Color=skia.ColorSetARGB(round(255 * part(v, w)), 168, 194, 209))); c.drawPath(p, st(skia.ColorSetARGB(round(255 * part(110 / 255 * v, w)), 59, 92, 117), 0.9))
+            for e, v in [(s.coast[l], 1.)] + [(e, v) for _, e, v in isl[l]]: c.drawPath(e(cx, cy, r), st(skia.ColorSetARGB(round(255 * part(150 / 255 * v, w)), 59, 92, 117), 1.1))
         if push:
             ln = st(skia.ColorSetARGB(255, 62, 50, 44), 1.7); c.save(); c.clipPath(lp, skia.ClipOp.kIntersect, True); c.saveLayerAlpha(None, 165); c.drawPath(mix[0][2], ln)
             for p, clip in push[0]:                                     # (the old lines gone and the new ones there in the land taken so far, and a line on its edge)

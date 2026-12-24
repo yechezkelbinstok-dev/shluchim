@@ -1,5 +1,5 @@
 # Vector data for the atlas, projected once to km in the map's projection and kept at four levels of detail (each about a third of a pixel at its scale).
-#   python3 prep.py AREA land | lakes | rivers | sizes      (paths: ATLAS_DATA = the scratch folder)
+#   python3 prep.py AREA land | lakes | rivers | sizes | along      (paths: ATLAS_DATA = the scratch folder)
 import sys, os, json, re, glob, pickle, zipfile, numpy as np, shapefile, shapely
 from shapely.geometry import shape, box, Polygon, LineString, MultiLineString
 from shapely.ops import polygonize, linemerge, unary_union
@@ -133,3 +133,24 @@ elif what == 'sizes':
             if k == f: o[k] = z; continue
             i, j = t.query([p.representative_point() for p in P[k]], predicate='within'); o[k] = np.array([big(g) for g in q[k]]); m = np.zeros(len(P[k])); np.maximum.at(m, i, z[j]); e = np.nonzero(m == 0)[0]; i, j = t.query([P[k][v].buffer(0) for v in e], predicate='intersects'); np.maximum.at(m, e[i], z[j]); g = m > 0; print(n, k, len(o[k]), 'not found again in the finest', int((~g).sum()), 'changed by over half', int((np.abs(np.log2(np.maximum(o[k][g], 1e-9) / m[g])) > .5).sum()), flush=True); o[k][g] = m[g]
         pickle.dump(o, open(f'{OUT}/{n}_size.pkl', 'wb'), 4)
+elif what == 'along':
+    # which rivers the borders of each day run on (note 167): the borders' own points, close together, that lie on a river, as lines by the river's class; prep.py AREA along [again]
+    from scipy.spatial import cKDTree; from multiprocessing import Pool
+    q = pickle.load(open(f'{OUT}/rivers.pkl', 'rb')); near = .4; f = max(k for k in LOD if not isinstance(LOD[k], tuple)); os.makedirs(f'{OUT}/along', exist_ok=True)
+    def dense(l, d): l = np.asarray(l, float); u = np.r_[0, np.cumsum(np.hypot(*np.diff(l, axis=0).T))]; v = np.linspace(0, u[-1], max(2, int(u[-1] / d) + 1)); return np.stack([np.interp(v, u, l[:, 0]), np.interp(v, u, l[:, 1])], 1)
+    L = [(k, dense(l, .3)) for k in q for l in q[k] if len(l) > 1]; T = cKDTree(np.concatenate([l for _, l in L])); K = np.concatenate([np.full(len(l), k) for k, l in L])
+    def one(n):
+        g = f'{OUT}/along/{n}.pkl'
+        if os.path.exists(g) and sys.argv[-1] != 'again': return 0
+        o = {}
+        for l in pickle.load(open(f'{OUT}/states/{n}.pkl', 'rb'))['lines'][f]:
+            if len(l) < 2: continue
+            P = dense(l, .3); d, j = T.query(P, distance_upper_bound=near); on = d < near; on = np.convolve(np.pad(on.astype(float), 3, 'edge'), np.ones(7) / 7, 'valid') > .5; e = np.diff(np.r_[0, on.astype(int), 0])
+            for a, b in zip(np.nonzero(e == 1)[0], np.nonzero(e == -1)[0]):
+                if b - a < 10: continue
+                c = K[j[a:b][d[a:b] < near]]
+                if len(c): Q = P[a:b]; o.setdefault(int(np.bincount(c).max() and np.bincount(c).argmax()), []).append(np.float32(shapely.simplify(LineString(Q), .02).coords))
+        pickle.dump(o, open(g, 'wb'), 4); return sum(len(v) for v in o.values())
+    N = sorted({x[2] for x in json.load(open(f'{OUT}/states/states.json'))})
+    with Pool(int(os.environ.get('JOBS', 3))) as p: R = p.map(one, N, chunksize=2)
+    print(AREA, 'days', len(N), 'stretches of border on rivers', sum(R))
