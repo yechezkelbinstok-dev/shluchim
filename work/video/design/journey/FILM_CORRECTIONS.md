@@ -376,3 +376,19 @@ Found by me in a full pass over Part 3 (61 pictures, start to end), DONE about 1
      - Camp Gan Israel stood at today's Parksville in June 1956 while the Rebbe drove to Ellenville: now Ellenville 1956, Swan Lake 1957, Parksville from about 1967 ("a ten-year stint in Swan Lake", lubavitch.com 23 June 2026; the year of the move itself is not found).
      - two dots right beside 770 (within 250 m) half under its red dot, like the point of a pin: not drawn.
 Posen and the strip to the sea: DONE in the code (16:30 UTC, civil.py WEST, TRIER; atlas.py), for the next round of Parts 1 and 2; the six files the owner has are not changed. Posen comes over at the turn of 1918-19 up to the line of Trier (16 Feb 1919), the rest with the treaty of 10 Jan 1920. To draw again for it: the map of rashab from 1918-11 to 1920-02 (frames about 6850-8000).
+
+## The owner on Part 3's captions (Dec 24, about 16:27 UTC; the list of 35 was sent 16:19 UTC, numbers are of that list)
+164. Their words:
+> Tomchei Tmimim, the first yeshiva the Frierdiker Rebbe founded in America
+> What the hell / This is what would appear in a card... / You fucking weirdo he founds it not just the name of it
+> The 2 is bad as shit as well
+> 3 should be founded by chassidim that maybe / who got out of the Soviet Union. What does that mean? You could say for something Jews, like, I don't know, but the way you're saying it is so weird. Got out of the, like it's a little child reading it.
+> There's no reason to mention the kfar chabad terrorist attack unless you mention it in an oyfen of what the Rebbe did good to respond
+> 11 should only be there if it's with 9 / Gan Yisroel
+> No need to say it's the Rebbe's mother everyone knows that
+> 16 the way you say they go out of New York and this overall that caption is weird
+> 17 I think maybe drop, there were already shluchim there no?
+> 20 you shouldn't have dropped lashon from earlier and emphasizing the simcha and stuff
+> 21 why fomma over 1800. Has over 1800...
+> 30 was it even a milestone tho weren't there shluchim already or no
+     What it means: a caption says what the Rebbe DID (a sentence with a verb), never a name with a label as on a card. "Got out of" is childish. Numbers not named (4-8, 10, 12, 14, 15, 18, 19, 22-29, 31-35) were not objected to; they are not approved in so many words either.
