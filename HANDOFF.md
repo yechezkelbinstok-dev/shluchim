@@ -333,6 +333,16 @@ though obviously if you find new moisdois then of course they get added").
   (Avraham Super), St. Maarten & St. Martin (Moishe Chanowitz, both sides of the island), Turks and Caicos (Shmulik
   Berkowitz), the U.S. Virgin Islands (Asher Federman; his house is listed in `members`, being just off the map's
   coastline). Puerto Rico is Zarchi's own. The rest of the shetach's countries have no house.
+- **Head shluchim's ages (Dec 24, owner: "And add ages of head shluchim"):** `data/head-ages.json` holds 59 heads' birth
+  dates (50 shetach heads, 9 sub-shetach heads): the Hebrew date as the source gives it, the earliest and latest Gregorian
+  date it allows, and the sources. `scripts/build-head-ages.py` makes `web/data/head-ages.json`. The main map's shetach and
+  sub-shetach cards show "Age 86" (Hebrew "בן 86") under the head's name. When the sources give only a year or month, the
+  card says "Age 74 or 75", or "Age about 78" when the range covers three ages. Most dates come from Chabadpedia alone (one
+  source). 12 have a second source that agrees: Cunin, Berel Shemtov, Avremel Shemtov, Biderman, Kot, Oberlander, Lazar,
+  Abergel, Chitrik, Gutnick, Pinchus Feldman and Jacobs. Lipskar's is from a 70th-birthday report only. Not found: the heads
+  with no Chabadpedia article (most US state heads) and the articles with no date (Wineberg, Kaplan, Bruk, Lipskar's,
+  Duchman, Krinsky, Rosenfeld of Zurich, Avtzon, Hartman, Litzman, Feigelstock of Paraguay, Druk, Levertov of Austin, Dubov).
+  Chabadpedia says Yosel Aharonov later formally stepped down from his posts; the map still lists him as Israel's head.
 - **Purple is chinuch only (Dec 24, owner: "Why are non chinuch places in Morocco not blue"; "you have not properly made
   all chinuch places and yeshiva's etc purple").** A place of the history is purple when it is a yeshiva, a school of the
   network or in `CHINUCH` (build-growth.py; flag `e`); a shliach's ring, a mikvah, a community are blue. A listing's dot
