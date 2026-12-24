@@ -11,3 +11,8 @@
 - **1939 and 1940.** Two small pockets of land that held out for a few days (by Kotsk, and in Alsace) are closed together with the land around them, because they looked like holes in the map.
 - **Vichy.** The Germans held it from 19 to 25 June 1940 (from the town's history society); the front now follows that.
 - **Islands passed at sea** (Azores, Madeira, Bermuda) have no name.
+- **The Civil War, 1917 to 1921, is in the film.** It has its own stretch: about 34 seconds in Rostov (1917 to 1920) and about 18 seconds after it (the war with Poland, to 1921). I wrote its captions. The Reds keep Russia's green, the White Army is nearly white. The three days when the Whites took Rostov back (February 20 to 23, 1920) are left out, and so are the armies in the far north, which are off the picture. After the end of the World War in November 1918 the borders in Central Europe change on one day.
+- **Lubavitch and Liadi** get their names before other towns of the same importance, when there isn't room for all.
+- **October 1927.** The Rebbe's ride up to Leningrad is only his dot moving, with no line, so there are never two red lines meeting there.
+- **Eretz Yisroel in 1929** has no country name on the map, because the towns fill all of it.
+- **Part 3:** the plan is in docs/PART3_PLAN.md. In it I left out the menorah by the White House, and put in five things from Hayom Yom.
