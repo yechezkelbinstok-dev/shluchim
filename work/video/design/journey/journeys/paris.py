@@ -97,7 +97,7 @@ JOURNEY = {
   dict(text='He sees his mother for the first time in some twenty years, and stays with her in Paris for about three months',
        **{'from': '1947-03-18T14:00', 'to': '1947-04-15T00:00'}),
   dict(text='In Paris he founds the Beis Rivkah and Beis Sarah schools for girls', **{'from': '1947-04-15T00:00', 'to': '1947-05-25T00:00'}),
-  dict(text='After Shavuos the chassidim make a farewell farbrengen that goes on until morning, and that day he and his mother set out for New York',
+  dict(text='After Shavuos there is a farewell farbrengen that goes on until morning, and that day he and his mother set out for New York',
        **{'from': '1947-05-25T00:00', 'to': '1947-06-09T16:00'}),
   dict(text="At the Frierdiker Rebbe's instruction they go by ship, not by plane", **{'from': '1947-06-09T16:00', 'to': '1947-06-16T09:00'}),
   dict(text='The Rebbe and his mother arrive in New York', **{'from': '1947-06-16T09:00', 'to': '1947-06-18T00:00'}),
