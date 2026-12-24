@@ -250,8 +250,9 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
   doing more maiden name research ... For the last whatever years, it should be very easy. Just from like COL Live".
   What the sites hold: Anash.org's Simchas category (WP API `posts?categories=7`, through Firecrawl since plain fetches
   get 403) has 1,165 posts, Apr 2019 to Nov 2024 only, each "The L'Chaim of [groom] of [place] and [kallah] of [place]".
-  COLlive's L'Chaim category (`categories=46`) has about 4,300 posts, 2010 to now, but only the two surnames in the title
-  and photos (no first names), so it isn't used yet. CrownHeights.info has almost none. A test on 30 random couples
+  COLlive's L'Chaim category (`categories=46`) has 4,650 posts, 2008 to now, with both full names in the `excerpt`
+  field (the `content` field is empty; reading only that, this note first said wrongly "no first names": used Dec 24,
+  above). CrownHeights.info has almost none. A test on 30 random couples
   whose house opened since 2012 found 3 on Anash: most married before 2019.
   Kept: groom's first and last name and the kallah's first name all match a couple on the map (nicknames matched:
   Mushky/Mushka/Mussie, Mendy/Mendel, Yossi/Yosef ...), surname from the post title, and at least one of: her or his
