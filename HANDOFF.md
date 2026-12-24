@@ -5,7 +5,17 @@ Read this whole file before doing anything. It is kept short on purpose: only wh
 
 ## 0. Dec 19 (read first)
 
-### STATE Dec 24, 10:35 UTC (newest; read first)
+### STATE Dec 24, 13:25 UTC (newest; read first)
+The owner's notes run to 157 (FILM_CORRECTIONS.md). They said go on: the Soviet Union in red, Civil War fronts that flow, fewer names in the wide views, then NEW REVIEW COPIES of Parts 1 and 2. Nothing is final until they approve.
+- **How the film is made now (two layers).** The map alone is drawn once and kept in pieces of 500 frames (`layers.py map MAPDIR ...`, or on the owner's Modal account, about $0.40 for everything: `modal_map.py data`, then `modal_map.py map CODEDIR MAPDIR CLIP[:FROM-TO]...`); names, dots, lines and captions go over it (`layers.py top MAPDIR CLIP FROM TO OUT.mp4 4`, about 45 minutes for both parts). A change of a name, a dot or a caption needs only the second. A change of the map: delete the pieces it touches (tools/seen_land.py lists the ones a country is seen in) and draw those again. Kept map: SCRATCH/map (not in the repo; 3.5 GB).
+- **Before a top pass** all clips have to be planned in film order with the final code (each takes over its names from atlas/last/ of the one before), then the checks (tools/allchk.py).
+- **The Civil War:** civil.py (the dates), flow.py (the same evened out over film time -> atlas/fronts/flow_CLIP.pkl, 4 minutes; it has to be run again whenever civil.py or the dates of the clip change, and film.py says so), civil_pace.json (which day on which frame: `flow.py pace`), tools/flowchk.py and tools/frontchk.py (speeds and a sheet).
+- **Town names:** town_years.py: YEARS (docs/TOWN_YEARS.md) and NEAR (how close the map must be for the smaller towns).
+- **Modal** is allowed for the map of Parts 1 and 2 (Dec 24). Its token is only in /root/.modal.toml.
+- **Chabadpedia:** the owner's private copy, repo chabadpedia (tools/lookup.py). Don't copy its text here.
+- **Waiting for the owner:** a yes to dating Part 3's dots again with stricter rules (notes 138, 140); going over Part 3's captions. Part 3 needs after that: scenes for every peulah about one place (139), the legend "Chabad mosdos", the New York small map or not (137), the Yenisei drawn as a lake.
+
+### STATE Dec 24, 10:35 UTC (older)
 **Review copies:** all three parts are drawn (Part 1 53,386 frames, Part 2 35,375, Part 3 22,538; 60 fps) and looked through; what follows is the last round of small faults found while watching them.
 - Part 3 (being drawn again, review3/, code frozen3): marsh islands by New York and coast harbors (world.py base(), prep_world.py SHORE/shore/rims), a name never before its dot, the Rebbe's dot the same as at the
   end of Part 2, Detroit's name goes when Minneapolis comes.
