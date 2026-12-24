@@ -8,13 +8,17 @@ W, H = 1920, 1080; BLUE = (28, 78, 128); PAPER = (251, 249, 244)
 D0 = datetime.date(1970, 1, 1); day = lambda s: (datetime.date.fromisoformat(s) - D0).days; iso = lambda n: (D0 + datetime.timedelta(days=math.floor(n))).isoformat()
 SEVEN, TT, OHEL = (-73.9428, 40.6690), (-73.9545, 40.6776), (-73.7372, 40.6862)       # 770; the yeshiva at Bedford and Dean; the Ohel
 # where the camera stands: lon, lat, px a km of the projection at the equator
-V = {'end2': (-71.2, 40.615, 1.568), 'city': (-73.873, 40.682, 30), 'crown': (-73.9486, 40.6733, 95), 'ohel': (-73.84, 40.68, 42), 'us': (-79.3, 42.35, .74), 'paris': (3.3, 48.3, 1.35), 'ey': (34.93, 31.94, 10.5), 'ey2': (35.12, 32.30, 5.0), 'eywar': (34.4, 30.75, 2.25), 'ma': (-5.6, 32.2, 1.28), 'ma1': (-5.6, 32.9, 1.6),
+V = {'end2': (-71.2, 40.615, 1.568), 'city': (-73.873, 40.682, 30), 'crown': (-73.9486, 40.6733, 95), 'ohel': (-73.84, 40.68, 32), 'us': (-79.3, 42.35, .74), 'paris': (3.3, 48.3, 1.35), 'ey': (34.93, 31.94, 10.5), 'ey2': (35.12, 32.30, 5.0), 'eywar': (34.4, 30.75, 2.25), 'ma': (-5.6, 32.2, 1.28), 'ma1': (-5.6, 32.9, 1.6),
      'world': (10, 31, .0482), 'gi': (-74.05, 41.2, 4.7), 'la': (-118.33, 34.02, 15), 'iran': (-12, 42, .098), 'ussr': (62, 53.5, .135), 'east': (-20, 38, .09)}
-def fly(a, b, n, rho=1.25):
-    """the way from one view to another: out, across and in, at one pace to the eye (van Wijk), starting and ending softly"""
-    x0, y0, s0 = a; x1, y1, s1 = b; w0, w1 = W / s0, W / s1; u1 = math.hypot(x1 - x0, y1 - y0); t = np.linspace(0, 1, n + 1)[1:]; t = t * t * t * (10 - 15 * t + 6 * t * t)
-    if u1 < .02 * min(w0, w1): return [(x0 + (x1 - x0) * v, y0 + (y1 - y0) * v, W / (w0 * (w1 / w0) ** v)) for v in t]
-    b_ = lambda w, z: (w1 * w1 - w0 * w0 + z * rho ** 4 * u1 * u1) / (2 * w * rho * rho * u1); r = lambda b: -math.asinh(b); r0, r1 = r(b_(w0, 1)), r(b_(w1, -1)); S = (r1 - r0) / rho; o = []
+def fly(a, b, least, rho=1.25, top=.046):
+    """the way from one view to another: out, across and in, at one pace to the eye (van Wijk), starting and ending softly; as long as it takes for the zoom never to pass `top` a frame"""
+    x0, y0, s0 = a; x1, y1, s1 = b; w0, w1 = W / s0, W / s1; u1 = math.hypot(x1 - x0, y1 - y0); near = u1 < .02 * min(w0, w1)
+    if not near: b_ = lambda w, z: (w1 * w1 - w0 * w0 + z * rho ** 4 * u1 * u1) / (2 * w * rho * rho * u1); r = lambda b: -math.asinh(b); r0, r1 = r(b_(w0, 1)), r(b_(w1, -1)); S = (r1 - r0) / rho
+    L = abs(math.log(w1 / w0)) if near else S * rho; k = .3; n = max(least, round(L / (1 - k) / top)); t = np.linspace(0, 1, n + 1)[1:]
+    # speed up over the first k of the time, slow down over the last
+    g = np.cumsum([ease(v / k) * ease((1 - v) / k) for v in t - .5 / n]); t = g / g[-1]
+    if near: return [(x0 + (x1 - x0) * v, y0 + (y1 - y0) * v, W / (w0 * (w1 / w0) ** v)) for v in t]
+    o = []
     for v in t: q = rho * v * S + r0; u = w0 / rho ** 2 * (math.cosh(r0) * math.tanh(q) - math.sinh(r0)); o.append((x0 + (x1 - x0) * u / u1, y0 + (y1 - y0) * u / u1, W / (w0 * math.cosh(r0) / math.cosh(q))))
     return o
 def gc(a, b, n=90):                                                    # a flight's way
@@ -39,7 +43,7 @@ class Part3:
         s.scene('2 America, the yeshivas of 1940-45'); s.stay(.8); s.go('crown', 4)
         t7 = s.tag('770', SEVEN, 'r', -.6); tt = s.tag('Tomchei Tmimim', TT, 'l', .4); s.pick['tt'] = s.f + 24; s.cap('Tomchei Tmimim, the first yeshiva the Frierdiker Rebbe founded in America', 5, .5); s.stay(5.2)
         s.off([t7, tt], .5); s.date('1947-06-16'); s.go('us', 3.6); ny = s.tag('New York', SEVEN, 'dr', -.8)
-        s.cap('The Frierdiker Rebbe has founded yeshivas in all these cities since he came to America', 9.5, .2); C = [('Montreal', (-73.6431, 45.4927), 'r'), ('Pittsburgh', (-79.9278, 40.4322), 'l'), ('Newark', (-74.21, 40.72), 'l'), ('Worcester', (-71.824, 42.2718), 'u'), ('Buffalo', (-78.8536, 42.905), 'l'), ('Rochester', (-77.602, 43.172), 'u'), ('Boston', (-71.11, 42.35), 'r'), ('Philadelphia', (-75.165, 39.96), 'l'), ('New Haven', (-73.008, 41.2996), 'ul'), ('Bridgeport', (-73.19, 41.18), 'dr'), ('Chicago', (-87.7, 41.88), 'l'), ('Springfield', (-72.54, 42.06), 'l'), ('Providence', (-71.41, 41.83), 'r')]
+        s.cap('The Frierdiker Rebbe has founded yeshivas in all these cities since he came to America', 9.5, .2); C = [('Montreal', (-73.6431, 45.4927), 'r'), ('Pittsburgh', (-79.9278, 40.4322), 'l'), ('Newark', (-74.21, 40.72), 'l'), ('Worcester', (-71.824, 42.2718), 'ul'), ('Buffalo', (-78.8536, 42.905), 'l'), ('Rochester', (-77.602, 43.172), 'u'), ('Boston', (-71.11, 42.35), 'r'), ('Philadelphia', (-75.165, 39.96), 'l'), ('New Haven', (-73.008, 41.2996), 'ul'), ('Bridgeport', (-73.19, 41.18), 'dr'), ('Chicago', (-87.7, 41.88), 'l'), ('Springfield', (-72.54, 42.06), 'l'), ('Providence', (-71.41, 41.83), 'r')]
         s.early = []; us = []
         for n, ll, sd in C: s.stay(.15); us.append(s.tag(n, ll, sd, 0)); s.early.append((*ll, s.f)); s.stay(.6)
         s.stay(2.4); s.off([*us, ny], 1.0)
@@ -51,7 +55,7 @@ class Part3:
         s.scene('8 Morocco, then the world'); s.date('1951-01-18'); s.off(t7, .5); s.go('ma', 4); s.date('1951-03-01'); m = [s.tag(n, ll, sd, a) for n, ll, sd, a in (('Casablanca', (-7.5898, 33.5731), 'l', -1.2), ('Meknes', (-5.5473, 33.8935), 'u', -1.2), ('Marrakech', (-7.99, 31.63), 'l', 2.5), ('Erfoud', (-4.23, 31.44), 'r', 1.5), ('Sefrou', (-4.83, 33.83), 'r', 1.7), ('Zagora', (-5.84, 30.33), 'd', 3.0))]; s.cap('Chabad schools open in towns all over Morocco', 6, .2); s.stay(6.6); s.date('1952-12-31'); s.stay(.6); s.off(m, .4)
         s.go('world', 4.2); s.date('1953-04-01'); s.mini = s.f - 40; w = []
         def nm(d, name, ll, sd): w.append((day(d), name, ll, sd))
-        for q in (('1951-12-09', 'Melbourne', (145.0002, -37.8686), 'l'), ('1951-12-06', 'Tunis', (10.18, 36.816), 'ur'), ('1953-06-16', 'Cleveland', (-81.566, 41.507), 'l'), ('1957-12-20', 'Buenos Aires', (-58.41, -34.596), 'r'), ('1958-09-23', 'Detroit', (-83.188, 42.46), 'ul'), ('1958-12-01', 'Milan', (9.21, 45.4715), 'l'), ('1959-05-16', 'London', (-.0705, 51.5724), 'l'), ('1960-02-20', 'São Paulo', (-46.639, -23.525), 'r'), ('1960-11-13', 'Miami', (-80.141, 25.782), 'r'), ('1961-12-16', 'Minneapolis', (-93.10, 44.89), 'l'), ('1958-11-11', 'Rome', (12.5257, 41.9183), 'r'), ('1963-08-06', 'Manchester', (-2.2596, 53.5165), 'ul'), ('1964-06-16', 'Amsterdam', (4.8736, 52.3064), 'ur')): nm(*q)
+        for q in (('1951-12-09', 'Melbourne', (145.0002, -37.8686), 'l'), ('1951-12-06', 'Tunis', (10.18, 36.816), 'ur'), ('1953-06-16', 'Cleveland', (-81.566, 41.507), 'l'), ('1957-12-20', 'Buenos Aires', (-58.41, -34.596), 'r'), ('1958-09-23', 'Detroit', (-83.188, 42.46), 'l'), ('1958-12-01', 'Milan', (9.21, 45.4715), 'l'), ('1959-05-16', 'London', (-.0705, 51.5724), 'l'), ('1960-02-20', 'São Paulo', (-46.639, -23.525), 'r'), ('1960-11-13', 'Miami', (-80.141, 25.782), 'r'), ('1961-12-16', 'Minneapolis', (-93.10, 44.89), 'ul'), ('1958-11-11', 'Rome', (12.5257, 41.9183), 'r'), ('1963-08-06', 'Manchester', (-2.2596, 53.5165), 'ul'), ('1964-06-16', 'Amsterdam', (4.8736, 52.3064), 'ur')): nm(*q)
         s.named = w
         s.stay(3.4); s.date('1956-03-25'); s.stay(.3)
         s.scene('9 Kfar Chabad 5716'); s.go('ey', 4.4); s.date('1956-04-11'); k = s.tag('Kfar Chabad', (34.8491, 31.9901), 'l', -1.2); s.cap('Terrorists attack the school in Kfar Chabad. Five boys and their teacher are killed', 5.4, .2); s.stay(5.8); s.date('1956-04-12'); s.off(k, .6)
@@ -115,7 +119,7 @@ class Part3:
     def titles(s):
         n = s.n; t = np.floor(s.t).astype(int); r = np.zeros(n)
         for f in range(n): a, b = max(0, f - 20), min(n - 1, f + 20); r[f] = (s.t[b] - s.t[a]) / max(1, b - a) * 60
-        k = np.where(r < 2.2, 2, np.where(r < 75, 1, 0))
+        k = np.where(r < 2.2, 2, np.where(r < 62, 1, 0))
         def smooth(k, m):
             while True:
                 e = np.r_[0, np.nonzero(np.diff(k))[0] + 1, n]; L = np.diff(e); j = [i for i in range(len(L)) if L[i] < m and 0 < i < len(L) - 1]
@@ -126,6 +130,10 @@ class Part3:
             e = D0 + datetime.timedelta(days=int(d)); key = (int(d), q)
             if key not in mem: dd, m, y = heb(int(d) * 86400000); mem[key] = (gem(y % 1000), str(e.year)) if q == 0 else (f'{m} {gem(y % 1000)}', f'{MO[e.month - 1]} {e.year}') if q == 1 else (f'{gem(dd)} {m} {gem(y % 1000)}', f'{e.day} {MO[e.month - 1]} {e.year}')
             s.DS.append(mem[key])
+        while True:                                                    # (no date up for a blink: it goes straight on to the next)
+            e = [0] + [f for f in range(1, n) if s.DS[f] != s.DS[f - 1]] + [n]; j = [i for i in range(len(e) - 2) if e[i + 1] - e[i] < 14]
+            if not j: break
+            i = min(j, key=lambda i: e[i + 1] - e[i]); s.DS[e[i]:e[i + 1]] = [s.DS[e[i + 1]]] * (e[i + 1] - e[i])
     def spots(s):
         """each country's name: one place in the middle of its land, as large as its land lets it be"""
         import shapely; ne = s.w.names(); U = s.w.U[.16][0]; G = {}; s.lab = {}
@@ -156,7 +164,7 @@ class Part3:
         cell = set()
         for i in K:
             c = (round(s.P[i][0] / 420), round(s.P[i][1] / 420))
-            if c not in cell: cell.add(c); P = gc(inv(s.P[i]), SEVEN, 40); s.kin.append((P, a + int(r.uniform(0, 60)), b - int(r.uniform(20, 90))))
+            if c not in cell: cell.add(c); P = gc(inv(s.P[i]), SEVEN, 40); P[:, 0] = np.unwrap(P[:, 0], period=2 * math.pi * wo.R); s.kin.append((P, a + int(r.uniform(0, 60)), b - int(r.uniform(20, 90))))
     @staticmethod
     def lat(y):
         lo, hi = -84., 84.
@@ -227,9 +235,12 @@ class Part3:
             for P, t0, t1 in s.kin:
                 u = ease((f - t0) / (t1 - t0)); m = len(P) - 1
                 if u <= 0 or u >= 1: continue
-                k = u * m; tail = max(0, k - 7); q = [X(P[0] * 0 + [np.interp(v, np.arange(m + 1), P[:, i]) for i in (0, 1)]) for v in np.linspace(tail, k, 9)]; al = ease(u / .08) * ease((1 - u) / .06)
-                for (x, y), (x2, y2), v in zip(q, q[1:], np.linspace(.1, .8, 8)): c.drawLine(x, y, x2, y2, st(BLUE, 1.9, v * al))
-                c.drawCircle(*q[-1], 3.2, skia.Paint(AntiAlias=True, Color=skia.ColorSetARGB(round(255 * al), *BLUE)))
+                k = u * m; tail = max(0, k - 7); Q = [np.array([np.interp(v, np.arange(m + 1), P[:, i]) for i in (0, 1)]) for v in np.linspace(tail, k, 9)]; al = ease(u / .08) * ease((1 - u) / .06)
+                for o in (-1, 0, 1):                                   # (over the Pacific: out at one side of the map, in at the other)
+                    q = [X((z[0] + o * 2 * math.pi * wo.R, z[1])) for z in Q]
+                    if not any(-20 < z[0] < W + 20 for z in q): continue
+                    for (x, y), (x2, y2), v in zip(q, q[1:], np.linspace(.1, .8, 8)): c.drawLine(x, y, x2, y2, st(BLUE, 1.9, v * al))
+                    c.drawCircle(*q[-1], 3.2, skia.Paint(AntiAlias=True, Color=skia.ColorSetARGB(round(255 * al), *BLUE)))
         a, b = s.tanks
         if a - 5 < f < b + 60: s.tank(c, f, X, a, b)
     def tank(s, c, f, X, a, b):                                        # mitzvah tanks: from Crown Heights out along the avenues
