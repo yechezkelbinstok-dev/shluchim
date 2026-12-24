@@ -19,6 +19,16 @@ def shp(zp):
         p = f'{d}/{os.path.basename(n)}{x}'
         if not os.path.exists(p): open(p, 'wb').write(z.read(n + x))
     return f'{d}/{os.path.basename(n)}'
+# lakes that were always there, though the lists call them reservoirs (their water is regulated today) or a dam stands beside them: a point in each
+KEEP = [shapely.Point(p) for p in ((34.91, 61.89), (27.48, 58.43), (34.72, 63.56), (11.02, 60.77), (36.89, 62.32), (29.65, 45.68), (30.97, 66.1), (33.36, 63.79), (-95.09, 48.04), (-94.43, 47.18), (-94.16, 47.45), (-81.27, 27.9), (-81.39, 28.22),
+    (-100.36, 53.34), (-79.17, 46.99), (-92.54, 49.65), (-78.83, 44.19), (-94.0, 32.74), (-56.91, 48.69), (-18.87, 64.28))]   # Onega, Peipus, Vygozero, Mjosa, Vodlozero, Sasyk ... the Red Lakes, Leech Lake ... Caddo Lake
+MADE = 'reserv|flowage|quabbin|sacandaga|long falls|flagstaff|wachusett|candlewood|nesjoen|blasjo|baskatong|dozois|cabonga|gouin|taureau|teaureau|uljua'
+def natural(rec, s):
+    v = lambda k: rec[F.index(k)]
+    if v('Lake_area') > 60 and any(shape(s.__geo_interface__).buffer(0).contains(p) for p in KEEP if s.bbox[0] <= p.x <= s.bbox[2] and s.bbox[1] <= p.y <= s.bbox[3]): return True
+    x, y = (s.bbox[0] + s.bbox[2]) / 2, (s.bbox[1] + s.bbox[3]) / 2                # (Scandinavia, New York and New England: the ice left the lakes there, and nearly all of them only have a gate at their end)
+    return (4.5 < x < 31.5 and 56.5 < y < 67 or -79.8 < x < -66.9 and 41.9 < y < 47.5) and not re.search(MADE, str(v('Lake_name')).lower()) and not (20.5 < x < 32 and y < 59.9 or x > 27.6 and y < 60.5)   # (not the dams on the Dvina and the Narva)
+OLD = set()
 if what in ('land', 'lakes'):
     G = []; r = shapefile.Reader(shp(f'{D}/coast/' + ('land4326.zip' if what == 'land' else 'hydrolakes.zip')), encoding='latin1'); F = [f[0] for f in r.fields[1:]]
     for i, s in enumerate(r.iterShapes(bbox=[W, S, E, N])):
@@ -26,9 +36,11 @@ if what in ('land', 'lakes'):
         if b[2] < W or b[0] > E or b[3] < S or b[1] > N or w < 0.02: continue
         rec = r.record(s.oid) if what == 'lakes' else None
         if rec is not None and pc.YISROEL[0] < b[0] < pc.YISROEL[2] and pc.YISROEL[1] < b[1] < pc.YISROEL[3] and rec[F.index('Lake_name')] != 'Tiberias': continue   # (fishponds, the Dead Sea cut up; its old shape below)
-        if rec is not None and (rec[F.index('Lake_type')] == 2 or rec[F.index('Lake_area')] < 0.6): continue   # (2: a reservoir, dammed since)
+        if rec is not None and (rec[F.index('Lake_type')] == 2 and not natural(rec, s) or rec[F.index('Lake_area')] < 0.6): continue   # (2: a reservoir, dammed since)
         g = shape(s.__geo_interface__); g = g if g.is_valid else shapely.make_valid(g); g = g.intersection(view) if not view.contains(box(*b)) else g
-        if not g.is_empty: G.append(pr(g))
+        if not g.is_empty:
+            G.append(pr(g))
+            if rec is not None and natural(rec, s): OLD.add(len(G) - 1)
     if what == 'land':
         t = shapely.STRtree(G)                                         # (the big continents are cut at each box's edge first: only what is in the box is worked on)
         for q, k in [*pc.WALLS, (None, 0)]:
@@ -40,7 +52,7 @@ if what in ('land', 'lakes'):
     elif AREA == 'west': Y = json.load(open(f'{D}/atlas/yisroel.json')); G += [pr(Polygon(Y['dead_sea'])).buffer(0), pr(Polygon(pc.HULA))]
     print(what, len(G), flush=True); O = {}; f = f'{D}/atlas/reservoirs_{AREA}.json'
     if what == 'lakes' and os.path.exists(f):                          # out with what was dammed in our time
-        X = shapely.STRtree([pr(shapely.Point(q[0], q[1])) for q in json.load(open(f))]); keep = [len(X.query(g, predicate='dwithin', distance=1.0)) == 0 for g in G]
+        X = shapely.STRtree([pr(shapely.Point(q[0], q[1])) for q in json.load(open(f))]); keep = [i in OLD or len(X.query(g, predicate='dwithin', distance=1.0)) == 0 for i, g in enumerate(G)]
         print('dammed, left out:', len(G) - sum(keep), flush=True); G = [g for g, k in zip(G, keep) if k]
     for sc, tol in LOD.items():
         out = []; cut = None
