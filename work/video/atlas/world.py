@@ -66,9 +66,9 @@ class World:
                 if any(k): o.setdefault(k, skia.Path()).addPath(s.c(('l', l, a, b), lambda: lpath(L)))
             return o
         d = tuple(d for _, d in mix); return [(sum(m for v, (m, _) in zip(k, mix) if v), p) for k, p in s.c(('L', l, d), lambda: f(d)).items()]
-    def base(s, cx, cy, sc, mix, W=1920, H=1080, up=1):
+    def base(s, cx, cy, sc, mix, W=1920, H=1080, up=1, l=None):
         """mix: [(weight, day), ...], the days whose map shows, one giving way to the next. up: drawn this many times finer (the small maps)"""
-        mix = [(1., mix)] if isinstance(mix, str) else mix; S = sc * up; l = s.lod(cx, cy, S, W, H); M = skia.Matrix(); M.setTranslate(-cx, -cy); M.postScale(S, S); M.postTranslate(W / 2, H / 2); land = s.c(('land', l), lambda: path(s.land[l])); inv = s.c(('inv', l), lambda: path(s.land[l], True)); w4, h4 = -(-W // 4), -(-H // 4)
+        mix = [(1., mix)] if isinstance(mix, str) else mix; S = sc * up; l = s.lod(cx, cy, S, W, H) if l is None else l; M = skia.Matrix(); M.setTranslate(-cx, -cy); M.postScale(S, S); M.postTranslate(W / 2, H / 2); land = s.c(('land', l), lambda: path(s.land[l])); inv = s.c(('inv', l), lambda: path(s.land[l], True)); w4, h4 = -(-W // 4), -(-H // 4)
         q = skia.Surface.MakeRaster(skia.ImageInfo.Make(w4, h4, skia.kAlpha_8_ColorType, skia.kPremul_AlphaType)); c = q.getCanvas(); c.clear(0); c.scale(.25, .25); c.concat(M); c.drawPath(land, skia.Paint(AntiAlias=True, Color=0xFF000000)); a = np.frombuffer(q.makeImageSnapshot().tobytes(), np.uint8).reshape(h4, -1)[:, :w4].astype(np.float32) / 255
         n = np.clip(sum(cv2.GaussianBlur(a, (0, 0), r * up) * w for r, w in ((3, .5), (9, .55), (20, .5))) * 1.25, 0, 1); n = cv2.resize(n, (W, H), interpolation=cv2.INTER_CUBIC)[..., None]; w_ = np.array([.74, .65, .53, 1], np.float32) * (1 - n) + np.array([.82, .76, .66, 1], np.float32) * n
         f = skia.Surface.MakeRasterN32Premul(W, H); c = f.getCanvas(); c.drawImage(skia.Image.fromarray(np.ascontiguousarray((np.clip(w_, 0, 1) * 255).astype(np.uint8)), colorType=skia.kBGRA_8888_ColorType), 0, 0); c.save(); c.concat(M); w, h = W / 2 / S, H / 2 / S

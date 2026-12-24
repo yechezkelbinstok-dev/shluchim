@@ -188,8 +188,22 @@ class Part3:
         for _ in range(40): m = (lo + hi) / 2; lo, hi = (m, hi) if wo.merc(m) > y else (lo, m)
         return lo
     # ---- a frame
+    def details(s, n=26):
+        """which map each frame is drawn from (world.LOD, world.REG), and near a change of it the other one and how much of that shows: the finer coast comes in softly, it does not jump (notes 195, 197). The map of a small region reaches no further than its own box, so it comes in after the change to it and is gone before the change from it"""
+        L = [s.w.lod(*c) for c in s.cam]; J = [f for f in range(1, len(L)) if L[f] != L[f - 1]]; o = {f: (k, None, 0.) for f, k in enumerate(L)}; reg = lambda k: 0 if not isinstance(k, str) else 1 / wo.REG[k][1]; near = {}
+        for j in J:
+            A, B = L[j - 1], L[j]; a, b = (j, j + n) if reg(B) > reg(A) else (j - n, j) if reg(A) > reg(B) else (j - n // 2, j + n // 2)
+            for f in range(max(0, a), min(len(L), b)):
+                if L[f] not in (A, B) or (f in near and near[f] <= abs(f - j)): continue
+                near[f] = abs(f - j); u = (f + .5 - a) / (b - a); u = u * u * (3 - 2 * u); o[f] = (B, A, 1 - u) if u > .5 else (A, B, u)
+        return o
+    def ground(s, f, mix):
+        if 'det' not in s._w: s._w['det'] = s.details()
+        a, b, u = s._w['det'][f]; F, M = s.w.base(*s.cam[f], mix, l=a)
+        if b is not None and u > .004: F.getCanvas().drawImage(s.w.base(*s.cam[f], mix, l=b)[0].makeImageSnapshot(), 0, 0, skia.SamplingOptions(), skia.Paint(Alphaf=float(u)))
+        return F, M
     def draw(s, f, sub=False):
-        cx, cy, sc = s.cam[f]; mix = s.mix(f); s.w.now = 1970 + s.t[f] / 365.25; F, M = s.w.base(cx, cy, sc, mix); c = F.getCanvas(); X = lambda p: (W / 2 + (p[0] - cx) * sc, H / 2 + (p[1] - cy) * sc)
+        cx, cy, sc = s.cam[f]; mix = s.mix(f); s.w.now = 1970 + s.t[f] / 365.25; F, M = s.ground(f, mix); c = F.getCanvas(); X = lambda p: (W / 2 + (p[0] - cx) * sc, H / 2 + (p[1] - cy) * sc)
         k0 = next((k for k, p in (('nyc', SEVEN), ('ca', (-118.3, 34.03))) if sc > 4 and abs(cx - xy(*p)[0]) < 90 and abs(cy - xy(*p)[1]) < 90), None)
         if k0: s.streets(c, M, sc, f, k0)
         s.lands(c, f, cx, cy, sc, mix, X); s.lines(c, f, sc, X); s.dots(c, f, cx, cy, sc); s.rebbe(c, f, sc, X); s.names(c, f, sc, X); s.minis(c, f, mix); s.title(c, f); return F
@@ -292,16 +306,19 @@ class Part3:
             c.drawCircle(x, y, R * k, skia.Paint(AntiAlias=True, Color=skia.ColorSetARGB(round(255 * a), *PAPER))); c.drawCircle(x, y, r * k, skia.Paint(AntiAlias=True, Color=skia.ColorSetARGB(round(255 * a), *BLUE)))
     def lines(s, c, f, sc, X):
         st = lambda col, w, a, **k: skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, Color=skia.ColorSetARGB(round(255 * a), *col), StrokeWidth=w, StrokeJoin=skia.Paint.kRound_Join, StrokeCap=skia.Paint.kRound_Cap, **k)
+        first, then = [], []                                           # (every line's light edge first, then the lines: nothing breaks where two of them meet; notes 232, 235)
         for w in s.ways:
             if not w['a'] <= f <= w['c'] + 40: continue
-            u = ease((f - w['a']) / (w['b'] - w['a'])); L = w['q'][-1] * u; k = np.searchsorted(w['q'], L); P = w['P'][:max(1, k)]; e = np.array([np.interp(L, w['q'], w['P'][:, i]) for i in (0, 1)]); P = np.vstack([P, e]); a = 1 - ease((f - w['c']) / 36); p = skia.Path(); p.addPoly([skia.Point(*X(q)) for q in P], False); col = (112, 108, 104) if w['grey'] else BLUE if w['air'] else (158, 44, 36)
+            u = ease((f - w['a']) / (w['b'] - w['a'])); L = w['q'][-1] * u; k = np.searchsorted(w['q'], L); P = w['P'][:max(1, k)]; e = np.array([np.interp(L, w['q'], w['P'][:, i]) for i in (0, 1)]); P = np.vstack([P, e]); a = 1 - ease((f - w['c']) / 36); col = (112, 108, 104) if w['grey'] else BLUE if w['air'] else (158, 44, 36)
             if w['air']:
-                c.save(); c.clipRect(skia.Rect(*s.under(f)[0][0]).makeOutset(9, 4), skia.ClipOp.kDifference)   # (not through the date)
                 p, q, g = fm.dashes(P, sc, lambda Q: np.stack(X(np.asarray(Q, float).T), 1), 9, .02)      # (the dashes stand still on the map: note 230)
                 for r, z in ((p, 1), (q, g)):
-                    if z > .02: c.drawPath(r, st(PAPER, 5.6 * z, .75 * a)); c.drawPath(r, st(col, 3.6 * z, a))
-                c.restore()
-            else: c.drawPath(p, st((250, 247, 240), 9.5, .6 * a)); c.drawPath(p, st(col, 5, a))
+                    if z > .02: first.append((r, st(PAPER, 5.6 * z, .75 * a), True)); then.append((r, st(col, 3.6 * z, a), True))
+            else: p = skia.Path(); p.addPoly([skia.Point(*X(q)) for q in P], False); first.append((p, st((250, 247, 240), 9.5, .6 * a), False)); then.append((p, st(col, 5, a), False))
+        for p, q, air in first + then:
+            if air: c.save(); c.clipRect(skia.Rect(*s.under(f)[0][0]).makeOutset(9, 4), skia.ClipOp.kDifference)   # (not through the date)
+            c.drawPath(p, q)
+            if air: c.restore()
         a, b = s.kinus
         if a - 5 < f < b + 40:
             for P, t0, t1 in s.kin:
