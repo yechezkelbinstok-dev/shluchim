@@ -109,6 +109,35 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
 
 **No deploy checks after research pushes (owner, Dec 8: "I don't want you to be checking every time now. Page deploying ... I don't want that to become a new step of the research").** Push and report; don't poll GitHub Actions or Pages.
 
+## ▶ Dec 24 (later): the Tanya's printings map (LIVE: web/tanya.html)
+
+- **The Tanya's printings by year (owner: "From the Rebbe's impact... the tanya printing situation, I want to make a
+  tanya printing map over time ... you could use also, I guess, the map data you use for the main one, if countries
+  changing borders over time ... if you go to, like, U.S. states or countries, you could see how many there have been in
+  that country").** web/tanya.html, linked by a book button on the growth map (and back by its clock button). It is
+  the world growth map's political view (the same shapes, the past's countries year by year, Hebrew years, Hebrew,
+  dark mode, play) with the printings for dots. A country (a US state, a Canadian province) is shaded once the Tanya
+  was printed on its land. A tap on a dot gives that place's printings by year; a tap on a country gives how many by
+  the year shown, the first, and where it was printed most.
+  - My choices, not the owner's: a country is counted by its land (a printing in Lviv in 1900 counts for
+    Austria-Hungary); no borders before 1889 (where the growth map's past begins), only the dots, with a note; a
+    printing whose place wasn't found is counted in its country but has no dot.
+  - The data: **data/tanya-printings.json**, all 8,097 of therebbesimpact.com's "Tanya Printing" records (1797-2023),
+    from work/tanya/geocode.py. Run it as `python3 -I work/tanya/geocode.py <capture> <geonames>`. The capture is the
+    site's three RSC replies, resp-1..3.txt, in .cache/therebbesimpact. GeoNames is cities500, IL, PS, LB, SY,
+    countryInfo and admin1CodesASCII, in .cache/geonames. About 2,070 of the site's records sit on a country's default
+    point (1,350 Israeli places on one point near Beit Shemesh). Each is placed again by its name among GeoNames' places
+    in its country: exact before near spellings, a sure match only. A hand table fixes the site's wrong points (Tzfat's 36 were near Netanya;
+    Gush Katif, Kfar Darom, Shejaiya, the Taba crossing, Zholkva, Shklov, Konigsberg, Iasi, Lviv and more). The site's
+    "Georgia" towns at its default point are US-Georgia's towns. `point` says where each point came from: site,
+    geonames:<id>, hand, or none (751 printings).
+  - **web/data/tanya.json** (scripts/build-tanya.py): each printing's year, title, place, today's area and the past's
+    countries whose land it is on; the places' points. Rebuild it after the growth map's shapes change.
+  - Checked: Chevron and Gush Katif count as Israel's from 1967; no printing falls in Jordan's or Egypt's hands in
+    1948-1967.
+  - Weak spots: the site names no sources; its years are taken as they are (Chevron's first is 1974); about 750
+    printings have no dot.
+
 ## ▶ Dec 24 (later): the world growth map by shetachim (LIVE)
 
 - **Shetachim on the world growth map (owner: "There should also be an option in the growth map to do by shetachim I
