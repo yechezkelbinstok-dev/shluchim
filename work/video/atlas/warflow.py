@@ -51,8 +51,8 @@ def who(t):
         m[(m == 0) & (t < W_.old)] = 1 + len(WHO)      # (Russia's still: the Reds have not come to have it yet)
         m[bessarabia() & (m == 0)] = 1 + len(WHO)                          # (Bessarabia: the old Russia's until the Romanians come, January to March 1918)
     if civil.day('1917-11-20') <= t < civil.day('1918-02-18'):           # (between the Germans' line and the Ukraine: the Ukraine's, not a thin strip of something else)
-        u = 1 + WHO.index('Ukraine'); G = civil.Grid(); f = np.isin(m, (0, 1 + len(WHO))) & ~bessarabia() & (np.arange(m.shape[0])[:, None] > G.px([(27., 52.)])[0, 1])
-        if (m == u).any(): m[f & (edt(m != u) * ST < 110) & (edt(m != 1 + WHO.index('Germany')) * ST < 110)] = u
+        u = 1 + WHO.index('Ukraine'); G = civil.Grid(); f = np.isin(m, (0, 1 + len(WHO))) & ~bessarabia() & civil.mask(G, 'Soviet', '1917-12-06') & (np.arange(m.shape[0])[:, None] > G.px([(27., 52.)])[0, 1])
+        if (m == u).any(): q = m == u; f &= (edt(~q) * ST < 110) & (edt(m != 1 + WHO.index('Germany')) * ST < 110); L, n = label(q | f); m[f & np.isin(L, np.unique(L[q]))] = u      # (only what hangs together with it)
     if civil.day('1918-11-01') <= t < civil.day('1919-08-25'): m[suvalk() & (m == 0)] = 1 + WHO.index('Germany')          # (the corner by Suvalk: the Germans were there until August 1919)
     if civil.day('1918-05-08') <= t < civil.day('1918-11-28'): m[rostov() & np.isin(m, (0, 1 + WHO.index('White')))] = 1 + WHO.index('Germany')     # (the Germans in Rostov, with enough land round it to see: the line ran on the dot itself, while the caption tells of them)
     m = m[::2, ::2][past()].copy()

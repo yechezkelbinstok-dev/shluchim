@@ -1,5 +1,5 @@
 # Vector data for the atlas, projected once to km in the map's projection and kept at four levels of detail (each about a third of a pixel at its scale).
-#   python3 prep.py AREA land | lakes | rivers      (paths: ATLAS_DATA = the scratch folder)
+#   python3 prep.py AREA land | lakes | rivers | sizes      (paths: ATLAS_DATA = the scratch folder)
 import sys, os, json, re, glob, pickle, zipfile, numpy as np, shapefile, shapely
 from shapely.geometry import shape, box, Polygon, LineString, MultiLineString
 from shapely.ops import polygonize, linemerge, unary_union
@@ -98,13 +98,18 @@ if what in ('land', 'lakes'):
     pickle.dump(O, open(f'{OUT}/{what}.pkl', 'wb'), 4)
 elif what == 'rivers':
     B = {}
-    for name in ('eu', 'na') if W < -30 else ('eu',):
+    for name in ('eu', 'na', 'af') if W < -30 else ('eu',):
         r = shapefile.Reader(shp(f'{D}/coast/rivers_{name}.zip'), encoding='latin1'); A = np.array([rec['DIS_AV_CMS'] for rec in r.iterRecords(fields=['DIS_AV_CMS'])]); keep = np.where(A >= (12 if AREA == 'east' else 30))[0]; print(name, 'rivers', len(keep), flush=True)
         for i in keep:
             s = r.shape(int(i)); b = s.bbox
             if b[2] < W or b[0] > E or b[3] < S or b[1] > N: continue
             if AREA == 'west' and pc.YISROEL[0] < b[0] < pc.YISROEL[2] and 30.9 < b[1] < 33.5: continue
+            if name == 'af' and b[0] > 29.9 and b[1] > 30.1: continue      # (the Nile's two branches: below)
             B.setdefault(min(7, int(np.log2(A[i] / 12))), []).append(LineString(s.points))
+    if W < -30:                                                            # the Nile below Cairo: the grid has it as one river; its two branches are in Natural Earth
+        r = shapefile.Reader(f'{D}/ne/ne_10m_rivers_lake_centerlines', encoding='utf8')
+        for s in r.iterShapes(bbox=(29.9, 30.0, 32.4, 31.7)):
+            if r.record(s.oid)['name_en'] in ('Rosetta Branch', 'Damietta Branch'): B.setdefault(6, []).append(LineString(s.points))
     def smooth(c):                                                     # the rivers come from a 500 m grid: its steps rounded off, the ends kept
         c = np.asarray(c, np.float64)
         if len(c) > 4: k = np.array([1, 2, 3, 2, 1]) / 9; e = np.concatenate([np.repeat(c[:1], 2, 0), c, np.repeat(c[-1:], 2, 0)]); m = np.stack([np.convolve(e[:, d], k, 'valid') for d in (0, 1)], 1); m[0], m[-1] = c[0], c[-1]; c = m
@@ -119,3 +124,12 @@ elif what == 'rivers':
     O = scraps(O, OUT)
     for k in sorted(O): print(f'class {k} ({12 * 2 ** k} m3/s and up): {len(O[k])} lines', flush=True)
     pickle.dump(O, open(f'{OUT}/rivers.pkl', 'wb'), 4)
+elif what == 'sizes':
+    # how big each lake and island is (km2, a thread of a lake counting for less): one size for all the levels, taken from the finest, so that it comes in with the zoom and not when the level changes (notes 195, 197)
+    def big(q): r = np.asarray(q[0], float); x, y = r[:, 0], r[:, 1]; a = abs(float(np.dot(x, np.roll(y, 1)) - np.dot(y, np.roll(x, 1)))) / 2; l = float(np.hypot(*np.diff(np.vstack([r, r[:1]]), axis=0).T).sum()); return a * (min(1, max(.25, 12 * a / max(1e-9, l * l) * 3)) if n == 'lakes' else 1)
+    for n in ('lakes', 'land'):
+        q = pickle.load(open(f'{OUT}/{n}.pkl', 'rb')); ks = sorted(k for k in q if not isinstance(LOD[k], tuple)); o = {}; P = {k: [shapely.Polygon(g[0]) for g in q[k]] for k in q}; f = ks[-1]; z = np.array([big(g) for g in q[f]]); t = shapely.STRtree(P[f])
+        for k in q:
+            if k == f: o[k] = z; continue
+            i, j = t.query([p.representative_point() for p in P[k]], predicate='within'); o[k] = np.array([big(g) for g in q[k]]); m = np.zeros(len(P[k])); np.maximum.at(m, i, z[j]); e = np.nonzero(m == 0)[0]; i, j = t.query([P[k][v].buffer(0) for v in e], predicate='intersects'); np.maximum.at(m, e[i], z[j]); g = m > 0; print(n, k, len(o[k]), 'not found again in the finest', int((~g).sum()), 'changed by over half', int((np.abs(np.log2(np.maximum(o[k][g], 1e-9) / m[g])) > .5).sum()), flush=True); o[k][g] = m[g]
+        pickle.dump(o, open(f'{OUT}/{n}_size.pkl', 'wb'), 4)

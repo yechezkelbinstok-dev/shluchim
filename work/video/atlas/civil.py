@@ -212,6 +212,7 @@ class Front:
                 z = np.load(f'{at.D}/fronts/1915.npz'); Z = {k: z[k].astype(np.float64) for k in z.files if k not in ('grid', 'area')}; x0, y0, st = z['grid']; g = type('g', (), dict(x0=x0, y0=y0, W=Z['Tin'].shape[1], H=Z['Tin'].shape[0])); (xa, xb), _ = pc.ll2(np.array([25.1, 26.3]), np.array([49.4, 49.4]), 'east')
                 u = np.clip((np.arange(g.W) * st + x0 - xa) / (xb - xa), -.5, 1.5)[None]; Z['Rout'] = np.where(Z['Rout'] > day('1916-01-01'), day('1917-07-19') + 9 * u, Z['Rout']); s._e = Z, g
             Z, g = s._e; p = skia.Path(); [p.addPoly([skia.Point(float(x), float(y)) for x, y in r], True) for r in fr.rings(fr.held1915(Z, t)[1][0], g)]; o.append((co.COL['Russian Empire'], p, 'Galicia', .62, 1, False))
+        if t < day('1918-03-26'): o.insert(0, (TINT['Old'], s.land('Bessarabia'), 'Old', .45, float(np.clip((day('1918-03-26') - t) / 16, 0, 1)), None))    # (Bessarabia is the old Russia's until the Romanians are in it: without this a red thread ran along the Dniester)
         for w in ['Old'] + WHO:
             if w not in H or w == 'Romania' and t >= day('1918-12-15'): continue    # (by then the map's own borders have Bessarabia: they come in on 12 November, under this, so nothing flickers)
             p = skia.Path(); p.setFillType(skia.PathFillType.kEvenOdd); R = H[w]

@@ -296,7 +296,11 @@ class Part3:
             if not w['a'] <= f <= w['c'] + 40: continue
             u = ease((f - w['a']) / (w['b'] - w['a'])); L = w['q'][-1] * u; k = np.searchsorted(w['q'], L); P = w['P'][:max(1, k)]; e = np.array([np.interp(L, w['q'], w['P'][:, i]) for i in (0, 1)]); P = np.vstack([P, e]); a = 1 - ease((f - w['c']) / 36); p = skia.Path(); p.addPoly([skia.Point(*X(q)) for q in P], False); col = (112, 108, 104) if w['grey'] else BLUE if w['air'] else (158, 44, 36)
             if w['air']:
-                c.save(); c.clipRect(skia.Rect(*s.under(f)[0][0]).makeOutset(9, 4), skia.ClipOp.kDifference); c.drawPath(p, st(PAPER, 5.6, .75 * a, PathEffect=skia.DashPathEffect.Make([.01, 10], 0))); c.drawPath(p, st(col, 3.6, a, PathEffect=skia.DashPathEffect.Make([.01, 10], 0))); c.restore()   # (not through the date)
+                c.save(); c.clipRect(skia.Rect(*s.under(f)[0][0]).makeOutset(9, 4), skia.ClipOp.kDifference)   # (not through the date)
+                p, q, g = fm.dashes(P, sc, lambda Q: np.stack(X(np.asarray(Q, float).T), 1), 9, .02)      # (the dashes stand still on the map: note 230)
+                for r, z in ((p, 1), (q, g)):
+                    if z > .02: c.drawPath(r, st(PAPER, 5.6 * z, .75 * a)); c.drawPath(r, st(col, 3.6 * z, a))
+                c.restore()
             else: c.drawPath(p, st((250, 247, 240), 9.5, .6 * a)); c.drawPath(p, st(col, 5, a))
         a, b = s.kinus
         if a - 5 < f < b + 40:
