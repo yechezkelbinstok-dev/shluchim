@@ -595,6 +595,135 @@ SOVIET_RUSSIA = json.loads(r"""
 ]
 """)
 MANUAL += SOVIET_RUSSIA
+# ---- Soviet Ukraine after the war (Dec 24; owner: "Do the same for Ukraine and Belarus after the war"): the escape
+# through Lvov, the Chernovtsy community, Reb Mottel Lifshitz in Kharkov, Reb Avraham Abba Rogalin in Dnepropetrovsk. Belarus:
+# Reb Efraim Fishel Demichovsky in Minsk (Chabadpedia alone for what he did there), so not added. As written by hand in
+# data/history-records.json.
+SOVIET_UKRAINE = json.loads(r"""
+[
+ {
+  "id": "lvov-escape",
+  "kind": "community",
+  "title": "Lvov, 5706: the Great Escape: about 1,200 Lubavitcher chassidim gathered there and crossed into Poland on false Polish papers, its committee led by Reb Leibel Mochkin and Reb Mendel Futerfas; the last crossing on 9 Teves 5707",
+  "who": [
+   "Reb Leibel Mochkin",
+   "Rabbi Mendel Futerfas",
+   "Reb Moshe Chaim Dubrowski",
+   "Reb Yona Kahan",
+   "Mrs. Tzipa Kozliner"
+  ],
+  "place": {
+   "name": "Lviv",
+   "name_he": "לבוב",
+   "label": "Lvov",
+   "lat": 49.8419,
+   "lon": 24.0315,
+   "coordHow": "the city (the railway station, its gateway, not placed)"
+  },
+  "from": "1946-06",
+  "end": "1947-01-01",
+  "sources": [
+   "https://www.chabad.org/library/article_cdo/aid/5619816/jewish/Memo-to-Secret-Police-Chief-Reveals-Hunt-for-Chabads-Soviet-Underground.htm",
+   "https://chabadpedia.co.il/wiki/%D7%99%D7%A6%D7%99%D7%90%D7%AA_%D7%A8%D7%95%D7%A1%D7%99%D7%94_%D7%AA%D7%A9%22%D7%95",
+   "https://stljewishlight.org/jewish-history/memo-to-secret-police-chief-reveals-hunt-for-chabads-soviet-underground/",
+   "https://www.chabad.org/library/article_cdo/aid/2961929/jewish/The-Shpitz-Chabad-Minyan.htm"
+  ],
+  "quote": "Chabad.org (Dovid Margolin): 'beginning in the spring of 1946 and concluding on New Year's Day 1947, approximately 1,200 Lubavitcher Chassidim procured false or doctored Polish citizenship papers and fled the Soviet Union via the Ukrainian border city of Lvov'; 'The last successful crossing took place on Jan. 1, 1947 (9 Tevet, 5707)'; 'Leibel Mochkin was in charge of arranging fake Polish passports, Kahan and Futerfas handled the money, and the elder Dubrowski dealt with various emergencies. Another active member of the smaller operating committee was Tzipa Kozliner'; 'The single largest illegal transport arranged by the Chassidim from Lvov left on Dec. 2, 1946 (9 Kislev, 5707), all together numbering 232 people.' Chabadpedia (יציאת רוסיה תש\"ו): 'הקבוצה הראשונה שאורגנה על ידי הוועד יצאה בחודש סיון תש\"ו'. Hillel Zaltzman (chabad.org): 'In 1946, many of the Chabad Chassidim who had sheltered in Samarkand ... managed to flee the Soviet Union, traveling via Lvov in Western Ukraine'.",
+  "via": "our research",
+  "fromNote": "Sivan 5706, the committee's first group (Chabadpedia); 'the spring of 1946' (chabad.org)",
+  "endNote": "the last crossing, 9 Teves 5707 (1 Jan 1947)"
+ },
+ {
+  "id": "cher-community",
+  "kind": "community",
+  "title": "The Chabad community of Chernovtsy: chassidim who missed the escape through Lvov settled there; a Chabad shul, a mikvah, Reb Yoel Itkin its shochet and unofficial rav; the MGB's 'anti-Soviet underground' of 5709, whose people were arrested",
+  "who": [
+   "Reb Moshe Vishedsky",
+   "Reb Yoel Itkin",
+   "Reb Chaim Zalman Kozliner",
+   "Rabbi Mendel Futerfas",
+   "Reb Hirshel Rabinovich"
+  ],
+  "place": {
+   "name": "Chernivtsi",
+   "name_he": "צ׳רנוביץ",
+   "label": "Chernovtsy",
+   "lat": 48.2921,
+   "lon": 25.9358,
+   "coordHow": "the city"
+  },
+  "from": "1946",
+  "endAfter": "1967-12",
+  "sources": [
+   "https://www.chabad.org/library/article_cdo/aid/5619816/jewish/Memo-to-Secret-Police-Chief-Reveals-Hunt-for-Chabads-Soviet-Underground.htm",
+   "https://chabadpedia.co.il/wiki/%D7%9E%D7%A9%D7%94_%D7%95%D7%99%D7%A9%D7%A6%D7%A7%D7%99",
+   "https://chabadpedia.co.il/wiki/%D7%99%D7%95%D7%90%D7%9C_%D7%90%D7%99%D7%98%D7%A7%D7%99%D7%9F",
+   "https://chabadpedia.co.il/wiki/%D7%9E%D7%90%D7%99%D7%A8_%D7%95%D7%95%D7%A8%D7%96%D7%95%D7%91",
+   "https://chabadpedia.co.il/wiki/%D7%97%D7%99%D7%99%D7%9D_%D7%A9%D7%A0%D7%99%D7%90%D7%95%D7%A8_%D7%96%D7%9C%D7%9E%D7%9F_%D7%A7%D7%95%D7%96%D7%9C%D7%99%D7%A0%D7%A8",
+   "https://chabadpedia.co.il/wiki/%D7%A6%D7%91%D7%99_%D7%94%D7%99%D7%A8%D7%A9_%D7%A8%D7%91%D7%99%D7%A0%D7%95%D7%91%D7%99%D7%A5'",
+   "https://chabadpedia.co.il/wiki/%D7%93%D7%95%D7%91%D7%A2%D7%A8_%D7%95%D7%95%D7%99%D7%9C%D7%A2%D7%A0%D7%A7%D7%99%D7%9F"
+  ],
+  "quote": "Chabad.org (Dovid Margolin): 'Following the end of the Great Escape, a number of Chassidim decamped to the city of Chernovtsy, Soviet Ukraine ... namely Moshe Chaim Dubrowski, Moshe Vishedsky, Chaim Zalman Kozliner, Asher Sossonko and others'; the MGB memo of 6 June 1950: 'the foreign Schneerson organization established contact with the anti-Soviet underground in the cities of Moscow and Chernovtsy'; Dubrowski 'was finally released sometime in 1959, but died shortly after returning to Chernovtsy'. Chabadpedia (Vishetsky): 'בשנת תש\"ו ... הגיע ללבוב, אך פספס את ההזדמנות, והתיישב יחד עם משפחתו בצ'רנוביץ''; 'פעל בין השאר להקמת המקווה בעיר יחד עם ר' מענדל פוטרפס'; in Kislev 5726 he reached Eretz Yisrael. Chabadpedia (Itkin): 'לאחר המלחמה עבר לצ'רנוביץ', ושימש שם כשוחט ובודק ... שימש כרב בלתי רשמי של קהילת חב\"ד'; died 21 Adar II 5719. Chabadpedia (Vorzov): 'בית כנסת חב\"די שנפתח מפליטים שהגיעו לצ'רנוביץ אחרי המלחמה, כמו ר' מנחם מענדל פוטרפס, ר' חיים זלמן קוזלינר ור' משה וישצקי'. Chabadpedia (Kozliner): after his release in 5713 'התגורר עם בני משפחתו בצ'רנוביץ. בביתם התגורר במשך זמן המשפיע ר' מענדל פוטרפס'. Chabadpedia (Rabinovich): 'מראשי הלוחמים למען חיזוק חומת היהדות בצ'רנוביץ''; 'שלוחי הרבי לרוסיה היו עוברים דרך צ'רנוביץ''; he passed away on 14 Kislev 5728. Chabadpedia (Dovber Vilenkin): born in Chernovtsy on 1 Sivan 5706, 'ברית המילה שלו התקיימה בחשאי'.",
+  "via": "our research",
+  "fromNote": "5706: Vishetsky settled there after missing the escape; Dovber Vilenkin born there 1 Sivan 5706",
+  "endNote": "its end not found; the last we found: Reb Hirshel Rabinovich, who led it, passed away on 14 Kislev 5728"
+ },
+ {
+  "id": "khar-lifshitz",
+  "kind": "shlichus",
+  "title": "Reb Mottel Lifshitz, shochet in the market of Kharkov, after he learned shechita in Chernovtsy; in 5717 to Moscow's Kol Yaakov yeshiva",
+  "who": [
+   "Reb Mottel Lifshitz"
+  ],
+  "place": {
+   "name": "Kharkiv",
+   "name_he": "חרקוב",
+   "label": "Kharkov",
+   "lat": 49.993,
+   "lon": 36.231,
+   "veyadata": "p026",
+   "coordHow": "veyadata"
+  },
+  "from": "1949",
+  "end": "1957",
+  "sources": [
+   "https://www.chabad.org/news/article_cdo/aid/2528350/jewish/Reb-Mottel-der-Shoichet-97-Survived-and-Detailed-Life-in-the-Gulag.htm",
+   "https://chabadpedia.co.il/wiki/%D7%91%D7%A8%D7%95%D7%9A_%D7%9E%D7%A8%D7%93%D7%9B%D7%99_%D7%9C%D7%99%D7%A4%D7%A9%D7%99%D7%A5"
+  ],
+  "quote": "Chabad.org (2014): 'He later relocated to Kharkov to serve as a shochet (a skill he had learned in Chernovitz in 1949), standing in the market place unobtrusively serving slaughtering chickens for whomever came his way. In 1957 he moved to Moscow to learn at the newly formed Yeshiva Kol Ya'akov'. Chabadpedia: 'נאלץ ר' מוטל לברוח מלבוב בשנת תש\"ח. באותם שנים למד ר' מוטל שחיטה אצל ר' יואל איטקין, והתחיל לעבוד כשוחט בחרקוב. כשנפתחה במוסקבה בשנת תשי\"ז ישיבת \"קול יעקב\" למד שם'.",
+  "via": "our research",
+  "fromNote": "after he learned shechita in Chernovtsy in 1949 (chabad.org)",
+  "endNote": "1957, to Kol Yaakov in Moscow; he came back to Kharkov for a while after Frunze (chabad.org)"
+ },
+ {
+  "id": "dnep-rogalin",
+  "kind": "shlichus",
+  "title": "Reb Avraham Abba Rogalin, back in Dnepropetrovsk from his exile in 5705: he rebuilt its ruined shul and was its chazzan, baal korei, gabbai and shammes, and the city's shochet, until his passing in 5735",
+  "who": [
+   "Reb Avraham Abba Rogalin"
+  ],
+  "place": {
+   "name": "Dnipro",
+   "name_he": "דנייפרופטרובסק",
+   "label": "Dnepropetrovsk",
+   "lat": 48.465,
+   "lon": 35.046,
+   "veyadata": "p028",
+   "coordHow": "veyadata"
+  },
+  "from": "1945",
+  "end": "1975",
+  "sources": [
+   "https://chabadpedia.co.il/wiki/%D7%90%D7%91%D7%A8%D7%94%D7%9D_%D7%90%D7%91%D7%90_%D7%A8%D7%95%D7%92%D7%90%D7%9C%D7%99%D7%9F",
+   "https://media.chabad.info/chabadinfoheb/wp-content/uploads/2024/07/06-07-2024-20-04-53-%D7%94%D7%AA%D7%9E%D7%99%D7%9D-%D7%92%D7%99%D7%9C%D7%99%D7%95%D7%9F-%D7%A0%D7%B4%D7%92-%D7%92%D7%99%D7%A8%D7%A1%D7%AA-%D7%A7%D7%A8%D7%99%D7%90%D7%94-1.pdf"
+  ],
+  "quote": "HaTamim no. 53 (Menachem Mendel Adler, 'החסיד שמסר את נפשו עבור ר' לויק'): 'בסיום גלותו, בשנת תש\"ה, כשהסובייטים כבר שבו וכבשו את העיר מידי הנאצים, חזר ר' אברהם לעיר ומצא אותה כשהיא הרוסה לחלוטין וריקה מיהודים'; 'הוא שיקם את בית הכנסת ההרוס ... הוא שימש כחזן, בעל קריאה, גבאי ושמש, ובו בזמן החל לשמש שוב כשוחט הקהילה. ר' אברהם החזיק את יהדות העיר ורק בזכותו לא כבתה הגחלת היהודית בדנייפרפטרבוסק. הוא זכה להאריך ימים עד לשנת תשל\"ה בהיותו בגיל 91'. Chabadpedia: 'בשנת תש\"ה, בסיום גלותו ... חזר לעיר ההרוסה, שיקם את בית הכנסת ההרוס והחל לפעול עם היהודים. הוא שימש כחזן, בעל קורא, גבאי ושמש הבית הכנסת, ובנוסף החל לשמש שוב כשוחט הקהילה'; 'נפטר בשנת תשל\"ה בגיל 91'.",
+  "via": "our research",
+  "endNote": "his passing, 5735"
+ }
+]
+""")
+MANUAL += SOVIET_UKRAINE
 # ---- Shluchim who were rabbis of shuls that were not Chabad, and Kalmanson's Chabad House (Dec 24; owner: "people like
 # posner in Tennessee should be rings like the friederker Rebbe's shluchim that were just rav or whatever / Like for
 # example feldman in Cape Town garden shul same story or hecht in the sea point shul"; "shereith Israel becomes chabad of

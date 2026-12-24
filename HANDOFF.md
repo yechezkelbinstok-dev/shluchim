@@ -272,6 +272,17 @@ though obviously if you find new moisdois then of course they get added").
   as before to within anti-aliasing (under 100 pixels in 344,000), and taps pick the same areas.
 - **The Hebrew-letters switch no longer reloads the page (Dec 24):** it writes the year, the timeline's years and the open
   card again. The Hebrew-years switch still reloads, since it moves every date into another year.
+- **Soviet Ukraine and Belarus after the war (Dec 24, owner: "Do the same for Ukraine and Belarus after the war").**
+  Ukraine had nothing from Oct 1941 to 1989, Belarus nothing from July 1941 to 1990. Four places added in Ukraine, the
+  same way (`SOVIET_UKRAINE` in work/history/build_records.py, by hand in data/history-records.json, cards in
+  data/history-cards.json): the Great Escape through Lvov (Sivan 5706 to 9 Teves 5707, its committee); the Chabad
+  community of Chernovtsy (from 5706; its end not found, last seen 14 Kislev 5728, Reb Hirshel Rabinovich's passing:
+  `endAfter`, "5706, open in 5728"); Reb Mottel Lifshitz, shochet in Kharkov (1949-1957, before Moscow); Reb Avraham
+  Abba Rogalin, shochet, chazzan and gabbai of the shul he rebuilt in Dnepropetrovsk (5705-5735). Sources: chabad.org
+  (Dovid Margolin on the MGB memo of 1950; the 2014 obituary of Reb Mottel), HaTamim no. 53 (Rogalin), Chabadpedia.
+  Ukraine is now shaded 5705-5735. Belarus still has none: Reb Efraim Fishel Demichovsky, mashpia in Minsk until his
+  passing in 5725, rests on Chabadpedia alone for what he did there (Geni has only that he died in Minsk), so he is
+  not in.
 - **Soviet Russia after the war (Dec 24, owner: "Was there really zero chabad in the Russian SFSR from the Holocaust till
   the lameds??? Even clandestine ones?").** There wasn't: Russia had nothing from Oct 1941 to 1984 because only the
   pre-war yeshivas and postings were in. Four places added, by hand in data/history-records.json and in
