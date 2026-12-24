@@ -162,20 +162,32 @@ def through(X, Y, on, B, bi, P, o):
     return R
 @njit(cache=True)
 def hit(a, b, mx, my): return a[0] < b[2] + mx and a[2] > b[0] - mx and a[1] < b[3] + my and a[3] > b[1] - my
+OUT_, IN_ = 45, 15                                                         # looks (tenths of a second): once gone a name stays away at least so long, once there it stays at least so long, else it blinks (notes 174 to 196)
 @njit(cache=True)
 def walk(rew, cin, cout, off):
-    """the best way through the part for one name: stands or not at each look"""
-    M = len(rew); a, b = 0., -1e9; F = np.zeros((M, 2), np.int8)                      # a: not there; b: there
-    a = 0.; b = rew[0] - cin[0]
+    """the best way through the part for one name: stands or not at each look; never away for less than OUT_ looks, nor there for less than IN_"""
+    M = len(rew); R = np.zeros(M + 1)
+    for m in range(M): R[m + 1] = R[m] + rew[m]
+    A = np.zeros(M); fa = np.full(M, -1, np.int64); L = np.full(M, -1e9); fl = np.full(M, -1, np.int64); E = np.full(M, -1e9)      # A[m]: away at m and free to come at m + 1, fa: the look it left at (-1: never came); E[m]: comes at m; L[m]: goes at m (no longer there at m), fl: the look it came at
+    E[0] = -cin[0]; be = -1e9; ke = -1
     for m in range(1, M):
-        x = b - cout[m]; na = a; F[m, 0] = 0
-        if x > a: na = x; F[m, 0] = 1
-        y = a - cin[m]; nb = b; F[m, 1] = 1
-        if y > b: nb = y; F[m, 1] = 0
-        a, b = na, nb + rew[m]
-    o = np.zeros(M, np.bool_); s = 1 if b > a else 0
-    for m in range(M - 1, -1, -1): o[m] = s == 1; s = F[m, s] if m else 0
-    return max(a, b), o
+        E[m] = A[m - 1] - cin[m] - R[m]
+        k = 0 if m == 1 else m - IN_
+        if m == 1 and E[0] > be: be = E[0]; ke = 0
+        if k > 0 and E[k] > be: be = E[k]; ke = k
+        L[m] = be + R[m] - cout[m]; fl[m] = ke
+        A[m] = A[m - 1]; fa[m] = fa[m - 1]; k = m - OUT_ + 1
+        if k > 0 and L[k] > A[m]: A[m] = L[k]; fa[m] = k
+    o = np.zeros(M, np.bool_); v = A[M - 1]; s = 0; k = fa[M - 1]
+    for m in range(max(1, M - OUT_), M):
+        if L[m] > v: v = L[m]; k = m
+    for m in range(M):
+        if E[m] + R[M] > v: v = E[m] + R[M]; s = 1; k = m
+    if s:
+        o[k:] = True; k = fa[k - 1] if k > 0 else -1
+    while k > 0:
+        e = fl[k]; o[e:k] = True; k = fa[e - 1] if e > 0 else -1
+    return v, o
 @njit(cache=True)
 def lay(X, Y, on, ok, bi, r, w, here, land, near, stop, B, ns, ln, title, cap, sc, vel, cost, side, up, score, want, choose, i0, i1):
     """the names one after the other, each round those that stand already"""

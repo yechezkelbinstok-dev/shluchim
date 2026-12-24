@@ -89,11 +89,16 @@ def sinai(C):
     splice(C, a, b, np.vstack([move(cam(a), W, 200), np.repeat([W], n - 200, 0)]), np.linspace(ms(a), ms(b), n), ride(n, L[25]['d0'], L[27]['d1'])); i['f0'], i['f1'] = f0 + 40, f1 + 40
     a, b, z = 1221, 2080, 1000; n = 440; m = 170; F['cam'][z:a] = move(cam(z), W, a - z).tolist(); q = next(q for q in C['captions'] if q['text'].startswith('He arrives in Eretz Yisroel')); L_ = q['f1'] - q['f0']; end = L[7]['d1']; arr = 1933
     splice(C, a, b, np.vstack([np.repeat([W], n - 60, 0), move(W, cam(b), m + 60)]), np.r_[np.linspace(ms(a), ms(arr), n), np.linspace(ms(arr), ms(b), m)], np.r_[ride(n, L[5]['d0'], end), [end] * m]); q['f0'] = a + n + 6; q['f1'] = q['f0'] + L_
+ONE_VIEW = {'frierdiker_rebbe': [(6590, 6925, 7030)]}      # (raw frames where the camera went near and out again for nothing: after the Frierdiker Rebbe's ride to Riga, October 1927, Leningrad and Riga are both in view already, and the Rebbe's ride five days later is seen in the same view; the nearing took eight names out and brought them back)
+def one_view(C, a, b, c):
+    """the camera stands from a to b, and takes up what is different in its next move, by c"""
+    F = C['frames']; q = np.array([(list(x) + [0])[:4] for x in F['cam'][a:c]], float); u = np.linspace(0, 1, c - b); u = 1 - u * u * (3 - 2 * u); d = q[0] - q[b - a]; q[b - a:] += u[:, None] * d; q[:b - a] = q[0]; F['cam'][a:c] = q.tolist()
 def first(C, clip, fps=60):
     """before anything else: a trip out of the data (its legs, its stretch of the path, its time)"""
     if clip == 'frierdiker_rebbe': wedding(C)
     if clip in ('rashab', 'frierdiker_rebbe'): war(C, clip)
     if clip == 'rr1930': sinai(C)
+    for q in ONE_VIEW.get(clip, ()): one_view(C, *q)
     if clip not in CUT: return
     i, j, sec = CUT[clip]; L = C['legs']; d0, d1 = L[i]['d0'], L[j]['d1']; w = d1 - d0; F = C['frames']; dist = np.array(F['dist'], float); a, b = int(np.searchsorted(dist, d0 - .05)), int(np.searchsorted(dist, d1 + .05, 'right')); n = max(2, int(sec * fps))
     b = max(b, a + 1); cam = np.array([(list(c) + [0])[:4] for c in F['cam']], float); a = max(a, 1); e = min(b + 40, len(dist) - 1); s = max(0, a - 40)       # (the camera from where it was a little before to where it is a little after, in one move)
