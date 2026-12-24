@@ -5,7 +5,17 @@ Read this whole file before doing anything. It is kept short on purpose: only wh
 
 ## 0. Dec 19 (read first)
 
-### STATE Dec 24, 07:25 UTC (newest; read first)
+### STATE Dec 24, 10:35 UTC (newest; read first)
+**Review copies:** all three parts are drawn (Part 1 53,386 frames, Part 2 35,375, Part 3 22,538; 60 fps) and looked through; what follows is the last round of small faults found while watching them.
+- Part 3 (being drawn again, review3/, code frozen3): marsh islands by New York and coast harbors (world.py base(), prep_world.py SHORE/shore/rims), a name never before its dot, the Rebbe's dot the same as at the
+  end of Part 2, Detroit's name goes when Minneapolis comes.
+- Part 2: rr1930 frames 12000-15000 again (sp11/): UNITED STATES was at the left edge for 20 s in summer 1930; film.py room() + room.json shift the camera where it stands still. tools/room.py lists such names and the
+  shift each would need. Tried on every clip: elsewhere the shift would push out bigger names (POLAND, GERMANY, ROMANIA, SPAIN), so only this one is in. Left as they are: ESTONIA 18-19 px from the top (Dec 1939, Nov 1928),
+  T'CHUM HAMOSHAV 27 px from the left (Haditch 1812), RUSSIAN EMPIRE 44 px from the right (Lubavitch views).
+- Part 1: rebuilt with spliced stretches (SWEDEN off the date, Romania 1918, the end caption of 1920).
+- **Then:** joins (chk: seam.py), stills of every scene, the morning message with the copies, stills, name pages, docs/PART3_PLAN.md and docs/DECIDED_OVERNIGHT.md.
+
+### STATE Dec 24, 07:25 UTC (older)
 The owner reviewed all three films and said go; asleep until the morning of Dec 24 (EST): "keep going until you're done everything", no questions overnight, then a review.
 **The notes:** work/video/design/journey/REVIEW_DEC23.md (1-26) and FILM_CORRECTIONS.md (27-134): the only authority. What is decided without asking: docs/DECIDED_OVERNIGHT.md
 (send it with the review copies). Part 3's plan: docs/PART3_PLAN.md. Nothing is approved yet; the final (Modal) render waits for the owner's yes; local 60 fps review copies are fine.

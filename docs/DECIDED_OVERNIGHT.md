@@ -47,3 +47,6 @@
 - **Khotin, 1918.** The northern tip of Bessarabia is shown as Austria's until November 1918, then Romania's. Before, a green wedge of Soviet land was left there.
 - **Country names that were missing** are in: Austria-Hungary in 1915, Romania, Hungary and Czechoslovakia after 1918, Latvia and Lithuania in 1922 to 1924, Prussia in 1794. "White Army" stands further south, where the front never runs through it.
 - **Part 3, names in the close-ups of Eretz Yisroel** (1949, 1956, 1967, 1976). Israel, Jordan, Syria, Egypt and Saudi Arabia have their names there too. Before, the ones whose usual place was out of the picture stood blank.
+- **Part 3, the coasts.** Harbors built later are off the coast of Eretz Yisroel in the whole film (Ashdod, the marinas of Tel Aviv, Herzliya and Ashkelon). The marsh islands by New York are drawn as land.
+- **Part 3, names and dots.** A town's name never comes up before its dot. In Morocco four of them did.
+- **"United States" in summer 1930** (New York, Boston, Washington) stood right at the left edge of the picture. The camera there is moved a little to the west, so the name is well inside.
