@@ -429,7 +429,7 @@ class Film:
         """a line of a country's name in the ink that reads best on its land: light on Nazi Germany, darker on the lands it holds, the T'chum in its own colour"""
         h = lambda d, n: ease((f - s.day(d)) / n)
         if t.startswith('T’CHUM'): return name(c, v, x, y, 'i', sz, skia.ColorSetARGB(225, 134, 80, 10), a, ls, 'c', .8, 8)
-        hl = t in HILLS; al = 215 if hl else 235 if t.startswith('UKRAINIAN') else 180; q = co.DARK.get(UNDER.get(t, '')) if s.area == 'west' else None
+        hl = t in HILLS; al = 215 if hl else 235 if t.startswith(('UKRAINIAN', 'WHITE')) else 215 if t in ('RED ARMY', 'GERMAN AND\nAUSTRIAN ARMIES') else 180; q = co.DARK.get(UNDER.get(t, '')) if s.area == 'west' else None
         if q: al += (240 - al) * h(q[0], 130) * (1 - h(q[1], 130))
         elif t in UNDER and s.area == 'west': al = 240
         u = 0.

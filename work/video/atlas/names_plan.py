@@ -167,7 +167,7 @@ def through(X, Y, on, B, bi, P, o):
     return R
 @njit(cache=True)
 def hit(a, b, mx, my): return a[0] < b[2] + mx and a[2] > b[0] - mx and a[1] < b[3] + my and a[3] > b[1] - my
-OUT_, IN_ = 45, 15                                                         # looks (tenths of a second): once gone a name stays away at least so long, once there it stays at least so long, else it blinks (notes 174 to 196)
+OUT_, IN_ = 45, 40                                                         # looks (tenths of a second): once gone a name stays away at least so long, once there it stays at least so long, else it blinks (notes 174 to 196)
 @njit(cache=True)
 def walk(rew, cin, cout, off):
     """the best way through the part for one name: stands or not at each look; never away for less than OUT_ looks, nor there for less than IN_"""

@@ -24,8 +24,8 @@ def solve(F, who, text, sz, ls, d0, d1, T, land):
         m &= see if abs(sc - F.sc[fr[0]]) < 1e-3 and np.hypot(*(F.ck[f] - F.ck[fr[0]])) * sc < 1 else land(F, f, who)
         if m.sum() < 200: continue
         D = cv2.distanceTransform(np.pad(m, 1), cv2.DIST_L2, 5)[1:-1, 1:-1] * 2; e = cv2.erode(np.pad(m, 1), np.ones((int(h + 9) // 1 | 1, int(w + 13) // 1 | 1), np.uint8))[1:-1, 1:-1]; b, b2 = np.zeros_like(m), np.zeros_like(m)
-        for x0, y0, x1, y1 in T(f): [cv2.rectangle(b_, (int((x0 - w - p) / 2), int((y0 - h - q_) / 2)), (int((x1 + w + p) / 2), int((y1 + h + q_) / 2)), 1, -1) for b_, p, q_ in ((b, 13, 7), (b2, 28, 14))]
-        _, lab, st, ce = cv2.connectedComponentsWithStats(m); big = 1 + int(st[1:, 4].argmax()); c = ce[big] * 2; I = (gy // 2).clip(0, 539), (gx // 2).clip(0, 959); ok = (e[I] > 0) & (b[I] == 0); off = np.hypot((gx - c[0]) / 1.3, gy - c[1]) / 420; C[k] = np.where(ok, 1.5 * (b2[I] > 0) + 1.6 * off - np.minimum(D[I], 110) / 160, np.where(e[I] > 0, 6., 40.) + off); good[k] = ok.any()
+        for x0, y0, x1, y1 in T(f): [cv2.rectangle(b_, (int((x0 - w - p) / 2), int((y0 - h - q_) / 2)), (int((x1 + w + p) / 2), int((y1 + h + q_) / 2)), 1, -1) for b_, p, q_ in ((b, 20, 12), (b2, 32, 24))]
+        _, lab, st, ce = cv2.connectedComponentsWithStats(m); big = 1 + int(st[1:, 4].argmax()); c = ce[big] * 2; I = (gy // 2).clip(0, 539), (gx // 2).clip(0, 959); ok = (e[I] > 0) & (b[I] == 0); off = np.hypot((gx - c[0]) / 1.3, gy - c[1]) / 420; C[k] = np.where(ok, 4.2 * (b2[I] > 0) + 1.6 * off - np.minimum(D[I], 110) / 160, np.where(e[I] > 0, 6., 40.) + off); good[k] = ok.any()
     if os.environ.get('DBG') and (K := [q for q in range(len(fr)) if fr[q] >= int(os.environ['DBG'])]): k = K[0]; cv2.imwrite(f"{os.environ['OUTP']}{who}_{fr[0]}.png", np.uint8(np.clip(C[k], 0, 8) * 30).repeat(6, 0).repeat(6, 1))
     # the way of the name through all this: the least of (how far from the middle) + (how far it goes)
     n = len(fr); S = C[0].copy(); B = np.zeros((n,) + gx.shape, np.int8); sh = [(a, b) for a in range(-REACH, REACH + 1) for b in range(-REACH, REACH + 1)]
