@@ -9,6 +9,7 @@ PLAIN = {'Göteborg', 'Stockholm', 'Vichy', 'Nice', 'Marseille', 'Lisbon'}   # s
 WEIGHT = {'Kremenchug': [('1812-09-01', 'chabad')], 'Shklov': [('1772', 'chabad')], 'Poltava': [('1885', 'chabad')]}      # (Poltava: Reb Yaakov Mordechai Bezpalov, its Chabad rav for over 30 years until 5676)
 HIDE = {'Otvotsk': '1935-07-01'}                                        # not on the map before he moves there
 SIDE = (0, .03, .05, .06, .07, .08, .10, .11)                            # right of its dot if all else is equal, then left, above, below, the corners
+SET = {('alter_rebbe', 'Haditch'): 6}                                          # a side given by hand, where what comes in the next piece asks for it: the Mitteler Rebbe's way out of Haditch ran through the word
 FIRST = {'Lubavitch', 'Liadi', 'Horodok'}                                         # of the towns of the same weight, these are set down first
 STEP, FADE = 6, 48                                                     # frames between looks; frames a name takes to come in the middle of the picture
 class Item: pass
@@ -168,7 +169,7 @@ def plan(F, carry=None):
             for side in range(8):
                 B = np.stack(F.boxes(q.t[0], q.k, q.X, q.Y)[side], 1); see, bad = faults(B, q.a, q.X, q.Y, q.stop); see = see | ((q.X > 0) & (q.X < 1920) & (q.Y > 0) & (q.Y < 1080)); c = see & clash(B, q.a, D); ln = online(B, q.a) & see
                 if not q.stop: c = c | ln
-                W = windows(see, bad | c, q.a, first, last, q.late, strict=not q.stop and (STRICT > 1 or STRICT and q.k == 'town')); on = sum(w[4] for w in W); score = (on - (1.0 * sum(int(ln[x:y].sum()) for x, y, *_ in W) if q.stop else 0) + (9e3 if q.a == 0 and q.t[0] in carry and carry[q.t[0]][0] == side and W and W[0][0] == 0 else 0) + (.25 * on if any(w[2] == side for w in F.P.get(q.i, ())) else 0) - SIDE[side] * on - (.4 * pale(B, q.a) * on if on and q.k in ('town', 'chabad') and q.t[0] not in FIRST else 0), )
+                W = windows(see, bad | c, q.a, first, last, q.late, strict=not q.stop and (STRICT > 1 or STRICT and q.k == 'town')); on = sum(w[4] for w in W); score = (on - (1.0 * sum(int(ln[x:y].sum()) for x, y, *_ in W) if q.stop else 0) + (9e3 if q.a == 0 and q.t[0] in carry and carry[q.t[0]][0] == side and W and W[0][0] == 0 else 0) + (.25 * on if any(w[2] == side for w in F.P.get(q.i, ())) else 0) + (9e3 if SET.get((F.clip, q.t[0])) == side else 0) - SIDE[side] * on - (.4 * pale(B, q.a) * on if on and q.k in ('town', 'chabad') and q.t[0] not in FIRST else 0), )
                 if on and (best is None or score > best[0]): best = (score, side, W, B)
                 if q.stop: q.alt = getattr(q, 'alt', []) + [(int((see & (bad | c)).sum()) + .5 * int(ln.sum()), side, B, see)]
             if q.a == 0 and q.t[0] in carry and not (best and best[1] == carry[q.t[0]][0] and best[2][0][0] == 0):      # (it stood there when the piece before ended, and cannot stay: it goes slowly, and may come elsewhere later)
