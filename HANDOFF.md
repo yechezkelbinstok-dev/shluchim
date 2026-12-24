@@ -5,7 +5,7 @@ Read this whole file before doing anything. It is kept short on purpose: only wh
 
 ## 0. Dec 19 (read first)
 
-### STATE Dec 24, 06:55 UTC (newest; read first)
+### STATE Dec 24, 07:35 UTC (newest; read first)
 The owner reviewed all three films and said go; asleep until the morning of Dec 24 (EST): "keep going until you're done everything", no questions overnight, then a review.
 **The notes:** work/video/design/journey/REVIEW_DEC23.md (1-26) and FILM_CORRECTIONS.md (27-134): the only authority. What is decided without asking: docs/DECIDED_OVERNIGHT.md
 (send it with the review copies). Part 3's plan: docs/PART3_PLAN.md. Nothing is approved yet; the final (Modal) render waits for the owner's yes; local 60 fps review copies are fine.
@@ -16,9 +16,11 @@ holds a new drawing against an old one).
 **Dec 24, 06:00-06:55:** every town's place checked against geonames.org (tools/towns.py): Liadi, Novgorod-Seversky (80 km off), Zaslav, Sergiev Posad and others put right (PLACE in film.py). Two knots out of the
 1772 border by Velizh. Country names (tools/online.py, noland.py, lands.py, tryspot.py): none has his line through it any more, America is named in 1930, RUSSIAN EMPIRE stands by Kaluga during the war of 1812.
 Haditch's name sits above the road (SET in names.py). ontown.py = his line through a town's name.
-**Being made (scratchpad, not in the repo: too big):** review copies. Part 2: render2d.sh -> review/part2.mp4 (code frozen4). Part 3: render3.sh -> review3/part3.mp4 (frozen3).
+**07:00-07:35:** SWEDEN, ESTONIA (March 1940), OTTOMAN MOLDAVIA (1777) and RUSSIAN EMPIRE (the Mitteler Rebbe) show; tools/missing.py lists a country in the picture for six seconds or more with no name.
+**Being made (scratchpad, not in the repo: too big):** review copies. Part 3 is done and looked through (review3/part3.mp4, stills/part3_0N.jpg). Part 2: render2d.sh -> review/part2.mp4 (code frozen4).
 Part 1: render1.sh -> review1/part1.mp4 (frozen1), waits for part2.done. All in pieces with .ok marks: run the script again and it goes on where it stopped.
-**Then:** a still of every scene out of the review copies; the morning message (short, plain): the three copies, stills, name pages, Part 3's plan, the list of decisions.
+finish.sh waits for each part and makes its stills of every scene (stills/) and the copies to send (send/, 60 fps, split so each file is under about 220 MB); send/all.done = all made.
+**Then:** look at the finished pieces and stills; the morning message (short, plain): the three copies, stills, name pages, Part 3's plan, the list of decisions.
 **A new machine:** pip install skia-python osmium scikit-image numba; apt-get install libegl1 libgl1; unpack work/video/atlas/built/atlas_inputs.tar.xz and atlas_world.tar.xz into $ATLAS_DATA (the clips' data, the
 ways, the fronts, Part 3's world); map data again with dem_get.py, ohm_get, rail_get.py, rail_fill.py, rail_us.py, then prep.py (land, lakes, rivers; both areas), prep_states.py (both areas), civil.py
 (makes fronts/civil.npz, too big to keep here), shade.py, tchum.py. sail.py CLIP makes the ships' ways again.
