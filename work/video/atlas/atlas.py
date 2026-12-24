@@ -79,7 +79,8 @@ class Atlas:
             k = np.clip(B(a, 4) * 3, 0, 1)[..., None]; np.save(f, ((small * k + big * (1 - k)) * 255).astype(np.uint8))
         s.C = np.load(f)
     def lod(s, X, sc): ks = sorted(k for k in X if not (OUT[0] and isinstance(pc.LOD[s.area].get(k), tuple))); return X[next((k for k in ks if k >= sc * 0.98), ks[-1])]
-    def ground(s, W, H, cx, cy, sc, rot):
+    def ground(s, W, H, cx, cy, sc, rot, land=None):                   # (land: only where there is any is the relief worked out)
+        blocks = [(slice(y, min(H, y + 135)), slice(x, min(W, x + 160))) for y in range(0, H, 135) for x in range(0, W, 160) if land is None or land[y:y + 135, x:x + 160].any()]
         st = 8; gx, gy = np.meshgrid(np.arange(0, W + st, st, np.float64), np.arange(0, H + st, st, np.float64)); u, v = (gx - W / 2) / sc, (gy - H / 2) / sc; c, n = math.cos(rot), math.sin(rot)
         lo, la = pc.tr(s.area)[1].transform((cx + u * c + v * n) * 1000, -(cy - u * n + v * c) * 1000); up = lambda a: cv2.resize(a.astype(np.float32), None, fx=st, fy=st, interpolation=cv2.INTER_LINEAR)
         mx = (lo + 180) / 360; my = (1 - np.log(np.tan(np.radians(la)) + 1 / np.cos(np.radians(la))) / math.pi) / 2; a, b = mx.shape[0] // 2, mx.shape[1] // 2
@@ -91,7 +92,8 @@ class Atlas:
                 px, py = mx * 2 ** z * 256 - x0 * 256 - .5, my * 2 ** z * 256 - y0 * 256 - .5; e = np.minimum(np.minimum(px, w - 1 - px), np.minimum(py, h - 1 - py)); c = np.clip(e / 90, 0, 1)
                 if c.max() <= 0: continue
                 a, b = min(max(0, int(px.min()) - 3), w - 8), min(max(0, int(py.min()) - 3), h - 8); A = np.asarray(s.M[z, name][b:max(b + 8, int(py.max()) + 4), a:max(a + 8, int(px.max()) + 4)])
-                im = cv2.remap(A, fine(px - a), fine(py - b), cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE).astype(np.float32) / 128
+                qx, qy = fine(px - a), fine(py - b); im = np.ones((H, W), np.float32)
+                for q in blocks: im[q] = cv2.remap(A, qx[q], qy[q], cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE).astype(np.float32) / 128
                 if c.min() >= 1: return im
                 P.append((im, fine(c)))
             r = one(z - 1) if z - 1 in s.J else np.ones((H, W), np.float32)
@@ -111,11 +113,11 @@ class Atlas:
             v = np.empty((H, W, 4), np.uint8); f.makeImageSnapshot().readPixels(skia.ImageInfo.Make(W, H, skia.kBGRA_8888_ColorType, skia.kPremul_AlphaType), v, W * 4, 0, 0); r = np.empty((H, W, 3), np.uint8); _top(o, v, r); return r, M
         mix = mix or [(1, fills, lines)]; whose = None if fronts or push else tuple((w, tuple((c, id(p)) for c, p in fi), id(li)) for w, fi, li in mix)
         if whose is not None and K.get('whose') == whose: f = skia.Surface.MakeRasterN32Premul(W, H); c = f.getCanvas(); c.drawImage(K['img'], 0, 0, skia.SamplingOptions(), skia.Paint(BlendMode=skia.BlendMode.kSrc)); c.concat(M); return finish(K['o'], f, c)
-        G = K['G'] if same else K.setdefault('G', s.ground(W, H, cx, cy, sc, rot))
         def mask(draw):
             f = skia.Surface.MakeRaster(skia.ImageInfo.Make(W, H, skia.kAlpha_8_ColorType, skia.kPremul_AlphaType)); c = f.getCanvas(); c.clear(0); c.concat(M); draw(c); return np.frombuffer(f.makeImageSnapshot().tobytes(), np.uint8).reshape(H, -1)[:, :W].astype(np.float32) / 255
         lp = s.lod(s.land, sc); r = 1115 / sc; kp = [(p(cx, cy, r), v) for k, p in s.lod(s.lakes, sc).items() for v in [min(1, max(0, (2. ** k * sc * sc - 26) / 26))] if v > .02] if s.lakes else []; P = skia.Paint(AntiAlias=True, Color=0xFF000000)
         a = K['a'] if same else mask(lambda c: (c.drawPath(lp, P), [c.drawPath(p, skia.Paint(AntiAlias=True, BlendMode=skia.BlendMode.kDstOut, Color=skia.ColorSetARGB(round(255 * v), 0, 0, 0))) for p, v in kp]))
+        G = K['G'] if same else K.setdefault('G', s.ground(W, H, cx, cy, sc, rot, a))
         T = []                                                           # (mix: more than one day's borders at once, one giving way to the next)
         for w, fi, _ in mix:
             f = skia.Surface(W, H); c = f.getCanvas(); c.clear(0xFFFFFFFF); c.concat(M)
