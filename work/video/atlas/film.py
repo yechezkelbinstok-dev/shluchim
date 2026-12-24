@@ -418,11 +418,17 @@ class Film:
                 for P, b in L: way(P, 'rail', col, a * b)
             for P, m, col, a in s.lines(f): way(P, m, col, a)
             # the names (names_plan.py): each in its one spot, on its one side, for the whole part; it comes and goes slowly, and only where the plan says
-            import names; show = lambda R: next(((q, k, (ease((f - a) / names.FADE) if sa else 1) * (ease((b - f) / names.FADE) if sb else 1)) for a, b, q, k, sa, sb in R if a <= f < b), None)
+            import names; show = lambda R: next(((q, k, (ease((f - a) / (names.FADE if sa is True else sa)) if sa else 1) * (ease((b - f) / (names.FADE if sb is True else sb)) if sb else 1)) for a, b, q, k, sa, sb in R if a <= f < b), None)
             for i, R in s.PC.items():                                   # the countries: one place each
                 r = show(R)
                 if not r or r[2] < .01: continue
-                t, x, y, sz, ls = s.N[i][2:7]; X0, Y0 = scr((x, y)); q = t.split('\n'); w = max(s.w(v, 'm', sz, ls) for v in q); X0 += {'l': w / 2, 'c': 0, 'r': -w / 2}[s.N[i][7] if len(s.N[i]) > 7 else 'c']
+                t, x, y, sz, ls = s.N[i][2:7]; X0, Y0 = scr((x, y)); q = t.split('\n'); w = max(s.w(v, 'm', sz, ls) for v in q); al = s.N[i][7] if len(s.N[i]) > 7 else 'c'
+                if len(al) > 1:                                         # (a name that only gains a word: the word it had stays where it was, never fading, and the new one comes before it; note 241)
+                    v = t[:-len(al)]; o_ = next((show(q_) for j, q_ in s.PC.items() if j != i and s.N[j][2] == al), None); wv, wa = s.w(v, 'm', sz, ls), s.w(al, 'm', sz, ls)
+                    if -wv - wa < X0 < W + wv and -90 < Y0 < H + 90: name(c, v, X0 + wa / 2 - w / 2 - wa / 2, Y0 + sz * .36, 'm', sz, skia.ColorSetARGB(180, 48, 40, 36), r[2], ls, 'c', .8, 8); name(c, al, X0, Y0 + sz * .36, 'm', sz, skia.ColorSetARGB(180, 48, 40, 36), 1. if o_ and o_[2] > 0 else r[2], ls, 'c', .8, 8)
+                    continue
+                if any(len(s.N[j]) > 7 and s.N[j][7] == t and (q_ := show(R_)) and q_[2] > 0 for j, R_ in s.PC.items()): continue
+                X0 += {'l': w / 2, 'c': 0, 'r': -w / 2}[al]
                 if not (-w / 2 - 40 < X0 < W + w / 2 + 40 and -90 < Y0 < H + 90): continue
                 tch = t.startswith('T’CHUM'); [name(c, v, X0, Y0 + (j - (len(q) - 1) / 2) * sz * 1.35 + sz * .36, 'i' if tch else 'm', sz, skia.ColorSetARGB(225, 134, 80, 10) if tch else skia.ColorSetARGB(180, 48, 40, 36), r[2], ls, 'c', .8, 8) for j, v in enumerate(q)]   # (the T'chum is no country: its own colour)
             for i, R in s.P.items():

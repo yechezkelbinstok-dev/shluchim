@@ -59,7 +59,7 @@ class Part:
     def lands(s):
         F = s.F[0]
         for i, q in enumerate(F.N):
-            d0, d1, txt, x, y, sz, ls = q[:7]; al = q[7] if len(q) > 7 else 'c'; X, Y = s.scr(x, y); L = txt.split('\n'); w = max(F.w(v, 'm', sz, ls) for v in L); h = sz * 1.35 * len(L) - sz * .2; ok = (s.day >= d0) & (s.day < d1); x0 = {'l': 0, 'c': -w / 2, 'r': -w}[al]
+            d0, d1, txt, x, y, sz, ls = q[:7]; al = q[7] if len(q) > 7 else 'c'; X, Y = s.scr(x, y); L = txt.split('\n'); w = max(F.w(v, 'm', sz, ls) for v in L); h = sz * 1.35 * len(L) - sz * .2; ok = (s.day >= d0) & (s.day < d1); x0 = {'l': 0, 'c': -w / 2, 'r': -w}[al] if len(al) == 1 else F.w(al, 'm', sz, ls) / 2 - w
             on = (X + x0 + w > -300) & (X + x0 < 2220) & (Y > -h - 200) & (Y < 1280 + h)
             if not (on & ok).any(): continue
             s.items.append(dict(name=txt, i=i, X=X, Y=Y, ok=ok, on=on, here=np.zeros(s.M, bool), stop=False, kd=np.zeros(s.M, int), bi=np.zeros(s.M, int), near=0., land=True, B=np.array([[[x0, -h / 2, x0 + w, h / 2]]]), r=np.zeros(s.M), w=np.full(s.M, WORTH['land'] * (1.2 if sz >= 26 else 1.)), pr=(1, -sz, 0, 0, txt)))
@@ -146,7 +146,7 @@ class Part:
                 if a['d'][1] == b['d'][0]:
                     for x in range(len(a['on'])):
                         for y in range(len(b['on'])):
-                            if a['on'][x][3] and b['on'][y][2] and abs(a['on'][x][1] - b['on'][y][0]) <= 2 * STEP: m = (a['on'][x][1] + b['on'][y][0]) // 2; a['on'][x] = (*a['on'][x][:1], m + names.FADE // 2, *a['on'][x][2:]); b['on'][y] = (m - names.FADE // 2, *b['on'][y][1:]); print('one after the other:', a['name'].replace('\n', ' '), '->', b['name'].replace('\n', ' '), m)
+                            if a['on'][x][3] and b['on'][y][2] and abs(a['on'][x][1] - b['on'][y][0]) <= 2 * STEP: m = (a['on'][x][1] + b['on'][y][0]) // 2; a['on'][x] = (*a['on'][x][:1], m + names.TURN // 2, a['on'][x][2], names.TURN); b['on'][y] = (m - names.TURN // 2, b['on'][y][1], names.TURN, b['on'][y][3]); print('one after the other:', a['name'].replace('\n', ' '), '->', b['name'].replace('\n', ' '), m)
         s.tell(I, side, up)
         os.makedirs(f'{A}/names_plan', exist_ok=True); json.dump(o, open(f'{A}/names_plan/part{s.part}.json', 'w'), ensure_ascii=False, indent=0); print('written', len(o['towns']), 'towns', len(o['lands']), 'countries')
 @njit(cache=True)

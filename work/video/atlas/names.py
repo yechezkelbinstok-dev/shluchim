@@ -1,6 +1,6 @@
 # What the names of Parts 1 and 2 go by (names_plan.py plans them for a whole part at once; film.py draws them), and a clip's share of the plan.
 import os, json, numpy as np, town_years as TY
-A = os.path.dirname(os.path.abspath(__file__)); STEP, FADE = 6, 72                                            # frames between looks; frames a name takes to come or to go
+A = os.path.dirname(os.path.abspath(__file__)); STEP, FADE, TURN = 6, 72, 24                                   # frames between looks; frames a name takes to come or to go; frames one name of a land takes to become the next
 # The owner, Dec 24: "Are they really all towns that mattered to Lubavitch/Chassidim or very important Jewish towns at the time???" They were not: about sixty had come
 # along with the base map. Gone over one by one (tools/towns_ved.py counts each in Vedaata's text, and Chabadpedia's pages of towns): OUT is off the film; ONLY (town_years.py) is there just for its own time, with the source for each.
 OUT = set('''Maloyaroslavets Gzhatsk Kaluga Tula Voronezh Belgorod Bryansk Roslavl Tver Yaroslavl Cherkassy Memel Tilsit Stettin Breslau Dresden Mitau Reval Zaslav Lutzk Ostroh Kremenitz Chudnov
@@ -20,7 +20,7 @@ def clip(F):
         if n not in at: F.T.append((n, *q['at'], 'town', 9)); at[n] = len(F.T) - 1
         z = [(f - o, k) for f, k in q['size']]; F.TS[at[n]] = z; look = lambda f: [k for g, k in z if g <= max(f, z[0][0])][-1]; F.P[at[n]] = [(a, b, e, look(max(a, 0)) + '+' * bool(q['stop']), x, y) for a, b, e, _, x, y in R]
     for i, r in p['lands'].items():
-        R = [(a - o, b - o, 0, 'land', bool(x), bool(y)) for a, b, x, y in r['on'] if a < o + N and b > o]
+        R = [(a - o, b - o, 0, 'land', x, y) for a, b, x, y in r['on'] if a < o + N and b > o]
         if R: assert F.N[int(i)][2] == r['name'], 'the list of countries has changed: plan the names again'; F.PC[int(i)] = R
 def better(S, I, side, rounds, t0):
     """the sides gone over again: another side for a name that takes the place of others, kept if the names together stand better"""

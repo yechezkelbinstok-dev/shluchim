@@ -559,3 +559,4 @@ The drawing of the new Part 3 copy was stopped at 16:29 UTC (a quarter done): th
 242. (to 224) "Also, I'm realizing now, it could be actually you already had different dots for the Rebbe and the Frierdiker Rebbe. So I might have been wrong to ask you, but I'm not sure."
      What was found: half so: the Rebbe's dot is smaller (6 px against 9.5) with a white edge, but the same red, and the line is the same. Told the owner; still to do: a colour of his own when the two are apart.
 243. (Part 2b, 1935 or 1939, a caption) "Why would you say nearby Warsaw? We already know Warsaw is near Otwock."
+     To do for 243: "...Days later the Frierdiker Rebbe moves from Otvotsk to Warsaw" (without "nearby"); the caption of 1935, "He moves to Otvotsk, near Warsaw, and brings Tomchei Tmimim there with him", stays and says it once.
