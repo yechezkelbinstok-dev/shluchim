@@ -456,7 +456,9 @@ class Film:
         if layers == 'map': over = None
         fr = [(col, p, s.war.land(w), dk, al, st) for col, p, w, dk, al, st in s.war.at(f)] if s.war else []        # (the Civil War, civil.py; before it and after it the borders on the map)
         fr = fr or [(s.hue('Germany', col, f) if col == co.COL['Germany'] else col, p, s.whole(over, x.on, sc), dk, al, False) for x in s.fronts for col, p, over, dk, al in x.at(f)]
-        q = s.date[np.clip(np.arange(f - 24, f + 25, 2), 0, len(s.date) - 1)]; n, k = np.unique(np.searchsorted(s.S0, q, 'right') - 1, return_counts=True); mix = [(m / 25, *s.seen(s.S[max(0, i)][0], sc, f)) for i, m in zip(n, k)]   # (when borders change, the old give way to the new over most of a second)
+        if not hasattr(s, '_hw'):
+            from scipy.ndimage import gaussian_filter1d as gf; s._hw = gf(np.where((s.date > np.datetime64('1917-12-10', 'ms').astype(np.int64)) & (s.date < np.datetime64('1920-12-31', 'ms').astype(np.int64)), 60., 24.), 40)    # (slower in the Civil War, where so many change at once; note 150)
+        q = s.date[np.clip(np.round(f + np.linspace(-1, 1, 25) * s._hw[f]).astype(int), 0, len(s.date) - 1)]; n, k = np.unique(np.searchsorted(s.S0, q, 'right') - 1, return_counts=True); mix = [(m / 25, *s.seen(s.S[max(0, i)][0], sc, f)) for i, m in zip(n, k)]   # (when borders change, the old give way to the new over most of a second)
         for p in s.push:
             q = p.at(f)
             if q: return s.a.frame(lo, la, sc, (), None, rot, W, H, over, fronts=fr, mix=[(1, *s.seen(p.old, sc, f))], push=(q, *s.seen(p.new, sc, f)))[0]

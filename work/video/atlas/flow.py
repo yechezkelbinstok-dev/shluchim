@@ -55,16 +55,22 @@ def rings(f):
 def key(t): t = np.asarray(t, float); return hashlib.sha1(np.round(t[(t >= civil.A0) & (t < civil.Z0)], 3).tobytes() + open(os.path.join(HERE, 'civil.py'), 'rb').read()).hexdigest()
 def rate(d): a, b = who(d), who(d + 1.); return float((a != b)[SEE].sum() * (2 * ST) ** 2)
 SEE = np.s_[:, :]
-def pace(d0, d1, n, still=.3):
+def pace(d0, d1, n, still=.3, first=None):
     """a date for each of n frames: more of them where more land changes hands"""
     d = np.arange(day(d0), day(d1), 1.)
-    with Pool(int(os.environ.get('N', 4))) as p: A = np.array(p.map(rate, d.tolist(), chunksize=len(d) // 16 + 1))
-    B = g1(A, 5., mode='nearest'); w = B + still * B.mean(); c = np.r_[0, np.cumsum(w)]; x = np.interp(np.linspace(0, c[-1], n), c, np.r_[d, d[-1] + 1]); return g1(x, 14., mode='nearest'), A
+    k = f'{at.D}/fronts/rate_{d0}_{hashlib.sha1(open(os.path.join(HERE, "civil.py"), "rb").read()).hexdigest()[:8]}.npy'
+    if os.path.exists(k): A = np.load(k)
+    else:
+        with Pool(int(os.environ.get('N', 4))) as p: A = np.array(p.map(rate, d.tolist(), chunksize=len(d) // 16 + 1))
+        np.save(k, A)
+    B = g1(A, 5., mode='nearest'); w = B + still * B.mean()
+    if first: m = d < day(first[0]); w[m] = w[m].mean() * .5 + w[m] * .5; w[m] *= first[1] / (n - first[1]) * w[~m].sum() / w[m].sum()      # (so many frames for the days up to then)
+    c = np.r_[0, np.cumsum(w)]; x = np.interp(np.linspace(0, c[-1], n), c, np.r_[d, d[-1] + 1]); return g1(x, 14., mode='nearest'), A
 if __name__ == '__main__' and sys.argv[1] == 'pace':
     import time; z = time.time(); o = {}
-    for clip, a, b, n in (('rashab', '1917-12-22', '1920-02-25', 1630), ('frierdiker_rebbe', '1920-04-15', '1920-11-22', 610)):
-        x, A = pace(a, b, n); o[clip] = [[int(k), str(np.datetime64(int(x[k] * 864e5), 'ms'))[:16]] for k in [*range(0, n - 1, 15), n - 1]]; print(clip, [(k, d[:10]) for k, d in o[clip][::6]], round(time.time() - z, 1), flush=True)
+    for clip, a, b, n, first in (('rashab', '1917-12-22', '1920-02-25', 1930, ('1918-02-21', 230)), ('frierdiker_rebbe', '1920-04-15', '1920-11-22', 610, None)):
+        x, A = pace(a, b, n, first=first); o[clip] = [[int(k), str(np.datetime64(int(x[k] * 864e5), 'ms'))[:16]] for k in [*range(0, n - 1, 15), n - 1]]; print(clip, [(k, d[:10]) for k, d in o[clip][::6]], round(time.time() - z, 1), flush=True)
     json.dump(o, open(os.path.join(HERE, 'civil_pace.json'), 'w')); sys.exit()
 if __name__ == '__main__':
     import film, names; film.at.Atlas = lambda a: None; film.FRONTS = {}; film.co.PUSH = []; names.plan = lambda F, c=None: [setattr(F, k, {}) for k in ('P', 'PC', 'last')]
-    c = sys.argv[1]; import time; z = time.time(); F = film.Film(c); print('film', round(time.time() - z, 1), flush=True); o = make(c, np.array(F.date) / 86400000.); print(c, len(o or ()), 'looks', round(time.time() - z, 1), 's')
+    c = sys.argv[1]; import time; z = time.time(); F = film.Film(c); print('film', round(time.time() - z, 1), flush=True); o = make(c, np.array(F.date) / 86400000.); print(c, 0 if o is None else len(o), 'frames', round(time.time() - z, 1), 's')
