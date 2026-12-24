@@ -69,6 +69,7 @@ def one(a):
             b = max(c, key=c.get)
             if O_[j] == -2 or c[b] > 0.5 * L[j]: O_[j] = b
     lap('scraps'); names = [K[j] for j in np.unique(O_[O_ >= 0])]; geo = [shapely.coverage_union_all(P[O_ == j]) for j in np.unique(O_[O_ >= 0])]; out = {'fills': {}, 'lines': {}}; lap('join')
+    import snap; names, geo, on_r, hand = snap.better(names, geo, day, AREA); T['on rivers, km'] = on_r; T['by hand, km'] = hand; lap('rivers')
     for s, t in LOD.items():
         box_ = pc.LOD[AREA][s][1] if isinstance(pc.LOD[AREA][s], tuple) else None; g, nm = geo, names
         if box_: b = pc.pr(shapely.segmentize(shapely.box(*box_), 0.5)); g = [x.intersection(b) for x in geo]; nm, g = zip(*[(k, x) for k, x in zip(names, g) if not x.is_empty])

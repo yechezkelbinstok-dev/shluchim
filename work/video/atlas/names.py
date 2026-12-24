@@ -5,6 +5,7 @@
 import math, numpy as np
 STRICT = 1                                                              # who may come or go in the middle of the picture during a zoom: 0 all, 1 not the plain towns, 2 only his stops of the moment
 EARLY = {'Haditch': '1812-12-15'}                                        # a town of no weight for Chabad until a day
+SIDE = (0, .03, .05, .06, .07, .08, .10, .11)                            # right of its dot if all else is equal, then left, above, below, the corners
 STEP, FADE = 6, 48                                                     # frames between looks; frames a name takes to come in the middle of the picture
 class Item: pass
 def looks(F):
@@ -97,9 +98,10 @@ def plan(F, carry=None):
                     while k > x and see[k - 1] and not z[k - 1]: k -= 1
                     sy = k > x and bool(see[k - 1]); y = k
                 elif dies and y == n and see[n - 1]: sy = True
+            if y < n and not sy and y - x > 1 and not see[y - 1]: y -= 1      # (it was already off the picture)
             if y <= x: continue
             on = int(see[x:y].sum())
-            if on * STEP < (240 if sx or sy else 40): continue
+            if on * STEP < (150 if born or dies else 240 if sx or sy else 40): continue
             o.append((x, y, sx, sy, on))
         return o
     F.P, F.PC = {}, {}; carry = carry or {}
@@ -123,23 +125,34 @@ def plan(F, carry=None):
         X, Y = scr(x, y); L = txt.split('\n'); w = max(F.w(v, 'm', sz, ls) for v in L); h = sz * 1.35 * len(L) - sz * .2; ok = np.array([d0 <= d < d1 for d in days]); near = ok & (X > -w / 2 - 60) & (X < 1920 + w / 2 + 60) & (Y > -h) & (Y < 1080 + h)
         for a, b in runs(near):
             q = Item(); q.i, q.a, q.b, q.X, q.Y, q.t, q.k, q.stop = i, a, b, X[a:b], Y[a:b], (txt,), 'land', False; q.box = np.stack([q.X - w / 2, q.Y - h / 2, q.X + w / 2, q.Y + h / 2], 1); q.born = a > 0 and not ok[a - 1]; q.dies = b < M and not ok[b]; q.o = (1, 0, 0, 0, -sz, 0); its.append(q)
-    its.sort(key=lambda q: q.o)
-    for q in its:
-        first, last = q.a == 0 and (not carry or q.t[0] in carry), q.b == M
-        if q.k == 'land':
-            see, bad = faults(q.box, q.a, q.X, q.Y, False); bad |= see & clash(q.box, q.a)
-            for x, y, sx, sy, on in windows(see, bad, q.a, first, last, q.born, q.dies, strict=STRICT > 1): F.PC.setdefault(q.i, []).append((int(fr[q.a + x]) if q.a + x else -99, int(fr[min(q.a + y, M - 1)]) if q.a + y < M else N + 99, 0, 'land', sx, sy)); done.append((q.a + x, q.a + y, q.box[x:y], None, q.t[0]))
-            continue
-        o = F.ST[q.k][2] + 1; D = np.stack([q.X - o, q.Y - o, q.X + o, q.Y + o], 1); best = None
-        for side in range(4):
-            B = np.stack(F.boxes(q.t[0], q.k, q.X, q.Y)[side], 1); see, bad = faults(B, q.a, q.X, q.Y, q.stop); see = see | ((q.X > 0) & (q.X < 1920) & (q.Y > 0) & (q.Y < 1080)); c = see & clash(B, q.a, D); ln = online(B, q.a) & see
-            if not q.stop: c = c | ln
-            W = windows(see, bad | c, q.a, first, last, q.late, strict=not q.stop and (STRICT > 1 or STRICT and q.k == 'town')); on = sum(w[4] for w in W); score = (on - (1.0 * sum(int(ln[x:y].sum()) for x, y, *_ in W) if q.stop else 0) + (.15 * on if carry.get(q.t[0]) == side and q.a == 0 else 0) + (.25 * on if any(w[2] == side for w in F.P.get(q.i, ())) else 0) - side * .02 * on, )
-            if on and (best is None or score > best[0]): best = (score, side, W, B)
-            if q.stop: q.alt = getattr(q, 'alt', []) + [(int((see & (bad | c)).sum()) + .5 * int(ln.sum()), side, B, see)]
-        if best is None:
-            if q.stop: F.lost.append((q.t[0], int(fr[q.a]), int(fr[q.b - 1]), min(q.alt)[0]))
-            continue
-        _, side, W, B = best
-        for x, y, sx, sy, on in W: F.P.setdefault(q.i, []).append((int(fr[q.a + x]) if q.a + x else -99, int(fr[min(q.a + y, M - 1)]) if q.a + y < M else N + 99, side, q.k, sx, sy)); done.append((q.a + x, q.a + y, B[x:y], D[x:y], q.t[0]))
+    def put(its):
+        """names set down one after the other; what stands at the end is in F.P, F.PC and F.lost"""
+        F.P, F.PC, F.lost = {}, {}, []; del done[:]
+        for q in its:
+            first, last = q.a == 0 and (not carry or q.t[0] in carry), q.b == M
+            if q.k == 'land':
+                see, bad = faults(q.box, q.a, q.X, q.Y, False); bad |= see & clash(q.box, q.a)
+                for x, y, sx, sy, on in windows(see, bad, q.a, first, last, q.born, q.dies, strict=STRICT > 1): F.PC.setdefault(q.i, []).append((int(fr[q.a + x]) if q.a + x else -99, int(fr[min(q.a + y, M - 1)]) if q.a + y < M else N + 99, 0, 'land', sx, sy)); done.append((q.a + x, q.a + y, q.box[x:y], None, q.t[0]))
+                continue
+            o = F.ST[q.k][2] + 1; D = np.stack([q.X - o, q.Y - o, q.X + o, q.Y + o], 1); best = None
+            for side in range(8):
+                B = np.stack(F.boxes(q.t[0], q.k, q.X, q.Y)[side], 1); see, bad = faults(B, q.a, q.X, q.Y, q.stop); see = see | ((q.X > 0) & (q.X < 1920) & (q.Y > 0) & (q.Y < 1080)); c = see & clash(B, q.a, D); ln = online(B, q.a) & see
+                if not q.stop: c = c | ln
+                W = windows(see, bad | c, q.a, first, last, q.late, strict=not q.stop and (STRICT > 1 or STRICT and q.k == 'town')); on = sum(w[4] for w in W); score = (on - (1.0 * sum(int(ln[x:y].sum()) for x, y, *_ in W) if q.stop else 0) + (.15 * on if carry.get(q.t[0]) == side and q.a == 0 else 0) + (.25 * on if any(w[2] == side for w in F.P.get(q.i, ())) else 0) - SIDE[side] * on, )
+                if on and (best is None or score > best[0]): best = (score, side, W, B)
+                if q.stop: q.alt = getattr(q, 'alt', []) + [(int((see & (bad | c)).sum()) + .5 * int(ln.sum()), side, B, see)]
+            if best is None:
+                if q.stop: F.lost.append((q.t[0], int(fr[q.a]), int(fr[q.b - 1]), min(q.alt)[0]))
+                continue
+            _, side, W, B = best
+            for x, y, sx, sy, on in W: F.P.setdefault(q.i, []).append((int(fr[q.a + x]) if q.a + x else -99, int(fr[min(q.a + y, M - 1)]) if q.a + y < M else N + 99, side, q.k, sx, sy)); done.append((q.a + x, q.a + y, B[x:y], D[x:y], q.t[0]))
+    its.sort(key=lambda q: q.o); stops = [q for q in its if q.stop]; rest = [q for q in its if not q.stop]; best = None
+    for _ in range(5):                                                 # (a stop left without a name goes first and its neighbours move round it)
+        for q in stops: q.alt = []
+        put(stops); miss = [q for q in stops if any(n == q.t[0] and a == fr[q.a] for n, a, _, _ in F.lost)]; bad = sum(q.on for q in miss)
+        if best is None or bad < best[0]: best = (bad, list(stops))
+        if not miss: break
+        stops = miss + [q for q in stops if q not in miss]
+    for q in stops: q.alt = []
+    put(best[1] + rest)
     F.last = {F.T[i][0]: r[-1][2] for i, r in F.P.items() if r[-1][1] > N} | {F.N[i][2]: 0 for i, r in F.PC.items() if r[-1][1] > N}

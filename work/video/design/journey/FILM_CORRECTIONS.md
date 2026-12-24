@@ -271,3 +271,11 @@ year's borders; 3. the written plan of Part 3; 4. period railroads and roads, an
    atlas/, together with a check of everything else in the old clip data the new renderer does not read ('tint_at', 'full_dates', 'marks', 'push', 'own', 'fills_add' ...).
    Done Dec 24: atlas/tchum.py. Found on the way: OpenHistoricalMap's 1772 border follows today's Russia-Belarus border by Lubavitch, Rudnia and Velizh, which were in
    Poland-Lithuania, and afterwards in Mogilev and Vitebsk provinces, inside the T'chum: to be corrected in countries.py PATCH.
+131. (picture: the name T'CHUM HAMOSHAV across the narrow strip of 1792, over Poland) "What the hell is this placement?" A name belongs inside its own land. 1791-94: small, two
+   lines, inside White Russia; the middle of the whole T'chum from 1794.
+132. "if you have an area where ... it's very clear that you can have a better border there by just following the river ... And your current border is like a stupid low poly
+   thing, roughly following the river, then obviously switch to the real river. Also, I hope overall in general that you're using proper borders ... some of those early
+   Cleopatra [Cliopatria] borders are very rough and low poly. Maybe you can fix them a bit." Do: search every border of every date for long straight pieces; where it follows a
+   river, put it on the river (first: the piece round Kiev, 1667-1793: the Irpin and the Stuhna); keep only lines that really were drawn straight (1793, Druya to Pinsk).
+133. (Dec 23, about 8:35 pm, going to sleep) "just keep going ... until you're done everything. And if there's problems, you also keep going. And tomorrow I'm going to do a
+   review." A scheduled message at 10:05 pm starts the work again if the usage ran out.

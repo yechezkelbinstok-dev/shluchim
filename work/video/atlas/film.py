@@ -56,6 +56,8 @@ THROUGH = {'mitteler_rebbe': {7: (8, 31.89, 51.05), 1: (8, 31.89, 51.05)}}   # H
 FRONTS = {'alter_rebbe': ['1812'], 'rashab': ['1915'], 'poland': ['1939'], 'france': ['1940']}
 NONAME = {'Brindisi', 'Le Havre'}                                      # only where he changed ships: no name (the owner)
 SMALL = {'Alexandria'}
+# towns of Eretz Yisroel he did not stop in, so the map there is not bare
+YISROEL = [('Chaifa', 34.992, 32.815), ('Akko', 35.076, 32.925), ('Shechem', 35.262, 32.221), ('Yericho', 35.455, 31.857), ('Aza', 34.462, 31.504), ('Be’er Sheva', 34.791, 31.243), ('Beis She’an', 35.499, 32.497)]
 class Film:
     def spot(s, p): return np.array(pc.ll2(*PLACE[p['name']], s.area), float).ravel() if p['name'] in PLACE else s.km(p['xy'])[0]
     def __init__(s, clip, area=None):
@@ -73,6 +75,7 @@ class Film:
         for x, y, n, r in [*(C.get('towns_add') or []), *s.M['towns']]:
             n = ren.get(n, n)
             if n not in seen and n not in NONAME: seen.add(n); s.T.append((n, *km([x, y])[0], tier.get(n, 'town' if n in ('Vilna', 'Warsaw', 'Kiev') else 'town'), r))
+        if area == 'west': s.T += [(n, *pc.ll2(lo, la, area), 'town', 6) for n, lo, la in YISROEL if n not in seen]
         s.N = [(a, b, t, *pc.ll2(lo, la, area), sz, ls) for a, b, t, lo, la, sz, ls in co.NAMES];
         s.vis2 = [(g['fa'], g['fb'], *P) for o in s.C.get('others') or [] for g in o['segs'] if g['fb'] > g['fa'] for P in (g['pts'][0], g['pts'][-1])]
         f_ = f'{at.D}/{area}/tchum.pkl'; s.tch = [(np.datetime64(q, 'ms').astype(np.int64), {k: at.path(v) for k, v in r.items()}) for q, r in pickle.load(open(f_, 'rb'))] if os.path.exists(f_) else []; s.tch += [(np.datetime64('1915-08-19', 'ms').astype(np.int64), None)] if s.tch else []
@@ -199,7 +202,8 @@ class Film:
         return s._cap[t]
     def boxes(s, n, kd, X, Y):
         k, sz, dot, _ = s.ST[kd]; w = s._w.setdefault((n, kd), width(n, k, sz)); z = dot + 8
-        return ((X + z, Y - sz * .5, X + z + w, Y + sz * .5), (X - z - w, Y - sz * .5, X - z, Y + sz * .5), (X - w / 2, Y - z - sz * .8, X + w / 2, Y - z), (X - w / 2, Y + z, X + w / 2, Y + z + sz * .8))
+        d = dot * .7 + 5; q = ((X + z, Y - sz * .5, X + z + w, Y + sz * .5), (X - z - w, Y - sz * .5, X - z, Y + sz * .5), (X - w / 2, Y - z - sz * .8, X + w / 2, Y - z), (X - w / 2, Y + z, X + w / 2, Y + z + sz * .8))
+        return q + ((X + d, Y - d - sz * .8, X + d + w, Y - d), (X + d, Y + d, X + d + w, Y + d + sz * .8), (X - d - w, Y - d - sz * .8, X - d, Y - d), (X - d - w, Y + d, X - d, Y + d + sz * .8))   # right, left, above, below, and the four corners
     def w(s, t, k, sz, ls=0): return s._w.setdefault((t, k, sz, ls), width(t, k, sz, ls))
     def plan(s):
         import names; names.plan(s)
@@ -260,7 +264,7 @@ class Film:
                 if bx[2] < -40 or bx[0] > W + 40 or bx[3] < -40 or bx[1] > H + 40: continue
                 a2 = al * dim(bx); al *= dim((X0 - 5, Y0 - 5, X0 + 5, Y0 + 5))
                 if al > .01: c.drawCircle(X0, Y0, dot, skia.Paint(AntiAlias=True, Color=skia.ColorSetARGB(int(255 * al), 251, 249, 244))); c.drawCircle(X0, Y0, dot * .68, skia.Paint(AntiAlias=True, Color=skia.ColorSetARGB(int(225 * al), 33, 29, 26)))
-                if a2 > .01: text(c, n, (bx[0], bx[2], (bx[0] + bx[2]) / 2, (bx[0] + bx[2]) / 2)[q], (Y0 + sz * .34, Y0 + sz * .34, bx[3] - sz * .1, bx[3])[q], k, sz, INK, a2 * o, 0, 'lrcc'[q], .92, 9)
+                if a2 > .01: text(c, n, (bx[0] + bx[2]) / 2, Y0 + sz * .34 if q < 2 else bx[3] - sz * .1 if q in (2, 4, 6) else bx[3], k, sz, INK, a2 * o, 0, 'c', .92, 9)
             for p, _, col, a, no in others:
                 X, Y = scr(p)
                 if no or np.hypot(X - scr(here)[0], Y - scr(here)[1]) < 1: continue
