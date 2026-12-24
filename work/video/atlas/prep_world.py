@@ -105,7 +105,7 @@ def build_land():
     def whole(G):                                                      # (the land on both sides of 180 is one: no line down it)
         G = [p for g in G for p in shapely.get_parts(shapely.get_parts(g))]; m = np.array([p.bounds[0] < x180 + .5 and p.bounds[2] > x180 - .5 for p in G]); return [p for p, k in zip(G, m) if not k] + list(shapely.get_parts(shapely.union_all([p.buffer(.4) for p, k in zip(G, m) if k])))
     def lake(g):                                                       # a lake, not a stretch of a wide river (no rivers on this map, the owner, note 101)
-        q = shapely.simplify(g, 1.5); w = 2 * q.area / max(1e-9, q.length); return q.area > 0 and (w > 9 or q.length / 2 / w < 16)
+        q = shapely.simplify(g, 1.5); w = 2 * q.area / max(1e-9, q.length); return q.area > 0 and (w > 9 or q.length / 2 / w < 16) and 12.57 * q.area / q.length ** 2 > .011      # (and not the lower Yenisei, which the source has as a lake of 36,000 km2)
     C = {r: (whole([pr(cut(g)) for g in get(r, 1)]), [q for q in (pr(cut(g)) for g in get(r, 2)) if lake(q)]) for r in ('i', 'h')}; print('read', flush=True)
     for k, tol in LOD.items():
         r = 'i' if k < .3 else 'h'; m = (1.2 / k) ** 2; cl = {.07: 2.6, .16: 1.9}.get(k); L = [g for g in C[r][0] if g.area > m]; L = [shapely.simplify(g.buffer(cl, quad_segs=2), cl * .3).buffer(-cl, quad_segs=2) if cl else g for g in L]; land[k] = [q for g in L for q in rings(shapely.simplify(g, tol))]; lakes[k] = [(float(g.area), q) for g in C[r][1] if g.area > (6 / k) ** 2 for q in rings(shapely.simplify(g, tol))]; print(k, sum(len(x) for q in land[k] for x in q), len(land[k]), len(lakes[k]), flush=True)
