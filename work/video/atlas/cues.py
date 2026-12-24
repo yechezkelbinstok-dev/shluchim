@@ -12,6 +12,7 @@ EDIT = {
  ('frierdiker_rebbe', 'Gimmel Tammuz: the sentence'): dict(text='The sentence is changed again, and he leaves Spalerka for three years of exile in Kostroma'),   # 26, 123
  ('rr1930', 'The Frierdiker Rebbe sets out from Riga'): dict(text='The Frierdiker Rebbe sets out from Riga for Eretz Yisroel', split=('In Berlin the Rebbe joins him, and travels with him as far as Italy', ('by', 13.38, 52.52))),
  ('rr1930', 'In Tel Aviv and the moshavos'): dict(at=('Tel Aviv', 0)),                                                                  # 121
+ ('rr1930', 'The Frierdiker Rebbe arrives in New York'): dict(text='The Frierdiker Rebbe arrives in New York'),                          # 147
  ('poland', 'He settles in Warsaw'): dict(text='He settles in Warsaw, and his family joins him from Riga', at=('Warsaw', 0)),
  ('poland', 'After years of requests'): dict(shift=-1.2),
  ('france', 'The Frierdiker Rebbe moves into 770'): dict(out=.4),                                                                       # 81
