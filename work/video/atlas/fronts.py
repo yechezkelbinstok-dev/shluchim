@@ -70,10 +70,12 @@ def years1812():
     s, i = dated(P, GO); w = np.interp(s, s[[i[0], i[2], i[4], i[5], i[6], i[7], i[9], i[10] - 1 - np.searchsorted((s[-1] - s)[::-1], 18), i[10]]], [13, 24, 38, 32, 24, 18, 15, 13, 24]); Tm = column(G, G.px(P), np.interp(s, s[i], [day(k[2]) for k in GO]), w, 5.5)
     _, j = dated(P, BACK[::-1]); Tb = column(G, G.px(P), np.interp(s, s[j], [day(k[2]) for k in BACK[::-1]]), np.minimum(w, 24), 5.0, True); lines.append(P)
     return G, dict(Tin=Tin, Tout=Tout, inside=inside, Tc=Tc, Tm=Tm, Tb=Tb), lines
+# the Estonian islands and Ruhnu: held by neither army in 1812 or 1915
+ISLES = [(20.5, 57.86), (22.0, 57.835), (22.7, 57.87), (22.95, 57.70), (23.55, 57.72), (23.5, 58.2), (23.44, 58.58), (23.42, 58.9), (23.3, 59.6), (20.5, 59.6)]
 def held1812(Z, t):
     """how far inside the land held at a time (days; above 0: held)"""
     big = lambda T, v: np.where(np.isfinite(T), T, v); lim = np.clip(Z['inside'] / 6, -40, 40); a = smax(t - Z['Tin'] - 1.3, np.clip(t - big(Z['Tc'], 1e6), -60, 60), .5)
-    a = smin(a, lim, .6); a = smin(a, Z['Tout'] - t, .6); m = np.clip(t - big(Z['Tm'], 1e6), -60, 60); m = smin(m, np.clip(big(Z['Tb'], -1e6) - t, -60, 60), .5); return gf(np.clip(smax(a, m, .8), -6, 6), 7 / ST)
+    a = smin(a, lim, .6); a = smin(a, Z['Tout'] - t, .6); m = np.clip(t - big(Z['Tm'], 1e6), -60, 60); m = smin(m, np.clip(big(Z['Tb'], -1e6) - t, -60, 60), .5); return np.minimum(gf(np.clip(smax(a, m, .8), -6, 6), 7 / ST), np.clip(Z['isles'] / 3, -6, 6))
 
 def rings(phi, G, up=2):
     """the land where phi > 0, as smooth outlines in the map's km"""
@@ -117,7 +119,7 @@ def years1915():
     Ro = -between([(-t, m) for t, m in K[::-1]], RU); Ro = np.where(K[-1][1], day('1918-02-19'), Ro); q = np.where(G0 & np.isfinite(Ro), np.minimum(Ro, day('1915-10-02')), np.inf); T = np.where((edt(~G0) * ST < 34) & np.isfinite(T), np.maximum(T, gf(spread(q), 6 / ST) + 1.5), T); ing = gf(np.where(G0, 1, np.where(AH, -1, 0)).astype(float), 8 / ST); a, b = edt(~G0), edt(~(AH & ~G0)); ing = gf((b - a) * ST, 8 / ST)
     return G, dict(Tin=smooth(T, 9), inside=inside, part=part, Rin=smooth(Ri, 9), Rout=smooth(np.where(np.isfinite(Ro), Ro, np.inf), 9), ing=ing), []
 def held1915(Z, t):
-    lim = np.clip(Z['inside'] / 5, -60, 60); c = gf(np.clip(smin(t - Z['Tin'], lim, .8), -8, 8), 5 / ST); au = np.minimum(c, np.clip(Z['part'] / 2, -8, 8)); r = gf(np.clip(smin(smin(t - Z['Rin'], Z['Rout'] - t, .8), np.clip(Z['ing'] / 5, -60, 60), .8), -8, 8), 5 / ST)
+    lim = np.clip(Z['inside'] / 5, -60, 60); c = np.minimum(gf(np.clip(smin(t - Z['Tin'], lim, .8), -8, 8), 5 / ST), np.clip(Z['isles'] / 3, -8, 8)); au = np.minimum(c, np.clip(Z['part'] / 2, -8, 8)); r = gf(np.clip(smin(smin(t - Z['Rin'], Z['Rout'] - t, .8), np.clip(Z['ing'] / 5, -60, 60), .8), -8, 8), 5 / ST)
     return [(c, 'Germany', EMPIRE), (au, 'Austria', EMPIRE), (r, 'Russia', 'Austria')]
 def sd(m): return (edt(m) - edt(~m)) * ST                              # km inside (above 0) or outside a shape
 def years1939():
@@ -184,7 +186,7 @@ class Front:
             o.append((s.w.get('tint', s.TINT)[who], p, over, s.w.get('dark', .62), a))
         return o
 if __name__ == '__main__':
-    os.makedirs(OUT, exist_ok=True); n = sys.argv[1]; w = Front.WARS[n]; G, Z, L = w['make'](); np.savez_compressed(f'{OUT}/{n}.npz', grid=np.array([G.x0, G.y0, ST]), area=G.area, **{k: v.astype(np.float32) for k, v in Z.items()}); I = []; a, b = day(w['ends'][0]), day(w['ends'][1]); lm = {}
+    os.makedirs(OUT, exist_ok=True); n = sys.argv[1]; w = Front.WARS[n]; G, Z, L = w['make'](); Z.update(isles=sd(~G.fill(ISLES))) if n in ('1812', '1915') else None; np.savez_compressed(f'{OUT}/{n}.npz', grid=np.array([G.x0, G.y0, ST]), area=G.area, **{k: v.astype(np.float32) for k, v in Z.items()}); I = []; a, b = day(w['ends'][0]), day(w['ends'][1]); lm = {}
     for q in [day(d) for d in sys.argv[2:]] or np.linspace(a, b, 24):
         m = np.full((G.H, G.W, 3), 255, np.uint8)
         for phi, who, over in w['held'](Z, q):
