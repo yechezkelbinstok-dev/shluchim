@@ -366,3 +366,4 @@ Found by me after note 160 (Part 3's countries against CShapes 2.0 on 21 dates f
      - a choice for the owner, not a mistake to decide alone: Crimea after 2014 (the film has it with Ukraine); the same as on the website.
      - the dataset cannot show everything: it did not catch East Yerushalayim (too small for its check) nor Jordan and Saudi Arabia in 1965. So the places the camera goes close to are looked at by eye too: Eretz Yisroel, Germany, Morocco.
 162. (Dec 24, after the six files) "Give them all in a zip pls so I can email" -> one zip of the six review files.
+163. (Dec 24, about 10:30 am) "I still cant review it yet. Are there stuff you could do in the meantime so were not wasting time?" -> yes: Part 3 now (it is not among the six files): the borders of note 160 and the ones found by me, then a new review copy of Part 3. Parts 1 and 2 stay as they are until the review.
