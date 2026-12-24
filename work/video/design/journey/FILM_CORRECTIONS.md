@@ -463,3 +463,4 @@ The drawing of the new Part 3 copy was stopped at 16:29 UTC (a quarter done): th
      Found by me here: a thin finger sticks out of the T'chum's line northwest of Dvinsk, from 1794: look at what it is and take it out if it is not real.)
 196. (asked whether to start doing the names over now, while they watch) "I guess why not / But like do I have to keep mentioning clipping? Like right back when he comes back to Liozna after release there's more clipping in..."
      (So: the names, and only the names, are being done over from now, Dec 24; every other note still waits until they say that the review is done. They need not write down clipping any more.)
+197. (Part 1a, 1800, with a photo of the screen, kept outside the repo: the islands off Finland and Sweden) "Also a bunch of these islands suddenly clip in as it zooms in for the second arrest"
