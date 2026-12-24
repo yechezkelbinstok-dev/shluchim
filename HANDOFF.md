@@ -5,7 +5,13 @@ Read this whole file before doing anything. It is kept short on purpose: only wh
 
 ## 0. Dec 19 (read first)
 
-### STATE Dec 24, 14:10 UTC (newest; read first)
+### STATE Dec 24, 14:35 UTC (newest; read first)
+- Sent to the owner: docs/PART3_DOTS.md and two stills of Part 3 (3 June 1967, today). Asked whether the hidden shuls and chadorim of the Soviet years should be in the film too (they are on the website, not in the film): no answer yet.
+- Part 2's copy: Warsaw's name was gone for 28 s in 1939 (names.py SET: up-left of the dot now); made again from frozen7w: poland whole and two stretches of rr1930, joined by part2_join.sh into review_new/w/part2.mp4 (not review_new/part2.mp4, which is the one without the name). tools/nameless.py CODEDIR CLIP... finds a stay in a town whose name is not shown; clean in all eleven clips now.
+- Civil War: the last pale spots are gone (civil.py galicia(), flow.py who()); frozen8 = that code; modal8.sh draws the ten map pieces, top_rest.sh the names over them, finish_p1.sh cuts Part 1's three files.
+- After an edit of civil.py that does not touch who holds what: cw/restamp.py stamp (in the scratchpad) instead of running flow.py again.
+
+### STATE Dec 24, 14:10 UTC (older)
 - Note 158: the owner asked whether there was anything to do in the meantime; told: Part 3's dots.
 - **Part 3's dots are new** (a954cfff): J/world_dots.py DATA OUT.json, DATA = files of the website's branch (claude/bold-albattani-aqfnj9); result kept in J/world_dots_dec24.json; then `prep_part3.py dots` -> atlas/world/dots.pkl (now 5 fields: x, y, day, sure, day it goes). Towns' own years: J/towns_il.json. The list for the owner: docs/PART3_DOTS.md (J/world_dots_list.py). New York's small map only from scene 27 (s.mini_ny).
 - flow.py: every spot is somebody's now (the front of each side is taken against the largest of the others after smoothing), so no pale gaps where three sides meet; civil.py lays the Red Army of eastern Galicia under the others from 20 Nov 1918. Flow files must be made again after either changes (cw/fl3.sh), then frozen8, then the ten Civil War pieces (modal8.sh waits for cw/go8), then the top pass of rashab and frierdiker_rebbe (top_rest.sh).
