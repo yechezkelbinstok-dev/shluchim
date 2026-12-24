@@ -99,6 +99,7 @@ class Film:
         for p in C.get('places') or []: s.T.append((ren.get(p['name'], p['name']), *s.spot(p), 'town' if p['name'] in SMALL else 'place', p)); seen.add(ren.get(p['name'], p['name']))
         for x, y, n, r in [*(C.get('towns_add') or []), *s.M['towns']]:
             n = ren.get(n, n)
+            if n not in seen and any(np.hypot(*(km([x, y])[0] - t[1:3])) < 7 for t in s.T if t[3] == 'place'): continue      # (the same town under its other name: Peterburg beside Leningrad)
             if n not in seen and n not in NONAME: seen.add(n); s.T.append((n, *km([x, y])[0], tier.get(n, 'town' if n in ('Vilna', 'Warsaw', 'Kiev') else 'town'), r))
         s.T += [(n, *np.array(pc.ll2(lo, la, area), float).ravel(), 'town', 6) for v in FLY.get(clip, {}).values() for n, lo, la in v if n not in seen]
         if area == 'west': s.T += [(n, *pc.ll2(lo, la, area), 'town', 6) for n, lo, la in YISROEL if n not in seen]

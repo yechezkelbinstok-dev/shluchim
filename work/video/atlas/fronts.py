@@ -157,7 +157,8 @@ def years1940():
     # Lorraine and Alsace go in one sweep from the west to the Rhine (the pocket in the Vosges was a round hole in the picture, and the forts on the border a loose thread along it)
     (xa, _), (xb, ya) = G.px([(5.7, 48.5), (7.9, 47.35)]); yy, xx = np.mgrid[:G.H, :G.W]; e = FR & (xx > xa) & (yy < ya); w = day('1940-06-15T18:00'); h = FR & (T < w) & (xx < xa + 30 / ST); u = edt(~h); u = u / u[e].max(); T = np.where(e & ~h, w + 3.2 * u, np.where(FR & (yy < ya) & (xx > xa - 130 / ST) & ~h, np.minimum(T, w + 3.2 * u), T))
     T[tuple(np.nonzero(~L))] = np.nan; i = tuple(edt(np.isnan(T), return_distances=False, return_indices=True)); T = T[i]             # (past the border: as at the border, so the line begins on it)
-    return G, dict(Tin=smooth(T, 9), Tout=np.where(d > 0, np.maximum(Q, end + d * .1), np.minimum(Q, end + d * .1)), reach=lim, line=d), []
+    vx, vy = G.px([(3.426, 46.128)])[0]; v = np.exp(-(((xx - vx) ** 2 + (yy - vy) ** 2) * ST * ST) / 95. ** 2)     # Vichy: the Germans held it 19 to 25 June (CIERV, "19 juin 1940 : la premiere occupation de Vichy")
+    return G, dict(Tin=smooth(T, 9) - .4 * v, Tout=np.where(d > 0, np.maximum(Q, end + d * .1), np.minimum(Q, end + d * .1)) - 3.2 * v * (d < 0), reach=lim, line=d), []
 def held1940(Z, t):
     end = day('1940-07-08'); k = np.clip((end - t) / 8., 0, 1); a = gf(np.clip(smin(smin(t - Z['Tin'], np.clip(Z['Tout'] - t, -60, 60), .5), np.clip(Z['reach'] / 6, -60, 60), .5), -8, 8), 5 / ST)
     if k < 1: a = np.where(t - Z['Tin'] > 0, a * k + np.clip(Z['line'] / 4, -8, 8) * (1 - k), a)

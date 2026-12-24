@@ -5,3 +5,9 @@
 - 123, leaving Spalerka: "The sentence is changed again, and he leaves Spalerka for three years of exile in Kostroma".
 - The first caption of the 1929 trip is now two: he sets out from Riga; and, when he is in Berlin, that the Rebbe joins him as far as Italy.
 - Captions stay up as long as they take to read and a moment more; a histalkus stays longer.
+- **The wedding, November 1928.** The film left the Frierdiker Rebbe in Riga and had the Rebbe go from Berlin to Warsaw alone. By the sources they all left Riga together on 25 November, were in Warsaw on the 26th and 27th, and were back in Riga on the 29th. The film now shows that.
+- **Bergen, March 1940.** The ship passes it at sea; the line no longer goes in and out of the harbour.
+- **The Kingdom of Poland** (1815 to 1915) has its own shade again.
+- **1939 and 1940.** Two small pockets of land that held out for a few days (by Kotsk, and in Alsace) are closed together with the land around them, because they looked like holes in the map.
+- **Vichy.** The Germans held it from 19 to 25 June 1940 (from the town's history society); the front now follows that.
+- **Islands passed at sea** (Azores, Madeira, Bermuda) have no name.

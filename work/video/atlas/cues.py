@@ -22,11 +22,24 @@ EDIT = {
 # trips left out: (clip, first leg, last leg, seconds the time between them takes): from one stay to the next in the same town (64: Marienbad, summer 1933)
 CUT = {'poland': (1, 2, 5.0)}
 import numpy as np
+def wedding(C):
+    """the wedding, November 1928: the Rebbe came back from Berlin to Riga (he is registered there 10 to 24 November), and on the 25th the Frierdiker Rebbe, his family and the chosson went to Warsaw together;
+    there on Monday the 26th at seven in the morning, home again on the 29th (Reshimas HaYoman p. 442; Shanim Rishonos pp. 445, 592). The old data left him in Riga, and had the Rebbe come from Berlin alone"""
+    ms = lambda t: int(np.datetime64(t, 'ms').astype(np.int64)); o = C['others'][1]; G = o['segs']; F = C['frames']; W = np.array(G[2]['pts'], float); B = np.array(G[0]['pts'], float); D = float(C['pathd'][-1]); L = float(np.hypot(*np.diff(W, axis=0).T).sum()); r = np.r_[0, np.cumsum(np.hypot(*np.diff(W, axis=0).T))]
+    out, on, back, home = 6150, 6215, 6598, 6670; n = len(F['dist']); f = np.arange(n); e = lambda t: (lambda u: u * u * (3 - 2 * u))(np.clip(t, 0, 1))
+    C['path'] = [*C['path'], *W[::-1].tolist(), *W.tolist()]; C['pathd'] = [*C['pathd'], *(D + L - r[::-1]).tolist(), *(D + L + r).tolist()]; F['dist'] = (np.array(F['dist'], float) + L * e((f - out) / (on - out)) + L * e((f - back) / (home - back))).tolist()
+    k = len(C['legs']); C['legs'] += [dict(d0=D, d1=D + L, mode='rail', trip=k), dict(d0=D + L, d1=D + 2 * L, mode='rail', trip=k + 1)]; next(p for p in C['places'] if p['name'] == 'Riga')['visits'].append(D + 2 * L)
+    C['places'].append(dict(name='Warsaw', xy=W[0].tolist(), visits=[D + L], key=True, small=False, imp=len(C['places']), x=W[0][0], y=W[0][1]))
+    to = [dict(G[0]), dict(fa=6066, fb=6126, pts=B[::-1].tolist())]; cp = lambda: [dict(g, pts=list(g['pts'])) for g in to]
+    C['others'] = [C['others'][0], dict(o, segs=cp(), f1=6140), dict(o, segs=cp(), f0=6140, f1=6780, nodot=True), dict(o, segs=[dict(G[3])], f0=6780, at=G[3]['pts'][0])]
+    d = np.array(F['date'], float); K = [(6018, d[6018]), (6066, ms('1928-11-08')), (6126, ms('1928-11-10')), (out, ms('1928-11-25T13:00')), (on, ms('1928-11-26T09:00')), (6232, ms('1928-11-27T01:00')), (6560, ms('1928-11-27T20:00')), (back, ms('1928-11-28T10:00')), (home, ms('1928-11-29T14:00')), (6712, ms('1928-12-20')), (6814, d[6814])]
+    m = (f > 6018) & (f < 6814); d[m] = np.interp(f[m], *zip(*K)); F['date'] = d.astype(np.int64).tolist(); F['heve'] = [h for h in F.get('heve') or [] if h[1] <= 6018 or h[0] >= 6814]
 WPS, REST = 2.6, 1.8                                                     # a caption is up no longer than its words at an easy reading pace and a moment more; and no less than at a brisk one (LEAST)
 LEAST = lambda t: 60 * max(2.6, len(t.split()) / 3.1 + 1)
 def find(clip, t): return next((v for (c, b), v in EDIT.items() if c == clip and t.startswith(b)), {})
 def first(C, clip, fps=60):
     """before anything else: a trip out of the data (its legs, its stretch of the path, its time)"""
+    if clip == 'frierdiker_rebbe': wedding(C)
     if clip not in CUT: return
     i, j, sec = CUT[clip]; L = C['legs']; d0, d1 = L[i]['d0'], L[j]['d1']; w = d1 - d0; F = C['frames']; dist = np.array(F['dist'], float); a, b = int(np.searchsorted(dist, d0 - .05)), int(np.searchsorted(dist, d1 + .05, 'right')); n = max(2, int(sec * fps))
     b = max(b, a + 1); cam = np.array([(list(c) + [0])[:4] for c in F['cam']], float); a = max(a, 1); e = min(b + 40, len(dist) - 1); s = max(0, a - 40)       # (the camera from where it was a little before to where it is a little after, in one move)
