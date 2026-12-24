@@ -544,3 +544,4 @@ The drawing of the new Part 3 copy was stopped at 16:29 UTC (a quarter done): th
      The same cause as 232: Baden-Oos is where one stretch of the ride ends and the next begins.
      Compared with Natural Earth's list of rivers and lakes (tools/missing_water.py): outside Africa nothing of any size is missing. The lakes that are on that list and not on our map are the Russian and other reservoirs, left out on purpose because the dams came later. In Africa every river is missing, the Nile and its two arms the only ones that matter here.
      Alexandria (231): seen on a still of the new names (rr1930 frame 1200): its name is there, small, before he comes.
+236. (the same ride, Part 2a, more to 228) "Also, could be the roads word, that like curvy, bumpy, whatever the word is. But I feel the way you do it is very not smooth. I don't know. That's just the feeling I'm getting. Like as he goes through Europe or whatever."
