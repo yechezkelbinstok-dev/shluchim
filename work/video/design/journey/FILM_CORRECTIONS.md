@@ -392,3 +392,7 @@ Posen and the strip to the sea: DONE in the code (16:30 UTC, civil.py WEST, TRIE
 > 21 why fomma over 1800. Has over 1800...
 > 30 was it even a milestone tho weren't there shluchim already or no
      What it means: a caption says what the Rebbe DID (a sentence with a verb), never a name with a label as on a card. "Got out of" is childish. Numbers not named (4-8, 10, 12, 14, 15, 18, 19, 22-29, 31-35) were not objected to; they are not approved in so many words either.
+
+## The owner's second review of Parts 1 and 2, on the six new files (began Dec 24, about 16:30 UTC, "Alright review starting")
+Nothing in the film is changed until they say they are done.
+165. (Part 1a, the road from Liozna to Lubavitch) "Is the liozna Lubavitch road not too straight"
