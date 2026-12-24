@@ -269,7 +269,7 @@ class Film:
             for g in q['segs']:
                 if f < g['fa']: break
                 r = g['cum']; dd = r[-1] * (1 if g['fb'] <= g['fa'] else ease((f - g['fa']) / (g['fb'] - g['fa']))); i = max(1, int(np.searchsorted(r, dd))); i = min(i, len(r) - 1); u = min(1, max(0, (dd - r[i - 1]) / max(1e-9, r[i] - r[i - 1]))); at_ = g['pts'][i - 1] + (g['pts'][i] - g['pts'][i - 1]) * u; a = 1 - ease((f - g['fb'] - s.HOLD) / s.GO)
-                if a > .01 and g['fb'] > g['fa']: L.append((np.vstack([g['pts'][:i], at_]), a))
+                if a > .01 and g['fb'] > g['fa'] and not g.get('noline'): L.append((np.vstack([g['pts'][:i], at_]), a))
             o.append((at_, L, q.get('col'), (1 - ease((f - q['f1']) / q['fade'])) if q.get('fade') and f >= q['f1'] else 1, bool(q.get('nodot'))))
         return o
     def state(s, day, sc):                                             # who holds what on a day (prep_states.py), at the level of detail for this scale
