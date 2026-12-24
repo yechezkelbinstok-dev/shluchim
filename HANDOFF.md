@@ -238,7 +238,7 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
 
 ## ▶ Dec 22: wives' maiden names, the head shluchim pilot and every other couple found (LIVE)
 
-- **Dec 24, second pass: 54 more (776 wives, 839 listings with née, 94 wives added where chabad.org lists only him).**
+- **Dec 24, second pass: 54 more (776 wives, 839 listings with née, 93 wives added where chabad.org lists only him).**
   Owner: "are you confident you covered everything with the col and anash sweep? ... did it cause any discrepancies
   with the founding year research". What was added: 49 Anash posts from Aug-Oct 2023 the first download lost (fetched
   with `after`/`before`), 178 COLlive posts worded otherwise ("engagement party of", "to", "Thw", no "took place"),
