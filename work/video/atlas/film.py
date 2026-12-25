@@ -400,12 +400,12 @@ class Film:
         s.joins()
     def joins(s):
         """at a join: the dot of the piece before stands till it is out of the picture, and this one's is there when the picture comes to it (notes 207, 251)"""
-        s.pv = None; s.nw = None
+        s.pv = None; s.nw = None; s.small = None
         if not s.prev: return
         n = min(900, len(s.dist)); xy = lambda p, f: s.view(f)(np.asarray(p, float)[None])[0]; off = lambda p, f: not (-14 < xy(p, f)[0] < 1934 and -14 < xy(p, f)[1] < 1094); p = s.prev['dot']; h = s.at_d(s.dist[0])[0] if len(s.pd) > 1 else s.path[0]
         if np.hypot(*(np.asarray(p) - h)) < 1: return
         o = next((f for f in range(n) if off(p, f)), None); s.pv = (o, o + 1) if o else (60, 130)
-        if any(q.get('stay') and np.hypot(*(q['at'] - p)) < 3 for q in s.C.get('others') or []): s.pv = None
+        if any(q.get('stay') and np.hypot(*(q['at'] - p)) < 3 for q in s.C.get('others') or []): s.pv = None; s.small = np.asarray(p, float)      # (the same dot goes on, and becomes the small one of somebody who stays: not in one frame)
         if not off(h, 0): s.nw = (60, 105)
     def lines(s, f):
         """the lines on the picture at a frame: [(points in km, mode, colour, strength)]; legs one after another in the same way are one line"""
@@ -583,7 +583,8 @@ class Film:
             for p, _, col, a, no in others:
                 X, Y = scr(p)
                 if no or np.hypot(X - scr(here)[0], Y - scr(here)[1]) < 1: continue
-                for r, k in ((8.6, skia.Color(251, 249, 244)), (6.3, rgb(col)), (2.3, skia.Color(251, 249, 244))): c.drawCircle(X, Y, r, skia.Paint(AntiAlias=True, Color=skia.ColorSetA(k, int(255 * a))))
+                b = 1 - ease((f - 10) / 45) if s.small is not None and f < 55 and np.hypot(*(np.asarray(p, float) - s.small)) < 3 else 0.
+                for r, k in ((8.6, skia.Color(251, 249, 244)), (6.3 + 3.2 * b, rgb(col)), (2.3 + .3 * b, skia.Color(251, 249, 244))): c.drawCircle(X, Y, r, skia.Paint(AntiAlias=True, Color=skia.ColorSetA(k, int(255 * a))))
             def dot(p, k, a):
                 X, Y = scr(p)
                 if a > .01: [c.drawCircle(X, Y, r, skia.Paint(AntiAlias=True, Color=skia.ColorSetA(q, int(255 * a)))) for r, q in ((9.5, skia.Color(*[int(round(v)) for v in k])), (2.6, skia.Color(251, 249, 244)))]

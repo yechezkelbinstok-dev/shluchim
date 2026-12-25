@@ -215,6 +215,14 @@ def report(S, K, N, R):
                 if e - a < (4 if what[:9] != 'not named' else 14): continue
                 bad_ += (e - a) * (what[:9] != 'not named'); j = a + int(np.argmax((V[a:e, 1] - V[a:e, 2]) if 'best' in what else V[a:e, 3])); print(f'{n:28s} {what:30s} {at(a):>22s} {(e - a) * EACH / 10:5.1f} s  worst {at(j)}  out {V[j, 3]:.2f} sea {V[j, 4]:.2f} cost {V[j, 1]:.1f} best {V[j, 2]:.1f}')
     print('names on the picture', round(tot * EACH / 10), 's, at fault', round(bad_ * EACH / 10), 's')
+NUDGE = [('poland', 4060, 4860, 70, 'ESTONIA', 18, -12)]                                 # by eye, in the finished video: from frame to frame this name stands so many pixels further right and down, and goes over to its own way in so many frames after, while the camera moves (Dec 1939: the E stood on the bay's edge)
+def nudge(o):
+    import film
+    for c, f0, f1, n_, n, dx, dy in NUDGE:
+        if c not in list(o['clips']): continue
+        F = film.Film(c); f = o['fr'] - int(o['n0'][list(o['clips']).index(c)]); m = np.nonzero((f >= f0) & (f < f1 + n_))[0]; u = np.clip((f[m] - f1) / n_, 0, 1); u = 1 - u * u * (3 - 2 * u)
+        for k in [k for k in o if k[0] == 'w' and k[1:].startswith(n + '|')]:
+            w = o[k].copy(); r, s = F.cam[f[m], 3], F.sc[f[m]]; w[m] += (np.stack([np.cos(r) * dx + np.sin(r) * dy, -np.sin(r) * dx + np.cos(r) * dy], 1) * (u / s)[:, None]).astype(np.float32); o[k] = w
 def main(part, check=False):
     import time, names_plan as NP, film, fronts as fr, civil; t0 = time.time(); fp, co.AGAIN_OFF = film.FRONTS, True; W0 = dict(film.FRONTS); os.environ['NOWAYS'] = '1'; S = NP.Part(part); L = Land(S); J = json.load(open(f'{HERE}/names_plan/part{part}.json'))
     for F in S.F:
@@ -304,5 +312,5 @@ def main(part, check=False):
         e = E_[i]
         if e is None: continue
         key = f'{co.NAMES[i][2]}|{co.NAMES[i][0]}'.replace('\n', '~'); o['w' + key] = np.round(e[0], 2).astype(np.float32); o['u' + key] = e[1]; j = np.r_[0, np.hypot(*np.diff(e[0], axis=0).T)] * S.sc[S.fr] > 48; o['c' + key] = np.convolve(j, np.ones(11), 'same') > 0      # (where it goes over to another place at once: it must be gone from the picture there, names_plan.py)
-    np.savez_compressed(FILE(part), **o); print('\n'.join(' '.join(map(str, r)) for r in rep)); print('done', round(time.time() - t0, 1), 's', os.path.getsize(FILE(part)) >> 10, 'KB')
+    nudge(o); np.savez_compressed(FILE(part), **o); print('\n'.join(' '.join(map(str, r)) for r in rep)); print('done', round(time.time() - t0, 1), 's', os.path.getsize(FILE(part)) >> 10, 'KB')
 if __name__ == '__main__': main(int(sys.argv[1]), 'check' in sys.argv)
