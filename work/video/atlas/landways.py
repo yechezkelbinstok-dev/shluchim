@@ -7,9 +7,9 @@
 import os, sys, json, pickle, numpy as np, cv2; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import countries as co, prep_common as pc
 from numba import njit
-from scipy.ndimage import uniform_filter1d
+from scipy.ndimage import uniform_filter1d, grey_closing
 HERE = os.path.dirname(os.path.abspath(__file__)); EACH = 3; Q = 4; CELL = 16; NX, NY = 1920 // CELL, 1080 // CELL + 1; REACH = 6                # looks (a tenth of a second) between two steps; the masks are a quarter of the picture; px between two places tried; places a step
-PULL, STILL, DRIFT = 25., 25., 1.2                                        # what a px costs that the name goes over the map: while the camera moves, while it stands, and while it stands but the land itself is changing (a front)
+PULL, STILL, DRIFT = 25., 30., 1.2                                        # what a px costs that the name goes over the map: while the camera moves, while it stands, and while it stands but the land itself is changing (a front)
 WAR = {'WHITE': 'White', 'UKRAI': 'Ukraine'}                              # (these drift with their armies: warnames.py)
 HELD = {'POLAND': 'Poland', 'ESTONIA': 'Estonia', 'LATVIA': 'Latvia', 'LITHUANIA': 'Lithuania', 'ROMANIA': 'Romania', 'FINLAND': 'Finland'}
 FILE = lambda part: f'{HERE}/names_plan/ways{part}.npz'
@@ -127,6 +127,7 @@ def edge(w, h, x0):
     """the places where the picture's edge would cut the name, or nearly: bad while the camera stands, natural while the map goes by"""
     X = (np.arange(NX) + .5) * CELL + x0 + w / 2; Y = (np.arange(NY) + .5) * CELL; cut = lambda a, b: ((X < w / 2 + a) | (X > 1920 - w / 2 - a))[None] | ((Y < h / 2 + b) | (Y > 1080 - h / 2 - b))[:, None]; return np.maximum(cut(26, 16) * 1., cut(110, 80) * .08).astype(np.float32)      # (and close to the edge is no good place either in a picture that stands)
 ROOM = 1.6
+AWAY = 2.1                                                                 # how much it matters that a land goes without its name though there is room for it (note 177)
 SOFT = 14.                                                                # over how much of the camera's way a slide is spread (tenths of a look at 240 px/s)
 FADES = np.array([300., 500., 130., 300., 160., 600.])                        # what it costs to go, to come the first time and to come again in the middle of the picture, camera moving and standing
 MILD = 1.6, .3                                                                 # how much it matters that a place is less near the middle than a good one
@@ -326,6 +327,10 @@ def main(part, check=False):
         k0, k1 = ks[0], ks[-1] + 1; w, h, x0 = box[i]; C = np.full((k1 - k0, NY, NX), 60., np.float32); has = np.zeros(k1 - k0, bool)
         own = np.zeros((k1 - k0, 54, 96), np.uint8)
         for k in ks: C[k - k0], own[k - k0] = R[k].pop(i); has[k - k0] = True
+        a_ = own.sum((1, 2)).astype(float); c_ = grey_closing(a_, 13) if len(a_) > 13 else a_; last_ = 0      # (a land that is gone for a moment and back again while the camera stands, ROMANIA in February 1918: its name waits where it is)
+        for k in range(k1 - k0):
+            if v[k0 + k] < 4 and a_[k] < .85 * c_[k] and k: C[k], own[k], has[k] = C[last_], own[last_], has[last_]
+            else: last_ = k
         ch = np.r_[0, np.abs(np.diff(own.astype(np.int16), axis=0)).sum((1, 2)) / 255. / np.maximum(1, own[1:].sum((1, 2)) / 255.)] * has * np.r_[False, has[:-1]] * (v[k0:k1] < 3); ch = uniform_filter1d(np.minimum(ch, .02), 9, mode='constant') * 100 / EACH      # (how much of its land changes hands, percent a tenth of a second; what changes at one stroke is no front: the T'chum ends, and RUSSIAN EMPIRE waits for the camera)
         for k in ks:                                                   # (names set down before it)
             for b in put.get(k, ()): block(C[k - k0], *b, w + 44, h + 20, x0 + w / 2, 14.)
@@ -339,7 +344,7 @@ def main(part, check=False):
             if co.NAMES[i][2] == n_ and c_ in S.clips: fr_ = S.fr[K[k0:k1]] - int(S.n0[S.clips.index(c_)]); st[(fr_ >= f1) & (fr_ < f1 + 75)] = np.minimum(st[(fr_ >= f1) & (fr_ < f1 + 75)], .02)
         st = np.minimum(st, np.where(ch > .12, DRIFT, 99.)); drift.setdefault(i, np.zeros(len(K)))[k0:k1] = np.clip(ch / .12, 0, 1) * 60; prev = next((D[j] for j in D if co.NAMES[j][1] == co.NAMES[i][0] and who[j] == who[i] and np.hypot(*(np.array(F0.N[j][3:5]) - np.array(F0.N[i][3:5]))) < 420 and D[j][1][max(0, k0 - 2)]), None); start = np.array(prev[0][max(0, k0 - 1)] if prev else (-1e9, -1e9), float)
         room = own.sum((1, 2)) / 255. * 400 / (w * h); bx = np.array((x0, -h / 2, x0 + w, h / 2)); C_ = C; C = calm(C, E[i], v[k0:k1])
-        p, P, val = way(C, A[k0:k1], st, has, start, bx, np.where(room > ROOM, 2.6 if F0.N[i][5] <= 19 else 5.5 if co.NAMES[i][2] in ('RUSSIAN EMPIRE', 'RUSSIA', 'SOVIET UNION', 'RED ARMY') else 4.4, 0.), np.r_[FADES, PULL + .3])      # (a small country at the picture's side goes without its name sooner than have it hang over the sea)
+        p, P, val = way(C, A[k0:k1], st, has, start, bx, AWAY * np.where(room > ROOM, 2.6 if F0.N[i][5] <= 19 else 5.5 if co.NAMES[i][2] in ('RUSSIAN EMPIRE', 'RUSSIA', 'SOVIET UNION', 'RED ARMY') else 4.4, 0.), np.r_[FADES, PULL + .3])      # (a small country at the picture's side goes without its name sooner than have it hang over the sea)
         if os.environ.get('DUMPWAY') == f'{co.NAMES[i][2]}|{co.NAMES[i][0][:4]}': np.savez('/dev/shm/dumpway.npz', C=C.astype(np.float16), ch=ch, st=st, k0=k0, K=K, p=p, g=P[np.arange(len(p)), np.maximum(p, 0)], A=A[k0:k1]); print('dumped', flush=True); return
         g = np.zeros((k1 - k0, 2)); on = p >= 0; g[on] = P[np.nonzero(on)[0], p[on]]; G_ = np.zeros((len(K), 2)); O_ = np.zeros(len(K), bool); G_[k0:k1] = g; O_[k0:k1] = on; c = np.array([C_[k, p[k] // NX, p[k] % NX] if on[k] else np.nan for k in range(k1 - k0)]); D[i] = (G_, O_)
         vl = np.maximum(vel, np.interp(np.arange(S.M), K, drift[i])); e = even(S, K, G_, O_, vl, V, bx); E_[i] = clear(S, e, C_, A[k0:k1], K[k0:k1], vel) if e is not None else None
