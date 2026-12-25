@@ -109,10 +109,12 @@ class Land:
                 else:
                     for q, over in fr:
                         if over == who[i] or (isinstance(over, tuple) and who[i] == 'France' and who[i] in over) or (not isinstance(over, tuple) and co.GROUP.get(over, over) == who[i]): own = own & (1 - q)      # (1940: the front is over four countries at once; FRANCE stands on what is still free, the small ones keep their names where they are)
+                if t_ == 'UNITED STATES': own = own & (1 - s.fill([[np.stack(pc.ll2(*np.array(NEWENG).T, s.area), 1)]], M))      # (it is not written over New England: notes 263 and before)
                 if t_.startswith('RUSSIAN') and T is not None: own = own & (1 - cv2.dilate(T, np.ones((3, 3), np.uint8)))      # (the T'chum has its own name)
             o[i] = own
         return o, 1 - L
 FRONT, CIVIL = {}, {}
+NEWENG = [(-73.66, 41.0), (-73.49, 42.05), (-73.26, 42.75), (-73.25, 43.6), (-73.4, 44.0), (-73.34, 45.05), (-71.5, 45.1), (-70.3, 46.2), (-70., 47.6), (-66., 47.6), (-66., 41.), (-70., 40.9), (-71.9, 41.2)]
 def costs(own, sea, w, h, x0, big_=False):
     """(big_: a large country's name never lies on its border, a small one's may a little where there is no room else) for a name w px wide and h high: what each place on the picture costs, by its own land alone. x0: from its place to its left end"""
     H_, W_ = own.shape; n = int(own.sum())
@@ -135,6 +137,16 @@ OKAY = 2.1, 3.5                                                            # a p
 def calm(C, E, vel):
     """what the places cost when it is asked whether the name shall stay: any good place is as good as another, or nearly. C[k, y, x]: what each costs, E: edge(), vel[k]: how fast the camera goes"""
     v = np.clip((vel - 10) / 80, 0, 1)[:, None, None].astype(np.float32); ok = OKAY[0] + (OKAY[1] - OKAY[0]) * v; return (.12 * np.minimum(C, 6.) + (1 - .5 * v) * ((MILD[0] + (MILD[1] - MILD[0]) * v) * np.clip(C - ok, 0, 5.6 - ok) + np.maximum(0, C - 5.6)) + (30.5 - 30 * v) * (E if np.ndim(E) == 3 else E[None])).astype(np.float32)
+WETS = 60.                                                                 # what it costs at each look that more of a name lies off its own land than must be, whether the camera moves or not
+def offland(own, w, h, x0, sc):
+    """how much of a name (of what one sees of it) lies off its own land at each place, beyond what can't be helped: UNITED STATES came in over Maine and Nova Scotia, and once in the open sea (notes 263, 274). own[k]: its land on the picture, 96 x 54. What can't be helped: where the whole of a small land is in the picture and its name is wider (PORTUGAL), so much of it is let hang over at that scale"""
+    n = max(1, int((w - 8) / 20)) | 1, max(1, int((h - 8) / 20)) | 1; one = np.ones(own.shape[1:], np.float32); den = cv2.boxFilter(one, -1, n, normalize=False, borderType=cv2.BORDER_CONSTANT); gx, gy = np.meshgrid(np.clip(((np.arange(NX) + .5) * CELL + x0 + w / 2) / 20 - .5, 0, 95).astype(np.float32), np.clip((np.arange(NY) + .5) * CELL / 20 - .5, 0, 53).astype(np.float32)); o = np.zeros((len(own), NY, NX), np.float32); base = np.zeros(len(own)); whole = np.zeros(len(own), bool)
+    for k, m in enumerate(own):
+        if not m.any(): continue
+        f = 1 - cv2.boxFilter(m.astype(np.float32) / 255, -1, n, normalize=False, borderType=cv2.BORDER_CONSTANT) / den; o[k] = cv2.remap(f, gx, gy, cv2.INTER_LINEAR); base[k] = f.min(); whole[k] = max(m[0].max(), m[-1].max(), m[:, 0].max(), m[:, -1].max()) < 60
+    if whole.any(): i = np.argsort(sc[whole]); s_, b_ = np.log(sc[whole][i]), base[whole][i]; b = np.interp(np.log(sc), s_, b_); b[np.log(sc) > s_[-1] + .2] = 0
+    else: b = np.zeros(len(own))
+    return np.clip((o - .1 - b[:, None, None]) / .2, 0, 1).astype(np.float32)
 def block(o, x0, y0, x1, y1, w, h, dx, add):
     """a box on the picture that the name must keep off (dx: from its place to its middle)"""
     X = (np.arange(NX) + .5) * CELL + dx; Y = (np.arange(NY) + .5) * CELL; a = (X > x0 - w / 2) & (X < x1 + w / 2); b = (Y > y0 - h / 2) & (Y < y1 + h / 2); o[np.ix_(b, a)] += add
@@ -342,12 +354,24 @@ def main(part, check=False):
         st = still[k0:k1].copy()
         for c_, f0, f1, n_, y0, y1 in WAIT:
             if co.NAMES[i][2] == n_ and c_ in S.clips: fr_ = S.fr[K[k0:k1]] - int(S.n0[S.clips.index(c_)]); st[(fr_ >= f1) & (fr_ < f1 + 75)] = np.minimum(st[(fr_ >= f1) & (fr_ < f1 + 75)], .02)
-        st = np.minimum(st, np.where(ch > .12, DRIFT, 99.)); drift.setdefault(i, np.zeros(len(K)))[k0:k1] = np.clip(ch / .12, 0, 1) * 60; prev = next((D[j] for j in D if co.NAMES[j][1] == co.NAMES[i][0] and who[j] == who[i] and np.hypot(*(np.array(F0.N[j][3:5]) - np.array(F0.N[i][3:5]))) < 420 and D[j][1][max(0, k0 - 2)]), None); start = np.array(prev[0][max(0, k0 - 1)] if prev else (-1e9, -1e9), float)
-        room = own.sum((1, 2)) / 255. * 400 / (w * h); bx = np.array((x0, -h / 2, x0 + w, h / 2)); C_ = C; C = calm(C, E[i], v[k0:k1])
+        st = np.minimum(st, np.where((ch > .12) & (co.NAMES[i][2] != 'GERMANY'), DRIFT, 99.)); drift.setdefault(i, np.zeros(len(K)))[k0:k1] = np.clip(ch / .12, 0, 1) * 60; prev = next((D[j] for j in D if co.NAMES[j][1] == co.NAMES[i][0] and who[j] == who[i] and np.hypot(*(np.array(F0.N[j][3:5]) - np.array(F0.N[i][3:5]))) < 420 and D[j][1][max(0, k0 - 2)]), None); start = np.array(prev[0][max(0, k0 - 1)] if prev else (-1e9, -1e9), float)
+        room = own.sum((1, 2)) / 255. * 400 / (w * h); bx = np.array((x0, -h / 2, x0 + w, h / 2)); C_ = C; WET_ = offland(own, w, h, x0, sc[k0:k1]); C = calm(C, E[i], v[k0:k1]) + WETS * WET_ * (uniform_filter1d(np.float64(ch > .12), 9, mode='constant') < 1e-6)[:, None, None]      # (not where a front takes its land away: there it stays as long as it can)
         p, P, val = way(C, A[k0:k1], st, has, start, bx, AWAY * np.where(room > ROOM, 2.6 if F0.N[i][5] <= 19 else 5.5 if co.NAMES[i][2] in ('RUSSIAN EMPIRE', 'RUSSIA', 'SOVIET UNION', 'RED ARMY') else 4.4, 0.), np.r_[FADES, PULL + .3])      # (a small country at the picture's side goes without its name sooner than have it hang over the sea)
         if os.environ.get('DUMPWAY') == f'{co.NAMES[i][2]}|{co.NAMES[i][0][:4]}': np.savez('/dev/shm/dumpway.npz', C=C.astype(np.float16), ch=ch, st=st, k0=k0, K=K, p=p, g=P[np.arange(len(p)), np.maximum(p, 0)], A=A[k0:k1]); print('dumped', flush=True); return
         g = np.zeros((k1 - k0, 2)); on = p >= 0; g[on] = P[np.nonzero(on)[0], p[on]]; G_ = np.zeros((len(K), 2)); O_ = np.zeros(len(K), bool); G_[k0:k1] = g; O_[k0:k1] = on; c = np.array([C_[k, p[k] // NX, p[k] % NX] if on[k] else np.nan for k in range(k1 - k0)]); D[i] = (G_, O_)
         vl = np.maximum(vel, np.interp(np.arange(S.M), K, drift[i])); e = even(S, K, G_, O_, vl, V, bx); E_[i] = clear(S, e, C_, A[k0:k1], K[k0:k1], vel) if e is not None else None
+        if E_[i] is not None:                                          # (its coming in and going out at the picture's edge are drawn out in even(): not to where it would hang over the sea)
+            g_, up = E_[i]; dg = g_ - V[:, 2:]; X, Y = 960 + V[:, 0] * dg[:, 0] - V[:, 1] * dg[:, 1], 540 + V[:, 1] * dg[:, 0] + V[:, 0] * dg[:, 1]; see = (np.minimum(X + bx[2], 1920) - np.maximum(X + bx[0], 0)) / w > .5; see &= (Y > 0) & (Y < 1080); bad = np.zeros(S.M, bool)
+            for k in range(len(K)):
+                m0, m1 = K[k], min(S.M, K[k] + EACH)
+                if not up[m0:m1].any() or not see[m0]: continue
+                bad[m0:m1] = (WET_[k - k0, int(np.clip(Y[m0] // CELL, 0, NY - 1)), int(np.clip((X[m0]) // CELL, 0, NX - 1))] > .6) if k0 <= k < k1 and has[k - k0] else True
+            d = np.diff(np.r_[0, up.astype(int), 0]); up = up.copy()
+            for a, b in zip(np.nonzero(d == 1)[0], np.nonzero(d == -1)[0]):
+                if bad[a:b].mean() > .9: up[a:b] = False; continue
+                while a < b and bad[a]: up[a] = False; a += 1
+                while b > a and bad[b - 1]: up[b - 1] = False; b -= 1
+            E_[i] = g_, up
         for k in np.nonzero(O_)[0]:
             a, b, cx, cy = A[k]; dx, dy = G_[k] - (cx, cy); X, Y = 960 + a * dx - b * dy + x0, 540 + b * dx + a * dy; put.setdefault(k, []).append((X, Y - h / 2, X + w, Y + h / 2))
         rep.append((co.NAMES[i][2].replace('\n', ' '), co.NAMES[i][0][:4], 'there', round(on.sum() * EACH / 10), 'of', round(has.sum() * EACH / 10), 's; comes', int((np.diff(np.r_[0, on.astype(int)]) == 1).sum()), 'cost', round(float(np.nanmean(c)), 2) if on.any() else '', 'worst', round(float(np.nanpercentile(c, 97)), 1) if on.any() else ''))
