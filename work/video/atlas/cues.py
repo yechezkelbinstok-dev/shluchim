@@ -1,5 +1,6 @@
 # The captions' words and moments, and the trips left out, over the old clip data (the owner's notes of Dec 23: work/video/design/journey/REVIEW_DEC23.md, FILM_CORRECTIONS.md).
 # (clip, how the old text begins) -> what is done to it:
+#   then   one caption more after it, from a day on
 #   text   the new words            out   no caption, and the seconds its time shrinks to
 #   at     when it comes: (town, which visit) = as he gets there; ('by', lon, lat) = as he passes there
 #   split  a second caption: (the words, at)
@@ -7,6 +8,8 @@
 #   hold   stays up as long as it did (the histalkus captions do by themselves)
 EDIT = {
  ('tzemach_tzedek', 'For the three months of the asifa'): dict(text='For the three months of the asifa he refuses to sign. He is put under house arrest 22 times, each time for a few days'),      # 209
+ ('mitteler_rebbe', 'An informer from Vitebsk sends'): dict(text='An informer from Vitebsk falsely accuses the Mitteler Rebbe of keeping tzedakah money for himself, and of assisting the Ottoman Empire, Russia’s enemy, with the money he sends to Eretz Yisroel'),      # 205, approved Dec 25 (“fine for now”)
+ ('frierdiker_rebbe', 'The Rebbe marries'): dict(then=('The Rebbe and Rebbetzin return to Riga, and live there for two months', '1928-11-28T02:00')),      # 226, approved Dec 25
  ('poland', 'The Nazis invade'): dict(text='The Nazis invade Poland, and the war begins. Days later the Frierdiker Rebbe moves from Otvotsk to Warsaw'),      # 243
  ('mitteler_rebbe', 'The Mitteler Rebbe establishes a Chabad community in Chevron'): dict(out=1.2),                                     # 81: nothing of it is seen
  ('tzemach_tzedek', 'Yidden across Russia fast and daven'): dict(text='Yidden across Russia fast and daven for him, and in the end the government gives in and drops both gezeiros'),   # 18
@@ -137,6 +140,7 @@ def after(s):
     for q in s.C['captions']:
         e = q.pop('ed', {})
         if 'split' in e: K.append(dict(text=e['split'][0], f0=when(e['split'][1], q['f0']) + 6, f1=q['f1'], _s=1)); q['f1'] = min(q['f1'], K[-1]['f0'])
+        if 'then' in e: a = int(np.searchsorted(s.date, np.datetime64(e['then'][1], 'ms').astype(np.int64))); K.append(dict(text=e['then'][0], f0=a, f1=a + 60 * (len(e['then'][0].split()) / WPS + REST), _s=1)); q['f1'] = min(q['f1'], a)      # (a caption more, from a day on)
         if 'shift' in e: q['f0'] += 60 * e['shift']; q['f1'] += 60 * e['shift']
         if 'at' in e: L = q['f1'] - q['f0']; q['f0'] = when(e['at'], q['f0']) + 6; q['f1'] = q['f0'] + max(L, 60 * (len(q['text'].split()) / WPS + REST))
         q['_h'] = e.get('hold') or 'histalkus' in q['text'] or 'nistalek' in q['text']; K.append(q)
