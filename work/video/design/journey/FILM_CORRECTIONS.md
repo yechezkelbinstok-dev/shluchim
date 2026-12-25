@@ -642,3 +642,20 @@ Read as: a land's name stands in the middle of what one SEES of its land, in eve
 (6) At the join of two clips the red dot in New York shrank in one frame, where the film goes over to the Rebbe in Paris: now over three quarters of a second (film.py, `s.small`).
 (7) ESTONIA in December 1939: its E stood on the edge of the bay; moved by eye to the middle of the part of Estonia on the picture (landways.py, `NUDGE`).
 (8) A code snapshot for drawing is made only after `both.done` is written and names_plan/part1.json, part2.json are newer than the start of the run: one was made too early and drew old plans.
+
+**Notes 276 to 282 (Dec 25, before the review of the Dec 25 copies; dictated).** Nothing is rendered for these; they are in the code for the next copies.
+276. (Part 2b, March 1947) "Oh my god. I did not tell you to name Gander and Shannon. What's wrong with you? There's no point of re-rendering now. That would be too much work, but assuming I'm going to find a lot of mistakes this time, it should still be noted. I don't think I asked you to add it, idiot."
+     (The names are out: names.py `THERE`, names_plan.py `OFF`. The two short stops stay, note 264. The rule behind it is the one of note 273: nothing is ADDED to the film that the owner did not ask for, a name no more than a caption. Cairo, August 1929, got its name the same way on Dec 24: to be asked.)
+277. (Caption A, the Alter Rebbe accepts the nesius) "What the hell is 2A? What is that? What even is that? We had an appropriate caption. Why would you change that? Who is still reading now from? That's a bunch of AI slop, buddy."
+     (NO. The caption in the film stays as it is: "At the urging of Reb Mendel Horodoker, leader of the chassidim in Russia from Teveria, the Alter Rebbe accepts the nesius". This closes note 187.)
+278. (Caption B, the informer, note 205) "B, I don't know. I guess it's fine for now."
+     (In the code, cues.py EDIT.)
+279. (Caption C, "The Rebbe comes back from Berlin to Riga for the wedding") "To Riga for the wedding makes no sense because the wedding was in Varsha."
+     (NO. Out for good.)
+280. (Caption D) "D, I guess, is fine."
+     (In the code: "The Rebbe and Rebbetzin return to Riga, and live there for two months", from 28 Nov 1928, after the wedding caption; cues.py EDIT `then`.)
+281. (Caption E, June 1940) "No, I don't like escape the city. I don't know. Maybe escape the city actually does make sense. Leave or flee or maybe something else even."
+     (Open: they are not sure. The film keeps "As the Nazis close in on Paris, the Rebbe and Rebbetzin escape the city" until they decide.)
+     "Either way, listen. I'm not going to do the review now because I'm not in front of the computer where I can see everything up close. I'm going to do it at some point. And knowing you, there's going to be a lot of things wrong, but we'll see."
+282. (Part 3, over a still of California) "Also, I'm realizing maybe I was wrong to switch to a political map. I'm not sure, honestly. Maybe it could have been a semi-hybrid situation. It's like, I'm not sure, honestly. Keilu like im looking as a Cali screenshot rn and it looks just so... Bland? Idk man..."
+     (Not decided. Offered: the country colours, borders and state lines stay, soft mountains under them as in Parts 1 and 2, very faint on the world map. Asked for a still of California both ways: "I guess why not". Nothing in Part 3 changes until they choose.)

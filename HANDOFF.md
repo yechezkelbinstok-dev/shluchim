@@ -5,7 +5,12 @@ Read this whole file before doing anything. It is kept short on purpose: only wh
 
 ## 0. Dec 19 (read first)
 
-### STATE Dec 25 2026, 09:35 UTC (newest first)
+### STATE Dec 25 2026, 10:15 UTC (newest first)
+- **The owner will review the Dec 25 copies later, at the computer. Nothing is rendered before that** (their words: "no point of re-rendering now"). Their first answers are notes 276 to 282 in FILM_CORRECTIONS.md: Gander and Shannon not named; caption A no (the old one stays), B yes for now, C no, D yes, E undecided (film stays "escape the city"); the political map of Part 3 looks bland to them, perhaps a hybrid with soft mountains: not decided.
+- **The code is now ahead of the copies**: B, D and the two names out are in cues.py, names.py, names_plan.py; the names' plan was NOT run again. The copies they are watching were drawn with commit eddf331e. With the next round of fixes run the names (`both.sh`) before drawing.
+- Still open with the owner: line way (269), caption E, whether Cairo keeps its name (1929), Part 3's captions, the hybrid map, the Nazi shades, Volyn and Podolye.
+
+### STATE Dec 25 2026, 09:35 UTC
 - **SENT to the owner, 09:30 UTC: new copies of Parts 1 and 2 for notes 274 and 275**, 60 fps, six files: Part_1a_Dec25_1_Alter_Rebbe, Part_1a_Dec25_2_Mitteler_Rebbe, Part_1b_Dec25_Tzemach_Tzedek_to_1929, Part_2a_Dec25_1_1929-1930, Part_2a_Dec25_2_1930-1940, Part_2b_Dec25_1940-1947 (scratchpad send_dec25; made by `tools/scratch/send25.sh` from rev19, and from rev18 for alter_rebbe, mitteler_rebbe, maharash). Code of these copies = the repo as committed after them (scratchpad frozenI); map map16. Their answer is awaited.
 - **Names, added after 08:15**: RUSSIAN EMPIRE until March 1917, then RUSSIA until RED ARMY (the owner's decision of Dec 20, lost when the names were reworked, now back in countries.py and landways.py); Gander and Shannon named on the March 1947 flight only (`OFF`); landways.py `NUDGE` (ESTONIA, Dec 1939, moved by eye). At a join, the dot of somebody who stays behind goes small over 45 frames (film.py `s.small`).
 - **Checks**, in tools/scratch: unnamed.py CODEDIR PART [SHARE] (every stretch in which a big land has no name; it asks the finished map, not the plan), changed.py OLD NEW (which 500-frame pieces look different under another plan: draw only those), ends.py (last frame of a clip against the first of the next), spots.py / strip.py / crops.py (frames of the finished clips on one sheet).
