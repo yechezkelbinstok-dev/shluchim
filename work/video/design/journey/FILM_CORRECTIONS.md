@@ -631,3 +631,6 @@ The drawing of the new Part 3 copy was stopped at 16:29 UTC (a quarter done): th
 
 **274** (Dec 25, 03:00 UTC, on the new copy of Part 1b, the ride Leningrad-Riga 1927; their screenshot has ESTONIA circled: the name runs over Lake Peipus up to the border of the Soviet Union): "So much for proper names / What the fuck man".
 Read as: a country's name stands well inside its own LAND: not over a lake, not over the sea, not touching a border, about in the middle. To be measured for every country's name in all three parts, not only ESTONIA.
+
+**275** (Dec 25, 03:15 UTC; a photo of my own check sheet: August 1915, T'CHUM HAMOSHAV high up by Lubavitch while its land fills the picture down to Tchernigov; circled): "Why not in the fucking middle / Yk what? These are just screenshots I HAPPENED to fucking come across / Who knows how badly you fucked up in other places I'm so angry".
+Read as: a land's name stands in the middle of what one SEES of its land, in every view, close or wide; one fixed place on the map cannot do that. The whole system of the countries' names to be redone (Parts 1, 2 and 3), then every name measured, all through the film. Told them: a name moves over only while the camera itself moves; not to review names in these copies; new copies will come.
