@@ -5,6 +5,7 @@
 //
 // In:
 //   data/raw/chabad-centers.json        chabad.org centers export ({ data: [...] })
+//   data/raw/chabad-websites.json       each center's own website (scripts/chabad-websites-fetch.mjs), optional
 //   data/extra-centers.json             centers missing from chabad.org
 //   data/maiden-names.json              wives' maiden names (née X), and wives chabad.org doesn't list
 //   data/added-shluchim.json            shluchos and couples chabad.org doesn't list (The Rebbe's Impact, news posts)
@@ -1454,6 +1455,13 @@ async function main() {
   // (a fix's own personnel wins: the center's own website over chabad.org's list, Ohel Chana's, owner Dec 22)
   for (const c of centers) { const p = personnelById.get(c.id); if (p && p.length && !(fixes[c.id] || {}).personnel) c.personnel = p; }
   if (personnelById.size) console.log(`personnel: ${personnelById.size} of ${centers.length} centers`);
+  // each center's own website, as chabad.org gives it (scripts/chabad-websites-fetch.mjs): the card's button goes there
+  // in place of chabad.org's page (owner, Dec 25: "I want to add a button that goes straight to that Chabad House
+  // website")
+  const websitesFile = at('data', 'raw', 'chabad-websites.json');
+  const websites = fs.existsSync(websitesFile) ? readJSON(websitesFile).websites || {} : {};
+  for (const c of centers) if (websites[c.id] && !c.url) c.website = websites[c.id];
+  if (Object.keys(websites).length) console.log(`websites: ${centers.filter((c) => c.website).length} of ${centers.length} centers`);
   // fixes' "rename": show a listed person under another name ("First Last" -> {firstName, lastName}), after the join above
   for (const c of centers) {
     const ren = (fixes[c.id] || {}).rename;

@@ -3800,7 +3800,11 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
   const counts = (n, m, f = 0) => [count(n - m - f), m ? mushCount(m) : '', f ? formerCount(f) : ''].filter(Boolean).join(' · ');
   // a center's page: chabad.org's, or, for one not listed there, its own elsewhere (Chabad of India's directory: owner,
   // Oct 8, "the same should be for these Chabad India ones")
-  const chabadLink = (c) => (c && c.slug ? `<a href="https://www.chabad.org/jewish-centers/${esc(c.pageId || c.id)}/${esc(c.slug)}" target="_blank" rel="noopener">${tr('Open on chabad.org')}</a>`
+  // (a center's own website, where chabad.org gives one, in its place: owner, Dec 25, "I want to add a button that goes
+  // straight to that Chabad House website ... maybe instead of it, honestly")
+  const siteHost = (u) => { try { return new URL(u).hostname.replace(/^www\./i, ''); } catch (e) { return ''; } };
+  const chabadLink = (c) => (c && c.website && siteHost(c.website) ? `<a href="${esc(c.website)}" target="_blank" rel="noopener">${HE ? `לאתר ${esc(siteHost(c.website))}` : `Open ${esc(siteHost(c.website))}`}</a>`
+    : c && c.slug ? `<a href="https://www.chabad.org/jewish-centers/${esc(c.pageId || c.id)}/${esc(c.slug)}" target="_blank" rel="noopener">${tr('Open on chabad.org')}</a>`
     : c && c.url && /^https:\/\//.test(c.url) ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">${HE ? `לדף ב${esc(c.siteHe || c.site)}` : `Open on ${esc(c.site || new URL(c.url).hostname)}`}</a>` : '');
   // withHead: false just names the shetach whose territory this is, without implying its head shliach
   // runs the place — used for 770, which sits in New York City's territory but isn't Tzach's to run.
@@ -3920,7 +3924,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
   const ctxRow = (s, line) => (line ? `<div class="cc-ctx"><span class="sw" style="--t:${tintOf(s)}"></span><span>${boldFirst(line)}</span></div>` : '');
   // the bar along a card's foot: its page, a flagship's way to its shetach, a mushroom's network
   const pageOf = (c) => { const m = /href="([^"]+)"[^>]*>([^<]+)</.exec(chabadLink(c) || ''); return m ? { href: m[1], label: m[2] } : null; };
-  const pageAct = (c) => { const p = pageOf(c); return p ? `<a class="cc-act" href="${p.href}" target="_blank" rel="noopener" title="${p.label}">${icon('ext')}<span class="lab">${p.label.replace(/^(Open on |לעמוד ב-|לדף ב)/, '')}</span></a>` : ''; };
+  const pageAct = (c) => { const p = pageOf(c); return p ? `<a class="cc-act" href="${p.href}" target="_blank" rel="noopener" title="${p.label}">${icon('ext')}<span class="lab">${p.label.replace(/^(Open on |Open |לעמוד ב-|לדף ב|לאתר )/, '')}</span></a>` : ''; };
   // the same as a small button: a center's page in its header, a mushroom's "Show network" in its network's box (the
   // bar along the foot is gone: owner, Nov 5)
   // (owner, Nov 6: an icon, not a "chabad.org" pill; the name of the site is in its tooltip)

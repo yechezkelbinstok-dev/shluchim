@@ -109,6 +109,27 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
 
 **No deploy checks after research pushes (owner, Dec 8: "I don't want you to be checking every time now. Page deploying ... I don't want that to become a new step of the research").** Push and report; don't poll GitHub Actions or Pages.
 
+## ▶ Dec 25: the cards' button goes to the house's own website; Brooklyn maiden names (LIVE)
+
+- **Own websites (owner: "I want to add a button that goes straight to that Chabad House website ... maybe instead of
+  it, honestly").** chabad.org's center API gives each listing's website (`url`), which the locator export leaves out:
+  scripts/chabad-websites-fetch.mjs → data/raw/chabad-websites.json (2,589 of 4,220 listings; fjc-fsu.org pages for
+  81 FSU houses, a few Facebook pages). build-data.mjs puts it on each center as `website`; web/data/centers.geojson was
+  patched to match, as the build can't run here. On the main map's cards, the page button (the icon in the card's
+  header, and the link in a mosad's fold) now opens the website where there is one ("Open ditmasparkchabad.com"),
+  else chabad.org's page as before. Instead of chabad.org's link, not as well: my reading of "maybe instead of it".
+- **Maiden names from the owner:**
+  - Chana Levin (née Simpson), Rabbi Yehuda Levin's wife: Ditmas Park, and Kensington, where both are listed too.
+  - Doba Levin (née Klein), Rabbi Moshe Chaim Levin's wife: Kensington.
+  - Mushkie Langsam (née Levin), Rabbi Yisroel Langsam's wife: Kensington. She was also added at the CTeen Program,
+    where chabad.org lists him alone.
+- **Kensington's name:** the owner says it is officially Chabad Lubavitch of Central Brooklyn. chabad.org gives its
+  site as ChabadCentralBrooklyn.com, and News 12 (4 Dec 2018) calls the new building the Chabad Central Brooklyn
+  Community Center. I found no source with the exact form "Chabad Lubavitch of Central Brooklyn". The map keeps
+  chabad.org's name.
+- **Maiden names now** (each wife once: by her name and her husband's, or her country): 779 of 5,447 (14%); outside
+  Eretz Yisroel 735 of 4,129 (18%); in it 44 of 1,318 (3%).
+
 ## ▶ Dec 24 (later): the Tanya's printings map (LIVE: web/tanya.html)
 
 - **The Tanya's printings by year (owner: "From the Rebbe's impact... the tanya printing situation, I want to make a
