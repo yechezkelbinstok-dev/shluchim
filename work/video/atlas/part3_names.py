@@ -58,7 +58,7 @@ def main(check=False):
             if C is None: continue
             for b, a in bx:
                 if a > .02: lw.block(C, *b, w + 16, h + 10, 0, 12.); lw.block(C, *b, w + 80, h + 46, 0, .5)
-            bf = lambda a, w, h: cv2.boxFilter(a, -1, (max(1, int(w / Q)) | 1, max(1, int(h / Q)) | 1), normalize=False, borderType=cv2.BORDER_CONSTANT); n = bf(g, w, h * .7) / (w * h * .7); C += (1.3 if o in BIG else 3.2) * np.clip(n[at] / .25, 0, 1.6); n = bf(g1, w + 2 * r_, h * .8 + 2 * r_)[at]; C += .7 * np.clip(n - n[C < C.min() + 1.2].min(), 0, 4)      # (the share of it the dots cover, and how many more of them than there must be: where there are few, it stands clear of every one)
+            bf = lambda a, w, h: cv2.boxFilter(a, -1, (max(1, int(w / Q)) | 1, max(1, int(h / Q)) | 1), normalize=False, borderType=cv2.BORDER_CONSTANT); n = bf(g, w, h * .7) / (w * h * .7); C += (1.3 if o in BIG else 3.2) * np.clip(n[at] / .25, 0, 1.6); n = bf(g1, w + 2 * r_, h * .8 + 2 * r_)[at]; C += 1.6 * np.clip(n - n[C < C.min() + 1.2].min(), 0, 4)      # (the share of it the dots cover, and how many more of them than there must be: where there are few, it stands clear of every one)
             if home: lw.block(C, hx - hr, hy - hr, hx + hr, hy + hr, w, h * .8, 0, 14.)
             if len(L): C += 5. * cv2.dilate(L_, np.ones((max(1, int((h + 8) / Q)) | 1, max(1, int((w + 8) / Q)) | 1), np.uint8))[at]
             if check:

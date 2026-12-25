@@ -148,6 +148,8 @@ def way(C, A, still, has, start, away=3.2):
                     d = np.sqrt((w * 16 + 8 - x) ** 2 + (u * 16 + 8 - y) ** 2)
                     if d > 104: continue
                     v = S[i] + C[k, u, w] + .25 + d * still[k]; j = u * W + w
+                    if v >= S2[j]: continue
+                    if d > 24: v += max(0., C[k, min(H - 1, max(0, (2 * u + iy) // 3)), min(W - 1, max(0, (2 * w + ix) // 3))] - C[k, u, w] - 1.) + max(0., C[k, min(H - 1, max(0, (u + 2 * iy) // 3)), min(W - 1, max(0, (w + 2 * ix) // 3))] - C[k, u, w] - 1.)      # (and what it passes over on the way: it does not step across a town)
                     if v < S2[j]: S2[j] = v; ddx, ddy = w * 16 + 8. - 960, u * 16 + 8. - 540; G2[j, 0] = cx + (a * ddx + b * ddy) / q; G2[j, 1] = cy + (-b * ddx + a * ddy) / q; frm[k, j] = i
         c0 = new + (0. if k == 0 else turn); c1 = gone + again; f0 = -1 if c0 <= c1 else -2; c0 = min(c0, c1)
         for u in range(H):
