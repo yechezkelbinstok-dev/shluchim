@@ -28,4 +28,5 @@ if __name__ == '__main__':
         for c in ([f'{A}/dem_get.py', DEM, *q, str(z)], [f'{A}/shade.py', DEM, OUT, n, *q, str(z)]):
             r = subprocess.run([sys.executable, '-I', *c], capture_output=True, text=True); print(n, z, (r.stdout + r.stderr[-300:]).strip().split('\n')[-1], flush=True)
     with cf.ThreadPoolExecutor(2) as ex: list(ex.map(one, B))
+    r = subprocess.run([sys.executable, f'{A}/scratches.py', OUT], capture_output=True, text=True); print(r.stdout[-300:], r.stderr[-300:], flush=True)      # (the places where the elevation is at fault)
     print('RELIEFDONE', flush=True)
