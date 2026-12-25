@@ -628,3 +628,6 @@ The drawing of the new Part 3 copy was stopped at 16:29 UTC (a quarter done): th
 273. (Dec 24 2026) "I don't know why you added the caption about the Ukrainians' state of their own. That makes no sense. It has no relevance to anything. Please remove that, and I never approved it. So I'm annoyed that you did it."
      -> Out. The name UKRAINIAN NATIONALISTS stays on the yellow land. NO new caption and no new wording goes into the film, not even into a review copy, before the owner has read the words and said yes. All 120 captions of Parts 1 and 2 gone over (24 Dec): this was the only one of its kind; the five other proposed wordings (187, 205, 225, 226, 254) are NOT in the film.
      -> And: a question of theirs ("what is this?") is not a request for a caption.
+
+**274** (Dec 25, 03:00 UTC, on the new copy of Part 1b, the ride Leningrad-Riga 1927; their screenshot has ESTONIA circled: the name runs over Lake Peipus up to the border of the Soviet Union): "So much for proper names / What the fuck man".
+Read as: a country's name stands well inside its own LAND: not over a lake, not over the sea, not touching a border, about in the middle. To be measured for every country's name in all three parts, not only ESTONIA.
