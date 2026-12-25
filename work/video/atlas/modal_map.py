@@ -32,7 +32,7 @@ if __name__ == '__main__':
         there = {}; F = files()
         for e in vol.iterdir('/', recursive=True):
             if e.type == modal.volume.FileEntryType.FILE: there[e.path.lstrip('/')] = e.size, e.mtime
-        Q = [p for p in F if there.get(os.path.relpath(p, S), (0, 0))[0] != os.path.getsize(p) or os.path.getmtime(p) > there[os.path.relpath(p, S)][1] or '--all' in sys.argv]; print(len(F), 'files,', len(Q), 'to send,', round(sum(map(os.path.getsize, Q)) / 1e6), 'MB', flush=True)
+        Q = [p for p in F if there.get(os.path.relpath(p, S), (-1, 0))[0] != os.path.getsize(p) or os.path.getmtime(p) > there[os.path.relpath(p, S)][1] or '--all' in sys.argv]; print(len(F), 'files,', len(Q), 'to send,', round(sum(map(os.path.getsize, Q)) / 1e6), 'MB', flush=True)
         for i in range(0, len(Q), 60):
             with vol.batch_upload(force=True) as u: [u.put_file(p, '/' + os.path.relpath(p, S)) for p in Q[i:i + 60]]
             print(min(i + 60, len(Q)), round(time.time() - t), 's', flush=True)
