@@ -70,7 +70,8 @@ class Part:
             d0, d1, txt, x, y, sz, ls = q[:7]; al = q[7] if len(q) > 7 else 'c'; mv = [G.mv.get(i) for G in s.F]
             if any(v is not None for v in mv): at = np.array([mv[ci][f - s.n0[ci]] if mv[ci] is not None else (x, y) for ci, f in zip(s.ci, s.fr)]); x, y = at[:, 0], at[:, 1]      # (an army's name, which drifts with its land: warnames.py)
             X, Y = s.scr(x, y); L = txt.split('\n'); w = max(F.w(v, 'm', sz, ls) for v in L); h = sz * 1.35 * len(L) - sz * .2; ok = (s.day >= d0) & (s.day < d1) & s.room(q); x0 = {'l': 0, 'c': -w / 2, 'r': -w}[al] if len(al) == 1 else F.w(al, 'm', sz, ls) / 2 - w
-            if s.ways_ is not None and (k_ := f'u{txt}|{d0}'.replace('\n', '~')) in s.ways_.files: ok &= s.ways_[k_]      # (landways.py: only where its land has room for it)
+            cut = np.zeros(s.M, bool)
+            if s.ways_ is not None and (k_ := f'u{txt}|{d0}'.replace('\n', '~')) in s.ways_.files: ok &= s.ways_[k_]; cut = s.ways_['c' + k_[1:]] if 'c' + k_[1:] in s.ways_.files else cut; ok &= ~cut      # (landways.py: only where its land has room for it)
             on = (X + x0 + w > -300) & (X + x0 < 2220) & (Y > -h - 200) & (Y < 1280 + h)
             if i >= co.FIRST_AGAIN:                                     # (the same name once more: only from when the first has left the picture, for six seconds or more, until this one has left it; the first waits for that)
                 inn = lambda X, Y, x0, w, h: (X + x0 + w > 0) & (X + x0 < 1920) & (Y + h / 2 > 0) & (Y - h / 2 < 1080); o = [k for k in s.items if k['land'] and k['name'] == txt and k['i'] < co.FIRST_AGAIN]; own = np.zeros(s.M, bool); me = inn(X, Y, x0, w, h) & ok; m = 0
@@ -85,7 +86,7 @@ class Part:
                 ok = use
                 for k in o: k['ok'] = k['ok'] & ~use
             if not (on & ok).any(): continue
-            s.items.append(dict(name=txt, i=i, X=X, Y=Y, ok=ok, on=on, here=np.zeros(s.M, bool), stop=False, kd=np.zeros(s.M, int), bi=np.zeros(s.M, int), near=0., land=True, B=np.array([[[x0, -h / 2, x0 + w, h / 2]]]), r=np.zeros(s.M), w=np.full(s.M, max(WORTH['land'] * (1.2 if sz >= 26 else 1.), 160. * PER / max(4 * PER, (on & ok).sum()) if txt in SIDES else 0)), pr=(1, -sz, 0, 0, txt)))
+            s.items.append(dict(name=txt, i=i, X=X, Y=Y, ok=ok, on=on, cut=cut, here=np.zeros(s.M, bool), stop=False, kd=np.zeros(s.M, int), bi=np.zeros(s.M, int), near=0., land=True, B=np.array([[[x0, -h / 2, x0 + w, h / 2]]]), r=np.zeros(s.M), w=np.full(s.M, max(WORTH['land'] * (1.2 if sz >= 26 else 1.), 160. * PER / max(4 * PER, (on & ok).sum()) if txt in SIDES else 0)), pr=(1, -sz, 0, 0, txt)))
     def ways(s):
         """the lines on the picture at each look, as points a few px apart, and where they run through a town's name on each of its sides"""
         import hashlib, pickle; h = hashlib.md5(b''.join([s.sc.tobytes(), s.ck.tobytes(), s.date.tobytes(), *[q['name'].encode() + q['X'].tobytes() + q['B'].tobytes() + q['bi'].tobytes() + q['ok'].tobytes() for q in s.items]])).hexdigest(); d = f'{film.at.D}/names_cache'; os.makedirs(d, exist_ok=True); cf = f'{d}/part{s.part}.pkl'
@@ -130,6 +131,7 @@ class Part:
             g = np.nonzero(s.ok[j])[0]
             if not len(g): continue
             m = np.arange(s.M); k = np.searchsorted(g, m); a = g[np.clip(k - 1, 0, len(g) - 1)]; b = g[np.clip(k, 0, len(g) - 1)]; near = lambda o: (np.abs(m - o) <= 20) & (np.abs(T - T[o]) < 183); s.w[j] = np.where(s.ok[j], s.w[j], 400. if I[j]['name'] in SIDES[:5] else np.where(near(a) | near(b), 1.5, 12.))
+            if I[j].get('cut') is not None: s.w[j] = np.where(I[j]['cut'], 9000., s.w[j])      # (a country's name goes over to another place there: never while one sees it)
         def rv(n): v = np.array(s.rv.get(n, [0.] * 8), np.float32); return .15 * (v - v.min())                      # (it helps to choose the side, no more: a name is never taken off for a river)
         s.ln = np.zeros((n, 8, s.M), np.float32)
         for j, q in enumerate(I): s.ln[j, :s.ns[j]] = q['ln'] * (.35 if q['stop'] else .8) + q['tl'] * .5 + rv(q['name'])[:s.ns[j], None]

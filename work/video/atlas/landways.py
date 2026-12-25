@@ -7,7 +7,7 @@ import os, sys, json, pickle, numpy as np, cv2; sys.path.insert(0, os.path.dirna
 import countries as co, prep_common as pc
 from numba import njit
 from scipy.ndimage import uniform_filter1d
-HERE = os.path.dirname(os.path.abspath(__file__)); EACH = 3; Q = 4; CELL = 16; NX, NY = 1920 // CELL, 1080 // CELL + 1; REACH = 4                # looks (a tenth of a second) between two steps; the masks are a quarter of the picture; px between two places tried; places a step
+HERE = os.path.dirname(os.path.abspath(__file__)); EACH = 3; Q = 4; CELL = 16; NX, NY = 1920 // CELL, 1080 // CELL + 1; REACH = 6                # looks (a tenth of a second) between two steps; the masks are a quarter of the picture; px between two places tried; places a step
 PULL, STILL, DRIFT = .010, .5, .03                                        # what a px costs that the name goes over the map: while the camera moves, while it stands, and while it stands but the land itself is changing (a front)
 WAR = {'WHITE': 'White', 'UKRAI': 'Ukraine'}                              # (these drift with their armies: warnames.py)
 HELD = {'POLAND': 'Poland', 'ESTONIA': 'Estonia', 'LATVIA': 'Latvia', 'LITHUANIA': 'Lithuania', 'ROMANIA': 'Romania', 'FINLAND': 'Finland'}
@@ -121,11 +121,11 @@ def block(o, x0, y0, x1, y1, w, h, dx, add):
     """a box on the picture that the name must keep off (dx: from its place to its middle)"""
     X = (np.arange(NX) + .5) * CELL + dx; Y = (np.arange(NY) + .5) * CELL; a = (X > x0 - w / 2) & (X < x1 + w / 2); b = (Y > y0 - h / 2) & (Y < y1 + h / 2); o[np.ix_(b, a)] += add
 @njit(cache=True)
-def way(C, A, still, has, start):
+def way(C, A, still, has, start, away=2.6):
     """the way of one name: C[k, y, x] what a place costs, A[k] the camera (a, b, x, y: picture = R(p - c) + middle), still[k] what a px of going over the map costs. The place is kept in km, so that standing still is truly still"""
     K, H, W = C.shape; INF = np.float32(1e9); N = H * W; S = np.full(N, INF); G = np.zeros((N, 2)); soff = 0. ; frm = np.full((K, N), -9, np.int32); off = np.full(K, -9, np.int32); P = np.zeros((K, N, 2), np.float32)
     for k in range(K):
-        a, b, cx, cy = A[k]; q = a * a + b * b; S2 = np.full(N, INF); G2 = np.zeros((N, 2)); best = INF; bi = -1; turn = 1.2 if still[k] < .1 else 9.
+        a, b, cx, cy = A[k]; q = a * a + b * b; S2 = np.full(N, INF); G2 = np.zeros((N, 2)); best = INF; bi = -1; go = 3. if still[k] < .1 else 9.; turn = 14. if still[k] < .1 else 30.      # (to go over the map with the camera is far better than to vanish and come again somewhere else: the owner, note 190)
         if not has[k]:
             for i in range(N):
                 if S[i] < best: best = S[i]; bi = i
@@ -139,10 +139,10 @@ def way(C, A, still, has, start):
             if 0 <= ix < W and 0 <= iy < H:
                 j = iy * W + ix; v = S[i] + C[k, iy, ix]
                 if v < S2[j]: S2[j] = v; G2[j, 0] = G[i, 0]; G2[j, 1] = G[i, 1]; frm[k, j] = i
-            for u in range(max(0, iy - 4), min(H, iy + 5)):
-                for w in range(max(0, ix - 4), min(W, ix + 5)):
+            for u in range(max(0, iy - 6), min(H, iy + 7)):
+                for w in range(max(0, ix - 6), min(W, ix + 7)):
                     d = np.sqrt((w * 16 + 8 - x) ** 2 + (u * 16 + 8 - y) ** 2)
-                    if d > 72: continue
+                    if d > 104: continue
                     v = S[i] + C[k, u, w] + .25 + d * still[k]; j = u * W + w
                     if v < S2[j]: S2[j] = v; ddx, ddy = w * 16 + 8. - 960, u * 16 + 8. - 540; G2[j, 0] = cx + (a * ddx + b * ddy) / q; G2[j, 1] = cy + (-b * ddx + a * ddy) / q; frm[k, j] = i
         for u in range(H):
@@ -150,8 +150,8 @@ def way(C, A, still, has, start):
                 j = u * W + w; ddx, ddy = w * 16 + 8. - 960, u * 16 + 8. - 540; gx = cx + (a * ddx + b * ddy) / q; gy = cy + (-b * ddx + a * ddy) / q; v = soff + turn * (0. if k == 0 else 1.) + C[k, u, w]
                 if k == 0 and start[0] > -1e8: v = C[k, u, w] + .5 * max(0., np.sqrt(((gx - start[0]) * a) ** 2 + ((gy - start[1]) * a) ** 2) - 11.4)
                 if v < S2[j]: S2[j] = v; G2[j, 0] = gx; G2[j, 1] = gy; frm[k, j] = -1
-        v = soff + 2.6; off[k] = -1
-        if best + turn + 2.6 < v: v = best + turn + 2.6; off[k] = bi
+        v = soff + away; off[k] = -1
+        if best + go + away < v: v = best + go + away; off[k] = bi
         soff = v; S[:] = S2; G[:] = G2; P[k] = G2.astype(np.float32)
     o = np.full(K, -1, np.int32); m = INF; i = -1
     for j in range(N):
@@ -169,7 +169,11 @@ def even(S, k_, g, on, vel):
     B = [0] + [(k_[a[1] - 1] + k_[b[0]]) // 2 for a, b in zip(seg, seg[1:])] + [M]
     for (a, b), m0, m1 in zip(seg, B, B[1:]):
         x, y = k_[a:b], g[a:b]; m = np.arange(m0, m1); w = np.stack([np.interp(m, x, y[:, j]) for j in (0, 1)], 1); v = u[m0:m1]; n = max(2, int((v[-1] - v[0]) / 4) + 1); q = np.linspace(v[0], v[-1], n)
-        if n > 4 and np.ptp(w, 0).max() > .01: w = np.stack([np.interp(v, q, g1(np.interp(q, v, w[:, j]), 9., mode='nearest')) for j in (0, 1)], 1)
+        if n > 4 and np.ptp(w, 0).max() > .01:
+            w0 = w; w = np.stack([np.interp(v, q, g1(np.interp(q, v, w[:, j]), 9., mode='nearest')) for j in (0, 1)], 1); z = np.r_[0, (vel[m0:m1] < 4).astype(int), 0]; R = [(c, e) for c, e in zip(np.nonzero(np.diff(z) == 1)[0], np.nonzero(np.diff(z) == -1)[0]) if e - c >= 10]; pin = []
+            for c, e in R: h = np.median(w0[c:e], 0); pin += [(v[c], *(h - w[c:e].mean(0))), (v[e - 1], *(h - w[c:e].mean(0)))]; w[c:e] = w[c:e].mean(0)      # (where the camera stands the name stands too, in just the place found for it: the evening out had left it a little short of it)
+            if pin:
+                pin = np.array(pin); t = np.searchsorted(pin[:, 0], v, 'right'); a_, b_ = np.clip(t - 1, 0, len(pin) - 1), np.clip(t, 0, len(pin) - 1); r = np.clip((v - pin[a_, 0]) / np.maximum(pin[b_, 0] - pin[a_, 0], 1e-9), 0, 1)[:, None]; r = r * r * (3 - 2 * r); w = w + pin[a_, 1:] * (1 - r) + pin[b_, 1:] * r
         o[m0:m1] = w; up[x[0]:min(M, x[-1] + EACH)] = True
     return o, up
 def report(S, K, N, R):
@@ -229,6 +233,11 @@ def main(part, check=False):
                 o[i] = bool(put_[i][1][m]), float(C[y_, x_]), float(C.min()), float((1 - z).mean()) if z.size else 1., float((s_ * (1 - z)).mean()) if z.size else 1., X, Y; continue
             o[i] = np.clip(C, 0, 60).astype(np.float16), cv2.resize(own[i] * 255, (96, 54), interpolation=cv2.INTER_AREA)
         return o
+    if os.environ.get('LOOKAT'):                                       # (LOOKAT=CLIP:FRAME=NAME: the costs of every place at one look, for finding out why a name stands where it stands)
+        c, f, n = os.environ['LOOKAT'].replace('=', ':').split(':'); m = int(np.searchsorted(S.fr, int(S.n0[S.clips.index(c)]) + int(f))); r = _one(m)
+        for i, v in r.items():
+            if co.NAMES[i][2].startswith(n): print(co.NAMES[i][2], box[i], *(v if check else ())); np.save('/dev/shm/lookat.npy', v[0]) if not check else 0
+        return
     import multiprocessing as mp
     with mp.get_context('fork').Pool(4) as ex: R = ex.map(_one, [int(m) for m in K], chunksize=40)
     print('looked at', round(time.time() - t0, 1), 's', flush=True)
@@ -244,7 +253,8 @@ def main(part, check=False):
         for k in ks:                                                   # (names set down before it)
             for b in put.get(k, ()): block(C[k - k0], *b, w + 44, h + 20, x0 + w / 2, 14.)
         st = still[k0:k1].copy(); st = np.minimum(st, np.where(ch > .12, DRIFT, 9.)); drift.setdefault(i, np.zeros(len(K)))[k0:k1] = np.clip(ch / .12, 0, 1) * 60; prev = next((D[j] for j in D if co.NAMES[j][1] == co.NAMES[i][0] and who[j] == who[i] and np.hypot(*(np.array(F0.N[j][3:5]) - np.array(F0.N[i][3:5]))) < 420 and D[j][1][max(0, k0 - 2)]), None); start = np.array(prev[0][max(0, k0 - 1)] if prev else (-1e9, -1e9), float)
-        p, P, val = way(C, A[k0:k1], st, has, start); g = np.zeros((k1 - k0, 2)); on = p >= 0; g[on] = P[np.nonzero(on)[0], p[on]]; G_ = np.zeros((len(K), 2)); O_ = np.zeros(len(K), bool); G_[k0:k1] = g; O_[k0:k1] = on; c = np.array([C[k, p[k] // NX, p[k] % NX] if on[k] else np.nan for k in range(k1 - k0)]); D[i] = (G_, O_)
+        p, P, val = way(C, A[k0:k1], st, has, start, 1.7 if F0.N[i][5] <= 19 else 2.6)      # (a small country at the picture's side goes without its name sooner than have it hang over the sea)
+        g = np.zeros((k1 - k0, 2)); on = p >= 0; g[on] = P[np.nonzero(on)[0], p[on]]; G_ = np.zeros((len(K), 2)); O_ = np.zeros(len(K), bool); G_[k0:k1] = g; O_[k0:k1] = on; c = np.array([C[k, p[k] // NX, p[k] % NX] if on[k] else np.nan for k in range(k1 - k0)]); D[i] = (G_, O_)
         for k in np.nonzero(O_)[0]:
             a, b, cx, cy = A[k]; dx, dy = G_[k] - (cx, cy); X, Y = 960 + a * dx - b * dy + x0, 540 + b * dx + a * dy; put.setdefault(k, []).append((X, Y - h / 2, X + w, Y + h / 2))
         rep.append((co.NAMES[i][2].replace('\n', ' '), co.NAMES[i][0][:4], 'there', round(on.sum() * EACH / 10), 'of', round(has.sum() * EACH / 10), 's; comes', int((np.diff(np.r_[0, on.astype(int)]) == 1).sum()), 'cost', round(float(np.nanmean(c)), 2) if on.any() else '', 'worst', round(float(np.nanpercentile(c, 97)), 1) if on.any() else ''))
@@ -252,6 +262,6 @@ def main(part, check=False):
     for i, (g, on) in D.items():
         e = even(S, K, g, on, np.maximum(vel, np.interp(np.arange(S.M), K, drift[i])))
         if e is None: continue
-        key = f'{co.NAMES[i][2]}|{co.NAMES[i][0]}'.replace('\n', '~'); o['w' + key] = np.round(e[0], 2).astype(np.float32); o['u' + key] = e[1]
+        key = f'{co.NAMES[i][2]}|{co.NAMES[i][0]}'.replace('\n', '~'); o['w' + key] = np.round(e[0], 2).astype(np.float32); o['u' + key] = e[1]; j = np.r_[0, np.hypot(*np.diff(e[0], axis=0).T)] * S.sc[S.fr] > 48; o['c' + key] = np.convolve(j, np.ones(11), 'same') > 0      # (where it goes over to another place at once: it must be gone from the picture there, names_plan.py)
     np.savez_compressed(FILE(part), **o); print('\n'.join(' '.join(map(str, r)) for r in rep)); print('done', round(time.time() - t0, 1), 's', os.path.getsize(FILE(part)) >> 10, 'KB')
 if __name__ == '__main__': main(int(sys.argv[1]), 'check' in sys.argv)

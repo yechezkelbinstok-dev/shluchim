@@ -40,7 +40,7 @@ def main(check=False):
             r = sum(v for i, v in wt.items() if i in q['room']); 
             if r <= .5: continue
             z = float(size(o, max(v for i, v in q['room'].items() if i in wt), c_))
-            if z < SMALL or (o == 'FRA:MAR' and c_ < .42) or (o == 'USA' and c_ > 5.5): continue      # (over the streets of New York nobody needs to be told the country)
+            if z < SMALL or (o == 'FRA:MAR' and c_ < .42) or (o == 'USA' and (c_ > 5.5 or f < 400)): continue      # (over the streets of New York nobody needs to be told the country; and Part 2 ends without the name)
             need[o, t] = z
         M_ = {o: G.fill([g for u in us for g in G.ring(l, u)], cx, cy, c_) for o, us in own_.items()}
         for v in M_.values(): dry |= v
