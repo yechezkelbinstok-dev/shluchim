@@ -368,6 +368,8 @@ function normalize(raw, extra = false) {
     networkHe: (extra && (raw.mushroom || raw.formerly) && raw.networkHe) || undefined,
     networkFlagship: (extra && (raw.mushroom || raw.formerly) && raw.network && raw.networkFlagship) || undefined, // the network's flagship (its head's own house): starred when the network is shown
     formerly: (extra && !raw.mushroom && raw.formerly && true) || undefined, // formerly under Merkos ("kicked off": owner, Nov 23): neither a center nor a mushroom, shown with its own switch
+    why: (extra && (raw.mushroom || raw.formerly) && raw.why) || undefined, // why it was kicked off (or is a mushroom), where known: a fold on its card (owner, Dec 25)
+    whyHe: (extra && (raw.mushroom || raw.formerly) && raw.why && raw.whyHe) || undefined,
     note: raw.note || undefined,
     personnel: extra && raw.personnel ? raw.personnel : undefined, // an unlisted center's rabbi, from its own listing
     pageId: raw.pageId || undefined, // an unlisted dot that shares a chabad.org page with a listed one
