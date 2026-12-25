@@ -5,7 +5,7 @@
 # picture's edge. The cheapest way through the whole part is taken, so a name is never gone for a moment and back again: that would cost it twice.
 # The side of the dot is chosen the same way, for the whole part, and gone over again (`rounds`) till the names together lose least.
 import re, sys, os, json, math, time, numpy as np; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import film, names, town_years as TY; from numba import njit, prange
+import film, names, town_years as TY, countries as co; from numba import njit, prange
 A = os.path.dirname(os.path.abspath(__file__)); STEP = names.STEP; PER = 60 / STEP                                  # looks a second
 WORTH = {'hq': 4., 'place': 3., 'mid': 2.6, 'chabad': 1.3, 'town': 1., 'land': 3.}; HERE = 9.                   # a second of a name on the picture; where he is just then
 STILL, MOVE, ZOOM, EDGE = 60., 14., 3., .4                                                                       # what it costs to come or to go: in a still picture, while the camera goes along, in a zoom, by the edge
@@ -51,7 +51,7 @@ class Part:
                 m = np.nonzero(s.ci == ci)[0]; f = s.fr[m] - s.n0[ci]; H = np.stack([np.interp(F.dist[f], F.pd, F.path[:, k]) for k in (0, 1)], 1) if len(F.pd) > 1 else np.repeat(np.float64(F.path[:1]), len(f), 0); e = np.hypot(*(H - at[ci]).T) * F.sc[f]; d = e < (13 if n in names.THERE else 5)      # (a look is every tenth of a second: he may pass a town he does not stop in between two of them)
                 w = np.ones(21); near = np.convolve(d, w, 'same') > .5; r = np.convolve(d, np.ones(5), 'same') > 4.5; here[m] |= near & bool(r.any() or q['place'] and d.any()); rest |= bool(r.any())      # (r: he halts there)
                 for f0, f1, x, y in F.vis2: here[m] |= (np.hypot(x - at[ci][0], y - at[ci][1]) < 12) & (f >= f0 - 60) & (f < f1 + 60)
-            b = np.array([TY.look(n, d) for d in s.day]) if not s.small(n) else np.full(s.M, 'chabad'); q.update(X=X, Y=Y, ok=ok, on=on, here=here, stop=bool(here[on & ok].any()), kd=np.array([LOOKS.index(v) for v in b]), near=TY.NEAR.get(n, 0.) if not rest else 0., land=False); s.items.append(q)
+            b = np.array([TY.look(n, d) for d in s.day]) if not s.small(n) else np.full(s.M, 'chabad'); q.update(X=X, Y=Y, ok=ok, on=on, here=here, stop=bool(here[on & ok].any()), kd=np.array([LOOKS.index(v) for v in b]), near=TY.NEAR.get(n, 0.) if not rest or n in names.YISROEL else 0., land=False); s.items.append(q)
         for q in s.items:                                              # the boxes of its eight places, for the look it has at the time (a town of his: far enough from its dot for his)
             n = q['name']; q['said'] = np.zeros(s.M, bool)                 # (a town that a caption speaks of has its name while the caption is up, however wide the view: Mezhibuzh at the birth of the Alter Rebbe, Anipoli, Slavita)
             for f0, f1, x in s.said:
@@ -70,6 +70,18 @@ class Part:
             if any(v is not None for v in mv): at = np.array([mv[ci][f - s.n0[ci]] if mv[ci] is not None else (x, y) for ci, f in zip(s.ci, s.fr)]); x, y = at[:, 0], at[:, 1]      # (an army's name, which drifts with its land: warnames.py)
             X, Y = s.scr(x, y); L = txt.split('\n'); w = max(F.w(v, 'm', sz, ls) for v in L); h = sz * 1.35 * len(L) - sz * .2; ok = (s.day >= d0) & (s.day < d1) & s.room(q); x0 = {'l': 0, 'c': -w / 2, 'r': -w}[al] if len(al) == 1 else F.w(al, 'm', sz, ls) / 2 - w
             on = (X + x0 + w > -300) & (X + x0 < 2220) & (Y > -h - 200) & (Y < 1280 + h)
+            if i >= co.FIRST_AGAIN:                                     # (the same name once more: only from when the first has left the picture, for six seconds or more, until this one has left it; the first waits for that)
+                inn = lambda X, Y, x0, w, h: (X + x0 + w > 0) & (X + x0 < 1920) & (Y + h / 2 > 0) & (Y - h / 2 < 1080); o = [k for k in s.items if k['land'] and k['name'] == txt and k['i'] < co.FIRST_AGAIN]; own = np.zeros(s.M, bool); me = inn(X, Y, x0, w, h) & ok; m = 0
+                for k in o: b = k['B'][0, 0]; own |= inn(k['X'], k['Y'], b[0], b[2] - b[0], b[3] - b[1]) & k['ok']
+                use = np.zeros(s.M, bool)
+                while m < s.M:
+                    if not me[m] or own[m]: m += 1; continue
+                    e = m
+                    while e < s.M and me[e]: e += 1
+                    if (~own[m:e]).sum() >= 60: use[m:e] = True
+                    m = e
+                ok = use
+                for k in o: k['ok'] = k['ok'] & ~use
             if not (on & ok).any(): continue
             s.items.append(dict(name=txt, i=i, X=X, Y=Y, ok=ok, on=on, here=np.zeros(s.M, bool), stop=False, kd=np.zeros(s.M, int), bi=np.zeros(s.M, int), near=0., land=True, B=np.array([[[x0, -h / 2, x0 + w, h / 2]]]), r=np.zeros(s.M), w=np.full(s.M, max(WORTH['land'] * (1.2 if sz >= 26 else 1.), 160. * PER / max(4 * PER, (on & ok).sum()) if txt in SIDES else 0)), pr=(1, -sz, 0, 0, txt)))
     def ways(s):
