@@ -169,7 +169,7 @@ class Film:
         s.rides()
         if clip in APART: C.setdefault('others', []); C['others'].append(dict(f0=0, f1=1e9, at=np.array(next(t[1:3] for t in s.T if t[0] == 'New York'), float), segs=[], stay=True))      # (the Frierdiker Rebbe, in New York all the while; note 251)
         s.pace()
-        s.N = [(a, b, t, *pc.ll2(*(co.PART1.get(t, (lo, la)) if clip in PARTS[:6] else (lo, la)), area), sz, ls, *w) for a, b, t, lo, la, sz, ls, *w in co.NAMES]; import warnames; s.mv = warnames.moving(s)      # (mv: the armies' names of the Civil War, which drift with their land)
+        s.N = [(a, b, t, *pc.ll2(lo, la, area), sz, ls, *w) for a, b, t, lo, la, sz, ls, *w in co.NAMES]; import warnames, landways; s.mv = {**landways.moving(s), **warnames.moving(s)}      # (mv: the armies' names of the Civil War, which drift with their land)
         s.vis2 = [(g['fa'], g['fb'], *P) for o in s.C.get('others') or [] for g in o['segs'] if g['fb'] > g['fa'] for P in (g['pts'][0], g['pts'][-1])]
         f_ = f'{at.D}/{area}/tchum.pkl'; s.tch = [(np.datetime64(q, 'ms').astype(np.int64), {k: at.path(v) for k, v in r.items()}) for q, r in pickle.load(open(f_, 'rb'))] if os.path.exists(f_) else []; s.tchraw = {(np.datetime64(q, 'ms').astype(np.int64), k): [np.asarray(l, float) for g in v for l in g if len(l) > 1] for q, r in (pickle.load(open(f_, 'rb')) if s.tch else []) for k, v in r.items()}; s.tch += [(np.datetime64('1915-08-19', 'ms').astype(np.int64), None)] if s.tch else []
         import fronts as fr, civil; s.fronts = [fr.Front(w, s.date) for w in FRONTS.get(clip, [])]; s.war = civil.Front(s.date, clip) if area == 'east' else None

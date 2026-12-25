@@ -1,0 +1,227 @@
+# Where each country's name stands, look by look (the owner, notes 274 and 275: "Why not in the fucking middle"): always in the middle of what one SEES of its land, inside its own borders, not over a lake, the sea, a town's name, a caption or his way.
+# Before this every name had one fixed place on the map for all views, close or wide, and so it stood at the side of the picture's land in most of them.
+#   python3 landways.py PART [ROUNDS]  -> names_plan/ways{PART}.npz, read by film.py (moving()) and names_plan.py; it goes round the towns' names of the present plan: run it, then names_plan.py, and once more
+# A name goes over to another place only while the camera itself moves, with it; in a still picture it stands still. Where its land has no room for it, it is off.
+import os, sys, json, pickle, numpy as np, cv2; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import countries as co, prep_common as pc
+from numba import njit
+HERE = os.path.dirname(os.path.abspath(__file__)); EACH = 3; Q = 4; CELL = 16; NX, NY = 1920 // CELL, 1080 // CELL + 1; REACH = 4                # looks (a tenth of a second) between two steps; the masks are a quarter of the picture; px between two places tried; places a step
+PULL, STILL, DRIFT = .010, .5, .03                                        # what a px costs that the name goes over the map: while the camera moves, while it stands, and while it stands but the land itself is changing (a front)
+WAR = {'WHITE': 'White', 'UKRAI': 'Ukraine'}                              # (these drift with their armies: warnames.py)
+HELD = {'POLAND': 'Poland', 'ESTONIA': 'Estonia', 'LATVIA': 'Latvia', 'LITHUANIA': 'Lithuania', 'ROMANIA': 'Romania', 'FINLAND': 'Finland'}
+FILE = lambda part: f'{HERE}/names_plan/ways{part}.npz'
+def moving(F):
+    """country number -> its place (km) at every frame of the clip"""
+    import film
+    part = 1 if F.clip in film.PARTS[:6] else 2
+    if not os.path.exists(FILE(part)) or os.environ.get('NOWAYS'): return {}
+    z = np.load(FILE(part), allow_pickle=False); clips = [str(c) for c in z['clips']]; k = clips.index(F.clip); a, n = int(z['n0'][k]), int(z['n0'][k + 1] - z['n0'][k]); o = {}
+    if n != len(F.date): print(F.clip, 'the ways of the names were made for another timing: python3 landways.py', part, flush=True); return {}
+    fr = z['fr']; f = np.arange(a, a + n)
+    for i, q in enumerate(co.NAMES):
+        w = f'w{q[2]}|{q[0]}'.replace('\n', '~')
+        if w in z.files: o[i] = np.stack([np.interp(f, fr, z[w][:, j]) for j in (0, 1)], 1)
+    return o
+class Land:
+    """what is whose on the picture, as masks a quarter of its size"""
+    def __init__(s, S):
+        import atlas as at; s.S, s.at, s.area = S, at, S.F[0].area; D = f'{at.D}/{s.area}'; s.J = json.load(open(f'{D}/states/states.json')); s.D = D; s.mem, s.far = {}, {}; ks = [k for k in pc.LOD[s.area] if not isinstance(pc.LOD[s.area][k], tuple)]; s.ks = sorted(ks); s.g = {}
+        for n in ('land', 'lakes'):
+            z = pickle.load(open(f'{D}/{n}.pkl', 'rb')); s.g[n] = {}
+            for k in s.ks:
+                R = [[np.asarray(r, np.float32) for r in q] for q in z[k]]; b = np.array([[*r[0].min(0), *r[0].max(0)] for r in R]); ar = np.array([sum(abs(cv2.contourArea(v)) * (1 if j == 0 else -1) for j, v in enumerate(r)) for r in R]); s.g[n][k] = R, b, ar
+        s.wp = {}
+    def lod(s, sc): return next((k for k in s.ks if k >= sc * .6), s.ks[-1])
+    def mat(s, m): f = s.S.fr[m]; sc = s.S.sc[f] / Q; c, n = np.cos(s.S.rot[f]) * sc, np.sin(s.S.rot[f]) * sc; x, y = s.S.ck[f]; return np.array([[c, -n, 960 / Q - c * x + n * y], [n, c, 540 / Q - n * x - c * y]])
+    def fill(s, polys, M):
+        o = np.zeros((1080 // Q, 1920 // Q), np.uint8)
+        for r in polys: cv2.fillPoly(o, [np.round((np.asarray(v, float) @ M[:, :2].T + M[:, 2]).clip(-3000, 3000) * 16).astype(np.int32) for v in r], 1, cv2.LINE_8, 4)
+        return o
+    def near(s, n, m, least=0.):
+        f = s.S.fr[m]; sc = s.S.sc[f]; R, b, ar = s.g[n][s.lod(sc)]; x, y = s.S.ck[f]; r = 1110 / sc; k = (b[:, 0] < x + r) & (b[:, 2] > x - r) & (b[:, 1] < y + r) & (b[:, 3] > y - r) & (ar * sc * sc > least); return [R[j] for j in np.nonzero(k)[0]]
+    def states(s, day, k):
+        key = next((q for a, b, q in s.J if a <= day < b), None)
+        if key is None: return None
+        if key not in s.mem:
+            if len(s.mem) > 6: s.mem.clear(); s.far.clear()
+            s.mem[key] = pickle.load(open(f'{s.D}/states/{key}.pkl', 'rb'))['fills']
+        return s.mem[key][k]
+    def who(s, i):
+        """which of the map's states a name of the list is the name of: the one its place in countries.py lies in, with all that goes by the same colour"""
+        a, b, t, lo, la = co.NAMES[i][:5]; days = sorted({max(a, s.J[0][0]), min(b, s.J[-1][1])}); X, Y = (float(v) for v in np.ravel(pc.ll2(lo, la, s.area))); d0 = np.datetime64(days[0]); n = int((np.datetime64(days[-1]) - d0).astype(int))
+        for u in (.5, .1, .9, .3, .7, .01, .99):
+            F = s.states(str(d0 + int(n * u)), s.ks[0]) or []
+            for who, g in F:
+                for p in g:
+                    if cv2.pointPolygonTest(np.asarray(p[0], np.float32).reshape(-1, 1, 2), (X, Y), False) >= 0: return co.GROUP.get(who, who)
+        return None
+    def home(s, p, i):
+        """a piece of land that belongs to a country's own body, not one far over the sea (Greenland is not where DENMARK is written)"""
+        k = (id(p), i)
+        if k not in s.far: a, b = np.ravel(pc.ll2(*co.NAMES[i][3:5], s.area)).astype(float); r = np.asarray(p[0]); s.far[k] = bool(np.hypot(r[:, 0] - a, r[:, 1] - b).min() < 900)
+        return s.far[k]
+    def path(s, p, m):
+        """a skia path as a mask"""
+        import skia; M = s.mat(m); q = skia.Surface(1920 // Q, 1080 // Q); c = q.getCanvas(); c.clear(0); c.concat(skia.Matrix.MakeAll(*map(float, M[0]), *map(float, M[1]), 0, 0, 1)); c.drawPath(p, skia.Paint(Color=0xFFFFFFFF)); return (q.toarray()[..., 3] > 127).astype(np.uint8)
+    def look(s, m, names, who):
+        """for one look: country number -> its own land that can be seen (1), and what of the rest is sea (2)"""
+        S = s.S; f = int(S.fr[m]); ci = int(S.ci[m]); F = S.F[ci]; lf = f - int(S.n0[ci]); day = S.day[m]; k = s.lod(S.sc[f]); M = s.mat(m); L = s.fill(s.near('land', m), M); W = s.fill(s.near('lakes', m, 200.), M); dry = L & (1 - W); o = {}; st = s.states(day, k) or []
+        fr, war = [], None
+        for Fr in FRONT.get(F.clip, []):
+            for col, p, over, dark, a in Fr.at(lf): fr.append((s.path(p, m), over))
+        G = CIVIL.get(F.clip); t = G.t[lf] if G is not None and G.W is not None else 0; import civil
+        if G is not None and G.W is not None and civil.A0 <= t < civil.Z0:
+            G.at(lf); war = {}
+            for w, R in dict(G.R[lf]).items():
+                if R: war[w] = s.fill([[np.asarray(r)] for r in R], M)       # (each ring a shape of its own: holes are other armies' and are drawn over)
+        T = None
+        if F.tch:
+            q = int(np.searchsorted([a for a, _ in F.tch], S.date[f], 'right')) - 1
+            if q >= 0 and F.tch[q][1] is not None: T = s.path(F.tch[q][1][min(F.tch[q][1], key=lambda l: abs(np.log(l / S.sc[f])))], m)
+        for i in names:
+            t_ = co.NAMES[i][2]
+            if t_.startswith('T’CHUM'): own = T & dry if T is not None else np.zeros_like(dry)
+            elif t_.startswith('GERMAN AND'):
+                own = np.zeros_like(dry)
+                for q, over in fr: own |= q if over == 'Russian Empire' else 0
+                if war: own = np.zeros_like(dry); [own.__ior__(war[w]) for w in ('Germany',) if w in war]
+                own &= dry
+            else:
+                own = s.fill([p for n, g in st if (co.GROUP.get(n, n) == who[i] if who[i] else 'Germany' in n) for p in g if s.home(p, i)], M) & dry      # (Germany in its zones, 1945 to 1947)
+                if war is not None:
+                    me = HELD.get(t_)
+                    if me in war: own = war[me] & dry
+                    for w, q in war.items():
+                        if w not in (me, 'Old', 'Red'): own = own & (1 - q)
+                else:
+                    for q, over in fr:
+                        if over == who[i] or co.GROUP.get(over, over) == who[i]: own = own & (1 - q)
+                if t_.startswith('RUSSIAN') and T is not None: own = own & (1 - cv2.dilate(T, np.ones((3, 3), np.uint8)))      # (the T'chum has its own name)
+            o[i] = own
+        return o, 1 - L
+FRONT, CIVIL = {}, {}
+def costs(own, sea, w, h, x0):
+    """for a name w px wide and h high: what each place on the picture costs, by its own land alone. x0: from its place to its left end"""
+    H_, W_ = own.shape; n = int(own.sum())
+    if n * Q * Q < w * h * 1.6: return None
+    bw, bh = max(3, int(round((w + 14) / Q))) | 1, max(3, int(round((h + 8) / Q))) | 1; big = lambda a: cv2.boxFilter(a.astype(np.float32), -1, (bw, bh), borderType=cv2.BORDER_CONSTANT); out = big(1 - own); wet = big(sea & (1 - own)); hard = out - wet
+    _, lab, st, ce = cv2.connectedComponentsWithStats(own); j = 1 + int(st[1:, 4].argmax()); asp = float(np.clip(w / h * .6, 1., 4.5)); m = np.uint8(lab == j) if st[j, 4] * Q * Q > w * h * 1.6 else own; s = cv2.resize(m, (max(8, int(W_ / asp)), H_), interpolation=cv2.INTER_AREA); D = cv2.distanceTransform(np.pad(s, 1), cv2.DIST_L2, 5)[1:-1, 1:-1]; top = float(D.max()); D = cv2.resize(D, (W_, H_), interpolation=cv2.INTER_LINEAR) / max(top, 1e-6)
+    yy, xx = np.mgrid[0:H_, 0:W_]; sx = np.sqrt((m * (xx - ce[j][0]) ** 2).sum() / m.sum()) + 1; sy = np.sqrt((m * (yy - ce[j][1]) ** 2).sum() / m.sum()) + 1; e = np.hypot((xx - ce[j][0]) / sx, (yy - ce[j][1]) / sy)
+    C = 1.5 * (1 - np.clip(D, 0, 1)) + .75 * np.minimum(e, 2.5) + 14 * np.clip(hard - .015, 0, 1) + 5 * np.clip(wet - .03, 0, 1) + (own == 0) * .6
+    g = 26 / Q; bad = (xx < w / 2 / Q + g) | (xx > W_ - w / 2 / Q - g) | (yy < h / 2 / Q + g * .6) | (yy > H_ - h / 2 / Q - g * .6); C[bad] += 30
+    gx = np.clip(((np.arange(NX) + .5) * CELL + x0 + w / 2) / Q, 0, W_ - 1); gy = np.clip(((np.arange(NY) + .5) * CELL) / Q, 0, H_ - 1); o = cv2.remap(C.astype(np.float32), *[a.astype(np.float32) for a in np.meshgrid(gx, gy)], cv2.INTER_LINEAR)
+    X = (np.arange(NX) + .5) * CELL + x0 + w / 2; o[:, (X < w / 2) | (X > 1920 - w / 2)] += 30; return o
+def block(o, x0, y0, x1, y1, w, h, dx, add):
+    """a box on the picture that the name must keep off (dx: from its place to its middle)"""
+    X = (np.arange(NX) + .5) * CELL + dx; Y = (np.arange(NY) + .5) * CELL; a = (X > x0 - w / 2) & (X < x1 + w / 2); b = (Y > y0 - h / 2) & (Y < y1 + h / 2); o[np.ix_(b, a)] += add
+@njit(cache=True)
+def way(C, A, still, has, start):
+    """the way of one name: C[k, y, x] what a place costs, A[k] the camera (a, b, x, y: picture = R(p - c) + middle), still[k] what a px of going over the map costs. The place is kept in km, so that standing still is truly still"""
+    K, H, W = C.shape; INF = np.float32(1e9); N = H * W; S = np.full(N, INF); G = np.zeros((N, 2)); soff = 0. ; frm = np.full((K, N), -9, np.int32); off = np.full(K, -9, np.int32); P = np.zeros((K, N, 2), np.float32)
+    for k in range(K):
+        a, b, cx, cy = A[k]; q = a * a + b * b; S2 = np.full(N, INF); G2 = np.zeros((N, 2)); best = INF; bi = -1; turn = 1.2 if still[k] < .1 else 9.
+        if not has[k]:
+            for i in range(N):
+                if S[i] < best: best = S[i]; bi = i
+            v = soff; off[k] = -1
+            if best + .4 < v: v = best + .4; off[k] = bi
+            soff = v; S[:] = INF; continue
+        for i in range(N):
+            if S[i] >= INF: continue
+            if S[i] < best: best = S[i]; bi = i
+            dx, dy = G[i, 0] - cx, G[i, 1] - cy; x = 960 + a * dx - b * dy; y = 540 + b * dx + a * dy; ix, iy = int(np.floor(x / 16)), int(np.floor(y / 16))
+            if 0 <= ix < W and 0 <= iy < H:
+                j = iy * W + ix; v = S[i] + C[k, iy, ix]
+                if v < S2[j]: S2[j] = v; G2[j, 0] = G[i, 0]; G2[j, 1] = G[i, 1]; frm[k, j] = i
+            for u in range(max(0, iy - 4), min(H, iy + 5)):
+                for w in range(max(0, ix - 4), min(W, ix + 5)):
+                    d = np.sqrt((w * 16 + 8 - x) ** 2 + (u * 16 + 8 - y) ** 2)
+                    if d > 72: continue
+                    v = S[i] + C[k, u, w] + .25 + d * still[k]; j = u * W + w
+                    if v < S2[j]: S2[j] = v; ddx, ddy = w * 16 + 8. - 960, u * 16 + 8. - 540; G2[j, 0] = cx + (a * ddx + b * ddy) / q; G2[j, 1] = cy + (-b * ddx + a * ddy) / q; frm[k, j] = i
+        for u in range(H):
+            for w in range(W):
+                j = u * W + w; ddx, ddy = w * 16 + 8. - 960, u * 16 + 8. - 540; gx = cx + (a * ddx + b * ddy) / q; gy = cy + (-b * ddx + a * ddy) / q; v = soff + turn * (0. if k == 0 else 1.) + C[k, u, w]
+                if k == 0 and start[0] > -1e8: v = C[k, u, w] + .5 * max(0., np.sqrt(((gx - start[0]) * a) ** 2 + ((gy - start[1]) * a) ** 2) - 11.4)
+                if v < S2[j]: S2[j] = v; G2[j, 0] = gx; G2[j, 1] = gy; frm[k, j] = -1
+        v = soff + 3.2; off[k] = -1
+        if best + turn + 3.2 < v: v = best + turn + 3.2; off[k] = bi
+        soff = v; S[:] = S2; G[:] = G2; P[k] = G2.astype(np.float32)
+    o = np.full(K, -1, np.int32); m = INF; i = -1
+    for j in range(N):
+        if S[j] < m: m = S[j]; i = j
+    if soff <= m: i = -1
+    for k in range(K - 1, -1, -1):
+        o[k] = i
+        i = off[k] if i < 0 else frm[k, i]
+    return o, P, min(m, soff)
+def even(S, k_, g, on, vel):
+    """the way made smooth: spread over the camera's own movement, so that it stands still whenever the camera does"""
+    from scipy.ndimage import gaussian_filter1d as g1
+    fr = S.fr; M = len(fr); u = np.r_[0, np.cumsum(np.minimum(vel, 240.)[1:] / 10. + 1e-4)]; o = np.zeros((M, 2)); up = np.zeros(M, bool); d = np.diff(np.r_[0, on.astype(int), 0]); seg = list(zip(np.nonzero(d == 1)[0], np.nonzero(d == -1)[0]))
+    if not seg: return None
+    B = [0] + [(k_[a[1] - 1] + k_[b[0]]) // 2 for a, b in zip(seg, seg[1:])] + [M]
+    for (a, b), m0, m1 in zip(seg, B, B[1:]):
+        x, y = k_[a:b], g[a:b]; m = np.arange(m0, m1); w = np.stack([np.interp(m, x, y[:, j]) for j in (0, 1)], 1); v = u[m0:m1]; n = max(2, int((v[-1] - v[0]) / 4) + 1); q = np.linspace(v[0], v[-1], n)
+        if n > 4 and np.ptp(w, 0).max() > .01: w = np.stack([np.interp(v, q, g1(np.interp(q, v, w[:, j]), 9., mode='nearest')) for j in (0, 1)], 1)
+        o[m0:m1] = w; up[x[0]:min(M, x[-1] + EACH)] = True
+    return o, up
+def main(part):
+    import time, names_plan as NP, film, fronts as fr, civil; t0 = time.time(); fp, co.AGAIN_OFF = film.FRONTS, True; W0 = dict(film.FRONTS); os.environ['NOWAYS'] = '1'; S = NP.Part(part); L = Land(S); J = json.load(open(f'{HERE}/names_plan/part{part}.json'))
+    for F in S.F:
+        d = np.asarray(F.date, float); FRONT[F.clip] = [fr.Front(w, d) for w in W0.get(F.clip, [])]; CIVIL[F.clip] = civil.Front(d, F.clip) if F.area == 'east' else None
+    K = np.arange(0, S.M, EACH); vel = np.hypot(S.pan, np.abs(S.zoom) * 500); N = [i for i, q in enumerate(co.NAMES) if q[2][:5] not in WAR and i < co.FIRST_AGAIN and ((S.day >= q[0]) & (S.day < q[1])).any()]; who = {i: L.who(i) for i in N}; F0 = S.F[0]; box = {}
+    N = [i for i in N if who[i] or co.NAMES[i][2] == 'GERMANY' or co.NAMES[i][2].startswith(('T’CHUM', 'GERMAN AND'))]
+    for i in N: q = F0.N[i]; t = q[2].split('\n'); w = max(F0.w(v, 'm', q[5], q[6]) for v in t); h = q[5] * 1.35 * len(t) - q[5] * .2; al = q[7] if len(q) > 7 else 'c'; box[i] = (w, h, -w / 2 if len(al) == 1 else F0.w(al, 'm', q[5], q[6]) / 2 - w)
+    print('part', part, len(N), 'names', len(K), 'steps', round(time.time() - t0, 1), 's', {co.NAMES[i][2]: who[i] for i in N if who[i] is None}, flush=True)
+    it = {q['name']: q for q in S.items if not q['land']}; T = []                    # the towns' names as they stand in the present plan
+    for n, v in J['towns'].items():
+        if n not in it: continue
+        up = np.zeros(S.M, bool)
+        for a, b, *_ in v['on']: up |= (S.fr >= a - 20) & (S.fr < b + 20)
+        T.append((it[n], v['side'], up & it[n]['on']))
+    war = [q for q in S.items if q['land'] and q['name'][:5] in WAR]
+    global _one
+    def _one(m):
+        A = [i for i in N if co.NAMES[i][0] <= S.day[m] < co.NAMES[i][1]]; own, sea = L.look(m, A, who); o = {}; pts = S.P[S.o[m]:S.o[m + 1]] if len(S.P) else np.zeros((0, 2))
+        for i in A:
+            w, h, x0 = box[i]; C = costs(own[i], sea, w, h, x0)
+            if C is None: continue
+            dx = x0 + w / 2
+            for q, sd, up in T:
+                if not up[m]: continue
+                b = q['B'][q['bi'][m], sd]; X, Y, r = q['X'][m], q['Y'][m], q['r'][m] + 2; big = q['kd'][m] < 3 or q['here'][m]
+                if X + b[2] < -20 or X + b[0] > 1940 or Y < -40 or Y > 1120: continue
+                block(C, min(X + b[0], X - r), min(Y + b[1], Y - r), max(X + b[2], X + r), max(Y + b[3], Y + r), w + 26, h + 12, dx, 9. if big else 4.)
+            for q in war:
+                if q['ok'][m] and q['on'][m]: b = q['B'][0, 0]; block(C, q['X'][m] + b[0], q['Y'][m] + b[1], q['X'][m] + b[2], q['Y'][m] + b[3], w + 40, h + 20, dx, 9.)
+            block(C, *S.title[m], w + 20, h + 20, dx, 12.)
+            if S.cap[m][0] > -1e5: block(C, *S.cap[m], w + 16, h + 12, dx, 12.)
+            if len(pts):                                               # (his way: not through the name)
+                g = np.zeros((1080 // Q, 1920 // Q), np.float32); p = np.round(pts / Q).astype(int); p = p[(p[:, 0] >= 0) & (p[:, 0] < g.shape[1]) & (p[:, 1] >= 0) & (p[:, 1] < g.shape[0])]; g[p[:, 1], p[:, 0]] = 1; z = cv2.dilate(g, np.ones((max(1, int((h + 8) / Q)) | 1, max(1, int((w + 8) / Q)) | 1), np.uint8)); X = np.clip(((np.arange(NX) + .5) * CELL + dx) / Q, 0, g.shape[1] - 1).astype(int); Y = np.clip((np.arange(NY) + .5) * CELL / Q, 0, g.shape[0] - 1).astype(int); C += 3.2 * z[np.ix_(Y, X)]
+            o[i] = np.clip(C, 0, 60).astype(np.float16), cv2.resize(own[i] * 255, (96, 54), interpolation=cv2.INTER_AREA)
+        return o
+    import multiprocessing as mp
+    with mp.get_context('fork').Pool(4) as ex: R = ex.map(_one, [int(m) for m in K], chunksize=40)
+    print('looked at', round(time.time() - t0, 1), 's', flush=True); ck, sc, rot = S.ck[S.fr[K]], S.sc[S.fr[K]], S.rot[S.fr[K]]; A = np.stack([np.cos(rot) * sc, np.sin(rot) * sc, ck[:, 0], ck[:, 1]], 1); v = np.array([vel[max(0, m - EACH):m + 1].max() for m in K]); u = np.clip((v - 8) / 50, 0, 1); still = PULL + (STILL - PULL) * (1 - u); D = {}; put = {}; rep = []; drift = {}
+    for i in sorted(N, key=lambda i: (-F0.N[i][5] * (1.3 if co.NAMES[i][2].startswith(('RUSS', 'SOV', 'RED')) else 1), co.NAMES[i][0])):
+        ks = [k for k in range(len(K)) if i in R[k]]
+        if len(ks) < 6: continue
+        k0, k1 = ks[0], ks[-1] + 1; w, h, x0 = box[i]; C = np.full((k1 - k0, NY, NX), 60., np.float32); has = np.zeros(k1 - k0, bool)
+        own = np.zeros((k1 - k0, 54, 96), np.uint8)
+        for k in ks: C[k - k0], own[k - k0] = R[k].pop(i); has[k - k0] = True
+        ch = np.r_[0, np.abs(np.diff(own.astype(np.int16), axis=0)).sum((1, 2)) / 255. / np.maximum(1, own[1:].sum((1, 2)) / 255.)] * has * np.r_[False, has[:-1]]; ch = np.convolve(ch, np.ones(9) / 9, 'same') * 100 / EACH      # (how much of its land changes hands, percent a tenth of a second)
+        for k in ks:                                                   # (names set down before it)
+            for b in put.get(k, ()): block(C[k - k0], *b, w + 44, h + 20, x0 + w / 2, 14.)
+        st = still[k0:k1].copy(); st = np.minimum(st, np.where(ch > .12, DRIFT, 9.)); drift.setdefault(i, np.zeros(len(K)))[k0:k1] = np.clip(ch / .12, 0, 1) * 60; prev = next((D[j] for j in D if co.NAMES[j][1] == co.NAMES[i][0] and who[j] == who[i] and np.hypot(*(np.array(F0.N[j][3:5]) - np.array(F0.N[i][3:5]))) < 420 and D[j][1][max(0, k0 - 2)]), None); start = np.array(prev[0][max(0, k0 - 1)] if prev else (-1e9, -1e9), float)
+        p, P, val = way(C, A[k0:k1], st, has, start); g = np.zeros((k1 - k0, 2)); on = p >= 0; g[on] = P[np.nonzero(on)[0], p[on]]; G_ = np.zeros((len(K), 2)); O_ = np.zeros(len(K), bool); G_[k0:k1] = g; O_[k0:k1] = on; c = np.array([C[k, p[k] // NX, p[k] % NX] if on[k] else np.nan for k in range(k1 - k0)]); D[i] = (G_, O_)
+        for k in np.nonzero(O_)[0]:
+            a, b, cx, cy = A[k]; dx, dy = G_[k] - (cx, cy); X, Y = 960 + a * dx - b * dy + x0, 540 + b * dx + a * dy; put.setdefault(k, []).append((X, Y - h / 2, X + w, Y + h / 2))
+        rep.append((co.NAMES[i][2].replace('\n', ' '), co.NAMES[i][0][:4], 'there', round(on.sum() * EACH / 10), 'of', round(has.sum() * EACH / 10), 's; comes', int((np.diff(np.r_[0, on.astype(int)]) == 1).sum()), 'cost', round(float(np.nanmean(c)), 2) if on.any() else '', 'worst', round(float(np.nanpercentile(c, 97)), 1) if on.any() else ''))
+    o = dict(clips=np.array(S.clips), n0=np.array(S.n0), fr=S.fr)
+    for i, (g, on) in D.items():
+        e = even(S, K, g, on, np.maximum(vel, np.interp(np.arange(S.M), K, drift[i])))
+        if e is None: continue
+        key = f'{co.NAMES[i][2]}|{co.NAMES[i][0]}'.replace('\n', '~'); o['w' + key] = np.round(e[0], 2).astype(np.float32); o['u' + key] = e[1]
+    np.savez_compressed(FILE(part), **o); print('\n'.join(' '.join(map(str, r)) for r in rep)); print('done', round(time.time() - t0, 1), 's', os.path.getsize(FILE(part)) >> 10, 'KB')
+if __name__ == '__main__': main(int(sys.argv[1]))

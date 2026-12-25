@@ -33,7 +33,7 @@ def main():
             g = wt[:, sorted(st)].sum(1) if st else np.zeros(M); zz, ff = look(P, q['o'], room, w1_, h1, sc, bool(q['near'])); on_ = g > a; z = np.where(on_, zz, z); fit = np.where(on_, ff, fit); a = np.maximum(a, g)
         if q['near']: fit &= (sc > q['near'][0]) & (sc < q['near'][1])
         if q['o'] == 'FRA:MAR': fit &= sc > .42
-        hw, hh = w1 * z / 2, z * .7 * (1 + q['t'].count('\n')); b = np.stack([X - hw, Y - hh, X + hw, Y + hh], 1); q.update(b=b, ok=(a > .5) & fit, see=(b[:, 0] < W) & (b[:, 2] > 0) & (b[:, 1] < H) & (b[:, 3] > 0) & (z > 0), a=a, z=z, X=X, Y=Y)
+        hw, hh = w1 * z / 2, z * .7 * (1 + q['t'].count('\n')); b = np.stack([X - hw, Y - hh, X + hw, Y + hh], 1); q.update(b=b, fit=fit, ok=(a > .5) & fit, see=(b[:, 0] < W) & (b[:, 2] > 0) & (b[:, 1] < H) & (b[:, 3] > 0) & (z > 0), a=a, z=z, X=X, Y=Y)
         if (q['ok'] & q['see']).sum() > 5: T.append(q)
     def over(b, c, mx, my): return (b[:, 0] < c[..., 2] + mx) & (b[:, 2] > c[..., 0] - mx) & (b[:, 1] < c[..., 3] + my) & (b[:, 3] > c[..., 1] - my)
     T.sort(key=lambda q: -((q['ok'] & q['see']).sum() * (1.5 if q['o'] in BIG else 1) * (.2 if q['near'] else 1))); done = []; out = []; n_ = [0, 0]
@@ -48,6 +48,9 @@ def main():
         r = np.where(ok, r, np.where(see, -14., 0.)); f = np.clip((np.minimum.reduce([b[:, 0], W - b[:, 2], b[:, 1], H - b[:, 3]]) + 10) / 60, 0, 1); f = np.where(see, f, 0); ev = np.ones((2, M)); L = q['a'] > .5
         for k, e in ((0, np.nonzero(np.diff(L.astype(int)) == 1)[0] + 1), (1, np.nonzero(np.diff(L.astype(int)) == -1)[0] + 1)):
             for m in e: ev[k, max(0, m - 3):m + 14] = .04
+        for v in os.environ.get('WHY', '').split():                    # WHY='USA:16000 FRA:2000': what stands in a name's way there
+            o_, _, f_ = v.rpartition(':')
+            if o_ == q['o']: m = min(int(f_) // STEP, M - 1); print('WHY', o_, q['t'].replace('\n', ' '), f_, 'near' if q['near'] else '', 'ok', bool(ok[m]), 'fit', bool(q['fit'][m]), 'land', round(float(q['a'][m]), 2), 'seen', bool(see[m]), 'whole', bool(whole[m]), 'size', round(float(q['z'][m]), 1), 'box', [round(float(x)) for x in b[m]], 'dots', round(float(cr[m]), 2) if len(g) else '', 'worth', round(float(r[m]), 1), 'under', [k for k in range(nb) if over(b, O[:, k], 12, 6)[m]], [d['t'] for d in done if over(b, d['b'], 14, 8)[m] and d['up'][m]])
         ci, co = .4 + (cost[0] - .4) * f * ev[0], .4 + (cost[1] - .4) * f * ev[1]; t, up = NP.walk(r / PER, ci, co, see); q['up'] = up
         if t <= 0 or not (up & see).any(): q['up'] = np.zeros(M, bool); continue
         done.append(q); d = np.diff(np.r_[0, up.astype(int), 0]); on = [[int(fr[s]) if s else -99, int(fr[e]) if e < M else P.n + 99] for s, e in zip(np.nonzero(d == 1)[0], np.nonzero(d == -1)[0]) if (up & see)[s:e].any()]; out.append(dict(o=q['o'], t=q['t'], x=q['x'], y=q['y'], near=bool(q['near']), on=on))

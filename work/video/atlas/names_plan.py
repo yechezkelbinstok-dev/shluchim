@@ -64,11 +64,13 @@ class Part:
         import warnames, json; K = json.load(open(warnames.FILE)).get(f'{q[2]}|{q[0]}') if s.part == 1 and os.path.exists(warnames.FILE) else None; d = s.date[s.fr] / 86400000.
         return (d >= K[0][0]) & (d <= K[-1][0]) if K else np.ones(s.M, bool)
     def lands(s):
-        F = s.F[0]
+        import landways; f_ = landways.FILE(s.part); s.ways_ = None if os.environ.get('NOWAYS') or not os.path.exists(f_) else np.load(f_); F = s.F[0]
+        if s.ways_ is not None and len(s.ways_['fr']) != s.M: s.ways_ = None
         for i, q in enumerate(F.N):
             d0, d1, txt, x, y, sz, ls = q[:7]; al = q[7] if len(q) > 7 else 'c'; mv = [G.mv.get(i) for G in s.F]
             if any(v is not None for v in mv): at = np.array([mv[ci][f - s.n0[ci]] if mv[ci] is not None else (x, y) for ci, f in zip(s.ci, s.fr)]); x, y = at[:, 0], at[:, 1]      # (an army's name, which drifts with its land: warnames.py)
             X, Y = s.scr(x, y); L = txt.split('\n'); w = max(F.w(v, 'm', sz, ls) for v in L); h = sz * 1.35 * len(L) - sz * .2; ok = (s.day >= d0) & (s.day < d1) & s.room(q); x0 = {'l': 0, 'c': -w / 2, 'r': -w}[al] if len(al) == 1 else F.w(al, 'm', sz, ls) / 2 - w
+            if s.ways_ is not None and (k_ := f'u{txt}|{d0}'.replace('\n', '~')) in s.ways_.files: ok &= s.ways_[k_]      # (landways.py: only where its land has room for it)
             on = (X + x0 + w > -300) & (X + x0 < 2220) & (Y > -h - 200) & (Y < 1280 + h)
             if i >= co.FIRST_AGAIN:                                     # (the same name once more: only from when the first has left the picture, for six seconds or more, until this one has left it; the first waits for that)
                 inn = lambda X, Y, x0, w, h: (X + x0 + w > 0) & (X + x0 < 1920) & (Y + h / 2 > 0) & (Y - h / 2 < 1080); o = [k for k in s.items if k['land'] and k['name'] == txt and k['i'] < co.FIRST_AGAIN]; own = np.zeros(s.M, bool); me = inn(X, Y, x0, w, h) & ok; m = 0
@@ -89,7 +91,7 @@ class Part:
         import hashlib, pickle; h = hashlib.md5(b''.join([s.sc.tobytes(), s.ck.tobytes(), s.date.tobytes(), *[q['name'].encode() + q['X'].tobytes() + q['B'].tobytes() + q['bi'].tobytes() + q['ok'].tobytes() for q in s.items]])).hexdigest(); d = f'{film.at.D}/names_cache'; os.makedirs(d, exist_ok=True); cf = f'{d}/part{s.part}.pkl'
         if os.path.exists(cf):                                          # (the slow part, kept for as long as neither the camera nor the towns change)
             z = pickle.load(open(cf, 'rb'))
-            if z['h'] == h: [q.update(ln=a, tl=b) for q, a, b in zip(s.items, z['ln'], z['tl'])]; return
+            if z['h'] == h and 'P' in z: s.P, s.o = z['P'], z['o']; [q.update(ln=a, tl=b) for q, a, b in zip(s.items, z['ln'], z['tl'])]; return
         P, o = [], [0]
         for ci, f in zip(s.ci, s.fr - s.n0[s.ci]):
             F = s.F[ci]; d = F.dist[f]; L = [p for p, *_ in F.lines(f)] + [p for q in F.rest(f) for p, _ in q[1]]; g = next((g for g in F.C['legs'] if g['d0'] <= d + 1 and d < g['d1'] - .5), None)
@@ -103,7 +105,7 @@ class Part:
             for t, r in F.tch: s.tl.append((t, None if r is None else np.vstack([F.dense(q, 1.) for q in F.tchraw[(t, max(r))]]) if F.tchraw[(t, max(r))] else None))
             break
         for q in s.items: q['ln'] = through(q['X'], q['Y'], q['on'], q['B'], q['bi'], s.P, s.o) if len(s.P) else np.zeros((len(q['B'][0]), s.M)); q['tl'] = s.tchum(q)
-        pickle.dump({'h': h, 'ln': [q['ln'] for q in s.items], 'tl': [q['tl'] for q in s.items]}, open(cf, 'wb'))
+        pickle.dump({'h': h, 'P': s.P, 'o': s.o, 'ln': [q['ln'] for q in s.items], 'tl': [q['tl'] for q in s.items]}, open(cf, 'wb'))
     def tchum(s, q):
         o = np.zeros((q['B'].shape[1], s.M))
         if not s.tl or q['land']: return o
