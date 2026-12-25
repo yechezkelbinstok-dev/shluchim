@@ -6,7 +6,7 @@
 # Signed in by /root/.modal.toml (never in the repo). The same Ubuntu, ffmpeg and library versions as the container here.
 import sys, os, glob, time, subprocess, json; import modal
 S = os.environ.get('ATLAS_DATA', '/tmp/claude-0/s/744041121381/scratchpad'); N = 500
-USE = ['atlas/colour.npy', 'atlas/yisroel.json', 'atlas/rides/*', 'atlas/fronts/*.npz', 'atlas/fronts/flow_*.pkl', 'atlas/shade/*', 'atlas/last/*', 'atlas/world/*', 'jw/design/frames.json', 'jw/design/out/*_clip.json', 'jw/design/out/[wm]????.json', 'jw/design/fonts/plex/*',
+USE = ['atlas/colour.npy', 'atlas/yisroel.json', 'atlas/rides/*', 'atlas/fronts/*.npz', 'atlas/fronts/flow_*.pkl', 'atlas/shade/*', 'atlas/last/*', 'atlas/world/*', 'atlas/world_shade/*', 'jw/design/frames.json', 'jw/design/out/*_clip.json', 'jw/design/out/[wm]????.json', 'jw/design/fonts/plex/*',
        *(f'atlas/{a}/{f}' for a in ('east', 'west') for f in ('land.pkl', 'lakes.pkl', 'rivers.pkl', 'tchum.pkl', 'land_size.pkl', 'lakes_size.pkl', 'states/*', 'along/*'))]
 code = sys.argv[2] if modal.is_local() and len(sys.argv) > 2 else os.path.dirname(os.path.abspath(__file__))
 image = (modal.Image.from_registry('ubuntu:24.04', add_python='3.13').apt_install('ffmpeg', 'libegl1', 'libgl1', 'libfontconfig1', 'libglib2.0-0')

@@ -260,12 +260,12 @@ class Part3:
                 if al < .02: continue
                 x, y = (np.interp(f, q['fr'], q['w'][:, j]) for j in (0, 1)); X0, Y0 = X((x, y)); a = sum(m for i, m in wt.items() if q['room'][i] > 0); i = max(wt, key=lambda i: wt[i] if q['room'][i] > 0 else -1); z = float(pn.size(q['o'], q['room'][i], sc))
                 if z < 6 or a < .02 or not (-300 < X0 < W + 300 and -60 < Y0 < H + 60): continue
-                for j, v in enumerate(q['t'].split('\n')): text(c, v, X0, Y0 + (j - (q['t'].count('\n')) / 2) * z * 1.3 + z * .36, 'm', round(z * 4) / 4, skia.ColorSetARGB(190, 52, 44, 42), al * min(1., a), z * .08, 'c', .55, 6)
+                for j, v in enumerate(q['t'].split('\n')): text(c, v, X0, Y0 + (j - (q['t'].count('\n')) / 2) * z * 1.3 + z * .36, 'm', round(z * 4) / 4, skia.ColorSetARGB(215, 44, 37, 35), al * min(1., a), z * .08, 'c', .55, 6)
             return
         for t, X0, Y0, z, al, b in s.countries(f, mix, X, sc):
             al *= s.dim(f, b, True) * (1 - s.crowd(f, b, cx, cy, sc))
             for j, v in enumerate(t.split('\n')):
-                if al > .02: text(c, v, X0, Y0 + (j - (t.count('\n')) / 2) * z * 1.3 + z * .36, 'm', round(z * 4) / 4, skia.ColorSetARGB(190, 52, 44, 42), al, z * .08, 'c', .55, 6)
+                if al > .02: text(c, v, X0, Y0 + (j - (t.count('\n')) / 2) * z * 1.3 + z * .36, 'm', round(z * 4) / 4, skia.ColorSetARGB(215, 44, 37, 35), al, z * .08, 'c', .55, 6)
     def seat(s):
         """the towns' names keep off each other (the countries' names go round them: part3_names.py): each takes the first free side for its whole time, or, on the world map, is left off"""
         out = []
@@ -382,10 +382,8 @@ class Part3:
         k = s.ring(sc) / 9.5; x, y = X(p)
         for r, col in ((9.5, (158, 44, 36)), (2.6, PAPER)): c.drawCircle(x, y, r * k, skia.Paint(AntiAlias=True, Color=skia.ColorSetARGB(round(255 * a), *col)))
     def join(s):
-        """the towns' names as Part 2 leaves them on its last frame (names_plan/part2.json): name, place, kind, side"""
-        if '_join' not in s.__dict__:
-            import prep_common as pc; J = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'names_plan', 'part2.json'))); C = list(J['clips'].values())[-1]; n = C['from'] + C['n']; tr = pc.tr('west')[1]
-            s._join = [(k, tr.transform(v['at'][0] * 1000, -v['at'][1] * 1000), v['size'][-1][1], v['side']) for k, v in J['towns'].items() if v['on'][-1][1] >= n]
+        """the towns' names as Part 2 leaves them on its last frame: name, place, look, side (names_plan/part2_end.json, written by `python3 part3.py join` after Part 2's names are planned)"""
+        if '_join' not in s.__dict__: s._join = [tuple(v) for v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'names_plan', 'part2_end.json')))]
         return s._join
     def always(s, f):
         """770 and New York: named by how close one is, on the same side every time (the first way in: as large as Part 2 leaves New York)"""
@@ -394,7 +392,7 @@ class Part3:
             if a > .02: x, y = xy(*SEVEN) if n == '770' or f > 400 else xy(-73.991, 40.771); yield n, x, y, sd, 36 if n != '770' and f < 400 else 27, a
     def names(s, c, f, sc, X):
         for n, ll, kd, q in s.join() if f < 400 else ():
-            k, sz, dot, o = fm.Film.ST[kd]; X0, Y0 = X(xy(*ll)); bx = fm.Film.boxes(type('o', (), {'_w': s._w, 'ST': fm.Film.ST, 'GAP': fm.Film.GAP})(), n, kd, X0, Y0)[q]; al = 1 - ease((math.log(sc) - math.log(4.8)) / .34) if n == 'New York' else 1 - ease((f - 16) / 40)
+            k, sz, dot, o = fm.Film.ST[kd.rstrip('+')]; X0, Y0 = X(xy(*ll)); bx = fm.Film.boxes(type('o', (), {'_w': s._w, 'ST': fm.Film.ST, 'GAP': fm.Film.GAP})(), n, kd, X0, Y0)[q]; al = 1 - ease((math.log(sc) - math.log(4.8)) / .34) if n == 'New York' else 1 - ease((f - 16) / 40)
             if al < .02: continue
             for r, col in ((dot, (251, 249, 244, 255)), (dot * .68, (33, 29, 26, 225))) if n != 'New York' else ():    # (the Rebbe's own dot stands on New York)
                 c.drawCircle(X0, Y0, r, skia.Paint(AntiAlias=True, Color=skia.ColorSetARGB(round(col[3] * al), *col[:3])))
@@ -437,6 +435,13 @@ def part(P, a, b, p):
     import cv2, subprocess; cv2.setNumThreads(1); w = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '1920x1080', '-r', '60', '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '16', '-x264-params', 'keyint=300:ipratio=1.1:pbratio=1.1', '-threads', '1', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-vf', 'scale=out_color_matrix=bt709', p], stdin=subprocess.PIPE)
     for f in range(a, b): w.stdin.write(np.ascontiguousarray(P.draw(f).toarray(colorType=skia.kBGRA_8888_ColorType)[..., :3]).tobytes())
     w.stdin.close(); sys.exit(w.wait())
+def part2_end():
+    F = fm.Film('paris'); f = len(F.sc) - 1; import prep_common as pc; tr = pc.tr(F.area)[1]; o = []
+    for i, R in F.P.items():
+        r = next(((q, k) for a, b, q, k, _, _ in R if a <= f < b), None); n, x, y = F.T[i][:3]; X, Y = (x - F.ck[f][0]) * F.sc[f] + W / 2, (y - F.ck[f][1]) * F.sc[f] + H / 2
+        if r and -200 < X < W + 200 and -100 < Y < H + 100: o.append([n, list(tr.transform(x * 1000, -y * 1000)), F.sized(i, f)[-1][0] + '+' * (r[1][-1] == '+'), r[0]])
+    json.dump(o, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'names_plan', 'part2_end.json'), 'w')); print(o)
+if __name__ == '__main__' and sys.argv[1:] == ['join']: part2_end(); sys.exit()
 if __name__ == '__main__':
     import time; t = time.time(); P = Part3(); print('frames', P.n, 'min', round(P.n / 3600, 2), 'dots', len(P.P), 'ready', round(time.time() - t, 1), flush=True); w = sys.argv[1]
     if w == 'scenes':

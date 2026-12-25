@@ -1,8 +1,8 @@
-# The political map of Part 3 (June 1947 to today): flat colors, true borders of the day, full state lines, no terrain and no rivers. Drawn afresh for each frame at its own scale.
+# The political map of Part 3 (June 1947 to today): the countries' colors with soft mountains under them (relief.py; flat until Dec 25, note 282), true borders of the day, full state lines, no rivers. Drawn afresh for each frame at its own scale.
 #   python3 world.py check                      who borders on a country of its own color, at any time
 #   python3 world.py OUT.png DATE LON LAT SCALE [...]     a still (px a km of the projection at the equator)
 import sys, os, pickle, math, json, numpy as np, cv2; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import skia, owners as ow
+import skia, owners as ow, relief
 D = os.environ.get('ATLAS_DATA', '/tmp/claude-0/s/744041121381/scratchpad') + '/atlas/world'
 from prep_world import LOD, REG, LON0, R, merc
 def xy(lo, la): return math.radians((lo - LON0 + 180) % 360 - 180) * R, float(merc(la))
@@ -68,19 +68,22 @@ class World:
         d = tuple(d for _, d in mix); return [(sum(m for v, (m, _) in zip(k, mix) if v), p) for k, p in s.c(('L', l, d), lambda: f(d)).items()]
     def base(s, cx, cy, sc, mix, W=1920, H=1080, up=1, l=None):
         """mix: [(weight, day), ...], the days whose map shows, one giving way to the next. up: drawn this many times finer (the small maps)"""
-        mix = [(1., mix)] if isinstance(mix, str) else mix; S = sc * up; l = s.lod(cx, cy, S, W, H) if l is None else l; M = skia.Matrix(); M.setTranslate(-cx, -cy); M.postScale(S, S); M.postTranslate(W / 2, H / 2); land = s.c(('land', l), lambda: path(s.land[l])); inv = s.c(('inv', l), lambda: path(s.land[l], True)); w4, h4 = -(-W // 4), -(-H // 4)
-        q = skia.Surface.MakeRaster(skia.ImageInfo.Make(w4, h4, skia.kAlpha_8_ColorType, skia.kPremul_AlphaType)); c = q.getCanvas(); c.clear(0); c.scale(.25, .25); c.concat(M); c.drawPath(land, skia.Paint(AntiAlias=True, Color=0xFF000000)); a = np.frombuffer(q.makeImageSnapshot().tobytes(), np.uint8).reshape(h4, -1)[:, :w4].astype(np.float32) / 255
-        n = np.clip(sum(cv2.GaussianBlur(a, (0, 0), r * up) * w for r, w in ((3, .5), (9, .55), (20, .5))) * 1.25, 0, 1); n = cv2.resize(n, (W, H), interpolation=cv2.INTER_CUBIC)[..., None]; w_ = np.array([.74, .65, .53, 1], np.float32) * (1 - n) + np.array([.82, .76, .66, 1], np.float32) * n
+        mix = [(1., mix)] if isinstance(mix, str) else mix; S = sc * up; l = s.lod(cx, cy, S, W, H) if l is None else l; M = skia.Matrix(); M.setTranslate(-cx, -cy); M.postScale(S, S); M.postTranslate(W / 2, H / 2); land = s.c(('land', l), lambda: path(s.land[l])); inv = s.c(('inv', l), lambda: path(s.land[l], True)); w4, h4 = -(-W // 4), -(-H // 4); e4 = 60 * up      # (the glow of the shallow sea counts the land just outside the picture too, 240 px of it, or it drops at the edge when a coast slides out)
+        q = skia.Surface.MakeRaster(skia.ImageInfo.Make(w4 + 2 * e4, h4 + 2 * e4, skia.kAlpha_8_ColorType, skia.kPremul_AlphaType)); c = q.getCanvas(); c.clear(0); c.translate(e4, e4); c.scale(.25, .25); c.concat(M); c.drawPath(land, skia.Paint(AntiAlias=True, Color=0xFF000000)); a = np.frombuffer(q.makeImageSnapshot().tobytes(), np.uint8).reshape(h4 + 2 * e4, -1)[:, :w4 + 2 * e4].astype(np.float32) / 255
+        n = np.clip(sum(cv2.GaussianBlur(a, (0, 0), r * up) * w for r, w in ((3, .5), (9, .55), (20, .5))) * 1.25, 0, 1)[e4:e4 + h4, e4:e4 + w4]; n = cv2.resize(n, (W, H), interpolation=cv2.INTER_CUBIC)[..., None]; w_ = np.array([.74, .65, .53, 1], np.float32) * (1 - n) + np.array([.82, .76, .66, 1], np.float32) * n
         f = skia.Surface.MakeRasterN32Premul(W, H); c = f.getCanvas(); c.drawImage(skia.Image.fromarray(np.ascontiguousarray((np.clip(w_, 0, 1) * 255).astype(np.uint8)), colorType=skia.kBGRA_8888_ColorType), 0, 0); c.save(); c.concat(M); w, h = W / 2 / S, H / 2 / S
         st = lambda col, w, al=255, **k: skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, Color=skia.ColorSetARGB(round(al), *col), StrokeWidth=w * up / S, StrokeJoin=skia.Paint.kRound_Join, StrokeCap=skia.Paint.kRound_Cap, **k); c.saveLayer(None, None); K = {}
+        G = skia.Surface.MakeRasterN32Premul(W, H); g = G.getCanvas(); g.clear(0); g.concat(M)      # (the countries' colours by themselves, and the mountains' shades on them, relief.py; note 282)
         for u in s.U[l][0]:                                            # (a country that changes hands: from the one color to the other. First each reaches 8 km out: islands and inlets its own shape leaves out are its land too)
             o = tuple(ow.owner(u, d) for _, d in mix)
             if o not in K: K[o] = skia.ColorSetARGB(255, *[round(v) for v in np.sum([np.array(hx(s.color(q))) * m for q, (m, _) in zip(o, mix)], 0) / sum(m for m, _ in mix)])
-            if S > .55: c.drawPath(s.unit(l, u), skia.Paint(AntiAlias=False, Color=K[o], Style=skia.Paint.kStroke_Style, StrokeWidth=16.))
-        for u in s.U[l][0]: c.drawPath(s.unit(l, u), skia.Paint(AntiAlias=False, Color=K[tuple(ow.owner(u, d) for _, d in mix)], Style=skia.Paint.kStroke_Style, StrokeWidth=max(1.2, 9 * min(1, S)) / S))
-        for u in s.U[l][0]: c.drawPath(s.unit(l, u), skia.Paint(AntiAlias=False, Color=K[tuple(ow.owner(u, d) for _, d in mix)]))
+            if S > .55: g.drawPath(s.unit(l, u), skia.Paint(AntiAlias=False, Color=K[o], Style=skia.Paint.kStroke_Style, StrokeWidth=16.))
+        for u in s.U[l][0]: g.drawPath(s.unit(l, u), skia.Paint(AntiAlias=False, Color=K[tuple(ow.owner(u, d) for _, d in mix)], Style=skia.Paint.kStroke_Style, StrokeWidth=max(1.2, 9 * min(1, S)) / S))
+        for u in s.U[l][0]: g.drawPath(s.unit(l, u), skia.Paint(AntiAlias=False, Color=K[tuple(ow.owner(u, d) for _, d in mix)]))
+        v = np.empty((H, W, 4), np.uint8); G.readPixels(skia.ImageInfo.Make(W, H, skia.kBGRA_8888_ColorType, skia.kPremul_AlphaType), v, W * 4, 0, 0); s.rel = s.__dict__.get('rel') or relief.Relief(); relief.lay(v, s.rel.at(cx, cy, S, W, H), np.float32(relief.TINT))
+        c.save(); c.resetMatrix(); c.drawImage(skia.Image.MakeRasterData(skia.ImageInfo.Make(W, H, skia.kBGRA_8888_ColorType, skia.kPremul_AlphaType), v.tobytes(), W * 4), 0, 0); c.restore()
         ink = (92, 80, 76)
-        if s.states[l] and sc > .035: c.drawPath(s.c(('st', l), lambda: lpath(s.states[l])), st(ink, .7 if sc < .1 else 1.0 if sc < 1 else 1.3, 95 if sc < .1 else 125))
+        if s.states[l] and sc > .035: c.drawPath(s.c(('st', l), lambda: lpath(s.states[l])), st((76, 66, 62), .7 if sc < .1 else 1.05 if sc < 1 else 1.3, 110 if sc < .1 else 165))
         W0 = skia.ColorSetARGB(255, 168, 194, 209)
         for (A, p), yr in zip(s.c(('lk', l), lambda: [(A, path([p])) for A, p in s.lakes[l]]), s.filled(l)):
             v = min(1, max(0, (A * sc * sc - 26) / 40)) * (1 if s.now is None or not yr else min(1, max(0, (s.now - yr) / .8)))
