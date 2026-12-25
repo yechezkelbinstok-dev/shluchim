@@ -145,7 +145,11 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
   Bastille (Glitsenstein), Neuilly (Azimov), Mada Montreal (Hendel, Cohen, Chazan), Melling / Cote St. Luc (Gurary),
   Beth Chabad Cote S. Luc (Sternberg, Pinson, Raskin, Freundlich). Rivkah Groner (Gordon) added by her husband at Beis
   Chabad Ohel Devorah. Rabbi Chaim Tzvi Groner's birthday 10 Cheshvan 5719.
-- **Open:** a simple password screen for the site (owner: "Definitely not a login ... Maybe just a simple thing").
+- **The site's lock (web/lock.js, owner: "Definitely not a login ... Maybe just a simple thing"):** loaded first on every
+  page (with a robots noindex meta); one password box until it's given once on a device, which remembers it
+  (localStorage `shetachim-unlock` = the hash). Only the SHA-256 is in the repo; the owner has the password (never write
+  it in the repo: it's public). New password: replace HASH. **Browser tests must now set
+  `localStorage['shetachim-unlock']` to HASH first** (context.addInitScript), or they see only the box.
 
 ## ▶ Dec 25: the cards' button goes to the house's own website; Brooklyn maiden names (LIVE)
 
