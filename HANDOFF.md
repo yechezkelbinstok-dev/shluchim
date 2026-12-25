@@ -5,7 +5,12 @@ Read this whole file before doing anything. It is kept short on purpose: only wh
 
 ## 0. Dec 19 (read first)
 
-### STATE Dec 25 2026, 02:35 UTC (newest first)
+### STATE Dec 25 2026, 03:05 UTC (newest first)
+- **SENT to the owner, 03:00 UTC**: new copies of Parts 1 and 2, 60 fps, six files, in order: Part_1a_new_1_Alter_Rebbe, Part_1a_new_2_Mitteler_Rebbe, Part_1b_new_Tzemach_Tzedek_to_1929, Part_2a_new_1_1929-1930, Part_2a_new_2_1930-1940, Part_2b_new_1940-1947 (scratchpad send_new; made of rev17/CLIP.mp4 by stream copy). A file may be at most **400 MiB** to be delivered. Their answer is awaited; the questions are below.
+- **LATVIA** has its own place in Part 1 (countries.py PART1), another in Part 2. Code of the sent copies: the present one (frozen19).
+- **Next**: Part 3 looked through for the same faults (names, lines, one-frame changes); its review copy only once the captions have their yes.
+
+### STATE Dec 25 2026, 02:35 UTC
 - **Where it stands**: the whole map of Parts 1 and 2 is drawn (map15 in the scratchpad, 188 pieces). Every sheet of all 11 finished clips was looked at, faults fixed, and the names, dots, lines and captions are drawn once more over the kept map (rev17, code frozen17), on Modal: `modal_map.py top CODEDIR MAPDIR OUTDIR CLIP...` (all 11 clips in about 8 minutes; no more than four clips at a time, else the machine here runs out of memory). Then: checks, join, send Parts 1 and 2.
 - **Dates (note 201)**: film.py days(): before a histalkus every day is counted, no month or year flashes right before a full date. tools/scratch/dates2.py lists every date shown, with its length.
 - **Lines**: the Rebbe's line Berlin-Riga stays until he is back in Berlin (it vanished in one frame, November 1928 and January 1929).
