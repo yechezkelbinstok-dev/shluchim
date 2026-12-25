@@ -97,7 +97,7 @@ class Land:
                 if war is not None: own = np.uint8(war == s.id.get('Germany', 99))
                 own &= dry
             else:
-                own = s.fill([p for n, g in st if (whose(n, day) == who[i] if who[i] else 'Germany' in n) for p in g if s.home(p, i)], M) & dry      # (Germany in its zones, 1945 to 1947)
+                own = s.fill([p for n, g in st if (whose(n, day) == who[i] or t_ == 'RUSSIA' and whose(n, day) == 'Soviet' if who[i] else 'Germany' in n) for p in g if s.home(p, i)], M) & dry      # (Germany in its zones, 1945 to 1947)
                 if red is not None and who[i] == 'Soviet': own = own | red & dry
                 if war is not None:
                     me = HELD.get(t_); a = np.isin(war, [0, 1] if who[i] == 'Soviet' else [0, s.id.get('Old', 0), s.id.get('Galicia', 0)] if who[i] == 'Russian Empire' else [0]); own = np.uint8(war == s.id[me]) & dry if me in s.id else own & np.uint8(a)

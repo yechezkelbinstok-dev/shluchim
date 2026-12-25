@@ -12,7 +12,7 @@ STILL, MOVE, ZOOM, EDGE = 60., 14., 3., .4                                      
 SIDE = np.array((0, .03, .05, .06, .07, .08, .10, .11))                                                         # right of its dot if all else is equal, then left, above, below, the corners
 LOOKS = ('hq', 'place', 'mid', 'chabad', 'town')
 OFF = [('Kiev', 'frierdiker_rebbe', 8080, 10100), ('Vichy', 'rr1930', 0, 15881), ('Vichy', 'poland', 0, 7090),
-       *((n, 'rr1930', 0, 32231) for n in ('Gander', 'Shannon'))]      # (Vichy: nothing there before June 1940; Gander and Shannon: only the flight of March 1947, the clip “paris”)
+       *((n, 'rr1930', 0, 32231) for n in ('Gander', 'Shannon')), *((n, 'paris', 2000, 4400) for n in ('Gander', 'Shannon'))]      # (Vichy: nothing there before June 1940; Gander and Shannon: only the flight of March 1947, the clip “paris”)
 HAND = {'Vichy': 3}                                                        # a town's side by hand (under its dot: FRANCE goes down past it in May 1940, his road to Paris and to Nice is above and right of it)
 SIDES = ('RED ARMY', 'WHITE ARMY', 'WHITE\nARMY', 'UKRAINIAN\nNATIONALISTS', 'GERMAN AND\nAUSTRIAN ARMIES', 'T’CHUM\nHAMOSHAV', 'T’CHUM HAMOSHAV')                       # each side of the Civil War has its name as soon as it has land, however short it is (note 214)
 class Part:
