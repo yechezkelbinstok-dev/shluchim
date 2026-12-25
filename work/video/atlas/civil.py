@@ -193,6 +193,25 @@ class Front:
             import shapely; g = lambda n, d: shapely.unary_union([shapely.make_valid(shapely.Polygon(p[0], p[1:])) for q in polys(n, d) for p in q]); u = g('Austria', '1918-10-29').intersection(g('Poland', '1921-04-10'))
             s.w_['G'] = at.path([[np.asarray(r.coords) for r in (p.exterior, *p.interiors)] for p in getattr(u, 'geoms', [u]) if p.geom_type == 'Polygon'])
         return s.w_['G']
+    def snap(s, R, t):
+        """until the Germans went on in February 1918 the front by Galicia was the border river itself (the Zbruch), and until Bessarabia was Romania's (end of March) the Dniester was the edge of whatever went on in the Ukraine: every outline within 20 km of those lies on them,
+        and comes away softly; it ran a little beside them, two lines side by side with a strip between"""
+        ks = [float(np.clip((day(b) - t) / (day(b) - day(a)), 0, 1)) for a, b in (('1918-02-18', '1918-03-12'), ('1918-03-20', '1918-04-08'))]; ks = [k * k * (3 - 2 * k) for k in ks]
+        if max(ks) <= 0: return R
+        import shapely
+        if not hasattr(s, '_zb'):
+            g = lambda n, d: shapely.unary_union([shapely.make_valid(shapely.Polygon(p[0], p[1:])) for q in polys(n, d) for p in q]); ru = g('Soviet', '1917-12-06')
+            L = [g('Austria', '1918-03-10').boundary.intersection(ru.buffer(4)), g('Romania', '1918-11-12').intersection(ru).boundary.intersection(ru.buffer(-6))]; s._zb = []
+            for l in L: l = shapely.segmentize(l, .7); c = shapely.get_coordinates(l); s._zb.append((shapely.STRtree(shapely.points(c)), c, l.bounds))
+        o = []
+        for r in R:
+            for (T, Q, (x0, y0, x1, y1)), k in zip(s._zb, ks):
+                m = (r[:, 0] > x0 - 40) & (r[:, 0] < x1 + 40) & (r[:, 1] > y0 - 40) & (r[:, 1] < y1 + 40)
+                if k <= 0 or not m.any(): continue
+                r = shapely.get_coordinates(shapely.segmentize(shapely.LineString(r), 1.)); i, d = T.query_nearest(shapely.points(r), return_distance=True, all_matches=False); w = np.zeros(len(r)); n = np.zeros(len(r), int); w[i[0]] = np.clip((34 - d) / 14, 0, 1); n[i[0]] = i[1]; w = w * w * (3 - 2 * w) * k
+                r = r + (Q[n] - r) * w[:, None]
+            o.append(np.float32(r))
+        return o
     def at(s, f):
         # (after its last day the drawing of the war stays until the borders of the map have changed under it, and only then goes: it went at once, and for a moment there was no Poland; the owner, note 218)
         if s.W is None: return []
@@ -203,14 +222,14 @@ class Front:
         import skia; o = []
         if s.R is None:                                                # (warflow.py: the same war evened out over film time; made again whenever the clip's dates or the war change)
             import warflow as flow, pickle; q = pickle.load(open(f'{at.D}/fronts/flow_{s.clip}.pkl', 'rb')); assert q['key'] == flow.key(s.t), f'python3 warflow.py {s.clip} first: the dates or the war have changed'; s.R = q['rings']
-        H = dict(s.R[int(f)])
+        H = {w: s.snap(R, t) for w, R in s.R[int(f)]}
         if day('1918-11-20') <= t < day('1920-10-20'): p = skia.Path(); x, y = pc.ll2(np.array([22., 27, 27, 22]), np.array([50.8, 50.8, 48, 48]), 'east'); p.addPoly([skia.Point(float(a), float(b)) for a, b in zip(x, y)], True); o.append((co.COL['Soviet'], p, 'Red', .45, 1, None))    # (under the others: the Red Army in eastern Galicia in the summer of 1920, which was never Russia's; without it a strip past a front lies there without a colour)
         if day('1918-10-27') <= t < day('1918-11-20'): o.append((co.colour('Austria', '1918-10-29'), s.galicia(), 'Red', .45, 1, None))      # (under the others too: Galicia keeps Austria's colour until Poland and the Ukraine have walked over it; the map's own states have nobody there from 11 November, which showed as a pale land with a red rim)
-        if t < day('1917-08-12'):                                       # (the strip of Galicia by Tarnopol that the Russians still had, until the Germans broke through on 19 July 1917)
+        if t < day('1917-08-12'):                                       # (the strip of Galicia by Tarnopol that the Russians still had, until the Germans broke through on 19 July 1917; it goes over June and July, a second of film: in its own nine days it was gone in ten frames)
             import fronts as fr
             if not hasattr(s, '_e'):
                 z = np.load(f'{at.D}/fronts/1915.npz'); Z = {k: z[k].astype(np.float64) for k in z.files if k not in ('grid', 'area')}; x0, y0, st = z['grid']; g = type('g', (), dict(x0=x0, y0=y0, W=Z['Tin'].shape[1], H=Z['Tin'].shape[0])); (xa, xb), _ = pc.ll2(np.array([25.1, 26.3]), np.array([49.4, 49.4]), 'east')
-                u = np.clip((np.arange(g.W) * st + x0 - xa) / (xb - xa), -.5, 1.5)[None]; Z['Rout'] = np.where(Z['Rout'] > day('1916-01-01'), day('1917-07-19') + 9 * u, Z['Rout']); s._e = Z, g
+                u = np.clip((np.arange(g.W) * st + x0 - xa) / (xb - xa), -.5, 1.5)[None]; Z['Rout'] = np.where(Z['Rout'] > day('1916-01-01'), day('1917-06-04') + 54 * u, Z['Rout']); s._e = Z, g
             Z, g = s._e; p = skia.Path(); [p.addPoly([skia.Point(float(x), float(y)) for x, y in r], True) for r in fr.rings(fr.held1915(Z, t)[1][0], g)]; o.append((co.COL['Russian Empire'], p, 'Galicia', .62, 1, False))
         if t < day('1918-03-26'): o.insert(0, (TINT['Old'], s.land('Bessarabia'), 'Old', .45, float(np.clip((day('1918-03-26') - t) / 16, 0, 1)), None))    # (Bessarabia is the old Russia's until the Romanians are in it: without this a red thread ran along the Dniester)
         for w in ['Old'] + WHO:

@@ -6,7 +6,7 @@ A = os.path.dirname(os.path.abspath(__file__)); STEP, FADE, TURN = 6, 72, 24    
 OUT = set('''Maloyaroslavets Gzhatsk Kaluga Tula Voronezh Belgorod Bryansk Roslavl Tver Yaroslavl Cherkassy Memel Tilsit Stettin Breslau Dresden Mitau Reval Zaslav Lutzk Ostroh Kremenitz Chudnov
     Krichev Kobrin Nesvizh Bar Tulchin Rechitza Mozyr Amtchislav Borodino Leipzig'''.split()) | {'Novgorod-Seversky', 'Velikiye Luki', 'Sergiev Posad'} | TY.NONE
 HIDE = {'Otvotsk': '1935-07-01'}                                        # not on the map before he moves there
-THERE = {'Cairo'}                                                       # towns he only changed trains in: named while he is there all the same (Cairo, on the way back from Eretz Yisroel, August 1929)
+THERE = {'Cairo', 'Gander', 'Shannon'}                                                       # towns he only changed trains in: named while he is there all the same (Cairo, on the way back from Eretz Yisroel, August 1929; Gander and Shannon, where the plane came down in March 1947)
 FIRST = {'Lubavitch', 'Liadi', 'Horodok', 'Kopust', 'Bobruisk'}         # of the towns of the same size, these come before the others
 YISROEL = set('Tzfas|Chevron|Tel Aviv|Meron|Teveria|Kever Rochel|Petach Tikva|Mikveh Yisroel|Yaffo|Rechovos|Motza|Migdal Eder|Bnei Brak|Lod|Chaifa|Akko|Shechem|Yericho|Aza|Be’er Sheva|Beis She’an|Rishon LeTzion|Beis Lechem'.split('|'))
 SET = {(1, 'Liadi'): 7, (1, 'Riga'): 6, (1, 'Yekaterinoslav'): 5, (2, 'Riga'): 4, (2, 'Kever Rochel'): 5, (2, 'Motza'): 3}                                                                # (part, town): a side given by hand
