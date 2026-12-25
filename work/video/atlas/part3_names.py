@@ -90,7 +90,7 @@ def main(check=False):
         for j in ks:
             for b in put.get(j, ()): lw.block(C[j - k0], *b, wh[j - k0, 0] + 18, wh[j - k0, 1] + 10, 0, 14.)
         E = np.stack([lw.edge(a, b, -a / 2) if a else np.zeros((lw.NY, lw.NX), bool) for a, b in wh]); m_ = wh.max(0); C = lw.calm(C, E, v[k0:k1]); C[~has] = 60.; wm = np.stack([np.interp(np.arange(M), K[k0:k1][has], wh[has][:, j]) for j in (0, 1)]); bx = np.stack([-wm[0] / 2, -wm[1] / 2, wm[0] / 2, wm[1] / 2])
-        p, W, _ = lw.way(C, A[k0:k1], still[k0:k1].copy(), has, np.array((-1e9, -1e9)), np.array((-m_[0] / 2, -m_[1] / 2, m_[0] / 2, m_[1] / 2)), np.where(room[k0:k1] > lw.ROOM, 3.2, 0.), lw.FADES); on = p >= 0
+        p, W, _ = lw.way(C, A[k0:k1], still[k0:k1].copy(), has, np.array((-1e9, -1e9)), np.array((-m_[0] / 2, -m_[1] / 2, m_[0] / 2, m_[1] / 2)), np.where(room[k0:k1] > lw.ROOM, 3.2, 0.), np.r_[lw.FADES, lw.PULL + .3]); on = p >= 0
         for a, b in spans(on):
             if b - a < 12 and a + k0 > 0 and b + k0 < len(K): on[a:b] = False      # (no name up for less than four seconds)
         if not on.any(): continue

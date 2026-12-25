@@ -9,7 +9,7 @@ import countries as co, prep_common as pc
 from numba import njit
 from scipy.ndimage import uniform_filter1d
 HERE = os.path.dirname(os.path.abspath(__file__)); EACH = 3; Q = 4; CELL = 16; NX, NY = 1920 // CELL, 1080 // CELL + 1; REACH = 6                # looks (a tenth of a second) between two steps; the masks are a quarter of the picture; px between two places tried; places a step
-PULL, STILL, DRIFT = 2.2, 5.0, .15                                        # what a px costs that the name goes over the map: while the camera moves, while it stands, and while it stands but the land itself is changing (a front)
+PULL, STILL, DRIFT = 4.0, 6.0, 1.2                                        # what a px costs that the name goes over the map: while the camera moves, while it stands, and while it stands but the land itself is changing (a front)
 WAR = {'WHITE': 'White', 'UKRAI': 'Ukraine'}                              # (these drift with their armies: warnames.py)
 HELD = {'POLAND': 'Poland', 'ESTONIA': 'Estonia', 'LATVIA': 'Latvia', 'LITHUANIA': 'Lithuania', 'ROMANIA': 'Romania', 'FINLAND': 'Finland'}
 FILE = lambda part: f'{HERE}/names_plan/ways{part}.npz'
@@ -127,11 +127,11 @@ def edge(w, h, x0):
 ROOM = 1.6
 SOFT = 14.                                                                # over how much of the camera's way a slide is spread (tenths of a look at 240 px/s)
 FADES = np.array([300., 500., 200., 300., 350., 600.])                        # what it costs to go, to come the first time and to come again in the middle of the picture, camera moving and standing
-MILD = .3                                                                  # how much it matters that a place is less near the middle than a good one
+MILD = .8, .3                                                                  # how much it matters that a place is less near the middle than a good one
 OKAY = 2.1, 3.5                                                            # a place that costs no more than this is a good one (camera standing, camera moving)
 def calm(C, E, vel):
     """what the places cost when it is asked whether the name shall stay: any good place is as good as another, or nearly. C[k, y, x]: what each costs, E: edge(), vel[k]: how fast the camera goes"""
-    v = np.clip((vel - 10) / 80, 0, 1)[:, None, None].astype(np.float32); ok = OKAY[0] + (OKAY[1] - OKAY[0]) * v; return (.12 * np.minimum(C, 6.) + (1 - .5 * v) * (MILD * np.clip(C - ok, 0, 5.6 - ok) + np.maximum(0, C - 5.6)) + (30.5 - 30 * v) * (E if np.ndim(E) == 3 else E[None])).astype(np.float32)
+    v = np.clip((vel - 10) / 80, 0, 1)[:, None, None].astype(np.float32); ok = OKAY[0] + (OKAY[1] - OKAY[0]) * v; return (.12 * np.minimum(C, 6.) + (1 - .5 * v) * ((MILD[0] + (MILD[1] - MILD[0]) * v) * np.clip(C - ok, 0, 5.6 - ok) + np.maximum(0, C - 5.6)) + (30.5 - 30 * v) * (E if np.ndim(E) == 3 else E[None])).astype(np.float32)
 def block(o, x0, y0, x1, y1, w, h, dx, add):
     """a box on the picture that the name must keep off (dx: from its place to its middle)"""
     X = (np.arange(NX) + .5) * CELL + dx; Y = (np.arange(NY) + .5) * CELL; a = (X > x0 - w / 2) & (X < x1 + w / 2); b = (Y > y0 - h / 2) & (Y < y1 + h / 2); o[np.ix_(b, a)] += add
@@ -142,7 +142,7 @@ def way(C, A, still, has, start, bx, away, F):
     Not there: -1 = it was not up yet, -2 = it was up and is gone; away[k]: what each look without it costs"""
     K, H, W = C.shape; INF = np.float32(1e9); N = H * W; S = np.full(N, INF); G = np.zeros((N, 2)); new = 0. ; gone = 1e9; frm = np.full((K, N), -9, np.int32); off = np.full((2, K), -9, np.int32); P = np.zeros((K, N, 2), np.float32); mx, my = (bx[0] + bx[2]) / 2, (bx[1] + bx[3]) / 2
     for k in range(K):
-        a, b, cx, cy = A[k]; q = a * a + b * b; S2 = np.full(N, INF); G2 = np.zeros((N, 2)); best = INF; bi = -1; out = INF; oi = -1; mv = still[k] < PULL + .3; go, turn, again = F[0 if mv else 1], F[2 if mv else 3], F[4 if mv else 5]
+        a, b, cx, cy = A[k]; q = a * a + b * b; S2 = np.full(N, INF); G2 = np.zeros((N, 2)); best = INF; bi = -1; out = INF; oi = -1; mv = still[k] < F[6]; go, turn, again = F[0 if mv else 1], F[2 if mv else 3], F[4 if mv else 5]
         if not has[k]:
             for i in range(N):
                 if S[i] < best: best = S[i]; bi = i
@@ -187,15 +187,16 @@ def way(C, A, still, has, start, bx, away, F):
         i = off[-i - 1, k] if i < 0 else frm[k, i]
     return o, P, m
 SIDE = [('france', 1180, 2502, 'FRANCE', 1080, 904, 1530, 610)]                     # (1940: left of this line above this height, so that it goes down past “Vichy” and not over it; until the last frame given no lower than the last height)
-WAIT = [('frierdiker_rebbe', 8190, 8385, 'SOVIET UNION', 0, 736)]      # (1928: it goes down past Homel, Niezhin, Haditch and Kiev only once they have gone out of the picture)
+WAIT = []                                                                  # (clip, from, to, name, height, height)
 def clear(S, e, C, A, k_, vel):
     """the way made even can be drawn back over a town it had gone round (SOVIET UNION over “Niezhin”, 1928): there it is eased off again, softly, and only while the camera moves"""
     from scipy.ndimage import map_coordinates
     o, up = e; o = o.copy(); m_ = np.arange(len(S.fr)); go = np.clip((vel - 4) / 14, 0, 1); near = np.stack(np.meshgrid(np.arange(-5, 6), np.arange(-5, 6)), -1).reshape(-1, 2)
+    d_ = np.r_[0, np.hypot(*np.diff(o, axis=0).T)] * np.hypot(*A[np.minimum(np.searchsorted(k_, m_), len(k_) - 1), :2].T); glide = (np.convolve((d_ > .3) & (d_ < 40), np.ones(7), 'same') > 3) & (np.convolve(d_ > 40, np.ones(41), 'same') == 0)      # (only where it is on its way over the map: a name that stands on the land stays put)
     for _ in range(5):
         num = np.zeros_like(o); den = np.zeros(len(o)); hit = 0
         for k, m in enumerate(k_):
-            if not up[m] or go[m] < .3 or not (np.abs(o[min(m + 3, len(o) - 1)] - o[max(m - 3, 0)]) > 1e-3).any(): continue      # (only where it is on its way over the map: a name that stands on the land stays put)
+            if not up[m] or go[m] < .3 or not glide[m]: continue
             a, b, cx, cy = A[k]; q = a * a + b * b; dx, dy = o[m] - (cx, cy); X, Y = 960 + a * dx - b * dy, 540 + b * dx + a * dy
             if not (0 <= X < 1920 and 0 <= Y < 1080): continue
             f = lambda x, y: map_coordinates(C[k].astype(np.float32), [np.clip(np.asarray(y) / 16 - .5, 0, C.shape[1] - 1), np.clip(np.asarray(x) / 16 - .5, 0, C.shape[2] - 1)], order=1)
@@ -334,8 +335,8 @@ def main(part, check=False):
             if co.NAMES[i][2] == n_ and c_ in S.clips: fr_ = S.fr[K[k0:k1]] - int(S.n0[S.clips.index(c_)]); st[(fr_ >= f1) & (fr_ < f1 + 75)] = np.minimum(st[(fr_ >= f1) & (fr_ < f1 + 75)], .02)
         st = np.minimum(st, np.where(ch > .12, DRIFT, 9.)); drift.setdefault(i, np.zeros(len(K)))[k0:k1] = np.clip(ch / .12, 0, 1) * 60; prev = next((D[j] for j in D if co.NAMES[j][1] == co.NAMES[i][0] and who[j] == who[i] and np.hypot(*(np.array(F0.N[j][3:5]) - np.array(F0.N[i][3:5]))) < 420 and D[j][1][max(0, k0 - 2)]), None); start = np.array(prev[0][max(0, k0 - 1)] if prev else (-1e9, -1e9), float)
         room = own.sum((1, 2)) / 255. * 400 / (w * h); bx = np.array((x0, -h / 2, x0 + w, h / 2)); C_ = C; C = calm(C, E[i], v[k0:k1])
-        p, P, val = way(C, A[k0:k1], st, has, start, bx, np.where(room > ROOM, 2.3 if F0.N[i][5] <= 19 else 4.8 if co.NAMES[i][2] in ('RUSSIAN EMPIRE', 'RUSSIA', 'SOVIET UNION') else 3.2, 0.), FADES)      # (a small country at the picture's side goes without its name sooner than have it hang over the sea)
-        if os.environ.get('DUMPWAY') == f'{co.NAMES[i][2]}|{co.NAMES[i][0][:4]}': np.savez('/dev/shm/dumpway.npz', C=C.astype(np.float16), ch=ch, st=st, k0=k0, K=K, p=p); print('dumped', flush=True); return
+        p, P, val = way(C, A[k0:k1], st, has, start, bx, np.where(room > ROOM, 2.3 if F0.N[i][5] <= 19 else 4.8 if co.NAMES[i][2] in ('RUSSIAN EMPIRE', 'RUSSIA', 'SOVIET UNION') else 3.2, 0.), np.r_[FADES, PULL + .3])      # (a small country at the picture's side goes without its name sooner than have it hang over the sea)
+        if os.environ.get('DUMPWAY') == f'{co.NAMES[i][2]}|{co.NAMES[i][0][:4]}': np.savez('/dev/shm/dumpway.npz', C=C.astype(np.float16), ch=ch, st=st, k0=k0, K=K, p=p, g=P[np.arange(len(p)), np.maximum(p, 0)], A=A[k0:k1]); print('dumped', flush=True); return
         g = np.zeros((k1 - k0, 2)); on = p >= 0; g[on] = P[np.nonzero(on)[0], p[on]]; G_ = np.zeros((len(K), 2)); O_ = np.zeros(len(K), bool); G_[k0:k1] = g; O_[k0:k1] = on; c = np.array([C_[k, p[k] // NX, p[k] % NX] if on[k] else np.nan for k in range(k1 - k0)]); D[i] = (G_, O_)
         vl = np.maximum(vel, np.interp(np.arange(S.M), K, drift[i])); e = even(S, K, G_, O_, vl, V, bx); E_[i] = clear(S, e, C_, A[k0:k1], K[k0:k1], vel) if e is not None else None
         for k in np.nonzero(O_)[0]:
@@ -345,6 +346,6 @@ def main(part, check=False):
     for i, (g, on) in D.items():
         e = E_[i]
         if e is None: continue
-        key = f'{co.NAMES[i][2]}|{co.NAMES[i][0]}'.replace('\n', '~'); o['w' + key] = np.round(e[0], 2).astype(np.float32); o['u' + key] = e[1]; j = np.r_[0, np.hypot(*np.diff(e[0], axis=0).T)] * S.sc[S.fr] > 48; o['c' + key] = np.convolve(j, np.ones(3), 'same') > 0      # (where it stands at another place at once: it must be gone from the picture there, names_plan.py)
+        key = f'{co.NAMES[i][2]}|{co.NAMES[i][0]}'.replace('\n', '~'); o['w' + key] = np.round(e[0], 2).astype(np.float32); o['u' + key] = e[1]; j = np.r_[0, np.hypot(*np.diff(e[0], axis=0).T), 0] * np.r_[S.sc[S.fr], 1]; j = (j[:-1] > 48) | (j[:-1] > 5) & (np.r_[0, j[:-2]] < 1) & (j[1:] < 1); o['c' + key] = np.convolve(j, np.ones(3), 'same') > 0      # (where it stands at another place at once: it must be gone from the picture there, names_plan.py)
     nudge(o); np.savez_compressed(os.environ.get('WAYS_TO', FILE(part)), **o); print('\n'.join(' '.join(map(str, r)) for r in rep)); print('done', round(time.time() - t0, 1), 's', os.path.getsize(os.environ.get('WAYS_TO', FILE(part))) >> 10, 'KB')
 if __name__ == '__main__': main(int(sys.argv[1]), 'check' in sys.argv)

@@ -458,16 +458,14 @@ class Film:
         if d not in s._day: t = np.datetime64(d, 'ms').astype(np.int64); i = int(np.searchsorted(s.date, t)); s._day[d] = -9999 if i == 0 else i if i < len(s.date) else 10 ** 9
         return s._day[d]
     def inked(s, c, f, t, v, x, y, sz, a, ls):
-        """a line of a country's name in the ink that reads best on its land: light on Nazi Germany, darker on the lands it holds, the T'chum in its own colour"""
+        """a line of a country's name in the ink that reads best on its land: fuller on Nazi Germany and the lands it holds, the T'chum in its own colour"""
         h = lambda d, n: ease((f - s.day(d)) / n)
         if t.startswith('T’CHUM'): return name(c, v, x, y, 'i', sz, skia.ColorSetARGB(225, 134, 80, 10), a, ls, 'c', .8, 8)
         hl = t in HILLS; al = 215 if hl else 235 if t.startswith(('UKRAINIAN', 'WHITE')) else 215 if t in ('RED ARMY', 'GERMAN AND\nAUSTRIAN ARMIES') else 180; q = co.DARK.get(UNDER.get(t, '')) if s.area == 'west' else None
         if q: al += (240 - al) * h(q[0], 130) * (1 - h(q[1], 130))
         elif t in UNDER and s.area == 'west': al = 240
-        u = 0.
-        if t == 'GERMANY' and s.area == 'west': q = co.DARK['Germany']; u = ease((f - s.day(q[0]) - 30) / 36) * (1 - ease((f - s.day(q[1]) - 40) / 50))      # (as its land turns dark the letters turn light, each with its own glow, so it can be read all the time; note 266)
-        if u < 1: name(c, v, x, y, 'm', sz, skia.ColorSetARGB(round(al), 48, 40, 36), a * (1 - u), ls, 'c', .8, 8, calm=.62 if hl else 0.)
-        if u > 0: name(c, v, x, y, 'm', sz, skia.ColorSetARGB(238, 243, 238, 228), a * u, ls, 'c', .7, 9, halo=(38, 34, 37))
+        if t == 'GERMANY' and s.area == 'west': q = co.DARK['Germany']; al += (250 - al) * ease((f - s.day(q[0]) - 30) / 36) * (1 - ease((f - s.day(q[1]) - 40) / 50))      # (dark letters as every other country's, note 284, only fuller, for the ground under them turns grey)
+        name(c, v, x, y, 'm', sz, skia.ColorSetARGB(round(al), 48, 40, 36), a, ls, 'c', .8, 8, calm=.62 if hl else 0.)
     def seen(s, day, sc, f, lod=None): a, b = s.state(day, sc, lod); return [(s.hue(k, c, f), p) for c, p, k in a], b
     def along(s, day):
         """the rivers that the borders of a day run on, by class"""

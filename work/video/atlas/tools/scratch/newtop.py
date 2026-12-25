@@ -8,6 +8,6 @@ def one(q):
     c, f = q; cv2.setNumThreads(1); a, p = [r for r in P[c] if r[0] <= f][-1]; v = cv2.VideoCapture(p); v.set(1, f - a); ok, g = v.read(); assert ok, q
     g = np.ascontiguousarray(Fs[c].draw(f, under=g)[..., :3]); g = cv2.resize(g, (wd, wd * 9 // 16), interpolation=3); cv2.putText(g, f'{c[:8]} {f}', (6, wd * 9 // 16 - 8), 0, .5, (0, 0, 255), 1); return g
 if __name__ == '__main__':
-    with mp.get_context('fork').Pool(2) as ex: o = ex.map(one, L)
+    o = [one(q) for q in L]
     while len(o) % cols: o.append(o[0] * 0)
     cv2.imwrite(out, np.vstack([np.hstack(o[i:i + cols]) for i in range(0, len(o), cols)]), [1, 88])
