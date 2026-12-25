@@ -5,7 +5,7 @@ def up(k,f):
     q=I[k]; r=J['lands'].get(str(q.get('i'))) if q['land'] else J['towns'].get(q['name']); return bool(r) and any(a<=f<b for a,b,*_ in r['on'])
 for f in map(int,sys.argv[4:]):
     c,_,l=(f,0,0); m=int(np.argmin(abs(P.fr-f))); q=I[j]; print('frame',f,P.day[m],'at',round(q['X'][m]),round(q['Y'][m]),'ok',q['ok'][m],'here',q['here'][m],'w',P.w[j,m],'near',P.near[j,m],'sc',round(P.sc[P.fr[m]],2),'up',up(j,f),'side',J['towns'].get(nm,{}).get('side'))
-    for e in range(8):
+    for e in range(P.ns[j]):
         b=q['B'][q['bi'][m],e]; p=(q['X'][m]+b[0],q['Y'][m]+b[1],q['X'][m]+b[2],q['Y'][m]+b[3]); H=[]
         for k,o in enumerate(I):
             if k==j or not o['on'][m] or not up(k,f): continue

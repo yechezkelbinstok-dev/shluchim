@@ -301,4 +301,5 @@ if __name__ == '__main__':
     if os.environ.get('SEED'):                                           # (an earlier plan's sides, if they serve better to begin with)
         o = json.load(open(os.environ['SEED']))['towns']; s2 = np.array([min(o.get(q['name'], {}).get('side', side[j]), S.ns[j] - 1) if not q['land'] else side[j] for j, q in enumerate(I)]); c2 = S.go(s2)[1]; print('seed', round(c2.sum(), 1))
         if c2.sum() > sc.sum(): side[:] = s2
+    side[:] = np.where(S.want >= 0, S.want, side)                        # (a side given by hand stays)
     up, sc = names.better(S, I, side, rounds, t0); S.write(I, side, up, sc)

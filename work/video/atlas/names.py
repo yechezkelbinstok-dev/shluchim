@@ -9,7 +9,7 @@ HIDE = {'Otvotsk': '1935-07-01'}                                        # not on
 THERE = {'Cairo'}                                                       # towns he only changed trains in: named while he is there all the same (Cairo, on the way back from Eretz Yisroel, August 1929)
 FIRST = {'Lubavitch', 'Liadi', 'Horodok', 'Kopust', 'Bobruisk'}         # of the towns of the same size, these come before the others
 YISROEL = set('Tzfas|Chevron|Tel Aviv|Meron|Teveria|Kever Rochel|Petach Tikva|Mikveh Yisroel|Yaffo|Rechovos|Motza|Migdal Eder|Bnei Brak|Lod|Chaifa|Akko|Shechem|Yericho|Aza|Be’er Sheva|Beis She’an|Rishon LeTzion|Beis Lechem'.split('|'))
-SET = {(2, 'Toronto'): 2, (2, 'Kever Rochel'): 5, (2, 'Motza'): 3}                                                                # (part, town): a side given by hand
+SET = {(1, 'Liadi'): 7, (1, 'Yekaterinoslav'): 5, (2, 'Riga'): 4, (2, 'Kever Rochel'): 5, (2, 'Motza'): 3}                                                                # (part, town): a side given by hand
 def clip(F):
     """a clip's share of the plan: F.P town -> [(from, to, side, look, comes slowly?, goes slowly?)] in the clip's own frames, F.PC the same for the countries, F.TS town -> [(frame, look)]"""
     import film; part = 1 if F.clip in film.PARTS[:6] else 2; p = json.load(open(f'{A}/names_plan/part{part}.json')); c = p['clips'].get(F.clip)
@@ -25,10 +25,10 @@ def clip(F):
         if R: assert F.N[int(i)][2] == r['name'], 'the list of countries has changed: plan the names again'; F.PC[int(i)] = R
 def better(S, I, side, rounds, t0):
     """the sides gone over again: another side for a name that takes the place of others, kept if the names together stand better"""
-    import time; rng = np.random.default_rng(1); up, sc = S.go(side); best = float(sc.sum()); n = len(I); T = np.nonzero(S.ns > 1)[0]; full = np.array([float((S.w[i] * (S.on[i] & S.ok[i])).sum()) / 10 for i in range(n)]); k = 0; last = 0
+    import time; rng = np.random.default_rng(1); up, sc = S.go(side); best = float(sc.sum()); n = len(I); T = np.nonzero((S.ns > 1) & (S.want < 0))[0]; full = np.array([float((S.w[i] * (S.on[i] & S.ok[i])).sum()) / 10 for i in range(n)]); k = 0; last = 0
     while k < rounds:
         k += 1; s2 = side.copy(); lost = np.maximum(0, full - sc); g = int(rng.choice(n, p=(lost + .5) / (lost + .5).sum()))
-        if rng.random() < .45 and S.ns[g] > 1: i = g
+        if rng.random() < .45 and S.ns[g] > 1 and S.want[g] < 0: i = g
         else:                                                         # (one that stands near it, and was set down before it)
             c = [j for j in T if j != g and (S.on[j] & S.on[g] & (np.abs(S.X[j] - S.X[g]) < 330) & (np.abs(S.Y[j] - S.Y[g]) < 90))[::7].any()]
             if not c: continue
