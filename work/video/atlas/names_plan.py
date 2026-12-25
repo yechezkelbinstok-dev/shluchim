@@ -225,7 +225,7 @@ def walk(rew, cin, cout, off, cut):
         c = m
         while c > 0 and cut[c]: c -= 1
         if c < m and (m + 1 == M or not cut[m + 1]):                       # (a country's name that goes over to another place: it comes there at once, not after so long)
-            for k in range(max(1, c - 8), min(c + 2, m)):
+            for k in range(max(1, m - OUT_), min(c + 2, m)):
                 if L[k] > A[m]: A[m] = L[k]; fa[m] = k
     o = np.zeros(M, np.bool_); v = A[M - 1]; s = 0; k = fa[M - 1]
     for m in range(max(1, M - OUT_), M):

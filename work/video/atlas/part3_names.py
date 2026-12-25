@@ -1,6 +1,6 @@
 # The countries' names of Part 3: python3 part3_names.py [check] -> names_plan/part3.npz, read by part3.py lands().
-# As in Parts 1 and 2 (landways.py; the owner, notes 168-202, 265, 274, 275): each name stands in the middle of what one SEES of its land, off the lakes, the captions, the date, the small maps and the towns, away from the thickest of the dots.
-# It goes over the map only while the camera moves, and never comes or goes in a still picture if it can be helped; where its land has no room for it, it is off.
+# As in Parts 1 and 2 (landways.py; the owner, notes 168-202, 265, 274, 275, 283): each name stands on the land as a town's does, near the middle of what one sees of its land in the views that stand still, off the lakes, the captions, the date, the small maps and the towns, away from the thickest of the dots.
+# It goes out and comes in at the picture's edge with its land, slides over the map as good as never, and never comes or goes in a still picture if it can be helped; where its land has no room for it, it is off.
 import os, sys, math, numpy as np, cv2; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import landways as lw
 from scipy.ndimage import uniform_filter1d
@@ -25,6 +25,7 @@ class Land:
         if ('lake', l) not in s.g: s.g['lake', l] = [([np.asarray(r, np.float32) for r in p], (*np.min(p[0], 0), *np.max(p[0], 0)), A) for A, p in s.P.w.lakes[l]]
         return s.fill([(p, b) for p, b, A in s.g['lake', l] if A * sc * sc > 260], cx, cy, sc)
 def main(check=False):
+    exec(os.environ.get('TRY', ''), vars(lw))
     import time, part3 as p3, owners as ow, multiprocessing as mp; t0 = time.time(); P = p3.Part3(); s = S_(); s.fr = np.arange(0, P.n, STEP); M = len(s.fr); cam = np.array([P.cam[f] for f in s.fr], float); sc = cam[:, 2]; K = np.arange(0, M, EACH); G = Land(P)
     zm = np.r_[0, np.abs(np.diff(np.log(sc)))] * 10; pn = np.r_[0, np.hypot(np.diff(cam[:, 0]), np.diff(cam[:, 1])) * sc[1:]] * 10; vel = np.hypot(pn, zm * 500)
     I = {}                                                             # (country, words) -> how large its land lets the name be, on each day the map changes
@@ -54,7 +55,7 @@ def main(check=False):
             if own is None: continue
             own = own & (1 - wet)
             if not own.any(): continue
-            C = lw.costs(own, 1 - dry, w, h, -w / 2)
+            C = lw.costs(own, 1 - dry, w, h, -w / 2, o in BIG)
             if C is None: continue
             for b, a in bx:
                 if a > .02: lw.block(C, *b, w + 16, h + 10, 0, 12.); lw.block(C, *b, w + 80, h + 46, 0, .5)
@@ -84,15 +85,16 @@ def main(check=False):
     for k in sorted(I, key=lambda k: -tm[k] * (3 if k[0] in ('USA', 'SUN', 'RUS', 'ISR') else 1.5 if k[0] in BIG else 1)):
         ks = [j for j in range(len(K)) if k in R[j]]
         if len(ks) < 6: continue
-        k0, k1 = ks[0], ks[-1] + 1; C = np.full((k1 - k0, lw.NY, lw.NX), 60., np.float32); has = np.zeros(k1 - k0, bool); wh = np.zeros((k1 - k0, 2))
-        for j in ks: c, w, h, own = R[j].pop(k); C[j - k0] = c; has[j - k0] = True; wh[j - k0] = w, h
+        k0, k1 = ks[0], ks[-1] + 1; C = np.full((k1 - k0, lw.NY, lw.NX), 60., np.float32); has = np.zeros(k1 - k0, bool); wh = np.zeros((k1 - k0, 2)); room = np.zeros(len(K))
+        for j in ks: c, w, h, own = R[j].pop(k); C[j - k0] = c; has[j - k0] = True; wh[j - k0] = w, h; room[j] = own.sum() / 255. * 400 / (w * h)
         for j in ks:
             for b in put.get(j, ()): lw.block(C[j - k0], *b, wh[j - k0, 0] + 18, wh[j - k0, 1] + 10, 0, 14.)
-        p, W, _ = lw.way(C, A[k0:k1], still[k0:k1].copy(), has, np.array((-1e9, -1e9))); on = p >= 0
+        E = np.stack([lw.edge(a, b, -a / 2) if a else np.zeros((lw.NY, lw.NX), bool) for a, b in wh]); m_ = wh.max(0); C = lw.calm(C, E, v[k0:k1]); C[~has] = 60.; wm = np.stack([np.interp(np.arange(M), K[k0:k1][has], wh[has][:, j]) for j in (0, 1)]); bx = np.stack([-wm[0] / 2, -wm[1] / 2, wm[0] / 2, wm[1] / 2])
+        p, W, _ = lw.way(C, A[k0:k1], still[k0:k1].copy(), has, np.array((-1e9, -1e9)), np.array((-m_[0] / 2, -m_[1] / 2, m_[0] / 2, m_[1] / 2)), np.where(room[k0:k1] > lw.ROOM, 3.2, 0.), lw.FADES); on = p >= 0
         for a, b in spans(on):
             if b - a < 12 and a + k0 > 0 and b + k0 < len(K): on[a:b] = False      # (no name up for less than four seconds)
         if not on.any(): continue
-        g = np.zeros((k1 - k0, 2)); g[on] = W[np.nonzero(on)[0], p[on]]; Gk, Ok = np.zeros((len(K), 2)), np.zeros(len(K), bool); Gk[k0:k1], Ok[k0:k1] = g, on; e = lw.even(s, K, Gk, Ok, vel); n = f'{k[0]}|{k[1]}'.replace('\n', '~'); o_['w' + n] = np.round(e[0], 2).astype(np.float32); o_['u' + n] = e[1]; rm = [I[k]['room'].get(i, 0.) for i in range(len(P.st))]; o_['r' + n] = np.array(rm, np.float32); o_['h' + n] = np.array((I[k]['w1'], I[k]['h1']), np.float32)
+        g = np.zeros((k1 - k0, 2)); g[on] = W[np.nonzero(on)[0], p[on]]; Gk, Ok = np.zeros((len(K), 2)), np.zeros(len(K), bool); Gk[k0:k1], Ok[k0:k1] = g, on; e = lw.even(s, K, Gk, Ok, vel, np.stack([sc, 0 * sc, cam[:, 0], cam[:, 1]], 1), bx); n = f'{k[0]}|{k[1]}'.replace('\n', '~'); o_['w' + n] = np.round(e[0], 2).astype(np.float32); o_['u' + n] = e[1]; rm = [I[k]['room'].get(i, 0.) for i in range(len(P.st))]; o_['r' + n] = np.array(rm, np.float32); o_['h' + n] = np.array((I[k]['w1'], I[k]['h1']), np.float32)
         for j in np.nonzero(Ok)[0]: X, Y = (Gk[j] - A[j, 2:]) * A[j, 0] + (960, 540); w, h = wh[j - k0]; put.setdefault(j, []).append((X - w / 2, Y - h / 2, X + w / 2, Y + h / 2))
         rep.append((k[1].replace('\n', ' '), 'there', round(on.sum() * .3), 'of', round(has.sum() * .3), 's; comes', int((np.diff(np.r_[0, on.astype(int)]) == 1).sum())))
     np.savez_compressed(FILE, **o_); print('\n'.join(' '.join(map(str, r)) for r in rep)); print('done', round(time.time() - t0, 1), 's', os.path.getsize(FILE) >> 10, 'KB')
