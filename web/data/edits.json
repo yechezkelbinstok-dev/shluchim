@@ -1,0 +1,4 @@
+{
+ "_about": "The owner's own edits to the cards, made in the map's edit mode (More options, Cards, \"Edit cards\") and written here by the page; never edited by hand (a change is undone by a new edit, from the page's History). Applied by web/index.html over the data in order. Each: center (its id), and person (her or his name when made) with set, or add (a person; after: whose name it follows, or first), or remove (a name), or set alone (the listing's own fields). was: what it replaced (a removed person whole, with wasAfter). source: \"The owner, edit mode\", and his own words where he gave them. undoes: the id of the edit it takes back. label: the listing, to read by. Every save is also a commit of its own.",
+ "edits": []
+}

@@ -40,6 +40,23 @@
   details.vid > summary h2 { font-size: 1.15rem; font-weight: 600; margin: 0 0 2px; }
   details.vid > summary p { margin: 0; }
   details.vid > .player { border-radius: 0 0 8px 8px; }
+  /* the add button (owner, Dec 25): a quiet line under the videos, a small form when pressed */
+  .add-open { margin: 4px 0 0; padding: 6px 2px; border: 0; background: none; color: #8ab4f8; font: 500 0.95rem system-ui, sans-serif; cursor: pointer; }
+  .add-open:hover { text-decoration: underline; }
+  form.add { display: grid; gap: 10px; margin-top: 8px; padding: 14px 16px; border-radius: 8px; background: #1c1c1c; }
+  form.add[hidden] { display: none; }
+  form.add label { display: grid; gap: 4px; color: #aaa; font-size: 0.85rem; }
+  form.add input { height: 36px; padding: 0 10px; border: 1px solid #3a3a3a; border-radius: 6px; background: #111; color: #eee; font: 1rem system-ui, sans-serif; }
+  form.add .row { display: flex; gap: 12px; align-items: center; }
+  form.add img { width: 160px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; background: #000; }
+  form.add .btns { display: flex; gap: 8px; justify-content: flex-end; }
+  form.add button { height: 34px; padding: 0 16px; border-radius: 8px; font: 600 0.9rem system-ui, sans-serif; cursor: pointer; }
+  form.add .cancel { border: 1px solid #3a3a3a; background: none; color: #ddd; }
+  form.add .go { border: 0; background: #8ab4f8; color: #111; }
+  form.add .go:disabled { opacity: .45; cursor: default; }
+  .note { margin: 6px 2px 0; color: #999; font-size: 0.85rem; }
+  .note button, .rm { padding: 0; border: 0; background: none; color: #8ab4f8; font: inherit; text-decoration: underline; cursor: pointer; }
+  .rm { display: block; margin: 6px 16px 10px auto; color: #888; font-size: 0.8rem; }
 </style>
 </head>
 <body>
@@ -58,7 +75,7 @@
     </div>
   </details>
   <details class="group">
-    <summary>Videos<span class="n">(4)</span></summary>
+    <summary>Videos<span class="n" id="vid-n">(4)</span></summary>
     <div class="inner">
     <details class="vid">
       <summary><h2>The brutal story of the gay Hamas commander</h2><p>Hasmonean historian</p></summary>
@@ -94,6 +111,15 @@
           referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
       </div>
     </details>
+    <div id="added"></div>
+    <button type="button" class="add-open">+ Add a video</button>
+    <form class="add" hidden autocomplete="off">
+      <label>YouTube link<input name="link" inputmode="url" placeholder="https://youtu.be/…"></label>
+      <div class="row" hidden><img alt=""><div style="flex:1;display:grid;gap:8px">
+        <label>Title<input name="title"></label><label>Channel<input name="by"></label></div></div>
+      <div class="btns"><button type="button" class="cancel">Cancel</button><button type="submit" class="go" disabled>Add</button></div>
+    </form>
+    <p class="note" id="add-note" hidden></p>
     </div>
   </details>
 </main>
@@ -105,6 +131,132 @@
     for (const f of d.querySelectorAll('iframe')) f.src = f.src;
     for (const x of d.querySelectorAll('audio')) x.pause();
   });
+</script>
+<script>
+  // Adding a video (owner, Dec 25: "the videos section on the website, there should be an easy add button. You just
+  // enter the YouTube link and it embeds it properly"): paste the link, YouTube gives its title and channel (both can
+  // be changed), Add. Kept in video/videos.json, written on GitHub with the owner's key (the same one the map's edit
+  // mode uses, kept in this browser), so every device has it a minute or two later; with no key, on this device only
+  // until one is set. A video taken off is marked removed in the file, not erased.
+  const REPO = 'yechezkelbinstok-dev/shluchim', FILE = 'video/videos.json', LOCAL = 'shetachim-videos', KEYK = 'shetachim-gh-key';
+  const esc = (x) => String(x).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+  const idOf = (link) => { const m = /(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/.exec(link || '') || /^([\w-]{11})$/.exec((link || '').trim()); return m ? m[1] : ''; };
+  const ghKey = () => { try { return localStorage.getItem(KEYK) || ''; } catch (e) { return ''; } };
+  let fileList = [], pending = [];
+  try { pending = JSON.parse(localStorage.getItem(LOCAL) || '[]'); } catch (e) { pending = []; }
+  const keep = () => { try { localStorage.setItem(LOCAL, JSON.stringify(pending)); } catch (e) {} };
+  // each change: {op: 'add', video} or {op: 'remove', id}, with its own key (sent once)
+  function merged() {
+    const out = new Map(fileList.filter((v) => !v.removed).map((v) => [v.id, v]));
+    for (const ch of pending) { if (ch.op === 'add') out.set(ch.video.id, ch.video); else out.delete(ch.id); }
+    return [...out.values()];
+  }
+  const STATIC = 4; // (the videos written into this page above)
+  function draw() {
+    const vs = merged();
+    document.getElementById('added').innerHTML = vs.map((v) => `<details class="vid" data-id="${esc(v.id)}"><summary><h2>${esc(v.title || 'Video')}</h2>${v.by ? `<p>${esc(v.by)}</p>` : ''}</summary>
+      <div class="player"><iframe src="https://www.youtube.com/embed/${esc(v.id)}?rel=0" title="${esc(v.title || 'Video')}" loading="lazy"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+      <button type="button" class="rm">Remove</button></details>`).join('');
+    document.getElementById('vid-n').textContent = `(${STATIC + vs.length})`;
+    note();
+  }
+  let state = '', error = '';
+  function note() {
+    const el = document.getElementById('add-note'), n = pending.length;
+    const msg = state === 'saving' ? 'Saving to the site…' : state === 'error' ? `Not saved yet: ${error}` : n && !ghKey() ? `${n} change${n === 1 ? '' : 's'} on this device only.` : '';
+    el.hidden = !msg;
+    el.innerHTML = msg ? `${esc(msg)} ${state === 'error' ? '<button type="button" data-act="retry">Try again</button>' : ''}${!ghKey() ? ' <button type="button" data-act="key">Set GitHub key</button>' : ''}` : '';
+  }
+  const b64 = (str) => { const b = new TextEncoder().encode(str); let out = ''; for (let i = 0; i < b.length; i += 0x8000) out += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(out); };
+  const unb64 = (str) => new TextDecoder().decode(Uint8Array.from(atob(str.replace(/\s/g, '')), (ch) => ch.charCodeAt(0)));
+  async function push() {
+    const k = ghKey();
+    if (!k || !pending.length) return;
+    const H = { Authorization: `Bearer ${k}`, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' };
+    const repo = await fetch(`https://api.github.com/repos/${REPO}`, { headers: H, cache: 'no-store' });
+    if (!repo.ok) throw new Error(repo.status === 401 ? 'the GitHub key is wrong or has run out' : `GitHub: ${repo.status}`);
+    const branch = (await repo.json()).default_branch;
+    for (let tries = 0; tries < 4; tries++) {
+      const got = await fetch(`https://api.github.com/repos/${REPO}/contents/${FILE}?ref=${encodeURIComponent(branch)}`, { headers: H, cache: 'no-store' });
+      if (!got.ok) throw new Error(`GitHub: ${got.status}`);
+      const j = await got.json(), doc = JSON.parse(unb64(j.content)), sent = pending.slice();
+      doc.videos = doc.videos || [];
+      for (const ch of sent) {
+        if (ch.op === 'add') { if (!doc.videos.some((v) => v.id === ch.video.id && !v.removed)) doc.videos.push(ch.video); }
+        else for (const v of doc.videos) if (v.id === ch.id && !v.removed) v.removed = ch.at;
+      }
+      const what = sent.map((ch) => (ch.op === 'add' ? `added "${ch.video.title}"` : `removed ${ch.id}`)).join('; ');
+      const res = await fetch(`https://api.github.com/repos/${REPO}/contents/${FILE}`, { method: 'PUT', headers: { ...H, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: `Videos: ${what}`, content: b64(`${JSON.stringify(doc, null, 1)}\n`), branch, sha: j.sha }) });
+      if (res.status === 409 || res.status === 422) continue;
+      if (!res.ok) throw new Error(res.status === 403 || res.status === 404 ? "the GitHub key can't write to this project" : `GitHub: ${res.status}`);
+      fileList = doc.videos;
+      pending = pending.filter((ch) => !sent.includes(ch));
+      keep();
+      return;
+    }
+    throw new Error('GitHub was busy; try again');
+  }
+  let running = null;
+  function sync() {
+    if (running || !ghKey() || !pending.length) { note(); return; }
+    state = 'saving'; note();
+    running = push().then(() => { state = ''; }, (err) => { state = 'error'; error = err.message || String(err); }).then(() => { running = null; draw(); });
+  }
+  function change(ch) { ch.at = new Date().toISOString(); pending.push(ch); keep(); draw(); sync(); }
+  fetch(`videos.json?t=${Date.now()}`, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : { videos: [] })).catch(() => ({ videos: [] })).then((doc) => {
+    fileList = doc.videos || [];
+    const ids = new Set(fileList.map((v) => v.id)), gone = new Set(fileList.filter((v) => v.removed).map((v) => v.id));
+    pending = pending.filter((ch) => (ch.op === 'add' ? !ids.has(ch.video.id) : !gone.has(ch.id))); // (the file has them now)
+    keep(); draw(); sync();
+  });
+  // the form
+  const form = document.querySelector('form.add'), opener = document.querySelector('.add-open');
+  const f = (n) => form.querySelector(`[name="${n}"]`);
+  let asked = '';
+  opener.addEventListener('click', () => { form.hidden = false; opener.hidden = true; f('link').focus(); });
+  const closeForm = () => { form.reset(); form.hidden = true; opener.hidden = false; form.querySelector('.row').hidden = true; form.querySelector('.go').disabled = true; asked = ''; };
+  form.querySelector('.cancel').addEventListener('click', closeForm);
+  f('link').addEventListener('input', () => {
+    const id = idOf(f('link').value);
+    form.querySelector('.go').disabled = !id;
+    form.querySelector('.row').hidden = !id;
+    if (!id || id === asked) return;
+    asked = id;
+    form.querySelector('img').src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+    fetch(`https://www.youtube.com/oembed?url=${encodeURIComponent(`https://youtu.be/${id}`)}&format=json`).then((r) => (r.ok ? r.json() : null)).then((o) => {
+      if (!o || asked !== id) return;
+      if (!f('title').value) f('title').value = o.title || '';
+      if (!f('by').value) f('by').value = o.author_name || '';
+    }).catch(() => {});
+  });
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const id = idOf(f('link').value);
+    if (!id) return;
+    if (merged().some((v) => v.id === id)) { closeForm(); return; }
+    change({ op: 'add', video: { id, title: f('title').value.trim() || 'Video', by: f('by').value.trim(), added: new Date().toISOString().slice(0, 10) } });
+    closeForm();
+    const d = document.querySelector(`#added details[data-id="${id}"]`); if (d) { d.open = true; d.scrollIntoView({ block: 'nearest' }); }
+  });
+  document.getElementById('added').addEventListener('click', (e) => {
+    const b = e.target.closest('.rm');
+    if (!b) return;
+    const d = b.closest('details'), t = d.querySelector('h2').textContent;
+    if (confirm(`Remove "${t}"?`)) change({ op: 'remove', id: d.dataset.id });
+  });
+  document.getElementById('add-note').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-act]');
+    if (!b) return;
+    if (b.dataset.act === 'retry') { sync(); return; }
+    const got = prompt('Paste your GitHub key here (kept on this device only):', '');
+    if (got === null) return;
+    try { if (got.trim()) localStorage.setItem(KEYK, got.trim()); } catch (err) {}
+    sync();
+  });
+  // (added videos fold away too, and stop)
+  document.getElementById('added').addEventListener('toggle', (e) => { const d = e.target; if (d.open || !d.matches || !d.matches('details.vid')) return; for (const fr of d.querySelectorAll('iframe')) fr.src = fr.src; }, true);
 </script>
 </body>
 </html>

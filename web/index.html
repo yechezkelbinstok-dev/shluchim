@@ -30,7 +30,7 @@ window.EARLY = (() => {
     }
     return files.get(url);
   };
-  ['data/geo.json', 'data/centers.geojson', 'data/shetachim.json', 'data/cities.json', 'data/outside-lo.json', 'data/roll-call.json', 'data/chinuch.json', 'data/head-ages.json'].forEach(bytes);
+  ['data/geo.json', 'data/centers.geojson', 'data/shetachim.json', 'data/cities.json', 'data/outside-lo.json', 'data/roll-call.json', 'data/chinuch.json', 'data/head-ages.json', 'data/edits.json'].forEach(bytes);
   if (document.documentElement.lang === 'he') bytes('data/he.json');
   const style = fetch('https://tiles.openfreemap.org/styles/liberty').then((r) => r.json());
   style.catch(() => {});
@@ -485,6 +485,55 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
 #card .cc-flaglink:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
 #card .cc-flaglink:hover .go { opacity: 1; transform: translateX(2px); }
 :root[dir="rtl"] #card .cc-flaglink:hover .go { transform: scaleX(-1) translateX(2px); }
+/* edit mode (owner, Dec 25): a listing's quiet "Edit" line; the edit form over the map */
+#card .cc-editbtn { display: inline-flex; align-items: center; gap: 5px; margin: 10px 0 0; padding: 0; border: 0; background: none; color: color-mix(in srgb, var(--ink) 55%, transparent);
+  font: 500 12.5px/1.3 var(--font-ui); cursor: pointer; pointer-events: auto; }
+#card .cc-editbtn .ic { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
+#card .cc-editbtn:hover { color: var(--accent); }
+#card .cc-body > .cc-editbtn { display: flex; padding-top: 9px; border-top: 1px solid var(--panel-line); width: 100%; }
+.legend-edit { color: var(--muted); }
+#edit-status { margin-top: 6px; }
+#edit-status .ed-dots { padding: 0 4px; border: 0; background: none; color: var(--muted); font: 700 14px/1 var(--font-ui); cursor: pointer; vertical-align: 1px; }
+#edit-status .ed-dots:hover { color: var(--ink); }
+#edit-status .ed-link { padding: 0; border: 0; background: none; color: var(--accent); font: inherit; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+#editor { position: fixed; inset: 0; z-index: 2000; display: grid; place-items: center; padding: 16px; background: rgba(15, 25, 30, .38); }
+#editor .ed-box { width: min(620px, 100%); max-height: calc(100dvh - 32px); overflow: auto; padding: 18px 18px 0; border-radius: 12px; background: var(--panel); color: var(--ink);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, .25); font: 14px/1.4 var(--font-ui); }
+#editor h2 { margin: 0 0 12px; font-size: 18px; }
+#editor h3 { margin: 18px 0 8px; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+#editor .ed-c { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 10px; }
+#editor .ed-c label { display: grid; gap: 3px; font-size: 12px; color: var(--muted); }
+#editor input, #editor select { min-width: 0; height: 32px; padding: 0 8px; border: 1px solid var(--panel-line); border-radius: 6px; background: var(--bg); color: var(--ink); font: 14px var(--font-ui); }
+#editor input:focus, #editor select:focus { outline: 2px solid color-mix(in srgb, var(--accent) 45%, transparent); outline-offset: 0; border-color: var(--accent); }
+#editor .ed-p { display: grid; gap: 6px; padding: 10px 0; border-top: 1px solid var(--panel-line); }
+#editor .ed-p.gone, #editor .ed-p:not(.woman) .ed-w { display: none; }
+#editor .ed-r { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+#editor .ed-r > input { flex: 1 1 120px; }
+#editor .ed-r select[name="title"] { flex: none; width: 92px; }
+#editor .ed-chk, #editor .ed-lbl { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; color: var(--muted); white-space: nowrap; }
+#editor .ed-chk input { height: auto; }
+#editor .ed-lbl select { max-width: 210px; }
+#editor .ed-grow { flex: 1 1 160px; } #editor .ed-grow input { flex: 1; width: 0; }
+#editor .ed-x { flex: none; width: 30px; height: 30px; border: 0; border-radius: 6px; background: none; color: var(--muted); font-size: 18px; cursor: pointer; }
+#editor .ed-x:hover { background: color-mix(in srgb, #c0392b 12%, transparent); color: #c0392b; }
+#editor .ed-house { flex: 1 1 200px; display: grid; gap: 4px; }
+#editor .ed-chosen { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; font-size: 13px; }
+#editor .ed-chosen button { border: 0; background: none; color: var(--muted); font-size: 16px; cursor: pointer; }
+#editor .ed-hits { display: grid; gap: 2px; }
+#editor .ed-hit { padding: 5px 8px; border: 0; border-radius: 5px; background: var(--accent-soft); color: var(--ink); font: 13px var(--font-ui); text-align: start; cursor: pointer; }
+#editor .ed-hit span { color: var(--muted); }
+#editor .ed-src { display: grid; gap: 3px; margin-top: 12px; font-size: 12px; color: var(--muted); }
+#editor .ed-hist { margin: 0; padding: 0; list-style: none; }
+#editor .ed-hist li { display: grid; gap: 2px; padding: 9px 0; border-top: 1px solid var(--panel-line); font-size: 13.5px; }
+#editor .ed-hwhen, #editor .ed-muted { color: var(--muted); font-size: 12px; }
+#editor .ed-link { justify-self: start; padding: 0; border: 0; background: none; color: var(--accent); font: 600 12.5px var(--font-ui); cursor: pointer; }
+#editor .ed-add { margin: 4px 0 0; padding: 6px 0; border: 0; background: none; color: var(--accent); font: 600 13px var(--font-ui); cursor: pointer; }
+#editor .ed-foot { position: sticky; bottom: 0; display: flex; justify-content: flex-end; gap: 8px; margin: 14px -18px 0; padding: 12px 18px; border-top: 1px solid var(--panel-line); background: var(--panel); }
+#editor .ed-foot button { height: 34px; padding: 0 16px; border-radius: 8px; font: 600 14px var(--font-ui); cursor: pointer; }
+#editor .ed-cancel { border: 1px solid var(--panel-line); background: none; color: var(--ink); }
+#editor .ed-save { border: 0; background: var(--accent); color: #fff; }
+@media (max-width: 560px) { #editor { padding: 0; } #editor .ed-box { width: 100%; max-height: 100dvh; height: 100dvh; border-radius: 0; } #editor .ed-c { grid-template-columns: 1fr; } }
+.ed-toast { position: fixed; left: 50%; top: 14px; transform: translateX(-50%); z-index: 3000; padding: 6px 12px; border-radius: 14px; background: rgba(0, 0, 0, .76); color: #fff; font: 600 13px/1.4 system-ui, sans-serif; pointer-events: none; }
 #card .cc-flaglink:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 #card .cc-parents { color: var(--muted); font-size: 12px; white-space: nowrap; pointer-events: auto; } /* (a wife's "her parents": quieter still) */
 #card .cc-countrow { align-items: center; color: var(--muted); }
@@ -789,7 +838,10 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
               <!-- the photos on the cards (head shluchim, vaads' faces, the Rebbeim's portraits) shown or not (owner, Nov 8:
                    "Make an option please to turn off pictures of head shluchim and stuff"); off, initials as before -->
               <label class="check" for="show-photos"><input type="checkbox" id="show-photos" checked> <svg class="legend-photo" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#d9dee6"/><circle cx="8" cy="6.3" r="2.4" fill="#7b8698"/><path d="M3.6 13.2c.8-2.3 2.4-3.4 4.4-3.4s3.6 1.1 4.4 3.4A7 7 0 0 1 3.6 13.2z" fill="#7b8698"/></svg> Photos</label>
+              <!-- the owner's edit mode (owner, Dec 25: "some sort of button tucked away somewhere that makes things like that editable") -->
+              <label class="check" for="edit-cards"><input type="checkbox" id="edit-cards"> <svg class="legend-edit" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3 13l.6-2.7L10.8 3.1a1.2 1.2 0 0 1 1.7 0l.4.4a1.2 1.2 0 0 1 0 1.7L5.7 12.4z M9.6 4.3l2.1 2.1" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg> Edit cards</label>
             </div>
+            <div id="edit-status" class="note" hidden></div>
           </div>
         </div>
       </details>
@@ -875,6 +927,125 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     $('#load-error').textContent = document.documentElement.lang === 'he' ? `נתוני המפה לא נטענו (${err.message}). נסו לטעון את הדף מחדש.` : `The map data didn't load (${err.message}). Reload the page to try again.`;
     return;
   }
+  // The owner's own edits (owner, Dec 25: "I actually decided I want the cards to be editable by me ... all facets of
+  // editable, also marriages, etc."): data/edits.json, the changes made in the page's edit mode (More options, Cards,
+  // "Edit cards"), each to one listing (by its id) and, where it's about a person, to one person in it (by the name they
+  // had when it was made), applied here over the data in order, before anything is drawn. Changes not yet in the file
+  // (just made, or made where no GitHub key is set) are kept in this browser and applied too, until the file has them.
+  // With a GitHub key (the owner's own, set in the page on his device, never sent anywhere but GitHub) each change is
+  // written into the file on the site's branch at once, for every device, a minute or two later.
+  let editOn = false;
+  try { editOn = localStorage.getItem('shetachim-edit') === 'on'; } catch (e) {}
+  const EDITS = (() => {
+    const REPO = 'yechezkelbinstok-dev/shluchim', FILE = 'web/data/edits.json', LOCAL = 'shetachim-edits', KEYK = 'shetachim-gh-key';
+    const ABOUT = 'The owner\'s own edits to the cards, made in the map\'s edit mode (More options, Cards, "Edit cards") and written here by the page; never edited by hand (a change is undone by a new edit, from the page\'s History). Applied by web/index.html over the data in order. Each: center (its id), and person (her or his name when made) with set, or add (a person; after: whose name it follows, or first), or remove (a name), or set alone (the listing\'s own fields). was: what it replaced (a removed person whole, with wasAfter). source: "The owner, edit mode", and his own words where he gave them. undoes: the id of the edit it takes back. label: the listing, to read by. Every save is also a commit of its own.';
+    const key = (p) => `${(p.firstName || '').trim()} ${(p.lastName || '').trim()}`;
+    let byId = null;
+    const center = (id) => {
+      if (!byId) { byId = new Map(); for (const f of centersGeo.features) for (const c of f.properties.centers || []) byId.set(String(c.id), c); }
+      return byId.get(String(id));
+    };
+    const all = () => { center(''); return byId; };
+    // (a changed name drops its Hebrew form, which was the old name's)
+    const PERSON_HE = { firstName: 'firstNameHe', nee: 'neeHe' }, CENTER_HE = { name: 'nameHe', type: 'typeHe', city: 'cityHe', why: 'whyHe' };
+    const put = (o, set, he) => { for (const [k, v] of Object.entries(set)) { if (v === null || v === '') delete o[k]; else o[k] = v; if (he[k] && !(he[k] in set)) delete o[he[k]]; } };
+    // one change; more: other lists of the same listing's people to change alike (its whole list, where some are secret)
+    function apply(e, more = []) {
+      const c = center(e.center);
+      if (!c) return { ok: false };
+      if (!e.person && !e.add && !e.remove) { put(c, e.set || {}, CENTER_HE); return { ok: true, lists: [] }; }
+      const added = e.add ? { title: '', isDirector: false, isDeceased: false, added: true, ...e.add } : null;
+      let ok = false;
+      const lists = [c.personnel || [], ...more].map((list) => {
+        if (e.remove) {
+          const i = list.findIndex((p) => key(p) === e.remove);
+          if (i < 0) return list;
+          ok = true;
+          const out = list.filter((_, j) => j !== i);
+          for (const p of out) if (p.husband === e.remove) delete p.husband;
+          return out;
+        }
+        if (added) {
+          ok = true;
+          const i = e.first ? -1 : e.after ? list.findIndex((p) => key(p) === e.after) : list.length - 1;
+          return e.first ? [added, ...list] : i < 0 ? [...list, added] : [...list.slice(0, i + 1), added, ...list.slice(i + 1)];
+        }
+        const p = list.find((q) => key(q) === e.person);
+        if (!p) return list;
+        ok = true;
+        const was = key(p);
+        put(p, e.set || {}, PERSON_HE);
+        const now = key(p);
+        if (now !== was) for (const q of list) if (q.husband === was) q.husband = now; // (a renamed husband: still hers)
+        return list;
+      });
+      c.personnel = lists[0];
+      return { ok, lists: lists.slice(1) };
+    }
+    let pending = [], done = [];
+    const keep = () => { try { localStorage.setItem(LOCAL, JSON.stringify(pending)); } catch (e) { /* not kept */ } };
+    function load(file) {
+      const fromFile = (file && file.edits) || [];
+      done = fromFile.slice();
+      try { pending = JSON.parse(localStorage.getItem(LOCAL) || '[]'); } catch (e) { pending = []; }
+      const inFile = new Set(fromFile.map((e) => e.id));
+      pending = pending.filter((e) => !inFile.has(e.id));
+      keep();
+      const missed = [...fromFile, ...pending].filter((e) => !apply(e).ok);
+      if (missed.length) console.warn(`edits.json: ${missed.length} not applied (their listing or person isn't in the data now)`, missed);
+    }
+    // writing them into the file on GitHub
+    const ghKey = () => { try { return localStorage.getItem(KEYK) || ''; } catch (e) { return ''; } };
+    const setKey = (k) => { try { if (k) localStorage.setItem(KEYK, k); else localStorage.removeItem(KEYK); } catch (e) { /* not kept */ } };
+    const b64 = (str) => { const b = new TextEncoder().encode(str); let out = ''; for (let i = 0; i < b.length; i += 0x8000) out += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(out); };
+    const unb64 = (str) => new TextDecoder().decode(Uint8Array.from(atob(str.replace(/\s/g, '')), (ch) => ch.charCodeAt(0)));
+    let state = 'idle', error = '', running = null;
+    const listeners = [];
+    const tell = () => listeners.forEach((f) => f());
+    async function push() {
+      const k = ghKey();
+      if (!k || !pending.length) return;
+      const H = { Authorization: `Bearer ${k}`, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' };
+      const repo = await fetch(`https://api.github.com/repos/${REPO}`, { headers: H, cache: 'no-store' });
+      if (!repo.ok) throw new Error(repo.status === 401 ? (HE ? 'מפתח GitHub שגוי או שפג תוקפו' : 'the GitHub key is wrong or has run out') : `GitHub: ${repo.status}`);
+      const branch = (await repo.json()).default_branch;
+      for (let tries = 0; tries < 4; tries++) {
+        const got = await fetch(`https://api.github.com/repos/${REPO}/contents/${FILE}?ref=${encodeURIComponent(branch)}`, { headers: H, cache: 'no-store' });
+        let sha, doc = { _about: ABOUT, edits: [] };
+        if (got.ok) { const j = await got.json(); sha = j.sha; doc = JSON.parse(unb64(j.content)); } else if (got.status !== 404) throw new Error(`GitHub: ${got.status}`);
+        const have = new Set((doc.edits || []).map((e) => e.id));
+        const fresh = pending.filter((e) => !have.has(e.id));
+        if (fresh.length) {
+          doc.edits = [...(doc.edits || []), ...fresh];
+          const labels = [...new Set(fresh.map((e) => e.label).filter(Boolean))];
+          const res = await fetch(`https://api.github.com/repos/${REPO}/contents/${FILE}`, {
+            method: 'PUT', headers: { ...H, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ message: `Card edits: ${labels.slice(0, 3).join('; ')}${labels.length > 3 ? ` and ${labels.length - 3} more` : ''}`, content: b64(`${JSON.stringify(doc, null, 1)}\n`), branch, ...(sha ? { sha } : {}) }),
+          });
+          if (res.status === 409 || res.status === 422) continue; // (the file changed meanwhile: read it again)
+          if (!res.ok) throw new Error(res.status === 403 || res.status === 404 ? (HE ? 'למפתח אין הרשאת כתיבה לפרויקט' : "the GitHub key can't write to this project") : `GitHub: ${res.status}`);
+        }
+        const sent = new Set([...have, ...fresh.map((e) => e.id)]);
+        done.push(...pending.filter((e) => sent.has(e.id)));
+        pending = pending.filter((e) => !sent.has(e.id));
+        keep();
+        return;
+      }
+      throw new Error(HE ? 'GitHub עסוק, נסו שוב' : 'GitHub was busy; try again');
+    }
+    function sync() {
+      if (running) return running;
+      if (!ghKey() || !pending.length) { tell(); return Promise.resolve(); }
+      state = 'saving'; error = ''; tell();
+      running = push().then(() => { state = 'idle'; }, (err) => { state = 'error'; error = err.message || String(err); })
+        .then(() => { running = null; tell(); if (state === 'idle' && pending.length) sync(); });
+      return running;
+    }
+    const add = (list) => { pending.push(...list); keep(); return sync(); };
+    return { key, center, all, apply, load, add, sync, ghKey, setKey, onChange: (f) => listeners.push(f),
+      get pending() { return pending.length; }, get list() { return [...done, ...pending]; }, isPending: (e) => pending.includes(e), get state() { return state; }, get error() { return error; } };
+  })();
+  try { EDITS.load(await get('data/edits.json').catch(() => null)); } catch (err) { console.warn('edits.json', err); }
   // A secret switch (owner, Nov 24: "Make a secret way to turn The six situation on or off"): the people marked `secret`
   // in data/extra-centers.json (the six bochurim shluchim of Yeshiva Gedolah Lubavitch Cincinnati) show only while it's
   // on. Typing "six" (or "שש") in the search box and pressing Enter switches it (a moment's "6 on" / "6 off" says which;
@@ -1003,6 +1174,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     'Hospitality Center': 'מרכז הכנסת אורחים', 'Senior Center': 'מרכז לגיל הזהב', 'Drug Rehabilitation Center': 'מרכז גמילה', "N'Shei Chabad": 'נשי חב״ד', 'Free Loan Fund': 'גמ״ח',
     'Yeshiva Camp': 'קייטנת ישיבה', 'Humanitarian Aid': 'סיוע הומניטרי', 'Hospital Visitation': 'ביקור חולים', 'Mitzvah Mobile': 'טנק מצוות', 'Yeshivah for Beginners': 'ישיבה למתחילים',
     'Kosher Store': 'חנות כשרה',
+    'Edit cards': 'עריכת כרטיסים',
   };
   const tr = (t) => (HE && HE_TEXT[t]) || t;
   // a disputed shetach's head: "Disputed — A; B; C", the word "Disputed" set in italics
@@ -4099,6 +4271,9 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
   // why it was kicked off (or is a mushroom), where we know: a fold, closed to start
   const whyFold = (c) => (c.why && (c.formerly || c.mushroom) ? `<details class="cc-why${c.formerly ? '' : ' mush'}"><summary>${c.formerly ? (HE ? 'למה סולק?' : 'Why kicked off?') : (HE ? 'למה פטרייה?' : 'Why a mushroom?')}</summary><p class="cc-wtext">${esc(HE && c.whyHe ? c.whyHe : c.why)}</p></details>` : '');
   const mushKick = (c) => `<p class="cc-kick mush">${icon('mush')}${tr('Mushroom')}${c.networkFlagship && networks().has(c.network) ? ` · ${HE ? 'המוסד המרכזי של הרשת' : 'Network flagship'}` : ''}</p>`;
+  // (edit mode: a quiet "Edit" line at the foot of each listing)
+  const PENCIL = '<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13l.6-2.7L10.8 3.1a1.2 1.2 0 0 1 1.7 0l.4.4a1.2 1.2 0 0 1 0 1.7L5.7 12.4z M9.6 4.3l2.1 2.1"/></svg>';
+  const editBtn = (c) => (editOn && c && c.id != null && EDITS.center(c.id) ? `<button type="button" class="cc-editbtn" data-edit="${esc(String(c.id))}">${PENCIL}${HE ? 'עריכה' : 'Edit'}</button>` : '');
   function dotHTML(d) {
     const n = d.centers.length, g = pieceById.get(d.piece), s = g && shetachOf(g);
     const mushy = d.centers.some((c) => c.mushroom || c.formerly), allMush = d.centers.every((c) => c.mushroom), allFormer = d.centers.every((c) => c.formerly); // (mushy: outside official Chabad)
@@ -4110,13 +4285,13 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
       const c = d.centers[0];
       return `${ccHead({ cls: c.formerly ? 'former' : c.mushroom ? 'mush' : '', t, mini, kick: c.formerly ? formerKick(c) : c.mushroom ? mushKick(c) : flag ? `<p class="cc-kick flag">${icon('star')}${capKicker(cap1)}</p>` : '', crumb: flag ? '' : crumb,
         title: esc(c.name), sub: esc([c.type, c.city].filter(Boolean).join(' · ')), act: pageChip(c) })}
-        <div class="cc-body">${(c.mushroom || c.formerly) && c.network ? netBox(c) : ''}${memorialHTML(c)}${peopleBlock(c.personnel, c.formerly ? 'var(--former-av)' : c.mushroom ? 'var(--mush-av)' : t, c.mushroom || c.formerly ? '' : photoIf(s, c.personnel))}${flag ? ctxRow(s, shetachLine(d.piece, true)) : ''}${whyFold(c)}</div>`;
+        <div class="cc-body">${(c.mushroom || c.formerly) && c.network ? netBox(c) : ''}${memorialHTML(c)}${peopleBlock(c.personnel, c.formerly ? 'var(--former-av)' : c.mushroom ? 'var(--mush-av)' : t, c.mushroom || c.formerly ? '' : photoIf(s, c.personnel))}${flag ? ctxRow(s, shetachLine(d.piece, true)) : ''}${whyFold(c)}${editBtn(c)}</div>`;
     }
     const rows = d.centers.map((c) => {
       const cap = capitalOfCenter.get(c.id);
       const tag = c.formerly ? `<span class="cc-tag former">${icon('kick')}${HE ? 'סולק ממרכז' : 'Kicked off Merkos'}</span>` : c.mushroom ? `<span class="cc-tag mush">${icon('mush')}${tr('Mushroom')}</span>` : cap && !cap.world ? `<span class="cc-tag flag">${icon('star')}${capKicker(cap)}</span>` : '';
       return `<section class="cc-row${c.formerly ? ' former' : c.mushroom ? ' mush' : ''}"><div class="cc-rtext"><h3>${esc(c.name)}</h3>${c.type ? `<p class="cc-sub">${esc(c.type)}</p>` : ''}<div class="who">${personnelHTML(c.personnel)}</div>${tag}${
-        (c.mushroom || c.formerly) && c.network ? netBox(c) : ''}${whyFold(c)}</div>${pageGo(c)}</section>`;
+        (c.mushroom || c.formerly) && c.network ? netBox(c) : ''}${whyFold(c)}${editBtn(c)}</div>${pageGo(c)}</section>`;
     }).join('');
     return `${ccHead({ cls: allFormer ? 'former' : allMush ? 'mush' : '', t, mini, crumb, title: esc(d.centers[0].city || tr('Same address')), sub: HE ? `${n} מוסדות בכתובת זו` : `${n} listings at this address` })}<div class="cc-body">${rows}</div>`;
   }
@@ -4439,7 +4614,9 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
   }
   if (window.ResizeObserver) new ResizeObserver(() => placeCard()).observe(card);
   window.addEventListener('resize', () => placeCard());
+  let shownHit = null;
   function showCard(hit, event, pin) {
+    shownHit = hit;
     if (hit.dot && hit.dot.centers.some((c) => c.id === WORLD_HQ)) { const w = capitals.find((x) => x.world); if (w) hit = { capital: w, focus: hit.focus }; }
     card.innerHTML = (hit.dot ? dotHTML(hit.dot) : hit.capital ? capitalHTML(hit.capital) : hit.city ? cityHTML(hit.city)
       : hit.shetach ? shetachCards(hit.shetach) : hit.sub ? subHTML(hit.sub)
@@ -4463,6 +4640,259 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     pinned = null;
     highlight(null);
   }
+  // The edit form (edit mode's "Edit" on a listing): the listing's name, type, city, website (and why, for one kicked
+  // off or a mushroom), and each person: title, names, position, passed away; for a woman also her maiden name, her
+  // husband (one of the men listed here), her father and his house on the map (the card's "her parents"). People can be
+  // added and removed. Save turns what changed into edits (EDITS above), applies them at once and sends them on.
+  const TITLES = ['Rabbi', 'Mr.', 'Dr.', 'Mrs.', 'Ms.', 'Miss', 'Rebbetzin'];
+  const EL = HE
+    ? { head: 'עריכת מוסד', name: 'שם', type: 'סוג', city: 'עיר', website: 'אתר', why: 'למה סולק', people: 'אנשים', first: 'שם פרטי', last: 'שם משפחה', position: 'תפקיד', passed: 'נפטר/ה', nee: 'שם נעורים', husband: 'בעלה', none: 'אין', notHere: 'לא ברשימה כאן', father: 'אביה', house: 'המוסד של אביה (חיפוש)', remove: 'הסרה', add: '+ הוספת אדם', cancel: 'ביטול', save: 'שמירה', nothing: 'לא שונה דבר', source: 'מקור (לא חובה)', sourceHint: 'למשל: אני מכיר אותם', history: 'היסטוריה', undo: 'ביטול השינוי', undone: 'בוטל', noHistory: 'אין עדיין שינויים', close: 'סגירה' }
+    : { head: 'Edit listing', name: 'Name', type: 'Type', city: 'City', website: 'Website', why: 'Why kicked off', people: 'People', first: 'First name', last: 'Last name', position: 'Position', passed: 'Passed away', nee: 'Maiden name', husband: 'Husband', none: 'none', notHere: 'not listed here', father: 'Her father', house: "Her father's house (search)", remove: 'Remove', add: '+ Add a person', cancel: 'Cancel', save: 'Save', nothing: 'Nothing changed', source: 'Source (optional)', sourceHint: 'e.g. I know them', history: 'History', undo: 'Undo', undone: 'undone', noHistory: 'No changes yet', close: 'Close' };
+  let editor = null;
+  const secretListOf = (c) => { const h = secretHolders.find(([x]) => x === c); return h || null; };
+  function toast(text) {
+    const n = document.createElement('div');
+    n.className = 'ed-toast'; n.textContent = text; n.setAttribute('role', 'status');
+    document.body.appendChild(n); setTimeout(() => n.remove(), 2600);
+  }
+  function openEditor(id) {
+    const c = EDITS.center(id);
+    if (!c) return;
+    closeEditor();
+    const isWoman = (t) => FEMALE.test((t || '').trim());
+    let uid = 0;
+    const rowHTML = (p) => {
+      const t = (p.title || '').trim(), titles = TITLES.includes(t) || !t ? TITLES : [t, ...TITLES];
+      return `<div class="ed-p${isWoman(t) ? ' woman' : ''}" data-row="${++uid}"${p.isNew ? ' data-new="1"' : ` data-k="${esc(EDITS.key(p))}"`}>
+        <div class="ed-r"><select name="title" aria-label="Title">${titles.map((x) => `<option${x === t || (!t && x === 'Rabbi') ? ' selected' : ''}>${esc(x)}</option>`).join('')}</select>
+          <input name="firstName" placeholder="${EL.first}" value="${esc(p.firstName || '')}"><input name="lastName" placeholder="${EL.last}" value="${esc(p.lastName || '')}">
+          <button type="button" class="ed-x" title="${EL.remove}" aria-label="${EL.remove}">×</button></div>
+        <div class="ed-r"><input name="position" placeholder="${EL.position}" value="${esc(p.position || '')}">
+          <label class="ed-chk"><input type="checkbox" name="isDeceased"${p.isDeceased ? ' checked' : ''}> ${EL.passed}</label></div>
+        <div class="ed-r ed-w"><label class="ed-lbl ed-grow">${HE ? 'לבית' : 'née'} <input name="nee" placeholder="${EL.nee}" value="${esc(p.nee || '')}"></label>
+          <label class="ed-lbl">${EL.husband} <select name="husband" data-was="${esc(p.husband || '')}"></select></label></div>
+        <div class="ed-r ed-w"><label class="ed-lbl ed-grow">${HE ? 'אביה' : 'father'} <input name="father" placeholder="${EL.father}" value="${esc(p.father || '')}"></label>
+          <span class="ed-house" data-at="${esc(p.parentsAt || '')}"></span></div>
+      </div>`;
+    };
+    const wrap = document.createElement('div');
+    wrap.id = 'editor';
+    wrap.innerHTML = `<form class="ed-box" autocomplete="off"><h2>${EL.head}</h2>
+      <div class="ed-c"><label>${EL.name}<input name="c-name" value="${esc(c.name || '')}"></label>
+        <label>${EL.type}<input name="c-type" value="${esc(c.type || '')}"></label>
+        <label>${EL.city}<input name="c-city" value="${esc(c.city || '')}"></label>
+        <label>${EL.website}<input name="c-website" inputmode="url" value="${esc(c.website || '')}"></label>
+        ${c.mushroom || c.formerly ? `<label>${EL.why}<input name="c-why" value="${esc(c.why || '')}"></label>` : ''}</div>
+      <h3>${EL.people}</h3><div class="ed-people">${(c.personnel || []).map(rowHTML).join('')}</div>
+      <button type="button" class="ed-add">${EL.add}</button>
+      <label class="ed-src">${EL.source}<input name="source" placeholder="${EL.sourceHint}"></label>
+      <div class="ed-foot"><button type="button" class="ed-cancel">${EL.cancel}</button><button type="submit" class="ed-save">${EL.save}</button></div></form>`;
+    document.body.appendChild(wrap);
+    editor = wrap;
+    const form = wrap.querySelector('form'), list = wrap.querySelector('.ed-people');
+    const rows = () => [...list.querySelectorAll('.ed-p:not(.gone)')];
+    const val = (r, n) => r.querySelector(`[name="${n}"]`);
+    const rowKey = (r) => `${val(r, 'firstName').value.trim()} ${val(r, 'lastName').value.trim()}`;
+    // the husbands to pick from: the men in the form now (by row, so a renamed or new man is still himself)
+    function husbands() {
+      const men = rows().filter((r) => !r.classList.contains('woman'));
+      for (const r of rows().filter((x) => x.classList.contains('woman'))) {
+        const sel = val(r, 'husband'), cur = sel.dataset.pick !== undefined ? sel.dataset.pick : (() => {
+          const was = sel.dataset.was; if (!was) return '';
+          const m = men.find((x) => x.dataset.k === was); return m ? `row:${m.dataset.row}` : `keep:${was}`;
+        })();
+        const keepOpt = cur.startsWith('keep:') ? `<option value="${esc(cur)}">${esc(cur.slice(5))} (${EL.notHere})</option>` : '';
+        sel.innerHTML = `<option value="">${EL.none}</option>${keepOpt}${men.filter((m) => rowKey(m).trim()).map((m) => `<option value="row:${m.dataset.row}">${esc(rowKey(m))}</option>`).join('')}`;
+        sel.value = cur; if (sel.value !== cur) sel.value = '';
+        sel.dataset.pick = sel.value;
+      }
+    }
+    // her father's house: the one chosen, or a search box (a house's name, city or someone listed there)
+    function house(span) {
+      const at = span.dataset.at, h = at && EDITS.center(at);
+      span.innerHTML = h ? `<span class="ed-chosen">${esc([h.name, h.city].filter(Boolean).join(' · '))}<button type="button" class="ed-unhouse" aria-label="${EL.remove}">×</button></span>`
+        : `<input class="ed-hq" placeholder="${EL.house}"><span class="ed-hits"></span>`;
+    }
+    wrap.querySelectorAll('.ed-house').forEach(house);
+    husbands();
+    const fold = (x) => x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    wrap.addEventListener('input', (e) => {
+      if (e.target.matches('.ed-hq')) {
+        const words = fold(e.target.value).split(/\s+/).filter(Boolean), out = [];
+        if (words.join('').length >= 2) for (const h of EDITS.all().values()) {
+          const text = fold(`${h.name || ''} ${h.city || ''} ${(h.personnel || []).map(EDITS.key).join(' ')}`);
+          if (words.every((w) => text.includes(w))) { out.push(h); if (out.length >= 6) break; }
+        }
+        e.target.nextElementSibling.innerHTML = out.map((h) => { const m = (h.personnel || []).find((q) => !FEMALE.test((q.title || '').trim()) && !q.isDeceased);
+          return `<button type="button" class="ed-hit" data-id="${esc(String(h.id))}">${esc([h.name, h.city].filter(Boolean).join(' · '))}${m ? ` <span>${esc(EDITS.key(m))}</span>` : ''}</button>`; }).join('');
+        return;
+      }
+      if (e.target.matches('[name="firstName"], [name="lastName"]')) husbands();
+      if (e.target.matches('[name="husband"]')) e.target.dataset.pick = e.target.value;
+    });
+    wrap.addEventListener('change', (e) => {
+      if (e.target.matches('[name="title"]')) { e.target.closest('.ed-p').classList.toggle('woman', isWoman(e.target.value)); husbands(); }
+      if (e.target.matches('[name="husband"]')) e.target.dataset.pick = e.target.value;
+    });
+    wrap.addEventListener('click', (e) => {
+      if (e.target === wrap || e.target.closest('.ed-cancel')) { closeEditor(); return; }
+      const hit = e.target.closest('.ed-hit');
+      if (hit) { const span = hit.closest('.ed-house'); span.dataset.at = hit.dataset.id; house(span); return; }
+      if (e.target.closest('.ed-unhouse')) { const span = e.target.closest('.ed-house'); span.dataset.at = ''; house(span); span.querySelector('input').focus(); return; }
+      const x = e.target.closest('.ed-x');
+      if (x) { const r = x.closest('.ed-p'); if (r.dataset.new) r.remove(); else r.classList.add('gone'); husbands(); return; }
+      if (e.target.closest('.ed-add')) {
+        list.insertAdjacentHTML('beforeend', rowHTML({ isNew: true, title: 'Rabbi', lastName: (c.personnel || []).length ? '' : '' }));
+        const r = list.lastElementChild; r.querySelector('.ed-house') && house(r.querySelector('.ed-house'));
+        husbands(); val(r, 'firstName').focus(); return;
+      }
+    });
+    wrap.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeEditor(); });
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const edits = [], label = [c.name, c.city].filter(Boolean).join(' · ');
+      const norm = (v) => (v == null ? '' : String(v).trim());
+      // the listing's own fields
+      const cset = {};
+      for (const f of ['name', 'type', 'city', 'website', 'why']) { const el = form.querySelector(`[name="c-${f}"]`); if (el && norm(el.value) !== norm(c[f])) cset[f] = norm(el.value) || null; }
+      if (Object.keys(cset).length) edits.push({ center: String(c.id), set: cset, was: Object.fromEntries(Object.keys(cset).map((k) => [k, c[k] == null || c[k] === '' ? null : c[k]])) });
+      // each person: what changed (a husband by the name he'll have after this save)
+      const finalKey = new Map(rows().map((r) => [r.dataset.row, rowKey(r)]));
+      const renamed = new Map(rows().filter((r) => r.dataset.k).map((r) => [r.dataset.k, rowKey(r)]));
+      const fieldsOf = (r) => {
+        const woman = r.classList.contains('woman'), hv = woman ? val(r, 'husband').value : '';
+        const house = r.querySelector('.ed-house');
+        return { title: val(r, 'title').value, firstName: norm(val(r, 'firstName').value), lastName: norm(val(r, 'lastName').value), position: norm(val(r, 'position').value),
+          isDeceased: val(r, 'isDeceased').checked, nee: woman ? norm(val(r, 'nee').value) : '', husband: hv.startsWith('row:') ? finalKey.get(hv.slice(4)) : hv.startsWith('keep:') ? hv.slice(5) : '',
+          father: woman ? norm(val(r, 'father').value) : '', parentsAt: woman && house ? house.dataset.at || '' : '' };
+      };
+      const people = c.personnel || [];
+      for (const r of rows().filter((x) => x.dataset.k)) {
+        const p = people.find((q) => EDITS.key(q) === r.dataset.k);
+        if (!p) continue;
+        const now = fieldsOf(r), set = {};
+        const before = { ...p, husband: p.husband ? renamed.get(p.husband) || p.husband : '' };
+        for (const [k, v] of Object.entries(now)) {
+          if (k === 'isDeceased') { if (!!before.isDeceased !== v) set[k] = v; } else if (norm(before[k]) !== v) set[k] = v || null;
+        }
+        if (Object.keys(set).length) edits.push({ center: String(c.id), person: r.dataset.k, set, ...(rowKey(r) !== r.dataset.k ? { renamedTo: rowKey(r) } : {}), was: Object.fromEntries(Object.keys(set).map((k) => [k, k === 'isDeceased' ? !!p.isDeceased : p[k] == null || p[k] === '' ? null : p[k]])) });
+      }
+      // new people, each after the one above it in the form
+      let prev = null;
+      for (const r of rows()) {
+        if (r.dataset.new) {
+          const f = fieldsOf(r);
+          if (!f.firstName && !f.lastName) continue;
+          const addp = { title: f.title, firstName: f.firstName, lastName: f.lastName };
+          for (const k of ['position', 'nee', 'husband', 'father', 'parentsAt']) if (f[k]) addp[k] = f[k];
+          if (f.isDeceased) addp.isDeceased = true;
+          edits.push({ center: String(c.id), add: addp, ...(prev ? { after: prev } : { first: true }) });
+        }
+        prev = rowKey(r);
+      }
+      for (const r of list.querySelectorAll('.ed-p.gone')) {
+        if (!r.dataset.k) continue;
+        const i = people.findIndex((q) => EDITS.key(q) === r.dataset.k);
+        if (i >= 0) edits.push({ center: String(c.id), remove: r.dataset.k, was: JSON.parse(JSON.stringify(people[i])), ...(i ? { wasAfter: EDITS.key(people[i - 1]) } : {}) });
+      }
+      if (!edits.length) { toast(EL.nothing); closeEditor(); return; }
+      const at = new Date().toISOString();
+      const said = norm(form.querySelector('[name="source"]').value);
+      closeEditor();
+      commitEdits(edits, label, `The owner, edit mode${said ? `: ${said}` : ''}`);
+    });
+    setTimeout(() => { const f = form.querySelector('input'); if (f && !phone()) f.focus(); }, 0);
+  }
+  function closeEditor() { if (editor) { editor.remove(); editor = null; } }
+  // edits made (a save, or an undo): stamped, applied at once, the card shown again, sent on
+  function commitEdits(edits, label, source, extra = {}) {
+    const at = new Date().toISOString();
+    edits.forEach((x, i) => { x.id = `${Date.now().toString(36)}-${i}-${Math.random().toString(36).slice(2, 7)}`; x.at = at; x.label = x.label || label; x.source = source; Object.assign(x, extra); });
+    for (const x of edits) {
+      const c = EDITS.center(x.center), sec = c && secretListOf(c);
+      const r = EDITS.apply(x, sec ? [sec[1]] : []);
+      if (sec && r.lists && r.lists[0]) sec[1] = r.lists[0];
+    }
+    searchIndex = null; // (the search finds the new names)
+    if (shownHit && !card.hidden) showCard(shownHit, lastPoint, card.classList.contains('pinned'));
+    EDITS.add(edits);
+    toast(EDITS.ghKey() ? (HE ? 'נשמר' : 'Saved') : (HE ? 'נשמר במכשיר הזה בלבד' : 'Saved on this device only'));
+  }
+  // The history (owner, Dec 25: "would you keep a proper history in case I screw something up"): every edit, newest
+  // first, what it changed from and to, and Undo, which adds an edit putting back what it replaced (nothing is erased)
+  const FIELD = { title: 'title', firstName: 'first name', lastName: 'last name', position: 'position', isDeceased: 'passed away', nee: 'née', husband: 'husband', father: 'father', parentsAt: "father's house", name: 'name', type: 'type', city: 'city', website: 'website', why: 'why' };
+  const shown = (k, v) => (v === null || v === undefined || v === '' ? '—' : k === 'parentsAt' ? ((EDITS.center(v) || {}).name || v) : typeof v === 'boolean' ? (v ? 'yes' : 'no') : String(v));
+  const describe = (e) => (e.remove ? `${HE ? 'הוסר' : 'Removed'} ${e.remove}`
+    : e.add ? `${HE ? 'נוסף' : 'Added'} ${EDITS.key(e.add)}`
+    : `${e.person ? `${e.person}: ` : ''}${Object.keys(e.set || {}).map((k) => `${FIELD[k] || k} ${e.was ? `${shown(k, e.was[k])} → ` : ''}${shown(k, e.set[k])}`).join(', ')}`);
+  function undoOf(e) {
+    if (e.add) return { center: e.center, remove: EDITS.key(e.add) };
+    if (e.remove) return e.was ? { center: e.center, add: e.was, ...(e.wasAfter ? { after: e.wasAfter } : { first: true }) } : null;
+    if (!e.was) return null;
+    const person = e.renamedTo || e.person; // (a renamed person by the name the edit gave)
+    return { center: e.center, ...(person ? { person } : {}), set: e.was };
+  }
+  function openHistory() {
+    closeEditor();
+    const all = EDITS.list, undone = new Set(all.map((e) => e.undoes).filter(Boolean));
+    const wrap = document.createElement('div');
+    wrap.id = 'editor';
+    wrap.innerHTML = `<div class="ed-box"><h2>${EL.history}</h2>${all.length ? `<ol class="ed-hist">${all.slice().reverse().map((e) => `<li data-id="${esc(e.id)}">
+        <div class="ed-hwhen">${esc(new Date(e.at).toLocaleString())} · ${esc(e.label || '')}${EDITS.isPending(e) ? ` · <i>${HE ? 'במכשיר הזה' : 'on this device'}</i>` : ''}</div>
+        <div>${esc(describe(e))}${e.undoes ? ` <span class="ed-muted">(${HE ? 'ביטול' : 'undo'})</span>` : ''}</div>
+        ${e.source && e.source !== 'The owner, edit mode' ? `<div class="ed-muted">${esc(e.source)}</div>` : ''}
+        ${undone.has(e.id) ? `<div class="ed-muted">${EL.undone}</div>` : !e.undoes && undoOf(e) ? `<button type="button" class="ed-link ed-undo">${EL.undo}</button>` : ''}</li>`).join('')}</ol>` : `<p class="ed-muted">${EL.noHistory}</p>`}
+      <div class="ed-foot"><button type="button" class="ed-cancel">${EL.close}</button></div></div>`;
+    document.body.appendChild(wrap);
+    editor = wrap;
+    wrap.addEventListener('click', (ev) => {
+      if (ev.target === wrap || ev.target.closest('.ed-cancel')) { closeEditor(); return; }
+      const u = ev.target.closest('.ed-undo');
+      if (!u) return;
+      const e = all.find((x) => x.id === u.closest('li').dataset.id), back = e && undoOf(e);
+      if (!back) return;
+      closeEditor();
+      commitEdits([back], e.label, 'The owner, edit mode (undo)', { undoes: e.id });
+    });
+  }
+  // the switch, and what's saved where, under it
+  $('#edit-cards').checked = editOn;
+  function editStatus() {
+    const el = $('#edit-status');
+    el.hidden = !editOn;
+    if (!editOn) return;
+    const n = EDITS.pending, k = EDITS.ghKey();
+    const msg = EDITS.state === 'saving' ? (HE ? 'שומר באתר…' : 'Saving to the site…')
+      : EDITS.state === 'error' ? `${HE ? 'לא נשמר עדיין' : 'Not saved yet'}: ${EDITS.error}`
+      : !k ? (n ? (HE ? `${n} שינויים במכשיר הזה בלבד` : `${n} change${n === 1 ? '' : 's'} on this device only`) : (HE ? 'שינויים יישמרו במכשיר הזה בלבד, עד שיוגדר מפתח GitHub' : 'Changes stay on this device until a GitHub key is set'))
+      : n ? (HE ? `${n} שינויים ממתינים` : `${n} change${n === 1 ? '' : 's'} waiting`) : (HE ? 'הכול שמור באתר' : 'All changes saved to the site');
+    // (History and the key tucked behind a quiet ⋯: owner, Dec 25, "I don't want that to be cluttering up the edit
+    // mode"; only setting the key the first time, and Try again, stay out)
+    const keyBtn = `<button type="button" class="ed-link" data-act="key">${k ? (HE ? 'מפתח GitHub' : 'GitHub key') : (HE ? 'הגדרת מפתח GitHub' : 'Set GitHub key')}</button>`;
+    el.innerHTML = `<span>${esc(msg)}</span> ${EDITS.state === 'error' ? `<button type="button" class="ed-link" data-act="retry">${HE ? 'נסו שוב' : 'Try again'}</button> ` : ''}${k ? '' : keyBtn}<button type="button" class="ed-dots" data-act="more" aria-label="${HE ? 'עוד' : 'More'}" aria-expanded="false">⋯</button><span class="ed-tucked" hidden><button type="button" class="ed-link" data-act="history">${EL.history}</button>${k ? ` · ${keyBtn}` : ''}</span>`;
+  }
+  EDITS.onChange(editStatus);
+  editStatus();
+  $('#edit-status').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-act]');
+    if (!b) return;
+    if (b.dataset.act === 'retry') { EDITS.sync(); return; }
+    if (b.dataset.act === 'more') { const t = $('#edit-status .ed-tucked'); t.hidden = !t.hidden; b.setAttribute('aria-expanded', String(!t.hidden)); return; }
+    if (b.dataset.act === 'history') { openHistory(); return; }
+    const had = EDITS.ghKey();
+    const got = prompt(had ? (HE ? 'מפתח GitHub (ריק כדי להסיר אותו מהמכשיר הזה):' : 'GitHub key (leave empty to remove it from this device):') : (HE ? 'הדביקו כאן את מפתח GitHub שלכם (נשמר רק במכשיר הזה):' : 'Paste your GitHub key here (kept on this device only):'), '');
+    if (got === null) return;
+    EDITS.setKey(got.trim());
+    editStatus();
+    EDITS.sync();
+  });
+  $('#edit-cards').addEventListener('change', (e) => {
+    editOn = e.target.checked;
+    try { localStorage.setItem('shetachim-edit', editOn ? 'on' : 'off'); } catch (err) { /* not remembered */ }
+    editStatus();
+    if (shownHit && !card.hidden) showCard(shownHit, lastPoint, card.classList.contains('pinned'));
+  });
+  if (EDITS.pending) EDITS.sync();
   card.addEventListener('click', (e) => {
     if (e.target.closest('.close')) { hideCard(); return; }
     const ns = e.target.closest('.net-show');
@@ -4473,6 +4903,8 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
       if (box && !box.checked) { box.checked = true; box.dispatchEvent(new Event('change')); }
     }
     if (go) { e.preventDefault(); const d = dotOfCenter.get(go.dataset.center); if (d) goToHit({ kind: 'center', d, c: d.centers.find((x) => x.id === go.dataset.center) }); return; }
+    const ed = e.target.closest('.cc-editbtn');
+    if (ed) { openEditor(ed.dataset.edit); return; }
     const z = e.target.closest('.zoomto');
     if (z) {
       hideCard();

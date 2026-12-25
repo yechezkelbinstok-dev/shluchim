@@ -109,6 +109,44 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
 
 **No deploy checks after research pushes (owner, Dec 8: "I don't want you to be checking every time now. Page deploying ... I don't want that to become a new step of the research").** Push and report; don't poll GitHub Actions or Pages.
 
+## ▶ Dec 25 (later): the owner's edit mode; videos "+ Add"; parents link; flagship link; El Paso; many maiden names (LIVE)
+
+- **Edit mode (owner: "I want the cards to be editable by me ... all facets of editable, also marriages").** More options →
+  Cards → "Edit cards" (remembered per browser). Each listing's card then has a quiet "Edit" line at its foot; it opens a
+  form: name, type, city, website (and "why" for a mushroom/kicked-off house), and each person: title, names, position,
+  passed away; a woman also née, husband (one of the men listed there), father, father's house (search). Add/remove people.
+  An optional "Source" line; every edit carries `source` "The owner, edit mode[: his words]" and `was` (the old values).
+  **Data:** `web/data/edits.json`, written by the page only (never by hand; an edit is taken back by a new one with
+  `undoes`). The page applies it over centers.geojson at load, before anything is drawn (EDITS in web/index.html), keyed
+  by center id and the person's "First Last" at the time. Edits not yet in the file wait in localStorage
+  (`shetachim-edits`) and are applied too. **Saving for everyone:** a GitHub fine-grained key the owner enters in the page
+  on each device (localStorage `shetachim-gh-key`; never in chat), Contents read/write on this repo; the page reads the
+  default branch and PUTs the file through the contents API (one commit per save, "Card edits: <listing>"). History and
+  Undo are tucked behind the "⋯" on the status line (owner: "I don't want that to be cluttering up the edit mode").
+  **Before pushing, always fetch and merge: his edits land on the branch as their own commits.** When folding his
+  maiden names into data/maiden-names.json later, cite them as his edit (source field).
+  Tested with a stand-in GitHub (scratchpad edit/t.mjs): save, file write, reload, history, undo.
+- **Videos "+ Add a video" (video/index.html):** paste a YouTube link (watch, youtu.be, shorts, live, embed); YouTube's
+  oEmbed fills title and channel (CORS allowed for the site); Add embeds it. Kept in `video/videos.json` with the same key
+  ("Videos: added …" commits); Remove marks `removed`, never erases. Shown after the four written into the page.
+- **"her parents ›":** maiden-names.json `fatherCenter` (5 set where certain: Feldman, Lazar, Shlomo Shmuel Fleishman,
+  Gershon Mendel Garelik, Sholom DovBer Kalmanson); build-data puts `father`/`parentsAt` on her; the link flies to his
+  house (turning Mushrooms / Kicked off on first if his house is one).
+- **Shetach card → flagship:** the flagship's name is a quiet link (`.cc-flaglink`, not `.cc-go`, which is the round
+  link buttons' class) that flies to it and opens its card. Flagship stars: a flagship's dot is hidden under its star
+  (dot feature `cap`). Cards stay on the map (placeCard + ResizeObserver).
+- **El Paso sub-shetach** (Texas; El Paso County; head Yisroel Greenberg). build-sub.mjs needs `.cache/us-counties-*.geojson`
+  (made here from the Census county file) and `npm ci`; the LA hoods S3 file is 403 here, so it was run for Texas only
+  and the El Paso features spliced into web/data/sub.json (all else byte-identical).
+- **Why kicked off:** a small grey "Why kicked off?" line at the card's foot (Niagara: "Shtuppery").
+- **Maiden names (the owner, Dec 25):** Alberta (Hendel — the owner later wrote "Mendel, not Hendel"; unclear, left as
+  Hendel —, Benjaminson), El Paso (Garelik, Lustig), Mexico City (Levin), Baltimore (Levin), Beverlywood (Cunin), Western
+  London (Rosler), Cincinnati (Kalmanson, Schusterman, Weiss), Michigan (Korf), Hannover (Greenberg), Sarcelles (Blanc),
+  Bastille (Glitsenstein), Neuilly (Azimov), Mada Montreal (Hendel, Cohen, Chazan), Melling / Cote St. Luc (Gurary),
+  Beth Chabad Cote S. Luc (Sternberg, Pinson, Raskin, Freundlich). Rivkah Groner (Gordon) added by her husband at Beis
+  Chabad Ohel Devorah. Rabbi Chaim Tzvi Groner's birthday 10 Cheshvan 5719.
+- **Open:** a simple password screen for the site (owner: "Definitely not a login ... Maybe just a simple thing").
+
 ## ▶ Dec 25: the cards' button goes to the house's own website; Brooklyn maiden names (LIVE)
 
 - **Own websites (owner: "I want to add a button that goes straight to that Chabad House website ... maybe instead of
