@@ -1,5 +1,5 @@
 {
- "_about": "Shluchos' maiden names, shown on the map as \"née X\" (Hebrew \"לבית X\") after the name. Owner, Dec 22: \"do the maiden name pilot on the head shluchim's wives\", then, about the others found on the way: \"why didn't you just put them in? ... All data is good data.\" The first entries (with shetach) are head shluchim's wives; the rest (with city) are every other couple on the map found in the same Chabadpedia articles: a shliach's own marriage line, or a father's list of sons-in-law and daughters. scripts/build-data.mjs marks the wife (exact first and last name as listed) at every center where she and her husband (exact name) are both listed, and warns if none. nee is the English spelling (the map's own spelling of that surname where it has one), neeHe the Hebrew as the source writes it; source is the article (Chabadpedia is chabadpedia.co.il unless it says English, chabadpedia.com). Only matches where the article names this man's city or country are in (HANDOFF.md). Then (owner: \"If chabad org doesn't list it then add the wife why wouldn't you!!!\"): an entry with `add` is a wife chabad.org doesn't list; the build puts her in right after her husband at the centers named by id (firstNameHe is her name as the article spells it). A plain entry with `centers` marks her at those centers, where she's listed without him. Then (Dec 23, owner: \"start doing more maiden name research ... Just from like COL Live and stuff like that\"): entries whose source is Anash.org (2019-2024) or COLlive (2008 to now) come from their L'Chaim and wedding announcements: the groom's first and last name and the kallah's first name all match a couple on the map, and the kallah's surname is the title's. Kept only where her or his hometown agrees with the place, or the house (or his start there) is after the wedding, or no other man of his name on the map or groom of his name in those posts could be meant; same-named older couples found in the founding-year records were left out (HANDOFF.md). from (Dec 25, the owner's own entries): where her family is from, as he gives it; not shown on the map (owner: \"Actually, I'm not sure if I want it or not\").",
+ "_about": "Shluchos' maiden names, shown on the map as \"née X\" (Hebrew \"לבית X\") after the name. Owner, Dec 22: \"do the maiden name pilot on the head shluchim's wives\", then, about the others found on the way: \"why didn't you just put them in? ... All data is good data.\" The first entries (with shetach) are head shluchim's wives; the rest (with city) are every other couple on the map found in the same Chabadpedia articles: a shliach's own marriage line, or a father's list of sons-in-law and daughters. scripts/build-data.mjs marks the wife (exact first and last name as listed) at every center where she and her husband (exact name) are both listed, and warns if none. nee is the English spelling (the map's own spelling of that surname where it has one), neeHe the Hebrew as the source writes it; source is the article (Chabadpedia is chabadpedia.co.il unless it says English, chabadpedia.com). Only matches where the article names this man's city or country are in (HANDOFF.md). Then (owner: \"If chabad org doesn't list it then add the wife why wouldn't you!!!\"): an entry with `add` is a wife chabad.org doesn't list; the build puts her in right after her husband at the centers named by id (firstNameHe is her name as the article spells it). A plain entry with `centers` marks her at those centers, where she's listed without him. Then (Dec 23, owner: \"start doing more maiden name research ... Just from like COL Live and stuff like that\"): entries whose source is Anash.org (2019-2024) or COLlive (2008 to now) come from their L'Chaim and wedding announcements: the groom's first and last name and the kallah's first name all match a couple on the map, and the kallah's surname is the title's. Kept only where her or his hometown agrees with the place, or the house (or his start there) is after the wedding, or no other man of his name on the map or groom of his name in those posts could be meant; same-named older couples found in the founding-year records were left out (HANDOFF.md). from (Dec 25, the owner's own entries): where her family is from, as he gives it; not shown on the map (owner: \"Actually, I'm not sure if I want it or not\"). fatherCenter (Dec 25): the center where her father is on the map, for the card's \"her parents\" link to his house (owner: \"maybe there's a way to see the person's parents if they're on a map, like some sort of link\"; then \"I think actually should become a thing\"); set only where the match is certain.",
  "wives": [
   {
    "shetach": "texas",
@@ -42,6 +42,7 @@
    "nee": "Feldman",
    "neeHe": "פלדמן",
    "father": "Rabbi Pinchus Feldman of Sydney",
+   "fatherCenter": "117752",
    "source": "Chabadpedia, לוי שם טוב"
   },
   {
@@ -112,6 +113,7 @@
    "nee": "Lazar",
    "neeHe": "לאזאר",
    "father": "Rabbi Moshe Lazar of Milan",
+   "fatherCenter": "117862",
    "source": "Chabadpedia, ברוך אוברלנדר"
   },
   {
@@ -246,6 +248,7 @@
    "nee": "Fleishman",
    "neeHe": "פליישמן",
    "father": "Rabbi Shlomo Shmuel Fleishman",
+   "fatherCenter": "119208",
    "source": "Chabadpedia, יהושע קמינצקי"
   },
   {
@@ -6263,6 +6266,7 @@
    "nee": "Garelik",
    "neeHe": "גרליק",
    "father": "Rabbi Gershon Mendel Garelik",
+   "fatherCenter": "117862",
    "centers": [
     "117729",
     "119660"

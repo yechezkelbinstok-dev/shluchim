@@ -1524,7 +1524,9 @@ async function main() {
         if (!c.personnel || !(m.add || !m.centers ? c.personnel.some((p) => key(p) === m.husband) : m.centers.includes(c.id))) continue;
         // (and whose wife she is, where he's listed there too)
         const his = c.personnel.some((p) => key(p) === m.husband) ? { husband: m.husband } : {};
-        c.personnel = c.personnel.map((p) => (key(p) === m.wife ? (hits++, { ...p, nee: m.nee, neeHe: m.neeHe, ...his }) : p));
+        // (her father's house, where he's on the map: the card's "her parents" link to it; owner, Dec 25)
+        const parents = m.fatherCenter ? { father: m.father, parentsAt: m.fatherCenter } : {};
+        c.personnel = c.personnel.map((p) => (key(p) === m.wife ? (hits++, { ...p, nee: m.nee, neeHe: m.neeHe, ...his, ...parents }) : p));
       }
       if (!hits) console.warn(`maiden-names: ${m.wife} (wife of ${m.husband}) isn't listed with him anywhere`);
       else marked++;
