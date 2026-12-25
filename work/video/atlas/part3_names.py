@@ -40,12 +40,14 @@ def main(check=False):
             r = sum(v for i, v in wt.items() if i in q['room']); 
             if r <= .5: continue
             z = float(size(o, max(v for i, v in q['room'].items() if i in wt), c_))
-            if z < SMALL or (o == 'FRA:MAR' and c_ < .42): continue
+            if z < SMALL or (o == 'FRA:MAR' and c_ < .42) or (o == 'USA' and c_ > 5.5): continue      # (over the streets of New York nobody needs to be told the country)
             need[o, t] = z
         M_ = {o: G.fill([g for u in us for g in G.ring(l, u)], cx, cy, c_) for o, us in own_.items()}
         for v in M_.values(): dry |= v
         bx = [(b, a) for b, a in P.boxes(f)] + list(P._t); D = P.P[:np.searchsorted(P.F, f)]; al = P.G[:len(D)] > f; D = (D[al] - (cx, cy)) * c_ + (960, 540); D = D[(np.abs(D[:, 0] - 960) < 960) & (np.abs(D[:, 1] - 540) < 540)]; r_ = P.radius(f, c_) + 1.; g = np.zeros((1080 // Q, 1920 // Q), np.float32)
         if len(D): np.add.at(g, (np.minimum(D[:, 1] / Q, 269).astype(int), np.minimum(D[:, 0] / Q, 479).astype(int)), math.pi * r_ * r_)
+        L = [q['P'] for q in P.ways if q['a'] - 60 < f < q['c'] + 60]; L_ = np.zeros((1080 // Q, 1920 // Q), np.uint8)      # (the ways drawn on it)
+        for q in L: cv2.polylines(L_, [np.round((((np.asarray(q, float) - (cx, cy)) * c_ + (960, 540)) / Q).clip(-3000, 3000)).astype(np.int32)], False, 1)
         for (o, t), z in need.items():
             q = I[o, t]; w, h = q['w1'] * z, z * 1.4 * (1 + t.count('\n')); own = M_.get(o)
             if own is None: continue
@@ -55,7 +57,8 @@ def main(check=False):
             if C is None: continue
             for b, a in bx:
                 if a > .02: lw.block(C, *b, w + 16, h + 10, 0, 12.)
-            n = cv2.boxFilter(g, -1, (max(1, int(w / Q)) | 1, max(1, int(h * .7 / Q)) | 1), normalize=False, borderType=cv2.BORDER_CONSTANT) / (w * h * .7); C += 1.3 * np.clip(n[np.ix_(np.minimum((np.arange(lw.NY) + .5) * 4, 269).astype(int), ((np.arange(lw.NX) + .5) * 4).astype(int))] / .25, 0, 1.6)
+            n = cv2.boxFilter(g, -1, (max(1, int(w / Q)) | 1, max(1, int(h * .7 / Q)) | 1), normalize=False, borderType=cv2.BORDER_CONSTANT) / (w * h * .7); C += (1.3 if o in BIG else 3.2) * np.clip(n[np.ix_(np.minimum((np.arange(lw.NY) + .5) * 4, 269).astype(int), ((np.arange(lw.NX) + .5) * 4).astype(int))] / .25, 0, 1.6)
+            if len(L): C += 5. * cv2.dilate(L_, np.ones((max(1, int((h + 8) / Q)) | 1, max(1, int((w + 8) / Q)) | 1), np.uint8))[np.ix_(np.minimum((np.arange(lw.NY) + .5) * 4, 269).astype(int), ((np.arange(lw.NX) + .5) * 4).astype(int))]
             if check:
                 k = f'{o}|{t}'.replace('\n', '~')
                 if 'w' + k not in old: R[o, t] = False, 99., float(C.min()), 0., 0.; continue
