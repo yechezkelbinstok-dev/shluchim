@@ -5,7 +5,15 @@ Read this whole file before doing anything. It is kept short on purpose: only wh
 
 ## 0. Dec 19 (read first)
 
-### STATE Dec 25 2026, 01:10 UTC (newest first)
+### STATE Dec 25 2026, 02:35 UTC (newest first)
+- **Where it stands**: the whole map of Parts 1 and 2 is drawn (map15 in the scratchpad, 188 pieces). Every sheet of all 11 finished clips was looked at, faults fixed, and the names, dots, lines and captions are drawn once more over the kept map (rev17, code frozen17), on Modal: `modal_map.py top CODEDIR MAPDIR OUTDIR CLIP...` (all 11 clips in about 8 minutes; no more than four clips at a time, else the machine here runs out of memory). Then: checks, join, send Parts 1 and 2.
+- **Dates (note 201)**: film.py days(): before a histalkus every day is counted, no month or year flashes right before a full date. tools/scratch/dates2.py lists every date shown, with its length.
+- **Lines**: the Rebbe's line Berlin-Riga stays until he is back in Berlin (it vanished in one frame, November 1928 and January 1929).
+- **Names**: names.py SET = sides given by hand (now truly kept, before the search undid them); tools/scratch/online.py PART lists every town whose name lies on a journey's line and which sides are free; whynot.py shows what stands in a name's way.
+- **Germany 1933**: the colour turns together with the name NAZI GERMANY (film.py hue, inked). 1939: the arm toward Lemberg slower (fronts.py). The Nile's arms join (prep.py).
+- **Waiting for the owner**: which of the three ways the lines go (Lines_three_ways.mp4; built with way 2), Civil_War_2.mp4, the five captions (187, 205, 225, 226, 254), the shades of Nazi colour, Part 3's captions, Volyn and Podolye as regions, the hidden shuls and chadorim of the Soviet years.
+
+### STATE Dec 25 2026, 01:10 UTC
 - **Going on now**: the look-through of Parts 1 and 2 before new copies are sent. Every 100th frame of every piece was looked at (tools/scratch/qsheet.py); the faults found are fixed as below; then: names planned, code frozen, the WHOLE map drawn again on Modal (new shade, new pace), layers.py top for all 11 clips, the moving video watched, Parts 1 and 2 sent as single 60 fps files.
 - **Map**: shade.py takes today's open-pit mines and the height data's bad points out (mines.py finds them -> mines.json); lakes no longer pop when the map changes its level (atlas.py).
 - **Civil War pace**: civil_pace.json from tools/scratch/repace.py (land moves at most about 420 px/s): rashab is 10320 frames, frierdiker_rebbe 10613. mapfronts.py measures it on the drawn map.
