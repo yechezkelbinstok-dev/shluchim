@@ -7,7 +7,7 @@
 import re, sys, os, json, math, time, numpy as np; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import film, names, town_years as TY, countries as co; from numba import njit, prange
 A = os.path.dirname(os.path.abspath(__file__)); STEP = names.STEP; PER = 60 / STEP                                  # looks a second
-WORTH = {'hq': 10., 'place': 3., 'mid': 2.8, 'chabad': 1.3, 'town': 1., 'land': 3.}; HERE = 9.                   # a second of a name on the picture; where he is just then
+WORTH = {'hq': 10., 'place': 3., 'mid': 2.8, 'chabad': 1.3, 'town': 1., 'land': 5.}; HERE = 9.                   # a second of a name on the picture; where he is just then
 STILL, MOVE, ZOOM, EDGE = 60., 14., 3., .4                                                                       # what it costs to come or to go: in a still picture, while the camera goes along, in a zoom, by the edge
 SIDE = np.array((0, .03, .05, .06, .07, .08, .10, .11))                                                         # right of its dot if all else is equal, then left, above, below, the corners
 LOOKS = ('hq', 'place', 'mid', 'chabad', 'town')
@@ -137,6 +137,7 @@ class Part:
             m = np.arange(s.M); k = np.searchsorted(g, m); a = g[np.clip(k - 1, 0, len(g) - 1)]; b = g[np.clip(k, 0, len(g) - 1)]; near = lambda o: (np.abs(m - o) <= 20) & (np.abs(T - T[o]) < 183); s.w[j] = np.where(s.ok[j], s.w[j], 400. if I[j]['name'] in SIDES[:5] else np.where(near(a) | near(b), 1.5, 12.))
             if I[j].get('cut') is not None: s.w[j] = np.where(I[j]['cut'], 9000., s.w[j])      # (a country's name goes over to another place there: never while one sees it)
         def rv(n): v = np.array(s.rv.get(n, [0.] * 8), np.float32); return .15 * (v - v.min())                      # (it helps to choose the side, no more: a name is never taken off for a river)
+        s.cuts = np.stack([q['cut'] if q.get('cut') is not None else np.zeros(s.M, bool) for q in I])
         s.ln = np.zeros((n, 8, s.M), np.float32)
         for j, q in enumerate(I): s.ln[j, :s.ns[j]] = q['ln'] * (.35 if q['stop'] else .8) + q['tl'] * .5 + rv(q['name'])[:s.ns[j], None]
         s.want = np.full(n, -1); hint = names.SET
@@ -151,7 +152,7 @@ class Part:
         w = int(PER * 1.2); av = lambda v: np.stack([np.convolve(np.pad(np.abs(v), (0, w)), np.ones(w) / w, 'full')[w - 1:w - 1 + s.M], np.convolve(np.abs(v), np.ones(w) / w, 'full')[:s.M]]); z, p = av(s.zoom), av(s.pan); u = np.clip((z - .05) / .20, 0, 1); v = np.clip((p - 30) / 150, 0, 1); s.cost = (STILL + (MOVE - STILL) * v) * (1 - u) + ZOOM * u; s.cost[0, 0] = 0; s.cost[1, -1] = 0
         return I
     def go(s, side, choose=False, up=None, i0=0, i1=None):
-        n = len(side); up = np.zeros((n, s.M), np.bool_) if up is None else up; sc = np.zeros(n); lay(s.X, s.Y, s.on, s.ok, s.bi, s.r, s.w, s.here, s.land, s.near, s.stop, s.B, s.ns, s.ln, s.title, s.cap, s.sc[s.fr], np.hypot(s.pan, np.abs(s.zoom) * 500), s.cost, s.ev, side, up, sc, s.want, choose, i0, n if i1 is None else i1); return up, sc
+        n = len(side); up = np.zeros((n, s.M), np.bool_) if up is None else up; sc = np.zeros(n); lay(s.X, s.Y, s.on, s.ok, s.bi, s.r, s.w, s.here, s.land, s.near, s.stop, s.B, s.ns, s.ln, s.title, s.cap, s.sc[s.fr], np.hypot(s.pan, np.abs(s.zoom) * 500), s.cost, s.ev, side, up, sc, s.want, choose, i0, n if i1 is None else i1, s.cuts); return up, sc
     def tell(s, I, side, up):
         """every coming and going one can see, by how the camera goes just then, and names left off"""
         L = []; c0 = s.cost
@@ -199,7 +200,7 @@ def through(X, Y, on, B, bi, P, o):
 def hit(a, b, mx, my): return a[0] < b[2] + mx and a[2] > b[0] - mx and a[1] < b[3] + my and a[3] > b[1] - my
 OUT_, IN_ = 45, 40                                                         # looks (tenths of a second): once gone a name stays away at least so long, once there it stays at least so long, else it blinks (notes 174 to 196)
 @njit(cache=True)
-def walk(rew, cin, cout, off):
+def walk(rew, cin, cout, off, cut):
     """the best way through the part for one name: stands or not at each look; never away for less than OUT_ looks, nor there for less than IN_"""
     M = len(rew); R = np.zeros(M + 1)
     for m in range(M): R[m + 1] = R[m] + rew[m]
@@ -213,6 +214,11 @@ def walk(rew, cin, cout, off):
         L[m] = be + R[m] - cout[m]; fl[m] = ke
         A[m] = A[m - 1]; fa[m] = fa[m - 1]; k = m - OUT_ + 1
         if k > 0 and L[k] > A[m]: A[m] = L[k]; fa[m] = k
+        c = m
+        while c > 0 and cut[c]: c -= 1
+        if c < m and (m + 1 == M or not cut[m + 1]):                       # (a country's name that goes over to another place: it comes there at once, not after so long)
+            for k in range(max(1, c - 8), min(c + 2, m)):
+                if L[k] > A[m]: A[m] = L[k]; fa[m] = k
     o = np.zeros(M, np.bool_); v = A[M - 1]; s = 0; k = fa[M - 1]
     for m in range(max(1, M - OUT_), M):
         if L[m] > v: v = L[m]; k = m
@@ -224,7 +230,7 @@ def walk(rew, cin, cout, off):
         e = fl[k]; o[e:k] = True; k = fa[e - 1] if e > 0 else -1
     return v, o
 @njit(cache=True)
-def lay(X, Y, on, ok, bi, r, w, here, land, near, stop, B, ns, ln, title, cap, sc, vel, cost, ev, side, up, score, want, choose, i0, i1):
+def lay(X, Y, on, ok, bi, r, w, here, land, near, stop, B, ns, ln, title, cap, sc, vel, cost, ev, side, up, score, want, choose, i0, i1, cuts):
     """the names one after the other, each round those that stand already"""
     n, M = X.shape; rew = np.zeros(M); cin = np.zeros(M); cout = np.zeros(M); p = np.zeros(4); q = np.zeros(4); T = np.zeros((2, M)); PER = 10.
     # (how much comes and goes at each look already: names should not all come at once)
@@ -294,7 +300,7 @@ def lay(X, Y, on, ok, bi, r, w, here, land, near, stop, B, ns, ln, title, cap, s
                         if X[i, m] - d < a2 + 2 and X[i, m] + d > a0 - 2 and Y[i, m] - d < a3 + 1 and Y[i, m] + d > a1 - 1: x = min(x, -30.)
                 rew[m] = x; cut += 1
             for m in range(M): rew[m] /= PER
-            t, o = walk(rew, cin, cout, on[i])
+            t, o = walk(rew, cin, cout, on[i], cuts[i])
             t2 = t - abs(t) * 0.35 * (0., .03, .05, .06, .07, .08, .10, .11)[e] * 1.
             if want[i] == e: t2 += 1e6
             if t2 > bs: bs = t2; keep[:] = o; be = e; bt = t

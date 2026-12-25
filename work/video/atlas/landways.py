@@ -101,7 +101,7 @@ class Land:
                     me = HELD.get(t_); a = np.isin(war, [0, 1] if who[i] == 'Soviet' else [0]); own = np.uint8(war == s.id[me]) & dry if me in s.id else own & np.uint8(a)
                 else:
                     for q, over in fr:
-                        if over == who[i] or co.GROUP.get(over, over) == who[i]: own = own & (1 - q)
+                        if over == who[i] or (isinstance(over, tuple) and who[i] == 'France' and who[i] in over) or (not isinstance(over, tuple) and co.GROUP.get(over, over) == who[i]): own = own & (1 - q)      # (1940: the front is over four countries at once; FRANCE stands on what is still free, the small ones keep their names where they are)
                 if t_.startswith('RUSSIAN') and T is not None: own = own & (1 - cv2.dilate(T, np.ones((3, 3), np.uint8)))      # (the T'chum has its own name)
             o[i] = own
         return o, 1 - L
@@ -122,16 +122,18 @@ def block(o, x0, y0, x1, y1, w, h, dx, add):
     X = (np.arange(NX) + .5) * CELL + dx; Y = (np.arange(NY) + .5) * CELL; a = (X > x0 - w / 2) & (X < x1 + w / 2); b = (Y > y0 - h / 2) & (Y < y1 + h / 2); o[np.ix_(b, a)] += add
 @njit(cache=True)
 def way(C, A, still, has, start, away=3.2):
-    """the way of one name: C[k, y, x] what a place costs, A[k] the camera (a, b, x, y: picture = R(p - c) + middle), still[k] what a px of going over the map costs. The place is kept in km, so that standing still is truly still"""
-    K, H, W = C.shape; INF = np.float32(1e9); N = H * W; S = np.full(N, INF); G = np.zeros((N, 2)); soff = 0. ; frm = np.full((K, N), -9, np.int32); off = np.full(K, -9, np.int32); P = np.zeros((K, N, 2), np.float32)
+    """the way of one name: C[k, y, x] what a place costs, A[k] the camera (a, b, x, y: picture = R(p - c) + middle), still[k] what a px of going over the map costs. The place is kept in km, so that standing still is truly still.
+    Not there: -1 = its land has come into the picture and the name was not up yet, -2 = it was up and is gone (to come again elsewhere is what the owner minds most, note 190: it rather goes over the map with the camera, even past a town)"""
+    K, H, W = C.shape; INF = np.float32(1e9); N = H * W; S = np.full(N, INF); G = np.zeros((N, 2)); new = 0. ; gone = 1e9; frm = np.full((K, N), -9, np.int32); off = np.full((2, K), -9, np.int32); P = np.zeros((K, N, 2), np.float32)
     for k in range(K):
-        a, b, cx, cy = A[k]; q = a * a + b * b; S2 = np.full(N, INF); G2 = np.zeros((N, 2)); best = INF; bi = -1; go = 3. if still[k] < .1 else 9.; turn = 14. if still[k] < .1 else 30.      # (to go over the map with the camera is far better than to vanish and come again somewhere else: the owner, note 190)
+        a, b, cx, cy = A[k]; q = a * a + b * b; S2 = np.full(N, INF); G2 = np.zeros((N, 2)); best = INF; bi = -1; mv = still[k] < .1; go = 3. if mv else 9.; turn = 14. if mv else 30.; again = 45. if mv else 70.
         if not has[k]:
             for i in range(N):
                 if S[i] < best: best = S[i]; bi = i
-            v = soff; off[k] = -1
-            if best + .4 < v: v = best + .4; off[k] = bi
-            soff = v; S[:] = INF; continue
+            v = new; off[0, k] = -1
+            if gone < v: v = gone; off[0, k] = -2
+            if best + .4 < v: v = best + .4; off[0, k] = bi
+            new = v; gone = 1e9; off[1, k] = -2; S[:] = INF; continue
         for i in range(N):
             if S[i] >= INF: continue
             if S[i] < best: best = S[i]; bi = i
@@ -145,22 +147,23 @@ def way(C, A, still, has, start, away=3.2):
                     if d > 104: continue
                     v = S[i] + C[k, u, w] + .25 + d * still[k]; j = u * W + w
                     if v < S2[j]: S2[j] = v; ddx, ddy = w * 16 + 8. - 960, u * 16 + 8. - 540; G2[j, 0] = cx + (a * ddx + b * ddy) / q; G2[j, 1] = cy + (-b * ddx + a * ddy) / q; frm[k, j] = i
+        c0 = new + (0. if k == 0 else turn); c1 = gone + again; f0 = -1 if c0 <= c1 else -2; c0 = min(c0, c1)
         for u in range(H):
             for w in range(W):
-                j = u * W + w; ddx, ddy = w * 16 + 8. - 960, u * 16 + 8. - 540; gx = cx + (a * ddx + b * ddy) / q; gy = cy + (-b * ddx + a * ddy) / q; v = soff + turn * (0. if k == 0 else 1.) + C[k, u, w]
+                j = u * W + w; ddx, ddy = w * 16 + 8. - 960, u * 16 + 8. - 540; gx = cx + (a * ddx + b * ddy) / q; gy = cy + (-b * ddx + a * ddy) / q; v = c0 + C[k, u, w]
                 if k == 0 and start[0] > -1e8: v = C[k, u, w] + .5 * max(0., np.sqrt(((gx - start[0]) * a) ** 2 + ((gy - start[1]) * a) ** 2) - 11.4)
-                if v < S2[j]: S2[j] = v; G2[j, 0] = gx; G2[j, 1] = gy; frm[k, j] = -1
-        v = soff + away; off[k] = -1
-        if best + go + away < v: v = best + go + away; off[k] = bi
-        soff = v; S[:] = S2; G[:] = G2; P[k] = G2.astype(np.float32)
+                if v < S2[j]: S2[j] = v; G2[j, 0] = gx; G2[j, 1] = gy; frm[k, j] = f0
+        off[0, k] = -1; new += away; v = gone + away; off[1, k] = -2
+        if best + go + away < v: v = best + go + away; off[1, k] = bi
+        gone = v; S[:] = S2; G[:] = G2; P[k] = G2.astype(np.float32)
     o = np.full(K, -1, np.int32); m = INF; i = -1
     for j in range(N):
         if S[j] < m: m = S[j]; i = j
-    if soff <= m: i = -1
+    if min(new, gone) <= m: i = -1 if new <= gone else -2; m = min(new, gone)
     for k in range(K - 1, -1, -1):
         o[k] = i
-        i = off[k] if i < 0 else frm[k, i]
-    return o, P, min(m, soff)
+        i = off[-i - 1, k] if i < 0 else frm[k, i]
+    return o, P, m
 def even(S, k_, g, on, vel):
     """the way made smooth: spread over the camera's own movement, so that it stands still whenever the camera does"""
     from scipy.ndimage import gaussian_filter1d as g1
@@ -254,6 +257,7 @@ def main(part, check=False):
             for b in put.get(k, ()): block(C[k - k0], *b, w + 44, h + 20, x0 + w / 2, 14.)
         st = still[k0:k1].copy(); st = np.minimum(st, np.where(ch > .12, DRIFT, 9.)); drift.setdefault(i, np.zeros(len(K)))[k0:k1] = np.clip(ch / .12, 0, 1) * 60; prev = next((D[j] for j in D if co.NAMES[j][1] == co.NAMES[i][0] and who[j] == who[i] and np.hypot(*(np.array(F0.N[j][3:5]) - np.array(F0.N[i][3:5]))) < 420 and D[j][1][max(0, k0 - 2)]), None); start = np.array(prev[0][max(0, k0 - 1)] if prev else (-1e9, -1e9), float)
         p, P, val = way(C, A[k0:k1], st, has, start, 2.3 if F0.N[i][5] <= 19 else 3.2)      # (a small country at the picture's side goes without its name sooner than have it hang over the sea)
+        if os.environ.get('DUMPWAY') == f'{co.NAMES[i][2]}|{co.NAMES[i][0][:4]}': np.savez('/dev/shm/dumpway.npz', C=C.astype(np.float16), ch=ch, st=st, k0=k0, K=K, p=p); print('dumped', flush=True); return
         g = np.zeros((k1 - k0, 2)); on = p >= 0; g[on] = P[np.nonzero(on)[0], p[on]]; G_ = np.zeros((len(K), 2)); O_ = np.zeros(len(K), bool); G_[k0:k1] = g; O_[k0:k1] = on; c = np.array([C[k, p[k] // NX, p[k] % NX] if on[k] else np.nan for k in range(k1 - k0)]); D[i] = (G_, O_)
         for k in np.nonzero(O_)[0]:
             a, b, cx, cy = A[k]; dx, dy = G_[k] - (cx, cy); X, Y = 960 + a * dx - b * dy + x0, 540 + b * dx + a * dy; put.setdefault(k, []).append((X, Y - h / 2, X + w, Y + h / 2))
