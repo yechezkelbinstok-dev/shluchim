@@ -501,13 +501,14 @@
    "id": "victoria",
    "name": "Chaim Tzvi Groner",
    "nameHe": "חיים צבי גרונר",
-   "bornHe": "תשי״ט",
-   "from": "1958-09-15",
-   "to": "1959-10-02",
+   "bornHe": "י׳ בחשון תשי״ט",
+   "from": "1958-10-24",
+   "to": "1958-10-24",
    "sources": [
+    "The owner, 25 Dec 2026: \"Chaim tzvi groner is 68 birthday is yud chrshvan\" (10 Cheshvan; 5719 by his age, and Chabadpedia's year)",
     "Chabadpedia, 'חיים צבי גרונר' (copy of 24 Dec 2026)"
    ],
-   "confidence": "one source"
+   "confidence": "two sources"
   },
   {
    "kind": "shetach",
