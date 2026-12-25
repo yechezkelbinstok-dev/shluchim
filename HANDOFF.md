@@ -5,6 +5,10 @@ Read this whole file before doing anything. It is kept short on purpose: only wh
 
 ## 0. Dec 19 (read first)
 
+## STATE Dec 25 2026, 10:17 UTC (the newest; the block of 10:15 below still holds for everything else)
+Mountains under Part 3's map: the owner said yes, and they are in (note 282 in FILM_CORRECTIONS.md: relief.py, prep_relief.py, world.py). The elevation is in the scratchpad (atlas/world_shade, made in about two minutes by `python3 prep_relief.py`; needed also on Modal for the end of Part 2, `modal_map.py data` sends it).
+Order for Part 3 now: names of Part 2 (both.sh) -> `python3 part3.py join` -> `python3 part3_names.py` -> prep_relief.py only if a camera changed -> stills -> film. Part 3's review copy still waits for the yes on its captions. Parts 1 and 2: nothing is drawn before the owner's review.
+
 ### STATE Dec 25 2026, 10:15 UTC (newest first)
 - **The owner will review the Dec 25 copies later, at the computer. Nothing is rendered before that** (their words: "no point of re-rendering now"). Their first answers are notes 276 to 282 in FILM_CORRECTIONS.md: Gander and Shannon not named; caption A no (the old one stays), B yes for now, C no, D yes, E undecided (film stays "escape the city"); the political map of Part 3 looks bland to them, perhaps a hybrid with soft mountains: not decided.
 - **The code is now ahead of the copies**: B, D and the two names out are in cues.py, names.py, names_plan.py; the names' plan was NOT run again. The copies they are watching were drawn with commit eddf331e. With the next round of fixes run the names (`both.sh`) before drawing.
