@@ -11,6 +11,7 @@ WORTH = {'hq': 10., 'place': 3., 'mid': 2.8, 'chabad': 1.3, 'town': 1., 'land': 
 STILL, MOVE, ZOOM, EDGE = 60., 14., 3., .4                                                                       # what it costs to come or to go: in a still picture, while the camera goes along, in a zoom, by the edge
 SIDE = np.array((0, .03, .05, .06, .07, .08, .10, .11))                                                         # right of its dot if all else is equal, then left, above, below, the corners
 LOOKS = ('hq', 'place', 'mid', 'chabad', 'town')
+OFF = [('Kiev', 'frierdiker_rebbe', 8080, 10100)]
 SIDES = ('RED ARMY', 'WHITE ARMY', 'WHITE\nARMY', 'UKRAINIAN\nNATIONALISTS', 'GERMAN AND\nAUSTRIAN ARMIES', 'T’CHUM\nHAMOSHAV', 'T’CHUM HAMOSHAV')                       # each side of the Civil War has its name as soon as it has land, however short it is (note 214)
 class Part:
     def __init__(s, part):
@@ -127,6 +128,9 @@ class Part:
     # ---- the plan
     def pack(s, order):
         f = f'{A}/names_plan/lines.json'; s.rv = json.load(open(f)).get(str(s.part), {}) if os.path.exists(f) else {}      # (how much of a river or a border runs through the name on each side: tools/names_lines.py)
+        for q in s.items:                                              # (OFF: by hand, a small town that has nothing to do with the scene and that a country's name must pass over)
+            for n_, c_, a_, b_ in OFF:
+                if q['name'] == n_ and c_ in s.clips: f_ = s.fr - int(s.n0[s.clips.index(c_)]); q['ok'] = np.asarray(q['ok'], bool) & ~((f_ >= a_) & (f_ < b_))
         k = max(q['B'].shape[0] for q in s.items); I = [s.items[i] for i in order]; n = len(I); s.B = np.zeros((n, k, 8, 4)); s.ns = np.zeros(n, int)
         for j, q in enumerate(I): b = q['B']; s.B[j, :len(b), :b.shape[1]] = b; s.ns[j] = b.shape[1]
         st = lambda k, t=float: np.stack([np.asarray(q[k], t) for q in I]); s.X, s.Y, s.on, s.ok, s.bi, s.r, s.w, s.here = st('X'), st('Y'), st('on', bool), st('ok', bool), st('bi', int), st('r'), st('w'), st('here', bool); s.land = np.array([q['land'] for q in I]); s.near = np.stack([np.where(q.get('said', False), 0., q['near']) * np.ones(s.M) for q in I]); s.stop = np.array([q['stop'] for q in I])
