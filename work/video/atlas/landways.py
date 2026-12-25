@@ -100,7 +100,7 @@ class Land:
                 own = s.fill([p for n, g in st if (whose(n, day) == who[i] if who[i] else 'Germany' in n) for p in g if s.home(p, i)], M) & dry      # (Germany in its zones, 1945 to 1947)
                 if red is not None and who[i] == 'Soviet': own = own | red & dry
                 if war is not None:
-                    me = HELD.get(t_); a = np.isin(war, [0, 1] if who[i] == 'Soviet' else [0]); own = np.uint8(war == s.id[me]) & dry if me in s.id else own & np.uint8(a)
+                    me = HELD.get(t_); a = np.isin(war, [0, 1] if who[i] == 'Soviet' else [0, s.id.get('Old', 0), s.id.get('Galicia', 0)] if who[i] == 'Russian Empire' else [0]); own = np.uint8(war == s.id[me]) & dry if me in s.id else own & np.uint8(a)
                 else:
                     for q, over in fr:
                         if over == who[i] or (isinstance(over, tuple) and who[i] == 'France' and who[i] in over) or (not isinstance(over, tuple) and co.GROUP.get(over, over) == who[i]): own = own & (1 - q)      # (1940: the front is over four countries at once; FRANCE stands on what is still free, the small ones keep their names where they are)
@@ -168,7 +168,7 @@ def way(C, A, still, has, start, away=3.2):
         o[k] = i
         i = off[-i - 1, k] if i < 0 else frm[k, i]
     return o, P, m
-SIDE = [('france', 1180, 1640, 'FRANCE', 684, 904, 1530, 610)]                     # (1940: left of this line above this height, so that it goes down past “Vichy” and not over it; until the last frame given no lower than the last height)
+SIDE = [('france', 1180, 2502, 'FRANCE', 1080, 904, 1530, 610)]                     # (1940: left of this line above this height, so that it goes down past “Vichy” and not over it; until the last frame given no lower than the last height)
 WAIT = [('frierdiker_rebbe', 8190, 8385, 'SOVIET UNION', 0, 736)]      # (1928: it goes down past Homel, Niezhin, Haditch and Kiev only once they have gone out of the picture)
 def clear(S, e, C, A, k_, vel):
     """the way made even can be drawn back over a town it had gone round (SOVIET UNION over “Niezhin”, 1928): there it is eased off again, softly, and only while the camera moves"""
@@ -292,7 +292,7 @@ def main(part, check=False):
         for c_, f0, f1, n_, y0, y1 in WAIT:
             if co.NAMES[i][2] == n_ and c_ in S.clips: fr_ = S.fr[K[k0:k1]] - int(S.n0[S.clips.index(c_)]); st[(fr_ >= f1) & (fr_ < f1 + 75)] = np.minimum(st[(fr_ >= f1) & (fr_ < f1 + 75)], .02)
         st = np.minimum(st, np.where(ch > .12, DRIFT, 9.)); drift.setdefault(i, np.zeros(len(K)))[k0:k1] = np.clip(ch / .12, 0, 1) * 60; prev = next((D[j] for j in D if co.NAMES[j][1] == co.NAMES[i][0] and who[j] == who[i] and np.hypot(*(np.array(F0.N[j][3:5]) - np.array(F0.N[i][3:5]))) < 420 and D[j][1][max(0, k0 - 2)]), None); start = np.array(prev[0][max(0, k0 - 1)] if prev else (-1e9, -1e9), float)
-        p, P, val = way(C, A[k0:k1], st, has, start, 2.3 if F0.N[i][5] <= 19 else 4.8 if co.NAMES[i][2] in ('RUSSIAN EMPIRE', 'SOVIET UNION') else 3.2)      # (a small country at the picture's side goes without its name sooner than have it hang over the sea)
+        p, P, val = way(C, A[k0:k1], st, has, start, 2.3 if F0.N[i][5] <= 19 else 4.8 if co.NAMES[i][2] in ('RUSSIAN EMPIRE', 'RUSSIA', 'SOVIET UNION') else 3.2)      # (a small country at the picture's side goes without its name sooner than have it hang over the sea)
         if os.environ.get('DUMPWAY') == f'{co.NAMES[i][2]}|{co.NAMES[i][0][:4]}': np.savez('/dev/shm/dumpway.npz', C=C.astype(np.float16), ch=ch, st=st, k0=k0, K=K, p=p); print('dumped', flush=True); return
         g = np.zeros((k1 - k0, 2)); on = p >= 0; g[on] = P[np.nonzero(on)[0], p[on]]; G_ = np.zeros((len(K), 2)); O_ = np.zeros(len(K), bool); G_[k0:k1] = g; O_[k0:k1] = on; c = np.array([C[k, p[k] // NX, p[k] % NX] if on[k] else np.nan for k in range(k1 - k0)]); D[i] = (G_, O_)
         vl = np.maximum(vel, np.interp(np.arange(S.M), K, drift[i])); e = even(S, K, G_, O_, vl); E_[i] = clear(S, e, C, A[k0:k1], K[k0:k1], vel) if e is not None else None

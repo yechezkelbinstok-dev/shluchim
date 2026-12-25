@@ -45,7 +45,14 @@ if __name__ == '__main__':
             c, _, r = c.partition(':'); L = LEN[c] = len(film.Film(c).date); a, b = map(int, r.split('-')) if r else (0, L); Q += [(c, k, min(L, k + N)) for k in range(a // N * N, min(b, L), N) if not os.path.exists(f'{d}/pieces/{c}.{k:05d}.mp4')]
         print(len(Q), 'pieces', flush=True)
         def go(q):
-            try: c, a, x, s = over.remote(*q, open(f'{m}/{q[0]}.{q[1]:05d}.mp4', 'rb').read())
+            try:
+                b = open(f'{m}/{q[0]}.{q[1]:05d}.mp4', 'rb').read()
+                for w in (420, 420, 1400):                             # (one that hangs on a slow machine is asked for again on another)
+                    h = over.spawn(*q, b)
+                    try: c, a, x, s = h.get(timeout=w); break
+                    except (TimeoutError, modal.exception.TimeoutError):
+                        print('asked for again', q, flush=True); h.cancel()
+                        if w == 1400: raise
             except Exception as e: print('FAILED', q, str(e)[-600:], flush=True); return 0
             p = f'{d}/pieces/{c}.{a:05d}.mp4'; open(p + '.new', 'wb').write(x); os.rename(p + '.new', p); print(time.strftime('%H:%M:%S'), os.path.basename(p), s, 's', flush=True); return s
         with app.run(), ThreadPoolExecutor(64) as X: T = list(X.map(go, Q))

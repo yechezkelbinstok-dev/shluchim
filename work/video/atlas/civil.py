@@ -194,9 +194,9 @@ class Front:
             s.w_['G'] = at.path([[np.asarray(r.coords) for r in (p.exterior, *p.interiors)] for p in getattr(u, 'geoms', [u]) if p.geom_type == 'Polygon'])
         return s.w_['G']
     def snap(s, R, t):
-        """until the Germans went on in February 1918 the front by Galicia was the border river itself (the Zbruch), and until Bessarabia was Romania's (end of March) the Dniester was the edge of whatever went on in the Ukraine: every outline within 20 km of those lies on them,
+        """until the Germans went on in February 1918 the front by Galicia was the border river itself (the Zbruch), and until then the Dniester was the edge of whatever went on in the Ukraine: every outline within 20 km of those lies on them,
         and comes away softly; it ran a little beside them, two lines side by side with a strip between"""
-        ks = [float(np.clip((day(b) - t) / (day(b) - day(a)), 0, 1)) for a, b in (('1918-02-18', '1918-03-12'), ('1918-03-20', '1918-04-08'))]; ks = [k * k * (3 - 2 * k) for k in ks]
+        ks = [float(np.clip((day(b) - t) / (day(b) - day(a)), 0, 1)) for a, b in (('1918-02-18', '1918-03-12'), ('1918-02-20', '1918-03-05'))]; ks = [k * k * (3 - 2 * k) for k in ks]
         if max(ks) <= 0: return R
         import shapely
         if not hasattr(s, '_zb'):
