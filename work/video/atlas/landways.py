@@ -191,7 +191,7 @@ def report(S, K, N, R):
         V = np.array([R[k].get(i, (0, 99, 99, 0, 0, 0, 0)) for k in range(len(K))], float); on = V[:, 0] > 0; tot += on.sum(); n = co.NAMES[i][2].replace('\n', ' ')
         for what, b in (('off its land', on & (V[:, 3] - V[:, 4] > .04)), ('over the sea', on & (V[:, 4] > .12)), ('not in the best place', on & (V[:, 1] > V[:, 2] + 1.1)), ('not named though there is room', ~on & (V[:, 2] < 1.))):
             for a, e in spans(b):
-                if e - a < (8 if what[:9] != 'not named' else 14): continue
+                if e - a < (4 if what[:9] != 'not named' else 14): continue
                 bad_ += (e - a) * (what[:9] != 'not named'); j = a + int(np.argmax((V[a:e, 1] - V[a:e, 2]) if 'best' in what else V[a:e, 3])); print(f'{n:28s} {what:30s} {at(a):>22s} {(e - a) * EACH / 10:5.1f} s  worst {at(j)}  out {V[j, 3]:.2f} sea {V[j, 4]:.2f} cost {V[j, 1]:.1f} best {V[j, 2]:.1f}')
     print('names on the picture', round(tot * EACH / 10), 's, at fault', round(bad_ * EACH / 10), 's')
 def main(part, check=False):
@@ -229,7 +229,7 @@ def main(part, check=False):
                 if not up[m]: continue
                 b = q['B'][q['bi'][m], sd]; X, Y, r = q['X'][m], q['Y'][m], q['r'][m] + 2; big = q['kd'][m] < 3 or q['here'][m]
                 if X + b[2] < -20 or X + b[0] > 1940 or Y < -40 or Y > 1120: continue
-                block(C, min(X + b[0], X - r), min(Y + b[1], Y - r), max(X + b[2], X + r), max(Y + b[3], Y + r), w + 26, h + 12, dx, 9. if big else 4.); block(C, X + b[0], Y + b[1], X + b[2], Y + b[3], w + (110 if big else 84), h + (84 if big else 44), dx, .7 if big else .3); block(C, X - r, Y - r, X + r, Y + r, w + (100 if big else 60), h + (84 if big else 40), dx, .4 if big else .2)
+                block(C, min(X + b[0], X - r), min(Y + b[1], Y - r), max(X + b[2], X + r), max(Y + b[3], Y + r), w + 26, h + 12, dx, 18. if big else 9.); block(C, X + b[0], Y + b[1], X + b[2], Y + b[3], w + (110 if big else 84), h + (84 if big else 44), dx, .7 if big else .3); block(C, X - r, Y - r, X + r, Y + r, w + (100 if big else 60), h + (84 if big else 40), dx, .4 if big else .2)
             for q in war:
                 if q['ok'][m] and q['on'][m]: b = q['B'][0, 0]; block(C, q['X'][m] + b[0], q['Y'][m] + b[1], q['X'][m] + b[2], q['Y'][m] + b[3], w + 40, h + 20, dx, 9.)
             block(C, *S.title[m][:2], tw[m], S.title[m][3], w + 20, h + 20, dx, 12.); block(C, *S.title[m][:2], tw[m], S.title[m][3], w + 120, h + 70, dx, .8)
@@ -254,6 +254,7 @@ def main(part, check=False):
     ck, sc, rot = S.ck[S.fr[K]], S.sc[S.fr[K]], S.rot[S.fr[K]]; A = np.stack([np.cos(rot) * sc, np.sin(rot) * sc, ck[:, 0], ck[:, 1]], 1); v = np.array([vel[max(0, m - EACH):m + 1].max() for m in K]); u = np.clip((v - 8) / 50, 0, 1); still = PULL + (STILL - PULL) * (1 - u); D = {}; put = {}; rep = []; drift = {}
     for i in sorted(N, key=lambda i: (-F0.N[i][5] * (1.3 if co.NAMES[i][2].startswith(('RUSS', 'SOV', 'RED')) else 1), co.NAMES[i][0])):
         ks = [k for k in range(len(K)) if i in R[k]]
+        while len(ks) > 6 and R[ks[0]][i][0].min() > 2.2: ks = ks[1:]        # (it waits till there is room for it: GERMAN AND AUSTRIAN ARMIES stood across the front, August 1915)
         if len(ks) < 6: continue
         k0, k1 = ks[0], ks[-1] + 1; w, h, x0 = box[i]; C = np.full((k1 - k0, NY, NX), 60., np.float32); has = np.zeros(k1 - k0, bool)
         own = np.zeros((k1 - k0, 54, 96), np.uint8)
