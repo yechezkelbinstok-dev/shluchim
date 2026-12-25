@@ -2454,7 +2454,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
   function dotData(S) {
     // (a center that is an honorary place — the Heichel Admur Hazaken, the Ohel — is that place's marker, not a dot)
     return within(S, () => fc(V.dots.map((d, i) => (d.centers.every((c) => HONOR_BY_CENTER.has(c.id)) ? null
-      : feature({ type: 'Point', coordinates: P(d.lon, d.lat) }, { l: Math.log2(d.centers.length), i, m: mOf(d) }))).filter((f) => f && f.geometry.coordinates)
+      : feature({ type: 'Point', coordinates: P(d.lon, d.lat) }, { l: Math.log2(d.centers.length), i, m: mOf(d), cap: d.centers.some((c) => { const k = capitalOfCenter.get(c.id); return k && !k.honor; }) ? 1 : 0 }))).filter((f) => f && f.geometry.coordinates)
       .sort((a, b) => (a.properties.m === 3) - (b.properties.m === 3)))); // (chinuch's purple drawn over the others, as on the growth map)
   }
   // The seas and oceans (a flat view has no street map to name them), each from when it has room.
@@ -3466,6 +3466,10 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
       const iconed = [...(mushIcon ? [isM] : []), ...(aspIcon ? [isA] : [])], asIcon = iconed.length > 1 ? ['any', ...iconed] : iconed[0];
       const iconPx = (dz) => ['min', 18, ['max', 8, ['*', 3.2, r(dz)]]];
       T.dotOp = [asIcon ? ['case', asIcon, 0, ds.alpha === 1 ? 1 : ds.alpha + 0.1] : ds.alpha === 1 ? 1 : ds.alpha + 0.1, asIcon ? ['case', asIcon, 0, 1] : 1];
+      // a flagship's dot unseen under its star (owner, Dec 25: "why does this happen sometimes, that weird looking star as
+      // well as a star on top of a circle?": a flagship alone at its address hid its dot under the star, one sharing it —
+      // Las Vegas's four houses — had a bigger dot round the star, purple for a school there); with the stars off, its dot
+      if (state.capitals) T.dotOp = T.dotOp.map((o) => ['case', ['==', ['get', 'cap'], 1], 0, o]);
       paint(id('dots'), 'circle-opacity', netFade(T.dotOp[0]));
       paint(id('dots'), 'circle-stroke-width', ds.alpha === 1 ? 0.6 : 0);
       paint(id('dots'), 'circle-stroke-opacity', netFade(T.dotOp[1]));
