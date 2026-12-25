@@ -5,13 +5,13 @@ Read this whole file before doing anything. It is kept short on purpose: only wh
 
 ## 0. Dec 19 (read first)
 
-## STATE Dec 25 2026, 22:20 UTC (the newest)
-**The live task is note 283** (FILM_CORRECTIONS.md): the owner stopped their review because country names slid over the land. They were promised new copies of Parts 1 and 2 in which the names stay put. So this overrides "nothing is drawn before the review".
-- **The new rule for country names:** a name stands on the land like a town's name. It goes out and comes in at the picture's edge with its land. It moves over the land as good as never. In a picture that stands still it is not at the edge of its land (275), nor close to the picture's edge, nor over a lake, a sea, a border (274) or a front line.
-- **Where:** landways.py (`way`, `calm`, `edge`, `even`; values at its top: FADES, PULL, MILD, OKAY), names_plan.py (towns round the names), part3_names.py (the same rule for Part 3). Before: over 400 slides in Parts 1 and 2, 164 in Part 3. Now 9, and 1.
-- **Measuring:** tools/scratch/calmness.py PART [FILE] [all] [plan] (slides, comings and goings inside the picture), p3calm.py (Part 3), drift.py CODEDIR CLIP... (slides in a finished plan), newtop.py (pictures with the present code over the kept map). Scripts in the scratchpad's cam folder: final.sh PART (whole names run and checks), try3.sh "TAG=VALUES" (try-outs side by side), rows.sh (sheets).
-- **Also in:** note 284, NAZI GERMANY in dark letters (film.py `inked`); captions B and D; Gander and Shannon not named; mountains under the last minute of Part 2 (its four map pieces, paris 2500 to 4400, are drawn again in map16).
-- **Then:** `part3.py join`, `part3_names.py`, code into a new frozen folder, `modal_map.py data`, `modal_map.py top` for all eleven clips, a look at the finished clips, joined into the same six files, sent.
+## STATE Dec 25 2026, 23:50 UTC (the newest)
+**New review copies of Parts 1 and 2 were sent at about 23:42 UTC** (six files, Part_1a_NEW_1 ... Part_2b_NEW; drawn with commit 553a3d78, frozen in the scratchpad as frozenN; clips in rev20, the map under them in map16). The owner had stopped their review because country names slid over the land (note 283); they can review now. Nothing is drawn again before their notes, except what they ask for.
+- **The rule for country names:** a name stands on the land like a town's name. It goes out and comes in at the picture's edge with its land. It moves over the land as good as never. In a picture that stands still it is not at the edge of its land (275), nor close to the picture's edge, nor over a lake, a sea, a border (274) or a front line. It never hangs into the sea or over a neighbour while the map moves either, UNITED STATES not over New England. No land is long without its name where there is room (177).
+- **Where:** landways.py (`way`, `calm`, `edge`, `offland`, `even`; values at its top: FADES, PULL, STILL, MILD, OKAY, AWAY, WETS), names_plan.py (towns round the names), part3_names.py (the same for Part 3; WETS there only for the big lands). Slides now: Part 1 2, Part 2 2 (each under 40 px, with a war's front), Part 3 0; before, over 400 and 164.
+- **Measuring (tools/scratch):** calmness.py PART [FILE] [all] [plan] (slides, comings and goings inside the picture), p3calm.py (Part 3), offland.py (names off their own land), unsaid.py (room but no name), atedge.py and offmid.py (still pictures), whygone.py, newtop.py (pictures with the present code over the kept map). In the scratchpad's cam folder: final0.sh PART (whole names run), try3.sh "TAG=VALUES" (try-outs), rows.sh and vsheet.sh (sheets), top26.sh (draws all eleven clips' upper layer on Modal, about 7 minutes), send26.sh (the six files).
+- **Also in the copies:** note 284, NAZI GERMANY in dark letters; captions B and D; Gander and Shannon not named; mountains under the last minute of Part 2.
+- Part 3: names planned, code ready; its review copy still waits for the yes on its captions.
 - Open with the owner as below, plus: Cairo's name in August 1929 stays or goes.
 
 ## STATE Dec 25 2026, 10:17 UTC ( the block of 10:15 below still holds for everything else)

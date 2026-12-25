@@ -140,9 +140,11 @@ def calm(C, E, vel):
 WETS = 60.                                                                 # what it costs at each look that more of a name lies off its own land than must be, whether the camera moves or not
 def offland(own, w, h, x0, sc):
     """how much of a name (of what one sees of it) lies off its own land at each place, beyond what can't be helped: UNITED STATES came in over Maine and Nova Scotia, and once in the open sea (notes 263, 274). own[k]: its land on the picture, 96 x 54. What can't be helped: where the whole of a small land is in the picture and its name is wider (PORTUGAL), so much of it is let hang over at that scale"""
-    n = max(1, int((w - 8) / 20)) | 1, max(1, int((h - 8) / 20)) | 1; one = np.ones(own.shape[1:], np.float32); den = cv2.boxFilter(one, -1, n, normalize=False, borderType=cv2.BORDER_CONSTANT); gx, gy = np.meshgrid(np.clip(((np.arange(NX) + .5) * CELL + x0 + w / 2) / 20 - .5, 0, 95).astype(np.float32), np.clip((np.arange(NY) + .5) * CELL / 20 - .5, 0, 53).astype(np.float32)); o = np.zeros((len(own), NY, NX), np.float32); base = np.zeros(len(own)); whole = np.zeros(len(own), bool)
+    one = np.ones(own.shape[1:], np.float32); o = np.zeros((len(own), NY, NX), np.float32); base = np.zeros(len(own)); whole = np.zeros(len(own), bool)
     for k, m in enumerate(own):
         if not m.any(): continue
+        w_, h_, x_ = (float(np.ravel(q)[k if np.ndim(q) else 0]) for q in (w, h, x0))      # (in Part 3 a name grows and shrinks with its land)
+        n = max(1, int((w_ - 8) / 20)) | 1, max(1, int((h_ - 8) / 20)) | 1; den = cv2.boxFilter(one, -1, n, normalize=False, borderType=cv2.BORDER_CONSTANT); gx, gy = np.meshgrid(np.clip(((np.arange(NX) + .5) * CELL + x_ + w_ / 2) / 20 - .5, 0, 95).astype(np.float32), np.clip((np.arange(NY) + .5) * CELL / 20 - .5, 0, 53).astype(np.float32))
         f = 1 - cv2.boxFilter(m.astype(np.float32) / 255, -1, n, normalize=False, borderType=cv2.BORDER_CONSTANT) / den; o[k] = cv2.remap(f, gx, gy, cv2.INTER_LINEAR); base[k] = f.min(); whole[k] = max(m[0].max(), m[-1].max(), m[:, 0].max(), m[:, -1].max()) < 60
     if whole.any(): i = np.argsort(sc[whole]); s_, b_ = np.log(sc[whole][i]), base[whole][i]; b = np.interp(np.log(sc), s_, b_); b[np.log(sc) > s_[-1] + .2] = 0
     else: b = np.zeros(len(own))
