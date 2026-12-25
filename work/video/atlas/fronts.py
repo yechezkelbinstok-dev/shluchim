@@ -53,13 +53,13 @@ def _march(T, src, v, st):
             for dx in (-1, 0, 1):
                 a, b = y + dy, x + dx
                 if (dy or dx) and 0 <= a < H and 0 <= b < W and not done[a, b] and np.isfinite(T[a, b]):
-                    n = max(T[a, b], t + st * (dy * dy + dx * dx) ** .5 / v)
+                    n = max(T[a, b], t + st * (dy * dy + dx * dx) ** .5 / v[a, b])
                     if n < o[a, b]: o[a, b] = n; heapq.heappush(q, (n, a, b))
     return o
 def march(T, src, v):
     """the days T made into one advance out of src: no spot is taken before the line has come to it over land, and the line does no more than v km a day
     (a patch ahead of the line, or a strip that goes all at once, was what jumped; the owner, notes 199, 244, 245). With T and v of the time run backwards: no hole is left behind but at src"""
-    return _march(np.asarray(T, float), np.asarray(src, bool), float(v), ST)
+    return _march(np.asarray(T, float), np.asarray(src, bool), np.array(np.broadcast_to(np.asarray(v, float), np.shape(T))), ST)      # (v: one number, or one for each spot)
 def close(T, ends, v):
     """the same from the other side: what is not yet taken always shrinks towards the places where it ends (ends: mask), at no more than v km a day"""
     return -march(-T, ends, v)
@@ -158,6 +158,7 @@ def sd(m): return (edt(m) - edt(~m)) * ST                              # km insi
 def line1939(PL, SU, OLD):
     """how far inside the Soviets' part of Poland; over the old border it runs on (it turned round on it, and bits of that edge stood there as a broken line when the border itself was gone)"""
     d = sd((SU & PL) | OLD); i = edt(~(PL | OLD), return_distances=False, return_indices=True); return d[tuple(i)]
+VARM = float(os.environ.get('VARM', 70))
 def years1939():
     G = Grid(13.8, 47.6, 29.2, 56.2, 'west'); PL = land(G, '1939-08-30', 'Poland'); SU = land(G, '1939-10-07', 'Soviet') | (PL & land(G, '1939-10-07', 'Lithuania'));   # (Vilna and the land round it: taken by the Soviets on 18-19 September, given to Lithuania in October)
     s0, ch, ok = zone(G, 'zones1939_d', 'w1939pl'); end = day('1939-10-05T12:00'); g = lambda v: np.isin(v, (1, 3, 6)); r = lambda v: np.isin(v, (2, 4, 5))
@@ -174,11 +175,16 @@ def years1939():
     # each side comes on as one line from its own border, and what is left shrinks evenly to where it ended: Warsaw with Modlin, one round spot until 28 September, and the country by Kotsk, the last (the owner, notes 244, 245: pockets with corners, holes, small bits).
     # The Soviets go straight to the line agreed on 28 September (they were past it for ten days, and went back: two moves where one is understood)
     yy, xx = np.mgrid[:G.H, :G.W]; km = lambda lo, la: np.hypot(xx - G.px([(lo, la)])[0, 0], yy - G.px([(lo, la)])[0, 1]) * ST; D = PL & SU; edge = lambda m, n: m & (edt(~n) < 1.6); ww = km(20.95, 52.27); kk = km(22.45, 51.64); fall = day('1939-09-28T06:00')
+    GER = edge(PL, ~PL & ~land(G, '1939-08-30', 'Lithuania', 'Latvia', 'Romania', 'Hungary'))      # (the Germans come over their own border and Slovakia's: by Suvalk they came in out of Lithuania, a spot by itself)
     S = march(np.where(D, Si, np.inf), edge(D, OLD), 190.); S = np.where(D & np.isfinite(S), S, np.inf); S = np.where(D, close(S, edge(D, ~D & ~OLD), 300.), np.inf); sov = D & (S <= T + .3)      # (sov: where the Soviets came first)
     T = np.where(D, np.minimum(T, S), T); T = np.where((ww < 100) & PL, np.minimum(T, day('1939-09-19T12:00')), T); T = np.where(PL, T, np.inf); far = kk < 5; T = np.where(far, fall - .3, T); T = np.where(PL, spread(T), np.inf)
     e = PL & (kk < 260) & (T > day('1939-09-19T18:00')) & (ww > 40); T = np.where(e, .4 * T + .6 * (fall - .3 - (kk / 230) ** .9 * 8), T)      # (the last pocket: round)
-    T = np.where(PL, close(march(T, edge(PL, ~PL), 190.), far, 300.), np.inf)
-    T = np.where(PL, close(march(np.where(PL, gf(spread(T), 13 / ST), np.inf), edge(PL, ~PL), 400.), far, 400.), np.inf); T = np.where(ww < 34, np.maximum(T, fall - np.maximum(ww - 21, 0) ** 1.5 * .35 - .9 * np.minimum(ww / 21, 1) ** 2), T)      # (Warsaw and Modlin: round, and at once)
+    T = np.where(PL, close(march(T, GER, 190.), far, 300.), np.inf)
+    T = np.where(PL, close(march(np.where(PL, gf(spread(T), 13 / ST), np.inf), GER, 400.), far, 400.), np.inf)
+    west = np.clip((G.px([(20.9, 52.27)])[0, 0] - xx) * ST / 40, 0, 1) * np.clip((190 - np.abs(yy - G.px([(20.9, 52.27)])[0, 1]) * ST) / 60, 0, 1); T = np.where(PL & (west > 0), np.minimum(T, close(np.where(PL, T, np.inf), PL & (ww < 34), 400. * (1 - west) + VARM * west)), T)      # (the arm that is left west of Warsaw draws in evenly, VARM km a day: its last 130 km went in a third of a second; the owner, note 244)
+    T = np.where(PL & (west > 0), T * (1 - west) + gf(spread(np.where(PL, T, np.inf)), 11 / ST) * west, T)      # (and its end stays round)
+    T = np.where(ww < 34, np.maximum(T, fall - np.maximum(ww - 21, 0) ** 1.5 * .35 - .9 * np.minimum(ww / 21, 1) ** 2), T)      # (Warsaw and Modlin: round, and at once)
+    T = np.where(PL, march(np.where(PL, T, np.inf), GER, 400.), np.inf)
     sov = whole(sov, 24); S = np.where(sov, T, np.maximum(S, T)); S = np.where(D, march(np.where(D, S, np.inf), edge(D, OLD), 400.), np.inf); T, S = np.where(OLD, q, T), np.where(OLD, q, S)
     return G, dict(Tin=smooth(T, 5), Sin=smooth(S, 7), line=line1939(PL, SU, OLD)), []
 def held1939(Z, t):

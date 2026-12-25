@@ -6,6 +6,25 @@ from shapely.ops import polygonize, linemerge, unary_union
 from pyproj import Transformer
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import prep_common as pc
 D = os.environ.get('ATLAS_DATA', '/tmp/claude-0/s/744041121381/scratchpad'); AREA, what = sys.argv[1:3]; pc.AREA = AREA; W, S, E, N = pc.BOX[AREA]; LOD = pc.LOD[AREA]; OUT = f'{D}/atlas/{AREA}'; os.makedirs(OUT, exist_ok=True); T = pc.tr()[0]
+def nile(O):
+    """the branches (Natural Earth) begin 3 km beside the end of the stem (the grid): they are taken up from where they pass it"""
+    c = pr(shapely.Point(31.12, 30.17)); c = np.array([c.x, c.y]); s = min((l for l in O[7]), key=lambda l: np.hypot(*(l[-1] - c)))[-1]
+    for i, l in enumerate(O[6]):
+        for end in (0, -1):
+            q = l if end == 0 else l[::-1]
+            if np.hypot(*(q[0] - s)) < 9: d = np.hypot(*(q - s).T); k = int(np.argmin(np.where(np.arange(len(q)) < 60, d, 99))) + 4; q = np.concatenate([[s], q[k:]]).astype(np.float32); O[6][i] = q if end == 0 else q[::-1]; print('the Nile, joined', k)
+    return O
+def meet(O):
+    """every river runs into the next one: rounding a line off moves it a little away from the end of what flows into it (above Cairo the Nile stood apart from its two branches)"""
+    L = [(k, i) for k in O for i in range(len(O[k])) if len(O[k][i]) > 1]; g = [LineString(O[k][i]) for k, i in L]; t = shapely.STRtree(g); n = 0
+    for j, (k, i) in enumerate(L):
+        for end in (0, -1):
+            p = shapely.Point(O[k][i][end]); q = [m for m in t.query(p.buffer(1.6 if k < 6 else 3.), predicate='intersects') if m != j]
+            if not q: continue
+            m = min(q, key=lambda m: g[m].distance(p)); d = g[m].distance(p)
+            if d < .05: continue
+            z = g[m].interpolate(g[m].project(p)); e = np.float32([[z.x, z.y]]); O[k][i] = np.concatenate([e, O[k][i]]) if end == 0 else np.concatenate([O[k][i], e]); n += 1
+    print('river ends brought to the river they run into:', n, flush=True); return O
 def scraps(O, OUT, least=25.):
     """without the short pieces of river (km) that begin and end nowhere: not in the sea, a lake or another river"""
     import pickle, numpy as np; from scipy.spatial import cKDTree
@@ -122,6 +141,8 @@ elif what == 'rivers':
             if re.search('Jordan|Yarmuk|Yarkon|Kishon|Litani|Hasban|Snir|Nahal Dan|Zarqa', n): O.setdefault(1 if 'Jordan' in n else 0, []).append(np.asarray(pr(LineString(l)).coords, np.float32))
         O[0].append(np.float32(pr(LineString([(35.16694, 32.642629), (35.1745, 32.6395), (35.183625, 32.636859)])).coords))   # (the Kishon has a gap in the source)
     O = scraps(O, OUT)
+    if AREA == 'west': O = nile(O)
+    O = meet(O)
     for k in sorted(O): print(f'class {k} ({12 * 2 ** k} m3/s and up): {len(O[k])} lines', flush=True)
     pickle.dump(O, open(f'{OUT}/rivers.pkl', 'wb'), 4)
 elif what == 'sizes':

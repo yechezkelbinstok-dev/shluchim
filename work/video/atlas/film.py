@@ -419,11 +419,11 @@ class Film:
             o = pickle.load(open(f'{at.D}/{s.area}/states/{n}.pkl', 'rb')); s._own[n, lod] = {}; [s._own[n, lod].setdefault(co.GROUP.get(k, k), []).append(g) for k, g in o['fills'][lod]]; s._st[n, lod] = ([(co.colour(co.GROUP.get(k, k) if n < '1918-10-30' or k not in co.HABS else k, n), at.path(g), co.GROUP.get(k, k)) for k, g in o['fills'][lod]], at.lpath(o['lines'][lod]))
         return s._st[n, lod]
     def hue(s, k, col, f):
-        """a country's colour at a frame: Germany darkens slowly after January 1933, and the lands it takes whole go over to its colour"""
+        """a country's colour at a frame: Germany darkens as its name turns to Nazi Germany (note 241), and the lands it takes whole go over to its colour"""
         if s.area != 'west' or k not in co.DARK: return col
         a = co.DARK[k]; h = lambda d, n: ease((f - s.day(d)) / n)
         if k != 'Germany': return blend(col, a[2], h(a[0], 130) * (1 - h(a[1], 130)))
-        return blend(col, co.NAZI, h(a[0], 260) * (1 - h(a[1], 130)))
+        return blend(col, co.NAZI, h(a[0], 100) * (1 - h(a[1], 130)))
     def day(s, d):
         if d not in s._day: t = np.datetime64(d, 'ms').astype(np.int64); i = int(np.searchsorted(s.date, t)); s._day[d] = -9999 if i == 0 else i if i < len(s.date) else 10 ** 9
         return s._day[d]
@@ -435,7 +435,7 @@ class Film:
         if q: al += (240 - al) * h(q[0], 130) * (1 - h(q[1], 130))
         elif t in UNDER and s.area == 'west': al = 240
         u = 0.
-        if t == 'GERMANY' and s.area == 'west': q = co.DARK['Germany']; u = ease((f - s.day(q[0]) - 95) / 50) * (1 - ease((f - s.day(q[1]) - 40) / 50))      # (as its land turns dark the letters turn light, each with its own glow, so it can be read all the time; note 266)
+        if t == 'GERMANY' and s.area == 'west': q = co.DARK['Germany']; u = ease((f - s.day(q[0]) - 30) / 36) * (1 - ease((f - s.day(q[1]) - 40) / 50))      # (as its land turns dark the letters turn light, each with its own glow, so it can be read all the time; note 266)
         if u < 1: name(c, v, x, y, 'm', sz, skia.ColorSetARGB(round(al), 48, 40, 36), a * (1 - u), ls, 'c', .8, 8, calm=.62 if hl else 0.)
         if u > 0: name(c, v, x, y, 'm', sz, skia.ColorSetARGB(238, 243, 238, 228), a * u, ls, 'c', .7, 9, halo=(38, 34, 37))
     def seen(s, day, sc, f, lod=None): a, b = s.state(day, sc, lod); return [(s.hue(k, c, f), p) for c, p, k in a], b
@@ -456,7 +456,7 @@ class Film:
     def view(s, f):
         sc = s.sc[f]; r = s.cam[f, 3]; cx, cy = s.ck[f]; a, b = math.cos(r) * sc, math.sin(r) * sc; return lambda P: np.stack([960 + a * (P[..., 0] - cx) - b * (P[..., 1] - cy), 540 + b * (P[..., 0] - cx) + a * (P[..., 1] - cy)], -1)
     def caps(s, cap):                                                  # a caption's lines, as even as they come, never over 1560 px
-        t = cap['text'].replace("'", '’')
+        t = re.sub(r'"([^"]*)"', r'“\1”', cap['text'].replace("'", '’'))
         if t not in s._cap:
             from itertools import combinations; w = t.split(' '); n = max(1, math.ceil(width(t, 'm', 42) / 1560))
             while True:
