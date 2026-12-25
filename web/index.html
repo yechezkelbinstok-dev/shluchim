@@ -477,6 +477,15 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
 #card .cc-flagrow { display: flex; align-items: flex-start; gap: 9px; margin-top: 12px; color: var(--ink); font-size: 13px; line-height: 1.4; }
 #card .cc-flagrow .ic { flex: none; width: 14px; height: 14px; margin-top: 2px; color: var(--accent); }
 #card .cc-flagrow .lbl { color: var(--muted); }
+/* the flagship's name as a quiet button to it (owner, Dec 25: "something subtle"): the text as it was, a small chevron after
+   it, underlined and in the accent on hover */
+#card .cc-go { all: unset; cursor: pointer; color: inherit; border-radius: 3px; }
+#card .cc-go .go { display: inline-block; width: 11px; height: 11px; margin-inline-start: 3px; vertical-align: -1px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; opacity: .45; transition: opacity .15s, transform .15s; }
+:root[dir="rtl"] #card .cc-go .go { transform: scaleX(-1); }
+#card .cc-go:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
+#card .cc-go:hover .go { opacity: 1; transform: translateX(2px); }
+:root[dir="rtl"] #card .cc-go:hover .go { transform: scaleX(-1) translateX(2px); }
+#card .cc-go:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 #card .cc-countrow { align-items: center; color: var(--muted); }
 #card .cc-countrow span { color: var(--muted); }
 #card .cc-countrow .ic.dot { width: 14px; height: 14px; margin-top: 0; color: #163e74; }
@@ -2653,7 +2662,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
         : personRow(initialsOf(head), `${esc(head)}${s.headDisputed ? ` <span class="flag">(${HE ? 'במחלוקת' : 'disputed'})</span>` : ''}`, ageOf(AGES.subs[s.id], s.head), 'var(--sub)', HE && /^Mrs\.? /.test(s.head) ? 'שלוחה אזורית' : tr('Regional director'), true)}${
         // a vaad under its regional director (Long Island's under Rabbi Teldon, as Israel's is under Rabbi Aharonov: owner, Dec 19)
         s.vaad && s.head !== s.vaad ? `<div style="margin-top:11px">${membersHTML({ vaadMembers: s.vaadMembers, states: new Set(s.parts.map((p) => p.state)) }, `${tr('Leadership')}: ${esc(HE ? s.vaadHe || s.vaad : s.vaad)}`)}</div>` : ''}</div>${
-        c ? `<div class="cc-flagrow">${icon('star')}<span><span class="lbl">${tr('Flagship')}:</span> ${esc(c.name)}${c.city ? `, ${esc(c.city)}` : ''}</span></div>` : ''}
+        c ? `<div class="cc-flagrow">${icon('star')}<span><span class="lbl">${tr('Flagship')}:</span> ${flagGo(c.id, `${esc(c.name)}${c.city ? `, ${esc(c.city)}` : ''}`)}</span></div>` : ''}
       ${ccTiles(n, m, k, f)}${parent ? ctxRow(parent, shetachWithHead(parent)) : ''}</div>`;
   }
 
@@ -3858,6 +3867,10 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
   }
 
   // ---- the everyday cards (owner, Nov 4: "very, very nice and beautifully made, like well done") ----
+  // a flagship's name on a shetach's card as a quiet button to it: the map goes there and opens its card (owner, Dec 25:
+  // "add a button to the main card of the Shetach ... you press the button and it will zoom in and open up the flagship
+  // center. but something subtle"); plain text where its house isn't on the map
+  const flagGo = (id, label) => (id && dotOfCenter.get(String(id)) ? `<button type="button" class="cc-go" data-center="${esc(String(id))}" title="${HE ? 'למוסד' : 'Go to it'}">${label}<svg class="go" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5"/></svg></button>` : label);
   const icon = (k) => (k === 'star' ? `<svg class="ic" viewBox="-7.5 -7.5 15 15" aria-hidden="true"><path d="${STAR}" fill="currentColor"/></svg>`
     : k === 'mush' ? `<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="${MUSHROOM_CAP}" fill="currentColor"/><path d="${MUSHROOM_STEM}" fill="currentColor" opacity=".55"/></svg>`
     : k === 'kick' ? kickSVG('ic asp')
@@ -4361,7 +4374,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     const caps = capitals.filter((c) => !c.honor && c.s === s);
     // "Flagship: …" (owner, Nov 4: "flagship rather than capital."), or for a disputed shetach "Flagship (Chaim Tzvi
     // Groner): …", one per claimant
-    const capital = caps.map((c) => `<div class="cc-flagrow">${icon('star')}<span><span class="lbl">${tr('Flagship')}${c.for ? ` (${esc(c.for)})` : ''}:</span> ${esc(c.name)}${c.city ? `, ${esc(c.city)}` : ''}</span></div>`).join('');
+    const capital = caps.map((c) => `<div class="cc-flagrow">${icon('star')}<span><span class="lbl">${tr('Flagship')}${c.for ? ` (${esc(c.for)})` : ''}:</span> ${flagGo(c.centerId, `${esc(c.name)}${c.city ? `, ${esc(c.city)}` : ''}`)}</span></div>`).join('');
     // a family at the head (Pinson, Blumenfeld): "Shluchim: Pinson family" (they are the shluchim there)
     // its shape on the small map (its flagship starred), its name big; who leads it with his initials; its flagship; its
     // numbers; "Zoom in" along its foot
@@ -4445,6 +4458,8 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     if (e.target.closest('.close')) { hideCard(); return; }
     const ns = e.target.closest('.net-show');
     if (ns) { const n = networks().get(ns.dataset.net); if (n && netPinned === n) unpinNet(); else if (n) pinNet(n); return; }
+    const go = e.target.closest('.cc-go');
+    if (go) { const d = dotOfCenter.get(go.dataset.center); if (d) goToHit({ kind: 'center', d, c: d.centers.find((x) => x.id === go.dataset.center) }); return; }
     const z = e.target.closest('.zoomto');
     if (z) {
       hideCard();
