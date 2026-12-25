@@ -92,21 +92,25 @@ class Part:
         import hashlib, pickle; h = hashlib.md5(b''.join([s.sc.tobytes(), s.ck.tobytes(), s.date.tobytes(), *[q['name'].encode() + q['X'].tobytes() + q['B'].tobytes() + q['bi'].tobytes() + q['ok'].tobytes() for q in s.items]])).hexdigest(); d = f'{film.at.D}/names_cache'; os.makedirs(d, exist_ok=True); cf = f'{d}/part{s.part}.pkl'
         if os.path.exists(cf):                                          # (the slow part, kept for as long as neither the camera nor the towns change)
             z = pickle.load(open(cf, 'rb'))
-            if z['h'] == h and 'P' in z: s.P, s.o = z['P'], z['o']; [q.update(ln=a, tl=b) for q, a, b in zip(s.items, z['ln'], z['tl'])]; return
-        P, o = [], [0]
+            if z['h'] == h and 'oi' in z: s.P, s.o, s.oi = z['P'], z['o'], z['oi']; [q.update(ln=a, tl=b) for q, a, b in zip(s.items, z['ln'], z['tl'])]; return
+        P, o, oi = [], [0], []
         for ci, f in zip(s.ci, s.fr - s.n0[s.ci]):
             F = s.F[ci]; d = F.dist[f]; L = [p for p, *_ in F.lines(f)] + [p for q in F.rest(f) for p, _ in q[1]]; g = next((g for g in F.C['legs'] if g['d0'] <= d + 1 and d < g['d1'] - .5), None)
             if g: L.append(F.path[(F.pd >= g['d0']) & (F.pd <= g['d1'])])
-            L = [p for p in L if len(p) > 1]
-            if L: p = F.view(f)(np.vstack([F.dense(q[F.thin(q, .5 / F.sc[f])], 9 / F.sc[f]) for q in L])); p = p[(p[:, 0] > -20) & (p[:, 0] < 1940) & (p[:, 1] > -20) & (p[:, 1] < 1100)]; P.append(p)
-            o.append(o[-1] + (len(P[-1]) if L else 0))
-        s.P = np.vstack(P) if P else np.zeros((0, 2)); s.o = np.array(o)
+            t = 0; V = F.view(f); now = F.dist[min(f + 150, len(F.dist) - 1)] > d + .5 or F.dist[max(0, f - 5)] < d - .05      # (the leg he is on, or sets out on within the next two or three seconds)
+            for j, q in enumerate(L):
+                if g and j == len(L) - 1: oi.append(o[-1] + (len(o_) if t else 0) if not now else -1)
+                if len(q) > 1: p = V(F.dense(q[F.thin(q, .5 / F.sc[f])], 9 / F.sc[f])); p = p[(p[:, 0] > -20) & (p[:, 0] < 1940) & (p[:, 1] > -20) & (p[:, 1] < 1100)]; o_ = np.vstack([o_, p]) if t else p; t = 1
+            if not g: oi.append(-1)
+            if t: P.append(o_)
+            o.append(o[-1] + (len(o_) if t else 0))
+        s.P = np.vstack(P) if P else np.zeros((0, 2)); s.o = np.array(o); oi = np.array(oi); s.oi = np.where(oi < 0, s.o[1:], oi)      # (up to where the lines are that are drawn already: the countries' names keep off these alone, landways.py)
         s.tl = []
         for ci, F in enumerate(s.F):
             for t, r in F.tch: s.tl.append((t, None if r is None else np.vstack([F.dense(q, 1.) for q in F.tchraw[(t, max(r))]]) if F.tchraw[(t, max(r))] else None))
             break
         for q in s.items: q['ln'] = through(q['X'], q['Y'], q['on'], q['B'], q['bi'], s.P, s.o) if len(s.P) else np.zeros((len(q['B'][0]), s.M)); q['tl'] = s.tchum(q)
-        pickle.dump({'h': h, 'P': s.P, 'o': s.o, 'ln': [q['ln'] for q in s.items], 'tl': [q['tl'] for q in s.items]}, open(cf, 'wb'))
+        pickle.dump({'h': h, 'P': s.P, 'o': s.o, 'oi': s.oi, 'ln': [q['ln'] for q in s.items], 'tl': [q['tl'] for q in s.items]}, open(cf, 'wb'))
     def tchum(s, q):
         o = np.zeros((q['B'].shape[1], s.M))
         if not s.tl or q['land']: return o

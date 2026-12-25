@@ -8,7 +8,7 @@ import countries as co, prep_common as pc
 from numba import njit
 from scipy.ndimage import uniform_filter1d
 HERE = os.path.dirname(os.path.abspath(__file__)); EACH = 3; Q = 4; CELL = 16; NX, NY = 1920 // CELL, 1080 // CELL + 1; REACH = 6                # looks (a tenth of a second) between two steps; the masks are a quarter of the picture; px between two places tried; places a step
-PULL, STILL, DRIFT = .010, .5, .03                                        # what a px costs that the name goes over the map: while the camera moves, while it stands, and while it stands but the land itself is changing (a front)
+PULL, STILL, DRIFT = .010, 1.2, .03                                        # what a px costs that the name goes over the map: while the camera moves, while it stands, and while it stands but the land itself is changing (a front)
 WAR = {'WHITE': 'White', 'UKRAI': 'Ukraine'}                              # (these drift with their armies: warnames.py)
 HELD = {'POLAND': 'Poland', 'ESTONIA': 'Estonia', 'LATVIA': 'Latvia', 'LITHUANIA': 'Lithuania', 'ROMANIA': 'Romania', 'FINLAND': 'Finland'}
 FILE = lambda part: f'{HERE}/names_plan/ways{part}.npz'
@@ -113,7 +113,7 @@ def costs(own, sea, w, h, x0):
     bw, bh = max(3, int(round((w + 14) / Q))) | 1, max(3, int(round((h + 8) / Q))) | 1; big = lambda a: cv2.boxFilter(a.astype(np.float32), -1, (bw, bh), borderType=cv2.BORDER_CONSTANT); out = big(1 - own); wet = big(sea & (1 - own)); hard = out - wet
     _, lab, st, ce = cv2.connectedComponentsWithStats(own); j = 1 + int(st[1:, 4].argmax()); asp = float(np.clip(w / h * .6, 1., 4.5)); m = np.uint8(lab == j) if st[j, 4] * Q * Q > w * h * 1.6 else own; s = cv2.resize(m, (max(8, int(W_ / asp)), H_), interpolation=cv2.INTER_AREA); D = cv2.distanceTransform(np.pad(s, 1), cv2.DIST_L2, 5)[1:-1, 1:-1]; top = float(D.max()); D = cv2.resize(D, (W_, H_), interpolation=cv2.INTER_LINEAR) / max(top, 1e-6)
     yy, xx = np.mgrid[0:H_, 0:W_]; sx = np.sqrt((m * (xx - ce[j][0]) ** 2).sum() / m.sum()) + 1; sy = np.sqrt((m * (yy - ce[j][1]) ** 2).sum() / m.sum()) + 1; e = np.hypot((xx - ce[j][0]) / sx, (yy - ce[j][1]) / sy)
-    C = 1.5 * (1 - np.clip(D, 0, 1)) + .75 * np.minimum(e, 2.5) + 30 * np.clip(hard - .015, 0, 1) + 9 * np.clip(wet - .03, 0, 1) + (own == 0) * .6
+    C = 2.1 * (1 - np.clip(D, 0, 1)) + 1.4 * np.minimum(e, 2.5) + 30 * np.clip(hard - .015, 0, 1) + 9 * np.clip(wet - .03, 0, 1) + (own == 0) * .6
     g = 26 / Q; bad = (xx < w / 2 / Q + g) | (xx > W_ - w / 2 / Q - g) | (yy < h / 2 / Q + g * .6) | (yy > H_ - h / 2 / Q - g * .6); C[bad] += 30
     gx = np.clip(((np.arange(NX) + .5) * CELL + x0 + w / 2) / Q, 0, W_ - 1); gy = np.clip(((np.arange(NY) + .5) * CELL) / Q, 0, H_ - 1); o = cv2.remap(C.astype(np.float32), *[a.astype(np.float32) for a in np.meshgrid(gx, gy)], cv2.INTER_LINEAR)
     X = (np.arange(NX) + .5) * CELL + x0 + w / 2; o[:, (X < w / 2) | (X > 1920 - w / 2)] += 30; return o
@@ -121,7 +121,7 @@ def block(o, x0, y0, x1, y1, w, h, dx, add):
     """a box on the picture that the name must keep off (dx: from its place to its middle)"""
     X = (np.arange(NX) + .5) * CELL + dx; Y = (np.arange(NY) + .5) * CELL; a = (X > x0 - w / 2) & (X < x1 + w / 2); b = (Y > y0 - h / 2) & (Y < y1 + h / 2); o[np.ix_(b, a)] += add
 @njit(cache=True)
-def way(C, A, still, has, start, away=2.6):
+def way(C, A, still, has, start, away=3.2):
     """the way of one name: C[k, y, x] what a place costs, A[k] the camera (a, b, x, y: picture = R(p - c) + middle), still[k] what a px of going over the map costs. The place is kept in km, so that standing still is truly still"""
     K, H, W = C.shape; INF = np.float32(1e9); N = H * W; S = np.full(N, INF); G = np.zeros((N, 2)); soff = 0. ; frm = np.full((K, N), -9, np.int32); off = np.full(K, -9, np.int32); P = np.zeros((K, N, 2), np.float32)
     for k in range(K):
@@ -211,7 +211,7 @@ def main(part, check=False):
             if w in z.files: put_[i] = z[w], up
     global _one
     def _one(m):
-        A = [i for i in N if co.NAMES[i][0] <= S.day[m] < co.NAMES[i][1]]; own, sea = L.look(m, A, who); o = {}; pts = S.P[S.o[m]:S.o[m + 1]] if len(S.P) else np.zeros((0, 2))
+        A = [i for i in N if co.NAMES[i][0] <= S.day[m] < co.NAMES[i][1]]; own, sea = L.look(m, A, who); o = {}; pts = S.P[S.o[m]:S.oi[m]] if len(S.P) else np.zeros((0, 2))
         for i in A:
             w, h, x0 = box[i]; C = costs(own[i], sea, w, h, x0)
             if C is None: continue
@@ -220,13 +220,13 @@ def main(part, check=False):
                 if not up[m]: continue
                 b = q['B'][q['bi'][m], sd]; X, Y, r = q['X'][m], q['Y'][m], q['r'][m] + 2; big = q['kd'][m] < 3 or q['here'][m]
                 if X + b[2] < -20 or X + b[0] > 1940 or Y < -40 or Y > 1120: continue
-                block(C, min(X + b[0], X - r), min(Y + b[1], Y - r), max(X + b[2], X + r), max(Y + b[3], Y + r), w + 26, h + 12, dx, 9. if big else 4.); block(C, X + b[0], Y + b[1], X + b[2], Y + b[3], w + 84, h + 44, dx, .55); block(C, X - r, Y - r, X + r, Y + r, w + 60, h + 40, dx, .3)
+                block(C, min(X + b[0], X - r), min(Y + b[1], Y - r), max(X + b[2], X + r), max(Y + b[3], Y + r), w + 26, h + 12, dx, 9. if big else 4.); block(C, X + b[0], Y + b[1], X + b[2], Y + b[3], w + (110 if big else 84), h + (84 if big else 44), dx, .7 if big else .3); block(C, X - r, Y - r, X + r, Y + r, w + (100 if big else 60), h + (84 if big else 40), dx, .4 if big else .2)
             for q in war:
                 if q['ok'][m] and q['on'][m]: b = q['B'][0, 0]; block(C, q['X'][m] + b[0], q['Y'][m] + b[1], q['X'][m] + b[2], q['Y'][m] + b[3], w + 40, h + 20, dx, 9.)
             block(C, *S.title[m], w + 20, h + 20, dx, 12.)
             if S.cap[m][0] > -1e5: block(C, *S.cap[m], w + 30, h + 20, dx, 12.); block(C, *S.cap[m], w + 90, h + 64, dx, .7)
             if len(pts):                                               # (his way: not through the name)
-                g = np.zeros((1080 // Q, 1920 // Q), np.float32); p = np.round(pts / Q).astype(int); p = p[(p[:, 0] >= 0) & (p[:, 0] < g.shape[1]) & (p[:, 1] >= 0) & (p[:, 1] < g.shape[0])]; g[p[:, 1], p[:, 0]] = 1; z = cv2.dilate(g, np.ones((max(1, int((h + 8) / Q)) | 1, max(1, int((w + 8) / Q)) | 1), np.uint8)); X = np.clip(((np.arange(NX) + .5) * CELL + dx) / Q, 0, g.shape[1] - 1).astype(int); Y = np.clip((np.arange(NY) + .5) * CELL / Q, 0, g.shape[0] - 1).astype(int); z = z * 5. + .5 * cv2.dilate(g, np.ones((int((h + 50) / Q) | 1, int((w + 60) / Q) | 1), np.uint8)); C += z[np.ix_(Y, X)]
+                g = np.zeros((1080 // Q, 1920 // Q), np.float32); p = np.round(pts / Q).astype(int); p = p[(p[:, 0] >= 0) & (p[:, 0] < g.shape[1]) & (p[:, 1] >= 0) & (p[:, 1] < g.shape[0])]; g[p[:, 1], p[:, 0]] = 1; z = cv2.dilate(g, np.ones((max(1, int((h + 8) / Q)) | 1, max(1, int((w + 8) / Q)) | 1), np.uint8)); X = np.clip(((np.arange(NX) + .5) * CELL + dx) / Q, 0, g.shape[1] - 1).astype(int); Y = np.clip((np.arange(NY) + .5) * CELL / Q, 0, g.shape[0] - 1).astype(int); z = z * 5. + .35 * cv2.dilate(g, np.ones((int((h + 50) / Q) | 1, int((w + 60) / Q) | 1), np.uint8)); C += z[np.ix_(Y, X)]
             if check:                                                  # (what is really on the picture, measured: the share of the name's box off its own land, over the sea, and what its place costs beside the best there is)
                 if i not in put_: continue
                 a, b, cx, cy = np.cos(S.rot[S.fr[m]]) * S.sc[S.fr[m]], np.sin(S.rot[S.fr[m]]) * S.sc[S.fr[m]], *S.ck[S.fr[m]]; gx, gy = put_[i][0][m] - (cx, cy); X, Y = 960 + a * gx - b * gy, 540 + b * gx + a * gy; x_, y_ = int(np.clip(X // CELL, 0, NX - 1)), int(np.clip(Y // CELL, 0, NY - 1)); q = [int(round(v / Q)) for v in (X + x0, Y - h / 2 + 3, X + x0 + w, Y + h / 2 - 3)]; q = max(0, q[0]), max(0, q[1]), max(0, q[2]), max(0, q[3]); z, s_ = own[i][q[1]:q[3] + 1, q[0]:q[2] + 1], sea[q[1]:q[3] + 1, q[0]:q[2] + 1]
@@ -249,11 +249,11 @@ def main(part, check=False):
         k0, k1 = ks[0], ks[-1] + 1; w, h, x0 = box[i]; C = np.full((k1 - k0, NY, NX), 60., np.float32); has = np.zeros(k1 - k0, bool)
         own = np.zeros((k1 - k0, 54, 96), np.uint8)
         for k in ks: C[k - k0], own[k - k0] = R[k].pop(i); has[k - k0] = True
-        ch = np.r_[0, np.abs(np.diff(own.astype(np.int16), axis=0)).sum((1, 2)) / 255. / np.maximum(1, own[1:].sum((1, 2)) / 255.)] * has * np.r_[False, has[:-1]]; ch = uniform_filter1d(ch, 9, mode='constant') * 100 / EACH      # (how much of its land changes hands, percent a tenth of a second)
+        ch = np.r_[0, np.abs(np.diff(own.astype(np.int16), axis=0)).sum((1, 2)) / 255. / np.maximum(1, own[1:].sum((1, 2)) / 255.)] * has * np.r_[False, has[:-1]] * (v[k0:k1] < 3); ch = uniform_filter1d(ch, 9, mode='constant') * 100 / EACH      # (how much of its land changes hands, percent a tenth of a second)
         for k in ks:                                                   # (names set down before it)
             for b in put.get(k, ()): block(C[k - k0], *b, w + 44, h + 20, x0 + w / 2, 14.)
         st = still[k0:k1].copy(); st = np.minimum(st, np.where(ch > .12, DRIFT, 9.)); drift.setdefault(i, np.zeros(len(K)))[k0:k1] = np.clip(ch / .12, 0, 1) * 60; prev = next((D[j] for j in D if co.NAMES[j][1] == co.NAMES[i][0] and who[j] == who[i] and np.hypot(*(np.array(F0.N[j][3:5]) - np.array(F0.N[i][3:5]))) < 420 and D[j][1][max(0, k0 - 2)]), None); start = np.array(prev[0][max(0, k0 - 1)] if prev else (-1e9, -1e9), float)
-        p, P, val = way(C, A[k0:k1], st, has, start, 1.7 if F0.N[i][5] <= 19 else 2.6)      # (a small country at the picture's side goes without its name sooner than have it hang over the sea)
+        p, P, val = way(C, A[k0:k1], st, has, start, 2.3 if F0.N[i][5] <= 19 else 3.2)      # (a small country at the picture's side goes without its name sooner than have it hang over the sea)
         g = np.zeros((k1 - k0, 2)); on = p >= 0; g[on] = P[np.nonzero(on)[0], p[on]]; G_ = np.zeros((len(K), 2)); O_ = np.zeros(len(K), bool); G_[k0:k1] = g; O_[k0:k1] = on; c = np.array([C[k, p[k] // NX, p[k] % NX] if on[k] else np.nan for k in range(k1 - k0)]); D[i] = (G_, O_)
         for k in np.nonzero(O_)[0]:
             a, b, cx, cy = A[k]; dx, dy = G_[k] - (cx, cy); X, Y = 960 + a * dx - b * dy + x0, 540 + b * dx + a * dy; put.setdefault(k, []).append((X, Y - h / 2, X + w, Y + h / 2))
