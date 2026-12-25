@@ -89,7 +89,7 @@ STEP = 20.                                                                  # km
 def walk(m):
     """every side's land grows only from its own edge, STEP at a look: land that goes over in one day (Galicia on 12 November 1918, the strip between the Ukraine and the Germans in 1917) was filled in in three frames;
     a side that comes up where it had nothing begins from the deepest spot of its land. The spots that cannot be reached yet stay with whoever had them"""
-    o = [m[0].copy()]
+    P = past(); I = np.indices(m[0].shape); out = (P[0] != I[0]) | (P[1] != I[1]); m = np.where(out, -1, m); o = [m[0].copy()]      # (only over the land the war was on: past it every spot goes with the nearest of that land, below; else a side came walking in from the sea)
     for k in range(1, len(m)):
         a, b = o[-1], m[k]; n = a.copy(); w = a != b
         if w.any():
@@ -101,27 +101,35 @@ def walk(m):
                     for q in np.nonzero(~has)[0]:
                         if q: y, x = np.unravel_index(np.argmax(np.where(L == q, e, 0)), T.shape); yy, xx = np.ogrid[:T.shape[0], :T.shape[1]]; n[(L == q) & (np.hypot(yy - y, xx - x) <= 1.5)] = i
         o.append(n)
-    return np.stack(o)
+    return np.stack(o)[:, P[0], P[1]]
 def dist(m):
     m, s = under(m); o = np.empty((len(ALL),) + m.shape, np.int16)
     for i, w in enumerate(ALL):
         a = s[w] if w in s else m == i; o[i] = np.int16(-FAR * 100) if not a.any() else np.clip(np.where(a, edt(a) if not a.all() else 1e3, -edt(~a)) * ST * 2, -FAR, FAR) * 100
     return o
+def held(p, u, clip, k):
+    """who() for all the days, kept (it takes most of the time); a new one when the dates, civil.py or who() itself change"""
+    import inspect; k = hashlib.sha1((k + inspect.getsource(who) + inspect.getsource(war) + inspect.getsource(notukr) + inspect.getsource(rostov)).encode()).hexdigest()[:12]; f = f'/dev/shm/who_{clip}_{k}.npy'
+    if not os.path.exists(f): np.save(f, np.stack(p.map(who, u.tolist(), chunksize=max(1, len(u) // 16 + 1))))
+    return np.load(f)
 def make(clip, dates):
     """dates: the clip's, one a frame, in days"""
     t = np.asarray(dates, float); on = np.nonzero((t >= civil.A0) & (t < civil.Z0))[0]
     if not len(on): return None
     import cv2; from skimage.measure import find_contours
     fr = np.arange(on[0], on[-1] + KEY, KEY); q = np.round(t[np.minimum(fr, on[-1])], 2); u, inv = np.unique(q, return_inverse=True); W = civil.War()
-    with Pool(int(os.environ.get('N', 4))) as p: M = np.stack(p.map(who, u.tolist(), chunksize=max(1, len(u) // 16 + 1))); print('who', flush=True); M = walk(M[inv]); D = np.stack(p.map(dist, list(M), chunksize=len(M) // 16 + 1))
-    global P_, FR, WX; s = EVEN / KEY; P_ = np.stack([g1(D[:, i].astype(np.float32) / 100, s, axis=0, mode='nearest').astype(np.float16) for i in range(len(ALL))]); FR = fr; WX = (W.x0, W.y0, *W.start['Germany'].shape)
+    with Pool(int(os.environ.get('N', 4))) as p:
+        M = held(p, u, clip, key(t)); print('who', flush=True); M = walk(M[inv]); D = np.empty((len(M), len(ALL)) + M.shape[1:], np.int16)
+        for k, r in enumerate(p.imap(dist, M, chunksize=8)): D[k] = r
+    global P_, FR, WX; s = EVEN / KEY; P_ = D.view(np.float16); FR = fr; WX = (W.x0, W.y0, *W.start['Germany'].shape)
+    for i in range(len(ALL)): P_[:, i] = g1(D[:, i].astype(np.float32) / 100, s, axis=0, mode='nearest')      # (in the same memory: 3.5 GB for the Rebbe Rashab's clip, not three times that)
     al = np.arange(on[0], on[-1] + 1)
     with Pool(int(os.environ.get('N', 4))) as p: R = p.map(rings, al.tolist(), chunksize=len(al) // 32 + 1)
     pickle.dump(dict(key=key(t), rings=dict(zip(al.tolist(), R))), open(f'{at.D}/fronts/flow_{clip}.pkl', 'wb'), 4); return al
 def rings(f):
     """who stands where on one frame, as outlines (between two looks the distances run on evenly)"""
     import cv2; from skimage.measure import find_contours
-    k = min((f - FR[0]) // KEY, len(FR) - 2); u = np.float32((f - FR[k]) / KEY); a = P_[:, k].astype(np.float32) * (1 - u) + P_[:, k + 1].astype(np.float32) * u; big = [i for i, w in enumerate(ALL) if w not in SMALLS]; s_ = np.partition(a[big], -2, 0)[-2:]; o = []; x0, y0, H, Wd = WX; M = {}
+    k = min((f - FR[0]) // KEY, len(FR) - 2); u = np.float32((f - FR[k]) / KEY); a = P_[k].astype(np.float32) * (1 - u) + P_[k + 1].astype(np.float32) * u; big = [i for i, w in enumerate(ALL) if w not in SMALLS]; s_ = np.partition(a[big], -2, 0)[-2:]; o = []; x0, y0, H, Wd = WX; M = {}
     for i, w in enumerate(ALL):
         m = a[i] * 2 if w in SMALLS else a[i] - np.where(a[i] >= s_[1], s_[0], s_[1])
         if m.max() > 0: M[w] = gf(cv2.warpAffine(gf(m, 1.1), np.float32([[2, 0, 0], [0, 2, 0]]), (Wd, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE), 1.)

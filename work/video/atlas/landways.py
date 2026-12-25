@@ -168,7 +168,7 @@ def way(C, A, still, has, start, away=3.2):
         o[k] = i
         i = off[-i - 1, k] if i < 0 else frm[k, i]
     return o, P, m
-SIDE = [('france', 1180, 1640, 'FRANCE', 672, 868, 1530, 610)]                     # (1940: left of this line above this height, so that it goes down past “Vichy” and not over it; until the last frame given no lower than the last height)
+SIDE = [('france', 1180, 1640, 'FRANCE', 684, 904, 1530, 610)]                     # (1940: left of this line above this height, so that it goes down past “Vichy” and not over it; until the last frame given no lower than the last height)
 WAIT = [('frierdiker_rebbe', 8190, 8385, 'SOVIET UNION', 0, 736)]      # (1928: it goes down past Homel, Niezhin, Haditch and Kiev only once they have gone out of the picture)
 def clear(S, e, C, A, k_, vel):
     """the way made even can be drawn back over a town it had gone round (SOVIET UNION over “Niezhin”, 1928): there it is eased off again, softly, and only while the camera moves"""

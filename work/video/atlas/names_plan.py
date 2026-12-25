@@ -11,7 +11,9 @@ WORTH = {'hq': 10., 'place': 3., 'mid': 2.8, 'chabad': 1.3, 'town': 1., 'land': 
 STILL, MOVE, ZOOM, EDGE = 60., 14., 3., .4                                                                       # what it costs to come or to go: in a still picture, while the camera goes along, in a zoom, by the edge
 SIDE = np.array((0, .03, .05, .06, .07, .08, .10, .11))                                                         # right of its dot if all else is equal, then left, above, below, the corners
 LOOKS = ('hq', 'place', 'mid', 'chabad', 'town')
-OFF = [('Kiev', 'frierdiker_rebbe', 8080, 10100)]
+OFF = [('Kiev', 'frierdiker_rebbe', 8080, 10100), ('Vichy', 'rr1930', 0, 15881), ('Vichy', 'poland', 0, 7090),
+       *((n, c, 0, 99999) for n in ('Gander', 'Shannon') for c in ('rr1930', 'poland', 'france', 'chicago'))]      # (Vichy: nothing there before June 1940; Gander and Shannon: only the flight of March 1947)
+HAND = {'Vichy': 3}                                                        # a town's side by hand (under its dot: FRANCE goes down past it in May 1940, his road to Paris and to Nice is above and right of it)
 SIDES = ('RED ARMY', 'WHITE ARMY', 'WHITE\nARMY', 'UKRAINIAN\nNATIONALISTS', 'GERMAN AND\nAUSTRIAN ARMIES', 'T’CHUM\nHAMOSHAV', 'T’CHUM HAMOSHAV')                       # each side of the Civil War has its name as soon as it has land, however short it is (note 214)
 class Part:
     def __init__(s, part):
@@ -144,6 +146,8 @@ class Part:
         s.cuts = np.stack([q['cut'] if q.get('cut') is not None else np.zeros(s.M, bool) for q in I])
         s.ln = np.zeros((n, 8, s.M), np.float32)
         for j, q in enumerate(I): s.ln[j, :s.ns[j]] = q['ln'] * (.35 if q['stop'] else .8) + q['tl'] * .5 + rv(q['name'])[:s.ns[j], None]
+        for j, q in enumerate(I):
+            if q['name'] in HAND: s.ln[j, np.nonzero(np.arange(s.ns[j]) != HAND[q['name']])[0]] += 40.
         s.want = np.full(n, -1); hint = names.SET
         s.ev = np.ones((n, 2, s.M))                                    # (a country's name comes and goes with the land itself, at the very day it changes hands: that is no pop, it costs next to nothing just then)
         for j, q in enumerate(I):
