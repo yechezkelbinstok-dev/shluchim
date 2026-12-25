@@ -13,17 +13,20 @@ GAN = [(-74.396, 41.717, '1956-06-10'), (-74.779, 41.753, '1957-06-20'), (-74.75
 # where the camera stands: lon, lat, px a km of the projection at the equator
 V = {'end2': (-71.2, 40.615, 1.568), 'city': (-73.873, 40.682, 30), 'crown': (-73.9486, 40.6733, 95), 'ohel': (-73.84, 40.68, 32), 'us': (-79.3, 42.35, .74), 'paris': (3.3, 48.3, 1.35), 'ey': (34.93, 31.94, 10.5), 'ey2': (35.12, 32.30, 5.0), 'eywar': (34.4, 30.75, 2.25), 'ma': (-5.6, 32.2, 1.28), 'ma1': (-5.6, 32.9, 1.6),
      'world': (10, 31, .0482), 'gi': (-74.05, 41.2, 4.7), 'la': (-118.33, 34.02, 15), 'iran1': (53.5, 33.6, .62), 'iran': (-12, 42, .098), 'ussr': (62, 53.5, .135), 'east': (-20, 38, .09)}
-def fly(a, b, least, rho=1.25, top=.046):
-    """the way from one view to another: out, across and in, at one pace to the eye (van Wijk), starting and ending softly; as long as it takes for the zoom never to pass `top` a frame"""
-    x0, y0, s0 = a; x1, y1, s1 = b; w0, w1 = W / s0, W / s1; u1 = math.hypot(x1 - x0, y1 - y0); near = u1 < .02 * min(w0, w1)
-    if not near: b_ = lambda w, z: (w1 * w1 - w0 * w0 + z * rho ** 4 * u1 * u1) / (2 * w * rho * rho * u1); r = lambda b: -math.asinh(b); r0, r1 = r(b_(w0, 1)), r(b_(w1, -1)); S = (r1 - r0) / rho
-    L = abs(math.log(w1 / w0)) if near else S * rho; k = .3; n = max(least, round(L / (1 - k) / top)); t = np.linspace(0, 1, n + 1)[1:]
-    # speed up over the first k of the time, slow down over the last
-    g = np.cumsum([ease(v / k) * ease((1 - v) / k) for v in t - .5 / n]); t = g / g[-1]
-    if near: return [(x0 + (x1 - x0) * v, y0 + (y1 - y0) * v, W / (w0 * (w1 / w0) ** v)) for v in t]
-    o = []
-    for v in t: q = rho * v * S + r0; u = w0 / rho ** 2 * (math.cosh(r0) * math.tanh(q) - math.sinh(r0)); o.append((x0 + (x1 - x0) * u / u1, y0 + (y1 - y0) * u / u1, W / (w0 * math.cosh(r0) / math.cosh(q))))
-    return o
+ZOOM, PAN = 2.2, 650.                                                 # no flight zooms faster than this (a second, natural logarithm) or lets the picture's middle go by faster than this (px a second)
+def fly(a, b, least, rho=2.3):
+    """the way from one view to another: out, across and in, at one pace to the eye (van Wijk's way), starting and ending softly; as long as it takes to keep to ZOOM and PAN.
+    (It used to stay low and rush over the ocean at 3400 px a second; the higher it rises, rho, the calmer it goes by.)"""
+    x0, y0, s0 = a; x1, y1, s1 = b; w0, w1 = W / s0, W / s1; u1 = math.hypot(x1 - x0, y1 - y0); near = u1 < .02 * min(w0, w1); v = np.linspace(0, 1, 3001)
+    if near: u, w = u1 * v, w0 * (w1 / w0) ** v
+    else:
+        lim = W / .0482; rho = min(rho, max(1.25, math.sqrt(2.2 * max(lim, w0, w1) / u1)))      # (never farther out than the map of the world)
+        b_ = lambda w, z: (w1 * w1 - w0 * w0 + z * rho ** 4 * u1 * u1) / (2 * w * rho * rho * u1); r = lambda b: -math.asinh(b); r0, r1 = r(b_(w0, 1)), r(b_(w1, -1)); q = r0 + (r1 - r0) * v
+        u, w = w0 / rho ** 2 * (math.cosh(r0) * np.tanh(q) - math.sinh(r0)), w0 * math.cosh(r0) / np.cosh(q)
+    P = np.stack([x0 + (x1 - x0) * (u / u1 if u1 else 0 * v), y0 + (y1 - y0) * (u / u1 if u1 else 0 * v), W / w], 1); wm = (w[1:] + w[:-1]) / 2
+    d = np.hypot(np.abs(np.diff(np.log(w))) / ZOOM, np.abs(np.diff(u)) / wm * W / PAN); T = np.r_[0, np.cumsum(d)] * 60          # (frames at full speed)
+    k = .34; n = max(least, round(T[-1] / (1 - k))); t = np.linspace(0, 1, n + 1)[1:]; g = np.cumsum([ease(v / k) * ease((1 - v) / k) for v in t - .5 / n]); t = g / g[-1] * T[-1]
+    return [tuple(float(np.interp(z, T, P[:, i])) if i < 2 else math.exp(float(np.interp(z, T, np.log(P[:, 2])))) for i in (0, 1, 2)) for z in t[:-1]] + [tuple(map(float, b))]
 def gc(a, b, n=90):                                                    # a flight's way
     from pyproj import Geod; return XY([a, *Geod(ellps='WGS84').npts(*a, *b, n), b])
 # a second spot for a country's name in a close-up, where its usual one is out of the picture: (country, spot, from and to which scale, from and to which day)
