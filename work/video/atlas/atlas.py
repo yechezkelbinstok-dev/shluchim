@@ -155,9 +155,13 @@ class Atlas:
         for w, A in along:                                            # (where a border runs on a river only the border is drawn, so that it is one line of one width all along; note 167)
             for k, p in A.items(): q = st(skia.ColorSetARGB(round(255 * w), 0, 0, 0), max(.7, wide_(k)) + 1.6); q.setBlendMode(skia.BlendMode.kDstOut); q.setStrokeCap(skia.Paint.kButt_Cap); c.drawPath(p(cx, cy, r), q)
         c.restore(); c.restore()
+        two = len(LV) > 1; c.saveLayer(None, None) if two else None      # (two levels: each drawn whole by itself, and the two added up by their shares. Laid one over the other the new one's lakes covered the old one's shores at once)
         for l, w in LV:
-            for p, v in kp[l]: c.drawPath(p, skia.Paint(AntiAlias=True, Color=skia.ColorSetARGB(round(255 * part(v, w)), 168, 194, 209))); c.drawPath(p, st(skia.ColorSetARGB(round(255 * part(110 / 255 * v, w)), 59, 92, 117), 0.9))
-            for e, v in [(s.coast[l], 1.)] + [(e, v) for _, e, v in isl[l]]: c.drawPath(e(cx, cy, r), st(skia.ColorSetARGB(round(255 * part(150 / 255 * v, w)), 59, 92, 117), 1.1))
+            if two: c.saveLayer(None, skia.Paint(Alphaf=float(w), BlendMode=skia.BlendMode.kPlus))
+            for p, v in kp[l]: c.drawPath(p, skia.Paint(AntiAlias=True, Color=skia.ColorSetARGB(round(255 * v), 168, 194, 209))); c.drawPath(p, st(skia.ColorSetARGB(round(110 * v), 59, 92, 117), 0.9))
+            for e, v in [(s.coast[l], 1.)] + [(e, v) for _, e, v in isl[l]]: c.drawPath(e(cx, cy, r), st(skia.ColorSetARGB(round(150 * v), 59, 92, 117), 1.1))
+            if two: c.restore()
+        if two: c.restore()
         if push:
             ln = st(skia.ColorSetARGB(255, 62, 50, 44), 1.7); c.save(); c.clipPath(lp, skia.ClipOp.kIntersect, True); c.saveLayerAlpha(None, 165); c.drawPath(mix[0][2], ln)
             for p, clip in push[0]:                                     # (the old lines gone and the new ones there in the land taken so far, and a line on its edge)

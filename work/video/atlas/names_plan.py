@@ -4,7 +4,7 @@
 # another name, under a caption or half over the edge while the picture is still costs much more than it is worth. To come or to go where one can see it costs too: most in a still picture, less while the camera zooms, nothing over the
 # picture's edge. The cheapest way through the whole part is taken, so a name is never gone for a moment and back again: that would cost it twice.
 # The side of the dot is chosen the same way, for the whole part, and gone over again (`rounds`) till the names together lose least.
-import sys, os, json, math, time, numpy as np; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import re, sys, os, json, math, time, numpy as np; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import film, names, town_years as TY; from numba import njit, prange
 A = os.path.dirname(os.path.abspath(__file__)); STEP = names.STEP; PER = 60 / STEP                                  # looks a second
 WORTH = {'hq': 4., 'place': 3., 'mid': 2.6, 'chabad': 1.3, 'town': 1., 'land': 3.}; HERE = 9.                   # a second of a name on the picture; where he is just then
@@ -28,9 +28,9 @@ class Part:
         for j in s.n0[1:-1]: q = np.abs(s.fr - j) <= STEP * k; s.zoom[q] = 0; s.pan[q] = 0
     def texts(s):
         """the date's corner and the captions, at each look"""
-        N = s.N; f = s.fr; w = np.maximum(s.TW[f], np.maximum(s.TW[np.maximum(f - 30, 0)], s.TW[np.minimum(f + 30, N - 1)])); s.title = np.stack([np.full(s.M, 52.), np.full(s.M, 48.), w - 6, np.full(s.M, 168.)], 1); s.cap = np.full((s.M, 4), -1e6)
+        N = s.N; f = s.fr; s.said = []; w = np.maximum(s.TW[f], np.maximum(s.TW[np.maximum(f - 30, 0)], s.TW[np.minimum(f + 30, N - 1)])); s.title = np.stack([np.full(s.M, 52.), np.full(s.M, 48.), w - 6, np.full(s.M, 168.)], 1); s.cap = np.full((s.M, 4), -1e6)
         for F, o in zip(s.F, s.n0):
-            for q in F.C['captions']: w, L = F.caps(q); m = (f >= o + q['f0'] - 4) & (f < o + q['f1'] + 4); s.cap[m] = (960 - w / 2 - 12, 1016 - (len(L) - 1) * 56 - 40, 960 + w / 2 + 12, 1080)
+            for q in F.C['captions']: s.said.append((o + q['f0'], o + q['f1'], q['text'])); w, L = F.caps(q); m = (f >= o + q['f0'] - 4) & (f < o + q['f1'] + 4); s.cap[m] = (960 - w / 2 - 12, 1016 - (len(L) - 1) * 56 - 40, 960 + w / 2 + 12, 1080)
     def towns(s):
         T = {}; s.items = []
         for ci, F in enumerate(s.F):
@@ -53,9 +53,12 @@ class Part:
                 for f0, f1, x, y in F.vis2: here[m] |= (np.hypot(x - at[ci][0], y - at[ci][1]) < 12) & (f >= f0 - 60) & (f < f1 + 60)
             b = np.array([TY.look(n, d) for d in s.day]) if not s.small(n) else np.full(s.M, 'chabad'); q.update(X=X, Y=Y, ok=ok, on=on, here=here, stop=bool(here[on & ok].any()), kd=np.array([LOOKS.index(v) for v in b]), near=TY.NEAR.get(n, 0.) if not rest else 0., land=False); s.items.append(q)
         for q in s.items:                                              # the boxes of its eight places, for the look it has at the time (a town of his: far enough from its dot for his)
-            n = q['name']; W = '+' * q['stop']; B = {k: np.array([[float(v) for v in b] for b in s.F[0].boxes(n, LOOKS[k] + W, 0., 0.)]) for k in set(q['kd'].tolist())}; q['B'] = np.stack([B[k] for k in range(5) if k in B]); q['bi'] = np.array([sorted(B).index(k) for k in q['kd']])
+            n = q['name']; q['said'] = np.zeros(s.M, bool)                 # (a town that a caption speaks of has its name while the caption is up, however wide the view: Mezhibuzh at the birth of the Alter Rebbe, Anipoli, Slavita)
+            for f0, f1, x in s.said:
+                if re.search(r'\b' + re.escape(n) + r'\b', x): q['said'] |= (s.fr >= f0 - 40) & (s.fr < f1 + 10)
+            W = '+' * q['stop']; B = {k: np.array([[float(v) for v in b] for b in s.F[0].boxes(n, LOOKS[k] + W, 0., 0.)]) for k in set(q['kd'].tolist())}; q['B'] = np.stack([B[k] for k in range(5) if k in B]); q['bi'] = np.array([sorted(B).index(k) for k in q['kd']])
             q['r'] = np.array([s.F[0].ST[LOOKS[k]][2] for k in range(5)])[q['kd']] * 1. + (3. if q['stop'] else 0)
-            q['w'] = np.array([WORTH[k] for k in LOOKS])[q['kd']] * (1.15 if n in names.FIRST else 1.); q['pr'] = (0 if q['stop'] else 2, min(q['kd'][q['on'] & q['ok']]), 0 if n in names.FIRST else 1, q['imp'], n)
+            q['w'] = np.where(q['said'], 4., 1.) * np.array([WORTH[k] for k in LOOKS])[q['kd']] * (1.15 if n in names.FIRST else 1.); q['pr'] = (0 if q['stop'] else 2, min(q['kd'][q['on'] & q['ok']]), 0 if n in names.FIRST else 1, q['imp'], n)
     def small(s, n): return s.part == 2 and n in names.YISROEL
     def room(s, q):
         import warnames, json; K = json.load(open(warnames.FILE)).get(f'{q[2]}|{q[0]}') if s.part == 1 and os.path.exists(warnames.FILE) else None; d = s.date[s.fr] / 86400000.
@@ -104,16 +107,17 @@ class Part:
         return o
     # ---- the plan
     def pack(s, order):
+        f = f'{A}/names_plan/lines.json'; s.rv = json.load(open(f)).get(str(s.part), {}) if os.path.exists(f) else {}      # (how much of a river or a border runs through the name on each side: tools/names_lines.py)
         k = max(q['B'].shape[0] for q in s.items); I = [s.items[i] for i in order]; n = len(I); s.B = np.zeros((n, k, 8, 4)); s.ns = np.zeros(n, int)
         for j, q in enumerate(I): b = q['B']; s.B[j, :len(b), :b.shape[1]] = b; s.ns[j] = b.shape[1]
-        st = lambda k, t=float: np.stack([np.asarray(q[k], t) for q in I]); s.X, s.Y, s.on, s.ok, s.bi, s.r, s.w, s.here = st('X'), st('Y'), st('on', bool), st('ok', bool), st('bi', int), st('r'), st('w'), st('here', bool); s.land = np.array([q['land'] for q in I]); s.near = np.array([q['near'] for q in I]); s.stop = np.array([q['stop'] for q in I])
+        st = lambda k, t=float: np.stack([np.asarray(q[k], t) for q in I]); s.X, s.Y, s.on, s.ok, s.bi, s.r, s.w, s.here = st('X'), st('Y'), st('on', bool), st('ok', bool), st('bi', int), st('r'), st('w'), st('here', bool); s.land = np.array([q['land'] for q in I]); s.near = np.stack([np.where(q.get('said', False), 0., q['near']) * np.ones(s.M) for q in I]); s.stop = np.array([q['stop'] for q in I])
         T = np.array([np.datetime64(d[:10]) for d in s.day]).astype(int)                # (a name may stand a moment past its day if it goes better then: no more than two seconds, or half a year)
         for j in range(n):
             g = np.nonzero(s.ok[j])[0]
             if not len(g): continue
             m = np.arange(s.M); k = np.searchsorted(g, m); a = g[np.clip(k - 1, 0, len(g) - 1)]; b = g[np.clip(k, 0, len(g) - 1)]; near = lambda o: (np.abs(m - o) <= 20) & (np.abs(T - T[o]) < 183); s.w[j] = np.where(s.ok[j], s.w[j], 400. if I[j]['name'] in SIDES[:5] else np.where(near(a) | near(b), 1.5, 12.))
         s.ln = np.zeros((n, 8, s.M), np.float32)
-        for j, q in enumerate(I): s.ln[j, :s.ns[j]] = q['ln'] * (.35 if q['stop'] else .8) + q['tl'] * .5
+        for j, q in enumerate(I): s.ln[j, :s.ns[j]] = q['ln'] * (.35 if q['stop'] else .8) + q['tl'] * .5 + np.array(s.rv.get(q['name'], [0.] * 8), np.float32)[:s.ns[j], None] * .5
         s.want = np.full(n, -1); hint = names.SET
         s.ev = np.ones((n, 2, s.M))                                    # (a country's name comes and goes with the land itself, at the very day it changes hands: that is no pop, it costs next to nothing just then)
         for j, q in enumerate(I):
@@ -234,7 +238,7 @@ def lay(X, Y, on, ok, bi, r, w, here, land, near, stop, B, ns, ln, title, cap, s
                 if not ok[i, m]: rew[m] = -w[i, m]; continue
                 if whole: 
                     x = u * (1 - ln[i, e, m])
-                    if near[i] > 0 and sc[m] < near[i] and not here[i, m]: x = -.3 if sc[m] > near[i] * .55 else -.8
+                    if near[i, m] > 0 and sc[m] < near[i, m] and not here[i, m]: x = -.3 if sc[m] > near[i, m] * .55 else -.8
                 else: x = -14. * (1 - v) if see and not (dot and here[i, m]) else 0.
                 if hit(p, title[m], 6., 4.): x = -40. if hit(p, title[m], 0., 0.) else -6.
                 if hit(p, cap[m], 8., 4.): x = -40. if hit(p, cap[m], 0., 0.) else -6.

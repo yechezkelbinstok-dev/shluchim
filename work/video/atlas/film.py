@@ -95,7 +95,7 @@ FLY = {'paris': {0: [('Gander', -54.57, 48.94), ('Shannon', -8.92, 52.70)]}}
 POLITICAL = {'paris': (2950, 3390)}                                    # Part 2's end: on the ship to New York the land goes over to the political map of Part 3 (world.py), under the same view (the owner, notes 92 and 96)
 FRONTS = {'alter_rebbe': ['1812'], 'rashab': ['1915'], 'poland': ['1939'], 'france': ['1940']}
 OPEN = {'france': ('1940-03-20', '1940-05-01')}                        # the picture alone crosses the ocean, from him to the Rebbe: nothing to look at there, so quicker
-HAND = {'frierdiker_rebbe': [('The Rebbe marries', 0, -112)], 'tzemach_tzedek': [('The Rebbe Maharash is born', -62, 0), ('The Rebbe Rashab is born', -62, 0)], 'maharash': [('The Rebbe Rashab marries', -62, 0)], 'rashab': [('The Frierdiker Rebbe marries', -62, 0)]}      # (by hand, px on the picture: in the view that has this caption all moves so much; Warsaw and POLAND come out from under the caption of the wedding, under which POLAND went off and came back; and Minsk out from under the long caption on Tomchei Tmimim, in the view of Lubavitch from 1829 to 1897)
+HAND = {'alter_rebbe': [('The Alter Rebbe is born', 0, -50)], 'frierdiker_rebbe': [('The Rebbe marries', 0, -112)], 'tzemach_tzedek': [('The government calls', 0, -60), ('The Rebbe Maharash is born', -62, 0), ('The Rebbe Rashab is born', -62, 0)], 'maharash': [('The Rebbe Rashab marries', -62, 0)], 'rashab': [('The Frierdiker Rebbe marries', -62, 0)]}      # (by hand, px on the picture: in the view that has this caption all moves so much; Warsaw and POLAND come out from under the caption of the wedding, Mezhibuzh from under the first caption of all, and Lubavitch, which he leaves for Peterburg, from that of 1843, under which POLAND went off and came back; and Minsk out from under the long caption on Tomchei Tmimim, in the view of Lubavitch from 1829 to 1897)
 PARTS = 'alter_rebbe mitteler_rebbe tzemach_tzedek maharash rashab frierdiker_rebbe rr1930 poland france chicago paris'.split()   # the pieces in order
 NONAME = {'Brindisi', 'Le Havre', 'Azores', 'Madeira', 'Bermuda'}                                      # only where he changed ships: no name (the owner)
 SMALL = {'Alexandria', 'Cairo'}; PUSH_N = 90
@@ -264,7 +264,7 @@ class Film:
     def room(s, to):
         """the camera a little aside where it stands, so that no country's name is at the picture's edge (tools/room.py finds by how much); it goes there with the camera's own moves"""
         f = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'room.json'); R = json.load(open(f)).get(s.clip) if os.path.exists(f) else None
-        if R and not os.environ.get('NOROOM_HAND'): R = [[a, b, x + sum(q[1] for q in w), y + sum(q[2] for q in w), k] for a, b, x, y, k in R for w in [[q for q in HAND.get(s.clip, ()) for c in s.C['captions'] if c['text'].startswith(q[0]) and a <= to(c['f0']) <= b]]]
+        if R and not os.environ.get('NOROOM_HAND'): R = [[a, b, x + sum(q[1] for q in w), y + sum(q[2] for q in w), k] for a, b, x, y, k in R for w in [[q for q in HAND.get(s.clip, ()) for c in s.C['captions'] if c['text'].startswith(q[0]) and a == next((g[0] for g in R if to(c['f0']) <= g[1] and g[0] <= to(c['f1'])), -1)]]]
         if not R or not any(q[2:] != [0, 0, 1] for q in R): return
         n = len(s.ck); p = np.r_[0, np.cumsum(np.hypot(*np.diff(s.ck, axis=0).T) * s.sc[1:] + np.abs(np.diff(np.log(s.sc))) * 960)]; o = np.zeros((n, 3)); V = np.array([[x, y, math.log(k)] for _, _, x, y, k in R])
         for i, (a, b, *_) in enumerate(R):
