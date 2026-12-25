@@ -412,6 +412,24 @@
       "outline": "areas"
     },
     {
+      "id": "el-paso",
+      "parent": "texas",
+      "name": "El Paso",
+      "nameHe": "אל פאסו",
+      "head": "Yisroel Greenberg",
+      "headHe": "ישראל גרינברג",
+      "capital": "117729",
+      "membersIn": [
+        {
+          "counties": [
+            "48141"
+          ]
+        }
+      ],
+      "source": "The owner, Dec 25: \"Al paso should be a sub-shetach\". Chabad Lubavitch El Paso, Rabbi Yisroel and Chana Greenberg co-directors (chabad.org); its houses: it, Chabad Youth El Paso (Rabbi Levi and Shaina Greenberg) and Mikvah Chaya Mushka (Mrs. Chana Greenberg). Members and outline: El Paso County, where the three are.",
+      "outline": "areas"
+    },
+    {
       "id": "greater-mercer",
       "parent": "new-jersey",
       "name": "Greater Mercer County",
