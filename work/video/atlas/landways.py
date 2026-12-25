@@ -168,6 +168,7 @@ def way(C, A, still, has, start, away=3.2):
         o[k] = i
         i = off[-i - 1, k] if i < 0 else frm[k, i]
     return o, P, m
+SIDE = [('france', 1180, 1640, 'FRANCE', 672, 868, 1530, 610)]                     # (1940: left of this line above this height, so that it goes down past “Vichy” and not over it; until the last frame given no lower than the last height)
 WAIT = [('frierdiker_rebbe', 8190, 8385, 'SOVIET UNION', 0, 736)]      # (1928: it goes down past Homel, Niezhin, Haditch and Kiev only once they have gone out of the picture)
 def clear(S, e, C, A, k_, vel):
     """the way made even can be drawn back over a town it had gone round (SOVIET UNION over “Niezhin”, 1928): there it is eased off again, softly, and only while the camera moves"""
@@ -285,6 +286,8 @@ def main(part, check=False):
         for c_, f0, f1, n_, y0, y1 in WAIT:                            # (by hand, where the way found is not the best to look at: this name stays between these heights so long)
             if co.NAMES[i][2] == n_ and c_ in S.clips:
                 fr_ = S.fr[K[k0:k1]] - int(S.n0[S.clips.index(c_)]); z = np.nonzero((fr_ >= f0) & (fr_ < f1))[0]; C[z, :y0 // CELL] += 30; C[z, y1 // CELL:] += 30
+        for c_, f0, f1, n_, y_, x_, f2, z_ in SIDE:
+            if co.NAMES[i][2] == n_ and c_ in S.clips: fr_ = S.fr[K[k0:k1]] - int(S.n0[S.clips.index(c_)]); C[np.nonzero((fr_ >= f0) & (fr_ < f1))[0], :y_ // CELL, x_ // CELL + 1:] += 30; C[np.nonzero((fr_ >= f0) & (fr_ < f2))[0], z_ // CELL + 1:] += 30
         st = still[k0:k1].copy()
         for c_, f0, f1, n_, y0, y1 in WAIT:
             if co.NAMES[i][2] == n_ and c_ in S.clips: fr_ = S.fr[K[k0:k1]] - int(S.n0[S.clips.index(c_)]); st[(fr_ >= f1) & (fr_ < f1 + 75)] = np.minimum(st[(fr_ >= f1) & (fr_ < f1 + 75)], .02)

@@ -85,8 +85,25 @@ def under(m):
     for w in SMALLS:
         d, j = N[w]; b = (m == 1 + WHO.index(w)); q = b[tuple(j)]; s[w] = q | (O_['home'] & (d * ST * 2 > 90)) if w == 'Romania' and q.any() else q
     b = np.isin(m, [1 + WHO.index(w) for w in SMALLS]); return (m[tuple(edt(b, return_distances=False, return_indices=True))] if b.any() else m), s
-def dist(t):
-    m, s = under(who(t)); o = np.empty((len(ALL),) + m.shape, np.int16)
+STEP = 20.                                                                  # km a front may go between two looks (about 5 px a frame)
+def walk(m):
+    """every side's land grows only from its own edge, STEP at a look: land that goes over in one day (Galicia on 12 November 1918, the strip between the Ukraine and the Germans in 1917) was filled in in three frames;
+    a side that comes up where it had nothing begins from the deepest spot of its land. The spots that cannot be reached yet stay with whoever had them"""
+    o = [m[0].copy()]
+    for k in range(1, len(m)):
+        a, b = o[-1], m[k]; n = a.copy(); w = a != b
+        if w.any():
+            for i in np.unique(b[w]):
+                h = a == i; T = b == i; d = edt(~h) * ST * 2 if h.any() else np.full(a.shape, 1e9); L, c = label(T); has = np.zeros(c + 1, bool)
+                has[np.unique(L[T & (d <= STEP)])] = True; n[w & T & (d <= STEP)] = i
+                if not has[1:].all():
+                    e = edt(np.pad(T, 1, mode='edge'))[1:-1, 1:-1]
+                    for q in np.nonzero(~has)[0]:
+                        if q: y, x = np.unravel_index(np.argmax(np.where(L == q, e, 0)), T.shape); yy, xx = np.ogrid[:T.shape[0], :T.shape[1]]; n[(L == q) & (np.hypot(yy - y, xx - x) <= 1.5)] = i
+        o.append(n)
+    return np.stack(o)
+def dist(m):
+    m, s = under(m); o = np.empty((len(ALL),) + m.shape, np.int16)
     for i, w in enumerate(ALL):
         a = s[w] if w in s else m == i; o[i] = np.int16(-FAR * 100) if not a.any() else np.clip(np.where(a, edt(a) if not a.all() else 1e3, -edt(~a)) * ST * 2, -FAR, FAR) * 100
     return o
@@ -96,8 +113,8 @@ def make(clip, dates):
     if not len(on): return None
     import cv2; from skimage.measure import find_contours
     fr = np.arange(on[0], on[-1] + KEY, KEY); q = np.round(t[np.minimum(fr, on[-1])], 2); u, inv = np.unique(q, return_inverse=True); W = civil.War()
-    with Pool(int(os.environ.get('N', 4))) as p: D = np.stack(p.map(dist, u.tolist(), chunksize=max(1, len(u) // 16 + 1)))
-    global P_, FR, WX; s = EVEN / KEY; P_ = np.stack([g1(D[inv, i].astype(np.float32) / 100, s, axis=0, mode='nearest').astype(np.float16) for i in range(len(ALL))]); FR = fr; WX = (W.x0, W.y0, *W.start['Germany'].shape)
+    with Pool(int(os.environ.get('N', 4))) as p: M = np.stack(p.map(who, u.tolist(), chunksize=max(1, len(u) // 16 + 1))); print('who', flush=True); M = walk(M[inv]); D = np.stack(p.map(dist, list(M), chunksize=len(M) // 16 + 1))
+    global P_, FR, WX; s = EVEN / KEY; P_ = np.stack([g1(D[:, i].astype(np.float32) / 100, s, axis=0, mode='nearest').astype(np.float16) for i in range(len(ALL))]); FR = fr; WX = (W.x0, W.y0, *W.start['Germany'].shape)
     al = np.arange(on[0], on[-1] + 1)
     with Pool(int(os.environ.get('N', 4))) as p: R = p.map(rings, al.tolist(), chunksize=len(al) // 32 + 1)
     pickle.dump(dict(key=key(t), rings=dict(zip(al.tolist(), R))), open(f'{at.D}/fronts/flow_{clip}.pkl', 'wb'), 4); return al
