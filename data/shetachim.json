@@ -629,6 +629,7 @@
     {
       "id": "crown-heights",
       "name": "Crown Heights",
+      "altName": "Shchunas HaRebbe",
       "territory": [
         {
           "state": "US-NY",

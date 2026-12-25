@@ -75,32 +75,10 @@
       "capital": "118253",
       "membersIn": [
         {
-          "box": [
-            -120.1,
-            38.5,
-            -118.9,
-            40.3
-          ],
-          "county": "32031"
-        },
-        {
-          "counties": [
-            "32029",
-            "32510",
-            "32005"
-          ]
-        },
-        {
-          "box": [
-            -119.75,
-            39.0,
-            -119.3108,
-            39.7
-          ],
-          "county": "32019"
+          "state": "US-NV"
         }
       ],
-      "source": "The owner, Nov 1: \"Do northern Nevada under Cunin\". Chabad of Northern Nevada in Reno, Rabbi Mendel Cunin its director (chabad.org), and the houses round it: Chabad Cares and the Learning Center (Reno), Chabad at UNR, Chabad of Carson City (Rabbi Levi Sputz) and Chabad at Lake Tahoe (Rabbi Mordechai Richler, Stateline). Its members: the houses in Washoe County (south of 40.3°N, below Pyramid Lake: the county runs on 200 km to Oregon, which the owner didn't want: \"why does it stretch so North\"), Storey County, Carson City and Douglas County; those are its outline too. And western Lyon County (Dayton, Mound House, Stagecoach), west of 119.3108°W, the line of Douglas County's east edge: no house there, but without it the outline had a deep bite between Storey, Carson City and Douglas (the owner, Nov 3: \"Maybe just make the bight part of it\").",
+      "source": "The owner, Nov 1: \"Do northern Nevada under Cunin\"; Dec 25: \"Change northern Nevada territory to actually be all of northern Nevada\". Chabad of Northern Nevada in Reno, Rabbi Mendel Cunin its director (chabad.org), and the houses round it: Chabad Cares and the Learning Center (Reno), Chabad at UNR, Chabad of Carson City (Rabbi Levi Sputz) and Chabad at Lake Tahoe (Rabbi Mordechai Richler, Stateline). Its area: all of the West Coast's Nevada, which is Nevada north of Southern Nevada (Rabbi Shea Harlig's shetach, below the line from 37.85°N at the California border to 38.75°N at the Utah border), from Lake Tahoe to Elko and Ely, up to Oregon and Idaho. (Before Dec 25 it was only the Reno, Carson City and Tahoe counties.)",
       "outline": "areas"
     },
     {

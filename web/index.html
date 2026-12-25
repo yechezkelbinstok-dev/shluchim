@@ -265,7 +265,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
 #card li strong { font-weight: 500; }
 #card .meta, #card p { color: var(--muted); font-size: 13px; margin: 0; }
 #card .flag { font-size: 12.5px; font-style: italic; color: var(--muted); }
-#card .alt-name { margin: -2px 0 4px; color: var(--ink); font-size: 14px; } /* a second name under the title (none now: Crown Heights's "Shchunas HaRebbe" taken out, owner, Nov 4) */
+#card .alt-name { margin: -2px 0 4px; color: var(--ink); font-size: 14px; } /* a second name under the title */
 /* the Rebbe on 770's card: its leader, bigger than a shliach's line */
 #card .rebbe { margin: 4px 0 2px; color: var(--ink); font: 700 18px/1.25 var(--font-map); }
 #card .rebbe .role { white-space: nowrap; font-weight: 600; color: var(--muted); }
@@ -569,7 +569,6 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
 #card .cc-count b, #card .cc-countrow b, #card .cc-act .lab b { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
 #card .cc-count b.mu, #card .cc-countrow b.mu { color: var(--mush); }
 #card .cc-count b.fo, #card .cc-countrow b.fo { color: var(--former); }
-#card .cc-dot { margin: 0 5px; color: var(--muted); opacity: .7; }
 #card .cc-countrow .ic { color: var(--muted); }
 #card .cc-act .lab b { color: inherit; }
 #card .cc-tiles { display: flex; gap: 8px; margin-top: 13px; }
@@ -1833,10 +1832,10 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
   // The text a shetach's name has in the current mode, with its short form (shown where the full one has no room yet).
   function labelTexts(s) {
     const p = s.territoryOf && shetachById.get(s.territoryOf);
-    if (state.labels === 'name') return { text: s.name, sub: s.altName || null, short: [].concat(s.short || [])[0] || null, kind: '' };
+    if (state.labels === 'name') return { text: s.name, sub: null, short: [].concat(s.short || [])[0] || null, kind: '' };
     const who = p || s;
     const person = who.mapName || headText(who.headShliach);
-    if (!person) return s.noCentralLeadership ? null : { text: s.name, sub: s.altName || null, short: [].concat(s.short || [])[0] || null, kind: 'miss' };
+    if (!person) return s.noCentralLeadership ? null : { text: s.name, sub: null, short: [].concat(s.short || [])[0] || null, kind: 'miss' };
     // a head shliach's name is never cut down further (no last name alone): mapName leaves out a middle name he isn't
     // called by, else the full name; where it doesn't fit, one line or two, else none. Cards keep the full name.
     // A vaad with real power beside him (owner, Oct 11: Florida, New Jersey) is named under his name, smaller.
@@ -3879,7 +3878,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
   }
   const netName = (n) => (HE && n.he ? n.he : n.en);
   const netCount = (n) => (HE ? `${n.centers.size} בתי חב״ד` : `${n.centers.size} Chabad houses`);
-  const netChip = (n) => (HE ? `רשת ${netName(n)} · ${netCount(n)}` : `${netName(n)} network · ${netCount(n)}`);
+  const netChip = (n) => (HE ? `רשת ${netName(n)} (${netCount(n)})` : `${netName(n)} network (${netCount(n)})`);
   // its lines: the house nearest to those already joined, joined to the nearest of them, till all are (the shortest set)
   function netLinks(n) {
     if (n.links) return n.links;
@@ -3936,7 +3935,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     ul.hidden = !netsOn || !mushroomsOn;
     if (ul.hidden) return;
     ul.innerHTML = [...networks().values()].filter((n) => !n.asp).sort((a, b) => b.centers.size - a.centers.size || a.en.localeCompare(b.en))
-      .map((n) => `<li><button type="button" data-net="${esc(n.en)}" aria-pressed="${netPinned === n}">${esc(netName(n))} <span class="n">· ${n.centers.size}</span></button></li>`).join('');
+      .map((n) => `<li><button type="button" data-net="${esc(n.en)}" aria-pressed="${netPinned === n}">${esc(netName(n))} <span class="n">(${n.centers.size})</span></button></li>`).join('');
   }
   // a card's button: Show network, or Hide network when it's the one shown
   const netButton = (n) => (netPinned === n ? (HE ? 'הסתרת הרשת' : 'Hide network') : HE ? 'הצגת הרשת' : 'Show network');
@@ -3968,7 +3967,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
   // a mushroom's network on its card: whose it is, how many houses, and a button showing all of them
   function netLine(c) {
     const n = networks().get(c.network), name = HE ? c.networkHe || c.network : c.network;
-    return `<p class="network">${HE ? 'רשת' : 'Network'}: ${esc(name)}${n ? ` · ${esc(netCount(n))}` : ''}</p>${
+    return `<p class="network">${HE ? 'רשת' : 'Network'}: ${esc(name)}${n ? ` (${esc(netCount(n))})` : ''}</p>${
       n ? `<button type="button" class="zoomto net-show" data-net="${esc(c.network)}" aria-pressed="${netPinned === n}">${netButton(n)}</button>` : ''}`;
   }
   // Zoom to an area (in the way it's drawn now).
@@ -3996,7 +3995,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
   const mushCount = (m) => (HE ? (m === 1 ? 'פטרייה אחת' : `${fmt(m)} פטריות`) : `${fmt(m)} ${m === 1 ? 'mushroom' : 'mushrooms'}`);
   // (and f asparagus, formerly under Merkos, counted only with their switch on: theirs apart too)
   const formerCount = (f) => (HE ? `${fmt(f)} ${f === 1 ? 'סולק ממרכז' : 'סולקו ממרכז'}` : `${fmt(f)} kicked off Merkos`);
-  const counts = (n, m, f = 0) => [count(n - m - f), m ? mushCount(m) : '', f ? formerCount(f) : ''].filter(Boolean).join(' · ');
+  const counts = (n, m, f = 0) => [count(n - m - f), m ? mushCount(m) : '', f ? formerCount(f) : ''].filter(Boolean).join(', ');
   // a center's page: chabad.org's, or, for one not listed there, its own elsewhere (Chabad of India's directory: owner,
   // Oct 8, "the same should be for these Chabad India ones")
   // (a center's own website, where chabad.org gives one, in its place: owner, Dec 25, "I want to add a button that goes
@@ -4013,14 +4012,15 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     if (s) return shetachWithHead(s, withHead);
     return g ? esc(g.properties.name) : '';
   }
-  // "Central Africa · Shlomo Bentolila" (a territory like India: its parent's head)
+  // "Central Africa (Shlomo Bentolila)" (a territory like India: its parent's head; no middle dots, owner, Dec 25: "that
+  // center dot is classic ai slop")
   function shetachWithHead(s, withHead = true, label = s.name) {
     const who = s.territoryOf && shetachById.get(s.territoryOf) || s, head = who.headShliach;
-    if (withHead && head && who.vaad && who.vaadFirst) return `${esc(label)} · ${esc(who.vaad)} · ${headHTML(head)}`;
-    return withHead && head ? `${esc(label)} · ${headHTML(head)}${who.vaad ? ` · ${esc(who.vaad)}` : ''}` : esc(label);
+    if (withHead && head && who.vaad && who.vaadFirst) return `${esc(label)} (${esc(who.vaad)}, ${headHTML(head)})`;
+    return withHead && head ? `${esc(label)} (${headHTML(head)}${who.vaad ? `, ${esc(who.vaad)}` : ''})` : esc(label);
   }
   // On a state several shetachim share, each line names its part of the state (owner, Oct 8: Ontario's card says "Essex
-  // County · Berel Shemtov", not "Michigan · …"), from data/shetachim.json `partNames`; else the shetach's own name
+  // County (Berel Shemtov)", not "Michigan (…)"), from data/shetachim.json `partNames`; else the shetach's own name
   // already says it (Northeast Ohio, Long Island)
   const partName = (state, s) => { const n = (shetachFile.partNames || {})[state]; const v = n && n[s.id]; return v ? v[HE ? 1 : 0] || v[0] : s.name; };
   // A country's own head shliach, where its shetach spans several countries (Kenya in Central Africa): the first living
@@ -4038,7 +4038,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     // ("in the Bahamas", "in the Cayman Islands", "in the Dominican Republic")
     const the = /(Islands|Republic|Bahamas|Netherlands|Kingdom|States|Emirates|Philippines)$/.test(p.name) ? 'the ' : '';
     // (a line as the shetachim's over it, in the country's colour: owner, Nov 7)
-    return `<div class="cc-ctx"><span class="sw" style="--t:${t}"></span><span><b>${HE ? `השליח הראשי ${esc(heIn(p.name))}` : `Head shliach in ${the}${esc(p.name)}`}</b> · ${esc(personName(man))}</span></div>`;
+    return `<div class="cc-ctx"><span class="sw" style="--t:${t}"></span><span><b>${HE ? `השליח הראשי ${esc(heIn(p.name))}` : `Head shliach in ${the}${esc(p.name)}`}:</b> ${esc(personName(man))}</span></div>`;
   }
 
   // ---- the everyday cards (owner, Nov 4: "very, very nice and beautifully made, like well done") ----
@@ -4123,7 +4123,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
       others.length ? fold(`+${others.length} ${HE ? 'נוספים' : 'more'}`, others, true) : ''}${obm.length ? fold(`${HE ? 'נפטרו' : 'Deceased'} (${obm.length})`, obm) : ''}</div>`;
   }
   // the shetach a place is in, under its people: its colour, its name bold, its vaad and head
-  const boldFirst = (line) => { const i = line.indexOf(' · '); return i > 0 ? `<b>${line.slice(0, i)}</b>${line.slice(i)}` : `<b>${line}</b>`; };
+  const boldFirst = (line) => { const i = line.indexOf(' ('); return i > 0 ? `<b>${line.slice(0, i)}</b>${line.slice(i)}` : `<b>${line}</b>`; };
   const ctxRow = (s, line) => (line ? `<div class="cc-ctx"><span class="sw" style="--t:${tintOf(s)}"></span><span>${boldFirst(line)}</span></div>` : '');
   // the bar along a card's foot: its page, a flagship's way to its shetach, a mushroom's network
   const pageOf = (c) => { const m = /href="([^"]+)"[^>]*>([^<]+)</.exec(chabadLink(c) || ''); return m ? { href: m[1], label: m[2] } : null; };
@@ -4139,7 +4139,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
   const netAct = (c) => { const n = (c.mushroom || c.formerly) && c.network && networks().get(c.network);
     return n ? `<button type="button" class="cc-act ${c.formerly ? 'former' : 'mush'} net-show" data-net="${esc(c.network)}" aria-pressed="${netPinned === n}"><span class="dash"></span><span class="lab">${netButton(n)}</span></button>` : ''; };
   const netBox = (c) => { const n = networks().get(c.network), name = HE ? c.networkHe || c.network : c.network;
-    return `<div class="cc-net${c.formerly ? ' asp' : ''}"><span class="rule"></span><div class="cc-ntext"><b>${esc(name)}</b><span>${HE ? 'רשת' : 'Network'}${n ? ` · ${esc(netCount(n))}` : ''}</span></div>${netPill(c)}</div>`; };
+    return `<div class="cc-net${c.formerly ? ' asp' : ''}"><span class="rule"></span><div class="cc-ntext"><b>${esc(name)}</b><span>${n ? (HE ? `רשת של ${esc(netCount(n))}` : `Network of ${esc(netCount(n))}`) : HE ? 'רשת' : 'Network'}</span></div>${netPill(c)}</div>`; };
   const ccTile = (n, one, many, heOne, heMany, cls = '') => `<div class="cc-tile${cls ? ` ${cls}` : ''}"><b>${fmt(n)}</b><span>${HE ? (n === 1 ? heOne : heMany) : n === 1 ? one : many}</span></div>`;
   const CNT = () => document.documentElement.dataset.cnt || 'line';
   const DOTMARK = '<svg class="ic dot" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="4.4" fill="currentColor" stroke="var(--panel)" stroke-width="1.6"/></svg>';
@@ -4156,12 +4156,12 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
       k ? `<div class="cc-flagrow cc-countrow">${WHO}<span><b>${fmt(k)}</b> ${shlWord(k)}</span></div>` : ''}`; };
   const PIN = '<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6a4.6 4.6 0 0 0-4.6 4.6c0 3.5 4.6 8.3 4.6 8.3s4.6-4.8 4.6-8.3A4.6 4.6 0 0 0 8 1.6zm0 6.3a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4z" fill="currentColor"/></svg>';
   const countText = (n, m, k, f = 0) => { const c = n - m - f;
-    return `<b>${fmt(c)}</b> ${HE ? (c === 1 ? 'מוסד' : 'מוסדות') : c === 1 ? 'center' : 'centers'}${m ? `<span class="cc-dot">·</span><b class="mu">${fmt(m)}</b> ${HE ? (m === 1 ? 'פטרייה' : 'פטריות') : m === 1 ? 'mushroom' : 'mushrooms'}` : ''}${f ? `<span class="cc-dot">·</span><b class="fo">${fmt(f)}</b> ${formerWord(f)}` : ''}${k ? `<span class="cc-dot">·</span><b>${fmt(k)}</b> ${shlWord(k)}` : ''}`; };
+    return `<b>${fmt(c)}</b> ${HE ? (c === 1 ? 'מוסד' : 'מוסדות') : c === 1 ? 'center' : 'centers'}${m ? `, <b class="mu">${fmt(m)}</b> ${HE ? (m === 1 ? 'פטרייה' : 'פטריות') : m === 1 ? 'mushroom' : 'mushrooms'}` : ''}${f ? `, <b class="fo">${fmt(f)}</b> ${formerWord(f)}` : ''}${k ? `, <b>${fmt(k)}</b> ${shlWord(k)}` : ''}`; };
   const headCount = (n, m, k, f = 0) => (CNT() === 'head' ? `<span class="cc-count">${countText(n, m, k, f)}</span>` : '');
-  const zoomCount = (n, m, k, f = 0) => (CNT() === 'zoom' ? `<span class="cc-dot">·</span>${countText(n, m, k, f)}` : '');
+  const zoomCount = (n, m, k, f = 0) => (CNT() === 'zoom' ? ` (${countText(n, m, k, f)})` : '');
   const ccTiles = (n, m, k, f = 0) => CNT() === 'line' ? countLine(n, m, k, f) : CNT() !== 'box' ? '' : `<div class="cc-tiles">${ccTile(n - m - f, 'center', 'centers', 'מוסד', 'מוסדות')}${m ? ccTile(m, 'mushroom', 'mushrooms', 'פטרייה', 'פטריות', 'mush') : ''}${f ? ccTile(f, 'kicked off Merkos', 'kicked off Merkos', 'סולק ממרכז', 'סולקו ממרכז', 'former') : ''}${k ? ccTile(k, 'shliach', 'shluchim', 'שליח', 'שלוחים') : ''}</div>`;
   // A shetach's flagship center; 770 (world HQ) gets its own wording rather than "of New York City".
-  const capKicker = (c) => (c.world ? tr('World Headquarters') : (HE ? `המוסד המרכזי של ${esc(c.s.name)}` : `${esc(c.s.name)} flagship center`) + (c.for ? ` · ${esc(c.for)}` : ''));
+  const capKicker = (c) => (c.world ? tr('World Headquarters') : (HE ? `המוסד המרכזי של ${esc(c.s.name)}` : `${esc(c.s.name)} flagship center`) + (c.for ? ` (${esc(c.for)})` : ''));
 
   // Who's listed at a center (chabad.org's own listing, or ours for unlisted centers). The owner's rule: the shliach shown
   // is the first man listed who's alive (a woman listed first, or a man who has passed away, is passed over). With no
@@ -4204,7 +4204,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
   let ANY_CENTER = null;
   const centerAnywhere = (id) => { if (!ANY_CENTER) { ANY_CENTER = new Map(); for (const f of centersGeo.features) for (const c of f.properties.centers) ANY_CENTER.set(c.id, c); } return ANY_CENTER.get(id); };
   const parentsLink = (p) => (p.parentsAt && (dotOfCenter.get(p.parentsAt) || centerAnywhere(p.parentsAt)) ? ` <a class="cc-flaglink cc-parents" href="#" role="button" data-center="${esc(p.parentsAt)}" title="${esc(p.father || '')}">${HE ? 'הוריה' : 'her parents'}<svg class="go" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5"/></svg></a>` : '');
-  const personLine = (p) => { const pos = positionOf(p); return `${esc(personName(p))}${parentsLink(p)}${pos ? ` <span class="meta">· ${esc(pos)}</span>` : ''}`; };
+  const personLine = (p) => { const pos = positionOf(p); return `${esc(personName(p))}${parentsLink(p)}${pos ? `<span class="meta">, ${esc(pos)}</span>` : ''}`; };
   // A wife whose husband is known (the build's `husband`, his name as listed there: data/marriages.json, maiden-names,
   // added-shluchim) is shown right under him, with two rings (owner, Dec 24: "there should be some sort of visual
   // indicator that she's married to him"); wives not known to be his stay in the list as they are
@@ -4269,10 +4269,10 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
   // its people; the bar of actions. Several at one address: the address in the header, a row each.
   // an asparagus, a place formerly under Merkos ("formerly"; owner, Nov 23): its own label, in its green, and its area
   // only (not under the shetach's head), as a mushroom's
-  const formerKick = (c) => `<p class="cc-kick former">${icon('kick')}${HE ? 'סולק ממרכז' : 'Kicked off Merkos'}${c.networkFlagship && networks().has(c.network) ? ` · ${HE ? 'המוסד המרכזי של הרשת' : 'Network flagship'}` : ''}</p>`;
+  const formerKick = (c) => `<p class="cc-kick former">${icon('kick')}${HE ? 'סולק ממרכז' : 'Kicked off Merkos'}${c.networkFlagship && networks().has(c.network) ? `, ${HE ? 'המוסד המרכזי של הרשת' : 'network flagship'}` : ''}</p>`;
   // why it was kicked off (or is a mushroom), where we know: a fold, closed to start
   const whyFold = (c) => (c.why && (c.formerly || c.mushroom) ? `<details class="cc-why${c.formerly ? '' : ' mush'}"><summary>${c.formerly ? (HE ? 'למה סולק?' : 'Why kicked off?') : (HE ? 'למה פטרייה?' : 'Why a mushroom?')}</summary><p class="cc-wtext">${esc(HE && c.whyHe ? c.whyHe : c.why)}</p></details>` : '');
-  const mushKick = (c) => `<p class="cc-kick mush">${icon('mush')}${tr('Mushroom')}${c.networkFlagship && networks().has(c.network) ? ` · ${HE ? 'המוסד המרכזי של הרשת' : 'Network flagship'}` : ''}</p>`;
+  const mushKick = (c) => `<p class="cc-kick mush">${icon('mush')}${tr('Mushroom')}${c.networkFlagship && networks().has(c.network) ? `, ${HE ? 'המוסד המרכזי של הרשת' : 'network flagship'}` : ''}</p>`;
   // (edit mode: a quiet "Edit" line at the foot of each listing)
   const PENCIL = '<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13l.6-2.7L10.8 3.1a1.2 1.2 0 0 1 1.7 0l.4.4a1.2 1.2 0 0 1 0 1.7L5.7 12.4z M9.6 4.3l2.1 2.1"/></svg>';
   const editBtn = (c) => (editOn && c && c.id != null && EDITS.center(c.id) ? `<button type="button" class="cc-editbtn" data-edit="${esc(String(c.id))}">${PENCIL}${HE ? 'עריכה' : 'Edit'}</button>` : '');
@@ -4286,7 +4286,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     if (n === 1) {
       const c = d.centers[0];
       return `${ccHead({ cls: c.formerly ? 'former' : c.mushroom ? 'mush' : '', t, mini, kick: c.formerly ? formerKick(c) : c.mushroom ? mushKick(c) : flag ? `<p class="cc-kick flag">${icon('star')}${capKicker(cap1)}</p>` : '', crumb: flag ? '' : crumb,
-        title: esc(c.name), sub: esc([c.type, c.city].filter(Boolean).join(' · ')), act: pageChip(c) })}
+        title: esc(c.name), sub: esc([c.type, c.city].filter(Boolean).join(', ')), act: pageChip(c) })}
         <div class="cc-body">${(c.mushroom || c.formerly) && c.network ? netBox(c) : ''}${memorialHTML(c)}${peopleBlock(c.personnel, c.formerly ? 'var(--former-av)' : c.mushroom ? 'var(--mush-av)' : t, c.mushroom || c.formerly ? '' : photoIf(s, c.personnel))}${flag ? ctxRow(s, shetachLine(d.piece, true)) : ''}${whyFold(c)}${editBtn(c)}</div>`;
     }
     const rows = d.centers.map((c) => {
@@ -4337,10 +4337,10 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     nezhin: NEZHIN_BURIAL,
     // the mosdos in them
     'lubavitch-ohel': { portraits: ['tzemach-tzedek', 'rebbe-maharash'], burial: ['Burial place of the Tzemach Tzedek, Rabbi Menachem Mendel, and the Rebbe Maharash, Rabbi Shmuel', 'אוהל הקדושה של כ״ק אדמו״ר הצמח צדק, רבי מנחם מענדל, וכ״ק אדמו״ר מהר״ש, רבי שמואל'],
-      yahrzeit: ['Histalkus: 13 Nissan 5626 (1866) · 13 Tishrei 5643 (1882)', 'הסתלקות: י״ג ניסן תרכ״ו · י״ג תשרי תרמ״ג'] },
+      yahrzeit: ['Histalkus: 13 Nissan 5626 (1866); 13 Tishrei 5643 (1882)', 'הסתלקות: י״ג ניסן תרכ״ו; י״ג תשרי תרמ״ג'] },
     // (the center in Lubavitch, opened 2008, not on chabad.org's locator: its wording is the owner's, Oct 7; ask him before
     // changing it)
-    'lubavitch-chatzer': { place: ['Heritage center · Lubavitch', 'מרכז מורשת · ליובאוויטש'], people: LUBAVITCH_CENTER_PEOPLE },
+    'lubavitch-chatzer': { place: ['Heritage center, Lubavitch', 'מרכז מורשת, ליובאוויטש'], people: LUBAVITCH_CENTER_PEOPLE },
     // (chabad.org, June 17 2026: "Rabbi Danziger is responsible for maintaining the Rebbe Rashab's resting place")
     'rostov-ohel': { portraits: ['rebbe-rashab'], burial: ['Burial place of the Rebbe Rashab, Rabbi Sholom DovBer', 'ציון כ״ק אדמו״ר הרש״ב, רבי שלום דובער'], yahrzeit: ['Histalkus: 2 Nissan 5680 (1920)', 'הסתלקות: ב׳ ניסן תר״פ'],
       people: [{ title: 'Rabbi', firstName: 'Chaim', lastName: 'Danzinger', role: ["In charge of the Rebbe Rashab's Ohel", 'אחראי על אוהל אדמו״ר הרש״ב'], isDirector: true, isDeceased: false }] },
@@ -4349,7 +4349,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     'haditch-ohel': { ...HADITCH_BURIAL, roles: { Deutsh: ['In charge of the Heichal', 'אחראי על ההיכל'] } },
     'nezhin-ohel': { ...NEZHIN_BURIAL, people: [{ title: 'Rabbi', firstName: 'Shneor Zalman', lastName: 'Deutsh', role: ['In charge of the Ohel', 'אחראי על האוהל'], isDirector: true, isDeceased: false }] },
     // (the Rebbe with his whole title, as on 770's card; owner, Oct 26)
-    ohel: { portraits: ['frierdiker-rebbe', 'the-rebbe'], burial: ['Burial place of the Frierdiker Rebbe and the Rebbe', 'אוהל הקדושה של כ״ק אדמו״ר הריי״צ וכ״ק אדמו״ר זי״ע'], yahrzeit: ['Histalkus: 10 Shevat 5710 (1950) · 3 Tammuz 5754 (1994)', 'הסתלקות: י׳ שבט תש״י · ג׳ תמוז תשנ״ד'] },
+    ohel: { portraits: ['frierdiker-rebbe', 'the-rebbe'], burial: ['Burial place of the Frierdiker Rebbe and the Rebbe', 'אוהל הקדושה של כ״ק אדמו״ר הריי״צ וכ״ק אדמו״ר זי״ע'], yahrzeit: ['Histalkus: 10 Shevat 5710 (1950); 3 Tammuz 5754 (1994)', 'הסתלקות: י׳ שבט תש״י; ג׳ תמוז תשנ״ד'] },
   };
   // The honorary cards, designed (owner, Nov 4: "designed nicely and properly not just a bunch of ugly text"): a header
   // (the town above a mosad's name, the title, its seat or place under it), the Rebbeim as a timeline (each Rebbe's years
@@ -4386,7 +4386,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
   // (two dates, two Rebbeim: each date kept whole on its line)
   const burialHTML = ({ burial, yahrzeit, portraits = [] }) => { const ks = portraits.filter((k) => REBBE[k] && REBBE[k].img), pics = ks.map((k) => rebbePic(k, ks.length > 1 ? 52 : 60)).join('');
     return `<div class="hc-burial${pics ? ' has-pic' : ''}">${pics ? `<div class="rb-pics">${pics}</div>` : ''}<div class="hc-btxt"><p class="hc-what">${esc(HE ? burial[1] : burial[0])}</p><p class="hc-when">${
-    (HE ? yahrzeit[1] : yahrzeit[0]).split(' · ').map((d) => `<span>${esc(d)}</span>`).join(' · ')}</p></div></div>`; };
+    (HE ? yahrzeit[1] : yahrzeit[0]).split('; ').map((d) => `<span>${esc(d)}</span>`).join('<br>')}</p></div></div>`; };
   // Everyone listed at a mosad, the shliach first as on any center (the first man listed who's alive), then the rest as
   // chabad.org lists them; those who have passed away folded under them, as on any center
   function staffHTML(c) {
@@ -4413,7 +4413,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     const others = c.world ? ((dotOfCenter.get(c.centerId) || {}).centers || []).filter((x) => x.id !== c.centerId) : [];
     const head = (x) => { const living = (x.personnel || []).filter((p) => !p.isDeceased); const p = leadOf(living) || living[0]; return p ? personName(p) : ''; };
     const atAddress = others.length ? `<details class="at-address"><summary>${HE ? `${others.length} מוסדות נוספים בכתובת זו` : `${others.length} more listings at this address`}</summary>
-      <div class="mosdos">${others.map((x) => `<details class="mosad" data-id="${esc(x.id)}"><summary><strong>${esc(x.name)}</strong><span class="meta">${esc([x.type, head(x)].filter(Boolean).join(' · '))}</span></summary>
+      <div class="mosdos">${others.map((x) => `<details class="mosad" data-id="${esc(x.id)}"><summary><strong>${esc(x.name)}</strong><span class="meta">${esc([x.type, head(x)].filter(Boolean).join(', '))}</span></summary>
         <div class="mosad-body">${staffHTML(x)}${chabadLink(x)}</div></details>`).join('')}</div></details>` : '';
     if (c.world) return `<header class="hc-head"><span class="kicker kicker-world">${capKicker(c)}</span><h2 class="honor-h">${esc(c.name)}</h2></header>${c.center && c.center.id === WORLD_HQ ? `<div class="rebbe-row">${rebbePic('the-rebbe', 64)}${rebbeHTML(c.center)}</div>` : rebbeHTML(c.center)}
       ${c.city ? `<p class="hc-city">${esc(c.city)}</p>` : ''}${memorialHTML(c.center)}${personnelHTML(c.center && c.center.personnel)}${chabadLink(c.center)}${atAddress}
@@ -4421,7 +4421,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     // a shetach's flagship center: its star on the small map and in its badge, its shetach under its people, a way there
     const g = pieceById.get(c.piece), t = tintOf(c.s);
     const mini = miniMap(c.s ? c.s.pieces : g ? [g] : [], c.s ? `s:${c.s.id}` : `g:${c.piece}`, tintOf(c.s), [{ lon: c.lon, lat: c.lat, kind: 'star' }]);
-    return `${ccHead({ t, mini, kick: `<p class="cc-kick flag">${icon('star')}${capKicker(c)}</p>`, title: esc(c.name), sub: esc([c.center && c.center.type, c.city].filter(Boolean).join(' · ')), act: pageChip(c.center) })}${rebbeHTML(c.center)}
+    return `${ccHead({ t, mini, kick: `<p class="cc-kick flag">${icon('star')}${capKicker(c)}</p>`, title: esc(c.name), sub: esc([c.center && c.center.type, c.city].filter(Boolean).join(', ')), act: pageChip(c.center) })}${rebbeHTML(c.center)}
       <div class="cc-body">${memorialHTML(c.center)}${peopleBlock(c.center && c.center.personnel, t, photoIf(c.s, c.center && c.center.personnel))}${ctxRow(c.s, shetachLine(c.piece, true))}</div>
       `; // (no "Zoom in": owner, Nov 5, "Get rid of zoom in, takes up unnecessary space nobody needs it"; its page is a small button in the header)
   }
@@ -4432,7 +4432,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
   function cityHTML(c) {
     const pop = c.pop ? `<p>${tr('Population')} ${fmt(c.pop)}</p>` : '';
     return `<span class="kicker">${tr('City')}</span><h2>${esc(c.name)}</h2>${pop}
-      <div class="foot"><span class="meta">${counts(c.centers, mushroomsOn ? c.mushrooms || 0 : 0, formerOn ? c.formerly || 0 : 0)} · ${shetachLine(c.piece)}</span></div>`;
+      <div class="foot"><span class="meta">${counts(c.centers, mushroomsOn ? c.mushrooms || 0 : 0, formerOn ? c.formerly || 0 : 0)}<br>${shetachLine(c.piece)}</span></div>`;
   }
 
   // (no "Country" or "State" over its name on an area's card, as none over a shetach's: owner, Nov 7)
@@ -4498,10 +4498,10 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     const face = (m) => { const ps = named(m), p = ps.find((x) => m.firstName && x.name.includes(m.firstName)) || (ps.length === 1 ? ps[0] : null);
       return p ? `<img class="vm-ph" src="${p.file}" alt="">` : `<span class="vm-ph vm-av">${esc(initials(firstOf(m), lastOf(m)))}</span>`; };
     // the chairman's role as a small tag by his name; the alternate's in the grey line under it, with his town
-    const row = (m) => { const sub = [alt(m) ? role(m) : '', m.town ? esc(town(m)) : ''].filter(Boolean).join(' · ');
+    const row = (m) => { const sub = [alt(m) ? role(m) : '', m.town ? esc(town(m)) : ''].filter(Boolean).join(', ');
       return `<li class="vm${alt(m) ? ' alt' : ''}${VAAD_LEADS.has(m.role) ? ' hd' : ''}">${face(m)}<span class="vm-t">${m === me ? `<span class="vm-lbl">${meLbl}</span>` : ''}<span class="vm-n"><b>${esc(personName(m))}</b>${
         m.role && !alt(m) ? `<span class="vm-role">${role(m)}</span>` : ''}</span>${sub ? `<span class="vm-town">${sub}</span>` : ''}</span></li>`; };
-    const item = photos ? row : (m) => `<li${alt(m) ? ' class="alt"' : ''}>${esc(personName(m))}${m === me ? ` <span class="meta">(${meLbl})</span>` : m.role ? ` <span class="meta">(${role(m)})</span>` : ''}${m.town ? `<span class="meta"> · ${esc(town(m))}</span>` : ''}</li>`;
+    const item = photos ? row : (m) => `<li${alt(m) ? ' class="alt"' : ''}>${esc(personName(m))}${m === me ? ` <span class="meta">(${meLbl})</span>` : m.role ? ` <span class="meta">(${role(m)})</span>` : ''}${m.town ? `<span class="meta">, ${esc(town(m))}</span>` : ''}</li>`;
     const lead = (m) => VAAD_LEADS.has(m.role);
     const items = [...s.vaadMembers.filter((m) => !alt(m) && lead(m)), ...s.vaadMembers.filter((m) => !alt(m) && !lead(m)), ...s.vaadMembers.filter(alt)].map(item).join('');
     return `<details class="vaad${photos ? ' vaad-ph' : ''}"><summary>${line}</summary><ul>${items}</ul></details>`;
@@ -4573,6 +4573,8 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     const mini = miniMap(s.pieces, `s:${s.id}`, t, caps.map((c) => ({ lon: c.lon, lat: c.lat, kind: 'star' })), 72);
     const nC = centersInShetach(s), nM = mushroomsInShetach(s), nF = formerInShetach(s), nS = shluchimInPieces(s.pieces);
     // (no "Shetach" over the name: owner, Nov 7, "get rid of the word shetach it makes no sense actually" — Crown Heights)
+    // (a second name under it, on the card only: Crown Heights's "Shchunas HaRebbe", שכונת הרבי; owner, Dec 25: "under crown
+    // heights it should maybe say shchunas harebbe properly". Not on the map: taken off it Nov 4)
     return `${ccHead({ t, mini, title: esc(s.name), sub: [s.altName ? esc(s.altName) : '', headCount(nC, nM, nS, nF)].filter(Boolean).join('<br>'), big: true })}
       <div class="cc-body"><div class="cc-lead">${s.territoryOf && shetachById.get(s.territoryOf) ? (() => { const p = shetachById.get(s.territoryOf); return lead(HE ? 'בהנהגת' : 'Overseen by', p.headShliach, HEAD_PHOTO.has(p.id) ? p.id : ''); })()
         : s.noCentralLeadership ? `<p class="cc-sub">${tr('No centralized leadership')}</p>`
@@ -4712,7 +4714,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     // her father's house: the one chosen, or a search box (a house's name, city or someone listed there)
     function house(span) {
       const at = span.dataset.at, h = at && EDITS.center(at);
-      span.innerHTML = h ? `<span class="ed-chosen">${esc([h.name, h.city].filter(Boolean).join(' · '))}<button type="button" class="ed-unhouse" aria-label="${EL.remove}">×</button></span>`
+      span.innerHTML = h ? `<span class="ed-chosen">${esc([h.name, h.city].filter(Boolean).join(', '))}<button type="button" class="ed-unhouse" aria-label="${EL.remove}">×</button></span>`
         : `<input class="ed-hq" placeholder="${EL.house}"><span class="ed-hits"></span>`;
     }
     wrap.querySelectorAll('.ed-house').forEach(house);
@@ -4726,7 +4728,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
           if (words.every((w) => text.includes(w))) { out.push(h); if (out.length >= 6) break; }
         }
         e.target.nextElementSibling.innerHTML = out.map((h) => { const m = (h.personnel || []).find((q) => !FEMALE.test((q.title || '').trim()) && !q.isDeceased);
-          return `<button type="button" class="ed-hit" data-id="${esc(String(h.id))}">${esc([h.name, h.city].filter(Boolean).join(' · '))}${m ? ` <span>${esc(EDITS.key(m))}</span>` : ''}</button>`; }).join('');
+          return `<button type="button" class="ed-hit" data-id="${esc(String(h.id))}">${esc([h.name, h.city].filter(Boolean).join(', '))}${m ? ` <span>${esc(EDITS.key(m))}</span>` : ''}</button>`; }).join('');
         return;
       }
       if (e.target.matches('[name="firstName"], [name="lastName"]')) husbands();
@@ -4752,7 +4754,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     wrap.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeEditor(); });
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      const edits = [], label = [c.name, c.city].filter(Boolean).join(' · ');
+      const edits = [], label = [c.name, c.city].filter(Boolean).join(', ');
       const norm = (v) => (v == null ? '' : String(v).trim());
       // the listing's own fields
       const cset = {};
@@ -4840,7 +4842,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     const wrap = document.createElement('div');
     wrap.id = 'editor';
     wrap.innerHTML = `<div class="ed-box"><h2>${EL.history}</h2>${all.length ? `<ol class="ed-hist">${all.slice().reverse().map((e) => `<li data-id="${esc(e.id)}">
-        <div class="ed-hwhen">${esc(new Date(e.at).toLocaleString())} · ${esc(e.label || '')}${EDITS.isPending(e) ? ` · <i>${HE ? 'במכשיר הזה' : 'on this device'}</i>` : ''}</div>
+        <div class="ed-hwhen">${esc(new Date(e.at).toLocaleString())}, ${esc(e.label || '')}${EDITS.isPending(e) ? ` (<i>${HE ? 'במכשיר הזה' : 'on this device'}</i>)` : ''}</div>
         <div>${esc(describe(e))}${e.undoes ? ` <span class="ed-muted">(${HE ? 'ביטול' : 'undo'})</span>` : ''}</div>
         ${e.source && e.source !== 'The owner, edit mode' ? `<div class="ed-muted">${esc(e.source)}</div>` : ''}
         ${undone.has(e.id) ? `<div class="ed-muted">${EL.undone}</div>` : !e.undoes && undoOf(e) ? `<button type="button" class="ed-link ed-undo">${EL.undo}</button>` : ''}</li>`).join('')}</ol>` : `<p class="ed-muted">${EL.noHistory}</p>`}
@@ -4871,7 +4873,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     // (History and the key tucked behind a quiet ⋯: owner, Dec 25, "I don't want that to be cluttering up the edit
     // mode"; only setting the key the first time, and Try again, stay out)
     const keyBtn = `<button type="button" class="ed-link" data-act="key">${k ? (HE ? 'מפתח GitHub' : 'GitHub key') : (HE ? 'הגדרת מפתח GitHub' : 'Set GitHub key')}</button>`;
-    el.innerHTML = `<span>${esc(msg)}</span> ${EDITS.state === 'error' ? `<button type="button" class="ed-link" data-act="retry">${HE ? 'נסו שוב' : 'Try again'}</button> ` : ''}${k ? '' : keyBtn}<button type="button" class="ed-dots" data-act="more" aria-label="${HE ? 'עוד' : 'More'}" aria-expanded="false">⋯</button><span class="ed-tucked" hidden><button type="button" class="ed-link" data-act="history">${EL.history}</button>${k ? ` · ${keyBtn}` : ''}</span>`;
+    el.innerHTML = `<span>${esc(msg)}</span> ${EDITS.state === 'error' ? `<button type="button" class="ed-link" data-act="retry">${HE ? 'נסו שוב' : 'Try again'}</button> ` : ''}${k ? '' : keyBtn}<button type="button" class="ed-dots" data-act="more" aria-label="${HE ? 'עוד' : 'More'}" aria-expanded="false">⋯</button><span class="ed-tucked" hidden><button type="button" class="ed-link" data-act="history">${EL.history}</button>${k ? ` ${keyBtn}` : ''}</span>`;
   }
   EDITS.onChange(editStatus);
   editStatus();
@@ -5345,9 +5347,9 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
       if (!list.length) continue;
       html += `<li class="grp" role="presentation">${HE ? he : en}</li>`;
       for (const it of list) {
-        const [title, sub] = it.kind === 'shetach' ? [it.s.name, [it.s.altName || '', it.s.vaad && it.s.vaadFirst ? it.s.vaad : '', it.s.headShliach ? `${headsIn(it.s.headShliach).length > 1 && !DISPUTED.test(it.s.headShliach) ? (HE ? 'שלוחים ראשיים' : 'Head shluchim') : tr('Head shliach')}: ${headText(it.s.headShliach)}` : ''].filter(Boolean).join(' · ')]
-          : it.kind === 'person' ? [personName(it.p), [it.c.name, it.c.city].filter(Boolean).join(' · ')]
-          : it.kind === 'center' ? [it.c.name, [it.c.type, it.c.city].filter(Boolean).join(' · ')]
+        const [title, sub] = it.kind === 'shetach' ? [it.s.name, [it.s.altName || '', it.s.vaad && it.s.vaadFirst ? it.s.vaad : '', it.s.headShliach ? `${headsIn(it.s.headShliach).length > 1 && !DISPUTED.test(it.s.headShliach) ? (HE ? 'שלוחים ראשיים' : 'Head shluchim') : tr('Head shliach')}: ${headText(it.s.headShliach)}` : ''].filter(Boolean).join(', ')]
+          : it.kind === 'person' ? [personName(it.p), [it.c.name, it.c.city].filter(Boolean).join(', ')]
+          : it.kind === 'center' ? [it.c.name, [it.c.type, it.c.city].filter(Boolean).join(', ')]
           : [it.city.name, counts(it.city.centers, mushroomsOn ? it.city.mushrooms || 0 : 0, formerOn ? it.city.formerly || 0 : 0)];
         html += `<li class="hit" role="option" id="sr-${searchHits.length}" data-i="${searchHits.length}" aria-selected="false"><b>${esc(title)}</b>${sub ? `<span>${esc(sub)}</span>` : ''}</li>`;
         searchHits.push(it);

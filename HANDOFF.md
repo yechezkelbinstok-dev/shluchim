@@ -109,6 +109,27 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
 
 **No deploy checks after research pushes (owner, Dec 8: "I don't want you to be checking every time now. Page deploying ... I don't want that to become a new step of the research").** Push and report; don't poll GitHub Actions or Pages.
 
+## ▶ Dec 25 (latest): no middle dots; all of northern Nevada; Shchunas HaRebbe on Crown Heights's card (LIVE)
+
+- Owner: "Change northern Nevada territory to actually be all of northern Nevada / Yosel Aharonov is very much the head
+  shliach lol / ... Yes that center dot is classic ai slop / Also crown heights when you click on the card I think under
+  crown heights it should maybe say shchunas harebbe properly".
+- **No middle dots (·) anywhere in the pages' text** (web/index.html, web/history.html, web/research.html). What took
+  their place: a shetach and its head as "West Coast (Shlomo Cunin)" (`shetachWithHead`; `boldFirst` bolds up to " (");
+  "Head shliach in Jamaica: Yaakov Raskin"; counts and lists joined with commas; a network as "Kupchik network (14 Chabad
+  houses)" and "Network of 14 Chabad houses"; a person's position after a comma; two histalkus dates on two lines (the
+  strings are split at "; "); a city card's counts and shetach on two lines. The `.cc-dot` style is gone. Don't bring
+  the dot back as a separator; a search regex still strips "·" from what people type (keep that).
+- **Northern Nevada** (sub-shetach `northern-nevada`, Mendel Cunin): `membersIn` is now `[{ "state": "US-NV" }]`, all of
+  the West Coast's Nevada (everything north of Southern Nevada's line: Reno, Carson City, Tahoe, Elko, Ely, up to Oregon
+  and Idaho). Before, only the Reno, Carson City and Tahoe counties.
+- **Crown Heights's card** says "Shchunas HaRebbe" under its name (Hebrew שכונת הרבי): `altName` back in
+  data/shetachim.json and data/hebrew/shetachim.json, but only on the card and in search. The map's label stays just
+  "Crown Heights" (the owner took the second name off on Nov 4; `labelTexts` no longer reads `altName`).
+  build-hebrew.mjs stopped on a missing Hebrew maiden name (Rosler, the other session's), so the Hebrew name was put
+  into web/data/he.json by hand; the next full build-hebrew run writes it the same way.
+- **Yosel Aharonov** stays Israel's head shliach; the "stepped down" note is out of data/head-ages.json.
+
 ## ▶ Dec 25 (later): the owner's edit mode; videos "+ Add"; parents link; flagship link; El Paso; many maiden names (LIVE)
 
 - **Edit mode (owner: "I want the cards to be editable by me ... all facets of editable, also marriages").** More options →
@@ -461,7 +482,7 @@ though obviously if you find new moisdois then of course they get added").
   Abergel, Chitrik, Gutnick, Pinchus Feldman and Jacobs. Lipskar's is from a 70th-birthday report only. Not found: the heads
   with no Chabadpedia article (most US state heads) and the articles with no date (Wineberg, Kaplan, Bruk, Lipskar's,
   Duchman, Krinsky, Rosenfeld of Zurich, Avtzon, Hartman, Litzman, Feigelstock of Paraguay, Druk, Levertov of Austin, Dubov).
-  Chabadpedia says Yosel Aharonov later formally stepped down from his posts; the map still lists him as Israel's head.
+  Yosel Aharonov stays Israel's head shliach (owner, Dec 25: "Yosel Aharonov is very much the head shliach").
 - **Purple is chinuch only (Dec 24, owner: "Why are non chinuch places in Morocco not blue"; "you have not properly made
   all chinuch places and yeshiva's etc purple").** A place of the history is purple when it is a yeshiva, a school of the
   network or in `CHINUCH` (build-growth.py; flag `e`); a shliach's ring, a mikvah, a community are blue. A listing's dot

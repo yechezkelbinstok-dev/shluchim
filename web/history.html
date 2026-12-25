@@ -695,7 +695,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
         // (no Rebbe's name on the map: owner, Nov 9, "don't put any of the Rebbe's names")
         if (h.x.portrait) continue;
         const name = headName(sid, h), sur = surnameOf(sid, h), vz = vaadAt(sid, Y);
-        if (h.x.group) { const sn = groupOf(h).map((n) => n.split(/\s+/).pop()); out.push({ sid, S, cands: [{ lines: wrap(name), sub: [sn.join(' · ')] }, { lines: wrap(name) }], base: Math.max(9.5, Math.min(13, Math.sqrt(S.area) / 8.5)) }); continue; }
+        if (h.x.group) { const sn = groupOf(h).map((n) => n.split(/\s+/).pop()); out.push({ sid, S, cands: [{ lines: wrap(name), sub: [sn.join(', ')] }, { lines: wrap(name) }], base: Math.max(9.5, Math.min(13, Math.sqrt(S.area) / 8.5)) }); continue; }
         // where a vaad leads (Florida, New Jersey), the label is the vaad, his name under it, smaller (as on the main map)
         const vn = vz && vz.v.vaadFirst ? (HE && vz.v.nameHe) || vz.v.name : null;
         // (the whole name, never a surname alone: owner, Nov 9, "Stop with this last name bullshit")
@@ -989,9 +989,9 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   // page; the head that year
   function flagCard(sid, Y) {
     const f = flagAt(sid, Y), c = centerOf(f), t = colourOf(sid, Y), h = headAt(sid, Y), sp = flagSpan(sid, Y), nm = nameOf(sid, Y);
-    const kick = `<p class="cc-kick flag">${f.kind ? '' : icon('star')}${esc(f.kind ? kindOf(f) : L(`${nm} flagship center`, `המוסד המרכזי של ${nm}`))}${sp.from != null ? ` · ${esc(yearsOf(sp.from, sp.to))}` : ''}</p>`;
+    const kick = `<p class="cc-kick flag">${f.kind ? '' : icon('star')}${esc(f.kind ? kindOf(f) : L(`${nm} flagship center`, `המוסד המרכזי של ${nm}`))}${sp.from != null ? `, ${esc(yearsOf(sp.from, sp.to))}` : ''}</p>`;
     const now = isNow(sid, f), url = now ? pageOf(f, c) : '', act = url ? `<a class="cc-chip cc-icon" href="${esc(url)}" target="_blank" rel="noopener" title="${ON_ORG}" aria-label="${ON_ORG}">${icon('ext')}</a>` : '';
-    return `${ccHead({ t, kick, title: esc(flagName(sid, f)), sub: esc([now && c ? cType(c) : '', flagCity(sid, f)].filter(Boolean).join(' · ')), act })}${h ? `<div class="cc-body">${leadHTML(sid, h, t, false, Y)}</div>` : ''}`;
+    return `${ccHead({ t, kick, title: esc(flagName(sid, f)), sub: esc([now && c ? cType(c) : '', flagCity(sid, f)].filter(Boolean).join(', ')), act })}${h ? `<div class="cc-body">${leadHTML(sid, h, t, false, Y)}</div>` : ''}`;
   }
   // ---------- a vaad on a card, as on the main map ----------
   const memberName = (m) => { const n = `${m.firstName} ${m.lastName}`; return HE ? heWords(n) : n; };
@@ -1002,7 +1002,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   // alternate after the rest, apart and smaller (owner, Oct 13: "shouldn't have the same prominence")
   function membersHTML(list, line, t, me = null, meLbl = '', meSub = '') {
     const alt = (m) => m.role === 'Alternate';
-    const row = (m) => { const sub = [alt(m) ? memberRole(m) : '', townOf(m), m === me ? meSub : ''].filter(Boolean).map(esc).join(' · ');
+    const row = (m) => { const sub = [alt(m) ? memberRole(m) : '', townOf(m), m === me ? meSub : ''].filter(Boolean).map(esc).join(', ');
       const face = m.photo ? `<img class="vm-ph" src="${esc(m.photo)}" alt="">` : `<span class="vm-ph vm-av" style="--t:${t}">${esc(initialsOf(memberName(m)))}</span>`;
       return `<li class="vm${alt(m) ? ' alt' : ''}${m.role === 'Head' ? ' hd' : ''}">${face}<span class="vm-t">${m === me ? `<span class="vm-lbl">${esc(meLbl)}</span>` : ''}<span class="vm-n"><b>${esc(memberName(m))}</b>${
         m.role && !alt(m) ? `<span class="vm-role">${esc(memberRole(m))}</span>` : ''}</span>${sub ? `<span class="vm-town">${sub}</span>` : ''}</span></li>`; };
@@ -1027,7 +1027,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   const vaadName = (v) => esc((HE && v.nameHe) || v.name);
   // which vaad it is (owner, Nov 9: "add like first or second to show diff sessions"), and its years
   const ORD = [['First', 'ראשון'], ['Second', 'שני'], ['Third', 'שלישי'], ['Fourth', 'רביעי']];
-  const vaadWhen = (vz) => { const o = ORD[vz.n]; return [o ? L(`${o[0]} vaad`, `ועד ${o[1]}`) : '', yearsOf(vz.from, vz.to)].filter(Boolean).join(' · '); };
+  const vaadWhen = (vz) => { const o = ORD[vz.n]; return [o ? L(`${o[0]} vaad`, `ועד ${o[1]}`) : '', yearsOf(vz.from, vz.to)].filter(Boolean).join(', '); };
   // a vaad that leads: its faces, "Leadership", its name and years, its members
   function vaadBlock(vz, t, me = null, meLbl = '', meSub = '') {
     const list = vz.v.membersKnown === false ? [] : vz.v.members || [], full = list.filter((m) => m.role !== 'Alternate');
@@ -1037,7 +1037,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
   }
   // the head shliach under a vaad that leads: one line, his mark a fedora over a bearded face (the main map's)
   const HEAD_ICON = '<svg class="pi" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.8 6.2C4.9 5.3 11.1 5.3 14.2 6.2M4.9 5.6C4.8 3.6 5.4 2 6.6 1.9C7.3 1.8 7.6 2.4 8 2.4S8.7 1.8 9.4 1.9C10.6 2 11.2 3.6 11.1 5.6M4.9 7.4C4.9 10.6 6 13.1 7.3 14C7.7 14.3 8.3 14.3 8.7 14C10 13.1 11.1 10.6 11.1 7.4M6.6 10C7.5 10.6 8.5 10.6 9.4 10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  const headRow = (sid, h) => `<div class="cc-flagrow cc-headrow">${HEAD_ICON}<span><span class="lbl">${esc(roleOf(h))}:</span> ${esc(headName(sid, h))} <span class="pos">· ${esc(yearsOf(h.from, h.to))}</span></span></div>`;
+  const headRow = (sid, h) => `<div class="cc-flagrow cc-headrow">${HEAD_ICON}<span><span class="lbl">${esc(roleOf(h))}:</span> ${esc(headName(sid, h))}<span class="pos">, ${esc(yearsOf(h.from, h.to))}</span></span></div>`;
   // a head shliach who also heads his vaad (Colorado), as on the main map: the vaad as any vaad that leads, and in its list
   // his row first, his head shliach title above his name, his years by his town; no separate head shliach line (owner, Dec 19)
   const ownHead = (vz, h) => vz && vz.v.membersKnown !== false && (vz.v.members || []).find((m) => m.role === 'Head' && sameMan(`${m.firstName} ${m.lastName}`, h.x.head));
@@ -1052,7 +1052,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
     if (vz && vz.v.vaadFirst) return `${vaadBlock(vz, t)}${headRow(sid, h)}`;
     if (!vz) return headBlock(sid, h, t, big, Y);
     const list = vz.v.membersKnown === false ? [] : vz.v.members || [];
-    const line = `<span class="lbl">${L('Leadership', 'הנהלה')}:</span> ${vaadName(vz.v)} <span class="pos">· ${esc(vaadWhen(vz))}</span>`;
+    const line = `<span class="lbl">${L('Leadership', 'הנהלה')}:</span> ${vaadName(vz.v)}<span class="pos">, ${esc(vaadWhen(vz))}</span>`;
     return `${headBlock(sid, h, t, big, Y)}<div class="cc-vline">${list.length ? membersHTML(list, line, t) : `<div class="cc-flagrow cc-headrow" style="margin-top:0"><span>${line}</span></div>`}</div>`;
   }
   // a shetach: its colour, its name that year big; its head (and vaad) that year; its flagship
