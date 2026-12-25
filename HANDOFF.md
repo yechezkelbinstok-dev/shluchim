@@ -5,7 +5,11 @@ Read this whole file before doing anything. It is kept short on purpose: only wh
 
 ## 0. Dec 19 (read first)
 
-### STATE Dec 25 2026, 04:10 UTC (newest first)
+### STATE Dec 25 2026, 05:35 UTC (newest first)
+- **Notes 274 and 275**: the ways of all country names are done for all three parts; last run of Parts 1 and 2 (names never over a town's name; SOVIET UNION October 1939) at 05:26 UTC. After it: `tools/scratch/two.sh PART...` reads chkPART.txt and jumpPART.txt (scratchpad cam), commit, a fresh copy of the code (scratchpad frozenD), `top21.sh` (Modal: names, dots, lines, captions over map15 -> rev18), a look at the finished clips, joined and sent as new copies of Parts 1 and 2.
+- Findings: FILM_CORRECTIONS.md, the two paragraphs after 275.
+
+### STATE Dec 25 2026, 04:10 UTC
 - **Notes 274 and 275 (top priority, in work)**: country names were not in the middle of the land one sees. Promised to the owner: every name in the middle of what can be seen of its land, at every moment; it shifts only while the camera moves; every name in the whole film measured; new copies of Parts 1 and 2 after that.
 - **How country names work now**: `landways.py PART` finds each country's way through the whole part (own land as drawn, minus lakes, fronts, armies; round towns, captions, date, his way) -> names_plan/ways{PART}.npz; `names_plan.py` then sets the towns; `landways.py PART check` measures every name at every look. All of it: `tools/scratch/ways.sh PART ROUNDS`. The places in countries.py now only say which land a name belongs to. Part 3 the same with `part3_names.py [check]` -> names_plan/part3.npz.
 - **The map itself is unchanged** (map15): after the names only `modal_map.py data` and `top` are needed.

@@ -75,9 +75,9 @@ class Land:
     def look(s, m, names, who):
         """for one look: country number -> its own land that can be seen (1), and what of the rest is sea (2)"""
         S = s.S; f = int(S.fr[m]); ci = int(S.ci[m]); F = S.F[ci]; lf = f - int(S.n0[ci]); day = S.day[m]; k = s.lod(S.sc[f]); M = s.mat(m); L = s.fill(s.near('land', m), M); W = s.fill(s.near('lakes', m, 200.), M); dry = L & (1 - W); o = {}; st = s.states(day, k) or []
-        fr, war = [], None
+        fr, war, red = [], None, None
         for Fr in FRONT.get(F.clip, []):
-            for col, p, over, dark, a in Fr.at(lf): fr.append((s.path(p, m), over))
+            for col, p, over, dark, a in Fr.at(lf): fr.append((s.path(p, m), over)); red = fr[-1][0] if col == '#ee8a8c' else red      # (1939: what the Soviets have taken is theirs as it is drawn, not from the day of the treaty)
         G = CIVIL.get(F.clip); t = G.t[lf] if G is not None and G.W is not None else 0; import civil
         if G is not None and G.W is not None and civil.A0 <= t < civil.Z0:
             war = np.zeros((1080 // Q, 1920 // Q), np.uint8); s.id = {'Red': 1}
@@ -97,6 +97,7 @@ class Land:
                 own &= dry
             else:
                 own = s.fill([p for n, g in st if (co.GROUP.get(n, n) == who[i] if who[i] else 'Germany' in n) for p in g if s.home(p, i)], M) & dry      # (Germany in its zones, 1945 to 1947)
+                if red is not None and who[i] == 'Soviet': own = own | red & dry
                 if war is not None:
                     me = HELD.get(t_); a = np.isin(war, [0, 1] if who[i] == 'Soviet' else [0]); own = np.uint8(war == s.id[me]) & dry if me in s.id else own & np.uint8(a)
                 else:
@@ -231,7 +232,7 @@ def main(part, check=False):
             block(C, *S.title[m][:2], tw[m], S.title[m][3], w + 20, h + 20, dx, 12.); block(C, *S.title[m][:2], tw[m], S.title[m][3], w + 120, h + 70, dx, .8)
             if S.cap[m][0] > -1e5: block(C, *S.cap[m], w + 30, h + 20, dx, 12.); block(C, *S.cap[m], w + 90, h + 64, dx, .7)
             if len(pts):                                               # (his way: not through the name)
-                g = np.zeros((1080 // Q, 1920 // Q), np.float32); p = np.round(pts / Q).astype(int); p = p[(p[:, 0] >= 0) & (p[:, 0] < g.shape[1]) & (p[:, 1] >= 0) & (p[:, 1] < g.shape[0])]; g[p[:, 1], p[:, 0]] = 1; z = cv2.dilate(g, np.ones((max(1, int((h + 8) / Q)) | 1, max(1, int((w + 8) / Q)) | 1), np.uint8)); X = np.clip(((np.arange(NX) + .5) * CELL + dx) / Q, 0, g.shape[1] - 1).astype(int); Y = np.clip((np.arange(NY) + .5) * CELL / Q, 0, g.shape[0] - 1).astype(int); z = z * 5. + .35 * cv2.dilate(g, np.ones((int((h + 50) / Q) | 1, int((w + 60) / Q) | 1), np.uint8)); C += z[np.ix_(Y, X)]
+                g = np.zeros((1080 // Q, 1920 // Q), np.float32); p = np.round(pts / Q).astype(int); p = p[(p[:, 0] >= 0) & (p[:, 0] < g.shape[1]) & (p[:, 1] >= 0) & (p[:, 1] < g.shape[0])]; g[p[:, 1], p[:, 0]] = 1; z = cv2.dilate(g, np.ones((max(1, int((h + 8) / Q)) | 1, max(1, int((w + 8) / Q)) | 1), np.uint8)); X = np.clip(((np.arange(NX) + .5) * CELL + dx) / Q, 0, g.shape[1] - 1).astype(int); Y = np.clip((np.arange(NY) + .5) * CELL / Q, 0, g.shape[0] - 1).astype(int); z = z * 10. + .35 * cv2.dilate(g, np.ones((int((h + 50) / Q) | 1, int((w + 60) / Q) | 1), np.uint8)); C += z[np.ix_(Y, X)]
             if check:                                                  # (what is really on the picture, measured: the share of the name's box off its own land, over the sea, and what its place costs beside the best there is)
                 if i not in put_: continue
                 a, b, cx, cy = np.cos(S.rot[S.fr[m]]) * S.sc[S.fr[m]], np.sin(S.rot[S.fr[m]]) * S.sc[S.fr[m]], *S.ck[S.fr[m]]; gx, gy = put_[i][0][m] - (cx, cy); X, Y = 960 + a * gx - b * gy, 540 + b * gx + a * gy; x_, y_ = int(np.clip(X // CELL, 0, NX - 1)), int(np.clip(Y // CELL, 0, NY - 1)); q = [int(round(v / Q)) for v in (X + x0, Y - h / 2 + 3, X + x0 + w, Y + h / 2 - 3)]; q = max(0, q[0]), max(0, q[1]), max(0, q[2]), max(0, q[3]); z, s_ = own[i][q[1]:q[3] + 1, q[0]:q[2] + 1], sea[q[1]:q[3] + 1, q[0]:q[2] + 1]
