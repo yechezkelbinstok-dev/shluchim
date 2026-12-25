@@ -126,7 +126,7 @@ def way(C, A, still, has, start, away=3.2):
     Not there: -1 = its land has come into the picture and the name was not up yet, -2 = it was up and is gone (to come again elsewhere is what the owner minds most, note 190: it rather goes over the map with the camera, even past a town)"""
     K, H, W = C.shape; INF = np.float32(1e9); N = H * W; S = np.full(N, INF); G = np.zeros((N, 2)); new = 0. ; gone = 1e9; frm = np.full((K, N), -9, np.int32); off = np.full((2, K), -9, np.int32); P = np.zeros((K, N, 2), np.float32)
     for k in range(K):
-        a, b, cx, cy = A[k]; q = a * a + b * b; S2 = np.full(N, INF); G2 = np.zeros((N, 2)); best = INF; bi = -1; mv = still[k] < .1; go = 3. if mv else 9.; turn = 14. if mv else 30.; again = 45. if mv else 70.
+        a, b, cx, cy = A[k]; q = a * a + b * b; S2 = np.full(N, INF); G2 = np.zeros((N, 2)); best = INF; bi = -1; mv = still[k] < .1; go = 3. if mv else 9.; turn = 14. if mv else 80.; again = 45. if mv else 200.
         if not has[k]:
             for i in range(N):
                 if S[i] < best: best = S[i]; bi = i
@@ -212,6 +212,8 @@ def main(part, check=False):
             w = f'w{co.NAMES[i][2]}|{co.NAMES[i][0]}'.replace('\n', '~'); up = np.zeros(S.M, bool)
             for a, b, *_ in next((v['on'] for v in J['lands'].values() if v['name'] == co.NAMES[i][2] and v['d'][0] == co.NAMES[i][0]), []): up |= (S.fr >= a + 20) & (S.fr < b - 20)
             if w in z.files: put_[i] = z[w], up
+    tw = S.title[:, 2].copy(); q_ = np.r_[0, (vel < 4).astype(int), 0]      # (the date beside it grows and shrinks: while the camera stands a name keeps off the longest of them, or it would come and go with the date)
+    for c, e in zip(np.nonzero(np.diff(q_) == 1)[0], np.nonzero(np.diff(q_) == -1)[0]): tw[max(0, c - 10):e + 10] = np.maximum(tw[max(0, c - 10):e + 10], S.title[c:e, 2].max())
     global _one
     def _one(m):
         A = [i for i in N if co.NAMES[i][0] <= S.day[m] < co.NAMES[i][1]]; own, sea = L.look(m, A, who); o = {}; pts = S.P[S.o[m]:S.oi[m]] if len(S.P) else np.zeros((0, 2))
@@ -226,7 +228,7 @@ def main(part, check=False):
                 block(C, min(X + b[0], X - r), min(Y + b[1], Y - r), max(X + b[2], X + r), max(Y + b[3], Y + r), w + 26, h + 12, dx, 9. if big else 4.); block(C, X + b[0], Y + b[1], X + b[2], Y + b[3], w + (110 if big else 84), h + (84 if big else 44), dx, .7 if big else .3); block(C, X - r, Y - r, X + r, Y + r, w + (100 if big else 60), h + (84 if big else 40), dx, .4 if big else .2)
             for q in war:
                 if q['ok'][m] and q['on'][m]: b = q['B'][0, 0]; block(C, q['X'][m] + b[0], q['Y'][m] + b[1], q['X'][m] + b[2], q['Y'][m] + b[3], w + 40, h + 20, dx, 9.)
-            block(C, *S.title[m], w + 20, h + 20, dx, 12.)
+            block(C, *S.title[m][:2], tw[m], S.title[m][3], w + 20, h + 20, dx, 12.); block(C, *S.title[m][:2], tw[m], S.title[m][3], w + 120, h + 70, dx, .8)
             if S.cap[m][0] > -1e5: block(C, *S.cap[m], w + 30, h + 20, dx, 12.); block(C, *S.cap[m], w + 90, h + 64, dx, .7)
             if len(pts):                                               # (his way: not through the name)
                 g = np.zeros((1080 // Q, 1920 // Q), np.float32); p = np.round(pts / Q).astype(int); p = p[(p[:, 0] >= 0) & (p[:, 0] < g.shape[1]) & (p[:, 1] >= 0) & (p[:, 1] < g.shape[0])]; g[p[:, 1], p[:, 0]] = 1; z = cv2.dilate(g, np.ones((max(1, int((h + 8) / Q)) | 1, max(1, int((w + 8) / Q)) | 1), np.uint8)); X = np.clip(((np.arange(NX) + .5) * CELL + dx) / Q, 0, g.shape[1] - 1).astype(int); Y = np.clip((np.arange(NY) + .5) * CELL / Q, 0, g.shape[0] - 1).astype(int); z = z * 5. + .35 * cv2.dilate(g, np.ones((int((h + 50) / Q) | 1, int((w + 60) / Q) | 1), np.uint8)); C += z[np.ix_(Y, X)]
@@ -252,7 +254,7 @@ def main(part, check=False):
         k0, k1 = ks[0], ks[-1] + 1; w, h, x0 = box[i]; C = np.full((k1 - k0, NY, NX), 60., np.float32); has = np.zeros(k1 - k0, bool)
         own = np.zeros((k1 - k0, 54, 96), np.uint8)
         for k in ks: C[k - k0], own[k - k0] = R[k].pop(i); has[k - k0] = True
-        ch = np.r_[0, np.abs(np.diff(own.astype(np.int16), axis=0)).sum((1, 2)) / 255. / np.maximum(1, own[1:].sum((1, 2)) / 255.)] * has * np.r_[False, has[:-1]] * (v[k0:k1] < 3); ch = uniform_filter1d(ch, 9, mode='constant') * 100 / EACH      # (how much of its land changes hands, percent a tenth of a second)
+        ch = np.r_[0, np.abs(np.diff(own.astype(np.int16), axis=0)).sum((1, 2)) / 255. / np.maximum(1, own[1:].sum((1, 2)) / 255.)] * has * np.r_[False, has[:-1]] * (v[k0:k1] < 3); ch = uniform_filter1d(np.minimum(ch, .02), 9, mode='constant') * 100 / EACH      # (how much of its land changes hands, percent a tenth of a second; what changes at one stroke is no front: the T'chum ends, and RUSSIAN EMPIRE waits for the camera)
         for k in ks:                                                   # (names set down before it)
             for b in put.get(k, ()): block(C[k - k0], *b, w + 44, h + 20, x0 + w / 2, 14.)
         st = still[k0:k1].copy(); st = np.minimum(st, np.where(ch > .12, DRIFT, 9.)); drift.setdefault(i, np.zeros(len(K)))[k0:k1] = np.clip(ch / .12, 0, 1) * 60; prev = next((D[j] for j in D if co.NAMES[j][1] == co.NAMES[i][0] and who[j] == who[i] and np.hypot(*(np.array(F0.N[j][3:5]) - np.array(F0.N[i][3:5]))) < 420 and D[j][1][max(0, k0 - 2)]), None); start = np.array(prev[0][max(0, k0 - 1)] if prev else (-1e9, -1e9), float)

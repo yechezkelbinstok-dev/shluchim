@@ -160,7 +160,7 @@ class Part3:
             for o, us in own.items():
                 if ':' in o and o != 'FRA:MAR': continue
                 s.when.setdefault((o, tuple(sorted(us))), []).append(i)
-        A = {'SUN': (92, 62), 'USA': (-98.5, 39.3), 'CAN': None, 'RUS': (96, 62), 'YUG': (19.2, 44.1), 'CSK': (17.3, 49.35), 'DDR': (13, 52.3), 'ISR': (34.9, 30.9), 'VNS': (107.9, 13.2), 'YMD': (48.5, 15.6), 'EGY': (29.6, 27), 'CHN': (103, 35.5), 'IND': (78.8, 22.5), 'BRA': (-52.5, -9.5), 'AUS': (134, -25), 'DZA': (2.6, 28), 'ZAF': (23.5, -30.2), 'IDN': (113.6, -.9), 'KAZ': (67, 48.3), 'FRA': (2.4, 46.7), 'GRL': None, 'JOR': (36.6, 31.0), 'SYR': (38.6, 35), 'PAK': (68.5, 29.3), 'NOR': (9.5, 61.3), 'CHL': None, 'GBR': (-1.6, 52.9), 'MAR': (-6.4, 32.1), 'FRA:MAR': (-6.4, 32.1)}
+        A = {'SUN': (92, 62), 'USA': (-98.5, 39.3), 'CAN': (-101, 57.5), 'RUS': (96, 62), 'YUG': (19.2, 44.1), 'CSK': (17.3, 49.35), 'DDR': (13, 52.3), 'ISR': (34.9, 30.9), 'VNS': (107.9, 13.2), 'YMD': (48.5, 15.6), 'EGY': (29.6, 27), 'CHN': (103, 35.5), 'IND': (78.8, 22.5), 'BRA': (-52.5, -9.5), 'AUS': (134, -25), 'DZA': (2.6, 28), 'ZAF': (23.5, -30.2), 'IDN': (113.6, -.9), 'KAZ': (67, 48.3), 'FRA': (2.4, 46.7), 'GRL': None, 'JOR': (36.6, 31.0), 'SYR': (38.6, 35), 'PAK': (68.5, 29.3), 'NOR': (9.5, 61.3), 'CHL': None, 'GBR': (-1.6, 52.9), 'MAR': (-6.4, 32.1), 'FRA:MAR': (-6.4, 32.1)}
         for (o, us), I in s.when.items():
             if o in A and A[o] is None: continue
             p = A.get(o) or (ne[o][1:] if o in ne else None); t = 'MOROCCO' if o == 'FRA:MAR' else 'WEST\nGERMANY' if o == 'DEU' and 'DDR' not in us else ow.NAME.get(o) or (ne[o][0].upper() if o in ne else o)
@@ -297,7 +297,7 @@ class Part3:
     def tagbox(s, x, y, n, g, sz, sd):
         w = s._w.setdefault((n, sz), width(n, 's', sz)); dx, dy = s.seatat(n, sz, g, sd); return x + dx, y + dy - sz * .8, x + dx + w, y + dy + sz * .1
     def boxes(s, f):
-        o = [((40, 40, 470, 180), 1.)] + [(b, m) for b, m in (((30, 512, 196, 968), s.mini_a(f)), ((200, 640, 482, 936), s.mini_a(f, 'nyc'))) if m > .02]
+        o = [((40, 40, 470, 180), 1.)] + [(b, m) for b, m in (((30, 512, 196, 968), s.mini_a(f)), ((200, 674, 446, 936), s.mini_a(f, 'nyc'))) if m > .02]
         for q in s.caps:
             if q['f0'] - 2 < f < q['f1'] + 2: w, L = s.cap_lines(q); o.append(((W / 2 - w / 2 - 20, H - 104 - 56 * (len(L) - 1), W / 2 + w / 2 + 20, H), s.fade(f, q['f0'], q['f1'])))
         cx, cy, sc = s.cam[f]; s._t = []
@@ -412,7 +412,7 @@ class Part3:
             bx = s.tagbox(x, y, n, s.gap(f, sc, n), sz, sd); al *= s.dim(f, (bx[0], bx[1], bx[2], bx[3] - sz * .1))
             if own and al > .02: c.drawCircle(x, y, 5.2, skia.Paint(AntiAlias=True, Color=skia.ColorSetARGB(round(255 * al), *PAPER))); c.drawCircle(x, y, 3.5, skia.Paint(AntiAlias=True, Color=skia.ColorSetARGB(round(225 * al), 33, 29, 26)))
             if al > .02: text(c, n, bx[0], bx[3] - sz * .1, 's', sz, INK, al, 0, 'l', .95, 10)
-    MINI = {'nyc': ((206, 666, 476, 926), (-74.02, 40.80), 3.05, 'New York'), 'ey': ((40, 540, 190, 926), (35.06, 31.42), .735, 'Eretz Yisroel')}
+    MINI = {'nyc': ((206, 700, 440, 926), (-74.02, 40.80), 2.65, 'New York'), 'ey': ((40, 540, 190, 926), (35.06, 31.42), .735, 'Eretz Yisroel')}
     def mini_a(s, f, k='ey'):
         cx, cy, sc = s.cam[f]; return ease((f - (s.mini_ny if k == 'nyc' else s.mini) + 40) / 60) * (1 - ease((math.log(sc) - math.log(.055)) / .28))
     def minis(s, c, f, mix):
