@@ -4399,6 +4399,26 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     const zoom = (x, i) => `<button type="button" class="zoomto" data-shetach="${esc(x.id)}"${i ? ' data-own="1"' : ''}>${tr('Zoom in')}</button>`;
     return group.length > 1 ? group.map((x, i) => `<div class="part">${shetachHTML(x, zoom(x, i))}</div>`).join('') : shetachHTML(s, zoom(s, 0));
   }
+  // The card beside its point, kept wholly on the map and off the zoom buttons; placed again whenever it grows or
+  // shrinks ("+4 more", a fold opened) or the window changes (owner, Dec 25: "It shouldn't be able to go off the map
+  // like this": an opened list ran it past the bottom)
+  function placeCard() {
+    if (card.hidden || phone()) return;
+    const app = $('#app').getBoundingClientRect(), W = app.width, H = app.height;
+    const cw = card.offsetWidth, ch = card.offsetHeight, px = lastPoint.clientX - app.left, py = lastPoint.clientY - app.top;
+    let x = px + 14, y = py + 14;
+    if (x + cw > W - 8) x = px - cw - 14;
+    x = Math.max(8, Math.min(x, W - cw - 8));
+    if (y + ch > H - 8) y = H - ch - 8;
+    y = Math.max(8, y);
+    const z = $('#zoomctl'), zr = z && z.getBoundingClientRect();
+    if (zr && zr.width) { const l = zr.left - app.left, t = zr.top - app.top;
+      if (x + cw > l - 8 && y + ch > t - 8) { if (l - 8 - cw >= 8) x = l - 8 - cw; else y = Math.max(8, t - 8 - ch); } }
+    card.style.left = `${x}px`;
+    card.style.top = `${y}px`;
+  }
+  if (window.ResizeObserver) new ResizeObserver(() => placeCard()).observe(card);
+  window.addEventListener('resize', () => placeCard());
   function showCard(hit, event, pin) {
     if (hit.dot && hit.dot.centers.some((c) => c.id === WORLD_HQ)) { const w = capitals.find((x) => x.world); if (w) hit = { capital: w, focus: hit.focus }; }
     card.innerHTML = (hit.dot ? dotHTML(hit.dot) : hit.capital ? capitalHTML(hit.capital) : hit.city ? cityHTML(hit.city)
@@ -4414,15 +4434,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     const focus = hit.focus && card.querySelector(`details.mosad[data-id="${CSS.escape(hit.focus)}"]`);
     if (focus) { focus.open = true; focus.closest('details.at-address').open = true; }
     lastPoint = { clientX: event.clientX, clientY: event.clientY };
-    if (!phone()) {
-      const app = $('#app').getBoundingClientRect(), W = app.width, H = app.height;
-      const cw = card.offsetWidth, ch = card.offsetHeight;
-      let x = event.clientX - app.left + 14, y = event.clientY - app.top + 14;
-      if (x + cw > W - 8) x = event.clientX - app.left - cw - 14;
-      if (y + ch > H - 8) y = Math.max(8, H - ch - 8);
-      card.style.left = `${Math.max(8, x)}px`;
-      card.style.top = `${y}px`;
-    }
+    placeCard();
     if (focus) card.scrollTop = Math.max(0, focus.offsetTop - 48);
     highlight(hit);
   }
