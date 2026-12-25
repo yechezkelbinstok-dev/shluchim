@@ -1,62 +1,94 @@
-# The countries' names of Part 3, planned as one, as in Parts 1 and 2 (names_plan.py; the owner, notes 168-202, 265): python3 part3_names.py -> names_plan/part3.json, read by part3.py lands().
-# Before this a name stepped back whenever a caption, a town or the picture's edge came near it and came again after, and in a zoom many flashed for a fraction of a second. Now each is up or not for good: weighed over the whole part at once,
-# at least four seconds when it is there and four and a half away, never coming or going in a still picture if it can be helped, and out of the way of the captions, the date, the small maps and the towns.
-import os, sys, json, math, numpy as np; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-STEP, PER = 6, 10.; STILL, MOVE, ZOOM, EDGE = 60., 14., 3., .4; SMALL, FITS = 11.2, 1.
-FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'names_plan', 'part3.json')
+# The countries' names of Part 3: python3 part3_names.py [check] -> names_plan/part3.npz, read by part3.py lands().
+# As in Parts 1 and 2 (landways.py; the owner, notes 168-202, 265, 274, 275): each name stands in the middle of what one SEES of its land, off the lakes, the captions, the date, the small maps and the towns, away from the thickest of the dots.
+# It goes over the map only while the camera moves, and never comes or goes in a still picture if it can be helped; where its land has no room for it, it is off.
+import os, sys, math, numpy as np, cv2; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import landways as lw
+from scipy.ndimage import uniform_filter1d
+STEP, EACH = 6, 3; SMALL = 11.2; Q = lw.Q
+FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'names_plan', 'part3.npz')
 BIG = ('USA', 'SUN', 'CAN', 'CHN', 'BRA', 'AUS', 'RUS', 'IND')
-def look(P, o, room, w1, h1, sc, near=False):
-    """a name's size on the picture at each look, and whether its land has room for it"""
-    if near: z = np.full(len(sc), (25 if o in ('USA', 'SUN') else 21) * 1.5); return z, np.ones(len(sc), bool)
-    k = room * sc * .88; e = np.clip((sc - .15) / .7, 0, 1); e = e * e * (3 - 2 * e); return np.minimum((25 if o in BIG else 21) * (1 + .5 * e), k), k > SMALL
-def items(P):
-    I = []; B = {}
+def size(o, room, sc): k = room * sc * .88; e = np.clip((sc - .15) / .7, 0, 1); e = e * e * (3 - 2 * e); return np.minimum((25 if o in BIG else 21) * (1 + .5 * e), k)
+class S_: pass
+class Land:
+    def __init__(s, P): s.P, s.g = P, {}
+    def ring(s, l, u):
+        k = (l, u)
+        if k not in s.g: L = s.P.w.U[l][0][u]; s.g[k] = [([np.asarray(r, np.float32) for r in p], (*np.min(p[0], 0), *np.max(p[0], 0))) for p in L if len(p[0]) > 2]
+        return s.g[k]
+    def fill(s, G, cx, cy, sc):
+        o = np.zeros((1080 // Q, 1920 // Q), np.uint8); w, h = 980 / sc, 560 / sc; k = sc / Q
+        for p, b in G:
+            if b[0] > cx + w or b[2] < cx - w or b[1] > cy + h or b[3] < cy - h or max(b[2] - b[0], b[3] - b[1]) * k < .7: continue
+            cv2.fillPoly(o, [np.round(((r - (cx, cy)) * k + (960 / Q, 540 / Q)).clip(-3000, 3000) * 16).astype(np.int32) for r in p], 1, cv2.LINE_8, 4)
+        return o
+    def lakes(s, l, cx, cy, sc):
+        if ('lake', l) not in s.g: s.g['lake', l] = [([np.asarray(r, np.float32) for r in p], (*np.min(p[0], 0), *np.max(p[0], 0)), A) for A, p in s.P.w.lakes[l]]
+        return s.fill([(p, b) for p, b, A in s.g['lake', l] if A * sc * sc > 260], cx, cy, sc)
+def main(check=False):
+    import time, part3 as p3, owners as ow, multiprocessing as mp; t0 = time.time(); P = p3.Part3(); s = S_(); s.fr = np.arange(0, P.n, STEP); M = len(s.fr); cam = np.array([P.cam[f] for f in s.fr], float); sc = cam[:, 2]; K = np.arange(0, M, EACH); G = Land(P)
+    zm = np.r_[0, np.abs(np.diff(np.log(sc)))] * 10; pn = np.r_[0, np.hypot(np.diff(cam[:, 0]), np.diff(cam[:, 1])) * sc[1:]] * 10; vel = np.hypot(pn, zm * 500)
+    I = {}                                                             # (country, words) -> how large its land lets the name be, on each day the map changes
     for o, L in P.lab.items():
-        for t, x, y, room, w1, h1, st in L: B.setdefault((o, t, round(x, 3), round(y, 3)), []).append((room, w1, h1, st))
-    for (o, t, x, y), V in B.items(): I.append(dict(o=o, t=t, x=x, y=y, V=V, near=None))
-    for o, L in P.near.items():
-        for t, x, y, lo, hi, w1, h1, st in L: I.append(dict(o=o, t=t, x=x, y=y, V=[(0, w1, h1, st)], near=(lo, hi)))
-    return I
-def main():
-    import part3 as p3, names_plan as NP; P = p3.Part3(); W, H = p3.W, p3.H; fr = np.arange(0, P.n, STEP); M = len(fr); cam = np.array([P.cam[f] for f in fr], float); cx, cy, sc = cam.T; mix = [P.mix(int(f)) for f in fr]; ix = {d: i for i, d in enumerate(P.st)}
-    wt = np.zeros((M, len(P.st)), np.float32)
-    for m, q in enumerate(mix):
-        for v, d in q: wt[m, ix[d]] += v
-    zm = np.r_[0, np.abs(np.diff(np.log(sc)))] * PER; pn = np.r_[0, np.hypot(np.diff(cx), np.diff(cy)) * sc[1:]] * PER; w = int(PER * 1.2); av = lambda v: np.stack([np.convolve(np.pad(v, (0, w)), np.ones(w) / w, 'full')[w - 1:w - 1 + M], np.convolve(v, np.ones(w) / w, 'full')[:M]])
-    u = np.clip((av(zm) - .05) / .2, 0, 1); v = np.clip((av(pn) - 30) / 150, 0, 1); cost = STILL + (MOVE - STILL) * v; cost = cost + (ZOOM - cost) * u; vel = np.hypot(pn, zm * 500)
-    ob = [[(b, a) for b, a in P.boxes(int(f)) if a > .02] + [(b, a) for b, a in P._t if a > .02] for f in fr]; nb = max(map(len, ob)); O = np.full((M, nb, 4), 1e7); [O[m].__setitem__(k, b) for m, q in enumerate(ob) for k, (b, _) in enumerate(q)]
-    I = items(P); T = []
-    for q in I:
-        X, Y = (q['x'] - cx) * sc + W / 2, (q['y'] - cy) * sc + H / 2; z = np.zeros(M); fit = np.zeros(M, bool); w1 = q['V'][0][1]
-        a = np.zeros(M)
-        for room, w1_, h1, st in q['V']:
-            g = wt[:, sorted(st)].sum(1) if st else np.zeros(M); zz, ff = look(P, q['o'], room, w1_, h1, sc, bool(q['near'])); on_ = g > a; z = np.where(on_, zz, z); fit = np.where(on_, ff, fit); a = np.maximum(a, g)
-        if q['near']: fit &= (sc > q['near'][0]) & (sc < q['near'][1])
-        if q['o'] == 'FRA:MAR': fit &= sc > .42
-        hw, hh = w1 * z / 2, z * .7 * (1 + q['t'].count('\n')); b = np.stack([X - hw, Y - hh, X + hw, Y + hh], 1); q.update(b=b, fit=fit, ok=(a > .5) & fit, see=(b[:, 0] < W) & (b[:, 2] > 0) & (b[:, 1] < H) & (b[:, 3] > 0) & (z > 0), a=a, z=z, X=X, Y=Y)
-        if (q['ok'] & q['see']).sum() > 5: T.append(q)
-    def over(b, c, mx, my): return (b[:, 0] < c[..., 2] + mx) & (b[:, 2] > c[..., 0] - mx) & (b[:, 1] < c[..., 3] + my) & (b[:, 3] > c[..., 1] - my)
-    T.sort(key=lambda q: -((q['ok'] & q['see']).sum() * (1.5 if q['o'] in BIG else 1) * (.2 if q['near'] else 1))); done = []; out = []; n_ = [0, 0]
-    for q in T:
-        b, ok, see = q['b'], q['ok'], q['see']; whole = (b[:, 0] > 24) & (b[:, 2] < W - 24) & (b[:, 1] > 16) & (b[:, 3] < H - 16); r = np.where(see, np.where(whole, 3., -14. * (1 - np.clip(vel / 90, 0, 1))), 0.)
-        for k in range(nb): h = over(b, O[:, k], 12, 6) & see; r[h] = np.minimum(r[h], -40.)
-        for d in done:
-            h = over(b, d['b'], 14, 8) & see & d['up']; r[h] = np.minimum(r[h], -60.)
-            if d['o'] == q['o']: h = d['up'] & d['see'] & see; r[h] = np.minimum(r[h], -60.)      # (one country, one name at a time)
-        cr = np.array([P.crowd(int(fr[m]), b[m], cx[m], cy[m], sc[m]) if see[m] and ok[m] and m % 5 == 0 else np.nan for m in range(M)]); g = np.nonzero(~np.isnan(cr))[0]
-        if len(g): cr = np.interp(np.arange(M), g, cr[g]); r = np.where(see & (cr > .4), np.minimum(r, -6.), r)
-        r = np.where(ok, r, np.where(see, -14., 0.)); f = np.clip((np.minimum.reduce([b[:, 0], W - b[:, 2], b[:, 1], H - b[:, 3]]) + 10) / 60, 0, 1); f = np.where(see, f, 0); ev = np.ones((2, M)); L = q['a'] > .5
-        for k, e in ((0, np.nonzero(np.diff(L.astype(int)) == 1)[0] + 1), (1, np.nonzero(np.diff(L.astype(int)) == -1)[0] + 1)):
-            for m in e: ev[k, max(0, m - 3):m + 14] = .04
-        for v in os.environ.get('WHY', '').split():                    # WHY='USA:16000 FRA:2000': what stands in a name's way there
-            o_, _, f_ = v.rpartition(':')
-            if o_ == q['o']: m = min(int(f_) // STEP, M - 1); print('WHY', o_, q['t'].replace('\n', ' '), f_, 'near' if q['near'] else '', 'ok', bool(ok[m]), 'fit', bool(q['fit'][m]), 'land', round(float(q['a'][m]), 2), 'seen', bool(see[m]), 'whole', bool(whole[m]), 'size', round(float(q['z'][m]), 1), 'box', [round(float(x)) for x in b[m]], 'dots', round(float(cr[m]), 2) if len(g) else '', 'worth', round(float(r[m]), 1), 'under', [k for k in range(nb) if over(b, O[:, k], 12, 6)[m]], [d['t'] for d in done if over(b, d['b'], 14, 8)[m] and d['up'][m]])
-        ci, co = .4 + (cost[0] - .4) * f * ev[0], .4 + (cost[1] - .4) * f * ev[1]; t, up = NP.walk(r / PER, ci, co, see); q['up'] = up
-        if t <= 0 or not (up & see).any(): q['up'] = np.zeros(M, bool); continue
-        done.append(q); d = np.diff(np.r_[0, up.astype(int), 0]); on = [[int(fr[s]) if s else -99, int(fr[e]) if e < M else P.n + 99] for s, e in zip(np.nonzero(d == 1)[0], np.nonzero(d == -1)[0]) if (up & see)[s:e].any()]; out.append(dict(o=q['o'], t=q['t'], x=q['x'], y=q['y'], near=bool(q['near']), on=on))
-        for s, e in on:
-            for k, m in ((0, s), (1, e)):
-                m //= STEP
-                if 0 < m < M and see[min(m, M - 1)] and f[min(m, M - 1)] > .7 and cost[k, m] > 40 and ev[k, m] == 1: print('STILL', 'comes' if k == 0 else 'goes', q['t'].replace('\n', ' '), m * STEP, [round(float(v)) for v in b[m]])
-    json.dump(dict(n=P.n, names=out), open(FILE, 'w'), ensure_ascii=False, indent=0); print(len(T), 'names,', len(out), 'up')
-if __name__ == '__main__': main()
+        for t, x, y, room, w1, h1, st in L: q = I.setdefault((o, t), dict(room={}, w1=w1, h1=h1)); q['room'].update({i: room for i in st})
+    old = np.load(FILE, allow_pickle=False) if check else None; old = {k: old[k] for k in old.files} if check else {}
+    global _look
+    def _look(m):
+        f = int(s.fr[m]); cx, cy, c_ = cam[m]; mix = P.mix(f); wt = {P.st.index(d): v for v, d in mix}; l = P.w.lod(cx, cy, c_); wet = G.lakes(l, cx, cy, c_); own_ = {}; day = max(mix)[1]; R = {}; dry = np.zeros_like(wet)
+        for u in P.w.U[l][0]: own_.setdefault(ow.owner(u, day), []).append(u)
+        need = {}
+        for (o, t), q in I.items():
+            r = sum(v for i, v in wt.items() if i in q['room']); 
+            if r <= .5: continue
+            z = float(size(o, max(v for i, v in q['room'].items() if i in wt), c_))
+            if z < SMALL or (o == 'FRA:MAR' and c_ < .42): continue
+            need[o, t] = z
+        M_ = {o: G.fill([g for u in us for g in G.ring(l, u)], cx, cy, c_) for o, us in own_.items()}
+        for v in M_.values(): dry |= v
+        bx = [(b, a) for b, a in P.boxes(f)] + list(P._t); D = P.P[:np.searchsorted(P.F, f)]; al = P.G[:len(D)] > f; D = (D[al] - (cx, cy)) * c_ + (960, 540); D = D[(np.abs(D[:, 0] - 960) < 960) & (np.abs(D[:, 1] - 540) < 540)]; r_ = P.radius(f, c_) + 1.; g = np.zeros((1080 // Q, 1920 // Q), np.float32)
+        if len(D): np.add.at(g, (np.minimum(D[:, 1] / Q, 269).astype(int), np.minimum(D[:, 0] / Q, 479).astype(int)), math.pi * r_ * r_)
+        for (o, t), z in need.items():
+            q = I[o, t]; w, h = q['w1'] * z, z * 1.4 * (1 + t.count('\n')); own = M_.get(o)
+            if own is None: continue
+            own = own & (1 - wet)
+            if not own.any(): continue
+            C = lw.costs(own, 1 - dry, w, h, -w / 2)
+            if C is None: continue
+            for b, a in bx:
+                if a > .02: lw.block(C, *b, w + 16, h + 10, 0, 12.)
+            n = cv2.boxFilter(g, -1, (max(1, int(w / Q)) | 1, max(1, int(h * .7 / Q)) | 1), normalize=False, borderType=cv2.BORDER_CONSTANT) / (w * h * .7); C += 1.3 * np.clip(n[np.ix_(np.minimum((np.arange(lw.NY) + .5) * 4, 269).astype(int), ((np.arange(lw.NX) + .5) * 4).astype(int))] / .25, 0, 1.6)
+            if check:
+                k = f'{o}|{t}'.replace('\n', '~')
+                if 'w' + k not in old: R[o, t] = False, 99., float(C.min()), 0., 0.; continue
+                X, Y = (old['w' + k][m] - (cx, cy)) * c_ + (960, 540); x_, y_ = int(np.clip(X // 16, 0, lw.NX - 1)), int(np.clip(Y // 16, 0, lw.NY - 1)); b = [max(0, int(round(v / Q))) for v in (X - w / 2, Y - z * .5, X + w / 2, Y + z * .5)]; a = own[b[1]:b[3] + 1, b[0]:b[2] + 1]; e = (1 - dry)[b[1]:b[3] + 1, b[0]:b[2] + 1]
+                R[o, t] = bool(old['u' + k][m]), float(C[y_, x_]), float(C.min()), float((1 - a).mean()) if a.size else 1., float((e * (1 - a)).mean()) if a.size else 1.; continue
+            R[o, t] = np.clip(C, 0, 60).astype(np.float16), w, h, cv2.resize(own * 255, (96, 54), interpolation=cv2.INTER_AREA)
+        return R
+    with mp.get_context('fork').Pool(4) as ex: R = ex.map(_look, [int(m) for m in K], chunksize=20)
+    print('looked at', round(time.time() - t0, 1), 's', flush=True); spans = lambda b: (lambda d: list(zip(np.nonzero(d == 1)[0], np.nonzero(d == -1)[0])))(np.diff(np.r_[0, b.astype(int), 0]))
+    if check:
+        tot = bad = 0
+        for k in I:
+            V = np.array([r.get(k, (0, 99, 99, 0, 0)) for r in R], float); on = V[:, 0] > 0; tot += on.sum()
+            for what, b in (('off its land', on & (V[:, 3] - V[:, 4] > .06)), ('over the sea', on & (V[:, 4] > .15)), ('not in the best place', on & (V[:, 1] > V[:, 2] + 1.2)), ('not named though there is room', ~on & (V[:, 2] < 1.1))):
+                for a, e in spans(b):
+                    if e - a < (5 if what[:9] != 'not named' else 10): continue
+                    bad += (e - a) * (what[:9] != 'not named'); j = a + int(np.argmax(V[a:e, 1] - V[a:e, 2] if 'best' in what else V[a:e, 3])); print(f'{k[1]:24s}'.replace('\n', ' '), f'{what:30s} {s.fr[K[a]]:6d} {(e - a) * .3:5.1f} s  worst {s.fr[K[j]]}  out {V[j, 3]:.2f} sea {V[j, 4]:.2f} cost {V[j, 1]:.1f} best {V[j, 2]:.1f}')
+        print('names on the picture', round(tot * .3), 's, at fault', round(bad * .3), 's'); return
+    A = np.stack([sc[K], 0 * sc[K], cam[K, 0], cam[K, 1]], 1).copy(); v = np.array([vel[max(0, m - EACH):m + 1].max() for m in K]); u = np.clip((v - 8) / 50, 0, 1); still = lw.PULL + (lw.STILL - lw.PULL) * (1 - u); put = {}; o_ = dict(n=np.array(P.n), fr=s.fr); rep = []
+    tm = {k: sum(k in r for r in R) for k in I}
+    for k in sorted(I, key=lambda k: -tm[k] * (3 if k[0] in ('USA', 'SUN', 'RUS', 'ISR') else 1.5 if k[0] in BIG else 1)):
+        ks = [j for j in range(len(K)) if k in R[j]]
+        if len(ks) < 6: continue
+        k0, k1 = ks[0], ks[-1] + 1; C = np.full((k1 - k0, lw.NY, lw.NX), 60., np.float32); has = np.zeros(k1 - k0, bool); wh = np.zeros((k1 - k0, 2))
+        for j in ks: c, w, h, own = R[j].pop(k); C[j - k0] = c; has[j - k0] = True; wh[j - k0] = w, h
+        for j in ks:
+            for b in put.get(j, ()): lw.block(C[j - k0], *b, wh[j - k0, 0] + 30, wh[j - k0, 1] + 14, 0, 14.)
+        p, W, _ = lw.way(C, A[k0:k1], still[k0:k1].copy(), has, np.array((-1e9, -1e9))); on = p >= 0
+        for a, b in spans(on):
+            if b - a < 12 and a + k0 > 0 and b + k0 < len(K): on[a:b] = False      # (no name up for less than four seconds)
+        if not on.any(): continue
+        g = np.zeros((k1 - k0, 2)); g[on] = W[np.nonzero(on)[0], p[on]]; Gk, Ok = np.zeros((len(K), 2)), np.zeros(len(K), bool); Gk[k0:k1], Ok[k0:k1] = g, on; e = lw.even(s, K, Gk, Ok, vel); n = f'{k[0]}|{k[1]}'.replace('\n', '~'); o_['w' + n] = np.round(e[0], 2).astype(np.float32); o_['u' + n] = e[1]; rm = [I[k]['room'].get(i, 0.) for i in range(len(P.st))]; o_['r' + n] = np.array(rm, np.float32); o_['h' + n] = np.array((I[k]['w1'], I[k]['h1']), np.float32)
+        for j in np.nonzero(Ok)[0]: X, Y = (Gk[j] - A[j, 2:]) * A[j, 0] + (960, 540); w, h = wh[j - k0]; put.setdefault(j, []).append((X - w / 2, Y - h / 2, X + w / 2, Y + h / 2))
+        rep.append((k[1].replace('\n', ' '), 'there', round(on.sum() * .3), 'of', round(has.sum() * .3), 's; comes', int((np.diff(np.r_[0, on.astype(int)]) == 1).sum())))
+    np.savez_compressed(FILE, **o_); print('\n'.join(' '.join(map(str, r)) for r in rep)); print('done', round(time.time() - t0, 1), 's', os.path.getsize(FILE) >> 10, 'KB')
+if __name__ == '__main__': main('check' in sys.argv)
