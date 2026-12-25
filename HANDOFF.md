@@ -5,7 +5,13 @@ Read this whole file before doing anything. It is kept short on purpose: only wh
 
 ## 0. Dec 19 (read first)
 
-### STATE Dec 25 2026, 03:05 UTC (newest first)
+### STATE Dec 25 2026, 04:10 UTC (newest first)
+- **Notes 274 and 275 (top priority, in work)**: country names were not in the middle of the land one sees. Promised to the owner: every name in the middle of what can be seen of its land, at every moment; it shifts only while the camera moves; every name in the whole film measured; new copies of Parts 1 and 2 after that.
+- **How country names work now**: `landways.py PART` finds each country's way through the whole part (own land as drawn, minus lakes, fronts, armies; round towns, captions, date, his way) -> names_plan/ways{PART}.npz; `names_plan.py` then sets the towns; `landways.py PART check` measures every name at every look. All of it: `tools/scratch/ways.sh PART ROUNDS`. The places in countries.py now only say which land a name belongs to. Part 3 the same with `part3_names.py [check]` -> names_plan/part3.npz.
+- **The map itself is unchanged** (map15): after the names only `modal_map.py data` and `top` are needed.
+- Looking: `tools/scratch/nsheet.py CODEDIR MAPDIR PREFIX STEP CLIP...` (Parts 1, 2), `tools/scratch/p3sheet.py CODEDIR PREFIX FROM TO STEP` (Part 3).
+
+### STATE Dec 25 2026, 03:05 UTC
 - **SENT to the owner, 03:00 UTC**: new copies of Parts 1 and 2, 60 fps, six files, in order: Part_1a_new_1_Alter_Rebbe, Part_1a_new_2_Mitteler_Rebbe, Part_1b_new_Tzemach_Tzedek_to_1929, Part_2a_new_1_1929-1930, Part_2a_new_2_1930-1940, Part_2b_new_1940-1947 (scratchpad send_new; made of rev17/CLIP.mp4 by stream copy). A file may be at most **400 MiB** to be delivered. Their answer is awaited; the questions are below.
 - **LATVIA** has its own place in Part 1 (countries.py PART1), another in Part 2. Code of the sent copies: the present one (frozen19).
 - **Next**: Part 3 looked through for the same faults (names, lines, one-frame changes); its review copy only once the captions have their yes.

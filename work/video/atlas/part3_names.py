@@ -56,7 +56,7 @@ def main(check=False):
             C = lw.costs(own, 1 - dry, w, h, -w / 2)
             if C is None: continue
             for b, a in bx:
-                if a > .02: lw.block(C, *b, w + 16, h + 10, 0, 12.)
+                if a > .02: lw.block(C, *b, w + 16, h + 10, 0, 12.); lw.block(C, *b, w + 80, h + 46, 0, .5)
             n = cv2.boxFilter(g, -1, (max(1, int(w / Q)) | 1, max(1, int(h * .7 / Q)) | 1), normalize=False, borderType=cv2.BORDER_CONSTANT) / (w * h * .7); C += (1.3 if o in BIG else 3.2) * np.clip(n[np.ix_(np.minimum((np.arange(lw.NY) + .5) * 4, 269).astype(int), ((np.arange(lw.NX) + .5) * 4).astype(int))] / .25, 0, 1.6)
             if len(L): C += 5. * cv2.dilate(L_, np.ones((max(1, int((h + 8) / Q)) | 1, max(1, int((w + 8) / Q)) | 1), np.uint8))[np.ix_(np.minimum((np.arange(lw.NY) + .5) * 4, 269).astype(int), ((np.arange(lw.NX) + .5) * 4).astype(int))]
             if check:

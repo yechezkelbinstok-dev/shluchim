@@ -65,6 +65,13 @@ class Land:
     def path(s, p, m):
         """a skia path as a mask"""
         import skia; M = s.mat(m); q = skia.Surface(1920 // Q, 1080 // Q); c = q.getCanvas(); c.clear(0); c.concat(skia.Matrix.MakeAll(*map(float, M[0]), *map(float, M[1]), 0, 0, 1)); c.drawPath(p, skia.Paint(Color=0xFFFFFFFF)); return (q.toarray()[..., 3] > 127).astype(np.uint8)
+    def border(s, G, w, m):
+        """the borders a side of the Civil War is drawn inside of (the camera hardly moves then: kept for the next look)"""
+        f = s.S.fr[m]; k = (w, round(float(s.S.sc[f]), 3), *(round(float(v)) for v in s.S.ck[f])); s.bo = getattr(s, 'bo', {})
+        if k not in s.bo:
+            if len(s.bo) > 30: s.bo.clear()
+            s.bo[k] = s.path(G.land(w), m)
+        return s.bo[k]
     def look(s, m, names, who):
         """for one look: country number -> its own land that can be seen (1), and what of the rest is sea (2)"""
         S = s.S; f = int(S.fr[m]); ci = int(S.ci[m]); F = S.F[ci]; lf = f - int(S.n0[ci]); day = S.day[m]; k = s.lod(S.sc[f]); M = s.mat(m); L = s.fill(s.near('land', m), M); W = s.fill(s.near('lakes', m, 200.), M); dry = L & (1 - W); o = {}; st = s.states(day, k) or []
@@ -73,9 +80,9 @@ class Land:
             for col, p, over, dark, a in Fr.at(lf): fr.append((s.path(p, m), over))
         G = CIVIL.get(F.clip); t = G.t[lf] if G is not None and G.W is not None else 0; import civil
         if G is not None and G.W is not None and civil.A0 <= t < civil.Z0:
-            G.at(lf); war = {}
-            for w, R in dict(G.R[lf]).items():
-                if R: war[w] = s.fill([[np.asarray(r)] for r in R], M)       # (each ring a shape of its own: holes are other armies' and are drawn over)
+            war = np.zeros((1080 // Q, 1920 // Q), np.uint8); s.id = {'Red': 1}
+            for _, p, w, *_ in G.at(lf):                               # (as it is drawn: each over the ones before it, inside its own true borders)
+                war[(s.path(p, m) & s.border(G, w, m)) > 0] = s.id.setdefault(w.split()[0], len(s.id) + 1)
         T = None
         if F.tch:
             q = int(np.searchsorted([a for a, _ in F.tch], S.date[f], 'right')) - 1
@@ -86,15 +93,12 @@ class Land:
             elif t_.startswith('GERMAN AND'):
                 own = np.zeros_like(dry)
                 for q, over in fr: own |= q if over == 'Russian Empire' else 0
-                if war: own = np.zeros_like(dry); [own.__ior__(war[w]) for w in ('Germany',) if w in war]
+                if war is not None: own = np.uint8(war == s.id.get('Germany', 99))
                 own &= dry
             else:
                 own = s.fill([p for n, g in st if (co.GROUP.get(n, n) == who[i] if who[i] else 'Germany' in n) for p in g if s.home(p, i)], M) & dry      # (Germany in its zones, 1945 to 1947)
                 if war is not None:
-                    me = HELD.get(t_)
-                    if me in war: own = war[me] & dry
-                    for w, q in war.items():
-                        if w not in (me, 'Old', 'Red'): own = own & (1 - q)
+                    me = HELD.get(t_); a = np.isin(war, [0, 1] if who[i] == 'Soviet' else [0]); own = np.uint8(war == s.id[me]) & dry if me in s.id else own & np.uint8(a)
                 else:
                     for q, over in fr:
                         if over == who[i] or co.GROUP.get(over, over) == who[i]: own = own & (1 - q)
@@ -212,13 +216,13 @@ def main(part, check=False):
                 if not up[m]: continue
                 b = q['B'][q['bi'][m], sd]; X, Y, r = q['X'][m], q['Y'][m], q['r'][m] + 2; big = q['kd'][m] < 3 or q['here'][m]
                 if X + b[2] < -20 or X + b[0] > 1940 or Y < -40 or Y > 1120: continue
-                block(C, min(X + b[0], X - r), min(Y + b[1], Y - r), max(X + b[2], X + r), max(Y + b[3], Y + r), w + 26, h + 12, dx, 9. if big else 4.)
+                block(C, min(X + b[0], X - r), min(Y + b[1], Y - r), max(X + b[2], X + r), max(Y + b[3], Y + r), w + 26, h + 12, dx, 9. if big else 4.); block(C, X + b[0], Y + b[1], X + b[2], Y + b[3], w + 84, h + 44, dx, .55); block(C, X - r, Y - r, X + r, Y + r, w + 60, h + 40, dx, .3)
             for q in war:
                 if q['ok'][m] and q['on'][m]: b = q['B'][0, 0]; block(C, q['X'][m] + b[0], q['Y'][m] + b[1], q['X'][m] + b[2], q['Y'][m] + b[3], w + 40, h + 20, dx, 9.)
             block(C, *S.title[m], w + 20, h + 20, dx, 12.)
-            if S.cap[m][0] > -1e5: block(C, *S.cap[m], w + 16, h + 12, dx, 12.)
+            if S.cap[m][0] > -1e5: block(C, *S.cap[m], w + 30, h + 20, dx, 12.); block(C, *S.cap[m], w + 90, h + 64, dx, .7)
             if len(pts):                                               # (his way: not through the name)
-                g = np.zeros((1080 // Q, 1920 // Q), np.float32); p = np.round(pts / Q).astype(int); p = p[(p[:, 0] >= 0) & (p[:, 0] < g.shape[1]) & (p[:, 1] >= 0) & (p[:, 1] < g.shape[0])]; g[p[:, 1], p[:, 0]] = 1; z = cv2.dilate(g, np.ones((max(1, int((h + 8) / Q)) | 1, max(1, int((w + 8) / Q)) | 1), np.uint8)); X = np.clip(((np.arange(NX) + .5) * CELL + dx) / Q, 0, g.shape[1] - 1).astype(int); Y = np.clip((np.arange(NY) + .5) * CELL / Q, 0, g.shape[0] - 1).astype(int); C += 5. * z[np.ix_(Y, X)]
+                g = np.zeros((1080 // Q, 1920 // Q), np.float32); p = np.round(pts / Q).astype(int); p = p[(p[:, 0] >= 0) & (p[:, 0] < g.shape[1]) & (p[:, 1] >= 0) & (p[:, 1] < g.shape[0])]; g[p[:, 1], p[:, 0]] = 1; z = cv2.dilate(g, np.ones((max(1, int((h + 8) / Q)) | 1, max(1, int((w + 8) / Q)) | 1), np.uint8)); X = np.clip(((np.arange(NX) + .5) * CELL + dx) / Q, 0, g.shape[1] - 1).astype(int); Y = np.clip((np.arange(NY) + .5) * CELL / Q, 0, g.shape[0] - 1).astype(int); z = z * 5. + .5 * cv2.dilate(g, np.ones((int((h + 50) / Q) | 1, int((w + 60) / Q) | 1), np.uint8)); C += z[np.ix_(Y, X)]
             if check:                                                  # (what is really on the picture, measured: the share of the name's box off its own land, over the sea, and what its place costs beside the best there is)
                 if i not in put_: continue
                 a, b, cx, cy = np.cos(S.rot[S.fr[m]]) * S.sc[S.fr[m]], np.sin(S.rot[S.fr[m]]) * S.sc[S.fr[m]], *S.ck[S.fr[m]]; gx, gy = put_[i][0][m] - (cx, cy); X, Y = 960 + a * gx - b * gy, 540 + b * gx + a * gy; x_, y_ = int(np.clip(X // CELL, 0, NX - 1)), int(np.clip(Y // CELL, 0, NY - 1)); q = [int(round(v / Q)) for v in (X + x0, Y - h / 2 + 3, X + x0 + w, Y + h / 2 - 3)]; q = max(0, q[0]), max(0, q[1]), max(0, q[2]), max(0, q[3]); z, s_ = own[i][q[1]:q[3] + 1, q[0]:q[2] + 1], sea[q[1]:q[3] + 1, q[0]:q[2] + 1]
