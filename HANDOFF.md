@@ -5,7 +5,13 @@ Read this whole file before doing anything. It is kept short on purpose: only wh
 
 ## 0. Dec 19 (read first)
 
-### STATE Dec 25 2026, 05:35 UTC (newest first)
+### STATE Dec 25 2026, 08:15 UTC (newest first)
+- **New copies of Parts 1 and 2 for notes 274 and 275**: names measured all through; being drawn (Modal, `tools/scratch/top23.sh`; code scratchpad frozenF, map map16, clips rev19; alter_rebbe, mitteler_rebbe and maharash are final in rev18). Then: lengths, `tools/joins.py`, `filmspikes.py`, joined (`send17.sh` pattern) and sent, each file under 400 MiB.
+- **Names, the last pieces**: names_plan.py `OFF` (a town not on the map in a range of frames: Vichy before 1940, Gander and Shannon before the 1947 flight), `HAND` (a label's side set by hand: Vichy under its dot); names.py `THERE` (stops too short to count as "here", named all the same); landways.py `SIDE` (FRANCE beside Vichy, 1940). Whole order: `both.sh` (both parts) or `onetwo.sh` (Part 2 alone); logs lwPART, npPART, chkPART, jumpPART in scratchpad cam.
+- **New measuring**, all in tools/scratch: overlap.py PART (every moment two names touch), firstseen.py PART (every town, when it first shows and how long), flowjump.py FLOW.pkl (how far any front goes in 3 frames), ringsheet.py (who stands where, a plain sketch), drawn.py (frames drawn afresh, map and all, before Modal draws them), filmspikes.py CODEDIR DIR CLIP (what changes in one frame of the finished clip).
+- **The Civil War's fronts** (warflow.py): `STEP`: no side's land grows by more than 20 km a look, and only from its own edge; before, 80 looks jumped over 30 km. civil.py `snap`: until spring 1918 the fronts by Galicia and Bessarabia lie on the rivers they really lay on (Zbruch, Dniester), no double line; the last Russian strip in Galicia goes over June and July 1917. After a change of the war: `kchk.py`, `warflow.py rashab` ALONE (memory), `warnames.py`, then the names.
+
+### STATE Dec 25 2026, 05:35 UTC
 - **Notes 274 and 275**: the ways of all country names are done for all three parts; last run of Parts 1 and 2 (names never over a town's name; SOVIET UNION October 1939) at 05:26 UTC. After it: `tools/scratch/two.sh PART...` reads chkPART.txt and jumpPART.txt (scratchpad cam), commit, a fresh copy of the code (scratchpad frozenD), `top21.sh` (Modal: names, dots, lines, captions over map15 -> rev18), a look at the finished clips, joined and sent as new copies of Parts 1 and 2.
 - Findings: FILM_CORRECTIONS.md, the two paragraphs after 275.
 

@@ -16,7 +16,7 @@ for f,g in enumerate(frames()):
         for sg in ((SG,) if SG else (1,-1)):
             w=cv2.warpAffine(p,(M(f,sg)@np.linalg.inv(M(f-1,sg)))[:2],(480,270),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_CONSTANT,borderValue=(255,0,255)); k=(w==(255,0,255)).all(2); d=np.abs(g.astype(np.int16)-w).max(2).astype(np.float32); d[cv2.dilate(k.astype(np.uint8),np.ones((5,5)))>0]=0; E.append((cv2.blur(d,(6,6))[3::6,3::6],sg))
         if not SG and abs(F.cam[f,3]-F.cam[f-1,3])>2e-5 and abs(E[0][0].mean()-E[1][0].mean())>.02: SG=min(E,key=lambda q:q[0].mean())[1]
-        T.append(min(E,key=lambda q:q[0].mean())[0])
+        T.append(np.array(min(E,key=lambda q:q[0].mean())[0],np.float32))
     p=g
 T=np.stack(T); m=nd.median_filter(T,(9,1,1)); r=T-m*2.4-2.5; q=r.reshape(len(T),-1); v=q.max(1); k=q.argmax(1); o=[]
 for i in np.nonzero(v>.8)[0]:
