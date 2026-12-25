@@ -7,7 +7,7 @@
 import re, sys, os, json, math, time, numpy as np; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import film, names, town_years as TY, countries as co; from numba import njit, prange
 A = os.path.dirname(os.path.abspath(__file__)); STEP = names.STEP; PER = 60 / STEP                                  # looks a second
-WORTH = {'hq': 4., 'place': 3., 'mid': 2.6, 'chabad': 1.3, 'town': 1., 'land': 3.}; HERE = 9.                   # a second of a name on the picture; where he is just then
+WORTH = {'hq': 10., 'place': 3., 'mid': 2.8, 'chabad': 1.3, 'town': 1., 'land': 3.}; HERE = 9.                   # a second of a name on the picture; where he is just then
 STILL, MOVE, ZOOM, EDGE = 60., 14., 3., .4                                                                       # what it costs to come or to go: in a still picture, while the camera goes along, in a zoom, by the edge
 SIDE = np.array((0, .03, .05, .06, .07, .08, .10, .11))                                                         # right of its dot if all else is equal, then left, above, below, the corners
 LOOKS = ('hq', 'place', 'mid', 'chabad', 'town')
@@ -58,7 +58,7 @@ class Part:
                 if re.search(r'\b' + re.escape(n) + r'\b', x): q['said'] |= (s.fr >= f0 - 40) & (s.fr < f1 + 10)
             W = '+' * q['stop']; B = {k: np.array([[float(v) for v in b] for b in s.F[0].boxes(n, LOOKS[k] + W, 0., 0.)]) for k in set(q['kd'].tolist())}; q['B'] = np.stack([B[k] for k in range(5) if k in B]); q['bi'] = np.array([sorted(B).index(k) for k in q['kd']])
             q['r'] = np.array([s.F[0].ST[LOOKS[k]][2] for k in range(5)])[q['kd']] * 1. + (3. if q['stop'] else 0)
-            q['w'] = np.where(q['said'], 4., 1.) * np.array([WORTH[k] for k in LOOKS])[q['kd']] * (1.15 if n in names.FIRST else 1.); q['pr'] = (0 if q['stop'] else 2, min(q['kd'][q['on'] & q['ok']]), 0 if n in names.FIRST else 1, q['imp'], n)
+            q['w'] = np.maximum(np.where(q['said'], 25., 0.), np.array([WORTH[k] for k in LOOKS])[q['kd']] * (1.15 if n in names.FIRST else 1.)); q['pr'] = (0 if q['stop'] else 2, min(q['kd'][q['on'] & q['ok']]), 0 if n in names.FIRST else 1, q['imp'], n)
     def small(s, n): return s.part == 2 and n in names.YISROEL
     def room(s, q):
         import warnames, json; K = json.load(open(warnames.FILE)).get(f'{q[2]}|{q[0]}') if s.part == 1 and os.path.exists(warnames.FILE) else None; d = s.date[s.fr] / 86400000.
@@ -128,8 +128,9 @@ class Part:
             g = np.nonzero(s.ok[j])[0]
             if not len(g): continue
             m = np.arange(s.M); k = np.searchsorted(g, m); a = g[np.clip(k - 1, 0, len(g) - 1)]; b = g[np.clip(k, 0, len(g) - 1)]; near = lambda o: (np.abs(m - o) <= 20) & (np.abs(T - T[o]) < 183); s.w[j] = np.where(s.ok[j], s.w[j], 400. if I[j]['name'] in SIDES[:5] else np.where(near(a) | near(b), 1.5, 12.))
+        def rv(n): v = np.array(s.rv.get(n, [0.] * 8), np.float32); return .15 * (v - v.min())                      # (it helps to choose the side, no more: a name is never taken off for a river)
         s.ln = np.zeros((n, 8, s.M), np.float32)
-        for j, q in enumerate(I): s.ln[j, :s.ns[j]] = q['ln'] * (.35 if q['stop'] else .8) + q['tl'] * .5 + np.array(s.rv.get(q['name'], [0.] * 8), np.float32)[:s.ns[j], None] * .5
+        for j, q in enumerate(I): s.ln[j, :s.ns[j]] = q['ln'] * (.35 if q['stop'] else .8) + q['tl'] * .5 + rv(q['name'])[:s.ns[j], None]
         s.want = np.full(n, -1); hint = names.SET
         s.ev = np.ones((n, 2, s.M))                                    # (a country's name comes and goes with the land itself, at the very day it changes hands: that is no pop, it costs next to nothing just then)
         for j, q in enumerate(I):
@@ -297,4 +298,7 @@ def lay(X, Y, on, ok, bi, r, w, here, land, near, stop, B, ns, ln, title, cap, s
 if __name__ == '__main__':
     part = int(sys.argv[1]); rounds = int(sys.argv[2]) if len(sys.argv) > 2 else 300; t0 = time.time(); S = Part(part); print('part', part, len(S.items), 'names', S.M, 'looks', round(time.time() - t0, 1), 's', flush=True)
     order = sorted(range(len(S.items)), key=lambda i: S.items[i]['pr']); I = S.pack(order); side = np.zeros(len(I), int); S.go(side, True); up, sc = S.go(side, True); print('first', round(sc.sum(), 1), round(time.time() - t0, 1), 's', flush=True)
+    if os.environ.get('SEED'):                                           # (an earlier plan's sides, if they serve better to begin with)
+        o = json.load(open(os.environ['SEED']))['towns']; s2 = np.array([min(o.get(q['name'], {}).get('side', side[j]), S.ns[j] - 1) if not q['land'] else side[j] for j, q in enumerate(I)]); c2 = S.go(s2)[1]; print('seed', round(c2.sum(), 1))
+        if c2.sum() > sc.sum(): side[:] = s2
     up, sc = names.better(S, I, side, rounds, t0); S.write(I, side, up, sc)

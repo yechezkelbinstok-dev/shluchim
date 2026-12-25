@@ -1,9 +1,17 @@
-# Handoff (current as of Dec 24)
+# Handoff (current as of Dec 25)
 
 Read this whole file before doing anything. It is kept short on purpose: only what is true now. Older notes are in
 `docs/HANDOFF_HISTORY.md` (an archive, much of it out of date; this file wins where they differ).
 
 ## 0. Dec 19 (read first)
+
+### STATE Dec 25 2026, 01:10 UTC (newest first)
+- **Going on now**: the look-through of Parts 1 and 2 before new copies are sent. Every 100th frame of every piece was looked at (tools/scratch/qsheet.py); the faults found are fixed as below; then: names planned, code frozen, the WHOLE map drawn again on Modal (new shade, new pace), layers.py top for all 11 clips, the moving video watched, Parts 1 and 2 sent as single 60 fps files.
+- **Map**: shade.py takes today's open-pit mines and the height data's bad points out (mines.py finds them -> mines.json); lakes no longer pop when the map changes its level (atlas.py).
+- **Civil War pace**: civil_pace.json from tools/scratch/repace.py (land moves at most about 420 px/s): rashab is 10320 frames, frierdiker_rebbe 10613. mapfronts.py measures it on the drawn map.
+- **Country names**: countries.py AGAIN = a big country's name a second time for a close view its own place is outside of (Peterburg, the south, the Ottoman border 1777, Leningrad); names_plan.py lands() never lets the two be up together. OTTOMAN EMPIRE, SOVIET UNION, (NAZI) GERMANY, FINLAND, ESTONIA have places that fall inside the long views.
+- **Town names**: a town a caption speaks of has its name while the caption is up (s.said); names keep off rivers and borders (tools/names_lines.py -> names_plan/lines.json); the small places of Eretz Yisroel only close up (town_years.py NEAR).
+- **Checks**: kchk.py, captowns.py, bigmiss.py, nonames.py (long views with no country named), twoplaces.py, short.py, hop.py, camjerk2.py, joins.py, offdot.py.
 
 ### STATE Dec 24 2026, 23:35 UTC (newest first)
 - **Notes 268-273** (FILM_CORRECTIONS.md). 273: the caption about the Ukrainians is OUT; no new wording goes in, not even into a review copy, before the owner has read it and said yes. The five other proposed wordings (187, 205, 225, 226, 254) are not in the film.
