@@ -129,7 +129,7 @@ def edge(w, h, x0):
 ROOM = 1.6
 SOFT = 14.                                                                # over how much of the camera's way a slide is spread (tenths of a look at 240 px/s)
 FADES = np.array([300., 500., 130., 300., 160., 600.])                        # what it costs to go, to come the first time and to come again in the middle of the picture, camera moving and standing
-MILD = 1., .3                                                                  # how much it matters that a place is less near the middle than a good one
+MILD = 1.6, .3                                                                 # how much it matters that a place is less near the middle than a good one
 OKAY = 2.1, 3.5                                                            # a place that costs no more than this is a good one (camera standing, camera moving)
 def calm(C, E, vel):
     """what the places cost when it is asked whether the name shall stay: any good place is as good as another, or nearly. C[k, y, x]: what each costs, E: edge(), vel[k]: how fast the camera goes"""
@@ -230,8 +230,9 @@ def even(S, k_, g, on, vel, V, bx):
         t = e0
         while t > m0 and t > e0 - 15 and not out[t - 1 - m0]: t -= 1
         if t > m0 and out[t - 1 - m0]: e0 = t
-        while e1 < m1 and part[e1 - m0]: e1 += 1
-        while e0 > m0 and part[e0 - 1 - m0]: e0 -= 1
+        z = np.r_[0, (vel[m0:m1] < 4).astype(int), 0]; rest = np.zeros(m1 - m0, bool); [rest.__setitem__(slice(c, e), True) for c, e in zip(np.nonzero(np.diff(z) == 1)[0], np.nonzero(np.diff(z) == -1)[0]) if e - c >= 8]
+        while e1 < m1 and part[e1 - m0] and not rest[e1 - m0]: e1 += 1      # (but no name stays there cut in half while the camera stands)
+        while e0 > m0 and part[e0 - 1 - m0] and not rest[e0 - 1 - m0]: e0 -= 1
         up[e0:e1] = True; bx = bx_
     return o, up
 def report(S, K, N, R):
