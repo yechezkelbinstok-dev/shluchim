@@ -1,2 +1,4 @@
-import sys,glob,re; L=dict(alter_rebbe=22377,mitteler_rebbe=4795,tzemach_tzedek=5176,maharash=1801,rashab=10320,frierdiker_rebbe=10613,rr1930=15881,poland=7090,france=6401,chicago=2859,paris=4400)
-c,d=sys.argv[1:3]; n=(L[c]+499)//500; sys.exit(0 if len(glob.glob(f'{d}/{c}.?????.mp4'))==n else 1)
+# full.py CODEDIR MAPDIR OUT.jpg CLIP:FRAME [X0 Y0 X1 Y1 [SCALE]]: one finished picture at full size, or a part of it
+import sys; C,MAP,out,q,*r=sys.argv[1:]; sys.path.insert(0,C); import film,numpy as np,cv2; c,f=q.split(':'); f=int(f); F=film.Film(c); v=cv2.VideoCapture(f'{MAP}/{c}.{f//500*500:05d}.mp4'); v.set(1,f%500); g=np.ascontiguousarray(F.draw(f,under=v.read()[1]))[...,:3]
+if r: x0,y0,x1,y1=map(int,r[:4]); k=float((r[4:] or [1])[0]); g=cv2.resize(g[y0:y1,x0:x1],None,fx=k,fy=k,interpolation=2)
+cv2.imwrite(out,g,[1,92])

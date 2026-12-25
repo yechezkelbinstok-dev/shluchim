@@ -24,6 +24,7 @@ def moving(F):
         w = f'w{q[2]}|{q[0]}'.replace('\n', '~')
         if w in z.files: o[i] = np.stack([np.interp(f, fr, z[w][:, j]) for j in (0, 1)], 1)
     return o
+def whose(n, day): return n if day > '1918-10-30' and n in co.HABS else co.GROUP.get(n, n)      # (Austria-Hungary is one land only until it falls apart: HUNGARY stood in Austria, 1930 and 1933)
 class Land:
     """what is whose on the picture, as masks a quarter of its size"""
     def __init__(s, S):
@@ -52,10 +53,10 @@ class Land:
         """which of the map's states a name of the list is the name of: the one its place in countries.py lies in, with all that goes by the same colour"""
         a, b, t, lo, la = co.NAMES[i][:5]; days = sorted({max(a, s.J[0][0]), min(b, s.J[-1][1])}); X, Y = (float(v) for v in np.ravel(pc.ll2(lo, la, s.area))); d0 = np.datetime64(days[0]); n = int((np.datetime64(days[-1]) - d0).astype(int))
         for u in (.5, .1, .9, .3, .7, .01, .99):
-            F = s.states(str(d0 + int(n * u)), s.ks[0]) or []
+            d = str(d0 + int(n * u)); F = s.states(d, s.ks[0]) or []
             for who, g in F:
                 for p in g:
-                    if cv2.pointPolygonTest(np.asarray(p[0], np.float32).reshape(-1, 1, 2), (X, Y), False) >= 0: return co.GROUP.get(who, who)
+                    if cv2.pointPolygonTest(np.asarray(p[0], np.float32).reshape(-1, 1, 2), (X, Y), False) >= 0: return whose(who, d)
         return None
     def home(s, p, i):
         """a piece of land that belongs to a country's own body, not one far over the sea (Greenland is not where DENMARK is written)"""
@@ -96,7 +97,7 @@ class Land:
                 if war is not None: own = np.uint8(war == s.id.get('Germany', 99))
                 own &= dry
             else:
-                own = s.fill([p for n, g in st if (co.GROUP.get(n, n) == who[i] if who[i] else 'Germany' in n) for p in g if s.home(p, i)], M) & dry      # (Germany in its zones, 1945 to 1947)
+                own = s.fill([p for n, g in st if (whose(n, day) == who[i] if who[i] else 'Germany' in n) for p in g if s.home(p, i)], M) & dry      # (Germany in its zones, 1945 to 1947)
                 if red is not None and who[i] == 'Soviet': own = own | red & dry
                 if war is not None:
                     me = HELD.get(t_); a = np.isin(war, [0, 1] if who[i] == 'Soviet' else [0]); own = np.uint8(war == s.id[me]) & dry if me in s.id else own & np.uint8(a)

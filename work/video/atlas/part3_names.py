@@ -44,8 +44,9 @@ def main(check=False):
             need[o, t] = z
         M_ = {o: G.fill([g for u in us for g in G.ring(l, u)], cx, cy, c_) for o, us in own_.items()}
         for v in M_.values(): dry |= v
-        bx = [(b, a) for b, a in P.boxes(f)] + list(P._t); D = P.P[:np.searchsorted(P.F, f)]; al = P.G[:len(D)] > f; D = (D[al] - (cx, cy)) * c_ + (960, 540); D = D[(np.abs(D[:, 0] - 960) < 960) & (np.abs(D[:, 1] - 540) < 540)]; r_ = P.radius(f, c_) + 1.; g = np.zeros((1080 // Q, 1920 // Q), np.float32)
-        if len(D): np.add.at(g, (np.minimum(D[:, 1] / Q, 269).astype(int), np.minimum(D[:, 0] / Q, 479).astype(int)), math.pi * r_ * r_)
+        bx = [(b, a) for b, a in P.boxes(f)] + list(P._t); D = P.P[:np.searchsorted(P.F, f)]; al = P.G[:len(D)] > f; D = (D[al] - (cx, cy)) * c_ + (960, 540); D = D[(np.abs(D[:, 0] - 960) < 960) & (np.abs(D[:, 1] - 540) < 540)]; r_ = P.radius(f, c_) + 1.; g = np.zeros((1080 // Q, 1920 // Q), np.float32); g1 = g.copy(); at = np.ix_(np.minimum((np.arange(lw.NY) + .5) * 4, 269).astype(int), ((np.arange(lw.NX) + .5) * 4).astype(int))
+        if len(D): i_ = (np.minimum(D[:, 1] / Q, 269).astype(int), np.minimum(D[:, 0] / Q, 479).astype(int)); np.add.at(g, i_, math.pi * r_ * r_); np.add.at(g1, i_, 1.)
+        hx, hy = (np.array(p3.xy(*p3.SEVEN)) - (cx, cy)) * c_ + (960, 540); hr = P.ring(c_) + 3; home = f < P.last and abs(hx - 960) < 990 and abs(hy - 540) < 570      # (the red ring in New York)
         L = [q['P'] for q in P.ways if q['a'] - 60 < f < q['c'] + 60]; L_ = np.zeros((1080 // Q, 1920 // Q), np.uint8)      # (the ways drawn on it)
         for q in L: cv2.polylines(L_, [np.round((((np.asarray(q, float) - (cx, cy)) * c_ + (960, 540)) / Q).clip(-3000, 3000)).astype(np.int32)], False, 1)
         for (o, t), z in need.items():
@@ -57,8 +58,9 @@ def main(check=False):
             if C is None: continue
             for b, a in bx:
                 if a > .02: lw.block(C, *b, w + 16, h + 10, 0, 12.); lw.block(C, *b, w + 80, h + 46, 0, .5)
-            n = cv2.boxFilter(g, -1, (max(1, int(w / Q)) | 1, max(1, int(h * .7 / Q)) | 1), normalize=False, borderType=cv2.BORDER_CONSTANT) / (w * h * .7); C += (1.3 if o in BIG else 3.2) * np.clip(n[np.ix_(np.minimum((np.arange(lw.NY) + .5) * 4, 269).astype(int), ((np.arange(lw.NX) + .5) * 4).astype(int))] / .25, 0, 1.6)
-            if len(L): C += 5. * cv2.dilate(L_, np.ones((max(1, int((h + 8) / Q)) | 1, max(1, int((w + 8) / Q)) | 1), np.uint8))[np.ix_(np.minimum((np.arange(lw.NY) + .5) * 4, 269).astype(int), ((np.arange(lw.NX) + .5) * 4).astype(int))]
+            bf = lambda a, w, h: cv2.boxFilter(a, -1, (max(1, int(w / Q)) | 1, max(1, int(h / Q)) | 1), normalize=False, borderType=cv2.BORDER_CONSTANT); n = bf(g, w, h * .7) / (w * h * .7); C += (1.3 if o in BIG else 3.2) * np.clip(n[at] / .25, 0, 1.6); n = bf(g1, w + 2 * r_, h * .8 + 2 * r_)[at]; C += .7 * np.clip(n - n[C < C.min() + 1.2].min(), 0, 4)      # (the share of it the dots cover, and how many more of them than there must be: where there are few, it stands clear of every one)
+            if home: lw.block(C, hx - hr, hy - hr, hx + hr, hy + hr, w, h * .8, 0, 14.)
+            if len(L): C += 5. * cv2.dilate(L_, np.ones((max(1, int((h + 8) / Q)) | 1, max(1, int((w + 8) / Q)) | 1), np.uint8))[at]
             if check:
                 k = f'{o}|{t}'.replace('\n', '~')
                 if 'w' + k not in old: R[o, t] = False, 99., float(C.min()), 0., 0.; continue
@@ -85,7 +87,7 @@ def main(check=False):
         k0, k1 = ks[0], ks[-1] + 1; C = np.full((k1 - k0, lw.NY, lw.NX), 60., np.float32); has = np.zeros(k1 - k0, bool); wh = np.zeros((k1 - k0, 2))
         for j in ks: c, w, h, own = R[j].pop(k); C[j - k0] = c; has[j - k0] = True; wh[j - k0] = w, h
         for j in ks:
-            for b in put.get(j, ()): lw.block(C[j - k0], *b, wh[j - k0, 0] + 30, wh[j - k0, 1] + 14, 0, 14.)
+            for b in put.get(j, ()): lw.block(C[j - k0], *b, wh[j - k0, 0] + 18, wh[j - k0, 1] + 10, 0, 14.)
         p, W, _ = lw.way(C, A[k0:k1], still[k0:k1].copy(), has, np.array((-1e9, -1e9))); on = p >= 0
         for a, b in spans(on):
             if b - a < 12 and a + k0 > 0 and b + k0 < len(K): on[a:b] = False      # (no name up for less than four seconds)
