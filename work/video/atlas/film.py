@@ -287,11 +287,12 @@ class Film:
         def line(h, d, k):
             dd, m, y = heb(int(h)); e = datetime.date(1970, 1, 1) + datetime.timedelta(days=int(d) // 86400000)
             return (gem(y % 1000), str(e.year), 'y') if k == 'y' else (f'{m} {gem(y % 1000)}', f'{MO[e.month - 1]} {e.year}', 'm') if k == 'm' else (f'{gem(dd)} {m} {gem(y % 1000)}', f'{e.day} {MO[e.month - 1]} {e.year}', 'd')
+        known = vag.copy()                                                                                  # (stretches where only the month is known)
         # (days that would fly by, each up for under a quarter of a second: their month)
         q = np.r_[0, np.nonzero(np.diff(D // 86400000))[0] + 1, N]; quick = (np.diff(q) < 16) & (full & ~vag)[q[:-1]]; e = np.diff(np.r_[0, quick.astype(int), 0])
         for a, b in zip(np.nonzero(e == 1)[0], np.nonzero(e == -1)[0]):
             if q[b] - q[a] >= 60: vag[q[a]:q[b]] = True
-            elif b < len(q) - 1: D[q[a]:q[b]] = D[q[b]]; eve[q[a]:q[b]] = eve[q[b]]                       # (a few days gone in under a second: straight on to the day he stops at)
+            elif b < len(q) - 1 and np.diff(q[a:b + 1]).min() < 6: D[q[a]:q[b]] = D[q[b]]; eve[q[a]:q[b]] = eve[q[b]]                       # (a few days gone in under a second: straight on to the day he stops at)
         k = np.where(full, np.where(vag, 1, 2), 0); q = np.r_[0, np.nonzero(np.diff(k))[0] + 1, N]           # (a full day or a month that would show for under half a second between others: as its neighbour)
         for a, b in zip(q[1:-2], q[2:-1]):
             if b - a < 30 and k[a]: k[a:b] = k[a - 1] if k[a - 1] else k[b]
@@ -330,11 +331,32 @@ class Film:
         for q in C['captions']:
             if 'istal' not in q['text']: continue
             i = next((i for i, r in enumerate(R) if r[1] <= q['f0'] + 30 < r[2]), 0)
-            if not i or R[i][0][2] != 'd' or R[i - 1][0][2] != 'm' or R[i - 1][0][0].split()[0] not in R[i][0][0]: continue
-            _, a, b = R[i - 1]; n_ = int((D[b] - D[a]) // 86400000)
-            if n_ and (b - a) / n_ >= 5:
-                for f in range(a, b): S[f] = line(D[f] // 86400000 * 86400000, D[f], 'd')
-            elif b - a < 75: put(R[i - 1], R[i][0])
+            j = i                                                          # (back over the whole of his last journey, to where only the year is shown; every place where the days gave way to a month is counted through)
+            while j and R[j - 1][0][2] != 'y' and not known[R[j - 1][1]:R[j - 1][2]].any(): j -= 1
+            u = D // 86400000; done = False; g = j; inv = {v: k for k, v in mem.items()}
+            while g < i:
+                h_ = g
+                while h_ < i and (R[h_][0][2] == 'm' or R[h_][2] - R[h_][1] < 40 and any(r[0][2] == 'm' for r in R[g:h_]) and any(r[0][2] == 'm' for r in R[h_:min(h_ + 3, i)])): h_ += 1
+                if h_ == g or not any(r[0][2] == 'm' for r in R[g:h_]): g += 1; continue
+                if h_ < i and R[h_][2] - R[h_][1] < 40: h_ += 1
+                a, b = R[g][1], R[h_][1]; h0 = inv[R[g - 1][0]][0] + 1 if g and R[g - 1][0][2] == 'd' else u[a]; n_ = int(inv[R[h_][0]][0] - h0); g = h_ + 1
+                if not n_ or (b - a) / n_ < 5: continue
+                x = np.linspace(0, 1, b - a, endpoint=False); y = np.clip((D[a:b] / 86400000 - h0) / n_, 0, 1)
+                for w in np.arange(0, 1.01, .05):                          # (as near to the true days as can be with each one up for at least a tenth of a second)
+                    v = np.clip(np.floor(((1 - w) * y + w * x) * n_), 0, n_ - 1).astype(np.int64)
+                    if np.diff(np.r_[0, np.nonzero(np.diff(v))[0] + 1, b - a]).min() >= min(6, (b - a) / n_ * .8): break
+                for f in range(a, b): S[f] = line((h0 + v[f - a]) * 86400000, (h0 + v[f - a]) * 86400000, 'd')
+                done = True
+                if os.environ.get('SAYDAYS'): print('days counted', s.clip, a, b, n_, 'share', round(w, 2), 'days off at most', int(np.abs(h0 + v - u[a:b]).max()))
+            if done: continue
+            if R[i - 1][0][2] == 'm' and R[i - 1][0][0].split()[0] in R[i][0][0] and R[i - 1][2] - R[i - 1][1] < 75: put(R[i - 1], R[i][0])
+        # (a year or a month that would flash for under a second before the full date in it, or for a moment between others: the date that comes next, at once; note 201)
+        R = runs(); i = len(R) - 2
+        while i > 0:
+            r, q = R[i], R[i + 1]; L = r[2] - r[1]; end = q[0][0].endswith(' ' + r[0][0]) or q[0][0] == r[0][0]
+            if r[0][2] != 'd' and q[0][2] != r[0][2] and (end and L + q[3] < 50 if len(q) > 3 else end and L < 50): put(r, q[0]); R[i] = [q[0], r[1], q[2], L + (q[3] if len(q) > 3 else 0)]; del R[i + 1]
+            elif L < 15 and q[0][2] != r[0][2] and (R[i - 1][0][2] != r[0][2] or r[0][2] == 'm'): put(r, q[0]); R[i] = [q[0], r[1], q[2]]; del R[i + 1]
+            i -= 1
         s.DS = S; mw = {q[:2]: 64 + max(width(q[0], 'h', 64), 2 + width(q[1], 'r', 30)) + 14 for q in set(S)}; q = np.array([mw[k[:2]] for k in S]); n = len(q)   # how far the date reaches: names may stand beside a short one
         s.TW = np.convolve(np.pad(np.lib.stride_tricks.sliding_window_view(np.pad(q, 60, 'edge'), 121).max(1), 30, 'edge'), np.ones(61) / 61, 'valid')[:n] if n > 1 else q
     AWAY, HOLD, GO = 40, 110, 60                                       # days: a stay shorter than AWAY does not end a journey; frames: a journey's line stays HOLD after its end, and is gone GO later
@@ -357,6 +379,13 @@ class Film:
                 for t in s.trip:
                     if g['fb'] - 30 <= t['a'] and day(t['a']) - day(g['fb']) < s.AWAY: g['go'] = max(g['go'], t['b'] + s.HOLD); break
                 if h and day(h['fa']) - day(g['fb']) < s.AWAY: g['go'] = max(g['go'], h['fb'] + s.HOLD)
+        U = {}; [U.setdefault(round(g['fa']), []).append(g) for q in s.C.get('others') or [] for g in q['segs'] if g['fb'] > g['fa']]; K = sorted(U)      # (his rides one after another, whichever entry they stand in: where he goes the same road again before its line has gone, the line stays, and is not drawn a second time over itself)
+        for x, y in reversed(list(zip(K[:-1], K[1:]))):
+            g, h = U[x][0], U[y][0]
+            e = [np.asarray(q['pts'][k]) for q in (g, h) for k in (0, -1)]
+            if h['fa'] < g['go'] + s.GO and min(max(np.hypot(*(e[0] - e[2])), np.hypot(*(e[1] - e[3]))), max(np.hypot(*(e[0] - e[3])), np.hypot(*(e[1] - e[2])))) < 5:
+                for g_ in U[x]: g_['go'] = max(g['go'], h['go'])
+                for h_ in U[y]: h_['again'] = True
         # the colour of his dot: grey only once the words of the histalkus have come (note 207); the Rebbe's own colour whenever he is apart from the Frierdiker Rebbe (notes 224, 242)
         n = len(s.dist); s.dcol = np.repeat([skia_rgb(REBBE if s.clip in APART else None)], n, 0).astype(float); f = np.arange(n)
         ez = lambda x: (lambda u: u * u * (3 - 2 * u))(np.clip(x, 0, 1))[:, None]
@@ -402,16 +431,17 @@ class Film:
         return o
     def rest(s, f):
         """the others, where they are at a frame: [(place, [(points, strength)], colour, strength of the dot)]"""
-        o = []
+        o = []; drawn = set()
         for q in s.C.get('others') or []:
             if not (any(g['fb'] > g['fa'] for g in q['segs']) or q.get('stay')): continue      # (someone only waiting is not shown: the caption says it)
-            if not q['f0'] <= f < q['f1'] + (q.get('fade') or 0): continue
-            at_ = q['at']; L = []
+            if f < q['f0']: continue                                   # (the dot goes with its entry; the line stays as long as its own time, note 223)
+            at_ = q['at']; L = []; here = f < q['f1'] + (q.get('fade') or 0)
             for g in q['segs']:
-                if f < g['fa']: break
+                if f < g['fa'] or not here and g['fa'] > q['f1']: break
                 r = g['cum']; dd = r[-1] * (1 if g['fb'] <= g['fa'] else ease((f - g['fa']) / (g['fb'] - g['fa']))); i = max(1, int(np.searchsorted(r, dd))); i = min(i, len(r) - 1); u = min(1, max(0, (dd - r[i - 1]) / max(1e-9, r[i] - r[i - 1]))); at_ = g['pts'][i - 1] + (g['pts'][i] - g['pts'][i - 1]) * u; a = 1 - ease((f - g['go']) / s.GO)
-                if a > .01 and g['fb'] > g['fa']: L.append((np.vstack([g['pts'][:i], at_]), a))
-            o.append((at_, L, q.get('col'), ((1 - ease((f - q['f1']) / q['fade'])) if q.get('fade') and f >= q['f1'] else 1) * (ease((f - q['f0']) / 30) if q['f0'] > 1 and not q.get('on') else 1), bool(q.get('nodot'))))
+                if a > .01 and g['fb'] > g['fa'] and not g.get('again') and round(g['fa']) not in drawn: L.append((np.vstack([g['pts'][:i], at_]), a)); drawn.add(round(g['fa']))
+            if L: o.append((at_, L, q.get('col'), 1., True))
+            if here and not q.get('nodot'): o.append((at_, [], q.get('col'), ((1 - ease((f - q['f1']) / q['fade'])) if q.get('fade') and f >= q['f1'] else 1) * (ease((f - q['f0']) / 30) if q['f0'] > 1 and not q.get('on') else 1), False))
         return o
     def state(s, day, sc, lod=None):                                             # who holds what on a day (prep_states.py), at the level of detail for this scale
         n = next((k for a, b, k in s.S if a <= day < b), None); lod = lod or at.level(s.area, sc)
