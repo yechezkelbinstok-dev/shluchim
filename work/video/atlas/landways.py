@@ -9,7 +9,7 @@ import countries as co, prep_common as pc
 from numba import njit
 from scipy.ndimage import uniform_filter1d
 HERE = os.path.dirname(os.path.abspath(__file__)); EACH = 3; Q = 4; CELL = 16; NX, NY = 1920 // CELL, 1080 // CELL + 1; REACH = 6                # looks (a tenth of a second) between two steps; the masks are a quarter of the picture; px between two places tried; places a step
-PULL, STILL, DRIFT = 4.0, 6.0, 1.2                                        # what a px costs that the name goes over the map: while the camera moves, while it stands, and while it stands but the land itself is changing (a front)
+PULL, STILL, DRIFT = 25., 25., 1.2                                        # what a px costs that the name goes over the map: while the camera moves, while it stands, and while it stands but the land itself is changing (a front)
 WAR = {'WHITE': 'White', 'UKRAI': 'Ukraine'}                              # (these drift with their armies: warnames.py)
 HELD = {'POLAND': 'Poland', 'ESTONIA': 'Estonia', 'LATVIA': 'Latvia', 'LITHUANIA': 'Lithuania', 'ROMANIA': 'Romania', 'FINLAND': 'Finland'}
 FILE = lambda part: f'{HERE}/names_plan/ways{part}.npz'
@@ -247,7 +247,7 @@ def report(S, K, N, R):
                 if e - a < (4 if what[:9] != 'not named' else 14): continue
                 bad_ += (e - a) * (what[:9] != 'not named'); j = a + int(np.argmax((V[a:e, 1] - V[a:e, 2]) if 'best' in what else V[a:e, 3])); print(f'{n:28s} {what:30s} {at(a):>22s} {(e - a) * EACH / 10:5.1f} s  worst {at(j)}  out {V[j, 3]:.2f} sea {V[j, 4]:.2f} cost {V[j, 1]:.1f} best {V[j, 2]:.1f}')
     print('names on the picture', round(tot * EACH / 10), 's, at fault', round(bad_ * EACH / 10), 's')
-NUDGE = [('poland', 4060, 4860, 70, 'ESTONIA', 18, -12)]                                 # by eye, in the finished video: from frame to frame this name stands so many pixels further right and down, and goes over to its own way in so many frames after, while the camera moves (Dec 1939: the E stood on the bay's edge)
+NUDGE = []                                                                 # (clip, from, to, over so many frames after, name, right, down): by eye, in the finished video: from frame to frame this name stands so many pixels further right and down, and goes over to its own way after, while the camera moves
 def nudge(o):
     import film
     for c, f0, f1, n_, n, dx, dy in NUDGE:
@@ -337,7 +337,7 @@ def main(part, check=False):
         st = still[k0:k1].copy()
         for c_, f0, f1, n_, y0, y1 in WAIT:
             if co.NAMES[i][2] == n_ and c_ in S.clips: fr_ = S.fr[K[k0:k1]] - int(S.n0[S.clips.index(c_)]); st[(fr_ >= f1) & (fr_ < f1 + 75)] = np.minimum(st[(fr_ >= f1) & (fr_ < f1 + 75)], .02)
-        st = np.minimum(st, np.where(ch > .12, DRIFT, 9.)); drift.setdefault(i, np.zeros(len(K)))[k0:k1] = np.clip(ch / .12, 0, 1) * 60; prev = next((D[j] for j in D if co.NAMES[j][1] == co.NAMES[i][0] and who[j] == who[i] and np.hypot(*(np.array(F0.N[j][3:5]) - np.array(F0.N[i][3:5]))) < 420 and D[j][1][max(0, k0 - 2)]), None); start = np.array(prev[0][max(0, k0 - 1)] if prev else (-1e9, -1e9), float)
+        st = np.minimum(st, np.where(ch > .12, DRIFT, 99.)); drift.setdefault(i, np.zeros(len(K)))[k0:k1] = np.clip(ch / .12, 0, 1) * 60; prev = next((D[j] for j in D if co.NAMES[j][1] == co.NAMES[i][0] and who[j] == who[i] and np.hypot(*(np.array(F0.N[j][3:5]) - np.array(F0.N[i][3:5]))) < 420 and D[j][1][max(0, k0 - 2)]), None); start = np.array(prev[0][max(0, k0 - 1)] if prev else (-1e9, -1e9), float)
         room = own.sum((1, 2)) / 255. * 400 / (w * h); bx = np.array((x0, -h / 2, x0 + w, h / 2)); C_ = C; C = calm(C, E[i], v[k0:k1])
         p, P, val = way(C, A[k0:k1], st, has, start, bx, np.where(room > ROOM, 2.6 if F0.N[i][5] <= 19 else 5.5 if co.NAMES[i][2] in ('RUSSIAN EMPIRE', 'RUSSIA', 'SOVIET UNION', 'RED ARMY') else 4.4, 0.), np.r_[FADES, PULL + .3])      # (a small country at the picture's side goes without its name sooner than have it hang over the sea)
         if os.environ.get('DUMPWAY') == f'{co.NAMES[i][2]}|{co.NAMES[i][0][:4]}': np.savez('/dev/shm/dumpway.npz', C=C.astype(np.float16), ch=ch, st=st, k0=k0, K=K, p=p, g=P[np.arange(len(p)), np.maximum(p, 0)], A=A[k0:k1]); print('dumped', flush=True); return
