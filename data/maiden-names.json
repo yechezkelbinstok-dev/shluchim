@@ -409,6 +409,22 @@
    "shetach": "south-africa"
   },
   {
+   "shetach": "west-coast",
+   "husband": "Boruch S. Cunin",
+   "wife": "Odel Miriam Cunin",
+   "add": {
+    "firstName": "Odel Miriam",
+    "firstNameHe": "אדל מרים"
+   },
+   "centers": [
+    "117555",
+    "120085"
+   ],
+   "nee": "Lokshin",
+   "neeHe": "לאקשין",
+   "source": "The owner, Dec 26 2026: \"I believe Cunin la wife is a Lokshin\"; Chabadpedia, שלמה קונין: \"מרת אדל מרים בת הרב מרדכי דובער לאקשין\" (married 5725)"
+  },
+  {
    "husband": "Yosef Levin",
    "wife": "Dena Levin",
    "city": "Palo Alto",
