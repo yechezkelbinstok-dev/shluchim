@@ -678,3 +678,7 @@ Read as: a land's name stands in the middle of what one SEES of its land, in eve
 284. (Dec 25, about 22:15 UTC) "Why is Nazi Germany the one white label it looks weird maybe don't make it white"
      (So: NAZI GERMANY in the same dark letters as every other country, and so any other name that stands light on the Nazi colour. It must still be readable on the grey.)
      [done] film.py `inked`: dark letters, a little fuller than the others while its land is grey.
+
+285. (Dec 26, on the copies sent Dec 25 at 23:42 UTC, Alter Rebbe, less than a minute in) "I want to cry. You piece of shit. You piece of shit. You piece of shit. I'm not even 1 fucking minute in, and you fade the Russian Empire out as it's zooming in. What the fuck is your problem?"
+     What it is: RUSSIAN EMPIRE fades out at frame 654 (0:10) while the camera moves in on Liozna, though its land stays in the picture, and comes back elsewhere at 738. The same fault everywhere: 57 times in Part 1 and 33 times in Part 2 a country's name comes or goes inside the picture. That was known from the counting before the copies were sent and was not told to the owner. (See 177 and 190: "I don't love how Russian Empire just disappears", "Even if you did have to move it don't make it disappear".)
+     To do: a name is up for as long as its land is in the picture, at one place that is good for the wide view and the near one; it leaves only at the picture's edge.
