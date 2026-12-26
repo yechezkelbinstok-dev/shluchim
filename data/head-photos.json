@@ -284,15 +284,16 @@
    "id": "southern-ohio",
    "head": "Yisroel Mangel",
    "file": "img/heads/southern-ohio.jpg",
-   "page": "https://www.instagram.com/p/DXFPoFyERT9/",
-   "image": "Instagram post (Chabad Jewish Center, Cincinnati, Apr 2026), photo 1",
+   "page": "the owner (Dec 26, 2026: \"Better pic of mangel\")",
+   "image": "owner upload (a Chabad.org/News photo of him and his wife by the Western Wall plaza steps), 1200x1600",
    "crop": {
-    "cx": 0.5787,
-    "cy": 0.2284,
-    "side": 0.2346
+    "cx": 0.3058,
+    "cy": 0.20625,
+    "side": 0.34375
    },
-   "note": "April 2026, Yom HaShoah commemoration",
-   "keep": true
+   "note": "The owner sent it, Dec 26, 2026, in place of the April 2026 Yom HaShoah photo (Instagram, Chabad Jewish Center, Cincinnati, DXFPoFyERT9, photo 1; crop 0.5787, 0.2284, 0.2346, kept): the left one of the two, his whole hat and beard; the square's right edge stops short of his wife's hair, so his face sits a little right of the middle",
+   "keep": true,
+   "source": "work/head-photos/candidates/us/owner-mangel/c1.jpg"
   },
   {
    "id": "indiana",

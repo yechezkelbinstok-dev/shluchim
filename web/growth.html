@@ -1608,19 +1608,22 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
       octx.globalAlpha = 1;
     }
     // the centers
-    octx.fillStyle = COL.dot; octx.strokeStyle = COL['dot-halo']; octx.lineWidth = 0.9;
-    octx.beginPath();
-    const edu = [];
+    // (chinuch's purple first, the blue over it: on top, zoomed out, the purple hid the blue; owner, Dec 26)
+    octx.lineWidth = 0.9;
+    const edu = [], rest = [];
     for (const d of DOTS) {
       if (d.y > Y) break;
       if (d.away && awayAt(d)) continue;
       if (pops.length && d.y === Y && pops.some((p) => p.d === d && now - p.t0 < 700)) continue;
       const x = sx(d), y = sy(d); if (x < -6 || y < -6 || x > W + 6 || y > H + 6) continue;
-      if (eduAt(d, Y)) { edu.push([x, y]); continue; }
-      octx.moveTo(x + dotR, y); octx.arc(x, y, dotR, 0, 2 * Math.PI);
+      (eduAt(d, Y) ? edu : rest).push([x, y]);
     }
-    octx.stroke(); octx.fill();
-    if (edu.length) { octx.fillStyle = COL.mark; octx.strokeStyle = COL['mark-edge']; octx.beginPath(); for (const [x, y] of edu) { octx.moveTo(x + dotR, y); octx.arc(x, y, dotR, 0, 2 * Math.PI); } octx.stroke(); octx.fill(); }
+    for (const [list, fill, edge] of [[edu, COL.mark, COL['mark-edge']], [rest, COL.dot, COL['dot-halo']]]) {
+      if (!list.length) continue;
+      octx.fillStyle = fill; octx.strokeStyle = edge; octx.beginPath();
+      for (const [x, y] of list) { octx.moveTo(x + dotR, y); octx.arc(x, y, dotR, 0, 2 * Math.PI); }
+      octx.stroke(); octx.fill();
+    }
     // the ones appearing this year: a dot that grows in, and a ring that spreads and fades
     for (let i = pops.length - 1; i >= 0; i--) {
       const p = pops[i], t = (now - p.t0) / 1300;

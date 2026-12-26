@@ -109,6 +109,20 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
 
 **No deploy checks after research pushes (owner, Dec 8: "I don't want you to be checking every time now. Page deploying ... I don't want that to become a new step of the research").** Push and report; don't poll GitHub Actions or Pages.
 
+## ▶ Dec 26: purple under blue; "mushroom houses"; "Regional head shliach"; Mangel's photo (LIVE)
+
+- **Chinuch's purple drawn under the blue** (owner: "when I zoom all the way out, the purple massively just over whatever
+  is the blue ... somewhere like Israel, I just see a ton of purple"). Purple is 16% of Israel's dots (129 of 805), but
+  drawn on top it covered the rest zoomed out. Now `dotData` sorts purple first (under), and the growth map's canvas
+  draws its purple first too (its GL layer keeps the year order). Close in, nothing overlaps, so nothing else changes.
+- **A mushroom network's count** says "Network of 15 mushroom houses" / "15 פטריות" (owner, circling "Network of 15
+  Chabad houses": "Mushroom houses..."); a kicked-off network's says "houses" / "בתים" (`netCount`).
+- **Sub-shetach cards: "Regional head shliach"** / "שליח ראשי אזורי" (owner: "I don't like regional director / What about
+  regional head shliach"); for Mrs. Butman, "Regional head shlucha" / "שלוחה ראשית אזורית".
+- **Southern Ohio, Rabbi Yisroel Mangel: the owner's photo** (Dec 26, "Better pic of mangel"; a Chabad.org/News photo
+  of him and his wife at the Western Wall plaza steps), the left one of the two, his whole hat and beard
+  (`work/head-photos/candidates/us/owner-mangel/c1.jpg`, crop in data/head-photos.json).
+
 ## ▶ Dec 25 (latest): no middle dots; all of northern Nevada; Shchunas HaRebbe on Crown Heights's card (LIVE)
 
 - Owner: "Change northern Nevada territory to actually be all of northern Nevada / Yosel Aharonov is very much the head
