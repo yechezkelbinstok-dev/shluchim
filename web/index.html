@@ -2704,7 +2704,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
   }
   // and its name's spot: the middle of its biggest part in the view, shown from when that part is some 45 px across
   function subData(S) {
-    const out = [];
+    const out = [], placed = new Map();
     for (const s of SUB) {
       const g = subShape(S, s);
       if (!g) continue;
@@ -2716,14 +2716,29 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
       // where it is ("I want him centered even with that shetachim!!! I meant the regional heads name!!!")
       const parts = g.coordinates.map((poly) => poly.map((r) => r.map(([lon, lat]) => [mx(lon), my(lat)])));
       const edge = subLine(S, s, true), edges = edge ? edge.coordinates.map((l) => l.map(([lon, lat]) => [mx(lon), my(lat)])) : parts.flat();
+      // (a region with a region inside it, the third level (owner, Dec 26: "for example polechenko"): its name on its own
+      // land, not the inner one's; Fradkin's in San Diego, not in Polichenco's Baja)
+      const holes = [];
+      for (const k of SUB.filter((x) => x.within === s.id)) {
+        const kg = subShape(S, k), kl = subLine(S, k, true);
+        if (kg) holes.push(...kg.coordinates.map((poly) => poly.map((r) => r.map(([lon, lat]) => [mx(lon), my(lat)]))));
+        if (kl) edges.push(...kl.coordinates.map((l) => l.map(([lon, lat]) => [mx(lon), my(lat)])));
+      }
       let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
       for (const poly of parts) { const [a, b, c, d] = boxOfRing(poly[0]); x0 = Math.min(x0, a); y0 = Math.min(y0, b); x1 = Math.max(x1, c); y1 = Math.max(y1, d); }
       // (placed for the zoom where the region is some 250 px across; shown from when it's some 45 px across and the name
       // is clear of its head shliach's)
       const zr = Math.log2(250 / (512 * Math.max(x1 - x0, y1 - y0, 1e-9))), heads = headNames(S, s);
-      const spot = subSpot(parts, edges, [x0, y0, x1, y1], heads.map((hd) => hd.box(zr)), Math.hypot(...heads.mine(zr)) / PX(zr));
+      // (and a region inside another keeps clear of that one's name too)
+      const up = s.within && placed.get(s.within);
+      if (up) heads.push({
+        box: (z) => { const [w, h] = up.mine(z), [a, b] = heads.mine(z), k = PX(z), hw = (w + a + 4) / k, hh = (h + b + 4) / k; return [up.x - hw, up.y - hh, up.x + hw, up.y + hh]; },
+        hits: (p, z) => { if (z < up.minz) return false; const [w, h] = up.mine(z), [a, b] = heads.mine(z), k = PX(z); return Math.abs(p.x - up.x) * k < w + a + 2 && Math.abs(p.y - up.y) * k < h + b + 2; },
+      });
+      const spot = subSpot(parts, edges, [x0, y0, x1, y1], heads.map((hd) => hd.box(zr)), Math.hypot(...heads.mine(zr)) / PX(zr), holes);
       let minz = Math.log2(45 / (512 * Math.max(x1 - x0, 1e-9)));
       while (minz < 14 && heads.some((hd) => hd.hits(spot, minz))) minz += 0.25;
+      placed.set(s.id, { x: spot.x, y: spot.y, minz, mine: heads.mine });
       out.push(feature({ type: 'Point', coordinates: [unlon(spot.x), unlat(spot.y)] },
         { id: s.id, name: s.name, nameHe: s.nameHe || s.name, head: s.headCardOnly ? '' : s.head, headHe: s.headCardOnly ? '' : s.headHe || s.head, minz }));
     }
@@ -2762,7 +2777,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
   // Where a region's name goes: its middle (the centre of its whole shape) if it fits there — inside its outline by half
   // the name (half, world units) and outside the boxes it keeps out of — else the first spot where it fits on the way to
   // its roomiest point (on ~1500 points of outline at most)
-  function subSpot(parts, lines, [x0, y0, x1, y1], avoid, half) {
+  function subSpot(parts, lines, [x0, y0, x1, y1], avoid, half, holes = []) {
     const thin = (l, k) => l.filter((_, i) => i % k === 0 || i === l.length - 1);
     const total = lines.reduce((t, l) => t + l.length, 0), k = Math.max(1, Math.ceil(total / 1500));
     const ls = lines.map((l) => thin(l, k)).filter((l) => l.length > 1);
@@ -2775,7 +2790,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
         const ex = x - a[0] - t * dx, ey = y - a[1] - t * dy, d2 = ex * ex + ey * ey;
         if (d2 < m) m = d2;
       }
-      let d = Math.sqrt(m) * (ps.some((poly) => insideRings(x, y, poly)) ? 1 : -1) - half;
+      let d = Math.sqrt(m) * (ps.some((poly) => insideRings(x, y, poly)) && !holes.some((poly) => insideRings(x, y, poly)) ? 1 : -1) - half;
       for (const [a, b, c, e] of avoid) {
         const ox = Math.max(a - x, 0, x - c), oy = Math.max(b - y, 0, y - e);
         d = Math.min(d, ox || oy ? Math.hypot(ox, oy) : -Math.min(x - a, c - x, y - b, e - y));
@@ -2803,6 +2818,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     // its middle: the centre of all its parts, by area
     let A = 0, cx = 0, cy = 0;
     for (const poly of parts) { const area = ringArea(poly[0]), [px, py] = d3.polygonCentroid(poly[0]); A += area; cx += area * px; cy += area * py; }
+    for (const poly of holes) { const area = ringArea(poly[0]), [px, py] = d3.polygonCentroid(poly[0]); A -= area; cx -= area * px; cy -= area * py; }
     if (!(A > 0)) return best;
     cx /= A; cy /= A;
     const need = Math.min(0, best.d);
@@ -2826,6 +2842,11 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     }
     return SUB_COUNTS.get(k);
   }
+  // the region a region is inside (the third level): "San Diego & Baja (Yonah Fradkin)", in its lilac
+  const upRow = (s) => {
+    const u = s.within && SUB && SUB.find((x) => x.id === s.within);
+    return u ? `<div class="cc-ctx"><span class="sw" style="--t:var(--sub)"></span><span>${boldFirst(`${esc(HE ? u.nameHe || u.name : u.name)} (${esc(HE ? u.headHe || u.head : u.head)})`)}</span></div>` : '';
+  };
   function subHTML(s) {
     const parent = shetachById.get(s.parent), dot = dotOfCenter.get(s.capital), c = dot && dot.centers.find((x) => x.id === s.capital);
     const [n, m, k, f] = subCounts(s);
@@ -2839,7 +2860,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
         // a vaad under its regional director (Long Island's under Rabbi Teldon, as Israel's is under Rabbi Aharonov: owner, Dec 19)
         s.vaad && s.head !== s.vaad ? `<div style="margin-top:11px">${membersHTML({ vaadMembers: s.vaadMembers, states: new Set(s.parts.map((p) => p.state)) }, `${tr('Leadership')}: ${esc(HE ? s.vaadHe || s.vaad : s.vaad)}`)}</div>` : ''}</div>${
         c ? `<div class="cc-flagrow">${icon('star')}<span><span class="lbl">${tr('Flagship')}:</span> ${flagGo(c.id, nameCity(c.name, c.city))}</span></div>` : ''}
-      ${ccTiles(n, m, k, f)}${parent ? ctxRow(parent, shetachWithHead(parent)) : ''}</div>`;
+      ${ccTiles(n, m, k, f)}${upRow(s)}${parent ? ctxRow(parent, shetachWithHead(parent)) : ''}</div>`;
   }
 
   // ---------- the map itself ----------
@@ -3786,7 +3807,8 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     }
     // a sub-shetach (its switch on): anywhere in it, its card rather than its shetach's
     if (subOn && SUB) {
-      const sf = q(['sub-fill'], point)[0], sub = sf && SUB.find((x) => x.id === sf.properties.id);
+      // (the innermost: inside Polichenco's Baja, his card, not Fradkin's)
+      const subs = q(['sub-fill'], point).map((f) => SUB.find((x) => x.id === f.properties.id)).filter(Boolean), sub = subs.find((x) => x.within) || subs[0];
       if (sub) return { sub };
     }
     const a = map.queryRenderedFeatures(point, { layers: [`pick${sfx}`] })[0];

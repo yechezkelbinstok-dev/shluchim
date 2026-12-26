@@ -24,6 +24,27 @@
       "outline": "areas"
     },
     {
+      "id": "baja",
+      "parent": "west-coast",
+      "within": "san-diego-baja",
+      "name": "Baja",
+      "nameHe": "באחה",
+      "head": "Mendel Polichenco",
+      "headHe": "מענדל פוליצ׳נקו",
+      "capital": "334161",
+      "members": [
+        "334161",
+        "844570",
+        "2502409"
+      ],
+      "areas": [
+        "MX-BCN",
+        "MX-BCS"
+      ],
+      "source": "The owner, Dec 26: \"a third level so we can have also for example polechenko\" (under Rabbi Yonah Fradkin's San Diego & Baja). Rabbi Mendel Polichenco went to Tijuana before Yom Kippur 5754 (1993) with the Rebbe's blessing, \"the first official Shliach ... of the Chabad movement, in Mexico\"; \"the director and founder of Chabad Without Borders, based in Carmel Valley, CA ... overseeing the branches that he opened in Mexico and California\" (Kosherica, 2019). \"Polichenco expanded his activities in Baja by founding and directing Chabad Without Borders. This program established Chabad branches in Cabo San Lucas and La Paz ... Polichenco currently oversees the Chabad branches in Mexico and Chula Vista, in addition to Carmel Valley\" (the Del Mar Times, via ChabadInfo, \"Chabad Shliach Opens 5th Chabad House\"; \"The Chabad Houses in Los Cabos, Mexico and La Paz, Mexico are his projects too\"). Today Rabbi Benny Hershcovich in Cabo and Rabbi Yosef Gutierrez in La Paz \"share outreach to Jews in other, more isolated, communities in Baja California Sur\" (San Diego Jewish World, Mar 13 2023). Its members: Chabad Baja California (Tijuana), the Cabo Jewish Center and Beth Yonah Chabad of La Paz. Not Chabad of Chula Vista (founded by him in 2004, directed now by Rabbi Mendel Katz) nor his Carmel Valley house, which sit among Fradkin's San Diego houses. Outline: the two Baja California states, inside Fradkin's region.",
+      "outline": "areas"
+    },
+    {
       "id": "the-valley",
       "parent": "west-coast",
       "name": "The Valley",

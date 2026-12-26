@@ -574,7 +574,16 @@ function fitted(s, areas, lands) {
 
 const features = [];
 let broken = 0;
-for (const s of data.subShetachim) {
+// (a region inside another region (within: its id, the third level; owner, Dec 26: "I think maybe there should be a third
+// level so we can have also for example polechenko also") comes after the regions, and is cut to its region's land)
+const byId = new Map(data.subShetachim.map((s) => [s.id, s]));
+for (const s of data.subShetachim) if (s.within) {
+  const up = byId.get(s.within);
+  if (!up) throw new Error(`${s.id}: no region ${s.within}`);
+  if (up.within) throw new Error(`${s.id}: ${s.within} is inside a region itself`);
+  if (up.parent !== s.parent) throw new Error(`${s.id}: ${s.within} is in ${up.parent}, not ${s.parent}`);
+}
+for (const s of [...data.subShetachim.filter((x) => !x.within), ...data.subShetachim.filter((x) => x.within)]) {
   // its shetach's pieces, and whole areas of them it has (the Baja peninsula)
   const own = pieces.filter((g) => g.properties.shetach === s.parent);
   if (!own.length) throw new Error(`${s.id}: no shetach ${s.parent}`);
@@ -618,7 +627,10 @@ for (const s of data.subShetachim) {
   if (outline !== 'drawn') shapes.push(...fitted(s, areas, lands).map((poly) => [poly]));
   const joint = shapes.filter((g) => g.length).length ? polygonClipping.union(...shapes.filter((g) => g.length)) : [];
   const shape = s.soften ? soften(joint, s.soften, [...lands.values()].flat(), memberDots, others) : joint;
-  const all = whole.length ? polygonClipping.union(shape, ...whole) : shape;
+  const joined = whole.length ? polygonClipping.union(shape, ...whole) : shape;
+  // (inside its region: only that region's land)
+  const upLand = s.within ? features.filter((f) => f.properties.id === s.within).flatMap((f) => f.geometry.coordinates) : null;
+  const all = upLand ? polygonClipping.intersection(joined, upLand) : joined;
   // cut to that land, state by state
   const near = rect(box(all));
   let parts = 0;
@@ -634,7 +646,7 @@ for (const s of data.subShetachim) {
     if (!part.length) continue;
     if (part.length > 1) bits.push(`${st} in ${part.length} pieces (${part.slice(1).map((p) => memberDots.filter((d) => holds(p, d)).flatMap((d) => d.centers.map((c) => `${c.name} ${c.id}`)).join(', ') || 'no houses').join(' | ')})`);
     features.push({ type: 'Feature', geometry: { type: 'MultiPolygon', coordinates: part },
-      properties: { id: s.id, state: st, parent: s.parent, name: s.name, nameHe: s.nameHe, head: s.head, headHe: s.headHe, capital: s.capital, ...(s.headDisputed ? { headDisputed: true } : {}), ...(s.headCardOnly ? { headCardOnly: true } : {}), ...(s.vaad ? { vaad: s.vaad, vaadHe: s.vaadHe, vaadMembers: s.vaadMembers } : {}) } });
+      properties: { id: s.id, state: st, parent: s.parent, name: s.name, nameHe: s.nameHe, head: s.head, headHe: s.headHe, capital: s.capital, ...(s.headDisputed ? { headDisputed: true } : {}), ...(s.headCardOnly ? { headCardOnly: true } : {}), ...(s.within ? { within: s.within } : {}), ...(s.vaad ? { vaad: s.vaad, vaadHe: s.vaadHe, vaadMembers: s.vaadMembers } : {}) } });
     parts++;
   }
   if (bits.length) broken++;
@@ -699,21 +711,25 @@ function splitLines(lines, test) {
 const lineFeatures = [];
 // (a border two regions share is drawn once, by the first of them: two dotted lines on one border read as a solid one
 // (the Mexican regions, state against state). The other keeps it apart (dup), for its outline when it's picked.)
+// (a region inside another: its border with the region round it isn't one of these; scripts/sub-inner.mjs leaves out
+// what runs along that region's own edge)
 const earlier = [];
 for (const id of new Set(features.map((f) => f.properties.id))) {
-  const mine = features.filter((f) => f.properties.id === id);
+  const mine = features.filter((f) => f.properties.id === id), up = mine[0].properties.within;
+  const before = up ? earlier.filter((e) => e.id !== up) : earlier, beforePolys = before.map((e) => e.poly);
   for (const f of mine) {
     const own = outerLines(f.geometry.coordinates, mine.filter((g) => g !== f).map((g) => g.geometry.coordinates));
-    const [line, dup] = splitLines(own, (a, b) => { const o = outward(a, b); return !!o && inPolys(o[0], o[1], earlier); });
+    const [line, dup] = splitLines(own, (a, b) => { const o = outward(a, b); return !!o && inPolys(o[0], o[1], beforePolys); });
     lineFeatures.push({ type: 'Feature', geometry: { type: 'MultiLineString', coordinates: line }, properties: { id, state: f.properties.state } });
     if (dup.length) lineFeatures.push({ type: 'Feature', geometry: { type: 'MultiLineString', coordinates: dup }, properties: { id, state: f.properties.state, dup: true } });
   }
-  earlier.push(...mine.flatMap((f) => f.geometry.coordinates));
+  earlier.push(...mine.flatMap((f) => f.geometry.coordinates.map((poly) => ({ id, poly }))));
 }
 // (two regions over the same land would be a mistake: say so)
 for (let a = 0; a < features.length; a++) for (let b = a + 1; b < features.length; b++) {
   const fa = features[a], fb = features[b];
   if (fa.properties.state !== fb.properties.state || fa.properties.id === fb.properties.id) continue;
+  if (fa.properties.within === fb.properties.id || fb.properties.within === fa.properties.id) continue; // (one inside the other)
   const both = polygonClipping.intersection(fa.geometry.coordinates, fb.geometry.coordinates);
   const area = both.reduce((t, p) => t + ringArea(p[0]), 0);
   if (area > 1e-5) console.log(`OVERLAP: ${fa.properties.id} and ${fb.properties.id} share ${(area * 111 * 111 * Math.cos((box(both)[1] * Math.PI) / 180)).toFixed(1)} km²`);

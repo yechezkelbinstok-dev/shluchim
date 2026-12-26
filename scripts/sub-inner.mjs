@@ -27,8 +27,14 @@ function edgeOf(shetach) {
   if (edges.has(shetach)) return edges.get(shetach);
   const mine = (g) => shetachOf(g) === shetach;
   const mesh = topojson.mesh(topo, areas, (a, b) => (a === b ? mine(a) : mine(a) !== mine(b)));
+  const grid = gridOf(mesh.coordinates);
+  edges.set(shetach, grid);
+  return grid;
+}
+// lines as segments in a grid
+function gridOf(lines) {
   const grid = new Map();
-  for (const line of mesh.coordinates) for (let i = 0; i < line.length - 1; i++) {
+  for (const line of lines) for (let i = 0; i < line.length - 1; i++) {
     const [a, b] = [line[i], line[i + 1]];
     const [x0, x1] = [Math.min(a[0], b[0]), Math.max(a[0], b[0])], [y0, y1] = [Math.min(a[1], b[1]), Math.max(a[1], b[1])];
     for (let gx = Math.floor(x0 / CELL); gx <= Math.floor(x1 / CELL); gx++) for (let gy = Math.floor(y0 / CELL); gy <= Math.floor(y1 / CELL); gy++) {
@@ -37,8 +43,14 @@ function edgeOf(shetach) {
       grid.get(k).push([a, b]);
     }
   }
-  edges.set(shetach, grid);
   return grid;
+}
+// a region's own outline (as one shape: not the state lines between its parts; with the borders a neighbour draws), for a
+// region inside it: the line it shares with that region is that region's
+const regionEdges = new Map();
+function regionEdgeOf(id) {
+  if (!regionEdges.has(id)) regionEdges.set(id, gridOf(sub.features.filter((f) => f.properties.id === id && f.geometry.type === 'MultiLineString' && !f.properties.inner).flatMap((f) => f.geometry.coordinates)));
+  return regionEdges.get(id);
 }
 // how far (km) a point is from a shetach's outer edge (Infinity if not near it)
 function apart(grid, [x, y]) {
@@ -56,13 +68,15 @@ function apart(grid, [x, y]) {
 }
 
 const parentOf = new Map(sub.features.filter((f) => f.properties.parent).map((f) => [f.properties.id, f.properties.parent]));
+const withinOf = new Map(sub.features.filter((f) => f.properties.within).map((f) => [f.properties.id, f.properties.within]));
 const outlines = sub.features.filter((f) => f.geometry.type === 'MultiLineString' && !f.properties.inner);
 const out = [];
 let kept = 0, dropped = 0;
 for (const f of outlines) {
   if (f.properties.dup) continue; // (a border two regions share: drawn once, with the first)
-  const grid = edgeOf(parentOf.get(f.properties.id));
-  const onEdge = (a, b) => [a, b, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]].every((p) => apart(grid, p) <= TOL);
+  const grid = edgeOf(parentOf.get(f.properties.id)), up = withinOf.get(f.properties.id), upGrid = up && regionEdgeOf(up);
+  const onEdge = (a, b) => [a, b, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]].every((p) => apart(grid, p) <= TOL)
+    || (!!upGrid && [a, b, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]].every((p) => apart(upGrid, p) <= TOL));
   const lines = [];
   for (const l of f.geometry.coordinates) {
     let run = null;

@@ -109,7 +109,23 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
 
 **No deploy checks after research pushes (owner, Dec 8: "I don't want you to be checking every time now. Page deploying ... I don't want that to become a new step of the research").** Push and report; don't poll GitHub Actions or Pages.
 
-## ▶ Dec 26 (latest): two more regional head shluchim, the Florida Panhandle and Camden & Burlington (LIVE)
+## ▶ Dec 26 (latest): a third level, Polichenco's Baja inside Fradkin's San Diego & Baja (LIVE)
+
+Owner, Dec 26: "I think maybe there should be a third level so we can have also for example polechenko also".
+- `data/sub-shetachim.json`: a sub-shetach can now have **`within`**: the id of another sub-shetach of the same shetach.
+  Its land is cut to that one's land (`scripts/build-sub.mjs` intersects it; the two are allowed to overlap, other pairs
+  still aren't). It's built after the ones it sits in. `scripts/sub-inner.mjs` keeps the inner region's line where it
+  runs along its own edge and drops it where it runs along the outer region's edge.
+- `baja`: Mendel Polichenco (Chabad Baja California, Tijuana; Cabo Jewish Center; La Paz), `within: "san-diego-baja"`,
+  areas MX-BCN and MX-BCS. Sources: the owner; the Del Mar Times via ChabadInfo ("Polichenco expanded his activities in
+  Baja by founding and directing Chabad Without Borders ... branches in Cabo San Lucas and La Paz"); Kosherica 2019.
+  Chula Vista (Mendel Katz) and Carmel Valley stay Fradkin's.
+- `web/index.html`: a tap inside both gives the inner one's card; the inner one's card has a lilac row for the outer
+  one, "San Diego & Baja (Yonah Fradkin)", above the shetach's row (`upRow`). The outer one's name keeps out of the
+  inner one's land (`subSpot` takes `holes`), and the inner one's name keeps clear of the outer one's (`subData`'s
+  `placed`).
+
+## ▶ Dec 26: two more regional head shluchim, the Florida Panhandle and Camden & Burlington (LIVE)
 
 - Owner: "Also I'm sure there's more regional heads you can still find no? ... more cities/areas in the usa and Canada
   that you could find no?". Two found with two sources each, drawn as sub-shetachim (data/sub-shetachim.json):
