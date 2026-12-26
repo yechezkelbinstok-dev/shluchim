@@ -109,7 +109,28 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
 
 **No deploy checks after research pushes (owner, Dec 8: "I don't want you to be checking every time now. Page deploying ... I don't want that to become a new step of the research").** Push and report; don't poll GitHub Actions or Pages.
 
-## ▶ Dec 26: purple under blue; "mushroom houses"; "Regional head shliach"; Mangel's photo (LIVE)
+## ▶ Dec 26 (latest): two more regional head shluchim, the Florida Panhandle and Camden & Burlington (LIVE)
+
+- Owner: "Also I'm sure there's more regional heads you can still find no? ... more cities/areas in the usa and Canada
+  that you could find no?". Two found with two sources each, drawn as sub-shetachim (data/sub-shetachim.json):
+  - **Florida Panhandle: Rabbi Schneur Zalman Oirechman** (Tallahassee, `florida-panhandle`): COLlive (Aug 2020) calls
+    the Oirechmans "the head Shluchim", who "brought out three Shluchim to cover all the large cities of the Panhandle"
+    (Destin, Pensacola, Panama City Beach); Chabadpedia: "השליח הראשי לצפון מערב פלורידה". The houses of the 16 counties
+    west of the Aucilla River; outline: those counties.
+  - **Camden & Burlington Counties: Rabbi Mendel Mangel** (Cherry Hill, `camden-burlington`): Chabad Lubavitch of Camden
+    and Burlington Counties "serves as the umbrella" for Chabad of Cherry Hill, of Medford and at Florence (its Charidy
+    page); chabad.org lists Medford's Rabbi Kahan on its staff; The Sun (2021). Not Chabad of Cherry Hill West (the
+    Brikmans, 2025: "a local, independent and financially self-supporting entity", `exclude`) nor Gloucester County.
+    Drawn round its houses, `far: 15` (the Pine Barrens are empty, and New Jersey's own name sits there).
+- **Leads not drawn (one source only, or a level the map hasn't got):** Long Beach & Orange County (Chabadpedia: Rabbi
+  Yitzchok Newman "שליח ראשי ללונג ביטש ואורנג' קאונטי"; chabad.org has him at Congregation Lubavitch, Long Beach, and
+  dean of the Hebrew Academy, Huntington Beach; nothing ties Orange County's houses to him); Nassau County (Chabadpedia:
+  Rabbi Anshel Perl "השליח הראשי למחוז נסאו", but Nassau is inside Long Island's sub-shetach, and there is no level
+  under a sub-shetach); Flatbush (Chabadpedia lists Rabbi Zalman Liberow as "שליח ראשי"; one house).
+- **A flagship line leaves the town off when the name already has it** ("Chabad Lubavitch of the Panhandle -
+  Tallahassee", not "..., Tallahassee"; `nameCity` in web/index.html).
+
+## ▶ Dec 26 (earlier): purple under blue; "mushroom houses"; "Regional head shliach"; Mangel's photo (LIVE)
 
 - **Chinuch's purple drawn under the blue** (owner: "when I zoom all the way out, the purple massively just over whatever
   is the blue ... somewhere like Israel, I just see a ton of purple"). Purple is 16% of Israel's dots (129 of 805), but

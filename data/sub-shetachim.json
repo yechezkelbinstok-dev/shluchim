@@ -639,6 +639,28 @@
       "outline": "areas"
     },
     {
+      "id": "camden-burlington",
+      "parent": "new-jersey",
+      "name": "Camden & Burlington Counties",
+      "nameHe": "מחוזות קמדן וברלינגטון",
+      "head": "Mendel Mangel",
+      "headHe": "מענדל מאנגעל",
+      "capital": "117975",
+      "membersIn": [
+        {
+          "counties": [
+            "34007",
+            "34005"
+          ]
+        }
+      ],
+      "exclude": [
+        "7011141"
+      ],
+      "source": "Chabad Lubavitch of Camden and Burlington Counties (Cherry Hill, founded 1993), Rabbi Mendel and Dinie Mangel: it \"serves as the umbrella for these organizations, which include: Chabad of Cherry Hill, Chabad of Medford, Chabad at Florence, NJ, Chabad West Cherry Hill\" and its Friendship Circle, mikvah, camp and Hebrew school (its Charidy page); \"Rabbi Mendel Mangel, Executive Director\" (the Jewish Federation of Southern New Jersey); chabad.org lists Rabbi Yitzchok Kahan on its staff as \"Camp Director & Chabad in Medford\"; \"Chabad of Camden and Burlington counties will celebrate Hanukkah\" in Cherry Hill, Haddonfield and Medford (The Sun, Nov 2021). Its members: the houses of Camden and Burlington Counties (Cherry Hill, Medford, Florence). Not Chabad of Cherry Hill West (Rabbi Isser and Leah Brikman, 2025: \"a local, independent and financially self-supporting entity\", its site), nor Gloucester County's houses (Mullica Hill, Rowan University): no source ties them to it. Drawn round its houses: its three are on the Delaware side, and Burlington County's Pine Barrens, to the coast, are empty; out to 15 km where the land is clearly its own.",
+      "far": 15
+    },
+    {
       "id": "passaic-county",
       "parent": "new-jersey",
       "name": "Passaic County",
@@ -931,6 +953,39 @@
         }
       ],
       "source": "Rabbi Yoseph and Rivkie Kahanov, \"head Shluchim to North East Florida\", founders and directors of Chabad Lubavitch of Northeast Florida (Jacksonville), and its centers across the region: Chabad of Clay County was \"the fifth Chabad Center to serve the growing Northeast FL region\" (2011), with Chabad of Southside, Chabad at the Beaches and St. Augustine; Amelia Island's shluchim, Rabbi Levi and Mindy Katz, were \"appointed by Rabbi Yosef and Rivkie Kahanov\" (First Coast Chabad; CrownHeights.info; Anash). Its members: the houses of Duval, St. Johns, Clay and Nassau Counties. Outline: Duval, St. Johns, Clay and Nassau Counties.",
+      "outline": "areas"
+    },
+    {
+      "id": "florida-panhandle",
+      "parent": "florida",
+      "name": "Florida Panhandle",
+      "nameHe": "צפון-מערב פלורידה",
+      "head": "Schneur Zalman Oirechman",
+      "headHe": "שניאור זלמן אוירכמן",
+      "capital": "118356",
+      "membersIn": [
+        {
+          "counties": [
+            "12033",
+            "12113",
+            "12091",
+            "12131",
+            "12059",
+            "12133",
+            "12005",
+            "12063",
+            "12013",
+            "12045",
+            "12077",
+            "12039",
+            "12037",
+            "12073",
+            "12129",
+            "12065"
+          ]
+        }
+      ],
+      "source": "Rabbi Schneur Zalman and Chanie Oirechman, Chabad Lubavitch of the Panhandle (Tallahassee), \"the head Shluchim\": \"During the last few years, Rabbi Schneur and Chanie Oirechman have brought out three Shluchim to cover all the large cities of the Panhandle\": Chabad of the Emerald Coast in Destin (Rabbi Yeshaye and Rochel Tenenboim), Chabad of Pensacola (Rabbi Mendel and Nechama Danow) and Chabad of Panama City Beach (Rabbi Mendy and Chaya Havlin); \"the four Shluchim families across the Panhandle met up for a mini Kinus\" at their Chabad House (COLlive, Aug 31 2020, \"Florida's Panhandle Shluchim Plan Expansion\"). Chabadpedia: \"השליח הראשי לצפון מערב פלורידה\" (Chabadpedia, 'שניאור זלמן אוירכמן (פלורידה)' (copy of 24 Dec 2026)). He opened Tallahassee with the approval of \"Rabbi Korf, the head shliach of Florida\" (COLlive, Apr 2025, \"A Capitol Shlichus, Part I\"). Its members: the houses in the Panhandle's 16 counties west of the Aucilla River. Outline: those counties.",
       "outline": "areas"
     },
     {
