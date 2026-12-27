@@ -2326,8 +2326,8 @@ false,
 false
 ],
 [
-24006,
-26154,
+24000,
+26172,
 false,
 false
 ]
@@ -2524,8 +2524,8 @@ false,
 false
 ],
 [
-16284,
-17340,
+16248,
+16974,
 false,
 false
 ]
@@ -2707,9 +2707,9 @@ false
 "name": "TRANSJORDAN",
 "on": [
 [
-1200,
-3000,
-true,
+2910,
+3210,
+false,
 false
 ],
 [
