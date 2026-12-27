@@ -6572,8 +6572,14 @@ the owner's own IDF control map, like southern Lebanon and Syria: see "ISRAEL'S 
   than one on their own lines (Morocco). Politics people with `"former": true` in data/politics.json show under that
   line, not under today's head: Noson Gurary (Upstate New York), Avrohom Korf (Florida). Today's head's politics now
   sit right under him, above the former head and the flagship.
-- New thread `florida-vaad` (2019–2023): the shluchim's elected vaad; Korf's Yud Shvat 5780 letter deferring "all
-  decisions" to seven he named, then his email "I would never give up my Shlichus"; Benjy acting head; the 2023 vote
-  replacing Korf's seven. COLlive (2020, 2023) and CrownHeights.info (2020).
+- The Florida vaad thread (2019–2023) was added and then taken off the same day (owner: "this literally makes no sense
+  ... Please either explain it better or don't include it"): the sources have the letters but not what the fight was.
+  It is in data/notes/politics-dropped.json with why. Korf is on Florida's card as former head, with no politics.
 - New Jersey: no fight of Moshe Herson's is in print; asked the owner what happened there.
 - Gurary is גוראריה in Hebrew everywhere in the politics data now (Chabadpedia's spelling).
+
+## ▶ Dec 27 (later still): husband and wife joined by a plain line, no rings (LIVE)
+
+- Owner: the rings are "too much design"; then "Maybe just some sort of a line like we have now, just without the rings,
+  but still done nicely". The bracket stays, thinner and quieter (1.5px, the accent at 55%); the rings and their code
+  are gone. Her line drops chabad.org's "Rebbetzin" ("I did not say to put in Rebbitzin"); a job of her own stays.

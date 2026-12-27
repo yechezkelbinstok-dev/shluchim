@@ -382,15 +382,13 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
 #card .cc-more summary::after { content: ''; width: 5px; height: 5px; margin-top: -3px; border-right: 1.4px solid currentColor; border-bottom: 1.4px solid currentColor; transform: rotate(45deg); }
 #card .cc-more[open] summary::after { margin-top: 2px; transform: rotate(-135deg); }
 #card .cc-more .pother { margin-top: 5px; padding: 0; color: var(--ink); font-size: 13px; }
-/* a wife right under her husband, with two rings (owner, Dec 24) */
-/* a husband and his wife, joined: a bracket down the side from his name to hers, the rings on it (owner, Dec 24: "They
+/* a husband and his wife, joined: a bracket down the side from his name to hers (owner, Dec 24: "They
    have to be linked properly, the two of them, somehow visually") */
-#card .couple { position: relative; display: block; padding-inline-start: 19px; }
-#card .couple::before { content: ''; position: absolute; inset-inline-start: 6px; top: .62em; bottom: .62em; width: 8px;
-  border: 1.6px solid var(--accent); border-inline-end: 0; border-start-start-radius: 6px; border-end-start-radius: 6px; }
-#card .couple > .tie { position: absolute; inset-inline-start: -1px; top: 50%; transform: translateY(-50%); display: flex;
-  padding: 2px 0; background: var(--panel); color: var(--accent); line-height: 0; }
-#card .couple > .tie .rings { width: 15px; height: 11px; }
+/* (Dec 27: the rings taken off, the line kept, quieter: "just some sort of a line like we have now, just without the
+   rings, but still done nicely") */
+#card .couple { position: relative; display: block; padding-inline-start: 13px; }
+#card .couple::before { content: ''; position: absolute; inset-inline-start: 1px; top: .6em; bottom: .6em; width: 6px;
+  border: 1.5px solid color-mix(in srgb, var(--accent) 55%, transparent); border-inline-end: 0; border-start-start-radius: 5px; border-end-start-radius: 5px; }
 #card .wife { display: block; color: var(--ink); font-size: 13px; }
 #card .cc-ptext .wife { margin-top: 4px; font-weight: 400; }
 #card .wife .meta { color: var(--muted); }
@@ -4339,13 +4337,16 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
   const parentsLink = (p) => (p.parentsAt && (dotOfCenter.get(p.parentsAt) || centerAnywhere(p.parentsAt)) ? ` <a class="cc-flaglink cc-parents" href="#" role="button" data-center="${esc(p.parentsAt)}" title="${esc(p.father || '')}">${isMale(p) ? (HE ? 'הוריו' : 'his parents') : HE ? 'הוריה' : 'her parents'}<svg class="go" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5"/></svg></a>` : '');
   const personLine = (p) => { const pos = positionOf(p); return `${esc(personName(p))}${parentsLink(p)}${pos ? `<span class="meta">, ${esc(pos)}</span>` : ''}`; };
   // A wife whose husband is known (the build's `husband`, his name as listed there: data/marriages.json, maiden-names,
-  // added-shluchim) is shown right under him, with two rings (owner, Dec 24: "there should be some sort of visual
-  // indicator that she's married to him"); wives not known to be his stay in the list as they are
+  // added-shluchim) is shown right under him, a line joining them (owner, Dec 24: "there should be some sort of visual
+  // indicator that she's married to him"; the rings taken off Dec 27); wives not known to be his stay in the list as they are
   const keyOf = (p) => `${(p.firstName || '').trim()} ${(p.lastName || '').trim()}`;
-  const RINGS = `<svg class="ic rings" viewBox="0 0 20 14" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="13" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>`;
   const wifeOf = (h, list) => (h && isMale(h) && !h.isDeceased ? list.find((p) => p.husband && !p.isDeceased && p.husband === keyOf(h) && !isMale(p)) : null);
-  const wifeLine = (w) => `<span class="wife"><span class="sr">${HE ? 'אשתו: ' : 'his wife: '}</span>${personLine(w)}</span>`;
-  const TIE = `<span class="tie" title="${HE ? 'נשואים' : 'Married'}">${RINGS}</span>`;
+  // (her line without chabad.org's "Rebbetzin": under her husband it says nothing; owner, Dec 27: "I did not say to put in
+  // Rebbitzin". A job of her own stays: "Director Friendship Circle")
+  const wifeLine = (w) => `<span class="wife"><span class="sr">${HE ? 'אשתו: ' : 'his wife: '}</span>${personLine(/^\s*rebb[ei]tz[ei]n\s*$/i.test(w.position || '') ? { ...w, position: '' } : w)}</span>`;
+  // (no rings: just the line joining them; owner, Dec 27: "too much design ... over-designing in terms of the rings", then
+  // "Maybe just some sort of a line like we have now, just without the rings, but still done nicely")
+  const TIE = '';
   // a list with each known wife moved to right after her husband (and marked), the rest in their order
   const withWives = (ps) => {
     const wives = new Map(); // wife -> her husband

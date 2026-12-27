@@ -1,0 +1,109 @@
+{
+ "about": "Politics threads taken off the site because what the fight was isn't clear from the sources: kept here with why, in case more turns up. Shown nowhere.",
+ "threads": [
+  {
+   "id": "florida-vaad",
+   "title": "Who runs Florida: Avrohom Korf and the shluchim's vaad",
+   "title_he": "מי מנהל את פלורידה: הרב אברהם קארף וועד השלוחים",
+   "kinds": [
+    "succession",
+    "head-v-shliach"
+   ],
+   "where": [
+    {
+     "place": "Miami, Florida",
+     "country": "US",
+     "lat": 25.7617,
+     "lon": -80.1918
+    }
+   ],
+   "start": "2019",
+   "end": "2023-02",
+   "about": "The shluchim of Florida voted in a vaad to run the state. Korf wrote to every shliach that he'd take its decisions as final, then wrote again that he would never give up his shlichus.",
+   "about_he": "שלוחי פלורידה בחרו ועד שינהל את המדינה. הרב קארף כתב לכל השלוחים שיקבל את החלטותיו כסופיות, ואז כתב שוב שלעולם לא יוותר על שליחותו.",
+   "status": "He named his son Benjy acting head shliach. In 5783 the shluchim voted again and replaced the vaad Korf had named.",
+   "status_he": "את בנו בנג׳י מינה לממלא מקום השליח הראשי. בתשפ״ג הצביעו השלוחים שוב והחליפו את הוועד שקארף מינה.",
+   "sides": [
+    {
+     "who": [
+      "Rabbi Avrohom Korf"
+     ],
+     "role": "Head shliach of Florida from 1960, director of Chabad of Florida",
+     "with": []
+    },
+    {
+     "who": [
+      "The Vaad Hashluchim of Florida"
+     ],
+     "role": "Shluchim elected by Florida's shluchim to oversee the state: first in 2019, again in 2023",
+     "with": []
+    }
+   ],
+   "others": [
+    "Rabbi Benjy Korf, Avrohom's son and director of the Lubavitch Educational Center in Miami, named acting head shliach; the 2023 election committee thanked him \"for his help and direction\""
+   ],
+   "story": [
+    {
+     "when": "2019",
+     "what": "The shluchim of Florida elect a vaad (\"Such an election was held 4 years ago,\" COLlive wrote in 2023).",
+     "src": [
+      "collive-2023"
+     ]
+    },
+    {
+     "when": "2020-02",
+     "what": "The vaad sends the shluchim a letter, unsigned: don't hire or work with anyone not tied to a Chabad house without the local shliach's consent. Shluchim ask who is on it.",
+     "src": [
+      "collive-2020"
+     ]
+    },
+    {
+     "when": "2020-02",
+     "what": "Korf mails every shliach a letter, dated Yud Shvat, naming seven: Sholom Ber Dubov (chairman), Yossie Biston, Zalman Bukiet, Yisroel Frankforter, Chaim Dovid Janowski, Zalman Levitin and Dov Schochet. They stand for him \"in all aspects of Shlichus in the state of Florida\"; he will \"defer all decisions to them and will accept their decisions as final.\" Placing new shluchim, contracts between shluchim and arbitration are theirs.",
+     "src": [
+      "collive-2020",
+      "chi-2020"
+     ]
+    },
+    {
+     "when": "2020-02",
+     "what": "The letter surprises many shluchim. Korf follows it with an email: \"I would never give up my Shlichus Chas Vesholom ... The vaad is here to help with the growth of shlichus in Florida.\"",
+     "src": [
+      "collive-2020",
+      "chi-2020"
+     ]
+    },
+    {
+     "when": "2023-02",
+     "what": "The shluchim vote again, in an election certified by a Canadian firm, and replace the group Korf named. The new vaad is to advise Avrohom Korf and his son Benjy, the acting head shliach.",
+     "src": [
+      "collive-2023"
+     ]
+    }
+   ],
+   "src": {
+    "collive-2020": {
+     "title": "Florida Head Shliach Clarifies Abdicating His Role",
+     "by": "COLlive",
+     "date": "2020-02-19",
+     "url": "https://collive.com/florida-head-shliach-clarifies-abdicating-his-role/"
+    },
+    "chi-2020": {
+     "title": "New Vaad Appointed To Help Oversee Chabad Activities In Florida",
+     "by": "CrownHeights.info",
+     "date": "2020-02",
+     "url": "https://crownheights.info/chabad-news/698295/new-vaad-appointed-to-help-oversee-chabad-activities-in-florida"
+    },
+    "collive-2023": {
+     "title": "Shluchim of Florida Democratically Elect New State Vaad",
+     "by": "COLlive",
+     "date": "2023-02-28",
+     "url": "https://collive.com/shluchim-of-florida-democratically-elect-new-state-vaad/"
+    }
+   },
+   "confidence": "medium",
+   "open": "What the vaad and Korf fought over after the letters, and why the 2023 vote replaced his seven, is not in print.",
+   "dropped": "Owner, Dec 27, on its card: \"this literally makes no sense. A person reading this would be confused what the politics are. Please either explain it better or don't include it.\" The sources have the letters (the vaad's unsigned letter, Korf's letter naming seven, his email taking it back) and the 2023 vote, but not what the two sides wanted or fought over, so it can't be told plainly."
+  }
+ ]
+}
