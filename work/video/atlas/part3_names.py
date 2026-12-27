@@ -21,6 +21,11 @@ class Land:
             if b[0] > cx + w or b[2] < cx - w or b[1] > cy + h or b[3] < cy - h or max(b[2] - b[0], b[3] - b[1]) * k < .7: continue
             cv2.fillPoly(o, [np.round(((r - (cx, cy)) * k + (960 / Q, 540 / Q)).clip(-3000, 3000) * 16).astype(np.int32) for r in p], 1, cv2.LINE_8, 4)
         return o
+    def middle(s, o, day, box):
+        """the middle of the whole land (landways.centre(); note 287)"""
+        import owners as ow; k = o, day, box; s.mid = getattr(s, 'mid', {})
+        if k not in s.mid: s.mid[k] = lw.centre([p for u in s.P.w.U[.16][0] if ow.owner(u, day) == o for p, _ in s.ring(.16, u)], box)
+        return s.mid[k]
     def lakes(s, l, cx, cy, sc):
         if ('lake', l) not in s.g: s.g['lake', l] = [([np.asarray(r, np.float32) for r in p], (*np.min(p[0], 0), *np.max(p[0], 0)), A) for A, p in s.P.w.lakes[l]]
         return s.fill([(p, b) for p, b, A in s.g['lake', l] if A * sc * sc > 260], cx, cy, sc)
@@ -55,7 +60,7 @@ def main(check=False):
             if own is None: continue
             own = own & (1 - wet)
             if not own.any(): continue
-            C = lw.costs(own, 1 - dry, w, h, -w / 2, o in BIG)
+            em = .6 * max(q['room'].values()); mid = G.middle(o, day, (q['w1'] * em, 1.4 * em * (1 + t.count('\n')))); mid = mid and ((mid[0] - cx) * c_ + 960, (mid[1] - cy) * c_ + 540, mid[2] * c_, mid[3] * c_, mid[4] * c_ * c_); C = lw.costs(own, 1 - dry, w, h, -w / 2, o in BIG, mid)
             if C is None: continue
             for b, a in bx:
                 if a > .02: lw.block(C, *b, w + 16, h + 10, 0, 12.); lw.block(C, *b, w + 80, h + 46, 0, .5)
@@ -67,7 +72,7 @@ def main(check=False):
                 if 'w' + k not in old: R[o, t] = False, 99., float(C.min()), 0., 0.; continue
                 X, Y = (old['w' + k][m] - (cx, cy)) * c_ + (960, 540); x_, y_ = int(np.clip(X // 16, 0, lw.NX - 1)), int(np.clip(Y // 16, 0, lw.NY - 1)); b = [max(0, int(round(v / Q))) for v in (X - w / 2, Y - z * .5, X + w / 2, Y + z * .5)]; a = own[b[1]:b[3] + 1, b[0]:b[2] + 1]; e = (1 - dry)[b[1]:b[3] + 1, b[0]:b[2] + 1]
                 R[o, t] = bool(old['u' + k][m]), float(C[y_, x_]), float(C.min()), float((1 - a).mean()) if a.size else 1., float((e * (1 - a)).mean()) if a.size else 1.; continue
-            R[o, t] = np.clip(C, 0, 60).astype(np.float16), w, h, cv2.resize(own * 255, (96, 54), interpolation=cv2.INTER_AREA)
+            R[o, t] = np.clip(C, 0, 60).astype(np.float16), w, h, cv2.resize(own * 255, (96, 54), interpolation=cv2.INTER_AREA), mid
         return R
     with mp.get_context('fork').Pool(4) as ex: R = ex.map(_look, [int(m) for m in K], chunksize=20)
     print('looked at', round(time.time() - t0, 1), 's', flush=True); spans = lambda b: (lambda d: list(zip(np.nonzero(d == 1)[0], np.nonzero(d == -1)[0])))(np.diff(np.r_[0, b.astype(int), 0]))
@@ -85,11 +90,12 @@ def main(check=False):
     for k in sorted(I, key=lambda k: -tm[k] * (3 if k[0] in ('USA', 'SUN', 'RUS', 'ISR') else 1.5 if k[0] in BIG else 1)):
         ks = [j for j in range(len(K)) if k in R[j]]
         if len(ks) < 6: continue
-        k0, k1 = ks[0], ks[-1] + 1; C = np.full((k1 - k0, lw.NY, lw.NX), 60., np.float32); has = np.zeros(k1 - k0, bool); wh = np.zeros((k1 - k0, 2)); room = np.zeros(len(K)); own_ = np.zeros((k1 - k0, 54, 96), np.uint8)
-        for j in ks: c, w, h, own = R[j].pop(k); C[j - k0] = c; own_[j - k0] = own; has[j - k0] = True; wh[j - k0] = w, h; room[j] = own.sum() / 255. * 400 / (w * h)
+        k0, k1 = ks[0], ks[-1] + 1; C = np.full((k1 - k0, lw.NY, lw.NX), 60., np.float32); has = np.zeros(k1 - k0, bool); wh = np.zeros((k1 - k0, 2)); room = np.zeros(len(K)); own_ = np.zeros((k1 - k0, 54, 96), np.uint8); mids = [None] * (k1 - k0)
+        for j in ks: c, w, h, own, mids[j - k0] = R[j].pop(k); C[j - k0] = c; own_[j - k0] = own; has[j - k0] = True; wh[j - k0] = w, h; room[j] = own.sum() / 255. * 400 / (w * h)
+        far, want, sure = lw.middling(own_, mids, 0., wh[:, 0], wh[:, 1]); C += far
         for j in ks:
             for b in put.get(j, ()): lw.block(C[j - k0], *b, wh[j - k0, 0] + 18, wh[j - k0, 1] + 10, 0, 14.)
-        E = np.stack([lw.edge(a, b, -a / 2) if a else np.zeros((lw.NY, lw.NX), np.float32) for a, b in wh]); m_ = wh.max(0); nd = lw.need(own_, sc[K[k0:k1]]); C = lw.calm(C, E, v[k0:k1], nd) + (lw.WETS if k[0] in BIG + ('USA', 'SUN', 'RUS') else 0.) * lw.offland(own_, wh[:, 0], wh[:, 1], -wh[:, 0] / 2, sc[K[k0:k1]]); C[~has] = 60.; wm = np.stack([np.interp(np.arange(M), K[k0:k1][has], wh[has][:, j]) for j in (0, 1)]); bx = np.stack([-wm[0] / 2, -wm[1] / 2, wm[0] / 2, wm[1] / 2])
+        E = np.stack([lw.edge(a, b, -a / 2) if a else np.zeros((lw.NY, lw.NX), np.float32) for a, b in wh]); m_ = wh.max(0); nd = np.maximum(lw.need(own_, sc[K[k0:k1]]) * want, sure); C = lw.calm(C, E, v[k0:k1], nd) + (lw.WETS if k[0] in BIG + ('USA', 'SUN', 'RUS') else 0.) * lw.offland(own_, wh[:, 0], wh[:, 1], -wh[:, 0] / 2, sc[K[k0:k1]]); C[~has] = 60.; wm = np.stack([np.interp(np.arange(M), K[k0:k1][has], wh[has][:, j]) for j in (0, 1)]); bx = np.stack([-wm[0] / 2, -wm[1] / 2, wm[0] / 2, wm[1] / 2])
         p, W, _ = lw.way(lw.round_(C), A[k0:k1], still[k0:k1].copy(), has, np.array((-1e9, -1e9, 1., 0.)), np.array((-m_[0] / 2, -m_[1] / 2, m_[0] / 2, m_[1] / 2)), lw.AWAY / 4. * (.08 + .92 * nd) * np.where(room[k0:k1] > lw.ROOM, 4.6, 0.), lw.fades(own_, has, v[k0:k1], room[k0:k1], np.zeros(k1 - k0)), zoomed[k0:k1]); on = p >= 0
         for a, b in spans(on):
             if b - a < 12 and a + k0 > 0 and b + k0 < len(K): on[a:b] = False      # (no name up for less than four seconds)
