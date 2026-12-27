@@ -9,7 +9,7 @@ HIDE = {'Otvotsk': '1935-07-01'}                                        # not on
 THERE = {'Cairo'}                                                                            # towns he only changed trains in: named while he is there all the same (on the way back from Eretz Yisroel, August 1929). NOT Gander and Shannon: the owner never asked for them (note 276)
 FIRST = {'Lubavitch', 'Liadi', 'Horodok', 'Kopust', 'Bobruisk'}         # of the towns of the same size, these come before the others
 YISROEL = set('Tzfas|Chevron|Tel Aviv|Meron|Teveria|Kever Rochel|Petach Tikva|Mikveh Yisroel|Yaffo|Rechovos|Motza|Migdal Eder|Bnei Brak|Lod|Chaifa|Akko|Shechem|Yericho|Aza|Be’er Sheva|Beis She’an|Rishon LeTzion|Beis Lechem'.split('|'))
-SET = {(1, 'Liadi'): 7, (1, 'Riga'): 6, (1, 'Yekaterinoslav'): 5, (2, 'Riga'): 4, (2, 'Kever Rochel'): 5, (2, 'Motza'): 3}                                                                # (part, town): a side given by hand
+SET = {(1, 'Liadi'): 7, (1, 'Riga'): 6, (1, 'Yekaterinoslav'): 5, (2, 'Riga'): 4, (2, 'Dvinsk'): 3, (2, 'Kever Rochel'): 5, (2, 'Motza'): 3}                                                                # (part, town): a side given by hand
 FLIP = {(2, 'Riga'): (17781, 6)}                                          # (part, town): till this frame, while the town is out of the picture (he is in Otvotsk), its name is on that side: Riga as at the end of Part 1, with LATVIA on its right; later above the dotted way to Sweden
 def clip(F):
     """a clip's share of the plan: F.P town -> [(from, to, side, look, comes slowly?, goes slowly?)] in the clip's own frames, F.PC the same for the countries, F.TS town -> [(frame, look)]"""

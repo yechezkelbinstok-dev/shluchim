@@ -712,8 +712,14 @@ false
 "on": [
 [
 -99,
-36730,
+23208,
 false,
+false
+],
+[
+28752,
+36730,
+true,
 false
 ]
 ]
@@ -739,9 +745,9 @@ false,
 false
 ],
 [
-23088,
+28794,
 32670,
-false,
+true,
 false
 ]
 ]
@@ -911,10 +917,16 @@ false,
 false
 ],
 [
-28626,
+28752,
 32724,
 true,
 true
+],
+[
+32994,
+33234,
+false,
+false
 ]
 ]
 },
@@ -1002,6 +1014,18 @@ false
 ],
 [
 14238,
+23364,
+false,
+false
+],
+[
+28836,
+33156,
+true,
+false
+],
+[
+33426,
 36730,
 false,
 false
@@ -1055,7 +1079,7 @@ false
 ]
 },
 "Dvinsk": {
-"side": 0,
+"side": 3,
 "stop": false,
 "at": [
 5737.301273016816,
@@ -1070,9 +1094,9 @@ false
 "on": [
 [
 -99,
-21492,
+21564,
 false,
-true
+false
 ]
 ]
 },
@@ -1981,8 +2005,8 @@ false,
 false
 ],
 [
-28416,
-32628,
+28428,
+32604,
 false,
 false
 ]
@@ -2237,13 +2261,13 @@ false
 "on": [
 [
 1128,
-2208,
+2202,
 false,
 false
 ],
 [
 5814,
-6786,
+6792,
 false,
 false
 ]
@@ -2393,7 +2417,7 @@ false
 "on": [
 [
 -99,
-732,
+738,
 false,
 false
 ],
