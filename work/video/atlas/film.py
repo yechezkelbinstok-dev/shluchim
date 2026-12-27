@@ -95,6 +95,7 @@ FLY = {'paris': {0: [('Gander', -54.57, 48.94), ('Shannon', -8.92, 52.70)]}}
 POLITICAL = {'paris': (2950, 3390)}                                    # Part 2's end: on the ship to New York the land goes over to the political map of Part 3 (world.py), under the same view (the owner, notes 92 and 96)
 FRONTS = {'alter_rebbe': ['1812'], 'rashab': ['1915'], 'poland': ['1939'], 'france': ['1940']}
 OPEN = {'france': ('1940-03-20', '1940-05-01')}                        # the picture alone crosses the ocean, from him to the Rebbe: nothing to look at there, so quicker
+ENDS = {'The Alter Rebbe is born': 606}      # (a caption that ends sooner, by hand, frame of its clip: Mezhibuzh went by through its letters)
 HAND = {'alter_rebbe': [('The Alter Rebbe is born', 0, -50)], 'frierdiker_rebbe': [('The Rebbe marries', -300, -112)], 'tzemach_tzedek': [('The government calls', 0, -60), ('For the three months of the asifa', 0, 130), ('The Rebbe Maharash is born', -62, 0), ('The Rebbe Rashab is born', -62, 0)], 'maharash': [('The Rebbe Rashab marries', -62, 0)], 'rashab': [('The Frierdiker Rebbe marries', -62, 0)]}      # (by hand, px on the picture: in the view that has this caption all moves so much; Warsaw and POLAND come out from under the caption of the wedding, Mezhibuzh from under the first caption of all, and Lubavitch, which he leaves for Peterburg, from that of 1843, under which POLAND went off and came back; and Minsk out from under the long caption on Tomchei Tmimim, in the view of Lubavitch from 1829 to 1897; and Peterburg in 1843 lower, so that RUSSIAN EMPIRE has room above and beside it and does not hang on the picture's edge; and the views of 1928 further east, with Warsaw in the middle, so that more of the Soviet Union is in the picture and its name need not stand on the border)
 PARTS = 'alter_rebbe mitteler_rebbe tzemach_tzedek maharash rashab frierdiker_rebbe rr1930 poland france chicago paris'.split()   # the pieces in order
 NONAME = {'Brindisi', 'Le Havre', 'Azores', 'Madeira', 'Bermuda'}                                      # only where he changed ships: no name (the owner)
@@ -260,7 +261,9 @@ class Film:
             for q in [o, *o['segs']]:
                 for k in ('f0', 'f1', 'fa', 'fb', 'l1'):
                     if k in q: q[k] = to(q[k])
-        s.to = to; cues.after(s); s.trips(); s.days(n)
+        s.to = to; cues.after(s)
+        for q in s.C['captions']: q['f1'] = min(q['f1'], next((e for t, e in ENDS.items() if q['text'].startswith(t)), q['f1']))
+        s.trips(); s.days(n)
     def room(s, to):
         """the camera a little aside where it stands, so that no country's name is at the picture's edge (tools/room.py finds by how much); it goes there with the camera's own moves"""
         f = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'room.json'); R = json.load(open(f)).get(s.clip) if os.path.exists(f) else None
