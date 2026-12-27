@@ -370,6 +370,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
 #card .cc-av.big { width: 44px; height: 44px; font-size: 14.5px; }
 #card .cc-ptext { min-width: 0; }
 #card .cc-ptext .lbl { display: block; margin-bottom: 1px; color: var(--muted); font: 700 10px/1.4 var(--font-map); letter-spacing: .08em; text-transform: uppercase; }
+#card .lbl .flag { font: inherit; letter-spacing: inherit; color: inherit; } /* ("disputed" in the label's own size: owner, Dec 27, "Why is disputed so much bigger than head shluchim?") */
 :root[lang="he"] #card .cc-ptext .lbl { font-size: 11px; letter-spacing: 0; }
 #card .cc-ptext b { display: block; color: var(--ink); font: 600 14.5px/1.25 var(--font-ui); }
 #card .cc-av.big + .cc-ptext b { font-size: 16px; }
@@ -508,7 +509,8 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
 #editor input, #editor select { min-width: 0; height: 32px; padding: 0 8px; border: 1px solid var(--panel-line); border-radius: 6px; background: var(--bg); color: var(--ink); font: 14px var(--font-ui); }
 #editor input:focus, #editor select:focus { outline: 2px solid color-mix(in srgb, var(--accent) 45%, transparent); outline-offset: 0; border-color: var(--accent); }
 #editor .ed-p { display: grid; gap: 6px; padding: 10px 0; border-top: 1px solid var(--panel-line); }
-#editor .ed-p.gone, #editor .ed-p:not(.woman) .ed-w { display: none; }
+#editor .ed-p.gone, #editor .ed-p:not(.woman) .ed-w, #editor form:not(.he-on) .ed-he { display: none; }
+#editor .ed-hebtn { margin: -4px 0 10px; }
 #editor .ed-r { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 #editor .ed-r > input { flex: 1 1 120px; }
 #editor .ed-r select[name="title"] { flex: none; width: 92px; }
@@ -976,7 +978,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     };
     const all = () => { center(''); return byId; };
     // (a changed name drops its Hebrew form, which was the old name's)
-    const PERSON_HE = { firstName: 'firstNameHe', nee: 'neeHe' }, CENTER_HE = { name: 'nameHe', type: 'typeHe', city: 'cityHe', why: 'whyHe' };
+    const PERSON_HE = { firstName: 'firstNameHe', lastName: 'lastNameHe', nee: 'neeHe' }, CENTER_HE = { name: 'nameHe', type: 'typeHe', city: 'cityHe', why: 'whyHe' };
     const put = (o, set, he) => { for (const [k, v] of Object.entries(set)) { if (v === null || v === '') delete o[k]; else o[k] = v; if (he[k] && !(he[k] in set)) delete o[he[k]]; } };
     // one change; more: other lists of the same listing's people to change alike (its whole list, where some are secret)
     function apply(e, more = []) {
@@ -1389,6 +1391,48 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
   function cityNames(list) {
     for (const c of list) { const en = c.name, k = `${en}|${c.region}`; dual(c, 'name', (h) => (h.cities[k] ? [h.cities[k]] : h.cities[en] ? [h.cities[en]] : null)); }
   }
+  // a house's name, kind and city in both languages: the owner's own Hebrew spelling where he gave one in edit mode
+  // (nameHe, typeHe, cityHe; owner, Dec 27: "editing mode, there should be an option to do the Hebrew spelling also"),
+  // else the automatic one (chabad.org's Hebrew name, our lists), else the English. Its English is kept apart (enOf), so
+  // an edit to it in Hebrew isn't made over the Hebrew; set up for Hebrew, or for the edit form in English.
+  // A town name two places share (Naples, Italy and Florida) is spelled by region: the nearest map city of that name.
+  const DUAL = new WeakMap(), centerAt = new Map();
+  let townsByName = null, centerDualsDone = false;
+  const heCity = (h, en, lon, lat) => {
+    if (!en) return null;
+    if (!townsByName) { townsByName = new Map(); for (const t of cityFile) (townsByName.get(t.name) || townsByName.set(t.name, []).get(t.name)).push(t); }
+    const towns = townsByName.get(en);
+    if (towns && lon != null) {
+      const t = towns.reduce((a, b) => ((b.lon - lon) ** 2 + (b.lat - lat) ** 2 < (a.lon - lon) ** 2 + (a.lat - lat) ** 2 ? b : a));
+      if (h.cities[`${en}|${t.region}`]) return [h.cities[`${en}|${t.region}`]];
+    }
+    return h.cities[en] ? [h.cities[en]] : null;
+  };
+  function dualEd(obj, field, he) {
+    let en = obj[field], got = null;
+    const m = DUAL.get(obj) || {};
+    DUAL.set(obj, m);
+    m[field] = { en: () => en, auto: (e = en) => { if (!heData) return ''; if (e !== en) return (he(heData, e) || [''])[0]; if (!got) got = he(heData, en) || ['']; return got[0]; } };
+    Object.defineProperty(obj, field, {
+      configurable: true, enumerable: true,
+      get() { return !HE || !heData ? en : obj[`${field}He`] || m[field].auto() || en; },
+      set(v) { en = v; got = null; },
+    });
+  }
+  function centerDuals() {
+    if (centerDualsDone) return;
+    centerDualsDone = true;
+    for (const f of centersGeo.features) for (const c of f.properties.centers) {
+      const [lon, lat] = f.geometry.coordinates;
+      centerAt.set(c.id, [lon, lat]);
+      // chabad.org's own Hebrew name, unless it's mixed with Latin letters (then ours)
+      dualEd(c, 'name', (h, en) => (h.centers && h.centers[en] ? [h.centers[en]] : isHebrew(c.nativeName) ? [c.nativeName] : null));
+      dualEd(c, 'type', (h, en) => (en && HE_TEXT[en] ? [HE_TEXT[en]] : null));
+      dualEd(c, 'city', (h, en) => heCity(h, en, lon, lat));
+    }
+  }
+  const enOf = (o, f) => { const m = DUAL.get(o); return m && m[f] ? m[f].en() : o[f]; };
+  const heAuto = (o, f, en) => { const m = DUAL.get(o); return m && m[f] ? m[f].auto(en) : ''; };
   // every name, in both languages (set up the first time Hebrew is shown: English needs none of it)
   function bilingual() {
     if (bilingualDone) return;
@@ -1408,29 +1452,10 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
       dual(s, 'headTitle', (h) => hs(s) && [hs(s).headTitle || (enTitle && (HE_TEXT[enTitle] || enTitle))]);
       if (s.vaad) dual(s, 'vaad', (h) => hs(s) && hs(s).vaad ? [hs(s).vaad] : null);
     }
-    // a center: its own Hebrew name where chabad.org has one, its kind and city in Hebrew
-    // A town name two places share (Naples, Italy and Florida) is spelled by region: the nearest map city of that name.
-    const townsByName = new Map();
-    for (const t of cityFile) (townsByName.get(t.name) || townsByName.set(t.name, []).get(t.name)).push(t);
-    const heCity = (h, en, lon, lat) => {
-      if (!en) return null;
-      const towns = townsByName.get(en);
-      if (towns && lon != null) {
-        const t = towns.reduce((a, b) => ((b.lon - lon) ** 2 + (b.lat - lat) ** 2 < (a.lon - lon) ** 2 + (a.lat - lat) ** 2 ? b : a));
-        if (h.cities[`${en}|${t.region}`]) return [h.cities[`${en}|${t.region}`]];
-      }
-      return h.cities[en] ? [h.cities[en]] : null;
-    };
-    const byId = new Map(), centerAt = new Map();
-    for (const f of centersGeo.features) for (const c of f.properties.centers) {
-      byId.set(c.id, c);
-      const enType = c.type, enCity = c.city, enName = c.name, [lon, lat] = f.geometry.coordinates;
-      centerAt.set(c.id, [lon, lat]);
-      // chabad.org's own Hebrew name, unless it's mixed with Latin letters (then ours)
-      dual(c, 'name', (h) => (h.centers && h.centers[enName] ? [h.centers[enName]] : isHebrew(c.nativeName) ? [c.nativeName] : null));
-      dual(c, 'type', () => (enType && HE_TEXT[enType] ? [HE_TEXT[enType]] : null));
-      dual(c, 'city', (h) => heCity(h, enCity, lon, lat));
-    }
+    // a center: its own Hebrew name where chabad.org has one, its kind and city in Hebrew (centerDuals, above)
+    centerDuals();
+    const byId = new Map();
+    for (const f of centersGeo.features) for (const c of f.properties.centers) byId.set(c.id, c);
     // a capital: its center's Hebrew name; its city; a disputed shetach's claimant, the same place in the Hebrew list
     for (const cap of capitals) {
       if (cap.honor) continue;
@@ -4264,7 +4289,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
   const heFirst = (n) => (n || '').trim().split(/\s+/).filter(Boolean).map((w) => (heData && heData.first && heData.first[w]) || w).join(' ');
   const heLast = (n) => (heData && heData.last && heData.last[(n || '').trim()]) || n;
   const firstOf = (p) => (HE ? p.firstNameHe || heFirst(p.firstName) : p.firstName);
-  const lastOf = (p) => (HE ? heLast(p.lastName) : p.lastName);
+  const lastOf = (p) => (HE ? p.lastNameHe || heLast(p.lastName) : p.lastName);
   const OBM_ONLY = /^(of blessed memory|o\.?b\.?m\.?)$/i;
   const positionOf = (p) => {
     if (p.role) return HE ? p.role[1] : p.role[0]; // (a role given on the page, both languages: the ohalim's caretakers)
@@ -4787,8 +4812,8 @@ const nameCity = (name, city) => `${esc(name)}${city && !flatName(name).includes
   // added and removed. Save turns what changed into edits (EDITS above), applies them at once and sends them on.
   const TITLES = ['Rabbi', 'Mr.', 'Dr.', 'Mrs.', 'Ms.', 'Miss', 'Rebbetzin'];
   const EL = HE
-    ? { head: 'עריכת מוסד', name: 'שם', type: 'סוג', city: 'עיר', website: 'אתר', why: 'למה סולק', people: 'אנשים', first: 'שם פרטי', last: 'שם משפחה', position: 'תפקיד', passed: 'נפטר/ה', nee: 'שם נעורים', husband: 'בעלה', none: 'אין', notHere: 'לא ברשימה כאן', father: 'אביה', house: 'המוסד של אביה (חיפוש)', remove: 'הסרה', add: '+ הוספת אדם', cancel: 'ביטול', save: 'שמירה', nothing: 'לא שונה דבר', source: 'מקור (לא חובה)', sourceHint: 'למשל: אני מכיר אותם', history: 'היסטוריה', undo: 'ביטול השינוי', undone: 'בוטל', noHistory: 'אין עדיין שינויים', close: 'סגירה' }
-    : { head: 'Edit listing', name: 'Name', type: 'Type', city: 'City', website: 'Website', why: 'Why kicked off', people: 'People', first: 'First name', last: 'Last name', position: 'Position', passed: 'Passed away', nee: 'Maiden name', husband: 'Husband', none: 'none', notHere: 'not listed here', father: 'Her father', house: "Her father's house (search)", remove: 'Remove', add: '+ Add a person', cancel: 'Cancel', save: 'Save', nothing: 'Nothing changed', source: 'Source (optional)', sourceHint: 'e.g. I know them', history: 'History', undo: 'Undo', undone: 'undone', noHistory: 'No changes yet', close: 'Close' };
+    ? { heSpell: 'איות בעברית', nameHe: 'שם בעברית', cityHe: 'עיר בעברית', whyHe: 'למה סולק, בעברית', firstHe: 'שם פרטי בעברית', lastHe: 'שם משפחה בעברית', neeHe: 'שם נעורים בעברית', head: 'עריכת מוסד', name: 'שם', type: 'סוג', city: 'עיר', website: 'אתר', why: 'למה סולק', people: 'אנשים', first: 'שם פרטי', last: 'שם משפחה', position: 'תפקיד', passed: 'נפטר/ה', nee: 'שם נעורים', husband: 'בעלה', none: 'אין', notHere: 'לא ברשימה כאן', father: 'אביה', house: 'המוסד של אביה (חיפוש)', remove: 'הסרה', add: '+ הוספת אדם', cancel: 'ביטול', save: 'שמירה', nothing: 'לא שונה דבר', source: 'מקור (לא חובה)', sourceHint: 'למשל: אני מכיר אותם', history: 'היסטוריה', undo: 'ביטול השינוי', undone: 'בוטל', noHistory: 'אין עדיין שינויים', close: 'סגירה' }
+    : { heSpell: 'Hebrew spelling', nameHe: 'Name in Hebrew', cityHe: 'City in Hebrew', whyHe: 'Why, in Hebrew', firstHe: 'First name in Hebrew', lastHe: 'Last name in Hebrew', neeHe: 'Maiden name in Hebrew', head: 'Edit listing', name: 'Name', type: 'Type', city: 'City', website: 'Website', why: 'Why kicked off', people: 'People', first: 'First name', last: 'Last name', position: 'Position', passed: 'Passed away', nee: 'Maiden name', husband: 'Husband', none: 'none', notHere: 'not listed here', father: 'Her father', house: "Her father's house (search)", remove: 'Remove', add: '+ Add a person', cancel: 'Cancel', save: 'Save', nothing: 'Nothing changed', source: 'Source (optional)', sourceHint: 'e.g. I know them', history: 'History', undo: 'Undo', undone: 'undone', noHistory: 'No changes yet', close: 'Close' };
   let editor = null;
   const secretListOf = (c) => { const h = secretHolders.find(([x]) => x === c); return h || null; };
   function toast(text) {
@@ -4802,12 +4827,17 @@ const nameCity = (name, city) => `${esc(name)}${city && !flatName(name).includes
     closeEditor();
     const isWoman = (t) => FEMALE.test((t || '').trim());
     let uid = 0;
+    // (the Hebrew spelling: the one shown now, the owner's own or the automatic one; none where there's no Hebrew yet)
+    const heOr = (t) => (isHebrew(t) ? t : '');
+    const autoFirst = (n) => heOr(heFirst(n)), autoLast = (n) => (n ? heOr(heLast(n)) : '');
     const rowHTML = (p) => {
       const t = (p.title || '').trim(), titles = TITLES.includes(t) || !t ? TITLES : [t, ...TITLES];
       return `<div class="ed-p${isWoman(t) ? ' woman' : ''}" data-row="${++uid}"${p.isNew ? ' data-new="1"' : ` data-k="${esc(EDITS.key(p))}"`}>
         <div class="ed-r"><select name="title" aria-label="Title">${titles.map((x) => `<option${x === t || (!t && x === 'Rabbi') ? ' selected' : ''}>${esc(x)}</option>`).join('')}</select>
           <input name="firstName" placeholder="${EL.first}" value="${esc(p.firstName || '')}"><input name="lastName" placeholder="${EL.last}" value="${esc(p.lastName || '')}">
           <button type="button" class="ed-x" title="${EL.remove}" aria-label="${EL.remove}">×</button></div>
+        <div class="ed-r ed-he"><input name="firstNameHe" dir="rtl" lang="he" placeholder="${EL.firstHe}" value="${esc(p.firstNameHe || autoFirst(p.firstName))}"><input name="lastNameHe" dir="rtl" lang="he" placeholder="${EL.lastHe}" value="${esc(p.lastNameHe || autoLast(p.lastName))}">
+          <input class="ed-w" name="neeHe" dir="rtl" lang="he" placeholder="${EL.neeHe}" value="${esc(p.neeHe || autoLast(p.nee))}"></div>
         <div class="ed-r"><input name="position" placeholder="${EL.position}" value="${esc(p.position || '')}">
           <label class="ed-chk"><input type="checkbox" name="isDeceased"${p.isDeceased ? ' checked' : ''}> ${EL.passed}</label></div>
         <div class="ed-r ed-w"><label class="ed-lbl ed-grow">${HE ? 'לבית' : 'née'} <input name="nee" placeholder="${EL.nee}" value="${esc(p.nee || '')}"></label>
@@ -4818,12 +4848,18 @@ const nameCity = (name, city) => `${esc(name)}${city && !flatName(name).includes
     };
     const wrap = document.createElement('div');
     wrap.id = 'editor';
-    wrap.innerHTML = `<form class="ed-box" autocomplete="off"><h2>${EL.head}</h2>
-      <div class="ed-c"><label>${EL.name}<input name="c-name" value="${esc(c.name || '')}"></label>
-        <label>${EL.type}<input name="c-type" value="${esc(c.type || '')}"></label>
-        <label>${EL.city}<input name="c-city" value="${esc(c.city || '')}"></label>
+    let heOn = HE;
+    try { const k = localStorage.getItem('shetachim-edit-he'); if (k) heOn = k === 'on'; } catch (e) { /* the language's default */ }
+    const heIn = (f, label, v) => `<label class="ed-he">${label}<input name="c-${f}He" dir="rtl" lang="he" value="${esc(v || '')}"></label>`;
+    wrap.innerHTML = `<form class="ed-box${heOn ? ' he-on' : ''}" autocomplete="off"><h2>${EL.head}</h2>
+      <label class="ed-chk ed-hebtn"><input type="checkbox" name="he-on"${heOn ? ' checked' : ''}> ${EL.heSpell}</label>
+      <div class="ed-c"><label>${EL.name}<input name="c-name" value="${esc(enOf(c, 'name') || '')}"></label>
+        ${heIn('name', EL.nameHe, c.nameHe || heAuto(c, 'name'))}
+        <label>${EL.city}<input name="c-city" value="${esc(enOf(c, 'city') || '')}"></label>
+        ${heIn('city', EL.cityHe, c.cityHe || heAuto(c, 'city'))}
+        <label>${EL.type}<input name="c-type" value="${esc(enOf(c, 'type') || '')}"></label>
         <label>${EL.website}<input name="c-website" inputmode="url" value="${esc(c.website || '')}"></label>
-        ${c.mushroom || c.formerly ? `<label>${EL.why}<input name="c-why" value="${esc(c.why || '')}"></label>` : ''}</div>
+        ${c.mushroom || c.formerly ? `<label>${EL.why}<input name="c-why" value="${esc(c.why || '')}"></label>${heIn('why', EL.whyHe, c.whyHe)}` : ''}</div>
       <h3>${EL.people}</h3><div class="ed-people">${(c.personnel || []).map(rowHTML).join('')}</div>
       <button type="button" class="ed-add">${EL.add}</button>
       <label class="ed-src">${EL.source}<input name="source" placeholder="${EL.sourceHint}"></label>
@@ -4868,11 +4904,15 @@ const nameCity = (name, city) => `${esc(name)}${city && !flatName(name).includes
           return `<button type="button" class="ed-hit" data-id="${esc(String(h.id))}">${esc([h.name, h.city].filter(Boolean).join(', '))}${m ? ` <span>${esc(EDITS.key(m))}</span>` : ''}</button>`; }).join('');
         return;
       }
+      if (e.target.matches('[name$="He"]')) e.target.dataset.touched = '1';
+      const pair = { firstName: ['firstNameHe', autoFirst], lastName: ['lastNameHe', autoLast], nee: ['neeHe', autoLast] }[e.target.name];
+      if (pair) { const h = e.target.closest('.ed-p').querySelector(`[name="${pair[0]}"]`), a = pair[1](e.target.value.trim()); if (h && !h.dataset.touched && a) h.value = a; }
       if (e.target.matches('[name="firstName"], [name="lastName"]')) husbands();
       if (e.target.matches('[name="husband"]')) e.target.dataset.pick = e.target.value;
     });
     wrap.addEventListener('change', (e) => {
       if (e.target.matches('[name="title"]')) { e.target.closest('.ed-p').classList.toggle('woman', isWoman(e.target.value)); husbands(); }
+      if (e.target.matches('[name="he-on"]')) { form.classList.toggle('he-on', e.target.checked); try { localStorage.setItem('shetachim-edit-he', e.target.checked ? 'on' : 'off'); } catch (err) { /* not remembered */ } }
       if (e.target.matches('[name="husband"]')) e.target.dataset.pick = e.target.value;
     });
     wrap.addEventListener('click', (e) => {
@@ -4895,17 +4935,34 @@ const nameCity = (name, city) => `${esc(name)}${city && !flatName(name).includes
       const norm = (v) => (v == null ? '' : String(v).trim());
       // the listing's own fields
       const cset = {};
-      for (const f of ['name', 'type', 'city', 'website', 'why']) { const el = form.querySelector(`[name="c-${f}"]`); if (el && norm(el.value) !== norm(c[f])) cset[f] = norm(el.value) || null; }
-      if (Object.keys(cset).length) edits.push({ center: String(c.id), set: cset, was: Object.fromEntries(Object.keys(cset).map((k) => [k, c[k] == null || c[k] === '' ? null : c[k]])) });
+      for (const f of ['name', 'type', 'city', 'website', 'why']) { const el = form.querySelector(`[name="c-${f}"]`); if (el && norm(el.value) !== norm(enOf(c, f))) cset[f] = norm(el.value) || null; }
+      // its Hebrew: kept only where it isn't what we'd spell anyway; given again with a changed English, so it stays
+      for (const f of ['name', 'city', 'why']) {
+        const el = form.querySelector(`[name="c-${f}He"]`);
+        if (!el) continue;
+        const enChanged = f in cset, v = norm(el.value);
+        if (!enChanged && v === norm(el.defaultValue)) continue;
+        const auto = f === 'why' ? '' : heAuto(c, f, enChanged ? cset[f] || '' : enOf(c, f));
+        const own = v && v !== auto ? v : null;
+        if (own !== (c[`${f}He`] || null) || (enChanged && own)) cset[`${f}He`] = own;
+      }
+      if (Object.keys(cset).length) edits.push({ center: String(c.id), set: cset, was: Object.fromEntries(Object.keys(cset).map((k) => { const w = enOf(c, k); return [k, w == null || w === '' ? null : w]; })) });
       // each person: what changed (a husband by the name he'll have after this save)
       const finalKey = new Map(rows().map((r) => [r.dataset.row, rowKey(r)]));
       const renamed = new Map(rows().filter((r) => r.dataset.k).map((r) => [r.dataset.k, rowKey(r)]));
       const fieldsOf = (r) => {
         const woman = r.classList.contains('woman'), hv = woman ? val(r, 'husband').value : '';
         const house = r.querySelector('.ed-house');
-        return { title: val(r, 'title').value, firstName: norm(val(r, 'firstName').value), lastName: norm(val(r, 'lastName').value), position: norm(val(r, 'position').value),
+        const out = { title: val(r, 'title').value, firstName: norm(val(r, 'firstName').value), lastName: norm(val(r, 'lastName').value), position: norm(val(r, 'position').value),
           isDeceased: val(r, 'isDeceased').checked, nee: woman ? norm(val(r, 'nee').value) : '', husband: hv.startsWith('row:') ? finalKey.get(hv.slice(4)) : hv.startsWith('keep:') ? hv.slice(5) : '',
           father: woman ? norm(val(r, 'father').value) : '', parentsAt: woman && house ? house.dataset.at || '' : '' };
+        // the Hebrew spelling: kept only where it isn't what we'd spell anyway (untouched, as it was)
+        const p = r.dataset.k && (c.personnel || []).find((q) => EDITS.key(q) === r.dataset.k);
+        for (const [en, he, auto] of [['firstName', 'firstNameHe', autoFirst], ['lastName', 'lastNameHe', autoLast], ['nee', 'neeHe', autoLast]]) {
+          const el = val(r, he), v = el && (he !== 'neeHe' || woman) ? norm(el.value) : '';
+          out[he] = p && norm(p[en]) === out[en] && el && v === norm(el.defaultValue) ? norm(p[he]) : v && v !== auto(out[en]) ? v : '';
+        }
+        return out;
       };
       const people = c.personnel || [];
       for (const r of rows().filter((x) => x.dataset.k)) {
@@ -4916,6 +4973,7 @@ const nameCity = (name, city) => `${esc(name)}${city && !flatName(name).includes
         for (const [k, v] of Object.entries(now)) {
           if (k === 'isDeceased') { if (!!before.isDeceased !== v) set[k] = v; } else if (norm(before[k]) !== v) set[k] = v || null;
         }
+        for (const [en, he] of [['firstName', 'firstNameHe'], ['lastName', 'lastNameHe'], ['nee', 'neeHe']]) if (en in set && now[he] && !(he in set)) set[he] = now[he]; // (kept with a changed English)
         if (Object.keys(set).length) edits.push({ center: String(c.id), person: r.dataset.k, set, ...(rowKey(r) !== r.dataset.k ? { renamedTo: rowKey(r) } : {}), was: Object.fromEntries(Object.keys(set).map((k) => [k, k === 'isDeceased' ? !!p.isDeceased : p[k] == null || p[k] === '' ? null : p[k]])) });
       }
       // new people, each after the one above it in the form
@@ -4925,7 +4983,7 @@ const nameCity = (name, city) => `${esc(name)}${city && !flatName(name).includes
           const f = fieldsOf(r);
           if (!f.firstName && !f.lastName) continue;
           const addp = { title: f.title, firstName: f.firstName, lastName: f.lastName };
-          for (const k of ['position', 'nee', 'husband', 'father', 'parentsAt']) if (f[k]) addp[k] = f[k];
+          for (const k of ['position', 'nee', 'husband', 'father', 'parentsAt', 'firstNameHe', 'lastNameHe', 'neeHe']) if (f[k]) addp[k] = f[k];
           if (f.isDeceased) addp.isDeceased = true;
           edits.push({ center: String(c.id), add: addp, ...(prev ? { after: prev } : { first: true }) });
         }
@@ -4961,7 +5019,7 @@ const nameCity = (name, city) => `${esc(name)}${city && !flatName(name).includes
   }
   // The history (owner, Dec 25: "would you keep a proper history in case I screw something up"): every edit, newest
   // first, what it changed from and to, and Undo, which adds an edit putting back what it replaced (nothing is erased)
-  const FIELD = { title: 'title', firstName: 'first name', lastName: 'last name', position: 'position', isDeceased: 'passed away', nee: 'née', husband: 'husband', father: 'father', parentsAt: "father's house", name: 'name', type: 'type', city: 'city', website: 'website', why: 'why' };
+  const FIELD = { firstNameHe: 'first name in Hebrew', lastNameHe: 'last name in Hebrew', neeHe: 'née in Hebrew', nameHe: 'name in Hebrew', cityHe: 'city in Hebrew', whyHe: 'why in Hebrew', title: 'title', firstName: 'first name', lastName: 'last name', position: 'position', isDeceased: 'passed away', nee: 'née', husband: 'husband', father: 'father', parentsAt: "father's house", name: 'name', type: 'type', city: 'city', website: 'website', why: 'why' };
   const shown = (k, v) => (v === null || v === undefined || v === '' ? '—' : k === 'parentsAt' ? ((EDITS.center(v) || {}).name || v) : typeof v === 'boolean' ? (v ? 'yes' : 'no') : String(v));
   const describe = (e) => (e.remove ? `${HE ? 'הוסר' : 'Removed'} ${e.remove}`
     : e.add ? `${HE ? 'נוסף' : 'Added'} ${EDITS.key(e.add)}`
@@ -5045,7 +5103,7 @@ const nameCity = (name, city) => `${esc(name)}${city && !flatName(name).includes
     }
     if (go) { e.preventDefault(); const d = dotOfCenter.get(go.dataset.center); if (d) goToHit({ kind: 'center', d, c: d.centers.find((x) => x.id === go.dataset.center) }); return; }
     const ed = e.target.closest('.cc-editbtn');
-    if (ed) { openEditor(ed.dataset.edit); return; }
+    if (ed) { loadHebrew().then(() => { centerDuals(); openEditor(ed.dataset.edit); }); return; }
     const z = e.target.closest('.zoomto');
     if (z) {
       hideCard();

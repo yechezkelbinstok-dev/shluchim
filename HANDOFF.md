@@ -109,6 +109,20 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
 
 **No deploy checks after research pushes (owner, Dec 8: "I don't want you to be checking every time now. Page deploying ... I don't want that to become a new step of the research").** Push and report; don't poll GitHub Actions or Pages.
 
+## ▶ Dec 27 (later still): Hebrew spelling in edit mode; "disputed" in the label's size (LIVE)
+
+- **Edit mode, Hebrew spelling (owner, Dec 27: "editing mode, there should be an option to do the Hebrew spelling
+  also"):** a "Hebrew spelling" / "איות בעברית" box at the top of the edit form (remembered, `shetachim-edit-he`; on by
+  default on the Hebrew page) shows Hebrew fields: the listing's name, city and why (`nameHe`, `cityHe`, `whyHe`), and
+  each person's first, last and maiden name (`firstNameHe`, `lastNameHe` (new), `neeHe`), filled with the spelling shown
+  now. Saved only where it isn't what the page would spell anyway; a changed English name drops its Hebrew unless the
+  form gives one (an untouched Hebrew field follows the English where the lists know the new name). A house's name, kind
+  and city are now `dualEd` (web/index.html, before `bilingual()`): the owner's Hebrew over the automatic, the English
+  kept apart (`enOf`), so the form shows English in its English fields on the Hebrew page too (it showed the Hebrew
+  before, and saving would have written it as the English). Tested: English and Hebrew page, save, nothing-changed save.
+- **Card: "(disputed)" after "Head shliach"** is in the label's own size and style now (it was 12.5px italic beside a
+  10px label; owner: "Why is disputed so much bigger than head shluchim?").
+
 ## ▶ Dec 27 (later): politics on the cards; only Lubavitch's own fights; Buffalo (LIVE)
 
 **The Politics button (owner, Dec 27: "by a head shliach, there can be some sort of politics button, and you press it,
