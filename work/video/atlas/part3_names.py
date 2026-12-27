@@ -89,8 +89,8 @@ def main(check=False):
         for j in ks: c, w, h, own = R[j].pop(k); C[j - k0] = c; own_[j - k0] = own; has[j - k0] = True; wh[j - k0] = w, h; room[j] = own.sum() / 255. * 400 / (w * h)
         for j in ks:
             for b in put.get(j, ()): lw.block(C[j - k0], *b, wh[j - k0, 0] + 18, wh[j - k0, 1] + 10, 0, 14.)
-        E = np.stack([lw.edge(a, b, -a / 2) if a else np.zeros((lw.NY, lw.NX), np.float32) for a, b in wh]); m_ = wh.max(0); C = lw.calm(C, E, v[k0:k1]) + (lw.WETS if k[0] in BIG + ('USA', 'SUN', 'RUS') else 0.) * lw.offland(own_, wh[:, 0], wh[:, 1], -wh[:, 0] / 2, sc[K[k0:k1]]); C[~has] = 60.; wm = np.stack([np.interp(np.arange(M), K[k0:k1][has], wh[has][:, j]) for j in (0, 1)]); bx = np.stack([-wm[0] / 2, -wm[1] / 2, wm[0] / 2, wm[1] / 2])
-        p, W, _ = lw.way(lw.round_(C), A[k0:k1], still[k0:k1].copy(), has, np.array((-1e9, -1e9)), np.array((-m_[0] / 2, -m_[1] / 2, m_[0] / 2, m_[1] / 2)), np.where(room[k0:k1] > lw.ROOM, 4.6, 0.), lw.fades(own_, has, v[k0:k1], room[k0:k1], np.zeros(k1 - k0)), zoomed[k0:k1]); on = p >= 0
+        E = np.stack([lw.edge(a, b, -a / 2) if a else np.zeros((lw.NY, lw.NX), np.float32) for a, b in wh]); m_ = wh.max(0); nd = lw.need(own_, sc[K[k0:k1]]); C = lw.calm(C, E, v[k0:k1], nd) + (lw.WETS if k[0] in BIG + ('USA', 'SUN', 'RUS') else 0.) * lw.offland(own_, wh[:, 0], wh[:, 1], -wh[:, 0] / 2, sc[K[k0:k1]]); C[~has] = 60.; wm = np.stack([np.interp(np.arange(M), K[k0:k1][has], wh[has][:, j]) for j in (0, 1)]); bx = np.stack([-wm[0] / 2, -wm[1] / 2, wm[0] / 2, wm[1] / 2])
+        p, W, _ = lw.way(lw.round_(C), A[k0:k1], still[k0:k1].copy(), has, np.array((-1e9, -1e9, 1.)), np.array((-m_[0] / 2, -m_[1] / 2, m_[0] / 2, m_[1] / 2)), lw.AWAY / 4. * (.08 + .92 * nd) * np.where(room[k0:k1] > lw.ROOM, 4.6, 0.), lw.fades(own_, has, v[k0:k1], room[k0:k1], np.zeros(k1 - k0)), zoomed[k0:k1]); on = p >= 0
         for a, b in spans(on):
             if b - a < 12 and a + k0 > 0 and b + k0 < len(K): on[a:b] = False      # (no name up for less than four seconds)
         if not on.any(): continue

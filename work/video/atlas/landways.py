@@ -9,7 +9,7 @@ import countries as co, prep_common as pc
 from numba import njit
 from scipy.ndimage import uniform_filter1d, grey_closing
 HERE = os.path.dirname(os.path.abspath(__file__)); EACH = 3; Q = 4; CELL = 16; NX, NY = 1920 // CELL, 1080 // CELL + 1; REACH = 6                # looks (a tenth of a second) between two steps; the masks are a quarter of the picture; px between two places tried; places a step
-PULL, STILL, DRIFT = 60., 60., 8.                                        # what a px costs that the name goes over the map: while the camera moves, while it stands, and while it stands but the land itself is changing (a front)
+PULL, STILL, DRIFT = 400., 400., 50.                                        # what a px costs that the name goes over the map: while the camera moves, while it stands, and while it stands but the land itself is changing (a front)
 WAR = {'WHITE': 'White', 'UKRAI': 'Ukraine'}                              # (these drift with their armies: warnames.py)
 HELD = {'POLAND': 'Poland', 'ESTONIA': 'Estonia', 'LATVIA': 'Latvia', 'LITHUANIA': 'Lithuania', 'ROMANIA': 'Romania', 'FINLAND': 'Finland'}
 FILE = lambda part: f'{HERE}/names_plan/ways{part}.npz'
@@ -120,30 +120,35 @@ def costs(own, sea, w, h, x0, big_=False):
     H_, W_ = own.shape; n = int(own.sum())
     if n * Q * Q < w * h * .5: return None                              # (so much of it lies in the picture when the name is just coming in with its land at the edge; how much there must be for it to be missed when it is not there: ROOM)
     bw, bh = max(3, int(round((w + 14) / Q))) | 1, max(3, int(round((h + 8) / Q))) | 1; big = lambda a: cv2.boxFilter(a.astype(np.float32), -1, (bw, bh), borderType=cv2.BORDER_CONSTANT); out = big(1 - own); wet = big(sea & (1 - own)); hard = out - wet
-    _, lab, st, ce = cv2.connectedComponentsWithStats(own); j = 1 + int(st[1:, 4].argmax()); asp = float(np.clip(w / h * .6, 1., 4.5)); m = np.uint8(lab == j) if st[j, 4] * Q * Q > w * h * 1.6 else own; s = cv2.resize(m, (max(8, int(W_ / asp)), H_), interpolation=cv2.INTER_AREA); D = cv2.distanceTransform(np.pad(s, 1), cv2.DIST_L2, 5)[1:-1, 1:-1]; top = float(D.max()); D = cv2.resize(D, (W_, H_), interpolation=cv2.INTER_LINEAR) / max(top, 1e-6)
+    _, lab, st, ce = cv2.connectedComponentsWithStats(own); j = 1 + int(st[1:, 4].argmax()); asp = float(np.clip(w / h * .35, 1., 2.)); m = np.uint8(lab == j) if st[j, 4] * Q * Q > w * h * 1.6 else own; s = cv2.resize(m, (max(8, int(W_ / asp)), H_), interpolation=cv2.INTER_AREA); D = cv2.distanceTransform(np.pad(s, 1), cv2.DIST_L2, 5)[1:-1, 1:-1]; top = float(D.max()); D = cv2.resize(D, (W_, H_), interpolation=cv2.INTER_LINEAR) / max(top, 1e-6)
     yy, xx = np.mgrid[0:H_, 0:W_]; sx = np.sqrt((m * (xx - ce[j][0]) ** 2).sum() / m.sum()) + 1; sy = np.sqrt((m * (yy - ce[j][1]) ** 2).sum() / m.sum()) + 1; e = np.hypot((xx - ce[j][0]) / sx, (yy - ce[j][1]) / sy)
-    C = 2.1 * (1 - np.clip(D, 0, 1)) + 1.4 * np.minimum(e, 2.5) + 30 * np.clip(hard - .015, 0, 1) + (5. if big_ else 1.) * np.clip((hard - .015) / .025, 0, 1) + 9 * np.clip(wet - .03, 0, 1) + (own == 0) * .6
+    C = 2.8 * (1 - np.clip(D, 0, 1)) + 1.4 * np.minimum(e, 2.5) + 30 * np.clip(hard - .015, 0, 1) + (5. if big_ else 1.) * np.clip((hard - .015) / .025, 0, 1) + 9 * np.clip(wet - .03, 0, 1) + (own == 0) * .6
     gx = np.clip(((np.arange(NX) + .5) * CELL + x0 + w / 2) / Q, 0, W_ - 1); gy = np.clip(((np.arange(NY) + .5) * CELL) / Q, 0, H_ - 1); o = cv2.remap(C.astype(np.float32), *[a.astype(np.float32) for a in np.meshgrid(gx, gy)], cv2.INTER_LINEAR)
     return o
 def edge(w, h, x0):
     """the places where the picture's edge would cut the name, or nearly: bad while the camera stands, natural while the map goes by"""
-    X = (np.arange(NX) + .5) * CELL + x0 + w / 2; Y = (np.arange(NY) + .5) * CELL; cut = lambda a, b: ((X < w / 2 + a) | (X > 1920 - w / 2 - a))[None] | ((Y < h / 2 + b) | (Y > 1080 - h / 2 - b))[:, None]; return np.maximum(cut(26, 16) * 1., cut(110, 80) * .08).astype(np.float32)      # (and close to the edge is no good place either in a picture that stands)
+    X = (np.arange(NX) + .5) * CELL + x0 + w / 2; Y = (np.arange(NY) + .5) * CELL; cut = lambda a, b: ((X < w / 2 + a) | (X > 1920 - w / 2 - a))[None] | ((Y < h / 2 + b) | (Y > 1080 - h / 2 - b))[:, None]; return np.maximum(cut(26, 16) * 1., cut(110, 80) * RIM).astype(np.float32)      # (and close to the edge is no good place either in a picture that stands)
 ROOM = 1.6
+RIM = .3                                                                   # how bad it is, for a camera that stands, to be close to the picture's edge (NAZI GERMANY stood at the very top in March 1933)
 EASE = False                                                               # (clear() is a slide too: it took LITHUANIA 180 px over the map in 1927, note 285)
-AWAY = 4.                                                                  # how much it matters that a land goes without its name though there is room for it (note 177)
+AWAY = 18.                                                                 # how much it matters that a land goes without its name though there is room for it (note 177)
 SOFT = 14.                                                                # over how much of the camera's way a slide is spread (tenths of a look at 240 px/s)
 NEVER = 20000.                                                             # what it costs to fade out or in in the middle of the picture (note 285: “you fade the Russian Empire out as it's zooming in”): a name leaves at the picture's edge, with its land, or not at all
 BORN = 60.                                                                 # ... but for a land that is new that very day, or goes to another, while the camera stands
-SAME = 600.                                                                # what it costs that a land's new name does not stand where the old one stood (RUSSIAN EMPIRE, RUSSIA, March 1917)
-FRONT_ = 900.                                                              # ... and where a war's front takes the land from under the name
-ZOOM = 60.                                                                 # what a px over the land costs in a zoom: where no one place is good for the wide view and the near one the name is carried along with the picture, and does not vanish (190)
+SAME = 3000.                                                               # what it costs that a land's new name does not stand where the old one stood (RUSSIAN EMPIRE, RUSSIA, March 1917)
+FRONT_ = 4000.                                                             # ... and where a war's front takes the land from under the name
+ZOOM = 400.                                                                # what a px over the land costs in a zoom: where no one place is good for the wide view and the near one the name is carried along with the picture, and does not vanish (190)
 BUMP = 4.                                                                  # how much more it costs to lie over a caption, the date, a big town or his way, whether the camera moves or not
-NEAR = .5                                                                  # how much every step nearer the middle of its land counts, among places that are all good: over the whole stretch, wide view and near view together
-MILD = 1.6, .3                                                                 # how much it matters that a place is less near the middle than a good one
-OKAY = 2.1, 3.5                                                            # a place that costs no more than this is a good one (camera standing, camera moving)
-def calm(C, E, vel):
+SEEN = .8                                                                  # places no worse than this beside the best one look just as much in the middle: so the moments where a place looks wrong decide, not the length of those where it is a hair better (NAZI GERMANY against the Czech border for two seconds in 1938, note 286)
+NEAR = 4.                                                                  # how much every step nearer the middle of its land counts, among places that are all good: over the whole stretch, wide view and near view together
+MILD = 1.5, 1.                                                                 # how much it matters that a place is less near the middle than a good one
+OKAY = 2.1, 2.8                                                            # a place that costs no more than this is a good one (camera standing, camera moving)
+def need(own, sc):
+    """how much a land wants its name at each look, 0 to 1: all of it when most of the land is in the picture or it fills much of the picture; none when only a corner of it is seen (FRANCE stood in its northeast corner in March 1933, because only that corner was in the picture afterwards; note 286)"""
+    a = own.sum((1, 2)) / 255.; t = a / np.maximum(sc, 1e-9) ** 2; return np.maximum(np.clip((t / max(t.max(), 1e-9) - .3) / .3, 0, 1), np.clip((a / 5184. - .10) / .12, 0, 1))
+def calm(C, E, vel, nd=None):
     """what the places cost when it is asked whether the name shall stay: any good place is as good as another, or nearly. C[k, y, x]: what each costs, E: edge(), vel[k]: how fast the camera goes"""
-    v = np.clip((vel - 10) / 80, 0, 1)[:, None, None].astype(np.float32); ok = OKAY[0] + (OKAY[1] - OKAY[0]) * v; return (NEAR * np.minimum(C, 6.) + (1 - .5 * v) * ((MILD[0] + (MILD[1] - MILD[0]) * v) * np.clip(C - ok, 0, 5.6 - ok) + np.maximum(0, C - 5.6)) + (30. - 26. * v) * (E if np.ndim(E) == 3 else E[None]) + BUMP * np.clip(C - 7., 0, 30.)).astype(np.float32)
+    v = np.clip((vel - 10) / 80, 0, 1)[:, None, None].astype(np.float32); ok = OKAY[0] + (OKAY[1] - OKAY[0]) * v; best = np.minimum(C.min((1, 2), keepdims=True), 6.); nd = 1. if nd is None else (.2 + .8 * nd)[:, None, None].astype(np.float32); return (nd * NEAR * (.04 * np.minimum(C, 6.) + np.clip(C - best - SEEN, 0, 5.) ** 1.5) + (1 - .5 * v) * ((MILD[0] + (MILD[1] - MILD[0]) * v) * np.clip(C - ok, 0, 5.6 - ok) + np.maximum(0, C - 5.6)) + (30. - 26. * v) * (E if np.ndim(E) == 3 else E[None]) + BUMP * np.clip(C - 7., 0, 30.)).astype(np.float32)
 WETS = 60.                                                                 # what it costs at each look that more of a name lies off its own land than must be, whether the camera moves or not
 def offland(own, w, h, x0, sc):
     """how much of a name (of what one sees of it) lies off its own land at each place, beyond what can't be helped: UNITED STATES came in over Maine and Nova Scotia, and once in the open sea (notes 263, 274). own[k]: its land on the picture, 96 x 54. What can't be helped: where the whole of a small land is in the picture and its name is wider (PORTUGAL), so much of it is let hang over at that scale"""
@@ -198,7 +203,7 @@ def way(C, A, still, has, start, bx, away, F, Z):
         for u in range(H):
             for w in range(W):
                 j = u * W + w; ddx, ddy = w * 16 + 8. - ox, u * 16 + 8. - oy; gx = cx + (a * ddx + b * ddy) / q; gy = cy + (-b * ddx + a * ddy) / q; v = c0 + C[k, u, w]; f_ = f0
-                if k == 0 and start[0] > -1e8: v = C[k, u, w] + min(SAME, 8. * max(0., np.sqrt(((gx - start[0]) * a) ** 2 + ((gy - start[1]) * a) ** 2) - 11.4))
+                if k == 0 and start[0] > -1e8: v = C[k, u, w] + start[2] * min(SAME, 8. * max(0., np.sqrt(((gx - start[0]) * a) ** 2 + ((gy - start[1]) * a) ** 2) - 11.4))
                 elif k:
                     x = 960 + pa * (gx - px) - pb * (gy - py); y = 540 + pb * (gx - px) + pa * (gy - py)
                     if (x + bx[2] < 0 or x + bx[0] > 1920 or y + bx[3] < 0 or y + bx[1] > 1080) and e0 + C[k, u, w] < v: v = e0 + C[k, u, w]; f_ = g0      # (it comes in at the edge with its land)
@@ -217,7 +222,7 @@ def way(C, A, still, has, start, bx, away, F, Z):
         o[k] = i
         i = off[-i - 1, k] if i < 0 else frm[k, i]
     return o, P, m
-SIDE = [('france', 1180, 2502, 'FRANCE', 1080, 904, 1530, 610)]                     # (1940: left of this line above this height, so that it goes down past “Vichy” and not over it; until the last frame given no lower than the last height)
+SIDE = [('france', 1180, 2502, 'FRANCE', 1080, 904, 1530, 610), ('poland', 2185, 2185, 'NAZI GERMANY', 0, 0, 2236, 640)]                     # (1940: left of this line above this height, so that it goes down past “Vichy” and not over it; until the last frame given no lower than the last height)
 WAIT = []                                                                  # (clip, from, to, name, height, height)
 def clear(S, e, C, A, k_, vel):
     """the way made even can be drawn back over a town it had gone round (SOVIET UNION over “Niezhin”, 1928): there it is eased off again, softly, and only while the camera moves"""
@@ -377,12 +382,15 @@ def main(part, check=False):
         st = still[k0:k1].copy()
         for c_, f0, f1, n_, y0, y1 in WAIT:
             if co.NAMES[i][2] == n_ and c_ in S.clips: fr_ = S.fr[K[k0:k1]] - int(S.n0[S.clips.index(c_)]); st[(fr_ >= f1) & (fr_ < f1 + 75)] = np.minimum(st[(fr_ >= f1) & (fr_ < f1 + 75)], .02)
-        st = np.minimum(st, np.where((ch > .12) & (v[k0:k1] < 3) & (co.NAMES[i][2] != 'GERMANY'), DRIFT, 999.)); drift.setdefault(i, np.zeros(len(K)))[k0:k1] = np.clip(ch / .12, 0, 1) * 60; prev = next((D[j] for j in D if co.NAMES[j][1] == co.NAMES[i][0] and who[j] == who[i] and np.hypot(*(np.array(F0.N[j][3:5]) - np.array(F0.N[i][3:5]))) < 900 and D[j][1][max(0, k0 - 2)]), None); start = np.array(prev[0][max(0, k0 - 1)] if prev else (-1e9, -1e9), float)
-        room = own.sum((1, 2)) / 255. * 400 / (w * h); bx = np.array((x0, -h / 2, x0 + w, h / 2)); C_ = C; WET_ = offland(own, w, h, x0, sc[k0:k1]); C = calm(C, E[i], v[k0:k1]) + WETS * WET_ * (uniform_filter1d(np.float64(ch > .12), 9, mode='constant') < 1e-6)[:, None, None]      # (not where a front takes its land away: there it stays as long as it can)
-        p, P, val = way(round_(C), A[k0:k1], st, has, start, bx, AWAY * np.where(room > ROOM, 2.6 if F0.N[i][5] <= 19 else 5.5 if co.NAMES[i][2] in ('RUSSIAN EMPIRE', 'RUSSIA', 'SOVIET UNION', 'RED ARMY') else 4.4, 0.), fades(own, has, v[k0:k1], room, ch), zoomed[k0:k1])      # (a small country at the picture's side goes without its name sooner than have it hang over the sea)
+        st = np.minimum(st, np.where((ch > .12) & (v[k0:k1] < 3) & (co.NAMES[i][2] != 'GERMANY'), DRIFT, 999.)); drift.setdefault(i, np.zeros(len(K)))[k0:k1] = np.clip(ch / .12, 0, 1) * 60; prev = next((D[j] for j in D if co.NAMES[j][1] == co.NAMES[i][0] and who[j] == who[i] and np.hypot(*(np.array(F0.N[j][3:5]) - np.array(F0.N[i][3:5]))) < 900 and D[j][1][max(0, k0 - 2)]), None); start = np.array((*prev[0][max(0, k0 - 1)], 60. if len(F0.N[i]) > 7 else 1.) if prev else (-1e9, -1e9, 1.), float); before = next((j for j in D if prev and D[j] is prev), None)      # (NAZI GERMANY is GERMANY with a word more: that word never moves, note 241)
+        room = own.sum((1, 2)) / 255. * 400 / (w * h); bx = np.array((x0, -h / 2, x0 + w, h / 2)); C_ = C; WET_ = offland(own, w, h, x0, sc[k0:k1]); nd = need(own, sc[k0:k1]); C = calm(C, E[i], v[k0:k1], nd) + WETS * WET_ * (uniform_filter1d(np.float64(ch > .12), 9, mode='constant') < 1e-6)[:, None, None]      # (not where a front takes its land away: there it stays as long as it can)
+        p, P, val = way(round_(C), A[k0:k1], st, has, start, bx, AWAY * (.08 + .92 * nd) * np.where(room > ROOM, 2.6 if F0.N[i][5] <= 19 else 5.5 if co.NAMES[i][2] in ('RUSSIAN EMPIRE', 'RUSSIA', 'SOVIET UNION', 'RED ARMY') else 4.4, 0.), fades(own, has, v[k0:k1], room, ch), zoomed[k0:k1])      # (a small country at the picture's side goes without its name sooner than have it hang over the sea)
         if os.environ.get('DUMPWAY') == f'{co.NAMES[i][2]}|{co.NAMES[i][0][:4]}': np.savez('/dev/shm/dumpway.npz', C=C.astype(np.float16), ch=ch, st=st, k0=k0, K=K, p=p, g=P[np.arange(len(p)), np.maximum(p, 0)], A=A[k0:k1]); print('dumped', flush=True); return
         g = np.zeros((k1 - k0, 2)); on = p >= 0; g[on] = P[np.nonzero(on)[0], p[on]]; G_ = np.zeros((len(K), 2)); O_ = np.zeros(len(K), bool); G_[k0:k1] = g; O_[k0:k1] = on; iy, ix = inside(p); c = np.array([C_[k, iy[k], ix[k]] if on[k] else np.nan for k in range(k1 - k0)]); D[i] = (G_, O_)
         vl = np.maximum(vel, np.interp(np.arange(S.M), K, drift[i])); e = even(S, K, G_, O_, vl, V, bx); E_[i] = e if e is None or not EASE else clear(S, e, C_, A[k0:k1], K[k0:k1], vel)
+        if before is not None and E_[before] is not None and e is not None and e[1].any():      # (the same land under a new name: to the pixel where the old one stood, where it was given nearly that place)
+            m = int(np.argmax(e[1])); n = m + int(np.argmin(np.r_[e[1][m:], False])); d = E_[before][0][max(0, m - 1)] - e[0][m]
+            if np.hypot(*d) * S.sc[S.fr[m]] < 24: e[0][m:n] += d
         if E_[i] is not None and False:                                # (its coming in and going out at the picture's edge are drawn out in even(): not to where it would hang over the sea)
             g_, up = E_[i]; dg = g_ - V[:, 2:]; X, Y = 960 + V[:, 0] * dg[:, 0] - V[:, 1] * dg[:, 1], 540 + V[:, 1] * dg[:, 0] + V[:, 0] * dg[:, 1]; see = (np.minimum(X + bx[2], 1920) - np.maximum(X + bx[0], 0)) / w > .5; see &= (Y > 0) & (Y < 1080); bad = np.zeros(S.M, bool)
             for k in range(len(K)):

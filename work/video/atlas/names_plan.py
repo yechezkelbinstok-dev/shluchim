@@ -192,6 +192,11 @@ class Part:
                     for x in range(len(a['on'])):
                         for y in range(len(b['on'])):
                             if a['on'][x][3] and b['on'][y][2] and abs(a['on'][x][1] - b['on'][y][0]) <= 2 * STEP: w_ = np.arange(max(0, b['on'][y][0] - 240), min(s.N, a['on'][x][1] + 240)); m = int(w_[min(len(w_) - 1, int(np.searchsorted(s.date[w_], np.datetime64(b['d'][0], 'ms').astype(np.int64))))]); a['on'][x] = (*a['on'][x][:1], m + names.TURN // 2, a['on'][x][2], names.TURN); b['on'][y] = (m - names.TURN // 2, b['on'][y][1], names.TURN, b['on'][y][3]); print('one after the other:', a['name'].replace('\n', ' '), '->', b['name'].replace('\n', ' '), m)
+        # (a country that ends: its name is gone as its land takes the next one's colour, not after)
+        for q in V:
+            m = int(np.searchsorted(s.date, np.datetime64(q['d'][1], 'ms').astype(np.int64)))
+            for x, r in enumerate(q['on']):
+                if r[3] is True and 0 < m < s.N and m - 12 <= r[1] <= m + 150: q['on'][x] = (r[0], max(r[0] + 60, min(r[1], m + 18)), *r[2:]); print('ends', q['name'], q['d'][1], r[1], '->', q['on'][x][1])
         s.tell(I, side, up)
         os.makedirs(f'{A}/names_plan', exist_ok=True); json.dump(o, open(f'{A}/names_plan/part{s.part}.json', 'w'), ensure_ascii=False, indent=0); print('written', len(o['towns']), 'towns', len(o['lands']), 'countries')
 @njit(cache=True)
