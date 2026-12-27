@@ -2402,7 +2402,7 @@
   {
    "id": "buffalo-gurary-greenberg",
    "title": "Noson Gurary and Heschel Greenberg in Buffalo",
-   "title_he": "הרב נתן גורארי והרב העשל גרינברג בבאפלו",
+   "title_he": "הרב נתן גוראריה והרב העשל גרינברג בבאפלו",
    "kinds": [
     "head-v-shliach",
     "ouster",
@@ -2419,7 +2419,7 @@
    "start": "1972-10",
    "end": "1993",
    "about": "Gurary brought Greenberg to Buffalo as his first shliach, and they worked together at the Chabad House at UB for twenty years. Then they fell out, and Gurary kicked him off.",
-   "about_he": "גורארי הביא את גרינברג לבאפלו כשליח הראשון שלו, ועשרים שנה הם עבדו יחד בבית חב״ד באוניברסיטה. אחר כך הסתכסכו, וגורארי סילק אותו.",
+   "about_he": "גוראריה הביא את גרינברג לבאפלו כשליח הראשון שלו, ועשרים שנה הם עבדו יחד בבית חב״ד באוניברסיטה. אחר כך הסתכסכו, וגוראריה סילק אותו.",
    "status": "Greenberg opened his own place, the Jewish Discovery Center. At the kinus of 5753 they announced in front of everyone that he had to get out of the group picture, and didn't take it until he left.",
    "status_he": "גרינברג פתח מקום משלו, מרכז הגילוי היהודי. בכינוס השלוחים של תשנ״ג הכריזו לעיני כולם שעליו לצאת מהתמונה, ולא צילמו עד שיצא.",
    "sides": [
@@ -2658,6 +2658,109 @@
    "related": [
     "buffalo-gurary-greenberg"
    ]
+  },
+  {
+   "id": "florida-vaad",
+   "title": "Who runs Florida: Avrohom Korf and the shluchim's vaad",
+   "title_he": "מי מנהל את פלורידה: הרב אברהם קארף וועד השלוחים",
+   "kinds": [
+    "succession",
+    "head-v-shliach"
+   ],
+   "where": [
+    {
+     "place": "Miami, Florida",
+     "country": "US",
+     "lat": 25.7617,
+     "lon": -80.1918
+    }
+   ],
+   "start": "2019",
+   "end": "2023-02",
+   "about": "The shluchim of Florida voted in a vaad to run the state. Korf wrote to every shliach that he'd take its decisions as final, then wrote again that he would never give up his shlichus.",
+   "about_he": "שלוחי פלורידה בחרו ועד שינהל את המדינה. הרב קארף כתב לכל השלוחים שיקבל את החלטותיו כסופיות, ואז כתב שוב שלעולם לא יוותר על שליחותו.",
+   "status": "He named his son Benjy acting head shliach. In 5783 the shluchim voted again and replaced the vaad Korf had named.",
+   "status_he": "את בנו בנג׳י מינה לממלא מקום השליח הראשי. בתשפ״ג הצביעו השלוחים שוב והחליפו את הוועד שקארף מינה.",
+   "sides": [
+    {
+     "who": [
+      "Rabbi Avrohom Korf"
+     ],
+     "role": "Head shliach of Florida from 1960, director of Chabad of Florida",
+     "with": []
+    },
+    {
+     "who": [
+      "The Vaad Hashluchim of Florida"
+     ],
+     "role": "Shluchim elected by Florida's shluchim to oversee the state: first in 2019, again in 2023",
+     "with": []
+    }
+   ],
+   "others": [
+    "Rabbi Benjy Korf, Avrohom's son and director of the Lubavitch Educational Center in Miami, named acting head shliach; the 2023 election committee thanked him \"for his help and direction\""
+   ],
+   "story": [
+    {
+     "when": "2019",
+     "what": "The shluchim of Florida elect a vaad (\"Such an election was held 4 years ago,\" COLlive wrote in 2023).",
+     "src": [
+      "collive-2023"
+     ]
+    },
+    {
+     "when": "2020-02",
+     "what": "The vaad sends the shluchim a letter, unsigned: don't hire or work with anyone not tied to a Chabad house without the local shliach's consent. Shluchim ask who is on it.",
+     "src": [
+      "collive-2020"
+     ]
+    },
+    {
+     "when": "2020-02",
+     "what": "Korf mails every shliach a letter, dated Yud Shvat, naming seven: Sholom Ber Dubov (chairman), Yossie Biston, Zalman Bukiet, Yisroel Frankforter, Chaim Dovid Janowski, Zalman Levitin and Dov Schochet. They stand for him \"in all aspects of Shlichus in the state of Florida\"; he will \"defer all decisions to them and will accept their decisions as final.\" Placing new shluchim, contracts between shluchim and arbitration are theirs.",
+     "src": [
+      "collive-2020",
+      "chi-2020"
+     ]
+    },
+    {
+     "when": "2020-02",
+     "what": "The letter surprises many shluchim. Korf follows it with an email: \"I would never give up my Shlichus Chas Vesholom ... The vaad is here to help with the growth of shlichus in Florida.\"",
+     "src": [
+      "collive-2020",
+      "chi-2020"
+     ]
+    },
+    {
+     "when": "2023-02",
+     "what": "The shluchim vote again, in an election certified by a Canadian firm, and replace the group Korf named. The new vaad is to advise Avrohom Korf and his son Benjy, the acting head shliach.",
+     "src": [
+      "collive-2023"
+     ]
+    }
+   ],
+   "src": {
+    "collive-2020": {
+     "title": "Florida Head Shliach Clarifies Abdicating His Role",
+     "by": "COLlive",
+     "date": "2020-02-19",
+     "url": "https://collive.com/florida-head-shliach-clarifies-abdicating-his-role/"
+    },
+    "chi-2020": {
+     "title": "New Vaad Appointed To Help Oversee Chabad Activities In Florida",
+     "by": "CrownHeights.info",
+     "date": "2020-02",
+     "url": "https://crownheights.info/chabad-news/698295/new-vaad-appointed-to-help-oversee-chabad-activities-in-florida"
+    },
+    "collive-2023": {
+     "title": "Shluchim of Florida Democratically Elect New State Vaad",
+     "by": "COLlive",
+     "date": "2023-02-28",
+     "url": "https://collive.com/shluchim-of-florida-democratically-elect-new-state-vaad/"
+    }
+   },
+   "confidence": "medium",
+   "open": "What the vaad and Korf fought over after the letters, and why the 2023 vote replaced his seven, is not in print."
   }
  ],
  "people": [
@@ -2751,7 +2854,8 @@
     "117976"
    ],
    "label": "Rabbi Noson Gurary, the founder",
-   "label_he": "הרב נתן גורארי, המייסד"
+   "label_he": "הרב נתן גוראריה, המייסד",
+   "former": true
   },
   {
    "name": "Rabbi Heschel Greenberg",
@@ -2764,6 +2868,13 @@
    "centers": [
     "extra-us-williamsville-labkovski"
    ]
+  },
+  {
+   "name": "Rabbi Avrohom Korf",
+   "heads": [
+    "florida"
+   ],
+   "former": true
   }
  ],
  "names_he": {
@@ -2817,10 +2928,13 @@
   "Adelaide Hebrew Congregation": "הקהילה העברית של אדלייד",
   "Chabad UK": "חב״ד בריטניה",
   "Rabbi Shmuley Boteach": "הרב שמולי בוטח",
-  "Rabbi Noson Gurary": "הרב נתן גורארי",
+  "Rabbi Noson Gurary": "הרב נתן גוראריה",
   "Rabbi Heschel Greenberg": "הרב העשל גרינברג",
   "Lea Greenberg": "לאה גרינברג",
   "Rabbi Laizer Labkovski": "הרב לייזר לבקובסקי",
-  "Chani Labkovski": "חני לבקובסקי"
+  "Chani Labkovski": "חני לבקובסקי",
+  "Rabbi Avrohom Korf": "הרב אברהם קארף",
+  "The Vaad Hashluchim of Florida": "ועד השלוחים של פלורידה",
+  "Rabbi Benjy Korf": "הרב בנג׳י קארף"
  }
 }

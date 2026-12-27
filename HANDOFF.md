@@ -6558,3 +6558,22 @@ the owner's own IDF control map, like southern Lebanon and Syria: see "ISRAEL'S 
   Davie, Pembroke Pines and Weston among South Broward's houses); South Florida Sun Times 2022 ("at least 30").
 - Central Broward (Fort Lauderdale, Plantation, Sunrise) has no regional head in any source; left to the state.
 - Mordechai Andrusier (Chabad of Pembroke Pines) is Pinny Andrusier's younger brother, not his son.
+
+## ▶ Dec 27 (later still): former head shluchim on the cards, their politics under them (LIVE)
+
+- Owner: "maybe you should actually show former heads. But like proper former heads. Like let's say, for example,
+  Harrison [Herson] is a clear case. Like his father ran it for a long, long time ... And then you can optionally show
+  politics under him"; and "For head shluchim that passed away, we don't see their politics."
+- `scripts/former-heads.mjs` builds `web/data/former-heads.json` from the heads in data/shetach-history.json and
+  data/world-shetach-history.json: each shetach's heads before today's (36 in 33 shetachim), not a family, vaad or
+  hanholo, not one the history gives a role (Kramer), not Crown Heights. Names matched by last name and first name or
+  nickname (Moshe and Mendy Herson are two men). Run it again after either history changes.
+- The card: "Former head shliach: Moshe Herson, 5725–5785" under the head (Hebrew years as on the politics lines), more
+  than one on their own lines (Morocco). Politics people with `"former": true` in data/politics.json show under that
+  line, not under today's head: Noson Gurary (Upstate New York), Avrohom Korf (Florida). Today's head's politics now
+  sit right under him, above the former head and the flagship.
+- New thread `florida-vaad` (2019–2023): the shluchim's elected vaad; Korf's Yud Shvat 5780 letter deferring "all
+  decisions" to seven he named, then his email "I would never give up my Shlichus"; Benjy acting head; the 2023 vote
+  replacing Korf's seven. COLlive (2020, 2023) and CrownHeights.info (2020).
+- New Jersey: no fight of Moshe Herson's is in print; asked the owner what happened there.
+- Gurary is גוראריה in Hebrew everywhere in the politics data now (Chabadpedia's spelling).

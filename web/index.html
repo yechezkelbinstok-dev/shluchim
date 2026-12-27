@@ -587,6 +587,8 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
 /* politics (data/politics.json): a button under the head; open, each fight: who with and its years, what it was about,
    what came of it, a link to the whole story. Plain lines, as the rest of the card */
 #card .cc-pol { margin-top: 12px; pointer-events: auto; }
+#card .cc-former .yrs { white-space: nowrap; }
+#card .cc-former + .cc-pol { margin-top: 8px; margin-inline-start: 23px; } /* (a former head's politics, under his line) */
 #card .cc-pol > summary { display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px 5px 12px; border: 1px solid var(--panel-line); border-radius: 8px; background: var(--panel); color: var(--ink); font: 600 12.5px/1.3 var(--font-ui); cursor: pointer; list-style: none; }
 #card .cc-pol > summary::-webkit-details-marker { display: none; }
 #card .cc-pol > summary .n { color: var(--muted); font-weight: 500; font-variant-numeric: tabular-nums; }
@@ -969,6 +971,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
   try {
     [topo, centersGeo, shetachFile, cityFile, rollFile, chinuchFile, agesFile] = await Promise.all([get('data/geo.json'), get('data/centers.geojson'), get('data/shetachim.json'), get('data/cities.json').catch(() => []), get('data/roll-call.json').catch(() => ({ entries: [] })), get('data/chinuch.json').catch(() => ({ ids: [] })), get('data/head-ages.json').catch(() => ({ shetachim: {}, subs: {} }))]);
     get('data/politics.json').then((d) => { POL = d; }).catch(() => {}); // (politics, on the heads' cards: not waited for)
+    get('data/former-heads.json').then((d) => { FORMER = d; }).catch(() => {}); // (former heads, on the shetach cards: nor these)
   } catch (err) {
     $('#panel').classList.remove('collapsed');
     $('#load-error').hidden = false;
@@ -4699,6 +4702,10 @@ const nameCity = (name, city) => `${esc(name)}${city && !flatName(name).includes
   // against his. Each fight: those names and its years, what it was about, what came of it, and a link to the whole
   // story on the politics page. Loaded after the map; a card drawn before then has no button.
   let POL = null;
+  // former head shluchim (web/data/former-heads.json, by scripts/former-heads.mjs from the heads' history; owner, Dec 27:
+  // "maybe you should actually show former heads. But like proper former heads. Like ... his father ran it for a long,
+  // long time. So you showed who used to run it ... And then you can optionally show politics under him")
+  let FORMER = null;
   const polTitle = (n) => String(n).replace(/^(Rabbi|Reb|Rebbetzin|Dr\.|הרב|הרבנית|ר׳) /, '');
   const polName = (n) => polTitle(HE && POL.names_he && POL.names_he[n] ? POL.names_he[n] : n);
   // (years as on the growth and politics pages: Hebrew years unless switched off there; in Hebrew in letters, in English
@@ -4723,16 +4730,30 @@ const nameCity = (name, city) => `${esc(name)}${city && !flatName(name).includes
       return { t, vs };
     }).filter(Boolean).sort((a, b) => (parseInt(a.t.start, 10) || 9999) - (parseInt(b.t.start, 10) || 9999));
   }
-  function polBlock(key, ids) {
+  // (a former head's politics go under his own line on the card, "former" in data/politics.json; the rest under the head's)
+  function polBlock(key, ids, keep = (p) => !p.former, own = false) {
     if (!POL) return '';
-    const who = POL.people.filter((p) => (p[key] || []).some((x) => ids.includes(x))).map((p) => ({ p, rows: polFights(p) })).filter((x) => x.rows.length);
+    const who = POL.people.filter((p) => keep(p) && (p[key] || []).some((x) => ids.includes(x))).map((p) => ({ p, rows: polFights(p) })).filter((x) => x.rows.length);
     const n = who.reduce((a, x) => a + x.rows.length, 0);
     if (!n) return '';
     const row = ({ t, vs }) => `<div class="pol-e"><div class="pol-top"><b>${vs.map(polName).map(esc).join(', ')}</b><span class="pol-y">${esc(polYears(t))}</span></div>${
       `<p class="pol-a">${esc(HE ? t.about_he || t.about || '' : t.about || '')}</p>`}${(HE ? t.status_he : t.status) ? `<p class="pol-o">${esc(HE ? t.status_he : t.status)}</p>` : ''}${
       `<a class="pol-go" href="politics.html#${esc(t.id)}" target="_blank" rel="noopener">${HE ? 'לסיפור המלא' : 'The whole story'}</a>`}</div>`;
     return `<details class="cc-pol"><summary>${HE ? 'פוליטיקה' : 'Politics'}<span class="n">${n}</span></summary><div class="pol-list">${
-      who.map((x) => `${who.length > 1 || x.p.label ? `<p class="pol-who">${esc(x.p.label ? (HE ? x.p.label_he || x.p.label : x.p.label).replace(/^(Rabbi|הרב) /, '') : polName(x.p.name))}</p>` : ''}${x.rows.map(row).join('')}`).join('')}</div></details>`;
+      who.map((x) => `${who.length > 1 || (x.p.label && !own) ? `<p class="pol-who">${esc(x.p.label ? (HE ? x.p.label_he || x.p.label : x.p.label).replace(/^(Rabbi|הרב) /, '') : polName(x.p.name))}</p>` : ''}${x.rows.map(row).join('')}`).join('')}</div></details>`;
+  }
+  // "Former head shliach: Moshe Herson, 5725–5785" under the head (years as on the politics lines: Hebrew unless switched
+  // off), oldest first where there were more (Morocco); his politics under him
+  const polLast = (n) => polTitle(n).split(' ').pop().toLowerCase();
+  function formerHTML(s) {
+    const rows = FORMER && FORMER[s.id];
+    if (!rows || !rows.length) return '';
+    const yrs = (r) => { const a = polYear(r.from), b = polYear(r.to);
+      return a && b ? (a === b ? a : `${a}–${b}`) : a ? (HE ? `מ${a}` : `from ${a}`) : b ? (HE ? `עד ${b}` : `until ${b}`) : ''; };
+    const line = (r) => `${esc(HE ? r.he || r.name : r.name)}${yrs(r) ? `, <span class="yrs">${esc(yrs(r))}</span>` : ''}`;
+    const many = rows.length > 1, lbl = HE ? (many ? 'שלוחים ראשיים לשעבר' : 'שליח ראשי לשעבר') : (many ? 'Former head shluchim' : 'Former head shliach');
+    const pol = polBlock('heads', [s.id], (p) => p.former && rows.some((r) => polLast(r.name) === polLast(p.name)), true);
+    return `<div class="cc-flagrow cc-headrow cc-former">${HEAD_ICON}<span><span class="lbl">${lbl}:</span>${many ? `<br>${rows.map(line).join('<br>')}` : ` ${line(rows[0])}`}</span></div>${pol}`;
   }
   function shetachHTML(s, zoomBtn) {
     // (the page's capitals, which hold both languages: name, town and claimant in Hebrew too)
@@ -4763,7 +4784,7 @@ const nameCity = (name, city) => `${esc(name)}${city && !flatName(name).includes
         : s.headShliach && !s.vaad && s.vaadMembers && photosOn && VAAD_PHOTOS[s.id] ? vaadBlock(s, t, headHTML(s.headShliach), esc(s.headTitle || tr('Leadership')))
         : s.headShliach && !s.vaad && s.vaadMembers ? membersHTML(s, `${esc(s.headTitle || tr('Head shliach'))}: ${headHTML(s.headShliach)}`)
         : s.headShliach && HEADS_PHOTOS[s.id] && headsIn(s.headShliach).length > 1 ? headsLead(s, t)
-        : s.headShliach ? `${lead(esc(s.headTitle || tr('Head shliach')), s.headShliach, HEAD_PHOTO.has(s.id) ? s.id : '', headAge(s, enHeadOf(s)))}${s.vaad ? `<div style="margin-top:11px">${vaadHTML(s)}</div>` : ''}` : ''}</div>${capital}${polBlock('heads', [s.id])}
+        : s.headShliach ? `${lead(esc(s.headTitle || tr('Head shliach')), s.headShliach, HEAD_PHOTO.has(s.id) ? s.id : '', headAge(s, enHeadOf(s)))}${s.vaad ? `<div style="margin-top:11px">${vaadHTML(s)}</div>` : ''}` : ''}</div>${polBlock('heads', [s.id])}${formerHTML(s)}${capital}
       ${ccTiles(nC, nM, nS, nF)}</div>`; // (no "Zoom in" along its foot: owner, Nov 5, "Get rid of zoom in, takes up unnecessary space nobody needs it")
   }
 
