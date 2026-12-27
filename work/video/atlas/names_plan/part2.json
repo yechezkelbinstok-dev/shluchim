@@ -2119,9 +2119,15 @@ true
 "name": "SOVIET UNION",
 "on": [
 [
+-99,
+144,
+false,
+true
+],
+[
 162,
 918,
-false,
+true,
 false
 ],
 [
@@ -2227,7 +2233,7 @@ false
 "name": "SWEDEN",
 "on": [
 [
-222,
+210,
 786,
 false,
 false
