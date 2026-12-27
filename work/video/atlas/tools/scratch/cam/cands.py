@@ -1,5 +1,5 @@
 # cands.py PART CLIP F0 F1 FREF X0 X1 Y0 Y1 [N]: every place on the land (as seen at FREF, within the box) and what it costs over F0..F1; the cheapest N, with the worst moment (from dumpway.npz)
-import sys,numpy as np,pickle
+import warnings,sys,numpy as np,pickle; warnings.filterwarnings("ignore")
 z=np.load('/dev/shm/dumpway.npz'); fr,n0,cl,v=pickle.load(open(f'/dev/shm/frs{sys.argv[1]}.pkl','rb')); K,k0,A,C=z['K'],int(z['k0']),z['A'],z['C'].astype(np.float32); b=n0[cl.index(sys.argv[2])]
 f0,f1,F,x0,x1,y0,y1=map(int,sys.argv[3:10]); n=int(sys.argv[10]) if len(sys.argv)>10 else 12; k=int(np.searchsorted(fr[K],b+F))-k0; a_,b_,cx,cy=A[k]; q=a_*a_+b_*b_; R=[]
 ks=np.arange(max(0,int(np.searchsorted(fr[K],b+f0))-k0),min(len(A),int(np.searchsorted(fr[K],b+f1))-k0)); a=A[ks]
