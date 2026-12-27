@@ -24,8 +24,11 @@ def moving(F):
     for i, q in enumerate(co.NAMES):
         w = f'w{q[2]}|{q[0]}'.replace('\n', '~')
         if w in z.files:
-            W = z[w]; o[i] = np.stack([np.interp(f, fr, W[:, j]) for j in (0, 1)], 1); j = np.nonzero(z['c' + w[1:]][1:] & z['c' + w[1:]][:-1] & (np.hypot(*np.diff(W, axis=0).T) > 0))[0]
-            for m in j[np.hypot(*(W[j + 1] - W[j]).T) * F.sc[np.clip(fr[j] - a, 0, n - 1)] > 48] if len(j) else (): b = (f > fr[m]) & (f < fr[m + 1]); o[i][b] = np.where((f[b] - fr[m] < 3)[:, None], W[m], W[m + 1])      # (where it stands at another place at once, both out of the picture)
+            W = z[w].copy(); U = z['u' + w[1:]].astype(bool); d = np.diff(np.r_[0, U.astype(int), 0]); S = list(zip(np.nonzero(d == 1)[0], np.nonzero(d == -1)[0]))
+            for x, (p, r) in enumerate(S):                             # (a name that begins or ends stays where it stands for the frames in which it fades, before its first look and after its last)
+                g = S[x + 1][0] - r if x + 1 < len(S) else 40; e = r + min(20, (g + 1) // 2); W[r:e] = W[r - 1]; g = p - S[x - 1][1] if x else 40; e = p - min(20, g // 2); W[max(0, e):p] = W[p]
+            o[i] = np.stack([np.interp(f, fr, W[:, j]) for j in (0, 1)], 1); far = np.nonzero((np.hypot(*np.diff(W, axis=0).T) * F.sc[np.clip(fr[:-1] - a, 0, n - 1)] > np.where(U[1:] & U[:-1], 24, .5)))[0]
+            for m in far: b = (f > fr[m]) & (f < fr[m + 1]); o[i][b] = W[m] if U[m] and not U[m + 1] else W[m + 1] if U[m + 1] and not U[m] else np.where((f[b] - fr[m] < 3)[:, None], W[m], W[m + 1])      # (another place on its land: there at once, never on the way between the two; it shot across the picture in five frames where the plan held it up through the change, Oct 1800, July 1801, June 1843, Aug 1914)
     return o
 def whose(n, day): return n if day > '1918-10-30' and n in co.HABS else co.GROUP.get(n, n)      # (Austria-Hungary is one land only until it falls apart: HUNGARY stood in Austria, 1930 and 1933)
 class Land:
