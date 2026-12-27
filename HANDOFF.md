@@ -160,8 +160,10 @@ confusing".
   for the East End", Anash 2021); before, drawn round its houses, it cut the North Fork in two. The Conejo is Ventura
   County's Thousand Oaks, Simi Valley and Moorpark divisions with Agoura Hills, Calabasas, Hidden Hills and Westlake
   Village, cut to the Valley's shape (not Camarillo's house).
-- **Saudi Arabia**: two heads, as Australia (owner: "Make Saudi Arabia also like Australia with another shliach Mendel
-  Azimov"): `headShliach` "Peretz Garelik; Mendel Azimov" (Hebrew מענדל עזימוב), each on his own line on the card;
+- **Saudi Arabia**: two heads, disputed (owner: "Make Saudi Arabia also like Australia with another shliach Mendel
+  Azimov", then "You could do head shliach disputed for Saudi Arabia"): `headShliach` "Disputed — Peretz Garelik;
+  Mendel Azimov" (Hebrew "במחלוקת — פרץ גרליק; מענדל עזימוב"), the card "Head shliach (disputed)" with each on his own
+  line, the map label "*Disputed* — Peretz Garelik; Mendel Azimov", the growth map's role "Head shliach (disputed)";
   no photo of Rabbi Azimov yet, so his initials in a circle the size of Rabbi Garelik's photo (`'#ini'` in
   HEADS_PHOTOS). The growth map's history has him `with` Garelik. The owner's background (Chitrik sent one, Duchman the
   other; Herzog an Israeli mushroom) is not for the cards ("no need to include"); Herzog stays out (Nov 19).

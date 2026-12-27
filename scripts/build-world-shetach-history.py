@@ -186,7 +186,9 @@ v = heads['victoria'][-1]
 v.update({'head': 'Chaim Tzvi Groner', 'he': 'חיים צבי גרונר', 'with': [{'name': 'Yosel Gutnick', 'he': 'יוסל גוטניק', 'role': 'Head shliach', 'roleHe': 'שליח ראשי'}]})
 # Saudi Arabia: two, as Australia (owner, Dec 27: "Make Saudi Arabia also like Australia with another shliach Mendel Azimov")
 sa = heads['saudi-arabia'][-1]
-sa.update({'with': [{'name': 'Mendel Azimov', 'he': 'מענדל עזימוב', 'role': 'Head shliach', 'roleHe': 'שליח ראשי'}]})
+# disputed between the two (owner, Dec 27: "You could do head shliach disputed for Saudi Arabia")
+sa.update({'with': [{'name': 'Mendel Azimov', 'he': 'מענדל עזימוב', 'role': 'Head shliach', 'roleHe': 'שליח ראשי'}],
+           'role': 'Head shliach (disputed)', 'roleHe': 'שליח ראשי (במחלוקת)'})
 u = heads['ukraine'][0]
 u.update({'head': 'No centralized leadership', 'he': 'אין הנהגה מרכזית', 'group': [], 'role': 'No centralized leadership', 'roleHe': 'אין הנהגה מרכזית'})
 i = heads['india'][0]
