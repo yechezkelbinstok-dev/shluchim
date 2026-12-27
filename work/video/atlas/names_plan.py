@@ -72,9 +72,9 @@ class Part:
         for i, q in enumerate(F.N):
             d0, d1, txt, x, y, sz, ls = q[:7]; al = q[7] if len(q) > 7 else 'c'; mv = [G.mv.get(i) for G in s.F]
             if any(v is not None for v in mv): at = np.array([mv[ci][f - s.n0[ci]] if mv[ci] is not None else (x, y) for ci, f in zip(s.ci, s.fr)]); x, y = at[:, 0], at[:, 1]      # (an army's name, which drifts with its land: warnames.py)
-            X, Y = s.scr(x, y); L = txt.split('\n'); w = max(F.w(v, 'm', sz, ls) for v in L); h = sz * 1.35 * len(L) - sz * .2; ok = (s.day >= d0) & (s.day < d1) & s.room(q); x0 = {'l': 0, 'c': -w / 2, 'r': -w}[al] if len(al) == 1 else F.w(al, 'm', sz, ls) / 2 - w
-            cut = np.zeros(s.M, bool)
-            if s.ways_ is not None and (k_ := f'u{txt}|{d0}'.replace('\n', '~')) in s.ways_.files: ok &= s.ways_[k_]; cut = s.ways_['c' + k_[1:]] if 'c' + k_[1:] in s.ways_.files else cut; ok &= ~cut      # (landways.py: only where its land has room for it)
+            X, Y = s.scr(x, y); L = co.lines(txt); w = max(F.w(v, 'm', sz, ls) for v in L); h = sz * 1.35 * len(L) - sz * .2; ok = (s.day >= d0) & (s.day < d1) & s.room(q); x0 = {'l': 0, 'c': -w / 2, 'r': -w}[al] if len(al) == 1 else F.w(al, 'm', sz, ls) / 2 - w
+            cut = np.zeros(s.M, bool); fast = False
+            if s.ways_ is not None and (k_ := f'u{txt}|{d0}'.replace('\n', '~')) in s.ways_.files: fast = True; ok &= s.ways_[k_]; cut = s.ways_['c' + k_[1:]] if 'c' + k_[1:] in s.ways_.files else cut; ok &= ~cut      # (landways.py: only where its land has room for it)
             on = (X + x0 + w > -300) & (X + x0 < 2220) & (Y > -h - 200) & (Y < 1280 + h)
             if i >= co.FIRST_AGAIN:                                     # (the same name once more: only from when the first has left the picture, for six seconds or more, until this one has left it; the first waits for that)
                 inn = lambda X, Y, x0, w, h: (X + x0 + w > 0) & (X + x0 < 1920) & (Y + h / 2 > 0) & (Y - h / 2 < 1080); o = [k for k in s.items if k['land'] and k['name'] == txt and k['i'] < co.FIRST_AGAIN]; own = np.zeros(s.M, bool); me = inn(X, Y, x0, w, h) & ok; m = 0
@@ -89,7 +89,7 @@ class Part:
                 ok = use
                 for k in o: k['ok'] = k['ok'] & ~use
             if not (on & ok).any(): continue
-            s.items.append(dict(name=txt, i=i, X=X, Y=Y, ok=ok, on=on, cut=cut, here=np.zeros(s.M, bool), stop=False, kd=np.zeros(s.M, int), bi=np.zeros(s.M, int), near=0., land=True, B=np.array([[[x0, -h / 2, x0 + w, h / 2]]]), r=np.zeros(s.M), w=np.full(s.M, max(WORTH['land'] * (1.2 if sz >= 26 else 1.), 160. * PER / max(4 * PER, (on & ok).sum()) if txt in SIDES else 0)), pr=(1, -sz, 0, 0, txt)))
+            s.items.append(dict(name=txt, i=i, X=X, Y=Y, ok=ok, on=on, cut=cut, fast=fast, here=np.zeros(s.M, bool), stop=False, kd=np.zeros(s.M, int), bi=np.zeros(s.M, int), near=0., land=True, B=np.array([[[x0, -h / 2, x0 + w, h / 2]]]), r=np.zeros(s.M), w=np.full(s.M, max(WORTH['land'] * (1.2 if sz >= 26 else 1.), 160. * PER / max(4 * PER, (on & ok).sum()) if txt in SIDES else 0)), pr=(1, -sz, 0, 0, txt)))
     def ways(s):
         """the lines on the picture at each look, as points a few px apart, and where they run through a town's name on each of its sides"""
         import hashlib, pickle; h = hashlib.md5(b''.join([s.sc.tobytes(), s.ck.tobytes(), s.date.tobytes(), *[q['name'].encode() + q['X'].tobytes() + q['B'].tobytes() + q['bi'].tobytes() + q['ok'].tobytes() for q in s.items]])).hexdigest(); d = f'{film.at.D}/names_cache'; os.makedirs(d, exist_ok=True); cf = f'{d}/part{s.part}.pkl'
@@ -143,7 +143,7 @@ class Part:
             m = np.arange(s.M); k = np.searchsorted(g, m); a = g[np.clip(k - 1, 0, len(g) - 1)]; b = g[np.clip(k, 0, len(g) - 1)]; near = lambda o: (np.abs(m - o) <= 20) & (np.abs(T - T[o]) < 183); s.w[j] = np.where(s.ok[j], s.w[j], 400. if I[j]['name'] in SIDES[:5] else np.where(near(a) | near(b), 1.5, 12.))
             if I[j].get('cut') is not None: s.w[j] = np.where(I[j]['cut'], 9000., s.w[j])      # (a country's name goes over to another place there: never while one sees it)
         def rv(n): v = np.array(s.rv.get(n, [0.] * 8), np.float32); return .15 * (v - v.min())                      # (it helps to choose the side, no more: a name is never taken off for a river)
-        s.cuts = np.stack([q['cut'] if q.get('cut') is not None else np.zeros(s.M, bool) for q in I])
+        s.fast = np.array([bool(q.get('fast')) for q in I]); s.cuts = np.stack([q['cut'] if q.get('cut') is not None else np.zeros(s.M, bool) for q in I])
         s.ln = np.zeros((n, 8, s.M), np.float32)
         for j, q in enumerate(I): s.ln[j, :s.ns[j]] = q['ln'] * (.35 if q['stop'] else .8) + q['tl'] * .5 + rv(q['name'])[:s.ns[j], None]
         for j, q in enumerate(I):
@@ -160,7 +160,7 @@ class Part:
         w = int(PER * 1.2); av = lambda v: np.stack([np.convolve(np.pad(np.abs(v), (0, w)), np.ones(w) / w, 'full')[w - 1:w - 1 + s.M], np.convolve(np.abs(v), np.ones(w) / w, 'full')[:s.M]]); z, p = av(s.zoom), av(s.pan); u = np.clip((z - .05) / .20, 0, 1); v = np.clip((p - 30) / 150, 0, 1); s.cost = (STILL + (MOVE - STILL) * v) * (1 - u) + ZOOM * u; s.cost[0, 0] = 0; s.cost[1, -1] = 0
         return I
     def go(s, side, choose=False, up=None, i0=0, i1=None):
-        n = len(side); up = np.zeros((n, s.M), np.bool_) if up is None else up; sc = np.zeros(n); lay(s.X, s.Y, s.on, s.ok, s.bi, s.r, s.w, s.here, s.land, s.near, s.stop, s.B, s.ns, s.ln, s.title, s.cap, s.sc[s.fr], np.hypot(s.pan, np.abs(s.zoom) * 500), s.cost, s.ev, side, up, sc, s.want, choose, i0, n if i1 is None else i1, s.cuts); return up, sc
+        n = len(side); up = np.zeros((n, s.M), np.bool_) if up is None else up; sc = np.zeros(n); lay(s.X, s.Y, s.on, s.ok, s.bi, s.r, s.w, s.here, s.land, s.near, s.stop, s.B, s.ns, s.ln, s.title, s.cap, s.sc[s.fr], np.hypot(s.pan, np.abs(s.zoom) * 500), s.cost, s.ev, side, up, sc, s.want, choose, i0, n if i1 is None else i1, s.cuts, s.fast); return up, sc
     def tell(s, I, side, up):
         """every coming and going one can see, by how the camera goes just then, and names left off"""
         L = []; c0 = s.cost
@@ -180,7 +180,7 @@ class Part:
             d = np.diff(np.r_[0, up[j].astype(int), 0]); R = []
             for a, b in zip(np.nonzero(d == 1)[0], np.nonzero(d == -1)[0]):
                 if not (s.on[j, a:b]).any(): continue
-                R.append((int(fr[a]) if a else -99, int(fr[b]) if b < s.M else s.N + 99, bool(a), bool(b < s.M)))
+                sees = lambda m: (lambda x, y, z: x + z[0] < 1920 - (z[2] - z[0]) * .12 and x + z[2] > (z[2] - z[0]) * .12 and y + z[1] < 1080 - (z[3] - z[1]) * .12 and y + z[3] > (z[3] - z[1]) * .12)(q['X'][m], q['Y'][m], q['B'][q['bi'][m], side[j]]); R.append((int(fr[a]) if a else -99, int(fr[b]) if b < s.M else s.N + 99, bool(a) and bool(sees(a)), bool(b < s.M) and bool(sees(b))))      # (what is out of the picture then comes and goes at full strength: it had faded over its last second in the picture; note 285)
             if not R: continue
             if q['land']: o['lands'][str(q['i'])] = {'name': q['name'], 'on': R, 'd': [str(v)[:10] for v in s.F[0].N[q['i']][:2]]}
             else: k = q['kd']; c = np.r_[0, np.nonzero(np.diff(k))[0] + 1]; ci = int(s.ci[np.nonzero(up[j] & s.on[j])[0][0]]); o['towns'][q['name']] = {'side': int(side[j]), 'stop': q['stop'], 'at': [float(v) for v in q['at_'][ci]], 'size': [(int(fr[m]) if m else 0, LOOKS[k[m]]) for m in c], 'on': R}
@@ -238,7 +238,7 @@ def walk(rew, cin, cout, off, cut):
         e = fl[k]; o[e:k] = True; k = fa[e - 1] if e > 0 else -1
     return v, o
 @njit(cache=True)
-def lay(X, Y, on, ok, bi, r, w, here, land, near, stop, B, ns, ln, title, cap, sc, vel, cost, ev, side, up, score, want, choose, i0, i1, cuts):
+def lay(X, Y, on, ok, bi, r, w, here, land, near, stop, B, ns, ln, title, cap, sc, vel, cost, ev, side, up, score, want, choose, i0, i1, cuts, fast):
     """the names one after the other, each round those that stand already"""
     n, M = X.shape; rew = np.zeros(M); cin = np.zeros(M); cout = np.zeros(M); p = np.zeros(4); q = np.zeros(4); T = np.zeros((2, M)); PER = 10.
     # (how much comes and goes at each look already: names should not all come at once)
@@ -271,6 +271,7 @@ def lay(X, Y, on, ok, bi, r, w, here, land, near, stop, B, ns, ln, title, cap, s
                 v = min(1., vel[m] / 90.); u = w[i, m]
                 if here[i, m]: u = 9.
                 if not ok[i, m]: rew[m] = -w[i, m]; continue
+                if fast[i]: rew[m] = 60.; continue                    # (a country's name whose way is planned, landways.py: it is up for as long as that says; what is in its way there makes room for it)
                 if whole: 
                     x = u * (1 - ln[i, e, m])
                     if near[i, m] > 0 and sc[m] < near[i, m] and not here[i, m]: x = -.3 if sc[m] > near[i, m] * .55 else -.8

@@ -27,7 +27,7 @@ class Land:
 def main(check=False):
     exec(os.environ.get('TRY', ''), vars(lw))
     import time, part3 as p3, owners as ow, multiprocessing as mp; t0 = time.time(); P = p3.Part3(); s = S_(); s.fr = np.arange(0, P.n, STEP); M = len(s.fr); cam = np.array([P.cam[f] for f in s.fr], float); sc = cam[:, 2]; K = np.arange(0, M, EACH); G = Land(P)
-    zm = np.r_[0, np.abs(np.diff(np.log(sc)))] * 10; pn = np.r_[0, np.hypot(np.diff(cam[:, 0]), np.diff(cam[:, 1])) * sc[1:]] * 10; vel = np.hypot(pn, zm * 500)
+    zm = np.r_[0, np.abs(np.diff(np.log(sc)))] * 10; pn = np.r_[0, np.hypot(np.diff(cam[:, 0]), np.diff(cam[:, 1])) * sc[1:]] * 10; vel = np.hypot(pn, zm * 500); s.zoom = zm; s.zoom = zm
     I = {}                                                             # (country, words) -> how large its land lets the name be, on each day the map changes
     for o, L in P.lab.items():
         for t, x, y, room, w1, h1, st in L: q = I.setdefault((o, t), dict(room={}, w1=w1, h1=h1)); q['room'].update({i: room for i in st})
@@ -80,7 +80,7 @@ def main(check=False):
                     if e - a < (5 if what[:9] != 'not named' else 10): continue
                     bad += (e - a) * (what[:9] != 'not named'); j = a + int(np.argmax(V[a:e, 1] - V[a:e, 2] if 'best' in what else V[a:e, 3])); print(f'{k[1]:24s}'.replace('\n', ' '), f'{what:30s} {s.fr[K[a]]:6d} {(e - a) * .3:5.1f} s  worst {s.fr[K[j]]}  out {V[j, 3]:.2f} sea {V[j, 4]:.2f} cost {V[j, 1]:.1f} best {V[j, 2]:.1f}')
         print('names on the picture', round(tot * .3), 's, at fault', round(bad * .3), 's'); return
-    A = np.stack([sc[K], 0 * sc[K], cam[K, 0], cam[K, 1]], 1).copy(); v = np.array([vel[max(0, m - EACH):m + 1].max() for m in K]); u = np.clip((v - 8) / 50, 0, 1); still = lw.PULL + (lw.STILL - lw.PULL) * (1 - u); put = {}; o_ = dict(n=np.array(P.n), fr=s.fr); rep = []
+    A = np.stack([sc[K], 0 * sc[K], cam[K, 0], cam[K, 1]], 1).copy(); v = np.array([vel[max(0, m - EACH):m + 1].max() for m in K]); u = np.clip((v - 8) / 50, 0, 1); still, zoomed = lw.prices(s, K, v, u); put = {}; o_ = dict(n=np.array(P.n), fr=s.fr); rep = []
     tm = {k: sum(k in r for r in R) for k in I}
     for k in sorted(I, key=lambda k: -tm[k] * (3 if k[0] in ('USA', 'SUN', 'RUS', 'ISR') else 1.5 if k[0] in BIG else 1)):
         ks = [j for j in range(len(K)) if k in R[j]]
@@ -90,7 +90,7 @@ def main(check=False):
         for j in ks:
             for b in put.get(j, ()): lw.block(C[j - k0], *b, wh[j - k0, 0] + 18, wh[j - k0, 1] + 10, 0, 14.)
         E = np.stack([lw.edge(a, b, -a / 2) if a else np.zeros((lw.NY, lw.NX), np.float32) for a, b in wh]); m_ = wh.max(0); C = lw.calm(C, E, v[k0:k1]) + (lw.WETS if k[0] in BIG + ('USA', 'SUN', 'RUS') else 0.) * lw.offland(own_, wh[:, 0], wh[:, 1], -wh[:, 0] / 2, sc[K[k0:k1]]); C[~has] = 60.; wm = np.stack([np.interp(np.arange(M), K[k0:k1][has], wh[has][:, j]) for j in (0, 1)]); bx = np.stack([-wm[0] / 2, -wm[1] / 2, wm[0] / 2, wm[1] / 2])
-        p, W, _ = lw.way(C, A[k0:k1], still[k0:k1].copy(), has, np.array((-1e9, -1e9)), np.array((-m_[0] / 2, -m_[1] / 2, m_[0] / 2, m_[1] / 2)), np.where(room[k0:k1] > lw.ROOM, 4.6, 0.), np.r_[lw.FADES, lw.PULL + .3]); on = p >= 0
+        p, W, _ = lw.way(lw.round_(C), A[k0:k1], still[k0:k1].copy(), has, np.array((-1e9, -1e9)), np.array((-m_[0] / 2, -m_[1] / 2, m_[0] / 2, m_[1] / 2)), np.where(room[k0:k1] > lw.ROOM, 4.6, 0.), lw.fades(own_, has, v[k0:k1], room[k0:k1], np.zeros(k1 - k0)), zoomed[k0:k1]); on = p >= 0
         for a, b in spans(on):
             if b - a < 12 and a + k0 > 0 and b + k0 < len(K): on[a:b] = False      # (no name up for less than four seconds)
         if not on.any(): continue

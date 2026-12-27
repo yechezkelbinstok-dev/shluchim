@@ -1,7 +1,7 @@
 # unsaid.py PART LOOKS.pkl WAYS.npz... [plan]: every stretch of 4 s or more in which a country has room for its name and does not have it (from the looks that landways.py keeps with LOOKS=FILE)
 import sys, os, pickle, json; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)) + '/../..'); import numpy as np, landways as lw, countries as co
 part = int(sys.argv[1]); R = pickle.load(open(sys.argv[2], 'rb')); CAM, NN, WW = pickle.load(open(f'/dev/shm/cams{part}.pkl', 'rb')); J = json.load(open(f'{lw.HERE}/names_plan/part{part}.json')) if 'plan' in sys.argv else None; best = {}
-for i in {i for r in R for i in r}: h = NN[i][5] * 1.35 * len(co.NAMES[i][2].split('\n')) - NN[i][5] * .2; E = lw.edge(WW[i], h, -WW[i] / 2); best[i] = np.array([(r[i][0] + 30 * E).min() if i in r else 99. for r in R]), np.array([r[i][1].sum() / 255. * 400 / (WW[i] * h) if i in r else 0. for r in R])
+for i in {i for r in R for i in r}: h = NN[i][5] * 1.35 * len(co.lines(co.NAMES[i][2])) - NN[i][5] * .2; E = lw.edge(WW[i], h, -WW[i] / 2); best[i] = np.array([(r[i][0] + 30 * E).min() if i in r else 99. for r in R]), np.array([r[i][1].sum() / 255. * 400 / (WW[i] * h) if i in r else 0. for r in R])
 for f in [v for v in sys.argv[3:] if v != 'plan']:
     z = np.load(f); fr = z['fr']; n0 = z['n0']; C = [str(c) for c in z['clips']]; T = 0; L = []
     for i, (b, room) in best.items():

@@ -555,10 +555,11 @@ class Film:
                 if a < .99: c.restore()
             # the names (names_plan.py): each in its one spot, on its one side, for the whole part; it comes and goes slowly, and only where the plan says
             import names; show = lambda R: next(((q, k, (ease((f - a) / (names.FADE if sa is True else sa)) if sa else 1) * (ease((b - f) / (names.FADE if sb is True else sb)) if sb else 1)) for a, b, q, k, sa, sb in R if a <= f < b), None)
+            und = [(56., 46., 72. + max(width(s.DS[f][0], 'h', 64), width(s.DS[f][1], 'r', 30)), 164., 1.)]; q_ = s.caps(cap)[1] if cap else []; und += [(W / 2 - width(l, 'm', 42) / 2 - 10, H - 64 - (len(q_) - 1 - j) * 56 - 40, W / 2 + width(l, 'm', 42) / 2 + 10, H - 64 - (len(q_) - 1 - j) * 56 + 15, ease((f - cap['f0']) / 30) * ease((cap['f1'] - f) / 30)) for j, l in enumerate(q_)]; c.saveLayer(None, None)
             for i, R in s.PC.items():                                   # the countries: one place each
                 r = show(R)
                 if not r or r[2] < .01: continue
-                t, x, y, sz, ls = s.N[i][2:7]; x, y = s.mv[i][f] if i in s.mv else (x, y); X0, Y0 = scr((x, y)); q = t.split('\n'); w = max(s.w(v, 'm', sz, ls) for v in q); al = s.N[i][7] if len(s.N[i]) > 7 else 'c'
+                t, x, y, sz, ls = s.N[i][2:7]; x, y = s.mv[i][f] if i in s.mv else (x, y); X0, Y0 = scr((x, y)); q = co.lines(t); w = max(s.w(v, 'm', sz, ls) for v in q); al = s.N[i][7] if len(s.N[i]) > 7 else 'c'
                 if len(al) > 1:                                         # (a name that only gains a word: the word it had stays where it was, never fading, and the new one comes before it; note 241)
                     v = t[:-len(al)]; o_ = next((show(q_) for j, q_ in s.PC.items() if j != i and s.N[j][2] == al), None); wv, wa = s.w(v, 'm', sz, ls), s.w(al, 'm', sz, ls)
                     if -wv - wa < X0 < W + wv and -90 < Y0 < H + 90: s.inked(c, f, 'GERMANY', v, X0 + wa / 2 - w / 2 - wa / 2, Y0 + sz * .36, sz, r[2], ls); s.inked(c, f, 'GERMANY', al, X0, Y0 + sz * .36, sz, 1. if o_ and o_[2] > 0 else r[2], ls)
@@ -567,6 +568,7 @@ class Film:
                 X0 += {'l': w / 2, 'c': 0, 'r': -w / 2}[al]
                 if not (-w / 2 - 40 < X0 < W + w / 2 + 40 and -90 < Y0 < H + 90): continue
                 [s.inked(c, f, t, v, X0, Y0 + (j - (len(q) - 1) / 2) * sz * 1.35 + sz * .36, sz, r[2], ls) for j, v in enumerate(q)]   # (the T'chum is no country: its own colour)
+            [c.drawRect(skia.Rect.MakeLTRB(*b[:4]), skia.Paint(AntiAlias=True, Color=skia.ColorSetARGB(int(255 * b[4]), 0, 0, 0), BlendMode=skia.BlendMode.kDstOut, MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 7.))) for b in und if b[4] > .01]; c.restore()      # (a country's name that goes by under the date or a caption goes under it: the letters of the two never lie in each other)
             for i, R in s.P.items():
                 r = show(R)
                 if not r or r[2] < .01: continue
