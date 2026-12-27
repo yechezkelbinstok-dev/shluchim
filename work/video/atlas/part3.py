@@ -53,9 +53,9 @@ class Part3:
     def script(s):
         s.date('1947-06-16')
         s.scene('2 America, the yeshivas of 1940-45'); s.stay(.8); s.go('crown', 4)
-        tt = s.tag('Tomchei Tmimim', TT, 'l', .4); s.pick['tt'] = s.f + 24; s.cap('The Frierdiker Rebbe has founded Tomchei Tmimim in New York', 5, .5); s.stay(5.2)
+        tt = s.tag('Tomchei Tmimim', TT, 'l', .4); s.pick['tt'] = s.f + 24; s.cap('The Frierdiker Rebbe founds Tomchei Tmimim in New York', 5, .5); s.stay(5.2)
         s.off(tt, .5); s.date('1947-06-16'); s.go('us', 3.6); 
-        s.cap('He has also founded yeshivos in more cities across America and Canada', 9.5, .2); C = [('Montreal', (-73.6431, 45.4927), 'r'), ('Pittsburgh', (-79.9278, 40.4322), 'l'), ('Newark', (-74.21, 40.72), 'l'), ('Worcester', (-71.824, 42.2718), 'ul'), ('Buffalo', (-78.8536, 42.905), 'l'), ('Rochester', (-77.602, 43.172), 'u'), ('Boston', (-71.11, 42.35), 'r'), ('Philadelphia', (-75.165, 39.96), 'l'), ('New Haven', (-73.008, 41.2996), 'ul'), ('Bridgeport', (-73.19, 41.18), 'dr'), ('Chicago', (-87.7, 41.88), 'l'), ('Springfield', (-72.54, 42.06), 'l'), ('Providence', (-71.41, 41.83), 'r')]
+        s.cap('He founds yeshivos in more cities across America and Canada', 9.5, .2); C = [('Montreal', (-73.6431, 45.4927), 'r'), ('Pittsburgh', (-79.9278, 40.4322), 'l'), ('Newark', (-74.21, 40.72), 'l'), ('Worcester', (-71.824, 42.2718), 'ul'), ('Buffalo', (-78.8536, 42.905), 'l'), ('Rochester', (-77.602, 43.172), 'u'), ('Boston', (-71.11, 42.35), 'r'), ('Philadelphia', (-75.165, 39.96), 'l'), ('New Haven', (-73.008, 41.2996), 'ul'), ('Bridgeport', (-73.19, 41.18), 'dr'), ('Chicago', (-87.7, 41.88), 'l'), ('Springfield', (-72.54, 42.06), 'l'), ('Providence', (-71.41, 41.83), 'r')]
         s.early = []; us = []
         for n, ll, sd in C: s.stay(.15); us.append(s.tag(n, ll, sd, 0)); s.early.append((*ll, s.f)); s.stay(.6)
         s.stay(2.4); s.off(us, 1.0)
