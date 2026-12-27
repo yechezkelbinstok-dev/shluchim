@@ -118,7 +118,7 @@ class Land:
                 own = own0 = s.fill([p for n, g in st if (whose(n, day) == who[i] or t_ == 'RUSSIA' and whose(n, day) == 'Soviet' if who[i] else 'Germany' in n) for p in g if s.home(p, i)], M) & dry      # (Germany in its zones, 1945 to 1947)
                 if red is not None and who[i] == 'Soviet': own = own | red & dry
                 if war is not None:
-                    me = HELD.get(t_); a = np.isin(war, [0, 1] if who[i] == 'Soviet' else [0, s.id.get('Old', 0), s.id.get('Galicia', 0)] if who[i] == 'Russian Empire' else [0]); own = np.uint8(war == s.id[me]) & dry if me in s.id else own & np.uint8(a)
+                    me = HELD.get(t_); a = np.isin(war, [0, 1] if who[i] == 'Soviet' else [0, s.id.get('Old', 0), s.id.get('Strip', 0)] if who[i] == 'Russian Empire' else [0]); own = np.uint8(war == s.id[me]) & dry if me in s.id else own & np.uint8(a)
                 else:
                     for q, over in fr:
                         if over == who[i] or (isinstance(over, tuple) and who[i] == 'France' and who[i] in over) or (not isinstance(over, tuple) and co.GROUP.get(over, over) == who[i]): own = own & (1 - q)      # (1940: the front is over four countries at once; FRANCE stands on what is still free, the small ones keep their names where they are)

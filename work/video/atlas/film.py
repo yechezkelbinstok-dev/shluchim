@@ -179,10 +179,16 @@ class Film:
         s.N = [(a, b, t, *pc.ll2(lo, la, area), sz, ls, *w) for a, b, t, lo, la, sz, ls, *w in co.NAMES]; import warnames, landways; s.mv = {**landways.moving(s), **warnames.moving(s)}      # (mv: the armies' names of the Civil War, which drift with their land)
         s.vis2 = [(g['fa'], g['fb'], *P) for o in s.C.get('others') or [] for g in o['segs'] if g['fb'] > g['fa'] for P in (g['pts'][0], g['pts'][-1])]
         f_ = f'{at.D}/{area}/tchum.pkl'; s.tch = [(np.datetime64(q, 'ms').astype(np.int64), {k: at.path(v) for k, v in r.items()}) for q, r in pickle.load(open(f_, 'rb'))] if os.path.exists(f_) else []; s.tchraw = {(np.datetime64(q, 'ms').astype(np.int64), k): [np.asarray(l, float) for g in v for l in g if len(l) > 1] for q, r in (pickle.load(open(f_, 'rb')) if s.tch else []) for k, v in r.items()}; s.tch += [(np.datetime64('1915-08-19', 'ms').astype(np.int64), None)] if s.tch else []
-        import fronts as fr, civil; s.fronts = [fr.Front(w, s.date) for w in FRONTS.get(clip, [])]; s.war = civil.Front(s.date, clip) if area == 'east' else None
+        import fronts as fr, civil; s.fronts = [fr.Front(w, s.date) for w in FRONTS.get(clip, [])]; s.war = civil.Front(s.date_war, clip, s.date) if area == 'east' else None
         import push; s.push = [q for q in (push.Push(s, d, w) for d, w in (co.PUSH if area == 'east' else ())) if q.f0 < 10 ** 8 and q.R]
         if os.environ.get('MAPONLY'): return
         t0 = __import__('time').time(); s.plan(); print('names planned', round(__import__('time').time() - t0, 1), flush=True)
+    def even(s):
+        """the year from his coming to Rostov to the autumn of 1916 goes by at one swelling pace: where the Civil War is let in (cues.war) the date went from May to August 1916 in two frames. The Civil War keeps the clock it was drawn with (date_war)"""
+        s.date_war = s.date
+        if s.clip != 'rashab': return
+        i = int(np.searchsorted(s.date, np.datetime64('1916-07-20', 'ms').astype(np.int64))); a, b = i - 95, i + 95; D = s.date.astype(float); u = np.arange(b - a + 1) / (b - a); m = (D[b + 10] - D[b]) / 10 * (b - a)
+        s.date = s.date.copy(); s.date[a:b + 1] = np.round(D[a] + (D[b] - D[a]) * u * u * (3 - 2 * u) + m * u * u * (u - 1)).astype(np.int64)
     PACE, SEA, PAN = 240, 480, 300                                     # px a second on the picture: his dot on land, his dot over the ocean, the camera by itself
     def rides(s):
         """his ways along the railways and roads of the time (rides.py, survey.py) in place of the old lines, eased onto the towns' dots at both ends"""
@@ -261,7 +267,7 @@ class Film:
         # (the old camera's path was written down to a hundredth of its map's pixel: close in, the whole picture hopped a third of a pixel at a time instead of gliding)
         s.ck, s.sc, s.cam[:, 3] = camera.soft(s.ck, s.sc, s.cam[:, 3]); s.cam[:, 2] = s.sc / s.k; s.dist = gf(s.dist, 5, mode='nearest')
         if not os.environ.get('NOROOM'): s.room(lambda q: float(np.interp(q, idx + np.arange(len(idx)) * 1e-9, T)))
-        s.date = np.interp(f, np.arange(n), s.date.astype(float)).astype(np.int64); to = lambda q: float(np.interp(q, idx + np.arange(len(idx)) * 1e-9, T)) if q < n else q + T[-1] - n + 1
+        s.date = np.interp(f, np.arange(n), s.date.astype(float)).astype(np.int64); s.even(); to = lambda q: float(np.interp(q, idx + np.arange(len(idx)) * 1e-9, T)) if q < n else q + T[-1] - n + 1
         for q in s.C['captions']: q['f0'], q['f1'] = to(q['f0']), to(q['f1'])
         for o in s.C.get('others') or []:
             for q in [o, *o['segs']]:
