@@ -81,6 +81,7 @@ def main(check=False):
             R[o, t] = np.clip(C, 0, 60).astype(np.float16), w, h, cv2.resize(own * 255, (96, 54), interpolation=cv2.INTER_AREA), mid
         return R
     with mp.get_context('fork').Pool(4) as ex: R = ex.map(_look, [int(m) for m in K], chunksize=20)
+    if os.environ.get('OWN3') and not check: import pickle; pickle.dump((s.fr[K], [{k: (r[k][3], r[k][4], r[k][1], r[k][2]) for k in r} for r in R]), open(os.environ['OWN3'], 'wb')); return      # (tools/scratch/offcentre3.py: the land one sees of each country at every look)
     print('looked at', round(time.time() - t0, 1), 's', flush=True); spans = lambda b: (lambda d: list(zip(np.nonzero(d == 1)[0], np.nonzero(d == -1)[0])))(np.diff(np.r_[0, b.astype(int), 0]))
     if check:
         tot = bad = 0
