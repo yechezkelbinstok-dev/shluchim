@@ -1850,8 +1850,8 @@ false
 "name": "FRANCE",
 "on": [
 [
-822,
-1254,
+846,
+1272,
 false,
 false
 ],
@@ -1868,8 +1868,8 @@ false,
 false
 ],
 [
-16278,
-16956,
+16296,
+16926,
 false,
 false
 ],
@@ -1910,7 +1910,7 @@ false
 "name": "SPAIN",
 "on": [
 [
-7638,
+7548,
 7902,
 false,
 false
@@ -1929,13 +1929,13 @@ false
 ],
 [
 23790,
-26160,
+24096,
 false,
 false
 ],
 [
 27384,
-28302,
+28314,
 false,
 false
 ],
@@ -1961,14 +1961,14 @@ false
 "name": "UNITED STATES",
 "on": [
 [
-8448,
-10476,
+8394,
+9066,
 false,
 false
 ],
 [
-11352,
-13560,
+9714,
+12072,
 false,
 false
 ],
@@ -1979,7 +1979,7 @@ false,
 false
 ],
 [
-29994,
+30024,
 32634,
 false,
 false
@@ -2000,7 +2000,7 @@ false,
 false
 ],
 [
-7008,
+7002,
 7542,
 false,
 false
@@ -2039,12 +2039,6 @@ false,
 false
 ],
 [
-21660,
-21900,
-false,
-false
-],
-[
 23970,
 26046,
 false,
@@ -2061,7 +2055,7 @@ false
 "on": [
 [
 294,
-1038,
+1032,
 false,
 false
 ],
@@ -2079,7 +2073,7 @@ false
 ],
 [
 16098,
-16338,
+16362,
 false,
 false
 ],
@@ -2099,14 +2093,14 @@ true
 "name": "SOVIET UNION",
 "on": [
 [
-180,
-906,
+168,
+912,
 false,
 false
 ],
 [
-936,
-1194,
+948,
+1206,
 false,
 false
 ],
@@ -2151,7 +2145,7 @@ false
 ],
 [
 6546,
-6888,
+6924,
 false,
 false
 ]
@@ -2226,7 +2220,7 @@ false
 ],
 [
 20802,
-21852,
+21846,
 false,
 false
 ]
@@ -2246,7 +2240,7 @@ false,
 false
 ],
 [
-5820,
+5826,
 6786,
 false,
 false
@@ -2328,7 +2322,7 @@ false
 "on": [
 [
 1068,
-1512,
+1488,
 false,
 false
 ],
@@ -2339,8 +2333,8 @@ false,
 false
 ],
 [
-6402,
-6846,
+6444,
+6834,
 false,
 false
 ]
@@ -2441,7 +2435,7 @@ false,
 false
 ],
 [
-16296,
+16320,
 16890,
 false,
 false
@@ -2573,8 +2567,8 @@ false
 "name": "LITHUANIA",
 "on": [
 [
-114,
-858,
+-99,
+828,
 false,
 false
 ],
@@ -2648,8 +2642,8 @@ false,
 false
 ],
 [
-14550,
-15252,
+14520,
+15270,
 false,
 false
 ],
@@ -2741,14 +2735,14 @@ false
 "name": "TRANSJORDAN",
 "on": [
 [
-2886,
-3204,
+2910,
+3210,
 false,
 false
 ],
 [
-3600,
-3942,
+3762,
+4986,
 false,
 false
 ],
@@ -2814,7 +2808,7 @@ false
 "on": [
 [
 318,
-840,
+804,
 false,
 false
 ],
@@ -2912,7 +2906,7 @@ false,
 false
 ],
 [
-23916,
+23922,
 27402,
 false,
 false
