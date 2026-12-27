@@ -6572,9 +6572,13 @@ the owner's own IDF control map, like southern Lebanon and Syria: see "ISRAEL'S 
   than one on their own lines (Morocco). Politics people with `"former": true` in data/politics.json show under that
   line, not under today's head: Noson Gurary (Upstate New York), Avrohom Korf (Florida). Today's head's politics now
   sit right under him, above the former head and the flagship.
-- The Florida vaad thread (2019–2023) was added and then taken off the same day (owner: "this literally makes no sense
-  ... Please either explain it better or don't include it"): the sources have the letters but not what the fight was.
-  It is in data/notes/politics-dropped.json with why. Korf is on Florida's card as former head, with no politics.
+- The Florida thread `florida-vaad` was first told from the letters alone; the owner: "this literally makes no sense ...
+  Please either explain it better or don't include it", then explained it: Benjy ran the LEC for a long time and nobody
+  liked him; the talk was he was trying to push his father out and take over; in answer Avrohom made a vaad, which locks
+  Benjy out for good (always a vaad over the head). Now told that way, father against son ("succession", "family"),
+  since 5779, under Avrohom's former-head line only (Benjy has no people entry, so it shows once). The owner's lines are
+  `ownerWord` story entries; the letters (COLlive 2020, CrownHeights.info 2020), the 2023 vote (COLlive) and Merkos
+  naming Benjy (Anash.org, Aug 2025) are sourced. When Benjy took over the LEC isn't in print.
 - New Jersey: no fight of Moshe Herson's is in print; asked the owner what happened there.
 - Gurary is גוראריה in Hebrew everywhere in the politics data now (Chabadpedia's spelling).
 

@@ -2658,6 +2658,141 @@
    "related": [
     "buffalo-gurary-greenberg"
    ]
+  },
+  {
+   "id": "florida-vaad",
+   "title": "Avrohom Korf and his son Benjy: who runs Florida",
+   "title_he": "הרב אברהם קארף ובנו בנג׳י: מי מנהל את פלורידה",
+   "kinds": [
+    "succession",
+    "family"
+   ],
+   "where": [
+    {
+     "place": "Miami, Florida",
+     "country": "US",
+     "lat": 25.7617,
+     "lon": -80.1918
+    }
+   ],
+   "start": "2019",
+   "end": null,
+   "about": "Benjy had run the LEC, his father's school in Miami, for many years, and nobody liked him. The talk was that he was trying to push his father out and take Florida over himself. In answer, Avrohom handed Florida to a vaad of shluchim and wrote that its decisions are final.",
+   "about_he": "בנג׳י ניהל שנים רבות את ה-LEC, בית הספר של אביו במיאמי, ואף אחד לא אהב אותו. דובר שהוא ניסה לדחוק את אביו החוצה ולתפוס בעצמו את פלורידה. בתגובה מסר אברהם את פלורידה לוועד של שלוחים, וכתב שהחלטותיו סופיות.",
+   "status": "That locked Benjy out: from then on Florida always has a vaad over its head shliach. Merkos named him head shliach when his father died in 5785, but with the vaad over him he isn't the real head.",
+   "status_he": "בזה נעל אותו בחוץ: מאז יש תמיד ועד מעל השליח הראשי של פלורידה. מרכז לעניני חינוך מינה אותו לשליח ראשי כשאביו נפטר בתשפ״ה, אבל עם הוועד מעליו הוא לא הראש באמת.",
+   "sides": [
+    {
+     "who": [
+      "Rabbi Avrohom Korf"
+     ],
+     "role": "Head shliach of Florida from 1960, director of Chabad of Florida",
+     "with": []
+    },
+    {
+     "who": [
+      "Rabbi Benjy Korf"
+     ],
+     "role": "His son, executive director of the Lubavitch Educational Center (LEC) in Miami; head shliach of Florida from 2025",
+     "with": []
+    }
+   ],
+   "others": [
+    "The Vaad Hashluchim of Florida: elected by the shluchim in 2019; the seven Korf named in his letter of Yud Shvat 5780; replaced by the shluchim's vote in 2023"
+   ],
+   "story": [
+    {
+     "when": "",
+     "what": "Benjy runs the LEC, his father's school in Miami, for many years, and nobody likes him.",
+     "src": [],
+     "ownerWord": true
+    },
+    {
+     "when": "",
+     "what": "The talk is that Benjy is trying to push his father out and take Florida over himself.",
+     "src": [],
+     "ownerWord": true
+    },
+    {
+     "when": "2019",
+     "what": "The shluchim of Florida elect a vaad (\"Such an election was held 4 years ago,\" COLlive wrote in 2023).",
+     "src": [
+      "collive-2023"
+     ]
+    },
+    {
+     "when": "2020-02",
+     "what": "The vaad sends the shluchim an unsigned letter: don't hire or work with anyone not tied to a Chabad house without the local shliach's consent. Shluchim ask who is on it.",
+     "src": [
+      "collive-2020"
+     ]
+    },
+    {
+     "when": "2020-02",
+     "what": "Avrohom Korf mails every shliach a letter, dated Yud Shvat, naming seven: Sholom Ber Dubov (chairman), Yossie Biston, Zalman Bukiet, Yisroel Frankforter, Chaim Dovid Janowski, Zalman Levitin and Dov Schochet. They stand for him \"in all aspects of Shlichus in the state of Florida\"; he will \"defer all decisions to them and will accept their decisions as final.\" Placing new shluchim, contracts between shluchim and arbitration are theirs. It surprises many shluchim. COLlive notes that the son who works closest with a head shliach usually takes over from him, and that in Florida that son is Benjy.",
+     "src": [
+      "collive-2020",
+      "chi-2020"
+     ]
+    },
+    {
+     "when": "2020-02",
+     "what": "Korf follows it with an email: \"I would never give up my Shlichus Chas Vesholom ... The vaad is here to help with the growth of shlichus in Florida.\" He names Benjy acting head shliach.",
+     "src": [
+      "collive-2020",
+      "collive-2023"
+     ]
+    },
+    {
+     "when": "",
+     "what": "Making the vaad is the father's answer to his son: it locks Benjy out, since from now on there is always a vaad over Florida's head shliach, and he can't be the real head.",
+     "src": [],
+     "ownerWord": true
+    },
+    {
+     "when": "2023-02",
+     "what": "The shluchim vote again, in an election certified by a Canadian firm, and replace the seven Korf named. The new vaad is to advise Avrohom and Benjy Korf.",
+     "src": [
+      "collive-2023"
+     ]
+    },
+    {
+     "when": "2025-08",
+     "what": "Avrohom Korf dies in Tammuz 5785. At the kinus for his shloshim, Merkos names Benjy head shliach of Florida.",
+     "src": [
+      "anash-2025"
+     ]
+    }
+   ],
+   "src": {
+    "collive-2020": {
+     "title": "Florida Head Shliach Clarifies Abdicating His Role",
+     "by": "COLlive",
+     "date": "2020-02-19",
+     "url": "https://collive.com/florida-head-shliach-clarifies-abdicating-his-role/"
+    },
+    "chi-2020": {
+     "title": "New Vaad Appointed To Help Oversee Chabad Activities In Florida",
+     "by": "CrownHeights.info",
+     "date": "2020-02",
+     "url": "https://crownheights.info/chabad-news/698295/new-vaad-appointed-to-help-oversee-chabad-activities-in-florida"
+    },
+    "collive-2023": {
+     "title": "Shluchim of Florida Democratically Elect New State Vaad",
+     "by": "COLlive",
+     "date": "2023-02-28",
+     "url": "https://collive.com/shluchim-of-florida-democratically-elect-new-state-vaad/"
+    },
+    "anash-2025": {
+     "title": "At Florida Kinus, Merkos Names New Head Shliach of Florida",
+     "by": "Anash.org",
+     "date": "2025-08-06",
+     "url": "https://anash.org/at-florida-kinus-merkos-names-new-head-shliach-of-florida/"
+    }
+   },
+   "confidence": "medium",
+   "open": "When Benjy took over the LEC is not in print, and neither is the talk that he was pushing his father out.",
+   "ownerWord": "Benjy ran the LEC for a long time and everyone hated him. The rumor was that he was trying to force his father out to seize control; in retaliation his father made a vaad, which locked Benjy out for good: from now on there's a vaad, so he can't be the actual head."
   }
  ],
  "people": [
@@ -2765,6 +2900,13 @@
    "centers": [
     "extra-us-williamsville-labkovski"
    ]
+  },
+  {
+   "name": "Rabbi Avrohom Korf",
+   "heads": [
+    "florida"
+   ],
+   "former": true
   }
  ],
  "names_he": {
@@ -2822,6 +2964,8 @@
   "Rabbi Heschel Greenberg": "הרב העשל גרינברג",
   "Lea Greenberg": "לאה גרינברג",
   "Rabbi Laizer Labkovski": "הרב לייזר לבקובסקי",
-  "Chani Labkovski": "חני לבקובסקי"
+  "Chani Labkovski": "חני לבקובסקי",
+  "Rabbi Avrohom Korf": "הרב אברהם קארף",
+  "Rabbi Benjy Korf": "הרב בנג׳י קארף"
  }
 }
