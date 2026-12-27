@@ -2119,15 +2119,9 @@ true
 "name": "SOVIET UNION",
 "on": [
 [
--99,
-144,
-false,
-true
-],
-[
-162,
+114,
 918,
-true,
+false,
 false
 ],
 [
