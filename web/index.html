@@ -581,6 +581,8 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
 #card .cc-ph { flex: none; width: 48px; height: 48px; border-radius: 50%; object-fit: cover; background: var(--panel);
   box-shadow: 0 0 0 2px var(--panel), 0 0 0 3.5px color-mix(in srgb, var(--t) 75%, var(--ink) 25%), 0 2px 6px rgba(0,0,0,.18); }
 #card .cc-person.big .cc-ph { width: 66px; height: 66px; }
+#card .cc-ph-ini { display: grid; place-items: center; background: color-mix(in srgb, var(--t) 50%, var(--panel)); color: color-mix(in srgb, var(--ink) 85%, var(--t)); font: 650 17px/1 var(--font-ui); letter-spacing: .03em; }
+#card .cc-person.big .cc-ph-ini { font-size: 21px; }
 #card .cc-person.has-ph { gap: 13px; }
 #card .cc-person.has-ph + .cc-person.has-ph { margin-top: 10px; } /* a disputed shetach's claimants, one under the other */
 #card .cc-disputed > .cc-ptext { display: block; margin-bottom: 8px; } /* its one label, above both claimants */
@@ -604,6 +606,9 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
 #card .kicker-mushroom { color: #b3261e; font-weight: 700; letter-spacing: 0.06em; }
 #sub-row { margin-top: 8px; }
 .legend-sub { display: inline-block; width: 15px; border-top: 2px solid currentColor; opacity: 0.5; vertical-align: middle; } /* the sub-shetachim's line: a darker shade of the shetach's own colour */
+#sub3-row { margin-inline-start: 22px; }
+#sub3-row.off { opacity: 0.45; }
+.legend-sub3 { display: inline-block; width: 15px; border-top: 2.5px dotted currentColor; opacity: 0.55; vertical-align: middle; } /* a local area's line, inside a sub-shetach: dotted */
 .legend-states { display: inline-block; width: 15px; border-top: 1.5px dashed hsl(0, 0%, 52%); vertical-align: middle; } /* a state line */
 :root[data-theme="dark"] #card .kicker-mushroom { color: #f2857a; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #card .kicker-mushroom { color: #f2857a; } }
@@ -732,6 +737,9 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
         </div>
         <!-- the regional directors' areas under the head shluchim, on a switch of their own (owner, Oct 26) -->
         <label class="check" for="show-sub" id="sub-row"><input type="checkbox" id="show-sub"> <span class="legend-sub" aria-hidden="true"></span> Sub-shetachim</label>
+        <!-- the local areas inside them (the third level: the Conejo in the Valley), on or off on their own (owner, Dec 27:
+             "there should be a way to turn them down to only have second level sub") -->
+        <label class="check" for="show-sub3" id="sub3-row"><input type="checkbox" id="show-sub3"> <span class="legend-sub3" aria-hidden="true"></span> Local areas</label>
         <div class="seg" data-name="lighter" id="lighter-row" hidden>
           <span class="seg-label">Lighter:</span>
           <button type="button" data-value="regular" aria-pressed="true">States</button>
@@ -1153,7 +1161,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     'Latin America & Caribbean': 'אמריקה הלטינית והאיים הקריביים',
     Map: 'מפה', Physical: 'פיזית', Tinted: 'פיזית צבועה', Political: 'מדינית', Borders: 'גבולות', States: 'מדינות', Countries: 'ארצות', Both: 'שניהם',
     'Lighter:': 'בהיר יותר:', 'Part of Israel:': 'חלק מישראל:', Gaza: 'עזה', Lebanon: 'לבנון', Syria: 'סוריה', Labels: 'שמות', 'Shetach name': 'שם השטח', 'Head shliach': 'שליח ראשי', Off: 'ללא',
-    'More options': 'אפשרויות נוספות', 'Regions & countries': 'אזורים ומדינות', 'Chabad centers': 'מוסדות חב״ד', 'Cities with shluchim': 'ערים עם שלוחים', 'Shetach capitals': 'בירות השטחים', 'Shetach flagships': 'המוסדות המרכזיים', Mushrooms: 'פטריות', Photos: 'תמונות', 'On the map': 'על המפה', Markers: 'סימונים', Cards: 'כרטיסים', Mushroom: 'פטרייה', 'Mushroom marker': 'סימון פטריות', 'Mushroom networks': 'רשתות פטריות', 'Kicked off Merkos': 'סולקו ממרכז', Dot: 'נקודה', 'Sub-shetachim': 'תת־שטחים', 'Sub-shetach': 'תת־שטח', Shetach: 'שטח', 'Regional head shliach': 'שליח ראשי אזורי', 'Rest of the world': 'שאר העולם', 'Borders of the rest of the world': 'גבולות שאר העולם', 'Held by Israel': 'בשליטת ישראל', 'Blue sea': 'ים כחול', Streets: 'רחובות',
+    'More options': 'אפשרויות נוספות', 'Regions & countries': 'אזורים ומדינות', 'Chabad centers': 'מוסדות חב״ד', 'Cities with shluchim': 'ערים עם שלוחים', 'Shetach capitals': 'בירות השטחים', 'Shetach flagships': 'המוסדות המרכזיים', Mushrooms: 'פטריות', Photos: 'תמונות', 'On the map': 'על המפה', Markers: 'סימונים', Cards: 'כרטיסים', Mushroom: 'פטרייה', 'Mushroom marker': 'סימון פטריות', 'Mushroom networks': 'רשתות פטריות', 'Kicked off Merkos': 'סולקו ממרכז', Dot: 'נקודה', 'Sub-shetachim': 'תת־שטחים', 'Sub-shetach': 'תת־שטח', 'Local areas': 'אזורים מקומיים', 'Local area': 'אזור מקומי', 'Local head shliach': 'שליח ראשי מקומי', Shetach: 'שטח', 'Regional head shliach': 'שליח ראשי אזורי', 'Rest of the world': 'שאר העולם', 'Borders of the rest of the world': 'גבולות שאר העולם', 'Held by Israel': 'בשליטת ישראל', 'Blue sea': 'ים כחול', Streets: 'רחובות',
     Alaska: 'אלסקה', 'In a box': 'במסגרת', 'In place': 'במקומה', Colors: 'צבעים', Colorful: 'צבעוני', Plain: 'אחיד', Dots: 'נקודות', Solid: 'מלאות', 'See-through': 'שקופות', Classic: 'קלאסיות',
     'Zoom in': 'התקרבות', 'Zoom out': 'התרחקות', 'Show all': 'הצגת הכול', 'Load the latest version': 'טעינת הגרסה העדכנית', Zoom: 'זום', 'Shetachim by year': 'השטחים לפי שנה', "Chabad's growth": 'צמיחת חב״ד',
     'Download maps (SVG, PNG)': 'הורדת מפות (SVG, PNG)', 'Map options': 'אפשרויות המפה', 'Map of Chabad shluchim and centers': 'מפת שלוחי חב״ד ומוסדותיהם', 'Light mode': 'מצב בהיר', 'Dark mode': 'מצב כהה',
@@ -2672,6 +2680,10 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
   // with a card of its own. Most shetachim have none, and none fills its shetach: the rest is the head shliach's own.
   let subOn = false, SUB = null, subLoad = null;
   try { subOn = localStorage.getItem('shetachim-sub') === 'on'; } catch (e) {}
+  // (and the local areas inside them, the third level: on unless turned off)
+  let sub3On = true;
+  try { sub3On = localStorage.getItem('shetachim-sub3') !== 'off'; } catch (e) {}
+  const subsShown = () => (sub3On ? SUB : SUB.filter((x) => !x.within));
   // (each one with its parts, a part a state: a view draws only those in its own countries; and each part's outline, less
   // the edges it shares with another part of it, so a region over a state line is outlined as one shape)
   const loadSub = () => subLoad || (subLoad = get('data/sub.json')
@@ -2705,12 +2717,14 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
   // and its name's spot: the middle of its biggest part in the view, shown from when that part is some 45 px across
   function subData(S) {
     const out = [], placed = new Map();
-    for (const s of SUB) {
+    for (const s of subsShown()) {
       const g = subShape(S, s);
       if (!g) continue;
-      out.push(feature(g, { id: s.id }));
+      // (a local area, inside a sub-shetach: no shade of its own over the region's, a dotted line, a smaller name)
+      const lv = s.within ? { lvl3: 1 } : {};
+      out.push(feature(g, { id: s.id, ...lv }));
       const line = subLine(S, s, false, true);
-      if (line) out.push(feature(line, { id: s.id }));
+      if (line) out.push(feature(line, { id: s.id, ...lv }));
       // its name in the middle of the whole region, not of its biggest state (owner, Nov 3: "Why not centered" — Zalmy
       // Srugo's was in a corner of Nuevo León, the middle of Chihuahua), clear of its head shliach's name, which stays
       // where it is ("I want him centered even with that shetachim!!! I meant the regional heads name!!!")
@@ -2719,7 +2733,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
       // (a region with a region inside it, the third level (owner, Dec 26: "for example polechenko"): its name on its own
       // land, not the inner one's; Fradkin's in San Diego, not in Polichenco's Baja)
       const holes = [];
-      for (const k of SUB.filter((x) => x.within === s.id)) {
+      for (const k of subsShown().filter((x) => x.within === s.id)) {
         const kg = subShape(S, k), kl = subLine(S, k, true);
         if (kg) holes.push(...kg.coordinates.map((poly) => poly.map((r) => r.map(([lon, lat]) => [mx(lon), my(lat)]))));
         if (kl) edges.push(...kl.coordinates.map((l) => l.map(([lon, lat]) => [mx(lon), my(lat)])));
@@ -2740,12 +2754,12 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
       while (minz < 14 && heads.some((hd) => hd.hits(spot, minz))) minz += 0.25;
       placed.set(s.id, { x: spot.x, y: spot.y, minz, mine: heads.mine });
       out.push(feature({ type: 'Point', coordinates: [unlon(spot.x), unlat(spot.y)] },
-        { id: s.id, name: s.name, nameHe: s.nameHe || s.name, head: s.headCardOnly ? '' : s.head, headHe: s.headCardOnly ? '' : s.headHe || s.head, minz }));
+        { id: s.id, name: s.name, nameHe: s.nameHe || s.name, head: s.headCardOnly ? '' : s.head, headHe: s.headCardOnly ? '' : s.headHe || s.head, minz, ...lv }));
     }
     return fc(out);
   }
   // (the sub-shetachim's names wait for the shetachim's: they keep clear of them)
-  const subKey = (S) => `sub|${labelKey()}|${S.made.has(`names|${labelKey()}`) ? 'n' : ''}`;
+  const subKey = (S) => `sub|${labelKey()}|${S.made.has(`names|${labelKey()}`) ? 'n' : ''}|${sub3On ? 3 : 2}`;
   // Its shetach's own names (its head shliach's) over it: where its name's middle mustn't go at a zoom (box, world
   // units: the head's name grown by half the region's name), and whether its name at a spot crosses one at a zoom (hits)
   function headNames(S, s) {
@@ -2854,9 +2868,10 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     // initials; its flagship; its numbers; the shetach it's in)
     const head = HE ? s.headHe || s.head : s.head;
     const mini = parent ? miniMap(parent.pieces, `s:${parent.id}`, tintOf(parent), dot ? [{ lon: dot.lon, lat: dot.lat, kind: 'star' }] : []) : '';
-    return `${ccHead({ cls: 'sub', t: 'var(--sub)', mini, kick: `<p class="cc-kick sub">${tr('Sub-shetach')}</p>`, title: esc(HE ? s.nameHe || s.name : s.name), sub: headCount(n, m, k, f), big: true })}
+    // (a local area, inside a sub-shetach, under a name of its own; owner, Dec 27: "they should have a diff name")
+    return `${ccHead({ cls: 'sub', t: 'var(--sub)', mini, kick: `<p class="cc-kick sub">${tr(s.within ? 'Local area' : 'Sub-shetach')}</p>`, title: esc(HE ? s.nameHe || s.name : s.name), sub: headCount(n, m, k, f), big: true })}
       <div class="cc-body"><div class="cc-lead">${s.vaad && s.head === s.vaad ? membersHTML({ vaadMembers: s.vaadMembers, states: new Set(s.parts.map((p) => p.state)) }, `${tr('Regional leadership')}: ${esc(HE ? s.vaadHe || s.vaad : s.vaad)}`) // (a vaad leads it, as a shetach's vaad is shown: Queens; owner, Nov 3: "regional leadership instead of leadership")
-        : personRow(initialsOf(head), `${esc(head)}${s.headDisputed ? ` <span class="flag">(${HE ? 'במחלוקת' : 'disputed'})</span>` : ''}`, ageOf(AGES.subs[s.id], s.head), 'var(--sub)', /^Mrs\.? /.test(s.head) ? (HE ? 'שלוחה ראשית אזורית' : 'Regional head shlucha') : tr('Regional head shliach'), true)}${
+        : personRow(initialsOf(head), `${esc(head)}${s.headDisputed ? ` <span class="flag">(${HE ? 'במחלוקת' : 'disputed'})</span>` : ''}`, ageOf(AGES.subs[s.id], s.head), 'var(--sub)', /^Mrs\.? /.test(s.head) ? (HE ? 'שלוחה ראשית אזורית' : 'Regional head shlucha') : tr(s.within ? 'Local head shliach' : 'Regional head shliach'), true)}${
         // a vaad under its regional director (Long Island's under Rabbi Teldon, as Israel's is under Rabbi Aharonov: owner, Dec 19)
         s.vaad && s.head !== s.vaad ? `<div style="margin-top:11px">${membersHTML({ vaadMembers: s.vaadMembers, states: new Set(s.parts.map((p) => p.state)) }, `${tr('Leadership')}: ${esc(HE ? s.vaadHe || s.vaad : s.vaad)}`)}</div>` : ''}</div>${
         c ? `<div class="cc-flagrow">${icon('star')}<span><span class="lbl">${tr('Flagship')}:</span> ${flagGo(c.id, nameCity(c.name, c.city))}</span></div>` : ''}
@@ -3194,7 +3209,9 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     // (Canada one country with its north: where its shetachim's land meets its north, a line in its colour over the coast
     // the land no shetach covers has there)
     add({ id: 'seam', type: 'line', source: 'mesh', filter: ['==', ['get', 'k'], 'edgew'], layout: { 'line-join': 'round', 'line-cap': 'round' } }, over);
-    add({ id: 'sub-line', type: 'line', source: 'sub', filter: ['==', ['geometry-type'], 'LineString'], layout: { 'line-join': 'round', 'line-cap': 'round' } }, over);
+    add({ id: 'sub-line', type: 'line', source: 'sub', filter: ['all', ['==', ['geometry-type'], 'LineString'], ['!', ['has', 'lvl3']]], layout: { 'line-join': 'round', 'line-cap': 'round' } }, over);
+    // (a local area's line, inside its sub-shetach: dotted, so it reads as a part of that region, not a region beside it)
+    add({ id: 'sub-line3', type: 'line', source: 'sub', filter: ['all', ['==', ['geometry-type'], 'LineString'], ['has', 'lvl3']], layout: { 'line-join': 'round', 'line-cap': 'round' } }, over);
     add({ id: 'box-line', type: 'line', source: 'boxes', filter: ['==', ['geometry-type'], 'Polygon'] }, over);
     add({ id: 'box-name', type: 'symbol', source: 'boxes', filter: ['==', ['geometry-type'], 'Point'],
       layout: { 'text-field': ['upcase', ['get', 'name']], 'text-font': F_REG, 'text-size': 10, 'text-letter-spacing': 0.12, 'text-anchor': 'top-left', 'text-offset': [0.5, 0.45], 'text-allow-overlap': true, 'text-ignore-placement': true } }, over);
@@ -3257,7 +3274,8 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     add({ id: 'names-alt', type: 'symbol', source: 'names', filter: nameFilter(1), layout: nameLayout });
     add({ id: 'names', type: 'symbol', source: 'names', filter: nameFilter(0), layout: { ...nameLayout, 'text-allow-overlap': true } });
     add({ id: 'sub-names', type: 'symbol', source: 'sub', filter: ['all', ['==', ['geometry-type'], 'Point'], ['>=', ['zoom'], ['get', 'minz']]],
-      layout: { 'text-field': ['get', 'head'], 'text-font': F_BOLD, 'text-size': ['interpolate', ['linear'], ['zoom'], 4, 11, 9, 15], 'text-max-width': 7, 'text-line-height': 1.1, 'text-padding': 2 } });
+      // (a local area's name smaller and in the regular face, under its region's)
+      layout: { 'text-field': ['get', 'head'], 'text-font': ['case', ['has', 'lvl3'], ['literal', F_REG], ['literal', F_BOLD]], 'text-size': ['interpolate', ['linear'], ['zoom'], 4, ['case', ['has', 'lvl3'], 10, 11], 9, ['case', ['has', 'lvl3'], 12.5, 15]], 'text-max-width': 7, 'text-line-height': 1.1, 'text-padding': 2 } });
     // (a town of the Rebbeim: a dot in a ring and its name in italics; a mosad in one, smaller: a diamond and its name, in
     // two lines at most)
     add({ id: 'honor', type: 'symbol', source: 'caps', filter: ['all', ['get', 'honor'], ['>=', ['zoom'], ['get', 'minz']], ['<', ['zoom'], ['get', 'until']]],
@@ -3732,10 +3750,14 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
       show(id('caps'), on && state.capitals);
       show(id('cap-names'), on && state.capitals && !street);
       show(id('honor'), on);
-      for (const lid of ['sub-fill', 'sub-line']) show(id(lid), on && subOn);
+      for (const lid of ['sub-fill', 'sub-line', 'sub-line3']) show(id(lid), on && subOn);
       show(id('sub-names'), on && subOn && state.labels !== 'off');
       paint(id('sub-fill'), 'fill-color', pal.ink);
-      paint(id('sub-fill'), 'fill-opacity', 0.07);
+      paint(id('sub-fill'), 'fill-opacity', ['case', ['has', 'lvl3'], 0, 0.07]);
+      paint(id('sub-line3'), 'line-color', pal.ink);
+      paint(id('sub-line3'), 'line-opacity', 0.5);
+      paint(id('sub-line3'), 'line-width', ['interpolate', ['linear'], ['zoom'], 3, 1.3, 8, 2, 12, 2.6]);
+      paint(id('sub-line3'), 'line-dasharray', [0, 2]);
       // (the line and the names in the map's ink, see-through: on any shetach's colour, a darker shade of it)
       paint(id('sub-line'), 'line-color', pal.ink);
       paint(id('sub-line'), 'line-opacity', 0.42);
@@ -4094,7 +4116,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
   const initialsOf = (name) => { const w = String(name || '').replace(/^(Disputed|במחלוקת)\s*[—–-]?\s*/, '').split(/[;,]/)[0].trim().split(/\s+/).filter((x) => !/^(family|משפחת)$/.test(x));
     return w.length ? initials(w[0], w.length > 1 ? w[w.length - 1] : '') : ''; };
   const PERSON_ICON = '<svg class="pi" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.2" r="2.7" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2.8 14c.6-2.9 2.7-4.4 5.2-4.4s4.6 1.5 5.2 4.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>';
-  const HEADS_PHOTOS = { victoria: ['victoria-groner', 'victoria-gutnick'] }; // web/img/heads/<name>.jpg, one per head of a two-head shetach, in the head's order
+  const HEADS_PHOTOS = { victoria: ['victoria-groner', 'victoria-gutnick'], 'saudi-arabia': ['saudi-arabia', ''] }; // web/img/heads/<name>.jpg, one per head of a two-head shetach, in the head's order ('' for none yet: Saudi Arabia's Rabbi Mendel Azimov, owner, Dec 27)
   const HEAD_PHOTO = new Set(["west-coast", "alaska", "washington", "oregon", "hawaii", "idaho", "montana", "wyoming", "utah", "colorado", "arizona", "new-mexico", "nebraska", "upper-midwest", "iowa", "wisconsin", "illinois", "michigan", "northeast-ohio", "central-ohio", "southern-ohio", "indiana", "kentucky", "tennessee", "oklahoma", "arkansas", "texas", "louisiana-mississippi", "alabama", "georgia", "florida", "the-carolinas", "virginia", "western-pennsylvania", "pennsylvania", "new-jersey", "maryland", "washington-dc", "rockland", "maine", "vermont", "central-massachusetts", "connecticut", "new-haven", "south-area", "merrimack-valley", "north-shore-of-massachusetts", "alberta", "manitoba-saskatchewan", "ontario", "newfoundland-and-labrador", "austria", "belgium", "bulgaria", "croatia", "cyprus", "czech-republic", "denmark", "estonia", "finland", "france", "germany", "greece", "hungary", "iceland", "ireland", "israel", "italy", "latvia", "lithuania", "lower-balkans", "malta", "montenegro", "morocco", "netherlands", "norway", "poland", "portugal", "qatar", "russia", "serbia", "slovakia", "spain", "turkey", "united-arab-emirates", "saudi-arabia", "south-africa", "central-africa", "mauritius", "china", "thailand", "singapore", "south-korea", "nepal", "kazakhstan", "azerbaijan", "kyrgyzstan", "armenia", "georgia-country", "taiwan", "new-south-wales", "north-queensland", "south-australia", "western-australia"]);
   // The head's photo beside the man listed first at his flagship only when that man is the head himself (owner, Nov 7, on
   // Upstate New York's: "ur fucking stupid ass put a picture of nosson next to Avrohom Gurary"; Kazakhstan's had
@@ -4125,6 +4147,8 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     const v = document.documentElement.dataset.ps || 'initials';
     // (extra: his wife, joined to him: the name, his position and hers in one bracket)
     const txt = (lbl, p2) => `${lbl ? `<span class="cc-ptext">` : ''}${lbl ? `<span class="lbl">${lbl}</span>` : ''}<span class="cc-ptext${extra ? ' couple' : ''}"><b>${name}</b>${p2 ? `<span class="pos">${esc(p2)}</span>` : ''}${extra}${extra ? TIE : ''}</span>${lbl ? '</span>' : ''}`;
+    // ('#ini': no photo of him yet beside one who has his: his initials in a circle the photo's size, so the two line up)
+    if (photo === '#ini') return `<div class="cc-person has-ph${big ? ' big' : ''}"><span class="cc-ph cc-ph-ini" style="--t:${t}">${esc(ini)}</span>${txt(label, pos)}</div>`;
     if (photo) return `<div class="cc-person has-ph${big ? ' big' : ''}"><img class="cc-ph" src="img/heads/${photo}.jpg" alt="">${txt(label, pos)}</div>`;
     if (v === 'label') return `<div class="cc-person v-label${big ? ' big' : ''}">${txt(label || (pos ? esc(pos) : ''), label ? pos : '')}</div>`;
     if (v === 'icon') return `<div class="cc-person v-icon${big ? ' big' : ''}">${PERSON_ICON}${txt(label, pos)}</div>`;
@@ -4596,7 +4620,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     // with his photo, in the order of the head's list (owner, Nov 7: "just use the older one so you can do both")
     const headsLead = (s, t) => { const names = headsIn(s.headShliach);
       const label = DISPUTED.test(s.headShliach) ? `${esc(s.headTitle || tr('Head shliach'))} <span class="flag">(${HE ? 'במחלוקת' : 'disputed'})</span>` : esc(s.headTitle || (HE ? 'שלוחים ראשיים' : 'Head shluchim'));
-      return `<div class="cc-people cc-disputed" style="--t:${t}"><span class="cc-ptext"><span class="lbl">${label}</span></span>${names.map((n, i) => personRow(initialsOf(n), esc(n), headAge(s, headsIn(enHeadOf(s))[i]), t, '', true, (HEADS_PHOTOS[s.id] || [])[i] || '')).join('')}</div>`; };
+      return `<div class="cc-people cc-disputed" style="--t:${t}"><span class="cc-ptext"><span class="lbl">${label}</span></span>${names.map((n, i) => personRow(initialsOf(n), esc(n), headAge(s, headsIn(enHeadOf(s))[i]), t, '', true, (HEADS_PHOTOS[s.id] || [])[i] || ((HEADS_PHOTOS[s.id] || []).some(Boolean) ? '#ini' : ''))).join('')}</div>`; };
     const t = tintOf(s), lead = (label, name, photo = '', age = '') => `<div class="cc-people" style="--t:${t}">${personRow(initialsOf(name), headHTML(name), age, t, label, true, photo)}</div>`;
     const mini = miniMap(s.pieces, `s:${s.id}`, t, caps.map((c) => ({ lon: c.lon, lat: c.lat, kind: 'star' })), 72);
     const nC = centersInShetach(s), nM = mushroomsInShetach(s), nF = formerInShetach(s), nS = shluchimInPieces(s.pieces);
@@ -5072,11 +5096,23 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     if (n && netPinned === n) unpinNet(); else if (n) pinNet(n);
   });
   $('#show-sub').checked = subOn;
+  // (the local areas' switch works only with the sub-shetachim on)
+  const sub3Row = () => { $('#show-sub3').disabled = !subOn; $('#sub3-row').classList.toggle('off', !subOn); };
+  $('#show-sub3').checked = sub3On;
+  sub3Row();
   $('#show-sub').addEventListener('change', (e) => {
     subOn = e.target.checked;
     try { localStorage.setItem('shetachim-sub', subOn ? 'on' : 'off'); } catch (err) { /* not remembered */ }
+    sub3Row();
     hideCard();
     feedSet(V.cur); // (the shapes: at once if their file is in, else once it is)
+    apply();
+  });
+  $('#show-sub3').addEventListener('change', (e) => {
+    sub3On = e.target.checked;
+    try { localStorage.setItem('shetachim-sub3', sub3On ? 'on' : 'off'); } catch (err) { /* not remembered */ }
+    hideCard();
+    feedSet(V.cur);
     apply();
   });
   for (const [id, key] of [['#show-dots', 'dots'], ['#show-cities', 'cities'], ['#show-capitals', 'capitals']]) {

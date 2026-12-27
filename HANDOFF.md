@@ -109,7 +109,38 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
 
 **No deploy checks after research pushes (owner, Dec 8: "I don't want you to be checking every time now. Page deploying ... I don't want that to become a new step of the research").** Push and report; don't poll GitHub Actions or Pages.
 
-## ▶ Dec 27 (latest): the first city head shluchim outside North America: Rome, Rio de Janeiro and Cape Town (LIVE)
+## ▶ Dec 27 (latest): local areas (the third level) checked, renamed, redrawn and on a switch; Saudi Arabia's second head (LIVE)
+
+Owner, Dec 27: "are you sure about all the third level down shetachim like conejo for example / Also there should be a
+way to turn them down to only have second level sub also they should have a diff name also they are drawn terrible and
+confusing".
+- **Checked**: the Conejo is under the Valley today too (Chabad of the Valley's 50-year gala, COLlive, lists Agoura,
+  Westlake, Oak Park, Thousand Oaks, Simi Valley, North Ranch, Newbury Park, Wood Ranch and Calabasas among "its
+  branches"), as well as on its 2004 staff page. The East End is under Long Island (Aizik Baumgarten presented at "the
+  regional Long Island conference", COLlive 2015; Musia Baumgarten: "just like in all the Chabad Centers around Long
+  Island", Long Island Jewish World via Anash, 2021). **Baja rests on the owner's word**: Polichenco runs the Baja
+  houses (Del Mar Times; Kosherica), but no source ties him to Fradkin; it is there because the owner put Baja under
+  Fradkin and named Polichenco.
+- **Name**: a `within` region is a "Local area" / אזור מקומי on its card, its head the "Local head shliach" / שליח ראשי
+  מקומי (the second level stays "Sub-shetach", "Regional head shliach").
+- **Switch**: "Local areas" under Sub-shetachim in the options (`#show-sub3`, localStorage `shetachim-sub3`, on unless
+  turned off; greyed while Sub-shetachim is off). Off: the local areas aren't drawn or tapped, and their region's name
+  goes back to the middle of the whole region.
+- **Drawing**: a local area has no shade of its own (the region's shade only; before, it was shaded twice and read as a
+  region beside it), a dotted line (layer `sub-line3`; the state lines are dashed), and a smaller name in the regular
+  face. Features carry `lvl3`.
+- **Redrawn**: the East End is Long Island east of a line just west of Coram ("from Coram on east"), so only that line
+  is drawn, with the North Fork (Hurwitz went there "at the suggestion of Rabbi Leibel Baumgarten, the Chabad emissary
+  for the East End", Anash 2021); before, drawn round its houses, it cut the North Fork in two. The Conejo is Ventura
+  County's Thousand Oaks, Simi Valley and Moorpark divisions with Agoura Hills, Calabasas, Hidden Hills and Westlake
+  Village, cut to the Valley's shape (not Camarillo's house).
+- **Saudi Arabia**: two heads, as Australia (owner: "Make Saudi Arabia also like Australia with another shliach Mendel
+  Azimov"): `headShliach` "Peretz Garelik; Mendel Azimov" (Hebrew מענדל עזימוב), each on his own line on the card;
+  no photo of Rabbi Azimov yet, so his initials in a circle the size of Rabbi Garelik's photo (`'#ini'` in
+  HEADS_PHOTOS). The growth map's history has him `with` Garelik. The owner's background (Chitrik sent one, Duchman the
+  other; Herzog an Israeli mushroom) is not for the cards ("no need to include"); Herzog stays out (Nov 19).
+
+## ▶ Dec 27: the first city head shluchim outside North America: Rome, Rio de Janeiro and Cape Town (LIVE)
 
 Owner, Dec 26: "I'm sure you can find more sub shetachim".
 - **Rome** (`rome`, under Italy): Rabbi Yitzchok Hazan, "Director of Chabad-Lubavitch activities in Rome" (Lubavitch.com,

@@ -111,7 +111,31 @@
         "5830497",
         "649121"
       ],
-      "source": "Under Rabbi Mordechai Einbinder's Chabad of the Valley: its 2004 staff page has Rabbi Moshe Bryski as \"Conejo Regional Director\" (Agoura, Westlake, Oak Park, Thousand Oaks). Chabad of the Conejo's own \"Our Centers & Rabbis\" (chabadconejo.com/about): Chabad of Agoura Hills (Rabbi Moshe D. Bryski, Executive Director; Rabbi Leibel Kahanov, Co-Director), Oak Park (Levine), Westlake Village (Sapochinsky), North Ranch (Bistritzky), Thousand Oaks (Rabbi Chaim Bryski), Newbury Park (Schneerson), Calabasas (Friedman), Simi Valley (Gurary) and Moorpark (Heidingsfeld). \"We now have nine Chabad Houses\" (Rabbi Bryski to Lubavitch.com, June 19 2019, \"It's Forty Years for Chabad of the Conejo\"). Also its houses: the CTeen at Westlake Village and Chabad at Wood Ranch (Simi Valley's, Rabbi Mendel Gurary). Drawn round its houses, inside the Valley."
+      "source": "Under Rabbi Mordechai Einbinder's Chabad of the Valley: its 2004 staff page has Rabbi Moshe Bryski as \"Conejo Regional Director\" (Agoura, Westlake, Oak Park, Thousand Oaks). Chabad of the Conejo's own \"Our Centers & Rabbis\" (chabadconejo.com/about): Chabad of Agoura Hills (Rabbi Moshe D. Bryski, Executive Director; Rabbi Leibel Kahanov, Co-Director), Oak Park (Levine), Westlake Village (Sapochinsky), North Ranch (Bistritzky), Thousand Oaks (Rabbi Chaim Bryski), Newbury Park (Schneerson), Calabasas (Friedman), Simi Valley (Gurary) and Moorpark (Heidingsfeld). \"We now have nine Chabad Houses\" (Rabbi Bryski to Lubavitch.com, June 19 2019, \"It's Forty Years for Chabad of the Conejo\"). Also its houses: the CTeen at Westlake Village and Chabad at Wood Ranch (Simi Valley's, Rabbi Mendel Gurary). Dec 27 (owner: \"are you sure about all the third level down shetachim like conejo\"): still under the Valley today: Chabad of the Valley's 50-year gala lists among \"its branches\" Chabad of Agoura, Westlake, Oak Park, Thousand Oaks, Simi Valley, North Ranch, Newbury Park, Wood Ranch and Calabasas (COLlive, \"Chabad of the Valley Celebrates 50 Years With Gala Dinner\"), all nine of the Conejo's but Moorpark; the keynote was Rabbi Bryski's. Redrawn on the lines of the places its houses serve (owner: \"they are drawn terrible and confusing\"): Ventura County's Thousand Oaks, Simi Valley and Moorpark county divisions and L.A. County's Agoura Hills, Calabasas, Hidden Hills and Westlake Village, cut to the Valley's own shape; not Chabad of Camarillo (118595), whose pin is on the Thousand Oaks division's edge.",
+      "membersIn": [
+        {
+          "ccds": {
+            "county": "06111",
+            "names": [
+              "Thousand Oaks",
+              "Simi Valley",
+              "Moorpark"
+            ]
+          }
+        },
+        {
+          "laHoods": [
+            "Agoura Hills",
+            "Calabasas",
+            "Hidden Hills",
+            "Westlake Village"
+          ]
+        }
+      ],
+      "exclude": [
+        "118595"
+      ],
+      "outline": "areas"
     },
     {
       "id": "santa-barbara",
@@ -225,9 +249,21 @@
         "117682",
         "4000162",
         "118489",
-        "118378"
+        "118378",
+        "3490568"
       ],
-      "source": "Under Rabbi Tuvia Teldon's Long Island. Rabbi Leibel Baumgarten \"oversees Chabad 'from Coram on east' as director of Chabad Lubavitch of the East End\" and \"oversees three Chabad houses: a full-service, year-round center in East Hampton, a weekend center in Southampton and a summer weekend satellite in Water Mill\" (Hilary Larson, The Jewish Week, on COLlive); Chabad of Montauk opened in 2018 \"under its umbrella organization, Chabad Lubavitch of The Hamptons\", directed by his son Rabbi Aizik Baumgarten (Montauk Sun); he and his wife Goldie are co-directors of Chabad Lubavitch of the Hamptons, East Hampton (27east, Nov 2014); chabad.org lists him, with Rabbi Mendy Goldberg, at Lubavitch of the East End, Coram. Its houses: Chabad of the Hamptons (East Hampton), Lubavitch of the East End (Coram), Chabad of Montauk, Chabad of Watermill (his sons) and Chabad of Southampton. Not Chabad of the North Fork (Mattituck) or Chabad North Haven (Sag Harbor): nothing seen ties them to him. Drawn round its houses."
+      "source": "Under Rabbi Tuvia Teldon's Long Island. Rabbi Leibel Baumgarten \"oversees Chabad 'from Coram on east' as director of Chabad Lubavitch of the East End\" and \"oversees three Chabad houses: a full-service, year-round center in East Hampton, a weekend center in Southampton and a summer weekend satellite in Water Mill\" (Hilary Larson, The Jewish Week, on COLlive); Chabad of Montauk opened in 2018 \"under its umbrella organization, Chabad Lubavitch of The Hamptons\", directed by his son Rabbi Aizik Baumgarten (Montauk Sun); he and his wife Goldie are co-directors of Chabad Lubavitch of the Hamptons, East Hampton (27east, Nov 2014); chabad.org lists him, with Rabbi Mendy Goldberg, at Lubavitch of the East End, Coram. Its houses: Chabad of the Hamptons (East Hampton), Lubavitch of the East End (Coram), Chabad of Montauk, Chabad of Watermill (his sons) and Chabad of Southampton. Not Chabad of the North Fork (Mattituck) or Chabad North Haven (Sag Harbor): nothing seen ties them to him. Drawn round its houses. Dec 27 (owner: \"are you sure about all the third level down shetachim\"; \"they are drawn terrible and confusing\"): redrawn as what the sources say, Chabad \"from Coram on east\": Long Island east of a line just west of Coram (Patchogue's house stays out): the towns of Riverhead, Southold, Shelter Island, Southampton and East Hampton and the east of Brookhaven, cut from Long Island's own shape, so its coast is Long Island's and only the line at Coram is drawn; no longer drawn round its houses, which cut the North Fork in two. With Chabad of the North Fork (Rabbi Shaya Hurwitz, Mattituck, 3490568): he went to the North Fork \"at the suggestion of Rabbi Leibel Baumgarten, the Chabad emissary for the East End of Long Island and the Hamptons\" (Stewart Ain, Long Island Jewish World, via Anash, \"Lubavitch Conquers Long Island\", March 21 2021). Under Long Island: the same article has \"the team of shluchim led by Rabbi Tuviah Teldon\" and Musia Baumgarten of Montauk, \"We work together as a team, just like in all the Chabad Centers around Long Island\"; her husband Aizik was presented as a new shliach at \"the regional Long Island conference\" (COLlive, July 22 2015). Sag Harbor's Center for Jewish Life (Rabbi Berel Lerman) is a mushroom, not one of its houses.",
+      "membersIn": [
+        {
+          "box": [
+            -73.01,
+            40.5,
+            -71.75,
+            41.35
+          ]
+        }
+      ],
+      "outline": "areas"
     },
     {
       "id": "bronx",
