@@ -52,7 +52,7 @@
       "head": "Mordechai Einbinder",
       "headHe": "מרדכי איינבינדר",
       "capital": "117545",
-      "source": "Chabad of the Valley (Tarzana). Its staff page (2004) lists its houses across the San Fernando Valley (Encino, Tarzana, Porter Ranch, North Hollywood, Sherman Oaks, Studio City, Woodland Hills, Calabasas, Chatsworth, Northridge, CSUN) and, under it, the Conejo (Rabbi Moshe Bryski, \"Conejo Regional Director\": Agoura, Westlake, Oak Park, Thousand Oaks), Ventura (Rabbi Yakov Latowicz), Simi Valley (Rabbi Noson Gurary) and the Santa Clarita Valley (Rabbi Choni Marozov), each called \"Regional Director\". Its founder, Rabbi Joshua B. Gordon, passed away 29 Shevat 5776 (Chabadpedia). The Jewish Journal (May 2, 2024) calls Rabbi Mordechai Einbinder the \"leader of the sprawling Chabad of the Valley community based in Tarzana\", 32 institutions. Its members, the houses on that list (the owner, Nov 1: \"What about that 2004 thing? I'm sure that's still accurate as well\"): those in the San Fernando Valley (the L.A. Times' region), Calabasas and Hidden Hills; the Conejo (Agoura Hills, Westlake Village, and Ventura County's Thousand Oaks county subdivision: Thousand Oaks, Newbury Park, Oak Park, North Ranch); Simi Valley; and the Santa Clarita Valley. Not Oxnard or Camarillo (the owner: \"Oxnard and Camarillo are way way past the valley\"; each has its own house, not on the list), nor Moorpark or Ojai; and so not Ventura either, though the 2004 list has it: it lies beyond Camarillo and Oxnard, and the region is one piece (the owner, Nov 1: \"Why ... disconnected ones like the valley\"), which can't reach it without them. Drawn round those houses, not the county lines (the owner: \"why does it stretch so North\"). Outline: drawn round its houses (Nov 2: its neighbourhoods and subdivisions put together made a jagged patchwork that ran up to Camarillo's edge; drawn, it stops short of Camarillo, Moorpark and the Malibu coast). Nov 3: checked against Chabad of the Valley's own \"Valley Centers\" list (chabadofthevalley.com, 28: Tarzana, Encino, North Hollywood, Sherman Oaks, Studio City, Woodland Hills, Chatsworth, Northridge, CSUN, Porter Ranch, Granada Hills, Calabasas, West Hills, Lake Encino, Toluca Lake, On Tampa (Reseda), Simi Valley, Santa Clarita Valley, Canyon Country, Agoura Hills; Westlake Village, Oak Park, Thousand Oaks, Newbury Park, Ventura, North Ranch, Pierce College, Lake Balboa). Not on it, so excluded though inside the areas: Chabad of Camarillo (Rabbi Aryeh Lang, 118595 — chabad.org pins it on Camarillo's east edge, inside Ventura County's Thousand Oaks division; owner, Nov 3: \"why the fuck is Camarillo part of it\") and Chabad of Burbank (the Kornfelds, 118319). Universal City (Studio City's rabbi), Wood Ranch (Simi Valley's) and Canoga Park, all among its houses, stay. Ventura is on the list but stays out, as the owner ruled.",
+      "source": "Chabad of the Valley (Tarzana). Its staff page (2004) lists its houses across the San Fernando Valley (Encino, Tarzana, Porter Ranch, North Hollywood, Sherman Oaks, Studio City, Woodland Hills, Calabasas, Chatsworth, Northridge, CSUN) and, under it, the Conejo (Rabbi Moshe Bryski, \"Conejo Regional Director\": Agoura, Westlake, Oak Park, Thousand Oaks), Ventura (Rabbi Yakov Latowicz), Simi Valley (Rabbi Noson Gurary) and the Santa Clarita Valley (Rabbi Choni Marozov), each called \"Regional Director\". Its founder, Rabbi Joshua B. Gordon, passed away 29 Shevat 5776 (Chabadpedia). The Jewish Journal (May 2, 2024) calls Rabbi Mordechai Einbinder the \"leader of the sprawling Chabad of the Valley community based in Tarzana\", 32 institutions. Its members, the houses on that list (the owner, Nov 1: \"What about that 2004 thing? I'm sure that's still accurate as well\"): those in the San Fernando Valley (the L.A. Times' region), Calabasas and Hidden Hills; the Conejo (Agoura Hills, Westlake Village, and Ventura County's Thousand Oaks county subdivision: Thousand Oaks, Newbury Park, Oak Park, North Ranch); Simi Valley; and the Santa Clarita Valley. Not Oxnard or Camarillo (the owner: \"Oxnard and Camarillo are way way past the valley\"; each has its own house, not on the list), nor Moorpark or Ojai; and so not Ventura either, though the 2004 list has it: it lies beyond Camarillo and Oxnard, and the region is one piece (the owner, Nov 1: \"Why ... disconnected ones like the valley\"), which can't reach it without them. Drawn round those houses, not the county lines (the owner: \"why does it stretch so North\"). Outline: drawn round its houses (Nov 2: its neighbourhoods and subdivisions put together made a jagged patchwork that ran up to Camarillo's edge; drawn, it stops short of Camarillo, Moorpark and the Malibu coast). Nov 3: checked against Chabad of the Valley's own \"Valley Centers\" list (chabadofthevalley.com, 28: Tarzana, Encino, North Hollywood, Sherman Oaks, Studio City, Woodland Hills, Chatsworth, Northridge, CSUN, Porter Ranch, Granada Hills, Calabasas, West Hills, Lake Encino, Toluca Lake, On Tampa (Reseda), Simi Valley, Santa Clarita Valley, Canyon Country, Agoura Hills; Westlake Village, Oak Park, Thousand Oaks, Newbury Park, Ventura, North Ranch, Pierce College, Lake Balboa). Not on it, so excluded though inside the areas: Chabad of Camarillo (Rabbi Aryeh Lang, 118595 — chabad.org pins it on Camarillo's east edge, inside Ventura County's Thousand Oaks division; owner, Nov 3: \"why the fuck is Camarillo part of it\") and Chabad of Burbank (the Kornfelds, 118319). Universal City (Studio City's rabbi), Wood Ranch (Simi Valley's) and Canoga Park, all among its houses, stay. Ventura is on the list but stays out, as the owner ruled. Dec 27: Chabad of Moorpark (the Heidingsfelds, 649121) is in, as one of the Conejo's nine houses (chabadconejo.com), and the Conejo is under the Valley.",
       "membersIn": [
         {
           "laRegions": [
@@ -84,7 +84,52 @@
       "exclude": [
         "118595",
         "118319"
+      ],
+      "members": [
+        "649121"
       ]
+    },
+    {
+      "id": "conejo",
+      "parent": "west-coast",
+      "within": "the-valley",
+      "name": "The Conejo",
+      "nameHe": "קונחו",
+      "head": "Moshe Bryski",
+      "headHe": "משה בריסקי",
+      "capital": "117541",
+      "members": [
+        "117541",
+        "118289",
+        "117579",
+        "2835709",
+        "3399630",
+        "118471",
+        "591487",
+        "118584",
+        "118316",
+        "5830497",
+        "649121"
+      ],
+      "source": "Under Rabbi Mordechai Einbinder's Chabad of the Valley: its 2004 staff page has Rabbi Moshe Bryski as \"Conejo Regional Director\" (Agoura, Westlake, Oak Park, Thousand Oaks). Chabad of the Conejo's own \"Our Centers & Rabbis\" (chabadconejo.com/about): Chabad of Agoura Hills (Rabbi Moshe D. Bryski, Executive Director; Rabbi Leibel Kahanov, Co-Director), Oak Park (Levine), Westlake Village (Sapochinsky), North Ranch (Bistritzky), Thousand Oaks (Rabbi Chaim Bryski), Newbury Park (Schneerson), Calabasas (Friedman), Simi Valley (Gurary) and Moorpark (Heidingsfeld). \"We now have nine Chabad Houses\" (Rabbi Bryski to Lubavitch.com, June 19 2019, \"It's Forty Years for Chabad of the Conejo\"). Also its houses: the CTeen at Westlake Village and Chabad at Wood Ranch (Simi Valley's, Rabbi Mendel Gurary). Drawn round its houses, inside the Valley."
+    },
+    {
+      "id": "santa-barbara",
+      "parent": "west-coast",
+      "name": "Santa Barbara County",
+      "nameHe": "מחוז סנטה ברברה",
+      "head": "Mendel Loschak",
+      "headHe": "מענדל לושק",
+      "capital": "117567",
+      "membersIn": [
+        {
+          "counties": [
+            "06083"
+          ]
+        }
+      ],
+      "source": "Chabad of S. Barbara, \"dedicated to serving all Jews throughout S. Barbara County\": \"Today we have three facilities, four Rabbis\", listing Chabad @ UCSB (Isla Vista) and Chabad of Montecito beside it; Rabbi Mendel Loschak \"assumed the leadership of his late father, Rabbi Yosef Loschak\" (founder, 1979) in 2014 (sbchabad.org, About Us). Rabbi Chaim and Mushkie Loschak, Chabad of Montecito, \"were appointed by the head shliach of California, Rabbi Baruch Shlomo Cunin, and by Rabbi Mendel Loschak, shliach of Chabad of S. Barbara\" (COLlive, July 5 2022). Outline: Santa Barbara County.",
+      "outline": "areas"
     },
     {
       "id": "northern-nevada",
@@ -167,6 +212,24 @@
       "outline": "areas"
     },
     {
+      "id": "east-end",
+      "parent": "new-york-city",
+      "within": "long-island",
+      "name": "East End",
+      "nameHe": "האיסט אנד",
+      "head": "Leibel Baumgarten",
+      "headHe": "לייבל בוימגרטן",
+      "capital": "119792",
+      "members": [
+        "119792",
+        "117682",
+        "4000162",
+        "118489",
+        "118378"
+      ],
+      "source": "Under Rabbi Tuvia Teldon's Long Island. Rabbi Leibel Baumgarten \"oversees Chabad 'from Coram on east' as director of Chabad Lubavitch of the East End\" and \"oversees three Chabad houses: a full-service, year-round center in East Hampton, a weekend center in Southampton and a summer weekend satellite in Water Mill\" (Hilary Larson, The Jewish Week, on COLlive); Chabad of Montauk opened in 2018 \"under its umbrella organization, Chabad Lubavitch of The Hamptons\", directed by his son Rabbi Aizik Baumgarten (Montauk Sun); he and his wife Goldie are co-directors of Chabad Lubavitch of the Hamptons, East Hampton (27east, Nov 2014); chabad.org lists him, with Rabbi Mendy Goldberg, at Lubavitch of the East End, Coram. Its houses: Chabad of the Hamptons (East Hampton), Lubavitch of the East End (Coram), Chabad of Montauk, Chabad of Watermill (his sons) and Chabad of Southampton. Not Chabad of the North Fork (Mattituck) or Chabad North Haven (Sag Harbor): nothing seen ties them to him. Drawn round its houses."
+    },
+    {
       "id": "bronx",
       "parent": "new-york-city",
       "name": "The Bronx",
@@ -194,11 +257,31 @@
       "vaad": "Vaad Hashluchim of Queens",
       "vaadHe": "ועד השלוחים דקווינס",
       "vaadMembers": [
-        { "firstName": "Yossi", "lastName": "Blesofsky", "town": "Bayside" },
-        { "firstName": "Mendy", "lastName": "Hecht", "town": "Forest Hills" },
-        { "firstName": "Dovi", "lastName": "Steinmetz", "town": "Briarwood" },
-        { "firstName": "Zev", "lastName": "Wineberg", "town": "Long Island City" },
-        { "firstName": "Yerachmiel", "lastName": "Zalmanov", "town": "Oakland Gardens" }
+        {
+          "firstName": "Yossi",
+          "lastName": "Blesofsky",
+          "town": "Bayside"
+        },
+        {
+          "firstName": "Mendy",
+          "lastName": "Hecht",
+          "town": "Forest Hills"
+        },
+        {
+          "firstName": "Dovi",
+          "lastName": "Steinmetz",
+          "town": "Briarwood"
+        },
+        {
+          "firstName": "Zev",
+          "lastName": "Wineberg",
+          "town": "Long Island City"
+        },
+        {
+          "firstName": "Yerachmiel",
+          "lastName": "Zalmanov",
+          "town": "Oakland Gardens"
+        }
       ],
       "membersIn": [
         {
@@ -1196,7 +1279,11 @@
       "head": "Chaim Jacobs",
       "headHe": "חיים יעקבס",
       "capital": "117868",
-      "membersIn": [{"shape": "scotland"}],
+      "membersIn": [
+        {
+          "shape": "scotland"
+        }
+      ],
       "source": "The owner, Dec 20: \"why the hell did you not add Scotland as a sub-territory?\" Rabbi Chaim Jacobs, Lubavitch of Scotland (Glasgow): chabad.org's directory gives his position as \"Scottish Regional Director\"; he and his wife Sora \"arrived in Scotland\" in December 1969, when Lubavitch of Scotland opened in Giffnock (chabadinfo.com, \"Forty Five Years of Lubavitch in Scotland\"), and were \"co-directors of Lubavitch of Scotland for the past 45 years\" in May 2014 (chabad.org, \"A Young Chassid's Involvement in the Tefillin Campaign\"). Still in the UK shetach, under the Hanholo of Chabad Lubavitch UK. Members: the UK shetach's houses in Scotland: Lubavitch of Scotland and The Shul in The Park (Rabbi Mendel Jacobs) in Glasgow, and Chabad of Edinburgh (Rabbi Pinny Weinman), which is in Scotland; that Edinburgh answers to Rabbi Jacobs isn't stated in what was read. Outline: Scotland whole (data/shapes/scotland.geojson: Scotland and its seas, on GADM's England–Scotland line, cut to the map's UK).",
       "outline": "areas"
     },
@@ -1208,7 +1295,9 @@
       "head": "Mendel Edelman",
       "headHe": "מענדל אדלמן",
       "capital": "321552",
-      "areas": ["LUX"],
+      "areas": [
+        "LUX"
+      ],
       "source": "The owner, Nov 19: \"Luxomberg should also be a tat shetach\". Luxembourg stays in Rabbi Shabtai Slavaticki's Belgium shetach (the owner's list), as a sub-shetach under Rabbi Mendel Edelman, Chabad Lubavitch du Luxembourg (chabad.org; there since 2005). Outline: the country.",
       "outline": "areas"
     },
@@ -1220,7 +1309,9 @@
       "head": "Yossi Krinsky",
       "headHe": "יוסי קרינסקי",
       "capital": "extra-slovenia-ljubljana",
-      "areas": ["SVN"],
+      "areas": [
+        "SVN"
+      ],
       "source": "The owner, Nov 19: \"I change my mind krinsky is under Italy but it's a tat shetach now\" (on Nov 15 the owner had made Slovenia its own shetach). Rabbi Yossi and Rochele Krinsky, Slovenia's first resident shluchim, announced at the Kinus banquet on 8 Nov 2026 (Chabad.org on CrownHeights.info, COLlive, ChabadInfo), in Ljubljana. Slovenia is back in Rabbi Avraham Chazan's Italy shetach. Outline: the country.",
       "outline": "areas"
     },
@@ -1232,7 +1323,11 @@
       "head": "Levi Jaffe",
       "headHe": "לוי יפה",
       "capital": "118204",
-      "membersIn": [{ "shape": "brisbane-metro" }],
+      "membersIn": [
+        {
+          "shape": "brisbane-metro"
+        }
+      ],
       "source": "The owner, Dec 20: \"Make the the entire Australia sans tasmania and nsw under gutnick and groner, rename to Australia, and make current shetachim (besides for Victoria and rara) sub shetachim now\". Was its own shetach: the five metropolitan councils (City of Brisbane, Ipswich, Logan, Moreton Bay, Redland).",
       "outline": "areas"
     },
@@ -1244,7 +1339,11 @@
       "head": "Ari Rubin",
       "headHe": "ארי רובין",
       "capital": "3345551",
-      "membersIn": [{ "shape": "north-queensland" }],
+      "membersIn": [
+        {
+          "shape": "north-queensland"
+        }
+      ],
       "source": "The owner, Dec 20: \"Make the the entire Australia sans tasmania and nsw under gutnick and groner, rename to Australia, and make current shetachim (besides for Victoria and rara) sub shetachim now\". Was its own shetach: Mackay and north, Mount Isa, Cloncurry and the Gulf (37 local government areas).",
       "outline": "areas"
     },
@@ -1256,7 +1355,9 @@
       "head": "Yossi Engel",
       "headHe": "יוסי אנגל",
       "capital": "118614",
-      "areas": ["AU-SA"],
+      "areas": [
+        "AU-SA"
+      ],
       "source": "The owner, Dec 20: \"Make the the entire Australia sans tasmania and nsw under gutnick and groner, rename to Australia, and make current shetachim (besides for Victoria and rara) sub shetachim now\". Was its own shetach: the whole state.",
       "outline": "areas"
     },
@@ -1268,7 +1369,9 @@
       "head": "Shalom White",
       "headHe": "שלום וייט",
       "capital": "273337",
-      "areas": ["AU-WA"],
+      "areas": [
+        "AU-WA"
+      ],
       "source": "The owner, Dec 20: \"Make the the entire Australia sans tasmania and nsw under gutnick and groner, rename to Australia, and make current shetachim (besides for Victoria and rara) sub shetachim now\". Was its own shetach: the whole state.",
       "outline": "areas"
     },
@@ -1280,7 +1383,9 @@
       "head": "Ahron Blasberg",
       "headHe": "אהרן בלסברג",
       "capital": "2399960",
-      "areas": ["ABW"],
+      "areas": [
+        "ABW"
+      ],
       "source": "The owner, Dec 24: \"please add the head shluchim as like regional directors or whatever to the various Caribbean. So for example, you would have Fetterman in the Virgin Islands, or you would have the guy in Jamaica\". Under Rabbi Mendel Zarchi's Caribbean shetach. chabad.org's directory: Chabad Aruba (Noord), Rabbi Ahron Blasberg, Co-director; the country's own head center in data/country-heads.json. Outline: the country.",
       "outline": "areas"
     },
@@ -1292,7 +1397,9 @@
       "head": "Sholom Bluming",
       "headHe": "שלום בלומינג",
       "capital": "3829740",
-      "areas": ["BHS"],
+      "areas": [
+        "BHS"
+      ],
       "source": "The owner, Dec 24: \"please add the head shluchim as like regional directors or whatever to the various Caribbean. So for example, you would have Fetterman in the Virgin Islands, or you would have the guy in Jamaica\". Under Rabbi Mendel Zarchi's Caribbean shetach. chabad.org's directory: Chabad of the Bahamas (Nassau), Rabbi Sholom Bluming, Co-director; the country's own head center in data/country-heads.json. Outline: the country.",
       "outline": "areas"
     },
@@ -1304,7 +1411,9 @@
       "head": "Eli Chaikin",
       "headHe": "אלי חייקין",
       "capital": "3703572",
-      "areas": ["BRB"],
+      "areas": [
+        "BRB"
+      ],
       "source": "The owner, Dec 24: \"please add the head shluchim as like regional directors or whatever to the various Caribbean. So for example, you would have Fetterman in the Virgin Islands, or you would have the guy in Jamaica\". Under Rabbi Mendel Zarchi's Caribbean shetach. chabad.org's directory: Chabad of Barbados (Holetown), Rabbi Eli Chaikin; the country's own head center in data/country-heads.json. Outline: the country.",
       "outline": "areas"
     },
@@ -1316,7 +1425,9 @@
       "head": "Chaim Birnhack",
       "headHe": "חיים בירנהק",
       "capital": "5683685",
-      "areas": ["BMU"],
+      "areas": [
+        "BMU"
+      ],
       "source": "The owner, Dec 24: \"please add the head shluchim as like regional directors or whatever to the various Caribbean. So for example, you would have Fetterman in the Virgin Islands, or you would have the guy in Jamaica\". Under Rabbi Mendel Zarchi's Caribbean shetach. chabad.org's directory: Chabad Bermuda (Bermuda), Rabbi Chaim Birnhack; the country's own head center in data/country-heads.json. Outline: the country.",
       "outline": "areas"
     },
@@ -1328,7 +1439,9 @@
       "head": "Berel Pewzner",
       "headHe": "בערל פבזנר",
       "capital": "2043131",
-      "areas": ["CYM"],
+      "areas": [
+        "CYM"
+      ],
       "source": "The owner, Dec 24: \"please add the head shluchim as like regional directors or whatever to the various Caribbean. So for example, you would have Fetterman in the Virgin Islands, or you would have the guy in Jamaica\". Under Rabbi Mendel Zarchi's Caribbean shetach. chabad.org's directory: Chabad Cayman Jewish Community Center (Grand Cayman), Rabbi Berel Pewzner, Executive Director; the country's own head center in data/country-heads.json. Outline: the country.",
       "outline": "areas"
     },
@@ -1340,7 +1453,9 @@
       "head": "Refoel Silver",
       "headHe": "רפאל סילבר",
       "capital": "3764597",
-      "areas": ["CUW"],
+      "areas": [
+        "CUW"
+      ],
       "source": "The owner, Dec 24: \"please add the head shluchim as like regional directors or whatever to the various Caribbean. So for example, you would have Fetterman in the Virgin Islands, or you would have the guy in Jamaica\". Under Rabbi Mendel Zarchi's Caribbean shetach. chabad.org's directory: Chabad of Curaçao (Willemstad), Rabbi Refoel Silver, Co-director; the country's own head center in data/country-heads.json. Outline: the country.",
       "outline": "areas"
     },
@@ -1352,7 +1467,9 @@
       "head": "Shimon Pelman",
       "headHe": "שמעון פלמן",
       "capital": "671098",
-      "areas": ["DOM"],
+      "areas": [
+        "DOM"
+      ],
       "source": "The owner, Dec 24: \"please add the head shluchim as like regional directors or whatever to the various Caribbean. So for example, you would have Fetterman in the Virgin Islands, or you would have the guy in Jamaica\". Under Rabbi Mendel Zarchi's Caribbean shetach. chabad.org's directory: Chabad-Lubavitch of Dominican Republic (Santo Domingo), Rabbi Shimon Pelman, Co-director; the country's own head center in data/country-heads.json. Outline: the country; its other house, Chabad of the North Coast DR (Puerto Plata), under it.",
       "outline": "areas"
     },
@@ -1364,7 +1481,9 @@
       "head": "Boruch Rozmarin",
       "headHe": "ברוך רוזמרין",
       "capital": "2466586",
-      "areas": ["GRD"],
+      "areas": [
+        "GRD"
+      ],
       "source": "The owner, Dec 24: \"please add the head shluchim as like regional directors or whatever to the various Caribbean. So for example, you would have Fetterman in the Virgin Islands, or you would have the guy in Jamaica\". Under Rabbi Mendel Zarchi's Caribbean shetach. chabad.org's directory: Chabad Grenada (St. George), Rabbi Boruch Rozmarin, Director; the country's own head center in data/country-heads.json. Outline: the country.",
       "outline": "areas"
     },
@@ -1376,7 +1495,9 @@
       "head": "Yaakov Raskin",
       "headHe": "יעקב רסקין",
       "capital": "2581864",
-      "areas": ["JAM"],
+      "areas": [
+        "JAM"
+      ],
       "source": "The owner, Dec 24: \"please add the head shluchim as like regional directors or whatever to the various Caribbean. So for example, you would have Fetterman in the Virgin Islands, or you would have the guy in Jamaica\". Under Rabbi Mendel Zarchi's Caribbean shetach. chabad.org's directory: Chabad of Jamaica (Montego Bay), Rabbi Yaakov Y. Raskin, Director; the country's own head center in data/country-heads.json. Outline: the country.",
       "outline": "areas"
     },
@@ -1388,7 +1509,9 @@
       "head": "Yitzchok Gurewitch",
       "headHe": "יצחק גורביץ׳",
       "capital": "3101617",
-      "areas": ["BLM"],
+      "areas": [
+        "BLM"
+      ],
       "source": "The owner, Dec 24: \"please add the head shluchim as like regional directors or whatever to the various Caribbean. So for example, you would have Fetterman in the Virgin Islands, or you would have the guy in Jamaica\". Under Rabbi Mendel Zarchi's Caribbean shetach. chabad.org's directory: Chabad of S. Barth (Gustavia), Rabbi Yitzchok Gurewitch, Co-director; the country's own head center in data/country-heads.json. Outline: the country.",
       "outline": "areas"
     },
@@ -1400,7 +1523,9 @@
       "head": "Avraham Super",
       "headHe": "אברהם סופר",
       "capital": "4235761",
-      "areas": ["LCA"],
+      "areas": [
+        "LCA"
+      ],
       "source": "The owner, Dec 24: \"please add the head shluchim as like regional directors or whatever to the various Caribbean. So for example, you would have Fetterman in the Virgin Islands, or you would have the guy in Jamaica\". Under Rabbi Mendel Zarchi's Caribbean shetach. chabad.org's directory: Chabad of S. Lucia (Rodney Bay), Rabbi Avraham Super, Co-director; the country's own head center in data/country-heads.json. Outline: the country.",
       "outline": "areas"
     },
@@ -1412,7 +1537,10 @@
       "head": "Moishe Chanowitz",
       "headHe": "מוישע חנוביץ",
       "capital": "942512",
-      "areas": ["SXM", "MAF"],
+      "areas": [
+        "SXM",
+        "MAF"
+      ],
       "source": "The owner, Dec 24: \"please add the head shluchim as like regional directors or whatever to the various Caribbean. So for example, you would have Fetterman in the Virgin Islands, or you would have the guy in Jamaica\". Under Rabbi Mendel Zarchi's Caribbean shetach. chabad.org's directory: Chabad-Lubavitch of S. Maarten/Martin (Simpson Bay Village), Rabbi Moishe Chanowitz, Co-director; the country's own head center in data/country-heads.json. Outline: the country (both sides of the island: the house serves both).",
       "outline": "areas"
     },
@@ -1424,7 +1552,9 @@
       "head": "Shmulik Berkowitz",
       "headHe": "שמוליק ברקוביץ",
       "capital": "4564058",
-      "areas": ["TCA"],
+      "areas": [
+        "TCA"
+      ],
       "source": "The owner, Dec 24: \"please add the head shluchim as like regional directors or whatever to the various Caribbean. So for example, you would have Fetterman in the Virgin Islands, or you would have the guy in Jamaica\". Under Rabbi Mendel Zarchi's Caribbean shetach. chabad.org's directory: Chabad of Turks and Caicos Islands (Grace Bay), Rabbi Shmulik Berkowitz, Co-director; the country's own head center in data/country-heads.json. Outline: the country.",
       "outline": "areas"
     },
@@ -1436,8 +1566,12 @@
       "head": "Asher Federman",
       "headHe": "אשר פדרמן",
       "capital": "287605",
-      "members": ["287605"],
-      "areas": ["VIR"],
+      "members": [
+        "287605"
+      ],
+      "areas": [
+        "VIR"
+      ],
       "source": "The owner, Dec 24: \"please add the head shluchim as like regional directors or whatever to the various Caribbean. So for example, you would have Fetterman in the Virgin Islands, or you would have the guy in Jamaica\". Under Rabbi Mendel Zarchi's Caribbean shetach. chabad.org's directory: Chabad Lubavitch of the Virgin Islands (St. Thomas), Rabbi Asher Federman, Director; the country's own head center in data/country-heads.json. Outline: the country (the house, on Charlotte Amalie's harbour, is just off the map's coastline: listed).",
       "outline": "areas"
     }

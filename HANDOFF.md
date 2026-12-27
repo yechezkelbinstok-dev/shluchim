@@ -109,7 +109,26 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
 
 **No deploy checks after research pushes (owner, Dec 8: "I don't want you to be checking every time now. Page deploying ... I don't want that to become a new step of the research").** Push and report; don't poll GitHub Actions or Pages.
 
-## ▶ Dec 26 (latest): a third level, Polichenco's Baja inside Fradkin's San Diego & Baja (LIVE)
+## ▶ Dec 27 (latest): the East End, the Conejo and Santa Barbara County (LIVE)
+
+Owner, Dec 26: "I'm sure you can find more sub shetachim".
+- **East End** (`east-end`, inside Long Island): Rabbi Leibel Baumgarten "oversees Chabad 'from Coram on east' as
+  director of Chabad Lubavitch of the East End" (The Jewish Week, on COLlive); Montauk opened "under its umbrella
+  organization, Chabad Lubavitch of The Hamptons" (Montauk Sun, 2018); chabad.org lists him at Lubavitch of the East End,
+  Coram. Houses: the Hamptons, Coram, Montauk, Watermill, Southampton. Not the North Fork or North Haven (nothing seen).
+- **The Conejo** (`conejo`, inside the Valley): Rabbi Moshe Bryski, "Conejo Regional Director" on Chabad of the Valley's
+  2004 staff page; Chabad of the Conejo's own "Our Centers & Rabbis" lists nine (Agoura Hills, Oak Park, Westlake
+  Village, North Ranch, Thousand Oaks, Newbury Park, Calabasas, Simi Valley, Moorpark); "We now have nine Chabad Houses"
+  (Lubavitch.com, 2019). Moorpark is now in the Valley too (`members`), through the Conejo.
+- **Santa Barbara County** (`santa-barbara`, under the West Coast): Rabbi Mendel Loschak, Chabad of S. Barbara ("three
+  facilities, four Rabbis"; UCSB and Montecito), who with Rabbi Cunin appointed the Montecito shluchim (COLlive, 2022).
+- Looked at, not drawn: the Santa Clarita Valley (Rabbi Choni Marozov, "Regional Director" in 2004; his son-in-law opened
+  Saugus; one source), Ventura (Rabbi Yakov Latowicz, "Regional Director" in 2004; nothing ties Ojai, Oxnard or Camarillo
+  to him now), Chabad of South Carolina (Rabbi Hesh Epstein; its rabbis are all in Columbia), Long Beach & Orange County
+  and Nassau (Chabadpedia only).
+- `data/sub-shetachim.json` is now written with `json.dumps(..., indent=2)` throughout.
+
+## ▶ Dec 26: a third level, Polichenco's Baja inside Fradkin's San Diego & Baja (LIVE)
 
 Owner, Dec 26: "I think maybe there should be a third level so we can have also for example polechenko also".
 - `data/sub-shetachim.json`: a sub-shetach can now have **`within`**: the id of another sub-shetach of the same shetach.
