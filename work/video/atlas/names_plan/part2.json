@@ -1247,7 +1247,7 @@ false
 ]
 },
 "Bordeaux": {
-"side": 1,
+"side": 6,
 "stop": false,
 "at": [
 2718.5332846625347,
@@ -1436,14 +1436,8 @@ false
 ],
 [
 16836,
-21990,
-false,
-false
-],
-[
-24042,
 35376,
-true,
+false,
 false
 ]
 ]
@@ -1896,14 +1890,8 @@ false,
 false
 ],
 [
-23790,
-24102,
-false,
-false
-],
-[
-27360,
-28368,
+23784,
+28356,
 false,
 false
 ],
