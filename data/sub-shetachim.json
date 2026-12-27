@@ -1661,6 +1661,294 @@
         "6350334"
       ],
       "outline": "areas"
+    },
+    {
+      "id": "tel-aviv",
+      "parent": "israel",
+      "name": "Tel Aviv-Yafo",
+      "nameHe": "תל אביב-יפו",
+      "head": "Yossi Gerlitzky",
+      "headHe": "יוסי גרליצקי",
+      "capital": "117935",
+      "membersIn": [
+        {
+          "shape": "il-tel-aviv"
+        }
+      ],
+      "source": "Chabadpedia (תל אביב-יפו): \"שליח ראשי=הרב יוסף שמואל גערליצקי\", \"עשרות בתי חב\"ד קיימים בעיר, בראשות השליח הראשי הרב יוסף שמואל גרליצקי\"; Anash: \"Tel Aviv Head Shliach Celebrates 70th at the Kinus in New York\"; chabad.org lists him as director of Merkaz Chabad Lubavitch - Tel Aviv. Its area: the city's municipal lines (OpenStreetMap, data/shapes/il-tel-aviv.geojson): a city's network is the whole city (owner, Dec 27: \"Do the Israeli cities next\").",
+      "outline": "areas"
+    },
+    {
+      "id": "rishon-lezion",
+      "parent": "israel",
+      "name": "Rishon LeZion",
+      "nameHe": "ראשון לציון",
+      "head": "Yitzchok Gruzman",
+      "headHe": "יצחק גרוזמן",
+      "capital": "118156",
+      "membersIn": [
+        {
+          "shape": "il-rishon-lezion"
+        }
+      ],
+      "source": "ChabadInfo, \"New Shluchim to Rishon Lezion\": \"The Shluchim of Rishon Lezion, led by the head Shliach and Chairman of the Chabad Houses in the city, Rabbi Yitzchak Grouzman\"; COLlive, \"50 Central Israeli Shluchim Join Annual Kinus\": \"Rabbi Yitzchok Gruzman, head Shliach to Rishon Letzion\"; Chabadpedia (ראשון לציון): \"בית חב\"ד המרכזי - מנוהל על ידי השליח הראשי הרב יצחק גרוזמן\". Its area: the city's municipal lines (OpenStreetMap, data/shapes/il-rishon-lezion.geojson): a city's network is the whole city (owner, Dec 27: \"Do the Israeli cities next\").",
+      "outline": "areas"
+    },
+    {
+      "id": "petach-tikva",
+      "parent": "israel",
+      "name": "Petach Tikva",
+      "nameHe": "פתח תקווה",
+      "head": "Asher Deitsch",
+      "headHe": "אשר דייטש",
+      "capital": "118140",
+      "membersIn": [
+        {
+          "shape": "il-petach-tikva"
+        }
+      ],
+      "source": "COLlive, \"Rabbi From Vermont Appointed in Israel\": \"Petah Tikva Head Shliach Rabbi Asher Deitch\"; Chabadpedia (פתח תקווה): \"הרב אשר זאב דייטש - שליח ראשי\"; chabad.org lists him as director of Chabad of Petach Tikva. Its area: the city's municipal lines (OpenStreetMap, data/shapes/il-petach-tikva.geojson): a city's network is the whole city (owner, Dec 27: \"Do the Israeli cities next\").",
+      "outline": "areas"
+    },
+    {
+      "id": "netanya",
+      "parent": "israel",
+      "name": "Netanya",
+      "nameHe": "נתניה",
+      "head": "Menachem Wolpe",
+      "headHe": "מנחם וולפא",
+      "capital": "118128",
+      "membersIn": [
+        {
+          "shape": "il-netanya"
+        }
+      ],
+      "source": "A Chassidisher Derher, Teves 5785 (\"Pinpoints: Netanya\"): \"Rabbi Menachem Wolpe, the city's head shliach\", and under his photo \"Rabbi Menachem Wolpe, head shliach to Netanya\"; Chabadpedia (נתניה): \"בית חב\"ד המרכזי - השליח הראשי ויו\"ר המוסדות: הרב מנחם וולפא\"; chabad.org lists him (Menachem Volpo) as director of Chabad of Netanya - Kiryat Nordao. Its area: the city's municipal lines (OpenStreetMap, data/shapes/il-netanya.geojson): a city's network is the whole city (owner, Dec 27: \"Do the Israeli cities next\").",
+      "outline": "areas"
+    },
+    {
+      "id": "beer-sheva",
+      "parent": "israel",
+      "name": "Be'er Sheva",
+      "nameHe": "באר שבע",
+      "head": "Zalman Gorelik",
+      "headHe": "זלמן גורליק",
+      "capital": "118035",
+      "membersIn": [
+        {
+          "shape": "il-beer-sheva"
+        }
+      ],
+      "source": "Ohr Chabad's team page: \"Rabbi Zalman Gorelik, Head Shliach of Beersheva. Rabbi Gorelik is the head shliach to Chabad of Be'er Sheva\"; Chabadpedia (באר שבע): \"שלוחים מרכזיים=הרב זלמן גורליק\"; chabad.org lists him as director of the Chabad Center of Be'er Sheva. Its area: the city's municipal lines (OpenStreetMap, data/shapes/il-beer-sheva.geojson): a city's network is the whole city (owner, Dec 27: \"Do the Israeli cities next\").",
+      "outline": "areas"
+    },
+    {
+      "id": "safed",
+      "parent": "israel",
+      "name": "Safed",
+      "nameHe": "צפת",
+      "head": "Chaim Kaplan",
+      "headHe": "חיים קפלן",
+      "capital": "118006",
+      "membersIn": [
+        {
+          "shape": "il-safed"
+        }
+      ],
+      "source": "Lubavitch.com, \"Mystic Mountain\": \"Rabbi Chaim Kaplan, the head Chabad emissary in the city today\" (his father Rabbi Aryeh Leib Kaplan was sent by the Rebbe in 1973); COLlive (Rabbi Krinsky in Tzfas, 2022): \"the Shliach in Tzfas, Rabbi Chaim Kaplan\"; chabad.org lists him as director of Agudat Kiryat Chabad-Chabad of Safed. Its area: the city's municipal lines (OpenStreetMap, data/shapes/il-safed.geojson): a city's network is the whole city (owner, Dec 27: \"Do the Israeli cities next\").",
+      "outline": "areas"
+    },
+    {
+      "id": "eilat",
+      "parent": "israel",
+      "name": "Eilat",
+      "nameHe": "אילת",
+      "head": "Yosef Hecht",
+      "headHe": "יוסף העכט",
+      "capital": "118024",
+      "membersIn": [
+        {
+          "shape": "il-eilat"
+        }
+      ],
+      "source": "Chabadpedia (אילת): \"רב העיר והשליח הראשי=הרב יוסף הכט\", \"וכיום השליח הראשי הוא הרב יוסף הכט ועמו פועלים בשליחות מנהלי בתי חב\"ד ומנהלי מוסדות חב\"ד\"; Lubavitch.com (Chabad at Ramon Airport): \"Rabbi Yosef Hecht, Chief Rabbi of Eilat\"; chabad.org lists him at Chabad of Eilat. Its area: the city's municipal lines (OpenStreetMap, data/shapes/il-eilat.geojson): a city's network is the whole city (owner, Dec 27: \"Do the Israeli cities next\").",
+      "outline": "areas"
+    },
+    {
+      "id": "tiberias",
+      "parent": "israel",
+      "name": "Tiberias",
+      "nameHe": "טבריה",
+      "head": "Arye Leib Kramer",
+      "headHe": "אריה לייב קרמר",
+      "capital": "118070",
+      "membersIn": [
+        {
+          "shape": "il-tiberias"
+        }
+      ],
+      "source": "Chabadpedia (טבריה): Rabbi Yosef Kramer \"כיהן כשליח ראשי\", and \"לאחר פטירתו בשנת תשפ\"ה, ממלאים את מקומו אשתו מרת איטא, בנו הרב אריה ליב קרמר כשליח ראשי ומנהל המוסדות\"; COLlive: Rabbi Yosef Kramer passed away on 28 Iyar 5785; chabad.org lists Arye Leib Kramer as director of Chabad of Tiberias. Its area: the city's municipal lines (OpenStreetMap, data/shapes/il-tiberias.geojson): a city's network is the whole city (owner, Dec 27: \"Do the Israeli cities next\").",
+      "outline": "areas"
+    },
+    {
+      "id": "herzliya",
+      "parent": "israel",
+      "name": "Herzliya",
+      "nameHe": "הרצליה",
+      "head": "Tamir Kastiel",
+      "headHe": "תמיר קסטיאל",
+      "capital": "6675499",
+      "membersIn": [
+        {
+          "shape": "il-herzliya"
+        }
+      ],
+      "source": "Chabadpedia (הרצליה): \"בית חב\"ד המרכזי. מנהלים: השליח הראשי הרב תמיר קסטיאל\"; COLlive: Rabbi Yisroel Halperin, \"a longtime devoted Shliach in Herzliya ... who established a network of Chabad Centers in the city\", passed away on 5 Elul 5782; chabad.org lists Tamir Kastiel as co-director of Chabad of Hertzliya. Its area: the city's municipal lines (OpenStreetMap, data/shapes/il-herzliya.geojson): a city's network is the whole city (owner, Dec 27: \"Do the Israeli cities next\").",
+      "outline": "areas"
+    },
+    {
+      "id": "modiin",
+      "parent": "israel",
+      "name": "Modi'in",
+      "nameHe": "מודיעין",
+      "head": "Boruch Slonim",
+      "headHe": "ברוך סלונים",
+      "capital": "118264",
+      "membersIn": [
+        {
+          "shape": "il-modiin"
+        }
+      ],
+      "source": "Chabadpedia (מודיעין-מכבים-רעות): \"השליח הראשי בעיר הוא הרב ברוך סלונים\"; chabad.org lists him as director of Chabad of Modiin. Its area: the city's municipal lines (OpenStreetMap, data/shapes/il-modiin.geojson): a city's network is the whole city (owner, Dec 27: \"Do the Israeli cities next\").",
+      "outline": "areas"
+    },
+    {
+      "id": "rosh-haayin",
+      "parent": "israel",
+      "name": "Rosh HaAyin",
+      "nameHe": "ראש העין",
+      "head": "Binyamin Akiva",
+      "headHe": "בנימין עקיבא",
+      "capital": "118154",
+      "membersIn": [
+        {
+          "shape": "il-rosh-haayin"
+        }
+      ],
+      "source": "Chabadpedia (ראש העין): \"השליח הראשי הרב בנימין עקיבא - יו\"ר בית חב\"ד המרכזי\"; chabad.org lists him as co-director of Chabad of Rosh ha-Ayin. Its area: the city's municipal lines (OpenStreetMap, data/shapes/il-rosh-haayin.geojson): a city's network is the whole city (owner, Dec 27: \"Do the Israeli cities next\").",
+      "outline": "areas"
+    },
+    {
+      "id": "netivot",
+      "parent": "israel",
+      "name": "Netivot",
+      "nameHe": "נתיבות",
+      "head": "Yashar Edrei",
+      "headHe": "ישר אדרעי",
+      "capital": "118126",
+      "membersIn": [
+        {
+          "shape": "il-netivot"
+        }
+      ],
+      "source": "Chabadpedia (נתיבות): \"בניהולו של השליח הראשי הרב ישר אדרעי\", \"הרב ישר אדרעי - שליח ראשי\"; chabad.org lists him as director of Chabad of Netivot. Its area: the city's municipal lines (OpenStreetMap, data/shapes/il-netivot.geojson): a city's network is the whole city (owner, Dec 27: \"Do the Israeli cities next\").",
+      "outline": "areas"
+    },
+    {
+      "id": "nahariya",
+      "parent": "israel",
+      "name": "Nahariya",
+      "nameHe": "נהריה",
+      "head": "Boruch Wilhelm",
+      "headHe": "ברוך ווילהלם",
+      "capital": "118116",
+      "membersIn": [
+        {
+          "shape": "il-nahariya"
+        }
+      ],
+      "source": "Chabadpedia (נהריה): \"הרב ברוך וילהלם המכהן כשליח ראשי\" (after Rabbi Yisrael Baruch Butman, \"השליח הראשי\", passed away in 5774); chabad.org lists him as director of Chabad of Nahariya. Its area: the city's municipal lines (OpenStreetMap, data/shapes/il-nahariya.geojson): a city's network is the whole city (owner, Dec 27: \"Do the Israeli cities next\").",
+      "outline": "areas"
+    },
+    {
+      "id": "beit-shemesh",
+      "parent": "israel",
+      "name": "Beit Shemesh",
+      "nameHe": "בית שמש",
+      "head": "Eliezer Weiner",
+      "headHe": "אליעזר ויינר",
+      "capital": "118039",
+      "membersIn": [
+        {
+          "shape": "il-beit-shemesh"
+        }
+      ],
+      "source": "Chabadpedia (בית שמש): \"שליח הרבי לעיר, הרב אליעזר ויינר\", and (ברוך צדוק) \"השליח הראשי בעיר הרב אליעזר ויינר\"; chabad.org lists him as director of Chabad of Beit Shemesh. Its area: the city's municipal lines (OpenStreetMap, data/shapes/il-beit-shemesh.geojson): a city's network is the whole city (owner, Dec 27: \"Do the Israeli cities next\").",
+      "outline": "areas"
+    },
+    {
+      "id": "kfar-yona",
+      "parent": "israel",
+      "name": "Kfar Yona",
+      "nameHe": "כפר יונה",
+      "head": "Nechemya Schmerling",
+      "headHe": "נחמיה שמרלינג",
+      "capital": "118096",
+      "membersIn": [
+        {
+          "shape": "il-kfar-yona"
+        }
+      ],
+      "source": "Chabadpedia (חיים לוי יצחק סלומון): \"השליח הראשי - הרב נחמיה שמרלינג\"; chabad.org lists him as director of Chabad of Kfar Yona. Its area: the city's municipal lines (OpenStreetMap, data/shapes/il-kfar-yona.geojson): a city's network is the whole city (owner, Dec 27: \"Do the Israeli cities next\").",
+      "outline": "areas"
+    },
+    {
+      "id": "kiryat-tivon",
+      "parent": "israel",
+      "name": "Kiryat Tivon",
+      "nameHe": "קריית טבעון",
+      "head": "Menashe Althaus",
+      "headHe": "מנשה אלטהויז",
+      "capital": "118149",
+      "membersIn": [
+        {
+          "shape": "il-kiryat-tivon"
+        }
+      ],
+      "source": "Chabadpedia (קריית טבעון): \"הרב מנשה אלטהויז - השליח הראשי של הרבי בעיר ומנהל מוסדות חב\"ד ביישוב\"; chabad.org lists him as co-director of Chabad of Kiryat Tivon. Its area: the city's municipal lines (OpenStreetMap, data/shapes/il-kiryat-tivon.geojson): a city's network is the whole city (owner, Dec 27: \"Do the Israeli cities next\").",
+      "outline": "areas"
+    },
+    {
+      "id": "raanana",
+      "parent": "israel",
+      "name": "Ra'anana",
+      "nameHe": "רעננה",
+      "head": "Eliyahu Shadmi",
+      "headHe": "אליהו שדמי",
+      "capital": "118166",
+      "membersIn": [
+        {
+          "shape": "il-raanana"
+        }
+      ],
+      "source": "Chabadpedia (רעננה): \"בית חב\"ד המרכזי - בניהול השליח הראשי לעיר הרב אליהו שדמי (נפתח בשנת תשמ\"ו)\"; chabad.org lists him at Chabad Raanana. Its area: the city's municipal lines (OpenStreetMap, data/shapes/il-raanana.geojson): a city's network is the whole city (owner, Dec 27: \"Do the Israeli cities next\").",
+      "outline": "areas"
+    },
+    {
+      "id": "arad",
+      "parent": "israel",
+      "name": "Arad",
+      "nameHe": "ערד",
+      "head": "Yaakov Mendelson",
+      "headHe": "יעקב מנדלסון",
+      "capital": "118136",
+      "membersIn": [
+        {
+          "shape": "il-arad"
+        }
+      ],
+      "source": "Ohr Chabad's team page: \"Rabbi Yaakov Mendelson, Head Shliach of Arad. Rabbi Mendelson is the head shliach to Arad and director of Or Menachem schools\"; Chabadpedia (ערד): after Rabbi Ben Tzion Lipsker passed away in 5770, \"חתנו הרב יעקב מנדלסון ממלא את מקומו בניהול מוסדות חב\"ד\"; chabad.org lists him at Chabad of Arad. Its area: the city's municipal lines (OpenStreetMap, data/shapes/il-arad.geojson): a city's network is the whole city (owner, Dec 27: \"Do the Israeli cities next\").",
+      "outline": "areas"
     }
   ]
 }

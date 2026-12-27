@@ -109,7 +109,33 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
 
 **No deploy checks after research pushes (owner, Dec 8: "I don't want you to be checking every time now. Page deploying ... I don't want that to become a new step of the research").** Push and report; don't poll GitHub Actions or Pages.
 
-## ▶ Dec 27 (latest): local areas (the third level) checked, renamed, redrawn and on a switch; Saudi Arabia's second head (LIVE)
+## ▶ Dec 27 (latest): the Israeli cities: 18 city head shluchim under Rabbi Aharonov, on the municipal lines (LIVE)
+
+Owner, Dec 27: "Do the Israeli cities next". Each city whose head shliach is named by two sources (Chabadpedia alone is
+not enough) is a sub-shetach of `israel`, drawn on its municipal lines from OpenStreetMap (Nominatim, relation per city;
+`data/shapes/il-<id>.geojson`, simplified to about 40 m, the relation id and "© OpenStreetMap contributors, ODbL" in
+each file). Each entry's `source` quotes what was read.
+- **Named "head shliach" in the news as well as in Chabadpedia**: Tel Aviv-Yafo (Yossi Gerlitzky; Anash), Rishon LeZion
+  (Yitzchok Gruzman; ChabadInfo and COLlive), Petach Tikva (Asher Deitsch; COLlive), Netanya (Menachem Wolpe; Derher
+  Teves 5785, read through Firecrawl: derher.org is behind Cloudflare), Be'er Sheva (Zalman Gorelik; Ohr Chabad's team
+  page), Arad (Yaakov Mendelson; Ohr Chabad), Safed (Chaim Kaplan; Lubavitch.com: "the head Chabad emissary in the city
+  today").
+- **Chabadpedia's "השליח הראשי" with chabad.org listing him at the city's central house**: Eilat (Yosef Hecht, also
+  "Chief Rabbi of Eilat", Lubavitch.com), Tiberias (Arye Leib Kramer, after his father Rabbi Yosef Kramer passed away
+  on 28 Iyar 5785, COLlive), Herzliya (Tamir Kastiel, after Rabbi Yisroel Halperin passed away on 5 Elul 5782,
+  COLlive), Modi'in (Boruch Slonim), Rosh HaAyin (Binyamin Akiva), Netivot (Yashar Edrei), Nahariya (Boruch Wilhelm),
+  Beit Shemesh (Eliezer Weiner), Kfar Yona (Nechemya Schmerling), Kiryat Tivon (Menashe Althaus), Ra'anana (Eliyahu
+  Shadmi).
+- **Not drawn yet**: Holon (Chabadpedia: Dovid Gurary; the city's chief rabbi is Rabbi Yochanan Gurary, and chabad.org
+  has Yerachmiel Gorelik directing Chabad of Holon), Nof HaGalil (Chabadpedia: Shimshon Halperin; Anash: Rabbi Dovid
+  Nachshon "Chairman of Chabad Institutions in Nof HaGalil"), Gedera (Binyomin Karniel; one house in the data), Ramla and
+  Nes Ziona (Chabadpedia only), and no head found for Jerusalem, Haifa, Ashdod, Kiryat Malachi, Kiryat Gat, Rehovot,
+  Lod, Hadera, Ashkelon, Bnei Brak or Ramat Gan.
+- One Tel Aviv house (Chabad of Kiryat Shalom, 118170) has its point on the beach, a few metres off the city's land; it
+  is still counted in Tel Aviv.
+- `nameCity` now ignores spaces and hyphens, so "מרכז חב"ד ליובאוויטש - תל-אביב" no longer gets ", תל אביב" after it.
+
+## ▶ Dec 27: local areas (the third level) checked, renamed, redrawn and on a switch; Saudi Arabia's second head (LIVE)
 
 Owner, Dec 27: "are you sure about all the third level down shetachim like conejo for example / Also there should be a
 way to turn them down to only have second level sub also they should have a diff name also they are drawn terrible and

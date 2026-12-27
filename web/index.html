@@ -4606,7 +4606,9 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
   // A shetach's card: its head (or "Overseen by" for a territory, "Shluchim: … family"), its capital(s), its centers
   // A flagship's name and its town, the town left off when the name already says it ("Chabad Lubavitch of the
   // Panhandle - Tallahassee", not "…Tallahassee, Tallahassee")
-  const nameCity = (name, city) => `${esc(name)}${city && !String(name).toLowerCase().includes(String(city).toLowerCase()) ? `, ${esc(city)}` : ''}`;
+  // (the city only where the name lacks it, spaces and hyphens aside: "מרכז חב"ד ליובאוויטש - תל-אביב" is in תל אביב already)
+const flatName = (x) => String(x).toLowerCase().replace(/[\s\-–־'"׳״.]/g, '');
+const nameCity = (name, city) => `${esc(name)}${city && !flatName(name).includes(flatName(city)) ? `, ${esc(city)}` : ''}`;
   function shetachHTML(s, zoomBtn) {
     // (the page's capitals, which hold both languages: name, town and claimant in Hebrew too)
     const caps = capitals.filter((c) => !c.honor && c.s === s);
