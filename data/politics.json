@@ -2661,8 +2661,8 @@
   },
   {
    "id": "florida-vaad",
-   "title": "Avrohom Korf and his son Benjy: who runs Florida",
-   "title_he": "הרב אברהם קארף ובנו בנג׳י: מי מנהל את פלורידה",
+   "title": "Avrohom Korf and his son Benjy: the vaad that locked Benjy out",
+   "title_he": "הרב אברהם קארף ובנו בנג׳י: הוועד שנעל את בנג׳י בחוץ",
    "kinds": [
     "succession",
     "family"
@@ -2677,10 +2677,10 @@
    ],
    "start": "2019",
    "end": null,
-   "about": "Benjy had run the LEC, his father's school in Miami, for many years, and nobody liked him. The talk was that he was trying to push his father out and take Florida over himself. In answer, Avrohom handed Florida to a vaad of shluchim and wrote that its decisions are final.",
-   "about_he": "בנג׳י ניהל שנים רבות את ה-LEC, בית הספר של אביו במיאמי, ואף אחד לא אהב אותו. דובר שהוא ניסה לדחוק את אביו החוצה ולתפוס בעצמו את פלורידה. בתגובה מסר אברהם את פלורידה לוועד של שלוחים, וכתב שהחלטותיו סופיות.",
-   "status": "That locked Benjy out: from then on Florida always has a vaad over its head shliach. Merkos named him head shliach when his father died in 5785, but with the vaad over him he isn't the real head.",
-   "status_he": "בזה נעל אותו בחוץ: מאז יש תמיד ועד מעל השליח הראשי של פלורידה. מרכז לעניני חינוך מינה אותו לשליח ראשי כשאביו נפטר בתשפ״ה, אבל עם הוועד מעליו הוא לא הראש באמת.",
+   "about": "Benjy ran the LEC, his father's school in Miami, for about twenty years, and everyone hated him. Rumor had it he was trying to force his father out and take Florida for himself. His father hit back: he put Florida under a vaad of shluchim and wrote to every shliach that its decisions were final.",
+   "about_he": "בנג׳י ניהל כעשרים שנה את מרכז החינוך ליובאוויטש, בית הספר של אביו במיאמי, וכולם שנאו אותו. השמועה הייתה שהוא מנסה לדחוק את אביו החוצה ולקחת את פלורידה לעצמו. אביו החזיר לו: הוא העמיד את פלורידה תחת ועד של שלוחים, וכתב לכל השלוחים שהחלטות הוועד סופיות.",
+   "status": "That locked Benjy out for good. Florida now always has a vaad over its head shliach, so when his father died in 5785 Benjy got the title but not the power.",
+   "status_he": "בזה נעל את בנג׳י בחוץ לתמיד. מאז יש לפלורידה תמיד ועד מעל השליח הראשי, כך שכשאביו נפטר בתשפ״ה בנג׳י קיבל את התואר, אבל לא את השלטון.",
    "sides": [
     {
      "who": [
@@ -2703,13 +2703,13 @@
    "story": [
     {
      "when": "",
-     "what": "Benjy runs the LEC, his father's school in Miami, for many years, and nobody likes him.",
+     "what": "Benjy runs the LEC, his father's school in Miami, for about twenty years, and everyone hates him.",
      "src": [],
      "ownerWord": true
     },
     {
      "when": "",
-     "what": "The talk is that Benjy is trying to push his father out and take Florida over himself.",
+     "what": "Rumor has it he is trying to force his father out and take Florida for himself.",
      "src": [],
      "ownerWord": true
     },
@@ -2745,7 +2745,7 @@
     },
     {
      "when": "",
-     "what": "Making the vaad is the father's answer to his son: it locks Benjy out, since from now on there is always a vaad over Florida's head shliach, and he can't be the real head.",
+     "what": "His father hits back. The vaad is how he does it: from now on there is always a vaad over Florida's head shliach, so Benjy is locked out of really running Florida for good.",
      "src": [],
      "ownerWord": true
     },
@@ -2791,7 +2791,7 @@
     }
    },
    "confidence": "medium",
-   "open": "When Benjy took over the LEC is not in print, and neither is the talk that he was pushing his father out.",
+   "open": "No source gives the year Benjy took over the LEC, or the rumor that he was trying to force his father out.",
    "ownerWord": "Benjy ran the LEC for a long time and everyone hated him. The rumor was that he was trying to force his father out to seize control; in retaliation his father made a vaad, which locked Benjy out for good: from now on there's a vaad, so he can't be the actual head."
   }
  ],

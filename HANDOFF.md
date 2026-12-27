@@ -6579,6 +6579,10 @@ the owner's own IDF control map, like southern Lebanon and Syria: see "ISRAEL'S 
   since 5779, under Avrohom's former-head line only (Benjy has no people entry, so it shows once). The owner's lines are
   `ownerWord` story entries; the letters (COLlive 2020, CrownHeights.info 2020), the 2023 vote (COLlive) and Merkos
   naming Benjy (Anash.org, Aug 2025) are sourced. When Benjy took over the LEC isn't in print.
+  Then (owner: "blandly written, horrendous ... You didn't fully bring out the point at all"): rewritten to land it:
+  "for about twenty years, and everyone hated him. Rumor had it he was trying to force his father out ... His father hit
+  back ... That locked Benjy out for good ... Benjy got the title but not the power." ("about twenty years" is the
+  owner's estimate; no source gives the year.)
 - New Jersey: no fight of Moshe Herson's is in print; asked the owner what happened there.
 - Gurary is גוראריה in Hebrew everywhere in the politics data now (Chabadpedia's spelling).
 
