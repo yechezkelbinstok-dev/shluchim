@@ -1323,8 +1323,8 @@ true,
 false
 ],
 [
-35586,
-35826,
+35568,
+35808,
 true,
 false
 ]
@@ -1391,7 +1391,7 @@ true,
 false
 ],
 [
-19902,
+19896,
 21876,
 true,
 false
@@ -1486,8 +1486,14 @@ false
 "on": [
 [
 6894,
-14652,
+7770,
 true,
+true
+],
+[
+8040,
+14652,
+false,
 false
 ],
 [
@@ -1517,12 +1523,6 @@ false
 33798,
 false,
 false
-],
-[
-35790,
-36030,
-false,
-false
 ]
 ]
 },
@@ -1541,9 +1541,9 @@ false
 ],
 "on": [
 [
-7614,
+6936,
 14640,
-false,
+true,
 false
 ],
 [
@@ -1570,12 +1570,12 @@ false
 "on": [
 [
 9054,
-17454,
+17430,
 false,
 true
 ],
 [
-17724,
+17700,
 19950,
 false,
 true
@@ -1844,26 +1844,26 @@ false
 "name": "FRANCE",
 "on": [
 [
-846,
-1272,
+834,
+1278,
 false,
 false
 ],
 [
-6816,
+6804,
 7884,
 false,
 false
 ],
 [
-14298,
-14754,
+14304,
+14760,
 false,
 false
 ],
 [
 16260,
-17016,
+16950,
 false,
 false
 ],
@@ -1889,8 +1889,8 @@ false,
 "name": "FRANCE",
 "on": [
 [
-33672,
-35772,
+33720,
+35766,
 false,
 false
 ]
@@ -1910,7 +1910,7 @@ false,
 false
 ],
 [
-7554,
+7548,
 7902,
 false,
 false
@@ -1928,8 +1928,8 @@ false,
 false
 ],
 [
-23784,
-26154,
+23790,
+26160,
 false,
 false
 ],
@@ -1940,14 +1940,14 @@ false,
 false
 ],
 [
-33588,
+33594,
 33924,
 false,
 false
 ],
 [
-35478,
-35784,
+35424,
+35772,
 false,
 false
 ]
@@ -1967,7 +1967,7 @@ false,
 false
 ],
 [
-9150,
+9546,
 13476,
 false,
 false
@@ -1994,25 +1994,25 @@ false
 "name": "GERMANY",
 "on": [
 [
-294,
-1032,
+312,
+1044,
 false,
 false
 ],
 [
-6918,
-7632,
+7002,
+7542,
 false,
 false
 ],
 [
-14358,
-15372,
+14364,
+15354,
 false,
 false
 ],
 [
-16026,
+16092,
 16388,
 false,
 24
@@ -2028,7 +2028,7 @@ false,
 "on": [
 [
 16364,
-17496,
+17526,
 24,
 false
 ],
@@ -2039,14 +2039,14 @@ false,
 false
 ],
 [
-21678,
-21918,
+21660,
+21900,
 false,
 false
 ],
 [
 23970,
-26052,
+26094,
 false,
 false
 ]
@@ -2060,8 +2060,8 @@ false
 "name": "POLAND",
 "on": [
 [
-294,
-1032,
+258,
+1008,
 false,
 false
 ],
@@ -2072,8 +2072,8 @@ false,
 false
 ],
 [
-14604,
-15426,
+14610,
+15420,
 false,
 false
 ],
@@ -2084,7 +2084,7 @@ false,
 false
 ],
 [
-16782,
+16794,
 19260,
 false,
 true
@@ -2099,14 +2099,14 @@ true
 "name": "SOVIET UNION",
 "on": [
 [
-240,
-990,
+168,
+900,
 false,
 false
 ],
 [
-1008,
-1248,
+948,
+1206,
 false,
 false
 ],
@@ -2129,7 +2129,7 @@ false,
 false
 ],
 [
-18024,
+18030,
 20862,
 false,
 false
@@ -2144,14 +2144,14 @@ false
 "name": "TURKEY",
 "on": [
 [
-1008,
-1410,
+1038,
+1452,
 false,
 false
 ],
 [
-6540,
-6948,
+6498,
+6894,
 false,
 false
 ]
@@ -2186,14 +2186,14 @@ false,
 false
 ],
 [
-6774,
-7032,
+6780,
+7038,
 false,
 false
 ],
 [
-16710,
-16950,
+16746,
+16986,
 false,
 false
 ]
@@ -2207,26 +2207,26 @@ false
 "name": "SWEDEN",
 "on": [
 [
-222,
-780,
+216,
+786,
 false,
 false
 ],
 [
-15258,
-16230,
+15276,
+16212,
 false,
 false
 ],
 [
-16872,
+16884,
 17424,
 false,
 false
 ],
 [
-19860,
-21864,
+20796,
+21846,
 false,
 false
 ]
@@ -2241,7 +2241,7 @@ false
 "on": [
 [
 1128,
-2172,
+2190,
 false,
 false
 ],
@@ -2267,38 +2267,32 @@ false,
 false
 ],
 [
-6720,
-7212,
+6780,
+7524,
 false,
 false
 ],
 [
-7368,
-7608,
+14382,
+14622,
 false,
 false
 ],
 [
-14370,
-14610,
-false,
-false
-],
-[
-16314,
+16320,
 16890,
 false,
 false
 ],
 [
-21732,
-21972,
+23940,
+28026,
 false,
 false
 ],
 [
-23946,
-28014,
+34020,
+35274,
 false,
 false
 ]
@@ -2312,7 +2306,7 @@ false
 "name": "NORWAY",
 "on": [
 [
-20796,
+20808,
 21984,
 false,
 false
@@ -2328,7 +2322,7 @@ false
 "on": [
 [
 1074,
-1536,
+1548,
 false,
 false
 ],
@@ -2339,8 +2333,8 @@ false,
 false
 ],
 [
-6444,
-6834,
+6396,
+6846,
 false,
 false
 ]
@@ -2360,8 +2354,8 @@ false,
 false
 ],
 [
-6738,
-7212,
+6744,
+7218,
 false,
 false
 ]
@@ -2375,14 +2369,14 @@ false
 "name": "BULGARIA",
 "on": [
 [
-948,
-1338,
+930,
+1326,
 false,
 false
 ],
 [
-6630,
-7026,
+6690,
+7038,
 false,
 false
 ]
@@ -2397,19 +2391,19 @@ false
 "on": [
 [
 -99,
-732,
+726,
 false,
 false
 ],
 [
-15342,
+15348,
 16134,
 false,
 false
 ],
 [
-19950,
-21624,
+20748,
+21606,
 false,
 false
 ]
@@ -2468,14 +2462,14 @@ false,
 false
 ],
 [
-16890,
-17406,
+16896,
+17412,
 false,
 false
 ],
 [
-19860,
-21678,
+19848,
+21588,
 false,
 false
 ]
@@ -2489,7 +2483,7 @@ false
 "name": "UNITED\nKINGDOM",
 "on": [
 [
-7116,
+7158,
 7890,
 false,
 false
@@ -2525,7 +2519,7 @@ false,
 false
 ],
 [
-35346,
+35286,
 35778,
 false,
 false
@@ -2558,8 +2552,8 @@ false,
 false
 ],
 [
-16278,
-16980,
+16296,
+16962,
 false,
 false
 ]
@@ -2574,7 +2568,7 @@ false
 "on": [
 [
 -99,
-828,
+822,
 false,
 false
 ],
@@ -2607,14 +2601,8 @@ false
 "on": [
 [
 25449,
-26202,
+27348,
 24,
-false
-],
-[
-28032,
-28272,
-false,
 false
 ]
 ],
@@ -2702,10 +2690,10 @@ false
 "name": "IRELAND",
 "on": [
 [
-7392,
-7920,
+7422,
+7662,
 false,
-false
+true
 ],
 [
 14250,
@@ -2715,7 +2703,7 @@ false
 ],
 [
 21606,
-22062,
+22056,
 false,
 false
 ],
@@ -2726,13 +2714,13 @@ false,
 false
 ],
 [
-33558,
-33798,
+33564,
+33804,
 false,
 false
 ],
 [
-35412,
+35400,
 35808,
 false,
 false
@@ -2747,12 +2735,6 @@ false
 "name": "TRANSJORDAN",
 "on": [
 [
-1134,
-2190,
-false,
-false
-],
-[
 2886,
 3204,
 false,
@@ -2765,7 +2747,7 @@ false,
 false
 ],
 [
-5808,
+5796,
 6786,
 false,
 false
@@ -2780,13 +2762,7 @@ false
 "name": "BELGIUM",
 "on": [
 [
-750,
-1092,
-false,
-false
-],
-[
-6990,
+6996,
 7866,
 false,
 false
@@ -2794,12 +2770,6 @@ false
 [
 14322,
 15288,
-false,
-false
-],
-[
-16170,
-17406,
 false,
 false
 ],
@@ -2812,12 +2782,6 @@ false
 [
 21702,
 22002,
-false,
-false
-],
-[
-23874,
-26070,
 false,
 false
 ],
@@ -2843,25 +2807,19 @@ false,
 false
 ],
 [
-14364,
-14604,
-false,
-false
-],
-[
 15180,
 15450,
 false,
 false
 ],
 [
-16014,
-16272,
+16032,
+16296,
 false,
 false
 ],
 [
-16836,
+16830,
 17460,
 false,
 false
@@ -2897,12 +2855,6 @@ false
 "name": "NETHERLANDS",
 "on": [
 [
-744,
-1038,
-false,
-false
-],
-[
 7140,
 7866,
 false,
@@ -2925,12 +2877,6 @@ false
 20856,
 false,
 false
-],
-[
-21660,
-22002,
-false,
-false
 ]
 ],
 "d": [
@@ -2942,31 +2888,19 @@ false
 "name": "SWITZERLAND",
 "on": [
 [
-804,
-1230,
-false,
-false
-],
-[
 6804,
 7668,
 false,
 false
 ],
 [
-14346,
-14706,
+16302,
+16932,
 false,
 false
 ],
 [
-16296,
-16956,
-false,
-false
-],
-[
-23922,
+23916,
 27402,
 false,
 false
@@ -2987,12 +2921,6 @@ false
 "name": "ALBANIA",
 "on": [
 [
-984,
-1368,
-false,
-false
-],
-[
 6588,
 7002,
 false,
@@ -3008,20 +2936,8 @@ false
 "name": "LEBANON",
 "on": [
 [
-1086,
-1584,
-false,
-false
-],
-[
 3180,
 3630,
-false,
-false
-],
-[
-6342,
-6858,
 false,
 false
 ]
@@ -3035,32 +2951,8 @@ false
 "name": "PORTUGAL",
 "on": [
 [
-14226,
-14466,
-false,
-false
-],
-[
-23772,
-24108,
-false,
-false
-],
-[
 27408,
 28410,
-false,
-false
-],
-[
-33564,
-33846,
-false,
-false
-],
-[
-35544,
-35808,
 false,
 false
 ]
