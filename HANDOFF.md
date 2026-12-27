@@ -184,6 +184,29 @@ confusing".
   `parentsLink` says "his parents" / "הוריו" for a man, and the one leading a card has it on his own line. The owner's
   background (Chitrik sent one, Duchman the other) is not for the cards ("no need to include").
 
+## ▶ Dec 27: region lines end at the coast; Israeli houses in the wrong town (PARKED, half done)
+
+- Region lines (`sub-line`, `sub-line3`) now sit under the street map's water, like the shades: a line between two
+  regions ends at the real coast instead of running out to where the coarser coast it was cut to lies offshore (owner,
+  on Tel Aviv's: "a lot of stuff going into the C too much instead of ending at the border properly"). The borders
+  between shetachim were checked (Rhode Island/Connecticut, New York Bay, Rosh HaNikra) and already end at the coast.
+- PARKED (owner, Dec 27: "Put the towns thing to the side for now. Save whatever you have."): chabad.org puts some
+  Israeli houses in the wrong town, its geocoder matching a street name in another city. Found so far (fix each with a
+  `fixes` entry in data/extra-centers.json, at its listed town or the neighbourhood its name gives, approx):
+  Herzliya's flagship Chabad of Hertzliya 6675499 and Gan Chabad 119387 (both in Ra'anana), Gan Chabad 119386 (east of
+  Herzliya's line), Beit Hakneset Chabad Petach Tikva 119499 (in Ra'anana), Machon Alte 118275 (outside Safed's line;
+  really off Jerusalem Street in central Tzfat, in the old Herzliya Hotel building: zissil.com), both Emanuel shuls
+  119027 (in Netanya) and 118134 (in Tel Aviv; the owner's screenshot: "Emanuel" written in Tel Aviv), Chabad of
+  Yad Eliyahu 2430402 (in Ramat Gan), Crèche Haya Neve Tsedek 4544562 (in Holon), Chabad of Kiryat Shalom 118170 (on
+  the beach), Chabad Nofrim 5275428 (outside Rosh HaAyin), Chabad of Chof HaZahav 7007140 (listed Netanya, its point
+  near Ashdod), Chabad of Ramat Hasharon 118164 (in Tel Aviv), Chabad Rova Tes 3492128 (Ashdod's, in Rishon),
+  Beit Knesset Geulat Yisrael 817275 (Beit Dagan's, in Rishon), Chabad Synagogue 119185 (Jerusalem's, in Beit
+  Shemesh), Or Chaya 5702662 (Jerusalem's, in Herzliya), Chabad of Rosh Pina 118155 (in Tel Aviv), Chabad of Tsoran
+  440053 (in the Galilee), Chabad of Olesh - Be'erotayim 4238198 (near Afula), Chassidic Library - Green Park 4941205
+  (Modi'in Illit's, near Bnei Brak), Chabad of Ganei Tikva 118054, Chabad of Kiryat Ben Gurion 118066 (Holon). The
+  town geocodes are in data/notes/il-town-geocodes.json (Nominatim's first hit: some are streets of the same name in
+  another city, so check each).
+
 ## ▶ Dec 27: the first city head shluchim outside North America: Rome, Rio de Janeiro and Cape Town (LIVE)
 
 Owner, Dec 26: "I'm sure you can find more sub shetachim".

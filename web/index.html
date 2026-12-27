@@ -3219,9 +3219,12 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     // (Canada one country with its north: where its shetachim's land meets its north, a line in its colour over the coast
     // the land no shetach covers has there)
     add({ id: 'seam', type: 'line', source: 'mesh', filter: ['==', ['get', 'k'], 'edgew'], layout: { 'line-join': 'round', 'line-cap': 'round' } }, over);
-    add({ id: 'sub-line', type: 'line', source: 'sub', filter: ['all', ['==', ['geometry-type'], 'LineString'], ['!', ['has', 'lvl3']]], layout: { 'line-join': 'round', 'line-cap': 'round' } }, over);
+    // (under the street map's water, as the shades are: a line between two regions ends at the real coast, not out at sea
+    // where the coarser coast it was cut to lies offshore; owner, Dec 27, of Tel Aviv's: "a lot of stuff going into the C
+    // too much instead of ending at the border properly")
+    add({ id: 'sub-line', type: 'line', source: 'sub', filter: ['all', ['==', ['geometry-type'], 'LineString'], ['!', ['has', 'lvl3']]], layout: { 'line-join': 'round', 'line-cap': 'round' } }, under);
     // (a local area's line, inside its sub-shetach: dotted, so it reads as a part of that region, not a region beside it)
-    add({ id: 'sub-line3', type: 'line', source: 'sub', filter: ['all', ['==', ['geometry-type'], 'LineString'], ['has', 'lvl3']], layout: { 'line-join': 'round', 'line-cap': 'round' } }, over);
+    add({ id: 'sub-line3', type: 'line', source: 'sub', filter: ['all', ['==', ['geometry-type'], 'LineString'], ['has', 'lvl3']], layout: { 'line-join': 'round', 'line-cap': 'round' } }, under);
     add({ id: 'box-line', type: 'line', source: 'boxes', filter: ['==', ['geometry-type'], 'Polygon'] }, over);
     add({ id: 'box-name', type: 'symbol', source: 'boxes', filter: ['==', ['geometry-type'], 'Point'],
       layout: { 'text-field': ['upcase', ['get', 'name']], 'text-font': F_REG, 'text-size': 10, 'text-letter-spacing': 0.12, 'text-anchor': 'top-left', 'text-offset': [0.5, 0.45], 'text-allow-overlap': true, 'text-ignore-placement': true } }, over);
