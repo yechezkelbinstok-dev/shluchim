@@ -125,11 +125,12 @@ def costs(own, sea, w, h, x0, big_=False):
     C = 2.8 * (1 - np.clip(D, 0, 1)) + 1.4 * np.minimum(e, 2.5) + 30 * np.clip(hard - .015, 0, 1) + (5. if big_ else 1.) * np.clip((hard - .015) / .025, 0, 1) + 9 * np.clip(wet - .03, 0, 1) + (own == 0) * .6
     gx = np.clip(((np.arange(NX) + .5) * CELL + x0 + w / 2) / Q, 0, W_ - 1); gy = np.clip(((np.arange(NY) + .5) * CELL) / Q, 0, H_ - 1); o = cv2.remap(C.astype(np.float32), *[a.astype(np.float32) for a in np.meshgrid(gx, gy)], cv2.INTER_LINEAR)
     return o
-def edge(w, h, x0):
+def edge(w, h, x0, share=None):
     """the places where the picture's edge would cut the name, or nearly: bad while the camera stands, natural while the map goes by"""
-    X = (np.arange(NX) + .5) * CELL + x0 + w / 2; Y = (np.arange(NY) + .5) * CELL; cut = lambda a, b: ((X < w / 2 + a) | (X > 1920 - w / 2 - a))[None] | ((Y < h / 2 + b) | (Y > 1080 - h / 2 - b))[:, None]; return np.maximum(cut(26, 16) * 1., cut(110, 80) * RIM).astype(np.float32)      # (and close to the edge is no good place either in a picture that stands)
+    X = (np.arange(NX) + .5) * CELL + x0 + w / 2; Y = (np.arange(NY) + .5) * CELL; cut = lambda a, b: ((X < w / 2 + a) | (X > 1920 - w / 2 - a))[None] | ((Y < h / 2 + b) | (Y > 1080 - h / 2 - b))[:, None]; near = cut(110, 80); return np.maximum(cut(26, 16) * 1., near * RIM).astype(np.float32) if share is None else np.maximum(cut(26, 16)[None] * 1., near[None] * (RIM + RIMS * np.clip((share - .15) / .3, 0, 1))[:, None, None]).astype(np.float32)      # (and close to the edge is no good place either in a picture that stands)
 ROOM = 1.6
 CUT = 240.                                                                 # what it costs at each look that the picture's edge cuts a name while the camera stands (FRANCE was RANCE for 16 s in 1927): sooner no name there at all
+RIMS = .12                                                                 # ... and so much more for a land that fills much of the picture: it has room enough elsewhere (RUSSIAN EMPIRE, at the very top all the while he is in Peterburg, 1801 and 1843)
 RIM = .02                                                                  # how bad it is, for a camera that stands, to be close to the picture's edge (NAZI GERMANY stood at the very top in March 1933)
 EASE = False                                                               # (clear() is a slide too: it took LITHUANIA 180 px over the map in 1927, note 285)
 AWAY = 20.                                                                 # how much it matters that a land goes without its name though there is room for it (note 177)
@@ -224,7 +225,8 @@ def way(C, A, still, has, start, bx, away, F, Z):
         o[k] = i
         i = off[-i - 1, k] if i < 0 else frm[k, i]
     return o, P, m
-SIDE = [('france', 1180, 2502, 'FRANCE', 1080, 904, 1530, 610), ('poland', 2185, 2185, 'NAZI GERMANY', 0, 0, 2236, 640), ('frierdiker_rebbe', 3060, 4600, 'SOVIET UNION', 1080, 1600, 4600, 720)]                     # (1940: left of this line above this height, so that it goes down past “Vichy” and not over it; until the last frame given no lower than the last height)
+SIDE = [('france', 1180, 2502, 'FRANCE', 1080, 904, 1530, 610), ('poland', 2185, 2185, 'NAZI GERMANY', 0, 0, 2236, 640), ('frierdiker_rebbe', 3060, 4600, 'SOVIET UNION', 1080, 1600, 4600, 720), ('rashab', 2560, 3060, 'RUSSIAN EMPIRE', 1080, 1560, 2560, 1080)]                     # (1940: left of this line above this height, so that it goes down past “Vichy” and not over it; until the last frame given no lower than the last height)
+BAND = [('tzemach_tzedek', 500, 1250, 'RUSSIAN EMPIRE', 432, 1080, 0, 1920), ('tzemach_tzedek', 1965, 3400, 'RUSSIAN EMPIRE', 96, 1080, 0, 1920), ('alter_rebbe', 15800, 16700, 'RUSSIAN EMPIRE', 104, 1080, 0, 1920)]                     # (clip, from, to, name, height, height, side, side: by hand: in these frames the middle of the name between them)
 WAIT = []                                                                  # (clip, from, to, name, height, height)
 def clear(S, e, C, A, k_, vel):
     """the way made even can be drawn back over a town it had gone round (SOVIET UNION over “Niezhin”, 1928): there it is eased off again, softly, and only while the camera moves"""
@@ -384,14 +386,16 @@ def main(part, check=False):
         for c_, f0, f1, n_, y0, y1 in WAIT:                            # (by hand, where the way found is not the best to look at: this name stays between these heights so long)
             if co.NAMES[i][2] == n_ and c_ in S.clips:
                 fr_ = S.fr[K[k0:k1]] - int(S.n0[S.clips.index(c_)]); z = np.nonzero((fr_ >= f0) & (fr_ < f1))[0]; C[z, :y0 // CELL] += 30; C[z, y1 // CELL:] += 30
+        for c_, f0, f1, n_, y0, y1, x_0, x_1 in BAND:
+            if co.NAMES[i][2] == n_ and c_ in S.clips: fr_ = S.fr[K[k0:k1]] - int(S.n0[S.clips.index(c_)]); z = np.nonzero((fr_ >= f0) & (fr_ < f1))[0]; C[z, :y0 // CELL] += 30; C[z, y1 // CELL:] += 30; C[z, :, :x_0 // CELL] += 30; C[z, :, x_1 // CELL:] += 30
         for c_, f0, f1, n_, y_, x_, f2, z_ in SIDE:
             if co.NAMES[i][2] == n_ and c_ in S.clips: fr_ = S.fr[K[k0:k1]] - int(S.n0[S.clips.index(c_)]); C[np.nonzero((fr_ >= f0) & (fr_ < f1))[0], :y_ // CELL, x_ // CELL + 1:] += 30; C[np.nonzero((fr_ >= f0) & (fr_ < f2))[0], z_ // CELL + 1:] += 30
         st = still[k0:k1].copy()
         for c_, f0, f1, n_, y0, y1 in WAIT:
             if co.NAMES[i][2] == n_ and c_ in S.clips: fr_ = S.fr[K[k0:k1]] - int(S.n0[S.clips.index(c_)]); st[(fr_ >= f1) & (fr_ < f1 + 75)] = np.minimum(st[(fr_ >= f1) & (fr_ < f1 + 75)], .02)
         st = np.minimum(st, np.where((ch > .12) & (v[k0:k1] < 3) & (co.NAMES[i][2] != 'GERMANY'), DRIFT, 999.)); drift.setdefault(i, np.zeros(len(K)))[k0:k1] = np.clip(ch / .12, 0, 1) * 60; prev = next((D[j] for j in D if co.NAMES[j][1] == co.NAMES[i][0] and who[j] == who[i] and np.hypot(*(np.array(F0.N[j][3:5]) - np.array(F0.N[i][3:5]))) < 900 and D[j][1][max(0, k0 - 2)]), None); start = np.array((*prev[0][max(0, k0 - 1)], 60. if len(F0.N[i]) > 7 else 1., SAME) if prev else (-1e9, -1e9, 1., 0.), float); before = next((j for j in D if prev and D[j] is prev), None)      # (NAZI GERMANY is GERMANY with a word more: that word never moves, note 241)
-        room = own.sum((1, 2)) / 255. * 400 / (w * h); bx = np.array((x0, -h / 2, x0 + w, h / 2)); C_ = C; WET_ = offland(own, w, h, x0, sc[k0:k1]); nd = need(own, sc[k0:k1]); C = calm(C, E[i], v[k0:k1], nd) + WETS * WET_ * (uniform_filter1d(np.float64(ch > .12), 9, mode='constant') < 1e-6)[:, None, None]      # (not where a front takes its land away: there it stays as long as it can)
-        p, P, val = way(round_(C), A[k0:k1], st, has, start, bx, AWAY * (.08 + .92 * nd) * np.where(room > ROOM, 2. if F0.N[i][5] <= 19 else 2.5, 0.), fades(own, has, v[k0:k1], room, ch), zoomed[k0:k1])      # (a small country at the picture's side goes without its name sooner than have it hang over the sea)
+        room = own.sum((1, 2)) / 255. * 400 / (w * h); bx = np.array((x0, -h / 2, x0 + w, h / 2)); C_ = C; WET_ = offland(own, w, h, x0, sc[k0:k1]); nd = need(own, sc[k0:k1]); C = calm(C, edge(w, h, x0, own.sum((1, 2)) / 255. / 5184.), v[k0:k1], nd) + WETS * WET_ * (uniform_filter1d(np.float64(ch > .12), 9, mode='constant') < 1e-6)[:, None, None]      # (not where a front takes its land away: there it stays as long as it can)
+        p, P, val = way(round_(C), A[k0:k1], st, has, start, bx, AWAY * (.08 + .92 * nd) * np.where(room > ROOM, 2. if F0.N[i][5] <= 19 else 4.5 if co.NAMES[i][2] in ('RUSSIAN EMPIRE', 'RUSSIA', 'SOVIET UNION', 'RED ARMY') else 3., 0.), fades(own, has, v[k0:k1], room, ch), zoomed[k0:k1])      # (a small country at the picture's side goes without its name sooner than have it hang over the sea)
         if os.environ.get('DUMPWAY') == f'{co.NAMES[i][2]}|{co.NAMES[i][0][:4]}': np.savez('/dev/shm/dumpway.npz', C=C.astype(np.float16), ch=ch, st=st, k0=k0, K=K, p=p, g=P[np.arange(len(p)), np.maximum(p, 0)], A=A[k0:k1]); print('dumped', flush=True); return
         g = np.zeros((k1 - k0, 2)); on = p >= 0; g[on] = P[np.nonzero(on)[0], p[on]]; G_ = np.zeros((len(K), 2)); O_ = np.zeros(len(K), bool); G_[k0:k1] = g; O_[k0:k1] = on; iy, ix = inside(p); c = np.array([C_[k, iy[k], ix[k]] if on[k] else np.nan for k in range(k1 - k0)]); D[i] = (G_, O_)
         vl = np.maximum(vel, np.interp(np.arange(S.M), K, drift[i])); e = even(S, K, G_, O_, vl, V, bx); E_[i] = e if e is None or not EASE else clear(S, e, C_, A[k0:k1], K[k0:k1], vel)
