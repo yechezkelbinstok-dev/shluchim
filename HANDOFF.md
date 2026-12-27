@@ -6595,3 +6595,19 @@ the owner's own IDF control map, like southern Lebanon and Syria: see "ISRAEL'S 
 - Owner: the rings are "too much design"; then "Maybe just some sort of a line like we have now, just without the rings,
   but still done nicely". The bracket stays, thinner and quieter (1.5px, the accent at 55%); the rings and their code
   are gone. Her line drops chabad.org's "Rebbetzin" ("I did not say to put in Rebbitzin"); a job of her own stays.
+
+## Politics rewritten by hand (Dec 27, 2026)
+
+Owner: "the whole thing still feels like AI slop ... First shliach in Detroit, there at the Rebbe's word for 4 years.
+That's AI slop", and "your insistence on using first a bold paragraph and then a non-bold paragraph is weird ... You did
+not think before you wrote these paragraphs". So:
+- Every thread now has one plain paragraph, `about` / `about_he`, that says what the fight was and how it ended. The
+  separate `status` / `status_he` lines are gone from the data, the card (`.pol-o`) and the politics page.
+- Every story line rewritten: past tense, in order, only events that matter, no repeats of the paragraph, Hebrew years
+  in the text where a year is needed (the year column already shows Hebrew years). Dropped: the Barron's stock line
+  (Marina), the Axelrod/Tzik line (Moshiach), the Dubinsky and books-case lines (Detroit), the IRS-only lines (Buffalo).
+- Titles without colons ("Kopust and Lubavitch", "Edery and Sudakevich in Tokyo", ...). Side lines shortened, no
+  Gregorian years.
+- Detroit now says what the owner said ("Avtzon was the first shliach to Detroit and shemtov came and" pushed him
+  aside), plainly.
+- `beis-din-ehk` taken off (no year, no names on either side); it is in data/notes/politics-dropped.json.

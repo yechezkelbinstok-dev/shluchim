@@ -1,4 +1,61 @@
 {
  "about": "Politics threads taken off the site because what the fight was isn't clear from the sources: kept here with why, in case more turns up. Shown nowhere.",
- "threads": []
+ "threads": [
+  {
+   "id": "beis-din-ehk",
+   "title": "Beis Din Rabbonei Chabad in Eretz HaKodesh: adding members",
+   "title_he": "בית דין רבני חב״ד בארץ הקודש: צירוף חברים",
+   "kinds": [
+    "umbrella",
+    "faction"
+   ],
+   "where": [
+    {
+     "place": "Israel",
+     "country": "IL",
+     "lat": null,
+     "lon": null
+    }
+   ],
+   "start": "",
+   "end": null,
+   "status": "",
+   "sides": [
+    {
+     "who": [
+      "Those for adding members"
+     ],
+     "role": "Among them, appointing Rabbi Yehuda Yeroslavsky's son Rabbi Shneur Zalman",
+     "with": []
+    },
+    {
+     "who": [
+      "Those against"
+     ],
+     "role": "Called it a \"grab\" (מחטף); three for and three against, so no majority",
+     "with": []
+    }
+   ],
+   "story": [
+    {
+     "when": "",
+     "what": "A letter says the beis din and its letterhead belong to the Rebbe, not to anyone privately, and asks to take the new members off the agenda.",
+     "src": [
+      "cp-bdehk"
+     ]
+    }
+   ],
+   "src": {
+    "cp-bdehk": {
+     "title": "בית דין רבני חב\"ד בארץ הקודש",
+     "by": "Chabadpedia (copy of Dec 24, 2026)",
+     "date": "",
+     "url": ""
+    }
+   },
+   "confidence": "low",
+   "open": "Chabadpedia only; the year and the names on each side are not yet read.",
+   "dropped": "Owner, Dec 27, 2026, on the politics: \"AI slop\"; this one has no year and no names on either side, so a reader can't follow it."
+  }
+ ]
 }

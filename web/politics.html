@@ -141,8 +141,7 @@ details ol { margin: 4px 0 0; padding-inline-start: 18px; }
       <div class="sub">${where}${where && span(t) ? ', ' : ''}${span(t)}</div>
       ${t.about ? `<p class="about">${esc(HE && t.about_he ? t.about_he : t.about)}</p>` : ''}
       ${sides}${others}
-      <ol class="story">${story}</ol>
-      ${t.status ? `<div class="status">${esc(HE && t.status_he ? t.status_he : t.status)}</div>` : ''}
+      ${story ? `<ol class="story">${story}</ol>` : ''}
       ${rel.length ? `<div class="rel">${L('See', 'ראו')}: ${rel.map((r) => `<a href="#${esc(r.id)}">${esc(HE && r.title_he ? r.title_he : r.title)}</a>`).join(', ')}</div>` : ''}
       <div class="kinds">${t.kinds.map((k) => `<span data-k="${esc(k)}">${esc(L(D.kinds[k].en, D.kinds[k].he))}</span>`).join('')}</div>
       ${srcs || t.open ? `<details><summary>${L('Sources', 'מקורות')}</summary>${srcs ? `<ol>${srcs}</ol>` : ''}${t.open ? `<p class="open">${esc(t.open)}</p>` : ''}</details>` : ''}

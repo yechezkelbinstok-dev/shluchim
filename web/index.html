@@ -601,7 +601,6 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
 #card .pol-top b { color: var(--ink); font: 600 13.5px/1.3 var(--font-ui); }
 #card .pol-y { flex: none; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
 #card .pol-a { margin: 3px 0 0; color: var(--ink); font-size: 12.5px; line-height: 1.42; }
-#card .pol-o { margin: 4px 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.42; }
 #card .pol-go { display: inline-block; margin-top: 4px; font-size: 12px; }
 #card .cc-count { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 4px; margin-top: 2px; color: var(--muted); font-size: 13.5px; }
 #card .cc-count b, #card .cc-countrow b, #card .cc-act .lab b { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
@@ -4738,7 +4737,7 @@ const nameCity = (name, city) => `${esc(name)}${city && !flatName(name).includes
     const n = who.reduce((a, x) => a + x.rows.length, 0);
     if (!n) return '';
     const row = ({ t, vs }) => `<div class="pol-e"><div class="pol-top"><b>${vs.map(polName).map(esc).join(', ')}</b><span class="pol-y">${esc(polYears(t))}</span></div>${
-      `<p class="pol-a">${esc(HE ? t.about_he || t.about || '' : t.about || '')}</p>`}${(HE ? t.status_he : t.status) ? `<p class="pol-o">${esc(HE ? t.status_he : t.status)}</p>` : ''}${
+      `<p class="pol-a">${esc(HE ? t.about_he || t.about || '' : t.about || '')}</p>`}${
       `<a class="pol-go" href="politics.html#${esc(t.id)}" target="_blank" rel="noopener">${HE ? 'לסיפור המלא' : 'The whole story'}</a>`}</div>`;
     return `<details class="cc-pol"><summary>${HE ? 'פוליטיקה' : 'Politics'}<span class="n">${n}</span></summary><div class="pol-list">${
       who.map((x) => `${who.length > 1 || (x.p.label && !own) ? `<p class="pol-who">${esc(x.p.label ? (HE ? x.p.label_he || x.p.label : x.p.label).replace(/^(Rabbi|הרב) /, '') : polName(x.p.name))}</p>` : ''}${x.rows.map(row).join('')}`).join('')}</div></details>`;
