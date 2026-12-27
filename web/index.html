@@ -586,14 +586,6 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
 #card .cc-person.has-ph { gap: 13px; }
 #card .cc-person.has-ph + .cc-person.has-ph { margin-top: 10px; } /* a disputed shetach's claimants, one under the other */
 #card .cc-disputed > .cc-ptext { display: block; margin-bottom: 8px; } /* its one label, above both claimants */
-/* the two side by side at the usual photo's size, not two big photos one under the other (owner, Dec 27: "too big for
-   two head shluchim at least on mobile") */
-#card .cc-disputed { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; align-items: center; }
-#card .cc-disputed > .cc-ptext { grid-column: 1 / -1; }
-#card .cc-disputed > .cc-person { gap: 9px; min-width: 0; }
-#card .cc-disputed > .cc-person.has-ph + .cc-person.has-ph, #card .cc-disputed > .cc-person + .cc-person { margin-top: 0; }
-#card .cc-disputed .cc-ph { width: 44px; height: 44px; }
-#card .cc-disputed .cc-ptext b { font-size: 15px; line-height: 1.25; }
 :root[data-ps] #card .cc-people:has(.has-ph) { border-inline-start: 0; padding-inline-start: 0; background: none; }
 /* (preview: the other ways to show the shliach) */
 :root[data-ps] #card .cc-more { margin-inline-start: 0; }
@@ -4134,8 +4126,8 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
   const initialsOf = (name) => { const w = String(name || '').replace(/^(Disputed|במחלוקת)\s*[—–-]?\s*/, '').split(/[;,]/)[0].trim().split(/\s+/).filter((x) => !/^(family|משפחת)$/.test(x));
     return w.length ? initials(w[0], w.length > 1 ? w[w.length - 1] : '') : ''; };
   const PERSON_ICON = '<svg class="pi" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.2" r="2.7" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2.8 14c.6-2.9 2.7-4.4 5.2-4.4s4.6 1.5 5.2 4.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>';
-  const HEADS_PHOTOS = { victoria: ['victoria-groner', 'victoria-gutnick'], 'saudi-arabia': ['saudi-arabia', 'saudi-arabia-azimov'] }; // web/img/heads/<name>.jpg, one per head of a two-head shetach, in the head's order ('' for none yet: Saudi Arabia's Rabbi Mendel Azimov, owner, Dec 27)
-  const HEAD_PHOTO = new Set(["west-coast", "alaska", "washington", "oregon", "hawaii", "idaho", "montana", "wyoming", "utah", "colorado", "arizona", "new-mexico", "nebraska", "upper-midwest", "iowa", "wisconsin", "illinois", "michigan", "northeast-ohio", "central-ohio", "southern-ohio", "indiana", "kentucky", "tennessee", "oklahoma", "arkansas", "texas", "louisiana-mississippi", "alabama", "georgia", "florida", "the-carolinas", "virginia", "western-pennsylvania", "pennsylvania", "new-jersey", "maryland", "washington-dc", "rockland", "maine", "vermont", "central-massachusetts", "connecticut", "new-haven", "south-area", "merrimack-valley", "north-shore-of-massachusetts", "alberta", "manitoba-saskatchewan", "ontario", "newfoundland-and-labrador", "austria", "belgium", "bulgaria", "croatia", "cyprus", "czech-republic", "denmark", "estonia", "finland", "france", "germany", "greece", "hungary", "iceland", "ireland", "israel", "italy", "latvia", "lithuania", "lower-balkans", "malta", "montenegro", "morocco", "netherlands", "norway", "poland", "portugal", "qatar", "russia", "serbia", "slovakia", "spain", "turkey", "united-arab-emirates", "saudi-arabia", "south-africa", "central-africa", "mauritius", "china", "thailand", "singapore", "south-korea", "nepal", "kazakhstan", "azerbaijan", "kyrgyzstan", "armenia", "georgia-country", "taiwan", "new-south-wales", "north-queensland", "south-australia", "western-australia"]);
+  const HEADS_PHOTOS = { victoria: ['victoria-groner', 'victoria-gutnick'], 'saudi-arabia': ['saudi-arabia-garelik', 'saudi-arabia-azimov'] }; // web/img/heads/<name>.jpg, one per head of a two-head shetach, in the head's order ('' for none yet: Saudi Arabia's Rabbi Mendel Azimov, owner, Dec 27)
+  const HEAD_PHOTO = new Set(["west-coast", "alaska", "washington", "oregon", "hawaii", "idaho", "montana", "wyoming", "utah", "colorado", "arizona", "new-mexico", "nebraska", "upper-midwest", "iowa", "wisconsin", "illinois", "michigan", "northeast-ohio", "central-ohio", "southern-ohio", "indiana", "kentucky", "tennessee", "oklahoma", "arkansas", "texas", "louisiana-mississippi", "alabama", "georgia", "florida", "the-carolinas", "virginia", "western-pennsylvania", "pennsylvania", "new-jersey", "maryland", "washington-dc", "rockland", "maine", "vermont", "central-massachusetts", "connecticut", "new-haven", "south-area", "merrimack-valley", "north-shore-of-massachusetts", "alberta", "manitoba-saskatchewan", "ontario", "newfoundland-and-labrador", "austria", "belgium", "bulgaria", "croatia", "cyprus", "czech-republic", "denmark", "estonia", "finland", "france", "germany", "greece", "hungary", "iceland", "ireland", "israel", "italy", "latvia", "lithuania", "lower-balkans", "malta", "montenegro", "morocco", "netherlands", "norway", "poland", "portugal", "qatar", "russia", "serbia", "slovakia", "spain", "turkey", "united-arab-emirates", "south-africa", "central-africa", "mauritius", "china", "thailand", "singapore", "south-korea", "nepal", "kazakhstan", "azerbaijan", "kyrgyzstan", "armenia", "georgia-country", "taiwan", "new-south-wales", "north-queensland", "south-australia", "western-australia"]);
   // The head's photo beside the man listed first at his flagship only when that man is the head himself (owner, Nov 7, on
   // Upstate New York's: "ur fucking stupid ass put a picture of nosson next to Avrohom Gurary"; Kazakhstan's had
   // Yeshaya Cohen's beside Elchanan Cohen): the same surname and the same given name, as chabad.org may spell it
@@ -4156,9 +4148,12 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     if (!s || s.vaadFirst || !list) return '';
     const p = leadOf(list.filter((x) => !x.isDeceased));
     if (!p || !isMale(p)) return '';
+    // (a two-head shetach's photos first, each matched to his own name: "Disputed — Peretz Garelik; Mendel Azimov" read
+    // as one name gave Rabbi Azimov Rabbi Garelik's photo; owner, Dec 27: "YOU FUCKRD UP THE INAGES THATS GORELIK")
+    const files = HEADS_PHOTOS[s.id];
+    if (files) { const i = headsIn(s._enHead || s.headShliach).findIndex((n) => isHead(p, n)); return i >= 0 && files[i] ? files[i] : ''; }
     if (HEAD_PHOTO.has(s.id)) return isHead(p, s._enHead || s.headShliach) ? s.id : '';
-    const files = HEADS_PHOTOS[s.id] || [], i = files.length ? headsIn(s._enHead || s.headShliach).findIndex((n) => isHead(p, n)) : -1;
-    return i >= 0 && files[i] ? files[i] : '';
+    return '';
   };
   const personRow = (ini, name, pos, t, label = '', big = false, photo = '', extra = '') => {
     if (!photosOn) photo = '';
@@ -4643,7 +4638,7 @@ const nameCity = (name, city) => `${esc(name)}${city && !flatName(name).includes
     // with his photo, in the order of the head's list (owner, Nov 7: "just use the older one so you can do both")
     const headsLead = (s, t) => { const names = headsIn(s.headShliach);
       const label = DISPUTED.test(s.headShliach) ? `${esc(s.headTitle || tr('Head shliach'))} <span class="flag">(${HE ? 'במחלוקת' : 'disputed'})</span>` : esc(s.headTitle || (HE ? 'שלוחים ראשיים' : 'Head shluchim'));
-      return `<div class="cc-people cc-disputed" style="--t:${t}"><span class="cc-ptext"><span class="lbl">${label}</span></span>${names.map((n, i) => personRow(initialsOf(n), esc(n), headAge(s, headsIn(enHeadOf(s))[i]), t, '', false, (HEADS_PHOTOS[s.id] || [])[i] || ((HEADS_PHOTOS[s.id] || []).some(Boolean) ? '#ini' : ''))).join('')}</div>`; };
+      return `<div class="cc-people cc-disputed" style="--t:${t}"><span class="cc-ptext"><span class="lbl">${label}</span></span>${names.map((n, i) => personRow(initialsOf(n), esc(n), headAge(s, headsIn(enHeadOf(s))[i]), t, '', true, (HEADS_PHOTOS[s.id] || [])[i] || ((HEADS_PHOTOS[s.id] || []).some(Boolean) ? '#ini' : ''))).join('')}</div>`; };
     const t = tintOf(s), lead = (label, name, photo = '', age = '') => `<div class="cc-people" style="--t:${t}">${personRow(initialsOf(name), headHTML(name), age, t, label, true, photo)}</div>`;
     const mini = miniMap(s.pieces, `s:${s.id}`, t, caps.map((c) => ({ lon: c.lon, lat: c.lat, kind: 'star' })), 72);
     const nC = centersInShetach(s), nM = mushroomsInShetach(s), nF = formerInShetach(s), nS = shluchimInPieces(s.pieces);

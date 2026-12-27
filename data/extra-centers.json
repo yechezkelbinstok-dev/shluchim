@@ -17,13 +17,13 @@
     },
     {
       "id": "extra-riyadh",
-      "name": "Chabad center",
+      "name": "Jewish KSA",
       "city": "Riyadh",
       "lat": 24.6771,
       "lon": 46.62515,
       "precision": "city",
       "note": "Address not known; placed in the Diplomatic Quarter (Hayy as-Safarat), where the embassies and Western expatriates are (the owner, Dec 27: \"Use diff for each I guess\", \"do a part of the city that would actually make sense\"; OpenStreetMap, Nominatim)",
-      "source": "Rabbi Peretz Garelik, one of Saudi Arabia's two shluchim, head shliach in dispute with Rabbi Mendel Azimov, each with his own listing (the owner, Dec 27: \"You could do head shliach disputed for Saudi Arabia\", \"So two shluchim one mushroom\", \"You can't put them under the same listing. They're separate.\"); his wife from their wedding post (data/maiden-names.json)",
+      "source": "Rabbi Peretz Garelik, one of Saudi Arabia's two shluchim, head shliach in dispute with Rabbi Mendel Azimov, each with his own listing (the owner, Dec 27: \"You could do head shliach disputed for Saudi Arabia\", \"So two shluchim one mushroom\", \"You can't put them under the same listing. They're separate.\"); his wife from their wedding post (data/maiden-names.json); its name, Jewish KSA, is the name he files under (the owner, Dec 27: \"for the one we already know, you can keep it at Jewish KSA\")",
       "personnel": [
         { "title": "Rabbi", "firstName": "Peretz", "lastName": "Garelik" },
         { "title": "Mrs.", "firstName": "Bassy", "lastName": "Garelik" }
@@ -31,13 +31,13 @@
     },
     {
       "id": "extra-riyadh-azimov",
-      "name": "Chabad center",
+      "name": "Chabad",
       "city": "Riyadh",
       "lat": 24.7657,
       "lon": 46.64071,
       "precision": "city",
       "note": "Address not known; placed in the King Abdullah Financial District, the business district (the owner, Dec 27: \"They're separate\", \"Use diff for each I guess\", \"do a part of the city that would actually make sense\"; OpenStreetMap, Nominatim)",
-      "source": "Rabbi Mendel Azimov, one of Saudi Arabia's two shluchim, head shliach in dispute with Rabbi Peretz Garelik (the owner, Dec 27: \"Make Saudi Arabia also like Australia with another shliach Mendel Azimov\", \"So two shluchim one mushroom\", \"They're separate\"); his wife from their l'chaim post (data/maiden-names.json); his parents are Rabbi Levi and Goldie Azimov of South Brunswick, New Jersey (COLlive, 'L'Chaim: Azimov – Wolowik', 20 Nov 2024: \"Mendel Azimov of South Brunswick, NJ\"; the owner, Dec 27: \"his parents in New Jersey\")",
+      "source": "Rabbi Mendel Azimov, one of Saudi Arabia's two shluchim (its name plain \"Chabad\": the owner, Dec 27: \"Don't name it center, just do Chabad\"), head shliach in dispute with Rabbi Peretz Garelik (the owner, Dec 27: \"Make Saudi Arabia also like Australia with another shliach Mendel Azimov\", \"So two shluchim one mushroom\", \"They're separate\"); his wife from their l'chaim post (data/maiden-names.json); his parents are Rabbi Levi and Goldie Azimov of South Brunswick, New Jersey (COLlive, 'L'Chaim: Azimov – Wolowik', 20 Nov 2024: \"Mendel Azimov of South Brunswick, NJ\"; the owner, Dec 27: \"his parents in New Jersey\")",
       "personnel": [
         { "title": "Rabbi", "firstName": "Mendel", "lastName": "Azimov", "father": "Rabbi Levi Azimov", "parentsAt": "118527" },
         { "title": "Mrs.", "firstName": "Liba", "lastName": "Azimov" }

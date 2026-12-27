@@ -162,18 +162,19 @@ confusing".
   Village, cut to the Valley's shape (not Camarillo's house).
 - **Saudi Arabia**: two heads, disputed (owner: "Make Saudi Arabia also like Australia with another shliach Mendel
   Azimov", then "You could do head shliach disputed for Saudi Arabia"): `headShliach` "Disputed — Peretz Garelik;
-  Mendel Azimov" (Hebrew "במחלוקת — פרץ גרליק; מענדל עזימוב"); the card "Head shliach (disputed)", the two side by side
-  at the usual photo size (`.cc-disputed`, a grid; Victoria's two the same; owner: "too big for two head shluchim at
-  least on mobile"); the map label "*Disputed*" on a line of its own over the names, on one line or one each, as the
+  Mendel Azimov" (Hebrew "במחלוקת — פרץ גרליק; מענדל עזימוב"); the card "Head shliach (disputed)", the two big photos one
+  over the other (side by side was tried and taken back; owner: "I think it should still be stacked on top"); the map label "*Disputed*" on a line of its own over the names, on one line or one each, as the
   country has room (`sized()`; on one line it ran off the country on a phone); the growth map's role "Head shliach
-  (disputed)", with Azimov `with` Garelik. Photos: Garelik `img/heads/saudi-arabia.jpg`, Azimov
-  `img/heads/saudi-arabia-azimov.jpg` (the owner's COLlive photo, Dec 27).
+  (disputed)", with Azimov `with` Garelik. Photos: Garelik `img/heads/saudi-arabia-garelik.jpg`, Azimov
+  `img/heads/saudi-arabia-azimov.jpg` (the owner's COLlive photo, Dec 27, cropped close and a little brighter
+  and cooler; owner: "azimov should be more zoomed in and maybe edited somewhat"), each matched to his own name on any card he leads (`photoIf` tries HEADS_PHOTOS first: read as one name, "Disputed — Peretz Garelik; Mendel Azimov" matched Azimov and gave him Garelik's photo).
   No flagship (owner: "Take away flagship as well"): `capital` taken out of data/shetachim.json. Two shluchim, one
   mushroom (owner: "So two shluchim one mushroom"), each in his own listing ("You can't put them under the same
   listing. They're separate."), each in a part of Riyadh that makes sense, no addresses known ("Use diff for each I
-  guess / And do a part of the city that would actually make sense"): `extra-riyadh`, Rabbi Peretz and Bassy Garelik,
-  in the Diplomatic Quarter; `extra-riyadh-azimov`, Rabbi Mendel and Liba Azimov, in the King Abdullah Financial
-  District; `extra-saudi-riyadh-herzog`, Rabbi Yaakov Israel Herzog's "Jewish Community of Saudi Arabia", back as a
+  guess / And do a part of the city that would actually make sense"): `extra-riyadh`, "Jewish KSA" (the name Rabbi Garelik
+  files under; owner: "for the one we already know, you can keep it at Jewish KSA"), Rabbi Peretz and Bassy Garelik, in
+  the Diplomatic Quarter; `extra-riyadh-azimov`, plain "Chabad" (owner: "Don't name it center, just do Chabad"), Rabbi
+  Mendel and Liba Azimov, in the King Abdullah Financial District; `extra-saudi-riyadh-herzog`, Rabbi Yaakov Israel Herzog's "Jewish Community of Saudi Arabia", back as a
   mushroom (taken out Nov 19) at the Four Seasons Hotel, Kingdom Centre (owner: "add the mushroom dude herzog somehow
   pick a random hotel maybe"). Wives (data/maiden-names.json; owner: "both Asimov and Gorelick have l'chaim posts"):
   Bassy Garelik née Belinow of Saint-Denis (COLlive wedding, 24 Nov 2022), "her parents" to Beth Chabad S. Denis
