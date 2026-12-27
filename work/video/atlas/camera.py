@@ -39,10 +39,10 @@ def soft(ck, sc, rot, sg=SOFT): return gf(ck, sg, axis=0, mode='nearest'), np.ex
 def ease1(t, a=.38):
     """a move that starts softly, goes evenly and stops softly; a: the part of it that is the start (and the same for the stop)"""
     t = np.clip(t, 0, 1); up = lambda x: a * (np.clip(x / a, 0, 1) ** 3 - np.clip(x / a, 0, 1) ** 4 / 2); return (up(t) + np.clip(t - a, 0, 1 - 2 * a) + a / 2 - up(1 - np.maximum(t, 1 - a))) / (1 - a) if a < .5 else t * t * (3 - 2 * t)
-def glide(ck, sc, rot, R, holds=(), skip=(), straight=(), thru=(), top=285.):
+def glide(ck, sc, rot, R, holds=(), skip=(), straight=(), thru=(), least=(), top=285.):
     """the camera from one standing view to the next (note 293): one move, one zoom. ck, sc, rot: its old way; R: the standing views [(from, to, x, y, k)]: the picture moved by x, y px and made k times as large.
     Between two views the zoom goes one way only, with one soft start and one soft stop, and the place moves with the zoom, so that everything flows to or from one point. On a long trip, where the old way went far out to show the whole of it, it goes out once and in once.
-    holds: by hand, (from, to, frame): it stands from the one to the other as the view at that frame stands; skip: views (their first frame) at which it does not stop. straight: frames of moves that do not go out first: it goes along with him. top: px a second"""
+    holds: by hand, (from, to, frame): it stands from the one to the other as the view at that frame stands; skip: views (their first frame) at which it does not stop. straight: frames of moves that do not go out first: it goes along with him. least: (frame, scale, from, to): the move at that frame goes no farther out than that scale, and the place moves between those two frames, along with him. top: px a second"""
     n = len(sc); l = np.log(sc); C, L, r = ck.copy(), l.copy(), rot.copy(); see = {}
     def put(x, y, k, f): q = l[f] + np.log(k); s = np.exp(q); dx, dy = -x / s, -y / s; t = rot[f]; return ck[f] + np.array([np.cos(t) * dx + np.sin(t) * dy, -np.sin(t) * dx + np.cos(t) * dy]), float(q), float(t)
     V = [(int(a), int(b), put(x, y, k, (int(a) + int(b)) // 2), k) for a, b, x, y, k in R if a not in skip]
@@ -55,10 +55,13 @@ def glide(ck, sc, rot, R, holds=(), skip=(), straight=(), thru=(), top=285.):
     if V[-1][1] < n - 1: b, v, k = V[-1][1], V[-1][2], V[-1][3]; d = (v[0] - ck[b]) * np.exp(v[1]); L[b:] = l[b:] + np.log(k); C[b:] = ck[b:] + d / np.exp(L[b:])[:, None]
     for (_, a, A, ka), (b, _, B, kb) in zip(V, V[1:]):
         f = np.arange(a, b + 1); u = (f - a) / max(1, b - a); T = max(1, b - a) / 60; k = np.log(ka) + (np.log(kb) - np.log(ka)) * u; low = l[a:b + 1].min(); bot = max(float((l[a:b + 1] + k).min()), float(low)); lo = min(A[1], B[1])
+        go = next((q for q in least if a < q[0] < b), None)
+        if go: bot = max(bot, float(np.log(go[1])))
         if lo - bot > .15 and not any(a < m < b for m in straight):      # (out and in again: the old way between, so that he stays in the picture; each half one soft zoom)
             flat = np.nonzero(l[a:b + 1] < low + .02)[0]; p, q = max(1, int(flat[0])), int(flat[-1]); m = len(f) - 1; e1, e2 = ease1(np.arange(m + 1) / p), ease1((np.arange(m + 1) - q) / max(1, m - q)); z = A[1] + (bot - A[1]) * e1 + (B[1] - bot) * e2
             t = [(m0, np.log(sc0)) for m0, sc0 in thru if a < m0 < a + p]      # (by hand: how far out it has to be, and by when; two points of one size: it follows him at that size)
             if t: from scipy.interpolate import PchipInterpolator as pi; z[:p + 1] = gf(np.pad(pi([a, *[q[0] for q in t], a + p], [A[1], *[q[1] for q in t], bot])(f[:p + 1]), 90, 'edge'), 30)[90:-90]
+            if go: w = ease1((f - go[2]) / (go[3] - go[2]), .4)[:, None]; L[f] = z; C[f] = A[0] + (B[0] - A[0]) * w; r[f] = A[2] + (B[2] - A[2]) * w[:, 0]; info.append((a, b, 'out and in', float(np.exp(bot)))); continue
             v, y = (A[0] - ck[a]) * np.exp(A[1]), (B[0] - ck[b]) * np.exp(B[1]); g = ease1(u)[:, None]; L[f] = z; C[f] = ck[f] + (v * (1 - g) + y * g) / np.exp(z)[:, None]; r[f] = rot[f]; info.append((a, b, 'out and in', float(np.exp(bot)))); continue
         s0, s1 = np.exp(A[1]), np.exp(B[1]); D = float(np.hypot(*(B[0] - A[0]))) * min(s0, s1) + abs(A[1] - B[1]) * 420; e = ease1(u, float(np.clip(1 - D / T / top, .16, .42))); q = A[1] + (B[1] - A[1]) * e
         g = e if abs(A[1] - B[1]) < .02 else (1 / s0 - 1 / np.exp(q)) / (1 / s0 - 1 / s1); L[f] = q; C[f] = A[0] + (B[0] - A[0]) * g[:, None]; r[f] = A[2] + (B[2] - A[2]) * e; info.append((a, b, 'one'))
