@@ -12,7 +12,7 @@ SEVEN, TT, OHEL = (-73.9428, 40.6690), (-73.9545, 40.6776), (-73.7372, 40.6862) 
 GAN = [(-74.396, 41.717, '1956-06-10'), (-74.779, 41.753, '1957-06-20'), (-74.7507, 41.8448, '1967-06-20')]
 # where the camera stands: lon, lat, px a km of the projection at the equator
 V = {'end2': (-71.2, 40.615, 1.568), 'city': (-73.873, 40.682, 30), 'crown': (-73.9486, 40.6733, 95), 'ohel': (-73.84, 40.68, 32), 'us': (-79.3, 42.35, .74), 'paris': (3.3, 48.3, 1.35), 'ey': (34.93, 31.94, 10.5), 'ey2': (35.12, 32.30, 5.0), 'eywar': (34.4, 30.75, 2.25), 'ma': (-5.6, 32.2, 1.28), 'ma1': (-5.6, 32.9, 1.6),
-     'world': (10, 31, .0482), 'gi': (-74.05, 41.2, 4.7), 'la': (-118.33, 34.02, 15), 'iran1': (53.5, 33.6, .62), 'iran': (-12, 42, .098), 'ussr': (62, 53.5, .135), 'east': (-20, 38, .09)}
+     'world': (10, 31, .0482), 'gi': (-74.05, 41.2, 4.7), 'la': (-118.33, 34.02, 15), 'iran1': (53.5, 33.6, .62), 'iran': (0, 40, .07), 'ussr': (62, 53.5, .135), 'east': (-20, 38, .09)}
 ZOOM, PAN = 2.2, 650.                                                 # no flight zooms faster than this (a second, natural logarithm) or lets the picture's middle go by faster than this (px a second)
 def fly(a, b, least, rho=2.3):
     """the way from one view to another: out, across and in, at one pace to the eye (van Wijk's way), starting and ending softly; as long as it takes to keep to ZOOM and PAN.
