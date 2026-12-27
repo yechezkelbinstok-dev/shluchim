@@ -60,6 +60,7 @@ class Part:
             for f0, f1, x in s.said:
                 if re.search(r'\b' + re.escape(n) + r'\b', x): q['said'] |= (s.fr >= f0 - 40) & (s.fr < f1 + 10)
             W = '+' * q['stop']; B = {k: np.array([[float(v) for v in b] for b in s.F[0].boxes(n, LOOKS[k] + W, 0., 0.)]) for k in set(q['kd'].tolist())}; q['B'] = np.stack([B[k] for k in range(5) if k in B]); q['bi'] = np.array([sorted(B).index(k) for k in q['kd']])
+            if (s.part, n) in names.FLIP: f_, e_ = names.FLIP[s.part, n]; B = q['B'].copy(); B[:, names.SET[s.part, n]] = B[:, e_]; q['bi'] = q['bi'] + len(B) * (s.fr < f_); q['B'] = np.concatenate([q['B'], B])      # (on the other side till then)
             q['r'] = np.array([s.F[0].ST[LOOKS[k]][2] for k in range(5)])[q['kd']] * 1. + (3. if q['stop'] else 0)
             q['w'] = np.maximum(np.where(q['said'], 25., 0.), np.array([WORTH[k] for k in LOOKS])[q['kd']] * (1.15 if n in names.FIRST else 1.)); q['pr'] = (0 if q['stop'] else 2, min(q['kd'][q['on'] & q['ok']]), 0 if n in names.FIRST else 1, q['imp'], n)
     def small(s, n): return s.part == 2 and n in names.YISROEL

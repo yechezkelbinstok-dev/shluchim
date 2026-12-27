@@ -10,6 +10,7 @@ THERE = {'Cairo'}                                                               
 FIRST = {'Lubavitch', 'Liadi', 'Horodok', 'Kopust', 'Bobruisk'}         # of the towns of the same size, these come before the others
 YISROEL = set('Tzfas|Chevron|Tel Aviv|Meron|Teveria|Kever Rochel|Petach Tikva|Mikveh Yisroel|Yaffo|Rechovos|Motza|Migdal Eder|Bnei Brak|Lod|Chaifa|Akko|Shechem|Yericho|Aza|Be’er Sheva|Beis She’an|Rishon LeTzion|Beis Lechem'.split('|'))
 SET = {(1, 'Liadi'): 7, (1, 'Riga'): 6, (1, 'Yekaterinoslav'): 5, (2, 'Riga'): 4, (2, 'Kever Rochel'): 5, (2, 'Motza'): 3}                                                                # (part, town): a side given by hand
+FLIP = {(2, 'Riga'): (17781, 6)}                                          # (part, town): till this frame, while the town is out of the picture (he is in Otvotsk), its name is on that side: Riga as at the end of Part 1, with LATVIA on its right; later above the dotted way to Sweden
 def clip(F):
     """a clip's share of the plan: F.P town -> [(from, to, side, look, comes slowly?, goes slowly?)] in the clip's own frames, F.PC the same for the countries, F.TS town -> [(frame, look)]"""
     import film; part = 1 if F.clip in film.PARTS[:6] else 2; p = json.load(open(f'{A}/names_plan/part{part}.json')); c = p['clips'].get(F.clip)
@@ -17,6 +18,7 @@ def clip(F):
     o = c['from']; N = c['n']; F.P, F.PC, F.TS, F.lost = {}, {}, {}, []; at = {t[0]: i for i, t in enumerate(F.T)}
     for n, q in p['towns'].items():
         R = [(a - o, b - o, q['side'], None, bool(x), bool(y)) for a, b, x, y in q['on'] if a < o + N and b > o]
+        if (part, n) in FLIP: g, e = FLIP[part, n]; R = [r for a, b, s, l, x, y in R for r in ([(a, b, s, l, x, y)] if a + o >= g else [(a, b, e, l, x, y)] if b + o <= g else [(a, g - o, e, l, x, False), (g - o, b, s, l, False, y)]) if r[0] < N and r[1] > 0]
         if not R: continue
         if n not in at: F.T.append((n, *q['at'], 'town', 9)); at[n] = len(F.T) - 1
         z = [(f - o, k) for f, k in q['size']]; F.TS[at[n]] = z; look = lambda f: [k for g, k in z if g <= max(f, z[0][0])][-1]; F.P[at[n]] = [(a, b, e, look(max(a, 0)) + '+' * bool(q['stop']), x, y) for a, b, e, _, x, y in R]

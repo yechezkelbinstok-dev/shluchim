@@ -1,0 +1,3 @@
+# towns.sh TAG: take the ways of a try-out, set the towns round them (both parts at once), then the fades and slides as they are in the end
+S=/tmp/claude-0/s/744041121381/scratchpad; cd /home/user/shetachim/work/video/atlas; rm -f $S/cam/towns.done
+for p in 1 2; do cp names_plan/part$p.json $S/cam/seed$p.json; cp $S/cmp/$1_$p.npz names_plan/ways$p.npz; (OUT=$S/dots SEED=$S/cam/seed$p.json python3 names_plan.py $p 0 > $S/cam/np$p.log 2>&1; python3 tools/scratch/fades.py $p plan all > $S/cam/fades$p.txt 2>&1; python3 tools/scratch/calmness.py $p all plan > $S/cam/plan$p.txt 2>&1) & done; wait; touch $S/cam/towns.done
