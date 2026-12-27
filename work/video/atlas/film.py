@@ -555,7 +555,7 @@ class Film:
                 if a < .99: c.restore()
             # the names (names_plan.py): each in its one spot, on its one side, for the whole part; it comes and goes slowly, and only where the plan says
             import names; show = lambda R: next(((q, k, (ease((f - a) / (names.FADE if sa is True else sa)) if sa else 1) * (ease((b - f) / (names.FADE if sb is True else sb)) if sb else 1)) for a, b, q, k, sa, sb in R if a <= f < b), None)
-            und = [(56., 46., 72. + max(width(s.DS[f][0], 'h', 64), width(s.DS[f][1], 'r', 30)), 164., 1.)]; q_ = s.caps(cap)[1] if cap else []; und += [(W / 2 - width(l, 'm', 42) / 2 - 10, H - 64 - (len(q_) - 1 - j) * 56 - 40, W / 2 + width(l, 'm', 42) / 2 + 10, H - 64 - (len(q_) - 1 - j) * 56 + 15, ease((f - cap['f0']) / 30) * ease((cap['f1'] - f) / 30)) for j, l in enumerate(q_)]; c.saveLayer(None, None)
+            und = [(56., 46., 72. + width(s.DS[f][0], 'h', 64), 120., 1.), (56., 116., 72. + width(s.DS[f][1], 'r', 30), 164., 1.)]; q_ = s.caps(cap)[1] if cap else []; und += [(W / 2 - width(l, 'm', 42) / 2 - 10, H - 64 - (len(q_) - 1 - j) * 56 - 40, W / 2 + width(l, 'm', 42) / 2 + 10, H - 64 - (len(q_) - 1 - j) * 56 + 15, ease((f - cap['f0']) / 30) * ease((cap['f1'] - f) / 30)) for j, l in enumerate(q_)]; c.saveLayer(None, None)
             for i, R in s.PC.items():                                   # the countries: one place each
                 r = show(R)
                 if not r or r[2] < .01: continue
