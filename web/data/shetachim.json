@@ -3023,23 +3023,7 @@
    "id": "saudi-arabia",
    "name": "Saudi Arabia",
    "short": "Saudi",
-   "headShliach": "Disputed — Peretz Garelik; Mendel Azimov",
-   "capital": {
-    "centerId": "extra-riyadh",
-    "name": "Jewish KSA",
-    "city": "Riyadh",
-    "lat": 24.68773,
-    "lon": 46.72185
-   },
-   "capitals": [
-    {
-     "centerId": "extra-riyadh",
-     "name": "Jewish KSA",
-     "city": "Riyadh",
-     "lat": 24.68773,
-     "lon": 46.72185
-    }
-   ]
+   "headShliach": "Disputed — Peretz Garelik; Mendel Azimov"
   },
   {
    "id": "morocco",

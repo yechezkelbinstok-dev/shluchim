@@ -19,10 +19,46 @@
       "id": "extra-riyadh",
       "name": "Chabad center",
       "city": "Riyadh",
-      "lat": 24.68773,
-      "lon": 46.72185,
+      "lat": 24.6771,
+      "lon": 46.62515,
       "precision": "city",
-      "note": "Address not known; placed at the city centre"
+      "note": "Address not known; placed in the Diplomatic Quarter (Hayy as-Safarat), where the embassies and Western expatriates are (the owner, Dec 27: \"Use diff for each I guess\", \"do a part of the city that would actually make sense\"; OpenStreetMap, Nominatim)",
+      "source": "Rabbi Peretz Garelik, one of Saudi Arabia's two shluchim, head shliach in dispute with Rabbi Mendel Azimov, each with his own listing (the owner, Dec 27: \"You could do head shliach disputed for Saudi Arabia\", \"So two shluchim one mushroom\", \"You can't put them under the same listing. They're separate.\"); his wife from their wedding post (data/maiden-names.json)",
+      "personnel": [
+        { "title": "Rabbi", "firstName": "Peretz", "lastName": "Garelik" },
+        { "title": "Mrs.", "firstName": "Bassy", "lastName": "Garelik" }
+      ]
+    },
+    {
+      "id": "extra-riyadh-azimov",
+      "name": "Chabad center",
+      "city": "Riyadh",
+      "lat": 24.7657,
+      "lon": 46.64071,
+      "precision": "city",
+      "note": "Address not known; placed in the King Abdullah Financial District, the business district (the owner, Dec 27: \"They're separate\", \"Use diff for each I guess\", \"do a part of the city that would actually make sense\"; OpenStreetMap, Nominatim)",
+      "source": "Rabbi Mendel Azimov, one of Saudi Arabia's two shluchim, head shliach in dispute with Rabbi Peretz Garelik (the owner, Dec 27: \"Make Saudi Arabia also like Australia with another shliach Mendel Azimov\", \"So two shluchim one mushroom\", \"They're separate\"); his wife from their l'chaim post (data/maiden-names.json); his parents are Rabbi Levi and Goldie Azimov of South Brunswick, New Jersey (COLlive, 'L'Chaim: Azimov – Wolowik', 20 Nov 2024: \"Mendel Azimov of South Brunswick, NJ\"; the owner, Dec 27: \"his parents in New Jersey\")",
+      "personnel": [
+        { "title": "Rabbi", "firstName": "Mendel", "lastName": "Azimov", "father": "Rabbi Levi Azimov", "parentsAt": "118527" },
+        { "title": "Mrs.", "firstName": "Liba", "lastName": "Azimov" }
+      ]
+    },
+    {
+      "id": "extra-saudi-riyadh-herzog",
+      "name": "Jewish Community of Saudi Arabia",
+      "city": "Riyadh",
+      "lat": 24.71104,
+      "lon": 46.67336,
+      "precision": "city",
+      "note": "Rabbi Yaakov Israel Herzog, who calls himself Chief Rabbi of Saudi Arabia; no address given, placed at the Four Seasons Hotel, Kingdom Centre, Olaya (the owner, Dec 27: \"pick a random hotel maybe\"; OpenStreetMap, Nominatim)",
+      "source": "rabbiherzog.com (Nov 2026: \"Chief Rabbi of Saudi Arabia\", \"The Jewish Community of Saudi Arabia\"); DansDeals master list of unofficial Chabad houses (topic 102660, Oct 2026); not on chabad.org. Taken out Nov 19 (the owner: \"take herzog out of Saudi Arabia because they banned him from the country\"), back as a mushroom Dec 27 (the owner: \"add the mushroom dude herzog somehow pick a random hotel maybe\", \"So two shluchim one mushroom\")",
+      "personnel": [
+        { "title": "Rabbi", "firstName": "Yaakov Israel", "lastName": "Herzog" }
+      ],
+      "url": "https://rabbiherzog.com/",
+      "site": "Rabbi Herzog",
+      "siteHe": "הרב הרצוג",
+      "mushroom": "Not one of Saudi Arabia's shluchim: they are Rabbi Peretz Garelik and Rabbi Mendel Azimov (the owner; on news coverage of Herzog, Nov 6: \"you cannot differentiate a real shliach and a mushroom\"); the DansDeals \"Master List Of Unofficial Chabad Houses\" (forums.dansdeals.com, topic 102660, edited Oct 7, 2026) gives his site as Riyadh's unofficial Chabad. His own site doesn't use the Chabad name."
     },
     {
       "id": "extra-istanbul-nisantasi",

@@ -162,11 +162,26 @@ confusing".
   Village, cut to the Valley's shape (not Camarillo's house).
 - **Saudi Arabia**: two heads, disputed (owner: "Make Saudi Arabia also like Australia with another shliach Mendel
   Azimov", then "You could do head shliach disputed for Saudi Arabia"): `headShliach` "Disputed — Peretz Garelik;
-  Mendel Azimov" (Hebrew "במחלוקת — פרץ גרליק; מענדל עזימוב"), the card "Head shliach (disputed)" with each on his own
-  line, the map label "*Disputed* — Peretz Garelik; Mendel Azimov", the growth map's role "Head shliach (disputed)";
-  no photo of Rabbi Azimov yet, so his initials in a circle the size of Rabbi Garelik's photo (`'#ini'` in
-  HEADS_PHOTOS). The growth map's history has him `with` Garelik. The owner's background (Chitrik sent one, Duchman the
-  other; Herzog an Israeli mushroom) is not for the cards ("no need to include"); Herzog stays out (Nov 19).
+  Mendel Azimov" (Hebrew "במחלוקת — פרץ גרליק; מענדל עזימוב"); the card "Head shliach (disputed)", the two side by side
+  at the usual photo size (`.cc-disputed`, a grid; Victoria's two the same; owner: "too big for two head shluchim at
+  least on mobile"); the map label "*Disputed*" on a line of its own over the names, on one line or one each, as the
+  country has room (`sized()`; on one line it ran off the country on a phone); the growth map's role "Head shliach
+  (disputed)", with Azimov `with` Garelik. Photos: Garelik `img/heads/saudi-arabia.jpg`, Azimov
+  `img/heads/saudi-arabia-azimov.jpg` (the owner's COLlive photo, Dec 27).
+  No flagship (owner: "Take away flagship as well"): `capital` taken out of data/shetachim.json. Two shluchim, one
+  mushroom (owner: "So two shluchim one mushroom"), each in his own listing ("You can't put them under the same
+  listing. They're separate."), each in a part of Riyadh that makes sense, no addresses known ("Use diff for each I
+  guess / And do a part of the city that would actually make sense"): `extra-riyadh`, Rabbi Peretz and Bassy Garelik,
+  in the Diplomatic Quarter; `extra-riyadh-azimov`, Rabbi Mendel and Liba Azimov, in the King Abdullah Financial
+  District; `extra-saudi-riyadh-herzog`, Rabbi Yaakov Israel Herzog's "Jewish Community of Saudi Arabia", back as a
+  mushroom (taken out Nov 19) at the Four Seasons Hotel, Kingdom Centre (owner: "add the mushroom dude herzog somehow
+  pick a random hotel maybe"). Wives (data/maiden-names.json; owner: "both Asimov and Gorelick have l'chaim posts"):
+  Bassy Garelik née Belinow of Saint-Denis (COLlive wedding, 24 Nov 2022), "her parents" to Beth Chabad S. Denis
+  (117947); Liba Azimov née Wolowik of Baltimore (COLlive l'chaim, 20 Nov 2024), no Wolowik house in Baltimore on the
+  map. Rabbi Azimov's own "his parents" link (owner: "the parent link thing to his parents in New Jersey"): `father`
+  and `parentsAt` on him in extra-centers.json, to Chabad of South Brunswick (118527, Rabbi Levi and Goldie Azimov);
+  `parentsLink` says "his parents" / "הוריו" for a man, and the one leading a card has it on his own line. The owner's
+  background (Chitrik sent one, Duchman the other) is not for the cards ("no need to include").
 
 ## ▶ Dec 27: the first city head shluchim outside North America: Rome, Rio de Janeiro and Cape Town (LIVE)
 
