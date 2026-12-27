@@ -301,7 +301,7 @@ class Part3:
     def tagbox(s, x, y, n, g, sz, sd):
         w = s._w.setdefault((n, sz), width(n, 's', sz)); dx, dy = s.seatat(n, sz, g, sd); return x + dx, y + dy - sz * .8, x + dx + w, y + dy + sz * .1
     def boxes(s, f):
-        o = [((40, 40, 470, 180), 1.)] + [(b, m) for b, m in (((30, 512, 196, 968), s.mini_a(f)), ((200, 674, 446, 936), s.mini_a(f, 'nyc'))) if m > .02]
+        o = [((40, 40, 470, 180), 1.)] + [(b, m) for b, m in (((30, 512, 196, 968), s.mini_a(f)), *(((q[0] - 6, q[1] - 26, q[2] + 6, q[3] + 10), s.mini_a(f, k)) for k, (q, *_) in s.MINI.items() if k != 'ey')) if m > .02]
         for q in s.caps:
             if q['f0'] - 2 < f < q['f1'] + 2: w, L = s.cap_lines(q); o.append(((W / 2 - w / 2 - 20, H - 104 - 56 * (len(L) - 1), W / 2 + w / 2 + 20, H), s.fade(f, q['f0'], q['f1'])))
         cx, cy, sc = s.cam[f]; s._t = []
@@ -414,9 +414,10 @@ class Part3:
             bx = s.tagbox(x, y, n, s.gap(f, sc, n), sz, sd); al *= s.dim(f, (bx[0], bx[1], bx[2], bx[3] - sz * .1))
             if own and al > .02: c.drawCircle(x, y, 5.2, skia.Paint(AntiAlias=True, Color=skia.ColorSetARGB(round(255 * al), *PAPER))); c.drawCircle(x, y, 3.5, skia.Paint(AntiAlias=True, Color=skia.ColorSetARGB(round(225 * al), 33, 29, 26)))
             if al > .02: text(c, n, bx[0], bx[3] - sz * .1, 's', sz, INK, al, 0, 'l', .95, 10)
-    MINI = {'nyc': ((206, 700, 440, 926), (-74.02, 40.80), 2.65, 'New York'), 'ey': ((40, 540, 190, 926), (35.06, 31.42), .735, 'Eretz Yisroel')}
+    # (note 288, 292: New York, and with it Paris, South Florida and Los Angeles, in the last minute only)
+    MINI = {'nyc': ((206, 700, 440, 926), (-74.02, 40.80), 2.65, 'New York'), 'ey': ((40, 540, 190, 926), (35.06, 31.42), .735, 'Eretz Yisroel'), 'la': ((40, 392, 226, 494), (-117.95, 33.78), .8, 'Los Angeles'), 'fl': ((744, 730, 880, 926), (-80.25, 26.2), 1.25, 'South Florida'), 'par': ((650, 340, 836, 500), (2.36, 48.86), 2.8, 'Paris')}
     def mini_a(s, f, k='ey'):
-        cx, cy, sc = s.cam[f]; return ease((f - (s.mini_ny if k == 'nyc' else s.mini) + 40) / 60) * (1 - ease((math.log(sc) - math.log(.055)) / .28))
+        cx, cy, sc = s.cam[f]; return ease((f - (s.mini if k == 'ey' else s.mini_ny) + 40) / 60) * (1 - ease((math.log(sc) - math.log(.055)) / .28))
     def minis(s, c, f, mix):
         """the small maps: Eretz Yisroel from the first view of the world on, New York from 1994 (there were four or five places in the whole city until 1970, 55 in 1994)"""
         for k, (b, ll, sc, n) in s.MINI.items():

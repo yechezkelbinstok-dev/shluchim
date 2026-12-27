@@ -57,8 +57,8 @@ def glide(ck, sc, rot, R, holds=(), skip=(), straight=(), thru=(), top=285.):
         f = np.arange(a, b + 1); u = (f - a) / max(1, b - a); T = max(1, b - a) / 60; k = np.log(ka) + (np.log(kb) - np.log(ka)) * u; low = l[a:b + 1].min(); bot = max(float((l[a:b + 1] + k).min()), float(low)); lo = min(A[1], B[1])
         if lo - bot > .15 and not any(a < m < b for m in straight):      # (out and in again: the old way between, so that he stays in the picture; each half one soft zoom)
             flat = np.nonzero(l[a:b + 1] < low + .02)[0]; p, q = max(1, int(flat[0])), int(flat[-1]); m = len(f) - 1; e1, e2 = ease1(np.arange(m + 1) / p), ease1((np.arange(m + 1) - q) / max(1, m - q)); z = A[1] + (bot - A[1]) * e1 + (B[1] - bot) * e2
-            for m0, sc0 in thru:      # (by hand: where it has to be how far out by, on its way, without a stop there)
-                if a < m0 < a + p: from scipy.interpolate import PchipInterpolator as pi; z[:p + 1] = gf(np.pad(pi([a, m0, a + p], [A[1], np.log(sc0), bot])(f[:p + 1]), 60, 'edge'), 30)[60:-60]
+            t = [(m0, np.log(sc0)) for m0, sc0 in thru if a < m0 < a + p]      # (by hand: how far out it has to be, and by when; two points of one size: it follows him at that size)
+            if t: from scipy.interpolate import PchipInterpolator as pi; z[:p + 1] = gf(np.pad(pi([a, *[q[0] for q in t], a + p], [A[1], *[q[1] for q in t], bot])(f[:p + 1]), 90, 'edge'), 30)[90:-90]
             v, y = (A[0] - ck[a]) * np.exp(A[1]), (B[0] - ck[b]) * np.exp(B[1]); g = ease1(u)[:, None]; L[f] = z; C[f] = ck[f] + (v * (1 - g) + y * g) / np.exp(z)[:, None]; r[f] = rot[f]; info.append((a, b, 'out and in', float(np.exp(bot)))); continue
         s0, s1 = np.exp(A[1]), np.exp(B[1]); D = float(np.hypot(*(B[0] - A[0]))) * min(s0, s1) + abs(A[1] - B[1]) * 420; e = ease1(u, float(np.clip(1 - D / T / top, .16, .42))); q = A[1] + (B[1] - A[1]) * e
         g = e if abs(A[1] - B[1]) < .02 else (1 / s0 - 1 / np.exp(q)) / (1 / s0 - 1 / s1); L[f] = q; C[f] = A[0] + (B[0] - A[0]) * g[:, None]; r[f] = A[2] + (B[2] - A[2]) * e; info.append((a, b, 'one'))
