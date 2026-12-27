@@ -96,7 +96,7 @@ POLITICAL = {'paris': (2950, 3390)}                                    # Part 2'
 FRONTS = {'alter_rebbe': ['1812'], 'rashab': ['1915'], 'poland': ['1939'], 'france': ['1940']}
 OPEN = {'france': ('1940-03-20', '1940-05-01')}                        # the picture alone crosses the ocean, from him to the Rebbe: nothing to look at there, so quicker
 # (the camera, note 293. HOLD: clip, [(from, to, frame)]: it stands from the one to the other as the view at that frame stands, where it used to go in for a second or two and out again. SKIP: views, by their first frame in room.json, at which it does not stop on its way)
-HOLD = {'alter_rebbe': [(946, 1683, 1000), (4477, 6044, 4700), (7008, 8045, 7800), (8656, 10031, 9600), (14950, 15110, 11600), (12560, 14495, 13400), (15520, 16760, 16400)], 'tzemach_tzedek': [(2007, 3440, 2500), (3900, 5175, 4500)], 'rashab': [(4204, 9434, 8000)], 'frierdiker_rebbe': [(4804, 6745, 5000)]}
+HOLD = {'alter_rebbe': [(946, 1683, 1000), (3882, 6044, 4100), (7008, 8045, 7800), (8656, 10031, 9600), (14950, 15110, 11600), (12560, 14495, 13400), (15520, 16760, 16400)], 'tzemach_tzedek': [(2007, 3440, 2500), (3900, 5175, 4500)], 'rashab': [(4204, 9434, 8000)], 'frierdiker_rebbe': [(4804, 6745, 5000)]}
 STRAIGHT = {'alter_rebbe': [12300, 14700, 15400, 17090], 'tzemach_tzedek': [3700]}      # (the rides to and from Peterburg)
 LEAST = {'tzemach_tzedek': [(1560, 1.9, 1415, 1790)]}      # (Lubavitch to Peterburg 1843: no farther out than this, so that RUSSIAN EMPIRE has gone out at the bottom before it comes in at the top)
 THRU = {'rr1930': [(6790, .6), (7400, .6)]}     # (through Europe to the ship)
