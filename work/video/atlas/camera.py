@@ -35,3 +35,31 @@ def calm(ck, sc):
     """the wobbles out"""
     ck, sc = hold(ck, sc); R = still(ck, sc); pins = sorted({0, len(sc) - 1, *[k for r in R for k in r]}); l = iron(np.log(sc), np.full(len(sc), 700.), pins); s = np.exp(l); return np.stack([iron(ck[:, i], sc, pins) for i in (0, 1)], 1), s
 def soft(ck, sc, rot, sg=SOFT): return gf(ck, sg, axis=0, mode='nearest'), np.exp(gf(np.log(sc), sg, mode='nearest')), gf(rot, sg, mode='nearest')
+
+def ease1(t, a=.38):
+    """a move that starts softly, goes evenly and stops softly; a: the part of it that is the start (and the same for the stop)"""
+    t = np.clip(t, 0, 1); up = lambda x: a * (np.clip(x / a, 0, 1) ** 3 - np.clip(x / a, 0, 1) ** 4 / 2); return (up(t) + np.clip(t - a, 0, 1 - 2 * a) + a / 2 - up(1 - np.maximum(t, 1 - a))) / (1 - a) if a < .5 else t * t * (3 - 2 * t)
+def glide(ck, sc, rot, R, holds=(), skip=(), straight=(), thru=(), top=285.):
+    """the camera from one standing view to the next (note 293): one move, one zoom. ck, sc, rot: its old way; R: the standing views [(from, to, x, y, k)]: the picture moved by x, y px and made k times as large.
+    Between two views the zoom goes one way only, with one soft start and one soft stop, and the place moves with the zoom, so that everything flows to or from one point. On a long trip, where the old way went far out to show the whole of it, it goes out once and in once.
+    holds: by hand, (from, to, frame): it stands from the one to the other as the view at that frame stands; skip: views (their first frame) at which it does not stop. straight: frames of moves that do not go out first: it goes along with him. top: px a second"""
+    n = len(sc); l = np.log(sc); C, L, r = ck.copy(), l.copy(), rot.copy(); see = {}
+    def put(x, y, k, f): q = l[f] + np.log(k); s = np.exp(q); dx, dy = -x / s, -y / s; t = rot[f]; return ck[f] + np.array([np.cos(t) * dx + np.sin(t) * dy, -np.sin(t) * dx + np.cos(t) * dy]), float(q), float(t)
+    V = [(int(a), int(b), put(x, y, k, (int(a) + int(b)) // 2), k) for a, b, x, y, k in R if a not in skip]
+    for a, b, f in holds: w = next(v for v in V if v[0] <= f <= v[1]); V = [v for v in V if v[1] < a or v[0] > b] + [(a, b, w[2], w[3])]
+    V.sort(key=lambda v: v[0]); info = []
+    if V[0][0] < 30: V[0] = (0, *V[0][1:])
+    if V[-1][1] > n - 30: V[-1] = (V[-1][0], n - 1, *V[-1][2:])
+    for a, b, v, _ in V: C[a:b + 1] = v[0]; L[a:b + 1] = v[1]; r[a:b + 1] = v[2]
+    if V[0][0] > 0: a, v, k = V[0][0], V[0][2], V[0][3]; d = (v[0] - ck[a]) * np.exp(v[1]); L[:a] = l[:a] + np.log(k); C[:a] = ck[:a] + d / np.exp(L[:a])[:, None]
+    if V[-1][1] < n - 1: b, v, k = V[-1][1], V[-1][2], V[-1][3]; d = (v[0] - ck[b]) * np.exp(v[1]); L[b:] = l[b:] + np.log(k); C[b:] = ck[b:] + d / np.exp(L[b:])[:, None]
+    for (_, a, A, ka), (b, _, B, kb) in zip(V, V[1:]):
+        f = np.arange(a, b + 1); u = (f - a) / max(1, b - a); T = max(1, b - a) / 60; k = np.log(ka) + (np.log(kb) - np.log(ka)) * u; low = l[a:b + 1].min(); bot = max(float((l[a:b + 1] + k).min()), float(low)); lo = min(A[1], B[1])
+        if lo - bot > .15 and not any(a < m < b for m in straight):      # (out and in again: the old way between, so that he stays in the picture; each half one soft zoom)
+            flat = np.nonzero(l[a:b + 1] < low + .02)[0]; p, q = max(1, int(flat[0])), int(flat[-1]); m = len(f) - 1; e1, e2 = ease1(np.arange(m + 1) / p), ease1((np.arange(m + 1) - q) / max(1, m - q)); z = A[1] + (bot - A[1]) * e1 + (B[1] - bot) * e2
+            for m0, sc0 in thru:      # (by hand: where it has to be how far out by, on its way, without a stop there)
+                if a < m0 < a + p: from scipy.interpolate import PchipInterpolator as pi; z[:p + 1] = gf(np.pad(pi([a, m0, a + p], [A[1], np.log(sc0), bot])(f[:p + 1]), 60, 'edge'), 30)[60:-60]
+            v, y = (A[0] - ck[a]) * np.exp(A[1]), (B[0] - ck[b]) * np.exp(B[1]); g = ease1(u)[:, None]; L[f] = z; C[f] = ck[f] + (v * (1 - g) + y * g) / np.exp(z)[:, None]; r[f] = rot[f]; info.append((a, b, 'out and in', float(np.exp(bot)))); continue
+        s0, s1 = np.exp(A[1]), np.exp(B[1]); D = float(np.hypot(*(B[0] - A[0]))) * min(s0, s1) + abs(A[1] - B[1]) * 420; e = ease1(u, float(np.clip(1 - D / T / top, .16, .42))); q = A[1] + (B[1] - A[1]) * e
+        g = e if abs(A[1] - B[1]) < .02 else (1 / s0 - 1 / np.exp(q)) / (1 / s0 - 1 / s1); L[f] = q; C[f] = A[0] + (B[0] - A[0]) * g[:, None]; r[f] = A[2] + (B[2] - A[2]) * e; info.append((a, b, 'one'))
+    return soft(C, np.exp(L), r, 9.) + (info,)

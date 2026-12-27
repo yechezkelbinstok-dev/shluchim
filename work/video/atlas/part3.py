@@ -25,7 +25,10 @@ def fly(a, b, least, rho=2.3):
         u, w = w0 / rho ** 2 * (math.cosh(r0) * np.tanh(q) - math.sinh(r0)), w0 * math.cosh(r0) / np.cosh(q)
     P = np.stack([x0 + (x1 - x0) * (u / u1 if u1 else 0 * v), y0 + (y1 - y0) * (u / u1 if u1 else 0 * v), W / w], 1); wm = (w[1:] + w[:-1]) / 2
     d = np.hypot(np.abs(np.diff(np.log(w))) / ZOOM, np.abs(np.diff(u)) / wm * W / PAN); T = np.r_[0, np.cumsum(d)] * 60          # (frames at full speed)
-    k = .34; n = max(least, round(T[-1] / (1 - k))); t = np.linspace(0, 1, n + 1)[1:]; g = np.cumsum([ease(v / k) * ease((1 - v) / k) for v in t - .5 / n]); t = g / g[-1] * T[-1]
+    k = .34; n = max(least, round(T[-1] / (1 - k)))
+    if not near and w.max() < 1.35 * max(w0, w1) and abs(math.log(w1 / w0)) > .3:      # (note 293: it does not first go a little the other way: one zoom, straight in or out, in the same time)
+        w = w0 * (w1 / w0) ** v; u = u1 * (w - w0) / (w1 - w0); P = np.stack([x0 + (x1 - x0) * u / u1, y0 + (y1 - y0) * u / u1, W / w], 1); T = v * 1.
+    t = np.linspace(0, 1, n + 1)[1:]; g = np.cumsum([ease(v / k) * ease((1 - v) / k) for v in t - .5 / n]); t = g / g[-1] * T[-1]
     return [tuple(float(np.interp(z, T, P[:, i])) if i < 2 else math.exp(float(np.interp(z, T, np.log(P[:, 2])))) for i in (0, 1, 2)) for z in t[:-1]] + [tuple(map(float, b))]
 def gc(a, b, n=90):                                                    # a flight's way
     from pyproj import Geod; return XY([a, *Geod(ellps='WGS84').npts(*a, *b, n), b])
