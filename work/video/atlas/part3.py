@@ -245,7 +245,7 @@ class Part3:
                     s._plan = []; fr = z['fr']
                     for k in z.files:
                         if k[0] != 'w': continue
-                        k = k[1:]; o, t = k.replace('~', '\n').split('|'); d = np.diff(np.r_[0, z['u' + k].astype(int), 0]); on = [(int(fr[a]) if a else -99, int(fr[b]) if b < len(fr) else s.n + 99) for a, b in zip(np.nonzero(d == 1)[0], np.nonzero(d == -1)[0])]; w_ = z['w' + k]; seen = lambda f: (lambda c, p, g: abs((p[0] - c[0]) * c[2]) < W / 2 + g * float(z['h' + k][0]) * .38 and abs((p[1] - c[1]) * c[2]) < H / 2 + g * float(z['h' + k][1]) * .38)(s.cam[f], [np.interp(f, fr, w_[:, j]) for j in (0, 1)], float(pn.size(o, float(np.max(z['r' + k])), s.cam[f][2]))); on = [(a, b, a >= 0 and seen(a), b < s.n and seen(b)) for a, b in on]; s._plan.append(dict(o=o, t=t, fr=fr, w=w_, on=on, room=z['r' + k], h1=float(z['h' + k][1])))      # (what is out of the picture when it comes or goes does not fade: note 285)
+                        k = k[1:]; o, t = k.replace('~', '\n').split('|'); d = np.diff(np.r_[0, z['u' + k].astype(int), 0]); on = [(int(fr[a]) if a else -99, int(fr[b]) if b < len(fr) else s.n + 99) for a, b in zip(np.nonzero(d == 1)[0], np.nonzero(d == -1)[0])]; w_ = z['w' + k]; seen = lambda f: (lambda c, p, g: abs((p[0] - c[0]) * c[2]) < W / 2 + g * float(z['h' + k][0]) * .38 and abs((p[1] - c[1]) * c[2]) < H / 2 + g * float(z['h' + k][1]) * .38)(s.cam[f], [np.interp(f, fr, w_[:, j]) for j in (0, 1)], float(pn.size(o, float(np.max(z['r' + k])), s.cam[f][2]))); on = [(a, b, a >= 0 and seen(a), b < s.n and seen(b)) for a, b in on]; rm = float(np.max(z['r' + k])); zz = lambda f: float(pn.size(o, rm, s.cam[min(s.n - 1, max(0, f))][2])); on = [(a, b, 2 if x and zz(a - 40) < pn.SMALL else x, 2 if y and zz(b + 40) < pn.SMALL else y) for a, b, x, y in on]; s._plan.append(dict(o=o, t=t, fr=fr, w=w_, on=on, room=z['r' + k], h1=float(z['h' + k][1])))      # (what is out of the picture when it comes or goes does not fade: note 285)
         return s._plan
     def crowd(s, f, b, cx, cy, sc):
         """how far a country's name lies under dots: once it can no longer be read it steps back (the United States from the 1980s, on the map of the world)"""
@@ -256,7 +256,8 @@ class Part3:
         if N is not None:                                               # (as planned for the whole part: it steps back for nothing, and is off before a caption comes, not under it)
             import part3_names as pn; wt = {s.st.index(d): m for m, d in mix}
             for q in N:
-                al = max((ease((f - a) / 40) if x else float(f >= a)) * (ease((b - f) / 40) if y else float(f < b)) for a, b, x, y in q['on'])
+                gz = ease((float(pn.size(q['o'], float(np.max(q['room'])), sc)) - 7.8) / (pn.SMALL - 7.8))      # (a small country's name grows with its land till one can read it: 2)
+                al = max((min(gz, ease((f - a + 90) / 60)) if x == 2 else ease((f - a) / 40) if x else float(f >= a)) * (min(gz, ease((b + 90 - f) / 60)) if y == 2 else ease((b - f) / 40) if y else float(f < b)) for a, b, x, y in q['on'])
                 if al < .02: continue
                 x, y = (np.interp(f, q['fr'], q['w'][:, j]) for j in (0, 1)); X0, Y0 = X((x, y)); a = sum(m for i, m in wt.items() if q['room'][i] > 0); i = max(wt, key=lambda i: wt[i] if q['room'][i] > 0 else -1); z = float(pn.size(q['o'], q['room'][i], sc))
                 if z < 6 or a < .02 or not (-300 < X0 < W + 300 and -60 < Y0 < H + 60): continue

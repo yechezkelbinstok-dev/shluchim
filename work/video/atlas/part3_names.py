@@ -29,6 +29,12 @@ class Land:
     def lakes(s, l, cx, cy, sc):
         if ('lake', l) not in s.g: s.g['lake', l] = [([np.asarray(r, np.float32) for r in p], (*np.min(p[0], 0), *np.max(p[0], 0)), A) for A, p in s.P.w.lakes[l]]
         return s.fill([(p, b) for p, b, A in s.g['lake', l] if A * sc * sc > 260], cx, cy, sc)
+def small(q, o, sc, P, fr):
+    """at which looks the name is just getting large enough to be read, or too small for it, because the camera comes closer or goes away"""
+    r = [max([v for i, v in q['room'].items() if P.st[i] in {d for m, d in P.mix(int(f)) if m > .5}] or [0]) for f in fr]; z = np.array([float(size(o, a, c)) if a else 0. for a, c in zip(r, sc)]); g = z >= SMALL; return np.r_[False, (g[1:] != g[:-1]) & (z[1:] > 6) & (z[:-1] > 6)]
+def grown(q, o, sc, P, fr, F):
+    """a name that grows with its land as the camera comes closer, till one can read it, is no fade (part3.py planned()): only what is large enough all the while must not come or go inside the picture (note 285)"""
+    b = small(q, o, sc, P, fr); b = np.convolve(b, np.ones(5), 'same')[:len(b)] > 0 if len(b) > 5 else b; F = F.copy(); F[b] = np.minimum(F[b], 30.); return F
 def main(check=False):
     exec(os.environ.get('TRY', ''), vars(lw))
     import time, part3 as p3, owners as ow, multiprocessing as mp; t0 = time.time(); P = p3.Part3(); s = S_(); s.fr = np.arange(0, P.n, STEP); M = len(s.fr); cam = np.array([P.cam[f] for f in s.fr], float); sc = cam[:, 2]; K = np.arange(0, M, EACH); G = Land(P)
@@ -86,22 +92,24 @@ def main(check=False):
                     bad += (e - a) * (what[:9] != 'not named'); j = a + int(np.argmax(V[a:e, 1] - V[a:e, 2] if 'best' in what else V[a:e, 3])); print(f'{k[1]:24s}'.replace('\n', ' '), f'{what:30s} {s.fr[K[a]]:6d} {(e - a) * .3:5.1f} s  worst {s.fr[K[j]]}  out {V[j, 3]:.2f} sea {V[j, 4]:.2f} cost {V[j, 1]:.1f} best {V[j, 2]:.1f}')
         print('names on the picture', round(tot * .3), 's, at fault', round(bad * .3), 's'); return
     A = np.stack([sc[K], 0 * sc[K], cam[K, 0], cam[K, 1]], 1).copy(); v = np.array([vel[max(0, m - EACH):m + 1].max() for m in K]); u = np.clip((v - 8) / 50, 0, 1); still, zoomed = lw.prices(s, K, v, u); put = {}; o_ = dict(n=np.array(P.n), fr=s.fr); rep = []
-    tm = {k: sum(k in r for r in R) for k in I}
+    tm = {k: sum(k in r for r in R) for k in I}; ST = {k: [(j, float(r[k][3].mean() / 255), float(r[k][0].min()), float(r[k][3].sum() / 255 * 400 / (r[k][1] * r[k][2]))) for j, r in enumerate(R) if k in r] for k in I}
     for k in sorted(I, key=lambda k: -tm[k] * (3 if k[0] in ('USA', 'SUN', 'RUS', 'ISR') else 1.5 if k[0] in BIG else 1)):
         ks = [j for j in range(len(K)) if k in R[j]]
         if len(ks) < 6: continue
         k0, k1 = ks[0], ks[-1] + 1; C = np.full((k1 - k0, lw.NY, lw.NX), 60., np.float32); has = np.zeros(k1 - k0, bool); wh = np.zeros((k1 - k0, 2)); room = np.zeros(len(K)); own_ = np.zeros((k1 - k0, 54, 96), np.uint8); mids = [None] * (k1 - k0)
         for j in ks: c, w, h, own, mids[j - k0] = R[j].pop(k); C[j - k0] = c; own_[j - k0] = own; has[j - k0] = True; wh[j - k0] = w, h; room[j] = own.sum() / 255. * 400 / (w * h)
-        far, want, sure = lw.middling(own_, mids, 0., wh[:, 0], wh[:, 1]); C += far
+        far, want, sure = lw.middling(own_, mids, 0., wh[:, 0], wh[:, 1]); C += far; want = np.maximum(want, np.clip((own_.sum((1, 2)) / 255. / 5184. - .1) / .08, 0, 1))      # (here a close view of one land may stand for a long time between two views of the world: the land is named in it too, if only its middle is not in the picture: JORDAN and ISRAEL round Kfar Chabad)
         for j in ks:
             for b in put.get(j, ()): lw.block(C[j - k0], *b, wh[j - k0, 0] + 18, wh[j - k0, 1] + 10, 0, 14.)
-        E = np.stack([lw.edge(a, b, -a / 2) if a else np.zeros((lw.NY, lw.NX), np.float32) for a, b in wh]); m_ = wh.max(0); nd = np.maximum(lw.need(own_, sc[K[k0:k1]]) * want, sure); C = lw.calm(C, E, v[k0:k1], nd) + (lw.WETS if k[0] in BIG + ('USA', 'SUN', 'RUS') else 0.) * lw.offland(own_, wh[:, 0], wh[:, 1], -wh[:, 0] / 2, sc[K[k0:k1]]); C[~has] = 60.; wm = np.stack([np.interp(np.arange(M), K[k0:k1][has], wh[has][:, j]) for j in (0, 1)]); bx = np.stack([-wm[0] / 2, -wm[1] / 2, wm[0] / 2, wm[1] / 2])
-        p, W, _ = lw.way(lw.round_(C), A[k0:k1], still[k0:k1].copy(), has, np.array((-1e9, -1e9, 1., 0.)), np.array((-m_[0] / 2, -m_[1] / 2, m_[0] / 2, m_[1] / 2)), lw.AWAY / 4. * (.08 + .92 * nd) * np.where(room[k0:k1] > lw.ROOM, 4.6, 0.), lw.fades(own_, has, v[k0:k1], room[k0:k1], np.zeros(k1 - k0)), zoomed[k0:k1]); on = p >= 0
+        E = np.stack([lw.edge(a, b, -a / 2) if a else np.zeros((lw.NY, lw.NX), np.float32) for a, b in wh]); m_ = wh.max(0); nd = np.maximum(lw.need(own_, sc[K[k0:k1]]) * want, sure); C = lw.calm(C, E, v[k0:k1], nd, lw.whole(own_, mids)) + (lw.WETS if k[0] in BIG + ('USA', 'SUN', 'RUS') else 0.) * lw.offland(own_, wh[:, 0], wh[:, 1], -wh[:, 0] / 2, sc[K[k0:k1]]); C[~has] = 60.; wm = np.stack([np.interp(np.arange(M), K[k0:k1][has], wh[has][:, j]) for j in (0, 1)]); bx = np.stack([-wm[0] / 2, -wm[1] / 2, wm[0] / 2, wm[1] / 2])
+        if k[1] in os.environ.get('DUMP3', '').split(','): FA = grown(I[k], k[0], sc[K[k0:k1]], P, s.fr[K[k0:k1]], lw.fades(own_, has, v[k0:k1], room[k0:k1], np.zeros(k1 - k0))); np.savez('/dev/shm/d3_' + k[1].replace(' ', '_').replace('\n', '_') + '.npz', C=C.astype(np.float16), A=A[k0:k1], fr=s.fr[K[k0:k1]], has=has, wh=wh, F=FA, away=lw.AWAY / 4. * (.08 + .92 * nd) * np.where(room[k0:k1] > lw.ROOM, 10. if k[0] in BIG else 6., 0.), v=v[k0:k1])
+        p, W, _ = lw.way(lw.round_(C), A[k0:k1], still[k0:k1].copy(), has, np.array((-1e9, -1e9, 1., 0.)), np.array((-m_[0] / 2, -m_[1] / 2, m_[0] / 2, m_[1] / 2)), lw.AWAY / 4. * (.08 + .92 * nd) * np.where(room[k0:k1] > lw.ROOM, 10. if k[0] in BIG else 6., 0.), grown(I[k], k[0], sc[K[k0:k1]], P, s.fr[K[k0:k1]], lw.fades(own_, has, v[k0:k1], room[k0:k1], np.zeros(k1 - k0))), zoomed[k0:k1]); on = p >= 0; fz = small(I[k], k[0], sc[K[k0:k1]], P, s.fr[K[k0:k1]])
         for a, b in spans(on):
-            if b - a < 12 and a + k0 > 0 and b + k0 < len(K): on[a:b] = False      # (no name up for less than four seconds)
+            if b - a < (10 if fz[max(0, a - 2):a + 2].any() or fz[max(0, b - 2):b + 2].any() else 4) and a + k0 > 0 and b + k0 < len(K): on[a:b] = False      # (no name up for less than three seconds if it grows or shrinks in the picture; one that comes and goes at the edge with its land may pass by)
         if not on.any(): continue
         g = np.zeros((k1 - k0, 2)); g[on] = W[np.nonzero(on)[0], p[on]]; Gk, Ok = np.zeros((len(K), 2)), np.zeros(len(K), bool); Gk[k0:k1], Ok[k0:k1] = g, on; e = lw.even(s, K, Gk, Ok, vel, np.stack([sc, 0 * sc, cam[:, 0], cam[:, 1]], 1), bx); n = f'{k[0]}|{k[1]}'.replace('\n', '~'); o_['w' + n] = np.round(e[0], 2).astype(np.float32); o_['u' + n] = e[1]; rm = [I[k]['room'].get(i, 0.) for i in range(len(P.st))]; o_['r' + n] = np.array(rm, np.float32); o_['h' + n] = np.array((I[k]['w1'], I[k]['h1']), np.float32)
         for j in np.nonzero(Ok)[0]: X, Y = (Gk[j] - A[j, 2:]) * A[j, 0] + (960, 540); w, h = wh[j - k0]; put.setdefault(j, []).append((X - w / 2, Y - h / 2, X + w / 2, Y + h / 2))
         rep.append((k[1].replace('\n', ' '), 'there', round(on.sum() * .3), 'of', round(has.sum() * .3), 's; comes', int((np.diff(np.r_[0, on.astype(int)]) == 1).sum())))
+    if os.environ.get('LOOK3'): import pickle; pickle.dump((s.fr[K], v, ST, {k: put.get(k, []) for k in ()}), open(os.environ['LOOK3'], 'wb'))
     np.savez_compressed(FILE, **o_); print('\n'.join(' '.join(map(str, r)) for r in rep)); print('done', round(time.time() - t0, 1), 's', os.path.getsize(FILE) >> 10, 'KB')
 if __name__ == '__main__': main('check' in sys.argv)
