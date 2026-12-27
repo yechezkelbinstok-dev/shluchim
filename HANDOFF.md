@@ -5,6 +5,17 @@ Read this whole file before doing anything. It is kept short on purpose: only wh
 
 ## 0. Dec 19 (read first)
 
+## STATE Dec 27 2026, 23:35 UTC (the newest; it overrules what differs below)
+
+- The six copies of 21:49 UTC were turned down (notes 294 to 297 in FILM_CORRECTIONS.md): the camera stayed too far out. **"Zoom way 1 or 2" is answered: the close one (295). A country's name does NOT have to be in the picture (296). Use own judgment for each scene, copy no old version; a ride keeps its real road, only the long very bumpy ones are somewhat smoothed (297; answers 269).** Captions: "founds", never "has founded" (294).
+- **Last chance, one test only:** Test_3_scenes.mp4 (44.5 s, 60 fps) sent: the birth and Lubavitch; the arrest, 1798; New York, 1929. NOTHING else is drawn until the owner says it is good.
+- **The code of the test is in work/video/design/journey/test_dec27/ (not yet in work/video/atlas):** put those files over the ones in atlas to go on.
+  - flow.py: style(): 'real' (default), 'wagon' (old roads, corners rounded a little), 'mid' (20 or more sharp turns: Riga to Vienna, Vienna to Paris, Berlin to Riga, the ride to Tzfas, Vichy to Nice and so on). short_roads.json: real roads for short rides (Liozna to Lubavitch).
+  - Rides got longer, so clips changed length (alter 22377 to 22497, rr1930 15881 to 16005 ...). tools/scratch/carry.py carries room.json, HOLD and so on, names_plan and ways over to the new frame numbers.
+  - camera.py: ease2 (REST: sets out at once, comes to rest long), TRIP (out once, in once, by hand), INTO (straight in on one town). film.py has the tables.
+  - The names in the three stretches were set by hand (hand.py): towns that names_plan.py brings in in the middle of a zoom and that go out again at once were taken off there. The planner should be taught that before the whole film is done.
+- **After a yes:** the 25 views that room.json made wider (list: alter 946, 1524, 3086, 5678, 7428, 8656, 9291, 11279, 12737, 15811, 18355; tzemach_tzedek 2007; rashab 3529; rr1930 0, 8614, 9100, 10526, 11589, 12142; france 3270, 6188; chicago 0; frierdiker 5638, 7125, 10418; old frame numbers) go back close, scene by scene by own judgment, then the names, in short pieces.
+
 ## STATE Dec 27 2026, evening UTC (the newest; the older blocks below hold only where they do not differ)
 
 **Dec 27, ~22:00 UTC: new copies of Parts 1 and 2 (note 293, names plan h4) sent to the owner: Part_1a_new_zoom_1/2, Part_1b_new_zoom, Part_2a_new_zoom_1/2, Part_2b_new_zoom. They are zoom way 1. Open with the owner: zoom way 1 or 2 of the first 75 seconds; the Part 3 caption list (sent in the same message; Part 3's review copy is drawn only after their yes).** Known and told: RUSSIAN EMPIRE off the middle Sept-Oct 1812, SPAIN high in June 1941 (the line runs through the middle), a few lands without a name at the edge of the picture.
