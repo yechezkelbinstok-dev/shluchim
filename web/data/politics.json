@@ -2675,7 +2675,7 @@
      "lon": -80.1918
     }
    ],
-   "start": "2019",
+   "start": "2020-02",
    "end": null,
    "about": "Benjy ran the LEC, his father's school in Miami, for about twenty years, and everyone hated him. Rumor had it he was trying to force his father out and take Florida for himself. His father hit back: he put Florida under a vaad of shluchim and wrote to every shliach that its decisions were final.",
    "about_he": "בנג׳י ניהל כעשרים שנה את מרכז החינוך ליובאוויטש, בית הספר של אביו במיאמי, וכולם שנאו אותו. השמועה הייתה שהוא מנסה לדחוק את אביו החוצה ולקחת את פלורידה לעצמו. אביו החזיר לו: הוא העמיד את פלורידה תחת ועד של שלוחים, וכתב לכל השלוחים שהחלטות הוועד סופיות.",
@@ -2698,7 +2698,7 @@
     }
    ],
    "others": [
-    "The Vaad Hashluchim of Florida: elected by the shluchim in 2019; the seven Korf named in his letter of Yud Shvat 5780; replaced by the shluchim's vote in 2023"
+    "The Vaad Hashluchim of Florida, the vaad over Florida's head shliach"
    ],
    "story": [
     {
@@ -2714,22 +2714,8 @@
      "ownerWord": true
     },
     {
-     "when": "2019",
-     "what": "The shluchim of Florida elect a vaad (\"Such an election was held 4 years ago,\" COLlive wrote in 2023).",
-     "src": [
-      "collive-2023"
-     ]
-    },
-    {
      "when": "2020-02",
-     "what": "The vaad sends the shluchim an unsigned letter: don't hire or work with anyone not tied to a Chabad house without the local shliach's consent. Shluchim ask who is on it.",
-     "src": [
-      "collive-2020"
-     ]
-    },
-    {
-     "when": "2020-02",
-     "what": "Avrohom Korf mails every shliach a letter, dated Yud Shvat, naming seven: Sholom Ber Dubov (chairman), Yossie Biston, Zalman Bukiet, Yisroel Frankforter, Chaim Dovid Janowski, Zalman Levitin and Dov Schochet. They stand for him \"in all aspects of Shlichus in the state of Florida\"; he will \"defer all decisions to them and will accept their decisions as final.\" Placing new shluchim, contracts between shluchim and arbitration are theirs. It surprises many shluchim. COLlive notes that the son who works closest with a head shliach usually takes over from him, and that in Florida that son is Benjy.",
+     "what": "His father hits back. He writes to every shliach in Florida that from now on a vaad of seven shluchim speaks for him \"in all aspects of Shlichus in the state of Florida,\" and that he will \"accept their decisions as final.\" New shluchim, contracts between shluchim and their fights all go to the vaad. With a vaad over the head shliach, Benjy can't take Florida.",
      "src": [
       "collive-2020",
       "chi-2020"
@@ -2737,28 +2723,22 @@
     },
     {
      "when": "2020-02",
-     "what": "Korf follows it with an email: \"I would never give up my Shlichus Chas Vesholom ... The vaad is here to help with the growth of shlichus in Florida.\" He names Benjy acting head shliach.",
+     "what": "The father isn't stepping down himself. He writes again: \"I would never give up my Shlichus.\"",
      "src": [
       "collive-2020",
-      "collive-2023"
+      "chi-2020"
      ]
     },
     {
-     "when": "",
-     "what": "His father hits back. The vaad is how he does it: from now on there is always a vaad over Florida's head shliach, so Benjy is locked out of really running Florida for good.",
-     "src": [],
-     "ownerWord": true
-    },
-    {
      "when": "2023-02",
-     "what": "The shluchim vote again, in an election certified by a Canadian firm, and replace the seven Korf named. The new vaad is to advise Avrohom and Benjy Korf.",
+     "what": "The shluchim vote in a new vaad. There is still a vaad over Florida.",
      "src": [
       "collive-2023"
      ]
     },
     {
      "when": "2025-08",
-     "what": "Avrohom Korf dies in Tammuz 5785. At the kinus for his shloshim, Merkos names Benjy head shliach of Florida.",
+     "what": "Avrohom Korf dies. Merkos names Benjy head shliach of Florida, with the vaad still over him: the title, not the power.",
      "src": [
       "anash-2025"
      ]

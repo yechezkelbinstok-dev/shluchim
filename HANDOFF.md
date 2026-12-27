@@ -6583,6 +6583,10 @@ the owner's own IDF control map, like southern Lebanon and Syria: see "ISRAEL'S 
   "for about twenty years, and everyone hated him. Rumor had it he was trying to force his father out ... His father hit
   back ... That locked Benjy out for good ... Benjy got the title but not the power." ("about twenty years" is the
   owner's estimate; no source gives the year.)
+  Then (owner, on the politics page: "So damn confused. What's going on with 5780? ... The whole thing makes no sense"):
+  the story cut to one line of events in order: the twenty years and the rumor; 5780 his father hits back (the letter
+  putting Florida under the vaad); 5780 he isn't stepping down himself; 5783 a new vaad, still a vaad; 5785 Benjy named
+  head shliach, the title not the power. The 2019 election and the vaad's unsigned letter are out of the story.
 - New Jersey: no fight of Moshe Herson's is in print; asked the owner what happened there.
 - Gurary is גוראריה in Hebrew everywhere in the politics data now (Chabadpedia's spelling).
 
