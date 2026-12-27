@@ -6547,3 +6547,14 @@ English cards: 0 problems. Hebrew cards: only acronyms left in Latin letters (UC
 **Gaza (owner, Oct 7): Israel's edge there follows the ground Israel actually holds now**, not the Gaza boundary. First
 from OpenStreetMap's "Yellow Line" (way 1313327399) and "Orange Line" (way 1541663246) areas; since later on Oct 7 from
 the owner's own IDF control map, like southern Lebanon and Syria: see "ISRAEL'S HELD GROUND" at the top.
+
+## ▶ Dec 27 (later still): South Broward is all of southern Broward (LIVE)
+
+- Owner: "You butchered the sub shetachim situation wtf there's much more I'm sure", circling Davie, Cooper City,
+  Pembroke Pines and Miramar. Tennenhaus's South Broward was only Hallandale, Hollywood and Miramar–Pembroke Pines.
+  Now it is Broward's Hallandale Beach, Hollywood, Miramar–Pembroke Pines and Davie county divisions (Weston, Cooper
+  City, Davie, Southwest Ranches in too). Sources: Goldie Tennenhaus on COLlive ("Rabbi Avraham Korf assigned me the
+  entire South Broward County"); CrownHeights.info's "12th Chabad House Opens in South Broward" (counts Cooper City,
+  Davie, Pembroke Pines and Weston among South Broward's houses); South Florida Sun Times 2022 ("at least 30").
+- Central Broward (Fort Lauderdale, Plantation, Sunrise) has no regional head in any source; left to the state.
+- Mordechai Andrusier (Chabad of Pembroke Pines) is Pinny Andrusier's younger brother, not his son.
