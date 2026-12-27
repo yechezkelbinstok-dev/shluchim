@@ -109,7 +109,38 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
 
 **No deploy checks after research pushes (owner, Dec 8: "I don't want you to be checking every time now. Page deploying ... I don't want that to become a new step of the research").** Push and report; don't poll GitHub Actions or Pages.
 
-## ▶ Dec 27: Chabad politics: 42 threads, data/politics.json and web/politics.html (LIVE, behind the lock)
+## ▶ Dec 27 (later): politics on the cards; only Lubavitch's own fights; Buffalo (LIVE)
+
+**The Politics button (owner, Dec 27: "by a head shliach, there can be some sort of politics button, and you press it,
+and you see all of his politics in the past ... concise ... who it was with, what it was about ... what actually
+happened"):** on a shetach's card under its head and flagship, on a sub-shetach's, and on a house's own card, where
+`data/politics.json`'s `people` link him: `{name (as on a side), heads: [shetach or sub-shetach ids], centers: [center
+ids], also: {thread id: side index} (a side he stands behind under another name, Lazar's Federation), label/label_he
+(one who isn't the card's own head: Upstate New York's founder on his son's card)}`. Open, each fight: who it was with
+(the sides against his), its years (Hebrew years as on the growth page), `about`, `status` (Hebrew in `about_he`,
+`status_he`; names in `names_he`) and a link to the whole story. Code: `polBlock` in web/index.html; politics.json is
+loaded after the map, not waited for. **Edit data/politics.json directly now** (copy to web/data/), the scratchpad
+builder is gone.
+
+**Only fights inside Lubavitch (owner, Dec 27: "the fact that you consider that chief rabbi thing to be shluchim politics
+when it is not politics it's another weirdo outside Lubavitch"):** 14 threads with outsiders (Shayevich, Prague's Sidon,
+Vilnius, the UAE community, Rav Shach and the elections, Adelaide's congregation, Satmar, Northwestern, Sharon, Krakow,
+Budapest, the Conference of European Rabbis, the Royal Commission, Tochelet) moved to `data/notes/politics-outside.json`,
+shown nowhere. Ukraine stays as Azman against the Federation's rabbis, Bleich among the others. 30 threads.
+**No "owner's word" on anything shown (owner: "How the hell do you feel normal putting owner's word as if this is like
+an AI production on it? No, you make it proper"):** what the owner told is written as plain fact; the `ownerWord`
+fields stay in the data only. What is not yet in print sits in the Sources fold (`open`). "Beis din" in English, plural
+"one beis din after another" (owner: "Tf is a Batei din?").
+
+**Buffalo (owner, Dec 27):** two threads. Rabbi Noson Gurary brought Rabbi Heschel Greenberg in 1972; they split in 1993
+(5753); at the Kinus Hashluchim of 5753 Greenberg was made to leave the group photo in public (the owner). Greenberg's
+wife Lea is a Labkowski; her nephew Rabbi Laizer Labkovski came in 1995 as co-director of Greenberg's Jewish Discovery
+Center, raised the money for 757 Hopkins Road (2001), and broke with him in 2020–2021 (IRS: a second "Jewish Discovery
+Center Inc" at Hopkins Road, Feb 2020; Center for Jewish Life Inc, 2022). Sources: chabadbuffalohistory.com (the
+Labkovskis' own history site) and ProPublica's IRS records. The Labkovski houses' `formerly` note in
+data/extra-centers.json now says so (a note only; the build reads it as true/false).
+
+## ▶ Dec 27: Chabad politics: 42 threads, later 30, data/politics.json and web/politics.html (LIVE, behind the lock)
 
 **The ask (owner, Dec 27):** "I want to start making like quote-unquote politics or wars, etc. between different
 shluchim"; "Shemtov and Avtzon in Detroit ... that's an example"; "you don't have to like hide stuff remember I made this
@@ -145,7 +176,7 @@ courtlistener need Firecrawl (batch run with a jsonl export, then curl the signe
 Adelaide's year; Mumbai's outcome; Hungary EMIH v. Mazsihisz before 2021; Berlin (Teichtal); Georgia, Thailand, Florida,
 Toronto, France; who signed the 1998 statement; the year of the ksav siruv; Hebrew text for the lines.
 
-## ▶ Dec 27 (latest): the Israeli cities: 18 city head shluchim under Rabbi Aharonov, on the municipal lines (LIVE)
+## ▶ Dec 27: the Israeli cities: 18 city head shluchim under Rabbi Aharonov, on the municipal lines (LIVE)
 
 Owner, Dec 27: "Do the Israeli cities next". Each city whose head shliach is named by two sources (Chabadpedia alone is
 not enough) is a sub-shetach of `israel`, drawn on its municipal lines from OpenStreetMap (Nominatim, relation per city;

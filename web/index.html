@@ -565,6 +565,25 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
 #card .cc-headrow .pi { flex: none; width: 14px; height: 14px; margin-top: 2px; color: var(--muted); }
 #card .cc-headrow .pi.hat { width: 16px; height: 16px; margin: 1px -1px 0; }
 #card .cc-headrow .lbl { color: var(--muted); }
+/* politics (data/politics.json): a button under the head; open, each fight: who with and its years, what it was about,
+   what came of it, a link to the whole story. Plain lines, as the rest of the card */
+#card .cc-pol { margin-top: 12px; pointer-events: auto; }
+#card .cc-pol > summary { display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px 5px 12px; border: 1px solid var(--panel-line); border-radius: 8px; background: var(--panel); color: var(--ink); font: 600 12.5px/1.3 var(--font-ui); cursor: pointer; list-style: none; }
+#card .cc-pol > summary::-webkit-details-marker { display: none; }
+#card .cc-pol > summary .n { color: var(--muted); font-weight: 500; font-variant-numeric: tabular-nums; }
+#card .cc-pol > summary::after { content: ''; width: 5px; height: 5px; margin: -3px 1px 0 2px; border-right: 1.4px solid var(--muted); border-bottom: 1.4px solid var(--muted); transform: rotate(45deg); }
+#card .cc-pol[open] > summary { background: var(--accent-soft); border-color: transparent; }
+#card .cc-pol[open] > summary::after { margin-top: 3px; transform: rotate(-135deg); }
+#card .pol-list { margin-top: 4px; }
+#card .pol-who { margin: 12px 0 0; color: var(--muted); font-size: 12px; font-weight: 600; }
+#card .pol-e { padding: 10px 0 9px; border-bottom: 1px solid var(--panel-line); }
+#card .pol-e:last-child { border-bottom: 0; padding-bottom: 2px; }
+#card .pol-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+#card .pol-top b { color: var(--ink); font: 600 13.5px/1.3 var(--font-ui); }
+#card .pol-y { flex: none; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+#card .pol-a { margin: 3px 0 0; color: var(--ink); font-size: 12.5px; line-height: 1.42; }
+#card .pol-o { margin: 4px 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.42; }
+#card .pol-go { display: inline-block; margin-top: 4px; font-size: 12px; }
 #card .cc-count { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 4px; margin-top: 2px; color: var(--muted); font-size: 13.5px; }
 #card .cc-count b, #card .cc-countrow b, #card .cc-act .lab b { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
 #card .cc-count b.mu, #card .cc-countrow b.mu { color: var(--mush); }
@@ -930,6 +949,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
   let topo, centersGeo, shetachFile, cityFile, rollFile, chinuchFile, agesFile;
   try {
     [topo, centersGeo, shetachFile, cityFile, rollFile, chinuchFile, agesFile] = await Promise.all([get('data/geo.json'), get('data/centers.geojson'), get('data/shetachim.json'), get('data/cities.json').catch(() => []), get('data/roll-call.json').catch(() => ({ entries: [] })), get('data/chinuch.json').catch(() => ({ ids: [] })), get('data/head-ages.json').catch(() => ({ shetachim: {}, subs: {} }))]);
+    get('data/politics.json').then((d) => { POL = d; }).catch(() => {}); // (politics, on the heads' cards: not waited for)
   } catch (err) {
     $('#panel').classList.remove('collapsed');
     $('#load-error').hidden = false;
@@ -2884,7 +2904,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
         : personRow(initialsOf(head), `${esc(head)}${s.headDisputed ? ` <span class="flag">(${HE ? 'במחלוקת' : 'disputed'})</span>` : ''}`, ageOf(AGES.subs[s.id], s.head), 'var(--sub)', /^Mrs\.? /.test(s.head) ? (HE ? 'שלוחה ראשית אזורית' : 'Regional head shlucha') : tr(s.within ? 'Local head shliach' : 'Regional head shliach'), true)}${
         // a vaad under its regional director (Long Island's under Rabbi Teldon, as Israel's is under Rabbi Aharonov: owner, Dec 19)
         s.vaad && s.head !== s.vaad ? `<div style="margin-top:11px">${membersHTML({ vaadMembers: s.vaadMembers, states: new Set(s.parts.map((p) => p.state)) }, `${tr('Leadership')}: ${esc(HE ? s.vaadHe || s.vaad : s.vaad)}`)}</div>` : ''}</div>${
-        c ? `<div class="cc-flagrow">${icon('star')}<span><span class="lbl">${tr('Flagship')}:</span> ${flagGo(c.id, nameCity(c.name, c.city))}</span></div>` : ''}
+        c ? `<div class="cc-flagrow">${icon('star')}<span><span class="lbl">${tr('Flagship')}:</span> ${flagGo(c.id, nameCity(c.name, c.city))}</span></div>` : ''}${polBlock('heads', [s.id])}
       ${ccTiles(n, m, k, f)}${upRow(s)}${parent ? ctxRow(parent, shetachWithHead(parent)) : ''}</div>`;
   }
 
@@ -4355,7 +4375,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
       const c = d.centers[0];
       return `${ccHead({ cls: c.formerly ? 'former' : c.mushroom ? 'mush' : '', t, mini, kick: c.formerly ? formerKick(c) : c.mushroom ? mushKick(c) : flag ? `<p class="cc-kick flag">${icon('star')}${capKicker(cap1)}</p>` : '', crumb: flag ? '' : crumb,
         title: esc(c.name), sub: esc([c.type, c.city].filter(Boolean).join(', ')), act: pageChip(c) })}
-        <div class="cc-body">${(c.mushroom || c.formerly) && c.network ? netBox(c) : ''}${memorialHTML(c)}${peopleBlock(c.personnel, c.formerly ? 'var(--former-av)' : c.mushroom ? 'var(--mush-av)' : t, c.mushroom || c.formerly ? '' : photoIf(s, c.personnel))}${flag ? ctxRow(s, shetachLine(d.piece, true)) : ''}${whyFold(c)}${editBtn(c)}</div>`;
+        <div class="cc-body">${(c.mushroom || c.formerly) && c.network ? netBox(c) : ''}${memorialHTML(c)}${peopleBlock(c.personnel, c.formerly ? 'var(--former-av)' : c.mushroom ? 'var(--mush-av)' : t, c.mushroom || c.formerly ? '' : photoIf(s, c.personnel))}${flag ? ctxRow(s, shetachLine(d.piece, true)) : ''}${whyFold(c)}${polBlock('centers', [c.id])}${editBtn(c)}</div>`;
     }
     const rows = d.centers.map((c) => {
       const cap = capitalOfCenter.get(c.id);
@@ -4628,6 +4648,50 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
   // (the city only where the name lacks it, spaces and hyphens aside: "מרכז חב"ד ליובאוויטש - תל-אביב" is in תל אביב already)
 const flatName = (x) => String(x).toLowerCase().replace(/[\s\-–־'"׳״.]/g, '');
 const nameCity = (name, city) => `${esc(name)}${city && !flatName(name).includes(flatName(city)) ? `, ${esc(city)}` : ''}`;
+  // ---------- politics, on the cards of the heads (and houses) who were in a fight: data/politics.json (owner, Dec 27: "by
+  // a head shliach, there can be some sort of politics button, and you press it, and you see all of his politics in the
+  // past, but like in a very like concise, nice way, like who it was with, what it was about, like ... what actually
+  // happened"). Its "people" name each one and the shetach or sub-shetach he heads ("heads") or the houses ("centers");
+  // a thread is his where his name is on a side, or "also" names the side he stands behind; "label" names one who
+  // isn't the card's own head (Upstate New York's founder, on his son's card) over his fights. Who it was with: the sides
+  // against his. Each fight: those names and its years, what it was about, what came of it, and a link to the whole
+  // story on the politics page. Loaded after the map; a card drawn before then has no button.
+  let POL = null;
+  const polTitle = (n) => String(n).replace(/^(Rabbi|Reb|Rebbetzin|Dr\.|הרב|הרבנית|ר׳) /, '');
+  const polName = (n) => polTitle(HE && POL.names_he && POL.names_he[n] ? POL.names_he[n] : n);
+  // (years as on the growth and politics pages: Hebrew years unless switched off there; in Hebrew in letters, in English
+  // as 5768, or in letters too where asked)
+  const polGem = (n) => { const ones = ['', 'א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ז', 'ח', 'ט'], tens = ['', 'י', 'כ', 'ל', 'מ', 'נ', 'ס', 'ע', 'פ', 'צ'], hund = ['', 'ק', 'ר', 'ש', 'ת'];
+    let h = Math.floor(n / 100), x = ''; const r = n % 100; while (h > 4) { x += 'ת'; h -= 4; }
+    x += hund[h] + (r === 15 ? 'טו' : r === 16 ? 'טז' : tens[Math.floor(r / 10)] + ones[r % 10]); return x.length > 1 ? `${x.slice(0, -1)}״${x.slice(-1)}` : `${x}׳`; };
+  const polYear = (d) => {
+    const m = /^(\d{4})(?:-(\d{2}))?/.exec(String(d || '')); if (!m) return '';
+    let hy = true, hl = false; try { hy = localStorage.getItem('growth-hy') !== '0'; hl = localStorage.getItem('growth-hl') === '1'; } catch (e) {}
+    if (!hy) return m[1];
+    const y = +m[1] + 3760 + (m[2] && +m[2] >= 10 ? 1 : 0); // (a date from Tishrei on is in the next Hebrew year)
+    return HE || hl ? polGem(y % 1000) : String(y);
+  };
+  const polYears = (t) => { const a = polYear(t.start); if (t.end === null) return a ? (HE ? `מ${a}` : `since ${a}`) : ''; const b = polYear(t.end); return a && b && a !== b ? `${a}–${b}` : a || b; };
+  function polFights(p) {
+    return POL.threads.map((t) => {
+      const i = p.also && p.also[t.id] != null ? p.also[t.id] : t.sides.findIndex((x) => x.who.includes(p.name));
+      if (i < 0) return null;
+      const me = t.sides[i];
+      const vs = t.sides.filter((o, j) => j !== i && (!me.against || me.against.includes(j)) && (!o.against || o.against.includes(i))).flatMap((o) => o.who);
+      return { t, vs };
+    }).filter(Boolean).sort((a, b) => (parseInt(a.t.start, 10) || 9999) - (parseInt(b.t.start, 10) || 9999));
+  }
+  function polBlock(key, ids) {
+    if (!POL) return '';
+    const who = POL.people.filter((p) => (p[key] || []).some((x) => ids.includes(x))).map((p) => ({ p, rows: polFights(p) })).filter((x) => x.rows.length);
+    const n = who.reduce((a, x) => a + x.rows.length, 0);
+    if (!n) return '';
+    const row = ({ t, vs }) => `<div class="pol-e"><div class="pol-top"><b>${vs.map(polName).map(esc).join(', ')}</b><span class="pol-y">${esc(polYears(t))}</span></div>${
+      `<p class="pol-a">${esc(HE ? t.about_he || t.about || '' : t.about || '')}</p>`}${(HE ? t.status_he : t.status) ? `<p class="pol-o">${esc(HE ? t.status_he : t.status)}</p>` : ''}${
+      `<a class="pol-go" href="politics.html#${esc(t.id)}" target="_blank" rel="noopener">${HE ? 'לסיפור המלא' : 'The whole story'}</a>`}</div>`;
+    return `<details class="cc-pol"><summary>${HE ? 'פוליטיקה' : 'Politics'}<span class="n">${n}</span></summary><div class="pol-list">${
+      who.map((x) => `${who.length > 1 || x.p.label ? `<p class="pol-who">${esc(x.p.label ? (HE ? x.p.label_he || x.p.label : x.p.label).replace(/^(Rabbi|הרב) /, '') : polName(x.p.name))}</p>` : ''}${x.rows.map(row).join('')}`).join('')}</div></details>`;
+  }
   function shetachHTML(s, zoomBtn) {
     // (the page's capitals, which hold both languages: name, town and claimant in Hebrew too)
     const caps = capitals.filter((c) => !c.honor && c.s === s);
@@ -4657,7 +4721,7 @@ const nameCity = (name, city) => `${esc(name)}${city && !flatName(name).includes
         : s.headShliach && !s.vaad && s.vaadMembers && photosOn && VAAD_PHOTOS[s.id] ? vaadBlock(s, t, headHTML(s.headShliach), esc(s.headTitle || tr('Leadership')))
         : s.headShliach && !s.vaad && s.vaadMembers ? membersHTML(s, `${esc(s.headTitle || tr('Head shliach'))}: ${headHTML(s.headShliach)}`)
         : s.headShliach && HEADS_PHOTOS[s.id] && headsIn(s.headShliach).length > 1 ? headsLead(s, t)
-        : s.headShliach ? `${lead(esc(s.headTitle || tr('Head shliach')), s.headShliach, HEAD_PHOTO.has(s.id) ? s.id : '', headAge(s, enHeadOf(s)))}${s.vaad ? `<div style="margin-top:11px">${vaadHTML(s)}</div>` : ''}` : ''}</div>${capital}
+        : s.headShliach ? `${lead(esc(s.headTitle || tr('Head shliach')), s.headShliach, HEAD_PHOTO.has(s.id) ? s.id : '', headAge(s, enHeadOf(s)))}${s.vaad ? `<div style="margin-top:11px">${vaadHTML(s)}</div>` : ''}` : ''}</div>${capital}${polBlock('heads', [s.id])}
       ${ccTiles(nC, nM, nS, nF)}</div>`; // (no "Zoom in" along its foot: owner, Nov 5, "Get rid of zoom in, takes up unnecessary space nobody needs it")
   }
 
@@ -4990,6 +5054,7 @@ const nameCity = (name, city) => `${esc(name)}${city && !flatName(name).includes
     }
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hideCard(); });
+  card.addEventListener('toggle', (e) => { const d = e.target; if (d.classList && d.classList.contains('cc-pol') && d.open && card.scrollHeight > card.clientHeight) card.scrollTop = Math.max(0, d.offsetTop - 10); }, true);
 
   // ---------- options ----------
   function pressed(name, value) {

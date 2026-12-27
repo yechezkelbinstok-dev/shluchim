@@ -49,7 +49,8 @@ ol.story { list-style: none; padding: 0; margin: 10px 0 0; }
 ol.story li { display: grid; grid-template-columns: 56px 1fr; gap: 8px; padding: 3px 0; border-top: 1px solid var(--soft); }
 ol.story .y { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 13px; padding-top: 1px; }
 .status { margin-top: 8px; }
-.note { margin-top: 6px; color: var(--low); font-size: 13px; }
+.about { margin: 6px 0 0; }
+details .open { margin: 6px 0 0; }
 details { margin-top: 8px; font-size: 13px; color: var(--muted); }
 details ol { margin: 4px 0 0; padding-inline-start: 18px; }
 .kinds { margin-top: 6px; display: flex; gap: 5px; flex-wrap: wrap; }
@@ -61,7 +62,7 @@ details ol { margin: 4px 0 0; padding-inline-start: 18px; }
 .p .vs { color: var(--muted); }
 .yl { unicode-bidi: isolate; }
 /* (the lines are in English for now; on the Hebrew page each takes its own direction, so its full stop stays at its end) */
-.side, .side .w, ol.story li > span:last-child, .status, .note, .t .sub, details li, .rel, .p li { unicode-bidi: plaintext; }
+.side, .side .w, ol.story li > span:last-child, .status, .about, .t .sub, details li, details .open, .rel, .p li { unicode-bidi: plaintext; }
 </style>
 </head>
 <body>
@@ -115,8 +116,7 @@ details ol { margin: 4px 0 0; padding-inline-start: 18px; }
 
   // ---------- regions, from the country codes
   const REG = { US: 'na', CA: 'na', IL: 'il', RU: 'fsu', UA: 'fsu', LT: 'fsu', BY: 'fsu', AU: 'au', GB: 'eu', BE: 'eu', CZ: 'eu', HU: 'eu', PL: 'eu', AE: 'as', JP: 'as', IN: 'as' };
-  const REGN = { na: ['North America', 'צפון אמריקה'], il: ['Israel', 'ארץ ישראל'], fsu: ['Russia, Ukraine, the Baltics', 'רוסיה, אוקראינה, הבלטיות'], eu: ['Europe', 'אירופה'], au: ['Australia', 'אוסטרליה'], as: ['Asia and the Gulf', 'אסיה והמפרץ'] };
-  const CONF = { low: ['Not yet confirmed', 'טרם אומת'], medium: ['One source so far', 'מקור אחד בינתיים'] };
+  const REGN = { na: ['North America', 'צפון אמריקה'], il: ['Israel', 'ארץ ישראל'], fsu: ['Russia, Ukraine, the Baltics', 'רוסיה, אוקראינה, הבלטיות'], eu: ['Europe', 'אירופה'], au: ['Australia', 'אוסטרליה'], as: ['Asia', 'אסיה'] };
 
   let D = null, view = Q.get('view') === 'people' ? 'people' : 'threads';
   const pick = { kinds: new Set(), regions: new Set(), q: '' };
@@ -132,20 +132,20 @@ details ol { margin: 4px 0 0; padding-inline-start: 18px; }
     const where = (t.where || []).map((w) => esc(w.place)).join(L(' and ', ' ו'));
     const sides = (t.sides || []).map((s) => `<div class="side"><b>${s.who.map(esc).join(L(', ', ', '))}</b>${s.role ? `<span class="r">: ${esc(s.role)}</span>` : ''}${s.with && s.with.length ? `<div class="w">${L('With', 'עמו')}: ${s.with.map(esc).join('; ')}</div>` : ''}</div>`).join('');
     const others = t.others && t.others.length ? `<div class="side w">${L('Also', 'עוד')}: ${t.others.map(esc).join('; ')}</div>` : '';
-    const story = (t.story || []).map((e) => `<li><span class="y">${yt(e.when)}</span><span>${esc(e.what)}${e.ownerWord ? ` <span class="w">(${L("the owner's word", 'מפי בעל האתר')})</span>` : ''}</span></li>`).join('');
+    const story = (t.story || []).map((e) => `<li><span class="y">${yt(e.when)}</span><span>${esc(e.what)}</span></li>`).join('');
     const keys = Object.keys(t.src || {});
     const srcs = keys.map((k) => { const s = t.src[k]; const name = [s.by, s.title, s.date].filter(Boolean).map(esc).join(', '); return `<li>${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${name}</a>` : name}</li>`; }).join('');
-    const note = [t.ownerWord ? `${L("The owner's word", 'מפי בעל האתר')}: ${esc(t.ownerWord)}` : '', CONF[t.confidence] ? L(CONF[t.confidence][0], CONF[t.confidence][1]) + (t.open ? `: ${esc(t.open)}` : '') : t.open ? esc(t.open) : ''].filter(Boolean).join('<br>');
+    // (what is not yet in print, in the sources fold; owner, Dec 27, on "the owner's word" shown on the lines: "you make it proper")
     const rel = (t.related || []).map((id) => D.threads.find((x) => x.id === id)).filter(Boolean);
     return `<article class="t" id="${esc(t.id)}"><h2>${esc(HE && t.title_he ? t.title_he : t.title)}</h2>
       <div class="sub">${where}${where && span(t) ? ', ' : ''}${span(t)}</div>
+      ${t.about ? `<p class="about">${esc(HE && t.about_he ? t.about_he : t.about)}</p>` : ''}
       ${sides}${others}
       <ol class="story">${story}</ol>
-      ${t.status ? `<div class="status">${esc(t.status)}</div>` : ''}
-      ${note ? `<div class="note">${note}</div>` : ''}
+      ${t.status ? `<div class="status">${esc(HE && t.status_he ? t.status_he : t.status)}</div>` : ''}
       ${rel.length ? `<div class="rel">${L('See', 'ראו')}: ${rel.map((r) => `<a href="#${esc(r.id)}">${esc(HE && r.title_he ? r.title_he : r.title)}</a>`).join(', ')}</div>` : ''}
       <div class="kinds">${t.kinds.map((k) => `<span data-k="${esc(k)}">${esc(L(D.kinds[k].en, D.kinds[k].he))}</span>`).join('')}</div>
-      ${srcs ? `<details><summary>${L('Sources', 'מקורות')}</summary><ol>${srcs}</ol></details>` : ''}
+      ${srcs || t.open ? `<details><summary>${L('Sources', 'מקורות')}</summary>${srcs ? `<ol>${srcs}</ol>` : ''}${t.open ? `<p class="open">${esc(t.open)}</p>` : ''}</details>` : ''}
     </article>`;
   }
 
@@ -173,7 +173,7 @@ details ol { margin: 4px 0 0; padding-inline-start: 18px; }
 
   function chips() {
     $('kinds').innerHTML = Object.entries(D.kinds).filter(([k]) => D.threads.some((t) => t.kinds.includes(k))).map(([k, v]) => `<button data-k="${k}" class="${pick.kinds.has(k) ? 'on' : ''}">${esc(L(v.en, v.he))}</button>`).join('');
-    $('regions').innerHTML = Object.entries(REGN).map(([k, v]) => `<button data-r="${k}" class="${pick.regions.has(k) ? 'on' : ''}">${esc(L(v[0], v[1]))}</button>`).join('');
+    $('regions').innerHTML = Object.entries(REGN).filter(([k]) => D.threads.some((t) => regionsOf(t).includes(k))).map(([k, v]) => `<button data-r="${k}" class="${pick.regions.has(k) ? 'on' : ''}">${esc(L(v[0], v[1]))}</button>`).join('');
   }
 
   function labels() {
