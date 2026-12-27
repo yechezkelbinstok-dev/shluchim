@@ -109,7 +109,28 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
 
 **No deploy checks after research pushes (owner, Dec 8: "I don't want you to be checking every time now. Page deploying ... I don't want that to become a new step of the research").** Push and report; don't poll GitHub Actions or Pages.
 
-## ▶ Dec 27 (latest): the East End, the Conejo and Santa Barbara County (LIVE)
+## ▶ Dec 27 (latest): the first city head shluchim outside North America: Rome, Rio de Janeiro and Cape Town (LIVE)
+
+Owner, Dec 26: "I'm sure you can find more sub shetachim".
+- **Rome** (`rome`, under Italy): Rabbi Yitzchok Hazan, "Director of Chabad-Lubavitch activities in Rome" (Lubavitch.com,
+  2002, on his son-in-law's Parioli house) and "Chabad representative to Rome" (2003, on his son's Monteverde house);
+  Chabadpedia: "השליח הראשי לרומא". Nine houses.
+- **Rio de Janeiro** (`rio-de-janeiro`, under Brazil): Rabbi Yehoshua Binyomin Goldman, "director of Chabad of Rio de
+  Janeiro, with four branches" (Lubavitch.com, 2003); "the Goldmans would recruit another 10 Lubavitch couples". With
+  Niterói across the bay; not the yeshiva at Petrópolis.
+- **Cape Town** (`cape-town`, under South Africa): Rabbi Mendel Popack, "the head of Chabad in Cape Town" (SA Jewish
+  Report), who appointed the Malkas to the house for Israelis (COLlive, 2024). With Stellenbosch.
+- **Drawn on the city lines, not round the houses** (owner, Dec 27: "Why does the Cape Town shape not include the Cape
+  Peninsula?"): the first try drew Cape Town round its houses and cut off the peninsula. Each is now `outline: "areas"`
+  with a shape from geoBoundaries: data/shapes/cape-town-stellenbosch.geojson (Municipal Demarcation Board 2020),
+  rio-niteroi.geojson (IBGE 2020), roma-capitale.geojson (ISTAT 2023, ADM4 = the comuni; ADM3 is the provinces).
+- **Hebrew**: Rio is ריו דה ז׳ניירו now (cities.json had ז׳נרו, so the card said the city twice). "Rosler" (the
+  other session's maiden name) has its Hebrew, רוסלר, so `node scripts/build-hebrew.mjs` runs clean again.
+- **Cards**: `nameCity` (web/index.html) leaves the city off when the name already has it in any case ("Rio De Janeiro").
+- **Looked at, not drawn**: the Riviera (Matusof at Cannes, Pinson at Nice: neighbours, no one over the other seen);
+  Paris (Azimov is France's head); Israeli cities (a head shliach in each; next).
+
+## ▶ Dec 27: the East End, the Conejo and Santa Barbara County (LIVE)
 
 Owner, Dec 26: "I'm sure you can find more sub shetachim".
 - **East End** (`east-end`, inside Long Island): Rabbi Leibel Baumgarten "oversees Chabad 'from Coram on east' as

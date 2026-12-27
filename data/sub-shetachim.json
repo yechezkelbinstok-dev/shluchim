@@ -1574,6 +1574,57 @@
       ],
       "source": "The owner, Dec 24: \"please add the head shluchim as like regional directors or whatever to the various Caribbean. So for example, you would have Fetterman in the Virgin Islands, or you would have the guy in Jamaica\". Under Rabbi Mendel Zarchi's Caribbean shetach. chabad.org's directory: Chabad Lubavitch of the Virgin Islands (St. Thomas), Rabbi Asher Federman, Director; the country's own head center in data/country-heads.json. Outline: the country (the house, on Charlotte Amalie's harbour, is just off the map's coastline: listed).",
       "outline": "areas"
+    },
+    {
+      "id": "rome",
+      "parent": "italy",
+      "name": "Rome",
+      "nameHe": "רומא",
+      "head": "Yitzchok Hazan",
+      "headHe": "יצחק חזן",
+      "capital": "118623",
+      "membersIn": [
+        {
+          "shape": "roma-capitale"
+        }
+      ],
+      "source": "Rabbi Yitzchok Hazan, in Rome since 1976: \"Director of Chabad-Lubavitch activities in Rome\", whose son-in-law Rabbi Aaron Isaac Benjaminson opened Chabad of Parioli (Lubavitch.com, Aug 2 2002); Chabad of Monteverde opened by his son, \"Rabbi Hazan is the son of Rabbi Yitzchok Hazan, Chabad representative to Rome\" (Lubavitch.com, July 20 2003); Chabadpedia: \"השליח הראשי לרומא\", \"השליח הראשי הרב יצחק חזן ולצידו שלוחים נוספים\" (איטליה). Its area: the comune of Rome (Roma Capitale), from the ISTAT lines (data/shapes/roma-capitale.geojson): a city's network is the whole city, not a circle round its houses (owner, Dec 27, on Cape Town: \"Why does the Cape Town shape not include the Cape Peninsula?\").",
+      "outline": "areas"
+    },
+    {
+      "id": "rio-de-janeiro",
+      "parent": "brazil",
+      "name": "Rio de Janeiro",
+      "nameHe": "ריו דה ז׳ניירו",
+      "head": "Yehoshua Binyomin Goldman",
+      "headHe": "יהושע בנימין גולדמן",
+      "capital": "117760",
+      "membersIn": [
+        {
+          "shape": "rio-niteroi"
+        }
+      ],
+      "source": "Rabbi Yehoshua Goldman \"is director of Chabad of Rio de Janeiro, with four branches serving Rio's large Jewish\" community (Lubavitch.com, \"Honorary Citizen of Rio\", May 27 2003); he and his wife came in 1987, and \"the Goldmans would recruit another 10 Lubavitch couples—Shluchim all—from different parts of the world, to join in their efforts, establishing Jewish institutions in neighboring commun[ities]\" (Lubavitch.com, \"A Chasidic Evening in Rio de Janeiro\"). Its area: the municipalities of Rio de Janeiro and Niterói (Lubavitch Niterói across the bay), from the IBGE lines (data/shapes/rio-niteroi.geojson); not the yeshiva at Petrópolis. The whole city, not a circle round its houses (owner, Dec 27, on Cape Town).",
+      "outline": "areas"
+    },
+    {
+      "id": "cape-town",
+      "parent": "south-africa",
+      "name": "Cape Town",
+      "nameHe": "קייפטאון",
+      "head": "Mendel Popack",
+      "headHe": "מענדל פופאק",
+      "capital": "117869",
+      "membersIn": [
+        {
+          "shape": "cape-town-stellenbosch"
+        }
+      ],
+      "source": "\"the head of Chabad in Cape Town, Rabbi Mendel Popack\" (SA Jewish Report, \"Chabad for Cape Town's Israelis and other tourists\"); Rabbi Chezki and Chanchi Malka \"have been appointed by Rabbi Mendel and Avigayil Popack to open a Chabad House for Israelis and Tourists in Cape Town\" (COLlive, Feb 12 2024). Its area: the City of Cape Town (the whole metro, the Cape Peninsula and the West Coast at Blouberg included) and Stellenbosch, from the municipal lines (data/shapes/cape-town-stellenbosch.geojson; owner, Dec 27: \"Why does the Cape Town shape not include the Cape Peninsula?\"). The house for Israelis (6350334) is listed by id: its point is just off Sea Point.",
+      "members": [
+        "6350334"
+      ],
+      "outline": "areas"
     }
   ]
 }
