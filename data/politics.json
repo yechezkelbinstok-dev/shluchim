@@ -1,0 +1,3457 @@
+{
+ "about": "Chabad politics: fights between shluchim, between heads and the shluchim under them, over titles, turf, buildings and money, camps inside the movement, and Chabad with communities, governments and other groups. One thread is one story; a thread has as many kinds as fit. Sides list who stood where and who backed them. Each dated line names its sources by key. confidence: high = two good sources or one solid report read in full; medium = one source read; low = Chabadpedia alone, a search snippet, or the owner's word (ownerWord). Dates are Gregorian (YYYY, YYYY-MM or YYYY-MM-DD); pages show them as Hebrew years. Owner, Dec 27, 2026: \"overall politics. Like politics between people and politics between heads sometimes.\" Built by hand; research notes in HANDOFF.md.",
+ "kinds": {
+  "head-v-shliach": {
+   "en": "A head shliach and a shliach under him",
+   "he": "שליח ראשי ושליח תחתיו"
+  },
+  "ouster": {
+   "en": "Someone fired, removed or disowned",
+   "he": "פיטורין והרחקה"
+  },
+  "turf": {
+   "en": "Who works where",
+   "he": "גבולות שטח"
+  },
+  "breakaway": {
+   "en": "A house or group going its own way",
+   "he": "פרישה"
+  },
+  "title": {
+   "en": "Rival claims to a title",
+   "he": "מאבק על תואר"
+  },
+  "property": {
+   "en": "Who owns the building or the assets",
+   "he": "בעלות על מבנה ונכסים"
+  },
+  "succession": {
+   "en": "Who leads after a leader",
+   "he": "ירושת הנהגה"
+  },
+  "faction": {
+   "en": "Camps inside Chabad",
+   "he": "מחנות בחב״ד"
+  },
+  "umbrella": {
+   "en": "Rival organizations",
+   "he": "ארגונים מתחרים"
+  },
+  "family": {
+   "en": "Inside a family",
+   "he": "בתוך המשפחה"
+  },
+  "money": {
+   "en": "Backers, donors, loans",
+   "he": "כסף ותורמים"
+  },
+  "community": {
+   "en": "Chabad and the local community",
+   "he": "חב״ד והקהילה המקומית"
+  },
+  "state": {
+   "en": "Governments and elections",
+   "he": "שלטון ובחירות"
+  },
+  "outside": {
+   "en": "Chabad and another group",
+   "he": "חב״ד וקבוצה אחרת"
+  },
+  "campus": {
+   "en": "On campus",
+   "he": "בקמפוס"
+  },
+  "beis-din": {
+   "en": "Went to a beis din",
+   "he": "בית דין"
+  },
+  "court": {
+   "en": "Went to a secular court",
+   "he": "בית משפט"
+  },
+  "violence": {
+   "en": "Scuffles and worse",
+   "he": "אלימות"
+  },
+  "history": {
+   "en": "Before the Rebbe's time",
+   "he": "לפני דורנו"
+  }
+ },
+ "threads": [
+  {
+   "id": "gw",
+   "title": "Levi Shemtov and Yudi Steiner at GW",
+   "title_he": "הרב לוי שם טוב והרב יודי שטיינר באוניברסיטת ג׳ורג׳ וושינגטון",
+   "kinds": [
+    "head-v-shliach",
+    "ouster",
+    "campus",
+    "turf",
+    "beis-din",
+    "court",
+    "money"
+   ],
+   "where": [
+    {
+     "place": "George Washington University, Washington, DC",
+     "country": "US",
+     "lat": 38.8997,
+     "lon": -77.0486
+    }
+   ],
+   "start": "2008",
+   "end": "2016",
+   "status": "Steiner barred from running events within a mile of campus; the students formed their own group",
+   "sides": [
+    {
+     "who": [
+      "Rabbi Levi Shemtov"
+     ],
+     "role": "Head of American Friends of Lubavitch, Washington (founded 1975 by his father)",
+     "with": [
+      "Nicolo Nourafchan (donor)"
+     ]
+    },
+    {
+     "who": [
+      "Rabbi Yudi Steiner",
+      "Rivky Steiner"
+     ],
+     "role": "Chabad at GW from 2008, under Shemtov",
+     "with": [
+      "David Spier and Joshua Sasouness (donors)",
+      "about 1,500 who signed a petition",
+      "the student group, later L'Chaim / Chabad Colonials"
+     ]
+    }
+   ],
+   "others": [
+    "Rabbi Mendel Sharfstein and the Merkos Executive Committee, who told Shemtov to take it out of secular court"
+   ],
+   "story": [
+    {
+     "when": "2008",
+     "what": "Shemtov picks Steiner, 26, as his emissary to GW.",
+     "src": [
+      "wash"
+     ]
+    },
+    {
+     "when": "2011-11",
+     "what": "Shemtov refuses a new contract; Steiner takes him to a beis din and is put back in 2012, under a contract naming Shemtov the \"ultimate rabbinic and executive authority\" of Chabad in Washington.",
+     "src": [
+      "wash"
+     ]
+    },
+    {
+     "when": "2014-08",
+     "what": "Shemtov fires the Steiners. The breach he names: two donations, $800 and $300, that Steiner calls personal gifts; Steiner says he was owed $50,535.54 in salary and rent.",
+     "src": [
+      "wash",
+      "chi464409"
+     ]
+    },
+    {
+     "when": "2014-12",
+     "what": "Judge Neal Kravitz bars the Steiners from Chabad work within one mile of campus (Shemtov asked for two miles and all of DC, Maryland and Virginia). Merkos had asked Shemtov twice to take it to a beis din instead.",
+     "src": [
+      "chi464409"
+     ]
+    },
+    {
+     "when": "2016-10",
+     "what": "The students run their own group; Shemtov had its Facebook page taken down, holds events of the same name and sent people to watch theirs.",
+     "src": [
+      "hatchet"
+     ]
+    }
+   ],
+   "src": {
+    "wash": {
+     "title": "Inside the very public war between two top campus rabbis",
+     "by": "Washingtonian",
+     "date": "2015-04-28",
+     "url": "https://www.washingtonian.com/2015/04/28/inside-the-very-public-war-between-two-top-campus-rabbis"
+    },
+    "chi464409": {
+     "title": "Hopes for 11th-hour peace dashed; DC court bars shliach from GWU campus",
+     "by": "CrownHeights.info",
+     "date": "2014-12",
+     "url": "https://crownheights.info/shlichus/464409/hopes-for-11th-hour-peace-dashed-dc-court-bars-shliach-from-gwu-campus/"
+    },
+    "hatchet": {
+     "title": "Jewish students entangled in rabbis' yearslong battle",
+     "by": "GW Hatchet",
+     "date": "2016-10-17",
+     "url": "https://gwhatchet.com/2016/10/17/jewish-students-entangled-in-rabbis-yearslong-battle/"
+    }
+   },
+   "confidence": "high",
+   "related": [
+    "michigan-torah-center",
+    "boteach"
+   ]
+  },
+  {
+   "id": "michigan-torah-center",
+   "title": "Berel Shemtov and Elimelech Silberberg over the Torah Center",
+   "title_he": "הרב ברל שם טוב והרב אלימלך זילברברג על בית חב״ד מרכז התורה",
+   "kinds": [
+    "head-v-shliach",
+    "property",
+    "breakaway",
+    "beis-din",
+    "court",
+    "family"
+   ],
+   "where": [
+    {
+     "place": "West Bloomfield, Michigan",
+     "country": "US",
+     "lat": 42.568,
+     "lon": -83.383
+    }
+   ],
+   "start": "1995",
+   "end": "2015",
+   "status": "Michigan's courts left the building with the Torah Center",
+   "sides": [
+    {
+     "who": [
+      "Rabbi Berel Shemtov"
+     ],
+     "role": "Head shliach of Michigan",
+     "with": [
+      "Rabbi Kasriel Shemtov (affidavit: the movement owns every house a shliach builds)",
+      "Rabbi Abraham Shemtov, his brother, chairman of Agudas Chassidei Chabad (letter of July 24, 2012)"
+     ]
+    },
+    {
+     "who": [
+      "Rabbi Elimelech Silberberg"
+     ],
+     "role": "Bais Chabad Torah Center, brought to Michigan by Shemtov in the mid-1970s",
+     "with": [
+      "the Torah Center's board"
+     ]
+    }
+   ],
+   "story": [
+    {
+     "when": "1982",
+     "what": "The Torah Center's building goes up.",
+     "src": [
+      "fwd161874"
+     ]
+    },
+    {
+     "when": "1995",
+     "what": "From the mid-1990s, a run of rabbinic tribunals; a 2004 ruling and a May 2005 letter from Rabbis Yehuda Leib Schapiro and Sholom Dovber Levitin tell Silberberg to have the deed moved to Chabad of Michigan.",
+     "src": [
+      "fwd161874"
+     ]
+    },
+    {
+     "when": "2012-04",
+     "what": "Chabad of Michigan sues. The Torah Center cites the Rebbe's 1984 letter that each institution is \"financially completely independent\".",
+     "src": [
+      "fwd161874"
+     ]
+    },
+    {
+     "when": "2012-08-15",
+     "what": "Judge Rae Lee Chabot dismisses the suit; Chabad.info: \"USA Shluchim Breathe a Sigh of Relief\".",
+     "src": [
+      "fwd161874"
+     ]
+    },
+    {
+     "when": "2015-05-20",
+     "what": "The Michigan Supreme Court declines the case after the Court of Appeals (May 22, 2014); reconsideration denied Sept 9, 2015.",
+     "src": [
+      "fwd161874"
+     ],
+     "note": "the later rulings from the courts' own pages, seen in search results"
+    }
+   ],
+   "src": {
+    "fwd161874": {
+     "title": "Chabad rabbis fight over Michigan shul",
+     "by": "Forward (Paul Berger)",
+     "date": "2012-08-29",
+     "url": "https://forward.com/news/161874/chabad-rabbis-fight-over-michigan-shul/"
+    }
+   },
+   "confidence": "high",
+   "related": [
+    "detroit-avtzon",
+    "gw",
+    "stamford"
+   ]
+  },
+  {
+   "id": "detroit-avtzon",
+   "title": "Meir Avtzon and Berel Shemtov in Detroit",
+   "title_he": "ר׳ מאיר אבצן והרב ברל שם טוב בדטרויט",
+   "kinds": [
+    "turf",
+    "head-v-shliach"
+   ],
+   "where": [
+    {
+     "place": "Detroit, Michigan",
+     "country": "US",
+     "lat": 42.331,
+     "lon": -83.046
+    }
+   ],
+   "start": "1954",
+   "end": null,
+   "status": "The owner's account; not yet found in print",
+   "sides": [
+    {
+     "who": [
+      "Reb Meir Avtzon"
+     ],
+     "role": "Came to Detroit in 5714 (1954) at the Rebbe's word; the Rebbe called him the mashpia of Detroit",
+     "with": []
+    },
+    {
+     "who": [
+      "Rabbi Berel Shemtov"
+     ],
+     "role": "Sent to Michigan in 5718 (1958) as head shliach",
+     "with": []
+    }
+   ],
+   "ownerWord": "Avtzon was the first shliach to Detroit and Shemtov came and pushed him aside.",
+   "story": [
+    {
+     "when": "1954",
+     "what": "Avtzon, out of Russia in 1947 and five years in Paris, is sent to Michigan by HIAS; the Rebbe tells him that is his mission. He stays 32 years.",
+     "src": [
+      "avtzon-son",
+      "cp-avtzon"
+     ]
+    },
+    {
+     "when": "1958",
+     "what": "Berel and Batsheva Shemtov are sent to Michigan.",
+     "src": [
+      "snip-1958"
+     ]
+    },
+    {
+     "when": "1955",
+     "what": "In the first years, a Detroit askan tells the visiting meshulach Moshe Dubinsky to complain to the Rebbe that Avtzon was spreading that the Rebbe is Moshiach.",
+     "src": [
+      "cp-avtzon"
+     ]
+    },
+    {
+     "when": "1985",
+     "what": "In the books case the Rebbe says it ought to be handled by chassidim like Avtzon and Mendel Futerfas; Abraham Shemtov, Avtzon's mechutan, tells him.",
+     "src": [
+      "avtzon-son"
+     ]
+    }
+   ],
+   "src": {
+    "avtzon-son": {
+     "title": "Weekly story: my father",
+     "by": "CrownHeights.info (by Avtzon's son)",
+     "date": "",
+     "url": "https://crownheights.info/something-jewish/555252/weekly-story-my-father/"
+    },
+    "cp-avtzon": {
+     "title": "מאיר אבצן",
+     "by": "Chabadpedia (copy of Dec 24, 2026)",
+     "date": "",
+     "url": ""
+    },
+    "snip-1958": {
+     "title": "30 years later the Rebbe's vision continues to shape Jewish life in Michigan",
+     "by": "Detroit Jewish News (search snippet only)",
+     "date": "",
+     "url": "https://www.thejewishnews.com/community/30-years-later-the-rebbes-vision-continues-to-shape-jewish-life-in-michigan/article_f456de1e-393d-11ef-a76f-43a0958bd98a.html"
+    }
+   },
+   "confidence": "low",
+   "open": "The fight itself rests on the owner's word; the Dubinsky story is Chabadpedia only.",
+   "related": [
+    "michigan-torah-center"
+   ]
+  },
+  {
+   "id": "stamford",
+   "title": "Yisrael Deren and Moshe Shemtov over Stamford",
+   "title_he": "הרב ישראל דרן והרב משה שם טוב על סטמפורד",
+   "kinds": [
+    "head-v-shliach",
+    "property",
+    "ouster",
+    "beis-din",
+    "court"
+   ],
+   "where": [
+    {
+     "place": "Stamford, Connecticut",
+     "country": "US",
+     "lat": 41.053,
+     "lon": -73.539
+    }
+   ],
+   "start": "2014",
+   "end": "2024",
+   "status": "Connecticut's Supreme Court sent it back to the beis din, for Shemtov",
+   "sides": [
+    {
+     "who": [
+      "Rabbi Yisrael Deren"
+     ],
+     "role": "Head of Chabad Lubavitch of Western and Southern New England",
+     "with": []
+    },
+    {
+     "who": [
+      "Rabbi Moshe Shemtov"
+     ],
+     "role": "Chabad of Stamford, given Stamford by Deren in 2014",
+     "with": []
+    }
+   ],
+   "story": [
+    {
+     "when": "2014",
+     "what": "Deren hands Stamford to Shemtov, who pays the Chabad Center's mortgage in place of rent.",
+     "src": [
+      "ctsum"
+     ]
+    },
+    {
+     "when": "",
+     "what": "Shemtov finds the title was not put in his name; Deren refuses and moves to revoke his authority in Stamford. The beis din holds two hearings and keeps things as they are; Deren declines a third.",
+     "src": [
+      "ctsum"
+     ]
+    },
+    {
+     "when": "",
+     "what": "Deren's organization sues for the building after Shemtov stops paying; the trial court gives it the building.",
+     "src": [
+      "ctsum"
+     ]
+    },
+    {
+     "when": "2024",
+     "what": "The Connecticut Supreme Court reverses: the trial court should have enforced the agreement to go to the beis din.",
+     "src": [
+      "ctnews"
+     ]
+    }
+   ],
+   "src": {
+    "ctsum": {
+     "title": "Chabad Lubavitch of Western and Southern New England v. Moshe Shemtov, SC 20787 (case summary)",
+     "by": "Connecticut Judicial Branch",
+     "date": "",
+     "url": "https://www.jud.ct.gov/external/supapp/summaries/docket/20787.htm"
+    },
+    "ctnews": {
+     "title": "SC20787 slip opinion notice",
+     "by": "Connecticut Judicial Branch",
+     "date": "2024",
+     "url": "https://www.jud.ct.gov/LegalResources/NewsLog/Post?id=5948"
+    }
+   },
+   "confidence": "high",
+   "related": [
+    "michigan-torah-center"
+   ]
+  },
+  {
+   "id": "atlanta",
+   "title": "Yossi New and Eliyahu Schusterman",
+   "title_he": "הרב יוסי ניו והרב אליהו שוסטרמן",
+   "kinds": [
+    "head-v-shliach",
+    "ouster",
+    "breakaway"
+   ],
+   "where": [
+    {
+     "place": "Atlanta, Georgia",
+     "country": "US",
+     "lat": 33.781,
+     "lon": -84.353
+    }
+   ],
+   "start": "1997",
+   "end": null,
+   "status": "Chabad Intown runs on its own",
+   "sides": [
+    {
+     "who": [
+      "Rabbi Yossi New"
+     ],
+     "role": "Head of Chabad of Georgia",
+     "with": []
+    },
+    {
+     "who": [
+      "Rabbi Eliyahu Schusterman",
+      "Dina Schusterman"
+     ],
+     "role": "Chabad Intown, brought in by New in January 1997",
+     "with": []
+    }
+   ],
+   "story": [
+    {
+     "when": "1997-01",
+     "what": "New recruits the Schustermans for the city and a campus.",
+     "src": [
+      "second"
+     ]
+    },
+    {
+     "when": "",
+     "what": "An Atlanta Jewish Times editorial: \"after nearly two decades of working together in Georgia, Rabbi New kicked Rabbi Schusterman out of the Chabad organization.\"",
+     "src": [
+      "ajt"
+     ]
+    }
+   ],
+   "src": {
+    "second": {
+     "title": "A second chance",
+     "by": "Lubavitch.com",
+     "date": "",
+     "url": "https://www.lubavitch.com/a-second-chance/"
+    },
+    "ajt": {
+     "title": "Our View: Come Together",
+     "by": "Atlanta Jewish Times (seen only as a search snippet; the page is offline)",
+     "date": "",
+     "url": "https://www.atlantajewishtimes.com/our-view-come-together/"
+    }
+   },
+   "confidence": "low",
+   "open": "The editorial could not be opened; the year and the details are still missing."
+  },
+  {
+   "id": "marina",
+   "title": "Shlomo Cunin and Shmulik Naparstek in Marina del Rey",
+   "title_he": "הרב שלמה קונין והרב שמוליק נפרשטק במרינה דל ריי",
+   "kinds": [
+    "head-v-shliach",
+    "ouster",
+    "breakaway",
+    "property",
+    "beis-din",
+    "court",
+    "violence",
+    "money"
+   ],
+   "where": [
+    {
+     "place": "Marina del Rey, California",
+     "country": "US",
+     "lat": 33.98,
+     "lon": -118.451
+    }
+   ],
+   "start": "2000",
+   "end": "2003",
+   "status": "The court confirmed the beis din's award to Chabad of California",
+   "sides": [
+    {
+     "who": [
+      "Rabbi Boruch Shlomo Cunin"
+     ],
+     "role": "Head of Chabad of California",
+     "with": []
+    },
+    {
+     "who": [
+      "Rabbi Shmulik Naparstek"
+     ],
+     "role": "Chabad of the Marina, which became the Living Judaism Center",
+     "with": [
+      "Friends of Chabad of Marina del Rey",
+      "Harris Toibb (board)"
+     ]
+    }
+   ],
+   "story": [
+    {
+     "when": "2000-10",
+     "what": "Barron's writes about a stock gift to Naparstek from Joseph Gutnick (no charges).",
+     "src": [
+      "jj5691"
+     ]
+    },
+    {
+     "when": "2001-11-13",
+     "what": "A mixed-seating gala with Netanyahu and Governor Gray Davis, held against Cunin's rule.",
+     "src": [
+      "jj5691"
+     ]
+    },
+    {
+     "when": "2002-01",
+     "what": "Cunin fires Naparstek; the house becomes the Living Judaism Center and sues. Shots are fired at its window and at Toibb's car.",
+     "src": [
+      "jj5691",
+      "jj7146"
+     ]
+    },
+    {
+     "when": "2002-11-27",
+     "what": "Of two beis din rulings (Oct 23, for the center; Nov 27, for Chabad of California), the court takes the second: hand over the properties and pay $230,000.",
+     "src": [
+      "jj7146",
+      "jj7266"
+     ]
+    },
+    {
+     "when": "2003-01",
+     "what": "Judge Mary Ann Murphy confirms it. A member: \"We are never going to accept Rabbi Cunin in our community\".",
+     "src": [
+      "jj7266"
+     ]
+    }
+   ],
+   "src": {
+    "jj5691": {
+     "title": "",
+     "by": "Jewish Journal",
+     "date": "2002",
+     "url": "https://jewishjournal.com/?p=5691"
+    },
+    "jj7146": {
+     "title": "",
+     "by": "Jewish Journal",
+     "date": "2002",
+     "url": "https://jewishjournal.com/community/7146/"
+    },
+    "jj7266": {
+     "title": "",
+     "by": "Jewish Journal",
+     "date": "2003",
+     "url": "https://jewishjournal.com/community/7266/"
+    }
+   },
+   "confidence": "high"
+  },
+  {
+   "id": "poway",
+   "title": "Yonah Fradkin and Mendel Goldstein over Poway",
+   "title_he": "הרב יונה פרדקין והרב מענדל גולדשטיין על פוואי",
+   "kinds": [
+    "head-v-shliach",
+    "ouster",
+    "family",
+    "money"
+   ],
+   "where": [
+    {
+     "place": "Poway, California",
+     "country": "US",
+     "lat": 32.963,
+     "lon": -117.036
+    }
+   ],
+   "start": "2022",
+   "end": null,
+   "status": "Fradkin disowned him and chartered another Chabad nearby",
+   "sides": [
+    {
+     "who": [
+      "Rabbi Yonah Fradkin"
+     ],
+     "role": "Head shliach of San Diego (since 1976), with the Vaad of San Diego",
+     "with": [
+      "Rabbi Yehuda and Debra Trestman, Chabad of North County Inland"
+     ]
+    },
+    {
+     "who": [
+      "Rabbi Mendel Goldstein"
+     ],
+     "role": "Chabad of Poway, son of its founder Yisroel Goldstein",
+     "with": [
+      "Rabbi Yisrael Greenberg, his father-in-law (CFO)"
+     ]
+    }
+   ],
+   "story": [
+    {
+     "when": "2020-07",
+     "what": "The founder, Yisroel Goldstein, pleads guilty to fraud (14 months), after the 2019 shooting.",
+     "src": [
+      "fwd511344"
+     ]
+    },
+    {
+     "when": "2022-07-12",
+     "what": "Fradkin's letter: resign. Mendel Goldstein refuses.",
+     "src": [
+      "fwd511344"
+     ]
+    },
+    {
+     "when": "2022-09-14",
+     "what": "\"You are no longer allowed to use the name Chabad on the building and you are no longer entitled to call yourself an emissary of Chabad.\"",
+     "src": [
+      "fwd518629"
+     ]
+    }
+   ],
+   "src": {
+    "fwd511344": {
+     "title": "Chabad of Poway rabbi refuses to resign",
+     "by": "Forward (Louis Keene)",
+     "date": "2022-07",
+     "url": "https://forward.com/news/511344/chabad-of-poway-rabbi-refuses-to-resign"
+    },
+    "fwd518629": {
+     "title": "Mendel Goldstein fired from Chabad of Poway",
+     "by": "Forward (Louis Keene)",
+     "date": "2022-09",
+     "url": "https://forward.com/fast-forward/518629/mendel-goldstein-fired-from-chabad-of-poway"
+    }
+   },
+   "confidence": "high"
+  },
+  {
+   "id": "menorah",
+   "title": "The World's Largest Menorah: Shmuel Butman and Shimon Hecht",
+   "title_he": "״החנוכייה הגדולה בעולם״: הרב שמואל בוטמן והרב שמעון העכט",
+   "kinds": [
+    "title",
+    "beis-din",
+    "turf"
+   ],
+   "where": [
+    {
+     "place": "Fifth Avenue, Manhattan",
+     "country": "US",
+     "lat": 40.7645,
+     "lon": -73.973
+    },
+    {
+     "place": "Grand Army Plaza, Brooklyn",
+     "country": "US",
+     "lat": 40.674,
+     "lon": -73.9701
+    }
+   ],
+   "start": "2016",
+   "end": "2016",
+   "status": "The beis din gave the title to Butman",
+   "sides": [
+    {
+     "who": [
+      "Rabbi Shmuel Butman"
+     ],
+     "role": "Lubavitch Youth Organization, the Fifth Avenue menorah",
+     "with": []
+    },
+    {
+     "who": [
+      "Rabbi Shimon Hecht"
+     ],
+     "role": "Chabad of Park Slope, the Grand Army Plaza menorah since 1984",
+     "with": []
+    }
+   ],
+   "story": [
+    {
+     "when": "2016-12-01",
+     "what": "A Chabad beis din rules Hecht must stop calling his the world's largest (it is six inches taller) and use \"The central menorah of Brooklyn\". Heilman: each emissary \"is its own independent operator\".",
+     "src": [
+      "jta-menorah"
+     ]
+    }
+   ],
+   "src": {
+    "jta-menorah": {
+     "title": "Size matters: how a largest-menorah tiff landed two rabbis in Jewish court",
+     "by": "JTA",
+     "date": "2016-12-07",
+     "url": "https://www.jta.org/2016/12/07/united-states/size-matters-how-a-largest-menorah-tiff-landed-two-rabbis-in-jewish-court"
+    }
+   },
+   "confidence": "high"
+  },
+  {
+   "id": "sharon",
+   "title": "Chabad of Sharon and Temple Adath Sharon",
+   "title_he": "חב״ד שרון ובית הכנסת אדת שרון",
+   "kinds": [
+    "community",
+    "property",
+    "court"
+   ],
+   "where": [
+    {
+     "place": "Sharon, Massachusetts",
+     "country": "US",
+     "lat": 42.124,
+     "lon": -71.179
+    }
+   ],
+   "start": "2014",
+   "end": "2018",
+   "status": "A judge found a \"deceptive scheme\"",
+   "sides": [
+    {
+     "who": [
+      "Rabbi Chaim Wolosow",
+      "Rabbi Naftoli Minkowitz",
+      "Chana Minkowitz"
+     ],
+     "role": "Chabad of Sharon; elected the Conservative shul's VP, president and secretary in April 2015",
+     "with": [
+      "Dr. Jordan Leff, the shul's president"
+     ]
+    },
+    {
+     "who": [
+      "Richard Kramer"
+     ],
+     "role": "Former president, lead plaintiff, for the old members",
+     "with": []
+    }
+   ],
+   "story": [
+    {
+     "when": "2014-11",
+     "what": "The shul's board is said to have voted to give its building and all its assets to Chabad.",
+     "src": [
+      "jta-sharon"
+     ]
+    },
+    {
+     "when": "2015-11",
+     "what": "Members sue.",
+     "src": [
+      "jta-sharon"
+     ]
+    },
+    {
+     "when": "2018-07",
+     "what": "The judge calls it an \"elaborate and deceptive scheme\", \"more in keeping with a mini-dictatorship\". Chabad says it was the shul's only hope.",
+     "src": [
+      "fwd408720"
+     ]
+    }
+   ],
+   "src": {
+    "jta-sharon": {
+     "title": "Massachusetts Chabad sued for allegedly infiltrating Conservative synagogue",
+     "by": "JTA",
+     "date": "2017-11-26",
+     "url": "https://www.jta.org/2017/11/26/united-states/massachusetts-chabad-sued-for-allegedly-infiltrating-conservative-synagogue"
+    },
+    "fwd408720": {
+     "title": "Chabad wanted this Conservative shul's building, so they secretly took it over",
+     "by": "Forward",
+     "date": "2018",
+     "url": "https://forward.com/news/408720/chabad-wanted-this-conservative-shuls-building-so-they-secretly-took-it/"
+    }
+   },
+   "confidence": "high"
+  },
+  {
+   "id": "northwestern",
+   "title": "Dov Hillel Klein and Northwestern",
+   "title_he": "הרב דב הלל קליין ואוניברסיטת נורת׳ווסטרן",
+   "kinds": [
+    "campus",
+    "court",
+    "ouster"
+   ],
+   "where": [
+    {
+     "place": "Evanston, Illinois",
+     "country": "US",
+     "lat": 42.056,
+     "lon": -87.675
+    }
+   ],
+   "start": "2012",
+   "end": "2014",
+   "status": "The university won; the house goes on",
+   "sides": [
+    {
+     "who": [
+      "Rabbi Dov Hillel Klein"
+     ],
+     "role": "Tannenbaum Chabad House",
+     "with": [
+      "Lubavitch Chabad of Illinois"
+     ]
+    },
+    {
+     "who": [
+      "Northwestern University"
+     ],
+     "role": "",
+     "with": []
+    }
+   ],
+   "story": [
+    {
+     "when": "2012-09",
+     "what": "The university cuts ties over alcohol served to minors; Chabad sues for discrimination.",
+     "src": [
+      "fwd208955"
+     ]
+    },
+    {
+     "when": "2014-11-06",
+     "what": "Judge Richard Posner upholds the dismissal: \"plying minors with hard liquor is not required by any Jewish religious observance\".",
+     "src": [
+      "fwd208955"
+     ]
+    }
+   ],
+   "src": {
+    "fwd208955": {
+     "title": "Northwestern wins court fight with Chabad over drinks",
+     "by": "Forward",
+     "date": "2014-11",
+     "url": "https://forward.com/fast-forward/208955/northwestern-wins-court-fight-with-chabad-over-dri/"
+    }
+   },
+   "confidence": "high"
+  },
+  {
+   "id": "770",
+   "title": "770: Agudas and Merkos against the gabbaim",
+   "title_he": "770: אגודת חסידי חב״ד ומרכז לענייני חינוך מול הגבאים",
+   "kinds": [
+    "property",
+    "faction",
+    "court",
+    "violence"
+   ],
+   "where": [
+    {
+     "place": "770 Eastern Parkway, Crown Heights",
+     "country": "US",
+     "lat": 40.669,
+     "lon": -73.9425
+    }
+   ],
+   "start": "2004-11",
+   "end": null,
+   "status": "Still in court; two groups pray apart, one in the big shul downstairs",
+   "sides": [
+    {
+     "who": [
+      "Rabbi Yehuda Krinsky",
+      "Rabbi Avraham Shemtov"
+     ],
+     "role": "Merkos L'Inyonei Chinuch and Agudas Chassidei Chabad, the owners",
+     "with": [
+      "spokesman Rabbi Zalman Shmotkin",
+      "1998 statement of eight leaders against naming the Rebbe as Moshiach"
+     ]
+    },
+    {
+     "who": [
+      "Rabbi Zalman Lipskier",
+      "the gabbaim of Congregation Lubavitch Inc."
+     ],
+     "role": "Elected by the community to run the shul",
+     "with": [
+      "about 250 rabbis who signed that the Rebbe is Moshiach",
+      "Rabbi Sholom Kalmanson of southern Ohio (affidavit)"
+     ]
+    }
+   ],
+   "story": [
+    {
+     "when": "2004-11",
+     "what": "At night, young men tear out a plaque Agudas had put on the cornerstone (it used the acronym for the dead).",
+     "src": [
+      "fwd10348",
+      "cp-770"
+     ]
+    },
+    {
+     "when": "2007-12-27",
+     "what": "Justice Ira Harkavy: only Agudas and Merkos decide what happens at 770; they may eject the gabbaim. A large Yechi banner hangs over the ark.",
+     "src": [
+      "njw-2008"
+     ]
+    },
+    {
+     "when": "2011-05",
+     "what": "The Appellate Division reverses the order to vacate on technical grounds; in September Shemtov and Krinsky serve new notices to leave.",
+     "src": [
+      "jta-2011"
+     ]
+    },
+    {
+     "when": "2024-01-08",
+     "what": "Workers come to fill a tunnel dug into the building; students break through the wall into the shul to stop them; 12 arrested. Krinsky: \"a group of young agitators\". The aim was a wildcat expansion of 770.",
+     "src": [
+      "njw-2024a",
+      "njw-2024b",
+      "rns"
+     ]
+    }
+   ],
+   "src": {
+    "fwd10348": {
+     "title": "Lawsuit over Chabad building puts Rebbe's living legacy on trial",
+     "by": "Forward (Nathaniel Popper)",
+     "date": "2007",
+     "url": "https://forward.com/news/10348/lawsuit-over-chabad-building-puts-rebbe-s-living"
+    },
+    "cp-770": {
+     "title": "בית הכנסת - 770",
+     "by": "Chabadpedia (copy of Dec 24, 2026)",
+     "date": "",
+     "url": ""
+    },
+    "njw-2008": {
+     "title": "Lubavitch non-messianists win court battle",
+     "by": "New York Jewish Week",
+     "date": "2008-01-02",
+     "url": "https://jta.org/?p=1794402"
+    },
+    "jta-2011": {
+     "title": "Chabad renews push to evict Crown Heights shul's leaders",
+     "by": "JTA",
+     "date": "2011-09-28",
+     "url": "https://www.jta.org/2011/09/28/united-states/chabad-renews-push-to-evict-crown-heights-shuls-leaders"
+    },
+    "njw-2024a": {
+     "title": "12 arrested as fracas breaks out over tunnel at Chabad headquarters",
+     "by": "New York Jewish Week",
+     "date": "2024-01-09",
+     "url": "https://jta.org/?p=1852530"
+    },
+    "njw-2024b": {
+     "title": "13 rabbinical students charged for fracas over Chabad synagogue tunnel",
+     "by": "New York Jewish Week",
+     "date": "2024-04-11",
+     "url": "https://jta.org/?p=1858638"
+    },
+    "rns": {
+     "title": "How a leaderless Chabad movement led to an illegal tunnel brawl",
+     "by": "Religion News Service",
+     "date": "2024-01-18",
+     "url": "https://religionnews.com/2024/01/18/how-a-battle-over-a-legacy-of-chabads-late-rebbe-led-to-a-brawl-over-an-underground-tunnel/"
+    }
+   },
+   "confidence": "high",
+   "open": "Kalmanson's standing with the New York offices is from one Forward line.",
+   "related": [
+    "will",
+    "moshiach"
+   ]
+  },
+  {
+   "id": "will",
+   "title": "The Rebbe's will and who runs the institutions",
+   "title_he": "צוואת הרבי ומי מנהל את המוסדות",
+   "kinds": [
+    "succession",
+    "umbrella",
+    "beis-din",
+    "faction"
+   ],
+   "where": [
+    {
+     "place": "Crown Heights",
+     "country": "US",
+     "lat": 40.669,
+     "lon": -73.9425
+    }
+   ],
+   "start": "1994",
+   "end": null,
+   "status": "In Nov 2026 the Crown Heights Beis Din recognized the Agudas leadership; Merkos and Machne Israel not yet",
+   "sides": [
+    {
+     "who": [
+      "Rabbi Yehuda Krinsky",
+      "Rabbi Avraham Shemtov"
+     ],
+     "role": "Ran the institutions before Gimmel Tammuz; said the will was not signed, so not binding",
+     "with": [
+      "Vaad Rabbonei Lubavitch, the only rabbis they answered to"
+     ]
+    },
+    {
+     "who": [
+      "The Crown Heights Beis Din"
+     ],
+     "role": "Called them to a beis din; when they did not come, issued a ksav siruv",
+     "with": [
+      "Rabbis Sholom Mendel Simpson and Nissan Mindel, named in the will for Merkos",
+      "the 770 gabbaim, who then kept those under the siruv from holding events at 770"
+     ]
+    }
+   ],
+   "story": [
+    {
+     "when": "1994",
+     "what": "The will names Hodakov, Zalman Gurary and Dovid Raskin over Agudas; Hodakov, Mindel and Simpson over Merkos; Hodakov, Mindel and Krinsky over Machne Israel.",
+     "src": [
+      "cinfo-2026"
+     ]
+    },
+    {
+     "when": "",
+     "what": "Krinsky and Shemtov decline the beis din; the ksav siruv follows, and Simpson and Mindel are told they run Merkos and Kehot.",
+     "src": [
+      "cinfo-2026"
+     ]
+    },
+    {
+     "when": "2026-11-12",
+     "what": "The Beis Din recognizes the Agudas leadership after it accepts the beis din's authority. The siruv is not lifted and the 770 case is not withdrawn.",
+     "src": [
+      "cinfo-2026"
+     ]
+    }
+   ],
+   "src": {
+    "cinfo-2026": {
+     "title": "Behind the Beis Din's letter: the dispute, the agreement, and what comes next",
+     "by": "Chabad.info",
+     "date": "2026-11-13",
+     "url": "https://chabadinfo.com/news/behind-the-beis-dins-letter-the-dispute-the-agreement-and-what-comes-next/"
+    }
+   },
+   "confidence": "medium",
+   "open": "One source so far; the year of the siruv is not given.",
+   "related": [
+    "770",
+    "secretariat-1993",
+    "ch-beis-din"
+   ]
+  },
+  {
+   "id": "secretariat-1993",
+   "title": "The secretariat after Hodakov",
+   "title_he": "המזכירות אחרי פטירת הרב חדקוב",
+   "kinds": [
+    "succession",
+    "umbrella"
+   ],
+   "where": [
+    {
+     "place": "770 Eastern Parkway, Crown Heights",
+     "country": "US",
+     "lat": 40.669,
+     "lon": -73.9425
+    }
+   ],
+   "start": "1993",
+   "end": "1993",
+   "status": "",
+   "sides": [
+    {
+     "who": [
+      "Rabbi Yehuda Krinsky"
+     ],
+     "role": "In control of Merkos and Agudas after Rabbi Hodakov died",
+     "with": [
+      "Rabbi Nissan Mindel"
+     ]
+    },
+    {
+     "who": [
+      "Rabbi Sholom Mendel Simpson",
+      "Rabbi Yehuda Leib Groner",
+      "Rabbi Binyomin Klein"
+     ],
+     "role": "Called a troika: control should be shared among all the secretaries",
+     "with": []
+    }
+   ],
+   "story": [
+    {
+     "when": "1993-05",
+     "what": "The three ask the Rebbe, then speechless, whether all the secretaries should sit on the boards and sign checks, and read his nods as yes; done without Krinsky's and Mindel's approval. Heilman: \"the idea that the rebbe is making decisions really strains credulity.\"",
+     "src": [
+      "jta-1993"
+     ]
+    }
+   ],
+   "src": {
+    "jta-1993": {
+     "title": "Behind the headlines: power struggle within Lubavitch highlights leadership vacuum",
+     "by": "JTA",
+     "date": "1993-05-21",
+     "url": "https://www.jta.org/archive/behind-the-headlines-power-struggle-within-lubavitch-highlights-leadership-vacuum"
+    }
+   },
+   "confidence": "high",
+   "related": [
+    "will"
+   ]
+  },
+  {
+   "id": "books",
+   "title": "The books case (Didan Notzach)",
+   "title_he": "פרשת הספרים (דידן נצח)",
+   "kinds": [
+    "property",
+    "family",
+    "succession",
+    "court"
+   ],
+   "where": [
+    {
+     "place": "770 Eastern Parkway, Crown Heights",
+     "country": "US",
+     "lat": 40.669,
+     "lon": -73.9425
+    }
+   ],
+   "start": "1985",
+   "end": "1990",
+   "status": "The court ruled the library belongs to Agudas Chassidei Chabad",
+   "sides": [
+    {
+     "who": [
+      "The Rebbe",
+      "Agudas Chassidei Chabad"
+     ],
+     "role": "The library is the movement's, not an inheritance",
+     "with": [
+      "Rabbis Avraham Shemtov and Yehuda Krinsky, who ran the case"
+     ]
+    },
+    {
+     "who": [
+      "Barry (Sholom Dovber) Gurary"
+     ],
+     "role": "The Frierdiker Rebbe's grandson, son of Rebbetzin Chana and Rashag",
+     "with": [
+      "his mother",
+      "the librarian Rabbi Chaim Lieberman (per Wikipedia)"
+     ]
+    }
+   ],
+   "story": [
+    {
+     "when": "1985",
+     "what": "Gurary takes books from the library and sells some; a 1757 Haggadah goes for $96,000. A hidden camera catches him after Shavuos.",
+     "src": [
+      "cp-books"
+     ]
+    },
+    {
+     "when": "1985-07",
+     "what": "The Rebbe speaks of it in public from 12 Tammuz and has \"Beis Agudas Chassidei Chabad\" put on the front of 770.",
+     "src": [
+      "cp-books"
+     ]
+    },
+    {
+     "when": "1987-01",
+     "what": "5 Teves 5747: the judge rules for Agudas. The books come back 2 Kislev 5748; the appeals end in 5750.",
+     "src": [
+      "cp-books",
+      "cp-didan"
+     ]
+    }
+   ],
+   "src": {
+    "cp-books": {
+     "title": "פרשת הספרים",
+     "by": "Chabadpedia (copy of Dec 24, 2026)",
+     "date": "",
+     "url": ""
+    },
+    "cp-didan": {
+     "title": "דידן נצח",
+     "by": "Chabadpedia (copy of Dec 24, 2026)",
+     "date": "",
+     "url": ""
+    },
+    "wiki-gurary": {
+     "title": "Barry Gurary",
+     "by": "Wikipedia",
+     "date": "",
+     "url": "https://en.wikipedia.org/wiki/Barry_Gurary"
+    }
+   },
+   "confidence": "medium"
+  },
+  {
+   "id": "ch-beis-din",
+   "title": "The Crown Heights Beis Din split",
+   "title_he": "הפילוג בבית הדין של קראון הייטס",
+   "kinds": [
+    "faction",
+    "title",
+    "beis-din",
+    "court",
+    "money"
+   ],
+   "where": [
+    {
+     "place": "Crown Heights",
+     "country": "US",
+     "lat": 40.668,
+     "lon": -73.942
+    }
+   ],
+   "start": "2013",
+   "end": "2019",
+   "status": "One beis din again from July 2019",
+   "sides": [
+    {
+     "who": [
+      "Rabbi Avrohom Osdoba"
+     ],
+     "role": "Rav; kept control of CHK, the kashrus",
+     "with": []
+    },
+    {
+     "who": [
+      "Rabbi Yosef Braun",
+      "Rabbi Yaacov Schwei"
+     ],
+     "role": "Braun elected; his camp sought control of CHK and its money",
+     "with": [
+      "the Vaad Hakohol of the time"
+     ]
+    }
+   ],
+   "story": [
+    {
+     "when": "2013-10",
+     "what": "Judge Karen Rothenberg upholds the Zabla beis din (Rabbi Avrohom Boruch Rosenberg) on Braun's election but leaves CHK with Osdoba. Claims that Braun's semicha was forged stay with the Zabla.",
+     "src": [
+      "chi405443"
+     ]
+    },
+    {
+     "when": "2019-07-19",
+     "what": "All three sign; Vaad Hakohol chairman Zaki Tamir: \"the Beis Din of Crown Heights is one again\".",
+     "src": [
+      "collive-2019"
+     ]
+    }
+   ],
+   "src": {
+    "chi405443": {
+     "title": "Court affirms Zablo ruling, punts on control of CHK",
+     "by": "CrownHeights.info",
+     "date": "2013-10",
+     "url": "https://crownheights.info/chabad-news/405443/court-affirms-zablo-ruling-leaves-chk-with-r-osdoba/"
+    },
+    "collive-2019": {
+     "title": "Crown Heights Beis Din is one again",
+     "by": "COLlive",
+     "date": "2019-07-19",
+     "url": "https://collive.com/crown-heights-beis-din-is-one-again/"
+    }
+   },
+   "confidence": "medium",
+   "related": [
+    "will"
+   ]
+  },
+  {
+   "id": "moshiach",
+   "title": "The messianists and the rest",
+   "title_he": "המשיחיסטים והשאר",
+   "kinds": [
+    "faction",
+    "ouster"
+   ],
+   "where": [
+    {
+     "place": "Crown Heights",
+     "country": "US",
+     "lat": 40.669,
+     "lon": -73.9425
+    },
+    {
+     "place": "Bat Yam",
+     "country": "IL",
+     "lat": 32.017,
+     "lon": 34.745
+    }
+   ],
+   "start": "1993",
+   "end": null,
+   "status": "Two camps, kept from a formal split",
+   "sides": [
+    {
+     "who": [
+      "Rabbi Shmuel Butman",
+      "Rabbi Shalom Dov Wolpe",
+      "Rabbi Zimroni Tzik"
+     ],
+     "role": "Proclaim the Rebbe as Moshiach (Butman chaired the International Campaign to Bring Moshiach)",
+     "with": [
+      "about 250 rabbis who signed"
+     ]
+    },
+    {
+     "who": [
+      "Eight of the movement's leaders (1998)"
+     ],
+     "role": "Their statement: naming the Rebbe as Moshiach is \"clearly contrary to the Rebbe's wishes\"",
+     "with": [
+      "Chabad Israel's spokesman Moni Ender",
+      "Rabbi Levi Shemtov (2008)"
+     ]
+    }
+   ],
+   "story": [
+    {
+     "when": "1993-01",
+     "what": "The New York Times calls Butman the most visible and outspoken voice of the \"King Moshiach\" view.",
+     "src": [
+      "nyt-1993"
+     ]
+    },
+    {
+     "when": "1994",
+     "what": "A Brooklyn rabbinic court rules the movement must not split and the camps must not attack each other in public.",
+     "src": [
+      "fwd12444"
+     ]
+    },
+    {
+     "when": "1998",
+     "what": "Eight of the most powerful leaders sign against the Moshiach banners; about 250 rabbis sign the other way.",
+     "src": [
+      "fwd10348"
+     ]
+    },
+    {
+     "when": "",
+     "what": "Haifa's Rabbi Gedalya Axelrod writes that Rabbi Zimroni Tzik of Bat Yam should be put in cherem for not keeping the fasts for the Temple; a Melbourne rabbi did the same to a group there. Both are messianists themselves.",
+     "src": [
+      "jc-tzik"
+     ]
+    },
+    {
+     "when": "2008-01-02",
+     "what": "Wolpe says Olmert would be \"hanged from the gallows\". Ender: \"This is not Lubavitch\". Levi Shemtov: \"beyond the pale\".",
+     "src": [
+      "fwd12444"
+     ]
+    }
+   ],
+   "src": {
+    "fwd12444": {
+     "title": "Rabbi's incitement against Olmert threatens to split apart Chabad",
+     "by": "Forward",
+     "date": "2008-01",
+     "url": "https://forward.com/news/12444/"
+    },
+    "fwd10348": {
+     "title": "Lawsuit over Chabad building puts Rebbe's living legacy on trial",
+     "by": "Forward (Nathaniel Popper)",
+     "date": "2007",
+     "url": "https://forward.com/news/10348/lawsuit-over-chabad-building-puts-rebbe-s-living"
+    },
+    "nyt-1993": {
+     "title": "Debate splits Lubavitcher Hasidim; showdown nears on whether grand rebbe is Messiah",
+     "by": "New York Times (search snippet)",
+     "date": "1993-01-29",
+     "url": "https://www.nytimes.com/1993/01/29/nyregion/debate-splits-lubavitcher-hasidim-showdown-nears-whether-grand-rebbe-messiah.html"
+    },
+    "jc-tzik": {
+     "title": "Chabad excommunicates rabbi",
+     "by": "Jewish Chronicle",
+     "date": "",
+     "url": "https://www.thejc.com/news/israel/chabad-excommunicates-rabbi-isa0l2x8"
+    }
+   },
+   "confidence": "high",
+   "open": "The year of Axelrod's letter.",
+   "related": [
+    "770",
+    "tokyo",
+    "israel-politics"
+   ]
+  },
+  {
+   "id": "satmar",
+   "title": "Satmar and Lubavitch",
+   "title_he": "סאטמר וליובאוויטש",
+   "kinds": [
+    "outside",
+    "violence",
+    "state"
+   ],
+   "where": [
+    {
+     "place": "Williamsburg, Brooklyn",
+     "country": "US",
+     "lat": 40.708,
+     "lon": -73.957
+    }
+   ],
+   "start": "1977",
+   "end": "1983",
+   "status": "Cooled since",
+   "sides": [
+    {
+     "who": [
+      "Lubavitch"
+     ],
+     "role": "",
+     "with": [
+      "Rabbi Yehuda Krinsky, spokesman"
+     ]
+    },
+    {
+     "who": [
+      "Satmar"
+     ],
+     "role": "",
+     "with": []
+    }
+   ],
+   "story": [
+    {
+     "when": "1977-06",
+     "what": "The two feud over Israel (the Entebbe raid) and their neighborhoods (New York Times, headline only).",
+     "src": [
+      "nyt-1977"
+     ]
+    },
+    {
+     "when": "1983-05-27",
+     "what": "Rabbi Pinchas Korf's beard is cut in Williamsburg; on June 21 Rabbi Mendel Wechter is pulled into a van and his beard cut. Krinsky blames Satmar; one man indicted.",
+     "src": [
+      "jta-1983"
+     ]
+    }
+   ],
+   "src": {
+    "nyt-1977": {
+     "title": "Hasidim in Brooklyn feuding over Israel and neighborhood sanctity",
+     "by": "New York Times (headline and abstract seen)",
+     "date": "1977-06-01",
+     "url": "https://www.nytimes.com/1977/06/01/archives/hasidim-in-brooklyn-feuding-over-israel-and-neighborhood-sanctity.html"
+    },
+    "jta-1983": {
+     "title": "Long-standing dispute between Lubavitcher, Satmar Hasidim seethes over beard-cutting",
+     "by": "JTA",
+     "date": "1983-06-22",
+     "url": "https://www.jta.org/archive/long-standing-dispute-between-lubavitcher-satmar-hasidim-seethes-over-beard-cutting"
+    }
+   },
+   "confidence": "high"
+  },
+  {
+   "id": "boteach",
+   "title": "Chabad UK and Shmuley Boteach",
+   "title_he": "חב״ד בבריטניה והרב שמולי בוטח",
+   "kinds": [
+    "ouster",
+    "campus"
+   ],
+   "where": [
+    {
+     "place": "Oxford",
+     "country": "GB",
+     "lat": 51.752,
+     "lon": -1.258
+    }
+   ],
+   "start": "1993",
+   "end": "2009",
+   "status": "",
+   "sides": [
+    {
+     "who": [
+      "Chabad UK"
+     ],
+     "role": "",
+     "with": [
+      "Rabbi Levi Shemtov, later"
+     ]
+    },
+    {
+     "who": [
+      "Rabbi Shmuley Boteach"
+     ],
+     "role": "Oxford University L'Chaim Society",
+     "with": []
+    }
+   ],
+   "story": [
+    {
+     "when": "1993",
+     "what": "Boteach: \"I was ordered by the leadership of Chabad UK to dismiss all non-Jewish members of our Oxford University student society. I refused ... Chabad fired me.\" (Wikipedia also gives a 1994 Rabin speaking event as a cause.)",
+     "src": [
+      "fwd111388",
+      "wiki-boteach"
+     ]
+    },
+    {
+     "when": "2009",
+     "what": "He says Levi Shemtov wrote on a closed Chabad site that he \"desecrates\" any Chabad House he visits; Shemtov denies it.",
+     "src": [
+      "fwd111388"
+     ]
+    }
+   ],
+   "src": {
+    "fwd111388": {
+     "title": "Boteach unloads on Chabad",
+     "by": "Forward",
+     "date": "2009",
+     "url": "https://forward.com/life/111388/boteach-unloads-on-chabad/"
+    },
+    "wiki-boteach": {
+     "title": "Shmuley Boteach",
+     "by": "Wikipedia (as given in a search summary)",
+     "date": "",
+     "url": "https://en.wikipedia.org/wiki/Shmuley_Boteach"
+    }
+   },
+   "confidence": "medium",
+   "open": "His side only; Chabad UK's account not found.",
+   "related": [
+    "gw"
+   ]
+  },
+  {
+   "id": "tzach",
+   "title": "Yosef Yitzchak Aharonov and Tzach",
+   "title_he": "הרב יוסף יצחק אהרונוב וצעירי אגודת חב״ד",
+   "kinds": [
+    "umbrella",
+    "money",
+    "court",
+    "state"
+   ],
+   "where": [
+    {
+     "place": "Kfar Chabad",
+     "country": "IL",
+     "lat": 31.989,
+     "lon": 34.851
+    }
+   ],
+   "start": "2006",
+   "end": "2007",
+   "status": "",
+   "sides": [
+    {
+     "who": [
+      "Rabbi Yosef Yitzchak Aharonov"
+     ],
+     "role": "Chairman of Tzach (Tzeirei Agudas Chabad), head of Agudas Chassidei Chabad in Israel",
+     "with": []
+    },
+    {
+     "who": [
+      "Rabbi Yosef Yitzchak Wilshansky",
+      "Rabbi Shlomo Raskin"
+     ],
+     "role": "Rosh yeshiva; head of the Beis Chana schools; with members of Chabad Israel",
+     "with": [],
+     "against": [
+      0
+     ]
+    },
+    {
+     "who": [
+      "George Segal"
+     ],
+     "role": "Tzach's former finance manager",
+     "with": [],
+     "against": [
+      0
+     ]
+    }
+   ],
+   "story": [
+    {
+     "when": "2006-02",
+     "what": "Wilshansky, Raskin and Chabad Israel members ask a court to stop Aharonov and five others taking over Tzach, and through it Chabad Israel. The court refuses to act before hearing them.",
+     "src": [
+      "globes"
+     ]
+    },
+    {
+     "when": "2007",
+     "what": "Police raid Kfar Chabad; Aharonov is charged with tax evasion and Segal with embezzling 17.5 million shekels. Segal says Aharonov took money and paid salaries in cash. Tzach controls 220 Chabad houses. Abraham Shemtov: \"It's all being handled inside\".",
+     "src": [
+      "fwd12085"
+     ]
+    }
+   ],
+   "src": {
+    "globes": {
+     "title": "Lawsuit exposes Chabad power struggle in Israel",
+     "by": "Globes",
+     "date": "2006-02-14",
+     "url": "https://en.globes.co.il/en/article-1000061794"
+    },
+    "fwd12085": {
+     "title": "Chabad leaders in Israel arrested on fraud charges",
+     "by": "Forward",
+     "date": "2007",
+     "url": "https://www.forward.com/articles/12085/"
+    }
+   },
+   "confidence": "high",
+   "related": [
+    "rostov",
+    "israel-politics"
+   ]
+  },
+  {
+   "id": "rostov",
+   "title": "The Rostov yeshiva: Kfar Chabad against Berel Lazar",
+   "title_he": "ישיבת רוסטוב: כפר חב״ד מול הרב ברל לזר",
+   "kinds": [
+    "umbrella",
+    "turf",
+    "state"
+   ],
+   "where": [
+    {
+     "place": "Rostov-on-Don",
+     "country": "RU",
+     "lat": 47.235,
+     "lon": 39.701
+    }
+   ],
+   "start": "2007-11",
+   "end": "2007-11",
+   "status": "An uneasy peace",
+   "sides": [
+    {
+     "who": [
+      "Rabbi Mordechai Shmuel Ashkenazi",
+      "Rabbi Yosef Yitzchak Aharonov"
+     ],
+     "role": "Rav of Kfar Chabad; Aharonov ran the Tomchei Temimim in Rostov under the Israeli Chabad rabbinate",
+     "with": []
+    },
+    {
+     "who": [
+      "Rabbi Berel Lazar"
+     ],
+     "role": "Chief rabbi of Russia, the Federation of Jewish Communities",
+     "with": []
+    }
+   ],
+   "others": [
+    "Rabbi Levi Shemtov and the NCSJ's Mark Levin, who got the students out"
+   ],
+   "story": [
+    {
+     "when": "2007-11-01",
+     "what": "Thirteen visiting students are arrested and the yeshiva is shut.",
+     "src": [
+      "njw-rostov"
+     ]
+    },
+    {
+     "when": "2007-11",
+     "what": "Ashkenazi's letter accuses Lazar of mesirah, of having it closed; Lazar answers \"slander\": Aharonov never registered the students and used a straw organization. They meet in Crown Heights on Nov 8.",
+     "src": [
+      "njw-rostov"
+     ]
+    }
+   ],
+   "src": {
+    "njw-rostov": {
+     "title": "Row in Rostov",
+     "by": "New York Jewish Week",
+     "date": "2007-11-16",
+     "url": "https://jta.org/?p=1793098"
+    }
+   },
+   "confidence": "high",
+   "related": [
+    "tzach",
+    "russia-2000"
+   ]
+  },
+  {
+   "id": "israel-politics",
+   "title": "Chabad in Israel's elections",
+   "title_he": "חב״ד בבחירות בישראל",
+   "kinds": [
+    "state",
+    "outside",
+    "money"
+   ],
+   "where": [
+    {
+     "place": "Israel",
+     "country": "IL",
+     "lat": 31.778,
+     "lon": 35.235
+    }
+   ],
+   "start": "1988",
+   "end": "2008",
+   "status": "",
+   "sides": [
+    {
+     "who": [
+      "Rabbi Joseph Gutnick",
+      "Rabbi Yosef Yitzchak Aharonov"
+     ],
+     "role": "Gutnick, \"the Rebbe's top political emissary\"; both behind the 1996 Netanyahu campaign",
+     "with": [],
+     "against": [
+      1
+     ]
+    },
+    {
+     "who": [
+      "Rabbi Elazar Menachem Man Shach"
+     ],
+     "role": "Degel HaTorah; \"an archenemy\" of Chabad",
+     "with": [],
+     "against": [
+      0,
+      2
+     ]
+    },
+    {
+     "who": [
+      "Rabbi Yehuda Yeroslavsky",
+      "Rabbi David Chanzin"
+     ],
+     "role": "Called Chabadniks out against the peace process (1998)",
+     "with": [],
+     "against": [
+      1,
+      3
+     ]
+    },
+    {
+     "who": [
+      "Benjamin Netanyahu"
+     ],
+     "role": "Backed by Chabad in 1996, protested by Chabadniks after Wye in 1998",
+     "with": [],
+     "against": [
+      2
+     ]
+    }
+   ],
+   "others": [
+    "Rabbi Yehuda Krinsky: \"Chabad always has been and remains apolitical\" (1998)"
+   ],
+   "story": [
+    {
+     "when": "1988",
+     "what": "Shach takes the non-Hasidim out of Agudah to form Degel HaTorah; Chabad campaigns for Agudah, which Gutnick later calls a one-time departure.",
+     "src": [
+      "jta-1992"
+     ]
+    },
+    {
+     "when": "1996",
+     "what": "Gutnick organizes the pro-Netanyahu rallies and pays for the \"Bibi is good for the Jews\" ads.",
+     "src": [
+      "njw-1998",
+      "fwd12085"
+     ]
+    },
+    {
+     "when": "1998-11",
+     "what": "After the Wye agreement Chabadniks protest Netanyahu; Safed's Shabtai Bloch is held on suspicion of plotting an attack on him. Krinsky keeps his distance.",
+     "src": [
+      "njw-1998"
+     ]
+    }
+   ],
+   "src": {
+    "jta-1992": {
+     "title": "Meeting between religious leaders signals a political union for June",
+     "by": "JTA",
+     "date": "1992-04-09",
+     "url": "https://www.jta.org/archive/meeting-between-religious-leaders-signals-a-political-union-for-june"
+    },
+    "njw-1998": {
+     "title": "Chabad under fire",
+     "by": "New York Jewish Week",
+     "date": "1998-11-27",
+     "url": "https://www.jta.org/1998/11/27/ny/chabad-under-fire"
+    },
+    "fwd12085": {
+     "title": "Chabad leaders in Israel arrested on fraud charges",
+     "by": "Forward",
+     "date": "2007",
+     "url": "https://www.forward.com/articles/12085/"
+    }
+   },
+   "confidence": "high",
+   "related": [
+    "moshiach",
+    "tzach"
+   ]
+  },
+  {
+   "id": "beis-din-ehk",
+   "title": "Beis Din Rabbonei Chabad in Eretz HaKodesh: adding members",
+   "title_he": "בית דין רבני חב״ד בארץ הקודש: צירוף חברים",
+   "kinds": [
+    "umbrella",
+    "faction"
+   ],
+   "where": [
+    {
+     "place": "Israel",
+     "country": "IL",
+     "lat": null,
+     "lon": null
+    }
+   ],
+   "start": "",
+   "end": null,
+   "status": "",
+   "sides": [
+    {
+     "who": [
+      "Those for adding members"
+     ],
+     "role": "Among them, appointing Rabbi Yehuda Yeroslavsky's son Rabbi Shneur Zalman",
+     "with": []
+    },
+    {
+     "who": [
+      "Those against"
+     ],
+     "role": "Called it a \"grab\" (מחטף); three for and three against, so no majority",
+     "with": []
+    }
+   ],
+   "story": [
+    {
+     "when": "",
+     "what": "A letter says the beis din and its letterhead belong to the Rebbe, not to anyone privately, and asks to take the new members off the agenda.",
+     "src": [
+      "cp-bdehk"
+     ]
+    }
+   ],
+   "src": {
+    "cp-bdehk": {
+     "title": "בית דין רבני חב\"ד בארץ הקודש",
+     "by": "Chabadpedia (copy of Dec 24, 2026)",
+     "date": "",
+     "url": ""
+    }
+   },
+   "confidence": "low",
+   "open": "Chabadpedia only; the year and the names on each side are not yet read."
+  },
+  {
+   "id": "kfar-chabad",
+   "title": "Kfar Chabad: Tochelet and the vaad",
+   "title_he": "כפר חב״ד: תוחלת והוועד",
+   "kinds": [
+    "community",
+    "property",
+    "court",
+    "state"
+   ],
+   "where": [
+    {
+     "place": "Kfar Chabad",
+     "country": "IL",
+     "lat": 31.989,
+     "lon": 34.851
+    }
+   ],
+   "start": "",
+   "end": null,
+   "status": "",
+   "sides": [
+    {
+     "who": [
+      "Kfar Chabad's askanim"
+     ],
+     "role": "",
+     "with": [
+      "President Zalman Shazar"
+     ]
+    },
+    {
+     "who": [
+      "The people of Tochelet"
+     ],
+     "role": "The next settlement",
+     "with": []
+    }
+   ],
+   "story": [
+    {
+     "when": "",
+     "what": "The village's askanim fight in court and in politics to annex Tochelet, with Shazar's help; most of its people are moved out against their will, a few stay on a small hill inside the village.",
+     "src": [
+      "cp-kfar"
+     ]
+    },
+    {
+     "when": "2019",
+     "what": "Contested elections to the local vaad (5779), the first with the municipal vaad and the Aguda's vaad set to split on the Rav's instruction.",
+     "src": [
+      "cp-kfar"
+     ]
+    }
+   ],
+   "src": {
+    "cp-kfar": {
+     "title": "כפר חב\"ד",
+     "by": "Chabadpedia (copy of Dec 24, 2026)",
+     "date": "",
+     "url": ""
+    }
+   },
+   "confidence": "low",
+   "open": "Chabadpedia only (it cites a COL article, not yet read)."
+  },
+  {
+   "id": "panasim",
+   "title": "The Panasim and Tzivos Hashem",
+   "title_he": "הפנסאים וצבאות השם",
+   "kinds": [
+    "umbrella",
+    "faction",
+    "court",
+    "property"
+   ],
+   "where": [
+    {
+     "place": "Kfar Chabad",
+     "country": "IL",
+     "lat": 31.989,
+     "lon": 34.851
+    }
+   ],
+   "start": "2009-11",
+   "end": "2023",
+   "status": "The emblem was ruled open to all, for the Panasim",
+   "sides": [
+    {
+     "who": [
+      "The Panasim"
+     ],
+     "role": "Founded Cheshvan 5770 by Kfar Chabad yeshiva students as 'Tzivos Hashem Kfar Chabad'; keep away from naming the Rebbe as Moshiach",
+     "with": []
+    },
+    {
+     "who": [
+      "Rabbi Mordechai Shmuel Ashkenazi"
+     ],
+     "role": "Rav of Kfar Chabad, who ordered them and the messianist 'Ogen' closed",
+     "with": [],
+     "against": [
+      0
+     ]
+    },
+    {
+     "who": [
+      "Tzivos Hashem in Eretz Yisroel"
+     ],
+     "role": "Run by Rabbi David Nachshon's Neidus",
+     "with": [],
+     "against": [
+      0
+     ]
+    }
+   ],
+   "story": [
+    {
+     "when": "2010",
+     "what": "Fights among the village's children; Ashkenazi orders both groups closed for one program under the vaad. 'Ogen' obeys; the other keeps going against the order, renames itself the Panasim and goes national.",
+     "src": [
+      "cp-panasim"
+     ]
+    },
+    {
+     "when": "2018",
+     "what": "From 5778 the Panasim go to law to strike out Tzivos Hashem's registered emblem.",
+     "src": [
+      "cp-panasim"
+     ]
+    },
+    {
+     "when": "2023",
+     "what": "5783: the registrar of trademarks rules the emblem open to all and gives the Panasim their costs. Rabbi Yehuda Krinsky and the beis din's secretary Rabbi Yitzchak Yehuda Yeroslavsky were among the witnesses.",
+     "src": [
+      "cp-panasim"
+     ]
+    }
+   ],
+   "src": {
+    "cp-panasim": {
+     "title": "ארגון הפנסאים",
+     "by": "Chabadpedia (copy of Dec 24, 2026)",
+     "date": "",
+     "url": ""
+    }
+   },
+   "confidence": "low",
+   "open": "Chabadpedia only."
+  },
+  {
+   "id": "russia-2000",
+   "title": "Two chief rabbis of Russia: Berel Lazar and Adolf Shayevich",
+   "title_he": "שני רבנים ראשיים לרוסיה: הרב ברל לזר והרב אדולף שאייביץ׳",
+   "kinds": [
+    "title",
+    "umbrella",
+    "state",
+    "money"
+   ],
+   "where": [
+    {
+     "place": "Moscow",
+     "country": "RU",
+     "lat": 55.756,
+     "lon": 37.617
+    }
+   ],
+   "start": "1999-11",
+   "end": "2000",
+   "status": "Lazar's Federation became the main body; Shayevich kept his title",
+   "sides": [
+    {
+     "who": [
+      "Rabbi Berel Lazar"
+     ],
+     "role": "Federation of Jewish Communities of Russia (re-formed Nov 1999)",
+     "with": [
+      "Lev Leviev",
+      "close to the Kremlin under Putin"
+     ]
+    },
+    {
+     "who": [
+      "Rabbi Adolf Shayevich"
+     ],
+     "role": "Chief rabbi from Soviet times, Choral Synagogue",
+     "with": [
+      "Vladimir Gusinsky's Russian Jewish Congress"
+     ]
+    }
+   ],
+   "story": [
+    {
+     "when": "2000-05",
+     "what": "Shayevich is not asked to Putin's inauguration.",
+     "src": [
+      "jweekly-2000"
+     ]
+    },
+    {
+     "when": "2000-06-13",
+     "what": "A Moscow congress of the Federation adds a surprise item and elects Lazar, 36, chief rabbi; Gusinsky is arrested the same day. Shayevich's side ties it to the Kremlin's campaign against Gusinsky; Lazar's calls Shayevich a KGB-screened \"red rabbi\".",
+     "src": [
+      "jta-2000",
+      "keston"
+     ]
+    },
+    {
+     "when": "2000-06",
+     "what": "Shayevich takes back his charge of Kremlin pressure as \"a misunderstanding\".",
+     "src": [
+      "jweekly-2000"
+     ]
+    }
+   ],
+   "src": {
+    "jta-2000": {
+     "title": "Lubavitch rabbis gathered in a Moscow hotel",
+     "by": "JTA",
+     "date": "2000-06-14",
+     "url": "https://www.jta.org/archive/lubavitch-rabbis-gathered-in-a-moscow-hotel-to"
+    },
+    "keston": {
+     "title": "Russia: Jewish leadership conflict spreads to regions",
+     "by": "Keston News Service",
+     "date": "2000-06-27",
+     "url": "https://www.keston.org.uk/kns/misc/kns-russia-jewish-leadership-conflict-spreads-to-regions.html"
+    },
+    "jweekly-2000": {
+     "title": "Red flags go up, then come down in Russian rabbi flap",
+     "by": "J. (jweekly)",
+     "date": "2000-06-09",
+     "url": "https://jweekly.com/2000/06/09/red-flags-go-up-then-come-down-in-russian-rabbi-flap/"
+    }
+   },
+   "confidence": "high",
+   "related": [
+    "karpov",
+    "rce-cer",
+    "rostov"
+   ]
+  },
+  {
+   "id": "karpov",
+   "title": "The Federation takes Darkei Shalom from David Karpov",
+   "title_he": "הפדרציה לוקחת את דרכי שלום מהרב דוד קרפוב",
+   "kinds": [
+    "turf",
+    "property",
+    "umbrella",
+    "ouster"
+   ],
+   "where": [
+    {
+     "place": "Moscow",
+     "country": "RU",
+     "lat": 55.756,
+     "lon": 37.617
+    }
+   ],
+   "start": "2005",
+   "end": "2005",
+   "status": "Karpov was told to join the Federation or leave",
+   "sides": [
+    {
+     "who": [
+      "The Federation of Jewish Communities"
+     ],
+     "role": "Rabbi Berel Lazar's; spokesman Boruch Gorin",
+     "with": [
+      "Ryashid Bayazitov, the Muslim philanthropist who built the shul"
+     ]
+    },
+    {
+     "who": [
+      "Rabbi David Karpov"
+     ],
+     "role": "A Moscow-born Chabadnik who built the congregation and never joined Lazar",
+     "with": [
+      "Chamah",
+      "the Russian Jewish Congress"
+     ]
+    }
+   ],
+   "story": [
+    {
+     "when": "2005-02",
+     "what": "Bayazitov gives the building's rights to the Federation; Gorin speaks of \"alcoholics, bums\" sleeping there. Karpov: \"I built this congregation\".",
+     "src": [
+      "jta-karpov"
+     ]
+    }
+   ],
+   "src": {
+    "jta-karpov": {
+     "title": "Russian shul takeover leads to squabble in Jewish community",
+     "by": "JTA",
+     "date": "2005-04-12",
+     "url": "https://www.jta.org/archive/across-the-former-soviet-union-russian-shul-takeover-leads-to-squabble-in-jewish-community"
+    }
+   },
+   "confidence": "high",
+   "related": [
+    "russia-2000"
+   ]
+  },
+  {
+   "id": "rce-cer",
+   "title": "The Rabbinical Centre of Europe and the Conference of European Rabbis",
+   "title_he": "מרכז רבני אירופה וועידת רבני אירופה",
+   "kinds": [
+    "umbrella",
+    "title",
+    "state"
+   ],
+   "where": [
+    {
+     "place": "Brussels",
+     "country": "BE",
+     "lat": 50.846,
+     "lon": 4.352
+    }
+   ],
+   "start": "2000",
+   "end": null,
+   "status": "Cooler since about 2019",
+   "sides": [
+    {
+     "who": [
+      "Rabbi Menachem Margolin"
+     ],
+     "role": "Rabbinical Centre of Europe, founded in 2000 by Italian Chabad officials",
+     "with": [
+      "Israel's Chief Rabbi Yona Metzger (2007)"
+     ]
+    },
+    {
+     "who": [
+      "Rabbi Pinchas Goldschmidt"
+     ],
+     "role": "Conference of European Rabbis; chief rabbi of Moscow; Lazar's \"archrival\"",
+     "with": [
+      "Rabbi Aba Dunner (CER)"
+     ]
+    }
+   ],
+   "story": [
+    {
+     "when": "2007-05",
+     "what": "Metzger asks the EU to bring a Rabbinical Centre representative to Barroso's interfaith meeting; the Conference calls it interference.",
+     "src": [
+      "chi2452"
+     ]
+    },
+    {
+     "when": "2007-10",
+     "what": "Putin meets the European Jewish Congress with Goldschmidt and without Lazar.",
+     "src": [
+      "njw-rostov"
+     ]
+    },
+    {
+     "when": "2019-07",
+     "what": "Goldschmidt: \"The big fight was in 2000, we're now in 2019\".",
+     "src": [
+      "jta-krakow"
+     ]
+    }
+   ],
+   "src": {
+    "chi2452": {
+     "title": "European rabbinic groups at loggerheads over representing Jews in EU",
+     "by": "CrownHeights.info",
+     "date": "2007",
+     "url": "https://crownheights.info/general/2452/european-rabbinic-groups-at-loggerheads-over-representing-jews-in-eu"
+    },
+    "njw-rostov": {
+     "title": "Row in Rostov",
+     "by": "New York Jewish Week",
+     "date": "2007-11-16",
+     "url": "https://jta.org/?p=1793098"
+    },
+    "jta-krakow": {
+     "title": "A clash between Jews in Krakow highlights growing acceptance of Chabad in Europe",
+     "by": "JTA",
+     "date": "2019-07-03",
+     "url": "https://www.jta.org/2019/07/03/global/a-clash-between-jews-in-krakow-highlights-growing-acceptance-of-chabad-in-europe"
+    }
+   },
+   "confidence": "high",
+   "related": [
+    "russia-2000",
+    "uae"
+   ]
+  },
+  {
+   "id": "ukraine",
+   "title": "Chief rabbi of Ukraine: Azman, Haikin and Bleich",
+   "title_he": "הרב הראשי לאוקראינה: אזמן, חייקין ובלייך",
+   "kinds": [
+    "title",
+    "umbrella",
+    "money",
+    "state"
+   ],
+   "where": [
+    {
+     "place": "Kyiv",
+     "country": "UA",
+     "lat": 50.45,
+     "lon": 30.523
+    }
+   ],
+   "start": "1992",
+   "end": null,
+   "status": "Azman has come to be seen as the chief rabbi",
+   "sides": [
+    {
+     "who": [
+      "Rabbi Moshe Reuven Azman"
+     ],
+     "role": "Chabad; elected in 2005 by Vadim Rabinovich's United Jewish Community of Ukraine; close to President Yushchenko",
+     "with": [
+      "Vadim Rabinovich"
+     ]
+    },
+    {
+     "who": [
+      "Rabbi Azriel Haikin",
+      "Rabbi Meir Stambler"
+     ],
+     "role": "Haikin elected in 2003 by mostly Chabad rabbis; Stambler chairs the Federation in Ukraine",
+     "with": [
+      "Lev Leviev",
+      "over 30 Federation rabbis, who called Azman's election \"illegitimate\""
+     ]
+    },
+    {
+     "who": [
+      "Rabbi Yaakov Dov Bleich"
+     ],
+     "role": "Karlin-Stolin, chief rabbi since 1992",
+     "with": []
+    }
+   ],
+   "story": [
+    {
+     "when": "2005-09-15",
+     "what": "Over 30 Federation rabbis call Azman's election \"illegitimate\".",
+     "src": [
+      "jta-2005"
+     ]
+    },
+    {
+     "when": "2006-11",
+     "what": "Stambler: \"he can't be a rabbi ... He never learned more than two years in a yeshiva.\" Bleich: Chabad \"comes with so much money that there are very few locals who can stand up to them.\"",
+     "src": [
+      "fwd9006"
+     ]
+    },
+    {
+     "when": "2022-03",
+     "what": "Azman, of Anatevka, \"has solidified his standing\"; Haikin has not been in Ukraine since 2008.",
+     "src": [
+      "fwd483355"
+     ]
+    }
+   ],
+   "src": {
+    "jta-2005": {
+     "title": "A majority of Ukrainian rabbis blasted the election",
+     "by": "JTA",
+     "date": "2005-09-20",
+     "url": "https://www.jta.org/archive/a-majority-of-ukrainian-rabbis-blasted-the-election"
+    },
+    "fwd9006": {
+     "title": "Chabad vs. Chabad: rabbis duel in Ukraine",
+     "by": "Forward (Nathaniel Popper)",
+     "date": "2006-11-24",
+     "url": "https://forward.com/news/9006/chabad-vs-chabad-rabbis-duel-in-ukraine"
+    },
+    "fwd483355": {
+     "title": "Chief rabbi of Ukraine",
+     "by": "Forward (Jacob Kornbluh)",
+     "date": "2022-03",
+     "url": "https://forward.com/news/483355/chief-rabbi-ukraine-yaakov-bleich-moshe-azman/"
+    }
+   },
+   "confidence": "high"
+  },
+  {
+   "id": "vilnius",
+   "title": "Sholom Ber Krinsky and the Vilnius community",
+   "title_he": "הרב שלום בער קרינסקי וקהילת וילנה",
+   "kinds": [
+    "community",
+    "title",
+    "violence",
+    "money"
+   ],
+   "where": [
+    {
+     "place": "Vilnius",
+     "country": "LT",
+     "lat": 54.687,
+     "lon": 25.28
+    }
+   ],
+   "start": "2004",
+   "end": "2017",
+   "status": "",
+   "sides": [
+    {
+     "who": [
+      "Rabbi Sholom Ber Krinsky"
+     ],
+     "role": "Chabad's emissary to Lithuania, nephew of Rabbi Yehuda Krinsky",
+     "with": []
+    },
+    {
+     "who": [
+      "Rabbi Chaim Burshtein",
+      "Simonas Alperavicius"
+     ],
+     "role": "Burshtein, brought in as chief rabbi by Alperavicius, head of the community",
+     "with": [
+      "the JDC"
+     ],
+     "against": [
+      0
+     ]
+    },
+    {
+     "who": [
+      "Shmuel Levin"
+     ],
+     "role": "Chairman of the Vilnius Jewish Religious Community (2017)",
+     "with": [],
+     "against": [
+      0
+     ]
+    }
+   ],
+   "story": [
+    {
+     "when": "2004-06",
+     "what": "A Shavuot scuffle in the shul over the chief rabbi's post and restitution money; Burshtein calls Krinsky's followers a \"cult\".",
+     "src": [
+      "fwd5755"
+     ]
+    },
+    {
+     "when": "2004-09",
+     "what": "Krinsky's supporters hold a round-the-clock vigil in the synagogue yard; Alperavicius says he will sue to remove them.",
+     "src": [
+      "jta-2004"
+     ]
+    },
+    {
+     "when": "2016-11",
+     "what": "The community's guards keep Krinsky out of a synagogue.",
+     "src": [
+      "jta-2017"
+     ]
+    },
+    {
+     "when": "2017-02-27",
+     "what": "Levin bans him from the Choral Synagogue until he signs to its \"rules and order\".",
+     "src": [
+      "jta-2017"
+     ]
+    }
+   ],
+   "src": {
+    "fwd5755": {
+     "title": "Rabbinical turf fight in Lithuania spills from shul",
+     "by": "Forward (Steven I. Weiss)",
+     "date": "2004-06-04",
+     "url": "https://forward.com/culture/5755/rabbinical-turf-fight-in-lithuania-spills-from-shu"
+    },
+    "jta-2004": {
+     "title": "Jew vs. Jew in Lithuania",
+     "by": "JTA",
+     "date": "2004-09-22",
+     "url": "https://www.jta.org/?p=411854"
+    },
+    "jta-2017": {
+     "title": "Chabad rabbi banned from Lithuania's main synagogue",
+     "by": "JTA",
+     "date": "2017-02-27",
+     "url": "https://www.jta.org/?p=1333142"
+    }
+   },
+   "confidence": "high"
+  },
+  {
+   "id": "prague",
+   "title": "Manis Barash and Karol Sidon",
+   "title_he": "הרב מניס בראש והרב קרול סידון",
+   "kinds": [
+    "community",
+    "title",
+    "violence",
+    "beis-din"
+   ],
+   "where": [
+    {
+     "place": "Old-New Synagogue, Prague",
+     "country": "CZ",
+     "lat": 50.0903,
+     "lon": 14.4187
+    }
+   ],
+   "start": "2004",
+   "end": "2005-12",
+   "status": "Sidon put back",
+   "sides": [
+    {
+     "who": [
+      "Rabbi Manis Barash"
+     ],
+     "role": "Chabad, Prague",
+     "with": [
+      "Tomas Jelinek, the community's chairman"
+     ]
+    },
+    {
+     "who": [
+      "Rabbi Karol Sidon"
+     ],
+     "role": "Chief rabbi",
+     "with": [
+      "Jakub Roth and the board elected in 2005"
+     ]
+    }
+   ],
+   "story": [
+    {
+     "when": "2004",
+     "what": "Jelinek fires Sidon and makes Barash rabbi of the Old-New Synagogue; a rabbinical judge in Israel backs Barash.",
+     "src": [
+      "jta-prague"
+     ]
+    },
+    {
+     "when": "2005",
+     "what": "A fight in the synagogue between the two camps; it closes in the spring.",
+     "src": [
+      "jta-prague"
+     ]
+    },
+    {
+     "when": "2005-12-09",
+     "what": "The new board puts Sidon back. Barash: \"I'm not interested in stealing the synagogue\".",
+     "src": [
+      "jta-prague"
+     ]
+    }
+   ],
+   "src": {
+    "jta-prague": {
+     "title": "Stoking controversy, Sidon is reappointed as Prague chief rabbi",
+     "by": "JTA",
+     "date": "2005-12-09",
+     "url": "https://www.jta.org/archive/around-the-jewish-world-stoking-controversy-sidon-is-reappointed-as-prague-chief-rabbi"
+    }
+   },
+   "confidence": "high"
+  },
+  {
+   "id": "budapest",
+   "title": "Kazinczy Street: EMIH and the Orthodox community",
+   "title_he": "רחוב קזינצי: אמיה והקהילה האורתודוקסית",
+   "kinds": [
+    "community",
+    "property",
+    "money",
+    "state",
+    "beis-din",
+    "court"
+   ],
+   "where": [
+    {
+     "place": "Kazinczy Street Synagogue, Budapest",
+     "country": "HU",
+     "lat": 47.4985,
+     "lon": 19.0627
+    }
+   ],
+   "start": "2021",
+   "end": null,
+   "status": "",
+   "sides": [
+    {
+     "who": [
+      "Rabbi Shlomo Koves"
+     ],
+     "role": "EMIH, Chabad's body in Hungary; close to Orban's government",
+     "with": [
+      "Rabbi Gabor Keszler and MAOIH's new leaders"
+     ]
+    },
+    {
+     "who": [
+      "Robert Deutsch",
+      "Zev Paskesz"
+     ],
+     "role": "MAOIH's former president; Shomrei Hadas",
+     "with": [
+      "Andras Heisler, former head of Mazsihisz"
+     ]
+    }
+   ],
+   "story": [
+    {
+     "when": "2021-01",
+     "what": "Deutsch is elected president of the Orthodox MAOIH, about 50 members, about $1 million a year in state money.",
+     "src": [
+      "jta-budapest"
+     ]
+    },
+    {
+     "when": "2023-07-20",
+     "what": "The synagogue is locked; three religious courts had said the leadership change should be reversed or held, a secular court sided with the Chabad side. Deutsch: \"I was betrayed\". EMIH: \"Chabad did not and is not planning on 'taking over' MAOIH\".",
+     "src": [
+      "jta-budapest"
+     ]
+    }
+   ],
+   "src": {
+    "jta-budapest": {
+     "title": "In Budapest, a 'guerrilla-like' group is mobilizing against the alleged takeover of a historic synagogue",
+     "by": "JTA",
+     "date": "2023-07-21",
+     "url": "https://jta.org/?p=1839906"
+    }
+   },
+   "confidence": "high"
+  },
+  {
+   "id": "krakow",
+   "title": "The Izaak Synagogue and the Krakow community",
+   "title_he": "בית הכנסת איזק וקהילת קרקוב",
+   "kinds": [
+    "community",
+    "property"
+   ],
+   "where": [
+    {
+     "place": "Izaak Synagogue, Krakow",
+     "country": "PL",
+     "lat": 50.0515,
+     "lon": 19.9466
+    }
+   ],
+   "start": "2019",
+   "end": "2019",
+   "status": "",
+   "sides": [
+    {
+     "who": [
+      "Rabbi Eliezer Gurary"
+     ],
+     "role": "Chabad, the Izaak Synagogue",
+     "with": [
+      "Poland's chief rabbi Michael Schudrich (not Chabad)",
+      "Rabbi Pinchas Goldschmidt"
+     ]
+    },
+    {
+     "who": [
+      "The Jewish Community of Krakow"
+     ],
+     "role": "Rents out the building",
+     "with": []
+    }
+   ],
+   "story": [
+    {
+     "when": "2019-07",
+     "what": "Masked guards block the doors after the power and water are cut; the community says it is about damage, not rent. Schudrich: a greedy power grab.",
+     "src": [
+      "jta-krakow"
+     ]
+    }
+   ],
+   "src": {
+    "jta-krakow": {
+     "title": "A clash between Jews in Krakow highlights growing acceptance of Chabad in Europe",
+     "by": "JTA",
+     "date": "2019-07-03",
+     "url": "https://www.jta.org/2019/07/03/global/a-clash-between-jews-in-krakow-highlights-growing-acceptance-of-chabad-in-europe"
+    }
+   },
+   "confidence": "high"
+  },
+  {
+   "id": "melbourne-cbd",
+   "title": "Chaim Tzvi Groner and Chaim Herzog over the Melbourne CBD",
+   "title_he": "הרב חיים צבי גרונר והרב חיים הרצוג על מרכז מלבורן",
+   "kinds": [
+    "head-v-shliach",
+    "ouster",
+    "turf",
+    "beis-din",
+    "community"
+   ],
+   "where": [
+    {
+     "place": "Melbourne CBD",
+     "country": "AU",
+     "lat": -37.814,
+     "lon": 144.963
+    }
+   ],
+   "start": "2008",
+   "end": "2013-10",
+   "status": "Chabad withdrew its backing of Herzog",
+   "sides": [
+    {
+     "who": [
+      "Rabbi Chaim Tzvi Groner"
+     ],
+     "role": "Head shliach of Australia",
+     "with": [
+      "David Werdiger, Jews of the CBD"
+     ]
+    },
+    {
+     "who": [
+      "Rabbi Chaim Herzog"
+     ],
+     "role": "Chabad of Melbourne CBD since 1998",
+     "with": [
+      "Sydney's Rabbi Eli Feldman, who defended his work"
+     ]
+    }
+   ],
+   "story": [
+    {
+     "when": "2012-10",
+     "what": "A dismissal letter; Herzog appeals to a New York beis din. Werdiger, at odds with him since 2008, seeks a protection order.",
+     "src": [
+      "jta-2012"
+     ]
+    },
+    {
+     "when": "2013-10-18",
+     "what": "Groner: \"The endorsement of Rabbi Chaim Herzog as a shaliach of Chabad has been withdrawn\". Herzog says the three rabbis named to run Melbourne after Groner's father died in 2008 all had to agree.",
+     "src": [
+      "jta-2013"
+     ]
+    }
+   ],
+   "src": {
+    "jta-2012": {
+     "title": "",
+     "by": "JTA",
+     "date": "2012-11-04",
+     "url": "https://jta.org/?p=447611"
+    },
+    "jta-2013": {
+     "title": "",
+     "by": "JTA",
+     "date": "2013-10-30",
+     "url": "https://jta.org/?p=828395"
+    }
+   },
+   "confidence": "high"
+  },
+  {
+   "id": "gutnick-feldman",
+   "title": "Joseph Gutnick and Pinchus Feldman: the Sydney Yeshiva loan",
+   "title_he": "הרב יוסף גוטניק והרב פנחס פלדמן: ההלוואה לישיבה בסידני",
+   "kinds": [
+    "family",
+    "money",
+    "property",
+    "beis-din",
+    "court"
+   ],
+   "where": [
+    {
+     "place": "Sydney Yeshiva Centre, Bondi",
+     "country": "AU",
+     "lat": -33.893,
+     "lon": 151.268
+    }
+   ],
+   "start": "1994",
+   "end": "",
+   "status": "Made up at a family bar mitzvah; Gutnick gave up his claims on the Dover Heights campus",
+   "sides": [
+    {
+     "who": [
+      "Rabbi Joseph Gutnick"
+     ],
+     "role": "Melbourne mining magnate, Feldman's brother-in-law",
+     "with": []
+    },
+    {
+     "who": [
+      "Rabbi Pinchus Feldman",
+      "Rebbetzin Pnina Feldman"
+     ],
+     "role": "Head of the Yeshiva Centre in Sydney; she is Gutnick's sister",
+     "with": []
+    }
+   ],
+   "story": [
+    {
+     "when": "1994",
+     "what": "Gutnick lends the yeshiva $3.3 million so the bank will settle its debt of about $16.7 million.",
+     "src": [
+      "jta-2003"
+     ]
+    },
+    {
+     "when": "1999",
+     "what": "He asks for it back; Feldman calls it a gift. A beis din in Tel Aviv falls through and Feldman goes to court to stop him selling the properties.",
+     "src": [
+      "jta-2003"
+     ]
+    },
+    {
+     "when": "2003-07",
+     "what": "Judge Peter Young: the yeshiva must repay about $10 million. In August Gutnick seeks contempt over Feldman's case at the Tel Aviv beis din.",
+     "src": [
+      "jta-2003",
+      "abc-2003"
+     ]
+    },
+    {
+     "when": "",
+     "what": "They make peace at the bar mitzvah of Feldman's grandson.",
+     "src": [
+      "chi7838"
+     ]
+    }
+   ],
+   "src": {
+    "jta-2003": {
+     "title": "Major Australian yeshiva may close after judge's ruling in family dispute",
+     "by": "JTA",
+     "date": "2003-07-11",
+     "url": "https://www.jta.org/archive/major-australian-yeshiva-may-close-after-judges-ruling-in-family-dispute"
+    },
+    "abc-2003": {
+     "title": "Gutnick-Feldman dispute unresolved",
+     "by": "ABC AM",
+     "date": "2003-08-02",
+     "url": "https://www.abc.net.au/am/archive/articles/2003/08/02/s915851.htm"
+    },
+    "chi7838": {
+     "title": "Reconciliation in Australia: Gutnick and Feldman make peace",
+     "by": "CrownHeights.info",
+     "date": "",
+     "url": "https://crownheights.info/chabad-news/7838/reconciliation-in-australia-gutnick-and-feldman-make-peace/"
+    }
+   },
+   "confidence": "high",
+   "related": [
+    "kollel-menachem"
+   ]
+  },
+  {
+   "id": "kollel-menachem",
+   "title": "Kollel Menachem: Melbourne against the Sydney Beth Din",
+   "title_he": "כולל מנחם: מלבורן מול בית הדין בסידני",
+   "kinds": [
+    "umbrella",
+    "beis-din",
+    "ouster"
+   ],
+   "where": [
+    {
+     "place": "Yeshivah Centre, Melbourne",
+     "country": "AU",
+     "lat": -37.866,
+     "lon": 145.005
+    }
+   ],
+   "start": "2013",
+   "end": "",
+   "status": "",
+   "sides": [
+    {
+     "who": [
+      "Rabbi Menachem Kaminetsky",
+      "the Yeshivah Centre"
+     ],
+     "role": "Melbourne",
+     "with": []
+    },
+    {
+     "who": [
+      "Rabbi Mordechai Engel"
+     ],
+     "role": "Dismissed as program director of Kollel Menachem",
+     "with": [
+      "the Sydney Beth Din (Rabbi David Rogut; secretary Rabbi Eli Schlanger)"
+     ]
+    }
+   ],
+   "story": [
+    {
+     "when": "2013",
+     "what": "The Sydney Beth Din orders the Yeshivah Centre to pay Engel; Kaminetsky questions its standing and says Rogut lacks ordination; the Beth Din puts him under nidui.",
+     "src": [
+      "fwd172293"
+     ]
+    }
+   ],
+   "src": {
+    "fwd172293": {
+     "title": "Top Orthodox rabbi shunned by Australian beth din",
+     "by": "Forward",
+     "date": "2013",
+     "url": "https://forward.com/news/breaking-news/172293/top-orthodox-rabbi-shunned-by-australian-beth-din"
+    }
+   },
+   "confidence": "medium"
+  },
+  {
+   "id": "royal-commission",
+   "title": "The Royal Commission and the Yeshivah Centres",
+   "title_he": "ועדת החקירה המלכותית ומרכזי הישיבה",
+   "kinds": [
+    "ouster",
+    "community"
+   ],
+   "where": [
+    {
+     "place": "Melbourne and Sydney",
+     "country": "AU",
+     "lat": -37.866,
+     "lon": 145.005
+    }
+   ],
+   "start": "2015",
+   "end": "2015",
+   "status": "",
+   "sides": [
+    {
+     "who": [
+      "Rabbi Yosef Feldman"
+     ],
+     "role": "Director of the Yeshiva Centre in Sydney",
+     "with": []
+    },
+    {
+     "who": [
+      "Australia's wider Jewish community"
+     ],
+     "role": "",
+     "with": []
+    }
+   ],
+   "story": [
+    {
+     "when": "2015-02-11",
+     "what": "After his evidence on abuse at the Royal Commission (Case Study 22, Yeshiva Bondi and Yeshivah Melbourne), Feldman resigns from the Yeshiva's board.",
+     "src": [
+      "abc-2015"
+     ]
+    }
+   ],
+   "src": {
+    "abc-2015": {
+     "title": "Rabbi Yosef Feldman resigns as director of Yeshiva centre",
+     "by": "ABC News",
+     "date": "2015-02-11",
+     "url": "https://www.abc.net.au/news/2015-02-11/rabbi-yosef-feldman-resigns-after-royal-commission-evidence/6085654"
+    }
+   },
+   "confidence": "high"
+  },
+  {
+   "id": "adelaide",
+   "title": "Yossi Engel and the Adelaide Hebrew Congregation",
+   "title_he": "הרב יוסי אנגל וקהילת אדלייד",
+   "kinds": [
+    "community",
+    "ouster",
+    "court",
+    "beis-din",
+    "violence"
+   ],
+   "where": [
+    {
+     "place": "Adelaide",
+     "country": "AU",
+     "lat": -34.929,
+     "lon": 138.601
+    }
+   ],
+   "start": "",
+   "end": "",
+   "status": "",
+   "sides": [
+    {
+     "who": [
+      "Rabbi Yossi Engel"
+     ],
+     "role": "Brooklyn-born Chabad rabbi, sacked",
+     "with": []
+    },
+    {
+     "who": [
+      "Adelaide Hebrew Congregation"
+     ],
+     "role": "",
+     "with": []
+    }
+   ],
+   "story": [
+    {
+     "when": "",
+     "what": "He loses his appeal in South Australia's Supreme Court on June 26; the case goes to a religious court in London; a scuffle; headquarters drops the \"Chabad of South Australia\" link.",
+     "src": [
+      "jta-adelaide"
+     ]
+    }
+   ],
+   "src": {
+    "jta-adelaide": {
+     "title": "Ongoing legal fight with rabbi rocks a synagogue in Australian outback",
+     "by": "JTA",
+     "date": "",
+     "url": "https://www.jta.org/archive/ongoing-legal-fight-with-rabbi-rocks-a-synagogue-in-australian-outback"
+    }
+   },
+   "confidence": "medium",
+   "open": "The year."
+  },
+  {
+   "id": "uae",
+   "title": "Levi Duchman, the UAE community, and the two rabbis' alliances",
+   "title_he": "הרב לוי דוכמן, קהילת האמירויות ושני איגודי הרבנים",
+   "kinds": [
+    "title",
+    "community",
+    "umbrella",
+    "money",
+    "turf"
+   ],
+   "where": [
+    {
+     "place": "Dubai",
+     "country": "AE",
+     "lat": 25.205,
+     "lon": 55.271
+    }
+   ],
+   "start": "2020",
+   "end": null,
+   "status": "",
+   "sides": [
+    {
+     "who": [
+      "Rabbi Levi Duchman",
+      "Solly Wolf"
+     ],
+     "role": "Chabad; the Jewish Community of the UAE",
+     "with": [
+      "Naum Koen",
+      "Rabbi Menachem Mendel Chitrik's Alliance of Rabbis in Islamic States",
+      "Rishon LeZion Rabbi Yitzhak Yosef, who met only Duchman"
+     ]
+    },
+    {
+     "who": [
+      "Ross Kriel",
+      "Rabbi Yehuda Sarna",
+      "Rabbi Elie Abadie"
+     ],
+     "role": "The Jewish Community of the Emirates",
+     "with": [
+      "Rabbi Pinchas Goldschmidt's Conference of European Rabbis"
+     ]
+    }
+   ],
+   "story": [
+    {
+     "when": "2020-06",
+     "what": "Duchman and Wolf split from the established community and start their own; it is called a hostile takeover.",
+     "src": [
+      "toi-2020"
+     ]
+    },
+    {
+     "when": "2020-12",
+     "what": "Both rabbis present themselves as chief rabbi of the UAE; two rival assemblies of rabbis for the Muslim countries, the Conference's and Chitrik's.",
+     "src": [
+      "makor"
+     ]
+    },
+    {
+     "when": "",
+     "what": "The owner: in Saudi Arabia, Chitrik sent one shliach and Duchman the other.",
+     "src": [],
+     "ownerWord": true
+    }
+   ],
+   "src": {
+    "toi-2020": {
+     "title": "Muscling in on Dubai's existing Jewish community, a Chabad rabbi stirs discord",
+     "by": "Times of Israel (Raphael Ahren)",
+     "date": "2020-06-29",
+     "url": "https://www.timesofisrael.com/muscling-in-on-dubais-existing-jewish-community-a-chabad-rabbi-stirs-discord/"
+    },
+    "makor": {
+     "title": "",
+     "by": "Makor Rishon",
+     "date": "2020-12",
+     "url": "https://www.makorrishon.co.il/news/305439/"
+    }
+   },
+   "confidence": "high",
+   "related": [
+    "rce-cer"
+   ]
+  },
+  {
+   "id": "tokyo",
+   "title": "Two head rabbis of Japan: Binyomin Edery and Mendi Sudakevich",
+   "title_he": "שני רבנים ראשיים ליפן: הרב בנימין אדרי והרב מענדי סודקביץ׳",
+   "kinds": [
+    "title",
+    "faction",
+    "turf"
+   ],
+   "where": [
+    {
+     "place": "Tokyo",
+     "country": "JP",
+     "lat": 35.676,
+     "lon": 139.65
+    }
+   ],
+   "start": "1999",
+   "end": null,
+   "status": "Two houses that do not speak",
+   "sides": [
+    {
+     "who": [
+      "Rabbi Binyomin Yehezkel Edery"
+     ],
+     "role": "Came in 1999 \"to establish the first Chabad House in Japan\"; calls himself chief rabbi of Japan; Kosher Japan",
+     "with": []
+    },
+    {
+     "who": [
+      "Rabbi Mendi Sudakevich"
+     ],
+     "role": "Chabad Lubavitch of Japan, \"the official Head Rabbi of Japan appointed by the world headquarters\"",
+     "with": [
+      "Rabbi Mordechai Avtzon of Hong Kong (not confirmed)"
+     ]
+    }
+   ],
+   "story": [
+    {
+     "when": "2013-10",
+     "what": "\"Tokyo ... has not one but two Chabad centres – and they are not on speaking terms\"; one holds the Rebbe is Moshiach, one does not.",
+     "src": [
+      "cjn"
+     ]
+    }
+   ],
+   "src": {
+    "cjn": {
+     "title": "A tale of two Chabads in Tokyo",
+     "by": "Canadian Jewish News",
+     "date": "2013-10-02",
+     "url": "https://thecjn.ca/news/tale-two-chabads-tokyo"
+    },
+    "edery": {
+     "title": "Rabbi Binyomin Yehezkel Edery appointed as Chief Rabbi of Japan",
+     "by": "Chabad Tokyo Japan (his site)",
+     "date": "",
+     "url": "https://chabadjapan.org/rabbi-binyomin-yehezkel-edery-appointed-as-chief-rabbi-of-japan-by-chief-rabbinate-of-israel-and-by-japanese-government/"
+    },
+    "jp-listing": {
+     "title": "Chabad Lubavitch Tokyo-Japan",
+     "by": "Chabad.org",
+     "date": "",
+     "url": "https://www.chabad.org/jewish-centers/118403/Tokyo/Synagogue/Chabad-Lubavitch-Tokyo-Japan"
+    }
+   },
+   "confidence": "medium",
+   "open": "The CJN piece names no one; Edery's story appears on the messianist site m770.org.",
+   "related": [
+    "moshiach"
+   ]
+  },
+  {
+   "id": "mumbai",
+   "title": "Nariman House: the families and headquarters",
+   "title_he": "בית נרימן: המשפחות והמטה",
+   "kinds": [
+    "property",
+    "family",
+    "court"
+   ],
+   "where": [
+    {
+     "place": "Nariman House, Mumbai",
+     "country": "IN",
+     "lat": 18.9167,
+     "lon": 72.828
+    }
+   ],
+   "start": "2010",
+   "end": "",
+   "status": "",
+   "sides": [
+    {
+     "who": [
+      "The Holtzberg and Rosenberg families"
+     ],
+     "role": "Want Nariman House to be the Chabad House again; it was bought with money Gavriel Holtzberg raised",
+     "with": []
+    },
+    {
+     "who": [
+      "Chabad headquarters"
+     ],
+     "role": "Wanted a museum there and the work elsewhere",
+     "with": []
+    }
+   ],
+   "story": [
+    {
+     "when": "2010-11",
+     "what": "The case is in the Mumbai High Court.",
+     "src": [
+      "jc-mumbai"
+     ]
+    }
+   ],
+   "src": {
+    "jc-mumbai": {
+     "title": "Mumbai Chabad wrangle over attack site",
+     "by": "Jewish Chronicle",
+     "date": "2010-11",
+     "url": "https://www.thejc.com/news/world/mumbai-chabad-wrangle-over-attack-site-goeukohn"
+    }
+   },
+   "confidence": "medium",
+   "open": "How it ended."
+  },
+  {
+   "id": "strashelye",
+   "title": "Strashelye: Reb Aharon and the Mitteler Rebbe",
+   "title_he": "סטרשלה: ר׳ אהרן ואדמו״ר האמצעי",
+   "kinds": [
+    "history",
+    "succession",
+    "faction"
+   ],
+   "where": [
+    {
+     "place": "Strashelye",
+     "country": "BY",
+     "lat": null,
+     "lon": null
+    }
+   ],
+   "start": "1812",
+   "end": "1828",
+   "status": "",
+   "sides": [
+    {
+     "who": [
+      "Rabbi Aharon HaLevi Horowitz of Strashelye"
+     ],
+     "role": "The Alter Rebbe's student for over thirty years",
+     "with": []
+    },
+    {
+     "who": [
+      "The Mitteler Rebbe"
+     ],
+     "role": "",
+     "with": [
+      "the Maharil, the Alter Rebbe's brother, who had clashed with Reb Aharon"
+     ]
+    }
+   ],
+   "story": [
+    {
+     "when": "",
+     "what": "In the Alter Rebbe's last years Reb Aharon clashes with the Maharil over adding his own explanations; the Alter Rebbe sends him from Liadi for about three years. After the Alter Rebbe he leads his own court in Strashelye.",
+     "src": [
+      "cp-strash"
+     ]
+    }
+   ],
+   "src": {
+    "cp-strash": {
+     "title": "אהרן מסטרשלה",
+     "by": "Chabadpedia (copy of Dec 24, 2026)",
+     "date": "",
+     "url": ""
+    }
+   },
+   "confidence": "low",
+   "open": "Chabadpedia only."
+  },
+  {
+   "id": "kopust",
+   "title": "Kopust: the Maharil and the Maharash",
+   "title_he": "קאפוסט: המהרי״ל והמהר״ש",
+   "kinds": [
+    "history",
+    "succession",
+    "family",
+    "money"
+   ],
+   "where": [
+    {
+     "place": "Kopys",
+     "country": "BY",
+     "lat": 54.32,
+     "lon": 30.29
+    },
+    {
+     "place": "Lubavitch",
+     "country": "RU",
+     "lat": 54.85,
+     "lon": 31.13
+    }
+   ],
+   "start": "1866",
+   "end": "1923",
+   "status": "Most of Kopust joined the Frierdiker Rebbe after 1923",
+   "sides": [
+    {
+     "who": [
+      "Rabbi Yehuda Leib (the Maharil)",
+      "the Magen Avos",
+      "the Rebbes of Rechitsa and Bobruisk"
+     ],
+     "role": "Kopust",
+     "with": []
+    },
+    {
+     "who": [
+      "The Maharash",
+      "Lubavitch"
+     ],
+     "role": "",
+     "with": [
+      "a beis din that ruled the Maharash should take his father's place"
+     ]
+    }
+   ],
+   "story": [
+    {
+     "when": "1866",
+     "what": "The Tzemach Tzedek's will says no son comes first and all should stay in Lubavitch; two months on, the Maharil settles in Kopust and leads (\"I was forced to lead\").",
+     "src": [
+      "cp-kopust"
+     ]
+    },
+    {
+     "when": "",
+     "what": "Years of disputes between Bobruisk and Lubavitch, chiefly over Kollel Chabad's money.",
+     "src": [
+      "cp-kopust"
+     ]
+    },
+    {
+     "when": "1923",
+     "what": "After the Bobruisk Rebbe's death most of Kopust joins the Frierdiker Rebbe.",
+     "src": [
+      "cp-kopust"
+     ]
+    }
+   ],
+   "src": {
+    "cp-kopust": {
+     "title": "חסידות חב\"ד - קאפוסט",
+     "by": "Chabadpedia (copy of Dec 24, 2026)",
+     "date": "",
+     "url": ""
+    }
+   },
+   "confidence": "low",
+   "open": "Chabadpedia only."
+  }
+ ]
+}

@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<script src="lock.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chabad Politics</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>try { const q = new URLSearchParams(location.search).get('lang'); if (q) localStorage.setItem('shetachim-lang', q); if ((q || localStorage.getItem('shetachim-lang')) === 'he') { document.documentElement.lang = 'he'; document.documentElement.dir = 'rtl'; document.title = 'פוליטיקה בחב״ד'; } } catch (e) {}
+try { const q = new URLSearchParams(location.search).get('theme'); const t = q || localStorage.getItem('shetachim-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=Heebo:wght@400..800&display=swap">
+<style>
+/* Chabad politics: one list of threads (data/politics.json, built by hand). A thread is one story: who was on each side,
+   what happened when, how it stands. Kinds overlap; a thread has as many as fit (owner, Dec 27: "overall politics. Like
+   politics between people and politics between heads sometimes ... you're making it like it's a rigid thing with only
+   one ... parameter"). The People view turns it round: each name and who they were up against. Plain lines, no
+   decoration; sources folded away under each thread. */
+:root { --bg: #f4f2ee; --panel: #fff; --ink: #1d2a33; --muted: #66737c; --line: #e3e0da; --soft: #f5f3ef; --accent: #1d4f8f; --low: #b7791f; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #12171b; --panel: #1b2227; --ink: #e6ebee; --muted: #93a0a8; --line: #2c353b; --soft: #222a30; --accent: #8db5ee; --low: #e0a84a; } }
+:root[data-theme="dark"] { --bg: #12171b; --panel: #1b2227; --ink: #e6ebee; --muted: #93a0a8; --line: #2c353b; --soft: #222a30; --accent: #8db5ee; --low: #e0a84a; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 Inter, Heebo, system-ui, -apple-system, "Segoe UI", sans-serif; }
+:lang(he) body, html[lang="he"] body { font-family: Heebo, Inter, system-ui, sans-serif; }
+a { color: var(--accent); }
+header { background: var(--panel); border-bottom: 1px solid var(--line); padding: 10px 14px 8px; }
+.top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+h1 { margin: 0; font-size: 17px; }
+.top .sp { flex: 1; }
+.top a, .top button { font: inherit; font-size: 13px; }
+button { background: none; border: 1px solid var(--line); color: var(--ink); border-radius: 6px; padding: 3px 8px; cursor: pointer; }
+button.on { background: var(--ink); color: var(--panel); border-color: var(--ink); }
+.row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.row button { font-size: 12.5px; }
+input[type=search] { font: inherit; font-size: 14px; padding: 5px 9px; border: 1px solid var(--line); border-radius: 6px; background: var(--soft); color: var(--ink); min-width: 0; flex: 1 1 180px; }
+main { max-width: 820px; margin: 0 auto; padding: 8px 12px 60px; }
+.count { color: var(--muted); font-size: 13px; margin: 6px 2px 2px; }
+.t { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin: 10px 0; }
+.t h2 { margin: 0 0 2px; font-size: 16px; }
+.t .sub { color: var(--muted); font-size: 13px; }
+.side { margin-top: 8px; }
+.side b { font-weight: 600; }
+.side .r { color: var(--muted); }
+.side .w { color: var(--muted); font-size: 13px; }
+ol.story { list-style: none; padding: 0; margin: 10px 0 0; }
+ol.story li { display: grid; grid-template-columns: 56px 1fr; gap: 8px; padding: 3px 0; border-top: 1px solid var(--soft); }
+ol.story .y { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 13px; padding-top: 1px; }
+.status { margin-top: 8px; }
+.note { margin-top: 6px; color: var(--low); font-size: 13px; }
+details { margin-top: 8px; font-size: 13px; color: var(--muted); }
+details ol { margin: 4px 0 0; padding-inline-start: 18px; }
+.kinds { margin-top: 6px; display: flex; gap: 5px; flex-wrap: wrap; }
+.kinds span { font-size: 12px; color: var(--muted); border: 1px solid var(--line); border-radius: 5px; padding: 0 6px; cursor: pointer; }
+.rel { margin-top: 6px; font-size: 13px; }
+.p { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; margin: 8px 0; }
+.p h3 { margin: 0; font-size: 15px; }
+.p ul { margin: 4px 0 0; padding-inline-start: 18px; }
+.p .vs { color: var(--muted); }
+.yl { unicode-bidi: isolate; }
+/* (the lines are in English for now; on the Hebrew page each takes its own direction, so its full stop stays at its end) */
+.side, .side .w, ol.story li > span:last-child, .status, .note, .t .sub, details li, .rel, .p li { unicode-bidi: plaintext; }
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1 id="h1">Chabad politics</h1>
+    <span class="sp"></span>
+    <button id="v-threads" class="on">Threads</button><button id="v-people">People</button>
+    <button id="hy">Hebrew years</button>
+    <button id="lang">עברית</button>
+    <a href="index.html" id="back">Map</a>
+  </div>
+  <div class="row"><input type="search" id="q" placeholder="Name, place, word"><button id="f">Filter</button></div>
+  <div id="fx" hidden><div class="row" id="kinds"></div><div class="row" id="regions"></div></div>
+</header>
+<main id="main"></main>
+<script>
+(() => {
+  const HE = document.documentElement.lang === 'he';
+  const Q = new URLSearchParams(location.search);
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const L = (en, he) => (HE ? he : en);
+
+  // ---------- years, as on the growth page: Hebrew years by default (a date counts in the Hebrew year it fell in; a date
+  // with only a year is taken to be in that Hebrew year, one with a month mid-month); in English 5772, or in letters if
+  // asked; a button switches to the ordinary years.
+  let HY = (() => { const q = Q.get('hy'); if (q === '1' || q === '0') return q === '1'; try { const v = localStorage.getItem('growth-hy'); return v == null ? true : v === '1'; } catch (e) { return true; } })();
+  let HL = !HE && (() => { try { return localStorage.getItem('growth-hl') === '1'; } catch (e) { return false; } })();
+  const hebYear = (() => {
+    try {
+      const f = new Intl.DateTimeFormat('en-u-ca-hebrew', { year: 'numeric', timeZone: 'UTC' }), of = (d) => +f.formatToParts(d).find((x) => x.type === 'year').value;
+      if (of(new Date(Date.UTC(1986, 0, 1))) !== 5746 || of(new Date(Date.UTC(1975, 8, 20))) !== 5736) throw new Error('no Hebrew calendar');
+      return of;
+    } catch (e) { return (d) => d.getUTCFullYear() + 3760 + (d.getUTCMonth() > 8 || (d.getUTCMonth() === 8 && d.getUTCDate() >= 20) ? 1 : 0); }
+  })();
+  function gem(n) {
+    const ones = ['', 'א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ז', 'ח', 'ט'], tens = ['', 'י', 'כ', 'ל', 'מ', 'נ', 'ס', 'ע', 'פ', 'צ'], hund = ['', 'ק', 'ר', 'ש', 'ת'];
+    let h = Math.floor(n / 100), s = ''; const r = n % 100;
+    while (h > 4) { s += 'ת'; h -= 4; }
+    s += hund[h] + (r === 15 ? 'טו' : r === 16 ? 'טז' : tens[Math.floor(r / 10)] + ones[r % 10]);
+    return s.length > 1 ? `${s.slice(0, -1)}״${s.slice(-1)}` : `${s}׳`;
+  }
+  function yearOf(s) {
+    const m = /^(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?/.exec(String(s || '')); if (!m) return null;
+    if (!HY) return { y: +m[1] };
+    if (!m[2]) return { y: +m[1] + 3760, h: true };
+    return { y: hebYear(new Date(Date.UTC(+m[1], +m[2] - 1, m[3] ? +m[3] : 15))), h: true };
+  }
+  const yt = (s) => { const v = yearOf(s); if (!v) return ''; if (!v.h) return String(v.y); return HE || HL ? `<span class="yl">${gem(v.y % 1000)}</span>` : String(v.y); };
+
+  // ---------- regions, from the country codes
+  const REG = { US: 'na', CA: 'na', IL: 'il', RU: 'fsu', UA: 'fsu', LT: 'fsu', BY: 'fsu', AU: 'au', GB: 'eu', BE: 'eu', CZ: 'eu', HU: 'eu', PL: 'eu', AE: 'as', JP: 'as', IN: 'as' };
+  const REGN = { na: ['North America', 'צפון אמריקה'], il: ['Israel', 'ארץ ישראל'], fsu: ['Russia, Ukraine, the Baltics', 'רוסיה, אוקראינה, הבלטיות'], eu: ['Europe', 'אירופה'], au: ['Australia', 'אוסטרליה'], as: ['Asia and the Gulf', 'אסיה והמפרץ'] };
+  const CONF = { low: ['Not yet confirmed', 'טרם אומת'], medium: ['One source so far', 'מקור אחד בינתיים'] };
+
+  let D = null, view = Q.get('view') === 'people' ? 'people' : 'threads';
+  const pick = { kinds: new Set(), regions: new Set(), q: '' };
+  const regionsOf = (t) => [...new Set((t.where || []).map((w) => REG[w.country]).filter(Boolean))];
+  const span = (t) => { const a = yt(t.start); if (t.end === null) return a ? L(`since ${a}`, `מ${a} ואילך`) : ''; const b = yt(t.end); return a && b && a !== b ? `${a}–${b}` : a || b || ''; };
+  const hay = (t) => [t.title, t.title_he, ...(t.where || []).map((w) => w.place), ...(t.sides || []).flatMap((s) => [...s.who, s.role, ...(s.with || [])]), ...(t.others || []), ...(t.story || []).map((e) => e.what)].join(' ').toLowerCase();
+
+  function shown() {
+    return D.threads.filter((t) => (!pick.kinds.size || t.kinds.some((k) => pick.kinds.has(k))) && (!pick.regions.size || regionsOf(t).some((r) => pick.regions.has(r))) && (!pick.q || hay(t).includes(pick.q)));
+  }
+
+  function thread(t) {
+    const where = (t.where || []).map((w) => esc(w.place)).join(L(' and ', ' ו'));
+    const sides = (t.sides || []).map((s) => `<div class="side"><b>${s.who.map(esc).join(L(', ', ', '))}</b>${s.role ? `<span class="r">: ${esc(s.role)}</span>` : ''}${s.with && s.with.length ? `<div class="w">${L('With', 'עמו')}: ${s.with.map(esc).join('; ')}</div>` : ''}</div>`).join('');
+    const others = t.others && t.others.length ? `<div class="side w">${L('Also', 'עוד')}: ${t.others.map(esc).join('; ')}</div>` : '';
+    const story = (t.story || []).map((e) => `<li><span class="y">${yt(e.when)}</span><span>${esc(e.what)}${e.ownerWord ? ` <span class="w">(${L("the owner's word", 'מפי בעל האתר')})</span>` : ''}</span></li>`).join('');
+    const keys = Object.keys(t.src || {});
+    const srcs = keys.map((k) => { const s = t.src[k]; const name = [s.by, s.title, s.date].filter(Boolean).map(esc).join(', '); return `<li>${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${name}</a>` : name}</li>`; }).join('');
+    const note = [t.ownerWord ? `${L("The owner's word", 'מפי בעל האתר')}: ${esc(t.ownerWord)}` : '', CONF[t.confidence] ? L(CONF[t.confidence][0], CONF[t.confidence][1]) + (t.open ? `: ${esc(t.open)}` : '') : t.open ? esc(t.open) : ''].filter(Boolean).join('<br>');
+    const rel = (t.related || []).map((id) => D.threads.find((x) => x.id === id)).filter(Boolean);
+    return `<article class="t" id="${esc(t.id)}"><h2>${esc(HE && t.title_he ? t.title_he : t.title)}</h2>
+      <div class="sub">${where}${where && span(t) ? ', ' : ''}${span(t)}</div>
+      ${sides}${others}
+      <ol class="story">${story}</ol>
+      ${t.status ? `<div class="status">${esc(t.status)}</div>` : ''}
+      ${note ? `<div class="note">${note}</div>` : ''}
+      ${rel.length ? `<div class="rel">${L('See', 'ראו')}: ${rel.map((r) => `<a href="#${esc(r.id)}">${esc(HE && r.title_he ? r.title_he : r.title)}</a>`).join(', ')}</div>` : ''}
+      <div class="kinds">${t.kinds.map((k) => `<span data-k="${esc(k)}">${esc(L(D.kinds[k].en, D.kinds[k].he))}</span>`).join('')}</div>
+      ${srcs ? `<details><summary>${L('Sources', 'מקורות')}</summary><ol>${srcs}</ol></details>` : ''}
+    </article>`;
+  }
+
+  // People: every name on a side, the threads they are in and who stood on the other sides
+  function people(list) {
+    const P = new Map();
+    for (const t of list) (t.sides || []).forEach((s, i) => s.who.forEach((n) => {
+      const key = n.replace(/^(Rabbi|Reb|Rebbetzin|Dr\.) /, '');
+      if (!P.has(key)) P.set(key, { name: n, rows: [] });
+      // (two sides are against each other unless one of them names only some others in "against")
+      const opp = (a, j) => !a.against || a.against.includes(j);
+      const vs = (t.sides || []).filter((o, j) => j !== i && opp(s, j) && opp(o, i)).flatMap((o) => o.who);
+      P.get(key).rows.push({ t, vs });
+    }));
+    return [...P.values()].sort((a, b) => b.rows.length - a.rows.length || a.name.replace(/^(Rabbi|Reb|Rebbetzin|Dr\.) /, '').localeCompare(b.name.replace(/^(Rabbi|Reb|Rebbetzin|Dr\.) /, '')));
+  }
+
+  function draw() {
+    const list = shown();
+    let h = `<div class="count">${list.length} ${L(list.length === 1 ? 'thread' : 'threads', 'פרשות')}</div>`;
+    if (view === 'threads') h += list.map(thread).join('');
+    else h += people(list).map((p) => `<div class="p"><h3>${esc(p.name)}</h3><ul>${p.rows.map((r) => `<li><a href="#${esc(r.t.id)}" data-go="${esc(r.t.id)}">${esc(HE && r.t.title_he ? r.t.title_he : r.t.title)}</a>${r.vs.length ? ` <span class="vs">${L('against', 'מול')} ${r.vs.map(esc).join(', ')}</span>` : ''}</li>`).join('')}</ul></div>`).join('');
+    $('main').innerHTML = h;
+  }
+
+  function chips() {
+    $('kinds').innerHTML = Object.entries(D.kinds).filter(([k]) => D.threads.some((t) => t.kinds.includes(k))).map(([k, v]) => `<button data-k="${k}" class="${pick.kinds.has(k) ? 'on' : ''}">${esc(L(v.en, v.he))}</button>`).join('');
+    $('regions').innerHTML = Object.entries(REGN).map(([k, v]) => `<button data-r="${k}" class="${pick.regions.has(k) ? 'on' : ''}">${esc(L(v[0], v[1]))}</button>`).join('');
+  }
+
+  function labels() {
+    $('h1').textContent = L('Chabad politics', 'פוליטיקה בחב״ד');
+    $('v-threads').textContent = L('Threads', 'פרשות'); $('v-people').textContent = L('People', 'אנשים');
+    $('v-threads').classList.toggle('on', view === 'threads'); $('v-people').classList.toggle('on', view === 'people');
+    $('hy').textContent = HY ? (HE ? 'שנים לועזיות' : HL ? 'Ordinary years' : 'Hebrew letters') : L('Hebrew years', 'שנים עבריות');
+    $('lang').textContent = HE ? 'English' : 'עברית';
+    $('back').textContent = L('Map', 'מפה');
+    $('q').placeholder = L('Name, place, word', 'שם, מקום, מילה');
+    const n = pick.kinds.size + pick.regions.size; $('f').textContent = L('Filter', 'סינון') + (n ? ` (${n})` : ''); $('f').classList.toggle('on', !$('fx').hidden);
+  }
+
+  document.addEventListener('click', (ev) => {
+    const b = ev.target.closest('[data-k],[data-r],[data-go]');
+    if (b && b.dataset.k) { const k = b.dataset.k; pick.kinds.has(k) ? pick.kinds.delete(k) : pick.kinds.add(k); chips(); labels(); draw(); }
+    else if (b && b.dataset.r) { const r = b.dataset.r; pick.regions.has(r) ? pick.regions.delete(r) : pick.regions.add(r); chips(); labels(); draw(); }
+    else if (b && b.dataset.go) { ev.preventDefault(); view = 'threads'; labels(); draw(); const el = document.getElementById(b.dataset.go); if (el) el.scrollIntoView(); }
+  });
+  $('f').onclick = () => { $('fx').hidden = !$('fx').hidden; labels(); };
+  $('v-threads').onclick = () => { view = 'threads'; labels(); draw(); };
+  $('v-people').onclick = () => { view = 'people'; labels(); draw(); };
+  // Hebrew years, then (in English) Hebrew letters, then ordinary years, then back
+  $('hy').onclick = () => {
+    if (!HY) { HY = true; HL = false; } else if (!HE && !HL) HL = true; else { HY = false; HL = false; }
+    try { localStorage.setItem('growth-hy', HY ? '1' : '0'); if (!HE) localStorage.setItem('growth-hl', HL ? '1' : '0'); } catch (e) {}
+    labels(); draw();
+  };
+  $('lang').onclick = () => { try { localStorage.setItem('shetachim-lang', HE ? 'en' : 'he'); } catch (e) {} const u = new URL(location.href); u.searchParams.delete('lang'); location.href = u.toString(); };
+  let qt = 0; $('q').addEventListener('input', () => { clearTimeout(qt); qt = setTimeout(() => { pick.q = $('q').value.trim().toLowerCase(); draw(); }, 120); });
+
+  fetch('data/politics.json').then((r) => r.json()).then((d) => {
+    D = d;
+    D.threads.sort((a, b) => (yearSort(b) - yearSort(a)));
+    labels(); chips(); draw();
+    if (location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); }
+  });
+  // newest first, by the last dated line
+  function yearSort(t) { const ys = (t.story || []).map((e) => parseInt(e.when, 10)).filter((n) => n > 0); return ys.length ? Math.max(...ys) : parseInt(t.start, 10) || 0; }
+})();
+</script>
+</body>
+</html>

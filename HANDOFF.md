@@ -109,6 +109,42 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
 
 **No deploy checks after research pushes (owner, Dec 8: "I don't want you to be checking every time now. Page deploying ... I don't want that to become a new step of the research").** Push and report; don't poll GitHub Actions or Pages.
 
+## ▶ Dec 27: Chabad politics: 42 threads, data/politics.json and web/politics.html (LIVE, behind the lock)
+
+**The ask (owner, Dec 27):** "I want to start making like quote-unquote politics or wars, etc. between different
+shluchim"; "Shemtov and Avtzon in Detroit ... that's an example"; "you don't have to like hide stuff remember I made this
+private"; then: "This is more than just official disputes resolved by a ... tribunal ... I'm saying overall politics. Like
+politics between people and politics between heads sometimes ... you're making it like it's a rigid thing with only one
+... parameter situation when in fact that's not the situation ... please do proper research."
+
+**The data, `data/politics.json` (by hand; copy it to `web/data/politics.json` after every edit):** `kinds` (19 tags:
+head-v-shliach, ouster, turf, breakaway, title, property, succession, faction, umbrella, family, money, community, state,
+outside, campus, beis-din, court, violence, history; each `{en, he}`) and `threads`. A thread is one story and takes as
+many kinds as fit: `id, title, title_he, kinds[], where[{place, country, lat, lon}], start, end (null = still going),
+status, sides[{who[], role, with[] (backers and allies), against[] (optional: the indexes of the sides this one is
+against; left out = against all the others)}], others[], story[{when, what, src[], ownerWord?}], src{key: {title, by,
+date, url}}, confidence (high: read in full, one solid report or two; medium: one source; low: Chabadpedia alone, a search
+snippet or the owner's word), ownerWord, open (what is still unconfirmed), related[]`. Dates are Gregorian
+(YYYY, YYYY-MM, YYYY-MM-DD); the page shows Hebrew years the growth page's way (same `growth-hy` / `growth-hl` settings).
+Country codes are real ones; Judea and Samaria is IL.
+
+**The page, `web/politics.html`:** Threads (newest first by the last dated line) or People (every name on a side, each
+thread they are in and who stood against them); search; Filter folds out the kinds and six regions; sources folded under
+each thread; low and medium threads say what is missing. Titles are in Hebrew on the Hebrew page; the lines are English
+for now. Not linked from the map yet: the owner has the address.
+
+**The research:** every line comes from a page actually read (listed per thread), except where marked: the Atlanta
+editorial (a search snippet; the Atlanta Jewish Times pages are offline while they move their archive), the 1958 Michigan
+date and the NYT 1993 line (snippets), Detroit (the owner's word) and the Chabadpedia-only threads (Strashelye, Kopust, the
+Israeli beis din, Kfar Chabad, the Panasim). Notes with every URL and fact: `data/notes/politics-research.md`.
+Fetching: plain `curl` works for jta.org, crownheights.info, collive, chabadinfo, washingtonian, gwhatchet, abc.net.au,
+jud.ct.gov, globes; forward.com, timesofisrael, thejc, religionnews, the Atlanta Jewish Times, findlaw, justia and
+courtlistener need Firecrawl (batch run with a jsonl export, then curl the signed link).
+**Leads not yet followed:** Tzfat yeshiva v. Detroit yeshiva (messianist split); the Crown Heights eruv polemic
+(Chabadpedia "פולמוס העירוב בקראון הייטס"); Kalmanson's standing; Atlanta's details; the Stamford case after 2024;
+Adelaide's year; Mumbai's outcome; Hungary EMIH v. Mazsihisz before 2021; Berlin (Teichtal); Georgia, Thailand, Florida,
+Toronto, France; who signed the 1998 statement; the year of the ksav siruv; Hebrew text for the lines.
+
 ## ▶ Dec 27 (latest): the Israeli cities: 18 city head shluchim under Rabbi Aharonov, on the municipal lines (LIVE)
 
 Owner, Dec 27: "Do the Israeli cities next". Each city whose head shliach is named by two sources (Chabadpedia alone is
