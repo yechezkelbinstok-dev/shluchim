@@ -102,7 +102,7 @@
    ],
    "start": "2008",
    "end": "2016",
-   "status": "A DC court barred Steiner from Chabad work within a mile of campus; the students carried on as their own group.",
+   "status": "Shemtov took him to court, and a DC judge barred Steiner from doing Chabad within a mile of campus.",
    "sides": [
     {
      "who": [
@@ -192,9 +192,9 @@
     "michigan-torah-center",
     "boteach"
    ],
-   "about": "Steiner ran Chabad at GW under Shemtov. Shemtov would not renew his contract, a beis din put him back, then Shemtov fired him over two donations.",
-   "about_he": "הרב שטיינר ניהל את בית חב״ד באוניברסיטת ג׳ורג׳ וושינגטון תחת הרב שם טוב. שם טוב לא חידש את חוזהו, בית דין החזיר אותו, ואז שם טוב פיטר אותו בגלל שתי תרומות.",
-   "status_he": "בית משפט בוושינגטון אסר על שטיינר לפעול בשם חב״ד בטווח של מייל מהקמפוס; הסטודנטים המשיכו כקבוצה עצמאית."
+   "about": "Steiner was Shemtov's shliach at GW. Shemtov wouldn't renew his contract; a beis din put him back, and then Shemtov fired him over two donations.",
+   "about_he": "שטיינר היה השליח של שם טוב באוניברסיטת ג׳ורג׳ וושינגטון. שם טוב לא חידש לו את החוזה; בית דין החזיר אותו, ואז שם טוב פיטר אותו בגלל שתי תרומות.",
+   "status_he": "שם טוב תבע אותו בבית משפט, ושופט בוושינגטון אסר על שטיינר לעשות חב״ד במרחק מייל מהקמפוס."
   },
   {
    "id": "michigan-torah-center",
@@ -218,7 +218,7 @@
    ],
    "start": "1995",
    "end": "2015",
-   "status": "The courts dismissed the suit and left the building with the Torah Center.",
+   "status": "The courts threw the case out, and Silberberg kept the building.",
    "sides": [
     {
      "who": [
@@ -292,9 +292,9 @@
     "gw",
     "stamford"
    ],
-   "about": "Shemtov brought Silberberg to Michigan. One beis din after another told Silberberg to put his Torah Center's building in Chabad of Michigan's name; he would not, and Chabad of Michigan sued.",
-   "about_he": "הרב שם טוב הביא את הרב זילברברג למישיגן. בתי דין הורו לזילברברג להעביר את בניין מרכז התורה שלו על שם חב״ד מישיגן; הוא סירב, וחב״ד מישיגן תבעה אותו.",
-   "status_he": "בתי המשפט דחו את התביעה והשאירו את הבניין בידי מרכז התורה."
+   "about": "Shemtov brought Silberberg to Michigan. One beis din after another told Silberberg to put his Torah Center's building in Chabad of Michigan's name. He wouldn't, so Chabad of Michigan sued him.",
+   "about_he": "שם טוב הביא את זילברברג למישיגן. בית דין אחרי בית דין הורה לזילברברג לרשום את בניין מרכז התורה שלו על שם חב״ד מישיגן. הוא סירב, וחב״ד מישיגן תבעה אותו.",
+   "status_he": "בתי המשפט דחו את התביעה, וזילברברג נשאר עם הבניין."
   },
   {
    "id": "detroit-avtzon",
@@ -314,7 +314,7 @@
    ],
    "start": "1958",
    "end": "",
-   "status": "Then Shemtov pushed him aside.",
+   "status": "Shemtov pushed him aside.",
    "sides": [
     {
      "who": [
@@ -388,9 +388,9 @@
    "related": [
     "michigan-torah-center"
    ],
-   "about": "Avtzon came to Detroit first, at the Rebbe's word, four years before Shemtov was sent as head shliach.",
-   "about_he": "הרב אבצן הגיע לדטרויט ראשון, על פי דברו של הרבי, ארבע שנים לפני שהרב שם טוב נשלח כשליח ראשי.",
-   "status_he": "אחר כך שם טוב דחק אותו הצידה."
+   "about": "Avtzon was the first shliach in Detroit, there at the Rebbe's word four years before Shemtov came as head shliach.",
+   "about_he": "אבצן היה השליח הראשון בדטרויט, שם על פי דברו של הרבי, ארבע שנים לפני ששם טוב הגיע כשליח ראשי.",
+   "status_he": "שם טוב דחק אותו הצידה."
   },
   {
    "id": "stamford",
@@ -413,7 +413,7 @@
    ],
    "start": "2014",
    "end": "2024",
-   "status": "The trial court gave Deren the building; Connecticut's Supreme Court reversed it and sent it back to the beis din.",
+   "status": "Shemtov stopped paying and Deren's side sued for the building and won; Connecticut's Supreme Court reversed it and sent them back to the beis din.",
    "sides": [
     {
      "who": [
@@ -478,9 +478,9 @@
    "related": [
     "michigan-torah-center"
    ],
-   "about": "Deren gave Stamford to Moshe Shemtov, who paid the building's mortgage and then found it was not in his name. Deren moved to take Stamford back.",
-   "about_he": "הרב דרן מסר את סטמפורד לרב משה שם טוב, ששילם את המשכנתא של הבניין ואז גילה שאינו רשום על שמו. דרן פעל לקחת את סטמפורד בחזרה.",
-   "status_he": "הערכאה הראשונה נתנה את הבניין לדרן; בית המשפט העליון של קונטיקט הפך את ההחלטה והחזיר את העניין לבית הדין."
+   "about": "Deren gave Stamford to Moshe Shemtov. Shemtov paid the building's mortgage, then found out it wasn't in his name, and Deren tried to take Stamford back from him.",
+   "about_he": "דרן נתן את סטמפורד למשה שם טוב. שם טוב שילם את המשכנתא של הבניין, ואז גילה שהוא לא רשום על שמו, ודרן ניסה לקחת ממנו את סטמפורד.",
+   "status_he": "שם טוב הפסיק לשלם, והצד של דרן תבע את הבניין וזכה; בית המשפט העליון של קונטיקט הפך את הפסק ושלח אותם בחזרה לבית הדין."
   },
   {
    "id": "atlanta",
@@ -501,7 +501,7 @@
    ],
    "start": "",
    "end": "",
-   "status": "An Atlanta Jewish Times editorial: New \"kicked Rabbi Schusterman out of the Chabad organization\". Chabad Intown runs on its own.",
+   "status": "Schusterman's Chabad Intown runs on its own.",
    "sides": [
     {
      "who": [
@@ -551,9 +551,9 @@
    },
    "confidence": "low",
    "open": "The editorial could not be opened; the year and the details are still missing.",
-   "about": "New brought the Schustermans to Atlanta for the city and a campus; after nearly twenty years they split.",
-   "about_he": "הרב ניו הביא את משפחת שוסטרמן לאטלנטה, לעיר ולקמפוס; אחרי כמעט עשרים שנה נפרדו דרכיהם.",
-   "status_he": "לפי מאמר מערכת באטלנטה ג׳ואיש טיימס, ניו הוציא את שוסטרמן מארגון חב״ד. חב״ד אינטאון פועל לבדו."
+   "about": "New brought the Schustermans to Atlanta for the city and a campus. After almost twenty years together, New kicked him off.",
+   "about_he": "ניו הביא את משפחת שוסטרמן לאטלנטה, לעיר ולקמפוס. אחרי כמעט עשרים שנה יחד, ניו סילק אותו.",
+   "status_he": "חב״ד אינטאון של שוסטרמן פועל לבדו."
   },
   {
    "id": "marina",
@@ -579,7 +579,7 @@
    ],
    "start": "2000",
    "end": "2003",
-   "status": "A beis din and then the court gave the properties to Chabad of California, with $230,000.",
+   "status": "A beis din and then the court gave the properties to Cunin's Chabad of California, plus $230,000.",
    "sides": [
     {
      "who": [
@@ -659,9 +659,9 @@
     }
    },
    "confidence": "high",
-   "about": "Naparstek ran Chabad of the Marina under Cunin. After a mixed-seating gala held against Cunin's rule, Cunin fired him and the house broke away.",
-   "about_he": "הרב נפרסטק ניהל את חב״ד במרינה תחת הרב קונין. אחרי ערב התרמה בישיבה מעורבת, בניגוד להוראת קונין, קונין פיטר אותו והבית פרש.",
-   "status_he": "בית דין, ואחריו בית המשפט, העבירו את הנכסים לחב״ד קליפורניה, עם 230,000 דולר."
+   "about": "Naparstek was Cunin's shliach in Marina del Rey. He held a gala with mixed seating against Cunin's rule, and Cunin fired him. The house broke away.",
+   "about_he": "נפרסטק היה השליח של קונין במרינה דל ריי. הוא ערך דינר עם ישיבה מעורבת בניגוד להוראת קונין, וקונין פיטר אותו. הבית פרש.",
+   "status_he": "בית דין, ואחריו בית המשפט, נתנו את הנכסים לחב״ד קליפורניה של קונין, ועוד 230,000 דולר."
   },
   {
    "id": "poway",
@@ -683,7 +683,7 @@
    ],
    "start": "2022",
    "end": null,
-   "status": "Fradkin took the Chabad name from him and chartered another Chabad nearby.",
+   "status": "Fradkin kicked him off: no more Chabad name on the building, no more calling himself a shliach. Fradkin then set up a new Chabad nearby.",
    "sides": [
     {
      "who": [
@@ -742,9 +742,9 @@
     }
    },
    "confidence": "high",
-   "about": "After the shooting and his father's fraud plea, Fradkin told Mendel Goldstein to resign from Chabad of Poway. He refused.",
-   "about_he": "אחרי הירי והודאת אביו בהונאה, הרב פרדקין דרש מהרב מענדל גולדשטיין להתפטר מחב״ד פוואי. הוא סירב.",
-   "status_he": "פרדקין שלל ממנו את השם חב״ד והקים בית חב״ד אחר בסמוך."
+   "about": "After the shooting and his father's fraud plea, Fradkin told Mendel Goldstein to step down from Chabad of Poway. He refused.",
+   "about_he": "אחרי הירי והודאת אביו בהונאה, פרדקין דרש ממענדל גולדשטיין לעזוב את חב״ד פוואי. הוא סירב.",
+   "status_he": "פרדקין סילק אותו: בלי השם חב״ד על הבניין ובלי לקרוא לעצמו שליח. אחר כך פרדקין הקים בית חב״ד חדש בסמוך."
   },
   {
    "id": "menorah",
@@ -1380,7 +1380,7 @@
    ],
    "start": "1993",
    "end": "2009",
-   "status": "He went his own way. Years later he said Levi Shemtov wrote against him on a closed Chabad site; Shemtov denied it.",
+   "status": "He's been on his own since. Years later he said Levi Shemtov wrote against him on a closed Chabad site; Shemtov denied it.",
    "sides": [
     {
      "who": [
@@ -1435,9 +1435,9 @@
    "related": [
     "gw"
    ],
-   "about": "Boteach says Chabad UK told him to put the non-Jewish members out of his Oxford L'Chaim Society; he refused and was fired.",
-   "about_he": "הרב בוטח מספר שחב״ד בבריטניה הורתה לו להוציא את החברים הלא יהודים מאגודת ״לחיים״ שלו באוקספורד; הוא סירב ופוטר.",
-   "status_he": "הוא הלך בדרכו. שנים אחר כך טען שהרב לוי שם טוב כתב נגדו באתר חב״די סגור; שם טוב הכחיש."
+   "about": "Boteach says Chabad UK told him to throw the non-Jews out of his L'Chaim Society at Oxford. He refused, and they fired him.",
+   "about_he": "בוטח מספר שחב״ד בריטניה הורתה לו להוציא את הלא יהודים מאגודת ״לחיים״ שלו באוקספורד. הוא סירב, והם פיטרו אותו.",
+   "status_he": "מאז הוא לבד. שנים אחר כך טען שהרב לוי שם טוב כתב נגדו באתר חב״די סגור; שם טוב הכחיש."
   },
   {
    "id": "tzach",
@@ -1459,7 +1459,7 @@
    ],
    "start": "2006",
    "end": "2007",
-   "status": "The court would not act at once. The next year police raided Kfar Chabad; Aharonov was charged with tax evasion and Tzach's former finance manager with embezzlement.",
+   "status": "The court wouldn't step in right away. The next year police raided Kfar Chabad; Aharonov was charged with tax evasion and Tzach's old finance manager with embezzlement.",
    "sides": [
     {
      "who": [
@@ -1524,9 +1524,9 @@
    "related": [
     "rostov"
    ],
-   "about": "A rosh yeshiva, the head of the Beis Chana schools and members of Chabad in Israel went to court to stop Aharonov taking over Tzach, and through it Chabad in Israel.",
-   "about_he": "ראש ישיבה, ראש רשת בית חנה וחברים בחב״ד בארץ פנו לבית המשפט כדי למנוע מהרב אהרונוב להשתלט על צעירי אגודת חב״ד, ודרכה על חב״ד בארץ.",
-   "status_he": "בית המשפט לא פעל מיד. בשנה שאחריה המשטרה פשטה על כפר חב״ד; אהרונוב הואשם בהעלמת מס ומנהל הכספים לשעבר של צעירי אגודת חב״ד במעילה."
+   "about": "A rosh yeshiva, the head of Beis Chana and others in Chabad in Israel went to court to stop Aharonov from taking over Tzach, and with it Chabad in Israel.",
+   "about_he": "ראש ישיבה, ראש בית חנה ואחרים בחב״ד בארץ פנו לבית משפט כדי לעצור את אהרונוב מלהשתלט על צעירי אגודת חב״ד, ואיתה על חב״ד בארץ.",
+   "status_he": "בית המשפט לא התערב מיד. בשנה שאחריה המשטרה פשטה על כפר חב״ד; אהרונוב הואשם בהעלמת מס, ומנהל הכספים לשעבר של צעירי אגודת חב״ד במעילה."
   },
   {
    "id": "rostov",
@@ -1547,7 +1547,7 @@
    ],
    "start": "2007-11",
    "end": "2007-11",
-   "status": "Lazar called it slander: Aharonov had never registered the students. They met in Crown Heights; an uneasy peace.",
+   "status": "Lazar said it was a lie: Aharonov never registered the students. They met in Crown Heights and it quieted down.",
    "sides": [
     {
      "who": [
@@ -1596,9 +1596,9 @@
    "related": [
     "tzach"
    ],
-   "about": "Thirteen students of the Rostov yeshiva, run from Kfar Chabad by Aharonov, were arrested and the yeshiva shut. Rabbi Ashkenazi accused Lazar of mesirah.",
-   "about_he": "שלושה עשר תלמידים בישיבה ברוסטוב, שהרב אהרונוב ניהל מכפר חב״ד, נעצרו והישיבה נסגרה. הרב אשכנזי האשים את הרב לאזאר במסירה.",
-   "status_he": "לאזאר כינה זאת עלילה: אהרונוב לא רשם את התלמידים. הם נפגשו בקראון הייטס; שלום רעוע."
+   "about": "Aharonov ran a yeshiva in Rostov from Kfar Chabad. Thirteen of its students were arrested and it was shut down, and Rav Ashkenazi accused Lazar of mesirah.",
+   "about_he": "אהרונוב ניהל ישיבה ברוסטוב מכפר חב״ד. שלושה עשר מתלמידיה נעצרו והיא נסגרה, והרב אשכנזי האשים את לאזאר במסירה.",
+   "status_he": "לאזאר אמר שזה שקר: אהרונוב מעולם לא רשם את התלמידים. הם נפגשו בקראון הייטס והעניין נרגע."
   },
   {
    "id": "beis-din-ehk",
@@ -1759,7 +1759,7 @@
    ],
    "start": "2005",
    "end": "2005",
-   "status": "Karpov was told to join the Federation or leave.",
+   "status": "He was told to join the Federation or get out.",
    "sides": [
     {
      "who": [
@@ -1799,9 +1799,9 @@
     }
    },
    "confidence": "high",
-   "about": "Lazar's Federation took the Darkei Shalom shul in Moscow from Karpov, a Chabadnik who built it and never joined the Federation.",
-   "about_he": "הפדרציה של הרב לאזאר לקחה את בית הכנסת דרכי שלום במוסקבה מהרב קרפוב, חב״דניק שבנה אותו ולא הצטרף לפדרציה.",
-   "status_he": "לקרפוב נאמר להצטרף לפדרציה או לעזוב."
+   "about": "Karpov, a Chabadnik, built the Darkei Shalom shul in Moscow and never joined Lazar's Federation. The Federation took the shul from him.",
+   "about_he": "קרפוב, חב״דניק, בנה את בית הכנסת דרכי שלום במוסקבה ולא הצטרף לפדרציה של לאזאר. הפדרציה לקחה ממנו את בית הכנסת.",
+   "status_he": "אמרו לו להצטרף לפדרציה או לצאת."
   },
   {
    "id": "ukraine",
@@ -1915,7 +1915,7 @@
    ],
    "start": "2008",
    "end": "2013-10",
-   "status": "Groner withdrew Chabad's endorsement of Herzog as a shliach.",
+   "status": "Groner kicked him off and announced that Herzog was no longer a shliach of Chabad.",
    "sides": [
     {
      "who": [
@@ -1967,9 +1967,9 @@
     }
    },
    "confidence": "high",
-   "about": "Herzog ran Chabad of Melbourne CBD. He got a dismissal letter and took it to a beis din in New York.",
-   "about_he": "הרב הרצוג ניהל את חב״ד במרכז מלבורן. הוא קיבל מכתב פיטורין ופנה לבית דין בניו יורק.",
-   "status_he": "הרב גרונר הודיע שההכרה בהרצוג כשליח חב״ד בוטלה."
+   "about": "Herzog ran Chabad of Melbourne CBD. He was sent a letter firing him, and took it to a beis din in New York.",
+   "about_he": "הרצוג ניהל את חב״ד במרכז מלבורן. נשלח לו מכתב פיטורין, והוא לקח את זה לבית דין בניו יורק.",
+   "status_he": "גרונר סילק אותו והודיע שהרצוג כבר לא שליח חב״ד."
   },
   {
    "id": "gutnick-feldman",
@@ -1992,7 +1992,7 @@
    ],
    "start": "1994",
    "end": "",
-   "status": "A Sydney judge ordered the yeshiva to repay about $10 million. They made peace at a family bar mitzvah, and Gutnick gave up his claims.",
+   "status": "A Sydney judge ordered the yeshiva to pay back about $10 million. They made up at a family bar mitzvah, and Gutnick dropped his claims.",
    "sides": [
     {
      "who": [
@@ -2065,8 +2065,8 @@
    "related": [
     "kollel-menachem"
    ],
-   "about": "Gutnick lent his brother-in-law's Sydney yeshiva $3.3 million to settle its bank debt, then asked for it back; Feldman called it a gift.",
-   "about_he": "הרב גוטניק הלווה לישיבה של גיסו בסידני 3.3 מיליון דולר לסגירת חובה לבנק, ואחר כך דרש אותם בחזרה; הרב פלדמן טען שזו מתנה.",
+   "about": "Gutnick lent his brother-in-law Feldman's yeshiva in Sydney $3.3 million to pay off the bank. Then he wanted it back, and Feldman said it was a gift.",
+   "about_he": "גוטניק הלווה לישיבה של גיסו פלדמן בסידני 3.3 מיליון דולר לסגור את החוב לבנק. אחר כך רצה אותם בחזרה, ופלדמן אמר שזו הייתה מתנה.",
    "status_he": "שופט בסידני חייב את הישיבה להחזיר כ־10 מיליון דולר. הם השלימו בבר מצווה משפחתית, וגוטניק ויתר על תביעותיו."
   },
   {
@@ -2146,7 +2146,7 @@
    ],
    "start": "1999",
    "end": null,
-   "status": "Two houses that do not speak to each other.",
+   "status": "They don't talk to each other.",
    "sides": [
     {
      "who": [
@@ -2199,9 +2199,9 @@
    "related": [
     "moshiach"
    ],
-   "about": "Two Chabad houses in Tokyo, each with its own head rabbi of Japan: Edery, who came first, and Sudakevich, named by headquarters. One holds the Rebbe is Moshiach, one does not.",
-   "about_he": "שני בתי חב״ד בטוקיו, ולכל אחד רב ראשי של יפן משלו: הרב אדרי, שהגיע ראשון, והרב סודקביץ׳, שמונה על ידי המטה. אחד מכריז שהרבי הוא משיח והשני לא.",
-   "status_he": "שני בתים שאינם מדברים זה עם זה."
+   "about": "There are two Chabad houses in Tokyo, and each says its rabbi is the head rabbi of Japan: Edery, who came first, and Sudakevich, appointed by headquarters. One side says the Rebbe is Moshiach; the other doesn't.",
+   "about_he": "בטוקיו יש שני בתי חב״ד, וכל אחד אומר שהרב שלו הוא הרב הראשי של יפן: אדרי, שהגיע ראשון, וסודקביץ׳, שמונה על ידי המטה. צד אחד אומר שהרבי הוא משיח, והשני לא.",
+   "status_he": "הם לא מדברים אחד עם השני."
   },
   {
    "id": "mumbai",
@@ -2418,10 +2418,10 @@
    ],
    "start": "1972-10",
    "end": "1993",
-   "about": "Gurary brought Greenberg to Buffalo as his first shliach, and for twenty years they ran the Chabad House at UB together. Then they fell out, and Greenberg was out of Gurary's Chabad.",
-   "about_he": "הרב גורארי הביא את הרב גרינברג לבאפלו כשליח הראשון שלו, ועשרים שנה ניהלו יחד את בית חב״ד באוניברסיטה. אחר כך נפלה ביניהם מחלוקת, וגרינברג יצא מחב״ד של גורארי.",
-   "status": "Greenberg went on alone with the Jewish Discovery Center. At the Kinus Hashluchim of 5753 they announced in front of everyone that he had to leave the group photo, and would not take it until he did.",
-   "status_he": "גרינברג המשיך לבדו עם מרכז הגילוי היהודי. בכינוס השלוחים של תשנ״ג הכריזו לעיני כולם שעליו לצאת מהתמונה הקבוצתית, ולא צילמו עד שיצא.",
+   "about": "Gurary brought Greenberg to Buffalo as his first shliach, and they worked together at the Chabad House at UB for twenty years. Then they fell out, and Gurary kicked him off.",
+   "about_he": "גורארי הביא את גרינברג לבאפלו כשליח הראשון שלו, ועשרים שנה הם עבדו יחד בבית חב״ד באוניברסיטה. אחר כך הסתכסכו, וגורארי סילק אותו.",
+   "status": "Greenberg opened his own place, the Jewish Discovery Center. At the kinus of 5753 they announced in front of everyone that he had to get out of the group picture, and didn't take it until he left.",
+   "status_he": "גרינברג פתח מקום משלו, מרכז הגילוי היהודי. בכינוס השלוחים של תשנ״ג הכריזו לעיני כולם שעליו לצאת מהתמונה, ולא צילמו עד שיצא.",
    "sides": [
     {
      "who": [
@@ -2472,7 +2472,7 @@
     },
     {
      "when": "1993",
-     "what": "\"After more than two decades as part of the Chabad House of Buffalo, the Greenbergs' work separated from Rabbi Gurary's organization\"; they go on independently as the Jewish Discovery Center, incorporated that year.",
+     "what": "Gurary kicks Greenberg off. Greenberg goes on alone as the Jewish Discovery Center, incorporated that year. (Chabad Buffalo's history puts it as: \"the Greenbergs' work separated from Rabbi Gurary's organization\".)",
      "src": [
       "hist-greenberg",
       "hist-chabad"
@@ -2521,8 +2521,8 @@
   },
   {
    "id": "buffalo-greenberg-labkovski",
-   "title": "Heschel Greenberg and the Labkovskis: the Jewish Discovery Center splits",
-   "title_he": "הרב העשל גרינברג ומשפחת לבקובסקי: מרכז הגילוי היהודי מתפצל",
+   "title": "Heschel Greenberg and Laizer Labkovski in Buffalo",
+   "title_he": "הרב העשל גרינברג והרב לייזר לבקובסקי בבאפלו",
    "kinds": [
     "family",
     "breakaway",
@@ -2538,10 +2538,10 @@
    ],
    "start": "2020",
    "end": "2021",
-   "about": "Greenberg brought his wife's nephew Laizer Labkovski to run the Jewish Discovery Center with him. Labkovski built it up and raised the money for its building, then went his own way.",
-   "about_he": "הרב גרינברג הביא את אחיין אשתו, הרב לייזר לבקובסקי, לנהל איתו את מרכז הגילוי היהודי. לבקובסקי הגדיל אותו וגייס את הכסף לבניין שלו, ואחר כך הלך בדרכו.",
-   "status": "The building on Hopkins Road became the Labkovskis' Center for Jewish Life, now four houses; the Greenbergs' center works from Maple Road. A split from a split.",
-   "status_he": "הבניין ברחוב הופקינס נעשה המרכז לחיים יהודיים של משפחת לבקובסקי, היום ארבעה בתים; המרכז של גרינברג פועל ברחוב מייפל. פיצול מתוך פיצול.",
+   "about": "Greenberg brought down his wife's nephew, Laizer Labkovski, to run the Jewish Discovery Center with him. Labkovski built it up and raised the money for its building, and then started running his own show.",
+   "about_he": "גרינברג הביא לבאפלו את אחיין אשתו, לייזר לבקובסקי, לנהל איתו את מרכז הגילוי היהודי. לבקובסקי הגדיל אותו וגייס את הכסף לבניין, ואז התחיל לנהל את העניינים לבד.",
+   "status": "Labkovski broke with Greenberg and kept the building on Hopkins Road as his Center for Jewish Life; his family has four houses now. Greenberg's center is on Maple Road. A mushroom of a mushroom.",
+   "status_he": "לבקובסקי נפרד מגרינברג ונשאר עם הבניין ברחוב הופקינס, היום המרכז לחיים יהודיים שלו; למשפחתו יש היום ארבעה בתים. המרכז של גרינברג ברחוב מייפל. פטרייה של פטרייה.",
    "sides": [
     {
      "who": [
@@ -2609,7 +2609,7 @@
     },
     {
      "when": "",
-     "what": "Labkovski runs his own show and breaks with Greenberg, as Greenberg had broken from Gurary.",
+     "what": "Labkovski starts running his own show and breaks with Greenberg.",
      "src": [],
      "ownerWord": true
     }
