@@ -134,15 +134,16 @@ AWAY = 4.                                                                  # how
 SOFT = 14.                                                                # over how much of the camera's way a slide is spread (tenths of a look at 240 px/s)
 NEVER = 20000.                                                             # what it costs to fade out or in in the middle of the picture (note 285: “you fade the Russian Empire out as it's zooming in”): a name leaves at the picture's edge, with its land, or not at all
 BORN = 60.                                                                 # ... but for a land that is new that very day, or goes to another, while the camera stands
-SAME = 3000.                                                               # what it costs that a land's new name does not stand where the old one stood (RUSSIAN EMPIRE, RUSSIA, March 1917)
+SAME = 600.                                                                # what it costs that a land's new name does not stand where the old one stood (RUSSIAN EMPIRE, RUSSIA, March 1917)
 FRONT_ = 900.                                                              # ... and where a war's front takes the land from under the name
 ZOOM = 60.                                                                 # what a px over the land costs in a zoom: where no one place is good for the wide view and the near one the name is carried along with the picture, and does not vanish (190)
 BUMP = 4.                                                                  # how much more it costs to lie over a caption, the date, a big town or his way, whether the camera moves or not
+NEAR = .5                                                                  # how much every step nearer the middle of its land counts, among places that are all good: over the whole stretch, wide view and near view together
 MILD = 1.6, .3                                                                 # how much it matters that a place is less near the middle than a good one
 OKAY = 2.1, 3.5                                                            # a place that costs no more than this is a good one (camera standing, camera moving)
 def calm(C, E, vel):
     """what the places cost when it is asked whether the name shall stay: any good place is as good as another, or nearly. C[k, y, x]: what each costs, E: edge(), vel[k]: how fast the camera goes"""
-    v = np.clip((vel - 10) / 80, 0, 1)[:, None, None].astype(np.float32); ok = OKAY[0] + (OKAY[1] - OKAY[0]) * v; return (.12 * np.minimum(C, 6.) + (1 - .5 * v) * ((MILD[0] + (MILD[1] - MILD[0]) * v) * np.clip(C - ok, 0, 5.6 - ok) + np.maximum(0, C - 5.6)) + (30. - 26. * v) * (E if np.ndim(E) == 3 else E[None]) + BUMP * np.clip(C - 7., 0, 30.)).astype(np.float32)
+    v = np.clip((vel - 10) / 80, 0, 1)[:, None, None].astype(np.float32); ok = OKAY[0] + (OKAY[1] - OKAY[0]) * v; return (NEAR * np.minimum(C, 6.) + (1 - .5 * v) * ((MILD[0] + (MILD[1] - MILD[0]) * v) * np.clip(C - ok, 0, 5.6 - ok) + np.maximum(0, C - 5.6)) + (30. - 26. * v) * (E if np.ndim(E) == 3 else E[None]) + BUMP * np.clip(C - 7., 0, 30.)).astype(np.float32)
 WETS = 60.                                                                 # what it costs at each look that more of a name lies off its own land than must be, whether the camera moves or not
 def offland(own, w, h, x0, sc):
     """how much of a name (of what one sees of it) lies off its own land at each place, beyond what can't be helped: UNITED STATES came in over Maine and Nova Scotia, and once in the open sea (notes 263, 274). own[k]: its land on the picture, 96 x 54. What can't be helped: where the whole of a small land is in the picture and its name is wider (PORTUGAL), so much of it is let hang over at that scale"""
@@ -197,7 +198,7 @@ def way(C, A, still, has, start, bx, away, F, Z):
         for u in range(H):
             for w in range(W):
                 j = u * W + w; ddx, ddy = w * 16 + 8. - ox, u * 16 + 8. - oy; gx = cx + (a * ddx + b * ddy) / q; gy = cy + (-b * ddx + a * ddy) / q; v = c0 + C[k, u, w]; f_ = f0
-                if k == 0 and start[0] > -1e8: v = C[k, u, w] + 8. * max(0., np.sqrt(((gx - start[0]) * a) ** 2 + ((gy - start[1]) * a) ** 2) - 11.4)
+                if k == 0 and start[0] > -1e8: v = C[k, u, w] + min(SAME, 8. * max(0., np.sqrt(((gx - start[0]) * a) ** 2 + ((gy - start[1]) * a) ** 2) - 11.4))
                 elif k:
                     x = 960 + pa * (gx - px) - pb * (gy - py); y = 540 + pb * (gx - px) + pa * (gy - py)
                     if (x + bx[2] < 0 or x + bx[0] > 1920 or y + bx[3] < 0 or y + bx[1] > 1080) and e0 + C[k, u, w] < v: v = e0 + C[k, u, w]; f_ = g0      # (it comes in at the edge with its land)

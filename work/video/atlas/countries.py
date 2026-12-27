@@ -34,7 +34,7 @@ _E = '1947-06-16'; NAMES = [
 AGAIN = []                                                               # (no longer needed: landways.py has every name in the middle of what is seen of its land, in every view)
 FIRST_AGAIN = len(NAMES); NAMES += AGAIN
 # written on two lines, always: half as wide, such a name has one place that is good for the wide view and for the near one, and need not go out while the camera moves in (note 285)
-TWO = {'RUSSIAN EMPIRE', 'SOVIET UNION', 'T’CHUM HAMOSHAV', 'UNITED STATES', 'POLAND–LITHUANIA', 'AUSTRIAN EMPIRE', 'GERMAN EMPIRE', 'AUSTRIA–HUNGARY', 'CRIMEAN KHANATE', 'VICHY FRANCE', 'WHITE ARMY', 'RED ARMY'}
+TWO = {'RUSSIAN EMPIRE', 'SOVIET UNION', 'T’CHUM HAMOSHAV', 'UNITED STATES', 'POLAND–LITHUANIA', 'AUSTRIAN EMPIRE', 'GERMAN EMPIRE', 'AUSTRIA–HUNGARY', 'CRIMEAN KHANATE', 'VICHY FRANCE', 'RED ARMY'}
 def lines(t): return (t.replace('–', '–\n') if '–' in t else t.replace(' ', '\n')).split('\n') if t in TWO else t.split('\n')
 AUSTRIA_1816 = '2692025'
 SKIP = {'Circassia', 'Kazakh Khanate', 'Gibraltar', 'Pyrmont', 'Boundary  Finland-USSR 1917-1940, 1944', 'Граница СССР-Финляндия', 'German Occupation', 'Regency Kingdom of Poland', 'German occupation of Italy', 'Couto Misto'}
