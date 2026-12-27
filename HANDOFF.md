@@ -112,7 +112,10 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
 ## ▶ Dec 27 (later still): Hebrew spelling in edit mode; "disputed" in the label's size (LIVE)
 
 - **Edit mode, Hebrew spelling (owner, Dec 27: "editing mode, there should be an option to do the Hebrew spelling
-  also"):** a "Hebrew spelling" / "איות בעברית" box at the top of the edit form (remembered, `shetachim-edit-he`; on by
+  also"; on the first try, a second row of boxes: "feels extremely clunky and not properly done nicely"):** each Hebrew
+  spelling is a quiet line of text under its English (`input.ed-q`, borderless, typed into in place; a woman's maiden
+  name's Hebrew in her Hebrew line, "לבית X", only when she has one), switched by "Hebrew spelling" / "איות בעברית" at
+  the top right of the form (remembered, `shetachim-edit-he`; on by
   default on the Hebrew page) shows Hebrew fields: the listing's name, city and why (`nameHe`, `cityHe`, `whyHe`), and
   each person's first, last and maiden name (`firstNameHe`, `lastNameHe` (new), `neeHe`), filled with the spelling shown
   now. Saved only where it isn't what the page would spell anyway; a changed English name drops its Hebrew unless the
@@ -120,6 +123,8 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
   and city are now `dualEd` (web/index.html, before `bilingual()`): the owner's Hebrew over the automatic, the English
   kept apart (`enOf`), so the form shows English in its English fields on the Hebrew page too (it showed the Hebrew
   before, and saving would have written it as the English). Tested: English and Hebrew page, save, nothing-changed save.
+- **The edit form fits a phone** (it was 36px wider than the screen: `box-sizing`, and its grids' columns `minmax(0,
+  1fr)`); a person's name row keeps its × on the same line.
 - **Card: "(disputed)" after "Head shliach"** is in the label's own size and style now (it was 12.5px italic beside a
   10px label; owner: "Why is disputed so much bigger than head shluchim?").
 
