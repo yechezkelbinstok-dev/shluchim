@@ -102,6 +102,7 @@ LEAST = {'tzemach_tzedek': [(1562, 1.9, 1415, 1795)]}      # (Lubavitch to Peter
 REST = {'alter_rebbe': [400]}                 # (the Alter Rebbe is born: the camera sets out for Liozna as the caption comes, and comes to rest there long and softly; notes 295, 297)
 TRIP = {'alter_rebbe': [(12148, 12088, 12223, 1.12, 0, -84)]}      # (to Peterburg, 1798)
 INTO = {'rr1930': [(8060, 8724)]}           # (over the ocean to New York, 1929)
+BEHIND = set()      # (towns the camera's move takes past the caption: they go by behind it and out at the edge, instead of fading in the middle of the picture; note 301)
 QUICK = {'alter_rebbe': [(600, 868, .45)]}   # (from, to: the clip's own frames, how long they last): from his birth to nine years old
 THRU = {'rr1930': [(6873, 0.6), (7483, 0.6)]}     # (through Europe to the ship)
 SKIP = {'alter_rebbe': [12123, 14626, 15366, 17017], 'mitteler_rebbe': [3556], 'tzemach_tzedek': [228, 1507, 3659], 'paris': [552], 'rr1930': [7402]}
@@ -588,6 +589,7 @@ class Film:
                 r = show(R)
                 if not r or r[2] < .01: continue
                 q, kd, al = r; n, x, y = s.T[i][:3]; X0, Y0 = scr((x, y)); wide = '+' * (kd[-1] == '+'); L = s.sized(i, f)
+                if (s.clip, n) in BEHIND: c.saveLayer(None, None)
                 for kd, u in L:                                         # (a town whose size changes: from the one to the other over a second and a half)
                     k, sz, dot, o = s.ST[kd]; bx = s.boxes(n, kd + wide, X0, Y0)[q]
                     if len(L) == 1 and (bx[2] < -40 or bx[0] > W + 40 or bx[3] < -40 or bx[1] > H + 40): break
@@ -595,6 +597,7 @@ class Film:
                     else: z1 = sz
                     if u is L[0][1]: c.drawCircle(X0, Y0, dot, skia.Paint(AntiAlias=True, Color=skia.ColorSetARGB(int(255 * al), 251, 249, 244))); c.drawCircle(X0, Y0, dot * .68, skia.Paint(AntiAlias=True, Color=skia.ColorSetARGB(int(225 * al), 33, 29, 26)))
                     name(c, n, (bx[0] + bx[2]) / 2, Y0 + z1 * .34 if q < 2 else bx[3] - z1 * .1 if q in (2, 4, 6) else bx[3], k, sz, INK, al * o * u, 0, 'c', .92, 9, z1 / sz)
+                if (s.clip, n) in BEHIND: B = und[2:]; B and c.drawRect(skia.Rect.MakeLTRB(min(b[0] for b in B), min(b[1] for b in B) + 6, max(b[2] for b in B), H + 60), skia.Paint(AntiAlias=True, Color=skia.ColorSetARGB(int(255 * B[0][4]), 0, 0, 0), BlendMode=skia.BlendMode.kDstOut, MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 11.))); c.restore()      # (the caption's lines as one block: nothing of the name between them)
             for p, _, col, a, no in others:
                 X, Y = scr(p)
                 if no or np.hypot(X - scr(here)[0], Y - scr(here)[1]) < 1: continue
