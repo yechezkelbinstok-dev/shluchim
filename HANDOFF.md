@@ -5,12 +5,14 @@ Read this whole file before doing anything. It is kept short on purpose: only wh
 
 ## 0. Dec 19 (read first)
 
-## STATE Dec 28 2026, 23:10 UTC (the newest; it overrules what differs below)
+## STATE Dec 28 2026, 23:55 UTC (the newest; it overrules what differs below)
 
-- Test clip v7 is good (307): Parts 1 and 2 are done again the same way, ONE short stretch at a time, each sent before the next one is begun. First stretch (alter_rebbe 0 to 5400) turned down for views far too wide (308), done again close and sent as Part1_piece1_v2.mp4. **Wait for the owner's word on it, then the next stretch (frame 5400 on: Vilna, Horodok, setting out for Eretz Yisroel).**
-- **How the close views are set:** film.py SEE (clip: [(from, to, px a km, town, x, y)]): the town stands at x, y on the picture, at that size; camera.glide(see_=) puts these in place of the old views, and between two of them the zoom goes one way only. SEE has first views for 5665 to 5890 (Vilna) and 6190 to 6600 (Horodok) too, planned but not drawn.
+- Test clip v7 is good (307): Parts 1 and 2 are done again the same way, ONE short stretch at a time, each sent before the next one is begun. The first stretch (alter_rebbe 0 to 5400) is on its third version, Part1_piece1_v3.mp4 (notes 308 to 312). **Wait for the owner's word on it, then the next stretch (frame 5400 on: Vilna, Horodok, setting out for Eretz Yisroel).**
+- **How close (308, 309):** the view shows what the scene is about. All the way in only for a short ride; where nothing moves, stay at the view one has, with the land around in sight. Never in only to come out again seconds later. Judge it, do not push a note to its far end.
+- **film.py SEE** (clip: [(from, to, px a km, town, x, y)]) sets those views; camera.glide(see_=) uses them, and between two of them the zoom goes one way only. SEE has first views for 5665 to 5890 (Vilna) and 6190 to 6600 (Horodok), planned but not drawn.
+- **film.py REGION (311, 312):** White Russia, Volin, Podolye, Ukraine, Little Russia: brown, smaller than a country, one place each. Only alter_rebbe 0 to 6600 so far; to go on for the rest of the film, with the years each name fits. WHITE RUSSIA meets the caption at 6192 to 6588 in the planned Horodok view: to be mended there. The map says VOLIN (the Frierdiker Rebbe's and others' וואהלין); captions further on that say Volyn need the owner's yes to match.
+- **Sizes (310):** a town that mattered to chassidus in that year is 'chabad' (dark, a step bigger); a big kehilla without that is 'known' (dark, but ordinary size); the rest 'town'.
 - **Then the names:** plan/w1.json (towns) -> whole.py -> frames.py -> plan/st1.sh (putw.py, setland.py) -> edges.py must say 0 and 0 -> stills -> modal_map.py map, top -> spk.py -> join -> look at the finished video.
-- Towns new on the map: Amtchislav, Tolotchin, Smorgon, Novardok, Vilkomir (docs/TOWN_YEARS.md has the sources).
 
 ## STATE Dec 27 2026, 23:35 UTC (older)
 
