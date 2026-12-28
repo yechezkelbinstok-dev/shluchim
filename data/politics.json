@@ -272,6 +272,13 @@
      ]
     },
     {
+     "when": "2012-06-21",
+     "what": "Both sides ask the judge to rule at once. Chabad of Michigan shows a letter from the Vaad HaRabonim of the United States and Canada allowing it to go to court against Silberberg, the Torah Center and its board. The Torah Center shows one from the executive committee of the Central Committee of Chabad-Lubavitch Rabbis that it may not sue the board, which was never before the beis din: leave to go to court \"is only granted concerning his demands and arguments against Rabbi Silberberg exclusively\". The Torah Center also says the beis din never finished: of its three arbitrators, one passed away and one withdrew.",
+     "src": [
+      "djn2012"
+     ]
+    },
+    {
      "when": "2012-08-15",
      "what": "Judge Rae Lee Chabot dismissed the suit. Chabad.info's headline: \"USA Shluchim Breathe a Sigh of Relief\".",
      "src": [
@@ -331,6 +338,12 @@
      "by": "ChabadInfo",
      "date": "2016-05-23",
      "url": "https://chabadinfo.com/news/u-s-supreme-court-declines-appeal/"
+    },
+    "djn2012": {
+     "title": "Each side seeks to end the dispute with an early victory",
+     "by": "David Sachs, Detroit Jewish News (Bentley Historical Library archive)",
+     "date": "2012-06-21",
+     "url": "https://digital.bentley.umich.edu/djnews/djn.2012.06.21.001/20"
     }
    },
    "confidence": "high",
@@ -6430,6 +6443,157 @@
    "related": [],
    "about": "Bentzion Pil, from a Lubavitch family, worked alongside the Bay Area shluchim for years but was never a shliach. In 5756, while the Wall Street Journal was looking into his car-donation charity, he renamed his San Francisco day school for the Rebbe. Cunin wrote him that he has \"nothing to do with Chabad Lubavitch\" and \"nothing to do with the Rebbe\", sent the letter to Chabad offices across the country, and had lawyers look at suing; Langer said bringing the Rebbe into it was the last straw. Pil kept the name, said the Rebbe belongs to all Jews, and went on as a mushroom with the Schneerson Center.",
    "about_he": "הרב בן ציון פיל, ממשפחה של חסידי חב״ד, עבד שנים לצד השלוחים באזור המפרץ אבל מעולם לא היה שליח. בתשנ״ו, כשהוול סטריט ג׳ורנל חקר את ארגון הצדקה שלו לתרומת מכוניות, קרא לבית הספר שלו בסן פרנסיסקו על שם הרבי. הרב קונין כתב לו שאין לו שום קשר לחב״ד ושום קשר לרבי, שלח את המכתב למשרדי חב״ד ברחבי ארצות הברית, ועורכי דין בדקו תביעה; הרב לנגר אמר שהכנסת הרבי לעניין הייתה הקש ששבר את גב הגמל. פיל השאיר את השם, אמר שהרבי שייך לכל היהודים, והמשיך כפטרייה במרכז שניאורסון."
+  },
+  {
+   "id": "kazakhstan",
+   "title": "Berel Lazar against Yeshaya Cohen over Kazakhstan",
+   "title_he": "הרב בערל לאזאר נגד הרב ישעיה כהן על קזחסטן",
+   "kinds": [
+    "head-v-shliach",
+    "ouster"
+   ],
+   "where": [
+    {
+     "place": "Almaty, Kazakhstan",
+     "country": "KZ",
+     "lat": 43.2629,
+     "lon": 76.90038
+    }
+   ],
+   "start": "1994",
+   "end": "2020-10",
+   "sides": [
+    {
+     "who": [
+      "Rabbi Berel Lazar"
+     ],
+     "role": "Head shliach of Russia and the former Soviet Union",
+     "with": []
+    },
+    {
+     "who": [
+      "Rabbi Yeshaya Cohen"
+     ],
+     "role": "Chief rabbi of Kazakhstan since 5754; not a recognized shliach for about twenty years, then put back as head shliach",
+     "with": []
+    }
+   ],
+   "others": [
+    "David Rogatsky of Crown Heights, who pushed both sides for four years",
+    "Rabbi Moshe Kotlarsky of Merkos, on the call that sealed the deal"
+   ],
+   "story": [
+    {
+     "when": "1994-04",
+     "what": "Yeshaya and Chana Cohen come to Almaty, where the one shul is open two hours a week. He becomes chief rabbi of Kazakhstan and puts shluchim in its other cities.",
+     "src": [
+      "col-kinus",
+      "cp-cohen"
+     ]
+    },
+    {
+     "when": "2000",
+     "what": "Around this time Cohen and Lazar fall out, and Cohen stops being a recognized shliach. For about twenty years he and the shluchim under him aren't in the Chabad.org, Lubavitch.com or FJC directories and don't come to the Kinus Hashluchim, while he goes on running eight Chabad houses in Kazakhstan.",
+     "src": [
+      "col-deal",
+      "col-rogatsky",
+      "col-kinus"
+     ]
+    },
+    {
+     "when": "2016",
+     "what": "David Rogatsky of Crown Heights, at Reb Levik's ohel in Almaty with a group from Bais Shmuel, hears about the fight and starts pushing both sides to make peace. He keeps at it for four years.",
+     "src": [
+      "col-rogatsky"
+     ]
+    },
+    {
+     "when": "2020-04-26",
+     "what": "At a Zoom farbrengen calling for achdus among shluchim, Lazar promises that \"the issue will be resolved\" with Cohen within 24 hours.",
+     "src": [
+      "col-zoom"
+     ]
+    },
+    {
+     "when": "2020-10-29",
+     "what": "The deal: Cohen accepts Lazar's authority as head shliach of the former Soviet Union, and is put back as head shliach of Kazakhstan and head of its Chabad institutions. ChabadInfo calls it peace \"after many years of disputes\".",
+     "src": [
+      "col-deal",
+      "ci630529",
+      "cinfo-2020"
+     ]
+    },
+    {
+     "when": "2020-11-10",
+     "what": "Lazar joins a Zoom call with Cohen and the shluchim in Kazakhstan. Ten Kazakh shluchim come to the Kinus Hashluchim for the first time in years, and Merkos says their names are going into the directory.",
+     "src": [
+      "col-kinus",
+      "col-rogatsky"
+     ]
+    },
+    {
+     "when": "2021-07-29",
+     "what": "The kinus of the shluchim in the former Soviet Union is held in Almaty, with Cohen as host. Lazar opens it at Reb Levik's ohel with Moshe Kotlarsky.",
+     "src": [
+      "chi741252"
+     ]
+    }
+   ],
+   "src": {
+    "col-deal": {
+     "title": "Achdus Deal Reached Between Chief Rabbis of Russia & Kazakhstan",
+     "by": "COLlive",
+     "date": "2020-10-29",
+     "url": "https://collive.com/achdus-deal-reached-between-chief-rabbis-of-russia-kazakhstan/"
+    },
+    "col-rogatsky": {
+     "title": "A Crown Heights Resident Pushed For Achdus in Kazakhstan",
+     "by": "COLlive",
+     "date": "2020-10-31",
+     "url": "https://collive.com/a-crown-heights-resident-pushed-for-achdus-in-kazakhstan/"
+    },
+    "col-kinus": {
+     "title": "Rabbi Lazar Joins Kazakhstan’s Shluchim Meeting",
+     "by": "COLlive",
+     "date": "2020-11-10",
+     "url": "https://collive.com/rabbi-lazar-joins-kazakhstans-shluchim-meeting/"
+    },
+    "col-zoom": {
+     "title": "Achdus Efforts Advance in Boston, Mexico and Netanya",
+     "by": "COLlive",
+     "date": "2020-04-27",
+     "url": "https://collive.com/achdus-efforts-advance-in-boston-mexico-and-netanya/"
+    },
+    "ci630529": {
+     "title": "והאמת והשלום: אחדות בין השלוחים ברוסיה וקזחסטאן",
+     "by": "Chabad.info",
+     "date": "2020-10-29",
+     "url": "https://chabad.info/news/630529/"
+    },
+    "cinfo-2020": {
+     "title": "Breaking: Achdus Acheived Between Russia and Kazakhstan Shluchim",
+     "by": "ChabadInfo",
+     "date": "2020-10-29",
+     "url": "https://chabadinfo.com/exclusive/breaking-achdus-acheived-between-russia-and-kazakhstan-shluchim/"
+    },
+    "chi741252": {
+     "title": "Hundreds of Chabad Shluchim to the Former Soviet Union Gather in Kazakhstan",
+     "by": "CrownHeights.info",
+     "date": "2021-08-03",
+     "url": "https://crownheights.info/chabad-news/741252/hundreds-of-chabad-shluchim-to-the-former-soviet-union-gather-in-kazakhstan/"
+    },
+    "cp-cohen": {
+     "title": "ישעיה אלעזר כהן",
+     "by": "Chabadpedia (copy of Dec 24, 2026)",
+     "date": "",
+     "url": ""
+    }
+   },
+   "confidence": "medium",
+   "open": "What the fight was about isn't in any report found: they say only \"many years of disputes\" and \"2 decades of disconnect\". When exactly Cohen stopped being recognized isn't given; 5760 is worked back from the twenty years.",
+   "related": [],
+   "about": "Yeshaya Cohen came to Almaty in 5754 and built Chabad in Kazakhstan. After he fell out with Berel Lazar, head shliach of the former Soviet Union, he was off shlichus for about twenty years: he and his shluchim weren't in the directory or at the Kinus Hashluchim, and he went on as a mushroom with eight Chabad houses. In Cheshvan 5781, after a Crown Heights businessman had pushed both of them for four years, they made a deal: Cohen would accept Lazar's authority and go back to being head shliach of Kazakhstan. The next summer the shluchim of the former Soviet Union held their kinus in Almaty.",
+   "about_he": "הרב ישעיה כהן הגיע לאלמא אטא בתשנ״ד ובנה את חב״ד בקזחסטן. אחרי שהסתכסך עם הרב בערל לאזאר, השליח הראשי בברית המועצות לשעבר, הוא היה מחוץ לשליחות כעשרים שנה: הוא ושלוחיו לא הופיעו ברשימת בתי חב״ד ולא באו לכינוס השלוחים, והוא המשיך כפטרייה עם שמונה בתי חב״ד. בחשון תשפ״א, אחרי שאיש עסקים מקראון הייטס לחץ על שניהם ארבע שנים, הם הגיעו להסכם: כהן יקבל את סמכותו של לאזאר ויחזור להיות השליח הראשי בקזחסטן. בקיץ שאחרי כך נערך כינוס שלוחי ברית המועצות לשעבר באלמא אטא."
   }
  ],
  "people": [
@@ -6812,6 +6976,12 @@
    "centers": [
     "extra-us-sf-schneerson-center"
    ]
+  },
+  {
+   "name": "Rabbi Yeshaya Cohen",
+   "heads": [
+    "kazakhstan"
+   ]
   }
  ],
  "names_he": {
@@ -7030,6 +7200,7 @@
   "Rabbi Levi Yitzchok Schapiro": "הרב לוי יצחק שפירא",
   "Rabbi Bentzion Pil": "הרב בן ציון פיל",
   "Rabbi Yosef Langer": "הרב יוסף לנגר",
-  "Rabbi Ahron Hecht": "הרב אהרן העכט"
+  "Rabbi Ahron Hecht": "הרב אהרן העכט",
+  "Rabbi Yeshaya Cohen": "הרב ישעיה אלעזר כהן"
  }
 }
