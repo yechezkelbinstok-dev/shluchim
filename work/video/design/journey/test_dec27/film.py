@@ -96,14 +96,15 @@ POLITICAL = {'paris': (2950, 3390)}                                    # Part 2'
 FRONTS = {'alter_rebbe': ['1812'], 'rashab': ['1915'], 'poland': ['1939'], 'france': ['1940']}
 OPEN = {'france': ('1940-03-20', '1940-05-01')}                        # the picture alone crosses the ocean, from him to the Rebbe: nothing to look at there, so quicker
 # (the camera, note 293. HOLD: clip, [(from, to, frame)]: it stands from the one to the other as the view at that frame stands, where it used to go in for a second or two and out again. SKIP: views, by their first frame in room.json, at which it does not stop on its way)
-HOLD = {'alter_rebbe': [(3894, 6069, 4112), (7036, 8081, 7836), (8704, 10086, 9655), (15018, 15178, 11655), (15598, 16838, 16478)], 'tzemach_tzedek': [(2012, 3445, 2505), (3914, 5189, 4514)], 'rashab': [(4215, 9447, 8013)], 'frierdiker_rebbe': [(4804, 6757, 5005)]}
-STRAIGHT = {'alter_rebbe': [14757, 15477, 17169], 'tzemach_tzedek': [3710]}      # (the rides to and from Peterburg)
+HOLD = {'alter_rebbe': [(3743, 5918, 3961), (6885, 7930, 7685), (8553, 9934, 9503), (14866, 15026, 11503), (15446, 16686, 16326)], 'tzemach_tzedek': [(2012, 3445, 2505), (3914, 5189, 4514)], 'rashab': [(4215, 9447, 8013)], 'frierdiker_rebbe': [(4804, 6757, 5005)]}
+STRAIGHT = {'alter_rebbe': [14605, 15325, 17017], 'tzemach_tzedek': [3710]}      # (the rides to and from Peterburg)
 LEAST = {'tzemach_tzedek': [(1562, 1.9, 1415, 1795)]}      # (Lubavitch to Peterburg 1843: no farther out than this, so that RUSSIAN EMPIRE has gone out at the bottom before it comes in at the top)
 REST = {'alter_rebbe': [400]}                 # (the Alter Rebbe is born: the camera sets out for Liozna as the caption comes, and comes to rest there long and softly; notes 295, 297)
-TRIP = {'alter_rebbe': [(12300, 12240, 12375, 1.12, 0, -84)]}      # (to Peterburg, 1798)
+TRIP = {'alter_rebbe': [(12148, 12088, 12223, 1.12, 0, -84)]}      # (to Peterburg, 1798)
 INTO = {'rr1930': [(8060, 8724)]}           # (over the ocean to New York, 1929)
+QUICK = {'alter_rebbe': [(600, 868, .45)]}   # (from, to: the clip's own frames, how long they last): from his birth to nine years old
 THRU = {'rr1930': [(6873, 0.6), (7483, 0.6)]}     # (through Europe to the ship)
-SKIP = {'alter_rebbe': [12275, 14778, 15518, 17169], 'mitteler_rebbe': [3556], 'tzemach_tzedek': [228, 1507, 3659], 'paris': [552], 'rr1930': [7402]}
+SKIP = {'alter_rebbe': [12123, 14626, 15366, 17017], 'mitteler_rebbe': [3556], 'tzemach_tzedek': [228, 1507, 3659], 'paris': [552], 'rr1930': [7402]}
 ENDS = {'The Alter Rebbe is born': 606}      # (a caption that ends sooner, by hand, frame of its clip: Mezhibuzh went by through its letters)
 HAND = {'alter_rebbe': [('The Alter Rebbe is born', 0, -50)], 'frierdiker_rebbe': [('The Rebbe marries', -300, -112)], 'tzemach_tzedek': [('The government calls', 0, -60), ('For the three months of the asifa', 0, 130), ('The Rebbe Maharash is born', -62, 0), ('The Rebbe Rashab is born', -62, 0)], 'maharash': [('The Rebbe Rashab marries', -62, 0)], 'rashab': [('The Frierdiker Rebbe marries', -62, 0)]}      # (by hand, px on the picture: in the view that has this caption all moves so much; Warsaw and POLAND come out from under the caption of the wedding, Mezhibuzh from under the first caption of all, and Lubavitch, which he leaves for Peterburg, from that of 1843, under which POLAND went off and came back; and Minsk out from under the long caption on Tomchei Tmimim, in the view of Lubavitch from 1829 to 1897; and Peterburg in 1843 lower, so that RUSSIAN EMPIRE has room above and beside it and does not hang on the picture's edge; and the views of 1928 further east, with Warsaw in the middle, so that more of the Soviet Union is in the picture and its name need not stand on the border)
 PARTS = 'alter_rebbe mitteler_rebbe tzemach_tzedek maharash rashab frierdiker_rebbe rr1930 poland france chicago paris'.split()   # the pieces in order
@@ -260,6 +261,7 @@ class Film:
         for g, h in zip(G_, G_[1:]):                                   # (a stay of months or years that went by in a second or two: he is seen to stay, and the line of the way there goes before he sets out again; note 169)
             i = np.nonzero(np.abs(s.dist - g['d1']) < .3)[0]
             if len(i) > 2 and (s.date[i[-1]] - s.date[i[0]]) / 86400000 >= s.AWAY and dt[i[0]:i[-1]].sum() < 190: dt[i[0]:i[-1]] *= 190 / max(1, dt[i[0]:i[-1]].sum())
+        for a, b, k in QUICK.get(s.clip, ()): f = np.arange(len(dt)); w = np.clip(np.minimum((f - a) / 25., (b - f) / 25.), 0, 1); dt = dt * k ** (w * w * (3 - 2 * w))      # (years in which nothing is told go by quicker)
         s.stretch = dt; T = np.r_[0, np.cumsum(dt)]; idx = np.arange(n, dtype=float)
         for i, w in sorted(halt, reverse=True): T = np.r_[T[:i + 1], T[i:] + w]; idx = np.r_[idx[:i + 1], idx[i:]]
         m = int(round(T[-1])) + 1; x = np.linspace(0, T[-1], m); f = np.interp(x, T, idx); fc = f

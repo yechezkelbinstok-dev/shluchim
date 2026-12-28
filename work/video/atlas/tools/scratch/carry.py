@@ -5,12 +5,14 @@ def up(v):                                                                # (a p
     v = np.maximum.accumulate(np.asarray(v, float)); o = v.copy(); e = np.r_[0, np.nonzero(np.diff(v) > 1e-9)[0] + 1, len(v)]
     for a, b in zip(e[:-1], e[1:]): o[a:b] += .4 * np.arange(b - a) / max(1, b - a) * (min(1, (v[b] - v[a]) if b < len(v) else 1))
     return o
-for c in sum(P, []): a, b = np.load(f'{A}/{c}.npy'), np.load(f'{B}/{c}.npy'); G[c] = up(a), up(b), len(a), len(b)
+LEN = {c: v['n'] for p in (1, 2) for c, v in json.load(open(f'names_plan/part{p}.json'))['clips'].items()}      # (a clip without files: its timing is the same)
+for c in sum(P, []): a, b = (np.load(f'{D}/{c}.npy') if os.path.exists(f'{B}/{c}.npy') else np.arange(LEN[c], dtype=float) for D in (A, B)); G[c] = up(a), up(b), len(a), len(b)
 def to(c, f): a, b, n, m = G[c]; f = np.asarray(f, float); o = np.where(f <= 0, f, np.where(f >= n - 1, f - n + m, np.interp(np.interp(f, np.arange(n), a), b, np.arange(m)))); return o
 I = lambda c, f: int(round(float(to(c, f))))
 R = json.load(open('room.json')); json.dump({c: [[I(c, r[0]), I(c, r[1]), *r[2:]] for r in v] if c in G else v for c, v in R.items()}, open('room.json', 'w'))
-t = open('film.py').read(); ns = {}
-for n, g in (('HOLD', lambda c, q: tuple(I(c, v) for v in q)), ('STRAIGHT', I), ('SKIP', I), ('THRU', lambda c, q: (I(c, q[0]), q[1])), ('LEAST', lambda c, q: (I(c, q[0]), q[1], I(c, q[2]), I(c, q[3])))):
+t = open('film.py').read()
+for n, g in (('HOLD', lambda c, q: tuple(I(c, v) for v in q)), ('STRAIGHT', I), ('SKIP', I), ('THRU', lambda c, q: (I(c, q[0]), q[1])), ('LEAST', lambda c, q: (I(c, q[0]), q[1], I(c, q[2]), I(c, q[3]))), ('REST', I), ('TRIP', lambda c, q: (I(c, q[0]), I(c, q[1]), I(c, q[2]), *q[3:])), ('INTO', lambda c, q: (I(c, q[0]), I(c, q[1])))):
+    if not re.search(rf'(?m)^{n} = ', t): continue
     m = re.search(rf'(?m)^{n} = (\{{.*?\}})(?=\s*(#|$))', t); d = eval(m.group(1)); t = t[:m.start(1)] + repr({c: [g(c, q) for q in v] for c, v in d.items()}) + t[m.end(1):]
 open('film.py', 'w').write(t)
 for p, C in ((1, P[0]), (2, P[1])):
