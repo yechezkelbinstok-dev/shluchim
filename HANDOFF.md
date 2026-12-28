@@ -6611,3 +6611,21 @@ not think before you wrote these paragraphs". So:
 - Detroit now says what the owner said ("Avtzon was the first shliach to Detroit and shemtov came and" pushed him
   aside), plainly.
 - `beis-din-ehk` taken off (no year, no names on either side); it is in data/notes/politics-dropped.json.
+
+## More politics: four new fights (Dec 28, 2026)
+
+Owner: "More research please", then "You do have to realize that chabadpedia is likely biased towards the
+mishichistim yeah?" It is: the local copy writes "הרבי מלך המשיח" about 600 times, "כ״ק אדמו״ר מלך המשיח" about 60, and
+151 articles have "שליט״א מלך המשיח". Chabad.info leans the same way; COL leans the other. Rule from now on: in any fight
+between the camps, Chabadpedia and Chabad.info are one side's telling. They never stand alone, the card paragraph keeps
+only what both sides agree on, and a story line that rests on them says whose telling it is.
+- `crown-heights-shomrim`: the 5759 Shomrim/Shmira split, the 5768 fight at 749 and the 5770 trial (Shaer's "A Shtetl
+  Divided" on CrownHeights.info, COLlive). On the Crown Heights card under "The Crown Heights Shomrim" (people entry
+  "The Shomrim", heads crown-heights).
+- `westborough`: Fogelman dismissed Michoel Green in Shevat 5781; Green kept his shul (Boston Globe, Times of Israel/JTA,
+  Green's Substack). On the Central Massachusetts card (Fogelman) and on Green's closed shul `extra-us-westborough`.
+- `beis-din-ehk` is back with names: Yeroslavsky's son in 5782 (Behadrei Haredim), Gluckowsky's six new members in Iyar
+  5784 and the three city rabbis' letters (Chabadpedia, Chabad.info editorial, both messianist-leaning, so the meeting
+  line says so), and COL's report that the whole beis din then backed it. Taken out of politics-dropped.json.
+- `givat-mordechai`: the gabbai against the shliach Rabbi Yaakov Slonim, 5770-5772 (Arutz 7, Srugim). Page only.
+- Still to do: `panasim` rests on Chabadpedia alone and is a fight between the camps; it needs the other side's telling.

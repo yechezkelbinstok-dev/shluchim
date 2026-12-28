@@ -711,6 +711,100 @@
    "about_he": "אחרי הפיגוע בבית חב״ד בפוואי, המייסד, הרב ישראל גולדשטיין, הודה בהונאה. הרב יונה פרדקין, השליח הראשי של סן דייגו, הורה לבנו מענדל, שניהל אז את המקום, להתפטר. מענדל סירב, ופרדקין העיף אותו: בלי השם חב״ד על הבניין, ובלי לקרוא לעצמו שליח. אחר כך פתח פרדקין בית חב״ד חדש בסביבה."
   },
   {
+   "id": "westborough",
+   "title": "Mendel Fogelman and Michoel Green in Westborough",
+   "title_he": "הרב מענדל פוגלמן והרב מיכאל גרין בווסטבורו",
+   "kinds": [
+    "ouster",
+    "head-v-shliach",
+    "breakaway"
+   ],
+   "where": [
+    {
+     "place": "Westborough, Massachusetts",
+     "country": "US",
+     "lat": 42.2675,
+     "lon": -71.6119
+    }
+   ],
+   "start": "2021-01",
+   "end": "",
+   "sides": [
+    {
+     "who": [
+      "Rabbi Mendel Fogelman"
+     ],
+     "role": "Head shliach of Central Massachusetts",
+     "with": []
+    },
+    {
+     "who": [
+      "Rabbi Michoel Green"
+     ],
+     "role": "Ran the Chabad house in Westborough for almost twenty years",
+     "with": []
+    }
+   ],
+   "others": [],
+   "story": [
+    {
+     "when": "2020",
+     "what": "All through Covid, Green posted against the lockdowns and the mask rules.",
+     "src": [
+      "toi",
+      "globe"
+     ]
+    },
+    {
+     "when": "2021-01",
+     "what": "He told his followers not to take the vaccine. Fogelman, who had warned him several times, dismissed him. Chabad took the Westborough shul off its list of Chabad houses.",
+     "src": [
+      "toi",
+      "globe"
+     ]
+    },
+    {
+     "when": "2021-02",
+     "what": "Green answered that Chabad had no say over his shul, which is its own nonprofit and never took Chabad money, and that the shul would go on.",
+     "src": [
+      "globe"
+     ]
+    },
+    {
+     "when": "2025-01",
+     "what": "Green wrote \"Taking Back Chabad\": the leaders of the big Chabad institutions were compromised and had to be replaced.",
+     "src": [
+      "green"
+     ]
+    }
+   ],
+   "src": {
+    "globe": {
+     "title": "Anti-vaccine rabbi from Mass. dismissed by Jewish organization",
+     "by": "The Boston Globe",
+     "date": "2021-02-05",
+     "url": "https://www.bostonglobe.com/2021/02/05/nation/anti-vaccine-rabbi-mass-dismissed-by-jewish-organization/"
+    },
+    "toi": {
+     "title": "Anti-vaxxer rabbi fired by Chabad over social media posts",
+     "by": "Shira Hanau (JTA), in The Times of Israel",
+     "date": "2021-02-03",
+     "url": "https://www.timesofisrael.com/anti-vaxxer-rabbi-fired-by-chabad-over-social-media-posts/"
+    },
+    "green": {
+     "title": "Taking Back Chabad",
+     "by": "Michoel Green, on his Substack",
+     "date": "2025-01-28",
+     "url": "https://westbororabbi.substack.com/p/taking-back-chabad"
+    }
+   },
+   "confidence": "high",
+   "open": "",
+   "related": [],
+   "about": "Michoel Green ran the Chabad house in Westborough, under Mendel Fogelman's Chabad of Central Massachusetts, for almost twenty years. During Covid he posted against masks and lockdowns, and then told people not to take the vaccine. Fogelman had warned him several times, and in Shevat 5781 he dismissed him, saying some of what Green said was reckless and dangerous. Chabad took the shul off its list of Chabad houses. Green said they had no say over his shul, which was its own nonprofit and never took Chabad money, and he kept it going. In 5785 he wrote that the leaders of the big Chabad institutions were compromised and had to be replaced.",
+   "about_he": "הרב מיכאל גרין ניהל את בית חב״ד בווסטבורו, תחת חב״ד מרכז מסצ׳וסטס של הרב מענדל פוגלמן, כמעט עשרים שנה. בזמן הקורונה כתב נגד המסכות והסגרים, ואחר כך אמר לאנשים לא להתחסן. פוגלמן הזהיר אותו כמה פעמים, ובשבט תשפ״א פיטר אותו, ואמר שחלק מדבריו היו פזיזים ומסוכנים. חב״ד הוריד את בית הכנסת מרשימת בתי חב״ד. גרין אמר שאין להם סמכות על בית הכנסת שלו, שהוא עמותה עצמאית שמעולם לא קיבלה כסף מחב״ד, והמשיך לנהל אותו. בתשפ״ה כתב שצריך להחליף את ההנהגה של מוסדות חב״ד הגדולים."
+  },
+  {
    "id": "menorah",
    "title": "Butman and Hecht over the world's largest menorah",
    "title_he": "הרב בוטמן והרב העכט על ״החנוכייה הגדולה בעולם״",
@@ -1214,6 +1308,206 @@
    "about_he": "כשהרב יוסף בראון נבחר לבית הדין של קראון הייטס, בית הדין התפלג. בראון והרב יעקב שוויי היו בצד אחד, והצד שלהם רצה שליטה על הכשרות של השכונה, CHK, ועל הכסף שלה. הרב אברהם אזדאבא היה בצד השני ונשאר עם CHK. בית משפט אישר את בחירת בראון אבל השאיר את CHK אצל אזדאבא. בתשע״ט חתמו שלושת הרבנים על הסכם, ובית הדין חזר להיות אחד."
   },
   {
+   "id": "beis-din-ehk",
+   "title": "Gluckowsky and the city rabbis over the seats on Beis Din Rabbonei Chabad",
+   "title_he": "הרב גלוכובסקי ורבני הערים על המקומות בבית דין רבני חב״ד",
+   "kinds": [
+    "succession",
+    "faction"
+   ],
+   "where": [
+    {
+     "place": "Israel",
+     "country": "IL",
+     "lat": null,
+     "lon": null
+    }
+   ],
+   "start": "2022-09",
+   "end": "2024-07",
+   "sides": [
+    {
+     "who": [
+      "Rabbi Mendel Gluckowsky",
+      "Rabbi Yitzchak Yehuda Yeroslavsky",
+      "Rabbi Avraham Michael Halperin",
+      "Rabbi Yisrael Yosef Hendel"
+     ],
+     "role": "Voted the six new members in",
+     "with": []
+    },
+    {
+     "who": [
+      "Rabbi Moshe Havlin",
+      "Rabbi Yochanan Gurary",
+      "Rabbi Yosef Hecht"
+     ],
+     "role": "The city rabbis on the beis din; said the vote was not valid",
+     "with": []
+    }
+   ],
+   "others": [],
+   "story": [
+    {
+     "when": "2022-09",
+     "what": "Rabbi Yitzchak Yehuda Yeroslavsky, the secretary of the beis din, gave Rabbi Moshe Havlin a letter naming his son Zalman, rav of the Chabad community in Elad, to take his place. That week the other dayanim wrote on the beis din's letterhead that the appointment was void.",
+     "src": [
+      "bhol"
+     ]
+    },
+    {
+     "when": "2024-06",
+     "what": "At a meeting called by Rabbi Mendel Gluckowsky, the four members there, Gluckowsky, Yeroslavsky, Rabbi Avraham Michael Halperin and Rabbi Yisrael Yosef Hendel, added six: Rabbi Meir Ashkenazi of Kfar Chabad, Rabbi Mordechai Bistritzky, Rabbi Yosef Yitzchak Volosov, Rabbi Zalman Yeroslavsky, Rabbi Yaakov Mendelson and Rabbi Chaim Kizhner. The other three were against it.",
+     "src": [
+      "cp-bdehk",
+      "cpinfo"
+     ]
+    },
+    {
+     "when": "2024-06",
+     "what": "Chabad.info, which leans messianist and wanted a messianist rabbi added, wrote that new members were not on the agenda, that Havlin and Rabbi Yochanan Gurary asked to take it off and walked out after Gluckowsky scolded them, and that Rabbi Yosef Hecht was not there.",
+     "src": [
+      "cpinfo"
+     ]
+    },
+    {
+     "when": "2024-06",
+     "what": "Havlin, Gurary and Hecht sent two letters on the same letterhead: the vote broke the beis din's rules, Yeroslavsky could not vote on his own son so there was no majority, and it was a grab. If the others would not meet again, they would take over running the beis din.",
+     "src": [
+      "cp-bdehk",
+      "cpinfo"
+     ]
+    },
+    {
+     "when": "2024-07",
+     "what": "COL reported that the whole beis din now backed the six and, together, added three more: Rabbi Yaakov Shvika, Rabbi Shlomo Chaim Diskin and Rabbi Yeshaya Hertzel.",
+     "src": [
+      "col",
+      "cp-bdehk"
+     ]
+    }
+   ],
+   "src": {
+    "bhol": {
+     "title": "דרמה בחב\"ד: המינוי של בן הרב ירוסלבסקי נבלם",
+     "by": "Behadrei Haredim",
+     "date": "2022-09-05",
+     "url": "https://www.bhol.co.il/news/1436354"
+    },
+    "cpinfo": {
+     "title": "מי אמר בג\"צ ולא קיבל?",
+     "by": "Chabad.info (editorial)",
+     "date": "2024-06-04",
+     "url": "https://chabad.info/news/1093246/"
+    },
+    "col": {
+     "title": "בית דין רבני חב\"ד בארץ הקודש ממשיך להתרחב",
+     "by": "COL",
+     "date": "2024-07-04",
+     "url": "https://col.org.il/news/163465"
+    },
+    "cp-bdehk": {
+     "title": "בית דין רבני חב\"ד בארץ הקודש",
+     "by": "Chabadpedia (copy of Dec 24, 2026)",
+     "date": "",
+     "url": ""
+    }
+   },
+   "confidence": "medium",
+   "open": "How the meeting went is told by Chabad.info and Chabadpedia, both on the messianist side; Gluckowsky's side has not been read.",
+   "related": [],
+   "about": "Beis Din Rabbonei Chabad is the top Chabad body in Eretz Yisroel. In 5782 its secretary, Rabbi Yitzchak Yehuda Yeroslavsky, wrote a letter naming his son Zalman to take his place, and Rabbi Moshe Havlin of Kiryat Gat pushed it. The other dayanim wrote on the beis din's letterhead that the appointment was void, since Chabad does not name successors. In Iyar 5784, at a meeting called by Rabbi Mendel Gluckowsky, four members voted in six new ones, Zalman Yeroslavsky among them, while the other three were against it. Havlin, Rabbi Yochanan Gurary and Rabbi Yosef Hecht wrote that it was a grab and not valid, since a father can't vote his own son in. A month later the whole beis din backed the six and added three more.",
+   "about_he": "בית דין רבני חב״ד הוא הגוף העליון של חב״ד בארץ הקודש. בתשפ״ב כתב מזכיר בית הדין, הרב יצחק יהודה ירוסלבסקי, מכתב שבו מינה את בנו הרב זלמן לממלא מקומו, והרב משה הבלין מקריית גת קידם את המינוי. שאר הדיינים כתבו על נייר המכתבים של בית הדין שהמינוי בטל ומבוטל, כי בחב״ד לא ממנים ממשיכים. באייר תשפ״ד, באסיפה שכינס הרב מנחם מענדל גלוכובסקי, הצביעו ארבעה חברים על צירוף שישה חדשים, ובהם זלמן ירוסלבסקי, ושלושת האחרים התנגדו. הבלין, הרב יוחנן גוראריה והרב יוסף הכט כתבו שזה מחטף ושההחלטה בטלה, כי אב לא יכול להצביע על מינוי בנו. כעבור חודש בירך כל בית הדין על הששה והוסיף עוד שלושה."
+  },
+  {
+   "id": "givat-mordechai",
+   "title": "The gabbai and the shliach in Giv'at Mordechai",
+   "title_he": "הגבאי והשליח בגבעת מרדכי",
+   "kinds": [
+    "property",
+    "beis-din",
+    "community"
+   ],
+   "where": [
+    {
+     "place": "Giv'at Mordechai, Jerusalem",
+     "country": "IL",
+     "lat": 31.762,
+     "lon": 35.197
+    }
+   ],
+   "start": "2010",
+   "end": "",
+   "sides": [
+    {
+     "who": [
+      "Rabbi Yaakov Slonim"
+     ],
+     "role": "The shliach in Giv'at Mordechai",
+     "with": [
+      "dozens of the people who daven there"
+     ]
+    },
+    {
+     "who": [
+      "the gabbai"
+     ],
+     "role": "One of the founders of the amuta that runs the shul",
+     "with": [
+      "his friends in the neighborhood"
+     ]
+    }
+   ],
+   "others": [
+    "Rabbi Isser Klonsky and Rabbi Yosef Sharabi, the neighborhood rabbis"
+   ],
+   "story": [
+    {
+     "when": "2011",
+     "what": "Dozens of the people who daven at the shul took the gabbai to Beis Din Rabbonei Chabad, saying he was holding the shul back and getting in the shliach's way.",
+     "src": [
+      "inn"
+     ]
+    },
+    {
+     "when": "2011-12",
+     "what": "After a shouting match at Shabbos davening, the gabbai's friends asked the neighborhood rabbis to close the shul. The rabbis put up notices in the neighborhood's shuls telling people to keep away from it.",
+     "src": [
+      "inn",
+      "srugim"
+     ]
+    },
+    {
+     "when": "2012-01",
+     "what": "People who did not usually daven there came to the shul's shiurim and farbrengens in protest. Klonsky said they had never meant to close it. Slonim's amuta hired lawyers to enforce the ruling the beis din was about to give.",
+     "src": [
+      "inn"
+     ]
+    }
+   ],
+   "src": {
+    "inn": {
+     "title": "רבני גבעת מרדכי: אין כוונה לפגוע בחב\"ד",
+     "by": "Arutz 7 (Hezki Baruch)",
+     "date": "2012-01-06",
+     "url": "https://www.inn.co.il/news/231415"
+    },
+    "srugim": {
+     "title": "רבני שכונת גבעת מרדכי: לא להכנס לבית הכנסת של חב\"ד",
+     "by": "Srugim",
+     "date": "",
+     "url": "https://www.srugim.co.il/26828-רבני-שכונת-גבעת-מרדכי-לא-להכנס-לבית-הכנ"
+    }
+   },
+   "confidence": "medium",
+   "open": "How the beis din ruled, and the gabbai's name, are not yet found.",
+   "related": [
+    "beis-din-ehk"
+   ],
+   "about": "For about two years there was a fight over who runs the Chabad shul in Giv'at Mordechai in Yerushalayim. The gabbai, one of the men who set up the amuta that runs it, and the shliach, Rabbi Yaakov Slonim, argued over how the shul is run, sometimes with shouting and threats. Dozens of the people who daven there took it to Beis Din Rabbonei Chabad, saying the gabbai was holding the shul back and getting in Slonim's way. In 5772, after a shouting match at Shabbos davening, the gabbai's friends got the two neighborhood rabbis to put up notices telling people to stay away from the shul. People who did not usually daven there came to it in protest, and the rabbis said they had never meant to close it. Slonim's amuta hired lawyers to enforce the ruling the beis din was about to give.",
+   "about_he": "כשנתיים התנהל ריב על השליטה בבית הכנסת של חב״ד בגבעת מרדכי בירושלים. הגבאי, אחד ממקימי העמותה שמפעילה את המקום, והשליח, הרב יעקב סלונים, רבו על ניהול בית הכנסת, לפעמים בצעקות ובאיומים. עשרות מתפללים פנו לבית דין רבני חב״ד, בטענה שהגבאי מעכב את התפתחות המקום ומצר את צעדי השליח. בתשע״ב, אחרי ויכוח קולני בתפילת שבת, ביקשו מקורבי הגבאי מרבני השכונה לסגור את בית הכנסת, והרבנים תלו מודעות שקראו לא להיכנס אליו. תושבים שלא התפללו שם בדרך כלל באו לבית הכנסת במחאה, והרבנים אמרו שלא התכוונו לסגור אותו. העמותה של הרב סלונים שכרה עורכי דין כדי לאכוף את פסק בית הדין שעמד לצאת."
+  },
+  {
    "id": "moshiach",
    "title": "The two camps over proclaiming Moshiach",
    "title_he": "שני המחנות בשאלת ההכרזה על משיח",
@@ -1316,6 +1610,98 @@
    ],
    "about": "Lubavitch has two camps: those who proclaim the Rebbe as Moshiach, and those who say that goes against the Rebbe's wishes. A beis din in Brooklyn ruled that the movement must not split and that the camps must not attack each other in public, and it has stayed one movement.",
    "about_he": "בליובאוויטש יש שני מחנות: אלה שמכריזים על הרבי כמשיח, ואלה שאומרים שזה נגד רצון הרבי. בית דין בברוקלין פסק שאסור לתנועה להתפלג ושאסור למחנות לתקוף זה את זה בפומבי, והיא נשארה תנועה אחת."
+  },
+  {
+   "id": "crown-heights-shomrim",
+   "title": "The Shomrim and the Shmira in Crown Heights",
+   "title_he": "השומרים והשמירה בקראון הייטס",
+   "kinds": [
+    "faction",
+    "court",
+    "violence"
+   ],
+   "where": [
+    {
+     "place": "Crown Heights, Brooklyn",
+     "country": "US",
+     "lat": 40.668,
+     "lon": -73.944
+    }
+   ],
+   "start": "1999",
+   "end": "",
+   "sides": [
+    {
+     "who": [
+      "The Shomrim"
+     ],
+     "role": "Kept the name; mostly not messianists",
+     "with": []
+    },
+    {
+     "who": [
+      "The Shmira"
+     ],
+     "role": "The side that left",
+     "with": [
+      "Levi Huebner, a lawyer in the Shmira and with the messianists"
+     ]
+    }
+   ],
+   "others": [],
+   "story": [
+    {
+     "when": "1999",
+     "what": "The Crown Heights Shomrim split. The side that kept the name said the other side had been part of a bank robbery. The other side, the Shmira, said it was really a failed takeover by the Shomrim. Each set up its own dispatch, on opposite sides of Crown Heights.",
+     "src": [
+      "shaer"
+     ]
+    },
+    {
+     "when": "2007-12",
+     "what": "Bochurim of the two Moshiach camps fought over a bed in the dormitory at 749 Eastern Parkway. Six Shomrim came on the call and were charged with gang assault. The Shomrim said they had been ambushed.",
+     "src": [
+      "shaer",
+      "collive"
+     ]
+    },
+    {
+     "when": "2009-11",
+     "what": "The trial opened in Brooklyn. Levi Huebner of the Shmira had pushed the city to bring the charges and was suing for the bochurim.",
+     "src": [
+      "shaer"
+     ]
+    },
+    {
+     "when": "2009-12",
+     "what": "The jury acquitted five of the six and found one guilty of a minor misdemeanor. All six said they would stay in the Shomrim.",
+     "src": [
+      "collive"
+     ]
+    }
+   ],
+   "src": {
+    "shaer": {
+     "title": "A Shtetl Divided",
+     "by": "Matthew Shaer, on CrownHeights.info",
+     "date": "",
+     "url": "https://crownheights.info/communal-matters/30853/a-shtetl-divided"
+    },
+    "collive": {
+     "title": "Shomrim Members Vindicated",
+     "by": "COLlive",
+     "date": "2009-12-11",
+     "url": "https://collive.com/show_news.rtx?id=6680"
+    }
+   },
+   "confidence": "medium",
+   "open": "The bank robbery story is told differently by each side. Who was found guilty, and whether the two ever made peace, is not yet read.",
+   "related": [
+    "moshiach",
+    "770"
+   ],
+   "about": "In 5759 the Crown Heights Shomrim split in two. The side that kept the name Shomrim said the other side had been part of a bank robbery. The other side, which now patrols as the Shmira, said it was really a failed takeover by the Shomrim. The split follows the Moshiach camps: the Shomrim are mostly not messianists, and Levi Huebner, a lawyer in the Shmira, is with the messianists. In 5768 bochurim of the two camps fought over a bed in the dormitory at 749 Eastern Parkway, and six Shomrim who came on the call were charged with gang assault. Huebner had pushed the city to charge them, and he sued for the bochurim. In 5770 the jury acquitted five of the six and found one guilty of a minor misdemeanor. The trial did not end the fight.",
+   "about_he": "בתשנ״ט התפצלו השומרים בקראון הייטס לשניים. הצד ששמר על השם ״שומרים״ טען שהצד השני היה שותף לשוד בנק. הצד השני, שמסייר היום בשם ״שמירה״, אמר שבעצם היה זה ניסיון השתלטות כושל של השומרים. הפיצול הולך לפי המחנות בעניין משיח: השומרים ברובם לא משיחיסטים, ולוי הובנר, עורך דין בשמירה, הוא מהמחנה המשיחיסטי. בתשס״ח רבו בחורים משני המחנות על מיטה בפנימייה ב־749 איסטרן פארקווי, ושישה שומרים שהגיעו לקריאה הואשמו בתקיפה בחבורה. הובנר הוא שלחץ על הרשויות להגיש את האישום, והוא גם תבע בשם הבחורים. בתש״ע זיכה חבר המושבעים חמישה מהשישה, ואחד הורשע בעבירה קלה. המשפט לא סיים את הריב."
   },
   {
    "id": "boteach",
@@ -2719,6 +3105,26 @@
     "florida"
    ],
    "former": true
+  },
+  {
+   "name": "Rabbi Mendel Fogelman",
+   "heads": [
+    "central-massachusetts"
+   ]
+  },
+  {
+   "name": "Rabbi Michoel Green",
+   "centers": [
+    "extra-us-westborough"
+   ]
+  },
+  {
+   "name": "The Shomrim",
+   "heads": [
+    "crown-heights"
+   ],
+   "label": "The Crown Heights Shomrim",
+   "label_he": "השומרים בקראון הייטס"
   }
  ],
  "names_he": {
@@ -2778,6 +3184,19 @@
   "Rabbi Laizer Labkovski": "הרב לייזר לבקובסקי",
   "Chani Labkovski": "חני לבקובסקי",
   "Rabbi Avrohom Korf": "הרב אברהם קארף",
-  "Rabbi Benjy Korf": "הרב בנג׳י קארף"
+  "Rabbi Benjy Korf": "הרב בנג׳י קארף",
+  "Rabbi Mendel Fogelman": "הרב מענדל פוגלמן",
+  "Rabbi Michoel Green": "הרב מיכאל גרין",
+  "The Shomrim": "השומרים",
+  "The Shmira": "השמירה",
+  "Rabbi Mendel Gluckowsky": "הרב מנחם מענדל גלוכובסקי",
+  "Rabbi Yitzchak Yehuda Yeroslavsky": "הרב יצחק יהודה ירוסלבסקי",
+  "Rabbi Avraham Michael Halperin": "הרב אברהם מיכאל הלפרין",
+  "Rabbi Yisrael Yosef Hendel": "הרב ישראל יוסף הנדל",
+  "Rabbi Moshe Havlin": "הרב משה הבלין",
+  "Rabbi Yochanan Gurary": "הרב יוחנן גוראריה",
+  "Rabbi Yosef Hecht": "הרב יוסף הכט",
+  "Rabbi Yaakov Slonim": "הרב יעקב סלונים",
+  "the gabbai": "הגבאי"
  }
 }
