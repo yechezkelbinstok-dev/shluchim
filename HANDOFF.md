@@ -1,11 +1,18 @@
-# Handoff (current as of Dec 27)
+# Handoff (current as of Dec 28)
 
 Read this whole file before doing anything. It is kept short on purpose: only what is true now. Older notes are in
 `docs/HANDOFF_HISTORY.md` (an archive, much of it out of date; this file wins where they differ).
 
 ## 0. Dec 19 (read first)
 
-## STATE Dec 27 2026, 23:35 UTC (the newest; it overrules what differs below)
+## STATE Dec 28 2026, 23:10 UTC (the newest; it overrules what differs below)
+
+- Test clip v7 is good (307): Parts 1 and 2 are done again the same way, ONE short stretch at a time, each sent before the next one is begun. First stretch (alter_rebbe 0 to 5400) turned down for views far too wide (308), done again close and sent as Part1_piece1_v2.mp4. **Wait for the owner's word on it, then the next stretch (frame 5400 on: Vilna, Horodok, setting out for Eretz Yisroel).**
+- **How the close views are set:** film.py SEE (clip: [(from, to, px a km, town, x, y)]): the town stands at x, y on the picture, at that size; camera.glide(see_=) puts these in place of the old views, and between two of them the zoom goes one way only. SEE has first views for 5665 to 5890 (Vilna) and 6190 to 6600 (Horodok) too, planned but not drawn.
+- **Then the names:** plan/w1.json (towns) -> whole.py -> frames.py -> plan/st1.sh (putw.py, setland.py) -> edges.py must say 0 and 0 -> stills -> modal_map.py map, top -> spk.py -> join -> look at the finished video.
+- Towns new on the map: Amtchislav, Tolotchin, Smorgon, Novardok, Vilkomir (docs/TOWN_YEARS.md has the sources).
+
+## STATE Dec 27 2026, 23:35 UTC (older)
 
 - The six copies of 21:49 UTC were turned down (notes 294 to 297 in FILM_CORRECTIONS.md): the camera stayed too far out. **"Zoom way 1 or 2" is answered: the close one (295). A country's name does NOT have to be in the picture (296). Use own judgment for each scene, copy no old version; a ride keeps its real road, only the long very bumpy ones are somewhat smoothed (297; answers 269).** Captions: "founds", never "has founded" (294).
 - **Last chance, one test only:** Test_3_scenes.mp4 (44.5 s, 60 fps) sent: the birth and Lubavitch; the arrest, 1798; New York, 1929. NOTHING else is drawn until the owner says it is good. Second version sent Dec 28, 00:30 UTC (Test_3_scenes_v2.mp4, note 298): no name comes up in the middle of a zoom; faster zoom at the birth (film.py QUICK, REST). Third version sent Dec 28, about 02:00 UTC (Test_3_scenes_v3.mp4, notes 299, 300): RUSSIAN EMPIRE off the border, T'CHUM HAMOSHAV in its real middle and so out of the picture in October 1798. Fourth version sent Dec 28, about 02:55 UTC (Test_3_scenes_v4.mp4, note 301): no town comes or goes inside the picture; the towns of a scene are chosen for its widest view (check: test_dec27/strict.py). Fifth version sent Dec 28, about 05:05 UTC (Test_3_scenes_v5.mp4, notes 302, 303): Worcester and Boston apart, Dubrovna and Horodok added, Novgorod, Reykjavik, St. John's and Helsinki out (check: test_dec27/behind.py). Sixth version sent Dec 28, about 14:35 UTC (Test_3_scenes_v6.mp4, note 304): many more towns in White Russia by test_dec27/pack.py, Mezhibuzh no longer clips. Seventh version sent Dec 28, about 20:40 UTC (Test_3_scenes_v7.mp4, notes 305 and 306): the great Jewish towns all over the map, dark and light by how much a town mattered in that year. THE OWNER: "Seems fine" (note 307): now the rest of Parts 1 and 2 the same way, one short stretch at a time from the start of Part 1, each sent before the next. First stretch (alter_rebbe 0-5420) sent Dec 28, about 22:15 UTC, as Part1_piece1.mp4; waiting for the owner's word before the next (5420 on). How it is done: note 307.

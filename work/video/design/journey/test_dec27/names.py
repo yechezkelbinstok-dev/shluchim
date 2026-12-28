@@ -4,7 +4,7 @@ A = os.path.dirname(os.path.abspath(__file__)); STEP, FADE, TURN = 6, 72, 24    
 # The owner, Dec 24: "Are they really all towns that mattered to Lubavitch/Chassidim or very important Jewish towns at the time???" They were not: about sixty had come
 # along with the base map. Gone over one by one (tools/towns_ved.py counts each in Vedaata's text, and Chabadpedia's pages of towns): OUT is off the film; ONLY (town_years.py) is there just for its own time, with the source for each.
 OUT = set('''Maloyaroslavets Gzhatsk Kaluga Tula Voronezh Belgorod Bryansk Roslavl Tver Yaroslavl Cherkassy Memel Tilsit Stettin Breslau Dresden Mitau Reval Zaslav Lutzk Ostroh Kremenitz Chudnov
-    Krichev Kobrin Nesvizh Bar Tulchin Rechitza Mozyr Amtchislav Borodino Leipzig'''.split()) | {'Novgorod', 'Reykjavik', 'St. John’s', 'Helsinki'} | {'Novgorod-Seversky', 'Velikiye Luki', 'Sergiev Posad'} | TY.NONE
+    Krichev Kobrin Nesvizh Bar Tulchin Rechitza Mozyr Borodino Leipzig'''.split()) | {'Novgorod', 'Reykjavik', 'St. John’s', 'Helsinki'} | {'Novgorod-Seversky', 'Velikiye Luki', 'Sergiev Posad'} | TY.NONE
 HIDE = {'Otvotsk': '1935-07-01'}                                        # not on the map before he moves there
 THERE = {'Cairo'}                                                                            # towns he only changed trains in: named while he is there all the same (on the way back from Eretz Yisroel, August 1929). NOT Gander and Shannon: the owner never asked for them (note 276)
 FIRST = {'Lubavitch', 'Liadi', 'Horodok', 'Kopust', 'Bobruisk'}         # of the towns of the same size, these come before the others

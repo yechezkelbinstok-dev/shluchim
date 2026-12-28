@@ -21,6 +21,11 @@ Where a source only says "in the Alter Rebbe's days" I used 1783, when he is bac
 - **Bobruisk**: 1750 to the end of Part 1. The same; Reb Boruch Mordechai Ettinger its rav from 5562 (Chabadpedia).
 - **Dubrovna**: 1750 to the end of Part 1. The same; the Tzemach Tzedek's yeshiva 5604, the Rebbe Rashab's factory 5662 (Chabadpedia).
 - **Polotzk**: 1760 to the end of Part 1. Reb Yisroel of Polotzk, talmid of the Maggid; Chabad rabbonim after (Chabadpedia).
+- **Amtchislav**: from the start. Jews there from 1590, 552 on the poll tax of 1765 (Encyclopaedia Judaica); the Purim of Amtchislav, 5604 (Chabadpedia).
+- **Tolotchin**: from the start. A Jewish town from the third quarter of the 17th century (shtetle.com).
+- **Smorgon**: from the start. A kehilla from the 17th century, 649 on the poll tax of 1765 (Encyclopaedia Judaica).
+- **Novardok**: from the start. 893 on the poll tax of 1765, with the villages (Encyclopaedia Judaica).
+- **Vilkomir**: from the start. Jews from 1685, 716 counted in 1766 (Encyclopaedia Judaica).
 - **Shklov**: 1760 to the end of Part 1. Its lomdim, then misnagdim and chassidim both; the Alter Rebbe there 5531 (Chabadpedia).
 - **Velizh**: 1783 to the end of Part 1. Most of its Jews Chabad; its head knew the Alter Rebbe (Chabadpedia, and Chabadpedia on the blood libel).
 - **Dokshitz**: 1783 to the end of Part 1. Chassidim of the Alter Rebbe, until the war (Chabadpedia).

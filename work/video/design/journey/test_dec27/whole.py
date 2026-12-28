@@ -12,7 +12,7 @@ v=np.r_[0,np.abs(np.diff(np.log(s.sc)))*900+np.hypot(*np.diff(s.ck,axis=0).T)*s.
 N=np.full((n,3,4),np.nan)
 for i,f in enumerate(F):
     q=next((q for q in s.C['captions'] if q['f0']-4<=f<q['f1']+4),None)
-    if q: L=s.caps(q)[1]; N[i,:len(L)]=[(960-width(l,'m',42)/2-8,H-64-(len(L)-1-j)*56-38,960+width(l,'m',42)/2+8,H-64-(len(L)-1-j)*56+13) for j,l in enumerate(L)]
+    if q: L=s.caps(q)[1]; N[i,:len(L)]=[(960-width(l,'m',42)/2-8,H-64-(len(L)-1-j)*56-38-14*(j==0),960+width(l,'m',42)/2+8,H-64-(len(L)-1-j)*56+13) for j,l in enumerate(L)]
 DT=np.array([[(62,58,70+width(s.DS[f][0],'h',64),117),(62,124,70+width(s.DS[f][1],'r',30),163)] for f in F])
 LAND=[]
 for i,R in s.PC.items():
@@ -34,8 +34,8 @@ for nm,q in J['towns'].items():
         if not any(yr[k]<=D[a]<yr[k+1] for k in range(0,len(yr),2)): why.setdefault(nm,[]).append((int(F[a]),int(F[b-1]),'not its years')); continue
         # the look is that at its start, but for the towns the Rebbeim led from
         fx=J.get('fix',{}) if a==0 else {}                                             # (what stands at the start stands as it does there already)
-        if fx and nm not in fx: why.setdefault(nm,[]).append((int(F[a]),int(F[b-1]),'not at the start')); continue
-        for sd in ([fx[nm]] if fx and nm not in J.get('free',[]) else q.get('sides',range(8))):
+        if fx and nm not in fx and not q.get('opt'): why.setdefault(nm,[]).append((int(F[a]),int(F[b-1]),'not at the start')); continue
+        for sd in ([fx[nm]] if fx and nm in fx and nm not in J.get('free',[]) else q.get('sides',range(8))):
             bx=al[a:b,sd]; p=P[a:b]; dt=np.concatenate([p-1,p+1],1); vis=hit(bx,np.array([0,0,W,H]))|hit(dt,np.array([0,0,W,H])); m=mov[a:b]; r=None; pen=[0,.03,.05,.06,.07,.08,.10,.11][sd]
             if not vis.any(): continue
             full=(bx[:,0]>10)&(bx[:,2]<W-10)&(bx[:,1]>8)&(bx[:,3]<H-8)&(p[:,1]>4)&(p[:,1]<H-6)&(p[:,0]>4)&(p[:,0]<W-4); z=vis&~full&~m
@@ -60,7 +60,7 @@ for nm,q in J['towns'].items():
                 if x0-7<h[0]<x1+7 and y0-7<h[1]<y1+7 and np.hypot(h[0]-X,h[1]-Y)>(30 if q.get('stop') else 15): hits+=1; r=('his dot',F[i]) if hits>2 or q.get('stop') else None
             if r and nm in J.get('show',[]): print('    ',nm,sd,int(F[a]),r[0],int(r[1]))
             if r: why.setdefault(nm,[]).append((int(F[a]),int(F[b-1]),sd,r[0],int(r[1]))); continue
-            IT.append(dict(n=nm,a=a,b=b,s=sd,bx=bx,dt=dt,vis=vis,v=wt*(vis.sum()*ST/60)**.5-pen*wt*.5+(.25*wt if q.get('like')==sd else 0),must=q.get('must') or bool(fx)))
+            IT.append(dict(n=nm,a=a,b=b,s=sd,bx=bx,dt=dt,vis=vis,v=wt*(vis.sum()*ST/60)**.5-pen*wt*.5+(.25*wt if q.get('like')==sd else 0),must=not q.get('opt') and (q.get('must') or bool(fx))))
 SH=J.get('show',[]); V=len(IT); print('places',V,round(time.time()-t0,1),flush=True); rows=[]
 for i in range(V):
     p=IT[i]

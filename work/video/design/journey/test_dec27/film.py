@@ -101,6 +101,7 @@ STRAIGHT = {'alter_rebbe': [14605, 15325, 17017], 'tzemach_tzedek': [3710]}     
 LEAST = {'tzemach_tzedek': [(1562, 1.9, 1415, 1795)]}      # (Lubavitch to Peterburg 1843: no farther out than this, so that RUSSIAN EMPIRE has gone out at the bottom before it comes in at the top)
 REST = {'alter_rebbe': [400]}                 # (the Alter Rebbe is born: the camera sets out for Liozna as the caption comes, and comes to rest there long and softly; notes 295, 297)
 TRIP = {'alter_rebbe': [(12148, 12088, 12223, 1.22, 0, -140)]}      # (to Peterburg, 1798)
+SEE = {'alter_rebbe': [(645, 1575, 9.216, 'Liozna', 925, 326), (1955, 2410, 1.306, 'Liozna', 1149, 150), (2905, 3770, 7.5, 'Liozna', 862, 440), (3958, 4945, 3.9, 'Liozna', 1000, 400), (5140, 5400, 9.216, 'Liozna', 925, 326), (5665, 5890, 3.3, 'Liozna', 1500, 420), (6190, 6600, 8.5, 'Liozna', 1180, 700)]}      # (from, to, px a km, a town and where it stands on the picture: note 308, the camera shows what the scene is about and no more)
 INTO = {'rr1930': [(8060, 8724)]}           # (over the ocean to New York, 1929)
 BEHIND = {('rr1930', 'Toronto'): 'date', **{('alter_rebbe', n): 'caption' for n in ('Mezhibuzh', 'Shklov', 'Mohilev ', 'Slutzk', 'Homel', 'Bychov', 'Bobruisk', 'Brody', 'Lemberg', 'Ostroh', 'Dubno', 'Berditchev', 'Lutzk')}}      # (towns the camera's move takes past the caption: they go by behind it and out at the edge, instead of fading in the middle of the picture; note 301)
 NUDGE = {'Horodok': -15}                        # (px: a name over its dot a little to one side, clear of his line; note 303)
@@ -288,7 +289,7 @@ class Film:
         f = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'room.json'); R = json.load(open(f)).get(s.clip) if os.path.exists(f) else None
         if R and not os.environ.get('NOROOM_HAND'): R = [[a, b, x + sum(q[1] for q in w), y + sum(q[2] for q in w), k] for a, b, x, y, k in R for w in [[q for q in HAND.get(s.clip, ()) for c in s.C['captions'] if c['text'].startswith(q[0]) and a == next((g[0] for g in R if to(c['f0']) <= g[1] and g[0] <= to(c['f1'])), -1)]]]
         if not R or not any(q[2:] != [0, 0, 1] for q in R): return
-        import camera; s.ck, s.sc, s.cam[:, 3], s.moves = camera.glide(s.ck, s.sc, s.cam[:, 3], R, HOLD.get(s.clip, ()), SKIP.get(s.clip, ()), STRAIGHT.get(s.clip, ()), THRU.get(s.clip, ()), LEAST.get(s.clip, ()), REST.get(s.clip, ()), TRIP.get(s.clip, ()), INTO.get(s.clip, ())); s.cam[:, 2] = s.sc / s.k
+        import camera; s.ck, s.sc, s.cam[:, 3], s.moves = camera.glide(s.ck, s.sc, s.cam[:, 3], R, HOLD.get(s.clip, ()), SKIP.get(s.clip, ()), STRAIGHT.get(s.clip, ()), THRU.get(s.clip, ()), LEAST.get(s.clip, ()), REST.get(s.clip, ()), TRIP.get(s.clip, ()), INTO.get(s.clip, ()), [(a, b, z, next(t[1:3] for t in s.T if t[0] == n), X, Y) for a, b, z, n, X, Y in SEE.get(s.clip, ())]); s.cam[:, 2] = s.sc / s.k
     def days(s, n):
         """the two lines of the date on every frame (settled Dec 15): the full date only in the clip's stretches ('full_dates'), months where the days are not known, else the year alone;
         a day changes once (the evening, already the next Hebrew day, shows the next day whole); a stretch begins and ends on a day that stays up"""

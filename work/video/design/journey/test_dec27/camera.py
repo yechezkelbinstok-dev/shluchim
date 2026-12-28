@@ -42,7 +42,7 @@ def ease1(t, a=.38):
 def ease2(t, a=.2):
     """a move that starts at once and comes to rest long and softly (a: the part of it in which it gets going)"""
     x = np.linspace(0, 1, 2001); u = np.clip(x / a, 0, 1); v = np.where(x < a, u * u * (3 - 2 * u), (np.cos(np.pi * np.clip((x - a) / (1 - a), 0, 1)) + 1) / 2); q = np.r_[0, np.cumsum((v[1:] + v[:-1]) / 2)]; return np.interp(np.clip(t, 0, 1), x, q / q[-1])
-def glide(ck, sc, rot, R, holds=(), skip=(), straight=(), thru=(), least=(), rest=(), trip=(), into=(), top=285.):
+def glide(ck, sc, rot, R, holds=(), skip=(), straight=(), thru=(), least=(), rest=(), trip=(), into=(), see_=(), top=285.):
     """the camera from one standing view to the next (note 293): one move, one zoom. ck, sc, rot: its old way; R: the standing views [(from, to, x, y, k)]: the picture moved by x, y px and made k times as large.
     Between two views the zoom goes one way only, with one soft start and one soft stop, and the place moves with the zoom, so that everything flows to or from one point. On a long trip, where the old way went far out to show the whole of it, it goes out once and in once.
     holds: by hand, (from, to, frame): it stands from the one to the other as the view at that frame stands; skip: views (their first frame) at which it does not stop. straight: frames of moves that do not go out first: it goes along with him. least: (frame, scale, from, to): the move at that frame goes no farther out than that scale, and the place moves between those two frames, along with him. top: px a second"""
@@ -50,13 +50,16 @@ def glide(ck, sc, rot, R, holds=(), skip=(), straight=(), thru=(), least=(), res
     def put(x, y, k, f): q = l[f] + np.log(k); s = np.exp(q); dx, dy = -x / s, -y / s; t = rot[f]; return ck[f] + np.array([np.cos(t) * dx + np.sin(t) * dy, -np.sin(t) * dx + np.cos(t) * dy]), float(q), float(t)
     V = [(int(a), int(b), put(x, y, k, (int(a) + int(b)) // 2), k) for a, b, x, y, k in R if a not in skip]
     for a, b, f in holds: w = next(v for v in V if v[0] <= f <= v[1]); V = [v for v in V if v[1] < a or v[0] > b] + [(a, b, w[2], w[3])]
+    mine = set()
+    for a, b, z, p, X, Y in see_:                                          # (by hand, note 308: from, to, px a km, a place on the map and where on the picture it stands: what the scene is about, as close as it can be; between two of these the zoom goes one way only)
+        t = float(rot[(a + b) // 2]); dx, dy = (X - 960) / z, (Y - 540) / z; q = np.asarray(p, float) - np.array([np.cos(t) * dx + np.sin(t) * dy, -np.sin(t) * dx + np.cos(t) * dy]); V = [v for v in V if v[1] < a or v[0] > b] + [(a, b, (q, float(np.log(z)), t), 1.)]; mine.add(a)
     V.sort(key=lambda v: v[0]); info = []
     if V[0][0] < 30: V[0] = (0, *V[0][1:])
     if V[-1][1] > n - 30: V[-1] = (V[-1][0], n - 1, *V[-1][2:])
     for a, b, v, _ in V: C[a:b + 1] = v[0]; L[a:b + 1] = v[1]; r[a:b + 1] = v[2]
     if V[0][0] > 0: a, v, k = V[0][0], V[0][2], V[0][3]; d = (v[0] - ck[a]) * np.exp(v[1]); L[:a] = l[:a] + np.log(k); C[:a] = ck[:a] + d / np.exp(L[:a])[:, None]
     if V[-1][1] < n - 1: b, v, k = V[-1][1], V[-1][2], V[-1][3]; d = (v[0] - ck[b]) * np.exp(v[1]); L[b:] = l[b:] + np.log(k); C[b:] = ck[b:] + d / np.exp(L[b:])[:, None]
-    for (_, a, A, ka), (b, _, B, kb) in zip(V, V[1:]):
+    for (a_, a, A, ka), (b, _, B, kb) in zip(V, V[1:]):
         f = np.arange(a, b + 1); u = (f - a) / max(1, b - a); T = max(1, b - a) / 60; k = np.log(ka) + (np.log(kb) - np.log(ka)) * u; low = l[a:b + 1].min(); bot = max(float((l[a:b + 1] + k).min()), float(low)); lo = min(A[1], B[1])
         go = next((q for q in least if a < q[0] < b), None)
         if go: bot = max(bot, float(np.log(go[1])))
@@ -64,7 +67,7 @@ def glide(ck, sc, rot, R, holds=(), skip=(), straight=(), thru=(), least=(), res
         if tr:                                                             # (trip, by hand: (frame, out by, in from, scale, x, y): back till the whole way is seen, a short look, and in on where he comes to, while he comes to it; each half flows from or to one point. x, y: the view between, px off the middle of the two)
             _, p, q, w, x, y = tr; p, q = p - a, q - a; m = len(f) - 1; w = np.log(w); H = (A[0] + B[0]) / 2 - np.array([x, y]) / np.exp(w); e1, e2 = ease1(np.arange(m + 1) / p, .45), ease1((np.arange(m + 1) - q) / (m - q), .45); z = A[1] + (w - A[1]) * e1 + (B[1] - w) * e2; L[f] = z
             h = lambda s0, s1, zz: ((1 / np.exp(s0) - 1 / np.exp(zz)) / (1 / np.exp(s0) - 1 / np.exp(s1)))[:, None]; n0 = np.arange(m + 1) < (p + q) / 2; C[f] = np.where(n0[:, None], A[0] + (H - A[0]) * h(A[1], w, z), H + (B[0] - H) * h(w, B[1], z)); r[f] = A[2] + (B[2] - A[2]) * ease1(u); info.append((a, b, 'trip')); continue
-        if lo - bot > .15 and not any(a < m < b for m in straight):      # (out and in again: the old way between, so that he stays in the picture; each half one soft zoom)
+        if lo - bot > .15 and not any(a < m < b for m in straight) and not (a_ in mine and b in mine):      # (out and in again: the old way between, so that he stays in the picture; each half one soft zoom)
             flat = np.nonzero(l[a:b + 1] < low + .02)[0]; p, q = max(1, int(flat[0])), int(flat[-1]); m = len(f) - 1; e1, e2 = ease1(np.arange(m + 1) / p), ease1((np.arange(m + 1) - q) / max(1, m - q)); z = A[1] + (bot - A[1]) * e1 + (B[1] - bot) * e2
             t = [(m0, np.log(sc0)) for m0, sc0 in thru if a < m0 < a + p]      # (by hand: how far out it has to be, and by when; two points of one size: it follows him at that size)
             if t: from scipy.interpolate import PchipInterpolator as pi; z[:p + 1] = gf(np.pad(pi([a, *[q[0] for q in t], a + p], [A[1], *[q[1] for q in t], bot])(f[:p + 1]), 90, 'edge'), 30)[90:-90]
