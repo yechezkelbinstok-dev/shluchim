@@ -6654,3 +6654,13 @@ only what both sides agree on, and a story line that rests on them says whose te
   (JTA 1993, the 1995 letters in the Vaad ruling).
 - **merkos-board-2010** (new, LOW): Kotlarsky and other board members took Krinsky to a din Torah in 2010 (one line in
   the Forward, 2013-05-28); Chabadpedia adds a five-month Vaad Rabbonei Lubavitch decision, marked as its account.
+
+## Wording: Lubavitcher, not Chabadnik (Dec 28, 2026)
+- Owner, on the Karpov card ("a Moscow-born Chabadnik"): "Lubavitcher! Why the fucking hell do you talk like a chook?"
+  Rule for every text we write: "Lubavitcher" / "Lubavitchers" (Hebrew חסיד חב״ד, חסידי חב״ד), never "Chabadnik" or
+  חב״דניק; "shliach" / "shluchim", never "emissary"; "Lubavitch" or the body's own name (Merkos, Agudas Chassidei
+  Chabad), never "the movement"; "his people" or "the people at his Chabad house", not "followers". Quotes and source
+  titles stay as printed.
+- Fixed: politics (Karpov, the Michigan Torah Center, the library, Westborough, the will, the top-level about), the
+  Moscow shul's history card on the growth map ("the Rebbe's secret shluchim"), two memorial notes in
+  extra-centers.json, and the parked outside-politics notes.

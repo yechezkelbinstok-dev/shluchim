@@ -1,5 +1,5 @@
 {
- "about": "Chabad politics: fights between shluchim, between heads and the shluchim under them, over titles, turf, buildings and money, camps inside the movement. One thread is one story; a thread has as many kinds as fit. Sides list who stood where and who backed them. Each dated line names its sources by key. confidence: high = two good sources or one solid report read in full; medium = one source read; low = Chabadpedia alone, a search snippet, or the owner's word (ownerWord). Dates are Gregorian (YYYY, YYYY-MM or YYYY-MM-DD); pages show them as Hebrew years. Owner, Dec 27, 2026: \"overall politics. Like politics between people and politics between heads sometimes.\" Built by hand; research notes in HANDOFF.md.",
+ "about": "Chabad politics: fights between shluchim, between heads and the shluchim under them, over titles, turf, buildings and money, and over a mosad, shul or group between mishichistim and antis. One thread is one story; a thread has as many kinds as fit. Sides list who stood where and who backed them. Each dated line names its sources by key. confidence: high = two good sources or one solid report read in full; medium = one source read; low = Chabadpedia alone, or a search snippet. Dates are Gregorian (YYYY, YYYY-MM or YYYY-MM-DD); pages show them as Hebrew years. Owner, Dec 27, 2026: \"overall politics. Like politics between people and politics between heads sometimes.\" Built by hand; research notes in HANDOFF.md.",
  "kinds": {
   "head-v-shliach": {
    "en": "A head shliach and a shliach under him",
@@ -223,7 +223,7 @@
      ],
      "role": "Head shliach of Michigan",
      "with": [
-      "Rabbi Kasriel Shemtov, who swore that the movement owns every house a shliach builds",
+      "Rabbi Kasriel Shemtov, who swore that every house a shliach builds belongs to Lubavitch",
       "Rabbi Avraham Shemtov, his brother, chairman of Agudas Chassidei Chabad"
      ]
     },
@@ -288,7 +288,7 @@
     "gw",
     "stamford"
    ],
-   "about": "Berel Shemtov, the head shliach of Michigan, brought Elimelech Silberberg to Michigan, and Silberberg built the Bais Chabad Torah Center. Shemtov's side held that every Chabad house a shliach builds belongs to the movement, and for years one beis din after another told Silberberg to put the building in Chabad of Michigan's name. He wouldn't, so Chabad of Michigan sued him in court. The courts threw the case out, and Silberberg kept the building.",
+   "about": "Berel Shemtov, the head shliach of Michigan, brought Elimelech Silberberg to Michigan, and Silberberg built the Bais Chabad Torah Center. Shemtov's side held that every Chabad house a shliach builds belongs to Lubavitch, and for years one beis din after another told Silberberg to put the building in Chabad of Michigan's name. He wouldn't, so Chabad of Michigan sued him in court. The courts threw the case out, and Silberberg kept the building.",
    "about_he": "הרב ברל שם טוב, השליח הראשי של מישיגן, הביא את הרב אלימלך זילברברג למישיגן, וזילברברג בנה את בית חב״ד מרכז התורה. הצד של שם טוב טען שכל בית חב״ד ששליח בונה שייך לתנועה, ובמשך שנים בית דין אחרי בית דין הורה לזילברברג לרשום את הבניין על שם חב״ד של מישיגן. הוא סירב, וחב״ד של מישיגן תבעה אותו בבית משפט. בתי המשפט דחו את התביעה, והבניין נשאר אצל זילברברג."
   },
   {
@@ -757,7 +757,7 @@
     },
     {
      "when": "2021-01",
-     "what": "He told his followers not to take the vaccine. Fogelman, who had warned him several times, dismissed him. Chabad took the Westborough shul off its list of Chabad houses.",
+     "what": "He told the people at his Chabad house not to take the vaccine. Fogelman, who had warned him several times, dismissed him. Chabad took the Westborough shul off its list of Chabad houses.",
      "src": [
       "toi",
       "globe"
@@ -1032,7 +1032,7 @@
      "role": "Called them to a beis din; when they did not come, issued a ksav siruv",
      "with": [
       "Rabbi Sholom Mendel Simpson, named in the will for Merkos",
-      "Otsar Sifrei Lubavitch, run by Simpson's followers",
+      "Otsar Sifrei Lubavitch, run by Simpson's people",
       "the 770 gabbaim, who then kept those under the siruv from holding events at 770"
      ]
     }
@@ -1124,8 +1124,8 @@
     "vaad-sichos",
     "merkos-board-2010"
    ],
-   "about": "The Rebbe's will names who should run Agudas Chassidei Chabad, Merkos and Machne Israel. Yehuda Krinsky and Avraham Shemtov, who ran them, said it was never signed and so isn't binding. The Crown Heights Beis Din called them to a din Torah; they didn't come, and it issued a ksav siruv against them. When Simpson's followers printed their own siddur with Kehot's translation, and a mishichist printed the Igros Kodesh saying Simpson had allowed it, the federal courts stopped both in 5762 and 5763 and held that Merkos's board, not Simpson, decides for Merkos. In 5787 the Beis Din recognized the Agudas leadership after it accepted the beis din's authority. Merkos and Machne Israel haven't.",
-   "about_he": "צוואת הרבי קובעת מי ינהל את אגודת חסידי חב״ד, מרכז לעניני חינוך ומחנה ישראל. הרב יהודה קרינסקי והרב אברהם שם טוב, שניהלו אותם, טענו שהיא לא נחתמה ולכן אינה מחייבת. בית הדין של קראון הייטס הזמין אותם לדין תורה; הם לא באו, ובית הדין הוציא נגדם כתב סירוב. כשחסידיו של הרב סימפסון הדפיסו סידור משלהם עם התרגום של קה״ת, ומשיחיסט הדפיס את האגרות קודש וטען שהרב סימפסון התיר לו, עצרו בתי המשפט הפדרליים את שניהם בתשס״ב ובתשס״ג, ופסקו שהנהלת מרכז לעניני חינוך, ולא הרב סימפסון, מחליטה בשם המרכז. בתשפ״ז הכיר בית הדין בהנהלת אגודת חסידי חב״ד, אחרי שקיבלה את סמכותו. מרכז לעניני חינוך ומחנה ישראל עוד לא."
+   "about": "The Rebbe's will names who should run Agudas Chassidei Chabad, Merkos and Machne Israel. Yehuda Krinsky and Avraham Shemtov, who ran them, said it was never signed and so isn't binding. The Crown Heights Beis Din called them to a din Torah; they didn't come, and it issued a ksav siruv against them. When Simpson's people printed their own siddur with Kehot's translation, and a mishichist printed the Igros Kodesh saying Simpson had allowed it, the federal courts stopped both in 5762 and 5763 and held that Merkos's board, not Simpson, decides for Merkos. In 5787 the Beis Din recognized the Agudas leadership after it accepted the beis din's authority. Merkos and Machne Israel haven't.",
+   "about_he": "צוואת הרבי קובעת מי ינהל את אגודת חסידי חב״ד, מרכז לעניני חינוך ומחנה ישראל. הרב יהודה קרינסקי והרב אברהם שם טוב, שניהלו אותם, טענו שהיא לא נחתמה ולכן אינה מחייבת. בית הדין של קראון הייטס הזמין אותם לדין תורה; הם לא באו, ובית הדין הוציא נגדם כתב סירוב. כשאנשיו של הרב סימפסון הדפיסו סידור משלהם עם התרגום של קה״ת, ומשיחיסט הדפיס את האגרות קודש וטען שהרב סימפסון התיר לו, עצרו בתי המשפט הפדרליים את שניהם בתשס״ב ובתשס״ג, ופסקו שהנהלת מרכז לעניני חינוך, ולא הרב סימפסון, מחליטה בשם המרכז. בתשפ״ז הכיר בית הדין בהנהלת אגודת חסידי חב״ד, אחרי שקיבלה את סמכותו. מרכז לעניני חינוך ומחנה ישראל עוד לא."
   },
   {
    "id": "vaad-sichos",
@@ -1466,7 +1466,7 @@
       "The Rebbe",
       "Agudas Chassidei Chabad"
      ],
-     "role": "The library is the movement's, not an inheritance",
+     "role": "The library belongs to Agudas Chassidei Chabad, not to an heir",
      "with": [
       "Rabbis Avraham Shemtov and Yehuda Krinsky, who ran the case"
      ]
@@ -1527,7 +1527,7 @@
     }
    },
    "confidence": "medium",
-   "about": "Barry Gurary, the Frierdiker Rebbe's grandson, took books from the library at 770 and sold some of them. He and his mother, Rebbetzin Chana Gurary, said the library was the Frierdiker Rebbe's private estate and theirs to inherit. The Rebbe said it belonged to the movement, and Agudas Chassidei Chabad sued him. The court ruled for Agudas, and the books came back. The day of the ruling, 5 Teves, is kept as Didan Notzach.",
+   "about": "Barry Gurary, the Frierdiker Rebbe's grandson, took books from the library at 770 and sold some of them. He and his mother, Rebbetzin Chana Gurary, said the library was the Frierdiker Rebbe's private estate and theirs to inherit. The Rebbe said it belonged to Agudas Chassidei Chabad, and Agudas sued him. The court ruled for Agudas, and the books came back. The day of the ruling, 5 Teves, is kept as Didan Notzach.",
    "about_he": "בערי (שלום דובער) גוראריה, נכדו של אדמו״ר הריי״צ, לקח ספרים מהספרייה ב-770 ומכר חלק מהם. הוא ואמו, הרבנית חנה גוראריה, טענו שהספרייה היא רכוש פרטי של אדמו״ר הריי״צ ושהיא מגיעה להם בירושה. הרבי אמר שהיא שייכת לחסידות, ואגודת חסידי חב״ד תבעה אותו. בית המשפט פסק לטובת אגודת חסידי חב״ד, והספרים חזרו. יום הפסק, ה׳ טבת, נחגג כ״דידן נצח״."
   },
   {
@@ -2286,7 +2286,7 @@
      "who": [
       "Rabbi David Karpov"
      ],
-     "role": "A Moscow-born Chabadnik who built the congregation and never joined Lazar",
+     "role": "A Moscow-born Lubavitcher who built the congregation and never joined Lazar",
      "with": [
       "Chamah",
       "the Russian Jewish Congress"
@@ -2311,8 +2311,8 @@
     }
    },
    "confidence": "high",
-   "about": "David Karpov, a Moscow-born Chabadnik, built the Darkei Shalom congregation in Moscow and never joined Berel Lazar's Federation of Jewish Communities. Ryashid Bayazitov, the Muslim philanthropist who had paid for the building, gave its rights to the Federation, and Karpov was told to join the Federation or leave.",
-   "about_he": "הרב דוד קרפוב, חב״דניק יליד מוסקבה, בנה את קהילת דרכי שלום במוסקבה ולא הצטרף אף פעם לפדרציה של הקהילות היהודיות של הרב ברל לזר. ריאשיד באיאזיטוב, הנדבן המוסלמי שמימן את הבניין, מסר את הזכויות בו לפדרציה, ולקרפוב אמרו להצטרף לפדרציה או לעזוב."
+   "about": "David Karpov, a Moscow-born Lubavitcher, built the Darkei Shalom congregation in Moscow and never joined Berel Lazar's Federation of Jewish Communities. Ryashid Bayazitov, the Muslim philanthropist who had paid for the building, gave its rights to the Federation, and Karpov was told to join the Federation or leave.",
+   "about_he": "הרב דוד קרפוב, חסיד חב״ד יליד מוסקבה, בנה את קהילת דרכי שלום במוסקבה ולא הצטרף אף פעם לפדרציה של הקהילות היהודיות של הרב ברל לזר. ריאשיד באיאזיטוב, הנדבן המוסלמי שמימן את הבניין, מסר את הזכויות בו לפדרציה, ולקרפוב אמרו להצטרף לפדרציה או לעזוב."
   },
   {
    "id": "ukraine",
