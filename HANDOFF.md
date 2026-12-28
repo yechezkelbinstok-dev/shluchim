@@ -6628,4 +6628,10 @@ only what both sides agree on, and a story line that rests on them says whose te
   5784 and the three city rabbis' letters (Chabadpedia, Chabad.info editorial, both messianist-leaning, so the meeting
   line says so), and COL's report that the whole beis din then backed it. Taken out of politics-dropped.json.
 - `givat-mordechai`: the gabbai against the shliach Rabbi Yaakov Slonim, 5770-5772 (Arutz 7, Srugim). Page only.
-- Still to do: `panasim` rests on Chabadpedia alone and is a fight between the camps; it needs the other side's telling.
+- `panasim` rewritten with the other side: COL and Haredim10 on the Tzivos Hashem emblem case (Ne'idos Chabad and
+  Rabbi David Nachshon had it registered as their own; the Chabad Youth Organization, which runs the Panasim, won in
+  Teves 5783), the English Wikipedia article and JDN (the Panasim's chairman heads the Kfar Chabad vaad). That keeping
+  the Panasim going broke Rabbi Ashkenazi's order is now marked as Chabadpedia's telling.
+- Wording, owner: "What the hell are Mashiach camps and Messianists? ... It's Mishachists and antis." So the politics text
+  says "mishichistim" / "mishichist" and "antis" / "anti" (Hebrew משיחיסטים, אנטים), never "messianists", "the Moshiach
+  camps" or "the two camps". The Moshiach entry is now "The mishichistim and the antis". Source titles stay as printed.

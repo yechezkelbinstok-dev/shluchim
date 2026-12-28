@@ -992,8 +992,8 @@
     "will",
     "moshiach"
    ],
-   "about": "Agudas Chassidei Chabad and Merkos, run by Yehuda Krinsky and Avraham Shemtov, own 770. The shul itself is run by gabbaim elected by the people who daven there, and they are with the camp that proclaims the Rebbe as Moshiach; a Yechi banner hangs over the aron. The owners have been in court to get the gabbaim out since 5765, and the case is still open.",
-   "about_he": "אגודת חסידי חב״ד ומרכז לעניני חינוך, בראשות הרב יהודה קרינסקי והרב אברהם שם טוב, הם הבעלים של 770. את בית הכנסת עצמו מנהלים גבאים שנבחרו על ידי המתפללים, והם מהמחנה שמכריז על הרבי כמשיח; שלט ״יחי״ תלוי מעל ארון הקודש. הבעלים מנסים בבית משפט להוציא את הגבאים מאז תשס״ה, והתיק עדיין פתוח."
+   "about": "Agudas Chassidei Chabad and Merkos, run by Yehuda Krinsky and Avraham Shemtov, own 770. The shul itself is run by gabbaim elected by the people who daven there, and they are mishichistim; a Yechi banner hangs over the aron. The owners have been in court to get the gabbaim out since 5765, and the case is still open.",
+   "about_he": "אגודת חסידי חב״ד ומרכז לעניני חינוך, בראשות הרב יהודה קרינסקי והרב אברהם שם טוב, הם הבעלים של 770. את בית הכנסת עצמו מנהלים גבאים שנבחרו על ידי המתפללים, והם משיחיסטים; שלט ״יחי״ תלוי מעל ארון הקודש. הבעלים מנסים בבית משפט להוציא את הגבאים מאז תשס״ה, והתיק עדיין פתוח."
   },
   {
    "id": "will",
@@ -1365,7 +1365,7 @@
     },
     {
      "when": "2024-06",
-     "what": "Chabad.info, which leans messianist and wanted a messianist rabbi added, wrote that new members were not on the agenda, that Havlin and Rabbi Yochanan Gurary asked to take it off and walked out after Gluckowsky scolded them, and that Rabbi Yosef Hecht was not there.",
+     "what": "Chabad.info, which is mishichist and wanted a mishichist rabbi added, wrote that new members were not on the agenda, that Havlin and Rabbi Yochanan Gurary asked to take it off and walked out after Gluckowsky scolded them, and that Rabbi Yosef Hecht was not there.",
      "src": [
       "cpinfo"
      ]
@@ -1414,7 +1414,7 @@
     }
    },
    "confidence": "medium",
-   "open": "How the meeting went is told by Chabad.info and Chabadpedia, both on the messianist side; Gluckowsky's side has not been read.",
+   "open": "How the meeting went is told by Chabad.info and Chabadpedia, both mishichist; Gluckowsky's side has not been read.",
    "related": [],
    "about": "Beis Din Rabbonei Chabad is the top Chabad body in Eretz Yisroel. In 5782 its secretary, Rabbi Yitzchak Yehuda Yeroslavsky, wrote a letter naming his son Zalman to take his place, and Rabbi Moshe Havlin of Kiryat Gat pushed it. The other dayanim wrote on the beis din's letterhead that the appointment was void, since Chabad does not name successors. In Iyar 5784, at a meeting called by Rabbi Mendel Gluckowsky, four members voted in six new ones, Zalman Yeroslavsky among them, while the other three were against it. Havlin, Rabbi Yochanan Gurary and Rabbi Yosef Hecht wrote that it was a grab and not valid, since a father can't vote his own son in. A month later the whole beis din backed the six and added three more.",
    "about_he": "בית דין רבני חב״ד הוא הגוף העליון של חב״ד בארץ הקודש. בתשפ״ב כתב מזכיר בית הדין, הרב יצחק יהודה ירוסלבסקי, מכתב שבו מינה את בנו הרב זלמן לממלא מקומו, והרב משה הבלין מקריית גת קידם את המינוי. שאר הדיינים כתבו על נייר המכתבים של בית הדין שהמינוי בטל ומבוטל, כי בחב״ד לא ממנים ממשיכים. באייר תשפ״ד, באסיפה שכינס הרב מנחם מענדל גלוכובסקי, הצביעו ארבעה חברים על צירוף שישה חדשים, ובהם זלמן ירוסלבסקי, ושלושת האחרים התנגדו. הבלין, הרב יוחנן גוראריה והרב יוסף הכט כתבו שזה מחטף ושההחלטה בטלה, כי אב לא יכול להצביע על מינוי בנו. כעבור חודש בירך כל בית הדין על הששה והוסיף עוד שלושה."
@@ -1509,8 +1509,8 @@
   },
   {
    "id": "moshiach",
-   "title": "The two camps over proclaiming Moshiach",
-   "title_he": "שני המחנות בשאלת ההכרזה על משיח",
+   "title": "The mishichistim and the antis",
+   "title_he": "המשיחיסטים והאנטים",
    "kinds": [
     "faction",
     "ouster"
@@ -1537,7 +1537,7 @@
       "Rabbi Shmuel Butman",
       "Rabbi Shalom Dov Wolpe"
      ],
-     "role": "Proclaim the Rebbe as Moshiach (Butman chaired the International Campaign to Bring Moshiach)",
+     "role": "Mishichistim (Butman chaired the International Campaign to Bring Moshiach)",
      "with": [
       "about 250 rabbis who signed"
      ]
@@ -1546,7 +1546,7 @@
      "who": [
       "Eight of the movement's leaders"
      ],
-     "role": "Signed that proclaiming the Rebbe as Moshiach is \"clearly contrary to the Rebbe's wishes\"",
+     "role": "Antis; signed that proclaiming the Rebbe as Moshiach is \"clearly contrary to the Rebbe's wishes\"",
      "with": [
       "Moni Ender, spokesman of Chabad in Israel",
       "Rabbi Levi Shemtov"
@@ -1563,7 +1563,7 @@
     },
     {
      "when": "1994",
-     "what": "A Brooklyn beis din ruled that the movement must not split and the camps must not attack each other in public.",
+     "what": "A Brooklyn beis din ruled that the movement must not split and the two sides must not attack each other in public.",
      "src": [
       "fwd12444"
      ]
@@ -1608,8 +1608,8 @@
     "770",
     "tokyo"
    ],
-   "about": "Lubavitch has two camps: those who proclaim the Rebbe as Moshiach, and those who say that goes against the Rebbe's wishes. A beis din in Brooklyn ruled that the movement must not split and that the camps must not attack each other in public, and it has stayed one movement.",
-   "about_he": "בליובאוויטש יש שני מחנות: אלה שמכריזים על הרבי כמשיח, ואלה שאומרים שזה נגד רצון הרבי. בית דין בברוקלין פסק שאסור לתנועה להתפלג ושאסור למחנות לתקוף זה את זה בפומבי, והיא נשארה תנועה אחת."
+   "about": "Lubavitch is split between the mishichistim, who proclaim the Rebbe as Moshiach, and the antis, who say that goes against the Rebbe's wishes. A beis din in Brooklyn ruled that the movement must not split and that the two sides must not attack each other in public, and it has stayed one movement.",
+   "about_he": "ליובאוויטש מחולקת בין המשיחיסטים, שמכריזים על הרבי כמשיח, לבין האנטים, שאומרים שזה נגד רצון הרבי. בית דין בברוקלין פסק שאסור לתנועה להתפלג ושאסור לשני הצדדים לתקוף זה את זה בפומבי, והיא נשארה תנועה אחת."
   },
   {
    "id": "crown-heights-shomrim",
@@ -1635,7 +1635,7 @@
      "who": [
       "The Shomrim"
      ],
-     "role": "Kept the name; mostly not messianists",
+     "role": "Kept the name; mostly antis",
      "with": []
     },
     {
@@ -1644,7 +1644,7 @@
      ],
      "role": "The side that left",
      "with": [
-      "Levi Huebner, a lawyer in the Shmira and with the messianists"
+      "Levi Huebner, a lawyer in the Shmira and a mishichist"
      ]
     }
    ],
@@ -1659,7 +1659,7 @@
     },
     {
      "when": "2007-12",
-     "what": "Bochurim of the two Moshiach camps fought over a bed in the dormitory at 749 Eastern Parkway. Six Shomrim came on the call and were charged with gang assault. The Shomrim said they had been ambushed.",
+     "what": "Mishichist and anti bochurim fought over a bed in the dormitory at 749 Eastern Parkway. Six Shomrim came on the call and were charged with gang assault. The Shomrim said they had been ambushed.",
      "src": [
       "shaer",
       "collive"
@@ -1700,8 +1700,8 @@
     "moshiach",
     "770"
    ],
-   "about": "In 5759 the Crown Heights Shomrim split in two. The side that kept the name Shomrim said the other side had been part of a bank robbery. The other side, which now patrols as the Shmira, said it was really a failed takeover by the Shomrim. The split follows the Moshiach camps: the Shomrim are mostly not messianists, and Levi Huebner, a lawyer in the Shmira, is with the messianists. In 5768 bochurim of the two camps fought over a bed in the dormitory at 749 Eastern Parkway, and six Shomrim who came on the call were charged with gang assault. Huebner had pushed the city to charge them, and he sued for the bochurim. In 5770 the jury acquitted five of the six and found one guilty of a minor misdemeanor. The trial did not end the fight.",
-   "about_he": "בתשנ״ט התפצלו השומרים בקראון הייטס לשניים. הצד ששמר על השם ״שומרים״ טען שהצד השני היה שותף לשוד בנק. הצד השני, שמסייר היום בשם ״שמירה״, אמר שבעצם היה זה ניסיון השתלטות כושל של השומרים. הפיצול הולך לפי המחנות בעניין משיח: השומרים ברובם לא משיחיסטים, ולוי הובנר, עורך דין בשמירה, הוא מהמחנה המשיחיסטי. בתשס״ח רבו בחורים משני המחנות על מיטה בפנימייה ב־749 איסטרן פארקווי, ושישה שומרים שהגיעו לקריאה הואשמו בתקיפה בחבורה. הובנר הוא שלחץ על הרשויות להגיש את האישום, והוא גם תבע בשם הבחורים. בתש״ע זיכה חבר המושבעים חמישה מהשישה, ואחד הורשע בעבירה קלה. המשפט לא סיים את הריב."
+   "about": "In 5759 the Crown Heights Shomrim split in two. The side that kept the name Shomrim said the other side had been part of a bank robbery. The other side, which now patrols as the Shmira, said it was really a failed takeover by the Shomrim. The split follows the mishichistim and the antis: the Shomrim are mostly antis, and Levi Huebner, a lawyer in the Shmira, is a mishichist. In 5768 mishichist and anti bochurim fought over a bed in the dormitory at 749 Eastern Parkway, and six Shomrim who came on the call were charged with gang assault. Huebner had pushed the city to charge them, and he sued for the bochurim. In 5770 the jury acquitted five of the six and found one guilty of a minor misdemeanor. The trial did not end the fight.",
+   "about_he": "בתשנ״ט התפצלו השומרים בקראון הייטס לשניים. הצד ששמר על השם ״שומרים״ טען שהצד השני היה שותף לשוד בנק. הצד השני, שמסייר היום בשם ״שמירה״, אמר שבעצם היה זה ניסיון השתלטות כושל של השומרים. הפיצול הולך לפי משיחיסטים ואנטים: השומרים ברובם אנטים, ולוי הובנר, עורך דין בשמירה, הוא משיחיסט. בתשס״ח רבו בחורים משיחיסטים ואנטים על מיטה בפנימייה ב־749 איסטרן פארקווי, ושישה שומרים שהגיעו לקריאה הואשמו בתקיפה בחבורה. הובנר הוא שלחץ על הרשויות להגיש את האישום, והוא גם תבע בשם הבחורים. בתש״ע זיכה חבר המושבעים חמישה מהשישה, ואחד הורשע בעבירה קלה. המשפט לא סיים את הריב."
   },
   {
    "id": "boteach",
@@ -1934,8 +1934,8 @@
   },
   {
    "id": "panasim",
-   "title": "The Panasim and Tzivos Hashem",
-   "title_he": "הפנסאים וצבאות השם",
+   "title": "The Panasim and the mishichistim over the children's groups",
+   "title_he": "הפנסאים והמשיחיסטים על ארגוני הילדים",
    "kinds": [
     "umbrella",
     "faction",
@@ -1951,20 +1951,22 @@
     }
    ],
    "start": "2009-11",
-   "end": "2023",
+   "end": "2023-01",
    "sides": [
     {
      "who": [
       "The Panasim"
      ],
-     "role": "Founded Cheshvan 5770 by Kfar Chabad yeshiva students as 'Tzivos Hashem Kfar Chabad'; keep away from naming the Rebbe as Moshiach",
-     "with": []
+     "role": "Started in Cheshvan 5770 by Kfar Chabad yeshiva students as Tzivos Hashem Kfar Chabad, an anti group; run by the Chabad Youth Organization, whose chairman, Rabbi Shimon Rabinowitz, heads the Kfar Chabad vaad",
+     "with": [
+      "Rabbi Yehuda Krinsky, Rabbi Yitzchak Yehuda Yeroslavsky, Rabbi Mendel Gluckowsky and Rabbi Mendel Kotlarsky, who testified for them"
+     ]
     },
     {
      "who": [
-      "Rabbi Mordechai Shmuel Ashkenazi"
+      "Ogen"
      ],
-     "role": "Rav of Kfar Chabad, who ordered them and the messianist 'Ogen' closed",
+     "role": "The mishichist children's group in Kfar Chabad",
      "with": [],
      "against": [
       0
@@ -1972,9 +1974,9 @@
     },
     {
      "who": [
-      "Tzivos Hashem in Eretz Yisroel"
+      "Ne'idos Chabad and Rabbi David Nachshon"
      ],
-     "role": "Run by Rabbi David Nachshon's Neidus",
+     "role": "Had the Tzivos Hashem emblem registered as their own trademark",
      "with": [],
      "against": [
       0
@@ -1984,30 +1986,34 @@
    "story": [
     {
      "when": "2009-11",
-     "what": "Yeshiva students in Kfar Chabad started \"Tzivos Hashem Kfar Chabad\".",
+     "what": "Half a year after the mishichist group Ogen started, yeshiva students in Kfar Chabad started an anti children's group, Tzivos Hashem Kfar Chabad.",
      "src": [
-      "cp-panasim"
+      "cp-panasim",
+      "wiki"
      ]
     },
     {
      "when": "2010",
-     "what": "After fights among the village's children, Ashkenazi ordered both groups closed and one program run under the vaad. Ogen obeyed. The other kept going, renamed itself the Panasim and spread around the country.",
+     "what": "After fights among the village's children, Rabbi Mordechai Shmuel Ashkenazi ordered both groups closed and one program run by the Kfar Chabad vaad. Ogen closed. The other renamed itself the Panasim and kept going. Chabadpedia, which is mishichist, says that went against his order; the English Wikipedia article, which reads as written from the Panasim side, does not.",
      "src": [
-      "cp-panasim"
+      "cp-panasim",
+      "wiki"
      ]
     },
     {
      "when": "2018",
-     "what": "The Panasim went to the trademark registrar to strike out Tzivos Hashem's registered emblem.",
+     "what": "The Chabad Youth Organization, which runs the Panasim, asked the trademark registrar to strike out the Tzivos Hashem emblem, which Ne'idos Chabad in Eretz HaKodesh and Rabbi David Nachshon had registered as their own. Chabadpedia calls the other side Tzivos Hashem in Eretz Yisroel.",
      "src": [
+      "col",
       "cp-panasim"
      ]
     },
     {
-     "when": "2023",
-     "what": "The registrar ruled the emblem open to everyone and gave the Panasim their costs.",
+     "when": "2023-01",
+     "what": "After about five years the registrar accepted all of their claims and opened the emblem to everyone. Rabbi Yehuda Krinsky, Rabbi Yeroslavsky and Rabbi Gluckowsky of the beis din, and Rabbi Mendel Kotlarsky had written testimony for them. Haredim10 called it a win over the mishichistim.",
      "src": [
-      "cp-panasim"
+      "col",
+      "ch10"
      ]
     }
    ],
@@ -2017,12 +2023,39 @@
      "by": "Chabadpedia (copy of Dec 24, 2026)",
      "date": "",
      "url": ""
+    },
+    "wiki": {
+     "title": "Panasaim",
+     "by": "Wikipedia",
+     "date": "",
+     "url": "https://en.wikipedia.org/wiki/Panasaim"
+    },
+    "col": {
+     "title": "ניצחון מוחלט ל'ארגון נוער חב\"ד' במשפט על סמל צבאות השם",
+     "by": "COL",
+     "date": "",
+     "url": "https://col.org.il/news/143107"
+    },
+    "ch10": {
+     "title": "צהלה בחב\"ד: ניצחו במשפט על סמל 'צבאות ה' את ה'משיחיסטים'",
+     "by": "Haredim10",
+     "date": "2023-01-04",
+     "url": "https://ch10.co.il/news/790302/"
+    },
+    "jdn": {
+     "title": "דובר צה\"ל ו׳הינוקא׳ בהתוועדות י\"ט כסלו המסורתית בכפר חב\"ד",
+     "by": "JDN",
+     "date": "",
+     "url": "https://www.jdn.co.il/municipal/2322406/"
     }
    },
-   "confidence": "low",
-   "open": "Chabadpedia only.",
-   "about": "Yeshiva students in Kfar Chabad started a children's group of their own, which stays away from proclaiming the Rebbe as Moshiach. After fights among the village's children, Rabbi Ashkenazi ordered it and the messianist group, Ogen, closed. Ogen closed; the other kept going against his order, renamed itself the Panasim and spread around the country. Later it went to law against Tzivos Hashem in Eretz Yisroel to cancel its registered emblem, and in 5783 the registrar ruled the emblem open to everyone.",
-   "about_he": "תלמידי ישיבה בכפר חב״ד הקימו קבוצת ילדים משלהם, שמתרחקת מההכרזה על הרבי כמשיח. אחרי מריבות בין ילדי הכפר, הורה הרב אשכנזי לסגור אותה ואת הקבוצה המשיחיסטית, ״אוגן״. ״אוגן״ נסגרה; השנייה המשיכה בניגוד להוראה, קראה לעצמה ״הפנסאים״ והתפשטה בכל הארץ. מאוחר יותר תבעה את צבאות השם בארץ ישראל כדי לבטל את הסמל הרשום שלו, ובתשפ״ג פסק הרשם שהסמל פתוח לכולם."
+   "confidence": "medium",
+   "open": "Whether keeping the Panasim going broke Rabbi Ashkenazi's order is told only by Chabadpedia, which is mishichist.",
+   "about": "A mishichist children's group, Ogen, was running in Kfar Chabad, and in 5770 yeshiva students started an anti one, called Tzivos Hashem Kfar Chabad. The village's children fought over it, and the rav, Rabbi Mordechai Shmuel Ashkenazi, ordered both closed and one program run by the Kfar Chabad vaad. Ogen closed. The other renamed itself the Panasim, kept going and spread around the country. The Tzivos Hashem emblem was registered as the private trademark of Rabbi David Nachshon's Ne'idos Chabad, a mishichist group. The Chabad Youth Organization, which runs the Panasim, took it to the trademark registrar, and in Teves 5783, after about five years, the registrar opened the emblem to everyone.",
+   "about_he": "בכפר חב״ד פעלה קבוצת ילדים משיחיסטית, ״אוגן״, ובתש״ע הקימו תלמידי ישיבה קבוצה של אנטים, בשם ״צבאות השם כפר חב״ד״. ילדי הכפר רבו על זה, ורב הכפר, הרב מרדכי שמואל אשכנזי, הורה לסגור את שתיהן ולהפעיל תוכנית אחת של ועד כפר חב״ד. ״אוגן״ נסגרה. השנייה קראה לעצמה ״הפנסאים״, המשיכה והתפשטה בכל הארץ. סמל צבאות השם היה רשום כסימן מסחר פרטי של ״ניידות חב״ד״ של הרב דוד נחשון, ארגון משיחיסטי. ארגון נוער חב״ד, שמפעיל את הפנסאים, פנה לרשם סימני המסחר, ובטבת תשפ״ג, אחרי כחמש שנים, פתח הרשם את הסמל לשימוש כולם.",
+   "others": [
+    "Rabbi Mordechai Shmuel Ashkenazi, rav of Kfar Chabad, who ordered both children's groups closed"
+   ]
   },
   {
    "id": "karpov",
@@ -2475,7 +2508,7 @@
     }
    },
    "confidence": "medium",
-   "open": "The CJN piece names no one; Edery's story appears on the messianist site m770.org.",
+   "open": "The CJN piece names no one; Edery's story appears on the mishichist site m770.org.",
    "related": [
     "moshiach"
    ],
@@ -3197,6 +3230,8 @@
   "Rabbi Yochanan Gurary": "הרב יוחנן גוראריה",
   "Rabbi Yosef Hecht": "הרב יוסף הכט",
   "Rabbi Yaakov Slonim": "הרב יעקב סלונים",
-  "the gabbai": "הגבאי"
+  "the gabbai": "הגבאי",
+  "Ogen": "אוגן",
+  "Ne'idos Chabad and Rabbi David Nachshon": "ניידות חב״ד והרב דוד נחשון"
  }
 }
