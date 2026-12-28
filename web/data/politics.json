@@ -4834,6 +4834,129 @@
    "related": [],
    "about": "In 5775 Oholei Torah's board of fourteen, enlarged at Rabbi Joseph Rosenfeld's own insistence, hired Rabbi Michoel Druin to replace the dean of forty years, Rabbi Hershel Lustig. After a campaign of pashkevilim against Druin, Rosenfeld took the board to a din Torah before Rabbi Osdoba's Beis Din, got an order stopping it from hiring a dean, and un-hired Druin. The board said the fight started when it let go the eighth-grade principal, Rosenfeld's grandson, that Rosenfeld was trying to take the mosad private, and that the $2 million from the Charidy campaign went into an account it couldn't see. It sued Citibank to take Rosenfeld off the school's accounts, the hearings went its way, and in Sivan 5776 both sides signed a letter of peace.",
    "about_he": "בתשע״ה הוועד של אהלי תורה, ארבעה עשר חברים שצורפו בלחץ של הרב יוסף רוזנפלד עצמו, קיבל את הרב מיכאל דרוין במקום המנהל הרוחני של ארבעים שנה, הרב הערשל לוסטיג. אחרי מסע פשקווילים נגד דרוין, רוזנפלד תבע את הוועד לדין תורה בבית הדין של הרב אוסדאבא, קיבל צו שאוסר עליו לקבל מנהל, וביטל את קבלתו של דרוין. הוועד אמר שהמריבה התחילה כשפיטר את מנהל כיתה ח׳, נכדו של רוזנפלד, שרוזנפלד מנסה להפוך את המוסד לפרטי, ושיותר משני מיליון הדולר מקמפיין צ׳רידי נכנסו לחשבון שהוועד לא רואה. הוועד תבע את סיטיבנק להוריד את רוזנפלד מזכות החתימה בחשבונות, הדיונים בבית המשפט הלכו לטובתו, ובסיון תשע״ו שני הצדדים חתמו על מכתב שלום."
+  },
+  {
+   "id": "gaon-club",
+   "title": "Nachman Sudak and the Vogels over the Gaon Club",
+   "title_he": "הרב נחמן סודק ומשפחת פוגל על מועדון גאון",
+   "kinds": [
+    "money",
+    "beis-din",
+    "ouster"
+   ],
+   "where": [
+    {
+     "place": "The Gaon Club, off Bond Street, London",
+     "country": "GB",
+     "lat": 51.5133,
+     "lon": -0.149
+    }
+   ],
+   "start": "2007",
+   "end": "2008",
+   "sides": [
+    {
+     "who": [
+      "Rabbi Nachman Sudak",
+      "Rabbi Yitzchok Sufrin"
+     ],
+     "role": "Trustees of the Lubavitch Foundation; took the Vogel brothers to the London Beth Din",
+     "with": [
+      "Rabbi Shlomo Levin"
+     ]
+    },
+    {
+     "who": [
+      "Rabbi Faivish Vogel",
+      "Rabbi Mendy Vogel",
+      "Rabbi Yosef Vogel"
+     ],
+     "role": "Faivish Vogel was Lubavitch UK's chief fundraiser and a trustee; his sons Mendy and Yosef ran the Gaon Club",
+     "with": []
+    }
+   ],
+   "others": [
+    "The London Beth Din"
+   ],
+   "story": [
+    {
+     "when": "2007-01",
+     "what": "The Gaon Club, the Vogel brothers' club for young professionals, moves into a building off Bond Street given to it rent-free. The Chief Rabbi, Jonathan Sacks, is at the opening.",
+     "src": [
+      "jc",
+      "sj"
+     ]
+    },
+    {
+     "when": "2007",
+     "what": "A rift opens between Faivish Vogel and the other trustees, Sudak and Sufrin, who pass on complaints from donors \"alarmed by the lavish expenditure on The Gaon Club in its glitzy new premises\". The sons say they are undermined by \"backstabbing emanating from the very highest echelons of the Lubavitch establishment\" and a \"whispering campaign\" about their spending and accounts.",
+     "src": [
+      "jc"
+     ]
+    },
+    {
+     "when": "2007-11",
+     "what": "Mendy and Yosef Vogel are out of Lubavitch UK. They say they were \"forced out of an organisation which they loyally served\".",
+     "src": [
+      "jc"
+     ]
+    },
+    {
+     "when": "2007-12",
+     "what": "Lubavitch takes them to the London Beth Din, which bars them for six months from outreach and fundraising without the dayanim's permission and from the names Lubavitch and Gaon Club, and gives Lubavitch the premises and the files. Their own claim that Lubavitch constructively dismissed them is left for a later hearing.",
+     "src": [
+      "sj",
+      "jc"
+     ]
+    },
+    {
+     "when": "2007-12",
+     "what": "Shlomo Levin writes to donors that almost all of the year's £750,000 went on the Gaon Club's salaries and activities, leaving debts in unpaid teachers' salaries, bank loans and taxes. The foundation is £1.5 million in debt, its teachers unpaid since April, and the club is closed. Faivish Vogel resigns.",
+     "src": [
+      "jc",
+      "sj",
+      "ejp"
+     ]
+    },
+    {
+     "when": "2008-03-21",
+     "what": "Lubavitch starts looking for a new chief executive and director of fundraising \"to repair the rift caused by the departure of its former chief fundraiser, Rabbi Faivish Vogel\".",
+     "src": [
+      "jc2008"
+     ]
+    }
+   ],
+   "src": {
+    "sj": {
+     "title": "Lubavitch rabbi rift",
+     "by": "Leslie Bunder, Something Jewish (the Internet Archive's copy of Oct 7, 2008)",
+     "date": "2007-12-21",
+     "url": "http://web.archive.org/web/20081007014710/http://www.somethingjewish.co.uk/articles/2602_lubavitch_rabbi_rift.htm"
+    },
+    "jc": {
+     "title": "Cash crisis tears apart Lubavitch",
+     "by": "The Jewish Chronicle, as copied on the blog Lubavitch In the News",
+     "date": "2007-12",
+     "url": "https://mikveh.blogspot.com/2007/12/cash-crisis-tears-apart-lubavitch.html"
+    },
+    "ejp": {
+     "title": "Mendy Vogel, Where Are You?",
+     "by": "eJewishPhilanthropy",
+     "date": "2007-12-26",
+     "url": "https://ejewishphilanthropy.com/mendy-vogel-where-are-you"
+    },
+    "jc2008": {
+     "title": "Chabad seeks a new chief executive",
+     "by": "Leon Symons, The Jewish Chronicle",
+     "date": "2008-03-21",
+     "url": "https://www.pressreader.com/uk/the-jewish-chronicle/20080321/281784214802459"
+    }
+   },
+   "confidence": "medium",
+   "open": "How the brothers' claim against Lubavitch ended wasn't found.",
+   "related": [],
+   "about": "Rabbi Faivish Vogel was Lubavitch UK's chief fundraiser, and his sons Mendy and Yosef ran the Gaon Club, a club for young professionals off Bond Street that opened in its new building in 5767 with the Chief Rabbi at the opening. The other trustees of the Lubavitch Foundation, Rabbi Nachman Sudak and Rabbi Yitzchok Sufrin, passed on donors' complaints about what the club cost, and the sons said the backstabbing came from the very top. In Teves 5768 Lubavitch took the brothers to the London Beth Din, which barred them for six months from outreach and fundraising and from the names Lubavitch and Gaon Club, and gave Lubavitch the premises and the files. Rabbi Shlomo Levin wrote to donors that almost all of the year's £750,000 had gone on the club and that the foundation was £1.5 million in debt, with its teachers unpaid. The club closed, and Faivish Vogel resigned.",
+   "about_he": "הרב פייוויש פוגל היה המגייס הראשי של חב״ד בבריטניה, ובניו מענדי ויוסף ניהלו את מועדון גאון, מועדון לאנשי מקצוע צעירים ליד רחוב בונד, שנפתח בבניינו החדש בתשס״ז והרב הראשי של בריטניה נכח בפתיחה. שאר הנאמנים של קרן ליובאוויטש, הרב נחמן סודק והרב יצחק סופרין, העבירו תלונות של תורמים על מה שהמועדון עולה, והבנים אמרו שהסכין בגב באה מהצמרת. בטבת תשס״ח תבעה ליובאוויטש את האחים לבית הדין של לונדון, שאסר עליהם לחצי שנה פעילות קירוב וגיוס כספים ואת השמות ליובאוויטש ומועדון גאון, ונתן לליובאוויטש את המקום ואת התיקים. הרב שלמה לוין כתב לתורמים שכמעט כל 750 אלף הליש״ט של השנה הלכו למועדון ושהקרן בחוב של מיליון וחצי ליש״ט, והמורים לא קיבלו משכורת. המועדון נסגר, והרב פייוויש פוגל התפטר."
   }
  ],
  "people": [
@@ -5151,6 +5274,22 @@
    "centers": [
     "150727"
    ]
+  },
+  {
+   "name": "Rabbi Nachman Sudak",
+   "heads": [
+    "united-kingdom"
+   ],
+   "former": true,
+   "centers": [
+    "117824"
+   ]
+  },
+  {
+   "name": "Rabbi Yitzchok Sufrin",
+   "centers": [
+    "117824"
+   ]
   }
  ],
  "names_he": {
@@ -5313,6 +5452,13 @@
   "Rabbi Hershel Lustig": "הרב הערשל לוסטיג",
   "Rabbi Michoel Druin": "הרב מיכאל דרוין",
   "Rabbi Sholom Goldstein": "הרב שלום גולדשטיין",
-  "Rabbi Leizer Teitelbaum": "הרב ליזר טייטלבוים"
+  "Rabbi Leizer Teitelbaum": "הרב ליזר טייטלבוים",
+  "Rabbi Nachman Sudak": "הרב נחמן סודק",
+  "Rabbi Yitzchok Sufrin": "הרב יצחק סופרין",
+  "Rabbi Shlomo Levin": "הרב שלמה לוין",
+  "Rabbi Faivish Vogel": "הרב פייוויש פוגל",
+  "Rabbi Mendy Vogel": "הרב מענדי פוגל",
+  "Rabbi Yosef Vogel": "הרב יוסף פוגל",
+  "The London Beth Din": "בית הדין של לונדון"
  }
 }
