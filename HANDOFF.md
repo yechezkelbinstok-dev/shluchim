@@ -6746,3 +6746,4 @@ only what both sides agree on, and a story line that rests on them says whose te
   Chabad of Melbourne CBD (Herzog, still running it: CrownHeights.info 846785). People entries for both, so the
   fights show on their cards. Not found: any house of Naparstek's after 2003, of Hadjadj's after UCSD, or of
   Steiner's after GW (the GW students' group is unaffiliated).
+- Sub-shetachim lines (Dec 28, owner: "by South Bay, there's almost no lines"): `sub-line` and `sub-line3` are now drawn over the street map's roads (before its first `bridge_` layer), not under its water, where the roads and town shading hid them in a city. A copy of the street map's water, `sub-sea`, is drawn over them so they still stop at the real coast; `lookBase` gives it the water's colour in every look. Flat map: no change.

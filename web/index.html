@@ -3042,6 +3042,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
           }
         }
         map.setPaintProperty(id, prop, v);
+        if (id === 'water' && map.getLayer('sub-sea')) map.setPaintProperty('sub-sea', prop, v); // (the sea over the regions' lines, the same)
       }
     }
   }
@@ -3284,9 +3285,18 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     // (under the street map's water, as the shades are: a line between two regions ends at the real coast, not out at sea
     // where the coarser coast it was cut to lies offshore; owner, Dec 27, of Tel Aviv's: "a lot of stuff going into the C
     // too much instead of ending at the border properly")
-    add({ id: 'sub-line', type: 'line', source: 'sub', filter: ['all', ['==', ['geometry-type'], 'LineString'], ['!', ['has', 'lvl3']]], layout: { 'line-join': 'round', 'line-cap': 'round' } }, under);
+    // (now over the streets, under their bridges: under the water, as before, the streets and the town shading hid them
+    // in a city, owner, Dec 28: "by South Bay, there's almost no lines"; and under a copy of the street map's sea, sub-sea,
+    // so they still end at the real coast)
+    const subAt = physicalOK && !flat ? (map.getStyle().layers.find((l) => /^bridge_/.test(l.id)) || {}).id || over : under;
+    add({ id: 'sub-line', type: 'line', source: 'sub', filter: ['all', ['==', ['geometry-type'], 'LineString'], ['!', ['has', 'lvl3']]], layout: { 'line-join': 'round', 'line-cap': 'round' } }, subAt);
     // (a local area's line, inside its sub-shetach: dotted, so it reads as a part of that region, not a region beside it)
-    add({ id: 'sub-line3', type: 'line', source: 'sub', filter: ['all', ['==', ['geometry-type'], 'LineString'], ['has', 'lvl3']], layout: { 'line-join': 'round', 'line-cap': 'round' } }, under);
+    add({ id: 'sub-line3', type: 'line', source: 'sub', filter: ['all', ['==', ['geometry-type'], 'LineString'], ['has', 'lvl3']], layout: { 'line-join': 'round', 'line-cap': 'round' } }, subAt);
+    if (physicalOK && !flat) {
+      const w = map.getStyle().layers.find((l) => l.id === 'water' && l.type === 'fill');
+      if (w && !map.getLayer('sub-sea')) map.addLayer({ id: 'sub-sea', type: 'fill', source: w.source, 'source-layer': w['source-layer'], ...(w.filter ? { filter: w.filter } : {}),
+        layout: { visibility: 'none' }, paint: { ...(w.paint || {}), 'fill-color': map.getPaintProperty('water', 'fill-color') || (w.paint || {})['fill-color'] } }, subAt);
+    }
     add({ id: 'box-line', type: 'line', source: 'boxes', filter: ['==', ['geometry-type'], 'Polygon'] }, over);
     add({ id: 'box-name', type: 'symbol', source: 'boxes', filter: ['==', ['geometry-type'], 'Point'],
       layout: { 'text-field': ['upcase', ['get', 'name']], 'text-font': F_REG, 'text-size': 10, 'text-letter-spacing': 0.12, 'text-anchor': 'top-left', 'text-offset': [0.5, 0.45], 'text-allow-overlap': true, 'text-ignore-placement': true } }, over);
@@ -3826,6 +3836,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
       show(id('cap-names'), on && state.capitals && !street);
       show(id('honor'), on);
       for (const lid of ['sub-fill', 'sub-line', 'sub-line3']) show(id(lid), on && subOn);
+      show(id('sub-sea'), on && subOn); // (no such layer on the flat map: there the map's own sea is drawn over them)
       show(id('sub-names'), on && subOn && state.labels !== 'off');
       paint(id('sub-fill'), 'fill-color', pal.ink);
       paint(id('sub-fill'), 'fill-opacity', ['case', ['has', 'lvl3'], 0, 0.07]);
