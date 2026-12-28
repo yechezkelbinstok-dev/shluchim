@@ -22,10 +22,14 @@ Where a source only says "in the Alter Rebbe's days" I used 1783, when he is bac
 - **Dubrovna**: 1750 to the end of Part 1. The same; the Tzemach Tzedek's yeshiva 5604, the Rebbe Rashab's factory 5662 (Chabadpedia).
 - **Polotzk**: 1760 to the end of Part 1. Reb Yisroel of Polotzk, talmid of the Maggid; Chabad rabbonim after (Chabadpedia).
 - **Amtchislav**: from the start. Jews there from 1590, 552 on the poll tax of 1765 (Encyclopaedia Judaica); the Purim of Amtchislav, 5604 (Chabadpedia).
-- **Tolotchin**: from the start. A Jewish town from the third quarter of the 17th century (shtetle.com).
 - **Smorgon**: from the start. A kehilla from the 17th century, 649 on the poll tax of 1765 (Encyclopaedia Judaica).
 - **Novardok**: from the start. 893 on the poll tax of 1765, with the villages (Encyclopaedia Judaica).
 - **Vilkomir**: from the start. Jews from 1685, 716 counted in 1766 (Encyclopaedia Judaica).
+- **Satanov**: from the start. The leading kehilla of Podolye, 1,369 on the poll tax of 1765 (Encyclopaedia Judaica); Reb Yisroel Charif, talmid of the Baal Shem Tov (Chabadpedia).
+- **Sharigrad** (Shargorod): from the start. The biggest kehilla of Podolye, 2,210 in 1765; the Toldos its rav until 1748 (Encyclopaedia Judaica).
+- **Nemirov**: from the start. 602 on the poll tax of 1765 (Encyclopaedia Judaica); the Toldos its rav 5512 to 5530 (Chabadpedia).
+- **Tchernobyl**: from the start. 695 on the poll tax of 1765; Reb Nochum, the Meor Einayim, later (Encyclopaedia Judaica).
+- **Belaya Tzerkov**: from the start. 1,876 on the poll tax of 1765, with the places around it (Encyclopaedia Judaica).
 - **Shklov**: 1760 to the end of Part 1. Its lomdim, then misnagdim and chassidim both; the Alter Rebbe there 5531 (Chabadpedia).
 - **Velizh**: 1783 to the end of Part 1. Most of its Jews Chabad; its head knew the Alter Rebbe (Chabadpedia, and Chabadpedia on the blood libel).
 - **Dokshitz**: 1783 to the end of Part 1. Chassidim of the Alter Rebbe, until the war (Chabadpedia).
@@ -63,13 +67,13 @@ Where a source only says "in the Alter Rebbe's days" I used 1783, when he is bac
 - **Mezritch**: 1760 to 1773. The Maggid (Chabadpedia).
 - **Rovno**: 1770 to 1773. The Maggid; the Alter Rebbe writes from there 1770-72 (Vedaata).
 - **Anipoli**: 1770 to 1801. The Maggid's last months and ohel, Reb Zushe to 5560 (Chabadpedia).
-- **Polonne**: 1750 to 1784. The Mochiach, then the Toldos (Chabadpedia).
+- **Polonne**: from the start. The Mochiach, then the Toldos from 5530 (Chabadpedia).
 - **Koretz**: 1760 to 1810. Reb Pinchos; where the Toldos and the Maggid were first printed, 5540-41 (Chabadpedia).
 - **Slavita**: 1791 to 1837. The press of the Tanya (Chabadpedia).
 - **Zhitomir**: 1770 to the end of Part 1. Reb Zev Wolf, talmid of the Maggid; the Mitteler Rebbe's mechutan 5568; the press from 5607 (Chabadpedia).
 - **Berditchev**: 1785 to the end of Part 1. Reb Levi Yitzchok from 5545 (Chabadpedia); then one of the biggest Jewish towns of Russia (Wikipedia).
 - **Breslov**: 1802 to 1845. Reb Nachman, then Reb Nosson.
-- **Uman**: 1810 to the end of Part 1. Reb Nachman is buried there (Wikipedia).
+- **Uman**: from the start. A Jewish town, struck in 1749 and 1768; fairs from 1761 (Encyclopaedia Judaica). Reb Nachman is buried there, 1810 (Wikipedia).
 - **Slonim**: 1857 to the end of Part 1. The Slonimer Rebbe; over 10,000 Jews by the end of the century (Wikipedia).
 
 ## Other great Jewish towns

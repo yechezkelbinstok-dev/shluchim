@@ -101,7 +101,8 @@ STRAIGHT = {'alter_rebbe': [14605, 15325, 17017], 'tzemach_tzedek': [3710]}     
 LEAST = {'tzemach_tzedek': [(1562, 1.9, 1415, 1795)]}      # (Lubavitch to Peterburg 1843: no farther out than this, so that RUSSIAN EMPIRE has gone out at the bottom before it comes in at the top)
 REST = {'alter_rebbe': [400]}                 # (the Alter Rebbe is born: the camera sets out for Liozna as the caption comes, and comes to rest there long and softly; notes 295, 297)
 TRIP = {'alter_rebbe': [(12148, 12088, 12223, 1.22, 0, -140)]}      # (to Peterburg, 1798)
-SEE = {'alter_rebbe': [(645, 1575, 9.216, 'Liozna', 925, 326), (1955, 2410, 1.306, 'Liozna', 1149, 150), (2905, 3770, 7.5, 'Liozna', 862, 440), (3958, 4945, 3.9, 'Liozna', 1000, 400), (5140, 5400, 9.216, 'Liozna', 925, 326), (5665, 5890, 3.3, 'Liozna', 1500, 420), (6190, 6600, 8.5, 'Liozna', 1180, 700)]}      # (from, to, px a km, a town and where it stands on the picture: note 308, the camera shows what the scene is about and no more)
+REGION = {'alter_rebbe': [(0, 6600, 'WHITE\nRUSSIA', 29.45, 54.8), (0, 6600, 'VOLIN', 25.6, 51.2), (0, 6600, 'PODOLYE', 26.9, 48.93), (0, 6600, 'UKRAINE', 30.3, 49.3), (0, 6600, 'LITTLE\nRUSSIA', 32.9, 50.6)]}; RSZ, RLS = 21, 3.8      # (from, to, name, where: the regions as the Rebbeim called them, notes 311, 312: smaller and softer than a country, one place each, there whenever the camera is on that land)
+SEE = {'alter_rebbe': [(0, 72, 1.02, 'Liozna', 1075, 125), (645, 1575, 9.216, 'Liozna', 925, 326), (1955, 2410, 1.1, 'Liozna', 1130, 112), (2905, 3770, 7.5, 'Liozna', 862, 440), (3958, 5403, 3.9, 'Liozna', 1000, 400), (5665, 5890, 3.3, 'Liozna', 1500, 420), (6190, 6600, 8.5, 'Liozna', 1180, 700)]}      # (from, to, px a km, a town and where it stands on the picture: note 308, the camera shows what the scene is about and no more)
 INTO = {'rr1930': [(8060, 8724)]}           # (over the ocean to New York, 1929)
 BEHIND = {('rr1930', 'Toronto'): 'date', **{('alter_rebbe', n): 'caption' for n in ('Mezhibuzh', 'Shklov', 'Mohilev ', 'Slutzk', 'Homel', 'Bychov', 'Bobruisk', 'Brody', 'Lemberg', 'Ostroh', 'Dubno', 'Berditchev', 'Lutzk')}}      # (towns the camera's move takes past the caption: they go by behind it and out at the edge, instead of fading in the middle of the picture; note 301)
 NUDGE = {'Horodok': -15}                        # (px: a name over its dot a little to one side, clear of his line; note 303)
@@ -494,7 +495,7 @@ class Film:
         s.state(day, sc); n = next(k for a, b, k in s.S if a <= day < b); p = skia.Path(); lod = at.level(s.area, sc)
         if ('path', name, n, lod) not in s._own: [p.addPath(at.path(g)) for q in ((name,) if isinstance(name, str) else name) for g in s._own[n, lod][q]]; s._own['path', name, n, lod] = p
         return s._own['path', name, n, lod]
-    ST = {'hq': ('s', 36, 7, .98), 'place': ('s', 31, 5.6, .97), 'mid': ('s', 29, 5, .96), 'chabad': ('m', 26, 4.2, .9), 'town': ('r', 23.5, 3.4, .82)}; GAP = {'hq': 7.6, 'place': 7.1, 'mid': 7, 'chabad': 6.7, 'town': 6.4}; STEP = 6
+    ST = {'hq': ('s', 36, 7, .98), 'place': ('s', 31, 5.6, .97), 'mid': ('s', 29, 5, .96), 'chabad': ('m', 26, 4.2, .9), 'known': ('m', 23.5, 3.6, .86), 'town': ('r', 23.5, 3.4, .82)}; GAP = {'hq': 7.6, 'place': 7.1, 'mid': 7, 'chabad': 6.7, 'known': 6.4, 'town': 6.4}; STEP = 6
     def sized(s, i, f):
         """how big a town's name is at a frame: [(look, strength)]"""
         z = s.TS.get(i) or [(0, 'town')]; j = max([k for k, (g, _) in enumerate(z) if g <= f], default=0); g = ease((f - z[j][0]) / 90) if j else 1
@@ -517,6 +518,9 @@ class Film:
         for i, (x, y) in enumerate(places(n, k, sz, max(12.6, dot * .68 + s.GAP[kd]) if wide else dot * .68 + s.GAP[kd])):
             y1 = Y + sz * .5 if i < 2 else Y + y + (sz * .1 if i in (2, 4, 6) else 0); x += NUDGE.get(n, 0) * (i in (2, 3)); o.append((X + x, y1 - sz * (1 if i < 2 else .8), X + x + w, y1))
         return tuple(o)
+    def regions(s, f):
+        if not hasattr(s, '_rg'): s._rg = [(a, b, t, tuple(np.array(pc.ll2(lo, la, s.area), float).ravel())) for a, b, t, lo, la in REGION.get(s.clip, ())]
+        return [(t, p) for a, b, t, p in s._rg if a <= f < b]
     def w(s, t, k, sz, ls=0): return s._w.setdefault((t, k, sz, ls), width(t, k, sz, ls))
     def before(s):
         """what the piece before leaves on the picture: its names (side and look) stay as they are, its dot goes slowly"""
@@ -586,6 +590,9 @@ class Film:
                 X0 += {'l': w / 2, 'c': 0, 'r': -w / 2}[al]
                 if not (-w / 2 - 40 < X0 < W + w / 2 + 40 and -90 < Y0 < H + 90): continue
                 [s.inked(c, f, t, v, X0, Y0 + (j - (len(q) - 1) / 2) * sz * 1.35 + sz * .36, sz, r[2], ls) for j, v in enumerate(q)]   # (the T'chum is no country: its own colour)
+            for t, (x, y) in s.regions(f):
+                X0, Y0 = scr((x, y)); q = t.split('\n'); w = max(s.w(v, 'm', RSZ, RLS) for v in q)
+                if -w / 2 - 20 < X0 < W + w / 2 + 20 and -60 < Y0 < H + 60: [name(c, v, X0, Y0 + (j - (len(q) - 1) / 2) * RSZ * 1.3 + RSZ * .36, 'm', RSZ, skia.ColorSetARGB(235, 112, 70, 30), 1., RLS, 'c', .8, 8) for j, v in enumerate(q)]
             [c.drawRect(skia.Rect.MakeLTRB(*b[:4]), skia.Paint(AntiAlias=True, Color=skia.ColorSetARGB(int(255 * b[4]), 0, 0, 0), BlendMode=skia.BlendMode.kDstOut, MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 7.))) for b in und if b[4] > .01]; c.restore()      # (a country's name that goes by under the date or a caption goes under it: the letters of the two never lie in each other)
             for i, R in s.P.items():
                 r = show(R)

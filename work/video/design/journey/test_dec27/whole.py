@@ -21,6 +21,13 @@ for i,R in s.PC.items():
         if any(a<=f<e for a,e,*_ in R):
             t,x,y,sz,ls=s.N[i][2:7]; x,y=s.mv[i][f] if i in s.mv else (x,y); d=(np.array((x,y))-ck[k])*sc[k]; X,Y=960+np.cos(ro[k])*d[0]-np.sin(ro[k])*d[1],540+np.sin(ro[k])*d[0]+np.cos(ro[k])*d[1]; q=film.co.lines(t); w=max(s.w(u,'m',sz,ls) for u in q); h=len(q)*sz*1.35; b[k]=(X-w/2-8,Y-h/2-4,X+w/2+8,Y+h/2+4)
     if not np.isnan(b).all(): LAND.append((s.N[i][2].replace('\n',' '),b))
+for t in sorted({t for f in F for t,_ in s.regions(f)}):
+    b=np.full((n,4),np.nan); q=t.split('\n'); w=max(s.w(u,'m',film.RSZ,film.RLS) for u in q); h=len(q)*film.RSZ*1.3
+    for k,f in enumerate(F):
+        p=dict(s.regions(f)).get(t)
+        if p is not None: X,Y=s.view(f)(np.atleast_2d(np.array(p,float)))[0]; b[k]=(X-w/2-7,Y-h/2-3,X+w/2+7,Y+h/2+3)
+    o=lambda a,c: (a[...,0]<c[...,2])&(a[...,2]>c[...,0])&(a[...,1]<c[...,3])&(a[...,3]>c[...,1]); vis=o(b,np.array([0,0,W,H])); cut=vis&~((b[:,0]>8)&(b[:,2]<W-8)&(b[:,1]>6)&(b[:,3]<H-6))&~mov
+    bad={'cut at rest':cut,'caption at rest':(o(b[:,None],N).any(1)|o(b[:,None],DT).any(1))&vis&~mov,**{k:o(b,L)&vis for k,L in LAND}}; print('    REGION',t.replace('\n',' '),'seen',int(F[vis].min()) if vis.any() else None,{k:[int(F[g].min()),int(F[g].max()),int(g.sum())] for k,g in bad.items() if g.any()}); LAND.append((t.replace('\n',' '),b))
 hit=lambda a,b: (a[...,0]<b[...,2])&(a[...,2]>b[...,0])&(a[...,1]<b[...,3])&(a[...,3]>b[...,1])
 WAY=[]; hd=np.zeros((n,2))
 for i,f in enumerate(F):
