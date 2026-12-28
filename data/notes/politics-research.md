@@ -238,3 +238,16 @@ https://www.jta.org/archive/major-australian-yeshiva-may-close-after-judges-ruli
 - Rabbi Binyomin Yehezkel Edery: came 1999 "to establish the first Chabad House in Japan"; his site says he was appointed Chief Rabbi of Japan by the Israeli Chief Rabbinate; runs Kosher Japan (KJ). https://chabadjapan.org/rabbi-binyomin-yehezkel-edery-appointed-as-chief-rabbi-of-japan-by-chief-rabbinate-of-israel-and-by-japanese-government/ ; his story is on the messianist site m770.org.
 - Rabbi Mendi Sudakevich: Chabad Lubavitch of Japan (chabad.org listing 118403); Instagram: "the official Head Rabbi of Japan Appointed by the world headquarters"; first came 1997 as a student sent by HQ (lubavitch.com).
 - CJN 2013: two centres "not on speaking terms", one messianist.
+
+## Leads checked Dec 28, 2026 (head shliach fights, North America): nothing usable
+- Ontario: The Canadian Jewish News (thecjn.ca, read through Firecrawl) searches for Grossbaum, Zaltzman, "Lubavitch Ontario JRCC" and "Chabad dispute" found no fight inside Lubavitch.
+- Denver: Intermountain Jewish News (coloradohistoricnewspapers.org, 1982-87) for Popack and Engel: only openings, dinners and camps.
+- Beverly Hills: nothing found on Illulian (JEM) against Cunin. Marina (Naparstek) is already in.
+- Boston and Mexico: COLlive (Apr 27, 2020) says only that the shluchim had no single structure and met on Zoom; it reports no fight.
+- The Turens (Chicago, Springfield IL), Hendel, Lerman, Kogan, Rabiski, Fogelman: COLlive, CrownHeights.info, ChabadInfo and Anash.org return only simchas and obituaries.
+- The Chabadpedia copy has no North American head shliach fight that isn't already in.
+
+## Leads still open
+- Maple Street Shul (Congregation Ahavas Moische), Crown Heights: Rabbi Eli Blachman's board against Joseph Katzoff, Shimon Herz, Meir Shlomo Junik, Dovid Leib Grossbaum and Michoel Slater. There was a Givas Hamorah beis din psak, a court case (Kings Co. 3895/12) and a contempt motion. Settled in July 2016. It belongs under fights over a shul. Read CrownHeights.info 43518, 46405 ("Fortitude and Faith: The Maple Street Shul Saga") and 540728 ("Maple Street Shul Dispute Settled").
+- Not yet searched: the regional Jewish papers (Jewish Exponent, Washington Jewish Week, Jewish Ledger, Jewish Link, Texas Jewish Post, Jewish News VA) for "Chabad dispute/lawsuit/feud/rift"; the Jewish Floridian (UF Digital Collections) for Korf and Lipskar; the Texas Jewish Post (Portal to Texas History); Cleveland after Alevsky; Illinois after Moscowitz; Montreal.
+- Israel: two feuding rabbis in Kfar Saba (COLlive, Apr 27, 2020).
