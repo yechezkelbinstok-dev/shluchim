@@ -3808,6 +3808,391 @@
    "about": "Schwartzie was the shliach at UCLA under Shlomo Cunin for about sixteen years. In 5748 he was mushroomized, and he opened the Chai Center in Los Angeles, which his family still runs.",
    "about_he": "שוורצי היה השליח באוניברסיטת UCLA תחת הרב שלמה קונין כשש עשרה שנה. בתשמ״ח הפכו אותו לפטרייה, והוא פתח בלוס אנג׳לס את מרכז חי, שמשפחתו מנהלת עד היום.",
    "ownerWord": "Owner, Dec 28, 2026: nobody \"leaves shlichus and goes mushroom\"; out of shlichus means kicked off or mushroomized."
+  },
+  {
+   "id": "kansas-city",
+   "title": "Sholom Wineberg and Ben Zion Friedman in Kansas City",
+   "title_he": "הרב שלום בער ויינברג והרב בן ציון פרידמן בקנזס סיטי",
+   "kinds": [
+    "head-v-shliach",
+    "umbrella",
+    "beis-din",
+    "breakaway"
+   ],
+   "where": [
+    {
+     "place": "Overland Park, Kansas",
+     "country": "US",
+     "lat": 38.93945,
+     "lon": -94.65616
+    }
+   ],
+   "start": "1997",
+   "end": null,
+   "sides": [
+    {
+     "who": [
+      "Rabbi Sholom Wineberg"
+     ],
+     "role": "Wrote to more than 100 of the Chabad House's supporters that Friedman was trying to usurp his authority",
+     "with": []
+    },
+    {
+     "who": [
+      "Rabbi Ben Zion Friedman"
+     ],
+     "role": "His second-in-command; opened the Torah Learning Center in Overland Park, a mushroom today",
+     "with": [
+      "Esther Friedman"
+     ],
+     "against": [
+      0
+     ]
+    }
+   ],
+   "others": [
+    "Dr. Stanley Brand, president of the Chabad House's board: \"both of them have been wonderful in the community, but this is a situation that needs to be settled from within\""
+   ],
+   "story": [
+    {
+     "when": "1997",
+     "what": "Wineberg and Friedman stop speaking to each other.",
+     "src": [
+      "jp-1998"
+     ]
+    },
+    {
+     "when": "1998-05-06",
+     "what": "The Jewish Post, from the Kansas City Jewish Chronicle: every try at settling who controls the Chabad House has failed, and a beis din in New York is to decide between Wineberg and Friedman. Wineberg has written to more than 100 of the Chabad House's supporters that Friedman \"was attempting to usurp his authority and undermine the work\". The supporters are split over who is to blame.",
+     "src": [
+      "jp-1998"
+     ]
+    },
+    {
+     "when": "1998",
+     "what": "Friedman and his wife Esther open the Torah Learning Center in Overland Park.",
+     "src": [
+      "tlc",
+      "chi-2006"
+     ]
+    },
+    {
+     "when": "2007-11-22",
+     "what": "Lubavitch.com still writes up Friedman's Torah Learning Center as a Lubavitch house: in 5764 (\"the Lubavitch Torah Learning Center\"), its new building's groundbreaking in 5768 and its opening in 5769.",
+     "src": [
+      "lub-2003",
+      "lub-2007",
+      "lub-2009"
+     ]
+    },
+    {
+     "when": "2026-10",
+     "what": "The DansDeals master list of unofficial Chabad houses has the Torah Learning Center as a mushroom.",
+     "src": [
+      "dd"
+     ]
+    }
+   ],
+   "src": {
+    "jp-1998": {
+     "title": "… in Kansas City dispute",
+     "by": "Jewish Post (Indianapolis), page 1, from the Kansas City Jewish Chronicle (Hoosier State Chronicles)",
+     "date": "1998-05-06",
+     "url": "https://newspapers.library.in.gov/?a=d&d=JPOST19980506-01.1.1"
+    },
+    "tlc": {
+     "title": "About",
+     "by": "Torah Learning Center (torahkc.org)",
+     "date": "",
+     "url": "https://www.torahkc.org/about"
+    },
+    "chi-2006": {
+     "title": "Young Lubavitchers bolster staffs of Torah Learning Center in Kansas",
+     "by": "Kansas City Jewish Chronicle (reprinted by CrownHeights.info)",
+     "date": "2006-01-21",
+     "url": "https://crownheights.info/general/1396/young-lubavitchers-bolster-staffs-of-torah-learning-center-in-kansas"
+    },
+    "lub-2003": {
+     "title": "Lubavitch Rabbi in Leavenworth",
+     "by": "Fay Kranz Greene, lubavitch.com",
+     "date": "2003-11-13",
+     "url": "https://www.lubavitch.com/lubavitch-rabbi-in-leavenworth/"
+    },
+    "lub-2007": {
+     "title": "Groundbreaking at Kansas Chabad Torah Learning Center",
+     "by": "Fay Kranz Greene, lubavitch.com",
+     "date": "2007-11-22",
+     "url": "https://lubavitch.com/groundbreaking-at-kansas-chabad-torah-learning-center"
+    },
+    "lub-2009": {
+     "title": "Zalcman Torah Learning Center opens in Overland Park, Kansas",
+     "by": "lubavitch.com (photos)",
+     "date": "2009-06-18",
+     "url": "https://www.lubavitch.com/photo_gallery/zalcman-torah-learning-center-opens-in-overland-park-kansas/"
+    },
+    "dd": {
+     "title": "Master List Of Unofficial Chabad Houses",
+     "by": "DansDeals forum, topic 102660",
+     "date": "2026-10-07",
+     "url": ""
+    }
+   },
+   "confidence": "medium",
+   "open": "What the beis din in New York ruled, and when the Torah Learning Center became a mushroom, wasn't found. The Kansas City Jewish Chronicle's own report wasn't read, only the Jewish Post's item from it.",
+   "related": [],
+   "about": "Ben Zion Friedman was Sholom Wineberg's second-in-command at the Chabad House in Kansas City. By 5758 the two hadn't spoken for a year and were fighting over who controls the Chabad House. Wineberg wrote to more than 100 of its supporters that Friedman was trying to usurp his authority and undermine the work, the supporters split, and a beis din in New York was to decide it. Friedman and his wife Esther then opened the Torah Learning Center in Overland Park. Lubavitch.com was still writing it up as a Lubavitch house in 5769; today it is a mushroom.",
+   "about_he": "הרב בן ציון פרידמן היה סגנו של הרב שלום בער ויינברג בבית חב״ד בקנזס סיטי. בתשנ״ח כבר שנה שהשניים לא דיברו זה עם זה, והם נלחמו על השליטה בבית חב״ד. ויינברג כתב ליותר ממאה מתומכי בית חב״ד שפרידמן מנסה לגזול את סמכותו ולחתור תחת העבודה, התומכים נחלקו, ובית דין בניו יורק היה אמור להכריע. אחר כך פתחו פרידמן ורעייתו אסתר את מרכז לימוד התורה באוברלנד פארק. אתר lubavitch.com עוד כתב עליו כעל בית של ליובאוויטש בתשס״ט; היום הוא פטרייה."
+  },
+  {
+   "id": "marlboro",
+   "title": "Boruch Chazanow and Moshe Herson against Yossi Kanelsky's shul in Marlboro",
+   "title_he": "הרב ברוך חזנוב והרב משה הערסאן נגד בית הכנסת של הרב יוסי קנלסקי במרלבורו",
+   "kinds": [
+    "turf",
+    "breakaway"
+   ],
+   "where": [
+    {
+     "place": "Marlboro, New Jersey",
+     "country": "US",
+     "lat": 40.32744,
+     "lon": -74.2446
+    }
+   ],
+   "start": "2011-05",
+   "end": "2011",
+   "sides": [
+    {
+     "who": [
+      "Rabbi Boruch Chazanow",
+      "Rabbi Moshe Herson"
+     ],
+     "role": "Fought Kanelsky's new shul in Marlboro, in Chazanow's Western Monmouth",
+     "with": []
+    },
+    {
+     "who": [
+      "Rabbi Yossi Kanelsky"
+     ],
+     "role": "Moved his shul from Old Bridge to Marlboro; mushroomized by the agreement",
+     "with": [
+      "Dina Kanelsky"
+     ],
+     "against": [
+      0
+     ]
+    }
+   ],
+   "others": [
+    "The Central Committee of Chabad-Lubavitch Rabbis in the United States and Canada, under whose agreement it was settled"
+   ],
+   "story": [
+    {
+     "when": "2004",
+     "what": "Bris Avrohom of Old Bridge starts in a meeting room at an apartment complex, mostly for immigrants from the former Soviet Union. Yossi Kanelsky, Mottel Kanelsky's son, leads it.",
+     "src": [
+      "njjn-2011"
+     ]
+    },
+    {
+     "when": "2011-05",
+     "what": "Kanelsky closes it and opens the Center for Jewish Life on Route 79 in Marlboro, in the former Monmouth Worship Center.",
+     "src": [
+      "njjn-2011"
+     ]
+    },
+    {
+     "when": "2011",
+     "what": "Chazanow and Herson challenge it. \"Under an agreement with the Central Committee of Chabad-Lubavitch Rabbis in the United States and Canada, the new center will not be associated with Chabad-Lubavitch or its affiliates, such as Bris Avrohom.\"",
+     "src": [
+      "njjn-2011"
+     ]
+    }
+   ],
+   "src": {
+    "njjn-2011": {
+     "title": "In building shul in Marlboro, rabbi fulfills ‘lifelong dream’",
+     "by": "NJJN Staff, New Jersey Jewish News",
+     "date": "2011-06-08",
+     "url": "https://njjewishnews.timesofisrael.com/in-building-shul-in-marlboro-rabbi-fulfills-lifelong-dream/"
+    }
+   },
+   "confidence": "medium",
+   "open": "Only one report was read. It doesn't say what the challenge was over, and nothing later was found on whether the Center for Jewish Life is still a mushroom.",
+   "related": [],
+   "about": "Yossi Kanelsky, Mottel Kanelsky's son, ran Bris Avrohom of Old Bridge. In 5771 he closed it and opened the Center for Jewish Life in Marlboro, in Boruch Chazanow's Western Monmouth. Chazanow and Moshe Herson fought it, and an agreement before the Central Committee of Chabad-Lubavitch Rabbis mushroomized it: the new center \"will not be associated with Chabad-Lubavitch or its affiliates, such as Bris Avrohom\".",
+   "about_he": "הרב יוסי קנלסקי, בנו של הרב מוטל קנלסקי, ניהל את ברית אברהם באולד ברידג׳. בתשע״א סגר אותו ופתח את המרכז לחיים יהודיים במרלבורו, במערב מונמות׳ של הרב ברוך חזנוב. חזנוב והרב משה הערסאן נאבקו בו, והסכם לפני הוועד המרכזי של רבני חב״ד בארצות הברית וקנדה הפך אותו לפטרייה: המרכז החדש ״לא יהיה קשור לחב״ד-ליובאוויטש או לגופים הקשורים אליה, כמו ברית אברהם״."
+  },
+  {
+   "id": "machne-menachem",
+   "title": "Yaakov Spritzer and his partners over Camp Machne Menachem",
+   "title_he": "הרב יעקב שפריצר ושותפיו על קעמפ מחנה מנחם",
+   "kinds": [
+    "umbrella",
+    "property",
+    "money",
+    "beis-din",
+    "court"
+   ],
+   "where": [
+    {
+     "place": "Lackawaxen, Pennsylvania",
+     "country": "US",
+     "lat": 41.4834,
+     "lon": -74.9865
+    }
+   ],
+   "start": "1996",
+   "end": "2010-03-04",
+   "sides": [
+    {
+     "who": [
+      "Rabbi Yaakov Spritzer"
+     ],
+     "role": "Put his own money into the camp and took it over, filed it for bankruptcy, and in the end got its land",
+     "with": [
+      "Rabbi Yehuda Kalman Marlow"
+     ]
+    },
+    {
+     "who": [
+      "Rabbi Shmuel Heber",
+      "Yosef Goldman",
+      "Mendel Hershkop"
+     ],
+     "role": "The other three founders; told him in 5757 to stop acting for the camp and won control of it in court in 5763",
+     "with": [
+      "Levi Heber"
+     ],
+     "against": [
+      0
+     ]
+    }
+   ],
+   "others": [],
+   "story": [
+    {
+     "when": "1995-07-21",
+     "what": "Spritzer, Shmuel Heber, Yosef Goldman and Mendel Hershkop set up Machne Menachem for a summer camp for boys.",
+     "src": [
+      "bk-2010",
+      "cp"
+     ]
+    },
+    {
+     "when": "1996",
+     "what": "Chabadpedia's account: a fight over how the camp is run goes to a din Torah before Rabbi Marlow.",
+     "src": [
+      "cp"
+     ]
+    },
+    {
+     "when": "1996-05-20",
+     "what": "The camp buys land in the Poconos, at Lackawaxen. Money is short from the start; Spritzer puts in his own, and takes over running it.",
+     "src": [
+      "bk-2010",
+      "cp"
+     ]
+    },
+    {
+     "when": "1997-03-17",
+     "what": "Three of the four directors resolve that Spritzer take no further action for the camp.",
+     "src": [
+      "bk-2010",
+      "npi-2010"
+     ]
+    },
+    {
+     "when": "1997-12-09",
+     "what": "Chabadpedia's account: Marlow rules that Spritzer runs the camp. The other partners won't keep the ruling, and that winter it goes to court in New York, where in 5759 Marlow testifies for Spritzer.",
+     "src": [
+      "cp"
+     ]
+    },
+    {
+     "when": "2001-12-06",
+     "what": "Spritzer has the camp give him a $1,000,000 mortgage on its land, then files it for bankruptcy.",
+     "src": [
+      "bk-2010",
+      "npi-2010"
+     ]
+    },
+    {
+     "when": "2002-10-21",
+     "what": "The federal court in New York rules that the four founders were the only lawful directors all along. Spritzer loses control and is off the board; the court had found he \"arrogated to himself the affairs of the Corporation\".",
+     "src": [
+      "bk-2010",
+      "bk-2006"
+     ]
+    },
+    {
+     "when": "2006-09-06",
+     "what": "Spritzer's own plan is confirmed: the land goes to a new nonprofit under him.",
+     "src": [
+      "bk-2006",
+      "bk-2010"
+     ]
+    },
+    {
+     "when": "2007-04-19",
+     "what": "The Third Circuit upholds the court below, which threw out the board's plan for the bankruptcy: Levi Heber, a director's son, had bought four creditors' claims, and the board moved them into the insiders' class. The courts call it gerrymandering the vote.",
+     "src": [
+      "ca3-2007"
+     ]
+    },
+    {
+     "when": "2007-07",
+     "what": "Chabadpedia's account: that summer Spritzer opens the camp again as Chayolei Hamelech.",
+     "src": [
+      "cp"
+     ]
+    },
+    {
+     "when": "2010-03-04",
+     "what": "The bankruptcy court allows $76,000 of Spritzer's $1,012,454 claim. Almost all the money, it finds, was given, not lent, and his own testimony was \"equivocal at best\".",
+     "src": [
+      "bk-2010",
+      "npi-2010"
+     ]
+    }
+   ],
+   "src": {
+    "bk-2010": {
+     "title": "In re Machne Menachem, Inc. (Debtor's Objection to Allowance of Claim of Yaakov Spritzer)",
+     "by": "U.S. Bankruptcy Court, Middle District of Pennsylvania, No. 5-01-bk-04926 (govinfo)",
+     "date": "2010-03-04",
+     "url": "https://www.govinfo.gov/content/pkg/USCOURTS-pamb-5_01-bk-04926/pdf/USCOURTS-pamb-5_01-bk-04926-4.pdf"
+    },
+    "bk-2006": {
+     "title": "In re Machne Menachem, Inc. (Confirmation of Modified Second Amended Plan Filed by Yaakov Spritzer)",
+     "by": "U.S. Bankruptcy Court, Middle District of Pennsylvania, No. 5-01-bk-04926 (govinfo)",
+     "date": "2006-09-06",
+     "url": "https://www.govinfo.gov/content/pkg/USCOURTS-pamb-5_01-bk-04926/pdf/USCOURTS-pamb-5_01-bk-04926-1.pdf"
+    },
+    "ca3-2007": {
+     "title": "In re Machne Menachem, Inc., 233 F. App'x 119",
+     "by": "U.S. Court of Appeals for the Third Circuit (CourtListener)",
+     "date": "2007-04-19",
+     "url": "https://www.courtlistener.com/opinion/3028704/in-re-machne-menachem-inc/"
+    },
+    "npi-2010": {
+     "title": "Director’s Advances to Charity Lost in Bankruptcy",
+     "by": "Nonprofit Issues",
+     "date": "2010-04",
+     "url": "https://www.nonprofitissues.com/node/669"
+    },
+    "cp": {
+     "title": "חיילי המלך (קעמפ)",
+     "by": "Chabadpedia (copy of Dec 24, 2026)",
+     "date": "",
+     "url": ""
+    }
+   },
+   "confidence": "high",
+   "open": "The din Torah before Rabbi Marlow and the 5767 reopening are only in Chabadpedia, which leans Spritzer's way. Nonprofit Issues says it was Spritzer's son who bought up the claims; the Third Circuit's ruling says Levi Heber, a director's son, did. What the fight was over at the start isn't in the court rulings read.",
+   "related": [],
+   "about": "Yaakov Spritzer, Shmuel Heber, Yosef Goldman and Mendel Hershkop set up Camp Machne Menachem in 5755 and in 5756 bought its land at Lackawaxen in the Poconos. Spritzer paid its bills with his own money and took it over, and in 5757 the other three voted that he stop acting for the camp. By Chabadpedia's account a din Torah before Rabbi Marlow ruled in Kislev 5758 that Spritzer runs it, the partners wouldn't keep the ruling, and it went to court in New York. Spritzer had the camp give him a $1,000,000 mortgage on its land and filed it for bankruptcy in 5762; in 5763 the court in New York ruled for the other three and he was off the board. In the bankruptcy, Heber's son Levi bought up creditors' claims for the board's plan, and the courts threw it out as gerrymandering the vote. Spritzer's own plan passed in 5766 and the land went to a new nonprofit under him; Chabadpedia says he opened it again as Chayolei Hamelech in 5767. In 5770 the court allowed $76,000 of his $1,012,454 claim and called the rest gifts.",
+   "about_he": "הרב יעקב שפריצר, הרב שמואל הבר, יוסף גולדמן ומענדל הרשקופ הקימו את קעמפ מחנה מנחם בתשנ״ה, ובתשנ״ו קנו לו קרקע בלאקוואקסן שבהרי הפוקונו. שפריצר שילם את חובות הקעמפ מכספו ותפס את השליטה בו, ובתשנ״ז החליטו שלושת האחרים שאסור לו לפעול עוד בשם הקעמפ. לפי חב״דפדיה, דין תורה לפני הרב מרלו פסק בכסלו תשנ״ח ששפריצר ינהל אותו, השותפים לא קיבלו את הפסק, והעניין עבר לבית משפט בניו יורק. שפריצר רשם לעצמו משכנתא של מיליון דולר על קרקע הקעמפ והגיש בשמו בקשה לפשיטת רגל בתשס״ב; בתשס״ג פסק בית המשפט בניו יורק לטובת שלושת האחרים, ושפריצר יצא מההנהלה. בפשיטת הרגל קנה לוי הבר, בנו של הרב הבר, תביעות של נושים לטובת התוכנית של ההנהלה, ובתי המשפט פסלו אותה כמניפולציה בהצבעה. התוכנית של שפריצר עצמו אושרה בתשס״ו והקרקע עברה לעמותה חדשה בראשותו; לפי חב״דפדיה פתח בה מחדש את חיילי המלך בתשס״ז. בתש״ע הכיר בית המשפט רק ב־76,000 דולר מתוך תביעה של 1,012,454 דולר שלו, ואת השאר ראה כמתנות."
   }
  ],
  "people": [
@@ -4034,6 +4419,45 @@
    "centers": [
     "118342"
    ]
+  },
+  {
+   "name": "Rabbi Sholom Wineberg",
+   "heads": [
+    "kansas-missouri"
+   ],
+   "centers": [
+    "117620"
+   ]
+  },
+  {
+   "name": "Rabbi Ben Zion Friedman",
+   "heads": [],
+   "centers": [
+    "extra-us-overland-park-tlc"
+   ]
+  },
+  {
+   "name": "Rabbi Moshe Herson",
+   "heads": [
+    "new-jersey"
+   ],
+   "former": true
+  },
+  {
+   "name": "Rabbi Boruch Chazanow",
+   "heads": [
+    "western-monmouth"
+   ],
+   "centers": [
+    "117654"
+   ]
+  },
+  {
+   "name": "Rabbi Yossi Kanelsky",
+   "heads": [],
+   "centers": [
+    "extra-us-marlboro-cjl-kanelsky"
+   ]
   }
  ],
  "names_he": {
@@ -4119,6 +4543,19 @@
   "Rabbi Boaz Vituk": "הרב בועז ויטוק",
   "Rabbi Yehuda Hadjadj": "הרב יהודה חדג׳אג׳",
   "Rabbi Shlomo Schwartz": "הרב שלמה שוורץ",
-  "Rabbi Shmuel Cunin": "הרב שמואל קונין"
+  "Rabbi Shmuel Cunin": "הרב שמואל קונין",
+  "Rabbi Sholom Wineberg": "הרב שלום בער ויינברג",
+  "Rabbi Ben Zion Friedman": "הרב בן ציון פרידמן",
+  "Esther Friedman": "אסתר פרידמן",
+  "Rabbi Boruch Chazanow": "הרב ברוך חזנוב",
+  "Rabbi Moshe Herson": "הרב משה הערסאן",
+  "Rabbi Yossi Kanelsky": "הרב יוסי קנלסקי",
+  "Dina Kanelsky": "דינה קנלסקי",
+  "Rabbi Yaakov Spritzer": "הרב יעקב שפריצר",
+  "Rabbi Yehuda Kalman Marlow": "הרב יהודה קלמן מרלו",
+  "Rabbi Shmuel Heber": "הרב שמואל הבר",
+  "Yosef Goldman": "יוסף גולדמן",
+  "Mendel Hershkop": "מענדל הרשקופ",
+  "Levi Heber": "לוי הבר"
  }
 }
