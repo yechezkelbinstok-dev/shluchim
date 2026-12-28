@@ -6693,3 +6693,12 @@ only what both sides agree on, and a story line that rests on them says whose te
 - The `faction` kind now reads "Mishichistim and antis" / "משיחיסטים ואנטים" (was "Camps inside Chabad").
 - Looked at and left out: Kansas City (Friedman and Wineberg): only the 1998 Jewish Post item; the site
   rabbibenzionfriedman.com is a custody-case attack page, not a Lubavitch fight.
+- Two more (40 threads): `ucsd`, Fradkin firing Rabbi Yehuda Hadjadj from Chabad at UCSD in Elul 5782 after his
+  conviction in the Goldstein donation-matching scheme (San Diego Jewish World, Sep 21, 2022, read in full: the
+  Vaad Hashluchim meeting, the Sept 12 letter, Mendy Cunin's "tabling this week at UCSD"; Shmuel and Mushka Cunin,
+  5406100, after him); `chai-center`, Schwartzie leaving Cunin in 5748 (JTA, Sep 16, 1992: "I wanted to be more
+  innovative"; Jewish Journal obituary, Feb 8, 2017). Not found: anything on Zaltzman in Niagara beyond what
+  extra-centers.json has.
+- Still open for North America: the Carlebach network and Herson (only NJJN 2019 "not affiliated"), Kanelsky and
+  the 2011 Marlboro settlement (NJJN Jun 8, 2011, URL not found again), Lerman in Sag Harbor, Kogan on Staten
+  Island, Maon Noam in Toronto, Kansas City (one 1998 source).

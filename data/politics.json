@@ -3555,6 +3555,184 @@
    "related": [],
    "about": "Since 5761 Moshe Liberow has been Chabad of Colorado's shliach in Colorado Springs. Boaz Vituk, who grew up in Eretz Yisroel and served in the US Army at Fort Carson, runs a second shul there under the name Chabad of Colorado Springs, not under Merkos. In 5783 Merkos said he is not its shliach and that his claim is \"dishonest mumbo-jumbo\". Vituk says there are \"various shades of Chabad\" and that the fight is over \"the Messiah, redemption\". Both shuls are running.",
    "about_he": "מאז תשס״א הרב משה ליברוב הוא השליח של חב״ד קולורדו בקולורדו ספרינגס. הרב בועז ויטוק, שגדל בארץ ושירת בצבא האמריקאי בפורט קרסון, מנהל שם בית כנסת שני בשם חב״ד של קולורדו ספרינגס, לא תחת המרכז לעניני חינוך. בתשפ״ג אמר המרכז שהוא אינו שליח שלו ושהטענה שלו היא ״קשקוש לא ישר״. ויטוק אומר שיש ״גוונים שונים של חב״ד״ ושהריב הוא על ״המשיח, הגאולה״. שני בתי הכנסת פועלים."
+  },
+  {
+   "id": "ucsd",
+   "title": "Yonah Fradkin and Yehuda Hadjadj at UCSD",
+   "title_he": "הרב יונה פרדקין והרב יהודה חדג׳אג׳ באוניברסיטת סן דייגו",
+   "kinds": [
+    "head-v-shliach",
+    "ouster",
+    "campus"
+   ],
+   "where": [
+    {
+     "place": "UC San Diego, California",
+     "country": "US",
+     "lat": 32.8801,
+     "lon": -117.234
+    }
+   ],
+   "start": "2022",
+   "end": "2022-09",
+   "sides": [
+    {
+     "who": [
+      "Rabbi Yonah Fradkin",
+      "Rabbi Shmuel Cunin"
+     ],
+     "role": "Fradkin fired Hadjadj; Shmuel and Mushka Cunin were sent to UCSD after him",
+     "with": [
+      "the Vaad Hashluchim of San Diego",
+      "Rabbi Mendy Cunin of Chabad of California"
+     ]
+    },
+    {
+     "who": [
+      "Rabbi Yehuda Hadjadj"
+     ],
+     "role": "Ran Chabad at UCSD; kept calling it Chabad after he was fired",
+     "with": [],
+     "against": [
+      0
+     ]
+    }
+   ],
+   "others": [],
+   "story": [
+    {
+     "when": "2022",
+     "what": "Hadjadj is convicted in federal court and given probation over a donation-matching scheme with Yisroel Goldstein of Poway: donors gave to the Friendship Circle, got most of it back, and had their employer match it; Hadjadj raised about $40,000 for Chabad at UCSD this way.",
+     "src": [
+      "sdjw-2022"
+     ]
+    },
+    {
+     "when": "2022-07",
+     "what": "At a meeting of the Vaad Hashluchim of San Diego, Hadjadj agrees to stop calling himself a shliach and to stop using the name Chabad; he says he will call his place something like \"Bet Yehuda\". He is allowed to keep living in the house.",
+     "src": [
+      "sdjw-2022"
+     ]
+    },
+    {
+     "when": "2022-09-12",
+     "what": "Fradkin writes to him: \"You have been relieved of your duties. Due to your felony conviction you are no longer considered a Shliach/Emissary of the Chabad Movement.\" He must stop calling himself Chabad of UCSD.",
+     "src": [
+      "sdjw-2022"
+     ]
+    },
+    {
+     "when": "2022-09-20",
+     "what": "Mendy Cunin: Hadjadj \"has been tabling this week at UCSD and fraudulently presenting and advertising his activities as Chabad\". Shmuel and Mushka Cunin are named the new shluchim at UCSD.",
+     "src": [
+      "sdjw-2022"
+     ]
+    }
+   ],
+   "src": {
+    "sdjw-2022": {
+     "title": "Firing and a Resignation Request at Local Chabads",
+     "by": "San Diego Jewish World",
+     "date": "2022-09-21",
+     "url": "https://www.sdjewishworld.com/?p=159572"
+    }
+   },
+   "confidence": "medium",
+   "open": "Only one report was read in full.",
+   "related": [
+    "poway"
+   ],
+   "about": "Yehuda Hadjadj ran Chabad at UCSD under Yonah Fradkin. In 5782 he was convicted in federal court in the same donation-matching scheme that sent Yisroel Goldstein of Poway to prison. Before the Vaad Hashluchim of San Diego he agreed to stop using the Chabad name, then kept calling himself a shliach. In Elul 5782 Fradkin fired him, the same week he moved against Mendel Goldstein in Poway, and Chabad of California sent Shmuel and Mushka Cunin to UCSD.",
+   "about_he": "הרב יהודה חדג׳אג׳ ניהל את חב״ד באוניברסיטת סן דייגו תחת הרב יונה פרדקין. בתשפ״ב הורשע בבית משפט פדרלי באותה תוכנית של תרומות מוכפלות שבגללה נשלח הרב ישראל גולדשטיין מפוואי לכלא. לפני ועד השלוחים של סן דייגו הסכים להפסיק להשתמש בשם חב״ד, ואחר כך המשיך לקרוא לעצמו שליח. באלול תשפ״ב פרדקין פיטר אותו, באותו שבוע שבו פעל נגד הרב מענדל גולדשטיין בפוואי, וחב״ד של קליפורניה שלחה את הרב שמואל ומושקא קונין לאוניברסיטה."
+  },
+  {
+   "id": "chai-center",
+   "title": "Shlomo Cunin and Schwartzie",
+   "title_he": "הרב שלמה קונין והרב שלמה שוורץ (שוורצי)",
+   "kinds": [
+    "head-v-shliach",
+    "breakaway",
+    "campus"
+   ],
+   "where": [
+    {
+     "place": "Los Angeles, California",
+     "country": "US",
+     "lat": 34.0736,
+     "lon": -118.3386
+    }
+   ],
+   "start": "1988",
+   "end": "1988",
+   "sides": [
+    {
+     "who": [
+      "Rabbi Boruch Shlomo Cunin"
+     ],
+     "role": "Brought Schwartzie to Chabad and to UCLA",
+     "with": []
+    },
+    {
+     "who": [
+      "Rabbi Shlomo Schwartz"
+     ],
+     "role": "Left in 5748 and started the Chai Center",
+     "with": [
+      "Olivia Schwartz",
+      "their son Rabbi Mendel Schwartz, who runs it now"
+     ],
+     "against": [
+      0
+     ]
+    }
+   ],
+   "others": [],
+   "story": [
+    {
+     "when": "",
+     "what": "Schwartzie meets Cunin at Yeshiva University, leaves YU for the Rabbinical College of America, and through Cunin becomes the Chabad rabbi at UCLA, for 16 or 17 years.",
+     "src": [
+      "jj-2017",
+      "jta-1992"
+     ]
+    },
+    {
+     "when": "1988",
+     "what": "He leaves Chabad of California and starts the Chai Center with his wife Olivia: Friday night dinners for strangers in their home and free Yomim Noraim davening. He says he left because \"I wanted to be more innovative\", and that his old colleagues \"secretly applaud my work.\"",
+     "src": [
+      "jta-1992",
+      "jj-2017"
+     ]
+    },
+    {
+     "when": "2017-02-08",
+     "what": "Schwartzie passes away. His wife and son run the Chai Center, which is not on chabad.org.",
+     "src": [
+      "jj-2017"
+     ]
+    }
+   ],
+   "src": {
+    "jta-1992": {
+     "title": "Rosh Hashanah feature (14): L.A.'s most unorthodox Orthodox rabbi conducts holiday services",
+     "by": "JTA",
+     "date": "1992-09-16",
+     "url": "https://www.jta.org/archive/rosh-hashanah-feature-14-l-a-s-most-unorthodox-orthodox-rabbi-conducts-holiday-hasidic-reform-se"
+    },
+    "jj-2017": {
+     "title": "Rabbi Shlomo Schwartz, \"Schwartzie,\" veteran activist of Jewish outreach, dies at 71",
+     "by": "Jewish Journal",
+     "date": "2017-02-08",
+     "url": "https://jewishjournal.com/judaism/obituaries/214687/rabbi-shlomo-schwartz-schwartzie-veteran-activist-jewish-outreach-dies-71/"
+    }
+   },
+   "confidence": "medium",
+   "open": "Neither report says what passed between him and Cunin when he left.",
+   "related": [
+    "marina"
+   ],
+   "about": "Shlomo \"Schwartzie\" Schwartz came to Chabad through Shlomo Cunin and was the Chabad rabbi at UCLA under him for about sixteen years. In 5748 he left Chabad of California and started his own Chai Center with his wife Olivia, best known for Friday night dinners for strangers. He said he wanted \"to be more innovative\", and that his old colleagues \"secretly applaud my work\". His family runs it still, outside Merkos.",
+   "about_he": "הרב שלמה ״שוורצי״ שוורץ התקרב לחב״ד דרך הרב שלמה קונין, והיה הרב של חב״ד באוניברסיטת UCLA תחתיו כשש עשרה שנה. בתשמ״ח עזב את חב״ד של קליפורניה והקים עם אשתו אוליביה את מרכז חי שלו, הידוע בסעודות שבת לזרים. הוא אמר שרצה ״להיות חדשני יותר״, ושחבריו לשעבר ״מריעים לעבודה שלי בסתר״. משפחתו מנהלת אותו עד היום, מחוץ למרכז לעניני חינוך."
   }
  ],
  "people": [
@@ -3753,6 +3931,20 @@
    "centers": [
     "extra-chabad-southern-ohio"
    ]
+  },
+  {
+   "name": "Rabbi Shmuel Cunin",
+   "heads": [],
+   "centers": [
+    "5406100"
+   ]
+  },
+  {
+   "name": "Rabbi Shlomo Schwartz",
+   "heads": [],
+   "centers": [
+    "extra-us-la-chai-center"
+   ]
   }
  ],
  "names_he": {
@@ -3835,6 +4027,9 @@
   "Rabbi Yisroel Mangel": "הרב ישראל מאנגעל",
   "Rabbi Sholom Ber Kalmanson": "הרב שלום בער קלמנסון",
   "Rabbi Moshe Liberow": "הרב משה ליברוב",
-  "Rabbi Boaz Vituk": "הרב בועז ויטוק"
+  "Rabbi Boaz Vituk": "הרב בועז ויטוק",
+  "Rabbi Yehuda Hadjadj": "הרב יהודה חדג׳אג׳",
+  "Rabbi Shlomo Schwartz": "הרב שלמה שוורץ",
+  "Rabbi Shmuel Cunin": "הרב שמואל קונין"
  }
 }
