@@ -4343,6 +4343,140 @@
    "related": [],
    "about": "Nir Gurevitch, whom the Rebbe sent to Australia, has been rabbi of the Gold Coast Hebrew Congregation in Surfers Paradise since 5753. In 5763 Moshe Serebryanski, Reb Arel Serebryanski's nephew, opened Chabad of the Gold Coast there. In 5771 Gurevitch said there can't be two shluchim and that New York doesn't want Serebryanski. Gutnick, Groner and Reb Arel put out a statement that both stay shluchim and work in harmony; Gurevitch wouldn't accept it and took it to the beis din in New York. By The Fifth Chelek's account, Merkos then took Reb Arel off as a shliach, for refusing the beis din, and took his nephew off the list with him. Today Gurevitch is the shliach on the Gold Coast and Moshe Serebryanski's house is a mushroom.",
    "about_he": "הרב ניר גורביץ׳, שהרבי שלח לאוסטרליה, הוא רב קהילת גולד קוסט העברית בסרפרס פרדייז מאז תשנ״ג. בתשס״ג פתח שם הרב משה סרבריאנסקי, אחיינו של הרב אהרן (ארל) סרברנסקי, את חב״ד גולד קוסט. בתשע״א אמר גורביץ׳ שאי אפשר שיהיו שני שלוחים ושבניו יורק לא רוצים בסרבריאנסקי. הרב גוטניק, הרב גרונר ור׳ ארל הוציאו הודעה ששניהם יישארו שלוחים ויעבדו בהרמוניה; גורביץ׳ לא קיבל אותה ופנה לבית הדין בניו יורק. לפי הבלוג The Fifth Chelek, המרכז לעניני חינוך הוציא אז את ר׳ ארל מהשליחות, משום שסירב ללכת לבית דין, והוריד איתו גם את אחיינו מרשימת השלוחים. היום גורביץ׳ הוא השליח בגולד קוסט, והבית של משה סרבריאנסקי הוא פטרייה."
+  },
+  {
+   "id": "pittsburgh-yeshiva",
+   "title": "Yisroel Rosenfeld's Lubavitch Center and the Yeshiva Schools of Pittsburgh",
+   "title_he": "מרכז ליובאוויטש של הרב ישראל רוזנפלד וישיבת פיטסבורג",
+   "kinds": [
+    "umbrella",
+    "property",
+    "money",
+    "beis-din",
+    "court",
+    "breakaway"
+   ],
+   "where": [
+    {
+     "place": "Squirrel Hill, Pittsburgh, Pennsylvania",
+     "country": "US",
+     "lat": 40.43223,
+     "lon": -79.92783
+    }
+   ],
+   "start": "2019",
+   "end": "2025-08",
+   "sides": [
+    {
+     "who": [
+      "Rabbi Yisroel Rosenfeld"
+     ],
+     "role": "His Lubavitch Center held out for a beis din; Merkos delisted the school over it",
+     "with": []
+    },
+    {
+     "who": [
+      "Yeshiva Schools of Pittsburgh"
+     ],
+     "role": "Rosenfeld's school for more than 40 years; split from the Lubavitch Center, refused a beis din and sued it three times in county court",
+     "with": [
+      "Chaim Oster",
+      "Rabbi Yossi Rosenblum"
+     ],
+     "against": [
+      0
+     ]
+    }
+   ],
+   "others": [
+    "The Jewish Federation of Greater Pittsburgh, which asked for the audit"
+   ],
+   "story": [
+    {
+     "when": "2019",
+     "what": "The Jewish Federation of Greater Pittsburgh asks for a governance audit of the school. It and the Lubavitch Center are run together and their money is mixed; the auditors say the school should come apart from the Center.",
+     "src": [
+      "pjc-a"
+     ]
+    },
+    {
+     "when": "2020-07",
+     "what": "They come apart under a \"Perpetual Cooperation Agreement\", amended in 2021 for the sifrei Torah and seforim, the mikvah, the sale of a dorm and more.",
+     "src": [
+      "pjc-a"
+     ]
+    },
+    {
+     "when": "2020-09",
+     "what": "Rabbi Yossi Rosenblum takes over the school from Rosenfeld.",
+     "src": [
+      "pjc-a",
+      "ysb"
+     ]
+    },
+    {
+     "when": "2023-07",
+     "what": "The rabbinic arbitrator, Rabbi Shuchat, quits with a bequest of $560,000 still open. The school wants a secular court; the Lubavitch Center wants a beis din.",
+     "src": [
+      "pjc-a",
+      "ysb"
+     ]
+    },
+    {
+     "when": "2024-06",
+     "what": "Rosenblum and Rosenfeld send out a unity letter.",
+     "src": [
+      "ysb"
+     ]
+    },
+    {
+     "when": "2025-03-12",
+     "what": "Merkos delists the school for refusing a beis din. The next day the school writes to parents that it is out of Merkos and Chabad of Western Pennsylvania but stays \"a stand-alone independent Chabad school under the auspices of Tomchei Tmimim\"; the Lubavitch Center answers that Tomchei Tmimim certifies no schools. The school has three suits against the Lubavitch Center in the Allegheny County court: to buy the dorm at 2142 Wightman for $300,000, for certain donations, and to get the Lubavitch Center's people out of the building when school or camp is on. Rosenfeld: \"It is truly unfortunate that it has come to this.\"",
+     "src": [
+      "pjc-a"
+     ]
+    },
+    {
+     "when": "2025-06-08",
+     "what": "The school's board approves a mediation agreement with the Lubavitch Center.",
+     "src": [
+      "ysb"
+     ]
+    },
+    {
+     "when": "2025-08-06",
+     "what": "The school agrees to take everything out of court and bring what the mediator didn't settle to a beis din, and Merkos lists it again, with an oversight committee of Rabbis Eli Shusterman and Chaim Block.",
+     "src": [
+      "pjc-b",
+      "ysb"
+     ]
+    }
+   ],
+   "src": {
+    "pjc-a": {
+     "title": "Yeshiva Schools of Pittsburgh, Chabad of Western Pennsylvania split",
+     "by": "David Rullo, The Pittsburgh Jewish Chronicle",
+     "date": "2025-04-22",
+     "url": "https://jewishchronicle.timesofisrael.com/yeshiva-schools-of-pittsburgh-chabad-of-western-pennsylvania-split/"
+    },
+    "pjc-b": {
+     "title": "Yeshiva Schools of Pittsburgh relisted by Merkos L’Inyonei Chinuch",
+     "by": "David Rullo, The Pittsburgh Jewish Chronicle",
+     "date": "2025-08-18",
+     "url": "https://jewishchronicle.timesofisrael.com/yeshiva-schools-of-pittsburgh-lubavitch-center-resolve-dispute/"
+    },
+    "ysb": {
+     "title": "Board Meeting Highlights",
+     "by": "Yeshiva Schools of Pittsburgh",
+     "date": "2025-08-20",
+     "url": "https://www.yeshivaschools.com/board-meeting-highlights/"
+    }
+   },
+   "confidence": "high",
+   "open": "What is still before the beis din, and who got the $560,000 bequest, wasn't found.",
+   "related": [],
+   "about": "Yisroel Rosenfeld ran the Yeshiva Schools of Pittsburgh for more than 40 years together with his Lubavitch Center, and their money was mixed. After a governance audit the Federation asked for, the school came apart from the Lubavitch Center in 5780 under a \"Perpetual Cooperation Agreement\", and Yossi Rosenblum took over the school. Fights over the agreement went to a rabbinic arbitrator, who quit in 5783 with a $560,000 bequest still open. The school wanted a secular court and Rosenfeld a beis din. In Adar 5785 Merkos delisted the school for refusing a beis din, and the school sued the Lubavitch Center three times in county court, over the Wightman dorm, donations and the shared building. With a mediator they settled: the school took it all out of court and agreed to bring the rest to a beis din, and in Av 5785 Merkos listed it again.",
+   "about_he": "הרב ישראל רוזנפלד ניהל את ישיבת פיטסבורג יותר מארבעים שנה יחד עם מרכז ליובאוויטש שלו, וכספי השניים היו מעורבבים. אחרי ביקורת ממשל שביקשה הפדרציה, נפרדה הישיבה בתש״פ ממרכז ליובאוויטש ב״הסכם שיתוף פעולה תמידי״, והרב יוסי רוזנבלום קיבל את ניהולה. המחלוקות על ההסכם הגיעו לבורר רבני, שהתפטר בתשפ״ג כשירושה של 560,000 דולר עדיין פתוחה. הישיבה רצתה בית משפט, ורוזנפלד בית דין. באדר תשפ״ה הוריד המרכז לעניני חינוך את הישיבה מרשימותיו משום שסירבה לבית דין, והישיבה תבעה את מרכז ליובאוויטש שלוש פעמים בבית המשפט המחוזי, על הפנימייה ברחוב וייטמן, על תרומות ועל הבניין המשותף. בעזרת מגשר הגיעו להסכם: הישיבה הוציאה הכול מבית המשפט והתחייבה להביא את השאר לבית דין, ובאב תשפ״ה החזיר אותה המרכז לעניני חינוך לרשימותיו."
   }
  ],
  "people": [
@@ -4622,6 +4756,22 @@
    "centers": [
     "extra-au-gold-coast-serebryanski"
    ]
+  },
+  {
+   "name": "Rabbi Yisroel Rosenfeld",
+   "heads": [
+    "western-pennsylvania"
+   ],
+   "centers": [
+    "117721"
+   ]
+  },
+  {
+   "name": "Yeshiva Schools of Pittsburgh",
+   "heads": [],
+   "centers": [
+    "119653"
+   ]
   }
  ],
  "names_he": {
@@ -4723,6 +4873,10 @@
   "Levi Heber": "לוי הבר",
   "Rabbi Nir Gurevitch": "הרב ניר גורביץ׳",
   "Rabbi Moshe Serebryanski": "הרב משה סרבריאנסקי",
-  "Rabbi Aaron Serebryanski": "הרב אהרן סרברנסקי"
+  "Rabbi Aaron Serebryanski": "הרב אהרן סרברנסקי",
+  "Rabbi Yisroel Rosenfeld": "הרב ישראל רוזנפלד",
+  "Yeshiva Schools of Pittsburgh": "ישיבת פיטסבורג",
+  "Chaim Oster": "חיים אוסטר",
+  "Rabbi Yossi Rosenblum": "הרב יוסי רוזנבלום"
  }
 }
