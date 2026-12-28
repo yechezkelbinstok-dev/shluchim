@@ -100,14 +100,14 @@ HOLD = {'alter_rebbe': [(3743, 5918, 3961), (6885, 7930, 7685), (8553, 9934, 950
 STRAIGHT = {'alter_rebbe': [14605, 15325, 17017], 'tzemach_tzedek': [3710]}      # (the rides to and from Peterburg)
 LEAST = {'tzemach_tzedek': [(1562, 1.9, 1415, 1795)]}      # (Lubavitch to Peterburg 1843: no farther out than this, so that RUSSIAN EMPIRE has gone out at the bottom before it comes in at the top)
 REST = {'alter_rebbe': [400]}                 # (the Alter Rebbe is born: the camera sets out for Liozna as the caption comes, and comes to rest there long and softly; notes 295, 297)
-TRIP = {'alter_rebbe': [(12148, 12088, 12223, 1.12, 0, -84)]}      # (to Peterburg, 1798)
+TRIP = {'alter_rebbe': [(12148, 12088, 12223, 1.22, 0, -112)]}      # (to Peterburg, 1798)
 INTO = {'rr1930': [(8060, 8724)]}           # (over the ocean to New York, 1929)
-BEHIND = {('rr1930', 'Toronto'): 'date'}      # (towns the camera's move takes past the caption: they go by behind it and out at the edge, instead of fading in the middle of the picture; note 301)
+BEHIND = {('rr1930', 'Toronto'): 'date', **{('alter_rebbe', n): 'caption' for n in ('Mezhibuzh', 'Shklov', 'Mohilev ', 'Slutzk', 'Homel', 'Bychov', 'Bobruisk')}}      # (towns the camera's move takes past the caption: they go by behind it and out at the edge, instead of fading in the middle of the picture; note 301)
 NUDGE = {'Horodok': -15}                        # (px: a name over its dot a little to one side, clear of his line; note 303)
 QUICK = {'alter_rebbe': [(600, 868, .45)]}   # (from, to: the clip's own frames, how long they last): from his birth to nine years old
 THRU = {'rr1930': [(6873, 0.6), (7483, 0.6)]}     # (through Europe to the ship)
 SKIP = {'alter_rebbe': [12123, 14626, 15366, 17017], 'mitteler_rebbe': [3556], 'tzemach_tzedek': [228, 1507, 3659], 'paris': [552], 'rr1930': [7402]}
-ENDS = {'The Alter Rebbe is born': 606}      # (a caption that ends sooner, by hand, frame of its clip: Mezhibuzh went by through its letters)
+ENDS = {'The Alter Rebbe is born': 606, 'The Alter Rebbe is arrested in Liozna and taken': 12222}      # (a caption that ends sooner, by hand, frame of its clip: Mezhibuzh went by through its letters)
 HAND = {'alter_rebbe': [('The Alter Rebbe is born', 0, -50)], 'frierdiker_rebbe': [('The Rebbe marries', -300, -112)], 'tzemach_tzedek': [('The government calls', 0, -60), ('For the three months of the asifa', 0, 130), ('The Rebbe Maharash is born', -62, 0), ('The Rebbe Rashab is born', -62, 0)], 'maharash': [('The Rebbe Rashab marries', -62, 0)], 'rashab': [('The Frierdiker Rebbe marries', -62, 0)]}      # (by hand, px on the picture: in the view that has this caption all moves so much; Warsaw and POLAND come out from under the caption of the wedding, Mezhibuzh from under the first caption of all, and Lubavitch, which he leaves for Peterburg, from that of 1843, under which POLAND went off and came back; and Minsk out from under the long caption on Tomchei Tmimim, in the view of Lubavitch from 1829 to 1897; and Peterburg in 1843 lower, so that RUSSIAN EMPIRE has room above and beside it and does not hang on the picture's edge; and the views of 1928 further east, with Warsaw in the middle, so that more of the Soviet Union is in the picture and its name need not stand on the border)
 PARTS = 'alter_rebbe mitteler_rebbe tzemach_tzedek maharash rashab frierdiker_rebbe rr1930 poland france chicago paris'.split()   # the pieces in order
 NONAME = {'Brindisi', 'Le Havre', 'Azores', 'Madeira', 'Bermuda'}                                      # only where he changed ships: no name (the owner)
@@ -598,7 +598,7 @@ class Film:
                     else: z1 = sz
                     if u is L[0][1]: c.drawCircle(X0, Y0, dot, skia.Paint(AntiAlias=True, Color=skia.ColorSetARGB(int(255 * al), 251, 249, 244))); c.drawCircle(X0, Y0, dot * .68, skia.Paint(AntiAlias=True, Color=skia.ColorSetARGB(int(225 * al), 33, 29, 26)))
                     name(c, n, (bx[0] + bx[2]) / 2, Y0 + z1 * .34 if q < 2 else bx[3] - z1 * .1 if q in (2, 4, 6) else bx[3], k, sz, INK, al * o * u, 0, 'c', .92, 9, z1 / sz)
-                if (s.clip, n) in BEHIND: d_ = BEHIND[s.clip, n] == 'date'; B = und[:2] if d_ else und[2:]; B and c.drawRect(skia.Rect.MakeLTRB(min(b[0] for b in B), min(b[1] for b in B) + 6 * (not d_), max(b[2] for b in B), max(b[3] for b in B) if d_ else H + 60), skia.Paint(AntiAlias=True, Color=skia.ColorSetARGB(int(255 * B[0][4]), 0, 0, 0), BlendMode=skia.BlendMode.kDstOut, MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 11.))); c.restore()      # (the caption's lines as one block: nothing of the name between them)
+                if (s.clip, n) in BEHIND: d_ = BEHIND[s.clip, n] == 'date'; B = und[:2] if d_ else und[2:]; B and c.drawRect(skia.Rect.MakeLTRB(min(b[0] for b in B), min(b[1] for b in B) + 6 * (not d_), max(b[2] for b in B), max(b[3] for b in B) - 4 * (not d_)), skia.Paint(AntiAlias=True, Color=skia.ColorSetARGB(int((255 if d_ else 178) * B[0][4]), 0, 0, 0), BlendMode=skia.BlendMode.kDstOut, MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 11.))); c.restore()      # (the caption's lines as one block: nothing of the name between them)
             for p, _, col, a, no in others:
                 X, Y = scr(p)
                 if no or np.hypot(X - scr(here)[0], Y - scr(here)[1]) < 1: continue

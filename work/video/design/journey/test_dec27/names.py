@@ -17,7 +17,7 @@ def clip(F):
     assert c and c['n'] == len(F.date), f'{F.clip}: the names were planned for another timing: python3 names_plan.py {part}'
     o = c['from']; N = c['n']; F.P, F.PC, F.TS, F.lost = {}, {}, {}, []; at = {t[0]: i for i, t in enumerate(F.T)}
     for n, q in p['towns'].items():
-        R = [(a - o, b - o, q['side'], None, bool(x), bool(y)) for a, b, x, y in q['on'] if a < o + N and b > o]
+        R = [(r[0] - o, r[1] - o, r[4] if len(r) > 4 else q['side'], None, bool(r[2]), bool(r[3])) for r in q['on'] if r[0] < o + N and r[1] > o]      # (a fifth: the side it has in that scene)
         if (part, n) in FLIP: g, e = FLIP[part, n]; R = [r for a, b, s, l, x, y in R for r in ([(a, b, s, l, x, y)] if a + o >= g else [(a, b, e, l, x, y)] if b + o <= g else [(a, g - o, e, l, x, False), (g - o, b, s, l, False, y)]) if r[0] < N and r[1] > 0]
         if not R: continue
         if n not in at: F.T.append((n, *q['at'], 'town', 9)); at[n] = len(F.T) - 1
