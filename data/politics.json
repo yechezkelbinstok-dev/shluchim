@@ -6,16 +6,16 @@
    "he": "שליח ראשי ושליח תחתיו"
   },
   "ouster": {
-   "en": "Someone fired, removed or disowned",
-   "he": "פיטורין והרחקה"
+   "en": "Kicked off shlichus, fired or disowned",
+   "he": "הוצאה מהשליחות ופיטורין"
   },
   "turf": {
    "en": "Who works where",
    "he": "גבולות שטח"
   },
   "breakaway": {
-   "en": "A house or group going its own way",
-   "he": "פרישה"
+   "en": "Went mushroom",
+   "he": "נהיה פטרייה"
   },
   "title": {
    "en": "Rival claims to a title",
@@ -34,8 +34,8 @@
    "he": "משיחיסטים ואנטים"
   },
   "umbrella": {
-   "en": "Rival organizations",
-   "he": "ארגונים מתחרים"
+   "en": "Who controls the mosdos",
+   "he": "השליטה במוסדות"
   },
   "family": {
    "en": "Inside a family",
@@ -107,7 +107,7 @@
      "who": [
       "Rabbi Levi Shemtov"
      ],
-     "role": "Sent Steiner to GW, then fired him and took him to court",
+     "role": "Sent Steiner to GW, then kicked him off shlichus and took him to court",
      "with": [
       "Nicolo Nourafchan (donor)"
      ]
@@ -117,7 +117,7 @@
       "Rabbi Yudi Steiner",
       "Rivky Steiner"
      ],
-     "role": "Ran Chabad at GW, under Shemtov",
+     "role": "Ran Chabad at GW under Shemtov until he was kicked off shlichus",
      "with": [
       "David Spier and Joshua Sasouness (donors)",
       "about 1,500 who signed a petition",
@@ -145,7 +145,7 @@
     },
     {
      "when": "2014-08",
-     "what": "Shemtov fired the Steiners over two donations, of $800 and $300, which Steiner said were personal gifts. Steiner said Shemtov owed him $50,535.54 in salary and rent.",
+     "what": "Shemtov kicked the Steiners off shlichus over two donations, of $800 and $300, which Steiner said were personal gifts. Steiner said Shemtov owed him $50,535.54 in salary and rent.",
      "src": [
       "wash",
       "chi464409"
@@ -191,8 +191,8 @@
     "michigan-torah-center",
     "boteach"
    ],
-   "about": "Levi Shemtov sent Yudi Steiner to run Chabad at George Washington University. When Shemtov wouldn't renew his contract, Steiner won his job back at a beis din. A few years later Shemtov fired him, saying he had kept two donations for himself, and took him to a DC court. The judge barred Steiner from doing Chabad work within a mile of the campus.",
-   "about_he": "הרב לוי שם טוב שלח את הרב יודי שטיינר לנהל את חב״ד באוניברסיטת ג׳ורג׳ וושינגטון. כששם טוב לא חידש את החוזה שלו, שטיינר החזיר לעצמו את המשרה בבית דין. כעבור כמה שנים שם טוב פיטר אותו, בטענה שלקח לעצמו שתי תרומות, ותבע אותו בבית משפט בוושינגטון. השופט אסר על שטיינר לעשות פעילות של חב״ד ברדיוס מייל מהקמפוס."
+   "about": "Levi Shemtov sent Yudi Steiner to run Chabad at George Washington University. When Shemtov wouldn't renew his contract, Steiner won his job back at a beis din. A few years later Shemtov kicked him off shlichus, saying he had kept two donations for himself, and took him to a DC court. The judge barred Steiner from doing Chabad work within a mile of the campus.",
+   "about_he": "הרב לוי שם טוב שלח את הרב יודי שטיינר לנהל את חב״ד באוניברסיטת ג׳ורג׳ וושינגטון. כששם טוב לא חידש את החוזה שלו, שטיינר החזיר לעצמו את המשרה בבית דין. כעבור כמה שנים שם טוב הוציא אותו מהשליחות, בטענה שלקח לעצמו שתי תרומות, ותבע אותו בבית משפט בוושינגטון. השופט אסר על שטיינר לעשות פעילות של חב״ד ברדיוס מייל מהקמפוס."
   },
   {
    "id": "michigan-torah-center",
@@ -201,7 +201,6 @@
    "kinds": [
     "head-v-shliach",
     "property",
-    "breakaway",
     "beis-din",
     "court",
     "family"
@@ -288,8 +287,8 @@
     "gw",
     "stamford"
    ],
-   "about": "Berel Shemtov brought Elimelech Silberberg to Michigan, and Silberberg built the Bais Chabad Torah Center. Shemtov's side held that every Chabad house a shliach builds belongs to Lubavitch, and for years one beis din after another told Silberberg to put the building in Chabad of Michigan's name. He wouldn't, so Chabad of Michigan sued him in court. The courts threw the case out, and Silberberg kept the building.",
-   "about_he": "הרב ברל שם טוב הביא את הרב אלימלך זילברברג למישיגן, וזילברברג בנה את בית חב״ד מרכז התורה. הצד של שם טוב טען שכל בית חב״ד ששליח בונה שייך לחב״ד, ובמשך שנים בית דין אחרי בית דין הורה לזילברברג לרשום את הבניין על שם חב״ד של מישיגן. הוא סירב, וחב״ד של מישיגן תבעה אותו בבית משפט. בתי המשפט דחו את התביעה, והבניין נשאר אצל זילברברג."
+   "about": "Berel Shemtov brought Elimelech Silberberg to Michigan, and Silberberg built the Bais Chabad Torah Center. Shemtov's side held that every Chabad house a shliach builds belongs to Lubavitch, and for years one beis din after another told Silberberg to put the building in Chabad of Michigan's name. He wouldn't, so Chabad of Michigan sued him in court. The courts threw the case out, and Silberberg kept the building. He was never kicked off shlichus: the Torah Center is on chabad.org.",
+   "about_he": "הרב ברל שם טוב הביא את הרב אלימלך זילברברג למישיגן, וזילברברג בנה את בית חב״ד מרכז התורה. הצד של שם טוב טען שכל בית חב״ד ששליח בונה שייך לחב״ד, ובמשך שנים בית דין אחרי בית דין הורה לזילברברג לרשום את הבניין על שם חב״ד של מישיגן. הוא סירב, וחב״ד של מישיגן תבעה אותו בבית משפט. בתי המשפט דחו את התביעה, והבניין נשאר אצל זילברברג. הוא לא הוצא מהשליחות: מרכז התורה מופיע ב-chabad.org."
   },
   {
    "id": "detroit-avtzon",
@@ -456,8 +455,8 @@
    "related": [
     "michigan-torah-center"
    ],
-   "about": "Yisrael Deren gave Stamford to Moshe Shemtov. Shemtov paid the mortgage on the Chabad center instead of rent, and then found out the building wasn't in his name. When he asked for it, Deren moved to take Stamford away from him. Shemtov stopped paying, and Deren's organization sued him for the building and won, until Connecticut's Supreme Court reversed it and sent them back to the beis din.",
-   "about_he": "הרב ישראל דרן מסר את סטמפורד לרב משה שם טוב. שם טוב שילם את המשכנתא של בית חב״ד במקום שכירות, ואז גילה שהבניין לא רשום על שמו. כשביקש שיירשם, דרן ניסה לקחת ממנו את סטמפורד. שם טוב הפסיק לשלם, והארגון של דרן תבע אותו על הבניין וזכה, עד שבית המשפט העליון של קונטיקט הפך את ההחלטה ושלח אותם חזרה לבית הדין."
+   "about": "Yisrael Deren gave Stamford to Moshe Shemtov. Shemtov paid the mortgage on the Chabad center instead of rent, and then found out the building wasn't in his name. When he asked for it, Deren moved to take Stamford away from him. Shemtov stopped paying, and Deren's organization sued him for the building and won, until Connecticut's Supreme Court reversed it and sent them back to the beis din. Shemtov is still Chabad of Stamford's shliach on chabad.org.",
+   "about_he": "הרב ישראל דרן מסר את סטמפורד לרב משה שם טוב. שם טוב שילם את המשכנתא של בית חב״ד במקום שכירות, ואז גילה שהבניין לא רשום על שמו. כשביקש שיירשם, דרן ניסה לקחת ממנו את סטמפורד. שם טוב הפסיק לשלם, והארגון של דרן תבע אותו על הבניין וזכה, עד שבית המשפט העליון של קונטיקט הפך את ההחלטה ושלח אותם חזרה לבית הדין. שם טוב עדיין השליח של חב״ד סטמפורד ב-chabad.org."
   },
   {
    "id": "atlanta",
@@ -465,8 +464,7 @@
    "title_he": "הרב יוסי ניו והרב אליהו שוסטרמן",
    "kinds": [
     "head-v-shliach",
-    "ouster",
-    "breakaway"
+    "ouster"
    ],
    "where": [
     {
@@ -491,7 +489,7 @@
       "Rabbi Eliyahu Schusterman",
       "Dina Schusterman"
      ],
-     "role": "Chabad Intown",
+     "role": "Chabad Intown; out of Chabad of Georgia, still a shliach on chabad.org",
      "with": []
     }
    ],
@@ -527,8 +525,8 @@
    },
    "confidence": "low",
    "open": "The editorial could not be opened; the year and the details are still missing.",
-   "about": "Yossi New brought Eliyahu Schusterman to Atlanta to work in the city and on a campus. After almost twenty years together, New kicked him out of Chabad of Georgia. Schusterman's Chabad Intown has run on its own since.",
-   "about_he": "הרב יוסי ניו הביא את הרב אליהו שוסטרמן לאטלנטה כדי לפעול בעיר ובקמפוס. אחרי כמעט עשרים שנה ביחד, ניו העיף אותו מחב״ד של ג׳ורג׳יה. מאז חב״ד אינטאון של שוסטרמן פועל בעצמו."
+   "about": "Yossi New brought Eliyahu Schusterman to Atlanta to work in the city and on a campus. After almost twenty years together, New kicked him out of Chabad of Georgia. He was not kicked off shlichus: Chabad Intown is still on chabad.org.",
+   "about_he": "הרב יוסי ניו הביא את הרב אליהו שוסטרמן לאטלנטה כדי לפעול בעיר ובקמפוס. אחרי כמעט עשרים שנה ביחד, ניו העיף אותו מחב״ד של ג׳ורג׳יה. הוא לא הוצא מהשליחות: חב״ד אינטאון עדיין מופיע ב-chabad.org."
   },
   {
    "id": "marina",
@@ -559,14 +557,14 @@
      "who": [
       "Rabbi Boruch Shlomo Cunin"
      ],
-     "role": "Fired Naparstek and went after the buildings",
+     "role": "Kicked Naparstek off shlichus and went after the buildings",
      "with": []
     },
     {
      "who": [
       "Rabbi Shmulik Naparstek"
      ],
-     "role": "Chabad of the Marina, which became the Living Judaism Center",
+     "role": "Kicked off shlichus; his Chabad of the Marina went mushroom as the Living Judaism Center",
      "with": [
       "Friends of Chabad of Marina del Rey",
       "Harris Toibb (board)"
@@ -583,7 +581,7 @@
     },
     {
      "when": "2002-01",
-     "what": "Cunin fired him. The house became the Living Judaism Center and sued. Shots were fired at its window and at the car of Harris Toibb, on its board.",
+     "what": "Cunin kicked him off shlichus. The house went mushroom as the Living Judaism Center and sued. Shots were fired at its window and at the car of Harris Toibb, on its board.",
      "src": [
       "jj5691",
       "jj7146"
@@ -626,8 +624,8 @@
     }
    },
    "confidence": "high",
-   "about": "Shmulik Naparstek ran Chabad in Marina del Rey under Shlomo Cunin. He held a gala with mixed seating, against Cunin's rule, and Cunin fired him. Naparstek and his board broke away as the Living Judaism Center and fought for the buildings. A beis din and then a court gave them to Cunin, along with $230,000.",
-   "about_he": "הרב שמוליק נפרשטק ניהל את חב״ד במרינה דל ריי תחת הרב שלמה קונין. הוא ערך דינר עם ישיבה מעורבת, בניגוד לכלל של קונין, וקונין פיטר אותו. נפרשטק וההנהלה שלו פרשו בשם Living Judaism Center ונלחמו על הבניינים. בית דין ואחריו בית משפט נתנו אותם לקונין, יחד עם 230,000 דולר."
+   "about": "Shmulik Naparstek ran Chabad in Marina del Rey under Shlomo Cunin. He held a gala with mixed seating, against Cunin's rule, and Cunin kicked him off shlichus. Naparstek and his board went on as a mushroom, the Living Judaism Center, and fought for the buildings. A beis din and then a court gave them to Cunin, along with $230,000.",
+   "about_he": "הרב שמוליק נפרשטק ניהל את חב״ד במרינה דל ריי תחת הרב שלמה קונין. הוא ערך דינר עם ישיבה מעורבת, בניגוד לכלל של קונין, וקונין הוציא אותו מהשליחות. נפרשטק וההנהלה שלו המשיכו כפטרייה בשם Living Judaism Center ונלחמו על הבניינים. בית דין ואחריו בית משפט נתנו אותם לקונין, יחד עם 230,000 דולר."
   },
   {
    "id": "poway",
@@ -654,7 +652,7 @@
      "who": [
       "Rabbi Yonah Fradkin"
      ],
-     "role": "Kicked Mendel Goldstein out, with the Vaad of San Diego",
+     "role": "Kicked Mendel Goldstein off shlichus, with the Vaad of San Diego",
      "with": [
       "Rabbi Yehuda and Debra Trestman, Chabad of North County Inland"
      ]
@@ -663,7 +661,7 @@
      "who": [
       "Rabbi Mendel Goldstein"
      ],
-     "role": "Chabad of Poway, son of its founder Yisroel Goldstein",
+     "role": "Ran Chabad of Poway after his father; kicked off shlichus when he wouldn't step down",
      "with": [
       "Rabbi Yisrael Greenberg, his father-in-law (CFO)"
      ]
@@ -707,8 +705,8 @@
     }
    },
    "confidence": "high",
-   "about": "After the shooting at Chabad of Poway, its founder, Yisroel Goldstein, pleaded guilty to fraud. Yonah Fradkin told his son Mendel, who ran it by then, to step down. Mendel refused, so Fradkin kicked him out: no Chabad name on the building, and no calling himself a shliach. Fradkin then opened a new Chabad nearby.",
-   "about_he": "אחרי הפיגוע בבית חב״ד בפוואי, המייסד, הרב ישראל גולדשטיין, הודה בהונאה. הרב יונה פרדקין הורה לבנו מענדל, שניהל אז את המקום, להתפטר. מענדל סירב, ופרדקין העיף אותו: בלי השם חב״ד על הבניין, ובלי לקרוא לעצמו שליח. אחר כך פתח פרדקין בית חב״ד חדש בסביבה."
+   "about": "After the shooting at Chabad of Poway, its founder, Yisroel Goldstein, pleaded guilty to fraud. Yonah Fradkin told his son Mendel, who ran it by then, to step down. Mendel refused, so Fradkin kicked him off shlichus: no Chabad name on the building, and no calling himself a shliach. Fradkin then opened a new Chabad nearby.",
+   "about_he": "אחרי הפיגוע בבית חב״ד בפוואי, המייסד, הרב ישראל גולדשטיין, הודה בהונאה. הרב יונה פרדקין הורה לבנו מענדל, שניהל אז את המקום, להתפטר. מענדל סירב, ופרדקין הוציא אותו מהשליחות: בלי השם חב״ד על הבניין, ובלי לקרוא לעצמו שליח. אחר כך פתח פרדקין בית חב״ד חדש בסביבה."
   },
   {
    "id": "westborough",
@@ -734,14 +732,14 @@
      "who": [
       "Rabbi Mendel Fogelman"
      ],
-     "role": "Dismissed Green",
+     "role": "Kicked Green off shlichus",
      "with": []
     },
     {
      "who": [
       "Rabbi Michoel Green"
      ],
-     "role": "Ran the Chabad house in Westborough for almost twenty years",
+     "role": "Ran the Chabad house in Westborough for almost twenty years; kicked off shlichus, kept the shul going",
      "with": []
     }
    ],
@@ -757,7 +755,7 @@
     },
     {
      "when": "2021-01",
-     "what": "He told the people at his Chabad house not to take the vaccine. Fogelman, who had warned him several times, dismissed him. Chabad took the Westborough shul off its list of Chabad houses.",
+     "what": "He told the people at his Chabad house not to take the vaccine. Fogelman, who had warned him several times, kicked him off shlichus. Chabad took the Westborough shul off its list of Chabad houses.",
      "src": [
       "toi",
       "globe"
@@ -801,8 +799,8 @@
    "confidence": "high",
    "open": "",
    "related": [],
-   "about": "Michoel Green ran the Chabad house in Westborough, under Mendel Fogelman's Chabad of Central Massachusetts, for almost twenty years. During Covid he posted against masks and lockdowns, and then told people not to take the vaccine. Fogelman had warned him several times, and in Shevat 5781 he dismissed him, saying some of what Green said was reckless and dangerous. It was taken off chabad.org. Green said they had no say over his shul, which was its own nonprofit and never took Chabad money, and he kept it going. In 5785 he wrote that the leaders of the big Chabad institutions were compromised and had to be replaced.",
-   "about_he": "הרב מיכאל גרין ניהל את בית חב״ד בווסטבורו, תחת חב״ד מרכז מסצ׳וסטס של הרב מענדל פוגלמן, כמעט עשרים שנה. בזמן הקורונה כתב נגד המסכות והסגרים, ואחר כך אמר לאנשים לא להתחסן. פוגלמן הזהיר אותו כמה פעמים, ובשבט תשפ״א פיטר אותו, ואמר שחלק מדבריו היו פזיזים ומסוכנים. בית הכנסת הורד מ-chabad.org. גרין אמר שאין להם סמכות על בית הכנסת שלו, שהוא עמותה עצמאית שמעולם לא קיבלה כסף מחב״ד, והמשיך לנהל אותו. בתשפ״ה כתב שצריך להחליף את ההנהגה של מוסדות חב״ד הגדולים."
+   "about": "Michoel Green ran the Chabad house in Westborough, under Mendel Fogelman's Chabad of Central Massachusetts, for almost twenty years. During Covid he posted against masks and lockdowns, and then told people not to take the vaccine. Fogelman had warned him several times, and in Shevat 5781 he kicked him off shlichus, saying some of what Green said was reckless and dangerous. It was taken off chabad.org. Green said they had no say over his shul, which was its own nonprofit and never took Chabad money, and he kept it going. In 5785 he wrote that the leaders of the big Chabad institutions were compromised and had to be replaced.",
+   "about_he": "הרב מיכאל גרין ניהל את בית חב״ד בווסטבורו, תחת חב״ד מרכז מסצ׳וסטס של הרב מענדל פוגלמן, כמעט עשרים שנה. בזמן הקורונה כתב נגד המסכות והסגרים, ואחר כך אמר לאנשים לא להתחסן. פוגלמן הזהיר אותו כמה פעמים, ובשבט תשפ״א הוציא אותו מהשליחות, ואמר שחלק מדבריו היו פזיזים ומסוכנים. בית הכנסת הורד מ-chabad.org. גרין אמר שאין להם סמכות על בית הכנסת שלו, שהוא עמותה עצמאית שמעולם לא קיבלה כסף מחב״ד, והמשיך לנהל אותו. בתשפ״ה כתב שצריך להחליף את ההנהגה של מוסדות חב״ד הגדולים."
   },
   {
    "id": "menorah",
@@ -1927,7 +1925,7 @@
      "who": [
       "Rabbi Shmuley Boteach"
      ],
-     "role": "Oxford University L'Chaim Society",
+     "role": "Oxford University L'Chaim Society; kicked off shlichus",
      "with": []
     }
    ],
@@ -1967,8 +1965,8 @@
    "related": [
     "gw"
    ],
-   "about": "Shmuley Boteach ran the L'Chaim Society at Oxford for Chabad UK. He says Chabad UK told him to throw out its non-Jewish members, he refused, and they fired him. He has worked on his own since.",
-   "about_he": "הרב שמולי בוטח ניהל את אגודת ״לחיים״ באוקספורד מטעם חב״ד בבריטניה. לדבריו, חב״ד בבריטניה הורו לו לסלק את החברים הלא-יהודים, הוא סירב, והם פיטרו אותו. מאז הוא פועל בעצמו."
+   "about": "Shmuley Boteach ran the L'Chaim Society at Oxford for Chabad UK. He says Chabad UK told him to throw out its non-Jewish members, he refused, and they kicked him off shlichus. He has been on his own since.",
+   "about_he": "הרב שמולי בוטח ניהל את אגודת ״לחיים״ באוקספורד מטעם חב״ד בבריטניה. לדבריו, חב״ד בבריטניה הורו לו לסלק את החברים הלא-יהודים, הוא סירב, והם הוציאו אותו מהשליחות. מאז הוא פועל בעצמו."
   },
   {
    "id": "tzach",
@@ -2432,7 +2430,7 @@
      "who": [
       "Rabbi Chaim Tzvi Groner"
      ],
-     "role": "Announced that Herzog was no longer a shliach",
+     "role": "Kicked Herzog off shlichus",
      "with": [
       "David Werdiger, Jews of the CBD"
      ]
@@ -2441,7 +2439,7 @@
      "who": [
       "Rabbi Chaim Herzog"
      ],
-     "role": "Ran Chabad of the Melbourne CBD",
+     "role": "Ran Chabad of the Melbourne CBD; kicked off shlichus",
      "with": [
       "Sydney's Rabbi Eli Feldman, who defended his work"
      ]
@@ -2450,7 +2448,7 @@
    "story": [
     {
      "when": "2012-10",
-     "what": "Herzog got a letter firing him and appealed to a beis din in New York. David Werdiger, who had been at odds with him for years, asked a court for a protection order.",
+     "what": "Herzog got a letter kicking him off shlichus and appealed to a beis din in New York. David Werdiger, who had been at odds with him for years, asked a court for a protection order.",
      "src": [
       "jta-2012"
      ]
@@ -2478,8 +2476,8 @@
     }
    },
    "confidence": "high",
-   "about": "Chaim Herzog ran Chabad of the Melbourne CBD. He was sent a letter firing him, and he took it to a beis din in New York. A year later Chaim Tzvi Groner announced that Herzog was no longer a Chabad shliach. Herzog said Groner couldn't do that alone: since Groner's father passed away, three rabbis run Melbourne together, and all three had to agree.",
-   "about_he": "הרב חיים הרצוג ניהל את חב״ד במרכז העיר מלבורן. נשלח אליו מכתב פיטורין, והוא פנה לבית דין בניו יורק. כעבור שנה הודיע הרב חיים צבי גרונר שהרצוג כבר אינו שליח של חב״ד. הרצוג טען שגרונר לא יכול לעשות זאת לבד: מאז פטירת אביו של גרונר, שלושה רבנים מנהלים את מלבורן יחד, וכל השלושה היו צריכים להסכים."
+   "about": "Chaim Herzog ran Chabad of the Melbourne CBD. He was sent a letter kicking him off shlichus, and he took it to a beis din in New York. A year later Chaim Tzvi Groner made it public: Herzog was no longer a Chabad shliach. Herzog said Groner couldn't do that alone: since Groner's father passed away, three rabbis run Melbourne together, and all three had to agree.",
+   "about_he": "הרב חיים הרצוג ניהל את חב״ד במרכז העיר מלבורן. נשלח אליו מכתב שהוציא אותו מהשליחות, והוא פנה לבית דין בניו יורק. כעבור שנה פרסם הרב חיים צבי גרונר שהרצוג כבר אינו שליח של חב״ד. הרצוג טען שגרונר לא יכול לעשות זאת לבד: מאז פטירת אביו של גרונר, שלושה רבנים מנהלים את מלבורן יחד, וכל השלושה היו צריכים להסכים."
   },
   {
    "id": "gutnick-feldman",
@@ -2705,8 +2703,8 @@
    "confidence": "medium",
    "open": "The CJN piece names no one; Edery's story appears on the mishichist site m770.org.",
    "related": [],
-   "about": "Tokyo has two Chabad houses, and each says its rabbi is the chief rabbi of Japan. Binyomin Edery, who came first, calls himself the chief rabbi of Japan. Mendi Sudakevich calls himself the head rabbi appointed by Chabad headquarters. One side is mishichist and the other anti, and they don't speak to each other.",
-   "about_he": "בטוקיו יש שני בתי חב״ד, וכל אחד אומר שהרב שלו הוא הרב הראשי של יפן. הרב בנימין אדרי, שהגיע ראשון, קורא לעצמו הרב הראשי של יפן. הרב מענדי סודקביץ׳ קורא לעצמו הרב הראשי שמונה על ידי המטה העולמי. צד אחד משיחיסטי והשני אנטי, והם לא מדברים זה עם זה."
+   "about": "Tokyo has two Chabad houses: Mendi Sudakevich is Merkos's shliach, and Binyomin Edery's is a mushroom. Each says its rabbi is the chief rabbi of Japan. Binyomin Edery, who came first, calls himself the chief rabbi of Japan. Mendi Sudakevich calls himself the head rabbi appointed by Chabad headquarters. One side is mishichist and the other anti, and they don't speak to each other.",
+   "about_he": "בטוקיו יש שני בתי חב״ד: הרב מענדי סודקביץ׳ הוא השליח של המרכז לעניני חינוך, והבית של הרב בנימין אדרי הוא פטרייה. כל אחד אומר שהרב שלו הוא הרב הראשי של יפן. הרב בנימין אדרי, שהגיע ראשון, קורא לעצמו הרב הראשי של יפן. הרב מענדי סודקביץ׳ קורא לעצמו הרב הראשי שמונה על ידי המטה העולמי. צד אחד משיחיסטי והשני אנטי, והם לא מדברים זה עם זה."
   },
   {
    "id": "mumbai",
@@ -2911,14 +2909,14 @@
    ],
    "start": "1972-10",
    "end": "1993",
-   "about": "Noson Gurary brought Heschel Greenberg to Buffalo as his first shliach, and they ran the Chabad House at UB together for twenty years. Then they fell out, and Gurary kicked him off. At the Kinus Hashluchim of 5753 they announced in front of everyone that Greenberg had to leave the group picture, and didn't take it until he left. Greenberg opened his own place, the Jewish Discovery Center.",
-   "about_he": "הרב נתן גוראריה הביא את הרב העשל גרינברג לבאפלו כשליח הראשון שלו, והם ניהלו יחד את בית חב״ד באוניברסיטת באפלו עשרים שנה. אחר כך הם הסתכסכו, וגוראריה העיף אותו. בכינוס השלוחים של תשנ״ג הודיעו לעיני כולם שגרינברג צריך לצאת מתמונת הקבוצה, ולא צילמו עד שיצא. גרינברג פתח מקום משלו, ה-Jewish Discovery Center.",
+   "about": "Noson Gurary brought Heschel Greenberg to Buffalo as his first shliach, and they ran the Chabad House at UB together for twenty years. Then they fell out, and Gurary kicked him off shlichus and mushroomized him. At the Kinus Hashluchim of 5753 they announced in front of everyone that Greenberg had to leave the group picture, and didn't take it until he left. Greenberg went on as a mushroom with his Jewish Discovery Center.",
+   "about_he": "הרב נתן גוראריה הביא את הרב העשל גרינברג לבאפלו כשליח הראשון שלו, והם ניהלו יחד את בית חב״ד באוניברסיטת באפלו עשרים שנה. אחר כך הם הסתכסכו, וגוראריה הוציא אותו מהשליחות והפך אותו לפטרייה. בכינוס השלוחים של תשנ״ג הודיעו לעיני כולם שגרינברג צריך לצאת מתמונת הקבוצה, ולא צילמו עד שיצא. גרינברג המשיך כפטרייה עם ה-Jewish Discovery Center שלו.",
    "sides": [
     {
      "who": [
       "Rabbi Noson Gurary"
      ],
-     "role": "Opened the Chabad House at UB; brought about ten shluchim to Buffalo",
+     "role": "Opened the Chabad House at UB; kicked Greenberg off shlichus",
      "with": []
     },
     {
@@ -2926,7 +2924,7 @@
       "Rabbi Heschel Greenberg",
       "Lea Greenberg"
      ],
-     "role": "The first shliach Gurary brought; associate director of the Chabad House",
+     "role": "The first shliach Gurary brought; kicked off shlichus and went on as a mushroom",
      "with": []
     }
    ],
@@ -2956,7 +2954,7 @@
     },
     {
      "when": "1993",
-     "what": "Gurary kicked Greenberg off, and Greenberg went on alone as the Jewish Discovery Center, incorporated that year. Chabad of Buffalo's own history says only that \"the Greenbergs' work separated from Rabbi Gurary's organization\".",
+     "what": "Gurary kicked Greenberg off shlichus, and Greenberg went on as a mushroom, the Jewish Discovery Center, incorporated that year. Chabad of Buffalo's own history says only that \"the Greenbergs' work separated from Rabbi Gurary's organization\".",
      "src": [
       "hist-greenberg",
       "hist-chabad"
@@ -3015,8 +3013,8 @@
    ],
    "start": "2020",
    "end": "2021",
-   "about": "Greenberg brought in his wife's nephew, Laizer Labkovski, to run the Jewish Discovery Center with him. Labkovski built it up, raised the money for its building on Hopkins Road and paid the mortgage, and then started running his own show. He broke with Greenberg and kept the building as his Center for Jewish Life, and his family now runs four Chabad houses around Buffalo. Greenberg's center is on Maple Road. Greenberg had broken off from Gurary, and now Labkovski broke off from Greenberg.",
-   "about_he": "גרינברג הביא את בן אחיה של אשתו, הרב לייזר לבקובסקי, לנהל איתו את ה-Jewish Discovery Center. לבקובסקי בנה את המקום, גייס את הכסף לבניין ברחוב הופקינס ושילם את המשכנתא, ואז התחיל לנהל את העניינים בעצמו. הוא נפרד מגרינברג ושמר את הבניין, בשם Center for Jewish Life, והמשפחה שלו מנהלת היום ארבעה בתי חב״ד באזור באפלו. המרכז של גרינברג נמצא ברחוב מייפל. גרינברג פרש מגוראריה, ועכשיו לבקובסקי פרש מגרינברג.",
+   "about": "Greenberg brought in his wife's nephew, Laizer Labkovski, to run the Jewish Discovery Center with him. Labkovski built it up, raised the money for its building on Hopkins Road and paid the mortgage, and then started running his own show. He broke with Greenberg and kept the building as his Center for Jewish Life, and his family now runs four mushroom houses around Buffalo. Greenberg's center is on Maple Road. Gurary mushroomized Greenberg, and then Labkovski broke off from Greenberg.",
+   "about_he": "גרינברג הביא את בן אחיה של אשתו, הרב לייזר לבקובסקי, לנהל איתו את ה-Jewish Discovery Center. לבקובסקי בנה את המקום, גייס את הכסף לבניין ברחוב הופקינס ושילם את המשכנתא, ואז התחיל לנהל את העניינים בעצמו. הוא נפרד מגרינברג ושמר את הבניין, בשם Center for Jewish Life, והמשפחה שלו מנהלת היום ארבעה בתים באזור באפלו, כולם פטריות. המרכז של גרינברג נמצא ברחוב מייפל. גוראריה הפך את גרינברג לפטרייה, ואחר כך לבקובסקי פרש מגרינברג.",
    "sides": [
     {
      "who": [
@@ -3250,7 +3248,7 @@
       "Rabbi Yisroel Rubin",
       "Rabbi Pesach Burston"
      ],
-     "role": "Rubin put the Burstons in Orange County; his side says Borenstein was fired years ago",
+     "role": "Rubin put the Burstons in Orange County; his side says Borenstein was kicked off shlichus years ago",
      "with": [
       "Chana Burston",
       "Rabbi Zalman Shmotkin"
@@ -3261,7 +3259,7 @@
       "Rabbi Yacov Borenstein",
       "Rabbi Meir Borenstein"
      ],
-     "role": "Borenstein says he was never fired, and put his nephew Meir in Goshen",
+     "role": "Says he was never kicked off; put his nephew Meir in Goshen; both mushroomized in 5766",
      "with": [
       "Hindy Borenstein",
       "Rivkie Borenstein",
@@ -3305,7 +3303,7 @@
     },
     {
      "when": "2006-06",
-     "what": "A letter says Borenstein and three other rabbis can no longer use the Chabad-Lubavitch name. Chabad's leaders say they fired him years before for \"outlandish behavior\". He says he was never fired and that his requests for a neutral beis din were turned down. Of Rubin: \"You can't just tell me, 'Close down your shop.' He doesn't pay me.\"",
+     "what": "A letter says Borenstein and three other rabbis can no longer use the Chabad-Lubavitch name. Chabad's leaders say they kicked him off shlichus years before for \"outlandish behavior\". He says he never was and that his requests for a neutral beis din were turned down. Of Rubin: \"You can't just tell me, 'Close down your shop.' He doesn't pay me.\"",
      "src": [
       "thr-2006-06"
      ]
@@ -3337,8 +3335,8 @@
    "related": [
     "ch-beis-din"
    ],
-   "about": "Yacov Borenstein has run Chabad in Poughkeepsie since 5746. Chabad's leaders say they fired him years ago; he says he never was. In 5764 Pesach and Chana Burston came to Orange County under Yisroel Rubin, and Borenstein put his nephew Meir in Goshen. Both call themselves Chabad of Orange County. Borenstein holds up a letter from the Crown Heights Beis Din telling Rubin not to put shluchim in Orange County until a neutral beis din rules; Shmotkin said that beis din has no say over Chabad. In 5766 a letter barred Borenstein and three other rabbis from the Chabad name. Both houses are still running.",
-   "about_he": "הרב יעקב בורנשטיין מנהל את חב״ד בפוקיפסי מאז תשמ״ו. ראשי חב״ד אומרים שפיטרו אותו לפני שנים; הוא אומר שמעולם לא פוטר. בתשס״ד הגיעו הרב פסח וחנה בורסטון לאורנג׳ קאונטי תחת הרב ישראל רובין, ובורנשטיין הושיב את אחיינו הרב מאיר בגושן. שניהם קוראים לעצמם חב״ד של אורנג׳ קאונטי. בורנשטיין מחזיק במכתב של בית הדין של קראון הייטס שאוסר על רובין להושיב שלוחים באורנג׳ קאונטי עד שבית דין ניטרלי יפסוק; הרב שמוטקין אמר שלבית הדין הזה אין סמכות על חב״ד. בתשס״ו נאסר במכתב על בורנשטיין ועל עוד שלושה רבנים להשתמש בשם חב״ד. שני הבתים פועלים עד היום."
+   "about": "Yacov Borenstein was sent to Poughkeepsie in 5746. Chabad's leaders say they kicked him off shlichus years ago; he says they never did. In 5764 Pesach and Chana Burston came to Orange County under Yisroel Rubin, and Borenstein put his nephew Meir in Goshen. Both call themselves Chabad of Orange County. Borenstein holds up a letter from the Crown Heights Beis Din telling Rubin not to put shluchim in Orange County until a neutral beis din rules; Shmotkin said that beis din has no say over Chabad. In 5766 Merkos mushroomized him outright: a letter took the Chabad name from him and three other rabbis, and Shmotkin said the Burstons are the only shluchim in Orange County. Borenstein and his nephew carry on as mushrooms.",
+   "about_he": "הרב יעקב בורנשטיין נשלח לפוקיפסי בתשמ״ו. ראשי חב״ד אומרים שהוציאו אותו מהשליחות לפני שנים; הוא אומר שמעולם לא. בתשס״ד הגיעו הרב פסח וחנה בורסטון לאורנג׳ קאונטי תחת הרב ישראל רובין, ובורנשטיין הושיב את אחיינו הרב מאיר בגושן. שניהם קוראים לעצמם חב״ד של אורנג׳ קאונטי. בורנשטיין מחזיק במכתב של בית הדין של קראון הייטס שאוסר על רובין להושיב שלוחים באורנג׳ קאונטי עד שבית דין ניטרלי יפסוק; הרב שמוטקין אמר שלבית הדין הזה אין סמכות על חב״ד. בתשס״ו הפך אותו המרכז לעניני חינוך לפטרייה בגלוי: מכתב לקח ממנו ומעוד שלושה רבנים את השם חב״ד, והרב שמוטקין אמר שהבורסטונים הם השלוחים היחידים באורנג׳ קאונטי. בורנשטיין ואחיינו ממשיכים כפטריות."
   },
   {
    "id": "southern-ohio",
@@ -3371,7 +3369,7 @@
      "who": [
       "Rabbi Sholom Ber Kalmanson"
      ],
-     "role": "Ran Chabad of Southern Ohio from 5735; a mishichist; kept his own office after he was taken off",
+     "role": "Ran Chabad of Southern Ohio from 5735; a mishichist; kicked off shlichus the year after Gimmel Tammuz, now a mushroom",
      "with": [
       "the 770 gabbaim, for whom he gave an affidavit in 5767"
      ]
@@ -3380,7 +3378,7 @@
      "who": [
       "Rabbi Yisroel Mangel"
      ],
-     "role": "His son-in-law; came to Cincinnati in 5750 and became head shliach after him",
+     "role": "His son-in-law; came to Cincinnati in 5750 and was made head shliach in his place",
      "with": [
       "Merkos"
      ],
@@ -3417,7 +3415,7 @@
     },
     {
      "when": "1995",
-     "what": "The year after Gimmel Tammuz Kalmanson is taken off Merkos's list, and Mangel becomes head shliach of Southern Ohio.",
+     "what": "The year after Gimmel Tammuz Merkos kicks Kalmanson off shlichus, and Mangel becomes head shliach of Southern Ohio in his place.",
      "src": []
     },
     {
@@ -3472,8 +3470,8 @@
    "related": [
     "770"
    ],
-   "about": "The Rebbe sent Sholom Ber Kalmanson to Cincinnati in 5735 to take on the Reform there, and he ran Chabad of Southern Ohio. In 5750 his son-in-law Yisroel Mangel came to Cincinnati and opened Chabad of Blue Ash. Kalmanson is a mishichist; he signed the psak din that the Rebbe is Melech HaMoshiach. The year after Gimmel Tammuz he was taken off Merkos's list, and Mangel became head shliach of Southern Ohio. Kalmanson kept his own Chabad of Southern Ohio, and in the 770 case he gave an affidavit for the gabbaim.",
-   "about_he": "הרבי שלח את הרב שלום בער קלמנסון לסינסינטי בתשל״ה כדי להילחם ברפורמים, והוא ניהל את חב״ד בדרום אוהיו. בתש״ן הגיע חתנו, הרב ישראל מאנגעל, לסינסינטי ופתח את חב״ד בלו אש. קלמנסון משיחיסט; הוא חתם על הפסק דין שהרבי הוא מלך המשיח. שנה אחרי ג׳ תמוז הורד מהרשימה של המרכז לעניני חינוך, ומאנגעל נעשה השליח הראשי של דרום אוהיו. קלמנסון המשיך עם חב״ד של דרום אוהיו שלו, ובמשפט על 770 נתן תצהיר לטובת הגבאים."
+   "about": "The Rebbe sent Sholom Ber Kalmanson to Cincinnati in 5735 to take on the Reform there, and he ran Chabad of Southern Ohio. In 5750 his son-in-law Yisroel Mangel came to Cincinnati and opened Chabad of Blue Ash. Kalmanson is a mishichist; he signed the psak din that the Rebbe is Melech HaMoshiach. The year after Gimmel Tammuz Merkos kicked him off shlichus and made his son-in-law head shliach of Southern Ohio in his place. Kalmanson runs his Chabad of Southern Ohio as a mushroom, and in the 770 case he gave an affidavit for the gabbaim.",
+   "about_he": "הרבי שלח את הרב שלום בער קלמנסון לסינסינטי בתשל״ה כדי להילחם ברפורמים, והוא ניהל את חב״ד בדרום אוהיו. בתש״ן הגיע חתנו, הרב ישראל מאנגעל, לסינסינטי ופתח את חב״ד בלו אש. קלמנסון משיחיסט; הוא חתם על הפסק דין שהרבי הוא מלך המשיח. שנה אחרי ג׳ תמוז הוציא אותו המרכז לעניני חינוך מהשליחות ומינה את חתנו לשליח הראשי של דרום אוהיו במקומו. קלמנסון מנהל את חב״ד של דרום אוהיו שלו כפטרייה, ובמשפט על 770 נתן תצהיר לטובת הגבאים."
   },
   {
    "id": "colorado-springs",
@@ -3507,7 +3505,7 @@
      "who": [
       "Rabbi Boaz Vituk"
      ],
-     "role": "Runs the Chabad of Colorado Springs Jewish Community, not under Merkos; says there are \"various shades of Chabad\"",
+     "role": "Runs a mushroom he calls the Chabad of Colorado Springs Jewish Community; never a shliach",
      "with": [
       "about 200 who daven there"
      ],
@@ -3553,8 +3551,8 @@
    "confidence": "medium",
    "open": "Only one report was read.",
    "related": [],
-   "about": "Since 5761 Moshe Liberow has been Chabad of Colorado's shliach in Colorado Springs. Boaz Vituk, who grew up in Eretz Yisroel and served in the US Army at Fort Carson, runs a second shul there under the name Chabad of Colorado Springs, not under Merkos. In 5783 Merkos said he is not its shliach and that his claim is \"dishonest mumbo-jumbo\". Vituk says there are \"various shades of Chabad\" and that the fight is over \"the Messiah, redemption\". Both shuls are running.",
-   "about_he": "מאז תשס״א הרב משה ליברוב הוא השליח של חב״ד קולורדו בקולורדו ספרינגס. הרב בועז ויטוק, שגדל בארץ ושירת בצבא האמריקאי בפורט קרסון, מנהל שם בית כנסת שני בשם חב״ד של קולורדו ספרינגס, לא תחת המרכז לעניני חינוך. בתשפ״ג אמר המרכז שהוא אינו שליח שלו ושהטענה שלו היא ״קשקוש לא ישר״. ויטוק אומר שיש ״גוונים שונים של חב״ד״ ושהריב הוא על ״המשיח, הגאולה״. שני בתי הכנסת פועלים."
+   "about": "Since 5761 Moshe Liberow has been Chabad of Colorado's shliach in Colorado Springs. Boaz Vituk, who grew up in Eretz Yisroel and served in the US Army at Fort Carson, runs a mushroom shul there that he calls Chabad of Colorado Springs. He was never a shliach. In 5783 Merkos said he is not its shliach and that his claim is \"dishonest mumbo-jumbo\". Vituk says there are \"various shades of Chabad\" and that the fight is over \"the Messiah, redemption\".",
+   "about_he": "מאז תשס״א הרב משה ליברוב הוא השליח של חב״ד קולורדו בקולורדו ספרינגס. הרב בועז ויטוק, שגדל בארץ ושירת בצבא האמריקאי בפורט קרסון, מנהל שם בית כנסת שהוא פטרייה, בשם חב״ד של קולורדו ספרינגס. הוא מעולם לא היה שליח. בתשפ״ג אמר המרכז שהוא אינו שליח שלו ושהטענה שלו היא ״קשקוש לא ישר״. ויטוק אומר שיש ״גוונים שונים של חב״ד״ ושהריב הוא על ״המשיח, הגאולה״."
   },
   {
    "id": "ucsd",
@@ -3581,7 +3579,7 @@
       "Rabbi Yonah Fradkin",
       "Rabbi Shmuel Cunin"
      ],
-     "role": "Fradkin fired Hadjadj; Shmuel and Mushka Cunin were sent to UCSD after him",
+     "role": "Fradkin kicked Hadjadj off shlichus; Shmuel and Mushka Cunin were sent to UCSD after him",
      "with": [
       "the Vaad Hashluchim of San Diego",
       "Rabbi Mendy Cunin of Chabad of California"
@@ -3591,7 +3589,7 @@
      "who": [
       "Rabbi Yehuda Hadjadj"
      ],
-     "role": "Ran Chabad at UCSD; kept calling it Chabad after he was fired",
+     "role": "Ran Chabad at UCSD; kicked off shlichus, kept calling it Chabad",
      "with": [],
      "against": [
       0
@@ -3642,8 +3640,8 @@
    "related": [
     "poway"
    ],
-   "about": "Yehuda Hadjadj ran Chabad at UCSD under Yonah Fradkin. In 5782 he was convicted in federal court in the same donation-matching scheme that sent Yisroel Goldstein of Poway to prison. Before the Vaad Hashluchim of San Diego he agreed to stop using the Chabad name, then kept calling himself a shliach. In Elul 5782 Fradkin fired him, the same week he moved against Mendel Goldstein in Poway, and Chabad of California sent Shmuel and Mushka Cunin to UCSD.",
-   "about_he": "הרב יהודה חדג׳אג׳ ניהל את חב״ד באוניברסיטת סן דייגו תחת הרב יונה פרדקין. בתשפ״ב הורשע בבית משפט פדרלי באותה תוכנית של תרומות מוכפלות שבגללה נשלח הרב ישראל גולדשטיין מפוואי לכלא. לפני ועד השלוחים של סן דייגו הסכים להפסיק להשתמש בשם חב״ד, ואחר כך המשיך לקרוא לעצמו שליח. באלול תשפ״ב פרדקין פיטר אותו, באותו שבוע שבו פעל נגד הרב מענדל גולדשטיין בפוואי, וחב״ד של קליפורניה שלחה את הרב שמואל ומושקא קונין לאוניברסיטה."
+   "about": "Yehuda Hadjadj ran Chabad at UCSD under Yonah Fradkin. In 5782 he was convicted in federal court in the same donation-matching scheme that sent Yisroel Goldstein of Poway to prison. Before the Vaad Hashluchim of San Diego he agreed to stop using the Chabad name, then kept calling himself a shliach. In Elul 5782 Fradkin kicked him off shlichus, the same week he moved against Mendel Goldstein in Poway, and Chabad of California sent Shmuel and Mushka Cunin to UCSD.",
+   "about_he": "הרב יהודה חדג׳אג׳ ניהל את חב״ד באוניברסיטת סן דייגו תחת הרב יונה פרדקין. בתשפ״ב הורשע בבית משפט פדרלי באותה תוכנית של תרומות מוכפלות שבגללה נשלח הרב ישראל גולדשטיין מפוואי לכלא. לפני ועד השלוחים של סן דייגו הסכים להפסיק להשתמש בשם חב״ד, ואחר כך המשיך לקרוא לעצמו שליח. באלול תשפ״ב פרדקין הוציא אותו מהשליחות, באותו שבוע שבו פעל נגד הרב מענדל גולדשטיין בפוואי, וחב״ד של קליפורניה שלחה את הרב שמואל ומושקא קונין לאוניברסיטה."
   },
   {
    "id": "chai-center",
@@ -3676,7 +3674,7 @@
      "who": [
       "Rabbi Shlomo Schwartz"
      ],
-     "role": "Left in 5748 and started the Chai Center",
+     "role": "Left shlichus in 5748; the Chai Center is a mushroom",
      "with": [
       "Olivia Schwartz",
       "their son Rabbi Mendel Schwartz, who runs it now"
@@ -3698,7 +3696,7 @@
     },
     {
      "when": "1988",
-     "what": "He leaves Chabad of California and starts the Chai Center with his wife Olivia: Friday night dinners for strangers in their home and free Yomim Noraim davening. He says he left because \"I wanted to be more innovative\", and that his old colleagues \"secretly applaud my work.\"",
+     "what": "He leaves shlichus and starts the Chai Center, a mushroom, with his wife Olivia: Friday night dinners for strangers in their home and free Yomim Noraim davening. He says he left because \"I wanted to be more innovative\", and that his old colleagues \"secretly applaud my work.\"",
      "src": [
       "jta-1992",
       "jj-2017"
@@ -3731,8 +3729,8 @@
    "related": [
     "marina"
    ],
-   "about": "Shlomo \"Schwartzie\" Schwartz came to Chabad through Shlomo Cunin and was the Chabad rabbi at UCLA under him for about sixteen years. In 5748 he left Chabad of California and started his own Chai Center with his wife Olivia, best known for Friday night dinners for strangers. He said he wanted \"to be more innovative\", and that his old colleagues \"secretly applaud my work\". His family runs it still, outside Merkos.",
-   "about_he": "הרב שלמה ״שוורצי״ שוורץ התקרב לחב״ד דרך הרב שלמה קונין, והיה הרב של חב״ד באוניברסיטת UCLA תחתיו כשש עשרה שנה. בתשמ״ח עזב את חב״ד של קליפורניה והקים עם אשתו אוליביה את מרכז חי שלו, הידוע בסעודות שבת לזרים. הוא אמר שרצה ״להיות חדשני יותר״, ושחבריו לשעבר ״מריעים לעבודה שלי בסתר״. משפחתו מנהלת אותו עד היום, מחוץ למרכז לעניני חינוך."
+   "about": "Shlomo \"Schwartzie\" Schwartz came to Chabad through Shlomo Cunin and was the Chabad rabbi at UCLA under him for about sixteen years. In 5748 he left shlichus and went mushroom with his own Chai Center, best known for Friday night dinners for strangers, with his wife Olivia. He said he wanted \"to be more innovative\", and that his old colleagues \"secretly applaud my work\". His family runs it still, as a mushroom.",
+   "about_he": "הרב שלמה ״שוורצי״ שוורץ התקרב לחב״ד דרך הרב שלמה קונין, והיה הרב של חב״ד באוניברסיטת UCLA תחתיו כשש עשרה שנה. בתשמ״ח עזב את השליחות והקים עם אשתו אוליביה את מרכז חי שלו, פטרייה, הידוע בסעודות שבת לזרים. הוא אמר שרצה ״להיות חדשני יותר״, ושחבריו לשעבר ״מריעים לעבודה שלי בסתר״. משפחתו מנהלת אותו עד היום, כפטרייה."
   }
  ],
  "people": [

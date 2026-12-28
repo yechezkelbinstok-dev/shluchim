@@ -6702,3 +6702,15 @@ only what both sides agree on, and a story line that rests on them says whose te
 - Still open for North America: the Carlebach network and Herson (only NJJN 2019 "not affiliated"), Kanelsky and
   the 2011 Marlboro settlement (NJJN Jun 8, 2011, URL not found again), Lerman in Sag Harbor, Kogan on Staten
   Island, Maon Noam in Toronto, Kansas City (one 1998 source).
+- Owner, next: "You have to be more explicit about people being mushroomized or kicked off shlichus etc You're too
+  like, you know, they run rival institutions. No, that's not how it works." Rule: say it straight. "X kicked Y off
+  shlichus" (Hebrew: הוציא אותו מהשליחות), "mushroomized him" / "went on as a mushroom" (הפך אותו לפטרייה, המשיך
+  כפטרייה); never "fired", "dismissed", "broke away", "runs on its own", "both houses are still running", "outside
+  Merkos". Where the loser stayed a shliach, say that just as plainly: Schusterman (Chabad Intown), Silberberg (the
+  Torah Center) and Moshe Shemtov (Stamford) are all still on chabad.org, so their write-ups say they were not kicked
+  off. Tokyo now says Sudakevich is Merkos's shliach and Edery's is a mushroom. Done for gw, michigan, stamford,
+  atlanta, marina, poway, westborough, boteach, melbourne-cbd, both Buffalo fights, orange-county, southern-ohio,
+  colorado-springs, ucsd, chai-center, tokyo, in the paragraph, the side lines and the story lines.
+- Kinds renamed: ouster "Kicked off shlichus, fired or disowned" (הוצאה מהשליחות ופיטורין); breakaway "Went
+  mushroom" (נהיה פטרייה), taken off Michigan and Atlanta; umbrella "Who controls the mosdos" (השליטה במוסדות),
+  was "Rival organizations".
