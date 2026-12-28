@@ -6714,3 +6714,11 @@ only what both sides agree on, and a story line that rests on them says whose te
 - Kinds renamed: ouster "Kicked off shlichus, fired or disowned" (הוצאה מהשליחות ופיטורין); breakaway "Went
   mushroom" (נהיה פטרייה), taken off Michigan and Atlanta; umbrella "Who controls the mosdos" (השליטה במוסדות),
   was "Rival organizations".
+- Owner, next: "What the hell is Chabad's leaders? ... You're allergic to not being a chook." Rule: never "Chabad's
+  leaders", "Chabad officials", "Chabad headquarters", "the Chabad organization" (ראשי חב״ד, המטה העולמי): name who
+  did it, Merkos or the man. Orange County now says Merkos kicked Borenstein off and sent the 5766 letter. Also cut:
+  "a Chabad beis din" (menorah: "a beis din"), "the leaders of the big Chabad institutions" (Westborough: "the
+  people running the big mosdos"), "rosh yeshiva" and "of the Beis Chana schools" (Tzach), "of getting it closed"
+  after mesirah (Rostov), "the rav" and "a mishichist group" (Panasim), "yeshiva students" (now bochurim),
+  "Rabbinical College of America" (Morristown), "the Chabad rabbi at UCLA" (the shliach at UCLA), "Friday night
+  dinners" (Shabbos meals), "colleagues" (fellow shluchim). Quotes stay as printed.
