@@ -564,7 +564,7 @@
      "who": [
       "Rabbi Shmulik Naparstek"
      ],
-     "role": "Kicked off shlichus; his Chabad of the Marina went mushroom as the Living Judaism Center",
+     "role": "Kicked off shlichus; Chabad of the Marina became a mushroom, the Living Judaism Center",
      "with": [
       "Friends of Chabad of Marina del Rey",
       "Harris Toibb (board)"
@@ -572,6 +572,13 @@
     }
    ],
    "story": [
+    {
+     "when": "2000-10",
+     "what": "Barron's writes that Naparstek took a gift of stock from Gutnick. For the next year he and Cunin trade letters over it.",
+     "src": [
+      "jj5691"
+     ]
+    },
     {
      "when": "2001-11-13",
      "what": "Naparstek held a gala with Netanyahu and Governor Gray Davis, with men and women seated together.",
@@ -581,10 +588,17 @@
     },
     {
      "when": "2002-01",
-     "what": "Cunin kicked him off shlichus. The house went mushroom as the Living Judaism Center and sued. Shots were fired at its window and at the car of Harris Toibb, on its board.",
+     "what": "Cunin kicks him off shlichus. The house becomes a mushroom, the Living Judaism Center, and sues. Shots are fired at its window and at the car of Harris Toibb, on its board.",
      "src": [
       "jj5691",
       "jj7146"
+     ]
+    },
+    {
+     "when": "2002-03-04",
+     "what": "Cunin's lawyers tell the court that Chabad of the Marina has ties to \"an alleged international stock manipulation scheme\", and that Naparstek knowingly broke Cunin's rule against mixed seating at banquets.",
+     "src": [
+      "jj5691"
      ]
     },
     {
@@ -607,7 +621,7 @@
     "jj5691": {
      "title": "",
      "by": "Jewish Journal",
-     "date": "2002",
+     "date": "2002-03-21",
      "url": "https://jewishjournal.com/?p=5691"
     },
     "jj7146": {
@@ -624,8 +638,12 @@
     }
    },
    "confidence": "high",
-   "about": "Shmulik Naparstek ran Chabad in Marina del Rey under Shlomo Cunin. He held a gala with mixed seating, against Cunin's rule, and Cunin kicked him off shlichus. Naparstek and his board went on as a mushroom, the Living Judaism Center, and fought for the buildings. A beis din and then a court gave them to Cunin, along with $230,000.",
-   "about_he": "הרב שמוליק נפרשטק ניהל את חב״ד במרינה דל ריי תחת הרב שלמה קונין. הוא ערך דינר עם ישיבה מעורבת, בניגוד לכלל של קונין, וקונין הוציא אותו מהשליחות. נפרשטק וההנהלה שלו המשיכו כפטרייה בשם Living Judaism Center ונלחמו על הבניינים. בית דין ואחריו בית משפט נתנו אותם לקונין, יחד עם 230,000 דולר."
+   "about": "Shmulik Naparstek ran Chabad in Marina del Rey under Shlomo Cunin. In 5761 Barron's wrote that he had taken a gift of stock from Gutnick, and he and Cunin traded letters over it for a year. Then he held a gala with mixed seating, against Cunin's rule, and Cunin kicked him off shlichus. Naparstek and his board carried on as a mushroom, the Living Judaism Center, and fought for the buildings; Cunin's lawyers told the court his house had ties to \"an alleged international stock manipulation scheme\". A beis din and then a court gave the buildings to Cunin, along with $230,000.",
+   "about_he": "הרב שמוליק נפרשטק ניהל את חב״ד במרינה דל ריי תחת הרב שלמה קונין. בתשס״א כתב Barron's שקיבל מתנה של מניות מגוטניק, והוא וקונין התכתבו על זה שנה. אחר כך ערך דינר עם ישיבה מעורבת, בניגוד לכלל של קונין, וקונין הוציא אותו מהשליחות. נפרשטק וההנהלה שלו המשיכו כפטרייה בשם Living Judaism Center ונלחמו על הבניינים; עורכי הדין של קונין אמרו לבית המשפט שלבית שלו יש קשרים ל״תוכנית בינלאומית לכאורה לתמרון מניות״. בית דין ואחריו בית משפט נתנו את הבניינים לקונין, יחד עם 230,000 דולר.",
+   "related": [
+    "gutnick-feldman",
+    "chai-center"
+   ]
   },
   {
    "id": "poway",
@@ -635,7 +653,8 @@
     "head-v-shliach",
     "ouster",
     "family",
-    "money"
+    "money",
+    "beis-din"
    ],
    "where": [
     {
@@ -654,7 +673,8 @@
      ],
      "role": "Kicked Mendel Goldstein off shlichus, with the Vaad of San Diego",
      "with": [
-      "Rabbi Yehuda and Debra Trestman, Chabad of North County Inland"
+      "Rabbi Yehuda and Debra Trestman, Chabad of North County Inland",
+      "Rabbi Boruch Shlomo Cunin, who upheld the firing"
      ]
     },
     {
@@ -663,16 +683,18 @@
      ],
      "role": "Ran Chabad of Poway after his father; kicked off shlichus when he wouldn't step down",
      "with": [
-      "Rabbi Yisrael Greenberg, his father-in-law (CFO)"
+      "Rabbi Yisrael Greenberg, his father-in-law (CFO)",
+      "Rabbi Meir Kessler"
      ]
     }
    ],
    "story": [
     {
      "when": "2020-07",
-     "what": "Yisroel Goldstein pleaded guilty to fraud and was sentenced to 14 months.",
+     "what": "Yisroel Goldstein pleads guilty to fraud and is sentenced to 14 months. He is kicked off shlichus.",
      "src": [
-      "fwd511344"
+      "fwd511344",
+      "sdjw-2023"
      ]
     },
     {
@@ -688,6 +710,13 @@
      "src": [
       "fwd518629"
      ]
+    },
+    {
+     "when": "2023-08",
+     "what": "Cunin hears the case for a day and upholds Mendel Goldstein's firing. A fountain pen that Goldstein's man, Rabbi Meir Kessler, left on the table turns out to be a bug, and Kessler destroys it. Kessler says the Goldsteins will take nothing less than all of Chabad of Poway's properties for good, and threatens to expose Fradkin; Cunin rebukes him for mesirah. The Goldsteins appeal in New York.",
+     "src": [
+      "sdjw-2023"
+     ]
     }
    ],
    "src": {
@@ -702,11 +731,17 @@
      "by": "Forward (Louis Keene)",
      "date": "2022-09",
      "url": "https://forward.com/fast-forward/518629/mendel-goldstein-fired-from-chabad-of-poway"
+    },
+    "sdjw-2023": {
+     "title": "Fraud, Betrayal and Spy Gear: Inside the Messy Battle for Chabad of Poway",
+     "by": "Louis Keene, the Forward (reprinted by San Diego Jewish World)",
+     "date": "2023-08",
+     "url": "https://www.sdjewishworld.com/?p=164879"
     }
    },
    "confidence": "high",
-   "about": "After the shooting at Chabad of Poway, its founder, Yisroel Goldstein, pleaded guilty to fraud. Yonah Fradkin told his son Mendel, who ran it by then, to step down. Mendel refused, so Fradkin kicked him off shlichus: no Chabad name on the building, and no calling himself a shliach. Fradkin then opened a new Chabad nearby.",
-   "about_he": "אחרי הפיגוע בבית חב״ד בפוואי, המייסד, הרב ישראל גולדשטיין, הודה בהונאה. הרב יונה פרדקין הורה לבנו מענדל, שניהל אז את המקום, להתפטר. מענדל סירב, ופרדקין הוציא אותו מהשליחות: בלי השם חב״ד על הבניין, ובלי לקרוא לעצמו שליח. אחר כך פתח פרדקין בית חב״ד חדש בסביבה."
+   "about": "After the shooting at Chabad of Poway, its founder, Yisroel Goldstein, pleaded guilty to fraud and was kicked off shlichus. Yonah Fradkin told his son Mendel, who ran it by then, to step down. Mendel refused, so Fradkin kicked him off shlichus too: no Chabad name on the building, and no calling himself a shliach. In 5783 Cunin heard the case and upheld it; at the hearing a pen that Goldstein's man had left on the table turned out to be a bug. Mendel still holds Chabad of Poway, and Fradkin opened a new Chabad nearby.",
+   "about_he": "אחרי הפיגוע בבית חב״ד בפוואי, המייסד, הרב ישראל גולדשטיין, הודה בהונאה והוצא מהשליחות. הרב יונה פרדקין הורה לבנו מענדל, שניהל אז את המקום, להתפטר. מענדל סירב, ופרדקין הוציא גם אותו מהשליחות: בלי השם חב״ד על הבניין, ובלי לקרוא לעצמו שליח. בתשפ״ג שמע הרב שלמה קונין את הטענות ואישר את ההחלטה; בדיון התברר שעט שהשאיר נציג של גולדשטיין על השולחן הוא מכשיר האזנה. מענדל עדיין מחזיק בחב״ד פוואי, ופרדקין פתח בית חב״ד חדש בסביבה."
   },
   {
    "id": "westborough",
@@ -2424,7 +2459,7 @@
     }
    ],
    "start": "2008",
-   "end": "2013-10",
+   "end": null,
    "sides": [
     {
      "who": [
@@ -2459,6 +2494,13 @@
      "src": [
       "jta-2013"
      ]
+    },
+    {
+     "when": "",
+     "what": "Herzog, \"from Chabad of Melbourne CBD\", lights the menorah at the Victorian Parliament.",
+     "src": [
+      "chi-846785"
+     ]
     }
    ],
    "src": {
@@ -2473,11 +2515,17 @@
      "by": "JTA",
      "date": "2013-10-30",
      "url": "https://jta.org/?p=828395"
+    },
+    "chi-846785": {
+     "title": "Chabad of Melbourne CBD Holds Joint Chanukah Celebration in Hall of the Victorian Parliament",
+     "by": "CrownHeights.info",
+     "date": "",
+     "url": "https://crownheights.info/chabad-news/846785/chabad-of-melbourne-cbd-holds-joint-chanukah-celebration-in-hall-of-the-victorian-parliament"
     }
    },
    "confidence": "high",
-   "about": "Chaim Herzog ran Chabad of the Melbourne CBD. He was sent a letter kicking him off shlichus, and he took it to a beis din in New York. A year later Chaim Tzvi Groner made it public: Herzog was no longer a Chabad shliach. Herzog said Groner couldn't do that alone: since Groner's father passed away, three rabbis run Melbourne together, and all three had to agree.",
-   "about_he": "הרב חיים הרצוג ניהל את חב״ד במרכז העיר מלבורן. נשלח אליו מכתב שהוציא אותו מהשליחות, והוא פנה לבית דין בניו יורק. כעבור שנה פרסם הרב חיים צבי גרונר שהרצוג כבר אינו שליח של חב״ד. הרצוג טען שגרונר לא יכול לעשות זאת לבד: מאז פטירת אביו של גרונר, שלושה רבנים מנהלים את מלבורן יחד, וכל השלושה היו צריכים להסכים."
+   "about": "Chaim Herzog ran Chabad of the Melbourne CBD. He was sent a letter kicking him off shlichus, and he took it to a beis din in New York. A year later Chaim Tzvi Groner made it public: Herzog was no longer a Chabad shliach. Herzog said Groner couldn't do that alone: since Groner's father passed away, three rabbis run Melbourne together, and all three had to agree. Herzog still runs Chabad of Melbourne CBD.",
+   "about_he": "הרב חיים הרצוג ניהל את חב״ד במרכז העיר מלבורן. נשלח אליו מכתב שהוציא אותו מהשליחות, והוא פנה לבית דין בניו יורק. כעבור שנה פרסם הרב חיים צבי גרונר שהרצוג כבר אינו שליח של חב״ד. הרצוג טען שגרונר לא יכול לעשות זאת לבד: מאז פטירת אביו של גרונר, שלושה רבנים מנהלים את מלבורן יחד, וכל השלושה היו צריכים להסכים. הרצוג עדיין מנהל את חב״ד במרכז העיר מלבורן."
   },
   {
    "id": "gutnick-feldman",
@@ -2514,7 +2562,9 @@
       "Rebbetzin Pnina Feldman"
      ],
      "role": "Said it was a gift; she is Gutnick's sister",
-     "with": []
+     "with": [
+      "Rabbi Boruch Shlomo Cunin, who bought the properties back for him"
+     ]
     }
    ],
    "story": [
@@ -2538,6 +2588,20 @@
      "src": [
       "jta-2003",
       "abc-2003"
+     ]
+    },
+    {
+     "when": "2003-08",
+     "what": "Feldman doesn't pay by August 11, and Gutnick sells the properties, the Yeshiva shul and the school, to non-Jewish investors.",
+     "src": [
+      "jj-2003"
+     ]
+    },
+    {
+     "when": "2003-10",
+     "what": "Cunin puts the money together with five families, most of it from one, and buys the properties back for Feldman; Cunin holds them in trust. Gutnick: \"As you can imagine, I am not on the best terms with my sister and brother-in-law.\" Daniel Hayman, treasurer of the new Tzemach Tzedek shul, says 80 percent of the Yeshiva's members have gone there and won't daven with Feldman.",
+     "src": [
+      "jj-2003"
      ]
     },
     {
@@ -2566,14 +2630,21 @@
      "by": "CrownHeights.info",
      "date": "",
      "url": "https://crownheights.info/chabad-news/7838/reconciliation-in-australia-gutnick-and-feldman-make-peace/"
+    },
+    "jj-2003": {
+     "title": "",
+     "by": "Jewish Journal",
+     "date": "2003-10-23",
+     "url": "https://jewishjournal.com/community/8597/"
     }
    },
    "confidence": "high",
    "related": [
-    "kollel-menachem"
+    "kollel-menachem",
+    "marina"
    ],
-   "about": "Joseph Gutnick lent $3.3 million to the Yeshiva Centre in Sydney, run by his brother-in-law Pinchus Feldman, so the bank would settle its debts. Years later he asked for it back, and Feldman said it had been a gift. A Sydney judge ordered the yeshiva to pay back about $10 million. In the end they made peace at the bar mitzvah of Feldman's grandson, and Gutnick dropped his claims.",
-   "about_he": "הרב יוסף גוטניק הלווה 3.3 מיליון דולר לישיבה בסידני, שבראשה גיסו הרב פנחס פלדמן, כדי שהבנק יסגור את חובותיה. כעבור שנים ביקש את הכסף בחזרה, ופלדמן אמר שזו הייתה מתנה. שופט בסידני חייב את הישיבה להחזיר כ-10 מיליון דולר. בסוף השלימו בבר המצווה של נכדו של פלדמן, וגוטניק ויתר על תביעותיו."
+   "about": "Joseph Gutnick lent $3.3 million to the Yeshiva Centre in Sydney, run by his brother-in-law Pinchus Feldman, so the bank would settle its debts. Years later he asked for it back, and Feldman said it had been a gift. A Sydney judge ordered the yeshiva to pay back about $10 million. Feldman couldn't, and Gutnick sold the Yeshiva shul and school to non-Jews. Shlomo Cunin raised the money and bought them back for Feldman, and many of the shul's people went to a new shul, Tzemach Tzedek. In the end Gutnick and Feldman made peace at the bar mitzvah of Feldman's grandson, and Gutnick dropped his claims.",
+   "about_he": "הרב יוסף גוטניק הלווה 3.3 מיליון דולר לישיבה בסידני, שבראשה גיסו הרב פנחס פלדמן, כדי שהבנק יסגור את חובותיה. כעבור שנים ביקש את הכסף בחזרה, ופלדמן אמר שזו הייתה מתנה. שופט בסידני חייב את הישיבה להחזיר כ-10 מיליון דולר. פלדמן לא שילם, וגוטניק מכר את בית הכנסת ובית הספר של הישיבה לגויים. הרב שלמה קונין גייס את הכסף וקנה אותם בחזרה בשביל פלדמן, ורבים מאנשי בית הכנסת עברו לבית כנסת חדש, צמח צדק. בסוף השלימו גוטניק ופלדמן בבר המצווה של נכדו של פלדמן, וגוטניק ויתר על תביעותיו."
   },
   {
    "id": "kollel-menachem",
@@ -3943,6 +4014,20 @@
    "heads": [],
    "centers": [
     "extra-us-la-chai-center"
+   ]
+  },
+  {
+   "name": "Rabbi Mendel Goldstein",
+   "heads": [],
+   "centers": [
+    "117565"
+   ]
+  },
+  {
+   "name": "Rabbi Chaim Herzog",
+   "heads": [],
+   "centers": [
+    "118342"
    ]
   }
  ],

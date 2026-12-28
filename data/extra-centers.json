@@ -4158,6 +4158,22 @@
     }
   ],
   "fixes": {
+    "117565": {
+      "formerly": true,
+      "personnel": [
+        {"title": "Rabbi", "firstName": "Mendel", "lastName": "Goldstein", "position": "Director", "isDirector": true, "isDeceased": false},
+        {"title": "Rabbi", "firstName": "Yehoshua", "lastName": "Goldstein", "position": "Associate Rabbi", "isDirector": false, "isDeceased": false},
+        {"title": "Rabbi", "firstName": "Mendy", "lastName": "Rubenfeld", "position": "Youth Director", "isDirector": false, "isDeceased": false}
+      ],
+      "why": "Kicked off (shown with the Kicked off Merkos switch, though chabad.org still lists it, with no director): Rabbi Yonah Fradkin's letter of Sept 14, 2022 to Rabbi Mendel Goldstein: \"You are no longer allowed to use the name Chabad on the building and you are no longer entitled to call yourself an emissary of Chabad\" (Forward 518629); in Aug 2023 Rabbi Cunin upheld the firing and Goldstein still held the shul and refused to step aside (Louis Keene, the Forward, reprinted by San Diego Jewish World, sdjewishworld.com/?p=164879). Fradkin's own house for the area is Bais Betzalel (5617397, the Trestmans). Personnel: Mendel Goldstein added as director from those reports; Yehoshua (Shuie) Goldstein and Mendy Rubenfeld as chabad.org lists them. Owner, Dec 28, 2026: add the houses of the fights."
+    },
+    "118342": {
+      "formerly": true,
+      "personnel": [
+        {"title": "Rabbi", "firstName": "Chaim", "lastName": "Herzog", "position": "Director", "isDirector": true, "isDeceased": false}
+      ],
+      "why": "Kicked off: Rabbi Chaim Tzvi Groner, Oct 18, 2013: \"The endorsement of Rabbi Chaim Herzog as a shaliach of Chabad has been withdrawn\" (JTA; the Forward 186505); he still runs it under the same name: CrownHeights.info 846785 (\"Rabbi Chaim Herzog from Chabad of Melbourne CBD\" lights the menorah at the Victorian Parliament, with John Pesutto as leader of the opposition, so Chanukah 5784 or 5785). chabad.org still lists the page with no staff. Owner, Dec 28, 2026: add the houses of the fights."
+    },
     "117877": {
       "personnel": [
         {"title": "Mrs.", "firstName": "Rochel", "lastName": "Pinson", "position": "Director", "isDirector": true, "isDeceased": true},

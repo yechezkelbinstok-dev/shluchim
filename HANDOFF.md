@@ -6730,3 +6730,19 @@ only what both sides agree on, and a story line that rests on them says whose te
   himself, no bio filler (Vituk's army service, Kalmanson "to take on the Reform"), no description of what the
   mushroom does. Done in chai-center, michigan, stamford, atlanta, westborough, colorado-springs, boteach,
   both Buffalo fights, southern-ohio. Kind breakaway is now "Mushroomized" (הפכו לפטרייה).
+- Owner, next: "if there's stuff about why he was mushroomized ... you could write them", only not filler. Schwartzie:
+  no source gives why (Chabadpedia ש/שלמה שוורץ says only that after 13 years he founded the Chai Center as his own
+  organization; JTA 1992 has only his own "more innovative"), so the write-up gives none. Marina now has why: the
+  Barron's article of Oct 2000 on Naparstek's gift of Gutnick stock, a year of letters, then the mixed-seating gala;
+  Cunin's March 4, 2002 counter-complaint on "an alleged international stock manipulation scheme" (Jewish Journal,
+  Mar 21, 2002, jewishjournal.com/community/5691/). Sydney: Gutnick sold the Yeshiva shul and school to non-Jews in
+  Aug 2003, Cunin raised the money and bought them back for Feldman, the Tzemach Tzedek shul (Jewish Journal, Oct 23,
+  2003, jewishjournal.com/community/8597/).
+- Owner, next: "add those mushroom places if they're not added yet ... the one that Fogelman mushroomized." Green's
+  Westborough shul was already there (extra-us-westborough, behind the Kicked off Merkos switch). Added: fixes in
+  extra-centers.json mark two chabad.org listings formerly: true (a fix's formerly is applied after normalize, so
+  it works on a listed center): 117565 Chabad of Poway (Mendel Goldstein, still holding it after Cunin upheld his
+  firing in Aug 2023: the Forward via SDJW ?p=164879, the spy pen hearing, now in the `poway` thread) and 118342
+  Chabad of Melbourne CBD (Herzog, still running it: CrownHeights.info 846785). People entries for both, so the
+  fights show on their cards. Not found: any house of Naparstek's after 2003, of Hadjadj's after UCSD, or of
+  Steiner's after GW (the GW students' group is unaffiliated).
