@@ -989,8 +989,7 @@
    "confidence": "high",
    "open": "Kalmanson's standing with the New York offices is from one Forward line.",
    "related": [
-    "will",
-    "moshiach"
+    "will"
    ],
    "about": "Agudas Chassidei Chabad and Merkos, run by Yehuda Krinsky and Avraham Shemtov, own 770. The shul itself is run by gabbaim elected by the people who daven there, and they are mishichistim; a Yechi banner hangs over the aron. The owners have been in court to get the gabbaim out since 5765, and the case is still open.",
    "about_he": "אגודת חסידי חב״ד ומרכז לעניני חינוך, בראשות הרב יהודה קרינסקי והרב אברהם שם טוב, הם הבעלים של 770. את בית הכנסת עצמו מנהלים גבאים שנבחרו על ידי המתפללים, והם משיחיסטים; שלט ״יחי״ תלוי מעל ארון הקודש. הבעלים מנסים בבית משפט להוציא את הגבאים מאז תשס״ה, והתיק עדיין פתוח."
@@ -1508,110 +1507,6 @@
    "about_he": "כשנתיים התנהל ריב על השליטה בבית הכנסת של חב״ד בגבעת מרדכי בירושלים. הגבאי, אחד ממקימי העמותה שמפעילה את המקום, והשליח, הרב יעקב סלונים, רבו על ניהול בית הכנסת, לפעמים בצעקות ובאיומים. עשרות מתפללים פנו לבית דין רבני חב״ד, בטענה שהגבאי מעכב את התפתחות המקום ומצר את צעדי השליח. בתשע״ב, אחרי ויכוח קולני בתפילת שבת, ביקשו מקורבי הגבאי מרבני השכונה לסגור את בית הכנסת, והרבנים תלו מודעות שקראו לא להיכנס אליו. תושבים שלא התפללו שם בדרך כלל באו לבית הכנסת במחאה, והרבנים אמרו שלא התכוונו לסגור אותו. העמותה של הרב סלונים שכרה עורכי דין כדי לאכוף את פסק בית הדין שעמד לצאת."
   },
   {
-   "id": "moshiach",
-   "title": "The mishichistim and the antis",
-   "title_he": "המשיחיסטים והאנטים",
-   "kinds": [
-    "faction",
-    "ouster"
-   ],
-   "where": [
-    {
-     "place": "Crown Heights",
-     "country": "US",
-     "lat": 40.669,
-     "lon": -73.9425
-    },
-    {
-     "place": "Bat Yam",
-     "country": "IL",
-     "lat": 32.017,
-     "lon": 34.745
-    }
-   ],
-   "start": "1993",
-   "end": null,
-   "sides": [
-    {
-     "who": [
-      "Rabbi Shmuel Butman",
-      "Rabbi Shalom Dov Wolpe"
-     ],
-     "role": "Mishichistim (Butman chaired the International Campaign to Bring Moshiach)",
-     "with": [
-      "about 250 rabbis who signed"
-     ]
-    },
-    {
-     "who": [
-      "Eight of the movement's leaders"
-     ],
-     "role": "Antis; signed that proclaiming the Rebbe as Moshiach is \"clearly contrary to the Rebbe's wishes\"",
-     "with": [
-      "Moni Ender, spokesman of Chabad in Israel",
-      "Rabbi Levi Shemtov"
-     ]
-    }
-   ],
-   "story": [
-    {
-     "when": "1993-01",
-     "what": "The New York Times called Shmuel Butman the most visible and outspoken voice of the \"King Moshiach\" view.",
-     "src": [
-      "nyt-1993"
-     ]
-    },
-    {
-     "when": "1994",
-     "what": "A Brooklyn beis din ruled that the movement must not split and the two sides must not attack each other in public.",
-     "src": [
-      "fwd12444"
-     ]
-    },
-    {
-     "when": "1998",
-     "what": "Eight of the movement's top leaders signed a statement that proclaiming the Rebbe as Moshiach is \"clearly contrary to the Rebbe's wishes\". About 250 rabbis signed the other way.",
-     "src": [
-      "fwd10348"
-     ]
-    },
-    {
-     "when": "2008-01-02",
-     "what": "Shalom Dov Wolpe said Prime Minister Olmert would be \"hanged from the gallows\". Moni Ender, the spokesman of Chabad in Israel: \"This is not Lubavitch\". Levi Shemtov: \"beyond the pale\".",
-     "src": [
-      "fwd12444"
-     ]
-    }
-   ],
-   "src": {
-    "fwd12444": {
-     "title": "Rabbi's incitement against Olmert threatens to split apart Chabad",
-     "by": "Forward",
-     "date": "2008-01",
-     "url": "https://forward.com/news/12444/"
-    },
-    "fwd10348": {
-     "title": "Lawsuit over Chabad building puts Rebbe's living legacy on trial",
-     "by": "Forward (Nathaniel Popper)",
-     "date": "2007",
-     "url": "https://forward.com/news/10348/lawsuit-over-chabad-building-puts-rebbe-s-living"
-    },
-    "nyt-1993": {
-     "title": "Debate splits Lubavitcher Hasidim; showdown nears on whether grand rebbe is Messiah",
-     "by": "New York Times (search snippet)",
-     "date": "1993-01-29",
-     "url": "https://www.nytimes.com/1993/01/29/nyregion/debate-splits-lubavitcher-hasidim-showdown-nears-whether-grand-rebbe-messiah.html"
-    }
-   },
-   "confidence": "high",
-   "related": [
-    "770",
-    "tokyo"
-   ],
-   "about": "Lubavitch is split between the mishichistim, who proclaim the Rebbe as Moshiach, and the antis, who say that goes against the Rebbe's wishes. A beis din in Brooklyn ruled that the movement must not split and that the two sides must not attack each other in public, and it has stayed one movement.",
-   "about_he": "ליובאוויטש מחולקת בין המשיחיסטים, שמכריזים על הרבי כמשיח, לבין האנטים, שאומרים שזה נגד רצון הרבי. בית דין בברוקלין פסק שאסור לתנועה להתפלג ושאסור לשני הצדדים לתקוף זה את זה בפומבי, והיא נשארה תנועה אחת."
-  },
-  {
    "id": "crown-heights-shomrim",
    "title": "The Shomrim and the Shmira in Crown Heights",
    "title_he": "השומרים והשמירה בקראון הייטס",
@@ -1697,7 +1592,6 @@
    "confidence": "medium",
    "open": "The bank robbery story is told differently by each side. Who was found guilty, and whether the two ever made peace, is not yet read.",
    "related": [
-    "moshiach",
     "770"
    ],
    "about": "In 5759 the Crown Heights Shomrim split in two. The side that kept the name Shomrim said the other side had been part of a bank robbery. The other side, which now patrols as the Shmira, said it was really a failed takeover by the Shomrim. The split follows the mishichistim and the antis: the Shomrim are mostly antis, and Levi Huebner, a lawyer in the Shmira, is a mishichist. In 5768 mishichist and anti bochurim fought over a bed in the dormitory at 749 Eastern Parkway, and six Shomrim who came on the call were charged with gang assault. Huebner had pushed the city to charge them, and he sued for the bochurim. In 5770 the jury acquitted five of the six and found one guilty of a minor misdemeanor. The trial did not end the fight.",
@@ -2509,9 +2403,7 @@
    },
    "confidence": "medium",
    "open": "The CJN piece names no one; Edery's story appears on the mishichist site m770.org.",
-   "related": [
-    "moshiach"
-   ],
+   "related": [],
    "about": "Tokyo has two Chabad houses, and each says its rabbi is the chief rabbi of Japan. Binyomin Edery, who came first, calls himself the chief rabbi of Japan. Mendi Sudakevich calls himself the head rabbi appointed by Chabad headquarters. One side holds that the Rebbe is Moshiach and the other doesn't, and they don't speak to each other.",
    "about_he": "בטוקיו יש שני בתי חב״ד, וכל אחד אומר שהרב שלו הוא הרב הראשי של יפן. הרב בנימין אדרי, שהגיע ראשון, קורא לעצמו הרב הראשי של יפן. הרב מענדי סודקביץ׳ קורא לעצמו הרב הראשי שמונה על ידי המטה העולמי. צד אחד מחזיק שהרבי הוא משיח והשני לא, והם לא מדברים זה עם זה."
   },

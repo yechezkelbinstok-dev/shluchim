@@ -6635,3 +6635,7 @@ only what both sides agree on, and a story line that rests on them says whose te
 - Wording, owner: "What the hell are Mashiach camps and Messianists? ... It's Mishachists and antis." So the politics text
   says "mishichistim" / "mishichist" and "antis" / "anti" (Hebrew משיחיסטים, אנטים), never "messianists", "the Moshiach
   camps" or "the two camps". The Moshiach entry is now "The mishichistim and the antis". Source titles stay as printed.
+- Owner, on "The mishichistim and the antis": "You're putting in basics that everyone knows by just putting that as an
+  overall thing ... It's one thing if you're talking about a specific moisid." So `moshiach` is off (in
+  politics-dropped.json) and unlinked from 770, the Shomrim and Tokyo. Rule: the split itself is never an entry; a fight
+  goes in only when it is over a specific mosad, shul, group or person.

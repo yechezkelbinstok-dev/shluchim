@@ -1,4 +1,110 @@
 {
  "about": "Politics threads taken off the site because what the fight was isn't clear from the sources: kept here with why, in case more turns up. Shown nowhere.",
- "threads": []
+ "threads": [
+  {
+   "id": "moshiach",
+   "title": "The mishichistim and the antis",
+   "title_he": "המשיחיסטים והאנטים",
+   "kinds": [
+    "faction",
+    "ouster"
+   ],
+   "where": [
+    {
+     "place": "Crown Heights",
+     "country": "US",
+     "lat": 40.669,
+     "lon": -73.9425
+    },
+    {
+     "place": "Bat Yam",
+     "country": "IL",
+     "lat": 32.017,
+     "lon": 34.745
+    }
+   ],
+   "start": "1993",
+   "end": null,
+   "sides": [
+    {
+     "who": [
+      "Rabbi Shmuel Butman",
+      "Rabbi Shalom Dov Wolpe"
+     ],
+     "role": "Mishichistim (Butman chaired the International Campaign to Bring Moshiach)",
+     "with": [
+      "about 250 rabbis who signed"
+     ]
+    },
+    {
+     "who": [
+      "Eight of the movement's leaders"
+     ],
+     "role": "Antis; signed that proclaiming the Rebbe as Moshiach is \"clearly contrary to the Rebbe's wishes\"",
+     "with": [
+      "Moni Ender, spokesman of Chabad in Israel",
+      "Rabbi Levi Shemtov"
+     ]
+    }
+   ],
+   "story": [
+    {
+     "when": "1993-01",
+     "what": "The New York Times called Shmuel Butman the most visible and outspoken voice of the \"King Moshiach\" view.",
+     "src": [
+      "nyt-1993"
+     ]
+    },
+    {
+     "when": "1994",
+     "what": "A Brooklyn beis din ruled that the movement must not split and the two sides must not attack each other in public.",
+     "src": [
+      "fwd12444"
+     ]
+    },
+    {
+     "when": "1998",
+     "what": "Eight of the movement's top leaders signed a statement that proclaiming the Rebbe as Moshiach is \"clearly contrary to the Rebbe's wishes\". About 250 rabbis signed the other way.",
+     "src": [
+      "fwd10348"
+     ]
+    },
+    {
+     "when": "2008-01-02",
+     "what": "Shalom Dov Wolpe said Prime Minister Olmert would be \"hanged from the gallows\". Moni Ender, the spokesman of Chabad in Israel: \"This is not Lubavitch\". Levi Shemtov: \"beyond the pale\".",
+     "src": [
+      "fwd12444"
+     ]
+    }
+   ],
+   "src": {
+    "fwd12444": {
+     "title": "Rabbi's incitement against Olmert threatens to split apart Chabad",
+     "by": "Forward",
+     "date": "2008-01",
+     "url": "https://forward.com/news/12444/"
+    },
+    "fwd10348": {
+     "title": "Lawsuit over Chabad building puts Rebbe's living legacy on trial",
+     "by": "Forward (Nathaniel Popper)",
+     "date": "2007",
+     "url": "https://forward.com/news/10348/lawsuit-over-chabad-building-puts-rebbe-s-living"
+    },
+    "nyt-1993": {
+     "title": "Debate splits Lubavitcher Hasidim; showdown nears on whether grand rebbe is Messiah",
+     "by": "New York Times (search snippet)",
+     "date": "1993-01-29",
+     "url": "https://www.nytimes.com/1993/01/29/nyregion/debate-splits-lubavitcher-hasidim-showdown-nears-whether-grand-rebbe-messiah.html"
+    }
+   },
+   "confidence": "high",
+   "related": [
+    "770",
+    "tokyo"
+   ],
+   "about": "Lubavitch is split between the mishichistim, who proclaim the Rebbe as Moshiach, and the antis, who say that goes against the Rebbe's wishes. A beis din in Brooklyn ruled that the movement must not split and that the two sides must not attack each other in public, and it has stayed one movement.",
+   "about_he": "ליובאוויטש מחולקת בין המשיחיסטים, שמכריזים על הרבי כמשיח, לבין האנטים, שאומרים שזה נגד רצון הרבי. בית דין בברוקלין פסק שאסור לתנועה להתפלג ושאסור לשני הצדדים לתקוף זה את זה בפומבי, והיא נשארה תנועה אחת.",
+   "dropped": "Owner, Dec 28, 2026: \"You're putting in basics that everyone knows by just putting that as an overall thing mishichists and antis that's fucking absurd. It's one thing if you're talking about a specific moisid.\" The split itself is not a fight to list; only a fight over a specific mosad, shul or group is."
+  }
+ ]
 }
