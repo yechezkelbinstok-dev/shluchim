@@ -586,6 +586,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
    what came of it, a link to the whole story. Plain lines, as the rest of the card */
 #card .cc-pol { margin-top: 12px; pointer-events: auto; }
 #card .cc-former .yrs { white-space: nowrap; }
+#card .cc-row .cc-pol { margin-top: 8px; } /* (one listing's politics, at an address with several) */
 #card .cc-former + .cc-pol { margin-top: 8px; margin-inline-start: 23px; } /* (a former head's politics, under his line) */
 #card .cc-pol > summary { display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px 5px 12px; border: 1px solid var(--panel-line); border-radius: 8px; background: var(--panel); color: var(--ink); font: 600 12.5px/1.3 var(--font-ui); cursor: pointer; list-style: none; }
 #card .cc-pol > summary::-webkit-details-marker { display: none; }
@@ -4455,7 +4456,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
       const cap = capitalOfCenter.get(c.id);
       const tag = c.formerly ? `<span class="cc-tag former">${icon('kick')}${HE ? 'סולק ממרכז' : 'Kicked off Merkos'}</span>` : c.mushroom ? `<span class="cc-tag mush">${icon('mush')}${tr('Mushroom')}</span>` : cap && !cap.world ? `<span class="cc-tag flag">${icon('star')}${capKicker(cap)}</span>` : '';
       return `<section class="cc-row${c.formerly ? ' former' : c.mushroom ? ' mush' : ''}"><div class="cc-rtext"><h3>${esc(c.name)}</h3>${c.type ? `<p class="cc-sub">${esc(c.type)}</p>` : ''}<div class="who">${personnelHTML(c.personnel)}</div>${tag}${
-        (c.mushroom || c.formerly) && c.network ? netBox(c) : ''}${whyFold(c)}${editBtn(c)}</div>${pageGo(c)}</section>`;
+        (c.mushroom || c.formerly) && c.network ? netBox(c) : ''}${whyFold(c)}${c.mushroom || c.formerly ? '' : polBlock('centers', [c.id])}${editBtn(c)}</div>${pageGo(c)}</section>`;
     }).join('');
     return `${ccHead({ cls: allFormer ? 'former' : allMush ? 'mush' : '', t, mini, crumb, title: esc(d.centers[0].city || tr('Same address')), sub: HE ? `${n} מוסדות בכתובת זו` : `${n} listings at this address` })}<div class="cc-body">${rows}</div>`;
   }

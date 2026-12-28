@@ -1763,7 +1763,7 @@
    "open": "How the meeting went is told by Chabad.info and Chabadpedia, both mishichist; Gluckowsky's side has not been read.",
    "related": [],
    "about": "In 5782 the secretary of Beis Din Rabbonei Chabad, Rabbi Yitzchak Yehuda Yeroslavsky, wrote a letter naming his son Zalman to take his place, and Rabbi Moshe Havlin of Kiryat Gat pushed it. The other dayanim wrote on the beis din's letterhead that the appointment was void, since Chabad does not name successors. In Iyar 5784, at a meeting called by Rabbi Mendel Gluckowsky, four members voted in six new ones, Zalman Yeroslavsky among them, while the other three were against it. Havlin, Rabbi Yochanan Gurary and Rabbi Yosef Hecht wrote that it was a grab and not valid, since a father can't vote his own son in. A month later the whole beis din backed the six and added three more.",
-   "about_he": "בתשפ״ב כתב מזכיר בית דין רבני חב״ד, הרב יצחק יהודה ירוסלבסקי, מכתב שבו מינה את בנו הרב זלמן לממלא מקומו, והרב משה הבלין מקריית גת קידם את המינוי. שאר הדיינים כתבו על נייר המכתבים של בית הדין שהמינוי בטל ומבוטל, כי בחב״ד לא ממנים ממשיכים. באייר תשפ״ד, באסיפה שכינס הרב מנחם מענדל גלוכובסקי, הצביעו ארבעה חברים על צירוף שישה חדשים, ובהם זלמן ירוסלבסקי, ושלושת האחרים התנגדו. הבלין, הרב יוחנן גוראריה והרב יוסף הכט כתבו שזה מחטף ושההחלטה בטלה, כי אב לא יכול להצביע על מינוי בנו. כעבור חודש בירך כל בית הדין על הששה והוסיף עוד שלושה."
+   "about_he": "בתשפ״ב כתב מזכיר בית דין רבני חב״ד, הרב יצחק יהודה ירוסלבסקי, מכתב שבו מינה את בנו הרב זלמן לממלא מקומו, והרב משה הבלין מקריית גת קידם את המינוי. שאר הדיינים כתבו על נייר המכתבים של בית הדין שהמינוי בטל ומבוטל, כי בחב״ד לא ממנים ממשיכים. באייר תשפ״ד, באסיפה שכינס הרב מנחם מענדל גלוכובסקי, הצביעו ארבעה חברים על צירוף שישה חדשים, ובהם זלמן ירוסלבסקי, ושלושת האחרים התנגדו. הבלין, הרב יוחנן גוראריה והרב יוסף העכט כתבו שזה מחטף ושההחלטה בטלה, כי אב לא יכול להצביע על מינוי בנו. כעבור חודש בירך כל בית הדין על הששה והוסיף עוד שלושה."
   },
   {
    "id": "givat-mordechai",
@@ -4477,6 +4477,112 @@
    "related": [],
    "about": "Yisroel Rosenfeld ran the Yeshiva Schools of Pittsburgh for more than 40 years together with his Lubavitch Center, and their money was mixed. After a governance audit the Federation asked for, the school came apart from the Lubavitch Center in 5780 under a \"Perpetual Cooperation Agreement\", and Yossi Rosenblum took over the school. Fights over the agreement went to a rabbinic arbitrator, who quit in 5783 with a $560,000 bequest still open. The school wanted a secular court and Rosenfeld a beis din. In Adar 5785 Merkos delisted the school for refusing a beis din, and the school sued the Lubavitch Center three times in county court, over the Wightman dorm, donations and the shared building. With a mediator they settled: the school took it all out of court and agreed to bring the rest to a beis din, and in Av 5785 Merkos listed it again.",
    "about_he": "הרב ישראל רוזנפלד ניהל את ישיבת פיטסבורג יותר מארבעים שנה יחד עם מרכז ליובאוויטש שלו, וכספי השניים היו מעורבבים. אחרי ביקורת ממשל שביקשה הפדרציה, נפרדה הישיבה בתש״פ ממרכז ליובאוויטש ב״הסכם שיתוף פעולה תמידי״, והרב יוסי רוזנבלום קיבל את ניהולה. המחלוקות על ההסכם הגיעו לבורר רבני, שהתפטר בתשפ״ג כשירושה של 560,000 דולר עדיין פתוחה. הישיבה רצתה בית משפט, ורוזנפלד בית דין. באדר תשפ״ה הוריד המרכז לעניני חינוך את הישיבה מרשימותיו משום שסירבה לבית דין, והישיבה תבעה את מרכז ליובאוויטש שלוש פעמים בבית המשפט המחוזי, על הפנימייה ברחוב וייטמן, על תרומות ועל הבניין המשותף. בעזרת מגשר הגיעו להסכם: הישיבה הוציאה הכול מבית המשפט והתחייבה להביא את השאר לבית דין, ובאב תשפ״ה החזיר אותה המרכז לעניני חינוך לרשימותיו."
+  },
+  {
+   "id": "prospect-heights",
+   "title": "Kasriel Kastel and Shimon Hecht over Prospect Heights",
+   "title_he": "הרב כתריאל קסטל והרב שמעון העכט על פרוספקט הייטס",
+   "kinds": [
+    "turf",
+    "title",
+    "beis-din",
+    "head-v-shliach"
+   ],
+   "where": [
+    {
+     "place": "Prospect Heights, Brooklyn",
+     "country": "US",
+     "lat": 40.6775,
+     "lon": -73.9692
+    }
+   ],
+   "start": "2005",
+   "end": null,
+   "sides": [
+    {
+     "who": [
+      "Rabbi Kasriel Kastel",
+      "Rabbi Ari Kirschenbaum"
+     ],
+     "role": "Kirschenbaum is the shliach Kastel recognized in Prospect Heights; Kastel took Hecht to a beis din",
+     "with": []
+    },
+    {
+     "who": [
+      "Rabbi Shimon Hecht"
+     ],
+     "role": "Park Slope's shliach for twenty years; backed Tali Frankel, the husband of his niece, who ran events in Prospect Heights as \"Chabad of Prospect Heights\"",
+     "with": [
+      "Rabbi Tali Frankel"
+     ],
+     "against": [
+      0
+     ]
+    }
+   ],
+   "others": [],
+   "story": [
+    {
+     "when": "2003",
+     "what": "Ari Kirschenbaum comes to Prospect Heights to bring back an old Orthodox shul there.",
+     "src": [
+      "nym"
+     ]
+    },
+    {
+     "when": "2005",
+     "what": "Tali Frankel, married to Shimon Hecht's niece and backed by Hecht, comes to Prospect Heights and runs events as \"Chabad of Prospect Heights\", listed in Hecht's Brownstone Jewish Review.",
+     "src": [
+      "nym"
+     ]
+    },
+    {
+     "when": "2006-12",
+     "what": "Over Chanukah Hecht's people hold a party at the nine-foot menorah Kirschenbaum set up in the Atlantic Terminal Mall, the day before Kirschenbaum's own. Kastel, who oversees the shluchim around New York, takes Hecht to a beis din for bringing his nephew into a place where a shliach was already working. Kastel: \"There are maybe 100 or 200 guys who trained their whole lives, and are looking for an opportunity to go.\" Hecht won't comment.",
+     "src": [
+      "nym"
+     ]
+    },
+    {
+     "when": "2008-11-03",
+     "what": "Kirschenbaum and Frankel both say the title of Chabad's shliach in Prospect Heights is Kirschenbaum's, since he came first.",
+     "src": [
+      "nyo"
+     ]
+    },
+    {
+     "when": "2026-12-14",
+     "what": "Rabbi Mendy Hecht of Chabad of Prospect Heights lights the menorah again after it is smashed on the last night of Chanukah.",
+     "src": [
+      "jta-2026"
+     ]
+    }
+   ],
+   "src": {
+    "nym": {
+     "title": "Mall Menorah Smackdown",
+     "by": "Debra Nussbaum Cohen, New York magazine",
+     "date": "2006-12-29",
+     "url": "https://nymag.com/news/intelligencer/26037/"
+    },
+    "nyo": {
+     "title": "Shluchim Converting the Hipsters (the New York Observer's story, reprinted)",
+     "by": "Kaitlin Bell, the New York Observer, on COLlive",
+     "date": "2008-11-03",
+     "url": "https://collive.com/shluchim-converting-the-hipsters/"
+    },
+    "jta-2026": {
+     "title": "A Brooklyn menorah is toppled and smashed to pieces",
+     "by": "New York Jewish Week staff, JTA",
+     "date": "2026-12-14",
+     "url": "https://www.jta.org/2026/12/14/ny/a-brooklyn-menorah-is-toppled-and-smashed-to-pieces"
+    }
+   },
+   "confidence": "medium",
+   "open": "What the beis din ruled wasn't found, nor how Mendy Hecht is related to Shimon Hecht.",
+   "related": [],
+   "about": "Shimon Hecht has been Park Slope's shliach since the 5740s and helped put shluchim in Brooklyn Heights, Dumbo, Cobble Hill and Williamsburg. In 5763 Ari Kirschenbaum came to Prospect Heights next door, and two years later Tali Frankel, married to Hecht's niece and backed by Hecht, came and ran events there as \"Chabad of Prospect Heights\" though Kirschenbaum was the shliach Kastel recognized. Over Chanukah 5767 Hecht's people took over Kirschenbaum's menorah in the Atlantic Terminal Mall for a party, and Kastel, who oversees the shluchim around New York, took Hecht to a beis din for bringing his nephew into a place that already had a shliach. By 5769 both Kirschenbaum and Frankel said the title is Kirschenbaum's. Today Kirschenbaum has Prospect Heights East and Mendy Hecht has Chabad of Prospect Heights on the west side.",
+   "about_he": "הרב שמעון העכט הוא השליח בפארק סלופ מאז שנות התש״מ, ועזר להושיב שלוחים בברוקלין הייטס, דמבו, קובל היל וויליאמסבורג. בתשס״ג הגיע הרב ארי קירשנבוים לפרוספקט הייטס הסמוכה, ושנתיים אחר כך הגיע הרב טלי פרנקל, בעלה של אחייניתו של העכט, בגיבוי העכט, וערך שם אירועים בשם ״חב״ד פרוספקט הייטס״, אף שקירשנבוים היה השליח שהרב קסטל הכיר בו. בחנוכה תשס״ז השתלטו אנשי העכט על החנוכייה של קירשנבוים בקניון אטלנטיק טרמינל לצורך מסיבה, והרב קסטל, הממונה על השלוחים באזור ניו יורק, תבע את העכט לבית דין על שהכניס את קרובו למקום שכבר יש בו שליח. עד תשס״ט אמרו גם קירשנבוים וגם פרנקל שהתואר שייך לקירשנבוים. היום לקירשנבוים יש את פרוספקט הייטס המזרחית, ולהרב מענדי העכט יש את חב״ד פרוספקט הייטס בצד המערבי."
   }
  ],
  "people": [
@@ -4772,6 +4878,20 @@
    "centers": [
     "119653"
    ]
+  },
+  {
+   "name": "Rabbi Ari Kirschenbaum",
+   "heads": [],
+   "centers": [
+    "792964"
+   ]
+  },
+  {
+   "name": "Rabbi Shimon Hecht",
+   "heads": [],
+   "centers": [
+    "118272"
+   ]
   }
  ],
  "names_he": {
@@ -4842,7 +4962,7 @@
   "Rabbi Yisrael Yosef Hendel": "הרב ישראל יוסף הנדל",
   "Rabbi Moshe Havlin": "הרב משה הבלין",
   "Rabbi Yochanan Gurary": "הרב יוחנן גוראריה",
-  "Rabbi Yosef Hecht": "הרב יוסף הכט",
+  "Rabbi Yosef Hecht": "הרב יוסף העכט",
   "Rabbi Yaakov Slonim": "הרב יעקב סלונים",
   "the gabbai": "הגבאי",
   "Ogen": "אוגן",
@@ -4877,6 +4997,53 @@
   "Rabbi Yisroel Rosenfeld": "הרב ישראל רוזנפלד",
   "Yeshiva Schools of Pittsburgh": "ישיבת פיטסבורג",
   "Chaim Oster": "חיים אוסטר",
-  "Rabbi Yossi Rosenblum": "הרב יוסי רוזנבלום"
+  "Rabbi Yossi Rosenblum": "הרב יוסי רוזנבלום",
+  "Rabbi Kasriel Kastel": "הרב כתריאל קסטל",
+  "Rabbi Ari Kirschenbaum": "הרב ארי קירשנבוים",
+  "Rabbi Shimon Hecht": "הרב שמעון העכט",
+  "Rabbi Tali Frankel": "הרב טלי פרנקל",
+  "Rabbi Mendy Hecht": "הרב מענדי העכט",
+  "Rabbi Avraham Shemtov": "הרב אברהם שמטוב",
+  "Rabbi Yehuda Krinsky": "הרב יהודה קרינסקי",
+  "Rabbi Zalman Lipskier": "הרב זלמן ליפסקר",
+  "Rabbi Avrohom Osdoba": "הרב אברהם אזדאבא",
+  "Rabbi Yaacov Schwei": "הרב יעקב שוויי",
+  "Rabbi Yosef Braun": "הרב יוסף בראון",
+  "Olivia Schwartz": "אוליביה שוורץ",
+  "Rabbi Menachem Kaminetsky": "הרב מנחם קמינצקי",
+  "Rabbi Mordechai Engel": "הרב מרדכי ענגל",
+  "Rabbi Shmuel Butman": "הרב שמואל בוטמן",
+  "Rabbi Moshe Kotlarsky": "הרב משה קוטלרסקי",
+  "Chana Burston": "חנה בורסטון",
+  "Hindy Borenstein": "הינדי בורנשטיין",
+  "Rabbi Zalman Shmotkin": "הרב זלמן שמוטקין",
+  "Rivkie Borenstein": "ריבקי בורנשטיין",
+  "Rabbi Meir Kessler": "הרב מאיר קסלר",
+  "Rabbi Binyomin Klein": "הרב בנימין קליין",
+  "Rabbi Nissan Mindel": "הרב ניסן מינדל",
+  "Rabbi Sholom Mendel Simpson": "הרב שלום מענדל סימפסון",
+  "Rabbi Yehuda Leib Groner": "הרב יהודה לייב גרונר",
+  "Lev Leviev": "לב לבייב",
+  "Rabbi Azriel Haikin": "הרב עזריאל חייקין",
+  "Rabbi Meir Stambler": "הרב מאיר שטמבלר",
+  "Rabbi Moshe Reuven Azman": "הרב משה ראובן אזמן",
+  "Vadim Rabinovich": "ואדים רבינוביץ׳",
+  "Rabbi Zalman Chanin": "הרב זלמן חנין",
+  "Merkos": "המרכז לעניני חינוך",
+  "Lubavitch": "ליובאוויטש",
+  "The Maharash": "אדמו״ר המהר״ש",
+  "The Mitteler Rebbe": "אדמו״ר האמצעי",
+  "The Rebbe": "הרבי",
+  "Agudas Chassidei Chabad": "אגודת חסידי חב״ד",
+  "Barry (Sholom Dovber) Gurary": "בארי (שלום דובער) גורארי׳",
+  "Vaad L'Hafotzas Sichos": "ועד להפצת שיחות",
+  "The Crown Heights Beis Din": "בית הדין של קראון הייטס",
+  "Rabbi Yehuda Leib (the Maharil)": "הרב יהודה לייב (המהרי״ל)",
+  "the Magen Avos": "בעל מגן אבות",
+  "Rabbi Aharon HaLevi Horowitz of Strashelye": "הרב אהרן הלוי הורוויץ מסטרשלה",
+  "The Holtzberg and Rosenberg families": "משפחות הולצברג ורוזנברג",
+  "Merkos and Kehot": "המרכז לעניני חינוך וקה״ת",
+  "The Panasim": "הפנסאים",
+  "Chamah": "חמ״ה"
  }
 }
