@@ -6722,3 +6722,11 @@ only what both sides agree on, and a story line that rests on them says whose te
   after mesirah (Rostov), "the rav" and "a mishichist group" (Panasim), "yeshiva students" (now bochurim),
   "Rabbinical College of America" (Morristown), "the Chabad rabbi at UCLA" (the shliach at UCLA), "Friday night
   dinners" (Shabbos meals), "colleagues" (fellow shluchim). Quotes stay as printed.
+- Owner, next: "He left shlichus and went mushroom? ... then he was mushroomized. Or kicked off." and "That it's not on
+  Chabad.org. You're describing what he says about it. Why does anybody need to know that? ... his stupid free
+  meals ... think about things before you write them and write them in a normal oyfen." Rules: nobody "leaves
+  shlichus" or "goes mushroom"; out means kicked off or mushroomized. Write only what happened: no chabad.org
+  listings as proof (a shliach who stayed: "He's still a shliach"), no losing side's spin or what he says about
+  himself, no bio filler (Vituk's army service, Kalmanson "to take on the Reform"), no description of what the
+  mushroom does. Done in chai-center, michigan, stamford, atlanta, westborough, colorado-springs, boteach,
+  both Buffalo fights, southern-ohio. Kind breakaway is now "Mushroomized" (הפכו לפטרייה).
