@@ -4,9 +4,8 @@
 //   cincinnati        Levik Gourarie: the City of Cincinnati with the towns inside its line (Norwood, St. Bernard,
 //                     Elmwood Place), less Creeger's
 //   cincinnati-uc     Yitzchak Creeger: Clifton, Northside, CUF and Corryville (the city's 2020 neighbourhoods)
-//   cincinnati-mangel Yisroel Mangel: the suburbs with Jews (Amberley Village, Golf Manor, Blue Ash, Montgomery,
-//                     Sycamore Township)
-//   cincinnati-north  Yosef Kalmanson: Mason, Deerfield Township, West Chester Township ("the Northern Suburbs")
+//   cincinnati-mangel Yisroel Mangel: the suburbs with Jews (below)
+//   cincinnati-north  Yosef Kalmanson: the Northern Suburbs with Jews (below)
 // Each is smoothed on a 30 m grid: its notches closed and its spikes cut (a closing, then an opening: a straight line
 // stays straight, a step goes), with its neighbours' land beside it counted as its own while that's done, so a border
 // two areas share isn't an edge of either; then where both claim a cell it goes to the one with more of its own land
@@ -36,19 +35,36 @@ const HOODS = ['Clifton', 'CUF', 'Corryville', 'Northside'];
 const sna = read(path.join(dir, 'sna.geojson')).features.filter((f) => HOODS.includes(f.properties.SNA_NAME));
 if (sna.length !== HOODS.length) throw new Error('missing a neighbourhood');
 const UC = pc.intersection(pc.union(...sna.flatMap((f) => polys(f.geometry)).map((p) => [p])), CITY);
-const SUB = pc.difference(outer(town('HAMILTON', ['AMBERLEY VILLAGE', 'GOLF MANOR', 'BLUE ASH', 'MONTGOMERY', 'SYCAMORE TOWNSHIP'])), CITY);
-const NOR = pc.difference(outer([...town('WARREN', ['MASON', 'DEERFIELD TOWNSHIP']), ...town('BUTLER', ['WEST CHESTER TOWNSHIP'])]), CITY, SUB);
+// (the towns by where the Jews live: the 2019 Greater Cincinnati Jewish Community Study, Table 2.6 and its sub-regions,
+// Table 2.7. Mangel's: the suburbs of its Central and East region, with Anderson, Milford and Loveland; Kalmanson's: Mason,
+// Deerfield (Kings Mills), West Chester and Fairfield, the Outer Suburbs to the north, and Liberty Township
+// between them, which it doesn't name (it's in its Outlying OH), not to leave a bite out of the middle. Its Westside's suburbs
+// (Delhi, Cheviot) and the towns it doesn't name are left out.)
+const SUB = [
+  ...town('HAMILTON', ['AMBERLEY VILLAGE', 'GOLF MANOR', 'DEER PARK', 'SILVERTON', 'COLUMBIA TOWNSHIP', // Amberley/Pleasant Ridge (Ridgewood)
+    'BLUE ASH', 'MONTGOMERY', 'SYMMES TOWNSHIP', // Blue Ash/Montgomery
+    'EVENDALE', 'SHARONVILLE', 'SPRINGDALE', 'GLENDALE', 'FOREST PARK', // Evendale/North Central
+    'SYCAMORE TOWNSHIP', 'INDIAN HILL', 'MADEIRA', // Kenwood/Indian Hill
+    'MARIEMONT', 'TERRACE PARK', // Mariemont/Madisonville
+    'WYOMING', 'SPRINGFIELD TOWNSHIP', 'READING', 'MOUNT HEALTHY', // Wyoming/Finneytown
+    'ANDERSON TOWNSHIP', 'NEWTOWN', 'MILFORD', // Anderson, and Milford (Other Outer)
+    'LOVELAND']), // (Loveland's Hamilton and Clermont County parts: its Warren County part is Kalmanson's)
+  ...town('BUTLER', ['SHARONVILLE']), ...town('CLERMONT', ['MILFORD', 'LOVELAND'])];
+const NOR = [...town('WARREN', ['MASON', 'DEERFIELD TOWNSHIP', 'LOVELAND']), ...town('BUTLER', ['WEST CHESTER TOWNSHIP', 'FAIRFIELD', 'LIBERTY TOWNSHIP']),
+  ...town('HAMILTON', ['FAIRFIELD'])];
+// (the suburbs' towns are joined on the grid, not with polygon-clipping, which can't join so many: each town's own
+// land, the holes between them filled, less the city's; Kalmanson's less Mangel's too)
 const counties = read(path.join(ROOT, '.cache', fs.readdirSync(path.join(ROOT, '.cache')).filter((f) => /^us-counties-\w+\.geojson$/.test(f)).sort().pop())).features;
 const KY = counties.filter((f) => ['21015', '21117', '21037'].includes(f.properties.GEOID)).flatMap((f) => polys(f.geometry));
 const AREAS = [
   { id: 'cincinnati', file: 'cincinnati-city', land: pc.difference(CITY, UC), extra: KY, rc: 0.6, ro: 0.5 },
   { id: 'cincinnati-uc', land: UC, rc: 0.3, ro: 0.25 },
-  { id: 'cincinnati-mangel', land: SUB, rc: 1.2, ro: 0.7 },
-  { id: 'cincinnati-north', land: NOR, rc: 1.2, ro: 0.7 },
+  { id: 'cincinnati-mangel', towns: SUB, rc: 1.2, ro: 0.7 },
+  { id: 'cincinnati-north', towns: NOR, rc: 1.2, ro: 0.7 },
 ];
 
 // ---- the grid
-const cell = 0.03, all = AREAS.flatMap((a) => a.land);
+const cell = 0.03, all = AREAS.flatMap((a) => a.land || a.towns);
 const xs = all.flatMap((p) => p[0].map((q) => (q[0] - lon0) * kx)), ys = all.flatMap((p) => p[0].map((q) => (q[1] - lat0) * ky));
 const X0 = Math.min(...xs) - 4, Y0 = Math.min(...ys) - 4, nx = Math.ceil((Math.max(...xs) + 4 - X0) / cell), ny = Math.ceil((Math.max(...ys) + 4 - Y0) / cell), n = nx * ny;
 const toLL = ([x, y]) => [+(lon0 + (X0 + x * cell) / kx).toFixed(6), +(lat0 + (Y0 + y * cell) / ky).toFixed(6)];
@@ -79,8 +95,15 @@ const blur = (m, k, passes) => { let f = Float32Array.from(m);
   return f; };
 
 // ---- each area's own cells (one area a cell, in the list's order), its smoothed shape, its weight round each cell
+// (the towns, each with its holes filled, joined; then the holes between them)
+const fillTowns = (ps) => { const m = new Uint8Array(n); for (const p of ps) { const t = fill([[p[0]]]); for (let k = 0; k < n; k++) if (t[k]) m[k] = 1; }
+  const out = new Uint8Array(n), stack = []; // (what's outside, reached from the grid's edge)
+  for (let i = 0; i < nx; i++) stack.push(i, (ny - 1) * nx + i); for (let j = 0; j < ny; j++) stack.push(j * nx, j * nx + nx - 1);
+  while (stack.length) { const k = stack.pop(); if (out[k] || m[k]) continue; out[k] = 1; const i = k % nx, j = (k - i) / nx;
+    if (i > 0) stack.push(k - 1); if (i < nx - 1) stack.push(k + 1); if (j > 0) stack.push(k - nx); if (j < ny - 1) stack.push(k + nx); }
+  for (let k = 0; k < n; k++) m[k] = out[k] ? 0 : 1; return m; };
 const own = new Uint8Array(n);
-for (let i = AREAS.length - 1; i >= 0; i--) { const m = fill(AREAS[i].land); for (let k = 0; k < n; k++) if (m[k]) own[k] = i + 1; }
+for (const [i, a] of AREAS.entries()) { const m = a.land ? fill(a.land) : fillTowns(a.towns); for (let k = 0; k < n; k++) if (m[k] && !own[k]) own[k] = i + 1; } // (the first in the list has it)
 const ky_ = fill(KY);
 for (const [i, a] of AREAS.entries()) {
   a.mine = new Uint8Array(n); for (let k = 0; k < n; k++) a.mine[k] = own[k] === i + 1 || (a.extra && ky_[k] && !own[k]) ? 1 : 0;
@@ -106,15 +129,16 @@ const inRing = (p, r) => { let c = false; for (let i = 0, j = r.length - 1; i < 
 const ABOUT = {
   'cincinnati': 'Rabbi Levik Gourarie\'s area: the City of Cincinnati (CAGIS, Cincinnati City Boundary) with the towns inside its line filled in (Norwood, St. Bernard, Elmwood Place), less Rabbi Creeger\'s',
   'cincinnati-uc': 'Rabbi Yitzchak Creeger\'s area: Clifton, Northside, CUF and Corryville (the city\'s 2020 neighbourhoods, CAGIS)',
-  'cincinnati-mangel': 'Rabbi Yisroel Mangel\'s own area: the suburbs with Jews, Amberley Village, Golf Manor, Blue Ash, Montgomery and Sycamore Township (CAGIS, Regional Cities And Townships), the holes between them filled, less the city',
-  'cincinnati-north': 'Rabbi Yosef Kalmanson\'s area, "the Northern Suburbs": Mason, Deerfield Township and West Chester Township (CAGIS, Regional Cities And Townships), less the suburbs south of them',
+  'cincinnati-mangel': 'Rabbi Yisroel Mangel\'s own area: the suburbs with Jews by the 2019 Greater Cincinnati Jewish Community Study (Tables 2.6 and 2.7: Amberley/Pleasant Ridge, Blue Ash/Montgomery, Evendale/North Central, Kenwood/Indian Hill, Mariemont, Wyoming/Finneytown, Anderson, Milford, and Loveland but its Warren County part), from CAGIS\'s town lines (Regional Cities And Townships), the holes between them filled, less the city',
+  'cincinnati-north': 'Rabbi Yosef Kalmanson\'s area, "the Northern Suburbs": the 2019 Greater Cincinnati Jewish Community Study\'s Mason (Mason, Deerfield Township), West Chester/Fairfield and Loveland\'s Warren County part (Tables 2.6 and 2.7), and Liberty Township between them, from CAGIS\'s town lines (Regional Cities And Townships), less Mangel\'s',
 };
 for (const [i, a] of AREAS.entries()) {
   const ind = new Float32Array(n); for (let k = 0; k < n; k++) ind[k] = label[k] === i + 1 ? 1 : 0;
   const f = blur(ind, 1, 1);
   let ps = contours().size([nx, ny]).thresholds([0.5])(Array.from(f))[0].coordinates.map((p) => p.map((r) => r.map(toLL)));
   ps = simp(ps).filter((p) => area([p]) > (a.extra ? 0.5 : 1));
-  const keptLand = area(pc.intersection(ps, a.land)) / area(a.land);
+  let mine = 0, kept = 0; for (let k = 0; k < n; k++) if (own[k] === i + 1) { mine++; if (label[k] === i + 1) kept++; }
+  const keptLand = kept / mine;
   console.log(`${a.id}: ${ps.length} piece(s), ${area(ps).toFixed(1)} km², ${(100 * keptLand).toFixed(1)}% of its own land, ${ps.reduce((t, p) => t + p.reduce((u, r) => u + r.length, 0), 0)} points`);
   fs.writeFileSync(path.join(ROOT, 'data', 'shapes', `${a.file || a.id}.geojson`), JSON.stringify({ type: 'FeatureCollection',
     about: `${ABOUT[a.id]}; its steps taken out, worked out with the other Cincinnati areas so they meet with no gap (scripts/cincinnati-areas.cjs)${a.extra ? '; it reaches over the river into Kentucky, which scripts/build-sub.mjs cuts off at the state line' : ''}`,
