@@ -1965,7 +1965,24 @@
           "shape": "cincinnati-mangel"
         }
       ],
-      "source": "Rabbi Yisroel Mangel's own area as a shliach, apart from his whole shetach as head shliach of Southern Ohio (owner, Dec 28, who is in Cincinnati this year: \"blue ash area under mangel like those suburbs only the ones with jews\"; \"What about the Mangel suburbs\"; \"I'm hoping you're only using the ones where they have Jews\"; \"Blue Ash Suburbs doesn't work. Maybe Cincinnati Suburbs makes more sense\"). Chabad Jewish Center, Blue Ash, Rabbi Yisroel and Chana Alta Mangel (chabad.org). Its area: the suburbs with Jews, Amberley Village, Golf Manor, Blue Ash, Montgomery and Sycamore Township (Kenwood) (CAGIS, Regional Cities And Townships), the holes between them filled, less the city (Gourarie's and Creeger's); rounded (notches closed, spikes off; data/shapes/cincinnati-mangel.geojson), not the townships' square lines (owner: \"official town borders or whatever are all squarey\"). Not Mason, which is Rabbi Yosef Kalmanson's.",
+      "source": "Rabbi Yisroel Mangel's own area as a shliach, apart from his whole shetach as head shliach of Southern Ohio (owner, Dec 28, who is in Cincinnati this year: \"blue ash area under mangel like those suburbs only the ones with jews\"; \"What about the Mangel suburbs\"; \"I'm hoping you're only using the ones where they have Jews\"; \"Blue Ash Suburbs doesn't work. Maybe Cincinnati Suburbs makes more sense\"). Chabad Jewish Center, Blue Ash, Rabbi Yisroel and Chana Alta Mangel (chabad.org). Its area: the suburbs with Jews, Amberley Village, Golf Manor, Blue Ash, Montgomery and Sycamore Township (Kenwood) (CAGIS, Regional Cities And Townships), the holes between them filled, less the city (Gourarie's and Creeger's); its steps taken out (scripts/cincinnati-areas.cjs), not the townships' square lines (owner: \"official town borders or whatever are all squarey\"). Not Mason, which is Rabbi Yosef Kalmanson's (cincinnati-north).",
+      "outline": "areas"
+    },
+    {
+      "id": "cincinnati-north",
+      "parent": "southern-ohio",
+      "local": true,
+      "name": "Northern Suburbs",
+      "nameHe": "הפרברים הצפוניים",
+      "head": "Yosef Kalmanson",
+      "headHe": "יוסף קלמנסון",
+      "capital": "118177",
+      "membersIn": [
+        {
+          "shape": "cincinnati-north"
+        }
+      ],
+      "source": "Rabbi Yosef and Rochel Kalmanson's Jewish Discovery Center in Mason, \"a Jewish educational and spiritual lighthouse for the thousands of Jewish families in the Northern Suburbs\" (jewish-discovery.com, About Us; chabad.org 118177). He is the son of Rabbi Sholom Ber Kalmanson, whose Chabad of Southern Ohio in Amberley was kicked off Merkos; the son's house is not (owner, Dec 28: \"you mean ... son, not the mushroom, right? So why don't you give him also his territory?\"). Its area: Mason and Deerfield Township (Warren County) and West Chester Township (Butler County) (CAGIS, Regional Cities And Townships), its steps taken out (scripts/cincinnati-areas.cjs).",
       "outline": "areas"
     },
     {
@@ -1982,7 +1999,7 @@
           "shape": "cincinnati-city"
         }
       ],
-      "source": "A shliach's own area under Rabbi Yisroel Mangel, the head shliach of Southern Ohio (owner, Dec 28, who is in Cincinnati this year: \"Cincinnati the city itself under Gurary\"; \"a shliach generally has a shetach ... an area where he does his stuff\"). Rabbi Levik and Mushky Gourarie, co-directors of Chabad Young Professionals Cincinnati (chabad.org). Its area: the City of Cincinnati (CAGIS, Cincinnati City Boundary), less the neighbourhoods by UC, which are Rabbi Yitzchak Creeger's (cincinnati-uc), with the towns inside its line filled in, Norwood, St. Bernard and Elmwood Place (owner, Dec 28: \"fill in the obvious holes in the city of Cincinnati\"); not Amberley Village or Golf Manor. Rabbi Mangel's own area round Blue Ash is not drawn: his name is on the whole shetach (owner: \"you could theoretically leave him out since he's also overarching\").",
+      "source": "A shliach's own area under Rabbi Yisroel Mangel, the head shliach of Southern Ohio (owner, Dec 28, who is in Cincinnati this year: \"Cincinnati the city itself under Gurary\"; \"a shliach generally has a shetach ... an area where he does his stuff\"). Rabbi Levik and Mushky Gourarie, co-directors of Chabad Young Professionals Cincinnati (chabad.org). Its area: the City of Cincinnati (CAGIS, Cincinnati City Boundary), less the neighbourhoods by UC, which are Rabbi Yitzchak Creeger's (cincinnati-uc), with the towns inside its line filled in, Norwood, St. Bernard and Elmwood Place (owner, Dec 28: \"fill in the obvious holes in the city of Cincinnati\"); not Amberley Village or Golf Manor. Rabbi Mangel's own area round Blue Ash is not drawn: his name is on the whole shetach (owner: \"you could theoretically leave him out since he's also overarching\"); its steps taken out, with the other Cincinnati areas (owner, Dec 28: \"you didn't fix the city lines ... I don't like the weird steps\"; scripts/cincinnati-areas.cjs).",
       "outline": "areas"
     },
     {
@@ -1999,7 +2016,7 @@
           "shape": "cincinnati-uc"
         }
       ],
-      "source": "A shliach's own area under Rabbi Yisroel Mangel (owner, Dec 28: \"maybe Clifton and Northridge tho can be like under creeger by the university\"; there is no Northridge in Cincinnati: taken as Northside, beside Clifton). Rabbi Yitzchak and Dina Creeger, directors of Chabad at the University of Cincinnati (chabad.org). Its area: Clifton and Northside, and CUF and Corryville, where the university and his house are (the city's 2020 neighbourhoods, CAGIS), cut to the city's line.",
+      "source": "A shliach's own area under Rabbi Yisroel Mangel (owner, Dec 28: \"maybe Clifton and Northridge tho can be like under creeger by the university\"; there is no Northridge in Cincinnati: taken as Northside, beside Clifton). Rabbi Yitzchak and Dina Creeger, directors of Chabad at the University of Cincinnati (chabad.org). Its area: Clifton and Northside, and CUF and Corryville, where the university and his house are (the city's 2020 neighbourhoods, CAGIS), cut to the city's line; its steps taken out (scripts/cincinnati-areas.cjs).",
       "outline": "areas"
     }
   ]
