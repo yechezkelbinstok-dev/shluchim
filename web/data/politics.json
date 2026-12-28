@@ -30,8 +30,8 @@
    "he": "ירושת הנהגה"
   },
   "faction": {
-   "en": "Camps inside Chabad",
-   "he": "מחנות בחב״ד"
+   "en": "Mishichistim and antis",
+   "he": "משיחיסטים ואנטים"
   },
   "umbrella": {
    "en": "Rival organizations",
@@ -3217,6 +3217,344 @@
    "confidence": "medium",
    "open": "No source gives the year Benjy took over the LEC, or the rumor that he was trying to force his father out.",
    "ownerWord": "Benjy ran the LEC for a long time and everyone hated him. The rumor was that he was trying to force his father out to seize control; in retaliation his father made a vaad, which locked Benjy out for good: from now on there's a vaad, so he can't be the actual head."
+  },
+  {
+   "id": "orange-county",
+   "title": "Yisroel Rubin and Yacov Borenstein over Orange County",
+   "title_he": "הרב ישראל רובין והרב יעקב בורנשטיין על אורנג׳ קאונטי",
+   "kinds": [
+    "head-v-shliach",
+    "ouster",
+    "turf",
+    "beis-din"
+   ],
+   "where": [
+    {
+     "place": "Poughkeepsie, New York",
+     "country": "US",
+     "lat": 41.7004,
+     "lon": -73.921
+    },
+    {
+     "place": "Goshen and Monroe, Orange County, New York",
+     "country": "US",
+     "lat": 41.4018,
+     "lon": -74.3243
+    }
+   ],
+   "start": "2004",
+   "end": null,
+   "sides": [
+    {
+     "who": [
+      "Rabbi Yisroel Rubin",
+      "Rabbi Pesach Burston"
+     ],
+     "role": "Rubin put the Burstons in Orange County; his side says Borenstein was fired years ago",
+     "with": [
+      "Chana Burston",
+      "Rabbi Zalman Shmotkin"
+     ]
+    },
+    {
+     "who": [
+      "Rabbi Yacov Borenstein",
+      "Rabbi Meir Borenstein"
+     ],
+     "role": "Borenstein says he was never fired, and put his nephew Meir in Goshen",
+     "with": [
+      "Hindy Borenstein",
+      "Rivkie Borenstein",
+      "the Crown Heights Beis Din's letter of 5764"
+     ],
+     "against": [
+      0
+     ]
+    }
+   ],
+   "others": [],
+   "story": [
+    {
+     "when": "1986",
+     "what": "Yacov and Hindy Borenstein come to Poughkeepsie as shluchim.",
+     "src": [
+      "thr-2006-06"
+     ]
+    },
+    {
+     "when": "2004",
+     "what": "The Crown Heights Beis Din writes that Rubin may not put shluchim in Orange County, and that the Burstons may not settle there, until a neutral beis din rules.",
+     "src": [
+      "thr-2006-06"
+     ]
+    },
+    {
+     "when": "2004",
+     "what": "Pesach and Chana Burston come to Orange County anyway and settle in Monroe. Borenstein puts his nephew Meir and Rivkie Borenstein in Goshen. Both call themselves Chabad of Orange County, and the Borensteins take out ads in the local paper against the Burstons' building plans.",
+     "src": [
+      "thr-2006-05",
+      "thr-2006-06"
+     ]
+    },
+    {
+     "when": "2006-05-28",
+     "what": "Shmotkin: \"The only authorized Chabad-Lubavitch representatives in Orange County are Rabbi Pesach and Chana Burston.\" He calls the Borensteins \"a small, irresponsible group\".",
+     "src": [
+      "thr-2006-05"
+     ]
+    },
+    {
+     "when": "2006-06",
+     "what": "A letter says Borenstein and three other rabbis can no longer use the Chabad-Lubavitch name. Chabad's leaders say they fired him years before for \"outlandish behavior\". He says he was never fired and that his requests for a neutral beis din were turned down. Of Rubin: \"You can't just tell me, 'Close down your shop.' He doesn't pay me.\"",
+     "src": [
+      "thr-2006-06"
+     ]
+    },
+    {
+     "when": "2006-06",
+     "what": "Shmotkin calls the Crown Heights Beis Din \"a neighborhood panel with no jurisdiction over Chabad\". Borenstein is fighting another couple in Woodstock the same way.",
+     "src": [
+      "thr-2006-06"
+     ]
+    }
+   ],
+   "src": {
+    "thr-2006-05": {
+     "title": "Chabad couple is busy 'repackaging' Judaism",
+     "by": "Chris McKenna, Times Herald-Record (reprinted by CrownHeights.info)",
+     "date": "2006-05-28",
+     "url": "https://crownheights.info/general/2299/chabad-couple-is-busy-repackaging-judaism"
+    },
+    "thr-2006-06": {
+     "title": "Chabad still feuds over who's boss",
+     "by": "Times Herald-Record (reprinted by CrownHeights.info)",
+     "date": "2006-06-08",
+     "url": "https://crownheights.info/general/2386/chabad-still-feuds-over-whos-boss/"
+    }
+   },
+   "confidence": "high",
+   "open": "The year Chabad's leaders say they fired Borenstein is not given, and nothing later was found on the couple in Woodstock.",
+   "related": [
+    "ch-beis-din"
+   ],
+   "about": "Yacov Borenstein has run Chabad in Poughkeepsie since 5746. Chabad's leaders say they fired him years ago; he says he never was. In 5764 Pesach and Chana Burston came to Orange County under Yisroel Rubin, and Borenstein put his nephew Meir in Goshen. Both call themselves Chabad of Orange County. Borenstein holds up a letter from the Crown Heights Beis Din telling Rubin not to put shluchim in Orange County until a neutral beis din rules; Shmotkin said that beis din has no say over Chabad. In 5766 a letter barred Borenstein and three other rabbis from the Chabad name. Both houses are still running.",
+   "about_he": "הרב יעקב בורנשטיין מנהל את חב״ד בפוקיפסי מאז תשמ״ו. ראשי חב״ד אומרים שפיטרו אותו לפני שנים; הוא אומר שמעולם לא פוטר. בתשס״ד הגיעו הרב פסח וחנה בורסטון לאורנג׳ קאונטי תחת הרב ישראל רובין, ובורנשטיין הושיב את אחיינו הרב מאיר בגושן. שניהם קוראים לעצמם חב״ד של אורנג׳ קאונטי. בורנשטיין מחזיק במכתב של בית הדין של קראון הייטס שאוסר על רובין להושיב שלוחים באורנג׳ קאונטי עד שבית דין ניטרלי יפסוק; הרב שמוטקין אמר שלבית הדין הזה אין סמכות על חב״ד. בתשס״ו נאסר במכתב על בורנשטיין ועל עוד שלושה רבנים להשתמש בשם חב״ד. שני הבתים פועלים עד היום."
+  },
+  {
+   "id": "southern-ohio",
+   "title": "Sholom Ber Kalmanson and his son-in-law Yisroel Mangel in Southern Ohio",
+   "title_he": "הרב שלום בער קלמנסון וחתנו הרב ישראל מאנגעל בדרום אוהיו",
+   "kinds": [
+    "ouster",
+    "succession",
+    "family",
+    "faction"
+   ],
+   "where": [
+    {
+     "place": "Cincinnati, Ohio",
+     "country": "US",
+     "lat": 39.2048,
+     "lon": -84.428
+    },
+    {
+     "place": "Blue Ash, Ohio",
+     "country": "US",
+     "lat": 39.232,
+     "lon": -84.3783
+    }
+   ],
+   "start": "1995",
+   "end": null,
+   "sides": [
+    {
+     "who": [
+      "Rabbi Sholom Ber Kalmanson"
+     ],
+     "role": "Ran Chabad of Southern Ohio from 5735; a mishichist; kept his own office after he was taken off",
+     "with": [
+      "the 770 gabbaim, for whom he gave an affidavit in 5767"
+     ]
+    },
+    {
+     "who": [
+      "Rabbi Yisroel Mangel"
+     ],
+     "role": "His son-in-law; came to Cincinnati in 5750 and became head shliach after him",
+     "with": [
+      "Merkos"
+     ],
+     "against": [
+      0
+     ]
+    }
+   ],
+   "others": [
+    "Rabbi Yosef Yitzchak Kalmanson, Kalmanson's son, whose Jewish Discovery Center in Mason is on chabad.org"
+   ],
+   "story": [
+    {
+     "when": "1975",
+     "what": "The Rebbe sends Kalmanson from Cleveland to Cincinnati to take on the Reform there.",
+     "src": [
+      "cp-kalmanson"
+     ]
+    },
+    {
+     "when": "1977-05",
+     "what": "The Cincinnati Post writes about Kalmanson as director of the Chabad House of Cincinnati.",
+     "src": [
+      "cjf-1977"
+     ]
+    },
+    {
+     "when": "1990",
+     "what": "The Rebbe sends the Mangels to Cincinnati, and they open Chabad of Blue Ash. Mangel is Kalmanson's son-in-law.",
+     "src": [
+      "col-2025",
+      "cp-cincinnati"
+     ]
+    },
+    {
+     "when": "1995",
+     "what": "The year after Gimmel Tammuz Kalmanson is taken off Merkos's list, and Mangel becomes head shliach of Southern Ohio.",
+     "src": []
+    },
+    {
+     "when": "2007-03",
+     "what": "In the 770 case Kalmanson gives an affidavit for the gabbaim: most Lubavitchers believe the Rebbe is Moshiach, others think it should not be said in public, and \"a very small minority have abandoned the notion\". The Forward: \"Kalmanson is no longer recognized by the New York offices as an official representative of Chabad.\"",
+     "src": [
+      "fwd-2007"
+     ]
+    },
+    {
+     "when": "",
+     "what": "Chabadpedia's account: Kalmanson signed the psak din that the Rebbe is Melech HaMoshiach and the one that the Rebbe is chai vekayam, and he is still the Rebbe's shliach in Cincinnati and on the Kinus Hashluchim committee.",
+     "src": [
+      "cp-kalmanson"
+     ]
+    }
+   ],
+   "src": {
+    "cp-kalmanson": {
+     "title": "שלום דובער קלמנסון",
+     "by": "Chabadpedia (copy of Dec 24, 2026)",
+     "date": "",
+     "url": ""
+    },
+    "cp-cincinnati": {
+     "title": "סינסינטי",
+     "by": "Chabadpedia (copy of Dec 24, 2026)",
+     "date": "",
+     "url": ""
+    },
+    "cjf-1977": {
+     "title": "Article on the Cincinnati Chabad Movement and Rabbi Sholom B. Kalmanson 5.10.1977",
+     "by": "Cincinnati Judaica Fund collection",
+     "date": "1977-05-10",
+     "url": "https://cincinnatijudaicafund.com/Detail/objects/1593"
+    },
+    "col-2025": {
+     "title": "Chabad Rebbetzin named Cincinnati Enquirer Woman of the Year",
+     "by": "Chabad.org News",
+     "date": "2025-10",
+     "url": "https://www.chabad.org/news/article_cdo/aid/7093699"
+    },
+    "fwd-2007": {
+     "title": "Lawsuit Over Chabad Building Puts Rebbe's Living Legacy on Trial",
+     "by": "The Forward",
+     "date": "2007-03-16",
+     "url": "https://forward.com/news/10348/lawsuit-over-chabad-building-puts-rebbe-s-living/"
+    }
+   },
+   "confidence": "medium",
+   "open": "No source gives why Merkos took Kalmanson off, or the exact year; 5755 is the owner's.",
+   "related": [
+    "770"
+   ],
+   "about": "The Rebbe sent Sholom Ber Kalmanson to Cincinnati in 5735 to take on the Reform there, and he ran Chabad of Southern Ohio. In 5750 his son-in-law Yisroel Mangel came to Cincinnati and opened Chabad of Blue Ash. Kalmanson is a mishichist; he signed the psak din that the Rebbe is Melech HaMoshiach. The year after Gimmel Tammuz he was taken off Merkos's list, and Mangel became head shliach of Southern Ohio. Kalmanson kept his own Chabad of Southern Ohio, and in the 770 case he gave an affidavit for the gabbaim.",
+   "about_he": "הרבי שלח את הרב שלום בער קלמנסון לסינסינטי בתשל״ה כדי להילחם ברפורמים, והוא ניהל את חב״ד בדרום אוהיו. בתש״ן הגיע חתנו, הרב ישראל מאנגעל, לסינסינטי ופתח את חב״ד בלו אש. קלמנסון משיחיסט; הוא חתם על הפסק דין שהרבי הוא מלך המשיח. שנה אחרי ג׳ תמוז הורד מהרשימה של המרכז לעניני חינוך, ומאנגעל נעשה השליח הראשי של דרום אוהיו. קלמנסון המשיך עם חב״ד של דרום אוהיו שלו, ובמשפט על 770 נתן תצהיר לטובת הגבאים."
+  },
+  {
+   "id": "colorado-springs",
+   "title": "Moshe Liberow and Boaz Vituk in Colorado Springs",
+   "title_he": "הרב משה ליברוב והרב בועז ויטוק בקולורדו ספרינגס",
+   "kinds": [
+    "turf",
+    "title"
+   ],
+   "where": [
+    {
+     "place": "Colorado Springs, Colorado",
+     "country": "US",
+     "lat": 38.8339,
+     "lon": -104.8214
+    }
+   ],
+   "start": "2023-03",
+   "end": null,
+   "sides": [
+    {
+     "who": [
+      "Rabbi Moshe Liberow"
+     ],
+     "role": "Sent to Colorado Springs by Chabad of Colorado in 5761",
+     "with": [
+      "Rabbi Motti Seligson, for Merkos"
+     ]
+    },
+    {
+     "who": [
+      "Rabbi Boaz Vituk"
+     ],
+     "role": "Runs the Chabad of Colorado Springs Jewish Community, not under Merkos; says there are \"various shades of Chabad\"",
+     "with": [
+      "about 200 who daven there"
+     ],
+     "against": [
+      0
+     ]
+    }
+   ],
+   "others": [
+    "Rabbi Tzvi Steinberg of Denver, av beis din of the Neve Tzedek beis din: \"The claim that he is a Chabad rabbi is false\""
+   ],
+   "story": [
+    {
+     "when": "2001",
+     "what": "Chabad of Colorado in Denver sends Moshe and Zelda Liberow to Colorado Springs; they open Chabad Lubavitch of Southern Colorado.",
+     "src": [
+      "gaz-2023"
+     ]
+    },
+    {
+     "when": "2023-03",
+     "what": "Seligson on Vituk: \"We don't have a Chabad rabbi by that name anywhere around the world. He is not a representative of ours.\" He calls Vituk's case \"dishonest mumbo-jumbo\". Liberow: \"As the only representative of the Chabad movement in Colorado Springs, we are grateful\".",
+     "src": [
+      "gaz-2023"
+     ]
+    },
+    {
+     "when": "2023-03",
+     "what": "Vituk shows a semicha from 5765 from a Chabad rav from Eretz Yisroel, says Chabad is not a trademark, and blames the fight on \"politicking, with differences on service of God, the Messiah, redemption.\" He points to Chabad of Cherry Creek in Denver, also not under Merkos. Merkos says it won't do anything beyond warning the public.",
+     "src": [
+      "gaz-2023"
+     ]
+    }
+   ],
+   "src": {
+    "gaz-2023": {
+     "title": "Tempest over a Colorado Springs synagogue's Chabad affiliation",
+     "by": "The Gazette (Colorado Springs), via Yahoo News",
+     "date": "2023-03-26",
+     "url": "https://www.yahoo.com/news/tempest-over-colorado-springs-synagogues-035600836.html"
+    }
+   },
+   "confidence": "medium",
+   "open": "Only one report was read.",
+   "related": [],
+   "about": "Since 5761 Moshe Liberow has been Chabad of Colorado's shliach in Colorado Springs. Boaz Vituk, who grew up in Eretz Yisroel and served in the US Army at Fort Carson, runs a second shul there under the name Chabad of Colorado Springs, not under Merkos. In 5783 Merkos said he is not its shliach and that his claim is \"dishonest mumbo-jumbo\". Vituk says there are \"various shades of Chabad\" and that the fight is over \"the Messiah, redemption\". Both shuls are running.",
+   "about_he": "מאז תשס״א הרב משה ליברוב הוא השליח של חב״ד קולורדו בקולורדו ספרינגס. הרב בועז ויטוק, שגדל בארץ ושירת בצבא האמריקאי בפורט קרסון, מנהל שם בית כנסת שני בשם חב״ד של קולורדו ספרינגס, לא תחת המרכז לעניני חינוך. בתשפ״ג אמר המרכז שהוא אינו שליח שלו ושהטענה שלו היא ״קשקוש לא ישר״. ויטוק אומר שיש ״גוונים שונים של חב״ד״ ושהריב הוא על ״המשיח, הגאולה״. שני בתי הכנסת פועלים."
   }
  ],
  "people": [
@@ -3351,6 +3689,70 @@
    ],
    "label": "The Crown Heights Shomrim",
    "label_he": "השומרים בקראון הייטס"
+  },
+  {
+   "name": "Rabbi Yisroel Rubin",
+   "heads": [
+    "eastern-new-york"
+   ]
+  },
+  {
+   "name": "Rabbi Pesach Burston",
+   "heads": [],
+   "centers": [
+    "150726"
+   ]
+  },
+  {
+   "name": "Rabbi Yacov Borenstein",
+   "heads": [],
+   "centers": [
+    "extra-us-poughkeepsie-borenstein"
+   ]
+  },
+  {
+   "name": "Rabbi Meir Borenstein",
+   "heads": [],
+   "centers": [
+    "extra-us-goshen-borenstein"
+   ]
+  },
+  {
+   "name": "Rabbi Yisroel Mangel",
+   "heads": [
+    "southern-ohio"
+   ],
+   "centers": [
+    "117703"
+   ]
+  },
+  {
+   "name": "Rabbi Sholom Ber Kalmanson",
+   "heads": [
+    "southern-ohio"
+   ],
+   "former": true
+  },
+  {
+   "name": "Rabbi Boaz Vituk",
+   "heads": [],
+   "centers": [
+    "extra-us-colorado-springs-vituk"
+   ]
+  },
+  {
+   "name": "Rabbi Moshe Liberow",
+   "heads": [],
+   "centers": [
+    "118491"
+   ]
+  },
+  {
+   "name": "Rabbi Sholom Ber Kalmanson",
+   "heads": [],
+   "centers": [
+    "extra-chabad-southern-ohio"
+   ]
   }
  ],
  "names_he": {
@@ -3425,6 +3827,14 @@
   "Rabbi Yaakov Slonim": "הרב יעקב סלונים",
   "the gabbai": "הגבאי",
   "Ogen": "אוגן",
-  "Ne'idos Chabad and Rabbi David Nachshon": "ניידות חב״ד והרב דוד נחשון"
+  "Ne'idos Chabad and Rabbi David Nachshon": "ניידות חב״ד והרב דוד נחשון",
+  "Rabbi Yisroel Rubin": "הרב ישראל רובין",
+  "Rabbi Pesach Burston": "הרב פסח בורסטון",
+  "Rabbi Yacov Borenstein": "הרב יעקב בורנשטיין",
+  "Rabbi Meir Borenstein": "הרב מאיר בורנשטיין",
+  "Rabbi Yisroel Mangel": "הרב ישראל מאנגעל",
+  "Rabbi Sholom Ber Kalmanson": "הרב שלום בער קלמנסון",
+  "Rabbi Moshe Liberow": "הרב משה ליברוב",
+  "Rabbi Boaz Vituk": "הרב בועז ויטוק"
  }
 }

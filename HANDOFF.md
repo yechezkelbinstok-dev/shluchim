@@ -6673,3 +6673,23 @@ only what both sides agree on, and a story line that rests on them says whose te
   headquarters"; "seforim", not "books"; "mishichist and anti", not "holds that the Rebbe is Moshiach". A side's role
   says what he did in the fight ("Fired Naparstek and went after the buildings"), not his title. Done for all 35
   threads, English and Hebrew; the books thread is now titled "Didan Notzach".
+
+## North American head shliach fights: Orange County, Southern Ohio, Colorado Springs (Dec 28, 2026)
+- Owner: "I care the most about northern America head shluchim politics I want the juicy stuff". Three new threads
+  (38 now), each on the cards of both sides:
+  - `orange-county`: Rabbi Yisroel Rubin's Burstons (Monroe, chabad.org 150726) against Rabbi Yacov Borenstein
+    (Poughkeepsie) and his nephew Meir (Goshen). Times Herald-Record, May 28 and Jun 8, 2006, both read in full on
+    CrownHeights.info: the 5764 Crown Heights Beis Din letter barring Rubin from Orange County; Shmotkin's "only
+    authorized" and "a neighborhood panel with no jurisdiction"; the 5766 letter taking the Chabad name from
+    Borenstein and three other rabbis; "You can't just tell me, 'Close down your shop.' He doesn't pay me."
+  - `southern-ohio`: Kalmanson and his son-in-law Mangel (Chabadpedia, סינסינטי and שלום דובער קלמנסון: Mangel is
+    his חתן; Kalmanson signed the psak din that the Rebbe is Melech HaMoshiach and the one on chai vekayam). The
+    Forward, Mar 16, 2007: his affidavit for the 770 gabbaim, and "Kalmanson is no longer recognized by the New York
+    offices". 5755 for his removal is the owner's (no src on that line). Kalmanson has two people entries: the former
+    head (heads: southern-ohio, former) and his own office (centers), since polBlock hides `former` people on dot cards.
+  - `colorado-springs`: Liberow (118491) and Vituk (mushroom). The Gazette, Mar 26, 2023 (via Yahoo), read in full:
+    Seligson's "He is not a representative of ours" and "dishonest mumbo-jumbo"; Vituk's "various shades of Chabad".
+    Medium: one report.
+- The `faction` kind now reads "Mishichistim and antis" / "משיחיסטים ואנטים" (was "Camps inside Chabad").
+- Looked at and left out: Kansas City (Friedman and Wineberg): only the 1998 Jewish Post item; the site
+  rabbibenzionfriedman.com is a custody-case attack page, not a Lubavitch fight.
