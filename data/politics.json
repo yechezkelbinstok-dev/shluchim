@@ -5124,6 +5124,172 @@
    "related": [],
    "about": "On Asara B'Teves 5770 a group of mishichistim in Melbourne, Honk4Joy, held a festive meal, saying Moshiach had come and the fast was over, and posted the video. Rabbi Zvi Hirsch Telsner, the dayan of the Yeshivah Centre and Rabbi Yitzchok Dovid Groner's son-in-law, put a shamta on them. Then over 100 members of the Yeshivah shul, Rabbi Joseph Gutnick among them, signed a petition to take down the Yechi sign that had hung at the back of the shul for 18 years. One of its organizers, Menachem Vorchheimer, said the Yeshivah Centre had been hijacked. Telsner refused, upholding Rabbi Groner's psak, and the petitioners wanted to take it to Merkos. Before Pesach the shul's newsletter carried articles on the sign, and by the end of Pesach the two calling for a members' vote had been cut. Telsner said he knew nothing about it. David Werdiger, who said Telsner had admitted to him that he ordered it, stopped davening at the main Yeshivah shul after 40 years.",
    "about_he": "בעשרה בטבת תש״ע ערכה קבוצת משיחיסטים במלבורן, הונק פור ג׳וי, סעודה, באמירה שמשיח כבר בא והצום בטל, ופרסמה את הסרטון. הרב צבי הירש טלזנר, הדיין של מרכז הישיבה וחתנו של הרב יצחק דוד גרונר, הטיל עליהם שמתא. אחר כך חתמו יותר ממאה ממתפללי בית הכנסת של הישיבה, ובהם הרב יוסף גוטניק, על עצומה להוריד את שלט ה״יחי״ שהיה תלוי בירכתי בית הכנסת 18 שנה. אחד המארגנים, מנחם וורכהיימר, אמר שמרכז הישיבה נחטף. טלזנר סירב והעמיד את פסקו של הרב גרונר, והחותמים רצו להביא את העניין למרכז לעניני חינוך. לפני פסח הביא עלון בית הכנסת מאמרים על השלט, ועד סוף פסח נמחקו השניים שקראו להצבעת חברים. טלזנר אמר שלא ידע על כך. דוד ורדיגר, שאמר שטלזנר הודה בפניו שהוא הורה על כך, הפסיק להתפלל בבית הכנסת הגדול של הישיבה אחרי 40 שנה."
+  },
+  {
+   "id": "tzfas",
+   "title": "The Kaplans and the Tzfas institutions after Leibel Kaplan",
+   "title_he": "משפחת קפלן ומוסדות חב״ד בצפת אחרי הרב לייבל קפלן",
+   "kinds": [
+    "succession",
+    "title",
+    "turf"
+   ],
+   "where": [
+    {
+     "place": "Kiryat Chabad, Tzfas",
+     "country": "IL",
+     "lat": 32.96465,
+     "lon": 35.496
+    }
+   ],
+   "start": "1998",
+   "end": "2025-12",
+   "sides": [
+    {
+     "who": [
+      "Rabbi Chaim Kaplan",
+      "Rabbi Yosef Yitzchok Chitrik"
+     ],
+     "role": "Leibel Kaplan's son, and his brother-in-law who ran the Beis Chana seminary; hold that Merkos left the Kaplan family his title",
+     "with": [
+      "Rabbi Shneur Zalman Kaplan",
+      "Mrs. Rochel Chitrik",
+      "Rabbi Yehuda Krinsky"
+     ]
+    },
+    {
+     "who": [
+      "Rabbi Mordechai Bistritzky",
+      "Rabbi Shlomo Raskin",
+      "Rabbi Yosef Yitzchak Wilschanski"
+     ],
+     "role": "The rav of Tzfas, the head of Beis Chana, and the head of the old yeshiva; hold that after Leibel Kaplan each institution answers to its own board",
+     "with": [
+      "Rabbi Shlomo Zalman Lebkivker"
+     ]
+    }
+   ],
+   "others": [
+    "Rabbi Levi Bistritzky",
+    "Rabbi Leibel Kaplan"
+   ],
+   "story": [
+    {
+     "when": "1998-05-12",
+     "what": "Rabbi Leibel Kaplan, the Rebbe's shliach to Tzfas since 5733, who built Kiryat Chabad and headed its institutions, is killed in a car crash in Belarus.",
+     "src": [
+      "cp"
+     ]
+    },
+    {
+     "when": "1998",
+     "what": "The old yeshiva's version: the rav, Rabbi Levi Bistritzky, after talks with the shluchim who ran the institutions, the Kaplan family, Merkos and Aguch, ruled that each institution would from then on be run by its own management. The Chitriks' version: Merkos and Aguch \"established that his family continues his work in the same capacity under the same title\". Chaim Kaplan got the kollel and Yeshivas Tzeirei Hashluchim.",
+     "src": [
+      "cihe",
+      "chi",
+      "cp"
+     ]
+    },
+    {
+     "when": "2025-02-04",
+     "what": "The Kaplans announce a yeshiva gedolah for 5786, Beis Menachem Mendel, to be headed by Rabbi Shneur Zalman Kaplan, with Chitrik on its board. COLlive's report calls Chaim Kaplan \"Head Shliach\".",
+     "src": [
+      "colfeb"
+     ]
+    },
+    {
+     "when": "2025-02-27",
+     "what": "The heads of the yeshiva Tzfas has had since 5737, Rabbis Yosef Yitzchak Wilschanski and Shlomo Zalman Lebkivker, write that nobody may encroach on it with another Chabad yeshiva in Tzfas, that for 27 years it has answered to its own board alone, and that Levi Bistritzky's ruling stands against anyone claiming authority over the city's institutions.",
+     "src": [
+      "cihe"
+     ]
+    },
+    {
+     "when": "2025",
+     "what": "Chabadpedia's account: the rav, Rabbi Mordechai Bistritzky, writes in Kfar Chabad (issue 2110) that by his father's ruling the shlichus and the institutions were split among the shluchim and did not pass to Chaim Kaplan. Rabbi Yehuda Krinsky, chairman of Merkos, writes back (issue 2111) that Kaplan is the head shliach in Tzfas.",
+     "src": [
+      "cp"
+     ]
+    },
+    {
+     "when": "2025-06-10",
+     "what": "Rabbi Shlomo Raskin, head of the Beis Chana institutions, takes several teachers from the Kaplan family off the seminary's staff. The Chitriks write to parents that it was \"politically motivated\" and tell them to stop paying tuition: \"There will be seminary. It just remains a question of logistics.\"",
+     "src": [
+      "chi",
+      "coljun10"
+     ]
+    },
+    {
+     "when": "2025-06-15",
+     "what": "The Chitriks resign. Raskin: \"Due to their failure to recognize my position as Administrator, (and not-as some claim-for any political reason), Rabbi Chitrik and Mrs. Chitrik unfortunately chose to submit their resignation.\" Over 100 parents write that they will send their daughters only if the Chitriks run the seminary.",
+     "src": [
+      "coljun15"
+     ]
+    },
+    {
+     "when": "2025-09",
+     "what": "Beis Menachem Mendel opens on Rosh Chodesh Elul with about 30 bochurim.",
+     "src": [
+      "cp"
+     ]
+    },
+    {
+     "when": "2025-12-02",
+     "what": "Chitrik is running the seminary again, in Beis Chana's 50th year.",
+     "src": [
+      "coldec"
+     ]
+    }
+   ],
+   "src": {
+    "cp": {
+     "title": "חיים קפלן; אריה לייב קפלן (צפת); בית מנחם מענדל צפת",
+     "by": "Chabadpedia (copy of Dec 24, 2026)",
+     "date": "",
+     "url": ""
+    },
+    "cihe": {
+     "title": "ראשי ישיבת חח\"ל צפת: פתיחת ישיבה חדשה בצפת – השגת גבול",
+     "by": "ChabadInfo (Hebrew)",
+     "date": "2025-02-27",
+     "url": "https://chabad.info/news/1184318/"
+    },
+    "colfeb": {
+     "title": "New Yeshiva Gedolah to Open in Tzfas, Israel",
+     "by": "COLlive",
+     "date": "2025-02-04",
+     "url": "https://collive.com/new-yeshiva-gedolah-to-open-in-tzfas-israel/"
+    },
+    "chi": {
+     "title": "Famed Chitrik Seminary Faces Internal Feud, Call Made To Stop Tuition Payments",
+     "by": "CrownHeights.info",
+     "date": "2025-06-10",
+     "url": "https://crownheights.info/chabad-news/911078/famed-chitrik-seminary-faces-internal-feud-call-made-to-stop-tuition-payments/"
+    },
+    "coljun10": {
+     "title": "Future of Tzfas Girls Seminary in Limbo",
+     "by": "COLlive",
+     "date": "2025-06-10",
+     "url": "https://collive.com/future-of-tzfas-girls-seminary-in-limbo/"
+    },
+    "coljun15": {
+     "title": "100 Seminary Parents Pledge Allegiance to Rabbi Chitrik",
+     "by": "COLlive",
+     "date": "2025-06-15",
+     "url": "https://collive.com/100-seminary-parents-pledge-allegiance-to-rabbi-chitrik/"
+    },
+    "coldec": {
+     "title": "Beis Chana Seminary in Tzfas is Expanding Its Dormitory",
+     "by": "COLlive",
+     "date": "2025-12-02",
+     "url": "https://collive.com/beis-chana-seminary-marks-50th-year-with-rapid-dorm-expansion/"
+    }
+   },
+   "confidence": "medium",
+   "open": "How the seminary was settled wasn't found. The Kfar Chabad letters are from Chabadpedia alone.",
+   "related": [],
+   "about": "Rabbi Leibel Kaplan built Chabad in Tzfas from 5733 and headed its institutions until he was killed in 5758. The heads of the old yeshiva say the rav, Rabbi Levi Bistritzky, then ruled that each institution would answer only to its own management; the Chitriks say Merkos and Aguch ruled that the Kaplan family carries on under his title. In 5785 his sons Chaim and Zalman Kaplan announced a new yeshiva gedolah, with Chaim called head shliach. The heads of the old yeshiva, Rabbis Yosef Yitzchak Wilschanski and Shlomo Zalman Lebkivker, wrote that nobody may encroach on it with another Chabad yeshiva in Tzfas. The rav, Rabbi Mordechai Bistritzky, wrote in Kfar Chabad that the title had not passed to Chaim, and Rabbi Yehuda Krinsky wrote back that he is the head shliach. In Sivan Rabbi Shlomo Raskin, head of Beis Chana, took teachers from the Kaplan family off the seminary's staff. Rabbi Yosef Yitzchok Chitrik, Leibel Kaplan's brother-in-law, and his wife, who had run the seminary from its start, resigned, and over 100 parents said they would send their daughters only if the Chitriks ran it. The new yeshiva opened in Elul, and by Kislev 5786 Chitrik was running the seminary again.",
+   "about_he": "הרב לייבל קפלן בנה את חב״ד בצפת מתשל״ג ועמד בראש מוסדותיה עד שנהרג בתשנ״ח. ראשי הישיבה הוותיקה אומרים שהרב לוי ביסטריצקי, מרא דאתרא, פסק אז שכל מוסד ינוהל רק על ידי הנהלתו; משפחת חיטריק אומרת שהמרכז לעניני חינוך ואגו״ח קבעו שמשפחת קפלן ממשיכה בתפקידו ובתוארו. בתשפ״ה הודיעו בניו, הרב חיים והרב זלמן קפלן, על ישיבה גדולה חדשה, והרב חיים נקרא בהודעה שליח ראשי. ראשי הישיבה הוותיקה, הרב יוסף יצחק ווילשאנסקי והרב שלמה זלמן לבקיבקר, כתבו שאין לאף אחד היתר להשיג את גבולה ולהקים ישיבת חב״ד נוספת בצפת. הרב מרדכי ביסטריצקי, רב הקהילה, כתב בכפר חב״ד שהתואר לא עבר לרב חיים, והרב יהודה קרינסקי השיב שהוא השליח הראשי. בסיוון הוציא הרב שלמה רסקין, יו״ר בית חנה, מורות ממשפחת קפלן מצוות הסמינר. הרב יוסף יצחק חיטריק, גיסו של הרב לייבל קפלן, ורעייתו, שניהלו את הסמינר מראשיתו, התפטרו, ויותר ממאה הורים כתבו שישלחו את בנותיהם רק אם בני הזוג חיטריק ינהלו אותו. הישיבה החדשה נפתחה באלול, ובכסלו תשפ״ו כבר ניהל הרב חיטריק את הסמינר שוב."
   }
  ],
  "people": [
@@ -5463,6 +5629,21 @@
    "centers": [
     "117782"
    ]
+  },
+  {
+   "name": "Rabbi Chaim Kaplan",
+   "heads": [
+    "safed"
+   ],
+   "centers": [
+    "118006"
+   ]
+  },
+  {
+   "name": "Rabbi Yosef Yitzchok Chitrik",
+   "centers": [
+    "118470"
+   ]
   }
  ],
  "names_he": {
@@ -5640,6 +5821,15 @@
   "Emmanuel Althaus": "עמנואל אלטהאוס",
   "David Werdiger": "דוד ורדיגר",
   "Pinchas Henenberg": "פנחס הננברג",
-  "Honk4Joy": "הונק פור ג׳וי"
+  "Honk4Joy": "הונק פור ג׳וי",
+  "Rabbi Chaim Kaplan": "הרב חיים קפלן",
+  "Rabbi Yosef Yitzchok Chitrik": "הרב יוסף יצחק חיטריק",
+  "Rabbi Shneur Zalman Kaplan": "הרב שניאור זלמן קפלן",
+  "Mrs. Rochel Chitrik": "הרבנית רחל חיטריק",
+  "Rabbi Mordechai Bistritzky": "הרב מרדכי ביסטריצקי",
+  "Rabbi Yosef Yitzchak Wilschanski": "הרב יוסף יצחק ווילשאנסקי",
+  "Rabbi Shlomo Zalman Lebkivker": "הרב שלמה זלמן לבקיבקר",
+  "Rabbi Levi Bistritzky": "הרב לוי ביסטריצקי",
+  "Rabbi Leibel Kaplan": "הרב לייבל קפלן"
  }
 }
