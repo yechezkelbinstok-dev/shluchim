@@ -3422,7 +3422,8 @@
    "confidence": "high",
    "open": "Merkos doesn't say what year it kicked Borenstein off shlichus, and nothing later was found on the couple in Woodstock.",
    "related": [
-    "ch-beis-din"
+    "ch-beis-din",
+    "woodstock"
    ],
    "about": "Yacov Borenstein was sent to Poughkeepsie in 5746. Merkos says it kicked him off shlichus years ago; he says it never did. In 5764 Pesach and Chana Burston came to Orange County under Yisroel Rubin, and Borenstein put his nephew Meir in Goshen. Both call themselves Chabad of Orange County. Borenstein holds up a letter from the Crown Heights Beis Din telling Rubin not to put shluchim in Orange County until a neutral beis din rules; Shmotkin called it \"a neighborhood panel with no jurisdiction over Chabad\". In 5766 Merkos mushroomized him outright: a letter took the Chabad name from him and three other rabbis, and Shmotkin said the Burstons are the only shluchim in Orange County. Borenstein and his nephew carry on as mushrooms.",
    "about_he": "הרב יעקב בורנשטיין נשלח לפוקיפסי בתשמ״ו. המרכז לעניני חינוך אומר שהוציא אותו מהשליחות לפני שנים; הוא אומר שמעולם לא. בתשס״ד הגיעו הרב פסח וחנה בורסטון לאורנג׳ קאונטי תחת הרב ישראל רובין, ובורנשטיין הושיב את אחיינו הרב מאיר בגושן. שניהם קוראים לעצמם חב״ד של אורנג׳ קאונטי. בורנשטיין מחזיק במכתב של בית הדין של קראון הייטס שאוסר על רובין להושיב שלוחים באורנג׳ קאונטי עד שבית דין ניטרלי יפסוק; הרב שמוטקין קרא לו ״פאנל שכונתי שאין לו סמכות על חב״ד״. בתשס״ו הפך אותו המרכז לעניני חינוך לפטרייה בגלוי: מכתב לקח ממנו ומעוד שלושה רבנים את השם חב״ד, והרב שמוטקין אמר שהבורסטונים הם השלוחים היחידים באורנג׳ קאונטי. בורנשטיין ואחיינו ממשיכים כפטריות."
@@ -4583,6 +4584,109 @@
    "related": [],
    "about": "Shimon Hecht has been Park Slope's shliach since the 5740s and helped put shluchim in Brooklyn Heights, Dumbo, Cobble Hill and Williamsburg. In 5763 Ari Kirschenbaum came to Prospect Heights next door, and two years later Tali Frankel, married to Hecht's niece and backed by Hecht, came and ran events there as \"Chabad of Prospect Heights\" though Kirschenbaum was the shliach Kastel recognized. Over Chanukah 5767 Hecht's people took over Kirschenbaum's menorah in the Atlantic Terminal Mall for a party, and Kastel, who oversees the shluchim around New York, took Hecht to a beis din for bringing his nephew into a place that already had a shliach. By 5769 both Kirschenbaum and Frankel said the title is Kirschenbaum's. Today Kirschenbaum has Prospect Heights East and Mendy Hecht has Chabad of Prospect Heights on the west side.",
    "about_he": "הרב שמעון העכט הוא השליח בפארק סלופ מאז שנות התש״מ, ועזר להושיב שלוחים בברוקלין הייטס, דמבו, קובל היל וויליאמסבורג. בתשס״ג הגיע הרב ארי קירשנבוים לפרוספקט הייטס הסמוכה, ושנתיים אחר כך הגיע הרב טלי פרנקל, בעלה של אחייניתו של העכט, בגיבוי העכט, וערך שם אירועים בשם ״חב״ד פרוספקט הייטס״, אף שקירשנבוים היה השליח שהרב קסטל הכיר בו. בחנוכה תשס״ז השתלטו אנשי העכט על החנוכייה של קירשנבוים בקניון אטלנטיק טרמינל לצורך מסיבה, והרב קסטל, הממונה על השלוחים באזור ניו יורק, תבע את העכט לבית דין על שהכניס את קרובו למקום שכבר יש בו שליח. עד תשס״ט אמרו גם קירשנבוים וגם פרנקל שהתואר שייך לקירשנבוים. היום לקירשנבוים יש את פרוספקט הייטס המזרחית, ולהרב מענדי העכט יש את חב״ד פרוספקט הייטס בצד המערבי."
+  },
+  {
+   "id": "woodstock",
+   "title": "Yitzchok Hecht and Yacov Borenstein over Woodstock",
+   "title_he": "הרב יצחק העכט והרב יעקב בורנשטיין על וודסטוק",
+   "kinds": [
+    "turf",
+    "title",
+    "beis-din"
+   ],
+   "where": [
+    {
+     "place": "Woodstock, Ulster County, New York",
+     "country": "US",
+     "lat": 42.0409,
+     "lon": -74.1182
+    }
+   ],
+   "start": "2004",
+   "end": null,
+   "sides": [
+    {
+     "who": [
+      "Rabbi Yitzchok Hecht",
+      "Rabbi Yisroel Rubin"
+     ],
+     "role": "Rubin's shliach in Ulster County, rabbi in Kingston since 5762; says Borenstein was kicked off shlichus and can't put anyone in Woodstock",
+     "with": [
+      "Rabbi Shea Hecht"
+     ]
+    },
+    {
+     "who": [
+      "Rabbi Yacov Borenstein"
+     ],
+     "role": "Put Yisroel Gootblatt in Woodstock; holds a Crown Heights Beis Din letter of 5764 that he is the shliach in Ulster County",
+     "with": [
+      "Rabbi Yisroel Gootblatt"
+     ]
+    }
+   ],
+   "others": [
+    "Jeremy Wilber, Woodstock's town supervisor, who split the menorah between them"
+   ],
+   "story": [
+    {
+     "when": "1997",
+     "what": "Borenstein, with no house in Woodstock yet, threatens to sue the town and the church that owns the Village Green for \"discrimination\" unless he can put up his nine-foot menorah there. The next year members of the Woodstock Jewish Congregation put up a menorah of their own.",
+     "src": [
+      "wt"
+     ]
+    },
+    {
+     "when": "2002",
+     "what": "Yitzchok Hecht, Shea Hecht's son, becomes rabbi of Congregation Agudas Achim in Kingston. Borenstein says he had offered him a Chabad house before that and Hecht turned it down.",
+     "src": [
+      "wt"
+     ]
+    },
+    {
+     "when": "2004-08-13",
+     "what": "A letter from the Crown Heights Beis Din says Borenstein is the recognized shliach in Ulster County. Hecht has a letter he says undoes it; Shea Hecht: \"Do they have jurisdiction beyond Crown Heights?\"",
+     "src": [
+      "wt"
+     ]
+    },
+    {
+     "when": "2004",
+     "what": "Borenstein puts Yisroel Gootblatt in a Chabad house on Glasco Turnpike in Woodstock. Borenstein says Hecht only started calling himself Chabad of Ulster County after that, and that a son of Shea Hecht told Gootblatt to stay off the Hechts' place in Napanoch or be arrested.",
+     "src": [
+      "wt"
+     ]
+    },
+    {
+     "when": "2005",
+     "what": "Hanoch Hecht, another of Shea Hecht's sons, opens a Chabad in Dutchess County, half a mile from Borenstein's in Poughkeepsie by Borenstein's account. Borenstein: Shea Hecht left a message for his brother that if he takes Gootblatt out of Woodstock, Hecht will take his son out of Dutchess County.",
+     "src": [
+      "wt"
+     ]
+    },
+    {
+     "when": "2005-12-23",
+     "what": "Both want the menorah on the Village Green. Wilber gives Gootblatt the lighting this year and Hecht an unlit menorah, and after that they take turns. Rubin: Borenstein \"was doing things that were unbecoming to the organization and we felt we couldn't take responsibility for him... there is one duly appointed representative in Ulster County and that is Rabbi Hecht.\" Shea Hecht says chabad.org took off three of Borenstein's four houses, all but New Paltz, whose Moshe Plotkin has Rubin's blessing. Borenstein: \"The Hechts are looking for power. They think they own Ulster County... They told me they would bury me alive.\"",
+     "src": [
+      "wt"
+     ]
+    }
+   ],
+   "src": {
+    "wt": {
+     "title": "Cha-bad blood: Menorah lighting ceremony reveals rift in local Lubovitch communities",
+     "by": "Andrea Barrist Stern, Woodstock Times (the Internet Archive's copy of Nov 11, 2006)",
+     "date": "2005-12-23",
+     "url": "http://web.archive.org/web/20061111164506/http://www.ulsterpublishing.com/index.cfm?fuseaction=article&articleID=359147"
+    }
+   },
+   "confidence": "medium",
+   "open": "How Woodstock was settled after 5766 wasn't found. All of this is from one newspaper story.",
+   "related": [
+    "orange-county"
+   ],
+   "about": "Yacov Borenstein of Poughkeepsie had been kicked off shlichus, by Rubin's account, but in 5764 he got a letter from the Crown Heights Beis Din that he is the shliach in Ulster County, and put Yisroel Gootblatt in a Chabad house in Woodstock. Rubin's shliach in Ulster County is Yitzchok Hecht, Shea Hecht's son, in Kingston, and Rubin said there is no other. Borenstein says a Hecht son told Gootblatt to stay off the Hechts' place in Napanoch or be arrested, that Hanoch Hecht then opened a Chabad half a mile from his own in Poughkeepsie, and that Shea Hecht offered to take his son out of Dutchess County if Borenstein took Gootblatt out of Woodstock. In Kislev 5766 both wanted the menorah on Woodstock's Village Green, and the town gave Gootblatt the lighting and Hecht an unlit menorah, to take turns after that.",
+   "about_he": "הרב יעקב בורנשטיין מפוקיפסי הוצא מהשליחות, לפי הרב רובין, אבל בתשס״ד קיבל מכתב מבית הדין של קראון הייטס שהוא השליח במחוז אלסטר, והושיב את הרב ישראל גוטבלט בבית חב״ד בוודסטוק. השליח של הרב רובין במחוז אלסטר הוא הרב יצחק העכט, בנו של הרב שעיה העכט, בקינגסטון, ורובין אמר שאין אחר. לפי בורנשטיין, אחד מבני העכט אמר לגוטבלט להתרחק מהמקום של משפחת העכט בנאפאנוק או שייעצר, אחר כך פתח הרב חנוך העכט בית חב״ד חצי מייל מזה של בורנשטיין בפוקיפסי, והרב שעיה העכט הציע להוציא את בנו ממחוז דאצ׳ס אם בורנשטיין יוציא את גוטבלט מוודסטוק. בכסלו תשס״ו רצו שניהם את החנוכייה בכיכר הכפר של וודסטוק, והעירייה נתנה לגוטבלט את ההדלקה ולהעכט חנוכייה שלא תודלק, ומאז יתחלפו."
   }
  ],
  "people": [
@@ -4722,7 +4826,8 @@
    "name": "Rabbi Yisroel Rubin",
    "heads": [
     "eastern-new-york"
-   ]
+   ],
+   "former": true
   },
   {
    "name": "Rabbi Pesach Burston",
@@ -4892,6 +4997,13 @@
    "centers": [
     "118272"
    ]
+  },
+  {
+   "name": "Rabbi Yitzchok Hecht",
+   "heads": [],
+   "centers": [
+    "150727"
+   ]
   }
  ],
  "names_he": {
@@ -5044,6 +5156,10 @@
   "The Holtzberg and Rosenberg families": "משפחות הולצברג ורוזנברג",
   "Merkos and Kehot": "המרכז לעניני חינוך וקה״ת",
   "The Panasim": "הפנסאים",
-  "Chamah": "חמ״ה"
+  "Chamah": "חמ״ה",
+  "Rabbi Yitzchok Hecht": "הרב יצחק העכט",
+  "Rabbi Shea Hecht": "הרב שעיה העכט",
+  "Rabbi Yisroel Gootblatt": "הרב ישראל גוטבלט",
+  "Rabbi Hanoch Hecht": "הרב חנוך העכט"
  }
 }
