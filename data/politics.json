@@ -996,11 +996,25 @@
    ],
    "story": [
     {
+     "when": "1999",
+     "what": "Several men tried to take over part of 784-788. Merkos sued to eject them, and a court ordered the police to remove them.",
+     "src": [
+      "justia-2020"
+     ]
+    },
+    {
      "when": "2004-11",
      "what": "Agudas put a plaque on the cornerstone that wrote of the Rebbe as one who has passed away. Young men tore it out at night.",
      "src": [
       "fwd10348",
       "cp-770"
+     ]
+    },
+    {
+     "when": "2004-12-10",
+     "what": "Merkos sued Congregation Lubavitch Inc., the gabbaim's corporation, to get it out of 770 and 784-788.",
+     "src": [
+      "justia-2020"
      ]
     },
     {
@@ -1011,10 +1025,33 @@
      ]
     },
     {
+     "when": "2009",
+     "what": "The Appellate Division upheld Harkavy's judgment against Congregation Lubavitch Inc., but struck the gabbaim and the congregation from it, since they weren't parties to the case.",
+     "src": [
+      "justia-2020"
+     ]
+    },
+    {
      "when": "2011-05",
      "what": "The appeals court reversed the eviction on technical grounds. Later that year Shemtov and Krinsky served new notices to leave.",
      "src": [
       "jta-2011"
+     ]
+    },
+    {
+     "when": "2011-10-04",
+     "what": "After the notices to leave ran out, Agudas went to Civil Court for 770 and Merkos for 784-788 and the gabbaim's office at 302-304 Kingston, naming Zalman Lipskier and the other gabbaim. The trial ran from 5775 to 5776.",
+     "src": [
+      "justia-2020",
+      "chi958111"
+     ]
+    },
+    {
+     "when": "2020-04-25",
+     "what": "Judge Harriet Thompson ruled for Agudas and Merkos: the bylaws give the buildings to their boards, not to the congregation or the gabbaim, and she ordered the gabbaim evicted, with the warrant stayed six months. The judgments were entered in Shevat 5782.",
+     "src": [
+      "justia-2020",
+      "chi958111"
      ]
     },
     {
@@ -1024,6 +1061,20 @@
       "njw-2024a",
       "njw-2024b",
       "rns"
+     ]
+    },
+    {
+     "when": "2024-01-19",
+     "what": "The Appellate Term threw out the judgments on 770 and 784-788, since Congregation Lubavitch Inc. had already been ejected from them in the first case, and upheld the one on the Kingston office. Later in 5784 it refused to hear the gabbaim again.",
+     "src": [
+      "chi958111"
+     ]
+    },
+    {
+     "when": "2026-08-28",
+     "what": "The Appellate Division refused the gabbaim, Lipskier, Avrohom Holtzberg and Shalom Ber Kievman, leave to appeal further. The ruling doesn't say who runs the shul day to day.",
+     "src": [
+      "chi958111"
      ]
     }
    ],
@@ -1069,6 +1120,18 @@
      "by": "Religion News Service",
      "date": "2024-01-18",
      "url": "https://religionnews.com/2024/01/18/how-a-battle-over-a-legacy-of-chabads-late-rebbe-led-to-a-brawl-over-an-underground-tunnel/"
+    },
+    "justia-2020": {
+     "title": "Agudas Chasidei Chabad of the United States v Congregation Lubavitch, Inc.",
+     "by": "Justia (decision of Judge Harriet L. Thompson)",
+     "date": "2020-04-25",
+     "url": "https://law.justia.com/cases/new-york/other-courts/2020/2020-ny-slip-op-50535-u.html"
+    },
+    "chi958111": {
+     "title": "Appeal Denied: New Court Decision Further Closes Door in Long-Running 770 Legal Dispute",
+     "by": "CrownHeights.info",
+     "date": "2026-08-29",
+     "url": "https://crownheights.info/chabad-news/958111/appeal-denied-new-court-decision-further-closes-door-in-long-running-770-legal-dispute/"
     }
    },
    "confidence": "high",
@@ -1076,8 +1139,8 @@
    "related": [
     "will"
    ],
-   "about": "Agudas and Merkos own 770, and the gabbaim who run the shul are mishichistim. Krinsky and Shemtov have been in court to get the gabbaim out since 5765, and the case is still open.",
-   "about_he": "אגודת חסידי חב״ד והמרכז לעניני חינוך הם הבעלים של 770, והגבאים שמנהלים את בית הכנסת משיחיסטים. הרב קרינסקי והרב שם טוב מנסים בבית משפט להוציא את הגבאים מאז תשס״ה, והתיק עדיין פתוח."
+   "about": "Agudas and Merkos own 770, and the gabbaim who run the shul are mishichistim. Krinsky and Shemtov have been in court to get the gabbaim out since 5765. The courts held that the buildings are Agudas's and Merkos's and that the gabbaim have no right to stay, and in 5786 the gabbaim lost their last try at another appeal, but they still run the shul.",
+   "about_he": "אגודת חסידי חב״ד והמרכז לעניני חינוך הם הבעלים של 770, והגבאים שמנהלים את בית הכנסת משיחיסטים. הרב קרינסקי והרב שם טוב מנסים בבית משפט להוציא את הגבאים מאז תשס״ה. בתי המשפט קבעו שהבניינים שייכים לאגודה ולמרכז ושאין לגבאים זכות להישאר, ובתשפ״ו נדחה הניסיון האחרון של הגבאים לערער שוב, אבל הם עדיין מנהלים את בית הכנסת."
   },
   {
    "id": "will",
@@ -1778,6 +1841,13 @@
      ]
     },
     {
+     "when": "2015-10-20",
+     "what": "CHK sues Braun in federal court, with a bakery, a chocolate shop and wine sellers, for putting the CHK mark on his own hechsher after cease and desist letters. The complaint says people aligned with Braun and Schwei offered stores money to take their CHK and drop Osdoba's.",
+     "src": [
+      "chi504259"
+     ]
+    },
+    {
      "when": "2019-07-19",
      "what": "All three sign a deal at the court, and the hechsherim are joined too. Zaki Tamir, chairman of the Vaad Hakohol: \"the Beis Din of Crown Heights is one again\".",
      "src": [
@@ -1931,6 +2001,12 @@
      "by": "COLlive",
      "date": "2019-07-19",
      "url": "https://collive.com/crown-heights-beis-din-is-one-again/"
+    },
+    "chi504259": {
+     "title": "CHK Files Lawsuit Claiming Improper Use of Logo",
+     "by": "CrownHeights.info",
+     "date": "2015-10-20",
+     "url": "https://crownheights.info/chabad-news/504259/chk-files-lawsuit-claiming-improper-use-of-logo/"
     }
    },
    "confidence": "medium",
@@ -1938,8 +2014,8 @@
     "will",
     "simchas-beis"
    ],
-   "about": "The Crown Heights beis din split between its two rabbonim, Rabbi Avrohom Osdoba and Rabbi Yaacov Schwei, over elections. In 5769 Osdoba told people not to vote for a new Vaad Hakohol; it was elected anyway, his side went to court, and he accused the new Vaad of mesira. A zabla din torah under Rabbi Avrohom Boruch Rosenberg of Monsey ruled in 5770 that both rabbonim stand and ordered new elections. Zaki Tamir won the Vaad, and Rabbi Yosef Braun of Sydney beat Osdoba's candidate, Rabbi Moshe Bogomilsky, for the third seat. Osdoba boycotted Braun's hachtara in 770 and, with askanim, summoned him over a claim that he forged the date on his semicha. A Brooklyn beis din put an ikul on his job and later said he should be in siruv, and at a welcome for Braun one of his supporters tore the semicha up. Schwei and Braun demanded that Osdoba hand over CHK; he kept it and sued Braun for fraud and defamation. The courts upheld Braun's election and left CHK with Osdoba. In 5779 the three signed a deal at the court, and the beis din and its hechsherim were one again. In 5782 Osdoba and Braun removed Rabbi Shlomo Segal, who had joined the beis din under that deal, giving no reason.",
-   "about_he": "בית הדין של קראון הייטס התפלג בין שני רבניו, הרב אברהם אזדאבא והרב יעקב שוויי, על הבחירות. בתשס״ט כתב אזדאבא שאין להצביע בבחירות לוועד הקהל; ועד חדש נבחר בכל זאת, הצד שלו פנה לבית המשפט, והוא האשים את הוועד החדש במסירה. בית דין זבל״א בראשות הרב אברהם ברוך רוזנברג ממונסי פסק בתש״ע ששני הרבנים נשארים, וציווה על בחירות חדשות. זכי תמיר נבחר לוועד, והרב יוסף בראון מסידני ניצח את המועמד של אזדאבא, הרב משה בוגומילסקי, על המושב השלישי. אזדאבא החרים את הכתרת בראון ב־770, ועם עסקנים הזמין אותו לדין על הטענה שזייף את תאריך הסמיכה שלו. בית דין בברוקלין הוציא עיכוב על העסקתו ואחר כך כתב שראוי לכתוב עליו סירוב, ובקבלת פנים לבראון קרע אחד מתומכיו את הסמיכה. שוויי ובראון דרשו מאזדאבא למסור את ה־CHK; הוא החזיק בו ותבע את בראון על הונאה והוצאת דיבה. בתי המשפט אישרו את בחירת בראון והשאירו את ה־CHK אצל אזדאבא. בתשע״ט חתמו השלושה על הסכם בבית המשפט, ובית הדין וההכשרים שלו חזרו להיות אחד. בתשפ״ב הוציאו אזדאבא ובראון את הרב שלמה סגל, שהצטרף לבית הדין לפי אותו הסכם, בלי לתת סיבה.",
+   "about": "The Crown Heights beis din split between its two rabbonim, Rabbi Avrohom Osdoba and Rabbi Yaacov Schwei, over elections. In 5769 Osdoba told people not to vote for a new Vaad Hakohol; it was elected anyway, his side went to court, and he accused the new Vaad of mesira. A zabla din torah under Rabbi Avrohom Boruch Rosenberg of Monsey ruled in 5770 that both rabbonim stand and ordered new elections. Zaki Tamir won the Vaad, and Rabbi Yosef Braun of Sydney beat Osdoba's candidate, Rabbi Moshe Bogomilsky, for the third seat. Osdoba boycotted Braun's hachtara in 770 and, with askanim, summoned him over a claim that he forged the date on his semicha. A Brooklyn beis din put an ikul on his job and later said he should be in siruv, and at a welcome for Braun one of his supporters tore the semicha up. Schwei and Braun demanded that Osdoba hand over CHK; he kept it and sued Braun for fraud and defamation. The courts upheld Braun's election and left CHK with Osdoba, and in 5776 Osdoba's CHK sued Braun for putting the CHK mark on a hechsher of his own. In 5779 the three signed a deal at the court, and the beis din and its hechsherim were one again. In 5782 Osdoba and Braun removed Rabbi Shlomo Segal, who had joined the beis din under that deal, giving no reason.",
+   "about_he": "בית הדין של קראון הייטס התפלג בין שני רבניו, הרב אברהם אזדאבא והרב יעקב שוויי, על הבחירות. בתשס״ט כתב אזדאבא שאין להצביע בבחירות לוועד הקהל; ועד חדש נבחר בכל זאת, הצד שלו פנה לבית המשפט, והוא האשים את הוועד החדש במסירה. בית דין זבל״א בראשות הרב אברהם ברוך רוזנברג ממונסי פסק בתש״ע ששני הרבנים נשארים, וציווה על בחירות חדשות. זכי תמיר נבחר לוועד, והרב יוסף בראון מסידני ניצח את המועמד של אזדאבא, הרב משה בוגומילסקי, על המושב השלישי. אזדאבא החרים את הכתרת בראון ב־770, ועם עסקנים הזמין אותו לדין על הטענה שזייף את תאריך הסמיכה שלו. בית דין בברוקלין הוציא עיכוב על העסקתו ואחר כך כתב שראוי לכתוב עליו סירוב, ובקבלת פנים לבראון קרע אחד מתומכיו את הסמיכה. שוויי ובראון דרשו מאזדאבא למסור את ה־CHK; הוא החזיק בו ותבע את בראון על הונאה והוצאת דיבה. בתי המשפט אישרו את בחירת בראון והשאירו את ה־CHK אצל אזדאבא, ובתשע״ו תבע ה־CHK של אזדאבא את בראון על ששם את סמל ה־CHK על הכשר משלו. בתשע״ט חתמו השלושה על הסכם בבית המשפט, ובית הדין וההכשרים שלו חזרו להיות אחד. בתשפ״ב הוציאו אזדאבא ובראון את הרב שלמה סגל, שהצטרף לבית הדין לפי אותו הסכם, בלי לתת סיבה.",
    "others": [
     "Rabbi Avrohom Boruch Rosenberg",
     "Rabbi Chaim Krauss",
@@ -5893,6 +5969,222 @@
    ],
    "about": "Rabbi Yisroel Shemtov has run the Simchas Beis Hashoeva in the street in Crown Heights since the Rebbe spoke about dancing in the streets in 5742, first on Montgomery Street and then on the corner of Kingston. Around 5761, CrownHeights.info says, Betzalel Kupchik shoved him off the stage and broke his arm, and Shemtov held his own in front of 770 until Moshe Rubashkin of the Vaad Hakohol got the two joined: Shemtov ran it until 2 a.m. and Rubashkin until 6. In 5769 bochurim from Tzfas nailed a Yechi sign to the front of the stage, and someone cut the speaker wires while Avraham Fried was singing, \"because he is not singing Yechi.\" In 5770 the new Vaad Hakohol told Shemtov he could only be the emcee, or he would be walked off; Rabbi Osdoba sent him to Rabbi Schwei, and Schwei said he couldn't overrule the Vaad. The next year, under Zaki Tamir's Vaad, Shemtov was running it again.",
    "about_he": "הרב ישראל שם טוב מארגן את שמחת בית השואבה ברחוב בקראון הייטס מאז שהרבי דיבר על ריקודים ברחובות בתשמ״ב, בתחילה ברחוב מונטגומרי ואחר כך בפינת קינגסטון. בסביבות תשס״א, לפי קראון הייטס אינפו, דחף אותו בצלאל קופצ׳יק מהבמה ושבר את ידו, ושם טוב ערך שמחה משלו מול 770, עד שמשה רובשקין מוועד הקהל איחד את השתיים: שם טוב ניהל עד שתיים בלילה ורובשקין עד שש. בתשס״ט מסמרו בחורים מצפת שלט ״יחי״ לחזית הבמה, ומישהו חתך את חוטי הרמקולים בזמן שאברהם פריד שר, ״כי הוא לא שר יחי״. בתש״ע אמר הוועד החדש לשם טוב שיהיה רק המנחה, ושאם יתערב ילוו אותו החוצה; הרב אזדאבא שלח אותו לרב שוויי, ושוויי אמר שאינו יכול לשנות את החלטת הוועד. בשנה שאחריה, תחת הוועד של זכי תמיר, חזר שם טוב לנהל אותה."
+  },
+  {
+   "id": "aguch-ehk",
+   "title": "Aharonov and the fight over Agudas Chassidei Chabad in Eretz Hakodesh",
+   "title_he": "אהרונוב והמאבק על אגודת חסידי חב״ד בארץ הקודש",
+   "kinds": [
+    "umbrella",
+    "succession",
+    "court",
+    "faction"
+   ],
+   "where": [
+    {
+     "place": "Kfar Chabad",
+     "country": "IL",
+     "lat": 31.9866,
+     "lon": 34.8547
+    }
+   ],
+   "start": "2004-04",
+   "end": "2026-11-26",
+   "sides": [
+    {
+     "who": [
+      "Rabbi Yosef Yitzchak Aharonov"
+     ],
+     "role": "Named chairman in 5764; his side later held that only Beis Din Rabbonei Chabad picks Aguch's members",
+     "with": [
+      "Rabbi Mendel Gluckowsky",
+      "Rabbi Yitzchak Yehuda Yeroslavsky",
+      "Ariel Lemberg"
+     ]
+    },
+    {
+     "who": [
+      "Rabbi Moshe Ashkenazi"
+     ],
+     "role": "Aguch members who went to court against the appointment; later the mishichist institutions and others who wanted all Lubavitchers represented",
+     "with": [
+      "Rabbi Yochanan Gurary",
+      "Rabbi Yosef Hecht",
+      "Rabbi Moshe Havlin",
+      "Danny Friedman"
+     ]
+    }
+   ],
+   "others": [
+    "Rabbi Mordechai Shmuel Ashkenazi",
+    "Rabbi Shlomo Meidanchik"
+   ],
+   "story": [
+    {
+     "when": "1990",
+     "what": "The Rebbe had Aguch's board put together anew and made Rabbi Shlomo Meidanchik chairman.",
+     "src": [
+      "cp",
+      "chinfo123790"
+     ]
+    },
+    {
+     "when": "2004-04",
+     "what": "Meidanchik passed away on the first day of Pesach. Rabbi Moshe Ashkenazi, rav of the Chabad community in Tel Aviv and a member of Aguch, wrote that nothing in Aguch should change until all sides and all of Beis Din Rabbonei Chabad had sat together.",
+     "src": [
+      "cp"
+     ]
+    },
+    {
+     "when": "2004-04",
+     "what": "On Erev Shvi'i shel Pesach five members of Beis Din Rabbonei Chabad, a majority, named Aharonov chairman and added six of his people as members. Rabbis Yochanan Gurary and Yosef Hecht wrote that it went against the Rebbe's instructions and had no force, and seven more Chabad rabbis signed with them. Chabadpedia's account: over a thousand heads of households had signed a call not to make the Tzach chairman Aguch's chairman.",
+     "src": [
+      "cp",
+      "chinfo123790"
+     ]
+    },
+    {
+     "when": "2013-04",
+     "what": "Ashkenazi and the members with him had gone to court, with rabbis' permission, to void Aharonov's six. After eight years the court sent both sides to zabla arbitration, and the arbitrators ruled that Aharonov's appointment had no legal force and that the six weren't members. Chabad.info's account: Aharonov turned down every compromise along the way.",
+     "src": [
+      "cp",
+      "chinfo123790"
+     ]
+    },
+    {
+     "when": "2013-06-04",
+     "what": "On a compromise from Rabbi Mordechai Shmuel Ashkenazi of Kfar Chabad, Aguch would take in Aharonov's six, and two months later six more picked by Rabbis Yosef Yitzchak Wilshansky, Shlomo Raskin and Yosef Ginzburg. Beis Din Rabbonei Chabad signed it and named a five-man vaad. Chabad.info's account: the second meeting never happened, because Aharonov, who held the real control, was against it.",
+     "src": [
+      "cp",
+      "chinfo123790"
+     ]
+    },
+    {
+     "when": "2015-11",
+     "what": "Aharonov was sentenced to two years in prison over his handling of Tzach's money.",
+     "src": [
+      "chi573443"
+     ]
+    },
+    {
+     "when": "2016-01-31",
+     "what": "The day before Aharonov went to prison, a meeting added four members: Ariel Lemberg, Naftali Lipsker, Moti Halperin and Chaim Kaplan, the first three of them Tzach workers. Chabad.info's account: some members were never invited, and some got the invitation at noon for a meeting held that morning.",
+     "src": [
+      "chinfo123790",
+      "cp"
+     ]
+    },
+    {
+     "when": "2016-02-02",
+     "what": "Aguch owed seven million shekels, half of it to Tzach, and the liquidator put over Tzach asked the court to consider liquidating Aguch and Reshet Oholei Yosef Yitzchak too.",
+     "src": [
+      "chinfo123790"
+     ]
+    },
+    {
+     "when": "2017-04",
+     "what": "Aharonov was let out early, and Kfar Chabad farbrenged for him at Aguch's 770.",
+     "src": [
+      "chi573443"
+     ]
+    },
+    {
+     "when": "2023-07",
+     "what": "With Aguch in liquidation, Judge Halit Silash of the Lod District Court set up a committee to pick new members, none of them from the old list: Rabbi Baruch Boaz Yurkowitz of Lod for the Chabad rabbis, the liquidator, the registrar's representative, Yitzchak Blau, and the lawyer Uri Keidar for Rabbi Mendel Gluckowsky. Chabad.info's account: Keidar had asked to keep the mishichistim out, calling them the rebellious, anarchist, fringe and extreme faction in Chabad, and the court refused.",
+     "src": [
+      "chinfo971536",
+      "cp"
+     ]
+    },
+    {
+     "when": "2023-07-19",
+     "what": "Rabbi Yitzchak Yehuda Yeroslavsky, secretary of Beis Din Rabbonei Chabad, forbade any Lubavitcher to work with those trying to name members, since by the Rebbe's instruction that belongs to the beis din alone. The beis din wrote to Keidar that it had been agreed the beis din would have the final say.",
+     "src": [
+      "col146694"
+     ]
+    },
+    {
+     "when": "2024-04",
+     "what": "Chabadpedia's account: the judge turned down appeals from Aharonov's people and held that all Lubavitchers in Eretz Yisroel must be represented, and Ariel Lemberg asked the registrar to dissolve Aguch and strike it off.",
+     "src": [
+      "cp"
+     ]
+    },
+    {
+     "when": "2024-05-07",
+     "what": "Chabadpedia's account: at a meeting of Beis Din Rabbonei Chabad, Havlin, Gurary and Hecht said to take the court's compromise and not break up Aguch. After they walked out, Aharonov came in. Two days later Gluckowsky put out a notice on the letterhead of the beis din's secretariat that only the beis din decides who sits on Aguch.",
+     "src": [
+      "cp"
+     ]
+    },
+    {
+     "when": "2025-01",
+     "what": "Chabadpedia's account: Havlin, Gurary and Hecht protested to the beis din's lawyer for asking the court, in the beis din's name, to dissolve Aguch, when the beis din had never discussed it.",
+     "src": [
+      "cp"
+     ]
+    },
+    {
+     "when": "2026-11-26",
+     "what": "Silash ruled that Aguch stays and named as members the fifteen the court's trustee had put forward: mishichistim, others who aren't, and some counted neutral, Rabbi Zalman Gorelik and Rabbi Tamir Kastiel among them. Danny Friedman, the lawyer for the mishichist institutions, said no better ruling could have come.",
+     "src": [
+      "chinfo1387111",
+      "cinfo583899"
+     ]
+    }
+   ],
+   "src": {
+    "cp": {
+     "title": "אגודת חסידי חב\"ד בישראל",
+     "by": "Chabadpedia (copy of Dec 24, 2026)",
+     "date": "",
+     "url": ""
+    },
+    "chinfo123790": {
+     "title": "עמותת אגודת חסידי חב\"ד באה\"ק בסכנת פירוק",
+     "by": "Chabad.info",
+     "date": "2016-02-02",
+     "url": "https://chabad.info/news/123790/"
+    },
+    "chi573443": {
+     "title": "Kfar Chabad Celebrates Leader’s Early Release",
+     "by": "CrownHeights.info",
+     "date": "2017-04-13",
+     "url": "https://crownheights.info/chabad-news/573443/kfar-chabad-celebrates-leaders-early-release/"
+    },
+    "chinfo971536": {
+     "title": "אחרי שנים: עמותת אגודת חסידי חב\"ד לקראת הבראה",
+     "by": "Chabad.info",
+     "date": "2023-07-23",
+     "url": "https://chabad.info/special/971536/"
+    },
+    "col146694": {
+     "title": "מכתב חריף מהרב ירוסלבסקי על מינוי חברים לעמותת אגו\"ח",
+     "by": "COL",
+     "date": "2023-07-19",
+     "url": "https://col.org.il/news/146694"
+    },
+    "chinfo1387111": {
+     "title": "בית המשפט קבע: חברי אגו\"ח מייצגים את כלל חב\"ד",
+     "by": "Chabad.info",
+     "date": "2026-11-26",
+     "url": "https://chabad.info/news/1387111/"
+    },
+    "cinfo583899": {
+     "title": "Court Rules: Aguch Members to Represent All of Chabad in Eretz Yisrael",
+     "by": "ChabadInfo",
+     "date": "2026-11-26",
+     "url": "http://chabadinfo.com/news/court-rules-aguch-members-to-represent-all-of-chabad-in-eretz-yisrael/"
+    }
+   },
+   "confidence": "medium",
+   "open": "Most of the years 5764 to 5776 are told by Chabad.info and Chabadpedia, both mishichist; Aharonov's side of those years wasn't found.",
+   "related": [
+    "tzach",
+    "beis-din-ehk"
+   ],
+   "about": "Agudas Chassidei Chabad in Eretz Hakodesh is the body the Frierdiker Rebbe set up over Chabad in Eretz Yisroel, and it owns 770 in Kfar Chabad. In 5764, days after its chairman, Rabbi Shlomo Meidanchik, passed away, five members of Beis Din Rabbonei Chabad named Yosef Yitzchak Aharonov, the head of Tzach, chairman and added six of his people; Rabbis Yochanan Gurary and Yosef Hecht wrote that it was void. Aguch members led by Rabbi Moshe Ashkenazi took it to court, and in 5773 arbitrators ruled that the six weren't members. A compromise the beis din signed that year was never carried out. In 5776, the day before Aharonov went to prison over his handling of Tzach's money, a meeting added four more members, three of them Tzach workers, and Aguch, seven million shekels in debt, ended up in liquidation. When the court set up a committee in 5783 to pick new members, Rabbi Yitzchak Yehuda Yeroslavsky forbade anyone to work with it, saying only Beis Din Rabbonei Chabad picks Aguch's members, while Havlin, Gurary and Hecht wanted the court's compromise. In Kislev 5787 the Lod court named fifteen members, mishichistim and others among them.",
+   "about_he": "אגודת חסידי חב״ד בארץ הקודש היא הגוף שהקים אדמו״ר הריי״צ על חב״ד בארץ, ובבעלותה 770 בכפר חב״ד. בתשס״ד, ימים אחרי פטירת היו״ר הרב שלמה מיידנצ׳יק, מינו חמישה מחברי בית דין רבני חב״ד את יוסף יצחק אהרונוב, יו״ר צא״ח, ליו״ר, והוסיפו שישה מאנשיו; הרב יוחנן גוראריה והרב יוסף העכט כתבו שאין לכך תוקף. חברי אגו״ח בראשות הרב משה אשכנזי פנו לבית המשפט, ובתשע״ג קבעו הבוררים שהשישה אינם חברים. פשרה שבית הדין חתם עליה באותה שנה לא יושמה. בתשע״ו, יום לפני שאהרונוב נכנס לכלא בגלל ניהול כספי צא״ח, הוסיפה אסיפה ארבעה חברים, שלושה מהם עובדי צא״ח, ואגו״ח, עם חובות של שבעה מיליון שקל, נכנסה להליך פירוק. כשבית המשפט הקים בתשפ״ג ועדה לבחירת חברים חדשים, אסר הרב יצחק יהודה ירוסלבסקי לשתף איתה פעולה, ואמר שרק בית דין רבני חב״ד בוחר את חברי אגו״ח, ואילו הרבנים הבלין, גוראריה והעכט רצו בפשרה של בית המשפט. בכסלו תשפ״ז מינה בית המשפט בלוד חמישה עשר חברים, משיחיסטים ושאינם ביניהם."
   }
  ],
  "people": [
@@ -6450,6 +6742,13 @@
   "Rabbi Yisroel Shemtov": "הרב ישראל שם טוב",
   "Moshe Rubashkin": "משה רובשקין",
   "Betzalel Kupchik": "בצלאל קופצ׳יק",
-  "The new Vaad Hakohol": "ועד הקהל החדש"
+  "The new Vaad Hakohol": "ועד הקהל החדש",
+  "Zalman Lipskier": "זלמן ליפסקר",
+  "Avrohom Holtzberg": "אברהם הולצברג",
+  "Shalom Ber Kievman": "שלום בער קיבמן",
+  "Rabbi Moshe Ashkenazi": "הרב משה אשכנזי",
+  "Rabbi Shlomo Meidanchik": "הרב שלמה מיידנצ׳יק",
+  "Ariel Lemberg": "אריאל למברג",
+  "Danny Friedman": "דני פרידמן"
  }
 }
