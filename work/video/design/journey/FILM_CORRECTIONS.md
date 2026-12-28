@@ -791,3 +791,5 @@ Counted on the last picture of Part 3 (dots / how many lie on top of each other)
      - Questions, answered in the chat. Found: the south (Podolye) is empty because its towns would sit under the caption, and whole.py leaves such towns out; Satanov had 1,369 on the poll tax of 1765 (Encyclopaedia Judaica). Even Mezhibuzh is missing on the ride to Mezritch for that reason. The bigger names in 1745-72 go by how big the kehilla was (Vilna, Brisk, Brody, Lemberg, Lissa), not by chassidus: Polonne, Berditchev, Polotzk are small and light.
 311. (Dec 28, 23:35 UTC.) "Places like volin and podolye or whatever should be shown and use their proper chasidishe spelling. Like how the Rebbeim wrote about it and stuff"
      - Meaning: the regions of the chassidishe world stand on the map as names, spelled as the Rebbeim wrote and said them. (Answers the open question about Volyn and Podolye as regions; see 267.)
+312. (Dec 28, 23:45 UTC.) "Also White Russia and Little Russia." "And Ukraine as well."
+     - Meaning: with Volyn and Podolye (311), these regions too stand on the map. They stopped the look-up of the spellings; nothing is built yet.
