@@ -590,7 +590,8 @@ class Film:
                 r = show(R)
                 if not r or r[2] < .01: continue
                 q, kd, al = r; n, x, y = s.T[i][:3]; X0, Y0 = scr((x, y)); wide = '+' * (kd[-1] == '+'); L = s.sized(i, f)
-                if (s.clip, n) in BEHIND: c.saveLayer(None, None)
+                hid = [b for b in und if b[4] > .01 and any(e[0] < b[2] + 14 and e[2] > b[0] - 14 and e[1] < b[3] + 14 and e[3] > b[1] - 14 for e in [tuple(s.boxes(n, L[0][0] + wide, X0, Y0)[q])[:4], (X0 - 6, Y0 - 6, X0 + 6, Y0 + 6)])]
+                if hid: c.saveLayer(None, None)
                 for kd, u in L:                                         # (a town whose size changes: from the one to the other over a second and a half)
                     k, sz, dot, o = s.ST[kd]; bx = s.boxes(n, kd + wide, X0, Y0)[q]
                     if len(L) == 1 and (bx[2] < -40 or bx[0] > W + 40 or bx[3] < -40 or bx[1] > H + 40): break
@@ -598,7 +599,10 @@ class Film:
                     else: z1 = sz
                     if u is L[0][1]: c.drawCircle(X0, Y0, dot, skia.Paint(AntiAlias=True, Color=skia.ColorSetARGB(int(255 * al), 251, 249, 244))); c.drawCircle(X0, Y0, dot * .68, skia.Paint(AntiAlias=True, Color=skia.ColorSetARGB(int(225 * al), 33, 29, 26)))
                     name(c, n, (bx[0] + bx[2]) / 2, Y0 + z1 * .34 if q < 2 else bx[3] - z1 * .1 if q in (2, 4, 6) else bx[3], k, sz, INK, al * o * u, 0, 'c', .92, 9, z1 / sz)
-                if (s.clip, n) in BEHIND: d_ = BEHIND[s.clip, n] == 'date'; B = und[:2] if d_ else und[2:]; B and c.drawRect(skia.Rect.MakeLTRB(min(b[0] for b in B), min(b[1] for b in B) + 6 * (not d_), max(b[2] for b in B), max(b[3] for b in B) - 4 * (not d_)), skia.Paint(AntiAlias=True, Color=skia.ColorSetARGB(int((255 if d_ else 178) * B[0][4]), 0, 0, 0), BlendMode=skia.BlendMode.kDstOut, MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 11.))); c.restore()      # (the caption's lines as one block: nothing of the name between them)
+                if hid:
+                    for d_, B in ((True, und[:2]), (False, und[2:])):
+                        if any(b in hid for b in B): c.drawRect(skia.Rect.MakeLTRB(min(b[0] for b in B), min(b[1] for b in B) + 6 * (not d_), max(b[2] for b in B), max(b[3] for b in B) - 4 * (not d_)), skia.Paint(AntiAlias=True, Color=skia.ColorSetARGB(int((255 if d_ else 178) * B[0][4]), 0, 0, 0), BlendMode=skia.BlendMode.kDstOut, MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 7.)))
+                    c.restore()
             for p, _, col, a, no in others:
                 X, Y = scr(p)
                 if no or np.hypot(X - scr(here)[0], Y - scr(here)[1]) < 1: continue
