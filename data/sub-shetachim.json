@@ -1952,6 +1952,23 @@
       "outline": "areas"
     },
     {
+      "id": "cincinnati-mangel",
+      "parent": "southern-ohio",
+      "local": true,
+      "name": "Cincinnati Suburbs",
+      "nameHe": "פרברי סינסינטי",
+      "head": "Yisroel Mangel",
+      "headHe": "ישראל מאנגעל",
+      "capital": "117703",
+      "membersIn": [
+        {
+          "shape": "cincinnati-mangel"
+        }
+      ],
+      "source": "Rabbi Yisroel Mangel's own area as a shliach, apart from his whole shetach as head shliach of Southern Ohio (owner, Dec 28, who is in Cincinnati this year: \"blue ash area under mangel like those suburbs only the ones with jews\"; \"What about the Mangel suburbs\"; \"I'm hoping you're only using the ones where they have Jews\"; \"Blue Ash Suburbs doesn't work. Maybe Cincinnati Suburbs makes more sense\"). Chabad Jewish Center, Blue Ash, Rabbi Yisroel and Chana Alta Mangel (chabad.org). Its area: the suburbs with Jews, Amberley Village, Golf Manor, Blue Ash, Montgomery and Sycamore Township (Kenwood) (CAGIS, Regional Cities And Townships), the holes between them filled, less the city (Gourarie's and Creeger's); rounded (notches closed, spikes off; data/shapes/cincinnati-mangel.geojson), not the townships' square lines (owner: \"official town borders or whatever are all squarey\"). Not Mason, which is Rabbi Yosef Kalmanson's.",
+      "outline": "areas"
+    },
+    {
       "id": "cincinnati",
       "parent": "southern-ohio",
       "local": true,
