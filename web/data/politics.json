@@ -6324,6 +6324,112 @@
    ],
    "about": "Moshe Herson made Yosef Carlebach the shliach at Rutgers in 5738, and Carlebach built Rutgers Chabad into the center of a network of his own houses in central Jersey. Merkos kicked him off, and by 5764 the two sides were fighting over Monroe Township: the beis din of the Central Committee of Chabad-Lubavitch Rabbis ordered Carlebach's man there, Yehuda Spritzer, to stop all activity because Eliezer Zaklikovsky was Monroe's shliach, and Spritzer never came. Then both sides ran full-page ads. Carlebach's printed a letter from the Crown Heights Beis Din's secretary, whose grandson is Carlebach's son-in-law, naming him the Rebbe's shliach for Middlesex and Monmouth; Osdoba of that beis din said the letter made a bad impression and wasn't meant to settle anything. Herson's Rabbinical College of America printed every authorized Chabad house in New Jersey without Carlebach or his shluchim, and Krinsky called him \"a lone operator\". In 5779 Carlebach's ten houses were still apart from the dozens under Morristown.",
    "about_he": "הרב משה הערסאן מינה את הרב יוסף קרליבך לשליח באוניברסיטת ראטגרס בתשל״ח, וקרליבך הפך את בית חב״ד בראטגרס למרכז של רשת בתים משלו במרכז ניו ג׳רזי. המרכז לעניני חינוך הוציא אותו מהשליחות, ובתשס״ד נאבקו שני הצדדים על מונרו: בית הדין של הוועד המרכזי של רבני חב״ד ציווה על איש של קרליבך שם, הרב יהודה שפריצר, להפסיק כל פעילות, כי הרב אליעזר זקליקובסקי הוא השליח במונרו, ושפריצר לא הופיע. אחר כך פרסמו שני הצדדים מודעות של עמוד שלם. במודעה של קרליבך הודפס מכתב ממזכיר בית הדין של קראון הייטס, שנכדו הוא חתנו של קרליבך, שקרליבך הוא שליח הרבי במידלסקס ובמונמות׳; הרב אזדאבא מאותו בית דין אמר שהמכתב עשה רושם רע ולא נועד להכריע. ישיבת מוריסטאון של הערסאן פרסמה את כל בתי חב״ד המוסמכים בניו ג׳רזי בלי קרליבך ושלוחיו, והרב קרינסקי אמר שהוא פועל לבדו ואינו חלק מהצוות. בתשע״ט עדיין לא היו עשרת הבתים של קרליבך עם עשרות הבתים שתחת מוריסטאון."
+  },
+  {
+   "id": "sf-pil",
+   "title": "Cunin against Bentzion Pil over the Rebbe's name in San Francisco",
+   "title_he": "הרב קונין נגד הרב בן ציון פיל על שם הרבי בסן פרנסיסקו",
+   "kinds": [
+    "ouster",
+    "title"
+   ],
+   "where": [
+    {
+     "place": "San Francisco, California",
+     "country": "US",
+     "lat": 37.77605,
+     "lon": -122.48749
+    }
+   ],
+   "start": "1983",
+   "end": "1996-08",
+   "sides": [
+    {
+     "who": [
+      "Rabbi Boruch Shlomo Cunin"
+     ],
+     "role": "West Coast head shliach; wrote that Pil has nothing to do with Chabad or the Rebbe",
+     "with": [
+      "Rabbi Yosef Langer"
+     ]
+    },
+    {
+     "who": [
+      "Rabbi Bentzion Pil"
+     ],
+     "role": "Named his school for the Rebbe and kept the name; never a shliach",
+     "with": []
+    }
+   ],
+   "story": [
+    {
+     "when": "1983",
+     "what": "Pil starts the Beth Aharon School in San Francisco. For years he works and davens alongside the Bay Area shluchim, among them Yosef Langer and Ahron Hecht, but he is never a shliach.",
+     "src": [
+      "jb1996"
+     ]
+    },
+    {
+     "when": "1986-07-18",
+     "what": "The Bulletin prints that Pil had worked for Chabad in the Bay Area for almost two years.",
+     "src": [
+      "jb1986"
+     ]
+    },
+    {
+     "when": "1996-01",
+     "what": "With the Wall Street Journal looking into the car-donation charity behind his Jewish Educational Center, Pil quietly renames the school the Schneerson Hebrew Day School.",
+     "src": [
+      "jb1996"
+     ]
+    },
+    {
+     "when": "1996-08-05",
+     "what": "Cunin writes to Pil and sends the letter to Chabad offices across the country: \"You have nothing to do with Chabad Lubavitch…and most important — you have nothing to do with the Rebbe.\" He wants an end to \"the sacrilegious use of the Rebbe’s name on your institution\". He says it is the first such letter ever sent, and that lawyers are looking at suing.",
+     "src": [
+      "jb1996"
+     ]
+    },
+    {
+     "when": "1996-08-16",
+     "what": "Pil won't change the name: \"The rebbe is the leader of all Jews…To say the rebbe belongs just to the Chabad organization is just ridiculous.\" He says it is jealousy. Cunin answers that few would envy a picture on the front page of the Wall Street Journal, and Langer says bringing the Rebbe into it was \"the straw that broke the camel’s back\".",
+     "src": [
+      "jb1996"
+     ]
+    },
+    {
+     "when": "2023-02-16",
+     "what": "Pil runs the Schneerson Center, a shul for Russian-speaking Jews in the Richmond District. J. notes that years earlier he was caught up in investigations of a nonprofit's finances, and a federal judge sentenced him to nine months in a halfway house.",
+     "src": [
+      "j2023"
+     ]
+    }
+   ],
+   "src": {
+    "jb1996": {
+     "title": "Chabad steamed at S.F. school’s use of rebbe’s name, but schools head says Schneerson is for all Jews",
+     "by": "Natalie Weinstein, Jewish Bulletin of Northern California (now J.)",
+     "date": "1996-08-16",
+     "url": "https://jweekly.com/1996/08/16/chabad-steamed-at-s-f-school-s-use-of-rebbe-s-name-but-school-s-head-says-s/"
+    },
+    "jb1986": {
+     "title": "On work with emigres",
+     "by": "Northern California Jewish Bulletin (J. archive, California Digital Newspaper Collection)",
+     "date": "1986-07-18",
+     "url": "https://cdnc.ucr.edu/cgi-bin/jewishweekly?a=d&d=JW19860718.2.33"
+    },
+    "j2023": {
+     "title": "‘We thought we were safe’: Fallout from Schneerson Center gun scare",
+     "by": "Gabe Stutman, J. The Jewish News of Northern California",
+     "date": "2023-02-16",
+     "url": "https://jweekly.com/2023/02/16/we-thought-we-were-safe-fallout-from-schneerson-center-gun-scare/"
+    }
+   },
+   "confidence": "medium",
+   "open": "Only one report covers the fight itself. Whether Cunin's side ever sued, and what Pil did for Chabad in the 5740s, weren't found.",
+   "related": [],
+   "about": "Bentzion Pil, from a Lubavitch family, worked alongside the Bay Area shluchim for years but was never a shliach. In 5756, while the Wall Street Journal was looking into his car-donation charity, he renamed his San Francisco day school for the Rebbe. Cunin wrote him that he has \"nothing to do with Chabad Lubavitch\" and \"nothing to do with the Rebbe\", sent the letter to Chabad offices across the country, and had lawyers look at suing; Langer said bringing the Rebbe into it was the last straw. Pil kept the name, said the Rebbe belongs to all Jews, and went on as a mushroom with the Schneerson Center.",
+   "about_he": "הרב בן ציון פיל, ממשפחה של חסידי חב״ד, עבד שנים לצד השלוחים באזור המפרץ אבל מעולם לא היה שליח. בתשנ״ו, כשהוול סטריט ג׳ורנל חקר את ארגון הצדקה שלו לתרומת מכוניות, קרא לבית הספר שלו בסן פרנסיסקו על שם הרבי. הרב קונין כתב לו שאין לו שום קשר לחב״ד ושום קשר לרבי, שלח את המכתב למשרדי חב״ד ברחבי ארצות הברית, ועורכי דין בדקו תביעה; הרב לנגר אמר שהכנסת הרבי לעניין הייתה הקש ששבר את גב הגמל. פיל השאיר את השם, אמר שהרבי שייך לכל היהודים, והמשיך כפטרייה במרכז שניאורסון."
   }
  ],
  "people": [
@@ -6699,6 +6805,13 @@
    "centers": [
     "118587"
    ]
+  },
+  {
+   "name": "Rabbi Bentzion Pil",
+   "heads": [],
+   "centers": [
+    "extra-us-sf-schneerson-center"
+   ]
   }
  ],
  "names_he": {
@@ -6914,6 +7027,9 @@
   "Rabbi Yehuda Spritzer": "הרב יהודה שפריצר",
   "Rabbi Eliezer Zaklikovsky": "הרב אליעזר זקליקובסקי",
   "Rabbi Dovid Dubov": "הרב דוד דובוב",
-  "Rabbi Levi Yitzchok Schapiro": "הרב לוי יצחק שפירא"
+  "Rabbi Levi Yitzchok Schapiro": "הרב לוי יצחק שפירא",
+  "Rabbi Bentzion Pil": "הרב בן ציון פיל",
+  "Rabbi Yosef Langer": "הרב יוסף לנגר",
+  "Rabbi Ahron Hecht": "הרב אהרן העכט"
  }
 }
