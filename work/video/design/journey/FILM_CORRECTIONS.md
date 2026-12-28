@@ -734,3 +734,10 @@ Counted on the last picture of Part 3 (dots / how many lie on top of each other)
 298. (Dec 28, about 00:00 UTC, on the test of three scenes.) "Can I ask why Springfield clips in the Zoom, and are you satisfied with the Zoom speeds? Should it be faster maybe? You tell me."
      = a town's name must not come up in the middle of a zoom (names_plan.py does that wherever there is room again; to be changed for the whole film: a name is there from before the zoom or comes in at the edge, or waits until he goes there). Done in the test: Springfield waits until he goes there (1930); Vitebsk stays on the way to Peterburg; the small towns go out together, softly.
      Speeds, my own call: the zoom at the birth was too slow (13.6 s, now 9.5), and the nine years to cheder run twice as fast (film.py QUICK), so he leaves 2.5 s sooner; in on Peterburg a little quicker; New York goes with the ship, as it was. Sent as Test_3_scenes_v2.mp4 (41.7 s). No word on it yet.
+
+299. (Dec 28, on Test_3_scenes_v2.mp4.) "I think Russian Empire is a little too close to the border at the beginning."
+     = 1745: the name stood 30 px from Poland's border with all of Russia empty to its right. Now in the middle of the Russian land one sees (test_dec27/mv3.py). For the whole film: a name keeps well away from its own border, not only off it.
+
+300. (Dec 28, on the same clip, October 1798.) "What the heck? Why is tchum so high?????!"
+     = T'CHUM HAMOSHAV stood between Vilna and Vitebsk, at the very top of its land, because that was the only strip of it in the picture above the caption. Same mistake as 296: a name forced into the picture. Now it stands in the real middle of the T'chum (29.4 E 51.35 N) and is not seen on the way to Peterburg, only the orange line. For the whole film: a name stands where it belongs on its land; where that is out of the picture, there is no name.
+     Told the owner so before drawing; they said "Just make me the damn test clips." Sent as Test_3_scenes_v3.mp4. My own small addition: OTTOMAN EMPIRE (1745) a hair to the left, off the water. No word on it yet.
