@@ -4957,6 +4957,134 @@
    "related": [],
    "about": "Rabbi Faivish Vogel was Lubavitch UK's chief fundraiser, and his sons Mendy and Yosef ran the Gaon Club, a club for young professionals off Bond Street that opened in its new building in 5767 with the Chief Rabbi at the opening. The other trustees of the Lubavitch Foundation, Rabbi Nachman Sudak and Rabbi Yitzchok Sufrin, passed on donors' complaints about what the club cost, and the sons said the backstabbing came from the very top. In Teves 5768 Lubavitch took the brothers to the London Beth Din, which barred them for six months from outreach and fundraising and from the names Lubavitch and Gaon Club, and gave Lubavitch the premises and the files. Rabbi Shlomo Levin wrote to donors that almost all of the year's £750,000 had gone on the club and that the foundation was £1.5 million in debt, with its teachers unpaid. The club closed, and Faivish Vogel resigned.",
    "about_he": "הרב פייוויש פוגל היה המגייס הראשי של חב״ד בבריטניה, ובניו מענדי ויוסף ניהלו את מועדון גאון, מועדון לאנשי מקצוע צעירים ליד רחוב בונד, שנפתח בבניינו החדש בתשס״ז והרב הראשי של בריטניה נכח בפתיחה. שאר הנאמנים של קרן ליובאוויטש, הרב נחמן סודק והרב יצחק סופרין, העבירו תלונות של תורמים על מה שהמועדון עולה, והבנים אמרו שהסכין בגב באה מהצמרת. בטבת תשס״ח תבעה ליובאוויטש את האחים לבית הדין של לונדון, שאסר עליהם לחצי שנה פעילות קירוב וגיוס כספים ואת השמות ליובאוויטש ומועדון גאון, ונתן לליובאוויטש את המקום ואת התיקים. הרב שלמה לוין כתב לתורמים שכמעט כל 750 אלף הליש״ט של השנה הלכו למועדון ושהקרן בחוב של מיליון וחצי ליש״ט, והמורים לא קיבלו משכורת. המועדון נסגר, והרב פייוויש פוגל התפטר."
+  },
+  {
+   "id": "yeshivah-yechi",
+   "title": "Telsner and Gutnick over the Yechi sign in the Yeshivah shul",
+   "title_he": "הרב טלזנר והרב גוטניק על שלט ה״יחי״ בבית הכנסת של הישיבה",
+   "kinds": [
+    "faction",
+    "community"
+   ],
+   "where": [
+    {
+     "place": "The Yeshivah shul, Hotham Street, East St Kilda, Melbourne",
+     "country": "AU",
+     "lat": -37.86862,
+     "lon": 145.00022
+    }
+   ],
+   "start": "2009-12",
+   "end": "2010-04",
+   "sides": [
+    {
+     "who": [
+      "Rabbi Zvi Hirsch Telsner"
+     ],
+     "role": "Dayan of the Yeshivah Centre and Rabbi Yitzchok Dovid Groner's son-in-law; put the shamta on the group and kept the sign up",
+     "with": [
+      "Rabbi Binyomin Cohen"
+     ]
+    },
+    {
+     "who": [
+      "Rabbi Joseph Gutnick",
+      "Menachem Vorchheimer",
+      "Yudi New"
+     ],
+     "role": "Members of the Yeshivah shul who petitioned to take the sign down",
+     "with": [
+      "Emmanuel Althaus",
+      "David Werdiger",
+      "Pinchas Henenberg"
+     ]
+    }
+   ],
+   "others": [
+    "Honk4Joy"
+   ],
+   "story": [
+    {
+     "when": "2009-12-27",
+     "what": "On Asara B'Teves a group of mishichistim in Melbourne, Honk4Joy, who wave flags in Caulfield every morning and evening, make kiddush and hold a full meal, saying Moshiach has come and the fast is over, and post the video.",
+     "src": [
+      "chi",
+      "jwire"
+     ]
+    },
+    {
+     "when": "2010-01-10",
+     "what": "Telsner puts up a public notice in the Yeshivah shul: until they stand before a beis din of three and ask forgiveness, \"they are to be ostracized by all members of the community\", not counted for a minyan, no aliyos, no talking or business with them.",
+     "src": [
+      "chi"
+     ]
+    },
+    {
+     "when": "2010-01-14",
+     "what": "Telsner tells J-Wire it isn't a cherem but a shamta, and names no one. Honk4Joy's Alex Leonard says nobody told him and \"We are not in this community and have nothing to do with them.\"",
+     "src": [
+      "jwire"
+     ]
+    },
+    {
+     "when": "2010-02-09",
+     "what": "Joseph Gutnick, who has had a seat in the shul for 18 years, signs the petition of Yudi New and Menachem Vorchheimer to take down the Yechi sign at the back of the shul: \"[These men] started at the Yeshivah and this sign is part of it.\" Vorchheimer: \"In a democracy it would work, but the Yeshivah Centre has been hijacked.\"",
+     "src": [
+      "ajn1"
+     ]
+    },
+    {
+     "when": "2010-02-15",
+     "what": "Telsner refuses: \"I see no reason to change the status quo and am upholding Rabbi Groner's psak.\" Emmanuel Althaus says Rabbi Groner's psak also banned shouting Yechi, which goes on. Vorchheimer wants it sent to Merkos.",
+     "src": [
+      "ajn2"
+     ]
+    },
+    {
+     "when": "2010-04",
+     "what": "The shul's Pesach newsletter carries three articles on the sign. By the end of Pesach the two calling for a members' vote are cut, and only Rabbi Binyomin Cohen's, for keeping it, is left. Telsner says he knew \"nothing about it\". David Werdiger says Telsner admitted to him that he ordered it, and stops davening at the main Yeshivah shul after 40 years.",
+     "src": [
+      "ajn3"
+     ]
+    }
+   ],
+   "src": {
+    "chi": {
+     "title": "Third Branch of ‘Moshiach Worshippers’ Opens in AU – Put in Cherem",
+     "by": "CrownHeights.info",
+     "date": "2010-01-10",
+     "url": "https://crownheights.info/chabad-news/23541/third-branch-of-moshiach-worshippers-opens-in-au-put-in-cherem/"
+    },
+    "jwire": {
+     "title": "Rabbi Denies Melbourne Group is ex-Communicated",
+     "by": "J-Wire, as reprinted on CrownHeights.info",
+     "date": "2010-01-14",
+     "url": "https://crownheights.info/communal-matters/23618/rabbi-denies-melbourne-group-is-ex-communicated/"
+    },
+    "ajn1": {
+     "title": "Gutnick Challenges Yeshivah Leadership over ‘Yechi’ Sign",
+     "by": "The Australian Jewish News, as reprinted on CrownHeights.info",
+     "date": "2010-02-09",
+     "url": "https://crownheights.info/communal-matters/24262/gutnick-challenges-yeshivah-leadership-over-yechi-sign/"
+    },
+    "ajn2": {
+     "title": "Rabbi Telsner Rejects Yeshivah Petition",
+     "by": "The Australian Jewish News, as reprinted on CrownHeights.info",
+     "date": "2010-02-15",
+     "url": "https://crownheights.info/communal-matters/24411/rabbi-telsner-rejects-yeshivah-petition/"
+    },
+    "ajn3": {
+     "title": "Agitating for Change over Yeshivah Censorship",
+     "by": "Naomi Levine, The Australian Jewish News, as reprinted on CrownHeights.info",
+     "date": "2010-04-20",
+     "url": "https://crownheights.info/chabad-news/25785/agitating-for-change-over-yeshivah-censorship/"
+    }
+   },
+   "confidence": "high",
+   "open": "Whether the sign ever came down wasn't found.",
+   "related": [],
+   "about": "On Asara B'Teves 5770 a group of mishichistim in Melbourne, Honk4Joy, held a festive meal, saying Moshiach had come and the fast was over, and posted the video. Rabbi Zvi Hirsch Telsner, the dayan of the Yeshivah Centre and Rabbi Yitzchok Dovid Groner's son-in-law, put a shamta on them. Then over 100 members of the Yeshivah shul, Rabbi Joseph Gutnick among them, signed a petition to take down the Yechi sign that had hung at the back of the shul for 18 years. One of its organizers, Menachem Vorchheimer, said the Yeshivah Centre had been hijacked. Telsner refused, upholding Rabbi Groner's psak, and the petitioners wanted to take it to Merkos. Before Pesach the shul's newsletter carried articles on the sign, and by the end of Pesach the two calling for a members' vote had been cut. Telsner said he knew nothing about it. David Werdiger, who said Telsner had admitted to him that he ordered it, stopped davening at the main Yeshivah shul after 40 years.",
+   "about_he": "בעשרה בטבת תש״ע ערכה קבוצת משיחיסטים במלבורן, הונק פור ג׳וי, סעודה, באמירה שמשיח כבר בא והצום בטל, ופרסמה את הסרטון. הרב צבי הירש טלזנר, הדיין של מרכז הישיבה וחתנו של הרב יצחק דוד גרונר, הטיל עליהם שמתא. אחר כך חתמו יותר ממאה ממתפללי בית הכנסת של הישיבה, ובהם הרב יוסף גוטניק, על עצומה להוריד את שלט ה״יחי״ שהיה תלוי בירכתי בית הכנסת 18 שנה. אחד המארגנים, מנחם וורכהיימר, אמר שמרכז הישיבה נחטף. טלזנר סירב והעמיד את פסקו של הרב גרונר, והחותמים רצו להביא את העניין למרכז לעניני חינוך. לפני פסח הביא עלון בית הכנסת מאמרים על השלט, ועד סוף פסח נמחקו השניים שקראו להצבעת חברים. טלזנר אמר שלא ידע על כך. דוד ורדיגר, שאמר שטלזנר הודה בפניו שהוא הורה על כך, הפסיק להתפלל בבית הכנסת הגדול של הישיבה אחרי 40 שנה."
   }
  ],
  "people": [
@@ -5290,6 +5418,12 @@
    "centers": [
     "117824"
    ]
+  },
+  {
+   "name": "Rabbi Zvi Hirsch Telsner",
+   "centers": [
+    "117782"
+   ]
   }
  ],
  "names_he": {
@@ -5459,6 +5593,14 @@
   "Rabbi Faivish Vogel": "הרב פייוויש פוגל",
   "Rabbi Mendy Vogel": "הרב מענדי פוגל",
   "Rabbi Yosef Vogel": "הרב יוסף פוגל",
-  "The London Beth Din": "בית הדין של לונדון"
+  "The London Beth Din": "בית הדין של לונדון",
+  "Rabbi Zvi Hirsch Telsner": "הרב צבי הירש טלזנר",
+  "Rabbi Binyomin Cohen": "הרב בנימין כהן",
+  "Menachem Vorchheimer": "מנחם וורכהיימר",
+  "Yudi New": "יודי ניו",
+  "Emmanuel Althaus": "עמנואל אלטהאוס",
+  "David Werdiger": "דוד ורדיגר",
+  "Pinchas Henenberg": "פנחס הננברג",
+  "Honk4Joy": "הונק פור ג׳וי"
  }
 }
