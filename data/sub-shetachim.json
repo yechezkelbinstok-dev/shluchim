@@ -1950,6 +1950,40 @@
       ],
       "source": "Ohr Chabad's team page: \"Rabbi Yaakov Mendelson, Head Shliach of Arad. Rabbi Mendelson is the head shliach to Arad and director of Or Menachem schools\"; Chabadpedia (ערד): after Rabbi Ben Tzion Lipsker passed away in 5770, \"חתנו הרב יעקב מנדלסון ממלא את מקומו בניהול מוסדות חב\"ד\"; chabad.org lists him at Chabad of Arad. Its area: the city's municipal lines (OpenStreetMap, data/shapes/il-arad.geojson): a city's network is the whole city (owner, Dec 27: \"Do the Israeli cities next\").",
       "outline": "areas"
+    },
+    {
+      "id": "cincinnati",
+      "parent": "southern-ohio",
+      "local": true,
+      "name": "Cincinnati",
+      "nameHe": "סינסינטי",
+      "head": "Levik Gourarie",
+      "headHe": "לוויק גוררי",
+      "capital": "6958605",
+      "membersIn": [
+        {
+          "shape": "cincinnati-city"
+        }
+      ],
+      "source": "A shliach's own area under Rabbi Yisroel Mangel, the head shliach of Southern Ohio (owner, Dec 28, who is in Cincinnati this year: \"Cincinnati the city itself under Gurary\"; \"a shliach generally has a shetach ... an area where he does his stuff\"). Rabbi Levik and Mushky Gourarie, co-directors of Chabad Young Professionals Cincinnati (chabad.org). Its area: the City of Cincinnati (CAGIS, Cincinnati City Boundary), less the neighbourhoods by UC, which are Rabbi Yitzchak Creeger's (cincinnati-uc); not Norwood, St. Bernard or Elmwood Place, which are towns of their own inside the city, and not Amberley Village or Golf Manor. Rabbi Mangel's own area round Blue Ash is not drawn: his name is on the whole shetach (owner: \"you could theoretically leave him out since he's also overarching\").",
+      "outline": "areas"
+    },
+    {
+      "id": "cincinnati-uc",
+      "parent": "southern-ohio",
+      "local": true,
+      "name": "Clifton & UC",
+      "nameHe": "קליפטון והאוניברסיטה",
+      "head": "Yitzchak Creeger",
+      "headHe": "יצחק קריגר",
+      "capital": "2124148",
+      "membersIn": [
+        {
+          "shape": "cincinnati-uc"
+        }
+      ],
+      "source": "A shliach's own area under Rabbi Yisroel Mangel (owner, Dec 28: \"maybe Clifton and Northridge tho can be like under creeger by the university\"; there is no Northridge in Cincinnati: taken as Northside, beside Clifton). Rabbi Yitzchak and Dina Creeger, directors of Chabad at the University of Cincinnati (chabad.org). Its area: Clifton and Northside, and CUF and Corryville, where the university and his house are (the city's 2020 neighbourhoods, CAGIS), cut to the city's line.",
+      "outline": "areas"
     }
   ]
 }

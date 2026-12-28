@@ -2755,7 +2755,10 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
   // (and the local areas inside them, the third level: on unless turned off)
   let sub3On = true;
   try { sub3On = localStorage.getItem('shetachim-sub3') !== 'off'; } catch (e) {}
-  const subsShown = () => (sub3On ? SUB : SUB.filter((x) => !x.within));
+  // (a local area: a shliach's own area, inside a sub-shetach (within) or right under its head shliach (local); owner,
+  // Dec 28: "a shliach generally has a shetach ... an area where he does his stuff")
+  const isLocal = (x) => !!(x.within || x.local);
+  const subsShown = () => (sub3On ? SUB : SUB.filter((x) => !isLocal(x)));
   // (each one with its parts, a part a state: a view draws only those in its own countries; and each part's outline, less
   // the edges it shares with another part of it, so a region over a state line is outlined as one shape)
   const loadSub = () => subLoad || (subLoad = get('data/sub.json')
@@ -2793,7 +2796,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
       const g = subShape(S, s);
       if (!g) continue;
       // (a local area, inside a sub-shetach: no shade of its own over the region's, a dotted line, a smaller name)
-      const lv = s.within ? { lvl3: 1 } : {};
+      const lv = isLocal(s) ? { lvl3: 1 } : {};
       out.push(feature(g, { id: s.id, ...lv }));
       const line = subLine(S, s, false, true);
       if (line) out.push(feature(line, { id: s.id, ...lv }));
@@ -2941,9 +2944,9 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     const head = HE ? s.headHe || s.head : s.head;
     const mini = parent ? miniMap(parent.pieces, `s:${parent.id}`, tintOf(parent), dot ? [{ lon: dot.lon, lat: dot.lat, kind: 'star' }] : []) : '';
     // (a local area, inside a sub-shetach, under a name of its own; owner, Dec 27: "they should have a diff name")
-    return `${ccHead({ cls: 'sub', t: 'var(--sub)', mini, kick: `<p class="cc-kick sub">${tr(s.within ? 'Local area' : 'Sub-shetach')}</p>`, title: esc(HE ? s.nameHe || s.name : s.name), sub: headCount(n, m, k, f), big: true })}
+    return `${ccHead({ cls: 'sub', t: 'var(--sub)', mini, kick: `<p class="cc-kick sub">${tr(isLocal(s) ? 'Local area' : 'Sub-shetach')}</p>`, title: esc(HE ? s.nameHe || s.name : s.name), sub: headCount(n, m, k, f), big: true })}
       <div class="cc-body"><div class="cc-lead">${s.vaad && s.head === s.vaad ? membersHTML({ vaadMembers: s.vaadMembers, states: new Set(s.parts.map((p) => p.state)) }, `${tr('Regional leadership')}: ${esc(HE ? s.vaadHe || s.vaad : s.vaad)}`) // (a vaad leads it, as a shetach's vaad is shown: Queens; owner, Nov 3: "regional leadership instead of leadership")
-        : personRow(initialsOf(head), `${esc(head)}${s.headDisputed ? ` <span class="flag">(${HE ? 'במחלוקת' : 'disputed'})</span>` : ''}`, ageOf(AGES.subs[s.id], s.head), 'var(--sub)', /^Mrs\.? /.test(s.head) ? (HE ? 'שלוחה ראשית אזורית' : 'Regional head shlucha') : tr(s.within ? 'Local head shliach' : 'Regional head shliach'), true)}${
+        : personRow(initialsOf(head), `${esc(head)}${s.headDisputed ? ` <span class="flag">(${HE ? 'במחלוקת' : 'disputed'})</span>` : ''}`, ageOf(AGES.subs[s.id], s.head), 'var(--sub)', /^Mrs\.? /.test(s.head) ? (HE ? 'שלוחה ראשית אזורית' : 'Regional head shlucha') : (s.local ? (HE ? 'שליח' : 'Shliach') : tr(s.within ? 'Local head shliach' : 'Regional head shliach')), true)}${
         // a vaad under its regional director (Long Island's under Rabbi Teldon, as Israel's is under Rabbi Aharonov: owner, Dec 19)
         s.vaad && s.head !== s.vaad ? `<div style="margin-top:11px">${membersHTML({ vaadMembers: s.vaadMembers, states: new Set(s.parts.map((p) => p.state)) }, `${tr('Leadership')}: ${esc(HE ? s.vaadHe || s.vaad : s.vaad)}`)}</div>` : ''}</div>${
         c ? `<div class="cc-flagrow">${icon('star')}<span><span class="lbl">${tr('Flagship')}:</span> ${flagGo(c.id, nameCity(c.name, c.city))}</span></div>` : ''}${polBlock('heads', [s.id])}
@@ -3916,7 +3919,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     // a sub-shetach (its switch on): anywhere in it, its card rather than its shetach's
     if (subOn && SUB) {
       // (the innermost: inside Polichenco's Baja, his card, not Fradkin's)
-      const subs = q(['sub-fill'], point).map((f) => SUB.find((x) => x.id === f.properties.id)).filter(Boolean), sub = subs.find((x) => x.within) || subs[0];
+      const subs = q(['sub-fill'], point).map((f) => SUB.find((x) => x.id === f.properties.id)).filter(Boolean), sub = subs.find(isLocal) || subs[0];
       if (sub) return { sub };
     }
     const a = map.queryRenderedFeatures(point, { layers: [`pick${sfx}`] })[0];
