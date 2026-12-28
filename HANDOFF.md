@@ -6664,3 +6664,12 @@ only what both sides agree on, and a story line that rests on them says whose te
 - Fixed: politics (Karpov, the Michigan Torah Center, the library, Westborough, the will, the top-level about), the
   Moscow shul's history card on the growth map ("the Rebbe's secret shluchim"), two memorial notes in
   extra-centers.json, and the parked outside-politics notes.
+- Owner, next: "Or like the way you say in the thing Cunin is head of chabad of California like YES I FUCKING KNOW
+  THAT. You have to understand who's looking at this map. It's not a bunch of chooks." Rule: write for Lubavitchers.
+  Never explain what any Lubavitcher knows: no "X, the head shliach of Y" (the map card already shows it), "the chief
+  rabbi of Russia", "the rav of Kfar Chabad", "Tzach (Tzeirei Agudas Chabad)", "CHK, the kashrus", "the Frierdiker
+  Rebbe's grandson", "the Maharil, the Alter Rebbe's brother", "749 Eastern Parkway" (just 749), "Merkos, which owns
+  Kehot", "Beis Din Rabbonei Chabad is the top body", "Didan Notzach is kept on 5 Teves". Say "Merkos", not "Chabad
+  headquarters"; "seforim", not "books"; "mishichist and anti", not "holds that the Rebbe is Moshiach". A side's role
+  says what he did in the fight ("Fired Naparstek and went after the buildings"), not his title. Done for all 35
+  threads, English and Hebrew; the books thread is now titled "Didan Notzach".
