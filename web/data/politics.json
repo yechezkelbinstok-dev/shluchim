@@ -145,6 +145,13 @@
     },
     {
      "when": "2014-08",
+     "what": "Under the 2012 contract Steiner could take a firing to a panel of three shluchim: Yaakov Fellig (Coconut Grove), Shaul Wilhelm (Oslo) and Mendel Kaplan (Thornhill). They said that from what Shemtov showed them Steiner broke the contract, but that they couldn't give a psak din, only their opinion. A day later Shemtov emailed the Steiners to \"conclude your work at GW peacefully within 30 days and without causing any discomfort to me or [American Friends of Lubavitch]\". Steiner asked Merkos for a din Torah; Shemtov said the contract barred one.",
+     "src": [
+      "chi462818"
+     ]
+    },
+    {
+     "when": "2014-08",
      "what": "Shemtov kicked the Steiners off shlichus over two donations, of $800 and $300, which Steiner said were personal gifts. Steiner said Shemtov owed him $50,535.54 in salary and rent.",
      "src": [
       "wash",
@@ -184,6 +191,12 @@
      "by": "GW Hatchet",
      "date": "2016-10-17",
      "url": "https://gwhatchet.com/2016/10/17/jewish-students-entangled-in-rabbis-yearslong-battle/"
+    },
+    "chi462818": {
+     "title": "Shlichus Dispute Calls Territorial Claims into Question",
+     "by": "CrownHeights.info",
+     "date": "2014-12-04",
+     "url": "https://crownheights.info/shlichus/462818/shlichus-dispute-calls-territorial-claims-into-question/"
     }
    },
    "confidence": "high",
@@ -4193,6 +4206,143 @@
    "related": [],
    "about": "Yaakov Spritzer, Shmuel Heber, Yosef Goldman and Mendel Hershkop set up Camp Machne Menachem in 5755 and in 5756 bought its land at Lackawaxen in the Poconos. Spritzer paid its bills with his own money and took it over, and in 5757 the other three voted that he stop acting for the camp. By Chabadpedia's account a din Torah before Rabbi Marlow ruled in Kislev 5758 that Spritzer runs it, the partners wouldn't keep the ruling, and it went to court in New York. Spritzer had the camp give him a $1,000,000 mortgage on its land and filed it for bankruptcy in 5762; in 5763 the court in New York ruled for the other three and he was off the board. In the bankruptcy, Heber's son Levi bought up creditors' claims for the board's plan, and the courts threw it out as gerrymandering the vote. Spritzer's own plan passed in 5766 and the land went to a new nonprofit under him; Chabadpedia says he opened it again as Chayolei Hamelech in 5767. In 5770 the court allowed $76,000 of his $1,012,454 claim and called the rest gifts.",
    "about_he": "הרב יעקב שפריצר, הרב שמואל הבר, יוסף גולדמן ומענדל הרשקופ הקימו את קעמפ מחנה מנחם בתשנ״ה, ובתשנ״ו קנו לו קרקע בלאקוואקסן שבהרי הפוקונו. שפריצר שילם את חובות הקעמפ מכספו ותפס את השליטה בו, ובתשנ״ז החליטו שלושת האחרים שאסור לו לפעול עוד בשם הקעמפ. לפי חב״דפדיה, דין תורה לפני הרב מרלו פסק בכסלו תשנ״ח ששפריצר ינהל אותו, השותפים לא קיבלו את הפסק, והעניין עבר לבית משפט בניו יורק. שפריצר רשם לעצמו משכנתא של מיליון דולר על קרקע הקעמפ והגיש בשמו בקשה לפשיטת רגל בתשס״ב; בתשס״ג פסק בית המשפט בניו יורק לטובת שלושת האחרים, ושפריצר יצא מההנהלה. בפשיטת הרגל קנה לוי הבר, בנו של הרב הבר, תביעות של נושים לטובת התוכנית של ההנהלה, ובתי המשפט פסלו אותה כמניפולציה בהצבעה. התוכנית של שפריצר עצמו אושרה בתשס״ו והקרקע עברה לעמותה חדשה בראשותו; לפי חב״דפדיה פתח בה מחדש את חיילי המלך בתשס״ז. בתש״ע הכיר בית המשפט רק ב־76,000 דולר מתוך תביעה של 1,012,454 דולר שלו, ואת השאר ראה כמתנות."
+  },
+  {
+   "id": "gold-coast",
+   "title": "Nir Gurevitch and Moshe Serebryanski on the Gold Coast",
+   "title_he": "הרב ניר גורביץ׳ והרב משה סרבריאנסקי בגולד קוסט",
+   "kinds": [
+    "turf",
+    "title",
+    "beis-din",
+    "ouster"
+   ],
+   "where": [
+    {
+     "place": "Surfers Paradise, Gold Coast, Queensland",
+     "country": "AU",
+     "lat": -28.0027,
+     "lon": 153.43
+    }
+   ],
+   "start": "2011",
+   "end": null,
+   "sides": [
+    {
+     "who": [
+      "Rabbi Nir Gurevitch"
+     ],
+     "role": "Held there can't be two shluchim on the Gold Coast and took Serebryanski to the beis din in New York",
+     "with": []
+    },
+    {
+     "who": [
+      "Rabbi Moshe Serebryanski"
+     ],
+     "role": "Opened Chabad of the Gold Coast in 5763; his house is a mushroom today",
+     "with": [
+      "Rabbi Aaron Serebryanski"
+     ],
+     "against": [
+      0
+     ]
+    }
+   ],
+   "others": [
+    "Rabbi Joseph Gutnick, Rabbi Chaim Tzvi Groner and Rabbi Aaron Serebryanski in Melbourne: \"Both parties should work in harmony and not to duplicate activities and show open support to each other's activities\"",
+    "The Gold Coast Hebrew Congregation's board, which wanted Gurevitch as its rabbi only"
+   ],
+   "story": [
+    {
+     "when": "1993",
+     "what": "Nir Gurevitch goes on shlichus to Australia and becomes rabbi of the Gold Coast Hebrew Congregation in Surfers Paradise.",
+     "src": [
+      "cp-ng",
+      "ajn-2011"
+     ]
+    },
+    {
+     "when": "2003",
+     "what": "Moshe Serebryanski, Reb Arel Serebryanski's nephew, starts Chabad of the Gold Coast and Northern Rivers. Chabadpedia: the shul's members wanted Gurevitch to work for them full-time and not be Chabad's shliach.",
+     "src": [
+      "ajn-2011",
+      "cp-ng",
+      "fc-2011"
+     ]
+    },
+    {
+     "when": "2011-08-03",
+     "what": "The Fifth Chelek's account: Merkos's Shluchim Office has taken Reb Arel Serebryanski off as a shliach, and taken him and his nephew off the shluchim list, because Reb Arel won't go to a beis din and Moshe can't pay for one. Gurevitch holds a letter that he is a shliach, and is officially under Groner.",
+     "src": [
+      "fc-2011"
+     ]
+    },
+    {
+     "when": "2011-08-18",
+     "what": "Gurevitch: \"There can't be two shaliachs because Chabad headquarters [in New York] don't feel he is the right person that can represent them.\" Gutnick, Groner and Reb Arel put out a statement that both stay as shluchim and work in harmony. Gurevitch won't accept it and takes it to the beis din in New York.",
+     "src": [
+      "ajn-2011"
+     ]
+    },
+    {
+     "when": "2013-09-01",
+     "what": "Gurevitch's shul board doesn't renew him, the Sydney Beth Din bars it from hiring another rabbi, and the members vote 56 to 31 to keep him full-time, on condition he stops working at the Gold Coast Jewish Centre, the Chabad he started. Gurevitch: \"we are going to put Chabad on ice\".",
+     "src": [
+      "ajn-2013a",
+      "ajn-2013b"
+     ]
+    },
+    {
+     "when": "2026-10",
+     "what": "The DansDeals master list of unofficial Chabad houses has Moshe Serebryanski's Gold Coast house as a mushroom.",
+     "src": [
+      "dd"
+     ]
+    }
+   ],
+   "src": {
+    "ajn-2011": {
+     "title": "In-Fighting Plagues Gold Coast Shuls",
+     "by": "The Australian Jewish News (reprinted by CrownHeights.info)",
+     "date": "2011-08-18",
+     "url": "https://crownheights.info/chabad-news/37046/in-fighting-plagues-gold-coast-shuls/"
+    },
+    "fc-2011": {
+     "title": "And then there were two",
+     "by": "The Fifth Chelek (a Melbourne blog)",
+     "date": "2011-08-03",
+     "url": "https://fifthchelek.wordpress.com/2011/08/03/and-then-there-were-two/"
+    },
+    "cp-ng": {
+     "title": "ניר גורביץ",
+     "by": "Chabadpedia (copy of Dec 24, 2026)",
+     "date": "",
+     "url": ""
+    },
+    "ajn-2013a": {
+     "title": "High Holy Day services in doubt on Gold Coast",
+     "by": "Joshua Levi, The Australian Jewish News",
+     "date": "2013-08-12",
+     "url": "https://www.australianjewishnews.com/high-holy-day-services-in-doubt-on-gold-coast/"
+    },
+    "ajn-2013b": {
+     "title": "Board beaten in battle over rabbi",
+     "by": "Joshua Levi, The Australian Jewish News",
+     "date": "2013-09-01",
+     "url": "https://www.australianjewishnews.com/board-beaten-in-battle-over-rabbi/"
+    },
+    "dd": {
+     "title": "Master List Of Unofficial Chabad Houses",
+     "by": "DansDeals forum, topic 102660",
+     "date": "2026-10-07",
+     "url": ""
+    }
+   },
+   "confidence": "medium",
+   "open": "What the beis din in New York ruled wasn't found. That Merkos took the Serebryanskis off the list is only in The Fifth Chelek, a blog against the Melbourne heads; nothing official was found on it.",
+   "related": [],
+   "about": "Nir Gurevitch, whom the Rebbe sent to Australia, has been rabbi of the Gold Coast Hebrew Congregation in Surfers Paradise since 5753. In 5763 Moshe Serebryanski, Reb Arel Serebryanski's nephew, opened Chabad of the Gold Coast there. In 5771 Gurevitch said there can't be two shluchim and that New York doesn't want Serebryanski. Gutnick, Groner and Reb Arel put out a statement that both stay shluchim and work in harmony; Gurevitch wouldn't accept it and took it to the beis din in New York. By The Fifth Chelek's account, Merkos then took Reb Arel off as a shliach, for refusing the beis din, and took his nephew off the list with him. Today Gurevitch is the shliach on the Gold Coast and Moshe Serebryanski's house is a mushroom.",
+   "about_he": "הרב ניר גורביץ׳, שהרבי שלח לאוסטרליה, הוא רב קהילת גולד קוסט העברית בסרפרס פרדייז מאז תשנ״ג. בתשס״ג פתח שם הרב משה סרבריאנסקי, אחיינו של הרב אהרן (ארל) סרברנסקי, את חב״ד גולד קוסט. בתשע״א אמר גורביץ׳ שאי אפשר שיהיו שני שלוחים ושבניו יורק לא רוצים בסרבריאנסקי. הרב גוטניק, הרב גרונר ור׳ ארל הוציאו הודעה ששניהם יישארו שלוחים ויעבדו בהרמוניה; גורביץ׳ לא קיבל אותה ופנה לבית הדין בניו יורק. לפי הבלוג The Fifth Chelek, המרכז לעניני חינוך הוציא אז את ר׳ ארל מהשליחות, משום שסירב ללכת לבית דין, והוריד איתו גם את אחיינו מרשימת השלוחים. היום גורביץ׳ הוא השליח בגולד קוסט, והבית של משה סרבריאנסקי הוא פטרייה."
   }
  ],
  "people": [
@@ -4458,6 +4608,20 @@
    "centers": [
     "extra-us-marlboro-cjl-kanelsky"
    ]
+  },
+  {
+   "name": "Rabbi Nir Gurevitch",
+   "heads": [],
+   "centers": [
+    "118291"
+   ]
+  },
+  {
+   "name": "Rabbi Moshe Serebryanski",
+   "heads": [],
+   "centers": [
+    "extra-au-gold-coast-serebryanski"
+   ]
   }
  ],
  "names_he": {
@@ -4556,6 +4720,9 @@
   "Rabbi Shmuel Heber": "הרב שמואל הבר",
   "Yosef Goldman": "יוסף גולדמן",
   "Mendel Hershkop": "מענדל הרשקופ",
-  "Levi Heber": "לוי הבר"
+  "Levi Heber": "לוי הבר",
+  "Rabbi Nir Gurevitch": "הרב ניר גורביץ׳",
+  "Rabbi Moshe Serebryanski": "הרב משה סרבריאנסקי",
+  "Rabbi Aaron Serebryanski": "הרב אהרן סרברנסקי"
  }
 }
