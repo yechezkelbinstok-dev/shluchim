@@ -773,3 +773,6 @@ Counted on the last picture of Part 3 (dots / how many lie on top of each other)
      1745 dark: Mezhibuzh (biggest), Liozna, Vitebsk, Vilna, Lubavitch, Brody, Lemberg, Lissa, Brisk; the others light. 1798 dark: Liozna (biggest), Vitebsk, Nevel, Vilna, Peterburg, Lubavitch, Polotzk, Shklov, Horodok, Velizh, Dvinsk, Minsk, Grodno; light: Disna, Dokshitz, Rudnia, Yanovitch, Dubrovna, Orsha, Bialystok, Keidan, Birzh, Mitau.
      For the whole film: SIZE in town_years.py must be gone over by the year in this way (now it gives Dubrovna, Bychov and others the Chabad size from the start).
      Sent as Test_3_scenes_v7.mp4. No word on it yet. (Left for the whole film: Chicago, Detroit, Cleveland and Pittsburgh begin at frame 8100 of rr1930 in the plan, just before the test: there they must come in with the zoom or at the edge.)
+
+307. (Dec 28, on Test_3_scenes_v7.mp4.) "Seems fine, but just don't fuck it up this time."
+     = The test clip is good. The rest of Parts 1 and 2 is now done the same way (notes 295 to 306), one short stretch at a time from the start of Part 1; each stretch goes to the owner before the next. Warsaw in 1745: asked, not answered; it stays out.
