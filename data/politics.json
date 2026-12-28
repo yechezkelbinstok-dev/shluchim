@@ -1634,49 +1634,297 @@
      "lon": -73.942
     }
    ],
-   "start": "2013",
-   "end": "2019",
+   "start": "2009",
+   "end": "2022",
    "sides": [
     {
      "who": [
       "Rabbi Avrohom Osdoba"
      ],
-     "role": "Kept control of CHK",
-     "with": []
+     "role": "One of the two rabbonim of the Crown Heights beis din and head of CHK; told people not to vote in the elections of 5769, backed Rabbi Moshe Bogomilsky for the third seat, and held Braun's election void",
+     "with": [
+      "Yosef Katzman",
+      "Rabbi Moshe Bogomilsky"
+     ]
     },
     {
      "who": [
-      "Rabbi Yosef Braun",
-      "Rabbi Yaacov Schwei"
+      "Rabbi Yaacov Schwei",
+      "Rabbi Yosef Braun"
      ],
-     "role": "Braun was elected a dayan; their side wanted control of CHK and its money",
+     "role": "Schwei, the other rav of the beis din, and Braun, elected third rav in 5770; wanted CHK under the whole beis din",
      "with": [
-      "the Vaad Hakohol of the time"
+      "Eli Cohen",
+      "Zaki Tamir"
      ]
     }
    ],
    "story": [
     {
+     "when": "2009-05-14",
+     "what": "Osdoba writes that nobody should vote in the coming elections for the Vaad Hakohol and the gabbaim: in four years there had been three elections, for the Vaad, the gabbaim and the rabbonim, \"a certain Rav\" had disqualified several of those elected, and the beis din had split. Schwei puts his letter from the last elections out again.",
+     "src": [
+      "chi18376"
+     ]
+    },
+    {
+     "when": "2009-10-18",
+     "what": "The elections went ahead. Osdoba writes that those who ran them ignored the beis din's summons, that his side's going to court for a restraining order against them was with the beis din's consent, and that the new Vaad and its supporters committed mesira. With Schwei's signature on a shtar birurin for a zabla din torah, he puts the restraining order on hold.",
+     "src": [
+      "chi21842"
+     ]
+    },
+    {
+     "when": "2010-01-14",
+     "what": "The \"Schwei faction\" and the \"Osdoba faction\" are before the zabla, headed by Rabbi Avrohom Boruch Rosenberg of Monsey. Each says the other is keeping part of its case in court. The new Vaad had subpoenaed a local gemach and a business to look into the old Vaad's money, and people ran to take their money out of the gemach.",
+     "src": [
+      "chi23614"
+     ]
+    },
+    {
+     "when": "2010-04-13",
+     "what": "The zabla rules that both sides caused the machlokes. Osdoba and Schwei both stand, as equals. The elections of Rabbis Yitzchok Raitport, Shlomo Segal and Yitzchok Zirkind to the beis din are void. The Vaad and the gabbaim are to be elected again on 1 Tammuz, and a third rav on 26 Elul, and both sides must drop every court case.",
+     "src": [
+      "chi25647"
+     ]
+    },
+    {
+     "when": "2010-06-14",
+     "what": "Zaki Tamir, a 31-year-old lawyer, is the only candidate over half the vote for the Vaad Hakohol, with 1,105 votes; the chairman, Fishel Brownstein, has 1,016.",
+     "src": [
+      "coltamir"
+     ]
+    },
+    {
+     "when": "2010-09-05",
+     "what": "Rabbi Yosef Braun of Sydney is elected third rav with 994 votes. Osdoba's candidate, Rabbi Moshe Bogomilsky of the Vaad Rabbonei Lubavitch, has 896.",
+     "src": [
+      "colbraun"
+     ]
+    },
+    {
+     "when": "2011-01-03",
+     "what": "Rosenberg, signing alone, rules that Braun \"was elected by law\" and that the Vaad must sign his contract and hold a hachtara. He accepts as semicha an undated paper from Rabbi Gavriel Tzinner, who says it was only a recommendation.",
+     "src": [
+      "colruling",
+      "chi31289"
+     ]
+    },
+    {
+     "when": "2011-01-16",
+     "what": "Osdoba boycotts Braun's hachtara and calls on others to stay away: \"The whole thing is false.\" It is held in 770 that night.",
+     "src": [
+      "colboycott",
+      "colinaug"
+     ]
+    },
+    {
+     "when": "2011-02-02",
+     "what": "Three Brooklyn dayanim, headed by Rabbi Chaim Krauss of Beis Din Ohel Chaim, issue an ikul telling the Vaad not to employ Braun. In 5758 Krauss had signed a siruv against Rabbi Yehuda Kalman Marlow and Osdoba.",
+     "src": [
+      "colikul"
+     ]
+    },
+    {
+     "when": "2011-03-10",
+     "what": "At a welcome for Braun in the Vaad's offices, Menachem Shagalow, a supporter of Braun's, tears up Braun's semicha, which was evidence in the claim that it was forged. A week later Rosenberg leaves the case.",
+     "src": [
+      "chi33131",
+      "chi33191",
+      "colshafran"
+     ]
+    },
+    {
+     "when": "2011-04-17",
+     "what": "Elie Poltorak, voted off the Vaad in 5770, files in court for the Vaad to enter the zabla's ruling, asking for CHK with its trademarks and money. Yossi Hackner, the Vaad's man on CHK, says he didn't know about it.",
+     "src": [
+      "chi34016"
+     ]
+    },
+    {
+     "when": "2011-08-10",
+     "what": "Sam Chanin, who runs the Vaad, calls the three rabbonim to hand CHK, which Osdoba has headed for close to ten years, to the whole beis din, as Schwei and Braun demand. Osdoba doesn't come. Rabbi Menachem Mendel Shafran of the Bnei Brak beis din writes to Osdoba that Braun isn't fit to be a rav and asks whether the tearing of the semicha was staged.",
+     "src": [
+      "colchk",
+      "colshafran"
+     ]
+    },
+    {
+     "when": "2012-05-22",
+     "what": "Beis Din Ohel Chaim rules that Braun \"should be in siruv\" for not answering the summons of Osdoba and askanim over the claim that he forged the date on his semicha.",
+     "src": [
+      "chi44175"
+     ]
+    },
+    {
+     "when": "2012-07-05",
+     "what": "Judge Karen Rothenberg won't enforce the zabla's ruling and sends the fight over CHK back to the Rosenberg beis din, leaving Braun's election in limbo.",
+     "src": [
+      "chi45260"
+     ]
+    },
+    {
+     "when": "2013-05-01",
+     "what": "Osdoba, the beis din, CHK and four askanim sue Braun for fraud over his election and for defamation over his letter against CHK's kashrus, with Ohel Chaim's permission.",
+     "src": [
+      "chi383466"
+     ]
+    },
+    {
      "when": "2013-10",
-     "what": "Judge Karen Rothenberg upheld the ruling of a zabla beis din, where each side picks a dayan, on Braun's election, but left CHK with Osdoba. The claim that Braun's semicha was forged was left to the zabla.",
+     "what": "Judge Rothenberg upholds the zabla's rulings on Braun's election but sends control of CHK and the claim that his semicha was forged back to the zabla. CHK stays with Osdoba.",
      "src": [
       "chi405443"
      ]
     },
     {
      "when": "2019-07-19",
-     "what": "All three signed. Zaki Tamir, chairman of the Vaad Hakohol: \"the Beis Din of Crown Heights is one again\".",
+     "what": "All three sign a deal at the court, and the hechsherim are joined too. Zaki Tamir, chairman of the Vaad Hakohol: \"the Beis Din of Crown Heights is one again\".",
      "src": [
-      "collive-2019"
+      "collive-2019",
+      "chi673851"
+     ]
+    },
+    {
+     "when": "2022-07-14",
+     "what": "A letter signed by Osdoba and Braun removes Rabbi Shlomo Segal, who had been made a dayan under the deal, giving no reason.",
+     "src": [
+      "chi782588"
      ]
     }
    ],
    "src": {
-    "chi405443": {
-     "title": "Court affirms Zablo ruling, punts on control of CHK",
+    "chi18376": {
+     "title": "Rabbi Osdoba Clarifies his Position on the Elections, Rabbi Schwei Responds as Elections Draw Closer",
      "by": "CrownHeights.info",
-     "date": "2013-10",
+     "date": "2009-05-18",
+     "url": "https://crownheights.info/communal-matters/18376/rabbi-osdoba-clarifies-his-position-on-the-elections-rabbi-schwei-responds-as-elections-draw-closer/"
+    },
+    "chi21842": {
+     "title": "Rabbi Osdoba Releases Scathing New Letter",
+     "by": "CrownHeights.info",
+     "date": "2009-10-18",
+     "url": "https://crownheights.info/communal-matters/21842/rabbi-osdoba-releases-scathing-new-letter/"
+    },
+    "chi23614": {
+     "title": "”To TRO” or “Not to TRO” – Old Vaad vs. New Vaad",
+     "by": "CrownHeights.info",
+     "date": "2010-01-14",
+     "url": "https://crownheights.info/communal-matters/23614/to-tro-or-not-to-tro-old-vaad-vs-new-vaad/"
+    },
+    "chi25647": {
+     "title": "B”H: Psak Din Issued on Vaad Hakohol and Rabbonim Matters",
+     "by": "CrownHeights.info",
+     "date": "2010-04-13",
+     "url": "https://crownheights.info/communal-matters/25647/bh-psak-din-issued-on-vaad-hakohol-and-rabbonim-matters/"
+    },
+    "coltamir": {
+     "title": "Zaki Tamir Wins the Elections",
+     "by": "COLlive",
+     "date": "2010-06-14",
+     "url": "https://collive.com/zaki-tamir-wins-the-elections/"
+    },
+    "colbraun": {
+     "title": "Elected Rov: Rabbi Yossi Braun",
+     "by": "COLlive",
+     "date": "2010-09-05",
+     "url": "https://collive.com/elected-rov-rabbi-yossi-braun/"
+    },
+    "colruling": {
+     "title": "Ruling on Rabbi Braun’s Fate",
+     "by": "COLlive",
+     "date": "2011-01-03",
+     "url": "https://collive.com/ruling-on-rabbi-brauns-fate/"
+    },
+    "chi31289": {
+     "title": "Beis Din Rules on Rabbi Brauns Election",
+     "by": "CrownHeights.info",
+     "date": "2011-01-03",
+     "url": "https://crownheights.info/communal-matters/31289/beis-din-rules-on-rabbi-brauns-election/"
+    },
+    "colboycott": {
+     "title": "R’ Osdoba Boycotting ‘Hachtara’",
+     "by": "COLlive",
+     "date": "2011-01-14",
+     "url": "https://collive.com/r-osdoba-boycotting-hachtara/"
+    },
+    "colinaug": {
+     "title": "Rabbi Braun Officially Inaugurated",
+     "by": "COLlive",
+     "date": "2011-01-16",
+     "url": "https://collive.com/rabbi-braun-officially-inaugurated/"
+    },
+    "colikul": {
+     "title": "‘Ikul’ Issued Againt Rabbi Braun",
+     "by": "COLlive",
+     "date": "2011-02-02",
+     "url": "https://collive.com/ikul-issued-againt-rabbi-braun/"
+    },
+    "chi33131": {
+     "title": "Rosenberg: “Braun Not Necessarily A Legitimate Rov”",
+     "by": "CrownHeights.info",
+     "date": "2011-03-15",
+     "url": "https://crownheights.info/communal-matters/33131/rosenberg-braun-not-necessarily-a-legitimate-rov/"
+    },
+    "chi33191": {
+     "title": "Rosenberg Disengages from the Zablo Beis Din",
+     "by": "CrownHeights.info",
+     "date": "2011-03-17",
+     "url": "https://crownheights.info/communal-matters/33191/rosenberg-disengages-from-the-zablo-beis-din/"
+    },
+    "chi34016": {
+     "title": "We Are Heading Back to Court? — Vaad Sues for Kashrus",
+     "by": "CrownHeights.info",
+     "date": "2011-04-17",
+     "url": "https://crownheights.info/communal-matters/34016/we-are-heading-back-to-court-vaad-sues-for-kashrus/"
+    },
+    "colchk": {
+     "title": "CHK Stronghold is Challenged",
+     "by": "COLlive",
+     "date": "2011-08-10",
+     "url": "https://collive.com/chk-stronghold-is-challenged/"
+    },
+    "colshafran": {
+     "title": "Scathing Letter Against Rov",
+     "by": "COLlive",
+     "date": "2011-08-22",
+     "url": "https://collive.com/scathing-letter-against-rov/"
+    },
+    "chi44175": {
+     "title": "Psak Din Released: R. Braun “Should Be in Siruv”",
+     "by": "CrownHeights.info",
+     "date": "2012-05-22",
+     "url": "https://crownheights.info/crown-heights-news/44175/psak-din-released-r-braun-should-be-in-siruv/"
+    },
+    "chi45260": {
+     "title": "Court Ruling Leaves R. Braun in Limbo",
+     "by": "CrownHeights.info",
+     "date": "2012-07-06",
+     "url": "https://crownheights.info/crown-heights-news/45260/court-ruling-leaves-r-braun-in-limbo/"
+    },
+    "chi383466": {
+     "title": "R. Braun Sued for Fraud and Defamation After Refusing Multiple Beis Din Summonses",
+     "by": "CrownHeights.info",
+     "date": "2013-05-01",
+     "url": "https://crownheights.info/communal-matters/383466/r-braun-sued-for-fraud-and-defamation-after-refusing-multiple-beis-din-summonses/"
+    },
+    "chi405443": {
+     "title": "Court Affirms Zablo Ruling, Punts on Control of CHK",
+     "by": "CrownHeights.info",
+     "date": "2013-10-18",
      "url": "https://crownheights.info/chabad-news/405443/court-affirms-zablo-ruling-leaves-chk-with-r-osdoba/"
+    },
+    "chi673851": {
+     "title": "BREAKING: Beis Din of Crown Heights Reunites After Years Long Split",
+     "by": "CrownHeights.info",
+     "date": "2019-07-19",
+     "url": "https://crownheights.info/videos/673851/breaking-beis-din-of-crown-heights-reunites-after-years-long-split/"
+    },
+    "chi782588": {
+     "title": "BREAKING: Rabbi Shlomo Segal Removed From Crown Heights Beis Din",
+     "by": "CrownHeights.info",
+     "date": "2022-07-14",
+     "url": "https://crownheights.info/chabad-news/782588/breaking-rabbi-shlomo-segal-removed-from-crown-heights-beis-din/"
     },
     "collive-2019": {
      "title": "Crown Heights Beis Din is one again",
@@ -1687,10 +1935,17 @@
    },
    "confidence": "medium",
    "related": [
-    "will"
+    "will",
+    "simchas-beis"
    ],
-   "about": "When Yosef Braun was elected to the Crown Heights Beis Din, the beis din split. Braun and Rabbi Yaacov Schwei were on one side, and their side wanted control of CHK and its money. Rabbi Avrohom Osdoba was on the other side and kept CHK. A court upheld Braun's election but left CHK with Osdoba. In 5779 the three rabbonim signed an agreement, and it was one beis din again.",
-   "about_he": "כשהרב יוסף בראון נבחר לבית הדין של קראון הייטס, בית הדין התפלג. בראון והרב יעקב שוויי היו בצד אחד, והצד שלהם רצה שליטה על CHK ועל הכסף שלו. הרב אברהם אזדאבא היה בצד השני ונשאר עם CHK. בית משפט אישר את בחירת בראון אבל השאיר את CHK אצל אזדאבא. בתשע״ט חתמו שלושת הרבנים על הסכם, ובית הדין חזר להיות אחד."
+   "about": "The Crown Heights beis din split between its two rabbonim, Rabbi Avrohom Osdoba and Rabbi Yaacov Schwei, over elections. In 5769 Osdoba told people not to vote for a new Vaad Hakohol; it was elected anyway, his side went to court, and he accused the new Vaad of mesira. A zabla din torah under Rabbi Avrohom Boruch Rosenberg of Monsey ruled in 5770 that both rabbonim stand and ordered new elections. Zaki Tamir won the Vaad, and Rabbi Yosef Braun of Sydney beat Osdoba's candidate, Rabbi Moshe Bogomilsky, for the third seat. Osdoba boycotted Braun's hachtara in 770 and, with askanim, summoned him over a claim that he forged the date on his semicha. A Brooklyn beis din put an ikul on his job and later said he should be in siruv, and at a welcome for Braun one of his supporters tore the semicha up. Schwei and Braun demanded that Osdoba hand over CHK; he kept it and sued Braun for fraud and defamation. The courts upheld Braun's election and left CHK with Osdoba. In 5779 the three signed a deal at the court, and the beis din and its hechsherim were one again. In 5782 Osdoba and Braun removed Rabbi Shlomo Segal, who had joined the beis din under that deal, giving no reason.",
+   "about_he": "בית הדין של קראון הייטס התפלג בין שני רבניו, הרב אברהם אזדאבא והרב יעקב שוויי, על הבחירות. בתשס״ט כתב אזדאבא שאין להצביע בבחירות לוועד הקהל; ועד חדש נבחר בכל זאת, הצד שלו פנה לבית המשפט, והוא האשים את הוועד החדש במסירה. בית דין זבל״א בראשות הרב אברהם ברוך רוזנברג ממונסי פסק בתש״ע ששני הרבנים נשארים, וציווה על בחירות חדשות. זכי תמיר נבחר לוועד, והרב יוסף בראון מסידני ניצח את המועמד של אזדאבא, הרב משה בוגומילסקי, על המושב השלישי. אזדאבא החרים את הכתרת בראון ב־770, ועם עסקנים הזמין אותו לדין על הטענה שזייף את תאריך הסמיכה שלו. בית דין בברוקלין הוציא עיכוב על העסקתו ואחר כך כתב שראוי לכתוב עליו סירוב, ובקבלת פנים לבראון קרע אחד מתומכיו את הסמיכה. שוויי ובראון דרשו מאזדאבא למסור את ה־CHK; הוא החזיק בו ותבע את בראון על הונאה והוצאת דיבה. בתי המשפט אישרו את בחירת בראון והשאירו את ה־CHK אצל אזדאבא. בתשע״ט חתמו השלושה על הסכם בבית המשפט, ובית הדין וההכשרים שלו חזרו להיות אחד. בתשפ״ב הוציאו אזדאבא ובראון את הרב שלמה סגל, שהצטרף לבית הדין לפי אותו הסכם, בלי לתת סיבה.",
+   "others": [
+    "Rabbi Avrohom Boruch Rosenberg",
+    "Rabbi Chaim Krauss",
+    "Rabbi Shlomo Segal"
+   ],
+   "open": "Why Segal was removed in 5782 wasn't given."
   },
   {
    "id": "beis-din-ehk",
@@ -5482,6 +5737,162 @@
    ],
    "about": "Since 5755 Mendy Hendel's Eshel, part of his Chabad World Center to Greet Moshiach, had fed and housed the bochurim who come to 770 for Tishrei. For Tishrei 5771 several Israeli yeshivos asked the Vaad Talmidei Hatmimim to look after their bochurim instead, and Rabbi Yehuda Krinsky gave the Vaad a house on Union Street. In Tishrei 5772 mattresses were carried out of that dorm on camera, and a maggid shiur who isn't a mishichist and several bochurim were beaten; CrownHeights.info says most of the attackers worked for Eshel. For Tishrei 5773 the Vaad opened its own kitchens, after bochurim from yeshivos that aren't mishichist were turned away from Eshel's, and Rabbi Yitzchak Yehuda Yeroslavsky, the son of the man who founded Hachnosas Orchim, handed the guests to the Vaad's backers. That winter bochurim in 770 were told to sign against the Vaad to get a coat from Sholom Ber Drizin, Eshel's donor, until the yeshiva's hanhala made him drop it. Both still host the guests every Tishrei.",
    "about_he": "מתשנ״ה האכיל ושיכן אש״ל של הרב מענדי הנדל, חלק ממרכז חב״ד העולמי לקבלת פני משיח שלו, את הבחורים שבאים ל־770 לתשרי. לקראת תשרי תשע״א ביקשו כמה ישיבות בארץ הקודש מוועד תלמידי התמימים לדאוג לבחורים שלהן במקומו, והרב יהודה קרינסקי נתן לוועד בית ברחוב יוניון. בתשרי תשע״ב הוצאו מזרנים מאותה פנימייה מול המצלמות, ומגיד שיעור שאינו משיחיסט וכמה בחורים הוכו; לפי קראון הייטס אינפו רוב התוקפים עבדו באש״ל. לקראת תשרי תשע״ג פתח הוועד מטבחים משלו, אחרי שבחורים מישיבות שאינן משיחיסטיות לא הוכנסו למטבח של אש״ל, והרב יצחק יהודה ירוסלבסקי, בנו של מייסד הכנסת אורחים, מסר את האורחים לתומכי הוועד. באותו חורף נאמר לבחורים ב־770 לחתום נגד הוועד כדי לקבל מעיל משלום בער דרייזין, התורם של אש״ל, עד שהנהלת הישיבה הכריחה אותו לוותר על כך. שני הארגונים מארחים עד היום את האורחים בכל תשרי."
+  },
+  {
+   "id": "simchas-beis",
+   "title": "Yisroel Shemtov and the Simchas Beis Hashoeva on Kingston",
+   "title_he": "הרב ישראל שם טוב ושמחת בית השואבה בקינגסטון",
+   "kinds": [
+    "faction",
+    "violence",
+    "community"
+   ],
+   "where": [
+    {
+     "place": "Kingston Avenue between Crown and Montgomery Streets, Crown Heights",
+     "country": "US",
+     "lat": 40.6667,
+     "lon": -73.9423
+    }
+   ],
+   "start": "1981-10",
+   "end": "2010-09-21",
+   "sides": [
+    {
+     "who": [
+      "Rabbi Yisroel Shemtov"
+     ],
+     "role": "Started the Simchas Beis Hashoeva in the street and has run it and paid for it since",
+     "with": [
+      "Moshe Rubashkin",
+      "Zaki Tamir"
+     ]
+    },
+    {
+     "who": [
+      "Betzalel Kupchik"
+     ],
+     "role": "Shoved Shemtov off the stage, by CrownHeights.info's account",
+     "with": []
+    },
+    {
+     "who": [
+      "The new Vaad Hakohol"
+     ],
+     "role": "Elected in 5769 against Rabbi Osdoba's word; in 5770 told Shemtov he could only be the emcee",
+     "with": []
+    }
+   ],
+   "others": [
+    "Rabbi Avrohom Osdoba",
+    "Rabbi Yaacov Schwei"
+   ],
+   "story": [
+    {
+     "when": "1981-10",
+     "what": "After the Rebbe speaks about dancing in the streets, Shemtov starts the Simchas Beis Hashoeva, the first year on Montgomery Street in front of the Katzman home and from the next year on the corner of Kingston.",
+     "src": [
+      "chi2008"
+     ]
+    },
+    {
+     "when": "2000-10",
+     "what": "CrownHeights.info's account: Betzalel Kupchik shoves Shemtov off the stage and he breaks his arm. Shemtov goes on with his own Simchas Beis Hashoeva in front of 770.",
+     "src": [
+      "chi2008"
+     ]
+    },
+    {
+     "when": "2005-10",
+     "what": "Shemtov, who runs the one in front of 770, joins it with the one on Montgomery Street. Moshe Rubashkin of the Vaad Hakohol had worked out the terms: Shemtov runs it until 2 a.m. and Rubashkin from then until 6. In 5767 Shemtov thanks the Vaad for joining them and says it cost $31,000, of which the Vaad paid $10,000.",
+     "src": [
+      "chi2005",
+      "chi2006",
+      "chi2008"
+     ]
+    },
+    {
+     "when": "2008-10-23",
+     "what": "Bochurim from Tzfas climb the barriers and nail a Yechi sign to the front of the stage and guard it. While Avraham Fried is singing, someone cuts the speaker wires and then the power; asked why, he answers, \"because he is not singing Yechi.\" The police tell Shemtov they can't get involved in \"inter-community politics\".",
+     "src": [
+      "chi2008"
+     ]
+    },
+    {
+     "when": "2009-09-21",
+     "what": "The new Vaad tells Shemtov he will have no say in the program and may only emcee, and that if he interferes he will be walked off. Osdoba sends him to Schwei, and Schwei says he can't step in because the new Vaad decided unanimously. Shemtov: \"they didn't care not for what the Rebbe said and not for the work I put into starting this\".",
+     "src": [
+      "chi2009"
+     ]
+    },
+    {
+     "when": "2010-09-21",
+     "what": "Under Zaki Tamir's Vaad Shemtov runs it again. Tamir: \"He really saved us.\"",
+     "src": [
+      "chi2010"
+     ]
+    },
+    {
+     "when": "2021-09-19",
+     "what": "COLlive still calls Shemtov the longtime organizer, who has been running and paying for it for nearly 40 years.",
+     "src": [
+      "col2018",
+      "col2021"
+     ]
+    }
+   ],
+   "src": {
+    "chi2005": {
+     "title": "Simchas Beis Hashoeva United Once More",
+     "by": "CrownHeights.info",
+     "date": "2005-10-06",
+     "url": "https://crownheights.info/general/702/simchas-beis-hashoeva-united-once-more/"
+    },
+    "chi2006": {
+     "title": "A Letter From R. Yisroel Shemtov:",
+     "by": "CrownHeights.info",
+     "date": "2006-11-01",
+     "url": "https://crownheights.info/psa/3560/a-letter-from-r-yisroel-shemtov/"
+    },
+    "chi2008": {
+     "title": "2 Nights of Simchas Beis Hashuaiva Marred by Fanatics and Violence",
+     "by": "CrownHeights.info",
+     "date": "2008-10-23",
+     "url": "https://crownheights.info/communal-matters/13879/2-nights-of-simchas-beis-hashuaiva-marred-by-fanatics-and-violence/"
+    },
+    "chi2009": {
+     "title": "Shemtov Ousted – Yet Again – from Running Simchas Beis",
+     "by": "CrownHeights.info",
+     "date": "2009-09-21",
+     "url": "https://crownheights.info/communal-matters/21196/shemtov-ousted-yet-again-from-running-simchas-beis/"
+    },
+    "chi2010": {
+     "title": "Reb Yisroel Returns to Simchas Beis Heshueva!",
+     "by": "CrownHeights.info",
+     "date": "2010-09-21",
+     "url": "https://crownheights.info/crown-heights-news/28974/reb-yisroel-returns-to-simchas-beis-heshueva/"
+    },
+    "col2018": {
+     "title": "Thousands Dance Through Night",
+     "by": "COLlive",
+     "date": "2018-09-26",
+     "url": "https://collive.com/thousands-dance-through-night/"
+    },
+    "col2021": {
+     "title": "Simchas Beis Hashoeva Goes Mega This Year",
+     "by": "COLlive",
+     "date": "2021-09-19",
+     "url": "https://collive.com/simchas-beis-hashoeva-goes-mega-this-year/"
+    }
+   },
+   "confidence": "low",
+   "open": "All but Shemtov's running the event rests on CrownHeights.info alone.",
+   "related": [
+    "ch-beis-din",
+    "eshel"
+   ],
+   "about": "Rabbi Yisroel Shemtov has run the Simchas Beis Hashoeva in the street in Crown Heights since the Rebbe spoke about dancing in the streets in 5742, first on Montgomery Street and then on the corner of Kingston. Around 5761, CrownHeights.info says, Betzalel Kupchik shoved him off the stage and broke his arm, and Shemtov held his own in front of 770 until Moshe Rubashkin of the Vaad Hakohol got the two joined: Shemtov ran it until 2 a.m. and Rubashkin until 6. In 5769 bochurim from Tzfas nailed a Yechi sign to the front of the stage, and someone cut the speaker wires while Avraham Fried was singing, \"because he is not singing Yechi.\" In 5770 the new Vaad Hakohol told Shemtov he could only be the emcee, or he would be walked off; Rabbi Osdoba sent him to Rabbi Schwei, and Schwei said he couldn't overrule the Vaad. The next year, under Zaki Tamir's Vaad, Shemtov was running it again.",
+   "about_he": "הרב ישראל שם טוב מארגן את שמחת בית השואבה ברחוב בקראון הייטס מאז שהרבי דיבר על ריקודים ברחובות בתשמ״ב, בתחילה ברחוב מונטגומרי ואחר כך בפינת קינגסטון. בסביבות תשס״א, לפי קראון הייטס אינפו, דחף אותו בצלאל קופצ׳יק מהבמה ושבר את ידו, ושם טוב ערך שמחה משלו מול 770, עד שמשה רובשקין מוועד הקהל איחד את השתיים: שם טוב ניהל עד שתיים בלילה ורובשקין עד שש. בתשס״ט מסמרו בחורים מצפת שלט ״יחי״ לחזית הבמה, ומישהו חתך את חוטי הרמקולים בזמן שאברהם פריד שר, ״כי הוא לא שר יחי״. בתש״ע אמר הוועד החדש לשם טוב שיהיה רק המנחה, ושאם יתערב ילוו אותו החוצה; הרב אזדאבא שלח אותו לרב שוויי, ושוויי אמר שאינו יכול לשנות את החלטת הוועד. בשנה שאחריה, תחת הוועד של זכי תמיר, חזר שם טוב לנהל אותה."
   }
  ],
  "people": [
@@ -6028,6 +6439,17 @@
   "Rabbi Tzvi Altein": "הרב צבי אלטיין",
   "Rabbi Schneur Reinitz": "הרב שניאור ריניץ",
   "Avremel Lokshin": "אברהמל לוקשין",
-  "Rabbi Yoel Kahn": "הרב יואל כהן"
+  "Rabbi Yoel Kahn": "הרב יואל כהן",
+  "Zaki Tamir": "זכי תמיר",
+  "Rabbi Moshe Bogomilsky": "הרב משה בוגומילסקי",
+  "Rabbi Avrohom Boruch Rosenberg": "הרב אברהם ברוך רוזנברג",
+  "Rabbi Chaim Krauss": "הרב חיים קרויס",
+  "Rabbi Shlomo Segal": "הרב שלמה סגל",
+  "Eli Cohen": "אלי כהן",
+  "Yosef Katzman": "יוסף כצמן",
+  "Rabbi Yisroel Shemtov": "הרב ישראל שם טוב",
+  "Moshe Rubashkin": "משה רובשקין",
+  "Betzalel Kupchik": "בצלאל קופצ׳יק",
+  "The new Vaad Hakohol": "ועד הקהל החדש"
  }
 }
