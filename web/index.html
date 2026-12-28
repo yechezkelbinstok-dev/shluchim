@@ -645,7 +645,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
 .legend-sub { display: inline-block; width: 15px; border-top: 2px solid currentColor; opacity: 0.5; vertical-align: middle; } /* the sub-shetachim's line: a darker shade of the shetach's own colour */
 #sub3-row { margin-inline-start: 22px; }
 #sub3-row.off { opacity: 0.45; }
-.legend-sub3 { display: inline-block; width: 15px; border-top: 2.5px dotted currentColor; opacity: 0.55; vertical-align: middle; } /* a local area's line, inside a sub-shetach: dotted */
+.legend-sub3 { display: inline-block; width: 15px; border-top: 1px solid currentColor; opacity: 0.4; vertical-align: middle; } /* a local area's line: thinner and lighter than a sub-shetach's */
 .legend-states { display: inline-block; width: 15px; border-top: 1.5px dashed hsl(0, 0%, 52%); vertical-align: middle; } /* a state line */
 :root[data-theme="dark"] #card .kicker-mushroom { color: #f2857a; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #card .kicker-mushroom { color: #f2857a; } }
@@ -2795,7 +2795,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     for (const s of subsShown()) {
       const g = subShape(S, s);
       if (!g) continue;
-      // (a local area, inside a sub-shetach: no shade of its own over the region's, a dotted line, a smaller name)
+      // (a local area, inside a sub-shetach: no shade of its own over the region's, a thinner, lighter line, a smaller name)
       const lv = isLocal(s) ? { lvl3: 1 } : {};
       out.push(feature(g, { id: s.id, ...lv }));
       const line = subLine(S, s, false, true);
@@ -3296,7 +3296,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     // so they still end at the real coast)
     const subAt = physicalOK && !flat ? (map.getStyle().layers.find((l) => /^bridge_/.test(l.id)) || {}).id || over : under;
     add({ id: 'sub-line', type: 'line', source: 'sub', filter: ['all', ['==', ['geometry-type'], 'LineString'], ['!', ['has', 'lvl3']]], layout: { 'line-join': 'round', 'line-cap': 'round' } }, subAt);
-    // (a local area's line, inside its sub-shetach: dotted, so it reads as a part of that region, not a region beside it)
+    // (a local area's line: thinner and lighter, so it reads as a part of its region, not a region beside it)
     add({ id: 'sub-line3', type: 'line', source: 'sub', filter: ['all', ['==', ['geometry-type'], 'LineString'], ['has', 'lvl3']], layout: { 'line-join': 'round', 'line-cap': 'round' } }, subAt);
     if (physicalOK && !flat) {
       const w = map.getStyle().layers.find((l) => l.id === 'water' && l.type === 'fill');
@@ -3847,9 +3847,10 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
       paint(id('sub-fill'), 'fill-color', pal.ink);
       paint(id('sub-fill'), 'fill-opacity', ['case', ['has', 'lvl3'], 0, 0.07]);
       paint(id('sub-line3'), 'line-color', pal.ink);
-      paint(id('sub-line3'), 'line-opacity', 0.5);
-      paint(id('sub-line3'), 'line-width', ['interpolate', ['linear'], ['zoom'], 3, 1.3, 8, 2, 12, 2.6]);
-      paint(id('sub-line3'), 'line-dasharray', [0, 2]);
+      // (a thin solid line, lighter than a sub-shetach's; not dotted: owner, Dec 28: "I don't like how you did dotted lines
+      // ... ugly as fuck")
+      paint(id('sub-line3'), 'line-opacity', 0.32);
+      paint(id('sub-line3'), 'line-width', ['interpolate', ['linear'], ['zoom'], 3, 0.6, 8, 1, 12, 1.5]);
       // (the line and the names in the map's ink, see-through: on any shetach's colour, a darker shade of it)
       paint(id('sub-line'), 'line-color', pal.ink);
       paint(id('sub-line'), 'line-opacity', 0.42);
@@ -4422,7 +4423,17 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
   // only (not under the shetach's head), as a mushroom's
   const formerKick = (c) => `<p class="cc-kick former">${icon('kick')}${HE ? 'סולק ממרכז' : 'Kicked off Merkos'}${c.networkFlagship && networks().has(c.network) ? `, ${HE ? 'המוסד המרכזי של הרשת' : 'network flagship'}` : ''}</p>`;
   // why it was kicked off (or is a mushroom), where we know: a fold, closed to start
-  const whyFold = (c) => (c.why && (c.formerly || c.mushroom) ? `<details class="cc-why${c.formerly ? '' : ' mush'}"><summary>${c.formerly ? (HE ? 'למה סולק?' : 'Why kicked off?') : (HE ? 'למה פטרייה?' : 'Why a mushroom?')}</summary><p class="cc-wtext">${esc(HE && c.whyHe ? c.whyHe : c.why)}</p></details>` : '');
+  // (a mushroom's too is "Why kicked off?": owner, Dec 28: "not why a mushroom. Do. Why kicked off.")
+  // (a kicked-off or mushroom house's fight is the answer to "Why kicked off?", under that fold, not
+  // a Politics button: owner, Dec 28: "on the actual center where the person was ... mushroomized ... maybe it should
+  // be more akin to why they were kicked off or something and framed like that")
+  const whyFold = (c) => {
+    if (!c.formerly && !c.mushroom) return '';
+    const pol = polList('centers', [c.id]);
+    if (!c.why && !pol) return '';
+    return `<details class="cc-why${c.formerly ? '' : ' mush'}"><summary>${HE ? 'למה סולק?' : 'Why kicked off?'}</summary>${
+      c.why ? `<p class="cc-wtext">${esc(HE && c.whyHe ? c.whyHe : c.why)}</p>` : ''}${pol ? `<div class="pol-list">${pol.html}</div>` : ''}</details>`;
+  };
   const mushKick = (c) => `<p class="cc-kick mush">${icon('mush')}${tr('Mushroom')}${c.networkFlagship && networks().has(c.network) ? `, ${HE ? 'המוסד המרכזי של הרשת' : 'network flagship'}` : ''}</p>`;
   // (edit mode: a quiet "Edit" line at the foot of each listing)
   const PENCIL = '<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13l.6-2.7L10.8 3.1a1.2 1.2 0 0 1 1.7 0l.4.4a1.2 1.2 0 0 1 0 1.7L5.7 12.4z M9.6 4.3l2.1 2.1"/></svg>';
@@ -4438,7 +4449,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
       const c = d.centers[0];
       return `${ccHead({ cls: c.formerly ? 'former' : c.mushroom ? 'mush' : '', t, mini, kick: c.formerly ? formerKick(c) : c.mushroom ? mushKick(c) : flag ? `<p class="cc-kick flag">${icon('star')}${capKicker(cap1)}</p>` : '', crumb: flag ? '' : crumb,
         title: esc(c.name), sub: esc([c.type, c.city].filter(Boolean).join(', ')), act: pageChip(c) })}
-        <div class="cc-body">${(c.mushroom || c.formerly) && c.network ? netBox(c) : ''}${memorialHTML(c)}${peopleBlock(c.personnel, c.formerly ? 'var(--former-av)' : c.mushroom ? 'var(--mush-av)' : t, c.mushroom || c.formerly ? '' : photoIf(s, c.personnel))}${flag ? ctxRow(s, shetachLine(d.piece, true)) : ''}${whyFold(c)}${polBlock('centers', [c.id])}${editBtn(c)}</div>`;
+        <div class="cc-body">${(c.mushroom || c.formerly) && c.network ? netBox(c) : ''}${memorialHTML(c)}${peopleBlock(c.personnel, c.formerly ? 'var(--former-av)' : c.mushroom ? 'var(--mush-av)' : t, c.mushroom || c.formerly ? '' : photoIf(s, c.personnel))}${flag ? ctxRow(s, shetachLine(d.piece, true)) : ''}${whyFold(c)}${c.mushroom || c.formerly ? '' : polBlock('centers', [c.id])}${editBtn(c)}</div>`;
     }
     const rows = d.centers.map((c) => {
       const cap = capitalOfCenter.get(c.id);
@@ -4749,16 +4760,19 @@ const nameCity = (name, city) => `${esc(name)}${city && !flatName(name).includes
     }).filter(Boolean).sort((a, b) => (parseInt(a.t.start, 10) || 9999) - (parseInt(b.t.start, 10) || 9999));
   }
   // (a former head's politics go under his own line on the card, "former" in data/politics.json; the rest under the head's)
-  function polBlock(key, ids, keep = (p) => !p.former, own = false) {
-    if (!POL) return '';
+  function polList(key, ids, keep = (p) => !p.former, own = false) {
+    if (!POL) return null;
     const who = POL.people.filter((p) => keep(p) && (p[key] || []).some((x) => ids.includes(x))).map((p) => ({ p, rows: polFights(p) })).filter((x) => x.rows.length);
     const n = who.reduce((a, x) => a + x.rows.length, 0);
-    if (!n) return '';
+    if (!n) return null;
     const row = ({ t, vs }) => `<div class="pol-e"><div class="pol-top"><b>${vs.map(polName).map(esc).join(', ')}</b><span class="pol-y">${esc(polYears(t))}</span></div>${
       `<p class="pol-a">${esc(HE ? t.about_he || t.about || '' : t.about || '')}</p>`}${
       `<a class="pol-go" href="politics.html#${esc(t.id)}" target="_blank" rel="noopener">${HE ? 'לסיפור המלא' : 'The whole story'}</a>`}</div>`;
-    return `<details class="cc-pol"><summary>${HE ? 'פוליטיקה' : 'Politics'}<span class="n">${n}</span></summary><div class="pol-list">${
-      who.map((x) => `${who.length > 1 || (x.p.label && !own) ? `<p class="pol-who">${esc(x.p.label ? (HE ? x.p.label_he || x.p.label : x.p.label).replace(/^(Rabbi|הרב) /, '') : polName(x.p.name))}</p>` : ''}${x.rows.map(row).join('')}`).join('')}</div></details>`;
+    return { n, html: who.map((x) => `${who.length > 1 || (x.p.label && !own) ? `<p class="pol-who">${esc(x.p.label ? (HE ? x.p.label_he || x.p.label : x.p.label).replace(/^(Rabbi|הרב) /, '') : polName(x.p.name))}</p>` : ''}${x.rows.map(row).join('')}`).join('') };
+  }
+  function polBlock(key, ids, keep, own) {
+    const l = polList(key, ids, keep, own);
+    return l ? `<details class="cc-pol"><summary>${HE ? 'פוליטיקה' : 'Politics'}<span class="n">${l.n}</span></summary><div class="pol-list">${l.html}</div></details>` : '';
   }
   // "Former head shliach: Moshe Herson, 5725–5785" under the head (years as on the politics lines: Hebrew unless switched
   // off), oldest first where there were more (Morocco); his politics under him
