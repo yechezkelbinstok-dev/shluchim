@@ -6185,6 +6185,145 @@
    ],
    "about": "Agudas Chassidei Chabad in Eretz Hakodesh is the body the Frierdiker Rebbe set up over Chabad in Eretz Yisroel, and it owns 770 in Kfar Chabad. In 5764, days after its chairman, Rabbi Shlomo Meidanchik, passed away, five members of Beis Din Rabbonei Chabad named Yosef Yitzchak Aharonov, the head of Tzach, chairman and added six of his people; Rabbis Yochanan Gurary and Yosef Hecht wrote that it was void. Aguch members led by Rabbi Moshe Ashkenazi took it to court, and in 5773 arbitrators ruled that the six weren't members. A compromise the beis din signed that year was never carried out. In 5776, the day before Aharonov went to prison over his handling of Tzach's money, a meeting added four more members, three of them Tzach workers, and Aguch, seven million shekels in debt, ended up in liquidation. When the court set up a committee in 5783 to pick new members, Rabbi Yitzchak Yehuda Yeroslavsky forbade anyone to work with it, saying only Beis Din Rabbonei Chabad picks Aguch's members, while Havlin, Gurary and Hecht wanted the court's compromise. In Kislev 5787 the Lod court named fifteen members, mishichistim and others among them.",
    "about_he": "אגודת חסידי חב״ד בארץ הקודש היא הגוף שהקים אדמו״ר הריי״צ על חב״ד בארץ, ובבעלותה 770 בכפר חב״ד. בתשס״ד, ימים אחרי פטירת היו״ר הרב שלמה מיידנצ׳יק, מינו חמישה מחברי בית דין רבני חב״ד את יוסף יצחק אהרונוב, יו״ר צא״ח, ליו״ר, והוסיפו שישה מאנשיו; הרב יוחנן גוראריה והרב יוסף העכט כתבו שאין לכך תוקף. חברי אגו״ח בראשות הרב משה אשכנזי פנו לבית המשפט, ובתשע״ג קבעו הבוררים שהשישה אינם חברים. פשרה שבית הדין חתם עליה באותה שנה לא יושמה. בתשע״ו, יום לפני שאהרונוב נכנס לכלא בגלל ניהול כספי צא״ח, הוסיפה אסיפה ארבעה חברים, שלושה מהם עובדי צא״ח, ואגו״ח, עם חובות של שבעה מיליון שקל, נכנסה להליך פירוק. כשבית המשפט הקים בתשפ״ג ועדה לבחירת חברים חדשים, אסר הרב יצחק יהודה ירוסלבסקי לשתף איתה פעולה, ואמר שרק בית דין רבני חב״ד בוחר את חברי אגו״ח, ואילו הרבנים הבלין, גוראריה והעכט רצו בפשרה של בית המשפט. בכסלו תשפ״ז מינה בית המשפט בלוד חמישה עשר חברים, משיחיסטים ושאינם ביניהם."
+  },
+  {
+   "id": "nj-carlebach",
+   "title": "Moshe Herson against Yosef Carlebach and his shluchim in central New Jersey",
+   "title_he": "הרב משה הערסאן נגד הרב יוסף קרליבך ושלוחיו במרכז ניו ג׳רזי",
+   "kinds": [
+    "head-v-shliach",
+    "turf",
+    "beis-din",
+    "faction"
+   ],
+   "where": [
+    {
+     "place": "New Brunswick, New Jersey",
+     "country": "US",
+     "lat": 40.50434,
+     "lon": -74.45315
+    },
+    {
+     "place": "Monroe Township, New Jersey",
+     "country": "US",
+     "lat": 40.3193,
+     "lon": -74.47151
+    }
+   ],
+   "start": "1978",
+   "end": null,
+   "sides": [
+    {
+     "who": [
+      "Rabbi Moshe Herson",
+      "Rabbi Eliezer Zaklikovsky"
+     ],
+     "role": "New Jersey's head shliach and his shliach in Monroe; held that Carlebach and his shluchim aren't Merkos's",
+     "with": [
+      "Rabbi Dovid Dubov",
+      "Rabbi Yehuda Krinsky"
+     ]
+    },
+    {
+     "who": [
+      "Rabbi Yosef Carlebach",
+      "Rabbi Yehuda Spritzer"
+     ],
+     "role": "Rutgers Chabad and the houses under it; Carlebach put Spritzer in Monroe",
+     "with": []
+    }
+   ],
+   "others": [
+    "The beis din of the Central Committee of Chabad-Lubavitch Rabbis, which ordered Spritzer out of Monroe",
+    "Rabbi Levi Yitzchok Schapiro and Rabbi Avrohom Osdoba of the Crown Heights Beis Din"
+   ],
+   "story": [
+    {
+     "when": "1978",
+     "what": "Herson makes Yosef Carlebach the shliach at Rutgers, with the Rebbe's blessing. Carlebach builds Chabad House at Rutgers in New Brunswick and puts shluchim of his own in the towns around it.",
+     "src": [
+      "njjn-2004-02",
+      "njjn-2019"
+     ]
+    },
+    {
+     "when": "2003-11-02",
+     "what": "The beis din of the Central Committee of Chabad-Lubavitch Rabbis writes that Eliezer Zaklikovsky, under Dovid Dubov of Mercer County and Herson, is Monroe Township's shliach, and that Carlebach's man Yehuda Spritzer \"has settled in the same town, purporting to represent Chabad-Lubavitch without authorization\". Spritzer was summoned three times and ordered to halt all activity in Monroe until a din Torah; he didn't come. Until he does, it says, no one connected to the Rebbe's institutions may work with him. Zaklikovsky offered zabla.",
+     "src": [
+      "njjn-2004-01",
+      "njjn-2004-02"
+     ]
+    },
+    {
+     "when": "2004-01-23",
+     "what": "The beis din's letter runs as a full-page ad in The Jewish State, the Middlesex County weekly.",
+     "src": [
+      "njjn-2004-01"
+     ]
+    },
+    {
+     "when": "2004-01-29",
+     "what": "People who spoke off the record tie the fight to the mishichistim and antis: Beis Moshiach is said to be handed out at Carlebach's Chabad House and Yechi said at its minyanim, and his website lists the Rebbe first in its directory without saying he passed away.",
+     "src": [
+      "njjn-2004-01"
+     ]
+    },
+    {
+     "when": "2004-02-13",
+     "what": "Both sides take out full-page ads in The Jewish State. Carlebach's prints a letter from Rabbi Levi Yitzchok Schapiro, secretary of the Crown Heights Beis Din, that he is the Rebbe's shliach for New Brunswick and Middlesex and Monmouth Counties. Herson's Rabbinical College of America prints an older letter from the same beis din that only Merkos appoints shluchim, and a list of every authorized Chabad house in New Jersey without Carlebach or any of his shluchim: \"The authority in New Jersey representing the Merkos L’Inyonei Chinuch/Lubavitch World Headquarters is the Rabbinical College of America in Morristown.\" The paper then refuses any more ads on it.",
+     "src": [
+      "njjn-2004-02"
+     ]
+    },
+    {
+     "when": "2004-02-16",
+     "what": "Rabbi Avrohom Osdoba of the Crown Heights Beis Din says Schapiro's letter has his consent but \"has made a bad impression\": it was only meant to say Carlebach is a shliach doing his job, not to settle the fight, which \"has to go to a rabbinical court\". Morton Barr, a backer of Herson's side from East Brunswick, points out that Schapiro's grandson is Carlebach's son-in-law.",
+     "src": [
+      "njjn-2004-02"
+     ]
+    },
+    {
+     "when": "2004-02",
+     "what": "Krinsky says of Carlebach: \"He’s a lone operator. It’s unfortunate. He’s not part of the team.\" He calls the ad \"deceptive\". Barr says Carlebach \"leads a rebellion of five or six rabbis in New Jersey\", and a source who spoke on background says Carlebach has refused again and again to take it to a beis din.",
+     "src": [
+      "njjn-2004-02"
+     ]
+    },
+    {
+     "when": "2019-03-27",
+     "what": "Carlebach's Rutgers Chabad is the hub of ten houses in central Jersey, none of them with the dozens of Chabad houses under Morristown.",
+     "src": [
+      "njjn-2019"
+     ]
+    }
+   ],
+   "src": {
+    "njjn-2004-01": {
+     "title": "Territorial dispute roils Chabad houses in Middlesex County",
+     "by": "Marilyn Silverstein, New Jersey Jewish News (Jewish Historical Society of New Jersey archive)",
+     "date": "2004-01-29",
+     "url": "https://www.jhsnj-archives.org/?a=d&d=njjn20040129-01.1.13"
+    },
+    "njjn-2004-02": {
+     "title": "Chabad dispute continues to unfold in full-page ads",
+     "by": "Marilyn Silverstein, New Jersey Jewish News (Jewish Historical Society of New Jersey archive)",
+     "date": "2004-02-19",
+     "url": "https://www.jhsnj-archives.org/?a=d&d=njjn20040219-01.1.1"
+    },
+    "njjn-2019": {
+     "title": "Rutgers Chabad celebrates 40 years as on-campus ‘oasis’",
+     "by": "Debra Rubin, New Jersey Jewish News",
+     "date": "2019-03-27",
+     "url": "https://njjewishndev.timesofisrael.com/rutgers-chabad-celebrates-40-years-as-on-campus-oasis/"
+    }
+   },
+   "confidence": "medium",
+   "open": "When and why Merkos kicked Carlebach off isn't in the reports: the 5764 stories say only that the split had gone on a long time, and Herson and Carlebach both refused to talk. Nothing later was found on how Monroe ended; both houses are still there.",
+   "related": [
+    "marlboro"
+   ],
+   "about": "Moshe Herson made Yosef Carlebach the shliach at Rutgers in 5738, and Carlebach built Rutgers Chabad into the center of a network of his own houses in central Jersey. Merkos kicked him off, and by 5764 the two sides were fighting over Monroe Township: the beis din of the Central Committee of Chabad-Lubavitch Rabbis ordered Carlebach's man there, Yehuda Spritzer, to stop all activity because Eliezer Zaklikovsky was Monroe's shliach, and Spritzer never came. Then both sides ran full-page ads. Carlebach's printed a letter from the Crown Heights Beis Din's secretary, whose grandson is Carlebach's son-in-law, naming him the Rebbe's shliach for Middlesex and Monmouth; Osdoba of that beis din said the letter made a bad impression and wasn't meant to settle anything. Herson's Rabbinical College of America printed every authorized Chabad house in New Jersey without Carlebach or his shluchim, and Krinsky called him \"a lone operator\". In 5779 Carlebach's ten houses were still apart from the dozens under Morristown.",
+   "about_he": "הרב משה הערסאן מינה את הרב יוסף קרליבך לשליח באוניברסיטת ראטגרס בתשל״ח, וקרליבך הפך את בית חב״ד בראטגרס למרכז של רשת בתים משלו במרכז ניו ג׳רזי. המרכז לעניני חינוך הוציא אותו מהשליחות, ובתשס״ד נאבקו שני הצדדים על מונרו: בית הדין של הוועד המרכזי של רבני חב״ד ציווה על איש של קרליבך שם, הרב יהודה שפריצר, להפסיק כל פעילות, כי הרב אליעזר זקליקובסקי הוא השליח במונרו, ושפריצר לא הופיע. אחר כך פרסמו שני הצדדים מודעות של עמוד שלם. במודעה של קרליבך הודפס מכתב ממזכיר בית הדין של קראון הייטס, שנכדו הוא חתנו של קרליבך, שקרליבך הוא שליח הרבי במידלסקס ובמונמות׳; הרב אזדאבא מאותו בית דין אמר שהמכתב עשה רושם רע ולא נועד להכריע. ישיבת מוריסטאון של הערסאן פרסמה את כל בתי חב״ד המוסמכים בניו ג׳רזי בלי קרליבך ושלוחיו, והרב קרינסקי אמר שהוא פועל לבדו ואינו חלק מהצוות. בתשע״ט עדיין לא היו עשרת הבתים של קרליבך עם עשרות הבתים שתחת מוריסטאון."
   }
  ],
  "people": [
@@ -6539,6 +6678,27 @@
    "centers": [
     "118470"
    ]
+  },
+  {
+   "name": "Rabbi Yosef Carlebach",
+   "heads": [],
+   "centers": [
+    "extra-us-new-brunswick-rutgers"
+   ]
+  },
+  {
+   "name": "Rabbi Yehuda Spritzer",
+   "heads": [],
+   "centers": [
+    "extra-us-monroe-nj-spritzer"
+   ]
+  },
+  {
+   "name": "Rabbi Eliezer Zaklikovsky",
+   "heads": [],
+   "centers": [
+    "118587"
+   ]
   }
  ],
  "names_he": {
@@ -6749,6 +6909,11 @@
   "Rabbi Moshe Ashkenazi": "הרב משה אשכנזי",
   "Rabbi Shlomo Meidanchik": "הרב שלמה מיידנצ׳יק",
   "Ariel Lemberg": "אריאל למברג",
-  "Danny Friedman": "דני פרידמן"
+  "Danny Friedman": "דני פרידמן",
+  "Rabbi Yosef Carlebach": "הרב יוסף קרליבך",
+  "Rabbi Yehuda Spritzer": "הרב יהודה שפריצר",
+  "Rabbi Eliezer Zaklikovsky": "הרב אליעזר זקליקובסקי",
+  "Rabbi Dovid Dubov": "הרב דוד דובוב",
+  "Rabbi Levi Yitzchok Schapiro": "הרב לוי יצחק שפירא"
  }
 }
