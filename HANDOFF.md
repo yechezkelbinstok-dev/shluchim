@@ -6639,3 +6639,18 @@ only what both sides agree on, and a story line that rests on them says whose te
   overall thing ... It's one thing if you're talking about a specific moisid." So `moshiach` is off (in
   politics-dropped.json) and unlinked from 770, the Shomrim and Tokyo. Rule: the split itself is never an entry; a fight
   goes in only when it is over a specific mosad, shul, group or person.
+
+## More politics: Kehot's logo, the will in court, the Merkos board (Dec 28, 2026)
+
+- **vaad-sichos** (new): Vaad L'Hafotzas Sichos (Rabbi Zalman Chanin, mishichistim by the court's own finding) against
+  Merkos and Kehot (Krinsky, Mindel) over the Kehot logo and the Likkutei Sichos. Read from the 2016 trial ruling
+  (govinfo USCOURTS-nyed-1_10-cv-04976-4), the 2017 appeal (697 F. App'x 63, read on hallapproved.com), COLlive
+  2013-04-03, the NY Law Journal 2015-10-04 and both sides' lawyers' pages (cll.com for Merkos, clm.com for Vaad).
+  Still open: the outcome of the appeal of the 2015 copyright ruling (2d Cir. No. 15-4186).
+- **will** (two more sources): the 2001 Sharf ruling (Igros Kodesh printed without the passing line, Sharf said Simpson
+  allowed it; the court said Simpson can't act for Merkos) and the 2002 Otsar Sifrei Lubavitch siddur ruling (Otsar run by
+  Simpson's followers, argued a beis din put Simpson over Merkos; the court said the board decides). Chabadpedia's 5755
+  letter of Osdoba and Marlow added as its account. Mindel taken off the beis din's side: he signed Krinsky's letters
+  (JTA 1993, the 1995 letters in the Vaad ruling).
+- **merkos-board-2010** (new, LOW): Kotlarsky and other board members took Krinsky to a din Torah in 2010 (one line in
+  the Forward, 2013-05-28); Chabadpedia adds a five-month Vaad Rabbonei Lubavitch decision, marked as its account.

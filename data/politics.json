@@ -1031,7 +1031,8 @@
      ],
      "role": "Called them to a beis din; when they did not come, issued a ksav siruv",
      "with": [
-      "Rabbis Sholom Mendel Simpson and Nissan Mindel, named in the will for Merkos",
+      "Rabbi Sholom Mendel Simpson, named in the will for Merkos",
+      "Otsar Sifrei Lubavitch, run by Simpson's followers",
       "the 770 gabbaim, who then kept those under the siruv from holding events at 770"
      ]
     }
@@ -1052,6 +1053,29 @@
      ]
     },
     {
+     "when": "1995-07",
+     "what": "Chabadpedia's account: Rabbis Osdoba and Marlow of the Crown Heights Beis Din wrote that Krinsky would not come to a din Torah over the will. Krinsky said two rabbis are not a beis din, and that he was following Vaad Rabbonei Lubavitch.",
+     "src": [
+      "cp-krinsky"
+     ]
+    },
+    {
+     "when": "2001-11-09",
+     "what": "Mendel Sharf sold his own printing of the 23 volumes of Igros Kodesh at 770, without the line on the cover saying the Rebbe had passed away and with an extra page saying he lives. He said Simpson, as a Merkos board member, had allowed it. The federal court found no proof of that, held that Simpson could not act for Merkos or Kehot anyway, and stopped the sales.",
+     "src": [
+      "sharf-2001",
+      "cll"
+     ]
+    },
+    {
+     "when": "2002-11-25",
+     "what": "Otsar Sifrei Lubavitch printed its own Tehillat Hashem siddur with Kehot's English translation by Rabbi Nissen Mangel. Merkos sued. Otsar argued that a beis din had ruled Simpson should control Merkos, so a secular court couldn't judge it. The appeals court said Merkos is run by its board and kept the order stopping the siddur. Otsar was later held in contempt and agreed to a final order.",
+     "src": [
+      "otsar-2002",
+      "cll"
+     ]
+    },
+    {
      "when": "2026-11-12",
      "what": "The Beis Din recognized the Agudas leadership after it accepted the beis din's authority. The siruv wasn't lifted, and the 770 case wasn't dropped.",
      "src": [
@@ -1065,17 +1089,294 @@
      "by": "Chabad.info",
      "date": "2026-11-13",
      "url": "https://chabadinfo.com/news/behind-the-beis-dins-letter-the-dispute-the-agreement-and-what-comes-next/"
+    },
+    "sharf-2001": {
+     "title": "Merkos L'Inyonei Chinuch v. Doe Nos. 1-25 and Mendel Sharf, 172 F. Supp. 2d 383",
+     "by": "U.S. District Court, Eastern District of New York (Judge Frederic Block)",
+     "date": "2001-11-09",
+     "url": "https://www.courtlistener.com/opinion/2308840/merkos-linyonei-chinuch-inc-v-doe-nos-1-25/"
+    },
+    "otsar-2002": {
+     "title": "Merkos L'Inyonei Chinuch v. Otsar Sifrei Lubavitch, 312 F.3d 94",
+     "by": "U.S. Court of Appeals, Second Circuit",
+     "date": "2002-11-25",
+     "url": "https://law.justia.com/cases/federal/appellate-courts/F3/312/94/608766/"
+    },
+    "cll": {
+     "title": "Copyright cases",
+     "by": "Cowan, Liebowitz & Latman (Merkos's lawyers)",
+     "date": "",
+     "url": "https://cll.com/practices-experience-Copyright_Cases"
+    },
+    "cp-krinsky": {
+     "title": "חיים יהודה קרינסקי",
+     "by": "Chabadpedia (copy of Dec 24, 2026)",
+     "date": "",
+     "url": ""
     }
    },
    "confidence": "medium",
-   "open": "One source so far; the year of the siruv is not given.",
+   "open": "The year of the beis din's ruling on Simpson and Mindel is not given.",
    "related": [
     "770",
     "secretariat-1993",
-    "ch-beis-din"
+    "ch-beis-din",
+    "vaad-sichos",
+    "merkos-board-2010"
    ],
-   "about": "The Rebbe's will names who should run Agudas Chassidei Chabad, Merkos and Machne Israel. Yehuda Krinsky and Avraham Shemtov, who ran them, said it was never signed and so isn't binding. The Crown Heights Beis Din called them to a din Torah; they didn't come, and it issued a ksav siruv against them. In 5787 the Beis Din recognized the Agudas leadership after it accepted the beis din's authority. Merkos and Machne Israel haven't.",
-   "about_he": "צוואת הרבי קובעת מי ינהל את אגודת חסידי חב״ד, מרכז לעניני חינוך ומחנה ישראל. הרב יהודה קרינסקי והרב אברהם שם טוב, שניהלו אותם, טענו שהיא לא נחתמה ולכן אינה מחייבת. בית הדין של קראון הייטס הזמין אותם לדין תורה; הם לא באו, ובית הדין הוציא נגדם כתב סירוב. בתשפ״ז הכיר בית הדין בהנהלת אגודת חסידי חב״ד, אחרי שקיבלה את סמכותו. מרכז לעניני חינוך ומחנה ישראל עוד לא."
+   "about": "The Rebbe's will names who should run Agudas Chassidei Chabad, Merkos and Machne Israel. Yehuda Krinsky and Avraham Shemtov, who ran them, said it was never signed and so isn't binding. The Crown Heights Beis Din called them to a din Torah; they didn't come, and it issued a ksav siruv against them. When Simpson's followers printed their own siddur with Kehot's translation, and a mishichist printed the Igros Kodesh saying Simpson had allowed it, the federal courts stopped both in 5762 and 5763 and held that Merkos's board, not Simpson, decides for Merkos. In 5787 the Beis Din recognized the Agudas leadership after it accepted the beis din's authority. Merkos and Machne Israel haven't.",
+   "about_he": "צוואת הרבי קובעת מי ינהל את אגודת חסידי חב״ד, מרכז לעניני חינוך ומחנה ישראל. הרב יהודה קרינסקי והרב אברהם שם טוב, שניהלו אותם, טענו שהיא לא נחתמה ולכן אינה מחייבת. בית הדין של קראון הייטס הזמין אותם לדין תורה; הם לא באו, ובית הדין הוציא נגדם כתב סירוב. כשחסידיו של הרב סימפסון הדפיסו סידור משלהם עם התרגום של קה״ת, ומשיחיסט הדפיס את האגרות קודש וטען שהרב סימפסון התיר לו, עצרו בתי המשפט הפדרליים את שניהם בתשס״ב ובתשס״ג, ופסקו שהנהלת מרכז לעניני חינוך, ולא הרב סימפסון, מחליטה בשם המרכז. בתשפ״ז הכיר בית הדין בהנהלת אגודת חסידי חב״ד, אחרי שקיבלה את סמכותו. מרכז לעניני חינוך ומחנה ישראל עוד לא."
+  },
+  {
+   "id": "vaad-sichos",
+   "title": "Vaad L'Hafotzas Sichos and Kehot over the logo and the Likkutei Sichos",
+   "title_he": "הוועד להפצת שיחות וקה״ת על הסמל ועל הלקוטי שיחות",
+   "kinds": [
+    "court",
+    "property",
+    "faction"
+   ],
+   "where": [
+    {
+     "place": "Crown Heights",
+     "country": "US",
+     "lat": 40.669,
+     "lon": -73.9425
+    }
+   ],
+   "start": "1994",
+   "end": "2017-09",
+   "sides": [
+    {
+     "who": [
+      "Vaad L'Hafotzas Sichos",
+      "Rabbi Zalman Chanin"
+     ],
+     "role": "Prints the Likkutei Sichos with the Kehot logo, without \"of blessed memory\" after the Rebbe's name",
+     "with": []
+    },
+    {
+     "who": [
+      "Merkos and Kehot",
+      "Rabbi Yehuda Krinsky"
+     ],
+     "role": "Owns Kehot; didn't want its logo on books that leave \"of blessed memory\" out",
+     "with": [
+      "Rabbi Nissan Mindel, who signed the letters with Krinsky",
+      "Rabbi Yossef B. Friedman, also named in the Likkutei Sichos case"
+     ],
+     "against": [
+      0
+     ]
+    }
+   ],
+   "others": [],
+   "story": [
+    {
+     "when": "1967",
+     "what": "Vaad L'Hafotzas Sichos was set up to print the Rebbe's sichos. Until Gimmel Tammuz it brought its weekly booklets to the Rebbe, and they carried the Kehot logo.",
+     "src": [
+      "court-2016"
+     ]
+    },
+    {
+     "when": "1979",
+     "what": "The Rebbe put Vaad in charge of some of Kehot's printing.",
+     "src": [
+      "court-2016"
+     ]
+    },
+    {
+     "when": "1994",
+     "what": "Weeks after Gimmel Tammuz, Krinsky and Mindel wrote to Vaad for leaving \"of blessed memory\" off after the Rebbe's name. Vaad put it back for about a year, then dropped it again.",
+     "src": [
+      "court-2016"
+     ]
+    },
+    {
+     "when": "1995-07-13",
+     "what": "They wrote again: \"We were stunned ... it is a profanation of his honor.\"",
+     "src": [
+      "court-2016"
+     ]
+    },
+    {
+     "when": "1998",
+     "what": "Vaad began printing \"Copyrighted and Published by Vaad L'Hafotzas Sichos\" in its books.",
+     "src": [
+      "appeal-2017"
+     ]
+    },
+    {
+     "when": "2010",
+     "what": "Merkos asked to register the Kehot logo as its trademark. Vaad objected, and the trademark office ruled for Merkos.",
+     "src": [
+      "collive-2013",
+      "court-2016"
+     ]
+    },
+    {
+     "when": "2013-03-29",
+     "what": "The federal court upheld it: the logo belongs to Merkos.",
+     "src": [
+      "collive-2013"
+     ]
+    },
+    {
+     "when": "2015-09-30",
+     "what": "Merkos had put out its own edited set of the Likkutei Sichos, and Vaad sued Krinsky and Merkos, saying the copyright was Vaad's. The court threw the case out except over one smaller work. It said Vaad \"made an invaluable contribution to the publication,\" but not one \"of a type giving rise to a copyright.\"",
+     "src": [
+      "lawcom-2015",
+      "cll"
+     ]
+    },
+    {
+     "when": "2016-01-14",
+     "what": "After a four-day trial, the court ruled that Merkos had waited too long since its 5755 letter, so it can't stop Vaad from using the logo. The judge ended: \"let the Rebbe rest—even if only physically—in peace.\"",
+     "src": [
+      "court-2016",
+      "clm-2016"
+     ]
+    },
+    {
+     "when": "2017-09-08",
+     "what": "The appeals court upheld both rulings on the logo: it is Merkos's, and it is too late for Merkos to stop Vaad. It noted that Merkos's 5755 complaint was about \"of blessed memory,\" not about the logo.",
+     "src": [
+      "appeal-2017"
+     ]
+    }
+   ],
+   "src": {
+    "court-2016": {
+     "title": "Vaad L'Hafotzas Sichos v. Kehot Publication Society, memorandum and order after trial",
+     "by": "U.S. District Court, Eastern District of New York (Judge Frederic Block)",
+     "date": "2016-01-14",
+     "url": "https://www.govinfo.gov/content/pkg/USCOURTS-nyed-1_10-cv-04976/pdf/USCOURTS-nyed-1_10-cv-04976-4.pdf"
+    },
+    "appeal-2017": {
+     "title": "Vaad L'Hafotzas Sichos v. Kehot Publication Society, 697 F. App'x 63",
+     "by": "U.S. Court of Appeals, Second Circuit",
+     "date": "2017-09-08",
+     "url": "https://hallapproved.com/us/cases/ca2/2017/4424810/"
+    },
+    "collive-2013": {
+     "title": "Judge: Kehot owns its logo",
+     "by": "COLlive",
+     "date": "2013-04-03",
+     "url": "https://collive.com/judge-kehot-owns-its-logo/"
+    },
+    "lawcom-2015": {
+     "title": "Copyright Claims Over Rabbi's Teachings Dismissed",
+     "by": "New York Law Journal",
+     "date": "2015-10-04",
+     "url": "https://law.com/newyorklawjournal/2015/10/04/copyright-claims-over-rabbis-teachings-dismissed"
+    },
+    "cll": {
+     "title": "Copyright cases",
+     "by": "Cowan, Liebowitz & Latman (Merkos's lawyers)",
+     "date": "",
+     "url": "https://cll.com/practices-experience-Copyright_Cases"
+    },
+    "clm-2016": {
+     "title": "Carter Ledyard client Vaad L'Hafotzas Sichos wins trademark victory after trial",
+     "by": "Carter Ledyard & Milburn (Vaad's lawyers)",
+     "date": "2016-01",
+     "url": "https://www.clm.com/carter-ledyard-client-vaad-lhafotzas-sichos-wins-trademark-victory-after-trial/"
+    }
+   },
+   "confidence": "high",
+   "open": "Whether the appeal of the 5776 copyright ruling was decided is not yet found.",
+   "related": [
+    "will",
+    "merkos-board-2010"
+   ],
+   "about": "Vaad L'Hafotzas Sichos has printed the Rebbe's sichos since 5727. Until Gimmel Tammuz it brought each booklet to the Rebbe, and they carried the Kehot logo. Vaad and its head, Rabbi Zalman Chanin, are mishichistim, and after Gimmel Tammuz Vaad stopped printing \"of blessed memory\" after the Rebbe's name. Rabbi Krinsky and Rabbi Mindel of Merkos, which owns Kehot, wrote that this was \"a profanation of his honor,\" and Merkos didn't want its logo on those books. The two went to federal court. In 5773 the court ruled that the logo belongs to Merkos. In 5776 it ruled that the copyright in the Likkutei Sichos isn't Vaad's, and that Merkos had waited too long to stop Vaad from using the logo. In 5777 the appeals court upheld the rulings on the logo.",
+   "about_he": "הוועד להפצת שיחות מדפיס את שיחות הרבי מאז תשכ״ז. עד ג׳ תמוז הכניס כל חוברת לרבי, והחוברות נשאו את סמל קה״ת. הוועד ומנהלו, הרב זלמן חנין, משיחיסטים, ואחרי ג׳ תמוז הפסיק הוועד להדפיס אחרי שם הרבי את התארים שכותבים אחרי הסתלקות. הרב קרינסקי והרב מינדל ממרכז לעניני חינוך, שקה״ת שייכת לו, כתבו שזה פוגע בכבודו, והמרכז לא רצה שהסמל שלו יופיע על הספרים האלה. הצדדים הגיעו לבית משפט פדרלי. בתשע״ג פסק בית המשפט שהסמל שייך למרכז לעניני חינוך. בתשע״ו פסק שזכות היוצרים בלקוטי שיחות אינה של הוועד, ושהמרכז חיכה יותר מדי זמן ולכן אינו יכול למנוע מהוועד להשתמש בסמל. בתשע״ז אישר בית המשפט לערעורים את הפסיקות על הסמל."
+  },
+  {
+   "id": "merkos-board-2010",
+   "title": "Kotlarsky and the Merkos board against Krinsky",
+   "title_he": "הרב קוטלרסקי וחברי הנהלת מרכז לעניני חינוך מול הרב קרינסקי",
+   "kinds": [
+    "umbrella",
+    "beis-din"
+   ],
+   "where": [
+    {
+     "place": "Crown Heights",
+     "country": "US",
+     "lat": 40.669,
+     "lon": -73.9425
+    }
+   ],
+   "start": "2010",
+   "end": "2010",
+   "sides": [
+    {
+     "who": [
+      "Rabbi Moshe Kotlarsky",
+      "other members of the Merkos board"
+     ],
+     "role": "Took Krinsky to a din Torah over how Merkos is run",
+     "with": []
+    },
+    {
+     "who": [
+      "Rabbi Yehuda Krinsky"
+     ],
+     "role": "Chairman of Merkos",
+     "with": [],
+     "against": [
+      0
+     ]
+    }
+   ],
+   "others": [],
+   "story": [
+    {
+     "when": "2010",
+     "what": "Kotlarsky and other Merkos board members took Krinsky to a din Torah over how Merkos is run. A Chabad.org spokesman would not comment on it.",
+     "src": [
+      "fwd-2013"
+     ]
+    },
+    {
+     "when": "2010-07",
+     "what": "Chabadpedia's account: Vaad Rabbonei Lubavitch decided, for five months, that Krinsky would no longer be chairman, only one of the executive with Rabbi Kotlarsky and Rabbi Zalman Aharon Grossbaum. In practice he was still called chairman.",
+     "src": [
+      "cp-krinsky"
+     ]
+    },
+    {
+     "when": "2013-05",
+     "what": "Kotlarsky to the Forward: \"Rabbi Krinsky is the chairman of the board.\"",
+     "src": [
+      "fwd-2013"
+     ]
+    }
+   ],
+   "src": {
+    "fwd-2013": {
+     "title": "Fast-Growing Chabad Asks: Who Will Be Leader for Next Generation?",
+     "by": "Forward (Josh Nathan-Kazis)",
+     "date": "2013-05-28",
+     "url": "https://forward.com/news/177251/fast-growing-chabad-asks-who-will-be-leader-for-n/"
+    },
+    "cp-krinsky": {
+     "title": "חיים יהודה קרינסקי",
+     "by": "Chabadpedia (copy of Dec 24, 2026)",
+     "date": "",
+     "url": ""
+    }
+   },
+   "confidence": "low",
+   "open": "Only one line in the Forward reports the case. The Vaad Rabbonei Lubavitch decision is from Chabadpedia, which cites a Chabad.info forum post that is gone.",
+   "related": [
+    "will",
+    "vaad-sichos"
+   ],
+   "about": "In 5770 Rabbi Moshe Kotlarsky and other members of the Merkos board took Rabbi Krinsky, its chairman, to a din Torah over how Merkos is run. Merkos would not comment on it, and Krinsky stayed chairman.",
+   "about_he": "בתש״ע תבעו הרב משה קוטלרסקי וחברים נוספים בהנהלת מרכז לעניני חינוך את יו״ר המרכז, הרב קרינסקי, לדין תורה על ניהול המרכז. המרכז לא הגיב על כך, והרב קרינסקי נשאר יו״ר."
   },
   {
    "id": "secretariat-1993",
