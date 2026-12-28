@@ -3207,8 +3207,8 @@
    ],
    "start": "2020-02",
    "end": null,
-   "about": "Benjy Korf ran the LEC, his father's school in Miami, for about twenty years, and everyone hated him. There were rumors he was trying to push his father out and take over Florida. His father's answer was to set up a vaad of shluchim over Florida, so that there would always be a vaad above the head shliach and Benjy could never really run Florida. When Avrohom passed away in 5785, Merkos made Benjy head shliach, but the vaad is still over him.",
-   "about_he": "בנג׳י קארף ניהל כעשרים שנה את מרכז החינוך ליובאוויטש, בית הספר של אביו במיאמי, וכולם שנאו אותו. היו שמועות שהוא מנסה לדחוק את אביו החוצה ולהשתלט על פלורידה. התשובה של אביו הייתה להקים ועד של שלוחים מעל פלורידה, כך שתמיד יהיה ועד מעל השליח הראשי ובנג׳י לא יוכל לנהל את פלורידה באמת. כשהרב אברהם נפטר בתשפ״ה, מרכז לעניני חינוך מינה את בנג׳י לשליח ראשי, אבל הוועד עדיין מעליו.",
+   "about": "Benjy Korf ran the LEC, his father's school in Miami, for about twenty years, and everyone hated him. The rest is rumor, not fact: it was said that he was trying to push his father out and take over Florida, and that his father set up a vaad of shluchim over Florida to stop him, so that there would always be a vaad above the head shliach and Benjy could never really run Florida. What is fact: in 5780 Avrohom Korf put Florida under a vaad of seven shluchim and wrote that he would accept its decisions as final. When he passed away in 5785, Merkos made Benjy head shliach, and the vaad is still over him.",
+   "about_he": "בנג׳י קארף ניהל כעשרים שנה את מרכז החינוך ליובאוויטש, בית הספר של אביו במיאמי, וכולם שנאו אותו. מכאן זו שמועה, לא עובדה: אמרו שהוא ניסה לדחוק את אביו החוצה ולהשתלט על פלורידה, ושאביו הקים ועד של שלוחים מעל פלורידה כדי לעצור אותו, כך שתמיד יהיה ועד מעל השליח הראשי ובנג׳י לא יוכל לנהל את פלורידה באמת. העובדה: בתש״פ העמיד הרב אברהם קארף את פלורידה תחת ועד של שבעה שלוחים, וכתב שיקבל את החלטותיו כסופיות. כשנפטר בתשפ״ה, המרכז לעניני חינוך מינה את בנג׳י לשליח ראשי, והוועד עדיין מעליו.",
    "sides": [
     {
      "who": [
@@ -3226,6 +3226,11 @@
     }
    ],
    "story": [
+    {
+     "when": "",
+     "what": "Rumor, not fact, and in no source: Benjy was trying to push his father out and take over Florida, and the vaad was his father's way of stopping him.",
+     "src": []
+    },
     {
      "when": "2020-02",
      "what": "Avrohom Korf sent all the shluchim in Florida a letter naming a vaad of seven shluchim, and wrote that he would accept its decisions as final. New shluchim, contracts between shluchim and disputes between them were put under the vaad.",
@@ -3284,7 +3289,7 @@
     }
    },
    "confidence": "medium",
-   "open": "No source gives the year Benjy took over the LEC, or the rumor that he was trying to force his father out.",
+   "open": "No source gives the year Benjy took over the LEC. The rumor that he tried to push his father out, and that the vaad was the answer to it, is in no source.",
    "ownerWord": "Benjy ran the LEC for a long time and everyone hated him. The rumor was that he was trying to force his father out to seize control; in retaliation his father made a vaad, which locked Benjy out for good: from now on there's a vaad, so he can't be the actual head."
   },
   {
