@@ -52,7 +52,7 @@ def name(c, t, x, y, k, sz, col=INK, a=1.0, ls=0, al='l', glow=0.92, blur=10, z=
     c.drawPath(p, skia.Paint(AntiAlias=True, Color=skia.ColorSetA(col, int(skia.ColorGetA(col) * a)))); c.restore()
 UNDER = {'NAZI-OCCUPIED\nPOLAND': 'Occupied Poland', 'NAZI-OCCUPIED\nFRANCE': 'Occupied France', 'DENMARK': 'Denmark', 'NORWAY': 'Norway', 'NETHERLANDS': 'Netherlands', 'BELGIUM': 'Belgium', 'LUXEMBOURG': 'Luxembourg'}   # lands under the Nazis: the ground is darker, so the ink of their names is too
 _P = {}
-LOWER = {('Lubavitch', 0): 3.5}      # (a name a little lower beside its dot, so that it does not press on the one above it: Liozna, in the far views)
+LOWER = {('Lubavitch', 0): 3.5, ('Shklov', 1): 3}      # (a name a little lower beside its dot, so that it does not press on the one above it: Liozna, in the far views)
 def places(n, k, sz, need):
     """the eight places of a name round its dot (right, left, above, below, the four corners), each with its nearest letter `need` px from the dot's middle: the text's left end and its baseline, from the dot"""
     q = (n, k, sz, round(need, 2))
@@ -102,16 +102,16 @@ STRAIGHT = {'alter_rebbe': [14605, 15325, 17017], 'tzemach_tzedek': [3710]}     
 LEAST = {'tzemach_tzedek': [(1562, 1.9, 1415, 1795)]}      # (Lubavitch to Peterburg 1843: no farther out than this, so that RUSSIAN EMPIRE has gone out at the bottom before it comes in at the top)
 REST = {'alter_rebbe': [400]}                 # (the Alter Rebbe is born: the camera sets out for Liozna as the caption comes, and comes to rest there long and softly; notes 295, 297)
 TRIP = {'alter_rebbe': [(12148, 12088, 12223, 1.22, 0, -140)]}      # (to Peterburg, 1798)
-REGION = {'alter_rebbe': [(0, 6600, 'WHITE RUSSIA', 30.42, 54.605, 190, 18, 2.4), (0, 6600, 'VOLIN', 25.45, 50.47, 105, 17), (0, 6600, 'PODOLYE', 26.9, 48.93, 125, 17), (0, 6600, 'UKRAINE', 29.8, 49.8, 120, 19), (0, 6600, 'LITTLE RUSSIA', 32.9, 50.6, 235, 19), (0, 6600, 'LITTLE POLAND', 20.6, 50.78, 165, 19)]}; RAL = int(os.environ.get('RAL', 180))   # (from, to, name, where, how wide and how high at 1 px a km, the gap between its words: the regions as the Rebbeim called them, notes 311 to 317, docs/REGIONS.md: one line spread over its land, thin and grey, growing a little as the camera comes near; each only in its years)
+REGION = {'alter_rebbe': [(0, 6600, 'WHITE RUSSIA', 30.39, 54.025, 164, 18, .95), (0, 6600, 'VOLIN', 25.45, 50.47, 105, 17), (0, 6600, 'PODOLYE', 26.9, 48.93, 125, 17), (0, 6600, 'UKRAINE', 29.8, 49.8, 120, 19), (0, 6600, 'LITTLE RUSSIA', 32.9, 50.6, 205, 19, .75), (0, 6600, 'LITTLE POLAND', 20.6, 50.78, 165, 19, .75)]}; RAL = int(os.environ.get('RAL', 180))   # (from, to, name, where, how wide and how high at 1 px a km, the gap between its words: the regions as the Rebbeim called them, notes 311 to 317, docs/REGIONS.md: one line spread over its land, thin and grey, growing a little as the camera comes near; each only in its years)
 def spread(t, w0, sz0, sc, gap=.9, _c={}):
     """a region's name at this scale: letter size, each letter's middle and each word's two ends, from the name's middle"""
     if (t, gap) not in _c: _c[t, gap] = np.array([width(ch, 'r', 100) / 100 if ch != ' ' else gap for ch in t])
-    k = max(sc, .8); sz = sz0 * k ** .16; w = w0 * k ** .42; a = _c[t, gap] * sz; g = (w - a.sum()) / (len(t) - 1); x = np.r_[0, np.cumsum(a + g)][:-1] - w / 2; q = [m.span() for m in re.finditer(r'\S+', t)]
+    k = max(sc, .8); sz = sz0 * k ** .16; w = w0 * k ** .3; a = _c[t, gap] * sz; g = (w - a.sum()) / (len(t) - 1); x = np.r_[0, np.cumsum(a + g)][:-1] - w / 2; q = [m.span() for m in re.finditer(r'\S+', t)]
     return sz, [(ch, x[i] + a[i] / 2) for i, ch in enumerate(t) if ch != ' '], [(x[p], x[q_ - 1] + a[q_ - 1]) for p, q_ in q]
 SEE = {'alter_rebbe': [(0, 72, 1.02, 'Liozna', 1075, 125), (645, 1575, 9.216, 'Liozna', 925, 326), (1955, 2410, 1.1, 'Liozna', 1130, 112), (2905, 3770, 7.5, 'Liozna', 862, 440), (3958, 5403, 3.9, 'Liozna', 1000, 400), (5665, 5890, 3.3, 'Liozna', 1500, 420), (6190, 6600, 8.5, 'Liozna', 1180, 700)]}      # (from, to, px a km, a town and where it stands on the picture: note 308, the camera shows what the scene is about and no more)
 INTO = {'rr1930': [(8060, 8724)]}           # (over the ocean to New York, 1929)
 BEHIND = {('rr1930', 'Toronto'): 'date', **{('alter_rebbe', n): 'caption' for n in ('Mezhibuzh', 'Shklov', 'Mohilev ', 'Slutzk', 'Homel', 'Bychov', 'Bobruisk', 'Brody', 'Lemberg', 'Ostroh', 'Dubno', 'Berditchev', 'Lutzk')}}      # (towns the camera's move takes past the caption: they go by behind it and out at the edge, instead of fading in the middle of the picture; note 301)
-NUDGE = {'Horodok': -15}                        # (px: a name over its dot a little to one side, clear of his line; note 303)
+NUDGE = {'Horodok': -15, 'Polotzk': 20}                        # (px: a name over its dot a little to one side, clear of his line; note 303)
 QUICK = {'alter_rebbe': [(600, 868, .45)]}   # (from, to: the clip's own frames, how long they last): from his birth to nine years old
 THRU = {'rr1930': [(6873, 0.6), (7483, 0.6)]}     # (through Europe to the ship)
 SKIP = {'alter_rebbe': [12123, 14626, 15366, 17017], 'mitteler_rebbe': [3556], 'tzemach_tzedek': [228, 1507, 3659], 'paris': [552], 'rr1930': [7402]}
@@ -490,7 +490,7 @@ class Film:
         if q: al += (240 - al) * h(q[0], 130) * (1 - h(q[1], 130))
         elif t in UNDER and s.area == 'west': al = 240
         if t == 'GERMANY' and s.area == 'west': q = co.DARK['Germany']; al += (250 - al) * ease((f - s.day(q[0]) - 30) / 36) * (1 - ease((f - s.day(q[1]) - 40) / 50))      # (dark letters as every other country's, note 284, only fuller, for the ground under them turns grey)
-        name(c, v, x, y, 'm', sz, skia.ColorSetARGB(round(al), 48, 40, 36), a, ls, 'c', .8, 8, calm=.62 if hl else 0.)
+        name(c, v, x, y, 'm', sz, skia.ColorSetARGB(round(al), 48, 40, 36), a, ls, 'c', .8, 8, calm=.4 if hl else 0.)
     def seen(s, day, sc, f, lod=None): a, b = s.state(day, sc, lod); return [(s.hue(k, c, f), p) for c, p, k in a], b
     def along(s, day):
         """the rivers that the borders of a day run on, by class"""
@@ -521,7 +521,7 @@ class Film:
     def boxes(s, n, kd, X, Y):
         """the eight places of a name (right, left, above, below, the four corners); a look with +: a hair farther out, for the whole film, at a town where he stops: his dot is bigger than the town's, and the name never moves (notes 168, 185, 193, 200, 202)"""
         wide = kd[-1] == '+'; kd = kd.rstrip('+'); k, sz, dot, _ = s.ST[kd]; w = s._w.setdefault((n, kd), width(n, k, sz)); o = []
-        for i, (x, y) in enumerate(places(n, k, sz, max(12.6, dot * .68 + s.GAP[kd]) if wide else dot * .68 + s.GAP[kd])):
+        for i, (x, y) in enumerate(places(n, k, sz, max(15.5, dot * .68 + s.GAP[kd]) if wide else dot * .68 + s.GAP[kd])):
             y1 = Y + sz * .5 + LOWER.get((n, i), 0) if i < 2 else Y + y + (sz * .1 if i in (2, 4, 6) else 0); x += NUDGE.get(n, 0) * (i in (2, 3)); o.append((X + x, y1 - sz * (1 if i < 2 else .8), X + x + w, y1))
         return tuple(o)
     def regions(s, f):
