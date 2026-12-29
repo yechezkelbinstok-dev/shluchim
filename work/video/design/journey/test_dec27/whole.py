@@ -21,17 +21,21 @@ for i,R in s.PC.items():
         if any(a<=f<e for a,e,*_ in R):
             t,x,y,sz,ls=s.N[i][2:7]; x,y=s.mv[i][f] if i in s.mv else (x,y); d=(np.array((x,y))-ck[k])*sc[k]; X,Y=960+np.cos(ro[k])*d[0]-np.sin(ro[k])*d[1],540+np.sin(ro[k])*d[0]+np.cos(ro[k])*d[1]; q=film.co.lines(t); w=max(s.w(u,'m',sz,ls) for u in q); h=len(q)*sz*1.35; b[k]=(X-w/2-8,Y-h/2-4,X+w/2+8,Y+h/2+4)
     if not np.isnan(b).all(): LAND.append((s.N[i][2].replace('\n',' '),b))
-for t in sorted({t for f in F for t,_ in s.regions(f)}):
-    b=np.full((n,4),np.nan); q=t.split('\n'); w=max(s.w(u,'m',film.RSZ,film.RLS) for u in q); h=len(q)*film.RSZ*1.3
-    for k,f in enumerate(F):
-        p=dict(s.regions(f)).get(t)
-        if p is not None: X,Y=s.view(f)(np.atleast_2d(np.array(p,float)))[0]; b[k]=(X-w/2-7,Y-h/2-3,X+w/2+7,Y+h/2+3)
-    o=lambda a,c: (a[...,0]<c[...,2])&(a[...,2]>c[...,0])&(a[...,1]<c[...,3])&(a[...,3]>c[...,1]); vis=o(b,np.array([0,0,W,H])); cut=vis&~((b[:,0]>8)&(b[:,2]<W-8)&(b[:,1]>6)&(b[:,3]<H-6))&~mov
-    bad={'cut at rest':cut,'caption at rest':(o(b[:,None],N).any(1)|o(b[:,None],DT).any(1))&vis&~mov,**{k:o(b,L)&vis for k,L in LAND}}; print('    REGION',t.replace('\n',' '),'seen',int(F[vis].min()) if vis.any() else None,{k:[int(F[g].min()),int(F[g].max()),int(g.sum())] for k,g in bad.items() if g.any()}); LAND.append((t.replace('\n',' '),b))
+REG=[]
+for t in sorted({r[0] for f in F for r in s.regions(f)}):
+    for j,wd in enumerate(t.split()):
+        b=np.full((n,4),np.nan)
+        for k,f in enumerate(F):
+            r=next((r for r in s.regions(f) if r[0]==t),None)
+            if r: X,Y=s.view(f)(np.atleast_2d(np.array(r[1],float)))[0]; h=r[2]*.36; b[k]=(X+r[4][j][0]-5,Y-h-3,X+r[4][j][1]+5,Y+h+3)
+        o=lambda a,c: (a[...,0]<c[...,2])&(a[...,2]>c[...,0])&(a[...,1]<c[...,3])&(a[...,3]>c[...,1]); vis=o(b,np.array([0,0,W,H])); cut=vis&~((b[:,0]>8)&(b[:,2]<W-8)&(b[:,1]>6)&(b[:,3]<H-6))&~mov
+        bad={'cut at rest':cut,'caption at rest':(o(b[:,None],N).any(1)|o(b[:,None],DT).any(1))&vis&~mov,**{k:o(b,L)&vis for k,L in LAND}}; print('    REGION',t,wd,'seen',int(F[vis].min()) if vis.any() else None,{k:[int(F[g].min()),int(F[g].max()),int(g.sum())] for k,g in bad.items() if g.any()}); REG.append((t,b))
+LAND+=REG; RG={id(b) for _,b in REG}
 hit=lambda a,b: (a[...,0]<b[...,2])&(a[...,2]>b[...,0])&(a[...,1]<b[...,3])&(a[...,3]>b[...,1])
 WAY=[]; hd=np.zeros((n,2))
 for i,f in enumerate(F):
     V=s.view(f); L=[p for p,*_ in s.lines(f)]+[p for q in s.rest(f) for p,_ in q[1]]; o=[V(s.dense(q[s.thin(q,.5/sc[i])],6/sc[i])) for q in L if len(q)>1]; o=np.vstack(o) if o else np.zeros((0,2)); WAY.append(o[(o[:,0]>-20)&(o[:,0]<1940)&(o[:,1]>-20)&(o[:,1]<1100)]); hd[i]=V(np.atleast_2d(s.at_d(s.dist[f])[0]))[0]
+[print('    REGION ON HIS LINE',t,int(F[i])) for t,b in REG for i in range(0,n,5) if len(WAY[i]) and hit(np.concatenate([WAY[i]-3,WAY[i]+3],1),b[i]).any()][:0]
 print('ready',round(time.time()-t0,1),n,flush=True); IT=[]; why={}
 for nm,q in J['towns'].items():
     P=scr(G[nm]); wt=q['w']; lk=q['look']; look=lambda d:[k for g,k in lk if g<=d][-1]; ks=[look(d)+'+'*q.get('stop',0) for d in D]; U={k:np.array(s.boxes(nm,k,0.,0.))[:, :4] for k in set(ks)}
@@ -53,7 +57,7 @@ for nm,q in J['towns'].items():
                 if u.sum()*ST>150: r=r or (t_+' too long',F[a+np.flatnonzero(u)[0]])
                 pen+=u.sum()*ST/60*(.25 if t_=='caption' else .5)
             for t_,L in LAND:
-                h=hit(bx,L[a:b])&vis
+                h=(hit(bx,L[a:b])|(id(L) in RG and hit(np.concatenate([p-3,p+3],1),L[a:b])))&vis
                 if h.any(): r=r or (t_,F[a+np.flatnonzero(h)[0]])
             nd=16; hits=0
             for i in range(a,b):
@@ -79,7 +83,7 @@ for i in range(V):
         if a>=b: continue
         x=slice(a-p['a'],b-p['a']); y=slice(a-q['a'],b-q['a']); vv=p['vis'][x]&q['vis'][y]
         if not vv.any(): continue
-        P,Q=p['bx'][x],q['bx'][y]; g=np.array([-8,-3,8,3])
+        P,Q=p['bx'][x],q['bx'][y]; g=np.array([-8,-3,8,3]) if sorted((p['n'],q['n'])) not in J.get('near',[]) else np.array([-4,7,4,-7])                     # (two names that may stand close, one right under the other)
         if ((hit(P+g,Q)|hit(P+g*.8,q['dt'][y])|hit(Q+g*.8,p['dt'][x]))&vv).any(): rows.append((i,j)); k=np.flatnonzero((hit(P+g,Q)|hit(P+g*.8,q['dt'][y])|hit(Q+g*.8,p['dt'][x]))&vv)[0]; p['must'] and q['must'] and (p['n'] in SH or q['n'] in SH) and print('    ',p['n'],p['s'],'x',q['n'],q['s'],'@',int(F[a+k]))
 R=np.array(rows); C=[LinearConstraint(csr_matrix((np.ones(2*len(R)),(np.repeat(np.arange(len(R)),2),R.ravel())),shape=(len(R),V)),-np.inf,1)]
 gr={}; [gr.setdefault((p['n'],p['a']),[]).append(i) for i,p in enumerate(IT)]
