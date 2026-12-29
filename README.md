@@ -8,7 +8,7 @@ Starting with the United States and Canada. **Picking this up? Read [HANDOFF.md]
 ## Layout
 
 - `web/index.html`: the map (static page, D3 + TopoJSON; MapLibre GL for the physical map). Data it loads is in `web/data/`.
-- `chazan/`: the chazan clock, a timer for each part of weekday Shacharis (test: `node --test scripts/chazan.test.cjs`, needs Playwright).
+- `chazan/`: the chazan clock, a timer for each part of weekday Shacharis, with a leaderboard kept in a private repository (test: `node --test scripts/chazan.test.cjs`, needs Playwright).
 - `index.html`, `.nojekyll`: let GitHub Pages serve the repo root and send visitors on to `web/`.
 - `data/shetachim.json`: the shetachim: name, head shliach, territory (states, counties, towns, longitude lines), capital.
 - `data/raw/chabad-centers.json`: every center from the chabad.org locator (Sept 2026).

@@ -117,7 +117,20 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
   The parts, their usual times and where the times come from are at `PARTS`. A total he sets is split between the parts.
   Six quick taps on the map's title open it (end of web/index.html). It is behind the site's lock, works without internet
   (sw.js), and keeps a device's changes in localStorage (`chazan-*`).
-- **Test:** `node --test --test-concurrency=6 scripts/chazan.test.cjs` (Playwright, about 15 s).
+- **Its leaderboard (owner, Dec 29: "There are 7 of us ... in terms of the whole davening, and then there's how fast you
+  finish different parts of davening"; "all time, whatever"):** a person picks his name (by last name) and is then timed: no
+  part moves on by itself, he presses Next when he has finished it. Boards for the whole davening and for each part; today,
+  this week (from Sunday), all time; yachid and minyan apart. The whole davening is הודו to עלינו without what isn't said
+  every day, and only when none of it was passed over; a part done in under a fifth of its usual time doesn't count. With no
+  name picked the clock runs by itself as before.
+- **Where the times are:** `times.json` (`{names: [...], times: [{id, at, name, way, parts: {id: seconds}}]}`) in a private
+  repo of its own, `yechezkelbinstok-dev/davening-times`, never in this one, which is public: **no names of the seven in any
+  file or commit here.** The page reads and writes it with a GitHub fine-grained key for that repo alone (Contents, read and
+  write), pasted in once on the Leaderboard page (localStorage `chazan-key`; never in chat). "Copy the link for another
+  phone" makes a link with the key in it (`#key=`); a device with the key isn't asked for the site's password on the clock,
+  but still is on the map. Not the Google Sheet: that is the mivtza's (owner: "Don't touch the spreadsheet").
+  **To do, once the owner says so:** the private repo with the seven names, and his key. Until then the page only asks for it.
+- **Test:** `node --test --test-concurrency=4 scripts/chazan.test.cjs` (Playwright, about 40 s; GitHub is a stand-in).
 
 ## ▶ Dec 27 (later still): Hebrew spelling in edit mode; "disputed" in the label's size (LIVE)
 

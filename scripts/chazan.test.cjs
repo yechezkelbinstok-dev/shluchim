@@ -20,13 +20,14 @@ async function open(t, options = {}) {
   const server = serve(), browser = await chromium.launch();
   t.after(async () => { await browser.close(); server.close(); });
   const context = await browser.newContext({ viewport: { width: 412, height: 840 }, deviceScaleFactor: 2, serviceWorkers: options.offline ? 'allow' : 'block' });
+  if (options.github) await context.route('https://api.github.com/**', options.github);
   if (!options.locked) await context.addInitScript(h => localStorage.setItem('shetachim-unlock', h), HASH);
   const page = await context.newPage(), errors = [];
   page.setDefaultTimeout(5000);
   page.on('pageerror', e => errors.push(e.message)); page.on('dialog', d => { errors.push(d.message()); d.dismiss(); });
   if (!options.offline) await page.clock.install({ time: new Date(`${options.day || '2026-12-29'}T07:30:00`) });
   const url = `http://localhost:${server.address().port}/chazan/`;
-  await page.goto(url);
+  await page.goto(url + (options.hash || ''));
   if (!options.offline) await page.clock.pauseAt(new Date(`${options.day || '2026-12-29'}T07:31:00`));
   assert.equal(await page.getAttribute('[data-mode=yachid]', 'aria-pressed'), 'true', 'it opens for a yachid'); assert.equal(await page.textContent('#total'), options.day ? 'Takes 42:45' : options.offline ? await page.textContent('#total') : 'Takes 39:20');
   if (!options.offline && !options.locked) await page.click('[data-mode=minyan]');
@@ -150,4 +151,109 @@ test('works without internet once it was opened', async t => {
 test('is behind the password of the site', async t => {
   const { page } = await open(t, { locked: true });
   assert.equal(await page.isVisible('#site-lock input'), true); assert.equal(await page.isVisible('#name'), false);
+});
+
+/* ---------- the leaderboard ---------- */
+
+const NAMES = ['Sample Tes', 'Sample Alef', 'Other Gimmel', 'Sample Beis'];
+/** A stand-in for the private repository on GitHub: one file, a key, and a "no" to whoever saves over a newer one. */
+function store(times = []) {
+  const g = { doc: { names: NAMES, times }, sha: 1, key: 'good', down: false, late: null, calls: [], big: false };
+  const b64 = () => Buffer.from(JSON.stringify(g.doc)).toString('base64').replace(/(.{60})/g, '$1\n');
+  g.route = async r => {
+    const q = r.request(), send = (status, body) => r.fulfill({ status, headers: { 'access-control-allow-origin': '*' }, contentType: 'application/json', body: JSON.stringify(body) });
+    if (q.method() === 'OPTIONS') return r.fulfill({ status: 204, headers: { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': 'GET, PUT' } });
+    if (g.down) return r.abort('internetdisconnected');
+    g.calls.push(q.method());
+    if ((await q.headerValue('authorization')) !== 'Bearer ' + g.key) return send(401, {});
+    if (q.url().endsWith('/blob')) return send(200, { content: b64() });
+    if (!q.url().endsWith('/repos/yechezkelbinstok-dev/davening-times/contents/times.json')) return send(404, {});
+    if (q.method() === 'GET') { const answer = { sha: String(g.sha), content: g.big ? '' : b64(), git_url: 'https://api.github.com/blob' }; if (g.late) { g.late(); g.late = null; g.sha++; } return send(200, answer); }
+    const body = JSON.parse(q.postData());
+    if (body.sha !== String(g.sha)) return send(409, {});
+    g.doc = JSON.parse(Buffer.from(body.content, 'base64').toString()); g.sha++; return send(200, {});
+  };
+  return g;
+}
+const eventually = async (what, check) => { for (let i = 0; i < 60; i++) { if (await check()) return; await new Promise(r => setTimeout(r, 50)); } assert.fail(what); };
+const day = (d, h = 8) => new Date(`2026-12-${d}T0${h}:00:00`).getTime();
+const YACHID = ['hodu', 'mizmorshir', 'boruch', 'sodah', 'yehi', 'ashrei', 'hal1', 'hal2', 'hal3', 'hal4', 'hal5', 'leolam', 'vayevarech', 'yashir', 'yishtabach', 'yotzer', 'ahavas', 'shema', 'emes', 'tehilos', 'shmone', 'ashrei2', 'uva', 'beis', 'shir', 'ein', 'aleinu'];
+const row = (id, name, at, each, more = {}, way = 'yachid') => ({ id: id + '-0000000', name, at, way, parts: { ...Object.fromEntries(YACHID.map(p => [p, each])), ...more } });
+
+test('the leaderboard is timed by pressing Next, and saved', async t => {
+  const g = store(), { page, errors, see, pass, tap, shot } = await open(t, { github: g.route });
+  const jump = s => page.clock.fastForward(s * 1000);
+  // Without the key the clock is as it always was.
+  assert.equal(await page.isVisible('#me'), false); await page.click('#tops'); assert.match(await page.innerText('#boards'), /Paste the key/); await shot('key');
+  await page.fill('#paste', 'bad'); await page.click('#key button'); await page.waitForSelector('text=The key is wrong'); assert.equal(await page.isVisible('#me'), false);
+  await page.fill('#paste', ' good '); await page.press('#paste', 'Enter'); await page.waitForSelector('#me');
+  assert.deepEqual(await page.locator('#me option').allInnerTexts(), ['Nobody (not timed)', 'Sample Alef', 'Sample Beis', 'Other Gimmel', 'Sample Tes'], 'by last name');
+  await page.click('#tops'); assert.equal(await page.isVisible('#go'), true);
+  // Nobody chosen: it moves on by itself, and nothing is saved.
+  await page.click('[data-mode=yachid]'); await page.click('#go'); await pass(170); assert.equal((await see())[0], 'קרבנות'); await page.click('#go'); await page.click('#over');
+
+  await page.selectOption('#me select', 'Sample Beis'); assert.equal(await page.innerText('#me span'), 'Sample Beis'); await shot('timed-start');
+  await tap('הודו'); await page.click('#go'); assert.equal(await page.innerText('#go'), 'Next'); assert.equal(await page.innerText('#skip'), 'Pause');
+  await jump(140); assert.deepEqual(await see(), ['הודו', '+0:15'], 'it waits for him'); await shot('timed-over');
+  await page.click('#go'); await jump(30); await page.click('#skip'); await jump(500); assert.equal(await page.innerText('#go'), 'Continue'); await page.click('#go'); await jump(10);
+  await page.click('#go'); assert.equal((await see())[0], 'ברוך שאמר'); await jump(5); await page.reload(); await jump(5);
+  // Back carries on with the part where it was.
+  await page.click('#back'); assert.deepEqual(await see(), ['מזמור שיר', '0:25']); await jump(3); await page.click('#go'); assert.deepEqual(await see(), ['ברוך שאמר', '0:15']); await jump(10);
+  for (let i = 0; i < 40 && await page.innerText('#go') !== 'Finish'; i++) { await page.click('#go'); await jump(20); }
+  await page.click('#go'); await eventually('saved', () => g.doc.times.length === 1);
+  const saved = g.doc.times[0]; assert.equal(saved.name, 'Sample Beis'); assert.equal(saved.way, 'yachid');
+  assert.equal(saved.parts.hodu, 140); assert.equal(saved.parts.mizmorshir, 43, 'without the pause'); assert.equal(saved.parts.boruch, 20); assert.equal(saved.parts.brachos, undefined); assert.equal(saved.parts.shmone, undefined, '20 seconds is not Shemoneh Esrei');
+  assert.match(await page.innerText('#next'), /^Parts saved\. \d+ missing for the whole davening\.$/); await shot('timed-done');
+  await jump(61); assert.equal(g.doc.times.length, 1);
+  await page.click('#go'); assert.equal(await page.innerText('#go'), 'Next'); await page.click('#skip'); await page.click('#over'); assert.equal(g.doc.times.length, 1, 'Start over saves nothing');
+  // Left in the middle: what was finished counts, once.
+  await tap('שמונה עשרה'); await page.click('#go'); await jump(200); await page.click('#go'); await jump(5); await page.clock.fastForward(20 * 3600e3); await jump(1);
+  await eventually('the rest', () => g.doc.times.length === 2); assert.deepEqual(g.doc.times[1].parts, { shmone: 200 }); assert.equal(await page.innerText('#go'), 'Start');
+  assert.equal(new Date(g.doc.times[1].at).getDate(), 29);
+  assert.deepEqual(errors, []);
+});
+
+test('the boards: whole davening and each part, today, this week and all time', async t => {
+  // 29 December 2026 is a Tuesday.
+  const g = store([row('a', 'Sample Alef', day(29, 6), 30), row('b', 'Sample Beis', day(27), 25, { shmone: 300 }), row('c', 'Other Gimmel', day(20), 20), row('d', 'Sample Alef', day(28), 40, { hodu: 10 }), row('e', 'Sample Beis', day(29, 5), 90, { aleinu: undefined }),
+    row('f', 'Sample Tes', day(29), 9, {}, 'minyan'), row('g', 'Somebody Gone', day(29), 5)]);
+  const { page, context, errors, shot, url } = await open(t, { github: g.route, hash: '#key=good', locked: true });
+  await page.waitForSelector('#me'); assert.equal(page.url(), url, 'the key is not left in the address');
+  await page.click('[data-mode=yachid]'); await page.selectOption('#me select', 'Sample Alef'); await page.click('#tops');
+  const board = async () => (await page.locator('#board ol').first().locator('.who').allInnerTexts()).map(x => x.replace(/\s+/g, ' ').trim());
+  const part = async p => (await page.innerText(`[data-part=${p}]`)).replace(/\s+/g, ' ').trim();
+  assert.equal(await page.getAttribute('[data-since=all]', 'aria-pressed'), 'true');
+  assert.deepEqual(await board(), ['1 Other Gimmel Dec 20, first in 26 parts 9:00', '2 Sample Alef Dec 29, 2 times, average 15:30, first in 1 part 13:30', '3 Sample Beis Dec 27 15:50', 'Sample Tes –'], 'all time');
+  assert.equal(await part('hodu'), '0:10 Sample Alef הודו'); await shot('board');
+  await page.click('[data-since=week]'); assert.deepEqual((await board()).map(x => x.replace(/^(\d?) ?(\w+ \w+).*/, '$1 $2').trim()), ['1 Sample Alef', '2 Sample Beis', 'Other Gimmel', 'Sample Tes']); assert.equal(await part('shmone'), '0:30 Sample Alef שמונה עשרה');
+  await page.click('[data-since=day]'); assert.deepEqual((await board()).map(x => x.slice(-5).trim()), ['13:30', 'eis –', 'mel –', 'Tes –']); await shot('board-today');
+  await page.click('[data-since=all]'); await page.click('[data-part=shmone]'); assert.match(await page.innerText('#boards h2'), /שמונה עשרה/);
+  assert.deepEqual((await board()).map(x => x.match(/^(\d?) ?(\w+ \w+)/).slice(1).join(' ').trim() + ' ' + x.split(' ').at(-1)), ['1 Other Gimmel 0:20', '2 Sample Alef 0:30', '3 Sample Beis 1:30', 'Sample Tes –']); await shot('board-part');
+  await page.click('.back'); await page.click('[data-mode=minyan]'); assert.match((await board()).join(), /^Sample Alef –/, 'Sample Tes had no parts of a minyan, so not the whole davening'); assert.equal(await part('hodu'), '0:09 Sample Tes הודו');
+  // The link for the others.
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']); await page.click('#share'); await page.waitForSelector('#share:text("Copied")'); assert.equal(await page.evaluate(() => navigator.clipboard.readText()), url + '#key=good');
+  for (const [w, h] of [[320, 560], [412, 840], [840, 412], [1280, 720]]) {
+    await page.setViewportSize({ width: w, height: h }); await shot('board-' + w);
+    assert.equal(await page.evaluate(() => [document.documentElement, document.querySelector('#board')].some(e => e.scrollWidth > e.clientWidth)), false, `board at ${w}`);
+    await page.click('#tops'); assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth || document.documentElement.scrollHeight > innerHeight + 1), false, `clock at ${w}`); await shot('named-' + w); assert.ok(await page.evaluate(() => { const [a, b, c] = ['total', 'clock', 'ends'].map(i => document.getElementById(i).getBoundingClientRect()); return b.left - a.right > 6 && c.left - b.right > 6; }), `the line under the time at ${w}`); await page.click('#tops');
+  }
+  assert.deepEqual(errors, []);
+});
+
+test('a davening is never lost and never saved twice', async t => {
+  const g = store([row('a', 'Sample Alef', day(28), 30)]), { page, errors, pass, tap, shot } = await open(t, { github: g.route, hash: '#key=good' });
+  await page.waitForSelector('#me'); await page.selectOption('#me select', 'Sample Alef'); await page.click('[data-mode=yachid]');
+  const daven = async () => { await tap('עלינו'); await page.click('#go'); await pass(70); await page.click('#go'); await pass(11); await page.click('#go'); };
+  // Without internet it waits, and the board shows it already.
+  g.down = true; await daven(); await page.waitForSelector('#next:text("Will be saved when there is internet")'); await shot('waiting');
+  await page.click('#tops'); assert.match(await page.innerText('[data-part=aleinu]'), /0:30/); assert.match(await page.innerText('[data-part=altira]'), /0:11/); await page.click('#tops');
+  await page.reload(); assert.equal(await page.innerText('#me span'), 'Sample Alef'); assert.equal(g.doc.times.length, 1);
+  g.down = false; await pass(61); await eventually('sent later', () => g.doc.times.length === 2); await page.waitForSelector('#next:text("Parts saved.")');
+  // Somebody else saves at the same moment: both are kept.
+  await page.click('#go'); await page.click('#skip'); g.late = () => g.doc.times.push(row('z', 'Sample Tes', day(29), 33)); await daven(); await eventually('both', () => g.doc.times.length === 4);
+  assert.equal(new Set(g.doc.times.map(x => x.id)).size, 4);
+  // A key that ran out is said on the board, and a new one sends what waited. A big file still opens.
+  g.key = 'newer'; g.big = true; await page.click('#go'); await page.click('#skip'); await daven(); await page.waitForSelector('#next:text("Not saved: see Leaderboard")');
+  await page.click('#tops'); await page.fill('#paste', 'newer'); await page.click('#key button'); await eventually('after a new key', () => g.doc.times.length === 5); await page.waitForSelector('#key', { state: 'detached' });
+  assert.deepEqual(g.doc.names, NAMES); assert.deepEqual(errors, []);
 });
