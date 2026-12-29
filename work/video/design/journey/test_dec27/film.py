@@ -51,7 +51,7 @@ def name(c, t, x, y, k, sz, col=INK, a=1.0, ls=0, al='l', glow=0.92, blur=10, z=
     h = skia.Paint(AntiAlias=True, Color=skia.ColorSetARGB(int(255 * glow * a), *halo), MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, blur * 0.42)); c.drawPath(p, h); c.drawPath(p, h)
     c.drawPath(p, skia.Paint(AntiAlias=True, Color=skia.ColorSetA(col, int(skia.ColorGetA(col) * a)))); c.restore()
 UNDER = {'NAZI-OCCUPIED\nPOLAND': 'Occupied Poland', 'NAZI-OCCUPIED\nFRANCE': 'Occupied France', 'DENMARK': 'Denmark', 'NORWAY': 'Norway', 'NETHERLANDS': 'Netherlands', 'BELGIUM': 'Belgium', 'LUXEMBOURG': 'Luxembourg'}   # lands under the Nazis: the ground is darker, so the ink of their names is too
-_P = {}
+_P = {}; CALM = float(os.environ.get('CALM', .75))
 LOWER = {('Lubavitch', 0): 3.5, ('Shklov', 1): 3}      # (a name a little lower beside its dot, so that it does not press on the one above it: Liozna, in the far views)
 def places(n, k, sz, need):
     """the eight places of a name round its dot (right, left, above, below, the four corners), each with its nearest letter `need` px from the dot's middle: the text's left end and its baseline, from the dot"""
@@ -102,11 +102,12 @@ STRAIGHT = {'alter_rebbe': [14605, 15325, 17017], 'tzemach_tzedek': [3710]}     
 LEAST = {'tzemach_tzedek': [(1562, 1.9, 1415, 1795)]}      # (Lubavitch to Peterburg 1843: no farther out than this, so that RUSSIAN EMPIRE has gone out at the bottom before it comes in at the top)
 REST = {'alter_rebbe': [400]}                 # (the Alter Rebbe is born: the camera sets out for Liozna as the caption comes, and comes to rest there long and softly; notes 295, 297)
 TRIP = {'alter_rebbe': [(12148, 12088, 12223, 1.22, 0, -140)]}      # (to Peterburg, 1798)
-REGION = {'alter_rebbe': [(0, 6600, 'WHITE RUSSIA', 30.39, 54.025, 164, 18, .95), (0, 6600, 'VOLIN', 25.45, 50.47, 105, 17), (0, 6600, 'PODOLYE', 26.9, 48.93, 125, 17), (0, 6600, 'UKRAINE', 29.8, 49.8, 120, 19), (0, 6600, 'LITTLE RUSSIA', 32.9, 50.6, 205, 19, .75), (0, 6600, 'LITTLE POLAND', 20.6, 50.78, 165, 19, .75)]}; RAL = int(os.environ.get('RAL', 180))   # (from, to, name, where, how wide and how high at 1 px a km, the gap between its words: the regions as the Rebbeim called them, notes 311 to 317, docs/REGIONS.md: one line spread over its land, thin and grey, growing a little as the camera comes near; each only in its years)
-def spread(t, w0, sz0, sc, gap=.9, _c={}):
+REGION = {'alter_rebbe': [(0, 6600, 'WHITE RUSSIA', 30.66, 54.85, 158, 18, .85, .33), (0, 6600, 'VOLIN', 25.45, 50.47, 69, 17), (0, 6600, 'PODOLYE', 26.9, 48.93, 104, 17), (0, 6600, 'UKRAINE', 29.8, 49.8, 109, 18), (0, 6600, 'LITTLE RUSSIA', 32.9, 50.6, 181, 18, .85), (0, 6600, 'LITTLE POLAND', 20.48, 50.78, 164, 18, .85)]}; RAL = int(os.environ.get('RAL', 180)); RK = os.environ.get('RK', 'i')   # (from, to, name, where, how wide and how high at 1 px a km, the gap between its words: the regions as the Rebbeim called them, notes 311 to 317, docs/REGIONS.md: one line spread over its land, thin and grey, growing a little as the camera comes near; each only in its years)
+def spread(t, w0, sz0, sc, gap=.9, lead=None, _c={}):
     """a region's name at this scale: letter size, each letter's middle and each word's two ends, from the name's middle"""
-    if (t, gap) not in _c: _c[t, gap] = np.array([width(ch, 'r', 100) / 100 if ch != ' ' else gap for ch in t])
-    k = max(sc, .8); sz = sz0 * k ** .16; w = w0 * k ** .3; a = _c[t, gap] * sz; g = (w - a.sum()) / (len(t) - 1); x = np.r_[0, np.cumsum(a + g)][:-1] - w / 2; q = [m.span() for m in re.finditer(r'\S+', t)]
+    if (t, gap) not in _c: _c[t, gap] = np.array([width(ch, RK, 100) / 100 if ch != ' ' else gap for ch in t])
+    k = max(sc, .8); sz = sz0 * k ** .16; w = w0 * k ** .22; a = _c[t, gap] * sz; g = (w - a.sum()) / (len(t) - 1); x = np.r_[0, np.cumsum(a + g)][:-1] - (w / 2 if lead is None else w * (1 + lead))      # (lead: the name stands to the left of its spot, this part of its width away from it)
+    q = [m.span() for m in re.finditer(r'\S+', t)]
     return sz, [(ch, x[i] + a[i] / 2) for i, ch in enumerate(t) if ch != ' '], [(x[p], x[q_ - 1] + a[q_ - 1]) for p, q_ in q]
 SEE = {'alter_rebbe': [(0, 72, 1.02, 'Liozna', 1075, 125), (645, 1575, 9.216, 'Liozna', 925, 326), (1955, 2410, 1.1, 'Liozna', 1130, 112), (2905, 3770, 7.5, 'Liozna', 862, 440), (3958, 5403, 3.9, 'Liozna', 1000, 400), (5665, 5890, 3.3, 'Liozna', 1500, 420), (6190, 6600, 8.5, 'Liozna', 1180, 700)]}      # (from, to, px a km, a town and where it stands on the picture: note 308, the camera shows what the scene is about and no more)
 INTO = {'rr1930': [(8060, 8724)]}           # (over the ocean to New York, 1929)
@@ -598,7 +599,7 @@ class Film:
                 [s.inked(c, f, t, v, X0, Y0 + (j - (len(q) - 1) / 2) * sz * 1.35 + sz * .36, sz, r[2], ls) for j, v in enumerate(q)]   # (the T'chum is no country: its own colour)
             for t, (x, y), sz, L_, _ in s.regions(f):
                 X0, Y0 = scr((x, y))
-                if -60 < Y0 < H + 60: [name(c, ch, X0 + dx, Y0 + sz * .36, 'r', 20, skia.ColorSetARGB(RAL, 58, 50, 44), 1., 0, 'c', .5, 6, sz / 20) for ch, dx in L_ if -40 < X0 + dx < W + 40]
+                if -60 < Y0 < H + 60: [name(c, ch, X0 + dx, Y0 + sz * .36, RK, 20, skia.ColorSetARGB(RAL, 58, 50, 44), 1., 0, 'c', .5, 6, sz / 20) for ch, dx in L_ if -40 < X0 + dx < W + 40]
             [c.drawRect(skia.Rect.MakeLTRB(*b[:4]), skia.Paint(AntiAlias=True, Color=skia.ColorSetARGB(int(255 * b[4]), 0, 0, 0), BlendMode=skia.BlendMode.kDstOut, MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 7.))) for b in und if b[4] > .01]; c.restore()      # (a country's name that goes by under the date or a caption goes under it: the letters of the two never lie in each other)
             for i, R in s.P.items():
                 r = show(R)
@@ -634,6 +635,10 @@ class Film:
                     q = [w for w in re.split('(' + '|'.join(SHIPS) + ')', l) if w]; x = W / 2 - sum(width(w, 'i' if w in SHIPS else 'm', 42) for w in q) / 2
                     for w in q: k = 'i' if w in SHIPS else 'm'; text(c, w, x, H - 64 - (len(L) - 1 - j) * 56, k, 42, INK, al, 0, 'l', .94, 13); x += width(w, k, 42)
         if under is not None:
+            cap = next((q for q in C['captions'] if q['f0'] <= f < q['f1']), None) if CALM else None
+            if cap:                                                        # (the map behind a caption, softer: mountains, rivers and borders do not run through its letters; its colours stay; note 324)
+                L = s.caps(cap); al = CALM * ease((f - cap['f0']) / 30) * ease((cap['f1'] - f) / 30); y0 = H - 64 - (len(L[1]) - 1) * 56 - 34; Y0 = y0 - 90; m = np.zeros((H - Y0, W), np.float32); m[90:H - 50 - Y0, max(0, int(W / 2 - L[0] / 2)):int(W / 2 + L[0] / 2)] = al; m = cv2.GaussianBlur(m, (0, 0), 24)[..., None]
+                under = under.copy(); b = under[Y0:, :, :3].astype(np.float32); under[Y0:, :, :3] = (b * (1 - m) + cv2.GaussianBlur(b, (0, 0), 16) * m + .5).astype(np.uint8)
             M = skia.Matrix(); M.setTranslate(-cx, -cy); M.postRotate(math.degrees(rot)); M.postScale(sc, sc); M.postTranslate(W / 2, H / 2); v = np.empty((H, W, 4), np.uint8); v[..., :3] = under; v[..., 3] = 255
             sf = skia.Surface.MakeRasterDirect(skia.ImageInfo.Make(W, H, skia.kBGRA_8888_ColorType, skia.kPremul_AlphaType), v, W * 4); over(sf.getCanvas(), M, sc); sf.flushAndSubmit() if hasattr(sf, 'flushAndSubmit') else None; return v[..., :3]
         if layers == 'map': over = None
