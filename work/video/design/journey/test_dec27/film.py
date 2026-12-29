@@ -102,11 +102,11 @@ STRAIGHT = {'alter_rebbe': [14605, 15325, 17017], 'tzemach_tzedek': [3710]}     
 LEAST = {'tzemach_tzedek': [(1562, 1.9, 1415, 1795)]}      # (Lubavitch to Peterburg 1843: no farther out than this, so that RUSSIAN EMPIRE has gone out at the bottom before it comes in at the top)
 REST = {'alter_rebbe': [400]}                 # (the Alter Rebbe is born: the camera sets out for Liozna as the caption comes, and comes to rest there long and softly; notes 295, 297)
 TRIP = {'alter_rebbe': [(12148, 12088, 12223, 1.22, 0, -140)]}      # (to Peterburg, 1798)
-REGION = {'alter_rebbe': [(0, 6600, 'WHITE RUSSIA', 30.66, 54.85, 158, 18, .85, .33), (0, 6600, 'VOLIN', 25.45, 50.47, 69, 17), (0, 6600, 'PODOLYE', 26.9, 48.93, 104, 17), (0, 6600, 'UKRAINE', 29.8, 49.8, 109, 18), (0, 6600, 'LITTLE RUSSIA', 32.9, 50.6, 181, 18, .85), (0, 6600, 'LITTLE POLAND', 20.48, 50.78, 164, 18, .85)]}; RAL = int(os.environ.get('RAL', 180)); RK = os.environ.get('RK', 'i')   # (from, to, name, where, how wide and how high at 1 px a km, the gap between its words: the regions as the Rebbeim called them, notes 311 to 317, docs/REGIONS.md: one line spread over its land, thin and grey, growing a little as the camera comes near; each only in its years)
+REGION = {'alter_rebbe': [(0, 3300, 'WHITE RUSSIA', 28.75, 54.85, 139, 18, .42), (4030, 6600, 'WHITE RUSSIA', 30.0, 54.86, 139, 18, .42), (0, 6600, 'VOLIN', 25.45, 50.47, 63, 17), (0, 6600, 'PODOLYE', 26.9, 48.93, 94, 17), (0, 6600, 'UKRAINE', 29.8, 49.8, 98, 18), (0, 6600, 'LITTLE RUSSIA', 32.9, 50.6, 148, 18, .42), (0, 6600, 'LITTLE POLAND', 20.48, 50.78, 153, 18, .42)]}; RAL = int(os.environ.get('RAL', 180)); RK = os.environ.get('RK', 'i')   # (from, to, name, where, how wide and how high at 1 px a km, the gap between its words: the regions as the Rebbeim called them, notes 311 to 317, docs/REGIONS.md: one line spread over its land, thin and grey, growing a little as the camera comes near; each only in its years)
 def spread(t, w0, sz0, sc, gap=.9, lead=None, _c={}):
     """a region's name at this scale: letter size, each letter's middle and each word's two ends, from the name's middle"""
     if (t, gap) not in _c: _c[t, gap] = np.array([width(ch, RK, 100) / 100 if ch != ' ' else gap for ch in t])
-    k = max(sc, .8); sz = sz0 * k ** .16; w = w0 * k ** .22; a = _c[t, gap] * sz; g = (w - a.sum()) / (len(t) - 1); x = np.r_[0, np.cumsum(a + g)][:-1] - (w / 2 if lead is None else w * (1 + lead))      # (lead: the name stands to the left of its spot, this part of its width away from it)
+    k = max(sc, .8); sz = sz0 * k ** .16; w = w0 * k ** .16; a = _c[t, gap] * sz; g = (w - a.sum()) / (len(t) - 1); x = np.r_[0, np.cumsum(a + g)][:-1] - (w / 2 if lead is None else w * (1 + lead))      # (lead: the name stands to the left of its spot, this part of its width away from it)
     q = [m.span() for m in re.finditer(r'\S+', t)]
     return sz, [(ch, x[i] + a[i] / 2) for i, ch in enumerate(t) if ch != ' '], [(x[p], x[q_ - 1] + a[q_ - 1]) for p, q_ in q]
 SEE = {'alter_rebbe': [(0, 72, 1.02, 'Liozna', 1075, 125), (645, 1575, 9.216, 'Liozna', 925, 326), (1955, 2410, 1.1, 'Liozna', 1130, 112), (2905, 3770, 7.5, 'Liozna', 862, 440), (3958, 5403, 3.9, 'Liozna', 1000, 400), (5665, 5890, 3.3, 'Liozna', 1500, 420), (6190, 6600, 8.5, 'Liozna', 1180, 700)]}      # (from, to, px a km, a town and where it stands on the picture: note 308, the camera shows what the scene is about and no more)
@@ -527,6 +527,7 @@ class Film:
         return tuple(o)
     def regions(s, f):
         if not hasattr(s, '_rg'): s._rg = [(a, b, t, tuple(np.array(pc.ll2(lo, la, s.area), float).ravel()), *g) for a, b, t, lo, la, *g in REGION.get(s.clip, ())]
+        s.rgal = {t: ease((f - a) / 50) if a else 1. for a, b, t, *_ in s._rg if a <= f < b}      # (a region that begins in the middle of a clip comes up softly, with the land it belongs to: White Russia, as Russia takes it in 1772; note 327)
         return [(t, p, *spread(t, g[0], g[1], s.sc[f], *g[2:])) for a, b, t, p, *g in s._rg if a <= f < b]
     def w(s, t, k, sz, ls=0): return s._w.setdefault((t, k, sz, ls), width(t, k, sz, ls))
     def before(s):
@@ -599,7 +600,7 @@ class Film:
                 [s.inked(c, f, t, v, X0, Y0 + (j - (len(q) - 1) / 2) * sz * 1.35 + sz * .36, sz, r[2], ls) for j, v in enumerate(q)]   # (the T'chum is no country: its own colour)
             for t, (x, y), sz, L_, _ in s.regions(f):
                 X0, Y0 = scr((x, y))
-                if -60 < Y0 < H + 60: [name(c, ch, X0 + dx, Y0 + sz * .36, RK, 20, skia.ColorSetARGB(RAL, 58, 50, 44), 1., 0, 'c', .5, 6, sz / 20) for ch, dx in L_ if -40 < X0 + dx < W + 40]
+                if -60 < Y0 < H + 60: [name(c, ch, X0 + dx, Y0 + sz * .36, RK, 20, skia.ColorSetARGB(RAL, 58, 50, 44), s.rgal[t], 0, 'c', .5, 6, sz / 20) for ch, dx in L_ if -40 < X0 + dx < W + 40]
             [c.drawRect(skia.Rect.MakeLTRB(*b[:4]), skia.Paint(AntiAlias=True, Color=skia.ColorSetARGB(int(255 * b[4]), 0, 0, 0), BlendMode=skia.BlendMode.kDstOut, MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 7.))) for b in und if b[4] > .01]; c.restore()      # (a country's name that goes by under the date or a caption goes under it: the letters of the two never lie in each other)
             for i, R in s.P.items():
                 r = show(R)
