@@ -579,8 +579,8 @@
      "lon": -84.353
     }
    ],
-   "start": "",
-   "end": "",
+   "start": "2015",
+   "end": "2019",
    "sides": [
     {
      "who": [
@@ -592,25 +592,41 @@
     {
      "who": [
       "Rabbi Eliyahu Schusterman",
-      "Dina Schusterman"
+      "Dena Schusterman"
      ],
-     "role": "Kicked out of Chabad of Georgia; still a shliach",
+     "role": "Chabad Intown; mushroomized in 5775, a shliach again by 5779",
      "with": []
     }
    ],
    "story": [
     {
      "when": "1997-01",
-     "what": "New brought the Schustermans to Atlanta, for the city and a campus.",
+     "what": "New brings the Schustermans to Atlanta, for the city and a campus, and they open Chabad Intown.",
      "src": [
-      "second"
+      "second",
+      "lub2019"
      ]
     },
     {
-     "when": "",
-     "what": "An Atlanta Jewish Times editorial: \"after nearly two decades of working together in Georgia, Rabbi New kicked Rabbi Schusterman out of the Chabad organization.\"",
+     "when": "2015",
+     "what": "After almost twenty years together, New kicks Schusterman out of Chabad of Georgia, and Chabad Intown is mushroomized. An Atlanta Jewish Times editorial: \"after nearly two decades of working together in Georgia, Rabbi New kicked Rabbi Schusterman out of the Chabad organization.\"",
      "src": [
-      "ajt"
+      "ajt",
+      "ajt2016"
+     ]
+    },
+    {
+     "when": "2016-12",
+     "what": "The Atlanta Jewish Times: Chabad Intown \"has been independent of Chabad of Georgia and the official Chabad-Lubavitch movement since the middle of last year.\" Schusterman is raising money to open Chabad of Decatur and Chabad of Midtown.",
+     "src": [
+      "ajt2016"
+     ]
+    },
+    {
+     "when": "2019",
+     "what": "Schusterman is a shliach again, and Chabad Intown buys a building on the BeltLine.",
+     "src": [
+      "lub2019"
      ]
     }
    ],
@@ -626,12 +642,24 @@
      "by": "Atlanta Jewish Times (seen only as a search snippet; the page is offline)",
      "date": "",
      "url": "https://www.atlantajewishtimes.com/our-view-come-together/"
+    },
+    "ajt2016": {
+     "title": "Chabad Intown: 1 Day to Make $300K",
+     "by": "Atlanta Jewish Times",
+     "date": "2016-12-09",
+     "url": "https://issuu.com/atlantajewishtimes/docs/ajt_december_9_2016_web"
+    },
+    "lub2019": {
+     "title": "A Magnet for Millenials: Chabad Builds on Atlanta's Beltline",
+     "by": "Tzipora Reitman, Lubavitch.com (reprinted by CrownHeights.info)",
+     "date": "2019-02-07",
+     "url": "https://crownheights.info/chabad-news/632555/a-magnet-for-millenials-chabad-builds-on-atlantas-beltline/"
     }
    },
-   "confidence": "low",
-   "open": "The editorial could not be opened; the year and the details are still missing.",
-   "about": "Yossi New brought Eliyahu Schusterman to Atlanta to work in the city and on a campus. After almost twenty years together, New kicked him out of Chabad of Georgia. Schusterman is still a shliach.",
-   "about_he": "הרב יוסי ניו הביא את הרב אליהו שוסטרמן לאטלנטה כדי לפעול בעיר ובקמפוס. אחרי כמעט עשרים שנה ביחד, ניו העיף אותו מחב״ד של ג׳ורג׳יה. שוסטרמן עדיין שליח."
+   "confidence": "medium",
+   "open": "Why New put him out isn't given, and neither is when or how he was taken back as a shliach.",
+   "about": "Yossi New brought Eliyahu Schusterman to Atlanta in 5757 to work in the city and on a campus, and Schusterman built Chabad Intown. After almost twenty years together, in 5775 New kicked him out of Chabad of Georgia and he was mushroomized. Chabad Intown went on as a mushroom and kept growing. By 5779 he was a shliach again, and he still is.",
+   "about_he": "הרב יוסי ניו הביא את הרב אליהו שוסטרמן לאטלנטה בתשנ״ז כדי לפעול בעיר ובקמפוס, ושוסטרמן בנה את חב״ד אינטאון. אחרי כמעט עשרים שנה ביחד, בתשע״ה הוציא אותו ניו מחב״ד של ג׳ורג׳יה והוא הפך לפטרייה. חב״ד אינטאון המשיך כפטרייה והמשיך לגדול. עד תשע״ט הוא חזר להיות שליח, והוא שליח עד היום."
   },
   {
    "id": "marina",
@@ -845,8 +873,8 @@
     }
    },
    "confidence": "high",
-   "about": "After the shooting at Chabad of Poway, its founder, Yisroel Goldstein, pleaded guilty to fraud and was kicked off shlichus. Yonah Fradkin told his son Mendel, who ran it by then, to step down. Mendel refused, so Fradkin kicked him off shlichus too: no Chabad name on the building, and no calling himself a shliach. In 5783 Cunin heard the case and upheld it. At that hearing Goldstein's side was caught recording it in secret, with a transmitter hidden in a pen. Mendel still holds Chabad of Poway, and Fradkin opened a new Chabad nearby.",
-   "about_he": "אחרי הפיגוע בבית חב״ד בפוואי, המייסד, הרב ישראל גולדשטיין, הודה בהונאה והוצא מהשליחות. הרב יונה פרדקין הורה לבנו מענדל, שניהל אז את המקום, להתפטר. מענדל סירב, ופרדקין הוציא גם אותו מהשליחות: בלי השם חב״ד על הבניין, ובלי לקרוא לעצמו שליח. בתשפ״ג שמע הרב שלמה קונין את הטענות ואישר את ההחלטה. בדיון הזה נתפס הצד של גולדשטיין מקליט אותו בסתר, במשדר שהוסתר בתוך עט. מענדל עדיין מחזיק בחב״ד פוואי, ופרדקין פתח בית חב״ד חדש בסביבה."
+   "about": "After the shooting at Chabad of Poway, its founder, Yisroel Goldstein, pleaded guilty to fraud and was kicked off shlichus. Yonah Fradkin told his son Mendel, who ran it by then, to step down. Mendel refused, so Fradkin kicked him off shlichus too: no Chabad name on the building, and no calling himself a shliach. In 5783 Cunin heard the case and upheld it. At that hearing Goldstein's side was caught recording it in secret, with a transmitter hidden in a pen. Mendel held on to Chabad of Poway, and Fradkin opened a new Chabad nearby.",
+   "about_he": "אחרי הפיגוע בבית חב״ד בפוואי, המייסד, הרב ישראל גולדשטיין, הודה בהונאה והוצא מהשליחות. הרב יונה פרדקין הורה לבנו מענדל, שניהל אז את המקום, להתפטר. מענדל סירב, ופרדקין הוציא גם אותו מהשליחות: בלי השם חב״ד על הבניין, ובלי לקרוא לעצמו שליח. בתשפ״ג שמע הרב שלמה קונין את הטענות ואישר את ההחלטה. בדיון הזה נתפס הצד של גולדשטיין מקליט אותו בסתר, במשדר שהוסתר בתוך עט. מענדל נשאר עם חב״ד פוואי, ופרדקין פתח בית חב״ד חדש בסביבה."
   },
   {
    "id": "westborough",
@@ -4160,8 +4188,8 @@
    "related": [
     "poway"
    ],
-   "about": "Yehuda Hadjadj ran Chabad at UCSD under Yonah Fradkin. In 5782 he was convicted in federal court in the same donation-matching scheme that sent Yisroel Goldstein of Poway to prison. Before the Vaad Hashluchim of San Diego he agreed to stop using the Chabad name, then kept calling himself a shliach. In Elul 5782 Fradkin kicked him off shlichus, the same week he moved against Mendel Goldstein in Poway, and Chabad of California sent Shmuel and Mushka Cunin to UCSD.",
-   "about_he": "הרב יהודה חדג׳אג׳ ניהל את חב״ד באוניברסיטת סן דייגו תחת הרב יונה פרדקין. בתשפ״ב הורשע בבית משפט פדרלי באותה תוכנית של תרומות מוכפלות שבגללה נשלח הרב ישראל גולדשטיין מפוואי לכלא. לפני ועד השלוחים של סן דייגו הסכים להפסיק להשתמש בשם חב״ד, ואחר כך המשיך לקרוא לעצמו שליח. באלול תשפ״ב פרדקין הוציא אותו מהשליחות, באותו שבוע שבו פעל נגד הרב מענדל גולדשטיין בפוואי, וחב״ד של קליפורניה שלחה את הרב שמואל ומושקא קונין לאוניברסיטה."
+   "about": "Yehuda Hadjadj ran Chabad at UCSD under Yonah Fradkin. In 5782 he was convicted in federal court in the same donation-matching scheme that sent Yisroel Goldstein of Poway to prison. Before the Vaad Hashluchim of San Diego he agreed to stop using the Chabad name, then kept calling himself a shliach. In Elul 5782 Fradkin kicked him off shlichus, the same week he moved against Mendel Goldstein in Poway, and Chabad of California sent Shmuel and Mushka Cunin to UCSD. Hadjadj went on at UCSD as a mushroom.",
+   "about_he": "הרב יהודה חדג׳אג׳ ניהל את חב״ד באוניברסיטת סן דייגו תחת הרב יונה פרדקין. בתשפ״ב הורשע בבית משפט פדרלי באותה תוכנית של תרומות מוכפלות שבגללה נשלח הרב ישראל גולדשטיין מפוואי לכלא. לפני ועד השלוחים של סן דייגו הסכים להפסיק להשתמש בשם חב״ד, ואחר כך המשיך לקרוא לעצמו שליח. באלול תשפ״ב פרדקין הוציא אותו מהשליחות, באותו שבוע שבו פעל נגד הרב מענדל גולדשטיין בפוואי, וחב״ד של קליפורניה שלחה את הרב שמואל ומושקא קונין לאוניברסיטה. חדג׳אג׳ המשיך באוניברסיטה כפטרייה."
   },
   {
    "id": "chai-center",
@@ -7296,7 +7324,6 @@
   "Rabbi Shmulik Naparstek": "הרב שמוליק נפרסטק",
   "Rabbi Yossi New": "הרב יוסי ניו",
   "Rabbi Eliyahu Schusterman": "הרב אליהו שוסטרמן",
-  "Dina Schusterman": "דינה שוסטרמן",
   "Rabbi Yisrael Deren": "הרב ישראל דרן",
   "Rabbi Moshe Shemtov": "הרב משה שם טוב",
   "Rabbi Yonah Fradkin": "הרב יונה פרדקין",
@@ -7505,6 +7532,7 @@
   "Rabbi Yeshaya Cohen": "הרב ישעיה אלעזר כהן",
   "Rabbi Shmuel Kaplan": "הרב שמואל קפלן",
   "Rabbi Dovid Fischer": "ר׳ דוד פישר",
-  "Rabbi Yosef Boruch Spielman": "הרב יוסף ברוך שפילמן"
+  "Rabbi Yosef Boruch Spielman": "הרב יוסף ברוך שפילמן",
+  "Dena Schusterman": "דינה שוסטרמן"
  }
 }
