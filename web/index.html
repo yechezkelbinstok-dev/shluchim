@@ -4438,8 +4438,11 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
   // (a kicked-off or mushroom house's fight is the answer to "Why kicked off?", under that fold, not
   // a Politics button: owner, Dec 28: "on the actual center where the person was ... mushroomized ... maybe it should
   // be more akin to why they were kicked off or something and framed like that")
+  // (only a house that was on and was taken off, the green ones: a mushroom, red, was never on, and its fight goes under
+  // Politics like any house's; owner, Dec 29: "Why kicked off makes zero sense for mushroom cards like Pil. If it's red
+  // not green that means they were clearly never on")
   const whyFold = (c) => {
-    if (!c.formerly && !c.mushroom) return '';
+    if (!c.formerly) return '';
     const pol = polList('centers', [c.id]);
     if (!c.why && !pol) return '';
     return `<details class="cc-why${c.formerly ? '' : ' mush'}"><summary>${HE ? 'למה סולק?' : 'Why kicked off?'}</summary>${
@@ -4460,13 +4463,13 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
       const c = d.centers[0];
       return `${ccHead({ cls: c.formerly ? 'former' : c.mushroom ? 'mush' : '', t, mini, kick: c.formerly ? formerKick(c) : c.mushroom ? mushKick(c) : flag ? `<p class="cc-kick flag">${icon('star')}${capKicker(cap1)}</p>` : '', crumb: flag ? '' : crumb,
         title: esc(c.name), sub: esc([c.type, c.city].filter(Boolean).join(', ')), act: pageChip(c) })}
-        <div class="cc-body">${(c.mushroom || c.formerly) && c.network ? netBox(c) : ''}${memorialHTML(c)}${peopleBlock(c.personnel, c.formerly ? 'var(--former-av)' : c.mushroom ? 'var(--mush-av)' : t, c.mushroom || c.formerly ? '' : photoIf(s, c.personnel))}${flag ? ctxRow(s, shetachLine(d.piece, true)) : ''}${whyFold(c)}${c.mushroom || c.formerly ? '' : polBlock('centers', [c.id])}${editBtn(c)}</div>`;
+        <div class="cc-body">${(c.mushroom || c.formerly) && c.network ? netBox(c) : ''}${memorialHTML(c)}${peopleBlock(c.personnel, c.formerly ? 'var(--former-av)' : c.mushroom ? 'var(--mush-av)' : t, c.mushroom || c.formerly ? '' : photoIf(s, c.personnel))}${flag ? ctxRow(s, shetachLine(d.piece, true)) : ''}${whyFold(c)}${c.formerly ? '' : polBlock('centers', [c.id])}${editBtn(c)}</div>`;
     }
     const rows = d.centers.map((c) => {
       const cap = capitalOfCenter.get(c.id);
       const tag = c.formerly ? `<span class="cc-tag former">${icon('kick')}${HE ? 'סולק ממרכז' : 'Kicked off Merkos'}</span>` : c.mushroom ? `<span class="cc-tag mush">${icon('mush')}${tr('Mushroom')}</span>` : cap && !cap.world ? `<span class="cc-tag flag">${icon('star')}${capKicker(cap)}</span>` : '';
       return `<section class="cc-row${c.formerly ? ' former' : c.mushroom ? ' mush' : ''}"><div class="cc-rtext"><h3>${esc(c.name)}</h3>${c.type ? `<p class="cc-sub">${esc(c.type)}</p>` : ''}<div class="who">${personnelHTML(c.personnel)}</div>${tag}${
-        (c.mushroom || c.formerly) && c.network ? netBox(c) : ''}${whyFold(c)}${c.mushroom || c.formerly ? '' : polBlock('centers', [c.id])}${editBtn(c)}</div>${pageGo(c)}</section>`;
+        (c.mushroom || c.formerly) && c.network ? netBox(c) : ''}${whyFold(c)}${c.formerly ? '' : polBlock('centers', [c.id])}${editBtn(c)}</div>${pageGo(c)}</section>`;
     }).join('');
     return `${ccHead({ cls: allFormer ? 'former' : allMush ? 'mush' : '', t, mini, crumb, title: esc(d.centers[0].city || tr('Same address')), sub: HE ? `${n} מוסדות בכתובת זו` : `${n} listings at this address` })}<div class="cc-body">${rows}</div>`;
   }
