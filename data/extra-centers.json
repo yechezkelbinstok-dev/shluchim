@@ -4712,6 +4712,30 @@
       "mushroom": "Rabbi Levy Hendel's shul: neither it nor he is on chabad.org; the DansDeals \"Master List Of Unofficial Chabad Houses\" (forums.dansdeals.com, topic 102660, edited Oct 7, 2026) lists it as unofficial. (Anash.org calls him a shliach.)"
     },
     {
+      "id": "extra-us-crown-heights-dovrei-ivrit",
+      "name": "Merkaz Dovrei Ivrit",
+      "city": "Brooklyn",
+      "lat": 40.66957,
+      "lon": -73.94026,
+      "precision": "exact",
+      "note": "845 Eastern Parkway, Crown Heights: a shul, a yeshiva (opened 19 Kislev 5771) and a guest house, for New York's Hebrew speakers",
+      "source": "The owner (Dec 29, 2026: \"Merkoz dovrei ivrit is a mushroom in crown heights on eastern pkwy\"); Chabadpedia, \"מרכז דוברי עברית ניו יורק\" and \"גבריאל אביכזר\" (copy of 24 Dec 2026); US Census geocoder (845 Eastern Pkwy); not on chabad.org",
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Gavriel",
+          "lastName": "Avichzer",
+          "position": "Director"
+        },
+        {
+          "title": "Mrs.",
+          "firstName": "Nechama Dina",
+          "lastName": "Avichzer"
+        }
+      ],
+      "mushroom": "The owner ruled it a mushroom (Dec 29, 2026). Neither it nor Rabbi Gavriel Avichzer is on chabad.org. Chabadpedia: he began it as a bochur at 770, from Torah classes by phone for Israelis in New York, and after his marriage moved it to 845 Eastern Parkway."
+    },
+    {
       "id": "extra-us-staten-island-kogan",
       "name": "Jewish Russian Learning Center",
       "city": "Staten Island",
