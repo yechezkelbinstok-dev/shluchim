@@ -825,3 +825,7 @@ Counted on the last picture of Part 3 (dots / how many lie on top of each other)
      - Their answer: "Just to it yeah" (= just do it). In work.
      - **318 done and SENT, Dec 29 (Part1_piece1_v6.mp4), waiting for their word.** Out of the far views: Ludmir, Lutzk, Dubno, Zamoshtch, Reisha, Pinchov, Berditchev, Belaya Tzerkov, Koretz (40 towns now, 49 before). No other town moved. UKRAINE in the middle of its land (29.8 E 49.8 N), VOLIN lower, nearer the middle of its land (25.45 E 50.47 N), LITTLE POLAND a bit narrower and off the Vistula (20.6 E 50.78 N, 165). Checks: no name begins or ends inside the picture; jumps only in the corner date; joins without a shift; 12 frames of the finished video looked at.
      - For the rest of the film: towns, regions and the camera's distance are judged TOGETHER at every far view, "is it too much?", not only "does anything touch?". When something is added, look what can go.
+
+319. (Dec 29, after Part1_piece1_v6.mp4.) "Should be volin or volhin?"
+     - A question; answered from the writing of the Rebbeim, nothing changed on the map.
+     - Found: Volin stays. The Alter Rebbe (letter on the polished knives) writes וואלין; the Frierdiker Rebbe writes וואהלין (the long letter), where the hei comes BEFORE the lamed and is the silent hei of the old Yiddish spelling, as in יאהר. A spelling with the hei after the lamed (וואלהין, "Volhin") does not occur once in Chabadpedia (וואלין 8, וואהלין 37, ווהלין 22 times); that order comes from the English "Volhynia".
