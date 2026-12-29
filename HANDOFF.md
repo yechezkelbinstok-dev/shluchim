@@ -116,6 +116,9 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
   ("Groner kicks Chaim Herzog off shlichus in Melbourne") has `offMap` in data/politics.json: the cards (Groner's on
   Australia, Herzog's house 118342) skip it; the politics page still has it. To show it again, delete that line (and
   copy the file to web/data/). Gutnick's two fights stay on the Australia card.
+- **The Yechi sign story (`yeshivah-yechi`): the Melbourne group are elokistim.** Owner, Dec 29: "The thing in the
+  gutnick story was elokistim"; "don't use any sympathy towards the Elokistim in the way you write it". Written as
+  elokistim who say the Rebbe is G-d and broke the fast (CrownHeights.info's own headline: "Moshiach Worshippers").
 - **Yeshiva types: "Mesivta" and "Beis Medrash", no slash.** Owner, Dec 29: "High school boys is yeshiva migdal
   haemek????? It's a fucking MESIVTA!!!!", then "I meant to say migdal is a Zal" and "And no slash / There's mesivta
   and beis medrash". chabad.org's "Yeshivah Ketanah/Mesivtah" is now "Mesivta" and "Yeshivah Gedolah" "Beis Medrash"
