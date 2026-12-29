@@ -52,6 +52,7 @@ def name(c, t, x, y, k, sz, col=INK, a=1.0, ls=0, al='l', glow=0.92, blur=10, z=
     c.drawPath(p, skia.Paint(AntiAlias=True, Color=skia.ColorSetA(col, int(skia.ColorGetA(col) * a)))); c.restore()
 UNDER = {'NAZI-OCCUPIED\nPOLAND': 'Occupied Poland', 'NAZI-OCCUPIED\nFRANCE': 'Occupied France', 'DENMARK': 'Denmark', 'NORWAY': 'Norway', 'NETHERLANDS': 'Netherlands', 'BELGIUM': 'Belgium', 'LUXEMBOURG': 'Luxembourg'}   # lands under the Nazis: the ground is darker, so the ink of their names is too
 _P = {}
+LOWER = {('Lubavitch', 0): 3.5}      # (a name a little lower beside its dot, so that it does not press on the one above it: Liozna, in the far views)
 def places(n, k, sz, need):
     """the eight places of a name round its dot (right, left, above, below, the four corners), each with its nearest letter `need` px from the dot's middle: the text's left end and its baseline, from the dot"""
     q = (n, k, sz, round(need, 2))
@@ -521,7 +522,7 @@ class Film:
         """the eight places of a name (right, left, above, below, the four corners); a look with +: a hair farther out, for the whole film, at a town where he stops: his dot is bigger than the town's, and the name never moves (notes 168, 185, 193, 200, 202)"""
         wide = kd[-1] == '+'; kd = kd.rstrip('+'); k, sz, dot, _ = s.ST[kd]; w = s._w.setdefault((n, kd), width(n, k, sz)); o = []
         for i, (x, y) in enumerate(places(n, k, sz, max(12.6, dot * .68 + s.GAP[kd]) if wide else dot * .68 + s.GAP[kd])):
-            y1 = Y + sz * .5 if i < 2 else Y + y + (sz * .1 if i in (2, 4, 6) else 0); x += NUDGE.get(n, 0) * (i in (2, 3)); o.append((X + x, y1 - sz * (1 if i < 2 else .8), X + x + w, y1))
+            y1 = Y + sz * .5 + LOWER.get((n, i), 0) if i < 2 else Y + y + (sz * .1 if i in (2, 4, 6) else 0); x += NUDGE.get(n, 0) * (i in (2, 3)); o.append((X + x, y1 - sz * (1 if i < 2 else .8), X + x + w, y1))
         return tuple(o)
     def regions(s, f):
         if not hasattr(s, '_rg'): s._rg = [(a, b, t, tuple(np.array(pc.ll2(lo, la, s.area), float).ravel()), *g) for a, b, t, lo, la, *g in REGION.get(s.clip, ())]
@@ -611,7 +612,7 @@ class Film:
                     if len(L) > 1: b2 = [s.boxes(n, v + wide, X0, Y0)[q] for v, _ in L]; g = L[1][1]; bx = tuple(p + (e - p) * g for p, e in zip(*b2)); z1 = s.ST[L[0][0]][1] + (s.ST[L[1][0]][1] - s.ST[L[0][0]][1]) * g; dot = s.ST[L[0][0]][2] + (s.ST[L[1][0]][2] - s.ST[L[0][0]][2]) * g
                     else: z1 = sz
                     if u is L[0][1]: c.drawCircle(X0, Y0, dot, skia.Paint(AntiAlias=True, Color=skia.ColorSetARGB(int(255 * al), 251, 249, 244))); c.drawCircle(X0, Y0, dot * .68, skia.Paint(AntiAlias=True, Color=skia.ColorSetARGB(int(225 * al), 33, 29, 26)))
-                    name(c, n, (bx[0] + bx[2]) / 2, Y0 + z1 * .34 if q < 2 else bx[3] - z1 * .1 if q in (2, 4, 6) else bx[3], k, sz, INK, al * o * u, 0, 'c', .92, 9, z1 / sz)
+                    name(c, n, (bx[0] + bx[2]) / 2, Y0 + z1 * .34 + LOWER.get((n, q), 0) if q < 2 else bx[3] - z1 * .1 if q in (2, 4, 6) else bx[3], k, sz, INK, al * o * u, 0, 'c', .92, 9, z1 / sz)
                 if hid:
                     for d_, B in ((True, und[:2]), (False, und[2:])):
                         if any(b in hid for b in B): c.drawRect(skia.Rect.MakeLTRB(min(b[0] for b in B), min(b[1] for b in B) + 6 * (not d_), max(b[2] for b in B), max(b[3] for b in B) - 4 * (not d_)), skia.Paint(AntiAlias=True, Color=skia.ColorSetARGB(int((255 if d_ else 178) * B[0][4]), 0, 0, 0), BlendMode=skia.BlendMode.kDstOut, MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 7.)))
