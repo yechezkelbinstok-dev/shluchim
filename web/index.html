@@ -178,7 +178,7 @@ button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visibl
   display: flex; flex-direction: column;
 }
 .p-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 14px 16px 10px; }
-.p-head h1 { margin: 0; font: 700 20px/1.1 var(--font-map); letter-spacing: -.01em; white-space: nowrap; }
+.p-head h1 { margin: 0; font: 700 20px/1.1 var(--font-map); letter-spacing: -.01em; white-space: nowrap; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
 #panel-toggle { display: none; }
 .p-actions { display: flex; align-items: center; gap: 6px; flex: none; }
 #theme-toggle { width: 34px; height: 34px; padding: 0; border: 1px solid var(--panel-line); background: transparent; border-radius: 999px; cursor: pointer; display: grid; place-items: center; }
@@ -5867,6 +5867,14 @@ const nameCity = (name, city) => `${esc(name)}${city && !flatName(name).includes
     settled: () => { const n = FED.get(`names${V.cur.sfx}`); return !WAITING.length && !!V.cur.fedAll && map.loaded() && (state.labels === 'off' || (!!n && n[0] === V.cur && n[1] === `names|${labelKey()}`)); } };
   document.documentElement.dataset.ready = '1';
 })();
+</script>
+<script>
+  // Six quick taps on the title open the chazan clock (owner, Dec 29: "Make tapping home 6 times goes to the chazzan times")
+  { let taps = [];
+    document.querySelector('.p-head h1').addEventListener('click', (e) => {
+      taps = [...taps.filter((t) => e.timeStamp - t < 4000), e.timeStamp];
+      if (taps.length === 6) { taps = []; location.href = '../chazan/'; }
+    }); }
 </script>
 </body>
 </html>
