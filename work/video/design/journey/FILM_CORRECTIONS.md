@@ -848,3 +848,11 @@ Counted on the last picture of Part 3 (dots / how many lie on top of each other)
      - Rivers: each from spring to mouth as one line, a quarter-step of width at a time, fading toward the spring (prep.py). The west area (America, western Europe) is still the old way: run `prep.py west rivers` and `along again` before its next map pass.
      - The red dot: names at the towns where he stops stand 15.5 px from its middle (was 12.6). Polotzk's name off the border. AUSTRIA's light haze weaker. POLAND-LITHUANIA in 1772 off the Berezina.
      - v7 (Part1_piece1_v7.mp4) checked and sent Dec 29: begin/end inside the picture 0; the only names close together Liozna and Lubavitch; 60 jumps, all in the corner date; joins without a shift; 5400 frames, 60 fps; 12 frames of the finished video looked at. Waiting for their word.
+
+323. (Dec 29, on v7.) "but this also again introduces the problem that White Russia is now shown to be "distant" from Lubavitch Liozna Liadi area / Is there any remedy?"
+
+324. (Dec 29, on v7, right after, stopping my run.) "something about it. Maybe it's what's going on in the bottom with, you know, just like the crowding on the bottom and regions and also cities. I don't know what it is. Maybe it's not crowding, but something about it just doesn't look nice. It looks disgusting and ugly ugh"
+
+325. (Dec 29, on v7.) "Was Ukraine takeh considered an area then btw?"
+
+326. (Dec 29, same message.) "Also dyt overall too many cities like even northern in the map?"
