@@ -101,7 +101,7 @@
     }
    ],
    "start": "2008",
-   "end": "2016",
+   "end": "2021-08",
    "sides": [
     {
      "who": [
@@ -117,7 +117,7 @@
       "Rabbi Yudi Steiner",
       "Rivky Steiner"
      ],
-     "role": "Ran Chabad at GW under Shemtov until he was kicked off shlichus",
+     "role": "Ran Chabad at GW under Shemtov until he was kicked off shlichus, then went on there as a mushroom",
      "with": [
       "David Spier and Joshua Sasouness (donors)",
       "about 1,500 who signed a petition",
@@ -160,7 +160,7 @@
     },
     {
      "when": "2014-12",
-     "what": "Judge Neal Kravitz barred the Steiners from Chabad work within a mile of campus. Shemtov had asked for two miles and all of DC, Maryland and Virginia. Merkos had told Shemtov twice to go to a beis din instead.",
+     "what": "Judge Neal Kravitz barred the Steiners from Chabad work within a mile of campus for two years. Shemtov had asked for two miles and all of DC, Maryland and Virginia. Merkos had told Shemtov twice to go to a beis din instead.",
      "src": [
       "chi464409"
      ]
@@ -170,6 +170,27 @@
      "what": "The students who had been with Steiner ran their own group. Shemtov had its Facebook page taken down, held events under the same name, and sent people to watch theirs.",
      "src": [
       "hatchet"
+     ]
+    },
+    {
+     "when": "2018-02-01",
+     "what": "The DC Court of Appeals throws out the injunction: in rewriting the contract's noncompete clause, the trial judge had barred more than the contract did. It sends the case back to decide what, if anything, can still be enforced, and whether Rivky Steiner, who never signed the contract, could be barred at all.",
+     "src": [
+      "dcca2018"
+     ]
+    },
+    {
+     "when": "2018-12",
+     "what": "At a gala in Manhattan marking ten years of the Steiners' Chabad at GW, George Rohr dedicates the Rohr Chabad Center at GW, which they are building.",
+     "src": [
+      "chi628920"
+     ]
+    },
+    {
+     "when": "2021-08",
+     "what": "Shemtov opens his own Chabad GW townhouse at Washington Circle, across the street from the campus.",
+     "src": [
+      "col2021"
      ]
     }
    ],
@@ -197,15 +218,34 @@
      "by": "CrownHeights.info",
      "date": "2014-12-04",
      "url": "https://crownheights.info/shlichus/462818/shlichus-dispute-calls-territorial-claims-into-question/"
+    },
+    "dcca2018": {
+     "title": "Steiner v. American Friends of Lubavitch (Chabad), Nos. 14-CV-1427 and 15-CV-1203",
+     "by": "District of Columbia Court of Appeals",
+     "date": "2018-02-01",
+     "url": "https://www.dccourts.gov/sites/default/files/2018-02/14-CV-1427_1.pdf"
+    },
+    "chi628920": {
+     "title": "Rohr & Sasouness Dedicate GW Chabad Center at NYC Gala",
+     "by": "CrownHeights.info",
+     "date": "2018-12-24",
+     "url": "https://crownheights.info/chabad-news/628920/rohr-sasouness-dedicate-gw-chabad-center-at-nyc-gala/"
+    },
+    "col2021": {
+     "title": "Chabad Expands in DC With 3 New Centers, New Programs",
+     "by": "COLlive",
+     "date": "2021-08-30",
+     "url": "https://collive.com/chabad-expands-in-dc-with-3-new-centers-new-programs/"
     }
    },
    "confidence": "high",
    "related": [
+    "dc-kaplan",
     "michigan-torah-center",
     "boteach"
    ],
-   "about": "Levi Shemtov sent Yudi Steiner to run Chabad at George Washington University. When Shemtov wouldn't renew his contract, Steiner won his job back at a beis din. A few years later Shemtov kicked him off shlichus, saying he had kept two donations for himself, and took him to a DC court. The judge barred Steiner from doing Chabad work within a mile of the campus.",
-   "about_he": "הרב לוי שם טוב שלח את הרב יודי שטיינר לנהל את חב״ד באוניברסיטת ג׳ורג׳ וושינגטון. כששם טוב לא חידש את החוזה שלו, שטיינר החזיר לעצמו את המשרה בבית דין. כעבור כמה שנים שם טוב הוציא אותו מהשליחות, בטענה שלקח לעצמו שתי תרומות, ותבע אותו בבית משפט בוושינגטון. השופט אסר על שטיינר לעשות פעילות של חב״ד ברדיוס מייל מהקמפוס."
+   "about": "Levi Shemtov sent Yudi Steiner to run Chabad at George Washington University. When Shemtov wouldn't renew his contract, Steiner won his job back at a beis din. A few years later Shemtov kicked him off shlichus, saying he had kept two donations for himself, and took him to a DC court. The judge barred Steiner from doing Chabad work within a mile of the campus for two years. When the two years were up, Steiner went back to running Chabad at GW, as a mushroom.",
+   "about_he": "הרב לוי שם טוב שלח את הרב יודי שטיינר לנהל את חב״ד באוניברסיטת ג׳ורג׳ וושינגטון. כששם טוב לא חידש את החוזה שלו, שטיינר החזיר לעצמו את המשרה בבית דין. כעבור כמה שנים שם טוב הוציא אותו מהשליחות, בטענה שלקח לעצמו שתי תרומות, ותבע אותו בבית משפט בוושינגטון. השופט אסר על שטיינר לעשות פעילות של חב״ד ברדיוס מייל מהקמפוס למשך שנתיים. כשעברו השנתיים, שטיינר חזר לנהל את חב״ד בג׳ורג׳ וושינגטון, כפטרייה."
   },
   {
    "id": "michigan-torah-center",
@@ -6594,6 +6634,112 @@
    "related": [],
    "about": "Yeshaya Cohen came to Almaty in 5754 and built Chabad in Kazakhstan. After he fell out with Berel Lazar, he and all his shluchim in Kazakhstan were mushroomized, and they stayed mushrooms for about twenty years. In Cheshvan 5781, after a Crown Heights businessman had pushed both of them for four years, they made a deal: Cohen accepted Lazar's authority and was put back as head shliach of Kazakhstan, and his shluchim came back with him.",
    "about_he": "הרב ישעיה כהן הגיע לאלמא אטא בתשנ״ד ובנה את חב״ד בקזחסטן. אחרי שהסתכסך עם הרב בערל לאזאר, הוא וכל שלוחיו בקזחסטן הפכו לפטריות, וכך נשארו כעשרים שנה. בחשון תשפ״א, אחרי שאיש עסקים מקראון הייטס לחץ על שניהם ארבע שנים, הם הגיעו להסכם: כהן קיבל את סמכותו של לאזאר וחזר להיות השליח הראשי בקזחסטן, ושלוחיו חזרו איתו."
+  },
+  {
+   "id": "dc-kaplan",
+   "title": "Levi Shemtov and Shmuel Kaplan over Washington",
+   "title_he": "הרב לוי שם טוב והרב שמואל קפלן על וושינגטון",
+   "kinds": [
+    "turf",
+    "beis-din"
+   ],
+   "where": [
+    {
+     "place": "Washington, DC",
+     "country": "US",
+     "lat": 38.9072,
+     "lon": -77.0369
+    }
+   ],
+   "start": "1978",
+   "end": "2017-01",
+   "sides": [
+    {
+     "who": [
+      "Rabbi Levi Shemtov"
+     ],
+     "role": "Holds that everything Chabad does in Washington is his",
+     "with": [
+      "Rabbi Avraham Shemtov"
+     ]
+    },
+    {
+     "who": [
+      "Rabbi Shmuel Kaplan"
+     ],
+     "role": "Claimed Washington's campuses and community work for himself and his shluchim",
+     "with": [
+      "Rabbi Yudi Steiner"
+     ]
+    }
+   ],
+   "others": [
+    "Rabbis Gedalya Oberlander, Chaim Yehuda Rabinovitch and Binyomin Kuperman, the beis din"
+   ],
+   "story": [
+    {
+     "when": "1978",
+     "what": "Steiner's court papers say that Kaplan's claim to Washington's community and campus work goes back to 5738, that Rabbi Hodakov agreed to it, and that Avraham Shemtov agreed to it in a signed letter to Kaplan, leaving the Shemtovs only the political work.",
+     "src": [
+      "chi462818"
+     ]
+    },
+    {
+     "when": "2012",
+     "what": "Levi Shemtov's new contract with Yudi Steiner names Shemtov the \"ultimate rabbinic and executive authority over Chabad-Lubavitch activities in Washington, DC—governmental, communal and local, including the universities\".",
+     "src": [
+      "dcca2018"
+     ]
+    },
+    {
+     "when": "2014-12",
+     "what": "Shemtov takes Steiner to court over GW. Steiner answers that Shemtov has no such authority: Kaplan \"has a prior and more authoritative claim on communal and university Chabad activities\" in Washington.",
+     "src": [
+      "chi462818"
+     ]
+    },
+    {
+     "when": "2017-01",
+     "what": "Kaplan had taken Shemtov to the Vaad Rabbonei Lubavitch, asking that he or his shluchim be allowed to work on Washington's campuses, with young professionals and downtown. The beis din, Rabbis Gedalya Oberlander, Chaim Yehuda Rabinovitch and Binyomin Kuperman, rules entirely for Shemtov: he \"is considered the regional director of the city, and every activity that is done in Washington must be with his agreement and confirmed consent\". Kaplan keeps Maryland, as long as he stays out of Shemtov's government work. Both sign the ruling.",
+     "src": [
+      "col2017",
+      "chi564938"
+     ]
+    }
+   ],
+   "src": {
+    "col2017": {
+     "title": "Chabad Bais Din Rules on DC",
+     "by": "COLlive",
+     "date": "2017-01-23",
+     "url": "https://collive.com/chabad-bais-din-rules-on-dc/"
+    },
+    "chi564938": {
+     "title": "Top Chabad Court: D.C. Is Shemtov's Exclusive Domain",
+     "by": "CrownHeights.info, from the Jewish Exponent",
+     "date": "2017-02-08",
+     "url": "https://crownheights.info/chabad-news/564938/top-chabad-court-d-c-is-shemtovs-exclusive-domain/"
+    },
+    "chi462818": {
+     "title": "Shlichus Dispute Calls Territorial Claims into Question",
+     "by": "CrownHeights.info",
+     "date": "2014-12-04",
+     "url": "https://crownheights.info/shlichus/462818/shlichus-dispute-calls-territorial-claims-into-question/"
+    },
+    "dcca2018": {
+     "title": "Steiner v. American Friends of Lubavitch (Chabad), Nos. 14-CV-1427 and 15-CV-1203",
+     "by": "District of Columbia Court of Appeals",
+     "date": "2018-02-01",
+     "url": "https://www.dccourts.gov/sites/default/files/2018-02/14-CV-1427_1.pdf"
+    }
+   },
+   "confidence": "high",
+   "open": "When Kaplan brought his claim isn't given. The 5738 arrangement is known only from Steiner's court papers as CrownHeights.info reported them.",
+   "related": [
+    "gw"
+   ],
+   "about": "When Levi Shemtov took Yudi Steiner to court over GW, Steiner answered that Washington's campuses and community work weren't Shemtov's but Shmuel Kaplan's, from Maryland: Rabbi Hodakov had agreed to that in 5738, leaving Shemtov only the political work. Kaplan took Shemtov to the Vaad Rabbonei Lubavitch, asking for the campuses, the young professionals and downtown Washington. In 5777 the beis din ruled entirely for Shemtov: everything Chabad does in Washington needs his consent. Kaplan kept Maryland.",
+   "about_he": "כשהרב לוי שם טוב תבע את הרב יודי שטיינר בבית משפט על ג׳ורג׳ וושינגטון, שטיינר השיב שהקמפוסים והפעילות בקהילה בוושינגטון אינם של שם טוב אלא של הרב שמואל קפלן ממרילנד: הרב חודקוב הסכים לכך בתשל״ח, והשאיר לשם טוב רק את הפעילות הפוליטית. קפלן תבע את שם טוב לדין תורה בוועד רבני ליובאוויטש, ודרש את הקמפוסים, את הצעירים העובדים ואת מרכז העיר. בתשע״ז פסק בית הדין לגמרי לטובת שם טוב: כל מה שחב״ד עושה בוושינגטון צריך את הסכמתו. קפלן נשאר עם מרילנד."
   }
  ],
  "people": [
@@ -6982,6 +7128,12 @@
    "heads": [
     "kazakhstan"
    ]
+  },
+  {
+   "name": "Rabbi Shmuel Kaplan",
+   "heads": [
+    "maryland"
+   ]
   }
  ],
  "names_he": {
@@ -7201,6 +7353,7 @@
   "Rabbi Bentzion Pil": "הרב בן ציון פיל",
   "Rabbi Yosef Langer": "הרב יוסף לנגר",
   "Rabbi Ahron Hecht": "הרב אהרן העכט",
-  "Rabbi Yeshaya Cohen": "הרב ישעיה אלעזר כהן"
+  "Rabbi Yeshaya Cohen": "הרב ישעיה אלעזר כהן",
+  "Rabbi Shmuel Kaplan": "הרב שמואל קפלן"
  }
 }
