@@ -2540,7 +2540,43 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
       }
       if (performance.now() - shown > 700 && S === V.cur && glOK && areasShown(S)) { shown = performance.now(); feed(S, 'names', `some|${ck}|${out.length}`, () => fc(out.slice())); }
     }
-    return fc(out);
+    return fc(holdLone(out));
+  }
+  // A name shows only once most of the names near it on the screen (within 110 px) have room too, so the map zoomed
+  // out doesn't show a lone head shliach's name in a crowd of hidden ones (owner, Dec 29, on Altein and Feller alone
+  // in North America on the world map: "it's so weird how some random ones just still show"). Only neighbours at least a
+  // quarter its size count, so a big country's name still shows among small ones (Brazil, Russia). Main names only (not
+  // short forms or repeats); a name held back starts at a whole zoom step, where its size is its own.
+  function holdLone(out) {
+    const R = 110;
+    const main = out.filter((f) => !f.properties.alt);
+    const pts = main.map((f) => {
+      const [lon, lat] = f.geometry.coordinates, s = Math.sin((clamp(lat, -85, 85) * Math.PI) / 180);
+      return [(lon + 180) / 360, 0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)];
+    });
+    const own = main.map((f) => f.properties.minz), size = main.map((f) => -f.properties.rank); // (rank: −√area, for a main name)
+    const crowded = (i, z) => {
+      const r = R / PX(z);
+      let hid = 0, shown = 0;
+      for (let j = 0; j < main.length; j++) {
+        if (j === i || size[j] < size[i] / 2) continue;
+        const dx = Math.abs(pts[j][0] - pts[i][0]), dy = pts[j][1] - pts[i][1];
+        if (Math.min(dx, 1 - dx) > r || Math.abs(dy) > r || Math.min(dx, 1 - dx) ** 2 + dy * dy > r * r) continue;
+        if (own[j] > z) hid++; else shown++;
+      }
+      return hid > shown;
+    };
+    // (again until nothing moves: a neighbour held back is hidden for the others too)
+    for (let pass = 0, moved = true; moved && pass < 8; pass++) {
+      moved = false;
+      const was = own.slice();
+      main.forEach((f, i) => {
+        let z = was[i];
+        while (z < 14 && crowded(i, z)) z = Math.floor(z) + 1;
+        if (z > own[i]) { own[i] = Math.min(z, f.properties.maxz ?? 30); f.properties.minz = own[i]; moved = true; }
+      });
+    }
+    return out;
   }
   // the map's land in world units, from its areas (all but the smallest islands)
   function landParts(areas) {
@@ -3264,6 +3300,24 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     }
     for (const sfx of ['', '-f']) addOverlay(sfx);
     glOK = true;
+    // On a fast zoom-out the map goes on drawing the closer zoom's names, at that zoom's size, until the names for the
+    // new zoom are laid out, and they pile up on each other (owner, Dec 29, a video: "right when u zoom out there's
+    // crowded names? Fix pls"): from the moment the map is a whole step out of its names until the new ones are in,
+    // the names are hidden.
+    {
+      const NAME_LAYERS = ['names', 'names-alt', 'names-f', 'names-alt-f'], NAME_SRC = ['names', 'names-f'];
+      let fromZ = null, hidden = false;
+      const ready = () => NAME_SRC.every((n) => !map.getSource(n) || map.isSourceLoaded(n));
+      const hide = (h) => {
+        if (h === hidden) return;
+        hidden = h;
+        for (const l of NAME_LAYERS) if (map.getLayer(l)) { map.setPaintProperty(l, 'text-opacity-transition', { duration: 0, delay: 0 }); map.setPaintProperty(l, 'text-opacity', h ? 0 : 1); }
+      };
+      map.on('zoomstart', () => { if (fromZ == null) fromZ = map.getZoom(); });
+      map.on('zoom', () => { if (fromZ != null && Math.floor(map.getZoom()) < Math.floor(fromZ) && !ready()) hide(true); });
+      map.on('sourcedata', (e) => { if (hidden && NAME_SRC.includes(e.sourceId) && ready()) { hide(false); fromZ = map.getZoom(); } });
+      map.on('idle', () => { fromZ = null; hide(false); });
+    }
   }
   function addOverlay(sfx) {
     const flat = sfx === '-f', id = (n) => n + sfx;
