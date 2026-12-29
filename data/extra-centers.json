@@ -5399,6 +5399,18 @@
     }
   ],
   "fixes": {
+    "119338": {
+      "type": "Yeshivah Ketanah/Mesivtah",
+      "why": "chabad.org files Tomchei Tmimim Migdal HaEmek as \"High School - Boys\"; it's a yeshiva (owner, Dec 29: \"High school boys is yeshiva migdal haemek????? It's a fucking MESIVTA!!!!\"). Chabadpedia (תומכי תמימים מגדל העמק) has it as a yeshiva gedola, founded Elul 5737, shiurim א–ג, about 280 bochurim"
+    },
+    "118766": {
+      "type": "Yeshivah Ketanah/Mesivtah",
+      "why": "chabad.org files it as \"High School - Boys\"; it's a yeshiva ketana, by its own name (\"Yeshiva Ketana\", Bnei Brak)"
+    },
+    "2916833": {
+      "type": "Yeshivah Ketanah/Mesivtah",
+      "why": "chabad.org files it as \"High School - Boys\"; it's a mesivta, by its own name (\"Mesivta Chabad Lubavitch Moscow\")"
+    },
     "117565": {
       "formerly": true,
       "personnel": [
@@ -5836,10 +5848,11 @@
       "why": "chabad.org's pin for it (and 15 other Judea, Samaria and other listings) is one stand-in point in the Negev near Yeruham; moved to Merhavia in the Jezreel Valley, its town (moshav or kibbutz not stated) (OpenStreetMap/Nominatim)"
     },
     "119335": {
+      "type": "Yeshivah Gedolah",
       "lat": 32.97061,
       "lon": 35.49347,
       "approx": true,
-      "why": "chabad.org read its street (17 Yerushalayim St, Safed) as the city of Jerusalem and pinned it there; moved to Yerushalayim St in Safed's Old City (OpenStreetMap/Nominatim)"
+      "why": "chabad.org read its street (17 Yerushalayim St, Safed) as the city of Jerusalem and pinned it there; moved to Yerushalayim St in Safed's Old City (OpenStreetMap/Nominatim); and chabad.org files it as \"High School - Boys\": it is Tzfas's yeshiva gedola (Chabadpedia: \"בית לוי יצחק\" leads to \"ישיבת חסידי חב\"ד ליובאוויטש צפת (גדולה)\", \"אפיון=ישיבה גדולה\")"
     },
     "585640": {
       "lat": 31.72628,
