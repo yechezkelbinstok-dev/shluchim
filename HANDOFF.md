@@ -111,6 +111,11 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
 
 ## ▶ Dec 29: fathers on the cards; "No shluchim"; Merkaz Dovrei Ivrit; Chani Hertzel (LIVE)
 
+- **Names stuck off after zooming back in (fixed).** Owner, Dec 29, a photo of the States with no head shliach's
+  name: "often when I zoom back in this fucking happens". The fast zoom-out hide (commit 47fd7ea5) only brought the names
+  back on a names tile loading or the whole map going idle; zoomed back in, their tiles were in memory (no load) while
+  the base map's were still coming, so they stayed off. Now they come back the first frame they're laid out (a `render`
+  check), within 1.5 s at most, with a 180 ms fade. Tested by making the base map's tiles hang: old code stuck, new back.
 - **Fathers (data/fathers.json, 591 people; 709 on the map with a father in all).** Owner, Dec 29: "even if someone's
   father isn't necessarily on shluchus, I think you should still have people's father. And I'm sure you can easily do it
   from all the people you have over there." The card shows it quietly at the end of the line, after the job: "· son of

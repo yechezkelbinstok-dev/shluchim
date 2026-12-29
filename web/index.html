@@ -3306,19 +3306,27 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     // new zoom are laid out, and they pile up on each other (owner, Dec 29, a video: "right when u zoom out there's
     // crowded names? Fix pls"): from the moment the map is a whole step out of its names until the new ones are in,
     // the names are hidden.
+    // They come back the first frame the names are laid out, and within 1.5 s whatever happens. They used to wait for
+    // a names tile to load, or for the whole map to be still: zoomed back in, the names' tiles were all in memory already
+    // (no load to wait for) while the base map's tiles were still coming, so every head shliach's name stayed off
+    // (owner, Dec 29, a photo of the States with none: "often when I zoom back in this fucking happens"). And back with
+    // a short fade, not all at once.
     {
       const NAME_LAYERS = ['names', 'names-alt', 'names-f', 'names-alt-f'], NAME_SRC = ['names', 'names-f'];
-      let fromZ = null, hidden = false;
+      let fromZ = null, hidden = false, cap = 0;
       const ready = () => NAME_SRC.every((n) => !map.getSource(n) || map.isSourceLoaded(n));
       const hide = (h) => {
         if (h === hidden) return;
         hidden = h;
-        for (const l of NAME_LAYERS) if (map.getLayer(l)) { map.setPaintProperty(l, 'text-opacity-transition', { duration: 0, delay: 0 }); map.setPaintProperty(l, 'text-opacity', h ? 0 : 1); }
+        clearTimeout(cap);
+        if (h) cap = setTimeout(() => { hide(false); fromZ = map.getZoom(); }, 1500);
+        for (const l of NAME_LAYERS) if (map.getLayer(l)) { map.setPaintProperty(l, 'text-opacity-transition', { duration: h ? 0 : 180, delay: 0 }); map.setPaintProperty(l, 'text-opacity', h ? 0 : 1); }
       };
       map.on('zoomstart', () => { if (fromZ == null) fromZ = map.getZoom(); });
       map.on('zoom', () => { if (fromZ != null && Math.floor(map.getZoom()) < Math.floor(fromZ) && !ready()) hide(true); });
-      map.on('sourcedata', (e) => { if (hidden && NAME_SRC.includes(e.sourceId) && ready()) { hide(false); fromZ = map.getZoom(); } });
+      map.on('render', () => { if (hidden && ready()) { hide(false); fromZ = map.getZoom(); } });
       map.on('idle', () => { fromZ = null; hide(false); });
+      map.on('remove', () => clearTimeout(cap));
     }
   }
   function addOverlay(sfx) {
