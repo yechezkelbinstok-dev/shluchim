@@ -10,6 +10,9 @@ import json
 import os
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from chassidish_names import chassidish  # (owner, Dec 29: "use chassidish spellings like otvotsk")
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PRINTINGS = os.path.join(ROOT, 'data/tanya-printings.json')
 TODAY = os.path.join(ROOT, 'web/data/growth-world-geo-hi.json')
@@ -109,7 +112,7 @@ def main():
     place_rows = []
     for pl in places:
         name = pl['names'].most_common(1)[0][0]
-        place_rows.append([pl['lon'], pl['lat'], name, he_city.get(name) or '', sorted(pl['p'], key=lambda j: rows[j]['year'])])
+        place_rows.append([pl['lon'], pl['lat'], chassidish(name), he_city.get(name) or he_city.get(chassidish(name)) or '', sorted(pl['p'], key=lambda j: rows[j]['year'])])
     out = {
         'about': 'Built by scripts/build-tanya.py from data/tanya-printings.json (therebbesimpact.com\'s "Tanya Printing" records, '
                  'each point checked by work/tanya/geocode.py; GeoNames, CC BY 4.0). printings: [year, its title where it is not '

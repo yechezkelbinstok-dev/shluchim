@@ -25,6 +25,9 @@ Run from the repository root:  python3 -I scripts/build-growth.py
 """
 import collections, json, math, os, re, sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from chassidish_names import chassidish  # (owner, Dec 29: "use chassidish spellings like otvotsk")
+
 ROOT = os.getcwd()
 CENTERS = os.path.join(ROOT, 'web/data/centers.geojson')
 YEARS = os.path.join(ROOT, 'data/founding-years.json')
@@ -406,7 +409,7 @@ def history(records, shapes):
         out.append({'id': r['id'], 'lon': lon, 'lat': lat, 's': start, 'sh': sh, 'e': end or '', 'eh': eh, 'ea': str(r.get('endAfter') or ''),
                     # (less a note of the research's own: '(closed; when, from the Joint's files, is in endHow)')
                     'f': flags, 'k': kind, 't': re.sub(r'\s*\([^()]*endHow[^()]*\)', '', r.get('title') or ''), 'w': r.get('who') or [], 'sb': r.get('sentBy') or '',
-                    'p': r.get('sentByRecord') or '', 'pl': pl.get('label') or pl.get('name') or '', 'plh': pl.get('name_he') or '',
+                    'p': r.get('sentByRecord') or '', 'pl': chassidish(pl.get('label') or pl.get('name') or ''), 'plh': pl.get('name_he') or '',
                     'n': r.get('network') or '', 'r': reg, 'v': 1 if str(r.get('via') or '').startswith('veyadata') else 0,
                     'c': cards.get(r['id']) or 0})
     ids = {m['id']: m for m in out}
@@ -434,7 +437,7 @@ def seats(lives, shapes):
                 continue
             pl = s['place']
             name = pl.get('label') or ('770 Eastern Parkway' if '770' in (pl.get('name') or '') else pl.get('name'))
-            out.append([a, '' if r['id'] == 'the-rebbe' else b, name, pl.get('name_he') or '', pl['lon'], pl['lat'], r['id'], SEAT_REGION.get(name) or shapes.region(pl['lon'], pl['lat'])])
+            out.append([a, '' if r['id'] == 'the-rebbe' else b, chassidish(name), pl.get('name_he') or '', pl['lon'], pl['lat'], r['id'], SEAT_REGION.get(name) or shapes.region(pl['lon'], pl['lat'])])
     out.sort()
     return out
 
@@ -501,7 +504,7 @@ def a_mark(id, pl, plh, lon, lat, s, sh, e, k, en, he, people, sb, r, flags=''):
         who = [['Shluchim:' if len(people) > 1 else 'Shliach:', 'השלוחים:' if len(people) > 1 else 'השליח:', people]] if people else []
     card = {'n': [en, he], 'plh': plh, 'who': who, 'sb': sb if sb in SENT_BY else ''}
     return {'id': id, 'lon': lon, 'lat': lat, 's': s, 'sh': sh, 'e': e or '', 'eh': 0, 'ea': '', 'f': flags + ('' if e or 'o' in flags else 'u'),
-            'k': k, 't': en, 'w': people, 'sb': card['sb'], 'p': '', 'pl': pl, 'plh': plh, 'n': '', 'r': r, 'v': 0, 'c': card}
+            'k': k, 't': en, 'w': people, 'sb': card['sb'], 'p': '', 'pl': chassidish(pl), 'plh': plh, 'n': '', 'r': r, 'v': 0, 'c': card}
 
 
 def gone_marks(closed, fy, shapes):

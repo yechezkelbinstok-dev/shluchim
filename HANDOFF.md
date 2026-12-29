@@ -137,6 +137,17 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
   Campus Chabad House, Jewish Community Center, Russian Jewry Center, Israeli Center; shuls, camps, mikvaos count for
   neither). A Chabad house type with a school's name ("Yeshivas Tomchei Tmimim") counts as chinuch. 54 dots went blue,
   none purple (409 purple now). The page's rule is unchanged: it reads web/data/chinuch.json.
+- **Germany's first is Rabbi Yisroel Diskin, Munich, 1988 (5749), not the Pocking DP camp.** Owner, Dec 29: "Pocking is
+  a dp camp you act as if it's like a milestone for West Germany it was a fucking dp camp also name it pocking dp camp".
+  data/growth-firsts.json DEU (Lubavitch.com: "first Chabad-Lubavitch Shluchim to Germany, arrived in Munich back in
+  1988"; Chabadpedia תשמ"ט). Germany is shaded from 1988 only; the camp's yeshiva stays on the map as a place of the
+  history, its place now "Pocking DP camp, Bavaria (Pocking-Waldstadt)" in data/history-records.json (11 records).
+- **Chassidish spellings of towns: scripts/chassidish_names.py.** Owner, Dec 29: "use chassidish spellings like
+  otvotsk". Used by build-growth.py (the history's places, the Rebbeim's seats, the firsts' places) and build-tanya.py
+  (the printings' places): Otvotsk, Lodz, Vilna, Kovno, Dvinsk, Bobruisk, Zvhil, Anipoli, Tiflis, and the Ukrainian
+  towns as UA_NAMES has them (Zhitomir, Odessa, Berdichev...). The sources keep the official names; add a town there.
+  The rebuild also caught up: Poway (117565) and Melbourne CBD (118342) left the growth maps, as formerly-under-Merkos
+  listings do.
 - **Seven more Israeli cities with their head shliach (25 in all).** Owner, Dec 29: "is holon under gurary ? Look it up
   And are there other Israeli cities you didn't properly put the heads of". Holon (Dovid Gurary), Nes Ziona (Sagee
   Har-Shefer), Sderot (Moshe Zeev Pizam), Nof HaGalil (Shimshon Halperin), Ofakim (Yisroel Hershkovitz), Beit She'an
