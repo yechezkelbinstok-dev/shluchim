@@ -109,6 +109,16 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
 
 **No deploy checks after research pushes (owner, Dec 8: "I don't want you to be checking every time now. Page deploying ... I don't want that to become a new step of the research").** Push and report; don't poll GitHub Actions or Pages.
 
+## ▶ Dec 29: the chazan clock, chazan/ (LIVE)
+
+- **chazan/index.html (owner, Dec 29: "I want to make a chazan clock"):** a timer for each part of weekday Shacharis, for a
+  yachid (what it opens on: "it's mainly in the shluchim office") or a minyan. It was first put on the Mivtza Tanya site by
+  mistake (owner: "It was meant to be on another site") and moved here; nothing of it uses the mivtza or its spreadsheet.
+  The parts, their usual times and where the times come from are at `PARTS`. A total he sets is split between the parts.
+  Six quick taps on the map's title open it (end of web/index.html). It is behind the site's lock, works without internet
+  (sw.js), and keeps a device's changes in localStorage (`chazan-*`).
+- **Test:** `node --test --test-concurrency=6 scripts/chazan.test.cjs` (Playwright, about 15 s).
+
 ## ▶ Dec 27 (later still): Hebrew spelling in edit mode; "disputed" in the label's size (LIVE)
 
 - **Edit mode, Hebrew spelling (owner, Dec 27: "editing mode, there should be an option to do the Hebrew spelling
