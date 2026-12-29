@@ -5400,15 +5400,15 @@
   ],
   "fixes": {
     "119338": {
-      "type": "Yeshivah Ketanah/Mesivtah",
-      "why": "chabad.org files Tomchei Tmimim Migdal HaEmek as \"High School - Boys\"; it's a yeshiva (owner, Dec 29: \"High school boys is yeshiva migdal haemek????? It's a fucking MESIVTA!!!!\"). Chabadpedia (תומכי תמימים מגדל העמק) has it as a yeshiva gedola, founded Elul 5737, shiurim א–ג, about 280 bochurim"
+      "type": "Beis Medrash",
+      "why": "chabad.org files Tomchei Tmimim Migdal HaEmek as \"High School - Boys\"; it's a zal, a yeshiva gedola (owner, Dec 29: \"I meant to say migdal is a Zal\"; Chabadpedia (תומכי תמימים מגדל העמק): \"ישיבה גדולה\", founded Elul 5737, shiurim א–ג, about 280 bochurim)"
     },
     "118766": {
-      "type": "Yeshivah Ketanah/Mesivtah",
+      "type": "Mesivta",
       "why": "chabad.org files it as \"High School - Boys\"; it's a yeshiva ketana, by its own name (\"Yeshiva Ketana\", Bnei Brak)"
     },
     "2916833": {
-      "type": "Yeshivah Ketanah/Mesivtah",
+      "type": "Mesivta",
       "why": "chabad.org files it as \"High School - Boys\"; it's a mesivta, by its own name (\"Mesivta Chabad Lubavitch Moscow\")"
     },
     "117565": {
@@ -5848,7 +5848,7 @@
       "why": "chabad.org's pin for it (and 15 other Judea, Samaria and other listings) is one stand-in point in the Negev near Yeruham; moved to Merhavia in the Jezreel Valley, its town (moshav or kibbutz not stated) (OpenStreetMap/Nominatim)"
     },
     "119335": {
-      "type": "Yeshivah Gedolah",
+      "type": "Beis Medrash",
       "lat": 32.97061,
       "lon": 35.49347,
       "approx": true,

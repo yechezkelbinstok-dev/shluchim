@@ -350,13 +350,17 @@ const uaName = (n) => UA_NAMES[n] || n;
 // GeoNames' local spellings, as the Chabad houses there write them
 const CITY_NAMES = { Chisinau: 'Kishinev', Bender: 'Bendery', 'Bălţi': 'Beltsy', Mykolayiv: 'Nikolayev', Köln: 'Cologne', Göteborg: 'Gothenburg', Cochin: 'Kochi', 'Rishīkesh': 'Rishikesh', 'Kodaikānāl': 'Kodaikanal', 'Manāli': 'Manali' };
 
+// chabad.org's two yeshiva types, by the names the owner uses (Dec 29: "And no slash / There's mesivta and beis medrash";
+// a zal is a beis medrash)
+const TYPE_NAMES = { 'Yeshivah Ketanah/Mesivtah': 'Mesivta', 'Yeshivah Gedolah': 'Beis Medrash' };
+const typeName = (t) => TYPE_NAMES[t] || t;
 function normalize(raw, extra = false) {
   const c = raw.coordinates || {};
   return {
     id: String(raw.id),
     name: (raw.name || '').trim(),
     nativeName: (raw['native-name'] || '').trim() || undefined,
-    type: (raw['center-type'] && raw['center-type'].name) || undefined,
+    type: typeName((raw['center-type'] && raw['center-type'].name) || undefined),
     city: uaName((raw.city || (raw.address && raw.address.city) || '').trim()),
     slug: raw['static-url'] || undefined, // page: https://www.chabad.org/jewish-centers/<id>/<slug>
     lat: c.latitude,

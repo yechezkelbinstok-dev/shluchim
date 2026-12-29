@@ -50,7 +50,7 @@ Estonia | First shliach: Rabbi Shmuel Kot | Tallinn | 2001 | Chabad directory
 Finland | First shliach: Rabbi Benyamin Wolff | Helsinki | 2003 | Chabad directory
 France | First yeshiva: Tomchei Tmimim | Brunoy | 1947 | Wikipedia, "Brunoy Yeshiva"; Chabadpedia
 Georgia | First shliach: Rabbi Shmuel Levitin | Kutaisi | 5676 (1916) | Chabadpedia, "Georgia"
-Germany | First yeshiva: Tomchei Tmimim, Pocking DP camp | Pocking | 1946 | veyadata yeshiva 111 (question 4)
+Germany | First shliach: Rabbi Yisroel Diskin (the Pocking DP camp's yeshiva of 1946 is not Germany's first: owner, Dec 29, "it was a fucking dp camp") | Munich | 1988 (5749) | Lubavitch.com; Chabadpedia, "ישראל דיסקין"
 Ghana | First shliach: Rabbi Yisroel Noach Majesky | Accra | 2015 | Chabad directory
 Greece | First shliach: Rabbi Mendel Hendel | Athens | 2001 | Chabad directory
 Grenada | First shliach: Rabbi Boruch Rozmarin | St. George's | 2013 | Chabad directory
