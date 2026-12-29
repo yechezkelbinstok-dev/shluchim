@@ -81,8 +81,8 @@
  "threads": [
   {
    "id": "gw",
-   "title": "Levi Shemtov and Yudi Steiner at GW",
-   "title_he": "הרב לוי שם טוב והרב יודי שטיינר באוניברסיטת ג׳ורג׳ וושינגטון",
+   "title": "Levi Shemtov kicks Yudi Steiner off shlichus at GW",
+   "title_he": "הרב לוי שם טוב מוציא את הרב יודי שטיינר מהשליחות",
    "kinds": [
     "head-v-shliach",
     "ouster",
@@ -244,13 +244,13 @@
     "michigan-torah-center",
     "boteach"
    ],
-   "about": "Levi Shemtov sent Yudi Steiner to run Chabad at George Washington University. When Shemtov wouldn't renew his contract, Steiner won his job back at a beis din. A few years later Shemtov kicked him off shlichus, saying he had kept two donations for himself, and took him to a DC court. The judge barred Steiner from doing Chabad work within a mile of the campus for two years. When the two years were up, Steiner went back to running Chabad at GW, as a mushroom.",
-   "about_he": "הרב לוי שם טוב שלח את הרב יודי שטיינר לנהל את חב״ד באוניברסיטת ג׳ורג׳ וושינגטון. כששם טוב לא חידש את החוזה שלו, שטיינר החזיר לעצמו את המשרה בבית דין. כעבור כמה שנים שם טוב הוציא אותו מהשליחות, בטענה שלקח לעצמו שתי תרומות, ותבע אותו בבית משפט בוושינגטון. השופט אסר על שטיינר לעשות פעילות של חב״ד ברדיוס מייל מהקמפוס למשך שנתיים. כשעברו השנתיים, שטיינר חזר לנהל את חב״ד בג׳ורג׳ וושינגטון, כפטרייה."
+   "about": "Levi Shemtov sent Yudi Steiner to GW. When Shemtov wouldn't renew his contract, Steiner got his job back at a beis din. A few years later Shemtov kicked him off shlichus, saying he had kept two donations for himself, and took him to court. The judge kept Steiner a mile away from the campus for two years. After that Steiner went back to GW as a mushroom.",
+   "about_he": "הרב לוי שם טוב שלח את הרב יודי שטיינר לג׳ורג׳ וושינגטון. כששם טוב לא חידש לו את החוזה, שטיינר החזיר לעצמו את התפקיד בבית דין. כמה שנים אחר כך שם טוב הוציא אותו מהשליחות, בטענה שלקח לעצמו שתי תרומות, ותבע אותו בבית משפט. השופט הרחיק את שטיינר מייל מהקמפוס לשנתיים. אחרי זה שטיינר חזר לג׳ורג׳ וושינגטון כפטרייה."
   },
   {
    "id": "michigan-torah-center",
-   "title": "Berel Shemtov and Elimelech Silberberg over the Torah Center",
-   "title_he": "הרב ברל שם טוב והרב אלימלך זילברברג על בית חב״ד מרכז התורה",
+   "title": "Berel Shemtov sues Elimelech Silberberg for the Torah Center",
+   "title_he": "הרב ברל שם טוב תובע את הרב אלימלך זילברברג על מרכז התורה",
    "kinds": [
     "head-v-shliach",
     "property",
@@ -306,7 +306,7 @@
     },
     {
      "when": "2012-04",
-     "what": "Chabad of Michigan sued. The Torah Center pointed to the Rebbe's letter that each institution is \"financially completely independent\".",
+     "what": "Chabad of Michigan sued. The Torah Center pointed to the Rebbe's letter that each mosad is \"financially completely independent\".",
      "src": [
       "fwd161874"
      ]
@@ -392,13 +392,13 @@
     "gw",
     "stamford"
    ],
-   "about": "Berel Shemtov brought Elimelech Silberberg to Michigan, and Silberberg built the Bais Chabad Torah Center. Shemtov's side held that every Chabad house a shliach builds belongs to Lubavitch, and for years one beis din after another told Silberberg to put the building in Chabad of Michigan's name. He wouldn't, so in 5772 Chabad of Michigan sued him. A judge threw the case out, the Court of Appeals brought it back, and the Michigan Supreme Court threw it out for good as filed too late. Shemtov took it to the U.S. Supreme Court, which wouldn't hear it in 5776. Silberberg kept the building. He's still a shliach.",
-   "about_he": "הרב ברל שם טוב הביא את הרב אלימלך זילברברג למישיגן, וזילברברג בנה את בית חב״ד מרכז התורה. הצד של שם טוב טען שכל בית חב״ד ששליח בונה שייך לחב״ד, ובמשך שנים בית דין אחרי בית דין הורה לזילברברג לרשום את הבניין על שם חב״ד של מישיגן. הוא סירב, ובתשע״ב תבעה אותו חב״ד של מישיגן בבית משפט. שופט דחה את התביעה, בית המשפט לערעורים החזיר אותה, ובית המשפט העליון של מישיגן דחה אותה סופית כי הוגשה באיחור. שם טוב פנה לבית המשפט העליון של ארצות הברית, שסירב לדון בה בתשע״ו. הבניין נשאר אצל זילברברג. הוא עדיין שליח."
+   "about": "Berel Shemtov brought Elimelech Silberberg to Michigan, and Silberberg built the Bais Chabad Torah Center. Shemtov said the building belongs to Chabad of Michigan, and beis din after beis din told Silberberg to sign it over. He wouldn't, so in 5772 Shemtov sued him. It went all the way to the U.S. Supreme Court, which wouldn't hear it in 5776. Silberberg kept the building, and he's still a shliach.",
+   "about_he": "הרב ברל שם טוב הביא את הרב אלימלך זילברברג למישיגן, וזילברברג בנה את בית חב״ד מרכז התורה. שם טוב אמר שהבניין שייך לחב״ד של מישיגן, ובית דין אחרי בית דין אמר לזילברברג להעביר אותו על שמה. הוא סירב, ובתשע״ב שם טוב תבע אותו בבית משפט. התיק הגיע עד בית המשפט העליון של ארצות הברית, שסירב לדון בו בתשע״ו. הבניין נשאר אצל זילברברג, והוא עדיין שליח."
   },
   {
    "id": "detroit-avtzon",
-   "title": "Meir Avtzon and Berel Shemtov in Detroit",
-   "title_he": "ר׳ מאיר אבצן והרב ברל שם טוב בדטרויט",
+   "title": "Berel Shemtov pushes Meir Avtzon aside in Detroit",
+   "title_he": "הרב ברל שם טוב דוחק הצידה את ר׳ מאיר אבצן",
    "kinds": [
     "turf",
     "head-v-shliach"
@@ -472,13 +472,13 @@
    "related": [
     "michigan-torah-center"
    ],
-   "about": "Meir Avtzon was the first shliach in Detroit, and the Rebbe called him the mashpia of Detroit. Four years after he came, the Rebbe sent Berel Shemtov to Michigan as head shliach. Shemtov took over and pushed Avtzon aside. Avtzon stayed in Detroit 32 years.",
-   "about_he": "ר׳ מאיר אבצן היה השליח הראשון בדטרויט, והרבי קרא לו המשפיע של דטרויט. ארבע שנים אחרי שהגיע, שלח הרבי את הרב ברל שם טוב למישיגן כשליח ראשי. שם טוב השתלט ודחק את אבצן הצידה. אבצן נשאר בדטרויט 32 שנה."
+   "about": "Meir Avtzon was the first shliach in Detroit, and the Rebbe called him the mashpia of Detroit. Four years later the Rebbe sent Berel Shemtov to Michigan as head shliach, and Shemtov took over and pushed Avtzon aside. Avtzon stayed in Detroit 32 years.",
+   "about_he": "ר׳ מאיר אבצן היה השליח הראשון בדטרויט, והרבי קרא לו המשפיע של דטרויט. כעבור ארבע שנים שלח הרבי את הרב ברל שם טוב למישיגן כשליח ראשי, ושם טוב השתלט ודחק את אבצן הצידה. אבצן נשאר בדטרויט 32 שנה."
   },
   {
    "id": "stamford",
-   "title": "Yisrael Deren and Moshe Shemtov over Stamford",
-   "title_he": "הרב ישראל דרן והרב משה שם טוב על סטמפורד",
+   "title": "Deren sues Moshe Shemtov for the Stamford Chabad house",
+   "title_he": "הרב ישראל דרן תובע את הרב משה שם טוב על בית חב״ד בסטמפורד",
    "kinds": [
     "head-v-shliach",
     "property",
@@ -560,13 +560,13 @@
    "related": [
     "michigan-torah-center"
    ],
-   "about": "Yisrael Deren gave Stamford to Moshe Shemtov. Shemtov paid the mortgage on the Chabad house instead of rent, and then found out the building wasn't in his name. When he asked for it, Deren moved to take Stamford away from him. Shemtov stopped paying, and Deren sued him for the building and won, until Connecticut's Supreme Court reversed it and sent them back to the beis din. Shemtov is still the shliach in Stamford.",
-   "about_he": "הרב ישראל דרן מסר את סטמפורד לרב משה שם טוב. שם טוב שילם את המשכנתא של בית חב״ד במקום שכירות, ואז גילה שהבניין לא רשום על שמו. כשביקש שיירשם, דרן ניסה לקחת ממנו את סטמפורד. שם טוב הפסיק לשלם, ודרן תבע אותו על הבניין וזכה, עד שבית המשפט העליון של קונטיקט הפך את ההחלטה ושלח אותם חזרה לבית הדין. שם טוב עדיין השליח בסטמפורד."
+   "about": "Yisrael Deren put Moshe Shemtov in Stamford. Shemtov paid the mortgage on the Chabad house and then found out the building wasn't in his name. When he asked for it, Deren tried to take Stamford from him and sued him for the building. Deren won, until Connecticut's Supreme Court sent them back to beis din. Shemtov is still the shliach in Stamford.",
+   "about_he": "הרב ישראל דרן הושיב את הרב משה שם טוב בסטמפורד. שם טוב שילם את המשכנתא של בית חב״ד, ואז גילה שהבניין לא רשום על שמו. כשביקש אותו, דרן ניסה לקחת ממנו את סטמפורד ותבע אותו על הבניין. דרן זכה, עד שבית המשפט העליון של קונטיקט שלח אותם חזרה לבית דין. שם טוב עדיין השליח בסטמפורד."
   },
   {
    "id": "atlanta",
-   "title": "Yossi New and Eliyahu Schusterman",
-   "title_he": "הרב יוסי ניו והרב אליהו שוסטרמן",
+   "title": "Yossi New kicks Eliyahu Schusterman off shlichus",
+   "title_he": "הרב יוסי ניו מוציא את הרב אליהו שוסטרמן מהשליחות",
    "kinds": [
     "head-v-shliach",
     "ouster"
@@ -658,13 +658,13 @@
    },
    "confidence": "medium",
    "open": "Why New put him out isn't given, and neither is when or how he was taken back as a shliach.",
-   "about": "Yossi New brought Eliyahu Schusterman to Atlanta in 5757 to work in the city and on a campus, and Schusterman built Chabad Intown. After almost twenty years together, in 5775 New kicked him off shlichus, and Chabad Intown went on as a mushroom and kept growing. By 5779 Schusterman was a shliach again, and he still is.",
-   "about_he": "הרב יוסי ניו הביא את הרב אליהו שוסטרמן לאטלנטה בתשנ״ז כדי לפעול בעיר ובקמפוס, ושוסטרמן בנה את חב״ד אינטאון. אחרי כמעט עשרים שנה ביחד, בתשע״ה ניו הוציא אותו מהשליחות, וחב״ד אינטאון המשיך כפטרייה והמשיך לגדול. עד תשע״ט שוסטרמן חזר להיות שליח, והוא שליח עד היום."
+   "about": "Yossi New brought Eliyahu Schusterman to Atlanta in 5757, and Schusterman built Chabad Intown. In 5775 New kicked him off shlichus, and Chabad Intown went on as a mushroom. By 5779 Schusterman was a shliach again.",
+   "about_he": "הרב יוסי ניו הביא את הרב אליהו שוסטרמן לאטלנטה בתשנ״ז, ושוסטרמן בנה את חב״ד אינטאון. בתשע״ה ניו הוציא אותו מהשליחות, וחב״ד אינטאון המשיך כפטרייה. עד תשע״ט שוסטרמן חזר להיות שליח."
   },
   {
    "id": "marina",
-   "title": "Shlomo Cunin and Shmulik Naparstek in Marina del Rey",
-   "title_he": "הרב שלמה קונין והרב שמוליק נפרשטק במרינה דל ריי",
+   "title": "Cunin kicks Shmulik Naparstek off shlichus in Marina del Rey",
+   "title_he": "הרב שלמה קונין מוציא את הרב שמוליק נפרשטק מהשליחות",
    "kinds": [
     "head-v-shliach",
     "ouster",
@@ -771,8 +771,8 @@
     }
    },
    "confidence": "high",
-   "about": "Shmulik Naparstek ran Chabad in Marina del Rey under Shlomo Cunin. In 5761 Barron's wrote that he had taken a gift of stock from Gutnick, and he and Cunin traded letters over it for a year. Then he held a gala with mixed seating, against Cunin's rule, and Cunin kicked him off shlichus. Naparstek and his board carried on as a mushroom, the Living Judaism Center, and fought for the buildings; Cunin's lawyers told the court his house had ties to \"an alleged international stock manipulation scheme\". A beis din and then a court gave the buildings to Cunin, along with $230,000.",
-   "about_he": "הרב שמוליק נפרשטק ניהל את חב״ד במרינה דל ריי תחת הרב שלמה קונין. בתשס״א כתב Barron's שקיבל מתנה של מניות מגוטניק, והוא וקונין התכתבו על זה שנה. אחר כך ערך דינר עם ישיבה מעורבת, בניגוד לכלל של קונין, וקונין הוציא אותו מהשליחות. נפרשטק וההנהלה שלו המשיכו כפטרייה בשם Living Judaism Center ונלחמו על הבניינים; עורכי הדין של קונין אמרו לבית המשפט שלבית שלו יש קשרים ל״תוכנית בינלאומית לכאורה לתמרון מניות״. בית דין ואחריו בית משפט נתנו את הבניינים לקונין, יחד עם 230,000 דולר.",
+   "about": "Shmulik Naparstek was Cunin's shliach in Marina del Rey. Barron's wrote that he took stock from Yossel Gutnick as a gift, then he made a dinner with mixed seating against Cunin's rule, and Cunin kicked him off shlichus. Naparstek went on as a mushroom and fought Cunin for the buildings. A beis din and then a court gave the buildings to Cunin, plus $230,000.",
+   "about_he": "הרב שמוליק נפרשטק היה השליח של הרב קונין במרינה דל ריי. Barron's כתב שקיבל מניות במתנה מהרב יוסף גוטניק, אחר כך ערך דינר בישיבה מעורבת נגד הכלל של קונין, וקונין הוציא אותו מהשליחות. נפרשטק המשיך כפטרייה ונלחם בקונין על הבניינים. בית דין ואחריו בית משפט נתנו את הבניינים לקונין, ועוד 230,000 דולר.",
    "related": [
     "gutnick-feldman",
     "chai-center"
@@ -780,8 +780,8 @@
   },
   {
    "id": "poway",
-   "title": "Yonah Fradkin and Mendel Goldstein over Poway",
-   "title_he": "הרב יונה פרדקין והרב מענדל גולדשטיין על פוואי",
+   "title": "Fradkin kicks Mendel Goldstein off shlichus in Poway",
+   "title_he": "הרב יונה פרדקין מוציא את הרב מענדל גולדשטיין מהשליחות",
    "kinds": [
     "head-v-shliach",
     "ouster",
@@ -873,13 +873,13 @@
     }
    },
    "confidence": "high",
-   "about": "After the shooting at Chabad of Poway, its founder, Yisroel Goldstein, pleaded guilty to fraud and was kicked off shlichus. Yonah Fradkin told his son Mendel, who ran it by then, to step down. Mendel refused, so Fradkin kicked him off shlichus too: no Chabad name on the building, and no calling himself a shliach. In 5783 Cunin heard the case and upheld it. At that hearing Goldstein's side was caught recording it in secret, with a transmitter hidden in a pen. Mendel held on to Chabad of Poway, and Fradkin opened a new Chabad nearby.",
-   "about_he": "אחרי הפיגוע בבית חב״ד בפוואי, המייסד, הרב ישראל גולדשטיין, הודה בהונאה והוצא מהשליחות. הרב יונה פרדקין הורה לבנו מענדל, שניהל אז את המקום, להתפטר. מענדל סירב, ופרדקין הוציא גם אותו מהשליחות: בלי השם חב״ד על הבניין, ובלי לקרוא לעצמו שליח. בתשפ״ג שמע הרב שלמה קונין את הטענות ואישר את ההחלטה. בדיון הזה נתפס הצד של גולדשטיין מקליט אותו בסתר, במשדר שהוסתר בתוך עט. מענדל נשאר עם חב״ד פוואי, ופרדקין פתח בית חב״ד חדש בסביבה."
+   "about": "After the shooting, Yisroel Goldstein, who started Chabad of Poway, pleaded guilty to fraud and was kicked off shlichus. His son Mendel was running it by then. Yonah Fradkin told Mendel to step down, Mendel wouldn't, and Fradkin kicked him off shlichus too. In 5783 Cunin heard the case and backed Fradkin; Goldstein's side was caught recording the hearing with a pen. Mendel went on in Chabad of Poway as a mushroom, and Fradkin opened a new Chabad nearby.",
+   "about_he": "אחרי הפיגוע, הרב ישראל גולדשטיין, שפתח את חב״ד פוואי, הודה בהונאה והוצא מהשליחות. בנו מענדל כבר ניהל את המקום. הרב יונה פרדקין אמר למענדל לפנות את המקום, מענדל סירב, ופרדקין הוציא גם אותו מהשליחות. בתשפ״ג שמע הרב קונין את הטענות ותמך בפרדקין; אנשי גולדשטיין נתפסו מקליטים את הדיון בעט. מענדל המשיך בחב״ד פוואי כפטרייה, ופרדקין פתח בית חב״ד חדש בסביבה."
   },
   {
    "id": "westborough",
-   "title": "Mendel Fogelman and Michoel Green in Westborough",
-   "title_he": "הרב מענדל פוגלמן והרב מיכאל גרין בווסטבורו",
+   "title": "Fogelman kicks Michoel Green off shlichus over Covid",
+   "title_he": "הרב מענדל פוגלמן מוציא את הרב מיכאל גרין מהשליחות",
    "kinds": [
     "ouster",
     "head-v-shliach",
@@ -967,13 +967,13 @@
    "confidence": "high",
    "open": "",
    "related": [],
-   "about": "Michoel Green ran the Chabad house in Westborough under Mendel Fogelman for almost twenty years. During Covid he posted against masks and lockdowns, and then told his people not to take the vaccine. Fogelman warned him several times, and in Shevat 5781 kicked him off shlichus. Green kept the shul going as a mushroom, and in 5785 wrote \"Taking Back Chabad\" against the people running the big mosdos.",
-   "about_he": "הרב מיכאל גרין ניהל את בית חב״ד בווסטבורו תחת הרב מענדל פוגלמן כמעט עשרים שנה. בזמן הקורונה כתב נגד המסכות והסגרים, ואחר כך אמר לאנשים שלו לא להתחסן. פוגלמן הזהיר אותו כמה פעמים, ובשבט תשפ״א הוציא אותו מהשליחות. גרין המשיך לנהל את בית הכנסת כפטרייה, ובתשפ״ה כתב את ״Taking Back Chabad״ נגד מי שמנהל את המוסדות הגדולים."
+   "about": "Michoel Green was Mendel Fogelman's shliach in Westborough for almost twenty years. During Covid he went against masks and lockdowns and told his people not to take the vaccine. Fogelman warned him, and in Shevat 5781 kicked him off shlichus. Green went on as a mushroom, and later wrote \"Taking Back Chabad\" against the people who run the big mosdos.",
+   "about_he": "הרב מיכאל גרין היה השליח של הרב מענדל פוגלמן בווסטבורו כמעט עשרים שנה. בזמן הקורונה יצא נגד המסכות והסגרים ואמר לאנשים שלו לא להתחסן. פוגלמן הזהיר אותו, ובשבט תשפ״א הוציא אותו מהשליחות. גרין המשיך כפטרייה, ואחר כך כתב את ״Taking Back Chabad״ נגד מי שמנהל את המוסדות הגדולים."
   },
   {
    "id": "menorah",
    "title": "Butman and Hecht over the world's largest menorah",
-   "title_he": "הרב בוטמן והרב העכט על ״החנוכייה הגדולה בעולם״",
+   "title_he": "הרב בוטמן והרב העכט על החנוכייה הגדולה בעולם",
    "kinds": [
     "title",
     "beis-din",
@@ -1029,13 +1029,13 @@
     }
    },
    "confidence": "high",
-   "about": "Shmuel Butman's menorah on Fifth Avenue and Shimon Hecht's at Grand Army Plaza in Brooklyn both called themselves the world's largest; Hecht's is six inches taller. A beis din ruled for Butman: Hecht had to stop using the title and call his \"the central menorah of Brooklyn\".",
-   "about_he": "החנוכייה של הרב שמואל בוטמן בשדרה החמישית והחנוכייה של הרב שמעון העכט בגרנד ארמי פלאזה בברוקלין קראו שתיהן לעצמן ״החנוכייה הגדולה בעולם״; זו של העכט גבוהה בשישה אינצ׳ים. בית דין פסק לטובת בוטמן: העכט היה צריך להפסיק להשתמש בתואר ולקרוא לשלו ״החנוכייה המרכזית של ברוקלין״."
+   "about": "Shmuel Butman's menorah on Fifth Avenue and Shimon Hecht's at Grand Army Plaza both called themselves the world's largest; Hecht's is six inches taller. A beis din ruled for Butman, and Hecht's became \"the central menorah of Brooklyn\".",
+   "about_he": "החנוכייה של הרב שמואל בוטמן בשדרה החמישית וזו של הרב שמעון העכט בגרנד ארמי פלאזה קראו שתיהן לעצמן הגדולה בעולם; זו של העכט גבוהה בשישה אינצ׳ים. בית דין פסק לטובת בוטמן, ושל העכט נהייתה ״החנוכייה המרכזית של ברוקלין״."
   },
   {
    "id": "770",
-   "title": "Agudas and Merkos against the 770 gabbaim",
-   "title_he": "אגודת חסידי חב״ד ומרכז לעניני חינוך מול הגבאים של 770",
+   "title": "Merkos and Agudas Chassidei Chabad against the 770 gabbaim",
+   "title_he": "המרכז ואגודת חסידי חב״ד נגד הגבאים של 770",
    "kinds": [
     "property",
     "faction",
@@ -1220,13 +1220,13 @@
    "related": [
     "will"
    ],
-   "about": "Agudas and Merkos own 770, and the gabbaim who run the shul are mishichistim. Krinsky and Shemtov have been in court to get the gabbaim out since 5765. The courts held that the buildings are Agudas's and Merkos's and that the gabbaim have no right to stay, and in 5786 the gabbaim lost their last try at another appeal, but they still run the shul.",
-   "about_he": "אגודת חסידי חב״ד והמרכז לעניני חינוך הם הבעלים של 770, והגבאים שמנהלים את בית הכנסת משיחיסטים. הרב קרינסקי והרב שם טוב מנסים בבית משפט להוציא את הגבאים מאז תשס״ה. בתי המשפט קבעו שהבניינים שייכים לאגודה ולמרכז ושאין לגבאים זכות להישאר, ובתשפ״ו נדחה הניסיון האחרון של הגבאים לערער שוב, אבל הם עדיין מנהלים את בית הכנסת."
+   "about": "Agudas Chassidei Chabad and Merkos own 770, and the gabbaim who run the shul are mishichistim. Krinsky and Shemtov have been in court to get them out since 5765. The courts gave the buildings to Agudas and Merkos and said the gabbaim have no right to stay, and in 5786 the gabbaim lost their last appeal. They still run the shul.",
+   "about_he": "אגודת חסידי חב״ד והמרכז לעניני חינוך הם הבעלים של 770, והגבאים שמנהלים את בית הכנסת משיחיסטים. הרב קרינסקי והרב שם טוב מנסים בבתי משפט להוציא אותם מאז תשס״ה. בתי המשפט נתנו את הבניינים לאגודה ולמרכז ואמרו שאין לגבאים זכות להישאר, ובתשפ״ו הפסידו הגבאים בערעור האחרון. הם עדיין מנהלים את בית הכנסת."
   },
   {
    "id": "will",
-   "title": "The Rebbe's will and who runs the institutions",
-   "title_he": "צוואת הרבי ומי מנהל את המוסדות",
+   "title": "The Rebbe's will",
+   "title_he": "צוואת הרבי",
    "kinds": [
     "succession",
     "umbrella",
@@ -1249,7 +1249,7 @@
       "Rabbi Yehuda Krinsky",
       "Rabbi Avraham Shemtov"
      ],
-     "role": "Ran the institutions before Gimmel Tammuz; said the will was not signed, so not binding",
+     "role": "Ran the mosdos before Gimmel Tammuz; said the will was not signed, so not binding",
      "with": [
       "Vaad Rabbonei Lubavitch, the only rabbis they answered to"
      ]
@@ -1366,13 +1366,13 @@
     "vaad-sichos",
     "merkos-board-2010"
    ],
-   "about": "The Rebbe's will names who should run Agudas Chassidei Chabad, Merkos and Machne Israel. Yehuda Krinsky and Avraham Shemtov, who ran them, said it was never signed and so isn't binding. The Crown Heights Beis Din called them to a din Torah; they didn't come, and it issued a ksav siruv against them. When Simpson's people printed their own siddur with Kehot's translation, and a mishichist printed the Igros Kodesh saying Simpson had allowed it, the federal courts stopped both in 5762 and 5763 and held that Merkos's board, not Simpson, decides for Merkos. In 5787 the Beis Din recognized the Agudas leadership after it accepted the beis din's authority. Merkos and Machne Israel haven't.",
-   "about_he": "צוואת הרבי קובעת מי ינהל את אגודת חסידי חב״ד, מרכז לעניני חינוך ומחנה ישראל. הרב יהודה קרינסקי והרב אברהם שם טוב, שניהלו אותם, טענו שהיא לא נחתמה ולכן אינה מחייבת. בית הדין של קראון הייטס הזמין אותם לדין תורה; הם לא באו, ובית הדין הוציא נגדם כתב סירוב. כשאנשיו של הרב סימפסון הדפיסו סידור משלהם עם התרגום של קה״ת, ומשיחיסט הדפיס את האגרות קודש וטען שהרב סימפסון התיר לו, עצרו בתי המשפט הפדרליים את שניהם בתשס״ב ובתשס״ג, ופסקו שהנהלת מרכז לעניני חינוך, ולא הרב סימפסון, מחליטה בשם המרכז. בתשפ״ז הכיר בית הדין בהנהלת אגודת חסידי חב״ד, אחרי שקיבלה את סמכותו. מרכז לעניני חינוך ומחנה ישראל עוד לא."
+   "about": "The Rebbe's will names who runs Agudas Chassidei Chabad, Merkos and Machne Israel. Krinsky and Avrohom Shemtov said it was never signed, so it doesn't count. The Crown Heights beis din called them to a din Torah; they didn't come, and it put them in siruv. When Rabbi Simpson's side printed seforim on their own, the courts stopped them and said Merkos's board decides for Merkos, not Simpson. In 5787 the beis din recognized the people running Agudas after they accepted it. Merkos and Machne Israel haven't.",
+   "about_he": "צוואת הרבי קובעת מי מנהל את אגודת חסידי חב״ד, המרכז לעניני חינוך ומחנה ישראל. הרב קרינסקי והרב אברהם שם טוב אמרו שהיא לא נחתמה ולכן אינה מחייבת. בית הדין של קראון הייטס הזמין אותם לדין תורה; הם לא באו, ובית הדין הוציא עליהם סירוב. כשאנשי הרב סימפסון הדפיסו ספרים על דעת עצמם, בתי המשפט עצרו אותם ופסקו שהנהלת המרכז מחליטה בשם המרכז, ולא הרב סימפסון. בתשפ״ז הכיר בית הדין במנהלי האגודה אחרי שקיבלו את סמכותו. המרכז ומחנה ישראל עוד לא."
   },
   {
    "id": "vaad-sichos",
-   "title": "Vaad L'Hafotzas Sichos and Kehot over the logo and the Likkutei Sichos",
-   "title_he": "הוועד להפצת שיחות וקה״ת על הסמל ועל הלקוטי שיחות",
+   "title": "Merkos against Vaad L'Hafotzas Sichos over the Kehot logo",
+   "title_he": "המרכז נגד הוועד להפצת שיחות על סמל קה״ת",
    "kinds": [
     "court",
     "property",
@@ -1532,13 +1532,13 @@
     "will",
     "merkos-board-2010"
    ],
-   "about": "Vaad L'Hafotzas Sichos has put the Kehot logo on its sichos since 5727, and until Gimmel Tammuz each booklet went in to the Rebbe. Vaad and Rabbi Zalman Chanin are mishichistim, and after Gimmel Tammuz Vaad stopped printing \"of blessed memory\" after the Rebbe's name. Rabbi Krinsky and Rabbi Mindel wrote that this was \"a profanation of his honor,\" and Merkos didn't want the Kehot logo on them. The two went to federal court. In 5773 the court ruled that the logo belongs to Merkos. In 5776 it ruled that the copyright in the Likkutei Sichos isn't Vaad's, and that Merkos had waited too long to stop Vaad from using the logo. In 5777 the appeals court upheld the rulings on the logo.",
-   "about_he": "הוועד להפצת שיחות מדפיס את השיחות עם סמל קה״ת מאז תשכ״ז, ועד ג׳ תמוז הכניס כל חוברת לרבי. הוועד והרב זלמן חנין משיחיסטים, ואחרי ג׳ תמוז הפסיק הוועד להדפיס אחרי שם הרבי את התארים שכותבים אחרי הסתלקות. הרב קרינסקי והרב מינדל כתבו שזה פוגע בכבודו, והמרכז לעניני חינוך לא רצה שסמל קה״ת יופיע עליהם. הצדדים הגיעו לבית משפט פדרלי. בתשע״ג פסק בית המשפט שהסמל שייך למרכז לעניני חינוך. בתשע״ו פסק שזכות היוצרים בלקוטי שיחות אינה של הוועד, ושהמרכז חיכה יותר מדי זמן ולכן אינו יכול למנוע מהוועד להשתמש בסמל. בתשע״ז אישר בית המשפט לערעורים את הפסיקות על הסמל."
+   "about": "Vaad L'Hafotzas Sichos, Zalman Chanin's mishichist Vaad, put the Kehot logo on the sichos it printed since 5727. After Gimmel Tammuz it stopped writing the titles that go after a histalkus, and Krinsky and Mindel didn't want the Kehot logo on it anymore. It went to federal court. The court said the logo is Merkos's, but that Merkos waited too long to stop the Vaad from using it, and that the Likkutei Sichos aren't the Vaad's.",
+   "about_he": "הוועד להפצת שיחות, הוועד המשיחיסטי של הרב זלמן חנין, הדפיס את השיחות עם סמל קה״ת מאז תשכ״ז. אחרי ג׳ תמוז הפסיק לכתוב אחרי שם הרבי את התארים שכותבים אחרי הסתלקות, והרב קרינסקי והרב מינדל לא רצו יותר את סמל קה״ת עליהם. זה הגיע לבית משפט פדרלי. בית המשפט פסק שהסמל של המרכז, אבל שהמרכז חיכה יותר מדי ולכן אינו יכול למנוע מהוועד להשתמש בו, ושהלקוטי שיחות אינם של הוועד."
   },
   {
    "id": "merkos-board-2010",
-   "title": "Kotlarsky and the Merkos board against Krinsky",
-   "title_he": "הרב קוטלרסקי וחברי הנהלת מרכז לעניני חינוך מול הרב קרינסקי",
+   "title": "Kotlarsky and the Merkos board take Krinsky to a din Torah",
+   "title_he": "הרב קוטלרסקי והנהלת המרכז תובעים את הרב קרינסקי לדין תורה",
    "kinds": [
     "umbrella",
     "beis-din"
@@ -1617,13 +1617,13 @@
     "will",
     "vaad-sichos"
    ],
-   "about": "In 5770 Rabbi Moshe Kotlarsky and other members of the Merkos board took Rabbi Krinsky, its chairman, to a din Torah over how Merkos is run. Merkos would not comment on it, and Krinsky stayed chairman.",
-   "about_he": "בתש״ע תבעו הרב משה קוטלרסקי וחברים נוספים בהנהלת מרכז לעניני חינוך את יו״ר המרכז, הרב קרינסקי, לדין תורה על ניהול המרכז. המרכז לא הגיב על כך, והרב קרינסקי נשאר יו״ר."
+   "about": "In 5770 Moshe Kotlarsky and other members of the Merkos board took Krinsky, its chairman, to a din Torah over how Merkos is run. Krinsky stayed chairman.",
+   "about_he": "בתש״ע תבעו הרב משה קוטלרסקי וחברים נוספים בהנהלת המרכז את יו״ר המרכז, הרב קרינסקי, לדין תורה על ניהול המרכז. הרב קרינסקי נשאר יו״ר."
   },
   {
    "id": "secretariat-1993",
-   "title": "The secretariat after Hodakov",
-   "title_he": "המזכירות אחרי פטירת הרב חדקוב",
+   "title": "The mazkirus after Hodakov",
+   "title_he": "המזכירות אחרי הרב חדקוב",
    "kinds": [
     "succession",
     "umbrella"
@@ -1679,8 +1679,8 @@
    "related": [
     "will"
    ],
-   "about": "After Rabbi Hodakov passed away, Yehuda Krinsky took control of Merkos and Agudas. Three other secretaries, Sholom Mendel Simpson, Yehuda Leib Groner and Binyomin Klein, wanted control shared among all the secretaries. They asked the Rebbe and took his nods as a yes, without Krinsky or Mindel agreeing.",
-   "about_he": "אחרי פטירת הרב חדקוב, הרב יהודה קרינסקי השתלט על מרכז לעניני חינוך ועל אגודת חסידי חב״ד. שלושה מזכירים אחרים, הרב שלום מענדל סימפסון, הרב יהודה לייב גרונר והרב בנימין קליין, רצו שהשליטה תתחלק בין כל המזכירים. הם שאלו את הרבי ופירשו את תנועות ראשו כהסכמה, בלי שקרינסקי ומינדל הסכימו."
+   "about": "When Rabbi Hodakov passed away, Krinsky took over Merkos and Agudas. Three other mazkirim, Sholom Mendel Simpson, Leibel Groner and Binyomin Klein, wanted all the mazkirim to run them together. They asked the Rebbe and took his nods as a yes, without Krinsky or Mindel.",
+   "about_he": "כשהרב חדקוב נפטר, הרב קרינסקי השתלט על המרכז ועל האגודה. שלושה מזכירים אחרים, הרב שלום מענדל סימפסון, הרב לייבל גרונר והרב בנימין קליין, רצו שכל המזכירים ינהלו יחד. הם שאלו את הרבי ופירשו את תנועות ראשו כהסכמה, בלי הרב קרינסקי והרב מינדל."
   },
   {
    "id": "books",
@@ -1769,12 +1769,12 @@
     }
    },
    "confidence": "medium",
-   "about": "Barry Gurary took seforim from the library at 770 and sold some of them. He and his mother, Rebbetzin Chana, said the library was the Frierdiker Rebbe's private estate and theirs to inherit. The Rebbe said it belonged to Agudas Chassidei Chabad, and Agudas sued him. On 5 Teves the court ruled for Agudas, and the seforim came back.",
-   "about_he": "בערי גוראריה לקח ספרים מהספרייה ב-770 ומכר חלק מהם. הוא ואמו, הרבנית חנה, טענו שהספרייה היא רכוש פרטי של אדמו״ר הריי״צ ושהיא מגיעה להם בירושה. הרבי אמר שהיא שייכת לאגודת חסידי חב״ד, והאגודה תבעה אותו. בה׳ טבת פסק בית המשפט לטובת האגודה, והספרים חזרו."
+   "about": "Barry Gurary took seforim from the library in 770 and sold some of them. He and his mother, Rebbetzin Chana, said the library was the Frierdiker Rebbe's own and theirs to inherit. The Rebbe said it belongs to Agudas Chassidei Chabad, and Agudas sued. On Hey Teves the court ruled for Agudas, and the seforim came back.",
+   "about_he": "בערי גוראריה לקח ספרים מהספרייה ב־770 ומכר חלק מהם. הוא ואמו, הרבנית חנה, טענו שהספרייה היא של אדמו״ר הריי״צ עצמו ושהיא מגיעה להם בירושה. הרבי אמר שהיא שייכת לאגודת חסידי חב״ד, והאגודה תבעה. בה׳ טבת פסק בית המשפט לטובת האגודה, והספרים חזרו."
   },
   {
    "id": "ch-beis-din",
-   "title": "The Crown Heights Beis Din split",
+   "title": "The Crown Heights beis din split",
    "title_he": "הפילוג בבית הדין של קראון הייטס",
    "kinds": [
     "faction",
@@ -1833,7 +1833,7 @@
     },
     {
      "when": "2010-01-14",
-     "what": "The \"Schwei faction\" and the \"Osdoba faction\" are before the zabla, headed by Rabbi Avrohom Boruch Rosenberg of Monsey. Each says the other is keeping part of its case in court. The new Vaad had subpoenaed a local gemach and a business to look into the old Vaad's money, and people ran to take their money out of the gemach.",
+     "what": "Schwei's side and Osdoba's side are before the zabla, headed by Rabbi Avrohom Boruch Rosenberg of Monsey. Each says the other is keeping part of its case in court. The new Vaad had subpoenaed a local gemach and a business to look into the old Vaad's money, and people ran to take their money out of the gemach.",
      "src": [
       "chi23614"
      ]
@@ -2108,8 +2108,8 @@
     "will",
     "simchas-beis"
    ],
-   "about": "The Crown Heights beis din split between its two rabbonim, Rabbi Avrohom Osdoba and Rabbi Yaacov Schwei, over elections. In 5769 Osdoba told people not to vote for a new Vaad Hakohol; it was elected anyway, his side went to court, and he accused the new Vaad of mesira. A zabla din torah under Rabbi Avrohom Boruch Rosenberg of Monsey ruled in 5770 that both rabbonim stand and ordered new elections. Zaki Tamir won the Vaad, and Rabbi Yosef Braun of Sydney beat Osdoba's candidate, Rabbi Moshe Bogomilsky, for the third seat. Osdoba boycotted Braun's hachtara in 770 and, with askanim, summoned him over a claim that he forged the date on his semicha. A Brooklyn beis din put an ikul on his job and later said he should be in siruv, and at a welcome for Braun one of his supporters tore the semicha up. Schwei and Braun demanded that Osdoba hand over CHK; he kept it and sued Braun for fraud and defamation. The courts upheld Braun's election and left CHK with Osdoba, and in 5776 Osdoba's CHK sued Braun for putting the CHK mark on a hechsher of his own. In 5779 the three signed a deal at the court, and the beis din and its hechsherim were one again. In 5782 Osdoba and Braun removed Rabbi Shlomo Segal, who had joined the beis din under that deal, giving no reason.",
-   "about_he": "בית הדין של קראון הייטס התפלג בין שני רבניו, הרב אברהם אזדאבא והרב יעקב שוויי, על הבחירות. בתשס״ט כתב אזדאבא שאין להצביע בבחירות לוועד הקהל; ועד חדש נבחר בכל זאת, הצד שלו פנה לבית המשפט, והוא האשים את הוועד החדש במסירה. בית דין זבל״א בראשות הרב אברהם ברוך רוזנברג ממונסי פסק בתש״ע ששני הרבנים נשארים, וציווה על בחירות חדשות. זכי תמיר נבחר לוועד, והרב יוסף בראון מסידני ניצח את המועמד של אזדאבא, הרב משה בוגומילסקי, על המושב השלישי. אזדאבא החרים את הכתרת בראון ב־770, ועם עסקנים הזמין אותו לדין על הטענה שזייף את תאריך הסמיכה שלו. בית דין בברוקלין הוציא עיכוב על העסקתו ואחר כך כתב שראוי לכתוב עליו סירוב, ובקבלת פנים לבראון קרע אחד מתומכיו את הסמיכה. שוויי ובראון דרשו מאזדאבא למסור את ה־CHK; הוא החזיק בו ותבע את בראון על הונאה והוצאת דיבה. בתי המשפט אישרו את בחירת בראון והשאירו את ה־CHK אצל אזדאבא, ובתשע״ו תבע ה־CHK של אזדאבא את בראון על ששם את סמל ה־CHK על הכשר משלו. בתשע״ט חתמו השלושה על הסכם בבית המשפט, ובית הדין וההכשרים שלו חזרו להיות אחד. בתשפ״ב הוציאו אזדאבא ובראון את הרב שלמה סגל, שהצטרף לבית הדין לפי אותו הסכם, בלי לתת סיבה.",
+   "about": "Rabbi Osdoba and Rabbi Schwei split over the Vaad Hakohol elections. In 5770 a zabla said both stay and ordered new elections, and Yosef Braun won the third seat over Osdoba's man. Osdoba fought it: he said Braun faked the date on his semicha, kept CHK for himself, and they sued each other. In 5779 the three signed a deal, and the beis din and its hechsherim were one again. In 5782 Osdoba and Braun put Shlomo Segal, who had come in under that deal, off the beis din.",
+   "about_he": "הרב אוסדאבא והרב שוויי נחלקו על הבחירות לוועד הקהל. בתש״ע פסק זבל״א ששניהם נשארים וציווה על בחירות חדשות, והרב יוסף בראון ניצח את המועמד של אוסדאבא על המושב השלישי. אוסדאבא נלחם בזה: טען שבראון זייף את התאריך בסמיכה שלו, השאיר את ה־CHK אצלו, והם תבעו זה את זה. בתשע״ט חתמו השלושה על הסכם, ובית הדין וההכשרים שלו חזרו להיות אחד. בתשפ״ב הוציאו אוסדאבא ובראון מבית הדין את הרב שלמה סגל, שנכנס לפי אותו הסכם.",
    "others": [
     "Rabbi Avrohom Boruch Rosenberg",
     "Rabbi Chaim Krauss",
@@ -2119,8 +2119,8 @@
   },
   {
    "id": "beis-din-ehk",
-   "title": "Gluckowsky and the city rabbis over the seats on Beis Din Rabbonei Chabad",
-   "title_he": "הרב גלוכובסקי ורבני הערים על המקומות בבית דין רבני חב״ד",
+   "title": "Yeroslavsky puts his son on Beis Din Rabbonei Chabad",
+   "title_he": "הרב ירוסלבסקי מכניס את בנו לבית דין רבני חב״ד",
    "kinds": [
     "succession",
     "faction"
@@ -2226,12 +2226,12 @@
    "confidence": "medium",
    "open": "How the meeting went is told by Chabad.info and Chabadpedia, both mishichist; Gluckowsky's side has not been read.",
    "related": [],
-   "about": "In 5782 the secretary of Beis Din Rabbonei Chabad, Rabbi Yitzchak Yehuda Yeroslavsky, wrote a letter naming his son Zalman to take his place, and Rabbi Moshe Havlin of Kiryat Gat pushed it. The other dayanim wrote on the beis din's letterhead that the appointment was void, since Chabad does not name successors. In Iyar 5784, at a meeting called by Rabbi Mendel Gluckowsky, four members voted in six new ones, Zalman Yeroslavsky among them, while the other three were against it. Havlin, Rabbi Yochanan Gurary and Rabbi Yosef Hecht wrote that it was a grab and not valid, since a father can't vote his own son in. A month later the whole beis din backed the six and added three more.",
-   "about_he": "בתשפ״ב כתב מזכיר בית דין רבני חב״ד, הרב יצחק יהודה ירוסלבסקי, מכתב שבו מינה את בנו הרב זלמן לממלא מקומו, והרב משה הבלין מקריית גת קידם את המינוי. שאר הדיינים כתבו על נייר המכתבים של בית הדין שהמינוי בטל ומבוטל, כי בחב״ד לא ממנים ממשיכים. באייר תשפ״ד, באסיפה שכינס הרב מנחם מענדל גלוכובסקי, הצביעו ארבעה חברים על צירוף שישה חדשים, ובהם זלמן ירוסלבסקי, ושלושת האחרים התנגדו. הבלין, הרב יוחנן גוראריה והרב יוסף העכט כתבו שזה מחטף ושההחלטה בטלה, כי אב לא יכול להצביע על מינוי בנו. כעבור חודש בירך כל בית הדין על הששה והוסיף עוד שלושה."
+   "about": "In 5782 Yitzchak Yehuda Yeroslavsky, the secretary of Beis Din Rabbonei Chabad, named his son Zalman to take his place. The other dayanim wrote that it didn't count, since in Chabad you don't name successors. In Iyar 5784 four members voted in six new ones, Zalman among them, while the other three, Moshe Havlin, Yochanan Gurary and Yosef Hecht, called it a grab. A month later the whole beis din backed the six and added three more.",
+   "about_he": "בתשפ״ב מינה מזכיר בית דין רבני חב״ד, הרב יצחק יהודה ירוסלבסקי, את בנו הרב זלמן לממלא מקומו. שאר הדיינים כתבו שהמינוי בטל, כי בחב״ד לא ממנים ממשיכים. באייר תשפ״ד הצביעו ארבעה חברים על צירוף שישה חדשים, וזלמן ביניהם, ושלושת האחרים, הרב משה הבלין, הרב יוחנן גוראריה והרב יוסף העכט, קראו לזה מחטף. כעבור חודש בירך כל בית הדין על הששה והוסיף עוד שלושה."
   },
   {
    "id": "givat-mordechai",
-   "title": "The gabbai and the shliach in Giv'at Mordechai",
+   "title": "The gabbai and the shliach in Givat Mordechai",
    "title_he": "הגבאי והשליח בגבעת מרדכי",
    "kinds": [
     "property",
@@ -2314,13 +2314,13 @@
    "related": [
     "beis-din-ehk"
    ],
-   "about": "For about two years there was a fight over who runs the Chabad shul in Giv'at Mordechai in Yerushalayim. The gabbai, one of the men who set up the amuta that runs it, and the shliach, Rabbi Yaakov Slonim, argued over how the shul is run, sometimes with shouting and threats. Dozens of the people who daven there took it to Beis Din Rabbonei Chabad, saying the gabbai was holding the shul back and getting in Slonim's way. In 5772, after a shouting match at Shabbos davening, the gabbai's friends got the two neighborhood rabbis to put up notices telling people to stay away from the shul. People who did not usually daven there came to it in protest, and the rabbis said they had never meant to close it. Slonim's amuta hired lawyers to enforce the ruling the beis din was about to give.",
-   "about_he": "כשנתיים התנהל ריב על השליטה בבית הכנסת של חב״ד בגבעת מרדכי בירושלים. הגבאי, אחד ממקימי העמותה שמפעילה את המקום, והשליח, הרב יעקב סלונים, רבו על ניהול בית הכנסת, לפעמים בצעקות ובאיומים. עשרות מתפללים פנו לבית דין רבני חב״ד, בטענה שהגבאי מעכב את התפתחות המקום ומצר את צעדי השליח. בתשע״ב, אחרי ויכוח קולני בתפילת שבת, ביקשו מקורבי הגבאי מרבני השכונה לסגור את בית הכנסת, והרבנים תלו מודעות שקראו לא להיכנס אליו. תושבים שלא התפללו שם בדרך כלל באו לבית הכנסת במחאה, והרבנים אמרו שלא התכוונו לסגור אותו. העמותה של הרב סלונים שכרה עורכי דין כדי לאכוף את פסק בית הדין שעמד לצאת."
+   "about": "In the Chabad shul in Givat Mordechai in Yerushalayim, the gabbai and the shliach, Yaakov Slonim, fought for two years over who runs it, and dozens of the people who daven there took it to Beis Din Rabbonei Chabad. In 5772, after a shouting match on Shabbos, the gabbai's friends got the neighborhood rabbonim to put up signs telling people to stay away from the shul. People came anyway to protest, and the rabbonim said they never meant to close it.",
+   "about_he": "בבית הכנסת של חב״ד בגבעת מרדכי בירושלים רבו הגבאי והשליח, הרב יעקב סלונים, שנתיים על מי מנהל אותו, ועשרות מתפללים פנו לבית דין רבני חב״ד. בתשע״ב, אחרי צעקות בתפילת שבת, הביאו מקורבי הגבאי את רבני השכונה לתלות מודעות שקראו לא להיכנס לבית הכנסת. אנשים באו בכל זאת במחאה, והרבנים אמרו שלא התכוונו לסגור אותו."
   },
   {
    "id": "crown-heights-shomrim",
-   "title": "The Shomrim and the Shmira in Crown Heights",
-   "title_he": "השומרים והשמירה בקראון הייטס",
+   "title": "The Shomrim split in Crown Heights",
+   "title_he": "הפילוג בשומרים בקראון הייטס",
    "kinds": [
     "faction",
     "court",
@@ -2405,13 +2405,13 @@
    "related": [
     "770"
    ],
-   "about": "In 5759 the Crown Heights Shomrim split in two. The side that kept the name Shomrim said the other side had been part of a bank robbery. The other side, which now patrols as the Shmira, said it was really a failed takeover by the Shomrim. The split follows the mishichistim and the antis: the Shomrim are mostly antis, and Levi Huebner, a lawyer in the Shmira, is a mishichist. In 5768 mishichist and anti bochurim fought over a bed in the dormitory at 749, and six Shomrim who came on the call were charged with gang assault. Huebner had pushed the city to charge them, and he sued for the bochurim. In 5770 the jury acquitted five of the six and found one guilty of a minor misdemeanor. The trial did not end the fight.",
-   "about_he": "בתשנ״ט התפצלו השומרים בקראון הייטס לשניים. הצד ששמר על השם ״שומרים״ טען שהצד השני היה שותף לשוד בנק. הצד השני, שמסייר היום בשם ״שמירה״, אמר שבעצם היה זה ניסיון השתלטות כושל של השומרים. הפיצול הולך לפי משיחיסטים ואנטים: השומרים ברובם אנטים, ולוי הובנר, עורך דין בשמירה, הוא משיחיסט. בתשס״ח רבו בחורים משיחיסטים ואנטים על מיטה בפנימייה ב־749, ושישה שומרים שהגיעו לקריאה הואשמו בתקיפה בחבורה. הובנר הוא שלחץ על הרשויות להגיש את האישום, והוא גם תבע בשם הבחורים. בתש״ע זיכה חבר המושבעים חמישה מהשישה, ואחד הורשע בעבירה קלה. המשפט לא סיים את הריב."
+   "about": "In 5759 the Crown Heights Shomrim split in two. The side that kept the name said the others had been in on a bank robbery; the others, now the Shmira, said it was a failed takeover. The Shomrim are mostly antis, and Levi Huebner of the Shmira is a mishichist. In 5768 mishichist and anti bochurim fought over a bed in 749, Shomrim came, and six of them were charged with gang assault after Huebner pushed for it. In 5770 five were acquitted and one was found guilty of a small misdemeanor.",
+   "about_he": "בתשנ״ט התפצלו השומרים בקראון הייטס לשניים. הצד ששמר על השם אמר שהאחרים היו מעורבים בשוד בנק; האחרים, היום ״השמירה״, אמרו שזה היה ניסיון השתלטות שנכשל. השומרים ברובם אנטים, ולוי הובנר מהשמירה משיחיסט. בתשס״ח רבו בחורים משיחיסטים ואנטים על מיטה ב־749, שומרים הגיעו, ושישה מהם הואשמו בתקיפה בחבורה אחרי שהובנר לחץ על זה. בתש״ע זוכו חמישה, ואחד הורשע בעבירה קלה."
   },
   {
    "id": "boteach",
-   "title": "Chabad UK and Shmuley Boteach",
-   "title_he": "חב״ד בבריטניה והרב שמולי בוטח",
+   "title": "Chabad UK kicks Shmuley Boteach off shlichus",
+   "title_he": "חב״ד בבריטניה מוציאה את הרב שמולי בוטח מהשליחות",
    "kinds": [
     "ouster",
     "campus"
@@ -2477,13 +2477,13 @@
    "related": [
     "gw"
    ],
-   "about": "Shmuley Boteach ran the L'Chaim Society at Oxford for Chabad UK until they kicked him off shlichus, by his account because he wouldn't throw out its non-Jewish members.",
-   "about_he": "הרב שמולי בוטח ניהל את אגודת ״לחיים״ באוקספורד מטעם חב״ד בבריטניה, עד שהוציאו אותו מהשליחות, לדבריו כי סירב לסלק ממנה את החברים הלא-יהודים."
+   "about": "Shmuley Boteach ran the L'Chaim Society at Oxford as Chabad UK's shliach until they kicked him off shlichus. He says it was because he wouldn't throw out its non-Jewish members.",
+   "about_he": "הרב שמולי בוטח ניהל את ״לחיים״ באוקספורד כשליח של חב״ד בבריטניה, עד שהוציאו אותו מהשליחות. לדבריו, כי סירב לסלק ממנה את החברים הלא־יהודים."
   },
   {
    "id": "tzach",
-   "title": "Yosef Yitzchak Aharonov and Tzach",
-   "title_he": "הרב יוסף יצחק אהרונוב וצעירי אגודת חב״ד",
+   "title": "Aharonov and the court fight over Tzach",
+   "title_he": "הרב אהרונוב והמאבק בבית המשפט על צעירי אגודת חב״ד",
    "kinds": [
     "umbrella",
     "money",
@@ -2564,13 +2564,13 @@
    "related": [
     "rostov"
    ],
-   "about": "Yosef Yitzchak Aharonov was chairman of Tzach. Yosef Yitzchak Wilshansky and Shlomo Raskin went to court to stop him and five others from taking control of Tzach, and through it of Chabad in Israel. The court wouldn't act before hearing both sides. The next year police raided Kfar Chabad; Aharonov was charged with tax evasion, and Tzach's former finance manager with embezzling 17.5 million shekels.",
-   "about_he": "הרב יוסף יצחק אהרונוב היה יו״ר צעירי אגודת חב״ד. הרב יוסף יצחק וילשנסקי והרב שלמה רסקין פנו לבית המשפט כדי למנוע ממנו ומחמישה אחרים להשתלט על צעירי אגודת חב״ד, ודרכה על חב״ד בארץ. בית המשפט סירב לפעול לפני ששמע את שני הצדדים. בשנה שאחרי פשטה המשטרה על כפר חב״ד; אהרונוב הואשם בהעלמת מס, ומנהל הכספים לשעבר של צעירי אגודת חב״ד במעילה של 17.5 מיליון שקל."
+   "about": "Yosef Yitzchak Aharonov ran Tzach. Yosef Yitzchak Wilshansky and Shlomo Raskin went to court to stop him and five others from taking over Tzach, and with it Chabad in Eretz Yisroel. The court wouldn't step in. The next year police raided Kfar Chabad: Aharonov was charged with tax evasion, and Tzach's former treasurer with stealing 17.5 million shekels.",
+   "about_he": "הרב יוסף יצחק אהרונוב עמד בראש צעירי אגודת חב״ד. הרב יוסף יצחק וילשנסקי והרב שלמה רסקין פנו לבית המשפט כדי למנוע ממנו ומחמישה אחרים להשתלט על צא״ח, ודרכה על חב״ד בארץ. בית המשפט לא התערב. בשנה שאחרי פשטה המשטרה על כפר חב״ד: אהרונוב הואשם בהעלמת מס, וגזבר צא״ח לשעבר במעילה של 17.5 מיליון שקל."
   },
   {
    "id": "rostov",
-   "title": "Kfar Chabad and Berel Lazar over the Rostov yeshiva",
-   "title_he": "כפר חב״ד והרב ברל לזר על ישיבת רוסטוב",
+   "title": "Aharonov's yeshiva in Rostov is shut down",
+   "title_he": "הישיבה של הרב אהרונוב ברוסטוב נסגרת",
    "kinds": [
     "umbrella",
     "turf",
@@ -2599,24 +2599,24 @@
      "who": [
       "Rabbi Berel Lazar"
      ],
-     "role": "Said Aharonov had never registered the students",
+     "role": "Said Aharonov had never registered the bochurim",
      "with": []
     }
    ],
    "others": [
-    "Rabbi Levi Shemtov and the NCSJ's Mark Levin, who got the students out"
+    "Rabbi Levi Shemtov and the NCSJ's Mark Levin, who got the bochurim out"
    ],
    "story": [
     {
      "when": "2007-11-01",
-     "what": "Thirteen visiting students were arrested and the yeshiva was shut.",
+     "what": "Thirteen visiting bochurim were arrested and the yeshiva was shut.",
      "src": [
       "njw-rostov"
      ]
     },
     {
      "when": "2007-11",
-     "what": "Ashkenazi wrote that Lazar had informed on the yeshiva. Lazar answered that it was slander: Aharonov never registered the students and used a front organization. They met in Crown Heights a week after the arrests.",
+     "what": "Ashkenazi wrote that Lazar had informed on the yeshiva. Lazar answered that it was slander: Aharonov never registered the bochurim and used a front organization. They met in Crown Heights a week after the arrests.",
      "src": [
       "njw-rostov"
      ]
@@ -2634,13 +2634,13 @@
    "related": [
     "tzach"
    ],
-   "about": "Yosef Yitzchak Aharonov ran a yeshiva in Rostov from Kfar Chabad. Russian police arrested thirteen of its students and shut it down. Rabbi Mordechai Shmuel Ashkenazi accused Berel Lazar of mesirah. Lazar called that slander and said Aharonov had never registered the students. They met in Crown Heights, and it quieted down.",
-   "about_he": "הרב יוסף יצחק אהרונוב ניהל ישיבה ברוסטוב מכפר חב״ד. המשטרה הרוסית עצרה שלושה עשר מתלמידיה וסגרה אותה. הרב מרדכי שמואל אשכנזי האשים את הרב ברל לזר במסירה. לזר אמר שזו הוצאת דיבה ושאהרונוב מעולם לא רשם את התלמידים. הם נפגשו בקראון הייטס, והעניין נרגע."
+   "about": "Aharonov ran a yeshiva in Rostov from Kfar Chabad. The Russian police arrested thirteen of its bochurim and shut it down. Rav Ashkenazi of Kfar Chabad accused Berel Lazar of mesirah. Lazar called that slander and said Aharonov never registered the bochurim. They met in Crown Heights, and it calmed down.",
+   "about_he": "הרב אהרונוב ניהל ישיבה ברוסטוב מכפר חב״ד. המשטרה הרוסית עצרה שלושה עשר מהבחורים וסגרה אותה. הרב אשכנזי, רב כפר חב״ד, האשים את הרב בערל לאזאר במסירה. לאזאר אמר שזו הוצאת דיבה ושאהרונוב לא רשם את הבחורים. הם נפגשו בקראון הייטס, והעניין נרגע."
   },
   {
    "id": "panasim",
-   "title": "The Panasim and the mishichistim over the children's groups",
-   "title_he": "הפנסאים והמשיחיסטים על ארגוני הילדים",
+   "title": "The Panasim and Ogen in Kfar Chabad",
+   "title_he": "הפנסאים ו״אוגן״ בכפר חב״ד",
    "kinds": [
     "umbrella",
     "faction",
@@ -2756,16 +2756,16 @@
    },
    "confidence": "medium",
    "open": "Whether keeping the Panasim going broke Rabbi Ashkenazi's order is told only by Chabadpedia, which is mishichist.",
-   "about": "A mishichist children's group, Ogen, was running in Kfar Chabad, and in 5770 bochurim started an anti one, called Tzivos Hashem Kfar Chabad. The village's children fought over it, and Rabbi Mordechai Shmuel Ashkenazi ordered both closed and one program run by the Kfar Chabad vaad. Ogen closed. The other renamed itself the Panasim, kept going and spread around the country. The Tzivos Hashem emblem was registered as the private trademark of Rabbi David Nachshon's Ne'idos Chabad. The Chabad Youth Organization, which runs the Panasim, took it to the trademark registrar, and in Teves 5783, after about five years, the registrar opened the emblem to everyone.",
-   "about_he": "בכפר חב״ד פעלה קבוצת ילדים משיחיסטית, ״אוגן״, ובתש״ע הקימו בחורים קבוצה של אנטים, בשם ״צבאות השם כפר חב״ד״. ילדי הכפר רבו על זה, והרב מרדכי שמואל אשכנזי הורה לסגור את שתיהן ולהפעיל תוכנית אחת של ועד כפר חב״ד. ״אוגן״ נסגרה. השנייה קראה לעצמה ״הפנסאים״, המשיכה והתפשטה בכל הארץ. סמל צבאות השם היה רשום כסימן מסחר פרטי של ״ניידות חב״ד״ של הרב דוד נחשון. ארגון נוער חב״ד, שמפעיל את הפנסאים, פנה לרשם סימני המסחר, ובטבת תשפ״ג, אחרי כחמש שנים, פתח הרשם את הסמל לשימוש כולם.",
+   "about": "Ogen, a mishichist kids' group, ran in Kfar Chabad, and in 5770 bochurim started an anti one, Tzivos Hashem Kfar Chabad. The kids fought, and Rav Ashkenazi closed both and set up one under the Kfar Chabad vaad. Ogen closed; the other became the Panasim and spread all over Eretz Yisroel. The Tzivos Hashem emblem was David Nachshon's Ne'idos Chabad's own trademark; the Panasim fought it, and in Teves 5783 the registrar opened it to everyone.",
+   "about_he": "בכפר חב״ד פעלה ״אוגן״, קבוצת ילדים משיחיסטית, ובתש״ע פתחו בחורים קבוצה של אנטים, ״צבאות השם כפר חב״ד״. הילדים רבו, והרב אשכנזי סגר את שתיהן ופתח אחת תחת ועד כפר חב״ד. ״אוגן״ נסגרה; השנייה נהייתה ״הפנסאים״ והתפשטה בכל הארץ. סמל צבאות השם היה רשום כסימן מסחר של ״ניידות חב״ד״ של הרב דוד נחשון; הפנסאים נלחמו בזה, ובטבת תשפ״ג פתח הרשם את הסמל לכולם.",
    "others": [
     "Rabbi Mordechai Shmuel Ashkenazi, rav of Kfar Chabad, who ordered both children's groups closed"
    ]
   },
   {
    "id": "karpov",
-   "title": "The Federation takes Darkei Shalom from David Karpov",
-   "title_he": "הפדרציה לוקחת את דרכי שלום מהרב דוד קרפוב",
+   "title": "Lazar's Federation takes Karpov's shul in Moscow",
+   "title_he": "הפדרציה של הרב לאזאר לוקחת את בית הכנסת של הרב קרפוב",
    "kinds": [
     "turf",
     "property",
@@ -2796,7 +2796,7 @@
      "who": [
       "Rabbi David Karpov"
      ],
-     "role": "A Moscow-born Lubavitcher who built the congregation and never joined Lazar",
+     "role": "A Moscow-born Lubavitcher who built the shul and never joined Lazar",
      "with": [
       "Chamah",
       "the Russian Jewish Congress"
@@ -2821,13 +2821,13 @@
     }
    },
    "confidence": "high",
-   "about": "David Karpov, a Moscow-born Lubavitcher, built the Darkei Shalom congregation in Moscow and never joined Lazar's Federation. Ryashid Bayazitov, the Muslim philanthropist who had paid for the building, gave its rights to the Federation, and Karpov was told to join the Federation or leave.",
-   "about_he": "הרב דוד קרפוב, חסיד חב״ד יליד מוסקבה, בנה את קהילת דרכי שלום במוסקבה ולא הצטרף אף פעם לפדרציה של הרב לזר. ריאשיד באיאזיטוב, הנדבן המוסלמי שמימן את הבניין, מסר את הזכויות בו לפדרציה, ולקרפוב אמרו להצטרף לפדרציה או לעזוב."
+   "about": "David Karpov, a Lubavitcher from Moscow, built the Darkei Shalom shul in Moscow and never joined Lazar's Federation. Ryashid Bayazitov, who had paid for the building, gave it to the Federation, and Karpov was told to join the Federation or get out.",
+   "about_he": "הרב דוד קרפוב, חסיד חב״ד ממוסקבה, בנה את בית הכנסת דרכי שלום במוסקבה ולא הצטרף לפדרציה של הרב לאזאר. ריאשיד באיאזיטוב, שמימן את הבניין, מסר אותו לפדרציה, ולקרפוב אמרו להצטרף לפדרציה או לצאת."
   },
   {
    "id": "ukraine",
-   "title": "Azman and the Federation over chief rabbi of Ukraine",
-   "title_he": "הרב אזמן והפדרציה על הרבנות הראשית של אוקראינה",
+   "title": "Who is chief rabbi of Ukraine",
+   "title_he": "מי הרב הראשי של אוקראינה",
    "kinds": [
     "title",
     "umbrella",
@@ -2913,13 +2913,13 @@
    "others": [
     "Rabbi Yaakov Dov Bleich, of Karlin-Stolin, who also calls himself chief rabbi"
    ],
-   "about": "Ukraine has had more than one chief rabbi. Lazar's Federation had its own, Azriel Haikin. Then Vadim Rabinovich's community organization elected Moshe Reuven Azman, and over 30 Federation rabbis called his election illegitimate. Since Haikin left Ukraine, Azman has come to be seen as the chief rabbi.",
-   "about_he": "לאוקראינה היה יותר מרב ראשי אחד. לפדרציה של הרב לזר היה רב ראשי משלה, הרב עזריאל חייקין. אחר כך בחר הארגון הקהילתי של ואדים רבינוביץ׳ ברב משה ראובן אזמן, ויותר משלושים רבנים של הפדרציה אמרו שהבחירה שלו לא חוקית. מאז שחייקין עזב את אוקראינה, אזמן נחשב לרב הראשי."
+   "about": "Lazar's Federation had its own chief rabbi of Ukraine, Azriel Haikin. Then Vadim Rabinovich's group elected Moshe Reuven Azman, and over 30 Federation rabbonim said the election didn't count. Since Haikin left Ukraine, Azman is the one called chief rabbi.",
+   "about_he": "לפדרציה של הרב לאזאר היה רב ראשי משלה לאוקראינה, הרב עזריאל חייקין. אחר כך בחר הארגון של ואדים רבינוביץ׳ ברב משה ראובן אזמן, ויותר משלושים רבנים של הפדרציה אמרו שהבחירה לא שווה כלום. מאז שחייקין עזב את אוקראינה, אזמן הוא שנקרא הרב הראשי."
   },
   {
    "id": "melbourne-cbd",
-   "title": "Chaim Tzvi Groner and Chaim Herzog over the Melbourne CBD",
-   "title_he": "הרב חיים צבי גרונר והרב חיים הרצוג על מרכז מלבורן",
+   "title": "Groner kicks Chaim Herzog off shlichus in Melbourne",
+   "title_he": "הרב חיים צבי גרונר מוציא את הרב חיים הרצוג מהשליחות",
    "kinds": [
     "head-v-shliach",
     "ouster",
@@ -3001,13 +3001,13 @@
     }
    },
    "confidence": "high",
-   "about": "Chaim Herzog ran Chabad of the Melbourne CBD. He was sent a letter kicking him off shlichus, and he took it to a beis din in New York. A year later Chaim Tzvi Groner made it public: Herzog was no longer a Chabad shliach. Herzog said Groner couldn't do that alone: since Groner's father passed away, three rabbis run Melbourne together, and all three had to agree. Herzog still runs Chabad of Melbourne CBD.",
-   "about_he": "הרב חיים הרצוג ניהל את חב״ד במרכז העיר מלבורן. נשלח אליו מכתב שהוציא אותו מהשליחות, והוא פנה לבית דין בניו יורק. כעבור שנה פרסם הרב חיים צבי גרונר שהרצוג כבר אינו שליח של חב״ד. הרצוג טען שגרונר לא יכול לעשות זאת לבד: מאז פטירת אביו של גרונר, שלושה רבנים מנהלים את מלבורן יחד, וכל השלושה היו צריכים להסכים. הרצוג עדיין מנהל את חב״ד במרכז העיר מלבורן."
+   "about": "Chaim Herzog ran Chabad of the Melbourne CBD. He got a letter kicking him off shlichus and took it to a beis din in New York. A year later Chaim Tzvi Groner made it public. Herzog said Groner can't do it alone: since his father, Rabbi Groner, passed away, three rabbonim run Melbourne together. Herzog still runs Chabad of the Melbourne CBD.",
+   "about_he": "הרב חיים הרצוג ניהל את חב״ד במרכז מלבורן. הוא קיבל מכתב שמוציא אותו מהשליחות ופנה לבית דין בניו יורק. כעבור שנה פרסם את זה הרב חיים צבי גרונר. הרצוג אמר שגרונר לא יכול לעשות את זה לבד: מאז שאביו, הרב גרונר, נפטר, שלושה רבנים מנהלים את מלבורן יחד. הרצוג עדיין מנהל את חב״ד במרכז מלבורן."
   },
   {
    "id": "gutnick-feldman",
-   "title": "Gutnick and Feldman over the Sydney yeshiva loan",
-   "title_he": "הרב גוטניק והרב פלדמן על ההלוואה לישיבה בסידני",
+   "title": "Yossel Gutnick against Pinchus Feldman over the Sydney yeshiva",
+   "title_he": "הרב יוסף גוטניק נגד הרב פנחס פלדמן על הישיבה בסידני",
    "kinds": [
     "family",
     "money",
@@ -3028,7 +3028,7 @@
    "sides": [
     {
      "who": [
-      "Rabbi Joseph Gutnick"
+      "Rabbi Yossel Gutnick"
      ],
      "role": "Lent the money; Feldman's brother-in-law",
      "with": []
@@ -3120,12 +3120,12 @@
     "kollel-menachem",
     "marina"
    ],
-   "about": "Joseph Gutnick lent $3.3 million to the Yeshiva Centre in Sydney, run by his brother-in-law Pinchus Feldman, so the bank would settle its debts. Years later he asked for it back, and Feldman said it had been a gift. A Sydney judge ordered the yeshiva to pay back about $10 million. Feldman couldn't, and Gutnick sold the Yeshiva shul and school to non-Jews. Shlomo Cunin raised the money and bought them back for Feldman, and many of the shul's people went to a new shul, Tzemach Tzedek. In the end Gutnick and Feldman made peace at the bar mitzvah of Feldman's grandson, and Gutnick dropped his claims.",
-   "about_he": "הרב יוסף גוטניק הלווה 3.3 מיליון דולר לישיבה בסידני, שבראשה גיסו הרב פנחס פלדמן, כדי שהבנק יסגור את חובותיה. כעבור שנים ביקש את הכסף בחזרה, ופלדמן אמר שזו הייתה מתנה. שופט בסידני חייב את הישיבה להחזיר כ-10 מיליון דולר. פלדמן לא שילם, וגוטניק מכר את בית הכנסת ובית הספר של הישיבה לגויים. הרב שלמה קונין גייס את הכסף וקנה אותם בחזרה בשביל פלדמן, ורבים מאנשי בית הכנסת עברו לבית כנסת חדש, צמח צדק. בסוף השלימו גוטניק ופלדמן בבר המצווה של נכדו של פלדמן, וגוטניק ויתר על תביעותיו."
+   "about": "Yossel Gutnick lent $3.3 million to the Yeshiva in Sydney, run by his brother-in-law Pinchus Feldman, to pay off the bank. Years later he wanted it back; Feldman said it was a gift. A judge in Sydney ordered the yeshiva to pay about $10 million. Feldman couldn't, and Gutnick sold the shul and the school to non-Jews. Cunin raised the money and bought them back for Feldman. In the end the two made up at the bar mitzvah of Feldman's grandson, and Gutnick dropped it.",
+   "about_he": "הרב יוסף גוטניק הלווה 3.3 מיליון דולר לישיבה בסידני, שבראשה גיסו הרב פנחס פלדמן, כדי לסגור את החוב לבנק. כעבור שנים ביקש אותם בחזרה; פלדמן אמר שזו הייתה מתנה. שופט בסידני חייב את הישיבה לשלם כ־10 מיליון דולר. פלדמן לא יכול היה, וגוטניק מכר את בית הכנסת ובית הספר לגויים. הרב קונין גייס את הכסף וקנה אותם בחזרה בשביל פלדמן. בסוף השלימו השניים בבר המצווה של נכדו של פלדמן, וגוטניק ויתר."
   },
   {
    "id": "kollel-menachem",
-   "title": "The Yeshivah Centre and the Sydney Beth Din over Kollel Menachem",
+   "title": "The Yeshivah Centre and the Sydney beis din over Kollel Menachem",
    "title_he": "ישיבה סנטר ובית הדין בסידני על כולל מנחם",
    "kinds": [
     "umbrella",
@@ -3179,8 +3179,8 @@
     }
    },
    "confidence": "medium",
-   "about": "Melbourne's Yeshivah Centre let Mordechai Engel go as program director of its Kollel Menachem. Engel went to the Sydney Beth Din, which ordered the Yeshivah Centre to pay him. Rabbi Menachem Kaminetsky of the Yeshivah Centre said the Sydney Beth Din had no say over them and that one of its rabbis, David Rogut, had no semicha. The Beth Din put Kaminetsky in nidui.",
-   "about_he": "ישיבה סנטר במלבורן הוציאה את הרב מרדכי אנגל מתפקידו כמנהל התוכניות של כולל מנחם. אנגל פנה לבית הדין בסידני, שחייב את ישיבה סנטר לשלם לו. הרב מנחם קמינצקי מישיבה סנטר אמר שלבית הדין בסידני אין סמכות עליהם, ושלאחד מרבניו, הרב דוד רוגוט, אין סמיכה. בית הדין הטיל על קמינצקי נידוי."
+   "about": "Melbourne's Yeshivah Centre let Mordechai Engel go from Kollel Menachem. Engel went to the Sydney beis din, which told the Yeshivah Centre to pay him. Menachem Kaminetsky of the Yeshivah Centre said the Sydney beis din has no say over them and that one of its dayanim, David Rogut, has no semicha. The beis din put Kaminetsky in nidui.",
+   "about_he": "ישיבה סנטר במלבורן הוציאה את הרב מרדכי אנגל מכולל מנחם. אנגל פנה לבית הדין בסידני, שחייב את ישיבה סנטר לשלם לו. הרב מנחם קמינצקי מישיבה סנטר אמר שלבית הדין בסידני אין סמכות עליהם, ושלאחד מהדיינים, הרב דוד רוגוט, אין סמיכה. בית הדין הטיל על קמינצקי נידוי."
   },
   {
    "id": "tokyo",
@@ -3251,13 +3251,13 @@
    "confidence": "medium",
    "open": "The CJN piece names no one; Edery's story appears on the mishichist site m770.org.",
    "related": [],
-   "about": "Tokyo has two Chabad houses. Mendi Sudakevich is Merkos's shliach; Binyomin Edery, who came first, is a mushroom. Each calls himself the chief rabbi of Japan. One is mishichist and the other anti, and they don't speak to each other.",
-   "about_he": "בטוקיו יש שני בתי חב״ד. הרב מענדי סודקביץ׳ הוא השליח של המרכז לעניני חינוך; הרב בנימין אדרי, שהגיע ראשון, הוא פטרייה. כל אחד קורא לעצמו הרב הראשי של יפן. אחד משיחיסט והשני אנטי, והם לא מדברים זה עם זה."
+   "about": "Tokyo has two Chabad houses. Mendi Sudakevich is Merkos's shliach; Binyomin Edery, who came first, is a mushroom. Both call themselves chief rabbi of Japan. One is a mishichist and the other an anti, and they don't talk.",
+   "about_he": "בטוקיו יש שני בתי חב״ד. הרב מענדי סודקביץ׳ הוא השליח של המרכז; הרב בנימין אדרי, שהגיע ראשון, פטרייה. שניהם קוראים לעצמם הרב הראשי של יפן. אחד משיחיסט והשני אנטי, והם לא מדברים."
   },
   {
    "id": "mumbai",
-   "title": "The Holtzberg and Rosenberg families and Merkos over Nariman House",
-   "title_he": "משפחות הולצברג ורוזנברג והמרכז לעניני חינוך על בית נרימן",
+   "title": "The Holtzbergs' families and Merkos over Nariman House",
+   "title_he": "משפחות הולצברג והמרכז על בית נרימן",
    "kinds": [
     "property",
     "family",
@@ -3308,8 +3308,8 @@
    },
    "confidence": "medium",
    "open": "How it ended.",
-   "about": "After Gavriel and Rivky Holtzberg were murdered at Nariman House, their families wanted it to be a Chabad house again; it had been bought with money Gavriel Holtzberg raised. Merkos wanted to make it a museum and do the work somewhere else. In 5771 the case was in the Mumbai High Court.",
-   "about_he": "אחרי שגבריאל ורבקה הולצברג נרצחו בבית נרימן, המשפחות שלהם רצו שהוא יחזור להיות בית חב״ד; הוא נקנה בכסף שגבריאל הולצברג גייס. המרכז לעניני חינוך רצה להפוך אותו למוזיאון ולעשות את הפעילות במקום אחר. בתשע״א התיק היה בבית המשפט העליון של מומבאי."
+   "about": "After Gavriel and Rivky Holtzberg were murdered in Nariman House, their families wanted it to be a Chabad house again; Gavriel had raised the money for it. Merkos wanted to make it a museum and do the work somewhere else. In 5771 it was in court in Mumbai.",
+   "about_he": "אחרי שגבריאל ורבקה הולצברג נרצחו בבית נרימן, המשפחות שלהם רצו שיחזור להיות בית חב״ד; גבריאל גייס את הכסף בשבילו. המרכז רצה לעשות ממנו מוזיאון ולעבוד ממקום אחר. בתשע״א זה היה בבית המשפט במומבאי."
   },
   {
    "id": "strashelye",
@@ -3359,8 +3359,8 @@
    },
    "confidence": "low",
    "open": "Chabadpedia only.",
-   "about": "In the Alter Rebbe's last years Reb Aharon of Strashelye clashed with the Maharil over adding his own explanations to the Alter Rebbe's teachings, and the Alter Rebbe sent him away from Liadi for about three years. After the histalkus, Reb Aharon didn't follow the Mitteler Rebbe and led Chassidim of his own in Strashelye.",
-   "about_he": "בשנותיו האחרונות של אדמו״ר הזקן הסתכסך ר׳ אהרן מסטרשלה עם המהרי״ל על כך שהוסיף ביאורים משלו לתורתו של אדמו״ר הזקן, ואדמו״ר הזקן הרחיק אותו מליאדי לכשלוש שנים. אחרי ההסתלקות, ר׳ אהרן לא הלך אחרי אדמו״ר האמצעי והנהיג חסידים משלו בסטרשלה."
+   "about": "In the Alter Rebbe's last years Reb Aharon of Strashelye fought with the Maharil over adding his own explanations to the Alter Rebbe's Torah, and the Alter Rebbe sent him away from Liadi for about three years. After the histalkus he didn't follow the Mitteler Rebbe and led chassidim of his own in Strashelye.",
+   "about_he": "בשנים האחרונות של אדמו״ר הזקן רב ר׳ אהרן מסטרשלה עם המהרי״ל על שהוסיף ביאורים משלו לתורת אדמו״ר הזקן, ואדמו״ר הזקן הרחיק אותו מליאדי לכשלוש שנים. אחרי ההסתלקות לא הלך אחרי אדמו״ר האמצעי והנהיג חסידים משלו בסטרשלה."
   },
   {
    "id": "kopust",
@@ -3435,13 +3435,13 @@
    },
    "confidence": "low",
    "open": "Chabadpedia only.",
-   "about": "When the Tzemach Tzedek passed away, his will put none of his sons first and asked them all to stay in Lubavitch. Two months later his son the Maharil settled in Kopust and led Chassidim there, while the Maharash led in Lubavitch. For years Kopust and Lubavitch fought, mostly over the money of Kollel Chabad. After the last Kopust Rebbe, in Bobruisk, passed away, most of Kopust joined the Frierdiker Rebbe.",
-   "about_he": "כשהצמח צדק נסתלק, הצוואה שלו לא העדיפה אף אחד מבניו וביקשה שכולם יישארו בליובאוויטש. כעבור חודשיים התיישב בנו המהרי״ל בקאפוסט והנהיג שם חסידים, והמהר״ש הנהיג בליובאוויטש. במשך שנים רבו קאפוסט וליובאוויטש, בעיקר על הכסף של כולל חב״ד. אחרי הסתלקות האדמו״ר האחרון של קאפוסט, בבוברויסק, רוב חסידי קאפוסט הצטרפו לאדמו״ר הריי״צ."
+   "about": "When the Tzemach Tzedek passed away, his will put none of his sons first and asked them all to stay in Lubavitch. Two months later his son the Maharil went to Kopust and led chassidim there, while the Rebbe Maharash led in Lubavitch. For years Kopust and Lubavitch fought, mostly over the Kollel Chabad money. After the last Kopuster Rebbe passed away, most of Kopust came to the Frierdiker Rebbe.",
+   "about_he": "כשהצמח צדק נסתלק, הצוואה שלו לא העדיפה אף בן וביקשה שכולם יישארו בליובאוויטש. כעבור חודשיים עבר בנו המהרי״ל לקאפוסט והנהיג שם חסידים, והמהר״ש הנהיג בליובאוויטש. שנים רבו קאפוסט וליובאוויטש, בעיקר על הכסף של כולל חב״ד. אחרי הסתלקות האדמו״ר האחרון של קאפוסט, רוב חסידי קאפוסט באו לאדמו״ר הריי״צ."
   },
   {
    "id": "buffalo-gurary-greenberg",
-   "title": "Noson Gurary and Heschel Greenberg in Buffalo",
-   "title_he": "הרב נתן גוראריה והרב העשל גרינברג בבאפלו",
+   "title": "Noson Gurary kicks Heschel Greenberg off shlichus",
+   "title_he": "הרב נתן גוראריה מוציא את הרב העשל גרינברג מהשליחות",
    "kinds": [
     "head-v-shliach",
     "ouster",
@@ -3457,8 +3457,8 @@
    ],
    "start": "1972-10",
    "end": "1993",
-   "about": "Noson Gurary brought Heschel Greenberg to Buffalo as his first shliach, and they ran the Chabad House at UB together for twenty years. Then they fell out, and Gurary kicked him off shlichus and mushroomized him. At the Kinus Hashluchim of 5753 they announced in front of everyone that Greenberg had to leave the group picture, and didn't take it until he left. Greenberg went on as a mushroom with his Jewish Discovery Center.",
-   "about_he": "הרב נתן גוראריה הביא את הרב העשל גרינברג לבאפלו כשליח הראשון שלו, והם ניהלו יחד את בית חב״ד באוניברסיטת באפלו עשרים שנה. אחר כך הם הסתכסכו, וגוראריה הוציא אותו מהשליחות והפך אותו לפטרייה. בכינוס השלוחים של תשנ״ג הודיעו לעיני כולם שגרינברג צריך לצאת מתמונת הקבוצה, ולא צילמו עד שיצא. גרינברג המשיך כפטרייה עם ה-Jewish Discovery Center שלו.",
+   "about": "Heschel Greenberg was Noson Gurary's first shliach in Buffalo, and they ran the Chabad House at UB together for twenty years. Then they fell out and Gurary kicked him off shlichus. At the Kinus Hashluchim of 5753 they announced in front of everyone that Greenberg had to get out of the group picture, and didn't take it until he left. Greenberg went on as a mushroom with his Jewish Discovery Center.",
+   "about_he": "הרב העשל גרינברג היה השליח הראשון של הרב נתן גוראריה בבאפלו, והם ניהלו יחד את בית חב״ד באוניברסיטה עשרים שנה. אחר כך הם הסתכסכו, וגוראריה הוציא אותו מהשליחות. בכינוס השלוחים של תשנ״ג הודיעו לעיני כולם שגרינברג צריך לצאת מתמונת הקבוצה, ולא צילמו עד שיצא. גרינברג המשיך כפטרייה עם ה־Jewish Discovery Center שלו.",
    "sides": [
     {
      "who": [
@@ -3544,8 +3544,8 @@
   },
   {
    "id": "buffalo-greenberg-labkovski",
-   "title": "Heschel Greenberg and Laizer Labkovski in Buffalo",
-   "title_he": "הרב העשל גרינברג והרב לייזר לבקובסקי בבאפלו",
+   "title": "Laizer Labkovski takes the building from Heschel Greenberg",
+   "title_he": "הרב לייזר לבקובסקי לוקח את הבניין מהרב העשל גרינברג",
    "kinds": [
     "family",
     "breakaway",
@@ -3561,8 +3561,8 @@
    ],
    "start": "2020",
    "end": "2021",
-   "about": "Greenberg brought in his wife's nephew, Laizer Labkovski, to run the Jewish Discovery Center with him. Labkovski built it up, raised the money for its building on Hopkins Road and paid the mortgage, then broke with Greenberg and kept the building as his Center for Jewish Life. His family now runs four mushroom houses around Buffalo.",
-   "about_he": "גרינברג הביא את בן אחיה של אשתו, הרב לייזר לבקובסקי, לנהל איתו את ה-Jewish Discovery Center. לבקובסקי בנה את המקום, גייס את הכסף לבניין ברחוב הופקינס ושילם את המשכנתא, ואז נפרד מגרינברג ושמר את הבניין, בשם Center for Jewish Life. המשפחה שלו מנהלת היום ארבעה בתים באזור באפלו, כולם פטריות.",
+   "about": "Greenberg brought his wife's nephew, Laizer Labkovski, to run the Jewish Discovery Center with him. Labkovski raised the money for the building on Hopkins Road and paid the mortgage, then fell out with Greenberg and kept the building as his Center for Jewish Life. His family now runs four mushroom houses around Buffalo.",
+   "about_he": "גרינברג הביא את בן אחיה של אשתו, הרב לייזר לבקובסקי, לנהל איתו את ה־Jewish Discovery Center. לבקובסקי גייס את הכסף לבניין ברחוב הופקינס ושילם את המשכנתא, ואז הסתכסך עם גרינברג ושמר את הבניין בשם Center for Jewish Life. המשפחה שלו מנהלת היום ארבעה בתים באזור באפלו, כולם פטריות.",
    "sides": [
     {
      "who": [
@@ -3668,8 +3668,8 @@
   },
   {
    "id": "florida-vaad",
-   "title": "Avrohom Korf and his son Benjy in Florida",
-   "title_he": "הרב אברהם קארף ובנו בנג׳י בפלורידה",
+   "title": "Avrohom Korf, his son Benjy and the Florida vaad",
+   "title_he": "הרב אברהם קארף, בנו בנג׳י והוועד בפלורידה",
    "kinds": [
     "succession",
     "family"
@@ -3684,8 +3684,8 @@
    ],
    "start": "2020-02",
    "end": null,
-   "about": "Benjy Korf ran the LEC, his father's school in Miami, for about twenty years, and everyone hated him. The rest is rumor, not fact: it was said that he was trying to push his father out and take over Florida, and that his father set up a vaad of shluchim over Florida to stop him, so that there would always be a vaad above the head shliach and Benjy could never really run Florida. What is fact: in 5780 Avrohom Korf put Florida under a vaad of seven shluchim and wrote that he would accept its decisions as final. When he passed away in 5785, Merkos made Benjy head shliach, and the vaad is still over him.",
-   "about_he": "בנג׳י קארף ניהל כעשרים שנה את מרכז החינוך ליובאוויטש, בית הספר של אביו במיאמי, וכולם שנאו אותו. מכאן זו שמועה, לא עובדה: אמרו שהוא ניסה לדחוק את אביו החוצה ולהשתלט על פלורידה, ושאביו הקים ועד של שלוחים מעל פלורידה כדי לעצור אותו, כך שתמיד יהיה ועד מעל השליח הראשי ובנג׳י לא יוכל לנהל את פלורידה באמת. העובדה: בתש״פ העמיד הרב אברהם קארף את פלורידה תחת ועד של שבעה שלוחים, וכתב שיקבל את החלטותיו כסופיות. כשנפטר בתשפ״ה, המרכז לעניני חינוך מינה את בנג׳י לשליח ראשי, והוועד עדיין מעליו.",
+   "about": "Benjy Korf ran the LEC, his father's school in Miami, for about twenty years, and everyone hated him. This part is rumor: that he tried to push his father out and take over Florida, and that his father put a vaad of shluchim over Florida to stop him. What is known: in 5780 Avrohom Korf put Florida under a vaad of seven shluchim and wrote that its word is final. When he passed away in 5785, Merkos made Benjy head shliach, with the vaad still over him.",
+   "about_he": "בנג׳י קארף ניהל כעשרים שנה את ה־LEC, בית הספר של אביו במיאמי, וכולם שנאו אותו. מכאן זו שמועה: שניסה לדחוק את אביו ולהשתלט על פלורידה, ושאביו העמיד ועד שלוחים מעל פלורידה כדי לעצור אותו. מה שידוע: בתש״פ העמיד הרב אברהם קארף את פלורידה תחת ועד של שבעה שלוחים, וכתב שהחלטותיו סופיות. כשנפטר בתשפ״ה, המרכז מינה את בנג׳י לשליח ראשי, והוועד עדיין מעליו.",
    "sides": [
     {
      "who": [
@@ -3771,7 +3771,7 @@
   },
   {
    "id": "orange-county",
-   "title": "Yisroel Rubin and Yacov Borenstein over Orange County",
+   "title": "Rubin and Yacov Borenstein over Orange County",
    "title_he": "הרב ישראל רובין והרב יעקב בורנשטיין על אורנג׳ קאונטי",
    "kinds": [
     "head-v-shliach",
@@ -3883,8 +3883,8 @@
     "ch-beis-din",
     "woodstock"
    ],
-   "about": "Yacov Borenstein was sent to Poughkeepsie in 5746. Merkos says it later kicked him off shlichus for \"outlandish behavior\"; he says it never did, and that he asked for a neutral beis din and was turned down. He put his nephew Meir in Goshen as Chabad of Orange County, and when Yisroel Rubin sent Pesach and Chana Burston there in 5764, Borenstein called them usurpers. He held up a letter from the Crown Heights Beis Din barring Rubin from putting shluchim in Orange County until a neutral beis din ruled. So Orange County had two Chabads with the same name, and the Borensteins ran ads in the local paper against the Burstons' building plans. In 5766 Merkos said the Burstons were its only shluchim in Orange County and sent a letter taking the Chabad name from Borenstein and three other rabbis. Zalman Shmotkin called the Crown Heights Beis Din \"a neighborhood panel with no jurisdiction over Chabad\". Borenstein and his nephew went on as mushrooms.",
-   "about_he": "הרב יעקב בורנשטיין נשלח לפוקיפסי בתשמ״ו. המרכז לעניני חינוך אומר שאחר כך הוציא אותו מהשליחות בגלל התנהגות תמוהה; הוא אומר שזה מעולם לא קרה, ושביקש בית דין ניטרלי ונדחה. הוא הושיב את אחיינו הרב מאיר בגושן בתור חב״ד של אורנג׳ קאונטי, וכשהרב ישראל רובין שלח לשם בתשס״ד את הרב פסח וחנה בורסטון, בורנשטיין קרא להם גוזלים. הוא החזיק במכתב של בית הדין של קראון הייטס שאוסר על רובין להושיב שלוחים באורנג׳ קאונטי עד שבית דין ניטרלי יפסוק. כך היו באורנג׳ קאונטי שני בתי חב״ד באותו שם, והבורנשטיינים פרסמו מודעות בעיתון המקומי נגד תוכניות הבנייה של הבורסטונים. בתשס״ו הודיע המרכז לעניני חינוך שהבורסטונים הם השלוחים היחידים שלו באורנג׳ קאונטי, ושלח מכתב שלוקח את השם חב״ד מבורנשטיין ומעוד שלושה רבנים. הרב זלמן שמוטקין קרא לבית הדין של קראון הייטס פאנל שכונתי שאין לו סמכות על חב״ד. בורנשטיין ואחיינו המשיכו כפטריות."
+   "about": "Yacov Borenstein was sent to Poughkeepsie in 5746. Merkos says it later kicked him off shlichus; he says it never did. He put his nephew Meir in Goshen as Chabad of Orange County, and when Yisroel Rubin sent the Burstons there in 5764, Borenstein called them usurpers and held up a letter from the Crown Heights beis din barring Rubin from putting shluchim there. So Orange County had two Chabads with the same name. In 5766 Merkos said the Burstons are its only shluchim there and took the Chabad name away from Borenstein. Borenstein and his nephew went on as mushrooms.",
+   "about_he": "הרב יעקב בורנשטיין נשלח לפוקיפסי בתשמ״ו. המרכז אומר שאחר כך הוציא אותו מהשליחות; הוא אומר שזה לא קרה. הוא הושיב את אחיינו מאיר בגושן בתור חב״ד של אורנג׳ קאונטי, וכשהרב ישראל רובין שלח לשם בתשס״ד את משפחת בורסטון, בורנשטיין קרא להם גוזלים והחזיק מכתב מבית הדין של קראון הייטס שאוסר על רובין להושיב שם שלוחים. כך היו באורנג׳ קאונטי שני בתי חב״ד באותו שם. בתשס״ו הודיע המרכז שהבורסטונים הם השלוחים היחידים שלו שם ולקח מבורנשטיין את השם חב״ד. בורנשטיין ואחיינו המשיכו כפטריות."
   },
   {
    "id": "southern-ohio",
@@ -4013,13 +4013,13 @@
    "confidence": "medium",
    "open": "No source gives why Merkos took Kalmanson off, or the exact year; 5755 is the owner's.",
    "related": [],
-   "about": "The Rebbe sent Sholom Ber Kalmanson to Cincinnati in 5735, and he ran Chabad of Southern Ohio. In 5750 his son-in-law Yisroel Mangel came to Cincinnati and opened Chabad of Blue Ash. The year after Gimmel Tammuz Merkos kicked Kalmanson off shlichus and made his son-in-law head shliach of Southern Ohio in his place. Kalmanson went on running his Chabad of Southern Ohio as a mushroom.",
-   "about_he": "הרבי שלח את הרב שלום בער קלמנסון לסינסינטי בתשל״ה, והוא ניהל את חב״ד בדרום אוהיו. בתש״ן הגיע חתנו, הרב ישראל מאנגעל, לסינסינטי ופתח את חב״ד בלו אש. שנה אחרי ג׳ תמוז הוציא המרכז לעניני חינוך את קלמנסון מהשליחות ומינה את חתנו לשליח הראשי של דרום אוהיו במקומו. קלמנסון המשיך לנהל את חב״ד של דרום אוהיו שלו כפטרייה."
+   "about": "The Rebbe sent Sholom Ber Kalmanson to Cincinnati in 5735, and he ran Chabad of Southern Ohio. His son-in-law Yisroel Mangel came to Cincinnati in 5750 and opened Chabad of Blue Ash. The year after Gimmel Tammuz Merkos kicked Kalmanson off shlichus and made Mangel head shliach in his place. Kalmanson went on as a mushroom.",
+   "about_he": "הרבי שלח את הרב שלום בער קלמנסון לסינסינטי בתשל״ה, והוא ניהל את חב״ד בדרום אוהיו. חתנו, הרב ישראל מאנגעל, הגיע לסינסינטי בתש״ן ופתח את חב״ד בלו אש. שנה אחרי ג׳ תמוז הוציא המרכז את קלמנסון מהשליחות ומינה את מאנגעל לשליח ראשי במקומו. קלמנסון המשיך כפטרייה."
   },
   {
    "id": "colorado-springs",
-   "title": "Moshe Liberow and Boaz Vituk in Colorado Springs",
-   "title_he": "הרב משה ליברוב והרב בועז ויטוק בקולורדו ספרינגס",
+   "title": "Boaz Vituk's mushroom in Colorado Springs",
+   "title_he": "הפטרייה של בועז ויטוק בקולורדו ספרינגס",
    "kinds": [
     "turf",
     "title"
@@ -4094,13 +4094,13 @@
    "confidence": "medium",
    "open": "Only one report was read.",
    "related": [],
-   "about": "Since 5761 Moshe Liberow has been Popack's shliach in Colorado Springs. Boaz Vituk, who was never a shliach, runs a mushroom shul there and calls it Chabad of Colorado Springs. In 5783 Merkos said he is not its shliach and called his claim \"dishonest mumbo-jumbo\".",
-   "about_he": "מאז תשס״א הרב משה ליברוב הוא השליח של הרב מענדל פופאק בקולורדו ספרינגס. הרב בועז ויטוק, שמעולם לא היה שליח, מנהל שם בית כנסת שהוא פטרייה וקורא לו חב״ד של קולורדו ספרינגס. בתשפ״ג אמר המרכז לעניני חינוך שהוא אינו שליח שלו, וקרא לטענה שלו ״קשקוש לא ישר״."
+   "about": "Moshe Liberow has been Popack's shliach in Colorado Springs since 5761. Boaz Vituk, who was never a shliach, runs a mushroom shul there and calls it Chabad of Colorado Springs. In 5783 Merkos said he isn't its shliach and called his claim \"dishonest mumbo-jumbo\".",
+   "about_he": "מאז תשס״א הרב משה ליברוב הוא השליח של הרב פופאק בקולורדו ספרינגס. בועז ויטוק, שמעולם לא היה שליח, מנהל שם בית כנסת שהוא פטרייה וקורא לו חב״ד של קולורדו ספרינגס. בתשפ״ג אמר המרכז שהוא לא שליח שלו, וקרא לטענה שלו ״קשקוש לא ישר״."
   },
   {
    "id": "ucsd",
-   "title": "Yonah Fradkin and Yehuda Hadjadj at UCSD",
-   "title_he": "הרב יונה פרדקין והרב יהודה חדג׳אג׳ באוניברסיטת סן דייגו",
+   "title": "Fradkin kicks Yehuda Hadjadj off shlichus at UCSD",
+   "title_he": "הרב יונה פרדקין מוציא את הרב יהודה חדג׳אג׳ מהשליחות",
    "kinds": [
     "head-v-shliach",
     "ouster",
@@ -4183,13 +4183,13 @@
    "related": [
     "poway"
    ],
-   "about": "Yehuda Hadjadj ran Chabad at UCSD under Yonah Fradkin. In 5782 he was convicted in federal court in the same donation-matching scheme that sent Yisroel Goldstein of Poway to prison. Before the Vaad Hashluchim of San Diego he agreed to stop using the Chabad name, then kept calling himself a shliach. In Elul 5782 Fradkin kicked him off shlichus, the same week he moved against Mendel Goldstein in Poway, and Chabad of California sent Shmuel and Mushka Cunin to UCSD. Hadjadj went on at UCSD as a mushroom.",
-   "about_he": "הרב יהודה חדג׳אג׳ ניהל את חב״ד באוניברסיטת סן דייגו תחת הרב יונה פרדקין. בתשפ״ב הורשע בבית משפט פדרלי באותה תוכנית של תרומות מוכפלות שבגללה נשלח הרב ישראל גולדשטיין מפוואי לכלא. לפני ועד השלוחים של סן דייגו הסכים להפסיק להשתמש בשם חב״ד, ואחר כך המשיך לקרוא לעצמו שליח. באלול תשפ״ב פרדקין הוציא אותו מהשליחות, באותו שבוע שבו פעל נגד הרב מענדל גולדשטיין בפוואי, וחב״ד של קליפורניה שלחה את הרב שמואל ומושקא קונין לאוניברסיטה. חדג׳אג׳ המשיך באוניברסיטה כפטרייה."
+   "about": "Yehuda Hadjadj ran Chabad at UCSD under Yonah Fradkin. In 5782 he was convicted in the same donation scheme that sent Yisroel Goldstein of Poway to prison. He told the San Diego shluchim he'd stop using the Chabad name, then kept calling himself a shliach. In Elul 5782 Fradkin kicked him off shlichus and sent Shmuel and Mushka Cunin to UCSD. Hadjadj went on there as a mushroom.",
+   "about_he": "הרב יהודה חדג׳אג׳ ניהל את חב״ד באוניברסיטת סן דייגו תחת הרב יונה פרדקין. בתשפ״ב הורשע באותה תוכנית תרומות שבגללה הלך הרב ישראל גולדשטיין מפוואי לכלא. הוא אמר לשלוחי סן דייגו שיפסיק להשתמש בשם חב״ד, ואחר כך המשיך לקרוא לעצמו שליח. באלול תשפ״ב פרדקין הוציא אותו מהשליחות ושלח לאוניברסיטה את הרב שמואל ומושקא קונין. חדג׳אג׳ המשיך שם כפטרייה."
   },
   {
    "id": "chai-center",
-   "title": "Shlomo Cunin and Schwartzie",
-   "title_he": "הרב שלמה קונין והרב שלמה שוורץ (שוורצי)",
+   "title": "Cunin mushroomizes Schwartzie",
+   "title_he": "הרב קונין הופך את שוורצי לפטרייה",
    "kinds": [
     "head-v-shliach",
     "breakaway",
@@ -4272,14 +4272,14 @@
    "related": [
     "marina"
    ],
-   "about": "Schwartzie was the shliach at UCLA under Shlomo Cunin for about sixteen years. In 5748 he was mushroomized, and he opened the Chai Center in Los Angeles, which his family still runs.",
-   "about_he": "שוורצי היה השליח באוניברסיטת UCLA תחת הרב שלמה קונין כשש עשרה שנה. בתשמ״ח הפכו אותו לפטרייה, והוא פתח בלוס אנג׳לס את מרכז חי, שמשפחתו מנהלת עד היום.",
+   "about": "Schwartzie was Cunin's shliach at UCLA for about sixteen years. In 5748 he was mushroomized, and he opened the Chai Center in Los Angeles, which his family still runs.",
+   "about_he": "שוורצי היה השליח של הרב קונין באוניברסיטת UCLA כשש עשרה שנה. בתשמ״ח הפכו אותו לפטרייה, והוא פתח בלוס אנג׳לס את מרכז חי, שמשפחתו מנהלת עד היום.",
    "ownerWord": "Owner, Dec 28, 2026: nobody \"leaves shlichus and goes mushroom\"; out of shlichus means kicked off or mushroomized."
   },
   {
    "id": "kansas-city",
-   "title": "Sholom Wineberg and Ben Zion Friedman in Kansas City",
-   "title_he": "הרב שלום בער ויינברג והרב בן ציון פרידמן בקנזס סיטי",
+   "title": "Wineberg and Ben Zion Friedman over the Kansas City Chabad House",
+   "title_he": "הרב ויינברג והרב בן ציון פרידמן על בית חב״ד בקנזס סיטי",
    "kinds": [
     "head-v-shliach",
     "umbrella",
@@ -4407,13 +4407,13 @@
    "confidence": "medium",
    "open": "What the beis din in New York ruled, and when the Torah Learning Center became a mushroom, wasn't found. The Kansas City Jewish Chronicle's own report wasn't read, only the Jewish Post's item from it.",
    "related": [],
-   "about": "Ben Zion Friedman was Sholom Wineberg's second-in-command at the Chabad House in Kansas City. By 5758 the two hadn't spoken for a year and were fighting over who controls the Chabad House. Wineberg wrote to more than 100 of its supporters that Friedman was trying to usurp his authority and undermine the work, the supporters split, and a beis din in New York was to decide it. Friedman and his wife Esther then opened the Torah Learning Center in Overland Park. Today it is a mushroom.",
-   "about_he": "הרב בן ציון פרידמן היה סגנו של הרב שלום בער ויינברג בבית חב״ד בקנזס סיטי. בתשנ״ח כבר שנה שהשניים לא דיברו זה עם זה, והם נלחמו על השליטה בבית חב״ד. ויינברג כתב ליותר ממאה מתומכי בית חב״ד שפרידמן מנסה לגזול את סמכותו ולחתור תחת העבודה, התומכים נחלקו, ובית דין בניו יורק היה אמור להכריע. אחר כך פתחו פרידמן ורעייתו אסתר את מרכז לימוד התורה באוברלנד פארק. היום הוא פטרייה."
+   "about": "Ben Zion Friedman worked under Sholom Wineberg at the Chabad House in Kansas City. By 5758 they hadn't talked for a year and were fighting over who runs it. Wineberg wrote to its backers that Friedman was trying to take over, the backers split, and it went to a beis din in New York. Friedman then opened his own Torah Learning Center in Overland Park, now a mushroom.",
+   "about_he": "הרב בן ציון פרידמן עבד תחת הרב שלום בער ויינברג בבית חב״ד בקנזס סיטי. בתשנ״ח כבר שנה שלא דיברו, והם רבו על מי מנהל את המקום. ויינברג כתב לתומכים שפרידמן מנסה להשתלט, התומכים התחלקו, וזה הגיע לבית דין בניו יורק. אחר כך פתח פרידמן מרכז לימוד תורה משלו באוברלנד פארק, היום פטרייה."
   },
   {
    "id": "marlboro",
-   "title": "Boruch Chazanow and Moshe Herson against Yossi Kanelsky's shul in Marlboro",
-   "title_he": "הרב ברוך חזנוב והרב משה הערסאן נגד בית הכנסת של הרב יוסי קנלסקי במרלבורו",
+   "title": "Yossi Kanelsky's Marlboro center is mushroomized",
+   "title_he": "המרכז של הרב יוסי קנלסקי במרלבורו הופך לפטרייה",
    "kinds": [
     "turf",
     "breakaway"
@@ -4487,13 +4487,13 @@
    "confidence": "medium",
    "open": "Only one report was read. It doesn't say what the challenge was over, and nothing later was found on whether the Center for Jewish Life is still a mushroom.",
    "related": [],
-   "about": "Yossi Kanelsky, Mottel Kanelsky's son, ran Bris Avrohom of Old Bridge. In 5771 he closed it and opened the Center for Jewish Life in Marlboro, in Boruch Chazanow's Western Monmouth. Chazanow and Moshe Herson fought it, and an agreement before the Central Committee of Chabad-Lubavitch Rabbis mushroomized it: the new center \"will not be associated with Chabad-Lubavitch or its affiliates, such as Bris Avrohom\".",
-   "about_he": "הרב יוסי קנלסקי, בנו של הרב מוטל קנלסקי, ניהל את ברית אברהם באולד ברידג׳. בתשע״א סגר אותו ופתח את המרכז לחיים יהודיים במרלבורו, במערב מונמות׳ של הרב ברוך חזנוב. חזנוב והרב משה הערסאן נאבקו בו, והסכם לפני הוועד המרכזי של רבני חב״ד בארצות הברית וקנדה הפך אותו לפטרייה: המרכז החדש ״לא יהיה קשור לחב״ד-ליובאוויטש או לגופים הקשורים אליה, כמו ברית אברהם״."
+   "about": "Yossi Kanelsky ran Bris Avrohom of Old Bridge. In 5771 he closed it and opened the Center for Jewish Life in Marlboro, in Boruch Chazanow's area. Chazanow and Moshe Herson fought it, and an agreement before the Central Committee of Chabad-Lubavitch Rabbis mushroomized it: it \"will not be associated with Chabad-Lubavitch\".",
+   "about_he": "הרב יוסי קנלסקי ניהל את ברית אברהם באולד ברידג׳. בתשע״א סגר אותו ופתח את המרכז לחיים יהודיים במרלבורו, בשטח של הרב ברוך חזנוב. חזנוב והרב משה הערסאן נלחמו בזה, והסכם לפני הוועד המרכזי של רבני חב״ד הפך אותו לפטרייה: הוא ״לא יהיה קשור לחב״ד־ליובאוויטש״."
   },
   {
    "id": "machne-menachem",
-   "title": "Yaakov Spritzer and his partners over Camp Machne Menachem",
-   "title_he": "הרב יעקב שפריצר ושותפיו על קעמפ מחנה מנחם",
+   "title": "Spritzer and his partners over Camp Machne Menachem",
+   "title_he": "הרב שפריצר ושותפיו על קעמפ מחנה מנחם",
    "kinds": [
     "umbrella",
     "property",
@@ -4658,13 +4658,13 @@
    "confidence": "high",
    "open": "The din Torah before Rabbi Marlow and the 5767 reopening are only in Chabadpedia, which leans Spritzer's way. Nonprofit Issues says it was Spritzer's son who bought up the claims; the Third Circuit's ruling says Levi Heber, a director's son, did. What the fight was over at the start isn't in the court rulings read.",
    "related": [],
-   "about": "Yaakov Spritzer, Shmuel Heber, Yosef Goldman and Mendel Hershkop set up Camp Machne Menachem in 5755 and in 5756 bought its land at Lackawaxen in the Poconos. Spritzer paid its bills with his own money and took it over, and in 5757 the other three voted that he stop acting for the camp. By Chabadpedia's account a din Torah before Rabbi Marlow ruled in Kislev 5758 that Spritzer runs it, the partners wouldn't keep the ruling, and it went to court in New York. Spritzer had the camp give him a $1,000,000 mortgage on its land and filed it for bankruptcy in 5762; in 5763 the court in New York ruled for the other three and he was off the board. In the bankruptcy, Heber's son Levi bought up creditors' claims for the board's plan, and the courts threw it out as gerrymandering the vote. Spritzer's own plan passed in 5766 and the land went to a new nonprofit under him; Chabadpedia says he opened it again as Chayolei Hamelech in 5767. In 5770 the court allowed $76,000 of his $1,012,454 claim and called the rest gifts.",
-   "about_he": "הרב יעקב שפריצר, הרב שמואל הבר, יוסף גולדמן ומענדל הרשקופ הקימו את קעמפ מחנה מנחם בתשנ״ה, ובתשנ״ו קנו לו קרקע בלאקוואקסן שבהרי הפוקונו. שפריצר שילם את חובות הקעמפ מכספו ותפס את השליטה בו, ובתשנ״ז החליטו שלושת האחרים שאסור לו לפעול עוד בשם הקעמפ. לפי חב״דפדיה, דין תורה לפני הרב מרלו פסק בכסלו תשנ״ח ששפריצר ינהל אותו, השותפים לא קיבלו את הפסק, והעניין עבר לבית משפט בניו יורק. שפריצר רשם לעצמו משכנתא של מיליון דולר על קרקע הקעמפ והגיש בשמו בקשה לפשיטת רגל בתשס״ב; בתשס״ג פסק בית המשפט בניו יורק לטובת שלושת האחרים, ושפריצר יצא מההנהלה. בפשיטת הרגל קנה לוי הבר, בנו של הרב הבר, תביעות של נושים לטובת התוכנית של ההנהלה, ובתי המשפט פסלו אותה כמניפולציה בהצבעה. התוכנית של שפריצר עצמו אושרה בתשס״ו והקרקע עברה לעמותה חדשה בראשותו; לפי חב״דפדיה פתח בה מחדש את חיילי המלך בתשס״ז. בתש״ע הכיר בית המשפט רק ב־76,000 דולר מתוך תביעה של 1,012,454 דולר שלו, ואת השאר ראה כמתנות."
+   "about": "Yaakov Spritzer, Shmuel Heber, Yosef Goldman and Mendel Hershkop opened Camp Machne Menachem in 5755 and bought its land in the Poconos. Spritzer paid its bills from his own pocket and took it over, and the other three voted him out. Chabadpedia says a din Torah ruled for Spritzer and the partners wouldn't listen. In court in New York the partners won in 5763, but by then Spritzer had put a million-dollar mortgage on the land for himself and taken the camp into bankruptcy. His plan won there, and the land went to a new nonprofit under him.",
+   "about_he": "הרב יעקב שפריצר, הרב שמואל הבר, יוסף גולדמן ומענדל הרשקופ פתחו את קעמפ מחנה מנחם בתשנ״ה וקנו לו קרקע בהרי הפוקונו. שפריצר שילם את החובות מכיסו ותפס את הקעמפ, ושלושת האחרים הצביעו להוציא אותו. לפי חב״דפדיה דין תורה פסק לטובת שפריצר והשותפים לא קיבלו. בבית המשפט בניו יורק זכו השותפים בתשס״ג, אבל עד אז שפריצר כבר רשם לעצמו משכנתא של מיליון דולר על הקרקע והכניס את הקעמפ לפשיטת רגל. התוכנית שלו התקבלה שם, והקרקע עברה לעמותה חדשה בראשותו."
   },
   {
    "id": "gold-coast",
-   "title": "Nir Gurevitch and Moshe Serebryanski on the Gold Coast",
-   "title_he": "הרב ניר גורביץ׳ והרב משה סרבריאנסקי בגולד קוסט",
+   "title": "Gurevitch and Moshe Serebryanski on the Gold Coast",
+   "title_he": "הרב גורביץ׳ והרב משה סרבריאנסקי בגולד קוסט",
    "kinds": [
     "turf",
     "title",
@@ -4703,7 +4703,7 @@
     }
    ],
    "others": [
-    "Rabbi Joseph Gutnick, Rabbi Chaim Tzvi Groner and Rabbi Aaron Serebryanski in Melbourne: \"Both parties should work in harmony and not to duplicate activities and show open support to each other's activities\"",
+    "Rabbi Yossel Gutnick, Rabbi Chaim Tzvi Groner and Rabbi Aaron Serebryanski in Melbourne: \"Both parties should work in harmony and not to duplicate activities and show open support to each other's activities\"",
     "The Gold Coast Hebrew Congregation's board, which wanted Gurevitch as its rabbi only"
    ],
    "story": [
@@ -4795,13 +4795,13 @@
    "confidence": "medium",
    "open": "What the beis din in New York ruled wasn't found. That Merkos took the Serebryanskis off the list is only in The Fifth Chelek, a blog against the Melbourne heads; nothing official was found on it.",
    "related": [],
-   "about": "Nir Gurevitch, whom the Rebbe sent to Australia, has been rabbi of the Gold Coast Hebrew Congregation in Surfers Paradise since 5753. In 5763 Moshe Serebryanski, Reb Arel Serebryanski's nephew, opened Chabad of the Gold Coast there. In 5771 Gurevitch said there can't be two shluchim and that New York doesn't want Serebryanski. Gutnick, Groner and Reb Arel put out a statement that both stay shluchim and work in harmony; Gurevitch wouldn't accept it and took it to the beis din in New York. By The Fifth Chelek's account, Merkos then took Reb Arel off as a shliach, for refusing the beis din, and kicked his nephew off shlichus with him. Today Gurevitch is the shliach on the Gold Coast and Moshe Serebryanski's house is a mushroom.",
-   "about_he": "הרב ניר גורביץ׳, שהרבי שלח לאוסטרליה, הוא רב קהילת גולד קוסט העברית בסרפרס פרדייז מאז תשנ״ג. בתשס״ג פתח שם הרב משה סרבריאנסקי, אחיינו של הרב אהרן (ארל) סרברנסקי, את חב״ד גולד קוסט. בתשע״א אמר גורביץ׳ שאי אפשר שיהיו שני שלוחים ושבניו יורק לא רוצים בסרבריאנסקי. הרב גוטניק, הרב גרונר ור׳ ארל הוציאו הודעה ששניהם יישארו שלוחים ויעבדו בהרמוניה; גורביץ׳ לא קיבל אותה ופנה לבית הדין בניו יורק. לפי הבלוג The Fifth Chelek, המרכז לעניני חינוך הוציא אז את ר׳ ארל מהשליחות, משום שסירב ללכת לבית דין, והוציא איתו גם את אחיינו מהשליחות. היום גורביץ׳ הוא השליח בגולד קוסט, והבית של משה סרבריאנסקי הוא פטרייה."
+   "about": "Nir Gurevitch has been rabbi of the Gold Coast Hebrew Congregation since 5753. In 5763 Moshe Serebryanski, Reb Arel Serebryanski's nephew, opened Chabad of the Gold Coast there. In 5771 Gurevitch said there can't be two shluchim. Yossel Gutnick, Groner and Reb Arel said both stay; Gurevitch took it to the beis din in New York. The Fifth Chelek blog says Merkos then took Reb Arel off shlichus for not going to the beis din, and his nephew with him. Today Gurevitch is the shliach, and Serebryanski's house is a mushroom.",
+   "about_he": "הרב ניר גורביץ׳ הוא רב הקהילה בגולד קוסט מאז תשנ״ג. בתשס״ג פתח שם הרב משה סרבריאנסקי, אחיינו של ר׳ ארל סרבריאנסקי, את חב״ד גולד קוסט. בתשע״א אמר גורביץ׳ שאי אפשר שיהיו שני שלוחים. הרב יוסף גוטניק, הרב גרונר ור׳ ארל אמרו ששניהם נשארים; גורביץ׳ פנה לבית הדין בניו יורק. לפי הבלוג The Fifth Chelek, המרכז הוציא אז את ר׳ ארל מהשליחות כי לא הלך לבית הדין, ואת אחיינו איתו. היום גורביץ׳ הוא השליח, והבית של סרבריאנסקי פטרייה."
   },
   {
    "id": "pittsburgh-yeshiva",
-   "title": "Yisroel Rosenfeld's Lubavitch Center and the Yeshiva Schools of Pittsburgh",
-   "title_he": "מרכז ליובאוויטש של הרב ישראל רוזנפלד וישיבת פיטסבורג",
+   "title": "Rosenfeld's Lubavitch Center and the Pittsburgh yeshiva",
+   "title_he": "מרכז ליובאוויטש של הרב רוזנפלד וישיבת פיטסבורג",
    "kinds": [
     "umbrella",
     "property",
@@ -4929,13 +4929,13 @@
    "confidence": "high",
    "open": "What is still before the beis din, and who got the $560,000 bequest, wasn't found.",
    "related": [],
-   "about": "Yisroel Rosenfeld ran the Yeshiva Schools of Pittsburgh for more than 40 years together with his Lubavitch Center, and their money was mixed. After a governance audit the Federation asked for, the school came apart from the Lubavitch Center in 5780 under a \"Perpetual Cooperation Agreement\", and Yossi Rosenblum took over the school. Fights over the agreement went to a rabbinic arbitrator, who quit in 5783 with a $560,000 bequest still open. The school wanted a secular court and Rosenfeld a beis din. In Adar 5785 Merkos delisted the school for refusing a beis din, and the school sued the Lubavitch Center three times in county court, over the Wightman dorm, donations and the shared building. With a mediator they settled: the school took it all out of court and agreed to bring the rest to a beis din, and in Av 5785 Merkos listed it again.",
-   "about_he": "הרב ישראל רוזנפלד ניהל את ישיבת פיטסבורג יותר מארבעים שנה יחד עם מרכז ליובאוויטש שלו, וכספי השניים היו מעורבבים. אחרי ביקורת ממשל שביקשה הפדרציה, נפרדה הישיבה בתש״פ ממרכז ליובאוויטש ב״הסכם שיתוף פעולה תמידי״, והרב יוסי רוזנבלום קיבל את ניהולה. המחלוקות על ההסכם הגיעו לבורר רבני, שהתפטר בתשפ״ג כשירושה של 560,000 דולר עדיין פתוחה. הישיבה רצתה בית משפט, ורוזנפלד בית דין. באדר תשפ״ה הוריד המרכז לעניני חינוך את הישיבה מרשימותיו משום שסירבה לבית דין, והישיבה תבעה את מרכז ליובאוויטש שלוש פעמים בבית המשפט המחוזי, על הפנימייה ברחוב וייטמן, על תרומות ועל הבניין המשותף. בעזרת מגשר הגיעו להסכם: הישיבה הוציאה הכול מבית המשפט והתחייבה להביא את השאר לבית דין, ובאב תשפ״ה החזיר אותה המרכז לעניני חינוך לרשימותיו."
+   "about": "Yisroel Rosenfeld ran the Yeshiva Schools of Pittsburgh for over 40 years together with his Lubavitch Center, and their money was mixed. In 5780 they split, and Yossi Rosenblum took over the yeshiva. They fought over the split: the yeshiva wanted a court and Rosenfeld a beis din. In Adar 5785 Merkos cut the yeshiva off for refusing a beis din, and the yeshiva sued the Lubavitch Center three times. They settled through a mediator: the yeshiva dropped the suits and agreed to a beis din, and in Av 5785 Merkos took it back.",
+   "about_he": "הרב ישראל רוזנפלד ניהל את ישיבת פיטסבורג יותר מארבעים שנה יחד עם מרכז ליובאוויטש שלו, והכסף של השניים היה מעורבב. בתש״פ הם נפרדו, והרב יוסי רוזנבלום קיבל את הישיבה. הם רבו על הפירוד: הישיבה רצתה בית משפט ורוזנפלד בית דין. באדר תשפ״ה ניתק המרכז את הישיבה כי סירבה לבית דין, והישיבה תבעה את מרכז ליובאוויטש שלוש פעמים. בעזרת מגשר הגיעו להסכם: הישיבה משכה את התביעות והסכימה לבית דין, ובאב תשפ״ה המרכז החזיר אותה."
   },
   {
    "id": "prospect-heights",
-   "title": "Kasriel Kastel and Shimon Hecht over Prospect Heights",
-   "title_he": "הרב כתריאל קסטל והרב שמעון העכט על פרוספקט הייטס",
+   "title": "Kastel takes Shimon Hecht to a din Torah over Prospect Heights",
+   "title_he": "הרב קסטל תובע את הרב שמעון העכט לדין תורה על פרוספקט הייטס",
    "kinds": [
     "turf",
     "title",
@@ -5035,13 +5035,13 @@
    "confidence": "medium",
    "open": "What the beis din ruled wasn't found, nor how Mendy Hecht is related to Shimon Hecht.",
    "related": [],
-   "about": "Shimon Hecht has been Park Slope's shliach since the 5740s and helped put shluchim in Brooklyn Heights, Dumbo, Cobble Hill and Williamsburg. In 5763 Ari Kirschenbaum came to Prospect Heights next door, and two years later Tali Frankel, married to Hecht's niece and backed by Hecht, came and ran events there as \"Chabad of Prospect Heights\" though Kirschenbaum was the shliach Kastel recognized. Over Chanukah 5767 Hecht's people took over Kirschenbaum's menorah in the Atlantic Terminal Mall for a party, and Kastel, who oversees the shluchim around New York, took Hecht to a beis din for bringing his nephew into a place that already had a shliach. By 5769 both Kirschenbaum and Frankel said the title is Kirschenbaum's. Today Kirschenbaum has Prospect Heights East and Mendy Hecht has Chabad of Prospect Heights on the west side.",
-   "about_he": "הרב שמעון העכט הוא השליח בפארק סלופ מאז שנות התש״מ, ועזר להושיב שלוחים בברוקלין הייטס, דמבו, קובל היל וויליאמסבורג. בתשס״ג הגיע הרב ארי קירשנבוים לפרוספקט הייטס הסמוכה, ושנתיים אחר כך הגיע הרב טלי פרנקל, בעלה של אחייניתו של העכט, בגיבוי העכט, וערך שם אירועים בשם ״חב״ד פרוספקט הייטס״, אף שקירשנבוים היה השליח שהרב קסטל הכיר בו. בחנוכה תשס״ז השתלטו אנשי העכט על החנוכייה של קירשנבוים בקניון אטלנטיק טרמינל לצורך מסיבה, והרב קסטל, הממונה על השלוחים באזור ניו יורק, תבע את העכט לבית דין על שהכניס את קרובו למקום שכבר יש בו שליח. עד תשס״ט אמרו גם קירשנבוים וגם פרנקל שהתואר שייך לקירשנבוים. היום לקירשנבוים יש את פרוספקט הייטס המזרחית, ולהרב מענדי העכט יש את חב״ד פרוספקט הייטס בצד המערבי."
+   "about": "In 5763 Ari Kirschenbaum came to Prospect Heights, next to Shimon Hecht's Park Slope. Two years later Tali Frankel, married to Hecht's niece, came with Hecht behind him and ran things there as \"Chabad of Prospect Heights\", though Kirschenbaum was the shliach Kasriel Kastel recognized. Over Chanukah 5767 Hecht's people took over Kirschenbaum's menorah in the mall for a party, and Kastel took Hecht to a din Torah. By 5769 both said the title is Kirschenbaum's. Today Kirschenbaum has the east side and Mendy Hecht has Chabad of Prospect Heights on the west.",
+   "about_he": "בתשס״ג הגיע הרב ארי קירשנבוים לפרוספקט הייטס, ליד פארק סלופ של הרב שמעון העכט. שנתיים אחר כך הגיע הרב טלי פרנקל, בעלה של אחייניתו של העכט, בגיבוי העכט, ועשה שם אירועים בשם ״חב״ד פרוספקט הייטס״, אף שקירשנבוים היה השליח שהרב קסטל הכיר בו. בחנוכה תשס״ז השתלטו אנשי העכט על החנוכייה של קירשנבוים בקניון למסיבה, והרב קסטל תבע את העכט לדין תורה. עד תשס״ט אמרו שניהם שהתואר של קירשנבוים. היום לקירשנבוים יש את הצד המזרחי, ולהרב מענדי העכט יש את חב״ד פרוספקט הייטס במערב."
   },
   {
    "id": "woodstock",
-   "title": "Yitzchok Hecht and Yacov Borenstein over Woodstock",
-   "title_he": "הרב יצחק העכט והרב יעקב בורנשטיין על וודסטוק",
+   "title": "Borenstein and the Hechts over Ulster and Dutchess",
+   "title_he": "הרב בורנשטיין ומשפחת העכט על אלסטר ודאצ׳ס",
    "kinds": [
     "turf",
     "title",
@@ -5152,12 +5152,12 @@
    "related": [
     "orange-county"
    ],
-   "about": "Yacov Borenstein of Poughkeepsie had been kicked off shlichus, by Rubin's account, but in 5764 he got a letter from the Crown Heights Beis Din that he is the shliach in Ulster County, and put Yisroel Gootblatt in a Chabad house in Woodstock. Rubin's shliach in Ulster County is Yitzchok Hecht, Shea Hecht's son, in Kingston, and Rubin said there is no other. Borenstein says a Hecht son told Gootblatt to stay off the Hechts' place in Napanoch or be arrested, that Hanoch Hecht then opened a Chabad half a mile from his own in Poughkeepsie, and that Shea Hecht offered to take his son out of Dutchess County if Borenstein took Gootblatt out of Woodstock. In Kislev 5766 both wanted the menorah on Woodstock's Village Green, and the town gave Gootblatt the lighting and Hecht an unlit menorah, to take turns after that. In 5770 it was the same in Millbrook, in Dutchess County: Borenstein and Hanoch Hecht held back-to-back menorah lightings in front of the same building.",
-   "about_he": "הרב יעקב בורנשטיין מפוקיפסי הוצא מהשליחות, לפי הרב רובין, אבל בתשס״ד קיבל מכתב מבית הדין של קראון הייטס שהוא השליח במחוז אלסטר, והושיב את הרב ישראל גוטבלט בבית חב״ד בוודסטוק. השליח של הרב רובין במחוז אלסטר הוא הרב יצחק העכט, בנו של הרב שעיה העכט, בקינגסטון, ורובין אמר שאין אחר. לפי בורנשטיין, אחד מבני העכט אמר לגוטבלט להתרחק מהמקום של משפחת העכט בנאפאנוק או שייעצר, אחר כך פתח הרב חנוך העכט בית חב״ד חצי מייל מזה של בורנשטיין בפוקיפסי, והרב שעיה העכט הציע להוציא את בנו ממחוז דאצ׳ס אם בורנשטיין יוציא את גוטבלט מוודסטוק. בכסלו תשס״ו רצו שניהם את החנוכייה בכיכר הכפר של וודסטוק, והעירייה נתנה לגוטבלט את ההדלקה ולהעכט חנוכייה שלא תודלק, ומאז יתחלפו. בתש״ע זה חזר במילברוק שבמחוז דאצ׳ס: בורנשטיין והרב חנוך העכט הדליקו חנוכייה זה אחרי זה מול אותו בניין."
+   "about": "In 5764 Yacov Borenstein, who Rubin says was kicked off shlichus, got a letter from the Crown Heights beis din naming him shliach for Ulster County, and put Yisroel Gootblatt in a Chabad house in Woodstock. Rubin's shliach for Ulster County is Yitzchok Hecht in Kingston. Borenstein says the Hechts told Gootblatt to stay out of Napanoch or be arrested, and opened a Chabad half a mile from his own in Poughkeepsie. In Kislev 5766 both wanted the menorah on Woodstock's Village Green; the town gave Gootblatt the lighting and Hecht an unlit menorah. In 5770 it happened again in Millbrook: Borenstein and Hanoch Hecht lit one after the other in front of the same building.",
+   "about_he": "בתשס״ד קיבל הרב יעקב בורנשטיין, שלפי הרב רובין הוצא מהשליחות, מכתב מבית הדין של קראון הייטס שהוא השליח במחוז אלסטר, והושיב את הרב ישראל גוטבלט בבית חב״ד בוודסטוק. השליח של רובין במחוז אלסטר הוא הרב יצחק העכט בקינגסטון. לפי בורנשטיין, משפחת העכט אמרה לגוטבלט להתרחק מנאפאנוק או שייעצר, ופתחה בית חב״ד חצי מייל מזה שלו בפוקיפסי. בכסלו תשס״ו רצו שניהם את החנוכייה בכיכר של וודסטוק; העירייה נתנה לגוטבלט את ההדלקה ולהעכט חנוכייה בלי הדלקה. בתש״ע זה חזר במילברוק: בורנשטיין והרב חנוך העכט הדליקו זה אחרי זה מול אותו בניין."
   },
   {
    "id": "oholei-torah",
-   "title": "Joseph Rosenfeld and the Oholei Torah board",
+   "title": "Yosef Rosenfeld and the Oholei Torah board",
    "title_he": "הרב יוסף רוזנפלד והוועד של אהלי תורה",
    "kinds": [
     "succession",
@@ -5178,7 +5178,7 @@
    "sides": [
     {
      "who": [
-      "Rabbi Joseph Rosenfeld"
+      "Rabbi Yosef Rosenfeld"
      ],
      "role": "Executive director of Oholei Torah; took the board to a din Torah before Rabbi Osdoba's Beis Din",
      "with": [
@@ -5285,13 +5285,13 @@
    "confidence": "medium",
    "open": "What became of the mikvah sale wasn't found. Most of this is from one news site.",
    "related": [],
-   "about": "In 5775 Oholei Torah's board of fourteen, enlarged at Rabbi Joseph Rosenfeld's own insistence, hired Rabbi Michoel Druin to replace the dean of forty years, Rabbi Hershel Lustig. After a campaign of pashkevilim against Druin, Rosenfeld took the board to a din Torah before Rabbi Osdoba's Beis Din, got an order stopping it from hiring a dean, and un-hired Druin. The board said the fight started when it let go the eighth-grade principal, Rosenfeld's grandson, that Rosenfeld was trying to take the mosad private, and that the $2 million from the Charidy campaign went into an account it couldn't see. It sued Citibank to take Rosenfeld off the school's accounts, the hearings went its way, and in Sivan 5776 both sides signed a letter of peace.",
-   "about_he": "בתשע״ה הוועד של אהלי תורה, ארבעה עשר חברים שצורפו בלחץ של הרב יוסף רוזנפלד עצמו, קיבל את הרב מיכאל דרוין במקום המנהל הרוחני של ארבעים שנה, הרב הערשל לוסטיג. אחרי מסע פשקווילים נגד דרוין, רוזנפלד תבע את הוועד לדין תורה בבית הדין של הרב אוסדאבא, קיבל צו שאוסר עליו לקבל מנהל, וביטל את קבלתו של דרוין. הוועד אמר שהמריבה התחילה כשהוציא מתפקידו את מנהל כיתה ח׳, נכדו של רוזנפלד, שרוזנפלד מנסה להפוך את המוסד לפרטי, ושיותר משני מיליון הדולר מקמפיין צ׳רידי נכנסו לחשבון שהוועד לא רואה. הוועד תבע את סיטיבנק להוריד את רוזנפלד מזכות החתימה בחשבונות, הדיונים בבית המשפט הלכו לטובתו, ובסיון תשע״ו שני הצדדים חתמו על מכתב שלום."
+   "about": "In 5775 the Oholei Torah board hired Michoel Druin to replace Hershel Lustig, the menahel for forty years. After pashkevilim against Druin, Yosef Rosenfeld took the board to a din Torah at Rabbi Osdoba's beis din and got an order stopping the hire, and Druin was out. The board said it really started when it let go the eighth-grade menahel, Rosenfeld's grandson, and that Rosenfeld wanted to take the mosad for himself and kept the Charidy money in an account the board couldn't see. It went to court to take Rosenfeld off the bank accounts and was winning, and in Sivan 5776 both sides signed a letter of peace.",
+   "about_he": "בתשע״ה קיבל הוועד של אהלי תורה את הרב מיכאל דרוין במקום הרב הערשל לוסטיג, המנהל של ארבעים שנה. אחרי פשקווילים נגד דרוין, הרב יוסף רוזנפלד תבע את הוועד לדין תורה בבית הדין של הרב אוסדאבא, קיבל צו שעוצר את הקבלה, ודרוין יצא. הוועד אמר שהכול התחיל כשהוציא את מנהל כיתה ח׳, נכדו של רוזנפלד, ושרוזנפלד רוצה לקחת את המוסד לעצמו ושם את הכסף מצ׳רידי בחשבון שהוועד לא רואה. הוועד פנה לבית משפט להוריד את רוזנפלד מהחשבונות והצליח, ובסיון תשע״ו חתמו שני הצדדים על מכתב שלום."
   },
   {
    "id": "gaon-club",
-   "title": "Nachman Sudak and the Vogels over the Gaon Club",
-   "title_he": "הרב נחמן סודק ומשפחת פוגל על מועדון גאון",
+   "title": "Lubavitch UK and the Vogels over the Gaon Club",
+   "title_he": "חב״ד בבריטניה ובני פוגל על מועדון גאון",
    "kinds": [
     "money",
     "beis-din",
@@ -5408,13 +5408,13 @@
    "confidence": "medium",
    "open": "How the brothers' claim against Lubavitch ended wasn't found.",
    "related": [],
-   "about": "Rabbi Faivish Vogel was Lubavitch UK's chief fundraiser, and his sons Mendy and Yosef ran the Gaon Club, a club for young professionals off Bond Street that opened in its new building in 5767 with the Chief Rabbi at the opening. The other trustees of the Lubavitch Foundation, Rabbi Nachman Sudak and Rabbi Yitzchok Sufrin, passed on donors' complaints about what the club cost, and the sons said the backstabbing came from the very top. In Teves 5768 Lubavitch took the brothers to the London Beth Din, which barred them for six months from shlichus work and fundraising and from the names Lubavitch and Gaon Club, and gave Lubavitch the premises and the files. Rabbi Shlomo Levin wrote to donors that almost all of the year's £750,000 had gone on the club and that the foundation was £1.5 million in debt, with its teachers unpaid. The club closed, and Faivish Vogel resigned.",
-   "about_he": "הרב פייוויש פוגל היה המגייס הראשי של חב״ד בבריטניה, ובניו מענדי ויוסף ניהלו את מועדון גאון, מועדון לאנשי מקצוע צעירים ליד רחוב בונד, שנפתח בבניינו החדש בתשס״ז והרב הראשי של בריטניה נכח בפתיחה. שאר הנאמנים של קרן ליובאוויטש, הרב נחמן סודק והרב יצחק סופרין, העבירו תלונות של תורמים על מה שהמועדון עולה, והבנים אמרו שהסכין בגב באה מהצמרת. בטבת תשס״ח תבעה ליובאוויטש את האחים לבית הדין של לונדון, שאסר עליהם לחצי שנה פעילות שליחות וגיוס כספים ואת השמות ליובאוויטש ומועדון גאון, ונתן לליובאוויטש את המקום ואת התיקים. הרב שלמה לוין כתב לתורמים שכמעט כל 750 אלף הליש״ט של השנה הלכו למועדון ושהקרן בחוב של מיליון וחצי ליש״ט, והמורים לא קיבלו משכורת. המועדון נסגר, והרב פייוויש פוגל התפטר."
+   "about": "Faivish Vogel raised the money for Lubavitch UK, and his sons Mendy and Yosef ran the Gaon Club, a club for young professionals in London. The other trustees, Nachman Sudak and Yitzchok Sufrin, passed on donors' complaints about what it cost. In Teves 5768 Lubavitch took the brothers to the London Beth Din, which barred them for six months from shlichus work, fundraising and the Lubavitch and Gaon Club names, and gave Lubavitch the building. Lubavitch wrote to donors that the club had eaten almost the whole year's £750,000 and left it £1.5 million in debt. The club closed, and Faivish Vogel left.",
+   "about_he": "הרב פייוויש פוגל גייס את הכסף לחב״ד בבריטניה, ובניו מענדי ויוסף ניהלו את מועדון גאון, מועדון לצעירים עובדים בלונדון. שאר הנאמנים, הרב נחמן סודק והרב יצחק סופרין, העבירו תלונות של תורמים על מה שהמועדון עולה. בטבת תשס״ח תבעה ליובאוויטש את האחים לבית הדין של לונדון, שאסר עליהם לחצי שנה פעילות שליחות, גיוס כספים והשמות ליובאוויטש ומועדון גאון, ונתן לליובאוויטש את הבניין. ליובאוויטש כתבה לתורמים שהמועדון אכל כמעט את כל 750 אלף הליש״ט של השנה והשאיר חוב של מיליון וחצי. המועדון נסגר, והרב פייוויש פוגל עזב."
   },
   {
    "id": "yeshivah-yechi",
-   "title": "Telsner and Gutnick over the Yechi sign in the Yeshivah shul",
-   "title_he": "הרב טלזנר והרב גוטניק על שלט ה״יחי״ בבית הכנסת של הישיבה",
+   "title": "The Yechi sign in the Yeshivah shul in Melbourne",
+   "title_he": "שלט ה״יחי״ בבית הכנסת של הישיבה במלבורן",
    "kinds": [
     "faction",
     "community"
@@ -5441,7 +5441,7 @@
     },
     {
      "who": [
-      "Rabbi Joseph Gutnick",
+      "Rabbi Yossel Gutnick",
       "Menachem Vorchheimer",
       "Yudi New"
      ],
@@ -5481,7 +5481,7 @@
     },
     {
      "when": "2010-02-09",
-     "what": "Joseph Gutnick, who has had a seat in the shul for 18 years, signs the petition of Yudi New and Menachem Vorchheimer to take down the Yechi sign at the back of the shul: \"[These men] started at the Yeshivah and this sign is part of it.\" Vorchheimer: \"In a democracy it would work, but the Yeshivah Centre has been hijacked.\"",
+     "what": "Yossel Gutnick, who has had a seat in the shul for 18 years, signs the petition of Yudi New and Menachem Vorchheimer to take down the Yechi sign at the back of the shul: \"[These men] started at the Yeshivah and this sign is part of it.\" Vorchheimer: \"In a democracy it would work, but the Yeshivah Centre has been hijacked.\"",
      "src": [
       "ajn1"
      ]
@@ -5536,13 +5536,13 @@
    "confidence": "high",
    "open": "Whether the sign ever came down wasn't found.",
    "related": [],
-   "about": "On Asara B'Teves 5770 a group of mishichistim in Melbourne, Honk4Joy, held a festive meal, saying Moshiach had come and the fast was over, and posted the video. Rabbi Zvi Hirsch Telsner, the dayan of the Yeshivah Centre and Rabbi Yitzchok Dovid Groner's son-in-law, put a shamta on them. Then over 100 members of the Yeshivah shul, Rabbi Joseph Gutnick among them, signed a petition to take down the Yechi sign that had hung at the back of the shul for 18 years. One of its organizers, Menachem Vorchheimer, said the Yeshivah Centre had been hijacked. Telsner refused, upholding Rabbi Groner's psak, and the petitioners wanted to take it to Merkos. Before Pesach the shul's newsletter carried articles on the sign, and by the end of Pesach the two calling for a members' vote had been cut. Telsner said he knew nothing about it. David Werdiger, who said Telsner had admitted to him that he ordered it, stopped davening at the main Yeshivah shul after 40 years.",
-   "about_he": "בעשרה בטבת תש״ע ערכה קבוצת משיחיסטים במלבורן, הונק פור ג׳וי, סעודה, באמירה שמשיח כבר בא והצום בטל, ופרסמה את הסרטון. הרב צבי הירש טלזנר, הדיין של מרכז הישיבה וחתנו של הרב יצחק דוד גרונר, הטיל עליהם שמתא. אחר כך חתמו יותר ממאה ממתפללי בית הכנסת של הישיבה, ובהם הרב יוסף גוטניק, על עצומה להוריד את שלט ה״יחי״ שהיה תלוי בירכתי בית הכנסת 18 שנה. אחד המארגנים, מנחם וורכהיימר, אמר שמרכז הישיבה נחטף. טלזנר סירב והעמיד את פסקו של הרב גרונר, והחותמים רצו להביא את העניין למרכז לעניני חינוך. לפני פסח הביא עלון בית הכנסת מאמרים על השלט, ועד סוף פסח נמחקו השניים שקראו להצבעת חברים. טלזנר אמר שלא ידע על כך. דוד ורדיגר, שאמר שטלזנר הודה בפניו שהוא הורה על כך, הפסיק להתפלל בבית הכנסת הגדול של הישיבה אחרי 40 שנה."
+   "about": "On Asara B'Teves 5770 a group of mishichistim in Melbourne made a seudah, saying Moshiach had come and the fast was over. Zvi Hirsch Telsner, the Yeshivah Centre's dayan, put a shamta on them. Then over 100 members of the Yeshivah shul, Yossel Gutnick among them, signed to take down the Yechi sign that had hung in the shul for 18 years. Telsner refused, going by Rabbi Groner's psak, and before Pesach the shul's newsletter cut the articles calling for a vote.",
+   "about_he": "בעשרה בטבת תש״ע ערכה קבוצת משיחיסטים במלבורן סעודה, באמירה שמשיח בא והצום בטל. הרב צבי הירש טלזנר, הדיין של הישיבה, הטיל עליהם שמתא. אחר כך חתמו יותר ממאה ממתפללי בית הכנסת של הישיבה, ובהם הרב יוסף גוטניק, להוריד את שלט ה״יחי״ שהיה תלוי בבית הכנסת 18 שנה. טלזנר סירב, לפי פסקו של הרב גרונר, ולפני פסח הוציא עלון בית הכנסת את המאמרים שקראו להצבעה."
   },
   {
    "id": "tzfas",
-   "title": "The Kaplans and the Tzfas institutions after Leibel Kaplan",
-   "title_he": "משפחת קפלן ומוסדות חב״ד בצפת אחרי הרב לייבל קפלן",
+   "title": "The Kaplans and the old Tzfas mosdos",
+   "title_he": "משפחת קפלן והמוסדות הוותיקים בצפת",
    "kinds": [
     "succession",
     "title",
@@ -5577,7 +5577,7 @@
       "Rabbi Shlomo Raskin",
       "Rabbi Yosef Yitzchak Wilschanski"
      ],
-     "role": "The rav of Tzfas, the head of Beis Chana, and the head of the old yeshiva; hold that after Leibel Kaplan each institution answers to its own board",
+     "role": "The rav of Tzfas, the head of Beis Chana, and the head of the old yeshiva; hold that after Leibel Kaplan each mosad answers to its own board",
      "with": [
       "Rabbi Shlomo Zalman Lebkivker"
      ]
@@ -5590,14 +5590,14 @@
    "story": [
     {
      "when": "1998-05-12",
-     "what": "Rabbi Leibel Kaplan, the Rebbe's shliach to Tzfas since 5733, who built Kiryat Chabad and headed its institutions, is killed in a car crash in Belarus.",
+     "what": "Rabbi Leibel Kaplan, the Rebbe's shliach to Tzfas since 5733, who built Kiryat Chabad and headed its mosdos, is killed in a car crash in Belarus.",
      "src": [
       "cp"
      ]
     },
     {
      "when": "1998",
-     "what": "The old yeshiva's version: the rav, Rabbi Levi Bistritzky, after talks with the shluchim who ran the institutions, the Kaplan family, Merkos and Aguch, ruled that each institution would from then on be run by its own management. The Chitriks' version: Merkos and Aguch \"established that his family continues his work in the same capacity under the same title\". Chaim Kaplan got the kollel and Yeshivas Tzeirei Hashluchim.",
+     "what": "The old yeshiva's version: the rav, Rabbi Levi Bistritzky, after talks with the shluchim who ran the mosdos, the Kaplan family, Merkos and Aguch, ruled that each mosad would from then on be run by its own management. The Chitriks' version: Merkos and Aguch \"established that his family continues his work in the same capacity under the same title\". Chaim Kaplan got the kollel and Yeshivas Tzeirei Hashluchim.",
      "src": [
       "cihe",
       "chi",
@@ -5613,21 +5613,21 @@
     },
     {
      "when": "2025-02-27",
-     "what": "The heads of the yeshiva Tzfas has had since 5737, Rabbis Yosef Yitzchak Wilschanski and Shlomo Zalman Lebkivker, write that nobody may encroach on it with another Chabad yeshiva in Tzfas, that for 27 years it has answered to its own board alone, and that Levi Bistritzky's ruling stands against anyone claiming authority over the city's institutions.",
+     "what": "The heads of the yeshiva Tzfas has had since 5737, Rabbis Yosef Yitzchak Wilschanski and Shlomo Zalman Lebkivker, write that nobody may encroach on it with another Chabad yeshiva in Tzfas, that for 27 years it has answered to its own board alone, and that Levi Bistritzky's ruling stands against anyone claiming authority over the city's mosdos.",
      "src": [
       "cihe"
      ]
     },
     {
      "when": "2025",
-     "what": "Chabadpedia's account: the rav, Rabbi Mordechai Bistritzky, writes in Kfar Chabad (issue 2110) that by his father's ruling the shlichus and the institutions were split among the shluchim and did not pass to Chaim Kaplan. Rabbi Yehuda Krinsky, chairman of Merkos, writes back (issue 2111) that Kaplan is the head shliach in Tzfas.",
+     "what": "Chabadpedia's account: the rav, Rabbi Mordechai Bistritzky, writes in Kfar Chabad (issue 2110) that by his father's ruling the shlichus and the mosdos were split among the shluchim and did not pass to Chaim Kaplan. Rabbi Yehuda Krinsky, chairman of Merkos, writes back (issue 2111) that Kaplan is the head shliach in Tzfas.",
      "src": [
       "cp"
      ]
     },
     {
      "when": "2025-06-10",
-     "what": "Rabbi Shlomo Raskin, head of the Beis Chana institutions, takes several teachers from the Kaplan family off the seminary's staff. The Chitriks write to parents that it was \"politically motivated\" and tell them to stop paying tuition: \"There will be seminary. It just remains a question of logistics.\"",
+     "what": "Rabbi Shlomo Raskin, head of the Beis Chana mosdos, takes several teachers from the Kaplan family off the seminary's staff. The Chitriks write to parents that it was \"politically motivated\" and tell them to stop paying tuition: \"There will be seminary. It just remains a question of logistics.\"",
      "src": [
       "chi",
       "coljun10"
@@ -5702,13 +5702,13 @@
    "confidence": "medium",
    "open": "How the seminary was settled wasn't found. The Kfar Chabad letters are from Chabadpedia alone.",
    "related": [],
-   "about": "Rabbi Leibel Kaplan built Chabad in Tzfas from 5733 and headed its institutions until he was killed in 5758. The heads of the old yeshiva say the rav, Rabbi Levi Bistritzky, then ruled that each institution would answer only to its own management; the Chitriks say Merkos and Aguch ruled that the Kaplan family carries on under his title. In 5785 his sons Chaim and Zalman Kaplan announced a new yeshiva gedolah, with Chaim called head shliach. The heads of the old yeshiva, Rabbis Yosef Yitzchak Wilschanski and Shlomo Zalman Lebkivker, wrote that nobody may encroach on it with another Chabad yeshiva in Tzfas. The rav, Rabbi Mordechai Bistritzky, wrote in Kfar Chabad that the title had not passed to Chaim, and Rabbi Yehuda Krinsky wrote back that he is the head shliach. In Sivan Rabbi Shlomo Raskin, head of Beis Chana, took teachers from the Kaplan family off the seminary's staff. Rabbi Yosef Yitzchok Chitrik, Leibel Kaplan's brother-in-law, and his wife, who had run the seminary from its start, resigned, and over 100 parents said they would send their daughters only if the Chitriks ran it. The new yeshiva opened in Elul, and by Kislev 5786 Chitrik was running the seminary again.",
-   "about_he": "הרב לייבל קפלן בנה את חב״ד בצפת מתשל״ג ועמד בראש מוסדותיה עד שנהרג בתשנ״ח. ראשי הישיבה הוותיקה אומרים שהרב לוי ביסטריצקי, מרא דאתרא, פסק אז שכל מוסד ינוהל רק על ידי הנהלתו; משפחת חיטריק אומרת שהמרכז לעניני חינוך ואגו״ח קבעו שמשפחת קפלן ממשיכה בתפקידו ובתוארו. בתשפ״ה הודיעו בניו, הרב חיים והרב זלמן קפלן, על ישיבה גדולה חדשה, והרב חיים נקרא בהודעה שליח ראשי. ראשי הישיבה הוותיקה, הרב יוסף יצחק ווילשאנסקי והרב שלמה זלמן לבקיבקר, כתבו שאין לאף אחד היתר להשיג את גבולה ולהקים ישיבת חב״ד נוספת בצפת. הרב מרדכי ביסטריצקי, רב הקהילה, כתב בכפר חב״ד שהתואר לא עבר לרב חיים, והרב יהודה קרינסקי השיב שהוא השליח הראשי. בסיוון הוציא הרב שלמה רסקין, יו״ר בית חנה, מורות ממשפחת קפלן מצוות הסמינר. הרב יוסף יצחק חיטריק, גיסו של הרב לייבל קפלן, ורעייתו, שניהלו את הסמינר מראשיתו, התפטרו, ויותר ממאה הורים כתבו שישלחו את בנותיהם רק אם בני הזוג חיטריק ינהלו אותו. הישיבה החדשה נפתחה באלול, ובכסלו תשפ״ו כבר ניהל הרב חיטריק את הסמינר שוב."
+   "about": "Leibel Kaplan built Chabad in Tzfas from 5733 and ran its mosdos until he was killed in 5758. The old yeshiva's heads say the rav ruled then that each mosad answers only to itself; the Chitriks say Merkos ruled that the Kaplans carry on his title. In 5785 his sons Chaim and Zalman opened a new yeshiva gedolah, with Chaim called head shliach. The old yeshiva's heads, Wilschanski and Lebkivker, wrote that nobody may open another Chabad yeshiva in Tzfas. The rav, Mordechai Bistritzky, wrote that the title didn't pass to Chaim; Krinsky wrote back that it did. Shlomo Raskin then took the Kaplan teachers off the staff of Beis Chana, the Chitriks, who had run it from the start, quit, and over 100 parents said they'd only send their girls with the Chitriks. By Kislev 5786 Chitrik was running Beis Chana again.",
+   "about_he": "הרב לייבל קפלן בנה את חב״ד בצפת מתשל״ג ועמד בראש מוסדותיה עד שנהרג בתשנ״ח. ראשי הישיבה הוותיקה אומרים שהרב פסק אז שכל מוסד עונה רק לעצמו; משפחת חיטריק אומרת שהמרכז קבע שמשפחת קפלן ממשיכה בתוארו. בתשפ״ה פתחו בניו, הרב חיים והרב זלמן, ישיבה גדולה חדשה, והרב חיים נקרא שליח ראשי. ראשי הישיבה הוותיקה, הרב ווילשאנסקי והרב לבקיבקר, כתבו שאסור לפתוח עוד ישיבת חב״ד בצפת. רב הקהילה, הרב מרדכי ביסטריצקי, כתב שהתואר לא עבר לרב חיים; הרב קרינסקי השיב שעבר. אז הוציא הרב שלמה רסקין את המורות ממשפחת קפלן מבית חנה, בני הזוג חיטריק, שניהלו אותו מההתחלה, התפטרו, ויותר ממאה הורים אמרו שישלחו את בנותיהם רק אם החיטריקים ינהלו. בכסלו תשפ״ו כבר ניהל הרב חיטריק את בית חנה שוב."
   },
   {
    "id": "eshel",
-   "title": "Eshel and the Vaad Talmidei Hatmimim over the Tishrei guests",
-   "title_he": "אש״ל וועד תלמידי התמימים על אורחי תשרי",
+   "title": "Eshel and the Vaad Talmidei Hatmimim over the Tishrei bochurim",
+   "title_he": "אש״ל וועד תלמידי התמימים על בחורי תשרי",
    "kinds": [
     "faction",
     "violence",
@@ -5894,8 +5894,8 @@
     "crown-heights-shomrim",
     "770"
    ],
-   "about": "Since 5755 Mendy Hendel's Eshel, part of his Chabad World Center to Greet Moshiach, had fed and housed the bochurim who come to 770 for Tishrei. For Tishrei 5771 several Israeli yeshivos asked the Vaad Talmidei Hatmimim to look after their bochurim instead, and Rabbi Yehuda Krinsky gave the Vaad a house on Union Street. In Tishrei 5772 mattresses were carried out of that dorm on camera, and a maggid shiur who isn't a mishichist and several bochurim were beaten; CrownHeights.info says most of the attackers worked for Eshel. For Tishrei 5773 the Vaad opened its own kitchens, after bochurim from yeshivos that aren't mishichist were turned away from Eshel's, and Rabbi Yitzchak Yehuda Yeroslavsky, the son of the man who founded Hachnosas Orchim, handed the guests to the Vaad's backers. That winter bochurim in 770 were told to sign against the Vaad to get a coat from Sholom Ber Drizin, Eshel's donor, until the yeshiva's hanhala made him drop it. Both still host the guests every Tishrei.",
-   "about_he": "מתשנ״ה האכיל ושיכן אש״ל של הרב מענדי הנדל, חלק ממרכז חב״ד העולמי לקבלת פני משיח שלו, את הבחורים שבאים ל־770 לתשרי. לקראת תשרי תשע״א ביקשו כמה ישיבות בארץ הקודש מוועד תלמידי התמימים לדאוג לבחורים שלהן במקומו, והרב יהודה קרינסקי נתן לוועד בית ברחוב יוניון. בתשרי תשע״ב הוצאו מזרנים מאותה פנימייה מול המצלמות, ומגיד שיעור שאינו משיחיסט וכמה בחורים הוכו; לפי קראון הייטס אינפו רוב התוקפים עבדו באש״ל. לקראת תשרי תשע״ג פתח הוועד מטבחים משלו, אחרי שבחורים מישיבות שאינן משיחיסטיות לא הוכנסו למטבח של אש״ל, והרב יצחק יהודה ירוסלבסקי, בנו של מייסד הכנסת אורחים, מסר את האורחים לתומכי הוועד. באותו חורף נאמר לבחורים ב־770 לחתום נגד הוועד כדי לקבל מעיל משלום בער דרייזין, התורם של אש״ל, עד שהנהלת הישיבה הכריחה אותו לוותר על כך. שני הארגונים מארחים עד היום את האורחים בכל תשרי."
+   "about": "Since 5755 Mendy Hendel's Eshel fed and housed the bochurim who come to 770 for Tishrei. For 5771 some yeshivos in Eretz Yisroel asked the Vaad Talmidei Hatmimim to take their bochurim instead, and Krinsky gave the Vaad a house on Union Street. In Tishrei 5772 mattresses were thrown out of that dorm on camera, and a maggid shiur and some bochurim were beaten; CrownHeights.info says most of the attackers worked for Eshel. For 5773 the Vaad opened its own kitchens, after bochurim from yeshivos that aren't mishichist were turned away at Eshel. Both still host bochurim every Tishrei.",
+   "about_he": "מתשנ״ה האכיל ושיכן אש״ל של הרב מענדי הנדל את הבחורים שבאים ל־770 לתשרי. לתשע״א ביקשו כמה ישיבות בארץ מוועד תלמידי התמימים לקחת את הבחורים שלהן במקומו, והרב קרינסקי נתן לוועד בית ברחוב יוניון. בתשרי תשע״ב נזרקו מזרנים מהפנימייה הזאת מול המצלמות, ומגיד שיעור וכמה בחורים הוכו; לפי קראון הייטס אינפו רוב התוקפים עבדו באש״ל. לתשע״ג פתח הוועד מטבחים משלו, אחרי שבחורים מישיבות שאינן משיחיסטיות לא הוכנסו לאש״ל. שניהם מארחים בחורים עד היום בכל תשרי."
   },
   {
    "id": "simchas-beis",
@@ -6050,13 +6050,13 @@
     "ch-beis-din",
     "eshel"
    ],
-   "about": "Rabbi Yisroel Shemtov has run the Simchas Beis Hashoeva in the street in Crown Heights since the Rebbe spoke about dancing in the streets in 5742, first on Montgomery Street and then on the corner of Kingston. Around 5761, CrownHeights.info says, Betzalel Kupchik shoved him off the stage and broke his arm, and Shemtov held his own in front of 770 until Moshe Rubashkin of the Vaad Hakohol got the two joined: Shemtov ran it until 2 a.m. and Rubashkin until 6. In 5769 bochurim from Tzfas nailed a Yechi sign to the front of the stage, and someone cut the speaker wires while Avraham Fried was singing, \"because he is not singing Yechi.\" In 5770 the new Vaad Hakohol told Shemtov he could only be the emcee, or he would be walked off; Rabbi Osdoba sent him to Rabbi Schwei, and Schwei said he couldn't overrule the Vaad. The next year, under Zaki Tamir's Vaad, Shemtov was running it again.",
-   "about_he": "הרב ישראל שם טוב מארגן את שמחת בית השואבה ברחוב בקראון הייטס מאז שהרבי דיבר על ריקודים ברחובות בתשמ״ב, בתחילה ברחוב מונטגומרי ואחר כך בפינת קינגסטון. בסביבות תשס״א, לפי קראון הייטס אינפו, דחף אותו בצלאל קופצ׳יק מהבמה ושבר את ידו, ושם טוב ערך שמחה משלו מול 770, עד שמשה רובשקין מוועד הקהל איחד את השתיים: שם טוב ניהל עד שתיים בלילה ורובשקין עד שש. בתשס״ט מסמרו בחורים מצפת שלט ״יחי״ לחזית הבמה, ומישהו חתך את חוטי הרמקולים בזמן שאברהם פריד שר, ״כי הוא לא שר יחי״. בתש״ע אמר הוועד החדש לשם טוב שיהיה רק המנחה, ושאם יתערב ילוו אותו החוצה; הרב אזדאבא שלח אותו לרב שוויי, ושוויי אמר שאינו יכול לשנות את החלטת הוועד. בשנה שאחריה, תחת הוועד של זכי תמיר, חזר שם טוב לנהל אותה."
+   "about": "Yisroel Shemtov has run the Simchas Beis Hashoeva in the street in Crown Heights since 5742. Around 5761, CrownHeights.info says, Betzalel Kupchik shoved him off the stage and broke his arm, and there were two until the Vaad Hakohol split the night between them. In 5769 bochurim from Tzfas nailed a Yechi sign to the stage, and someone cut the speaker wires while Avraham Fried was singing, \"because he is not singing Yechi.\" In 5770 the new Vaad Hakohol told Shemtov he could only be the emcee. The next year he was running it again.",
+   "about_he": "הרב ישראל שם טוב מנהל את שמחת בית השואבה ברחוב בקראון הייטס מתשמ״ב. בסביבות תשס״א, לפי קראון הייטס אינפו, דחף אותו בצלאל קופצ׳יק מהבמה ושבר לו את היד, והיו שתי שמחות עד שוועד הקהל חילק ביניהם את הלילה. בתשס״ט מסמרו בחורים מצפת שלט ״יחי״ לבמה, ומישהו חתך את חוטי הרמקולים כשאברהם פריד שר, ״כי הוא לא שר יחי״. בתש״ע אמר הוועד החדש לשם טוב שיהיה רק המנחה. בשנה שאחריה הוא ניהל אותה שוב."
   },
   {
    "id": "aguch-ehk",
-   "title": "Aharonov and the fight over Agudas Chassidei Chabad in Eretz Hakodesh",
-   "title_he": "אהרונוב והמאבק על אגודת חסידי חב״ד בארץ הקודש",
+   "title": "The fight over Agudas Chassidei Chabad in Eretz Yisroel",
+   "title_he": "המאבק על אגודת חסידי חב״ד בארץ הקודש",
    "kinds": [
     "umbrella",
     "succession",
@@ -6266,13 +6266,13 @@
     "tzach",
     "beis-din-ehk"
    ],
-   "about": "Agudas Chassidei Chabad in Eretz Hakodesh is the body the Frierdiker Rebbe set up over Chabad in Eretz Yisroel, and it owns 770 in Kfar Chabad. In 5764, days after its chairman, Rabbi Shlomo Meidanchik, passed away, five members of Beis Din Rabbonei Chabad named Yosef Yitzchak Aharonov, the head of Tzach, chairman and added six of his people; Rabbis Yochanan Gurary and Yosef Hecht wrote that it was void. Aguch members led by Rabbi Moshe Ashkenazi took it to court, and in 5773 arbitrators ruled that the six weren't members. A compromise the beis din signed that year was never carried out. In 5776, the day before Aharonov went to prison over his handling of Tzach's money, a meeting added four more members, three of them Tzach workers, and Aguch, seven million shekels in debt, ended up in liquidation. When the court set up a committee in 5783 to pick new members, Rabbi Yitzchak Yehuda Yeroslavsky forbade anyone to work with it, saying only Beis Din Rabbonei Chabad picks Aguch's members, while Havlin, Gurary and Hecht wanted the court's compromise. In Kislev 5787 the Lod court named fifteen members, mishichistim and others among them.",
-   "about_he": "אגודת חסידי חב״ד בארץ הקודש היא הגוף שהקים אדמו״ר הריי״צ על חב״ד בארץ, ובבעלותה 770 בכפר חב״ד. בתשס״ד, ימים אחרי פטירת היו״ר הרב שלמה מיידנצ׳יק, מינו חמישה מחברי בית דין רבני חב״ד את יוסף יצחק אהרונוב, יו״ר צא״ח, ליו״ר, והוסיפו שישה מאנשיו; הרב יוחנן גוראריה והרב יוסף העכט כתבו שאין לכך תוקף. חברי אגו״ח בראשות הרב משה אשכנזי פנו לבית המשפט, ובתשע״ג קבעו הבוררים שהשישה אינם חברים. פשרה שבית הדין חתם עליה באותה שנה לא יושמה. בתשע״ו, יום לפני שאהרונוב נכנס לכלא בגלל ניהול כספי צא״ח, הוסיפה אסיפה ארבעה חברים, שלושה מהם עובדי צא״ח, ואגו״ח, עם חובות של שבעה מיליון שקל, נכנסה להליך פירוק. כשבית המשפט הקים בתשפ״ג ועדה לבחירת חברים חדשים, אסר הרב יצחק יהודה ירוסלבסקי לשתף איתה פעולה, ואמר שרק בית דין רבני חב״ד בוחר את חברי אגו״ח, ואילו הרבנים הבלין, גוראריה והעכט רצו בפשרה של בית המשפט. בכסלו תשפ״ז מינה בית המשפט בלוד חמישה עשר חברים, משיחיסטים ושאינם ביניהם."
+   "about": "Agudas Chassidei Chabad in Eretz Hakodesh, which the Frierdiker Rebbe set up over Chabad in Eretz Yisroel, owns 770 in Kfar Chabad. In 5764, days after its chairman passed away, five members of Beis Din Rabbonei Chabad made Yosef Yitzchak Aharonov chairman and added six of his people; Yochanan Gurary and Yosef Hecht said it didn't count. Other members went to court, and in 5773 arbitrators ruled the six weren't members. In 5776, the day before Aharonov went to prison over Tzach's money, four more Tzach people were added, and Aguch, seven million shekels in debt, went into liquidation. In Kislev 5787 the court in Lod named fifteen new members, mishichistim and others.",
+   "about_he": "אגודת חסידי חב״ד בארץ הקודש, שהקים אדמו״ר הריי״צ על חב״ד בארץ, היא הבעלים של 770 בכפר חב״ד. בתשס״ד, ימים אחרי שהיו״ר נפטר, מינו חמישה מחברי בית דין רבני חב״ד את הרב יוסף יצחק אהרונוב ליו״ר והוסיפו שישה מאנשיו; הרב יוחנן גוראריה והרב יוסף העכט אמרו שאין לזה תוקף. חברים אחרים פנו לבית המשפט, ובתשע״ג קבעו הבוררים שהשישה אינם חברים. בתשע״ו, יום לפני שאהרונוב נכנס לכלא על כספי צא״ח, נוספו עוד ארבעה מאנשי צא״ח, ואגו״ח, עם חוב של שבעה מיליון שקל, נכנסה לפירוק. בכסלו תשפ״ז מינה בית המשפט בלוד חמישה עשר חברים חדשים, משיחיסטים ואחרים."
   },
   {
    "id": "nj-carlebach",
-   "title": "Moshe Herson against Yosef Carlebach and his shluchim in central New Jersey",
-   "title_he": "הרב משה הערסאן נגד הרב יוסף קרליבך ושלוחיו במרכז ניו ג׳רזי",
+   "title": "Herson against Yosef Carlebach in central Jersey",
+   "title_he": "הרב משה הערסאן נגד הרב יוסף קרליבך במרכז ניו ג׳רזי",
    "kinds": [
     "head-v-shliach",
     "turf",
@@ -6405,13 +6405,13 @@
    "related": [
     "marlboro"
    ],
-   "about": "Moshe Herson made Yosef Carlebach the shliach at Rutgers in 5738, and Carlebach built Rutgers Chabad into the center of a network of his own houses in central Jersey. Merkos kicked him off, and by 5764 the two sides were fighting over Monroe Township: the beis din of the Central Committee of Chabad-Lubavitch Rabbis ordered Carlebach's man there, Yehuda Spritzer, to stop all activity because Eliezer Zaklikovsky was Monroe's shliach, and Spritzer never came. Then both sides ran full-page ads. Carlebach's printed a letter from the Crown Heights Beis Din's secretary, whose grandson is Carlebach's son-in-law, naming him the Rebbe's shliach for Middlesex and Monmouth; Osdoba of that beis din said the letter made a bad impression and wasn't meant to settle anything. Herson's Rabbinical College of America printed every authorized Chabad house in New Jersey without Carlebach or his shluchim, and Krinsky called him \"a lone operator\". In 5779 Carlebach's ten houses were still apart from the dozens under Morristown.",
-   "about_he": "הרב משה הערסאן מינה את הרב יוסף קרליבך לשליח באוניברסיטת ראטגרס בתשל״ח, וקרליבך הפך את בית חב״ד בראטגרס למרכז של רשת בתים משלו במרכז ניו ג׳רזי. המרכז לעניני חינוך הוציא אותו מהשליחות, ובתשס״ד נאבקו שני הצדדים על מונרו: בית הדין של הוועד המרכזי של רבני חב״ד ציווה על איש של קרליבך שם, הרב יהודה שפריצר, להפסיק כל פעילות, כי הרב אליעזר זקליקובסקי הוא השליח במונרו, ושפריצר לא הופיע. אחר כך פרסמו שני הצדדים מודעות של עמוד שלם. במודעה של קרליבך הודפס מכתב ממזכיר בית הדין של קראון הייטס, שנכדו הוא חתנו של קרליבך, שקרליבך הוא שליח הרבי במידלסקס ובמונמות׳; הרב אזדאבא מאותו בית דין אמר שהמכתב עשה רושם רע ולא נועד להכריע. ישיבת מוריסטאון של הערסאן פרסמה את כל בתי חב״ד המוסמכים בניו ג׳רזי בלי קרליבך ושלוחיו, והרב קרינסקי אמר שהוא פועל לבדו ואינו חלק מהצוות. בתשע״ט עדיין לא היו עשרת הבתים של קרליבך עם עשרות הבתים שתחת מוריסטאון."
+   "about": "Moshe Herson made Yosef Carlebach the shliach at Rutgers in 5738, and Carlebach built his own network of houses in central Jersey around it. Merkos kicked him off shlichus. In 5764 they fought over Monroe: the Central Committee's beis din told Carlebach's man there, Yehuda Spritzer, to stop, since Eliezer Zaklikovsky was Monroe's shliach, and Spritzer didn't come. Then both sides ran full-page ads. Carlebach printed a letter from the Crown Heights beis din's secretary, whose grandson is his son-in-law, calling him the Rebbe's shliach for Middlesex and Monmouth; Herson printed every Chabad house in New Jersey without Carlebach's. Carlebach's houses went on as mushrooms.",
+   "about_he": "הרב משה הערסאן מינה את הרב יוסף קרליבך לשליח בראטגרס בתשל״ח, וקרליבך בנה סביבה רשת בתים משלו במרכז ניו ג׳רזי. המרכז הוציא אותו מהשליחות. בתשס״ד רבו על מונרו: בית הדין של הוועד המרכזי ציווה על איש של קרליבך שם, הרב יהודה שפריצר, להפסיק, כי הרב אליעזר זקליקובסקי הוא השליח במונרו, ושפריצר לא הופיע. אחר כך פרסמו שני הצדדים מודעות של עמוד שלם. קרליבך הדפיס מכתב ממזכיר בית הדין של קראון הייטס, שנכדו הוא חתנו של קרליבך, שהוא שליח הרבי במידלסקס ומונמות׳; הערסאן הדפיס את כל בתי חב״ד בניו ג׳רזי בלי של קרליבך. הבתים של קרליבך המשיכו כפטריות."
   },
   {
    "id": "sf-pil",
-   "title": "Cunin against Bentzion Pil over the Rebbe's name in San Francisco",
-   "title_he": "הרב קונין נגד הרב בן ציון פיל על שם הרבי בסן פרנסיסקו",
+   "title": "Cunin against Bentzion Pil over the Rebbe's name",
+   "title_he": "הרב קונין נגד הרב בן ציון פיל על שם הרבי",
    "kinds": [
     "ouster",
     "title"
@@ -6511,13 +6511,13 @@
    "confidence": "medium",
    "open": "Only one report covers the fight itself. Whether Cunin's side ever sued, and what Pil did for Chabad in the 5740s, weren't found.",
    "related": [],
-   "about": "Bentzion Pil, from a Lubavitch family, worked alongside the Bay Area shluchim for years but was never a shliach. In 5756, while the Wall Street Journal was looking into his car-donation charity, he renamed his San Francisco day school for the Rebbe. Cunin wrote him that he has \"nothing to do with Chabad Lubavitch\" and \"nothing to do with the Rebbe\", sent the letter to Chabad offices across the country, and had lawyers look at suing; Langer said bringing the Rebbe into it was the last straw. Pil kept the name, said the Rebbe belongs to all Jews, and went on as a mushroom with the Schneerson Center.",
-   "about_he": "הרב בן ציון פיל, ממשפחה של חסידי חב״ד, עבד שנים לצד השלוחים באזור המפרץ אבל מעולם לא היה שליח. בתשנ״ו, כשהוול סטריט ג׳ורנל חקר את ארגון הצדקה שלו לתרומת מכוניות, קרא לבית הספר שלו בסן פרנסיסקו על שם הרבי. הרב קונין כתב לו שאין לו שום קשר לחב״ד ושום קשר לרבי, שלח את המכתב למשרדי חב״ד ברחבי ארצות הברית, ועורכי דין בדקו תביעה; הרב לנגר אמר שהכנסת הרבי לעניין הייתה הקש ששבר את גב הגמל. פיל השאיר את השם, אמר שהרבי שייך לכל היהודים, והמשיך כפטרייה במרכז שניאורסון."
+   "about": "Bentzion Pil, from a Lubavitch family, was never a shliach. In 5756 he named his school in San Francisco after the Rebbe. Cunin wrote him that he has \"nothing to do with Chabad Lubavitch\" and \"nothing to do with the Rebbe\", sent the letter to Chabad houses around the country, and had lawyers look at suing. Pil kept the name, said the Rebbe belongs to all Jews, and runs the Schneerson Center as a mushroom.",
+   "about_he": "הרב בן ציון פיל, ממשפחה של חסידי חב״ד, מעולם לא היה שליח. בתשנ״ו קרא לבית הספר שלו בסן פרנסיסקו על שם הרבי. הרב קונין כתב לו שאין לו שום קשר לחב״ד ושום קשר לרבי, שלח את המכתב לבתי חב״ד בכל ארצות הברית, ועורכי דין בדקו תביעה. פיל השאיר את השם, אמר שהרבי שייך לכל היהודים, ומנהל את מרכז שניאורסון כפטרייה."
   },
   {
    "id": "kazakhstan",
-   "title": "Berel Lazar against Yeshaya Cohen over Kazakhstan",
-   "title_he": "הרב בערל לאזאר נגד הרב ישעיה כהן על קזחסטן",
+   "title": "Lazar mushroomizes Yeshaya Cohen and all of Kazakhstan",
+   "title_he": "הרב בערל לאזאר הופך את הרב ישעיה כהן וכל קזחסטן לפטריות",
    "kinds": [
     "head-v-shliach",
     "ouster"
@@ -6662,8 +6662,8 @@
    "confidence": "medium",
    "open": "What the fight was about isn't in any report found: they say only \"many years of disputes\" and \"2 decades of disconnect\". When exactly Cohen was mushroomized isn't given; 5760 is worked back from the twenty years.",
    "related": [],
-   "about": "Yeshaya Cohen came to Almaty in 5754 and built Chabad in Kazakhstan. After he fell out with Berel Lazar, he and all his shluchim in Kazakhstan were mushroomized, and they stayed mushrooms for about twenty years. In Cheshvan 5781, after a Crown Heights businessman had pushed both of them for four years, they made a deal: Cohen accepted Lazar's authority and was put back as head shliach of Kazakhstan, and his shluchim came back with him.",
-   "about_he": "הרב ישעיה כהן הגיע לאלמא אטא בתשנ״ד ובנה את חב״ד בקזחסטן. אחרי שהסתכסך עם הרב בערל לאזאר, הוא וכל שלוחיו בקזחסטן הפכו לפטריות, וכך נשארו כעשרים שנה. בחשון תשפ״א, אחרי שאיש עסקים מקראון הייטס לחץ על שניהם ארבע שנים, הם הגיעו להסכם: כהן קיבל את סמכותו של לאזאר וחזר להיות השליח הראשי בקזחסטן, ושלוחיו חזרו איתו."
+   "about": "Yeshaya Cohen came to Almaty in 5754 and built Chabad in Kazakhstan. After he fell out with Berel Lazar, he and all his shluchim in Kazakhstan were mushroomized, and they stayed mushrooms about twenty years. In Cheshvan 5781 they made peace: Cohen accepted Lazar over him and was made head shliach of Kazakhstan again, with all his shluchim.",
+   "about_he": "הרב ישעיה כהן הגיע לאלמא אטא בתשנ״ד ובנה את חב״ד בקזחסטן. אחרי שהסתכסך עם הרב בערל לאזאר, הוא וכל שלוחיו בקזחסטן הפכו לפטריות, וכך נשארו כעשרים שנה. בחשון תשפ״א עשו שלום: כהן קיבל את לאזאר מעליו וחזר להיות השליח הראשי בקזחסטן, עם כל שלוחיו."
   },
   {
    "id": "dc-kaplan",
@@ -6768,13 +6768,13 @@
    "related": [
     "gw"
    ],
-   "about": "When Levi Shemtov took Yudi Steiner to court over GW, Steiner answered that Washington's campuses and community work weren't Shemtov's but Shmuel Kaplan's, from Maryland: Rabbi Hodakov had agreed to that in 5738, leaving Shemtov only the political work. Kaplan took Shemtov to the Vaad Rabbonei Lubavitch, asking for the campuses, the young professionals and downtown Washington. In 5777 the beis din ruled entirely for Shemtov: everything Chabad does in Washington needs his consent. Kaplan kept Maryland.",
-   "about_he": "כשהרב לוי שם טוב תבע את הרב יודי שטיינר בבית משפט על ג׳ורג׳ וושינגטון, שטיינר השיב שהקמפוסים והפעילות בקהילה בוושינגטון אינם של שם טוב אלא של הרב שמואל קפלן ממרילנד: הרב חודקוב הסכים לכך בתשל״ח, והשאיר לשם טוב רק את הפעילות הפוליטית. קפלן תבע את שם טוב לדין תורה בוועד רבני ליובאוויטש, ודרש את הקמפוסים, את הצעירים העובדים ואת מרכז העיר. בתשע״ז פסק בית הדין לגמרי לטובת שם טוב: כל מה שחב״ד עושה בוושינגטון צריך את הסכמתו. קפלן נשאר עם מרילנד."
+   "about": "When Levi Shemtov took Yudi Steiner to court over GW, Steiner said Washington's campuses and community work were never Shemtov's but Shmuel Kaplan's: Rabbi Hodakov had given Shemtov only the political work. Kaplan then took Shemtov to a din Torah for the campuses, the young professionals and downtown. In 5777 the beis din ruled all for Shemtov: anything Chabad does in Washington needs his OK. Kaplan kept Maryland.",
+   "about_he": "כשהרב לוי שם טוב תבע את הרב יודי שטיינר על ג׳ורג׳ וושינגטון, שטיינר טען שהקמפוסים והקהילה בוושינגטון לא היו אף פעם של שם טוב אלא של הרב שמואל קפלן: הרב חדקוב נתן לשם טוב רק את העבודה הפוליטית. קפלן תבע אז את שם טוב לדין תורה על הקמפוסים, הצעירים העובדים ומרכז העיר. בתשע״ז פסק בית הדין הכול לטובת שם טוב: כל מה שחב״ד עושה בוושינגטון צריך את הסכמתו. קפלן נשאר עם מרילנד."
   },
   {
    "id": "fischer",
-   "title": "The Crown Heights beis din and Vaad Hakohol against Dovid Fischer",
-   "title_he": "בית הדין וועד הקהל של קראון הייטס נגד ר׳ דוד פישר",
+   "title": "The Crown Heights beis din against Dovid Fischer",
+   "title_he": "בית הדין של קראון הייטס נגד ר׳ דוד פישר",
    "kinds": [
     "beis-din",
     "money",
@@ -6910,8 +6910,8 @@
    "related": [
     "ch-beis-din"
    ],
-   "about": "After the Rebbe called on Lubavitchers not to leave Crown Heights, Dovid Fischer headed Chevra Machzikei Hashchuna, which bought up buildings in the neighborhood with residents' money, much of it borrowed. It bought about forty buildings, but most of the money never came back. Residents took him to the Crown Heights beis din in 5746; he wouldn't come and kept selling properties, and in 5747 the beis din put him in niduy. He had also offered to pay for the rabbonus if his candidate won, and the Rebbe spoke against him at farbrengens. He moved to Yerushalayim, and he and the Vaad Hakohol sued each other for years over Crown Heights property. In 5771 Rabbi Osdoba declared the niduy void, and Fischer came back to Crown Heights.",
-   "about_he": "אחרי שהרבי קרא לחסידי חב״ד לא לעזוב את קראון הייטס, ר׳ דוד פישר עמד בראש חברה מחזיקי השכונה, שקנתה בניינים בשכונה בכסף של התושבים, הרבה ממנו בהלוואות. היא קנתה כארבעים בניינים, אבל רוב הכסף לא חזר. בתשמ״ו תבעו אותו התושבים לבית הדין של קראון הייטס; הוא לא הופיע והמשיך למכור נכסים, ובתשמ״ז בית הדין הטיל עליו נידוי. הוא גם הציע לממן את הרבנות אם המועמד שלו ייבחר, והרבי דיבר נגדו בהתוועדויות. הוא עבר לירושלים, והוא וועד הקהל תבעו זה את זה שנים על נכסים בקראון הייטס. בתשע״א הכריז הרב אזדבא שהנידוי בטל, ופישר חזר לקראון הייטס."
+   "about": "When the Rebbe told Lubavitchers not to leave Crown Heights, Dovid Fischer ran Chevra Machzikei Hashchuna, which bought about forty buildings with people's money, a lot of it borrowed, and most of it never came back. In 5746 people took him to the Crown Heights beis din; he didn't come and kept selling buildings, and in 5747 the beis din put him in nidui. The Rebbe spoke against him at farbrengens. He moved to Yerushalayim and sued back and forth with the Vaad Hakohol for years. In 5771 Rabbi Osdoba lifted the nidui, and Fischer came back.",
+   "about_he": "כשהרבי אמר לחסידים לא לעזוב את קראון הייטס, ר׳ דוד פישר עמד בראש חברה מחזיקי השכונה, שקנתה כארבעים בניינים בכסף של אנשים, הרבה ממנו בהלוואות, ורובו לא חזר. בתשמ״ו תבעו אותו לבית הדין של קראון הייטס; הוא לא בא והמשיך למכור בניינים, ובתשמ״ז בית הדין הטיל עליו נידוי. הרבי דיבר נגדו בהתוועדויות. הוא עבר לירושלים, והוא וועד הקהל תבעו זה את זה שנים. בתשע״א ביטל הרב אוסדאבא את הנידוי, ופישר חזר."
   }
  ],
  "people": [
@@ -6973,7 +6973,7 @@
    ]
   },
   {
-   "name": "Rabbi Joseph Gutnick",
+   "name": "Rabbi Yossel Gutnick",
    "heads": [
     "victoria"
    ]
@@ -7339,7 +7339,7 @@
   "Rabbi Shlomo Raskin": "הרב שלמה רסקין",
   "George Segal": "ג׳ורג׳ סגל",
   "Rabbi Elazar Menachem Man Shach": "הרב אלעזר מנחם מן שך",
-  "Rabbi Joseph Gutnick": "הרב יוסף גוטניק",
+  "Rabbi Yossel Gutnick": "הרב יוסף גוטניק",
   "Rabbi Yehuda Yeroslavsky": "הרב יהודה ירוסלבסקי",
   "Rabbi David Chanzin": "הרב דוד חנזין",
   "Benjamin Netanyahu": "בנימין נתניהו",
@@ -7462,7 +7462,7 @@
   "Rabbi Shea Hecht": "הרב שעיה העכט",
   "Rabbi Yisroel Gootblatt": "הרב ישראל גוטבלט",
   "Rabbi Hanoch Hecht": "הרב חנוך העכט",
-  "Rabbi Joseph Rosenfeld": "הרב יוסף רוזנפלד",
+  "Rabbi Yosef Rosenfeld": "הרב יוסף רוזנפלד",
   "The Oholei Torah board": "הוועד של אהלי תורה",
   "Rabbi Hershel Lustig": "הרב הערשל לוסטיג",
   "Rabbi Michoel Druin": "הרב מיכאל דרוין",
