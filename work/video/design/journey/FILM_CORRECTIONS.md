@@ -837,3 +837,7 @@ Counted on the last picture of Part 3 (dots / how many lie on top of each other)
 
 321. (Dec 29, while I was still looking.) "Also is it bad to have Poland Lithuania on two lines?"
      - A question. My answer: no; kept on two lines.
+     - Their answer to the list (White Russia and the five things): "Do whatever you need". In work.
+
+322. (Dec 29, stopped my run while I was placing the name again; they had seen stills that still had the old spacing.) "They're still very spaced apart still, no?"
+     - Yes. Both the words and the letters of WHITE RUSSIA are to stand closer. Proposed: tighter, and between Orsha and Mohilev (about 30.4 E 54.2 N), off the border and the Dnieper; then it is out of the picture in the close views. Waiting for their word; the work is stopped until then.
