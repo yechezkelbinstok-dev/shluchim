@@ -804,3 +804,7 @@ Counted on the last picture of Part 3 (dots / how many lie on top of each other)
 315. (Same minute.) "So why would you take my spelling, idiot? Use what you translate from the letter."
      - Meaning: spellings come from the Rebbeim's writing, letter by letter, never from the owner's own typing or dictation. וואהלין = Vohlin.
      - 315 done in film.py (VOHLIN; it fits, no town had to move; seen in stills of frames 30 and 2280). Not in a video yet.
+     - To 314: on "Yes, go ahead and send me the clip" I began by reading the code only; the owner stopped it with note 316. Nothing of it is changed yet.
+
+316. (Dec 29.) "Is it just me, or are Podolye and Ukraine too close to each other? Or is that real life? I'm not telling you to change it based on closeness. I'm just asking to be the most authentic and realistic."
+     - A question. To be answered from sources on where the lands lay in 1745, not from memory.
