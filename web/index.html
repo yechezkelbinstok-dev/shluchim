@@ -4859,10 +4859,12 @@ const nameCity = (name, city) => `${esc(name)}${city && !flatName(name).includes
     const who = POL.people.filter((p) => keep(p) && (p[key] || []).some((x) => ids.includes(x))).map((p) => ({ p, rows: polFights(p) })).filter((x) => x.rows.length);
     const n = who.reduce((a, x) => a + x.rows.length, 0);
     if (!n) return null;
+    // (the card has the short version, `short`, and links to the whole one on the politics page: owner, Dec 29, "this is so
+    // convoluted ... You can make where you can link to this full, long paragraph version")
     // (each fight under its own title, what it's about, not only the other side's name: owner, Dec 29, on Kalmanson's,
     // "why is the title of that politics Mangel rather than who it is actually about")
     const row = ({ t }) => `<div class="pol-e"><div class="pol-top"><b>${esc(HE ? t.title_he || t.title : t.title)}</b><span class="pol-y">${esc(polYears(t))}</span></div>${
-      `<p class="pol-a">${esc(HE ? t.about_he || t.about || '' : t.about || '')}</p>`}${
+      `<p class="pol-a">${esc(HE ? t.short_he || t.about_he || t.short || t.about || '' : t.short || t.about || '')}</p>`}${
       `<a class="pol-go" href="politics.html#${esc(t.id)}" target="_blank" rel="noopener">${HE ? 'לסיפור המלא' : 'The whole story'}</a>`}</div>`;
     return { n, html: who.map((x) => `${who.length > 1 || (x.p.label && !own) ? `<p class="pol-who">${esc(x.p.label ? (HE ? x.p.label_he || x.p.label : x.p.label).replace(/^(Rabbi|הרב) /, '') : polName(x.p.name))}</p>` : ''}${x.rows.map(row).join('')}`).join('') };
   }
