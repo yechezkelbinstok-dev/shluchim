@@ -1579,7 +1579,17 @@ async function main() {
         { title: 'Mrs.', firstName: k.wife.firstName, lastName: k.husband.lastName, position: null, isDirector: false, isDeceased: false, added: true, husband: name }];
       nc++;
     }
-    console.log(`added shluchim: ${n} wives, ${nc} couples (The Rebbe's Impact, news posts)`);
+    // someone on a center's staff that chabad.org doesn't list (owner, Dec 29: "Add Chani Hertzel to the shluchim
+    // office"), at the end of its list, unless listed there by that name already
+    let ns = 0;
+    for (const k of readJSON(addedFile).staff || []) {
+      const c = centers.find((x) => x.id === k.center);
+      if (!c) { console.warn(`added-shluchim: no center ${k.center}`); continue; }
+      if ((c.personnel || []).some((p) => key(p) === key(k.person))) { console.warn(`added-shluchim: ${key(k.person)} is at ${c.name} now`); continue; }
+      c.personnel = [...(c.personnel || []), { position: null, isDirector: false, isDeceased: false, ...k.person, added: true }];
+      ns++;
+    }
+    console.log(`added shluchim: ${n} wives, ${nc} couples (The Rebbe's Impact, news posts), ${ns} on a center's staff`);
   }
 
   // Who's married to whom where chabad.org lists both but doesn't say so (data/marriages.json; owner, Dec 24: "there

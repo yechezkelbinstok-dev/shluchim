@@ -4200,7 +4200,11 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
   const mushCount = (m) => (HE ? (m === 1 ? 'פטרייה אחת' : `${fmt(m)} פטריות`) : `${fmt(m)} ${m === 1 ? 'mushroom' : 'mushrooms'}`);
   // (and f asparagus, formerly under Merkos, counted only with their switch on: theirs apart too)
   const formerCount = (f) => (HE ? `${fmt(f)} ${f === 1 ? 'סולק ממרכז' : 'סולקו ממרכז'}` : `${fmt(f)} kicked off Merkos`);
-  const counts = (n, m, f = 0) => [count(n - m - f), m ? mushCount(m) : '', f ? formerCount(f) : ''].filter(Boolean).join(', ');
+  // (a place with no shluchim, only mushrooms or houses kicked off Merkos: "No shluchim", not "0 centers"; owner, Dec 29:
+  // "in a place where there's no shluchim, only mushrooms, don't do no centers, do no shluchim")
+  const NO_SHL = () => (HE ? 'אין שלוחים' : 'No shluchim');
+  const onlyMush = (c, m, f) => c === 0 && !!(m || f);
+  const counts = (n, m, f = 0) => [onlyMush(n - m - f, m, f) ? NO_SHL() : count(n - m - f), m ? mushCount(m) : '', f ? formerCount(f) : ''].filter(Boolean).join(', ');
   // a center's page: chabad.org's, or, for one not listed there, its own elsewhere (Chabad of India's directory: owner,
   // Oct 8, "the same should be for these Chabad India ones")
   // (a center's own website, where chabad.org gives one, in its place: owner, Dec 25, "I want to add a button that goes
@@ -4362,16 +4366,16 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
   // space there"), each with its mark kept together if a narrow card has to wrap them
   const cntItem = (mark, b, cls, word) => `<span class="cc-cnt">${mark}<span><b${cls ? ` class="${cls}"` : ''}>${b}</b> ${word}</span></span>`;
   const countLine = (n, m, k, f = 0) => { const c = n - m - f;
-    return `<div class="cc-flagrow cc-countrow cc-counts">${cntItem(DOTMARK, fmt(c), '', HE ? (c === 1 ? 'מוסד' : 'מוסדות') : c === 1 ? 'center' : 'centers')}${
+    return `<div class="cc-flagrow cc-countrow cc-counts">${onlyMush(c, m, f) ? `<span class="cc-cnt">${WHO}<span>${NO_SHL()}</span></span>` : cntItem(DOTMARK, fmt(c), '', HE ? (c === 1 ? 'מוסד' : 'מוסדות') : c === 1 ? 'center' : 'centers')}${
       m ? cntItem(icon('mush'), fmt(m), 'mu', HE ? (m === 1 ? 'פטרייה' : 'פטריות') : m === 1 ? 'mushroom' : 'mushrooms') : ''}${
       f ? cntItem(icon('kick'), fmt(f), 'fo', formerWord(f)) : ''}</div>${
       k ? `<div class="cc-flagrow cc-countrow">${WHO}<span><b>${fmt(k)}</b> ${shlWord(k)}</span></div>` : ''}`; };
   const PIN = '<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6a4.6 4.6 0 0 0-4.6 4.6c0 3.5 4.6 8.3 4.6 8.3s4.6-4.8 4.6-8.3A4.6 4.6 0 0 0 8 1.6zm0 6.3a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4z" fill="currentColor"/></svg>';
   const countText = (n, m, k, f = 0) => { const c = n - m - f;
-    return `<b>${fmt(c)}</b> ${HE ? (c === 1 ? 'מוסד' : 'מוסדות') : c === 1 ? 'center' : 'centers'}${m ? `, <b class="mu">${fmt(m)}</b> ${HE ? (m === 1 ? 'פטרייה' : 'פטריות') : m === 1 ? 'mushroom' : 'mushrooms'}` : ''}${f ? `, <b class="fo">${fmt(f)}</b> ${formerWord(f)}` : ''}${k ? `, <b>${fmt(k)}</b> ${shlWord(k)}` : ''}`; };
+    return `${onlyMush(c, m, f) ? NO_SHL() : `<b>${fmt(c)}</b> ${HE ? (c === 1 ? 'מוסד' : 'מוסדות') : c === 1 ? 'center' : 'centers'}`}${m ? `, <b class="mu">${fmt(m)}</b> ${HE ? (m === 1 ? 'פטרייה' : 'פטריות') : m === 1 ? 'mushroom' : 'mushrooms'}` : ''}${f ? `, <b class="fo">${fmt(f)}</b> ${formerWord(f)}` : ''}${k ? `, <b>${fmt(k)}</b> ${shlWord(k)}` : ''}`; };
   const headCount = (n, m, k, f = 0) => (CNT() === 'head' ? `<span class="cc-count">${countText(n, m, k, f)}</span>` : '');
   const zoomCount = (n, m, k, f = 0) => (CNT() === 'zoom' ? ` (${countText(n, m, k, f)})` : '');
-  const ccTiles = (n, m, k, f = 0) => CNT() === 'line' ? countLine(n, m, k, f) : CNT() !== 'box' ? '' : `<div class="cc-tiles">${ccTile(n - m - f, 'center', 'centers', 'מוסד', 'מוסדות')}${m ? ccTile(m, 'mushroom', 'mushrooms', 'פטרייה', 'פטריות', 'mush') : ''}${f ? ccTile(f, 'kicked off Merkos', 'kicked off Merkos', 'סולק ממרכז', 'סולקו ממרכז', 'former') : ''}${k ? ccTile(k, 'shliach', 'shluchim', 'שליח', 'שלוחים') : ''}</div>`;
+  const ccTiles = (n, m, k, f = 0) => CNT() === 'line' ? countLine(n, m, k, f) : CNT() !== 'box' ? '' : `<div class="cc-tiles">${onlyMush(n - m - f, m, f) ? `<div class="cc-tile"><b>${HE ? 'אין' : 'No'}</b><span>${HE ? 'שלוחים' : 'shluchim'}</span></div>` : ccTile(n - m - f, 'center', 'centers', 'מוסד', 'מוסדות')}${m ? ccTile(m, 'mushroom', 'mushrooms', 'פטרייה', 'פטריות', 'mush') : ''}${f ? ccTile(f, 'kicked off Merkos', 'kicked off Merkos', 'סולק ממרכז', 'סולקו ממרכז', 'former') : ''}${k ? ccTile(k, 'shliach', 'shluchim', 'שליח', 'שלוחים') : ''}</div>`;
   // A shetach's flagship center; 770 (world HQ) gets its own wording rather than "of New York City".
   const capKicker = (c) => (c.world ? tr('World Headquarters') : (HE ? `המוסד המרכזי של ${esc(c.s.name)}` : `${esc(c.s.name)} flagship center`) + (c.for ? ` (${esc(c.for)})` : ''));
 
