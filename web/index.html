@@ -556,6 +556,8 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
 .ed-toast { position: fixed; left: 50%; top: 14px; transform: translateX(-50%); z-index: 3000; padding: 6px 12px; border-radius: 14px; background: rgba(0, 0, 0, .76); color: #fff; font: 600 13px/1.4 system-ui, sans-serif; pointer-events: none; }
 #card .cc-flaglink:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 #card .cc-parents { color: var(--muted); font-size: 12px; font-weight: 400; white-space: nowrap; pointer-events: auto; } /* (a wife's "her parents": quieter still) */
+#card .cc-father { color: var(--muted); font-size: 12px; font-weight: 400; } /* ("daughter of Rabbi X": after the name and job, quiet) */
+#card .cc-father .cc-parents { white-space: normal; }
 #card .cc-countrow { align-items: center; color: var(--muted); }
 #card .cc-countrow span { color: var(--muted); }
 #card .cc-countrow .ic.dot { width: 14px; height: 14px; margin-top: 0; color: #163e74; }
@@ -1003,7 +1005,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     };
     const all = () => { center(''); return byId; };
     // (a changed name drops its Hebrew form, which was the old name's)
-    const PERSON_HE = { firstName: 'firstNameHe', lastName: 'lastNameHe', nee: 'neeHe' }, CENTER_HE = { name: 'nameHe', type: 'typeHe', city: 'cityHe', why: 'whyHe' };
+    const PERSON_HE = { firstName: 'firstNameHe', lastName: 'lastNameHe', nee: 'neeHe', father: 'fatherHe' }, CENTER_HE = { name: 'nameHe', type: 'typeHe', city: 'cityHe', why: 'whyHe' };
     const put = (o, set, he) => { for (const [k, v] of Object.entries(set)) { if (v === null || v === '') delete o[k]; else o[k] = v; if (he[k] && !(he[k] in set)) delete o[he[k]]; } };
     // one change; more: other lists of the same listing's people to change alike (its whole list, where some are secret)
     function apply(e, more = []) {
@@ -4334,8 +4336,8 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     const fold = (label, ps, pair = false) => `<details class="cc-more"><summary>${label}</summary>${pair ? otherLines(ps) : ps.map((p) => `<div class="pother">${personLine(p)}</div>`).join('')}</details>`;
     const obm = passed.filter((p) => !p.hyd);
     const others = living.filter((p) => p !== primary && p !== hisWife && !(woman && !widowed && p === woman));
-    // (the one leading it has his parents' link on his own line too, where they're on the map)
-    return `<div class="cc-people" style="--t:${t}">${name ? personRow(widowed ? lastOf(woman).trim().slice(0, 1) : initials(firstOf(who), lastOf(who)), `${esc(name)}${widowed ? '' : parentsLink(who)}`, pos, t, '', false, primary ? photo : '', hisWife ? wifeLine(hisWife) : '') : ''}${
+    // (the one leading it has his father on his own line too, a link to his house where he's on the map)
+    return `<div class="cc-people" style="--t:${t}">${name ? personRow(widowed ? lastOf(woman).trim().slice(0, 1) : initials(firstOf(who), lastOf(who)), `${esc(name)}${widowed ? '' : fatherPart(who)}`, pos, t, '', false, primary ? photo : '', hisWife ? wifeLine(hisWife) : '') : ''}${
       others.length ? fold(`+${others.length} ${HE ? 'נוספים' : 'more'}`, others, true) : ''}${obm.length ? fold(`${HE ? 'נפטרו' : 'Deceased'} (${obm.length})`, obm) : ''}</div>`;
   }
   // the shetach a place is in, under its people: its colour, its name bold, its vaad and head
@@ -4422,7 +4424,19 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
   // (a man's too, "his parents": Rabbi Mendel Azimov's, in South Brunswick; owner, Dec 27: "you can do the parent link
   // thing to his parents in New Jersey")
   const parentsLink = (p) => (p.parentsAt && (dotOfCenter.get(p.parentsAt) || centerAnywhere(p.parentsAt)) ? ` <a class="cc-flaglink cc-parents" href="#" role="button" data-center="${esc(p.parentsAt)}" title="${esc(p.father || '')}">${isMale(p) ? (HE ? 'הוריו' : 'his parents') : HE ? 'הוריה' : 'her parents'}<svg class="go" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5"/></svg></a>` : '');
-  const personLine = (p) => { const pos = positionOf(p); return `${esc(personName(p))}${parentsLink(p)}${pos ? `<span class="meta">, ${esc(pos)}</span>` : ''}`; };
+  // the person's father, on the map or not, quietly at the end of the line: "daughter of Rabbi X" / "בת הרב X", his name
+  // a link to his house where he's on the map (data/fathers.json, maiden-names.json; owner, Dec 29: "even if someone's
+  // father isn't necessarily on shluchus, I think you should still have people's father")
+  const GO_SVG = '<svg class="go" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5"/></svg>';
+  const fatherPart = (p) => {
+    if (!p.father) return parentsLink(p);
+    const rel = isMale(p) ? (HE ? 'בן' : 'son of') : HE ? 'בת' : 'daughter of';
+    const name = `${rel} ${HE ? p.fatherHe || p.father : p.father}`;
+    const at = p.parentsAt && (dotOfCenter.get(p.parentsAt) || centerAnywhere(p.parentsAt));
+    return at ? `<span class="cc-father"> · <a class="cc-flaglink cc-parents" href="#" role="button" data-center="${esc(p.parentsAt)}" title="${esc((centerAnywhere(p.parentsAt) || {}).name || '')}">${esc(name)}${GO_SVG}</a></span>`
+      : `<span class="cc-father"> · ${esc(name)}</span>`;
+  };
+  const personLine = (p) => { const pos = positionOf(p); return `${esc(personName(p))}${pos ? `<span class="meta">, ${esc(pos)}</span>` : ''}${fatherPart(p)}`; };
   // A wife whose husband is known (the build's `husband`, his name as listed there: data/marriages.json, maiden-names,
   // added-shluchim) is shown right under him, a line joining them (owner, Dec 24: "there should be some sort of visual
   // indicator that she's married to him"; the rings taken off Dec 27); wives not known to be his stay in the list as they are
@@ -4985,7 +4999,7 @@ const nameCity = (name, city) => `${esc(name)}${city && !flatName(name).includes
           <label class="ed-chk"><input type="checkbox" name="isDeceased"${p.isDeceased ? ' checked' : ''}> ${EL.passed}</label></div>
         <div class="ed-r ed-w"><label class="ed-lbl ed-grow">${HE ? 'לבית' : 'née'} <input name="nee" placeholder="${EL.nee}" value="${esc(p.nee || '')}"></label>
           <label class="ed-lbl">${EL.husband} <select name="husband" data-was="${esc(p.husband || '')}"></select></label></div>
-        <div class="ed-r ed-w"><label class="ed-lbl ed-grow">${HE ? 'אביה' : 'father'} <input name="father" placeholder="${EL.father}" value="${esc(p.father || '')}"></label>
+        <div class="ed-r ed-fa"><label class="ed-lbl ed-grow">${HE ? 'האב' : 'father'} <input name="father" placeholder="${EL.father}" value="${esc(p.father || '')}"></label>
           <span class="ed-house" data-at="${esc(p.parentsAt || '')}"></span></div>
       </div>`;
     };
@@ -5097,7 +5111,7 @@ const nameCity = (name, city) => `${esc(name)}${city && !flatName(name).includes
         const house = r.querySelector('.ed-house');
         const out = { title: val(r, 'title').value, firstName: norm(val(r, 'firstName').value), lastName: norm(val(r, 'lastName').value), position: norm(val(r, 'position').value),
           isDeceased: val(r, 'isDeceased').checked, nee: woman ? norm(val(r, 'nee').value) : '', husband: hv.startsWith('row:') ? finalKey.get(hv.slice(4)) : hv.startsWith('keep:') ? hv.slice(5) : '',
-          father: woman ? norm(val(r, 'father').value) : '', parentsAt: woman && house ? house.dataset.at || '' : '' };
+          father: norm(val(r, 'father').value), parentsAt: house ? house.dataset.at || '' : '' }; // (a man's father too: owner, Dec 29)
         // the Hebrew spelling: kept only where it isn't what we'd spell anyway (untouched, as it was)
         const p = r.dataset.k && (c.personnel || []).find((q) => EDITS.key(q) === r.dataset.k);
         for (const [en, he, auto] of [['firstName', 'firstNameHe', autoFirst], ['lastName', 'lastNameHe', autoLast], ['nee', 'neeHe', autoLast]]) {
@@ -5161,7 +5175,7 @@ const nameCity = (name, city) => `${esc(name)}${city && !flatName(name).includes
   }
   // The history (owner, Dec 25: "would you keep a proper history in case I screw something up"): every edit, newest
   // first, what it changed from and to, and Undo, which adds an edit putting back what it replaced (nothing is erased)
-  const FIELD = { firstNameHe: 'first name in Hebrew', lastNameHe: 'last name in Hebrew', neeHe: 'née in Hebrew', nameHe: 'name in Hebrew', cityHe: 'city in Hebrew', whyHe: 'why in Hebrew', title: 'title', firstName: 'first name', lastName: 'last name', position: 'position', isDeceased: 'passed away', nee: 'née', husband: 'husband', father: 'father', parentsAt: "father's house", name: 'name', type: 'type', city: 'city', website: 'website', why: 'why' };
+  const FIELD = { fatherHe: 'father in Hebrew', firstNameHe: 'first name in Hebrew', lastNameHe: 'last name in Hebrew', neeHe: 'née in Hebrew', nameHe: 'name in Hebrew', cityHe: 'city in Hebrew', whyHe: 'why in Hebrew', title: 'title', firstName: 'first name', lastName: 'last name', position: 'position', isDeceased: 'passed away', nee: 'née', husband: 'husband', father: 'father', parentsAt: "father's house", name: 'name', type: 'type', city: 'city', website: 'website', why: 'why' };
   const shown = (k, v) => (v === null || v === undefined || v === '' ? '—' : k === 'parentsAt' ? ((EDITS.center(v) || {}).name || v) : typeof v === 'boolean' ? (v ? 'yes' : 'no') : String(v));
   const describe = (e) => (e.remove ? `${HE ? 'הוסר' : 'Removed'} ${e.remove}`
     : e.add ? `${HE ? 'נוסף' : 'Added'} ${EDITS.key(e.add)}`
