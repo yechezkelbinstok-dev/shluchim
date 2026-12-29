@@ -2383,8 +2383,8 @@
    ],
    "start": "2020-02",
    "end": null,
-   "about": "Benjy Korf ran the LEC, his father's school in Miami, for about twenty years, and everyone hated him. In 5780 his father, Avremel Korf, put Florida under a vaad of seven shluchim and wrote that he would accept whatever it decided. The rumor is that Benjy had been trying to push his father out and take over Florida, and that his father made the vaad to get back at him, so that there would always be a vaad and Benjy could never be the actual head shliach. When Avremel Korf passed away in 5785, Merkos made Benjy head shliach of Florida anyway, but the vaad is still there.",
-   "about_he": "הרב בנג׳י קארף ניהל כעשרים שנה את ה־LEC, בית הספר של אביו במיאמי, וכולם שנאו אותו. בתש״פ העמיד אביו, הרב אברהם קארף, את פלורידה תחת ועד של שבעה שלוחים, וכתב שיקבל כל מה שהוועד יחליט. השמועה היא שבנג׳י ניסה לדחוק את אביו החוצה ולהשתלט על פלורידה, ושאביו עשה את הוועד כדי להחזיר לו, כך שתמיד יהיה ועד ובנג׳י לעולם לא יוכל להיות השליח הראשי בפועל. כשהרב אברהם קארף נפטר בתשפ״ה, המרכז מינה בכל זאת את בנג׳י לשליח ראשי של פלורידה, אבל הוועד עדיין קיים.",
+   "about": "Benjy Korf had been running LEC, his father's school in Miami, for about twenty years, and everyone hated him. In 5780 his father, Avremel Korf, set up a vaad of seven shluchim for Florida and wrote that he would accept whatever it decided. The rumor is that Benjy had been trying to push his father out and take over Florida, and that his father made the vaad to get back at him. When Avremel Korf passed away in 5785, Merkos made Benjy head shliach of Florida, but because of the vaad he has no real power, other than LEC, which he still runs.",
+   "about_he": "הרב בנג׳י קארף ניהל כבר כעשרים שנה את LEC, בית הספר של אביו במיאמי, וכולם שנאו אותו. בתש״פ הקים אביו, הרב אברהם קארף, ועד של שבעה שלוחים לפלורידה, וכתב שיקבל כל מה שהוועד יחליט. השמועה היא שבנג׳י ניסה לדחוק את אביו החוצה ולהשתלט על פלורידה, ושאביו עשה את הוועד כדי להחזיר לו. כשהרב אברהם קארף נפטר בתשפ״ה, המרכז מינה את בנג׳י לשליח ראשי של פלורידה, אבל בגלל הוועד אין לו כוח אמיתי, חוץ מ־LEC, שהוא ממשיך לנהל.",
    "sides": [
     {
      "who": [
@@ -2404,12 +2404,12 @@
    "story": [
     {
      "when": "",
-     "what": "The rumor is that Benjy was trying to push his father out and take over Florida, and that his father made the vaad to get back at him.",
+     "what": "The rumor is that Benjy was trying to push his father out and take over Florida, and that his father made the vaad to get back at him, so that even as head shliach Benjy would never have real power.",
      "src": []
     },
     {
      "when": "2020-02",
-     "what": "Avrohom Korf sent all the shluchim in Florida a letter naming a vaad of seven shluchim, and wrote that he would accept its decisions as final. New shluchim, contracts between shluchim and disputes between them were put under the vaad.",
+     "what": "Avrohom Korf sent all the shluchim in Florida a letter naming a vaad of seven shluchim, and wrote that he would accept its decisions as final.",
      "src": [
       "collive-2020",
       "chi-2020"
@@ -2465,8 +2465,8 @@
     }
    },
    "confidence": "medium",
-   "open": "No source gives the year Benjy took over the LEC. The rumor that he tried to push his father out, and that the vaad was the answer to it, is in no source.",
-   "ownerWord": "Benjy ran the LEC for a long time and everyone hated him. The rumor was that he was trying to force his father out to seize control; in retaliation his father made a vaad, which locked Benjy out for good: from now on there's a vaad, so he can't be the actual head."
+   "open": "No source gives the year Benjy took over LEC. The rumor that he tried to push his father out, and that the vaad was the answer to it, is in no source.",
+   "ownerWord": "Benjy ran LEC for a long time and everyone hated him. The rumor was that he was trying to force his father out to seize control; in retaliation his father made a vaad, which locked Benjy out for good: from now on there's a vaad, so he can't be the actual head."
   },
   {
    "id": "orange-county",
