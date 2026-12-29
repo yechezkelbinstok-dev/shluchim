@@ -118,7 +118,7 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
   copy the file to web/data/). Gutnick's two fights stay on the Australia card.
 - **The Yechi sign story (`yeshivah-yechi`): the Melbourne group are elokistim.** Owner, Dec 29: "The thing in the
   gutnick story was elokistim"; "don't use any sympathy towards the Elokistim in the way you write it". Written as
-  elokistim who say the Rebbe is G-d and broke the fast (CrownHeights.info's own headline: "Moshiach Worshippers").
+  "elokistim", with no explaining (owner: "No way you explained elokistim idiot").
 - **Yeshiva types: "Mesivta" and "Beis Medrash", no slash.** Owner, Dec 29: "High school boys is yeshiva migdal
   haemek????? It's a fucking MESIVTA!!!!", then "I meant to say migdal is a Zal" and "And no slash / There's mesivta
   and beis medrash". chabad.org's "Yeshivah Ketanah/Mesivtah" is now "Mesivta" and "Yeshivah Gedolah" "Beis Medrash"
