@@ -4845,7 +4845,10 @@ const nameCity = (name, city) => `${esc(name)}${city && !flatName(name).includes
   };
   const polYears = (t) => { const a = polYear(t.start); if (t.end === null) return a ? (HE ? `מ${a}` : `since ${a}`) : ''; const b = polYear(t.end); return a && b && a !== b ? `${a}–${b}` : a || b; };
   function polFights(p) {
+    // (a thread marked offMap stays in the data and on the politics page, not on the map's cards: owner, Dec 29, on
+    // Groner's, "Take off the groner politics thing on the shluchim map but I'll add it another time")
     return POL.threads.map((t) => {
+      if (t.offMap) return null;
       const i = p.also && p.also[t.id] != null ? p.also[t.id] : t.sides.findIndex((x) => x.who.includes(p.name));
       if (i < 0) return null;
       const me = t.sides[i];
