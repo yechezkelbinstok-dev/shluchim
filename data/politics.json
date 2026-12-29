@@ -1277,8 +1277,15 @@
      ]
     },
     {
+     "when": "2010-04",
+     "what": "CrownHeights.info's account: Rabbi Osdoba lifts the siruv against Krinsky and Avraham Shemtov.",
+     "src": [
+      "chi32296"
+     ]
+    },
+    {
      "when": "2026-11-12",
-     "what": "The Beis Din recognized the Agudas leadership after it accepted the beis din's authority. The siruv wasn't lifted, and the 770 case wasn't dropped.",
+     "what": "The Beis Din recognized the Agudas leadership after it accepted the beis din's authority. ChabadInfo's account: the siruv wasn't lifted, and the 770 case wasn't dropped.",
      "src": [
       "cinfo-2026"
      ]
@@ -1314,6 +1321,12 @@
      "by": "Chabadpedia (copy of Dec 24, 2026)",
      "date": "",
      "url": ""
+    },
+    "chi32296": {
+     "title": "Another Age Old Fight Put to Rest",
+     "by": "CrownHeights.info",
+     "date": "2011-02-10",
+     "url": "https://crownheights.info/communal-matters/32296/another-age-old-fight-put-to-rest/"
     }
    },
    "confidence": "medium",
@@ -6740,6 +6753,148 @@
    ],
    "about": "When Levi Shemtov took Yudi Steiner to court over GW, Steiner answered that Washington's campuses and community work weren't Shemtov's but Shmuel Kaplan's, from Maryland: Rabbi Hodakov had agreed to that in 5738, leaving Shemtov only the political work. Kaplan took Shemtov to the Vaad Rabbonei Lubavitch, asking for the campuses, the young professionals and downtown Washington. In 5777 the beis din ruled entirely for Shemtov: everything Chabad does in Washington needs his consent. Kaplan kept Maryland.",
    "about_he": "כשהרב לוי שם טוב תבע את הרב יודי שטיינר בבית משפט על ג׳ורג׳ וושינגטון, שטיינר השיב שהקמפוסים והפעילות בקהילה בוושינגטון אינם של שם טוב אלא של הרב שמואל קפלן ממרילנד: הרב חודקוב הסכים לכך בתשל״ח, והשאיר לשם טוב רק את הפעילות הפוליטית. קפלן תבע את שם טוב לדין תורה בוועד רבני ליובאוויטש, ודרש את הקמפוסים, את הצעירים העובדים ואת מרכז העיר. בתשע״ז פסק בית הדין לגמרי לטובת שם טוב: כל מה שחב״ד עושה בוושינגטון צריך את הסכמתו. קפלן נשאר עם מרילנד."
+  },
+  {
+   "id": "fischer",
+   "title": "The Crown Heights beis din and Vaad Hakohol against Dovid Fischer",
+   "title_he": "בית הדין וועד הקהל של קראון הייטס נגד ר׳ דוד פישר",
+   "kinds": [
+    "beis-din",
+    "money",
+    "property",
+    "court",
+    "community"
+   ],
+   "where": [
+    {
+     "place": "Crown Heights, Brooklyn",
+     "country": "US",
+     "lat": 40.669,
+     "lon": -73.9429
+    }
+   ],
+   "start": "1986",
+   "end": "2011-02",
+   "sides": [
+    {
+     "who": [
+      "Rabbi Dovid Fischer"
+     ],
+     "role": "Headed Chevra Machzikei Hashchuna, which bought up Crown Heights buildings with residents' money",
+     "with": [
+      "Harold and Mimi Furst, whose lawsuit forced the 5755 council election"
+     ]
+    },
+    {
+     "who": [
+      "The Crown Heights Beis Din",
+      "Rabbi Yosef Boruch Spielman"
+     ],
+     "role": "Took him to a din Torah, put him in niduy, and sued him for the property",
+     "with": [
+      "the Vaad Hakohol, which Spielman chaired"
+     ]
+    }
+   ],
+   "others": [
+    "Rabbi Avrohom Osdoba, who declared the niduy void in 5771",
+    "Zaki Tamir, the Vaad Hakohol's chairman then"
+   ],
+   "story": [
+    {
+     "when": "1986",
+     "what": "Chabadpedia's account: after the Rebbe called on Lubavitchers not to leave Crown Heights, Chevra Machzikei Hashchuna was set up to buy buildings, with Fischer at its head. Residents put in their money, many of them on big loans. It bought about forty buildings, but most of the money never came back. Residents took Fischer to a din Torah at the Crown Heights beis din. He wouldn't come and kept selling properties after the beis din forbade it, and he was taken off the Chevra.",
+     "src": [
+      "cp-fischer"
+     ]
+    },
+    {
+     "when": "1986-08",
+     "what": "Chabadpedia's account: before the elections for the rabbonus of Crown Heights, Fischer said he would pay for the rabbonus if his candidate won, and nothing if not. At the farbrengen of Shabbos Matos-Masei 5746 the Rebbe spoke against it, calling it the worst kind of bribery.",
+     "src": [
+      "cp-fischer"
+     ]
+    },
+    {
+     "when": "1987-02",
+     "what": "Chabadpedia's account: after Rabbis Marlow, Osdoba and Heller were elected, Fischer had the gabbai give the aliyah for the Aseres Hadibros on Shabbos Yisro to a rav from Eretz Yisroel instead of one of the neighborhood's rabbonim, as was the custom. The Rebbe spoke about it at the next farbrengen.",
+     "src": [
+      "cp-fischer"
+     ]
+    },
+    {
+     "when": "1987",
+     "what": "The beis din puts Fischer in siruv and niduy, at the request of the Vaad Hakohol's chairman, Yosef Boruch Spielman. Fischer moves to Jerusalem.",
+     "src": [
+      "chi32296",
+      "cp-fischer",
+      "jta1994"
+     ]
+    },
+    {
+     "when": "1992-02",
+     "what": "Chabadpedia's account: at dollars, Fischer's brother asks the Rebbe for a bracha that the case end. The Rebbe answers that it should all end as the rabbonim ruled.",
+     "src": [
+      "cp-fischer"
+     ]
+    },
+    {
+     "when": "1994-11",
+     "what": "Spielman says Fischer, once on the council's staff, took property worth $60 to $100 million; the council has sued him and had him excommunicated, and the two sides are in more than half a dozen suits and countersuits over Crown Heights property. The council's first election in eight years was forced by a lawsuit of Harold and Mimi Furst, who Spielman says are acting for Fischer.",
+     "src": [
+      "jta1994"
+     ]
+    },
+    {
+     "when": "2005-07",
+     "what": "Chabadpedia's account: after heavy pressure, Fischer reaches an agreement with the Vaad Hakohol.",
+     "src": [
+      "cp-fischer"
+     ]
+    },
+    {
+     "when": "2011-02",
+     "what": "Rabbi Osdoba writes to the Vaad Hakohol's chairman, Zaki Tamir, that since everything between the Vaad Hakohol and Fischer has been settled, the siruv and niduy are void. Spielman had written that he didn't object. Fischer comes back to Crown Heights and opens his own shul.",
+     "src": [
+      "chi32296",
+      "cp-fischer"
+     ]
+    },
+    {
+     "when": "2024-10",
+     "what": "Chabadpedia's account, from a private talk with Rabbi Yosef Braun: Braun holds that the niduy still applies to Fischer and his own institutions, but not to the organizations and seforim he gives money to.",
+     "src": [
+      "cp-fischer"
+     ]
+    }
+   ],
+   "src": {
+    "cp-fischer": {
+     "title": "דוד פישר",
+     "by": "Chabadpedia (copy of Dec 24, 2026)",
+     "date": "",
+     "url": ""
+    },
+    "jta1994": {
+     "title": "Elections for Lubavitch Community Council Turn Ugly, Sometimes Violent",
+     "by": "JTA",
+     "date": "1994-11-15",
+     "url": "https://www.jta.org/archive/elections-for-lubavitch-community-council-turn-ugly-sometimes-violent"
+    },
+    "chi32296": {
+     "title": "Another Age Old Fight Put to Rest",
+     "by": "CrownHeights.info",
+     "date": "2011-02-10",
+     "url": "https://crownheights.info/communal-matters/32296/another-age-old-fight-put-to-rest/"
+    }
+   },
+   "confidence": "medium",
+   "open": "The Chevra's money and the rabbonus elections are told only by Chabadpedia. When exactly Fischer moved to Jerusalem isn't given.",
+   "related": [
+    "ch-beis-din"
+   ],
+   "about": "After the Rebbe called on Lubavitchers not to leave Crown Heights, Dovid Fischer headed Chevra Machzikei Hashchuna, which bought up buildings in the neighborhood with residents' money, much of it borrowed. It bought about forty buildings, but most of the money never came back. Residents took him to the Crown Heights beis din in 5746; he wouldn't come and kept selling properties, and in 5747 the beis din put him in niduy. He had also offered to pay for the rabbonus if his candidate won, and the Rebbe spoke against him at farbrengens. He moved to Jerusalem, and he and the Vaad Hakohol sued each other for years over Crown Heights property. In 5771 Rabbi Osdoba declared the niduy void, and Fischer came back to Crown Heights.",
+   "about_he": "אחרי שהרבי קרא לחסידי חב״ד לא לעזוב את קראון הייטס, ר׳ דוד פישר עמד בראש חברה מחזיקי השכונה, שקנתה בניינים בשכונה בכסף של התושבים, הרבה ממנו בהלוואות. היא קנתה כארבעים בניינים, אבל רוב הכסף לא חזר. בתשמ״ו תבעו אותו התושבים לבית הדין של קראון הייטס; הוא לא הופיע והמשיך למכור נכסים, ובתשמ״ז בית הדין הטיל עליו נידוי. הוא גם הציע לממן את הרבנות אם המועמד שלו ייבחר, והרבי דיבר נגדו בהתוועדויות. הוא עבר לירושלים, והוא וועד הקהל תבעו זה את זה שנים על נכסים בקראון הייטס. בתשע״א הכריז הרב אזדבא שהנידוי בטל, ופישר חזר לקראון הייטס."
   }
  ],
  "people": [
@@ -7354,6 +7509,8 @@
   "Rabbi Yosef Langer": "הרב יוסף לנגר",
   "Rabbi Ahron Hecht": "הרב אהרן העכט",
   "Rabbi Yeshaya Cohen": "הרב ישעיה אלעזר כהן",
-  "Rabbi Shmuel Kaplan": "הרב שמואל קפלן"
+  "Rabbi Shmuel Kaplan": "הרב שמואל קפלן",
+  "Rabbi Dovid Fischer": "ר׳ דוד פישר",
+  "Rabbi Yosef Boruch Spielman": "הרב יוסף ברוך שפילמן"
  }
 }
