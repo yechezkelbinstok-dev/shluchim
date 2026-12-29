@@ -1525,7 +1525,9 @@ async function main() {
         // (and whose wife she is, where he's listed there too)
         const his = c.personnel.some((p) => key(p) === m.husband) ? { husband: m.husband } : {};
         // (her father's house, where he's on the map: the card's "her parents" link to it; owner, Dec 25)
-        const parents = m.fatherCenter ? { father: m.father, parentsAt: m.fatherCenter } : {};
+        // (and her father's name, on the map or not: owner, Dec 29, "even if someone's father isn't necessarily on
+        // shluchus, I think you should still have people's father")
+        const parents = m.father ? { father: m.father, ...(m.fatherHe ? { fatherHe: m.fatherHe } : {}), ...(m.fatherCenter ? { parentsAt: m.fatherCenter } : {}) } : {};
         c.personnel = c.personnel.map((p) => (key(p) === m.wife ? (hits++, { ...p, nee: m.nee, neeHe: m.neeHe, ...his, ...parents }) : p));
       }
       if (!hits) console.warn(`maiden-names: ${m.wife} (wife of ${m.husband}) isn't listed with him anywhere`);
@@ -1592,6 +1594,30 @@ async function main() {
     console.log(`added shluchim: ${n} wives, ${nc} couples (The Rebbe's Impact, news posts), ${ns} on a center's staff`);
   }
 
+  // Each person's father (data/fathers.json; owner, Dec 29: "even if someone's father isn't necessarily on shluchus, I
+  // think you should still have people's father. And I'm sure you can easily do it from all the people you have over
+  // there"): from Chabadpedia and from the L'Chaim posts' hometowns. Put on the person at the centers named, unless
+  // maiden-names.json gave a father already; parentsAt, his house, where he's on the map. Runs after the marriages, as
+  // a record's spouse is the husband the wife is marked with, or the wife marked with him.
+  const fathersFile = at('data', 'fathers.json');
+  const applyFathers = () => {
+    if (!fs.existsSync(fathersFile)) return;
+    const key = (p) => `${(p.firstName || '').trim()} ${(p.lastName || '').trim()}`;
+    let n = 0;
+    for (const f of readJSON(fathersFile).people || []) {
+      for (const id of f.centers || []) {
+        const c = centers.find((x) => x.id === id);
+        if (!c || !c.personnel) { console.warn(`fathers: no center ${id}`); continue; }
+        const i = c.personnel.findIndex((p) => key(p) === f.person);
+        if (i < 0) { console.warn(`fathers: ${f.person} isn't at center ${id}`); continue; }
+        if (c.personnel[i].father) continue;
+        c.personnel = c.personnel.map((p, j) => (j === i ? { ...p, father: f.father, ...(f.fatherHe ? { fatherHe: f.fatherHe } : {}), ...(f.fatherCenter ? { parentsAt: f.fatherCenter } : {}) } : p));
+        n++;
+      }
+    }
+    console.log(`fathers: ${n} people (Chabadpedia, L'Chaim posts)`);
+  };
+
   // Who's married to whom where chabad.org lists both but doesn't say so (data/marriages.json; owner, Dec 24: "there
   // should be some sort of visual indicator that she's married to him"): the wife gets `husband`, his name as listed
   // there, where exactly one man and one woman at the center have those names. (The wives in data/maiden-names.json and
@@ -1612,6 +1638,7 @@ async function main() {
     const all = centers.reduce((t, c) => t + (c.personnel || []).filter((p) => p.husband).length, 0);
     console.log(`marriages: ${n} wives marked from data/marriages.json, ${all} in all`);
   }
+  applyFathers();
 
   const shetachData = readJSON(at('data', 'shetachim.json'));
   const { pieces, split, key: geoKey } = await geometry(shetachData);

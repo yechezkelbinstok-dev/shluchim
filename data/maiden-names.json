@@ -1,5 +1,5 @@
 {
- "_about": "Shluchos' maiden names, shown on the map as \"née X\" (Hebrew \"לבית X\") after the name. Owner, Dec 22: \"do the maiden name pilot on the head shluchim's wives\", then, about the others found on the way: \"why didn't you just put them in? ... All data is good data.\" The first entries (with shetach) are head shluchim's wives; the rest (with city) are every other couple on the map found in the same Chabadpedia articles: a shliach's own marriage line, or a father's list of sons-in-law and daughters. scripts/build-data.mjs marks the wife (exact first and last name as listed) at every center where she and her husband (exact name) are both listed, and warns if none. nee is the English spelling (the map's own spelling of that surname where it has one), neeHe the Hebrew as the source writes it; source is the article (Chabadpedia is chabadpedia.co.il unless it says English, chabadpedia.com). Only matches where the article names this man's city or country are in (HANDOFF.md). Then (owner: \"If chabad org doesn't list it then add the wife why wouldn't you!!!\"): an entry with `add` is a wife chabad.org doesn't list; the build puts her in right after her husband at the centers named by id (firstNameHe is her name as the article spells it). A plain entry with `centers` marks her at those centers, where she's listed without him. Then (Dec 23, owner: \"start doing more maiden name research ... Just from like COL Live and stuff like that\"): entries whose source is Anash.org (2019-2024) or COLlive (2008 to now) come from their L'Chaim and wedding announcements: the groom's first and last name and the kallah's first name all match a couple on the map, and the kallah's surname is the title's. Kept only where her or his hometown agrees with the place, or the house (or his start there) is after the wedding, or no other man of his name on the map or groom of his name in those posts could be meant; same-named older couples found in the founding-year records were left out (HANDOFF.md). from (Dec 25, the owner's own entries): where her family is from, as he gives it; not shown on the map (owner: \"Actually, I'm not sure if I want it or not\"). fatherCenter (Dec 25): the center where her father is on the map, for the card's \"her parents\" link to his house (owner: \"maybe there's a way to see the person's parents if they're on a map, like some sort of link\"; then \"I think actually should become a thing\"); set only where the match is certain.",
+ "_about": "Shluchos' maiden names, shown on the map as \"née X\" (Hebrew \"לבית X\") after the name. Owner, Dec 22: \"do the maiden name pilot on the head shluchim's wives\", then, about the others found on the way: \"why didn't you just put them in? ... All data is good data.\" The first entries (with shetach) are head shluchim's wives; the rest (with city) are every other couple on the map found in the same Chabadpedia articles: a shliach's own marriage line, or a father's list of sons-in-law and daughters. scripts/build-data.mjs marks the wife (exact first and last name as listed) at every center where she and her husband (exact name) are both listed, and warns if none. nee is the English spelling (the map's own spelling of that surname where it has one), neeHe the Hebrew as the source writes it; source is the article (Chabadpedia is chabadpedia.co.il unless it says English, chabadpedia.com). Only matches where the article names this man's city or country are in (HANDOFF.md). Then (owner: \"If chabad org doesn't list it then add the wife why wouldn't you!!!\"): an entry with `add` is a wife chabad.org doesn't list; the build puts her in right after her husband at the centers named by id (firstNameHe is her name as the article spells it). A plain entry with `centers` marks her at those centers, where she's listed without him. Then (Dec 23, owner: \"start doing more maiden name research ... Just from like COL Live and stuff like that\"): entries whose source is Anash.org (2019-2024) or COLlive (2008 to now) come from their L'Chaim and wedding announcements: the groom's first and last name and the kallah's first name all match a couple on the map, and the kallah's surname is the title's. Kept only where her or his hometown agrees with the place, or the house (or his start there) is after the wedding, or no other man of his name on the map or groom of his name in those posts could be meant; same-named older couples found in the founding-year records were left out (HANDOFF.md). from (Dec 25, the owner's own entries): where her family is from, as he gives it; not shown on the map (owner: \"Actually, I'm not sure if I want it or not\"). fatherCenter (Dec 25): the center where her father is on the map, for the card's \"her parents\" link to his house (owner: \"maybe there's a way to see the person's parents if they're on a map, like some sort of link\"; then \"I think actually should become a thing\"); set only where the match is certain. fatherHe (Dec 29): the father's name in Hebrew, for the card's \"בת ...\" in Hebrew; every father now shows on the card, on the map or not (owner, Dec 29). Entries from Chabadpedia's \"daughter of\" (Dec 29): a wife's maiden name from her father's, in her husband's article (data/fathers.json has the father).",
  "wives": [
   {
    "shetach": "texas",
@@ -16,6 +16,7 @@
    "nee": "Shemtov",
    "neeHe": "שם טוב",
    "father": "Rabbi Sholom Dovber Shemtov",
+   "fatherHe": "הרב שלום דובער שם טוב",
    "source": "Chabadpedia, יוסף יצחק גרינברג"
   },
   {
@@ -33,6 +34,7 @@
    "nee": "Shemtov",
    "neeHe": "שם טוב",
    "father": "Rabbi Sholom Dovber Shemtov",
+   "fatherHe": "הרב שלום דובער שם טוב",
    "source": "Chabadpedia"
   },
   {
@@ -42,6 +44,7 @@
    "nee": "Feldman",
    "neeHe": "פלדמן",
    "father": "Rabbi Pinchus Feldman of Sydney",
+   "fatherHe": "הרב פנחס פלדמן מסידני",
    "fatherCenter": "117752",
    "source": "Chabadpedia, לוי שם טוב"
   },
@@ -52,6 +55,7 @@
    "nee": "Gutnick",
    "neeHe": "גוטניק",
    "father": "Rabbi Chaim Gutnick",
+   "fatherHe": "הרב חיים גוטניק",
    "source": "Chabadpedia"
   },
   {
@@ -61,6 +65,7 @@
    "nee": "Schildkraut",
    "neeHe": "שילדקרויט",
    "father": "Rabbi Zev Schildkraut",
+   "fatherHe": "הרב זאב שילדקרויט",
    "source": "Chabadpedia, זלמן אהרן גרוסבאום"
   },
   {
@@ -70,6 +75,7 @@
    "nee": "Posner",
    "neeHe": "פוזנר",
    "father": "Rabbi Yitzchak Zalman Posner of Nashville",
+   "fatherHe": "הרב יצחק זלמן פוזנר מנאשוויל",
    "source": "Chabadpedia, ישראל דערען"
   },
   {
@@ -79,6 +85,7 @@
    "nee": "Glauberman",
    "neeHe": "גלויברמן",
    "father": "Rabbi Shmuel Glauberman",
+   "fatherHe": "הרב שמואל גלויברמן",
    "source": "Chabadpedia, Pinchas Yeruchom Fishel Zaklas"
   },
   {
@@ -88,6 +95,7 @@
    "nee": "Farkash",
    "neeHe": "פרקש",
    "father": "Rabbi Yekusiel Farkash",
+   "fatherHe": "הרב יקותיאל פרקש",
    "source": "Chabadpedia"
   },
   {
@@ -113,6 +121,7 @@
    "nee": "Lazar",
    "neeHe": "לאזאר",
    "father": "Rabbi Moshe Lazar of Milan",
+   "fatherHe": "הרב משה לאזאר ממילאנו",
    "fatherCenter": "117862",
    "source": "Chabadpedia, ברוך אוברלנדר"
   },
@@ -131,6 +140,7 @@
    "nee": "Liberow",
    "neeHe": "ליברוב",
    "father": "Rabbi Alexander Sender Liberow of Manchester",
+   "fatherHe": "הרב אלכסנדר סענדער ליברוב ממנצ׳סטר",
    "source": "Chabadpedia, יהודה וועג"
   },
   {
@@ -140,6 +150,7 @@
    "nee": "Shmukler",
    "neeHe": "שמוקלר",
    "father": "Rabbi Shneur Zalman Shmukler",
+   "fatherHe": "הרב שניאור זלמן שמוקלר",
    "source": "Chabadpedia, יוסף חיים קנטור"
   },
   {
@@ -149,6 +160,7 @@
    "nee": "Fleishman",
    "neeHe": "פליישמן",
    "father": "the mohel Menachem Fleishman",
+   "fatherHe": "המוהל מנחם פליישמן",
    "source": "Chabadpedia, יחזקאל ליפשיץ"
   },
   {
@@ -158,6 +170,7 @@
    "nee": "Piamenta",
    "neeHe": "פיאמנטה",
    "father": "Avi Piamenta",
+   "fatherHe": "אבי פיאמנטה",
    "source": "web search"
   },
   {
@@ -167,6 +180,7 @@
    "nee": "Roston",
    "neeHe": "רוסטון",
    "father": "Rabbi Avraham Mordechai Roston of Beit Shemesh",
+   "fatherHe": "הרב אברהם מרדכי רוסטון מבית שמש",
    "source": "Chabadpedia, זלמן מנדלסון"
   },
   {
@@ -176,6 +190,7 @@
    "nee": "Weiss",
    "neeHe": "וייס",
    "father": "Rabbi Kehos Weiss",
+   "fatherHe": "הרב קהת וייס",
    "source": "Chabadpedia, אברהם ליטווין"
   },
   {
@@ -185,6 +200,7 @@
    "nee": "Grossbaum",
    "neeHe": "גרוסבוים",
    "father": "Rabbi Yehuda Grossbaum",
+   "fatherHe": "הרב יהודה גרוסבאום",
    "source": "Chabadpedia, יהושע חנא לאופר"
   },
   {
@@ -194,6 +210,7 @@
    "nee": "Zaltzman",
    "neeHe": "זלצמן",
    "father": "Rabbi Berel Zaltzman",
+   "fatherHe": "הרב בערל זלצמן",
    "source": "Chabadpedia, מנחם מענדל מטוסוב; COLlive"
   },
   {
@@ -203,6 +220,7 @@
    "nee": "Bergman",
    "neeHe": "ברגמן",
    "father": "Rabbi Yaakov Bergman of Jerusalem",
+   "fatherHe": "הרב יעקב ברגמן מירושלים",
    "source": "Chabadpedia, יוסף סלמון"
   },
   {
@@ -212,6 +230,7 @@
    "nee": "Lasker",
    "neeHe": "לסקר",
    "father": "Rabbi Avraham Lasker",
+   "fatherHe": "הרב אברהם לסקר",
    "source": "Chabadpedia, אפרים שמואל קוט"
   },
   {
@@ -221,6 +240,7 @@
    "nee": "Sternberg",
    "neeHe": "שטרנברג",
    "father": "Rabbi Menachem Nochum Sternberg",
+   "fatherHe": "הרב מנחם נחום שטרנברג",
    "source": "Chabadpedia, ישראל דיסקין"
   },
   {
@@ -230,6 +250,7 @@
    "nee": "Ben Tov",
    "neeHe": "בן טוב",
    "father": "the mekubal Rabbi Moshe Ben Tov",
+   "fatherHe": "המקובל הרב משה בן טוב",
    "source": "Chabadpedia, יואל קפלן"
   },
   {
@@ -239,6 +260,7 @@
    "nee": "Marmulstein",
    "neeHe": "מרמולשטיין",
    "father": "Rabbi Shmuel HaKohen Marmulstein",
+   "fatherHe": "הרב שמואל הכהן מרמולשטיין",
    "source": "Chabadpedia, מרדכי גלזמן"
   },
   {
@@ -248,6 +270,7 @@
    "nee": "Fleishman",
    "neeHe": "פליישמן",
    "father": "Rabbi Shlomo Shmuel Fleishman",
+   "fatherHe": "הרב שלמה שמואל פליישמן",
    "fatherCenter": "119208",
    "source": "Chabadpedia, יהושע קמינצקי"
   },
@@ -258,6 +281,7 @@
    "nee": "Horowitz",
    "neeHe": "הורוביץ",
    "father": "Rabbi Yaakov Horowitz",
+   "fatherHe": "הרב יעקב הורוביץ",
    "source": "Chabadpedia, ישעיה אלעזר כהן"
   },
   {
@@ -267,6 +291,7 @@
    "nee": "Shemtov",
    "neeHe": "שם טוב",
    "father": "Rabbi Avraham Yitzchak Shemtov",
+   "fatherHe": "הרב אברהם יצחק שם טוב",
    "source": "Chabadpedia, מרדכי אבצן"
   },
   {
@@ -276,6 +301,7 @@
    "nee": "Halperin",
    "neeHe": "הלפרין",
    "father": "Rabbi Aharon Dov Halperin",
+   "fatherHe": "הרב אהרן דב הלפרין",
    "source": "Chabadpedia, אשר ליצמן"
   },
   {
@@ -285,6 +311,7 @@
    "nee": "Chadad",
    "neeHe": "חדד",
    "father": "Michael Chadad of Kfar Chabad",
+   "fatherHe": "מיכאל חדד מכפר חב״ד",
    "source": "Chabadpedia, שלמה טביב"
   },
   {
@@ -294,6 +321,7 @@
    "nee": "Deitsch",
    "neeHe": "דייטש",
    "father": "Rabbi Moshe Deitsch",
+   "fatherHe": "הרב משה דייטש",
    "source": "Chabadpedia, מנחם מענדל הרטמן"
   },
   {
@@ -303,6 +331,7 @@
    "nee": "Starkes",
    "neeHe": "שטארקס",
    "father": "Rabbi Yosef Yitzchak Starkes",
+   "fatherHe": "הרב יוסף יצחק שטארקס",
    "source": "Chabadpedia, לוי פייגלשטוק (פרגאווי)"
   },
   {
@@ -312,6 +341,7 @@
    "nee": "Kosofsky",
    "neeHe": "קוסופסקי",
    "father": "Rabbi Yitzchak Kosofsky",
+   "fatherHe": "הרב יצחק קוסופסקי",
    "source": "Chabadpedia, חיים פרוס (בוסטון)"
   },
   {
@@ -321,6 +351,7 @@
    "nee": "Hecht",
    "neeHe": "הכט",
    "father": "Rabbi Peretz Hecht",
+   "fatherHe": "הרב פרץ העכט",
    "source": "Chabadpedia, שמואל קפלן"
   },
   {
@@ -330,6 +361,7 @@
    "nee": "Cohen",
    "neeHe": "כהן",
    "father": "Rabbi Shlomo Ephraim Cohen of Charlotte",
+   "fatherHe": "הרב שלמה אפרים כהן משרלוט",
    "source": "Chabadpedia, מנחם מענדל פריעד"
   },
   {
@@ -339,6 +371,7 @@
    "nee": "Metzger",
    "neeHe": "מצגר",
    "father": "Rabbi Alter Ben Zion Metzger",
+   "fatherHe": "הרב אלטער בן ציון מצגר",
    "source": "Chabadpedia, יוסף יצחק מייזליש"
   },
   {
@@ -348,6 +381,7 @@
    "nee": "Rotenstreich",
    "neeHe": "רוטנשטרייך",
    "father": "Rabbi Meir Rotenstreich",
+   "fatherHe": "הרב מאיר רוטנשטרייך",
    "source": "Chabadpedia, יצחק קראסניאנסקי"
   },
   {
@@ -357,6 +391,7 @@
    "nee": "Chitrik",
    "neeHe": "חיטריק",
    "father": "Rabbi Tzvi Hirsh Chitrik of Brazil",
+   "fatherHe": "הרב צבי הירש חיטריק מברזיל",
    "source": "Chabadpedia (English), Eliezer Shemtov"
   },
   {
@@ -6297,6 +6332,7 @@
    "nee": "Garelik",
    "neeHe": "גרליק",
    "father": "Rabbi Gershon Mendel Garelik",
+   "fatherHe": "הרב גרשון מענדל גרליק",
    "fatherCenter": "117862",
    "centers": [
     "117729",
@@ -6349,6 +6385,7 @@
    "wife": "Chana Alta Mangel",
    "nee": "Kalmanson",
    "father": "Rabbi Sholom DovBer Kalmanson",
+   "fatherHe": "הרב שלום דובער קלמנסון",
    "fatherCenter": "extra-chabad-southern-ohio",
    "source": "The owner, 25 Dec 2026 (Chabad Jewish Center, Cincinnati): \"Mangel in Cincinnati. His wife is a Collinson, and his father-in-law is the guy that used to be the head shliach. That still has a center\""
   },
@@ -6465,6 +6502,7 @@
    "nee": "Belinow",
    "neeHe": "בלינוב",
    "father": "Rabbi Chemouel Menahem Mendel Belinow of Saint-Denis",
+   "fatherHe": "הרב שמואל מנחם מענדל בלינוב מסן-דני",
    "fatherCenter": "117947",
    "source": "COLlive, 'Wedding: Garelik – Belinow', 24 Nov 2022 (collive.com/wedding-garelik-belinow/): \"The wedding of Peretz Garelik of Crown Heights and Bassy Belinow of S. Denis, France\" (its L'Chaim, collive.com/lchaim-garelik-belinow/, 5 Sep 2022); her father's house: the one Belinow house in Saint-Denis, Beth Chabad S. Denis & La Plaine (117947); the owner, Dec 27: \"both Asimov and Gorelick have l'chaim posts so you can do their wives also\""
   },
@@ -6483,7 +6521,708 @@
    "nee": "Pape",
    "neeHe": "פייפ",
    "father": "Rabbi Dr. Dovid Sholom Pape of Crown Heights",
+   "fatherHe": "הרב ד\"ר דוד שלום פייפ מקראון הייטס",
    "source": "Chabadpedia, \"גבריאל אביכזר\" (copy of 24 Dec 2026): \"התחתן עם נחמה דינה, בתו של הרב ד\"ר דוד שלום פייפ מקראון הייטס\"; English spelling: TorahCafe, \"Dr. Dovid Sholom Pape\""
+  },
+  {
+   "city": "Kiryat Malachi",
+   "husband": "Elimelech Hertzel",
+   "wife": "Chana Hertzel",
+   "nee": "Hazan",
+   "neeHe": "חזן",
+   "source": "Chabadpedia, \"אלימלך הרצל\" (copy of 24 Dec 2026): his wife, daughter of Reb Aharon Hazan"
+  },
+  {
+   "city": "Kiryat Malachi",
+   "husband": "Shlomo Shmuel Fleishman",
+   "wife": "Rivka Fleishman",
+   "nee": "Mendelson",
+   "neeHe": "מנדלסון",
+   "source": "Chabadpedia, \"שלמה שמואל פליישמן\" (copy of 24 Dec 2026): his wife, daughter of Reb Yona Mendelson"
+  },
+  {
+   "city": "Kfar Chabad Bet",
+   "husband": "Moshe Chefer",
+   "wife": "Gilah Chefer",
+   "nee": "Naftalin",
+   "neeHe": "נפתלין",
+   "source": "Chabadpedia, \"משה חפר\" (copy of 24 Dec 2026): his wife, daughter of Rabbi Chaim Naftalin"
+  },
+  {
+   "city": "Moscow",
+   "husband": "Dovid Mondshine",
+   "wife": "Sora Chana Mondshine",
+   "nee": "Chaikin",
+   "neeHe": "חייקין",
+   "source": "Chabadpedia, \"דוד מונדשיין\" (copy of 24 Dec 2026): his wife, daughter of Rabbi Sholom Dovber Chaikin"
+  },
+  {
+   "city": "Moscow",
+   "husband": "Yosef Yitzhak Marzel",
+   "wife": "Sara Marzel",
+   "nee": "Gruzman",
+   "neeHe": "גרוזמן",
+   "source": "Chabadpedia, \"יוסף יצחק מרזל\" (copy of 24 Dec 2026): his wife, daughter of Rabbi Yisroel Yosef Gruzman"
+  },
+  {
+   "city": "Brooklyn",
+   "husband": "Shalom Dovber Levine",
+   "wife": "Michla Levine",
+   "nee": "Eidelman",
+   "neeHe": "איידלמן",
+   "source": "Chabadpedia, \"שלום דובער לוין\" (copy of 24 Dec 2026): his wife, daughter of Rabbi Yoel Eidelman"
+  },
+  {
+   "city": "Brooklyn",
+   "husband": "Yitzchok Tsap",
+   "wife": "Esther Tsap",
+   "nee": "Pevzner",
+   "neeHe": "פבזנר",
+   "source": "Chabadpedia, \"יצחק צאפ\" (copy of 24 Dec 2026): his wife, daughter of Rabbi Yosef Yitzchak Pevzner"
+  },
+  {
+   "city": "Odessa",
+   "husband": "Avraham Wolff",
+   "wife": "Chaya Wolff",
+   "nee": "Greenberg",
+   "neeHe": "גרינברג",
+   "source": "Chabadpedia, \"אברהם וולף\" (copy of 24 Dec 2026): his wife, daughter of Rabbi Moshe Greenberg"
+  },
+  {
+   "city": "Tel Aviv",
+   "husband": "Yosef Yitzchak Piekarski",
+   "wife": "Esther Piekarski",
+   "nee": "Chitrik",
+   "neeHe": "חיטריק",
+   "source": "Chabadpedia, \"יוסף יצחק פיקרסקי\" (copy of 24 Dec 2026): his wife, daughter of Rabbi Tzvi Hirsh Chitrik"
+  },
+  {
+   "city": "Kiryat Gat",
+   "husband": "Zushe Alperowitz",
+   "wife": "Esther Alperowitz",
+   "nee": "Zalmanov",
+   "neeHe": "זלמנוב",
+   "source": "Chabadpedia, \"משולם זושא אלפרוביץ'\" (copy of 24 Dec 2026): his wife, daughter of Reb Zev Wolf Zalmanov"
+  },
+  {
+   "city": "Kiryat Gat",
+   "husband": "Pinchas Stazgovsky",
+   "wife": "Tirza Stazgovsky",
+   "nee": "Schneerson",
+   "neeHe": "שניאורסון",
+   "source": "Chabadpedia, \"פנחס ברוך סטזגובסקי\" (copy of 24 Dec 2026): his wife, daughter of Reb Moshe Zalman Schneerson"
+  },
+  {
+   "city": "Moscow",
+   "husband": "Menachem Mendel Goldberg",
+   "wife": "Hinda Goldberg",
+   "nee": "Farkash",
+   "neeHe": "פרקש",
+   "source": "Chabadpedia, \"מנחם מענדל גולדברג\" (copy of 24 Dec 2026): his wife, daughter of Rabbi Yekusiel Farkash"
+  },
+  {
+   "city": "Haifa",
+   "husband": "Ori Lemberg",
+   "wife": "Chana Lea Lemberg",
+   "nee": "Tevardovitz",
+   "neeHe": "טברדוביץ",
+   "source": "Chabadpedia, \"אורי למברג\" (copy of 24 Dec 2026): his wife, daughter of Rabbi Dov Tevardovitz"
+  },
+  {
+   "city": "Hadera",
+   "husband": "Moshe Dov Brod",
+   "wife": "Shifrah Brod",
+   "nee": "Levitin",
+   "neeHe": "לויטין",
+   "source": "Chabadpedia, \"משה דב ברוד\" (copy of 24 Dec 2026): his wife, daughter of Rabbi Yosef Levitin"
+  },
+  {
+   "city": "Beachwood",
+   "husband": "Sholom Ber Chaikin",
+   "wife": "Sheindl Chaikin",
+   "nee": "Shur",
+   "neeHe": "שור",
+   "source": "Chabadpedia, \"שלום דובער חייקין\" (copy of 24 Dec 2026): his wife, daughter of Rabbi Chaim Shneur Zalman Shur"
+  },
+  {
+   "city": "Beitar Illit",
+   "husband": "Mordechai Mishulovin",
+   "wife": "Elisheva Mishulovin",
+   "nee": "Posner",
+   "neeHe": "פוזנר",
+   "source": "Chabadpedia, \"מרדכי מישולובין\" (copy of 24 Dec 2026): his wife, daughter of Rabbi Yehuda Leib Posner"
+  },
+  {
+   "city": "Dimona",
+   "husband": "Yisroel Gellis",
+   "wife": "Nava Gellis",
+   "nee": "Karniel",
+   "neeHe": "קרניאל",
+   "source": "Chabadpedia, \"ישראל גליס\" (copy of 24 Dec 2026): his wife, daughter of Rabbi Amos Karniel"
+  },
+  {
+   "city": "Dimona",
+   "husband": "Oriel Shachar",
+   "wife": "Chana Shachar",
+   "nee": "Karniel",
+   "neeHe": "קרניאל",
+   "source": "Chabadpedia, \"אוריאל שחר\" (copy of 24 Dec 2026): his wife, daughter of Rabbi Raphael Amos Karniel"
+  },
+  {
+   "city": "Dimona",
+   "husband": "Menachem Mendel Gellis",
+   "wife": "Chaya Mushka Gellis",
+   "nee": "Rivkin",
+   "neeHe": "ריבקין",
+   "centers": [
+    "1850767",
+    "2017814"
+   ],
+   "source": "Chabadpedia, \"מנחם מענדל גליס\" (copy of 24 Dec 2026): his wife, daughter of Rabbi Shlomo Rivkin"
+  },
+  {
+   "city": "Holon",
+   "husband": "Dovid Gurary",
+   "wife": "Chanah Gurary",
+   "nee": "Segal",
+   "neeHe": "סגל",
+   "source": "Chabadpedia, \"דוד גוראריה\" (copy of 24 Dec 2026): his wife, daughter of Rabbi Yosef Tzvi Segal"
+  },
+  {
+   "city": "Lod",
+   "husband": "Nissim Elmaliach",
+   "wife": "Dina Simcha Elmaliach",
+   "nee": "Ochayon",
+   "neeHe": "אוחיון",
+   "source": "Chabadpedia, \"ניסים אלמליח\" (copy of 24 Dec 2026): his wife, daughter of Reb Avraham Ochayon"
+  },
+  {
+   "city": "Tirat HaKarmel",
+   "husband": "Yechezkel Markowitz",
+   "wife": "Chava Markowitz",
+   "nee": "Levkivker",
+   "neeHe": "לבקיבקר",
+   "source": "Chabadpedia, \"יחזקאל מרקוביץ'\" (copy of 24 Dec 2026): his wife, daughter of Reb Avraham Levkivker"
+  },
+  {
+   "city": "Berlin",
+   "husband": "Yehuda Tiechtel",
+   "wife": "Leah Tiechtel",
+   "nee": "Gurary",
+   "neeHe": "גוראריה",
+   "source": "Chabadpedia, \"יהודה טייכטל\" (copy of 24 Dec 2026): his wife, daughter of Rabbi Eliyahu Yochanan Gurary"
+  },
+  {
+   "city": "Moscow",
+   "husband": "Segev Fridman",
+   "wife": "Ester Fridman",
+   "nee": "Kogan",
+   "neeHe": "קוגן",
+   "source": "Chabadpedia, \"יהודה שגב פרידמן\" (copy of 24 Dec 2026): his wife, daughter of Rabbi Yitzchak Kogan"
+  },
+  {
+   "city": "Albany",
+   "husband": "Yisroel Rubin",
+   "wife": "Rochel Rubin",
+   "nee": "Piekarski",
+   "neeHe": "פיקרסקי",
+   "source": "Chabadpedia, \"ישראל רובין\" (copy of 24 Dec 2026): his wife, daughter of Rabbi Yechiel Michal Piekarski"
+  },
+  {
+   "city": "Migdal ha-Emek",
+   "husband": "Moshe David Aizenberger",
+   "wife": "Chana Aizenberger",
+   "nee": "Stern",
+   "neeHe": "שטרן",
+   "source": "Chabadpedia, \"משה דוד אייזנברג\" (copy of 24 Dec 2026): his wife, daughter of Rabbi Eliyahu Stern"
+  },
+  {
+   "city": "Jerusalem",
+   "husband": "Yitzchak Chaim Marton",
+   "wife": "Sterna Rachel Marton",
+   "nee": "Vigler",
+   "neeHe": "ויגלר",
+   "source": "Chabadpedia, \"יצחק חיים מרטון\" (copy of 24 Dec 2026): his wife, daughter of Reb Shlomo Yehuda Vigler"
+  },
+  {
+   "city": "West S. Paul",
+   "husband": "Menachem Mendel Feller",
+   "wife": "Nechama Dina Feller",
+   "nee": "Lazar",
+   "neeHe": "לאזאר",
+   "source": "Chabadpedia, \"מנחם מענדל פלר\" (copy of 24 Dec 2026): his wife, daughter of Rabbi Moshe Lazar"
+  },
+  {
+   "city": "Vestal",
+   "husband": "Aharon Slonim",
+   "wife": "Rivkah Slonim",
+   "nee": "Sternberg",
+   "neeHe": "שטרנברג",
+   "source": "Chabadpedia, \"אהרן סלונים\" (copy of 24 Dec 2026): his wife, daughter of Rabbi Menachem Nochum Sternberg"
+  },
+  {
+   "city": "Brunoy",
+   "husband": "Yitzchok Nemenov",
+   "wife": "Perla Nemenov",
+   "nee": "Feldman",
+   "neeHe": "פלדמן",
+   "source": "Chabadpedia, \"יצחק נמנוב\" (copy of 24 Dec 2026): his wife, daughter of Rabbi Avraham Feldman"
+  },
+  {
+   "city": "Safed",
+   "husband": "Menachem Mendel Ashkenazi",
+   "wife": "Rachel Ashkenazi",
+   "nee": "Rosenfeld",
+   "neeHe": "רוזנפלד",
+   "source": "Chabadpedia, \"מנחם מענדל אשכנזי\" (copy of 24 Dec 2026): his wife, daughter of Reb Tzvi Rosenfeld"
+  },
+  {
+   "city": "Lod",
+   "husband": "Menachem Michaleshvili",
+   "wife": "Rochel Michaleshvili",
+   "nee": "Mizrahi",
+   "neeHe": "מזרחי",
+   "source": "Chabadpedia, \"מנחם מיכאלשוילי\" (copy of 24 Dec 2026): his wife, daughter of Reb Moshe Mizrahi"
+  },
+  {
+   "city": "Memphis",
+   "husband": "Levi Klein",
+   "wife": "Rivka Klein",
+   "nee": "Goldberg",
+   "neeHe": "גולדברג",
+   "source": "Chabadpedia, \"לוי יצחק קליין\" (copy of 24 Dec 2026): his wife, daughter of Rabbi Yaakov Goldberg"
+  },
+  {
+   "city": "Ofakim",
+   "husband": "Yisroel Hershkovitz",
+   "wife": "Sara Hershkovitz",
+   "nee": "Dunin",
+   "neeHe": "דונין",
+   "source": "Chabadpedia, \"ישראל הרשקוביץ\" (copy of 24 Dec 2026): his wife, daughter of Rabbi Avraham Dunin"
+  },
+  {
+   "city": "Ashkelon",
+   "husband": "Shneur Zalman Moshkovts",
+   "wife": "Dvora Lea Moshkovts",
+   "nee": "Cohen",
+   "neeHe": "כהן",
+   "source": "Chabadpedia, \"שניאור זלמן מושקוביץ\" (copy of 24 Dec 2026): his wife, daughter of Rabbi Sholom Dovber Cohen"
+  },
+  {
+   "city": "Ashkelon",
+   "husband": "Moshe Peles",
+   "wife": "Bracha Peles",
+   "nee": "Cohen",
+   "neeHe": "כהן",
+   "source": "Chabadpedia, \"משה פלס\" (copy of 24 Dec 2026): his wife, daughter of Rabbi Shmuel Yechezkel Cohen"
+  },
+  {
+   "city": "Ashkelon",
+   "husband": "Refael Cheruti",
+   "wife": "Miriam Cheruti",
+   "nee": "Scheiner",
+   "neeHe": "שיינר",
+   "source": "Chabadpedia, \"רפאל חרותי\" (copy of 24 Dec 2026): his wife, daughter of Reb Avraham Scheiner"
+  },
+  {
+   "city": "Beit Shemesh",
+   "husband": "Eliezer Weiner",
+   "wife": "Chana Weiner",
+   "nee": "Greenberg",
+   "neeHe": "גרינברג",
+   "source": "Chabadpedia, \"אליעזר ויינר\" (copy of 24 Dec 2026): his wife, daughter of Reb Shmuel Greenberg"
+  },
+  {
+   "city": "Ganei Tikva",
+   "husband": "Gershon Shnur",
+   "wife": "Shterna Sarah Shnur",
+   "nee": "Freiman",
+   "neeHe": "פריימן",
+   "source": "Chabadpedia, \"גרשון שנור\" (copy of 24 Dec 2026): his wife, daughter of Rabbi Meir Freiman"
+  },
+  {
+   "city": "Zikhron Ya'akov",
+   "husband": "Shraga Freedman",
+   "wife": "Chaya Mushka Freedman",
+   "nee": "Freiman",
+   "neeHe": "פריימן",
+   "source": "Chabadpedia, \"שרגא פייבל פרידמן\" (copy of 24 Dec 2026): his wife, daughter of Rabbi Yosef Yitzchak Freiman"
+  },
+  {
+   "city": "Tiberias",
+   "husband": "Tzvi Hirsh Zalmanov",
+   "wife": "Sara Rivka Zalmanov",
+   "nee": "Kramer",
+   "neeHe": "קרמר",
+   "source": "Chabadpedia, \"צבי הירש זלמנוב\" (copy of 24 Dec 2026): his wife, daughter of Rabbi Yosef Kramer"
+  },
+  {
+   "city": "Tiberias",
+   "husband": "Baruch Levanoni",
+   "wife": "Brayndl Levanoni",
+   "nee": "Zilbershtrom",
+   "neeHe": "זילברשטרום",
+   "source": "Chabadpedia, \"ברוך לבנוני\" (copy of 24 Dec 2026): his wife, daughter of Rabbi Tuvia Zilbershtrom"
+  },
+  {
+   "city": "Yesod Hama'ala",
+   "husband": "Yaakov Reitzes",
+   "wife": "Bracha Reitzes",
+   "nee": "Ben Shahar",
+   "neeHe": "בן שחר",
+   "source": "Chabadpedia, \"יעקב רייצס\" (copy of 24 Dec 2026): his wife, daughter of Rabbi Uri Ben Shahar"
+  },
+  {
+   "city": "Kfar Saba",
+   "husband": "Moshe Chazan",
+   "wife": "Nechama Chazan",
+   "nee": "Halperin",
+   "neeHe": "הלפרין",
+   "source": "Chabadpedia, \"משה חזן\" (copy of 24 Dec 2026): his wife, daughter of Rabbi Yaakov Halperin"
+  },
+  {
+   "city": "Rishon Lezion",
+   "husband": "Moshe Gruzman",
+   "wife": "Devira Gruzman",
+   "nee": "Kaploun",
+   "neeHe": "קפלון",
+   "source": "Chabadpedia, \"משה גרוזמן\" (copy of 24 Dec 2026): his wife, daughter of Rabbi Uri Kaploun"
+  },
+  {
+   "city": "Maccabim-Reut",
+   "husband": "Yosef Yitzchak Noiman",
+   "wife": "Yael Shoshana Noiman",
+   "nee": "Lemberg",
+   "neeHe": "למברג",
+   "source": "Chabadpedia, \"יוסף יצחק נוימן\" (copy of 24 Dec 2026): his wife, daughter of Reb Mordechai Lemberg"
+  },
+  {
+   "city": "Nes Ziyona",
+   "husband": "Sagee Har-Shefer",
+   "wife": "Devora Har-Shefer",
+   "nee": "Rotenberg",
+   "neeHe": "רוטנברג",
+   "source": "Chabadpedia, \"שגיא הר שפר\" (copy of 24 Dec 2026): his wife, daughter of Rabbi Tzvi Rotenberg"
+  },
+  {
+   "city": "Netivot",
+   "husband": "Gil Manor",
+   "wife": "Nechamah Dina Manor",
+   "nee": "Edrey",
+   "neeHe": "אדרעי",
+   "source": "Chabadpedia, \"גיל מנור\" (copy of 24 Dec 2026): his wife, daughter of Rabbi Yashar Edrey"
+  },
+  {
+   "city": "Ein Ayala",
+   "husband": "Menachem Tal",
+   "wife": "Miriam Tal",
+   "nee": "Kahana",
+   "neeHe": "כהנא",
+   "source": "Chabadpedia, \"מנחם טל\" (copy of 24 Dec 2026): his wife, daughter of Rabbi Chone Chaim Kahana"
+  },
+  {
+   "city": "Pardes Chana-Karkur",
+   "husband": "Yosef Kurant",
+   "wife": "Lea Kurant",
+   "nee": "Meshi Zahav",
+   "neeHe": "משי זהב",
+   "source": "Chabadpedia, \"יוסף קורנט\" (copy of 24 Dec 2026): his wife, daughter of Rabbi Tzvi Meshi Zahav"
+  },
+  {
+   "city": "Rishon Lezion",
+   "husband": "Shneor Ashkenazi",
+   "wife": "Chana Ashkenazi",
+   "nee": "Dubrawsky",
+   "neeHe": "דוברבסקי",
+   "source": "Chabadpedia, \"שניאור אשכנזי\" (copy of 24 Dec 2026): his wife, daughter of Rabbi Mordechai Tzvi Dubrawsky"
+  },
+  {
+   "city": "Rechovot",
+   "husband": "Michael Reinitz",
+   "wife": "Devorah Leah Reinitz",
+   "nee": "Yeres",
+   "neeHe": "ירס",
+   "source": "Chabadpedia, \"מיכאל יהודה רייניץ\" (copy of 24 Dec 2026): his wife, daughter of Rabbi Yerachmiel Abba Yeres"
+  },
+  {
+   "city": "Rechovot",
+   "husband": "Pinchas Kadish",
+   "wife": "Tzipora Kadish",
+   "nee": "Yankowitz",
+   "neeHe": "ינקוביץ",
+   "source": "Chabadpedia, \"פנחס קדיש\" (copy of 24 Dec 2026): his wife, daughter of Reb Yitzchak Yankowitz"
+  },
+  {
+   "city": "Rechovot",
+   "husband": "Yitzchak Nov",
+   "wife": "Menucha Rochel Nov",
+   "nee": "Gruzman",
+   "neeHe": "גרוזמן",
+   "source": "Chabadpedia, \"יצחק אלכסנדר נוב\" (copy of 24 Dec 2026): his wife, daughter of Rabbi Dov Gruzman"
+  },
+  {
+   "city": "Rechovot",
+   "husband": "Nehemiya Kaploun",
+   "wife": "Shifra Kaploun",
+   "nee": "Chaikin",
+   "neeHe": "חייקין",
+   "source": "Chabadpedia, \"נחמיה קפלון\" (copy of 24 Dec 2026): his wife, daughter of Reb Chaim Chaikin"
+  },
+  {
+   "city": "Jerusalem",
+   "husband": "Yosef Yitzchok Slonim",
+   "wife": "Zahava Slonim",
+   "nee": "Yeruslavski",
+   "neeHe": "ירוסלבסקי",
+   "source": "Chabadpedia, \"יוסף יצחק סלונים\" (copy of 24 Dec 2026): his wife, daughter of Rabbi Yitzchak Yehuda Yeruslavski"
+  },
+  {
+   "city": "Chelyabinsk",
+   "husband": "Meir Kirsh",
+   "wife": "Devorah Leah Kirsh",
+   "nee": "Borenstein",
+   "neeHe": "בורנשטיין",
+   "source": "Chabadpedia, \"מאיר קירש\" (copy of 24 Dec 2026): his wife, daughter of Rabbi Eliyahu Dovid Borenstein"
+  },
+  {
+   "city": "Bryansk",
+   "husband": "Menachem Mendel Zaklas",
+   "wife": "Rivka Zaklas",
+   "nee": "Golan",
+   "neeHe": "גולן",
+   "source": "Chabadpedia, \"מנחם מענדל זקלס\" (copy of 24 Dec 2026): his wife, daughter of Reb Dovid Golan"
+  },
+  {
+   "city": "Chandler",
+   "husband": "Mendy Deitsch",
+   "wife": "Shterna Deitsch",
+   "nee": "Kalmenson",
+   "neeHe": "קלמנסון",
+   "source": "Chabadpedia, \"מנחם מענדל מרדכי דייטש\" (copy of 24 Dec 2026): his wife, daughter of Rabbi Sholom Mendel Kalmenson"
+  },
+  {
+   "city": "Zaporozhye",
+   "husband": "Nachum Ehrentreu",
+   "wife": "Nechama Dina Ehrentreu",
+   "nee": "Minsky",
+   "neeHe": "מינסקי",
+   "source": "Chabadpedia, \"נחום חיים ערנטרויי\" (copy of 24 Dec 2026): his wife, daughter of Reb Yaakov Isser Minsky"
+  },
+  {
+   "city": "Nizhny Novgorod",
+   "husband": "Shimon Bergman",
+   "wife": "Yael Bergman",
+   "nee": "Karniel",
+   "neeHe": "קרניאל",
+   "source": "Chabadpedia, \"שמעון ברגמן\" (copy of 24 Dec 2026): his wife, daughter of Rabbi Amos Karniel"
+  },
+  {
+   "city": "Smolensk",
+   "husband": "Levi Yitschok Mondshine",
+   "wife": "Chana Mondshine",
+   "nee": "Itkin",
+   "neeHe": "איטקין",
+   "source": "Chabadpedia, \"לוי יצחק מונדשיין\" (copy of 24 Dec 2026): his wife, daughter of Rabbi Yosef Yitzchak Itkin"
+  },
+  {
+   "city": "Jerusalem",
+   "husband": "Levi Yitzchak Kurtz",
+   "wife": "Sara Kurtz",
+   "nee": "Weinfeld",
+   "neeHe": "ויינפלד",
+   "source": "Chabadpedia, \"לוי יצחק קורץ\" (copy of 24 Dec 2026): his wife, daughter of Reb Shmuel Yehuda Weinfeld"
+  },
+  {
+   "city": "Rechovot",
+   "husband": "Chaim Aharon",
+   "wife": "Meira Aharon",
+   "nee": "Zohar",
+   "neeHe": "זוהר",
+   "source": "Chabadpedia, \"חיים אהרון\" (copy of 24 Dec 2026): his wife, daughter of Reb Yaakov Zohar"
+  },
+  {
+   "city": "Ulm",
+   "husband": "Schneur Zalman Trebnik",
+   "wife": "Chana Trebnik",
+   "nee": "Ginsburg",
+   "neeHe": "גינזבורג",
+   "source": "Chabadpedia, \"שניאור זלמן טרבניק\" (copy of 24 Dec 2026): his wife, daughter of Rabbi Yosef Simcha Ginsburg"
+  },
+  {
+   "city": "Kfar Tavor",
+   "husband": "Shalom Dovber Freiman",
+   "wife": "Dina Freiman",
+   "nee": "Nachshon",
+   "neeHe": "נחשון",
+   "source": "Chabadpedia, \"שלום דובער פריימן\" (copy of 24 Dec 2026): his wife, daughter of Rabbi Dovid Nachshon"
+  },
+  {
+   "city": "Jerusalem",
+   "husband": "Menachem Vaisfiche",
+   "wife": "Rivka Vaisfiche",
+   "nee": "Glitsenstein",
+   "neeHe": "גליצנשטיין",
+   "source": "Chabadpedia, \"מנחם בן ציון וייספיש\" (copy of 24 Dec 2026): his wife, daughter of Rabbi Avraham Chanoch Glitsenstein"
+  },
+  {
+   "city": "Migdal ha-Emek",
+   "husband": "Akiva Goldshmid",
+   "wife": "Chaya Tzviya Goldshmid",
+   "nee": "Segal",
+   "neeHe": "סגל",
+   "source": "Chabadpedia, \"עקיבא גולדשמיד\" (copy of 24 Dec 2026): his wife, daughter of Rabbi Avraham Elazar Segal"
+  },
+  {
+   "city": "Migdal ha-Emek",
+   "husband": "Chaim Meir Goldberg",
+   "wife": "Rivka Goldberg",
+   "nee": "Vilenkin",
+   "neeHe": "וילנקין",
+   "source": "Chabadpedia, \"חיים מאיר גולדברג\" (copy of 24 Dec 2026): his wife, daughter of Rabbi Dovber Vilenkin"
+  },
+  {
+   "city": "Baltimore",
+   "husband": "Elchonon Lisbon",
+   "wife": "Tzipora Lisbon",
+   "nee": "Kastel",
+   "neeHe": "קסטל",
+   "source": "Chabadpedia, \"אלחנן ליסבון\" (copy of 24 Dec 2026): his wife, daughter of Reb Yehoshua Tanchum Kastel"
+  },
+  {
+   "city": "Kiev",
+   "husband": "Mordechai Levenharts",
+   "wife": "Devorah Leah Levenharts",
+   "nee": "Zonenfeld",
+   "neeHe": "זוננפלד",
+   "source": "Chabadpedia, \"מרדכי לבנהרץ\" (copy of 24 Dec 2026): his wife, daughter of Rabbi Shimon Zonenfeld"
+  },
+  {
+   "city": "Cupertino",
+   "husband": "Menachem Landa",
+   "wife": "Sonia Landa",
+   "nee": "Labkowski",
+   "neeHe": "לבקובסקי",
+   "source": "Chabadpedia, \"מנחם לנדא\" (copy of 24 Dec 2026): his wife, daughter of Rabbi Sholom Dovber Labkowski"
+  },
+  {
+   "city": "Brooklyn",
+   "husband": "Yekutiel Feldman",
+   "wife": "Esther Feldman",
+   "nee": "Heller",
+   "neeHe": "הלר",
+   "source": "Chabadpedia, \"יקותיאל ליפא פלדמן\" (copy of 24 Dec 2026): his wife, daughter of Rabbi Yosef Avraham Heller"
+  },
+  {
+   "city": "Staten Island",
+   "husband": "Nachman Segal",
+   "wife": "Chaya Segal",
+   "nee": "Chaikin",
+   "neeHe": "חייקין",
+   "source": "Chabadpedia, \"נחמן סגל\" (copy of 24 Dec 2026): his wife, daughter of Rabbi Sholom Dovber Chaikin"
+  },
+  {
+   "city": "Grodno",
+   "husband": "Yitzchak Kofman",
+   "wife": "Nechama Kofman",
+   "nee": "Hershkovitz",
+   "neeHe": "הרשקוביץ",
+   "source": "Chabadpedia, \"יצחק קופמן\" (copy of 24 Dec 2026): his wife, daughter of Rabbi Shaul Yosef Hershkovitz"
+  },
+  {
+   "city": "Moscow",
+   "husband": "Avrohom Presman",
+   "wife": "Rochl Lea Presman",
+   "nee": "Sirota",
+   "neeHe": "סירוטה",
+   "source": "Chabadpedia, \"אברהם פרסמן\" (copy of 24 Dec 2026): his wife, daughter of Reb Zev Sirota"
+  },
+  {
+   "city": "Nürnberg",
+   "husband": "Eliezer Chitrik",
+   "wife": "Ester Chitrik",
+   "nee": "Halperin",
+   "neeHe": "הלפרין",
+   "source": "Chabadpedia, \"חיים אליעזר חיטריק\" (copy of 24 Dec 2026): his wife, daughter of Reb Mordechai Halperin"
+  },
+  {
+   "city": "Warsaw",
+   "husband": "Nechemia Segal",
+   "wife": "Chana Segal",
+   "nee": "Feldman",
+   "neeHe": "פלדמן",
+   "source": "Chabadpedia, \"נחמיה סגל\" (copy of 24 Dec 2026): his wife, daughter of Rabbi Shlomo Chaim Feldman"
+  },
+  {
+   "city": "Kraków",
+   "husband": "Eliezer Gurary",
+   "wife": "Esther Gurary",
+   "nee": "Glitsenstein",
+   "neeHe": "גליצנשטיין",
+   "source": "Chabadpedia, \"אליעזר גוראריה\" (copy of 24 Dec 2026): his wife, daughter of Rabbi Meir Menachem Mendel Glitsenstein"
+  },
+  {
+   "city": "Tsur Yitskhak",
+   "husband": "Shmuel Glitzenstein",
+   "wife": "Chana Glitzenstein",
+   "nee": "Althaus",
+   "neeHe": "אלטהויז",
+   "source": "Chabadpedia, \"שמואל גליצנשטיין\" (copy of 24 Dec 2026): his wife, daughter of Rabbi Pinchas Althaus"
+  },
+  {
+   "city": "Migdal ha-Emek",
+   "husband": "Dov Menachem Dobruskin",
+   "wife": "Lea Shaina Dobruskin",
+   "nee": "Vilenkin",
+   "neeHe": "וילנקין",
+   "source": "Chabadpedia, \"דב מנחם דוברוסקין\" (copy of 24 Dec 2026): his wife, daughter of Reb Dovber Vilenkin"
+  },
+  {
+   "city": "Savyon",
+   "husband": "Shmuel Bistritzky",
+   "wife": "Rivka Bistritzky",
+   "nee": "Aharonov",
+   "neeHe": "אהרונוב",
+   "source": "Chabadpedia, \"שמואל ביסטריצקי\" (copy of 24 Dec 2026): his wife, daughter of Rabbi Yosef Yitzchak Aharonov"
+  },
+  {
+   "city": "Kiryat Ye'arim",
+   "husband": "Menashe Shtrenfeld",
+   "wife": "Sara Shtrenfeld",
+   "nee": "Levin",
+   "neeHe": "לוין",
+   "source": "Chabadpedia, \"מנשה שטרנפלד\" (copy of 24 Dec 2026): his wife, daughter of Rabbi Shlomo Zalman Levin"
+  },
+  {
+   "city": "Aubervilliers",
+   "husband": "Yossef Itshak Meir Teichtal",
+   "wife": "Chaya Teichtal",
+   "nee": "Belinow",
+   "neeHe": "בלינוב",
+   "source": "Chabadpedia, \"יוסף יצחק מאיר טייכטל\" (copy of 24 Dec 2026): his wife, daughter of Rabbi Mordechai Belinow"
+  },
+  {
+   "city": "Suffield",
+   "husband": "Benzion Bluming",
+   "wife": "Chana Bluming",
+   "nee": "Gurary",
+   "neeHe": "גוראריה",
+   "source": "Chabadpedia, \"בן ציון בלומינג\" (copy of 24 Dec 2026): his wife, daughter of Reb Yosef Yitzchak Gurary"
+  },
+  {
+   "city": "Vienna",
+   "husband": "Chaim Fieldsteel",
+   "wife": "Rivka Fieldsteel",
+   "nee": "Aizenman",
+   "neeHe": "אייזנמן",
+   "source": "Chabadpedia, \"חיים פילדסטיל\" (copy of 24 Dec 2026): his wife, daughter of Rabbi Doron Chaim Aizenman"
+  },
+  {
+   "city": "Toronto",
+   "husband": "Yisroel Zaltzman",
+   "wife": "Shaina Zaltzman",
+   "nee": "Dubov",
+   "neeHe": "דובוב",
+   "source": "Chabadpedia, \"ישראל אריה ליב זלצמן\" (copy of 24 Dec 2026): his wife, daughter of Rabbi Nissen Dovid Dubov"
   }
  ]
 }

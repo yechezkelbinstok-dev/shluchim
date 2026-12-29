@@ -1,0 +1,5871 @@
+{
+ "_about": "Each person's father, shown on the card after the name: \"son of\" / \"daughter of\" (Hebrew \"בן\" / \"בת\"), a link to his house where he is on the map. The owner, Dec 29: \"even if someone's father isn't necessarily on shluchus, I think you should still have people's father. And I'm sure you can easily do it from all the people you have over there.\" person: the name as listed at those centers (spouse: the husband or wife listed with them, to tell the couple apart); fatherCenter: his house, where he is on the map. Two ways: (1) Chabadpedia (copy of 24 Dec 2026): the shliach's own article, matched by his Hebrew name and by his town or his wife's name in it; his father from its infobox (אב) or \"נולד ... לרב X\", his wife's father from \"התחתן עם Y בת הרב X\", where her first name is the one on the map; English spellings are the map's own most common ones for those Hebrew names. (2) The COLlive and Anash.org L'Chaim and wedding posts behind data/maiden-names.json: the kallah or groom \"of\" a town where exactly one man of her maiden name (his last name) is on the map, a Rabbi, not himself a groom in those posts in the 17 years before; big Chabad towns (Crown Heights, Kfar Chabad, Jerusalem, Montreal, Los Angeles and so on) are left out, as the father could be anyone there. A father already in data/maiden-names.json (its father field) is shown from there; the one name that the two ways disagreed on (Mendel Goldman) is left out.",
+ "people": [
+  {
+   "person": "Chana Hertzel",
+   "spouse": "Elimelech Hertzel",
+   "centers": [
+    "118151"
+   ],
+   "father": "Reb Aharon Hazan",
+   "fatherHe": "ר' אהרן חזן",
+   "source": "Chabadpedia, \"אלימלך הרצל\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Rivka Fleishman",
+   "spouse": "Shlomo Shmuel Fleishman",
+   "centers": [
+    "119208"
+   ],
+   "father": "Reb Yona Mendelson",
+   "fatherHe": "ר' יונה מנדלסון",
+   "source": "Chabadpedia, \"שלמה שמואל פליישמן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Matya Hartman",
+   "spouse": "Yosef Hartman",
+   "centers": [
+    "119208"
+   ],
+   "father": "Rabbi Ephraim Lehrer",
+   "fatherHe": "הרב אפרים לרר",
+   "source": "Chabadpedia, \"יוסף הרטמן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Noson Wolf",
+   "centers": [
+    "119332"
+   ],
+   "father": "Rabbi Ephraim Wolf",
+   "fatherHe": "הרב אפרים וולף",
+   "source": "Chabadpedia, \"נתן וולף\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Moshe Chefer",
+   "centers": [
+    "117928"
+   ],
+   "father": "Rabbi Shmuel Chefer",
+   "fatherHe": "הרב שמואל חפר",
+   "source": "Chabadpedia, \"משה חפר\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Gilah Chefer",
+   "spouse": "Moshe Chefer",
+   "centers": [
+    "117928"
+   ],
+   "father": "Rabbi Chaim Naftalin",
+   "fatherHe": "הרב חיים נפתלין",
+   "source": "Chabadpedia, \"משה חפר\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Moshe Edreyi",
+   "centers": [
+    "117932"
+   ],
+   "father": "Rabbi Messod Edreyi",
+   "fatherHe": "הרב מסעוד אדרעי",
+   "source": "Chabadpedia, \"משה אדרעי\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Moshe Shilat",
+   "centers": [
+    "761582"
+   ],
+   "father": "Rabbi Yitzchak Shilat",
+   "fatherHe": "הרב יצחק שילת",
+   "source": "Chabadpedia, \"משה שילת\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Baruch Hadad",
+   "centers": [
+    "1036138"
+   ],
+   "father": "Rabbi Dovid Shimon Hadad",
+   "fatherHe": "הרב דוד שמעון חדד",
+   "fatherCenter": "118625",
+   "source": "Chabadpedia, \"ברוך חדד\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Chaim Moshe Mordechai Shaikevitz",
+   "centers": [
+    "6656076"
+   ],
+   "father": "Rabbi Berel Shaikevitz",
+   "fatherHe": "הרב בערל שייקביץ",
+   "source": "Chabadpedia, \"חיים משה מרדכי שייקביץ\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Shmuel Kaminezki",
+   "centers": [
+    "117953",
+    "119607"
+   ],
+   "father": "Reuven Kaminezki",
+   "fatherHe": "ראובן קמינצקי",
+   "fatherCenter": "117953",
+   "source": "Chabadpedia, \"שמואל קמינצקי\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Chana Kaminezki",
+   "spouse": "Shmuel Kaminezki",
+   "centers": [
+    "117953"
+   ],
+   "father": "Rabbi Avraham Lipsker",
+   "fatherHe": "הרב אברהם ליפסקר",
+   "source": "Chabadpedia, \"שמואל קמינצקי\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Reuven Kaminezki",
+   "centers": [
+    "117953"
+   ],
+   "father": "Reb Moshe Zalman Kaminezki",
+   "fatherHe": "ר' משה זלמן קמינצקי",
+   "source": "Chabadpedia, \"ראובן קמינצקי\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Dovid Mondshine",
+   "centers": [
+    "118220"
+   ],
+   "father": "Rabbi Yehoshua Mondshine",
+   "fatherHe": "הרב יהושע מונדשיין",
+   "source": "Chabadpedia, \"דוד מונדשיין\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Sora Chana Mondshine",
+   "spouse": "Dovid Mondshine",
+   "centers": [
+    "118220"
+   ],
+   "father": "Rabbi Sholom Dovber Chaikin",
+   "fatherHe": "הרב שלום דובער חייקין",
+   "fatherCenter": "117537",
+   "source": "Chabadpedia, \"דוד מונדשיין\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Yosef Yitzhak Marzel",
+   "centers": [
+    "429326"
+   ],
+   "father": "Gavriel Marzel",
+   "fatherHe": "גבריאל מרזל",
+   "source": "Chabadpedia, \"יוסף יצחק מרזל\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Sara Marzel",
+   "spouse": "Yosef Yitzhak Marzel",
+   "centers": [
+    "429326"
+   ],
+   "father": "Rabbi Yisroel Yosef Gruzman",
+   "fatherHe": "הרב ישראל יוסף גרוזמן",
+   "source": "Chabadpedia, \"יוסף יצחק מרזל\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Shlomo Friedman",
+   "centers": [
+    "261335"
+   ],
+   "father": "Reb Yaakov Moshe Friedman",
+   "fatherHe": "ר' יעקב משה פרידמן",
+   "source": "Chabadpedia, \"מרדכי שלמה פרידמן (קראון הייטס)\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Moshe Kotlarsky",
+   "centers": [
+    "117670",
+    "118590"
+   ],
+   "father": "Tzvi Yosef Kotlarsky",
+   "fatherHe": "צבי יוסף קוטלרסקי",
+   "source": "Chabadpedia, \"משה יהודה קוטלרסקי\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Michla Levine",
+   "spouse": "Shalom Dovber Levine",
+   "centers": [
+    "117986"
+   ],
+   "father": "Rabbi Yoel Eidelman",
+   "fatherHe": "הרב יואל איידלמן",
+   "source": "Chabadpedia, \"שלום דובער לוין\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Dovid Olidort",
+   "centers": [
+    "118192"
+   ],
+   "father": "Reb Mordechai Olidort",
+   "fatherHe": "ר' מרדכי אולידורט",
+   "source": "Chabadpedia, \"דוד משה אולידורט\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Avrohom Shemtov",
+   "centers": [
+    "117715",
+    "119793"
+   ],
+   "father": "Rabbi Ben Tzion Shemtov",
+   "fatherHe": "הרב בן ציון שם טוב",
+   "source": "Chabadpedia, \"אברהם יצחק שם טוב\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Elkanah Shmotkin",
+   "centers": [
+    "118186"
+   ],
+   "father": "Rabbi Yisroel Shmotkin",
+   "fatherHe": "הרב ישראל שמוטקין",
+   "source": "Chabadpedia, \"אלקנה שמוטקין\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Esther Tsap",
+   "spouse": "Yitzchok Tsap",
+   "centers": [
+    "118186"
+   ],
+   "father": "Rabbi Yosef Yitzchak Pevzner",
+   "fatherHe": "הרב יוסף יצחק פבזנר",
+   "source": "Chabadpedia, \"יצחק צאפ\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Chaim Shaul Brook",
+   "centers": [
+    "117980"
+   ],
+   "father": "Reb Yisroel Ben Tzion Brook",
+   "fatherHe": "ר' ישראל בן ציון ברוק",
+   "source": "Chabadpedia, \"חיים שאול ברוק\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Avraham Wolff",
+   "centers": [
+    "117885",
+    "119883",
+    "3423075"
+   ],
+   "father": "Sholom Dovber Wolff",
+   "fatherHe": "שלום דובער וולף",
+   "source": "Chabadpedia, \"אברהם וולף\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Chaya Wolff",
+   "spouse": "Avraham Wolff",
+   "centers": [
+    "3423075"
+   ],
+   "father": "Rabbi Moshe Greenberg",
+   "fatherHe": "הרב משה גרינברג",
+   "source": "Chabadpedia, \"אברהם וולף\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Binyamin Wolf",
+   "centers": [
+    "117885"
+   ],
+   "father": "Rabbi Menachem Mendel Wolf",
+   "fatherHe": "הרב מנחם מענדל וולף",
+   "fatherCenter": "1706679",
+   "source": "Chabadpedia, \"בנימין וולף\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Levi Brook",
+   "centers": [
+    "1948551"
+   ],
+   "father": "Rabbi Avraham Abba Brook",
+   "fatherHe": "הרב אברהם אבא ברוק",
+   "source": "Chabadpedia, \"לוי יצחק ברוק\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Shmuel Kaplan",
+   "centers": [
+    "117634"
+   ],
+   "father": "Rabbi Moshe Binyomin Kaplan",
+   "fatherHe": "הרב משה בנימין קפלן",
+   "source": "Chabadpedia, \"שמואל קפלן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Yosef Yitzchak Piekarski",
+   "centers": [
+    "832598"
+   ],
+   "father": "Rabbi Yechiel Michal Piekarski",
+   "fatherHe": "הרב יחיאל מיכל פיקרסקי",
+   "source": "Chabadpedia, \"יוסף יצחק פיקרסקי\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Esther Piekarski",
+   "spouse": "Yosef Yitzchak Piekarski",
+   "centers": [
+    "832598"
+   ],
+   "father": "Rabbi Tzvi Hirsh Chitrik",
+   "fatherHe": "הרב צבי הירש חיטריק",
+   "source": "Chabadpedia, \"יוסף יצחק פיקרסקי\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Zushe Abelsky",
+   "centers": [
+    "117940"
+   ],
+   "father": "Rabbi Zalman Abelsky",
+   "fatherHe": "הרב זלמן אבלסקי",
+   "fatherCenter": "118693",
+   "source": "Chabadpedia, \"ישעיה זושא אבלסקי\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Zalmen Abelsky",
+   "centers": [
+    "117940",
+    "118693",
+    "119527",
+    "119529",
+    "6769385"
+   ],
+   "father": "Rabbi Shmaryahu Abelsky",
+   "fatherHe": "הרב שמריהו אבלסקי",
+   "source": "Chabadpedia, \"זלמן טוביה אבלסקי\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Moshe Levertov",
+   "centers": [
+    "119653"
+   ],
+   "father": "Rabbi Dovber Levertov",
+   "fatherHe": "הרב דובער לברטוב",
+   "source": "Chabadpedia, \"משה לברטוב\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Yehoshua Binyomin Goldman",
+   "centers": [
+    "117760"
+   ],
+   "father": "Rabbi Moshe Pesach Goldman",
+   "fatherHe": "הרב משה פסח גולדמן",
+   "source": "Chabadpedia, \"יהושע בנימין גולדמן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Yisroel Butman",
+   "centers": [
+    "118116"
+   ],
+   "father": "Reb Sholom Dovber Butman",
+   "fatherHe": "ר' שלום דובער בוטמן",
+   "source": "Chabadpedia, \"ישראל ברוך בוטמן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Naftoly Shpringer",
+   "centers": [
+    "118116"
+   ],
+   "father": "Rabbi Yaakov Shpringer",
+   "fatherHe": "הרב יעקב שפרינגר",
+   "source": "Chabadpedia, \"נפתלי יהודה שפרינגר\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Shmuel Butman",
+   "centers": [
+    "118148"
+   ],
+   "father": "Rabbi Shneur Zalman Butman",
+   "fatherHe": "הרב שניאור זלמן בוטמן",
+   "source": "Chabadpedia, \"שמואל מנחם מענדל בוטמן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Elyashiv Kaploun",
+   "centers": [
+    "118148"
+   ],
+   "father": "Reb Uri Kaploun",
+   "fatherHe": "ר' אורי קפלון",
+   "source": "Chabadpedia, \"אלישיב קפלון\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Reuven Schneerson",
+   "centers": [
+    "118148",
+    "1990644"
+   ],
+   "father": "Reb Yisroel Yosef Schneerson",
+   "fatherHe": "ר' ישראל יוסף שניאורסון",
+   "source": "Chabadpedia, \"ראובן שניאורסון\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Rivka Leah Schneerson",
+   "spouse": "Reuven Schneerson",
+   "centers": [
+    "118148",
+    "1990644"
+   ],
+   "father": "Rabbi Tuvia Litzman",
+   "fatherHe": "הרב טוביה ליצמן",
+   "source": "Chabadpedia, \"ראובן שניאורסון\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Esther Alperowitz",
+   "spouse": "Zushe Alperowitz",
+   "centers": [
+    "119334"
+   ],
+   "father": "Reb Zev Wolf Zalmanov",
+   "fatherHe": "ר' זאב וולף זלמנוב",
+   "source": "Chabadpedia, \"משולם זושא אלפרוביץ'\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Pinchas Stazgovsky",
+   "centers": [
+    "119334"
+   ],
+   "father": "Reb Yechiel Stazgovsky",
+   "fatherHe": "ר' יחיאל סטזגובסקי",
+   "source": "Chabadpedia, \"פנחס ברוך סטזגובסקי\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Tirza Stazgovsky",
+   "spouse": "Pinchas Stazgovsky",
+   "centers": [
+    "119334"
+   ],
+   "father": "Reb Moshe Zalman Schneerson",
+   "fatherHe": "ר' משה זלמן שניאורסון",
+   "source": "Chabadpedia, \"פנחס ברוך סטזגובסקי\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Yitzchak Cohen",
+   "centers": [
+    "119334"
+   ],
+   "father": "Reb Meir Cohen",
+   "fatherHe": "ר' מאיר כהן",
+   "source": "Chabadpedia, \"יצחק כהן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Shlomo Berkowitz",
+   "centers": [
+    "118155"
+   ],
+   "father": "Reb Tzvi Yechiel Berkowitz",
+   "fatherHe": "ר' צבי יחיאל ברקוביץ",
+   "source": "Chabadpedia, \"שלמה זלמן ברקוביץ'\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Sholom Ber Hertzel",
+   "centers": [
+    "118155",
+    "3833463"
+   ],
+   "father": "Rabbi Yosef Yitzchak Hertzel",
+   "fatherHe": "הרב יוסף יצחק הרצל",
+   "source": "Chabadpedia, \"שלום דובער הרצל\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Boruch Slonim",
+   "centers": [
+    "118264"
+   ],
+   "father": "Rabbi Zev Dov Slonim",
+   "fatherHe": "הרב זאב דב סלונים",
+   "source": "Chabadpedia, \"ברוך סלונים\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Menachem Mendel Goldberg",
+   "centers": [
+    "329945"
+   ],
+   "father": "Rabbi Yitzchak Goldberg",
+   "fatherHe": "הרב יצחק גולדברג",
+   "fatherCenter": "119338",
+   "source": "Chabadpedia, \"מנחם מענדל גולדברג\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Hinda Goldberg",
+   "spouse": "Menachem Mendel Goldberg",
+   "centers": [
+    "329945"
+   ],
+   "father": "Rabbi Yekusiel Farkash",
+   "fatherHe": "הרב יקותיאל פרקש",
+   "source": "Chabadpedia, \"מנחם מענדל גולדברג\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Shmuel Engelsman",
+   "centers": [
+    "117936"
+   ],
+   "father": "Reb Mordechai Engelsman",
+   "fatherHe": "ר' מרדכי אנגלסמן",
+   "source": "Chabadpedia, \"שמואל אנגלסמן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Chana Lea Lemberg",
+   "spouse": "Ori Lemberg",
+   "centers": [
+    "5678482"
+   ],
+   "father": "Rabbi Dov Tevardovitz",
+   "fatherHe": "הרב דב טברדוביץ",
+   "source": "Chabadpedia, \"אורי למברג\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Bentzion Korf",
+   "centers": [
+    "117943",
+    "120123"
+   ],
+   "father": "Rabbi Avraham Korf",
+   "fatherHe": "הרב אברהם קארף",
+   "source": "Chabadpedia, \"בן-ציון קארף\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Berel Lazar",
+   "centers": [
+    "118751",
+    "249433",
+    "249438"
+   ],
+   "father": "Rabbi Moshe Lazar",
+   "fatherHe": "הרב משה לאזאר",
+   "fatherCenter": "117862",
+   "source": "Chabadpedia, \"בערל לאזאר\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Jacob Biderman",
+   "centers": [
+    "117785",
+    "119293",
+    "607919"
+   ],
+   "father": "Rabbi Dovid Tzvi Yisroel Biderman",
+   "fatherHe": "הרב דוד צבי ישראל בידרמן",
+   "source": "Chabadpedia, \"יעקב יצחק בידרמן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Yochanan Butman",
+   "centers": [
+    "118064",
+    "118891",
+    "119025"
+   ],
+   "father": "Rabbi Sholom Dovber Butman",
+   "fatherHe": "הרב שלום דובער בוטמן",
+   "source": "Chabadpedia, \"יוחנן בוטמן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Moshe Dov Brod",
+   "centers": [
+    "118064",
+    "extra-il-hadera-haotzar"
+   ],
+   "father": "Reb Yisroel Brod",
+   "fatherHe": "ר' ישראל ברוד",
+   "source": "Chabadpedia, \"משה דב ברוד\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Shifrah Brod",
+   "spouse": "Moshe Dov Brod",
+   "centers": [
+    "118064",
+    "extra-il-hadera-haotzar"
+   ],
+   "father": "Rabbi Yosef Levitin",
+   "fatherHe": "הרב יוסף לויטין",
+   "source": "Chabadpedia, \"משה דב ברוד\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Ben Tzion Lipsker",
+   "centers": [
+    "118136",
+    "119109"
+   ],
+   "father": "Rabbi Aryeh Zev Lipsker",
+   "fatherHe": "הרב אריה זאב ליפסקר",
+   "source": "Chabadpedia, \"בן ציון ליפסקר\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Daniel Ash",
+   "centers": [
+    "251256"
+   ],
+   "father": "Rabbi Shimon Ash",
+   "fatherHe": "הרב שמעון אש",
+   "fatherCenter": "1681679",
+   "source": "Chabadpedia, \"דניאל אש\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Uzi Kaploun",
+   "centers": [
+    "119936"
+   ],
+   "father": "Rabbi Uri Kaploun",
+   "fatherHe": "הרב אורי קפלון",
+   "source": "Chabadpedia, \"עוזיהו קפלון\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Moshe Lerman",
+   "centers": [
+    "3726951"
+   ],
+   "father": "Reb Yosef Lerman",
+   "fatherHe": "ר' יוסף לרמן",
+   "source": "Chabadpedia, \"משה לרמן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Yoseph Yitzchak Silverman",
+   "centers": [
+    "1150876",
+    "637850"
+   ],
+   "father": "Rabbi Moshe Silverman",
+   "fatherHe": "הרב משה סילברמן",
+   "source": "Chabadpedia, \"יוסף יצחק סילברמן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Mendel Kalmenson",
+   "centers": [
+    "6788425"
+   ],
+   "father": "Rabbi Yosef Yitzchak Kalmenson",
+   "fatherHe": "הרב יוסף יצחק קלמנסון",
+   "source": "Chabadpedia, \"מנחם מענדל קלמנסון\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Chana Kalmenson",
+   "spouse": "Mendel Kalmenson",
+   "centers": [
+    "6788425"
+   ],
+   "father": "Rabbi Yosef Katzman",
+   "fatherHe": "הרב יוסף כצמן",
+   "source": "Chabadpedia, \"מנחם מענדל קלמנסון\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Mendel Mintz",
+   "centers": [
+    "6518301"
+   ],
+   "father": "Reb Ephraim Shmuel Mintz",
+   "fatherHe": "ר' אפרים שמואל מינץ",
+   "fatherCenter": "246082",
+   "source": "Chabadpedia, \"מנחם מענדל מינץ\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Leibel Alevsky",
+   "centers": [
+    "117708"
+   ],
+   "father": "Reb Chaim Boruch Alevsky",
+   "fatherHe": "ר' חיים ברוך אלבסקי",
+   "source": "Chabadpedia, \"יהודה לייב אלבסקי\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Sholom Ber Chaikin",
+   "centers": [
+    "117537",
+    "117708"
+   ],
+   "father": "Rabbi Meir Chaim Chaikin",
+   "fatherHe": "הרב מאיר חיים חייקין",
+   "source": "Chabadpedia, \"שלום דובער חייקין\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Sheindl Chaikin",
+   "spouse": "Sholom Ber Chaikin",
+   "centers": [
+    "117537"
+   ],
+   "father": "Rabbi Chaim Shneur Zalman Shur",
+   "fatherHe": "הרב חיים שניאור זלמן שור",
+   "source": "Chabadpedia, \"שלום דובער חייקין\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Chaim Tzvi Groner",
+   "centers": [
+    "118439"
+   ],
+   "father": "Rabbi Yitzchak Dovid Groner",
+   "fatherHe": "הרב יצחק דוד גרונר",
+   "source": "Chabadpedia, \"חיים צבי גרונר\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Emmanuel Chaviv",
+   "centers": [
+    "4173641"
+   ],
+   "father": "Rabbi Dovid Chaviv",
+   "fatherHe": "הרב דוד חביב",
+   "source": "Chabadpedia, \"עמנואל חביב\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Shmuel Raskin",
+   "centers": [
+    "117858",
+    "118657"
+   ],
+   "father": "Yehoshua Raskin",
+   "fatherHe": "יהושע רסקין",
+   "source": "Chabadpedia, \"שמואל רסקין (בודפסט)\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Yosef Yitzchok Feldman",
+   "centers": [
+    "117858"
+   ],
+   "father": "Rabbi Avraham Feldman",
+   "fatherHe": "הרב אברהם פלדמן",
+   "source": "Chabadpedia, \"יוסף יצחק פלדמן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Chaya Mushka Feldman",
+   "spouse": "Yosef Yitzchok Feldman",
+   "centers": [
+    "117858"
+   ],
+   "father": "Rabbi Boruch Oberlander",
+   "fatherHe": "הרב ברוך אוברלנדר",
+   "fatherCenter": "117858",
+   "source": "Chabadpedia, \"יוסף יצחק פלדמן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Shmuel Wolf",
+   "centers": [
+    "118075"
+   ],
+   "father": "Rabbi Nosson Wolf",
+   "fatherHe": "הרב נתן וולף",
+   "fatherCenter": "119332",
+   "source": "Chabadpedia, \"שמואל אהרן וולף\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Moshe Shmuel Oirechman",
+   "centers": [
+    "118723"
+   ],
+   "father": "Reb Yosef Oirechman",
+   "fatherHe": "ר' יוסף אוירכמן",
+   "source": "Chabadpedia, \"משה שמואל אוירכמן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Yaakov Turnheim",
+   "centers": [
+    "118040"
+   ],
+   "father": "Reb Moshe Turnheim",
+   "fatherHe": "ר' משה טורנהיים",
+   "source": "Chabadpedia, \"יעקב טורנהיים\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Mordechai Mishulovin",
+   "centers": [
+    "326415"
+   ],
+   "father": "Rabbi Michoel Mishulovin",
+   "fatherHe": "הרב מיכאל מישולובין",
+   "source": "Chabadpedia, \"מרדכי מישולובין\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Elisheva Mishulovin",
+   "spouse": "Mordechai Mishulovin",
+   "centers": [
+    "326415"
+   ],
+   "father": "Rabbi Yehuda Leib Posner",
+   "fatherHe": "הרב יהודה לייב פוזנר",
+   "source": "Chabadpedia, \"מרדכי מישולובין\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Yisroel Gellis",
+   "centers": [
+    "118056"
+   ],
+   "father": "Rabbi Avraham Yosef Gellis",
+   "fatherHe": "הרב אברהם יוסף גליס",
+   "source": "Chabadpedia, \"ישראל גליס\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Nava Gellis",
+   "spouse": "Yisroel Gellis",
+   "centers": [
+    "118056"
+   ],
+   "father": "Rabbi Amos Karniel",
+   "fatherHe": "הרב עמוס קרניאל",
+   "source": "Chabadpedia, \"ישראל גליס\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Oriel Shachar",
+   "centers": [
+    "118056"
+   ],
+   "father": "Rabbi Elimelech Shachar",
+   "fatherHe": "הרב אלימלך שחר",
+   "fatherCenter": "118428",
+   "source": "Chabadpedia, \"אוריאל שחר\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Chana Shachar",
+   "spouse": "Oriel Shachar",
+   "centers": [
+    "118056"
+   ],
+   "father": "Rabbi Raphael Amos Karniel",
+   "fatherHe": "הרב רפאל עמוס קרניאל",
+   "source": "Chabadpedia, \"אוריאל שחר\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Menachem Mendel Gellis",
+   "centers": [
+    "118056",
+    "1850767",
+    "2017814"
+   ],
+   "father": "Rabbi Yisroel Gellis",
+   "fatherHe": "הרב ישראל גליס",
+   "fatherCenter": "118056",
+   "source": "Chabadpedia, \"מנחם מענדל גליס\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Chaya Mushka Gellis",
+   "spouse": "Menachem Mendel Gellis",
+   "centers": [
+    "1850767",
+    "2017814"
+   ],
+   "father": "Rabbi Shlomo Rivkin",
+   "fatherHe": "הרב שלמה ריבקין",
+   "source": "Chabadpedia, \"מנחם מענדל גליס\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Yerachmiel Gorelik",
+   "centers": [
+    "1018094"
+   ],
+   "father": "Mordechai Menashe Gorelik",
+   "fatherHe": "מרדכי מנשה גורליק",
+   "source": "Chabadpedia, \"ירחמיאל גורליק\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Dovid Gurary",
+   "centers": [
+    "438190"
+   ],
+   "father": "Rabbi Eliyahu Yochanan Gurary",
+   "fatherHe": "הרב אליהו יוחנן גוראריה",
+   "source": "Chabadpedia, \"דוד גוראריה\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Chanah Gurary",
+   "spouse": "Dovid Gurary",
+   "centers": [
+    "438190"
+   ],
+   "father": "Rabbi Yosef Tzvi Segal",
+   "fatherHe": "הרב יוסף צבי סגל",
+   "source": "Chabadpedia, \"דוד גוראריה\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Nissim Elmaliach",
+   "centers": [
+    "118122"
+   ],
+   "father": "Rabbi Yosef Elmaliach",
+   "fatherHe": "הרב יוסף אלמליח",
+   "source": "Chabadpedia, \"ניסים אלמליח\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Dina Simcha Elmaliach",
+   "spouse": "Nissim Elmaliach",
+   "centers": [
+    "118122"
+   ],
+   "father": "Reb Avraham Ochayon",
+   "fatherHe": "ר' אברהם אוחיון",
+   "source": "Chabadpedia, \"ניסים אלמליח\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Yechezkel Markowitz",
+   "centers": [
+    "118071"
+   ],
+   "father": "Rabbi Yitzchak Markowitz",
+   "fatherHe": "הרב יצחק מרקוביץ",
+   "source": "Chabadpedia, \"יחזקאל מרקוביץ'\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Chava Markowitz",
+   "spouse": "Yechezkel Markowitz",
+   "centers": [
+    "118071"
+   ],
+   "father": "Reb Avraham Levkivker",
+   "fatherHe": "ר' אברהם לבקיבקר",
+   "source": "Chabadpedia, \"יחזקאל מרקוביץ'\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Shimshon Halperin",
+   "centers": [
+    "118124"
+   ],
+   "father": "Rabbi Moshe Tzvi Halperin",
+   "fatherHe": "הרב משה צבי הלפרין",
+   "source": "Chabadpedia, \"שמשון הלפרין\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "David Teichtal",
+   "centers": [
+    "118124"
+   ],
+   "father": "Chaim Menachem Teichtal",
+   "fatherHe": "חיים מנחם טייכטל",
+   "source": "Chabadpedia, \"דוד טייכטל\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Leah Tiechtel",
+   "spouse": "Yehuda Tiechtel",
+   "centers": [
+    "118212"
+   ],
+   "father": "Rabbi Eliyahu Yochanan Gurary",
+   "fatherHe": "הרב אליהו יוחנן גוראריה",
+   "source": "Chabadpedia, \"יהודה טייכטל\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Dovid Gvirz",
+   "centers": [
+    "118212",
+    "318216"
+   ],
+   "father": "Rabbi Eliezer Gvirz",
+   "fatherHe": "הרב אליעזר גבירץ",
+   "source": "Chabadpedia, \"דוד גבירץ\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Zelig Ashkenazi",
+   "centers": [
+    "118302"
+   ],
+   "father": "Rabbi Mordechai Shmuel Ashkenazi",
+   "fatherHe": "הרב מרדכי שמואל אשכנזי",
+   "source": "Chabadpedia, \"עזריאל זליג אשכנזי\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Ester Fridman",
+   "spouse": "Segev Fridman",
+   "centers": [
+    "118309"
+   ],
+   "father": "Rabbi Yitzchak Kogan",
+   "fatherHe": "הרב יצחק קוגן",
+   "source": "Chabadpedia, \"יהודה שגב פרידמן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Chaim Prus",
+   "centers": [
+    "1591836"
+   ],
+   "father": "Reb Dovber Prus",
+   "fatherHe": "ר' דובער פרוס",
+   "source": "Chabadpedia, \"חיים פרוס\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Schneur Goodman",
+   "centers": [
+    "118027",
+    "118712",
+    "119011"
+   ],
+   "father": "Reb Yehoshua Nochum Goodman",
+   "fatherHe": "ר' יהושע נחום גודמן",
+   "source": "Chabadpedia, \"שניאור זלמן גודמן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Yisroel Rubin",
+   "centers": [
+    "117663",
+    "119060"
+   ],
+   "father": "Rabbi Moshe Rubin",
+   "fatherHe": "הרב משה רובין",
+   "source": "Chabadpedia, \"ישראל רובין\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Rochel Rubin",
+   "spouse": "Yisroel Rubin",
+   "centers": [
+    "117663",
+    "119060"
+   ],
+   "father": "Rabbi Yechiel Michal Piekarski",
+   "fatherHe": "הרב יחיאל מיכל פיקרסקי",
+   "source": "Chabadpedia, \"ישראל רובין\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Chana Aizenberger",
+   "spouse": "Moshe David Aizenberger",
+   "centers": [
+    "119351"
+   ],
+   "father": "Rabbi Eliyahu Stern",
+   "fatherHe": "הרב אליהו שטרן",
+   "source": "Chabadpedia, \"משה דוד אייזנברג\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Sterna Rachel Marton",
+   "spouse": "Yitzchak Chaim Marton",
+   "centers": [
+    "1461408"
+   ],
+   "father": "Reb Shlomo Yehuda Vigler",
+   "fatherHe": "ר' שלמה יהודה ויגלר",
+   "source": "Chabadpedia, \"יצחק חיים מרטון\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Shmuel Gruzman",
+   "centers": [
+    "118104",
+    "607995"
+   ],
+   "father": "Rabbi Meir Tzvi Gruzman",
+   "fatherHe": "הרב מאיר צבי גרוזמן",
+   "source": "Chabadpedia, \"שמואל גרוזמן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Menachem Mendel Wolf",
+   "centers": [
+    "118031",
+    "1706679"
+   ],
+   "father": "Rabbi Ephraim Wolf",
+   "fatherHe": "הרב אפרים וולף",
+   "source": "Chabadpedia, \"מנחם מענדל וולף\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Yaakov Moyal",
+   "centers": [
+    "5802724"
+   ],
+   "father": "Rabbi Amram Moyal",
+   "fatherHe": "הרב עמרם מויאל",
+   "source": "Chabadpedia, \"יעקב מויאל\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Yosef Shusterman",
+   "centers": [
+    "117544"
+   ],
+   "father": "Rabbi Tzvi Hirsh Shusterman",
+   "fatherHe": "הרב צבי הירש שוסטרמן",
+   "source": "Chabadpedia, \"יוסף יצחק שוסטרמן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Dovid Eliezrie",
+   "centers": [
+    "117580"
+   ],
+   "father": "Rabbi Ephraim Eliezrie",
+   "fatherHe": "הרב אפרים אליעזרי",
+   "source": "Chabadpedia, \"דוד אליעזרי\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Yonason Reinitz",
+   "centers": [
+    "117583"
+   ],
+   "father": "Rabbi Boruch Tzvi Reinitz",
+   "fatherHe": "הרב ברוך צבי רייניץ",
+   "source": "Chabadpedia, \"יהונתן דוד רייניץ\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Yisrael Deren",
+   "centers": [
+    "117584",
+    "2948789"
+   ],
+   "father": "Rabbi Yechezkel Deren",
+   "fatherHe": "הרב יחזקאל דרן",
+   "source": "Chabadpedia, \"ישראל דערען\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Berel Shemtov",
+   "centers": [
+    "117640"
+   ],
+   "father": "Reb Ben Tzion Shemtov",
+   "fatherHe": "ר' בן ציון שם טוב",
+   "source": "Chabadpedia, \"שלום דובער שם טוב\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Kasriel Shemtov",
+   "centers": [
+    "117959"
+   ],
+   "father": "Yisroel Shemtov",
+   "fatherHe": "ישראל שם טוב",
+   "source": "Chabadpedia, \"כתריאל שמטוב (ירושלים)\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Chaim Moshe Bergstein",
+   "centers": [
+    "117641"
+   ],
+   "father": "Reb Yaakov Aryeh Bergstein",
+   "fatherHe": "ר' יעקב אריה ברגשטיין",
+   "source": "Chabadpedia, \"חיים משה בערגשטיין\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Menachem Mendel Feller",
+   "centers": [
+    "118506"
+   ],
+   "father": "Rabbi Moshe Feller",
+   "fatherHe": "הרב משה פלר",
+   "source": "Chabadpedia, \"מנחם מענדל פלר\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Nechama Dina Feller",
+   "spouse": "Menachem Mendel Feller",
+   "centers": [
+    "118506"
+   ],
+   "father": "Rabbi Moshe Lazar",
+   "fatherHe": "הרב משה לאזאר",
+   "fatherCenter": "117862",
+   "source": "Chabadpedia, \"מנחם מענדל פלר\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Levi Shemtov",
+   "centers": [
+    "117966",
+    "749420"
+   ],
+   "father": "Rabbi Avraham Yitzchak Shemtov",
+   "fatherHe": "הרב אברהם יצחק שם טוב",
+   "fatherCenter": "118267",
+   "source": "Chabadpedia, \"לוי שם טוב\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Faivel Rimler",
+   "centers": [
+    "117674"
+   ],
+   "father": "Tzvi Hirsh Rimler",
+   "fatherHe": "צבי הירש רימלר",
+   "source": "Chabadpedia, \"שרגא פייוויל רימלר\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Efraim Mintz",
+   "centers": [
+    "246082"
+   ],
+   "father": "Rabbi Aizik Gershon Mintz",
+   "fatherHe": "הרב אייזיק גרשון מינץ",
+   "source": "Chabadpedia, \"אפרים שמואל מינץ\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Zalman Liberow",
+   "centers": [
+    "117679"
+   ],
+   "father": "Rabbi Chaim Shmuel Menachem Mendel Liberow",
+   "fatherHe": "הרב חיים שמואל מנחם מענדל ליברוב",
+   "source": "Chabadpedia, \"שניאור זלמן ליברוב (פלטבוש)\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Zushe Winner",
+   "centers": [
+    "117680"
+   ],
+   "father": "Reb Avraham Dov Winner",
+   "fatherHe": "ר' אברהם דב ווינר",
+   "source": "Chabadpedia, \"זושא וינר\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Eli Silberstein",
+   "centers": [
+    "117688"
+   ],
+   "father": "Reb Shmuel Meir Silberstein",
+   "fatherHe": "ר' שמואל מאיר זילברשטיין",
+   "source": "Chabadpedia, \"אליהו זילברשטיין\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Shlomo Kugel",
+   "centers": [
+    "117692"
+   ],
+   "father": "Reb Chaim Yitzchak Kugel",
+   "fatherHe": "ר' חיים יצחק קוגל",
+   "source": "Chabadpedia, \"שלמה קוגל\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Aharon Slonim",
+   "centers": [
+    "117699"
+   ],
+   "father": "Rabbi Zev Dov Slonim",
+   "fatherHe": "הרב זאב דב סלונים",
+   "source": "Chabadpedia, \"אהרן סלונים\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Rivkah Slonim",
+   "spouse": "Aharon Slonim",
+   "centers": [
+    "117699"
+   ],
+   "father": "Rabbi Menachem Nochum Sternberg",
+   "fatherHe": "הרב מנחם נחום שטרנברג",
+   "source": "Chabadpedia, \"אהרן סלונים\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Mordechai Mendelson",
+   "centers": [
+    "118668"
+   ],
+   "father": "Rabbi Shlomo Zalman Mendelson",
+   "fatherHe": "הרב שלמה זלמן מנדלסון",
+   "source": "Chabadpedia, \"מרדכי מנדלסון\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Zushe Greenberg",
+   "centers": [
+    "117710"
+   ],
+   "father": "Rabbi Moshe Greenberg",
+   "fatherHe": "הרב משה גרינברג",
+   "source": "Chabadpedia, \"זושא גרינברג\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Yehuda Weg",
+   "centers": [
+    "117712"
+   ],
+   "father": "Rabbi Shlomo Weg",
+   "fatherHe": "הרב שלמה וועג",
+   "source": "Chabadpedia, \"יהודה וועג\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Zvi Perlman",
+   "centers": [
+    "117714"
+   ],
+   "father": "Rabbi Uri Perlman",
+   "fatherHe": "הרב אורי פרלמן",
+   "source": "Chabadpedia, \"צבי פרלמן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Sara Perlman",
+   "spouse": "Zvi Perlman",
+   "centers": [
+    "117714"
+   ],
+   "father": "Rabbi Tzvi Yosef Kotlarsky",
+   "fatherHe": "הרב צבי יוסף קוטלרסקי",
+   "source": "Chabadpedia, \"צבי פרלמן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Pinchus Levitin",
+   "centers": [
+    "117714"
+   ],
+   "father": "Reb Moshe Shlomo Levitin",
+   "fatherHe": "ר' משה שלמה לויטין",
+   "source": "Chabadpedia, \"פנחס לויטין\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Sholom Ber Levitin",
+   "centers": [
+    "117737",
+    "118400"
+   ],
+   "father": "Rabbi Binyomin Levitin",
+   "fatherHe": "הרב בנימין לויטין",
+   "source": "Chabadpedia, \"שלום דובער לויטין\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Chana Levitin",
+   "spouse": "Sholom Ber Levitin",
+   "centers": [
+    "117737",
+    "118400"
+   ],
+   "father": "Rabbi Berel Weiss",
+   "fatherHe": "הרב בערל וייס",
+   "source": "Chabadpedia, \"שלום דובער לויטין\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Yona Matusof",
+   "centers": [
+    "117738"
+   ],
+   "father": "Rabbi Shlomo Matusof",
+   "fatherHe": "הרב שלמה מטוסוב",
+   "source": "Chabadpedia, \"יונה מטוסוב\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Moshe Freedman",
+   "centers": [
+    "117741"
+   ],
+   "father": "Reb Akiva Yosef Freedman",
+   "fatherHe": "ר' עקיבא יוסף פרידמן",
+   "source": "Chabadpedia, \"משה פרידמן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Sarah Freedman",
+   "spouse": "Moshe Freedman",
+   "centers": [
+    "117741"
+   ],
+   "father": "Rabbi Yehuda Leib Alevsky",
+   "fatherHe": "הרב יהודה לייב אלבסקי",
+   "fatherCenter": "117708",
+   "source": "Chabadpedia, \"משה פרידמן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Pinchus Feldman",
+   "centers": [
+    "117752"
+   ],
+   "father": "Rabbi Menachem Mendel Feldman",
+   "fatherHe": "הרב מנחם מענדל פלדמן",
+   "source": "Chabadpedia, \"פנחס פלדמן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Yehoram Ulman",
+   "centers": [
+    "117754"
+   ],
+   "father": "Reb Michoel Ulman",
+   "fatherHe": "ר' מיכאל אולמן",
+   "source": "Chabadpedia, \"יהורם אולמן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Shimon Lasker",
+   "centers": [
+    "117757"
+   ],
+   "father": "Rabbi Tzvi Moshe Lasker",
+   "fatherHe": "הרב צבי משה לסקר",
+   "source": "Chabadpedia, \"שמעון לסקר\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Yosef Schildkraut",
+   "centers": [
+    "117768"
+   ],
+   "father": "Rabbi Zev Schildkraut",
+   "fatherHe": "הרב זאב שילדקרויט",
+   "source": "Chabadpedia, \"יוסף שילדקרויט\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Yerachmiel Belinow",
+   "centers": [
+    "5478773"
+   ],
+   "father": "Rabbi Yitzchak Belinow",
+   "fatherHe": "הרב יצחק בלינוב",
+   "fatherCenter": "637844",
+   "source": "Chabadpedia, \"ירחמיאל בלינוב (ברזיל)\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Mendel Raskin",
+   "centers": [
+    "117799"
+   ],
+   "father": "Rabbi Yaakov Yosef Raskin",
+   "fatherHe": "הרב יעקב יוסף רסקין",
+   "source": "Chabadpedia, \"מנחם מענדל רסקין (כפר חב\"ד)\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Yitzchok Wineberg",
+   "centers": [
+    "117788"
+   ],
+   "father": "Rabbi Yosef Wineberg",
+   "fatherHe": "הרב יוסף ויינברג",
+   "source": "Chabadpedia, \"יצחק ויינברג\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Mordechai Wenger",
+   "centers": [
+    "117802"
+   ],
+   "father": "Rabbi Eliezer Wenger",
+   "fatherHe": "הרב אליעזר ונגר",
+   "source": "Chabadpedia, \"מרדכי ונגר\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Menashe Perman",
+   "centers": [
+    "117811"
+   ],
+   "father": "Reb Yosef Perman",
+   "fatherHe": "ר' יוסף פרמן",
+   "source": "Chabadpedia, \"מנשה פרמן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Levi Yitzchok Raskin",
+   "centers": [
+    "117824"
+   ],
+   "father": "Reb Sholom Dovber Raskin",
+   "fatherHe": "ר' שלום דובער רסקין",
+   "source": "Chabadpedia, \"לוי יצחק רסקין\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Perla Nemenov",
+   "spouse": "Yitzchok Nemenov",
+   "centers": [
+    "117831"
+   ],
+   "father": "Rabbi Avraham Feldman",
+   "fatherHe": "הרב אברהם פלדמן",
+   "source": "Chabadpedia, \"יצחק נמנוב\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Yehuda Leib Matusof",
+   "centers": [
+    "117832",
+    "118966"
+   ],
+   "father": "Rabbi Shlomo Matusof",
+   "fatherHe": "הרב שלמה מטוסוב",
+   "source": "Chabadpedia, \"יהודה לייב מטוסוב\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Yossef Yitschok Pinson",
+   "centers": [
+    "117841",
+    "118976",
+    "119284"
+   ],
+   "father": "Rabbi Nissen Pinson",
+   "fatherHe": "הרב ניסן פינסון",
+   "fatherCenter": "117877",
+   "source": "Chabadpedia, \"יוסף יצחק פינסון\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Reuven Matusof",
+   "centers": [
+    "117846"
+   ],
+   "father": "Rabbi Shlomo Matusof",
+   "fatherHe": "הרב שלמה מטוסוב",
+   "source": "Chabadpedia, \"ראובן מטוסוב\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Tzipora Matusof",
+   "spouse": "Reuven Matusof",
+   "centers": [
+    "117846"
+   ],
+   "father": "Rabbi Daniel Eliyahu Zaks",
+   "fatherHe": "הרב דניאל אליהו זקס",
+   "source": "Chabadpedia, \"ראובן מטוסוב\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Yisroel Diskin",
+   "centers": [
+    "117853"
+   ],
+   "father": "Rabbi Shimon Moshe Diskin",
+   "fatherHe": "הרב שמעון משה דיסקין",
+   "source": "Chabadpedia, \"ישראל דיסקין\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Mordechai Avtzon",
+   "centers": [
+    "117857"
+   ],
+   "father": "Rabbi Meir Avtzon",
+   "fatherHe": "הרב מאיר אבצן",
+   "source": "Chabadpedia, \"מרדכי אבצן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Moshe Shaikevitz",
+   "centers": [
+    "117860",
+    "118254"
+   ],
+   "father": "Rabbi Berel Shaikevitz",
+   "fatherHe": "הרב בערל שייקביץ",
+   "source": "Chabadpedia, \"חיים משה מרדכי שייקביץ\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Moshe Lazar",
+   "centers": [
+    "117862"
+   ],
+   "father": "Rabbi Yeshaya Lazar",
+   "fatherHe": "הרב ישעיה לאזאר",
+   "source": "Chabadpedia, \"משה לאזאר\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Levi Hezkia",
+   "centers": [
+    "117862"
+   ],
+   "father": "Rabbi Mashiach Hezkia",
+   "fatherHe": "הרב משיח חזקיה",
+   "source": "Chabadpedia, \"לוי חזקיה\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Schneur Zalman Blumenfeld",
+   "centers": [
+    "117867"
+   ],
+   "father": "Yerachmiel Blumenfeld",
+   "fatherHe": "ירחמיאל בלומנפלד",
+   "source": "Chabadpedia, \"שניאור זלמן בלומנפלד\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Yitzchok Goldstein",
+   "centers": [
+    "117874"
+   ],
+   "father": "Rabbi Yosef Goldstein",
+   "fatherHe": "הרב יוסף גולדשטיין",
+   "source": "Chabadpedia, \"יצחק גולדשטיין\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Nisson Pinson",
+   "centers": [
+    "117877"
+   ],
+   "father": "Rabbi Nochum Yitzchak Pinson",
+   "fatherHe": "הרב נחום יצחק פינסון",
+   "source": "Chabadpedia, \"ניסן פינסון\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Eliezer Shemtov",
+   "centers": [
+    "117878",
+    "extra-uruguay-punta-del-este"
+   ],
+   "father": "Rabbi Avraham Shemtov",
+   "fatherHe": "הרב אברהם שם טוב",
+   "fatherCenter": "118267",
+   "source": "Chabadpedia, \"אליעזר שם טוב\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Moshe Perman",
+   "centers": [
+    "117879"
+   ],
+   "father": "Rabbi Nachman Yosef Perman",
+   "fatherHe": "הרב נחמן יוסף פרמן",
+   "source": "Chabadpedia, \"משה פרמן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Yosef Kramer",
+   "centers": [
+    "118070"
+   ],
+   "father": "Rabbi Aryeh Leib Kramer",
+   "fatherHe": "הרב אריה לייב קרמר",
+   "fatherCenter": "118070",
+   "source": "Chabadpedia, \"יוסף קרמר\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Mordechai Glazman",
+   "centers": [
+    "117907"
+   ],
+   "father": "Reb Sholom Dov Ber Glazman",
+   "fatherHe": "ר' שלום דב בער גלזמן",
+   "source": "Chabadpedia, \"מרדכי גלזמן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Dovid Plotka",
+   "centers": [
+    "117924"
+   ],
+   "father": "Reb Shabtai Plotka",
+   "fatherHe": "ר' שבתי פלוטקה",
+   "source": "Chabadpedia, \"דוד פלוטקה\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Menachem Mendel Ashkenazi",
+   "centers": [
+    "117931",
+    "5271713"
+   ],
+   "father": "Mordechai Shmuel Ashkenazi",
+   "fatherHe": "מרדכי שמואל אשכנזי",
+   "source": "Chabadpedia, \"מנחם מענדל אשכנזי\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Rachel Ashkenazi",
+   "spouse": "Menachem Mendel Ashkenazi",
+   "centers": [
+    "117931",
+    "5271713"
+   ],
+   "father": "Reb Tzvi Rosenfeld",
+   "fatherHe": "ר' צבי רוזנפלד",
+   "source": "Chabadpedia, \"מנחם מענדל אשכנזי\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Menachem Michaleshvili",
+   "centers": [
+    "117934"
+   ],
+   "father": "Reb Shlomo Michaleshvili",
+   "fatherHe": "ר' שלמה מיכאלשווילי",
+   "source": "Chabadpedia, \"מנחם מיכאלשוילי\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Rochel Michaleshvili",
+   "spouse": "Menachem Michaleshvili",
+   "centers": [
+    "117934"
+   ],
+   "father": "Reb Moshe Mizrahi",
+   "fatherHe": "ר' משה מזרחי",
+   "source": "Chabadpedia, \"מנחם מיכאלשוילי\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Menashe Hadad",
+   "centers": [
+    "117958"
+   ],
+   "father": "Reb Raphael Hadad",
+   "fatherHe": "ר' רפאל חדד",
+   "source": "Chabadpedia, \"מנשה חדד\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Menachem Perlstein",
+   "centers": [
+    "117958"
+   ],
+   "father": "Rabbi Eliezer Perlstein",
+   "fatherHe": "הרב אליעזר פרלשטיין",
+   "source": "Chabadpedia, \"מנחם מאניש פרלשטיין\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Yosef Chaim Kantor",
+   "centers": [
+    "117964",
+    "120258"
+   ],
+   "father": "Reb Yitzchak Kantor",
+   "fatherHe": "ר' יצחק קנטור",
+   "source": "Chabadpedia, \"יוסף חיים קנטור\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Levi Klein",
+   "centers": [
+    "117977"
+   ],
+   "father": "Rabbi Binyomin Klein",
+   "fatherHe": "הרב בנימין קליין",
+   "source": "Chabadpedia, \"לוי יצחק קליין\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Rivka Klein",
+   "spouse": "Levi Klein",
+   "centers": [
+    "117977"
+   ],
+   "father": "Rabbi Yaakov Goldberg",
+   "fatherHe": "הרב יעקב גולדברג",
+   "source": "Chabadpedia, \"לוי יצחק קליין\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Moshe Chaim Levin",
+   "centers": [
+    "117983"
+   ],
+   "father": "Rabbi Yekusiel Zalman Levin",
+   "fatherHe": "הרב יקותיאל זלמן לוין",
+   "source": "Chabadpedia, \"משה חיים לוין\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "David Mimoun",
+   "centers": [
+    "117990"
+   ],
+   "father": "Reb Tzion Mimoun",
+   "fatherHe": "ר' ציון מימון",
+   "source": "Chabadpedia, \"דוד מימון\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Sholom Gotlieb",
+   "centers": [
+    "117994",
+    "119612"
+   ],
+   "father": "Rabbi Naftali Tzvi Gotlieb",
+   "fatherHe": "הרב נפתלי צבי גוטליב",
+   "source": "Chabadpedia, \"שלום דובער גוטליב\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Mordechai Shain",
+   "centers": [
+    "117998"
+   ],
+   "father": "Rabbi Eliyahu Shain",
+   "fatherHe": "הרב אליהו שיין",
+   "source": "Chabadpedia, \"מרדכי שיין\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Abba Refson",
+   "centers": [
+    "118002"
+   ],
+   "father": "Yehuda Yaakov Refson",
+   "fatherHe": "יהודה יעקב רפסון",
+   "fatherCenter": "118949",
+   "source": "Chabadpedia, \"אבא רפסון\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Shneor Zalman Guri",
+   "centers": [
+    "118015"
+   ],
+   "father": "Rabbi Zecharya Guri",
+   "fatherHe": "הרב זכריה גורי",
+   "source": "Chabadpedia, \"שניאור זלמן גורי\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Menachem Noyman",
+   "centers": [
+    "118016"
+   ],
+   "father": "Reb Yisroel Eliyahu Noyman",
+   "fatherHe": "ר' ישראל אליהו נוימן",
+   "source": "Chabadpedia, \"מנחם נוימן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Yisroel Hershkovitz",
+   "centers": [
+    "118018"
+   ],
+   "father": "Rabbi Avraham Yaakov Hershkovitz",
+   "fatherHe": "הרב אברהם יעקב הרשקוביץ",
+   "source": "Chabadpedia, \"ישראל הרשקוביץ\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Sara Hershkovitz",
+   "spouse": "Yisroel Hershkovitz",
+   "centers": [
+    "118018"
+   ],
+   "father": "Rabbi Avraham Dunin",
+   "fatherHe": "הרב אברהם דונין",
+   "fatherCenter": "118108",
+   "source": "Chabadpedia, \"ישראל הרשקוביץ\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Menachem Segal",
+   "centers": [
+    "118018"
+   ],
+   "father": "Rabbi Binyomin Zev Segal",
+   "fatherHe": "הרב בנימין זאב סגל",
+   "source": "Chabadpedia, \"מנחם סגל\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Sholom Dovber Hendel",
+   "centers": [
+    "118019"
+   ],
+   "father": "Rabbi Shneur Zalman Eliyahu Hendel",
+   "fatherHe": "הרב שניאור זלמן אליהו הנדל",
+   "source": "Chabadpedia, \"שלום דובער הנדל\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Dobrushe Hendel",
+   "spouse": "Sholom Dovber Hendel",
+   "centers": [
+    "118019"
+   ],
+   "father": "Rabbi Yosef Yitzchak Liberow",
+   "fatherHe": "הרב יוסף יצחק ליברוב",
+   "source": "Chabadpedia, \"שלום דובער הנדל\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Moshiach Friedman",
+   "centers": [
+    "118019"
+   ],
+   "father": "Rabbi Menachem Mendel Friedman",
+   "fatherHe": "הרב מנחם מענדל פרידמן",
+   "source": "Chabadpedia, \"משיח פרידמן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Yechiel Pelman",
+   "centers": [
+    "118019"
+   ],
+   "father": "Reb Moshe Pelman",
+   "fatherHe": "ר' משה פלמן",
+   "source": "Chabadpedia, \"יחיאל פלמן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Eliezer Szmulewicz",
+   "centers": [
+    "118020"
+   ],
+   "father": "Rabbi Kalman Szmulewicz",
+   "fatherHe": "הרב קלמן שמולביץ",
+   "source": "Chabadpedia, \"אליעזר שמולביץ\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Sholom Magidman",
+   "centers": [
+    "118027"
+   ],
+   "father": "Reb Aryeh Leib Magidman",
+   "fatherHe": "ר' אריה לייב מגידמן",
+   "source": "Chabadpedia, \"שלום אברהם מגידמן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Shneur Zalman Moshkovts",
+   "centers": [
+    "118029"
+   ],
+   "father": "Rabbi Menachem Amos Moshkovts",
+   "fatherHe": "הרב מנחם עמוס מושקוביץ",
+   "source": "Chabadpedia, \"שניאור זלמן מושקוביץ\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Dvora Lea Moshkovts",
+   "spouse": "Shneur Zalman Moshkovts",
+   "centers": [
+    "118029"
+   ],
+   "father": "Rabbi Sholom Dovber Cohen",
+   "fatherHe": "הרב שלום דובער כהן",
+   "source": "Chabadpedia, \"שניאור זלמן מושקוביץ\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Moshe Peles",
+   "centers": [
+    "118031"
+   ],
+   "father": "Rabbi Tuvia Peles",
+   "fatherHe": "הרב טוביה פלס",
+   "source": "Chabadpedia, \"משה פלס\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Bracha Peles",
+   "spouse": "Moshe Peles",
+   "centers": [
+    "118031"
+   ],
+   "father": "Rabbi Shmuel Yechezkel Cohen",
+   "fatherHe": "הרב שמואל יחזקאל כהן",
+   "source": "Chabadpedia, \"משה פלס\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Refael Cheruti",
+   "centers": [
+    "118031",
+    "118032"
+   ],
+   "father": "Rabbi Avraham Shmuel Cheruti",
+   "fatherHe": "הרב אברהם שמואל חרותי",
+   "source": "Chabadpedia, \"רפאל חרותי\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Miriam Cheruti",
+   "spouse": "Refael Cheruti",
+   "centers": [
+    "118031",
+    "118032"
+   ],
+   "father": "Reb Avraham Scheiner",
+   "fatherHe": "ר' אברהם שיינר",
+   "source": "Chabadpedia, \"רפאל חרותי\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Levi Peles",
+   "centers": [
+    "118031"
+   ],
+   "father": "Rabbi Tuvia Peles",
+   "fatherHe": "הרב טוביה פלס",
+   "source": "Chabadpedia, \"לוי פלס\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Shmuel Bekerman",
+   "centers": [
+    "118034"
+   ],
+   "father": "Rabbi Yisroel Shimon Bekerman",
+   "fatherHe": "הרב ישראל שמעון בקרמן",
+   "source": "Chabadpedia, \"שמואל בקרמן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Yaakov Schemulevitz",
+   "centers": [
+    "118038"
+   ],
+   "father": "Kalman Schemulevitz",
+   "fatherHe": "קלמן שמולביץ",
+   "source": "Chabadpedia, \"יעקב אריה שמולביץ\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Eliezer Weiner",
+   "centers": [
+    "118039"
+   ],
+   "father": "Rabbi Avraham Zalman Weiner",
+   "fatherHe": "הרב אברהם זלמן ויינר",
+   "source": "Chabadpedia, \"אליעזר ויינר\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Chana Weiner",
+   "spouse": "Eliezer Weiner",
+   "centers": [
+    "118039"
+   ],
+   "father": "Reb Shmuel Greenberg",
+   "fatherHe": "ר' שמואל גרינברג",
+   "source": "Chabadpedia, \"אליעזר ויינר\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Moshe Rivkin",
+   "centers": [
+    "118039"
+   ],
+   "father": "Reb Yerachmiel Rivkin",
+   "fatherHe": "ר' ירחמיאל ריבקין",
+   "source": "Chabadpedia, \"משה ריבקין\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Chana Rivkin",
+   "spouse": "Moshe Rivkin",
+   "centers": [
+    "118039"
+   ],
+   "father": "Rabbi Nochum Kaplan",
+   "fatherHe": "הרב נחום קפלן",
+   "source": "Chabadpedia, \"משה ריבקין\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Yisroel Beiser",
+   "centers": [
+    "118039",
+    "5071180"
+   ],
+   "father": "Rabbi Yoel Yosef Beiser",
+   "fatherHe": "הרב יואל יוסף בייזר",
+   "source": "Chabadpedia, \"ישראל בייזר\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Yaacov Yehuda Schwartz",
+   "centers": [
+    "118039",
+    "3925919"
+   ],
+   "father": "Rabbi Simcha Gershon Schwartz",
+   "fatherHe": "הרב שמחה גרשון שוורץ",
+   "source": "Chabadpedia, \"יעקב יהודה שוורץ\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Shraga Nathan Dahan",
+   "centers": [
+    "118039"
+   ],
+   "father": "Dovid Dahan",
+   "fatherHe": "דוד דהן",
+   "source": "Chabadpedia, \"שרגא דהן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Yosef Zvi Filmer",
+   "centers": [
+    "118041"
+   ],
+   "father": "Reb Shmuel Filmer",
+   "fatherHe": "ר' שמואל פילמר",
+   "source": "Chabadpedia, \"יוסף צבי פילמר\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Chananya Kurkus",
+   "centers": [
+    "118043",
+    "119020"
+   ],
+   "father": "Reb Sholom Kurkus",
+   "fatherHe": "ר' שלום קורקוס",
+   "source": "Chabadpedia, \"חנניה קורקוס\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Binyomin Karniel",
+   "centers": [
+    "118051"
+   ],
+   "father": "Rabbi Raphael Amos Karniel",
+   "fatherHe": "הרב רפאל עמוס קרניאל",
+   "source": "Chabadpedia, \"בנימין קרניאל\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Gershon Shnur",
+   "centers": [
+    "118054"
+   ],
+   "father": "Rabbi Shmuel Shnur",
+   "fatherHe": "הרב שמואל שנור",
+   "source": "Chabadpedia, \"גרשון שנור\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Shterna Sarah Shnur",
+   "spouse": "Gershon Shnur",
+   "centers": [
+    "118054"
+   ],
+   "father": "Rabbi Meir Freiman",
+   "fatherHe": "הרב מאיר פריימן",
+   "source": "Chabadpedia, \"גרשון שנור\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Shimshon Tal",
+   "centers": [
+    "118058"
+   ],
+   "father": "Rabbi Binyomin Tal",
+   "fatherHe": "הרב בנימין טל",
+   "source": "Chabadpedia, \"שמשון טל\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Yaakov Naki",
+   "centers": [
+    "118061"
+   ],
+   "father": "Reb Geula Naki",
+   "fatherHe": "ר' גאולה נקי",
+   "source": "Chabadpedia, \"יוסף יעקב נקי\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Shraga Freedman",
+   "centers": [
+    "118063"
+   ],
+   "father": "Menachem Mendel Freedman",
+   "fatherHe": "מנחם מענדל פרידמן",
+   "source": "Chabadpedia, \"שרגא פייבל פרידמן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Chaya Mushka Freedman",
+   "spouse": "Shraga Freedman",
+   "centers": [
+    "118063"
+   ],
+   "father": "Rabbi Yosef Yitzchak Freiman",
+   "fatherHe": "הרב יוסף יצחק פריימן",
+   "source": "Chabadpedia, \"שרגא פייבל פרידמן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Yisrael Shachar",
+   "centers": [
+    "118063"
+   ],
+   "father": "Rabbi Elimelech Shachar",
+   "fatherHe": "הרב אלימלך שחר",
+   "fatherCenter": "118428",
+   "source": "Chabadpedia, \"ישראל שחר\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Tzvi Hirsh Zalmanov",
+   "centers": [
+    "118070"
+   ],
+   "father": "Rabbi Yosef Yitzchak Zalmanov",
+   "fatherHe": "הרב יוסף יצחק זלמנוב",
+   "source": "Chabadpedia, \"צבי הירש זלמנוב\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Sara Rivka Zalmanov",
+   "spouse": "Tzvi Hirsh Zalmanov",
+   "centers": [
+    "118070"
+   ],
+   "father": "Rabbi Yosef Kramer",
+   "fatherHe": "הרב יוסף קרמר",
+   "fatherCenter": "118070",
+   "source": "Chabadpedia, \"צבי הירש זלמנוב\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Baruch Levanoni",
+   "centers": [
+    "118070"
+   ],
+   "father": "Rabbi Meir Yaakov Levanoni",
+   "fatherHe": "הרב מאיר יעקב לבנוני",
+   "source": "Chabadpedia, \"ברוך לבנוני\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Brayndl Levanoni",
+   "spouse": "Baruch Levanoni",
+   "centers": [
+    "118070"
+   ],
+   "father": "Rabbi Tuvia Zilbershtrom",
+   "fatherHe": "הרב טוביה זילברשטרום",
+   "source": "Chabadpedia, \"ברוך לבנוני\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Arye Leib Kramer",
+   "centers": [
+    "118070"
+   ],
+   "father": "Reb Yitzchak Michal Kramer",
+   "fatherHe": "ר' יצחק מיכל קרמר",
+   "source": "Chabadpedia, \"אריה לייב קרמר\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Sholom Dovber Lasker",
+   "centers": [
+    "118073"
+   ],
+   "father": "Rabbi Avraham Yitzchak Lasker",
+   "fatherHe": "הרב אברהם יצחק לסקר",
+   "source": "Chabadpedia, \"שלום דובער לסקר\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Aryeh Farkash",
+   "centers": [
+    "118074"
+   ],
+   "father": "Reb Chaim Farkash",
+   "fatherHe": "ר' חיים פרקש",
+   "source": "Chabadpedia, \"אריה פרקש\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Shimon Vainer",
+   "centers": [
+    "118075"
+   ],
+   "father": "Rabbi Nosson Shmuel Vainer",
+   "fatherHe": "הרב נתן שמואל ויינר",
+   "source": "Chabadpedia, \"שמעון ויינר\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Yaakov Reitzes",
+   "centers": [
+    "118076"
+   ],
+   "father": "Rabbi Elchonon Yehuda Leib Reitzes",
+   "fatherHe": "הרב אלחנן יהודה לייב רייצס",
+   "source": "Chabadpedia, \"יעקב רייצס\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Bracha Reitzes",
+   "spouse": "Yaakov Reitzes",
+   "centers": [
+    "118076"
+   ],
+   "father": "Rabbi Uri Ben Shahar",
+   "fatherHe": "הרב אורי בן שחר",
+   "source": "Chabadpedia, \"יעקב רייצס\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Noam Dekel",
+   "centers": [
+    "118077"
+   ],
+   "father": "Reb Yaakov Dekel",
+   "fatherHe": "ר' יעקב דקל",
+   "source": "Chabadpedia, \"נועם דקל\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Yitzchok Chaviv",
+   "centers": [
+    "118079"
+   ],
+   "father": "Rabbi Dovid Chaviv",
+   "fatherHe": "הרב דוד חביב",
+   "source": "Chabadpedia, \"יצחק חביב\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Yisroel Lipsker",
+   "centers": [
+    "118090"
+   ],
+   "father": "Reb Aryeh Zev Lipsker",
+   "fatherHe": "ר' אריה זאב ליפסקר",
+   "source": "Chabadpedia, \"ישראל רפאל ליפסקר\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Aryeh Weg",
+   "centers": [
+    "118092"
+   ],
+   "father": "Reb Shmuel Weg",
+   "fatherHe": "ר' שמואל וועג",
+   "source": "Chabadpedia, \"אריה זבולון וועג\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Eliezer Gvirtz",
+   "centers": [
+    "118093"
+   ],
+   "father": "Reb Menashe Gvirtz",
+   "fatherHe": "ר' מנשה גבירץ",
+   "source": "Chabadpedia, \"אליעזר גבירץ\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Levi Yitzchak Salomon",
+   "centers": [
+    "118096"
+   ],
+   "father": "Reb Yosef Salomon",
+   "fatherHe": "ר' יוסף סלומון",
+   "source": "Chabadpedia, \"חיים לוי יצחק סלומון\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Yosef Yitzchok Lipkin",
+   "centers": [
+    "118097"
+   ],
+   "father": "Rabbi Yaakov Moshe Lipkin",
+   "fatherHe": "הרב יעקב משה ליפקין",
+   "source": "Chabadpedia, \"יוסף יצחק ליפקין\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Moshe Chazan",
+   "centers": [
+    "118097"
+   ],
+   "father": "Rabbi Chaim Meir Chazan",
+   "fatherHe": "הרב חיים מאיר חזן",
+   "source": "Chabadpedia, \"משה חזן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Nechama Chazan",
+   "spouse": "Moshe Chazan",
+   "centers": [
+    "118097"
+   ],
+   "father": "Rabbi Yaakov Halperin",
+   "fatherHe": "הרב יעקב הלפרין",
+   "source": "Chabadpedia, \"משה חזן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Avrohom Yitzchak Rabinowitz",
+   "centers": [
+    "118103"
+   ],
+   "father": "Rabbi Hillel Rabinowitz",
+   "fatherHe": "הרב הלל רבינוביץ",
+   "source": "Chabadpedia, \"אברהם יצחק רבינוביץ\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Moshe Gruzman",
+   "centers": [
+    "118156"
+   ],
+   "father": "Rabbi Meir Gruzman",
+   "fatherHe": "הרב מאיר גרוזמן",
+   "source": "Chabadpedia, \"משה גרוזמן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Devira Gruzman",
+   "spouse": "Moshe Gruzman",
+   "centers": [
+    "118156"
+   ],
+   "father": "Rabbi Uri Kaploun",
+   "fatherHe": "הרב אורי קפלון",
+   "source": "Chabadpedia, \"משה גרוזמן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Aryeh Greenberg",
+   "centers": [
+    "118106"
+   ],
+   "father": "Rabbi Shmuel Greenberg",
+   "fatherHe": "הרב שמואל גרינברג",
+   "source": "Chabadpedia, \"אריה צבי גרינברג\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Avraham Dunin",
+   "centers": [
+    "118108"
+   ],
+   "father": "Tanchum Dunin",
+   "fatherHe": "תנחום דונין",
+   "source": "Chabadpedia, \"אברהם דונין\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Yosef Yitzchak Noiman",
+   "centers": [
+    "118110"
+   ],
+   "father": "Reb Shimon Noiman",
+   "fatherHe": "ר' שמעון נוימן",
+   "source": "Chabadpedia, \"יוסף יצחק נוימן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Yael Shoshana Noiman",
+   "spouse": "Yosef Yitzchak Noiman",
+   "centers": [
+    "118110"
+   ],
+   "father": "Reb Mordechai Lemberg",
+   "fatherHe": "ר' מרדכי למברג",
+   "source": "Chabadpedia, \"יוסף יצחק נוימן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Yigal Kirshnzaft",
+   "centers": [
+    "118117"
+   ],
+   "father": "Reb Boruch Kirshnzaft",
+   "fatherHe": "ר' ברוך קירשנזפט",
+   "source": "Chabadpedia, \"יגאל קירשנזפט\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Shmuel Eliezer Cohen",
+   "centers": [
+    "118117"
+   ],
+   "father": "Rabbi Sholom Ber Cohen",
+   "fatherHe": "הרב שלום בער כהן",
+   "source": "Chabadpedia, \"שמואל אליעזר כהן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Devora Har-Shefer",
+   "spouse": "Sagee Har-Shefer",
+   "centers": [
+    "118123"
+   ],
+   "father": "Rabbi Tzvi Rotenberg",
+   "fatherHe": "הרב צבי רוטנברג",
+   "source": "Chabadpedia, \"שגיא הר שפר\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Yashar Edrei",
+   "centers": [
+    "118126"
+   ],
+   "father": "Rabbi Messod Edrei",
+   "fatherHe": "הרב מסעוד אדרעי",
+   "source": "Chabadpedia, \"ישר אדרעי\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Nechamah Dina Manor",
+   "spouse": "Gil Manor",
+   "centers": [
+    "118126"
+   ],
+   "father": "Rabbi Yashar Edrey",
+   "fatherHe": "הרב ישר אדרעי",
+   "fatherCenter": "118126",
+   "source": "Chabadpedia, \"גיל מנור\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Menachem Tal",
+   "centers": [
+    "118132"
+   ],
+   "father": "Rabbi Binyomin Tal",
+   "fatherHe": "הרב בנימין טל",
+   "source": "Chabadpedia, \"מנחם טל\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Miriam Tal",
+   "spouse": "Menachem Tal",
+   "centers": [
+    "118132"
+   ],
+   "father": "Rabbi Chone Chaim Kahana",
+   "fatherHe": "הרב חונה חיים כהנא",
+   "source": "Chabadpedia, \"מנחם טל\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Natan Oirechman",
+   "centers": [
+    "118133",
+    "7322790"
+   ],
+   "father": "Reb Yosef Oirechman",
+   "fatherHe": "ר' יוסף אוירכמן",
+   "source": "Chabadpedia, \"נתן יצחק אוירכמן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Yosef Makmel",
+   "centers": [
+    "118133"
+   ],
+   "father": "Rabbi Moshe Makmel",
+   "fatherHe": "הרב משה מקמל",
+   "source": "Chabadpedia, \"יוסף מקמל\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Yosef Kurant",
+   "centers": [
+    "118139"
+   ],
+   "father": "Rabbi Yehuda Aryeh Kurant",
+   "fatherHe": "הרב יהודה אריה קורנט",
+   "source": "Chabadpedia, \"יוסף קורנט\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Lea Kurant",
+   "spouse": "Yosef Kurant",
+   "centers": [
+    "118139"
+   ],
+   "father": "Rabbi Tzvi Meshi Zahav",
+   "fatherHe": "הרב צבי משי זהב",
+   "source": "Chabadpedia, \"יוסף קורנט\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Chaim Shlomo Diskin",
+   "centers": [
+    "118147"
+   ],
+   "father": "Rabbi Shimon Moshe Diskin",
+   "fatherHe": "הרב שמעון משה דיסקין",
+   "source": "Chabadpedia, \"חיים שלמה דיסקין\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Yitzchok Gruzman",
+   "centers": [
+    "118156"
+   ],
+   "father": "Rabbi Meir Tzvi Gruzman",
+   "fatherHe": "הרב מאיר צבי גרוזמן",
+   "source": "Chabadpedia, \"יצחק גרוזמן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Eliyahu Segal",
+   "centers": [
+    "118156"
+   ],
+   "father": "Rabbi Binyomin Zev Segal",
+   "fatherHe": "הרב בנימין זאב סגל",
+   "source": "Chabadpedia, \"אליהו סגל\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Chana Segal",
+   "spouse": "Eliyahu Segal",
+   "centers": [
+    "118156"
+   ],
+   "father": "Rabbi Shneur Zalman Eliyahu Hendel",
+   "fatherHe": "הרב שניאור זלמן אליהו הנדל",
+   "source": "Chabadpedia, \"אליהו סגל\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Chana Ashkenazi",
+   "spouse": "Shneor Ashkenazi",
+   "centers": [
+    "118156"
+   ],
+   "father": "Rabbi Mordechai Tzvi Dubrawsky",
+   "fatherHe": "הרב מרדכי צבי דוברבסקי",
+   "source": "Chabadpedia, \"שניאור אשכנזי\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Levi Feldman",
+   "centers": [
+    "118156"
+   ],
+   "father": "Rabbi Avraham Feldman",
+   "fatherHe": "הרב אברהם פלדמן",
+   "source": "Chabadpedia, \"לוי פלדמן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Chaim Moshe Alperovitz",
+   "centers": [
+    "118156"
+   ],
+   "father": "Reb Ozer Alperovitz",
+   "fatherHe": "ר' עוזר אלפרוביץ",
+   "source": "Chabadpedia, \"חיים משה אלפרוביץ'\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Michael Reinitz",
+   "centers": [
+    "118158"
+   ],
+   "father": "Rabbi Menachem Yaakov Reinitz",
+   "fatherHe": "הרב מנחם יעקב רייניץ",
+   "source": "Chabadpedia, \"מיכאל יהודה רייניץ\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Devorah Leah Reinitz",
+   "spouse": "Michael Reinitz",
+   "centers": [
+    "118158"
+   ],
+   "father": "Rabbi Yerachmiel Abba Yeres",
+   "fatherHe": "הרב ירחמיאל אבא ירס",
+   "source": "Chabadpedia, \"מיכאל יהודה רייניץ\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Pinchas Kadish",
+   "centers": [
+    "118158"
+   ],
+   "father": "Reb Yitzchak Yaakov Kadish",
+   "fatherHe": "ר' יצחק יעקב קדיש",
+   "source": "Chabadpedia, \"פנחס קדיש\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Tzipora Kadish",
+   "spouse": "Pinchas Kadish",
+   "centers": [
+    "118158"
+   ],
+   "father": "Reb Yitzchak Yankowitz",
+   "fatherHe": "ר' יצחק ינקוביץ",
+   "source": "Chabadpedia, \"פנחס קדיש\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Yitzchak Nov",
+   "centers": [
+    "118158",
+    "extra-il-rechovot-givati"
+   ],
+   "father": "Reb Zalman Nov",
+   "fatherHe": "ר' זלמן נוב",
+   "source": "Chabadpedia, \"יצחק אלכסנדר נוב\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Menucha Rochel Nov",
+   "spouse": "Yitzchak Nov",
+   "centers": [
+    "118158",
+    "extra-il-rechovot-givati"
+   ],
+   "father": "Rabbi Dov Gruzman",
+   "fatherHe": "הרב דב גרוזמן",
+   "fatherCenter": "3560113",
+   "source": "Chabadpedia, \"יצחק אלכסנדר נוב\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Nehemiya Kaploun",
+   "centers": [
+    "118158"
+   ],
+   "father": "Reb Uri Kaploun",
+   "fatherHe": "ר' אורי קפלון",
+   "source": "Chabadpedia, \"נחמיה קפלון\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Shifra Kaploun",
+   "spouse": "Nehemiya Kaploun",
+   "centers": [
+    "118158"
+   ],
+   "father": "Reb Chaim Chaikin",
+   "fatherHe": "ר' חיים חייקין",
+   "source": "Chabadpedia, \"נחמיה קפלון\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Yosef Yitzchok Slonim",
+   "centers": [
+    "118160"
+   ],
+   "father": "Rabbi Zev Dov Slonim",
+   "fatherHe": "הרב זאב דב סלונים",
+   "source": "Chabadpedia, \"יוסף יצחק סלונים\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Zahava Slonim",
+   "spouse": "Yosef Yitzchok Slonim",
+   "centers": [
+    "118160"
+   ],
+   "father": "Rabbi Yitzchak Yehuda Yeruslavski",
+   "fatherHe": "הרב יצחק יהודה ירוסלבסקי",
+   "source": "Chabadpedia, \"יוסף יצחק סלונים\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Omer Halevi",
+   "centers": [
+    "118161"
+   ],
+   "father": "Rabbi Chagai Halevi",
+   "fatherHe": "הרב חגי הלוי",
+   "source": "Chabadpedia, \"עומר הלוי\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Yehuda Butman",
+   "centers": [
+    "118164"
+   ],
+   "father": "Rabbi Sholom Dovber Butman",
+   "fatherHe": "הרב שלום דובער בוטמן",
+   "source": "Chabadpedia, \"יהודה בוטמן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Dovid Kurts",
+   "centers": [
+    "118164"
+   ],
+   "father": "Rabbi Shmuel Kurts",
+   "fatherHe": "הרב שמואל קורץ",
+   "source": "Chabadpedia, \"דוד קורץ\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Moshe Zeev Pizam",
+   "centers": [
+    "118167"
+   ],
+   "father": "Rabbi Yigal Pizam",
+   "fatherHe": "הרב יגאל פיזם",
+   "source": "Chabadpedia, \"משה זאב פיזם\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Chananel Pizem",
+   "centers": [
+    "118167"
+   ],
+   "father": "Rabbi Yigal Pizem",
+   "fatherHe": "הרב יגאל פיזם",
+   "source": "Chabadpedia, \"חננאל יהושע פיזם\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Tzivia Pizem",
+   "spouse": "Chananel Pizem",
+   "centers": [
+    "118167"
+   ],
+   "father": "Rabbi Yosef Brook",
+   "fatherHe": "הרב יוסף ברוק",
+   "source": "Chabadpedia, \"חננאל יהושע פיזם\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Asher Pizem",
+   "centers": [
+    "118167"
+   ],
+   "father": "Rabbi Moshe Zev Pizem",
+   "fatherHe": "הרב משה זאב פיזם",
+   "fatherCenter": "118167",
+   "source": "Chabadpedia, \"אשר פיזם\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Mordechai Farkash",
+   "centers": [
+    "118195"
+   ],
+   "father": "Rabbi Yekusiel Farkash",
+   "fatherHe": "הרב יקותיאל פרקש",
+   "source": "Chabadpedia, \"מרדכי פרקש\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Rochel Farkash",
+   "spouse": "Mordechai Farkash",
+   "centers": [
+    "118195"
+   ],
+   "father": "Rabbi Sholom Dovber Levitin",
+   "fatherHe": "הרב שלום דובער לויטין",
+   "fatherCenter": "117737",
+   "source": "Chabadpedia, \"מרדכי פרקש\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Ramy Banin",
+   "centers": [
+    "118209",
+    "119525"
+   ],
+   "father": "Reb Tzion Banin",
+   "fatherHe": "ר' ציון בנין",
+   "source": "Chabadpedia, \"רחמים בנין\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Nachum Presman",
+   "centers": [
+    "118235"
+   ],
+   "father": "Reb Levi Presman",
+   "fatherHe": "ר' לוי פרסמן",
+   "source": "Chabadpedia, \"נחום בער פרסמן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Meir Kirsh",
+   "centers": [
+    "118243"
+   ],
+   "father": "Rabbi Shlomo Kirsh",
+   "fatherHe": "הרב שלמה קירש",
+   "source": "Chabadpedia, \"מאיר קירש\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Devorah Leah Kirsh",
+   "spouse": "Meir Kirsh",
+   "centers": [
+    "118243"
+   ],
+   "father": "Rabbi Eliyahu Dovid Borenstein",
+   "fatherHe": "הרב אליהו דוד בורנשטיין",
+   "source": "Chabadpedia, \"מאיר קירש\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Menachem Mendel Zaklas",
+   "centers": [
+    "118244"
+   ],
+   "father": "Rabbi Yosef Yitzchak Zaklas",
+   "fatherHe": "הרב יוסף יצחק זקלס",
+   "source": "Chabadpedia, \"מנחם מענדל זקלס\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Rivka Zaklas",
+   "spouse": "Menachem Mendel Zaklas",
+   "centers": [
+    "118244"
+   ],
+   "father": "Reb Dovid Golan",
+   "fatherHe": "ר' דוד גולן",
+   "source": "Chabadpedia, \"מנחם מענדל זקלס\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Shterna Deitsch",
+   "spouse": "Mendy Deitsch",
+   "centers": [
+    "118252"
+   ],
+   "father": "Rabbi Sholom Mendel Kalmenson",
+   "fatherHe": "הרב שלום מענדל קלמנסון",
+   "source": "Chabadpedia, \"מנחם מענדל מרדכי דייטש\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Tamir Kastiel",
+   "centers": [
+    "6675499"
+   ],
+   "father": "Yaakov Kastiel",
+   "fatherHe": "יעקב קסטיאל",
+   "source": "Chabadpedia, \"תמיר קסטיאל\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Israel Nisan Moryosef",
+   "centers": [
+    "118258"
+   ],
+   "father": "Reb Amram Moryosef",
+   "fatherHe": "ר' עמרם מור יוסף",
+   "source": "Chabadpedia, \"ניסן מור יוסף\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Yosef Rosenfeld",
+   "centers": [
+    "118275"
+   ],
+   "father": "Rabbi Avraham Yitzchak Rosenfeld",
+   "fatherHe": "הרב אברהם יצחק רוזנפלד",
+   "source": "Chabadpedia, \"יוסף רוזנפלד (צפת)\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Nachum Ehrentreu",
+   "centers": [
+    "118299"
+   ],
+   "father": "Rabbi Elazar Ehrentreu",
+   "fatherHe": "הרב אלעזר ערנטרוי",
+   "source": "Chabadpedia, \"נחום חיים ערנטרויי\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Nechama Dina Ehrentreu",
+   "spouse": "Nachum Ehrentreu",
+   "centers": [
+    "118299"
+   ],
+   "father": "Reb Yaakov Isser Minsky",
+   "fatherHe": "ר' יעקב איסר מינסקי",
+   "source": "Chabadpedia, \"נחום חיים ערנטרויי\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Shimon Bergman",
+   "centers": [
+    "118301",
+    "118864",
+    "3031896"
+   ],
+   "father": "Rabbi Yaakov Bergman",
+   "fatherHe": "הרב יעקב ברגמן",
+   "source": "Chabadpedia, \"שמעון ברגמן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Yael Bergman",
+   "spouse": "Shimon Bergman",
+   "centers": [
+    "118301",
+    "118864"
+   ],
+   "father": "Rabbi Amos Karniel",
+   "fatherHe": "הרב עמוס קרניאל",
+   "source": "Chabadpedia, \"שמעון ברגמן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Levi Yitschok Mondshine",
+   "centers": [
+    "118306"
+   ],
+   "father": "Rabbi Yehoshua Mondshine",
+   "fatherHe": "הרב יהושע מונדשיין",
+   "source": "Chabadpedia, \"לוי יצחק מונדשיין\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Chana Mondshine",
+   "spouse": "Levi Yitschok Mondshine",
+   "centers": [
+    "118306"
+   ],
+   "father": "Rabbi Yosef Yitzchak Itkin",
+   "fatherHe": "הרב יוסף יצחק איטקין",
+   "source": "Chabadpedia, \"לוי יצחק מונדשיין\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Shlomo Chaim Lison",
+   "centers": [
+    "118322"
+   ],
+   "father": "Rabbi Avraham Lison",
+   "fatherHe": "הרב אברהם ליסון",
+   "source": "Chabadpedia, \"שלמה חיים ליסון\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Malka Lison",
+   "spouse": "Shlomo Chaim Lison",
+   "centers": [
+    "118322"
+   ],
+   "father": "Reb Yosef Alperowitz",
+   "fatherHe": "ר' יוסף אלפרוביץ",
+   "source": "Chabadpedia, \"שלמה חיים ליסון\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Levi Yitzchak Kurtz",
+   "centers": [
+    "118325"
+   ],
+   "father": "Reb Shmuel Kurtz",
+   "fatherHe": "ר' שמואל קורץ",
+   "source": "Chabadpedia, \"לוי יצחק קורץ\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Sara Kurtz",
+   "spouse": "Levi Yitzchak Kurtz",
+   "centers": [
+    "118325"
+   ],
+   "father": "Reb Shmuel Yehuda Weinfeld",
+   "fatherHe": "ר' שמואל יהודה ויינפלד",
+   "source": "Chabadpedia, \"לוי יצחק קורץ\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Elimelech Shachar",
+   "centers": [
+    "118428"
+   ],
+   "father": "Reb Yechezkel Shachar",
+   "fatherHe": "ר' יחזקאל שחר",
+   "source": "Chabadpedia, \"אלימלך שחר\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Chaim Aharon",
+   "centers": [
+    "118428"
+   ],
+   "father": "Reb Sholom Aharon",
+   "fatherHe": "ר' שלום אהרון",
+   "source": "Chabadpedia, \"חיים אהרון\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Meira Aharon",
+   "spouse": "Chaim Aharon",
+   "centers": [
+    "118428"
+   ],
+   "father": "Reb Yaakov Zohar",
+   "fatherHe": "ר' יעקב זוהר",
+   "source": "Chabadpedia, \"חיים אהרון\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Meir Mor Yosef",
+   "centers": [
+    "118451"
+   ],
+   "father": "Reb Amram Mor Yosef",
+   "fatherHe": "ר' עמרם מור יוסף",
+   "source": "Chabadpedia, \"מאיר מור יוסף\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Schneur Zalman Trebnik",
+   "centers": [
+    "118453"
+   ],
+   "father": "Rabbi Pinchas Leib Trebnik",
+   "fatherHe": "הרב פנחס לייב טרבניק",
+   "source": "Chabadpedia, \"שניאור זלמן טרבניק\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Chana Trebnik",
+   "spouse": "Schneur Zalman Trebnik",
+   "centers": [
+    "118453"
+   ],
+   "father": "Rabbi Yosef Simcha Ginsburg",
+   "fatherHe": "הרב יוסף שמחה גינזבורג",
+   "source": "Chabadpedia, \"שניאור זלמן טרבניק\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Shlomo Salamon",
+   "centers": [
+    "118460"
+   ],
+   "father": "Reb Avraham Salamon",
+   "fatherHe": "ר' אברהם סלמון",
+   "source": "Chabadpedia, \"שלמה סלמון\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Yosef Salamon",
+   "centers": [
+    "118478"
+   ],
+   "father": "Rabbi Avraham Salamon",
+   "fatherHe": "הרב אברהם סלמון",
+   "source": "Chabadpedia, \"יוסף סלמון\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Chezky Lifshitz",
+   "centers": [
+    "118561",
+    "814972"
+   ],
+   "father": "Rabbi Tzvi Menashe Lifshitz",
+   "fatherHe": "הרב צבי מנשה ליפשיץ",
+   "source": "Chabadpedia, \"יחזקאל ליפשיץ\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Danny Cohen",
+   "centers": [
+    "118582"
+   ],
+   "father": "Rabbi Chaim Cohen",
+   "fatherHe": "הרב חיים כהן",
+   "source": "Chabadpedia, \"דני כהן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Yitzchok Hazan",
+   "centers": [
+    "118623",
+    "119257"
+   ],
+   "father": "Reb Aharon Hazan",
+   "fatherHe": "ר' אהרן חזן",
+   "source": "Chabadpedia, \"יצחק חזן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Pesach Schmerling",
+   "centers": [
+    "118633"
+   ],
+   "father": "Rabbi Akiva Schmerling",
+   "fatherHe": "הרב עקיבא שמרלינג",
+   "source": "Chabadpedia, \"פסח צבי שמרלינג\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Israel Kozlovsky",
+   "centers": [
+    "118651"
+   ],
+   "father": "Rabbi Yaakov Yitzchak Kozlovsky",
+   "fatherHe": "הרב יעקב יצחק קוזלובסקי",
+   "source": "Chabadpedia, \"ישראל קוזלובסקי\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Chaya Kozlovsky",
+   "spouse": "Israel Kozlovsky",
+   "centers": [
+    "118651"
+   ],
+   "father": "Rabbi Meir Dovid Bergman",
+   "fatherHe": "הרב מאיר דוד ברגמן",
+   "source": "Chabadpedia, \"ישראל קוזלובסקי\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Gavriel Holtzberg",
+   "centers": [
+    "118651"
+   ],
+   "father": "Rabbi Shimon Rosenberg",
+   "fatherHe": "הרב שמעון רוזנברג",
+   "source": "Chabadpedia, \"גבריאל נח ורבקה הולצברג\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Yitzchok Kaplan",
+   "centers": [
+    "1358076"
+   ],
+   "father": "Aryeh Leib Kaplan",
+   "fatherHe": "אריה לייב קפלן",
+   "source": "Chabadpedia, \"נחום יצחק אייזיק קפלן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Yehuda Refson",
+   "centers": [
+    "118949"
+   ],
+   "father": "Reb Avraham Abba Refson",
+   "fatherHe": "ר' אברהם אבא רפסון",
+   "source": "Chabadpedia, \"יהודה יעקב רפסון\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Shalom Dovber Freiman",
+   "centers": [
+    "119179"
+   ],
+   "father": "Rabbi Meir Freiman",
+   "fatherHe": "הרב מאיר פריימן",
+   "source": "Chabadpedia, \"שלום דובער פריימן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Dina Freiman",
+   "spouse": "Shalom Dovber Freiman",
+   "centers": [
+    "119179"
+   ],
+   "father": "Rabbi Dovid Nachshon",
+   "fatherHe": "הרב דוד נחשון",
+   "source": "Chabadpedia, \"שלום דובער פריימן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Menachem Vaisfiche",
+   "centers": [
+    "119322"
+   ],
+   "father": "Rabbi Shlomo Yechiel Vaisfiche",
+   "fatherHe": "הרב שלמה יחיאל וייספיש",
+   "source": "Chabadpedia, \"מנחם בן ציון וייספיש\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Rivka Vaisfiche",
+   "spouse": "Menachem Vaisfiche",
+   "centers": [
+    "119322"
+   ],
+   "father": "Rabbi Avraham Chanoch Glitsenstein",
+   "fatherHe": "הרב אברהם חנוך גליצנשטיין",
+   "source": "Chabadpedia, \"מנחם בן ציון וייספיש\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Akiva Goldshmid",
+   "centers": [
+    "119338"
+   ],
+   "father": "Rabbi Mordechai Yosef Elazar Goldshmid",
+   "fatherHe": "הרב מרדכי יוסף אלעזר גולדשמיד",
+   "source": "Chabadpedia, \"עקיבא גולדשמיד\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Chaya Tzviya Goldshmid",
+   "spouse": "Akiva Goldshmid",
+   "centers": [
+    "119338"
+   ],
+   "father": "Rabbi Avraham Elazar Segal",
+   "fatherHe": "הרב אברהם אלעזר סגל",
+   "source": "Chabadpedia, \"עקיבא גולדשמיד\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Yitzchok Goldberg",
+   "centers": [
+    "119338"
+   ],
+   "father": "Rabbi Yosef Goldberg",
+   "fatherHe": "הרב יוסף גולדברג",
+   "source": "Chabadpedia, \"יצחק גולדברג\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Aharon Moshkovitz",
+   "centers": [
+    "119338"
+   ],
+   "father": "Rabbi Menachem Amos Moshkovitz",
+   "fatherHe": "הרב מנחם עמוס מושקוביץ",
+   "source": "Chabadpedia, \"אהרן מושקוביץ\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Chana Michla Moshkovitz",
+   "spouse": "Aharon Moshkovitz",
+   "centers": [
+    "119338"
+   ],
+   "father": "Rabbi Yosef Yitzchak Segal",
+   "fatherHe": "הרב יוסף יצחק סגל",
+   "source": "Chabadpedia, \"אהרן מושקוביץ\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Rivka Goldberg",
+   "spouse": "Chaim Meir Goldberg",
+   "centers": [
+    "119338"
+   ],
+   "father": "Rabbi Dovber Vilenkin",
+   "fatherHe": "הרב דובער וילנקין",
+   "source": "Chabadpedia, \"חיים מאיר גולדברג\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Elchonon Lisbon",
+   "centers": [
+    "119448",
+    "1991997"
+   ],
+   "father": "Reb Yitzchak Lisbon",
+   "fatherHe": "ר' יצחק ליסבון",
+   "source": "Chabadpedia, \"אלחנן ליסבון\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Tzipora Lisbon",
+   "spouse": "Elchonon Lisbon",
+   "centers": [
+    "119448"
+   ],
+   "father": "Reb Yehoshua Tanchum Kastel",
+   "fatherHe": "ר' יהושע תנחום קסטל",
+   "source": "Chabadpedia, \"אלחנן ליסבון\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Mordechai Levenharts",
+   "centers": [
+    "119608"
+   ],
+   "father": "Reb Yona Levenharts",
+   "fatherHe": "ר' יונה לבנהרץ",
+   "source": "Chabadpedia, \"מרדכי לבנהרץ\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Devorah Leah Levenharts",
+   "spouse": "Mordechai Levenharts",
+   "centers": [
+    "119608"
+   ],
+   "father": "Rabbi Shimon Zonenfeld",
+   "fatherHe": "הרב שמעון זוננפלד",
+   "source": "Chabadpedia, \"מרדכי לבנהרץ\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Dov Karasik",
+   "centers": [
+    "119608"
+   ],
+   "father": "Rabbi Yitzchak Aizik Karasik",
+   "fatherHe": "הרב יצחק אייזיק קרסיק",
+   "source": "Chabadpedia, \"דובער קרסיק (קייב)\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Shneur Zalman Kaplan",
+   "centers": [
+    "150707"
+   ],
+   "father": "Aryeh Leib Kaplan",
+   "fatherHe": "אריה לייב קפלן",
+   "source": "Chabadpedia, \"שניאור זלמן קפלן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Menachem Landa",
+   "centers": [
+    "169254"
+   ],
+   "father": "Rabbi Moshe Yehuda Leib Landa",
+   "fatherHe": "הרב משה יהודה לייב לנדא",
+   "source": "Chabadpedia, \"מנחם לנדא\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Sonia Landa",
+   "spouse": "Menachem Landa",
+   "centers": [
+    "169254"
+   ],
+   "father": "Rabbi Sholom Dovber Labkowski",
+   "fatherHe": "הרב שלום דובער לבקובסקי",
+   "source": "Chabadpedia, \"מנחם לנדא\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Menachem Mendel Dvorkin",
+   "centers": [
+    "176735"
+   ],
+   "father": "Rabbi Yehuda Leib Dvorkin",
+   "fatherHe": "הרב יהודה לייב דבורקין",
+   "source": "Chabadpedia, \"מנחם מענדל דבורקין\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Esther Feldman",
+   "spouse": "Yekutiel Feldman",
+   "centers": [
+    "212289"
+   ],
+   "father": "Rabbi Yosef Avraham Heller",
+   "fatherHe": "הרב יוסף אברהם הלר",
+   "source": "Chabadpedia, \"יקותיאל ליפא פלדמן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Chaya Segal",
+   "spouse": "Nachman Segal",
+   "centers": [
+    "216555"
+   ],
+   "father": "Rabbi Sholom Dovber Chaikin",
+   "fatherHe": "הרב שלום דובער חייקין",
+   "fatherCenter": "117537",
+   "source": "Chabadpedia, \"נחמן סגל\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Shoshana Goldberg",
+   "spouse": "Yisroel Goldberg",
+   "centers": [
+    "221022"
+   ],
+   "father": "Reb Raphael Tzvi Hartman",
+   "fatherHe": "ר' רפאל צבי הרטמן",
+   "source": "Chabadpedia, \"ישראל גולדברג\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Boruch Gorin",
+   "centers": [
+    "249344"
+   ],
+   "father": "Reb Yona Gorin",
+   "fatherHe": "ר' יונה גורין",
+   "source": "Chabadpedia, \"ברוך גורין\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Yitzchak Kofman",
+   "centers": [
+    "249350"
+   ],
+   "father": "Reb Moshe Kofman",
+   "fatherHe": "ר' משה קופמן",
+   "source": "Chabadpedia, \"יצחק קופמן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Nechama Kofman",
+   "spouse": "Yitzchak Kofman",
+   "centers": [
+    "249350"
+   ],
+   "father": "Rabbi Shaul Yosef Hershkovitz",
+   "fatherHe": "הרב שאול יוסף הרשקוביץ",
+   "source": "Chabadpedia, \"יצחק קופמן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Avrohom Presman",
+   "centers": [
+    "251617"
+   ],
+   "father": "Rabbi Levi Presman",
+   "fatherHe": "הרב לוי פרסמן",
+   "source": "Chabadpedia, \"אברהם פרסמן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Rochl Lea Presman",
+   "spouse": "Avrohom Presman",
+   "centers": [
+    "251617"
+   ],
+   "father": "Reb Zev Sirota",
+   "fatherHe": "ר' זאב סירוטה",
+   "source": "Chabadpedia, \"אברהם פרסמן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Eliezer Chitrik",
+   "centers": [
+    "304447"
+   ],
+   "father": "Rabbi Yosef Yitzchak Chitrik",
+   "fatherHe": "הרב יוסף יצחק חיטריק",
+   "source": "Chabadpedia, \"חיים אליעזר חיטריק\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Ester Chitrik",
+   "spouse": "Eliezer Chitrik",
+   "centers": [
+    "304447"
+   ],
+   "father": "Reb Mordechai Halperin",
+   "fatherHe": "ר' מרדכי הלפרין",
+   "source": "Chabadpedia, \"חיים אליעזר חיטריק\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Binyamin Wolff",
+   "centers": [
+    "323399"
+   ],
+   "father": "Rabbi Menachem Mendel Wolff",
+   "fatherHe": "הרב מנחם מענדל וולף",
+   "fatherCenter": "1706679",
+   "source": "Chabadpedia, \"בנימין וולף\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Yosef Klyne",
+   "centers": [
+    "325787"
+   ],
+   "father": "Reb Yitzchak Klyne",
+   "fatherHe": "ר' יצחק קליין",
+   "source": "Chabadpedia, \"יוסף קליין\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Abraham Chaim Mizrachi",
+   "centers": [
+    "327536"
+   ],
+   "father": "Moshe Mizrachi",
+   "fatherHe": "משה מזרחי",
+   "source": "Chabadpedia, \"אברהם חיים מזרחי\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Nechemia Segal",
+   "centers": [
+    "331526"
+   ],
+   "father": "Rabbi Yosef Yitzchak Segal",
+   "fatherHe": "הרב יוסף יצחק סגל",
+   "source": "Chabadpedia, \"נחמיה סגל\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Chana Segal",
+   "spouse": "Nechemia Segal",
+   "centers": [
+    "331526"
+   ],
+   "father": "Rabbi Shlomo Chaim Feldman",
+   "fatherHe": "הרב שלמה חיים פלדמן",
+   "source": "Chabadpedia, \"נחמיה סגל\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Avrohom Susskind",
+   "centers": [
+    "393834"
+   ],
+   "father": "Yitzchak Meir Susskind",
+   "fatherHe": "יצחק מאיר זיסקינד",
+   "source": "Chabadpedia, \"אברהם זושא זיסקינד\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Eliezer Gurary",
+   "centers": [
+    "419504"
+   ],
+   "father": "Rabbi Eliyahu Yochanan Gurary",
+   "fatherHe": "הרב אליהו יוחנן גוראריה",
+   "source": "Chabadpedia, \"אליעזר גוראריה\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Esther Gurary",
+   "spouse": "Eliezer Gurary",
+   "centers": [
+    "419504"
+   ],
+   "father": "Rabbi Meir Menachem Mendel Glitsenstein",
+   "fatherHe": "הרב מאיר מנחם מענדל גליצנשטיין",
+   "fatherCenter": "1327840",
+   "source": "Chabadpedia, \"אליעזר גוראריה\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Menachem Hartman",
+   "centers": [
+    "420832"
+   ],
+   "father": "Rabbi Yosef Hartman",
+   "fatherHe": "הרב יוסף הרטמן",
+   "fatherCenter": "119208",
+   "source": "Chabadpedia, \"מנחם מענדל הרטמן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Meir Arie Schmerling",
+   "centers": [
+    "429942"
+   ],
+   "father": "Rabbi Akiva Schmerling",
+   "fatherHe": "הרב עקיבא שמרלינג",
+   "source": "Chabadpedia, \"מאיר אריה שמרלינג\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Shaul Moshe Elituv",
+   "centers": [
+    "440913"
+   ],
+   "father": "Rabbi Shimon Elituv",
+   "fatherHe": "הרב שמעון אליטוב",
+   "source": "Chabadpedia, \"שאול משה אליטוב\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Naftaly Hertzel",
+   "centers": [
+    "463071"
+   ],
+   "father": "Rabbi Yosef Yitzchak Hertzel",
+   "fatherHe": "הרב יוסף יצחק הרצל",
+   "source": "Chabadpedia, \"נפתלי הרצל\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Shimon Elharar",
+   "centers": [
+    "469674"
+   ],
+   "father": "Rabbi Yehuda Elcharar",
+   "fatherHe": "הרב יהודה אלחרר",
+   "source": "Chabadpedia, \"שמעון אלהרר\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Naftoli Marinovsky",
+   "centers": [
+    "585133"
+   ],
+   "father": "Reb Chaim Ozer Marinovsky",
+   "fatherHe": "ר' חיים עוזר מרינובסקי",
+   "source": "Chabadpedia, \"נפתלי מרינובסקי\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Ytzchok Belinow",
+   "centers": [
+    "637844"
+   ],
+   "father": "Rabbi Shmuel Dovid Belinow",
+   "fatherHe": "הרב שמואל דוד בלינוב",
+   "source": "Chabadpedia, \"יצחק בלינוב\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Yehoshua Kaminetzky",
+   "centers": [
+    "660981"
+   ],
+   "father": "Rabbi Yosef Yitzchak Kaminetzky",
+   "fatherHe": "הרב יוסף יצחק קמינצקי",
+   "source": "Chabadpedia, \"יהושע קמינצקי\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Barak Cohavi",
+   "centers": [
+    "696873"
+   ],
+   "father": "Reb Ephraim Cohavi",
+   "fatherHe": "ר' אפרים כוכבי",
+   "source": "Chabadpedia, \"ברק כוכבי\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Avraham Madwill",
+   "centers": [
+    "722243"
+   ],
+   "father": "Rabbi Zecharya Madwill",
+   "fatherHe": "הרב זכריה מדוויל",
+   "source": "Chabadpedia, \"אברהם מדויל\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Nahum Strasberg",
+   "centers": [
+    "767839"
+   ],
+   "father": "Reb Yosef Meir Strasberg",
+   "fatherHe": "ר' יוסף מאיר שטרסברג",
+   "source": "Chabadpedia, \"נחום שטרסברג\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Yoel Kaplan",
+   "centers": [
+    "792557",
+    "extra-albania-tirana"
+   ],
+   "father": "Rabbi Shlomo Kaplan",
+   "fatherHe": "הרב שלמה קפלן",
+   "source": "Chabadpedia, \"יואל קפלן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Elazar Kenig",
+   "centers": [
+    "829488"
+   ],
+   "father": "Rabbi Dovid Alexander Zushe Kenig",
+   "fatherHe": "הרב דוד אלכסנדר זושא קעניג",
+   "source": "Chabadpedia, \"אלעזר קעניג\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Hilel Raskin",
+   "centers": [
+    "836703"
+   ],
+   "father": "Rabbi Shlomo Raskin",
+   "fatherHe": "הרב שלמה רסקין",
+   "source": "Chabadpedia, \"הלל רסקין\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Ariel Paz",
+   "centers": [
+    "855525"
+   ],
+   "father": "Reb Boruch Paz",
+   "fatherHe": "ר' ברוך פז",
+   "source": "Chabadpedia, \"אריאל פז\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Naftali Mintzberg",
+   "centers": [
+    "868144"
+   ],
+   "father": "Rabbi Meir Mintzberg",
+   "fatherHe": "הרב מאיר מינצברג",
+   "source": "Chabadpedia, \"נפתלי צבי מינצברג\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Bentzion Butman",
+   "centers": [
+    "992232"
+   ],
+   "father": "Rabbi Yosef Yitzchak Butman",
+   "fatherHe": "הרב יוסף יצחק בוטמן",
+   "source": "Chabadpedia, \"בן ציון בוטמן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Mayer Menachem Mendel Glitzenstein",
+   "centers": [
+    "1327840"
+   ],
+   "father": "Rabbi Yitzchak Glitzenstein",
+   "fatherHe": "הרב יצחק גליצנשטיין",
+   "source": "Chabadpedia, \"מאיר מנחם מענדל גליצנשטיין\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Yitshak Yehuda Citron",
+   "centers": [
+    "1340258"
+   ],
+   "father": "Reb Moshe Citron",
+   "fatherHe": "ר' משה ציטרון",
+   "source": "Chabadpedia, \"יצחק יהודה ציטרון\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Chaim Mordehai Pevzner",
+   "centers": [
+    "1407889"
+   ],
+   "father": "Rabbi Yosef Yitzchak Pevzner",
+   "fatherHe": "הרב יוסף יצחק פבזנר",
+   "source": "Chabadpedia, \"חיים מרדכי פבזנר\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Chana Glitzenstein",
+   "spouse": "Shmuel Glitzenstein",
+   "centers": [
+    "1437800"
+   ],
+   "father": "Rabbi Pinchas Althaus",
+   "fatherHe": "הרב פנחס אלטהויז",
+   "source": "Chabadpedia, \"שמואל גליצנשטיין\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Chaim Yehuda Greenberg",
+   "centers": [
+    "1512025"
+   ],
+   "father": "Rabbi Moshe Greenberg",
+   "fatherHe": "הרב משה גרינברג",
+   "source": "Chabadpedia, \"חיים יהודה גרינברג\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Gedalia Oberlander",
+   "centers": [
+    "1676572"
+   ],
+   "father": "Rabbi Yechiel Oberlander",
+   "fatherHe": "הרב יחיאל אוברלנדר",
+   "source": "Chabadpedia, \"גדליה אוברלנדר\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Yosef Yitzchak Kaplan",
+   "centers": [
+    "1678230"
+   ],
+   "father": "Rabbi Nochum Kaplan",
+   "fatherHe": "הרב נחום קפלן",
+   "source": "Chabadpedia, \"יוסף יצחק קפלן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Rivka Kaplan",
+   "spouse": "Yosef Yitzchak Kaplan",
+   "centers": [
+    "1678230"
+   ],
+   "father": "Rabbi Mordechai Shmuel Ashkenazi",
+   "fatherHe": "הרב מרדכי שמואל אשכנזי",
+   "source": "Chabadpedia, \"יוסף יצחק קפלן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Reuven Boroshansky",
+   "centers": [
+    "1680490"
+   ],
+   "father": "Reb Tanchum Boroshansky",
+   "fatherHe": "ר' תנחום בורושנסקי",
+   "source": "Chabadpedia, \"ראובן בורושנסקי\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Dov Menachem Dobruskin",
+   "centers": [
+    "1806694"
+   ],
+   "father": "Rabbi Chaim Aharon Dobruskin",
+   "fatherHe": "הרב חיים אהרן דוברוסקין",
+   "source": "Chabadpedia, \"דב מנחם דוברוסקין\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Lea Shaina Dobruskin",
+   "spouse": "Dov Menachem Dobruskin",
+   "centers": [
+    "1806694"
+   ],
+   "father": "Reb Dovber Vilenkin",
+   "fatherHe": "ר' דובער וילנקין",
+   "source": "Chabadpedia, \"דב מנחם דוברוסקין\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Menachem Mendel Stazgovsky",
+   "centers": [
+    "1957979"
+   ],
+   "father": "Rabbi Pinchas Boruch Stazgovsky",
+   "fatherHe": "הרב פנחס ברוך סטזגובסקי",
+   "fatherCenter": "119334",
+   "source": "Chabadpedia, \"מנחם מענדל סטזגובסקי\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Levy Wineberg",
+   "centers": [
+    "2021915"
+   ],
+   "father": "Rabbi Yosef Wineberg",
+   "fatherHe": "הרב יוסף ויינברג",
+   "source": "Chabadpedia, \"לוי ויינברג\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Yeshayahu Avni",
+   "centers": [
+    "2114442"
+   ],
+   "father": "Reb Elisha Avni",
+   "fatherHe": "ר' אלישע אבני",
+   "source": "Chabadpedia, \"ישעיהו אבני\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Ahron Blasberg",
+   "centers": [
+    "2399960"
+   ],
+   "father": "Reb Peretz Blasberg",
+   "fatherHe": "ר' פרץ בלסברג",
+   "source": "Chabadpedia, \"אהרן בלסברג\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Shmuel Bistritzky",
+   "centers": [
+    "2739879"
+   ],
+   "father": "Rabbi Levi Bistritzky",
+   "fatherHe": "הרב לוי ביסטריצקי",
+   "source": "Chabadpedia, \"שמואל ביסטריצקי\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Rivka Bistritzky",
+   "spouse": "Shmuel Bistritzky",
+   "centers": [
+    "2739879"
+   ],
+   "father": "Rabbi Yosef Yitzchak Aharonov",
+   "fatherHe": "הרב יוסף יצחק אהרונוב",
+   "source": "Chabadpedia, \"שמואל ביסטריצקי\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Shneor Raskin",
+   "centers": [
+    "2756590"
+   ],
+   "father": "Reb Levi Yitzchak Raskin",
+   "fatherHe": "ר' לוי יצחק רסקין",
+   "source": "Chabadpedia, \"שניאור רסקין\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Sara Shtrenfeld",
+   "spouse": "Menashe Shtrenfeld",
+   "centers": [
+    "3514845"
+   ],
+   "father": "Rabbi Shlomo Zalman Levin",
+   "fatherHe": "הרב שלמה זלמן לוין",
+   "source": "Chabadpedia, \"מנשה שטרנפלד\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Dov Gruzman",
+   "centers": [
+    "3560113"
+   ],
+   "father": "Rabbi Meir Tzvi Gruzman",
+   "fatherHe": "הרב מאיר צבי גרוזמן",
+   "source": "Chabadpedia, \"דב גרוזמן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Yechezkel Chanunu",
+   "centers": [
+    "4173555"
+   ],
+   "father": "Rabbi Moshe Chaim Chanunu",
+   "fatherHe": "הרב משה חיים חנונו",
+   "source": "Chabadpedia, \"יחזקאל חנונו\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Shmuel Sasson",
+   "centers": [
+    "4175189"
+   ],
+   "father": "Rabbi Chaim Sasson",
+   "fatherHe": "הרב חיים ששון",
+   "source": "Chabadpedia, \"שמואל ששון\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Yaakov Yossef Kurtz",
+   "centers": [
+    "4457050"
+   ],
+   "father": "Reb Shmuel Kurtz",
+   "fatherHe": "ר' שמואל קורץ",
+   "source": "Chabadpedia, \"יעקב יוסף קורץ\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Yossef Itshak Meir Teichtal",
+   "centers": [
+    "4669173"
+   ],
+   "father": "Rabbi Chaim Menachem Teichtal",
+   "fatherHe": "הרב חיים מנחם טייכטל",
+   "source": "Chabadpedia, \"יוסף יצחק מאיר טייכטל\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Chaya Teichtal",
+   "spouse": "Yossef Itshak Meir Teichtal",
+   "centers": [
+    "4669173"
+   ],
+   "father": "Rabbi Mordechai Belinow",
+   "fatherHe": "הרב מרדכי בלינוב",
+   "source": "Chabadpedia, \"יוסף יצחק מאיר טייכטל\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Kalmen Segal",
+   "centers": [
+    "4782800"
+   ],
+   "father": "Rabbi Binyomin Zev Segal",
+   "fatherHe": "הרב בנימין זאב סגל",
+   "source": "Chabadpedia, \"קלמן סגל\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Levi Duchman",
+   "centers": [
+    "4920073"
+   ],
+   "father": "Rabbi Sholom Duchman",
+   "fatherHe": "הרב שלום דוכמן",
+   "source": "Chabadpedia, \"לוי יצחק דוכמן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Menacham Mendel Zalmanov",
+   "centers": [
+    "4936723"
+   ],
+   "father": "Moshe Zalmanov",
+   "fatherHe": "משה זלמנוב",
+   "source": "Chabadpedia, \"מנחם מענדל זלמנוב (קוסטנאי)\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Chaim Kenig",
+   "centers": [
+    "5056097"
+   ],
+   "father": "Rabbi Elazar Kenig",
+   "fatherHe": "הרב אלעזר קעניג",
+   "fatherCenter": "829488",
+   "source": "Chabadpedia, \"חיים צבי קעניג\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Reuven Kuravsky",
+   "centers": [
+    "5194829"
+   ],
+   "father": "Rabbi Zev Kuravsky",
+   "fatherHe": "הרב זאב קורבסקי",
+   "source": "Chabadpedia, \"ראובן קורבסקי\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Menachem Mendel Mishulovin",
+   "centers": [
+    "5269007"
+   ],
+   "father": "Rabbi Elchonon Yisroel Mishulovin",
+   "fatherHe": "הרב אלחנן ישראל מישולובין",
+   "source": "Chabadpedia, \"מנחם מענדל מישולובין\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Menachem Mendel Crombie",
+   "centers": [
+    "5484873"
+   ],
+   "father": "Reb Zev Crombie",
+   "fatherHe": "ר' זאב קרומבי",
+   "source": "Chabadpedia, \"מנחם מענדל קרומבי\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Yisroel Yosef Hendel",
+   "centers": [
+    "5693038"
+   ],
+   "father": "Rabbi Yitzchak Hendel",
+   "fatherHe": "הרב יצחק הנדל",
+   "source": "Chabadpedia, \"ישראל יוסף הנדל\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Benzion Bluming",
+   "centers": [
+    "5696796"
+   ],
+   "father": "Rabbi Shmuel Chaim Bluming",
+   "fatherHe": "הרב שמואל חיים בלומינג",
+   "source": "Chabadpedia, \"בן ציון בלומינג\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Chana Bluming",
+   "spouse": "Benzion Bluming",
+   "centers": [
+    "5696796"
+   ],
+   "father": "Reb Yosef Yitzchak Gurary",
+   "fatherHe": "ר' יוסף יצחק גוראריה",
+   "source": "Chabadpedia, \"בן ציון בלומינג\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Chaim Fieldsteel",
+   "centers": [
+    "6275482"
+   ],
+   "father": "Rabbi Yehoshua Yitzchak Fieldsteel",
+   "fatherHe": "הרב יהושע יצחק פילדסטיל",
+   "source": "Chabadpedia, \"חיים פילדסטיל\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Rivka Fieldsteel",
+   "spouse": "Chaim Fieldsteel",
+   "centers": [
+    "6275482"
+   ],
+   "father": "Rabbi Doron Chaim Aizenman",
+   "fatherHe": "הרב דורון חיים אייזנמן",
+   "source": "Chabadpedia, \"חיים פילדסטיל\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Binyamin Mendelson",
+   "centers": [
+    "6667444"
+   ],
+   "father": "Reb Mordechai Noach Mendelson",
+   "fatherHe": "ר' מרדכי נח מנדלסון",
+   "source": "Chabadpedia, \"בנימין מנדלסון\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Avraham Greenberg",
+   "centers": [
+    "6891065"
+   ],
+   "father": "Moshe Greenberg",
+   "fatherHe": "משה גרינברג",
+   "source": "Chabadpedia, \"אברהם גרינברג\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Yisroel Zaltzman",
+   "centers": [
+    "6990612"
+   ],
+   "father": "Rabbi Yosef Yitzchak Zaltzman",
+   "fatherHe": "הרב יוסף יצחק זלצמן",
+   "source": "Chabadpedia, \"ישראל אריה ליב זלצמן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Shaina Zaltzman",
+   "spouse": "Yisroel Zaltzman",
+   "centers": [
+    "6990612"
+   ],
+   "father": "Rabbi Nissen Dovid Dubov",
+   "fatherHe": "הרב ניסן דוד דובוב",
+   "source": "Chabadpedia, \"ישראל אריה ליב זלצמן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Yosef Yitzchok Holzman",
+   "centers": [
+    "7156512"
+   ],
+   "father": "Reb Yaakov Tzvi Holzman",
+   "fatherHe": "ר' יעקב צבי הולצמן",
+   "source": "Chabadpedia, \"יוסף יצחק הולצמן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Zvi Kogan",
+   "centers": [
+    "extra-abu-dhabi"
+   ],
+   "father": "Rabbi Alexander Kogan",
+   "fatherHe": "הרב אלכסנדר קוגן",
+   "source": "Chabadpedia, \"צבי קוגן\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Sholom DovBer Kalmanson",
+   "centers": [
+    "extra-chabad-southern-ohio"
+   ],
+   "father": "Rabbi Yisroel Shimon Kalmanson",
+   "fatherHe": "הרב ישראל שמעון קלמנסון",
+   "source": "Chabadpedia, \"שלום דובער קלמנסון\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Mordechai Kanelsky",
+   "centers": [
+    "extra-us-hillside-bris-avrohom"
+   ],
+   "father": "Rabbi Nosson Kanelsky",
+   "fatherHe": "הרב נתן קנלסקי",
+   "source": "Chabadpedia, \"מרדכי קנלסקי\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Akiva Sudri",
+   "centers": [
+    "extra-india-delhi"
+   ],
+   "father": "Rabbi Raphael Moshe Sudri",
+   "fatherHe": "הרב רפאל משה סודרי",
+   "source": "Chabadpedia, \"עקיבא סודרי\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Chezi Naparstak",
+   "centers": [
+    "extra-india-manali"
+   ],
+   "father": "Rabbi Yosef Yitzchak Naparstak",
+   "fatherHe": "הרב יוסף יצחק נפרסטק",
+   "source": "Chabadpedia, \"יחזקאל נפרסטק\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Yacov Gerenstadt",
+   "centers": [
+    "extra-brazil-sao-paulo-brooklin"
+   ],
+   "father": "Reb Shimon Gerenstadt",
+   "fatherHe": "ר' שמעון גרנשטט",
+   "source": "Chabadpedia, \"יעקב גרנשטט\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Eliyahu Chaviv",
+   "centers": [
+    "extra-ethiopia-addis-ababa",
+    "extra-ethiopia-bole-airport"
+   ],
+   "father": "Rabbi Avraham Chaviv",
+   "fatherHe": "הרב אברהם חביב",
+   "source": "Chabadpedia, \"אליהו חביב\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Moti Grumach",
+   "centers": [
+    "extra-kyoto-edery"
+   ],
+   "father": "Rabbi Shmuel Grumach",
+   "fatherHe": "הרב שמואל גרומך",
+   "fatherCenter": "118260",
+   "source": "Chabadpedia, \"מרדכי גרומך\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Gavriel Avichzer",
+   "centers": [
+    "extra-us-crown-heights-dovrei-ivrit"
+   ],
+   "father": "Reb Amram Avichzer",
+   "fatherHe": "ר' עמרם אביכזר",
+   "source": "Chabadpedia, \"גבריאל אביכזר\" (copy of 24 Dec 2026)"
+  },
+  {
+   "person": "Mussi Marasow",
+   "spouse": "Levi Marasow",
+   "centers": [
+    "118533"
+   ],
+   "father": "Rabbi Moshe Grossbaum",
+   "fatherHe": "הרב משה גרוסבאום",
+   "fatherCenter": "118533",
+   "source": "Anash.org, 'L’Chaim: Marasow – Grossbaum', 28 Oct 2021 (anash.org/lchaim-marasow-grossbaum/): the kallah of Paramus, NJ; Rabbi Moshe Grossbaum (Chabad of Paramus) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Rochel Kagan",
+   "spouse": "Shneur Kagan",
+   "centers": [
+    "117635",
+    "5170652"
+   ],
+   "father": "Rabbi Hillel Baron",
+   "fatherHe": "הרב הלל ברון",
+   "fatherCenter": "117635",
+   "source": "Anash.org, 'L’Chaim: Kagan – Baron', 17 Feb 2020 (anash.org/lchaim-kagan-baron/): the kallah of Columbia, MD; Rabbi Hillel Baron (Lubavitch Center of Howard County) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Mushky Zaltzman",
+   "spouse": "Avrohom Zaltzman",
+   "centers": [
+    "4752247"
+   ],
+   "father": "Rabbi Ephraim Silverman",
+   "fatherHe": "הרב אפרים סילברמן",
+   "fatherCenter": "117893",
+   "source": "Anash.org, 'L’Chaim: Zaltzman – Silverman', 24 Dec 2019 (anash.org/lchaim-zaltzman-silverman/): the kallah of Marietta, GA; Rabbi Ephraim Silverman (Chabad Lubavitch of Cobb County) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Mendel Zarchi",
+   "spouse": "Rivkah Zarchi",
+   "centers": [
+    "158118"
+   ],
+   "father": "Rabbi Hirschy Zarchi",
+   "fatherHe": "הרב הירש זרחי",
+   "fatherCenter": "118250",
+   "source": "Anash.org, 'L’Chaim: Zarchi – Katz', 28 Oct 2022 (anash.org/lchaim-zarchi-katz/): the groom of Cambridge, MA; Rabbi Hirschy Zarchi (Chabad Lubavitch of Cambridge) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Hillel Levinson",
+   "spouse": "Mushky Levinson",
+   "centers": [
+    "118344"
+   ],
+   "father": "Rabbi Chaim Levinson",
+   "fatherHe": "הרב חיים לוינסון",
+   "fatherCenter": "117888",
+   "source": "Anash.org, 'L’Chaim: Levinson – Rosenblum', 27 Nov 2020 (anash.org/lchaim-levinson-rosenblum/): the groom of Kharkov, Ukraine; Rabbi Chaim Levinson (Kharkov Jewish Community) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Chasi Friedman",
+   "spouse": "Sruli Friedman",
+   "centers": [
+    "117912"
+   ],
+   "father": "Rabbi Yossi Levertov",
+   "fatherHe": "הרב יוסי לברטוב",
+   "fatherCenter": "119846",
+   "source": "Anash.org, 'L’Chaim: Friedman – Levertov', 12 Feb 2020 (anash.org/lchaim-friedman-levertov/): the kallah of Scottsdale, Arizona; Rabbi Yossi Levertov (Mazal Tov Gifts - Book Store) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Sruli Friedman",
+   "spouse": "Chasi Friedman",
+   "centers": [
+    "117912"
+   ],
+   "father": "Rabbi Yossi Friedman",
+   "fatherHe": "הרב יוסי פרידמן",
+   "fatherCenter": "117538",
+   "source": "Anash.org, 'L’Chaim: Friedman – Levertov', 12 Feb 2020 (anash.org/lchaim-friedman-levertov/): the groom of Birmingham, Alabama; Rabbi Yossi Friedman (Chabad of Alabama) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Chaya Osdoba",
+   "spouse": "Mendel Osdoba",
+   "centers": [
+    "117603"
+   ],
+   "father": "Rabbi Zvi Konikov",
+   "fatherHe": "הרב צבי קוניקוב",
+   "fatherCenter": "117603",
+   "source": "Anash.org, 'L’Chaim: Osdoba – Konikov', 7 Jul 2020 (anash.org/lchaim-osdoba-konikov/): the kallah of Satellite Beach, FL; Rabbi Zvi Konikov (Chabad of the Space & Treasure Coasts) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Levi Naki",
+   "spouse": "Batya Naki",
+   "centers": [
+    "117630"
+   ],
+   "father": "Rabbi Yaakov Naki",
+   "fatherHe": "הרב יעקב נקי",
+   "fatherCenter": "118061",
+   "source": "Anash.org, 'Wedding: Naki – Azoulay', 23 Dec 2022 (anash.org/wedding-naki-azoulay/): the groom of Herzliya, Israel; Rabbi Yaakov Naki (Chabad of Herzliya - Yad haTishha) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Levi Cohen",
+   "spouse": "Bluma Cohen",
+   "centers": [
+    "117649"
+   ],
+   "father": "Rabbi Shlomo Cohen",
+   "fatherHe": "הרב שלמה כהן",
+   "fatherCenter": "117649",
+   "source": "Anash.org, 'L’Chaim: Cohen – Bogomilsky', 11 Feb 2021 (anash.org/lchaim-cohen-bogomilsky/): the groom of Charlotte, NC; Rabbi Shlomo Cohen (Chabad Center for Jewish Life) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Mushka Tenenbaum",
+   "spouse": "Eli Tenenbaum",
+   "centers": [
+    "117651"
+   ],
+   "father": "Rabbi M. Mendel Katzman",
+   "fatherHe": "הרב מ׳ מענדל כצמן",
+   "fatherCenter": "117651",
+   "source": "Anash.org, 'L’Chaim: Tenenbaum – Katzman', 21 Aug 2019 (anash.org/lchaim-tenenbaum-katzman/): the kallah of Omaha, Nebraska; Rabbi M. Mendel Katzman (Chabad-Lubavitch of Nebraska) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Chani Brikman",
+   "spouse": "Isser Brikman",
+   "centers": [
+    "117668"
+   ],
+   "father": "Rabbi Menachem Hertz",
+   "fatherHe": "הרב מנחם הרץ",
+   "fatherCenter": "419507",
+   "source": "Anash.org, 'L’Chaim: Brikman – Hertz', 13 May 2021 (anash.org/lchaim-brikman-hertz/): the kallah of Edegem, Belgium; Rabbi Menachem Hertz (Chai Center Edegem) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Avromi Vaisfiche",
+   "spouse": "Goldie Vaisfiche",
+   "centers": [
+    "117689"
+   ],
+   "father": "Rabbi Asher Vaisfiche",
+   "fatherHe": "הרב אשר וייספיש",
+   "fatherCenter": "117689",
+   "source": "Anash.org, 'L’Chaim: Vaisfiche – Marasow', 22 Dec 2023 (anash.org/lchaim-vaisfiche-marasow/): the groom of Melville, New York; Rabbi Asher Vaisfiche (Melville & Huntington Chabad Center) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Zelig Weiss",
+   "spouse": "Devorah Weiss",
+   "centers": [
+    "117732"
+   ],
+   "father": "Rabbi Yehuda Weiss",
+   "fatherHe": "הרב יהודה וייס",
+   "fatherCenter": "117649",
+   "source": "Anash.org, 'L’Chaim: Weiss – Block', 28 Nov 2022 (anash.org/lchaim-weiss-block/): the groom of Charlotte, NC; Rabbi Yehuda Weiss (Chabad Center for Jewish Life) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Kraindy Liberow",
+   "spouse": "Shaya Liberow",
+   "centers": [
+    "117812"
+   ],
+   "father": "Rabbi Levi Schapiro",
+   "fatherHe": "הרב לוי שפירא",
+   "fatherCenter": "117654",
+   "source": "Anash.org, 'L’Chaim: Liberow – Schapiro', 23 Aug 2021 (anash.org/lchaim-liberow-schapiro/): the kallah of Manalapan, NJ; Rabbi Levi Schapiro (Chabad Lubavitch of Western Monmouth County) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Chanale Pink",
+   "spouse": "Mendel Pink",
+   "centers": [
+    "117866"
+   ],
+   "father": "Rabbi Levi Feigelstock",
+   "fatherHe": "הרב לוי פייגלשטוק",
+   "fatherCenter": "117866",
+   "source": "Anash.org, 'L’Chaim: Pink – Feigelstock', 4 Jun 2023 (anash.org/lchaim-pink-feigelstock/): the kallah of Asuncion, Paraguay; Rabbi Levi Feigelstock (Chabad of Paraguay) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Mendel Pink",
+   "spouse": "Chanale Pink",
+   "centers": [
+    "117866"
+   ],
+   "father": "Rabbi Shmuel Pink",
+   "fatherHe": "הרב שמואל פינק",
+   "fatherCenter": "2360934",
+   "source": "Anash.org, 'L’Chaim: Pink – Feigelstock', 4 Jun 2023 (anash.org/lchaim-pink-feigelstock/): the groom of Leicester, UK; Rabbi Shmuel Pink (Chabad of Leicester) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Chana Pevzner",
+   "spouse": "Levi Pevzner",
+   "centers": [
+    "117876"
+   ],
+   "father": "Rabbi Avrohom Sternberg",
+   "fatherHe": "הרב אברהם שטרנברג",
+   "fatherCenter": "118000",
+   "source": "Anash.org, 'L’Chaim: Pevzner – Sternberg', 12 Jun 2019 (anash.org/lchaim-pevzner-sternberg/): the kallah of New London, Connecticut; Rabbi Avrohom Sternberg (Chabad of Eastern Connecticut) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Velvil Kahanov",
+   "spouse": "Esther Rochel Kahanov",
+   "centers": [
+    "117889"
+   ],
+   "father": "Rabbi Yoseph Kahanov",
+   "fatherHe": "הרב יוסף כהנוב",
+   "fatherCenter": "117889",
+   "source": "Anash.org, 'L’Chaim: Kahanov – Brackman', 9 Feb 2023 (anash.org/lchaim-kahanov-brackman/): the groom of Jacksonville, FL; Rabbi Yoseph Kahanov (Chabad Lubavitch of Northeast Florida) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Sheina Cunin",
+   "spouse": "Levi Cunin",
+   "centers": [
+    "117944"
+   ],
+   "father": "Rabbi Yehoshua Chincholker",
+   "fatherHe": "הרב יהושע צ׳ינצ׳ולקר",
+   "fatherCenter": "117944",
+   "source": "Anash.org, 'L’Chaim: Cunin – Chincholker', 16 Dec 2019 (anash.org/lchaim-cunin-chincholker/): the kallah of Bloomington, Indiana; Rabbi Yehoshua Chincholker (Chabad House of Bloomington) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Rivka Landa",
+   "spouse": "Yaakov Landa",
+   "centers": [
+    "117951"
+   ],
+   "father": "Rabbi Dov Axelrod",
+   "fatherHe": "הרב דב אקסלרוד",
+   "fatherCenter": "221062",
+   "source": "Anash.org, 'L’Chaim: Landa – Axelrod', 11 May 2021 (anash.org/lchaim-landa-axelrod/): the kallah of Cherkassy, Ukraine; Rabbi Dov Axelrod (Chabad Lubavitch Cherkassy) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Mendel Fischer",
+   "spouse": "Sarah Fischer",
+   "centers": [
+    "118208"
+   ],
+   "father": "Rabbi Zalman Fischer",
+   "fatherHe": "הרב זלמן פישר",
+   "fatherCenter": "118208",
+   "source": "Anash.org, 'L’Chaim: Fischer – Polter', 5 Jul 2021 (anash.org/lchaim-fischer-polter/): the groom of Augusta, Georgia; Rabbi Zalman Fischer (Chabad of Augusta) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Shmuel Itkin",
+   "spouse": "Esther Itkin",
+   "centers": [
+    "118225"
+   ],
+   "father": "Rabbi Yehudah L. Itkin",
+   "fatherCenter": "117722",
+   "source": "Anash.org, 'L’Chaim: Itkin – Levertov', 21 Jun 2023 (anash.org/lchaim-itkin-levertov/): the groom of Scranton, PA; Rabbi Yehudah L. Itkin (Chabad of Scranton) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Esther Miriam Wolf",
+   "spouse": "Menachem Wolf",
+   "centers": [
+    "118276"
+   ],
+   "father": "Rabbi Yonoson Golomb",
+   "fatherHe": "הרב יונתן גולומב",
+   "fatherCenter": "118009",
+   "source": "Anash.org, 'L’Chaim: Wolf – Golomb', 27 Jun 2023 (anash.org/lchaim-wolf-golomb/): the kallah of Sheffield, England; Rabbi Yonoson Golomb (Chabad of Sheffield) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Moshe Kornfeld",
+   "spouse": "Chayale Kornfeld",
+   "centers": [
+    "118319"
+   ],
+   "father": "Rabbi Shmuel Kornfeld",
+   "fatherHe": "הרב שמואל קורנפלד",
+   "fatherCenter": "118319",
+   "source": "Anash.org, 'L’Chaim: Kornfeld – Levin', 27 Jul 2022 (anash.org/lchaim-kornfeld-levin/): the groom of Burbank, CA; Rabbi Shmuel Kornfeld (Chabad of Burbank) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Mendel Goldman",
+   "spouse": "Chaya'le Goldman",
+   "centers": [
+    "6724874"
+   ],
+   "father": "Rabbi Berl Goldman",
+   "fatherHe": "הרב בערל גולדמן",
+   "fatherCenter": "118379",
+   "source": "Anash.org, 'Wedding: Goldman – Wilhelm', 12 Dec 2023 (anash.org/wedding-goldman-wilhelm/): the groom of Gainesville, FL; Rabbi Berl Goldman (Lubavitch Chabad Jewish Student Center) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Mendy Bleich",
+   "spouse": "Mushka Bleich",
+   "centers": [
+    "118416"
+   ],
+   "father": "Rabbi Moshe Bleich",
+   "fatherHe": "הרב משה בלייך",
+   "fatherCenter": "118416",
+   "source": "Anash.org, 'L’Chaim: Bleich – Wineberg', 17 Jun 2022 (anash.org/lchaim-bleich-wineberg/): the groom of Wellesley, MA; Rabbi Moshe Bleich (Wellesley Weston Chabad House) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Mendel Gordon",
+   "spouse": "Rena Gordon",
+   "centers": [
+    "118429"
+   ],
+   "father": "Rabbi Yossi Gordon",
+   "fatherHe": "הרב יוסי גורדון",
+   "fatherCenter": "118429",
+   "source": "Anash.org, 'L’Chaim: Gordon – Pinson', 19 Apr 2021 (anash.org/lchaim-gordon-pinson/): the groom of Woodland Hills, CA; Rabbi Yossi Gordon (Chabad of Woodland Hills & Warner Center) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Chani Eisenbach",
+   "spouse": "Nochum Eisenbach",
+   "centers": [
+    "118476"
+   ],
+   "father": "Rabbi Levy Weber",
+   "fatherHe": "הרב לוי ובר",
+   "fatherCenter": "1773417",
+   "source": "Anash.org, 'L’Chaim: Eisenbach – Weber', 22 Feb 2022 (anash.org/lchaim-eisenbach-weber/): the kallah of Huntingdon Valley, PA; Rabbi Levy Weber (Chabad Israeli Center) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Nochum Eisenbach",
+   "spouse": "Chani Eisenbach",
+   "centers": [
+    "118476"
+   ],
+   "father": "Rabbi Joseph Eisenbach",
+   "fatherHe": "הרב יוסף אייזנבך",
+   "fatherCenter": "118238",
+   "source": "Anash.org, 'L’Chaim: Eisenbach – Weber', 22 Feb 2022 (anash.org/lchaim-eisenbach-weber/): the groom of Litchfield, CT; Rabbi Joseph Eisenbach (Chabad Lubavitch Northwest Connecticut) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Chana Lerman",
+   "spouse": "Mendel Lerman",
+   "centers": [
+    "118517"
+   ],
+   "father": "Rabbi Yosef Chaim Kantor",
+   "fatherHe": "הרב יוסף חיים קנטור",
+   "fatherCenter": "117964",
+   "source": "Anash.org, 'Wedding: Lerman – Kantor', 2 Sep 2019 (anash.org/wedding-lerman-kantor/): the kallah of Bangkok, Thailand; Rabbi Yosef Chaim Kantor (Jewish Community of Thailand) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Mendel Kramer",
+   "spouse": "Esther Malka Kramer",
+   "centers": [
+    "118566"
+   ],
+   "father": "Rabbi Shimon Kramer",
+   "fatherHe": "הרב שמעון קרמר",
+   "fatherCenter": "118566",
+   "source": "Anash.org, 'L’Chaim: Kramer – Friedman', 18 Feb 2024 (anash.org/lchaim-kramer-friedman/): the groom of Merrick, NY; Rabbi Shimon Kramer (Chabad Center for Jewish Life) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Shmuel Hecht",
+   "spouse": "Chana Hecht",
+   "centers": [
+    "118585"
+   ],
+   "father": "Rabbi Yisroel Hecht",
+   "fatherHe": "הרב ישראל העכט",
+   "fatherCenter": "118585",
+   "source": "Anash.org, 'L’Chaim: Hecht – Simpson', 7 Apr 2024 (anash.org/lchaim-hecht-simpson/): the groom of Sunnyvale, CA; Rabbi Yisroel Hecht (Chabad of Sunnyvale) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Naftoli Shanowitz",
+   "spouse": "Chaya Mushka Shanowitz",
+   "centers": [
+    "282401",
+    "7107123"
+   ],
+   "father": "Rabbi Yossi Shanowitz",
+   "fatherHe": "הרב יוסי שנוביץ",
+   "fatherCenter": "118194",
+   "source": "Anash.org, 'L’Chaim: Shanowitz – Hecht', 29 Nov 2023 (anash.org/lchaim-shanowitz-hecht/): the groom of Westmount, Quebec; Rabbi Yossi Shanowitz (Chabad of Westmount Educational Centre) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Devorah Leah Paltiel",
+   "spouse": "Dovi Paltiel",
+   "centers": [
+    "299072"
+   ],
+   "father": "Rabbi Zvi Konikov",
+   "fatherHe": "הרב צבי קוניקוב",
+   "fatherCenter": "117603",
+   "source": "Anash.org, 'L’Chaim: Paltiel – Konikov', 15 Dec 2022 (anash.org/lchaim-paltiel-kanikov/): the kallah of Satellite Beach, FL; Rabbi Zvi Konikov (Chabad of the Space & Treasure Coasts) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Dovi Paltiel",
+   "spouse": "Devorah Leah Paltiel",
+   "centers": [
+    "299072"
+   ],
+   "father": "Rabbi Mendy Paltiel",
+   "fatherHe": "הרב מענדל פלטיאל",
+   "fatherCenter": "299072",
+   "source": "Anash.org, 'L’Chaim: Paltiel – Konikov', 15 Dec 2022 (anash.org/lchaim-paltiel-kanikov/): the groom of Laguna Niguel, CA; Rabbi Mendy Paltiel (Chabad Jewish Center of Laguna Niguel) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Mendel Backman",
+   "spouse": "Brocha Backman",
+   "centers": [
+    "486805"
+   ],
+   "father": "Rabbi Simcha Backman",
+   "fatherHe": "הרב שמחה בקמן",
+   "fatherCenter": "118358",
+   "source": "Anash.org, 'L’Chaim: Backman – Block', 18 Jun 2023 (anash.org/lchaim-backman-block/): the groom of Glendale, CA; Rabbi Simcha Backman (Chabad of Glendale and the Foothill Communities) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Menachem Lazaroff",
+   "spouse": "Moussie Lazaroff",
+   "centers": [
+    "512666"
+   ],
+   "father": "Rabbi Yossi Lazaroff",
+   "fatherHe": "הרב יוסי לזרוף",
+   "fatherCenter": "512666",
+   "source": "Anash.org, 'L’Chaim: Lazaroff – Feller', 20 Sep 2022 (anash.org/lchaim-lazaroff-feller/): the groom of College Station, TX; Rabbi Yossi Lazaroff (Rohr Chabad Jewish Center at Texas A&M University) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Menachem Deren",
+   "spouse": "Mussie Deren",
+   "centers": [
+    "2901465"
+   ],
+   "father": "Rabbi Yossi Deren",
+   "fatherHe": "הרב יוסי דרן",
+   "fatherCenter": "118218",
+   "source": "Anash.org, 'L’Chaim: Deren – Shmotkin', 9 Mar 2020 (anash.org/lchaim-deren-shmotkin/): the groom of Greenwich, CT; Rabbi Yossi Deren (Chabad Lubavitch of Greenwich) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Mendel Baitelman",
+   "spouse": "Leah Baitelman",
+   "centers": [
+    "4934028"
+   ],
+   "father": "Rabbi Yosef Y. Baitelman",
+   "fatherHe": "הרב יוסף י׳ בייטלמן",
+   "fatherCenter": "118348",
+   "source": "Anash.org, 'L’Chaim: Baitelman – Harlig', 25 Sep 2019 (anash.org/lchaim-baitelman-harlig/): the groom of Studio City, CA; Rabbi Yosef Y. Baitelman (Chabad of Studio City) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Levi Danow",
+   "spouse": "Leah Danow",
+   "centers": [
+    "5153625"
+   ],
+   "father": "Rabbi Michoel Danow",
+   "fatherHe": "הרב מיכאל דנוב",
+   "fatherCenter": "517342",
+   "source": "Anash.org, 'L’Chaim: Danow – Shemtov', 22 Jul 2020 (anash.org/lchaim-danow-shemtov/): the groom of Leeds, UK; Rabbi Michoel Danow (Chabad Lubavitch at Leeds Campus) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Rivkah Chein",
+   "spouse": "Mendel Chein",
+   "centers": [
+    "5276455"
+   ],
+   "father": "Rabbi Avrohom Sternberg",
+   "fatherHe": "הרב אברהם שטרנברג",
+   "fatherCenter": "118000",
+   "source": "Anash.org, 'L’Chaim: Chein – Sternberg', 8 Nov 2019 (anash.org/lchaim-chein-sternberg/): the kallah of New London, CT; Rabbi Avrohom Sternberg (Chabad of Eastern Connecticut) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Simi Itzinger",
+   "spouse": "Shneur Itzinger",
+   "centers": [
+    "5333495"
+   ],
+   "father": "Rabbi Zushe Greenberg",
+   "fatherHe": "הרב זושא גרינברג",
+   "fatherCenter": "117710",
+   "source": "Anash.org, 'L’Chaim: Itzinger – Greenberg', 28 Jul 2021 (anash.org/lchaim-itzinger-greenberg/): the kallah of Solon, Ohio; Rabbi Zushe Greenberg (Chabad Jewish Center of Solon) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Sheina Caytak",
+   "spouse": "Moshe Caytak",
+   "centers": [
+    "5456142"
+   ],
+   "father": "Rabbi Yosef Yitzchok Amar",
+   "fatherHe": "הרב יוסף יצחק עמר",
+   "fatherCenter": "118343",
+   "source": "Anash.org, 'L’Chaim: Caytak – Amar', 8 Mar 2021 (anash.org/lchaim-caytak-amar/): the kallah of Pontault-Combault, France; Rabbi Yosef Yitzchok Amar (Beth Habad Seine et Marne) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Mushka New",
+   "spouse": "Yosef New",
+   "centers": [
+    "5527594"
+   ],
+   "father": "Rabbi Chanoch Kaplan",
+   "fatherHe": "הרב חנוך קפלן",
+   "fatherCenter": "118465",
+   "source": "Anash.org, 'L’Chaim: New – Kaplan', 8 Jul 2021 (anash.org/lchaim-new-kaplan/): the kallah of Franklin Lakes, NJ; Rabbi Chanoch Kaplan (Chabad Jewish Center of NWBC) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Yosef New",
+   "spouse": "Mushka New",
+   "centers": [
+    "5527594"
+   ],
+   "father": "Rabbi Ruvi New",
+   "fatherHe": "הרב רובי ניו",
+   "fatherCenter": "118367",
+   "source": "Anash.org, 'L’Chaim: New – Kaplan', 8 Jul 2021 (anash.org/lchaim-new-kaplan/): the groom of Boca Raton, FL; Rabbi Ruvi New (Chabad of East Boca Raton) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Chaya Minsky",
+   "spouse": "Levi Minsky",
+   "centers": [
+    "5597418"
+   ],
+   "father": "Rabbi Mendy Deitsch",
+   "fatherHe": "הרב מענדל דייטש",
+   "fatherCenter": "118252",
+   "source": "Anash.org, 'L’Chaim: Minsky – Deitsch', 15 Apr 2021 (anash.org/lchaim-minsky-deitsch/): the kallah of Chandler, AZ; Rabbi Mendy Deitsch (Chabad of the East Valley) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Rivky Hertzel",
+   "spouse": "Mendy Hertzel",
+   "centers": [
+    "5626382"
+   ],
+   "father": "Rabbi Yosef Greenberg",
+   "fatherHe": "הרב יוסף גרינברג",
+   "fatherCenter": "117927",
+   "source": "Anash.org, 'L’Chaim: Hertzel – Greenberg', 7 Jan 2021 (anash.org/lchaim-hertzel-greenberg/): the kallah of Anchorage, Alaska; Rabbi Yosef Greenberg (Lubavitch Jewish Center of Alaska) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Emanuel Shimonov",
+   "spouse": "Miriam Shimonov",
+   "centers": [
+    "5818525"
+   ],
+   "father": "Rabbi Daniel Shimonov",
+   "fatherHe": "הרב דניאל שמעונוב",
+   "fatherCenter": "117787",
+   "source": "Anash.org, 'L’Chaim: Shimonov – Melamed', 5 Aug 2021 (anash.org/lchaim-shimonov-melamed/): the groom of Calgary, Canada; Rabbi Daniel Shimonov (Chabad Lubavitch of Alberta) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Mendel Gurary",
+   "spouse": "Nechama Gurary",
+   "centers": [
+    "5830497"
+   ],
+   "father": "Rabbi Nosson Gurary",
+   "fatherHe": "הרב נתן גוראריה",
+   "fatherCenter": "118316",
+   "source": "Anash.org, 'L’Chaim: Gurary – Naparstek', 4 Aug 2021 (anash.org/lchaim-gurary-naparstek/): the groom of Simi Valley, CA; Rabbi Nosson Gurary (Chabad of Simi Valley) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Mendel Goldman",
+   "spouse": "Basya Goldman",
+   "centers": [
+    "5941552"
+   ],
+   "father": "Rabbi Ovadia Goldman",
+   "fatherHe": "הרב עובדיה גולדמן",
+   "fatherCenter": "118273",
+   "source": "Anash.org, 'Wedding: Goldman – Alperowitz', 30 Jun 2022 (anash.org/wedding-goldman-alperowitz/): the groom of Oklahoma City; Rabbi Ovadia Goldman (Chabad Community Center For Jewish Life and Learning) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Mendy Schanowitz",
+   "spouse": "Chaya Schanowitz",
+   "centers": [
+    "5985625"
+   ],
+   "father": "Rabbi Yisroel Schanowitz",
+   "fatherHe": "הרב ישראל שנוביץ",
+   "fatherCenter": "118354",
+   "source": "Anash.org, 'L’Chaim: Schanowitz – Gurevitz', 28 Jan 2022 (anash.org/lchaim-schanowitz-gurevitz/): the groom of Las Vegas, NV; Rabbi Yisroel Schanowitz (Chabad of Summerlin) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Avi Cunin",
+   "spouse": "Ita Cunin",
+   "centers": [
+    "6040554"
+   ],
+   "father": "Rabbi Zushe Cunin",
+   "fatherHe": "הרב זושא קונין",
+   "fatherCenter": "117562",
+   "source": "Anash.org, 'L’Chaim: Cunin – Hertz', 1 Sep 2021 (anash.org/lchaim-cunin-hertz/): the groom of Pacific Palisades, California; Rabbi Zushe Cunin (Chabad of Pacific Palisades) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Rivkah Mayzlesh",
+   "spouse": "Sholom Dov Ber Mayzlesh",
+   "centers": [
+    "6342563"
+   ],
+   "father": "Rabbi Menachem Gurary",
+   "fatherHe": "הרב מנחם גוראריה",
+   "fatherCenter": "6624983",
+   "source": "Anash.org, 'L’Chaim: Mayzlesh – Gurary', 9 Jun 2022 (anash.org/lchaim-mayzlesh-gurary/): the kallah of Buffalo, NY; Rabbi Menachem Gurary (Chabad of the Southtowns) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Mindy Katz",
+   "spouse": "Levi Katz",
+   "centers": [
+    "6429432"
+   ],
+   "father": "Rabbi Yaakov Zucker",
+   "fatherHe": "הרב יעקב צוקר",
+   "fatherCenter": "118196",
+   "source": "Anash.org, 'L’Chaim: Katz – Zucker', 18 May 2023 (anash.org/lchaim-katz-zucker/): the kallah of Key West, FL; Rabbi Yaakov Zucker (Chabad Jewish Center of the Florida Keys) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Levi Katz",
+   "spouse": "Mindy Katz",
+   "centers": [
+    "6429432"
+   ],
+   "father": "Rabbi Menachem Katz",
+   "fatherHe": "הרב מנחם כץ",
+   "fatherCenter": "117883",
+   "source": "Anash.org, 'L’Chaim: Katz – Zucker', 18 May 2023 (anash.org/lchaim-katz-zucker/): the groom of Surfside, FL; Rabbi Menachem Katz (The Aleph Institute) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Rivka Rotenstreich",
+   "spouse": "Mendy Rotenstreich",
+   "centers": [
+    "6640772"
+   ],
+   "father": "Rabbi Leibel Stolik",
+   "fatherHe": "הרב לייבל סטוליק",
+   "fatherCenter": "427841",
+   "source": "Anash.org, 'L’Chaim: Rotenstreich – Stolik', 11 Jan 2023 (anash.org/lchaim-rotenstreich-stolik/): the kallah of Lantana, FL; Rabbi Leibel Stolik (Chabad of South Palm Beach) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Mendel Spalter",
+   "spouse": "Yehudis Spalter",
+   "centers": [
+    "6660858"
+   ],
+   "father": "Rabbi Yisroel Spalter",
+   "fatherHe": "הרב ישראל שפלטר",
+   "fatherCenter": "118198",
+   "source": "Anash.org, 'L’Chaim: Spalter – Kaplan', 1 Oct 2021 (anash.org/lchaim-spalter-kaplan/): the groom of Weston, Florida; Rabbi Yisroel Spalter (Chabad of Weston Center for Jewish Life) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Mendy Laufer",
+   "spouse": "Rivka Laufer",
+   "centers": [
+    "6706826"
+   ],
+   "father": "Rabbi Yossi Laufer",
+   "fatherHe": "הרב יוסי לאופר",
+   "fatherCenter": "117949",
+   "source": "Anash.org, 'L’Chaim: Laufer – Rodal', 20 Nov 2023 (anash.org/lchaim-laufer-rodal/): the groom of Warwick, RI; Rabbi Yossi Laufer (Chabad of West Bay Chai Center) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Mushka Pevzner",
+   "spouse": "Sholom Ber Pevzner",
+   "centers": [
+    "6782748"
+   ],
+   "father": "Rabbi Menachem Vorst",
+   "fatherHe": "הרב מנחם וורסט",
+   "fatherCenter": "117649",
+   "source": "Anash.org, 'L’Chaim: Pevzner – Vorst', 14 Aug 2023 (anash.org/lchaim-pevzner-vorst/): the kallah of Charlotte, North Carolina; Rabbi Menachem Vorst (Chabad Center for Jewish Life) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Menachem Mendel Greenberg",
+   "spouse": "Miriam Greenberg",
+   "centers": [
+    "6838448"
+   ],
+   "father": "Rabbi Shalom D. Greenberg",
+   "fatherCenter": "118285",
+   "source": "Anash.org, 'L’Chaim: Greenberg – Katz', 19 Apr 2023 (anash.org/lchaim-greenberg-katz/): the groom of Shanghai, China; Rabbi Shalom D. Greenberg (Shanghai Jewish Center) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Reuvi Mayer",
+   "spouse": "Shani Mayer",
+   "centers": [
+    "118528",
+    "6867362"
+   ],
+   "father": "Rabbi Shlomo Mayer",
+   "fatherHe": "הרב שלמה מאיר",
+   "fatherCenter": "6867362",
+   "source": "Anash.org, 'L’Chaim: Mayer – Weber', 5 Mar 2024 (anash.org/lchaim-mayer-weber/): the groom of Charlottesville, VA; Rabbi Shlomo Mayer (Chabad of Charlottesville) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Miriam Maryasha Serebryanski",
+   "spouse": "Moishy Serebryanski",
+   "centers": [
+    "6976084"
+   ],
+   "father": "Rabbi Boruch Shmuel Liberow",
+   "fatherHe": "הרב ברוך שמואל ליברוב",
+   "fatherCenter": "395367",
+   "source": "Anash.org, 'L’Chaim: Serebryanski – Liberow', 22 Sep 2022 (anash.org/lchaim-serebryanski-liberow/): the kallah of Boca Raton, FL; Rabbi Boruch Shmuel Liberow (Chabad Student Center) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Sheina Matusof",
+   "spouse": "Schneur Matusof",
+   "centers": [
+    "7417922"
+   ],
+   "father": "Rabbi Yonoson Golomb",
+   "fatherHe": "הרב יונתן גולומב",
+   "fatherCenter": "118009",
+   "source": "Anash.org, 'L’Chaim: Matusof – Golomb', 4 Mar 2021 (anash.org/lchaim-matusof-golomb/): the kallah of Sheffield, UK; Rabbi Yonoson Golomb (Chabad of Sheffield) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Chayale Labkowski",
+   "spouse": "Dovid Labkowski",
+   "centers": [
+    "extra-us-williamsville-labkovski"
+   ],
+   "father": "Rabbi Zelig Ashkenazi",
+   "fatherHe": "הרב זעליג אשכנזי",
+   "fatherCenter": "118302",
+   "source": "Anash.org, 'L’Chaim: Labkowski – Ashkenazi', 10 Aug 2020 (anash.org/lchaim-labkowski-ashkenazi/): the kallah of Yekaterinburg, Russia; Rabbi Zelig Ashkenazi (Chabad Lubavitch of Yekaterinburg) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Chaya Sufrin",
+   "spouse": "Yosef Chaim Sufrin",
+   "centers": [
+    "1327970",
+    "1680966"
+   ],
+   "father": "Rabbi Hillel Baron",
+   "fatherHe": "הרב הלל ברון",
+   "fatherCenter": "117635",
+   "source": "COLlive, 'L’Chaim: Sufrin – Baron', 3 Nov 2009 (collive.com/lchaim-sufrin-baron/): the kallah of Columbia, Maryland; Rabbi Hillel Baron (Lubavitch Center of Howard County) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Chana Pewzner",
+   "spouse": "Mendy Pewzner",
+   "centers": [
+    "2052403"
+   ],
+   "father": "Rabbi Yehudah L. Itkin",
+   "fatherCenter": "117722",
+   "source": "COLlive, 'Wedding: Pewzner – Itkin', 5 Sep 2010 (collive.com/wedding-pewzner-itkin/): the kallah of Scranton, PA; Rabbi Yehudah L. Itkin (Chabad of Scranton) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Mendy Pewzner",
+   "spouse": "Chana Pewzner",
+   "centers": [
+    "2052403"
+   ],
+   "father": "Rabbi Shmuel Pewzner",
+   "fatherHe": "הרב שמואל פבזנר",
+   "fatherCenter": "117713",
+   "source": "COLlive, 'Wedding: Pewzner – Itkin', 5 Sep 2010 (collive.com/wedding-pewzner-itkin/): the groom of Harrisburg, PA; Rabbi Shmuel Pewzner (Chabad Lubavitch of Harrisburg) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Sara New",
+   "spouse": "Mendel New",
+   "centers": [
+    "117893"
+   ],
+   "father": "Rabbi Ephraim Silverman",
+   "fatherHe": "הרב אפרים סילברמן",
+   "fatherCenter": "117893",
+   "source": "COLlive, 'L’Chaim: New – Silverman', 19 Apr 2024 (collive.com/lchaim-new-silverman/): the kallah of Marietta, GA; Rabbi Ephraim Silverman (Chabad Lubavitch of Cobb County) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Mendel Katzman",
+   "spouse": "Chaya Katzman",
+   "centers": [
+    "118317"
+   ],
+   "father": "Rabbi Shmuel Katzman",
+   "fatherHe": "הרב שמואל כצמן",
+   "fatherCenter": "118317",
+   "source": "COLlive, 'L’Chaim: Katzman – Fried', 16 Mar 2016 (collive.com/lchaim-katzman-fried/): the groom of The Hague, Holland; Rabbi Shmuel Katzman (Chabad at the Hague) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Mushka Wilhelm",
+   "spouse": "Chaim Wilhelm",
+   "centers": [
+    "1676554"
+   ],
+   "father": "Rabbi Yitzchok Raskin",
+   "fatherHe": "הרב יצחק רסקין",
+   "fatherCenter": "117736",
+   "source": "COLlive, 'L’Chaim: Wilhelm – Raskin', 30 Dec 2009 (collive.com/lchaim-wilhelm-raskin/): the kallah of Burlington, Vermont; Rabbi Yitzchok Raskin (Chabad of Vermont) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Chaya Blecher",
+   "spouse": "Zalman Blecher",
+   "centers": [
+    "1618146"
+   ],
+   "father": "Rabbi Yehuda Shemtov",
+   "fatherHe": "הרב יהודה שם טוב",
+   "fatherCenter": "1618143",
+   "source": "COLlive, 'L’Chaim: Blecher – Shemtov', 7 Nov 2013 (collive.com/lchaim-blecher-shemtov/): the kallah of Yardley, PA; Rabbi Yehuda Shemtov (The Shul at Yardley) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Levik Loschak",
+   "spouse": "Libby Loschak",
+   "centers": [
+    "117567"
+   ],
+   "father": "Rabbi Mendel Loschak",
+   "fatherHe": "הרב מענדל לושק",
+   "fatherCenter": "117567",
+   "source": "COLlive, 'L’Chaim: Loschak – Goodfriend', 16 Apr 2024 (collive.com/lchaim-loschak-goodfriend/): the groom of S. Barbara, CA; Rabbi Mendel Loschak (Chabad of S. Barbara) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Chaya Vorovitch",
+   "spouse": "Moshe Zalman Vorovitch",
+   "centers": [
+    "117609"
+   ],
+   "father": "Rabbi Yossi Jacobson",
+   "fatherHe": "הרב יוסי יעקבסון",
+   "fatherCenter": "117609",
+   "source": "COLlive, 'L’Chaim: Vorovitch – Jacobson', 16 Jan 2024 (collive.com/lchaim-vorovitch-jacobson/): the kallah of Des Moines, IA; Rabbi Yossi Jacobson (Lubavitch of Iowa) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Dovid Grossbaum",
+   "spouse": "Chana Grossbaum",
+   "centers": [
+    "117619"
+   ],
+   "father": "Rabbi Avrohom Grossbaum",
+   "fatherHe": "הרב אברהם גרוסבאום",
+   "fatherCenter": "117619",
+   "source": "COLlive, 'Wedding: Grossbaum – Vogel', 16 Nov 2018 (collive.com/wedding-grossbaum-vogel/): the groom of Indianapolis, IN; Rabbi Avrohom Grossbaum (Lubavitch of Indiana - Chabad Center for Jewish Life) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Shaina Olidort",
+   "spouse": "Eli Olidort",
+   "centers": [
+    "117627"
+   ],
+   "father": "Rabbi Alter Bukiet",
+   "fatherHe": "הרב אלטער בוקיעט",
+   "fatherCenter": "117627",
+   "source": "COLlive, 'L’Chaim: Olidort – Bukiet', 24 Apr 2012 (collive.com/lchaim-olidort-bukiet/): the kallah of Lexington, MA; Rabbi Alter Bukiet (Chabad Center of Lexington) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Rivka Gordon",
+   "spouse": "Yaakov Dovid Gordon",
+   "centers": [
+    "117632"
+   ],
+   "father": "Rabbi Yehuda Pink",
+   "fatherHe": "הרב יהודה פינק",
+   "fatherCenter": "4915608",
+   "source": "COLlive, 'Wedding: Gordon – Pink', 22 Jul 2024 (collive.com/wedding-gordon-pink/): the kallah of Solihull, England; Rabbi Yehuda Pink (Chabad Lubavitch of Solihull and Warwickshire) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Hindy Wilansky",
+   "spouse": "Levi Wilansky",
+   "centers": [
+    "117638"
+   ],
+   "father": "Rabbi Yoseph Naparstek",
+   "fatherHe": "הרב יוסף נפרסטק",
+   "fatherCenter": "117725",
+   "source": "COLlive, 'L’Chaim: Wilansky – Naparstek', 1 Nov 2015 (collive.com/lchaim-wilansky-naparstek/): the kallah of Myrtle Beach, SC; Rabbi Yoseph Naparstek (Chabad of Myrtle Beach) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Levi Wilansky",
+   "spouse": "Hindy Wilansky",
+   "centers": [
+    "117638"
+   ],
+   "father": "Rabbi Moshe Wilansky",
+   "fatherHe": "הרב משה וילנסקי",
+   "fatherCenter": "117638",
+   "source": "COLlive, 'L’Chaim: Wilansky – Naparstek', 1 Nov 2015 (collive.com/lchaim-wilansky-naparstek/): the groom of Portland, Maine; Rabbi Moshe Wilansky (Chabad Lubavitch of Maine) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Mendel Chazanow",
+   "spouse": "Leah Chazanow",
+   "centers": [
+    "117654"
+   ],
+   "father": "Rabbi Boruch Chazanow",
+   "fatherHe": "הרב ברוך חזנוב",
+   "fatherCenter": "117654",
+   "source": "COLlive, 'L’Chaim: Chazanow – Fine', 12 Apr 2019 (collive.com/lchaim-chazanow-fine/): the groom of Manalapan, NJ/Atlanta; Rabbi Boruch Chazanow (Chabad Lubavitch of Western Monmouth County) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Zevy Geisinsky",
+   "spouse": "Shani Geisinsky",
+   "centers": [
+    "117687"
+   ],
+   "father": "Rabbi Yoseph Y. Geisinsky",
+   "fatherHe": "הרב יוסף י׳ גייסינסקי",
+   "fatherCenter": "120059",
+   "source": "COLlive, 'L’Chaim: Geisinsky – Schochet', 26 Feb 2013 (collive.com/lchaim-geisinsky-schochet/): the groom of Great Neck, NY; Rabbi Yoseph Y. Geisinsky (Chabad Hebrew School) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Draizy Junik",
+   "spouse": "Eliyahu Junik",
+   "centers": [
+    "117736"
+   ],
+   "father": "Rabbi Yitzchok Raskin",
+   "fatherHe": "הרב יצחק רסקין",
+   "fatherCenter": "117736",
+   "source": "COLlive, 'L’Chaim: Junik – Raskin', 17 Oct 2012 (collive.com/lchaim-junik-raskin/): the kallah of Burlington, Vermont; Rabbi Yitzchok Raskin (Chabad of Vermont) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Menachem Mendel Altein",
+   "spouse": "Devorah Leah Altein",
+   "centers": [
+    "117789",
+    "4749846"
+   ],
+   "father": "Rabbi Avrohom Altein",
+   "fatherHe": "הרב אברהם אלטיין",
+   "fatherCenter": "117789",
+   "source": "COLlive, 'L’Chaim: Altein – Gerlitzky', 19 Feb 2018 (collive.com/lchaim-altein-gerlitzky/): the groom of Winnipeg, Canada; Rabbi Avrohom Altein (Chabad-Lubavitch of Winnipeg) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Chaya Mushka Gordon",
+   "spouse": "Yochonon Gordon",
+   "centers": [
+    "117853"
+   ],
+   "father": "Rabbi Yisroel Diskin",
+   "fatherHe": "הרב ישראל דיסקין",
+   "fatherCenter": "117853",
+   "source": "COLlive, 'Wedding: Gordon – Diskin', 2 Jun 2009 (collive.com/wedding-gordon-diskin/): the kallah of Munich, Germany; Rabbi Yisroel Diskin (Chabad Lubawitsch Munich) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Berel Paltiel",
+   "spouse": "Esti Paltiel",
+   "centers": [
+    "117897"
+   ],
+   "father": "Rabbi Shalom Moshe Paltiel",
+   "fatherHe": "הרב שלום משה פלטיאל",
+   "fatherCenter": "117897",
+   "source": "COLlive, 'L’Chaim: Paltiel – Lustig', 29 Oct 2015 (collive.com/lchaim-paltiel-lustig/): the groom of Port Washington, NY; Rabbi Shalom Moshe Paltiel (Chabad of Port Washington) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Avremi Zippel",
+   "spouse": "Sheina Zippel",
+   "centers": [
+    "117910"
+   ],
+   "father": "Rabbi Benny Zippel",
+   "fatherHe": "הרב בני זיפל",
+   "fatherCenter": "117910",
+   "source": "COLlive, 'L’Chaim: Zippel – Levin', 15 Oct 2013 (collive.com/lchaim-zippel-levin/): the groom of Salt Lake City, Utah; Rabbi Benny Zippel (Chabad Lubavitch of Utah) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Esther Teldon",
+   "spouse": "Moshe Teldon",
+   "centers": [
+    "117918"
+   ],
+   "father": "Rabbi Dovid Flinkenstein",
+   "fatherHe": "הרב דוד פלינקנשטיין",
+   "fatherCenter": "117918",
+   "source": "COLlive, 'L’Chaim: Teldon – Flinkenstein', 7 Nov 2011 (collive.com/lchaim-teldon-flinkenstein/): the kallah of Wilmette, IL; Rabbi Dovid Flinkenstein (Chabad of Wilmette - Center for Jewish Life and Learning) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Chaya Block",
+   "spouse": "Sholom Block",
+   "centers": [
+    "117926"
+   ],
+   "father": "Rabbi Yossi Friedman",
+   "fatherHe": "הרב יוסי פרידמן",
+   "fatherCenter": "117538",
+   "source": "COLlive, 'L’Chaim: Block – Friedman', 1 Oct 2017 (collive.com/lchaim-block-friedman/): the kallah of Birmingham, Alabama; Rabbi Yossi Friedman (Chabad of Alabama) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Sholom Eilfort",
+   "spouse": "Mushka Eilfort",
+   "centers": [
+    "117941"
+   ],
+   "father": "Rabbi Yeruchem Eilfort",
+   "fatherHe": "הרב ירוחם איילפורט",
+   "fatherCenter": "117941",
+   "source": "COLlive, 'L’Chaim: Eilfort – Alperowics', 4 Jul 2024 (collive.com/lchaim-eilfort-alperowics/): the groom of Carlsbad, CA; Rabbi Yeruchem Eilfort (Chabad at La Costa) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Chaya Wilansky",
+   "spouse": "Yaakov Wilansky",
+   "centers": [
+    "117965"
+   ],
+   "father": "Rabbi Avremel Kotlarsky",
+   "fatherHe": "הרב אברימל קוטלרסקי",
+   "fatherCenter": "117691",
+   "source": "COLlive, 'L’Chaim: Wilansky – Kotlarsky', 28 Mar 2011 (collive.com/lchaim-wilansky-kotlarsky/): the kallah of New City, NY; Rabbi Avremel Kotlarsky (Chabad of Rockland) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Mayer Gurkov",
+   "spouse": "Chanie B. Gurkov",
+   "centers": [
+    "117992",
+    "5653140"
+   ],
+   "father": "Rabbi Michel Gurkov",
+   "fatherHe": "הרב מיכל גורקוב",
+   "fatherCenter": "117992",
+   "source": "COLlive, 'L’Chaim: Gurkov – Minsky', 18 Jun 2014 (collive.com/lchaim-gurkov-minsky/): the groom of Wayne, NJ; Rabbi Michel Gurkov (Chabad Center of Passaic County) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Sossie Namdar",
+   "spouse": "Daniel Namdar",
+   "centers": [
+    "117998"
+   ],
+   "father": "Rabbi Mordechai Shain",
+   "fatherHe": "הרב מרדכי שיין",
+   "fatherCenter": "117998",
+   "source": "COLlive, 'L’Chaim: Namdar – Shain', 15 Apr 2024 (collive.com/lchaim-namdar-shain/): the kallah of Tenafly, NJ; Rabbi Mordechai Shain (Lubavitch on the Palisades) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Mushky Schwei",
+   "spouse": "Aizik Schwei",
+   "centers": [
+    "118000",
+    "6978333"
+   ],
+   "father": "Rabbi Avrohom Sternberg",
+   "fatherHe": "הרב אברהם שטרנברג",
+   "fatherCenter": "118000",
+   "source": "COLlive, 'L’Chaim: Schwei – Sternberg', 20 Sep 2015 (collive.com/lchaim-schwei-sternberg/): the kallah of New London, CT; Rabbi Avrohom Sternberg (Chabad of Eastern Connecticut) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Menachem Mendel Kalmanson",
+   "spouse": "Goldy Kalmanson",
+   "centers": [
+    "118177"
+   ],
+   "father": "Rabbi Yosef Y. Kalmanson",
+   "fatherHe": "הרב יוסף י׳ קלמנסון",
+   "fatherCenter": "118177",
+   "source": "COLlive, 'L’Chaim: Kalmanson – Junik', 23 Dec 2020 (collive.com/lchaim-kalmanson-junik/): the groom of Mason, Ohio; Rabbi Yosef Y. Kalmanson (The Jewish Discovery Center) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Levi Farkash",
+   "spouse": "Mina Farkash",
+   "centers": [
+    "118195"
+   ],
+   "father": "Rabbi Mordechai Farkash",
+   "fatherHe": "הרב מרדכי פרקש",
+   "fatherCenter": "118195",
+   "source": "COLlive, 'L’Chaim: Farkash – New', 26 Sep 2017 (collive.com/lchaim-farkash-new/): the groom of Bellevue, Washington; Rabbi Mordechai Farkash (Eastside Torah Center - Chabad) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Sholom Posner",
+   "spouse": "Sarale Posner",
+   "centers": [
+    "118229"
+   ],
+   "father": "Rabbi Shimon H. Posner",
+   "fatherCenter": "118229",
+   "source": "COLlive, 'L’Chaim: Posner – Bergstein', 3 Mar 2024 (collive.com/lchaim-posner-bergstein/): the groom of Rancho Mirage, CA; Rabbi Shimon H. Posner (Chabad of Rancho Mirage - The Torah Oasis) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Rivky Oirechman",
+   "spouse": "Ari Oirechman",
+   "centers": [
+    "118356"
+   ],
+   "father": "Rabbi Avraham Bernstein",
+   "fatherHe": "הרב אברהם ברנשטיין",
+   "fatherCenter": "118395",
+   "source": "COLlive, 'L’Chaim: Oirechman – Bernstein', 23 Sep 2023 (collive.com/lchaim-oirechman-bernstein/): the kallah of Freehold, NJ; Rabbi Avraham Bernstein (Chabad of Freehold) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Ari Oirechman",
+   "spouse": "Rivky Oirechman",
+   "centers": [
+    "118356"
+   ],
+   "father": "Rabbi Schneur Zalman Oirechman",
+   "fatherHe": "הרב שניאור זלמן אוירכמן",
+   "fatherCenter": "118356",
+   "source": "COLlive, 'L’Chaim: Oirechman – Bernstein', 23 Sep 2023 (collive.com/lchaim-oirechman-bernstein/): the groom of Tallahassee, FL; Rabbi Schneur Zalman Oirechman (Chabad Lubavitch of the Panhandle - Tallahassee) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Nechama Deutch",
+   "spouse": "Avraham Deutch",
+   "centers": [
+    "118454"
+   ],
+   "father": "Rabbi Chaim Greisman",
+   "fatherHe": "הרב חיים גרייסמן",
+   "fatherCenter": "118454",
+   "source": "COLlive, 'L’Chaim: Deutch – Greisman', 6 Sep 2023 (collive.com/lchaim-deutch-greisman/): the kallah of Stockholm, Sweden; Rabbi Chaim Greisman (Chabad of Stockholm) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Moussia Raskin",
+   "spouse": "Levi Raskin",
+   "centers": [
+    "118518"
+   ],
+   "father": "Rabbi Avrohom Blesofsky",
+   "fatherHe": "הרב אברהם בלסופסקי",
+   "fatherCenter": "118518",
+   "source": "COLlive, 'L’Chaim: Raskin – Blesofsky', 17 Feb 2022 (collive.com/lchaim-raskin-blesofsky/): the kallah of Scotch Plains, NJ; Rabbi Avrohom Blesofsky (Chabad of Union County) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Mushka Bluming",
+   "spouse": "Menachem Mendel Bluming",
+   "centers": [
+    "118525"
+   ],
+   "father": "Rabbi Mendel Lifshitz",
+   "fatherHe": "הרב מענדל ליפשיץ",
+   "fatherCenter": "118662",
+   "source": "COLlive, 'L’Chaim: Bluming – Lifshitz', 5 Jul 2025 (collive.com/lchaim-bluming-lifshitz/): the kallah of Boise, Idaho; Rabbi Mendel Lifshitz (Chabad Lubavitch of Idaho) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Menachem Mendel Bluming",
+   "spouse": "Mushka Bluming",
+   "centers": [
+    "118525"
+   ],
+   "father": "Rabbi Zalman Bluming",
+   "fatherHe": "הרב זלמן בלומינג",
+   "fatherCenter": "118525",
+   "source": "COLlive, 'L’Chaim: Bluming – Lifshitz', 5 Jul 2025 (collive.com/lchaim-bluming-lifshitz/): the groom of Chapel Hill, NC; Rabbi Zalman Bluming (Chabad of Durham / Chapel Hill) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Chava Mushka Dubov",
+   "spouse": "Mendel Dubov",
+   "centers": [
+    "118550"
+   ],
+   "father": "Rabbi Asher Herson",
+   "fatherHe": "הרב אשר הרסון",
+   "fatherCenter": "117659",
+   "source": "COLlive, 'L’Chaim: Dubov – Herson', 12 Nov 2009 (collive.com/lchaim-dubov-herson/): the kallah of Rockaway, NJ; Rabbi Asher Herson (Chabad Center of Northwest New Jersey) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Lieba Wolf",
+   "spouse": "Mendel Wolf",
+   "centers": [
+    "118560"
+   ],
+   "father": "Rabbi Baruch Kaplan",
+   "fatherHe": "הרב ברוך קפלן",
+   "fatherCenter": "326613",
+   "source": "COLlive, 'L’Chaim: Wolf – Kaplan', 29 Apr 2025 (collive.com/lchaim-wolf-kaplan/): the kallah of Wallingford, CT; Rabbi Baruch Kaplan (Chabad of Wallingford) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Chaya Lubin",
+   "spouse": "Mendy Lubin",
+   "centers": [
+    "118579"
+   ],
+   "father": "Rabbi Yakov Latowicz",
+   "fatherHe": "הרב יעקב לטוביץ",
+   "fatherCenter": "117578",
+   "source": "COLlive, 'L’Chaim: Lubin – Latowicz', 9 Jan 2010 (collive.com/lchaim-lubin-latowicz/): the kallah of Ventura, CA; Rabbi Yakov Latowicz (Chabad of Ventura) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Chana Piekarski",
+   "spouse": "Mendy Piekarski",
+   "centers": [
+    "118592"
+   ],
+   "father": "Rabbi Dovid Weiss",
+   "fatherHe": "הרב דוד וייס",
+   "fatherCenter": "118592",
+   "source": "COLlive, 'L’Chaim: Piekarski – Weiss', 23 Mar 2021 (collive.com/lchaim-piekarski-weiss-2/): the kallah of Topanga, California; Rabbi Dovid Weiss (Chabad of Topanga) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Rivky Marozov",
+   "spouse": "Menachem Mendel Marozov",
+   "centers": [
+    "118610"
+   ],
+   "father": "Rabbi Meir Kaplan",
+   "fatherHe": "הרב מאיר קפלן",
+   "fatherCenter": "118610",
+   "source": "COLlive, 'L’Chaim: Marozov – Kaplan', 9 Jul 2025 (collive.com/lchaim-marozov-kaplan/): the kallah of Victoria, BC; Rabbi Meir Kaplan (Chabad of Vancouver Island) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Chaya Zalmanov",
+   "spouse": "Shlomo Zalmanov",
+   "centers": [
+    "119260"
+   ],
+   "father": "Rabbi Zalman Eidelman",
+   "fatherHe": "הרב זלמן איידלמן",
+   "fatherCenter": "117785",
+   "source": "COLlive, 'Wedding: Zalmanov – Eidelman', 4 Jul 2011 (collive.com/wedding-zalmanov-eidelman/): the kallah of Vienna, Austria; Rabbi Zalman Eidelman (Agudas Chasidei Chabad Austria - Headquarters) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Levi Tiechtel",
+   "spouse": "Mushka Tiechtel",
+   "centers": [
+    "211894"
+   ],
+   "father": "Rabbi Yitzchok Tiechtel",
+   "fatherHe": "הרב יצחק טייכטל",
+   "fatherCenter": "211894",
+   "source": "COLlive, 'L’Chaim: Tiechtel – Hendel', 21 Jul 2024 (collive.com/lchaim-tiechtel-hendel/): the groom of Nashville, Tennessee; Rabbi Yitzchok Tiechtel (Chabad of Nashville) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Mendel Weingarten",
+   "spouse": "Miriam Weingarten",
+   "centers": [
+    "216023"
+   ],
+   "father": "Rabbi Yisroel Weingarten",
+   "fatherHe": "הרב ישראל ויינגרטן",
+   "fatherCenter": "117642",
+   "source": "COLlive, 'L’Chaim: Weingarten – Wilhelm', 18 Jan 2016 (collive.com/lchaim-weingarten-wilhelm/): the groom of Flint, Michigan; Rabbi Yisroel Weingarten (Chabad House Lubavitch of Eastern Michigan) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Hanna Braha Mergui",
+   "spouse": "Menahem Mendel Mergui",
+   "centers": [
+    "383051"
+   ],
+   "father": "Rabbi Sholom Galperin",
+   "fatherHe": "הרב שלום גלפרין",
+   "fatherCenter": "1851659",
+   "source": "COLlive, 'L’Chaim: Mergui – Galperin', 13 Nov 2026 (collive.com/lchaim-mergui-galperin/): the kallah of Windsor, Ontario; Rabbi Sholom Galperin (Chabad Jewish Centre of Windsor) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Mina Naparstek",
+   "spouse": "Mendy Naparstek",
+   "centers": [
+    "593562"
+   ],
+   "father": "Rabbi Avraham Stolik",
+   "fatherHe": "הרב אברהם סטוליק",
+   "fatherCenter": "593562",
+   "source": "COLlive, 'L’Chaim: Naparstek – Stolik', 25 Feb 2019 (collive.com/lchaim-naparstek-stolik/): the kallah of Coral Gables, Florida; Rabbi Avraham Stolik (Chabad of Downtown Coral Gables) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Yosef Schtroks",
+   "spouse": "Rivka Schtroks",
+   "centers": [
+    "627208"
+   ],
+   "father": "Rabbi Falik Schtroks",
+   "fatherHe": "הרב פאליק שטרוקס",
+   "fatherCenter": "118190",
+   "source": "COLlive, 'L’Chaim: Schtroks – Kesselman', 6 Jan 2015 (collive.com/lchaim-schtroks-kesselman/): the groom of Surrey, BC; Rabbi Falik Schtroks (Centre for Judaism of the Lower Fraser Valley) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Mushka Simon",
+   "spouse": "Eli Simon",
+   "centers": [
+    "1319378"
+   ],
+   "father": "Rabbi Yoseph Samuels",
+   "fatherHe": "הרב יוסף סמואלס",
+   "fatherCenter": "117739",
+   "source": "COLlive, 'L’Chaim: Simon – Samuels', 29 Dec 2009 (collive.com/lchaim-simon-samuels/): the kallah of Milwaukee, WI; Rabbi Yoseph Samuels (Chabad of Downtown) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Mendy Krasnjansky",
+   "spouse": "Mushka Krasnjansky",
+   "centers": [
+    "1329273"
+   ],
+   "father": "Rabbi Itchel Krasnjansky",
+   "fatherHe": "הרב איטשל קרסניאנסקי",
+   "fatherCenter": "117608",
+   "source": "COLlive, 'L’Chaim: Krasnjansky – New', 2 Dec 2015 (collive.com/lchaim-krasnjansky-new/): the groom of Honolulu, Hawaii; Rabbi Itchel Krasnjansky (Chabad of Hawaii) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Chaya Mushka Levitin",
+   "spouse": "Shneor Zalman Levitin",
+   "centers": [
+    "1574082"
+   ],
+   "father": "Rabbi Pinchas Ezagui",
+   "fatherHe": "הרב פנחס אזגי",
+   "fatherCenter": "117969",
+   "source": "COLlive, 'L’Chaim: Levitin – Ezagui', 21 Dec 2011 (collive.com/lchaim-levitin-ezagui/): the kallah of Ormond Beach, FL; Rabbi Pinchas Ezagui (Chabad Lubavitch of Greater Daytona) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Rivki Cheruff",
+   "spouse": "Yossi Cheruff",
+   "centers": [
+    "1662310"
+   ],
+   "father": "Rabbi Yeremiyahu Angyalfi",
+   "fatherHe": "הרב ירמיהו אנגיאלפי",
+   "fatherCenter": "117820",
+   "source": "COLlive, 'L’Chaim: Cheruff – Angyalfi', 15 Jun 2009 (collive.com/lchaim-cheruff-angyalfi/): the kallah of Leeds, UK; Rabbi Yeremiyahu Angyalfi (Chabad Lubavitch Leeds) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Avrohom Raskin",
+   "spouse": "Chaya Raskin",
+   "centers": [
+    "1671455"
+   ],
+   "father": "Rabbi Yitzchok Raskin",
+   "fatherHe": "הרב יצחק רסקין",
+   "fatherCenter": "117736",
+   "source": "COLlive, 'Wedding: Raskin – Benjaminson', 6 Sep 2010 (collive.com/wedding-raskin-benjaminson/): the groom of Burlington, Vermont; Rabbi Yitzchok Raskin (Chabad of Vermont) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Sara Alevsky",
+   "spouse": "Mendy Alevsky",
+   "centers": [
+    "2045594"
+   ],
+   "father": "Rabbi Yakov Weiser",
+   "fatherHe": "הרב יעקב וייזר",
+   "fatherCenter": "117785",
+   "source": "COLlive, 'L’Chaim: Alevsky – Weiser', 3 Sep 2009 (collive.com/lchaim-alevsky-weiser/): the kallah of Vienna, Austria; Rabbi Yakov Weiser (Agudas Chasidei Chabad Austria - Headquarters) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Raizy Rosenfeld",
+   "spouse": "Motty Rosenfeld",
+   "centers": [
+    "2757063"
+   ],
+   "father": "Rabbi Zvi Konikov",
+   "fatherHe": "הרב צבי קוניקוב",
+   "fatherCenter": "117603",
+   "source": "COLlive, 'L’Chaim: Rosenfeld – Konikov', 29 Nov 2012 (collive.com/lchaim-rosenfeld-konikov/): the kallah of Satellite Beach, FL; Rabbi Zvi Konikov (Chabad of the Space & Treasure Coasts) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Chaya Raices",
+   "spouse": "Mendel Raices",
+   "centers": [
+    "2761055"
+   ],
+   "father": "Rabbi Yehudah L. Itkin",
+   "fatherCenter": "117722",
+   "source": "COLlive, 'L’Chaim: Raices – Itkin', 10 Dec 2009 (collive.com/lchaim-raices-itkin/): the kallah of Scranton, PA; Rabbi Yehudah L. Itkin (Chabad of Scranton) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Mendel Raices",
+   "spouse": "Chaya Raices",
+   "centers": [
+    "2761055"
+   ],
+   "father": "Rabbi Sholom Ber Raices",
+   "fatherHe": "הרב שלום בער רייסס",
+   "fatherCenter": "117618",
+   "source": "COLlive, 'L’Chaim: Raices – Itkin', 10 Dec 2009 (collive.com/lchaim-raices-itkin/): the groom of Skokie, IL; Rabbi Sholom Ber Raices (Seymour J. Abrams Cheder Lubavitch Hebrew Day School) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Chanee Raichik",
+   "spouse": "Levi Raichik",
+   "centers": [
+    "2842082"
+   ],
+   "father": "Rabbi Zushe Greenberg",
+   "fatherHe": "הרב זושא גרינברג",
+   "fatherCenter": "117710",
+   "source": "COLlive, 'L’Chaim: Raichik – Greenberg', 2 Nov 2014 (collive.com/lchaim-raichik-greenberg/): the kallah of Solon, Ohio; Rabbi Zushe Greenberg (Chabad Jewish Center of Solon) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Chaya Singer",
+   "spouse": "Mendy Singer",
+   "centers": [
+    "2847193"
+   ],
+   "father": "Rabbi Dovid Aba Mochkin",
+   "fatherHe": "הרב דוד אבא מוצקין",
+   "fatherCenter": "117693",
+   "source": "COLlive, 'Wedding: Singer – Mochkin', 10 Nov 2013 (collive.com/wedding-singer-mochkin/): the kallah of Rochester, NY; Rabbi Dovid Aba Mochkin (Kessler Family Chabad Center) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Mushka Kluwgant",
+   "spouse": "Isser Kluwgant",
+   "centers": [
+    "2994460"
+   ],
+   "father": "Rabbi Mayer Greene",
+   "fatherHe": "הרב מאיר גרין",
+   "fatherCenter": "117545",
+   "source": "COLlive, 'L’Chaim: Kluwgant – Greene', 27 Dec 2013 (collive.com/lchaim-kluwgant-greene/): the kallah of Tarzana, CA; Rabbi Mayer Greene (Chabad of the Valley Headquarters) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Esther Wilansky",
+   "spouse": "Chaim Wilansky",
+   "centers": [
+    "3104100"
+   ],
+   "father": "Rabbi Yosef Polter",
+   "fatherHe": "הרב יוסף פולטר",
+   "fatherCenter": "118351",
+   "source": "COLlive, 'L’Chaim: Wilansky – Polter', 1 May 2014 (collive.com/lchaim-wilansky-polter/): the kallah of Acton, MA; Rabbi Yosef Polter (Acton-Concord Chabad) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Rivka Minkowitz",
+   "spouse": "Mendy Minkowitz",
+   "centers": [
+    "3109644"
+   ],
+   "father": "Rabbi Yitzchok Raskin",
+   "fatherHe": "הרב יצחק רסקין",
+   "fatherCenter": "117736",
+   "source": "COLlive, 'L’Chaim: Minkowitz – Raskin', 14 Jun 2013 (collive.com/lchaim-minkowitz-raskin/): the kallah of Burlington, VT; Rabbi Yitzchok Raskin (Chabad of Vermont) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Benzion Shemtov",
+   "spouse": "Chaya Shemtov",
+   "centers": [
+    "3181882"
+   ],
+   "father": "Rabbi Yossie Shemtov",
+   "fatherHe": "הרב יוסי שם טוב",
+   "fatherCenter": "117540",
+   "source": "COLlive, 'L’Chaim: Shemtov – Yarmush', 11 Jun 2013 (collive.com/lchaim-shemtov-yarmush/): the groom of Tucson, AZ; Rabbi Yossie Shemtov (Chabad Lubavitch of Tucson) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Motti Groner",
+   "spouse": "Chaya Groner",
+   "centers": [
+    "3201321"
+   ],
+   "father": "Rabbi Yossi Groner",
+   "fatherHe": "הרב יוסי גרונר",
+   "fatherCenter": "117649",
+   "source": "COLlive, 'L’Chaim: Groner – Pinson', 2 Sep 2013 (collive.com/lchaim-groner-pinson/): the groom of Charlotte, NC; Rabbi Yossi Groner (Chabad Center for Jewish Life) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Moshe Adler",
+   "spouse": "Gitty Adler",
+   "centers": [
+    "3517460"
+   ],
+   "father": "Rabbi Pinchas Adler",
+   "fatherHe": "הרב פנחס אדלר",
+   "fatherCenter": "117593",
+   "source": "COLlive, 'L’Chaim: Adler – Alperowitz', 22 Nov 2015 (collive.com/lchaim-adler-alperowitz/): the groom of Palm Harbor, FL; Rabbi Pinchas Adler (Chabad of Pinellas County) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Mendy Greenberg",
+   "spouse": "Mussie Greenberg",
+   "centers": [
+    "3596832"
+   ],
+   "father": "Rabbi Zushe Greenberg",
+   "fatherHe": "הרב זושא גרינברג",
+   "fatherCenter": "117710",
+   "source": "COLlive, 'L’Chaim: Greenberg – Shemtov', 16 Feb 2016 (collive.com/lchaim-greenberg-shemtov/): the groom of Solon, Ohio; Rabbi Zushe Greenberg (Chabad Jewish Center of Solon) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Leibel Jacobson",
+   "spouse": "Malka Jacobson",
+   "centers": [
+    "3697415"
+   ],
+   "father": "Rabbi Yossi Jacobson",
+   "fatherHe": "הרב יוסי יעקבסון",
+   "fatherCenter": "117609",
+   "source": "COLlive, 'L’Chaim: Jacobson – Reisner', 8 Jun 2016 (collive.com/lchaim-jacobson-reisner/): the groom of Des Moines, IA; Rabbi Yossi Jacobson (Lubavitch of Iowa) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Shmuel Fogelman",
+   "spouse": "Sarah Fogelman",
+   "centers": [
+    "3794545"
+   ],
+   "father": "Rabbi Mendel Fogelman",
+   "fatherHe": "הרב מענדל פוגלמן",
+   "fatherCenter": "117633",
+   "source": "COLlive, 'Wedding: Fogelman – Cohen', 8 Sep 2017 (collive.com/wedding-fogelman-cohen/): the groom of Worcester, MA; Rabbi Mendel Fogelman (Chabad Lubavitch of Central Massachusetts) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Berel Namdar",
+   "spouse": "Tzivia Namdar",
+   "centers": [
+    "4037220"
+   ],
+   "father": "Rabbi Alexander Namdar",
+   "fatherHe": "הרב אלכסנדר נמדר",
+   "fatherCenter": "117875",
+   "source": "COLlive, 'L’Chaim: Namdar – Tiechtel', 25 Feb 2015 (collive.com/lchaim-namdar-tiechtel/): the groom of Gothenburg, Sweden; Rabbi Alexander Namdar (Chabad Lubavitch Sweden) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Mendel Danow",
+   "spouse": "Nechama Danow",
+   "centers": [
+    "4056808"
+   ],
+   "father": "Rabbi Michoel Danow",
+   "fatherHe": "הרב מיכאל דנוב",
+   "fatherCenter": "517342",
+   "source": "COLlive, 'L’Chaim: Danow – Hertzel', 15 Feb 2018 (collive.com/lchaim-danow-hertzel/): the groom of Leeds, England; Rabbi Michoel Danow (Chabad Lubavitch at Leeds Campus) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Sheina Shusterman",
+   "spouse": "Shmaya Shusterman",
+   "centers": [
+    "4420090"
+   ],
+   "father": "Rabbi Dov Gruzman",
+   "fatherHe": "הרב דב גרוזמן",
+   "fatherCenter": "3560113",
+   "source": "COLlive, 'L’Chaim: Shusterman – Gruzman', 4 Jun 2017 (collive.com/lchaim-shusterman-gruzman/): the kallah of Vienna, Austria; Rabbi Dov Gruzman (Chabad Alumni Community) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Mendel Krinsky",
+   "spouse": "Mushkie Krinsky",
+   "centers": [
+    "4466017"
+   ],
+   "father": "Rabbi Sholom Ber Krinsky",
+   "fatherHe": "הרב שלום בער קרינסקי",
+   "fatherCenter": "117978",
+   "source": "COLlive, 'L’Chaim: Krinsky – Loewenthal', 21 Oct 2018 (collive.com/lchaim-krinsky-loewenthal/): the groom of Vilnius, Lithuania; Rabbi Sholom Ber Krinsky (Chabad Lubavitch of Lithuania) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Mushka Grossbaum",
+   "spouse": "Mendy Grossbaum",
+   "centers": [
+    "4742360"
+   ],
+   "father": "Rabbi Simcha Backman",
+   "fatherHe": "הרב שמחה בקמן",
+   "fatherCenter": "118358",
+   "source": "COLlive, 'L’Chaim: Grossbaum – Backman', 7 Oct 2019 (collive.com/lchaim-grossbaum-backman/): the kallah of Glendale, CA; Rabbi Simcha Backman (Chabad of Glendale and the Foothill Communities) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Chaya Sasonkin",
+   "spouse": "Moshe Sasonkin",
+   "centers": [
+    "4927362"
+   ],
+   "father": "Rabbi Ram Bigelman",
+   "fatherHe": "הרב רם ביגלמן",
+   "fatherCenter": "455508",
+   "source": "COLlive, 'L’Chaim: Sasonkin – Bigelman', 15 Nov 2018 (collive.com/lchaim-sasonkin-bigelman/): the kallah of Tucson, AZ; Rabbi Ram Bigelman (Chabad on River) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Moshe Sasonkin",
+   "spouse": "Chaya Sasonkin",
+   "centers": [
+    "4927362"
+   ],
+   "father": "Rabbi Berel Sasonkin",
+   "fatherHe": "הרב בערל סוסונקין",
+   "fatherCenter": "118642",
+   "source": "COLlive, 'L’Chaim: Sasonkin – Bigelman', 15 Nov 2018 (collive.com/lchaim-sasonkin-bigelman/): the groom of Patchogue, NY; Rabbi Berel Sasonkin (Chabad of Patchogue) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Lieba Reinitz",
+   "spouse": "Mendy Reinitz",
+   "centers": [
+    "5097669"
+   ],
+   "father": "Rabbi Yossi Laufer",
+   "fatherHe": "הרב יוסי לאופר",
+   "fatherCenter": "117949",
+   "source": "COLlive, 'L’Chaim: Reinitz – Laufer', 1 Jan 2020 (collive.com/lchaim-reinitz-laufer/): the kallah of Warwick, RI; Rabbi Yossi Laufer (Chabad of West Bay Chai Center) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Mussi Shusterman",
+   "spouse": "Shneur Shusterman",
+   "centers": [
+    "5141526"
+   ],
+   "father": "Rabbi Moshe Stiefel",
+   "fatherHe": "הרב משה שטיפל",
+   "fatherCenter": "118274",
+   "source": "COLlive, 'L’Chaim: Shusterman – Stiefel', 16 Dec 2018 (collive.com/lchaim-shusterman-stiefel/): the kallah of Almere, Netherlands; Rabbi Moshe Stiefel (Chabad Centrum Almere) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Mendel Gurkov",
+   "spouse": "Rivka Gurkov",
+   "centers": [
+    "5158149"
+   ],
+   "father": "Rabbi Levi Gurkov",
+   "fatherHe": "הרב לוי גורקוב",
+   "fatherCenter": "118419",
+   "source": "COLlive, 'L’Chaim: Gurkov – New', 12 Mar 2019 (collive.com/lchaim-gurkov-new/): the groom of Ocean Side, LI; Rabbi Levi Gurkov (Chabad of Oceanside) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Zalmen Itkin",
+   "spouse": "Malky Itkin",
+   "centers": [
+    "5248499"
+   ],
+   "father": "Rabbi Yehudah L. Itkin",
+   "fatherCenter": "117722",
+   "source": "COLlive, 'L’Chaim: Itkin – Lerman', 25 May 2016 (collive.com/lchaim-itkin-lerman/): the groom of Scranton, PA; Rabbi Yehudah L. Itkin (Chabad of Scranton) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Tzemach Shemtov",
+   "spouse": "Devora Shemtov",
+   "centers": [
+    "5288480"
+   ],
+   "father": "Rabbi Yossi Shemtov",
+   "fatherHe": "הרב יוסי שם טוב",
+   "fatherCenter": "117711",
+   "source": "COLlive, 'Wedding: Shemtov – Arnauve', 21 Jul 2019 (collive.com/wedding-shemtov-arnauve/): the groom of Toledo, Ohio; Rabbi Yossi Shemtov (Chabad House-Lubavitch of Greater Toledo) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Mushka Naparstek",
+   "spouse": "Nissi Naparstek",
+   "centers": [
+    "5316650"
+   ],
+   "father": "Rabbi Mordechai Grossbaum",
+   "fatherHe": "הרב מרדכי גרוסבאום",
+   "fatherCenter": "118224",
+   "source": "COLlive, 'L’Chaim: Naparstek – Grossbaum', 21 Feb 2018 (collive.com/lchaim-naparstek-grossbaum/): the kallah of Minnetonka, Minnesota; Rabbi Mordechai Grossbaum (Chabad Lubavitch of Minneapolis) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Chana Liberow",
+   "spouse": "Ari Liberow",
+   "centers": [
+    "5369815"
+   ],
+   "father": "Rabbi Yossi Greisman",
+   "fatherHe": "הרב יוסי גרייסמן",
+   "fatherCenter": "118435",
+   "source": "COLlive, 'L’Chaim: Liberow – Greisman', 9 Dec 2020 (collive.com/lchaim-liberow-greisman/): the kallah of Culver City, CA; Rabbi Yossi Greisman (Chabad JCC - Playa Vista) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Mendy Hecht",
+   "spouse": "Dina Hecht",
+   "centers": [
+    "5381038"
+   ],
+   "father": "Rabbi Shea Hecht",
+   "fatherHe": "הרב שעיה העכט",
+   "fatherCenter": "117961",
+   "source": "COLlive, 'L’Chaim: Hecht – Roubini', 15 May 2009 (collive.com/lchaim-hecht-roubini/): the groom of Orange, CT; Rabbi Shea Hecht (Southern Connecticut Hebrew Academy) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Mushka Cunin",
+   "spouse": "Shmuel Cunin",
+   "centers": [
+    "5406100"
+   ],
+   "father": "Rabbi Dan Krichevsky",
+   "fatherHe": "הרב דן קריצ׳בסקי",
+   "fatherCenter": "118481",
+   "source": "COLlive, 'L’Chaim: Cunin – Krichevsky', 1 Sep 2026 (collive.com/lchaim-cunin-krichevsky/): the kallah of Ufa, Russia; Rabbi Dan Krichevsky (Jewish Community of Ufa) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Sarah Rosenfeld",
+   "spouse": "Henoch Rosenfeld",
+   "centers": [
+    "5474211"
+   ],
+   "father": "Rabbi Nochum Mangel",
+   "fatherHe": "הרב נחום מאנגעל",
+   "fatherCenter": "117967",
+   "source": "COLlive, 'L’Chaim: Rosenfeld – Mangel', 24 Mar 2013 (collive.com/lchaim-rosenfeld-mangel/): the kallah of Dayton, OH; Rabbi Nochum Mangel (Chabad of Greater Dayton) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Sholom Vogel",
+   "spouse": "Chanale Vogel",
+   "centers": [
+    "5572560"
+   ],
+   "father": "Rabbi Chuni Vogel",
+   "fatherHe": "הרב חוני פוגל",
+   "fatherCenter": "117586",
+   "source": "COLlive, 'L’Chaim: Vogel – Gurevitch', 6 Sep 2017 (collive.com/lchaim-vogel-gurevitch/): the groom of Wilmington, Delaware; Rabbi Chuni Vogel (Chabad Lubavitch of Delaware) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Chana Filler",
+   "spouse": "Raffy Filler",
+   "centers": [
+    "5585945"
+   ],
+   "father": "Rabbi Adam Stein",
+   "fatherHe": "הרב אדם שטיין",
+   "fatherCenter": "118375",
+   "source": "COLlive, 'L’Chaim: Filler – Stein', 17 Oct 2019 (collive.com/lchaim-filler-stein/): the kallah of Stony Brook, Long Island; Rabbi Adam Stein (Chabad at Stony Brook University) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Laivy Mochkin",
+   "spouse": "Goldy Mochkin",
+   "centers": [
+    "6699193"
+   ],
+   "father": "Rabbi Dovid Aba Mochkin",
+   "fatherHe": "הרב דוד אבא מוצקין",
+   "fatherCenter": "117693",
+   "source": "COLlive, 'L’Chaim: Mochkin – Simpson', 2 Jan 2019 (collive.com/lchaim-mochkin-simpson/): the groom of Rochester, NY; Rabbi Dovid Aba Mochkin (Kessler Family Chabad Center) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Yisroel Baumgarten",
+   "spouse": "Chaya Baumgarten",
+   "centers": [
+    "6879452"
+   ],
+   "father": "Rabbi Mordechai Baumgarten",
+   "fatherHe": "הרב מרדכי בוימגרטן",
+   "fatherCenter": "117659",
+   "source": "COLlive, 'L’Chaim: Baumgarten – Hanoka', 20 Mar 2024 (collive.com/lchaim-baumgarten-hanoka/): the groom of Rockaway, New Jersey; Rabbi Mordechai Baumgarten (Chabad Center of Northwest New Jersey) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Menachem Mendel Deutsch",
+   "spouse": "Chaya Mushka Deutsch",
+   "centers": [
+    "6931683"
+   ],
+   "father": "Rabbi Naftali Deutsch",
+   "fatherHe": "הרב נפתלי דויטש",
+   "fatherCenter": "118397",
+   "source": "COLlive, 'L’Chaim: Deutsch – Cunin', 24 Mar 2022 (collive.com/lchaim-deutsch-cunin/): the groom of Bucharest, Romania; Rabbi Naftali Deutsch (Chabad Lyubavitsh of Romania) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Yosef Bogomilsky",
+   "spouse": "Rochel Bogomilsky",
+   "centers": [
+    "7328051"
+   ],
+   "father": "Rabbi Sholom Bogomilsky",
+   "fatherHe": "הרב שלום בוגומילסקי",
+   "fatherCenter": "7328051",
+   "source": "COLlive, 'L’Chaim: Bogomilsky – Lerman', 26 Apr 2021 (collive.com/lchaim-bogomilsky-lerman/): the groom of Maplewood, NJ; Rabbi Sholom Bogomilsky (Chabad of Maplewood/South Orange (SOMA)) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Mushka Ashkenazi",
+   "spouse": "Dudi Ashkenazi",
+   "centers": [
+    "7398257"
+   ],
+   "father": "Rabbi Sholom Pinson",
+   "fatherHe": "הרב שלום פינסון",
+   "fatherCenter": "117551",
+   "source": "COLlive, 'L’Chaim: Ashkenazi – Pinson', 31 Mar 2024 (collive.com/lchaim-ashkenazi-pinson/): the kallah of Lomita, CA; Rabbi Sholom Pinson (Chabad of South Bay) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Rochele Krinsky",
+   "spouse": "Yossi Krinsky",
+   "centers": [
+    "extra-slovenia-ljubljana"
+   ],
+   "father": "Rabbi Alexander Namdar",
+   "fatherHe": "הרב אלכסנדר נמדר",
+   "fatherCenter": "117875",
+   "source": "COLlive, 'L’Chaim: Krinsky – Namdar', 12 May 2025 (collive.com/lchaim-krinsky-namdar/): the kallah of Gothenburg, Sweden; Rabbi Alexander Namdar (Chabad Lubavitch Sweden) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Yossi Krinsky",
+   "spouse": "Rochele Krinsky",
+   "centers": [
+    "extra-slovenia-ljubljana"
+   ],
+   "father": "Rabbi Sholom Ber Krinsky",
+   "fatherHe": "הרב שלום בער קרינסקי",
+   "fatherCenter": "117978",
+   "source": "COLlive, 'L’Chaim: Krinsky – Namdar', 12 May 2025 (collive.com/lchaim-krinsky-namdar/): the groom of Vilnius, Lithuania; Rabbi Sholom Ber Krinsky (Chabad Lubavitch of Lithuania) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Mushka Tiechtel",
+   "spouse": "Dovid Tiechtel",
+   "centers": [
+    "118212"
+   ],
+   "father": "Rabbi Nota Levertov",
+   "fatherHe": "הרב נטע לברטוב",
+   "fatherCenter": "4669173",
+   "source": "COLlive, 'L’Chaim: Teichtel – Levertov', 6 Mar 2020 (collive.com/lchaim-teichtel-levertov/): the kallah of Aubervilliers, France; Rabbi Nota Levertov (Kehilat Chnéor) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Feigie Ceitlin",
+   "spouse": "Yehuda Ceitlin",
+   "centers": [
+    "117540"
+   ],
+   "father": "Rabbi Yossie Shemtov",
+   "fatherHe": "הרב יוסי שם טוב",
+   "fatherCenter": "117540",
+   "source": "COLlive, 'L’Chaim: Ceitlin – Shemtov', 28 Oct 2008 (collive.com/lchaim-ceitlin-shemtov/): the kallah of Tucson, Arizona; Rabbi Yossie Shemtov (Chabad Lubavitch of Tucson) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Leah Bryski",
+   "spouse": "Yossi Bryski",
+   "centers": [
+    "117541"
+   ],
+   "father": "Rabbi Dovid Wineberg",
+   "fatherHe": "הרב דוד ויינברג",
+   "fatherCenter": "117869",
+   "source": "COLlive, 'L’Chaim: Bryski – Wineberg', 14 Jan 2022 (collive.com/lchaim-bryski-wineberg/): the kallah of Cape Town, South Africa; Rabbi Dovid Wineberg (Chabad Centre of Cape Town) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Rochel Sasonkin",
+   "spouse": "Berel Sasonkin",
+   "centers": [
+    "3547107"
+   ],
+   "father": "Rabbi Michoel Danow",
+   "fatherHe": "הרב מיכאל דנוב",
+   "fatherCenter": "517342",
+   "source": "Anash.org, 'L’Chaim: Sassonkin – Danow', 2 Dec 2019 (anash.org/lchaim-sassonkin-danow/): the kallah of Leeds, UK; Rabbi Michoel Danow (Chabad Lubavitch at Leeds Campus) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Mushky Schwei",
+   "spouse": "Gavi Schwei",
+   "centers": [
+    "5585894"
+   ],
+   "father": "Rabbi Menachem Gurary",
+   "fatherHe": "הרב מנחם גוראריה",
+   "fatherCenter": "6624983",
+   "source": "COLlive, 'L’Chaim: Schwei – Gurary', 21 Sep 2016 (collive.com/lchaim-schwei-gurary/): the kallah of Buffalo, NY; Rabbi Menachem Gurary (Chabad of the Southtowns) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Chana Stiefel",
+   "spouse": "Mendel Stiefel",
+   "centers": [
+    "117659"
+   ],
+   "father": "Rabbi Asher Herson",
+   "fatherHe": "הרב אשר הרסון",
+   "fatherCenter": "117659",
+   "source": "COLlive, 'L’Chaim: Stiefel – Herson', 26 Jun 2012 (collive.com/lchaim-stiefel-herson/): the kallah of Rockaway, NJ; Rabbi Asher Herson (Chabad Center of Northwest New Jersey) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Rochel Lustig",
+   "spouse": "Sender Lustig",
+   "centers": [
+    "4173591"
+   ],
+   "father": "Rabbi Yakov Weiser",
+   "fatherHe": "הרב יעקב וייזר",
+   "fatherCenter": "117785",
+   "source": "COLlive, 'L’Chaim: Lustig – Weiser', 6 Feb 2010 (collive.com/lchaim-lustig-weiser/): the kallah of Vienna, Austria; Rabbi Yakov Weiser (Agudas Chasidei Chabad Austria - Headquarters) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Chaya Shemtov",
+   "spouse": "Laibel Shemtov",
+   "centers": [
+    "5764141"
+   ],
+   "father": "Rabbi Shmuel Eber",
+   "fatherHe": "הרב שמואל עבר",
+   "fatherCenter": "117569",
+   "source": "Anash.org, 'L’Chaim: Shemtov – Eber', 30 Mar 2022 (anash.org/lchaim-shemtov-eber/): the kallah of S. Diego, CA; Rabbi Shmuel Eber (Chabad S. Diego Headquarters) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Chani Chesney",
+   "spouse": "Menachem Mendel Chesney",
+   "centers": [
+    "6166219"
+   ],
+   "father": "Rabbi Mordechai Spalter",
+   "fatherHe": "הרב מרדכי שפלטר",
+   "fatherCenter": "213095",
+   "source": "COLlive, 'L’Chaim: Chesney – Spalter', 15 Apr 2016 (collive.com/lchaim-chesney-spalter/): the kallah of Mequon, Wisconsin; Rabbi Mordechai Spalter (The Peltz Center for Jewish Life) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Nechama Sputz",
+   "spouse": "Srolik Sputz",
+   "centers": [
+    "7307637"
+   ],
+   "father": "Rabbi Sholom Ber Schmerling",
+   "fatherHe": "הרב שלום בער שמרלינג",
+   "fatherCenter": "257624",
+   "source": "COLlive, 'L’Chaim: Sputz – Schmerling', 6 Feb 2024 (collive.com/lchaim-sputz-schmerling/): the kallah of Venice, Florida; Rabbi Sholom Ber Schmerling (Chabad of Venice & North Port) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  },
+  {
+   "person": "Lea Duchman",
+   "spouse": "Levi Duchman",
+   "centers": [
+    "4920073"
+   ],
+   "father": "Rabbi Menahem Hadad",
+   "fatherHe": "הרב מנחם חדד",
+   "fatherCenter": "118664",
+   "source": "COLlive, 'L’Chaim: Duchman – Hadad', 14 Jun 2022 (collive.com/lchaim-duchman-hadad/), and Anash.org the same day: the groom Levi Duchman of Abu Dhabi, UAE, the kallah Lea Hadad of Brussels, Belgium; chabad.org lists him without her. He was the UAE's rabbi before the wedding (the founding record has his appointment announced in Oct 2020)): the kallah of Brussels, Belgium; Rabbi Menahem Hadad (Chabad Center for Students - Maayan Hay) is the only man of that name on the map there, and isn't himself a groom in those posts in the 17 years before"
+  }
+ ]
+}

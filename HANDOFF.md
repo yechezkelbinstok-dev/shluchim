@@ -109,6 +109,34 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
 
 **No deploy checks after research pushes (owner, Dec 8: "I don't want you to be checking every time now. Page deploying ... I don't want that to become a new step of the research").** Push and report; don't poll GitHub Actions or Pages.
 
+## ▶ Dec 29: fathers on the cards; "No shluchim"; Merkaz Dovrei Ivrit; Chani Hertzel (LIVE)
+
+- **Fathers (data/fathers.json, 591 people; 709 on the map with a father in all).** Owner, Dec 29: "even if someone's
+  father isn't necessarily on shluchus, I think you should still have people's father. And I'm sure you can easily do it
+  from all the people you have over there." The card shows it quietly at the end of the line, after the job: "· son of
+  Rabbi X" / "· daughter of Rabbi X" (Hebrew "בן הרב" / "בת הרב", from `fatherHe`). Where he's on the map his name is the
+  link to his house (`parentsAt`; it replaces the old "her parents ›", which is still used when there's a house and no name).
+  - Way 1, Chabadpedia (the private copy): a shliach's own article, found by his Hebrew name (web/data/he.json), kept only
+    for his houses whose city's Hebrew name is in it (not the big Chabad cities) or where his wife's name is in it. His
+    father from the infobox `אב` or "נולד ... לרב X"; his wife's father from "התחתן עם Y בת הרב X" where Y is her name on the
+    map. English spellings: the map's most common one for each Hebrew word; a name with any word not on the map is left
+    out. 14 picked at random were checked against the articles: all right.
+  - Way 2, the L'Chaim posts behind maiden-names.json: the kallah or groom "of" a town where exactly one man of that family
+    name is on the map, a Rabbi, who isn't himself a groom in those posts in the 17 years before (21 dropped that way); big
+    Chabad towns are left out. A son only at houses where his own wife is listed with him (two Mendel Zarchis: Harvard's is
+    Rabbi Hirschy's son, Puerto Rico's isn't).
+  - 87 new maiden names came with it (a wife's father's last name, from her husband's article): maiden-names.json entries
+    sourced Chabadpedia "...: his wife, daughter of ...". One had to be held to her own houses (`centers`): two Chaya Mushka
+    Gellises in Dimona.
+  - maiden-names.json's own `father` now shows too, with `fatherHe` added for all 40. Mendel Goldman left out (the two ways
+    disagreed). Edit mode: the father row is for men too; changing a father drops the old Hebrew.
+- **"No shluchim":** a place with only mushrooms (or only houses kicked off Merkos) says "No shluchim" instead of
+  "0 centers" (owner, Dec 29). Sri Lanka: "No shluchim · 5 mushrooms".
+- **Merkaz Dovrei Ivrit** (owner: "a mushroom in crown heights on eastern pkwy"): extra-us-crown-heights-dovrei-ivrit,
+  845 Eastern Parkway; Rabbi Gavriel Avichzer and Nechama Dina (née Pape), from Chabadpedia. Not on chabad.org.
+- **Mrs. Chani Hertzel** at the Shluchim Office (117979), principal of the Nigri Jewish Online School (Anash.org, Aug 2021),
+  through a new `staff` list in added-shluchim.json (build-data adds them at the end of the list). Her husband isn't known.
+
 ## ▶ Dec 29: the chazan clock, chazan/ (LIVE)
 
 - **chazan/index.html (owner, Dec 29: "I want to make a chazan clock"):** a timer for each part of weekday Shacharis, for a
