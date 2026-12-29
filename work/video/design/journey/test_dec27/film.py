@@ -110,6 +110,8 @@ def spread(t, w0, sz0, sc, gap=.9, lead=None, _c={}):
     q = [m.span() for m in re.finditer(r'\S+', t)]
     return sz, [(ch, x[i] + a[i] / 2) for i, ch in enumerate(t) if ch != ' '], [(x[p], x[q_ - 1] + a[q_ - 1]) for p, q_ in q]
 SEE = {'alter_rebbe': [(0, 72, 1.02, 'Liozna', 1075, 125), (645, 1575, 9.216, 'Liozna', 925, 326), (1955, 2410, 1.1, 'Liozna', 1130, 112), (2905, 3770, 7.5, 'Liozna', 862, 440), (3958, 5403, 3.9, 'Liozna', 1000, 400), (5665, 5890, 3.3, 'Liozna', 1500, 420), (6190, 6600, 8.5, 'Liozna', 1180, 700)]}      # (from, to, px a km, a town and where it stands on the picture: note 308, the camera shows what the scene is about and no more)
+YEARS = {'alter_rebbe': (0, 5403)}; MOVED = {'alter_rebbe': [('The Alter Rebbe founds Chassidus Chabad', 3600, '1772-01-08', 3973)]}      # (Film.stand)
+_hy = lambda d: heb(int(d) * 86400000)[2]; _cy = lambda d: int(str(np.datetime64(int(d), 'D'))[:4])
 INTO = {'rr1930': [(8060, 8724)]}           # (over the ocean to New York, 1929)
 BEHIND = {('rr1930', 'Toronto'): 'date', **{('alter_rebbe', n): 'caption' for n in ('Mezhibuzh', 'Shklov', 'Mohilev ', 'Slutzk', 'Homel', 'Bychov', 'Bobruisk', 'Brody', 'Lemberg', 'Ostroh', 'Dubno', 'Berditchev', 'Lutzk')}}      # (towns the camera's move takes past the caption: they go by behind it and out at the edge, instead of fading in the middle of the picture; note 301)
 NUDGE = {'Horodok': -15, 'Polotzk': 20}                        # (px: a name over its dot a little to one side, clear of his line; note 303)
@@ -291,7 +293,24 @@ class Film:
                     if k in q: q[k] = to(q[k])
         s.to = to; cues.after(s)
         for q in s.C['captions']: q['f1'] = min(q['f1'], next((e for t, e in ENDS.items() if q['text'].startswith(t)), q['f1']))
-        s.trips(); s.days(n)
+        s.stand(); s.trips(); s.days(n)
+    def stand(s):
+        """the year stands still while a caption is up: it is the year of what the caption tells, and it goes on when the words go (notes 328, 329). MOVED: a caption set to other frames, with the day it stands on"""
+        r = YEARS.get(s.clip)
+        if not r: return
+        D = s.date.astype(float); K = s.C['captions']; day = 86400000.; ms = lambda d: float(np.datetime64(d, 'ms').astype(np.int64)); O = D.copy()
+        for t, f0, d, back in MOVED.get(s.clip, ()):                    # (from its new start the days run on evenly to the frame `back`, where the old clock is met again)
+            q = next(q for q in K if q['text'].startswith(t)); L = q['f1'] - q['f0']; q['f0'], q['f1'] = f0, f0 + L; O[f0:back] = np.linspace(ms(d), D[back], back - f0, endpoint=False)
+        D = O.copy()
+        for i, q in enumerate(K):
+            a, b = int(q['f0']), int(q['f1']) - 25
+            if not r[0] <= a < r[1]: continue
+            z = float(int(O[a] // day)); h = z
+            while _hy(h + 1) == _hy(z) and _cy(h + 1) == _cy(z): h += 1
+            end = h * day + day / 2
+            if O[b] <= end: continue
+            j = a + int(np.argmax(O[a:b + 1] > end)); c = int(min(K[i + 1]['f0'] if i + 1 < len(K) else b + 150, b + 150 if not any(m[1] == int(K[i + 1]['f0']) for m in MOVED.get(s.clip, ())) else 10 ** 9)); D[j:b] = end; D[b:c] = np.linspace(end, O[c], c - b, endpoint=False)
+        s.date = np.maximum.accumulate(D).astype(np.int64)
     def room(s, to):
         """the camera a little aside where it stands, so that no country's name is at the picture's edge (tools/room.py finds by how much); it goes there with the camera's own moves"""
         f = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'room.json'); R = json.load(open(f)).get(s.clip) if os.path.exists(f) else None
