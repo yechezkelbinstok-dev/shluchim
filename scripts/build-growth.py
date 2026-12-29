@@ -485,7 +485,7 @@ def merged(spans):
 
 OWN_AREAS = {'MTQ', 'GLP', 'REU', 'GUF', 'MYT', 'NCL', 'PYF', 'BLM', 'MAF', 'SPM', 'WLF', 'ABW', 'CUW', 'SXM', 'BES', 'BMU', 'CYM',
              'TCA', 'VGB', 'GIB', 'IMN', 'JEY', 'GGY', 'FLK', 'AIA', 'MSR', 'PRI', 'VIR', 'GUM', 'ASM', 'MNP', 'HKG', 'MAC', 'GRL', 'FRO'}
-LEARNING = re.compile(r'School|Yeshiv|Cheder|Seminary|Semichah|Hebrew High|Kollel')
+LEARNING = re.compile(r'School|Yeshiv|Mesivta|Beis Medrash|Cheder|Seminary|Semichah|Hebrew High|Kollel')
 SENT_BY = {'the Rebbe', 'the Rebbe Rayatz', 'the Rebbe Rashab'}  # (the senders the page names; any other is left off)
 GONE_KIND = {'shlichus': 's', 'yeshiva': 'y', 'school': 'i', 'chabad-house': 'h'}
 

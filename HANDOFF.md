@@ -128,6 +128,15 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
   Ketana" Bnei Brak (118766) and "Mesivta Chabad Lubavitch Moscow" (2916833): Mesivta, by their names. Left as
   chabad.org has them: Torat Emet, Jerusalem (119341; Chabadpedia has a ketana and a gedola), Or Menachem Yeshivah High
   School, Ashkelon (607995), and the real high schools.
+  The chinuch checks match "Mesivta" and "Beis Medrash" too (scripts/build-chinuch.py `EDU_TYPE`, web/growth.html,
+  scripts/build-growth.py `LEARNING`): the rename had taken them out of "Yeshiv".
+- **A Chabad house's dot is blue, not purple, when its school is at the same address.** Owner, Dec 29, of the Tri-Valley
+  (Pleasanton: the Chabad house and the Cheder of the Bay Area): "the main thing over here is the center. If it's just
+  one thing or two things that are both chinuch, then that's fine. But the main thing's the Chabad house here".
+  scripts/build-chinuch.py: a place is purple when its chinuch listings outnumber its Chabad houses (types Chabad House,
+  Campus Chabad House, Jewish Community Center, Russian Jewry Center, Israeli Center; shuls, camps, mikvaos count for
+  neither). A Chabad house type with a school's name ("Yeshivas Tomchei Tmimim") counts as chinuch. 54 dots went blue,
+  none purple (409 purple now). The page's rule is unchanged: it reads web/data/chinuch.json.
 - **Seven more Israeli cities with their head shliach (25 in all).** Owner, Dec 29: "is holon under gurary ? Look it up
   And are there other Israeli cities you didn't properly put the heads of". Holon (Dovid Gurary), Nes Ziona (Sagee
   Har-Shefer), Sderot (Moshe Zeev Pizam), Nof HaGalil (Shimshon Halperin), Ofakim (Yisroel Hershkovitz), Beit She'an
