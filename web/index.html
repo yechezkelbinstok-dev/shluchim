@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <script src="lock.js"></script>
+<script src="places.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- page head -->
 <title>Chabad Shluchim Map</title>
@@ -777,7 +778,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
         <label class="check" for="show-sub" id="sub-row"><input type="checkbox" id="show-sub"> <span class="legend-sub" aria-hidden="true"></span> Sub-shetachim</label>
         <!-- the local areas inside them (the third level: the Conejo in the Valley), on or off on their own (owner, Dec 27:
              "there should be a way to turn them down to only have second level sub") -->
-        <label class="check" for="show-sub3" id="sub3-row"><input type="checkbox" id="show-sub3"> <span class="legend-sub3" aria-hidden="true"></span> Local areas</label>
+        <label class="check" for="show-sub3" id="sub3-row"><input type="checkbox" id="show-sub3"> <span class="legend-sub3" aria-hidden="true"></span> Local areas &amp; shetachim</label>
         <div class="seg" data-name="lighter" id="lighter-row" hidden>
           <span class="seg-label">Lighter:</span>
           <button type="button" data-value="regular" aria-pressed="true">States</button>
@@ -975,6 +976,12 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     $('#load-error').hidden = false;
     $('#load-error').textContent = document.documentElement.lang === 'he' ? `נתוני המפה לא נטענו (${err.message}). נסו לטעון את הדף מחדש.` : `The map data didn't load (${err.message}). Reload the page to try again.`;
     return;
+  }
+  // Place names the Lubavitcher way (web/places.js; owner, Dec 29: "Tzfas ... Also Teveria"): a house's city and name
+  // and a city's name, in Eretz Yisroel (Safed is Tzfas, Tiberias Teveria, Jerusalem Yerushalayim, Hebron Chevron)
+  if (window.LUB) {
+    for (const f of centersGeo.features) if (f.properties.country === 'ISR') for (const c of f.properties.centers || []) { c.city = LUB.fix(c.city, true); c.name = LUB.fix(c.name, true); }
+    for (const c of cityFile) if (c.country === 'ISR') c.name = LUB.fix(c.name, true);
   }
   // The owner's own edits (owner, Dec 25: "I actually decided I want the cards to be editable by me ... all facets of
   // editable, also marriages, etc."): data/edits.json, the changes made in the page's edit mode (More options, Cards,
@@ -1201,7 +1208,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     'Latin America & Caribbean': 'אמריקה הלטינית והאיים הקריביים',
     Map: 'מפה', Physical: 'פיזית', Tinted: 'פיזית צבועה', Political: 'מדינית', Borders: 'גבולות', States: 'מדינות', Countries: 'ארצות', Both: 'שניהם',
     'Lighter:': 'בהיר יותר:', 'Part of Israel:': 'חלק מישראל:', Gaza: 'עזה', Lebanon: 'לבנון', Syria: 'סוריה', Labels: 'שמות', 'Shetach name': 'שם השטח', 'Head shliach': 'שליח ראשי', Off: 'ללא',
-    'More options': 'אפשרויות נוספות', 'Regions & countries': 'אזורים ומדינות', 'Chabad centers': 'מוסדות חב״ד', 'Cities with shluchim': 'ערים עם שלוחים', 'Shetach capitals': 'בירות השטחים', 'Shetach flagships': 'המוסדות המרכזיים', Mushrooms: 'פטריות', Photos: 'תמונות', 'On the map': 'על המפה', Markers: 'סימונים', Cards: 'כרטיסים', Mushroom: 'פטרייה', 'Mushroom marker': 'סימון פטריות', 'Mushroom networks': 'רשתות פטריות', 'Kicked off Merkos': 'סולקו ממרכז', Dot: 'נקודה', 'Sub-shetachim': 'תת־שטחים', 'Sub-shetach': 'תת־שטח', 'Local areas': 'אזורים מקומיים', 'Local area': 'אזור מקומי', 'Local head shliach': 'שליח ראשי מקומי', Shetach: 'שטח', 'Regional head shliach': 'שליח ראשי אזורי', 'Rest of the world': 'שאר העולם', 'Borders of the rest of the world': 'גבולות שאר העולם', 'Held by Israel': 'בשליטת ישראל', 'Blue sea': 'ים כחול', Streets: 'רחובות',
+    'More options': 'אפשרויות נוספות', 'Regions & countries': 'אזורים ומדינות', 'Chabad centers': 'מוסדות חב״ד', 'Cities with shluchim': 'ערים עם שלוחים', 'Shetach capitals': 'בירות השטחים', 'Shetach flagships': 'המוסדות המרכזיים', Mushrooms: 'פטריות', Photos: 'תמונות', 'On the map': 'על המפה', Markers: 'סימונים', Cards: 'כרטיסים', Mushroom: 'פטרייה', 'Mushroom marker': 'סימון פטריות', 'Mushroom networks': 'רשתות פטריות', 'Kicked off Merkos': 'סולקו ממרכז', Dot: 'נקודה', 'Sub-shetachim': 'תת־שטחים', 'Sub-shetach': 'תת־שטח', 'Local areas & shetachim': 'אזורים ושטחים מקומיים', 'Local area': 'אזור מקומי', 'Local shetach': 'שטח מקומי', 'Local head shliach': 'שליח ראשי מקומי', Shetach: 'שטח', 'Regional head shliach': 'שליח ראשי אזורי', 'Rest of the world': 'שאר העולם', 'Borders of the rest of the world': 'גבולות שאר העולם', 'Held by Israel': 'בשליטת ישראל', 'Blue sea': 'ים כחול', Streets: 'רחובות',
     Alaska: 'אלסקה', 'In a box': 'במסגרת', 'In place': 'במקומה', Colors: 'צבעים', Colorful: 'צבעוני', Plain: 'אחיד', Dots: 'נקודות', Solid: 'מלאות', 'See-through': 'שקופות', Classic: 'קלאסיות',
     'Zoom in': 'התקרבות', 'Zoom out': 'התרחקות', 'Show all': 'הצגת הכול', 'Load the latest version': 'טעינת הגרסה העדכנית', Zoom: 'זום', 'Shetachim by year': 'השטחים לפי שנה', "Chabad's growth": 'צמיחת חב״ד',
     'Download maps (SVG, PNG)': 'הורדת מפות (SVG, PNG)', 'Map options': 'אפשרויות המפה', 'Map of Chabad shluchim and centers': 'מפת שלוחי חב״ד ומוסדותיהם', 'Light mode': 'מצב בהיר', 'Dark mode': 'מצב כהה',
@@ -1236,7 +1243,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
   // time Hebrew is asked for) and shows the one the page is in, so the switch in the header changes the language at
   // once, in place, without reloading the page.
   let heData = null;
-  const loadHebrew = () => (heData ? Promise.resolve(heData) : get('data/he.json').then((h) => (heData = h)).catch(() => null));
+  const loadHebrew = () => (heData ? Promise.resolve(heData) : get('data/he.json').then((h) => { if (h && window.LUB) { LUB.alias(h.cities); LUB.alias(h.centers); } return (heData = h); }).catch(() => null));
   if (HE) await loadHebrew();
   // obj[field] in the page's language: the English as it came, or, in Hebrew, he(heData) — [value] (even an empty
   // one), or null where there's no Hebrew (then the English stays)
@@ -2944,8 +2951,11 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
     // initials; its flagship; its numbers; the shetach it's in)
     const head = HE ? s.headHe || s.head : s.head;
     const mini = parent ? miniMap(parent.pieces, `s:${parent.id}`, tintOf(parent), dot ? [{ lon: dot.lon, lat: dot.lat, kind: 'star' }] : []) : '';
-    // (a local area, inside a sub-shetach, under a name of its own; owner, Dec 27: "they should have a diff name")
-    return `${ccHead({ cls: 'sub', t: 'var(--sub)', mini, kick: `<p class="cc-kick sub">${tr(isLocal(s) ? 'Local area' : 'Sub-shetach')}</p>`, title: esc(HE ? s.nameHe || s.name : s.name), sub: s.local ? '' : headCount(n, m, k, f), big: true })}
+    // (a local area, inside a sub-shetach, under a name of its own; owner, Dec 27: "they should have a diff name"; a
+    // shliach's own area right under his head shliach, Cincinnati's, is a "Local shetach", not the same kind: owner, Dec
+    // 29: "local shetach not local area for the ones you did in Cincinnati"; "these are NOT in the same category of
+    // course as one still is a regional situation and this is just a shliach's shetach")
+    return `${ccHead({ cls: 'sub', t: 'var(--sub)', mini, kick: `<p class="cc-kick sub">${tr(s.local ? 'Local shetach' : s.within ? 'Local area' : 'Sub-shetach')}</p>`, title: esc(HE ? s.nameHe || s.name : s.name), sub: s.local ? '' : headCount(n, m, k, f), big: true })}
       <div class="cc-body"><div class="cc-lead">${s.vaad && s.head === s.vaad ? membersHTML({ vaadMembers: s.vaadMembers, states: new Set(s.parts.map((p) => p.state)) }, `${tr('Regional leadership')}: ${esc(HE ? s.vaadHe || s.vaad : s.vaad)}`) // (a vaad leads it, as a shetach's vaad is shown: Queens; owner, Nov 3: "regional leadership instead of leadership")
         : personRow(initialsOf(head), `${esc(head)}${s.headDisputed ? ` <span class="flag">(${HE ? 'במחלוקת' : 'disputed'})</span>` : ''}`, ageOf(AGES.subs[s.id], s.head), 'var(--sub)', /^Mrs\.? /.test(s.head) ? (HE ? 'שלוחה ראשית אזורית' : 'Regional head shlucha') : (s.local ? (HE ? 'שליח' : 'Shliach') : tr(s.within ? 'Local head shliach' : 'Regional head shliach')), true)}${
         // a vaad under its regional director (Long Island's under Rabbi Teldon, as Israel's is under Rabbi Aharonov: owner, Dec 19)
@@ -4766,7 +4776,9 @@ const nameCity = (name, city) => `${esc(name)}${city && !flatName(name).includes
     const who = POL.people.filter((p) => keep(p) && (p[key] || []).some((x) => ids.includes(x))).map((p) => ({ p, rows: polFights(p) })).filter((x) => x.rows.length);
     const n = who.reduce((a, x) => a + x.rows.length, 0);
     if (!n) return null;
-    const row = ({ t, vs }) => `<div class="pol-e"><div class="pol-top"><b>${vs.map(polName).map(esc).join(', ')}</b><span class="pol-y">${esc(polYears(t))}</span></div>${
+    // (each fight under its own title, what it's about, not only the other side's name: owner, Dec 29, on Kalmanson's,
+    // "why is the title of that politics Mangel rather than who it is actually about")
+    const row = ({ t }) => `<div class="pol-e"><div class="pol-top"><b>${esc(HE ? t.title_he || t.title : t.title)}</b><span class="pol-y">${esc(polYears(t))}</span></div>${
       `<p class="pol-a">${esc(HE ? t.about_he || t.about || '' : t.about || '')}</p>`}${
       `<a class="pol-go" href="politics.html#${esc(t.id)}" target="_blank" rel="noopener">${HE ? 'לסיפור המלא' : 'The whole story'}</a>`}</div>`;
     return { n, html: who.map((x) => `${who.length > 1 || (x.p.label && !own) ? `<p class="pol-who">${esc(x.p.label ? (HE ? x.p.label_he || x.p.label : x.p.label).replace(/^(Rabbi|הרב) /, '') : polName(x.p.name))}</p>` : ''}${x.rows.map(row).join('')}`).join('') };
@@ -5571,7 +5583,7 @@ const nameCity = (name, city) => `${esc(name)}${city && !flatName(name).includes
     const key = `${!!heData}|${mushroomsOn}|${formerOn}`;
     if (searchIndex && searchKey === key) return searchIndex;
     const was = HE;
-    const both = (fn) => { HE = false; const en = fn(); let he = ''; if (heData) { HE = true; he = fn(); } HE = was; return fold(`${en} ${he}`); };
+    const both = (fn) => { HE = false; const en = fn(); let he = ''; if (heData) { HE = true; he = fn(); } HE = was; return fold(`${en} ${he} ${window.LUB ? LUB.old(en) : ''}`); }; // (the old spellings find it too: Safed, Tzfas)
     const out = [];
     const families = new Map();
     for (const s of shetachById.values()) {

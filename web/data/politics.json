@@ -2240,7 +2240,7 @@
    ],
    "where": [
     {
-     "place": "Giv'at Mordechai, Jerusalem",
+     "place": "Giv'at Mordechai, Yerushalayim",
      "country": "IL",
      "lat": 31.762,
      "lon": 35.197
@@ -3888,13 +3888,12 @@
   },
   {
    "id": "southern-ohio",
-   "title": "Sholom Ber Kalmanson and his son-in-law Yisroel Mangel in Southern Ohio",
-   "title_he": "הרב שלום בער קלמנסון וחתנו הרב ישראל מאנגעל בדרום אוהיו",
+   "title": "Merkos kicks Sholom Ber Kalmanson off shlichus",
+   "title_he": "המרכז לעניני חינוך מוציא את הרב שלום בער קלמנסון מהשליחות",
    "kinds": [
     "ouster",
     "succession",
-    "family",
-    "faction"
+    "family"
    ],
    "where": [
     {
@@ -3917,10 +3916,8 @@
      "who": [
       "Rabbi Sholom Ber Kalmanson"
      ],
-     "role": "Ran Chabad of Southern Ohio from 5735; a mishichist; kicked off shlichus the year after Gimmel Tammuz, now a mushroom",
-     "with": [
-      "the 770 gabbaim, for whom he gave an affidavit in 5767"
-     ]
+     "role": "Ran Chabad of Southern Ohio from 5735; kicked off shlichus the year after Gimmel Tammuz, now a mushroom",
+     "with": []
     },
     {
      "who": [
@@ -3968,14 +3965,14 @@
     },
     {
      "when": "2007-03",
-     "what": "In the 770 case Kalmanson gives an affidavit for the gabbaim. The Forward: \"Kalmanson is no longer recognized by the New York offices as an official representative of Chabad.\"",
+     "what": "The Forward: \"Kalmanson is no longer recognized by the New York offices as an official representative of Chabad.\"",
      "src": [
       "fwd-2007"
      ]
     },
     {
      "when": "",
-     "what": "Chabadpedia's account: Kalmanson signed the psak din that the Rebbe is Melech HaMoshiach and the one that the Rebbe is chai vekayam, and he is still the Rebbe's shliach in Cincinnati and on the Kinus Hashluchim committee.",
+     "what": "Chabadpedia's account: Kalmanson is still the Rebbe's shliach in Cincinnati and on the Kinus Hashluchim committee.",
      "src": [
       "cp-kalmanson"
      ]
@@ -4015,11 +4012,9 @@
    },
    "confidence": "medium",
    "open": "No source gives why Merkos took Kalmanson off, or the exact year; 5755 is the owner's.",
-   "related": [
-    "770"
-   ],
-   "about": "The Rebbe sent Sholom Ber Kalmanson to Cincinnati in 5735, and he ran Chabad of Southern Ohio. In 5750 his son-in-law Yisroel Mangel came to Cincinnati and opened Chabad of Blue Ash. Kalmanson is a mishichist; he signed the psak din that the Rebbe is Melech HaMoshiach. The year after Gimmel Tammuz Merkos kicked him off shlichus and made his son-in-law head shliach of Southern Ohio in his place. Kalmanson runs his Chabad of Southern Ohio as a mushroom, and in the 770 case he gave an affidavit for the gabbaim.",
-   "about_he": "הרבי שלח את הרב שלום בער קלמנסון לסינסינטי בתשל״ה, והוא ניהל את חב״ד בדרום אוהיו. בתש״ן הגיע חתנו, הרב ישראל מאנגעל, לסינסינטי ופתח את חב״ד בלו אש. קלמנסון משיחיסט; הוא חתם על הפסק דין שהרבי הוא מלך המשיח. שנה אחרי ג׳ תמוז הוציא אותו המרכז לעניני חינוך מהשליחות ומינה את חתנו לשליח הראשי של דרום אוהיו במקומו. קלמנסון מנהל את חב״ד של דרום אוהיו שלו כפטרייה, ובמשפט על 770 נתן תצהיר לטובת הגבאים."
+   "related": [],
+   "about": "The Rebbe sent Sholom Ber Kalmanson to Cincinnati in 5735, and he ran Chabad of Southern Ohio. In 5750 his son-in-law Yisroel Mangel came to Cincinnati and opened Chabad of Blue Ash. The year after Gimmel Tammuz Merkos kicked Kalmanson off shlichus and made his son-in-law head shliach of Southern Ohio in his place. Kalmanson went on running his Chabad of Southern Ohio as a mushroom.",
+   "about_he": "הרבי שלח את הרב שלום בער קלמנסון לסינסינטי בתשל״ה, והוא ניהל את חב״ד בדרום אוהיו. בתש״ן הגיע חתנו, הרב ישראל מאנגעל, לסינסינטי ופתח את חב״ד בלו אש. שנה אחרי ג׳ תמוז הוציא המרכז לעניני חינוך את קלמנסון מהשליחות ומינה את חתנו לשליח הראשי של דרום אוהיו במקומו. קלמנסון המשיך לנהל את חב״ד של דרום אוהיו שלו כפטרייה."
   },
   {
    "id": "colorado-springs",
@@ -6846,7 +6841,7 @@
     },
     {
      "when": "1987",
-     "what": "The beis din puts Fischer in siruv and niduy, at the request of the Vaad Hakohol's chairman, Yosef Boruch Spielman. Fischer moves to Jerusalem.",
+     "what": "The beis din puts Fischer in siruv and niduy, at the request of the Vaad Hakohol's chairman, Yosef Boruch Spielman. Fischer moves to Yerushalayim.",
      "src": [
       "chi32296",
       "cp-fischer",
@@ -6911,11 +6906,11 @@
     }
    },
    "confidence": "medium",
-   "open": "The Chevra's money and the rabbonus elections are told only by Chabadpedia. When exactly Fischer moved to Jerusalem isn't given.",
+   "open": "The Chevra's money and the rabbonus elections are told only by Chabadpedia. When exactly Fischer moved to Yerushalayim isn't given.",
    "related": [
     "ch-beis-din"
    ],
-   "about": "After the Rebbe called on Lubavitchers not to leave Crown Heights, Dovid Fischer headed Chevra Machzikei Hashchuna, which bought up buildings in the neighborhood with residents' money, much of it borrowed. It bought about forty buildings, but most of the money never came back. Residents took him to the Crown Heights beis din in 5746; he wouldn't come and kept selling properties, and in 5747 the beis din put him in niduy. He had also offered to pay for the rabbonus if his candidate won, and the Rebbe spoke against him at farbrengens. He moved to Jerusalem, and he and the Vaad Hakohol sued each other for years over Crown Heights property. In 5771 Rabbi Osdoba declared the niduy void, and Fischer came back to Crown Heights.",
+   "about": "After the Rebbe called on Lubavitchers not to leave Crown Heights, Dovid Fischer headed Chevra Machzikei Hashchuna, which bought up buildings in the neighborhood with residents' money, much of it borrowed. It bought about forty buildings, but most of the money never came back. Residents took him to the Crown Heights beis din in 5746; he wouldn't come and kept selling properties, and in 5747 the beis din put him in niduy. He had also offered to pay for the rabbonus if his candidate won, and the Rebbe spoke against him at farbrengens. He moved to Yerushalayim, and he and the Vaad Hakohol sued each other for years over Crown Heights property. In 5771 Rabbi Osdoba declared the niduy void, and Fischer came back to Crown Heights.",
    "about_he": "אחרי שהרבי קרא לחסידי חב״ד לא לעזוב את קראון הייטס, ר׳ דוד פישר עמד בראש חברה מחזיקי השכונה, שקנתה בניינים בשכונה בכסף של התושבים, הרבה ממנו בהלוואות. היא קנתה כארבעים בניינים, אבל רוב הכסף לא חזר. בתשמ״ו תבעו אותו התושבים לבית הדין של קראון הייטס; הוא לא הופיע והמשיך למכור נכסים, ובתשמ״ז בית הדין הטיל עליו נידוי. הוא גם הציע לממן את הרבנות אם המועמד שלו ייבחר, והרבי דיבר נגדו בהתוועדויות. הוא עבר לירושלים, והוא וועד הקהל תבעו זה את זה שנים על נכסים בקראון הייטס. בתשע״א הכריז הרב אזדבא שהנידוי בטל, ופישר חזר לקראון הייטס."
   }
  ],

@@ -13,7 +13,18 @@
       "site": "cjcoxford.org",
       "siteHe": "cjcoxford.org",
       "source": "COLlive (\"New Shluchim to Open 9th Chabad Center In New Haven County\", July 2023): Rabbi Shmaya and Hadassa Hecht \"appointed by Rabbi Sheya Hecht, Head Shliach to New Haven County\", the ninth Chabad center in the New Haven region; CrownHeights.info (\"New Shluchim Announced To Oxford, CT\": under the umbrella of Chabad Centers of Greater New Haven) and Anash.org the same; its own site cjcoxford.org (Jewish Women's Circle, Shabbat, Hebrew school; 203-514-0622). Not on chabad.org's directory yet (checked Nov 4, 2026); official by the press and the head shliach's appointment",
-      "personnel": [{ "title": "Rabbi", "firstName": "Shmaya", "lastName": "Hecht" }, { "title": "Mrs.", "firstName": "Hadassa", "lastName": "Hecht" }]
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Shmaya",
+          "lastName": "Hecht"
+        },
+        {
+          "title": "Mrs.",
+          "firstName": "Hadassa",
+          "lastName": "Hecht"
+        }
+      ]
     },
     {
       "id": "extra-riyadh",
@@ -25,8 +36,16 @@
       "note": "Address not known; placed in the Diplomatic Quarter (Hayy as-Safarat), where the embassies and Western expatriates are (the owner, Dec 27: \"Use diff for each I guess\", \"do a part of the city that would actually make sense\"; OpenStreetMap, Nominatim)",
       "source": "Rabbi Peretz Garelik, one of Saudi Arabia's two shluchim, head shliach in dispute with Rabbi Mendel Azimov, each with his own listing (the owner, Dec 27: \"You could do head shliach disputed for Saudi Arabia\", \"So two shluchim one mushroom\", \"You can't put them under the same listing. They're separate.\"); his wife from their wedding post (data/maiden-names.json); its name, Jewish KSA, is the name he files under (the owner, Dec 27: \"for the one we already know, you can keep it at Jewish KSA\")",
       "personnel": [
-        { "title": "Rabbi", "firstName": "Peretz", "lastName": "Garelik" },
-        { "title": "Mrs.", "firstName": "Bassy", "lastName": "Garelik" }
+        {
+          "title": "Rabbi",
+          "firstName": "Peretz",
+          "lastName": "Garelik"
+        },
+        {
+          "title": "Mrs.",
+          "firstName": "Bassy",
+          "lastName": "Garelik"
+        }
       ]
     },
     {
@@ -39,8 +58,18 @@
       "note": "Address not known; placed in the King Abdullah Financial District, the business district (the owner, Dec 27: \"They're separate\", \"Use diff for each I guess\", \"do a part of the city that would actually make sense\"; OpenStreetMap, Nominatim)",
       "source": "Rabbi Mendel Azimov, one of Saudi Arabia's two shluchim (its name plain \"Chabad\": the owner, Dec 27: \"Don't name it center, just do Chabad\"), head shliach in dispute with Rabbi Peretz Garelik (the owner, Dec 27: \"Make Saudi Arabia also like Australia with another shliach Mendel Azimov\", \"So two shluchim one mushroom\", \"They're separate\"); his wife from their l'chaim post (data/maiden-names.json); his parents are Rabbi Levi and Goldie Azimov of South Brunswick, New Jersey (COLlive, 'L'Chaim: Azimov – Wolowik', 20 Nov 2024: \"Mendel Azimov of South Brunswick, NJ\"; the owner, Dec 27: \"his parents in New Jersey\")",
       "personnel": [
-        { "title": "Rabbi", "firstName": "Mendel", "lastName": "Azimov", "father": "Rabbi Levi Azimov", "parentsAt": "118527" },
-        { "title": "Mrs.", "firstName": "Liba", "lastName": "Azimov" }
+        {
+          "title": "Rabbi",
+          "firstName": "Mendel",
+          "lastName": "Azimov",
+          "father": "Rabbi Levi Azimov",
+          "parentsAt": "118527"
+        },
+        {
+          "title": "Mrs.",
+          "firstName": "Liba",
+          "lastName": "Azimov"
+        }
       ]
     },
     {
@@ -53,7 +82,11 @@
       "note": "Rabbi Yaakov Israel Herzog, who calls himself Chief Rabbi of Saudi Arabia; no address given, placed at the Four Seasons Hotel, Kingdom Centre, Olaya (the owner, Dec 27: \"pick a random hotel maybe\"; OpenStreetMap, Nominatim)",
       "source": "rabbiherzog.com (Nov 2026: \"Chief Rabbi of Saudi Arabia\", \"The Jewish Community of Saudi Arabia\"); DansDeals master list of unofficial Chabad houses (topic 102660, Oct 2026); not on chabad.org. Taken out Nov 19 (the owner: \"take herzog out of Saudi Arabia because they banned him from the country\"), back as a mushroom Dec 27 (the owner: \"add the mushroom dude herzog somehow pick a random hotel maybe\", \"So two shluchim one mushroom\")",
       "personnel": [
-        { "title": "Rabbi", "firstName": "Yaakov Israel", "lastName": "Herzog" }
+        {
+          "title": "Rabbi",
+          "firstName": "Yaakov Israel",
+          "lastName": "Herzog"
+        }
       ],
       "url": "https://rabbiherzog.com/",
       "site": "Rabbi Herzog",
@@ -106,7 +139,13 @@
       "precision": "exact",
       "note": "54 South Street; Rabbi Green's shul for some 20 years, independent since 2021",
       "source": "Yellow Pages, MapQuest and GoKosher listings (54 South St); IRS Form 990 for 2022, filed May 2025 (ProPublica: Lubavitch Chabad of Westborough Inc, Rabbi Michael Green, president); his newsletter westbororabbi.substack.com (services in the shul, weekly Torah class); US Census geocoder; not on chabad.org, whose Chabad of the Boroughs (Rabbi Mendel Fogelman, Worcester) now covers the town",
-      "personnel": [{ "title": "Rabbi", "firstName": "Michoel", "lastName": "Green" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Michoel",
+          "lastName": "Green"
+        }
+      ],
       "formerly": "An asparagus: formerly under Merkos (owner, Nov 23, 2026: \"Find out more to change to asparagus\", US and Canada only): dismissed as a shliach in 2021. It was a mushroom: Central Massachusetts Chabad (Rabbi Mendel Fogelman) dismissed Rabbi Michoel Green as its shliach on Jan 27, 2021, and Chabad-Lubavitch ended his status and removed his center from its database of recognized Chabad houses (AP, WBUR, Boston Globe, Feb 2021). He kept it running as an independent, incorporated shul that takes no Chabad funding."
     },
     {
@@ -119,8 +158,16 @@
       "note": "6417 Main Street, Niagara Falls, Ontario: the Jewish Welcome Centre, its shul, Shabbat meals for visitors and kosher restaurants",
       "source": "The Canadian Jewish News (\"The Jewish side of Niagara Falls is booming again\"); Chabad.org news (Chaya Moussia Zaltzman, daughter of the Niagara Falls couple); GoKosher and Totally Jewish Travel listings (6417 Main St); Esri World geocoder; not on chabad.org's directory",
       "personnel": [
-        { "title": "Rabbi", "firstName": "Zalman", "lastName": "Zaltzman" },
-        { "title": "Mrs.", "firstName": "Perla", "lastName": "Zaltzman" }
+        {
+          "title": "Rabbi",
+          "firstName": "Zalman",
+          "lastName": "Zaltzman"
+        },
+        {
+          "title": "Mrs.",
+          "firstName": "Perla",
+          "lastName": "Zaltzman"
+        }
       ],
       "why": "Shtuppery",
       "whyHe": "שטופעריי",
@@ -135,7 +182,13 @@
       "precision": "exact",
       "note": "6062 Hollow Tree Ct. (the center's own map link); in 2023 it met in a storefront on North Academy Boulevard",
       "source": "jewishcs.org (Oct 2026: address, phone, Shabbat services); Colorado Springs Gazette (Mar 26, 2023); Colorado Politics (Jun 2, 2025); not on chabad.org",
-      "personnel": [{ "title": "Rabbi", "firstName": "Boaz", "lastName": "Vituk" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Boaz",
+          "lastName": "Vituk"
+        }
+      ],
       "url": "https://www.jewishcs.org/",
       "site": "Chabad of Colorado Springs Jewish Community",
       "siteHe": "חב״ד הקהילה היהודית קולורדו ספרינגס",
@@ -151,8 +204,16 @@
       "note": "63 Vassar Road; its new building, the Sanderson and Osofsky Chabad Center, opened in September 2022",
       "source": "its own site, chabadmidhudsonvalley.com (63 Vassar Rd); IRS exempt-organization record (Chabad Lubavitch of Mid-Hudson Valley, exempt since 1991); Mid Hudson News (Sep 19, 2022: the new building's ribbon-cutting; Dec 31, 2024: the Borensteins light Dutchess County's menorah with County Executive Sue Serino); US Census geocoder; not on chabad.org, which lists only his mikvah (Mikvah Ma'ayan Chaya, 120141, no staff) 114 m away",
       "personnel": [
-        { "title": "Rabbi", "firstName": "Yacov", "lastName": "Borenstein" },
-        { "title": "Mrs.", "firstName": "Hindy", "lastName": "Borenstein" }
+        {
+          "title": "Rabbi",
+          "firstName": "Yacov",
+          "lastName": "Borenstein"
+        },
+        {
+          "title": "Mrs.",
+          "firstName": "Hindy",
+          "lastName": "Borenstein"
+        }
       ],
       "url": "http://www.chabadmidhudsonvalley.com/",
       "site": "Chabad of Mid-Hudson Valley",
@@ -172,8 +233,16 @@
       "note": "203 Main Street, the old Goshen Public Library (1918), its synagogue since 2020; it also calls itself Chabad of Orange County",
       "source": "jewishgoshen.com (Oct 2026: Rabbi Meir and Rivkie Borenstein, 203 Main St); The Chronicle, Goshen (2020: the library bought; events through Purim 2026); News 12 Hudson Valley (Sep 2025); US Census geocoder; not on chabad.org",
       "personnel": [
-        { "title": "Rabbi", "firstName": "Meir", "lastName": "Borenstein" },
-        { "title": "Mrs.", "firstName": "Rivkie", "lastName": "Borenstein" }
+        {
+          "title": "Rabbi",
+          "firstName": "Meir",
+          "lastName": "Borenstein"
+        },
+        {
+          "title": "Mrs.",
+          "firstName": "Rivkie",
+          "lastName": "Borenstein"
+        }
       ],
       "url": "https://www.jewishgoshen.com/",
       "site": "Chabad Goshen",
@@ -192,12 +261,36 @@
       "note": "757 Hopkins Road, Amherst, its home since 2000: a shul, Hebrew school, the Chai Early Childhood Center and Kosher Meals on Wheels",
       "source": "jewishbuffalo.com and chabadbuffalo.com (Oct 2026); Buffalo Jewish Federation's directory and calendar (a course here Oct 26 – Nov 30, 2026); Buffalo News (2026: the building's expansion approved); IRS (Center For Jewish Life Inc, 2022); US Census geocoder; not on chabad.org",
       "personnel": [
-        { "title": "Rabbi", "firstName": "Laizer", "lastName": "Labkovski" },
-        { "title": "Mrs.", "firstName": "Chani", "lastName": "Labkovski" },
-        { "title": "Rabbi", "firstName": "Dovid", "lastName": "Labkowski" },
-        { "title": "Mrs.", "firstName": "Chayale", "lastName": "Labkowski" },
-        { "title": "Rabbi", "firstName": "Nochum", "lastName": "Labkowski" },
-        { "title": "Mrs.", "firstName": "Sorale", "lastName": "Labkowski" }
+        {
+          "title": "Rabbi",
+          "firstName": "Laizer",
+          "lastName": "Labkovski"
+        },
+        {
+          "title": "Mrs.",
+          "firstName": "Chani",
+          "lastName": "Labkovski"
+        },
+        {
+          "title": "Rabbi",
+          "firstName": "Dovid",
+          "lastName": "Labkowski"
+        },
+        {
+          "title": "Mrs.",
+          "firstName": "Chayale",
+          "lastName": "Labkowski"
+        },
+        {
+          "title": "Rabbi",
+          "firstName": "Nochum",
+          "lastName": "Labkowski"
+        },
+        {
+          "title": "Mrs.",
+          "firstName": "Sorale",
+          "lastName": "Labkowski"
+        }
       ],
       "url": "https://www.jewishbuffalo.com/",
       "site": "Center for Jewish Life",
@@ -217,8 +310,16 @@
       "note": "409 Franklin Street; also Chabad Young Professionals Buffalo; opened in 2021 as the Chabad Center for Jewish Life of Buffalo",
       "source": "chabadbuffalo.com (Oct 2026: its own name is the Chabad Center for Jewish Life of Buffalo; High Holiday programs 2026); Buffalo Jewish Federation's community directory (then at 1016 Lafayette Ave); IRS (Chabad Jewish Center of Buffalo Inc); US Census geocoder; not on chabad.org",
       "personnel": [
-        { "title": "Rabbi", "firstName": "Mendy", "lastName": "Labkowski" },
-        { "title": "Mrs.", "firstName": "Chaya Mushka", "lastName": "Labkowski" }
+        {
+          "title": "Rabbi",
+          "firstName": "Mendy",
+          "lastName": "Labkowski"
+        },
+        {
+          "title": "Mrs.",
+          "firstName": "Chaya Mushka",
+          "lastName": "Labkowski"
+        }
       ],
       "url": "https://www.chabadbuffalo.com/",
       "site": "Chabad Buffalo",
@@ -237,10 +338,26 @@
       "note": "831 Maple Road, Suite 110 (its learning center; the Federation's directory also gives an office at 212 Exeter Road): a shul, a daily minyan and the Institute for Jewish Studies",
       "source": "jewishdiscovery.org (Oct 2026: \"53+ years of service since 1972\"); Buffalo Jewish Federation's directory and calendar (weekly classes at 831 Maple Road, Oct – Dec 2026); chabadbuffalo.com's history of Chabad in Buffalo; US Census geocoder; not on chabad.org",
       "personnel": [
-        { "title": "Rabbi", "firstName": "Heschel", "lastName": "Greenberg" },
-        { "title": "Mrs.", "firstName": "Lea", "lastName": "Greenberg" },
-        { "title": "Rabbi", "firstName": "Yehoshua", "lastName": "Greenberg" },
-        { "title": "Rabbi", "firstName": "Levi", "lastName": "Greenberg" }
+        {
+          "title": "Rabbi",
+          "firstName": "Heschel",
+          "lastName": "Greenberg"
+        },
+        {
+          "title": "Mrs.",
+          "firstName": "Lea",
+          "lastName": "Greenberg"
+        },
+        {
+          "title": "Rabbi",
+          "firstName": "Yehoshua",
+          "lastName": "Greenberg"
+        },
+        {
+          "title": "Rabbi",
+          "firstName": "Levi",
+          "lastName": "Greenberg"
+        }
       ],
       "url": "https://jewishdiscovery.org/",
       "site": "Jewish Discovery Center",
@@ -257,8 +374,16 @@
       "note": "4538 Inverrary Blvd: a Chabad house for Hebrew speakers in its own copy of 770's building (finished 2025–26), with mikvaot, the \"Melech HaMoshiach\" semicha yeshiva and a mitzvah tank; about 100 families",
       "source": "its own site, moshiachcenter770.com (Oct 2026: 4538 Inverrary Blvd; Rabbi Daniel and Rebbetzin Orna Shahino); Chabadpedia (בית משיח 770 (פלורידה)); IRS (770 Moshiach Community Center Inc, since 2003; 2023 revenue $3.3M); US Census geocoder; not on chabad.org",
       "personnel": [
-        { "title": "Rabbi", "firstName": "Daniel", "lastName": "Shahino" },
-        { "title": "Mrs.", "firstName": "Orna", "lastName": "Shahino" }
+        {
+          "title": "Rabbi",
+          "firstName": "Daniel",
+          "lastName": "Shahino"
+        },
+        {
+          "title": "Mrs.",
+          "firstName": "Orna",
+          "lastName": "Shahino"
+        }
       ],
       "url": "https://moshiachcenter770.com/",
       "site": "770 Moshiach Center",
@@ -297,8 +422,16 @@
       "note": "170 College Avenue, on the Rutgers campus: the hub of Chabad of Central New Jersey, for some 7,000 Jewish students",
       "source": "its own site, chabadnj.org (Oct 2026); Jewish Link (2025–26: Rabbi Yosef Carlebach executive director, Rabbi Baruch Goodman campus director; a $2M dinner); US Census geocoder; not on chabad.org",
       "personnel": [
-        { "title": "Rabbi", "firstName": "Yosef", "lastName": "Carlebach" },
-        { "title": "Rabbi", "firstName": "Baruch", "lastName": "Goodman" }
+        {
+          "title": "Rabbi",
+          "firstName": "Yosef",
+          "lastName": "Carlebach"
+        },
+        {
+          "title": "Rabbi",
+          "firstName": "Baruch",
+          "lastName": "Goodman"
+        }
       ],
       "url": "https://chabadnj.org/",
       "site": "Chabad at Rutgers",
@@ -318,7 +451,11 @@
       "note": "324 Applegarth Road; daily services and a mikvah (2023)",
       "source": "its own site, jewishmonroe.com (Oct 2026); Rutgers Chabad's list of its affiliates (chabadnj.org); Middlesex County synagogue directory (founded 2002); IRS (Chabad House of Monroe, 2003); US Census geocoder; not on chabad.org",
       "personnel": [
-        { "title": "Rabbi", "firstName": "Yehuda", "lastName": "Spritzer" }
+        {
+          "title": "Rabbi",
+          "firstName": "Yehuda",
+          "lastName": "Spritzer"
+        }
       ],
       "url": "https://jewishmonroe.com/",
       "site": "Chabad House of Monroe",
@@ -337,7 +474,11 @@
       "note": "4100 Route 27 (Princeton mail): a daily minyan, Hebrew school and Shabbat services",
       "source": "its own site, southbrunswickchabad.com (© 2026); Rutgers Chabad's list of its affiliates (chabadnj.org); US Census geocoder; not on chabad.org",
       "personnel": [
-        { "title": "Rabbi", "firstName": "Mendy", "lastName": "Carlebach" }
+        {
+          "title": "Rabbi",
+          "firstName": "Mendy",
+          "lastName": "Carlebach"
+        }
       ],
       "url": "https://southbrunswickchabad.com/",
       "site": "Chabad of North & South Brunswick",
@@ -356,8 +497,16 @@
       "note": "Poplar Place, Wayside, beside Hillel Yeshiva: the Schottenfeld-Feingold Synagogue of Congregation Sons of Israel (founded in Asbury Park); the dot is the yeshiva's spot next door",
       "source": "its own site, chabadgmc.com (Oct 2026: 1 Poplar Place, Ocean; events through Oct 2026); Rutgers Chabad's list of its affiliates (chabadnj.org); NJ Jewish News (the new building beside Hillel Yeshiva); OpenStreetMap; not on chabad.org",
       "personnel": [
-        { "title": "Rabbi", "firstName": "Yosef", "lastName": "Carlebach" },
-        { "title": "Rabbi", "firstName": "Moshe", "lastName": "Carlebach" }
+        {
+          "title": "Rabbi",
+          "firstName": "Yosef",
+          "lastName": "Carlebach"
+        },
+        {
+          "title": "Rabbi",
+          "firstName": "Moshe",
+          "lastName": "Carlebach"
+        }
       ],
       "url": "https://chabadgmc.com/",
       "site": "Chabad of Greater Monmouth County",
@@ -376,9 +525,21 @@
       "note": "620 Ocean Avenue; it also runs the Pier Village Shabbat minyan and Chabad at Monmouth University",
       "source": "its own site, chabadshore.com (© 2026; pages updated Oct 2026); Rutgers Chabad's list of its affiliates (chabadnj.org); Monmouth County synagogue directory (founded 2002); US Census geocoder; not on chabad.org",
       "personnel": [
-        { "title": "Rabbi", "firstName": "Laibel", "lastName": "Schapiro" },
-        { "title": "Rabbi", "firstName": "Yaakov", "lastName": "Greenberg" },
-        { "title": "Rabbi", "firstName": "Sholom", "lastName": "Marasow" }
+        {
+          "title": "Rabbi",
+          "firstName": "Laibel",
+          "lastName": "Schapiro"
+        },
+        {
+          "title": "Rabbi",
+          "firstName": "Yaakov",
+          "lastName": "Greenberg"
+        },
+        {
+          "title": "Rabbi",
+          "firstName": "Sholom",
+          "lastName": "Marasow"
+        }
       ],
       "url": "https://chabadshore.com/",
       "site": "Chabad of the Shore",
@@ -397,7 +558,11 @@
       "note": "Address not published (PO Box 112); the dot is the township",
       "source": "its own site, chabadcn.com (Sukkot 2026 event); Rutgers Chabad's list of its affiliates (chabadnj.org); IRS (Chabad of North Monmouth County, 2013); not on chabad.org",
       "personnel": [
-        { "title": "Rabbi", "firstName": "Ephraim", "lastName": "Carlebach" }
+        {
+          "title": "Rabbi",
+          "firstName": "Ephraim",
+          "lastName": "Carlebach"
+        }
       ],
       "url": "https://chabadcn.com/",
       "site": "Chabad of Colts Neck",
@@ -416,10 +581,26 @@
       "note": "910 Salem Avenue: Bris Avrohom's headquarters and its shul, Congregation Shomrei Torah – Ohel Yosef Yitzchok, with a men's mikvah and Cheder Yaldei Menachem; it has long served Russian-speaking immigrants",
       "source": "its own site, brisavrohom.org (© 2026: 910 Salem Avenue); Jewish Link (Aug 28, 2019: its directors; Jul 2026: Rabbi Kanelsky and his son Avremy); NJ Jewish News (Jun 8, 2011); IRS (Bris Avrohom, Hillside, EIN 22-2664361); US Census geocoder; not on chabad.org",
       "personnel": [
-        { "title": "Rabbi", "firstName": "Mordechai", "lastName": "Kanelsky" },
-        { "title": "Mrs.", "firstName": "Shterny", "lastName": "Kanelsky" },
-        { "title": "Rabbi", "firstName": "Avremi", "lastName": "Kanelsky" },
-        { "title": "Mrs.", "firstName": "Chaya", "lastName": "Kanelsky" }
+        {
+          "title": "Rabbi",
+          "firstName": "Mordechai",
+          "lastName": "Kanelsky"
+        },
+        {
+          "title": "Mrs.",
+          "firstName": "Shterny",
+          "lastName": "Kanelsky"
+        },
+        {
+          "title": "Rabbi",
+          "firstName": "Avremi",
+          "lastName": "Kanelsky"
+        },
+        {
+          "title": "Mrs.",
+          "firstName": "Chaya",
+          "lastName": "Kanelsky"
+        }
       ],
       "url": "https://www.brisavrohom.org/",
       "site": "Bris Avrohom",
@@ -432,7 +613,9 @@
     {
       "id": "extra-us-hillside-bris-avrohom-mikvah",
       "name": "Mikvah Batsheva Chaya Esther",
-      "center-type": { "name": "Mikveh" },
+      "center-type": {
+        "name": "Mikveh"
+      },
       "city": "Hillside",
       "lat": 40.68243,
       "lon": -74.21809,
@@ -456,8 +639,16 @@
       "note": "30-02 Fair Lawn Avenue: shul, Hebrew school (the Chaya Esther Talmud Torah) and a summer day camp",
       "source": "its own site, jewishfairlawn.org (events Oct–Dec 2026); Jewish Link (Aug 6, 2026; Aug 28, 2019); IRS (Bris Avrohom of Fair Lawn Inc, EIN 47-4156671); US Census geocoder; not on chabad.org",
       "personnel": [
-        { "title": "Rabbi", "firstName": "Mendel", "lastName": "Zaltzman" },
-        { "title": "Mrs.", "firstName": "Elke", "lastName": "Zaltzman" }
+        {
+          "title": "Rabbi",
+          "firstName": "Mendel",
+          "lastName": "Zaltzman"
+        },
+        {
+          "title": "Mrs.",
+          "firstName": "Elke",
+          "lastName": "Zaltzman"
+        }
       ],
       "url": "https://jewishfairlawn.org/",
       "site": "Bris Avrohom of Fair Lawn",
@@ -476,8 +667,16 @@
       "note": "24 Van Reipen Avenue, by Journal Square: its temporary synagogue (Jan 2026; it was at 35 Cottage Street in 2019); it also runs the kosher Stop Sign Coffee at Mana Contemporary",
       "source": "Jewish Link (Jan 8, 2026: the temporary synagogue at 24 Van Reipen Ave; Aug 7, 2025; Aug 28, 2019); brisavrohom.org; US Census geocoder; not on chabad.org",
       "personnel": [
-        { "title": "Rabbi", "firstName": "Baruch", "lastName": "Lepkivker" },
-        { "title": "Mrs.", "firstName": "Kreina", "lastName": "Lepkivker" }
+        {
+          "title": "Rabbi",
+          "firstName": "Baruch",
+          "lastName": "Lepkivker"
+        },
+        {
+          "title": "Mrs.",
+          "firstName": "Kreina",
+          "lastName": "Lepkivker"
+        }
       ],
       "url": "https://www.brisavrohom.org/",
       "site": "Bris Avrohom",
@@ -721,8 +920,16 @@
       "note": "Opened in Elul 5784 (September 2024) in a rented apartment; no address published; the dot is the city",
       "source": "Beis Moshiach magazine on Chabad.info (Dec 9, 2024: the Kupchiks left Pune after 27 years and opened in Jaipur); Chabadpedia (הודו; אלתר בצלאל קופצ'יק); not on chabad.org. Replaces the Pune house of Chabad of India's directory, which they closed",
       "personnel": [
-        { "title": "Rabbi", "firstName": "Betzalel", "lastName": "Kupchik" },
-        { "title": "Mrs.", "firstName": "Rachel", "lastName": "Kupchik" }
+        {
+          "title": "Rabbi",
+          "firstName": "Betzalel",
+          "lastName": "Kupchik"
+        },
+        {
+          "title": "Mrs.",
+          "firstName": "Rachel",
+          "lastName": "Kupchik"
+        }
       ],
       "mushroom": "Rabbi Betzalel Kupchik, in his own words (Yeshiva World News, 14 Feb 2010): \"I am not a shaliach Chabad, which is a movement, but shaliach of the Rebbe Melech HaMoshiach\"; readers there call him unofficial, \"a 'Mushroom'\". Beis Moshiach (Dec 2024): he and his wife closed Pune (\"the shlichus in Pune has ended\") and opened Jaipur as shluchim of \"the Rebbe Melech HaMoshiach\". Same family as Bolivia's Itzik Kupchik (owner: a mushroom).",
       "network": "Kupchik family",
@@ -798,7 +1005,13 @@
       "precision": "city",
       "note": "Leh, Ladakh, about 3,500 m up in the Himalaya; no address published; the dot is the town",
       "source": "Chabadpedia (הודו: \"לה, לדאק – הרב אוהד מרציאנו\", Oct 2026); a traveller on chabad.org (Aug 2025) on \"the Chabad House in Leh\"; not on chabad.org's directory or the Chabad of India directory",
-      "personnel": [{ "title": "Rabbi", "firstName": "Ohad", "lastName": "Marciano" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Ohad",
+          "lastName": "Marciano"
+        }
+      ],
       "mushroom": "India's backpacker houses outside Merkos: neither chabad.org nor Tzach's world directory lists it (they list only Mumbai, Bangalore, Dharamsala, Manali and Goa-Anjuna in India); known only from Chabadpedia's list of India's houses (which calls Betzalel Kupchik India's chief shliach) and from travellers."
     },
     {
@@ -1164,8 +1377,16 @@
       "note": "Address not known; placed at the city centre",
       "source": "COLlive (\"New Shluchim to Mazatlan, Mexico\", Aug 2, 2026: Rabbi Chaim and Tzirl Raitport, \"having no shluchim in the entire state\" of Sinaloa); its Charidy campaign (charidy.com/mazatlan); the owner's shetach list (Sinaloa: Chaim Raitport); not on chabad.org yet",
       "personnel": [
-        { "title": "Rabbi", "firstName": "Chaim", "lastName": "Raitport" },
-        { "title": "Mrs.", "firstName": "Tzirl", "lastName": "Raitport" }
+        {
+          "title": "Rabbi",
+          "firstName": "Chaim",
+          "lastName": "Raitport"
+        },
+        {
+          "title": "Mrs.",
+          "firstName": "Tzirl",
+          "lastName": "Raitport"
+        }
       ]
     },
     {
@@ -1203,7 +1424,18 @@
       "precision": "area",
       "note": "Mullet Street, San Pedro, Ambergris Caye — the first and only Jewish institution in Belize, founded 2016; the dot is on the street",
       "source": "chabadbelize.org (its own site, Oct 2026); the muchiler.co.il directory had Hurricane St; not on chabad.org",
-      "personnel": [{ "title": "Rabbi", "firstName": "Menahem Mendel", "lastName": "Belhamou" }, { "title": "Mrs.", "firstName": "Hadar", "lastName": "Belhamou" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Menahem Mendel",
+          "lastName": "Belhamou"
+        },
+        {
+          "title": "Mrs.",
+          "firstName": "Hadar",
+          "lastName": "Belhamou"
+        }
+      ],
       "url": "https://chabadbelize.org/",
       "site": "Chabad House Belize",
       "siteHe": "בית חב״ד בליז",
@@ -1218,7 +1450,13 @@
       "precision": "city",
       "note": "Address given only on request, for safety; placed at West End",
       "source": "muchiler.co.il Chabad houses directory (Oct 2026); Rabbi Naftali Reichman announced the Chabad house and Jewish community center in Roatán (Roatán Momento Informativo); not on chabad.org",
-      "personnel": [{ "title": "Rabbi", "firstName": "Naftali", "lastName": "Reichman" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Naftali",
+          "lastName": "Reichman"
+        }
+      ],
       "mushroom": "Rabbi Naftali Reichman's Chabad Roatan: neither it nor he is on chabad.org, and nothing found shows a Merkos appointment (an older chabad.org report, \"Future Rabbis Spur Spiritual Renewal\", found no official rabbi in Honduras's cities); the DansDeals \"Master List Of Unofficial Chabad Houses\" (forums.dansdeals.com, topic 102660, edited Oct 7, 2026) says \"There are no official Chabads in Honduras\". The owner's shetach list had him as Honduras's head shliach. Owner, Nov 7: unless official under Merkos (\"chabad.org isn't only verification even if it is the main verification\"), \"they get the phillipines sri Lanka treatment fully\"."
     },
     {
@@ -1230,7 +1468,13 @@
       "precision": "area",
       "note": "Calle Winston Churchill, Punta Paitilla; the Ashkenazi synagogue (1955), whose rabbi, Ari Laine, is Chabad's director in Panama and the chief Ashkenazi rabbi; the dot is on the street",
       "source": "the owner's flagship list (Panama — Beth El Synagogue); chabad.org (Ari Laine, director of Chabad in Panama); gobeyond.pa, Turismo Judaico; not on chabad.org's centers",
-      "personnel": [{ "title": "Rabbi", "firstName": "Ari", "lastName": "Laine" }]
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Ari",
+          "lastName": "Laine"
+        }
+      ]
     },
     {
       "id": "extra-chabad-new-zealand",
@@ -1241,7 +1485,13 @@
       "precision": "exact",
       "note": "788 Remuera Road, Remuera (the house Chabad Hebrew NZ also works from)",
       "source": "totallyjewishtravel.com listing (pin) and chabad.nz; chabad.org.il's branch list has an older address, 74 Queen Street; not on chabad.org",
-      "personnel": [{ "title": "Rabbi", "firstName": "Menachem Mendel", "lastName": "Goldstein" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Menachem Mendel",
+          "lastName": "Goldstein"
+        }
+      ],
       "url": "https://chabad.nz/",
       "site": "chabad.nz",
       "siteHe": "chabad.nz"
@@ -1255,7 +1505,13 @@
       "precision": "exact",
       "note": "70 Green Path (Ananda Coomaraswamy Mawatha), Colombo 7 — Chabad of Colombo, the first house of Sri Lanka's network (Rabbi Mendy Crombie; the network's site: founded about 23 years ago)",
       "source": "chabadsrilanka.org (Oct 2026); OpenStreetMap (Chabad House, 70 Ananda Coomaraswamy Mawatha); not on chabad.org",
-      "personnel": [{ "title": "Rabbi", "firstName": "Mendy", "lastName": "Crombie" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Mendy",
+          "lastName": "Crombie"
+        }
+      ],
       "url": "https://chabadcolombo.com/",
       "site": "Chabad of Colombo",
       "siteHe": "חב״ד קולומבו",
@@ -2013,7 +2269,13 @@
       "precision": "exact",
       "note": "Bangkok's Sephardic synagogue, fourth floor of the Hilton Garden Inn Bangkok Silom, 320 Silom Rd, in the gem district; one of Chabad of Thailand's three Bangkok synagogues",
       "source": "jewishthailand.com (Chabad of Thailand), Even Chen Synagogue page (Oct 2026); OpenStreetMap (Hilton Garden Inn Bangkok Silom); not on chabad.org",
-      "personnel": [{ "title": "Rabbi", "firstName": "David", "lastName": "Hadad" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "David",
+          "lastName": "Hadad"
+        }
+      ],
       "url": "https://www.jewishthailand.com/templates/articlecco_cdo/aid/6436923/jewish/Even-Chen-Synagogue.htm",
       "site": "Jewish Thailand",
       "siteHe": "חב״ד תאילנד"
@@ -2027,7 +2289,13 @@
       "precision": "exact",
       "note": "2862 E. Zobel St, Poblacion, Makati; the central Chabad house of the Philippines (since 2008), a nine-storey 770-style building with synagogue, kosher restaurant, mikvah and preschool",
       "source": "chabad.ph (Oct 2026); OpenStreetMap (Chabad House, 2862 E. Zobel Street); Chabadpedia (הפיליפינים); not on chabad.org, which lists nothing in the Philippines",
-      "personnel": [{ "title": "Rabbi", "firstName": "Yosef Yitzchak", "lastName": "Levy" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Yosef Yitzchak",
+          "lastName": "Levy"
+        }
+      ],
       "url": "https://chabad.ph/manila/en/",
       "site": "Chabad of Manila",
       "siteHe": "חב״ד מנילה",
@@ -2045,7 +2313,13 @@
       "precision": "area",
       "note": "Tower 6, Forbeswood Heights, Bonifacio Global City; opened 2025 under Chabad of Manila; the dot is on the Forbeswood Heights complex",
       "source": "chabad.ph/manila (Chabad BGC page, May 2026); chabadinfo.com (Oct 7, 2026); not on chabad.org",
-      "personnel": [{ "title": "Rabbi", "firstName": "Berel", "lastName": "Ceitlin" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Berel",
+          "lastName": "Ceitlin"
+        }
+      ],
       "url": "https://chabad.ph/manila/en/judaism/5929/",
       "site": "Chabad of Manila",
       "siteHe": "חב״ד מנילה",
@@ -2062,7 +2336,13 @@
       "precision": "exact",
       "note": "travelers' center; the dot is the house's own map pin",
       "source": "elnido-chabad.ph (directions pin, Oct 2026); chabad.ph; not on chabad.org",
-      "personnel": [{ "title": "Rabbi", "firstName": "Moishi", "lastName": "Notik" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Moishi",
+          "lastName": "Notik"
+        }
+      ],
       "url": "https://elnido-chabad.ph/en/",
       "site": "Chabad of El Nido",
       "siteHe": "חב״ד אל נידו",
@@ -2079,7 +2359,13 @@
       "precision": "exact",
       "note": "Tourism Road, Santa Fe, General Luna; travelers' center; the dot is the Google place on the house's own map",
       "source": "siargao-chabad.ph (Oct 2026); chabad.ph; not on chabad.org",
-      "personnel": [{ "title": "Rabbi", "firstName": "Mendel", "lastName": "Spindler" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Mendel",
+          "lastName": "Spindler"
+        }
+      ],
       "url": "https://siargao-chabad.ph/en/",
       "site": "Chabad of Siargao",
       "siteHe": "חב״ד שירגאו",
@@ -2096,7 +2382,13 @@
       "precision": "area",
       "note": "3458 Opal Street, Kasambagan; synagogue, mikvah and kosher meat restaurant; the dot is on Opal Street",
       "source": "Chabad of Cebu's site (app.flowiz.io/ceb, Oct 2026); chabad.ph; OpenStreetMap (Opal Street); not on chabad.org",
-      "personnel": [{ "title": "Rabbi", "firstName": "Mendy", "lastName": "Axelrod" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Mendy",
+          "lastName": "Axelrod"
+        }
+      ],
       "url": "https://app.flowiz.io/ceb/",
       "site": "Chabad of Cebu",
       "siteHe": "חב״ד סבו",
@@ -2113,7 +2405,13 @@
       "precision": "exact",
       "note": "Station 1, across from the Four Points by Sheraton; the dot is the Google place on the house's own map",
       "source": "boracay-chabad.ph (Oct 2026); chabad.ph; not on chabad.org",
-      "personnel": [{ "title": "Rabbi", "firstName": "Daniel", "lastName": "Moskovitz" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Daniel",
+          "lastName": "Moskovitz"
+        }
+      ],
       "url": "https://boracay-chabad.ph/en/",
       "site": "Chabad of Boracay",
       "siteHe": "חב״ד בורקאי",
@@ -2130,7 +2428,13 @@
       "precision": "exact",
       "note": "Panglao, Bohol; travelers' center; the dot is the house's own map pin (plus code HQ3F+R53)",
       "source": "bohol-chabad.ph (May 2026); chabad.ph; not on chabad.org",
-      "personnel": [{ "title": "Rabbi", "firstName": "Baruch", "lastName": "Kirshenzft" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Baruch",
+          "lastName": "Kirshenzft"
+        }
+      ],
       "url": "https://bohol-chabad.ph/en/",
       "site": "Chabad of Bohol",
       "siteHe": "חב״ד בוהול",
@@ -2147,7 +2451,13 @@
       "precision": "area",
       "note": "18 Pinatubo St, near Clark Center, Clark Freeport; mikvah; Rabbi Shmulik Avraham since May 2026; the dot is on Pinatubo Street",
       "source": "chabad.ph (Oct 2026); chabadinfo.com (May 20, 2026); mikvah.org; OpenStreetMap (Pinatubo Street); not on chabad.org",
-      "personnel": [{ "title": "Rabbi", "firstName": "Shmulik", "lastName": "Avraham" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Shmulik",
+          "lastName": "Avraham"
+        }
+      ],
       "url": "https://chabad.ph/",
       "site": "Chabad of the Philippines",
       "siteHe": "חב״ד פיליפינים",
@@ -2178,7 +2488,13 @@
       "precision": "exact",
       "note": "18-21 Sanno, Ota-ku (Omori); the house's own Waze pin",
       "source": "chabadjapan.org (Oct 2026, footer 2025); not on chabad.org",
-      "personnel": [{ "title": "Rabbi", "firstName": "Binyomin", "lastName": "Edery" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Binyomin",
+          "lastName": "Edery"
+        }
+      ],
       "url": "https://www.chabadjapan.org/",
       "site": "Chabad Tokyo Japan",
       "siteHe": "חב״ד טוקיו",
@@ -2196,7 +2512,13 @@
       "precision": "city",
       "note": "'a few minutes' drive from Kyoto Station'; the address isn't published; the dot is the station",
       "source": "chabadjapan.org's Chabad Kyoto page (Oct 2026); donorbox.org/chabadkyoto; not on chabad.org",
-      "personnel": [{ "title": "Rabbi", "firstName": "Moti", "lastName": "Grumach" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Moti",
+          "lastName": "Grumach"
+        }
+      ],
       "url": "https://chabadjapan.org/%d7%97%d7%91%d7%93-%d7%a7%d7%99%d7%95%d7%98%d7%95-%d7%94%d7%a7%d7%94%d7%99%d7%9c%d7%94-%d7%94%d7%99%d7%94%d7%95%d7%93%d7%99%d7%aa-chabad-jewish-kyoto/",
       "site": "Chabad Tokyo Japan",
       "siteHe": "חב״ד טוקיו",
@@ -2213,7 +2535,13 @@
       "precision": "exact",
       "note": "Rue du Cornet 22, Etterbeek, in the European Quarter; programs for EU officials, diplomats and young professionals",
       "source": "ejcc.eu (Oct 2026); Brussels Times (May 15, 2026: 22 years in the European Quarter); lubavitch.com (2003: set up by Chabad's Rabbinical Center of Europe — Rabbis Moshe Garelik and Levi Matusof); not on chabad.org",
-      "personnel": [{ "title": "Rabbi", "firstName": "Avi", "lastName": "Tawil" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Avi",
+          "lastName": "Tawil"
+        }
+      ],
       "url": "https://www.ejcc.eu/",
       "site": "EJCC",
       "siteHe": "אתר EJCC"
@@ -2227,7 +2555,13 @@
       "precision": "exact",
       "note": "Shota Rustaveli St 13, Kyiv's great synagogue (1898), returned to the Jewish community in 1997 and run by Chabad; Rabbi Moshe Reuven Azman's community",
       "source": "Chabadpedia (אוקראינה: Kyiv's shluchim are Azman, Markovitch, Vishedski); JTA and J. Weekly (2000 reopening, 'overseen by Chabad'); OpenStreetMap (Синагога Бродського); not on chabad.org",
-      "personnel": [{ "title": "Rabbi", "firstName": "Moshe Reuven", "lastName": "Azman" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Moshe Reuven",
+          "lastName": "Azman"
+        }
+      ],
       "mushroom": "Rabbi Moshe Reuven Azman: JTA (2008) — \"a self-professed Lubavitcher who is not part of Chabad's structure in the country\"; over 30 FJC Chabad rabbis called his 2005 election as chief rabbi illegitimate (WJC). Ukraine's official Chabad (FJC, Stambler) has Markovitch's center in Kyiv.",
       "network": "Moshe Reuven Azman",
       "networkHe": "משה ראובן אזמן",
@@ -2242,7 +2576,13 @@
       "precision": "area",
       "note": "Rabbi Azman's settlement for Jewish refugees (2015), by Hnativka west of Kyiv: synagogue, mikveh, schools (Mitzvah 613, a cheder, a girls' school) and a kosher hotel; the dot is the settlement",
       "source": "Wikipedia (Anatevka, Ukraine); the Forward (July 2015); Algemeiner (Feb 2022: shelters 250 families); OpenStreetMap (hamlet Anatevka, relation 9649072); not on chabad.org",
-      "personnel": [{ "title": "Rabbi", "firstName": "Moshe Reuven", "lastName": "Azman" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Moshe Reuven",
+          "lastName": "Azman"
+        }
+      ],
       "mushroom": "Rabbi Moshe Reuven Azman's own settlement: the Forward (2015) — Azman \"broke with the Chabad-Lubavitch Hassidic movement in the 1990s to start his own operation\"; JTA (2008) — \"a self-professed Lubavitcher who is not part of Chabad's structure in the country\". Same rabbi as Kyiv's Brodsky Synagogue.",
       "network": "Moshe Reuven Azman",
       "networkHe": "משה ראובן אזמן"
@@ -2256,7 +2596,13 @@
       "precision": "exact",
       "note": "ul. Lenina 12; FEOR community; Rabbi Shimshon Romanovsky, shliach and rabbi in Tula since November 2015",
       "source": "feor.ru/administrative-units/tula (Oct 2026); OpenStreetMap (ul. Lenina 12); not on chabad.org",
-      "personnel": [{ "title": "Rabbi", "firstName": "Shimshon", "lastName": "Romanovsky" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Shimshon",
+          "lastName": "Romanovsky"
+        }
+      ],
       "url": "https://feor.ru/administrative-units/tula/",
       "site": "FEOR",
       "siteHe": "פדרציית הקהילות היהודיות של רוסיה"
@@ -2270,7 +2616,13 @@
       "precision": "exact",
       "note": "ul. Pushkinskaya 22, the synagogue; FEOR community",
       "source": "feor.ru/administrative-units/tver (Oct 2026); OpenStreetMap (synagogue, Pushkinskaya 22); not on chabad.org",
-      "personnel": [{ "title": "Rabbi", "firstName": "Yehoshua", "lastName": "Rosenzweig" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Yehoshua",
+          "lastName": "Rosenzweig"
+        }
+      ],
       "url": "https://feor.ru/administrative-units/tver/",
       "site": "FEOR",
       "siteHe": "פדרציית הקהילות היהודיות של רוסיה"
@@ -2284,7 +2636,13 @@
       "precision": "area",
       "note": "ul. Raboche-Krestyanskaya 8a; FEOR community; Rabbi Ariel Eliezer Triger, rabbi of Volzhsky since 2007 (also head of FEOR's regional development department); the dot is on the street",
       "source": "feor.ru/administrative-units/volzhsky (Oct 2026); OpenStreetMap (Raboche-Krestyanskaya St, Volzhsky); not on chabad.org",
-      "personnel": [{ "title": "Rabbi", "firstName": "Ariel Eliezer", "lastName": "Triger" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Ariel Eliezer",
+          "lastName": "Triger"
+        }
+      ],
       "url": "https://feor.ru/administrative-units/volzhsky/",
       "site": "FEOR",
       "siteHe": "פדרציית הקהילות היהודיות של רוסיה"
@@ -2324,7 +2682,13 @@
       "precision": "exact",
       "note": "Beth Loubavitch's delegate for the 5th arrondissement; the listed address is 14 Rue Thomas Francine (14th)",
       "source": "loubavitch.fr — Beth Loubavitch's list of delegates (Liste des délégués, Oct 2026); OpenStreetMap; not on chabad.org as its own center",
-      "personnel": [{ "title": "Rabbi", "firstName": "Elhanan", "lastName": "Marasov" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Elhanan",
+          "lastName": "Marasov"
+        }
+      ],
       "url": "https://www.loubavitch.fr/etude/delegues",
       "site": "Beth Loubavitch",
       "siteHe": "בית ליובאוויטש"
@@ -2338,7 +2702,13 @@
       "precision": "area",
       "note": "delegate for the southern 16th arrondissement; the dot is on Rue du Ranelagh",
       "source": "loubavitch.fr — Beth Loubavitch's list of delegates (Liste des délégués, Oct 2026); OpenStreetMap; not on chabad.org as its own center",
-      "personnel": [{ "title": "Rabbi", "firstName": "Berel", "lastName": "Keselman" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Berel",
+          "lastName": "Keselman"
+        }
+      ],
       "url": "https://www.loubavitch.fr/etude/delegues",
       "site": "Beth Loubavitch",
       "siteHe": "בית ליובאוויטש"
@@ -2352,7 +2722,13 @@
       "precision": "exact",
       "note": "5 Avenue de Touraine",
       "source": "loubavitch.fr — Beth Loubavitch's list of delegates (Liste des délégués, Oct 2026); OpenStreetMap; not on chabad.org as its own center",
-      "personnel": [{ "title": "Rabbi", "firstName": "Levi", "lastName": "Sapira" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Levi",
+          "lastName": "Sapira"
+        }
+      ],
       "url": "https://www.loubavitch.fr/etude/delegues",
       "site": "Beth Loubavitch",
       "siteHe": "בית ליובאוויטש"
@@ -2366,7 +2742,13 @@
       "precision": "exact",
       "note": "15 rue d'Estienne d'Orves (Chabad of France's directory)",
       "source": "loubavitch.fr — Beth Loubavitch's list of delegates (Liste des délégués, Oct 2026); loubavitchfrance.fr — Chabad of France's directory (address, Oct 2026); IGN address geocoder (BAN); not on chabad.org as its own center",
-      "personnel": [{ "title": "Rabbi", "firstName": "Haim", "lastName": "Lubecki" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Haim",
+          "lastName": "Lubecki"
+        }
+      ],
       "url": "https://www.loubavitch.fr/etude/delegues",
       "site": "Beth Loubavitch",
       "siteHe": "בית ליובאוויטש"
@@ -2380,7 +2762,13 @@
       "precision": "exact",
       "note": "13 rue du Castel Marly (Chabad of France's directory)",
       "source": "loubavitch.fr — Beth Loubavitch's list of delegates (Liste des délégués, Oct 2026); loubavitchfrance.fr — Chabad of France's directory (address, Oct 2026); IGN address geocoder (BAN); not on chabad.org as its own center",
-      "personnel": [{ "title": "Rabbi", "firstName": "David", "lastName": "Naccache" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "David",
+          "lastName": "Naccache"
+        }
+      ],
       "url": "https://www.loubavitch.fr/etude/delegues",
       "site": "Beth Loubavitch",
       "siteHe": "בית ליובאוויטש"
@@ -2394,7 +2782,13 @@
       "precision": "exact",
       "note": "1 avenue Saint-Exupéry (Chabad of France's directory)",
       "source": "loubavitch.fr — Beth Loubavitch's list of delegates (Liste des délégués, Oct 2026); loubavitchfrance.fr — Chabad of France's directory (address, Oct 2026); IGN address geocoder (BAN); not on chabad.org as its own center",
-      "personnel": [{ "title": "Rabbi", "firstName": "Yoni", "lastName": "Bokobza" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Yoni",
+          "lastName": "Bokobza"
+        }
+      ],
       "url": "https://www.loubavitch.fr/etude/delegues",
       "site": "Beth Loubavitch",
       "siteHe": "בית ליובאוויטש"
@@ -2408,7 +2802,13 @@
       "precision": "area",
       "note": "1bis Rue Raspail; the dot is on the street",
       "source": "loubavitch.fr — Beth Loubavitch's list of delegates (Liste des délégués, Oct 2026); OpenStreetMap; not on chabad.org as its own center",
-      "personnel": [{ "title": "Rabbi", "firstName": "Shneor", "lastName": "Gerchovitz" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Shneor",
+          "lastName": "Gerchovitz"
+        }
+      ],
       "url": "https://www.loubavitch.fr/etude/delegues",
       "site": "Beth Loubavitch",
       "siteHe": "בית ליובאוויטש"
@@ -2422,7 +2822,13 @@
       "precision": "exact",
       "note": "155 avenue Roger Salengro (Chabad of France's directory)",
       "source": "loubavitch.fr — Beth Loubavitch's list of delegates (Liste des délégués, Oct 2026); loubavitchfrance.fr — Chabad of France's directory (address, Oct 2026); IGN address geocoder (BAN); not on chabad.org as its own center",
-      "personnel": [{ "title": "Rabbi", "firstName": "Levi Yitzchak", "lastName": "Benech" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Levi Yitzchak",
+          "lastName": "Benech"
+        }
+      ],
       "url": "https://www.loubavitch.fr/etude/delegues",
       "site": "Beth Loubavitch",
       "siteHe": "בית ליובאוויטש"
@@ -2436,7 +2842,13 @@
       "precision": "city",
       "note": "no address published; the dot is the town",
       "source": "loubavitch.fr — Beth Loubavitch's list of delegates (Liste des délégués, Oct 2026); OpenStreetMap; not on chabad.org as its own center",
-      "personnel": [{ "title": "Rabbi", "firstName": "Raphael", "lastName": "Kauffmann" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Raphael",
+          "lastName": "Kauffmann"
+        }
+      ],
       "url": "https://www.loubavitch.fr/etude/delegues",
       "site": "Beth Loubavitch",
       "siteHe": "בית ליובאוויטש"
@@ -2450,7 +2862,13 @@
       "precision": "exact",
       "note": "156 Avenue Henri Barbusse",
       "source": "loubavitch.fr — Beth Loubavitch's list of delegates (Liste des délégués, Oct 2026); OpenStreetMap; not on chabad.org as its own center",
-      "personnel": [{ "title": "Rabbi", "firstName": "Mordechai", "lastName": "Ben Nephtali" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Mordechai",
+          "lastName": "Ben Nephtali"
+        }
+      ],
       "url": "https://www.loubavitch.fr/etude/delegues",
       "site": "Beth Loubavitch",
       "siteHe": "בית ליובאוויטש"
@@ -2464,7 +2882,13 @@
       "precision": "city",
       "note": "no address published; the dot is the town",
       "source": "loubavitch.fr — Beth Loubavitch's list of delegates (Liste des délégués, Oct 2026); OpenStreetMap; not on chabad.org as its own center",
-      "personnel": [{ "title": "Rabbi", "firstName": "Chalom", "lastName": "Zana" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Chalom",
+          "lastName": "Zana"
+        }
+      ],
       "url": "https://www.loubavitch.fr/etude/delegues",
       "site": "Beth Loubavitch",
       "siteHe": "בית ליובאוויטש"
@@ -2478,7 +2902,13 @@
       "precision": "exact",
       "note": "8 avenue du Général Galliéni (Chabad of France's directory)",
       "source": "loubavitch.fr — Beth Loubavitch's list of delegates (Liste des délégués, Oct 2026); loubavitchfrance.fr — Chabad of France's directory (address, Oct 2026); IGN address geocoder (BAN); not on chabad.org as its own center",
-      "personnel": [{ "title": "Rabbi", "firstName": "Haim", "lastName": "Lumbroso" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Haim",
+          "lastName": "Lumbroso"
+        }
+      ],
       "url": "https://www.loubavitch.fr/etude/delegues",
       "site": "Beth Loubavitch",
       "siteHe": "בית ליובאוויטש"
@@ -2492,7 +2922,13 @@
       "precision": "area",
       "note": "1 Place de la Lévrière; the delegate for northern Créteil (Chabad of Créteil's program director)",
       "source": "loubavitch.fr — Beth Loubavitch's list of delegates (Liste des délégués, Oct 2026); OpenStreetMap; not on chabad.org as its own center",
-      "personnel": [{ "title": "Rabbi", "firstName": "Mich'l", "lastName": "Mellul" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Mich'l",
+          "lastName": "Mellul"
+        }
+      ],
       "url": "https://www.loubavitch.fr/etude/delegues",
       "site": "Beth Loubavitch",
       "siteHe": "בית ליובאוויטש"
@@ -2506,7 +2942,13 @@
       "precision": "city",
       "note": "no address published; the dot is the town",
       "source": "loubavitch.fr — Beth Loubavitch's list of delegates (Liste des délégués, Oct 2026); OpenStreetMap; not on chabad.org as its own center",
-      "personnel": [{ "title": "Rabbi", "firstName": "Yonathan", "lastName": "Bokobza" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Yonathan",
+          "lastName": "Bokobza"
+        }
+      ],
       "url": "https://www.loubavitch.fr/etude/delegues",
       "site": "Beth Loubavitch",
       "siteHe": "בית ליובאוויטש"
@@ -2520,7 +2962,13 @@
       "precision": "city",
       "note": "no address published; the dot is the town",
       "source": "loubavitch.fr — Beth Loubavitch's list of delegates (Liste des délégués, Oct 2026); OpenStreetMap; not on chabad.org as its own center",
-      "personnel": [{ "title": "Rabbi", "firstName": "Israel", "lastName": "Lubecki" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Israel",
+          "lastName": "Lubecki"
+        }
+      ],
       "url": "https://www.loubavitch.fr/etude/delegues",
       "site": "Beth Loubavitch",
       "siteHe": "בית ליובאוויטש"
@@ -2534,7 +2982,13 @@
       "precision": "area",
       "note": "9 Allée du Clos des Lièvres; the dot is on the lane",
       "source": "loubavitch.fr — Beth Loubavitch's list of delegates (Liste des délégués, Oct 2026); OpenStreetMap; not on chabad.org as its own center",
-      "personnel": [{ "title": "Rabbi", "firstName": "Chalom", "lastName": "Bensoussan" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Chalom",
+          "lastName": "Bensoussan"
+        }
+      ],
       "url": "https://www.loubavitch.fr/etude/delegues",
       "site": "Beth Loubavitch",
       "siteHe": "בית ליובאוויטש"
@@ -2548,7 +3002,13 @@
       "precision": "exact",
       "note": "13 rue de Unna (Chabad of France's directory)",
       "source": "loubavitch.fr — Beth Loubavitch's list of delegates (Liste des délégués, Oct 2026); loubavitchfrance.fr — Chabad of France's directory (address, Oct 2026); IGN address geocoder (BAN); chabad.org lists him only at the Paris HQ (330228); not on chabad.org as its own center",
-      "personnel": [{ "title": "Rabbi", "firstName": "Yaakov", "lastName": "Zerbib" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Yaakov",
+          "lastName": "Zerbib"
+        }
+      ],
       "url": "https://www.loubavitch.fr/etude/delegues",
       "site": "Beth Loubavitch",
       "siteHe": "בית ליובאוויטש"
@@ -2562,7 +3022,13 @@
       "precision": "exact",
       "note": "18 quai de la Borde (Chabad of France's directory)",
       "source": "loubavitch.fr — Beth Loubavitch's list of delegates (Liste des délégués, Oct 2026); loubavitchfrance.fr — Chabad of France's directory (address, Oct 2026); IGN address geocoder (BAN); chabad.org lists him only at the Paris HQ (330228); not on chabad.org as its own center",
-      "personnel": [{ "title": "Rabbi", "firstName": "Nissim", "lastName": "Sebag" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Nissim",
+          "lastName": "Sebag"
+        }
+      ],
       "url": "https://www.loubavitch.fr/etude/delegues",
       "site": "Beth Loubavitch",
       "siteHe": "בית ליובאוויטש"
@@ -2576,7 +3042,13 @@
       "precision": "exact",
       "note": "6 Avenue du Général de Gaulle",
       "source": "loubavitch.fr — Beth Loubavitch's list of delegates (Liste des délégués, Oct 2026); OpenStreetMap; chabad.org lists him only at the Paris HQ (330228); not on chabad.org as its own center",
-      "personnel": [{ "title": "Rabbi", "firstName": "Yossef Itshak Meir", "lastName": "Celnik" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Yossef Itshak Meir",
+          "lastName": "Celnik"
+        }
+      ],
       "url": "https://www.loubavitch.fr/etude/delegues",
       "site": "Beth Loubavitch",
       "siteHe": "בית ליובאוויטש"
@@ -2590,7 +3062,13 @@
       "precision": "city",
       "note": "no address published; the dot is the town",
       "source": "loubavitch.fr — Beth Loubavitch's list of delegates (Liste des délégués, Oct 2026); OpenStreetMap; chabad.org lists him only at the Paris HQ (330228); not on chabad.org as its own center",
-      "personnel": [{ "title": "Rabbi", "firstName": "Mendel", "lastName": "Oiknine" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Mendel",
+          "lastName": "Oiknine"
+        }
+      ],
       "url": "https://www.loubavitch.fr/etude/delegues",
       "site": "Beth Loubavitch",
       "siteHe": "בית ליובאוויטש"
@@ -2604,7 +3082,13 @@
       "precision": "city",
       "note": "no address published; the dot is the town",
       "source": "loubavitch.fr — Beth Loubavitch's list of delegates (Liste des délégués, Oct 2026); OpenStreetMap; chabad.org lists him only at the Paris HQ (330228); not on chabad.org as its own center",
-      "personnel": [{ "title": "Rabbi", "firstName": "Aharon", "lastName": "Gabay" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Aharon",
+          "lastName": "Gabay"
+        }
+      ],
       "url": "https://www.loubavitch.fr/etude/delegues",
       "site": "Beth Loubavitch",
       "siteHe": "בית ליובאוויטש"
@@ -2618,7 +3102,13 @@
       "precision": "exact",
       "note": "18 Rue Jacques Grégoire",
       "source": "loubavitch.fr — Beth Loubavitch's list of delegates (Liste des délégués, Oct 2026); OpenStreetMap; chabad.org lists him only at the Paris HQ (330228); not on chabad.org as its own center",
-      "personnel": [{ "title": "Rabbi", "firstName": "Levi Yitschak", "lastName": "Goldberg" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Levi Yitschak",
+          "lastName": "Goldberg"
+        }
+      ],
       "url": "https://www.loubavitch.fr/etude/delegues",
       "site": "Beth Loubavitch",
       "siteHe": "בית ליובאוויטש"
@@ -2632,7 +3122,13 @@
       "precision": "exact",
       "note": "6 chemin de la Haie Barde (Chabad of France's directory)",
       "source": "loubavitch.fr — Beth Loubavitch's list of delegates (Liste des délégués, Oct 2026); loubavitchfrance.fr — Chabad of France's directory (address, Oct 2026); IGN address geocoder (BAN); chabad.org lists him only at the Paris HQ (330228); not on chabad.org as its own center",
-      "personnel": [{ "title": "Rabbi", "firstName": "Michael", "lastName": "Sitbon" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Michael",
+          "lastName": "Sitbon"
+        }
+      ],
       "url": "https://www.loubavitch.fr/etude/delegues",
       "site": "Beth Loubavitch",
       "siteHe": "בית ליובאוויטש"
@@ -2646,7 +3142,13 @@
       "precision": "exact",
       "note": "L'Atrium A, 4 avenue Marcel Pagnol; at work \"for more than forty years\" (its own site, loubavitch-aix.fr)",
       "source": "loubavitchfrance.fr — Chabad of France's directory of centers (Oct 2026); loubavitch-aix.fr (its own site); IGN address geocoder (BAN); chabad.org lists Rabbi Asher Geribi only among the Paris HQ listing's staff (330228)",
-      "personnel": [{ "title": "Rabbi", "firstName": "Asher", "lastName": "Geribi" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Asher",
+          "lastName": "Geribi"
+        }
+      ],
       "url": "https://www.loubavitchfrance.fr/en/city/aix-en-provence/",
       "site": "Chabad of France",
       "siteHe": "חב״ד צרפת"
@@ -2660,7 +3162,18 @@
       "precision": "exact",
       "note": "2 avenue des Tignes; Le Cannet's first synagogue, opened by Chabad of Cannes, which appointed the Gurevitchs in 2014 (lubavitch.com)",
       "source": "loubavitchfrance.fr — Chabad of France's directory of centers (Oct 2026) (Rav L. Gurewitz); lubavitch.com (\"Despite Emigration, A Jewish Center Opens in France\"); IGN address geocoder (BAN); not on chabad.org as its own center",
-      "personnel": [{ "title": "Rabbi", "firstName": "Levi", "lastName": "Gurevitch" }, { "title": "Mrs.", "firstName": "Mouchka", "lastName": "Gurevitch" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Levi",
+          "lastName": "Gurevitch"
+        },
+        {
+          "title": "Mrs.",
+          "firstName": "Mouchka",
+          "lastName": "Gurevitch"
+        }
+      ],
       "url": "https://www.loubavitchfrance.fr/en/city/le-cannet/",
       "site": "Chabad of France",
       "siteHe": "חב״ד צרפת"
@@ -2674,7 +3187,13 @@
       "precision": "exact",
       "note": "53 boulevard de la Blancarde",
       "source": "loubavitchfrance.fr — Chabad of France's directory of centers (Oct 2026) (Rav A. Chayo); habadmarseille7.com — Marseille's Beth Habad list (\"R Avraham Chayo\"); IGN address geocoder (BAN); not on chabad.org",
-      "personnel": [{ "title": "Rabbi", "firstName": "Avraham", "lastName": "Chayo" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Avraham",
+          "lastName": "Chayo"
+        }
+      ],
       "url": "https://www.loubavitchfrance.fr/en/city/marseille/",
       "site": "Chabad of France",
       "siteHe": "חב״ד צרפת"
@@ -2688,7 +3207,18 @@
       "precision": "exact",
       "note": "424 boulevard Michelet (\"Habad 9 Sud\")",
       "source": "consistoiredefrance.fr — the Consistoire's community map (\"Synagogue Beth Habbad 9ème Mazargues\", Schnéor Assouline); French association register (recherche-entreprises.api.gouv.fr) (Habad 9 Sud, 2018); IGN address geocoder (BAN); chabad.org lists the couple only on Marseille 9e's listing (1848628)",
-      "personnel": [{ "title": "Rabbi", "firstName": "Schneor Zalman", "lastName": "Assouline" }, { "title": "Mrs.", "firstName": "Haya Mouchka", "lastName": "Assouline" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Schneor Zalman",
+          "lastName": "Assouline"
+        },
+        {
+          "title": "Mrs.",
+          "firstName": "Haya Mouchka",
+          "lastName": "Assouline"
+        }
+      ],
       "url": "https://www.consistoiredefrance.fr/trouver/communautes",
       "site": "Consistoire de France",
       "siteHe": "הקונסיסטוריה של צרפת"
@@ -2702,7 +3232,13 @@
       "precision": "exact",
       "note": "6 cours Beaumond",
       "source": "French association register (recherche-entreprises.api.gouv.fr) (Beth Habad Aubagne, 2021); its Instagram (@bethhabadaubagne, \"Rav Moshe Farouz\"); habadmarseille7.com; IGN address geocoder (BAN); chabad.org lists him only on Marseille's main listing (117839)",
-      "personnel": [{ "title": "Rabbi", "firstName": "Moshe Maimon", "lastName": "Farouz" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Moshe Maimon",
+          "lastName": "Farouz"
+        }
+      ],
       "url": "https://www.instagram.com/bethhabadaubagne/",
       "site": "Instagram",
       "siteHe": "אינסטגרם"
@@ -2716,7 +3252,18 @@
       "precision": "exact",
       "note": "18 avenue du Général Leclerc; for Marseille's Canton Vert (north-east)",
       "source": "habad-canton-vert.kehila.io (its own page); French association register (recherche-entreprises.api.gouv.fr) (2023); IGN address geocoder (BAN); chabad.org lists the couple only on Marseille's main listing (117839)",
-      "personnel": [{ "title": "Rabbi", "firstName": "Tsemach Menachem", "lastName": "Nisilevitch" }, { "title": "Mrs.", "firstName": "Devora Lea", "lastName": "Nisilevitch" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Tsemach Menachem",
+          "lastName": "Nisilevitch"
+        },
+        {
+          "title": "Mrs.",
+          "firstName": "Devora Lea",
+          "lastName": "Nisilevitch"
+        }
+      ],
       "url": "https://habad-canton-vert.kehila.io/evenements",
       "site": "Kehila",
       "siteHe": "קהילה"
@@ -2730,7 +3277,13 @@
       "precision": "exact",
       "note": "17 rue du Clos Fleury; its mikveh (Mikvah Vicky Safra, Ambilly) is supervised by Rabbi Mendel Pevzner (mikvah.org)",
       "source": "French association register (recherche-entreprises.api.gouv.fr) (\"Habad\", 17 rue du Clos Fleury, 2015); its Facebook page and YouTube channel (Hanukkah 2020 \"à l'invitation du rabbin David Szmul\"); mikvah.org; IGN address geocoder (BAN)",
-      "personnel": [{ "title": "Rabbi", "firstName": "David", "lastName": "Szmul" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "David",
+          "lastName": "Szmul"
+        }
+      ],
       "url": "https://www.facebook.com/p/Beth-Habad-Annemasse-synagogue-100069837563512/",
       "site": "Facebook",
       "siteHe": "פייסבוק"
@@ -2744,7 +3297,18 @@
       "precision": "exact",
       "note": "6 rue Pol Neveux; opened about 2023 (its 2026 fundraiser)",
       "source": "allodons.fr/habad-loubavitch-reims2026 (its fundraiser, signed \"Eitan et Guéoula Abourmad\"); Instagram @habad_loubavitch_reims; Google Maps place (via KosherWorld); IGN address geocoder (BAN)",
-      "personnel": [{ "title": "Rabbi", "firstName": "Eitan", "lastName": "Abourmad" }, { "title": "Mrs.", "firstName": "Guéoula", "lastName": "Abourmad" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Eitan",
+          "lastName": "Abourmad"
+        },
+        {
+          "title": "Mrs.",
+          "firstName": "Guéoula",
+          "lastName": "Abourmad"
+        }
+      ],
       "url": "https://www.allodons.fr/habad-loubavitch-reims2026",
       "site": "AlloDons",
       "siteHe": "AlloDons"
@@ -2771,7 +3335,13 @@
       "precision": "exact",
       "note": "26 rue Chaptal (1st floor)",
       "source": "loubavitchfrance.fr — Chabad of France's directory of centers (Oct 2026); loubavitch.fr — Beth Loubavitch's list of delegates (Oct 2026); IGN address geocoder (BAN); chabad.org lists him only at the Paris HQ (330228)",
-      "personnel": [{ "title": "Rabbi", "firstName": "Shalom Mendel", "lastName": "Asseraf" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Shalom Mendel",
+          "lastName": "Asseraf"
+        }
+      ],
       "url": "https://www.loubavitchfrance.fr/en/city/paris/",
       "site": "Chabad of France",
       "siteHe": "חב״ד צרפת"
@@ -2785,7 +3355,13 @@
       "precision": "exact",
       "note": "34 avenue de Verdun; for the Lariboisière university hospital and medical faculty",
       "source": "loubavitchfrance.fr — Chabad of France's directory of centers (Oct 2026); loubavitch.fr — Beth Loubavitch's list of delegates (Oct 2026); IGN address geocoder (BAN); chabad.org lists him only at the Paris HQ (330228)",
-      "personnel": [{ "title": "Rabbi", "firstName": "Raphael", "lastName": "Lebar" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Raphael",
+          "lastName": "Lebar"
+        }
+      ],
       "url": "https://www.loubavitchfrance.fr/en/city/paris/",
       "site": "Chabad of France",
       "siteHe": "חב״ד צרפת"
@@ -2799,7 +3375,13 @@
       "precision": "area",
       "note": "Place du Colonel Fabien; the dot is on the square",
       "source": "loubavitch.fr — Beth Loubavitch's list of delegates (Oct 2026); IGN address geocoder (BAN); chabad.org lists him on Paris 10's listing (430337, 8 rue Legouvé)",
-      "personnel": [{ "title": "Rabbi", "firstName": "Baruch", "lastName": "Sebag" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Baruch",
+          "lastName": "Sebag"
+        }
+      ],
       "url": "https://www.loubavitch.fr/etude/delegues",
       "site": "Beth Loubavitch",
       "siteHe": "בית ליובאוויטש"
@@ -2813,7 +3395,13 @@
       "precision": "area",
       "note": "Rue d'Hauteville; the dot is on the street",
       "source": "loubavitch.fr — Beth Loubavitch's list of delegates (Oct 2026); IGN address geocoder (BAN); chabad.org lists him only at the Paris HQ (330228)",
-      "personnel": [{ "title": "Rabbi", "firstName": "Reuven", "lastName": "Halimi" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Reuven",
+          "lastName": "Halimi"
+        }
+      ],
       "url": "https://www.loubavitch.fr/etude/delegues",
       "site": "Beth Loubavitch",
       "siteHe": "בית ליובאוויטש"
@@ -2827,7 +3415,18 @@
       "precision": "exact",
       "note": "40 rue du Moulin Joly",
       "source": "loubavitchfrance.fr — Chabad of France's directory of centers (Oct 2026); loubavitch.fr — Beth Loubavitch's list of delegates (Oct 2026); IGN address geocoder (BAN); chabad.org lists the couple on Paris 11 – République's listing (1617596)",
-      "personnel": [{ "title": "Rabbi", "firstName": "Israel Yossef", "lastName": "Altabe" }, { "title": "Mrs.", "firstName": "Shirit", "lastName": "Altabe" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Israel Yossef",
+          "lastName": "Altabe"
+        },
+        {
+          "title": "Mrs.",
+          "firstName": "Shirit",
+          "lastName": "Altabe"
+        }
+      ],
       "url": "https://www.loubavitchfrance.fr/en/city/paris/",
       "site": "Chabad of France",
       "siteHe": "חב״ד צרפת"
@@ -2841,7 +3440,13 @@
       "precision": "exact",
       "note": "15–17 rue Beccaria; also called Gare de Lyon – Bastille",
       "source": "loubavitchfrance.fr — Chabad of France's directory of centers (Oct 2026); loubavitch.fr — Beth Loubavitch's list of delegates (Oct 2026); IGN address geocoder (BAN); chabad.org lists him on Paris 12's listing (430344, rue de la Gare de Reuilly)",
-      "personnel": [{ "title": "Rabbi", "firstName": "Yisrael", "lastName": "Nisenbaum" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Yisrael",
+          "lastName": "Nisenbaum"
+        }
+      ],
       "url": "https://www.loubavitchfrance.fr/en/city/paris/",
       "site": "Chabad of France",
       "siteHe": "חב״ד צרפת"
@@ -2855,7 +3460,18 @@
       "precision": "exact",
       "note": "39 rue de Chazelles",
       "source": "loubavitch.fr — Beth Loubavitch's list of delegates (Oct 2026); IGN address geocoder (BAN); chabad.org lists the couple on Paris 17's listing (430353, rue de Saussure)",
-      "personnel": [{ "title": "Rabbi", "firstName": "Mendi", "lastName": "Habib" }, { "title": "Mrs.", "firstName": "Chaya Mouchka", "lastName": "Habib" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Mendi",
+          "lastName": "Habib"
+        },
+        {
+          "title": "Mrs.",
+          "firstName": "Chaya Mouchka",
+          "lastName": "Habib"
+        }
+      ],
       "url": "https://www.loubavitch.fr/etude/delegues",
       "site": "Beth Loubavitch",
       "siteHe": "בית ליובאוויטש"
@@ -2869,7 +3485,13 @@
       "precision": "exact",
       "note": "10 rue Barye",
       "source": "loubavitchfrance.fr — Chabad of France's directory of centers (Oct 2026); loubavitch.fr — Beth Loubavitch's list of delegates (Oct 2026); IGN address geocoder (BAN); chabad.org lists him on Paris 17's listing (430353, rue de Saussure)",
-      "personnel": [{ "title": "Rabbi", "firstName": "Ygal", "lastName": "Elmkies" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Ygal",
+          "lastName": "Elmkies"
+        }
+      ],
       "url": "https://www.loubavitchfrance.fr/en/city/paris/",
       "site": "Chabad of France",
       "siteHe": "חב״ד צרפת"
@@ -2883,7 +3505,13 @@
       "precision": "exact",
       "note": "142 rue Haxo",
       "source": "loubavitch.fr — Beth Loubavitch's list of delegates (Oct 2026); IGN address geocoder (BAN); chabad.org lists him only at the Paris HQ (330228)",
-      "personnel": [{ "title": "Rabbi", "firstName": "Israel", "lastName": "Ouaki" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Israel",
+          "lastName": "Ouaki"
+        }
+      ],
       "url": "https://www.loubavitch.fr/etude/delegues",
       "site": "Beth Loubavitch",
       "siteHe": "בית ליובאוויטש"
@@ -2897,7 +3525,13 @@
       "precision": "exact",
       "note": "61 quai de la Seine",
       "source": "loubavitchfrance.fr — Chabad of France's directory of centers (Oct 2026); IGN address geocoder (BAN); chabad.org lists him only at the Paris HQ (330228)",
-      "personnel": [{ "title": "Rabbi", "firstName": "Yosef", "lastName": "Katan" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Yosef",
+          "lastName": "Katan"
+        }
+      ],
       "url": "https://www.loubavitchfrance.fr/en/city/paris/",
       "site": "Chabad of France",
       "siteHe": "חב״ד צרפת"
@@ -2925,7 +3559,13 @@
       "precision": "exact",
       "note": "151 rue André Karman",
       "source": "loubavitch.fr — Beth Loubavitch's list of delegates (Oct 2026); IGN address geocoder (BAN); chabad.org lists him on Kehilat Chnéor's listing (4669173)",
-      "personnel": [{ "title": "Rabbi", "firstName": "Eliezer", "lastName": "Nisilevitch" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Eliezer",
+          "lastName": "Nisilevitch"
+        }
+      ],
       "url": "https://www.loubavitch.fr/etude/delegues",
       "site": "Beth Loubavitch",
       "siteHe": "בית ליובאוויטש"
@@ -2939,7 +3579,13 @@
       "precision": "exact",
       "note": "44 avenue Marcelin Berthelot",
       "source": "loubavitch.fr — Beth Loubavitch's list of delegates (Oct 2026); IGN address geocoder (BAN); chabad.org lists him on Montrouge's listing (117990)",
-      "personnel": [{ "title": "Rabbi", "firstName": "Tsion", "lastName": "Mimoun" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Tsion",
+          "lastName": "Mimoun"
+        }
+      ],
       "url": "https://www.loubavitch.fr/etude/delegues",
       "site": "Beth Loubavitch",
       "siteHe": "בית ליובאוויטש"
@@ -2953,7 +3599,13 @@
       "precision": "exact",
       "note": "5 rue Paul Chatrousse; Neuilly's other Beth Loubavitch (5 bis rue Soyer) is the Azimovs'",
       "source": "loubavitchfrance.fr — Chabad of France's directory of centers (Oct 2026) (Rav D. Zaoui); French association register (recherche-entreprises.api.gouv.fr) (Les Amis du Beth Habad-Loubavitch de Neuilly, 5 rue Paul Chatrousse, 2014); Chabadpedia (David Zaoui, among France's shluchim); IGN address geocoder (BAN); not on chabad.org",
-      "personnel": [{ "title": "Rabbi", "firstName": "David", "lastName": "Zaoui" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "David",
+          "lastName": "Zaoui"
+        }
+      ],
       "url": "https://www.loubavitchfrance.fr/en/city/neuilly-sur-seine/",
       "site": "Chabad of France",
       "siteHe": "חב״ד צרפת"
@@ -2967,7 +3619,13 @@
       "precision": "exact",
       "note": "18 place de France (Les Flanades)",
       "source": "loubavitchfrance.fr — Chabad of France's directory of centers (Oct 2026); IGN address geocoder (BAN); chabad.org lists him on Sarcelles' listing (117849) as outreach director",
-      "personnel": [{ "title": "Rabbi", "firstName": "David", "lastName": "Habib" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "David",
+          "lastName": "Habib"
+        }
+      ],
       "url": "https://www.loubavitchfrance.fr/en/city/sarcelles-flanades/",
       "site": "Chabad of France",
       "siteHe": "חב״ד צרפת"
@@ -2981,7 +3639,13 @@
       "precision": "city",
       "note": "no address published; the dot is the town",
       "source": "loubavitchfrance.fr — Chabad of France's directory of centers (Oct 2026) (Rav D. Habib); OpenStreetMap; chabad.org lists him on Sarcelles' listing (117849) as outreach director",
-      "personnel": [{ "title": "Rabbi", "firstName": "David", "lastName": "Habib" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "David",
+          "lastName": "Habib"
+        }
+      ],
       "url": "https://www.loubavitchfrance.fr/en/city/arnouville/",
       "site": "Chabad of France",
       "siteHe": "חב״ד צרפת"
@@ -2995,7 +3659,13 @@
       "precision": "city",
       "note": "no address published; the dot is the town (its association, Beth Habad Goussainville, is registered at a Sarcelles address)",
       "source": "loubavitchfrance.fr — Chabad of France's directory of centers (Oct 2026) (Rav D. Habib); French association register (recherche-entreprises.api.gouv.fr) (2018); IGN address geocoder (BAN); chabad.org lists him on Sarcelles' listing (117849) as outreach director",
-      "personnel": [{ "title": "Rabbi", "firstName": "David", "lastName": "Habib" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "David",
+          "lastName": "Habib"
+        }
+      ],
       "url": "https://www.loubavitchfrance.fr/en/city/goussainville/",
       "site": "Chabad of France",
       "siteHe": "חב״ד צרפת"
@@ -3035,7 +3705,13 @@
       "precision": "area",
       "note": "the dot is the address of its association (registered 2021); Chabad of France's directory lists Rav C. Journo",
       "source": "loubavitchfrance.fr — Chabad of France's directory of centers (Oct 2026); French association register (recherche-entreprises.api.gouv.fr); IGN address geocoder (BAN); chabad.org lists Rabbi Shalom Dovber Journo only at the Paris HQ (330228)",
-      "personnel": [{ "title": "Rabbi", "firstName": "Shalom Dovber", "lastName": "Journo" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Shalom Dovber",
+          "lastName": "Journo"
+        }
+      ],
       "url": "https://www.loubavitchfrance.fr/en/city/neuilly-plaisance/",
       "site": "Chabad of France",
       "siteHe": "חב״ד צרפת"
@@ -3062,7 +3738,13 @@
       "precision": "exact",
       "note": "19 rue Adrien Damalix",
       "source": "loubavitchfrance.fr — Chabad of France's directory of centers (Oct 2026); IGN address geocoder (BAN); chabad.org lists him on the Charenton institutions' listing (767113)",
-      "personnel": [{ "title": "Rabbi", "firstName": "Levi Itshak", "lastName": "Basanger" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Levi Itshak",
+          "lastName": "Basanger"
+        }
+      ],
       "url": "https://www.loubavitchfrance.fr/en/city/s-maurice-plateau/",
       "site": "Chabad of France",
       "siteHe": "חב״ד צרפת"
@@ -3089,7 +3771,13 @@
       "precision": "area",
       "note": "the dot is the address of its association (registered 2020); Chabad of France's directory gives none",
       "source": "loubavitchfrance.fr — Chabad of France's directory of centers (Oct 2026) (Rav L. Zerbib); French association register (recherche-entreprises.api.gouv.fr); IGN address geocoder (BAN); chabad.org lists him only at the Paris HQ (330228)",
-      "personnel": [{ "title": "Rabbi", "firstName": "Levi Itshak", "lastName": "Zerbib" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Levi Itshak",
+          "lastName": "Zerbib"
+        }
+      ],
       "url": "https://www.loubavitchfrance.fr/en/city/villejuif/",
       "site": "Chabad of France",
       "siteHe": "חב״ד צרפת"
@@ -3116,7 +3804,13 @@
       "precision": "area",
       "note": "the dot is the address of its association (registered 2021); neither directory gives one",
       "source": "loubavitchfrance.fr — Chabad of France's directory of centers (Oct 2026) (Rav M. Assouline); loubavitch.fr — Beth Loubavitch's list of delegates (Oct 2026) (Menahem Mendel Assouline); French association register (recherche-entreprises.api.gouv.fr); IGN address geocoder (BAN); chabad.org lists him on Paris 13's listing (119262)",
-      "personnel": [{ "title": "Rabbi", "firstName": "Menahem Mendel Meir", "lastName": "Assouline" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Menahem Mendel Meir",
+          "lastName": "Assouline"
+        }
+      ],
       "url": "https://www.loubavitchfrance.fr/en/city/ivry-sur-seine/",
       "site": "Chabad of France",
       "siteHe": "חב״ד צרפת"
@@ -3130,7 +3824,13 @@
       "precision": "exact",
       "note": "30 quai d'Alfortville; he is also Bobigny's delegate (chabad.org 431631); Alfortville's other house is Rabbi Chaim Feldstein's (rue Blanche)",
       "source": "loubavitchfrance.fr — Chabad of France's directory of centers (Oct 2026); loubavitch.fr — Beth Loubavitch's list of delegates (Oct 2026); IGN address geocoder (BAN); not on chabad.org as its own center",
-      "personnel": [{ "title": "Rabbi", "firstName": "Menashe", "lastName": "Schoukroun" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Menashe",
+          "lastName": "Schoukroun"
+        }
+      ],
       "url": "https://www.loubavitchfrance.fr/en/city/alfortville/",
       "site": "Chabad of France",
       "siteHe": "חב״ד צרפת"
@@ -3144,7 +3844,13 @@
       "precision": "area",
       "note": "13 Pinchas Eilon St, Kiryat Eilon (H-300); the dot is on the street",
       "source": "chabad.org.il — Tzeirei Agudat Chabad's directory of Chabad houses in Israel, branch page (Oct 2026); OpenStreetMap (Nominatim); chabad.org lists him on Chabad of Holon (118065, 5 HaTomer St)",
-      "personnel": [{ "title": "Rabbi", "firstName": "Menachem Mendel", "lastName": "Steinberger" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Menachem Mendel",
+          "lastName": "Steinberger"
+        }
+      ],
       "url": "https://www.chabad.org.il/IsraeliBranchs/Item.asp?ArticleID=67205&CategoryID=60",
       "site": "Tzeirei Agudat Chabad",
       "siteHe": "צעירי אגודת חב״ד"
@@ -3158,7 +3864,13 @@
       "precision": "area",
       "note": "8 Nachum Sarig St, Ramot; the dot is on the street",
       "source": "chabad.org.il — Tzeirei Agudat Chabad's directory of Chabad houses in Israel, branch page (Oct 2026); OpenStreetMap (Nominatim); chabad.org lists him on Chabad Center of Be'er Sheva (118035, 2 Lubavitcher Rebbe Lane)",
-      "personnel": [{ "title": "Rabbi", "firstName": "Yosef Yitzchak", "lastName": "Slavin" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Yosef Yitzchak",
+          "lastName": "Slavin"
+        }
+      ],
       "url": "https://www.chabad.org.il/IsraeliBranchs/Item.asp?ArticleID=67478&CategoryID=60",
       "site": "Tzeirei Agudat Chabad",
       "siteHe": "צעירי אגודת חב״ד"
@@ -3172,7 +3884,13 @@
       "precision": "area",
       "note": "11 Rabin St, by the water tower; the dot is on the street",
       "source": "chabad.org.il — Tzeirei Agudat Chabad's directory of Chabad houses in Israel, branch page (Oct 2026); OpenStreetMap (Nominatim); not on chabad.org",
-      "personnel": [{ "title": "Rabbi", "firstName": "Menachem", "lastName": "Lipsh" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Menachem",
+          "lastName": "Lipsh"
+        }
+      ],
       "url": "https://www.chabad.org.il/IsraeliBranchs/Item.asp?ArticleID=67533&CategoryID=60",
       "site": "Tzeirei Agudat Chabad",
       "siteHe": "צעירי אגודת חב״ד"
@@ -3186,7 +3904,13 @@
       "precision": "area",
       "note": "9 HaAliya St; the dot is on the street",
       "source": "chabad.org.il — Tzeirei Agudat Chabad's directory of Chabad houses in Israel, branch page (Oct 2026); OpenStreetMap (Nominatim); chabad.org lists him on Chabad of Beit Shemesh (118039, 1 HaNasi St)",
-      "personnel": [{ "title": "Rabbi", "firstName": "Menachem Mendel", "lastName": "Rivkin" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Menachem Mendel",
+          "lastName": "Rivkin"
+        }
+      ],
       "url": "https://www.chabad.org.il/IsraeliBranchs/Item.asp?ArticleID=67538&CategoryID=60",
       "site": "Tzeirei Agudat Chabad",
       "siteHe": "צעירי אגודת חב״ד"
@@ -3200,7 +3924,13 @@
       "precision": "area",
       "note": "160 Alon St; the dot is on the street",
       "source": "chabad.org.il — Tzeirei Agudat Chabad's directory of Chabad houses in Israel, branch page (Oct 2026); OpenStreetMap (Nominatim); chabad.org lists Rabbi Mendi Gorelik on Chabad of the Golan Heights (3833463, Aniam)",
-      "personnel": [{ "title": "Rabbi", "firstName": "Menachem Mendel", "lastName": "Gorelik" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Menachem Mendel",
+          "lastName": "Gorelik"
+        }
+      ],
       "url": "https://www.chabad.org.il/IsraeliBranchs/Item.asp?ArticleID=67503&CategoryID=60",
       "site": "Tzeirei Agudat Chabad",
       "siteHe": "צעירי אגודת חב״ד"
@@ -3214,7 +3944,13 @@
       "precision": "area",
       "note": "HaOtzar neighborhood; no street address published; the dot is the neighborhood",
       "source": "chabad.org.il — Tzeirei Agudat Chabad's directory of Chabad houses in Israel, branch page (Oct 2026); OpenStreetMap (Nominatim); chabad.org lists him on Chabad of Hadera (118064, 31 HaNassi St)",
-      "personnel": [{ "title": "Rabbi", "firstName": "Moshe Dov", "lastName": "Brod" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Moshe Dov",
+          "lastName": "Brod"
+        }
+      ],
       "url": "https://www.chabad.org.il/IsraeliBranchs/Item.asp?ArticleID=67464&CategoryID=60",
       "site": "Tzeirei Agudat Chabad",
       "siteHe": "צעירי אגודת חב״ד"
@@ -3228,7 +3964,13 @@
       "precision": "exact",
       "note": "In Wolfson Medical Center, Holon",
       "source": "chabad.org.il — Tzeirei Agudat Chabad's directory of Chabad houses in Israel, branch page (Oct 2026); OpenStreetMap (Nominatim); chabad.org lists him on Chabad of Holon (118065)",
-      "personnel": [{ "title": "Rabbi", "firstName": "Levi", "lastName": "Mendelson" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Levi",
+          "lastName": "Mendelson"
+        }
+      ],
       "url": "https://www.chabad.org.il/IsraeliBranchs/Item.asp?ArticleID=67468&CategoryID=60",
       "site": "Tzeirei Agudat Chabad",
       "siteHe": "צעירי אגודת חב״ד"
@@ -3242,7 +3984,13 @@
       "precision": "city",
       "note": "HaMifdeh HaEzrahi neighborhood; no address published; the dot is the town",
       "source": "chabad.org.il — Tzeirei Agudat Chabad's directory of Chabad houses in Israel, branch page (Oct 2026); OpenStreetMap (Nominatim); chabad.org lists him on Chabad of Holon (118065)",
-      "personnel": [{ "title": "Rabbi", "firstName": "Yona", "lastName": "Har-Tzvi" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Yona",
+          "lastName": "Har-Tzvi"
+        }
+      ],
       "url": "https://www.chabad.org.il/IsraeliBranchs/Item.asp?ArticleID=67470&CategoryID=60",
       "site": "Tzeirei Agudat Chabad",
       "siteHe": "צעירי אגודת חב״ד"
@@ -3256,7 +4004,13 @@
       "precision": "area",
       "note": "Kiryat Avoda neighborhood; no street address published; the dot is the neighborhood park",
       "source": "chabad.org.il — Tzeirei Agudat Chabad's directory of Chabad houses in Israel, branch page (Oct 2026); OpenStreetMap (Nominatim); chabad.org lists him on the Chief Rabbinate of Holon (438190)",
-      "personnel": [{ "title": "Rabbi", "firstName": "Meir", "lastName": "Halperin" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Meir",
+          "lastName": "Halperin"
+        }
+      ],
       "url": "https://www.chabad.org.il/IsraeliBranchs/Item.asp?ArticleID=67473&CategoryID=60",
       "site": "Tzeirei Agudat Chabad",
       "siteHe": "צעירי אגודת חב״ד"
@@ -3270,7 +4024,13 @@
       "precision": "area",
       "note": "Rasco A neighborhood; no street address published; the dot is the neighborhood",
       "source": "chabad.org.il — Tzeirei Agudat Chabad's directory of Chabad houses in Israel, branch page (Oct 2026); OpenStreetMap (Nominatim); chabad.org lists him on Chabad of Holon (118065)",
-      "personnel": [{ "title": "Rabbi", "firstName": "Menachem Mendel", "lastName": "Butman" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Menachem Mendel",
+          "lastName": "Butman"
+        }
+      ],
       "url": "https://www.chabad.org.il/IsraeliBranchs/Item.asp?ArticleID=67472&CategoryID=60",
       "site": "Tzeirei Agudat Chabad",
       "siteHe": "צעירי אגודת חב״ד"
@@ -3284,7 +4044,13 @@
       "precision": "area",
       "note": "Rasco B neighborhood; no street address published; the dot is the neighborhood",
       "source": "chabad.org.il — Tzeirei Agudat Chabad's directory of Chabad houses in Israel, branch page (Oct 2026); OpenStreetMap (Nominatim); chabad.org lists him on Chabad of Holon (118065)",
-      "personnel": [{ "title": "Rabbi", "firstName": "Shalom Dov Ber", "lastName": "Belinow" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Shalom Dov Ber",
+          "lastName": "Belinow"
+        }
+      ],
       "url": "https://www.chabad.org.il/IsraeliBranchs/Item.asp?ArticleID=67481&CategoryID=60",
       "site": "Tzeirei Agudat Chabad",
       "siteHe": "צעירי אגודת חב״ד"
@@ -3298,7 +4064,13 @@
       "precision": "area",
       "note": "38 Aharonovich St; the dot is on the street",
       "source": "chabad.org.il — Tzeirei Agudat Chabad's directory of Chabad houses in Israel, branch page (Oct 2026); OpenStreetMap (Nominatim); chabad.org lists him on Chabad of Holon (118065)",
-      "personnel": [{ "title": "Rabbi", "firstName": "Shmuel", "lastName": "Raskin" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Shmuel",
+          "lastName": "Raskin"
+        }
+      ],
       "url": "https://www.chabad.org.il/IsraeliBranchs/Item.asp?ArticleID=67466&CategoryID=60",
       "site": "Tzeirei Agudat Chabad",
       "siteHe": "צעירי אגודת חב״ד"
@@ -3312,7 +4084,13 @@
       "precision": "area",
       "note": "17 Derech HaAgam; the dot is the village",
       "source": "chabad.org.il — Tzeirei Agudat Chabad's directory of Chabad houses in Israel, branch page (Oct 2026); OpenStreetMap (Nominatim); not on chabad.org",
-      "personnel": [{ "title": "Rabbi", "firstName": "Dov", "lastName": "Aharonovitz" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Dov",
+          "lastName": "Aharonovitz"
+        }
+      ],
       "url": "https://www.chabad.org.il/IsraeliBranchs/Item.asp?ArticleID=67536&CategoryID=60",
       "site": "Tzeirei Agudat Chabad",
       "siteHe": "צעירי אגודת חב״ד"
@@ -3326,7 +4104,13 @@
       "precision": "exact",
       "note": "At the Dor Alon station on Highway 6, northbound, between the Nitzanei Oz and Baqa interchanges",
       "source": "chabad.org.il — Tzeirei Agudat Chabad's directory of Chabad houses in Israel, branch page (Oct 2026); OpenStreetMap (Nominatim); not on chabad.org",
-      "personnel": [{ "title": "Rabbi", "firstName": "Shmuel", "lastName": "Rosenberg" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Shmuel",
+          "lastName": "Rosenberg"
+        }
+      ],
       "url": "https://www.chabad.org.il/IsraeliBranchs/Item.asp?ArticleID=67347&CategoryID=60",
       "site": "Tzeirei Agudat Chabad",
       "siteHe": "צעירי אגודת חב״ד"
@@ -3353,7 +4137,13 @@
       "precision": "area",
       "note": "24A Raphael Swissa Blvd, Bar Lev; the dot is on the boulevard",
       "source": "chabad.org.il — Tzeirei Agudat Chabad's directory of Chabad houses in Israel, branch page (Oct 2026); OpenStreetMap (Nominatim); chabad.org lists him on Chabad of Mazkeret Batya (118106, 11 HaShotrim St)",
-      "personnel": [{ "title": "Rabbi", "firstName": "Yoseph", "lastName": "Glitsenstein" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Yoseph",
+          "lastName": "Glitsenstein"
+        }
+      ],
       "url": "https://www.chabad.org.il/IsraeliBranchs/Item.asp?ArticleID=67537&CategoryID=60",
       "site": "Tzeirei Agudat Chabad",
       "siteHe": "צעירי אגודת חב״ד"
@@ -3367,7 +4157,13 @@
       "precision": "area",
       "note": "Lev Misgav shopping centre, opposite the regional council; the dot is approximate (by the Misgav schools campus)",
       "source": "chabad.org.il — Tzeirei Agudat Chabad's directory of Chabad houses in Israel, branch page (Oct 2026); OpenStreetMap (Nominatim); not on chabad.org",
-      "personnel": [{ "title": "Rabbi", "firstName": "Shmuel", "lastName": "Rosenberg" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Shmuel",
+          "lastName": "Rosenberg"
+        }
+      ],
       "url": "https://www.chabad.org.il/IsraeliBranchs/Item.asp?ArticleID=67433&CategoryID=60",
       "site": "Tzeirei Agudat Chabad",
       "siteHe": "צעירי אגודת חב״ד",
@@ -3382,7 +4178,13 @@
       "precision": "area",
       "note": "39 Or LeZion St; the dot is on the street",
       "source": "chabad.org.il — Tzeirei Agudat Chabad's directory of Chabad houses in Israel, branch page (Oct 2026); OpenStreetMap (Nominatim); chabad.org lists him on Chabad of Netivot (118126, 24 Ben Gurion St)",
-      "personnel": [{ "title": "Rabbi", "firstName": "Avraham", "lastName": "Yifrach" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Avraham",
+          "lastName": "Yifrach"
+        }
+      ],
       "url": "https://www.chabad.org.il/IsraeliBranchs/Item.asp?ArticleID=67477&CategoryID=60",
       "site": "Tzeirei Agudat Chabad",
       "siteHe": "צעירי אגודת חב״ד"
@@ -3396,7 +4198,13 @@
       "precision": "area",
       "note": "Agamim neighborhood; no street address published; the dot is the neighborhood",
       "source": "chabad.org.il — Tzeirei Agudat Chabad's directory of Chabad houses in Israel, branch page (Oct 2026); OpenStreetMap (Nominatim); chabad.org lists him on Chabad of Netanya – Kiryat Nordao (118128)",
-      "personnel": [{ "title": "Rabbi", "firstName": "Refael", "lastName": "Leviev" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Refael",
+          "lastName": "Leviev"
+        }
+      ],
       "url": "https://www.chabad.org.il/IsraeliBranchs/Item.asp?ArticleID=67523&CategoryID=60",
       "site": "Tzeirei Agudat Chabad",
       "siteHe": "צעירי אגודת חב״ד"
@@ -3410,7 +4218,13 @@
       "precision": "area",
       "note": "Givat HaIrusim neighborhood; no street address published; the dot is the neighborhood",
       "source": "chabad.org.il — Tzeirei Agudat Chabad's directory of Chabad houses in Israel, branch page (Oct 2026); OpenStreetMap (Nominatim); chabad.org lists him on Chabad of Netanya – Kiryat Nordao (118128)",
-      "personnel": [{ "title": "Rabbi", "firstName": "Elyasaf", "lastName": "Leviov" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Elyasaf",
+          "lastName": "Leviov"
+        }
+      ],
       "url": "https://www.chabad.org.il/IsraeliBranchs/Item.asp?ArticleID=67521&CategoryID=60",
       "site": "Tzeirei Agudat Chabad",
       "siteHe": "צעירי אגודת חב״ד"
@@ -3424,7 +4238,13 @@
       "precision": "city",
       "note": "No address published; the dot is the town",
       "source": "chabad.org.il — Tzeirei Agudat Chabad's directory of Chabad houses in Israel, branch page (Oct 2026); OpenStreetMap (Nominatim); not on chabad.org",
-      "personnel": [{ "title": "Rabbi", "firstName": "Menachem Mendel", "lastName": "Teichman" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Menachem Mendel",
+          "lastName": "Teichman"
+        }
+      ],
       "url": "https://www.chabad.org.il/IsraeliBranchs/Item.asp?ArticleID=67528&CategoryID=60",
       "site": "Tzeirei Agudat Chabad",
       "siteHe": "צעירי אגודת חב״ד"
@@ -3438,7 +4258,13 @@
       "precision": "area",
       "note": "Kiryat HaSharon neighborhood; no street address published; the dot is the neighborhood",
       "source": "chabad.org.il — Tzeirei Agudat Chabad's directory of Chabad houses in Israel, branch page (Oct 2026); OpenStreetMap (Nominatim); chabad.org lists him on Chabad of Netanya – Kiryat Nordao (118128)",
-      "personnel": [{ "title": "Rabbi", "firstName": "Levi Yitzchak", "lastName": "Tiechtel" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Levi Yitzchak",
+          "lastName": "Tiechtel"
+        }
+      ],
       "url": "https://www.chabad.org.il/IsraeliBranchs/Item.asp?ArticleID=67519&CategoryID=60",
       "site": "Tzeirei Agudat Chabad",
       "siteHe": "צעירי אגודת חב״ד"
@@ -3452,7 +4278,13 @@
       "precision": "city",
       "note": "No address published; the dot is the town",
       "source": "chabad.org.il — Tzeirei Agudat Chabad's directory of Chabad houses in Israel, branch page (Oct 2026); OpenStreetMap (Nominatim); chabad.org lists him on Chabad of Netanya – Kiryat Nordao (118128)",
-      "personnel": [{ "title": "Rabbi", "firstName": "Mordechai", "lastName": "Gelbstein" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Mordechai",
+          "lastName": "Gelbstein"
+        }
+      ],
       "url": "https://www.chabad.org.il/IsraeliBranchs/Item.asp?ArticleID=67517&CategoryID=60",
       "site": "Tzeirei Agudat Chabad",
       "siteHe": "צעירי אגודת חב״ד"
@@ -3466,7 +4298,13 @@
       "precision": "city",
       "note": "No address published; the dot is the town",
       "source": "chabad.org.il — Tzeirei Agudat Chabad's directory of Chabad houses in Israel, branch page (Oct 2026); OpenStreetMap (Nominatim); chabad.org lists him on Chabad of Netanya – Kiryat Nordao (118128)",
-      "personnel": [{ "title": "Rabbi", "firstName": "Chen Avraham", "lastName": "Sudar" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Chen Avraham",
+          "lastName": "Sudar"
+        }
+      ],
       "url": "https://www.chabad.org.il/IsraeliBranchs/Item.asp?ArticleID=67526&CategoryID=60",
       "site": "Tzeirei Agudat Chabad",
       "siteHe": "צעירי אגודת חב״ד"
@@ -3480,7 +4318,13 @@
       "precision": "area",
       "note": "Ramat Chen neighborhood; no street address published; the dot is on HaGra St in the neighborhood",
       "source": "chabad.org.il — Tzeirei Agudat Chabad's directory of Chabad houses in Israel, branch page (Oct 2026); OpenStreetMap (Nominatim); chabad.org lists Rabbi Shalom Attal on Or Menachem, Netanya's French-speakers' center (327814, 6 Gad Machnes St)",
-      "personnel": [{ "title": "Rabbi", "firstName": "Shalom Dovber", "lastName": "Attal" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Shalom Dovber",
+          "lastName": "Attal"
+        }
+      ],
       "url": "https://www.chabad.org.il/IsraeliBranchs/Item.asp?ArticleID=67515&CategoryID=60",
       "site": "Tzeirei Agudat Chabad",
       "siteHe": "צעירי אגודת חב״ד"
@@ -3494,7 +4338,13 @@
       "precision": "area",
       "note": "Ramat Poleg neighborhood; no street address published; the dot is the neighborhood",
       "source": "chabad.org.il — Tzeirei Agudat Chabad's directory of Chabad houses in Israel, branch page (Oct 2026); OpenStreetMap (Nominatim); chabad.org lists him on Chabad of Netanya – Kiryat Nordao (118128)",
-      "personnel": [{ "title": "Rabbi", "firstName": "Shneor Zalman", "lastName": "Brod" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Shneor Zalman",
+          "lastName": "Brod"
+        }
+      ],
       "url": "https://www.chabad.org.il/IsraeliBranchs/Item.asp?ArticleID=67516&CategoryID=60",
       "site": "Tzeirei Agudat Chabad",
       "siteHe": "צעירי אגודת חב״ד"
@@ -3508,7 +4358,13 @@
       "precision": "area",
       "note": "80 HaAlon St, Aminadav; the dot is on the street",
       "source": "chabad.org.il — Tzeirei Agudat Chabad's directory of Chabad houses in Israel, branch page (Oct 2026); OpenStreetMap (Nominatim); not on chabad.org (its Chabad Even Sapir next door, 5695841, is Rabbi Aharon Weber's)",
-      "personnel": [{ "title": "Rabbi", "firstName": "Menachem Mendel", "lastName": "Weber" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Menachem Mendel",
+          "lastName": "Weber"
+        }
+      ],
       "url": "https://www.chabad.org.il/IsraeliBranchs/Item.asp?ArticleID=67419&CategoryID=60",
       "site": "Tzeirei Agudat Chabad",
       "siteHe": "צעירי אגודת חב״ד"
@@ -3522,7 +4378,13 @@
       "precision": "exact",
       "note": "In the Poriya (Baruch Padeh) Medical Center, by Tiberias",
       "source": "chabad.org.il — Tzeirei Agudat Chabad's directory of Chabad houses in Israel, branch page (Oct 2026); OpenStreetMap (Nominatim); chabad.org lists him (as Elihau) on Chabad of Tiberias (118070, 7 Rashi St)",
-      "personnel": [{ "title": "Rabbi", "firstName": "Eliyahu", "lastName": "Kramer" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Eliyahu",
+          "lastName": "Kramer"
+        }
+      ],
       "url": "https://www.chabad.org.il/IsraeliBranchs/Item.asp?ArticleID=67487&CategoryID=60",
       "site": "Tzeirei Agudat Chabad",
       "siteHe": "צעירי אגודת חב״ד"
@@ -3536,7 +4398,13 @@
       "precision": "area",
       "note": "1 Derech HaZeitim, Tzukei Yam; the dot is the village",
       "source": "chabad.org.il — Tzeirei Agudat Chabad's directory of Chabad houses in Israel, branch page (Oct 2026); OpenStreetMap (Nominatim); not on chabad.org",
-      "personnel": [{ "title": "Rabbi", "firstName": "Shai", "lastName": "Ben Odiz" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Shai",
+          "lastName": "Ben Odiz"
+        }
+      ],
       "url": "https://www.chabad.org.il/IsraeliBranchs/Item.asp?ArticleID=67437&CategoryID=60",
       "site": "Tzeirei Agudat Chabad",
       "siteHe": "צעירי אגודת חב״ד"
@@ -3550,7 +4418,13 @@
       "precision": "area",
       "note": "147 Neve Oranim, Oranim neighborhood; the dot is the neighborhood",
       "source": "chabad.org.il — Tzeirei Agudat Chabad's directory of Chabad houses in Israel, branch page (Oct 2026); OpenStreetMap (Nominatim); not on chabad.org",
-      "personnel": [{ "title": "Rabbi", "firstName": "Avraham Menachem", "lastName": "Rabinovitz" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Avraham Menachem",
+          "lastName": "Rabinovitz"
+        }
+      ],
       "url": "https://www.chabad.org.il/IsraeliBranchs/Item.asp?ArticleID=67425&CategoryID=60",
       "site": "Tzeirei Agudat Chabad",
       "siteHe": "צעירי אגודת חב״ד"
@@ -3564,7 +4438,13 @@
       "precision": "area",
       "note": "Caesarea Industrial Park; no street address published; the dot is in the park",
       "source": "chabad.org.il — Tzeirei Agudat Chabad's directory of Chabad houses in Israel, branch page (Oct 2026); OpenStreetMap (Nominatim); not on chabad.org",
-      "personnel": [{ "title": "Rabbi", "firstName": "Shmuel", "lastName": "Zalmanovitz" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Shmuel",
+          "lastName": "Zalmanovitz"
+        }
+      ],
       "url": "https://www.chabad.org.il/IsraeliBranchs/Item.asp?ArticleID=67513&CategoryID=60",
       "site": "Tzeirei Agudat Chabad",
       "siteHe": "צעירי אגודת חב״ד"
@@ -3578,7 +4458,13 @@
       "precision": "area",
       "note": "Givat Alonim neighborhood; no street address published; the dot is the neighborhood",
       "source": "chabad.org.il — Tzeirei Agudat Chabad's directory of Chabad houses in Israel, branch page (Oct 2026); OpenStreetMap (Nominatim); chabad.org lists him on Chabad of Kiryat Ata (118147, 248 HaHistadrut Ave)",
-      "personnel": [{ "title": "Rabbi", "firstName": "Reuven", "lastName": "Diskin" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Reuven",
+          "lastName": "Diskin"
+        }
+      ],
       "url": "https://www.chabad.org.il/IsraeliBranchs/Item.asp?ArticleID=67534&CategoryID=60",
       "site": "Tzeirei Agudat Chabad",
       "siteHe": "צעירי אגודת חב״ד"
@@ -3592,7 +4478,13 @@
       "precision": "area",
       "note": "16 Beit Alfa St; the dot is on the street",
       "source": "chabad.org.il — Tzeirei Agudat Chabad's directory of Chabad houses in Israel, branch page (Oct 2026); OpenStreetMap (Nominatim); not on chabad.org",
-      "personnel": [{ "title": "Rabbi", "firstName": "Yisrael", "lastName": "Kut" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Yisrael",
+          "lastName": "Kut"
+        }
+      ],
       "url": "https://www.chabad.org.il/IsraeliBranchs/Item.asp?ArticleID=67449&CategoryID=60",
       "site": "Tzeirei Agudat Chabad",
       "siteHe": "צעירי אגודת חב״ד"
@@ -3606,7 +4498,13 @@
       "precision": "area",
       "note": "4 David HaMelech St; the dot is on the street",
       "source": "chabad.org.il — Tzeirei Agudat Chabad's directory of Chabad houses in Israel, branch page (Oct 2026); OpenStreetMap (Nominatim); chabad.org lists him on Chabad of Kiryat Yam (118723, 8 Moshe Sharet Blvd)",
-      "personnel": [{ "title": "Rabbi", "firstName": "Mendy", "lastName": "Bruk" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Mendy",
+          "lastName": "Bruk"
+        }
+      ],
       "url": "https://www.chabad.org.il/IsraeliBranchs/Item.asp?ArticleID=67454&CategoryID=60",
       "site": "Tzeirei Agudat Chabad",
       "siteHe": "צעירי אגודת חב״ד"
@@ -3620,7 +4518,13 @@
       "precision": "area",
       "note": "Psagot Yam and Bne Beitcha neighborhoods; no street address published; the dot is the neighborhood",
       "source": "chabad.org.il — Tzeirei Agudat Chabad's directory of Chabad houses in Israel, branch page (Oct 2026); OpenStreetMap (Nominatim); chabad.org lists him on Chabad of the Krayot (117933, 2 Yissachar Kaplan St, Kiryat Motzkin)",
-      "personnel": [{ "title": "Rabbi", "firstName": "Moshe", "lastName": "Bistritzky" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Moshe",
+          "lastName": "Bistritzky"
+        }
+      ],
       "url": "https://www.chabad.org.il/IsraeliBranchs/Item.asp?ArticleID=67456&CategoryID=60",
       "site": "Tzeirei Agudat Chabad",
       "siteHe": "צעירי אגודת חב״ד"
@@ -3634,7 +4538,13 @@
       "precision": "exact",
       "note": "29 Har HaTzofim St, HaHolandit",
       "source": "chabad.org.il — Tzeirei Agudat Chabad's directory of Chabad houses in Israel, branch page (Oct 2026); OpenStreetMap (Nominatim); not on chabad.org",
-      "personnel": [{ "title": "Rabbi", "firstName": "Moshe", "lastName": "Tvardovich" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Moshe",
+          "lastName": "Tvardovich"
+        }
+      ],
       "url": "https://www.chabad.org.il/IsraeliBranchs/Item.asp?ArticleID=67382&CategoryID=60",
       "site": "Tzeirei Agudat Chabad",
       "siteHe": "צעירי אגודת חב״ד"
@@ -3648,7 +4558,13 @@
       "precision": "area",
       "note": "Neve Hadarim neighborhood; no street address published; the dot is the neighborhood",
       "source": "chabad.org.il — Tzeirei Agudat Chabad's directory of Chabad houses in Israel, branch page (Oct 2026); OpenStreetMap (Nominatim); not on chabad.org",
-      "personnel": [{ "title": "Rabbi", "firstName": "Yinon", "lastName": "Sasson" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Yinon",
+          "lastName": "Sasson"
+        }
+      ],
       "url": "https://www.chabad.org.il/IsraeliBranchs/Item.asp?ArticleID=67375&CategoryID=60",
       "site": "Tzeirei Agudat Chabad",
       "siteHe": "צעירי אגודת חב״ד"
@@ -3662,7 +4578,13 @@
       "precision": "exact",
       "note": "9 Yehudit Birk St, Science Quarter",
       "source": "chabad.org.il — Tzeirei Agudat Chabad's directory of Chabad houses in Israel, branch page (Oct 2026); OpenStreetMap (Nominatim); chabad.org lists him on Chabad of Rechovot (118158, 155 Herzl St)",
-      "personnel": [{ "title": "Rabbi", "firstName": "Yisrael", "lastName": "Bindman" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Yisrael",
+          "lastName": "Bindman"
+        }
+      ],
       "url": "https://www.chabad.org.il/IsraeliBranchs/Item.asp?ArticleID=67431&CategoryID=60",
       "site": "Tzeirei Agudat Chabad",
       "siteHe": "צעירי אגודת חב״ד"
@@ -3676,7 +4598,13 @@
       "precision": "exact",
       "note": "3 Menachem Meshashvili St, Givati",
       "source": "chabad.org.il — Tzeirei Agudat Chabad's directory of Chabad houses in Israel, branch page (Oct 2026); OpenStreetMap (Nominatim); chabad.org lists him on Chabad of Rechovot (118158, 155 Herzl St)",
-      "personnel": [{ "title": "Rabbi", "firstName": "Yitzchak", "lastName": "Nov" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Yitzchak",
+          "lastName": "Nov"
+        }
+      ],
       "url": "https://www.chabad.org.il/IsraeliBranchs/Item.asp?ArticleID=67509&CategoryID=60",
       "site": "Tzeirei Agudat Chabad",
       "siteHe": "צעירי אגודת חב״ד"
@@ -3690,7 +4618,13 @@
       "precision": "area",
       "note": "407 HaEfod St; the dot is on the street",
       "source": "chabad.org.il — Tzeirei Agudat Chabad's directory of Chabad houses in Israel, branch page (Oct 2026); OpenStreetMap (Nominatim); not on chabad.org",
-      "personnel": [{ "title": "Rabbi", "firstName": "Yoni", "lastName": "Admoni" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Yoni",
+          "lastName": "Admoni"
+        }
+      ],
       "url": "https://www.chabad.org.il/IsraeliBranchs/Item.asp?ArticleID=67532&CategoryID=60",
       "site": "Tzeirei Agudat Chabad",
       "siteHe": "צעירי אגודת חב״ד"
@@ -3704,7 +4638,13 @@
       "precision": "exact",
       "note": "3995 Bathurst St; runs the Torah Tots preschool",
       "source": "UJA Federation of Greater Toronto community directory (Oct 2026; earlier at 44 Edinburgh Dr); its own site ahjewish.com (Chabad's ChabadSuite platform); OpenStreetMap (Nominatim); its registered charity is \"Beth Joseph Chabad\" (CanadaHelps); rabbi: Yehuda Zarchi (Rabbi, Armour Heights Jewish Centre since 2022, earlier of Beth Joseph Chabad — his LinkedIn); not on chabad.org",
-      "personnel": [{ "title": "Rabbi", "firstName": "Yehuda", "lastName": "Zarchi" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Yehuda",
+          "lastName": "Zarchi"
+        }
+      ],
       "url": "https://www.jewishtoronto.com/directory",
       "site": "UJA Federation of Greater Toronto",
       "siteHe": "UJA טורונטו"
@@ -3719,8 +4659,16 @@
       "note": "Koh Touch, Koh Rong island (\"just three minutes from the sea\"); placed at the village",
       "source": "ChabadInfo (Aug 2026: \"Shliach Builds Jewish Life on a Cambodian Island\"); DansDeals master list of unofficial Chabad houses (topic 102660, Oct 2026); not on chabad.org",
       "personnel": [
-        { "title": "Rabbi", "firstName": "Shalom Ber", "lastName": "Natan" },
-        { "title": "Mrs.", "firstName": "Odaya", "lastName": "Natan" }
+        {
+          "title": "Rabbi",
+          "firstName": "Shalom Ber",
+          "lastName": "Natan"
+        },
+        {
+          "title": "Mrs.",
+          "firstName": "Odaya",
+          "lastName": "Natan"
+        }
       ],
       "mushroom": "Not part of Cambodia's official Chabad (Rabbi Bentzion Butman, Phnom Penh): ChabadInfo says the Natans came \"with the Rebbe's blessing through Igros Kodesh\" and names no one who sent them; neither the house nor they are on chabad.org; the DansDeals \"Master List Of Unofficial Chabad Houses\" (forums.dansdeals.com, topic 102660, edited Oct 7, 2026) lists it as unofficial."
     },
@@ -3733,7 +4681,13 @@
       "precision": "exact",
       "note": "2111 East 65th Street, Mill Basin; its building is modelled on 770",
       "source": "jcc770.org (Nov 2026: \"Jewish Community Center – Chabad\"); DansDeals master list of unofficial Chabad houses (topic 102660, Oct 2026) (\"Chabad of Mill Basin\"); OpenStreetMap; not on chabad.org",
-      "personnel": [{ "title": "Rabbi", "firstName": "Yehuda", "lastName": "Friedman" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Yehuda",
+          "lastName": "Friedman"
+        }
+      ],
       "url": "https://jcc770.org/",
       "site": "Chabad House of Mill Basin",
       "siteHe": "בית חב״ד מיל בייסין",
@@ -3748,7 +4702,13 @@
       "precision": "exact",
       "note": "3065 Nostrand Avenue (\"Rabbi Hendel's Shul\")",
       "source": "anash.org (NYC Comptroller lights menorah at Chabad of Marine Park); atly.com (Chabad of Marine Park – Rabbi Hendel's Shul, 3065 Nostrand Ave); DansDeals master list of unofficial Chabad houses (topic 102660, Oct 2026); OpenStreetMap; not on chabad.org",
-      "personnel": [{ "title": "Rabbi", "firstName": "Levy", "lastName": "Hendel" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Levy",
+          "lastName": "Hendel"
+        }
+      ],
       "mushroom": "Rabbi Levy Hendel's shul: neither it nor he is on chabad.org; the DansDeals \"Master List Of Unofficial Chabad Houses\" (forums.dansdeals.com, topic 102660, edited Oct 7, 2026) lists it as unofficial. (Anash.org calls him a shliach.)"
     },
     {
@@ -3760,7 +4720,13 @@
       "precision": "exact",
       "note": "44 Oswald Place, Prince's Bay (South Shore)",
       "source": "SI Live via CrownHeights.info (7 May 2012) and COLlive (6 Feb 2014): 'Rabbi Eli Kogan, who now is the executive director of the Jewish Russian Learning Center and rabbi of Congregation Shaarei Teshuvah'; IRS (ProPublica, EIN 77-0623554): Jewish Russian Learning Center Inc, 44 Oswald Pl, Staten Island NY 10309, returns filed through 2024; OpenStreetMap; not on chabad.org",
-      "personnel": [{ "title": "Rabbi", "firstName": "Eli", "lastName": "Kogan" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Eli",
+          "lastName": "Kogan"
+        }
+      ],
       "mushroom": "Rabbi Eli Kogan's Jewish Russian Learning Center (JRLC): neither it nor he is on chabad.org (owner, Nov 26: \"There's a kogan mushroom in South Staten island\"). In 2012-14 it also oversaw the JRLC of South Beach (Rosebank) of Rabbi Zeev and Esther Kushnirsky, not added: nothing newer found."
     },
     {
@@ -3772,7 +4738,13 @@
       "precision": "city",
       "note": "Sag Harbor; it has moved (36 West Water Street at its opening, 24 Long Island Avenue in 2019, looking for a new home in 2022): placed at the village",
       "source": "cfjewishlife.com; Dan's Papers (Aug 2022: \"Rabbi Berel Lerman: Keepin' the Faith in the Hamptons\"); 27east (Chabad North Haven opens Center for Jewish Life); GuideStar; DansDeals master list of unofficial Chabad houses (topic 102660, Oct 2026); not on chabad.org",
-      "personnel": [{ "title": "Rabbi", "firstName": "Berel", "lastName": "Lerman" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Berel",
+          "lastName": "Lerman"
+        }
+      ],
       "url": "https://cfjewishlife.com/",
       "site": "Center for Jewish Life",
       "siteHe": "המרכז לחיים יהודיים",
@@ -3788,8 +4760,16 @@
       "note": "6738 North California Avenue, West Ridge",
       "source": "TotallyJewishTravel (Moshiach Center, 6738 N. California; Rabbis Aryeh Dudowitz and Eli Turen); Chabadpedia (Chicago); DansDeals master list of unofficial Chabad houses (topic 102660, Oct 2026); OpenStreetMap; not on chabad.org",
       "personnel": [
-        { "title": "Rabbi", "firstName": "Eli", "lastName": "Turen" },
-        { "title": "Rabbi", "firstName": "Aryeh", "lastName": "Dudowitz" }
+        {
+          "title": "Rabbi",
+          "firstName": "Eli",
+          "lastName": "Turen"
+        },
+        {
+          "title": "Rabbi",
+          "firstName": "Aryeh",
+          "lastName": "Dudowitz"
+        }
       ],
       "mushroom": "Chicago's Moshiach Center: neither it nor its rabbis are on chabad.org; the DansDeals \"Master List Of Unofficial Chabad Houses\" (forums.dansdeals.com, topic 102660, edited Oct 7, 2026) lists it as unofficial. Rabbi Eli Turen is the father of Rabbi Mendy Turen of Chabad of Springfield, Illinois (Springfield press; ChabadInfo: he spoke at its building fundraiser in Crown Heights).",
       "network": "Turen family",
@@ -3806,8 +4786,16 @@
       "note": "1045 Outer Park Drive, its own building (earlier at 2467 S. MacArthur Boulevard)",
       "source": "chabadspringfield.com; NPR Illinois (Oct 2019); Illinois Times; Springfield Business Journal; ChabadInfo (Chabad of Springfield moves into new building); DansDeals master list of unofficial Chabad houses (topic 102660, Oct 2026); OpenStreetMap; not on chabad.org",
       "personnel": [
-        { "title": "Rabbi", "firstName": "Mendy", "lastName": "Turen" },
-        { "title": "Mrs.", "firstName": "Sara", "lastName": "Turen" }
+        {
+          "title": "Rabbi",
+          "firstName": "Mendy",
+          "lastName": "Turen"
+        },
+        {
+          "title": "Mrs.",
+          "firstName": "Sara",
+          "lastName": "Turen"
+        }
       ],
       "url": "https://chabadspringfield.com/",
       "site": "Chabad of Springfield",
@@ -3825,7 +4813,13 @@
       "precision": "exact",
       "note": "8800 West 103rd Street; established in 1998 as the Anna and Max Zalcman Chabad Torah Learning Center",
       "source": "torahkc.org; Jewish Kansas City's directory (Torah Learning Center); CrownHeights.info (Young Lubavitchers bolster staffs of Torah Learning Center in Kansas); DansDeals master list of unofficial Chabad houses (topic 102660, Oct 2026); OpenStreetMap; not on chabad.org",
-      "personnel": [{ "title": "Rabbi", "firstName": "Ben Zion", "lastName": "Friedman" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Ben Zion",
+          "lastName": "Friedman"
+        }
+      ],
       "url": "http://www.torahkc.org/",
       "site": "Torah Learning Center",
       "siteHe": "מרכז לימוד התורה",
@@ -3841,8 +4835,16 @@
       "note": "Cherry Creek, Denver; no address given, placed in the neighbourhood",
       "source": "jewishcherrycreek.com (Nov 2026: Rabbi Shmuly and Zeldy Engel); DansDeals master list of unofficial Chabad houses (topic 102660, Oct 2026); not on chabad.org",
       "personnel": [
-        { "title": "Rabbi", "firstName": "Shmuly", "lastName": "Engel" },
-        { "title": "Mrs.", "firstName": "Zeldy", "lastName": "Engel" }
+        {
+          "title": "Rabbi",
+          "firstName": "Shmuly",
+          "lastName": "Engel"
+        },
+        {
+          "title": "Mrs.",
+          "firstName": "Zeldy",
+          "lastName": "Engel"
+        }
       ],
       "url": "https://www.jewishcherrycreek.com/",
       "site": "Chabad of Cherry Creek",
@@ -3858,7 +4860,13 @@
       "precision": "area",
       "note": "9930 South Santa Monica Boulevard (the former YMCA); the dot is on the boulevard",
       "source": "jemcommunitycenter.com (2026: \"over 40 years\"); DansDeals master list of unofficial Chabad houses (topic 102660, Oct 2026); not on chabad.org",
-      "personnel": [{ "title": "Rabbi", "firstName": "Hertzel", "lastName": "Illulian" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Hertzel",
+          "lastName": "Illulian"
+        }
+      ],
       "url": "https://www.jemcommunitycenter.com/",
       "site": "JEM Community Center",
       "siteHe": "מרכז הקהילה JEM",
@@ -3902,8 +4910,16 @@
       "note": "2655 Balboa Street, Outer Richmond; a one-room synagogue mainly for Russian-speaking Jews (also called the United Schneerson Synagogue)",
       "source": "J. The Jewish News of Northern California (Jan 2021, Feb 2023); DansDeals master list of unofficial Chabad houses (topic 102660, Oct 2026); OpenStreetMap (Schneerson Center); not on chabad.org",
       "personnel": [
-        { "title": "Rabbi", "firstName": "Bentziyon", "lastName": "Pil" },
-        { "title": "Mrs.", "firstName": "Mattie", "lastName": "Pil" }
+        {
+          "title": "Rabbi",
+          "firstName": "Bentziyon",
+          "lastName": "Pil"
+        },
+        {
+          "title": "Mrs.",
+          "firstName": "Mattie",
+          "lastName": "Pil"
+        }
       ],
       "mushroom": "Rabbi Bentziyon and Mattie Pil's center for Russian-speaking Jews, named for the Rebbe: neither it nor they are on chabad.org; the DansDeals \"Master List Of Unofficial Chabad Houses\" (forums.dansdeals.com, topic 102660, edited Oct 7, 2026) lists it as unofficial."
     },
@@ -3917,8 +4933,16 @@
       "note": "Hancock Park; its Friday dinners for strangers are held at the Schwartz home; placed in the neighbourhood",
       "source": "chaicenter.org; Jewish Journal (obituary of its founder, Rabbi Shlomo \"Schwartzie\" Schwartz, 2017); Tribester (\"Dinner for 30 Strangers\", June 2025, at Esther and Rabbi Mendel Schwartz's Hancock Park home); DansDeals master list of unofficial Chabad houses (topic 102660, Oct 2026); not on chabad.org",
       "personnel": [
-        { "title": "Mrs.", "firstName": "Olivia", "lastName": "Schwartz" },
-        { "title": "Rabbi", "firstName": "Mendel", "lastName": "Schwartz" }
+        {
+          "title": "Mrs.",
+          "firstName": "Olivia",
+          "lastName": "Schwartz"
+        },
+        {
+          "title": "Rabbi",
+          "firstName": "Mendel",
+          "lastName": "Schwartz"
+        }
       ],
       "url": "https://www.chaicenter.org/",
       "site": "The Chai Center",
@@ -3948,7 +4972,13 @@
       "precision": "area",
       "note": "176 Route 79, North Marlboro; the dot is on Route 79",
       "source": "cjlnj.com (Nov 2026); NJ Jewish News (Jun 8, 2011); the owner (Nov 10, 2026); not on chabad.org",
-      "personnel": [{ "title": "Rabbi", "firstName": "Yossi", "lastName": "Kanelsky" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Yossi",
+          "lastName": "Kanelsky"
+        }
+      ],
       "url": "https://www.cjlnj.com/",
       "site": "Center for Jewish Life",
       "siteHe": "המרכז לחיים יהודיים",
@@ -3964,8 +4994,16 @@
       "note": "Byron Bay (PO Box 1985); founded in 2003; placed at the town",
       "source": "chabadbyron.com.au (Nov 2026); DansDeals master list of unofficial Chabad houses (topic 102660, Oct 2026); not on chabad.org",
       "personnel": [
-        { "title": "Rabbi", "firstName": "Mosheh", "lastName": "Serebryanski" },
-        { "title": "Mrs.", "firstName": "Bluma", "lastName": "Serebryanski" }
+        {
+          "title": "Rabbi",
+          "firstName": "Mosheh",
+          "lastName": "Serebryanski"
+        },
+        {
+          "title": "Mrs.",
+          "firstName": "Bluma",
+          "lastName": "Serebryanski"
+        }
       ],
       "url": "https://chabadbyron.com.au/",
       "site": "Habayit Chabad Byron",
@@ -3984,7 +5022,13 @@
       "precision": "city",
       "note": "Gold Coast (PO Box 8847, Gold Coast MC); it calls itself Chabad Gold Coast; placed at the city",
       "source": "chabadgoldcoast.com.au (Nov 2026); DansDeals master list of unofficial Chabad houses (topic 102660, Oct 2026); not on chabad.org",
-      "personnel": [{ "title": "Rabbi", "firstName": "Mosheh", "lastName": "Serebryanski" }],
+      "personnel": [
+        {
+          "title": "Rabbi",
+          "firstName": "Mosheh",
+          "lastName": "Serebryanski"
+        }
+      ],
       "url": "https://chabadgoldcoast.com.au/",
       "site": "Chabad Gold Coast (Serebryanski)",
       "siteHe": "חב״ד גולד קוסט (סרבריאנסקי)",
@@ -4002,8 +5046,16 @@
       "note": "15 Torresdale Avenue (its chapel), North York; the dot is on the street",
       "source": "maonnoam.ca (Nov 2026: three locations); DansDeals master list of unofficial Chabad houses (topic 102660, Oct 2026); OpenStreetMap; not on chabad.org",
       "personnel": [
-        { "title": "Rabbi", "firstName": "Levi", "lastName": "Rabiski" },
-        { "title": "Mrs.", "firstName": "Sara", "lastName": "Rabiski" }
+        {
+          "title": "Rabbi",
+          "firstName": "Levi",
+          "lastName": "Rabiski"
+        },
+        {
+          "title": "Mrs.",
+          "firstName": "Sara",
+          "lastName": "Rabiski"
+        }
       ],
       "url": "https://www.maonnoam.ca/",
       "site": "Maon Noam",
@@ -4023,8 +5075,16 @@
       "note": "910 Rutherford Road, Maple (Vaughan)",
       "source": "maonnoam.ca (Nov 2026: three locations); DansDeals master list of unofficial Chabad houses (topic 102660, Oct 2026); OpenStreetMap; not on chabad.org",
       "personnel": [
-        { "title": "Rabbi", "firstName": "Yisroel", "lastName": "Fridman" },
-        { "title": "Mrs.", "firstName": "Gittele", "lastName": "Fridman" }
+        {
+          "title": "Rabbi",
+          "firstName": "Yisroel",
+          "lastName": "Fridman"
+        },
+        {
+          "title": "Mrs.",
+          "firstName": "Gittele",
+          "lastName": "Fridman"
+        }
       ],
       "url": "https://www.maonnoam.ca/",
       "site": "Maon Noam",
@@ -4043,8 +5103,16 @@
       "note": "485 Patricia Avenue, North York",
       "source": "maonnoam.ca (Nov 2026: three locations); DansDeals master list of unofficial Chabad houses (topic 102660, Oct 2026); OpenStreetMap; not on chabad.org",
       "personnel": [
-        { "title": "Rabbi", "firstName": "Hirsch", "lastName": "Rabiski" },
-        { "title": "Mrs.", "firstName": "Rochel", "lastName": "Rabiski" }
+        {
+          "title": "Rabbi",
+          "firstName": "Hirsch",
+          "lastName": "Rabiski"
+        },
+        {
+          "title": "Mrs.",
+          "firstName": "Rochel",
+          "lastName": "Rabiski"
+        }
       ],
       "url": "https://www.maonnoam.ca/",
       "site": "Maon Noam",
@@ -4063,8 +5131,16 @@
       "note": "7866 Fountain Avenue, at Fairfax, in the former Crescent Heights United Methodist Church",
       "source": "villagesynagogue.com; Tribester (Village Synagogue, 7866 Fountain Avenue); Jewish Journal (Jul 6, 2023: \"Rabbi Zalmy Fogelman: Building a Village Community\"); WeHo Online (Aug 2018: the congregation takes the old Crescent Heights church); OpenStreetMap; not on chabad.org",
       "personnel": [
-        { "title": "Rabbi", "firstName": "Zalmy", "lastName": "Fogelman" },
-        { "title": "Mrs.", "firstName": "Chana", "lastName": "Fogelman" }
+        {
+          "title": "Rabbi",
+          "firstName": "Zalmy",
+          "lastName": "Fogelman"
+        },
+        {
+          "title": "Mrs.",
+          "firstName": "Chana",
+          "lastName": "Fogelman"
+        }
       ],
       "url": "https://www.villagesynagogue.com/",
       "site": "Village Synagogue",
@@ -4081,14 +5157,24 @@
       "note": "New shluchim, announced on 8 Nov 2026 at the Kinus Hashluchim banquet, preparing to move to Ljubljana; no address yet: placed at the city centre (Prešeren Square)",
       "source": "Chabad.org on CrownHeights.info (9 Nov 2026, \"Slovenia Becomes the Latest Country With Permanent Chabad Presence\"): Rabbi Yossi and Rochele Krinsky to establish the first permanent Chabad center in Slovenia, in Ljubljana; until now Rabbi Ariel Haddad of Chabad of Trieste crossed the border several times a year; COLlive (\"Making History: Shluchim to the Country of Slovenia\", 9 Nov 2026: under the auspices of Merkos L'Inyonei Chinuch; their summer 2026 barbecue in Ljubljana drew 60); ChabadInfo (9 Nov 2026); not on chabad.org yet",
       "personnel": [
-        { "title": "Rabbi", "firstName": "Yossi", "lastName": "Krinsky" },
-        { "title": "Mrs.", "firstName": "Rochele", "lastName": "Krinsky" }
+        {
+          "title": "Rabbi",
+          "firstName": "Yossi",
+          "lastName": "Krinsky"
+        },
+        {
+          "title": "Mrs.",
+          "firstName": "Rochele",
+          "lastName": "Krinsky"
+        }
       ]
     },
     {
       "id": "extra-us-cincinnati-yeshivas-lubavitch",
       "name": "Yeshivas Lubavitch Cincinnati",
-      "center-type": {"name": "Yeshivah Ketanah/Mesivtah"},
+      "center-type": {
+        "name": "Yeshivah Ketanah/Mesivtah"
+      },
       "city": "Cincinnati",
       "lat": 39.19708,
       "lon": -84.45448,
@@ -4099,24 +5185,81 @@
       "site": "ylcincinnati.com",
       "siteHe": "אתר הישיבה",
       "personnel": [
-        { "title": "Rabbi", "firstName": "Gershon", "lastName": "Avtzon", "position": "Rosh Yeshiva" },
-        { "title": "Rabbi", "firstName": "Menachem", "lastName": "Benarousse", "position": "Menahel" },
-        { "title": "Rabbi", "firstName": "Eliyahu", "lastName": "Morrison", "position": "Menahel Gashmi" },
-        { "title": "Rabbi", "firstName": "Levi", "lastName": "Fuss", "position": "Mashpia, Shiur Aleph" },
-        { "title": "Rabbi", "firstName": "Eli", "lastName": "Landa", "position": "Mashpia, Shiur Beis" },
-        { "title": "Rabbi", "firstName": "Eli", "lastName": "Simpson", "position": "Senior Maggid Shiur" },
-        { "title": "Rabbi", "firstName": "Shmuel", "lastName": "Granovetter", "position": "Maggid Shiur, Shiur Aleph" },
-        { "title": "Rabbi", "firstName": "Zusman", "lastName": "Oster", "position": "Maggid Shiur, Shiur Aleph" },
-        { "title": "Rabbi", "firstName": "Levi", "lastName": "Simpson", "position": "Maggid Shiur, Shiur Beis" },
-        { "title": "Rabbi", "firstName": "Mendel", "lastName": "Weber", "position": "Maggid Shiur, Shiur Gimmel" },
-        { "title": "Rabbi", "firstName": "Levi", "lastName": "Teitelbaum", "position": "Development" }
+        {
+          "title": "Rabbi",
+          "firstName": "Gershon",
+          "lastName": "Avtzon",
+          "position": "Rosh Yeshiva"
+        },
+        {
+          "title": "Rabbi",
+          "firstName": "Menachem",
+          "lastName": "Benarousse",
+          "position": "Menahel"
+        },
+        {
+          "title": "Rabbi",
+          "firstName": "Eliyahu",
+          "lastName": "Morrison",
+          "position": "Menahel Gashmi"
+        },
+        {
+          "title": "Rabbi",
+          "firstName": "Levi",
+          "lastName": "Fuss",
+          "position": "Mashpia, Shiur Aleph"
+        },
+        {
+          "title": "Rabbi",
+          "firstName": "Eli",
+          "lastName": "Landa",
+          "position": "Mashpia, Shiur Beis"
+        },
+        {
+          "title": "Rabbi",
+          "firstName": "Eli",
+          "lastName": "Simpson",
+          "position": "Senior Maggid Shiur"
+        },
+        {
+          "title": "Rabbi",
+          "firstName": "Shmuel",
+          "lastName": "Granovetter",
+          "position": "Maggid Shiur, Shiur Aleph"
+        },
+        {
+          "title": "Rabbi",
+          "firstName": "Zusman",
+          "lastName": "Oster",
+          "position": "Maggid Shiur, Shiur Aleph"
+        },
+        {
+          "title": "Rabbi",
+          "firstName": "Levi",
+          "lastName": "Simpson",
+          "position": "Maggid Shiur, Shiur Beis"
+        },
+        {
+          "title": "Rabbi",
+          "firstName": "Mendel",
+          "lastName": "Weber",
+          "position": "Maggid Shiur, Shiur Gimmel"
+        },
+        {
+          "title": "Rabbi",
+          "firstName": "Levi",
+          "lastName": "Teitelbaum",
+          "position": "Development"
+        }
       ],
       "mushroom": "The owner, Nov 23, 2026: \"They're both mushroom moisdois tho but idk about mushrooms since they're yeshivas just they're not under merkoz\"; made asparagus for a moment, then: \"Since when did I say those yeshivos used to be under merkoz ... Just put them as mushrooms\": not under Merkos, and not on chabad.org's directory. Its site calls it \"a proud branch of the global Tomchei Tmimim Lubavitch network\". Chabadpedia names Rabbi Sholom DovBer Kalmanson as its founder; his own office here (extra-chabad-southern-ohio) was a mushroom (owner, Nov 1) and is an asparagus now (formerly under Merkos)."
     },
     {
       "id": "extra-us-cincinnati-yeshiva-gedolah",
       "name": "Yeshiva Gedolah Lubavitch Cincinnati",
-      "center-type": {"name": "Yeshivah Gedolah"},
+      "center-type": {
+        "name": "Yeshivah Gedolah"
+      },
       "city": "Cincinnati",
       "lat": 39.19099,
       "lon": -84.45155,
@@ -4127,18 +5270,84 @@
       "site": "ylcincinnati.com",
       "siteHe": "אתר הישיבה",
       "personnel": [
-        { "title": "Rabbi", "firstName": "Yaakov", "lastName": "Kaplan", "position": "Menahel" },
-        { "title": "Rabbi", "firstName": "Mendel", "lastName": "Levin", "position": "Mashpia" },
-        { "title": "Rabbi", "firstName": "Zalman", "lastName": "Simpson", "position": "Mashpia" },
-        { "title": "Rabbi", "firstName": "Mendel", "lastName": "Weber", "position": "Maggid Shiur" },
-        { "title": "Rabbi", "firstName": "Levi", "lastName": "Raskin", "position": "Maggid Shiur" },
-        { "title": "Rabbi", "firstName": "Gershon", "lastName": "Avtzon", "position": "Rosh Yeshiva, Yeshivas Lubavitch Cincinnati" },
-        { "title": "Mr.", "firstName": "Yechezkel", "lastName": "Binstok", "position": "Shliach Roshi", "secret": "six" },
-        { "title": "Mr.", "firstName": "Dovid", "lastName": "Okunov", "position": "Shliach", "secret": "six" },
-        { "title": "Mr.", "firstName": "Zalman", "lastName": "Brashevitzky", "position": "Shliach", "secret": "six" },
-        { "title": "Mr.", "firstName": "Mendel", "lastName": "Zhurba", "position": "Shliach", "secret": "six" },
-        { "title": "Mr.", "firstName": "Yehuda", "lastName": "Hertzel", "position": "Shliach", "secret": "six" },
-        { "title": "Mr.", "firstName": "Motti", "lastName": "Groner", "position": "Shliach", "secret": "six" }
+        {
+          "title": "Rabbi",
+          "firstName": "Yaakov",
+          "lastName": "Kaplan",
+          "position": "Menahel"
+        },
+        {
+          "title": "Rabbi",
+          "firstName": "Mendel",
+          "lastName": "Levin",
+          "position": "Mashpia"
+        },
+        {
+          "title": "Rabbi",
+          "firstName": "Zalman",
+          "lastName": "Simpson",
+          "position": "Mashpia"
+        },
+        {
+          "title": "Rabbi",
+          "firstName": "Mendel",
+          "lastName": "Weber",
+          "position": "Maggid Shiur"
+        },
+        {
+          "title": "Rabbi",
+          "firstName": "Levi",
+          "lastName": "Raskin",
+          "position": "Maggid Shiur"
+        },
+        {
+          "title": "Rabbi",
+          "firstName": "Gershon",
+          "lastName": "Avtzon",
+          "position": "Rosh Yeshiva, Yeshivas Lubavitch Cincinnati"
+        },
+        {
+          "title": "Mr.",
+          "firstName": "Yechezkel",
+          "lastName": "Binstok",
+          "position": "Shliach Roshi",
+          "secret": "six"
+        },
+        {
+          "title": "Mr.",
+          "firstName": "Dovid",
+          "lastName": "Okunov",
+          "position": "Shliach",
+          "secret": "six"
+        },
+        {
+          "title": "Mr.",
+          "firstName": "Zalman",
+          "lastName": "Brashevitzky",
+          "position": "Shliach",
+          "secret": "six"
+        },
+        {
+          "title": "Mr.",
+          "firstName": "Mendel",
+          "lastName": "Zhurba",
+          "position": "Shliach",
+          "secret": "six"
+        },
+        {
+          "title": "Mr.",
+          "firstName": "Yehuda",
+          "lastName": "Hertzel",
+          "position": "Shliach",
+          "secret": "six"
+        },
+        {
+          "title": "Mr.",
+          "firstName": "Motti",
+          "lastName": "Groner",
+          "position": "Shliach",
+          "secret": "six"
+        }
       ],
       "mushroom": "The owner, Nov 23, 2026: \"They're both mushroom moisdois tho but idk about mushrooms since they're yeshivas just they're not under merkoz\"; made asparagus for a moment, then: \"Since when did I say those yeshivos used to be under merkoz ... Just put them as mushrooms\": not under Merkos, and not on chabad.org's directory. It is Yeshivas Lubavitch Cincinnati's Zal (applications through ylcincinnati.com/zal). Chabadpedia names Rabbi Sholom DovBer Kalmanson as its founder; his own office here (extra-chabad-southern-ohio) was a mushroom (owner, Nov 1) and is an asparagus now (formerly under Merkos)."
     },
@@ -4152,8 +5361,16 @@
       "note": "5605 Avenue Melling, Côte Saint-Luc",
       "source": "The owner, Nov 24, 2026 (\"Add an official chabad house Chabad Melling 5605 Av. Melling Levi Raskin\"); his wife Itta from his father's Beth Chabad Cote S. Luc listing on chabad.org (117799: Rabbi Levi and Mrs. Itta Raskin, Youth Director); location OpenStreetMap (Nominatim); not on chabad.org",
       "personnel": [
-        { "title": "Rabbi", "firstName": "Levi", "lastName": "Raskin" },
-        { "title": "Mrs.", "firstName": "Itta", "lastName": "Raskin" }
+        {
+          "title": "Rabbi",
+          "firstName": "Levi",
+          "lastName": "Raskin"
+        },
+        {
+          "title": "Mrs.",
+          "firstName": "Itta",
+          "lastName": "Raskin"
+        }
       ]
     }
   ],
@@ -4161,73 +5378,272 @@
     "117565": {
       "formerly": true,
       "personnel": [
-        {"title": "Rabbi", "firstName": "Mendel", "lastName": "Goldstein", "position": "Director", "isDirector": true, "isDeceased": false},
-        {"title": "Rabbi", "firstName": "Yehoshua", "lastName": "Goldstein", "position": "Associate Rabbi", "isDirector": false, "isDeceased": false},
-        {"title": "Rabbi", "firstName": "Mendy", "lastName": "Rubenfeld", "position": "Youth Director", "isDirector": false, "isDeceased": false}
+        {
+          "title": "Rabbi",
+          "firstName": "Mendel",
+          "lastName": "Goldstein",
+          "position": "Director",
+          "isDirector": true,
+          "isDeceased": false
+        },
+        {
+          "title": "Rabbi",
+          "firstName": "Yehoshua",
+          "lastName": "Goldstein",
+          "position": "Associate Rabbi",
+          "isDirector": false,
+          "isDeceased": false
+        },
+        {
+          "title": "Rabbi",
+          "firstName": "Mendy",
+          "lastName": "Rubenfeld",
+          "position": "Youth Director",
+          "isDirector": false,
+          "isDeceased": false
+        }
       ],
       "why": "Kicked off (shown with the Kicked off Merkos switch, though chabad.org still lists it, with no director): Rabbi Yonah Fradkin's letter of Sept 14, 2022 to Rabbi Mendel Goldstein: \"You are no longer allowed to use the name Chabad on the building and you are no longer entitled to call yourself an emissary of Chabad\" (Forward 518629); in Aug 2023 Rabbi Cunin upheld the firing and Goldstein still held the shul and refused to step aside (Louis Keene, the Forward, reprinted by San Diego Jewish World, sdjewishworld.com/?p=164879). Fradkin's own house for the area is Bais Betzalel (5617397, the Trestmans). Personnel: Mendel Goldstein added as director from those reports; Yehoshua (Shuie) Goldstein and Mendy Rubenfeld as chabad.org lists them. Owner, Dec 28, 2026: add the houses of the fights."
     },
     "118342": {
       "formerly": true,
       "personnel": [
-        {"title": "Rabbi", "firstName": "Chaim", "lastName": "Herzog", "position": "Director", "isDirector": true, "isDeceased": false}
+        {
+          "title": "Rabbi",
+          "firstName": "Chaim",
+          "lastName": "Herzog",
+          "position": "Director",
+          "isDirector": true,
+          "isDeceased": false
+        }
       ],
       "why": "Kicked off: Rabbi Chaim Tzvi Groner, Oct 18, 2013: \"The endorsement of Rabbi Chaim Herzog as a shaliach of Chabad has been withdrawn\" (JTA; the Forward 186505); he still runs it under the same name: CrownHeights.info 846785 (\"Rabbi Chaim Herzog from Chabad of Melbourne CBD\" lights the menorah at the Victorian Parliament, with John Pesutto as leader of the opposition, so Chanukah 5784 or 5785). chabad.org still lists the page with no staff. Owner, Dec 28, 2026: add the houses of the fights."
     },
     "117877": {
       "personnel": [
-        {"title": "Mrs.", "firstName": "Rochel", "lastName": "Pinson", "position": "Director", "isDirector": true, "isDeceased": true},
-        {"title": "Rabbi", "firstName": "Nisson", "lastName": "Pinson", "position": "of blessed memory", "isDirector": false, "isDeceased": true},
-        {"title": "Rabbi", "firstName": "Binyamin", "lastName": "Hattab", "position": null, "isDirector": false, "isDeceased": false},
-        {"title": "Mrs.", "firstName": "Massuda", "lastName": "Hattab", "position": null, "isDirector": false, "isDeceased": false}
+        {
+          "title": "Mrs.",
+          "firstName": "Rochel",
+          "lastName": "Pinson",
+          "position": "Director",
+          "isDirector": true,
+          "isDeceased": true
+        },
+        {
+          "title": "Rabbi",
+          "firstName": "Nisson",
+          "lastName": "Pinson",
+          "position": "of blessed memory",
+          "isDirector": false,
+          "isDeceased": true
+        },
+        {
+          "title": "Rabbi",
+          "firstName": "Binyamin",
+          "lastName": "Hattab",
+          "position": null,
+          "isDirector": false,
+          "isDeceased": false
+        },
+        {
+          "title": "Mrs.",
+          "firstName": "Massuda",
+          "lastName": "Hattab",
+          "position": null,
+          "isDirector": false,
+          "isDeceased": false
+        }
       ],
       "why": "chabad.org still lists Mrs. Rochel Pinson as its living director; she passed away on 16 Shevat 5786 (3 Feb 2026), aged 102 (Chabad.org, https://www.chabad.org/news/article_cdo/aid/7240950; Lubavitch.com, https://www.lubavitch.com/mrs-rochel-pinson-102-oldest-chabad-shlucha/). Chabad-Lubavitch of Tunisia is 'served by Rabbi Binyamin and Massuda Hattab in the capital city of Tunis' (Chabad.org, 10 May 2023, https://www.chabad.org/news/article_cdo/aid/5949938); he directs its yeshiva, Oholei Yosef Yitzchak (Lubavitch.com, Jan 2011)."
     },
     "118439": {
       "personnel": [
-        {"title": "Rabbi", "firstName": "Chaim Tzvi", "lastName": "Groner", "position": "Rabbi", "isDirector": true}
+        {
+          "title": "Rabbi",
+          "firstName": "Chaim Tzvi",
+          "lastName": "Groner",
+          "position": "Rabbi",
+          "isDirector": true
+        }
       ],
       "why": "chabad.org lists Rabbi Chaim Tzvi Groner (Rabbi) and Rabbi Yoni Reyder (Shliach); the owner, Dec 22: \"Bais chabad ohel Deborah is just chaim tzvi groner\"."
     },
     "117779": {
       "personnel": [
-        {"title": "Mrs.", "firstName": "Rivkah", "lastName": "Groner", "position": "Director", "isDirector": true, "head": true},
-        {"title": "Mrs.", "firstName": "Hadassah", "lastName": "Gestetner", "position": "Administrator"},
-        {"title": "Mrs.", "firstName": "Miri", "lastName": "Loebenstein", "position": "Principal"},
-        {"title": "Mrs.", "firstName": "Rivky", "lastName": "Gopin", "position": "Informal Education Director; Teacher: Parsha & Moadim"},
-        {"title": "Mrs.", "firstName": "Miriam", "lastName": "Broh", "position": "Teacher: Chassidic Fundamentals"},
-        {"title": "Mrs.", "firstName": "Zisi", "lastName": "Zirkind", "position": "Teacher: Chavrusah"},
-        {"title": "Rabbi", "firstName": "Ari", "lastName": "Schachter", "position": "Teacher: Practical Halacha"},
-        {"title": "Rabbi", "firstName": "Dan", "lastName": "Goldhirsch", "position": "Teacher: Chumash"},
-        {"title": "Mrs.", "firstName": "Chaya", "lastName": "Barber", "position": "Teacher: Humans 101"},
-        {"title": "Mrs.", "firstName": "Rochel", "lastName": "Tilson", "position": "Teacher: A'gadata & Shaar Habitachon"},
-        {"title": "Mrs.", "firstName": "Chanchkie", "lastName": "Slavin", "position": "Teacher: Nigleh"},
-        {"title": "Rabbi", "firstName": "A.", "lastName": "Glick", "position": "Teacher: Tanya"},
-        {"title": "Rabbi", "firstName": "Z.", "lastName": "Telsner", "position": "Teacher: History of Chassidus"},
-        {"title": "Mrs.", "firstName": "Dina", "lastName": "Kahn", "position": "Teacher: Bayis Yehudi"},
-        {"title": "Mrs.", "firstName": "Ella", "lastName": "Wilhelm", "position": "Teacher: Women in Chazal"},
-        {"title": "Rabbi", "firstName": "Y.", "lastName": "Glasman", "position": "Teacher: Ask the Rabbi"},
-        {"title": "Rabbi", "firstName": "L.", "lastName": "Tenenbaum", "position": "Teacher: Rashi Sichos"},
-        {"title": "Rabbi", "firstName": "M.", "lastName": "Wolf", "position": "Teacher: Spiritual Judaism"},
-        {"title": "Rabbi", "firstName": "Velly", "lastName": "Slavin", "position": "Teacher: Posuk to Practice"}
+        {
+          "title": "Mrs.",
+          "firstName": "Rivkah",
+          "lastName": "Groner",
+          "position": "Director",
+          "isDirector": true,
+          "head": true
+        },
+        {
+          "title": "Mrs.",
+          "firstName": "Hadassah",
+          "lastName": "Gestetner",
+          "position": "Administrator"
+        },
+        {
+          "title": "Mrs.",
+          "firstName": "Miri",
+          "lastName": "Loebenstein",
+          "position": "Principal"
+        },
+        {
+          "title": "Mrs.",
+          "firstName": "Rivky",
+          "lastName": "Gopin",
+          "position": "Informal Education Director; Teacher: Parsha & Moadim"
+        },
+        {
+          "title": "Mrs.",
+          "firstName": "Miriam",
+          "lastName": "Broh",
+          "position": "Teacher: Chassidic Fundamentals"
+        },
+        {
+          "title": "Mrs.",
+          "firstName": "Zisi",
+          "lastName": "Zirkind",
+          "position": "Teacher: Chavrusah"
+        },
+        {
+          "title": "Rabbi",
+          "firstName": "Ari",
+          "lastName": "Schachter",
+          "position": "Teacher: Practical Halacha"
+        },
+        {
+          "title": "Rabbi",
+          "firstName": "Dan",
+          "lastName": "Goldhirsch",
+          "position": "Teacher: Chumash"
+        },
+        {
+          "title": "Mrs.",
+          "firstName": "Chaya",
+          "lastName": "Barber",
+          "position": "Teacher: Humans 101"
+        },
+        {
+          "title": "Mrs.",
+          "firstName": "Rochel",
+          "lastName": "Tilson",
+          "position": "Teacher: A'gadata & Shaar Habitachon"
+        },
+        {
+          "title": "Mrs.",
+          "firstName": "Chanchkie",
+          "lastName": "Slavin",
+          "position": "Teacher: Nigleh"
+        },
+        {
+          "title": "Rabbi",
+          "firstName": "A.",
+          "lastName": "Glick",
+          "position": "Teacher: Tanya"
+        },
+        {
+          "title": "Rabbi",
+          "firstName": "Z.",
+          "lastName": "Telsner",
+          "position": "Teacher: History of Chassidus"
+        },
+        {
+          "title": "Mrs.",
+          "firstName": "Dina",
+          "lastName": "Kahn",
+          "position": "Teacher: Bayis Yehudi"
+        },
+        {
+          "title": "Mrs.",
+          "firstName": "Ella",
+          "lastName": "Wilhelm",
+          "position": "Teacher: Women in Chazal"
+        },
+        {
+          "title": "Rabbi",
+          "firstName": "Y.",
+          "lastName": "Glasman",
+          "position": "Teacher: Ask the Rabbi"
+        },
+        {
+          "title": "Rabbi",
+          "firstName": "L.",
+          "lastName": "Tenenbaum",
+          "position": "Teacher: Rashi Sichos"
+        },
+        {
+          "title": "Rabbi",
+          "firstName": "M.",
+          "lastName": "Wolf",
+          "position": "Teacher: Spiritual Judaism"
+        },
+        {
+          "title": "Rabbi",
+          "firstName": "Velly",
+          "lastName": "Slavin",
+          "position": "Teacher: Posuk to Practice"
+        }
       ],
       "why": "Its own website's team page (ohelchana.edu.au/the-team, Dec 22, 2026) in place of chabad.org's list (Rabbi Levy Tenenbaum as Dean, Rabbis Mordechai Szmerling and Yanki Glasman as teachers): the owner, Dec 22: \"The staff it's completely wrong go on their website and fix it from there\", \"just do only from the website and take away what's off\". In the website's order: its heads (Mrs Rivkah Groner, Director; Mrs Hadassah Gestetner, Administrator; Mrs Miri Loebenstein, Principal; Mrs Rivky Gopin, Informal Education Director), then the faculty (Mrs Groner marked `head`: the card leads with her, the site's Director, not with the first man listed), each with the subject the site gives. Left off: Rabbi Menachem & Mrs. Miri Lipskier, the site's Shlichus Directors, and Rabbi M Lipskier (Maamorim) (owner: \"You don't have to put the lipskiers\"); Rabbi M Guth (Deep Chassidus) (owner: \"guth is not there anymore\"). The site gives only initials for some; first names from its own photo names where it has them (miriam broh, Zisi Z, Ari S, dan goldhirsch, Chaya Barber, Rochel T, Chanchkie Slavin, Dina Kahn, Ella W, Velly Slavin), initials otherwise (A. Glick, Z. Telsner, Y. Glasman, L. Tenenbaum, M. Wolf)."
     },
     "3077645": {
       "personnel": [
-        { "title": "Rabbi", "firstName": "Menachem", "lastName": "Shemtov", "position": "Co-director", "isDirector": true },
-        { "title": "Mrs.", "firstName": "Racheli", "lastName": "Shemtov", "position": "Co-director", "isDirector": false }
+        {
+          "title": "Rabbi",
+          "firstName": "Menachem",
+          "lastName": "Shemtov",
+          "position": "Co-director",
+          "isDirector": true
+        },
+        {
+          "title": "Mrs.",
+          "firstName": "Racheli",
+          "lastName": "Shemtov",
+          "position": "Co-director",
+          "isDirector": false
+        }
       ],
       "why": "chabad.org lists no one at Chabad Georgetown. Its own brochure (American Friends of Lubavitch, on issuu: \"Directors Chabad Georgetown\", Rabbi Menachem and Racheli Shemtov; begun in 2020 in a rented house in Georgetown, then a house of its own; \"a project of American Friends of Lubavitch (Chabad)\"); JTA (Jan 29 2024) calls Rabbi Menachem Shemtov a \"Chabad scion\", Rabbi Levi Shemtov's son. Owner, Dec 20 2026, thought it Rabbi Yudi Steiner's: his was GW's, not Georgetown's (see HANDOFF)."
     },
     "237954": {
       "personnel": [
-        { "title": "Rabbi", "firstName": "Yisroel", "lastName": "Wilhelm" }
+        {
+          "title": "Rabbi",
+          "firstName": "Yisroel",
+          "lastName": "Wilhelm"
+        }
       ],
       "why": "chabad.org lists no one at the Jewish Community of Vladivostok; FJC (fjc-fsu.org, Birobidzhan's first Torah scroll, 2025) and BeLaaz name Rabbi Yisrael Wilhelm of Vladivostok among the FJC (Rabbi Berel Lazar's federation) shluchim there (owner, Dec 4, 2026: \"Is wilhelm in Vladivostok under merkoz? If so please add him and his wife\"). His wife's name wasn't found."
     },
-    "119816": {"rename": {"Mordechai Silberberg": {"firstName": "Rabbi", "lastName": "Spencer"}, "Nechamie Silberberg": {"firstName": "Mrs.", "lastName": "Spencer"}}, "why": "owner (Oct 13): the Silberbergs are to be shown as \"Rabbi Spencer and Mrs. Spencer\", the family's nickname"},
-    "117792": {"rename": {"Mordechai Silberberg": {"firstName": "Rabbi", "lastName": "Spencer"}, "Nechamie Silberberg": {"firstName": "Mrs.", "lastName": "Spencer"}}, "why": "owner (Oct 13): the Silberbergs are to be shown as \"Rabbi Spencer and Mrs. Spencer\", the family's nickname"},
+    "119816": {
+      "rename": {
+        "Mordechai Silberberg": {
+          "firstName": "Rabbi",
+          "lastName": "Spencer"
+        },
+        "Nechamie Silberberg": {
+          "firstName": "Mrs.",
+          "lastName": "Spencer"
+        }
+      },
+      "why": "owner (Oct 13): the Silberbergs are to be shown as \"Rabbi Spencer and Mrs. Spencer\", the family's nickname"
+    },
+    "117792": {
+      "rename": {
+        "Mordechai Silberberg": {
+          "firstName": "Rabbi",
+          "lastName": "Spencer"
+        },
+        "Nechamie Silberberg": {
+          "firstName": "Mrs.",
+          "lastName": "Spencer"
+        }
+      },
+      "why": "owner (Oct 13): the Silberbergs are to be shown as \"Rabbi Spencer and Mrs. Spencer\", the family's nickname"
+    },
     "4080686": {
       "city": "Gournay-sur-Marne",
       "lat": 48.86071,
@@ -4406,14 +5822,27 @@
       "lon": 34.74333,
       "approx": true,
       "why": "chabad.org read its street (13 Sderot Yerushalayim, Kiryat Malachi) as the city of Jerusalem and pinned it there; moved to Sderot Yerushalayim in Kiryat Malachi's Chabad neighborhood (OpenStreetMap/Nominatim)"
+    },
+    "6958605": {
+      "lat": 39.16291,
+      "lon": -84.45788,
+      "why": "Chabad Young Professionals Cincinnati (Rabbi Levik Gourarie) is at 2065 Maple Avenue (owner, Dec 29: \"his Moisid is actually at 2065 Maple Avenue so update from the chabad org listing to that\"); chabad.org's point is downtown. US Census geocoder: 2065 MAPLE AVE, CINCINNATI, OH, 45212"
     }
   },
   "hyd": [
     {
       "center": "118651",
       "people": [
-        { "title": "Rabbi", "firstName": "Gavriel", "lastName": "Holtzberg" },
-        { "title": "Mrs.", "firstName": "Rivka", "lastName": "Holtzberg" }
+        {
+          "title": "Rabbi",
+          "firstName": "Gavriel",
+          "lastName": "Holtzberg"
+        },
+        {
+          "title": "Mrs.",
+          "firstName": "Rivka",
+          "lastName": "Holtzberg"
+        }
       ],
       "memorial": "Murdered al kiddush Hashem in the Mumbai terror attack, November 2008",
       "memorialHe": "נרצחו על קידוש השם בפיגוע במומבאי, תשס״ט",
@@ -4421,8 +5850,16 @@
     },
     {
       "center": "extra-abu-dhabi",
-      "movedFrom": ["4920073"],
-      "people": [{ "title": "Rabbi", "firstName": "Zvi", "lastName": "Kogan" }],
+      "movedFrom": [
+        "4920073"
+      ],
+      "people": [
+        {
+          "title": "Rabbi",
+          "firstName": "Zvi",
+          "lastName": "Kogan"
+        }
+      ],
       "memorial": "Murdered al kiddush Hashem by terrorists in the UAE, November 2024",
       "memorialHe": "נרצח על קידוש השם בידי מחבלים באיחוד האמירויות, תשפ״ה",
       "why": "Shliach in the UAE, abducted in Dubai and murdered, Nov 2024 (chabad.org/6676031); chabad.org lists him at its Chabad of the UAE page (the Dubai dot) as passed away; the owner: HY\"D, not obm; and (Nov 3) \"Move the kogan thing from Dubai to Abu Dhabi\": on the Abu Dhabi dot, and off the Dubai dot's list (movedFrom)"
@@ -4430,8 +5867,16 @@
     {
       "center": "117754",
       "people": [
-        { "title": "Rabbi", "firstName": "Eli", "lastName": "Schlanger" },
-        { "title": "Rabbi", "firstName": "Yaakov", "lastName": "Levitan" }
+        {
+          "title": "Rabbi",
+          "firstName": "Eli",
+          "lastName": "Schlanger"
+        },
+        {
+          "title": "Rabbi",
+          "firstName": "Yaakov",
+          "lastName": "Levitan"
+        }
       ],
       "memorial": "Murdered al kiddush Hashem in the Bondi Beach Chanukah attack, December 2025",
       "memorialHe": "נרצחו על קידוש השם בפיגוע בחנוכה בחוף בונדי, תשפ״ו",
@@ -4439,7 +5884,13 @@
     },
     {
       "center": "119016",
-      "people": [{ "title": "Rabbi", "firstName": "Moshe", "lastName": "Krivitski" }],
+      "people": [
+        {
+          "title": "Rabbi",
+          "firstName": "Moshe",
+          "lastName": "Krivitski"
+        }
+      ],
       "memorial": "Murdered al kiddush Hashem in a terror attack in Be'er Sheva, March 2022",
       "memorialHe": "נרצח על קידוש השם בפיגוע בבאר שבע, תשפ״ב",
       "why": "Shliach in Nachal Beka who ran the Colel Chabad soup kitchen; killed in the 22 Mar 2022 Be'er Sheva attack (chabad.org/5468664; COL: הרב משה קרביצקי הי\"ד)"

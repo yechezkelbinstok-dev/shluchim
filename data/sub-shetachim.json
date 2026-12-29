@@ -1746,7 +1746,7 @@
     {
       "id": "safed",
       "parent": "israel",
-      "name": "Safed",
+      "name": "Tzfas",
       "nameHe": "צפת",
       "head": "Chaim Kaplan",
       "headHe": "חיים קפלן",
@@ -1778,7 +1778,7 @@
     {
       "id": "tiberias",
       "parent": "israel",
-      "name": "Tiberias",
+      "name": "Teveria",
       "nameHe": "טבריה",
       "head": "Arye Leib Kramer",
       "headHe": "אריה לייב קרמר",
@@ -1965,15 +1965,15 @@
           "shape": "cincinnati-mangel"
         }
       ],
-      "source": "Rabbi Yisroel Mangel's own area as a shliach, apart from his whole shetach as head shliach of Southern Ohio (owner, Dec 28, who is in Cincinnati this year: \"blue ash area under mangel like those suburbs only the ones with jews\"; \"What about the Mangel suburbs\"; \"I'm hoping you're only using the ones where they have Jews\"; \"Blue Ash Suburbs doesn't work. Maybe Cincinnati Suburbs makes more sense\"). Chabad Jewish Center, Blue Ash, Rabbi Yisroel and Chana Alta Mangel (chabad.org). Its area (owner, Dec 28: \"it's honestly based on where there's Jews. If there's 0 Jews somewhere, then obviously don't add it\"; \"You can do the same for Mangel\"): the suburbs where the 2019 Greater Cincinnati Jewish Community Study (Brandeis, for the Jewish Federation and Jewish Foundation of Cincinnati; Table 2.6, Jewish households by sub-region, and Table 2.7, the sub-regions' towns) puts Cincinnati's Jews: Amberley/Pleasant Ridge (Amberley Village, Golf Manor, Deer Park, Silverton, Ridgewood in Columbia Township), Blue Ash/Montgomery (with Symmes Township), Evendale/North Central (Evendale, Sharonville, Springdale, Glendale, Forest Park), Kenwood/Indian Hill (Sycamore Township, Indian Hill, Madeira), Mariemont and Terrace Park, Wyoming/Finneytown (Wyoming, Springfield Township, Reading, Mount Healthy), Anderson (Anderson Township, Newtown), Milford, and Loveland but its Warren County part; from CAGIS's town lines (Regional Cities And Townships), the holes between them filled, less the city (Gourarie's and Creeger's). Not the Westside's suburbs (Delhi, Cheviot); its steps taken out (scripts/cincinnati-areas.cjs), not the townships' square lines (owner: \"official town borders or whatever are all squarey\"). Not Mason, which is Rabbi Yosef Kalmanson's (cincinnati-north).",
+      "source": "Rabbi Yisroel Mangel's own area as a shliach, apart from his whole shetach as head shliach of Southern Ohio (owner, Dec 28, who is in Cincinnati this year: \"blue ash area under mangel like those suburbs only the ones with jews\"; \"What about the Mangel suburbs\"; \"I'm hoping you're only using the ones where they have Jews\"; \"Blue Ash Suburbs doesn't work. Maybe Cincinnati Suburbs makes more sense\"). Chabad Jewish Center, Blue Ash, Rabbi Yisroel and Chana Alta Mangel (chabad.org). Its area (owner, Dec 28: \"it's honestly based on where there's Jews. If there's 0 Jews somewhere, then obviously don't add it\"; \"You can do the same for Mangel\"): the suburbs where the 2019 Greater Cincinnati Jewish Community Study (Brandeis, for the Jewish Federation and Jewish Foundation of Cincinnati; Table 2.6, Jewish households by sub-region, and Table 2.7, the sub-regions' towns) puts Cincinnati's Jews: Amberley/Pleasant Ridge (Amberley Village, Golf Manor, Deer Park, Silverton, Ridgewood in Columbia Township), Blue Ash/Montgomery (with Symmes Township), Evendale/North Central (Evendale, Sharonville, Springdale, Glendale, Forest Park), Kenwood/Indian Hill (Sycamore Township, Indian Hill, Madeira), Mariemont and Terrace Park, Wyoming/Finneytown (Wyoming, Springfield Township, Reading, Mount Healthy), Anderson (Anderson Township, Newtown), Milford, and Loveland but its Warren County part; from CAGIS's town lines (Regional Cities And Townships), the holes between them filled, less the city (Gourarie's and Creeger's). Not the Westside's suburbs (Delhi, Cheviot); its steps taken out (scripts/cincinnati-areas.cjs), not the townships' square lines (owner: \"official town borders or whatever are all squarey\"). Not Mason, which is Rabbi Yosef Kalmanson's (cincinnati-north). With Roselawn, the city's neighbourhood by Golf Manor and Amberley (owner, Dec 29: \"add roselawn to mangel also\"), and Mt. Washington and California, the city's loop by Anderson that's left out of Rabbi Gourarie's (Dec 29).",
       "outline": "areas"
     },
     {
       "id": "cincinnati-north",
       "parent": "southern-ohio",
       "local": true,
-      "name": "Northern Suburbs",
-      "nameHe": "הפרברים הצפוניים",
+      "name": "Cincinnati Northern Suburbs",
+      "nameHe": "הפרברים הצפוניים של סינסינטי",
       "head": "Yosef Kalmanson",
       "headHe": "יוסף קלמנסון",
       "capital": "118177",
@@ -1982,15 +1982,15 @@
           "shape": "cincinnati-north"
         }
       ],
-      "source": "Rabbi Yosef and Rochel Kalmanson's Jewish Discovery Center in Mason, \"a Jewish educational and spiritual lighthouse for the thousands of Jewish families in the Northern Suburbs\" (jewish-discovery.com, About Us; chabad.org 118177). He is the son of Rabbi Sholom Ber Kalmanson, whose Chabad of Southern Ohio in Amberley was kicked off Merkos; the son's house is not (owner, Dec 28: \"you mean ... son, not the mushroom, right? So why don't you give him also his territory?\"). Its area, by where the 2019 Greater Cincinnati Jewish Community Study (Brandeis, for the Jewish Federation and Jewish Foundation of Cincinnati; Table 2.6, Jewish households by sub-region, and Table 2.7, the sub-regions' towns) puts Cincinnati's Jews: its Mason (Mason, Deerfield Township with Kings Mills), West Chester/Fairfield (West Chester Township, Fairfield) and Loveland's Warren County part, with Liberty Township between them, which it doesn't name (it's in its Outlying OH); from CAGIS's town lines (Regional Cities And Townships), its steps taken out (scripts/cincinnati-areas.cjs). Mangel's suburbs end at the Hamilton County line.",
+      "source": "Rabbi Yosef and Rochel Kalmanson's Jewish Discovery Center in Mason, \"a Jewish educational and spiritual lighthouse for the thousands of Jewish families in the Northern Suburbs\" (jewish-discovery.com, About Us; chabad.org 118177). He is the son of Rabbi Sholom Ber Kalmanson, whose Chabad of Southern Ohio in Amberley was kicked off Merkos; the son's house is not (owner, Dec 28: \"you mean ... son, not the mushroom, right? So why don't you give him also his territory?\"). Its area, by where the 2019 Greater Cincinnati Jewish Community Study (Brandeis, for the Jewish Federation and Jewish Foundation of Cincinnati; Table 2.6, Jewish households by sub-region, and Table 2.7, the sub-regions' towns) puts Cincinnati's Jews: its Mason (Mason, Deerfield Township with Kings Mills), West Chester/Fairfield (West Chester Township, Fairfield) and Loveland's Warren County part, with Liberty Township between them, which it doesn't name (it's in its Outlying OH); from CAGIS's town lines (Regional Cities And Townships), its steps taken out (scripts/cincinnati-areas.cjs). Mangel's suburbs end at the Hamilton County line. Named \"Cincinnati Northern Suburbs\" (owner, Dec 29: \"just not generic northern suburbs\").",
       "outline": "areas"
     },
     {
       "id": "cincinnati",
       "parent": "southern-ohio",
       "local": true,
-      "name": "Cincinnati",
-      "nameHe": "סינסינטי",
+      "name": "City of Cincinnati",
+      "nameHe": "העיר סינסינטי",
       "head": "Levik Gourarie",
       "headHe": "לוויק גוררי",
       "capital": "6958605",
@@ -1999,7 +1999,7 @@
           "shape": "cincinnati-city"
         }
       ],
-      "source": "A shliach's own area under Rabbi Yisroel Mangel, the head shliach of Southern Ohio (owner, Dec 28, who is in Cincinnati this year: \"Cincinnati the city itself under Gurary\"; \"a shliach generally has a shetach ... an area where he does his stuff\"). Rabbi Levik and Mushky Gourarie, co-directors of Chabad Young Professionals Cincinnati (chabad.org). Its area: the City of Cincinnati (CAGIS, Cincinnati City Boundary), less the neighbourhoods by UC, which are Rabbi Yitzchak Creeger's (cincinnati-uc), with the towns inside its line filled in, Norwood, St. Bernard and Elmwood Place (owner, Dec 28: \"fill in the obvious holes in the city of Cincinnati\"); not Amberley Village or Golf Manor. Rabbi Mangel's own area round Blue Ash is not drawn: his name is on the whole shetach (owner: \"you could theoretically leave him out since he's also overarching\"); its steps taken out, with the other Cincinnati areas (owner, Dec 28: \"you didn't fix the city lines ... I don't like the weird steps\"; scripts/cincinnati-areas.cjs).",
+      "source": "A shliach's own area under Rabbi Yisroel Mangel, the head shliach of Southern Ohio (owner, Dec 28, who is in Cincinnati this year: \"Cincinnati the city itself under Gurary\"; \"a shliach generally has a shetach ... an area where he does his stuff\"). Rabbi Levik and Mushky Gourarie, co-directors of Chabad Young Professionals Cincinnati (chabad.org). Its area: the City of Cincinnati (CAGIS, Cincinnati City Boundary), less the neighbourhoods by UC, which are Rabbi Yitzchak Creeger's (cincinnati-uc), with the towns inside its line filled in, Norwood, St. Bernard and Elmwood Place (owner, Dec 28: \"fill in the obvious holes in the city of Cincinnati\"); not Amberley Village or Golf Manor. Rabbi Mangel's own area round Blue Ash is not drawn: his name is on the whole shetach (owner: \"you could theoretically leave him out since he's also overarching\"); its steps taken out, with the other Cincinnati areas (owner, Dec 28: \"you didn't fix the city lines ... I don't like the weird steps\"; scripts/cincinnati-areas.cjs). Named \"City of Cincinnati\" (owner, Dec 29). Its odd ends left out (owner, Dec 29: \"take out these weird shmekels\"): the strip along the river to the west, Riverside and Sayler Park, and the Mt. Washington and California loop to the east, which goes to Rabbi Mangel's with Anderson; and the little notches the city all but closes round are its own (owner: \"use your seichel ... little areas like these should be obviously part of the city\"). Roselawn is Rabbi Mangel's (owner, Dec 29: \"add roselawn to mangel\"). Its house is at 2065 Maple Avenue (owner, Dec 29), not where chabad.org puts it.",
       "outline": "areas"
     },
     {
