@@ -3,7 +3,7 @@ import re
 NOT_TYPES = {
  'Publishing House':'Publisher', 'Publications':'Publisher', 'Judaica/Gift Shop':'Store',
  'Cheder':'Community school (cheder)', 'Yeshivah Ketanah/Mesivtah':'Community school (mesivta)',
- 'Yeshivah Gedolah':'Yeshiva', 'Kollel':'Kollel', "Teachers' Seminary":'Seminary', 'Semichah Program':'Yeshiva',
+ 'Yeshivah Gedolah':'Yeshiva', 'Mesivta':'Community school (mesivta)', 'Beis Medrash':'Yeshiva', 'Kollel':'Kollel', "Teachers' Seminary":'Seminary', 'Semichah Program':'Yeshiva',
  'Yeshiva Camp':'Yeshiva', "N'Shei Chabad":'Community organisation', 'Free Loan Fund':'Community organisation',
  'Rabbinic Council':'Community organisation',
 }

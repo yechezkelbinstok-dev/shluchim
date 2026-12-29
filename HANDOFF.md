@@ -111,13 +111,15 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
 
 ## ▶ Dec 29: fathers on the cards; "No shluchim"; Merkaz Dovrei Ivrit; Chani Hertzel (LIVE)
 
-- **Yeshivos chabad.org files as "High School - Boys" (fixes in data/extra-centers.json).** Owner, Dec 29: "High school
-  boys is yeshiva migdal haemek????? It's a fucking MESIVTA!!!!" Now "Yeshivah Ketanah/Mesivtah" (chabad.org's own
-  type; Hebrew ישיבה קטנה): Tomchei Tmimim Migdal HaEmek (119338; Chabadpedia calls it a yeshiva gedola, shiurim א–ג,
-  told to the owner), "Yeshiva Ketana" Bnei Brak (118766) and "Mesivta Chabad Lubavitch Moscow" (2916833), by their
-  names. Beit Levi Yitzchak, Tzfas (119335): "Yeshivah Gedolah" (Chabadpedia). Left as chabad.org has them: Torat Emet,
-  Jerusalem (119341; Chabadpedia has a ketana and a gedola), Or Menachem Yeshivah High School, Ashkelon (607995), and
-  the real high schools. Patched into centers.geojson, growth-world.json and research.json too (no rebuild).
+- **Yeshiva types: "Mesivta" and "Beis Medrash", no slash.** Owner, Dec 29: "High school boys is yeshiva migdal
+  haemek????? It's a fucking MESIVTA!!!!", then "I meant to say migdal is a Zal" and "And no slash / There's mesivta
+  and beis medrash". chabad.org's "Yeshivah Ketanah/Mesivtah" is now "Mesivta" and "Yeshivah Gedolah" "Beis Medrash"
+  everywhere (build-data.mjs `TYPE_NAMES`; the web data patched, 51 centers; the Hebrew stays ישיבה קטנה / ישיבה
+  גדולה). Fixes in data/extra-centers.json for yeshivos chabad.org files as "High School - Boys": Tomchei Tmimim
+  Migdal HaEmek (119338) and Beit Levi Yitzchak, Tzfas (119335): Beis Medrash (Chabadpedia: ישיבה גדולה); "Yeshiva
+  Ketana" Bnei Brak (118766) and "Mesivta Chabad Lubavitch Moscow" (2916833): Mesivta, by their names. Left as
+  chabad.org has them: Torat Emet, Jerusalem (119341; Chabadpedia has a ketana and a gedola), Or Menachem Yeshivah High
+  School, Ashkelon (607995), and the real high schools.
 - **Seven more Israeli cities with their head shliach (25 in all).** Owner, Dec 29: "is holon under gurary ? Look it up
   And are there other Israeli cities you didn't properly put the heads of". Holon (Dovid Gurary), Nes Ziona (Sagee
   Har-Shefer), Sderot (Moshe Zeev Pizam), Nof HaGalil (Shimshon Halperin), Ofakim (Yisroel Hershkovitz), Beit She'an
