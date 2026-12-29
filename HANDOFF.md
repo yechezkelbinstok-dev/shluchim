@@ -111,6 +111,20 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
 
 ## ▶ Dec 29: fathers on the cards; "No shluchim"; Merkaz Dovrei Ivrit; Chani Hertzel (LIVE)
 
+- **Seven more Israeli cities with their head shliach (25 in all).** Owner, Dec 29: "is holon under gurary ? Look it up
+  And are there other Israeli cities you didn't properly put the heads of". Holon (Dovid Gurary), Nes Ziona (Sagee
+  Har-Shefer), Sderot (Moshe Zeev Pizam), Nof HaGalil (Shimshon Halperin), Ofakim (Yisroel Hershkovitz), Beit She'an
+  (Sholom Ber Shmulevitz, after his father in 5774; chabad.org still lists the father) and Ramla (Avraham Madwill): each
+  Chabadpedia's "שליח ראשי" with chabad.org listing him in the city (Beit She'an: his father), on OSM municipal lines
+  (`data/shapes/il-<id>.geojson`, Nominatim, which answers 629 if asked more than about once in 6 s). Found by a sweep
+  of every Chabadpedia article for "שליח ראשי"/"השליח הראשי" next to a city on the map. Left out: Giv'at Ada
+  (Menachem Mendel Levitin; its council's lines take in Binyamina, which has its own house), and one-house places
+  (Nesher: Moshe Meir Kurant; Beit Aryeh-Ofarim: Nachum Strasberg; Tzur Yitzchak: Shmuel Glitzenstein; Gedera). Still
+  no head named for Jerusalem, Haifa, Kiryat Malachi, Lod, Rechovot, Ashkelon, Bnei Brak, Kiryat Gat (Chabadpedia: the
+  central house "בראשות השליח הרב שלמה בוטבול"; chabad.org: Moshe Havlin, Chairman), Ashdod, Ramat Gan or Hadera.
+  Misplaced on chabad.org (left as they are): Chabad of Kiryat Ben Gurion, Holon (118066), 8 km east of the city; the
+  Neve Tzedek crèche (4544562, "Tel Aviv") inside Holon. Build: `node scripts/build-sub.mjs && node scripts/sub-inner.mjs`
+  (the L.A. file into .cache by curl first, as before).
 - **Names stuck off after zooming back in (fixed).** Owner, Dec 29, a photo of the States with no head shliach's
   name: "often when I zoom back in this fucking happens". The fast zoom-out hide (commit 47fd7ea5) only brought the names
   back on a names tile loading or the whole map going idle; zoomed back in, their tiles were in memory (no load) while
@@ -268,7 +282,7 @@ each file). Each entry's `source` quotes what was read.
   COLlive), Modi'in (Boruch Slonim), Rosh HaAyin (Binyamin Akiva), Netivot (Yashar Edrei), Nahariya (Boruch Wilhelm),
   Beit Shemesh (Eliezer Weiner), Kfar Yona (Nechemya Schmerling), Kiryat Tivon (Menashe Althaus), Ra'anana (Eliyahu
   Shadmi).
-- **Not drawn yet**: Holon (Chabadpedia: Dovid Gurary; the city's chief rabbi is Rabbi Yochanan Gurary, and chabad.org
+- **Not drawn yet** (Dec 29: Holon, Nof HaGalil, Ramla and Nes Ziona drawn now, see the Dec 29 section): Holon (Chabadpedia: Dovid Gurary; the city's chief rabbi is Rabbi Yochanan Gurary, and chabad.org
   has Yerachmiel Gorelik directing Chabad of Holon), Nof HaGalil (Chabadpedia: Shimshon Halperin; Anash: Rabbi Dovid
   Nachshon "Chairman of Chabad Institutions in Nof HaGalil"), Gedera (Binyomin Karniel; one house in the data), Ramla and
   Nes Ziona (Chabadpedia only), and no head found for Jerusalem, Haifa, Ashdod, Kiryat Malachi, Kiryat Gat, Rehovot,
