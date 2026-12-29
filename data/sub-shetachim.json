@@ -1952,6 +1952,118 @@
       "outline": "areas"
     },
     {
+      "id": "holon",
+      "parent": "israel",
+      "name": "Holon",
+      "nameHe": "חולון",
+      "head": "Dovid Gurary",
+      "headHe": "דוד גוראריה",
+      "capital": "118065",
+      "membersIn": [
+        {
+          "shape": "il-holon"
+        }
+      ],
+      "source": "Chabadpedia (חולון): \"|שליח ראשי = הרב [[דוד גוראריה]]\", \"בהמשך מונה הרב דוד גוראריה לשליח ראשי בעיר, וכן מנהל מוסדות חב\"ד בעיר\", and in its list of the city's shluchim \"השליח הראשי הרב דוד גורארי\", \"מנהל בית חב\"ד המרכזי הרב ירחמיאל גורליק\"; Chabadpedia (גוראריה (פירושונים)): \"דוד גוראריה השליח הראשי לעיר חולון ומנכ\"ל מוסדות חב\"ד בעיר\"; his father, Rabbi Yochanan Gurary, is the city's chief rabbi. chabad.org lists him in Holon, at the Chief Rabbinate of Holon (438190), and Rabbi Yerachmiel Gorelik as director of Chabad of Holon, the central house (the capital here). Owner, Dec 29: \"is holon under gurary ? Look it up\". Its area: the city's municipal lines (OpenStreetMap, data/shapes/il-holon.geojson): a city's network is the whole city (owner, Dec 27: \"Do the Israeli cities next\").",
+      "outline": "areas"
+    },
+    {
+      "id": "nes-ziona",
+      "parent": "israel",
+      "name": "Nes Ziona",
+      "nameHe": "נס ציונה",
+      "head": "Sagee Har-Shefer",
+      "headHe": "שגיא הר שפר",
+      "capital": "118123",
+      "membersIn": [
+        {
+          "shape": "il-nes-ziona"
+        }
+      ],
+      "source": "Chabadpedia (נס ציונה): \"רב קהילת חב\"ד נס ציונה והשליח הראשי הוא הרב שגיא הר שפר. מנהל המוסדות והפעילות הינו הרב מנחם פלדמן\"; JDN (jdn.co.il/?p=1745567) names him the rabbi of the Chabad community in Nes Ziona; chabad.org lists him as director of Chabad of Nes Ziyona. Its area: the city's municipal lines (OpenStreetMap, data/shapes/il-nes-ziona.geojson): a city's network is the whole city (owner, Dec 27: \"Do the Israeli cities next\").",
+      "outline": "areas"
+    },
+    {
+      "id": "sderot",
+      "parent": "israel",
+      "name": "Sderot",
+      "nameHe": "שדרות",
+      "head": "Moshe Zeev Pizam",
+      "headHe": "משה זאב פיזם",
+      "capital": "118167",
+      "membersIn": [
+        {
+          "shape": "il-sderot"
+        }
+      ],
+      "source": "Chabadpedia (שדרות): \"הרב משה זאב פיזם - שליח ראשי\", the first Chabad settler in the city, who brought his brothers Rabbi Chananel Yehoshua and Rabbi Asher Pizem; Behadrei Haredim (bhol.co.il), on a gathering in memory of his father Rabbi Yigal Pizem (seen in a search summary only): the shliach and rabbi of the Chabad community in Sderot; chabad.org lists him as director of Chabad of Sderot. Its area: the city's municipal lines (OpenStreetMap, data/shapes/il-sderot.geojson): a city's network is the whole city (owner, Dec 27: \"Do the Israeli cities next\").",
+      "outline": "areas"
+    },
+    {
+      "id": "nof-hagalil",
+      "parent": "israel",
+      "name": "Nof HaGalil",
+      "nameHe": "נוף הגליל",
+      "head": "Shimshon Halperin",
+      "headHe": "שמשון הלפרין",
+      "capital": "118124",
+      "membersIn": [
+        {
+          "shape": "il-nof-hagalil"
+        }
+      ],
+      "source": "Chabadpedia (נוף הגליל): \"שלוחים מרכזיים= הרב שמשון הלפרין מנהל בית חב\"ד ושליח ראשי\"; the city's rabbi is Rabbi Menachem Mendel Nachshon and the director of the institutions Rabbi Dovid Nachshon (\"מנכ\"ל המוסדות\"; Anash: \"Chairman of Chabad Institutions in Nof HaGalil\"); chabad.org lists Rabbi Halperin as director of Chabad of Natsrat Illit (the city's old name). Its area: the city's municipal lines (OpenStreetMap, data/shapes/il-nof-hagalil.geojson): a city's network is the whole city (owner, Dec 27: \"Do the Israeli cities next\").",
+      "outline": "areas"
+    },
+    {
+      "id": "ofakim",
+      "parent": "israel",
+      "name": "Ofakim",
+      "nameHe": "אופקים",
+      "head": "Yisroel Hershkovitz",
+      "headHe": "ישראל הרשקוביץ",
+      "capital": "118018",
+      "membersIn": [
+        {
+          "shape": "il-ofakim"
+        }
+      ],
+      "source": "Chabadpedia (בית משיח (שבועון)), in a list of its writers: \"הרב ישראל הרשקוביץ - שליח ראשי באופקים\"; Chabadpedia (אופקים): \"רב הקהילה=הרב ישראל הרשקוביץ\"; chabad.org lists him as director of Chabad of Ofakim. (Two of the city's houses, Choreshet Noach and Ofakim Park, are placed by chabad.org just outside its lines.) Its area: the city's municipal lines (OpenStreetMap, data/shapes/il-ofakim.geojson): a city's network is the whole city (owner, Dec 27: \"Do the Israeli cities next\").",
+      "outline": "areas"
+    },
+    {
+      "id": "beit-shean",
+      "parent": "israel",
+      "name": "Beit She'an",
+      "nameHe": "בית שאן",
+      "head": "Sholom Ber Shmulevitz",
+      "headHe": "שלום בער שמולביץ",
+      "capital": "118038",
+      "membersIn": [
+        {
+          "shape": "il-beit-shean"
+        }
+      ],
+      "source": "Chabadpedia (בית שאן): \"בשנת תשע\"ד נפטר השליח הרב יעקב שמולביץ ממחלה ממארת, ואת מקומו ירש בנו הרב שלום בער שמולביץ\"; Chabadpedia (שלום בער שמולביץ): after his father passed away in 5774 \"נקרא למלא את מקומו ולשמש כשליח ראשי בבית שאן\"; Behadrei Haredim (bhol.co.il/news/749032) on his father's passing. chabad.org still lists his father, Rabbi Yaakov Schemulevitz, as director of Chabad of Bet She'an. Its area: the city's municipal lines (OpenStreetMap, data/shapes/il-beit-shean.geojson): a city's network is the whole city (owner, Dec 27: \"Do the Israeli cities next\").",
+      "outline": "areas"
+    },
+    {
+      "id": "ramla",
+      "parent": "israel",
+      "name": "Ramla",
+      "nameHe": "רמלה",
+      "head": "Avraham Madwill",
+      "headHe": "אברהם מדוויל",
+      "capital": "722243",
+      "membersIn": [
+        {
+          "shape": "il-ramla"
+        }
+      ],
+      "source": "Chabadpedia (רמלה): \"השליח הראשי ומנהל בית חב\"ד רמלה הרב אברהם מדוויל\" (he ran the Chabad list in the 5784 elections), and the same in Chabadpedia (הבחירות לרשויות המקומיות בישראל): \"השליח הראשי לרמלה הרב אברהם מדוויל\"; chabad.org lists him as co-director of Chabad of Afekah, Ramla. Its area: the city's municipal lines (OpenStreetMap, data/shapes/il-ramla.geojson): a city's network is the whole city (owner, Dec 27: \"Do the Israeli cities next\").",
+      "outline": "areas"
+    },
+    {
       "id": "cincinnati-mangel",
       "parent": "southern-ohio",
       "local": true,
