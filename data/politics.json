@@ -72,10 +72,6 @@
   "violence": {
    "en": "Scuffles and worse",
    "he": "אלימות"
-  },
-  "history": {
-   "en": "Before the Rebbe's time",
-   "he": "לפני דורנו"
   }
  },
  "threads": [
@@ -3308,133 +3304,6 @@
    "open": "How it ended.",
    "about": "After Gavriel and Rivky Holtzberg were killed in Nariman House, Merkos wanted to make it a museum and run the Chabad house somewhere else. Their families wanted it to be the Chabad house again, since Gavriel had raised the money to buy it. In 5771 it was in court in Mumbai.",
    "about_he": "אחרי שגבריאל ורבקה הולצברג נרצחו בבית נרימן, המרכז רצה לעשות ממנו מוזיאון ולהפעיל את בית חב״ד במקום אחר. המשפחות שלהם רצו שיחזור להיות בית חב״ד, כי גבריאל אסף את הכסף לקנות אותו. בתשע״א זה היה בבית משפט במומבאי."
-  },
-  {
-   "id": "strashelye",
-   "title": "Reb Aharon of Strashelye and the Mitteler Rebbe",
-   "title_he": "ר׳ אהרן מסטרשלה ואדמו״ר האמצעי",
-   "kinds": [
-    "history",
-    "succession",
-    "faction"
-   ],
-   "where": [
-    {
-     "place": "Strashelye",
-     "country": "BY",
-     "lat": null,
-     "lon": null
-    }
-   ],
-   "start": "1812",
-   "end": "1828",
-   "sides": [
-    {
-     "who": [
-      "Rabbi Aharon HaLevi Horowitz of Strashelye"
-     ],
-     "role": "Led Chassidim of his own in Strashelye",
-     "with": []
-    },
-    {
-     "who": [
-      "The Mitteler Rebbe"
-     ],
-     "role": "",
-     "with": [
-      "the Maharil, who had clashed with Reb Aharon"
-     ]
-    }
-   ],
-   "story": [],
-   "src": {
-    "cp-strash": {
-     "title": "אהרן מסטרשלה",
-     "by": "Chabadpedia (copy of Dec 24, 2026)",
-     "date": "",
-     "url": ""
-    }
-   },
-   "confidence": "low",
-   "open": "Chabadpedia only.",
-   "about": "Reb Aharon of Strashelye was one of the Alter Rebbe's greatest chassidim. In the Alter Rebbe's last years he fought with the Alter Rebbe's brother, the Maharil, over adding explanations of his own when he said over the Alter Rebbe's Torah, and the Alter Rebbe sent him away from Liadi for about three years. After the Alter Rebbe's histalkus he didn't accept the Mitteler Rebbe and led chassidim of his own in Strashelye.",
-   "about_he": "ר׳ אהרן מסטרשלה היה מגדולי החסידים של אדמו״ר הזקן. בשנים האחרונות של אדמו״ר הזקן רב עם אחיו של אדמו״ר הזקן, המהרי״ל, על שהוסיף ביאורים משלו כשחזר תורה של אדמו״ר הזקן, ואדמו״ר הזקן הרחיק אותו מליאדי לכשלוש שנים. אחרי הסתלקות אדמו״ר הזקן לא קיבל את אדמו״ר האמצעי והנהיג חסידים משלו בסטרשלה."
-  },
-  {
-   "id": "kopust",
-   "title": "Kopust and Lubavitch",
-   "title_he": "קאפוסט וליובאוויטש",
-   "kinds": [
-    "history",
-    "succession",
-    "family",
-    "money"
-   ],
-   "where": [
-    {
-     "place": "Kopys",
-     "country": "BY",
-     "lat": 54.32,
-     "lon": 30.29
-    },
-    {
-     "place": "Lubavitch",
-     "country": "RU",
-     "lat": 54.85,
-     "lon": 31.13
-    }
-   ],
-   "start": "1866",
-   "end": "1923",
-   "sides": [
-    {
-     "who": [
-      "Rabbi Yehuda Leib (the Maharil)",
-      "the Magen Avos",
-      "the Rebbes of Rechitsa and Bobruisk"
-     ],
-     "role": "Kopust",
-     "with": []
-    },
-    {
-     "who": [
-      "The Maharash",
-      "Lubavitch"
-     ],
-     "role": "",
-     "with": [
-      "a beis din that ruled the Maharash should take his father's place"
-     ]
-    }
-   ],
-   "story": [
-    {
-     "when": "1866",
-     "what": "The Maharil settled in Kopust. He wrote: \"I was forced to lead\".",
-     "src": [
-      "cp-kopust"
-     ]
-    },
-    {
-     "when": "1923",
-     "what": "After the Bobruisk Rebbe passed away, most of Kopust joined the Frierdiker Rebbe.",
-     "src": [
-      "cp-kopust"
-     ]
-    }
-   ],
-   "src": {
-    "cp-kopust": {
-     "title": "חסידות חב\"ד - קאפוסט",
-     "by": "Chabadpedia (copy of Dec 24, 2026)",
-     "date": "",
-     "url": ""
-    }
-   },
-   "confidence": "low",
-   "open": "Chabadpedia only.",
-   "about": "When the Tzemach Tzedek passed away, he didn't put any one son over the others and asked them all to stay in Lubavitch. Two months later his son the Maharil moved to Kopust and became Rebbe there, while the Rebbe Maharash was Rebbe in Lubavitch. Kopust and Lubavitch fought for years, mostly over the Kollel Chabad money. When the last Kopuster Rebbe passed away, most of Kopust came to the Frierdiker Rebbe.",
-   "about_he": "כשהצמח צדק נסתלק, הוא לא שם אף בן מעל האחרים וביקש שכולם יישארו בליובאוויטש. כעבור חודשיים עבר בנו המהרי״ל לקאפוסט ונהיה שם אדמו״ר, והמהר״ש היה אדמו״ר בליובאוויטש. קאפוסט וליובאוויטש רבו שנים, בעיקר על הכסף של כולל חב״ד. כשהאדמו״ר האחרון של קאפוסט נסתלק, רוב חסידי קאפוסט באו לאדמו״ר הריי״צ."
   },
   {
    "id": "buffalo-gurary-greenberg",
@@ -7431,9 +7300,6 @@
   "Vadim Rabinovich": "ואדים רבינוביץ׳",
   "Rabbi Zalman Chanin": "הרב זלמן חנין",
   "Merkos": "המרכז לעניני חינוך",
-  "Lubavitch": "ליובאוויטש",
-  "The Maharash": "אדמו״ר המהר״ש",
-  "The Mitteler Rebbe": "אדמו״ר האמצעי",
   "The Rebbe": "הרבי",
   "Agudas Chassidei Chabad": "אגודת חסידי חב״ד",
   "Barry (Sholom Dovber) Gurary": "בארי (שלום דובער) גורארי׳",
@@ -7441,7 +7307,6 @@
   "The Crown Heights Beis Din": "בית הדין של קראון הייטס",
   "Rabbi Yehuda Leib (the Maharil)": "הרב יהודה לייב (המהרי״ל)",
   "the Magen Avos": "בעל מגן אבות",
-  "Rabbi Aharon HaLevi Horowitz of Strashelye": "הרב אהרן הלוי הורוויץ מסטרשלה",
   "The Holtzberg and Rosenberg families": "משפחות הולצברג ורוזנברג",
   "Merkos and Kehot": "המרכז לעניני חינוך וקה״ת",
   "The Panasim": "הפנסאים",

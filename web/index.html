@@ -5879,6 +5879,73 @@ const nameCity = (name, city) => `${esc(name)}${city && !flatName(name).includes
       taps = [...taps.filter((t) => e.timeStamp - t < 4000), e.timeStamp];
       if (taps.length === 6) { taps = []; location.href = '../chazan/'; }
     }); }
+  // Seven quick taps on the number of dots open a list of every page on the site (owner, Dec 29: "if I spam click by under
+  // dots, the number of dots ... it will open up a directory of everything on the website. Like the video page and, you
+  // know, the Chazan clock page, just everything"). Nothing shows it's there.
+  { const PAGES = [
+      ['The map', 'המפה', './', 'Every shetach, head shliach and Chabad house', 'כל השטחים, השלוחים הראשיים ובתי חב״ד'],
+      ["Chabad's growth: the US", 'הצמיחה של חב״ד: ארה״ב', 'growth.html?scope=us', 'Each state from its first shliach, year by year', 'כל מדינה מהשליח הראשון שלה, שנה אחרי שנה'],
+      ["Chabad's growth: the world", 'הצמיחה של חב״ד: העולם', 'growth.html?scope=world', 'Each country from its first shliach, year by year', 'כל ארץ מהשליח הראשון שלה, שנה אחרי שנה'],
+      ['Shetachim by year', 'השטחים לפי שנים', 'history.html', 'Who was head shliach where, and when', 'מי היה שליח ראשי איפה, ומתי'],
+      ['Politics', 'פוליטיקה', 'politics.html', 'The fights, one by one', 'המריבות, אחת אחת'],
+      ["The Tanya's printings", 'הדפסות התניא', 'tanya.html', 'Everywhere the Tanya was printed', 'כל המקומות שהודפס בהם התניא'],
+      ['Videos', 'סרטונים', '../video/', '', ''],
+      ['Chazan clock', 'שעון החזן', '../chazan/', 'Timers for weekday Shacharis', 'זמנים לכל חלק בשחרית של חול'],
+      ['Founding years', 'שנות היסוד', 'research.html', 'How each house’s year was found', 'איך נמצאה השנה של כל בית'],
+      ['Downloads', 'הורדות', 'download.html', 'The maps as SVG and PNG', 'המפות כ־SVG ו־PNG'],
+      ['The old map', 'המפה הישנה', 'old.html', 'The first map of the shetachim', 'המפה הראשונה של השטחים'],
+    ];
+    const DRAFTS = [
+      ['Card previews', 'טיוטות הכרטיסים', [['1', '../work/card-preview/proto/'], ['2', '../work/card-preview/proto2/'], ['3', '../work/card-preview/proto3/'], ['5', '../work/card-preview/proto5/'], ['6', '../work/card-preview/proto6/'], ['7', '../work/card-preview/proto7/']]],
+      ['Video drafts', 'טיוטות הסרטון', [['Film', '../work/video/film/film.html'], ['Journey', '../work/video/design/journey/journey.html'], ['1812', '../work/video/design/flight1812/flight.html'], ['Arrest, 1798', '../work/video/samples/arrest_1798/scene.html'], ['Opening', '../work/video/samples/opening/story.html'], ['Design 2', '../work/video/design/design2.html'], ['Design 5', '../work/video/design/design5.html'], ['Design 6', '../work/video/design/design6.html'], ['Design 7', '../work/video/design/design7.html']]],
+    ];
+    const css = document.createElement('style');
+    css.textContent = `#site-dir { position: fixed; inset: 0; z-index: 5000; display: grid; place-items: center; padding: 16px; background: rgba(15, 25, 30, .42); }
+#site-dir .box:focus { outline: none; }
+#site-dir .box { width: min(400px, 100%); max-height: min(640px, calc(100vh - 32px)); overflow: auto; background: var(--panel); color: var(--ink); border: 1px solid var(--panel-line); border-radius: 14px; box-shadow: var(--shadow); padding: 14px 16px 16px; font-family: var(--font-ui); }
+#site-dir .top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+#site-dir h2 { margin: 0; font: 700 18px/1.2 var(--font-map); }
+#site-dir .x { width: 32px; height: 32px; border: 0; border-radius: 50%; background: none; color: var(--muted); font-size: 22px; line-height: 1; cursor: pointer; }
+#site-dir .x:hover { background: var(--accent-soft); color: var(--ink); }
+#site-dir a.pg { display: block; padding: 9px 10px; margin: 0 -10px; border-radius: 9px; color: inherit; text-decoration: none; }
+#site-dir a.pg:hover { background: var(--accent-soft); }
+#site-dir a.pg b { display: block; font-size: 15px; color: var(--accent); }
+#site-dir a.pg span { display: block; font-size: 13px; color: var(--muted); margin-top: 1px; }
+#site-dir h3 { margin: 14px 0 4px; font: 600 11px var(--font-map); letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+#site-dir .drafts p { margin: 4px 0; font-size: 13px; line-height: 1.7; }
+#site-dir .drafts p b { font-weight: 600; margin-inline-end: 6px; }
+#site-dir .drafts a { color: var(--accent); margin-inline-end: 10px; white-space: nowrap; }`;
+    document.head.appendChild(css);
+    const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+    const close = () => { const d = document.getElementById('site-dir'); if (d) d.remove(); document.removeEventListener('keydown', onKey); };
+    const onKey = (e) => { if (e.key === 'Escape') close(); };
+    function openDir() {
+      if (document.getElementById('site-dir')) return;
+      const he = document.documentElement.lang === 'he', L = he ? '?lang=he' : '';
+      const href = (u) => (L && !u.startsWith('../work/') ? (u.includes('?') ? `${u}&lang=he` : `${u}${L}`) : u);
+      const d = document.createElement('div');
+      d.id = 'site-dir'; d.dir = he ? 'rtl' : 'ltr';
+      d.innerHTML = `<div class="box" tabindex="-1" role="dialog" aria-modal="true" aria-label="${he ? 'כל מה שיש באתר' : 'Everything on the site'}">
+        <div class="top"><h2>${he ? 'כל מה שיש באתר' : 'Everything on the site'}</h2><button class="x" type="button" aria-label="${he ? 'סגירה' : 'Close'}">×</button></div>
+        ${PAGES.map(([en, h, u, de, dh]) => `<a class="pg" href="${esc(href(u))}"><b>${esc(he ? h : en)}</b>${(he ? dh : de) ? `<span>${esc(he ? dh : de)}</span>` : ''}</a>`).join('')}
+        <h3>${he ? 'טיוטות' : 'Drafts'}</h3><div class="drafts">${DRAFTS.map(([en, h, ls]) => `<p><b>${esc(he ? h : en)}</b>${ls.map(([n, u]) => `<a href="${esc(u)}">${esc(n)}</a>`).join(' ')}</p>`).join('')}</div>
+      </div>`;
+      d.addEventListener('click', (e) => { if (e.target === d || e.target.closest('.x')) close(); });
+      document.body.appendChild(d);
+      document.addEventListener('keydown', onKey);
+      d.querySelector('.box').focus({ preventScroll: true });
+    }
+    const dots = document.getElementById('st-dots'), cell = dots && dots.parentElement;
+    if (cell) {
+      cell.style.cssText += ';-webkit-user-select:none;user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent';
+      let taps = [];
+      cell.addEventListener('click', (e) => {
+        taps = [...taps.filter((t) => e.timeStamp - t < 4000), e.timeStamp];
+        if (taps.length === 7) { taps = []; openDir(); }
+      });
+    }
+    window.__openDir = openDir; // (tests)
+  }
 </script>
 </body>
 </html>
