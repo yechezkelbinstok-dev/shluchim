@@ -799,3 +799,8 @@ Counted on the last picture of Part 3 (dots / how many lie on top of each other)
      - 313 done Dec 29, 00:45 UTC (Part1_piece1_v4.mp4): regions in the thin weight, 18 px (before 21), pale grey (before brown and nearly solid). Nemirov now also in the opening, since the smaller PODOLYE leaves room. Nothing else changed.
      - Sources for the spelling, as quoted in Chabadpedia: the Frierdiker Rebbe, letter of 8 Tammuz 5699: "ברוסיא הלבנה", "לחבל וואהלין"; the same spelling in what they wrote about Reb Bentzion Shemtov. For Podolye, Ukraine and Little Russia no writing of a Rebbe found yet. The English letters "Volin" are ours (the owner wrote "volin" in 311, "Volyn" in 267); asked which they want.
 
+314. (Dec 29, on Part1_piece1_v4.mp4.) "Do you think it's a little too much, not enough now? And also, why is White Restaurant 2 lines? That makes it seem like it's some small, tiny little region rather than bigger and spreading over Lyazna and Lubavitch. Also, in terms of like size, also another problem, right? Or am I wrong?" ("White Restaurant" is the dictation's White Russia.)
+     - Meaning: (a) are the regions too faint now; (b) White Russia on one line, spread wide, so that it reads as the big land that Liozna and Lubavitch lie in; (c) the sizes of the regions' names are wrong. They stopped the work right after; not begun until they say so.
+315. (Same minute.) "So why would you take my spelling, idiot? Use what you translate from the letter."
+     - Meaning: spellings come from the Rebbeim's writing, letter by letter, never from the owner's own typing or dictation. וואהלין = Vohlin.
+     - 315 done in film.py (VOHLIN; it fits, no town had to move; seen in stills of frames 30 and 2280). Not in a video yet.
