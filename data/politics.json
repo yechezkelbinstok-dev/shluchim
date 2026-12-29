@@ -6,8 +6,8 @@
    "he": "שליח ראשי ושליח תחתיו"
   },
   "ouster": {
-   "en": "Kicked off shlichus, fired or disowned",
-   "he": "הוצאה מהשליחות ופיטורין"
+   "en": "Kicked off shlichus or out of a mosad",
+   "he": "הוצאה מהשליחות או ממוסד"
   },
   "turf": {
    "en": "Who works where",
@@ -18,7 +18,7 @@
    "he": "הפכו לפטרייה"
   },
   "title": {
-   "en": "Rival claims to a title",
+   "en": "Fights over a title",
    "he": "מאבק על תואר"
   },
   "property": {
@@ -515,7 +515,7 @@
    "story": [
     {
      "when": "2014",
-     "what": "Deren gave Stamford to Shemtov, who paid the Chabad center's mortgage instead of rent.",
+     "what": "Deren gave Stamford to Shemtov, who paid the Chabad house's mortgage instead of rent.",
      "src": [
       "ctsum"
      ]
@@ -529,7 +529,7 @@
     },
     {
      "when": "",
-     "what": "Shemtov stopped paying. Deren's organization sued for the building, and the trial court gave it to them.",
+     "what": "Shemtov stopped paying. Deren sued for the building, and the trial court gave it to him.",
      "src": [
       "ctsum"
      ]
@@ -560,8 +560,8 @@
    "related": [
     "michigan-torah-center"
    ],
-   "about": "Yisrael Deren gave Stamford to Moshe Shemtov. Shemtov paid the mortgage on the Chabad center instead of rent, and then found out the building wasn't in his name. When he asked for it, Deren moved to take Stamford away from him. Shemtov stopped paying, and Deren's organization sued him for the building and won, until Connecticut's Supreme Court reversed it and sent them back to the beis din. Shemtov is still the shliach in Stamford.",
-   "about_he": "הרב ישראל דרן מסר את סטמפורד לרב משה שם טוב. שם טוב שילם את המשכנתא של בית חב״ד במקום שכירות, ואז גילה שהבניין לא רשום על שמו. כשביקש שיירשם, דרן ניסה לקחת ממנו את סטמפורד. שם טוב הפסיק לשלם, והארגון של דרן תבע אותו על הבניין וזכה, עד שבית המשפט העליון של קונטיקט הפך את ההחלטה ושלח אותם חזרה לבית הדין. שם טוב עדיין השליח בסטמפורד."
+   "about": "Yisrael Deren gave Stamford to Moshe Shemtov. Shemtov paid the mortgage on the Chabad house instead of rent, and then found out the building wasn't in his name. When he asked for it, Deren moved to take Stamford away from him. Shemtov stopped paying, and Deren sued him for the building and won, until Connecticut's Supreme Court reversed it and sent them back to the beis din. Shemtov is still the shliach in Stamford.",
+   "about_he": "הרב ישראל דרן מסר את סטמפורד לרב משה שם טוב. שם טוב שילם את המשכנתא של בית חב״ד במקום שכירות, ואז גילה שהבניין לא רשום על שמו. כשביקש שיירשם, דרן ניסה לקחת ממנו את סטמפורד. שם טוב הפסיק לשלם, ודרן תבע אותו על הבניין וזכה, עד שבית המשפט העליון של קונטיקט הפך את ההחלטה ושלח אותם חזרה לבית הדין. שם טוב עדיין השליח בסטמפורד."
   },
   {
    "id": "atlanta",
@@ -586,7 +586,7 @@
      "who": [
       "Rabbi Yossi New"
      ],
-     "role": "Kicked Schusterman out of Chabad of Georgia",
+     "role": "Kicked Schusterman off shlichus",
      "with": []
     },
     {
@@ -594,7 +594,7 @@
       "Rabbi Eliyahu Schusterman",
       "Dena Schusterman"
      ],
-     "role": "Chabad Intown; mushroomized in 5775, a shliach again by 5779",
+     "role": "Chabad Intown; kicked off shlichus in 5775 and went on as a mushroom; a shliach again by 5779",
      "with": []
     }
    ],
@@ -609,7 +609,7 @@
     },
     {
      "when": "2015",
-     "what": "After almost twenty years together, New kicks Schusterman out of Chabad of Georgia, and Chabad Intown is mushroomized. An Atlanta Jewish Times editorial: \"after nearly two decades of working together in Georgia, Rabbi New kicked Rabbi Schusterman out of the Chabad organization.\"",
+     "what": "After almost twenty years together, New kicks Schusterman off shlichus, and Chabad Intown goes on as a mushroom.",
      "src": [
       "ajt",
       "ajt2016"
@@ -617,7 +617,7 @@
     },
     {
      "when": "2016-12",
-     "what": "The Atlanta Jewish Times: Chabad Intown \"has been independent of Chabad of Georgia and the official Chabad-Lubavitch movement since the middle of last year.\" Schusterman is raising money to open Chabad of Decatur and Chabad of Midtown.",
+     "what": "Chabad Intown is still a mushroom, and Schusterman is raising money to open Chabad of Decatur and Chabad of Midtown.",
      "src": [
       "ajt2016"
      ]
@@ -658,8 +658,8 @@
    },
    "confidence": "medium",
    "open": "Why New put him out isn't given, and neither is when or how he was taken back as a shliach.",
-   "about": "Yossi New brought Eliyahu Schusterman to Atlanta in 5757 to work in the city and on a campus, and Schusterman built Chabad Intown. After almost twenty years together, in 5775 New kicked him out of Chabad of Georgia and he was mushroomized. Chabad Intown went on as a mushroom and kept growing. By 5779 he was a shliach again, and he still is.",
-   "about_he": "הרב יוסי ניו הביא את הרב אליהו שוסטרמן לאטלנטה בתשנ״ז כדי לפעול בעיר ובקמפוס, ושוסטרמן בנה את חב״ד אינטאון. אחרי כמעט עשרים שנה ביחד, בתשע״ה הוציא אותו ניו מחב״ד של ג׳ורג׳יה והוא הפך לפטרייה. חב״ד אינטאון המשיך כפטרייה והמשיך לגדול. עד תשע״ט הוא חזר להיות שליח, והוא שליח עד היום."
+   "about": "Yossi New brought Eliyahu Schusterman to Atlanta in 5757 to work in the city and on a campus, and Schusterman built Chabad Intown. After almost twenty years together, in 5775 New kicked him off shlichus, and Chabad Intown went on as a mushroom and kept growing. By 5779 Schusterman was a shliach again, and he still is.",
+   "about_he": "הרב יוסי ניו הביא את הרב אליהו שוסטרמן לאטלנטה בתשנ״ז כדי לפעול בעיר ובקמפוס, ושוסטרמן בנה את חב״ד אינטאון. אחרי כמעט עשרים שנה ביחד, בתשע״ה ניו הוציא אותו מהשליחות, וחב״ד אינטאון המשיך כפטרייה והמשיך לגדול. עד תשע״ט שוסטרמן חזר להיות שליח, והוא שליח עד היום."
   },
   {
    "id": "marina",
@@ -3155,7 +3155,7 @@
      "who": [
       "Rabbi Mordechai Engel"
      ],
-     "role": "Dismissed as program director of Kollel Menachem",
+     "role": "Let go as program director of Kollel Menachem",
      "with": [
       "the Sydney Beth Din (Rabbi David Rogut; secretary Rabbi Eli Schlanger)"
      ]
@@ -3180,7 +3180,7 @@
    },
    "confidence": "medium",
    "about": "Melbourne's Yeshivah Centre let Mordechai Engel go as program director of its Kollel Menachem. Engel went to the Sydney Beth Din, which ordered the Yeshivah Centre to pay him. Rabbi Menachem Kaminetsky of the Yeshivah Centre said the Sydney Beth Din had no say over them and that one of its rabbis, David Rogut, had no semicha. The Beth Din put Kaminetsky in nidui.",
-   "about_he": "ישיבה סנטר במלבורן פיטרה את הרב מרדכי אנגל, מנהל התוכניות של כולל מנחם. אנגל פנה לבית הדין בסידני, שחייב את ישיבה סנטר לשלם לו. הרב מנחם קמינצקי מישיבה סנטר אמר שלבית הדין בסידני אין סמכות עליהם, ושלאחד מרבניו, הרב דוד רוגוט, אין סמיכה. בית הדין הטיל על קמינצקי נידוי."
+   "about_he": "ישיבה סנטר במלבורן הוציאה את הרב מרדכי אנגל מתפקידו כמנהל התוכניות של כולל מנחם. אנגל פנה לבית הדין בסידני, שחייב את ישיבה סנטר לשלם לו. הרב מנחם קמינצקי מישיבה סנטר אמר שלבית הדין בסידני אין סמכות עליהם, ושלאחד מרבניו, הרב דוד רוגוט, אין סמיכה. בית הדין הטיל על קמינצקי נידוי."
   },
   {
    "id": "tokyo",
@@ -3477,7 +3477,7 @@
     }
    ],
    "others": [
-    "The Rebbe, who wrote in Tammuz 5746 that Chabad's work on the region's campuses is run as branches of the Buffalo organization, under Gurary"
+    "The Rebbe, who wrote in Tammuz 5746 that the campuses in the region are run from Buffalo, under Gurary"
    ],
    "story": [
     {
@@ -3850,7 +3850,7 @@
     },
     {
      "when": "2006-06",
-     "what": "Merkos sends a letter: Borenstein and three other rabbis may no longer use the Chabad-Lubavitch name. Merkos says it kicked him off shlichus several years before for \"outlandish behavior\". He says it never did, and that his requests for a neutral beis din were turned down. Of Rubin: \"You can't just tell me, 'Close down your shop.' He doesn't pay me.\"",
+     "what": "Merkos sends a letter: Borenstein and three other rabbis may no longer use the Chabad name. Merkos says it kicked him off shlichus several years before for \"outlandish behavior\". He says it never did, and that his requests for a neutral beis din were turned down. Of Rubin: \"You can't just tell me, 'Close down your shop.' He doesn't pay me.\"",
      "src": [
       "thr-2006-06"
      ]
@@ -4722,7 +4722,7 @@
     },
     {
      "when": "2003",
-     "what": "Moshe Serebryanski, Reb Arel Serebryanski's nephew, starts Chabad of the Gold Coast and Northern Rivers. Chabadpedia: the shul's members wanted Gurevitch to work for them full-time and not be Chabad's shliach.",
+     "what": "Moshe Serebryanski, Reb Arel Serebryanski's nephew, starts Chabad of the Gold Coast and Northern Rivers. Chabadpedia: the shul's members wanted Gurevitch to work for them full-time instead of being a shliach.",
      "src": [
       "ajn-2011",
       "cp-ng",
@@ -5004,7 +5004,7 @@
     },
     {
      "when": "2008-11-03",
-     "what": "Kirschenbaum and Frankel both say the title of Chabad's shliach in Prospect Heights is Kirschenbaum's, since he came first.",
+     "what": "Kirschenbaum and Frankel both say the title of shliach in Prospect Heights is Kirschenbaum's, since he came first.",
      "src": [
       "nyo"
      ]
@@ -5291,7 +5291,7 @@
    "open": "What became of the mikvah sale wasn't found. Most of this is from one news site.",
    "related": [],
    "about": "In 5775 Oholei Torah's board of fourteen, enlarged at Rabbi Joseph Rosenfeld's own insistence, hired Rabbi Michoel Druin to replace the dean of forty years, Rabbi Hershel Lustig. After a campaign of pashkevilim against Druin, Rosenfeld took the board to a din Torah before Rabbi Osdoba's Beis Din, got an order stopping it from hiring a dean, and un-hired Druin. The board said the fight started when it let go the eighth-grade principal, Rosenfeld's grandson, that Rosenfeld was trying to take the mosad private, and that the $2 million from the Charidy campaign went into an account it couldn't see. It sued Citibank to take Rosenfeld off the school's accounts, the hearings went its way, and in Sivan 5776 both sides signed a letter of peace.",
-   "about_he": "בתשע״ה הוועד של אהלי תורה, ארבעה עשר חברים שצורפו בלחץ של הרב יוסף רוזנפלד עצמו, קיבל את הרב מיכאל דרוין במקום המנהל הרוחני של ארבעים שנה, הרב הערשל לוסטיג. אחרי מסע פשקווילים נגד דרוין, רוזנפלד תבע את הוועד לדין תורה בבית הדין של הרב אוסדאבא, קיבל צו שאוסר עליו לקבל מנהל, וביטל את קבלתו של דרוין. הוועד אמר שהמריבה התחילה כשפיטר את מנהל כיתה ח׳, נכדו של רוזנפלד, שרוזנפלד מנסה להפוך את המוסד לפרטי, ושיותר משני מיליון הדולר מקמפיין צ׳רידי נכנסו לחשבון שהוועד לא רואה. הוועד תבע את סיטיבנק להוריד את רוזנפלד מזכות החתימה בחשבונות, הדיונים בבית המשפט הלכו לטובתו, ובסיון תשע״ו שני הצדדים חתמו על מכתב שלום."
+   "about_he": "בתשע״ה הוועד של אהלי תורה, ארבעה עשר חברים שצורפו בלחץ של הרב יוסף רוזנפלד עצמו, קיבל את הרב מיכאל דרוין במקום המנהל הרוחני של ארבעים שנה, הרב הערשל לוסטיג. אחרי מסע פשקווילים נגד דרוין, רוזנפלד תבע את הוועד לדין תורה בבית הדין של הרב אוסדאבא, קיבל צו שאוסר עליו לקבל מנהל, וביטל את קבלתו של דרוין. הוועד אמר שהמריבה התחילה כשהוציא מתפקידו את מנהל כיתה ח׳, נכדו של רוזנפלד, שרוזנפלד מנסה להפוך את המוסד לפרטי, ושיותר משני מיליון הדולר מקמפיין צ׳רידי נכנסו לחשבון שהוועד לא רואה. הוועד תבע את סיטיבנק להוריד את רוזנפלד מזכות החתימה בחשבונות, הדיונים בבית המשפט הלכו לטובתו, ובסיון תשע״ו שני הצדדים חתמו על מכתב שלום."
   },
   {
    "id": "gaon-club",
@@ -5361,7 +5361,7 @@
     },
     {
      "when": "2007-12",
-     "what": "Lubavitch takes them to the London Beth Din, which bars them for six months from outreach and fundraising without the dayanim's permission and from the names Lubavitch and Gaon Club, and gives Lubavitch the premises and the files. Their own claim that Lubavitch constructively dismissed them is left for a later hearing.",
+     "what": "Lubavitch takes them to the London Beth Din, which bars them for six months from shlichus work and fundraising without the dayanim's permission and from the names Lubavitch and Gaon Club, and gives Lubavitch the premises and the files. Their own claim that Lubavitch forced them out is left for a later hearing.",
      "src": [
       "sj",
       "jc"
@@ -5413,8 +5413,8 @@
    "confidence": "medium",
    "open": "How the brothers' claim against Lubavitch ended wasn't found.",
    "related": [],
-   "about": "Rabbi Faivish Vogel was Lubavitch UK's chief fundraiser, and his sons Mendy and Yosef ran the Gaon Club, a club for young professionals off Bond Street that opened in its new building in 5767 with the Chief Rabbi at the opening. The other trustees of the Lubavitch Foundation, Rabbi Nachman Sudak and Rabbi Yitzchok Sufrin, passed on donors' complaints about what the club cost, and the sons said the backstabbing came from the very top. In Teves 5768 Lubavitch took the brothers to the London Beth Din, which barred them for six months from outreach and fundraising and from the names Lubavitch and Gaon Club, and gave Lubavitch the premises and the files. Rabbi Shlomo Levin wrote to donors that almost all of the year's £750,000 had gone on the club and that the foundation was £1.5 million in debt, with its teachers unpaid. The club closed, and Faivish Vogel resigned.",
-   "about_he": "הרב פייוויש פוגל היה המגייס הראשי של חב״ד בבריטניה, ובניו מענדי ויוסף ניהלו את מועדון גאון, מועדון לאנשי מקצוע צעירים ליד רחוב בונד, שנפתח בבניינו החדש בתשס״ז והרב הראשי של בריטניה נכח בפתיחה. שאר הנאמנים של קרן ליובאוויטש, הרב נחמן סודק והרב יצחק סופרין, העבירו תלונות של תורמים על מה שהמועדון עולה, והבנים אמרו שהסכין בגב באה מהצמרת. בטבת תשס״ח תבעה ליובאוויטש את האחים לבית הדין של לונדון, שאסר עליהם לחצי שנה פעילות קירוב וגיוס כספים ואת השמות ליובאוויטש ומועדון גאון, ונתן לליובאוויטש את המקום ואת התיקים. הרב שלמה לוין כתב לתורמים שכמעט כל 750 אלף הליש״ט של השנה הלכו למועדון ושהקרן בחוב של מיליון וחצי ליש״ט, והמורים לא קיבלו משכורת. המועדון נסגר, והרב פייוויש פוגל התפטר."
+   "about": "Rabbi Faivish Vogel was Lubavitch UK's chief fundraiser, and his sons Mendy and Yosef ran the Gaon Club, a club for young professionals off Bond Street that opened in its new building in 5767 with the Chief Rabbi at the opening. The other trustees of the Lubavitch Foundation, Rabbi Nachman Sudak and Rabbi Yitzchok Sufrin, passed on donors' complaints about what the club cost, and the sons said the backstabbing came from the very top. In Teves 5768 Lubavitch took the brothers to the London Beth Din, which barred them for six months from shlichus work and fundraising and from the names Lubavitch and Gaon Club, and gave Lubavitch the premises and the files. Rabbi Shlomo Levin wrote to donors that almost all of the year's £750,000 had gone on the club and that the foundation was £1.5 million in debt, with its teachers unpaid. The club closed, and Faivish Vogel resigned.",
+   "about_he": "הרב פייוויש פוגל היה המגייס הראשי של חב״ד בבריטניה, ובניו מענדי ויוסף ניהלו את מועדון גאון, מועדון לאנשי מקצוע צעירים ליד רחוב בונד, שנפתח בבניינו החדש בתשס״ז והרב הראשי של בריטניה נכח בפתיחה. שאר הנאמנים של קרן ליובאוויטש, הרב נחמן סודק והרב יצחק סופרין, העבירו תלונות של תורמים על מה שהמועדון עולה, והבנים אמרו שהסכין בגב באה מהצמרת. בטבת תשס״ח תבעה ליובאוויטש את האחים לבית הדין של לונדון, שאסר עליהם לחצי שנה פעילות שליחות וגיוס כספים ואת השמות ליובאוויטש ומועדון גאון, ונתן לליובאוויטש את המקום ואת התיקים. הרב שלמה לוין כתב לתורמים שכמעט כל 750 אלף הליש״ט של השנה הלכו למועדון ושהקרן בחוב של מיליון וחצי ליש״ט, והמורים לא קיבלו משכורת. המועדון נסגר, והרב פייוויש פוגל התפטר."
   },
   {
    "id": "yeshivah-yechi",
@@ -6125,7 +6125,7 @@
     },
     {
      "when": "2004-04",
-     "what": "On Erev Shvi'i shel Pesach five members of Beis Din Rabbonei Chabad, a majority, named Aharonov chairman and added six of his people as members. Rabbis Yochanan Gurary and Yosef Hecht wrote that it went against the Rebbe's instructions and had no force, and seven more Chabad rabbis signed with them. Chabadpedia's account: over a thousand heads of households had signed a call not to make the Tzach chairman Aguch's chairman.",
+     "what": "On Erev Shvi'i shel Pesach five members of Beis Din Rabbonei Chabad, a majority, named Aharonov chairman and added six of his people as members. Rabbis Yochanan Gurary and Yosef Hecht wrote that it went against the Rebbe's instructions and had no force, and seven more rabbonim signed with them. Chabadpedia's account: over a thousand heads of households had signed a call not to make the Tzach chairman Aguch's chairman.",
      "src": [
       "cp",
       "chinfo123790"
@@ -6178,7 +6178,7 @@
     },
     {
      "when": "2023-07",
-     "what": "With Aguch in liquidation, Judge Halit Silash of the Lod District Court set up a committee to pick new members, none of them from the old list: Rabbi Baruch Boaz Yurkowitz of Lod for the Chabad rabbis, the liquidator, the registrar's representative, Yitzchak Blau, and the lawyer Uri Keidar for Rabbi Mendel Gluckowsky. Chabad.info's account: Keidar had asked to keep the mishichistim out, calling them the rebellious, anarchist, fringe and extreme faction in Chabad, and the court refused.",
+     "what": "With Aguch in liquidation, Judge Halit Silash of the Lod District Court set up a committee to pick new members, none of them from the old list: Rabbi Baruch Boaz Yurkowitz of Lod for Rabbonei Chabad, the liquidator, the registrar's representative, Yitzchak Blau, and the lawyer Uri Keidar for Rabbi Mendel Gluckowsky. Chabad.info's account: Keidar had asked to keep the mishichistim out, calling them the rebellious, anarchist, fringe and extreme faction in Chabad, and the court refused.",
      "src": [
       "chinfo971536",
       "cp"
@@ -6884,7 +6884,7 @@
     },
     {
      "when": "2024-10",
-     "what": "Chabadpedia's account, from a private talk with Rabbi Yosef Braun: Braun holds that the niduy still applies to Fischer and his own institutions, but not to the organizations and seforim he gives money to.",
+     "what": "Chabadpedia's account, from a private talk with Rabbi Yosef Braun: Braun holds that the niduy still applies to Fischer and his own institutions, but not to the mosdos and seforim he gives money to.",
      "src": [
       "cp-fischer"
      ]
