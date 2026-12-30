@@ -11,9 +11,9 @@ cheder, a preschool, a kollel or a seminary, by chabad.org's type, or by its nam
 web/growth.html's isEduRow and its m.hd.edu: keep the two in step. The main map draws a dot purple when any of its
 centers is listed here (owner, Dec 24: "Make chinuch moisdois purple also on the main map").
 
-A place with a Chabad house is purple only when its chinuch outnumbers its Chabad houses (owner, Dec 29, of the
-Tri-Valley's Chabad house and its cheder: "the main thing over here is the center. If it's just one thing or two things
-that are both chinuch, then that's fine. But the main thing's the Chabad house here"). Its shuls, camps, mikvaos and the
+A place with a Chabad house is never purple, however many schools are there with it (owner, Dec 30: "chinuch moisdois
+that have a primary center on them should not be purple if there's a primary center it's blue even if there's also chinuch
+moisdois"; before that, Dec 29, purple when its chinuch outnumbered its Chabad houses). Its shuls, camps, mikvaos and the
 rest count for neither. A listing typed as a Chabad house whose name is a school's ("Yeshivas Tomchei Tmimim", typed a
 community center) counts as chinuch.
 """
@@ -80,13 +80,13 @@ def main():
         edu = sum(edu_listing(c) for c in here)
         houses = sum((c.get('type') or '') in HOUSE_TYPE and not edu_listing(c) for c in here)
         # (a place of the history's yeshivos or schools with neither a school nor a Chabad house listed: purple, as before)
-        if edu > houses or (not edu and not houses and any(str(c['id']) in by_history for c in here)):
+        if not houses and (edu or any(str(c['id']) in by_history for c in here)):
             places += 1
             ids.update(str(c['id']) for c in here)
     ids = sorted(ids, key=lambda x: (len(x), x))
     out = {'about': 'Built by scripts/build-chinuch.py from web/data/centers.geojson and web/data/growth-world.json (the '
                     'history\'s places): the centers at the main map\'s places that are chinuch (a school, a yeshiva, a cheder, a '
-                    'preschool, a kollel, a seminary) where they outnumber its Chabad houses, drawn purple.',
+                    'preschool, a kollel, a seminary) where there is no Chabad house, drawn purple.',
            'ids': ids}
     with open(OUT, 'w', encoding='utf-8') as fh:
         json.dump(out, fh, ensure_ascii=False, separators=(',', ':'))

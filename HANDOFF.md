@@ -130,6 +130,13 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
   School, Ashkelon (607995), and the real high schools.
   The chinuch checks match "Mesivta" and "Beis Medrash" too (scripts/build-chinuch.py `EDU_TYPE`, web/growth.html,
   scripts/build-growth.py `LEARNING`): the rename had taken them out of "Yeshiv".
+- **A dot with a Chabad house on it is always blue, whatever schools are there with it.** Owner, Dec 30: "chinuch
+  moisdois that have a primary center on them should not be purple if there's a primary center it's blue even if there's
+  also chinuch moisdois". scripts/build-chinuch.py: purple only where there's chinuch and no Chabad house (the same types
+  as below; a Chabad house type with a school's name still counts as chinuch). 21 more dots went blue (Kiryat Malachi,
+  Kfar Chabad Bet, Tashkent, Dnepr, Lod, Baltimore, Tzfas, Kherson, Kiryat Gat, Eilat, Louisville, Vienna and others),
+  none purple; 388 purple now. The growth map (web/growth.html) is unchanged: there a place still turns purple from its
+  first school's year. The Dec 29 rule below (purple when the schools outnumber the Chabad houses) is replaced.
 - **A Chabad house's dot is blue, not purple, when its school is at the same address.** Owner, Dec 29, of the Tri-Valley
   (Pleasanton: the Chabad house and the Cheder of the Bay Area): "the main thing over here is the center. If it's just
   one thing or two things that are both chinuch, then that's fine. But the main thing's the Chabad house here".
