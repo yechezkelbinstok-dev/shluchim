@@ -4619,6 +4619,8 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
   let PIDX = null;
   const TITLE_RX = /^((rabbi|reb|rav|harav|dr|mr|r)\.?\s+)+/i;
   const bareName = (n) => String(n || '').trim().replace(TITLE_RX, '').trim();
+  // (the Hebrew name without הרב / ר׳: one son's father is "הרב בן ציון שם טוב", his brother's "ר׳ בן ציון שם טוב"; owner, Dec 30, of Berel and Avremel Shemtov: brothers are "basics")
+  const heBare = (n) => String(n || '').trim().replace(/^((הרב|ר׳|ר'|רבי|הרה״ח|הרה"ח)\s+)+/, '').trim();
   const kmBetween = (a, b) => { const r = Math.PI / 180, x = Math.sin((b.lat - a.lat) * r / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin((b.lon - a.lon) * r / 2) ** 2; return 12742 * Math.asin(Math.min(1, Math.sqrt(x))); };
   const firstForms = (n) => String(n || '').split(/\s+/).filter(Boolean).map(nameForm).filter((w) => w.length > 1);
   function peopleIndex() {
@@ -4686,7 +4688,7 @@ fieldset.ctl legend { padding: 0; margin-bottom: 7px; font: 600 10.5px var(--fon
       const L = P.ls.find((x) => x.p.father);
       const fn = L && bareName(L.p.father);
       if (!fn || fn.split(/\s+/).length < 3) continue;
-      const k = `${fn.toLowerCase()}|${L.p.fatherHe || ''}`;
+      const k = `${fn.toLowerCase()}|${heBare(L.p.fatherHe)}`;
       if (!byFatherName.has(k)) byFatherName.set(k, []);
       byFatherName.get(k).push(P);
       P.fatherKey = k;
