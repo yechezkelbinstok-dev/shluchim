@@ -130,6 +130,12 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
   School, Ashkelon (607995), and the real high schools.
   The chinuch checks match "Mesivta" and "Beis Medrash" too (scripts/build-chinuch.py `EDU_TYPE`, web/growth.html,
   scripts/build-growth.py `LEARNING`): the rename had taken them out of "Yeshiv".
+- **Parked, not approved: web/new.html, a redesign of the map's top bar and settings.** Owner, Dec 30: "they should all be
+  tucked away in some sort of settings menu ... rework [the title and the search bar] ... make it like an actual nice UI".
+  A copy of web/index.html (as of 8a2a7e1e, plus "Married to") with the title, search and language in a floating bar and
+  every option in a Settings card (a bottom sheet on a phone), map pictures in web/img/ui/. The owner, after seeing it:
+  "I don't like how you made the new header it feels like a floaty thing on the side". Stopped there by him. Next idea
+  (not started): a solid bar along the whole top edge. Nothing links to new.html; index.html is untouched by it.
 - **A dot with a Chabad house on it is always blue, whatever schools are there with it.** Owner, Dec 30: "chinuch
   moisdois that have a primary center on them should not be purple if there's a primary center it's blue even if there's
   also chinuch moisdois". scripts/build-chinuch.py: purple only where there's chinuch and no Chabad house (the same types
