@@ -7,6 +7,6 @@ T['Liozna']['look']=[['0','mid'],['1778-01-29','hq']]
 T['Minsk']['look']=[['0','town'],['1775-06-01','chabad']]; T['Minsk']['stop']=1; T['Minsk']['must']=1
 T['Shklov']['look']=[['0','town'],['1775-06-01','chabad']]
 T['Mohilev ']['years']=['0','1775']                    # (in the far view of 1777 the Mohilev he comes to is the one on the Dniester: not two of the same name)
-T['Mohilev']={'w':7,'look':[['0','known']],'stop':1,'must':1,'years':['1776','1779']}
+T['Mohilev']={'w':7,'look':[['0','town']],'stop':1,'must':1,'years':['1776','1779']}
 for k in T: T[k].pop('frames',None)
 json.dump(W,open(S+'w2.json','w'),ensure_ascii=False); print(W['fix'])

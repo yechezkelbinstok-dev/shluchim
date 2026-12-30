@@ -1,5 +1,5 @@
-# clip 3: the countries' names, from clip 2's plan (part1_c2.json) on; X Y on the picture at the frame named
-S=/tmp/claude-0/s/744041121381/scratchpad; cd $S/ex; cp $S/w/part1_c2.json names_plan/part1.json; cp $S/w/ways1_c2.npz names_plan/ways1.npz
+# clip 3: the countries' names, from clip 2's plan (part1_c2b.json) on; X Y on the picture at the frame named
+S=/tmp/claude-0/s/744041121381/scratchpad; cd $S/ex; cp $S/w/part1_c2b.json names_plan/part1.json; cp $S/w/ways1_c2b.npz names_plan/ways1.npz
 python3 - <<'P'
 import json; p='names_plan/part1.json'; J=json.load(open(p)); a,b=10160,14530
 for v in J['lands'].values(): v['on']=[y for x in v['on'] for y in ([x] if x[1]<=a or x[0]>=b else ([[x[0],a,*x[2:]]] if x[0]<a else [])+([[b,*x[1:]]] if x[1]>b else []))]

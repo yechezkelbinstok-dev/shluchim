@@ -925,3 +925,9 @@ Counted on the last picture of Part 3 (dots / how many lie on top of each other)
 343. (Dec 30, on Test_White_Russia.mp4) "Why is it basically the same oapcity as country names tho"
      - True: letters on the picture 93 (region) against 89 and 90 (countries), the land 193. The strength (RAL 180) came from when the letters were small and thin (314) and was left as it was when they grew.
      - A region is clearly lighter than a country, at every zoom. RAL 115 (letters 132 to 134): lighter far and close, still readable; 90 gets lost from far away. Test part drawn again: Test_White_Russia_2.mp4.
+
+344. (Dec 30, on Test_White_Russia_2.mp4) "Whatever yeah keep going with third now also": the region names this way in clips 1 and 2, Mohilev and OTTOMAN EMPIRE in clip 2, both sent, and clip 3 goes on.
+     - Coded in one code for clips 1 to 3 (test_dec27/film.py): grown() for the letters (levels off softly at 46 px, so that the name is never wider than the picture's land); strength 153 at 18 px down to 115 at 27 px and more, so that the small names in the far views are not too faint (314) and all are lighter than a country's. WHITE RUSSIA at 28.5 E 54.85 N to 1772 (clip 1), 29.3 E 54.83 N after.
+     - Clip 1: camera and map unchanged to the last digit; POLAND-LITHUANIA in the close view of 1772 to 1774 lower (290, 650 at frame 4500), clear of WHITE RUSSIA.
+     - Clip 2: the view at Horodok 9.3 px/km, Liozna at 1105, 635 (WHITE RUSSIA in the picture whole, Polotzk just outside it instead of cut); the view at the Ottoman border 1.3 px/km, Mohilev at 860, 660: OTTOMAN EMPIRE at 940, 846, in the middle of the land above the caption; Mohilev (Dniester) 'town'.
+     - Checks: edges 0 and 0 in clip 2; regs.py (new: regions against towns, dots, countries and his line): nothing.
