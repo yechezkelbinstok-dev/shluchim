@@ -1,6 +1,6 @@
 {
-  "name": "Chazan Clock",
-  "short_name": "Chazan Clock",
+  "name": "Davening Clock",
+  "short_name": "Davening Clock",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

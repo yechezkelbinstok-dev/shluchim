@@ -5933,11 +5933,11 @@ const nameCity = (name, city) => `${esc(name)}${city && !flatName(name).includes
 })();
 </script>
 <script>
-  // Six quick taps on the title open the chazan clock (owner, Dec 29: "Make tapping home 6 times goes to the chazzan times")
+  // Six quick taps on the title open the davening clock (owner, Dec 29: "Make tapping home 6 times goes to the chazzan times")
   { let taps = [];
     document.querySelector('.p-head h1').addEventListener('click', (e) => {
       taps = [...taps.filter((t) => e.timeStamp - t < 4000), e.timeStamp];
-      if (taps.length === 6) { taps = []; location.href = '../chazan/'; }
+      if (taps.length === 6) { taps = []; location.href = '../davening/'; }
     }); }
   // Seven quick taps on the number of dots open a list of every page on the site (owner, Dec 29: "if I spam click by under
   // dots, the number of dots ... it will open up a directory of everything on the website. Like the video page and, you
@@ -5950,7 +5950,7 @@ const nameCity = (name, city) => `${esc(name)}${city && !flatName(name).includes
       ['Politics', 'פוליטיקה', 'politics.html', 'The fights, one by one', 'המריבות, אחת אחת'],
       ["The Tanya's printings", 'הדפסות התניא', 'tanya.html', 'Everywhere the Tanya was printed', 'כל המקומות שהודפס בהם התניא'],
       ['Videos', 'סרטונים', '../video/', '', ''],
-      ['Chazan clock', 'שעון החזן', '../chazan/', 'Timers for weekday Shacharis', 'זמנים לכל חלק בשחרית של חול'],
+      ['Davening clock', 'שעון התפילה', '../davening/', 'Timers for weekday Shacharis, and the leaderboard', 'זמנים לכל חלק בשחרית של חול, וטבלת המובילים'],
       ['Founding years', 'שנות היסוד', 'research.html', 'How each house’s year was found', 'איך נמצאה השנה של כל בית'],
       ['Downloads', 'הורדות', 'download.html', 'The maps as SVG and PNG', 'המפות כ־SVG ו־PNG'],
       ['The old map', 'המפה הישנה', 'old.html', 'The first map of the shetachim', 'המפה הראשונה של השטחים'],

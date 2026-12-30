@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<script src="../web/lock.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<title>Davening Clock</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html { color-scheme: dark; -webkit-text-size-adjust: 100%; }
+body { height: 100dvh; display: flex; flex-direction: column; background: #000; color: #fff; font: 17px/1.35 system-ui, sans-serif; font-variant-numeric: tabular-nums; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); user-select: none; -webkit-user-select: none; }
+button, input { font: inherit; color: inherit; }
+button { background: none; border: 0; cursor: pointer; touch-action: manipulation; }
+:focus-visible { outline: 3px solid #6db3ff; outline-offset: -3px; }
+
+#top { flex: none; display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; color: #b5b5b5; }
+#top > button { height: 52px; padding: 0 12px; color: #6db3ff; } #top > #change { padding-right: 18px; }
+#me { position: relative; flex: 1; min-width: 0; height: 52px; display: flex; align-items: center; padding-left: 18px; color: #fff; }
+#me span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } #me::after { content: ''; flex: none; margin: 3px 0 0 7px; border: 5px solid transparent; border-top-color: #b5b5b5; }
+#me select { position: absolute; inset: 0; width: 100%; opacity: 0; font-size: 16px; } #me:focus-within { outline: 3px solid #6db3ff; outline-offset: -3px; }
+#mode { flex: 1 0 100%; } .tabs { display: flex; }
+.tabs button { flex: 1; height: 44px; border-bottom: 3px solid #333; color: #b5b5b5; } .tabs [aria-pressed=true] { border-color: #fff; color: #fff; font-weight: 700; }
+
+/* what is being said now: the colour drains away as the time runs out */
+#now { flex: none; position: relative; overflow: hidden; text-align: center; padding: 2.6vh 12px 2.2vh; background: #161616; }
+#fill { position: absolute; inset: 0; background: #14692f; transform-origin: right; transition: transform .25s linear; }
+#now.soon #fill { background: #7d5a00; }
+#now.last #fill, #now.over #fill { background: #a51d1d; }
+#now > :not(#fill) { position: relative; }
+#name { font-size: clamp(38px, 13vw, 84px); line-height: 1.2; font-weight: 700; }
+#left { font-size: clamp(84px, 31vw, 230px); line-height: 1; font-weight: 600; letter-spacing: -.03em; }
+#next { min-height: 1.4em; font-size: 22px; margin-top: .3em; } #next:lang(en) { font-size: 18px; line-height: 1.7; }
+#info { display: flex; justify-content: space-between; padding: 10px 18px; color: #b5b5b5; white-space: nowrap; }
+@media (max-width: 359px) { #info { font-size: 15px; } }
+#over { margin: -10px -18px; padding: 10px 18px; color: #6db3ff; }
+
+#keys { flex: none; display: grid; grid-template-columns: 1fr 2fr 1fr; gap: 8px; padding: 0 12px 12px; }
+#keys button { height: 64px; border-radius: 6px; background: #2b2b2b; font-size: 19px; }
+#keys #go { background: #fff; color: #000; font-weight: 700; font-size: 22px; }
+#go[data-who]:not([data-who=""])::after { content: attr(data-who); display: block; font-size: 14px; font-weight: 400; line-height: 1.3; }
+#keys button:active { opacity: .7; } #keys button:disabled { color: #6b6b6b; }
+
+#list { flex: 1; min-height: 0; overflow-y: auto; list-style: none; padding: 0; border-top: 1px solid #333; overscroll-behavior: contain; }
+#list button.part { width: 100%; min-height: 52px; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 6px 18px; border-bottom: 1px solid #242424; font-size: 21px; text-align: start; }
+#list .part span + span { color: #b5b5b5; font-size: 18px; direction: ltr; }
+#list .said, #list .said span + span, #list .skip, #list .skip span + span { color: #757575; }
+#list [aria-current] { background: #2b2b2b; font-weight: 700; } #list [aria-current] span + span { color: #fff; }
+
+/* changing the times */
+#edit { flex: 1; min-height: 0; overflow-y: auto; }
+#edit > p { padding: 14px 18px 8px; color: #b5b5b5; max-width: 44em; }
+#edit table { width: 100%; border-collapse: collapse; }
+#edit th { position: sticky; top: 0; z-index: 1; background: #000; color: #b5b5b5; font-weight: 400; font-size: 15px; padding: 6px 0; box-shadow: 0 1px #333; }
+#edit th:first-child { width: 100px; padding-left: 12px; } #edit th:nth-child(2) { width: 166px; }
+#edit th .time { color: #fff; } #edit th input { font-weight: 700; } #edit th:last-child { text-align: right; padding-right: 18px; font-size: 20px; font-weight: 700; color: #fff; }
+#edit td { border-bottom: 1px solid #242424; padding: 5px 0; text-align: center; } #edit td:first-child { padding-left: 12px; }
+#edit td:last-child { text-align: right; padding: 5px 18px 5px 4px; font-size: 20px; line-height: 1.2; }
+#edit .time { display: inline-flex; }
+#edit .time button { width: 48px; height: 48px; font-size: 26px; background: #2b2b2b; } #edit .time button:first-child { border-radius: 6px 0 0 6px; } #edit .time button:last-child { border-radius: 0 6px 6px 0; }
+#edit .time input { width: 68px; height: 48px; text-align: center; font-size: 20px; border: 0; border-radius: 0; background: #1c1c1c; user-select: text; -webkit-user-select: text; }
+#edit label { display: grid; place-items: center; height: 48px; cursor: pointer; } #edit .day { display: flex; gap: 12px; padding: 0 18px; margin-bottom: 8px; }
+#edit td small { display: block; font-size: 14px; color: #b5b5b5; }
+#edit input[type=checkbox] { width: 26px; height: 26px; accent-color: #6db3ff; }
+#edit .skip td:last-child { color: #757575; }
+@media (max-width: 400px) { #edit th:first-child { width: 66px; padding-left: 8px; } #edit th:nth-child(2) { width: 150px; } #edit .time button { width: 42px; } #edit .time input { width: 60px; } #edit td:last-child { padding-right: 14px; font-size: 18px; white-space: nowrap; } #edit th:last-child { padding-right: 14px; } #edit .time input { font-size: 18px; } }
+
+/* the leaderboard */
+#board { flex: 1; min-height: 0; overflow-y: auto; } #board > * { max-width: 640px; margin-inline: auto; }
+#board h2 { font-size: 24px; padding: 18px 18px 0; } #board h2 + p { padding: 2px 18px 6px; color: #b5b5b5; } #board .hint { padding: 16px 18px 0; }
+#board ol { list-style: none; padding: 0; margin-top: 8px; border-top: 1px solid #333; }
+#board .who { display: grid; grid-template-columns: 34px 1fr auto; align-items: center; min-height: 58px; padding: 8px 18px; border-bottom: 1px solid #242424; font-size: 20px; }
+#board .who small { display: block; font-size: 15px; color: #b5b5b5; } #board .who b { font-size: 24px; font-weight: 600; } #board .who.me { background: #2b2b2b; } #board .who.none { color: #8a8a8a; }
+#board .each { width: 100%; min-height: 52px; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 6px 18px; border-bottom: 1px solid #242424; text-align: left; }
+#board .each b { display: inline-block; min-width: 3.2em; font-weight: 600; } #board .each [lang=he] { font-size: 21px; } #board .each:disabled { color: #757575; cursor: default; }
+#board .back { padding: 16px 18px 0; color: #6db3ff; }
+
+/* sideways, or on a computer: the clock beside the list */
+@media (min-aspect-ratio: 1/1) and (min-width: 640px) {
+  #mode { flex: 0 0 240px; } #mode button { height: 52px; } #tops, #change { order: 1; } #mode { margin-inline: auto; }
+  body:not(.editing) { display: grid; grid-template: 52px 1fr auto auto / minmax(0, 1fr) minmax(240px, 32vw); }
+  #top { grid-column: 1 / -1; }
+  #now { display: flex; flex-direction: column; justify-content: center; padding-block: 0; --tall: calc(100dvh - 172px); }
+  #name { font-size: min(9vw, var(--tall) * .19); } #left { font-size: min(22vw, var(--tall) * .5); } #next { font-size: min(4vw, var(--tall) * .1); }
+  #list { grid-area: 2 / 2 / 5 / 3; border-top: 0; border-left: 1px solid #333; }
+  .editing #edit table, .editing #edit > p, .editing #edit .day { max-width: 640px; margin-inline: auto; }
+}
+@media (prefers-reduced-motion: reduce) { #fill { transition: none; } }
+</style>
+</head>
+<body>
+<div id="top"><label id="me"><span></span><select aria-label="Your name"></select></label><button id="tops">Leaderboard</button><button id="change">Times</button>
+  <div id="mode" class="tabs"><button data-mode="yachid">Yachid</button><button data-mode="minyan">Minyan</button></div></div>
+<div id="now"><div id="fill"></div>
+  <h1 id="name" lang="he" dir="rtl"></h1>
+  <div id="left" role="timer"></div>
+  <div id="next" lang="he" dir="rtl"></div></div>
+<div id="info"><span id="total"></span><span id="clock"></span><span id="ends"></span><button id="over" hidden>Start over</button></div>
+<div id="keys"><button id="back">Back</button><button id="go"></button><button id="skip">Next</button></div>
+<ol id="list" lang="he" dir="rtl"></ol>
+<div id="edit" hidden>
+  <p>Set the <b>Total</b> and it is split between the parts by how long each one takes. You can still change any part. Tick <b>Stop after</b> and the clock waits there until you tap. Type 230 for 2:30. A part set to 0:00 is skipped.</p>
+  <label class="day"><input type="checkbox" id="notach">No Tachanun today</label>
+  <table><thead><tr id="sum"><th>Stop after</th><th><span class="time"><button data-by="-60" aria-label="1 minute less">−</button><input inputmode="numeric" autocomplete="off" aria-label="Total time"><button data-by="60" aria-label="1 minute more">+</button></span></th><th>Total</th></tr></thead><tbody></tbody></table>
+</div>
+<div id="board" hidden>
+  <div class="tabs" id="since"><button data-since="day">Today</button><button data-since="week">This week</button><button data-since="all">All time</button></div>
+  <div id="boards"></div>
+</div>
+<script>
+'use strict';
+const $ = s => document.querySelector(s);
+/* Weekday Shacharis in the order of the Chabad siddur: a name to keep it by, the part, the seconds it takes, and when it is said.
+   A minyan's plain day comes to 50 minutes. A different total is split in the same proportions.
+   The times are those a chazan gives for a Nusach Sefard minyan (shulpolitics.com, "Naitz Waits for No Man"): 5 minutes before הודו, 11 to ברכו,
+   6 to אמת ויציב, 1½ to תהלות, ½ to שמונה עשרה, 7 for it, 6 for חזרת הש"ץ, and 13 from תחנון to the end. Inside those, each part has its share of the
+   words in the siddur, and a kaddish goes slower because of the answers. קרבנות has only what that minyan leaves for it.
+   The Monday and Thursday parts add 10 minutes, which is an estimate. */
+const PARTS = [
+  ['brachos', 'ברכות השחר', 160], ['korbanos', 'קרבנות', 40], ['yishmael', 'רבי ישמעאל', 45], ['kaddish1', 'קדיש דרבנן', 55, 'minyan'],
+  ['hodu', 'הודו', 125], ['mizmorshir', 'מזמור שיר', 65], ['boruch', 'ברוך שאמר', 25], ['sodah', 'מזמור לתודה', 15], ['yehi', 'יהי כבוד', 45], ['ashrei', 'אשרי', 55],
+  ['hal1', "הללוי-ה א'", 25], ['hal2', "הללוי-ה ב'", 45], ['hal3', "הללוי-ה ג'", 35], ['hal4', "הללוי-ה ד'", 20], ['hal5', "הללוי-ה ה'", 10],
+  ['leolam', "ברוך ה'", 10], ['vayevarech', 'ויברך דוד', 65], ['yashir', 'אז ישיר', 75], ['yishtabach', 'ישתבח', 20], ['kaddish2', 'חצי קדיש', 25, 'minyan'],
+  ['borchu', 'ברכו', 10, 'minyan'], ['yotzer', 'יוצר אור', 95], ['ahavas', 'אהבת עולם', 45], ['shema', 'שמע', 210], ['emes', 'אמת ויציב', 90], ['tehilos', 'תהלות לא-ל', 30],
+  ['shmone', 'שמונה עשרה', 420], ['chazara', 'חזרת הש"ץ', 360, 'minyan'],
+  ['tachanun', 'תחנון', 100, 'tachanun'], ['vehu', 'והוא רחום', 205, 'tachanun monthu'], ['shomer', 'שומר ישראל', 50, 'tachanun'], ['kaddish3', 'חצי קדיש', 25, 'minyan'],
+  ['leining', 'קריאת התורה', 350, 'minyan monthu'], ['kaddish8', 'חצי קדיש', 25, 'minyan monthu'],
+  ['ashrei2', 'אשרי', 50], ['lamnatzeach', 'למנצח', 20, 'tachanun'], ['uva', 'ובא לציון', 85], ['kaddish4', 'קדיש שלם', 40, 'minyan'], ['yehalelu', 'יהללו', 20, 'minyan monthu'],
+  ['tefilah', 'תפלה לדוד', 45, 'tachanun'], ['beis', 'בית יעקב', 40], ['shir', 'שיר של יום', 50], ['kaddish5', 'קדיש יתום', 35, 'minyan'],
+  ['ein', 'אין כאלקינו', 90], ['kaddish6', 'קדיש דרבנן', 55, 'minyan'], ['aleinu', 'עלינו', 50], ['kaddish7', 'קדיש יתום', 35, 'minyan'], ['altira', 'אל תירא', 10],
+];
+const read = key => { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } };
+const write = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* private window: works until it is closed */ } };
+
+// Each way has its own times. What is changed is kept on this device: seconds, stop after, and share (how much of the total it gets, next to the others).
+let mode = read('chazan-mode') === 'minyan' ? 'minyan' : 'yachid', mine, parts;
+function load() {
+  mine = read('chazan-' + mode) || {};
+  parts = PARTS.map(([id, name, seconds, when = '']) => ({ id, name, when, seconds: mine[id]?.[0] ?? seconds, stop: mine[id]?.[1] ?? false, share: mine[id]?.[2] ?? seconds }));
+}
+load();
+let noTachanun = read('chazan-no-tachanun');
+const today = () => new Date().toDateString();
+const gone = p => mode === 'yachid' && p.when.includes('minyan');
+/** Why a part is passed over today, or nothing when it is said. */
+const why = p => gone(p) ? 'gone' : !p.seconds ? 'skipped' : p.when.includes('tachanun') && noTachanun === today() ? 'no Tachanun' : p.when.includes('monthu') && ![1, 4].includes(new Date().getDay()) ? 'Mon & Thu' : '';
+const said = p => !why(p);
+
+/* Where we are. Everything is worked out from the time of day, so a locked phone or a reload never loses the place.
+   at: which part. since: when it started, or null when not running. spent: time in it before that. before: time in the parts already said.
+   times: how long each part took, for somebody who is being timed. ended: the parts he said to the end. */
+const fresh = () => ({ at: following(-1), since: null, spent: 0, before: 0, begun: false, done: false, touched: 0, times: {}, ended: {} });
+const following = i => parts.findIndex((p, j) => j > i && said(p));
+const previous = i => parts.findLastIndex((p, j) => j < i && said(p));
+// Somebody on the leaderboard is timed: nothing moves on by itself, and he presses Next when he has finished a part.
+let who = read('chazan-who') || '';
+let now = read('chazan-place');
+// Three hours after the last thing that happened, it is a new davening.
+const old = () => Date.now() - now.touched > 3 * 3600e3;
+if (!parts[now?.at]) now = fresh();
+now.times ||= {}; now.ended ||= {};
+
+const length = i => parts[i].seconds * 1000;
+const spent = () => now.spent + (now.since === null ? 0 : Date.now() - now.since);
+const waiting = () => now.since !== null && spent() >= length(now.at);
+const clock = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+const keep = (when = Date.now()) => { now.touched = when; write('chazan-place', now); };
+
+function finish() { now.before += spent(); Object.assign(now, { since: null, spent: 0, done: true }); awake(); submit(); keep(); }
+function goTo(i) {
+  const from = now.at, id = j => parts[j].id;
+  if (who) {
+    if (i === from) return;
+    now.times[id(from)] = spent();
+    if (i < 0 || i > from) now.ended[id(from)] = 1; else delete now.ended[id(i)];
+  }
+  if (i < 0) return finish();
+  // Going back to a part carries on with the time it had.
+  const running = now.since !== null, again = who && now.times[id(i)] || 0;
+  now.before += spent() - again;
+  Object.assign(now, { at: i, spent: again, since: running ? Date.now() : null, done: false });
+  keep();
+}
+/** Moves on by itself through every part whose time is up, unless it is set to stop there. */
+function moveOn() {
+  while (waiting() && !parts[now.at].stop && !who) {
+    const ended = Date.now() - (spent() - length(now.at)), next = following(now.at);
+    now.before += length(now.at);
+    if (next < 0) { Object.assign(now, { since: null, spent: 0, done: true }); awake(); }
+    else Object.assign(now, { at: next, spent: 0, since: ended });
+    keep(ended);
+  }
+}
+
+/* The screen stays on while the clock runs. */
+let lock = null;
+async function awake() {
+  try {
+    if (now.since !== null && !lock && document.visibilityState === 'visible') { lock = await navigator.wakeLock.request('screen'); lock.onrelease = () => { lock = null; }; if (now.since === null) lock.release(); }
+    else if (now.since === null && lock) await lock.release();
+  } catch { /* not allowed, such as when the battery is low */ }
+}
+document.addEventListener('visibilitychange', () => { awake(); show(); });
+
+let shown = null;
+function show() {
+  moveOn();
+  if (now.touched && old()) { if (!now.done) submit(); now = fresh(); write('chazan-place', now); awake(); } // (what somebody finished of a davening he left still counts)
+  const p = parts[now.at], so = spent(), full = length(now.at), over = waiting(), next = following(now.at), idle = !now.begun;
+  const left = full - so, share = now.done || !full ? 0 : Math.max(0, left / full);
+  for (const b of $('#mode').children) b.setAttribute('aria-pressed', b.dataset.mode === mode);
+  $('#clock').textContent = new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+  $('#name').textContent = now.done ? 'סיום' : p.name;
+  $('#left').textContent = now.done ? clock(Math.round(now.before / 1000)) : over ? '+' + clock(Math.floor(-left / 1000)) : clock(Math.ceil(left / 1000));
+  const line = now.done ? now.saved ? savedLine() : '' : next < 0 ? '' : 'הבא: ' + parts[next].name;
+  $('#next').textContent = line; $('#next').lang = now.done ? 'en' : 'he'; $('#next').dir = now.done ? 'ltr' : 'rtl';
+  $('#now').className = now.done ? '' : over ? 'over' : share < .15 ? 'last' : share < .35 ? 'soon' : '';
+  $('#fill').style.transform = `scaleX(${now.done || idle ? 0 : over ? 1 : share})`;
+  const rest = parts.reduce((t, x, i) => i > now.at && said(x) ? t + x.seconds * 1000 : t, now.done ? 0 : Math.max(0, left));
+  $('#total').textContent = now.done ? 'Total time' : idle ? `Takes ${clock(Math.round(rest / 1000))}` : `So far ${clock(Math.floor((now.before + so) / 1000))}`;
+  $('#ends').textContent = now.done ? 'Finished' : `Ends ${new Date(Date.now() + rest).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}`;
+  const timing = who && now.since !== null;
+  $('#go').textContent = now.done ? 'Start again' : idle ? 'Start' : timing ? next < 0 ? 'Finish' : 'Next' : over ? next < 0 ? 'Finish' : 'Start next' : now.since === null ? 'Continue' : 'Pause';
+  $('#go').dataset.who = idle || now.done ? who : '';
+  $('#over').hidden = !now.begun || now.since !== null || now.done; $('#ends').hidden = !$('#over').hidden;
+  $('#back').disabled = now.done || previous(now.at) < 0 && (idle || !!who);
+  $('#skip').textContent = timing ? 'Pause' : 'Next';
+  $('#skip').disabled = now.done || over && !who;
+  const state = [now.at, now.done, mode, today()].join('|');
+  if (state !== shown) {
+    if (shown?.split('|').slice(2).join() !== state.split('|').slice(2).join()) drawList();
+    shown = state;
+    [...$('#list').children].forEach((li, i) => {
+      const b = li.firstChild;
+      b.classList.toggle('said', now.done || i < now.at);
+      if (i === now.at && !now.done) { b.setAttribute('aria-current', 'step'); $('#list').scrollTo({ top: li.offsetTop - $('#list').offsetTop - 1 }); } else b.removeAttribute('aria-current');
+    });
+  }
+}
+
+function drawList() {
+  $('#list').innerHTML = parts.map((p, i) => `<li ${gone(p) ? 'hidden' : ''}><button class="part ${why(p) ? 'skip' : ''}" data-i="${i}" ${p.seconds ? '' : 'disabled'}><span>${p.name}</span><span>${why(p) || clock(p.seconds) + (p.stop ? ', then stop' : '')}</span></button></li>`).join('');
+  shown = null;
+}
+
+const pause = () => Object.assign(now, { spent: spent(), since: null });
+$('#go').onclick = () => {
+  if (now.done) { now = fresh(); }
+  if (now.since !== null && (who || waiting())) goTo(following(now.at));
+  else if (now.since !== null) pause();
+  else Object.assign(now, { since: Date.now(), begun: true });
+  keep(); awake(); show();
+};
+$('#skip').onclick = () => { if (who && now.since !== null) { pause(); keep(); awake(); } else goTo(following(now.at)); show(); };
+$('#back').onclick = () => { const i = previous(now.at); goTo(i < 0 ? now.at : i); show(); };
+$('#over').onclick = () => { now = fresh(); keep(); show(); };
+$('#list').onclick = e => { const b = e.target.closest('[data-i]'); if (b) { goTo(+b.dataset.i); show(); } };
+
+/* ---------- changing the times ---------- */
+
+function drawEdit() {
+  const label = p => p.name.replace(/"/g, '&quot;');
+  $('#edit tbody').innerHTML = parts.map((p, i) => `<tr data-i="${i}" ${gone(p) ? 'hidden' : ''} class="${why(p) ? 'skip' : ''}"><td><label><input type="checkbox" ${p.stop ? 'checked' : ''} aria-label="Stop after ${label(p)}"></label></td>
+    <td><span class="time"><button data-by="-5" aria-label="5 seconds less">−</button><input inputmode="numeric" autocomplete="off" value="${clock(p.seconds)}" aria-label="Time for ${label(p)}"><button data-by="5" aria-label="5 seconds more">+</button></span></td>
+    <td lang="he" dir="rtl">${p.name}${p.when.includes('monthu') ? '<small lang="en" dir="ltr">Mon &amp; Thu</small>' : ''}</td></tr>`).join('');
+  $('#notach').checked = noTachanun === today();
+  $('#sum input').value = clock(total());
+}
+
+function changed(i) {
+  const p = parts[i], row = $('#edit tbody').children[i];
+  mine[p.id] = [p.seconds, p.stop, p.share];
+  write('chazan-' + mode, mine);
+  row.classList.toggle('skip', !!why(p));
+  $('#sum input').value = clock(total());
+}
+const total = () => parts.filter(said).reduce((t, p) => t + p.seconds, 0);
+/** Splits a total between the parts said today, in steps of 5 seconds, so that they add up to exactly that total. The parts of other days go at the same speed. */
+function setTotal(seconds) {
+  seconds = Math.min(180 * 60, Math.max(10 * 60, seconds));
+  const on = parts.filter(said), all = on.reduce((t, p) => t + p.share, 0), exact = p => seconds * p.share / all;
+  for (const p of parts) if (p.seconds && !gone(p)) p.seconds = Math.max(5, Math.floor(exact(p) / 5) * 5);
+  let left = seconds - total();
+  for (const p of [...on].sort((a, b) => exact(b) - b.seconds - exact(a) + a.seconds)) if (left >= 5) { p.seconds += 5; left -= 5; }
+  on.reduce((a, b) => b.seconds > a.seconds ? b : a).seconds += left;
+  parts.forEach((p, i) => { if (gone(p)) return; p.seconds = Math.min(5999, p.seconds); $('#edit tbody').children[i].querySelector('.time input').value = clock(p.seconds); changed(i); });
+}
+function setTime(row, seconds) {
+  const i = +row.dataset.i;
+  // At least one part has to stay.
+  if (!seconds && parts.every((p, j) => j === i || !said(p))) seconds = 5;
+  parts[i].seconds = Math.min(5999, Math.max(0, seconds));
+  // A part that was changed keeps its size next to the others when the total is changed after it.
+  const rest = parts.filter((p, j) => j !== i && said(p)), sum = key => rest.reduce((t, p) => t + p[key], 0);
+  if (parts[i].seconds && rest.length) parts[i].share = parts[i].seconds * sum('share') / sum('seconds');
+  row.querySelector('.time input').value = clock(parts[i].seconds);
+  changed(i);
+}
+const typed = v => { const d = v.replace(/\D/g, '').slice(-4).padStart(3, '0'); return [+d.slice(0, -2), d.slice(-2)]; };
+let hold;
+const step = b => {
+  const row = b.closest('tr'), whole = row.id === 'sum', by = +b.dataset.by, s = whole ? total() : parts[row.dataset.i].seconds;
+  const to = (by > 0 ? Math.floor(s / by) : Math.ceil(s / -by) * -1) * by + by;
+  if (whole) setTotal(to); else setTime(row, to);
+};
+$('#edit').addEventListener('pointerdown', e => {
+  const b = e.target.closest('[data-by]');
+  if (!b) return;
+  delete b.dataset.held;
+  hold = setTimeout(() => { hold = setInterval(step, 90, b); b.dataset.held = 1; }, 450);
+});
+for (const end of ['pointerup', 'pointercancel', 'pointerleave']) $('#edit').addEventListener(end, () => { clearTimeout(hold); clearInterval(hold); });
+$('#edit').addEventListener('contextmenu', e => { if (e.target.closest('[data-by]')) e.preventDefault(); });
+$('#edit').addEventListener('click', e => { const b = e.target.closest('[data-by]'); if (!b) return; if (b.dataset.held) delete b.dataset.held; else step(b); });
+$('#edit').addEventListener('focusin', e => { if (e.target.inputMode) e.target.select(); });
+$('#edit').addEventListener('input', e => {
+  if (!e.target.inputMode || e.target.closest('#sum')) return;
+  const [m, s] = typed(e.target.value);
+  e.target.value = `${m}:${s}`;
+});
+$('#edit').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.inputMode) e.target.blur(); });
+$('#edit').addEventListener('change', e => {
+  const row = e.target.closest('tr');
+  if (!row) return;
+  if (row.id === 'sum') {
+    // 35 is 35 minutes, and 3530 or 35:30 is 35 and a half.
+    const v = e.target.value, d = v.replace(/\D/g, ''), [m, s] = v.includes(':') || d.length > 3 ? typed(v) : [+d, 0];
+    if (d) setTotal(m * 60 + +s); else e.target.value = clock(total());
+  } else if (e.target.type === 'checkbox') { parts[row.dataset.i].stop = e.target.checked; changed(+row.dataset.i); }
+  else { const [m, s] = typed(e.target.value); setTime(row, m * 60 + +s); }
+});
+/** After a change to which parts are said, the clock carries on from the same part, or from the next one that is said. */
+function redraw() {
+  if (!now.begun) now = fresh(); else if (!now.done && !said(parts[now.at])) goTo(following(now.at));
+  keep(); drawEdit(); drawList(); show();
+}
+$('#mode').onclick = e => { const b = e.target.closest('[data-mode]'); if (!b) return; mode = b.dataset.mode; write('chazan-mode', mode); load(); redraw(); if (page === 'board') { onePart = ''; drawBoard(); } };
+$('#notach').onchange = e => { noTachanun = e.target.checked ? today() : ''; write('chazan-no-tachanun', noTachanun); redraw(); };
+let page = 'clock';
+function turnTo(to) {
+  const from = page;
+  page = to;
+  document.activeElement?.blur();
+  document.body.classList.toggle('editing', page !== 'clock');
+  $('#edit').hidden = page !== 'edit'; $('#board').hidden = page !== 'board';
+  for (const id of ['now', 'info', 'keys', 'list']) $('#' + id).hidden = page !== 'clock';
+  $('#change').textContent = page === 'edit' ? 'Done' : 'Times'; $('#tops').textContent = page === 'board' ? 'Done' : 'Leaderboard';
+  if (from === 'edit') redraw();
+  if (page === 'edit') drawEdit();
+  if (page === 'board') { onePart = ''; drawBoard(); $('#board').scrollTop = 0; }
+}
+$('#change').onclick = () => turnTo(page === 'edit' ? 'clock' : 'edit');
+$('#tops').onclick = () => turnTo(page === 'board' ? 'clock' : 'board');
+
+/* ---------- the leaderboard ---------- */
+
+const NAMES = ['Zalman Bension', 'Yechezkel Binstok', 'Zalman Brashevitzky', 'Motti Groner', 'Yehuda Hertzel', 'Dovid Okunov', 'Mendel Zhurba'];
+const lastFirst = (a, b) => a.split(' ').at(-1).localeCompare(b.split(' ').at(-1)) || a.localeCompare(b);
+/** Every davening that was timed on this device: {at, name, way, parts: {id: seconds}}. */
+const davenings = () => read('chazan-davenings') || [];
+function submit() {
+  if (!who) return;
+  // A part passed over in less than a fifth of its usual time was not really said.
+  const parts = {};
+  for (const [id, , usual] of PARTS) { const s = Math.round((now.times[id] || 0) / 1000); if (now.ended[id] && s >= Math.max(1, usual / 5)) parts[id] = Math.min(7200, s); }
+  if (!Object.keys(parts).length) return;
+  now.saved = { at: now.done ? Date.now() : now.touched, name: who, way: mode, parts };
+  write('chazan-davenings', [...davenings(), now.saved]);
+}
+
+function drawNames() {
+  const names = [...NAMES].sort(lastFirst);
+  if (who && !names.includes(who)) choose('');
+  $('#me select').innerHTML = ['', ...names].map(n => `<option value="${plain(n)}" ${n === who ? 'selected' : ''}>${plain(n) || 'Nobody (not timed)'}</option>`).join('');
+  $('#me span').textContent = who || 'Your name';
+}
+const plain = t => t.replace(/[&<>"]/g, c => `&#${c.charCodeAt()};`);
+/** In the middle of a davening too: he may have started with the name of whoever was here before. */
+function choose(name) {
+  who = name; write('chazan-who', who);
+}
+$('#me select').onchange = e => { choose(e.target.value); drawNames(); if (page === 'board') drawBoard(); show(); };
+
+/* The whole davening is from הודו to עלינו, and leaves out what is not said every day, so that all days are equal. */
+const ORDER = PARTS.map(p => p[0]), WHOLE = PARTS.slice(ORDER.indexOf('hodu'), ORDER.indexOf('aleinu') + 1).filter(p => !/tachanun|monthu/.test(p[3] || ''));
+const needed = way => WHOLE.filter(p => way === 'minyan' || !p[3]).map(p => p[0]);
+const whole = row => needed(row.way).reduce((t, id) => t + (row.parts[id] || NaN), 0);
+function savedLine() {
+  const t = whole(now.saved), missing = needed(now.saved.way).filter(id => !now.saved.parts[id]).length;
+  return t ? `Saved: הודו to עלינו in ${clock(t)}` : `Parts saved. ${missing} missing for the whole davening.`;
+}
+
+let since = 'all', onePart = '';
+function drawBoard() {
+  const from = new Date(); from.setHours(0, 0, 0, 0); if (since === 'week') from.setDate(from.getDate() - from.getDay());
+  const rows = davenings().filter(r => r.way === mode && (since === 'all' || r.at >= from));
+  /** Everybody who has a time for this, fastest first. The same time is the same place. */
+  const rank = get => {
+    const list = NAMES.map(name => { const all = rows.filter(r => r.name === name).map(r => [get(r), r.at]).filter(x => x[0] > 0); const best = all.length && all.reduce((a, b) => b[0] < a[0] ? b : a); return { name, count: all.length, best: best[0], at: best[1], average: all.reduce((t, x) => t + x[0], 0) / all.length }; });
+    const timed = list.filter(x => x.count).sort((a, b) => a.best - b.best || lastFirst(a.name, b.name));
+    timed.forEach(x => { x.place = 1 + timed.filter(y => y.best < x.best).length; });
+    return [...timed, ...list.filter(x => !x.count).sort((a, b) => lastFirst(a.name, b.name))];
+  };
+  const shownParts = PARTS.filter(p => mode === 'minyan' || !(p[3] || '').includes('minyan')).map(([id, name]) => ({ id, name, list: rank(r => r.parts[id]) }));
+  const firsts = name => shownParts.filter(p => p.list.some(x => x.place === 1 && x.name === name)).length;
+  const day = at => new Date(at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  const people = (list, more) => `<ol>${list.map(x => `<li class="who ${x.name === who ? 'me' : ''} ${x.count ? '' : 'none'}"><span>${x.place || ''}</span><span>${plain(x.name)}${x.count || more(x) ? `<small>${more(x)}</small>` : ''}</span><b>${x.count ? clock(x.best) : '–'}</b></li>`).join('')}</ol>`;
+  const about = x => x.count ? `${day(x.at)}${x.count > 1 ? `, ${x.count} times, average ${clock(Math.round(x.average))}` : ''}` : '';
+  const one = shownParts.find(p => p.id === onePart);
+  for (const b of $('#since').children) b.setAttribute('aria-pressed', b.dataset.since === since);
+  $('#boards').innerHTML = one ? `<button class="back">All parts</button><h2 lang="he">${one.name}</h2>${people(one.list, about)}`
+    : `${who ? '' : '<p class="hint">Choose your name at the top. Then press Next on the clock each time you finish a part, and your times go here.</p>'}
+      <h2>Whole davening</h2><p>הודו to עלינו, without Tachanun and leining, so that every day is equal.</p>
+      ${people(rank(whole), x => [about(x), firsts(x.name) && `first in ${firsts(x.name)} part${firsts(x.name) > 1 ? 's' : ''}`].filter(Boolean).join(', '))}
+      <h2>Each part</h2><p>The fastest. Press a part to see everybody.</p>
+      <ol>${shownParts.map(p => { const top = p.list.filter(x => x.place === 1); return `<li><button class="each" data-part="${p.id}" ${top.length ? '' : 'disabled'}><span>${top.length ? `<b>${clock(top[0].best)}</b> ${top.map(x => plain(x.name)).join(', ')}` : '–'}</span><span lang="he" dir="rtl">${p.name}</span></button></li>`; }).join('')}</ol>`;
+}
+let boardAt = 0;
+$('#board').onclick = e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.dataset.since) since = b.dataset.since;
+  else if (b.dataset.part) { boardAt = $('#board').scrollTop; onePart = b.dataset.part; }
+  else onePart = '';
+  drawBoard();
+  if (b.dataset.part) $('#board').scrollTop = 0; else if (!b.dataset.since) $('#board').scrollTop = boardAt;
+};
+
+drawNames();
+drawList(); show(); awake();
+setInterval(() => { if (page === 'edit') moveOn(); else show(); }, 200);
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
