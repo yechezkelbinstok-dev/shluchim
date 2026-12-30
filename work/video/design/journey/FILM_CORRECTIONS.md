@@ -921,3 +921,7 @@ Counted on the last picture of Part 3 (dots / how many lie on top of each other)
      - Tests are short parts from now on (the time goes by the seconds; where only names change, only the names are drawn again).
      - Test part: alter_rebbe 8500 to 9500 (the ride to Minsk of 1783 and the zoom back in to Liozna). WHITE RUSSIA at one place, 29.3 E 54.83 N, over both sides of the border of 1772; letters 25.7 px at 2.1 px/km, 41 px at 3.9 (RGROW .75 in film.spread). Clear of all the towns and of his line in the part.
      - For the whole of clip 2, if they like it: POLAND-LITHUANIA stands right under the name on the ride to Vilna (frame 5800) and has to move; Mohilev small; OTTOMAN EMPIRE centered with the view at the border 60 px lower (tried in scratchpad w/q335/film_try.py, part1_try.json).
+
+343. (Dec 30, on Test_White_Russia.mp4) "Why is it basically the same oapcity as country names tho"
+     - True: letters on the picture 93 (region) against 89 and 90 (countries), the land 193. The strength (RAL 180) came from when the letters were small and thin (314) and was left as it was when they grew.
+     - A region is clearly lighter than a country, at every zoom. RAL 115 (letters 132 to 134): lighter far and close, still readable; 90 gets lost from far away. Test part drawn again: Test_White_Russia_2.mp4.
