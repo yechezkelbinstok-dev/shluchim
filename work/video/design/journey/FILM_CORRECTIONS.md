@@ -895,3 +895,4 @@ Counted on the last picture of Part 3 (dots / how many lie on top of each other)
      - Polotzk went half under the year as the camera left Horodok: its name stands to the lower right there. New check: under.py.
      - One flicker of the map at a seam (frame 9000), because one piece was drawn before the last change of the camera. New check: joins.py. After a change of the camera draw every piece again whose frames, or the 80 frames beside them, are touched.
      - The camera in the last half second of clip 1 differs by at most 0.015 px (not visible); the approved file itself is untouched.
+     - Sent as Part1_clip2_v4.mp4 (Dec 30); its code: test_dec27/film_clip2.py, names: names_plan of commit bfd57eab. Waiting for the owner's word. Clip 3 (frames 10160 to 14520) is begun meanwhile.
