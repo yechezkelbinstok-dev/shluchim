@@ -148,6 +148,11 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
   towns as UA_NAMES has them (Zhitomir, Odessa, Berdichev...). The sources keep the official names; add a town there.
   The rebuild also caught up: Poway (117565) and Melbourne CBD (118342) left the growth maps, as formerly-under-Merkos
   listings do.
+- **Hebrew years in Chabad's order: תשד״מ, not תשמ״ד.** Owner, Dec 30: "mem daled is meant to be daled mem ... for all
+  other years that chabad traditionally changes things around to not spell a bad thing". `CHABAD_YEARS` before each
+  page's year letters (gem in growth, history, politics, tanya; polGem in index): 5672 תער״ב, 5698 תרח״צ, 5744 תשד״מ,
+  5751 תנש״א, the four years 5500-5799 that Chabadpedia writes mostly rearranged (counted over all its articles; the
+  usual order for every other year). Our own text in data/history-records.json too; quotes keep the source's spelling.
 - **"Yossel", two s.** Owner, Dec 30: "Yossel two s". Yossel Gutnick (Australia) and Yossel Aharonov (Israel), in
   every file that had "Yosel" (shetachim, head-ages, head-photos, world-shetach-history, research, former-heads.mjs).
 - **Seven more Israeli cities with their head shliach (25 in all).** Owner, Dec 29: "is holon under gurary ? Look it up

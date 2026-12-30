@@ -385,7 +385,12 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.35 var(--font); ov
       return of;
     } catch (e) { return (d) => d.getUTCFullYear() + 3760 + (d.getUTCMonth() > 8 || (d.getUTCMonth() === 8 && d.getUTCDate() >= 20) ? 1 : 0); }
   })();
+  // (the years Chabad writes in another order, so as not to spell a bad word: תער״ב not תרע״ב, תרח״צ not תרצ״ח, תשד״מ not
+  // תשמ״ד, תנש״א not תשנ״א, as Chabadpedia writes them; owner, Dec 30: "mem daled is meant to be daled mem ... for all other
+  // years that chabad traditionally changes things around to not spell a bad thing")
+  const CHABAD_YEARS = { 672: 'תער״ב', 698: 'תרח״צ', 744: 'תשד״מ', 751: 'תנש״א' };
   function gem(n) {
+    if (CHABAD_YEARS[n]) return CHABAD_YEARS[n];
     const ones = ['', 'א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ז', 'ח', 'ט'], tens = ['', 'י', 'כ', 'ל', 'מ', 'נ', 'ס', 'ע', 'פ', 'צ'], hund = ['', 'ק', 'ר', 'ש', 'ת'];
     let h = Math.floor(n / 100), s = ''; const r = n % 100;
     while (h > 4) { s += 'ת'; h -= 4; }

@@ -4860,7 +4860,11 @@ const nameCity = (name, city) => `${esc(name)}${city && !flatName(name).includes
   const polName = (n) => polTitle(HE && POL.names_he && POL.names_he[n] ? POL.names_he[n] : n);
   // (years as on the growth and politics pages: Hebrew years unless switched off there; in Hebrew in letters, in English
   // as 5768, or in letters too where asked)
-  const polGem = (n) => { const ones = ['', 'א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ז', 'ח', 'ט'], tens = ['', 'י', 'כ', 'ל', 'מ', 'נ', 'ס', 'ע', 'פ', 'צ'], hund = ['', 'ק', 'ר', 'ש', 'ת'];
+  // (the years Chabad writes in another order, so as not to spell a bad word: תער״ב not תרע״ב, תרח״צ not תרצ״ח, תשד״מ not
+  // תשמ״ד, תנש״א not תשנ״א, as Chabadpedia writes them; owner, Dec 30: "mem daled is meant to be daled mem ... for all other
+  // years that chabad traditionally changes things around to not spell a bad thing")
+  const CHABAD_YEARS = { 672: 'תער״ב', 698: 'תרח״צ', 744: 'תשד״מ', 751: 'תנש״א' };
+  const polGem = (n) => { if (CHABAD_YEARS[n]) return CHABAD_YEARS[n]; const ones = ['', 'א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ז', 'ח', 'ט'], tens = ['', 'י', 'כ', 'ל', 'מ', 'נ', 'ס', 'ע', 'פ', 'צ'], hund = ['', 'ק', 'ר', 'ש', 'ת'];
     let h = Math.floor(n / 100), x = ''; const r = n % 100; while (h > 4) { x += 'ת'; h -= 4; }
     x += hund[h] + (r === 15 ? 'טו' : r === 16 ? 'טז' : tens[Math.floor(r / 10)] + ones[r % 10]); return x.length > 1 ? `${x.slice(0, -1)}״${x.slice(-1)}` : `${x}׳`; };
   const polYear = (d) => {
