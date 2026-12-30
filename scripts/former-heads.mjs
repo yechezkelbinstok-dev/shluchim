@@ -14,7 +14,7 @@ const shetachim = read('web/data/shetachim.json');
 const byId = new Map((Array.isArray(shetachim) ? shetachim : shetachim.shetachim).map((s) => [s.id, s]));
 const NOT_A_MAN = /family$|^Hanholo|^Vaad|^The Rebbe$|^The Frierdiker Rebbe$|council|committee/i;
 const flat = (n) => String(n || '').toLowerCase().replace(/^(rabbi|reb|rebbetzin) /, '').replace(/[^a-z ]/g, '');
-// the same man under two spellings (Avremel / Avrohom Gurary, Yosel / Yosef Yitzchak Aharonov): the last name, and the
+// the same man under two spellings (Avremel / Avrohom Gurary, Yossel / Yosef Yitzchak Aharonov): the last name, and the
 // first name or its nickname (not just its first letter: Moshe and Mendy Herson are father and son)
 const NICK = { avremel: 'avraham', avrohom: 'avraham', avraham: 'avraham', abraham: 'avraham', yosel: 'yosef', yossel: 'yosef',
   yossi: 'yosef', yosef: 'yosef', joseph: 'yosef', benjy: 'bentzion', bentzion: 'bentzion', mendy: 'menachem', mendel: 'menachem',

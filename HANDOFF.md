@@ -148,6 +148,8 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
   towns as UA_NAMES has them (Zhitomir, Odessa, Berdichev...). The sources keep the official names; add a town there.
   The rebuild also caught up: Poway (117565) and Melbourne CBD (118342) left the growth maps, as formerly-under-Merkos
   listings do.
+- **"Yossel", two s.** Owner, Dec 30: "Yossel two s". Yossel Gutnick (Australia) and Yossel Aharonov (Israel), in
+  every file that had "Yosel" (shetachim, head-ages, head-photos, world-shetach-history, research, former-heads.mjs).
 - **Seven more Israeli cities with their head shliach (25 in all).** Owner, Dec 29: "is holon under gurary ? Look it up
   And are there other Israeli cities you didn't properly put the heads of". Holon (Dovid Gurary), Nes Ziona (Sagee
   Har-Shefer), Sderot (Moshe Zeev Pizam), Nof HaGalil (Shimshon Halperin), Ofakim (Yisroel Hershkovitz), Beit She'an

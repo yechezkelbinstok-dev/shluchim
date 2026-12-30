@@ -1813,7 +1813,7 @@
       "id": "israel",
       "name": "Israel",
       "short": "Isr.",
-      "headShliach": "Yosel Aharonov",
+      "headShliach": "Yossel Aharonov",
       "vaad": "Vaad of Tzeirei Agudas Chabad",
       "vaadMembers": [
         {"firstName": "Arik", "lastName": "Lipsker", "town": "Rechovot"},
@@ -1992,7 +1992,7 @@
       "id": "victoria",
       "name": "Australia",
       "short": "Aus.",
-      "headShliach": "Chaim Tzvi Groner; Yosel Gutnick",
+      "headShliach": "Chaim Tzvi Groner; Yossel Gutnick",
       "territory": [
         "AU-VIC",
         "AU-QLD",
@@ -2007,7 +2007,7 @@
         },
         {
           "centerId": "117777",
-          "for": "Yosel Gutnick"
+          "for": "Yossel Gutnick"
         }
       ]
     },

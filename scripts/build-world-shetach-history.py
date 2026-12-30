@@ -108,7 +108,7 @@ put('india', H(None, '2000', how='assumed', conf='low', note="A territory of Tha
 put('israel',
   H('Vaad of Tzeirei Agudas Chabad', '1951', he='ועד צעירי אגודת חב״ד', sources=[src('https://chabadlibrary.org/books/1200780421', "Igros Kodesh vol 4, letter 1,184 (9 Elul 5711), to the 'ועד צעירי אגודת חב\"ד'", **FY('118095'))], note='Organized in summer 5711. Its chairman before 5718 is not found.'),
   H('Yisrael Leibov', '1958', heb=5718, he='ישראל לייבוב', sources=[cp('ישראל לייבוב', 'בשנת תשי"ד, מונה למרכז הפעילות של צעירי אגודת חב"ד, ובשנת ה\'תשי"ח הפך ליו"ר')], note='Chairman until his passing on 19 Adar 5754 (2 Mar 1994).'),
-  H('Yosel Aharonov', '1994-03', how='stated', conf='medium', he='יוסל אהרונוב', sources=[cp('יוסף יצחק אהרונוב', 'ובשנת תשמ"ז מונה למנכ"ל הארגון ולאחר מכן ליושב הראש שלו'), src('https://www.hamichlol.org.il/יוסף_יצחק_אהרונוב', 'Hamichlol: chairman in 5754, after Rabbi Leibov\'s passing (search excerpt)')], note='Director-general from 5747.'))
+  H('Yossel Aharonov', '1994-03', how='stated', conf='medium', he='יוסל אהרונוב', sources=[cp('יוסף יצחק אהרונוב', 'ובשנת תשמ"ז מונה למנכ"ל הארגון ולאחר מכן ליושב הראש שלו'), src('https://www.hamichlol.org.il/יוסף_יצחק_אהרונוב', 'Hamichlol: chairman in 5754, after Rabbi Leibov\'s passing (search excerpt)')], note='Director-general from 5747.'))
 put('turkey', H('Mendy Chitrik', '2001', conf='medium', he='מענדי חיטריק', sources=[src('https://en.wikipedia.org/wiki/Mendy_Chitrik', 'Wikipedia: moved to Istanbul in 2001 (search excerpt)')], note='Rabbi of the Ashkenazi community from 2003.'))
 put('united-arab-emirates', H('Levi Duchman', '2020-10', he='לוי דוכמן', sources=[src(None, "CrownHeights.info, 24 Oct 2020: 'the Chabad-Lubavitch movement announced its appointment of Rabbi Levi Duchman ... as the Chabad emissary to the UAE'", **FY('4920073'))]))
 put('qatar', H('Eli Chitrik', None, how='range', conf='low', bound={'after': '2022-11', 'by': '2026-12-06'}, he='אלי חיטריק', sources=[src('https://timesofisrael.com/qatars-jewish-community-holds-its-first-public-hanukkah-lighting/', "Times of Israel (JTA), Dec 2026: 'the Chabad rabbi of Qatar's Jewish community' (search excerpt)")], note='At the World Cup (Nov 2022) he ran a temporary kosher service and Qatar had no resident emissary (JTA, 22 Nov 2022).'))
@@ -131,7 +131,7 @@ put('reunion', H('Menahem Mendel Sibony', '2018', how='list', conf='low', he='מ
 # ---------- Oceania ----------
 put('victoria',
   H('Yitzchak Dovid Groner', '1958', heb=5718, he='יצחק דוד גרונר', sources=[cp('יצחק דוד גרונר', 'ובשנת תשי"ח נשלח על ידי הרבי לאוסטרליה והקים שם מעצמה של מוסדות ופעילות')], note='Passed away 4 Tammuz 5768 (7 July 2008).'),
-  H('Chaim Tzvi Groner; Yosel Gutnick', None, how='range', conf='low', bound={'after': '2008-07-07'}, he='חיים צבי גרונר; יוסל גוטניק', note='Rabbi Chaim Tzvi Groner replaced his father (Chabadpedia, English). When Rabbi Gutnick took his part is not found.'))
+  H('Chaim Tzvi Groner; Yossel Gutnick', None, how='range', conf='low', bound={'after': '2008-07-07'}, he='חיים צבי גרונר; יוסל גוטניק', note='Rabbi Chaim Tzvi Groner replaced his father (Chabadpedia, English). When Rabbi Gutnick took his part is not found.'))
 put('new-south-wales', H('Pinchus Feldman', '1968', heb=5728, he='פנחס פלדמן', sources=[cp('פנחס פלדמן', 'בשנת תשכ"ח נשלח על ידי הרבי לאוסטרליה')]))
 put('tasmania', H('Yossi Gordon', '1984', conf='medium', he='יוסי גורדון', sources=[src('https://www.chabadtas.com/templates/articlecco_cdo/aid/3826619/jewish/Our-Team.htm', 'Chabad of Tasmania, Our Team: founded in 1984 (search excerpt)')], note='From Melbourne, as visiting rabbi; his son Rabbi Yochanan Gordon lives there from Sept 2011.'))
 put('new-zealand', H('Menachem Mendel Goldstein', '2007', conf='medium', he='מנחם מענדל גולדשטיין', sources=[src('https://www.lubavitch.com/chabad-to-open-kosher-restaurant-in-christchurch-nz/', "CrownHeights.info/Lubavitch.com, 14 May 2008: 'Since their arrival from Brooklyn, NY, a year ago'", **FY('extra-chabad-new-zealand'))]))
@@ -183,7 +183,7 @@ def org(h, he, members=None):
 org(heads['united-kingdom'][-1], 'הנהלת חב״ד ליובאוויטש בבריטניה', S['united-kingdom'].get('vaadMembers'))
 org(heads['israel'][0], 'ועד צעירי אגודת חב״ד')
 v = heads['victoria'][-1]
-v.update({'head': 'Chaim Tzvi Groner', 'he': 'חיים צבי גרונר', 'with': [{'name': 'Yosel Gutnick', 'he': 'יוסל גוטניק', 'role': 'Head shliach', 'roleHe': 'שליח ראשי'}]})
+v.update({'head': 'Chaim Tzvi Groner', 'he': 'חיים צבי גרונר', 'with': [{'name': 'Yossel Gutnick', 'he': 'יוסל גוטניק', 'role': 'Head shliach', 'roleHe': 'שליח ראשי'}]})
 # Saudi Arabia: two, as Australia (owner, Dec 27: "Make Saudi Arabia also like Australia with another shliach Mendel Azimov")
 sa = heads['saudi-arabia'][-1]
 # disputed between the two (owner, Dec 27: "You could do head shliach disputed for Saudi Arabia")
