@@ -1,7 +1,7 @@
 # every join of two pieces, from the pieces themselves: the change over the join against the changes beside it: python3 joins.py CLIP FIRST LAST   (a flicker of the map shows here)
 import cv2,sys,numpy as np
 from concurrent.futures import ThreadPoolExecutor
-cv2.setNumThreads(1); P='/tmp/claude-0/s/744041121381/scratchpad/ex_out2/pieces/'; c,A,B=sys.argv[1],int(sys.argv[2]),int(sys.argv[3])
+cv2.setNumThreads(1); import os; P=os.environ.get('PIECES','/tmp/claude-0/s/744041121381/scratchpad/ex_out4/pieces/'); c,A,B=sys.argv[1],int(sys.argv[2]),int(sys.argv[3])
 g=lambda f:cv2.cvtColor(f[170:],cv2.COLOR_BGR2GRAY).astype(np.float32)
 def two(n,k):
     v=cv2.VideoCapture(f'{P}{c}.{n:05d}.mp4'); v.set(1,k); return [g(v.read()[1]) for _ in range(3)]

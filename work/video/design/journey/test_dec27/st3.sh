@@ -10,5 +10,5 @@ L 10160 10600 'POLAND–LITHUANIA|1745-01-01' 10400 ${PL:-532 500}
 L 10160 11400 'RUSSIAN EMPIRE|1745-01-01' 10760 ${RU:-1490 233}; L 11400 14530 'RUSSIAN EMPIRE|1745-01-01' 12001 ${RU2:-1620 570}
 L 10160 14530 'T’CHUM HAMOSHAV|1791-12-23' 10760 ${TC:-950 610}; L 10160 11400 'PRUSSIA|1745-01-01' 10760 ${PR:-240 290}; L 10160 11400 'AUSTRIA|1745-01-01' 10760 ${AU:-285 735}
 python3 - <<'P'
-import json; p='names_plan/part1.json'; J=json.load(open(p)); o=J['lands']['0']['on']; o[:]=[[x[0],10548,False,42] if x[0]==10160 else x for x in o]; print('POLAND-LITHUANIA',[x for x in o if x[1]>9000]); json.dump(J,open(p,'w'))
+import json; p='names_plan/part1.json'; J=json.load(open(p)); o=J['lands']['0']['on']; o[:]=[[x[0],10452,False,30] if x[0]==10160 else x for x in o]; print('POLAND-LITHUANIA',[x for x in o if x[1]>9000]); json.dump(J,open(p,'w'))
 P
