@@ -3,3 +3,6 @@ node_modules/
 __pycache__/
 work/igros/candidates.json
 work/igros/byplace.json
+
+# Vercel builds the site into site/ (scripts/vercel-site.sh)
+site/

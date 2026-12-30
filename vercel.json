@@ -1,0 +1,8 @@
+{
+  "framework": null,
+  "installCommand": "echo nothing to install",
+  "buildCommand": "sh scripts/vercel-site.sh",
+  "outputDirectory": "site",
+  "ignoreCommand": "sh scripts/vercel-skip.sh",
+  "git": { "deploymentEnabled": { "ccr-b30fdf09-xr6gtz": false } }
+}
