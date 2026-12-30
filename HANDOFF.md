@@ -167,6 +167,29 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
   back on a names tile loading or the whole map going idle; zoomed back in, their tiles were in memory (no load) while
   the base map's were still coming, so they stayed off. Now they come back the first frame they're laid out (a `render`
   check), within 1.5 s at most, with a 180 ms fade. Tested by making the base map's tiles hang: old code stuck, new back.
+- **"ben"/"bas", hometowns, and more fathers (Dec 30).** Owner: "Ben and Bas not daughter and son of. You can also maybe even
+  say where they're from or whatever. Because it's also in all the l'chaim and stuff and weddings and stuff, and you have all
+  that data ... so maybe you can add more like fathers and place they're from and etc." The card's line is now
+  "from Columbia, Maryland · bas Rabbi Hillel Baron ›" (Hebrew "מקולומביה, מרילנד · בת הרב ..."). Never "son of"/"daughter of".
+  - Hometowns: data/hometowns.json (`person`, `spouse`, `centers`, `from`, `fromHe`, `source`); the build puts `from`/`fromHe` on
+    the person. Two sources: the l'chaim and wedding posts ("of [town]"), for couples matched to them by both first names, his
+    last name and her maiden name; and Chabadpedia's own articles (born, or grew up, there). Not listed where it's the town the
+    house is in. Big cities alone, others with the state or country; Tzfas, Yerushalayim, S. Paulo. The owner's own three
+    (`from` in maiden-names.json: Matusof, Groner, Greenberg) are in it too.
+  - With no hometown known, a father who's on the map in another town shows it: "ben Rabbi Zalman Levertov of Phoenix ›" (the
+    build's `away`).
+  - More fathers: the other way around from way 1 below. A father's Chabadpedia article lists his sons, daughters and
+    sons-in-law and where they are; the line has to fit the person on the map (last name, first names, town; in the big Chabad
+    towns a job at that house). Two different fathers, mothers' articles and doubtful spellings were left out. Dead against
+    alive is checked too, so a grandson isn't given for his grandfather's namesake. Also a few by the town rule (way 2) and four
+    that the posts name themselves ("bas R' Levi").
+  - The line often calls the town something else than the map does (Hunter College for New York, Karkur for Pardes Chana),
+    so about 155 more were picked by eye from the lines whose name fits exactly one man on the map: Yossi Groner, Avrohom
+    Altein, Yisroel Rosenfeld and so on. Where the town could be another man's, it was left out.
+  - Maiden names came with them, and from posts held back before, now that the town or an uncommon first name settles whose they
+    are; and 48 wives chabad.org doesn't list, whom their father's article names (`add` in maiden-names.json).
+  - The posts themselves (COLlive category 46, Anash.org category 7, 5,869 of them) aren't in the repo; they were pulled again
+    into the session's scratchpad.
 - **Fathers (data/fathers.json, 591 people; 709 on the map with a father in all).** Owner, Dec 29: "even if someone's
   father isn't necessarily on shluchus, I think you should still have people's father. And I'm sure you can easily do it
   from all the people you have over there." The card shows it quietly at the end of the line, after the job: "· son of

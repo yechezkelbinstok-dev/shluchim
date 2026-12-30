@@ -1499,6 +1499,7 @@ async function main() {
   // wives"): née X / לבית X after her name, at every center where she and her husband are both listed by those names
   // (both names exact, so a same-named couple's daughter-in-law at another center isn't marked)
   const maidenFile = at('data', 'maiden-names.json');
+  let markMaiden = null;
   if (fs.existsSync(maidenFile)) {
     const key = (p) => `${(p.firstName || '').trim()} ${(p.lastName || '').trim()}`;
     const wives = readJSON(maidenFile).wives || [];
@@ -1520,8 +1521,11 @@ async function main() {
         added++;
       }
     }
-    let marked = 0;
-    for (const m of wives) {
+    // (twice: again after data/added-shluchim.json, whose wives aren't in yet; Dec 30)
+    let marked = 0, missed = wives;
+    markMaiden = (last) => {
+    const list = missed; missed = [];
+    for (const m of list) {
       let hits = 0;
       for (const c of centers) {
         // `centers` on a plain entry: she's listed there without him (Rivkah Groner at Ohel Chana)
@@ -1534,10 +1538,12 @@ async function main() {
         const parents = m.father ? { father: m.father, ...(m.fatherHe ? { fatherHe: m.fatherHe } : {}), ...(m.fatherCenter ? { parentsAt: m.fatherCenter } : {}) } : {};
         c.personnel = c.personnel.map((p) => (key(p) === m.wife ? (hits++, { ...p, nee: m.nee, neeHe: m.neeHe, ...his, ...parents }) : p));
       }
-      if (!hits) console.warn(`maiden-names: ${m.wife} (wife of ${m.husband}) isn't listed with him anywhere`);
+      if (!hits) { missed.push(m); if (last) console.warn(`maiden-names: ${m.wife} (wife of ${m.husband}) isn't listed with him anywhere`); }
       else marked++;
     }
-    console.log(`maiden names: ${marked} wives (${added} of them added where chabad.org doesn't list her)`);
+    if (last) console.log(`maiden names: ${marked} wives (${added} of them added where chabad.org doesn't list her)`);
+    };
+    markMaiden(false);
   }
   // Shluchos chabad.org doesn't list (data/added-shluchim.json; the owner, Dec 24, on the roll call's count being higher
   // than the map's: "I wonder how much that could be remedied between the Rebbe's impact and like col anash etc"):
@@ -1597,6 +1603,7 @@ async function main() {
     }
     console.log(`added shluchim: ${n} wives, ${nc} couples (The Rebbe's Impact, news posts), ${ns} on a center's staff`);
   }
+  if (markMaiden) markMaiden(true);
 
   // Each person's father (data/fathers.json; owner, Dec 29: "even if someone's father isn't necessarily on shluchus, I
   // think you should still have people's father. And I'm sure you can easily do it from all the people you have over
@@ -1643,6 +1650,33 @@ async function main() {
     console.log(`marriages: ${n} wives marked from data/marriages.json, ${all} in all`);
   }
   applyFathers();
+
+  // Where people are from (data/hometowns.json; owner, Dec 30: "You can also maybe even say where they're from or
+  // whatever. Because it's also in all the l'chaim and stuff and weddings and stuff"): from the l'chaim posts, and
+  // from Chabadpedia where a shliach has his own article
+  const homesFile = at('data', 'hometowns.json');
+  if (fs.existsSync(homesFile)) {
+    const key = (p) => `${(p.firstName || '').trim()} ${(p.lastName || '').trim()}`;
+    let n = 0;
+    for (const f of readJSON(homesFile).people || []) {
+      for (const id of f.centers || []) {
+        const c = centers.find((x) => x.id === id);
+        const i = c && c.personnel ? c.personnel.findIndex((p) => key(p) === f.person) : -1;
+        if (i < 0) { console.warn(`hometowns: ${f.person} isn't at center ${id}`); continue; }
+        c.personnel = c.personnel.map((p, j) => (j === i ? { ...p, from: f.from, ...(f.fromHe ? { fromHe: f.fromHe } : {}) } : p));
+        n++;
+      }
+    }
+    console.log(`hometowns: ${n} people (L'Chaim posts, Chabadpedia)`);
+  }
+  // (with no hometown known, the father's town says it where his house is in another town: the card's "ben Rabbi X of Phoenix")
+  {
+    const cityOf = new Map(centers.map((c) => [c.id, c.city]));
+    for (const c of centers) {
+      if (!(c.personnel || []).some((p) => p.parentsAt && p.father && !p.from)) continue;
+      c.personnel = c.personnel.map((p) => (p.parentsAt && p.father && !p.from && cityOf.get(p.parentsAt) && cityOf.get(p.parentsAt) !== c.city ? { ...p, away: true } : p));
+    }
+  }
 
   const shetachData = readJSON(at('data', 'shetachim.json'));
   const { pieces, split, key: geoKey } = await geometry(shetachData);
