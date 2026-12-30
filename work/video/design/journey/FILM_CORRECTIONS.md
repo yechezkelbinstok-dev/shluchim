@@ -882,3 +882,8 @@ Counted on the last picture of Part 3 (dots / how many lie on top of each other)
 
 332. (Dec 30, on v11.) "Also, I think I approve this clip."
      - The first clip (alter_rebbe frames 0 to 5400, v11) is approved and left alone from here on: the code and plans it was made with are in test_dec27/ (film.py, w1.json, o1.json). If a later fix would change it, they are told first.
+
+333. (Dec 30.) "yeah go ahead with the next clip" (Vilna, Horodok, setting out for Eretz Yisroel; the second clip of Part 1, from frame 5400).
+
+334. (Dec 30, while the second clip was being planned.) "Wasn't there a point when you decided it didn't make sense to have every country name be the same size? Or is that only later on, like when, for example, the Friedrirke Rebbe is going through Europe?"
+     - A question. The answer, from countries.py: the sizes differ over the whole film, by country, also in the first clip: RUSSIAN EMPIRE 30, AUSTRIA 28, POLAND–LITHUANIA 27, OTTOMAN EMPIRE 20, PRUSSIA 19; later from FRANCE 30 down to ALBANIA, PORTUGAL and LEBANON 17. A name keeps its size through every zoom.
