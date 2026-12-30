@@ -245,7 +245,7 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
 - **Mrs. Chani Hertzel** at the Shluchim Office (117979), principal of the Nigri Jewish Online School (Anash.org, Aug 2021),
   through a new `staff` list in added-shluchim.json (build-data adds them at the end of the list). Her husband isn't known.
 
-## ▶ Dec 30: the davening clock, davening/ (LIVE)
+## ▶ Dec 30: the davening clock, davening/ (pushed; check that it is live)
 
 - **davening/index.html (owner, Dec 29: "I want to make a chazan clock"; Dec 30: "rename this. I don't like" the word
   chazan):** a timer for each part of weekday Shacharis, for a yachid (what it opens on: "it's mainly in the shluchim
@@ -267,6 +267,13 @@ their head-photos.json entries now `keep: true` with the old crop in the note). 
   everybody's (owner, Dec 30: "we're just using the computer for everything"). A first version with a GitHub
   key pasted in was taken out (owner: "Why can't you make the leaderboard properly?"). Don't use the map's edit key for it.
 - **Test:** `node --test --test-concurrency=4 scripts/davening.test.cjs` (Playwright, about 40 s).
+- **GitHub was not publishing on Dec 30:** every run from 17:38 UTC on stayed "queued" with no runner (0312a54, 171f2f4,
+  25b46b0, 8372e82), with githubstatus.com showing no trouble. Until a run goes through, /shluchim/davening/ is a 404 and
+  /shluchim/chazan/ shows an old version that asks for a key. If it is still so, look at the top of the Actions page for a
+  message about the account; a new real commit starts a fresh run.
+- **How the usual times were worked out:** work/davening/times.py.
+- **Other work that is only on GitHub:** the Chalukas HaShas list is in the room-check repo, branch
+  `ccr-93726c2f-1b5bcs`. The Mivtza-Tanya repo has its own HANDOFF.md.
 
 ## ▶ Dec 27 (later still): Hebrew spelling in edit mode; "disputed" in the label's size (LIVE)
 
