@@ -78,4 +78,6 @@ def glide(ck, sc, rot, R, holds=(), skip=(), straight=(), thru=(), least=(), res
     for q, b in into:                                                      # (into, by hand: from the one frame to the other straight in on where he comes to, one soft zoom to one point: the town he sails to never drifts off to the picture's edge on the way)
         f = np.arange(q, b + 1); e = ease1((f - q) / (b - q), .45); z = L[q] + (L[b] - L[q]) * e; h = (1 / np.exp(L[q]) - 1 / np.exp(z)) / (1 / np.exp(L[q]) - 1 / np.exp(L[b])); X = C[q] + (C[b] - C[q]) * h[:, None]
         w = ease1((f - q) / 80., .5)[:, None]; C[f] = C[f] * (1 - w) + X * w; L[f] = L[f] * (1 - w[:, 0]) + z * w[:, 0]
+    for a, b, *_ in see_:                                                  # (a view of a moment only: the camera does not stop there, one move flows into the next)
+        if b - a < 6: f = np.arange(a - 80, b + 81); w = np.clip(np.minimum(f - f[0], f[-1] - f) / 45., 0, 1); w = (w * w * (3 - 2 * w))[:, None]; C[f] = C[f] * (1 - w) + gf(C, 26, axis=0, mode='nearest')[f] * w
     return soft(C, np.exp(L), r, 9.) + (info,)

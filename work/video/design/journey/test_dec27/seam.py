@@ -9,4 +9,4 @@ def one(n):
     s=[tuple(round(v,2) for v in cv2.phaseCorrelate(a,b)[0]) for a,b in zip(F,F[1:])]
     return n,d,s
 with ThreadPoolExecutor(3) as e:
-    for n,d,s in e.map(one,range(500,5400,500)): print(n,'change',d,'shift',s)
+    for n,d,s in e.map(one,range(int(sys.argv[2]) if len(sys.argv)>2 else 500,int(cv2.VideoCapture(sys.argv[1]).get(7))-5,500)): print(n,'change',d,'shift',s)

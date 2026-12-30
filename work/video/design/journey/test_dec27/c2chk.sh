@@ -1,0 +1,2 @@
+S=/tmp/claude-0/s/744041121381/scratchpad; cd $S/ex; rm -f $S/w/st_c2.npz
+(timeout 60 python3 $S/w/state.py alter_rebbe $S/w/st_c2.npz > $S/w/state.log 2>&1; python3 $S/w/same1.py) & (timeout 100 python3 $S/w/pace.py alter_rebbe 5380 10300 > $S/w/pc.log 2>&1) & (timeout 100 python3 $S/w/path2.py alter_rebbe 5380 9100 80 > $S/w/pt.log 2>&1) & (timeout 100 python3 $S/w/dates.py alter_rebbe 5380 10300 > $S/w/c2_dt.log 2>&1) & wait; grep average $S/w/pc.log; grep "scale\|never\|largest\|out of\|Error" $S/w/pt.log; grep -v "Font\|^push\|names" $S/w/c2_dt.log

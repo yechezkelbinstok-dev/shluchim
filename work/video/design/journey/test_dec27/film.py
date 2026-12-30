@@ -102,15 +102,17 @@ STRAIGHT = {'alter_rebbe': [14605, 15325, 17017], 'tzemach_tzedek': [3710]}     
 LEAST = {'tzemach_tzedek': [(1562, 1.9, 1415, 1795)]}      # (Lubavitch to Peterburg 1843: no farther out than this, so that RUSSIAN EMPIRE has gone out at the bottom before it comes in at the top)
 REST = {'alter_rebbe': [400]}                 # (the Alter Rebbe is born: the camera sets out for Liozna as the caption comes, and comes to rest there long and softly; notes 295, 297)
 TRIP = {'alter_rebbe': [(12148, 12088, 12223, 1.22, 0, -140)]}      # (to Peterburg, 1798)
-REGION = {'alter_rebbe': [(0, 3300, 'WHITE RUSSIA', 28.75, 54.85, 139, 18, .42), (4030, 6600, 'WHITE RUSSIA', 30.0, 54.86, 139, 18, .42), (0, 6600, 'VOLIN', 25.45, 50.47, 63, 17), (0, 6600, 'PODOLYE', 26.9, 48.93, 94, 17), (0, 6600, 'UKRAINE', 29.8, 49.8, 98, 18), (0, 6600, 'LITTLE RUSSIA', 32.9, 50.6, 148, 18, .42), (0, 6600, 'LITTLE POLAND', 20.48, 50.78, 153, 18, .42)]}; RAL = int(os.environ.get('RAL', 180)); RK = os.environ.get('RK', 'i')   # (from, to, name, where, how wide and how high at 1 px a km, the gap between its words: the regions as the Rebbeim called them, notes 311 to 317, docs/REGIONS.md: one line spread over its land, thin and grey, growing a little as the camera comes near; each only in its years)
+REGION = {'alter_rebbe': [(0, 3300, 'WHITE RUSSIA', 28.75, 54.85, 139, 18, .42), (4030, 10340, 'WHITE RUSSIA', 30.0, 54.86, 139, 18, .42), (0, 10340, 'VOLIN', 25.45, 50.47, 63, 17), (0, 10340, 'PODOLYE', 26.9, 48.93, 94, 17), (0, 10340, 'UKRAINE', 29.8, 49.8, 98, 18), (0, 10340, 'LITTLE RUSSIA', 32.9, 50.6, 148, 18, .42), (0, 10340, 'LITTLE POLAND', 20.48, 50.78, 153, 18, .42)]}; RAL = int(os.environ.get('RAL', 180)); RK = os.environ.get('RK', 'i')   # (from, to, name, where, how wide and how high at 1 px a km, the gap between its words: the regions as the Rebbeim called them, notes 311 to 317, docs/REGIONS.md: one line spread over its land, thin and grey, growing a little as the camera comes near; each only in its years)
 def spread(t, w0, sz0, sc, gap=.9, lead=None, _c={}):
     """a region's name at this scale: letter size, each letter's middle and each word's two ends, from the name's middle"""
     if (t, gap) not in _c: _c[t, gap] = np.array([width(ch, RK, 100) / 100 if ch != ' ' else gap for ch in t])
     k = max(sc, .8); sz = sz0 * k ** .16; w = w0 * k ** .16; a = _c[t, gap] * sz; g = (w - a.sum()) / (len(t) - 1); x = np.r_[0, np.cumsum(a + g)][:-1] - (w / 2 if lead is None else w * (1 + lead))      # (lead: the name stands to the left of its spot, this part of its width away from it)
     q = [m.span() for m in re.finditer(r'\S+', t)]
     return sz, [(ch, x[i] + a[i] / 2) for i, ch in enumerate(t) if ch != ' '], [(x[p], x[q_ - 1] + a[q_ - 1]) for p, q_ in q]
-SEE = {'alter_rebbe': [(0, 72, 1.02, 'Liozna', 1075, 125), (645, 1575, 9.216, 'Liozna', 925, 326), (1955, 2410, 1.1, 'Liozna', 1130, 112), (2905, 3770, 7.5, 'Liozna', 862, 440), (3958, 5403, 3.9, 'Liozna', 1000, 400), (5665, 5890, 3.3, 'Liozna', 1500, 420), (6190, 6600, 8.5, 'Liozna', 1180, 700)]}      # (from, to, px a km, a town and where it stands on the picture: note 308, the camera shows what the scene is about and no more)
-RIDES = {'alter_rebbe': [(0, 750), (186, 1930)]}; YEARS = {'alter_rebbe': (0, 5403)}; MOVED = {'alter_rebbe': [('The Alter Rebbe founds Chassidus Chabad', 3600, '1772-01-08', 3973)]}      # (Film.stand)
+SEE = {'alter_rebbe': [(0, 72, 1.02, 'Liozna', 1075, 125), (645, 1575, 9.216, 'Liozna', 925, 326), (1955, 2410, 1.1, 'Liozna', 1130, 112), (2905, 3770, 7.5, 'Liozna', 862, 440), (3958, 5403, 3.9, 'Liozna', 1000, 400), (5660, 5890, 2.7, 'Liozna', 1330, 400), (6190, 6595, 9.5, 'Liozna', 1096, 685), (6912, 6914, 1.75, 'Liozna', 1060, 135), (7210, 7945, 1.4, 'Mohilev', 860, 760), (8430, 9012, 2.1, 'Liozna', 1350, 205), (9162, 10170, 3.9, 'Liozna', 1000, 400)]}      # (from, to, px a km, a town and where it stands on the picture: note 308, the camera shows what the scene is about and no more)
+RIDES = {'alter_rebbe': [(0, 750), (186, 1930), (4265, 6880)]}; LOCK = {'alter_rebbe': 5400}; PACED = {'alter_rebbe': [(2496, 5414, 5734), (3233, 5760, 6080), (3969, 6177, 6384), (4117, 6559, 6745), (4265, 6880, 7206), (5656, 7950, 8340), (7047, 8489, 8669), (7508, 8826, 9006)]}      # (LOCK: what is before it is approved and never changes. PACED: a ride's start on his way, and the frames it goes from and to, at one even pace on the picture; Film.setout)
+ENDS2 = {'alter_rebbe': [('Reb Mendel goes on', 7954)]}; LATER = {'alter_rebbe': [(6155, 6320, 6384)]}; KNOTS = {'alter_rebbe': [(7929, '1777-06-07'), (8340, '1778-01-30'), (8482, '1783-03-01'), (8688, '1783-08-10')]}      # (a caption's end; days the clock runs through evenly, from the first to the last)
+YEARS = {'alter_rebbe': (0, 10170)}; PINS = {'alter_rebbe': [('The Alter Rebbe sets out for', '1777-05-09'), ('At the Ottoman border', '1777-06-02'), ('Reb Mendel goes on', '1777-06-07')]}; MOVED = {'alter_rebbe': [('The Alter Rebbe founds Chassidus Chabad', 3600, '1772-01-08', 3973)]}      # (Film.stand)
 _hy = lambda d: heb(int(d) * 86400000)[2]; _cy = lambda d: int(str(np.datetime64(int(d), 'D'))[:4])
 INTO = {'rr1930': [(8060, 8724)]}           # (over the ocean to New York, 1929)
 BEHIND = {('rr1930', 'Toronto'): 'date', **{('alter_rebbe', n): 'caption' for n in ('Mezhibuzh', 'Shklov', 'Mohilev ', 'Slutzk', 'Homel', 'Bychov', 'Bobruisk', 'Brody', 'Lemberg', 'Ostroh', 'Dubno', 'Berditchev', 'Lutzk')}}      # (towns the camera's move takes past the caption: they go by behind it and out at the edge, instead of fading in the middle of the picture; note 301)
@@ -298,7 +300,12 @@ class Film:
         """a caption that tells of a ride comes up as his dot starts to move, not a second before it (note 330). RIDES: (where the ride starts on his way, the frame it starts at now); its caption comes with it and stays up as long as before"""
         for d0, f in RIDES.get(s.clip, ()):
             g = next(g for g in s.C['legs'] if abs(g['d0'] - d0) < .5); m = np.nonzero((s.dist > g['d0'] + .02) & (s.dist < g['d1'] - .02))[0]; a, b = int(m[0]) - 1, int(m[-1]) + 2; q = min((q for q in s.C['captions'] if a - 120 < q['f0'] <= a), key=lambda q: a - q['f0'])
-            old = s.dist.copy(); assert f <= a, (d0, f, a); s.dist[f:f + b - a] = old[a:b]; s.dist[f + b - a:b] = old[b]; q['f1'] += f - q['f0']; q['f0'] = float(f)
+            old = s.dist.copy(); assert f <= a, (d0, f, a); s.dist[f:f + b - a] = old[a:b]; s.dist[f + b - a:b] = old[b]; q['f1'] = min([q['f1'] + f - q['f0']] + [o['f0'] for o in s.C['captions'] if o['f0'] > q['f0']]); q['f0'] = float(f)
+        for d0, a, b in PACED.get(s.clip, ()):                          # (on the picture he goes as fast at the end as at the start, whatever the camera does; easing off over half a second at each end)
+            g = next(g for g in s.C['legs'] if abs(g['d0'] - d0) < .5); t = np.arange(a, b) + .5; v = np.clip(np.minimum(t - a, b - t) / 34, 0, 1); v = v * v * (3 - 2 * v) / s.sc[a:b]; m = np.nonzero((s.dist > g['d0'] + .02) & (s.dist < g['d1'] - .02))[0]
+            lo, hi = max(min(a, int(m[0])), LOCK.get(s.clip, 0)), max(b, int(m[-1])); q = [x for x in PACED[s.clip] if abs(x[0] - g['d1']) < .5]; hi = max(hi, q[0][1]) if q else hi
+            s.dist[lo:a + 1] = g['d0']; s.dist[a + 1:b + 1] = g['d0'] + (g['d1'] - g['d0']) * np.cumsum(v) / v.sum(); s.dist[b:hi] = g['d1']
+        for t, f in ENDS2.get(s.clip, ()): q = next(q for q in s.C['captions'] if q['text'].startswith(t)); q['f1'] = float(f)
     def stand(s):
         """the year stands still while a caption is up: it is the year of what the caption tells, and it goes on when the words go (notes 328, 329). MOVED: a caption set to other frames, with the day it stands on"""
         r = YEARS.get(s.clip)
@@ -306,15 +313,23 @@ class Film:
         D = s.date.astype(float); K = s.C['captions']; day = 86400000.; ms = lambda d: float(np.datetime64(d, 'ms').astype(np.int64)); O = D.copy()
         for t, f0, d, back in MOVED.get(s.clip, ()):                    # (from its new start the days run on evenly to the frame `back`, where the old clock is met again)
             q = next(q for q in K if q['text'].startswith(t)); L = q['f1'] - q['f0']; q['f0'], q['f1'] = f0, f0 + L; O[f0:back] = np.linspace(ms(d), D[back], back - f0, endpoint=False)
-        D = O.copy()
+        D = O.copy(); P = {t: ms(d) for t, d in PINS.get(s.clip, ())}      # (PINS: where the months run, a caption and the month it stands in)
+        for i, q in enumerate(K):
+            v = next((v for t, v in P.items() if q['text'].startswith(t)), None)
+            if v is None: continue
+            a, b = int(q['f0']), int(q['f1']) - 25; n_ = K[i + 1]['f0'] if i + 1 < len(K) else 1e9; b = int(n_) if n_ - b < 30 else b; c = b if b == int(n_) else b + 150
+            D[a:b] = v; D[b:c] = np.linspace(v, O[c], c - b, endpoint=False)
         for i, q in enumerate(K):
             a, b = int(q['f0']), int(q['f1']) - 25
-            if not r[0] <= a < r[1]: continue
+            if not r[0] <= a < r[1] or any(q['text'].startswith(t) for t in P): continue
             z = float(int(O[a] // day)); h = z
             while _hy(h + 1) == _hy(z) and _cy(h + 1) == _cy(z): h += 1
             end = h * day + day / 2
             if O[b] <= end: continue
             j = a + int(np.argmax(O[a:b + 1] > end)); c = int(min(K[i + 1]['f0'] if i + 1 < len(K) else b + 150, b + 150 if not any(m[1] == int(K[i + 1]['f0']) for m in MOVED.get(s.clip, ())) else 10 ** 9)); v = b + 40 + int(np.argmax(np.diff(s.dist[b + 40:c + 1]) * s.sc[b + 40:c] > .1)) if c > b + 41 else c; c = v if v > b + 40 else c; D[j:b] = end; D[b:c] = np.linspace(end, O[c], c - b, endpoint=False)
+        for a, b, c in LATER.get(s.clip, ()): D[a:c] = np.linspace(O[a], O[b], c - a)      # (LATER: from a the clock goes slower and is at c where it was at b)
+        k = KNOTS.get(s.clip)
+        if k: a, b = k[0][0], k[-1][0]; D[a:b] = np.interp(np.arange(a, b), [q[0] for q in k], [ms(q[1]) for q in k])
         s.date = np.maximum.accumulate(D).astype(np.int64)
     def room(s, to):
         """the camera a little aside where it stands, so that no country's name is at the picture's edge (tools/room.py finds by how much); it goes there with the camera's own moves"""
@@ -638,7 +653,7 @@ class Film:
                     if len(L) > 1: b2 = [s.boxes(n, v + wide, X0, Y0)[q] for v, _ in L]; g = L[1][1]; bx = tuple(p + (e - p) * g for p, e in zip(*b2)); z1 = s.ST[L[0][0]][1] + (s.ST[L[1][0]][1] - s.ST[L[0][0]][1]) * g; dot = s.ST[L[0][0]][2] + (s.ST[L[1][0]][2] - s.ST[L[0][0]][2]) * g
                     else: z1 = sz
                     if u is L[0][1]: c.drawCircle(X0, Y0, dot, skia.Paint(AntiAlias=True, Color=skia.ColorSetARGB(int(255 * al), 251, 249, 244))); c.drawCircle(X0, Y0, dot * .68, skia.Paint(AntiAlias=True, Color=skia.ColorSetARGB(int(225 * al), 33, 29, 26)))
-                    name(c, n, (bx[0] + bx[2]) / 2, Y0 + z1 * .34 + LOWER.get((n, q), 0) if q < 2 else bx[3] - z1 * .1 if q in (2, 4, 6) else bx[3], k, sz, INK, al * o * u, 0, 'c', .92, 9, z1 / sz)
+                    name(c, n, (bx[0] + bx[2]) / 2, Y0 + z1 * .34 + LOWER.get((n, q), 0) if q < 2 else bx[3] - z1 * .1 if q in (2, 4, 6) else bx[3], k, sz, INK, al * o * (min(1., 2 * u) if f >= LOCK.get(s.clip, 0) else u), 0, 'c', .92, 9, z1 / sz)      # (one of the two always stands there in full: it never goes grey)
                 if hid:
                     for d_, B in ((True, und[:2]), (False, und[2:])):
                         if any(b in hid for b in B): c.drawRect(skia.Rect.MakeLTRB(min(b[0] for b in B), min(b[1] for b in B) + 6 * (not d_), max(b[2] for b in B), max(b[3] for b in B) - 4 * (not d_)), skia.Paint(AntiAlias=True, Color=skia.ColorSetARGB(int((255 if d_ else 178) * B[0][4]), 0, 0, 0), BlendMode=skia.BlendMode.kDstOut, MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 7.)))
